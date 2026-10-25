@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s16 Zako_GetGroundY_80056C78(Zako *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
 
 s32 Zako_MoveAboveGround_80056400(Zako *z, s16 height) {
     s16 y;

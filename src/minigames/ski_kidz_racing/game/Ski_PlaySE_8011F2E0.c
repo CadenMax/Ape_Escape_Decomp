@@ -10,7 +10,7 @@ s16 Ski_PlaySE_8011F2E0(s16 idx) {
     if ((u16)idx < 0x18) {
         v = D_8013986C_seTable[idx];
         if (v >= 0) {
-            return Snd_PlaySEEx_8013497C(D_80140370_seBank, (s8)(v >> 8), v & 0xFF, 0x1000, 0x1000, 0x1000);
+            return Snd_PlaySEEx_8013497C(D_80140370_seBank, (v >> 8), v & 0xFF, 0x1000, 0x1000, 0x1000);
         }
     }
 

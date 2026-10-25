@@ -21,10 +21,10 @@ extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
-extern void Zako_PlaceRandomAroundHome_80056D00(Zako *, s32);
+extern void Zako_PlaceRandomAroundHome_80056D00(Zako *z, s16 radius);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 

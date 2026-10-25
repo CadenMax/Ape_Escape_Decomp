@@ -212,7 +212,12 @@ extern u8 D_80142004_shockwaveRings[];
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6_camSlingshotAim;
 extern Off D_801422F8_captureEyeOffsets[];
-extern u8 D_80142250_captureRings[];
+// A ring template (0x54 bytes; Effect_SpawnRings_800702E4).
+typedef struct {
+    u8 pad[0x54];
+} RingTemplate;
+
+extern RingTemplate D_80142250_captureRings[];
 extern FinalGetChargeLine D_801427C0_chargeLines[];
 extern u8 D_80142321_bossState;
 extern SVECTOR D_80142310_bossCenter;
@@ -237,12 +242,12 @@ extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void Items_Drop_80083B78(s32, s32, s32, s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern void Sound_StopSE_80088144();
-extern s32 Save_ProgressByte_8009648C(s32);
+extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
+extern u32 Save_ProgressByte_8009648C(u32 idx);
 extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
 extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, void *);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixY(s32, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void memset(void *, s32, s32);
@@ -256,26 +261,26 @@ extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
 extern void Camera_Shake_80048A20(s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
-extern void Sound_PlaySE_800878D0(s32 arg0);
+extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void Effect_DrawTexturedSphere_8006E614(FinalGetXYZ *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Effect_SpawnZigzag_80070BD0(SVECTOR *, s32, s32, s32);
 extern s32 rcos(s32);
 extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
 extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
-extern void Camera_StartZoomBlur_8004CEC8(s32);
+extern void Camera_StartZoomBlur_8004CEC8(u8 count);
 extern void Slingshot_AimMarker_8004AF98(s32);
 extern void Collision_Remove_80072078(s32 *);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_StartCaptureShot_8004BCBC(void);
 extern void Capture_StartEffects_8006C704(VECTOR *);
 extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
-extern void Effect_Explosion_8006B450(s32, s32, s32);
+extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
 extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern s16 Ground_GetHeight_80043420(s16, s16, s16);
 extern s32 SquareRoot0(s32);
 extern void Collision_GetShape_800721D0(s32);
-extern void Collision_GetType_80072214(s32);
+extern s32 Collision_GetType_80072214(s32 id);
 
 void FinalGet_ShockwaveClear_8013E020(void);
 s32 FinalGet_CameraPhase2_8013E8A8(s32 cam);
@@ -289,6 +294,13 @@ void FinalGet_BossPhase2Init_80140E70(void);
 void FinalGet_BossPhase2Update_80140FFC(void);
 
 // ---- Models and hit spheres -----------------------------------------------
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    DR_TPAGE *tpage;
+    PolyG3 *polyG3;
+} PacketCursor;
 
 void FinalGet_BindModel_8013D000(s32 idx, FinalGetBoss *self, FinalGetAnim **animOut) {
     ModelEntry *entries;
@@ -409,13 +421,13 @@ void FinalGet_ChunksBurst_8013D364(SparkSrc *src) {
 void FinalGet_ChunksUpdate_8013D4CC(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     FinalGetChunk *p;
-    PolyG3 *prim;
+    PacketCursor prim;
     u32 *ot;
     s32 i;
     s32 v;
 
     sp->base = D_800E7980_viewMatrix;
-    prim = D_800EC410_game.prim;
+    prim.polyG3 = D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     v = 0x18;
     sp->tri[0].v[0].vx = -v;
@@ -479,24 +491,24 @@ void FinalGet_ChunksUpdate_8013D4CC(void) {
             gte_stszotz(&sp->otz);
 
             if ((u32)(sp->otz - 1) < 0xFFF) {
-                setlen(prim, 6);
-                prim->c0 = 0x32808080;
-                prim->c1 = 0x404040;
-                prim->c2 = 0;
-                prim->xy0 = sp->sxy[0];
-                prim->xy1 = sp->sxy[1];
-                prim->xy2 = sp->sxy[2];
-                addPrim(&ot[sp->otz], prim);
-                prim++;
+                setlen(prim.polyG3, 6);
+                prim.polyG3->c0 = 0x32808080;
+                prim.polyG3->c1 = 0x404040;
+                prim.polyG3->c2 = 0;
+                prim.polyG3->xy0 = sp->sxy[0];
+                prim.polyG3->xy1 = sp->sxy[1];
+                prim.polyG3->xy2 = sp->sxy[2];
+                addPrim(&ot[sp->otz], prim.polyG3);
+                prim.polyG3++;
             }
         }
     }
 
-    setlen(prim, 1);
-    ((DR_TPAGE *)prim)->code[0] = 0xE1000200;
-    addPrim(ot, prim);
-    prim = (PolyG3 *)((DR_TPAGE *)prim + 1);
-    D_800EC410_game.prim = prim;
+    setlen(prim.polyG3, 1);
+    prim.tpage->code[0] = 0xE1000200;
+    addPrim(ot, prim.polyG3);
+    prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+    D_800EC410_game.prim = prim.polyG3;
 }
 
 // ---- Rumble and item drop -------------------------------------------------
@@ -1012,7 +1024,7 @@ void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
         sv.vz = o->posZ;
         Effect_Spawn_80069918(0x113, &sv);
         Effect_SpawnRings_800702E4(&sv, D_80142250_captureRings, 1, 0, 0);
-        Effect_SpawnRings_800702E4(&sv, D_80142250_captureRings + 0x54, 2, 3, 0);
+        Effect_SpawnRings_800702E4(&sv, &D_80142250_captureRings[1], 2, 3, 0);
         Camera_Shake_80048A20(0);
         Sound_PlaySE_800878D0(0x36);
         Sound_PlaySE_800878D0(0x39);
@@ -1403,8 +1415,8 @@ void FinalGet_BossUpdate_8013F464(void) {
         v20.vz = -0x100 - o->posZ;
         VectorNormalSS(&v20, &v20);
         o->posY += o->velY;
-        o->posX += (s16)(v20.vx / 96);
-        o->posZ += (s16)(v20.vz / 96);
+        o->posX += (v20.vx / 96);
+        o->posZ += (v20.vz / 96);
 
         if (o->velY < 0x20) {
             o->velY += 2;
@@ -1720,7 +1732,7 @@ void FinalGet_FloorDebrisSpawn_801407E4(UPos *pos, s32 count) {
 void FinalGet_FloorDebrisUpdate_801409D4(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     FinalGetDebris *p;
-    PolyG3 *prim;
+    PacketCursor prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -1763,7 +1775,7 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
     sp->tri[3].v[2].vx = 0;
     sp->tri[3].v[2].vy = v / 2;
     sp->tri[3].v[2].vz = 0;
-    prim = D_800EC410_game.prim;
+    prim.polyG3 = D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (i = 31; i >= 0; i--) {
@@ -1800,24 +1812,24 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
             gte_stszotz(&sp->otz);
 
             if ((u32)(sp->otz - 1) < 0xFFF) {
-                setlen(prim, 6);
-                prim->c0 = 0x32EE9628;
-                prim->c1 = 0xB86E14;
-                prim->c2 = 0x3A1E00;
-                prim->xy0 = sp->sxy[0];
-                prim->xy1 = sp->sxy[1];
-                prim->xy2 = sp->sxy[2];
-                addPrim(&ot[sp->otz], prim);
-                prim++;
-                setlen(prim, 1);
-                ((DR_TPAGE *)prim)->code[0] = 0xE1000220;
-                addPrim(&ot[sp->otz], prim);
-                prim = (PolyG3 *)((DR_TPAGE *)prim + 1);
+                setlen(prim.polyG3, 6);
+                prim.polyG3->c0 = 0x32EE9628;
+                prim.polyG3->c1 = 0xB86E14;
+                prim.polyG3->c2 = 0x3A1E00;
+                prim.polyG3->xy0 = sp->sxy[0];
+                prim.polyG3->xy1 = sp->sxy[1];
+                prim.polyG3->xy2 = sp->sxy[2];
+                addPrim(&ot[sp->otz], prim.polyG3);
+                prim.polyG3++;
+                setlen(prim.polyG3, 1);
+                prim.tpage->code[0] = 0xE1000220;
+                addPrim(&ot[sp->otz], prim.polyG3);
+                prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
             }
         }
     }
 
-    D_800EC414_gamePrim = (u8 *)prim;
+    D_800EC414_gamePrim = (u8 *)prim.polyG3;
 }
 
 // ---- Phase 2 --------------------------------------------------------------

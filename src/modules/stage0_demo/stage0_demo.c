@@ -20,8 +20,8 @@ extern char D_801363FC_strPushStart[];
 
 extern void ResetGraph(s32);
 extern void DebugText_Reset_8008C470(void);
-extern void Load_StartTable_80011104(s32, s32);
-extern void DebugText_Log_8008D144(char *, s32);
+extern s32 Load_StartTable_80011104(s32 kind, s32 n);
+extern void DebugText_Log_8008D144(s32 text, s32 value);
 
 // called with an argument here; every other caller passes none
 extern s32 Load_Poll_800116C0();

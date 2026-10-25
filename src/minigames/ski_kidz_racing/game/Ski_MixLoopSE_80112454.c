@@ -21,8 +21,8 @@ typedef struct {
 extern s16 D_801403AC_loopSoundCount;
 extern E D_80141D80_loopSounds[];
 extern P D_8016F258_loopSEVoices[];
-extern void Snd_SetSEVolScale_80134D18(s32, s32, s32);
-extern void Snd_SetSEPitchScale_80134DA4(s32, s32);
+extern void Snd_SetSEVolScale_80134D18(s16 seq, s16 volL, s16 volR);
+extern void Snd_SetSEPitchScale_80134DA4(s16 seq, s32 scale);
 
 void Ski_MixLoopSE_80112454(void) {
     s16 sel[4];

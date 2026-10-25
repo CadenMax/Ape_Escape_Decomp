@@ -147,7 +147,7 @@ void Vehicle_UpdateRemount_8009B7A8(void) {
     s32 oz;
 
     p = D_800B4E84_vehicle;
-    if ((u32)((p->posY - D_800EC2A0_player.posY) + 0x200) >= 0x601U) {
+    if (((p->posY - D_800EC2A0_player.posY) + 0x200) >= 0x601U) {
         p->remountDelay = 0;
         return;
     }

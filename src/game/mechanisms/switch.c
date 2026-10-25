@@ -53,10 +53,10 @@ s32 Mechanism_BoxOccupied_80090834(s32 checkMonkeys, RoomObj *obj);
 int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
 s32 CaughtTrigger_Update_80090E74(CaughtTriggerMech *trig);
 s32 Mechanism_SwapModel_80090F34(s16 model, s16 mesh, s16 arg2, s16 arg3);
-extern void SwingDoor_RotateBox_8008EDDC(RoomObj *, s16, s32);
+extern s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void func_801414A0(Mechanism *);
-extern void RoomModel_BindFromTable_80015CE8(void *arg0, s32 arg1);
+extern void RoomModel_BindFromTable_80015CE8(RoomModel *rm, s32 idx);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern s32 Monkey_RoomCaughtCheck_80097534(s32 *);
 extern s32 Stage_CountCaughtMonkeys_800975E4(void);
@@ -274,8 +274,8 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         break;
     // type 30: unk8 and unkA are two entry indices, both set to state 5
     case 30:
-        { Mechanism *t = &D_800EC410_game.mechanisms[(s16)s->unk8]; t->state = 5; }
-        { Mechanism *t = &D_800EC410_game.mechanisms[(s16)s->unkA]; t->state = 5; }
+        { Mechanism *t = &D_800EC410_game.mechanisms[s->unk8]; t->state = 5; }
+        { Mechanism *t = &D_800EC410_game.mechanisms[s->unkA]; t->state = 5; }
         break;
     case 41:
         if (s->state == 0) {
@@ -336,7 +336,7 @@ s32 TouchSwitch_Init_80090450(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     id = e->unk8;
     // sub-types 0x2A-0x2D (unk8): unkA != 0 starts it hit (triggers unkC); meshes unkE unhit / unk10 hit. Sub-types 0x2E-0x31: unkA is the start state 0/1/2, meshes unkE/unk10/unk12
-    if ((u32) (id - 0x2A) < 4U) {
+    if ((id - 0x2A) < 4U) {
         if (e->unkA == 0) {
             cur = e->unkE;
             e->state = 0;
@@ -517,7 +517,7 @@ s32 Mechanism_TouchTurnerInit_80090A88(TouchTurnerMech *e) {
     e->turn = 0;
     e->state = 0;
     obj = (RoomObj *)((u8 *)table + idx * 0x38);
-    e->turnMax = (s16) (obj->sizeY * 2);
+    e->turnMax = (obj->sizeY * 2);
     return 0;
 }
 
@@ -542,7 +542,7 @@ s32 Mechanism_TouchTurnerUpdate_80090ADC(TouchTurnerMech *e) {
             e->rate = 0xB4;
         }
     } else if (e->rate > 0) {
-        delta = (s16) (e->rate / 100) * 8 + 8;
+        delta = (e->rate / 100) * 8 + 8;
         e->rate -= delta;
     } else if (e->turn > 0) {
         e->rate = -0x10;
@@ -610,11 +610,11 @@ s32 Mechanism_TouchTurnerUpdate_80090ADC(TouchTurnerMech *e) {
     return 0;
 }
 
-int CaughtTrigger_Init_80090E4C(char *a0) {
-    *(short *)(a0 + 2) = 0;
-    *(short *)(a0 + 6) = 0;
-    *(short *)(a0 + 0x16) = 0;
-    CaughtTrigger_Update_80090E74((CaughtTriggerMech *)a0);
+s32 CaughtTrigger_Init_80090E4C(CaughtTriggerMech *m) {
+    m->state = 0;
+    m->fired = 0;
+    m->count = 0;
+    CaughtTrigger_Update_80090E74(m);
     return 0;
 }
 

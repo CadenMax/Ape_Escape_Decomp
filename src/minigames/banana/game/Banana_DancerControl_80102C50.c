@@ -35,10 +35,10 @@ extern s32 ratan2(s32, s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern s32 func_801077B0(s32);
-extern void Banana_DancerArmInput_80103064(Obj *, Pad *, s32, s32, s32, u16, s32);
-extern u8 Banana_DancerLiftFoot_8010415C(Obj *, s32, void *);
+extern void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s32 unused, s32 ang);
+extern s32 Banana_DancerLiftFoot_8010415C(Obj *o, s32 i, u8 *out);
 extern void Banana_DancerBounce_80103E5C(Obj *);
-extern u8 Banana_DancerJump_80103F58(Obj *, u8, void *);
+extern u8 Banana_DancerJump_80103F58(Obj *o, u8 flag, u8 *pkt);
 extern void Banana_PadSetMotor_80101844(Pad *, s32, s32, u8, s32, s32);
 
 void Banana_DancerControl_80102C50(Obj *o, Pad *pad) {

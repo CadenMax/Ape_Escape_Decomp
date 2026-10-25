@@ -159,16 +159,16 @@ extern void VSync(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern void Minigame_Run_80011A2C(s32);
-extern void Cd_ReadFile_800112E4(s32, s32);
+extern s32 Minigame_Run_80011A2C(s32 id);
+extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
 extern void Cd_Sync_8001256C(s32);
 extern void func_80136074(s32);
 extern void GalaxyMonkey_Main_80137694(void);
 extern void Game_ResetActors_80010B50(u16, u16);
-extern void Load_StartTable_80011104(s32, u16);
+extern s32 Load_StartTable_80011104(s32 kind, s32 n);
 extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
-extern void Sound_PlaySE_800878D0(s32);
+extern s32 Sound_PlaySE_800878D0(s32 id);
 
 // ---- Debug print ---------------------------------------------------------
 
@@ -238,8 +238,8 @@ void DebugText_PutChar_8008C514(s32 ch) {
             s->len = 4;
             s->c = cc;
             s->c.cd = 0x64;
-            s->x0 = ((DebugTextPen *)&D_800DF898_debugText)->x + ((DebugTextPen *)&D_800DF898_debugText)->offsetX;
-            s->y0 = ((DebugTextPen *)&D_800DF898_debugText)->y + ((DebugTextPen *)&D_800DF898_debugText)->line * 8;
+            s->x0 = D_800DF898_debugText.x + D_800DF898_debugText.offsetX;
+            s->y0 = D_800DF898_debugText.y + D_800DF898_debugText.line * 8;
             s->u0 = (ch % 32) * 8;
             s->v0 = (ch / 32) * 8;
             s->clut = ((D_800DF8BC_debugTextColour + 0x1F1) << 6) | 0x3F;
@@ -248,16 +248,16 @@ void DebugText_PutChar_8008C514(s32 ch) {
             s->addr = ot->addr;
             ot->addr = (u32)s;
             s++;
-            ((DebugTextPen *)&D_800DF898_debugText)->offsetX += 8;
+            D_800DF898_debugText.offsetX += 8;
         } else {
-            ((DebugTextPen *)&D_800DF898_debugText)->offsetX += 8;
+            D_800DF898_debugText.offsetX += 8;
         }
 
         D_800EC410_game.prim = s;
     } else {
-        x = ((DebugTextPen *)&D_800DF898_debugText)->x + ((DebugTextPen *)&D_800DF898_debugText)->offsetX;
+        x = D_800DF898_debugText.x + D_800DF898_debugText.offsetX;
         p = D_800EC410_game.prim;
-        y = ((DebugTextPen *)&D_800DF898_debugText)->y + ((DebugTextPen *)&D_800DF898_debugText)->line * 8;
+        y = D_800DF898_debugText.y + D_800DF898_debugText.line * 8;
         w = D_800B3450_debugGlyphs[ch].w;
         row = (ch >= 0x4F) + (ch >= 0x34);
         h = 16;
@@ -289,10 +289,10 @@ void DebugText_PutChar_8008C514(s32 ch) {
         p->u3 = D_800B3450_debugGlyphs[ch].u + w;
         p->v3 = v + h;
         p->clut = 0x7D7F;
-        p->tpage = *(u16 *)&D_800DF8C0_debugTextTpage;
+        p->tpage = D_800DF8C0_debugTextTpage;
         p->addr = ot->addr;
         ot->addr = (u32)p;
-        ((DebugTextPen *)&D_800DF898_debugText)->offsetX += D_800B3450_debugGlyphs[ch].w;
+        D_800DF898_debugText.offsetX += D_800B3450_debugGlyphs[ch].w;
         p++;
         D_800EC410_game.prim = p;
     }
@@ -421,8 +421,8 @@ void DebugText_DrawQuad_8008CBB4(s32 w, s32 h) {
     *(u32 *)&p->c = 0x808080;
     p->len = 9;
     p->c.cd = 0x2C;
-    p->x0 = ((DebugTextQuadPen *)&D_800DF898_debugText)->x + ((DebugTextQuadPen *)&D_800DF898_debugText)->offsetX;
-    p->y0 = ((DebugTextQuadPen *)&D_800DF898_debugText)->y + ((DebugTextQuadPen *)&D_800DF898_debugText)->line * 8;
+    p->x0 = D_800DF898_debugText.x + D_800DF898_debugText.offsetX;
+    p->y0 = D_800DF898_debugText.y + D_800DF898_debugText.line * 8;
     p->x1 = p->x0 + w;
     p->y1 = p->y0;
     p->x2 = p->x0;
@@ -504,13 +504,13 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
         if (ch == 0x15) {
             p->w = w;
             p->h = h;
-            p->x0 = ((DebugTextQuadPen *)&D_800DF898_debugText)->x + x;
-            p->y0 = ((DebugTextQuadPen *)&D_800DF898_debugText)->y + 8;
+            p->x0 = D_800DF898_debugText.x + x;
+            p->y0 = D_800DF898_debugText.y + 8;
         } else {
             p->w = w;
             p->h = h;
-            p->x0 = ((DebugTextQuadPen *)&D_800DF898_debugText)->x + x;
-            p->y0 = ((DebugTextQuadPen *)&D_800DF898_debugText)->y;
+            p->x0 = D_800DF898_debugText.x + x;
+            p->y0 = D_800DF898_debugText.y;
         }
 
         p->addr = ot->addr;
@@ -534,7 +534,7 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
 
     addPrim(ot, m);
     m++;
-    D_800EC410_game.prim = (Sprt *)m;
+    D_800EC410_game.prim = m;
 }
 
 // Draws one 24x24 icon n (5 per row, clut 0x3FDC) at the debug-print position. No callers.
@@ -550,17 +550,17 @@ void DebugText_DrawDigit_8008CFE4(s16 n) {
     p->clut = 0x3FDC;
     p->w = 0x18;
     p->h = 0x18;
-    p->u0 = (s16)(n % 5) * 24;
-    p->v0 = (s16)(n / 5) * 24 - 0x80;
-    p->x0 = ((DebugTextQuadPen *)&D_800DF898_debugText)->x;
-    p->y0 = ((DebugTextQuadPen *)&D_800DF898_debugText)->y;
+    p->u0 = (n % 5) * 24;
+    p->v0 = (n / 5) * 24 - 0x80;
+    p->x0 = D_800DF898_debugText.x;
+    p->y0 = D_800DF898_debugText.y;
     p->addr = ot->addr;
     ot->addr = (u32)p;
-    p = (Sprt *)((u8 *)p + 0x14);
+    p++;
     setlen(p, 1);
     ((DR_TPAGE *)p)->code[0] = 0xE100028D;
     addPrim(ot, p);
-    p = (Sprt *)((u8 *)p + 8);
+    p = (Sprt *)((DR_TPAGE *)p + 1);
     D_800EC410_game.prim = p;
 }
 
@@ -725,7 +725,7 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
     ((POLY_G4 *)D_800EC410_game.prim)->g3 = 0xA;
     ((POLY_G4 *)D_800EC410_game.prim)->b3 = 8;
     addPrim(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC410_game.prim);
-    D_800EC410_game.prim = (POLY_G4 *)((u8 *)D_800EC410_game.prim + 0x24);
+    D_800EC410_game.prim = (POLY_G4 *)D_800EC410_game.prim + 1;
     b0 = D_800E53E0_pad.changed & D_800E53E0_pad.held;
     if (b0 & 0x800) {
         Sound_PlaySE_800878D0(2);

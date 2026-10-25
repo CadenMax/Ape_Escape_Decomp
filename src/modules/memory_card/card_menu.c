@@ -227,46 +227,46 @@ extern void McxStopCom_80141C30(void);
 extern void PadInitDirect(void *, void *);
 extern void PadStartCom(void);
 extern void ChangeClearPAD(s32);
-extern void Pad_Setup_80012CA0(s32);
+extern s32 Pad_Setup_80012CA0(s32 mode);
 extern s32 Sound_GetBGMSeq_800864E0(void);
 extern void Load_StartList_80011194(void *);
 extern void VSync(s32);
-extern void CardMenu_ThreadReset_80141B20(void);
+extern s32 CardMenu_ThreadReset_80141B20(void);
 extern void *VSyncCallback(void *);
 extern void ResetGraph(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DrawSync(s32);
-extern void CardMenu_RunPocketStation_8013C810(void);
+extern s32 CardMenu_RunPocketStation_8013C810(void);
 extern void Mem_Init_8008C0FC(void);
 extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(Mdl *, void *);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void Room_ApplyFog_80032418(void);
-extern void Matrix_Identity_8004639C(MATRIX *m);
+extern void Matrix_Identity_8004639C(void *m);
 extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern void CardMenu_ThreadRun_80141B30(void);
-extern void CardMenu_ThreadStop_80141AE4(void);
+extern s32 CardMenu_ThreadRun_80141B30(void);
+extern s32 CardMenu_ThreadStop_80141AE4(void);
 extern s32 Save_StageStatus_80096660(s32);
-extern s16 Save_TotalMonkeysCaught_80096390(s32);
+extern s32 Save_TotalMonkeysCaught_80096390(u8 *counts);
 extern ColorPair *CardMenu_GetMonkeyBookText_8013FC50(void);
 extern void CardMenu_ThreadStart_80141A40(void (*)(void));
-extern void CardMenu_DrawMenuTitle_8013FB60(s16);
+extern s32 CardMenu_DrawMenuTitle_8013FB60(s32 menu);
 extern s16 Save_CompletionScore_8009824C(s16 *);
-extern void CardMenu_NameEntryInit_8013B570(void);
-extern void CardMenu_DrawChecking_8013FF2C(s32);
-extern void Save_Load_80095F60(void);
+extern s32 CardMenu_NameEntryInit_8013B570(void);
+extern s32 CardMenu_DrawChecking_8013FF2C(s32 fileScreen);
+extern s32 Save_Load_80095F60(void);
 extern void Card_StoreSave_8001078C(s16 *);
 extern s32 CardMenu_DrawNameEntry_8013BC84(void);
 extern s32 CardMenu_NameEntryInput_8013B6E4(void);
-extern void CardMenu_ConfirmName_8013B49C(void);
-extern void CardMenu_OnRenameWrite_8013B420(void);
-extern void CardMenu_DrawActionList_8013FC5C(s32, s16 *);
-extern void CardMenu_DrawEmptySlot_80140124(s32);
-extern void CardMenu_DrawButtonHelp_801400A4(s32);
+extern s32 CardMenu_ConfirmName_8013B49C(void);
+extern s32 CardMenu_OnRenameWrite_8013B420(void);
+extern s32 CardMenu_DrawActionList_8013FC5C(s32 sel, s16 *avail);
+extern s32 CardMenu_DrawEmptySlot_80140124(s32 slot);
+extern s32 CardMenu_DrawButtonHelp_801400A4(s32 choosingSlot);
 extern void RotMatrixZ(s32, Mat *);
 extern void RotMatrixY(s32, Mat *);
 extern void RotMatrixX(s32, Mat *);
@@ -275,7 +275,7 @@ extern void Model_DrawFlags7_8001A434(OtTag *, u8 *, Mdl *);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
-extern void CardMenu_DrawYesNo_8014001C(s16);
+extern s32 CardMenu_DrawYesNo_8014001C(s32 sel);
 extern void LoadImage2(RECT *rect, u32 *data);
 extern void printf(char *fmt, u32 arg);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
@@ -331,18 +331,26 @@ void CardMenu_DrawModel_8013A81C(SVECTOR *pos, void *rot, DrawModelModel *model,
 
 // ---- Text, windows and the camera -----------------------------------------
 
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    SprtT *sprtT;
+} PacketCursor;
+
 void CardMenu_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
-    u8 *prim = D_800EC410_game.prim;
+    PacketCursor prim;
     u32 *ot = D_800EC410_game.ot;
     SprtT *sprt;
     u8 c;
+
+    prim.b = D_800EC410_game.prim;
 
     if (x < 0) {
         x = 0xC0 - CardMenu_TextWidth_80136120(str) / 2;
     }
 
     for (c = *str; c != 0; c = *str) {
-        sprt = (SprtT *)prim;
+        sprt = prim.sprtT;
         setlen(sprt, 5);
         sprt->tpage = 0xE1000226;
         sprt->code = 0x67;
@@ -353,13 +361,13 @@ void CardMenu_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
         sprt->clut = ((clutY + 0xF8) << 6) | 0x1C;
         sprt->w = 0x10;
         sprt->h = 0x10;
-        addpDrawText(ot, prim);
-        prim += 0x18;
+        addpDrawText(ot, prim.b);
+        prim.sprtT++;
         str++;
         x += D_8013B04C_glyphWidths[c];
     }
 
-    D_800EC410_game.prim = prim;
+    D_800EC410_game.prim = prim.b;
 }
 
 s32 CardMenu_TextWidth_80136120(u8 *str) {
@@ -389,7 +397,7 @@ s32 CardMenu_DrawWindow_80136160(s32 x, s32 y, s32 w, s32 h) {
     hm = h - 8;
 
     for (i = 0; i < 6; i++) {
-        *((u8 *)p + 3) = 0xC;
+        setlen(p, 0xC);
         p->code = 0x3E;
 
         if (i < 3) {
@@ -464,7 +472,7 @@ s32 CardMenu_DrawDialogBox_80136554(s32 x, s32 y, s32 w, s32 h) {
     ot = D_800EC410_game.ot;
 
     for (i = 0; i < 9; i++) {
-        *((u8 *)p + 3) = 9;
+        setlen(p, 9);
         p->code = 0x2E;
         p->r0 = 0x40;
         p->g0 = 0x40;
@@ -675,10 +683,11 @@ void CardMenu_VSyncCallback_80136D58(void) {
 }
 
 s32 CardMenu_Init_80136D90(void) {
-    Archive *archive = (Archive *)0x80154000;
+    Archive *archive;
     s16 count;
     s32 i;
 
+    archive = (Archive *)0x80154000;
     Mem_Init_8008C0FC();
     count = archive->count;
     D_8013B234_models = (Mdl *)Mem_Smalloc_8008C17C(count * 32);
@@ -920,7 +929,7 @@ s16 CardMenu_MenuUpdate_80137454(void) {
         minCursor = D_8013AF94_pocketEnabled == 0; // pocketEnabled is only ever set to 0 in this build; held at 1 the PocketStation entry (cursor 0) becomes selectable (seen in the running game)
 
         if (D_800E5548_padRepeat == 0x8000) {
-            prev = (u16)D_8013AF7A_actionCursor - 1;
+            prev = D_8013AF7A_actionCursor - 1;
             D_8013AF7A_actionCursor = prev;
 
             if (prev < minCursor) {
@@ -931,7 +940,7 @@ s16 CardMenu_MenuUpdate_80137454(void) {
         }
 
         if (D_800E5548_padRepeat == 0x2000) {
-            next = (u16)D_8013AF7A_actionCursor + 1;
+            next = D_8013AF7A_actionCursor + 1;
             D_8013AF7A_actionCursor = next;
 
             if (next >= 3) {
@@ -1196,13 +1205,13 @@ s32 CardMenu_FormatNumber_80137C9C(s16 value, u8 *buf) {
     s32 a;
     u8 b;
 
-    buf[0] = D_8013B040_digitGlyphs[(s16)(value / 100)];
+    buf[0] = D_8013B040_digitGlyphs[(value / 100)];
     if (buf[0] == 0x6A) {
         buf[0] = 0xEF;
     }
 
     a = buf[0];
-    b = D_8013B040_digitGlyphs[(s16)((value % 100) / 10)];
+    b = D_8013B040_digitGlyphs[((value % 100) / 10)];
     buf[1] = b;
 
     if (a == 0xEF) {
@@ -1211,7 +1220,7 @@ s32 CardMenu_FormatNumber_80137C9C(s16 value, u8 *buf) {
         }
     }
 
-    buf[2] = D_8013B040_digitGlyphs[(s16)(value % 10)];
+    buf[2] = D_8013B040_digitGlyphs[(value % 10)];
     buf[3] = 0;
     return 0;
 }
@@ -2080,7 +2089,7 @@ s32 CardMenu_DrawBackground_80139A80(void) {
     a.vx = 0;
     CardMenu_LookAt_801368E8(&a, &b);
     SetGeomScreen(0xA4);
-    Matrix_Identity_8004639C((MATRIX *)&m);
+    Matrix_Identity_8004639C(&m);
     RotMatrixZ(D_8013AF98_spinAngle / 8, &m);
     RotMatrixY(D_8013AF98_spinAngle / 8, &m);
     RotMatrixX(D_8013AF98_spinAngle / 8, &m);
@@ -2105,7 +2114,7 @@ s32 CardMenu_DrawBackground_80139A80(void) {
             pos.vz = 0xED8 - (rcos(D_8013AFA0_carouselAngle + (i << 9)) >> 1);
             rot.vx = 0x80;
             rot.vz = 0;
-            rot.vy = -(u16)D_800EC410_game.frame << 3;
+            rot.vy = -D_800EC410_game.frame << 3;
 
             if (i != 0 || D_8013AF94_pocketEnabled != 0) {
                 CardMenu_DrawModel_8013A81C(&pos, &rot, (DrawModelModel *)(&D_8013B234_models[i + 1]), 0x1000);
@@ -2464,7 +2473,7 @@ s32 CardMenu_DrawFade_8013A724(void) {
         setaddr24(prim, t);
     }
 
-    prim += 0x10;
+    prim += sizeof(TILE);
     setlen(prim, 1);
     ((DR_TPAGE *)prim)->code[0] = 0xE1000240;
     {
@@ -2474,7 +2483,7 @@ s32 CardMenu_DrawFade_8013A724(void) {
         setaddr24(prim, t);
     }
 
-    prim += 8;
+    prim += sizeof(DR_TPAGE);
     D_800EC410_game.prim = prim;
     return 0;
 }

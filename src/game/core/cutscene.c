@@ -50,8 +50,8 @@ extern s32 D_800F4E90_hudPanelFlags;
 extern CdManager D_800E3950_cd;
 
 void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c);
-extern void Cd_FilePos_80012C0C(CdFileLoc *arg0, u16 arg1);
-extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
+extern CdFileLoc *Cd_FilePos_80012C0C(CdFileLoc *pos, s32 file);
+extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 extern void func_801372A8(s32 arg0);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
@@ -108,7 +108,7 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
                 req.sectors = pos.size >> 11;
                 Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result, 0);
                 Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
-                Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, (s32) &D_800F5B60_cutsceneReq.loaded);
+                Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, &D_800F5B60_cutsceneReq.loaded);
                 D_800F5B60_cutsceneReq.loading = state;
                 D_800F5B60_cutsceneReq.barShade = 0;
             }
@@ -119,7 +119,7 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
                 D_800F5B60_cutsceneReq.barShade = h;
             }
 
-            Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, (s16)D_800F5B60_cutsceneReq.barShade);
+            Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, D_800F5B60_cutsceneReq.barShade);
 
             if (D_800F5B60_cutsceneReq.loaded != 0) {
                 func_801372A8(D_800F5B60_cutsceneReq.scene);
@@ -159,17 +159,17 @@ void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c) {
     ((TilePrim *)p)->xy = 0;
     ((TilePrim *)p)->wh = (a << 16) | 0x180;
     addp(ot, p);
-    p += 16;
+    p += sizeof(TilePrim);
     *(u32 *)&((TilePrim *)p)->r = col;
     ((TilePrim *)p)->len = 3;
     ((TilePrim *)p)->code = 0x62;
     ((TilePrim *)p)->xy = (0x100 - b) << 16;
     ((TilePrim *)p)->wh = (b << 16) | 0x180;
     addp(ot, p);
-    p += 16;
+    p += sizeof(TilePrim);
     setlen(p, 1);
     ((DR_TPAGE *)p)->code[0] = 0xE1000240;
     addp(ot, p);
-    p += 8;
+    p += sizeof(DR_TPAGE);
     D_800EC410_game.prim = p;
 }

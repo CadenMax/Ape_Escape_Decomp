@@ -64,16 +64,25 @@ unsigned char *Str_Nth_800833CC(unsigned char *s, int n);
 void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n);
 extern void Pause_DrawWindow_80081FAC(s32, s32, s32, s32);
 extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
-extern void Pause_DrawCursor_800821B0(s32, s32, s32);
-extern void Text_SetPos_8008DE90(s32, s32);
-extern void Text_Print_8008DEA8(u8 *);
+extern u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width);
+extern void Text_SetPos_8008DE90(s16 x, s16 y);
+extern void Text_Print_8008DEA8(void *s);
 extern s32 Sound_SetStereo_80087D3C(s32);
 extern s32 Sound_SetVolume_800863BC(s32, s32);
-extern void Sound_ResetVolume_80086500(s32);
+extern s32 Sound_ResetVolume_80086500(s32 apply);
 extern void Sound_GetVolume_8008658C(void *);
 extern void Pause_DrawLabels_80081DE8(void);
 
 static inline void addp5(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    DR_TPAGE *tpage;
+    PolyG4 *polyG4;
+    Sprt *sprt;
+    Sprt16 *sprt16;
+} PacketCursor;
 
 void Pause_OptionsInit_80082E10(void) {
     D_800BF050_pauseOptions.sel = 0;
@@ -85,7 +94,7 @@ void Pause_OptionsInit_80082E10(void) {
 s32 Pause_OptionsScreen_80082E3C(void) {
     s32 sel = D_800BF050_pauseOptions.sel;
     u32 *ot = D_800EC410_game.ot;
-    u8 *p;
+    PacketCursor p;
     u32 t;
     s32 i;
     u32 btn;
@@ -94,44 +103,44 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     s32 t2;
 
     Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x130, 0xB0);
-    p = D_800EC410_game.prim;
-    ((Sprt *)p)->len = 4;
-    ((Sprt *)p)->code = 0x65;
+    p.b = D_800EC410_game.prim;
+    p.sprt->len = 4;
+    p.sprt->code = 0x65;
     t = (D_800EC410_game.frame >> 2) % 3;
 
     if (sel < 5) {
-        ((Sprt *)p)->x = 0x1C;
-        ((Sprt *)p)->y = sel * 26 - (t - 0x1C);
+        p.sprt->x = 0x1C;
+        p.sprt->y = sel * 26 - (t - 0x1C);
     } else {
-        ((Sprt *)p)->x = 0xDC;
-        ((Sprt *)p)->y = 0x9E - t;
+        p.sprt->x = 0xDC;
+        p.sprt->y = 0x9E - t;
     }
 
-    ((Sprt *)p)->uvclut = D_800B2918_optionsCursorUV;
-    ((Sprt *)p)->w = 0x20;
-    ((Sprt *)p)->h = 0x20;
-    addPrim24(ot, p);
-    p += 0x14;
+    p.sprt->uvclut = D_800B2918_optionsCursorUV;
+    p.sprt->w = 0x20;
+    p.sprt->h = 0x20;
+    addPrim24(ot, p.b);
+    p.sprt++;
 
     for (i = 0; i < 5; i++) {
-        ((Sprt16 *)p)->len = 3;
-        ((Sprt16 *)p)->code = 0x7D;
-        ((Sprt16 *)p)->x = 0x34;
-        ((Sprt16 *)p)->y = 0x34 + i * 26;
-        ((Sprt16 *)p)->uvclut = D_800B2900_optionsIconUVs[i];
-        addPrim24(ot, p);
-        p += 0x10;
+        p.sprt16->len = 3;
+        p.sprt16->code = 0x7D;
+        p.sprt16->x = 0x34;
+        p.sprt16->y = 0x34 + i * 26;
+        p.sprt16->uvclut = D_800B2900_optionsIconUVs[i];
+        addPrim24(ot, p.b);
+        p.sprt16++;
     }
 
-    D_800EC410_game.prim = p;
+    D_800EC410_game.prim = p.b;
     Pause_DrawVolumeBar_800833FC(0xA8, 0x68, D_800BF050_pauseOptions.bgmVol);
     Pause_DrawVolumeBar_800833FC(0xA8, 0x82, D_800BF050_pauseOptions.seVol);
-    p = D_800EC410_game.prim;
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE100023A;
-    addPrim24(ot, p);
-    p += 8;
-    D_800EC410_game.prim = p;
+    p.b = D_800EC410_game.prim;
+    setlen(p.b, 1);
+    p.tpage->code[0] = 0xE100023A;
+    addPrim24(ot, p.b);
+    p.tpage++;
+    D_800EC410_game.prim = p.b;
 
     for (i = 0; i < 5; i++) {
         Font_DrawString_8008231C(Str_Nth_800833CC(D_800B2924_optionsStrings, i), 0x54, 0x34 + i * 26, 2);
@@ -275,7 +284,7 @@ unsigned char *Str_Nth_800833CC(unsigned char *s, int n) {
 }
 
 void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n) {
-    u8 *p = D_800EC410_game.prim;
+    PacketCursor p;
     u32 *ot = D_800EC410_game.ot;
     s32 i;
     s32 ty;
@@ -283,21 +292,22 @@ void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n) {
     s32 c0;
     u32 *uv = D_800B291C_volumeBarUVs;
 
-    ((Sprt16 *)p)->len = 3;
-    ((Sprt16 *)p)->code = 0x7D;
-    ((Sprt16 *)p)->uvclut = uv[0];
-    ((Sprt16 *)p)->x = x - 8;
-    ((Sprt16 *)p)->y = y;
-    addp5(ot, p);
-    p += 16;
-    ((Sprt16 *)p)->len = 3;
-    ((Sprt16 *)p)->code = 0x7D;
-    ((Sprt16 *)p)->uvclut = uv[1];
+    p.b = D_800EC410_game.prim;
+    p.sprt16->len = 3;
+    p.sprt16->code = 0x7D;
+    p.sprt16->uvclut = uv[0];
+    p.sprt16->x = x - 8;
+    p.sprt16->y = y;
+    addp5(ot, p.b);
+    p.sprt16++;
+    p.sprt16->len = 3;
+    p.sprt16->code = 0x7D;
+    p.sprt16->uvclut = uv[1];
 
-    ((Sprt16 *)p)->x = x + 0x86;
-    ((Sprt16 *)p)->y = y;
-    addp5(ot, p);
-    p += 16;
+    p.sprt16->x = x + 0x86;
+    p.sprt16->y = y;
+    addp5(ot, p.b);
+    p.sprt16++;
     x += 6;
 
     for (i = 0; i < n; i += 8) {
@@ -305,24 +315,24 @@ void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n) {
         c0 = 0xFFFF - (i << 9);
         ty = (i >> 3) - 15;
         ty = y - ty;
-        ((PolyG4 *)p)->rgb1 = 0xFFFF - ((i + 7) << 9);
-        ((PolyG4 *)p)->rgb3 = 0xFFFF - ((i + 7) << 9);
-        ((PolyG4 *)p)->x0 = x;
-        ((PolyG4 *)p)->y0 = ty;
-        ((PolyG4 *)p)->x2 = x;
-        ((PolyG4 *)p)->y2 = t;
-        ((PolyG4 *)p)->rgb0 = c0;
-        ((PolyG4 *)p)->rgb2 = 0xFFFF - (i << 9);
-        ((PolyG4 *)p)->x1 = x + 7;
-        ((PolyG4 *)p)->y1 = ty;
-        ((PolyG4 *)p)->x3 = x + 7;
-        ((PolyG4 *)p)->y3 = t;
-        ((PolyG4 *)p)->len = 8;
-        p[7] = 0x38;
-        addp5(ot, p);
-        p += 0x24;
+        p.polyG4->rgb1 = 0xFFFF - ((i + 7) << 9);
+        p.polyG4->rgb3 = 0xFFFF - ((i + 7) << 9);
+        p.polyG4->x0 = x;
+        p.polyG4->y0 = ty;
+        p.polyG4->x2 = x;
+        p.polyG4->y2 = t;
+        p.polyG4->rgb0 = c0;
+        p.polyG4->rgb2 = 0xFFFF - (i << 9);
+        p.polyG4->x1 = x + 7;
+        p.polyG4->y1 = ty;
+        p.polyG4->x3 = x + 7;
+        p.polyG4->y3 = t;
+        p.polyG4->len = 8;
+        p.b[7] = 0x38;
+        addp5(ot, p.b);
+        p.polyG4++;
         x += 8;
     }
 
-    D_800EC414_gamePrim = p;
+    D_800EC414_gamePrim = p.b;
 }

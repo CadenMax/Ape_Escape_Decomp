@@ -153,25 +153,6 @@ typedef struct {
     s32 moveY;                          // CollisionShape.moveY
 } GatherPos;
 
-// The probes D_800B2190_collisionProbes as Collision_OffsetProbes_8007343C writes them (halfwords).
-typedef struct {
-    u8 pad0[0x14];
-    u16 probe1Z;                        // probe 1 z
-    u8 pad16[0x20 - 0x16];
-    u16 probe2X;                        // probe 2 x
-    u8 pad22[0x24 - 0x22];
-    u16 probe2Z;                        // probe 2 z
-    u8 pad26[0x30 - 0x26];
-    u16 probe3X;                        // probe 3 x
-    u8 pad32[0x44 - 0x32];
-    u16 probe4Z;                        // probe 4 z
-    u8 pad46[0x50 - 0x46];
-    u16 probe5X;                        // probe 5 x
-    u8 pad52[0x54 - 0x52];
-    u16 probe5Z;                        // probe 5 z
-    u8 pad56[0x60 - 0x56];
-    u16 probe6X;                        // probe 6 x
-} ProbeHalves;
 
 // A CollisionShape as Collision_PushOut_800734B0 moves it.
 typedef struct Mover {
@@ -363,24 +344,24 @@ s32 Item_CheckPickup_80078918(s32 arg0, CollisionNode *item);
 void Item_Collect_80078A78(s16 type);
 s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit);
 s32 Collision_FindObjUnder_80079328(struct FindPos *pos, s16 mode);
-extern s32 Sound_PlayLooped_800879B8(s16, s16);
+extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
 extern s32 Collision_OverlapsHeight_800504B0(s32 y, s32 height, s32 objY, s32 objSizeY);
 extern s32 SquareRoot0(s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern s32 printf(char *, ...);
 extern void Sound_PlaySEAt_80087AF8(s32, void *);
-extern void Sound_StopSE_80088144(s32, s16);
+extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
 extern void Player_TryLedgeGrab_80063F24(void);
 extern void func_8013FB20(s32);
-extern void Sound_SetLoopsAudible_80086860(s32);
-extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, SoundPos *);
-extern void Sound_SetSEPitch_80087D00(s32, s16, s16);
+extern s32 Sound_SetLoopsAudible_80086860(s32 audible);
+extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
+extern s32 Sound_SetSEPitch_80087D00(s32 arg0, s16 handle, s16 pitch);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Player_SetState_80064268(s32 arg0);
-extern void Sound_PlaySE_800878D0(s32);
-extern void Cd_PlayXA_80011F6C(s32);
+extern s32 Sound_PlaySE_800878D0(s32 id);
+extern s32 Cd_PlayXA_80011F6C(s32 track);
 extern void RCCar_Remove_8009954C(void);
 extern void Player_Damage_8005E720(s32);
 extern GroundNode *Ground_FindNode_8004F708(CollisionProbe *);
@@ -389,7 +370,7 @@ extern s32 (*D_800B21E8_objShapeFns[])(RoomObj *, s32 *, s32 *);
 extern int abs(int);
 extern s32 Ground_TestShape_8004F8A4(s32 arg0, ShapeBox *arg1, s32 *arg2, s32 *arg3);
 extern s32 Ground_HalfPlaneGate_8004FF40(ShapeBox *, CollisionPos *);
-extern void Player_SetClimb_80066E88(s32, s32, s32, s32, s32, s32);
+extern void Player_SetClimb_80066E88(s16 x, s16 y, s16 z, s16 radius, s32 height, s32 toLedge);
 extern s32 Ground_LyingTubeHeight_800500F8(s16 arg0, s16 *arg1, s32 *arg2, s32 *arg3);
 extern s32 Ground_CurvedRampHeight_8004F9A4(CurvedRampBox *, CollisionPos *, ShapeQuery *, PointXZ *);
 extern void Ground_CurvedRampCentre_8004FE68(CurvedRampBox *, PointXZ *);
@@ -397,7 +378,7 @@ extern void Player_SetSegment_80066EEC(SegmentEnds *arg0, s16 *arg1);
 extern s32 Ground_RampObjHeight_8004F568(RampWallBox *arg0, CollisionPos *arg1);
 extern void VectorNormalS(s32 *, s16 *);
 extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
-extern s32 Collision_ReturnZero_80098400(void);
+extern int Collision_ReturnZero_80098400(void);
 extern s32 RoomObj_SurfaceSoundId_8005BBB8(s32);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
@@ -488,7 +469,7 @@ s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *
 
     node->shape->life = 0;
     type = node->type;
-    if (((u32) (type - 6) < 3U) || ((u32) (type - 0xC) < 6U)) {
+    if (((type - 6) < 3U) || ((type - 0xC) < 6U)) {
         node->shape->life = 1;
     }
 
@@ -518,7 +499,7 @@ CollisionNode *Collision_AllocNode_8007203C(void) {
         }
     }
 
-    return (CollisionNode *)0;
+    return 0;
 }
 
 s32 Collision_Remove_80072078(CollisionShape *shape) {
@@ -730,16 +711,11 @@ s32 Collision_MemoAge_80072448(void) {
 
 s32 Collision_MemoClearSeen_800724B4(void) {
     s32 i;
-    char *entry;
-    char *base;
 
     i = 0xF;
-    base = (char *)D_800BEF60_collisionMemo;
-    entry = base + 0xB4;
     do {
-        *(s16 *)(entry + 8) = 0;
+        D_800BEF60_collisionMemo[i].seen = 0;
         i -= 1;
-        entry -= 0xC;
     } while (i >= 0);
 
     return -1;
@@ -1061,13 +1037,13 @@ s32 Collision_MoveVertical_80072E2C(MoveShape *shape, s32 ownerType, s32 arg2) {
         shape->y = y + (dy + arg2);
     }
 
-    if (shape->y - ((MoveShape *)D_800B2198_collisionPrev)->y < -0xFF) {
-        shape->x = ((MoveShape *)D_800B2198_collisionPrev)->x;
-        shape->y = ((MoveShape *)D_800B2198_collisionPrev)->y;
-        shape->z = ((MoveShape *)D_800B2198_collisionPrev)->z;
+    if (shape->y - D_800B2198_collisionPrev->y < -0xFF) {
+        shape->x = D_800B2198_collisionPrev->x;
+        shape->y = D_800B2198_collisionPrev->y;
+        shape->z = D_800B2198_collisionPrev->z;
         shape->moveZ = 0;
         shape->moveX = 0;
-        shape->moveY = ((MoveShape *)D_800B2198_collisionPrev)->moveY;
+        shape->moveY = D_800B2198_collisionPrev->moveY;
 
         if (ownerType == 1) {
             surface = 0;
@@ -1194,14 +1170,14 @@ s32 Collision_GatherNearby_800730AC(s16 ownerType, GatherPos *pos) {
 
 // Offsets grid probes 1-6 in D_800B2190_collisionProbes (0x10 bytes each) by ±0x200: z of 1 and 4, x of 3 and 6, both of 2 and 5; probes 0 and 7 stay put. Collision_GatherNearby then samples the quadrant's neighbouring cells.
 s32 Collision_OffsetProbes_8007343C(s32 dx, s32 dz) {
-    ((ProbeHalves *)D_800B2190_collisionProbes)->probe1Z = (u16) (((ProbeHalves *)D_800B2190_collisionProbes)->probe1Z + dz);
-    ((ProbeHalves *)D_800B2190_collisionProbes)->probe2Z = (u16) (((ProbeHalves *)D_800B2190_collisionProbes)->probe2Z + dz);
-    ((ProbeHalves *)D_800B2190_collisionProbes)->probe2X = (u16) (((ProbeHalves *)D_800B2190_collisionProbes)->probe2X + dx);
-    ((ProbeHalves *)D_800B2190_collisionProbes)->probe3X = (u16) (((ProbeHalves *)D_800B2190_collisionProbes)->probe3X + dx);
-    ((ProbeHalves *)D_800B2190_collisionProbes)->probe4Z = (u16) (((ProbeHalves *)D_800B2190_collisionProbes)->probe4Z + dz);
-    ((ProbeHalves *)D_800B2190_collisionProbes)->probe5Z = (u16) (((ProbeHalves *)D_800B2190_collisionProbes)->probe5Z + dz);
-    ((ProbeHalves *)D_800B2190_collisionProbes)->probe5X = (u16) (((ProbeHalves *)D_800B2190_collisionProbes)->probe5X + dx);
-    ((ProbeHalves *)D_800B2190_collisionProbes)->probe6X = (u16) (((ProbeHalves *)D_800B2190_collisionProbes)->probe6X + dx);
+    D_800B2190_collisionProbes[1].z += dz;
+    D_800B2190_collisionProbes[2].z += dz;
+    D_800B2190_collisionProbes[2].x += dx;
+    D_800B2190_collisionProbes[3].x += dx;
+    D_800B2190_collisionProbes[4].z += dz;
+    D_800B2190_collisionProbes[5].z += dz;
+    D_800B2190_collisionProbes[5].x += dx;
+    D_800B2190_collisionProbes[6].x += dx;
     return 0;
 }
 
@@ -1237,9 +1213,9 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
             continue;
         }
 
-        ((s32 *)D_800B2194_collisionPos)[0] = o->x + acc[0];
-        { s32 *t = ((s32 *)D_800B2194_collisionPos) + 1; *t = o->y + o->vy + acc[1]; }
-        ((s32 *)D_800B2194_collisionPos)[2] = o->z + acc[2];
+        *(long *)&D_800B2194_collisionPos->x = o->x + acc[0];
+        { s32 *t = &D_800B2194_collisionPos->y; *t = o->y + o->vy + acc[1]; }
+        D_800B2194_collisionPos->z = o->z + acc[2];
         q[1] = (s16)D_800B2190_collisionProbes[i].node->shape;
         fp1 = (s32 (**)(CollisionProbe *, s32 *, s32 *))((u8 *)D_800B21C0_gridShapeFns + ((D_800B2190_collisionProbes[i].node->shape & 0xF000) >> 10));
         *(s32 *)res = 0;
@@ -1280,10 +1256,10 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
             continue;
         }
 
-        (*(u16 *)&D_800B21A4_collisionObjTests)++;
-        ((s32 *)D_800B2194_collisionPos)[0] = o->x + acc[0];
-        { s32 *t = ((s32 *)D_800B2194_collisionPos) + 1; *t = o->y + o->vy + acc[1]; }
-        ((s32 *)D_800B2194_collisionPos)[2] = o->z + acc[2];
+        D_800B21A4_collisionObjTests++;
+        *(long *)&D_800B2194_collisionPos->x = o->x + acc[0];
+        { s32 *t = &D_800B2194_collisionPos->y; *t = o->y + o->vy + acc[1]; }
+        D_800B2194_collisionPos->z = o->z + acc[2];
         q[1] = D_800EC410_game.roomObjs[i].shape;
         fp2 = (s32 (**)(RoomObj *, s32 *, s32 *))((u8 *)D_800B21E8_objShapeFns + ((D_800EC410_game.roomObjs[i].shape & 0xF000) >> 10));
         res->r0 = 0;
@@ -1298,7 +1274,7 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
         }
 
         if (z < res->r3 &&
-            Collision_TopInOrSpansHeight_80073A5C(((s32 *)D_800B2194_collisionPos)[1], o->height, D_800EC410_game.roomObjs[i].y + res->r4, D_800EC410_game.roomObjs[i].sizeY + res->r5)) {
+            Collision_TopInOrSpansHeight_80073A5C(D_800B2194_collisionPos->y, o->height, D_800EC410_game.roomObjs[i].y + res->r4, D_800EC410_game.roomObjs[i].sizeY + res->r5)) {
             o->vy += res->r3;
         } else {
             acc[0] += res->r0;
@@ -1935,23 +1911,23 @@ s32 Collision_ShapeLyingTube_80075AA0(LyingTubeBox *cyl, ShapeQueryHalves *shape
     s16 i;
 
     type = shape->subShape;
-    d[0] = ((s32 *)D_800B2194_collisionPos)[0] - cyl->x;
-    d[1] = ((s32 *)D_800B2194_collisionPos)[1] - shape->height - cyl->y;
-    d[2] = ((s32 *)D_800B2194_collisionPos)[2] - cyl->z;
+    d[0] = D_800B2194_collisionPos->x - cyl->x;
+    d[1] = D_800B2194_collisionPos->y - shape->height - cyl->y;
+    d[2] = D_800B2194_collisionPos->z - cyl->z;
     Ground_LyingTubeHeight_800500F8(type, &cyl->sizeX, d, r1);
-    d[0] = ((s32 *)D_800B2194_collisionPos)[0] - cyl->x;
-    d[1] = ((s32 *)D_800B2194_collisionPos)[1] - cyl->y;
-    d[2] = ((s32 *)D_800B2194_collisionPos)[2] - cyl->z;
+    d[0] = D_800B2194_collisionPos->x - cyl->x;
+    d[1] = D_800B2194_collisionPos->y - cyl->y;
+    d[2] = D_800B2194_collisionPos->z - cyl->z;
     Ground_LyingTubeHeight_800500F8(type, &cyl->sizeX, d, r0);
 
     if (type == 0x53) {
-        d[0] = ((s32 *)D_800B2194_collisionPos)[0] - cyl->x;
-        d[1] = ((s32 *)D_800B2194_collisionPos)[1] - shape->height - cyl->y;
-        d[2] = ((s32 *)D_800B2194_collisionPos)[2] - cyl->z;
+        d[0] = D_800B2194_collisionPos->x - cyl->x;
+        d[1] = D_800B2194_collisionPos->y - shape->height - cyl->y;
+        d[2] = D_800B2194_collisionPos->z - cyl->z;
         a = SquareRoot0(d[1] * d[1] + d[2] * d[2]);
-        d[0] = ((s32 *)D_800B2194_collisionPos)[0] - cyl->x;
-        d[1] = ((s32 *)D_800B2194_collisionPos)[1] - cyl->y;
-        d[2] = ((s32 *)D_800B2194_collisionPos)[2] - cyl->z;
+        d[0] = D_800B2194_collisionPos->x - cyl->x;
+        d[1] = D_800B2194_collisionPos->y - cyl->y;
+        d[2] = D_800B2194_collisionPos->z - cyl->z;
         b = SquareRoot0(d[1] * d[1] + d[2] * d[2]);
         if (cyl->sizeZ - 0xC0 < a || cyl->sizeZ - 0xC0 < b) {
             // goto copy: the three misses share the fallback to the lying-cylinder test at the end; a copy of it at each miss changes the code; needed for the byte match
@@ -1959,37 +1935,37 @@ s32 Collision_ShapeLyingTube_80075AA0(LyingTubeBox *cyl, ShapeQueryHalves *shape
         }
 
         r = SquareRoot0((cyl->sizeZ - 0x100) * (cyl->sizeZ - 0x100) - shape->height * shape->height) - 0x40;
-        if (*r0 == *r1 && cyl->z - r < ((s32 *)D_800B2194_collisionPos)[2] && ((s32 *)D_800B2194_collisionPos)[2] < cyl->z + r) {
+        if (*r0 == *r1 && cyl->z - r < D_800B2194_collisionPos->z && D_800B2194_collisionPos->z < cyl->z + r) {
             return 0;
         }
 
-        if (((s32 *)D_800B2194_collisionPos)[2] < cyl->z - r) {
-            push[2] = (cyl->z - r) - ((s32 *)D_800B2194_collisionPos)[2];
-        } else if (cyl->z + r < ((s32 *)D_800B2194_collisionPos)[2]) {
-            push[2] = (cyl->z + r) - ((s32 *)D_800B2194_collisionPos)[2];
+        if (D_800B2194_collisionPos->z < cyl->z - r) {
+            push[2] = (cyl->z - r) - D_800B2194_collisionPos->z;
+        } else if (cyl->z + r < D_800B2194_collisionPos->z) {
+            push[2] = (cyl->z + r) - D_800B2194_collisionPos->z;
         }
     } else if (type == 0x54) {
-        d[0] = ((s32 *)D_800B2194_collisionPos)[0] - cyl->x;
-        d[1] = ((s32 *)D_800B2194_collisionPos)[1] - shape->height - cyl->y;
-        d[2] = ((s32 *)D_800B2194_collisionPos)[2] - cyl->z;
+        d[0] = D_800B2194_collisionPos->x - cyl->x;
+        d[1] = D_800B2194_collisionPos->y - shape->height - cyl->y;
+        d[2] = D_800B2194_collisionPos->z - cyl->z;
         a = SquareRoot0(d[1] * d[1] + d[0] * d[0]);
-        d[0] = ((s32 *)D_800B2194_collisionPos)[0] - cyl->x;
-        d[1] = ((s32 *)D_800B2194_collisionPos)[1] - cyl->y;
-        d[2] = ((s32 *)D_800B2194_collisionPos)[2] - cyl->z;
+        d[0] = D_800B2194_collisionPos->x - cyl->x;
+        d[1] = D_800B2194_collisionPos->y - cyl->y;
+        d[2] = D_800B2194_collisionPos->z - cyl->z;
         b = SquareRoot0(d[1] * d[1] + d[0] * d[0]);
         if (cyl->sizeX - 0xC0 < a || cyl->sizeX - 0xC0 < b) {
             goto copy;
         }
 
         r = SquareRoot0((cyl->sizeX - 0x100) * (cyl->sizeX - 0x100) - shape->height * shape->height) - 0x40;
-        if (*r0 == *r1 && cyl->x - r < ((s32 *)D_800B2194_collisionPos)[0] && ((s32 *)D_800B2194_collisionPos)[0] < cyl->x + r) {
+        if (*r0 == *r1 && cyl->x - r < D_800B2194_collisionPos->x && D_800B2194_collisionPos->x < cyl->x + r) {
             return 0;
         }
 
-        if (((s32 *)D_800B2194_collisionPos)[0] < cyl->x - r) {
-            push[0] = (cyl->x - r) - ((s32 *)D_800B2194_collisionPos)[0];
-        } else if (cyl->x + r < ((s32 *)D_800B2194_collisionPos)[0]) {
-            push[0] = (cyl->x + r) - ((s32 *)D_800B2194_collisionPos)[0];
+        if (D_800B2194_collisionPos->x < cyl->x - r) {
+            push[0] = (cyl->x - r) - D_800B2194_collisionPos->x;
+        } else if (cyl->x + r < D_800B2194_collisionPos->x) {
+            push[0] = (cyl->x + r) - D_800B2194_collisionPos->x;
         }
     } else {
         goto copy;
@@ -1999,7 +1975,7 @@ s32 Collision_ShapeLyingTube_80075AA0(LyingTubeBox *cyl, ShapeQueryHalves *shape
         if (*r1 > 0) {
             // do/while(0): its loop weighting tips the register allocation (shape/push/r0 get s8/s7/s4); needed for the byte match
             do {
-            push[3] = cyl->y + *r0 - (((s32 *)D_800B2194_collisionPos)[1] - shape->height);
+            push[3] = cyl->y + *r0 - (D_800B2194_collisionPos->y - shape->height);
             push[4] = *r0;
             push[5] = abs(*r0);
             } while (0);
@@ -2373,8 +2349,8 @@ s32 Collision_ShapeCurvedRamp_80076B28(CurvedRampBox *ramp, ShapeQuery *query, S
         }
     }
 
-    ((s32 *)out)[0] = centre.x + nx - D_800B2194_collisionPos->x;
-    ((s32 *)out)[2] = centre.z + nz - D_800B2194_collisionPos->z;
+    *(long *)&out->x = centre.x + nx - D_800B2194_collisionPos->x;
+    out->z = centre.z + nz - D_800B2194_collisionPos->z;
     return 1;
 }
 
@@ -2417,15 +2393,15 @@ s32 Collision_ShapeSegment_80076EE0(SegmentEnds *seg, ShapeQuery *body, s32 *unu
     cy = seg->y1 + (seg->y0 - seg->y1) / 2;
     hz = (seg->z0 - seg->z1) / 2;
     cz = seg->z1 + hz;
-    y = ((s32 *)D_800B2194_collisionPos)[1] - body->height + 0x40;
+    y = D_800B2194_collisionPos->y - body->height + 0x40;
     if (y < cy - 0x40 || cy + 0x40 < y) {
         return 0;
     }
 
     if (seg->x0 == seg->x1) {
         limB = (seg->z1 - seg->z0 < 0) ? hz : (seg->z1 - seg->z0) / 2;
-        ax = (((s32 *)D_800B2194_collisionPos)[0] - cx >= 0) ? (u16)((s32 *)D_800B2194_collisionPos)[0] - cx : cx - (u16)((s32 *)D_800B2194_collisionPos)[0];
-        az = (((s32 *)D_800B2194_collisionPos)[2] - cz >= 0) ? (u16)((s32 *)D_800B2194_collisionPos)[2] - cz : cz - (u16)((s32 *)D_800B2194_collisionPos)[2];
+        ax = (D_800B2194_collisionPos->x - cx >= 0) ? D_800B2194_collisionPos->x - cx : cx - D_800B2194_collisionPos->x;
+        az = (D_800B2194_collisionPos->z - cz >= 0) ? D_800B2194_collisionPos->z - cz : cz - D_800B2194_collisionPos->z;
         if (ax <= limA && az <= limB) {
             Player_SetSegment_80066EEC(seg, &seg->x1);
             D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
@@ -2435,8 +2411,8 @@ s32 Collision_ShapeSegment_80076EE0(SegmentEnds *seg, ShapeQuery *body, s32 *unu
         return 0;
     } else if (seg->z0 == seg->z1) {
         limA = (seg->x1 - seg->x0 < 0) ? hx : (seg->x1 - seg->x0) / 2;
-        ax = (((s32 *)D_800B2194_collisionPos)[0] - cx >= 0) ? (u16)((s32 *)D_800B2194_collisionPos)[0] - cx : cx - (u16)((s32 *)D_800B2194_collisionPos)[0];
-        az = (((s32 *)D_800B2194_collisionPos)[2] - cz >= 0) ? (u16)((s32 *)D_800B2194_collisionPos)[2] - cz : cz - (u16)((s32 *)D_800B2194_collisionPos)[2];
+        ax = (D_800B2194_collisionPos->x - cx >= 0) ? D_800B2194_collisionPos->x - cx : cx - D_800B2194_collisionPos->x;
+        az = (D_800B2194_collisionPos->z - cz >= 0) ? D_800B2194_collisionPos->z - cz : cz - D_800B2194_collisionPos->z;
         if (ax <= limA && az <= limB) {
             Player_SetSegment_80066EEC(seg, &seg->x1);
             D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
@@ -2450,16 +2426,17 @@ s32 Collision_ShapeSegment_80076EE0(SegmentEnds *seg, ShapeQuery *body, s32 *unu
         sz = (seg->z0 - seg->z1 > 0) ? 1 : -1;
         sgn[1] = sz;
         s = sx * sz;
+        // the second read of x is a plain word read, not the member: the member read would be shared
         if (s > 0) {
-            out[0] = (((s32 *)D_800B2194_collisionPos)[2] + ((s32 *)D_800B2194_collisionPos)[0] - (cz - cx)) / 2;
-            out[1] = (((s32 *)D_800B2194_collisionPos)[2] + ((s32 *)D_800B2194_collisionPos)[0] + (cz - cx)) / 2;
+            out[0] = (D_800B2194_collisionPos->z + D_800B2194_collisionPos->x - (cz - cx)) / 2;
+            out[1] = (D_800B2194_collisionPos->z + *(long *)&D_800B2194_collisionPos->x + (cz - cx)) / 2;
         } else {
-            out[0] = (cz + cx - (((s32 *)D_800B2194_collisionPos)[2] - ((s32 *)D_800B2194_collisionPos)[0])) / 2;
-            out[1] = (cz + cx + (((s32 *)D_800B2194_collisionPos)[2] - ((s32 *)D_800B2194_collisionPos)[0])) / 2;
+            out[0] = (cz + cx - (D_800B2194_collisionPos->z - D_800B2194_collisionPos->x)) / 2;
+            out[1] = (cz + cx + (D_800B2194_collisionPos->z - *(long *)&D_800B2194_collisionPos->x)) / 2;
         }
 
-        dist[0] = SquareRoot0((((s32 *)D_800B2194_collisionPos)[2] - out[1]) * (((s32 *)D_800B2194_collisionPos)[2] - out[1]) +
-                                (((s32 *)D_800B2194_collisionPos)[0] - out[0]) * (((s32 *)D_800B2194_collisionPos)[0] - out[0]));
+        dist[0] = SquareRoot0((D_800B2194_collisionPos->z - out[1]) * (D_800B2194_collisionPos->z - out[1]) +
+                                (D_800B2194_collisionPos->x - out[0]) * (D_800B2194_collisionPos->x - out[0]));
         dist[1] = SquareRoot0((cz - out[1]) * (cz - out[1]) + (cx - out[0]) * (cx - out[0]));
         if (dist[0] > 0x40) {
             return 0;
@@ -2732,28 +2709,28 @@ s32 Collision_RingVsPlayer_80077D78(s32 ownerType, CollisionNode *ring) {
     pos = (s16 *)0x1F8000F0;
 
     for (node = D_800B21B8_collisionHead; node != 0; ) {
-        if (node->type != 1 || (node->shape->contact != 0 && ((u32)node->shape->contact >> 28) != 10)) {
+        if (node->type != 1 || (node->shape->contact != 0 && (node->shape->contact >> 28) != 10)) {
             node = node->next;
             continue;
         }
 
         obj = node->shape;
         Collision_GetCenter_80077C88(node->type, (u16 *)obj, (u16 *)pos);
-        dist = Vec_Length_80046638(pos[0] - ring->shape->x, 0, (s16)(u16)pos[2] - ring->shape->z);
+        dist = Vec_Length_80046638(pos[0] - ring->shape->x, 0, pos[2] - ring->shape->z);
         if (ABS(dist - ring->shape->radius) < ring->shape->height) {
         if (obj->y - obj->height - 0x40 < ring->shape->y && ring->shape->y < obj->y + 0x40) {
             k = ring->shape->attack;
             k <<= 12;
 
             if (Collision_ReturnZero_80098400() == 0) {
-                node->shape->contact = mk(k & 0xFFFF000, ((u16)ring->id & 0xFFF) | 0xB0000000);
+                node->shape->contact = mk(k & 0xFFFF000, (ring->id & 0xFFF) | 0xB0000000);
                 ring->shape->contact = 0x60000000;
 
                 if (ring->owner != 0) {
                     ring->owner->contact = 0x60000000;
                 }
             } else {
-                ring->shape->contact = mk(k & 0xFFFF000, ((u16)node->id & 0xFFF) | 0xB0000000);
+                ring->shape->contact = mk(k & 0xFFFF000, (node->id & 0xFFF) | 0xB0000000);
             }
         }
         }
@@ -2786,7 +2763,7 @@ s32 Collision_SphereVsBodies_80077F48(s32 ownerType, CollisionNode *body) {
         // node->type there; an || test reuses them. Needed for the byte match
         if (node->shape->contact == 0) goto ok;
 
-        if (((u32)node->shape->contact >> 28) == 10) goto ok;
+        if ((node->shape->contact >> 28) == 10) goto ok;
         node = node->next;
         continue;
 ok:
@@ -3071,10 +3048,10 @@ extern Gadgets D_800F51E0_gadgets;
 extern HudPanels D_800F4E70_hudPanels;
 
 extern void Player_AddCookies_8005E7C4(s32);
-extern void Hud_ShowLivesPanel_800956E0(s32, s32);
-extern void StageClock_AddFreeze_8005DDA8(s32);
-extern void Hud_ShowChipCounter_800959A0(s32);
-extern void Save_AddRoomCoin_80084A34(s32);
+extern s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
+extern void StageClock_AddFreeze_8005DDA8(s16 units);
+extern s32 Hud_ShowChipCounter_800959A0(s32 arg0);
+extern void Save_AddRoomCoin_80084A34(u16 room);
 
 void Item_Collect_80078A78(s16 type) {
     s32 snd;
@@ -3189,9 +3166,9 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
 
     mode = queryCode >> 16;
     res = -1;
-    ((s32 *)D_800B2194_collisionPos)[0] = pos[0];
-    ((s32 *)D_800B2194_collisionPos)[1] = pos[1];
-    ((s32 *)D_800B2194_collisionPos)[2] = pos[2];
+    *(long *)&D_800B2194_collisionPos->x = pos[0];
+    D_800B2194_collisionPos->y = pos[1];
+    D_800B2194_collisionPos->z = pos[2];
     *hit = 0;
     d[0] = pos[3];
     d[2] = pos[4];
@@ -3202,7 +3179,7 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
         }
 
         d[1] = (s16)D_800B2190_collisionProbes[i].node->shape;
-        k = (u16)D_800B2190_collisionProbes[i].node->shape;
+        k = D_800B2190_collisionProbes[i].node->shape;
         r[0] = 0;
         r[5] = 0;
         r[4] = 0;
@@ -3241,7 +3218,7 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
         }
 
         *D_800B219C_collisionObj = g->roomObjs[i];
-        d[1] = (u16)D_800B219C_collisionObj->shape;
+        d[1] = D_800B219C_collisionObj->shape;
         k2 = D_800B219C_collisionObj->shape;
         r[0] = 0;
         r[5] = 0;
@@ -3449,9 +3426,9 @@ s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
                 continue;
             }
 
-            ((s32 *)D_800B2194_collisionPos)[0] = pos->x;
-            ((s32 *)D_800B2194_collisionPos)[1] = pos->y;
-            ((s32 *)D_800B2194_collisionPos)[2] = pos->z;
+            *(long *)&D_800B2194_collisionPos->x = pos->x;
+            D_800B2194_collisionPos->y = pos->y;
+            D_800B2194_collisionPos->z = pos->z;
 
             if (Collision_DiagonalDistance_80077518(e->shape, (VECTOR *)D_800B2194_collisionPos, (SVECTOR *)e, (VECTOR *)out) > 0) {
                 continue;
@@ -3471,9 +3448,9 @@ s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
                 continue;
             }
 
-            ((s32 *)D_800B2194_collisionPos)[0] = pos->x;
-            ((s32 *)D_800B2194_collisionPos)[1] = pos->y;
-            ((s32 *)D_800B2194_collisionPos)[2] = pos->z;
+            *(long *)&D_800B2194_collisionPos->x = pos->x;
+            D_800B2194_collisionPos->y = pos->y;
+            D_800B2194_collisionPos->z = pos->z;
 
             if (Ground_TestShape_8004F8A4(e->shape & 0xFF, (ShapeBox *)e, (s32 *)D_800B2194_collisionPos, r) == 0) {
                 continue;

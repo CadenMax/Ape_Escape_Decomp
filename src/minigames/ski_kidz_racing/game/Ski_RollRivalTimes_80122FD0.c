@@ -18,7 +18,7 @@ extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179C48_timeFlash[];
 extern s16 D_80179D58_gridOrder[];
 extern s32 Ski_Rand_8011EF80(void);
-extern s32 Ski_CompareTime_8011ED9C(Pair *, Pair *);
+extern s16 Ski_CompareTime_8011ED9C(Pair *a, Pair *b);
 
 void Ski_RollRivalTimes_80122FD0(void) {
     s16 i;
@@ -66,7 +66,7 @@ void Ski_RollRivalTimes_80122FD0(void) {
             }
         }
 
-        if ((s16)Ski_CompareTime_8011ED9C(&D_80179D68_fastestLapTimes[D_8014043A_course], &D_80179BB8_racerTimes[i]) > 0) {
+        if (Ski_CompareTime_8011ED9C(&D_80179D68_fastestLapTimes[D_8014043A_course], &D_80179BB8_racerTimes[i]) > 0) {
             D_80179D68_fastestLapTimes[D_8014043A_course] = D_80179BB8_racerTimes[i];
             D_801404D8_fastestLapHolders[D_8014043A_course] = i;
         }
@@ -79,7 +79,7 @@ void Ski_RollRivalTimes_80122FD0(void) {
         for (j = i + 1; j < 5; j++) {
             ip = &D_80179D38_rankOrder[i];
             jp = &D_80179D38_rankOrder[j];
-            if ((s16)Ski_CompareTime_8011ED9C(&D_80179BB8_racerTimes[*ip], &D_80179BB8_racerTimes[*jp]) > 0) {
+            if (Ski_CompareTime_8011ED9C(&D_80179BB8_racerTimes[*ip], &D_80179BB8_racerTimes[*jp]) > 0) {
                 tmp = *ip;
                 *ip = *jp;
                 *jp = tmp;

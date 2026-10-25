@@ -188,9 +188,9 @@ extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern s32 ratan2(s32 arg0, s32 arg1);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void Player_SetSegment_80066EEC(PathStepObj *, s16 *);
-extern void Player_SetClimb_80066E88(s32, s32, s32, s32, s32, s32);
+extern void Player_SetClimb_80066E88(s16 x, s16 y, s16 z, s16 radius, s32 height, s32 toLedge);
 extern void func_8013FC18(s16, s16);
-extern void Camera_MoveCurrent_800476B0(s16, s16, s16);
+extern void Camera_MoveCurrent_800476B0(s32 dx, s32 dy, s32 dz);
 extern void Player_SetState_80064268(s32);
 extern int abs(int);
 
@@ -316,9 +316,9 @@ s16 RoomObj_AreaMask_80088ACC(RoomObj *obj) {
     xp = x + dx;
     zp = z + dz;
     ret = RoomObj_QuadrantBit_80088A94(xp, zp);
-    ret |= RoomObj_QuadrantBit_80088A94((s16)(x - dx), zp);
-    ret |= RoomObj_QuadrantBit_80088A94((s16)(x - dx), (s16)(z - dz));
-    ret |= RoomObj_QuadrantBit_80088A94(xp, (s16)(z - dz));
+    ret |= RoomObj_QuadrantBit_80088A94((x - dx), zp);
+    ret |= RoomObj_QuadrantBit_80088A94((x - dx), (z - dz));
+    ret |= RoomObj_QuadrantBit_80088A94(xp, (z - dz));
     return ret;
 }
 
@@ -392,7 +392,7 @@ s32 RoomObjKind00_Fall_80088E58(RoomObj *obj) {
         }
 
         t = --obj->unk32;
-        d = (1 - (s16)(t % 2) * 2) * 32;
+        d = (1 - (t % 2) * 2) * 32;
 
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].posY += d;
@@ -830,7 +830,7 @@ s32 RoomObjKind08_PathStep_80089E4C(PathStepObj *obj, s16 id) {
         D_800B4E24_roomModels[obj->model].posY = y;
         D_800B4E24_roomModels[obj->model].posZ = z;
 
-        if ((*D_800B4E24_roomModels[obj->model].model & 0xF) == 3) {
+        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == 3) {
             if (type == 8) {
                 r.vx = (-node->unk6 / 100 << 12) / 360;
                 r.vy = (-node->unk8 / 100 << 12) / 360;
@@ -1179,7 +1179,7 @@ s32 RoomObj_SpinModel_8008B140(RoomObj *a) {
     RoomModel *n;
 
     n = D_800B4E24_roomModels;
-    if ((*n[a->model].model & 0xF) != 3) {
+    if ((n[a->model].model->flags & 0xF) != 3) {
         return -1;
     }
 

@@ -37,8 +37,8 @@ extern u32 D_80155940_terrainFogColors[][64];
 extern s16 D_8014039E_geomScreen;
 extern s32 D_80140398_terrainPrimIdx;
 extern u32 *D_80140388_terrainPrims;
-extern u8 *D_801403A4_curOt;
-extern void AddPrim(u8 *, PolyGT4 *);
+extern u32 *D_801403A4_curOt;
+extern void AddPrim(u32 *, PolyGT4 *);
 
 void Ski_DrawTerrainLod1_8010BBA8(s16 x, s16 y) {
     SVECTOR v[4];
@@ -50,7 +50,7 @@ void Ski_DrawTerrainLod1_8010BBA8(s16 x, s16 y) {
     u8 *row1;
     SPEnt *e;
     PolyGT4 *pk;
-    u8 *t;
+    u32 *t;
     u16 uv;
     s16 xi;
 
@@ -97,7 +97,7 @@ void Ski_DrawTerrainLod1_8010BBA8(s16 x, s16 y) {
     } while (j < 9);
 
     e = (SPEnt *)0x1F800000;
-    t = D_801403A4_curOt + 0x1004;
+    t = D_801403A4_curOt + 0x401;
     j = 0;
     do {
         row0 = D_801458C0_terrainShades[(y + j + 0x80) & 0xFF];
@@ -128,7 +128,7 @@ void Ski_DrawTerrainLod1_8010BBA8(s16 x, s16 y) {
                 pk->uv2 = uv + 0x2000;
                 pk->uv3 = uv + 0x2020;
                 pk->len = 0xC;
-                AddPrim(t - ((e[0].z + e[4].z) >> 1) * 4, pk);
+                AddPrim(t - ((e[0].z + e[4].z) >> 1), pk);
             }
 
             e++;

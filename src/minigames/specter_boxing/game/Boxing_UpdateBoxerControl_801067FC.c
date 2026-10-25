@@ -451,7 +451,7 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
         o->pose[7].vy += y2 / 4;
     }
 
-    if ((s16)(b ^ ee) >= 0) {
+    if ((b ^ ee) >= 0) {
         p = b;
 
         if (b >= 0) {

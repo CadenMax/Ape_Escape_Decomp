@@ -17,8 +17,8 @@ void Zako_Generator1Spawn_800576A8(s32 type, s32 genX, s32 genZ) {
     s16 angle;
     s32 dist;
 
-    x = (s16) genX;
-    z = (s16) genZ;
+    x = genX;
+    z = genZ;
 
     if (Math_InSquareXZ_80056E9C(D_800EC2A0_player.posX - x, D_800EC2A0_player.posZ - z, D_800E6A20_zako[D_800E7860_zakoGen.slot].searchRadius) != 0) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;

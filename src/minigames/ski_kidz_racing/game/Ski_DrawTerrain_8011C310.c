@@ -14,7 +14,7 @@ typedef struct {
 extern u16 D_801403F8_raceFlags;
 extern s16 D_8014039E_geomScreen;
 extern s16 D_801403D0_bufIdx;
-extern u8 *D_801403A4_curOt;
+extern u32 *D_801403A4_curOt;
 extern s32 D_80140358_camX;
 extern s32 D_80140360_camZ;
 extern s32 D_80140398_terrainPrimIdx;
@@ -31,7 +31,7 @@ extern u16 D_80140530_terrainBlockAvg[32][32];
 extern u8 D_80173E00_cellShapePrimBufs[];
 
 extern s16 Ski_Atan2_8011DD7C(s32, s32);
-extern void AddPrim(u8 *, void *);
+extern void AddPrim(u32 *, void *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void SetGeomScreen(s32);
@@ -59,7 +59,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     s16 j;
     s16 span;
     s16 ang;
-    u8 *ot;
+    u32 *ot;
     s16 hi;
     s16 lo;
     Panel *pn;

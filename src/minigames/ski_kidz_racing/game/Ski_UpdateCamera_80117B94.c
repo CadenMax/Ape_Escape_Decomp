@@ -44,8 +44,8 @@ extern s16 D_8013906C_sinTable[];
 extern VECTOR D_80173DA0_crossVec;
 extern VECTOR D_80173DB0_crossNormal;
 
-extern s32 Ski_GetTerrainHeight_80117324(s32, s32);
-extern s32 Ski_Atan2_8011DD7C(s32, s32);
+extern s32 Ski_GetTerrainHeight_80117324(s16 px, s16 pz);
+extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 extern void VectorNormal(VECTOR *, VECTOR *);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
@@ -230,7 +230,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         if (mode != D_8014048C_camMode) {
             // do/while (0): keeps the camPitch store ahead of the p->dx/p->dz loads; needed for the byte match
             do { D_80140368_camPitch = 0x3000; } while (0);
-            D_80140448_camHeading = (0x800 - (s16)Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
+            D_80140448_camHeading = (0x800 - Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
         }
 
         D_8014039E_geomScreen = 0x1C0;
@@ -267,7 +267,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             r.vz = D_801403CC_camDist;
             ApplyMatrix(&D_80142C08_viewMatrix, &r, &v);
             // do/while (0): keeps this group as its own scheduling block; needed for the byte match
-            do { t = Ski_GetTerrainHeight_80117324((s16)(x / 1024 - v.vx), (s16)(z / 1024 - v.vz)); want = y - 0x1000; t = want - t; } while (0);
+            do { t = Ski_GetTerrainHeight_80117324((x / 1024 - v.vx), (z / 1024 - v.vz)); want = y - 0x1000; t = want - t; } while (0);
             if (t < 0) {
                 t = 0;
             }
@@ -331,7 +331,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             do { do { do { ey += (y - ey) / 2; } while (0); } while (0); } while (0);
             do { ez += (z - ez) / 2; } while (0);
             {
-                s32 t = Ski_GetTerrainHeight_80117324((s16)(ex >> 10), (s16)(ez >> 10)) - 0x10000;
+                s32 t = Ski_GetTerrainHeight_80117324((ex >> 10), (ez >> 10)) - 0x10000;
                 if (t < ey) {
                     ey = t;
                 }
@@ -346,7 +346,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             do { ey -= (y - ey) / 2; } while (0);
             ez -= (z - ez) / 2;
             {
-                s32 t = Ski_GetTerrainHeight_80117324((s16)(ex >> 10), (s16)(ez >> 10)) - 0x10000;
+                s32 t = Ski_GetTerrainHeight_80117324((ex >> 10), (ez >> 10)) - 0x10000;
                 if (t < ey) {
                     ey = t;
                 }
@@ -355,7 +355,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         case 4:
             x = ex + (p->dx << 10);
             z = ez + (p->dz << 10);
-            y = Ski_GetTerrainHeight_80117324((s16)(x >> 10), (s16)(z >> 10)) - ((p->heights & 0xFF00) << 4);
+            y = Ski_GetTerrainHeight_80117324((x >> 10), (z >> 10)) - ((p->heights & 0xFF00) << 4);
             break;
         }
 
@@ -451,10 +451,10 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         }
         break;
     case 7:
-        if (mode != (u16)D_8014048C_camMode) {
+        if (mode != D_8014048C_camMode) {
             // do/while (0): keeps the camPitch store ahead of the p->dx/p->dz loads; needed for the byte match
             do { D_80140368_camPitch = 0x3000; } while (0);
-            D_80140448_camHeading = (0x800 - (s16)Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
+            D_80140448_camHeading = (0x800 - Ski_Atan2_8011DD7C(p->dx, p->dz)) << 6;
         }
 
         if (active << 16) {
@@ -525,7 +525,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     D_80140360_camZ = z + D_80142C08_viewMatrix.m[2][2] * k / 8;
     }
 
-    if (mode != (u16)D_8014048C_camMode) {
+    if (mode != D_8014048C_camMode) {
         D_801403F8_raceFlags |= 0x200;
     }
 

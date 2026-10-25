@@ -22,7 +22,7 @@ extern void DrawSync_8010886C(s32);
 extern void PutDrawEnv_80108ED0(SubA *);
 extern void PutDispEnv(SubB *);
 extern void DrawOTag_80108E60(void *);
-extern void ClearOTag_80108C90(void *, s32);
+extern u32 *ClearOTag_80108C90(u32 *ot, s32 n);
 
 void Banana_DispFlip_80101368(Struct80101368 *disp) {
     void *ot;

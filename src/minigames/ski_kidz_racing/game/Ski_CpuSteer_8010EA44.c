@@ -7,7 +7,7 @@ extern s16 D_8016F288_cpuThinkOrder[];
 extern s16 D_80179D48_racerCpuTypes[];
 extern s16 D_8014050A_countdown __attribute__((section(".data")));
 extern s16 D_8013906C_sinTable[];
-extern void Ski_CpuSetTargets_8010CD7C(SkiRacer *, s32);
+extern void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type);
 
 void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
     s16 id;

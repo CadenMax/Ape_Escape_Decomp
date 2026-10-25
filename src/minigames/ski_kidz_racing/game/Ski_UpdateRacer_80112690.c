@@ -97,14 +97,14 @@ extern void Ski_ShowBanner_8010A25C(u8 *, s32, s16);
 extern void Ski_CpuSteer_8010EA44(SkiRacer *, s16);
 extern void Ski_PlayRacerSE_8010EE00(SkiRacer *, s16);
 extern s32 Ski_CollideObstacles_80116070(s32, s32, s32, s32, s32, s16 *, SkiRacer *);
-extern s32 Ski_Atan2_8011DD7C(s32, s32);
+extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
 extern void Ski_PlayPlayerSE_8011E8FC(s16, s16);
 extern s16 Ski_CompareTime_8011ED9C(Pair *, Pair *);
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 extern int abs(int);
 extern s16 Ski_Rand_8011EF80(void);
-extern void Ski_AddRumbleLarge_80123688(s16, s16);
-extern void Ski_AddRumbleSmall_801236C8(s16, s16);
+extern void Ski_AddRumbleLarge_80123688(s32 idx, s16 val);
+extern void Ski_AddRumbleSmall_801236C8(s32 idx, s16 val);
 
 #define SIN(a) D_8013906C_sinTable[(a) & 0x3FF]
 #define COS(a) D_8013906C_sinTable[((a) + 0x100) & 0x3FF]
@@ -276,9 +276,9 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         m = Ski_Dist2D_8011EDE0(sx, sy);
 
         if (sy < 0) {
-            a = (s16)Ski_Atan2_8011DD7C(sx, sy) >> 2;
+            a = Ski_Atan2_8011DD7C(sx, sy) >> 2;
         } else {
-            a = (s16)Ski_Atan2_8011DD7C(sx, -sy) >> 2;
+            a = Ski_Atan2_8011DD7C(sx, -sy) >> 2;
         }
 
         if (a & 0x200) {
@@ -300,9 +300,9 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         m = Ski_Dist2D_8011EDE0(rx, ry);
 
         if (ry < 0) {
-            a = (s16)Ski_Atan2_8011DD7C(rx, ry) >> 2;
+            a = Ski_Atan2_8011DD7C(rx, ry) >> 2;
         } else {
-            a = (s16)Ski_Atan2_8011DD7C(rx, -ry) >> 2;
+            a = Ski_Atan2_8011DD7C(rx, -ry) >> 2;
         }
 
         if (a & 0x200) {

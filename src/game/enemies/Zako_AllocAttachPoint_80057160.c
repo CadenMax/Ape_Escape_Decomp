@@ -21,9 +21,9 @@ UnkE78C0 *Zako_AllocAttachPoint_80057160(Zako *z, s16 bone, s16 vertex) {
         p = &D_800E78C0_zakoAttachPoints[D_800E7890_zakoCtl.attachCount];
         p->bone = bone;
         p->vertex = vertex;
-        p->x = (u16)z->posX;
-        p->y = (u16)z->posY;
-        p->z = (u16)z->posZ;
+        p->x = z->posX;
+        p->y = z->posY;
+        p->z = z->posZ;
         D_800E7890_zakoCtl.attachCount++;
         return p;
     }

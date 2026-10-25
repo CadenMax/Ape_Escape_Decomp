@@ -32,31 +32,6 @@ typedef struct { u32 w[4]; } Unk16;
 typedef struct { u8 d[0x20]; } MainModel;
 
 typedef struct {
-    u8 pad0[0x18];
-    u8 isbg;
-    u8 pad19[0x5C - 0x19];
-} DrawEnv;
-
-typedef struct {
-    DrawEnv draw;
-    u8 disp[0x14];
-    u32 ot[0x1001];
-    u8 pad[4];
-} DrawBuf;
-
-typedef struct {
-    u32 frame;
-    u8 *prim;
-    u32 *ot;
-    s32 bufIdx;
-    DrawBuf buf[2];
-    u8 pad8100[0x8108 - 0x8100];
-    u8 stageName[0x10];
-    u8 pad8118[0x8128 - 0x8118];
-    u16 gameMode;
-} GameView;
-
-typedef struct {
     s16 x, y;
     u16 clut, tpage;
     u32 *ot;
@@ -168,7 +143,8 @@ typedef struct {
 
 typedef struct {
     u8 tag[3], len;
-    u32 mode, color;
+    u32 mode;
+    union { u32 w; u8 b[4]; } color;   // byte 3 the GPU code
     s16 x, y;
     u8 u, v;
     u16 clut, w, h;
@@ -176,7 +152,7 @@ typedef struct {
 
 typedef struct {
     u8 tag[3], len;
-    u32 color;
+    union { u32 w; u8 b[4]; } color;   // byte 3 the GPU code
     s16 x, y;
 } Dot;
 
@@ -225,7 +201,7 @@ extern void ClearImage(RECT *, int, int, int);
 extern void DrawSync(int);
 extern void Mem_Init_8008C0FC(void);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void Room_ApplyFog_80032418(void);
 extern void Load_StartList_80011194(void *);
 extern void VSync(s32);
@@ -233,8 +209,8 @@ extern void Vram_MoveList_80069148(void *);
 extern MainModel *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(void *, void *);
 extern void Model_BindRigid_80015D30(void *, void *);
-extern void Player_Init_8003274C(void);
-extern void Matrix_Identity_8004639C(MATRIX *m);
+extern s32 Player_Init_8003274C(void);
+extern void Matrix_Identity_8004639C(void *m);
 extern void DebugText_Reset_8008C470(void);
 extern void Vram_AnimateTextures_80069258(void);
 extern void RotMatrixZ(s32, MATRIX *);
@@ -247,14 +223,14 @@ extern s32 rcos(s32 arg0);
 extern s32 rsin(s32 arg0);
 extern s32 Room_Stage_80010CC0(s32);
 extern void Stage_GetInfo_80097DEC(s32, void *);
-extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
+extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
 extern s32 TimeAttack_RankTimes_80097F40(s32);
 extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s32);
 extern void SetDrawTPage(void *, s32, s32, s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern void Save_StoreStageCursor_80095F2C(void);
+extern s32 Save_StoreStageCursor_80095F2C(void);
 extern void RotMatrix(void *a, MATRIX *m);
 extern void CompMatrix(MATRIX *a, MATRIX *b, MATRIX *c);
 extern void Model_EmitPrims_800180D8(void *a, void *b, MATRIX *c);
@@ -265,7 +241,7 @@ extern void DebugText_SetPos_8008C4A0(s32, s32);
 extern void DebugText_Printf_8008C7D0();
 extern s32 LevelSelect_EntryKind_80097798(s32, s32);
 // Called through a cast where the bytes need it: calls that pass s32 where it takes s8.
-extern s32 Save_StageStatus_80096660(s8);
+extern s32 Save_StageStatus_80096660(s32 level);
 extern s32 Save_RaceFlags_80096590(s32);
 extern s32 Save_StageCoins_80098090(s32);
 extern void VectorNormal(VECTOR *, VECTOR *);
@@ -354,9 +330,9 @@ s32 LevelSelect_Main_8013606C(void) {
     LevelSelect_ClearScreen_80136000();
     D_80139CD0_textCursor.clut = 0x3F63;
     D_80139CD0_textCursor.tpage = 0x26;
-    ((GameView *)&D_800EC410_game)->buf[1].draw.isbg = 1;
-    ((GameView *)&D_800EC410_game)->buf[0].draw.isbg = 1;
-    ((GameView *)&D_800EC410_game)->bufIdx = 0;
+    D_800EC410_game.db[1].draw.isbg = 1;
+    D_800EC410_game.db[0].draw.isbg = 1;
+    D_800EC410_game.bufIdx = 0;
     SetGeomScreen(0xA4);
     Light_SetMode_80015D78(0, 0, 0, 0);
     D_800EC060_roomGrid.fogScale = 0;
@@ -392,7 +368,7 @@ s32 LevelSelect_Main_8013606C(void) {
     }
 
     // p is reloaded before use; this dead load is needed for the byte match (register allocation)
-    p = (PolyFT4 *)((GameView *)&D_800EC410_game)->prim;
+    p = D_800EC410_game.prim;
     ang = 0;
     speed = 0x10;
     fp = 0;
@@ -414,7 +390,7 @@ s32 LevelSelect_Main_8013606C(void) {
         // preheader schedule and its v1 lo_sum. Needed for the byte match
         // (without them the lo_sum lands in v0).
         ot = (u32 *)(&D_800EC410_game);
-        ot = ((GameView *)&D_800EC410_game)->buf[0].ot + i;
+        ot = D_800EC410_game.db[0].ot + i;
         Pad_Update_80013254(2);
 
         if (D_800F4410_gameHi.selAdvance != 0) {
@@ -440,7 +416,7 @@ s32 LevelSelect_Main_8013606C(void) {
             RotMatrixY(ang / 8, &m);
             RotMatrixX(ang / 8, &m);
             RoomModel_Project_8001610C(models, &m, &D_800E7DC0_projVerts);
-            Model_DrawFlags7_8001A434(&((GameView *)&D_800EC410_game)->buf[((GameView *)&D_800EC410_game)->bufIdx].ot[0xFFF], &D_800E7DC0_projVerts, models);
+            Model_DrawFlags7_8001A434(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF], &D_800E7DC0_projVerts, models);
             SetGeomScreen(0x520);
             sp38.vx = -0x2EE;
             sp38.vy = -0x1CC;
@@ -559,11 +535,11 @@ s32 LevelSelect_Main_8013606C(void) {
                 LevelSelect_DrawStageModel_8013759C(&sp38, &sp40, (Model *)&mp[i], LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, i) ? 0x1000 : 0x200);
                 k = ((s32 (*)(s32, s32))LevelSelect_ClearStatus_801383C8)(D_80139BA4_selEra, i);
                 if (k == 1 || (k == 2 && (((&D_800EC410_game)->frame / 15) & 1))) {
-                    p = (PolyFT4 *)((GameView *)&D_800EC410_game)->prim;
+                    p = D_800EC410_game.prim;
                     sp38.vz = 0;
                     sp38.vx = 0;
                     sp38.vy = -0x400;
-                    ot2 = ((GameView *)&D_800EC410_game)->buf[((GameView *)&D_800EC410_game)->bufIdx].ot;
+                    ot2 = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
                     gte_ldv0(&sp38);
                     gte_rtps();
                     setlen(p, 9);
@@ -611,15 +587,15 @@ s32 LevelSelect_Main_8013606C(void) {
                     p->tpage = 0x27;
                     addPrim24Main(ot2, p);
                     p++;
-                    ((GameView *)&D_800EC410_game)->prim = (u8 *)p;
+                    D_800EC410_game.prim = p;
                 }
 
                 if (LevelSelect_AllCoins_80138444(D_80139BA4_selEra, i)) {
-                    p2 = (PolyFT4 *)((GameView *)&D_800EC410_game)->prim;
+                    p2 = D_800EC410_game.prim;
                     sp38.vz = 0;
                     sp38.vx = 0;
                     sp38.vy = -0x200;
-                    ot3 = ((GameView *)&D_800EC410_game)->buf[((GameView *)&D_800EC410_game)->bufIdx].ot;
+                    ot3 = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
                     gte_ldv0(&sp38);
                     gte_rtps();
                     setlen(p2, 9);
@@ -644,7 +620,7 @@ s32 LevelSelect_Main_8013606C(void) {
                     p2->tpage = 0x3D;
                     addPrim24Main(ot3, p2);
                     p2++;
-                    ((GameView *)&D_800EC410_game)->prim = (u8 *)p2;
+                    D_800EC410_game.prim = p2;
                 }
             }
 
@@ -655,7 +631,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 D_80139CD0_textCursor.x = 0xC0 - w / 2;
                 D_80139CD0_textCursor.y = 0x40;
                 D_80139CD0_textCursor.clut = 0x3F63;
-                D_80139CD0_textCursor.ot = ((GameView *)&D_800EC410_game)->buf[((GameView *)&D_800EC410_game)->bufIdx].ot;
+                D_80139CD0_textCursor.ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
                 LevelSelect_DrawText_801386DC(s);
             }
 
@@ -696,7 +672,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 break;
             }
 
-            spA = (Sprt *)((GameView *)&D_800EC410_game)->prim;
+            spA = D_800EC410_game.prim;
             spA->mode = 0xE1000207;
             setlen(spA, 5);
             spA->code = 0x65;
@@ -707,7 +683,7 @@ s32 LevelSelect_Main_8013606C(void) {
             spA->w = 0x80;
             spA->h = 0x40;
             spA->clut = 0x7F27;
-            addPrim24MM(((GameView *)&D_800EC410_game)->ot, spA);
+            addPrim24MM(D_800EC410_game.ot, spA);
             spA++;
             spA->mode = 0xE1000219;
             spA->x = 0xBC;
@@ -719,9 +695,9 @@ s32 LevelSelect_Main_8013606C(void) {
             spA->u = 0;
             spA->h = 0x40;
             spA->clut = 0x7F67;
-            addPrim24MM(((GameView *)&D_800EC410_game)->ot, spA);
+            addPrim24MM(D_800EC410_game.ot, spA);
             spA++;
-            ((GameView *)&D_800EC410_game)->prim = (u8 *)spA;
+            D_800EC410_game.prim = spA;
             res = Room_Stage_80010CC0(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[D_801398F4_eraStages[D_80139BA4_selEra].pairs[D_80139BAC_selStage].firstRoom]);
             Stage_GetInfo_80097DEC(res, (void *)0x1F800000);
             D_800F4410_gameHi.bestTime = *(s32 *)0x1F800000;
@@ -729,7 +705,7 @@ s32 LevelSelect_Main_8013606C(void) {
             if (((s32 (*)(s32, s32))LevelSelect_ClearStatus_801383C8)(D_80139BA4_selEra, D_80139BAC_selStage) == 2 && res != 0x1E) {
                 if (((*(u32 *)&D_80139BC0_statusBlinkTimer)++ >> 6) & 1) {
                     Sprt *sp;
-                    sp = (Sprt *)((GameView *)&D_800EC410_game)->prim;
+                    sp = D_800EC410_game.prim;
                     sp->mode = 0xE1000227;
                     sp->code = 0x67;
                     sp->y = 0xAC;
@@ -740,12 +716,12 @@ s32 LevelSelect_Main_8013606C(void) {
                     sp->clut = 0x3623;
                     sp->u = 0;
                     sp->v = 0x40;
-                    addPrim24M(((GameView *)&D_800EC410_game)->ot, sp);
+                    addPrim24M(D_800EC410_game.ot, sp);
                     sp++;
-                    ((GameView *)&D_800EC410_game)->prim = (u8 *)sp;
+                    D_800EC410_game.prim = sp;
                 } else {
                     Sprt *sp;
-                    sp = (Sprt *)((GameView *)&D_800EC410_game)->prim;
+                    sp = D_800EC410_game.prim;
                     sp->mode = 0xE1000227;
                     sp->code = 0x67;
                     sp->x = 0x28;
@@ -756,16 +732,16 @@ s32 LevelSelect_Main_8013606C(void) {
                     sp->u = 0x60;
                     setlen(sp, 5);
                     sp->v = 0x10;
-                    addPrim24M(((GameView *)&D_800EC410_game)->ot, sp);
+                    addPrim24M(D_800EC410_game.ot, sp);
                     sp++;
-                    ((GameView *)&D_800EC410_game)->prim = (u8 *)sp;
+                    D_800EC410_game.prim = sp;
                     Hud_DrawTime_8005F9A8(0x2C, 0xD4, D_800F4410_gameHi.bestTime);
                     Hud_DrawRankIcon_8005F6BC(0x18, 0xC4, D_800F4410_gameHi.bestTime, TimeAttack_RankTimes_80097F40(res));
                 }
             }
 
-            ot = &((GameView *)&D_800EC410_game)->buf[((GameView *)&D_800EC410_game)->bufIdx].ot[1];
-            l = (LineG2 *)((GameView *)&D_800EC410_game)->prim;
+            ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].ot[1];
+            l = D_800EC410_game.prim;
 
             for (j = 0x20; j < 0x5C; j++) {
                 r = (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) & 0x7F00;
@@ -793,7 +769,7 @@ s32 LevelSelect_Main_8013606C(void) {
 
             SetDrawTPage(l, 0, 1, 0);
             addPrim24Main(ot, l);
-            ((GameView *)&D_800EC410_game)->prim = (u8 *)l + 8;
+            D_800EC410_game.prim = (u8 *)l + sizeof(DR_TPAGE);
         }
 
         ret = LevelSelect_Update_8013792C();
@@ -804,9 +780,9 @@ s32 LevelSelect_Main_8013606C(void) {
         DrawSync(0);
         VSync(2);
         (&D_800EC410_game)->frame++;
-        PutDispEnv(((GameView *)&D_800EC410_game)->buf[((GameView *)&D_800EC410_game)->bufIdx].disp);
-        PutDrawEnv(&((GameView *)&D_800EC410_game)->buf[((GameView *)&D_800EC410_game)->bufIdx].draw);
-        DrawOTag(&((GameView *)&D_800EC410_game)->buf[((GameView *)&D_800EC410_game)->bufIdx].ot[0xFFF]);
+        PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }
 
@@ -814,7 +790,7 @@ s32 LevelSelect_Main_8013606C(void) {
         u8 *str = LevelSelect_NthString_801387D8(D_801399C8_stageNames, D_80139958_stageNameIndex[D_80139BA4_selEra][D_80139BAC_selStage]);
         s32 c;
         for (c = 0; c < 0x10; c++) {
-            ((GameView *)&D_800EC410_game)->stageName[c] = str[c];
+            D_800EC410_game.stageName[c] = str[c];
         }
     }
 
@@ -823,25 +799,25 @@ s32 LevelSelect_Main_8013606C(void) {
 
     switch (ret) {
     case -2:
-        ((GameView *)&D_800EC410_game)->gameMode = 0xB;
+        D_800EC410_game.gameMode = 0xB;
         break;
     case -1:
-        ((GameView *)&D_800EC410_game)->gameMode = 0;
+        D_800EC410_game.gameMode = 0;
         break;
     case -3:
-        ((GameView *)&D_800EC410_game)->gameMode = 8;
+        D_800EC410_game.gameMode = 8;
         break;
     case -4:
-        ((GameView *)&D_800EC410_game)->gameMode = 0xA;
+        D_800EC410_game.gameMode = 0xA;
         break;
     case -8:
-        ((GameView *)&D_800EC410_game)->gameMode = 0x12;
+        D_800EC410_game.gameMode = 0x12;
         break;
     case -6:
-        ((GameView *)&D_800EC410_game)->gameMode = 0x10;
+        D_800EC410_game.gameMode = 0x10;
         break;
     case -7:
-        ((GameView *)&D_800EC410_game)->gameMode = 0xD;
+        D_800EC410_game.gameMode = 0xD;
         break;
     }
 
@@ -1077,7 +1053,7 @@ draw:
         ((POLY_G4 *)D_800EC410_game.prim)->g3 = 0xA;
         ((POLY_G4 *)D_800EC410_game.prim)->b3 = 8;
         addPrimX(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC410_game.prim);
-        D_800EC410_game.prim = D_800EC410_game.prim + 0x24;
+        D_800EC410_game.prim = D_800EC410_game.prim + sizeof(POLY_G4);
         D_80139BC4_cursorFlash >>= 1;
         break;
     case 1:
@@ -1251,7 +1227,7 @@ s32 LevelSelect_IsUnlocked_801382B4(s32 era, s32 level) {
 // (seen in PCSX-Redux, in-game tests round 14).
 // Declared void, but Save_StageStatus's v0 passes through and LevelSelect_Main reads it.
 void LevelSelect_ClearStatus_801383C8(s32 era, s32 level) {
-    ((void (*)(s32))Save_StageStatus_80096660)(Room_Stage_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraStages[era].pairs[level].firstRoom]));
+    Save_StageStatus_80096660(Room_Stage_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraStages[era].pairs[level].firstRoom]));
 }
 
 // Nonzero when the level's second badge is drawn: the yellow coin face (seen in the
@@ -1339,7 +1315,7 @@ void LevelSelect_DrawText_801386DC(u8 *text) {
 
         setlen(p, 5);
         mode = (D_80139CD0_textCursor.tpage & 0x9FF) | 0xE1000200;
-        ((u8 *)&p->color)[3] = 0x67;
+        p->color.b[3] = 0x67;
         random = (D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1);
         p->mode = mode;
         p->x = D_80139CD0_textCursor.x;
@@ -1409,9 +1385,9 @@ void LevelSelect_DrawDots_80138848(void) {
         state = (state * 87 + 1) & 511;
         x = state;
         state = (state * 87 + 1) & 511;
-        p->color = 0xFFFFFF;
+        p->color.w = 0xFFFFFF;
         setlen(p, 2);
-        ((u8 *)&p->color)[3] = 0x68;
+        setcode(p, 0x68);
         p->x = x;
         p->y = state;
         addPrim24(ot, p);

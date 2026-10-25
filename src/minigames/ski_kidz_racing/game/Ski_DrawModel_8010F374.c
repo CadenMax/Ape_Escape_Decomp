@@ -94,6 +94,16 @@ extern s32 NormalClip(s32, s32, s32);
 extern s32 AverageZ3(s32, s32, s32);
 extern void AddPrim(u32 *, void *);
 
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    PF3 *pF3;
+    PF4 *pF4;
+    PFT3 *pFT3;
+    PFT4 *pFT4;
+    PL2 *pL2;
+} PacketCursor;
+
 s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u32 *ot) {
     VECTOR v10;
     VECTOR v20;
@@ -127,7 +137,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     Scr *sc;
     s16 end;
     s16 *fl;
-    u8 *prim;
+    PacketCursor prim;
     s16 code;
     Scr *s1;
     Scr *s2;
@@ -251,7 +261,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
             if (sz < 0) {
                 sc->z = 0;
             } else {
-                sc->z = *(s16 *)&sz;
+                sc->z = sz;
                 if (sc->z >= 0x7E) {
                     sc->z = 0x7D;
                 }
@@ -261,7 +271,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
 
     {
     u32 *ot2;
-    prim = D_80140464_modelPrimCursor;
+    prim.b = D_80140464_modelPrimCursor;
     fl = (s16 *)((SVECTOR *)(hdr + 2) + nv);
     ot2 = ot + 62;
 
@@ -280,20 +290,20 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
                 break;
             }
 
-            ((PF3 *)prim)->xy0 = sc->sxy;
-            ((PF3 *)prim)->xy1 = s1->sxy;
-            ((PF3 *)prim)->xy2 = s2->sxy;
+            prim.pF3->xy0 = sc->sxy;
+            prim.pF3->xy1 = s1->sxy;
+            prim.pF3->xy2 = s2->sxy;
 
             if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
-                ((PF3 *)prim)->rgbc = c0;
+                prim.pF3->rgbc = c0;
             } else {
-                ((PF3 *)prim)->rgbc = c1;
+                prim.pF3->rgbc = c1;
             }
 
-            prim[7] = 0x20;
-            prim[3] = 4;
-            AddPrim(ot2 - ((sc->z * 2 + s1->z + s2->z) >> 3), prim);
-            prim += sizeof(PF3);
+            prim.b[7] = 0x20;
+            prim.b[3] = 4;
+            AddPrim(ot2 - ((sc->z * 2 + s1->z + s2->z) >> 3), prim.b);
+            prim.pF3++;
             break;
         case 0x25:
             sc = &SCR[fl[0]];
@@ -309,26 +319,26 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
                 break;
             }
 
-            ((PFT3 *)prim)->xy0 = sc->sxy;
-            ((PFT3 *)prim)->xy1 = s1->sxy;
-            ((PFT3 *)prim)->xy2 = s2->sxy;
+            prim.pFT3->xy0 = sc->sxy;
+            prim.pFT3->xy1 = s1->sxy;
+            prim.pFT3->xy2 = s2->sxy;
 
             if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
-                ((PFT3 *)prim)->uv0 = uva[0];
-                ((PFT3 *)prim)->uv1 = uva[1];
-                ((PFT3 *)prim)->uv2 = uva[2];
+                prim.pFT3->uv0 = uva[0];
+                prim.pFT3->uv1 = uva[1];
+                prim.pFT3->uv2 = uva[2];
             } else {
-                ((PFT3 *)prim)->uv0 = uvb[0];
-                ((PFT3 *)prim)->uv1 = uvb[1];
-                ((PFT3 *)prim)->uv2 = uvb[2];
+                prim.pFT3->uv0 = uvb[0];
+                prim.pFT3->uv1 = uvb[1];
+                prim.pFT3->uv2 = uvb[2];
             }
 
-            ((PFT3 *)prim)->tpage = tp;
-            ((PFT3 *)prim)->clut = cl;
-            prim[7] = 0x25;
-            prim[3] = 7;
-            AddPrim(ot2 - AverageZ3(sc->z, s1->z, s2->z) * 2, prim);
-            prim += sizeof(PFT3);
+            prim.pFT3->tpage = tp;
+            prim.pFT3->clut = cl;
+            prim.b[7] = 0x25;
+            prim.b[3] = 7;
+            AddPrim(ot2 - AverageZ3(sc->z, s1->z, s2->z) * 2, prim.b);
+            prim.pFT3++;
             break;
         case 0x29:
             sc = &SCR[fl[0]];
@@ -343,21 +353,21 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
                 break;
             }
 
-            ((PF4 *)prim)->xy0 = sc->sxy;
-            ((PF4 *)prim)->xy1 = s1->sxy;
-            ((PF4 *)prim)->xy2 = s2->sxy;
-            ((PF4 *)prim)->xy3 = s3->sxy;
+            prim.pF4->xy0 = sc->sxy;
+            prim.pF4->xy1 = s1->sxy;
+            prim.pF4->xy2 = s2->sxy;
+            prim.pF4->xy3 = s3->sxy;
 
             if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
-                ((PF4 *)prim)->rgbc = c0;
+                prim.pF4->rgbc = c0;
             } else {
-                ((PF4 *)prim)->rgbc = c1;
+                prim.pF4->rgbc = c1;
             }
 
-            prim[7] = 0x28;
-            prim[3] = 5;
-            AddPrim(ot2 - ((sc->z + s1->z + s2->z + s3->z) >> 3), prim);
-            prim += sizeof(PF4);
+            prim.b[7] = 0x28;
+            prim.b[3] = 5;
+            AddPrim(ot2 - ((sc->z + s1->z + s2->z + s3->z) >> 3), prim.b);
+            prim.pF4++;
             break;
         case 0x2D:
         case 0x2F:
@@ -379,29 +389,29 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
                 break;
             }
 
-            ((PFT4 *)prim)->xy0 = sc->sxy;
-            ((PFT4 *)prim)->xy1 = s1->sxy;
-            ((PFT4 *)prim)->xy2 = s2->sxy;
-            ((PFT4 *)prim)->xy3 = s3->sxy;
+            prim.pFT4->xy0 = sc->sxy;
+            prim.pFT4->xy1 = s1->sxy;
+            prim.pFT4->xy2 = s2->sxy;
+            prim.pFT4->xy3 = s3->sxy;
 
             if (NormalClip(sc->sxy, s1->sxy, s2->sxy) >= 0) {
-                ((PFT4 *)prim)->uv0 = uva[0];
-                ((PFT4 *)prim)->uv1 = uva[1];
-                ((PFT4 *)prim)->uv2 = uva[2];
-                ((PFT4 *)prim)->uv3 = uva[3];
+                prim.pFT4->uv0 = uva[0];
+                prim.pFT4->uv1 = uva[1];
+                prim.pFT4->uv2 = uva[2];
+                prim.pFT4->uv3 = uva[3];
             } else {
-                ((PFT4 *)prim)->uv0 = uvb[0];
-                ((PFT4 *)prim)->uv1 = uvb[1];
-                ((PFT4 *)prim)->uv2 = uvb[2];
-                ((PFT4 *)prim)->uv3 = uvb[3];
+                prim.pFT4->uv0 = uvb[0];
+                prim.pFT4->uv1 = uvb[1];
+                prim.pFT4->uv2 = uvb[2];
+                prim.pFT4->uv3 = uvb[3];
             }
 
-            ((PFT4 *)prim)->tpage = tp;
-            ((PFT4 *)prim)->clut = cl;
-            prim[7] = 0x2D;
-            prim[3] = 9;
-            AddPrim(ot2 - ((sc->z + s1->z + s2->z + s3->z) >> 3), prim);
-            prim += sizeof(PFT4);
+            prim.pFT4->tpage = tp;
+            prim.pFT4->clut = cl;
+            prim.b[7] = 0x2D;
+            prim.b[3] = 9;
+            AddPrim(ot2 - ((sc->z + s1->z + s2->z + s3->z) >> 3), prim.b);
+            prim.pFT4++;
             break;
         case 0x40:
             sc = &SCR[fl[0]];
@@ -413,18 +423,18 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
                 break;
             }
 
-            ((PL2 *)prim)->xy0 = sc->sxy;
-            ((PL2 *)prim)->xy1 = s1->sxy;
-            ((PL2 *)prim)->rgbc = c0;
-            prim[7] = 0x40;
-            prim[3] = 3;
-            AddPrim(ot2 - ((sc->z + s1->z) >> 2), prim);
-            prim += sizeof(PL2);
+            prim.pL2->xy0 = sc->sxy;
+            prim.pL2->xy1 = s1->sxy;
+            prim.pL2->rgbc = c0;
+            prim.b[7] = 0x40;
+            prim.b[3] = 3;
+            AddPrim(ot2 - ((sc->z + s1->z) >> 2), prim.b);
+            prim.pL2++;
             break;
         }
     }
     }
 
-    D_80140464_modelPrimCursor = prim;
+    D_80140464_modelPrimCursor = prim.b;
     return ret;
 }

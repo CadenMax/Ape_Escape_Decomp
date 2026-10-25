@@ -30,13 +30,13 @@ extern PolyF4 *D_800EC414_gamePrim;
 void Transition_DrawFade_80079ED8(void);
 s32 Transition_DrawWipe_80079F2C(void);
 extern s32 Stage_IsTimed_80097758(void);
-extern void Hud_ShowLivesPanel_800956E0(s32, s32);
-extern void Hud_ShowMonkeyPanel_80095324(s32);
+extern s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
+extern s32 Hud_ShowMonkeyPanel_80095324(s32 hold);
 extern void Hud_ShowCookies_8005E45C(s32);
 extern void ClearImage(RECT *, s32, s32, s32);
 extern void DrawSync(s32);
 extern void VSync(s32);
-extern void Load_ReadCurrent_80011208(void);
+extern s32 Load_ReadCurrent_80011208(void);
 extern void Screen_Darken_800469B0(s32 arg0);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -187,7 +187,7 @@ s32 Transition_DrawWipe_80079F2C(void) {
 
         p->len = 5;
         p->color = 0;
-        ((u8 *)&p->color)[3] = 0x28;
+        setcode(p, 0x28);
         p->x0 = (s >> 4) + 0xC0;
         p->y0 = (c >> 4) + 0x80;
         p->x1 = (ns >> 4) + 0xC0;
@@ -196,7 +196,7 @@ s32 Transition_DrawWipe_80079F2C(void) {
         p->y2 = ((c * r) >> 12) + 0x80;
         p->x3 = ((ns * nr) >> 12) + 0xC0;
         p->y3 = ((nc * nr) >> 12) + 0x80;
-        ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
+        ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].otTerm;
         addp1(ot, p);
         p++;
         s = ns;
@@ -211,7 +211,6 @@ s32 Transition_DrawWipe_80079F2C(void) {
 // Gfx_SwapBuffers_8005DF78 then Transition_DrawWipe; Game_UpdateExit_8005D8C0 draws it every frame of exit reason 6.
 void Transition_SwapAndWipe_8007A1AC(void) {
     s32 pad[2];
-    (void)pad;
     Gfx_SwapBuffers_8005DF78();
     Transition_DrawWipe_80079F2C();
 }

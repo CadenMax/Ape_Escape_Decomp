@@ -87,17 +87,17 @@ extern void printf(char *);
 extern s32 Save_RoomCoinTaken_800849D4(s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern s32 Collision_Set_80071EA4(s32, CollisionShape *, s32);
+extern s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *owner);
 extern void Collision_FreeShape_80072334(CollisionShape *);
-extern void Collision_Remove_80072078(CollisionShape *);
+extern s32 Collision_Remove_80072078(CollisionShape *shape);
 extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Countdown_SetCoin_80098478(void);
-extern s32 Ground_GetHeight_80043420(s32, s32, s32);
+extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern void SetRotMatrix(void *);
 extern void SetTransMatrix(void *);
 extern s32 RotTransPers(void *, s32 *, s32 *, s32 *);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void Matrix_RotateY_80014770(s32, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, void *);
@@ -345,7 +345,7 @@ void Items_Drop_80083B78(s32 type, void *pos, s32 spawnMode, s32 mode) {
 
         for (; i < 5; i++) {
             acc = q[i] = acc + *p;
-            p += 5;
+            p += sizeof D_800B2962_dropTables[0][0]; // the same column of the next row
         }
 
         kind = 1;
@@ -354,7 +354,7 @@ void Items_Drop_80083B78(s32 type, void *pos, s32 spawnMode, s32 mode) {
         D_800AE9D2_rand2 = rnd;
 
         for (i = 0; i < 5; i++) {
-            if ((u8)acc < cum[i]) {
+            if (acc < cum[i]) {
                 kind = D_800B2974_dropKinds[i];
                 break;
             }
@@ -713,17 +713,12 @@ void Items_DrawEnvModel_800847A8(s32 model, Item *item) {
 }
 
 void Items_ClearCollected_80084894(void) {
-    s8 *base;
-    s32 *p;
     s32 i;
 
     i = 7;
-    base = (s8 *) D_800BF378_itemsCollected;
-    p = (s32 *) (base + 0x1C);
     do {
-        *p = 0;
+        D_800BF378_itemsCollected[i] = 0;
         i -= 1;
-        p -= 1;
     } while (i >= 0);
 }
 

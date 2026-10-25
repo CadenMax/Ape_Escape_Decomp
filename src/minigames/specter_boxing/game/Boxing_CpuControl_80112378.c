@@ -7,7 +7,7 @@ extern Boxer D_80146380_boxers[];
 extern s16 D_8012E354_sinTable[];
 
 extern s32 Boxing_Atan2_80110B90(s16, s16);
-extern u16 Boxing_Rand_80111D38(void);
+extern s16 Boxing_Rand_80111D38(void);
 extern s32 Boxing_Hypot_80111B30(s32, s32);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 
@@ -44,7 +44,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
     s16 sh;
     s32 tt;
 
-    other = &D_80146380_boxers[(s16)(o->slot ^ 1)];
+    other = &D_80146380_boxers[(o->slot ^ 1)];
     cfg = o->cpuParams;
     ang = (s16 (*)[2])o->stick;
 
@@ -181,7 +181,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
 
             // The zero term preserves t2's reference for register allocation.
             s1 = o->facing + Boxing_Atan2_80110B90(
-                t + ((u32)(u16)t2 >> 16) + (other->head[0].vx - o->head[0].vx),
+                t + ((u16)t2 >> 16) + (other->head[0].vx - o->head[0].vx),
                 sh + (other->head[0].vz - o->head[0].vz));
 
             if (s1 & 0x800) {
@@ -295,7 +295,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                     }
 
                     if (s1 > 0x80) {
-                        s1 = (u32)(s1 + 0x80) >> 1;
+                        s1 = (s1 + 0x80) >> 1;
                     }
                 } else {
                     if (s1 > 0) {
@@ -303,7 +303,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                     }
 
                     if (s1 < -0x80) {
-                        s1 = (u32)(s1 - 0x80) >> 1;
+                        s1 = (s1 - 0x80) >> 1;
                     }
                 }
 

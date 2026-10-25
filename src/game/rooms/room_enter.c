@@ -18,33 +18,6 @@ typedef struct {
     u8 b[8];
 } Bytes8;
 
-// A section word of the room file: low byte the type, >> 8 the word offset.
-typedef union {
-    u32 w;
-    u8 b;
-} SectionWord;
-
-// The room file header (Room_Enter_80031B80 walks its sections).
-typedef struct {
-    s32 flags;                          // bit 0: RoomGrid_Draw returns at once; bit 1: no ground grid (Room_SetupModels and Ground_GetHeight skip it); bit 2: passed into RoomModel_Draw's emit flags by RoomModels_Draw
-    s32 roomMapOfs;                     // word offset of the room map
-    s32 modelTableOfs;                  // word offset of the model table
-    s32 modelPlacementsOfs;             // word offset of the model count word, placements follow
-    s32 offsetTableOfs;                 // word offset of a table of 5 byte offsets: floor grid, floor nodes, room objects, path nodes, links (Room_Enter)
-    u8 pad14[0xC];
-    RoomColour fogColour;               // fog colour, copied to D_800EC060_roomGrid.fogColour
-    u8 fadeR;                           // fade texture target colour r
-    u8 fadeG;                           // fade texture target colour g
-    u8 fadeB;                           // fade texture target colour b
-    u8 unk27;
-    u16 fogOn;                          // non-zero: fogStart = fogNear and fogScale = 0x1000000 / (fogFar - fogNear) (Room_Enter then overwrites the scale with 0xF000); 0: fogStart 0x4B0
-    u16 fadeTex;                        // non-zero = build the fade textures
-    u16 fogNear;                        // fog start depth
-    u16 fogFar;                         // fog end depth
-    u8 pad30[4];
-    SectionWord sections[8];            // 8 section words: low byte type, >> 8 word offset
-} RoomFileHdr;
-
 // The model emitters' settings in the scratchpad (0x1F8003C0).
 typedef struct {
     u8 pad[0x3C0];
@@ -160,12 +133,12 @@ void Player_SetIdleAnim_80032AFC(ObjFileHdr *file);
 s32 Player_PlaceAtEntrance_80032BDC(void);
 extern void Mem_Init_8008C0FC(void);
 extern void Mem_SetBumpPtr_8008C138(s32);
-extern s32 Room_Kind_80010CA4(s32);
-extern s32 Room_Stage_80010CC0(s32);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern s16 Room_Kind_80010CA4(s32 room);
+extern s16 Room_Stage_80010CC0(s32 room);
+extern void Matrix_Identity_8004639C(void *m);
 extern void Vehicle_ClearFlags_8007B018(void);
 extern void Vram_MoveList_80069148(void *);
-extern void Room_SetAreaBoxes_800433A0(void *);
+extern void Room_SetAreaBoxes_800433A0(s32 *data);
 extern void MessageObj_ClearAll_80071600(void);
 extern void Cutscene_SetRoomData_8009B8A8(void *);
 extern void Vehicle_Init_8009B4AC(void *, s32);
@@ -174,16 +147,16 @@ extern void MessageObj_BindType2Model_800716F4(void *);
 extern void Cutscene_SetRoomData49_8009B8C4(void *);
 extern void Cutscene_SetRoomData50_8009B8D0(void *);
 extern s32 Sound_RoomSwapsBGM_80086FD8(s32, s32);
-extern void Sound_OpenBGM_80087460(void);
-extern void Light_SetMode_80015D78(s32, s32, s32, s32);
-extern void Sound_StartRoomLoops_80086618(void);
+extern s32 Sound_OpenBGM_80087460(void);
+extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
+extern s32 Sound_StartRoomLoops_80086618(void);
 extern u8 *Room_BuildHalfMap_80043918(void);
 extern void DebugMenu_Reset_8007D150(void);
 extern void DebugMenu_SetupKakeru_8005CB3C(void);
 extern void DebugMenu_SetupMonColor_8005CC78(void);
 extern void DebugMenu_SetupColTest_8005CCFC(void);
 extern void MessageWindow_Reset_8008DFC0(void);
-extern void Collision_Init_80071D9C(void);
+extern int Collision_Init_80071D9C(void);
 extern void Target_Clear_8007CDC0(void);
 extern void Zako_InitRoom_800505E8(void);
 extern void Monkeys_InitRoom_800395AC(void);
@@ -191,8 +164,8 @@ extern void Capture_InitModel_8007BD14(void);
 extern void Projectiles_Init_80084B30(void);
 extern void EnemyShots_Init_80059300(void);
 extern void Effects_Init_80069560(void);
-extern void RoomObjs_Init_80088750(void);
-extern void Mechanisms_StartRoom_8005B558(void);
+extern s32 RoomObjs_Init_80088750(void);
+extern s32 Mechanisms_StartRoom_8005B558(void);
 extern void Boss_Init_8005ABB0(void);
 extern void Items_SpawnRoom_80083540(void);
 extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
@@ -201,7 +174,7 @@ extern void RCCar_Remove_8009954C(void);
 extern void SetFarColor(u8 arg0, u8 arg1, u8 arg2);
 extern RoomModel *Mem_BumpAlloc_8008C298(s32);
 extern void RoomModel_Bind_80015C54(RoomModel *, void *);
-extern s16 Room_AreaMaskAt_8004628C(s16, s16, s16, s32);
+extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 arg3);
 extern void RotMatrixY(s32, MATRIX *);
 extern void printf(u8 *);
 extern void exit(s32);
@@ -272,7 +245,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     tbl2 = (s32 *)0x80154504;
     Mem_SetBumpPtr_8008C138(D_800E39A4_cdLoadEnd);
     old = D_800EC410_game.room;
-    p = (RoomFileHdr *)(D_800EC410_game.roomHeader = (void *)(tbl[3] + 0x80154000));
+    p = D_800EC410_game.roomHeader = (RoomFileHdr *)(tbl[3] + 0x80154000);
     D_800EC410_game.stageKind = Room_Kind_80010CA4(room);
     D_800EC410_game.stage = Room_Stage_80010CC0(room);
     D_800EC410_game.room = room;
@@ -481,7 +454,7 @@ s32 Room_SetupModels_8003246C(void) {
     D_800EC060_roomGrid.w = ((RoomMapHdr *)D_800EC410_game.roomMap)->w;
     D_800EC060_roomGrid.d = ((RoomMapHdr *)D_800EC410_game.roomMap)->h;
 
-    if (!(*(u32 *)D_800EC410_game.roomHeader & 2)) {
+    if (!(D_800EC410_game.roomHeader->flags & 2)) {
         D_800EC060_roomGrid.colourCount = ((RoomMapHdr *)D_800EC410_game.roomMap)->n;
         D_800EC060_roomGrid.cells = ((RoomMapHdr *)D_800EC410_game.roomMap)->data;
         D_800EC060_roomGrid.colours = &((RoomMapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.d];
@@ -498,7 +471,7 @@ s32 Room_SetupModels_8003246C(void) {
         y = D_800B4E24_roomModels[i].posY = ((ModelPlacement *)D_800EC410_game.modelPlacements)[i].y;
         z = D_800B4E24_roomModels[i].posZ = ((ModelPlacement *)D_800EC410_game.modelPlacements)[i].z;
 
-        switch (*D_800B4E24_roomModels[i].model & 0xFF) {
+        switch (D_800B4E24_roomModels[i].model->flags & 0xFF) {
         case 4:
         case 5:
             D_800B4E24_roomModels[i].areaMask = -1;
@@ -508,7 +481,7 @@ s32 Room_SetupModels_8003246C(void) {
             break;
         }
 
-        if ((*D_800B4E24_roomModels[i].model & 0xF) != 3) {
+        if ((D_800B4E24_roomModels[i].model->flags & 0xF) != 3) {
             D_800B4E24_roomModels[i].rotOrMtx = ((ModelPlacement *)D_800EC410_game.modelPlacements)[i].rot;
         } else {
             D_800B4E24_roomModels[i].rotOrMtx = (s32)&D_800E79C0_roomModelMats[cnt];
@@ -521,7 +494,7 @@ s32 Room_SetupModels_8003246C(void) {
             }
         }
 
-        *D_800B4E24_roomModels[i].model &= 0xFFFF1FFF;
+        D_800B4E24_roomModels[i].model->flags &= 0xFFFF1FFF;
     }
 
     return 0;
@@ -616,7 +589,7 @@ s32 Player_Init_8003274C(void) {
     D_800EC0D0_kakeruParams.toblt = 0xA5A;
 
     D_800EC410_game.gadgetModelCount = D_800EC410_game.gadgetModels[0] - 1;
-    for (i = 0; i < (s32)D_800EC410_game.gadgetModelCount; i++) {
+    for (i = 0; i < D_800EC410_game.gadgetModelCount; i++) {
         tbl = D_800EC410_game.gadgetModels;
         Model_BindRigid_80015D30(&D_800EC120_gadgetModels[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
     }

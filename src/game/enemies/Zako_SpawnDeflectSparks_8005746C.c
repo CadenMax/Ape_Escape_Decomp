@@ -18,9 +18,9 @@ void Zako_SpawnDeflectSparks_8005746C(Zako *z, s32 dx, s32 dy, s32 dz) {
     Vec8 pos;
 
     memset(&pos, 0, 8);
-    pos.vx = (u16)z->posX + dx;
-    pos.vy = (u16)z->posY - dy;
-    pos.vz = (u16)z->posZ + dz;
+    pos.vx = z->posX + dx;
+    pos.vy = z->posY - dy;
+    pos.vz = z->posZ + dz;
     burstPos = pos;
     Zako_SpawnDeflectRing_8005740C(&burstPos);
     Effect_Spawn_80069918(0x117, &burstPos);

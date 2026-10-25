@@ -24,11 +24,11 @@ typedef struct {
 // The Slingshot band: a gouraud line through three points (fork L, pouch, fork R), terminated.
 typedef struct {
     Tag tag;
-    u32 c0;
+    union { u32 w; u8 b[4]; } c0;       // colour word; byte 3 the GPU code
     u32 xy0;
     u32 c1;
     u32 xy1;
-    u32 c2;
+    union { u32 w; u8 b[4]; } c2;
     u32 xy2;
     u32 term;
 } LineG3;
@@ -47,15 +47,15 @@ extern s16 D_800F5204_slingPouchSet;
 extern SVECTOR D_800F51EC_slingForkL;
 extern SVECTOR D_800F51F4_slingPouch;
 
-extern void Gadget_Switch_8007ACC4(s32, s32);
+extern s32 Gadget_Switch_8007ACC4(s32 a, s32 b);
 extern void Slingshot_UpdateLockOn_8007A38C(void);
 extern void Slingshot_ClearLockOns_8007A364(void);
 extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
 extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
-extern s32 Sound_PlayLooped_800879B8(s16, s16);
-extern void Sound_StopSE_80088144(s32, s16);
+extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
+extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
 extern void Propeller_FlightParticles_8006CF50(void);
 
 // ---- Slingshot ---------------------------------------------------------------
@@ -120,7 +120,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
         case 0x86:
             SetRotMatrix(&D_800F49D0_gadgetPoseMat[1]);
             SetTransMatrix(&D_800F49D0_gadgetPoseMat[1]);
-            gte_ldv0(D_800EC2A0_player.verts + 0xA28);
+            gte_ldv0(&D_800EC2A0_player.verts[325]);
             gte_rtv0tr();
             gte_ReadIR1(a);
             gte_ReadIR2(b);
@@ -141,16 +141,16 @@ void Slingshot_UpdateGadget_8009AE40(void) {
 
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
-    p = (LineG3 *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
     gte_ldv3(&D_800F51EC_slingForkL, &D_800F51F4_slingPouch, &D_800F51E0_gadgets.u.slingshot.forkR);
     gte_rtpt();
-    p->c0 = 0x667788;
+    p->c0.w = 0x667788;
     p->c1 = 0xCCBBBB;
     p->tag.len = 7;
-    ((u8 *)&p->c0)[3] = 0x58;
-    p->c2 = 0x667788;
+    p->c0.b[3] = 0x58;
+    p->c2.w = 0x667788;
     p->term = 0x55555555;
-    ((u8 *)&p->c2)[3] = 0;
+    p->c2.b[3] = 0;
     gte_ReadSZ2(z);
 
     if (z < 0xA40) {
@@ -158,7 +158,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
         p->tag.addr = (*(Tag *)((u8 *)(D_800EC410_game.db[0].ot + (z >> 2)) + D_800EC410_game.bufIdx * sizeof(DrawBuffer))).addr;
         (*(Tag *)((u8 *)(D_800EC410_game.db[0].ot + (z >> 2)) + D_800EC410_game.bufIdx * sizeof(DrawBuffer))).addr = (u32)p;
         p++;
-        D_800EC410_game.prim = (u8 *)p;
+        D_800EC410_game.prim = p;
     }
 }
 

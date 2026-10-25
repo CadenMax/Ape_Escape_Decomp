@@ -101,12 +101,6 @@ typedef struct {
     u8 cdFile[0x18];                    // CdlFILE (pos + size) filled by Cd_FilePos
 } Movie;
 
-typedef struct UnkStruct800EC410 {
-    u8 unk0[0x18];
-    s16 drawOfsX;                       // DRAWENV.ofs[0] of draw buffer 0 (p + 0x4078 = buffer 1)
-    s16 drawOfsY;                       // DRAWENV.ofs[1]: 0 for buffer 0, 0x100 for buffer 1
-} UnkStruct800EC410;
-
 extern void *D_8013C218_ringBuf;
 extern s32 D_8013C4F0_cdMode;
 extern Scene *D_8013C4F4_scene;
@@ -131,7 +125,7 @@ extern s32 D_8013C514_inGameSavedDepthCue28;
 extern u32 D_8013C2C0_frameLimit;
 extern void *D_8013C228_cmdSetCameraHandler;
 
-extern void *Mem_Smalloc_8008C17C(int);
+extern u8 *Mem_Smalloc_8008C17C(s32 size);
 extern void StSetRing(void *, int);
 extern void StSetStream(int, int, int, int, int);
 extern s32 CdPosToInt(CdlLOC *);
@@ -161,13 +155,13 @@ extern void Mem_Init_8008C0FC(void);
 extern void func_800A3830(s32);
 extern void Cutscene_BindObjects_8013998C(void *);
 extern void Cutscene_AllocWork_80137DA0(void);
-extern void Sound_SetCDVolume_80086320(s32);
+extern s32 Sound_SetCDVolume_80086320(s32 mode);
 extern void Cutscene_LoadText_8013A910(void *);
 extern void MoveImage(RECT *arg0, s32 arg1, s32 arg2);
 extern s32 CdSearchFile(CdlFILE *, char *);
 extern void Cutscene_CdReadStart_8013AE10(void *, CdlFILE *);
 extern s32 Cutscene_CdReadBusy_8013AEF0(void);
-extern void Tim_LoadList_80068D70(void *);
+extern void Tim_LoadList_80068D70(u32 *p);
 extern void StUnSetRing(void);
 extern void Cutscene_FreeObjects_80139E2C(void);
 extern void Mem_Sfree_8008C144(void *);
@@ -190,7 +184,7 @@ extern void Cutscene_CmdSetCameraScaled_80138114(void);
 extern void Hud_Draw_8005E120(void);
 extern void Boss_Update_8005AD08(void);
 extern void Vram_AnimateTextures_80069258(void);
-extern void Cutscene_EndRoomFixup_8005BC30(void);
+extern s32 Cutscene_EndRoomFixup_8005BC30(void);
 extern void ClearImage(RECT *rect, s32 r, s32 g, s32 b);
 
 void Cutscene_StreamStart_8013644C(s32 pos, s32 mode);
@@ -325,7 +319,7 @@ old = VSync(-1); n = tp; t = old; cnt += t - n;
         }
 
         DrawOTag(&((DrawBuf *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf)))->ot[0xFFF + 4]);
-        DrawOTag((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuf) + 0x4080);
+        DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm);
         Pad_Update_80013254(0);
         prev = pad;
         pad = (u16)D_800E53E0_pad.held | (D_800E53E0_pad.held2 << 16);
@@ -568,13 +562,13 @@ void Cutscene_InitDisplay_80136C2C(void) {
 
     draw0 = ((MYDRAWENV *)&D_800EC420_gameDb);
     SetDefDrawEnv(&D_800EC420_gameDb, 0, m.y, 0x180, 0x100 - m.h);
-    SetDefDispEnv((MYDISPENV *)((u8 *)draw0 + 0x5C), 0, 0x100, 0x180, 0x100);
-    draw1 = (MYDRAWENV *)((u8 *)draw0 + 0x4078);
-    db = (DB *)((u8 *)draw0 - 0x10);
+    SetDefDispEnv((MYDISPENV *)(draw0 + 1), 0, 0x100, 0x180, 0x100);
+    draw1 = (MYDRAWENV *)((u8 *)draw0 + sizeof(DB));
+    db = (DB *)((u8 *)draw0 - offsetof(DB, draw));
     db[0].draw.ofs[1] = 0;
     db[0].draw.ofs[0] = 0;
     SetDefDrawEnv(draw1, 0, m.y + 0x100, 0x180, 0x100 - m.h);
-    SetDefDispEnv((MYDISPENV *)((u8 *)draw1 + 0x5C), 0, 0, 0x180, 0x100);
+    SetDefDispEnv((MYDISPENV *)(draw1 + 1), 0, 0, 0x180, 0x100);
     db[1].disp.screen.y = 0x14;
     db[0].disp.screen.y = 0x14;
     db[1].draw.ofs[0] = 0;
@@ -772,8 +766,8 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         buf = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount);
 
         for (i = D_800EC410_game.modelCount - 1; i >= 0; i--) {
-            buf[i] = (*D_800B4E24_roomModels[i].model & 0xF0000) >> 16;
-            *D_800B4E24_roomModels[i].model |= 0xF0000;
+            buf[i] = (D_800B4E24_roomModels[i].model->flags & 0xF0000) >> 16;
+            D_800B4E24_roomModels[i].model->flags |= 0xF0000;
         }
         break;
     }
@@ -902,21 +896,21 @@ fail:
 }
 
 void Cutscene_SetLetterboxClip_801378D8(void) {
-    UnkStruct800EC410 *p;
+    DB *p;
 
     SetDefDrawEnv(D_800EC420_gameDb, 0, 0x1E, 0x180, 0xC4);
-    SetDefDrawEnv(D_800EC420_gameDb + 0x4078, 0, 0x11E, 0x180, 0xC4);
-    p = (UnkStruct800EC410 *)(D_800EC420_gameDb - 0x10);
-    p->drawOfsY = 0;
-    p->drawOfsX = 0;
-    ((UnkStruct800EC410 *)((u8 *)p + 0x4078))->drawOfsX = 0;
-    ((UnkStruct800EC410 *)((u8 *)p + 0x4078))->drawOfsY = 0x100;
+    SetDefDrawEnv(D_800EC420_gameDb + sizeof(DB), 0, 0x11E, 0x180, 0xC4);
+    p = (DB *)(D_800EC420_gameDb - offsetof(DB, draw));
+    p[0].draw.ofs[1] = 0;
+    p[0].draw.ofs[0] = 0;
+    p[1].draw.ofs[0] = 0;
+    p[1].draw.ofs[1] = 0x100;
 }
 
 void Cutscene_EndInGame_80137950(s32 arg0, u8 *savedFlags) {
     s32 i;
     RoomModel *e;
-    u32 *p;
+    RoomModelHdr *p;
 
     if (savedFlags != 0) {
         i = D_800EC410_game.modelCount - 1;
@@ -925,7 +919,7 @@ void Cutscene_EndInGame_80137950(s32 arg0, u8 *savedFlags) {
             do {
                 p = e->model;
                 e--;
-                *p = (*p & 0xFFF0FFFF) | (savedFlags[i] << 16);
+                p->flags = (p->flags & 0xFFF0FFFF) | (savedFlags[i] << 16);
                 i--;
             } while (i >= 0);
         }

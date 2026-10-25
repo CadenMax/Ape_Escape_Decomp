@@ -4,7 +4,7 @@ typedef struct { s32 unk0[23]; } StructD;
 extern volatile u16 D_80140502_vsyncFlags;
 extern s16 D_801403D0_bufIdx;
 extern u16 D_801403F8_raceFlags;
-extern void *D_80140340_curOt2;
+extern u32 *D_80140340_curOt2;
 extern void *D_801403A4_curOt;
 extern volatile u16 D_801404E4_vsyncCount;
 extern StructC D_80179C58_dispEnvs[];

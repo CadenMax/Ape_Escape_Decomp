@@ -106,12 +106,12 @@ Projectile *Projectile_Alloc_80084B98(void) {
     return 0;
 }
 
-void Projectile_Set_80084C18(unsigned char *a0, int a1, unsigned short *a2, unsigned char a3) {
-    a0[1] = a3;
-    *(int *)(a0 + 0x10) = a1;
-    *(unsigned short *)(a0 + 0x1C) = a2[0];
-    *(unsigned short *)(a0 + 0x1E) = a2[1];
-    *(unsigned short *)(a0 + 0x20) = a2[2];
+void Projectile_Set_80084C18(Projectile *p, SVECTOR *pos, s16 *vel, u8 flags) {
+    p->flags = flags;
+    p->pos = pos;
+    p->velX = vel[0];
+    p->velY = vel[1];
+    p->velZ = vel[2];
 }
 
 void Projectile_SetTrail_80084C44(Projectile *p, s32 trail) {
@@ -151,11 +151,11 @@ void Projectile_HitEffect_80084CD4(Projectile *p, s32 reason) {
     }
 }
 
-void Projectile_SetHitEffect_80084D48(char *a0, short a1, char a2, char a3) {
-    *(void **)(a0 + 4) = (void *)Projectile_HitEffect_80084CD4;
-    *(short *)(a0 + 0x32) = a1;
-    *(char *)(a0 + 0x26) = a2;
-    *(char *)(a0 + 0x27) = a3;
+void Projectile_SetHitEffect_80084D48(Projectile *p, s16 effect, u8 hitSE, u8 surfaceSE) {
+    p->onEnd = Projectile_HitEffect_80084CD4;
+    p->endEffect = effect;
+    p->hitSE = hitSE;
+    p->surfaceSE = surfaceSE;
 }
 
 void Projectiles_Move_80084D64(void) {

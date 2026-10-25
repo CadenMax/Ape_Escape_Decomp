@@ -1,6 +1,15 @@
 #include "ctx.h"
 #include "libgpu.h"
 
+// A TIM CLUT or image block header: the block's byte length, then its VRAM rectangle.
+typedef struct {
+    u32 bnum;
+    u16 x;
+    u16 y;
+    u16 w;
+    u16 h;
+} TimBlockHdr;
+
 extern s16 D_801403DE_timClutX;
 extern s16 D_801403E0_timClutY;
 extern s16 D_801403DC_timClutW;
@@ -34,12 +43,12 @@ s32 Ski_LoadTim_8011EC00(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
         q = p;
 
         if (cx < 0) {
-            cx = ((u16 *)p)[2];
-            cy = ((u16 *)p)[3];
+            cx = ((TimBlockHdr *)p)->x;
+            cy = ((TimBlockHdr *)p)->y;
         }
 
-        w = ((u16 *)p)[4];
-        h = ((u16 *)p)[5];
+        w = ((TimBlockHdr *)p)->w;
+        h = ((TimBlockHdr *)p)->h;
         r.x = cx;
         r.y = cy;
         r.w = w;
@@ -57,12 +66,12 @@ s32 Ski_LoadTim_8011EC00(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
     }
 
     if (ix < 0) {
-        ix = ((u16 *)p)[2];
-        iy = ((u16 *)p)[3];
+        ix = ((TimBlockHdr *)p)->x;
+        iy = ((TimBlockHdr *)p)->y;
     }
 
-    iw = ((u16 *)p)[4];
-    ih = ((u16 *)p)[5];
+    iw = ((TimBlockHdr *)p)->w;
+    ih = ((TimBlockHdr *)p)->h;
     r.x = ix;
     r.y = iy;
     r.w = iw;

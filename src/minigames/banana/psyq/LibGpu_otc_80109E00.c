@@ -18,7 +18,7 @@ extern u8 D_80118D50_gpuCtlCache[];
 extern void LibGpu_set_alarm_8010AE7C(void);
 extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern u32 LibGpu_param_8010A68C(u32);
-extern void LibGpu_cwc_8010A644(u32 *);
+extern void LibGpu_cwc_8010A644(u32 addr);
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_1834: clears an ordering table through DMA channel 6 (0x11000002) and waits with the GPU timeout.
 s32 LibGpu_otc_80109E00(u32 *ot, s32 n) {

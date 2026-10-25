@@ -36,7 +36,7 @@ s32 Math_AngleXZ_80046360(s32 dx, s32 dz) {
 
 // Sets a MATRIX to identity (diagonal 0x1000 = 1.0) with zero translation.
 void Matrix_Identity_8004639C(void *m) {
-    int *p = (int *)m;
+    int *p = m;
     p[5] = 0;
     p[6] = 0;
     p[7] = 0;

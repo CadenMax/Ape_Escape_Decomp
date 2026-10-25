@@ -34,7 +34,7 @@ s32 Zako_SeesPlayerFromHome3D_800558E4(Struct800558E4 *z, s32 fovDeg, s32 minDot
 
     z->viewAngle = (fovDeg << 12) / 360;
     d.vx = D_800EC2A0_player.posX - z->posX;
-    d.vy = D_800EC2A0_player.posY - (u16) z->posY;
+    d.vy = D_800EC2A0_player.posY - z->posY;
     d.vz = D_800EC2A0_player.posZ - z->posZ;
     VectorNormalSS(&d, &d);
     dot = (d.vx * z->dirX) + (d.vy * z->dirY) + (d.vz * z->dirZ);

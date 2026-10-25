@@ -28,7 +28,7 @@ extern void printf(u8 *);
 extern void StageClock_Stop_8005DD58(void);
 extern void memset(void *, s32, s32);
 extern void Screen_Darken_800469B0(s32 arg0);
-extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, u16 *, s32);
+extern void Camera_PlaceBehindSpike_80048D30(CameraActor *cam, SVECTOR *focus, s32 dist);
 extern void StageClock_Start_8005DD48(void);
 
 void EventCam_Clear_8004D110(void) {
@@ -41,8 +41,8 @@ int EventCam_IsPlaying_8004D124(void) {
 }
 
 void EventCam_GetStatus_8004D134(EventCamStatus *out) {
-    out->framesLeft = (s32) D_800B8D80_eventCam.framesLeft;
-    out->id = (s32) D_800B8D80_eventCam.id;
+    out->framesLeft = D_800B8D80_eventCam.framesLeft;
+    out->id = D_800B8D80_eventCam.id;
 }
 
 void EventCam_Load_8004D154(EventCamEntry *src) {
@@ -86,7 +86,7 @@ void EventCam_Load_8004D154(EventCamEntry *src) {
 // Starts event camera `id` from the room's table (32-byte entries at
 // D_800E6990_cameraCtl+0x60, count +0x68); a bad id prints "Illegal EventCam ID.".
 void EventCam_Start_8004D3BC(s32 id) {
-    if (id >= (s32)D_800E6990_cameraCtl.eventCamCount) {
+    if (id >= D_800E6990_cameraCtl.eventCamCount) {
         printf(D_800A4E90_strIllegalEventCam);
         return;
     }
@@ -118,13 +118,13 @@ void EventCam_Update_8004D42C(void) {
                     D_800B8D80_eventCam.fade = 0;
                 } else {
                     D_800EC410_game.freezeFlags = 0;
-                    Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E69A8_camFollowCam], (u16 *)&pos, 0x333);
+                    Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E69A8_camFollowCam], &pos, 0x333);
                     StageClock_Start_8005DD48();
                     return;
                 }
             } else if (D_800B8D80_eventCam.seqLeft == 0) {
                 D_800EC410_game.freezeFlags = 0;
-                Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E69A8_camFollowCam], (u16 *)&pos, 0x333);
+                Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E69A8_camFollowCam], &pos, 0x333);
                 return;
             }
         }

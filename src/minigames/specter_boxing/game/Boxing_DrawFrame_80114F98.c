@@ -35,7 +35,7 @@ void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags) {
         t->w = r->w + 12;
         t->h = r->h + 4;
         AddPrim(ot, t);
-        D_80135D28_primCursor += 0x10;
+        D_80135D28_primCursor += sizeof(Tile);
     }
 
     if (flags & 2) {
@@ -48,7 +48,7 @@ void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags) {
         t->w = r->w + 20;
         t->h = 1;
         AddPrim(ot, t);
-        D_80135D28_primCursor += 0x10;
+        D_80135D28_primCursor += sizeof(Tile);
         ((Tile *)D_80135D28_primCursor)->len = 3;
         t = (Tile *)D_80135D28_primCursor;
         t->rgbc = c2;
@@ -57,7 +57,7 @@ void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags) {
         t->w = r->w + 20;
         t->h = 1;
         AddPrim(ot, t);
-        D_80135D28_primCursor += 0x10;
+        D_80135D28_primCursor += sizeof(Tile);
         ((Tile *)D_80135D28_primCursor)->len = 3;
         t = (Tile *)D_80135D28_primCursor;
         t->rgbc = c2;
@@ -66,7 +66,7 @@ void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags) {
         t->w = 4;
         t->h = r->h + 4;
         AddPrim(ot, t);
-        D_80135D28_primCursor += 0x10;
+        D_80135D28_primCursor += sizeof(Tile);
         ((Tile *)D_80135D28_primCursor)->len = 3;
         t = (Tile *)D_80135D28_primCursor;
         t->rgbc = c2;
@@ -75,7 +75,7 @@ void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags) {
         t->w = 4;
         t->h = r->h + 4;
         AddPrim(ot, t);
-        D_80135D28_primCursor += 0x10;
+        D_80135D28_primCursor += sizeof(Tile);
     }
 
     if (flags & 4) {
@@ -87,7 +87,7 @@ void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags) {
         l->x1 = l->x2 = r->x + r->w + 10;
         l->y2 = r->y + r->h + 3;
         AddPrim(ot, l);
-        D_80135D28_primCursor += 0x18;
+        D_80135D28_primCursor += sizeof(LineF3);
         SetLineF3(D_80135D28_primCursor);
         l = (LineF3 *)D_80135D28_primCursor;
         l->rgbc = 0x48000000;
@@ -96,10 +96,10 @@ void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags) {
         l->x2 = r->x + r->w + 10;
         l->y1 = l->y2 = r->y + r->h + 3;
         AddPrim(ot, l);
-        D_80135D28_primCursor += 0x18;
+        D_80135D28_primCursor += sizeof(LineF3);
     }
 
     SetDrawMode(D_80135D28_primCursor, 0, 1, 5, 0);
     AddPrim(ot, D_80135D28_primCursor);
-    D_80135D28_primCursor += 0xC;
+    D_80135D28_primCursor += sizeof(DR_MODE);
 }

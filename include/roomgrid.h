@@ -10,6 +10,37 @@ typedef struct RoomColour {
     u8 pad;                 // 0x03
 } RoomColour;
 
+// A section word of the room file: low byte the type, >> 8 the word offset.
+typedef union {
+    u32 w;
+    u8 b;
+} SectionWord;
+
+// The room file header (Room_Enter_80031B80 walks its sections), also the current room's header Game.roomHeader.
+typedef struct RoomFileHdr {
+    s32 flags;                          // bit 0: RoomGrid_Draw returns at once; bit 1: no ground grid (Room_SetupModels and Ground_GetHeight skip it); bit 2: passed into RoomModel_Draw's emit flags by RoomModels_Draw
+    s32 roomMapOfs;                     // word offset of the room map
+    s32 modelTableOfs;                  // word offset of the model table
+    s32 modelPlacementsOfs;             // word offset of the model count word, placements follow
+    s32 offsetTableOfs;                 // word offset of a table of 5 byte offsets: floor grid, floor nodes, room objects, path nodes, links (Room_Enter)
+    u16 unk14;
+    u16 unk16;                          // RoomGrid_Draw_80043AAC's lim
+    CVECTOR c18;                        // background colour (Hud_Draw)
+    CVECTOR c1C;                        // background colour (Hud_Draw)
+    RoomColour fogColour;               // fog colour, copied to D_800EC060_roomGrid.fogColour
+    u8 fadeR;                           // fade texture target colour r
+    u8 fadeG;                           // fade texture target colour g
+    u8 fadeB;                           // fade texture target colour b
+    u8 unk27;
+    u16 fogOn;                          // non-zero: fogStart = fogNear and fogScale = 0x1000000 / (fogFar - fogNear) (Room_Enter then overwrites the scale with 0xF000); 0: fogStart 0x4B0
+    u16 fadeTex;                        // non-zero = build the fade textures
+    u16 fogNear;                        // fog start depth
+    u16 fogFar;                         // fog end depth
+    u16 fadeDepthStart;                 // OT depth of the first fade layer (Room_DrawFadeTextures)
+    u16 fadeDepthEnd;                   // OT depth of the last fade layer
+    SectionWord sections[8];            // 8 section words: low byte type, >> 8 word offset
+} RoomFileHdr;
+
 // The current room's ground grid and render settings: the single object
 // D_800EC060_roomGrid, 0x30 bytes (the next symbol, D_800EC090_viewCameraRotMatrix, starts at +0x30;
 // the Game block D_800EC410_game follows at 0x800EC410). Room_SetupModels_8003246C

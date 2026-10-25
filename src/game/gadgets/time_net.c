@@ -31,7 +31,7 @@ extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void MatrixNormal(MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void Model_Draw_80017CF4(void *, s32 *, TimeNetModel *);
 extern void Model_ProjectVerts_80016A80(TimeNetModel *);
 

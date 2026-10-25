@@ -102,29 +102,29 @@ extern u8 D_8013E980_breakableChunks[];
 
 extern void Effect_SpawnPuffStill_8006D5C8(SVECTOR *);
 // Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
-extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
 extern void VectorNormalSS(s16 *a, s16 *b);
 extern void Zako_EmptyStub_80058154(Zako *, s16);
-extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
 extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 r);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern void Zako_SetMoveDir_80055544(Zako *, s16 *, s32, s32);
-extern void Zako_WalkOnGround_80056364(Zako *, s32);
-extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
+extern void Zako_SetMoveDir_80055544(Zako *z, s16 *dir, s32 speed, s16 turnFlag);
+extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
+extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
 extern s16 Zako_MoveAboveGround_80056400(Zako *, s32);
 extern void EventCam_Start_8004D3BC(s32, Ent *);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Mechanism_Trigger_8008FD10(s16, Mechanism *);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_Shake_80048A20(s32 arg0);
-extern void RoomModel_BindFromTable_80015CE8(void *arg0, s32 arg1);
-extern void Effect_Break_8006AAC0(RoomObj *arg0, s16 arg1, s32 arg2);
+extern void RoomModel_BindFromTable_80015CE8(RoomModel *rm, s32 idx);
+extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
 extern void Effect_SpawnAtPlayer_8006AB70(void);
 extern void Effect_SpawnChunks_80070310(RoomObj *, void *);
-extern void Effect_Explosion_8006B450(s32, s32, s32);
+extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
 extern void Mechanism_FallToGround_80091678(RoomObj *arg0, Mechanism *arg1);
 extern void Sound_PlaySE_800878D0(s32 arg0, Task *arg1);
 extern s16 RoomObj_AreaMask_80088ACC(Obj *);
@@ -316,9 +316,9 @@ void ZakoAI_Type0F_HitCheck_8013D670(Zako *self) {
         return;
     }
 
-    self->hit[0] = Zako_AddHitSphereNear_80058240(self, 0x96, (s16)self->posX,
-                                (s16)(self->posY - (self->height >> 1)),
-                                (s16)self->posZ, self->attack, self->collFlags);
+    self->hit[0] = Zako_AddHitSphereNear_80058240(self, 0x96, self->posX,
+                                (self->posY - (self->height >> 1)),
+                                self->posZ, self->attack, self->collFlags);
 }
 
 void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
@@ -347,7 +347,7 @@ void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
             obj->velY = 4;
-            obj->hit[0] = ((s32 (*)(Zako *, s32, s16, s16, s16, s16, s16))Zako_AddHitSphereNear_80058240)(obj, 1, obj->posX, obj->posY, obj->posZ, obj->attack, obj->collFlags);
+            obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 1, obj->posX, obj->posY, obj->posZ, obj->attack, obj->collFlags);
         }
         break;
     case 2:

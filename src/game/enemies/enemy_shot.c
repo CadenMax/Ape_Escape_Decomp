@@ -118,7 +118,7 @@ extern Projectile *Projectile_Alloc_80084B98(void);
 extern void Projectile_SetLife_80084C88(Projectile *, s32);
 extern void Projectile_Set_80084C18(Projectile *, s16 *, SVECTOR *, s32);
 extern void Projectile_SetTrail_80084C44(Projectile *, s32);
-extern void Projectile_SetHitEffect_80084D48(Projectile *, s32, s32, s32);
+extern void Projectile_SetHitEffect_80084D48(Projectile *p, s16 effect, u8 hitSE, u8 surfaceSE);
 extern void Effect_Spawn_80069918(s32, s16 *);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
@@ -135,15 +135,15 @@ void EnemyShots_Draw_80059B74(void);
 void EnemyShots_Update_80059FC4(void);
 
 void EnemyShots_Init_80059300(void) {
-    char *p;
-    int i;
+    EnemyShot *p;
+    s32 i;
 
     i = 0xF;
-    p = (char *)D_800B8DF0_enemyShots;
+    p = D_800B8DF0_enemyShots;
     do {
-        p[0xC] = 0;
+        p->type = 0;
         i -= 1;
-        p += 0x30;
+        p++;
     } while (i >= 0);
 }
 

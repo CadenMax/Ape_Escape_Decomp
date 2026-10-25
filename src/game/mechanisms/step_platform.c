@@ -45,8 +45,8 @@ s32 Mechanism_CarryLinked_80094C4C(s16 idx, Vec3s16 *pos, Vec3s16 *prevPos);
 s32 Mechanism_MoveWithRiders_80094CF0(s32 idx, s16 deltaX, s16 deltaY, s16 deltaZ);
 s32 Mechanism_MonkeyOnBox_80094F3C(RoomObj *box);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern s32 RoomObj_ContainsPoint_800909FC(RoomObj *, s32, s32, s32);
-extern void Camera_MoveCurrent_800476B0(s16, s16, s16);
+extern int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
+extern void Camera_MoveCurrent_800476B0(s32 dx, s32 dy, s32 dz);
 
 // ---- Step platforms ------------------------------------------------------
 

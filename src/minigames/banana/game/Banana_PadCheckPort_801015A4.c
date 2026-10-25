@@ -12,7 +12,7 @@ extern u8 D_80118CB0_padActAlign[8];
 extern s32 PadGetState_80111E40(s32);
 extern void Banana_PadSetConnected_8010180C(Obj *, s32, s32);
 extern s32 PadSetActAlign_80112174(s32, u8 *);
-extern void Banana_PadSetMainModeWait_80101768(Obj *, s32, s32, s32);
+extern s32 Banana_PadSetMainModeWait_80101768(void *obj, s32 a, s32 b, s32 c);
 extern void PadSetAct_801121F4(s32, s16 *, s32);
 
 void Banana_PadCheckPort_801015A4(Obj *o, s32 i) {

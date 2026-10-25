@@ -38,7 +38,7 @@ void *Ski_Alloc_8011F054(s32 size) {
                 D_801404C0_heapHigh = (u8 *)cur + size;
             }
 
-            return (u8 *)blk + 8;
+            return blk + 1;
         }
 
         cur = next;

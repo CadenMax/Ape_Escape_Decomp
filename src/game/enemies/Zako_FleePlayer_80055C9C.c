@@ -2,9 +2,9 @@
 #include "player.h"
 #include "zako.h"
 
-extern void Obj_TurnToward_8005687C(Zako *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
+extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
 extern void Zako_SetForwardVel_80056220(Zako *arg0, s16 arg1);
-extern s32 Zako_IsOutsideArea_80055390(Zako *arg0, s32 arg1);
+extern s32 Zako_IsOutsideArea_80055390(Zako *z, s16 margin);
 extern void Zako_MoveTowardHome_80055694(Zako *a0, s32 a1, s32 a2);
 
 s32 Zako_FleePlayer_80055C9C(Zako *z, s16 speed) {

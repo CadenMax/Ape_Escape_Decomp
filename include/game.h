@@ -50,7 +50,8 @@ typedef struct DrawBuffer {
 // (OtBuf *)D_800EC410_game.db[i].ot.
 typedef struct OtBuf {
     u32 ot[0x1000];
-    u8 pad[0x78];
+    u32 otTerm;                     // DrawBuffer.otTerm
+    u8 pad[0x74];
 } OtBuf;
 
 // 4 bytes copied as a unit (lwl/lwr, swl/swr).
@@ -103,6 +104,7 @@ typedef struct Game {
         u8 b;
         u16 h;
     } transitionReq;                // 0x8134 the last Game_Transition_8005D130 request code, which Game_InGame then acts on: entry codes
+
                                     //        (1 stage start, 2 room entered), 3 playing, door/exit/death codes. Only Game_Transition writes it
                                     //        (runtime evidence/exp-game-exitreason-writers.json.gz). Read as a byte or a halfword
     u16 clearStatus;            // 0x8136 level clear status (CLEAR_STATUS_*): 0 not cleared, 1 CLEARED, 2 COMPLETED (D_800DFD30_stageStatus[level]). In Stage_UpdateClearStatus_80097CDC's default case 1 = required monkeys caught and 2 = every monkey caught; levels 0x11, 0x16 and 0x18-0x1D give 1 without the required monkeys, and level 0x1E always gives 2
@@ -141,7 +143,7 @@ typedef struct Game {
     s16 stageCoins;             // 0x8192 coins in the level (level table byte 3; summed over levels 0x18-0x1D)
     u8 *unk8194;                // 0x8194 the stage-file section at 0x80154000 + [0x801544CC], stored by Stage_EnterRoom_80096794; no reader
     s32 unk8198;                    // 0x8198
-    void *roomHeader;               // 0x819C the current room's header: 0x80154000 + entry 3 of the room file's table, set on every
+    struct RoomFileHdr *roomHeader; // 0x819C the current room's header: 0x80154000 + entry 3 of the room file's table, set on every
                                     //        Room_Enter; its flag word differs between rooms of one level (runtime
                                     //        evidence/exp-game-levelheader-per-room.json.gz)
     void *roomMap;                  // 0x81A0 room map header (w, h, n, data)
@@ -177,7 +179,7 @@ typedef struct Game {
                                     //        {x, y, z, reload} points) that the drip/drop mechanism inits read; otherwise it points at the file base
                                     //        (runtime evidence/exp-game-effdata.json.gz)
     void *cameraData;               // 0x8258 -> D_800E6990_cameraCtl
-    void *cameraTable;              // 0x825C 0x80102800
+    struct CameraTable *cameraTable; // 0x825C 0x80102800
     SVECTOR cameraEye;              // 0x8260 D_800F4670_cameraEye
     SVECTOR cameraAt;               // 0x8268 D_800F4678_cameraAt
     u16 unk8270;                    // 0x8270 set 0 by Room_Enter_80031B80; nothing reads it

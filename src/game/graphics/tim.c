@@ -52,9 +52,15 @@ extern void DrawSync(s32);
 extern void printf(char *, u32);
 extern void exit(s32);
 extern void Mem_Sfree_8008C144(void *);
-extern u8 *Mem_Smalloc_8008C17C();
+extern u8 *Mem_Smalloc_8008C17C(s32 size);
 extern void MoveImage(RECT *, u16, u16);
 extern void SetDrawMove(void *, RECT *, s32, s32);
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    OtTag *tag;
+} PacketCursor;
 
 // Uploads a list of TIM images (id 0x10; ids 0x10010 / 0x20010 have 4-bit RLE pixel data unpacked by
 // Tim_UnpackRle4A / Tim_UnpackRle4B) to VRAM with LoadImage2 according to their pixel mode; an unknown mode
@@ -109,7 +115,7 @@ void Tim_LoadList_80068D70(u32 *p) {
                 LoadImage2(p + 1, p + 3);
                 p += *p >> 2;
                 DrawSync(0);
-                sz = ((s16 *)p)[4] * ((s16 *)p)[5];
+                sz = ((RECT *)(p + 1))->w * ((RECT *)(p + 1))->h;     // the block's image rectangle
                 sz2 = sz * 2;
 
                 if ((id >> 16) == 1)
@@ -198,7 +204,7 @@ u8 *Tim_UnpackRle4B_8006901C(u8 *src, u32 size) {
         lo = c & 0xF;
         if (hi == lo) {
             src++;
-            for (j = 0; j < (u32)(*src + 2); j++) {
+            for (j = 0; j < (*src + 2); j++) {
                 p = dst + (i >> 1);
                 c = *p;
 
@@ -284,7 +290,7 @@ void Vram_MoveList_80069148(VramMoveEntry *p) {
 void Vram_AnimateTextures_80069258(void) {
     RECT r;
     VramMoveEntry *e;
-    u8 *prim;
+    PacketCursor prim;
     OtTag *ot;
     s32 frame;
     s32 off;
@@ -297,7 +303,7 @@ void Vram_AnimateTextures_80069258(void) {
     e = D_800B99B0_vramMoveList.ptr;
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[4095];
-    prim = D_800EC410_game.prim;
+    prim.b = D_800EC410_game.prim;
     frame = D_800EC410_game.frame;
 
     for (; e->type != 0; e++) {
@@ -313,18 +319,18 @@ void Vram_AnimateTextures_80069258(void) {
             r.y = e->y2 + off;
             r.w = e->w;
             r.h = e->h - off;
-            SetDrawMove(prim, &r, e->x, e->y);
-            ((OtTag *)prim)->addr = ot->addr;
-            ot->addr = (u32)prim;
-            prim += 24;
+            SetDrawMove(prim.b, &r, e->x, e->y);
+            prim.tag->addr = ot->addr;
+            ot->addr = (u32)prim.b;
+            prim.b += sizeof(DR_MOVE);
 
             if (off != 0) {
                 r.y = e->y2;
                 r.h = off;
-                SetDrawMove(prim, &r, e->x, e->y + e->h - off);
-                ((OtTag *)prim)->addr = ot->addr;
-                ot->addr = (u32)prim;
-                prim += 24;
+                SetDrawMove(prim.b, &r, e->x, e->y + e->h - off);
+                prim.tag->addr = ot->addr;
+                ot->addr = (u32)prim.b;
+                prim.b += sizeof(DR_MOVE);
             }
             break;
         case 1:
@@ -335,10 +341,10 @@ void Vram_AnimateTextures_80069258(void) {
             r.y = e->y;
             r.w = e->w;
             r.h = e->h;
-            SetDrawMove(prim, &r, e->x2, e->y2);
-            ((OtTag *)prim)->addr = ot->addr;
-            ot->addr = (u32)prim;
-            prim += 24;
+            SetDrawMove(prim.b, &r, e->x2, e->y2);
+            prim.tag->addr = ot->addr;
+            ot->addr = (u32)prim.b;
+            prim.b += sizeof(DR_MOVE);
             break;
         case 3:
             off = (D_800EC410_game.bufIdx != 0) << 8;
@@ -346,13 +352,13 @@ void Vram_AnimateTextures_80069258(void) {
             r.y = e->y + off;
             r.w = e->w;
             r.h = e->h;
-            SetDrawMove(prim, &r, e->x2, e->y2);
-            ((OtTag *)prim)->addr = ot->addr;
-            ot->addr = (u32)prim;
-            prim += 24;
+            SetDrawMove(prim.b, &r, e->x2, e->y2);
+            prim.tag->addr = ot->addr;
+            ot->addr = (u32)prim.b;
+            prim.b += sizeof(DR_MOVE);
             break;
         }
     }
 
-    D_800EC410_game.prim = prim;
+    D_800EC410_game.prim = prim.b;
 }

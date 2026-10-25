@@ -186,7 +186,7 @@ extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void LoadImage(RECT *arg0, void *arg1);
-extern void Sound_FadeOutBGM_800876E4(void);
+extern s32 Sound_FadeOutBGM_800876E4(void);
 extern void *Mem_Smalloc_8008C17C(s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
@@ -371,30 +371,30 @@ void Credits_LoadPicture_80136494(s32 index, s32 slot) {
     }
 
     p += 2;
-    rect = *(RECT *)((u8 *)p + 4);
+    rect = *(RECT *)(p + 1);         // the block's VRAM rectangle, after its length word
     rect.x = 0x1C0;
     rect.y = slot + 0xFE;
-    LoadImage(&rect, (u8 *)p + 0xC);
+    LoadImage(&rect, p + 3);
     p += p[0] >> 2;
-    rect = *(RECT *)((u8 *)p + 4);
+    rect = *(RECT *)(p + 1);         // the block's VRAM rectangle, after its length word
     rect.x = (slot << 7) + 0x1C0;
     rect.y = 0;
-    LoadImage(&rect, (u8 *)p + 0xC);
+    LoadImage(&rect, p + 3);
 }
 
 void Credits_Init_80136590(void) {
     Struct8 rect;
 
     (&D_801380C0_creditsState)->phase = 2;
-    ((Struct801380C0 *)&D_801380C0_creditsState)->unk4 = 0;
-    ((Struct801380C0 *)&D_801380C0_creditsState)->pictureTimer = 0x3C;
-    ((Struct801380C0 *)&D_801380C0_creditsState)->unkC = 0;
-    ((Struct801380C0 *)&D_801380C0_creditsState)->scroll = 0;
-    ((Struct801380C0 *)&D_801380C0_creditsState)->pictureFade = 0;
-    ((Struct801380C0 *)&D_801380C0_creditsState)->nextPicture = 0;
-    ((Struct801380C0 *)&D_801380C0_creditsState)->pictureSlot = 0;
-    ((Struct801380C0 *)&D_801380C0_creditsState)->endTimer = 0;
-    ((Struct801380C0 *)&D_801380C0_creditsState)->fadeOut = 0;
+    D_801380C0_creditsState.unk4 = 0;
+    D_801380C0_creditsState.pictureTimer = 0x3C;
+    D_801380C0_creditsState.padC = 0;
+    D_801380C0_creditsState.scroll = 0;
+    D_801380C0_creditsState.pictureFade = 0;
+    D_801380C0_creditsState.nextPicture = 0;
+    D_801380C0_creditsState.pictureSlot = 0;
+    D_801380C0_creditsState.endTimer = 0;
+    D_801380C0_creditsState.fadeOut = 0;
     rect = D_80137838_vramClearRect;
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);

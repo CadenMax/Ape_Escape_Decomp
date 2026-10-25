@@ -12,6 +12,7 @@
 #include "roomgrid.h"
 #include "game.h"
 #include "tag24.h"
+#include "libgpu.h"
 
 // gte_stsxy3_s8 / gte_stsz3_s8 / gte_ldsxy3_s8 (include/gte_extra.h): SXY0-2 / SZ1-3 stored to (or SXY0-2 loaded from) three 8-byte SVECTOR slots through one pointer
 // gte_ldfc1 (include/gte_extra.h): the same register written to all three far-colour components
@@ -153,7 +154,7 @@ typedef struct {
     u8 tag[3];
     u8 len;
     u32 mode;
-    u32 rgb0;
+    union { u32 w; u8 b[4]; } rgb0;     // b[3] the GPU code
     u32 xy0;
     u32 rgb1;
     u32 xy1;
@@ -274,7 +275,7 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
     p->slopeZ = 0;
     p->slopeX = 0;
 
-    if (!(*(u32 *)D_800EC410_game.roomHeader & 2)) {
+    if (!(D_800EC410_game.roomHeader->flags & 2)) {
         w = D_800EC060_roomGrid.w;
         d = D_800EC060_roomGrid.d;
         ax = x + (w << 8);
@@ -416,7 +417,7 @@ void RoomGrid_Draw_80043AAC(void) {
     src = D_800EC060_roomGrid.colours;
     s = (GridDrawScratch *)0x1F800000;
 
-    if (*(u32 *)D_800EC410_game.roomHeader & 1) {
+    if (D_800EC410_game.roomHeader->flags & 1) {
         return;
     }
 
@@ -434,9 +435,9 @@ void RoomGrid_Draw_80043AAC(void) {
     s->tpage = 0x18;
     s->w = D_800EC060_roomGrid.w;
     s->h = D_800EC060_roomGrid.d;
-    s->lim = *(u16 *)((u8 *)D_800EC410_game.roomHeader + 0x16);
-    s->near = *(u16 *)&D_800EC060_roomGrid.fogStart;
-    s->far = *(u16 *)&D_800EC060_roomGrid.fogScale;
+    s->lim = D_800EC410_game.roomHeader->unk16;
+    s->near = D_800EC060_roomGrid.fogStart;
+    s->far = D_800EC060_roomGrid.fogScale;
     s->ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot + 0x28;
     s->z = ((s->h >> 1) - (s->h >> 2)) << 10;
     // w in a scoped temporary: one lhu of s->w feeds all three terms
@@ -538,7 +539,7 @@ void RoomGrid_Draw_80043AAC(void) {
 
                         s->tex = (s->cell >> 3) & 0xF;
                         k = r * 3 + c;
-                        s->clut = ((u16)s->tex + 0xF0) << 6 | 0x37;
+                        s->clut = (s->tex + 0xF0) << 6 | 0x37;
                         s->v[0] = s->p[k];
                         s->v[1] = s->p[k + 3];
                         s->v[2] = s->p[r * 2 + 9 + c];
@@ -748,7 +749,7 @@ void RoomGrid_Draw_80043AAC(void) {
 
                         s->tex = (s->cell >> 3) & 0xF;
                         k = r * 3 + c;
-                        s->clut = ((u16)s->tex + 0xF0) << 6 | 0x37;
+                        s->clut = (s->tex + 0xF0) << 6 | 0x37;
 
                         switch ((s->cell >> 2) & 1) {
                         case 0:
@@ -994,14 +995,14 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 a = s->v[0].sxy.w;
                 gte_dpcs();
                 f->xy0 = a;
-                gte_strgbn_mm(22, &f->rgb0);
+                gte_strgbn_mm(22, &f->rgb0.w);
                 gte_stszn_r(17, a);
                 gte_lddp_n(a);
                 a = s->v[1].sxy.w;
                 gte_dpcs();
                 f->len = 9;
                 f->mode = 0xE1000240;
-                ((u8 *)&f->rgb0)[3] = 0x3A;
+                f->rgb0.b[3] = 0x3A;
                 f->xy1 = a;
                 gte_strgbn_mm(22, &f->rgb1);
                 gte_stszn_r(18, a);
@@ -1019,7 +1020,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 {
                     u32 *o = s->ot + s->otz;
                     a = getaddr24(o);
-                    next = prim + 0x28;
+                    next = prim + sizeof(FogG4);
                     setaddr24(o, (u32)next << 8);
                     a = (a >> 8) | 0x0C000000;
                     *(u32 *)next = a;
@@ -1102,7 +1103,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
             PG->uv2 = s->uv[2];
             PG->uv3 = s->uv[3];
             PG->code = s->code;
-            prim += 0x34;
+            prim += sizeof(POLY_GT4);
             D_800EC414_gamePrim = prim;
             return;
         } else {
@@ -1242,7 +1243,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 PG->uv2 = u;
             }
 
-            prim += 0x28;
+            prim += sizeof(POLY_GT3);
             D_800EC414_gamePrim = prim;
             return;
         } else {
@@ -1275,7 +1276,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 c = s->v[2].z.w;
                 q->v[3].sxy.w = b;
                 // scalar store: the COLW load below does not depend on it (scheduling priority)
-                *(u32 *)&q->col[0] = COL(s->ci[0]);
+                *&q->col[0] = COL(s->ci[0]);
                 za = VH(s->v[0].z.f.z);
                 i1 = COLW(i2);
                 i0 = COL(s->ci[2]);
@@ -1399,7 +1400,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 PG->uv2 = u;
             }
 
-            prim += 0x28;
+            prim += sizeof(POLY_GT3);
             D_800EC414_gamePrim = prim;
             return;
         } else {
@@ -1430,7 +1431,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 q->v[2].sxy.w = c;
                 q->v[3].sxy.w = b;
                 // scalar store: the COLW load below does not depend on it (scheduling priority)
-                *(u32 *)&q->col[0] = COL(s->ci[1]);
+                *&q->col[0] = COL(s->ci[1]);
                 c = s->v[2].z.w;
                 b = s->v[3].z.w;
                 za = VH(s->v[1].z.f.z);
@@ -1607,7 +1608,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         gte_strgb3(&((PolyG4 *)D_800EC410_game.prim)->r0, &((PolyG4 *)D_800EC410_game.prim)->c1, &((PolyG4 *)D_800EC410_game.prim)->c2);
         ((PolyG4 *)D_800EC410_game.prim)->len = 6;
         ((PolyG4 *)D_800EC410_game.prim)->code = 0x30;
-        D_800EC410_game.prim = (PolyG4 *)((u8 *)D_800EC410_game.prim + 0x1C);
+        D_800EC410_game.prim = (POLY_G3 *)D_800EC410_game.prim + 1;
         return;
 
     case 2:
@@ -1626,7 +1627,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         gte_strgb3(&((PolyG4 *)D_800EC410_game.prim)->r0, &((PolyG4 *)D_800EC410_game.prim)->c1, &((PolyG4 *)D_800EC410_game.prim)->c2);
         ((PolyG4 *)D_800EC410_game.prim)->len = 6;
         ((PolyG4 *)D_800EC410_game.prim)->code = 0x30;
-        D_800EC410_game.prim = (PolyG4 *)((u8 *)D_800EC410_game.prim + 0x1C);
+        D_800EC410_game.prim = (POLY_G3 *)D_800EC410_game.prim + 1;
         return;
 
     }

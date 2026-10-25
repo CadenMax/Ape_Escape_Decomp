@@ -14,6 +14,7 @@
 #include "ctx.h"
 #include "hud.h"
 #include "game.h"
+#include "roomgrid.h"
 #include "gte_extra.h"
 #include "tag24.h"
 #include "libgpu.h"
@@ -25,19 +26,12 @@
 // The plain TILE, POLY_F4, SPRT and SPRT_8 primitives and the draw-mode primitive (DR_TPAGE) are libgpu.h's;
 // the packets below keep the game's own views (a draw-mode word in front, colours or coordinates as words).
 
-// The room header (Game.roomHeader) as Hud_Draw reads it: the two background colours and the fade-texture flag.
-typedef struct {
-    u8 pad0[0x18];
-    CVECTOR c18;
-    CVECTOR c1C;
-    u8 pad20[0xA];
-    u16 fadeTex;                        // LvlHdr.fadeTex: non-zero = build the fade textures; Hud_Draw then calls Room_DrawFadeTextures
-} RoomHeaderBg;
 
 // A draw-mode word followed by a SPRT, with the colour as one word.
 typedef struct {
     u8 tag[3], len;
-    u32 mode, color;
+    u32 mode;
+    union { u32 w; u8 b[4]; } color;   // byte 3 the GPU code
     s16 x, y;
     u8 u, v;
     u16 clut, w, h;
@@ -70,12 +64,6 @@ typedef struct {
     u8 pad;
 } Color4;
 
-// The room header (Game.roomHeader) as Room_DrawFadeTextures reads it: the OT depths of the fade layers.
-typedef struct {
-    u8 pad[0x30];
-    u16 fadeDepthStart;                 // OT depth of the first fade layer
-    u16 fadeDepthEnd;                   // OT depth of the last fade layer
-} RoomHeaderFade;
 
 // A draw-mode word followed by a POLY_F4.
 typedef struct {
@@ -101,7 +89,8 @@ typedef struct {
 // A draw-mode word followed by a SPRT, with the colour and the uv/clut as words.
 typedef struct {
     u8 tag[3], len;
-    u32 mode, color;
+    u32 mode;
+    union { u32 w; u8 b[4]; } color;   // byte 3 the GPU code
     s16 x, y;
     u32 uvclut;
     u16 w, h;
@@ -130,7 +119,7 @@ typedef struct {
 // A LINE_F3 primitive.
 typedef struct {
     u8 tag[3], len;
-    u32 color;
+    union { u32 w; u8 b[4]; } color;   // byte 3 the GPU code
     u32 xy0, xy1, xy2;
     u32 term;
 } LineF3;
@@ -151,7 +140,7 @@ typedef struct {
 // A SPRT primitive with the colour as one word.
 typedef struct {
     u8 tag[3], len;
-    u32 color;
+    union { u32 w; u8 b[4]; } color;   // byte 3 the GPU code
     s16 x, y;
     u8 u, v;
     u16 clut;
@@ -201,10 +190,10 @@ extern s32 Cutscene_IsActive_8009B880(void);
 extern s32 Stage_IsTimed_80097758(void);
 extern s32 StageClock_GetFreeze_8005DD64(void);
 extern void Hud_DrawGadgets_800816F8(void);
-extern void Hud_DrawLivesPanel_80095770(void);
+extern s32 Hud_DrawLivesPanel_80095770(void);
 extern void Hud_DrawButtonHints_80046BE4(void);
-extern void Hud_DrawMonkeyPanel_8009537C(void);
-extern void Hud_DrawChipCounter_80095A04(void);
+extern s32 Hud_DrawMonkeyPanel_8009537C(void);
+extern s32 Hud_DrawChipCounter_80095A04(void);
 extern void BuzzAttack_DrawMinimap_8013D424(s32);
 extern u16 *Mem_Smalloc_8008C17C(s32 size);
 extern void Mem_Sfree_8008C144(u16 *ptr);
@@ -236,10 +225,20 @@ static inline u32 UVC(s32 d) { u32 uc, vv; vv = (d / 4 * 16 + 0xA0) << 8; uc = (
 
 // ---- HUD and cookies -----------------------------------------------------
 
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    DR_TPAGE *tpage;
+    LineF3 *lineF3;
+    PolyG4Words *polyG4Words;
+    SPRT *sprt;
+    SPRT_8 *sprt8;
+} PacketCursor;
+
 // Besides the HUD it first draws two full-width background tiles at OT 0xFFF, coloured from the room
 // header (c1C above, c18 below a split set by the view matrix).
 void Hud_Draw_8005E120(void) {
-    RoomHeaderBg *env;
+    RoomFileHdr *env;
     TILE *p;
     s32 a;
     s32 r;
@@ -373,7 +372,7 @@ void Hud_DrawCookies_8005E4D8(void) {
     for (i = D_800EC388_playerCookies - 1; i >= 0; i--) {
         p->len = 5;
         p->mode = 0xE100020F;
-        ((u8 *)&p->color)[3] = 0x67;
+        p->color.b[3] = 0x67;
         p->clut = 0x367F;
         p->x = D_800B02C0_cookiePos[i].x;
         p->y = D_800B02C0_cookiePos[i].y;
@@ -386,7 +385,7 @@ void Hud_DrawCookies_8005E4D8(void) {
     }
 
     p->len = 5;
-    ((u8 *)&p->color)[3] = 0x67;
+    p->color.b[3] = 0x67;
     p->u = 0x80;
     p->v = 0x40;
     p->w = 0x47;
@@ -547,10 +546,10 @@ void Room_BuildFadeTextures_8005E81C(RECT *rect, s32 idx, Color4 col) {
 // depths spread from the header's fadeDepthStart (+0x30) to fadeDepthEnd (+0x32), capped at 0x1000. Called by Hud_Draw
 // (n = 0) when the header's fadeTex (+0x2A) is set.
 void Room_DrawFadeTextures_8005EAE0(s32 n) {
-    u8 *p = D_800EC410_game.prim;
+    DR_MOVE *p = D_800EC410_game.prim;
     RECT r = D_800A5AE8_fadeTexMoveRect;
-    u32 a = ((RoomHeaderFade *)D_800EC410_game.roomHeader)->fadeDepthStart;
-    u32 b = ((RoomHeaderFade *)D_800EC410_game.roomHeader)->fadeDepthEnd;
+    u32 a = D_800EC410_game.roomHeader->fadeDepthStart;
+    u32 b = D_800EC410_game.roomHeader->fadeDepthEnd;
     s32 i;
     u32 k;
     u32 v;
@@ -565,7 +564,7 @@ void Room_DrawFadeTextures_8005EAE0(s32 n) {
     buf = (OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[4095];
     addp(ot, p);
-    p += 24;
+    p++;
 
     for (i = 0; i < 7; i++) {
         r.x = (i % 4) * 16 + 0x240;
@@ -579,7 +578,7 @@ void Room_DrawFadeTextures_8005EAE0(s32 n) {
             k = v;
         bufs = (OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         addp((u8 *)bufs + (k << 2), p);
-        p += 24;
+        p++;
     }
 
     D_800EC414_gamePrim = p;
@@ -728,14 +727,14 @@ void Pad_DebugSticks_8005EF58(void) {
 // 0x11 and 0x16..0x1E draw a single blinking icon instead unless clearStatus is 2. Nothing is drawn
 // with clearStatus 1, with no monkeys to catch, or in level 0x1E with clearStatus 2.
 void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
-    SPRT *p;
+    PacketCursor p;
     u32 *ot;
     s32 step;
     u8 w;
     s32 i;
     u8 v;
 
-    p = D_800EC410_game.prim;
+    p.sprt = D_800EC410_game.prim;
     ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
 
     if (D_800EC410_game.clearStatus == 1) {
@@ -751,23 +750,23 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
     }
 
     if ((D_800EC410_game.stage == 0x11 || (u16)(D_800EC410_game.stage - 0x16) < 9) && D_800EC410_game.clearStatus != 2) {
-        setlen(p, 4);
-        p->code = 0x65;
-        p->x0 = x;
-        p->y0 = y;
+        setlen(p.sprt, 4);
+        p.sprt->code = 0x65;
+        p.sprt->x0 = x;
+        p.sprt->y0 = y;
         v = 0xA0;
 
         if (D_800EC410_game.frame % 10 >= 6) {
             v = 0x80;
         }
 
-        p->u0 = 0xE0;
-        p->clut = 0x37FF;
-        p->v0 = v;
-        p->w = 0x20;
-        p->h = 0x20;
-        addpOtM(ot, p);
-        p++;
+        p.sprt->u0 = 0xE0;
+        p.sprt->clut = 0x37FF;
+        p.sprt->v0 = v;
+        p.sprt->w = 0x20;
+        p.sprt->h = 0x20;
+        addpOtM(ot, p.sprt);
+        p.sprt++;
     } else {
         step = 200 / D_800EC410_game.monkeysToCatch;
         if (step > 32) {
@@ -776,52 +775,52 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
 
         for (i = 0; i < D_800EC410_game.monkeysToCatch; i++) {
             if (i < D_800EC410_game.monkeysCaught) {
-                setlen(p, 4);
-                p->code = 0x67;
-                p->x0 = x;
-                p->y0 = y;
+                setlen(p.sprt, 4);
+                p.sprt->code = 0x67;
+                p.sprt->x0 = x;
+                p.sprt->y0 = y;
                 w = 0x60;
 
                 if (D_800EC410_game.frame % 10 >= 6) {
                     w = 0x40;
                 }
 
-                p->v0 = w;
-                p->u0 = 0x80;
-                p->clut = 0x3A3F;
-                p->w = 0x20;
-                p->h = 0x20;
-                addpOtM(ot, p);
-                p++;
+                p.sprt->v0 = w;
+                p.sprt->u0 = 0x80;
+                p.sprt->clut = 0x3A3F;
+                p.sprt->w = 0x20;
+                p.sprt->h = 0x20;
+                addpOtM(ot, p.sprt);
+                p.sprt++;
             } else {
-                setlen(p, 4);
-                p->code = 0x67;
-                p->x0 = x;
-                p->y0 = y;
+                setlen(p.sprt, 4);
+                p.sprt->code = 0x67;
+                p.sprt->x0 = x;
+                p.sprt->y0 = y;
                 w = 0x60;
 
                 if (D_800EC410_game.frame % 10 >= 6) {
                     w = 0x40;
                 }
 
-                p->v0 = w;
-                p->u0 = 0xA0;
-                p->clut = 0x3A7F;
-                p->w = 0x20;
-                p->h = 0x20;
-                addpOtM2(ot, p);
-                p++;
+                p.sprt->v0 = w;
+                p.sprt->u0 = 0xA0;
+                p.sprt->clut = 0x3A7F;
+                p.sprt->w = 0x20;
+                p.sprt->h = 0x20;
+                addpOtM2(ot, p.sprt);
+                p.sprt++;
             }
 
             x -= step;
         }
     }
 
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE100020F;
-    addpOtM(ot, p);
-    p = (SPRT *)((DR_TPAGE *)p + 1);
-    D_800EC414_gamePrim = p;
+    setlen(p.sprt, 1);
+    p.tpage->code[0] = 0xE100020F;
+    addpOtM(ot, p.sprt);
+    p.sprt = (SPRT *)(p.tpage + 1);
+    D_800EC414_gamePrim = p.sprt;
 }
 
 // 32x32 icon of the lives counter; both callers, Hud_DrawLivesPanel and
@@ -833,7 +832,7 @@ void Hud_DrawLivesIcon_8005F62C(s32 x, s32 y) {
     u32 *ot = &D_800EC410_game.db[0].otTerm + D_800EC410_game.bufIdx * (sizeof(DrawBuffer) / 4);
 
     p->len = 5;
-    ((u8 *)&p->color)[3] = 0x67;
+    p->color.b[3] = 0x67;
     p->v = 0x60;
     p->u = 0xC0;
     p->clut = 0x3AFF;
@@ -885,7 +884,7 @@ void Hud_DrawDigit_8005F7A0(s32 x, s32 y, s32 digit) {
     else
         digit = (digit + 9) % 10;
     p->len = 5;
-    ((u8 *)&p->color)[3] = 0x67;
+    p->color.b[3] = 0x67;
     p->w = 24;
     p->h = 24;
     p->mode = 0xE100021D;
@@ -1002,7 +1001,7 @@ void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame) {
 
     frame >>= 3;
     p->len = 5;
-    ((u8 *)&p->color)[3] = 0x65;
+    p->color.b[3] = 0x65;
     p->x = x;
     p->mode = 0xE100021D;
     p->y = y;
@@ -1087,7 +1086,7 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     SVECTOR b;
     SVECTOR c;
     VECTOR d;
-    LineF3 *l;
+    PacketCursor l;
     s32 v;
     s32 x;
     u32 col;
@@ -1095,7 +1094,7 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     u32 *ot;
 
     v = (t * 42) / 60;
-    l = (LineF3 *)D_800EC410_game.prim;
+    l.lineF3 = D_800EC410_game.prim;
     ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[4096];
 
     if (v > 96) {
@@ -1107,38 +1106,38 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
 
     x = v + 0xA0;
     p0 = x | 0x340000;
-    l->color = col | 0x808080;
-    l->len = 5;
-    ((u8 *)&l->color)[3] = 0x48;
-    l->term = 0x55555555;
-    l->xy0 = 0x3C00A0;
-    l->xy1 = 0x3400A0;
-    l->xy2 = p0;
-    addpOtM(ot, l);
-    l++;
-    l->color = col & 0x7F7F;
+    l.lineF3->color.w = col | 0x808080;
+    l.lineF3->len = 5;
+    setcode(l.lineF3, 0x48);
+    l.lineF3->term = 0x55555555;
+    l.lineF3->xy0 = 0x3C00A0;
+    l.lineF3->xy1 = 0x3400A0;
+    l.lineF3->xy2 = p0;
+    addpOtM(ot, l.lineF3);
+    l.lineF3++;
+    l.lineF3->color.w = col & 0x7F7F;
     p1 = x | 0x3C0000;
-    l->len = 5;
-    ((u8 *)&l->color)[3] = 0x48;
-    l->term = 0x55555555;
-    l->xy0 = 0x3C00A0;
-    l->xy1 = p1;
-    l->xy2 = p0;
-    addpOtM(ot, l);
-    l++;
-    ((PolyG4Words *)l)->c0 = col | 0x202020;
-    ((PolyG4Words *)l)->c1 = col | 0x101010;
-    ((PolyG4Words *)l)->c2 = col | 0x101010;
-    ((PolyG4Words *)l)->len = 8;
-    ((PolyG4Words *)l)->c3 = col;
-    ((PolyG4Words *)l)->xy0 = 0x3400A0;
-    ((PolyG4Words *)l)->xy1 = p0;
-    ((PolyG4Words *)l)->xy2 = 0x3C00A0;
-    ((PolyG4Words *)l)->xy3 = p1;
-    ((u8 *)&((PolyG4Words *)l)->c0)[3] = 0x38;
-    addpOtM(ot, l);
-    l = (LineF3 *)((PolyG4Words *)l + 1);
-    D_800EC410_game.prim = (u8 *)l;
+    l.lineF3->len = 5;
+    setcode(l.lineF3, 0x48);
+    l.lineF3->term = 0x55555555;
+    l.lineF3->xy0 = 0x3C00A0;
+    l.lineF3->xy1 = p1;
+    l.lineF3->xy2 = p0;
+    addpOtM(ot, l.lineF3);
+    l.lineF3++;
+    l.polyG4Words->c0 = col | 0x202020;
+    l.polyG4Words->c1 = col | 0x101010;
+    l.polyG4Words->c2 = col | 0x101010;
+    l.lineF3->len = 8;
+    l.polyG4Words->c3 = col;
+    l.lineF3->xy0 = 0x3400A0;
+    l.polyG4Words->xy1 = p0;
+    l.polyG4Words->xy2 = 0x3C00A0;
+    l.polyG4Words->xy3 = p1;
+    setcode(l.lineF3, 0x38);
+    addpOtM(ot, l.lineF3);
+    l.lineF3 = (LineF3 *)(l.polyG4Words + 1);
+    D_800EC410_game.prim = l.lineF3;
     a = D_800A5B00_freezeGaugeModelPos;
     memset(&c, 0, 8);
     *(s32 *)0x1F8003C8 = 2;
@@ -1169,11 +1168,11 @@ void Radar_DrawStatPips_80060244(s32 kind, s32 n) {
 
     for (i = 0; i < 5; i++, x += 8) {
         if (i < n)
-            p->color = 0x808080;
+            p->color.w = 0x808080;
         else
-            p->color = 0x101010;
+            p->color.w = 0x101010;
         p->len = 4;
-        ((u8 *)&p->color)[3] = 0x64;
+        setcode(p, 0x64);
         p->x = x;
         p->y = y;
         p->w = 8;
@@ -1191,16 +1190,18 @@ void Radar_DrawStatPips_80060244(s32 kind, s32 n) {
 void Radar_DrawFrame_80060354(s32 x, s32 y, s32 w, s32 h) {
     s32 i, j;
     s32 u, v;
-    SPRT_8 *p = D_800EC410_game.prim;
+    PacketCursor p;
     u32 *ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[0x1000];
+
+    p.sprt8 = D_800EC410_game.prim;
 
     for (j = 0; j < h; j += 8) {
         for (i = 0; i < w; i += 8) {
-            setlen(p, 3);
-            p->code = 0x77;
-            p->x0 = x + i;
-            p->y0 = y + j;
-            p->clut = 0x77AB;
+            setlen(p.sprt8, 3);
+            p.sprt8->code = 0x77;
+            p.sprt8->x0 = x + i;
+            p.sprt8->y0 = y + j;
+            p.sprt8->clut = 0x77AB;
 
             if (i == 0)
                 u = 0x80;
@@ -1208,7 +1209,7 @@ void Radar_DrawFrame_80060354(s32 x, s32 y, s32 w, s32 h) {
                 u = 0x90;
             else
                 u = 0x88;
-            p->u0 = u;
+            p.sprt8->u0 = u;
 
             if (j == 0)
                 v = 0xA0;
@@ -1216,17 +1217,17 @@ void Radar_DrawFrame_80060354(s32 x, s32 y, s32 w, s32 h) {
                 v = 0xB0;
             else
                 v = 0xA8;
-            p->v0 = v;
-            addPrim24m(ot, p);
-            p++;
+            p.sprt8->v0 = v;
+            addPrim24m(ot, p.sprt8);
+            p.sprt8++;
         }
     }
 
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE100025A;
-    addPrim24m(ot, p);
-    p = (SPRT_8 *)((DR_TPAGE *)p + 1);
-    D_800EC410_game.prim = p;
+    setlen(p.sprt8, 1);
+    p.tpage->code[0] = 0xE100025A;
+    addPrim24m(ot, p.sprt8);
+    p.sprt8 = (SPRT_8 *)(p.tpage + 1);
+    D_800EC410_game.prim = p.sprt8;
 }
 
 void Radar_DrawMonkeyInfo_80060468(Monkey *a) {

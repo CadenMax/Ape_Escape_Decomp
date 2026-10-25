@@ -39,7 +39,7 @@ extern MessageWindow D_800F5AC0_messageWindow;
 
 void MessageWindow_Step_8008E0DC(void);
 void MessageWindow_DrawFrame_8008E31C(void);
-extern void Text_SetPos_8008DE90(s32 arg0, s32 arg1);
+extern void Text_SetPos_8008DE90(s16 x, s16 y);
 extern void Text_DrawGlyph_8008DAB0(u16 arg0, s32 arg1, s32 arg2);
 extern u8 *Text_NextGlyph_8008DE48(u8 *arg0, u16 *arg1);
 
@@ -236,7 +236,7 @@ void MessageWindow_DrawFrame_8008E31C(void) {
             p->w[4] = 0x6001C;
             p->w[3] = (u + 0xC0) | 0x7EDDB000;
             addPrim(ot, p);
-            p = (FramePrim *)((u8 *)p + 0x18);
+            p = (FramePrim *)&p->w[5];       // the next packet follows the 5 words
         }
 
         y += 0x9C;
@@ -252,7 +252,7 @@ void MessageWindow_DrawFrame_8008E31C(void) {
         p->w[3] = 0x503C28;
         p->w[4] = (y << 16) | ((x + 0xBB) & 0xFFFF);
         addPrim(ot, p);
-        p = (FramePrim *)((u8 *)p + 0x18);
+        p = (FramePrim *)&p->w[5];       // the next packet follows the 5 words
         y += 0x12;
     }
 
@@ -267,7 +267,7 @@ void MessageWindow_DrawFrame_8008E31C(void) {
     p->w[7] = 0x420C00;
     p->w[8] = ((x + 0xC4) & 0xFFFF) | 0xBA0000;
     addPrim(ot, p);
-    p = (FramePrim *)((u8 *)p + 0x28);
+    p++;
     D_800EC410_game.prim = p;
 }
 

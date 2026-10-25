@@ -6,15 +6,15 @@ extern s32 D_80135D8C_padPressed;
 extern s16 D_80135E34_menuCursor;
 extern s16 D_80135E36_menuTimer;
 extern u16 D_80135D08_gameFlags;
-extern u8 *D_80135D50_hudOt;
+extern u32 *D_80135D50_hudOt;
 extern u16 D_8012ED38_pauseMenu[];
 extern u16 D_8012ED44_pauseMenuTraining[];
 extern u16 D_8012ED50_pauseMenuVs[];
 extern u8 D_8012F198_pauseText[];
-extern void Boxing_PlaySE_80112038(s32);
+extern s16 Boxing_PlaySE_80112038(s16 idx);
 extern void Boxing_PrintText_80104BA4(u8 *);
 extern void Boxing_DrawMenu_801154EC(u16 *, s32, RECT *);
-extern void Boxing_DrawFrame_80114F98(RECT *, u8 *, s32);
+extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
 
 s32 Boxing_PauseMenu_80115728(void) {
     RECT r;
@@ -87,6 +87,6 @@ s32 Boxing_PauseMenu_80115728(void) {
     Boxing_DrawMenu_801154EC(tbl, D_80135E36_menuTimer, &r);
     r.y = 0x58;
     r.h = 0x3E;
-    Boxing_DrawFrame_80114F98(&r, D_80135D50_hudOt + 0x38, 0xF);
+    Boxing_DrawFrame_80114F98(&r, D_80135D50_hudOt + 0xE, 0xF);
     return 0;
 }

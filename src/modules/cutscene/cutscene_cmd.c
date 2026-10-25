@@ -207,24 +207,24 @@ extern Quad8 D_8013C560_zoomCorners;
 extern s32 D_8013C5A4_zoomCapture;
 extern Unk20 D_800E9D40_boneMat1[];
 
-extern u8 *Mem_Smalloc_8008C17C();
+extern u8 *Mem_Smalloc_8008C17C(s32 size);
 extern void Cutscene_GetMaxCounts_80139930(s32 *, s32 *);
 extern void Mem_Sfree_8008C144(void *ptr);
-extern s32 Cutscene_GetObject_80139950(s32);
-extern s32 Cutscene_GetObjectFlags_80139E64(s32);
+extern s32 Cutscene_GetObject_80139950(s16 idx);
+extern u8 Cutscene_GetObjectFlags_80139E64(s32 idx);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void RoomModel_Project_8001610C(StructInner **, MATRIX *, MATRIX *);
 extern void SetBackColor(s32 r, s32 g, s32 b);
 extern void Cutscene_DrawModel_8013BA20(void *, void *, s32, CutDrawParams *);
 // Called through a cast where the bytes need it: calls that read an s32 return value.
 extern void SetGeomScreen(s32);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void SetDrawMove(u8 *, RECT *, s32, s32);
 extern void *memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32, s16 *);
 extern void SetDrawStp(u8 *, s32);
-extern void Effect_DrawBolt_8006F2D4(SVECTOR *, SVECTOR *, s32);
+extern void Effect_DrawBolt_8006F2D4(SVECTOR *from, SVECTOR *to, u16 seed);
 extern void SetFarColor(s32, s32, s32);
 extern void DpqColor(s32 *, s32, s32 *);
 extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
@@ -250,6 +250,13 @@ void Cutscene_SetBoneMatrices_801397B8(s16 *bones, SetBoneMatricesArg1 *obj, s32
 void Cutscene_ComposeBoneMatrices_80139888(Unk20 *bones, SetBoneMatricesArg1 *obj);
 
 // ---- Work memory ----------------------------------------------------------
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    POLY_F4 *f4;
+    POLY_FT4 *ft4;
+} PacketCursor;
 
 void Cutscene_AllocWork_80137DA0(void) {
     s32 vertCount;
@@ -359,7 +366,7 @@ void Cutscene_CmdCopyVramFrame_8013820C(s32 cmd, Arg *args) {
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);
-    D_800EC410_game.prim = prim + 0x18;
+    D_800EC410_game.prim = prim + sizeof(DR_MOVE);
 }
 
 void Cutscene_CmdDrawBoned_801382D4(UnkArg801382D4 *cmd, s32 args) {
@@ -402,7 +409,7 @@ void Cutscene_CmdFadeTile_801383D4(s32 cmd, u8 *args) {
     ((Tile *)p)->g = args[1];
     ((Tile *)p)->b = args[2];
     ((Tile *)p)->code = 0x63;
-    p += 0x10;
+    p += sizeof(Tile);
     D_800EC410_game.prim = p;
 }
 
@@ -466,7 +473,7 @@ void Cutscene_CmdGradientBg_801386F0(s32 cmd, u32 *args) {
     p->c2 = args[2];
     p->c3 = args[3];
     setlen(p, 8);
-    ((u8 *)p)[7] = 0x38;
+    setcode(p, 0x38);
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addpCmdGradientBg(ot, p);
@@ -493,7 +500,7 @@ void Cutscene_CmdCopyVramRects_801387B0(s32 cmd, CmdCopyVramRectsArg *args) {
         SetDrawMove(prim, &args->frame, 0x370, 0x40);
         addpCmdCopyVramRects(D_8013C5B0_copyVramOt, prim);
         D_8013C5B0_copyVramOt = prim;
-        prim += 0x18;
+        prim += sizeof(DR_MOVE);
     }
 
     ofs = args->frame.x - 0x370;
@@ -505,7 +512,7 @@ void Cutscene_CmdCopyVramRects_801387B0(s32 cmd, CmdCopyVramRectsArg *args) {
     SetDrawMove(prim, &r, args->u0, args->v0);
     addpCmdCopyVramRects(D_8013C5B0_copyVramOt, prim);
     D_8013C5B0_copyVramOt = prim;
-    prim += 0x18;
+    prim += sizeof(DR_MOVE);
     ofs = args->frame.x - 0x370;
     r.x = args->r1.x - ofs;
     ofs = args->frame.y - 0x40;
@@ -515,7 +522,7 @@ void Cutscene_CmdCopyVramRects_801387B0(s32 cmd, CmdCopyVramRectsArg *args) {
     SetDrawMove(prim, &r, args->u1, args->v1);
     addpCmdCopyVramRects(D_8013C5B0_copyVramOt, prim);
     D_8013C5B0_copyVramOt = prim;
-    prim += 0x18;
+    prim += sizeof(DR_MOVE);
     D_800EC410_game.prim = prim;
 }
 
@@ -613,7 +620,7 @@ void Cutscene_CmdSetStp_80138B48(void) {
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);
-    D_800EC410_game.prim = prim + 0xC;
+    D_800EC410_game.prim = prim + sizeof(DR_STP);
 }
 
 void Cutscene_CmdOverlayFrontBuffer_80138BC0(void) {
@@ -775,7 +782,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
     Quad8 q;
     s32 scale;
     s32 i;
-    POLY_FT4 *p;
+    PacketCursor p;
     Game *g;
 
     if (cmd) {
@@ -809,29 +816,29 @@ void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
     }
 
     g = &D_800EC410_game;
-    p = g->prim;
-    setlen(p, 9);
-    p->code = 0x2D;
-    p->x0 = q.a[0].vx;
-    p->y0 = q.a[0].vy;
-    p->x1 = q.a[1].vx;
-    p->y1 = q.a[1].vy;
-    p->x2 = q.a[2].vx;
-    p->y2 = q.a[2].vy;
-    p->x3 = q.a[3].vx;
-    p->y3 = q.a[3].vy;
-    p->u0 = 0;
-    p->v0 = 0x1E;
-    p->u1 = 0xBF;
-    p->v1 = 0x1E;
-    p->u2 = 0;
-    p->v2 = 0xE1;
-    p->u3 = 0xBF;
-    p->v3 = 0xE1;
-    p->tpage = 0x10A;
+    p.ft4 = g->prim;
+    setlen(p.ft4, 9);
+    p.ft4->code = 0x2D;
+    p.ft4->x0 = q.a[0].vx;
+    p.ft4->y0 = q.a[0].vy;
+    p.ft4->x1 = q.a[1].vx;
+    p.ft4->y1 = q.a[1].vy;
+    p.ft4->x2 = q.a[2].vx;
+    p.ft4->y2 = q.a[2].vy;
+    p.ft4->x3 = q.a[3].vx;
+    p.ft4->y3 = q.a[3].vy;
+    p.ft4->u0 = 0;
+    p.ft4->v0 = 0x1E;
+    p.ft4->u1 = 0xBF;
+    p.ft4->v1 = 0x1E;
+    p.ft4->u2 = 0;
+    p.ft4->v2 = 0xE1;
+    p.ft4->u3 = 0xBF;
+    p.ft4->v3 = 0xE1;
+    p.ft4->tpage = 0x10A;
     g = (Game *)((u8 *)g - -(g->bufIdx * sizeof(OtBuf)));
-    addpCmdZoomScreen(&g->db[0].ot[1], p);
-    p++;
+    addpCmdZoomScreen(&g->db[0].ot[1], p.ft4);
+    p.ft4++;
 
     for (i = 3; i >= 0; i--) {
         ApplyMatrixSV(&m, &q.b[i], &q.b[i]);
@@ -839,47 +846,47 @@ void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
         q.b[i].vy += 0x80;
     }
 
-    setlen(p, 9);
-    p->code = 0x2D;
-    p->x0 = q.b[0].vx;
-    p->y0 = q.b[0].vy;
-    p->x1 = q.b[1].vx;
-    p->y1 = q.b[1].vy;
-    p->x2 = q.b[2].vx;
-    p->y2 = q.b[2].vy;
-    p->x3 = q.b[3].vx;
-    p->y3 = q.b[3].vy;
-    p->u0 = 0;
-    p->v0 = 0x1E;
-    p->u1 = 0xBF;
-    p->v1 = 0x1E;
-    p->u2 = 0;
-    p->v2 = 0xE1;
-    p->u3 = 0xBF;
-    p->v3 = 0xE1;
-    p->tpage = 0x10D;
-    addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
-    p++;
-    setlen(p, 5);
-    ((POLY_F4 *)p)->code = 0x28;
-    ((POLY_F4 *)p)->r0 = 1;
-    ((POLY_F4 *)p)->g0 = 1;
-    ((POLY_F4 *)p)->b0 = 1;
-    ((POLY_F4 *)p)->x0 = 0;
-    ((POLY_F4 *)p)->y0 = 0;
-    ((POLY_F4 *)p)->x1 = 0x180;
-    ((POLY_F4 *)p)->y1 = 0;
-    ((POLY_F4 *)p)->x2 = 0;
-    ((POLY_F4 *)p)->y2 = 0x100;
-    ((POLY_F4 *)p)->x3 = 0x180;
-    ((POLY_F4 *)p)->y3 = 0x100;
-    addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
-    D_800EC410_game.prim = (u8 *)p + sizeof(POLY_F4);
+    setlen(p.ft4, 9);
+    p.ft4->code = 0x2D;
+    p.ft4->x0 = q.b[0].vx;
+    p.ft4->y0 = q.b[0].vy;
+    p.ft4->x1 = q.b[1].vx;
+    p.ft4->y1 = q.b[1].vy;
+    p.ft4->x2 = q.b[2].vx;
+    p.ft4->y2 = q.b[2].vy;
+    p.ft4->x3 = q.b[3].vx;
+    p.ft4->y3 = q.b[3].vy;
+    p.ft4->u0 = 0;
+    p.ft4->v0 = 0x1E;
+    p.ft4->u1 = 0xBF;
+    p.ft4->v1 = 0x1E;
+    p.ft4->u2 = 0;
+    p.ft4->v2 = 0xE1;
+    p.ft4->u3 = 0xBF;
+    p.ft4->v3 = 0xE1;
+    p.ft4->tpage = 0x10D;
+    addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p.ft4);
+    p.ft4++;
+    setlen(p.ft4, 5);
+    p.ft4->code = 0x28;
+    p.ft4->r0 = 1;
+    p.ft4->g0 = 1;
+    p.ft4->b0 = 1;
+    p.ft4->x0 = 0;
+    p.ft4->y0 = 0;
+    p.f4->x1 = 0x180;
+    p.f4->y1 = 0;
+    p.f4->x2 = 0;
+    p.f4->y2 = 0x100;
+    p.f4->x3 = 0x180;
+    p.f4->y3 = 0x100;
+    addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p.ft4);
+    D_800EC410_game.prim = (u8 *)p.ft4 + sizeof(POLY_F4);
 
     if (D_8013C5A4_zoomCapture != 0) {
         D_8013C5A4_zoomCapture = 0;
-        SetDrawMove((u8 *)p + sizeof(POLY_F4), &r2, 0x280, 0);
-        addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (u8 *)p + sizeof(POLY_F4));
+        SetDrawMove((u8 *)p.ft4 + sizeof(POLY_F4), &r2, 0x280, 0);
+        addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (u8 *)p.ft4 + sizeof(POLY_F4));
     }
 }
 

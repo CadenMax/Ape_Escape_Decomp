@@ -296,7 +296,12 @@ extern s16 D_801444A4_bodyRadius;
 extern u8 D_80144378_armChunks[];
 extern u8 D_80144164_slamRing[];
 extern u8 D_8014436C_slamChunks[];
-extern u8 D_801440BC_partLandRing[];
+// A ring template (0x54 bytes; Effect_SpawnRings_800702E4).
+typedef struct {
+    u8 pad[0x54];
+} RingTemplate;
+
+extern RingTemplate D_801440BC_partLandRing[];
 extern Room56BossPart D_80144A10_coreBox;
 extern Room56BossPart D_80144978_phase2Body;
 extern u8 D_80144394_phase2BodyScale[];
@@ -308,7 +313,7 @@ extern Room56BossFloorPiece D_80145458_floorPieces[];
 extern void *D_800EC418_gameOt;
 extern s16 D_800E6A7C_zako0AnimFrame[];
 extern u8 D_80144308_deathRings1[];
-extern u8 D_801442B4_deathRings[];
+extern RingTemplate D_801442B4_deathRings[];
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6_camSlingshotAim;
 
@@ -326,10 +331,10 @@ extern void Collision_Set_80071EA4(s32, s32 *, void *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Items_Drop_80083B78(s32, SVECTOR *, s32, s32);
-extern s32 Save_ProgressByte_8009648C(s32);
+extern u32 Save_ProgressByte_8009648C(u32 idx);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
-extern void Sound_PlaySE_800878D0(s32 arg0);
+extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
 extern s32 VectorNormalSS(SVECTOR *a, SVECTOR *b);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
@@ -346,13 +351,13 @@ extern void RotMatrix(SVECTOR *, MATRIX *);
 extern Hit *Collision_GetShape_800721D0(s32);
 extern s32 Collision_GetType_80072214(s32);
 extern void Collision_Remove_80072078(s32 *);
-extern void Mechanism_Signal_8005B8A0(s32, s32, s32);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
+extern void Matrix_Identity_8004639C(void *m);
 extern void RoomModel_Project_8001610C(void *, MATRIX *, void *);
 extern void Model_DrawFlags0_80017E7C(void *, void *, void *);
 extern void Camera_EndSlingshotAim_8004B530(void);
 extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
-extern void Effect_Explosion_8006B450(s32, s32, s32);
+extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
 extern s32 SquareRoot0(s32);
 extern void Slingshot_AimMarker_8004AF98(Room56BossCameraHookEntity *);
 extern void Camera_EaseAt_80047578(Room56BossCameraHookEntity *, s32, s32, s32);
@@ -372,6 +377,13 @@ void SpecterLand_Room56Boss_DropFloorPiece_80142924(s32 index);
 void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void);
 
 // ---- Models and hit spheres -----------------------------------------------
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    DR_TPAGE *tpage;
+    PolyG3 *polyG3;
+} PacketCursor;
 
 void SpecterLand_Room56Boss_BindPartModel_8013D000(s32 idx, AnimTarget *mdl, u32 **outAnim) {
     AnimEntry *tbl;
@@ -522,13 +534,13 @@ void SpecterLand_Room56Boss_SpawnShardBurst_8013D4A4(void *pos) {
 void SpecterLand_Room56Boss_UpdateShards_8013D60C(void) {
     Room56BossUpdateShardsScratch *sp = (Room56BossUpdateShardsScratch *)0x1F800000;
     Room56BossShard *p;
-    PolyG3 *prim;
+    PacketCursor prim;
     u32 *ot;
     s32 i;
     s32 v;
 
     sp->base = D_800E7980_viewMatrix;
-    prim = D_800EC410_game.prim;
+    prim.polyG3 = D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     v = 0x18;
     sp->tri[0].v[0].vx = -v;
@@ -592,24 +604,24 @@ void SpecterLand_Room56Boss_UpdateShards_8013D60C(void) {
             gte_stszotz(&sp->otz);
 
             if ((u32)(sp->otz - 1) < 0xFFF) {
-                setlen(prim, 6);
-                prim->c0 = 0x32808080;
-                prim->c1 = 0x404040;
-                prim->c2 = 0;
-                prim->xy0 = sp->sxy[0];
-                prim->xy1 = sp->sxy[1];
-                prim->xy2 = sp->sxy[2];
-                addPrim(&ot[sp->otz], prim);
-                prim++;
+                setlen(prim.polyG3, 6);
+                prim.polyG3->c0 = 0x32808080;
+                prim.polyG3->c1 = 0x404040;
+                prim.polyG3->c2 = 0;
+                prim.polyG3->xy0 = sp->sxy[0];
+                prim.polyG3->xy1 = sp->sxy[1];
+                prim.polyG3->xy2 = sp->sxy[2];
+                addPrim(&ot[sp->otz], prim.polyG3);
+                prim.polyG3++;
             }
         }
     }
 
-    setlen(prim, 1);
-    ((DR_TPAGE *)prim)->code[0] = 0xE1000200;
-    addPrim(ot, prim);
-    prim = (PolyG3 *)((DR_TPAGE *)prim + 1);
-    D_800EC410_game.prim = prim;
+    setlen(prim.polyG3, 1);
+    prim.tpage->code[0] = 0xE1000200;
+    addPrim(ot, prim.polyG3);
+    prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+    D_800EC410_game.prim = prim.polyG3;
 }
 
 // ---- Rumble and item drop -------------------------------------------------
@@ -785,7 +797,7 @@ void SpecterLand_Room56Boss_UpdatePart_8013DD44(Room56BossPart *self) {
     }
 
     if (self == &D_801444F8_bossParts1[0] || self == &D_801444F8_bossParts1[1] || self == &D_801444F8_bossParts1[4] || self == &D_801444F8_bossParts1[5]) {
-        ApplyMatrixSV((MATRIX *)&D_800F4810_poseMat1, (SVECTOR *)(self->verts + 0x50), &self->base);
+        ApplyMatrixSV((MATRIX *)&D_800F4810_poseMat1, (SVECTOR *)self->verts + 10, &self->base);
         self->base.vx += D_800F4810_poseMat1.tx;
         self->base.vy += D_800F4810_poseMat1.ty;
         self->base.vz += D_800F4810_poseMat1.tz;
@@ -793,12 +805,12 @@ void SpecterLand_Room56Boss_UpdatePart_8013DD44(Room56BossPart *self) {
     } else if (self == &D_801444F8_bossParts1[2] || self == &D_801444F8_bossParts1[3]) {
         m = &D_800F48B0_poseMat6;
         base = self->verts;
-        ApplyMatrixSV((MATRIX *)m, (SVECTOR *)(base + 0x340), &self->base);
+        ApplyMatrixSV((MATRIX *)m, (SVECTOR *)base + 104, &self->base);
         self->base.vx += m->tx;
         self->base.vy += m->ty;
         self->base.vz += m->tz;
         m += 3;
-        ApplyMatrixSV((MATRIX *)m, (SVECTOR *)(base + 0x480), &self->tip);
+        ApplyMatrixSV((MATRIX *)m, (SVECTOR *)base + 144, &self->tip);
         self->tip.vx += m->tx;
         self->tip.vy += m->ty;
         self->tip.vz += m->tz;
@@ -1021,8 +1033,8 @@ void SpecterLand_Room56Boss_FireBeam_8013E81C(u8 *self, u8 kind) {
             s->state = 1;
             s->kind = kind;
             s->timer = 0x40;
-            s->from = (SVECTOR *)(self + 0x74);
-            s->muzzle = (SVECTOR *)(self + 0x7C);
+            s->from = (SVECTOR *)(self + offsetof(Room56BossPart, base));
+            s->muzzle = (SVECTOR *)(self + offsetof(Room56BossPart, tip));
             ((void (*)())SpecterLand_Room56Boss_SpawnChargeSparks_8013E098)();
 
             if (D_80144BE8_bossCtl.phase != 1 || s->kind != 0) {
@@ -1713,7 +1725,7 @@ void SpecterLand_Room56Boss_CopyClutRowBD_80140498(s32 row) {
     r.h = 1;
     SetDrawMove(prim, &r, 0x200, 0xBD);
     addPrim(&buf->ot[0xFFF], prim);
-    prim += 0x18;
+    prim += sizeof(DR_MOVE);
     D_800EC410_game.prim = prim;
 }
 
@@ -1732,7 +1744,7 @@ void SpecterLand_Room56Boss_CopyClutRowC1_80140564(s32 row) {
     r.h = 1;
     SetDrawMove(prim, &r, 0x200, 0xC1);
     addPrim(&buf->ot[0xFFF], prim);
-    prim += 0x18;
+    prim += sizeof(DR_MOVE);
     D_800EC410_game.prim = prim;
 }
 
@@ -1825,7 +1837,7 @@ void SpecterLand_Room56Boss_ReturnToIdle_801408AC(s32 base, s32 range) {
     D_80144BE8_bossCtl.state = 0;
     SpecterLand_Room56Boss_SetAnim_801406F8(0); // SetAnim takes an s32 anim: this is anim 0
     r = (D_800AE9D0_rand1 * 5) + 1;
-    D_80144BE8_bossCtl.timer = base + (((s32) ((u32) r >> 8) * range) >> 8);
+    D_80144BE8_bossCtl.timer = base + (((r >> 8) * range) >> 8);
     D_800AE9D0_rand1 = r;
 }
 
@@ -2226,7 +2238,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
                 v->vy -= ((u16)RND() >> 9) + 0x60;
                 Effect_SpawnRings_800702E4(v, D_801440BC_partLandRing, 1, (RND() >> 8) & 7, 0);
                 v->vy -= 0x60;
-                Effect_SpawnRings_800702E4(v, D_801440BC_partLandRing - 0x54, 2, (RND() >> 8) & 3, 0); // = D_80144068_impactRing
+                Effect_SpawnRings_800702E4(v, &D_801440BC_partLandRing[-1], 2, (RND() >> 8) & 3, 0); // = D_80144068_impactRing
                 Effect_SpawnGlow_8006EDD8(v, 0, 0x578, 0);
                 Effect_Spawn_80069918(0x109, &o->base);
 
@@ -2468,11 +2480,11 @@ void SpecterLand_Room56Boss_DrawPhase2Body_801420BC(Room56BossPart *self) {
         return;
     }
 
-    ApplyMatrixSV((MATRIX *)&D_800F48B0_poseMat6, (SVECTOR *)(self->verts + 0x800), &self->base);
+    ApplyMatrixSV((MATRIX *)&D_800F48B0_poseMat6, (SVECTOR *)self->verts + 256, &self->base);
     self->base.vx += D_800F48B0_poseMat6.tx;
     self->base.vy += D_800F48B0_poseMat6.ty;
     self->base.vz += D_800F48B0_poseMat6.tz;
-    ApplyMatrixSV((MATRIX *)&D_800F48B0_poseMat6, (SVECTOR *)(self->verts + 0x750), &self->tip);
+    ApplyMatrixSV((MATRIX *)&D_800F48B0_poseMat6, (SVECTOR *)self->verts + 234, &self->tip);
     self->tip.vx += D_800F48B0_poseMat6.tx;
     self->tip.vy += D_800F48B0_poseMat6.ty;
     self->tip.vz += D_800F48B0_poseMat6.tz;
@@ -2886,7 +2898,7 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
 
         if (D_80144BE8_bossCtl.timer == 0xAA) {
             Sound_PlaySE_800878D0(0xBA);
-            Effect_Explosion_8006B450((s16)o->posX, -0x3100, (s16)o->posZ);
+            Effect_Explosion_8006B450(o->posX, -0x3100, o->posZ);
         }
 
         if (D_80144BE8_bossCtl.timer == 0xA4) {
@@ -2896,7 +2908,7 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
 
         if (D_80144BE8_bossCtl.timer == 0xA0) {
             Sound_PlaySE_800878D0(0xBA);
-            Effect_Explosion_8006B450((s16)o->posX, -0x3400, (s16)o->posZ);
+            Effect_Explosion_8006B450(o->posX, -0x3400, o->posZ);
         }
 
         if (D_80144BE8_bossCtl.timer == 0x8C) {
@@ -2940,7 +2952,7 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
             SpecterLand_Room56Boss_SpawnShardBurst_8013D4A4(&v30);
             Effect_SpawnGlow_8006EDD8(&v30, 0, 0x800, 5);
             Effect_SpawnGlow_8006EDD8(&v30, 0, 0x400, 0xC);
-            Effect_SpawnRings_800702E4(&v30, D_801442B4_deathRings + 0x54, 3, 0, 0);
+            Effect_SpawnRings_800702E4(&v30, &D_801442B4_deathRings[1], 3, 0, 0);
             v30.vy = -0x3040;
             Effect_SpawnRings_800702E4(&v30, D_801442B4_deathRings, 1, 6, 0);
             v30.vy = -0x31A4;

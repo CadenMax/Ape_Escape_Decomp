@@ -1,10 +1,14 @@
 #include "ctx.h"
 
-typedef struct {
-    s16 sx;
-    s16 sy;
-    s16 z;
-    u16 flag;
+typedef union {
+    struct {
+        s16 sx;
+        s16 sy;
+        s16 z;
+        u16 flag;
+    } f;
+
+    s32 w[2];                           // the screen xy, then the depth and clip flags, as words
 } SPEnt;
 
 typedef struct {
@@ -93,8 +97,19 @@ typedef struct {
     u32 xy1;
 } LineF2;
 
+// The packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    PolyF3 *f3;
+    PolyFT3 *ft3;
+    PolyFT3s *ft3s;
+    PolyF4 *f4;
+    PolyFT4 *ft4;
+    LineF2 *lf2;
+} PrimCursor;
+
 extern s16 D_8014039E_geomScreen;
-extern u8 *D_801403A4_curOt;
+extern u32 *D_801403A4_curOt;
 extern s16 D_801403D0_bufIdx;
 extern u16 D_801403F8_raceFlags;
 extern u16 D_80140400_viewHeight;
@@ -132,7 +147,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
     s16 *hdr;
     SPEnt *e;
     s16 *cmd;
-    u8 *pr;
+    PrimCursor pr;
     s16 i;
     s16 n;
     s16 zmin;
@@ -172,8 +187,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
         gte_ldv3c((SVECTOR *)cmd);
         c = 0;
 
-        if ((u16)e->sx > D_80140410_viewWidth) {
-            if (e->sx < 0) {
+        if ((u16)e->f.sx > D_80140410_viewWidth) {
+            if (e->f.sx < 0) {
                 c = 0x10000;
             } else {
                 c = 0x20000;
@@ -182,8 +197,8 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
 
         gte_rtpt_b();
 
-        if ((u16)(e->sy + 0x10) > h) {
-            if (e->sy < 0) {
+        if ((u16)(e->f.sy + 0x10) > h) {
+            if (e->f.sy < 0) {
                 c |= 0x40000;
             } else {
                 c |= 0x80000;
@@ -197,20 +212,20 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             c = (c & 0xFFFF0000) | 0x3FFF;
         }
 
-        *(s32 *)&e->z = c;
+        e->w[1] = c;
         e++;
         c = 0;
 
-        if ((u16)e->sx > 0x140) {
-            if (e->sx < 0) {
+        if ((u16)e->f.sx > 0x140) {
+            if (e->f.sx < 0) {
                 c = 0x10000;
             } else {
                 c = 0x20000;
             }
         }
 
-        if ((u16)(e->sy + 0x10) > h) {
-            if (e->sy < 0) {
+        if ((u16)(e->f.sy + 0x10) > h) {
+            if (e->f.sy < 0) {
                 c |= 0x40000;
             } else {
                 c |= 0x80000;
@@ -224,20 +239,20 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             c = (c & 0xFFFF0000) | 0x3FFF;
         }
 
-        *(s32 *)&e->z = c;
+        e->w[1] = c;
         e++;
         c = 0;
 
-        if ((u16)e->sx > 0x140) {
-            if (e->sx < 0) {
+        if ((u16)e->f.sx > 0x140) {
+            if (e->f.sx < 0) {
                 c = 0x10000;
             } else {
                 c = 0x20000;
             }
         }
 
-        if ((u16)(e->sy + 0x10) > h) {
-            if (e->sy < 0) {
+        if ((u16)(e->f.sy + 0x10) > h) {
+            if (e->f.sy < 0) {
                 c |= 0x40000;
             } else {
                 c |= 0x80000;
@@ -251,15 +266,15 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             c = (c & 0xFFFF0000) | 0x3FFF;
         }
 
-        *(s32 *)&e->z = c;
+        e->w[1] = c;
         e++;
         cmd += 12;
         i -= 3;
         gte_stsxy3_sz3(e, sz);
     }
 
-    D_80140498_cellOtBase = (u32 *)(D_801403A4_curOt + 0x1074);
-    pr = D_80140464_modelPrimCursor;
+    D_80140498_cellOtBase = (u32 *)(D_801403A4_curOt + 0x41D);
+    pr.b = D_80140464_modelPrimCursor;
     n = hdr[1];
     cmd = (s16 *)((u8 *)hdr + (hdr[0] * 8 + 4));
 
@@ -286,11 +301,11 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             col2 = cmd[7];
             cmd += 8;
 
-            if (a->flag & b->flag & cc->flag & d->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag & d->f.flag) {
                 break;
             }
 
-            zz = (a->z + b->z) >> 5;
+            zz = (a->f.z + b->f.z) >> 5;
             if (zz >= zmin) {
                 D_80140460_modelPrimWords += 10;
                 if (D_80140460_modelPrimWords > 0x800) {
@@ -299,27 +314,27 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
 
                 t = D_801000F0_cellShapeTex[(tx >> 8) & 0xFF];
 
-                if (a->sx >= b->sx) {
+                if (a->f.sx >= b->f.sx) {
                     col = col2;
                     t++;
                 }
 
-                ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
-                ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
-                ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
-                ((PolyFT4 *)pr)->xy3 = *(u32 *)d;
-                *(u32 *)&((PolyFT4 *)pr)->r0 = *(u32 *)D_80177E00_cellShadeColors[(s16)col];
-                *(u32 *)&((PolyFT4 *)pr)->uv0 = *(u32 *)&t->uv0;
-                *(u32 *)&((PolyFT4 *)pr)->uv1 = *(u32 *)&t->uv1;
-                ((PolyFT4 *)pr)->uv2 = t->uv2;
-                ((PolyFT4 *)pr)->uv3 = t->uv3;
-                ((PolyFT4 *)pr)->code = 0x2C;
-                ((PolyFT4 *)pr)->len = 9;
+                pr.ft4->xy0 = a->w[0];
+                pr.ft4->xy1 = b->w[0];
+                pr.ft4->xy2 = cc->w[0];
+                pr.ft4->xy3 = d->w[0];
+                *(u32 *)&pr.ft4->r0 = *(u32 *)D_80177E00_cellShadeColors[(s16)col];
+                *(u32 *)&pr.ft4->uv0 = *(u32 *)&t->uv0;
+                *(u32 *)&pr.ft4->uv1 = *(u32 *)&t->uv1;
+                pr.ft4->uv2 = t->uv2;
+                pr.ft4->uv3 = t->uv3;
+                pr.ft4->code = 0x2C;
+                pr.ft4->len = 9;
                 // pr is bumped before the call, which is passed the old value
                 // (a plain call-then-bump keeps the bump after the call).
                 {
-                    u8 *p = pr;
-                    pr += sizeof(PolyFT4);
+                    u8 *p = pr.b;
+                    pr.ft4++;
                     AddPrim(D_80140498_cellOtBase - zz, p);
                 }
             } else {
@@ -332,46 +347,46 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                     break;
                 }
 
-                mab = ((*(s32 *)a + *(s32 *)b) >> 1) & 0x7FFF7FFF;
-                mcd = ((*(s32 *)cc + *(s32 *)d) >> 1) & 0x7FFF7FFF;
+                mab = ((a->w[0] + b->w[0]) >> 1) & 0x7FFF7FFF;
+                mcd = ((cc->w[0] + d->w[0]) >> 1) & 0x7FFF7FFF;
                 t = D_801000F0_cellShapeTex[(tx >> 8) & 0xFF];
 
-                if (a->sx >= b->sx) {
+                if (a->f.sx >= b->f.sx) {
                     col = col2;
                     t++;
                 }
 
-                ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
-                ((PolyFT4 *)pr)->xy1 = mab;
-                ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
-                ((PolyFT4 *)pr)->xy3 = mcd;
+                pr.ft4->xy0 = a->w[0];
+                pr.ft4->xy1 = mab;
+                pr.ft4->xy2 = cc->w[0];
+                pr.ft4->xy3 = mcd;
                 rgb = *(u32 *)D_80177E00_cellShadeColors[(s16)col];
-                *(u32 *)&((PolyFT4 *)pr)->r0 = rgb;
-                ((PolyFT4 *)pr)->clut = t->clut;
-                ((PolyFT4 *)pr)->tpage = t->tpage;
-                ((PolyFT4 *)pr)->uv0 = t->uv0;
-                ((PolyFT4 *)pr)->uv1 = t->uv4;
-                ((PolyFT4 *)pr)->uv2 = t->uv2;
-                ((PolyFT4 *)pr)->uv3 = t->uv5;
-                ((PolyFT4 *)pr)->code = 0x2C;
-                ((PolyFT4 *)pr)->len = 9;
-                AddPrim(D_80140498_cellOtBase - ((a->z + a->z + a->z + b->z) >> 6), pr);
-                pr += sizeof(PolyFT4);
-                ((PolyFT4 *)pr)->xy0 = mab;
-                ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
-                ((PolyFT4 *)pr)->xy2 = mcd;
-                ((PolyFT4 *)pr)->xy3 = *(u32 *)d;
-                *(u32 *)&((PolyFT4 *)pr)->r0 = rgb;
-                ((PolyFT4 *)pr)->clut = t->clut;
-                ((PolyFT4 *)pr)->tpage = t->tpage;
-                ((PolyFT4 *)pr)->uv0 = t->uv4;
-                ((PolyFT4 *)pr)->uv1 = t->uv1;
-                ((PolyFT4 *)pr)->uv2 = t->uv5;
-                ((PolyFT4 *)pr)->uv3 = t->uv3;
-                ((PolyFT4 *)pr)->code = 0x2C;
-                ((PolyFT4 *)pr)->len = 9;
-                AddPrim(D_80140498_cellOtBase - ((a->z + b->z + b->z + b->z) >> 6), pr);
-                pr += sizeof(PolyFT4);
+                *(u32 *)&pr.ft4->r0 = rgb;
+                pr.ft4->clut = t->clut;
+                pr.ft4->tpage = t->tpage;
+                pr.ft4->uv0 = t->uv0;
+                pr.ft4->uv1 = t->uv4;
+                pr.ft4->uv2 = t->uv2;
+                pr.ft4->uv3 = t->uv5;
+                pr.ft4->code = 0x2C;
+                pr.ft4->len = 9;
+                AddPrim(D_80140498_cellOtBase - ((a->f.z + a->f.z + a->f.z + b->f.z) >> 6), pr.b);
+                pr.ft4++;
+                pr.ft4->xy0 = mab;
+                pr.ft4->xy1 = b->w[0];
+                pr.ft4->xy2 = mcd;
+                pr.ft4->xy3 = d->w[0];
+                *(u32 *)&pr.ft4->r0 = rgb;
+                pr.ft4->clut = t->clut;
+                pr.ft4->tpage = t->tpage;
+                pr.ft4->uv0 = t->uv4;
+                pr.ft4->uv1 = t->uv1;
+                pr.ft4->uv2 = t->uv5;
+                pr.ft4->uv3 = t->uv3;
+                pr.ft4->code = 0x2C;
+                pr.ft4->len = 9;
+                AddPrim(D_80140498_cellOtBase - ((a->f.z + b->f.z + b->f.z + b->f.z) >> 6), pr.b);
+                pr.ft4++;
             }
             break;
         }
@@ -397,22 +412,22 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             r = cmd[2];
             a = &SP[cmd[1]];
             cmd += 4;
-            az = a->z;
+            az = a->f.z;
             if (az == 0) {
                 break;
             }
 
             r = r * (D_8014039E_geomScreen << 1) / (D_8014039E_geomScreen + az);
 
-            if (a->flag & 0x10) {
+            if (a->f.flag & 0x10) {
                 break;
             }
 
-            if ((u16)(a->sx + r) > (u16)(D_80140410_viewWidth + r * 2)) {
+            if ((u16)(a->f.sx + r) > (u16)(D_80140410_viewWidth + r * 2)) {
                 break;
             }
 
-            if ((u16)(a->sy + r) > (u16)(D_80140400_viewHeight + r * 2)) {
+            if ((u16)(a->f.sy + r) > (u16)(D_80140400_viewHeight + r * 2)) {
                 break;
             }
 
@@ -460,37 +475,37 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             uvb = -0x5000;
             k = 0;
             th = (ang + 0x400) >> 2;
-            ot = D_80140498_cellOtBase - (a->z >> 4);
-            cx = a->sx + ((((SVECTOR *)sz)->vx * r) >> 10);
-            cy = a->sy + ((((SVECTOR *)sz)->vy * r) >> 10);
+            ot = D_80140498_cellOtBase - (a->f.z >> 4);
+            cx = a->f.sx + ((((SVECTOR *)sz)->vx * r) >> 10);
+            cy = a->f.sy + ((((SVECTOR *)sz)->vy * r) >> 10);
             // cxy rebuilt from the sums rather than from cx / cy: cx and cy then
             // count fewer uses and lose the register-allocation race to cxy.
-            cxy = (u16)(a->sx + ((((SVECTOR *)sz)->vx * r) >> 10)) | ((u16)(a->sy + ((((SVECTOR *)sz)->vy * r) >> 10)) << 16);
-            px = a->sx + ((D_8013906C_sinTable[th & 0x3FF] * r) >> 10);
-            py = a->sy + ((D_8013906C_sinTable[(th + 0x100) & 0x3FF] * r) >> 10);
+            cxy = (u16)(a->f.sx + ((((SVECTOR *)sz)->vx * r) >> 10)) | ((u16)(a->f.sy + ((((SVECTOR *)sz)->vy * r) >> 10)) << 16);
+            px = a->f.sx + ((D_8013906C_sinTable[th & 0x3FF] * r) >> 10);
+            py = a->f.sy + ((D_8013906C_sinTable[(th + 0x100) & 0x3FF] * r) >> 10);
             do {
-                *(u32 *)&((PolyFT3s *)pr)->x0 = cxy;
-                ((PolyFT3s *)pr)->x1 = px;
-                ((PolyFT3s *)pr)->y1 = py;
-                ((PolyFT3s *)pr)->x2 = px = a->sx + ((D_8013906C_sinTable[(s16)(th + step) & 0x3FF] * r) >> 10);
+                *(u32 *)&pr.ft3s->x0 = cxy;
+                pr.ft3s->x1 = px;
+                pr.ft3s->y1 = py;
+                pr.ft3s->x2 = px = a->f.sx + ((D_8013906C_sinTable[(s16)(th + step) & 0x3FF] * r) >> 10);
                 k += step;
-                ((PolyFT3s *)pr)->y2 = py = a->sy + ((D_8013906C_sinTable[((s16)(th + step) + 0x100) & 0x3FF] * r) >> 10);
+                pr.ft3s->y2 = py = a->f.sy + ((D_8013906C_sinTable[((s16)(th + step) + 0x100) & 0x3FF] * r) >> 10);
                 th += step;
 
-                if (cx < D_80140410_viewWidth || (u16)((PolyFT3s *)pr)->x1 < D_80140410_viewWidth || (u16)px < D_80140410_viewWidth ||
-                    cy < D_80140400_viewHeight || (u16)((PolyFT3s *)pr)->y1 < D_80140400_viewHeight || (u16)py < D_80140400_viewHeight) {
-                    ((PolyFT3s *)pr)->tpage = 0x95;
-                    ((PolyFT3s *)pr)->clut = 0x7898;
-                    ((PolyFT3s *)pr)->uv1 = uvb + du;
-                    ((PolyFT3s *)pr)->uv0 = uva;
+                if (cx < D_80140410_viewWidth || (u16)pr.ft3s->x1 < D_80140410_viewWidth || (u16)px < D_80140410_viewWidth ||
+                    cy < D_80140400_viewHeight || (u16)pr.ft3s->y1 < D_80140400_viewHeight || (u16)py < D_80140400_viewHeight) {
+                    pr.ft3s->tpage = 0x95;
+                    pr.ft3s->clut = 0x7898;
+                    pr.ft3s->uv1 = uvb + du;
+                    pr.ft3s->uv0 = uva;
                     uvb ^= 0x700;
                     uva ^= 0x700;
                     du = 0x20 - ((D_8013906C_sinTable[k & 0x3FF] * w) >> 15);
-                    ((PolyFT3s *)pr)->code = 0x25;
-                    ((PolyFT3s *)pr)->uv2 = uvb + du;
-                    ((PolyFT3s *)pr)->len = 7;
-                    AddPrim(ot, pr);
-                    pr += sizeof(PolyFT3s);
+                    pr.ft3s->code = 0x25;
+                    pr.ft3s->uv2 = uvb + du;
+                    pr.ft3s->len = 7;
+                    AddPrim(ot, pr.b);
+                    pr.ft3s++;
                 } else {
                     uvb ^= 0x700;
                     uva ^= 0x700;
@@ -506,13 +521,13 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             col = *(u32 *)&cmd[4];
             col2 = *(u32 *)&cmd[6];
             gte_nclip_b();
             cmd += 8;
 
-            if (a->flag & b->flag & cc->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag) {
                 break;
             }
 
@@ -527,13 +542,13 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyF3 *)pr)->xy0 = *(u32 *)a;
-            ((PolyF3 *)pr)->xy1 = *(u32 *)b;
-            ((PolyF3 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyF3 *)pr)->rgbc = col | 0x20000000;
-            ((PolyF3 *)pr)->len = 4;
-            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->z, b->z, cc->z) >> 2), pr);
-            pr += sizeof(PolyF3);
+            pr.f3->xy0 = a->w[0];
+            pr.f3->xy1 = b->w[0];
+            pr.f3->xy2 = cc->w[0];
+            pr.f3->rgbc = col | 0x20000000;
+            pr.f3->len = 4;
+            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->f.z, b->f.z, cc->f.z) >> 2), pr.b);
+            pr.f3++;
             break;
         }
         case 0x25: {
@@ -545,13 +560,13 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             tp = cmd[4];
             cl = cmd[5];
             gte_nclip_b();
             cmd += 12;
 
-            if (a->flag & b->flag & cc->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag) {
                 break;
             }
 
@@ -568,18 +583,18 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
-            ((PolyFT3 *)pr)->xy1 = *(u32 *)b;
-            ((PolyFT3 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyFT3 *)pr)->uv0 = uv[0];
-            ((PolyFT3 *)pr)->uv1 = uv[1];
-            ((PolyFT3 *)pr)->uv2 = uv[2];
-            ((PolyFT3 *)pr)->code = 0x25;
-            ((PolyFT3 *)pr)->tpage = tp;
-            ((PolyFT3 *)pr)->clut = cl;
-            ((PolyFT3 *)pr)->len = 7;
-            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->z, b->z, cc->z) >> 2), pr);
-            pr += sizeof(PolyFT3);
+            pr.ft3->xy0 = a->w[0];
+            pr.ft3->xy1 = b->w[0];
+            pr.ft3->xy2 = cc->w[0];
+            pr.ft3->uv0 = uv[0];
+            pr.ft3->uv1 = uv[1];
+            pr.ft3->uv2 = uv[2];
+            pr.ft3->code = 0x25;
+            pr.ft3->tpage = tp;
+            pr.ft3->clut = cl;
+            pr.ft3->len = 7;
+            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->f.z, b->f.z, cc->f.z) >> 2), pr.b);
+            pr.ft3++;
             break;
         }
         case 0x26: {
@@ -592,13 +607,13 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             tp = cmd[4];
             cl = cmd[5];
             gte_nclip_b();
             cmd += 14;
 
-            if (a->flag & b->flag & cc->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag) {
                 break;
             }
 
@@ -617,19 +632,19 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
-            ((PolyFT3 *)pr)->xy1 = *(u32 *)b;
-            ((PolyFT3 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyFT3 *)pr)->uv0 = uv[0];
-            ((PolyFT3 *)pr)->uv1 = uv[1];
-            ((PolyFT3 *)pr)->uv2 = uv[2];
-            *(u16 *)&((PolyFT3 *)pr)->r0 = g | (g << 8);
-            *(u16 *)&((PolyFT3 *)pr)->b0 = g | 0x2400;
-            ((PolyFT3 *)pr)->tpage = tp;
-            ((PolyFT3 *)pr)->clut = cl;
-            ((PolyFT3 *)pr)->len = 7;
-            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->z, b->z, cc->z) >> 2), pr);
-            pr += sizeof(PolyFT3);
+            pr.ft3->xy0 = a->w[0];
+            pr.ft3->xy1 = b->w[0];
+            pr.ft3->xy2 = cc->w[0];
+            pr.ft3->uv0 = uv[0];
+            pr.ft3->uv1 = uv[1];
+            pr.ft3->uv2 = uv[2];
+            *(u16 *)&pr.ft3->r0 = g | (g << 8);
+            *(u16 *)&pr.ft3->b0 = g | 0x2400;
+            pr.ft3->tpage = tp;
+            pr.ft3->clut = cl;
+            pr.ft3->len = 7;
+            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->f.z, b->f.z, cc->f.z) >> 2), pr.b);
+            pr.ft3++;
             break;
         }
         case 0x29: {
@@ -639,12 +654,12 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             d = &SP[cmd[4]];
             gte_nclip_b();
             cmd += 10;
 
-            if (a->flag & b->flag & cc->flag & d->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag & d->f.flag) {
                 break;
             }
 
@@ -661,14 +676,14 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyF4 *)pr)->xy0 = *(u32 *)a;
-            ((PolyF4 *)pr)->xy1 = *(u32 *)b;
-            ((PolyF4 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyF4 *)pr)->xy3 = *(u32 *)d;
-            ((PolyF4 *)pr)->rgbc = col | 0x28000000;
-            ((PolyF4 *)pr)->len = 5;
-            AddPrim(D_80140498_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
-            pr += sizeof(PolyF4);
+            pr.f4->xy0 = a->w[0];
+            pr.f4->xy1 = b->w[0];
+            pr.f4->xy2 = cc->w[0];
+            pr.f4->xy3 = d->w[0];
+            pr.f4->rgbc = col | 0x28000000;
+            pr.f4->len = 5;
+            AddPrim(D_80140498_cellOtBase - ((a->f.z + b->f.z + cc->f.z + d->f.z) >> 6), pr.b);
+            pr.f4++;
             break;
         }
         case 0x2D: {
@@ -680,14 +695,14 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             d = &SP[cmd[4]];
             gte_nclip_b();
             tp = cmd[5];
             cl = cmd[6];
             cmd += 16;
 
-            if (a->flag & b->flag & cc->flag & d->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag & d->f.flag) {
                 break;
             }
 
@@ -704,20 +719,20 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
-            ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
-            ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyFT4 *)pr)->xy3 = *(u32 *)d;
-            ((PolyFT4 *)pr)->uv0 = uv[0];
-            ((PolyFT4 *)pr)->uv1 = uv[1];
-            ((PolyFT4 *)pr)->uv2 = uv[2];
-            ((PolyFT4 *)pr)->uv3 = uv[3];
-            ((PolyFT4 *)pr)->tpage = tp;
-            ((PolyFT4 *)pr)->clut = cl;
-            ((PolyFT4 *)pr)->code = 0x2D;
-            ((PolyFT4 *)pr)->len = 9;
-            AddPrim(D_80140498_cellOtBase - ((a->z + d->z) >> 5), pr);
-            pr += sizeof(PolyFT4);
+            pr.ft4->xy0 = a->w[0];
+            pr.ft4->xy1 = b->w[0];
+            pr.ft4->xy2 = cc->w[0];
+            pr.ft4->xy3 = d->w[0];
+            pr.ft4->uv0 = uv[0];
+            pr.ft4->uv1 = uv[1];
+            pr.ft4->uv2 = uv[2];
+            pr.ft4->uv3 = uv[3];
+            pr.ft4->tpage = tp;
+            pr.ft4->clut = cl;
+            pr.ft4->code = 0x2D;
+            pr.ft4->len = 9;
+            AddPrim(D_80140498_cellOtBase - ((a->f.z + d->f.z) >> 5), pr.b);
+            pr.ft4++;
             break;
         }
         case 0x2E: {
@@ -730,14 +745,14 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             d = &SP[cmd[4]];
             gte_nclip_b();
             tp = cmd[5];
             cl = cmd[6];
             cmd += 16;
 
-            if (a->flag & b->flag & cc->flag & d->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag & d->f.flag) {
                 break;
             }
 
@@ -756,21 +771,21 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
-            ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
-            ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyFT4 *)pr)->xy3 = *(u32 *)d;
-            ((PolyFT4 *)pr)->uv0 = uv[0];
-            ((PolyFT4 *)pr)->uv1 = uv[1];
-            ((PolyFT4 *)pr)->uv2 = uv[2];
-            ((PolyFT4 *)pr)->uv3 = uv[3];
-            *(u16 *)&((PolyFT4 *)pr)->r0 = g | (g << 8);
-            ((PolyFT4 *)pr)->tpage = tp;
-            ((PolyFT4 *)pr)->clut = cl;
-            *(u16 *)&((PolyFT4 *)pr)->b0 = g | 0x2C00;
-            ((PolyFT4 *)pr)->len = 9;
-            AddPrim(D_80140498_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
-            pr += sizeof(PolyFT4);
+            pr.ft4->xy0 = a->w[0];
+            pr.ft4->xy1 = b->w[0];
+            pr.ft4->xy2 = cc->w[0];
+            pr.ft4->xy3 = d->w[0];
+            pr.ft4->uv0 = uv[0];
+            pr.ft4->uv1 = uv[1];
+            pr.ft4->uv2 = uv[2];
+            pr.ft4->uv3 = uv[3];
+            *(u16 *)&pr.ft4->r0 = g | (g << 8);
+            pr.ft4->tpage = tp;
+            pr.ft4->clut = cl;
+            *(u16 *)&pr.ft4->b0 = g | 0x2C00;
+            pr.ft4->len = 9;
+            AddPrim(D_80140498_cellOtBase - ((a->f.z + b->f.z + cc->f.z + d->f.z) >> 6), pr.b);
+            pr.ft4++;
             break;
         }
         case (s16)0x8021: {
@@ -780,12 +795,12 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             col = *(u32 *)&cmd[4];
             cmd += 6;
             gte_nclip_b();
 
-            if (a->flag & b->flag & cc->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag) {
                 break;
             }
 
@@ -800,13 +815,13 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyF3 *)pr)->xy0 = *(u32 *)a;
-            ((PolyF3 *)pr)->xy1 = *(u32 *)b;
-            ((PolyF3 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyF3 *)pr)->rgbc = col | 0x20000000;
-            ((PolyF3 *)pr)->len = 4;
-            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->z, b->z, cc->z) >> 2), pr);
-            pr += sizeof(PolyF3);
+            pr.f3->xy0 = a->w[0];
+            pr.f3->xy1 = b->w[0];
+            pr.f3->xy2 = cc->w[0];
+            pr.f3->rgbc = col | 0x20000000;
+            pr.f3->len = 4;
+            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->f.z, b->f.z, cc->f.z) >> 2), pr.b);
+            pr.f3++;
             break;
         }
         case (s16)0x8029: {
@@ -816,13 +831,13 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             d = &SP[cmd[4]];
             gte_nclip_b();
             col = (u16)cmd[5] | (cmd[6] << 16);
             cmd += 8;
 
-            if (a->flag & b->flag & cc->flag & d->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag & d->f.flag) {
                 break;
             }
 
@@ -837,14 +852,14 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyF4 *)pr)->xy0 = *(u32 *)a;
-            ((PolyF4 *)pr)->xy1 = *(u32 *)b;
-            ((PolyF4 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyF4 *)pr)->xy3 = *(u32 *)d;
-            ((PolyF4 *)pr)->rgbc = col | 0x28000000;
-            ((PolyF4 *)pr)->len = 5;
-            AddPrim(D_80140498_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
-            pr += sizeof(PolyF4);
+            pr.f4->xy0 = a->w[0];
+            pr.f4->xy1 = b->w[0];
+            pr.f4->xy2 = cc->w[0];
+            pr.f4->xy3 = d->w[0];
+            pr.f4->rgbc = col | 0x28000000;
+            pr.f4->len = 5;
+            AddPrim(D_80140498_cellOtBase - ((a->f.z + b->f.z + cc->f.z + d->f.z) >> 6), pr.b);
+            pr.f4++;
             break;
         }
         case (s16)0x8025: {
@@ -856,14 +871,14 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             tp = cmd[4];
             cl = cmd[5];
             gte_nclip_b();
             uv = (u16 *)cmd + 6;
             cmd += 10;
 
-            if (a->flag & b->flag & cc->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag) {
                 break;
             }
 
@@ -878,18 +893,18 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
-            ((PolyFT3 *)pr)->xy1 = *(u32 *)b;
-            ((PolyFT3 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyFT3 *)pr)->uv0 = uv[0];
-            ((PolyFT3 *)pr)->uv1 = uv[1];
-            ((PolyFT3 *)pr)->uv2 = uv[2];
-            ((PolyFT3 *)pr)->code = 0x25;
-            ((PolyFT3 *)pr)->tpage = tp;
-            ((PolyFT3 *)pr)->clut = cl;
-            ((PolyFT3 *)pr)->len = 7;
-            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->z, b->z, cc->z) >> 2), pr);
-            pr += sizeof(PolyFT3);
+            pr.ft3->xy0 = a->w[0];
+            pr.ft3->xy1 = b->w[0];
+            pr.ft3->xy2 = cc->w[0];
+            pr.ft3->uv0 = uv[0];
+            pr.ft3->uv1 = uv[1];
+            pr.ft3->uv2 = uv[2];
+            pr.ft3->code = 0x25;
+            pr.ft3->tpage = tp;
+            pr.ft3->clut = cl;
+            pr.ft3->len = 7;
+            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->f.z, b->f.z, cc->f.z) >> 2), pr.b);
+            pr.ft3++;
             break;
         }
         case (s16)0x8026: {
@@ -902,7 +917,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             tp = cmd[4];
             cl = cmd[5];
             gte_nclip_b();
@@ -910,7 +925,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             uv = (u16 *)cmd + 6;
             cmd += 10;
 
-            if (a->flag & b->flag & cc->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag) {
                 break;
             }
 
@@ -925,19 +940,19 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyFT3 *)pr)->xy0 = *(u32 *)a;
-            ((PolyFT3 *)pr)->xy1 = *(u32 *)b;
-            ((PolyFT3 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyFT3 *)pr)->uv0 = uv[0];
-            ((PolyFT3 *)pr)->uv1 = uv[1];
-            ((PolyFT3 *)pr)->uv2 = uv[2];
-            *(u16 *)&((PolyFT3 *)pr)->r0 = g | (g << 8);
-            *(u16 *)&((PolyFT3 *)pr)->b0 = g | 0x2400;
-            ((PolyFT3 *)pr)->tpage = tp;
-            ((PolyFT3 *)pr)->clut = cl;
-            ((PolyFT3 *)pr)->len = 7;
-            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->z, b->z, cc->z) >> 2), pr);
-            pr += sizeof(PolyFT3);
+            pr.ft3->xy0 = a->w[0];
+            pr.ft3->xy1 = b->w[0];
+            pr.ft3->xy2 = cc->w[0];
+            pr.ft3->uv0 = uv[0];
+            pr.ft3->uv1 = uv[1];
+            pr.ft3->uv2 = uv[2];
+            *(u16 *)&pr.ft3->r0 = g | (g << 8);
+            *(u16 *)&pr.ft3->b0 = g | 0x2400;
+            pr.ft3->tpage = tp;
+            pr.ft3->clut = cl;
+            pr.ft3->len = 7;
+            AddPrim(D_80140498_cellOtBase - (AverageZ3(a->f.z, b->f.z, cc->f.z) >> 2), pr.b);
+            pr.ft3++;
             break;
         }
         case (s16)0x802D: {
@@ -949,7 +964,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             d = &SP[cmd[4]];
             gte_nclip_b();
             tp = cmd[5];
@@ -957,7 +972,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             uv = (u16 *)cmd + 7;
             cmd += 12;
 
-            if (a->flag & b->flag & cc->flag & d->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag & d->f.flag) {
                 break;
             }
 
@@ -972,41 +987,41 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
-            ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
-            ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyFT4 *)pr)->xy3 = *(u32 *)d;
+            pr.ft4->xy0 = a->w[0];
+            pr.ft4->xy1 = b->w[0];
+            pr.ft4->xy2 = cc->w[0];
+            pr.ft4->xy3 = d->w[0];
 
             if (tp != 0) {
-                ((PolyFT4 *)pr)->tpage = tp;
-                ((PolyFT4 *)pr)->uv0 = uv[0];
-                ((PolyFT4 *)pr)->uv1 = uv[1];
-                ((PolyFT4 *)pr)->uv2 = uv[2];
-                ((PolyFT4 *)pr)->uv3 = uv[3];
-                ((PolyFT4 *)pr)->clut = cl;
-                ((PolyFT4 *)pr)->code = 0x2D;
+                pr.ft4->tpage = tp;
+                pr.ft4->uv0 = uv[0];
+                pr.ft4->uv1 = uv[1];
+                pr.ft4->uv2 = uv[2];
+                pr.ft4->uv3 = uv[3];
+                pr.ft4->clut = cl;
+                pr.ft4->code = 0x2D;
             } else {
                 u32 rgb;
 
                 if (D_801403D0_bufIdx == 0) {
                     rgb = 0x2C505858;
-                    ((PolyFT4 *)pr)->tpage = 0x101;
+                    pr.ft4->tpage = 0x101;
                 } else {
                     rgb = 0x2C706060;
-                    ((PolyFT4 *)pr)->tpage = 0x111;
+                    pr.ft4->tpage = 0x111;
                 }
 
-                ((PolyFT4 *)pr)->uv0 = 0x6C18;
-                ((PolyFT4 *)pr)->uv1 = 0x6CA8;
+                pr.ft4->uv0 = 0x6C18;
+                pr.ft4->uv1 = 0x6CA8;
                 // (s16) stores: the target builds these constants sign-extended (addiu); as u16 0xD418/0xD4A8 they become ori; needed for the byte match
-                *(s16 *)&((PolyFT4 *)pr)->uv2 = -0x2BE8;
-                *(s16 *)&((PolyFT4 *)pr)->uv3 = -0x2B58;
-                *(u32 *)&((PolyFT4 *)pr)->r0 = rgb;
+                *(s16 *)&pr.ft4->uv2 = -0x2BE8;
+                *(s16 *)&pr.ft4->uv3 = -0x2B58;
+                *(u32 *)&pr.ft4->r0 = rgb;
             }
 
-            ((PolyFT4 *)pr)->len = 9;
-            AddPrim(D_80140498_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
-            pr += sizeof(PolyFT4);
+            pr.ft4->len = 9;
+            AddPrim(D_80140498_cellOtBase - ((a->f.z + b->f.z + cc->f.z + d->f.z) >> 6), pr.b);
+            pr.ft4++;
             break;
         }
         case (s16)0x802E: {
@@ -1019,7 +1034,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             a = &SP[cmd[1]];
             b = &SP[cmd[2]];
             cc = &SP[cmd[3]];
-            gte_ldsxy3_nr(*(u32 *)a, *(u32 *)b, *(u32 *)cc);
+            gte_ldsxy3_nr(a->w[0], b->w[0], cc->w[0]);
             d = &SP[cmd[4]];
             gte_nclip_b();
             tp = cmd[5];
@@ -1028,7 +1043,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             uv = (u16 *)cmd + 7;
             cmd += 12;
 
-            if (a->flag & b->flag & cc->flag & d->flag) {
+            if (a->f.flag & b->f.flag & cc->f.flag & d->f.flag) {
                 break;
             }
 
@@ -1043,21 +1058,21 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((PolyFT4 *)pr)->xy0 = *(u32 *)a;
-            ((PolyFT4 *)pr)->xy1 = *(u32 *)b;
-            ((PolyFT4 *)pr)->xy2 = *(u32 *)cc;
-            ((PolyFT4 *)pr)->xy3 = *(u32 *)d;
-            ((PolyFT4 *)pr)->uv0 = uv[0];
-            ((PolyFT4 *)pr)->uv1 = uv[1];
-            ((PolyFT4 *)pr)->uv2 = uv[2];
-            ((PolyFT4 *)pr)->uv3 = uv[3];
-            *(u16 *)&((PolyFT4 *)pr)->r0 = g | (g << 8);
-            ((PolyFT4 *)pr)->tpage = tp;
-            ((PolyFT4 *)pr)->clut = cl;
-            *(u16 *)&((PolyFT4 *)pr)->b0 = g | 0x2C00;
-            ((PolyFT4 *)pr)->len = 9;
-            AddPrim(D_80140498_cellOtBase - ((a->z + b->z + cc->z + d->z) >> 6), pr);
-            pr += sizeof(PolyFT4);
+            pr.ft4->xy0 = a->w[0];
+            pr.ft4->xy1 = b->w[0];
+            pr.ft4->xy2 = cc->w[0];
+            pr.ft4->xy3 = d->w[0];
+            pr.ft4->uv0 = uv[0];
+            pr.ft4->uv1 = uv[1];
+            pr.ft4->uv2 = uv[2];
+            pr.ft4->uv3 = uv[3];
+            *(u16 *)&pr.ft4->r0 = g | (g << 8);
+            pr.ft4->tpage = tp;
+            pr.ft4->clut = cl;
+            *(u16 *)&pr.ft4->b0 = g | 0x2C00;
+            pr.ft4->len = 9;
+            AddPrim(D_80140498_cellOtBase - ((a->f.z + b->f.z + cc->f.z + d->f.z) >> 6), pr.b);
+            pr.ft4++;
             break;
         }
         case 0x40: {
@@ -1068,7 +1083,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             col = (u16)cmd[3] | (cmd[4] << 16);
             cmd += 6;
 
-            if (a->flag & b->flag) {
+            if (a->f.flag & b->f.flag) {
                 break;
             }
 
@@ -1077,16 +1092,16 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 break;
             }
 
-            ((LineF2 *)pr)->xy0 = *(u32 *)a;
-            ((LineF2 *)pr)->xy1 = *(u32 *)b;
-            ((LineF2 *)pr)->rgbc = col | 0x40000000;
-            ((LineF2 *)pr)->len = 3;
-            AddPrim(D_80140498_cellOtBase - ((a->z + b->z) >> 5), pr);
-            pr += sizeof(LineF2);
+            pr.lf2->xy0 = a->w[0];
+            pr.lf2->xy1 = b->w[0];
+            pr.lf2->rgbc = col | 0x40000000;
+            pr.lf2->len = 3;
+            AddPrim(D_80140498_cellOtBase - ((a->f.z + b->f.z) >> 5), pr.b);
+            pr.lf2++;
             break;
         }
         }
     }
 
-    D_80140464_modelPrimCursor = pr;
+    D_80140464_modelPrimCursor = pr.b;
 }

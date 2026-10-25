@@ -10,6 +10,7 @@
 // MASPSX and builds the same with 2.8.1). Both parts use 2.8.1 -O2 -G0.
 #include "ctx.h"
 #include "game.h"
+#include "roommodel.h"
 
 // A model header: the bone count (for a rigid model, the bone it hangs on), the vertex and colour
 // counts, then the colour words.
@@ -407,30 +408,12 @@ typedef struct {
 // A rigid model's words as Model_BindRigid_80015D30 fills them in (GadgetModel's layout).
 typedef struct {
     ModelHdr *model;                    // GadgetModel.model
-    char *colours;                      // GadgetModel.colours
-    char *prims;                        // GadgetModel.prims
-    char *verts;                        // GadgetModel.verts
+    void *colours;                      // GadgetModel.colours
+    void *prims;                        // GadgetModel.prims
+    void *verts;                        // GadgetModel.verts
 } RigidModel;
 
-// A room model header.
-typedef struct {
-    u32 flags;
-    u8 pad4[0xC];
-    u16 vertsOfs;                       // word offset of the vertex array from the header
-    u8 pad12[2];
-    u16 primsOfs;                       // word offset of the primitive list from the header
-} RoomModelHdr;
 
-// A placed room model (RoomModel, include/roommodel.h) with its header typed.
-typedef struct {
-    RoomModelHdr *model;                // RoomModel.model (include/roommodel.h:10)
-    void *colors;                       // RoomModel.colors (include/roommodel.h:11)
-    void *prims;                        // RoomModel.prims (include/roommodel.h:12)
-    void *verts;                        // RoomModel.verts (include/roommodel.h:13)
-    u8 pad10[8];
-    s16 frame;                          // RoomModel.frame (include/roommodel.h:18)
-    u16 animFlags;                      // RoomModel.animFlags (include/roommodel.h:19)
-} BoundRoomModel;
 
 // An entry of Game.modelTable.
 typedef struct {
@@ -447,14 +430,14 @@ extern MATRIX D_800E79A0_lightColorSaved;
 void Matrix_Copy_80015F44(void *a0, void *a1);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void SetBackColor(s32 arg0, s32 arg1, s32 arg2);
 extern void SetColorMatrix(MATRIX *m);
 
 // Copies the 8 bytes at +0x1C: the x/y/z translation of bone 1 (poseMats[1]) that Model_PoseBones stores there, plus pad.
-void Model_GetRootTrans_800154FC(u8 *mdl, Bytes8 *out) {
-    *out = *(Bytes8 *)(mdl + 0x1C);
+void Model_GetRootTrans_800154FC(PosedModel *mdl, Bytes8 *out) {
+    *out = *(Bytes8 *)&mdl->rootTransX;
 }
 
 void Model_BuildBoneMats_80015524(PosedModel *mdl, s32 flags) {
@@ -624,15 +607,15 @@ void Model_BindAuto_80015BC0(BoundModel *o, u8 *p) {
     o->boneMats = &D_800E9D20_boneMats;
 }
 
-void RoomModel_Bind_80015C54(BoundRoomModel *rm, RoomModelHdr *hdr) {
+void RoomModel_Bind_80015C54(RoomModel *rm, RoomModelHdr *hdr) {
     u32 f;
 
     rm->model = hdr;
     f = rm->model->flags;
     if (!(f & 0xF0)) {
-        rm->colors = (u8 *)rm->model + 0x18;
-        rm->verts = (u32 *)rm->model + rm->model->vertsOfs;
-        rm->prims = (u32 *)rm->model + rm->model->primsOfs;
+        rm->colors = rm->model->colours;
+        rm->verts = (RoomVert *)((u32 *)rm->model + rm->model->vertsOfs);
+        rm->prims = (PrimHead *)((u32 *)rm->model + rm->model->primsOfs);
 
         if (f & 0x300000) {
             rm->frame = 0;
@@ -649,20 +632,20 @@ void RoomModel_Bind_80015C54(BoundRoomModel *rm, RoomModelHdr *hdr) {
     }
 }
 
-void RoomModel_BindFromTable_80015CE8(s32 rm, s32 idx) {
+void RoomModel_BindFromTable_80015CE8(RoomModel *rm, s32 idx) {
     idx = ((ModelTableEntry *)((u8 *)D_800EC410_game.modelTable + idx * 4))->hdrOfs;
-    RoomModel_Bind_80015C54((BoundRoomModel *)rm, (RoomModelHdr *)((u8 *)D_800EC410_game.modelTable + idx * 4));
+    RoomModel_Bind_80015C54(rm, (RoomModelHdr *)((u8 *)D_800EC410_game.modelTable + idx * 4));
 }
 
 void Model_BindRigid_80015D30(RigidModel *out, ModelHdr *hdr) {
     ModelHdr *old;
 
     out->model = hdr;
-    out->prims = (char *)hdr + ((hdr->vertCount * 2 + hdr->colourCount) * 4 + 0xC);
+    out->prims = &hdr->data[hdr->vertCount * 2 + hdr->colourCount];
     old = hdr;
-    hdr = (ModelHdr *)((char *)hdr + (hdr->colourCount * 4 + 0xC));
-    out->colours = (char *)old + 0xC;
-    out->verts = (char *)hdr;
+    hdr = (ModelHdr *)&hdr->data[hdr->colourCount];
+    out->colours = old->data;
+    out->verts = hdr;
 }
 
 // ---- Light and matrix copy -----------------------------------------------
@@ -726,27 +709,29 @@ void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b) {
 
 // Matrix_Copy_80015F44 - verified byte-identical
 void Matrix_Copy_80015F44(void *a0, void *a1) {
-    int v0, v1, a2;
+    s32 *d = a0;
+    s32 *s = a1;
+    s32 v0, v1, a2;
 
-    v0 = *(int *)a1;
-    v1 = *((int *)a1 + 1);
-    a2 = *((int *)a1 + 2);
+    v0 = s[0];
+    v1 = s[1];
+    a2 = s[2];
 
-    *(int *)a0 = v0;
-    *((int *)a0 + 1) = v1;
-    *((int *)a0 + 2) = a2;
+    d[0] = v0;
+    d[1] = v1;
+    d[2] = a2;
 
-    v0 = *((int *)a1 + 3);
-    v1 = *((int *)a1 + 4);
+    v0 = s[3];
+    v1 = s[4];
 
-    *((int *)a0 + 3) = v0;
-    *((int *)a0 + 4) = v1;
+    d[3] = v0;
+    d[4] = v1;
 
-    v0 = *((int *)a1 + 5);
-    v1 = *((int *)a1 + 6);
-    a2 = *((int *)a1 + 7);
+    v0 = s[5];
+    v1 = s[6];
+    a2 = s[7];
 
-    *((int *)a0 + 5) = v0;
-    *((int *)a0 + 6) = v1;
-    *((int *)a0 + 7) = a2;
+    d[5] = v0;
+    d[6] = v1;
+    d[7] = a2;
 }

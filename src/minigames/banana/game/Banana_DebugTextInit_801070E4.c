@@ -35,7 +35,7 @@ void Banana_DebugTextInit_801070E4(Obj *o, s32 tx, s32 ty, s32 cx, s32 cy) {
             break;
         }
 
-        f = (POLY_F4 *)((u8 *)o + i * sizeof(POLY_F4) + 0x5000);
+        f = (POLY_F4 *)((u8 *)o + i * sizeof(POLY_F4) + offsetof(Obj, bg));
         { s32 c = 0x28; setlen(f, 5); setcode(f, c); }
 
         SetSemiTrans(&o->bg[i], 1);

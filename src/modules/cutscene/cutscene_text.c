@@ -12,6 +12,7 @@
 #include "tag24.h"
 #include "game.h"
 #include "libgpu.h"
+#include "scanline.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -36,9 +37,9 @@ extern u16 D_800AE9D0_rand1;
 extern void StoreImage(CutRect *, u16 *);
 extern void LoadImage(CutRect *arg0, u16 *arg1);
 extern void DrawSync(s32 arg0);
-extern s32 Text_WidthUntil_8008DF48(u8 *, s32);
-extern void Text_SetPos_8008DE90(s32, s32);
-extern void Text_DrawGlyph_8008DAB0(s32 a, s32 b, s32 c);
+extern s32 Text_WidthUntil_8008DF48(void *s, u16 stop);
+extern void Text_SetPos_8008DE90(s16 x, s16 y);
+extern void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused);
 extern s32 Text_NextGlyph_8008DE48(s32 arg0, u16 *arg1);
 extern s32 CdControl(s32 arg0, void *arg1, s32 arg2);
 extern void VSync(s32 arg0);
@@ -168,7 +169,7 @@ void Cutscene_CmdDrawText_8013AB60(u32 id) {
         y = 0xBE;
 
         for (i = 0; i < n; i++) {
-            Text_SetPos_8008DE90((s16)(max + k), (s16)(y + k));
+            Text_SetPos_8008DE90((max + k), (y + k));
             Cutscene_DrawString_8013ADB0((s32)(text + j), k ? 0x1F6 : 0x1F0);
 
             while (text[j] != 0) {
@@ -246,7 +247,7 @@ void Cutscene_CdReadStart_8013AE10(s32 dst, Unk8013AE10 *file) {
     while ((*(volatile s32 *)&D_8013C7D0_cdReadBusy) != 0) {
     }
 
-    (*(volatile s32 *)&D_8013C7D0_cdReadBusy) = 1;
+    D_8013C7D0_cdReadBusy = 1;
     D_8013C7E0_cdReadSectors = (u32) (file->size + 0x7FF) >> 11;
     D_8013C7E8_cdReadLastSize = (file->size & 0x7FF) ? file->size - ((D_8013C7E0_cdReadSectors - 1) << 11) : 0;
     D_8013C7E4_cdReadDst = dst;
@@ -301,7 +302,7 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
     ot = D_800EC410_game.ot;
     SetDrawMove(p, &r, 0, yoff + 0xFF);
     addp(ot, p);
-    p += 0x18;
+    p += sizeof(DR_MOVE);
     c = 0x104 - D_800EC410_game.frame % 300;
 
     for (i = 1; i < 0x100; i += 2) {
@@ -311,25 +312,25 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
         }
 
         if (d < 26) {
-            *(u32 *)(p + 4) = 0x202020;
-            *(u32 *)(p + 0xC) = 0x101010;
+            ((ScanlineG2 *)p)->c0.w = 0x202020;
+            ((ScanlineG2 *)p)->c1 = 0x101010;
         } else {
-            *(u32 *)(p + 4) = 0x101010;
-            *(u32 *)(p + 0xC) = 0x202020;
+            ((ScanlineG2 *)p)->c0.w = 0x101010;
+            ((ScanlineG2 *)p)->c1 = 0x202020;
         }
 
-        p[3] = 4;
-        p[7] = 0x52;
-        *(s16 *)(p + 8) = 0;
-        *(s16 *)(p + 0xA) = i;
-        *(s16 *)(p + 0x10) = 0x180;
-        *(s16 *)(p + 0x12) = i;
+        ((ScanlineG2 *)p)->len = 4;
+        ((ScanlineG2 *)p)->c0.b[3] = 0x52;
+        ((ScanlineG2 *)p)->x0 = 0;
+        ((ScanlineG2 *)p)->y0 = i;
+        ((ScanlineG2 *)p)->x1 = 0x180;
+        ((ScanlineG2 *)p)->y1 = i;
         addp(ot, p);
-        p += 0x78;
-        p[3] = 1;
-        *(u32 *)(p + 4) = 0xE1000240;
+        p += sizeof(ScanlineG2);
+        ((ScanlineMode *)p)->len = 1;
+        ((ScanlineMode *)p)->mode = 0xE1000240;
         addp(ot, p);
-        p += 0x30;
+        p += sizeof(ScanlineMode);
     }
 
     D_800EC410_game.prim = p;
@@ -344,13 +345,13 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
         amp = 4;
 
         if (t <= 0) {
-            D_8013C7F0_jitterTimer = (u16)(rnd() % 200) + 20;
+            D_8013C7F0_jitterTimer = (rnd() % 200) + 20;
         }
     }
 
     y = (D_800EC410_game.bufIdx != 0) << 8;
     for (j = 0; j < 0x100; j += 2, y += 2) {
-        if ((u16)(rnd() % 100) <= lim) {
+        if ((rnd() % 100) <= lim) {
             off = rnd() % amp + amp / 2;
             if (off < 0) {
                 r.x = -off;
@@ -359,14 +360,14 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
                 r.h = 1;
                 SetDrawMove(p, &r, 0, y);
                 addp(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
                 r.x = 0;
                 r.y = y;
                 r.w = 0x180;
                 r.h = 1;
                 SetDrawMove(p, &r, 0, (yoff + 0xFF));
                 addp(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
             }
 
             if (off > 0) {
@@ -376,14 +377,14 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
                 r.h = 1;
                 SetDrawMove(p, &r, off, y);
                 addp(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
                 r.x = 0;
                 r.y = y;
                 r.w = 0x180;
                 r.h = 1;
                 SetDrawMove(p, &r, 0, (yoff + 0xFF));
                 addp(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
             }
         }
     }

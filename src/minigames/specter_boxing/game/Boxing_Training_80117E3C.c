@@ -5,9 +5,9 @@ extern s16 D_80135E20_loadedModel;
 extern s16 D_80135E48_player1Boxer;
 extern u16 D_80146722_boxer1Id[];
 extern void Boxing_LoadHeads_80110464(void);
-extern s16 Boxing_SelectBoxer_8010CE00(s32, s32, s32);
-extern s16 Boxing_RunGame_80116FCC(s32);
-extern void Boxing_PlaySE_80112038(s32);
+extern s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags);
+extern s16 Boxing_RunGame_80116FCC(s16 arg);
+extern s16 Boxing_PlaySE_80112038(s16 idx);
 
 void Boxing_Training_80117E3C(void) {
     s16 r;

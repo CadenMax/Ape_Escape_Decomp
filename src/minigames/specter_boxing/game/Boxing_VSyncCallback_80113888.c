@@ -3,7 +3,7 @@ typedef struct { s32 unk0[5]; } StructC;
 typedef struct { s32 unk0[23]; } StructD;
 extern volatile u16 D_80135E30_vsyncFlags;
 extern s16 D_80135D98_bufIdx;
-extern void *D_80135D50_hudOt;
+extern u32 *D_80135D50_hudOt;
 extern volatile u16 D_80135E28_vsyncCount;
 extern StructC D_8016A478_dispEnvs[];
 extern StructD D_8016A4D0_drawEnvs[];

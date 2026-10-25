@@ -28,7 +28,7 @@ extern s16 D_80135D74_rightStickX;
 extern s16 D_80135D76_rightStickXP2;
 extern s16 D_80135D78_rightStickY;
 extern s16 D_80135D7A_rightStickYP2;
-extern void Boxing_ReadStick_80111120(s32, s32);
+extern void Boxing_ReadStick_80111120(s16 x, s16 y);
 extern void Boxing_UpdateBoxers_80108668(void);
 extern void Boxing_UpdateParticles_80110394(void);
 extern void Boxing_UpdateVibration_80113188(void);

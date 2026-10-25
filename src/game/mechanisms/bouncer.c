@@ -36,7 +36,7 @@ s32 RoomObj_ContainsPointMargin_80094410(RoomObj *b, Pos *p, s16 mx, s16 mz);
 extern s32 rsin(s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Player_SetPush_80066F4C(SVECTOR *, s32);
-extern s32 RoomObj_ContainsPoint_800909FC(RoomObj *, s32, s32, s32);
+extern int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
 extern void Player_SetBounce_80066F94(void);
 extern void Matrix_FromScale_800147F0(SVECTOR *, s32);
 extern s32 Collision_DiagonalDistance_80077518(s32, s32 *, RoomObj *, void *);
@@ -112,7 +112,7 @@ s32 Bouncer_Init_800939FC(Mechanism *e) {
     e->unk6 = 0;
     // unkC > 0: the bouncer plays the model's animation (state 3 in Bouncer_Update) instead of squashing the model
     if (e->unkC > 0) {
-        *D_800B4E24_roomModels[obj->model].model |= 0x2000;
+        D_800B4E24_roomModels[obj->model].model->flags |= 0x2000;
     }
 
     return 0;
@@ -226,7 +226,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             }
         }
 
-        if ((*D_800B4E24_roomModels[obj->model].model & 0xF) == 3) {
+        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == 3) {
             Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[obj->model].rotOrMtx);
         }
         break;
@@ -247,7 +247,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             }
         }
 
-        if ((*D_800B4E24_roomModels[obj->model].model & 0xF) == 3) {
+        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == 3) {
             Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[obj->model].rotOrMtx);
         }
         break;
@@ -277,7 +277,7 @@ s32 ReflectWall_Init_80093F54(Mechanism *e) {
     }
 
     if (item->model >= 0) {
-        *D_800B4E24_roomModels[item->model].model |= 0x2000;
+        D_800B4E24_roomModels[item->model].model->flags |= 0x2000;
     }
 
     e->state = 0;

@@ -1,8 +1,9 @@
 #include "ctx.h"
+#include "libgpu.h"
 #include "mini2_sprt.h"
 
 extern Tex D_80136000_backdropTex;
-extern s32 D_80135D50_hudOt;
+extern u32 *D_80135D50_hudOt;
 
 void Boxing_DrawBackdrop_8010CCCC(void) {
     s16 x;
@@ -29,5 +30,5 @@ void Boxing_DrawBackdrop_8010CCCC(void) {
 
     SetDrawMode(D_80135D28_primCursor, 0, 0, t->tpage, 0);
     AddPrim(D_80135D50_hudOt, D_80135D28_primCursor);
-    D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
+    D_80135D28_primCursor = (Sprt *)((DR_MODE *)D_80135D28_primCursor + 1);
 }

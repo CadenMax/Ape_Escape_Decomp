@@ -17,11 +17,11 @@ extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179D58_gridOrder[];
 
 extern void Ski_RollRivalTimes_80122FD0(void);
-extern s16 Ski_RaceLoop_80121BD8(s32);
+extern s16 Ski_RaceLoop_80121BD8(u16 mode);
 extern void VSync(s32);
 extern void SetDispMask(s32);
 extern void Ski_ClearFrameBuffers_8011EB8C(void);
-extern void Ski_FadeOutBGM_8011F490(s32);
+extern void Ski_FadeOutBGM_8011F490(s16 frames);
 extern s16 Ski_HubMenu_801085E4(u16, s16);
 extern s32 Ski_CharacterSelect_80107170(s32, s32);
 extern s32 Ski_CourseSelect_8010560C(s32);

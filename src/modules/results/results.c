@@ -15,6 +15,7 @@
 #include "roommodel.h"
 #include "tag24.h"
 #include "libgpu.h"
+#include "scanline.h"
 #include "ottag.h"
 #include "sound.h"
 #include "cd.h"
@@ -248,12 +249,12 @@ extern void VectorNormal(VECTOR *, VECTOR *);
 extern s32 SquareRoot0(s32);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void ResetGraph(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void Mem_Init_8008C0FC(void);
 extern void DrawSync(s32);
 extern void Load_StartList_80011194(void *);
@@ -263,12 +264,12 @@ extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern s32 Save_RaceFlags_80096590(s32);
 extern s32 Save_CutsceneSeen_80096648(s32);
-extern void Room_SetAreaBoxes_800433A0(s32);
+extern void Room_SetAreaBoxes_800433A0(s32 *data);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
-extern void RoomModel_Bind_80015C54(RoomModel *, void *);
+extern void RoomModel_Bind_80015C54(RoomModel *rm, RoomModelHdr *hdr);
 extern void Model_Bind_80015AE0(Anim *, void *);
 extern s32 Save_StageStatus_80096660(s32);
-extern void Text_SetPos_8008DE90(short a, short b);
+extern void Text_SetPos_8008DE90(s16 x, s16 y);
 extern void Text_Print_8008DEA8(int a);
 extern s32 Text_Width_8008DEFC(u8 *);
 extern void SetDrawStp(u8 *, s32);
@@ -279,13 +280,13 @@ extern void Model_PoseBones_800157A0(Item *, s32);
 extern void Model_ProjectVerts_80016A80(Item *);
 extern void Model_Draw_80017CF4(void *, s32 *, Item *);
 // Called through a cast where the bytes need it: calls that pass s32 where it takes u16.
-extern s16 *TimeAttack_RankTimes_80097F40(u16);
-extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
-extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s16 *);
-extern void Cd_PlayXA_80011F6C(s32);
+extern void *TimeAttack_RankTimes_80097F40(unsigned int index);
+extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
+extern void Hud_DrawRankIcon_8005F6BC(s32 x, s32 y, u32 v, s16 *arr);
+extern s32 Cd_PlayXA_80011F6C(s32 track);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern s32 Save_ProgressByte_8009648C(s32);
+extern u32 Save_ProgressByte_8009648C(u32 idx);
 extern s32 Room_Stage_80010CC0(s32);
 extern void Matrix_RotateY_80014770(s32, MATRIX *);
 extern void Model_ProjectRigid_800161E0(UnkF4 *, MATRIX *, u8 *);
@@ -322,6 +323,13 @@ void Results_SelectVoiceAndRank_80138F8C(void);
 void Results_DrawRaceReward_801393F0(void);
 
 // ---- Helpers --------------------------------------------------------------
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    DR_TPAGE *tpage;
+    SPRT *sprt;
+} PacketCursor;
 
 void Results_LookAt_80136000(SVECTOR *eye, SVECTOR *target) {
     VECTOR dir;
@@ -460,7 +468,7 @@ s32 Results_Main_80136208(void) {
         Pad_Update_80013254(0);
         D_800EC410_game.frame++;
         Gfx_SwapBuffers_8005DF78();
-        D_80139B70_scriptCtl.ot = (u32 *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuffer) + 0x4080);
+        D_80139B70_scriptCtl.ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
 
         if (Results_Update_801368FC() < 0) {
             break;
@@ -482,10 +490,10 @@ s32 Results_Main_80136208(void) {
                 D_800EC410_game.db[1].draw.isbg = 0;
                 D_800EC410_game.db[0].draw.isbg = 0;
                 PutDispEnv(&D_800EC410_game.db[D_80139B70_scriptCtl.wipeBuf].disp);
-                PutDrawEnv(&D_800EC410_game.db[(s16)(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
+                PutDrawEnv(&D_800EC410_game.db[(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
             } else if (k == 2) {
                 PutDispEnv(&D_800EC410_game.db[D_80139B70_scriptCtl.wipeBuf].disp);
-                PutDrawEnv(&D_800EC410_game.db[(s16)(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
+                PutDrawEnv(&D_800EC410_game.db[(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
                 D_800EC410_game.db[1].draw.isbg = 1;
                 D_800EC410_game.db[0].draw.isbg = 1;
                 D_80139590_state = k;
@@ -502,10 +510,10 @@ s32 Results_Main_80136208(void) {
                 D_80139B70_scriptCtl.wipeBuf = D_800EC410_game.bufIdx;
             } else if (j == 1) {
                 PutDispEnv(&D_800EC410_game.db[D_80139B70_scriptCtl.wipeBuf].disp);
-                PutDrawEnv(&D_800EC410_game.db[(s16)(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
+                PutDrawEnv(&D_800EC410_game.db[(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
             } else if (j == 2) {
                 PutDispEnv(&D_800EC410_game.db[D_80139B70_scriptCtl.wipeBuf].disp);
-                PutDrawEnv(&D_800EC410_game.db[(s16)(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
+                PutDrawEnv(&D_800EC410_game.db[(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
                 D_80139590_state = 4;
             }
             break;
@@ -627,7 +635,7 @@ s32 Results_Update_801368FC(void) {
             RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].model * 2 + 2] * 4);
             D_800B4E24_roomModels[i].rotOrMtx = ((Rec *)D_800EC410_game.modelPlacements)[i].rot;
             o = &D_800B4E24_roomModels[i];
-            *o->model &= 0xFFFF1FFF;
+            o->model->flags &= 0xFFFF1FFF;
             o->areaMask = 0xFFFF;
         }
 
@@ -839,38 +847,38 @@ s32 Results_Update_801368FC(void) {
         p->v3 = 0xFF;
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((TILE *)p)->r0 = 0;
+        *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        ((TILE *)p)->code = 0x60;
-        ((TILE *)p)->x0 = 0;
-        ((TILE *)p)->y0 = 0;
+        p->code = 0x60;
+        p->x0 = 0;
+        p->y0 = 0;
         ((TILE *)p)->w = 0x180;
         ((TILE *)p)->h = 0x80 - y;
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((TILE *)p)->r0 = 0;
+        *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        ((TILE *)p)->code = 0x60;
-        ((TILE *)p)->x0 = 0;
-        ((TILE *)p)->y0 = y + 0x80;
+        p->code = 0x60;
+        p->x0 = 0;
+        p->y0 = y + 0x80;
         ((TILE *)p)->w = 0x180;
         ((TILE *)p)->h = 0x80 - y;
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((TILE *)p)->r0 = 0;
+        *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        ((TILE *)p)->code = 0x60;
-        ((TILE *)p)->x0 = 0;
-        ((TILE *)p)->y0 = 0;
+        p->code = 0x60;
+        p->x0 = 0;
+        p->y0 = 0;
         ((TILE *)p)->w = 0xC0 - x;
         ((TILE *)p)->h = 0x100;
         addpUpdate(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((TILE *)p)->r0 = 0;
+        *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        ((TILE *)p)->code = 0x60;
-        ((TILE *)p)->x0 = x + 0xC0;
-        ((TILE *)p)->y0 = 0;
+        p->code = 0x60;
+        p->x0 = x + 0xC0;
+        p->y0 = 0;
         ((TILE *)p)->w = 0xC0 - x;
         ((TILE *)p)->h = 0x100;
         addpUpdate(&buf->ot[0xFFF], p);
@@ -1133,7 +1141,7 @@ done:
     }
 
     for (e = D_801399B0_textEvents; e->enabled >= 0; e++) {
-        if ((u8)e->enabled == 0) {
+        if (e->enabled == 0) {
             continue;
         }
 
@@ -1180,7 +1188,7 @@ void Results_AddDrawStp_80137CA4(void) {
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);
-    D_800EC410_game.prim = prim + 0xC;
+    D_800EC410_game.prim = prim + sizeof(DR_STP);
 }
 
 void Results_CopyVramTile_80137D1C(s32 tile) {
@@ -1197,7 +1205,7 @@ void Results_CopyVramTile_80137D1C(s32 tile) {
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);
-    D_800EC410_game.prim = prim + 0x18;
+    D_800EC410_game.prim = prim + sizeof(DR_MOVE);
 }
 
 // ---- Screen parts ---------------------------------------------------------
@@ -1205,33 +1213,34 @@ void Results_CopyVramTile_80137D1C(s32 tile) {
 void Results_DrawMonkeyIcons_80137DC0(void) {
     s32 i;
     s32 n;
-    SPRT *p = D_800EC410_game.prim;
-    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
+    PacketCursor p;
+    u32 *ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].otTerm;
 
+    p.sprt = D_800EC410_game.prim;
     n = D_800EC410_game.monkeysCaught;
     for (i = 0; i < n; i++) {
         s32 x, y;
         x = D_80139B70_scriptCtl.x + (i % 8) * 24;
         y = D_80139B70_scriptCtl.y;
-        p->x0 = x;
+        p.sprt->x0 = x;
         y += (i / 8) * 24;
-        p->y0 = y;
-        setlen(p, 4);
-        p->code = 0x67;
-        p->w = 0x20;
-        p->h = 0x20;
-        p->v0 = (D_800EC410_game.frame % 10 >= 6) ? 0x40 : 0x60;
-        p->u0 = 0xA0;
-        p->clut = 0x3A7F;
-        addpDrawMonkeyIcons(ot, p);
-        p++;
+        p.sprt->y0 = y;
+        setlen(p.sprt, 4);
+        p.sprt->code = 0x67;
+        p.sprt->w = 0x20;
+        p.sprt->h = 0x20;
+        p.sprt->v0 = (D_800EC410_game.frame % 10 >= 6) ? 0x40 : 0x60;
+        p.sprt->u0 = 0xA0;
+        p.sprt->clut = 0x3A7F;
+        addpDrawMonkeyIcons(ot, p.sprt);
+        p.sprt++;
     }
 
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE100024F;
-    addpDrawMonkeyIcons(ot, p);
-    p++;
-    (*(SPRT **)&D_800EC414_gamePrim) = p;
+    setlen(p.sprt, 1);
+    p.tpage->code[0] = 0xE100024F;
+    addpDrawMonkeyIcons(ot, p.sprt);
+    p.sprt++;
+    (*(SPRT **)&D_800EC414_gamePrim) = p.sprt;
 }
 
 void Results_UpdateModels_80137F48(Item *arr) {
@@ -1450,7 +1459,7 @@ void Results_DrawScanlines_801386B8(void) {
     ot = D_800EC410_game.ot;
     SetDrawMove(p, &r, 0, yoff + 0xFF);
     addpDrawScanlines(ot, p);
-    p += 0x18;
+    p += sizeof(DR_MOVE);
     c = 0x104 - D_800EC410_game.frame % 300;
 
     for (i = 1; i < 0x100; i += 2) {
@@ -1460,25 +1469,25 @@ void Results_DrawScanlines_801386B8(void) {
         }
 
         if (d < 26) {
-            *(u32 *)(p + 0xC) = 0x101010;
-            *(u32 *)(p + 4) = 0x202020;
+            ((ScanlineG2 *)p)->c1 = 0x101010;
+            ((ScanlineG2 *)p)->c0.w = 0x202020;
         } else {
-            *(u32 *)(p + 4) = 0x101010;
-            *(u32 *)(p + 0xC) = 0x202020;
+            ((ScanlineG2 *)p)->c0.w = 0x101010;
+            ((ScanlineG2 *)p)->c1 = 0x202020;
         }
 
-        p[3] = 4;
-        p[7] = 0x52;
-        *(s16 *)(p + 8) = 0;
-        *(s16 *)(p + 0xA) = i;
-        *(s16 *)(p + 0x10) = 0x180;
-        *(s16 *)(p + 0x12) = i;
+        ((ScanlineG2 *)p)->len = 4;
+        ((ScanlineG2 *)p)->c0.b[3] = 0x52;
+        ((ScanlineG2 *)p)->x0 = 0;
+        ((ScanlineG2 *)p)->y0 = i;
+        ((ScanlineG2 *)p)->x1 = 0x180;
+        ((ScanlineG2 *)p)->y1 = i;
         addpDrawScanlines(ot, p);
-        p += 0x78;
-        p[3] = 1;
-        *(u32 *)(p + 4) = 0xE1000240;
+        p += sizeof(ScanlineG2);
+        ((ScanlineMode *)p)->len = 1;
+        ((ScanlineMode *)p)->mode = 0xE1000240;
         addpDrawScanlines(ot, p);
-        p += 0x30;
+        p += sizeof(ScanlineMode);
     }
 
     D_800EC410_game.prim = p;
@@ -1493,13 +1502,13 @@ void Results_DrawScanlines_801386B8(void) {
         amp = 4;
 
         if (t <= 0) {
-            D_80139B50_jitterTimer = (u16)(rnd() % 200) + 20;
+            D_80139B50_jitterTimer = (rnd() % 200) + 20;
         }
     }
 
     y = (D_800EC410_game.bufIdx != 0) << 8;
     for (j = 0; j < 0x100; j += 2, y += 2) {
-        if ((u16)(rnd() % 100) <= lim) {
+        if ((rnd() % 100) <= lim) {
             off = rnd() % amp + amp / 2;
             if (off < 0) {
                 r.x = -off;
@@ -1508,14 +1517,14 @@ void Results_DrawScanlines_801386B8(void) {
                 r.h = 1;
                 SetDrawMove(p, &r, 0, y);
                 addpDrawScanlines(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
                 r.x = 0;
                 r.y = y;
                 r.w = 0x180;
                 r.h = 1;
                 SetDrawMove(p, &r, 0, (yoff + 0xFF));
                 addpDrawScanlines(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
             }
 
             if (off > 0) {
@@ -1525,14 +1534,14 @@ void Results_DrawScanlines_801386B8(void) {
                 r.h = 1;
                 SetDrawMove(p, &r, off, y);
                 addpDrawScanlines(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
                 r.x = 0;
                 r.y = y;
                 r.w = 0x180;
                 r.h = 1;
                 SetDrawMove(p, &r, 0, (yoff + 0xFF));
                 addpDrawScanlines(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
             }
         }
     }
@@ -1719,7 +1728,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         }
         break;
     case 0x14:
-        p = ((s16 * (*)(s32))TimeAttack_RankTimes_80097F40)(Room_Stage_80010CC0(D_800EC410_game.room));
+        p = TimeAttack_RankTimes_80097F40(Room_Stage_80010CC0(D_800EC410_game.room));
         a3 = 0;
         a1 = 0;
 

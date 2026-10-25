@@ -212,18 +212,18 @@ extern s32 Stage_IsTimed_80097758(void);
 extern s16 MessageObj_Add_8007174C(s16, Vec3s *, s16);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void MessageObj_Activate_80071814(s32 arg0, s32 arg1);
-extern void Effect_SpawnXYZ_80069944(s32 arg0, s16 arg1, s16 arg2, s16 arg3);
-extern void RoomModel_BindFromTable_80015CE8(void *arg0, s32 arg1);
-extern void Effect_Break_8006AAC0(RoomObj *arg0, s16 arg1, s32 arg2);
+extern void Effect_SpawnXYZ_80069944(int a0, s16 a1, s16 a2, s16 a3);
+extern void RoomModel_BindFromTable_80015CE8(RoomModel *rm, s32 idx);
+extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Sound_PlaySEAt_80087AF8(s32, SoundPos *);
 extern void Matrix_FromScale_800147F0(void *arg0, void *arg1);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
-extern s32 Sound_PlayLooped_800879B8(s16, s16);
-extern void Sound_StopSE_80088144(s32, s16);
-extern void Sound_SetSEPosVolume_80087C0C(s32, s16, s32, SoundPos *);
+extern s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *owner);
+extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
+extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
+extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
@@ -243,7 +243,7 @@ int Mechanism_EmptyUpdate_80090F98(void) {
 }
 
 s32 Mechanism_DefaultInit_80090FA0(void *entry) {
-    s16 *arg0s = (s16 *) entry;
+    s16 *arg0s = entry;
     RoomObj *obj;
     s16 idx;
 
@@ -323,7 +323,7 @@ s32 MessageObj_Init_80091140(Mechanism *e) {
         e->unk14 = MessageObj_Add_8007174C(e->unkA, &pos, e->unkC);
         e->unk6 = 0;
 
-        if (((u32) (D_800EC410_game.room - 0x5C) < 7U) || (e->unk8 == 0)) {
+        if (((D_800EC410_game.room - 0x5C) < 7U) || (e->unk8 == 0)) {
             e->state = 0;
         } else {
             e->state = 1;
@@ -353,7 +353,7 @@ s32 MessageObj_Update_80091258(Mechanism *e) {
         if (dist < e->unkE) {
             MessageObj_Activate_80071814(e->unk14, e->unk12);
 
-            if ((u32) (D_800EC410_game.room - 0x5C) < 7U) {
+            if ((D_800EC410_game.room - 0x5C) < 7U) {
                 e->state = 3;
             } else {
                 e->state = 1;
@@ -697,7 +697,7 @@ s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle) {
         return 0;
     }
 
-    if ((*D_800B4E24_roomModels[idx].model & 0xF) != 3) {
+    if ((D_800B4E24_roomModels[idx].model->flags & 0xF) != 3) {
         return 0;
     }
 
@@ -863,13 +863,13 @@ s32 TiltPanel_Update_8009218C(TiltPanelMech *panel) {
 
     if (idx != 0xFF) {
         e = &D_800EC410_game.mechanisms[idx];
-        weight = (s16)e->unk16 / 2;
+        weight = e->unk16 / 2;
     }
 
     idx = links >> 8;
     if (idx != 0xFF) {
         e = &D_800EC410_game.mechanisms[idx];
-        weight += (s16)e->unk16 / 2;
+        weight += e->unk16 / 2;
     }
 
     switch (panel->state) {
@@ -920,7 +920,7 @@ s32 TiltPanel_Update_8009218C(TiltPanelMech *panel) {
         if (obj->unk1C < 0) {
             obj->unk1C = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, obj->unk1C, 0x2000, (SoundPos *)&obj->baseX);
+            Sound_SetSEPosVolume_80087C0C(0x7F, obj->unk1C, 0x2000, &obj->baseX);
         }
     } else if (obj->unk1C >= 0) {
         Sound_StopSE_80088144(0x7F, obj->unk1C);
@@ -983,7 +983,7 @@ s32 TiltPanel_UpdateBox_80092404(TiltBoxMech *a, RoomObj *t) {
 
         t->sizeZ = w;
         t->sizeY = h;
-    } else if ((u16)a->dir < 4) {
+    } else if (a->dir < 4) {
         if ((u16)(a->dir - 2) < 2) {
             h = t->unk32 * (rcos(a->angle) << 1) / 4096;
             v = rsin(a->angle);
@@ -1166,22 +1166,22 @@ s32 Pendulum_Update_80092BEC(PendulumMech *p) {
     switch (p->state) {
     case 0:
         p->counter++;
-        if (p->halfPeriod < (s16) p->counter) {
+        if (p->halfPeriod < p->counter) {
             p->state = 1;
             p->counter = 0;
             angle = p->angle / 2;
         } else {
-            angle = (-p->angle / 2) * rcos(((s16) p->counter << 11) / p->halfPeriod) / 4096;
+            angle = (-p->angle / 2) * rcos((p->counter << 11) / p->halfPeriod) / 4096;
         }
         break;
     case 1:
         p->counter++;
-        if (p->halfPeriod < (s16) p->counter) {
+        if (p->halfPeriod < p->counter) {
             p->state = 0;
             p->counter = 0;
             angle = -p->angle / 2;
         } else {
-            angle = (p->angle / 2) * rcos(((s16) p->counter << 11) / p->halfPeriod) / 4096;
+            angle = (p->angle / 2) * rcos((p->counter << 11) / p->halfPeriod) / 4096;
         }
         break;
     }

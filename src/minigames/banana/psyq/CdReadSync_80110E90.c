@@ -10,7 +10,7 @@ typedef struct {
 
 extern CdState D_80117A2C_cdReadState;
 extern s32 VSync(s32);
-extern void LibCd_cd_read_retry_80110B0C(s32);
+extern s32 LibCd_cd_read_retry_80110B0C(s32 retry);
 extern void CdReady_8010DF94(s32, s32);
 
 s32 CdReadSync_80110E90(s32 mode, s32 result) {

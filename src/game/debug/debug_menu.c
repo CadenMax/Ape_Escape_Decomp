@@ -97,10 +97,10 @@ extern void SetDrawTPage(void *, s32, s32, s32);
 extern void VSync(s32);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void Game_UpdateExit_8005D8C0(void);
+extern s32 Game_UpdateExit_8005D8C0(void);
 extern void DebugText_Reset_8008C470(void);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
-extern void DebugText_Printf_8008C7D0();
+extern void DebugText_Printf_8008C7D0(s8 *fmt, ...);
 
 // ---- Values and items ----------------------------------------------------
 
@@ -145,41 +145,40 @@ void DebugMenu_WriteValue_8007D1E8(void *addr, s32 value, s32 type) {
     }
 }
 
-void DebugMenu_BindValue_8007D240(Item *item, s32 addr, s32 type) {
+void DebugMenu_BindValue_8007D240(Item *item, void *addr, s32 type) {
     item->type = type;
     item->cb = (s32 (*)(s32))&DebugMenu_NoCallback_8007D170;
-    item->value = (void *)addr;
-    item->initValue = DebugMenu_ReadValue_8007D178((void *)addr, type);
+    item->value = addr;
+    item->initValue = DebugMenu_ReadValue_8007D178(addr, type);
     item->min = -0x270F;
     item->max = 0x270F;
     item->step = 1;
 }
 
-void DebugMenu_BindToggle_8007D29C(Item *item, s32 addr, s32 type) {
+void DebugMenu_BindToggle_8007D29C(Item *item, void *addr, s32 type) {
     item->type = type;
     item->cb = (s32 (*)(s32))&DebugMenu_NoCallback_8007D170;
-    item->value = (void *)addr;
-    item->initValue = DebugMenu_ReadValue_8007D178((void *)addr, type);
+    item->value = addr;
+    item->initValue = DebugMenu_ReadValue_8007D178(addr, type);
     item->step = 1;
     item->min = 0;
     item->max = 1;
 }
 
 // DebugMenu_SetRange_8007D2F0 - verified byte-identical
-void DebugMenu_SetRange_8007D2F0(int *a0, int a1, int a2) {
-    a0[4] = a1;
-    a0[5] = a2;
+void DebugMenu_SetRange_8007D2F0(Item *item, s32 min, s32 max) {
+    item->min = min;
+    item->max = max;
 }
 
 // DebugMenu_SetCallback_8007D2FC - verified byte-identical
-void DebugMenu_SetCallback_8007D2FC(void *a0, int a1)
-{
-    *(int *)((char *)a0 + 0xC) = a1;
+void DebugMenu_SetCallback_8007D2FC(Item *item, s32 (*cb)(s32)) {
+    item->cb = cb;
 }
 
 // DebugMenu_SetStep_8007D304 - verified byte-identical
-void DebugMenu_SetStep_8007D304(int *item, int step) {
-    item[7] = step;
+void DebugMenu_SetStep_8007D304(Item *item, s32 step) {
+    item->step = step;
 }
 
 // DebugMenu_TextLen_8007D30C - verified byte-identical
@@ -316,7 +315,7 @@ void DebugMenu_Run_8007D590(void) {
     r.h = 0xFF;
     SetDrawMove(D_800EC410_game.prim, &r, 0, dy);
     DrawPrim(D_800EC410_game.prim);
-    D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
+    D_800EC410_game.prim = (DR_MOVE *)D_800EC410_game.prim + 1;
 
     while (1) {
         Pad_Update_80013254(0);
@@ -357,10 +356,10 @@ void DebugMenu_Run_8007D590(void) {
                 r.h = 0x200;
                 SetDrawArea(D_800EC410_game.prim, &r);
                 ADDP(0xFFE);
-                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0xC;
+                D_800EC410_game.prim = (DR_AREA *)D_800EC410_game.prim + 1;
                 SetDrawTPage(D_800EC410_game.prim, 0, 1, 0x1C);
                 ADDP(0xFFD);
-                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 8;
+                D_800EC410_game.prim = (DR_TPAGE *)D_800EC410_game.prim + 1;
                 y = win->y + (cy == D_800EC410_game.db[1].draw.clip.y ? 0x100 : -0x100);
                 tp = 0x5C;
                 setlen(G4, 8);
@@ -386,7 +385,7 @@ void DebugMenu_Run_8007D590(void) {
                 G4->g3 = 0xA;
                 G4->b3 = 0x28;
                 ADDP(0xFFC);
-                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x24;
+                D_800EC410_game.prim = G4 + 1;
                 {
                     RECT rs[4] = {
                         { win->x, y, 7, win->h },
@@ -421,7 +420,7 @@ void DebugMenu_Run_8007D590(void) {
                         G4->g3 = 0;
                         G4->b3 = 0;
                         ADDP(0xFFB);
-                        D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x24;
+                        D_800EC410_game.prim = G4 + 1;
                     }
 
                     for (k = 3; k >= 0; k--) {
@@ -459,7 +458,7 @@ void DebugMenu_Run_8007D590(void) {
                         ADDP(0xFFB);
                         FT4->tpage = tp;
                         FT4->clut = cl;
-                        D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x28;
+                        D_800EC410_game.prim = FT4 + 1;
                     }
                 }
             }
@@ -484,7 +483,7 @@ void DebugMenu_Run_8007D590(void) {
                     SetDrawMove(D_800EC410_game.prim, &r, win->x + win->w / 2 + a,
                                   win->y + b + dy);
                     ADDP(0xFF8);
-                    D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
+                    D_800EC410_game.prim = (DR_MOVE *)D_800EC410_game.prim + 1;
                 }
             }
 
@@ -505,7 +504,7 @@ void DebugMenu_Run_8007D590(void) {
                 r.h = win->openH;
                 SetDrawMove(D_800EC410_game.prim, &r, win->x, win->y + dy);
                 ADDP(0xFFA);
-                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
+                D_800EC410_game.prim = (DR_MOVE *)D_800EC410_game.prim + 1;
 
                 for (j = 0; j < win->itemCount; j++) {
                     DebugText_SetPos_8008C4A0(win->x + win->textX,
@@ -532,7 +531,7 @@ void DebugMenu_Run_8007D590(void) {
             if (win->x + win->w / 2 + a > 0) {
                 SetDrawTPage(D_800EC410_game.prim, 0, 1, 0x1C);
                 ADDP(0xFF7);
-                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 8;
+                D_800EC410_game.prim = (DR_TPAGE *)D_800EC410_game.prim + 1;
                 setlen(SP, 4);
                 SP->code = 0x65;
                 b = q - 0x6A;
@@ -544,7 +543,7 @@ void DebugMenu_Run_8007D590(void) {
                 SP->v0 = 0xA8;
                 SP->clut = 0x7D2C;
                 ADDP(0xFF6);
-                D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x14;
+                D_800EC410_game.prim = SP + 1;
             }
             }
 
@@ -558,14 +557,14 @@ void DebugMenu_Run_8007D590(void) {
             r.h = 10;
             SetDrawMove(D_800EC410_game.prim, &r, win->x, win->cursorY + dy - 1);
             ADDP(0xFF0);
-            D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
+            D_800EC410_game.prim = (DR_MOVE *)D_800EC410_game.prim + 1;
             r.x = win->cursorX - 0xC;
             r.y = win->cursorY + cy - 0xD;
             r.w = 0x18;
             r.h = 0x1A;
             SetDrawMove(D_800EC410_game.prim, &r, win->cursorX - 0xC, win->cursorY + dy - 0xD);
             ADDP(0xFF0);
-            D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x18;
+            D_800EC410_game.prim = (DR_MOVE *)D_800EC410_game.prim + 1;
 
             for (j = 0; j < win->itemCount; j++) {
                 it = &win->items[j];
@@ -774,7 +773,7 @@ void DebugMenu_Run_8007D590(void) {
             *(u32 *) &G4->r2 = (c << 8) | d;
             *(u32 *) &G4->r3 = q;
             ADDP(0xFEF);
-            D_800EC410_game.prim = (u8 *)D_800EC410_game.prim + 0x24;
+            D_800EC410_game.prim = G4 + 1;
             }
         }
 

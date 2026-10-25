@@ -113,7 +113,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern u8 D_800B1CB0_ringNext;
 extern RingEffect D_800BAFC0_rings[16];
 
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixZ(s32, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
@@ -175,7 +175,7 @@ void Effect_DrawRing_8006FA70(RingShape *t) {
         oz++;
     }
 
-    p = (PolyFT4 *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
     ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     u0 = t->u0;
     clut = t->clut;
@@ -209,18 +209,18 @@ void Effect_DrawRing_8006FA70(RingShape *t) {
     }
     }
 
-    D_800EC410_game.prim = (u8 *)p;
+    D_800EC410_game.prim = p;
 }
 
 // Clears the 16 entries of D_800BAFC0_rings. Called by Effects_ClearPools_8006AA10.
 void Effect_ClearRings_8006FEB4(void) {
     s32 i;
-    u8 *base;
+    RingEffect *base;
     RingEffect *p;
 
     i = 0xF;
-    base = (u8 *)&D_800BAFC0_rings;
-    p = (RingEffect *)(base + 0x4EC);
+    base = D_800BAFC0_rings;
+    p = base + 15;
     do {
         p->life = 0;
         i -= 1;
@@ -434,9 +434,9 @@ void Effect_SpawnChunks_80070310(SVECTOR *pos, ChunkParams *prm) {
         v.vy = (s16)(p->y + 0x80) - pos->vy;
         v.vz = p->z - pos->vz;
         VectorNormalSS(&v, &v);
-        p->dx = (u16)v.vx >> 7;
+        p->dx = v.vx >> 7;
         p->vy = v.vy >> 6;
-        p->dz = (u16)v.vz >> 7;
+        p->dz = v.vz >> 7;
         p->clut = prm->clut;
         p->tpage = prm->tpage;
         *(s32 *)&p->u = prm->uv;
@@ -566,7 +566,7 @@ void Effect_UpdateChunks_800705C0(void) {
         gte_ldv01c(D_800B20D4_chunkVerts6);
         gte_rtpt();
         gte_stsxy01c(&scr->sxy[6]);
-        p = (PolyGT3 *)D_800EC410_game.prim;
+        p = D_800EC410_game.prim;
         ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         tpg = e->tpage;
         uu = e->u;
@@ -601,7 +601,7 @@ void Effect_UpdateChunks_800705C0(void) {
             p++;
         }
 
-        D_800EC410_game.prim = (u8 *)p;
+        D_800EC410_game.prim = p;
         e->x += e->dx;
         e->y += e->vy;
         e->z += e->dz;
@@ -789,17 +789,17 @@ void Effect_UpdateZigzags_80070DF4(void) {
 }
 
 void Effect_ClearDebris_80071158(void) {
-    int i;
-    char *p;
-    char *base;
+    s32 i;
+    Debris *p;
+    Debris *base;
 
     i = 0xB;
-    base = (char *)D_800BB9E0_debris;
-    p = base + 0x2EC;
+    base = D_800BB9E0_debris;
+    p = base + 11;
     do {
-        *(p + 0x3C) = 0;
+        p->state = 0;
         i += -1;
-        p += -0x44;
+        p--;
     } while (i >= 0);
 }
 

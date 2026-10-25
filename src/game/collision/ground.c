@@ -119,7 +119,7 @@ extern AreaResult *D_800AF3C8_areaResult;
 extern GroundShapeFn D_800AF260_groundShapes[];
 extern DiagonalOrients D_800A4ED0_diagonalOrients;
 
-extern void Ground_CountQuery_80071D80(void);
+extern s32 Ground_CountQuery_80071D80(void);
 extern s32 RoomObj_QuadrantBit_80088A94(s16, s16);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern s32 Collision_ShapeFilter_80079A88(s16, s16);
@@ -575,11 +575,11 @@ s32 Ground_ShapeProbeStrip_8004E464(s16 shape, GroundBox *size, GroundPos *pos, 
     }
 check:
     if (dir == 1) {
-        if ((u32)(pos->x + 0x40) >= 0x81U || size->sizeZ < pos->z || pos->z < -size->sizeZ) {
+        if ((pos->x + 0x40) >= 0x81U || size->sizeZ < pos->z || pos->z < -size->sizeZ) {
             return 0;
         }
     } else if (dir == 2) {
-        if ((u32)(pos->z + 0x40) >= 0x81U || size->sizeX < pos->x || pos->x < -size->sizeX) {
+        if ((pos->z + 0x40) >= 0x81U || size->sizeX < pos->x || pos->x < -size->sizeX) {
             return 0;
         }
     }
@@ -816,11 +816,11 @@ s32 Ground_ShapeRound_8004EC5C(s16 shape, GroundBox *size, GroundPos *pos, s32 *
 
     *out = 0;
 
-    if ((u32) ((u16) (shape - 0x46)) < 4U) {
+    if (((u16) (shape - 0x46)) < 4U) {
         return 0;
     }
 
-    if ((u32) ((u16) (shape - 0x24)) < 2U) {
+    if (((u16) (shape - 0x24)) < 2U) {
         if (Ground_ShapeHalfCylinder_8004FFE8(shape, size, pos, &height) != 0) {
             *out = height;
             return 1;
@@ -829,7 +829,7 @@ s32 Ground_ShapeRound_8004EC5C(s16 shape, GroundBox *size, GroundPos *pos, s32 *
         // jumps into the radius check below; written as early returns the 0x52 and 0x53/0x54
         // tests merge into one range test. Needed for the byte match
         goto check;
-    } else if ((u32) ((u16) (shape - 0x53)) >= 2U) {
+    } else if (((u16) (shape - 0x53)) >= 2U) {
         if (shape != 0x52) {
         check:
             if (Vec_Length_80046638(pos->x, 0, pos->z) < size->sizeX) {
@@ -1173,7 +1173,7 @@ s32 Ground_TestShape_8004F8A4(s32 shape, RoomObj *obj, GroundPos *pos, ShapeSpan
     work.out[0] = obj->y;
     ret = D_800AF260_groundShapes[shape](shape, (GroundBox *)work.rot, (GroundPos *)work.pos, work.out);
 
-    if ((u32) (shape - 0x40) < 4U) {
+    if ((shape - 0x40) < 4U) {
         out->y = obj->y - work.out[1];
         out->height = work.out[0] - work.out[1];
     } else {

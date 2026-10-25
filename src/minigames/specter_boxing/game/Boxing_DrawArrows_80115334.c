@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 typedef struct {
     u8 tag0;
@@ -73,5 +74,5 @@ void Boxing_DrawArrows_80115334(Box *o, s32 ot, u16 flags) {
 
     SetDrawMode(D_80135D28_primCursor, 0, 0, t->tpage, 0);
     AddPrim(ot, D_80135D28_primCursor);
-    D_80135D28_primCursor = (Spr *)((u8 *)D_80135D28_primCursor + 0xC);
+    D_80135D28_primCursor = (Spr *)((DR_MODE *)D_80135D28_primCursor + 1);
 }

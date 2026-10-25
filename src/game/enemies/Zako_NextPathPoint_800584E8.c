@@ -7,9 +7,9 @@ void Zako_NextPathPoint_800584E8(Zako *z, s8 pingPong) {
 
     if (pingPong == 0) {
         if ((z->flags.w >> 6) & 1) {
-            z->pathIdx = ((z->pathIdx + z->pathLen) - 1) % (s32) z->pathLen;
+            z->pathIdx = ((z->pathIdx + z->pathLen) - 1) % z->pathLen;
         } else {
-            z->pathIdx = (z->pathIdx + 1) % (s32) z->pathLen;
+            z->pathIdx = (z->pathIdx + 1) % z->pathLen;
         }
 
         return;
@@ -31,6 +31,6 @@ void Zako_NextPathPoint_800584E8(Zako *z, s8 pingPong) {
     z->pathIdx++;
     if (z->pathIdx == z->pathLen) {
         z->flags.w |= 0x40;
-        z->pathIdx = (u8) z->pathLen - 2;
+        z->pathIdx = z->pathLen - 2;
     }
 }

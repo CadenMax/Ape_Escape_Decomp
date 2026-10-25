@@ -105,22 +105,22 @@ extern Unk80141 D_801416E8_emptySlotLabels[2];
 
 extern void CardMenu_DrawText_80136000(void *str, s32 x, s32 y, s32 clutY);
 extern s32 CardMenu_TextWidth_80136120(u8 *str);
-extern void Pause_DrawCursor_800821B0(s32, s32, s32);
+extern u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width);
 
 s32 CardMenu_DrawMenuTitle_8013FB60(s32 menu) {
     u8 *p;
     Elem *e;
 
     CardMenu_DrawText_80136000(&D_801414AC_menuTitles[menu * 0x24],
-                  ((Elem *)(D_801414AC_menuTitles - 4))[menu].x,
-                  ((Elem *)(D_801414AC_menuTitles - 4))[menu].y, 1);
+                  ((Elem *)(D_801414AC_menuTitles - offsetof(Elem, text)))[menu].x,
+                  ((Elem *)(D_801414AC_menuTitles - offsetof(Elem, text)))[menu].y, 1);
 
     switch (menu) {
     case 0:
         p = D_80141518_pocketSubtitle;
-        e = (Elem *)(p - 4);
+        e = (Elem *)(p - offsetof(Elem, text));
         CardMenu_DrawText_80136000(p, e->x, e->y, 0);
-        CardMenu_DrawText_80136000(p + 0x24, e[1].x, e[1].y, 0);
+        CardMenu_DrawText_80136000(e[1].text, e[1].x, e[1].y, 0);
         break;
     case 1: {
         u8 *q;
@@ -159,11 +159,11 @@ s32 CardMenu_DrawActionList_8013FC5C(s32 sel, s16 *avail) {
     for (; i < 5; i++) {
         if (avail[i] == one) {
             if (i == sel) {
-                CardMenu_DrawText_80136000(&D_801415A8_actionLabels[sel * 0x24], ((Entry *)(D_801415A8_actionLabels - 4))[sel].x,
-                              ((Entry *)(D_801415A8_actionLabels - 4))[sel].y, 1);
+                CardMenu_DrawText_80136000(&D_801415A8_actionLabels[sel * 0x24], ((Entry *)(D_801415A8_actionLabels - offsetof(Entry, data)))[sel].x,
+                              ((Entry *)(D_801415A8_actionLabels - offsetof(Entry, data)))[sel].y, 1);
             } else {
-                CardMenu_DrawText_80136000(&D_801415A8_actionLabels[i * 0x24], ((Entry *)(D_801415A8_actionLabels - 4))[i].x,
-                              ((Entry *)(D_801415A8_actionLabels - 4))[i].y, 0);
+                CardMenu_DrawText_80136000(&D_801415A8_actionLabels[i * 0x24], ((Entry *)(D_801415A8_actionLabels - offsetof(Entry, data)))[i].x,
+                              ((Entry *)(D_801415A8_actionLabels - offsetof(Entry, data)))[i].y, 0);
             }
         }
     }
@@ -217,7 +217,7 @@ s32 CardMenu_PocketDrawButtonLabels_8013FED0(void) {
     DrawYesNoThing *p;
 
     d = D_8014192C_pocketButtonLabels;
-    p = (DrawYesNoThing *)((u8 *)d - 4);
+    p = (DrawYesNoThing *)((u8 *)d - offsetof(DrawYesNoThing, text));
     CardMenu_DrawText_80136000(&d[0], p[0].x, p[0].y, 0);
     CardMenu_DrawText_80136000(&d[1], p[1].x, p[1].y, 0);
     return 0;
@@ -247,9 +247,9 @@ s32 CardMenu_DrawYesNo_8014001C(s32 sel) {
     DrawYesNoThing *p;
 
     base = D_80141464_yesNoLabels;
-    p = (DrawYesNoThing *)(base - 4);
+    p = (DrawYesNoThing *)(base - offsetof(DrawYesNoThing, text));
     CardMenu_DrawText_80136000(base, p[0].x, p[0].y, sel == 0);
-    CardMenu_DrawText_80136000(base + 0x24, p[1].x, p[1].y, sel);
+    CardMenu_DrawText_80136000(p[1].text, p[1].x, p[1].y, sel);
     Pause_DrawCursor_800821B0(0xC0, p[0].y + sel * 20, 0x4C);
     return 0;
 }
@@ -259,7 +259,7 @@ s32 CardMenu_DrawButtonHelp_801400A4(s32 choosingSlot) {
     Ent *e;
 
     b = D_80141680_buttonHelp;
-    e = (Ent *)((u8 *)b - 4);
+    e = (Ent *)((u8 *)b - offsetof(Ent, data));
     CardMenu_DrawText_80136000(&b[0], e[0].x, e[0].y, 0);
 
     if (choosingSlot == 1) {

@@ -30,10 +30,10 @@ extern void Ski_StartLoopSE_80112354(void);
 extern void Ski_PlayCourseBGM_8011F688(void);
 extern void SetDispMask(s32);
 extern void Ski_UpdatePads_8011F930(void);
-extern void Ski_StartFrame_8011FADC(s32);
-extern void Ski_FadeOutBGM_8011F490(s32);
-extern void Ski_DrawWipe_80121A58(u8 *, u8 *, s32);
-extern void Ski_PlaySE_8011F2E0(s32);
+extern void Ski_StartFrame_8011FADC(s16 stick);
+extern void Ski_FadeOutBGM_8011F490(s16 frames);
+extern void Ski_DrawWipe_80121A58(u32 *, u8 *, s32);
+extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 extern void Ski_ResetRecords_8012353C(s32);
 extern void Ski_ApplySoundMode_8011F464(void);
 extern void Ski_DrawPropText_8010147C(s32, s32, u8 *, s32);
@@ -41,26 +41,26 @@ extern void Ski_ResetTextCounts_80109F58(void);
 extern void Ski_ShowBanner_8010A25C(void *, s32);
 extern void Ski_UpdateRacers_80115C48(void);
 extern void Ski_UpdateRumble_8011F6B0(void);
-extern void Snd_SetSEVolScale_80134D18(s32, s32, s32);
+extern void Snd_SetSEVolScale_80134D18(s16 seq, s16 volL, s16 volR);
 extern void Ski_UpdateRanking_80104280(s32);
 extern void Ski_UpdateCamera_80117B94(s32);
-extern void Ski_DrawRacers_80115D3C(s32, s32);
-extern void Ski_DrawHud_801028BC(s32);
-extern void Ski_StepMessages_80102624(s32);
-extern void Ski_DrawText_80109F68(s32, s32, void *, s32);
-extern void AddPrim(u8 *, void *);
-extern void Ski_DrawTerrain_8011C310(s32, s32);
+extern void Ski_DrawRacers_80115D3C(s32 arg0, s16 view);
+extern void Ski_DrawHud_801028BC(s16 active);
+extern void Ski_StepMessages_80102624(s16 active);
+extern void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 clut);
+extern void AddPrim(u32 *, void *);
+extern void Ski_DrawTerrain_8011C310(s32 arg0, s16 view);
 extern void Ski_DrawTitleSprite_8010A2A0(void);
-extern void Ski_UpdateChaseCamera_801175C8(s32, s32);
-extern void Ski_DrawHud2P_80103A88(s32);
+extern void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id);
+extern void Ski_DrawHud2P_80103A88(s16 active);
 extern void DrawSync(s32);
 
 extern u16 D_801403F8_raceFlags;
 extern u16 D_80140350_raceSeed;
 extern u16 D_801403BE_sessionSeed;
 extern u8 *D_80140348_replayOt2Buf;
-extern u8 *D_80140418_ot2Bufs;
-extern u8 *D_8014041C_ot2Buf1;
+extern u32 *D_80140418_ot2Bufs;
+extern u32 *D_8014041C_ot2Buf1;
 extern s16 D_80140378_racerCount;
 extern s16 D_80140412_geomOffsetX;
 extern s16 D_80140414_geomOffsetY;
@@ -74,8 +74,8 @@ extern s32 D_801403B0_pad2Held;
 extern s32 D_801403A8_pad1Held;
 extern s32 D_80140394_padHeld;
 extern s16 D_801403D0_bufIdx;
-extern u8 *D_801403A4_curOt;
-extern u8 *D_80140340_curOt2;
+extern u32 *D_801403A4_curOt;
+extern u32 *D_80140340_curOt2;
 extern u16 D_8014040C_options;
 extern s16 D_8014043A_course;
 extern u16 D_801403E2_raceFrame;
@@ -87,7 +87,7 @@ extern s16 D_80140366_textClut;
 extern DISPENV D_80179C58_dispEnvs[];
 extern DRAWENV D_80179C80_drawEnvs[];
 extern Pair8 D_80179C28_padAct[];
-extern u8 D_80142C28_otBufs[];
+extern u32 D_80142C28_otBufs[];
 extern s16 D_80139AB4_rivalTypesUnlocked[];
 extern s16 D_80139A94_rivalTypes[][5];
 extern s16 D_80139AA8_rivalTypesAttract[];
@@ -153,8 +153,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         break;
     }
 
-    D_80140418_ot2Bufs = D_80140348_replayOt2Buf;
-    D_8014041C_ot2Buf1 = D_80140348_replayOt2Buf + 0x1100;
+    D_80140418_ot2Bufs = (u32 *)D_80140348_replayOt2Buf;
+    D_8014041C_ot2Buf1 = (u32 *)D_80140348_replayOt2Buf + 0x440;
 
     if (!(D_801403F8_raceFlags & 0x400)) {
         D_80140378_racerCount = 5;
@@ -229,7 +229,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     D_801404F2_rumbleSmallP2 = 0;
     D_801404F6_rumbleLargeP2 = 0;
     ClearOTag(D_80142C28_otBufs, 0x440);
-    ClearOTag(D_80142C28_otBufs + 0x1100, 0x440);
+    ClearOTag(D_80142C28_otBufs + 0x440, 0x440);
 
     if (D_801403F8_raceFlags & 0x400) {
         ClearOTag(D_80140418_ot2Bufs, 0x440);
@@ -306,7 +306,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     Ski_StartLoopSE_80112354();
     Ski_PlayCourseBGM_8011F688();
     ClearOTag(D_80142C28_otBufs, 0x440);
-    ClearOTag(D_80142C28_otBufs + 0x1100, 0x440);
+    ClearOTag(D_80142C28_otBufs + 0x440, 0x440);
 
     if (D_801403F8_raceFlags & 0x400) {
         ClearOTag(D_80140418_ot2Bufs, 0x440);
@@ -336,7 +336,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             }
 
             if (timer < 0x40) {
-                Ski_DrawWipe_80121A58(D_801403A4_curOt + 0x10FC, buf[D_801403D0_bufIdx], timer);
+                Ski_DrawWipe_80121A58(D_801403A4_curOt + 0x43F, buf[D_801403D0_bufIdx], timer);
             }
         }
 
@@ -607,7 +607,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     Ski_DrawText_80109F68(0x10, 0x10, D_801402C0_replayStr, D_80140366_textClut);
                 }
 
-                AddPrim(D_801403A4_curOt + 0x10F8, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+                AddPrim(D_801403A4_curOt + 0x43E, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
             }
 
             if (D_80140434_padPressed & 2) {
@@ -632,7 +632,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         case 0xA0:
             Ski_UpdateCamera_80117B94(active);
             Ski_DrawRacers_80115D3C(active, 0);
-            AddPrim(D_801403A4_curOt + 0x10F8, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+            AddPrim(D_801403A4_curOt + 0x43E, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
 
             if (menu == 0) {
                 Ski_DrawTitleSprite_8010A2A0();
@@ -653,11 +653,11 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             Ski_DrawTerrain_8011C310(active, 1);
             AddPrim(D_801403A4_curOt, &o1[D_801403D0_bufIdx]);
             AddPrim(D_801403A4_curOt, &a1[D_801403D0_bufIdx]);
-            D_801403A4_curOt = D_80142C28_otBufs + D_801403D0_bufIdx * 0x1100;
+            D_801403A4_curOt = D_80142C28_otBufs + D_801403D0_bufIdx * 0x440;
             Ski_DrawHud2P_80103A88(active);
-            AddPrim(D_801403A4_curOt + 0x10F8, &tl[D_801403D0_bufIdx]);
-            AddPrim(D_801403A4_curOt + 0x10F8, &o2[D_801403D0_bufIdx]);
-            AddPrim(D_801403A4_curOt + 0x10F8, &a2[D_801403D0_bufIdx]);
+            AddPrim(D_801403A4_curOt + 0x43E, &tl[D_801403D0_bufIdx]);
+            AddPrim(D_801403A4_curOt + 0x43E, &o2[D_801403D0_bufIdx]);
+            AddPrim(D_801403A4_curOt + 0x43E, &a2[D_801403D0_bufIdx]);
             break;
         }
     }

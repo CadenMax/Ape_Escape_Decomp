@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 #include "mini2_sprt.h"
 
 extern s32 D_8012C504_bannerLists[];
@@ -55,5 +56,5 @@ void func_80104A6C(s32 ot, s16 x, s16 y, s16 idx, u16 code) {
     D_80135D28_primCursor++;
     SetDrawMode(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
     AddPrim(ot, D_80135D28_primCursor);
-    D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
+    D_80135D28_primCursor = (Sprt *)((DR_MODE *)D_80135D28_primCursor + 1);
 }

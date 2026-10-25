@@ -45,7 +45,7 @@ extern void VSync(s32);
 extern void SetDispMask(s32);
 extern void Ski_ClearFrameBuffers_8011EB8C(void);
 extern void *Ski_Decompress_8011E748(void *, s32);
-extern void Ski_LoadTim_8011EC00(void *, s32, s32, s32, s32);
+extern s32 Ski_LoadTim_8011EC00(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy);
 extern void Ski_Free_8011F244(void *);
 extern void SetSprt(StructA *);
 extern void SetSemiTrans(StructA *, s32);

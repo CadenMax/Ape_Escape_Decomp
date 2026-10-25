@@ -56,7 +56,7 @@ extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void Effect_SpawnZigzag_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void PlayerShot_Fire_80085700(void *, Vec3s16 *, s32);
+extern s32 PlayerShot_Fire_80085700(void *pos, void *dir, s32 kind);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
@@ -144,8 +144,8 @@ void RCCar_Update_80099588(void) {
 
     if (D_800F5AE0_rcCar.spawnTimer > 0) {
         D_800F5AE0_rcCar.spawnTimer--;
-        D_800F5AE0_rcCar.moveX = (s16)D_800EC2A0_player.dir.vx >> 8;
-        D_800F5AE0_rcCar.moveZ = (s16)D_800EC2A0_player.dir.vz >> 8;
+        D_800F5AE0_rcCar.moveX = D_800EC2A0_player.dir.vx >> 8;
+        D_800F5AE0_rcCar.moveZ = D_800EC2A0_player.dir.vz >> 8;
         return;
     }
 
@@ -153,8 +153,8 @@ void RCCar_Update_80099588(void) {
     if (D_800F5AE0_rcCar.posY >= y) {
         scr = (GroundHitScratch *)0x1F8003F0;
         D_800F5AE0_rcCar.yAxis.vy = 0x200;
-        D_800F5AE0_rcCar.yAxis.vx = -(s16)scr->slopeX;
-        D_800F5AE0_rcCar.yAxis.vz = -(s16)scr->slopeZ;
+        D_800F5AE0_rcCar.yAxis.vx = -scr->slopeX;
+        D_800F5AE0_rcCar.yAxis.vz = -scr->slopeZ;
         VectorNormalSS(&D_800F5AE0_rcCar.yAxis, &D_800F5AE0_rcCar.yAxis);
 
         if (scr->colFlags & 1) {
@@ -206,7 +206,7 @@ void RCCar_Update_80099588(void) {
             p = Collision_AllocShape_80072280();
             if (p != 0) {
                 p->x = D_800F5AE0_rcCar.posX;
-                p->y = D_800F5AE0_rcCar.posY - ((s16)D_800F5AE0_rcCar.height / 2);
+                p->y = D_800F5AE0_rcCar.posY - (D_800F5AE0_rcCar.height / 2);
                 p->z = D_800F5AE0_rcCar.posZ;
                 p->radius = 0x50;
                 p->dir = D_800F5AE0_rcCar.dir;
@@ -252,7 +252,7 @@ void RCCar_Update_80099588(void) {
         tmp.x = 0;
         tmp.y = 0;
         tmp.z = 0;
-        PlayerShot_Fire_80085700(&shotPos, (Vec3s16 *)&tmp, 6);
+        PlayerShot_Fire_80085700(&shotPos, &tmp, 6);
         RCCar_Remove_8009954C();
     }
 

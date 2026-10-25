@@ -28,7 +28,7 @@ extern void Boxing_SetVibSmallTimer_80117FB8(s32, s32);
 extern void Boxing_SetVibLargeTimer_80117FD0(s32, s32);
 extern void Boxing_SpawnLightImpactParticles_8010C554(s16, s16, s16, SVECTOR *);
 extern void Boxing_SpawnHitSparks_8010C88C(s16, s16, s16, s16, SVECTOR *);
-extern s32 Boxing_Rand_80111D38(void);
+extern s16 Boxing_Rand_80111D38(void);
 extern s16 Boxing_PlaySEPan_801120A0(s16, s16, s16, s16);
 extern s32 Boxing_Hypot_80111B30(s32, s32);
 extern SVECTOR *Boxing_ApplyHeadHit_80108280(Boxer *, MATRIX *, SVECTOR *, s16);
@@ -121,7 +121,7 @@ void Boxing_UpdateBoxers_80108668(void) {
         c = D_80135D2C_downTimer;
         if (c >= 0) {
             if (c < 0x1C2) {
-                if ((s16)(c % 50) == 0x31) {
+                if ((c % 50) == 0x31) {
                     m = (Boxing_Rand_80111D38() & 0x1FF) + 0xB00;
                     Boxing_PlaySEPan_801120A0(D_8012CD78_downCountSEOffsets[Boxing_Rand_80111D38() & 7] + 0x10, 0x1000, 0x1000, m);
                     D_80135D2E_downCount = ((0x1C2 - D_80135D2C_downTimer) / 50 << 8) + 0x32;
@@ -419,7 +419,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                             }
 
                             if (q->gloveGapSum * 2 < 0x6000) {
-                                q->gloveGapSum = (u16)q->gloveGapSum << 1;
+                                q->gloveGapSum = q->gloveGapSum << 1;
                             } else {
                                 q->gloveGapSum = 0x6000;
                             }

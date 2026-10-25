@@ -169,13 +169,13 @@ extern s32 Player_IsSwimming_80068BDC(void);
 extern s32 Game_PlayerInControl_8005DCA8(void);
 extern s32 SetGeomScreen(u16 arg0);
 extern s32 Camera_IsSpecterLandRide_8004A960(void);
-extern s32 Camera_ResetFollowToEye_80049534(void);
+extern void Camera_ResetFollowToEye_80049534(void);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Camera_InitFollow_800493F4(void);
 extern void Camera_InitScripted_8004C304(void);
 extern void printf(s32 *, s32 *);
 extern u8 *Mem_BumpAlloc_8008C298(s32);
-extern void Camera_SetScript_8004BAF8(s32, s32, s32, s32);
+extern void Camera_SetScript_8004BAF8(s32 idx, s32 id, s8 mode, s32 fromData);
 extern void EventCam_Clear_8004D110(void);
 extern void Camera_UpdateZone_8004BF40(void);
 extern void CameraScript_Run_8004C338(CameraActor *);
@@ -192,7 +192,7 @@ extern void func_8013D000(CameraActor *);
 extern s32 Boss_CameraFollow_8005AC48(s32);
 extern void Camera_FollowStep_80049614(CameraActor *, s32);
 extern s32 Boss_RoomId_8005AB20(void);
-extern s32 EventCam_IsPlaying_8004D124(void);
+extern int EventCam_IsPlaying_8004D124(void);
 extern void Camera_StartSlingshotAim_8004B4D8(void);
 extern void Camera_FirstPerson_8004ACA4(CameraActor *);
 extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
@@ -295,7 +295,7 @@ void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s1
 s32 Radar_CloseUpAvailable_8004690C(void) {
     s32 ok;
 
-    if ((u32) (D_800EC410_game.room - 0x58) < 0xBU) {
+    if ((D_800EC410_game.room - 0x58) < 0xBU) {
         return 0;
     }
 
@@ -343,7 +343,7 @@ void Screen_Darken_800469B0(s32 shade) {
     p->code = 0xE1000240;
     p->addr = b->ot[0].addr;
     b->ot[0].addr = (u32)p;
-    D_800EC410_game.prim = (PrimTile *)((u8 *)p + 8);
+    D_800EC410_game.prim = &p->xy;     // the draw-mode packet is two words long
 }
 
 void Camera_UpdateDarkenFade_80046A98(void) {
@@ -377,7 +377,7 @@ void Hud_DrawIcon_80046AEC(s32 icon, s32 x, s32 y, s32 semi) {
     p->wh = (d->h << 16) | d->w;
     p->uvclut = (d->v << 8) | d->u | (d->clut << 16);
     ot = (Tag *)&D_800EC410_game.db[buf].otTerm;
-    *(u32 *)p = (*(u32 *)p & 0xFF000000) | (*(u32 *)ot & mk);
+    p->addr = (p->addr & 0xFF000000) | (*(u32 *)ot & mk);
     *(u32 *)ot = (*(u32 *)ot & 0xFF000000) | ((u32)p & mk);
     p++;
     D_800EC410_game.prim = p;
@@ -602,7 +602,7 @@ void Camera_Free_800472B0(s32 idx) {
 
     D_800E6990_cameraCtl.camCount--;
 
-    if ((u32)(cam->type - 4) < 2U && D_800E6990_cameraCtl.scriptCam == idx) {
+    if ((cam->type - 4) < 2U && D_800E6990_cameraCtl.scriptCam == idx) {
         D_800E6990_cameraCtl.scriptCam = 0xFF;
         D_800E6990_cameraCtl.zoneDelay = 0;
         D_800E6990_cameraCtl.zone = 0xFF;
@@ -671,9 +671,9 @@ void Camera_MoveCurrent_800476B0(s32 dx, s32 dy, s32 dz) {
 }
 
 void Camera_AddShift_80047740(s32 dx, s32 dy, s32 dz) {
-    D_800E6990_cameraCtl.shift.vx = (u16) (D_800E6990_cameraCtl.shift.vx + dx);
-    D_800E6990_cameraCtl.shift.vy = (u16) (D_800E6990_cameraCtl.shift.vy + dy);
-    D_800E6990_cameraCtl.shift.vz = (u16) (D_800E6990_cameraCtl.shift.vz + dz);
+    D_800E6990_cameraCtl.shift.vx = (D_800E6990_cameraCtl.shift.vx + dx);
+    D_800E6990_cameraCtl.shift.vy = (D_800E6990_cameraCtl.shift.vy + dy);
+    D_800E6990_cameraCtl.shift.vz = (D_800E6990_cameraCtl.shift.vz + dz);
 }
 
 void Camera_InitRoom_80047774(void) {
@@ -726,10 +726,10 @@ void Camera_InitRoom_80047774(void) {
     D_800E6990_cameraCtl.blend = 0;
     D_800E6990_cameraCtl.blendMode = 0;
     Camera_EndSlingshotAim_8004B530();
-    hdr = (CameraFileHeader *)D_800EC410_game.cameraData;
+    hdr = D_800EC410_game.cameraData;
     D_800E6990_cameraCtl.tblBase = (s32)D_800EC410_game.cameraTable;
     base = (u8 *)hdr;
-    D_800E6990_cameraCtl.tblList = (CameraScriptRef *)((s32)D_800EC410_game.cameraTable + 8);
+    D_800E6990_cameraCtl.tblList = D_800EC410_game.cameraTable->unk8;
 
     if (hdr != (CameraFileHeader *)0x80154000 && hdr->magic == 0x4143 && hdr->magic2 == 0x4D) {
         *(u8 *)hdr = 0x78;
@@ -741,7 +741,7 @@ void Camera_InitRoom_80047774(void) {
     // The scopes preserve GCC 2.8.1's register weights and scheduling boundaries.
     D_800E6990_cameraCtl.zoneCount = ({
         u16 count = hdr->zoneCount;
-        CameraZone *entries = (CameraZone *)(base + 0x10);
+        CameraZone *entries = (CameraZone *)(base + sizeof(CameraFileHeader)); // the zones follow the header
         do {
             do {
                 do {
@@ -1170,7 +1170,7 @@ void Camera_UpdateRadar_8004877C(CameraActor *cam) {
                 Sound_PlaySE_800878D0(4);
                 Camera_FocusRadarTarget_80047F00();
                 Camera_PlaceBehindSpike_80048D30(cam, &sp->focus, 0x333);
-                cam->yaw = Math_AngleXZ_80046360(-(s16)sp->focusDir.vx, -(s16)sp->focusDir.vz);
+                cam->yaw = Math_AngleXZ_80046360(-sp->focusDir.vx, -sp->focusDir.vz);
                 cam->snap = 1;
                 cam->dist = 0x460;
                 cam->baseDist = 0x460;
@@ -1190,7 +1190,7 @@ void Camera_UpdateRadar_8004877C(CameraActor *cam) {
 
     if (D_800E69C8_camRadarView == 1) {
         Camera_FocusRadarTarget_80047F00();
-        sp->groundY = Ground_GetHeight_80043420((s16)sp->focus.vx, (s16)sp->focus.vy, (s16)sp->focus.vz);
+        sp->groundY = Ground_GetHeight_80043420(sp->focus.vx, sp->focus.vy, sp->focus.vz);
         Camera_FollowStep_80049614(cam, 1);
         Radar_DrawMonkeyInfo_80060468(D_800B4E04_radarTarget);
     }
@@ -1215,7 +1215,7 @@ void Camera_StopShake_80048A0C(void) {
 void Camera_Shake_80048A20(s32 level) {
     u32 rnd;
 
-    if ((D_800E6A10_camShake.timer == 0) || (level >= (s32)D_800E6A10_camShake.level)) {
+    if ((D_800E6A10_camShake.timer == 0) || (level >= D_800E6A10_camShake.level)) {
         D_800E6A10_camShake.level = level;
         switch (level) {
         case 0:

@@ -12,7 +12,7 @@ extern s16 D_80135E1C_clockSeconds;
 extern s16 D_80135E44_secondFrames;
 extern void DrawSync(s32);
 extern void VSync(s32);
-extern void Boxing_StartCameraOrbit_80110364(s32);
+extern void Boxing_StartCameraOrbit_80110364(s16 pitch);
 extern void Boxing_ResetRound_8010A19C(void);
 extern s16 Boxing_TitleMenu_801168C0(s16);
 

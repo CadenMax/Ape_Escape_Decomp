@@ -6,7 +6,7 @@ extern s32 D_80135D04_options;
 extern s16 D_80135D00_frameCount;
 extern MenuTxt D_8012F094_pressStartText;
 extern void Boxing_ApplySoundMode_8011218C(void);
-extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
+extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
 
 s16 Boxing_TitleMenu_801168C0(s16 arg) {
     u16 *tbl;
@@ -45,7 +45,7 @@ s16 Boxing_TitleMenu_801168C0(s16 arg) {
             Boxing_PlaySE_80112038(3);
         }
 
-        Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x38, 8, 0xA0, 0x1A);
+        Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0xE, 8, 0xA0, 0x1A);
     }
 
     return arg;

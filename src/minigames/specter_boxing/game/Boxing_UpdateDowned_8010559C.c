@@ -6,9 +6,9 @@ extern u16 D_80135D08_gameFlags;
 extern s16 D_8012CCF0_basePose[];
 extern s16 D_8012CD10_basePose4X[];
 extern s16 D_8012CD12_basePose4Y[];
-extern s16 Boxing_Length3_801109D0(s16, s16, s16);
+extern s32 Boxing_Length3_801109D0(s32 x, s32 y, s32 z);
 extern s32 Boxing_Hypot_80111B30(s32, s32);
-extern void Boxing_PlaySE_80112038(s32);
+extern s16 Boxing_PlaySE_80112038(s16 idx);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void RotMatrix(SVECTOR *, MATRIX *);
 

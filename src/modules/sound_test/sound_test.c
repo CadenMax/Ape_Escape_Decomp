@@ -61,9 +61,9 @@ extern void DebugText_PrintfForced_8008CCDC(u8 *, ...);
 extern void Load_StartList_80011194(u16 *);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
 extern void DebugText_Printf_8008C7D0(char *, ...);
-extern void Sound_StopAllSE_800A350C(s32);
-extern void Sound_GetSEInfo_80088620(s32, s32 *, s32 *);
-extern void Sound_SetVolume_800863BC(s32, s32);
+extern void Sound_StopAllSE_800A350C(s16 clear);
+extern s32 Sound_GetSEInfo_80088620(s32 id, s32 *prog, s32 *key);
+extern s32 Sound_SetVolume_800863BC(s32 seVol, s32 bgmVol);
 
 s32 SoundTest_Update_801361BC(void);
 s32 SoundTest_MainMenu_80136244(void);
@@ -178,7 +178,7 @@ s32 SoundTest_MainMenu_80136244(void) {
     ((POLY_G4 *)D_800EC410_game.prim)->g3 = 0xA;
     ((POLY_G4 *)D_800EC410_game.prim)->b3 = 8;
     addPrim(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC410_game.prim);
-    D_800EC410_game.prim = D_800EC410_game.prim + 0x24;
+    D_800EC410_game.prim = D_800EC410_game.prim + sizeof(POLY_G4);
     pad = &D_800E53E0_pad;
     b0 = pad->held & pad->changed;
     if (b0 & 0x800) {

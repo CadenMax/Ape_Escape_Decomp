@@ -72,7 +72,7 @@ static inline void *heap_alloc(s32 size) {
                 cur->next = blk;
             }
 
-            return (u8 *)blk + 8;
+            return blk + 1;
         }
 
         cur = next;

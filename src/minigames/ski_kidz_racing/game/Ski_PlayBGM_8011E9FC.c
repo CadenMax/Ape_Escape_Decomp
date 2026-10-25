@@ -7,11 +7,11 @@ extern s16 D_80140420_bgmFadeStep;
 extern u16 D_80140430_bgmVolume;
 extern u8 *D_8014043C_sndTables;
 extern u8 *D_80140440_courseData;
-extern void Snd_StopOrPauseSeq_80134340(s32, s32);
+extern void Snd_StopOrPauseSeq_80134340(s16 seq, s16 mode);
 extern s32 Snd_CloseSeq_80133714(s32);
 extern void VSync(s32);
-extern s16 Snd_OpenSeq_801334E0(s32, u8 *);
-extern void Snd_PlaySeq_801342A0(s32);
+extern s16 Snd_OpenSeq_801334E0(s16 id, u8 *data);
+extern void Snd_PlaySeq_801342A0(s16 seq);
 extern s32 Snd_SetSeqVolume_80133C00(s32, s32);
 
 void Ski_PlayBGM_8011E9FC(s16 bgm) {

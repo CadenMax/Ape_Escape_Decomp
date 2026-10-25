@@ -286,7 +286,7 @@ void Effect_UpdatePuffs_8006D608(void) {
 
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
-    p = (PolyFT4 *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
     ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     scr->seed = D_800AE9D0_rand1;
 
@@ -362,7 +362,7 @@ void Effect_UpdatePuffs_8006D608(void) {
         e->life--;
     }
 
-    D_800EC410_game.prim = (u8 *)p;
+    D_800EC410_game.prim = p;
 }
 
 // ---- Dash Hoop ring glow -------------------------------------------------
@@ -415,7 +415,7 @@ void DashHoop_UpdateRingGlow_8006DB58(void) {
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     p = D_800F4F90_hoopRingGlow;
-    prim = (PolyFT4 *)D_800EC410_game.prim;
+    prim = D_800EC410_game.prim;
     ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (i = 39; i >= 0; i--, p++) {
@@ -489,7 +489,7 @@ void DashHoop_UpdateRingGlow_8006DB58(void) {
         prim++;
     }
 
-    D_800EC410_game.prim = (u8 *)prim;
+    D_800EC410_game.prim = prim;
 }
 
 // ---- Streaks -------------------------------------------------------------
@@ -497,15 +497,15 @@ void DashHoop_UpdateRingGlow_8006DB58(void) {
 // Clears the 8 entries of D_800BAF60_streaks. Called by Effects_ClearPools_8006AA10.
 void Effect_ClearStreaks_8006E08C(void) {
     s32 i;
-    u8 *p;
+    Spark *p;
 
     i = 7;
-    p = (u8 *)&D_800BAF60_streaks;
-    p = p + 0x54;
+    p = D_800BAF60_streaks;
+    p = p + 7;
     do {
-        p[6] = 0;
+        p->life = 0;
         i -= 1;
-        p -= 0xC;
+        p--;
     } while (i >= 0);
 }
 
@@ -579,7 +579,7 @@ void Effect_UpdateStreaks_8006E220(void) {
 
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
-    p = (PolyG3T *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
     ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (i = 7; i >= 0; i--) {
@@ -629,7 +629,7 @@ void Effect_UpdateStreaks_8006E220(void) {
         }
     }
 
-    D_800EC410_game.prim = (u8 *)p;
+    D_800EC410_game.prim = p;
 }
 
 // ---- Textured sphere and glows -------------------------------------------
@@ -697,7 +697,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     v0 = D_800B1C24_sphereTextures[kind & 0xFF].v0;
     du = D_800B1C24_sphereTextures[kind & 0xFF].du;
     dv = D_800B1C24_sphereTextures[kind & 0xFF].dv;
-    p = (PolyFT4 *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
     ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     if (!(kind & 0x100)) {
@@ -720,7 +720,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
                 gte_nclip();
                 gte_stopz(&scr->opz);
                 m++;
-                nu = (u8)u0 + du * m / 11;
+                nu = u0 + du * m / 11;
                 p->tag.len = 9;
                 p->c0 = color | 0x2E000000;
                 p->xy0 = scr->sxy[j];
@@ -728,9 +728,9 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
                 p->xy2 = scr->sxy[j + 12];
                 p->xy3 = scr->sxy[n + 12];
                 p->uv0 = (v << 8) | u | (clut << 16);
-                p->uv1 = (v << 8) | ((u8)nu - 1) | 0x3C0000;
+                p->uv1 = (v << 8) | (nu - 1) | 0x3C0000;
                 p->uv2 = u | ((nv - 1) << 8);
-                p->uv3 = ((nv - 1) << 8) | ((u8)nu - 1);
+                p->uv3 = ((nv - 1) << 8) | (nu - 1);
                 p->tag.addr = ot[scr->otz].addr;
                 ot[scr->otz].addr = (u32)p;
                 p++;
@@ -805,12 +805,12 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
 // Clears the 8 glow entries of D_800F50D0_glows and the cursor D_800B1C54_glowNext. Called by Effects_ClearPools_8006AA10.
 void Effect_ClearGlows_8006EDAC(void) {
     s32 i;
-    u8 *base;
+    Glow *base;
     Glow *p;
 
     i = 7;
-    base = (u8 *)D_800F50D0_glows;
-    p = (Glow *)(base + 0x70);
+    base = D_800F50D0_glows;
+    p = base + 7;
     do {
         p->life = 0;
         i -= 1;
@@ -907,7 +907,7 @@ void Effect_DrawWaterGlows_8006EFE8(void) {
     SetTransMatrix(&D_800E7980_viewMatrix);
     i = 7;
     ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    p = (PolyFT4 *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
 
     for (; i >= 0; i--) {
         if (D_800F4F50_waterGlows[i].life == 0) {
@@ -973,7 +973,7 @@ void Effect_DrawWaterGlows_8006EFE8(void) {
         p++;
     }
 
-    D_800EC414_gamePrim = (u8 *)p;
+    D_800EC414_gamePrim = p;
 }
 
 // ---- Bolts and strips ----------------------------------------------------
@@ -1160,8 +1160,8 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
             p->xy3 = *(u32 *)&q[1].x1;
             p->uv0 = (vv << 8) | (u & 0xFF) | (clut << 16);
             p->uv1 = (vv << 8) | (nu & 0xFF) | (tpage << 16);
-            p->uv2 = (u8)u | ((vv + dv) << 8);
-            p->uv3 = (u8)nu | ((vv + dv) << 8);
+            p->uv2 = u | ((vv + dv) << 8);
+            p->uv3 = nu | ((vv + dv) << 8);
             p->tag.addr = ot[*pz].addr;
             ot[*pz].addr = (u32)p;
             p++;
@@ -1170,5 +1170,5 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     }
     }
 
-    D_800EC410_game.prim = (u8 *)p;
+    D_800EC410_game.prim = p;
 }

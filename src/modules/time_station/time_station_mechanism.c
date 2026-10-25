@@ -47,10 +47,10 @@ extern s32 Monkey_RoomCaughtCheck_80097534(s32 *);
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Player_SetState_80064268(s32);
-extern void Cd_PlayXA_80011F6C(s32);
-extern void Mechanism_Trigger_8008FD10(s16, Mechanism *);
+extern s32 Cd_PlayXA_80011F6C(s32 track);
+extern s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other);
 extern s32 Collision_Set_80071EA4(s32, CollisionShape *, Unk8013DCE0 *);
-extern void Collision_Remove_80072078(CollisionShape *);
+extern s32 Collision_Remove_80072078(CollisionShape *shape);
 
 // One room model per monkey caught in this room: binds models unkC.. (table entry unkE) for the first
 // `count` of unk8 slots.

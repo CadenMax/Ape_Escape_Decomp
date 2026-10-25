@@ -5,7 +5,7 @@ extern s16 D_8011644C_vramWidth;
 extern s16 D_8011644E_vramHeight;
 extern u32 LibGpu_get_cs_80109C1C(s16, s16);
 extern u32 LibGpu_get_ce_80109CB4(s16, s16);
-extern u32 LibGpu_get_ofs_80109D4C(s16, s16);
+extern u32 LibGpu_get_ofs_80109D4C(u32 x, u32 y);
 extern u32 LibGpu_get_mode_80109BFC(s32, s32, s32);
 extern u32 LibGpu_get_tw_80109D68(RECT *);
 
@@ -46,5 +46,5 @@ void LibGpu_SetDrawEnv2_8010998C(u8 *d, DRAWENV *env) {
         }
     }
 
-    *((u8 *)dr + 3) = n - 1;
+    setlen(dr, n - 1);
 }

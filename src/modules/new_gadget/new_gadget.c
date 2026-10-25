@@ -17,6 +17,7 @@
 #include "roommodel.h"
 #include "tag24.h"
 #include "libgpu.h"
+#include "scanline.h"
 #include "ottag.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -201,12 +202,12 @@ extern void VectorNormal(VECTOR *, VECTOR *);
 extern s32 SquareRoot0(s32);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void ResetGraph(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void DrawSync(s32);
 extern void Load_StartList_80011194(void *);
 extern void VSync(s32);
@@ -214,16 +215,16 @@ extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void Cd_Manage_800125B8(void);
-extern void Cd_StopXA_8001231C(void);
-extern void Sound_StopAndUnload_800870A8(s32);
-extern void Load_StartTable_80011104(s32, u16);
+extern s32 Cd_StopXA_8001231C(void);
+extern s32 Sound_StopAndUnload_800870A8(s32 mode);
+extern s32 Load_StartTable_80011104(s32 kind, s32 n);
 extern s32 Load_Poll_800116C0(void);
-extern void Sound_StopSEResetVolume_80086248(void);
-extern void Room_SetAreaBoxes_800433A0(s32);
+extern s32 Sound_StopSEResetVolume_80086248(void);
+extern void Room_SetAreaBoxes_800433A0(s32 *data);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
-extern void RoomModel_Bind_80015C54(RoomModel *, void *);
+extern void RoomModel_Bind_80015C54(RoomModel *rm, RoomModelHdr *hdr);
 extern void Model_Bind_80015AE0(Anim *, void *);
-extern void Sound_PlaySE_800878D0(s32);
+extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void Text_SetPos_8008DE90(s16 arg0, s16 arg1);
 extern void Text_Print_8008DEA8(s32 arg0);
 extern void SetDrawMove(void *, RECT *, s32, s32);
@@ -435,7 +436,7 @@ s32 NewGadget_Main_80136208(void) {
         Pad_Update_80013254(0);
         D_800EC410_game.frame++;
         Gfx_SwapBuffers_8005DF78();
-        D_80138CE0_scriptCtl.ot = (u32 *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuffer) + 0x4080);
+        D_80138CE0_scriptCtl.ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
 
         if (NewGadget_Update_80136954() < 0) {
             break;
@@ -457,10 +458,10 @@ s32 NewGadget_Main_80136208(void) {
                 D_800EC410_game.db[1].draw.isbg = 0; // DRAWENV isbg
                 D_800EC410_game.db[0].draw.isbg = 0; // DRAWENV isbg
                 PutDispEnv(&D_800EC410_game.db[D_80138CE0_scriptCtl.wipeBuf].disp);
-                PutDrawEnv(&D_800EC410_game.db[(s16)(D_80138CE0_scriptCtl.wipeBuf ^ 1)].draw);
+                PutDrawEnv(&D_800EC410_game.db[(D_80138CE0_scriptCtl.wipeBuf ^ 1)].draw);
             } else if (k == 2) {
                 PutDispEnv(&D_800EC410_game.db[D_80138CE0_scriptCtl.wipeBuf].disp);
-                PutDrawEnv(&D_800EC410_game.db[(s16)(D_80138CE0_scriptCtl.wipeBuf ^ 1)].draw);
+                PutDrawEnv(&D_800EC410_game.db[(D_80138CE0_scriptCtl.wipeBuf ^ 1)].draw);
                 D_800EC410_game.db[1].draw.isbg = 1; // DRAWENV isbg
                 D_800EC410_game.db[0].draw.isbg = 1; // DRAWENV isbg
                 D_801389F0_state = k;
@@ -477,10 +478,10 @@ s32 NewGadget_Main_80136208(void) {
                 D_80138CE0_scriptCtl.wipeBuf = D_800EC410_game.bufIdx;
             } else if (j == 1) {
                 PutDispEnv(&D_800EC410_game.db[D_80138CE0_scriptCtl.wipeBuf].disp);
-                PutDrawEnv(&D_800EC410_game.db[(s16)(D_80138CE0_scriptCtl.wipeBuf ^ 1)].draw);
+                PutDrawEnv(&D_800EC410_game.db[(D_80138CE0_scriptCtl.wipeBuf ^ 1)].draw);
             } else if (j == 2) {
                 PutDispEnv(&D_800EC410_game.db[D_80138CE0_scriptCtl.wipeBuf].disp);
-                PutDrawEnv(&D_800EC410_game.db[(s16)(D_80138CE0_scriptCtl.wipeBuf ^ 1)].draw);
+                PutDrawEnv(&D_800EC410_game.db[(D_80138CE0_scriptCtl.wipeBuf ^ 1)].draw);
                 D_801389F0_state = 4;
             }
             break;
@@ -550,7 +551,7 @@ s32 NewGadget_Update_80136954(void) {
             RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].model * 2 + 2] * 4);
             D_800B4E24_roomModels[i].rotOrMtx = ((Rec *)D_800EC410_game.modelPlacements)[i].rot;
             o = &D_800B4E24_roomModels[i];
-            *o->model &= 0xFFFF1FFF;
+            o->model->flags &= 0xFFFF1FFF;
             o->areaMask = 0xFFFF;
         }
 
@@ -737,38 +738,38 @@ s32 NewGadget_Update_80136954(void) {
         p->v3 = 0xFF;
         addp(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((TILE *)p)->r0 = 0;
+        *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        ((TILE *)p)->code = 0x60;
-        ((TILE *)p)->x0 = 0;
-        ((TILE *)p)->y0 = 0;
+        p->code = 0x60;
+        p->x0 = 0;
+        p->y0 = 0;
         ((TILE *)p)->w = 0x180;
         ((TILE *)p)->h = 0x80 - y;
         addp(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((TILE *)p)->r0 = 0;
+        *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        ((TILE *)p)->code = 0x60;
-        ((TILE *)p)->x0 = 0;
-        ((TILE *)p)->y0 = y + 0x80;
+        p->code = 0x60;
+        p->x0 = 0;
+        p->y0 = y + 0x80;
         ((TILE *)p)->w = 0x180;
         ((TILE *)p)->h = 0x80 - y;
         addp(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((TILE *)p)->r0 = 0;
+        *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        ((TILE *)p)->code = 0x60;
-        ((TILE *)p)->x0 = 0;
-        ((TILE *)p)->y0 = 0;
+        p->code = 0x60;
+        p->x0 = 0;
+        p->y0 = 0;
         ((TILE *)p)->w = 0xC0 - x;
         ((TILE *)p)->h = 0x100;
         addp(&buf->ot[0xFFF], p);
         p++;
-        *(u32 *)&((TILE *)p)->r0 = 0;
+        *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        ((TILE *)p)->code = 0x60;
-        ((TILE *)p)->x0 = x + 0xC0;
-        ((TILE *)p)->y0 = 0;
+        p->code = 0x60;
+        p->x0 = x + 0xC0;
+        p->y0 = 0;
         ((TILE *)p)->w = 0xC0 - x;
         ((TILE *)p)->h = 0x100;
         addp(&buf->ot[0xFFF], p);
@@ -874,7 +875,7 @@ void NewGadget_AnimateTexture_801373A0(void) {
 
         SetDrawMove(prim, &r, 0x230, 0x30);
         addPrim24(ot, prim);
-        prim += 0x18;
+        prim += sizeof(DR_MOVE);
         D_800EC414_gamePrim = prim;
     }
 }
@@ -1076,7 +1077,7 @@ done:
     // do/while(0): the extra loop depth swaps the registers of e and the cursor base (s1/s2); needed for the byte match
     do {
     for (e = D_80138BBC_textEvents; e->enabled >= 0; e++) {
-        if ((u8)e->enabled == 0) {
+        if (e->enabled == 0) {
             continue;
         }
 
@@ -1109,7 +1110,7 @@ void NewGadget_AddDrawStp_80137CD0(void) {
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);
-    D_800EC410_game.prim = prim + 0xC;
+    D_800EC410_game.prim = prim + sizeof(DR_STP);
 }
 
 void NewGadget_CopyVramTile_80137D48(s32 tile) {
@@ -1126,7 +1127,7 @@ void NewGadget_CopyVramTile_80137D48(s32 tile) {
     buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);
-    D_800EC410_game.prim = prim + 0x18;
+    D_800EC410_game.prim = prim + sizeof(DR_MOVE);
 }
 
 // ---- The gadget model -----------------------------------------------------
@@ -1281,7 +1282,7 @@ void NewGadget_DrawScanlines_8013848C(void) {
     ot = D_800EC410_game.ot;
     SetDrawMove(p, &r, 0, 0xFF);
     addpDrawScanlines(ot, p);
-    p += 0x18;
+    p += sizeof(DR_MOVE);
     c = 0x104 - D_800EC410_game.frame % 300;
 
     for (i = 1; i < 0x100; i += 2) {
@@ -1291,25 +1292,25 @@ void NewGadget_DrawScanlines_8013848C(void) {
         }
 
         if (d < 26) {
-            *(u32 *)(p + 0xC) = 0x101010;
-            *(u32 *)(p + 4) = 0x202020;
+            ((ScanlineG2 *)p)->c1 = 0x101010;
+            ((ScanlineG2 *)p)->c0.w = 0x202020;
         } else {
-            *(u32 *)(p + 4) = 0x101010;
-            *(u32 *)(p + 0xC) = 0x202020;
+            ((ScanlineG2 *)p)->c0.w = 0x101010;
+            ((ScanlineG2 *)p)->c1 = 0x202020;
         }
 
-        p[3] = 4;
-        p[7] = 0x52;
-        *(s16 *)(p + 8) = 0;
-        *(s16 *)(p + 0xA) = i;
-        *(s16 *)(p + 0x10) = 0x180;
-        *(s16 *)(p + 0x12) = i;
+        ((ScanlineG2 *)p)->len = 4;
+        ((ScanlineG2 *)p)->c0.b[3] = 0x52;
+        ((ScanlineG2 *)p)->x0 = 0;
+        ((ScanlineG2 *)p)->y0 = i;
+        ((ScanlineG2 *)p)->x1 = 0x180;
+        ((ScanlineG2 *)p)->y1 = i;
         addpDrawScanlines(ot, p);
-        p += 0x78;
-        p[3] = 1;
-        *(u32 *)(p + 4) = 0xE1000240;
+        p += sizeof(ScanlineG2);
+        ((ScanlineMode *)p)->len = 1;
+        ((ScanlineMode *)p)->mode = 0xE1000240;
         addpDrawScanlines(ot, p);
-        p += 0x30;
+        p += sizeof(ScanlineMode);
     }
 
     D_800EC410_game.prim = p;
@@ -1324,13 +1325,13 @@ void NewGadget_DrawScanlines_8013848C(void) {
         amp = 4;
 
         if (t <= 0) {
-            D_80138CD0_jitterTimer = (u16)(rnd() % 200) + 20;
+            D_80138CD0_jitterTimer = (rnd() % 200) + 20;
         }
     }
 
     y = (D_800EC410_game.bufIdx != 0) << 8;
     for (j = 0; j < 0x100; j += 2, y += 2) {
-        if ((u16)(rnd() % 100) <= lim) {
+        if ((rnd() % 100) <= lim) {
             off = rnd() % amp + amp / 2;
             if (off < 0) {
                 r.x = -off;
@@ -1339,14 +1340,14 @@ void NewGadget_DrawScanlines_8013848C(void) {
                 r.h = 1;
                 SetDrawMove(p, &r, 0, y);
                 addpDrawScanlines(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
                 r.x = 0;
                 r.y = y;
                 r.w = 0x180;
                 r.h = 1;
                 SetDrawMove(p, &r, 0, 0xFF);
                 addpDrawScanlines(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
             }
 
             if (off > 0) {
@@ -1356,14 +1357,14 @@ void NewGadget_DrawScanlines_8013848C(void) {
                 r.h = 1;
                 SetDrawMove(p, &r, off, y);
                 addpDrawScanlines(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
                 r.x = 0;
                 r.y = y;
                 r.w = 0x180;
                 r.h = 1;
                 SetDrawMove(p, &r, 0, 0xFF);
                 addpDrawScanlines(ot, p);
-                p += 0x18;
+                p += sizeof(DR_MOVE);
             }
         }
     }

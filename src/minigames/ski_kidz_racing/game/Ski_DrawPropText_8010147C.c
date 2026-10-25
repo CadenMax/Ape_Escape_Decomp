@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "sprt.h"
 
-extern u8 *D_801403A4_curOt;
+extern u32 *D_801403A4_curOt;
 extern s16 D_8014040E_propTextCount;
 extern s16 D_801403D0_bufIdx;
 extern u16 D_80137F24_propGlyphs[];
@@ -63,7 +63,7 @@ done:
 
     sh = 8;
     clut += 0x78E4;
-    ot = D_801403A4_curOt + 0x10F8;
+    ot = D_801403A4_curOt + 0x43E;
 
     for (;;) {
         c = *str++;

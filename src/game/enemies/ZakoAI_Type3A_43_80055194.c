@@ -12,7 +12,7 @@ extern void D_8013D6B8_room52DefeatBurst(s32, s32, s32);
 extern void D_80141418_type3ABreakBurst(s32, s32, s32);
 
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
-extern void Zako_FacePathPoint_8005868C(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
 extern void memset(void *, s32, s32);
 extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern void Obj_PlaySE_80055424(Zako *, s32);

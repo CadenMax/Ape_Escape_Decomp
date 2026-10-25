@@ -9,7 +9,7 @@ void Zako_InitOrbit_80055F3C(Zako *z, s32 speed) {
 
     r = D_800AE9D0_rand1 * 5 + 1;
     D_800AE9D0_rand1 = r;
-    angle = (s32)((r >> 8) << 12) / 255;
+    angle = ((r >> 8) << 12) / 255;
     z->orbitAngle = angle % 0x1000;
     r = D_800AE9D0_rand1 * 5 + 1;
     D_800AE9D0_rand1 = r;

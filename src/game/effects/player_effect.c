@@ -150,7 +150,7 @@ extern u16 D_800AE9D2_rand2;
 extern u16 D_800B1970_glowCluts[];
 extern MATRIX D_800E7980_viewMatrix;
 extern LightColumn D_800BAE28_lightColumn;
-extern u8 D_800B1974_lightColumnRings[];
+extern RingTemplate D_800B1974_lightColumnRings[];
 extern RingTemplate D_800B1D08_ringTemplate1;
 extern u8 D_800B1FFC_explosionDisc[];
 extern s32 D_800B1CB4_ringTemplates;
@@ -178,7 +178,7 @@ extern s32 D_800EC300_playerDir;
 extern s16 D_800EC3A0_playerFlyTimer;
 extern s32 D_800B1A70_warpOutColumn; // the same template as D_800B1A1C_captureEndColumn[1] (0x54 bytes each)
 extern RcSignalEmitter D_800BAE50_rcSignalEmitter;
-extern u8 *D_800EC19C_rcRemoteVerts;
+extern SVECTOR *D_800EC19C_rcRemoteVerts;
 
 void Player_UpdateWaterEffects_8006BA8C(void);
 void Player_UpdateHurtEffect_8006C394(void);
@@ -192,7 +192,7 @@ extern void Effect_SpawnGlow_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern void func_8013F0C0(void);
 extern void memset(void *arg0, s32 arg1, s32 arg2);
-extern void Room_AreaAt_80079858(s32, s32, s32);
+extern s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z);
 extern int abs(int);
 extern void Effect_SpawnWaterGlow_8006EF68(void *);
 extern void Effect_SpawnPuffSmall_8006D5E8(void *arg0);
@@ -230,7 +230,7 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
         n = 4;
     }
 
-    p = (PolyFT4 *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
     ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (i = 0; i < n; i++) {
@@ -308,7 +308,7 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
         }
     }
 
-    D_800EC410_game.prim = (u8 *)p;
+    D_800EC410_game.prim = p;
 }
 
 // While D_800BAE28_lightColumn.timer counts down (0x10F from Effect_StartLightColumn_8006B37C), spawns effects 5 / 0x2B at a random point up to 0x1FE above it (y grows down) and, every 4th frame, the two ring templates D_800B1974_lightColumnRings (Effect_SpawnRings_800702E4) at D_800BAE28_lightColumn's fixed position with a random height offset. Called each frame by Player_UpdateEffects_8006B860.
@@ -324,7 +324,7 @@ void Effect_UpdateLightColumn_8006B1C8(void) {
             Effect_SpawnRings_800702E4(&pos, &D_800B1974_lightColumnRings[0], 1, 0, 0);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             pos.y = D_800BAE28_lightColumn.vec.y - (D_800AE9D0_rand1 >> 9);
-            Effect_SpawnRings_800702E4(&pos, &D_800B1974_lightColumnRings[0x54], 1, 0, 0);
+            Effect_SpawnRings_800702E4(&pos, &D_800B1974_lightColumnRings[1], 1, 0, 0);
         }
 
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -350,7 +350,7 @@ void Effect_StartLightColumn_8006B37C(Bytes8 *pos) {
     } while (i < 0x28);
 
     Effect_Spawn_80069918(0x112, pos);
-    Effect_SpawnRings_800702E4(pos, &D_800B1D08_ringTemplate1, 2, 0, (void *)0);
+    Effect_SpawnRings_800702E4(pos, &D_800B1D08_ringTemplate1, 2, 0, 0);
     ((LightColumnBytes *)&D_800BAE28_lightColumn)->pos = *pos;
     D_800BAE28_lightColumn.timer = 0x10F;
     Camera_Shake_80048A20(1);
@@ -424,9 +424,9 @@ void Effect_GroundImpact_8006B5D0(s16 x, s16 y, s16 z) {
 void Player_SpawnGroundEffect_8006B710(void) {
     u16 buf[3];
 
-    buf[0] = (u16) D_800EC2A0_player.posX;
+    buf[0] = D_800EC2A0_player.posX;
     buf[1] = Ground_GetHeight_80043420(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
-    buf[2] = (u16) D_800EC2A0_player.posZ;
+    buf[2] = D_800EC2A0_player.posZ;
     Effect_Spawn_80069918(5, buf);
 }
 
@@ -664,9 +664,9 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
 void Player_SwimBoostWake_8006BF70(void) {
     s16 buf[3];
 
-    buf[0] = D_800EC2A0_player.posX - ((s32)((u16)D_800EC2A0_player.dir.vx << 16) >> 22);
+    buf[0] = D_800EC2A0_player.posX - (((u16)D_800EC2A0_player.dir.vx << 16) >> 22);
     buf[1] = D_800EC2A0_player.posY - 0x30;
-    buf[2] = D_800EC2A0_player.posZ - ((s32)((u16)D_800EC2A0_player.dir.vz << 16) >> 22);
+    buf[2] = D_800EC2A0_player.posZ - (((u16)D_800EC2A0_player.dir.vz << 16) >> 22);
     Effect_Spawn_80069918(0x14, buf);
     Effect_Spawn_80069918(0x15, buf);
 }
@@ -854,7 +854,7 @@ void Player_TwoStepJumpBurst_8006C5EC(void) {
 void Capture_StartEffects_8006C704(CapturePosArg *pos) {
     D_800BAE44_captureEffectPos.vx = pos->x;
     D_800BAE44_captureEffectPos.vy = pos->y - 0x40;
-    *((u8 *)&D_800BAE44_captureEffectPos - 4) = 0x1E;
+    *(s8 *)&((CaptureEffect *)((u8 *)&D_800BAE44_captureEffectPos - offsetof(CaptureEffect, pos)))->timer = 0x1E; // D_800BAE40_captureEffect.timer through the position's symbol (one address load for both), as a plain byte store; needed for the byte match
     D_800BAE44_captureEffectPos.vz = pos->z;
 }
 
@@ -1040,9 +1040,9 @@ void Player_GadgetSwitchGlow_8006CE40(void) {
     s16 pos[3];
 
     if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1) {
-        pos[0] = ((BodyPointU16 *)&D_800B4E48_playerBodyPoint)->vx + D_800EC2A0_player.dir.vx / 64 + D_800EC2A0_player.moveX * 4;
-        pos[1] = ((BodyPointU16 *)&D_800B4E48_playerBodyPoint)->vy + D_800EC2A0_player.moveY * 4;
-        pos[2] = ((BodyPointU16 *)&D_800B4E48_playerBodyPoint)->vz + D_800EC2A0_player.dir.vz / 64 + D_800EC2A0_player.moveZ * 4;
+        pos[0] = D_800B4E48_playerBodyPoint.vx + D_800EC2A0_player.dir.vx / 64 + D_800EC2A0_player.moveX * 4;
+        pos[1] = D_800B4E48_playerBodyPoint.vy + D_800EC2A0_player.moveY * 4;
+        pos[2] = D_800B4E48_playerBodyPoint.vz + D_800EC2A0_player.dir.vz / 64 + D_800EC2A0_player.moveZ * 4;
         Effect_Spawn_80069918(0x115, pos);
     }
 }
@@ -1077,9 +1077,9 @@ void RCCar_ResetSignal_8006D004(void) {
     D_800BAE50_rcSignalEmitter.phase = 0x10;
 }
 
-// D_800BAE50_rcSignalEmitter = the matrix arg applied to a vector from D_800EC19C_rcRemoteVerts + 0x60, plus the matrix translation. Called by the gadget-7 (RC car) draw RCCar_DrawRemote_80099D24.
+// D_800BAE50_rcSignalEmitter = the matrix arg applied to a vector from &D_800EC19C_rcRemoteVerts[12], plus the matrix translation. Called by the gadget-7 (RC car) draw RCCar_DrawRemote_80099D24.
 void RCCar_SetSignalOrigin_8006D01C(TransMatrixHalves *mat) {
-    ApplyMatrixSV(mat, D_800EC19C_rcRemoteVerts + 0x60, &D_800BAE50_rcSignalEmitter);
+    ApplyMatrixSV(mat, &D_800EC19C_rcRemoteVerts[12], &D_800BAE50_rcSignalEmitter);
     D_800BAE50_rcSignalEmitter.vx = D_800BAE50_rcSignalEmitter.vx + mat->transX;
     D_800BAE50_rcSignalEmitter.vy = D_800BAE50_rcSignalEmitter.vy + mat->transY;
     D_800BAE50_rcSignalEmitter.vz = D_800BAE50_rcSignalEmitter.vz + mat->transZ;
@@ -1180,7 +1180,7 @@ void RCCar_DrawSignal_8006D0A4(void) {
     hh = 0x5B4 / z;
     u = ((frame >> 1) % 3) * 16 - 0x2F;
     hw = 0x668 / z;
-    p = (PolyFT4 *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
     sx = scr->sxy;
     sy = scr->sxy >> 16;
     bi = D_800EC410_game.bufIdx;
@@ -1198,5 +1198,5 @@ void RCCar_DrawSignal_8006D0A4(void) {
     p->tag.addr = ot[scr->otz].addr;
     ot[scr->otz].addr = (u32)p;
     p++;
-    D_800EC410_game.prim = (u8 *)p;
+    D_800EC410_game.prim = p;
 }

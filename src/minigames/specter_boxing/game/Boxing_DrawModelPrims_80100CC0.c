@@ -44,6 +44,13 @@ extern void AddPrim(u32 *, void *);
     }                                                                               \
     break;
 
+// The model file header as read here: a count of primitive groups at 0x10, then their offsets from the file start.
+typedef struct {
+    u8 unk0[0x10];
+    s32 unk10;                          // primitive group count
+    s32 unk14[1];                       // offset of each group
+} ModelFileHdr;
+
 void Boxing_DrawModelPrims_80100CC0(u8 *base, u8 *sxy, u8 *zt, u32 *ot) {
     s32 *q;
     s32 n;
@@ -53,8 +60,8 @@ void Boxing_DrawModelPrims_80100CC0(u8 *base, u8 *sxy, u8 *zt, u32 *ot) {
     u8 *p;
     s32 v0, v1, v2, v3;
 
-    n = *(s32 *)(base + 0x10);
-    q = (s32 *)(base + 0x14);
+    n = ((ModelFileHdr *)base)->unk10;
+    q = ((ModelFileHdr *)base)->unk14;
 
     for (; n != 0; n--) {
         p = base + *q++;

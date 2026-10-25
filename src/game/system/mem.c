@@ -32,17 +32,12 @@ int Mem_GetBufBelowBumpPtrVar_8008C0E0(int size) {
 }
 
 void Mem_Init_8008C0FC(void) {
-    s32 *p;
     s32 i;
-    char *base;
 
     i = 0x3F;
-    base = (char *)D_800BF750_smallocOwners;
-    p = (s32 *)(base + 0xFC);
     do {
-        *p = 0;
+        D_800BF750_smallocOwners[i] = 0;
         i -= 1;
-        p--;
     } while (i >= 0);
 
     D_800BF850_smallocStart = 0;
@@ -94,7 +89,7 @@ u8 *Mem_Smalloc_8008C17C(s32 size) {
     count = 0;
 
     for (i = D_800BF850_smallocStart; i < 0x40; i++) {
-        if (((u8 **)D_800BF750_smallocOwners)[i] == 0) {
+        if (D_800BF750_smallocOwners[i] == 0) {
             count++;
             if (count == nblocks) {
                 j = i;
@@ -154,7 +149,7 @@ void Mem_DebugDrawBlocks_8008C2F4(void) {
     p = D_800EC410_game.prim;
 
     for (; i < 0x40; i++) {
-        if (((u32 *)D_800BF750_smallocOwners)[i] == 0) {
+        if (D_800BF750_smallocOwners[i] == 0) {
             col.r = 0;
             col.g = 0;
             col.b = 0;

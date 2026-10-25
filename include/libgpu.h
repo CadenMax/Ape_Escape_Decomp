@@ -128,6 +128,20 @@ typedef struct {
     s16 x3, y3;
 } POLY_G4;
 
+// Gouraud textured triangle.
+typedef struct {
+    u32 tag;
+    u8 r0, g0, b0, code;
+    s16 x0, y0;
+    u8 u0, v0; u16 clut;
+    u8 r1, g1, b1, p1;
+    s16 x1, y1;
+    u8 u1, v1; u16 tpage;
+    u8 r2, g2, b2, p2;
+    s16 x2, y2;
+    u8 u2, v2; u16 pad2;
+} POLY_GT3;
+
 // Gouraud textured quadrangle.
 typedef struct {
     u32 tag;
@@ -198,11 +212,23 @@ typedef struct {
     u32 code[2];
 } DR_AREA;
 
+// Move image (SetDrawMove).
+typedef struct {
+    u32 tag;
+    u32 code[5];
+} DR_MOVE;
+
 // Drawing tpage (SetDrawTPage).
 typedef struct {
     u32 tag;
     u32 code[1];
 } DR_TPAGE;
+
+// Mask-bit setting (SetDrawStp).
+typedef struct {
+    u32 tag;
+    u32 code[2];
+} DR_STP;
 
 // Primitive handling macros.
 #define setlen(p, _len) (((P_TAG *) (p))->len = (u8) (_len))

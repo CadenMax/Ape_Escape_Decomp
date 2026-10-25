@@ -103,7 +103,7 @@ s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self) {
     s32 type;
     s32 x;
 
-    type = *D_800B4E24_roomModels[self->unkA].model & 0xF;
+    type = D_800B4E24_roomModels[self->unkA].model->flags & 0xF;
     if (type != 3) {
         return 0;
     }
@@ -113,7 +113,7 @@ s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self) {
     rot.vy = self->unk6;
     RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[self->unkA].rotOrMtx);
 
-    if ((*D_800B4E24_roomModels[self->unkC].model & 0xF) != type) {
+    if ((D_800B4E24_roomModels[self->unkC].model->flags & 0xF) != type) {
         return 0;
     }
 

@@ -36,7 +36,7 @@ typedef struct {
 extern s32 D_801403FC_terrainPrimBufs;
 extern s32 *D_8014037C_charSelectPack;
 extern s32 D_80140394_padHeld;
-extern u8 *D_801403A4_curOt;
+extern u32 *D_801403A4_curOt;
 extern s16 D_801403D0_bufIdx;
 extern s16 D_8014039E_geomScreen[1];
 extern s16 D_80140408_rightStickY;
@@ -50,7 +50,7 @@ extern SVECTOR D_801384E4_charSelectPoseKeys[2][11];
 extern u16 D_801384B4_menuScrollCurve[];
 extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40_modelViewTrans;
-extern u8 D_80144E98_modelOts[][2][0x100];
+extern u32 D_80144E98_modelOts[][2][0x40];
 extern DRAWENV D_80179C80_drawEnvs[];
 extern u8 D_8015F228_textDrawModes[][12];
 extern u8 D_801402AC_player1Str[];
@@ -62,8 +62,8 @@ extern void Ski_Fatal_8011F598(void);
 extern s32 Ski_Decompress_8011E748(s32 *, s32);
 extern void Ski_LoadTim_8011EC00(s32, s32, s32, s32, s32);
 extern void DrawSync(s32);
-extern void Ski_Free_8011F244(s32);
-extern s32 Ski_Rand_8011EF80(void);
+extern void Ski_Free_8011F244(void *ptr);
+extern s16 Ski_Rand_8011EF80(void);
 extern void SetSprt(Spr *);
 extern void SetSemiTrans(void *, s32);
 extern void SetShadeTex(Spr *, s32);
@@ -71,13 +71,13 @@ extern void SetTile(TILE *);
 extern void SetDrawMode(Mode *, s32, s32, s32, s32);
 extern s32 GetTPage(s32, s32, s32, s32);
 extern void Ski_InitModels_8010F10C(void);
-extern void Ski_InitMenuBackground_80104C60(s32);
+extern void Ski_InitMenuBackground_80104C60(s16 theme);
 extern void SetDispMask(s32);
 extern void Ski_ResetOTs_80123760(void);
 extern void Ski_UpdatePads_8011F930(void);
-extern void Ski_StartFrame_8011FADC(s32);
+extern void Ski_StartFrame_8011FADC(s16 stick);
 extern void Ski_DrawMenuBackground_80105118(void);
-extern void AddPrim(u8 *, void *);
+extern void AddPrim(u32 *, void *);
 extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
 extern void SetDrawEnv(void *, DRAWENV *);
 extern void Ski_ResetModelPrims_80117240();
@@ -85,11 +85,11 @@ extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void SetGeomScreen(s32);
 extern void SetGeomOffset(s32, s32);
-extern void ClearOTag(u8 *, s32);
-extern s16 Ski_DrawModel_8010F374(s16, s32, s32, s32, s32, SVECTOR *, u8 *);
-extern void AddPrims(u8 *, u8 *, u8 *);
-extern void Ski_DrawPropText_8010147C(s32, s32, u8 *, s32);
-extern void Ski_PlaySE_8011F2E0(s32);
+extern void ClearOTag(u32 *, s32);
+extern s16 Ski_DrawModel_8010F374(s16, s32, s32, s32, s32, SVECTOR *, u32 *);
+extern void AddPrims(u32 *, void *, void *);
+extern void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut);
+extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 
 static inline void setspr(Spr *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
     SetSprt(s);
@@ -154,7 +154,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
     s16 f;
     SVECTOR *p0;
     SVECTOR *p1;
-    u8 *w;
+    u32 *w;
 
     for (i = 0; i < 4; i++) {
         if (D_801384D8_charSelectOrder[i] == chr) {
@@ -187,7 +187,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         p = (s32 *)Ski_Decompress_8011E748(p, 0);
         Ski_LoadTim_8011EC00((s32)p, -1, -1, -1, -1);
         DrawSync(0);
-        Ski_Free_8011F244((s32)p);
+        Ski_Free_8011F244(p);
     }
 
     for (i = 0; i < 5; i++) {
@@ -237,9 +237,9 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         Ski_UpdatePads_8011F930();
         Ski_StartFrame_8011FADC(1);
         Ski_DrawMenuBackground_80105118();
-        AddPrim(D_801403A4_curOt + 4, &sa[D_801403D0_bufIdx]);
-        AddPrim(D_801403A4_curOt + 4, &tb[D_801403D0_bufIdx]);
-        AddPrim(D_801403A4_curOt + 4, &mc[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 1, &sa[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 1, &tb[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 1, &mc[D_801403D0_bufIdx]);
         v = abs(scroll) - 8;
         if (v <= 0) {
             x0 = 0xD6;
@@ -263,9 +263,9 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         }
 
         sd[D_801403D0_bufIdx].v = se[D_801403D0_bufIdx].v = (u8)D_801384D8_charSelectOrder[cur] * 16;
-        AddPrim(D_801403A4_curOt + 4, &sd[D_801403D0_bufIdx]);
-        AddPrim(D_801403A4_curOt + 4, &se[D_801403D0_bufIdx]);
-        AddPrim(D_801403A4_curOt + 4, &mf[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 1, &sd[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 1, &se[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 1, &mf[D_801403D0_bufIdx]);
 
         for (i = 0; i < 5; i++) {
             if (i < 4) {
@@ -280,11 +280,11 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             sh[D_801403D0_bufIdx][i].y = y1 + yo;
             sh[D_801403D0_bufIdx][i].u = sg[D_801403D0_bufIdx][i].u = (D_801384D8_charSelectOrder[cur] / 3) * 0x60;
             sh[D_801403D0_bufIdx][i].v = sg[D_801403D0_bufIdx][i].v = (D_801384D8_charSelectOrder[cur] % 3) * 60 + i * 12;
-            AddPrim(D_801403A4_curOt + 4, &sg[D_801403D0_bufIdx][i]);
-            AddPrim(D_801403A4_curOt + 4, &sh[D_801403D0_bufIdx][i]);
+            AddPrim(D_801403A4_curOt + 1, &sg[D_801403D0_bufIdx][i]);
+            AddPrim(D_801403A4_curOt + 1, &sh[D_801403D0_bufIdx][i]);
         }
 
-        AddPrim(D_801403A4_curOt + 4, &mm[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 1, &mm[D_801403D0_bufIdx]);
 
         if (++anim >= 0x30) {
             anim = 0;
@@ -384,9 +384,9 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         w = D_80144E98_modelOts[m][D_801403D0_bufIdx];
         ClearOTag(w, 0x40);
         Ski_DrawModel_8010F374(m, 0, 0, 0, 0, pose, w);
-        AddPrims(D_801403A4_curOt + 0x1070, w, w + 0xFC);
-        AddPrim(D_801403A4_curOt + 0x1070, &pc[D_801403D0_bufIdx][0]);
-        AddPrim(D_801403A4_curOt + 0x1070, &pb[D_801403D0_bufIdx][0]);
+        AddPrims(D_801403A4_curOt + 0x41C, w, w + 0x3F);
+        AddPrim(D_801403A4_curOt + 0x41C, &pc[D_801403D0_bufIdx][0]);
+        AddPrim(D_801403A4_curOt + 0x41C, &pb[D_801403D0_bufIdx][0]);
         base2 = D_801384D8_charSelectOrder[(base + 5) % 5];
         rot.vy = rnd[base2];
         rot.vx = 0x80 - (D_80140408_rightStickY + D_8014040A_rightStickYP2) * 2;
@@ -397,9 +397,9 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         w = D_80144E98_modelOts[base2][D_801403D0_bufIdx];
         ClearOTag(w, 0x40);
         Ski_DrawModel_8010F374(base2, 0, 0, 0, 0, pose, w);
-        AddPrims(D_801403A4_curOt + 0x106C, w, w + 0xFC);
-        AddPrim(D_801403A4_curOt + 0x106C, &pc[D_801403D0_bufIdx][1]);
-        AddPrim(D_801403A4_curOt + 0x106C, &pb[D_801403D0_bufIdx][1]);
+        AddPrims(D_801403A4_curOt + 0x41B, w, w + 0x3F);
+        AddPrim(D_801403A4_curOt + 0x41B, &pc[D_801403D0_bufIdx][1]);
+        AddPrim(D_801403A4_curOt + 0x41B, &pb[D_801403D0_bufIdx][1]);
         pad = D_801384D8_charSelectOrder[(base + 6) % 5];
         rot.vy = rnd[pad];
         rot.vx = 0x80;
@@ -410,11 +410,11 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         w = D_80144E98_modelOts[pad][D_801403D0_bufIdx];
         ClearOTag(w, 0x40);
         Ski_DrawModel_8010F374(pad, 0, 0, 0, 0, pose, w);
-        AddPrims(D_801403A4_curOt + 0x1068, w, w + 0xFC);
-        AddPrim(D_801403A4_curOt + 0x1068, &pc[D_801403D0_bufIdx][2]);
-        AddPrim(D_801403A4_curOt + 0x1068, &pb[D_801403D0_bufIdx][2]);
+        AddPrims(D_801403A4_curOt + 0x41A, w, w + 0x3F);
+        AddPrim(D_801403A4_curOt + 0x41A, &pc[D_801403D0_bufIdx][2]);
+        AddPrim(D_801403A4_curOt + 0x41A, &pb[D_801403D0_bufIdx][2]);
         SetDrawEnv(&pa[D_801403D0_bufIdx], &D_80179C80_drawEnvs[D_801403D0_bufIdx]);
-        AddPrim(D_801403A4_curOt + 0x1074, &pa[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 0x41D, &pa[D_801403D0_bufIdx]);
         D_8014040E_propTextCount = 0;
         D_801403D8_textGlyphCount = 0;
 
@@ -426,7 +426,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             Ski_DrawPropText_8010147C(0xC, 0x10, D_801402B4_player2Str, 2);
         }
 
-        AddPrim(D_801403A4_curOt + 0x10F8, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 0x43E, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
         pad = 0;
 
         if (players & 1) {

@@ -21,8 +21,8 @@ void Boxing_InitHeap_80111D90(void) {
 
     D_80135E0C_heapHead = b;
     D_80135E10_heapEnd = (u8 *)0x801E4000;
-    ((s32 *)b)[0] = 0;
-    ((s32 *)b)[1] = 0;
+    *(s32 *)&b->next = 0;
+    b->size = 0;
     D_80135E14_heapHeadPtr = &D_80135E0C_heapHead;
 }
 
@@ -51,7 +51,7 @@ void *func_80111DC0(s32 size) {
                 cur->next = blk;
             }
 
-            return (u8 *)blk + 8;
+            return blk + 1;
         }
 
         cur = next;
@@ -67,7 +67,7 @@ void func_80111E28(void *ptr) {
     Block *cur;
     Block *next;
 
-    blk = ptr - 8;
+    blk = (Block *)ptr - 1;
     cur = D_80135E0C_heapHead;
     // goto loops, not while/for: a real loop gets the panic flag's address hoisted out of it;
     // needed for the byte match

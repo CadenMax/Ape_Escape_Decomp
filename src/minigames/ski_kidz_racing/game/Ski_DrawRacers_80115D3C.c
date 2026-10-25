@@ -15,19 +15,19 @@ extern s16 D_80140460_modelPrimWords;
 extern u8 *D_80140464_modelPrimCursor;
 extern s16 D_80140378_racerCount;
 extern s16 D_80140380_player1Char;
-extern u8 *D_801403A4_curOt;
+extern u32 *D_801403A4_curOt;
 extern u8 D_8016F980_modelPrimBufs[];
 extern s16 D_80179D58_gridOrder[];
 extern Obj D_80173980_racerRender[];
 extern void *D_80173D88_racerPoses[];
 extern SVECTOR D_8016F298_racerPointHistory[][8][4];
-extern u8 D_80144E98_modelOts[][2][0x100];
+extern u32 D_80144E98_modelOts[][2][0x40];
 // The course-map dots, TILEs (see Ski_InitRaceHud_80102018).
 extern TILE D_80142B28_courseMapDots[][5];
 extern u16 D_801403BA_courseMapCenterX __attribute__((section(".data")));
 extern u16 D_801403BC_courseMapCenterY __attribute__((section(".data")));
-extern void Ski_DrawRacer_8011028C(Obj *, s16, SVECTOR (*)[4], u8 *, s16, void *);
-extern void AddPrim(u8 *, void *);
+extern void Ski_DrawRacer_8011028C(Obj *, s16, SVECTOR (*)[4], u32 *, s16, void *);
+extern void AddPrim(u32 *, void *);
 
 // Draws every racer for one view (Ski_DrawRacer_8011028C per racer) and, in view 0 when raceFlags & 0x140 (a race, or a replay with the HUD shown),
 // places each racer's map dot (red for player 1, green for the others). Ski_RaceLoop calls it once per view (views 0
@@ -75,7 +75,7 @@ void Ski_DrawRacers_80115D3C(s32 arg0, s16 view) {
 
             D_80142B28_courseMapDots[D_801403D0_bufIdx][id].x0 = D_801403BA_courseMapCenterX + ((D_80173980_racerRender[id].x * 3) >> 20) - 1;
             D_80142B28_courseMapDots[D_801403D0_bufIdx][id].y0 = D_801403BC_courseMapCenterY - ((D_80173980_racerRender[id].z * 3) >> 20) - 1;
-            AddPrim(D_801403A4_curOt + 0x10F8, &D_80142B28_courseMapDots[D_801403D0_bufIdx][id]);
+            AddPrim(D_801403A4_curOt + 0x43E, &D_80142B28_courseMapDots[D_801403D0_bufIdx][id]);
         }
     }
 }

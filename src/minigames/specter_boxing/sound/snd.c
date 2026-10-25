@@ -760,7 +760,7 @@ fine += fa - fb;
                     D_8016E370_sndVoices.v[i].portaLeft--;
 
                     if (D_8016E370_sndVoices.v[i].portaAmount & 0x80) {
-note = D_8016E370_sndVoices.v[i].pitchNote - ((D_8016E370_sndVoices.v[i].portaLen - D_8016E370_sndVoices.v[i].portaLeft) * (0x100 - D_8016E370_sndVoices.v[i].portaAmount) / 10) / D_8016E370_sndVoices.v[i].portaLen; fine -= ((D_8016E370_sndVoices.v[i].portaLen - D_8016E370_sndVoices.v[i].portaLeft) * (u8)-(u8)D_8016E370_sndVoices.v[i].portaAmount * 192) / (D_8016E370_sndVoices.v[i].portaLen * 120) % 16;
+note = D_8016E370_sndVoices.v[i].pitchNote - ((D_8016E370_sndVoices.v[i].portaLen - D_8016E370_sndVoices.v[i].portaLeft) * (0x100 - D_8016E370_sndVoices.v[i].portaAmount) / 10) / D_8016E370_sndVoices.v[i].portaLen; fine -= ((D_8016E370_sndVoices.v[i].portaLen - D_8016E370_sndVoices.v[i].portaLeft) * (u8)-D_8016E370_sndVoices.v[i].portaAmount * 192) / (D_8016E370_sndVoices.v[i].portaLen * 120) % 16;
                     } else {
 note = D_8016E370_sndVoices.v[i].pitchNote + ((D_8016E370_sndVoices.v[i].portaLen - D_8016E370_sndVoices.v[i].portaLeft) * D_8016E370_sndVoices.v[i].portaAmount / 10) / D_8016E370_sndVoices.v[i].portaLen; fine += ((D_8016E370_sndVoices.v[i].portaLen - D_8016E370_sndVoices.v[i].portaLeft) * D_8016E370_sndVoices.v[i].portaAmount * 192) / (D_8016E370_sndVoices.v[i].portaLen * 120) % 16;
                     }
@@ -899,15 +899,15 @@ u8 Snd_LookupProgram_80123564(u8 seq) {
 
         if (p->status < 0xA0
             && (e = (u8 *)(k * 16 + (s32)D_8016F3D4_sndSeqData),
-                D_8016F3D8_sndProgramTable[e[0x12] + 1] == 0xFFFF || D_8016F3D8_sndProgramTable[0] < e[0x12]
+                D_8016F3D8_sndProgramTable[e[offsetof(SndSeqFile, ch[0].program)] + 1] == 0xFFFF || D_8016F3D8_sndProgramTable[0] < e[offsetof(SndSeqFile, ch[0].program)]
                 || D_8016F3F0_sndBankHeader->progOff == -1)) {
             seq = 0;
         } else {
             seq = 1;
 
             { u8 *e2;
-            D_80170F40_sndProgram = (u8 *)(D_8016F3F0_sndBankHeader->progOff + (s32)ctrl->bank + D_8016F3D8_sndProgramTable[(e2 = (u8 *)(k * 16 + (s32)D_8016F3D4_sndSeqData))[0x12] + 1]);
-            { u16 *q = &D_8016F3D8_sndProgramTable[e2[0x12] + 1];
+            D_80170F40_sndProgram = (u8 *)(D_8016F3F0_sndBankHeader->progOff + (s32)ctrl->bank + D_8016F3D8_sndProgramTable[(e2 = (u8 *)(k * 16 + (s32)D_8016F3D4_sndSeqData))[offsetof(SndSeqFile, ch[0].program)] + 1]);
+            { u16 *q = &D_8016F3D8_sndProgramTable[e2[offsetof(SndSeqFile, ch[0].program)] + 1];
             D_80170F48_sndCurData = p->data;
             D_80170F4C_sndChannel = (SndChannel *)(p->data + (k * 16 + 16));
             D_80170F44_sndTone = (SndTone *)(D_8016F3F0_sndBankHeader->progOff + (s32)ctrl->bank + *q + 8); } }
@@ -2446,7 +2446,7 @@ void Snd_Init_80127078(void) {
     D_8016F3D0_spuDelayReg = (u32 *)0x1F801014;
     D_8016F3F4_spuRegs->xferCtrl = 4;
     EnterCriticalSection();
-    Snd_SetDmaCallback_8012637C((&Snd_SetDmaCallback_8012637C + 0x24));
+    Snd_SetDmaCallback_8012637C(func_801263A0);
     ctrl->spuEvent = (s32)OpenEvent(0xF0000009, 0x20, 0x2000, 0);
     EnableEvent((void *)ctrl->spuEvent);
     ExitCriticalSection();
@@ -2688,7 +2688,7 @@ s16 Snd_OpenSeq_801279C0(s16 id, u8 *data) {
         goto end;
     }
 
-    if (*(s32 *)(data + 0xC) != 0x71735353) {
+    if (*(s32 *)(data + offsetof(SndSeqFile, magic)) != 0x71735353) {
         goto end;
     }
 
@@ -2730,17 +2730,17 @@ found:
     p->wait = 0;
     p->data = data;
     p->pos = 0x110;
-    p->status = D_8016F3D4_sndSeqData[0x110];
+    p->status = D_8016F3D4_sndSeqData[offsetof(SndSeqFile, events)];
     p->data1 = D_8016F3D4_sndSeqData[p->pos + 1];
     p->data2 = D_8016F3D4_sndSeqData[p->pos + 2];
     p->runStatus = p->status;
     p->bank = id;
 
     for (j = 0; j < 0x10; j++) {
-        D_8016F3D4_sndSeqData[j * 16 + 0x1E] = (D_8016F3D4_sndSeqData[0] * D_8016F3D4_sndSeqData[j * 16 + 0x13]) >> 8;
+        D_8016F3D4_sndSeqData[j * sizeof(SndChannel) + offsetof(SndSeqFile, ch[0].outVol)] = (D_8016F3D4_sndSeqData[0] * D_8016F3D4_sndSeqData[j * sizeof(SndChannel) + offsetof(SndSeqFile, ch[0].volume)]) >> 8;
     }
 
-    h = (u16 *)(data + 2);
+    h = (u16 *)(data + offsetof(SndSeqFile, resolution));
     p->resolution = h[0];
     p->tempo = h[1];
     goto end;
@@ -2967,7 +2967,7 @@ s16 Snd_SetSeqVolume_801280E0(s16 seq, s16 vol) {
             D_80170F48_sndCurData = p->data;
             ret = *D_80170F48_sndCurData;
             *D_80170F48_sndCurData = vol;
-            D_80170F4C_sndChannel = (SndChannel *)(p->data + 0x10);
+            D_80170F4C_sndChannel = (SndChannel *)(p->data + offsetof(SndSeqFile, ch));
 
             for (i = 0; i < 0x10; i++) {
                 D_80170F4C_sndChannel->outVol = (D_80170F4C_sndChannel->volume * vol) >> 7;
@@ -3143,7 +3143,7 @@ void func_801286C8(s16 l, s16 r) {
     volR = r << 8;
 
     if (D_80170F32_sndMono != 0) {
-        volR = Snd_MaxVolume_80126E00((s8) l << 8, (s8) r << 8);
+        volR = Snd_MaxVolume_80126E00(l << 8, r << 8);
         volL = volR;
     }
 
@@ -3159,7 +3159,7 @@ void func_80128724(s16 l, s16 r) {
     volR = r << 8;
 
     if (D_80170F32_sndMono != 0) {
-        volR = Snd_MaxVolume_80126E00((s8) l << 8, (s8) r << 8);
+        volR = Snd_MaxVolume_80126E00(l << 8, r << 8);
         volL = volR;
     }
 
@@ -3399,7 +3399,7 @@ s16 Snd_GetChannelProgram_80128D7C(s16 seq, s16 ch, s16 arg2) {
     p = D_8016F3F8_sndSeqs;
     p = &p[seq];
     if (arg2 == 0 && p->loaded != 0 && ch >= 0 && ch < 0x10) {
-        ret = ((u8 *)&((SndSlotEntry *)p->data)[ch])[0x12];
+        ret = ((u8 *)&((SndSlotEntry *)p->data)[ch])[offsetof(SndSeqFile, ch[0].program)];
         if (ret == 0xFF) {
             ret = -1;
         }

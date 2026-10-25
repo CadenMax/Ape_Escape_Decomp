@@ -18,7 +18,7 @@ extern u8 D_80118D50_gpuCtlCache[];
 extern void LibGpu_set_alarm_8010AE7C(void);
 extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern u32 LibGpu_param_8010A68C(u32);
-extern void LibGpu_cwc_8010A644(u32 *);
+extern void LibGpu_cwc_8010A644(u32 addr);
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2024: returns the recorded GP1 command byte.
 u8 LibGpu_getctl_8010A5F0(s32 n) {

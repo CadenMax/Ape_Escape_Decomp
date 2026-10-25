@@ -72,7 +72,7 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
         t = &D_80135F00_lowHealthEffectTexUv;
 
         for (j = 0; j < 2; j++) {
-            ((u8 *)&obj->lowHealthEffect[i][j].tag)[3] = 9;
+            setlen(&obj->lowHealthEffect[i][j], 9);
             *(u16 *)&obj->lowHealthEffect[i][j].u0 = t->uv[0].w;
             *(u16 *)&obj->lowHealthEffect[i][j].u1 = t->uv[1].w;
             *(u16 *)&obj->lowHealthEffect[i][j].u2 = t->uv[2].w;

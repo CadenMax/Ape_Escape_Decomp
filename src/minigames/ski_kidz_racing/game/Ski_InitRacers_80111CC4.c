@@ -31,9 +31,9 @@ extern s16 D_80173DC0_gridAngle[];
 extern void Ski_AssignLoopSounds_80112214(void);
 extern void Ski_InitModels_8010F10C(void);
 extern void Ski_ResetRacer_80111B78(SkiRacer *, s16);
-extern s32 Ski_Rand_8011EF80(void);
+extern s16 Ski_Rand_8011EF80(void);
 extern s32 Ski_GetTerrainHeight_80117324(s32, s32);
-extern s32 Ski_Atan2_8011DD7C(s32, s32);
+extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
 extern void Ski_InitCpuThinkOrder_8010E91C(void);
 
 void Ski_InitRacers_80111CC4(void) {
@@ -122,7 +122,7 @@ void Ski_InitRacers_80111CC4(void) {
             p->z = (n->z + n->d / 2) << 10;
             p->y = Ski_GetTerrainHeight_80117324(p->x >> 10, p->z >> 10) >> 2;
             p->ySpring = p->y;
-            p->heading = (0x800 - (s16)Ski_Atan2_8011DD7C((D_801404A8_courseNodes[nx].x + D_801404A8_courseNodes[nx].w / 2) - (D_801404A8_courseNodes[r].x + D_801404A8_courseNodes[r].w / 2), (D_801404A8_courseNodes[nx].z + D_801404A8_courseNodes[nx].d / 2) - (D_801404A8_courseNodes[r].z + D_801404A8_courseNodes[r].d / 2))) << 6;
+            p->heading = (0x800 - Ski_Atan2_8011DD7C((D_801404A8_courseNodes[nx].x + D_801404A8_courseNodes[nx].w / 2) - (D_801404A8_courseNodes[r].x + D_801404A8_courseNodes[r].w / 2), (D_801404A8_courseNodes[nx].z + D_801404A8_courseNodes[nx].d / 2) - (D_801404A8_courseNodes[r].z + D_801404A8_courseNodes[r].d / 2))) << 6;
             p->cpuNode = nx;
         }
     }

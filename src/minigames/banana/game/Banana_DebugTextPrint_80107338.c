@@ -18,7 +18,7 @@ typedef struct {
     u8 bufIndex;                        // display double-buffer index (Banana_Disp* +0x84)
 } Arg;
 
-extern void MoveImage_80108BD8(RECT *, s32, s32);
+extern s32 MoveImage_80108BD8(RECT *rect, s32 x, s32 y);
 
 void Banana_DebugTextPrint_80107338(Obj *o, Arg *a, s32 x, s32 y, u8 *str) {
     RECT r;

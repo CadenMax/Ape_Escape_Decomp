@@ -1,20 +1,20 @@
 #include "ctx.h"
 #include "sprt.h"
 
-extern u8 *D_801403A4_curOt;
+extern u32 *D_801403A4_curOt;
 extern s16 D_801403D0_bufIdx;
 extern Sprt D_80142BE0_titleSprites[];
 extern DrMode D_80142BC8_titleDrawModes[];
 extern u16 D_801404D0_courseRanks[];
-extern void AddPrim(u8 *, void *);
+extern void AddPrim(u32 *, void *);
 extern void SetSprt(Sprt *);
 extern void SetSemiTrans(Sprt *, s32);
 extern void SetShadeTex(Sprt *, s32);
 
 void Ski_DrawTitleSprite_8010A2A0(void) {
-    u8 *t;
+    u32 *t;
 
-    t = D_801403A4_curOt + 0x10F8;
+    t = D_801403A4_curOt + 0x43E;
     AddPrim(t, &D_80142BE0_titleSprites[D_801403D0_bufIdx]);
     AddPrim(t, &D_80142BC8_titleDrawModes[D_801403D0_bufIdx]);
 }
@@ -44,6 +44,6 @@ void func_8010A30C(Sprt *o, s16 x, s16 y, s16 idx) {
         o->y0 = y;
         o->h = 0x20;
         o->clut = clut;
-        AddPrim(D_801403A4_curOt + 0x10F8, o);
+        AddPrim(D_801403A4_curOt + 0x43E, o);
     }
 }

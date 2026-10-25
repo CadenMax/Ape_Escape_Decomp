@@ -39,12 +39,12 @@ extern s8 D_800E78AC_zakoValue2;
 extern u16 D_800AE9D0_rand1;
 extern s16 D_800E78A0_zakoCount;
 
-extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
-extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
+extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
 extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void VectorNormalSS(s16 *, s16 *);
-extern CollisionShape *Collision_GetShape_800721D0(s32 arg0);
+extern CollisionShape *Collision_GetShape_800721D0(s16 id);
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
@@ -133,7 +133,7 @@ extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 max
 extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
 extern s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s16 maxSpeed, s32 accel, s32 decel);
 extern s32 Player_IsWithinBoxXYZ_80056ECC(Zako *z, s32 range);
-extern void Zako_ClampAnimFrame_800570F4(void *a0, int a1);
+extern void Zako_ClampAnimFrame_800570F4(Zako *z, s32 n);
 extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 radius);
 extern void Zako_LeapAtPlayer_800571E4(Zako *z);
 extern void Zako_SpawnDeflectSparks_8005746C(Zako *z, s32 dx, s32 dy, s32 dz);
@@ -180,7 +180,7 @@ void ZakoAI_Type03_0E_49_UpdateHitSphere_80052E1C(Zako *z) {
         Obj_Countdown_800558AC(z, timer);
     }
 
-    z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x78, (s16)z->posX, (s16) (z->posY - (z->height >> 1)), (s16)z->posZ, z->attack, z->collFlags);
+    z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x78, z->posX, (z->posY - (z->height >> 1)), z->posZ, z->attack, z->collFlags);
 }
 
 // ZakoAI types 0x03/0x0E/0x49: enter state 5 (return home) with countdown D_800E78AD_zakoValue3 or 0x32
@@ -283,8 +283,8 @@ void ZakoAI_Type03_0E_49_Hop_80053174(Zako *z) {
 }
 
 // Zako_SetVelY_8005327C - verified byte-identical
-void Zako_SetVelY_8005327C(void *z, s16 vy) {
-    *(unsigned short *)((char *)z + 0x96) = vy;
+void Zako_SetVelY_8005327C(Zako *z, s16 vy) {
+    z->velY = vy;
 }
 
 // ZakoAI types 0x03/0x0E/0x49 idle: player inside home area and within 'Search len' -> state 2, hop toward player (SE 0x61)
@@ -431,8 +431,8 @@ void ZakoAI_Type03_0E_49_80053570(Zako *p) {
         Zako_StepSpeedRamp_80056DE4(p, 0, 0, v);
 
         if (!(p->flags.h[1] & 1)) {
-            p->posX -= (p->dir.vx * ((s16)p->unkA8 >> 3)) >> 12;
-            p->posZ -= (p->dir.vz * ((s16)p->unkA8 >> 3)) >> 12;
+            p->posX -= (p->dir.vx * (p->unkA8 >> 3)) >> 12;
+            p->posZ -= (p->dir.vz * (p->unkA8 >> 3)) >> 12;
             p->posY = Zako_GetGroundY_80056C78(p, 0, 0, 0);
         } else {
             p->state = 7;
@@ -499,7 +499,7 @@ void ZakoAI_Type03_0E_49_80053570(Zako *p) {
     case 12:
         if (!(p->flags.h[1] & 1)) {
             Zako_StepSpeedRamp_80056DE4(p, 0, 0, 2);
-            Zako_SetForwardVel_80056220(p, (s16)p->unkA8 >> 3);
+            Zako_SetForwardVel_80056220(p, p->unkA8 >> 3);
             Zako_WalkSnap_80055480(p);
         }
 
@@ -548,7 +548,7 @@ void ZakoAI_Type05_21_31_Spin_80053A3C(Zako *z, s32 spinUp) {
 void ZakoAI_Type05_21_31_Accelerate_80053A8C(Zako *z) {
     s16 speed;
 
-    speed = (u16)z->unkA8 + 0xA;
+    speed = z->unkA8 + 0xA;
     z->unkA8 = speed;
 
     if (speed > 0) {
@@ -573,7 +573,7 @@ void ZakoAI_Type05_21_31_UpdateHitSphere_80053AE0(Zako *z) {
         return;
     }
 
-    z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0xA0, (s16)z->posX, (s16)(z->posY - 0x72), (s16)z->posZ, z->attack, z->collFlags);
+    z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0xA0, z->posX, (z->posY - 0x72), z->posZ, z->attack, z->collFlags);
 }
 
 void Zako_SetVelTowardPlayer_80053B64(Zako *z, s32 speed) {
@@ -598,7 +598,7 @@ void ZakoAI_Type05_21_31_EnterReturnHome_80053BF8(Zako *z) {
 // ZakoAI types 0x05/0x21/0x31 hit check: on contact kind 0xB only a hitter with (attack & 0xFF00) == 0x800 hurts (Zako_TakeHit_80052600 + Zako_PlayHitEffect_80052884); other attack hits spark (Zako_SpawnDeflectSparks_8005746C), SE 0x67, push it back (unkA8 = -0x140) and add 1 to unk8F
 s32 ZakoAI_Type05_21_31_CheckHit_80053C34(Zako *z) {
     if ((z->contact >> 28) == 0xB) {
-        if ((Collision_GetShape_800721D0((u16) z->contact & 0xFFF)->attack & 0xFF00) == 0x800) {
+        if ((Collision_GetShape_800721D0(z->contact & 0xFFF)->attack & 0xFF00) == 0x800) {
             Zako_TakeHit_80052600(z);
             Zako_PlayHitEffect_80052884(z);
             return 1;
@@ -656,10 +656,9 @@ s32 ZakoAI_Type05_21_31_SpotPlayer_80053D08(Zako *z, s32 delayCharge) {
 
 // ZakoAI_Type05_21_31_EnterSpinDown_80053E04 - verified byte-identical
 // ZakoAI types 0x05/0x21/0x31: flags |= 0x1000, state 8 (spin down)
-void ZakoAI_Type05_21_31_EnterSpinDown_80053E04(void *z) {
-    int *ptr = (int *)z;
-    ptr[0x38] = (ptr[0x38] | 0x1000);
-    ((char *)z)[0x80] = 8;
+void ZakoAI_Type05_21_31_EnterSpinDown_80053E04(Zako *z) {
+    z->flags.w |= 0x1000;
+    z->state = 8;
 }
 
 void ZakoAI_Type05_21_31_Init_80053E1C(Zako *z) {
@@ -1022,7 +1021,7 @@ void Zako_UnmarkParentKills_80054A28(s32 *killMask) {
     if (i >= 0) {
         do {
             if (((D_800E6A20_zako[i].flags.w >> 4) & 1) &&
-                ((u32)(D_800E6A20_zako[i].type - 0x68) < 2U)) {
+                ((D_800E6A20_zako[i].type - 0x68) < 2U)) {
                 *killMask &= ~(1 << D_800E6A20_zako[D_800E6A20_zako[i].parent].spawner);
             }
 

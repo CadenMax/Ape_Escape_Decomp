@@ -21,7 +21,7 @@
 extern s16 D_800B38A4_stageStartState;
 extern u16 D_800B38A6_stageStartTimer;
 extern s32 Stage_IsTimed_80097758(void);
-extern void Cd_PlayXA_80011F6C(s32);
+extern s32 Cd_PlayXA_80011F6C(s32 track);
 extern void Hud_ShowCookies_8005E45C(s32);
 extern void Countdown_SetDigit_80098410(s32);
 extern void StageClock_Start_8005DD48(void);
@@ -30,7 +30,7 @@ extern HudPanels D_800F4E70_hudPanels;
 extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
 extern s16 D_800B38A0_leaveStageTimer;
 extern s16 D_800B38A2_leaveStageState;
-extern void Player_WarpToEntrance_80032D58(s32 arg0, s32 arg1, s32 arg2);
+extern s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance);
 extern void Camera_StartLeaveStageShot_8004BC7C(void);
 extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
 extern void Hud_DrawNumber_8005F8AC(s32, s32, s32);
@@ -104,15 +104,15 @@ s32 Transition_StageStartUpdate_80095110(void) {
 
         // fallthrough
     case 1:
-        timer = (s16) D_800B38A6_stageStartTimer;
+        timer = D_800B38A6_stageStartTimer;
         if (timer == 0) {
             Sound_PlaySE_800878D0(7);
             Countdown_SetDigit_80098410(1);
             D_800EC410_game.freezeFlags = 0;
             D_800B38A4_stageStartState = 3;
-        } else if ((s16) (timer % 30) == 0) {
+        } else if ((timer % 30) == 0) {
             Sound_PlaySE_800878D0(6);
-            Countdown_SetDigit_80098410((s16) ((s16) D_800B38A6_stageStartTimer / 30) + 1);
+            Countdown_SetDigit_80098410(((s16) D_800B38A6_stageStartTimer / 30) + 1);
         }
 
         D_800B38A6_stageStartTimer = D_800B38A6_stageStartTimer - 1;
@@ -241,7 +241,7 @@ s32 Transition_LeaveStageInit_8009554C(void) {
     D_800B38A0_leaveStageTimer = 0x50;
     D_800B38A2_leaveStageState = 0;
     D_800EC410_game.freezeFlags = 0;
-    Player_WarpToEntrance_80032D58(1, (s16)D_800EC410_game.room, 1);
+    Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 1);
     Camera_StartLeaveStageShot_8004BC7C();
     return 0;
 }
@@ -249,7 +249,7 @@ s32 Transition_LeaveStageInit_8009554C(void) {
 s32 Transition_LeaveStageUpdate_800955A4(void) {
     s16 timer;
 
-    Player_WarpToEntrance_80032D58(1, (s16)D_800EC410_game.room, 1);
+    Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 1);
 
     switch (D_800B38A2_leaveStageState) {
     case 0:
@@ -265,7 +265,7 @@ s32 Transition_LeaveStageUpdate_800955A4(void) {
         }
         break;
     case 4:
-        Game_Transition_8005D130(0x14, (u16) D_800EC410_game.room, (u16) D_800EC410_game.entrance);
+        Game_Transition_8005D130(0x14, D_800EC410_game.room, D_800EC410_game.entrance);
         break;
     }
 
@@ -353,7 +353,7 @@ s32 Hud_DrawLivesPanel_80095770(void) {
         break;
     case 2:
         D_800F4E70_hudPanels.livesTimer -= 1;
-        if ((s16)D_800F4E70_hudPanels.livesTimer < 0) {
+        if (D_800F4E70_hudPanels.livesTimer < 0) {
             D_800F4E70_hudPanels.livesPhase = 3;
             D_800F4E70_hudPanels.livesTimer = 0x28;
         }

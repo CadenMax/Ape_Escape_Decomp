@@ -60,13 +60,13 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
         SP->h = p->e.s.h;
         SP->clut = t->clut;
         AddPrim(ot, SP);
-        D_80135D28_primCursor += 0x14;
+        D_80135D28_primCursor += sizeof(SPRT);
         p++;
     }
 
     SetDrawMode(D_80135D28_primCursor, 0, 1, t->tpage, 0);
     AddPrim(ot, D_80135D28_primCursor);
-    D_80135D28_primCursor += 0xC;
+    D_80135D28_primCursor += sizeof(DR_MODE);
 }
 
 void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
@@ -102,7 +102,7 @@ void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
         FT->tpage = t->tpage;
         FT->clut = t->clut;
         AddPrim(ot, FT);
-        D_80135D28_primCursor += 0x28;
+        D_80135D28_primCursor += sizeof(POLY_FT4);
         p++;
     }
 }

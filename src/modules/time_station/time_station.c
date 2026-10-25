@@ -29,9 +29,9 @@ extern s16 D_800EC2F8_playerFloorObj;
 
 extern s32 func_8009800C(void);
 extern s32 Cutscene_IsActive_8009B880(void);
-extern s32 Training_IsDone_800979C0(s32);
+extern int Training_IsDone_800979C0(int a0);
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
-extern s32 Save_CountCoins_80084AD4(void);
+extern int Save_CountCoins_80084AD4(void);
 extern s32 Save_RaceFlags_80096590(s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 

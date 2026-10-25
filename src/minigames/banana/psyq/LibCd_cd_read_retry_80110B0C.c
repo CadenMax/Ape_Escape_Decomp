@@ -24,13 +24,13 @@ extern void T_80110A40();
 extern s32 CdSyncCallback_8010DFB4(s32);
 extern s32 CdReadyCallback_8010DFC8(s32);
 extern s32 CdDataCallback_8010E3F8(s32);
-extern s32 CdStatus_8010DE30(void);
+extern u8 CdStatus_8010DE30(void);
 extern s32 VSync(s32);
 extern s32 puts(char *);
-extern s32 CdControlF_8010E118(s32, s32);
+extern s32 CdControlF_8010E118(u8 com, u8 *param);
 extern s32 CdControl_8010DFDC(s32, u8 *, u8 *);
 extern s32 CdLastPos_8010DE60(void);
-extern s32 CdFlush_8010DED8(void);
+extern void CdFlush_8010DED8(void);
 extern s32 CdMode_8010DE40(void);
 extern s32 CdPosToInt_8010E540(s32);
 

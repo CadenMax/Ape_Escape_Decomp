@@ -39,7 +39,7 @@ static inline void *heap_alloc(s32 size) {
                 cur->next = blk;
             }
 
-            return (u8 *)blk + 8;
+            return blk + 1;
         }
 
         cur = next;
@@ -47,6 +47,12 @@ static inline void *heap_alloc(s32 size) {
 
     return 0;
 }
+
+// The packed file header: the unpacked size, then a second word this code does not read.
+typedef struct {
+    s32 size;
+    s32 unk4;
+} PackHdr;
 
 typedef union { s32 i; float f; } ZF;
 u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst) {
@@ -66,7 +72,7 @@ u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst) {
     u8 *buf;
     u8 *rp;
 
-    size = *(s32 *)src;
+    size = ((PackHdr *)src)->size;
 
     if (dst != 0) {
         buf = dst;
@@ -77,7 +83,7 @@ u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst) {
         }
     }
 
-    in = src + 8;
+    in = src + sizeof(PackHdr);
     pos = 0;
     flags = 0;
     bits = 8;

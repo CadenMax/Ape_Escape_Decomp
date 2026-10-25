@@ -21,24 +21,24 @@ extern s16 D_80135E20_loadedModel[2];
 extern Msg D_8012EE60_bxsaruPackEntry[];
 extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
 extern s32 D_80135D04_options;
-extern u8 *D_80135D90_curOt;
-extern u8 *D_80135D94_curOt2;
+extern u32 *D_80135D90_curOt;
+extern u32 *D_80135D94_curOt2;
 extern u16 D_80135D08_gameFlags;
 extern s16 D_80135E4A_notPaused;
-extern u8 *D_80135D50_hudOt;
+extern u32 *D_80135D50_hudOt;
 extern u16 D_80135D00_frameCount;
 extern u16 D_80135D1A_sceneTimer;
 extern Boxer D_80146380_boxers[];
 
-extern void Boxing_DrawScene_801027E0(s32, s32);
-extern void Boxing_DrawHud_80103A20(s32);
+extern void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode);
+extern void Boxing_DrawHud_80103A20(s16 advance);
 extern void Boxing_EmptyStub_80104D08(s32);
 extern void Boxing_StepAnimScript_8010A02C(Boxer *);
 extern void Boxing_DrawParticles_8010C420(s32);
 extern void Boxing_LoadFile_801112FC(void *, void *);
-extern void Boxing_BeginFrame_801135E8(s32);
-extern void ClearOTag(u8 *, s32);
-extern void AddPrims(u8 *, u8 *, u8 *);
+extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
+extern void ClearOTag(u32 *, s32);
+extern void AddPrims(u32 *, u32 *, u32 *);
 extern void Boxing_ApplySoundMode_8011218C(void);
 extern void Boxing_UpdateFight_80114818(void);
 extern void Boxing_CameraOrbit_8010BC14(void);
@@ -92,7 +92,7 @@ s32 func_80118140(void) {
     Boxing_DrawScene_801027E0(D_80135E4A_notPaused, 2);
     Boxing_DrawParticles_8010C420(D_80135E4A_notPaused);
     Boxing_EmptyStub_80104D08(D_80135E4A_notPaused);
-    AddPrims(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xBFC);
+    AddPrims(D_80135D50_hudOt + 4, D_80135D90_curOt, D_80135D90_curOt + 0x2FF);
     return 0;
 }
 
@@ -119,6 +119,6 @@ s32 func_801181D0(void) {
     Boxing_DrawScene_801027E0(1, 4);
     Boxing_EmptyStub_80104D08(1);
     Boxing_DrawHud_80103A20(1);
-    AddPrims(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xBFC);
+    AddPrims(D_80135D50_hudOt + 4, D_80135D90_curOt, D_80135D90_curOt + 0x2FF);
     return 0;
 }

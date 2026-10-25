@@ -34,6 +34,11 @@ typedef volatile s8 vs8;
 typedef volatile s16 vs16;
 typedef volatile s32 vs32;
 
+// offsetof (no <stddef.h> here): a member's byte position, for reaching the struct that holds it
+#ifndef offsetof
+#define offsetof(T, m) ((u32)&((T *)0)->m)
+#endif
+
 /* the game's hand-written 24-bit P_TAG address macros (uses u8/u32 above) */
 #include "tag24.h"
 

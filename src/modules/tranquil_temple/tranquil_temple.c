@@ -174,24 +174,24 @@ extern u8 D_8013F6A0_type2FRingEffect[];
 extern u8 D_800B1FFC_explosionDisc[];
 extern u8 D_800B1D08_ringTemplate1[];
 
-extern void Zako_SetStateAnim_80056E70(Zako *, s32, s32);
+extern void Zako_SetStateAnim_80056E70(Zako *z, u8 state, u8 anim);
 extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void Zako_SpawnType_80056BE4(s32, s32, s32);
-extern void Zako_FacePathPoint_8005868C(Zako *, s32);
+extern Zako *Zako_SpawnType_80056BE4(s16 type, s32 pos, s16 parent);
+extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
 extern void Zako_EmptyStub_80058154(Zako *, s32);
 extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 y);
 extern s32 Math_AngleXZ_80046360(s32 x, s32 z);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_EnableCollision_80051DEC(Zako *);
-extern s32 Zako_FollowPath_800585F0(Zako *, s32, s32, s32);
+extern s32 Zako_FollowPath_800585F0(Zako *z, s16 speed, s8 pingPong, s8 use3D);
 extern void Zako_WalkSnap_80055480(Zako *);
-extern void Zako_SetForwardVel_80056220(Zako *, s32);
-extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
-extern void Zako_WalkOnGround_80056364(Zako *, s32);
+extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
+extern s32 Zako_IsOutsideArea_80055390(Zako *z, s16 margin);
+extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
 extern s16 rcos(s32);
 extern s16 rsin(s32);
-extern void Zako_SpawnEffect_80057524(Zako *, s32, s32, s32, s32);
-extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
+extern void Zako_SpawnEffect_80057524(Zako *z, s16 effectId, s32 dx, s32 dy, s32 dz);
+extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
 // Called through a cast where the bytes need it: calls that pass s16 where it takes s32; calls that pass s32 where it
 // takes s16.
 extern void Zako_AddHitSphereNear_80058240(Zako *, s16, s16, s16, s32, s32, s32);
@@ -203,29 +203,29 @@ extern void Matrix_FromDirXZ_80014824(s16 *, s32);
 extern void Model_PoseBones_800157A0(UnkA *, s32);
 extern void Model_ProjectVerts_80016A80(UnkA *);
 extern void Model_DrawEnvOrLit_80016EDC(UnkElem *, void *, UnkA *);
-extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
-extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
+extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
+extern s32 Zako_SeesPlayer_800567D8(Zako *z, s32 fovDeg, s32 minDot, s16 radius);
 extern void Effect_Spawn_80069918(int, void *);
 extern void VectorNormalSS(s16 *, s16 *);
-extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
 extern void Zako_SetAnimSet_80052154(Zako *, s32);
 extern s32 Collision_GetShape_800721D0(s32);
 extern s32 Zako_TakeDamage_800525C0(Zako *, s32);
 extern void Zako_ApplyKnockback_8005242C(Zako *, s32);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern s32 Zako_FleePlayer_80055C9C(Zako *, s32);
-extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
-extern void Zako_PlaceRandomAroundHome_80056D00(Zako *, s32);
+extern s32 Zako_FleePlayer_80055C9C(Zako *z, s16 speed);
+extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
+extern void Zako_PlaceRandomAroundHome_80056D00(Zako *z, s16 radius);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void Effect_SpawnGlow_8006EDD8(Vec3u *, s32, s32, s32);
 extern s32 Vec_Length_80046638(s32, s32, s32, s32);
-extern void Zako_OrbitPoint_80056258(Zako *, s32, s32, s32, s32);
+extern void Zako_OrbitPoint_80056258(Zako *z, s16 cx, s16 cz, s16 radius, s16 step);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_DropItems_8005218C(Zako *);
 extern s32 Pad_Vibrate_8001418C(s32, s32, s32, Arg *);
-extern void Effect_Break_8006AAC0(RoomObj *, s16, s32);
+extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
 
 void ZakoAI_Type16_UpdateShots_8013DAFC(void);
 
@@ -446,7 +446,7 @@ void ZakoAI_Type16_InitShots_8013D77C(void) {
     Zako_GetAnimTable_800520C8(((Obj *)&D_8013F8B8_type16ShotModel), 0x6D);
     ((Obj *)&D_8013F8B8_type16ShotModel)->animFrame = 0;
     ((Obj *)&D_8013F8B8_type16ShotModel)->unk66 = 3;
-    ((Obj *)&D_8013F8B8_type16ShotModel)->dirY = 0;
+    D_8013F8B8_type16ShotModel.unk62 = 0;
     Zako_AddFrameHook_800575A8(ZakoAI_Type16_UpdateShots_8013DAFC);
 }
 

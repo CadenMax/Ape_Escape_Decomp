@@ -10,8 +10,8 @@ extern s32 D_80140394_padHeld;
 extern s32 D_80140434_padPressed;
 extern s16 D_80179C2C[5]; // [0] and [4] set 0 here; nothing reads the array
 extern void Ski_PlayMenuBGM_8010A094(void);
-extern void Ski_Free_8011F0D4(u8 *);
-extern void Ski_FreeIfSet_8011F198(u8 *);
+extern void Ski_Free_8011F0D4(void *ptr);
+extern void Ski_FreeIfSet_8011F198(void *ptr);
 extern u8 *Ski_LoadFile_8011E4E0(u8 *, s32);
 extern void Ski_ResetOTs_80123760(void);
 extern void Ski_ShowRefPage_80109B60(u8 *, s32);
@@ -19,7 +19,7 @@ extern void Ski_UpdatePads_8011F930(void);
 extern void DrawSync(s32);
 extern void VSync(s32);
 extern s32 Ski_ReadPadButtons_80123710(s32);
-extern void Ski_PlaySE_8011F2E0(s32);
+extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 extern void SetDispMask(s32);
 extern void Ski_ClearFrameBuffers_8011EB8C(s32);
 

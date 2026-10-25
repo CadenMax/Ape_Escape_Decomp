@@ -7,8 +7,8 @@ typedef struct {
 } Obj;
 
 extern void D_80100000_dispVtable();
-extern void ResetGraph_801084F0(s32);
-extern void ClearImage_801089F0(RECT *, s32, s32, s32);
+extern s32 ResetGraph_801084F0(s32 mode);
+extern s32 ClearImage_801089F0(RECT *rect, u8 r, u8 g, u8 b);
 extern void DrawSync_8010886C(s32);
 extern void VSync(s32);
 

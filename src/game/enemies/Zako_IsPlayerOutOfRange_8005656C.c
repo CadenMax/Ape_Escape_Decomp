@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern s32 Zako_IsPlayerOutOfRangeY_8005650C(Zako *, s32);
-extern s32 Player_WithinXZ_80057114(s32, s32, s16);
+extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 radius);
 
 s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius) {
     s32 ret;

@@ -98,7 +98,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern s16 D_800EC2F8_playerFloorObj;
 extern u16 D_800E6A7E_zako0Status;
 
-extern s16 Ground_GetHeight_80043420(s16 x, s16 y, s16 z);
+extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
@@ -106,13 +106,20 @@ extern void SetTransMatrix(MATRIX *);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void memset(void *dst, s32 val, s32 len);
 extern void Effect_SpawnGlow_8006EDD8(Vec4s *p, s32 a, s32 b, s32 c);
-extern s32 Save_ProgressByte_8009648C(s32);
-extern void Cutscene_Request_8009B890(s32);
+extern u32 Save_ProgressByte_8009648C(u32 idx);
+extern void Cutscene_Request_8009B890(u8 scene);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void SpecterLand_Room53Boss_Activate_8013FC74(void);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 // ---- Mechanisms -----------------------------------------------------------
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    DR_TPAGE *tpage;
+    PolyG3 *polyG3;
+} PacketCursor;
 
 s32 Mechanism_DebrisInit_80140D60(void) {
     s32 i;
@@ -160,7 +167,7 @@ void Mechanism_DebrisSpawn_80140D88(Vec4s *p, s32 n) {
 s32 Mechanism_DebrisUpdate_80140F78(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     Room53BossDebris *p;
-    PolyG3 *prim;
+    PacketCursor prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -203,7 +210,7 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
     sp->tri[3].v[2].vx = 0;
     sp->tri[3].v[2].vy = v / 2;
     sp->tri[3].v[2].vz = 0;
-    prim = D_800EC410_game.prim;
+    prim.polyG3 = D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (i = 15; i >= 0; i--) {
@@ -246,24 +253,24 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
             gte_stszotz(&sp->otz);
 
             if ((u32)(sp->otz - 1) < 0xFFF) {
-                setlen(prim, 6);
-                prim->c0 = 0x323C8028;
-                prim->c1 = 0x1E4014;
-                prim->c2 = 0xA1C00;
-                prim->xy0 = sp->sxy[0];
-                prim->xy1 = sp->sxy[1];
-                prim->xy2 = sp->sxy[2];
-                addPrim(&ot[sp->otz], prim);
-                prim++;
-                setlen(prim, 1);
-                ((DR_TPAGE *)prim)->code[0] = 0xE1000220;
-                addPrim(&ot[sp->otz], prim);
-                prim = (PolyG3 *)((DR_TPAGE *)prim + 1);
+                setlen(prim.polyG3, 6);
+                prim.polyG3->c0 = 0x323C8028;
+                prim.polyG3->c1 = 0x1E4014;
+                prim.polyG3->c2 = 0xA1C00;
+                prim.polyG3->xy0 = sp->sxy[0];
+                prim.polyG3->xy1 = sp->sxy[1];
+                prim.polyG3->xy2 = sp->sxy[2];
+                addPrim(&ot[sp->otz], prim.polyG3);
+                prim.polyG3++;
+                setlen(prim.polyG3, 1);
+                prim.tpage->code[0] = 0xE1000220;
+                addPrim(&ot[sp->otz], prim.polyG3);
+                prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
             }
         }
     }
 
-    D_800EC414_gamePrim = (u8 *)prim;
+    D_800EC414_gamePrim = (u8 *)prim.polyG3;
     return 0;
 }
 

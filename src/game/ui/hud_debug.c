@@ -23,7 +23,7 @@ void Hud_DebugBar_8005E038(s32 width) {
     p = D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
-    ((u8 *)p)[3] = 3;
+    setlen(p, 3);
     p->code = 0x60;
     p->y0 = 0xE6;
     p->h = 4;

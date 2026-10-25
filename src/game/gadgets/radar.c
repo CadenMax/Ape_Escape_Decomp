@@ -86,8 +86,8 @@ extern void Gadget_SetShown_8007CD6C(s32);
 extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
 extern void Model_SetFlatColour_80020A40(void *, s32, s32, s32, s32);
 extern void Model_EmitPrims_800180D8(void *, void *, void *);
-extern void Sound_StopSE_80088144(s32, s16);
-extern s16 Sound_PlayLooped_800879B8(s32, s32);
+extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
+extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
 extern void Sound_SetSEPitch_80087D00(s32, s16, s32);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Math_Sqrt_800465A4(s32);
@@ -97,7 +97,7 @@ extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixX(s32, MATRIX *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
@@ -121,7 +121,7 @@ void Radar_UpdateGadget_80099E50(void) {
     s32 n;
     u32 *ot;
     u32 c;
-    u8 *p;
+    Sprt *p;
     Game *g;
 
     if (D_800EC410_game.freezeFlags & 1) {
@@ -150,15 +150,15 @@ void Radar_UpdateGadget_80099E50(void) {
             p = D_800EC410_game.prim;
 
             if (D_800EC410_game.frame % (0x28 - n) < 10) {
-                ((Sprt *)p)->len = 5;
-                ((Sprt *)p)->code = 0xE100023D;
-                ((Sprt *)p)->code2 = 0x67;
-                ((Sprt *)p)->x = ((ProjVertsView *)D_800E7DC0_projVerts)->unk140 - 0xF;
-                ((Sprt *)p)->y = ((ProjVertsView *)D_800E7DC0_projVerts)->unk142 - 0x22;
-                ((Sprt *)p)->uvclut = 0x713740A0;
-                ((Sprt *)p)->wh = 0x200020;
+                p->len = 5;
+                p->code = 0xE100023D;
+                p->code2 = 0x67;
+                p->x = ((ProjVertsView *)D_800E7DC0_projVerts)->unk140 - 0xF;
+                p->y = ((ProjVertsView *)D_800E7DC0_projVerts)->unk142 - 0x22;
+                p->uvclut = 0x713740A0;
+                p->wh = 0x200020;
                 addp(ot, p);
-                p += 0x18;
+                p++;
             }
 
             D_800EC410_game.prim = p;
@@ -246,9 +246,9 @@ s32 Radar_SignalStrength_8009A284(void) {
             continue;
         }
 
-        v.vx = m->posX - D_800EC2A0_player.posX + ((s16)D_800EC2A0_player.dir.vx >> 5);
+        v.vx = m->posX - D_800EC2A0_player.posX + (D_800EC2A0_player.dir.vx >> 5);
         v.vy = 0;
-        v.vz = m->posZ - D_800EC2A0_player.posZ + ((s16)D_800EC2A0_player.dir.vz >> 5);
+        v.vz = m->posZ - D_800EC2A0_player.posZ + (D_800EC2A0_player.dir.vz >> 5);
         d = Math_Sqrt_800465A4(VectorNormalSS(&v, &v));
         dot = (v.vx * D_800F51E0_gadgets.u.radar.dir.vx + v.vz * D_800F51E0_gadgets.u.radar.dir.vz) >> 12;
         cnt++;

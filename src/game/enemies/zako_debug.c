@@ -267,7 +267,7 @@ void Zako_DebugDrawAreas_80058974(void) {
 
         {
         s32 first;
-        pts = (SVECTOR *)m->path;
+        pts = m->path;
         v0.vx = pts[0].vx;
         v0.vy = pts[0].vy;
         v0.vz = pts[0].vz;
@@ -343,7 +343,7 @@ void Zako_DebugDrawBox_800590EC(VECTOR *pos, s32 w, s32 h) {
     gte_stsxy(&sxy[3]);
 
     if ((u32)(otz - 1) < 0xFFF) {
-        p = (PolyF4 *)D_800EC410_game.prim;
+        p = D_800EC410_game.prim;
         idx = D_800EC410_game.bufIdx;
         p->tag.len = 5;
         p->c0 = 0x290000FF;

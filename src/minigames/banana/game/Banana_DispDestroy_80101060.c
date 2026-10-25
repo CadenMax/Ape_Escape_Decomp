@@ -7,7 +7,7 @@ typedef struct {
 
 extern u8 D_80100000_dispVtable[];
 extern void DrawSync_8010886C(s32);
-extern void ResetGraph_801084F0(s32);
+extern s32 ResetGraph_801084F0(s32 mode);
 extern void __builtin_delete(Obj *);
 
 void Banana_DispDestroy_80101060(Obj *obj, s32 flags) {

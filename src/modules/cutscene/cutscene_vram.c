@@ -130,12 +130,12 @@ void Cutscene_DrawSavedVramRects_8013BC18(void) {
         r.x = i << 6;
         SetDrawMove(prim, &r, D_8013C820_savedVramRects[i].x, D_8013C820_savedVramRects[i].y);
         addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, prim);
-        prim += 0x18;
+        prim += sizeof(DR_MOVE);
     }
 
     SetDrawStp(prim, 1);
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, prim);
-    D_800EC410_game.prim = prim + 0xC;
+    D_800EC410_game.prim = prim + sizeof(DR_STP);
 }
 
 // No caller: six 64x256 semi-transparent SPRTs from the D_8013C820_savedVramRects rects with grey fade - 0x7F, then a subtractive full-screen tile of 2 * fade - 0xFF; returns via D_800EC414_gamePrim.

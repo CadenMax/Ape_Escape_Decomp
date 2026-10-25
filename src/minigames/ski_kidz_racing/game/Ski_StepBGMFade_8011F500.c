@@ -3,7 +3,7 @@
 extern s16 D_80140420_bgmFadeStep;
 extern s16 D_80140372_bgmSeq;
 extern u16 D_80140430_bgmVolume;
-extern void Snd_SetSeqVolume_80133C00(s32, s32);
+extern s16 Snd_SetSeqVolume_80133C00(s16 seq, s16 vol);
 
 void Ski_StepBGMFade_8011F500(void) {
     u16 old;

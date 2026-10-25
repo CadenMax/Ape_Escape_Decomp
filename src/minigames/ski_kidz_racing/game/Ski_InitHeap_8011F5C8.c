@@ -23,8 +23,8 @@ void Ski_InitHeap_8011F5C8(void) {
     D_801404B8_heapHead = b;
     D_801404C0_heapHigh = b;
     D_801404BC_heapEnd = (u8 *)0x801E8000;
-    ((s32 *)b)[0] = 0;
-    ((s32 *)b)[1] = 0;
+    *(s32 *)&b->next = 0;
+    b->size = 0;
     D_801404C4_heapHeadPtr = &D_801404B8_heapHead;
 }
 

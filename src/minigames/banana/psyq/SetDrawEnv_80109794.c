@@ -4,10 +4,10 @@
 extern s16 D_8011644C_vramWidth;
 extern s16 D_8011644E_vramHeight;
 extern u32 LibGpu_get_tw_80109D68(RECT *);
-extern u32 LibGpu_get_cs_80109C1C(s32, s32);
-extern u32 LibGpu_get_ce_80109CB4(s32, s32);
-extern u32 LibGpu_get_ofs_80109D4C(s32, s32);
-extern u32 LibGpu_get_mode_80109BFC(s32, s32, u32);
+extern u32 LibGpu_get_cs_80109C1C(s16 x, s16 y);
+extern u32 LibGpu_get_ce_80109CB4(s16 x, s16 y);
+extern u32 LibGpu_get_ofs_80109D4C(u32 x, u32 y);
+extern u32 LibGpu_get_mode_80109BFC(s32 dfe, s32 dtd, s32 tpage);
 
 void SetDrawEnv_80109794(u8 *dr, DRAWENV *env) {
     u32 *p = (u32 *)dr;
@@ -15,7 +15,7 @@ void SetDrawEnv_80109794(u8 *dr, DRAWENV *env) {
     s32 len;
 
     p[1] = LibGpu_get_cs_80109C1C(env->clip.x, env->clip.y);
-    p[2] = LibGpu_get_ce_80109CB4((s16)(env->clip.w + env->clip.x - 1), (s16)(env->clip.y + env->clip.h - 1));
+    p[2] = LibGpu_get_ce_80109CB4((env->clip.w + env->clip.x - 1), (env->clip.y + env->clip.h - 1));
     p[3] = LibGpu_get_ofs_80109D4C(env->ofs[0], env->ofs[1]);
     p[4] = LibGpu_get_mode_80109BFC(env->dfe, env->dtd, env->tpage);
     p[5] = LibGpu_get_tw_80109D68(&env->tw);
@@ -36,5 +36,5 @@ void SetDrawEnv_80109794(u8 *dr, DRAWENV *env) {
         p[len++] = *(u32 *)&rect.w;
     }
 
-    *((u8 *)p + 3) = len - 1;
+    setlen(p, len - 1);
 }

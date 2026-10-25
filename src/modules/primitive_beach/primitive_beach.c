@@ -100,23 +100,23 @@ extern void Camera_GetAimPoint_8004B914(Actor *, s32, DVECTOR *);
 extern void Camera_EaseAt_80047578(Actor *, s32, s32, s32);
 extern void VectorNormalSS(void *, void *);
 extern void Camera_EaseEye_80047484(Actor *, s32, s32, s32);
-extern s32 Zako_PopHitResult_8005830C(Zako *, s32);
+extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
 // Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
-extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s32, s32, s32, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s32, s32, s32);
 extern s16 Zako_Wander_80055DE0(Zako *, s16, s32);
 extern void Zako_WalkSnap_80055480(Zako *);
 extern s32 Player_IsWithinBoxXYZ_80056ECC(Zako *arg0, s32 arg1);
-extern s32 Zako_IsOutsideArea_80055390(Zako *, s32);
-extern s32 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
+extern s32 Zako_IsOutsideArea_80055390(Zako *z, s16 margin);
+extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
 extern void Zako_EmptyStub_80058154(Zako *, s32);
-extern void Zako_MoveTowardHome_80055694(Zako *, s16, s32);
+extern void Zako_MoveTowardHome_80055694(Zako *z, s32 speed, s32 flag);
 extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 r);
 extern s32 rcos(s16);
 extern s32 rsin(s16);
-extern void Zako_SetMoveDir_80055544(Zako *, s16 *, s32, s32);
-extern void Zako_WalkOnGround_80056364(Zako *, s32);
+extern void Zako_SetMoveDir_80055544(Zako *z, s16 *dir, s32 speed, s16 turnFlag);
+extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
 extern s16 Zako_MoveAboveGround_80056400(Zako *, s32);
 extern s32 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, void *arg2);
 extern void *memset(void *dst, s32 val, s32 len);
@@ -126,7 +126,7 @@ extern void Zako_SetTypeModel_80052058(Zako *, s32);
 // Called through a cast where the bytes need it: calls that read an s32 return value.
 extern void Sound_PlaySEAt_80087AF8(s32 arg0, RoomObj *arg1);
 extern s16 TiltPanel_UpdateBox_80092404(Arg0 *, RoomObj *);
-extern void RoomModel_RotateByDir_80091CE4(s32, s32, s32);
+extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
 // ---- Primitive Beach ------------------------------------------------------
 
@@ -180,7 +180,7 @@ void ZakoAI_Type1D_CheckHits_8013D1BC(Zako *z) {
     switch (z->state) {
     case 1:
     case 2:
-        z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x64, (s16)z->posX, (s16)z->posY, (s16)z->posZ, z->attack, z->collFlags);
+        z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x64, z->posX, z->posY, z->posZ, z->attack, z->collFlags);
         // fall through
     default:
         if ((z->contact >> 28) == 0xB) {
@@ -236,8 +236,8 @@ void ZakoAI_Type1D_Wander_8013D2E0(Zako *z) {
     if (((rnd >> 8) & 0x1F) == 0) {
         if (z->unkA8 == 0x14) {
             z->unkA8 = 0x23;
-            z->velX = (u16)z->velX << 1;
-            z->velZ = (u16)z->velZ << 1;
+            z->velX = z->velX << 1;
+            z->velZ = z->velZ << 1;
         } else {
             vx = z->velX;
             vz = z->velZ;
@@ -298,7 +298,7 @@ void ZakoAI_Type1D_Strafe_8013D4AC(Zako *actor) {
         if (Zako_IsOutsideArea_80055390(actor, 0) == 0) {
             actor->posX += vel.vx;
             actor->posZ += vel.vz;
-            actor->posY = (s16)Zako_GetGroundY_80056C78(actor, 0, 0, 0);
+            actor->posY = Zako_GetGroundY_80056C78(actor, 0, 0, 0);
         }
     } else {
         actor->state = 1;
@@ -443,7 +443,7 @@ void ZakoAI_Type0F_HitCheck_8013DA94(Zako *z) {
         return;
     }
 
-    z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x96, (s16)z->posX, (s16) (z->posY - (z->height >> 1)), (s16)z->posZ, z->attack, z->collFlags);
+    z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x96, z->posX, (z->posY - (z->height >> 1)), z->posZ, z->attack, z->collFlags);
 }
 
 void ZakoAI_Type0F_Update_8013DB38(Zako *obj) {
@@ -472,7 +472,7 @@ void ZakoAI_Type0F_Update_8013DB38(Zako *obj) {
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
             obj->velY = 4;
-            obj->hit[0] = ((s32 (*)(Zako *, s32, s16, s16, s16, s16, s16))Zako_AddHitSphereNear_80058240)(obj, 1, obj->posX, obj->posY, obj->posZ, obj->attack, obj->collFlags);
+            obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 1, obj->posX, obj->posY, obj->posZ, obj->attack, obj->collFlags);
         }
         break;
     case 2:
@@ -729,7 +729,7 @@ s32 Mechanism_SquashPairInit_8013E424(Mechanism *e) {
     p2->baseY = p2->sizeY;
     model = p1->model;
     if (model >= 0) {
-        *D_800B4E24_roomModels[model].model |= 0x2000;
+        D_800B4E24_roomModels[model].model->flags |= 0x2000;
     }
 
     if (e->unk14 == 0) {

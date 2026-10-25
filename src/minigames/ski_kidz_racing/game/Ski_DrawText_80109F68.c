@@ -9,21 +9,21 @@ typedef struct {
     s16 clut;                           // SPRT_8 clut
 } Glyph;
 
-extern u8 *D_801403A4_curOt;
+extern u32 *D_801403A4_curOt;
 extern s16 D_80140366_textClut;
 extern s16 D_801403D8_textGlyphCount;
 extern s16 D_801403D0_bufIdx;
 extern Glyph D_80140D30_textGlyphs[][0x80];
-extern void AddPrim(u8 *, Glyph *);
+extern void AddPrim(u32 *, Glyph *);
 
 void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
     s16 x0;
-    u8 *t;
+    u32 *t;
     Glyph *g;
 
     x0 = x;
-    t = D_801403A4_curOt + 0x10F8;
+    t = D_801403A4_curOt + 0x43E;
 
     for (;;) {
         c = *str++;

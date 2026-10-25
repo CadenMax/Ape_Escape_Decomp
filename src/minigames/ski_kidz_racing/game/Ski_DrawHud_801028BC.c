@@ -51,7 +51,7 @@ typedef struct {
     s32 unk10;
 } Box;
 
-extern u8 *D_801403A4_curOt;
+extern u32 *D_801403A4_curOt;
 extern s16 D_80140366_textClut;
 extern s16 D_801403D8_textGlyphCount;
 extern s16 D_801403D0_bufIdx;
@@ -98,7 +98,7 @@ extern u8 D_80140260_strLapTimeRowFmt[];
 extern s16 D_80140490_camRacer __attribute__((section(".data")));
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 
-extern void Ski_DrawPropText_8010147C(s32, s32, u8 *, s32);
+extern void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut);
 extern void AddPrim(void *, void *);
 extern void SetSprt(SubA *);
 extern void SetSemiTrans(SubA *, s32);
@@ -110,11 +110,11 @@ extern u8 *Ski_FormatTime_8010198C(void *);
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
     s16 x0;
-    u8 *t;
+    u32 *t;
     Glyph *g;
 
     x0 = x;
-    t = D_801403A4_curOt + 0x10F8;
+    t = D_801403A4_curOt + 0x43E;
 
     for (;;) {
         c = *str++;
@@ -155,7 +155,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
 
 void Ski_DrawHud_801028BC(s16 active) {
     u8 buf[0x40];
-    u8 *ot;
+    u32 *ot;
     s16 k;
     u8 *p;
     u8 *q;
@@ -176,7 +176,7 @@ void Ski_DrawHud_801028BC(s16 active) {
     s16 col;
     SubA *sp;
 
-    ot = D_801403A4_curOt + 0x10F8;
+    ot = D_801403A4_curOt + 0x43E;
 
     if (active != 0) {
         if (D_8015DA08_messageTimers[0] != 0) {

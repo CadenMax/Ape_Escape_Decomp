@@ -10,20 +10,20 @@ typedef struct {
     s16 unkE;
 } Txt;
 
-extern u8 *D_80135D50_hudOt;
+extern u32 *D_80135D50_hudOt;
 extern s32 D_80135D8C_padPressed;
 extern s16 D_80135E34_menuCursor;
 extern s16 D_80135E36_menuTimer;
 extern Txt D_8012EEC0_roundClockText;
 extern Txt D_8012EED4_trainingTimeText;
-extern void Boxing_DrawFrame_80114F98(RECT *, u8 *, s32);
-extern void Boxing_PlaySE_80112038(s32);
+extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
+extern s16 Boxing_PlaySE_80112038(s16 idx);
 extern void Boxing_DrawMenu_801154EC(u16 *, s32, RECT *);
 extern void Boxing_PrintText_80104BA4(Txt *);
 
-// Draws the menu window (Boxing_DrawFrame_80114F98, all borders) around a rect on the HUD OT (D_80135D50_hudOt + 0x38). Boxing_ModeSelect_8010F348 uses it for the 'No analog controller' box. The same file also holds the menu cursor step (up/down, SE 1, confirm SE 2) and the round and timer text setters.
+// Draws the menu window (Boxing_DrawFrame_80114F98, all borders) around a rect on the HUD OT (D_80135D50_hudOt + 0xE). Boxing_ModeSelect_8010F348 uses it for the 'No analog controller' box. The same file also holds the menu cursor step (up/down, SE 1, confirm SE 2) and the round and timer text setters.
 void Boxing_DrawWindow_80118290(RECT *r) {
-    Boxing_DrawFrame_80114F98(r, D_80135D50_hudOt + 0x38, 0xF);
+    Boxing_DrawFrame_80114F98(r, D_80135D50_hudOt + 0xE, 0xF);
 }
 
 s32 func_801182B8(u16 *tbl, s16 flag) {
@@ -65,7 +65,7 @@ s32 func_801182B8(u16 *tbl, s16 flag) {
     Boxing_DrawMenu_801154EC(tbl, k, &r);
 
     if (flag) {
-        Boxing_DrawFrame_80114F98(&r, D_80135D50_hudOt + 0x38, 0xF);
+        Boxing_DrawFrame_80114F98(&r, D_80135D50_hudOt + 0xE, 0xF);
     }
 
     if (D_80135D8C_padPressed & 0x860) {

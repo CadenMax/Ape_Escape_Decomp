@@ -170,19 +170,19 @@ s32 Card_Request_80010000(s32 op, s32 arg1) {
             return -1;
         }
 
-        MemCardWriteFile(0, D_800A38E0_cardPktName, (void *)D_800E3940_card.pktData, 0, 0x18000);
+        MemCardWriteFile(0, D_800A38E0_cardPktName, D_800E3940_card.pktData, 0, 0x18000);
         break;
     case 14:
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
-        MemCardWriteFile(0, D_800A38E0_cardPktName, (void *)D_800E3940_card.pktData, 0, 0x18000);
+        MemCardWriteFile(0, D_800A38E0_cardPktName, D_800E3940_card.pktData, 0, 0x18000);
         break;
     case 15:
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
         D_800E3940_card.status = 1;
-        MemCardWriteFile(0, D_800A38E0_cardPktName, (void *)D_800E3940_card.pktData, 0, 0x180);
+        MemCardWriteFile(0, D_800A38E0_cardPktName, D_800E3940_card.pktData, 0, 0x180);
         break;
     case 3:
         MemCardSync(0, &info, &info2);
@@ -346,7 +346,7 @@ s32 Card_ClearSlots_80010720(CardFileSlot *slots) {
         ofs = i * 0x7A0;
 
         for (j = 0; j < 0x10; j++) {
-            *((j + ofs) + (u8 *)slots + 0x198) = ((u8 *)&D_800A6CB0_defaultSaveName)[j];
+            *((j + ofs) + (u8 *)slots + offsetof(CardFileSlot, name)) = ((u8 *)&D_800A6CB0_defaultSaveName)[j];
         }
     }
 
@@ -392,7 +392,7 @@ s32 Card_BuildHeader_8001088C(void) {
     memcpy(D_800E1940_cardFile.hdr.title, D_800A39D8_cardTitle, 0x15);
 
     do {
-        p[0x44] = 0;
+        p[offsetof(CardFile, hdr.reserved44)] = 0;
         p--;
     } while (--i >= 0);
 

@@ -310,7 +310,7 @@ extern RideSndLoop D_801434C0_rideLoopSE_50AD;
 extern RideSndLoop D_801434C4_rideLoopSE_50AE;
 extern RideSndLoop D_801434C8_boardSE;
 extern RideCar D_800E7940_rideCar;
-extern s16 D_800B4E70_rideSEPitch[2];
+extern Pair D_800B4E70_rideSEPitch;
 extern s16 D_801434CC_crashed;
 extern s16 D_801434CE_crashPitch;
 extern s16 D_801434D0_crashRoll;
@@ -335,14 +335,14 @@ extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Camera_EaseAt_80047578(Cam *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Cam *, s32, s32, s32);
 extern void Effect_SpawnPuffStill_8006D5C8(SVECTOR *);
-extern s32 Zako_AddHitSphereNear_80058240(Zako *, s32, s16, s16, s16, s32, s32);
+extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
 extern void Obj_PlaySE_80055424(Zako *arg0, s32 arg1);
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern void Zako_EmptyStub_80058154(Zako *, s16);
-extern s32 Zako_SeesPlayer_800567D8(Zako *, s32, s32, s32);
-extern void Zako_ChasePlayer_80055C20(Zako *, s32);
+extern s32 Zako_SeesPlayer_800567D8(Zako *z, s32 fovDeg, s32 minDot, s16 radius);
+extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
 extern s32 rsin(s32);
-extern s32 Zako_PopHitResult_8005830C(Zako *arg0, s32 arg1);
+extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
 extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 // Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
 extern void Zako_WalkToXZ_80055AC0(Zako *, s32, s32, s32);
@@ -350,21 +350,21 @@ extern s32 Save_ProgressByte_8009648C(s32);
 extern s32 Mechanism_GetState_8005BB7C(s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
-extern void Zako_FacePathPoint_8005868C(Zako *, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
 extern void Zako_SpawnType_80056BE4(s32, s32 *, s32);
-extern void Zako_SetStateAnim_80056E70(Zako *, s32, s32);
-extern void Obj_TurnToward_8005687C(Zako *, s16, s16, s32, s32);
+extern void Zako_SetStateAnim_80056E70(Zako *z, u8 state, u8 anim);
+extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
 extern void Zako_SpawnHitEffect_800573C0(Zako *, s32, s32, s32);
-extern void Sound_PlaySE_800878D0(s32);
+extern s32 Sound_PlaySE_800878D0(s32 id);
 extern s32 rcos(s32);
-extern void Zako_StepSpeedRamp_80056DE4(Zako *, s32, s32, s32);
-extern void Zako_StepOrbitAngle_80055A08(Zako *, s32);
+extern s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s16 maxSpeed, s32 accel, s32 decel);
+extern void Zako_StepOrbitAngle_80055A08(Zako *z, s16 speed);
 extern s32 Player_WithinXZ_80057114(s32 x, s32 y, s32 z);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Zako_DropItems_8005218C(Zako *);
-extern s16 Zako_GetGroundY_80056C78(Zako *, s32, s32, s32);
-extern void Zako_SetMoveDir_80055544(Zako *, s16 *, s32, s32);
-extern void Zako_WalkOnGround_80056364(Zako *, s32);
+extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
+extern void Zako_SetMoveDir_80055544(Zako *z, s16 *dir, s32 speed, s16 turnFlag);
+extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
 extern s16 Zako_MoveAboveGround_80056400(Zako *, s32);
 extern void Effect_Spawn_80069918(s32, RoomObj *);
 extern s32 Zako_AddHitSphere_8005815C(s32, s32, s16, s16, s32, s32, s32);
@@ -378,27 +378,27 @@ extern void Model_PoseBones_800157A0(ZakoDebris *, s32);
 extern void Model_ProjectVerts_80016A80(ZakoDebris *);
 extern void Model_DrawEnvOrLit_80016EDC(BigElem *, u8 *, ZakoDebris *);
 extern Obj721D0 *Collision_GetShape_800721D0(int);
-extern s32 RoomObj_Kind13Index_80088A84(void);
-extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
+extern int RoomObj_Kind13Index_80088A84(void);
+extern s32 Sound_ScaleSEVolume_80087C7C(s16 arg0, s16 handle, s16 num, s16 den);
 extern s32 Sound_FindLoopHandle_80088358(s32);
-extern s16 Sound_PlayLoopedAddSlot_80088590(s32 arg0, s32 arg1);
+extern s32 Sound_PlayLoopedAddSlot_80088590(s16 quietStart, s16 sound);
 extern void MulMatrix2(MATRIX *, MATRIX *);
 extern void MulMatrix(MATRIX *, MATRIX *);
 extern void Player_SetRootMatrix_80066E0C(MATRIX *, s32, s32, s32);
 extern s16 RoomObj_AreaMask_80088ACC(RideStepObj *);
 // Called through a cast where the bytes need it: calls that read an s32 return value.
-extern void Sound_StopLoop_800881A8(s32, s32);
+extern s32 Sound_StopLoop_800881A8(s16 sound, s32 handle);
 extern s32 SquareRoot0(s32);
-extern void Sound_SetSEPitch_80087D00(s32, s32, s32);
+extern s32 Sound_SetSEPitch_80087D00(s32 arg0, s16 handle, s16 pitch);
 extern void Camera_Shake_80048A20(s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern void Sound_StopSE_80088144(s32, s32);
+extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
 extern void EventCam_Start_8004D3BC(s32);
 extern s32 Game_PlayerInControl_8005DCA8(Game *);
 extern void Player_Damage_8005E720(s32);
-extern void Cd_PlayXA_80011F6C(s32);
-extern void Sound_SetBGMVolume_80086488(s32, s32);
-extern void Cutscene_Request_8009B890(s32);
+extern s32 Cd_PlayXA_80011F6C(s32 track);
+extern s32 Sound_SetBGMVolume_80086488(s32 mode, s32 vol);
+extern void Cutscene_Request_8009B890(u8 scene);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void Camera_SetAllZonesPersistent_8004BD2C(void);
 extern Eff *Collision_AllocShape_80072280(void);
@@ -824,8 +824,8 @@ void ZakoAI_Type6F_CirclePlayer_8013E05C(Zako *z) {
     rad = (dist + 0x200) % 4096;
     scale = ang + 0x12C;
     ((void (*)(Zako *, s16, s16, s16))Zako_WalkToXZ_80055AC0)(z,
-                  (u16)D_800EC2A0_player.posX + ((rcos(rad) * scale) >> 12),
-                  (u16)D_800EC2A0_player.posZ + ((rsin(rad) * scale) >> 12),
+                  D_800EC2A0_player.posX + ((rcos(rad) * scale) >> 12),
+                  D_800EC2A0_player.posZ + ((rsin(rad) * scale) >> 12),
                   z->unkA8 >> 3);
     Zako_StepOrbitAngle_80055A08(z, 0x10);
     base = z->posY + 0xB4;
@@ -1231,8 +1231,8 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
         actor->unk8F = 0;
         actor->size = 0xA;
         Obj_TurnToward_8005687C(actor,
-                      ((u16) D_800EC2A0_player.posX - (u16) actor->posX),
-                      ((u16) D_800EC2A0_player.posZ - (u16) actor->posZ),
+                      (D_800EC2A0_player.posX - actor->posX),
+                      (D_800EC2A0_player.posZ - actor->posZ),
                       0, 0x1000);
         Obj_PlaySE_80055424(actor, 0xB6);
         actor->flags.w |= 8;
@@ -1395,7 +1395,7 @@ void ZakoAI_Type60_UpdateDebris_8013F618(void) {
             ScaleMatrix(p->boneMats, &scale);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
-            Model_DrawEnvOrLit_80016EDC((BigElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, ((u8 *)&D_800E7DC0_projVerts), p);
+            Model_DrawEnvOrLit_80016EDC((BigElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, p);
         }
     }
 }
@@ -1528,8 +1528,8 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
         D_801434C0_rideLoopSE_50AD.active = 0;
         D_801434C4_rideLoopSE_50AE.handle = -1;
         D_801434C4_rideLoopSE_50AE.active = 0;
-        ((Pair *)&D_800B4E70_rideSEPitch)->prevPitch = 0x1000;
-        ((Pair *)&D_800B4E70_rideSEPitch)->pitch = 0x1000;
+        D_800B4E70_rideSEPitch.prevPitch = 0x1000;
+        D_800B4E70_rideSEPitch.pitch = 0x1000;
         D_800E7940_rideCar.prevDist = 0;
         D_800E7940_rideCar.dist = 0;
     } else {
@@ -1614,7 +1614,7 @@ s32 SpecterLand_RideUpdate_8013FE4C(RideStepObj *o) {
         D_800B4E24_roomModels[o->model].posY = y;
         D_800B4E24_roomModels[o->model].posZ = z;
 
-        if ((*D_800B4E24_roomModels[o->model].model & 0xF) == 3) {
+        if ((D_800B4E24_roomModels[o->model].model->flags & 0xF) == 3) {
             if (o->rideMode != 4) {
                 D_800EC2A0_player.posX = (s16)x;
                 D_800EC2A0_player.posY = (s16)y;
@@ -1697,9 +1697,9 @@ s32 SpecterLand_RideStop_801402D8(EntityA *e, s32 unused) {
 
 // Also zeroes the ride car's offsets, drift, velY and pitch.
 s32 SpecterLand_RideStopSounds_801402F8(void) {
-    ((s32 (*)(s32, s32))Sound_StopLoop_800881A8)(0x50AD, D_801434C0_rideLoopSE_50AD.handle);
+    Sound_StopLoop_800881A8(0x50AD, D_801434C0_rideLoopSE_50AD.handle);
     D_801434C0_rideLoopSE_50AD.active = 0;
-    ((s32 (*)(s32, s32))Sound_StopLoop_800881A8)(0x50AE, D_801434C4_rideLoopSE_50AE.handle);
+    Sound_StopLoop_800881A8(0x50AE, D_801434C4_rideLoopSE_50AE.handle);
     D_801434C4_rideLoopSE_50AE.active = 0;
     D_800E7940_rideCar.offX = 0;
     D_800E7940_rideCar.offY = 0;
@@ -1726,8 +1726,8 @@ s16 SpecterLand_RideRunEmpty_80140374(Entity *e) {
     D_800E7940_rideCar.driftZ = 0;
     D_800E7940_rideCar.pitch = 0;
     D_800E7940_rideCar.prevDist = 0;
-    D_800B4E70_rideSEPitch[0] = 0x1000;
-    D_800B4E70_rideSEPitch[1] = 0x1000;
+    D_800B4E70_rideSEPitch.prevPitch = 0x1000;
+    D_800B4E70_rideSEPitch.pitch = 0x1000;
     return D_801434C0_rideLoopSE_50AD.handle;
 }
 
@@ -1777,21 +1777,21 @@ s32 SpecterLand_RideStep_80140430(RideStepObj *o) {
         n = SquareRoot0((cur->x - nxt->x) * (cur->x - nxt->x) + (cur->y - nxt->y) * (cur->y - nxt->y) +
                           (cur->z - nxt->z) * (cur->z - nxt->z));
         D_800E7940_rideCar.dist = n;
-        ((Pair *)&D_800B4E70_rideSEPitch)->pitch = ((Pair *)&D_800B4E70_rideSEPitch)->prevPitch + (n - D_800E7940_rideCar.prevDist) * 12;
-        if (((Pair *)&D_800B4E70_rideSEPitch)->pitch >= 0x2000) {
-            ((Pair *)&D_800B4E70_rideSEPitch)->pitch = 0x1FFF;
+        D_800B4E70_rideSEPitch.pitch = D_800B4E70_rideSEPitch.prevPitch + (n - D_800E7940_rideCar.prevDist) * 12;
+        if (D_800B4E70_rideSEPitch.pitch >= 0x2000) {
+            D_800B4E70_rideSEPitch.pitch = 0x1FFF;
         }
 
-        if (((Pair *)&D_800B4E70_rideSEPitch)->pitch < 0) {
-            ((Pair *)&D_800B4E70_rideSEPitch)->pitch = 0;
+        if (D_800B4E70_rideSEPitch.pitch < 0) {
+            D_800B4E70_rideSEPitch.pitch = 0;
         }
 
-        if (((Pair *)&D_800B4E70_rideSEPitch)->prevPitch != ((Pair *)&D_800B4E70_rideSEPitch)->pitch) {
-            Sound_SetSEPitch_80087D00(0xAD, D_801434C0_rideLoopSE_50AD.handle, ((Pair *)&D_800B4E70_rideSEPitch)->pitch);
+        if (D_800B4E70_rideSEPitch.prevPitch != D_800B4E70_rideSEPitch.pitch) {
+            Sound_SetSEPitch_80087D00(0xAD, D_801434C0_rideLoopSE_50AD.handle, D_800B4E70_rideSEPitch.pitch);
         }
 
         D_800E7940_rideCar.prevDist = D_800E7940_rideCar.dist;
-        ((Pair *)&D_800B4E70_rideSEPitch)->prevPitch = ((Pair *)&D_800B4E70_rideSEPitch)->pitch;
+        D_800B4E70_rideSEPitch.prevPitch = D_800B4E70_rideSEPitch.pitch;
     }
 
     if (D_800E7940_rideCar.offY < 0) {
@@ -1804,10 +1804,10 @@ s32 SpecterLand_RideStep_80140430(RideStepObj *o) {
 
             if (D_801434C0_rideLoopSE_50AD.active == 0) {
                 D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AD);
-                Sound_SetSEPitch_80087D00(0xAD, D_801434C0_rideLoopSE_50AD.handle, ((Pair *)&D_800B4E70_rideSEPitch)->pitch);
+                Sound_SetSEPitch_80087D00(0xAD, D_801434C0_rideLoopSE_50AD.handle, D_800B4E70_rideSEPitch.pitch);
                 D_801434C0_rideLoopSE_50AD.active = 1;
-                ((Pair *)&D_800B4E70_rideSEPitch)->prevPitch = 0x1000;
-                ((Pair *)&D_800B4E70_rideSEPitch)->pitch = 0x1000;
+                D_800B4E70_rideSEPitch.prevPitch = 0x1000;
+                D_800B4E70_rideSEPitch.pitch = 0x1000;
                 D_800E7940_rideCar.prevDist = 0;
             }
 
@@ -1987,8 +1987,8 @@ s32 Mechanism_RideTripUpdate_80140D18(Ent *e) {
             D_801434C0_rideLoopSE_50AD.active = 1;
             D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AE);
             D_801434C4_rideLoopSE_50AE.active = 1;
-            D_800B4E70_rideSEPitch[0] = 0x1000;
-            D_800B4E70_rideSEPitch[1] = 0x1000;
+            D_800B4E70_rideSEPitch.prevPitch = 0x1000;
+            D_800B4E70_rideSEPitch.pitch = 0x1000;
             D_800E7940_rideCar.prevDist = 0;
             D_800E7940_rideCar.dist = 0;
             e->timer = 0;
@@ -2131,8 +2131,8 @@ s32 Mechanism_RideMountUpdate_801411E8(Arg0 *self) {
                     D_801434C0_rideLoopSE_50AD.active = 1;
                     D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AE);
                     D_801434C4_rideLoopSE_50AE.active = 1;
-                    ((Pair *)&D_800B4E70_rideSEPitch)->prevPitch = 0x1000;
-                    ((Pair *)&D_800B4E70_rideSEPitch)->pitch = 0x1000;
+                    D_800B4E70_rideSEPitch.prevPitch = 0x1000;
+                    D_800B4E70_rideSEPitch.pitch = 0x1000;
                     D_800E7940_rideCar.prevDist = 0;
                     D_800E7940_rideCar.dist = 0;
                     self->timer = 0;
@@ -2185,7 +2185,7 @@ s32 Mechanism_LinkRunInit_8014134C(Mechanism *e) {
 
         while (idx >= 0) {
             n = &((LinkRunInitGlob *)&D_800F4410_gameHi)->mechanisms[idx];
-            obj = &((LinkRunInitGlob *)&D_800F4410_gameHi)->roomObjs[n->roomObj];
+            obj = &D_800F4410_gameHi.roomObjs[n->roomObj];
             model = obj->model;
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0xFFFF;

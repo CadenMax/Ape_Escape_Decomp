@@ -18,7 +18,7 @@ extern char D_80100090_ponponTimName[];
 extern char D_8010009C_leftTimName[];
 extern char D_801000A8_rightTimName[];
 
-extern void Banana_LoadTimFile_80101B8C(char *, s32, s32, s32, s32, s32);
+extern s32 Banana_LoadTimFile_80101B8C(char *name, s16 px, s16 py, s16 cx, s16 cy, RECT *out);
 extern void Banana_DancerReset_801026C0(Obj *);
 extern void SetSemiTrans(void *, s32);
 extern void SetShadeTex(void *, s32);
@@ -102,7 +102,7 @@ void Banana_DancerInit_80102334(Obj *o, s32 x, s32 y) {
             o->off[j].x = 0;
             o->off[j].y = 0;
             p = (POLY_FT4 *)(j * 0x28 + (i * 0xF0 + (s32)o));
-            ((u8 *)p)[3] = 9;
+            setlen(p, 9);
             p->code = 0x2C;
             SetSemiTrans(p, 0);
             SetShadeTex(p, 0);

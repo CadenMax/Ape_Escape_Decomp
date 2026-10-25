@@ -10,15 +10,19 @@ static __inline__ s32 dist2d(s32 x, s32 y) {
     if (x == 0 && y == 0) {
         return 0;
     }
+
     if (x < 0) {
         x = -x;
     }
+
     if (y < 0) {
         y = -y;
     }
+
     if (x < y) {
         return (D_8012D108_hypotTable[(x << 10) / y] * y) >> 10;
     }
+
     return (D_8012D108_hypotTable[(y << 10) / x] * x) >> 10;
 }
 
@@ -35,11 +39,11 @@ typedef struct {
     s16 h;
 } MenuRect;
 
-extern u8 *D_80135D50_hudOt;
+extern u32 *D_80135D50_hudOt;
 extern s32 D_80135D8C_padPressed;
 extern s16 D_80135E34_menuCursor;
 extern s16 D_80135E36_menuTimer;
-extern void func_80114F98(MenuRect *, u8 *, s32);
+extern void func_80114F98(MenuRect *, u32 *, s32);
 extern void func_80112038(s32);
 extern void func_801154EC(u16 *, s32, MenuRect *);
 
@@ -52,33 +56,44 @@ static __inline__ s16 menu_step(u16 *tbl, s16 flag) {
     D_80135E36_menuTimer++;
     old = D_80135E34_menuCursor;
     n = tbl[0];
+
     if (D_80135D8C_padPressed & 0x1000) {
         D_80135E34_menuCursor--;
     }
+
     if (D_80135D8C_padPressed & 0x4000) {
         D_80135E34_menuCursor++;
     }
+
     if (D_80135E34_menuCursor < 0) {
         D_80135E34_menuCursor = 0;
     }
+
     if (D_80135E34_menuCursor >= n) {
         D_80135E34_menuCursor = n - 1;
     }
+
     if (old != D_80135E34_menuCursor) {
         func_80112038(1);
     }
+
     k = -1;
+
     if (*(s32 *)tbl != 1) {
         k = D_80135E36_menuTimer;
     }
+
     func_801154EC(tbl, k, &r);
+
     if (flag) {
-        func_80114F98(&r, D_80135D50_hudOt + 0x38, 0xF);
+        func_80114F98(&r, D_80135D50_hudOt + 0xE, 0xF);
     }
+
     if (D_80135D8C_padPressed & 0x860) {
         func_80112038(2);
         return -1;
     }
+
     return 0;
 }
 
@@ -107,17 +122,17 @@ static __inline__ void draw_number2(s16 n) {
 // (func_80116B00 reads it signed) and defines MINI2_FRAME_STEP_A before the
 // include; other units never see this helper.
 #ifdef MINI2_FRAME_STEP_A
-extern u8 *D_80135D90_curOt;
-extern u8 *D_80135D94_curOt2;
+extern u32 *D_80135D90_curOt;
+extern u32 *D_80135D94_curOt2;
 extern s16 D_80135E4A_notPaused;
 extern void func_801135E8(s32);
-extern void func_80119B08(u8 *, s32);
+extern void func_80119B08(u32 *, s32);
 extern void func_80114818(void);
 extern void func_8010BC14(void);
 extern void func_801027E0(s32, s32);
 extern void func_8010C420(s32);
 extern void func_80104D08(s32);
-extern void func_8011C408(u8 *, u8 *, u8 *);
+extern void func_8011C408(u32 *, u32 *, u32 *);
 
 static __inline__ s32 frame_step_a(void) {
     func_801135E8(1);
@@ -129,7 +144,7 @@ static __inline__ s32 frame_step_a(void) {
     func_801027E0(D_80135E4A_notPaused, 2);
     func_8010C420(D_80135E4A_notPaused);
     func_80104D08(D_80135E4A_notPaused);
-    func_8011C408(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xBFC);
+    func_8011C408(D_80135D50_hudOt + 4, D_80135D90_curOt, D_80135D90_curOt + 0x2FF);
     return 0;
 }
 #endif

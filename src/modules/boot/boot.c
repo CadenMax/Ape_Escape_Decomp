@@ -86,13 +86,13 @@ extern void SetGeomOffset(s32, s32);
 extern void SetDefDrawEnv(MYDRAWENV *, s32, s32, s32, s32);
 extern void SetDefDispEnv(MYDISPENV *, s32, s32, s32, s32);
 extern void DrawOTag(void *);
-extern void Cd_ReadFile_800112E4(s32, void *);
+extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
 extern void Tim_LoadList_80068D70(void *);
 extern s32 Minigame_Run_80011A2C(s32);
 extern void D_80136B70_checkSectors(void);
 extern void Cd_Flush_80012964(s32);
 extern void CdIntToPos(s32, void *);
-extern void Cd_Queue_80012360(s32, void *, void *, s32);
+extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 
 s32 Boot_ShowScreen1_801362A8(void);
 s32 Boot_InitDisplay_80136428(void);
@@ -252,12 +252,12 @@ s32 Boot_InitDisplay_80136428(void) {
 
     draw0 = &D_800EC420_gameDb;
     SetDefDrawEnv(draw0, 0, 0, 0x280, 0x200);
-    draw1 = (MYDRAWENV *)((u8 *)draw0 + 0x4078);
+    draw1 = (MYDRAWENV *)((u8 *)draw0 + sizeof(DB));
     SetDefDrawEnv(draw1, 0, 0, 0x280, 0x200);
-    SetDefDispEnv((MYDISPENV *)((u8 *)draw0 + 0x5C), 0, 0, 0x280, 0x200);
-    SetDefDispEnv((MYDISPENV *)((u8 *)draw1 + 0x5C), 0, 0, 0x280, 0x200);
+    SetDefDispEnv((MYDISPENV *)(draw0 + 1), 0, 0, 0x280, 0x200);
+    SetDefDispEnv((MYDISPENV *)(draw1 + 1), 0, 0, 0x280, 0x200);
 
-    db = (DB *)((u8 *)draw0 - 0x10);
+    db = (DB *)((u8 *)draw0 - offsetof(DB, draw));
     db[1].draw.dtd = 1;
     db[0].draw.dtd = 1;
     db[1].disp.isinter = 1;
@@ -359,7 +359,7 @@ s32 Boot_ShowPadNotice_801366FC(void) {
     DrawSync(0);
 
     VSync(0);
-    Cd_ReadFile_800112E4(0x22, (void *)0x80154000);
+    Cd_ReadFile_800112E4(0x22, 0x80154000);
     Cd_Sync_8001256C(0);
     Tim_LoadList_80068D70((void *)0x80154000);
     DrawSync(0);

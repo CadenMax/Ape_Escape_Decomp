@@ -41,7 +41,7 @@ extern s32 D_800E7DC0_projVerts[];
 extern u16 D_800EC2FE_playerState;
 
 void DashHoop_Draw_80098EAC(void);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern s32 Gadget_CanUse_8007CAA8(s32);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Gadget_SetShown_8007CD6C(s32);

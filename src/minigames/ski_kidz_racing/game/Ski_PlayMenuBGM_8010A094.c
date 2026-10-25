@@ -6,7 +6,7 @@ extern s16 D_80140376_bgmIndex;
 extern void Ski_StopAllSE_8011F424(void);
 extern void VSync(s32);
 extern void Ski_StartLoopSE_80112354(void);
-extern s32 Ski_PlayBGM_8011E9FC(s32);
+extern void Ski_PlayBGM_8011E9FC(s16 bgm);
 extern void SetSprt(Sprt *);
 extern void SetSemiTrans(Sprt *, s32);
 extern void SetShadeTex(Sprt *, s32);

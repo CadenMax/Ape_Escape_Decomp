@@ -112,12 +112,12 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused) {
         do { } while (0);
         p->wh = *(u32 *)&e->w;
         p->uvclut = e->uv | (e->clut << 16);
-        *(u32 *)p = (*(u32 *)p & hm) | (*(u32 *)ot & lm);
+        p->addr = (p->addr & hm) | (*(u32 *)ot & lm);
         *(u32 *)ot = (*(u32 *)ot & hm) | ((u32)p & lm);
         p++;
         // n >> 24 is 0. This keeps n live past the ori (so combine can't merge
         // the lui into it) and gives n a second set, so sched1 doesn't hoist the lui
-        n = (u32)n >> 24;
+        n = n >> 24;
         x = x + (e->w + 2 + n); }
     } else if (ch & 0x200) {
         if ((ch & 0xFF) - 1 < 10U) {

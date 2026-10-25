@@ -46,13 +46,13 @@ extern u16 D_8013AF78_fileListMode;
 extern u8 D_8013C570_charGrid[];
 extern s32 D_800E5548_padRepeat;
 
-extern void CardMenu_SetState_8013784C(s32,s32);
+extern s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode);
 extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern s32 CardMenu_YesNoInput_80139F20(void);
 extern void CardMenu_DrawMainWindow_80139A54(s32);
-extern void CardMenu_DrawBackground_80139A80(void);
+extern s32 CardMenu_DrawBackground_80139A80(void);
 extern u8 *CardMenu_GetDefaultName_8013FD74(void);
-extern void Pause_DrawCursor_800821B0(s32, s32, s32);
+extern u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width);
 extern s32 CardMenu_DrawNameEntryLabels_8013FD80(s16 *shown);
 extern void CardMenu_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY);
 extern s32 CardMenu_DrawIcon_80139484(s32 texture, s32 x, s32 y);
@@ -319,7 +319,7 @@ s32 CardMenu_DrawNameEntry_8013BC84(void) {
     if (D_8013C5CC_charPage < 2) {
         row = D_8013C5C8_gridCursor / 15;
         col = D_8013C5C8_gridCursor % 15;
-        x = col * 16 + (s16)(col / 5) * 20 + 0x32;
+        x = col * 16 + (col / 5) * 20 + 0x32;
         y = row * 20 + 0x3E;
     } else {
         row = D_8013C5C8_gridCursor / 11;
@@ -448,9 +448,9 @@ s32 CardMenu_DrawNameEntry_8013BC84(void) {
     CardMenu_DrawIcon_80139484(6, 0x10F, 0xD0);
 
     setlen(D_800EC410_game.prim, 1);
-    ((u32 *)D_800EC410_game.prim)[1] = 0xE1000217;
+    ((DR_TPAGE *)D_800EC410_game.prim)->code[0] = 0xE1000217;
     LINK_PRIM();
-    D_800EC410_game.prim += 8;
+    D_800EC410_game.prim += sizeof(DR_TPAGE);
 
     CardMenu_DrawMainWindow_80139A54(3);
     CardMenu_DrawBackground_80139A80();

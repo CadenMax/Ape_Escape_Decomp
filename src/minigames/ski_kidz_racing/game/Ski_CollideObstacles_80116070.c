@@ -3,7 +3,7 @@
 extern s32 *D_80140440_courseData;
 extern s16 D_8013906C_sinTable[];
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
-extern s32 Ski_Atan2_8011DD7C(s32, s32);
+extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
 
 s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out) {
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
@@ -146,7 +146,7 @@ s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out)
                 }
 
                 {
-                    s16 a = (s16)Ski_Atan2_8011DD7C((((px << 10) - vx) >> 10) - x0, (((pz << 10) - vz) >> 10) - z0) >> 2;
+                    s16 a = Ski_Atan2_8011DD7C((((px << 10) - vx) >> 10) - x0, (((pz << 10) - vz) >> 10) - z0) >> 2;
                     rz = D_8013906C_sinTable[a & 0x3FF] * 4;
                     hit = 1;
                     rx = D_8013906C_sinTable[(a + 0x100) & 0x3FF] * 4;

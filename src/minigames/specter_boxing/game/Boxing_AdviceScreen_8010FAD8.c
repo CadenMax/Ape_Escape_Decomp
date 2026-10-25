@@ -22,7 +22,7 @@ typedef struct {
 } Prim;
 
 extern s32 *D_80135D48_models;
-extern u8 *D_80135D50_hudOt;
+extern u32 *D_80135D50_hudOt;
 extern s16 D_80135D98_bufIdx;
 extern s16 D_80135D1A_sceneTimer;
 extern s16 D_80135D00_frameCount;
@@ -31,7 +31,7 @@ extern u16 D_80135D0A_playerFlags;
 extern s32 D_80135D20_padHeld;
 extern s16 D_80135DC2_bgmIndex;
 extern s16 D_80135DCC_bgmVolume;
-extern u8 *D_80135D90_curOt;
+extern u32 *D_80135D90_curOt;
 extern Prim *D_80135D28_primCursor;
 extern SVECTOR D_80135D40_camRot;
 extern s32 D_80135D8C_padPressed;
@@ -39,7 +39,7 @@ extern s32 D_80135D8C_padPressed;
 extern u8 D_80159FA0_boxerModelCopies[];
 extern DRAWENV D_8016A4D0_drawEnvs[];
 extern Boxer D_80146380_boxers[];
-extern u8 D_801473D0_hudOts[];
+extern u32 D_801473D0_hudOts[][0x10];
 extern s8 *D_8012D0E8_adviceDemoScripts[];
 extern u8 *D_8012D034_adviceText[];
 extern u8 D_8012F478_pressToReturnText[];
@@ -54,21 +54,21 @@ extern void Boxing_ClearOTs_80117EC4(void);
 extern void SetDispMask(s32);
 extern void DrawSync(s32);
 extern void VSync(s32);
-extern void Boxing_PlayBgm_8011187C(s32);
-extern void Boxing_FadeOutBgm_801121B4(s32);
-extern void Boxing_BeginFrame_801135E8(s32);
+extern void Boxing_PlayBgm_8011187C(s16 idx);
+extern void Boxing_FadeOutBgm_801121B4(s16 frames);
+extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
 extern void ClearOTag(void *, s32);
-extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
+extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
 extern void Boxing_DrawBackdrop_8010CCCC(void);
 extern void Boxing_PrintText_80104BA4(u8 *);
-extern void Boxing_DrawArrows_80115334(RECT *, u8 *, s32);
+extern void Boxing_DrawArrows_80115334(RECT *, u32 *, s32);
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void Boxing_UpdateBoxer_80108468(Boxer *);
-extern void Boxing_DrawBoxer_80101620(Boxer *, s32, MATRIX *, u8 *, s32, s32);
-extern void Boxing_DrawModel_80104818(u8 *, MATRIX *, u8 *, s32);
-extern void AddPrim(u8 *, void *);
-extern void AddPrims(u8 *, u8 *, u8 *);
-extern void Boxing_PlaySE_80112038(s32);
+extern void Boxing_DrawBoxer_80101620(Boxer *, s32, MATRIX *, u32 *, s32, s32);
+extern void Boxing_DrawModel_80104818(u8 *, MATRIX *, u32 *, s32);
+extern void AddPrim(u32 *, void *);
+extern void AddPrims(u32 *, u32 *, u32 *);
+extern s16 Boxing_PlaySE_80112038(s16 idx);
 
 void Boxing_AdviceScreen_8010FAD8(void) {
     Spr spr[2];
@@ -114,7 +114,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     Boxing_ResetRound_8010A19C();
     D_80146380_boxers[0].z = -0x20;
     Boxing_ClearOTs_80117EC4();
-    D_80135D50_hudOt = D_801473D0_hudOts;
+    D_80135D50_hudOt = D_801473D0_hudOts[0];
     mark = 0;
     cnt = 0;
     D_80135D98_bufIdx = 0;
@@ -151,7 +151,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
         Boxing_PrintText_80104BA4(D_8012F478_pressToReturnText);
         Boxing_PrintText_80104BA4(D_8012D034_adviceText[sel]);
         p = D_80135D28_primCursor;
-        Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x34, 0xA8, 0xE1, 0x20);
+        Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0xD, 0xA8, 0xE1, 0x20);
         p->w = 0x12;
 
         if (D_80135D00_frameCount & 0x10) {
@@ -163,11 +163,11 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             box.y = 0x31;
             box.w = 0xC;
             box.h = 0x10;
-            Boxing_DrawArrows_80115334(&box, D_80135D50_hudOt + 0x34, 3);
+            Boxing_DrawArrows_80115334(&box, D_80135D50_hudOt + 0xD, 3);
         }
 
         if (mark != 0 && ((D_80135D00_frameCount - mark) & 0x18)) {
-            Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x34, 0x2D, 0x90, 0x1F);
+            Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0xD, 0x2D, 0x90, 0x1F);
         }
 
         D_80135D40_camRot.vx = 0x240;
@@ -235,9 +235,9 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             Boxing_DrawModel_80104818(bufs[i], &m, D_80135D90_curOt, 0);
         }
 
-        AddPrim(D_80135D50_hudOt + 0x10, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
-        AddPrims(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xFFC);
-        AddPrim(D_80135D50_hudOt + 0x10, &spr[D_80135D98_bufIdx]);
+        AddPrim(D_80135D50_hudOt + 4, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
+        AddPrims(D_80135D50_hudOt + 4, D_80135D90_curOt, D_80135D90_curOt + 0x3FF);
+        AddPrim(D_80135D50_hudOt + 4, &spr[D_80135D98_bufIdx]);
         i = sel;
 
         if (D_80135D8C_padPressed & 0x8000) {

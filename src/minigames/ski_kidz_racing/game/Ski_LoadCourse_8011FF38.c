@@ -17,14 +17,14 @@ extern s16 D_8014039C_courseMapW __attribute__((section(".data")));
 extern u16 D_80140390_courseMapH __attribute__((section(".data")));
 extern u8 D_80139A64_courseGrdNames[];
 extern u8 D_80139A04_courseBinNames[];
-extern void Ski_PlayBGM_8011E9FC(s32);
-extern void Ski_Free_8011F0D4(u8 *);
-extern void Ski_FreeIfSet_8011F198(u8 *);
+extern void Ski_PlayBGM_8011E9FC(s16 bgm);
+extern void Ski_Free_8011F0D4(void *ptr);
+extern void Ski_FreeIfSet_8011F198(void *ptr);
 extern u8 *Ski_LoadFile_8011E4E0(u8 *, s32);
-extern void Ski_BuildTerrain_80119268(u8 *, s32, s32);
+extern void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag);
 extern void Ski_LoadTim_8011EC00(u8 *, s32, s32, s32, s32);
 extern void VSync(s32);
-extern void Ski_InitCourseData_8011A034(s32);
+extern void Ski_InitCourseData_8011A034(s16 idx);
 
 void Ski_LoadCourse_8011FF38(s16 course, s16 alt) {
     s32 base;
@@ -59,7 +59,7 @@ void Ski_LoadCourse_8011FF38(s16 course, s16 alt) {
         }
 
         m = Ski_LoadFile_8011E4E0(&D_80139A64_courseGrdNames[D_8014043A_course * 16], 0);
-        Ski_BuildTerrain_80119268(m, D_8014043A_course, (s16)off);
+        Ski_BuildTerrain_80119268(m, D_8014043A_course, off);
         Ski_LoadTim_8011EC00(m + ((Hdr *)m)->timOfs, -1, -1, -1, -1);
         D_8014039C_courseMapW = D_801403E8_timImageW * 4;
         D_80140390_courseMapH = D_801403DA_timImageH;

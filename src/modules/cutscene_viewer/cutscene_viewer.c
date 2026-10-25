@@ -47,8 +47,8 @@ extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 extern void Load_StartList_80011194(s32);
-extern void Gfx_ResetScreen_8005BF10(void);
-extern void Room_Enter_80031B80(s32, s32);
+extern s32 Gfx_ResetScreen_8005BF10(void);
+extern s32 Room_Enter_80031B80(s32 room, s32 entrance);
 extern void Cutscene_Request_8009B890(s32);
 extern void Cutscene_UpdateInGame_8009B8DC(void);
 extern s32 Cutscene_IsActive_8009B880(void);
@@ -230,11 +230,11 @@ s32 CutsceneViewer_Play_80146500(void) {
 
         Cd_Manage_800125B8();
         DrawSync(0);
-        t = D_800EC410_game.bufIdx * 0x4078;
-        p1 = (u8 *)&D_800EC410_game + 0x10;
-        p2 = (u8 *)&D_800EC410_game + 0x6C;
-        p3 = (u8 *)&D_800EC410_game + 0x4080;
-        Gfx_QueueFlip_8005DF10(t + p1, t + p2, (s32)D_800EC410_game.ot + 0x3FFC, t + p3);
+        t = D_800EC410_game.bufIdx * sizeof(DrawBuffer);
+        p1 = (u8 *)&D_800EC410_game + offsetof(Game, db);
+        p2 = (u8 *)&D_800EC410_game + offsetof(Game, db[0].disp);
+        p3 = (u8 *)&D_800EC410_game + offsetof(Game, db[0].otTerm);
+        Gfx_QueueFlip_8005DF10(t + p1, t + p2, (s32)&D_800EC410_game.ot[0xFFF], t + p3);
     }
 
     D_80146770_state = 0;
@@ -257,7 +257,7 @@ void CutsceneViewer_DrawText_8014666C(u8 *str, s32 x, s32 y, s32 clutY) {
         sprt->v0 = c & 0xF0;
         sprt->clut = ((clutY + 0x100) << 6) | 0x1B;
         addPrim24(ot, prim);
-        prim += 0x10;
+        prim += sizeof(SPRT_16);
         str++;
         x += D_801469D0_glyphWidths[c];
     }

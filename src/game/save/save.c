@@ -134,19 +134,19 @@ extern s16 D_800B397C_trainingReturnRoom;
 extern u8 D_800B3980_trainingBits[];
 
 extern void Save_ClearCoins_80084990(void);
-extern u16 Save_CountCoins_80084AD4(void);
+extern int Save_CountCoins_80084AD4(void);
 extern s32 Save_RoomCoinTaken_800849D4(s32);
-extern void Mechanisms_SaveRoomStates_8005AE18(void);
-extern void Mechanisms_WriteSaveProgress_8005B4A0(void);
-extern void Mechanisms_ClearSavedStates_8005ADB0(void);
+extern s32 Mechanisms_SaveRoomStates_8005AE18(void);
+extern s32 Mechanisms_WriteSaveProgress_8005B4A0(void);
+extern s32 Mechanisms_ClearSavedStates_8005ADB0(void);
 extern s32 Sound_GetVolume_8008658C(void *);
 extern void Sound_SetVolume_800863BC(SoundVolumes);
-extern void Sound_Reset_80086220(void);
-extern void Gadget_Switch_8007ACC4(s32, s32);
+extern int Sound_Reset_80086220(void);
+extern s32 Gadget_Switch_8007ACC4(s32 a, s32 b);
 extern void Gadget_Give_8007B3B8(s32);
 extern s32 Room_Kind_80010CA4(s32);
 extern s32 Room_Stage_80010CC0(s32);
-extern void Monkeys_ClearSavedStates_8003319C(void);
+extern s32 Monkeys_ClearSavedStates_8003319C(void);
 extern void Monkeys_SaveStates_800334E8(void);
 extern void Items_ClearCollected_80084894(void);
 extern void Items_StoreCollected_800848BC(void);
@@ -293,7 +293,7 @@ s32 Save_PackHeader_80095E24(void) {
     Sound_GetVolume_8008658C(&t);
     m = 0xFF0000;
     D_800E00D8_save.options |= (t.a << 16) & m;
-    D_800E00D8_save.options |= (u8)t.b << 24;
+    D_800E00D8_save.options |= t.b << 24;
 
     if (D_800EC410_game.stereo != 0) {
         D_800E00D8_save.options |= 1;
@@ -455,7 +455,7 @@ void** Save_GetCoinTable_800963C8(void) {
 
 s32 Save_SetFlag_800963D4(s32 flag) {
     s32 *ptr = D_800DFD80_saveFlags;
-    ptr[(s32)(flag << 11) >> 16] |= 1 << (flag & 0x1F);
+    ptr[(flag << 11) >> 16] |= 1 << (flag & 0x1F);
     return 0;
 }
 
@@ -557,7 +557,7 @@ s32 Save_StageStatus_80096660(s32 level) {
 }
 
 s32 Save_BestTime_80096694(s32 level) {
-    if ((u32)(level - 0x18) < 6U) {
+    if ((level - 0x18) < 6U) {
         return D_800DFE60_specterLandBestTime;
     }
 
@@ -582,7 +582,7 @@ s32 Save_StoreStageStatus_80096718(s32 level) {
         return 0;
     }
 
-    if ((u32)(level - 0x18) < 6U) {
+    if ((level - 0x18) < 6U) {
         D_800DFD48_specterLandStatus = D_800EC410_game.clearStatus;
     } else {
         D_800DFD30_stageStatus[level] = D_800EC410_game.clearStatus;
@@ -853,14 +853,14 @@ s32 Monkey_RoomCaughtCheck_80097534(s32 *outCount) {
     count = 0;
 
     for (i = 0; i < 8; i++) {
-        if ((u32) (D_800E55C0_monkeys[i].state - 2) < 2U) {
+        if ((D_800E55C0_monkeys[i].state - 2) < 2U) {
             count++;
         }
     }
 
     *outCount = count;
     idx = D_800EC410_game.room - Stage_FirstRoom_8009772C(Room_Stage_80010CC0(D_800EC410_game.room));
-    return count >= (s32) D_800E00A0_roomMonkeyCounts[idx];
+    return count >= D_800E00A0_roomMonkeyCounts[idx];
 }
 
 // Was globalLamp_MonkeyDetect, after the Archipelago randomiser's labels for the two addresses it
@@ -882,10 +882,10 @@ s32 Stage_CountCaughtMonkeys_800975E4(void) {
     count = 0;
     base = Stage_FirstRoom_8009772C(Room_Stage_80010CC0(D_800EC410_game.room));
 
-    for (i = 0; i < (s32) D_800EC410_game.roomCount; i++) {
+    for (i = 0; i < D_800EC410_game.roomCount; i++) {
         if (D_800EC410_game.room == base + i) {
             for (j = 0; j < 8; j++) {
-                if ((u32) (D_800E55C0_monkeys[j].state - 2) < 2U) {
+                if ((D_800E55C0_monkeys[j].state - 2) < 2U) {
                     count++;
                 }
             }
@@ -893,7 +893,7 @@ s32 Stage_CountCaughtMonkeys_800975E4(void) {
             states = (u8 *)Room_MonkeyStates_80097F68(base + i, monkeyCount);
 
             for (j = 0; j < 8; j++) {
-                if ((u32) (states[j] - 2) < 2U) {
+                if ((states[j] - 2) < 2U) {
                     count++;
                 }
             }
@@ -1011,7 +1011,7 @@ s32 Training_Complete_80097900(void) {
 int Training_IsDone_800979C0(int a0) {
     unsigned int t = 1u;
     t <<= a0;
-    t &= (unsigned int)D_800DFE8C_trainingDone;
+    t &= D_800DFE8C_trainingDone;
     return t != 0;
 }
 
@@ -1271,7 +1271,7 @@ s32 Save_StageCoins_80098090(s32 level) {
 
     tbl = (LevelEntry *)0x80102400;
 
-    if ((u32)(level - 0x18) < 6U) {
+    if ((level - 0x18) < 6U) {
         start = Stage_FirstRoom_8009772C(0x18);
         total = tbl[0x18].roomCount;
 

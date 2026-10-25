@@ -26,8 +26,8 @@ extern u8 D_801398BC_rankDownStr[];
 extern u8 D_80140284_banner4[];
 extern s16 Ski_CompareRacers_80101F3C(SkiRacer *, SkiRacer *);
 extern s16 Ski_CompareTime_8011ED9C(P2 *, P2 *);
-extern void Ski_PlaySE_8011F2E0(s32);
-extern void Ski_PlayPlayerSE_8011E8FC(s32, s32);
+extern s16 Ski_PlaySE_8011F2E0(s16 idx);
+extern void Ski_PlayPlayerSE_8011E8FC(s16 idx, s16 se);
 extern void Ski_ShowMessage_80101A6C(s16, u8 *, s16, s16);
 
 static inline void ins(s16 i, s16 j) {

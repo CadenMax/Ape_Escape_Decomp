@@ -225,15 +225,18 @@ typedef struct IdleAnim {
     s32 states;                         // 0x04 state table (PlayerAnimSet.states)
     s32 transitions;                    // 0x08 transition list (PlayerAnimSet.transitions)
     s32 script;                         // 0x0C state script (PlayerAnimSet.script)
-    s8 pad10[0x24 - 0x10];
-    MATRIX *boneMats;                   // 0x24 object +0x14: MATRIX * per bone
-    s8 pad28[0x34 - 0x28];
-    s32 posX;                           // 0x34 object +0x24: position x (Spike's)
-    s32 posY;                           // 0x38 object +0x28
-    s32 posZ;                           // 0x3C object +0x2C
-    s8 pad40[0x6C - 0x40];
-    s16 animFrame;                      // 0x6C object +0x5C: animation frame (Spike's)
-    s8 pad6E[0x80 - 0x6E];
+    struct {                            // 0x10 the object the frames are posed and drawn through (its words as Player's)
+        s8 pad0[0x14];
+        MATRIX *boneMats;               // 0x24 object +0x14: MATRIX * per bone
+        s8 pad18[0x24 - 0x18];
+        s32 posX;                       // 0x34 object +0x24: position x (Spike's)
+        s32 posY;                       // 0x38 object +0x28
+        s32 posZ;                       // 0x3C object +0x2C
+        s8 pad30[0x5C - 0x30];
+        s16 animFrame;                  // 0x6C object +0x5C: animation frame (Spike's)
+        s8 pad5E[0x70 - 0x5E];
+    } obj;
+
     s32 file;                           // 0x80 the 0xA000-byte buffer the idle animation file is read into
     u8 pad84[2];
     s16 variant;                        // 0x86 idle animation variant 0-7 (also Game.lastIdleAnim)
@@ -316,15 +319,15 @@ extern s16 D_800EC3A0_playerFlyTimer;
 extern s32 D_800E5538_padHeld;
 
 extern int abs(int);
-extern u8 *Mem_Smalloc_8008C17C();
+extern u8 *Mem_Smalloc_8008C17C(s32 size);
 extern void Cd_FilePos_80012C0C(CdFile *arg0, u16 arg1);
 extern s32 CdPosToInt(CdFile *arg0);
 extern void CdIntToPos(s32, u8 *);
-extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, s32 arg3);
+extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 extern void Mem_Sfree_8008C144(void *);
 extern void Player_SetIdleAnim_80032AFC(s32);
 extern s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, void *p);
-extern CollisionShape *Collision_GetShape_800721D0(s32);
+extern CollisionShape *Collision_GetShape_800721D0(s16 id);
 extern s32 Game_NoQuitPending_8005DD14(void);
 extern void func_80142808(void);
 extern void Capture_Update_8007C300(void);
@@ -338,13 +341,13 @@ extern void Matrix_FromDirXZ_80014824(void *, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Player_SwimBoostWake_8006BF70(void);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
-extern void Player_StartHurtEffect_8006C348(s32);
+extern void Player_StartHurtEffect_8006C348(int kind);
 extern void Camera_ExitLook_80048450(void);
 extern s32 Gadget_Switch_8007ACC4(s32, s32);
 extern void Player_SpawnPuff_8006B76C(void);
 extern void memset(void *, s32, s32);
 extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern void Cd_PlayXA_80011F6C(s32);
+extern s32 Cd_PlayXA_80011F6C(s32 track);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Anim_BlendFrames_80014FC0(Player *, s32, s32, s32);
 extern s32 Anim_FramePtr_80015260(Player *, s32);
@@ -360,9 +363,9 @@ extern void SetTransMatrix(s32 *);
 extern void Model_WobbleBelowWater_8001F454(s32 *, s32, s32);
 extern void Model_EnvMapUVs_80016BB4(Player *);
 extern void Model_DrawEnvMap_8001CE74(OtBuf *, s32 *, Player *);
-extern void Effect_DrawTexturedSphere_8006E614(SVECTOR *, s32, s32, s32);
-extern void Light_SetMode_80015D78(s32, s32, s32, s32);
-extern u8 Math_StepToward_800463C4(s32, s32, s32);
+extern void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 color);
+extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
+extern s32 Math_StepToward_800463C4(s32 cur, s32 target, s32 step);
 extern void Model_Draw_80017CF4(void *, void *, void *);
 extern void Gadget_StopSounds_8007A1E0(s32);
 extern void Model_ProjectRigid_800161E0(void *, void *, s32 *);
@@ -377,7 +380,7 @@ extern void MagicPunch_Update_8007A574(void);
 extern void Propeller_Update_8009B2A0(void);
 extern void Radar_UpdateGadget_80099E50(void);
 extern void EmptyStub_8005E030(s32, s32);
-extern void Shadow_Draw_8001F624(void *, s32, s32, s32);
+extern void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot);
 extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern s32 Collision_QuerySurface_80078CFC(s32 a, Box *b, SVECTOR *c);
 extern void Gadget_SpawnHitSpheres_8007C4C8(void *, s32, s32, s32);
@@ -438,7 +441,7 @@ void Player_SwimSound_80068C20(void);
 // (D_800EC2A0_player.contact >> 28) is 8 (a monkey in the net) and Game_NoQuitPending_8005DD14() agrees, it reports a
 // capture: exit reason 16 (0x21 in room 0x57).
 void Player_Update_800607E0(void) {
-    PlayerScratch *sc = (PlayerScratch *)0x1F800000;
+    PlayerScratch *sc = &D_1F800000_scratchpad;
     SVECTOR sv10;
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     VECTOR pad18;
@@ -482,7 +485,7 @@ void Player_Update_800607E0(void) {
                     s28.dest = D_800B4E30_idleAnim->file;
                     s28.count = 0x14;
                     Cd_Queue_80012360(2, &s28, D_800E3950_cd.result, 0);
-                    Cd_Queue_80012360(0x20, &s28, D_800E3950_cd.result, (s32)&D_800EC2A0_player.idleAnimReady);
+                    Cd_Queue_80012360(0x20, &s28, D_800E3950_cd.result, &D_800EC2A0_player.idleAnimReady);
                     D_800EC2A0_player.idleAnimQueued = 1;
                     Game_Transition_8005D130(3, 0, 0);
                     D_800E3950_cd.loadPhase = 0;
@@ -574,9 +577,9 @@ void Player_Update_800607E0(void) {
         D_800EC2A0_player.notInPit = 1;
     }
 
-    if (((u32)D_800EC2A0_player.contact >> 28) == 8) {
+    if ((D_800EC2A0_player.contact >> 28) == 8) {
         SVECTOR s28;
-        ShapePosLow *t = (ShapePosLow *)Collision_GetShape_800721D0((s16)D_800EC2A0_player.contact);
+        ShapePosLow *t = (ShapePosLow *)Collision_GetShape_800721D0(D_800EC2A0_player.contact);
         s28.vx = t->x;
         s28.vy = t->y - 0x80;
         s28.vz = t->z;
@@ -748,11 +751,11 @@ void Player_Update_800607E0(void) {
         } else if ((u16)(D_800EC2A0_player.state - 0x46) < 2) {
             s32 t = D_800F4E70_hudPanels.oxygen - 1;
             if (t < 0x96) {
-                if (D_800EC410_game.frame == (u32)D_800EC410_game.frame / 10 * 10) {
+                if (D_800EC410_game.frame == D_800EC410_game.frame / 10 * 10) {
                     Sound_PlaySE_800878D0(0x23);
                 }
             } else if (t < 0x12C) {
-                if (D_800EC410_game.frame == (u32)D_800EC410_game.frame / 25 * 25) {
+                if (D_800EC410_game.frame == D_800EC410_game.frame / 25 * 25) {
                     Sound_PlaySE_800878D0(0x23);
                 }
             }
@@ -1626,7 +1629,7 @@ void Player_Draw_80063688(void) {
                 w->colour[2] = Math_StepToward_800463C4(w->colour[2], w->colourTarget[2], 4);
             }
 
-            Model_Draw_80017CF4((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, w);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, w);
             Light_SetMode_80015D78(3, 0, 0, 0);
         }
     }
@@ -1639,7 +1642,7 @@ void Player_Draw_80063688(void) {
         }
     } else if (Player_IsSwimming_80068BDC() != 0) {
         Model_ProjectRigid_800161E0(&D_800EC1A0_waterNetModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
-        Model_Draw_80017CF4((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC1A0_waterNetModel);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC1A0_waterNetModel);
 
         if (D_800E6990_cameraCtl.lookMode != 1 && (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400) &&
             D_800EC388_playerCookies > 0 && D_800F52A0_swimShotTimer == 0) {
@@ -1663,7 +1666,7 @@ void Player_Draw_80063688(void) {
         default:
             e = &D_800EC120_gadgetModels[D_800EC392_heldGadget];
             Model_ProjectRigid_800161E0(e, &D_800E9D20_boneMats[e->model->bone], D_800E7DC0_projVerts);
-            Model_Draw_80017CF4((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
             break;
         case 4:
             DashHoop_Update_800987C0();
@@ -1759,7 +1762,7 @@ void Player_TryLedgeGrab_80063F24(void) {
         return;
     }
 
-    if (D_800EC2A0_player.posY >= (s16)Ground_GetHeight_80043420(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ)) {
+    if (D_800EC2A0_player.posY >= Ground_GetHeight_80043420(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ)) {
         return;
     }
 
@@ -1835,7 +1838,7 @@ void Player_TryLedgeGrab_80063F24(void) {
 // the held gadget's own table (D_800F4EA0_playerAnimSets[gadget + 1]); sets 0-9 are loaded from
 // the player data at 0x80103000 by Player_Init_8003274C, set 10 (gadget 9, idle animation mode 10) by Player_SetIdleAnim_80032AFC.
 void Player_SetState_80064268(s32 newState) {
-    PlayerScratch *sp = (PlayerScratch *)0x1F800000;
+    PlayerScratch *sp = &D_1F800000_scratchpad;
     PlayerAnimState *p;
     s32 state;
     u32 temp;
@@ -2079,7 +2082,7 @@ int PlayerCond_JumpHeld_80064B58(void)
 {
     int temp;
     
-    temp = *(int *)0x1F800054;
+    temp = D_1F800000_scratchpad.held;
     return temp & 0xA;
 }
 
@@ -2095,7 +2098,7 @@ s32 PlayerCond_FlickForward_80064B84(void) {
     s32 t;
     s32 index;
 
-    if (*(s32 *)0x1F800080 != 0) {
+    if (D_1F800000_scratchpad.padMasked!= 0) {
         return 0;
     }
 
@@ -2131,8 +2134,8 @@ s32 PlayerCond_RightPulledBack_80064C9C(void) {
 
     ret = 0;
 
-    if ((s16) ((PlayerScratch *)0x1F800000)->rightFwd < -0xB50) {
-        ret = (((PlayerScratch *)0x1F800000)->rightMag < 0x6F) ^ 1;
+    if ((s16) D_1F800000_scratchpad.rightFwd < -0xB50) {
+        ret = (D_1F800000_scratchpad.rightMag < 0x6F) ^ 1;
     }
 
     return ret;
@@ -2144,7 +2147,7 @@ s32 PlayerCond_ClubSpinContinue_80064CD4(void) {
     PlayerScratch *p;
 
     ret = 0;
-    p = (PlayerScratch *)0x1F800000;
+    p = &D_1F800000_scratchpad;
     if ((D_800F5224_clubSpinHold != 0) || (p->rightState & 0x30) || ((s16)p->rightFwd < 0xB50)) {
         ret = 1;
     }
@@ -2161,7 +2164,7 @@ s32 PlayerCond_FacingTarget_80064D28(void) {
 }
 
 s32 PlayerCond_RightHeldSideNeg_80064D78(void) {
-    PlayerScratch *p = (PlayerScratch *)0x1F800000;
+    PlayerScratch *p = &D_1F800000_scratchpad;
     s32 ret = 0;
 
     if (p->rightMag != 0) {
@@ -2172,7 +2175,7 @@ s32 PlayerCond_RightHeldSideNeg_80064D78(void) {
 }
 
 s32 PlayerCond_RightHeldSidePos_80064DAC(void) {
-    PlayerScratch *p = (PlayerScratch *)0x1F800000;
+    PlayerScratch *p = &D_1F800000_scratchpad;
     s32 ret = 0;
 
     if (p->rightMag != 0) {
@@ -2183,7 +2186,7 @@ s32 PlayerCond_RightHeldSidePos_80064DAC(void) {
 }
 
 s32 PlayerCond_RightHeldForward_80064DDC(void) {
-    PlayerScratch *p = (PlayerScratch *)0x1F800000;
+    PlayerScratch *p = &D_1F800000_scratchpad;
     s32 ret = 0;
 
     if (p->rightMag != 0) {
@@ -2199,8 +2202,8 @@ s32 PlayerCond_RightHeldBack_80064E0C(void) {
 
     ret = 0;
 
-    if (((PlayerScratch *)0x1F800000)->rightMag != 0) {
-        v = ((PlayerScratch *)0x1F800000)->rightFwd;
+    if (D_1F800000_scratchpad.rightMag != 0) {
+        v = D_1F800000_scratchpad.rightFwd;
         ret = v < -0xDDB;
     }
 
@@ -2218,7 +2221,7 @@ s32 PlayerCond_PushTimerDone_80064E40(void) {
 // Player condition 61: the ground dir/32 behind Spike (0x80 units for a 0x1000 facing) is less than 0x100 below his feet. Ledge hang 0xE -> 0xF on it.
 s32 PlayerCond_GroundBehind_80064E64(void) {
     s16 result;
-    result = (s16)Ground_GetHeight_80043420(D_800EC2A0_player.posX - ((s32)((u16)D_800EC2A0_player.dir.vx << 16) >> 21), D_800EC2A0_player.posY, D_800EC2A0_player.posZ - ((s32)((u16)D_800EC2A0_player.dir.vz << 16) >> 21));
+    result = Ground_GetHeight_80043420(D_800EC2A0_player.posX - (((u16)D_800EC2A0_player.dir.vx << 16) >> 21), D_800EC2A0_player.posY, D_800EC2A0_player.posZ - (((u16)D_800EC2A0_player.dir.vz << 16) >> 21));
     return result < (D_800EC2A0_player.posY + 0x100);
 }
 
@@ -2226,7 +2229,7 @@ s32 PlayerCond_RightSpinOrShake_80064ECC(void) {
     PlayerScratch *regs;
     s32 ret;
 
-    regs = (PlayerScratch *)0x1F800000;
+    regs = &D_1F800000_scratchpad;
     ret = 0;
 
     if ((regs->rightState & 0x30) || (s16)regs->rightTravel >= 0x321) {
@@ -2253,7 +2256,7 @@ s32 PlayerCond_AnimDoneRandom_80064F0C(void) {
 
 int PlayerCond_NoMoveInput_80064F58(void)
 {
-    PlayerScratch *scratch = (PlayerScratch *)0x1F800000;
+    PlayerScratch *scratch = &D_1F800000_scratchpad;
     unsigned int result = 0;
     unsigned int flags;
 
@@ -2285,8 +2288,8 @@ s32 PlayerCond_StickBack_80064FBC(void) {
 
     ret = 0;
 
-    if ((s16) ((PlayerScratch *)0x1F800000)->leftFwd < -0xB50) {
-        ret = ((PlayerScratch *)0x1F800000)->leftState != 0;
+    if ((s16) D_1F800000_scratchpad.leftFwd < -0xB50) {
+        ret = D_1F800000_scratchpad.leftState != 0;
     }
 
     return ret;
@@ -2296,13 +2299,13 @@ s32 PlayerCond_FlickSideNeg_80064FF0(void) {
     s32 i;
     s32 j;
 
-    if (*(s32 *)0x1F800080 != 0) {
+    if (D_1F800000_scratchpad.padMasked!= 0) {
         return 0;
     }
 
     for (i = 0; i < 10; i++) {
         j = i - 40;
-        if (D_800E53E0_pad.rightGesture[(u32)(D_800E53E0_pad.head - j) % 40] == 4) {
+        if (D_800E53E0_pad.rightGesture[(D_800E53E0_pad.head - j) % 40] == 4) {
             return 1;
         }
     }
@@ -2314,7 +2317,7 @@ s32 PlayerCond_FlickSidePos_8006507C(void) {
     s32 i;
     s32 t;
 
-    if (*(s32 *)0x1F800080 != 0) {
+    if (D_1F800000_scratchpad.padMasked!= 0) {
         return 0;
     }
 
@@ -2332,7 +2335,7 @@ s32 PlayerCond_R3Held_80065108(void) {
     PlayerScratch *p;
     u32 ret;
 
-    p = (PlayerScratch *)0x1F800000;
+    p = &D_1F800000_scratchpad;
     ret = 0;
 
     if (p->rightState == 0) {
@@ -2354,7 +2357,7 @@ s32 PlayerCond_RightSpinFast_80065148(void) {
     s32 val;
 
     ret = 0;
-    p = (PlayerScratch *)0x1F800000;
+    p = &D_1F800000_scratchpad;
     if (p->rightState & 0x30) {
         val = (s16)p->rightSpin;
         if (val < 0) {
@@ -2372,7 +2375,7 @@ s32 PlayerCond_NetFlickForward_8006518C(void) {
     PlayerScratch *p;
 
     ret = 0;
-    p = (PlayerScratch *)0x1F800000;
+    p = &D_1F800000_scratchpad;
     if ((s16)p->rightFwd >= 0xB51) {
         if (p->rightState & 0xC) {
             ret = (D_800EC392_heldGadget == 1);
@@ -2387,7 +2390,7 @@ s32 PlayerCond_SlingshotPullBack_800651D8(void) {
 
     ret = 0;
 
-    if (((s16)((PlayerScratch *)0x1F800000)->rightFwd < -0xB50) && (((PlayerScratch *)0x1F800000)->rightMag >= 0x6FU)) {
+    if (((s16)D_1F800000_scratchpad.rightFwd < -0xB50) && (D_1F800000_scratchpad.rightMag >= 0x6FU)) {
         ret = D_800EC392_heldGadget == 3;
     }
 
@@ -2432,7 +2435,7 @@ short PlayerCond_RightFlickFast_80065264(void)
 // dive (0x29FD7B).
 int PlayerCond_L3Held_80065274(void)
 {
-    PlayerScratch *scratch = (PlayerScratch *)0x1F800000;
+    PlayerScratch *scratch = &D_1F800000_scratchpad;
     unsigned int result = 0;
 
     if (scratch->leftState == 0) {
@@ -2454,7 +2457,7 @@ short PlayerCond_StickNeutral_800652A4(void)
 // Player condition 55: stick class (0x1F80005C) bit 2, a light tilt. Idle (0)
 // goes to state 2 on it (and the Dash Hoop's 0x8C).
 int PlayerCond_StickSlight_800652B4(void) {
-    return *(unsigned short *)0x1F80005C & 2;
+    return D_1F800000_scratchpad.leftState& 2;
 }
 
 // PlayerCond_StickMid_800652C4 - verified byte-identical
@@ -2475,23 +2478,23 @@ short PlayerCond_StickFull_800652D4(void)
 // PlayerCond_StickHard_800652E4 - verified byte-identical
 // Player condition 15: left stick magnitude (scratchpad 0x1F800064, leftMag) >= 125. Used by state 3 -> 5 and 4 -> 7 in the loaded player transition table (set 0, read from RAM).
 int PlayerCond_StickHard_800652E4(void) {
-    return !(*(unsigned short *)0x1F800064 < 0x7D);
+    return !(D_1F800000_scratchpad.leftMag< 0x7D);
 }
 
 // PlayerCond_RightStickHard_800652FC - verified byte-identical
 int PlayerCond_RightStickHard_800652FC(void) {
-    return *(unsigned short *)0x1F800066 >= 0x7D;
+    return D_1F800000_scratchpad.rightMag>= 0x7D;
 }
 
 // PlayerCond_StickPartial_80065314 - verified byte-identical
 // Player condition 17: left stick magnitude (scratchpad 0x1F800064, leftMag) 1..123. Used by state 5 -> 3 and 7 -> 4 in the loaded player transition table (set 0, read from RAM).
 int PlayerCond_StickPartial_80065314(void) {
-    return ((unsigned int)(*(unsigned short *)0x1F800064 - 1)) < 0x7B;
+    return ((unsigned int)(D_1F800000_scratchpad.leftMag- 1)) < 0x7B;
 }
 
 // PlayerCond_RightStickPartial_8006532C - verified byte-identical
 int PlayerCond_RightStickPartial_8006532C(void) {
-    return ((unsigned int)(*(unsigned short *)0x1F800066 - 1)) < 0x7B;
+    return ((unsigned int)(D_1F800000_scratchpad.rightMag- 1)) < 0x7B;
 }
 
 // Player condition 19: on the ground: floor height (player +0x12C) <= y (+0x28)
@@ -2530,7 +2533,7 @@ s32 PlayerCond_PushingObject_80065420(void) {
     PlayerScratch *sp;
     u32 val;
 
-    sp = (PlayerScratch *)0x1F800000;
+    sp = &D_1F800000_scratchpad;
     val = D_800EC2A0_player.contact;
     return ((val >> 28) == 0xA) && ((val & 0xF000) != 0x3000) &&
            ((val & 0xF000) != 0x9000) &&
@@ -2566,13 +2569,13 @@ s32 PlayerCond_RightTurnPos_8006550C(void) {
     s32 i;
     s32 j;
 
-    if (*(s32 *)0x1F800080 != 0) {
+    if (D_1F800000_scratchpad.padMasked!= 0) {
         return 0;
     }
 
     for (i = 0; i < 10; i++) {
         j = i - 40;
-        if (D_800E53E0_pad.rightGesture[(u32)(D_800E53E0_pad.head - j) % 40] == 0x10) {
+        if (D_800E53E0_pad.rightGesture[(D_800E53E0_pad.head - j) % 40] == 0x10) {
             return 1;
         }
     }
@@ -2584,13 +2587,13 @@ s32 PlayerCond_RightTurnNeg_80065598(void) {
     s32 i;
     s32 j;
 
-    if (*(s32 *)0x1F800080 != 0) {
+    if (D_1F800000_scratchpad.padMasked!= 0) {
         return 0;
     }
 
     for (i = 0; i < 10; i++) {
         j = i - 40;
-        if (D_800E53E0_pad.rightGesture[(u32)(D_800E53E0_pad.head - j) % 40] == 0x20) {
+        if (D_800E53E0_pad.rightGesture[(D_800E53E0_pad.head - j) % 40] == 0x20) {
             return 1;
         }
     }
@@ -2646,7 +2649,7 @@ s32 PlayerCond_HoldsRadarPunchOrCar_800656F4(void) {
 s32 PlayerCond_TwoStepJumpPressed_8006573C(void) {
     s32 temp;
 
-    if (((((PlayerScratch *)0x1F800000)->held & ((PlayerScratch *)0x1F800000)->changed) & 0xA) != 0) {
+    if (((D_1F800000_scratchpad.held & D_1F800000_scratchpad.changed) & 0xA) != 0) {
         temp = D_800EC2D4_playerMoveY;
         if (temp < 0) {
             temp = -temp;
@@ -2675,7 +2678,7 @@ int PlayerCond_StickSideNeg_800657C0(void) {
 
 // PlayerCond_StickSide_800657D0 - verified byte-identical
 int PlayerCond_StickSide_800657D0(void) {
-    return (unsigned int)(unsigned short)(*(unsigned short *)0x1F800076 + 0xB50) >= 0x16A1;
+    return (unsigned int)(unsigned short)(D_1F800000_scratchpad.leftSide+ 0xB50) >= 0x16A1;
 }
 
 // Player condition 42: left stick neutral while moveX^2 + moveZ^2 > 0x400. No transition list uses it (RAM dump of the animation sets).
@@ -2684,7 +2687,7 @@ s32 PlayerCond_NeutralWhileMoving_800657F0(void) {
 
     ret = 0;
 
-    if (*(u16 *)0x1F80005C == 0) {
+    if (D_1F800000_scratchpad.leftState== 0) {
         s32 dist;
 
         dist = (D_800EC2A0_player.moveX * D_800EC2A0_player.moveX) + (D_800EC2A0_player.moveZ * D_800EC2A0_player.moveZ);
@@ -2696,7 +2699,7 @@ s32 PlayerCond_NeutralWhileMoving_800657F0(void) {
 
 // PlayerCond_RightFlickAny_80065840 - verified byte-identical
 unsigned int PlayerCond_RightFlickAny_80065840(void) {
-    return *(unsigned short *)0x1F800062 & 0xC;
+    return D_1F800000_scratchpad.rightFlick& 0xC;
 }
 
 s32 PlayerCond_EnterWater_80065850(void) {
@@ -2767,7 +2770,7 @@ s32 PlayerCond_ContactSurface3B_800659E0(void) {
 
     ret = 0;
 
-    if (((u32) D_800EC2F0_playerContact >> 0x1C) == 0xA) {
+    if ((D_800EC2F0_playerContact >> 0x1C) == 0xA) {
         sub = D_800EC2F0_playerContact & 0xFF;
         sub = sub ^ 0x3B;
         ret = sub < 1;
@@ -2777,8 +2780,8 @@ s32 PlayerCond_ContactSurface3B_800659E0(void) {
 }
 
 s32 PlayerCond_JumpOutOfWater_80065A0C(void) {
-    if (((((PlayerScratch *)0x1F800000)->changed & ((PlayerScratch *)0x1F800000)->held) & 0xA) != 0) {
-        if ((((PlayerScratch *)0x1F800000)->held & 0x200) == 0) {
+    if (((D_1F800000_scratchpad.changed & D_1F800000_scratchpad.held) & 0xA) != 0) {
+        if ((D_1F800000_scratchpad.held & 0x200) == 0) {
             if ((D_800EC2A0_player.posY - D_800EC2A0_player.waterY) < 0xC8) {
                 Player_SplashOut_8006B9B0();
                 return 1;
@@ -2815,11 +2818,11 @@ s32 PlayerCond_L3Pressed_80065B48(void) {
     u32 ret;
     PlayerScratch *p;
 
-    p = (PlayerScratch *)0x1F800000;
+    p = &D_1F800000_scratchpad;
     ret = 0;
 
-    if (*(u16 *)0x1F80005C == 0) {
-        ret = ret < (u32)(p->held & p->changed & 0x200);
+    if (D_1F800000_scratchpad.leftState== 0) {
+        ret = ret < (p->held & p->changed & 0x200);
     }
 
     return ret;
@@ -2871,9 +2874,9 @@ s32 PlayerCond_Stopped_80065C10(void) {
 
     ret = 0;
 
-    if (((u32) (D_800EC2A0_player.moveX + 4) < 9U) && ((u32) (D_800EC2A0_player.moveZ + 4) < 9U) &&
-        ((u32) (u16) (D_800EC2A0_player.slopeZ + 0xFF) < 0x1FFU)) {
-        ret = (u32) (u16) (D_800EC2A0_player.slopeX + 0xFF) < 0x1FFU;
+    if (((D_800EC2A0_player.moveX + 4) < 9U) && ((D_800EC2A0_player.moveZ + 4) < 9U) &&
+        ((u16) (D_800EC2A0_player.slopeZ + 0xFF) < 0x1FFU)) {
+        ret = (u16) (D_800EC2A0_player.slopeX + 0xFF) < 0x1FFU;
     }
 
     return ret;
@@ -2956,7 +2959,7 @@ void PlayerAct_FlyStart_80065EFC(void) {
 void Player_FlyStep_80065F34(void) {
     s32 temp;
 
-    if ((s16) D_800EC2A0_player.flyWarpTimer++ < D_800EC0D0_kakeruParams.flyT) {
+    if (D_800EC2A0_player.flyWarpTimer++ < D_800EC0D0_kakeruParams.flyT) {
         D_800EC2A0_player.velY += D_800EC0D0_kakeruParams.tobup << 7;
         Pad_Vibrate_8001418C(1, 0x8C, 5);
     } else {
@@ -3025,7 +3028,7 @@ void PlayerAct_ImpulseForward_80066148(void) {
 
 // Player action 10: sets this frame's facing (scratch newDir, 0x1F800008) to -moveDiff (scratch 0x1F800000) in x / z, y 0. Run on the PlayerCond_PushingObject (21) edges 3/4/5/7 -> 0x26.
 void PlayerAct_NegateScratchXZ_8006617C(void) {
-    PlayerScratch *reg = (PlayerScratch *)0x1F800000;
+    PlayerScratch *reg = &D_1F800000_scratchpad;
     u16 v1 = reg->moveDiff.vx;
     u16 a0 = reg->moveDiff.vz;
     reg->newDir.vy = 0;
@@ -3037,8 +3040,8 @@ void PlayerAct_NegateScratchXZ_8006617C(void) {
 
 void PlayerAct_TurnAround_800661A0(void) {
     D_800EC2A0_player.blendTimer = 0;
-    D_800EC2A0_player.dir.vx = (u16) -(s32) D_800EC2A0_player.dir.vx;
-    D_800EC2A0_player.dir.vz = (u16) -(s32) D_800EC2A0_player.dir.vz;
+    D_800EC2A0_player.dir.vx = -D_800EC2A0_player.dir.vx;
+    D_800EC2A0_player.dir.vz = -D_800EC2A0_player.dir.vz;
 }
 
 void PlayerAct_TurnAroundJump_800661C8(void) {
@@ -3068,7 +3071,7 @@ void PlayerAct_TwoStepJump_80066234(void) {
     s16 x;
     s16 z;
 
-    p = (PlayerScratch *)0x1F800000;
+    p = &D_1F800000_scratchpad;
 
     if (D_800E53E0_pad.state.s.left != 0) {
         x = D_800E53E0_pad.leftWorld.vx;
@@ -3130,7 +3133,7 @@ void PlayerAct_AnimSpeedHalf_80066540(void) {
 }
 
 void PlayerAct_SwingStart_80066550(void) {
-    PlayerScratch *sp = (PlayerScratch *)0x1F800000;
+    PlayerScratch *sp = &D_1F800000_scratchpad;
     PlayerAct_AimRightStick_800661F8();
 
     if (sp->rightFlick & 4) {
@@ -3204,7 +3207,7 @@ void PlayerAct_Turn90Neg_800666E0(void) {
     dz = D_800EC2A0_player.dir.vz;
     dx = D_800EC2A0_player.dir.vx;
     D_800EC2A0_player.dir.vy = 0;
-    D_800EC2A0_player.dir.vx = (s16) -dz;
+    D_800EC2A0_player.dir.vx = -dz;
     D_800EC2A0_player.dir.vz = dx;
 }
 
@@ -3375,7 +3378,7 @@ void Player_SetRootMatrix_80066E0C(MatrixRot *m, s32 tx, s32 ty, s32 tz) {
     Player *temp;
 
     D_800EC334_playerRootMat = *m;
-    temp = (Player *) ((u8 *) &D_800EC334_playerRootMat - 0x94);
+    temp = (Player *) ((u8 *) &D_800EC334_playerRootMat - offsetof(Player, rootMat));
     temp->rootMat.t[0] = tx;
     temp->rootMat.t[1] = ty;
     temp->rootMat.t[2] = tz;
@@ -3399,10 +3402,10 @@ void Player_SetSegment_80066EEC(Vec3u16 *a, Vec3u16 *b) {
     u16 tmp;
 
     D_800EC2A0_player.segAX = a->vx;
-    D_800EC2A0_player.segAY = (s16) (a->vy + 0x100);
+    D_800EC2A0_player.segAY = (a->vy + 0x100);
     D_800EC2A0_player.segAZ = a->vz;
     D_800EC2A0_player.segBX = b->vx;
-    D_800EC2A0_player.segBY = (s16) (b->vy + 0x100);
+    D_800EC2A0_player.segBY = (b->vy + 0x100);
     tmp = b->vz;
     D_800EC2A0_player.flags |= 4;
     D_800EC2A0_player.segBZ = tmp;
@@ -3415,8 +3418,8 @@ void Player_SetPush_80066F4C(PushDir *dir, s32 timer) {
     s32 dirZ;
 
     v1 = (u8 *) &D_800EC378_playerPushDir;
-    v1 = v1 - 0xD8;
-    s1 = (Player *) v1;
+    v1 = v1 - offsetof(Player, pushDir);
+    s1 = (Player *)v1;
 
     dirXY = dir->xy;
     dirZ = dir->z;
@@ -3448,7 +3451,7 @@ s32 Gadget_CanSwitch_80066FB0(void) {
 }
 
 s32 Player_HandleContact_80067028(void) {
-    PlayerScratch *scr = (PlayerScratch *)0x1F800000;
+    PlayerScratch *scr = &D_1F800000_scratchpad;
     Player *c;
     CollisionShape *o;
     CameraCtl *m;
@@ -3524,7 +3527,7 @@ s32 Player_HandleContact_80067028(void) {
             return 0;
         }
 
-        o = (Collision_GetShape_800721D0((u16)c->contact & 0xFFF));
+        o = Collision_GetShape_800721D0(c->contact & 0xFFF);
         scr->unk18.vx = o->x - c->posX;
         scr->unk18.vy = 0;
         scr->unk18.vz = o->z - c->posZ;
@@ -3546,10 +3549,10 @@ s32 Player_HandleContact_80067028(void) {
         break;
     }
 
-    o = (Collision_GetShape_800721D0((u16)c->contact & 0xFFF));
+    o = Collision_GetShape_800721D0(c->contact & 0xFFF);
     m = &D_800E6990_cameraCtl;
     s5 = o->flags;
-    s6 = (u16)o->attack;
+    s6 = o->attack;
 
     if (m->radarView == 1) {
         Camera_EndRadarView_80048768();
@@ -3896,7 +3899,7 @@ void Player_UpdateEyes_80067B50(void) {
 
 // Copies the 16x64 VRAM rect at x 0x3D0 + index * 16 to (0x3C0, 0) through the OT. Called by Player_UpdateEyes_80067B50 and Briefing_Screen.
 void Player_SetEyeTexture_80067C68(s32 index) {
-    u8 *p = D_800EC410_game.prim;
+    DR_MOVE *p = D_800EC410_game.prim;
     RECT rect;
     DrawBuf *buf;
     Tag *ot;
@@ -3909,14 +3912,14 @@ void Player_SetEyeTexture_80067C68(s32 index) {
     ot = &buf->ot[4095];
     SetDrawMove(p, &rect, 0x3C0, 0);
     addPrim24(ot, p);
-    p += 24;
+    p++;
     D_800EC410_game.prim = p;
 }
 
 // ---- Climbing, segments, grabbed, idle animation -------------------------
 
 void Player_UpdateClimb_80067D0C(void) {
-    PlayerScratch *sc = (PlayerScratch *)0x1F800000;
+    PlayerScratch *sc = &D_1F800000_scratchpad;
     Player *p;
     s32 t;
     s32 dy;
@@ -4062,7 +4065,7 @@ void Player_UpdateClimb_80067D0C(void) {
 }
 
 void Player_UpdateSegment_80068244(void) {
-    PlayerScratch *sp = (PlayerScratch *)0x1F800000;
+    PlayerScratch *sp = &D_1F800000_scratchpad;
     Player *c;
     Player *d;
     PlayerAnimState *p;
@@ -4170,7 +4173,7 @@ void Player_UpdateSegment_80068244(void) {
 }
 
 void Player_UpdateGrabbed_80068694(void) {
-    PlayerScratch *sc = (PlayerScratch *)0x1F800000;
+    PlayerScratch *sc = &D_1F800000_scratchpad;
     CollisionShape *sp;
     s32 t;
 
@@ -4187,7 +4190,7 @@ void Player_UpdateGrabbed_80068694(void) {
     D_800EC2A0_player.animFrame += (D_800E53E0_pad.rightTravel + D_800E53E0_pad.leftTravel > 100) ? 2 : 1;
 
     if ((D_800EC2A0_player.contact >> 28) == 0xB) {
-        sp = (Collision_GetShape_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF));
+        sp = Collision_GetShape_800721D0(D_800EC2A0_player.contact & 0xFFF);
         if (((u16)sp->attack & 0xFF00) == 0xB00) {
             D_800EC2A0_player.posX = sp->x;
             D_800EC2A0_player.posY = sp->y;
@@ -4209,7 +4212,7 @@ void Player_UpdateIdleAnim_80068838(void) {
     s32 arg;
     u32 temp;
 
-    scr = (PlayerScratch *)0x1F800000;
+    scr = &D_1F800000_scratchpad;
     scr->states = (Anim *)D_800B4E30_idleAnim->states;
     arg = D_800B4E30_idleAnim->transitions;
     scr->transitions = arg;
@@ -4220,15 +4223,15 @@ void Player_UpdateIdleAnim_80068838(void) {
     D_800EC2A0_player.velY = 0;
     D_800EC2A0_player.velZ = 0;
     Player_CheckTransitions_80064A38((PlayerTransition *)arg);
-    D_800B4E30_idleAnim->posX = D_800EC2A0_player.posX;
-    D_800B4E30_idleAnim->posY = D_800EC2A0_player.posY;
-    D_800B4E30_idleAnim->posZ = D_800EC2A0_player.posZ;
-    D_800B4E30_idleAnim->animFrame = D_800EC2A0_player.animFrame;
-    Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, (MATRIX *)D_800B4E30_idleAnim->boneMats, 1);
-    Model_PoseBones_800157A0((u8 *)D_800B4E30_idleAnim + 0x10, 1);
-    Model_ProjectVerts_80016A80((u8 *)D_800B4E30_idleAnim + 0x10);
-    Model_Draw_80017CF4((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (s32 *)D_800E7DC0_projVerts,
-                  (u8 *)D_800B4E30_idleAnim + 0x10);
+    D_800B4E30_idleAnim->obj.posX = D_800EC2A0_player.posX;
+    D_800B4E30_idleAnim->obj.posY = D_800EC2A0_player.posY;
+    D_800B4E30_idleAnim->obj.posZ = D_800EC2A0_player.posZ;
+    D_800B4E30_idleAnim->obj.animFrame = D_800EC2A0_player.animFrame;
+    Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, (MATRIX *)D_800B4E30_idleAnim->obj.boneMats, 1);
+    Model_PoseBones_800157A0(&D_800B4E30_idleAnim->obj, 1);
+    Model_ProjectVerts_80016A80(&D_800B4E30_idleAnim->obj);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts,
+                  &D_800B4E30_idleAnim->obj);
 
     if (D_800B4E30_idleAnim->variant == 5) {
         temp = D_800EC410_game.frame & 0x1F;
@@ -4236,7 +4239,7 @@ void Player_UpdateIdleAnim_80068838(void) {
             temp = 0x20 - temp;
         }
 
-        Effect_DrawGlowLine_8002022C((s32 *)&D_800E7DC0_projVerts[0x268 / 4], (s32 *)&D_800E7DC0_projVerts[0x270 / 4], temp + 0x18, 0xFF8080);
+        Effect_DrawGlowLine_8002022C(&D_800E7DC0_projVerts[0x268 / 4], &D_800E7DC0_projVerts[0x270 / 4], temp + 0x18, 0xFF8080);
     }
 
     scr->states = (Anim *)D_800B4E30_idleAnim->states;
@@ -4334,7 +4337,7 @@ void Player_UpdateWarpOut_80068B7C(void) {
 
 s32 Player_IsSwimming_80068BDC(void) {
     u16 v = D_800EC2FE_playerState;
-    if (((u32)(v - 0x46) < 2U) || (v == 0x49) || (v == 0x4A) || (v == 0x4C)) {
+    if (((v - 0x46) < 2U) || (v == 0x49) || (v == 0x4A) || (v == 0x4C)) {
         return 1;
     }
 

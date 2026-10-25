@@ -26,17 +26,12 @@ extern void SetTransMatrix(void *);
 extern void RotTransPers(void *, DVECTOR *, DVECTOR *, DVECTOR *);
 
 void Target_Clear_8007CDC0(void) {
-    s32 *p;
     s32 i;
-    char *base;
 
     i = 0x1F;
-    base = (char *)D_800F52B0_targets;
-    p = (s32 *)(base + 0x7C);
     do {
-        *p = 0;
+        D_800F52B0_targets[i] = 0;
         i -= 1;
-        p--;
     } while (i >= 0);
 }
 

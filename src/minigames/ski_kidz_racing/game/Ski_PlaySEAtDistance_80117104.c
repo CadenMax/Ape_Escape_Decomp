@@ -1,6 +1,6 @@
 #include "ctx.h"
 
-void Ski_PlaySEPan_8011F358(s16, s16, s16, s32);
+extern s16 Ski_PlaySEPan_8011F358(s16 idx, s16 x, s16 y, s16 z);
 
 void Ski_PlaySEAtDistance_80117104(s16 id, s32 pan, s32 dist) {
     s16 l, r;

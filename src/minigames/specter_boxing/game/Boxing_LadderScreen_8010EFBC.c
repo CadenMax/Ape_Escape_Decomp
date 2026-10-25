@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 #include "mini2_sprt.h"
 
 typedef struct {
@@ -50,7 +51,7 @@ typedef struct {
     s16 h;
 } Tile;
 
-extern s32 D_80135D50_hudOt;
+extern u32 *D_80135D50_hudOt;
 extern s16 D_80135D98_bufIdx;
 extern s16 D_80135D1A_sceneTimer;
 extern u16 D_80135D00_frameCount;
@@ -59,7 +60,7 @@ extern s32 D_80135D20_padHeld;
 extern s16 D_80135DC2_bgmIndex;
 extern s16 D_80135DCC_bgmVolume;
 extern s32 D_80135D8C_padPressed;
-extern u8 D_801473D0_hudOts[];
+extern u32 D_801473D0_hudOts[][0x10];
 extern Menu D_8012F140_ladderWinLossText[];
 extern Menu D_8012F160_ladderKoText[];
 extern Row D_80147770_ladder[];
@@ -70,14 +71,14 @@ extern void Boxing_ClearOTs_80117EC4(void);
 extern void SetDispMask(s32);
 extern s32 DrawSync(s32);
 extern void VSync(s32);
-extern void Boxing_PlayBgm_8011187C(s32);
-extern void Boxing_FadeOutBgm_801121B4(s32);
-extern void Boxing_BeginFrame_801135E8(s32);
-extern void Boxing_DrawSprite_80101F00(s32, s32, s32, s32);
+extern void Boxing_PlayBgm_8011187C(s16 idx);
+extern void Boxing_FadeOutBgm_801121B4(s16 frames);
+extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
+extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
 extern void Boxing_DrawBackdrop_8010CCCC(void);
 extern void Boxing_PrintText_80104BA4(Menu *);
 extern void Boxing_PrintBoxerName_80104BE4(s32, s32, s32);
-extern void Boxing_PlaySE_80112038(s32);
+extern s16 Boxing_PlaySE_80112038(s16 idx);
 
 s32 Boxing_LadderScreen_8010EFBC(s16 sel) {
     Menu *m1;
@@ -91,7 +92,7 @@ s32 Boxing_LadderScreen_8010EFBC(s16 sel) {
     s16 y2;
 
     Boxing_ClearOTs_80117EC4();
-    D_80135D50_hudOt = (s32)D_801473D0_hudOts;
+    D_80135D50_hudOt = D_801473D0_hudOts[0];
     D_80135D98_bufIdx = 0;
     D_80135D1A_sceneTimer = 0;
     D_80135D00_frameCount = 0;
@@ -135,13 +136,13 @@ loop:
                 D_80135D28_primCursor->u0 = (D_80135FD0_ladderTex.uv0 & 0xFF) + c->u;
                 D_80135D28_primCursor->v0 = c->v + (D_80135FD0_ladderTex.uv0 >> 8);
                 D_80135D28_primCursor->clut = D_80135FD0_ladderTex.clut + c->clutOfs;
-                AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+                AddPrim(D_80135D50_hudOt + 0xD, D_80135D28_primCursor);
                 D_80135D28_primCursor++;
                 SetDrawMode(D_80135D28_primCursor, 0, 0, D_80135FD0_ladderTex.tpage, 0);
-                AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+                AddPrim(D_80135D50_hudOt + 0xD, D_80135D28_primCursor);
                 m1->var1 = r->win + 0x30;
                 m1->var2 = r->lose + 0x30;
-                D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
+                D_80135D28_primCursor = (Sprt *)((DR_MODE *)D_80135D28_primCursor + 1);
                 m2->var1 = r->kos + 0x30;
                 Boxing_PrintText_80104BA4(m1);
                 Boxing_PrintText_80104BA4(m2);
@@ -152,13 +153,13 @@ loop:
                 }
 
                 { s32 *cr; t = (Tile *)D_8012CFE4_ladderRowColors; cr = i + (s32 *)t; ((Tile *)D_80135D28_primCursor)->rgbc = *cr; t = 0; }
-                ((Tile *)D_80135D28_primCursor)->len = 3;
+                D_80135D28_primCursor->len = 3;
                 ((Tile *)D_80135D28_primCursor)->x = 0xC;
                 ((Tile *)D_80135D28_primCursor)->y = y2 + 3;
                 ((Tile *)D_80135D28_primCursor)->w = 0x120;
                 ((Tile *)D_80135D28_primCursor)->h = 0x16;
-                AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
-                D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0x10);
+                AddPrim(D_80135D50_hudOt + 0xD, D_80135D28_primCursor);
+                D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + sizeof(Tile));
             }
         } while (0);
     }

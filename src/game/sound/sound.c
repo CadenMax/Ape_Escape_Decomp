@@ -162,21 +162,21 @@ s32 Sound_ReleaseLoopSlot_800882E4(s16 sound, s16 handle);
 s32 Sound_ClearFrameSE_80088650(void);
 s32 Sound_PlayedThisFrame_80088680(s16 sound);
 s32 Sound_MarkPlayedThisFrame_800886D4(s16 type, s16 sound, VolPair *vol);
-extern void Snd_SetTickRate_800A2380(s32);
+extern void Snd_SetTickRate_800A2380(s16 mode);
 extern void Snd_SetMasterVolume_800A24C0(s32, s32);
-extern void Snd_QueueSpuWrite_800A1910(void *, s32, s32);
+extern s16 Snd_QueueSpuWrite_800A1910(u32 src, u32 spu, u32 size);
 extern s16 Snd_GetDmaBusy_800A1B04(void);
-extern void Snd_SetSEVoiceLimit_800A206C(s32);
-extern void Snd_SetReverbType_800A2110(s32);
-extern void Snd_SetReverbDepth_800A21D4(s32, s32);
-extern void Snd_SetInputEnable_800A29DC(s32, s32);
-extern void Snd_SetCDVolume_800A2AF4(s32, s32);
-extern void Snd_SetExtVolume_800A2B50(s32, s32);
-extern void Sound_StopAllSE_800A350C(s32);
+extern s16 Snd_SetSEVoiceLimit_800A206C(s16 limit);
+extern void Snd_SetReverbType_800A2110(s16 type);
+extern void Snd_SetReverbDepth_800A21D4(s16 depthL, s16 depthR);
+extern void Snd_SetInputEnable_800A29DC(s16 on, s16 cd);
+extern void Snd_SetCDVolume_800A2AF4(s16 left, s16 right);
+extern void Snd_SetExtVolume_800A2B50(s16 left, s16 right);
+extern void Sound_StopAllSE_800A350C(s16 clear);
 extern void VSync(s32);
-extern void Snd_SetBankSEVolume_800A2720(s16, s16);
-extern void Snd_SetSeqVolume_800A2508(s16, s16);
-extern void Snd_StopSE_800A337C(s32);
+extern s16 Snd_SetBankSEVolume_800A2720(s16 id, s16 vol);
+extern s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol);
+extern void Snd_StopSE_800A337C(s16 seq);
 extern void printf(void *, ...);
 extern void Snd_SetSEVolScale_800A3650(s16, s16, s16);
 extern s16 Snd_OpenBank_800A1B3C(s32, s32, s32);
@@ -186,15 +186,15 @@ extern s16 Snd_CloseSeq_800A201C(s16);
 extern s16 Snd_CloseBank_800A1DAC(s16);
 extern void Snd_Shutdown_800A17F8(void);
 extern s16 Snd_OpenSeq_800A1E90(s16, s32);
-extern s32 Save_ProgressByte_8009648C(s32);
+extern u32 Save_ProgressByte_8009648C(u32 idx);
 extern void Snd_PlaySeq_800A2BAC(s16);
-extern void Snd_FadeInSeq_800A2F1C(s16, s16, s16);
-extern void Snd_FadeSeqTo_800A3034(s32 arg0, s32 arg1, s32 arg2);
-extern u16 Snd_GetChannelProgram_800A31B8(s16, s16, s16);
+extern s32 Snd_FadeInSeq_800A2F1C(s16 seq, s16 frames, s16 target);
+extern s16 Snd_FadeSeqTo_800A3034(s16 seq, s16 frames, s16 target);
+extern s16 Snd_GetChannelProgram_800A31B8(s16 seq, s16 ch, s16 arg2);
 extern void Snd_FadeChannel_800A26AC(s16, s16, s16, s16);
 extern s16 Snd_PlaySE_800A3238(s32, s32, s32);
 extern s16 Snd_PlaySEEx_800A3298(s32, s32, s32, s32, s32, s32);
-extern void Snd_SetSEPitchScale_800A36DC(s16 arg0, s16 arg1);
+extern void Snd_SetSEPitchScale_800A36DC(s16 seq, s32 scale);
 extern void Snd_SetMono_800A2374(s16 arg0);
 extern s32 SquareRoot0(s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
@@ -226,7 +226,7 @@ s32 Sound_Init_80086110(void) {
         p++;
     }
 
-    Snd_QueueSpuWrite_800A1910((void *)0x80154000, 0x6FFFF, 0x10000);
+    Snd_QueueSpuWrite_800A1910(0x80154000, 0x6FFFF, 0x10000);
 
     while (Snd_GetDmaBusy_800A1B04() != 0) {
         ;
@@ -260,7 +260,7 @@ s32 Sound_StopSEResetVolume_80086248(void) {
     Sound_StopAllSE_800A350C(1);
     VSync(0);
     mode = D_800EC410_game.gameMode;
-    if (((u32) (mode - 0xA) < 4U) || ((u32) (mode - 0x11) < 4U) || ((u32) (mode - 0x17) < 3U) || (mode == 9)) {
+    if (((mode - 0xA) < 4U) || ((mode - 0x11) < 4U) || ((mode - 0x17) < 3U) || (mode == 9)) {
         vol = D_800BF740_soundSfxVolume;
     } else {
         vol = 0x7F;
@@ -286,7 +286,7 @@ s32 Sound_SetCDVolume_80086320(s32 mode) {
         Snd_SetCDVolume_800A2AF4(vol, vol);
         break;
     case 1:
-        vol = *(s16 *)&D_800BF740_soundSfxVolume;
+        vol = D_800BF740_soundSfxVolume;
         Snd_SetCDVolume_800A2AF4(vol, vol);
         break;
     case 2:
@@ -395,8 +395,8 @@ s32 Sound_ResetVolume_80086500(s32 apply) {
 }
 
 s32 Sound_GetVolume_8008658C(VolumeOut *out) {
-    out->seVol = (s32) D_800BF730_sound.seVol;
-    out->bgmVol = (s32) D_800BF730_sound.bgmVol;
+    out->seVol = D_800BF730_sound.seVol;
+    out->bgmVol = D_800BF730_sound.bgmVol;
     return 0;
 }
 
@@ -1263,8 +1263,8 @@ s32 Sound_CalcLoopVolume_80087FB8(SoundLoop *loop, VolPair *out) {
     }
 
     if (mode == 0x3000) {
-        dist = SquareRoot0(((s32)D_800BF748_soundListener.vy - h) * ((s32)D_800BF748_soundListener.vy - h) +
-                             ((s32)D_800BF748_soundListener.vz - loop->posZ) * ((s32)D_800BF748_soundListener.vz - loop->posZ));
+        dist = SquareRoot0((D_800BF748_soundListener.vy - h) * (D_800BF748_soundListener.vy - h) +
+                             (D_800BF748_soundListener.vz - loop->posZ) * (D_800BF748_soundListener.vz - loop->posZ));
         rad = loop->rangeYZ;
         if (rad < dist) {
             return 0;
@@ -1278,8 +1278,8 @@ s32 Sound_CalcLoopVolume_80087FB8(SoundLoop *loop, VolPair *out) {
 
         valz = valx;
     } else {
-        dist = SquareRoot0(((s32)D_800BF748_soundListener.vy - h) * ((s32)D_800BF748_soundListener.vy - h) +
-                             ((s32)D_800BF748_soundListener.vx - loop->posX) * ((s32)D_800BF748_soundListener.vx - loop->posX));
+        dist = SquareRoot0((D_800BF748_soundListener.vy - h) * (D_800BF748_soundListener.vy - h) +
+                             (D_800BF748_soundListener.vx - loop->posX) * (D_800BF748_soundListener.vx - loop->posX));
         rad = loop->rangeXY;
         if (rad < dist) {
             return 0;
@@ -1511,8 +1511,8 @@ s32 Sound_PlayLoopedAddSlot_80088590(s16 quietStart, s16 sound) {
 // Reads prog (+2) and key (+4) of SE table entry `id`; the Sound Test prints
 // them as "B[n] No[n]".
 s32 Sound_GetSEInfo_80088620(s32 id, s32 *prog, s32 *key) {
-    *prog = (s32) D_800B2DC8_seTable[id].prog;
-    *key = (s32) D_800B2DC8_seTable[id].key;
+    *prog = D_800B2DC8_seTable[id].prog;
+    *key = D_800B2DC8_seTable[id].key;
     return 0;
 }
 

@@ -13,7 +13,7 @@ void Boxing_DrawMenu_801154EC(s32 *m, u16 flags, RECT *r) {
     s16 *p;
     s32 k;
 
-    n = *(s16 *)m;
+    n = *m;
     for (i = 0; i < n; i++) {
         Boxing_GetTextRect_80104CB4(m[i + 1], &rc);
 

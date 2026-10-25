@@ -1,10 +1,11 @@
 #include "ctx.h"
+#include "libgpu.h"
 #include "sprt.h"
 
 extern Sprt *D_80135D28_primCursor;
 extern u16 D_80135EA0_textures[];
-extern u8 *D_80135D50_hudOt;
-extern void AddPrim(u8 *, Sprt *);
+extern u32 *D_80135D50_hudOt;
+extern void AddPrim(u32 *, Sprt *);
 extern void SetDrawMode(Sprt *, s32, s32, s32, s32);
 
 void Boxing_DrawSpriteList_80101D1C(s16 *rec) {
@@ -48,18 +49,18 @@ void Boxing_DrawSpriteList_80101D1C(s16 *rec) {
             D_80135D28_primCursor->w = w;
             D_80135D28_primCursor->h = h;
         } else {
-            D_80135D28_primCursor->u0 += (u8)rec[3];
-            D_80135D28_primCursor->v0 += (u8)rec[4];
+            D_80135D28_primCursor->u0 += rec[3];
+            D_80135D28_primCursor->v0 += rec[4];
             D_80135D28_primCursor->w = rec[5];
             D_80135D28_primCursor->h = rec[6];
             rec += 7;
         }
 
         D_80135D28_primCursor->clut = t[1];
-        AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+        AddPrim(D_80135D50_hudOt + 0xD, D_80135D28_primCursor);
         D_80135D28_primCursor++;
         SetDrawMode(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
-        AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
-        D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
+        AddPrim(D_80135D50_hudOt + 0xD, D_80135D28_primCursor);
+        D_80135D28_primCursor = (Sprt *)((DR_MODE *)D_80135D28_primCursor + 1);
     }
 }

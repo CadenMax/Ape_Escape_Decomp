@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern void VectorNormalSS(s16 *);
-extern void Obj_TurnToward_8005687C(Zako *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
+extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
 
 void Zako_SetMoveDir_80055544(Zako *z, s16 *dir, s32 speed, s16 turnFlag) {
     VectorNormalSS(dir);

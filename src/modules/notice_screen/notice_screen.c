@@ -40,7 +40,7 @@ extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 extern void Text_SetPos_8008DE90(s16, s16);
-extern void Text_Print_8008DEA8(char *);
+extern void Text_Print_8008DEA8(void *s);
 extern s32 Text_Width_8008DEFC(char *);
 extern void SetDrawTPage(u8 *, s32, s32, s32);
 
@@ -52,6 +52,12 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void);
 s32 NoticeScreen_DrawPicture_8013690C(void);
 s32 NoticeScreen_UpdateFade_80136A28(void);
 s32 NoticeScreen_DrawFade_80136B00(void);
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    SPRT_16 *sprt16;
+} PacketCursor;
 
 s32 NoticeScreen_MainNotice_80136000(void) {
     RECT rect;
@@ -187,7 +193,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
         setlen(t, 1);
         ((DR_TPAGE *)t)->code[0] = 0xE1000286;
         addp2(D_800EC410_game.ot, t);
-        t = (SPRT *)((u8 *)t + 8);
+        t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     } else {
         *(u32 *)&t->r0 = 0x808080;
         setlen(t, 4);
@@ -204,7 +210,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
         setlen(t, 1);
         ((DR_TPAGE *)t)->code[0] = 0xE1000288;
         addp(D_800EC410_game.ot, t);
-        t = (SPRT *)((u8 *)t + 8);
+        t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
         *(u32 *)&t->r0 = 0x808080;
         setlen(t, 4);
         t->code = 0x64;
@@ -220,7 +226,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
         setlen(t, 1);
         ((DR_TPAGE *)t)->code[0] = 0xE100028A;
         addp(D_800EC410_game.ot, t);
-        t = (SPRT *)((u8 *)t + 8);
+        t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     }
 
     D_800EC414_gamePrim = (u8 *)t;
@@ -315,7 +321,7 @@ s32 NoticeScreen_DrawPicture_8013690C(void) {
     setlen(t, 1);
     ((DR_TPAGE *)t)->code[0] = 0xE1000306;
     addp(D_800EC410_game.ot, t);
-    t = (SPRT *)((u8 *)t + 8);
+    t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     *(u32 *)&t->r0 = 0x808080;
     setlen(t, 4);
     t->code = 0x64;
@@ -331,7 +337,7 @@ s32 NoticeScreen_DrawPicture_8013690C(void) {
     setlen(t, 1);
     ((DR_TPAGE *)t)->code[0] = 0xE100030A;
     addp(D_800EC410_game.ot, t);
-    t = (SPRT *)((u8 *)t + 8);
+    t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     D_800EC410_game.prim = t;
     return 0;
 }
@@ -380,7 +386,7 @@ s32 NoticeScreen_DrawFade_80136B00(void) {
         setaddr24(prim, t);
     }
 
-    prim += 0x10;
+    prim += sizeof(TILE);
     setlen(prim, 1);
     ((DR_TPAGE *)prim)->code[0] = 0xE1000240;
     {
@@ -390,20 +396,22 @@ s32 NoticeScreen_DrawFade_80136B00(void) {
         setaddr24(prim, t);
     }
 
-    prim += 8;
+    prim += sizeof(DR_TPAGE);
     D_800EC410_game.prim = prim;
     return 0;
 }
 
 // Not called anywhere in the module.
 void NoticeScreen_DrawGlyphText_80136BF8(u8 *str, s32 x, s32 y, s32 clutY) {
-    u8 *prim = D_800EC410_game.prim;
+    PacketCursor prim;
     u32 *ot = D_800EC410_game.ot;
     SPRT_16 *sprt;
     u8 c;
 
+    prim.b = D_800EC410_game.prim;
+
     for (c = *str; c != 0; c = *str) {
-        sprt = (SPRT_16 *)prim;
+        sprt = prim.sprt16;
         setlen(sprt, 3);
         sprt->code = 0x7D;
         sprt->x0 = x;
@@ -411,14 +419,14 @@ void NoticeScreen_DrawGlyphText_80136BF8(u8 *str, s32 x, s32 y, s32 clutY) {
         sprt->u0 = (c & 0xF) << 4;
         sprt->v0 = c & 0xF0;
         sprt->clut = ((clutY + 0x100) << 6) | 0x1B;
-        addPrim24(ot, prim);
-        prim += 0x10;
+        addPrim24(ot, prim.b);
+        prim.sprt16++;
         str++;
         x += D_80136E98_glyphWidths[c];
     }
 
-    SetDrawTPage(prim, 0, 1, 0x16);
-    addPrim24(ot, prim);
-    prim += 8;
-    D_800EC410_game.prim = prim;
+    SetDrawTPage(prim.b, 0, 1, 0x16);
+    addPrim24(ot, prim.b);
+    prim.b += sizeof(DR_TPAGE);
+    D_800EC410_game.prim = prim.b;
 }

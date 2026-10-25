@@ -55,7 +55,7 @@ void Zako_Generator3_80057CD0(void) {
                 dist = (rnd >> 8) + 0x64;
                 D_800AE9D2_rand2 = rnd;
             } else {
-                dist = (s16) z->searchRadius / 2;
+                dist = z->searchRadius / 2;
             }
 
             pos[0] = (s16) cx + ((rsin(angle) * (s16) dist) >> 12);

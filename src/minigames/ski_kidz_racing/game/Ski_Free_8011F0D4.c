@@ -24,7 +24,7 @@ void Ski_Free_8011F0D4(void *ptr) {
     Block *cur;
     Block *next;
 
-    blk = ptr - 8;
+    blk = (Block *)ptr - 1;
     cur = D_801404B8_heapHead;
     // goto loop, not while: a real loop lets loop.c hoist the panic address out of
     // it -- needed for the byte match

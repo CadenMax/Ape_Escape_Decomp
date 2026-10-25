@@ -27,7 +27,7 @@ typedef struct Obj8013D2A0 {
 extern s32 D_800EC2C4_playerPosX;
 extern u16 D_800E6A7E_zako0Status;
 
-extern void Cutscene_Request_8009B890(s32);
+extern void Cutscene_Request_8009B890(u8 scene);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
 extern void RoomModel_BindFromTable_80015CE8(void *, s16);

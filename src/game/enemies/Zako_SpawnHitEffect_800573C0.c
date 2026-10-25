@@ -14,9 +14,9 @@ void Zako_SpawnHitEffect_800573C0(Zako *z, s32 dx, s32 dy, s32 dz) {
     Vec16 pos;
     s32 height;
 
-    pos.x = (u16)z->posX + dx;
+    pos.x = z->posX + dx;
     height = dy + 0x80;
-    pos.y = (u16)z->posY - height;
-    pos.z = (u16)z->posZ + dz;
+    pos.y = z->posY - height;
+    pos.z = z->posZ + dz;
     Effect_Hit_8006B42C(&pos, dx);
 }

@@ -101,10 +101,10 @@ extern void Model_Bind_80015AE0(void *, void *);
 extern void exit(s32) __attribute__((noreturn));
 extern s16 rsin(s32);
 extern s16 rcos(s32);
-extern void Cd_FilePos_80012C0C(CdFileLoc *arg0, u16 arg1);
+extern CdFileLoc *Cd_FilePos_80012C0C(CdFileLoc *pos, s32 file);
 extern void Items_Drop_80083B78(s32, void *, s32, s32);
-extern u8 *Mem_Smalloc_8008C17C();
-extern void Cd_Queue_80012360(s32 arg0, void *arg1, void *arg2, void *arg3);
+extern u8 *Mem_Smalloc_8008C17C(s32 size);
+extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 extern void Camera_EndRadarView_80048768(void);
 extern void MessageWindow_Open_8008DFCC(void);
 extern s32 CdPosToInt(CdFileLoc *);
@@ -155,7 +155,7 @@ void MessageObj_BindModel_8007169C(ModelSection *sec) {
 
 // Room_Enter room-file section 17: builds model D_800BBD84_messageModel2; used by MessageObj_DrawAll_80071A58 for every entry type except 0 and 1.
 void MessageObj_BindType2Model_800716F4(ModelSection *sec) {
-    Model_Bind_80015AE0(&D_800BBD84_messageModel2, (void *)((char *)sec + sec->modelOfs * 4));
+    Model_Bind_80015AE0(&D_800BBD84_messageModel2, ((char *)sec + sec->modelOfs * 4));
     D_800BBD84_messageModel2.animData = (s32)((char *)sec + sec->animOfs * 4);
 }
 
@@ -205,7 +205,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
             return;
         }
 
-        g = (MessageObjs *)((u8 *)D_800BBDF4_messageEntries - 0xE4);
+        g = (MessageObjs *)((u8 *)D_800BBDF4_messageEntries - offsetof(MessageObjs, entries));
         MessageWindow_Open_8008DFCC();
         e->state = 1;
         e->timer = 0x1D;
@@ -218,10 +218,10 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         readReq.dest = g->text;
         readReq.count = 1;
         Cd_Queue_80012360(2, &readReq, D_800E3994_cdResult, 0);
-        Cd_Queue_80012360(0x20, &readReq, D_800E3994_cdResult, (u8 *)D_800BBDF4_messageEntries + 0x66);
+        Cd_Queue_80012360(0x20, &readReq, D_800E3994_cdResult, &g->textLoaded);
         g->readState = 1;
         Game_Transition_8005D130(3, 0, 0);
-        h = (CdManager *)((u8 *)D_800E3994_cdResult - 0x44);
+        h = (CdManager *)((u8 *)D_800E3994_cdResult - offsetof(CdManager, result));
         h->loadPhase = 0;
         h->seekSector = -1;
         Player_SetMode_8007B3D4(0xB);

@@ -15,6 +15,14 @@
 #define LAMP_YELLOW 0x1C0   // on guard: flags bit 19, or alerted with the lost-sight count flags.b[1] within 1 of Monkey_LostSightLimit (limit - b[1] < 2; the limit is always 2, so at least one lost-sight check)
 #define LAMP_RED 0x380      // alerted
 
+// An entry of Monkey.animTable, 8 bytes per animation id (Anim_SampleTable_80014E54).
+typedef struct MonkeyAnim {
+    u16 start;                          // animation start frame
+    u16 end;                            // animation end frame
+    u16 framesPerKey;
+    u16 firstKey;
+} MonkeyAnim;
+
 typedef struct Monkey {
     s32 model;              // 0x00 model header (bone count at +4)
     u8 pad04[0xC];
@@ -105,7 +113,7 @@ typedef struct Monkey {
     s16 velDamp;            // 0x166 velocity damping
     s16 shadowSize;         // 0x168
     u16 pad16A;
-    void *animTable;        // 0x16C 8 bytes per animation id: {start, end, framesPerKey, firstKey} (Anim_SampleTable_80014E54)
+    struct MonkeyAnim *animTable; // 0x16C 8 bytes per animation id: {start, end, framesPerKey, firstKey} (Anim_SampleTable_80014E54)
     s16 animSpan;           // 0x170
     s16 animOfs;            // 0x172
     u16 missileCooldown;        // 0x174 frames before the next missile attack (90 after one)
@@ -142,6 +150,7 @@ typedef struct Monkey {
                             // Monkey_LostSightLimit during an alerted search, then 0; evidence/exp-monkey-flags-bytes.json.gz).
                             // One union because the flag bits (>= 0x10000) are read and written as the whole word
     } flags;                // 0x248
+
     u32 flags2;                 // 0x24C bit 0 speed burst (set at a flag-0x1000 node while alerted, decays over actionLen), bit 1 registered with collision, bit 2 fly with flyChaseMode != 1 (random points around the fly centre; holds the action-0x1E speed at 0x168)
 } Monkey;
 

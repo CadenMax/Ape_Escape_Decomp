@@ -108,7 +108,7 @@ extern void Projectile_SetTrail_80084C44(ShotProjectile *, s32);
 extern void VectorNormalSS(void *, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, void *);
 extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixY(s32, MATRIX *);
 extern void RotMatrixZ(s32, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, void *, SVECTOR *);
@@ -126,15 +126,15 @@ extern s32 rsin(s32);
 // ---- Player shots ------------------------------------------------------------
 
 void PlayerShots_Clear_80085300(void) {
-    char *e;
-    int i;
+    PlayerShot *e;
+    s32 i;
 
     i = 3;
-    e = (char *)&D_800BF3C0_playerShots[0];
+    e = &D_800BF3C0_playerShots[0];
     do {
-        e[0x12] = 0;
+        e->kind = 0;
         i--;
-        e += 0x1C;
+        e++;
     } while (i >= 0);
 }
 

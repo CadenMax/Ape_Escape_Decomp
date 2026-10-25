@@ -210,13 +210,13 @@ extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern int abs(int);
 extern s32 Boss_RoomId_8005AB20(void);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, SVECTOR *, s32);
 extern void Camera_EaseAt_80047578(CameraActor *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(CameraActor *, s32, s32, s32);
 extern void RotMatrixY(s32, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern s32 EventCam_IsPlaying_8004D124(void);
+extern int EventCam_IsPlaying_8004D124(void);
 extern s32 Boss_DenySlingshotAim_8005AB8C(void);
 
 s32 RCCar_UseAimCamera_8004A998(void);
@@ -361,7 +361,7 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
             cam->inputEyeY = -0x30;
 
             if ((cam->eye.vy - 0x30) < limit) {
-                cam->inputEyeY = limit - (u16)cam->eye.vy;
+                cam->inputEyeY = limit - cam->eye.vy;
             }
         }
 
@@ -370,7 +370,7 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
             cam->inputEyeY = 0x30;
 
             if ((cam->eye.vy + 0x30) > limit) {
-                cam->inputEyeY = limit - (u16)cam->eye.vy;
+                cam->inputEyeY = limit - cam->eye.vy;
             }
         }
     }
@@ -1195,26 +1195,26 @@ end:
         }
 
         ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        p = (PolyFT4 *)D_800EC410_game.prim;
+        p = D_800EC410_game.prim;
 
         if (half) {
-            w = ((s16)w) >> 1;
-            h = ((s16)h) >> 1;
+            w = w >> 1;
+            h = h >> 1;
         }
 
-        ((u8 *)p)[3] = 9;
+        setlen(p, 9);
         p->code = 0x2F000000;
-        p->xy0 = ((y - ((s16)h)) << 16) | ((x - ((s16)w)) & 0xFFFF);
-        p->xy1 = ((y - ((s16)h)) << 16) | ((x + ((s16)w)) & 0xFFFF);
-        p->xy2 = ((y + ((s16)h)) << 16) | ((x - ((s16)w)) & 0xFFFF);
-        p->xy3 = ((y + ((s16)h)) << 16) | ((x + ((s16)w)) & 0xFFFF);
+        p->xy0 = ((y - h) << 16) | ((x - w) & 0xFFFF);
+        p->xy1 = ((y - h) << 16) | ((x + w) & 0xFFFF);
+        p->xy2 = ((y + h) << 16) | ((x - w) & 0xFFFF);
+        p->xy3 = ((y + h) << 16) | ((x + w) & 0xFFFF);
         p->uv0 = 0x7D2D0040;
         p->uv1 = 0x1B006F;
         p->uv2 = 0x3040;
         p->uv3 = 0x306F;
         addPrim(&ot[1], p);
         p++;
-        D_800EC410_game.prim = (u8 *)p;
+        D_800EC410_game.prim = p;
     }
 
     D_800B8D70_aimMarkerTimer++;
@@ -1259,13 +1259,13 @@ typedef struct {
     s32 focusDirCross;                  // (focusDir.vx * n.vz - focusDir.vz * n.vx) / 4096, n = unit XZ vector from the eye to the focus (Camera_FocusFacing, also its return value)
 } BoatScratch;
 
-extern void *D_800E6998_camCur;
+extern struct CameraActor *D_800E6998_camCur;
 extern u8 D_800E69D2_camForceFollow;
 extern VehicleCamFn D_80141390_specterFactoryTankCams[];
 extern VehicleCamFn D_8014440C_tvTowerTankCams[];
 
 void Camera_GetCurrentAt_8004B56C(AtWords *out) {
-    AtWords *src = (AtWords *)((u8 *)D_800E6998_camCur + 0x12);
+    AtWords *src = (AtWords *)&D_800E6998_camCur->at;
     *out = *src;
 }
 

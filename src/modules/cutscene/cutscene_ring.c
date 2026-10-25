@@ -54,7 +54,7 @@ void Cutscene_InitRing_8013A4D0(CVECTOR *color, s16 w, s16 h) {
     p = &D_8013C600_ring;
     rot = D_800AF180_aspectMatrix;
     step = D_800AE920_identityMatrix;
-    *(CVECTOR *)&p->rgbc = *color;
+    *(CVECTOR *)&p->rgbc.w = *color;
     inner.vx = (h * D_800AF1A8_invAspectScaleY) >> 13;
     outer.vx = h + (SquareRoot0(w * w + h * h) >> 1);
     RotMatrixZ(0x111, &step);
@@ -93,7 +93,7 @@ PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
     }
 
     gteMIMefunc(D_8013C600_ring.a, D_8013C600_ring.b, 15, arg3);
-    ((u8 *)&D_8013C600_ring.rgbc)[3] = 0x29;
+    D_8013C600_ring.rgbc.b[3] = 0x29;
 
     for (i = 0; i < 14; i++) {
         j = i + 1;
@@ -115,7 +115,7 @@ PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
     }
 
     {
-        u32 *c = &D_8013C600_ring.rgbc;
+        u32 *c = &D_8013C600_ring.rgbc.w;
         setlen(p, 5);
         p->rgbc = *c;
     }

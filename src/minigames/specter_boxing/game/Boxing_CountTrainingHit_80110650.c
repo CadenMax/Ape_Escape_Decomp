@@ -1,12 +1,22 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 pad0[8];
+    u32 tag;
+    u32 rgbc;
     s16 x0;
     s16 y0;
-    u16 uv;
-    u8 padE[6];
-} Pk;
+    u16 uv;                             // u0 | v0 << 8
+    u16 clut;
+    s16 w;
+    s16 h;
+} NumSprt;
+
+typedef struct {
+    s16 val;
+    u8 d[4];
+    u8 pad6[2];
+    NumSprt spr[2][8];                  // per frame buffer, one per digit slot
+} Num;
 
 extern s16 D_80135DEE_gaugeTarget;
 extern s16 D_80135DF2_gaugeHoldTimer;
@@ -14,9 +24,9 @@ extern s16 D_80135DEC_trainingHits;
 extern s16 D_80135D54_bestTrainingHits;
 extern s16 D_80135DD2_newRecordDelay;
 extern s16 D_80135D98_bufIdx;
-extern u8 *D_80135D50_hudOt;
+extern u32 *D_80135D50_hudOt;
 extern u16 D_80135F98_digitTexUv[];
-extern void AddPrim(u8 *, u8 *);
+extern void AddPrim(u32 *, void *);
 
 void Boxing_CountTrainingHit_80110650(s16 arg0) {
     if (arg0 > D_80135DEE_gaugeTarget) {
@@ -31,20 +41,22 @@ void Boxing_CountTrainingHit_80110650(s16 arg0) {
     }
 }
 
-void func_801106A4(u8 *base, s16 x, s16 y, u8 *widths) {
+void func_801106A4(Num *n, s16 x, s16 y, u8 *widths) {
     s16 i;
-    u8 *p;
+    NumSprt *p;
+    u16 *uv;
     u16 tp;
 
     tp = D_80135F98_digitTexUv[0];
-    p = base + (D_80135D98_bufIdx * 0xA0 + 8);
+    p = n->spr[D_80135D98_bufIdx];
 
     for (i = 0; i < 4; i++) {
-        *(s16 *)(p + 8) = x;
-        *(s16 *)(p + 0xA) = y;
-        *(u16 *)(p + 0xC) = tp + *(base + i + 2) * 12;
-        AddPrim(D_80135D50_hudOt + 0x34, p);
-        p += 0x14;
+        p->x0 = x;
+        p->y0 = y;
+        uv = &p->uv;    // stored through a plain u16 pointer: the member store schedules differently
+        *uv = tp + n->d[i] * 12;
+        AddPrim(D_80135D50_hudOt + 0xD, p);
+        p++;
         x += widths[i];
     }
 }

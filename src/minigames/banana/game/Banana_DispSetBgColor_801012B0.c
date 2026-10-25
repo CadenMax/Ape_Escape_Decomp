@@ -10,7 +10,7 @@ typedef struct {
     DRAWENV env[2];
 } Obj;
 
-extern void ClearImage_801089F0(RECT *, s32, s32, s32);
+extern s32 ClearImage_801089F0(RECT *rect, u8 r, u8 g, u8 b);
 extern void DrawSync_8010886C(s32);
 
 void Banana_DispSetBgColor_801012B0(Obj *o, s32 r, s32 g, s32 b) {

@@ -18,7 +18,7 @@ typedef struct {
 } Pad22;
 
 extern s32 *D_80135D48_models;
-extern u8 *D_80135D50_hudOt;
+extern u32 *D_80135D50_hudOt;
 extern s16 D_80135D98_bufIdx;
 extern s16 D_80135D1A_sceneTimer;
 extern s16 D_80135D00_frameCount;
@@ -26,7 +26,7 @@ extern s16 D_80135D08_gameFlags;
 extern s32 D_80135D20_padHeld;
 extern s16 D_80135DC2_bgmIndex;
 extern s16 D_80135DCC_bgmVolume;
-extern u8 *D_80135D90_curOt;
+extern u32 *D_80135D90_curOt;
 extern u8 *D_80135D28_primCursor;
 extern s32 D_80135D8C_padPressed;
 extern s32 D_80135DA4_pad1Pressed;
@@ -36,7 +36,7 @@ extern u8 *D_80135C4C_strAdviceReturn[2];
 
 extern u8 D_80159FA0_boxerModelCopies[];
 extern DRAWENV D_8016A4D0_drawEnvs[];
-extern u8 D_801473D0_hudOts[];
+extern u32 D_801473D0_hudOts[][0x10];
 extern s16 D_8012CFFC_carouselSpin[];
 extern Blk40 D_8016A3E8_drawEnvPrims[];
 extern Txt D_8012F440_noAnalogText[];
@@ -50,24 +50,24 @@ extern void Boxing_ClearOTs_80117EC4(void);
 extern void SetDispMask(s32);
 extern void DrawSync(s32);
 extern void VSync(s32);
-extern void Boxing_PlayBgm_8011187C(s32);
-extern void Boxing_FadeOutBgm_801121B4(s32);
-extern void Boxing_BeginFrame_801135E8(s32);
+extern void Boxing_PlayBgm_8011187C(s16 idx);
+extern void Boxing_FadeOutBgm_801121B4(s16 frames);
+extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
 extern void ClearOTag(void *, s32);
-extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
+extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
 extern void Boxing_DrawBackdrop_8010CCCC(void);
 extern void Boxing_PrintText_80104BA4(void *);
 extern void Boxing_GetTextRect_80104CB4(void *, RECT *);
 extern void Boxing_DrawWindow_80118290(RECT *);
-extern void Boxing_DrawFrame_80114F98(RECT *, u8 *, s32);
-extern void Boxing_DrawArrows_80115334(RECT *, u8 *, s32);
+extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
+extern void Boxing_DrawArrows_80115334(RECT *, u32 *, s32);
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void Boxing_DrawModel_80104818(u8 *, MATRIX *, u8 *, s32);
-extern void AddPrim(u8 *, void *);
-extern void AddPrims(u8 *, u8 *, u8 *);
+extern void Boxing_DrawModel_80104818(u8 *, MATRIX *, u32 *, s32);
+extern void AddPrim(u32 *, void *);
+extern void AddPrims(u32 *, u32 *, u32 *);
 extern void SetDrawArea(u8 *, RECT *);
-extern void Boxing_PlaySE_80112038(s32);
+extern s16 Boxing_PlaySE_80112038(s16 idx);
 extern int abs(int);
 
 s16 Boxing_ModeSelect_8010F348(s16 initial) {
@@ -112,7 +112,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
     spin = 0;
     zoom = (cur == 0) << 3;
     sel = D_80135DD4_modeSelectCursor;
-    D_80135D50_hudOt = D_801473D0_hudOts;
+    D_80135D50_hudOt = D_801473D0_hudOts[0];
     D_80135D98_bufIdx = 0;
     D_80135D1A_sceneTimer = 0;
     D_80135D00_frameCount = 0;
@@ -172,14 +172,14 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                 Boxing_DrawModel_80104818(bufs[k], &m, D_80135D90_curOt, -0x7D0);
             }
 
-            AddPrims(D_80135D50_hudOt + 0x10, D_80135D90_curOt, D_80135D90_curOt + 0xFFC);
+            AddPrims(D_80135D50_hudOt + 4, D_80135D90_curOt, D_80135D90_curOt + 0x3FF);
             r = D_8016A4D0_drawEnvs[D_80135D98_bufIdx].clip;
             r.x = 0x20;
             r.w = 0x100;
             SetDrawArea(D_80135D28_primCursor, &r);
-            AddPrim(D_80135D50_hudOt + 0x10, D_80135D28_primCursor);
-            D_80135D28_primCursor += 0xC;
-            AddPrim(D_80135D50_hudOt + 0x14, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
+            AddPrim(D_80135D50_hudOt + 4, D_80135D28_primCursor);
+            D_80135D28_primCursor += sizeof(DR_AREA);
+            AddPrim(D_80135D50_hudOt + 5, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
 
             if (cur >= 3) {
                 D_8012F440_noAnalogText[0].var1 = ((cur - 3) & 1) + 0x31;
@@ -199,10 +199,10 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
 
                 if (i == cur) {
                     Boxing_GetTextRect_80104CB4(txt, &b2);
-                    Boxing_DrawFrame_80114F98(&b2, D_80135D50_hudOt + 0x34, 0xF);
+                    Boxing_DrawFrame_80114F98(&b2, D_80135D50_hudOt + 0xD, 0xF);
 
                     if (i == 0 && (D_80135D00_frameCount & 8)) {
-                        Boxing_DrawArrows_80115334(&b2, D_80135D50_hudOt + 0x34, 3);
+                        Boxing_DrawArrows_80115334(&b2, D_80135D50_hudOt + 0xD, 3);
                     }
                 }
             }

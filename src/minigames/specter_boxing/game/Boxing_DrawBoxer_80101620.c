@@ -71,7 +71,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     s16 dz;
     s32 ot;
     s32 ot1;
-    u8 *p;
+    BoxerFT4 *p;
     u8 *q;
     s16 x, y;
     s16 tx;
@@ -179,14 +179,14 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         v.vx = x = o->feet[i].vx;
         v.vz = y = o->feet[i].vz;
         gte_ldv0(&v);
-        p = (u8 *)&o->shadow[D_80135D98_bufIdx][which * 4 + i * 2];
+        p = &o->shadow[D_80135D98_bufIdx][which * 4 + i * 2];
         gte_rtps_b();
         tx = x - 0x60;
         v.vx = tx - ((x - o->head[0].vx) >> 1);
         tx = y - 0x70;
         v.vz = tx - ((y - o->head[0].vz) >> 1);
-        gte_stsxy(p + 0x10);
-        gte_stsxy(p + 0x38);
+        gte_stsxy(&p[0].xy1);
+        gte_stsxy(&p[1].xy1);
         gte_stsz(&z);
         gte_ldv0(&v);
         z = (z - 0x7D0) >> 2;
@@ -201,26 +201,26 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         }
 
         v.vx += 0xC0;
-        gte_stsxy(p + 8);
-        gte_stsxy(p + 0x30);
+        gte_stsxy(&p[0].xy0);
+        gte_stsxy(&p[1].xy0);
         gte_ldv0(&v);
         gte_rtps();
         v.vx -= 0xC0;
         v.vz += 0xE0;
-        gte_stsxy(p + 0x18);
+        gte_stsxy(&p[0].xy2);
         gte_ldv0(&v);
         gte_rtps();
         v.vx += 0xC0;
-        gte_stsxy(p + 0x40);
+        gte_stsxy(&p[1].xy2);
         gte_ldv0(&v);
         gte_rtps();
         ot = z * 4;
         ot -= 0xFFC;
         ot = otz - ot;
         AddPrim(ot, &o->shadowMode[D_80135D98_bufIdx][which * 2 + i]);
-        gte_stsxy(p + 0x20);
-        gte_stsxy(p + 0x48);
+        gte_stsxy(&p[0].xy3);
+        gte_stsxy(&p[1].xy3);
         AddPrim(ot, p);
-        AddPrim(ot, p + 0x28);
+        AddPrim(ot, p + 1);
     }
 }

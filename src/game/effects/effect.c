@@ -210,7 +210,7 @@ void Effect_SpawnFrom_8006974C(s32 id, Vec3s16 *pos, void *scripts, s16 **table)
         default:
             count = *p++;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            count += ((s32)(D_800AE9D0_rand1 >> 8) * *p++) >> 8;
+            count += ((D_800AE9D0_rand1 >> 8) * *p++) >> 8;
             while (count > 0) {
                 Effect_SpawnOne_8006968C(cmd, (EffectPosBytes *)&pt, scripts);
                 count--;
@@ -268,7 +268,7 @@ void Effects_Draw_80069980(void) {
     i = 99;
     e = D_800B99C0_effects;
     ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    p = (PolyFT4 *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
 
     for (; i >= 0; i--, e++) {
         if (e->type == 0) {
@@ -344,7 +344,7 @@ extern u8 D_800B1C58_stripTextures[];
 extern void printf();
 extern void memset(void *, s32, s32);
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
-extern void Effect_SpawnDebris_80071180(void *arg0, s32 arg1);
+extern void Effect_SpawnDebris_80071180(Vec3s16 *pos, s32 model);
 
 #define RAND(n) ((u16)((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8))
 #define RANDS(n) ((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8)
@@ -444,7 +444,7 @@ void Effects_Update_80069C4C(void) {
                 }
 
                 p->ret[p->sp] = pc + 1;
-                p->cnt[p->sp] = *(u8 *)pc;
+                p->cnt[p->sp] = *pc;
                 pc++;
                 break;
             case 2:
@@ -454,7 +454,7 @@ void Effects_Update_80069C4C(void) {
                 }
 
                 p->ret[p->sp] = pc + 2;
-                p->cnt[p->sp] = *(u8 *)pc;
+                p->cnt[p->sp] = *pc;
                 pc++;
                 p->cnt[p->sp] += RAND(*pc++);
                 break;
@@ -533,16 +533,16 @@ void Effects_Update_80069C4C(void) {
                 p->noEvict = 2;
                 break;
             case 33:
-                p->w = *(u8 *)pc;
+                p->w = *pc;
                 pc++;
-                p->h = *(u8 *)pc;
+                p->h = *pc;
                 pc++;
                 break;
             case 34:
-                p->w = *(u8 *)pc;
+                p->w = *pc;
                 pc++;
                 p->w += RAND(*pc++);
-                p->h = *(u8 *)pc;
+                p->h = *pc;
                 pc++;
                 p->h += RAND(*pc++);
                 break;
@@ -594,7 +594,7 @@ void Effects_Update_80069C4C(void) {
                 p->color.w |= (a38 + (u16)RAND(*pc++)) << 8;
                 break;
             case 39:
-                p->pos.fade = *(u8 *)pc;
+                p->pos.fade = *pc;
                 pc++;
                 break;
             case 40:
@@ -763,9 +763,9 @@ void Effect_SpawnAtPlayer_8006AB70(void) {
     SVECTOR v;
 
     memset(&v, 0, 8);
-    v.vx = D_800EC2A0_player.posX + ((s16)D_800EC2A0_player.dir.vx / 12);
+    v.vx = D_800EC2A0_player.posX + (D_800EC2A0_player.dir.vx / 12);
     v.vy = D_800EC2A0_player.posY - 0x80;
-    v.vz = D_800EC2A0_player.posZ + ((s16)D_800EC2A0_player.dir.vz / 12);
+    v.vz = D_800EC2A0_player.posZ + (D_800EC2A0_player.dir.vz / 12);
     pos = v;
     Effect_Spawn_80069918(0x105, (int)&pos);
     Effect_Spawn_80069918(0x108, (int)&pos);

@@ -28,7 +28,7 @@ extern s16 D_8013906C_sinTable[];
 extern Tbl10 D_8010000C_cpuLookahead;
 
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
-extern s32 Ski_Atan2_8011DD7C(s32, s32);
+extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
 extern float Ski_CalcTurnPath_8010CA04();
 
 void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
@@ -300,7 +300,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     st = side;
     // extra k refs (k must outrank the w/d temps to get $t4)
     do {
-        if ((s16)(side ^ k->lateralVel) >= 0) {
+        if ((side ^ k->lateralVel) >= 0) {
             if (k->lateralVel > 0x800) {
                 side += (k->lateralVel - 0x800) / 1024;
             }

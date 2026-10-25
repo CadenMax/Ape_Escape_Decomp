@@ -2,7 +2,7 @@
 #include "zako.h"
 
 extern unsigned short D_800AE9D2_rand2;
-extern int Zako_SpawnType_80056BE4(int type, int *position, short actor);
+extern Zako *Zako_SpawnType_80056BE4(s16 type, s32 pos, s16 parent);
 
 void Zako_Generator4_80057C14(void)
 {

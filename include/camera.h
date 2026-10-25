@@ -32,6 +32,13 @@ typedef struct CameraScriptRef {
     s32 name[8];            // 0x08 32-byte name
 } CameraScriptRef;
 
+// The table scripts' list (Game.cameraTable): two words, then the script list.
+typedef struct CameraTable {
+    u32 unk0;
+    u32 unk4;
+    CameraScriptRef unk8[0];   // 0x08 the script list (CameraCtl.tblList)
+} CameraTable;
+
 typedef struct CameraCtl {
     u16 zoneCount;          // 0x00 number of CameraZones
     u16 camCount;               // 0x02 live camera actors (Camera_Create ++, Camera_Free --)

@@ -51,6 +51,177 @@
         : "r"( r0 )                            \
         : "memory" )
 
+// A screen point, or the word it makes.
+typedef union { DVECTOR d; u32 w; } SxyWord;
+
+// Four bytes, or the word they make.
+typedef union { u8 b[4]; u32 w; } ByteWord;
+
+
+// An F3 prim record (code 0x20) as Model_EmitF3_80018EC0 reads it.
+typedef struct {
+    PrimHead h;
+    u8 unkC;                            // index into the scratchpad's lit colours
+    u8 padD[3];
+} PrimF3;
+
+// An F4, G3 or G4 prim record (codes 0x28, 0x30, 0x38): the head, then four colour indices.
+typedef struct {
+    PrimHead h;
+    ByteWord unkC;                        // indices into the scratchpad's lit colours, copied as one word
+} PrimHeadCI;
+
+// A textured prim record (FT3 0x24, FT4 0x2C): the head, the texture words, then four colour indices.
+typedef struct {
+    PrimHead h;
+    union { u32 w; u16 h[2]; } unkC;    // the packet's u0/v0/clut word (clut offset added)
+    union { u32 w; u16 h[2]; } unk10;   // the packet's u1/v1 halfword, then the texture page (into the scratchpad's tpage)
+    union { u32 w; u16 h[2]; } unk14;   // the packet's u2/v2 and u3/v3 halfwords
+    ByteWord unk18;                       // indices into the scratchpad's lit colours, copied as one word
+} PrimTex;
+
+// A model's prim list: one record after another, of several kinds, each starting with a PrimHead.
+typedef union {
+    u8 *b;
+    PrimHead *h;
+    PrimF3 *f3;
+    PrimHeadCI *ci;
+    PrimTex *tex;
+    PrimIdx *idx;
+    struct ModelPrim *face;
+    u32 *w;
+} ModelPrims;
+
+// A POLY_G3 packet with its colours and points as words.
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    union { u32 w; struct { u8 r0, g0, b0, code; } c; } rgbc;
+    u32 xy0;
+    u32 rgb1;
+    u32 xy1;
+    u32 rgb2;
+    u32 xy2;
+} PolyG3Words;
+
+// A POLY_G4 packet with its colours and points as words.
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    union { u32 w; struct { u8 r0, g0, b0, code; } c; } rgbc;
+    u32 xy0;
+    u32 rgb1;
+    u32 xy1;
+    u32 rgb2;
+    u32 xy2;
+    u32 rgb3;
+    u32 xy3;
+} PolyG4Words;
+
+// A POLY_F3 packet with its points as words.
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    u8 r0, g0, b0, code;
+    u32 xy0;
+    u32 xy1;
+    u32 xy2;
+} PolyF3Words;
+
+// A POLY_FT3 packet with its points and texture words as words.
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    union { u32 w; struct { u8 r0, g0, b0, code; } c; } rgbc;
+    u32 xy0;
+    u32 uvc0;
+    u32 xy1;
+    u32 uvt1;
+    u32 xy2;
+    u16 uv2;
+    u16 pad2;
+} PolyFT3Words;
+
+// A POLY_GT3 packet with its points and texture words as words.
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    union { u32 w; struct { u8 r0, g0, b0, code; } c; } rgbc;
+    u32 xy0;
+    u32 uvc0;
+    u32 rgb1;
+    u32 xy1;
+    u32 uvt1;
+    u32 rgb2;
+    u32 xy2;
+    u16 uv2;
+    u16 pad2;
+} PolyGT3Words;
+
+// A POLY_G3 packet behind a draw-mode word (len 7), with its points as words.
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    u32 mode;
+    u8 r0, g0, b0, code;
+    u32 xy0;
+    u32 rgb1;
+    u32 xy1;
+    u32 rgb2;
+    u32 xy2;
+} PolyG3Mode;
+
+// A POLY_G4 packet behind a draw-mode word (len 9), with its points as words.
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    u32 mode;
+    u8 r0, g0, b0, code;
+    u32 xy0;
+    u32 rgb1;
+    u32 xy1;
+    u32 rgb2;
+    u32 xy2;
+    u32 rgb3;
+    u32 xy3;
+} PolyG4Mode;
+
+// A POLY_F4 packet with its points as words.
+typedef struct {
+    u8 tag[3];
+    u8 len;
+    u8 r0, g0, b0, code;
+    u32 xy0;
+    u32 xy1;
+    u32 xy2;
+    u32 xy3;
+} PolyF4Words;
+
+// The packet buffer the emitters write: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    u32 *w;
+    POLY_F3 *f3;
+    PolyF3Words *f3w;
+    PolyF4Words *f4w;
+    POLY_G3 *g3;
+    POLY_G4 *g4;
+    PolyFT3Words *ft3w;
+    PolyGT3Words *gt3w;
+    PolyG3Mode *g3m;
+    PolyG4Mode *g4m;
+    struct PolyGT4 *gt4w;
+    struct PolyFT4Halves *ft4h;
+    POLY_FT3 *ft3;
+    POLY_FT4 *ft4;
+    struct LineF4 *lf4;
+    struct LineF5 *lf5;
+    struct PolyFT3Halves *ft3h;
+    struct PolyFT4Words *ft4w;
+    PolyG3Words *g3w;
+    PolyG4Words *g4w;
+} PacketPtr;
+
 // A model header as Model_CopyNthFace_80015F90 reads it: the prim count.
 typedef struct {
     u8 pad0[0x16];
@@ -58,7 +229,7 @@ typedef struct {
 } FaceModelHdr;
 
 // A prim record of a model's prim list.
-typedef struct {
+typedef struct ModelPrim {
     u8 unk0;
     u8 len;                             // prim length in words
     u8 unk2;
@@ -114,11 +285,12 @@ typedef struct {
     u16 uv3;
 } FacePktGT4;
 
-// A room model header as the projection functions read it: the vertex count.
-typedef struct {
-    u8 pad0[0x12];
-    u16 count;
-} RoomVertHdr;
+// The packet Model_CopyNthFace_80015F90 fills: an FT4 or a GT4.
+typedef union {
+    FacePktFT4 ft4;
+    FacePktGT4 gt4;
+} FacePkt;
+
 
 // A projected vertex (D_800E7DC0_projVerts): screen xy and depth.
 typedef struct {
@@ -126,13 +298,6 @@ typedef struct {
     s32 sz;
 } ProjVert;
 
-// A room model's words as RoomModel_Project_8001610C reads them.
-typedef struct {
-    RoomVertHdr *hdr;
-    s32 pad4;
-    s32 pad8;
-    ProjVert *verts;
-} RoomVertModel;
 
 // A rigid model header as Model_ProjectRigid_800161E0 reads it: the vertex count.
 typedef struct {
@@ -148,14 +313,6 @@ typedef struct {
     ProjVert *verts;
 } RigidVertModel;
 
-// A placed room model as RoomModel_ProjectTurned_800162B4 reads it (RoomModel, include/roommodel.h).
-typedef struct {
-    RoomVertHdr *model;
-    u8 pad4[8];
-    SVECTOR *v;
-    u8 pad10[0xC];
-    s32 flags;
-} TurnedRoomModel;
 
 // The scratchpad work area of RoomModel_ProjectTurned_800162B4 (0x1F8003C8).
 typedef struct {
@@ -166,25 +323,7 @@ typedef struct {
 // TurnScratch's address, kept as a pointer or an integer.
 typedef union { TurnScratch *p; u32 i; } TurnScratchPtr;
 
-// A morphing room model's header (RoomModel_ProjectMorph_800168E8).
-typedef struct {
-    u32 flags;
-    u16 pad4;
-    u16 nkeys;
-    u8 pad8[4];
-    u16 tblofs;
-    u8 padE[4];
-    u16 nverts;
-} MorphHdr;
 
-// A placed morphing room model as RoomModel_ProjectMorph_800168E8 reads it.
-typedef struct {
-    MorphHdr *hdr;
-    u8 pad4[8];
-    SVECTOR *keys;
-    u8 pad10[8];
-    u16 frame;
-} MorphRoomModel;
 
 // The scratchpad work vector of RoomModel_ProjectMorph_800168E8 (0x1F8003C8).
 typedef struct {
@@ -250,28 +389,26 @@ typedef struct {
     RigidNormalHdr *hdr;
 } RigidNormalModel;
 
-// A room model header as RoomModel_StepFrame_80016E88 reads it: its frame table.
-typedef struct FrameTableHdr {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u16 tblofs;                         // word offset of the frame table (its first u16 is the frame count)
-} FrameTableHdr;
 
-// A placed room model as RoomModel_StepFrame_80016E88 reads it (RoomModel, include/roommodel.h).
-typedef struct SteppedRoomModel {
-    FrameTableHdr *model;               // RoomModel.model (include/roommodel.h:10)
-    s32 colors;                         // RoomModel.colors (include/roommodel.h:11)
-    s32 prims;                          // RoomModel.prims (include/roommodel.h:12)
-    s32 verts;                          // RoomModel.verts (include/roommodel.h:13)
-    s32 unk10;
-    s32 unk14;
-    u16 frame;                          // RoomModel.frame (include/roommodel.h:18)
-    u16 animFlags;                      // RoomModel.animFlags (include/roommodel.h:19)
-} SteppedRoomModel;
+
+// A model header as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 read it: the colour count.
+typedef struct ColourCountHdr {
+    s8 pad0[8];
+    u16 colourCount;                    // colour count
+} ColourCountHdr;
+
+// A model's words as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 read them.
+typedef struct LitModel {
+    ColourCountHdr *model;              // model header
+    CVECTOR *colours;                   // CVECTOR colours lit into the scratchpad
+    PrimHead *prims;                    // polygon list
+} LitModel;
+
+// A model's words as the screen-space drawers read them: the prim list.
+typedef struct PrimListModel {
+    u8 pad0[8];
+    PrimHead *prims;
+} PrimListModel;
 
 // A model header as Model_DrawEnvOrLit_80016EDC reads it.
 typedef struct EnvFlagHdr {
@@ -285,12 +422,27 @@ typedef struct DrawnModel {
     s8 unk4[0xC];
 } DrawnModel;
 
+// A model's words as Model_DrawEnvOrLit_80016EDC passes them on: the env-map path reads them as a skinned
+// model and a prim list, the lit path as a lit model.
+typedef union {
+    DrawnModel drawn;
+    SkinEnvModel skin;
+    PrimListModel primList;
+    LitModel lit;
+} ModelWords;
+
 struct LitModel;
 struct ProjVertXY;
 struct PrimListModel;
 
 extern ProjVert D_800E7DC0_projVerts[];
-extern VertWorkUV D_800EA120_vertWork[];
+// D_800EA120_vertWork: a work buffer with one entry per vertex, written as env-map UVs or as one colour word each.
+typedef union {
+    VertWorkUV uv[0];
+    u32 col[0];
+} VertWork;
+
+extern VertWork D_800EA120_vertWork;
 
 extern int abs(int);
 void Model_Draw_80017CF4(void *ot, void *verts, struct LitModel *mdl);
@@ -326,38 +478,38 @@ static inline s32 clampRigid(s32 t) {
 // ---- Faces ---------------------------------------------------------------
 
 // Finds the n-th prim with code `code` (0x2C FT4 or 0x3C GT4) in the model's prim list and copies its colour words (from obj->colours by the prim's colour indices) and uv words into a GPU packet; returns 1 if found. No callers.
-s32 Model_CopyNthFace_80015F90(FaceModel *obj, void *pkt, s32 code, s32 n) {
+s32 Model_CopyNthFace_80015F90(FaceModel *obj, FacePkt *pkt, s32 code, s32 n) {
     s32 k;
     s32 i;
-    ModelPrim *p;
+    ModelPrims p;
     s32 cnt;
     s32 *v;
 
     k = 0;
-    p = obj->prims;
+    p.face = obj->prims;
     cnt = obj->model->primCount;
     v = obj->colours;
 
     for (i = 0; i < cnt; i++) {
-        if (p->code == code) {
+        if (p.face->code == code) {
             if (k == n) {
                 switch (code & 0xFC) {
                 case 0x2C:
-                    ((FacePktFT4 *)pkt)->rgb0 = v[p->ci0];
-                    ((FacePktFT4 *)pkt)->uv0 = p->uv0;
-                    ((FacePktFT4 *)pkt)->uv1 = p->uv1;
-                    ((FacePktFT4 *)pkt)->uv2 = p->uv2;
-                    ((FacePktFT4 *)pkt)->uv3 = p->uv3;
+                    pkt->ft4.rgb0 = v[p.face->ci0];
+                    pkt->ft4.uv0 = p.face->uv0;
+                    pkt->ft4.uv1 = p.face->uv1;
+                    pkt->ft4.uv2 = p.face->uv2;
+                    pkt->ft4.uv3 = p.face->uv3;
                     return 1;
                 case 0x3C:
-                    ((FacePktGT4 *)pkt)->rgb0 = v[p->ci0];
-                    ((FacePktGT4 *)pkt)->rgb1 = v[p->ci1];
-                    ((FacePktGT4 *)pkt)->rgb2 = v[p->ci2];
-                    ((FacePktGT4 *)pkt)->rgb3 = v[p->ci3];
-                    ((FacePktGT4 *)pkt)->uv0 = p->uv0;
-                    ((FacePktGT4 *)pkt)->uv1 = p->uv1;
-                    ((FacePktGT4 *)pkt)->uv2 = p->uv2;
-                    ((FacePktGT4 *)pkt)->uv3 = p->uv3;
+                    pkt->gt4.rgb0 = v[p.face->ci0];
+                    pkt->gt4.rgb1 = v[p.face->ci1];
+                    pkt->gt4.rgb2 = v[p.face->ci2];
+                    pkt->gt4.rgb3 = v[p.face->ci3];
+                    pkt->gt4.uv0 = p.face->uv0;
+                    pkt->gt4.uv1 = p.face->uv1;
+                    pkt->gt4.uv2 = p.face->uv2;
+                    pkt->gt4.uv3 = p.face->uv3;
                     return 1;
                 }
 
@@ -367,7 +519,7 @@ s32 Model_CopyNthFace_80015F90(FaceModel *obj, void *pkt, s32 code, s32 n) {
             k++;
         }
 
-        p = (ModelPrim *)((u8 *)p + p->len * 4);
+        p.w += p.face->len;
     }
 
     return 0;
@@ -375,28 +527,28 @@ s32 Model_CopyNthFace_80015F90(FaceModel *obj, void *pkt, s32 code, s32 n) {
 
 // ---- Projection ----------------------------------------------------------
 
-void RoomModel_Project_8001610C(RoomVertModel *model, MATRIX *m, s32 *out) {
+void RoomModel_Project_8001610C(RoomModel *model, MATRIX *m, s32 *out) {
     s32 i;
     s32 n;
-    ProjVert *v;
+    RoomVert *v;
     s32 xy0, xy1, xy2;
 
     i = 0;
-    n = model->hdr->count;
+    n = model->model->nverts;
     v = model->verts;
     gte_SetRotMatrix(m);
     gte_SetTransMatrix(m);
-    xy0 = v[0].sxy;
-    xy1 = v[1].sxy;
-    xy2 = v[2].sxy;
+    xy0 = v[0].w.xy;
+    xy1 = v[1].w.xy;
+    xy2 = v[2].w.xy;
 
     for (; i < n; i += 3) {
         gte_ldVXY012(xy0, xy1, xy2);
         gte_ldVZ012r(&v[i]);
         gte_rtpt();
-        xy0 = v[i + 3].sxy;
-        xy1 = v[i + 4].sxy;
-        xy2 = v[i + 5].sxy;
+        xy0 = v[i + 3].w.xy;
+        xy1 = v[i + 4].w.xy;
+        xy2 = v[i + 5].w.xy;
         gte_stsxysz3c(out);
         out += 6;
     }
@@ -441,7 +593,7 @@ void Model_ProjectRigid_800161E0(RigidVertModel *mdl, MATRIX *m, s32 *out) {
 #define EL(d, qq, wofs) { w2 = *(s32 *)(wofs); vz2 = (qq)->vz; hi2 = w2 >> 16; w2 = (w2 << 16) >> 16; w2 += x; d.vx = w2; w2 = hi2 + y; d.vy = w2; w2 = vz2 + z; d.vz = w2; }
 #define s (sp.p)
 
-void RoomModel_ProjectTurned_800162B4(TurnedRoomModel *o, ProjVert *out) {
+void RoomModel_ProjectTurned_800162B4(RoomModel *o, ProjVert *out) {
     TurnScratchPtr sp = { (TurnScratch *)0x1F8003C8 };
     SVECTOR *p;
     s32 n;
@@ -450,18 +602,18 @@ void RoomModel_ProjectTurned_800162B4(TurnedRoomModel *o, ProjVert *out) {
     s32 w, hi, vz;
     s32 w2, hi2, vz2;
 
-    p = o->v;
-    n = o->model->count;
+    p = &o->verts->v;
+    n = o->model->nverts;
     // dead store: the extra definition of x makes GCC load s->x..z as lhu + sign-extend
     // and changes the scheduling; needed for the byte match
     if (p) x = 0;
     x = s->x;
     y = s->y;
     z = s->z;
-    // empty do/while(0): scheduling barrier that keeps the o->flags load after the x/y/z loads; needed for the byte match
+    // empty do/while(0): scheduling barrier that keeps the o->rotOrMtx load after the x/y/z loads; needed for the byte match
     do {} while (0);
 
-    switch ((o->flags >> 10) & 3) {
+    switch ((o->rotOrMtx >> 10) & 3) {
     case 1:
         D1(s->v[0], &p[0]);
         D1(s->v[1], &p[1]);
@@ -541,9 +693,9 @@ void RoomModel_ProjectTurned_800162B4(TurnedRoomModel *o, ProjVert *out) {
 #undef EL
 #undef s
 
-void RoomModel_ProjectMorph_800168E8(MorphRoomModel *a, s32 *out) {
+void RoomModel_ProjectMorph_800168E8(RoomModel *a, s32 *out) {
     MorphScratch *s = (MorphScratch *)0x1F8003C8;
-    MorphHdr *h;
+    RoomModelHdr *h;
     s32 n;
     u32 frame;
     u16 key;
@@ -552,26 +704,26 @@ void RoomModel_ProjectMorph_800168E8(MorphRoomModel *a, s32 *out) {
     s32 i;
     s32 x, y, d;
 
-    h = a->hdr;
+    h = a->model;
     n = h->nverts;
 
     if (h->flags & 0x2000) {
         frame = a->frame;
         key = frame >> 12;
-        p0 = &a->keys[key * n];
+        p0 = &a->verts[key * n].v;
 
         if (key == h->nkeys - 1) {
-            p1 = a->keys;
+            p1 = &a->verts->v;
         } else {
             p1 = p0 + n;
         }
     } else {
         { u16 *tbl = (u16 *)((u32 *)h + h->tblofs); frame = tbl[a->frame + 1]; }
         key = frame >> 12;
-        p0 = &a->keys[key * n];
+        p0 = &a->verts[key * n].v;
 
         if (key == h->nkeys - 1) {
-            p1 = a->keys;
+            p1 = &a->verts->v;
         } else {
             p1 = p0 + n;
         }
@@ -664,7 +816,7 @@ void Model_EnvMapUVs_80016BB4(SkinEnvModel *mdl) {
     s32 u, w, t;
     s32 q;
 
-    out = D_800EA120_vertWork;
+    out = D_800EA120_vertWork.uv;
     v = &mdl->verts[mdl->hdr->vofs];
     mats = mdl->mats;
 
@@ -704,7 +856,7 @@ void Model_EnvMapUVsRigid_80016D80(RigidNormalModel *mdl) {
     s32 u, w, t;
 
     i = 0;
-    out = D_800EA120_vertWork;
+    out = D_800EA120_vertWork.uv;
     v = (SVECTOR *)((u32 *)mdl->hdr + mdl->hdr->unk0);
 
     for (; i < mdl->hdr->vertCount; i++) {
@@ -725,8 +877,8 @@ void Model_EnvMapUVsRigid_80016D80(RigidNormalModel *mdl) {
 
 // ---- Frames and the draw choice ------------------------------------------
 
-void RoomModel_StepFrame_80016E88(SteppedRoomModel *rm) {
-    FrameTableHdr *inner;
+void RoomModel_StepFrame_80016E88(RoomModel *rm) {
+    RoomModelHdr *inner;
     u16 *ptr;
     u16 frame;
     u16 flags;
@@ -751,12 +903,12 @@ void RoomModel_StepFrame_80016E88(SteppedRoomModel *rm) {
     }
 }
 
-void Model_DrawEnvOrLit_80016EDC(void *ot, void *verts, DrawnModel *mdl) {
-    if (mdl->model->unkA != 0) {
-        Model_EnvMapUVs_80016BB4((SkinEnvModel *)mdl);
-        Model_DrawEnvMap_8001CE74(ot, verts, (struct PrimListModel *)mdl);
+void Model_DrawEnvOrLit_80016EDC(void *ot, void *verts, ModelWords *mdl) {
+    if (mdl->drawn.model->unkA != 0) {
+        Model_EnvMapUVs_80016BB4(&mdl->skin);
+        Model_DrawEnvMap_8001CE74(ot, verts, &mdl->primList);
     } else {
-        Model_Draw_80017CF4(ot, verts, (struct LitModel *)mdl);
+        Model_Draw_80017CF4(ot, verts, &mdl->lit);
     }
 }
 
@@ -808,23 +960,17 @@ typedef struct RoomDrawScratch {
     u16 fogStart;                       // copy of D_800EC060_roomGrid.fogStart
     u16 unk3C4;                         // clut offset the emitters add to textured prims (0 here)
     u16 unk3C6;
-    SVECTOR v;
+    union {
+        SVECTOR s;
+        struct { u32 xy; u32 zm; } w;   // a room model's position words: x/y, then z and its area mask
+        struct { s16 x, y, z; u16 mask; } h;
+    } v;
+
     VECTOR p;
     MATRIX m;
 } RoomDrawScratch;
 
-// A model header as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 read it: the colour count.
-typedef struct ColourCountHdr {
-    s8 pad0[8];
-    u16 colourCount;                    // colour count
-} ColourCountHdr;
 
-// A model's words as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 read them.
-typedef struct LitModel {
-    ColourCountHdr *model;              // model header
-    CVECTOR *colours;                   // CVECTOR colours lit into the scratchpad
-    void *prims;                        // polygon list
-} LitModel;
 
 // The scratchpad (0x1F800000) as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 fill it: the lit colours, then the emitters' settings.
 typedef struct EmitScratch {
@@ -847,7 +993,7 @@ typedef struct {
 typedef struct {
     Flags0Hdr *hdr;
     u32 *colors;
-    s32 prims;                          // polygon list
+    PrimHead *prims;                    // polygon list
 } Flags0Model;
 
 // The scratchpad (0x1F800000) as Model_DrawFlags0_80017E7C sets it.
@@ -859,23 +1005,7 @@ typedef struct {
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } Flags0Scratch;
 
-// A room model header as RoomModel_Draw_80017F1C reads it: colour frames.
-typedef struct {
-    u32 flags;
-    u16 nframes;
-    u8 pad6[6];
-    u16 tblofs;
-    u16 count;
-} RoomDrawHdr;
 
-// A placed room model as RoomModel_Draw_80017F1C reads it (RoomModel, include/roommodel.h).
-typedef struct {
-    RoomDrawHdr *hdr;
-    u32 *colors;
-    u8 *prims;
-    u8 padC[0xC];
-    u16 frame;
-} DrawnRoomModel;
 
 // The scratchpad (0x1F800000) as RoomModel_Draw_80017F1C fills it.
 typedef struct {
@@ -894,24 +1024,16 @@ typedef struct {
     u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
     u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u8 pad3C4[4];
-    u8 ci[4];
-    DVECTOR sxy[3];
+    ByteWord ci;
+    SxyWord sxy[3];
     u8 pad3D8[4];
     s32 otz;
     s32 opz;
     u8 pad3E4[4];
-    u8 w0[4];
-    volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
+    ByteWord w0;
+    union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } EmitG3Scratch;
-
-// The head of a prim record of a model's prim list.
-typedef struct {
-    u8 b0, b1, b2, code;
-    u32 w1;
-    u32 w2;
-    u32 cols;
-} PrimPkt;
 
 // EmitG3Scratch's address, kept as a pointer or an integer.
 typedef union { EmitG3Scratch *p; u32 i; } EmitG3ScratchPtr;
@@ -922,13 +1044,13 @@ typedef struct {
     u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
     u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u8 pad3C4[4];
-    u8 ci[4];
-    DVECTOR sxy[4];
+    ByteWord ci;
+    SxyWord sxy[4];
     s32 otz;
     s32 opz;
     s32 opz2;
-    u8 w0[4];
-    volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
+    ByteWord w0;
+    union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
     u8 clip;
 } EmitG4Scratch;
@@ -937,7 +1059,6 @@ typedef struct {
 typedef union { EmitG4Scratch *p; u32 i; } EmitG4ScratchPtr;
 
 extern MATRIX D_800E7980_viewMatrix;
-struct Flags7Model;
 struct ProjVertZ;
 
 extern MATRIX D_800AE920_identityMatrix;
@@ -947,25 +1068,25 @@ extern GameHi D_800F4410_gameHi;
 extern u16 D_800EC084_fogScale;
 extern u8 *D_800EC414_gamePrim;
 
-void RoomModel_Draw_80017F1C(void *ot, void *verts, DrawnRoomModel *m, s32 emitFlags);
-void Model_EmitPrims_800180D8(void *ot, u8 *p, void *verts);
-PrimPkt *Model_EmitG3_80018270(u32 *ot0, PrimPkt *p, ProjVert *v);
-PrimPkt *Model_EmitG4_80018624(u32 *ot, PrimPkt *p, ProjVert *v);
+void RoomModel_Draw_80017F1C(void *ot, void *verts, RoomModel *m, s32 emitFlags);
+void Model_EmitPrims_800180D8(void *ot, ModelPrims p, void *verts);
+PrimHeadCI *Model_EmitG3_80018270(u32 *ot0, PrimHeadCI *p, ProjVert *v);
+PrimHeadCI *Model_EmitG4_80018624(u32 *ot, PrimHeadCI *p, ProjVert *v);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 Room_AreaMaskAt_8004628C(s32, s32, s32, s32);
-void Model_DrawFlags7_8001A434(void *ot, void *verts, struct Flags7Model *model);
+void Model_DrawFlags7_8001A434(void *ot, void *verts, RoomModel *model);
 extern void Effect_SpawnPuff_8006D5A8(void *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, ProjVert *v);
-u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, ProjVert *v);
-u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, ProjVert *v);
-u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, struct ProjVertZ *v);
-u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, ProjVert *v);
-u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, struct ProjVertZ *v);
+PrimF3 *Model_EmitF3_80018EC0(u32 *ot, PrimF3 *p, ProjVert *v);
+PrimTex *Model_EmitFT3_8001980C(u32 *ot, PrimTex *p, ProjVert *v);
+PrimHeadCI *Model_EmitF4_800191F8(u32 *ot, PrimHeadCI *p, ProjVert *v);
+PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, struct ProjVertZ *v);
+PrimTex *Model_EmitGT3_80019DFC(u32 *ot, PrimTex *p, ProjVert *v);
+PrimTex *Model_EmitGT4_8001B3EC(u32 *ot, PrimTex *p, struct ProjVertZ *v);
 
 void RoomModels_Draw_80016F54(void) {
-    u8 *base;
+    u32 *base;
     s32 far;
     s32 fl;
     s32 i;
@@ -980,7 +1101,7 @@ void RoomModels_Draw_80016F54(void) {
     GameHi *st;
     MATRIX *vm; // the view matrix for case 3; never gets a register, so each use reloads the constant
 
-    base = (u8 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    base = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     far = D_800EC060_roomGrid.modelFarZ;
     SetRotMatrix((MATRIX *)((s32 *)D_800E7DC0_projVerts - 0x110));
     SetTransMatrix((MATRIX *)((s32 *)D_800E7DC0_projVerts - 0x110));
@@ -993,12 +1114,12 @@ void RoomModels_Draw_80016F54(void) {
     sc->fogStart = D_800EC060_roomGrid.fogStart;
     mask = Room_AreaMaskAt_8004628C(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, 1);
     mask |= Room_AreaMaskAt_8004628C(D_800EC410_game.cameraEye.vx, D_800EC410_game.cameraEye.vy, D_800EC410_game.cameraEye.vz, 1);
-    fl = *(u32 *)D_800EC410_game.roomHeader & 4;
+    fl = D_800EC410_game.roomHeader->flags & 4;
 
     while (i >= 0) {
         // set per model so loop.c hoists its %hi first (the case 3 %hi then merges into it)
         vm = &D_800E7980_viewMatrix;
-        w = *D_800B4E24_roomModels[i].model;
+        w = D_800B4E24_roomModels[i].model->flags;
 
         if (!(D_800B4E24_roomModels[i].areaMask & mask)) {
             i--;
@@ -1018,19 +1139,19 @@ void RoomModels_Draw_80016F54(void) {
 
             do {
                 gte_SetTransMatrix(&D_800AE920_identityMatrix);
-                sc->v.vz = 0;
-                sc->v.vy = 0;
-                sc->v.vx = 0;
+                sc->v.s.vz = 0;
+                sc->v.s.vy = 0;
+                sc->v.s.vx = 0;
 
                 if ((w & 0xFF) == four) {
-                    sc->v.vy = -st->cameraEyeY;
+                    sc->v.s.vy = -st->cameraEyeY;
                 } else {
-                    sc->v.vy = 0;
+                    sc->v.s.vy = 0;
                 }
 
                 sc->fogScale = 0;
-                RoomModel_ProjectTurned_800162B4((TurnedRoomModel *)&D_800B4E24_roomModels[i], (ProjVert *)cam45);
-                Model_DrawFlags7_8001A434(base + 0x3FFC, cam45, (struct Flags7Model *)&D_800B4E24_roomModels[i]);
+                RoomModel_ProjectTurned_800162B4(&D_800B4E24_roomModels[i], cam45);
+                Model_DrawFlags7_8001A434(base + 0xFFF, cam45, &D_800B4E24_roomModels[i]);
                 // same address as &D_800E7980_viewMatrix; the other symbol keeps this %hi local (built in a0)
                 SetTransMatrix((MATRIX *)((s32 *)D_800E7DC0_projVerts - 0x110));
                 i--;
@@ -1038,7 +1159,7 @@ void RoomModels_Draw_80016F54(void) {
                     break;
                 }
 
-                w = *D_800B4E24_roomModels[i].model;
+                w = D_800B4E24_roomModels[i].model->flags;
             } while ((w & 0xFF) - 4 < 2);
 
             sc->fogScale = D_800EC084_fogScale;
@@ -1048,10 +1169,10 @@ void RoomModels_Draw_80016F54(void) {
         default:
             do { void *camL;
 
-                *(u32 *)&sc->v.vz = *(u32 *)&D_800B4E24_roomModels[i].posZ;
+                sc->v.w.zm = *(u32 *)&D_800B4E24_roomModels[i].posZ;
 
-                if (*(u16 *)&sc->v.pad & mask) {
-                    *(u32 *)&sc->v.vx = *(u32 *)&D_800B4E24_roomModels[i].posX;
+                if (sc->v.h.mask & mask) {
+                    sc->v.w.xy = *(u32 *)&D_800B4E24_roomModels[i].posX;
                     gte_ldv0(&sc->v);
                     gte_rtv0tr();
                     // do/while(0) nest: loop depth only, for loop.c's hoisting thresholds; needed for the byte match
@@ -1070,16 +1191,16 @@ void RoomModels_Draw_80016F54(void) {
                     if (d >= 0 && d >= sc->p.vx * 2 && d >= -sc->p.vx * 2 && d >= sc->p.vy * 3 &&
                         d >= -sc->p.vy * 3 && (far >= z - r || (w & 0xF00) == 0xF00)) {
                         if ((w & 0x300000) && !(w & 0x2000)) {
-                            RoomModel_StepFrame_80016E88((SteppedRoomModel *)&D_800B4E24_roomModels[i]);
+                            RoomModel_StepFrame_80016E88(&D_800B4E24_roomModels[i]);
                         }
 
                         if (w & 0x200000) {
-                            RoomModel_ProjectMorph_800168E8((MorphRoomModel *)&D_800B4E24_roomModels[i], (s32 *)camL);
+                            RoomModel_ProjectMorph_800168E8(&D_800B4E24_roomModels[i], camL);
                         } else {
-                            RoomModel_ProjectTurned_800162B4((TurnedRoomModel *)&D_800B4E24_roomModels[i], (ProjVert *)camL);
+                            RoomModel_ProjectTurned_800162B4(&D_800B4E24_roomModels[i], camL);
                         }
 
-                        RoomModel_Draw_80017F1C(base + ((w >> 12) & 0xF0), camL, (DrawnRoomModel *)&D_800B4E24_roomModels[i], fl | ((w >> 24) & 0xF));
+                        RoomModel_Draw_80017F1C(base + ((w >> 14) & 0x3C), camL, &D_800B4E24_roomModels[i], fl | ((w >> 24) & 0xF));
                     }
                     }
                 }
@@ -1089,17 +1210,17 @@ void RoomModels_Draw_80016F54(void) {
                     break;
                 }
 
-                w = *D_800B4E24_roomModels[i].model;
+                w = D_800B4E24_roomModels[i].model->flags;
             } while ((w & 0xFF) == 0);
             break;
         case 7: {
             s32 off = i << 5;
             do {
 
-                *(u32 *)&sc->v.vz = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
+                sc->v.w.zm = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
 
-                if (*(u16 *)&sc->v.pad & mask) {
-                    *(u32 *)&sc->v.vx = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
+                if (sc->v.h.mask & mask) {
+                    sc->v.w.xy = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
                     gte_ldv0(&sc->v);
                     gte_rtv0tr();
                     gte_stlvnl(&sc->p);
@@ -1122,8 +1243,8 @@ void RoomModels_Draw_80016F54(void) {
                             cam = D_800E7DC0_projVerts;
                         }
 
-                        RoomModel_ProjectTurned_800162B4((TurnedRoomModel *)&(*(RoomModel *)((u8 *)D_800B4E24_roomModels + off)), (ProjVert *)cam);
-                        RoomModel_Draw_80017F1C(base + 0x10, cam, (DrawnRoomModel *)&(*(RoomModel *)((u8 *)D_800B4E24_roomModels + off)), fl);
+                        RoomModel_ProjectTurned_800162B4((RoomModel *)((u8 *)D_800B4E24_roomModels + off), cam);
+                        RoomModel_Draw_80017F1C(base + 4, cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl);
                     }
                 }
 
@@ -1134,7 +1255,7 @@ void RoomModels_Draw_80016F54(void) {
                     break;
                 }
 
-                w = *(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model;
+                w = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model->flags;
             } while ((w & 0xFF) == 0);
             }
             break;
@@ -1143,10 +1264,10 @@ void RoomModels_Draw_80016F54(void) {
             { s32 off = i << 5;
             do {
 
-                *(u32 *)&sc->v.vz = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
+                sc->v.w.zm = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
 
-                if (*(u16 *)&sc->v.pad & mask) {
-                    *(u32 *)&sc->v.vx = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
+                if (sc->v.h.mask & mask) {
+                    sc->v.w.xy = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
                     gte_ldv0(&sc->v);
                     gte_rtv0tr();
                     gte_stlvnl(pv);
@@ -1155,9 +1276,9 @@ void RoomModels_Draw_80016F54(void) {
                         d >= sc->p.vy * 3 && d >= -sc->p.vy * 3) {
                         gte_SetRotMatrix(&D_800AF180_aspectMatrix);
                         gte_SetTransVectorI(pv);
-                        sc->v.vz = 0;
-                        sc->v.vy = 0;
-                        sc->v.vx = 0;
+                        sc->v.s.vz = 0;
+                        sc->v.s.vy = 0;
+                        sc->v.s.vx = 0;
 
                         if (w & 0x1000) {
                             cam = (void *)0x1F800080;
@@ -1165,8 +1286,8 @@ void RoomModels_Draw_80016F54(void) {
                             cam = D_800E7DC0_projVerts;
                         }
 
-                        RoomModel_ProjectTurned_800162B4((TurnedRoomModel *)((u8 *)D_800B4E24_roomModels + off), (ProjVert *)cam);
-                        RoomModel_Draw_80017F1C(base, cam, (DrawnRoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
+                        RoomModel_ProjectTurned_800162B4((RoomModel *)((u8 *)D_800B4E24_roomModels + off), cam);
+                        RoomModel_Draw_80017F1C(base, cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
                         gte_SetRotMatrix(&D_800E7980_viewMatrix);
                         gte_SetTransMatrix(&D_800E7980_viewMatrix);
                     }
@@ -1178,7 +1299,7 @@ void RoomModels_Draw_80016F54(void) {
                     break;
                 }
 
-                w = *(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model;
+                w = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model->flags;
             } while ((w & 0xFF) == 1);
             }
             break;
@@ -1187,10 +1308,10 @@ void RoomModels_Draw_80016F54(void) {
             { s32 off = i << 5;
             do {
 
-                *(u32 *)&sc->v.vz = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
+                sc->v.w.zm = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
 
-                if (*(u16 *)&sc->v.pad & mask) {
-                    *(u32 *)&sc->v.vx = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
+                if (sc->v.h.mask & mask) {
+                    sc->v.w.xy = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
                     gte_ldv0(&sc->v);
                     gte_rtv0tr();
                     gte_stlvnl(pv);
@@ -1200,9 +1321,9 @@ void RoomModels_Draw_80016F54(void) {
                         d >= sc->p.vy * 3 && d >= -sc->p.vy * 3) {
                         gte_SetRotMatrix(&D_800EC090_viewCameraRotMatrix);
                         gte_SetTransVectorI(pv);
-                        sc->v.vz = 0;
-                        sc->v.vy = 0;
-                        sc->v.vx = 0;
+                        sc->v.s.vz = 0;
+                        sc->v.s.vy = 0;
+                        sc->v.s.vx = 0;
 
                         if (w & 0x1000) {
                             cam = (void *)0x1F800080;
@@ -1210,8 +1331,8 @@ void RoomModels_Draw_80016F54(void) {
                             cam = D_800E7DC0_projVerts;
                         }
 
-                        RoomModel_ProjectTurned_800162B4((TurnedRoomModel *)((u8 *)D_800B4E24_roomModels + off), (ProjVert *)cam);
-                        RoomModel_Draw_80017F1C(base, cam, (DrawnRoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
+                        RoomModel_ProjectTurned_800162B4((RoomModel *)((u8 *)D_800B4E24_roomModels + off), cam);
+                        RoomModel_Draw_80017F1C(base, cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
                         gte_SetRotMatrix(&D_800E7980_viewMatrix);
                         gte_SetTransMatrix(&D_800E7980_viewMatrix);
                     }
@@ -1224,7 +1345,7 @@ void RoomModels_Draw_80016F54(void) {
                     break;
                 }
 
-                w = *(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model;
+                w = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model->flags;
             } while ((w & 0xFF) == 8);
             }
             break;
@@ -1233,10 +1354,10 @@ void RoomModels_Draw_80016F54(void) {
             { s32 off = i << 5;
             do {
 
-                *(u32 *)&sc->v.vz = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
+                sc->v.w.zm = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
 
-                if (*(u16 *)&sc->v.pad & mask) {
-                    *(u32 *)&sc->v.vx = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
+                if (sc->v.h.mask & mask) {
+                    sc->v.w.xy = *(u32 *)&(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posX;
                     gte_ldv0(&sc->v);
                     gte_rtv0tr();
                     gte_stlvnl(&sc->p);
@@ -1251,7 +1372,7 @@ void RoomModels_Draw_80016F54(void) {
                         CompMatrix(&D_800E7980_viewMatrix, pv, pv);
 
                         if ((w & 0x102000) == 0x100000) {
-                            RoomModel_StepFrame_80016E88((SteppedRoomModel *)((u8 *)D_800B4E24_roomModels + off));
+                            RoomModel_StepFrame_80016E88((RoomModel *)((u8 *)D_800B4E24_roomModels + off));
                         }
 
                         if (w & 0x1000) {
@@ -1260,8 +1381,8 @@ void RoomModels_Draw_80016F54(void) {
                             cam = D_800E7DC0_projVerts;
                         }
 
-                        RoomModel_Project_8001610C((RoomVertModel *)((u8 *)D_800B4E24_roomModels + off), &sc->m, cam);
-                        RoomModel_Draw_80017F1C(base + ((w >> 12) & 0xF0), cam, (DrawnRoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
+                        RoomModel_Project_8001610C((RoomModel *)((u8 *)D_800B4E24_roomModels + off), &sc->m, cam);
+                        RoomModel_Draw_80017F1C(base + ((w >> 14) & 0x3C), cam, (RoomModel *)((u8 *)D_800B4E24_roomModels + off), fl | ((w >> 24) & 0xF));
                         SetRotMatrix(vm);
                         SetTransMatrix(vm);
                     }
@@ -1274,16 +1395,16 @@ void RoomModels_Draw_80016F54(void) {
                     break;
                 }
 
-                w = *(*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model;
+                w = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model->flags;
             } while ((w & 0xFF) == 3);
             }
             break;
         case 16:
             pv = &sc->v;
             do { s32 *gp0;
-                ((u32 *)&sc->v)[1] = *(u32 *)&D_800B4E24_roomModels[i].posZ;
+                sc->v.w.zm = *(u32 *)&D_800B4E24_roomModels[i].posZ;
                 gp0 = (s32 *)&D_800EC410_game.frame;
-                *(u32 *)&sc->v.vx = *(u32 *)&D_800B4E24_roomModels[i].posX;
+                sc->v.w.xy = *(u32 *)&D_800B4E24_roomModels[i].posX;
                 gte_ldv0(pv);
                 gte_rtv0tr();
                 gte_stlvnl(&sc->p);
@@ -1300,7 +1421,7 @@ void RoomModels_Draw_80016F54(void) {
                     break;
                 }
 
-                w = *D_800B4E24_roomModels[i].model;
+                w = D_800B4E24_roomModels[i].model->flags;
             } while ((w & 0xFF) == 16);
             break;
         }
@@ -1313,13 +1434,13 @@ void RoomModels_Draw_80016F54(void) {
 void Model_Draw_80017CF4(void *ot, void *verts, LitModel *mdl) {
     EmitScratch *s;
     CVECTOR *src;
-    void *p;
+    ModelPrims p;
     s32 i;
     s32 n;
 
     s = (EmitScratch *)0x1F800000;
     n = mdl->model->colourCount;
-    p = mdl->prims;
+    p.h = mdl->prims;
     src = mdl->colours;
 
     for (i = 0; i < n; i++) {
@@ -1341,12 +1462,12 @@ void Model_Draw_80017CF4(void *ot, void *verts, LitModel *mdl) {
 void Model_DrawWithClut_80017DB4(void *ot, void *verts, LitModel *mdl, s32 clut) {
     EmitScratch *s;
     CVECTOR *src;
-    void *p;
+    ModelPrims p;
     s32 i;
     s32 n;
 
     s = (EmitScratch *)0x1F800000;
-    p = mdl->prims;
+    p.h = mdl->prims;
     s->uvOffset = 0;
     s->clutOffset = clut;
     s->emitFlags = 6;
@@ -1372,9 +1493,9 @@ void Model_DrawFlags0_80017E7C(void *ot, MATRIX *verts, Flags0Model *model) {
     u32 *dst;
     s32 i;
     s32 n;
-    s32 prims;
+    ModelPrims prims;
 
-    prims = model->prims;
+    prims.h = model->prims;
     scr = (Flags0Scratch *)0x1F800000;
     scr->emitFlags = 0;
     scr->uvOffset = 0;
@@ -1391,13 +1512,13 @@ void Model_DrawFlags0_80017E7C(void *ot, MATRIX *verts, Flags0Model *model) {
         gte_strgb(&dst[i]);
     }
 
-    Model_EmitPrims_800180D8(ot, (u8 *)prims, verts);
+    Model_EmitPrims_800180D8(ot, prims, verts);
 }
 
-void RoomModel_Draw_80017F1C(void *ot, void *verts, DrawnRoomModel *m, s32 emitFlags) {
+void RoomModel_Draw_80017F1C(void *ot, void *verts, RoomModel *m, s32 emitFlags) {
     RoomColourScratch *s;
-    RoomDrawHdr *h;
-    u8 *prims;
+    RoomModelHdr *h;
+    ModelPrims prims;
     u32 *a;
     u32 *b;
     u32 c;
@@ -1406,8 +1527,8 @@ void RoomModel_Draw_80017F1C(void *ot, void *verts, DrawnRoomModel *m, s32 emitF
     s32 i;
     s32 n;
 
-    prims = m->prims;
-    h = m->hdr;
+    prims.h = m->prims;
+    h = m->model;
     s = (RoomColourScratch *)0x1F800000;
     ((RoomColourScratch *)0x1F800000)->unk3F4 = emitFlags;
     s->unk3C6 = 0;
@@ -1467,32 +1588,32 @@ void RoomModel_Draw_80017F1C(void *ot, void *verts, DrawnRoomModel *m, s32 emitF
 }
 
 // Emits a model's polygons from projected vertices into an ordering table.
-void Model_EmitPrims_800180D8(void *ot, u8 *p, void *verts) {
+void Model_EmitPrims_800180D8(void *ot, ModelPrims p, void *verts) {
     s32 code;
 
-    code = p[3] & 0xFC;
+    code = p.h->w0.b.code & 0xFC;
     gte_ldRFC(0);
     gte_ldGFC(0);
     gte_ldBFC(0);
 
     if (code == 0x24) {
-        p = Model_EmitFT3_8001980C(ot, p, verts);
-        code = p[3] & 0xFC;
+        p.tex = Model_EmitFT3_8001980C(ot, p.tex, verts);
+        code = p.h->w0.b.code & 0xFC;
     }
 
     if (code == 0x2C) {
-        p = Model_EmitFT4_8001A5B8(ot, p, verts);
-        code = p[3] & 0xFC;
+        p.tex = Model_EmitFT4_8001A5B8(ot, p.tex, verts);
+        code = p.h->w0.b.code & 0xFC;
     }
 
     if (code == 0x34) {
-        p = Model_EmitGT3_80019DFC(ot, p, verts);
-        code = p[3] & 0xFC;
+        p.tex = Model_EmitGT3_80019DFC(ot, p.tex, verts);
+        code = p.h->w0.b.code & 0xFC;
     }
 
     if (code == 0x3C) {
-        p = Model_EmitGT4_8001B3EC(ot, p, verts);
-        code = p[3] & 0xFC;
+        p.tex = Model_EmitGT4_8001B3EC(ot, p.tex, verts);
+        code = p.h->w0.b.code & 0xFC;
     }
 
     gte_ldRFC(D_800EC060_roomGrid.fogColour.r);
@@ -1500,31 +1621,31 @@ void Model_EmitPrims_800180D8(void *ot, u8 *p, void *verts) {
     gte_ldBFC(D_800EC060_roomGrid.fogColour.b);
 
     if (code == 0x20) {
-        p = Model_EmitF3_80018EC0(ot, p, verts);
-        code = p[3] & 0xFC;
+        p.f3 = Model_EmitF3_80018EC0(ot, p.f3, verts);
+        code = p.h->w0.b.code & 0xFC;
     }
 
     if (code == 0x28) {
-        p = Model_EmitF4_800191F8(ot, p, verts);
-        code = p[3] & 0xFC;
+        p.ci = Model_EmitF4_800191F8(ot, p.ci, verts);
+        code = p.h->w0.b.code & 0xFC;
     }
 
     if (code == 0x30) {
-        p = (u8 *)Model_EmitG3_80018270(ot, (PrimPkt *)p, verts);
-        code = p[3] & 0xFC;
+        p.ci = Model_EmitG3_80018270(ot, p.ci, verts);
+        code = p.h->w0.b.code & 0xFC;
     }
 
     if (code == 0x38) {
-        Model_EmitG4_80018624(ot, (PrimPkt *)p, verts);
+        Model_EmitG4_80018624(ot, p.ci, verts);
     }
 }
 
 #define s (sp.p)
 
-PrimPkt *Model_EmitG3_80018270(u32 *ot0, PrimPkt *p, ProjVert *v) {
+PrimHeadCI *Model_EmitG3_80018270(u32 *ot0, PrimHeadCI *p, ProjVert *v) {
     EmitG3ScratchPtr sp = { (EmitG3Scratch *)0x1F800000 };
-    u8 *prim;
-    u8 *cp;
+    PacketPtr prim;
+    u8 *cp; // the packet's code byte (prim + 7): the packet is written at offsets from it, as the register held that address; needed for the byte match
     u32 w0, w1;
     u32 a, b, c;
     s32 x0; s16 x2;
@@ -1534,30 +1655,30 @@ PrimPkt *Model_EmitG3_80018270(u32 *ot0, PrimPkt *p, ProjVert *v) {
     s32 i0, i1, i2;
     s32 c0, c1, c2;
 
-    prim = D_800EC414_gamePrim;
-    cp = prim + 7;
+    prim.b = D_800EC414_gamePrim;
+    cp = &prim.g3->code;
     // the primitive loop is built from goto loop / goto test rather than while/do-while,
     // so loop.c does not strength-reduce it; needed for the byte match
 loop:
     do {
-        w0 = p->w1;
-        w1 = p->w2;
+        w0 = p->h.w1;
+        w1 = p->h.w2;
         a = w0 & 0xFFFF;
         b = w0 >> 16;
-        *(u32 *)&s->idx[0] = w0;
+        s->idx.w[0] = w0;
         a = v[a].sxy;
         b = v[b].sxy;
         c = w1 & 0xFFFF;
-        *(u32 *)&s->idx[2] = w1;
+        s->idx.w[1] = w1;
         c = v[c].sxy;
         gte_ldsxy012(a, b, c);
-        *(u32 *)&s->sxy[0] = a;
-        *(u32 *)&s->sxy[1] = b;
-        *(u32 *)&s->sxy[2] = c;
+        s->sxy[0].w = a;
+        s->sxy[1].w = b;
+        s->sxy[2].w = c;
         gte_nclip_b();
-        x0 = s->sxy[0].vx;
-        i0 = s->sxy[1].vx;
-        x2 = s->sxy[2].vx;
+        x0 = s->sxy[0].d.vx;
+        i0 = s->sxy[1].d.vx;
+        x2 = s->sxy[2].d.vx;
         mn = x2;
 
         if (i0 < x0) {
@@ -1573,9 +1694,9 @@ loop:
         }
 
         if (mx < 0 || mn > 0x180) goto skip;
-        x0 = s->sxy[0].vy;
-        i0 = s->sxy[1].vy;
-        y2 = s->sxy[2].vy;
+        x0 = s->sxy[0].d.vy;
+        i0 = s->sxy[1].d.vy;
+        y2 = s->sxy[2].d.vy;
         mn = y2;
 
         if (i0 < x0) {
@@ -1592,9 +1713,9 @@ loop:
 
         if (mx < 0 || mn > 0x100) goto skip;
         gte_stopz(&s->opz);
-        i0 = (s16)s->idx[0];
-        i1 = (s16)s->idx[1];
-        i2 = (s16)s->idx[2];
+        i0 = (s16)s->idx.h[0];
+        i1 = (s16)s->idx.h[1];
+        i2 = (s16)s->idx.h[2];
         gte_ldsz1_m(&v[i0].sz);
         gte_ldsz2_m(&v[i1].sz);
         gte_ldsz3_m(&v[i2].sz);
@@ -1611,18 +1732,18 @@ loop:
             goto test;
         }
 
-        *(u32 *)s->w0 = *(u32 *)p;
-        *(u32 *)s->ci = p->cols;
-        y0 = s->ci[0];
-        c1 = s->ci[1];
-        c2 = s->ci[2];
+        s->w0.w = p->h.w0.w;
+        s->ci.w = p->unkC.w;
+        y0 = s->ci.b[0];
+        c1 = s->ci.b[1];
+        c2 = s->ci.b[2];
         gte_ldrgb0_m(&s->cols[y0]);
         gte_ldrgb1_m(&s->cols[c1]);
         gte_ldrgb2_m(&s->cols[c2]);
 
         if (!(s->emitFlags & 4) && s->fogStart < s->otz) {
-            s->w0[3] |= 2;
-            s->w0[2] &= 0x60;
+            s->w0.b[3] |= 2;
+            s->w0.b[2] &= 0x60;
         }
 
         if (s->otz >= 0xFC0) {
@@ -1636,7 +1757,7 @@ loop:
         }
 
         t = getaddr24(b);
-        setaddr24m(b, (u32)prim << 8);
+        setaddr24m(b, (u32)prim.b << 8);
         setaddr24m(cp - 7, t);
         mn = ((s->otz - s->fogStart) * s->fogScale) >> 12;
         s->otz = mn;
@@ -1658,27 +1779,27 @@ loop:
             gte_dpct();
         }
 
-        if (s->w0[3] & 2) {
-            c0 = s->w0[2];
+        if (s->w0.b[3] & 2) {
+            c0 = s->w0.b[2];
             cp[-4] = 7;
             *(u32 *)(cp - 3) = (c0 << 2) | 0xE1000200;
             cp += 4;
-            prim += 4;
+            prim.w++;
         } else {
             cp[-4] = 6;
         }
 
         p++;
-        gte_strgb3_g3(prim);
-        gte_stsxy3_g3(prim);
-        prim += 0x1C;
-        *cp = s->w0[3];
+        gte_strgb3_g3(prim.g3);
+        gte_stsxy3_g3(prim.g3);
+        prim.g3++;
+        *cp = s->w0.b[3];
         cp += 0x1C;
         t = mx; // dead: keeps mx canonical over mn in cse; needed for the byte match
     } while (0); // loop notes: weights refs without loop.c strength reduction
 test:
-    if ((p->code & 0xFC) == 0x30) goto loop;
-    D_800EC414_gamePrim = prim;
+    if ((p->h.w0.b.code & 0xFC) == 0x30) goto loop;
+    D_800EC414_gamePrim = prim.b;
     return p;
 }
 
@@ -1686,13 +1807,13 @@ test:
 
 #define s (sp.p)
 
-PrimPkt *Model_EmitG4_80018624(u32 *ot, PrimPkt *p, ProjVert *v) {
+PrimHeadCI *Model_EmitG4_80018624(u32 *ot, PrimHeadCI *p, ProjVert *v) {
     EmitG4ScratchPtr sp = { (EmitG4Scratch *)0x1F800000 };
-    u8 *prim;
-    u8 *cp;
+    PacketPtr prim;
+    u8 *cp; // the packet's code byte (prim + 7): the packet is written at offsets from it, as the register held that address; needed for the byte match
     u32 w0, w1;
     u32 a, b;
-    u32 o0, o1, o2;
+    u32 *o0, *o1, *o2;
     s32 x0, x1, x2, x3;
     s32 mn, mx;
     s32 z0, z1, z2, z3, nr;
@@ -1701,48 +1822,48 @@ PrimPkt *Model_EmitG4_80018624(u32 *ot, PrimPkt *p, ProjVert *v) {
     u32 ec;
     u8 k7;
 
-    prim = D_800EC414_gamePrim;
+    prim.b = D_800EC414_gamePrim;
     ec = 0xE1000200;
     k7 = 7;
-    cp = prim + 7;
+    cp = &prim.g4->code;
 loop:
     // do/while(0) around the loop body: its loop notes change register allocation; needed for the byte match
     do {
-        w0 = p->w1;
-        w1 = p->w2;
+        w0 = p->h.w1;
+        w1 = p->h.w2;
         a = w0 & 0xFFFF;
         b = w0 >> 16;
-        *(u32 *)&s->idx[0] = w0;
+        s->idx.w[0] = w0;
         w0 = w1 & 0xFFFF;
         a = v[a].sxy;
         b = v[b].sxy;
         gte_ldsxy01r(a, b);
-        *(u32 *)&s->idx[2] = w1;
+        s->idx.w[1] = w1;
         w1 = w1 >> 16;
         w0 = v[w0].sxy;
         w1 = v[w1].sxy;
-        *(u32 *)&s->sxy[0] = a;
-        *(u32 *)&s->sxy[1] = b;
+        s->sxy[0].w = a;
+        s->sxy[1].w = b;
         gte_ldsxy2r(w0);
-        *(u32 *)&s->sxy[2] = w0;
-        *(u32 *)&s->sxy[3] = w1;
+        s->sxy[2].w = w0;
+        s->sxy[3].w = w1;
         gte_nclip_b();
         // do/while(0) around the screen-bounds test: changes scheduling/allocation of the tests; needed for the byte match
         do {
-        x0 = s->sxy[0].vx;
+        x0 = s->sxy[0].d.vx;
         //  high half of the (never stored) unaligned word at sxy[0].vy: lh with no HI temp,
         //            so the then-branch reload of sxy[1].vx survives cse
-        x1 = *(s32 *)&s->sxy[0].vy >> 16;
+        x1 = *(s32 *)&s->sxy[0].d.vy >> 16;
         if (x1 < x0) {
             x1 = x0;
-            x0 = s->sxy[1].vx;
+            x0 = s->sxy[1].d.vx;
         }
 
-        x2 = s->sxy[2].vx;
-        x3 = *(s32 *)&s->sxy[2].vy >> 16;
+        x2 = s->sxy[2].d.vx;
+        x3 = *(s32 *)&s->sxy[2].d.vy >> 16;
         if (x3 < x2) {
             x3 = x2;
-            x2 = s->sxy[3].vx;
+            x2 = s->sxy[3].d.vx;
         }
 
         mx = x3;
@@ -1753,18 +1874,18 @@ loop:
         gte_stopz_m(&s->opz);
         gte_ldsxy0_m(&s->sxy[3]);
         gte_nclip();
-        x0 = s->sxy[0].vy;
-        x1 = (s32)(*(u32 *)&s->sxy[1].vy << 16) >> 16;
+        x0 = s->sxy[0].d.vy;
+        x1 = (s32)(*(u32 *)&s->sxy[1].d.vy << 16) >> 16;
         if (x1 < x0) {
             x1 = x0;
-            x0 = s->sxy[1].vy;
+            x0 = s->sxy[1].d.vy;
         }
 
-        x2 = s->sxy[2].vy;
-        x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
+        x2 = s->sxy[2].d.vy;
+        x3 = (s32)(*(u32 *)&s->sxy[3].d.vy << 16) >> 16;
         if (x3 < x2) {
             x3 = x2;
-            x2 = s->sxy[3].vy;
+            x2 = s->sxy[3].d.vy;
         }
 
         mx = x3;
@@ -1775,12 +1896,12 @@ loop:
         } while (0);
 
         gte_stopz(&s->opz2);
-        i1 = (s16)s->idx[1];
-        i0 = (s16)s->idx[0];
+        i1 = (s16)s->idx.h[1];
+        i0 = (s16)s->idx.h[0];
         gte_ldsz0_m(&v[i0].sz);
         gte_ldsz1_m(&v[i1].sz);
-        i1 = (s16)s->idx[3];
-        i0 = (s16)s->idx[2];
+        i1 = (s16)s->idx.h[3];
+        i0 = (s16)s->idx.h[2];
         gte_ldsz2_m(&v[i0].sz);
         gte_ldsz3_m(&v[i1].sz);
         gte_avsz4();
@@ -1820,29 +1941,29 @@ loop:
             s->otz = 0xFBF;
         }
 
-        *(u32 *)s->w0 = *(u32 *)p;
+        s->w0.w = p->h.w0.w;
 
         if (!(s->emitFlags & 4) && s->fogStart < s->otz) {
-            s->w0[3] |= 2;
-            s->w0[2] &= 0x60;
+            s->w0.b[3] |= 2;
+            s->w0.b[2] &= 0x60;
         }
 
         switch (((s->opz >> 31) & 2) | (s->opz2 > 0)) {
         case 0:
-            o0 = (u32)ot;
-            *(u32 *)s->ci = p->cols;
+            o0 = ot;
+            s->ci.w = p->unkC.w;
 
             if (!(s->emitFlags & 1)) {
-                o0 = (u32)ot + (s->otz << 2);
+                o0 = ot + s->otz;
             }
 
             t = getaddr24(o0);
-            setaddr24m(o0, (u32)prim << 8);
+            setaddr24m(o0, (u32)prim.b << 8);
             setaddr24m(cp - 7, t);
 
-            if (s->w0[3] & 2) {
-                prim += 4;
-                *(u32 *)(cp - 3) = ((s->w0[2] << 2) & 0x9FF) | ec;
+            if (s->w0.b[3] & 2) {
+                prim.w++;
+                *(u32 *)(cp - 3) = ((s->w0.b[2] << 2) & 0x9FF) | ec;
                 cp[-4] = 9;
                 cp += 4;
             } else {
@@ -1851,24 +1972,24 @@ loop:
 
             if (s->clip) {
                 s32 zz, c0;
-                c0 = s->ci[0];
+                c0 = s->ci.b[0];
                 gte_stszn_r(16, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
-                c0 = s->ci[1];
+                c0 = s->ci.b[1];
                 gte_strgb_m(cp - 3);
                 gte_stszn_r(17, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
-                c0 = s->ci[2];
+                c0 = s->ci.b[2];
                 gte_strgb_m(cp + 5);
                 gte_stszn_r(18, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
-                c0 = s->ci[3];
+                c0 = s->ci.b[3];
                 gte_strgb_m(cp + 13);
                 gte_stszn_r(19, zz);
                 gte_ldrgb_m(&s->cols[c0]);
@@ -1877,12 +1998,12 @@ loop:
                 gte_strgb_m(cp + 21);
             } else {
                 s32 c0, c1;
-                c0 = s->ci[0];
-                c1 = s->ci[1];
+                c0 = s->ci.b[0];
+                c1 = s->ci.b[1];
                 gte_ldrgb0_m(&s->cols[c0]);
                 gte_ldrgb1_m(&s->cols[c1]);
-                c0 = s->ci[2];
-                c1 = s->ci[3];
+                c0 = s->ci.b[2];
+                c1 = s->ci.b[3];
                 gte_strgbn_mm(20, cp - 3);
                 gte_strgbn_mm(21, cp + 5);
                 gte_ldrgb0_m(&s->cols[c0]);
@@ -1891,30 +2012,30 @@ loop:
                 gte_strgbn_mm(21, cp + 21);
             }
 
-            *(u32 *)(cp + 1) = *(u32 *)&s->sxy[0];
+            *(u32 *)(cp + 1) = s->sxy[0].w;
             p++;
-            *cp = s->w0[3];
-            gte_stsxy_mm(12, prim + 0x20);
-            gte_stsxy_mm(13, prim + 0x10);
-            gte_stsxy_mm(14, prim + 0x18);
+            *cp = s->w0.b[3];
+            gte_stsxy_mm(12, &prim.g4->x3);
+            gte_stsxy_mm(13, &prim.g4->x1);
+            gte_stsxy_mm(14, &prim.g4->x2);
             cp += 0x24;
-            prim += 0x24;
+            prim.g4++;
             break;
         case 1:
-            o1 = (u32)ot;
-            *(u32 *)s->ci = p->cols;
+            o1 = ot;
+            s->ci.w = p->unkC.w;
 
             if (!(s->emitFlags & 1)) {
-                o1 = (u32)ot + (s->otz << 2);
+                o1 = ot + s->otz;
             }
 
             t = getaddr24(o1);
-            setaddr24m(o1, (u32)prim << 8);
+            setaddr24m(o1, (u32)prim.b << 8);
             setaddr24m(cp - 7, t);
 
-            if (s->w0[3] & 2) {
-                prim += 4;
-                *(u32 *)(cp - 3) = ((s->w0[2] << 2) & 0x9FF) | ec;
+            if (s->w0.b[3] & 2) {
+                prim.w++;
+                *(u32 *)(cp - 3) = ((s->w0.b[2] << 2) & 0x9FF) | ec;
                 cp[-4] = k7;
                 cp += 4;
             } else {
@@ -1923,18 +2044,18 @@ loop:
 
             if (s->clip) {
                 s32 zz, c0;
-                c0 = s->ci[0];
+                c0 = s->ci.b[0];
                 gte_stszn_r(16, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
-                c0 = s->ci[1];
+                c0 = s->ci.b[1];
                 gte_strgb_m(cp - 3);
                 gte_stszn_r(17, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
-                c0 = s->ci[2];
+                c0 = s->ci.b[2];
                 gte_strgb_m(cp + 5);
                 gte_stszn_r(18, zz);
                 gte_ldrgb_m(&s->cols[c0]);
@@ -1943,9 +2064,9 @@ loop:
                 gte_strgb_m(cp + 13);
             } else {
                 s32 c0, c1, c2;
-                c0 = s->ci[0];
-                c1 = s->ci[1];
-                c2 = s->ci[2];
+                c0 = s->ci.b[0];
+                c1 = s->ci.b[1];
+                c2 = s->ci.b[2];
                 gte_ldrgb0_m(&s->cols[c0]);
                 gte_ldrgb1_m(&s->cols[c1]);
                 gte_ldrgb2_m(&s->cols[c2]);
@@ -1954,29 +2075,29 @@ loop:
                 gte_strgbn_mm(22, cp + 13);
             }
 
-            *(u32 *)(cp + 1) = *(u32 *)&s->sxy[0];
+            *(u32 *)(cp + 1) = s->sxy[0].w;
             p++;
             gte_stsxy_mm(13, cp + 9);
             gte_stsxy_mm(14, cp + 17);
-            prim += 0x1C;
-            *cp = s->w0[3] ^ 8;
+            prim.g3++;
+            *cp = s->w0.b[3] ^ 8;
             cp += 0x1C;
             break;
         case 2:
-            o2 = (u32)ot;
-            *(u32 *)s->ci = p->cols;
+            o2 = ot;
+            s->ci.w = p->unkC.w;
 
             if (!(s->emitFlags & 1)) {
-                o2 += s->otz << 2;
+                o2 += s->otz;
             }
 
             t = getaddr24(o2);
-            setaddr24m(o2, (u32)prim << 8);
+            setaddr24m(o2, (u32)prim.b << 8);
             setaddr24m(cp - 7, t);
 
-            if (s->w0[3] & 2) {
-                prim += 4;
-                *(u32 *)(cp - 3) = ((s->w0[2] << 2) & 0x9FF) | ec;
+            if (s->w0.b[3] & 2) {
+                prim.w++;
+                *(u32 *)(cp - 3) = ((s->w0.b[2] << 2) & 0x9FF) | ec;
                 cp[-4] = k7;
                 cp += 4;
             } else {
@@ -1985,18 +2106,18 @@ loop:
 
             if (s->clip) {
                 s32 zz, c0;
-                c0 = s->ci[1];
+                c0 = s->ci.b[1];
                 gte_stszn_r(16, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
-                c0 = s->ci[2];
+                c0 = s->ci.b[2];
                 gte_strgb_m(cp - 3);
                 gte_stszn_r(17, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
-                c0 = s->ci[3];
+                c0 = s->ci.b[3];
                 gte_strgb_m(cp + 5);
                 gte_stszn_r(18, zz);
                 gte_ldrgb_m(&s->cols[c0]);
@@ -2005,9 +2126,9 @@ loop:
                 gte_strgb_m(cp + 13);
             } else {
                 s32 c0, c1, c2;
-                c0 = s->ci[1];
-                c1 = s->ci[2];
-                c2 = s->ci[3];
+                c0 = s->ci.b[1];
+                c1 = s->ci.b[2];
+                c2 = s->ci.b[3];
                 gte_ldrgb0_m(&s->cols[c0]);
                 gte_ldrgb1_m(&s->cols[c1]);
                 gte_ldrgb2_m(&s->cols[c2]);
@@ -2020,8 +2141,8 @@ loop:
             gte_stsxy_mm(12, cp + 17);
             gte_stsxy_mm(13, cp + 1);
             gte_stsxy_mm(14, cp + 9);
-            prim += 0x1C;
-            *cp = s->w0[3] ^ 8;
+            prim.g3++;
+            *cp = s->w0.b[3] ^ 8;
             cp += 0x1C;
             break;
         case 3:
@@ -2034,14 +2155,18 @@ loop:
     } while (0);
 
     // goto rather than a do/while on this test: a real loop's notes change register allocation (byte match)
-    if ((p->code & 0xFC) == 0x38) goto loop;
-    D_800EC414_gamePrim = prim;
+    if ((p->h.w0.b.code & 0xFC) == 0x38) goto loop;
+    D_800EC414_gamePrim = prim.b;
     return p;
 }
 
 #undef s
 
 // ---- Prim emitters -------------------------------------------------------
+
+// Some addresses below stay integer sums or byte offsets ((c << 2) + (u32)s, (u32)ot + (otz << 2), the
+// D_800E7DC0_projVerts - 0x110 alias of the view matrix): the typed forms (&s->cols[c], ot + otz,
+// &D_800E7980_viewMatrix) add in the other operand order or reschedule; needed for the byte match.
 
 // GTE macros from include/gte_extra.h: gte_nclip_bm (nclip + "memory" clobber, so cse does not forward the
 // sxy word stores into the lw after it); avsz2_cpu / avsz3_cpu / avsz4_cpu (CPU-side average of the vertex sz
@@ -2082,12 +2207,12 @@ typedef struct {
     u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
     u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u8 pad3C4[0x3CC - 0x3C4];
-    DVECTOR sxy[3];
+    SxyWord sxy[3];
     u8 pad3D8[4];
     s32 otz;
     s32 opz;
     u8 pad3E4[8];
-    volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
+    union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } EmitF3Scratch;
 
@@ -2101,13 +2226,13 @@ typedef struct {
     u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
     u8 pad3C6[2];
-    u8 ci[4];
-    DVECTOR sxy[4];
+    ByteWord ci;
+    SxyWord sxy[4];
     s32 otz;
     s32 opz;
     s32 opz2;
-    u8 w0[4];
-    volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
+    ByteWord w0;
+    union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
     u8 mode;
     u16 tpage;
@@ -2123,14 +2248,14 @@ typedef struct {
     u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
     u8 pad3C6[2];
-    u8 ci[4];
-    DVECTOR sxy[3];
+    ByteWord ci;
+    SxyWord sxy[3];
     u8 pad3D8[4];
     s32 otz;
     s32 opz;
     u8 pad3E4[4];
-    u8 w0[4];
-    volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
+    ByteWord w0;
+    union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
     u8 mode;
     u16 tpage;
@@ -2139,11 +2264,6 @@ typedef struct {
 // EmitTex3Scratch's address, kept as a pointer or an integer.
 typedef union { EmitTex3Scratch *p; u32 i; } EmitTex3ScratchPtr;
 
-// A model header as Model_DrawFlags7_8001A434 reads it.
-typedef struct {
-    u8 pad[0xE];
-    u16 count;
-} Flags7Hdr;
 
 // The scratchpad (0x1F800000) as Model_DrawFlags7_8001A434 sets it.
 typedef struct {
@@ -2156,12 +2276,6 @@ typedef struct {
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } Flags7Scratch;
 
-// A model's words as Model_DrawFlags7_8001A434 reads them.
-typedef struct Flags7Model {
-    Flags7Hdr *hdr;
-    CVECTOR *colors;
-    u8 *prims;
-} Flags7Model;
 
 // A projected vertex as the FT4/GT4 emitters read it: its depth as a word or a halfword.
 typedef struct ProjVertZ {
@@ -2207,13 +2321,13 @@ typedef struct {
     u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
     u8 pad3C6[2];
-    u8 ci[4];
-    DVECTOR sxy[4];
+    ByteWord ci;
+    SxyWord sxy[4];
     s32 otz;
     s32 opz;
     s32 opz2;
-    u8 w0[4];
-    volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
+    ByteWord w0;
+    union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
     u8 clip;
     u16 tpage;
@@ -2239,13 +2353,13 @@ typedef struct {
     u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
     u16 uvOffset;                       // added to each vertex's u/v halfword by Model_EmitGT4 (low byte u, high byte v; Radar_UpdateGadget scrolls v by the frame counter)
-    u8 ci[4];
-    DVECTOR sxy[4];
+    ByteWord ci;
+    SxyWord sxy[4];
     s32 otz;
     s32 opz;
     s32 opz2;
-    u8 w0[4];
-    volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
+    ByteWord w0;
+    union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
     u8 clip;
     u16 tpage;
@@ -2261,11 +2375,6 @@ typedef struct {
     s16 pad;
 } ProjVertS16;
 
-// A model's words as the screen-space drawers read them: the prim list.
-typedef struct PrimListModel {
-    u8 pad0[8];
-    u8 *prims;
-} PrimListModel;
 
 // The scratchpad as Model_DrawScreenTex_8001C308 and Model_DrawWireframe_8001C938 use it.
 typedef struct {
@@ -2279,7 +2388,7 @@ typedef struct {
 // The POLY_FT3 and POLY_FT4 packets are libgpu.h's.
 
 // A LINE_F4 packet.
-typedef struct {
+typedef struct LineF4 {
     u8 tag[3];
     u8 len;
     u8 r0, g0, b0, code;
@@ -2291,7 +2400,7 @@ typedef struct {
 } LineF4;
 
 // A LINE_F5 packet.
-typedef struct {
+typedef struct LineF5 {
     u8 tag[3];
     u8 len;
     u8 r0, g0, b0, code;
@@ -2310,7 +2419,7 @@ typedef struct {
 
 // A projected vertex as Model_DrawEnvMap_8001CE74 reads it.
 typedef struct ProjVertXY {
-    ScreenXY sxy;
+    union { ScreenXY p; u32 w; } sxy;
     s16 sz;
     s16 pad;
 } ProjVertXY;
@@ -2318,7 +2427,7 @@ typedef struct ProjVertXY {
 // The scratchpad as Model_DrawEnvMap_8001CE74 uses it.
 typedef struct {
     u8 pad0[0x3CC];
-    ScreenXY sxy[4];
+    union { ScreenXY p; u32 w; } sxy[4];
     s32 otz;
     s32 opz;
     s32 opz2;
@@ -2334,8 +2443,24 @@ typedef struct {
     u16 pad[3];
 } VertWorkUVAt6;
 
+// A POLY_FT3 packet written a word or halfword at a time.
+typedef struct PolyFT3Halves {
+    u8 tag[3];
+    u8 len;
+    u8 r0, g0, b0, code;
+    u32 xy0;
+    u16 uv0;
+    u16 clut;
+    u32 xy1;
+    u16 uv1;
+    u16 tpage;
+    u32 xy2;
+    u16 uv2;
+    u16 pad2;
+} PolyFT3Halves;
+
 // A POLY_FT4 packet written a word or halfword at a time.
-typedef struct {
+typedef struct PolyFT4Words {
     u8 tag[3];
     u8 len;
     u8 r0, g0, b0, code;
@@ -2361,12 +2486,6 @@ typedef struct {
     s16 unk6;
 } RainbowVert;
 
-// The head of a prim record of a model's prim list.
-typedef struct {
-    u8 b0, len, b2, code;
-    u32 w1;
-    u32 w2;
-} PrimHead;
 
 // A model's words as Model_DrawRainbow_8001D550 reads them: the prim list.
 typedef struct {
@@ -2380,13 +2499,13 @@ typedef struct {
     u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
     u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u8 pad3C4[4];
-    u8 ci[4];
-    DVECTOR sxy[4];
+    ByteWord ci;
+    SxyWord sxy[4];
     s32 otz;
     s32 opz;
     s32 opz2;
-    u8 w0[4];
-    volatile u16 idx[4];                // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
+    ByteWord w0;
+    union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } RainbowScratch;
 
@@ -2411,7 +2530,7 @@ typedef struct {
 } SubdivQuadGT4;
 
 // A POLY_GT4 packet.
-typedef struct {
+typedef struct PolyGT4 {
     u8 tag[3];
     u8 len;
     union { u32 w; struct { u8 r, g, b, code; } b; } rc0;
@@ -2436,13 +2555,13 @@ typedef struct {
     u16 fogScale;                       // depth-cue scale: copied from D_800EC060_roomGrid.fogScale; the emitters compute ((otz - fogStart) * fogScale) >> 12
     u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u8 pad3C4[4];
-    u8 ci[4];
-    DVECTOR sxy[4];
+    ByteWord ci;
+    SxyWord sxy[4];
     s32 otz;
     s32 opz;
     s32 opz2;
-    u8 w0[4];
-    u16 idx[4];
+    ByteWord w0;
+    union { u16 h[4]; u32 w[2]; } idx;
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } SubdivScratch;
 
@@ -2461,7 +2580,7 @@ typedef struct SubdivQuadFT4 {
 } SubdivQuadFT4;
 
 // A POLY_FT4 packet as Model_SubdivFT4_8001E848 writes it.
-typedef struct {
+typedef struct PolyFT4Halves {
     u8 tag[3];
     u8 len;
     union { u32 w; struct { u8 r, g, b, code; } b; } rc;
@@ -2480,16 +2599,16 @@ typedef struct {
 extern VertWorkUVAt6 D_800EA126_vertWorkUV[];
 extern s32 D_800AE940_rainbowColours[];
 
-u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, SubdivQuadGT4 *p, s32 depth);
-u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, SubdivQuadFT4 *p, s32 depth);
+void *Model_SubdivGT4_8001DB94(u32 *ot, void *prim, SubdivQuadGT4 *p, s32 depth);
+void *Model_SubdivFT4_8001E848(u32 *ot, void *prim, SubdivQuadFT4 *p, s32 depth);
 
 static inline void addp(u32 *o, void *q) { u32 t = getaddr24(o); setaddr24m(o, (u32)q << 8); setaddr24m(q, t); }
 
 #define s (sp.p)
 
-u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, ProjVert *v) {
+PrimF3 *Model_EmitF3_80018EC0(u32 *ot, PrimF3 *p, ProjVert *v) {
     EmitF3ScratchPtr sp = { (EmitF3Scratch *)0x1F800000 };
-    u8 *prim;
+    PacketPtr prim;
     u32 w0, w1;
     u32 a, b, c;
     s32 x0, x1; s16 x2;
@@ -2498,27 +2617,27 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, ProjVert *v) {
     s32 i0, i1, i2;
     s32 my; s16 y2;
 
-    prim = D_800EC414_gamePrim;
+    prim.b = D_800EC414_gamePrim;
 
     do {
-        w0 = *(u32 *)(p + 4);
-        w1 = *(u32 *)(p + 8);
+        w0 = p->h.w1;
+        w1 = p->h.w2;
         a = w0 & 0xFFFF;
         b = w0 >> 16;
-        *(u32 *)&s->idx[0] = w0;
+        s->idx.w[0] = w0;
         a = v[a].sxy;
         b = v[b].sxy;
         c = w1 & 0xFFFF;
-        *(u32 *)&s->idx[2] = w1;
+        s->idx.w[1] = w1;
         c = v[c].sxy;
         gte_ldsxy012(a, b, c);
-        *(u32 *)&s->sxy[0] = a;
-        *(u32 *)&s->sxy[1] = b;
-        *(u32 *)&s->sxy[2] = c;
+        s->sxy[0].w = a;
+        s->sxy[1].w = b;
+        s->sxy[2].w = c;
         gte_nclip_b();
-        x0 = s->sxy[0].vx;
-        x1 = s->sxy[1].vx;
-        x2 = s->sxy[2].vx;
+        x0 = s->sxy[0].d.vx;
+        x1 = s->sxy[1].d.vx;
+        x2 = s->sxy[2].d.vx;
         mn = x2;
 
         if (x1 < x0) {
@@ -2534,13 +2653,13 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, ProjVert *v) {
         }
 
         if (mx < 0 || mn > 0x180) {
-            p += 0x10;
+            p++;
             continue;
         }
 
-        x0 = s->sxy[0].vy;
-        x1 = s->sxy[1].vy;
-        y2 = s->sxy[2].vy;
+        x0 = s->sxy[0].d.vy;
+        x1 = s->sxy[1].d.vy;
+        y2 = s->sxy[2].d.vy;
         mn = y2;
 
         if (x1 < x0) {
@@ -2556,16 +2675,16 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, ProjVert *v) {
         }
 
         if (my < 0 || mn > 0x100) {
-            p += 0x10;
+            p++;
             continue;
         }
 
         gte_stopz(&s->opz);
         t = mx; // dead: keeps mx/my canonical over mn in cse; needed for the byte match
         t = my;
-        i0 = (s16)s->idx[0];
-        i1 = (s16)s->idx[1];
-        i2 = (s16)s->idx[2];
+        i0 = (s16)s->idx.h[0];
+        i1 = (s16)s->idx.h[1];
+        i2 = (s16)s->idx.h[2];
         gte_ldsz1_m(&v[i0].sz);
         gte_ldsz2_m(&v[i1].sz);
         gte_ldsz3_m(&v[i2].sz);
@@ -2573,7 +2692,7 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, ProjVert *v) {
         gte_stotz_m(&s->otz);
 
         if (s->opz < 0 || s->otz < 0x1B || (!(s->emitFlags & 1) && s->otz - s->fogStart > 0x100)) {
-            p += 0x10;
+            p++;
             continue;
         }
 
@@ -2590,13 +2709,13 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, ProjVert *v) {
         {
             u32 t;
             t = getaddr24(b);
-            setaddr24m(b, (u32)prim << 8);
-            setaddr24m(prim, t);
+            setaddr24m(b, (u32)prim.b << 8);
+            setaddr24m(prim.b, t);
         }
 
         x0 = ((s->otz - s->fogStart) * s->fogScale) >> 12;
         s->otz = x0;
-        gte_ldrgb_m(&s->cols[p[0xC]]);
+        gte_ldrgb_m(&s->cols[p->unkC]);
         w1 = x0 >= 0;
         if (w1) {
             if (x0 < 0x1001) {
@@ -2612,23 +2731,23 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, ProjVert *v) {
         gte_lddp(t2);
         gte_dpcs();
 
-        if (p[3] & 2) {
-            t = p[2];
-            prim[3] = 5;
-            *(u32 *)(prim + 4) = (t << 2) | 0xE1000200;
-            prim += 4;
+        if (p->h.w0.b.code & 2) {
+            t = p->h.w0.b.b2;
+            setlen(prim.f3, 5);
+            prim.w[1] = (t << 2) | 0xE1000200;
+            prim.w++;
         } else {
-            prim[3] = 4;
+            setlen(prim.f3, 4);
         }
 
-        gte_strgb(prim + 4);
-        gte_stsxy3_f3(prim);
-        prim[7] = p[3];
-        prim += 0x14;
-        p += 0x10;
-    } while ((p[3] & 0xFC) == 0x20);
+        gte_strgb(&prim.f3->r0);
+        gte_stsxy3_f3(prim.f3);
+        prim.f3->code = p->h.w0.b.code;
+        prim.f3++;
+        p++;
+    } while ((p->h.w0.b.code & 0xFC) == 0x20);
 
-    D_800EC414_gamePrim = prim;
+    D_800EC414_gamePrim = prim.b;
     return p;
 }
 
@@ -2636,55 +2755,55 @@ u8 *Model_EmitF3_80018EC0(u32 *ot, u8 *p, ProjVert *v) {
 
 #define s (sp.p)
 
-u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, ProjVert *v) {
+PrimHeadCI *Model_EmitF4_800191F8(u32 *ot, PrimHeadCI *p, ProjVert *v) {
     EmitF4ScratchPtr sp = { (EmitF4Scratch *)0x1F800000 };
-    u8 *prim;
+    PacketPtr prim;
     u32 w0, w1;
     u32 a, b;
-    u32 o0, o1, o2;
+    u32 *o0, *o1, *o2;
     s32 x0, x1, x2, x3;
     s32 mn, mx;
     s32 z, t;
     s32 i0, i1;
 
-    prim = D_800EC414_gamePrim;
+    prim.b = D_800EC414_gamePrim;
 
     do {
-        w0 = *(u32 *)(p + 4);
-        w1 = *(u32 *)(p + 8);
+        w0 = p->h.w1;
+        w1 = p->h.w2;
         a = w0 & 0xFFFF;
         b = w0 >> 16;
-        *(u32 *)&s->idx[0] = w0;
+        s->idx.w[0] = w0;
         w0 = w1 & 0xFFFF;
         a = v[a].sxy;
         b = v[b].sxy;
         gte_ldsxy01r(a, b);
-        *(u32 *)&s->idx[2] = w1;
+        s->idx.w[1] = w1;
         w1 = w1 >> 16;
         w0 = v[w0].sxy;
         w1 = v[w1].sxy;
-        *(u32 *)&s->sxy[0] = a;
-        *(u32 *)&s->sxy[1] = b;
+        s->sxy[0].w = a;
+        s->sxy[1].w = b;
         gte_ldsxy2r(w0);
-        *(u32 *)&s->sxy[2] = w0;
-        *(u32 *)&s->sxy[3] = w1;
+        s->sxy[2].w = w0;
+        s->sxy[3].w = w1;
         gte_nclip_bm();
         // do/while(0): loop-depth weight steers the scratch base into t2; needed for the byte match.
         // The two goto skip jump out of it (a continue inside would only end the do/while(0))
         do {
-        x0 = s->sxy[0].vx;
+        x0 = s->sxy[0].d.vx;
         // word load + shifts (combine -> lh): no HI temp, so the then-branch reload survives cse
-        x1 = (s32)(*(u32 *)&s->sxy[1].vx << 16) >> 16;
+        x1 = (s32)(*(u32 *)&s->sxy[1].d.vx << 16) >> 16;
         if (x1 < x0) {
             x1 = x0;
-            x0 = s->sxy[1].vx;
+            x0 = s->sxy[1].d.vx;
         }
 
-        x2 = s->sxy[2].vx;
-        x3 = (s32)(*(u32 *)&s->sxy[3].vx << 16) >> 16;
+        x2 = s->sxy[2].d.vx;
+        x3 = (s32)(*(u32 *)&s->sxy[3].d.vx << 16) >> 16;
         if (x3 < x2) {
             x3 = x2;
-            x2 = s->sxy[3].vx;
+            x2 = s->sxy[3].d.vx;
         }
 
         mx = x3;
@@ -2692,18 +2811,18 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, ProjVert *v) {
         mn = x2;
         if (x0 < mn) mn = x0;
         if (mx < 0 || mn > 0x180) goto skip;
-        x0 = s->sxy[0].vy;
-        x1 = (s32)(*(u32 *)&s->sxy[1].vy << 16) >> 16;
+        x0 = s->sxy[0].d.vy;
+        x1 = (s32)(*(u32 *)&s->sxy[1].d.vy << 16) >> 16;
         if (x1 < x0) {
             x1 = x0;
-            x0 = s->sxy[1].vy;
+            x0 = s->sxy[1].d.vy;
         }
 
-        x2 = s->sxy[2].vy;
-        x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
+        x2 = s->sxy[2].d.vy;
+        x3 = (s32)(*(u32 *)&s->sxy[3].d.vy << 16) >> 16;
         if (x3 < x2) {
             x3 = x2;
-            x2 = s->sxy[3].vy;
+            x2 = s->sxy[3].d.vy;
         }
 
         mx = x3;
@@ -2717,19 +2836,19 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, ProjVert *v) {
         gte_ldsxy0_m(&s->sxy[3]);
         gte_nclip();
         gte_stopz(&s->opz2);
-        i1 = (s16)s->idx[1];
-        i0 = (s16)s->idx[0];
+        i1 = (s16)s->idx.h[1];
+        i0 = (s16)s->idx.h[0];
         gte_ldsz0_m(&v[i0].sz);
         gte_ldsz1_m(&v[i1].sz);
-        i1 = (s16)s->idx[3];
-        i0 = (s16)s->idx[2];
+        i1 = (s16)s->idx.h[3];
+        i0 = (s16)s->idx.h[2];
         gte_ldsz2_m(&v[i0].sz);
         gte_ldsz3_m(&v[i1].sz);
         gte_avsz4();
         gte_stotz_m(&s->otz);
         z = s->otz;
-        if (z < 0x1B) { p += 0x10; continue; }
-        if (!(s->emitFlags & 1) && z - s->fogStart > 0x100) { p += 0x10; continue; }
+        if (z < 0x1B) { p++; continue; }
+        if (!(s->emitFlags & 1) && z - s->fogStart > 0x100) { p++; continue; }
 
         if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
@@ -2737,29 +2856,29 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, ProjVert *v) {
 
         switch (((s->opz >> 31) & 2) | (s->opz2 > 0)) {
         case 0:
-            o0 = (u32)ot;
+            o0 = ot;
 
             if (!(s->emitFlags & 1)) {
-                o0 = (u32)ot + (s->otz << 2);
+                o0 = ot + s->otz;
             }
 
             {
                 u32 t;
                 t = getaddr24(o0);
-                setaddr24m(o0, (u32)prim << 8);
-                setaddr24m(prim, t);
+                setaddr24m(o0, (u32)prim.b << 8);
+                setaddr24m(prim.b, t);
             }
 
-            if (p[3] & 2) {
-                *(u32 *)(prim + 4) = ((p[2] << 2) & 0x9FF) | 0xE1000200;
-                prim[3] = 6;
-                prim += 4;
+            if (p->h.w0.b.code & 2) {
+                prim.w[1] = ((p->h.w0.b.b2 << 2) & 0x9FF) | 0xE1000200;
+                setlen(prim.f4w, 6);
+                prim.w++;
             } else {
-                prim[3] = 5;
+                setlen(prim.f4w, 5);
             }
 
             z = ((s->otz - s->fogStart) * s->fogScale) >> 12;
-            *(u32 *)s->ci = *(u32 *)(p + 0xC);
+            s->ci.w = p->unkC.w;
             s->otz = z;
 
             if (z >= 0) {
@@ -2773,40 +2892,40 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, ProjVert *v) {
             }
 
             s->otz = t;
-            gte_ldrgb_m((CVECTOR *)((u8 *)s + (s->ci[0] << 2)));
+            gte_ldrgb_m((CVECTOR *)((u8 *)s + (s->ci.b[0] << 2)));
             gte_lddp_n(t);
             gte_dpcs();
-            gte_strgb(prim + 4);
-            *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
-            gte_stsxy3_f4x(prim);
-            prim[7] = p[3];
-            prim += 0x18;
-            p += 0x10;
+            gte_strgb(&prim.f4w->r0);
+            prim.f4w->xy0 = s->sxy[0].w;
+            gte_stsxy3_f4x(prim.f4w);
+            prim.f4w->code = p->h.w0.b.code;
+            prim.f4w++;
+            p++;
             break;
         case 1:
-            o1 = (u32)ot;
+            o1 = ot;
 
             if (!(s->emitFlags & 1)) {
-                o1 = (u32)ot + (s->otz << 2);
+                o1 = ot + s->otz;
             }
 
             {
                 u32 t;
                 t = getaddr24(o1);
-                setaddr24m(o1, (u32)prim << 8);
-                setaddr24m(prim, t);
+                setaddr24m(o1, (u32)prim.b << 8);
+                setaddr24m(prim.b, t);
             }
 
-            if (s->w0[3] & 2) {
-                *(u32 *)(prim + 4) = ((s->w0[2] << 2) & 0x9FF) | 0xE1000200;
-                prim[3] = 5;
-                prim += 4;
+            if (s->w0.b[3] & 2) {
+                prim.w[1] = ((s->w0.b[2] << 2) & 0x9FF) | 0xE1000200;
+                setlen(prim.f4w, 5);
+                prim.w++;
             } else {
-                prim[3] = 4;
+                setlen(prim.f3w, 4);
             }
 
             z = ((s->otz - s->fogStart) * s->fogScale) >> 12;
-            *(u32 *)s->ci = *(u32 *)(p + 0xC);
+            s->ci.w = p->unkC.w;
             s->otz = z;
 
             if (z >= 0) {
@@ -2820,45 +2939,45 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, ProjVert *v) {
             }
 
             s->otz = t;
-            gte_ldrgb_m((CVECTOR *)((u8 *)s + (s->ci[0] << 2)));
+            gte_ldrgb_m((CVECTOR *)((u8 *)s + (s->ci.b[0] << 2)));
             gte_lddp_n(t);
             gte_dpcs();
             {
             u32 q;
-            q = *(u32 *)&s->sxy[0];
-            gte_stsxy_mm(13, prim + 0xC);
-            gte_stsxy_mm(14, prim + 0x10);
-            *(u32 *)(prim + 8) = q;
+            q = s->sxy[0].w;
+            gte_stsxy_mm(13, &prim.f3w->xy1);
+            gte_stsxy_mm(14, &prim.f3w->xy2);
+            prim.f3w->xy0 = q;
             }
 
-            gte_strgb(prim + 4);
-            prim[7] = 0x20;
-            prim += 0x14;
-            { p += 0x10; continue; }
+            gte_strgb(&prim.f4w->r0);
+            prim.f3w->code = 0x20;
+            prim.f3w++;
+            { p++; continue; }
         case 2:
-            o2 = (u32)ot;
+            o2 = ot;
 
             if (!(s->emitFlags & 1)) {
-                o2 += s->otz << 2;
+                o2 += s->otz;
             }
 
             {
                 u32 t;
                 t = getaddr24(o2);
-                setaddr24m(o2, (u32)prim << 8);
-                setaddr24m(prim, t);
+                setaddr24m(o2, (u32)prim.b << 8);
+                setaddr24m(prim.b, t);
             }
 
-            if (s->w0[3] & 2) {
-                *(u32 *)(prim + 4) = ((s->w0[2] << 2) & 0x9FF) | 0xE1000200;
-                prim[3] = 5;
-                prim += 4;
+            if (s->w0.b[3] & 2) {
+                prim.w[1] = ((s->w0.b[2] << 2) & 0x9FF) | 0xE1000200;
+                setlen(prim.f4w, 5);
+                prim.w++;
             } else {
-                prim[3] = 4;
+                setlen(prim.f3w, 4);
             }
 
             z = ((s->otz - s->fogStart) * s->fogScale) >> 12;
-            *(u32 *)s->ci = *(u32 *)(p + 0xC);
+            s->ci.w = p->unkC.w;
             s->otz = z;
 
             if (z >= 0) {
@@ -2872,24 +2991,24 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, ProjVert *v) {
             }
 
             s->otz = t;
-            gte_ldrgb_m((CVECTOR *)((u8 *)s + (s->ci[0] << 2)));
+            gte_ldrgb_m((CVECTOR *)((u8 *)s + (s->ci.b[0] << 2)));
             gte_lddp_n(t);
             gte_dpcs();
-            gte_stsxy_mm(12, prim + 0x10);
-            gte_stsxy_mm(13, prim + 8);
-            gte_stsxy_mm(14, prim + 0xC);
-            gte_strgb(prim + 4);
-            prim[7] = 0x20;
-            prim += 0x14;
-            { p += 0x10; continue; }
+            gte_stsxy_mm(12, &prim.f3w->xy2);
+            gte_stsxy_mm(13, &prim.f3w->xy0);
+            gte_stsxy_mm(14, &prim.f3w->xy1);
+            gte_strgb(&prim.f4w->r0);
+            prim.f3w->code = 0x20;
+            prim.f3w++;
+            { p++; continue; }
         case 3:
         skip:
-            p += 0x10;
+            p++;
             break;
         }
-    } while ((p[3] & 0xFC) == 0x28);
+    } while ((p->h.w0.b.code & 0xFC) == 0x28);
 
-    D_800EC414_gamePrim = prim;
+    D_800EC414_gamePrim = prim.b;
     return p;
 }
 
@@ -2897,9 +3016,9 @@ u8 *Model_EmitF4_800191F8(u32 *ot, u8 *p, ProjVert *v) {
 
 #define s (sp.p)
 
-u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, ProjVert *v) {
+PrimTex *Model_EmitFT3_8001980C(u32 *ot, PrimTex *p, ProjVert *v) {
     EmitTex3ScratchPtr sp = { (EmitTex3Scratch *)0x1F800000 };
-    u8 *prim;
+    PacketPtr prim;
     u32 w0, w1;
     u32 a, b, c;
     s32 x0, x1; s16 x2;
@@ -2910,27 +3029,27 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, ProjVert *v) {
     s32 zb, zc, nr;
     u8 fl;
 
-    prim = D_800EC414_gamePrim;
+    prim.b = D_800EC414_gamePrim;
 
     do {
-        w0 = *(u32 *)(p + 4);
-        w1 = *(u32 *)(p + 8);
+        w0 = p->h.w1;
+        w1 = p->h.w2;
         a = w0 & 0xFFFF;
         b = w0 >> 16;
-        *(u32 *)&s->idx[0] = w0;
+        s->idx.w[0] = w0;
         a = v[a].sxy;
         b = v[b].sxy;
         c = w1 & 0xFFFF;
-        *(u32 *)&s->idx[2] = w1;
+        s->idx.w[1] = w1;
         c = v[c].sxy;
         gte_ldsxy012(a, b, c);
-        *(u32 *)&s->sxy[0] = a;
-        *(u32 *)&s->sxy[1] = b;
-        *(u32 *)&s->sxy[2] = c;
+        s->sxy[0].w = a;
+        s->sxy[1].w = b;
+        s->sxy[2].w = c;
         gte_nclip_b();
-        x0 = s->sxy[0].vx;
-        x1 = s->sxy[1].vx;
-        x2 = s->sxy[2].vx;
+        x0 = s->sxy[0].d.vx;
+        x1 = s->sxy[1].d.vx;
+        x2 = s->sxy[2].d.vx;
         mn = x2;
 
         if (x1 < x0) {
@@ -2946,20 +3065,20 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, ProjVert *v) {
         }
 
         if (mx < 0 || mn > 0x180) {
-            p += 0x1C;
+            p++;
             continue;
         }
 
         gte_stopz(&s->opz);
 
         if (s->opz < 0) {
-            p += 0x1C;
+            p++;
             continue;
         }
 
-        x0 = s->sxy[0].vy;
-        x1 = s->sxy[1].vy;
-        y2 = s->sxy[2].vy;
+        x0 = s->sxy[0].d.vy;
+        x1 = s->sxy[1].d.vy;
+        y2 = s->sxy[2].d.vy;
         mn = y2;
 
         if (x1 < x0) {
@@ -2975,15 +3094,15 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, ProjVert *v) {
         }
 
         if (my < 0 || mn > 0x100) {
-            p += 0x1C;
+            p++;
             continue;
         }
 
         t = mx; // dead: keeps mx/my canonical over mn in cse; needed for the byte match
         t = my;
-        i0 = (s16)s->idx[0];
-        i1 = (s16)s->idx[1];
-        i2 = (s16)s->idx[2];
+        i0 = (s16)s->idx.h[0];
+        i1 = (s16)s->idx.h[1];
+        i2 = (s16)s->idx.h[2];
         gte_ldsz1_m(&v[i0].sz);
         gte_ldsz2_m(&v[i1].sz);
         gte_ldsz3_m(&v[i2].sz);
@@ -2991,12 +3110,12 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, ProjVert *v) {
         gte_stotz_m(&s->otz);
 
         if (s->otz < 0x1B) {
-            p += 0x1C;
+            p++;
             continue;
         }
 
         nr = s->fogStart << 2;
-        *(u32 *)s->w0 = *(u32 *)p;
+        s->w0.w = p->h.w0.w;
         gte_ReadSZ123(x0, zb, zc);
         x0 = (x0 - nr) << 2;
         zb = (zb - nr) << 2;
@@ -3013,14 +3132,14 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, ProjVert *v) {
 
         if ((x0 == 0 && zb == 0 && zc == 0) || (x0 > 0x1000 && zb > 0x1000 && zc > 0x1000) || ((fl = s->emitFlags) & 1)) {
             s->mode = 0;
-        } else if ((fl & 4) || (s->w0[3] & 2) || !s->w0[2]) {
+        } else if ((fl & 4) || (s->w0.b[3] & 2) || !s->w0.b[2]) {
             s->mode = 1;
         } else {
             s->mode = 3;
         }
 
         if (!(s->emitFlags & 1) && s->fogStart < s->otz && s->mode == 0) {
-            p += 0x1C;
+            p++;
             continue;
         }
 
@@ -3028,14 +3147,14 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, ProjVert *v) {
             s->otz = 0xFBF;
         }
 
-        s->tpage = *(u16 *)(p + 0x12);
-        *(u32 *)s->ci = *(u32 *)(p + 0x18);
+        s->tpage = p->unk10.h[1];
+        s->ci.w = p->unk18.w;
 
         if (s->mode != 0) {
             if (!(s->emitFlags & 4)) {
-                x0 = s->w0[3];
+                x0 = s->w0.b[3];
                 if (!(x0 & 2)) {
-                    s->w0[3] = x0 | 2;
+                    s->w0.b[3] = x0 | 2;
 
                     if (s->emitFlags & 8) {
                         s->tpage = s->tpage & 0xFF9F;
@@ -3046,65 +3165,65 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, ProjVert *v) {
             }
 
             gte_ReadSZ1(t);
-            gte_ldrgb_m(&s->cols[s->ci[0]]);
+            gte_ldrgb_m(&s->cols[s->ci.b[0]]);
             gte_lddp_n(t);
             gte_dpcs();
-            gte_strgb_m(prim + 4);
+            gte_strgb_m(&prim.gt3w->rgbc);
             gte_ReadSZ2(t);
             gte_lddp(t);
             gte_dpcs();
-            gte_strgb_m(prim + 0x10);
+            gte_strgb_m(&prim.gt3w->rgb1);
             gte_ReadSZ3r(t);
-            gte_stsxy1_mm(prim + 0x14);
+            gte_stsxy1_mm(&prim.gt3w->xy1);
             gte_lddp(t);
             gte_dpcs();
-            gte_strgb_m(prim + 0x1C);
-            gte_stsxy2_mm(prim + 0x20);
-            *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
-            *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
-            *(u32 *)(prim + 0x18) = *(u16 *)(p + 0x10) | (s->tpage << 16);
-            *(u16 *)(prim + 0x24) = *(u16 *)(p + 0x14);
-            prim[3] = 9;
-            prim[7] = (s->w0[3] & 3) | 0x34;
-            addp((u32 *)((u32)ot + (s->otz << 2)), prim);
-            prim += 0x28;
+            gte_strgb_m(&prim.gt3w->rgb2);
+            gte_stsxy2_mm(&prim.gt3w->xy2);
+            prim.gt3w->xy0 = s->sxy[0].w;
+            prim.gt3w->uvc0 = p->unkC.w + (s->clutOffset << 16);
+            prim.gt3w->uvt1 = p->unk10.h[0] | (s->tpage << 16);
+            prim.gt3w->uv2 = p->unk14.h[0];
+            setlen(prim.gt3w, 9);
+            prim.gt3w->rgbc.c.code = (s->w0.b[3] & 3) | 0x34;
+            addp((u32 *)((u32)ot + (s->otz << 2)), prim.b);
+            prim.gt3w++;
 
             if (s->mode & 2) {
                 gte_ldRGB(-1);
                 gte_ReadSZ1(t);
                 gte_lddp(t);
-                t = *(u32 *)&s->sxy[0];
+                t = s->sxy[0].w;
                 gte_dpcs();
-                *(u32 *)(prim + 0xC) = t;
-                gte_strgb_m(prim + 8);
+                prim.g3m->xy0 = t;
+                gte_strgb_m(&prim.g3m->r0);
                 gte_ReadSZ2(t);
                 gte_lddp(t);
-                t = *(u32 *)&s->sxy[1];
+                t = s->sxy[1].w;
                 gte_dpcs();
-                *(u32 *)(prim + 4) = 0xE1000240;
-                prim[3] = 7;
-                prim[0xB] = 0x32;
-                *(u32 *)(prim + 0x14) = t;
-                gte_strgb_m(prim + 0x10);
+                prim.g3m->mode = 0xE1000240;
+                setlen(prim.g3m, 7);
+                prim.g3m->code = 0x32;
+                prim.g3m->xy1 = t;
+                gte_strgb_m(&prim.g3m->rgb1);
                 gte_ReadSZ3r(t);
                 gte_lddp(t);
-                t = *(u32 *)&s->sxy[2];
+                t = s->sxy[2].w;
                 gte_dpcs();
-                *(u32 *)(prim + 0x1C) = t;
-                gte_strgb_m(prim + 0x18);
-                addp((u32 *)((u32)ot + (s->otz << 2)), prim);
-                prim += 0x20;
+                prim.g3m->xy2 = t;
+                gte_strgb_m(&prim.g3m->rgb2);
+                addp((u32 *)((u32)ot + (s->otz << 2)), prim.b);
+                prim.g3m++;
             }
         } else {
-            *(u32 *)(prim + 4) = *(u32 *)&s->cols[p[0x18]];
-            *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
-            gte_stsxy1_mm(prim + 0x10);
-            gte_stsxy2_mm(prim + 0x18);
-            *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
-            *(u32 *)(prim + 0x14) = *(u16 *)(p + 0x10) | (s->tpage << 16);
-            *(u16 *)(prim + 0x1C) = *(u16 *)(p + 0x14);
-            prim[3] = 7;
-            prim[7] = s->w0[3];
+            prim.ft3w->rgbc.w = *(u32 *)&s->cols[p->unk18.b[0]];
+            prim.ft3w->xy0 = s->sxy[0].w;
+            gte_stsxy1_mm(&prim.ft3w->xy1);
+            gte_stsxy2_mm(&prim.ft3w->xy2);
+            prim.ft3w->uvc0 = p->unkC.w + (s->clutOffset << 16);
+            prim.ft3w->uvt1 = p->unk10.h[0] | (s->tpage << 16);
+            prim.ft3w->uv2 = p->unk14.h[0];
+            setlen(prim.ft3w, 7);
+            prim.ft3w->rgbc.c.code = s->w0.b[3];
             b = (u32)ot;
 
             if (!(s->emitFlags & 1)) {
@@ -3114,17 +3233,17 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, ProjVert *v) {
             {
                 u32 t;
                 t = getaddr24(b);
-                setaddr24m(b, (u32)prim << 8);
-                setaddr24m(prim, t);
+                setaddr24m(b, (u32)prim.b << 8);
+                setaddr24m(prim.b, t);
             }
 
-            prim += 0x20;
+            prim.ft3w++;
         }
 
-        p += 0x1C;
-    } while ((p[3] & 0xFC) == 0x24);
+        p++;
+    } while ((p->h.w0.b.code & 0xFC) == 0x24);
 
-    D_800EC414_gamePrim = prim;
+    D_800EC414_gamePrim = prim.b;
     return p;
 }
 
@@ -3132,9 +3251,9 @@ u8 *Model_EmitFT3_8001980C(u32 *ot, u8 *p, ProjVert *v) {
 
 #define s (sp.p)
 
-u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, ProjVert *v) {
+PrimTex *Model_EmitGT3_80019DFC(u32 *ot, PrimTex *p, ProjVert *v) {
     EmitTex3ScratchPtr sp = { (EmitTex3Scratch *)0x1F800000 };
-    u8 *prim;
+    PacketPtr prim;
     u32 w0, w1;
     u32 a, b, c;
     s32 x0, x1; s16 x2;
@@ -3146,27 +3265,27 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, ProjVert *v) {
     u8 fl;
     s32 k1, k2;
 
-    prim = D_800EC414_gamePrim;
+    prim.b = D_800EC414_gamePrim;
 
     do {
-        w0 = *(u32 *)(p + 4);
-        w1 = *(u32 *)(p + 8);
+        w0 = p->h.w1;
+        w1 = p->h.w2;
         a = w0 & 0xFFFF;
         b = w0 >> 16;
-        *(u32 *)&s->idx[0] = w0;
+        s->idx.w[0] = w0;
         a = v[a].sxy;
         b = v[b].sxy;
         c = w1 & 0xFFFF;
-        *(u32 *)&s->idx[2] = w1;
+        s->idx.w[1] = w1;
         c = v[c].sxy;
         gte_ldsxy012(a, b, c);
-        *(u32 *)&s->sxy[0] = a;
-        *(u32 *)&s->sxy[1] = b;
-        *(u32 *)&s->sxy[2] = c;
+        s->sxy[0].w = a;
+        s->sxy[1].w = b;
+        s->sxy[2].w = c;
         gte_nclip_b();
-        x0 = s->sxy[0].vx;
-        x1 = s->sxy[1].vx;
-        x2 = s->sxy[2].vx;
+        x0 = s->sxy[0].d.vx;
+        x1 = s->sxy[1].d.vx;
+        x2 = s->sxy[2].d.vx;
         mn = x2;
 
         if (x1 < x0) {
@@ -3181,13 +3300,13 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, ProjVert *v) {
             if (x0 < mn) mn = x0;
         }
 
-        if (mx < 0 || mn > 0x180) { p += 0x1C; continue; }
+        if (mx < 0 || mn > 0x180) { p++; continue; }
         gte_stopz(&s->opz);
 
-        if (s->opz < 0) { p += 0x1C; continue; }
-        x0 = s->sxy[0].vy;
-        x1 = s->sxy[1].vy;
-        y2 = s->sxy[2].vy;
+        if (s->opz < 0) { p++; continue; }
+        x0 = s->sxy[0].d.vy;
+        x1 = s->sxy[1].d.vy;
+        y2 = s->sxy[2].d.vy;
         mn = y2;
 
         if (x1 < x0) {
@@ -3202,24 +3321,24 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, ProjVert *v) {
             if (x0 < mn) mn = x0;
         }
 
-        if (my < 0 || mn > 0x100) { p += 0x1C; continue; }
+        if (my < 0 || mn > 0x100) { p++; continue; }
         t = mx; // dead: keeps mx/my canonical over mn in cse; needed for the byte match
         t = my;
-        i0 = (s16)s->idx[0];
-        i1 = (s16)s->idx[1];
-        i2 = (s16)s->idx[2];
+        i0 = (s16)s->idx.h[0];
+        i1 = (s16)s->idx.h[1];
+        i2 = (s16)s->idx.h[2];
         gte_ldsz1_m(&v[i0].sz);
         gte_ldsz2_m(&v[i1].sz);
         gte_ldsz3_m(&v[i2].sz);
         gte_avsz3();
         gte_stotz_m(&s->otz);
 
-        if (s->otz < 0x1B) { p += 0x1C; continue; } // own copy: p's ref count decides p/prim regs
+        if (s->otz < 0x1B) { p++; continue; } // own copy: p's ref count decides p/prim regs
         {
         u32 w_; u16 tp_;
-        w_ = *(u32 *)p;
-        tp_ = *(u16 *)(p + 0x12);
-        *(u32 *)s->w0 = w_;
+        w_ = p->h.w0.w;
+        tp_ = p->unk10.h[1];
+        s->w0.w = w_;
         nr = s->fogStart << 2;
         s->tpage = tp_;
         }
@@ -3240,18 +3359,18 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, ProjVert *v) {
 
         if ((x0 == 0 && zb == 0 && zc == 0) || (x0 > 0x1000 && zb > 0x1000 && zc > 0x1000) || ((fl = s->emitFlags) & 1)) {
             s->mode = 0;
-        } else if ((fl & 4) || (s->w0[3] & 2) || !s->w0[2]) {
+        } else if ((fl & 4) || (s->w0.b[3] & 2) || !s->w0.b[2]) {
             s->mode = 1;
         } else {
             s->mode = 3;
         }
 
         if (!(s->emitFlags & 1) && s->fogStart < s->otz && s->mode == 0) {
-            p += 0x1C;
+            p++;
             continue;
         }
 
-        *(u32 *)s->ci = *(u32 *)(p + 0x18);
+        s->ci.w = p->unk18.w;
 
         if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
@@ -3259,10 +3378,10 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, ProjVert *v) {
 
         if (s->mode != 0) {
             if (!(s->emitFlags & 4)) {
-                x0 = s->w0[3];
+                x0 = s->w0.b[3];
                 if (!(x0 & 2)) {
-                    s->w0[3] = x0 | 2;
-                    if (s->w0[2] != 0) {
+                    s->w0.b[3] = x0 | 2;
+                    if (s->w0.b[2] != 0) {
                         s->tpage = (s->tpage & 0xFF9F) | 0x20;
                     } else {
                         s->tpage = s->tpage & 0xFF9F;
@@ -3271,111 +3390,111 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, ProjVert *v) {
             }
 
             gte_ReadSZ1(t);
-            gte_ldrgb_m(&s->cols[s->ci[0]]);
+            gte_ldrgb_m(&s->cols[s->ci.b[0]]);
             gte_lddp_n(t);
-            t = *(u32 *)&s->sxy[0];
+            t = s->sxy[0].w;
             gte_dpcs();
-            k1 = s->ci[1];
-            *(u32 *)(prim + 8) = t;
-            gte_strgb_m(prim + 4);
+            k1 = s->ci.b[1];
+            prim.gt3w->xy0 = t;
+            gte_strgb_m(&prim.gt3w->rgbc.w);
             gte_ReadSZ2(t);
             gte_ldrgb_m(&s->cols[k1]);
             gte_lddp_n(t);
-            t = *(u32 *)&s->sxy[1];
+            t = s->sxy[1].w;
             gte_dpcs();
-            k2 = s->ci[2];
-            prim[3] = 9;
-            *(u32 *)(prim + 0x14) = t;
-            gte_strgb_m(prim + 0x10);
+            k2 = s->ci.b[2];
+            prim.gt3w->len = 9;
+            prim.gt3w->xy1 = t;
+            gte_strgb_m(&prim.gt3w->rgb1);
             gte_ReadSZ3r(t);
             gte_ldrgb_m(&s->cols[k2]);
             gte_lddp_n(t);
-            t = *(u32 *)&s->sxy[2];
+            t = s->sxy[2].w;
             gte_dpcs();
-            prim[7] = s->w0[3];
-            *(u32 *)(prim + 0x20) = t;
-            gte_strgb_m(prim + 0x1C);
+            prim.gt3w->rgbc.c.code = s->w0.b[3];
+            prim.gt3w->xy2 = t;
+            gte_strgb_m(&prim.gt3w->rgb2);
             {
             u32 tp_, c_, w_, u_, u2_, j_, k_;
             c_ = s->clutOffset;
-            w_ = *(u32 *)(p + 0xC);
-            u_ = *(u16 *)(p + 0x10);
+            w_ = p->unkC.w;
+            u_ = p->unk10.h[0];
             tp_ = s->tpage;
-            u2_ = *(u16 *)(p + 0x14);
+            u2_ = p->unk14.h[0];
 
             do {} while (0); // sched1 barrier; needed for the byte match
             j_ = w_ + (c_ << 16);
             k_ = u_ | (tp_ << 16);
             do {} while (0); // sched1 barrier; needed for the byte match
-            *(u32 *)(prim + 0xC) = j_;
-            *(u32 *)(prim + 0x18) = k_;
-            *(u16 *)(prim + 0x24) = u2_;
+            prim.gt3w->uvc0 = j_;
+            prim.gt3w->uvt1 = k_;
+            prim.gt3w->uv2 = u2_;
             }
 
-            addp((u32 *)((u32)ot + (s->otz << 2)), prim);
-            prim += 0x28;
+            addp((u32 *)((u32)ot + (s->otz << 2)), prim.b);
+            prim.gt3w++;
 
             if (s->mode & 2) {
                 s32 t_;
                 gte_ldRGB(-1);
                 gte_ReadSZ1(t_);
                 gte_lddp(t_);
-                t_ = *(u32 *)&s->sxy[0];
+                t_ = s->sxy[0].w;
                 gte_dpcs();
-                *(u32 *)(prim + 0xC) = t_;
-                gte_strgb_m(prim + 8);
+                prim.g3m->xy0 = t_;
+                gte_strgb_m(&prim.g3m->r0);
                 gte_ReadSZ2(t_);
                 gte_lddp(t_);
-                t_ = *(u32 *)&s->sxy[1];
+                t_ = s->sxy[1].w;
                 gte_dpcs();
-                prim[3] = 7;
-                *(u32 *)(prim + 4) = 0xE1000240;
-                prim[0xB] = 0x32;
-                *(u32 *)(prim + 0x14) = t_;
-                gte_strgb_m(prim + 0x10);
+                prim.g3m->len = 7;
+                prim.g3m->mode = 0xE1000240;
+                prim.g3m->code = 0x32;
+                prim.g3m->xy1 = t_;
+                gte_strgb_m(&prim.g3m->rgb1);
                 gte_ReadSZ3r(t_);
                 gte_lddp(t_);
-                t_ = *(u32 *)&s->sxy[2];
+                t_ = s->sxy[2].w;
                 gte_dpcs();
-                *(u32 *)(prim + 0x1C) = t_;
-                gte_strgb_m(prim + 0x18);
-                addp((u32 *)((u32)ot + (s->otz << 2)), prim);
-                prim += 0x20;
-                p += 0x1C;
+                prim.g3m->xy2 = t_;
+                gte_strgb_m(&prim.g3m->rgb2);
+                addp((u32 *)((u32)ot + (s->otz << 2)), prim.b);
+                prim.g3m++;
+                p++;
                 continue;
             }
         } else {
-            gte_stsxy3_mm(prim + 8, prim + 0x14, prim + 0x20);
+            gte_stsxy3_mm(&prim.gt3w->xy0, &prim.gt3w->xy1, &prim.gt3w->xy2);
             {
             s32 k0, k1, k2;
             u32 c1_, c2_;
-            k0 = s->ci[0];
-            k1 = s->ci[1];
-            k2 = s->ci[2];
-            *(u32 *)(prim + 4) = *(u32 *)&s->cols[k0];
+            k0 = s->ci.b[0];
+            k1 = s->ci.b[1];
+            k2 = s->ci.b[2];
+            prim.gt3w->rgbc.w = *(u32 *)&s->cols[k0];
             c2_ = *(u32 *)&s->cols[k2];
             c1_ = *(u32 *)&s->cols[k1];
-            prim[3] = 9;
-            *(u32 *)(prim + 0x10) = c1_;
-            *(u32 *)(prim + 0x1C) = c2_;
+            prim.gt3w->len = 9;
+            prim.gt3w->rgb1 = c1_;
+            prim.gt3w->rgb2 = c2_;
             }
 
-            prim[7] = s->w0[3];
+            prim.gt3w->rgbc.c.code = s->w0.b[3];
             {
             u32 tp_, c_, w_, u_, u2_, j_, k_;
             c_ = s->clutOffset;
-            w_ = *(u32 *)(p + 0xC);
-            u_ = *(u16 *)(p + 0x10);
+            w_ = p->unkC.w;
+            u_ = p->unk10.h[0];
             tp_ = s->tpage;
-            u2_ = *(u16 *)(p + 0x14);
+            u2_ = p->unk14.h[0];
 
             do {} while (0); // sched1 barrier; needed for the byte match
             j_ = w_ + (c_ << 16);
             k_ = u_ | (tp_ << 16);
             do {} while (0); // sched1 barrier; needed for the byte match
-            *(u32 *)(prim + 0xC) = j_;
-            *(u32 *)(prim + 0x18) = k_;
-            *(u16 *)(prim + 0x24) = u2_;
+            prim.gt3w->uvc0 = j_;
+            prim.gt3w->uvt1 = k_;
+            prim.gt3w->uv2 = u2_;
             }
 
             b = (u32)ot;
@@ -3386,36 +3505,36 @@ u8 *Model_EmitGT3_80019DFC(u32 *ot, u8 *p, ProjVert *v) {
 
             {
                 u32 t = getaddr24(b);
-                setaddr24m(b, (u32)prim << 8);
-                setaddr24m(prim, t);
+                setaddr24m(b, (u32)prim.b << 8);
+                setaddr24m(prim.b, t);
             }
 
-            prim += 0x28;
-            p += 0x1C;
+            prim.gt3w++;
+            p++;
             continue;
         }
 
-        p += 0x1C;
-    } while ((p[3] & 0xFC) == 0x34);
+        p++;
+    } while ((p->h.w0.b.code & 0xFC) == 0x34);
 
-    D_800EC414_gamePrim = prim;
+    D_800EC414_gamePrim = prim.b;
     return p;
 }
 
 #undef s
 
 // Flags7Model draw with emit mode 7: lights the colours, then the Model_EmitPrims prim-code dispatch inlined as a loop. Callers: RoomModels_Draw_80016F54 (room drawing) and three BNS segments.
-void Model_DrawFlags7_8001A434(void *ot, void *verts, Flags7Model *model) {
-    u8 *p;
+void Model_DrawFlags7_8001A434(void *ot, void *verts, RoomModel *model) {
+    ModelPrims p;
     Flags7Scratch *s;
-    CVECTOR *src;
+    u32 *src;
     s32 i;
     s32 n;
 
     s = (Flags7Scratch *)0x1F800000;
-    p = model->prims;
+    p.h = model->prims;
     ((Flags7Scratch *)0x1F800000)->emitFlags = 7;
-    n = model->hdr->count;
+    n = model->model->count;
     src = model->colors;
 
     for (i = 0; i < n; i++) {
@@ -3425,30 +3544,30 @@ void Model_DrawFlags7_8001A434(void *ot, void *verts, Flags7Model *model) {
         gte_strgb(&s->cols[i]);
     }
     while (1) {
-        switch (p[3] & 0xFC) {
+        switch (p.h->w0.b.code & 0xFC) {
         case 0x20:
-            p = Model_EmitF3_80018EC0(ot, p, verts);
+            p.f3 = Model_EmitF3_80018EC0(ot, p.f3, verts);
             break;
         case 0x24:
-            p = Model_EmitFT3_8001980C(ot, p, verts);
+            p.tex = Model_EmitFT3_8001980C(ot, p.tex, verts);
             break;
         case 0x28:
-            p = Model_EmitF4_800191F8(ot, p, verts);
+            p.ci = Model_EmitF4_800191F8(ot, p.ci, verts);
             break;
         case 0x2C:
-            p = Model_EmitFT4_8001A5B8(ot, p, verts);
+            p.tex = Model_EmitFT4_8001A5B8(ot, p.tex, verts);
             break;
         case 0x30:
-            p = (u8 *)Model_EmitG3_80018270(ot, (PrimPkt *)p, verts);
+            p.ci = Model_EmitG3_80018270(ot, p.ci, verts);
             break;
         case 0x34:
-            p = Model_EmitGT3_80019DFC(ot, p, verts);
+            p.tex = Model_EmitGT3_80019DFC(ot, p.tex, verts);
             break;
         case 0x38:
-            p = (u8 *)Model_EmitG4_80018624(ot, (PrimPkt *)p, verts);
+            p.ci = Model_EmitG4_80018624(ot, p.ci, verts);
             break;
         case 0x3C:
-            p = Model_EmitGT4_8001B3EC(ot, p, verts);
+            p.tex = Model_EmitGT4_8001B3EC(ot, p.tex, verts);
             break;
         default:
             return;
@@ -3464,9 +3583,9 @@ void Model_DrawFlags7_8001A434(void *ot, void *verts, Flags7Model *model) {
     setaddr24m(p, _t); \
 }
 
-u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, ProjVertZ *v) {
+PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
     EmitFT4ScratchPtr sp = { (EmitFT4Scratch *)0x1F800000 };
-    u8 *prim;
+    PacketPtr prim;
 
     QuadFT4 *w;
     u32 w0, w1;
@@ -3476,46 +3595,46 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, ProjVertZ *v) {
     s32 z0, z1, z2, z3, nr;
     s32 i0, i1;
     s32 depth;
-    u32 o0, o1, o2;
+    u32 *o0, *o1, *o2;
     u32 t, t0, t1, t3;
 
-    prim = D_800EC414_gamePrim;
+    prim.b = D_800EC414_gamePrim;
 
     do {
-        w0 = *(u32 *)(p + 4);
-        w1 = *(u32 *)(p + 8);
+        w0 = p->h.w1;
+        w1 = p->h.w2;
         a = w0 & 0xFFFF;
         b = w0 >> 16;
-        *(u32 *)&s->idx[0] = w0;
+        s->idx.w[0] = w0;
         w0 = w1 & 0xFFFF;
         a = v[a].sxy;
         b = v[b].sxy;
         gte_ldsxy01r(a, b);
-        *(u32 *)&s->idx[2] = w1;
+        s->idx.w[1] = w1;
         w1 = w1 >> 16;
         w0 = v[w0].sxy;
         w1 = v[w1].sxy;
-        *(u32 *)&s->sxy[0] = a;
-        *(u32 *)&s->sxy[1] = b;
+        s->sxy[0].w = a;
+        s->sxy[1].w = b;
         gte_ldsxy2r(w0);
-        *(u32 *)&s->sxy[2] = w0;
-        *(u32 *)&s->sxy[3] = w1;
+        s->sxy[2].w = w0;
+        s->sxy[3].w = w1;
         gte_nclip_b();
         // do/while(0): loop-depth weight steers register allocation; needed for the byte match.
         // Inside it a continue would only leave the block, hence the goto skip.
         do {
-        x0 = s->sxy[0].vx;
-        x1 = *(s32 *)&s->sxy[0].vy >> 16;
+        x0 = s->sxy[0].d.vx;
+        x1 = *(s32 *)&s->sxy[0].d.vy >> 16;
         if (x1 < x0) {
             x1 = x0;
-            x0 = s->sxy[1].vx;
+            x0 = s->sxy[1].d.vx;
         }
 
-        x2 = s->sxy[2].vx;
-        x3 = *(s32 *)&s->sxy[2].vy >> 16;
+        x2 = s->sxy[2].d.vx;
+        x3 = *(s32 *)&s->sxy[2].d.vy >> 16;
         if (x3 < x2) {
             x3 = x2;
-            x2 = s->sxy[3].vx;
+            x2 = s->sxy[3].d.vx;
         }
 
         mx = x3;
@@ -3526,18 +3645,18 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, ProjVertZ *v) {
         gte_stopz(&s->opz);
         gte_ldsxy0_p(&s->sxy[3]);
         gte_nclip();
-        x0 = s->sxy[0].vy;
-        x1 = (s32)(*(u32 *)&s->sxy[1].vy << 16) >> 16;
+        x0 = s->sxy[0].d.vy;
+        x1 = (s32)(*(u32 *)&s->sxy[1].d.vy << 16) >> 16;
         if (x1 < x0) {
             x1 = x0;
-            x0 = s->sxy[1].vy;
+            x0 = s->sxy[1].d.vy;
         }
 
-        x2 = s->sxy[2].vy;
-        x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
+        x2 = s->sxy[2].d.vy;
+        x3 = (s32)(*(u32 *)&s->sxy[3].d.vy << 16) >> 16;
         if (x3 < x2) {
             x3 = x2;
-            x2 = s->sxy[3].vy;
+            x2 = s->sxy[3].d.vy;
         }
 
         mx = x3;
@@ -3549,25 +3668,25 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, ProjVertZ *v) {
 
         {
         u32 r0, r1;
-        r0 = *(u32 *)p;
-        r1 = *(u16 *)(p + 0x12);
-        *(u32 *)s->w0 = r0;
+        r0 = p->h.w0.w;
+        r1 = p->unk10.h[1];
+        s->w0.w = r0;
         s->tpage = r1;
         }
 
         gte_stopz(&s->opz2);
-        i1 = (s16)s->idx[1];
-        i0 = (s16)s->idx[0];
+        i1 = (s16)s->idx.h[1];
+        i0 = (s16)s->idx.h[0];
         gte_ldsz0_m(&v[i0].z.sz);
         gte_ldsz1_m(&v[i1].z.sz);
-        i1 = (s16)s->idx[3];
-        i0 = (s16)s->idx[2];
+        i1 = (s16)s->idx.h[3];
+        i0 = (s16)s->idx.h[2];
         gte_ldsz2_m(&v[i0].z.sz);
         gte_ldsz3_m(&v[i1].z.sz);
         gte_avsz4();
         gte_stotz_m(&s->otz);
 
-        if (s->otz < 0x1B) { p += 0x1C; continue; }
+        if (s->otz < 0x1B) { p++; continue; }
         nr = s->fogStart << 2;
         gte_ReadSZ4r(z0, z1, z2, z3);
         z0 = (z0 - nr) << 2;
@@ -3593,15 +3712,15 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, ProjVertZ *v) {
             s->clip = 0;
         } else if (s->emitFlags & 4) {
             s->clip = 1;
-        } else if (s->w0[3] & 2) {
+        } else if (s->w0.b[3] & 2) {
             s->clip = 1;
-        } else if (s->w0[2] != 0) {
+        } else if (s->w0.b[2] != 0) {
             s->clip = 3;
         } else {
             s->clip = 1;
         }
 
-        if (!(s->emitFlags & 1) && s->fogStart < s->otz && !s->clip) { p += 0x1C; continue; }
+        if (!(s->emitFlags & 1) && s->fogStart < s->otz && !s->clip) { p++; continue; }
 
         if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
@@ -3610,9 +3729,9 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, ProjVertZ *v) {
         if (s->opz > 0) {
             if (s->opz2 < 0) {
                 if (s->clip) {
-                    if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
-                        s->w0[3] |= 2;
-                        if (s->w0[2]) {
+                    if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+                        s->w0.b[3] |= 2;
+                        if (s->w0.b[2]) {
                             s->tpage = (s->tpage & 0xFF9F) | 0x20;
                         } else {
                             s->tpage &= 0xFF9F;
@@ -3621,117 +3740,117 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, ProjVertZ *v) {
 
                     {
                         s32 zz;
-                        *(u32 *)s->ci = *(u32 *)(p + 0x18);
+                        s->ci.w = p->unk18.w;
                         gte_stszn_r(16, zz);
-                        gte_ldrgb((CVECTOR *)((s->ci[0] << 2) + (u32)s));
+                        gte_ldrgb((CVECTOR *)((s->ci.b[0] << 2) + (u32)s));
                         gte_lddp_n(zz);
                         gte_dpcs();
-                        gte_strgb_m(prim + 4);
+                        gte_strgb_m(&prim.gt4w->rc0.w);
                         gte_stszn_r(17, zz);
-                        gte_stsxy_mm(12, prim + 0x2C);
+                        gte_stsxy_mm(12, &prim.gt4w->xy3);
                         gte_lddp(zz);
                         gte_dpcs();
-                        gte_strgb_m(prim + 0x10);
+                        gte_strgb_m(&prim.gt4w->rgb1);
                         gte_stszn_r(18, zz);
-                        gte_stsxy_mm(13, prim + 0x14);
+                        gte_stsxy_mm(13, &prim.gt4w->xy1);
                         gte_lddp(zz);
                         gte_dpcs();
-                        gte_strgb_m(prim + 0x1C);
+                        gte_strgb_m(&prim.gt4w->rgb2);
                         gte_stszn_r(19, zz);
-                        gte_stsxy_mm(14, prim + 0x20);
+                        gte_stsxy_mm(14, &prim.gt4w->xy2);
                         gte_lddp(zz);
                         gte_dpcs();
-                        gte_strgb_m(prim + 0x28);
+                        gte_strgb_m(&prim.gt4w->rgb3);
                     }
 
-                    *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
-                    *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
-                    *(u32 *)(prim + 0x18) = *(u16 *)(p + 0x10) | (s->tpage << 16);
-                    *(u16 *)(prim + 0x24) = *(u16 *)(p + 0x14);
-                    t0 = *(u16 *)(p + 0x16);
-                    prim[3] = 0xC;
-                    *(u16 *)(prim + 0x30) = t0;
-                    prim[7] = s->w0[3] | 0x10;
-                    addp(ot + s->otz, prim);
-                    prim += 0x34;
+                    prim.gt4w->xy0 = s->sxy[0].w;
+                    prim.gt4w->uvc0 = p->unkC.w + (s->clutOffset << 16);
+                    prim.gt4w->uvt1 = p->unk10.h[0] | (s->tpage << 16);
+                    prim.gt4w->uv2 = p->unk14.h[0];
+                    t0 = p->unk14.h[1];
+                    prim.gt4w->len = 0xC;
+                    prim.gt4w->uv3 = t0;
+                    prim.gt4w->rc0.b.code = s->w0.b[3] | 0x10;
+                    addp(ot + s->otz, prim.b);
+                    prim.gt4w++;
 
-                    if (!(s->clip & 2)) { p += 0x1C; continue; }
+                    if (!(s->clip & 2)) { p++; continue; }
                     {
                         s32 zz;
                         gte_ldRGB(-1);
                         gte_stszn_r(16, zz);
                         gte_lddp_n(zz);
-                        zz = *(u32 *)&s->sxy[0];
+                        zz = s->sxy[0].w;
                         gte_dpcs();
-                        *(u32 *)(prim + 0xC) = zz;
-                        gte_strgb_m(prim + 8);
+                        prim.g4m->xy0 = zz;
+                        gte_strgb_m(&prim.g4m->r0);
                         gte_stszn_r(17, zz);
                         gte_lddp_n(zz);
-                        zz = *(u32 *)&s->sxy[1];
+                        zz = s->sxy[1].w;
                         gte_dpcs();
-                        *(u32 *)(prim + 4) = 0xE1000240;
-                        prim[3] = 9;
-                        prim[0xB] = 0x3A;
-                        *(u32 *)(prim + 0x14) = zz;
-                        gte_strgb_m(prim + 0x10);
+                        prim.g4m->mode = 0xE1000240;
+                        prim.g4m->len = 9;
+                        prim.g4m->code = 0x3A;
+                        prim.g4m->xy1 = zz;
+                        gte_strgb_m(&prim.g4m->rgb1);
                         gte_stszn_r(18, zz);
                         gte_lddp_n(zz);
-                        zz = *(u32 *)&s->sxy[2];
+                        zz = s->sxy[2].w;
                         gte_dpcs();
-                        *(u32 *)(prim + 0x1C) = zz;
-                        gte_strgb_m(prim + 0x18);
+                        prim.g4m->xy2 = zz;
+                        gte_strgb_m(&prim.g4m->rgb2);
                         gte_stszn_r(19, zz);
                         gte_lddp_n(zz);
-                        zz = *(u32 *)&s->sxy[3];
+                        zz = s->sxy[3].w;
                         gte_dpcs();
-                        *(u32 *)(prim + 0x24) = zz;
-                        gte_strgb_m(prim + 0x20);
+                        prim.g4m->xy3 = zz;
+                        gte_strgb_m(&prim.g4m->rgb3);
                     }
 
-                    addp(ot + s->otz, prim);
-                    prim += 0x28;
-                    { p += 0x1C; continue; }
+                    addp(ot + s->otz, prim.b);
+                    prim.g4m++;
+                    { p++; continue; }
                 }
 
-                if (s->opz - s->opz2 < 0x1388 || (s->w0[3] & 2) || (s->emitFlags & 2)) {
-                    *(u32 *)(prim + 4) = *(u32 *)&s->cols[p[0x18]];
-                    *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
-                    gte_stsxy_mm(12, prim + 0x20);
-                    gte_stsxy_mm(13, prim + 0x10);
-                    gte_stsxy_mm(14, prim + 0x18);
-                    *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
-                    *(u32 *)(prim + 0x14) = *(u16 *)(p + 0x10) | (s->tpage << 16);
-                    *(u16 *)(prim + 0x1C) = *(u16 *)(p + 0x14);
-                    t1 = *(u16 *)(p + 0x16);
-                    prim[3] = 9;
-                    *(u16 *)(prim + 0x24) = t1;
-                    prim[7] = s->w0[3];
-                    o0 = (u32)ot;
-                    if (!(s->emitFlags & 1)) o0 = (u32)ot + (s->otz << 2);
-                    addp((u32 *)o0, prim);
-                    prim += 0x28;
-                    { p += 0x1C; continue; }
+                if (s->opz - s->opz2 < 0x1388 || (s->w0.b[3] & 2) || (s->emitFlags & 2)) {
+                    prim.ft4h->rc.w = *(u32 *)&s->cols[p->unk18.b[0]];
+                    prim.ft4h->xy0 = s->sxy[0].w;
+                    gte_stsxy_mm(12, &prim.ft4h->xy3);
+                    gte_stsxy_mm(13, &prim.ft4h->xy1);
+                    gte_stsxy_mm(14, &prim.ft4h->xy2);
+                    prim.ft4h->uvc0_ = p->unkC.w + (s->clutOffset << 16);
+                    prim.ft4h->uvt1_ = p->unk10.h[0] | (s->tpage << 16);
+                    prim.ft4h->uv2_ = p->unk14.h[0];
+                    t1 = p->unk14.h[1];
+                    prim.ft4h->len = 9;
+                    prim.ft4h->uv3_ = t1;
+                    prim.ft4h->rc.b.code = s->w0.b[3];
+                    o0 = ot;
+                    if (!(s->emitFlags & 1)) o0 = ot + s->otz;
+                    addp(o0, prim.b);
+                    prim.ft4h++;
+                    { p++; continue; }
                 }
 
                     w = (QuadFT4 *)(sp.i | 0x280);
                     {
                     s32 za, zd;
-                    i0 = (s16)s->idx[2];
+                    i0 = (s16)s->idx.h[2];
                     za = v[i0].z.h.z;
-                    i1 = (s16)s->idx[3];
+                    i1 = (s16)s->idx.h[3];
                     WK->v[2].zz.f.z = za;
                     za = v[i1].z.h.z;
-                    i0 = (s16)s->idx[0];
+                    i0 = (s16)s->idx.h[0];
                     WK->v[3].zz.f.z = za;
                     za = v[i0].z.h.z;
-                    i1 = (s16)s->idx[1];
+                    i1 = (s16)s->idx.h[1];
                     WK->v[0].zz.f.z = za;
                     {
                         u32 q2, q3, q0, q1;
-                        q2 = *(u32 *)&s->sxy[2];
-                        q3 = *(u32 *)&s->sxy[3];
-                        q0 = *(u32 *)&s->sxy[0];
-                        q1 = *(u32 *)&s->sxy[1];
+                        q2 = s->sxy[2].w;
+                        q3 = s->sxy[3].w;
+                        q0 = s->sxy[0].w;
+                        q1 = s->sxy[1].w;
                         zd = v[i1].z.h.z;
                         WK->v[2].sxy.w = q2;
                         WK->v[3].sxy.w = q3;
@@ -3740,30 +3859,30 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, ProjVertZ *v) {
                         WK->v[1].zz.f.z = zd;
                     }
 
-                    WK->rgb = *(u32 *)&s->cols[p[0x18]];
+                    WK->rgb = *(u32 *)&s->cols[p->unk18.b[0]];
                     }
 
-                    WK->uvc0 = *(u32 *)(p + 0xC);
-                    WK->uvt1 = *(u32 *)(p + 0x10);
+                    WK->uvc0 = p->unkC.w;
+                    WK->uvt1 = p->unk10.w;
                     depth = 1;
                     {
                     s32 oz;
-                    t = *(u32 *)(p + 0x14);
+                    t = p->unk14.w;
                     oz = s->opz;
-                    WK->code = s->w0[3];
+                    WK->code = s->w0.b[3];
                     WK->uv23 = t;
 
                     if (oz >= 0x4E21) depth = 2;
                     }
 
-                    prim = Model_SubdivFT4_8001E848(ot, prim, (SubdivQuadFT4 *)0x1F800280, depth);
-                    { p += 0x1C; continue; }
+                    prim.b = Model_SubdivFT4_8001E848(ot, prim.b, (SubdivQuadFT4 *)0x1F800280, depth);
+                    { p++; continue; }
             }
 
             if (s->clip) {
-                if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
-                    s->w0[3] |= 2;
-                    if (s->w0[2]) {
+                if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+                    s->w0.b[3] |= 2;
+                    if (s->w0.b[2]) {
                         s->tpage = (s->tpage & 0xFF9F) | 0x20;
                     } else {
                         s->tpage &= 0xFF9F;
@@ -3772,88 +3891,88 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, ProjVertZ *v) {
 
                 {
                     s32 zz;
-                    *(u32 *)s->ci = *(u32 *)(p + 0x18);
+                    s->ci.w = p->unk18.w;
                     gte_stszn_r(16, zz);
-                    gte_ldrgb((CVECTOR *)((s->ci[0] << 2) + (u32)s));
+                    gte_ldrgb((CVECTOR *)((s->ci.b[0] << 2) + (u32)s));
                     gte_lddp_n(zz);
                     gte_dpcs();
-                    gte_strgb_m(prim + 4);
+                    gte_strgb_m(&prim.gt3w->rgbc.w);
                     gte_stszn_r(17, zz);
                     gte_lddp_n(zz);
                     gte_dpcs();
-                    gte_strgb_m(prim + 0x10);
+                    gte_strgb_m(&prim.gt3w->rgb1);
                     gte_stszn_r(18, zz);
-                    gte_stsxy_mm(13, prim + 0x14);
+                    gte_stsxy_mm(13, &prim.gt3w->xy1);
                     gte_lddp(zz);
                     gte_dpcs();
-                    gte_strgb_m(prim + 0x1C);
-                    gte_stsxy_mm(14, prim + 0x20);
+                    gte_strgb_m(&prim.gt3w->rgb2);
+                    gte_stsxy_mm(14, &prim.gt3w->xy2);
                 }
 
-                *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
-                *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
-                *(u32 *)(prim + 0x18) = *(u16 *)(p + 0x10) | (s->tpage << 16);
-                *(u16 *)(prim + 0x24) = *(u16 *)(p + 0x14);
-                prim[3] = 9;
-                prim[7] = (s->w0[3] & 3) | 0x34;
-                addp(ot + s->otz, prim);
-                prim += 0x28;
+                prim.gt3w->xy0 = s->sxy[0].w;
+                prim.gt3w->uvc0 = p->unkC.w + (s->clutOffset << 16);
+                prim.gt3w->uvt1 = p->unk10.h[0] | (s->tpage << 16);
+                prim.gt3w->uv2 = p->unk14.h[0];
+                prim.gt3w->len = 9;
+                prim.gt3w->rgbc.c.code = (s->w0.b[3] & 3) | 0x34;
+                addp(ot + s->otz, prim.b);
+                prim.gt3w++;
 
-                if (!(s->clip & 2)) { p += 0x1C; continue; }
+                if (!(s->clip & 2)) { p++; continue; }
                 {
                     s32 zz;
                     gte_ldRGB(-1);
                     gte_stszn_r(16, zz);
                     gte_lddp_n(zz);
-                    zz = *(u32 *)&s->sxy[0];
+                    zz = s->sxy[0].w;
                     gte_dpcs();
-                    *(u32 *)(prim + 0xC) = zz;
-                    gte_strgb_m(prim + 8);
+                    prim.g3m->xy0 = zz;
+                    gte_strgb_m(&prim.g3m->r0);
                     gte_stszn_r(17, zz);
                     gte_lddp_n(zz);
-                    zz = *(u32 *)&s->sxy[1];
+                    zz = s->sxy[1].w;
                     gte_dpcs();
-                    *(u32 *)(prim + 4) = 0xE1000240;
-                    prim[3] = 7;
-                    prim[0xB] = 0x32;
-                    *(u32 *)(prim + 0x14) = zz;
-                    gte_strgb_m(prim + 0x10);
+                    prim.g3m->mode = 0xE1000240;
+                    prim.g3m->len = 7;
+                    prim.g3m->code = 0x32;
+                    prim.g3m->xy1 = zz;
+                    gte_strgb_m(&prim.g3m->rgb1);
                     gte_stszn_r(18, zz);
                     gte_lddp_n(zz);
-                    zz = *(u32 *)&s->sxy[2];
+                    zz = s->sxy[2].w;
                     gte_dpcs();
-                    *(u32 *)(prim + 0x1C) = zz;
-                    gte_strgb_m(prim + 0x18);
+                    prim.g3m->xy2 = zz;
+                    gte_strgb_m(&prim.g3m->rgb2);
                 }
 
-                addp(ot + s->otz, prim);
-                prim += 0x20;
-                { p += 0x1C; continue; }
+                addp(ot + s->otz, prim.b);
+                prim.g3m++;
+                { p++; continue; }
             }
 
-            *(u32 *)(prim + 4) = *(u32 *)&s->cols[p[0x18]];
-            *(u32 *)(prim + 8) = *(u32 *)&s->sxy[0];
-            gte_stsxy_mm(13, prim + 0x10);
-            gte_stsxy_mm(14, prim + 0x18);
-            *(u32 *)(prim + 0xC) = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
-            *(u32 *)(prim + 0x14) = *(u16 *)(p + 0x10) | (s->tpage << 16);
-            t3 = *(u16 *)(p + 0x14);
-            prim[3] = 7;
-            *(u16 *)(prim + 0x1C) = t3;
-            prim[7] = s->w0[3] ^ 8;
-            o1 = (u32)ot;
-            if (!(s->emitFlags & 1)) o1 = (u32)ot + (s->otz << 2);
-            addp((u32 *)o1, prim);
-            prim += 0x20;
-            { p += 0x1C; continue; }
+            prim.ft3w->rgbc.w = *(u32 *)&s->cols[p->unk18.b[0]];
+            prim.ft3w->xy0 = s->sxy[0].w;
+            gte_stsxy_mm(13, &prim.ft3w->xy1);
+            gte_stsxy_mm(14, &prim.ft3w->xy2);
+            prim.ft3w->uvc0 = p->unkC.w + (s->clutOffset << 16);
+            prim.ft3w->uvt1 = p->unk10.h[0] | (s->tpage << 16);
+            t3 = p->unk14.h[0];
+            prim.ft3w->len = 7;
+            prim.ft3w->uv2 = t3;
+            prim.ft3w->rgbc.c.code = s->w0.b[3] ^ 8;
+            o1 = ot;
+            if (!(s->emitFlags & 1)) o1 = ot + s->otz;
+            addp(o1, prim.b);
+            prim.ft3w++;
+            { p++; continue; }
         }
 
-        if (s->opz2 >= 0) { p += 0x1C; continue; }
+        if (s->opz2 >= 0) { p++; continue; }
 
         if (s->clip) {
-            if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
-                s->w0[3] |= 2;
-                if (s->w0[2]) {
+            if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+                s->w0.b[3] |= 2;
+                if (s->w0.b[2]) {
                     s->tpage = (s->tpage & 0xFF9F) | 0x20;
                 } else {
                     s->tpage &= 0xFF9F;
@@ -3862,97 +3981,97 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, ProjVertZ *v) {
 
             {
                 s32 zz;
-                *(u32 *)s->ci = *(u32 *)(p + 0x18);
+                s->ci.w = p->unk18.w;
                 gte_stszn_r(17, zz);
-                gte_ldrgb((CVECTOR *)((s->ci[0] << 2) + (u32)s));
+                gte_ldrgb((CVECTOR *)((s->ci.b[0] << 2) + (u32)s));
                 gte_lddp_n(zz);
                 gte_dpcs();
-                gte_strgb_m(prim + 4);
+                gte_strgb_m(&prim.gt3w->rgbc.w);
                 gte_stszn_r(18, zz);
                 gte_lddp_n(zz);
                 gte_dpcs();
-                gte_strgb_m(prim + 0x10);
+                gte_strgb_m(&prim.gt3w->rgb1);
                 gte_stszn_r(19, zz);
-                gte_stsxy_mm(13, prim + 8);
+                gte_stsxy_mm(13, &prim.gt3w->xy0);
                 gte_lddp(zz);
                 gte_dpcs();
-                gte_strgb_m(prim + 0x1C);
-                gte_stsxy_mm(14, prim + 0x14);
-                gte_stsxy_mm(12, prim + 0x20);
+                gte_strgb_m(&prim.gt3w->rgb2);
+                gte_stsxy_mm(14, &prim.gt3w->xy1);
+                gte_stsxy_mm(12, &prim.gt3w->xy2);
             }
 
             { u32 y1, y2, y3;
-            y1 = *(u16 *)(p + 0x10) | (*(u16 *)(p + 0xE) << 16);
-            y2 = *(u16 *)(p + 0x14) | (s->tpage << 16);
+            y1 = p->unk10.h[0] | (p->unkC.h[1] << 16);
+            y2 = p->unk14.h[0] | (s->tpage << 16);
             y1 += s->clutOffset << 16;
-            y3 = *(u16 *)(p + 0x16);
-            prim[3] = 9;
-            *(u32 *)(prim + 0xC) = y1;
-            *(u32 *)(prim + 0x18) = y2;
-            *(u16 *)(prim + 0x24) = y3;
+            y3 = p->unk14.h[1];
+            prim.gt3w->len = 9;
+            prim.gt3w->uvc0 = y1;
+            prim.gt3w->uvt1 = y2;
+            prim.gt3w->uv2 = y3;
             }
 
-            prim[7] = (s->w0[3] & 3) | 0x34;
-            addp(ot + s->otz, prim);
-            prim += 0x28;
+            prim.gt3w->rgbc.c.code = (s->w0.b[3] & 3) | 0x34;
+            addp(ot + s->otz, prim.b);
+            prim.gt3w++;
 
-            if (!(s->clip & 2)) { p += 0x1C; continue; }
+            if (!(s->clip & 2)) { p++; continue; }
             {
                 s32 zz;
                 gte_ldRGB(-1);
                 gte_stszn_r(17, zz);
                 gte_lddp_n(zz);
-                zz = *(u32 *)&s->sxy[1];
+                zz = s->sxy[1].w;
                 gte_dpcs();
-                *(u32 *)(prim + 0xC) = zz;
-                gte_strgb_m(prim + 8);
+                prim.g3m->xy0 = zz;
+                gte_strgb_m(&prim.g3m->r0);
                 gte_stszn_r(18, zz);
                 gte_lddp_n(zz);
-                zz = *(u32 *)&s->sxy[2];
+                zz = s->sxy[2].w;
                 gte_dpcs();
-                *(u32 *)(prim + 4) = 0xE1000240;
-                prim[3] = 7;
-                prim[0xB] = 0x32;
-                *(u32 *)(prim + 0x14) = zz;
-                gte_strgb_m(prim + 0x10);
+                prim.g3m->mode = 0xE1000240;
+                prim.g3m->len = 7;
+                prim.g3m->code = 0x32;
+                prim.g3m->xy1 = zz;
+                gte_strgb_m(&prim.g3m->rgb1);
                 gte_stszn_r(19, zz);
                 gte_lddp_n(zz);
-                zz = *(u32 *)&s->sxy[3];
+                zz = s->sxy[3].w;
                 gte_dpcs();
-                *(u32 *)(prim + 0x1C) = zz;
-                gte_strgb_m(prim + 0x18);
+                prim.g3m->xy2 = zz;
+                gte_strgb_m(&prim.g3m->rgb2);
             }
 
-            addp(ot + s->otz, prim);
-            prim += 0x20;
-            { p += 0x1C; continue; }
+            addp(ot + s->otz, prim.b);
+            prim.g3m++;
+            { p++; continue; }
         }
 
-        *(u32 *)(prim + 4) = *(u32 *)&s->cols[p[0x18]];
-        gte_stsxy_mm(13, prim + 8);
-        gte_stsxy_mm(14, prim + 0x10);
-        gte_stsxy_mm(12, prim + 0x18);
+        prim.ft3w->rgbc.w = *(u32 *)&s->cols[p->unk18.b[0]];
+        gte_stsxy_mm(13, &prim.ft3w->xy0);
+        gte_stsxy_mm(14, &prim.ft3w->xy1);
+        gte_stsxy_mm(12, &prim.ft3w->xy2);
         { u32 x1, x2, x3;
-        x1 = *(u16 *)(p + 0x10) | (*(u16 *)(p + 0xE) << 16);
-        x2 = *(u16 *)(p + 0x14) | (s->tpage << 16);
+        x1 = p->unk10.h[0] | (p->unkC.h[1] << 16);
+        x2 = p->unk14.h[0] | (s->tpage << 16);
         x1 += s->clutOffset << 16;
-        x3 = *(u16 *)(p + 0x16);
-        prim[3] = 7;
-        *(u32 *)(prim + 0xC) = x1;
-        *(u32 *)(prim + 0x14) = x2;
-        *(u16 *)(prim + 0x1C) = x3;
+        x3 = p->unk14.h[1];
+        prim.ft3w->len = 7;
+        prim.ft3w->uvc0 = x1;
+        prim.ft3w->uvt1 = x2;
+        prim.ft3w->uv2 = x3;
         }
 
-        prim[7] = s->w0[3] ^ 8;
-        o2 = (u32)ot;
-        if (!(s->emitFlags & 1)) o2 += s->otz << 2;
-        addp((u32 *)o2, prim);
-        prim += 0x20;
+        prim.ft3w->rgbc.c.code = s->w0.b[3] ^ 8;
+        o2 = ot;
+        if (!(s->emitFlags & 1)) o2 += s->otz;
+        addp(o2, prim.b);
+        prim.ft3w++;
     skip:
-        p += 0x1C;
-    } while ((p[3] & 0xFC) == 0x2C);
+        p++;
+    } while ((p->h.w0.b.code & 0xFC) == 0x2C);
 
-    D_800EC414_gamePrim = prim;
+    D_800EC414_gamePrim = prim.b;
     return p;
 }
 
@@ -3967,11 +4086,11 @@ u8 *Model_EmitFT4_8001A5B8(u32 *ot, u8 *p, ProjVertZ *v) {
     setaddr24m(o, (u32)(p) << 8); \
     setaddr24m(p, _t); \
 }
-#define COL(k) ((CVECTOR *)((s->ci[k] << 2) + (u32)s))
+#define COL(k) ((CVECTOR *)((s->ci.b[k] << 2) + (u32)s))
 
-u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, ProjVertZ *v) {
+PrimTex *Model_EmitGT4_8001B3EC(u32 *ot, PrimTex *p, ProjVertZ *v) {
     EmitGT4ScratchPtr sp = { (EmitGT4Scratch *)0x1F800000 };
-    u8 *prim;
+    PacketPtr prim;
     QuadGT4 *w;
     u32 w0, w1;
     u32 a, b;
@@ -3980,46 +4099,47 @@ u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, ProjVertZ *v) {
     s32 z0, z1, z2, z3, nr;
     s32 i0, i1;
     s32 depth;
-    u32 o0, o1, o2;
+    u32 *o0, *o1;
+    u32 o2;
     u32 t;
 
-    prim = D_800EC414_gamePrim;
+    prim.b = D_800EC414_gamePrim;
 
     do {
-        w0 = *(u32 *)(p + 4);
-        w1 = *(u32 *)(p + 8);
+        w0 = p->h.w1;
+        w1 = p->h.w2;
         a = w0 & 0xFFFF;
         b = w0 >> 16;
-        *(u32 *)&s->idx[0] = w0;
+        s->idx.w[0] = w0;
         w0 = w1 & 0xFFFF;
         a = v[a].sxy;
         b = v[b].sxy;
         gte_ldsxy01r(a, b);
-        *(u32 *)&s->idx[2] = w1;
+        s->idx.w[1] = w1;
         w1 = w1 >> 16;
         w0 = v[w0].sxy;
         w1 = v[w1].sxy;
-        *(u32 *)&s->sxy[0] = a;
-        *(u32 *)&s->sxy[1] = b;
+        s->sxy[0].w = a;
+        s->sxy[1].w = b;
         gte_ldsxy2r(w0);
-        *(u32 *)&s->sxy[2] = w0;
-        *(u32 *)&s->sxy[3] = w1;
+        s->sxy[2].w = w0;
+        s->sxy[3].w = w1;
         gte_nclip_b();
         // do/while(0) around the screen-bounds test: changes scheduling of the tests; needed for the byte match
         // (its two off-screen tests leave it with goto skip, since continue would only end the do/while(0))
         do {
-        x0 = s->sxy[0].vx;
-        x1 = *(s32 *)&s->sxy[0].vy >> 16;
+        x0 = s->sxy[0].d.vx;
+        x1 = *(s32 *)&s->sxy[0].d.vy >> 16;
         if (x1 < x0) {
             x1 = x0;
-            x0 = s->sxy[1].vx;
+            x0 = s->sxy[1].d.vx;
         }
 
-        x2 = s->sxy[2].vx;
-        x3 = *(s32 *)&s->sxy[2].vy >> 16;
+        x2 = s->sxy[2].d.vx;
+        x3 = *(s32 *)&s->sxy[2].d.vy >> 16;
         if (x3 < x2) {
             x3 = x2;
-            x2 = s->sxy[3].vx;
+            x2 = s->sxy[3].d.vx;
         }
 
         mx = x3;
@@ -4030,18 +4150,18 @@ u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, ProjVertZ *v) {
         gte_stopz_m(&s->opz);
         gte_ldsxy0_m(&s->sxy[3]);
         gte_nclip();
-        x0 = s->sxy[0].vy;
-        x1 = (s32)(*(u32 *)&s->sxy[1].vy << 16) >> 16;
+        x0 = s->sxy[0].d.vy;
+        x1 = (s32)(*(u32 *)&s->sxy[1].d.vy << 16) >> 16;
         if (x1 < x0) {
             x1 = x0;
-            x0 = s->sxy[1].vy;
+            x0 = s->sxy[1].d.vy;
         }
 
-        x2 = s->sxy[2].vy;
-        x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
+        x2 = s->sxy[2].d.vy;
+        x3 = (s32)(*(u32 *)&s->sxy[3].d.vy << 16) >> 16;
         if (x3 < x2) {
             x3 = x2;
-            x2 = s->sxy[3].vy;
+            x2 = s->sxy[3].d.vy;
         }
 
         mx = x3;
@@ -4053,25 +4173,25 @@ u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, ProjVertZ *v) {
 
         {
         u32 r0, r1;
-        r0 = *(u32 *)p;
-        r1 = *(u16 *)(p + 0x12);
-        *(u32 *)s->w0 = r0;
+        r0 = p->h.w0.w;
+        r1 = p->unk10.h[1];
+        s->w0.w = r0;
         s->tpage = r1;
         }
 
         gte_stopz_m(&s->opz2);
-        i1 = (s16)s->idx[1];
-        i0 = (s16)s->idx[0];
+        i1 = (s16)s->idx.h[1];
+        i0 = (s16)s->idx.h[0];
         gte_ldsz0_m(&v[i0].z.sz);
         gte_ldsz1_m(&v[i1].z.sz);
-        i1 = (s16)s->idx[3];
-        i0 = (s16)s->idx[2];
+        i1 = (s16)s->idx.h[3];
+        i0 = (s16)s->idx.h[2];
         gte_ldsz2_m(&v[i0].z.sz);
         gte_ldsz3_m(&v[i1].z.sz);
         gte_avsz4();
         gte_stotz_m(&s->otz);
 
-        if (s->otz < 0x1B) { p += 0x1C; continue; }
+        if (s->otz < 0x1B) { p++; continue; }
         nr = s->fogStart << 2;
         gte_ReadSZ4r(z0, z1, z2, z3);
         z0 = (z0 - nr) << 2;
@@ -4097,28 +4217,28 @@ u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, ProjVertZ *v) {
             s->clip = 0;
         } else if (s->emitFlags & 4) {
             s->clip = 1;
-        } else if (s->w0[3] & 2) {
+        } else if (s->w0.b[3] & 2) {
             s->clip = 1;
-        } else if (s->w0[2] != 0) {
+        } else if (s->w0.b[2] != 0) {
             s->clip = 3;
         } else {
             s->clip = 1;
         }
 
-        if (!(s->emitFlags & 1) && s->fogStart < s->otz && !s->clip) { p += 0x1C; continue; }
+        if (!(s->emitFlags & 1) && s->fogStart < s->otz && !s->clip) { p++; continue; }
 
         if (s->otz >= 0xFC0) {
             s->otz = 0xFBF;
         }
 
-        *(u32 *)s->ci = *(u32 *)(p + 0x18);
+        s->ci.w = p->unk18.w;
 
         if (s->opz > 0) {
             if (s->opz2 < 0) {
                 if (s->clip) {
-                    if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
-                        s->w0[3] |= 2;
-                        if (s->w0[2]) {
+                    if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+                        s->w0.b[3] |= 2;
+                        if (s->w0.b[2]) {
                             s->tpage = (s->tpage & 0xFF9F) | 0x20;
                         } else {
                             s->tpage &= 0xFF9F;
@@ -4127,146 +4247,146 @@ u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, ProjVertZ *v) {
 
                     {
                         u32 c; u32 ta0, ta1, ta2; u32 tb0, tb1, tb2, tb3; u32 tc2; s32 zz;
-                        c = s->ci[0];
+                        c = s->ci.b[0];
                         gte_stszn_r(16, zz);
                         gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
                         gte_lddp_n(zz);
                         // nested do/while(0): sched1 barrier, keeps this load ahead of the sxy[0] load; needed for the byte match
-                        do { do { ta0 = *(u32 *)(p + 0xC); } while (0); } while (0);
-                        tb0 = *(u32 *)&s->sxy[0];
+                        do { do { ta0 = p->unkC.w; } while (0); } while (0);
+                        tb0 = s->sxy[0].w;
                         gte_nop();
                         gte_dpcs_b();
                         tb3 = s->uvOffset;
-                        c = s->ci[1];
-                        *(u32 *)(prim + 0xC) = ta0 + tb3 + (s->clutOffset << 16);
-                        *(u32 *)(prim + 8) = tb0;
-                        gte_strgb_m(prim + 4);
+                        c = s->ci.b[1];
+                        prim.gt4w->uvc0 = ta0 + tb3 + (s->clutOffset << 16);
+                        prim.gt4w->xy0 = tb0;
+                        gte_strgb_m(&prim.gt4w->rc0.w);
                         gte_stszn_r(17, zz);
                         gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
                         gte_lddp_n(zz);
-                        ta1 = *(u16 *)(p + 0x10);
+                        ta1 = p->unk10.h[0];
                         tb1 = s->uvOffset;
                         gte_nop();
                         gte_dpcs_b();
-                        c = s->ci[2];
-                        *(u32 *)(prim + 0x18) = (ta1 + tb1) | (s->tpage << 16);
-                        gte_strgb_m(prim + 0x10);
+                        c = s->ci.b[2];
+                        prim.gt4w->uvt1 = (ta1 + tb1) | (s->tpage << 16);
+                        gte_strgb_m(&prim.gt4w->rgb1);
                         gte_stszn_r(18, zz);
                         gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
                         gte_lddp_n(zz);
-                        ta2 = *(u32 *)(p + 0x14);
+                        ta2 = p->unk14.w;
                         tb2 = s->uvOffset;
                         gte_nop();
                         gte_dpcs_b();
-                        c = s->ci[3];
+                        c = s->ci.b[3];
                         tc2 = ta2 >> 16;
                         ta2 = ta2 & 0xFFFF;
-                        *(u16 *)(prim + 0x24) = ta2 + tb2;
-                        *(u16 *)(prim + 0x30) = tc2 + tb2;
-                        gte_strgb_m(prim + 0x1C);
+                        prim.gt4w->uv2 = ta2 + tb2;
+                        prim.gt4w->uv3 = tc2 + tb2;
+                        gte_strgb_m(&prim.gt4w->rgb2);
                         gte_stszn_r(19, zz);
                         gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
-                        prim[3] = 0xC;
+                        prim.gt4w->len = 0xC;
                         gte_lddp(zz);
-                        prim[7] = s->w0[3];
+                        prim.gt4w->rc0.b.code = s->w0.b[3];
                         gte_dpcs_b();
                     }
 
-                    addp(ot + s->otz, prim);
-                    gte_strgb_m(prim + 0x28);
-                    gte_stsxy_mm(12, prim + 0x2C);
-                    gte_stsxy_mm(13, prim + 0x14);
-                    gte_stsxy_mm(14, prim + 0x20);
-                    prim += 0x34;
+                    addp(ot + s->otz, prim.b);
+                    gte_strgb_m(&prim.gt4w->rgb3);
+                    gte_stsxy_mm(12, &prim.gt4w->xy3);
+                    gte_stsxy_mm(13, &prim.gt4w->xy1);
+                    gte_stsxy_mm(14, &prim.gt4w->xy2);
+                    prim.gt4w++;
 
-                    if (!(s->clip & 2)) { p += 0x1C; continue; }
+                    if (!(s->clip & 2)) { p++; continue; }
                     {
                         s32 zz; u32 q1;
                         gte_ldRGB(-1);
                         gte_stszn_r(16, zz);
                         gte_lddp_n(zz);
-                        zz = *(u32 *)&s->sxy[0];
-                        q1 = *(u32 *)&s->sxy[1];
+                        zz = s->sxy[0].w;
+                        q1 = s->sxy[1].w;
                         gte_nop();
                         gte_dpcs_b();
-                        *(u32 *)(prim + 0xC) = zz;
-                        *(u32 *)(prim + 0x14) = q1;
-                        gte_strgb_m(prim + 8);
+                        prim.g4m->xy0 = zz;
+                        prim.g4m->xy1 = q1;
+                        gte_strgb_m(&prim.g4m->r0);
                         gte_stszn_r(17, zz);
                         gte_lddp_n(zz);
-                        zz = *(u32 *)&s->sxy[2];
-                        q1 = *(u32 *)&s->sxy[3];
+                        zz = s->sxy[2].w;
+                        q1 = s->sxy[3].w;
                         gte_nop();
                         gte_dpcs_b();
-                        *(u32 *)(prim + 4) = 0xE1000240;
-                        prim[3] = 9;
-                        prim[0xB] = 0x3A;
-                        *(u32 *)(prim + 0x1C) = zz;
-                        *(u32 *)(prim + 0x24) = q1;
-                        gte_strgb_m(prim + 0x10);
+                        prim.g4m->mode = 0xE1000240;
+                        prim.g4m->len = 9;
+                        prim.g4m->code = 0x3A;
+                        prim.g4m->xy2 = zz;
+                        prim.g4m->xy3 = q1;
+                        gte_strgb_m(&prim.g4m->rgb1);
                         gte_stszn_r(18, zz);
                         gte_lddp_n(zz);
                         gte_dpcs();
-                        gte_strgb_m(prim + 0x18);
+                        gte_strgb_m(&prim.g4m->rgb2);
                         gte_stszn_r(19, zz);
                         gte_lddp_n(zz);
                         gte_dpcs();
                     }
 
-                    addp(ot + s->otz, prim);
-                    gte_strgb_m(prim + 0x20);
-                    prim += 0x28;
-                    { p += 0x1C; continue; }
+                    addp(ot + s->otz, prim.b);
+                    gte_strgb_m(&prim.g4m->rgb3);
+                    prim.g4m++;
+                    { p++; continue; }
                 }
 
-                if (s->opz - s->opz2 < 0x1388 || (s->w0[3] & 2) || (s->emitFlags & 2)) {
+                if (s->opz - s->opz2 < 0x1388 || (s->w0.b[3] & 2) || (s->emitFlags & 2)) {
                     {
 u32 k0,k1; u32 ca, cb;
-k0 = s->ci[0]; k1 = s->ci[1];
+k0 = s->ci.b[0]; k1 = s->ci.b[1];
 ca = *(u32 *)((k0<<2)+(u32)s);
 cb = *(u32 *)((k1<<2)+(u32)s);
-*(u32 *)(prim + 4) = ca;
-*(u32 *)(prim + 0x10) = cb;
-k0 = s->ci[2]; k1 = s->ci[3];
+prim.gt4w->rc0.w = ca;
+prim.gt4w->rgb1 = cb;
+k0 = s->ci.b[2]; k1 = s->ci.b[3];
 ca = *(u32 *)((k0<<2)+(u32)s);
 cb = *(u32 *)((k1<<2)+(u32)s);
-*(u32 *)(prim + 0x1C) = ca;
-*(u32 *)(prim + 0x28) = cb;
+prim.gt4w->rgb2 = ca;
+prim.gt4w->rgb3 = cb;
                     }
 
                     {
                         u32 uo, c0, c1, xy;
                         uo = s->uvOffset;
-                        c0 = *(u32 *)(p + 0xC) + uo + (s->clutOffset << 16);
-                        xy = *(u32 *)&s->sxy[0];
-                        c1 = (*(u16 *)(p + 0x10) + uo) | (s->tpage << 16);
-                        *(u32 *)(prim + 0xC) = c0;
-                        *(u32 *)(prim + 0x18) = c1;
-                        *(u32 *)(prim + 8) = xy;
+                        c0 = p->unkC.w + uo + (s->clutOffset << 16);
+                        xy = s->sxy[0].w;
+                        c1 = (p->unk10.h[0] + uo) | (s->tpage << 16);
+                        prim.gt4w->uvc0 = c0;
+                        prim.gt4w->uvt1 = c1;
+                        prim.gt4w->xy0 = xy;
                     }
 
                     {
                         u32 uo, uv;
                         uo = s->uvOffset;
-                        uv = *(u32 *)(p + 0x14);
-                        gte_stsxy_mm(12, prim + 0x2C);
-                        gte_stsxy_mm(13, prim + 0x14);
-                        gte_stsxy_mm(14, prim + 0x20);
-                        // do/while(0): sched1 barrier around the prim + 0x30 / code stores; needed for the byte match
+                        uv = p->unk14.w;
+                        gte_stsxy_mm(12, &prim.gt4w->xy3);
+                        gte_stsxy_mm(13, &prim.gt4w->xy1);
+                        gte_stsxy_mm(14, &prim.gt4w->xy2);
+                        // do/while(0): sched1 barrier around the uv3 / code stores; needed for the byte match
                         do {
-                        *(u16 *)(prim + 0x30) = (uv >> 16) + uo;
-                        prim[3] = 0xC;
+                        prim.gt4w->uv3 = (uv >> 16) + uo;
+                        prim.gt4w->len = 0xC;
                         } while (0);
 
-                        *(u16 *)(prim + 0x24) = uv + uo;
+                        prim.gt4w->uv2 = uv + uo;
                     }
 
-                    prim[7] = s->w0[3];
-                    o0 = (u32)ot;
-                    if (!(s->emitFlags & 1)) o0 = (u32)ot + (s->otz << 2);
-                    addp((u32 *)o0, prim);
-                    prim += 0x34;
-                    { p += 0x1C; continue; }
+                    prim.gt4w->rc0.b.code = s->w0.b[3];
+                    o0 = ot;
+                    if (!(s->emitFlags & 1)) o0 = ot + s->otz;
+                    addp(o0, prim.b);
+                    prim.gt4w++;
+                    { p++; continue; }
                 }
 
                     w = (QuadGT4 *)(sp.i | 0x280);
@@ -4280,9 +4400,9 @@ cb = *(u32 *)((k1<<2)+(u32)s);
                     u32 x2, x3;
                     s32 off;
                     s32 z2;
-                    k0 = s->ci[0];
-                    k1 = s->ci[1];
-                    x2 = s->idx[2];
+                    k0 = s->ci.b[0];
+                    k1 = s->ci.b[1];
+                    x2 = s->idx.h[2];
                     // empty do/while: scheduling barrier between the loads and the address math
                     do {} while (0);
                     // corner 2/3 z: vertex index (s16) * 8 as a byte offset into v, +4 = z
@@ -4293,10 +4413,10 @@ cb = *(u32 *)((k1<<2)+(u32)s);
                     pa = (u32 *)(ka + (u32)s);
                     pb = (u32 *)(kb + (u32)s);
                     // do/while(0) wrappers: scheduling barriers
-                    do { k0 = s->ci[2]; } while (0);
+                    do { k0 = s->ci.b[2]; } while (0);
                     z2 = *zp;
-                    x3 = s->idx[3];
-                    do { k1 = s->ci[3]; } while (0);
+                    x3 = s->idx.h[3];
+                    do { k1 = s->ci.b[3]; } while (0);
                     zp = (u16 *)(((s32)(x3 << 16) >> 13) + (u32)v + 4);
                     WK->v[2].zz.f.z = z2;
                     zb = *zp;
@@ -4306,17 +4426,17 @@ cb = *(u32 *)((k1<<2)+(u32)s);
                     WK->col[0] = ca;
                     ca = *(u32 *)((k0 << 2) + (u32)s);
                     WK->col[1] = cb;
-                    i0 = (s16)s->idx[0];
+                    i0 = (s16)s->idx.h[0];
                     cb = *(u32 *)((k1 << 2) + (u32)s);
                     za = v[i0].z.h.z;
-                    i1 = (s16)s->idx[1];
+                    i1 = (s16)s->idx.h[1];
                     WK->v[0].zz.f.z = za;
                     {
                         u32 q2, q3, q0, q1;
-                        q2 = *(u32 *)&s->sxy[2];
-                        q3 = *(u32 *)&s->sxy[3];
-                        q0 = *(u32 *)&s->sxy[0];
-                        q1 = *(u32 *)&s->sxy[1];
+                        q2 = s->sxy[2].w;
+                        q3 = s->sxy[3].w;
+                        q0 = s->sxy[0].w;
+                        q1 = s->sxy[1].w;
                         zd = v[i1].z.h.z;
                         WK->col[2] = ca;
                         WK->col[3] = cb;
@@ -4328,27 +4448,27 @@ cb = *(u32 *)((k1<<2)+(u32)s);
                     }
                     }
 
-                    WK->uvc0 = *(u32 *)(p + 0xC);
-                    WK->uvt1 = *(u32 *)(p + 0x10);
+                    WK->uvc0 = p->unkC.w;
+                    WK->uvt1 = p->unk10.w;
                     depth = 1;
                     {
                     s32 oz;
-                    t = *(u32 *)(p + 0x14);
+                    t = p->unk14.w;
                     oz = s->opz;
-                    WK->code = s->w0[3];
+                    WK->code = s->w0.b[3];
                     WK->uv23 = t;
 
                     if (oz >= 0x4E21) depth = 2;
                     }
 
-                    prim = Model_SubdivGT4_8001DB94(ot, prim, (SubdivQuadGT4 *)0x1F800280, depth);
-                    { p += 0x1C; continue; }
+                    prim.b = Model_SubdivGT4_8001DB94(ot, prim.b, (SubdivQuadGT4 *)0x1F800280, depth);
+                    { p++; continue; }
             }
 
             if (s->clip) {
-                if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
-                    s->w0[3] |= 2;
-                    if (s->w0[2]) {
+                if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+                    s->w0.b[3] |= 2;
+                    if (s->w0.b[2]) {
                         s->tpage = (s->tpage & 0xFF9F) | 0x20;
                     } else {
                         s->tpage &= 0xFF9F;
@@ -4357,129 +4477,129 @@ cb = *(u32 *)((k1<<2)+(u32)s);
 
                 {
                     s32 zz; u32 ta, c; u32 a1_, b1_, c1_; u32 a3_;
-                    c = s->ci[0];
+                    c = s->ci.b[0];
                     gte_stszn_r(16, zz);
                     gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
                     gte_lddp_n(zz);
-                    a1_ = *(u32 *)&s->sxy[0];
-                    b1_ = *(u32 *)&s->sxy[1];
+                    a1_ = s->sxy[0].w;
+                    b1_ = s->sxy[1].w;
                     gte_nop();
                     gte_dpcs_b();
-                    c = s->ci[1];
-                    c1_ = *(u32 *)&s->sxy[2];
-                    *(u32 *)(prim + 8) = a1_;
-                    *(u32 *)(prim + 0x14) = b1_;
-                    *(u32 *)(prim + 0x20) = c1_;
-                    gte_strgb_m(prim + 4);
+                    c = s->ci.b[1];
+                    c1_ = s->sxy[2].w;
+                    prim.gt3w->xy0 = a1_;
+                    prim.gt3w->xy1 = b1_;
+                    prim.gt3w->xy2 = c1_;
+                    gte_strgb_m(&prim.gt3w->rgbc.w);
                     gte_stszn_r(17, zz);
                     gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
-                    prim[3] = 9;
+                    prim.gt3w->len = 9;
                     gte_lddp(zz);
-                    ta = *(u32 *)(p + 0xC) + (s->clutOffset << 16);
+                    ta = p->unkC.w + (s->clutOffset << 16);
                     gte_dpcs_b();
                     ta += s->uvOffset;
-                    c = s->ci[2];
-                    *(u32 *)(prim + 0xC) = ta;
-                    gte_strgb_m(prim + 0x10);
+                    c = s->ci.b[2];
+                    prim.gt3w->uvc0 = ta;
+                    gte_strgb_m(&prim.gt3w->rgb1);
                     gte_stszn_r(18, zz);
                     gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
                     gte_lddp_n(zz);
-                    a3_ = *(u16 *)(p + 0x10);
+                    a3_ = p->unk10.h[0];
                     c = s->uvOffset;
                     gte_nop();
                     gte_dpcs_b();
                     a3_ = a3_ | (s->tpage << 16);
-                    o2 = *(u16 *)(p + 0x14);
+                    o2 = p->unk14.h[0];
                     a3_ += c;
                     o2 += c;
-                    *(u32 *)(prim + 0x18) = a3_;
-                    *(u16 *)(prim + 0x24) = o2;
-                    gte_strgb_m(prim + 0x1C);
+                    prim.gt3w->uvt1 = a3_;
+                    prim.gt3w->uv2 = o2;
+                    gte_strgb_m(&prim.gt3w->rgb2);
                 }
 
-                prim[7] = s->w0[3] ^ 8;
-                addp(ot + s->otz, prim);
-                prim += 0x28;
+                prim.gt3w->rgbc.c.code = s->w0.b[3] ^ 8;
+                addp(ot + s->otz, prim.b);
+                prim.gt3w++;
 
-                if (!(s->clip & 2)) { p += 0x1C; continue; }
+                if (!(s->clip & 2)) { p++; continue; }
                 {
                     s32 zz; u32 q1, q2;
                     gte_ldRGB(-1);
                     gte_stszn_r(16, zz);
                     gte_lddp_n(zz);
-                    zz = *(u32 *)&s->sxy[0];
-                    q1 = *(u32 *)&s->sxy[1];
+                    zz = s->sxy[0].w;
+                    q1 = s->sxy[1].w;
                     gte_nop();
                     gte_dpcs_b();
-                    q2 = *(u32 *)&s->sxy[2];
-                    *(u32 *)(prim + 0xC) = zz;
-                    *(u32 *)(prim + 0x14) = q1;
-                    *(u32 *)(prim + 0x1C) = q2;
-                    gte_strgb_m(prim + 8);
+                    q2 = s->sxy[2].w;
+                    prim.g3m->xy0 = zz;
+                    prim.g3m->xy1 = q1;
+                    prim.g3m->xy2 = q2;
+                    gte_strgb_m(&prim.g3m->r0);
                     gte_stszn_r(17, zz);
                     gte_lddp_n(zz);
                     gte_dpcs();
-                    prim[3] = 7;
-                    *(u32 *)(prim + 4) = 0xE1000240;
-                    prim[0xB] = 0x32;
-                    gte_strgb_m(prim + 0x10);
+                    prim.g3m->len = 7;
+                    prim.g3m->mode = 0xE1000240;
+                    prim.g3m->code = 0x32;
+                    gte_strgb_m(&prim.g3m->rgb1);
                     gte_stszn_r(18, zz);
                     gte_lddp_n(zz);
                     gte_dpcs();
                 }
 
-                addp(ot + s->otz, prim);
-                gte_strgb_m(prim + 0x18);
-                prim += 0x20;
-                { p += 0x1C; continue; }
+                addp(ot + s->otz, prim.b);
+                gte_strgb_m(&prim.g3m->rgb2);
+                prim.g3m++;
+                { p++; continue; }
             }
 
             {
                 u32 k0, k1, k2; u32 ca, cb;
-                k0 = s->ci[0];
-                k1 = s->ci[1];
+                k0 = s->ci.b[0];
+                k1 = s->ci.b[1];
                 ca = *(u32 *)((k0 << 2) + (u32)s);
-                k2 = s->ci[2];
-                *(u32 *)(prim + 4) = ca;
+                k2 = s->ci.b[2];
+                prim.gt3w->rgbc.w = ca;
                 ca = *(u32 *)((k2 << 2) + (u32)s);
                 cb = *(u32 *)((k1 << 2) + (u32)s);
-                *(u32 *)(prim + 0x10) = cb;
-                *(u32 *)(prim + 0x1C) = ca;
+                prim.gt3w->rgb1 = cb;
+                prim.gt3w->rgb2 = ca;
             }
 
             {
-                u32 xy = *(u32 *)&s->sxy[0];
-                gte_stsxy_mm(13, prim + 0x14);
-                gte_stsxy_mm(14, prim + 0x20);
-                *(u32 *)(prim + 8) = xy;
+                u32 xy = s->sxy[0].w;
+                gte_stsxy_mm(13, &prim.gt3w->xy1);
+                gte_stsxy_mm(14, &prim.gt3w->xy2);
+                prim.gt3w->xy0 = xy;
             }
 
             {
                 u32 x1_, x2_, x3_;
-                x1_ = *(u32 *)(p + 0xC);
-                x2_ = *(u16 *)(p + 0x10) | (s->tpage << 16);
+                x1_ = p->unkC.w;
+                x2_ = p->unk10.h[0] | (s->tpage << 16);
                 x1_ += s->clutOffset << 16;
-                x3_ = *(u16 *)(p + 0x14);
-                prim[3] = 9;
-                *(u32 *)(prim + 0xC) = x1_;
-                *(u32 *)(prim + 0x18) = x2_;
-                *(u16 *)(prim + 0x24) = x3_;
+                x3_ = p->unk14.h[0];
+                prim.gt3w->len = 9;
+                prim.gt3w->uvc0 = x1_;
+                prim.gt3w->uvt1 = x2_;
+                prim.gt3w->uv2 = x3_;
             }
 
-            prim[7] = s->w0[3] ^ 8;
-            o1 = (u32)ot;
-            if (!(s->emitFlags & 1)) o1 = (u32)ot + (s->otz << 2);
-            addp((u32 *)o1, prim);
-            prim += 0x28;
-            { p += 0x1C; continue; }
+            prim.gt3w->rgbc.c.code = s->w0.b[3] ^ 8;
+            o1 = ot;
+            if (!(s->emitFlags & 1)) o1 = ot + s->otz;
+            addp(o1, prim.b);
+            prim.gt3w++;
+            { p++; continue; }
         }
 
-        if (s->opz2 >= 0) { p += 0x1C; continue; }
+        if (s->opz2 >= 0) { p++; continue; }
 
         if (s->clip) {
-            if (!(s->emitFlags & 4) && !(s->w0[3] & 2)) {
-                s->w0[3] |= 2;
-                if (s->w0[2]) {
+            if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+                s->w0.b[3] |= 2;
+                if (s->w0.b[2]) {
                     s->tpage = (s->tpage & 0xFF9F) | 0x20;
                 } else {
                     s->tpage &= 0xFF9F;
@@ -4488,119 +4608,119 @@ cb = *(u32 *)((k1<<2)+(u32)s);
 
             {
                 s32 zz; u32 ta, tb, tc, c;
-                c = s->ci[1];
+                c = s->ci.b[1];
                 gte_stszn_r(17, zz);
                 gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
                 gte_lddp_n(zz);
-                ta = *(u32 *)&s->sxy[1];
-                tb = *(u32 *)&s->sxy[2];
+                ta = s->sxy[1].w;
+                tb = s->sxy[2].w;
                 gte_nop();
                 gte_dpcs_b();
-                c = s->ci[2];
-                tc = *(u32 *)&s->sxy[3];
-                *(u32 *)(prim + 8) = ta;
-                *(u32 *)(prim + 0x14) = tb;
-                *(u32 *)(prim + 0x20) = tc;
-                gte_strgb_m(prim + 4);
+                c = s->ci.b[2];
+                tc = s->sxy[3].w;
+                prim.gt3w->xy0 = ta;
+                prim.gt3w->xy1 = tb;
+                prim.gt3w->xy2 = tc;
+                gte_strgb_m(&prim.gt3w->rgbc.w);
                 gte_stszn_r(18, zz);
                 gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
                 gte_lddp_n(zz);
                 {
                     u32 y1, y2, y3;
-                    y1 = *(u16 *)(p + 0x10) | (*(u16 *)(p + 0xE) << 16);
+                    y1 = p->unk10.h[0] | (p->unkC.h[1] << 16);
                     gte_dpcs_b();
                     y1 += s->clutOffset << 16;
-                    y2 = *(u16 *)(p + 0x14) | (s->tpage << 16);
-                    y3 = *(u16 *)(p + 0x16);
-                    *(u32 *)(prim + 0xC) = y1;
-                    *(u32 *)(prim + 0x18) = y2;
-                    *(u16 *)(prim + 0x24) = y3;
+                    y2 = p->unk14.h[0] | (s->tpage << 16);
+                    y3 = p->unk14.h[1];
+                    prim.gt3w->uvc0 = y1;
+                    prim.gt3w->uvt1 = y2;
+                    prim.gt3w->uv2 = y3;
                 }
 
-                c = s->ci[3];
-                gte_strgb_m(prim + 0x10);
+                c = s->ci.b[3];
+                gte_strgb_m(&prim.gt3w->rgb1);
                 gte_stszn_r(19, zz);
                 gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
-                prim[3] = 9;
+                prim.gt3w->len = 9;
                 gte_lddp(zz);
-                prim[7] = s->w0[3] ^ 8;
+                prim.gt3w->rgbc.c.code = s->w0.b[3] ^ 8;
                 gte_dpcs_b();
             }
 
-            addp(ot + s->otz, prim);
-            gte_strgb_m(prim + 0x1C);
-            prim += 0x28;
+            addp(ot + s->otz, prim.b);
+            gte_strgb_m(&prim.gt3w->rgb2);
+            prim.gt3w++;
 
-            if (!(s->clip & 2)) { p += 0x1C; continue; }
+            if (!(s->clip & 2)) { p++; continue; }
             {
                 s32 zz; u32 q1;
                 gte_ldRGB(-1);
                 gte_stszn_r(17, zz);
                 gte_lddp_n(zz);
-                zz = *(u32 *)&s->sxy[1];
-                q1 = *(u32 *)&s->sxy[2];
+                zz = s->sxy[1].w;
+                q1 = s->sxy[2].w;
                 gte_nop();
                 gte_dpcs_b();
-                *(u32 *)(prim + 0xC) = zz;
-                *(u32 *)(prim + 0x14) = q1;
-                gte_strgb_m(prim + 8);
+                prim.g3m->xy0 = zz;
+                prim.g3m->xy1 = q1;
+                gte_strgb_m(&prim.g3m->r0);
                 gte_stszn_r(18, zz);
                 gte_lddp_n(zz);
-                zz = *(u32 *)&s->sxy[3];
+                zz = s->sxy[3].w;
                 gte_dpcs();
-prim[3] = 7;
-*(u32 *)(prim + 4) = 0xE1000240;
-prim[0xB] = 0x32;
-*(u32 *)(prim + 0x1C) = zz;
-                gte_strgb_m(prim + 0x10);
+prim.g3m->len = 7;
+prim.g3m->mode = 0xE1000240;
+prim.g3m->code = 0x32;
+prim.g3m->xy2 = zz;
+                gte_strgb_m(&prim.g3m->rgb1);
                 gte_stszn_r(19, zz);
                 gte_lddp_n(zz);
                 gte_dpcs();
             }
 
-            addp(ot + s->otz, prim);
-            gte_strgb_m(prim + 0x18);
-            prim += 0x20;
-            { p += 0x1C; continue; }
+            addp(ot + s->otz, prim.b);
+            gte_strgb_m(&prim.g3m->rgb2);
+            prim.g3m++;
+            { p++; continue; }
         }
 
         {
             u32 k0, k1, k2; u32 ca, cb;
-            k0 = s->ci[1];
-            k1 = s->ci[2];
+            k0 = s->ci.b[1];
+            k1 = s->ci.b[2];
             ca = *(u32 *)((k0 << 2) + (u32)s);
-            k2 = s->ci[3];
-            *(u32 *)(prim + 4) = ca;
+            k2 = s->ci.b[3];
+            prim.gt3w->rgbc.w = ca;
             ca = *(u32 *)((k2 << 2) + (u32)s);
             cb = *(u32 *)((k1 << 2) + (u32)s);
-            *(u32 *)(prim + 0x10) = cb;
-            *(u32 *)(prim + 0x1C) = ca;
+            prim.gt3w->rgb1 = cb;
+            prim.gt3w->rgb2 = ca;
         }
 
-        gte_stsxy_mm(13, prim + 8);
-        gte_stsxy_mm(14, prim + 0x14);
-        gte_stsxy_mm(12, prim + 0x20);
+        gte_stsxy_mm(13, &prim.gt3w->xy0);
+        gte_stsxy_mm(14, &prim.gt3w->xy1);
+        gte_stsxy_mm(12, &prim.gt3w->xy2);
         { u32 x1, x2, x3;
-        x1 = *(u16 *)(p + 0x10) | (*(u16 *)(p + 0xE) << 16);
-        x2 = *(u16 *)(p + 0x14) | (s->tpage << 16);
+        x1 = p->unk10.h[0] | (p->unkC.h[1] << 16);
+        x2 = p->unk14.h[0] | (s->tpage << 16);
         x1 += s->clutOffset << 16;
-        x3 = *(u16 *)(p + 0x16);
-        prim[3] = 9;
-        *(u32 *)(prim + 0xC) = x1;
-        *(u32 *)(prim + 0x18) = x2;
-        *(u16 *)(prim + 0x24) = x3;
+        x3 = p->unk14.h[1];
+        prim.gt3w->len = 9;
+        prim.gt3w->uvc0 = x1;
+        prim.gt3w->uvt1 = x2;
+        prim.gt3w->uv2 = x3;
         }
 
-        prim[7] = s->w0[3] ^ 8;
+        prim.gt3w->rgbc.c.code = s->w0.b[3] ^ 8;
         o2 = (u32)ot;
         if (!(s->emitFlags & 1)) o2 += s->otz << 2;
-        addp((u32 *)o2, prim);
-        prim += 0x28;
+        addp((u32 *)o2, prim.b);
+        prim.gt3w++;
     skip:
-        p += 0x1C;
-    } while ((p[3] & 0xFC) == 0x3C);
+        p++;
+    } while ((p->h.w0.b.code & 0xFC) == 0x3C);
 
-    D_800EC414_gamePrim = prim;
+    D_800EC414_gamePrim = prim.b;
     return p;
 }
 
@@ -4617,47 +4737,47 @@ prim[0xB] = 0x32;
 // the first prim code outside 0x20-0x3C. No callers.
 void Model_DrawScreenTex_8001C308(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
     ScreenTexScratch *s;
-    u8 *p;
-    u8 *prim;
+    ModelPrims p;
+    PacketPtr prim;
     s32 z;
     s32 zq;
     s32 t;
     s32 tp;
 
     s = (ScreenTexScratch *)0x1F800000;
-    prim = D_800EC410_game.prim;
+    prim.b = D_800EC410_game.prim;
     tp = 0x101;
-    p = m->prims;
+    p.h = m->prims;
 
     if (D_800EC410_game.bufIdx != 0) {
         tp = 0x111;
     }
 
     for (;;) {
-        switch (p[3] & 0xFC) {
+        switch (p.h->w0.b.code & 0xFC) {
         case 0x20:
         case 0x24:
         case 0x30:
         case 0x34:
-            s->idx[0] = ((u16 *)p)[2];
+            s->idx[0] = p.idx->unk4[0];
             s->sxy[0] = v[s->idx[0]].sxy;
-            s->idx[1] = ((u16 *)p)[3];
+            s->idx[1] = p.idx->unk4[1];
             s->sxy[1] = v[s->idx[1]].sxy;
-            s->idx[2] = ((u16 *)p)[4];
+            s->idx[2] = p.idx->unk4[2];
             s->sxy[2] = v[s->idx[2]].sxy;
             gte_ldsxy3c(s->sxy);
             gte_nclip();
 
             if (((s->sxy[0] & 0xFFFF) > 0x180) & ((s->sxy[1] & 0xFFFF) > 0x180) & ((s->sxy[2] & 0xFFFF) > 0x180) ||
                 ((s->sxy[0] >> 16) > 0x100) & ((s->sxy[1] >> 16) > 0x100) & ((s->sxy[2] >> 16) > 0x100)) {
-                p += p[1] * 4;
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
             gte_stopz(&s->opz);
 
             if (s->opz < 0 || v[s->idx[0]].sz < 0x1B) {
-                p += p[1] * 4;
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
@@ -4675,45 +4795,45 @@ void Model_DrawScreenTex_8001C308(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
             }
 
             s->otz = t;
-            addp((u32 *)((u8 *)ot + (t << 2)), prim);
-            gte_stsxy3_ft3(prim);
-            setlen(prim, 7);
-            ((POLY_FT3 *)prim)->code = 0x25;
-            ((POLY_FT3 *)prim)->tpage = tp;
-            ((POLY_FT3 *)prim)->u0 = ((POLY_FT3 *)prim)->x0 / 2 + 0x20;
-            ((POLY_FT3 *)prim)->v0 = ((POLY_FT3 *)prim)->y0;
-            ((POLY_FT3 *)prim)->u1 = ((POLY_FT3 *)prim)->x1 / 2 + 0x20;
-            ((POLY_FT3 *)prim)->v1 = ((POLY_FT3 *)prim)->y1;
-            ((POLY_FT3 *)prim)->u2 = ((POLY_FT3 *)prim)->x2 / 2 + 0x20;
-            ((POLY_FT3 *)prim)->v2 = ((POLY_FT3 *)prim)->y2;
-            prim += sizeof(POLY_FT3);
-            p += p[1] * 4;
+            addp((u32 *)((u8 *)ot + (t << 2)), prim.b);
+            gte_stsxy3_ft3(prim.ft3);
+            setlen(prim.ft3, 7);
+            prim.ft3->code = 0x25;
+            prim.ft3->tpage = tp;
+            prim.ft3->u0 = prim.ft3->x0 / 2 + 0x20;
+            prim.ft3->v0 = prim.ft3->y0;
+            prim.ft3->u1 = prim.ft3->x1 / 2 + 0x20;
+            prim.ft3->v1 = prim.ft3->y1;
+            prim.ft3->u2 = prim.ft3->x2 / 2 + 0x20;
+            prim.ft3->v2 = prim.ft3->y2;
+            prim.ft3++;
+            p.w += p.h->w0.b.len;
             continue;
         case 0x28:
         case 0x2C:
         case 0x38:
         case 0x3C:
-            s->idx[0] = ((u16 *)p)[2];
+            s->idx[0] = p.idx->unk4[0];
             s->sxy[0] = v[s->idx[0]].sxy;
-            s->idx[1] = ((u16 *)p)[3];
+            s->idx[1] = p.idx->unk4[1];
             s->sxy[1] = v[s->idx[1]].sxy;
-            s->idx[2] = ((u16 *)p)[4];
+            s->idx[2] = p.idx->unk4[2];
             s->sxy[2] = v[s->idx[2]].sxy;
-            s->idx[3] = ((u16 *)p)[5];
+            s->idx[3] = p.idx->unk4[3];
             s->sxy[3] = v[s->idx[3]].sxy;
             gte_ldsxy3c(s->sxy);
             gte_nclip();
 
             if (((s->sxy[0] & 0xFFFF) > 0x180) & ((s->sxy[1] & 0xFFFF) > 0x180) & ((s->sxy[2] & 0xFFFF) > 0x180) & ((s->sxy[3] & 0xFFFF) > 0x180) ||
                 ((s->sxy[0] >> 16) > 0x100) & ((s->sxy[1] >> 16) > 0x100) & ((s->sxy[2] >> 16) > 0x100) & ((s->sxy[3] >> 16) > 0x100)) {
-                p += p[1] * 4;
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
             gte_stopz(&s->opz);
 
             if (s->opz < 0 || v[s->idx[0]].sz < 0x1B) {
-                p += p[1] * 4;
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
@@ -4731,68 +4851,68 @@ void Model_DrawScreenTex_8001C308(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
             }
 
             s->otz = t;
-            addp((u32 *)((u8 *)ot + (t << 2)), prim);
-            gte_stsxy3_ft4(prim);
-            *(u32 *)&((POLY_FT4 *)prim)->x3 = s->sxy[3];
-            setlen(prim, 9);
-            ((POLY_FT4 *)prim)->code = 0x2D;
-            ((POLY_FT4 *)prim)->tpage = tp;
-            ((POLY_FT4 *)prim)->u0 = ((POLY_FT4 *)prim)->x0 / 2 + 0x20;
-            ((POLY_FT4 *)prim)->v0 = ((POLY_FT4 *)prim)->y0;
-            ((POLY_FT4 *)prim)->u1 = ((POLY_FT4 *)prim)->x1 / 2 + 0x20;
-            ((POLY_FT4 *)prim)->v1 = ((POLY_FT4 *)prim)->y1;
-            ((POLY_FT4 *)prim)->u2 = ((POLY_FT4 *)prim)->x2 / 2 + 0x20;
-            ((POLY_FT4 *)prim)->v2 = ((POLY_FT4 *)prim)->y2;
-            ((POLY_FT4 *)prim)->u3 = ((POLY_FT4 *)prim)->x3 / 2 + 0x20;
-            ((POLY_FT4 *)prim)->v3 = ((POLY_FT4 *)prim)->y3;
-            prim += sizeof(POLY_FT4);
-            p += p[1] * 4;
+            addp((u32 *)((u8 *)ot + (t << 2)), prim.b);
+            gte_stsxy3_ft4(prim.ft4);
+            prim.ft4h->xy3 = s->sxy[3];
+            setlen(prim.ft4, 9);
+            prim.ft4->code = 0x2D;
+            prim.ft4->tpage = tp;
+            prim.ft4->u0 = prim.ft4->x0 / 2 + 0x20;
+            prim.ft4->v0 = prim.ft4->y0;
+            prim.ft4->u1 = prim.ft4->x1 / 2 + 0x20;
+            prim.ft4->v1 = prim.ft4->y1;
+            prim.ft4->u2 = prim.ft4->x2 / 2 + 0x20;
+            prim.ft4->v2 = prim.ft4->y2;
+            prim.ft4->u3 = prim.ft4->x3 / 2 + 0x20;
+            prim.ft4->v3 = prim.ft4->y3;
+            prim.ft4++;
+            p.w += p.h->w0.b.len;
             continue;
         }
 
         break;
     }
 
-    D_800EC414_gamePrim = prim;
+    D_800EC414_gamePrim = prim.b;
 }
 
 void Model_DrawWireframe_8001C938(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
     ScreenTexScratch *s;
-    u8 *p;
-    u8 *prim;
+    ModelPrims p;
+    PacketPtr prim;
     s32 z;
     s32 zq;
     s32 t;
 
     s = (ScreenTexScratch *)0x1F800000;
-    prim = D_800EC414_gamePrim;
-    p = m->prims;
+    prim.b = D_800EC414_gamePrim;
+    p.h = m->prims;
 
     for (;;) {
-        switch (p[3] & 0xFC) {
+        switch (p.h->w0.b.code & 0xFC) {
         case 0x20:
         case 0x24:
         case 0x30:
         case 0x34:
-            s->idx[0] = ((u16 *)p)[2];
+            s->idx[0] = p.idx->unk4[0];
             s->sxy[0] = v[s->idx[0]].sxy;
-            s->idx[1] = ((u16 *)p)[3];
+            s->idx[1] = p.idx->unk4[1];
             s->sxy[1] = v[s->idx[1]].sxy;
-            s->idx[2] = ((u16 *)p)[4];
+            s->idx[2] = p.idx->unk4[2];
             s->sxy[2] = v[s->idx[2]].sxy;
             gte_ldsxy3c(s->sxy);
             gte_nclip();
 
             if (((s->sxy[0] & 0xFFFF) > 0x180) & ((s->sxy[1] & 0xFFFF) > 0x180) & ((s->sxy[2] & 0xFFFF) > 0x180) ||
                 ((s->sxy[0] >> 16) > 0x100) & ((s->sxy[1] >> 16) > 0x100) & ((s->sxy[2] >> 16) > 0x100)) {
-                p += p[1] * 4;
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
             gte_stopz(&s->opz);
 
             if (s->opz < 0 || v[s->idx[0]].sz < 0x1B) {
-                p += p[1] * 4;
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
@@ -4810,42 +4930,42 @@ void Model_DrawWireframe_8001C938(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
             }
 
             s->otz = t;
-            addp((u32 *)((u8 *)ot + (t << 2)), prim);
-            gte_stsxy3_lf4(prim);
-            ((LineF4 *)prim)->len = 6;
-            ((LineF4 *)prim)->code = 0x4C;
-            ((LineF4 *)prim)->term = 0x55555555;
-            ((LineF4 *)prim)->r0 = 0;
-            ((LineF4 *)prim)->g0 = 0xFF;
-            ((LineF4 *)prim)->b0 = 0;
-            prim += sizeof(LineF4);
-            p += p[1] * 4;
+            addp((u32 *)((u8 *)ot + (t << 2)), prim.b);
+            gte_stsxy3_lf4(prim.lf4);
+            prim.lf4->len = 6;
+            prim.lf4->code = 0x4C;
+            prim.lf4->term = 0x55555555;
+            prim.lf4->r0 = 0;
+            prim.lf4->g0 = 0xFF;
+            prim.lf4->b0 = 0;
+            prim.lf4++;
+            p.w += p.h->w0.b.len;
             continue;
         case 0x28:
         case 0x2C:
         case 0x38:
         case 0x3C:
-            s->idx[0] = ((u16 *)p)[2];
+            s->idx[0] = p.idx->unk4[0];
             s->sxy[0] = v[s->idx[0]].sxy;
-            s->idx[1] = ((u16 *)p)[3];
+            s->idx[1] = p.idx->unk4[1];
             s->sxy[1] = v[s->idx[1]].sxy;
-            s->idx[2] = ((u16 *)p)[4];
+            s->idx[2] = p.idx->unk4[2];
             s->sxy[2] = v[s->idx[2]].sxy;
-            s->idx[3] = ((u16 *)p)[5];
+            s->idx[3] = p.idx->unk4[3];
             s->sxy[3] = v[s->idx[3]].sxy;
             gte_ldsxy3c(s->sxy);
             gte_nclip();
 
             if (((s->sxy[0] & 0xFFFF) > 0x180) & ((s->sxy[1] & 0xFFFF) > 0x180) & ((s->sxy[2] & 0xFFFF) > 0x180) & ((s->sxy[3] & 0xFFFF) > 0x180) ||
                 ((s->sxy[0] >> 16) > 0x100) & ((s->sxy[1] >> 16) > 0x100) & ((s->sxy[2] >> 16) > 0x100) & ((s->sxy[3] >> 16) > 0x100)) {
-                p += p[1] * 4;
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
             gte_stopz(&s->opz);
 
             if (s->opz < 0 || v[s->idx[0]].sz < 0x1B) {
-                p += p[1] * 4;
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
@@ -4863,30 +4983,30 @@ void Model_DrawWireframe_8001C938(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
             }
 
             s->otz = t;
-            addp((u32 *)((u8 *)ot + (t << 2)), prim);
-            ((LineF5 *)prim)->r0 = 0;
-            ((LineF5 *)prim)->g0 = 0xFF;
-            ((LineF5 *)prim)->b0 = 0;
-            gte_stsxy3_lf5(prim);
-            ((LineF5 *)prim)->xy2 = s->sxy[3];
-            ((LineF5 *)prim)->len = 7;
-            ((LineF5 *)prim)->code = 0x4C;
-            ((LineF5 *)prim)->term = 0x55555555;
-            prim += sizeof(LineF5);
-            p += p[1] * 4;
+            addp((u32 *)((u8 *)ot + (t << 2)), prim.b);
+            prim.lf5->r0 = 0;
+            prim.lf5->g0 = 0xFF;
+            prim.lf5->b0 = 0;
+            gte_stsxy3_lf5(prim.lf5);
+            prim.lf5->xy2 = s->sxy[3];
+            prim.lf5->len = 7;
+            prim.lf5->code = 0x4C;
+            prim.lf5->term = 0x55555555;
+            prim.lf5++;
+            p.w += p.h->w0.b.len;
             continue;
         }
 
         break;
     }
 
-    D_800EC414_gamePrim = prim;
+    D_800EC414_gamePrim = prim.b;
 }
 
 void Model_DrawEnvMap_8001CE74(u32 *ot, ProjVertXY *v, PrimListModel *m) {
-    u8 *p;
+    ModelPrims p;
     EnvMapScratch *s;
-    PolyFT4Words *prim;
+    PacketPtr prim;
     u32 *o;
     s32 z;
     s32 zq;
@@ -4895,37 +5015,37 @@ void Model_DrawEnvMap_8001CE74(u32 *ot, ProjVertXY *v, PrimListModel *m) {
     s32 tp;
     s32 cl;
 
-    p = m->prims;
-    prim = (PolyFT4Words *)D_800EC414_gamePrim;
+    p.h = m->prims;
+    prim.b = D_800EC414_gamePrim;
     s = (EnvMapScratch *)0x1F800000;
     tp = 0x3D;
     cl = 0x7037;
 
     for (;;) {
-        switch (p[3] & 0xFC) {
+        switch (p.h->w0.b.code & 0xFC) {
         case 0x20:
         case 0x24:
         case 0x30:
         case 0x34:
-            s->idx[0] = ((u16 *)p)[2];
+            s->idx[0] = p.idx->unk4[0];
             *(u32 *)&s->sxy[0] = *(u32 *)&v[s->idx[0]].sxy;
-            s->idx[1] = ((u16 *)p)[3];
+            s->idx[1] = p.idx->unk4[1];
             *(u32 *)&s->sxy[1] = *(u32 *)&v[s->idx[1]].sxy;
-            s->idx[2] = ((u16 *)p)[4];
-            *(u32 *)&s->sxy[2] = *(u32 *)&v[s->idx[2]].sxy;
+            s->idx[2] = p.idx->unk4[2];
+            s->sxy[2].w = *(u32 *)&v[s->idx[2]].sxy;
             gte_ldsxy3c(s->sxy);
             gte_nclip();
 
-            if ((s->sxy[0].x > 0x180) & (s->sxy[1].x > 0x180) & (s->sxy[2].x > 0x180) ||
-                (s->sxy[0].y > 0x100) & (s->sxy[1].y > 0x100) & (s->sxy[2].y > 0x100)) {
-                p += p[1] * 4;
+            if ((s->sxy[0].p.x > 0x180) & (s->sxy[1].p.x > 0x180) & (s->sxy[2].p.x > 0x180) ||
+                (s->sxy[0].p.y > 0x100) & (s->sxy[1].p.y > 0x100) & (s->sxy[2].p.y > 0x100)) {
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
             gte_stopz(&s->opz);
 
             if (s->opz < 0 || v[s->idx[0]].sz < 0x1B) {
-                p += p[1] * 4;
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
@@ -4943,52 +5063,52 @@ void Model_DrawEnvMap_8001CE74(u32 *ot, ProjVertXY *v, PrimListModel *m) {
             }
 
             s->otz = t;
-            addp((s->flags & 1) ? ot : ot + t, prim);
-            gte_stsxy3_ft3(prim);
-            prim->len = 7;
-            prim->code = 0x25;
-            prim->tpage = tp;
-            prim->clut = cl;
-            prim->uv0 = D_800EA126_vertWorkUV[s->idx[0]].uv;
-            prim->uv1 = D_800EA126_vertWorkUV[s->idx[1]].uv;
-            prim->uv2 = D_800EA126_vertWorkUV[s->idx[2]].uv;
-            prim = (PolyFT4Words *)((u8 *)prim + 0x20);
-            p += p[1] * 4;
+            addp((s->flags & 1) ? ot : ot + t, prim.b);
+            gte_stsxy3_ft3(prim.ft3h);
+            prim.ft3h->len = 7;
+            prim.ft3h->code = 0x25;
+            prim.ft3h->tpage = tp;
+            prim.ft3h->clut = cl;
+            prim.ft3h->uv0 = D_800EA126_vertWorkUV[s->idx[0]].uv;
+            prim.ft3h->uv1 = D_800EA126_vertWorkUV[s->idx[1]].uv;
+            prim.ft3h->uv2 = D_800EA126_vertWorkUV[s->idx[2]].uv;
+            prim.ft3h++;
+            p.w += p.h->w0.b.len;
             continue;
         case 0x28:
         case 0x2C:
         case 0x38:
         case 0x3C:
-            s->idx[0] = ((u16 *)p)[2];
+            s->idx[0] = p.idx->unk4[0];
             *(u32 *)&s->sxy[0] = *(u32 *)&v[s->idx[0]].sxy;
-            s->idx[1] = ((u16 *)p)[3];
+            s->idx[1] = p.idx->unk4[1];
             *(u32 *)&s->sxy[1] = *(u32 *)&v[s->idx[1]].sxy;
-            s->idx[2] = ((u16 *)p)[4];
+            s->idx[2] = p.idx->unk4[2];
             *(u32 *)&s->sxy[2] = *(u32 *)&v[s->idx[2]].sxy;
-            s->idx[3] = ((u16 *)p)[5];
-            *(u32 *)&s->sxy[3] = *(u32 *)&v[s->idx[3]].sxy;
+            s->idx[3] = p.idx->unk4[3];
+            s->sxy[3].w = *(u32 *)&v[s->idx[3]].sxy;
             gte_ldsxy3c(s->sxy);
             gte_nclip();
 
-            if ((s->sxy[0].x > 0x180) & (s->sxy[1].x > 0x180) & (s->sxy[2].x > 0x180) & (s->sxy[3].x > 0x180) ||
-                (s->sxy[0].y > 0x100) & (s->sxy[1].y > 0x100) & (s->sxy[2].y > 0x100) & (s->sxy[3].y > 0x100)) {
-                p += p[1] * 4;
+            if ((s->sxy[0].p.x > 0x180) & (s->sxy[1].p.x > 0x180) & (s->sxy[2].p.x > 0x180) & (s->sxy[3].p.x > 0x180) ||
+                (s->sxy[0].p.y > 0x100) & (s->sxy[1].p.y > 0x100) & (s->sxy[2].p.y > 0x100) & (s->sxy[3].p.y > 0x100)) {
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
             gte_stopz(&s->opz);
-            gte_ldsxy0(*(u32 *)&s->sxy[3]);
+            gte_ldsxy0(s->sxy[3].w);
             gte_nclip();
 
             if (v[s->idx[0]].sz < 0x1B) {
-                p += p[1] * 4;
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
             gte_stopz(&s->opz2);
 
             if (s->opz < 0 && s->opz2 > 0) {
-                p += p[1] * 4;
+                p.w += p.h->w0.b.len;
                 continue;
             }
 
@@ -5012,35 +5132,35 @@ void Model_DrawEnvMap_8001CE74(u32 *ot, ProjVertXY *v, PrimListModel *m) {
                 o += tq;
             }
 
-            addp(o, prim);
-            prim->xy0 = *(u32 *)&s->sxy[0];
-            gte_stsxy3(&prim->xy3, &prim->xy1, &prim->xy2);
-            prim->len = 9;
-            prim->code = 0x2D;
-            prim->tpage = tp;
-            prim->clut = cl;
-            prim->uv0 = D_800EA126_vertWorkUV[s->idx[0]].uv;
-            prim->uv1 = D_800EA126_vertWorkUV[s->idx[1]].uv;
-            prim->uv2 = D_800EA126_vertWorkUV[s->idx[2]].uv;
-            prim->uv3 = D_800EA126_vertWorkUV[s->idx[3]].uv;
-            prim++;
-            p += p[1] * 4;
+            addp(o, prim.b);
+            prim.ft4w->xy0 = *(u32 *)&s->sxy[0];
+            gte_stsxy3(&prim.ft4w->xy3, &prim.ft4w->xy1, &prim.ft4w->xy2);
+            prim.ft4w->len = 9;
+            prim.ft4w->code = 0x2D;
+            prim.ft4w->tpage = tp;
+            prim.ft4w->clut = cl;
+            prim.ft4w->uv0 = D_800EA126_vertWorkUV[s->idx[0]].uv;
+            prim.ft4w->uv1 = D_800EA126_vertWorkUV[s->idx[1]].uv;
+            prim.ft4w->uv2 = D_800EA126_vertWorkUV[s->idx[2]].uv;
+            prim.ft4w->uv3 = D_800EA126_vertWorkUV[s->idx[3]].uv;
+            prim.ft4w++;
+            p.w += p.h->w0.b.len;
             continue;
         }
 
         break;
     }
 
-    D_800EC414_gamePrim = (u8 *)prim;
+    D_800EC414_gamePrim = prim.b;
 }
 
 void Model_RainbowColours_8001D4C8(RainbowVert *vtx, s32 count) {
     s32 i;
-    s32 *dst;
+    u32 *dst;
     s32 base;
     s32 v;
 
-    dst = (s32 *)D_800EA120_vertWork;
+    dst = D_800EA120_vertWork.col;
     base = D_800EC410_game.frame;
 
     for (i = 0; i < count; i++) {
@@ -5056,8 +5176,8 @@ void Model_RainbowColours_8001D4C8(RainbowVert *vtx, s32 count) {
 
 void Model_DrawRainbow_8001D550(u32 *ot, ProjVertS16 *v, RainbowModel *obj) {
     RainbowScratchPtr sp = { (RainbowScratch *)0x1F800000 };
-    u8 *prim;
-    PrimHead *p;
+    PacketPtr prim;
+    ModelPrims p;
     u32 w0, w1;
     u32 a, b, c;
     s32 x0, x1, x2, x3;
@@ -5067,33 +5187,33 @@ void Model_DrawRainbow_8001D550(u32 *ot, ProjVertS16 *v, RainbowModel *obj) {
     u32 o;
     u32 u1;
 
-    prim = D_800EC414_gamePrim;
-    p = obj->p;
+    prim.b = D_800EC414_gamePrim;
+    p.h = obj->p;
 
     for (;;) {
-        switch ((p->code & 0xFC) - 0x20) {
+        switch ((p.h->w0.b.code & 0xFC) - 0x20) {
         case 0:
         case 4:
         case 16:
         case 20:
-            c = p->w1;
-            w0 = p->w2;
+            c = p.h->w1;
+            w0 = p.h->w2;
             a = c & 0xFFFF;
             w1 = c >> 16;
-            *(u32 *)&s->idx[0] = c;
+            s->idx.w[0] = c;
             a = v[a].sxy;
             w1 = v[w1].sxy;
             c = w0 & 0xFFFF;
-            *(u32 *)&s->idx[2] = w0;
+            s->idx.w[1] = w0;
             c = v[c].sxy;
             gte_ldsxy012(a, w1, c);
-            *(u32 *)&s->sxy[0] = a;
-            *(u32 *)&s->sxy[1] = w1;
-            *(u32 *)&s->sxy[2] = c;
+            s->sxy[0].w = a;
+            s->sxy[1].w = w1;
+            s->sxy[2].w = c;
             gte_nclip_b();
-            z = s->sxy[0].vx;
-            mx = s->sxy[1].vx;
-            x2t = s->sxy[2].vx;
+            z = s->sxy[0].d.vx;
+            mx = s->sxy[1].d.vx;
+            x2t = s->sxy[2].d.vx;
             x3 = x2t;
 
             if (mx < z) {
@@ -5108,10 +5228,10 @@ void Model_DrawRainbow_8001D550(u32 *ot, ProjVertS16 *v, RainbowModel *obj) {
                 if (z < x3) x3 = z;
             }
 
-            if (x0 < 0 || x3 > 0x180) { p = (PrimHead *)((u8 *)p + (p->len << 2)); continue; }
-            z = s->sxy[0].vy;
-            mx = s->sxy[1].vy;
-            y2 = s->sxy[2].vy;
+            if (x0 < 0 || x3 > 0x180) { p.w += p.h->w0.b.len; continue; }
+            z = s->sxy[0].d.vy;
+            mx = s->sxy[1].d.vy;
+            y2 = s->sxy[2].d.vy;
             x3 = y2;
 
             if (mx < z) {
@@ -5126,15 +5246,15 @@ void Model_DrawRainbow_8001D550(u32 *ot, ProjVertS16 *v, RainbowModel *obj) {
                 if (z < x3) x3 = z;
             }
 
-            if (x0 < 0 || x3 > 0x100) { p = (PrimHead *)((u8 *)p + (p->len << 2)); continue; }
+            if (x0 < 0 || x3 > 0x100) { p.w += p.h->w0.b.len; continue; }
             gte_stopz(&s->opz);
 
-            if (s->opz < 0 || v[(s16)s->idx[0]].sz < 0x1B) { p = (PrimHead *)((u8 *)p + (p->len << 2)); continue; }
+            if (s->opz < 0 || v[(s16)s->idx.h[0]].sz < 0x1B) { p.w += p.h->w0.b.len; continue; }
             {
                 ProjVertS16 *q0, *q1, *q2;
-                q0 = (ProjVertS16 *)(s->idx[0] << 3);
-                q1 = (ProjVertS16 *)(s->idx[1] << 3);
-                q2 = (ProjVertS16 *)(s->idx[2] << 3);
+                q0 = (ProjVertS16 *)(s->idx.h[0] << 3);
+                q1 = (ProjVertS16 *)(s->idx.h[1] << 3);
+                q2 = (ProjVertS16 *)(s->idx.h[2] << 3);
                 q0 = (ProjVertS16 *)((u32)q0 + (u32)v);
                 q1 = (ProjVertS16 *)((u32)q1 + (u32)v);
                 q2 = (ProjVertS16 *)((u32)q2 + (u32)v);
@@ -5155,99 +5275,99 @@ void Model_DrawRainbow_8001D550(u32 *ot, ProjVertS16 *v, RainbowModel *obj) {
             s->otz = t;
             o = (u32)ot + (t << 2);
             z = getaddr24(o);
-            setaddr24m(o, (u32)prim << 8);
-            setaddr24m(prim, z);
-            gte_stsxy_mm(12, prim + 0x8);
-            gte_stsxy_mm(13, prim + 0x10);
-            gte_stsxy_mm(14, prim + 0x18);
-            *(u32 *)(prim + 0x4) = ((u32 *)D_800EA120_vertWork)[(s16)s->idx[0]];
-            *(u32 *)(prim + 0xC) = ((u32 *)D_800EA120_vertWork)[(s16)s->idx[1]];
-            t = ((u32 *)D_800EA120_vertWork)[(s16)s->idx[2]];
-            prim[3] = 6;
-            prim[7] = 0x30;
-            *(u32 *)(prim + 0x14) = t;
-            prim += 0x1C;
-            p = (PrimHead *)((u8 *)p + (p->len << 2));
+            setaddr24m(o, (u32)prim.b << 8);
+            setaddr24m(prim.b, z);
+            gte_stsxy_mm(12, &prim.g3w->xy0);
+            gte_stsxy_mm(13, &prim.g3w->xy1);
+            gte_stsxy_mm(14, &prim.g3w->xy2);
+            prim.g3w->rgbc.w = D_800EA120_vertWork.col[(s16)s->idx.h[0]];
+            prim.g3w->rgb1 = D_800EA120_vertWork.col[(s16)s->idx.h[1]];
+            t = D_800EA120_vertWork.col[(s16)s->idx.h[2]];
+            prim.g3w->len = 6;
+            prim.g3w->rgbc.c.code = 0x30;
+            prim.g3w->rgb2 = t;
+            prim.g3w++;
+            p.w += p.h->w0.b.len;
             continue;
         case 8:
         case 12:
         case 24:
         case 28:
-            w0 = p->w1;
-            w1 = p->w2;
+            w0 = p.h->w1;
+            w1 = p.h->w2;
             a = w0 & 0xFFFF;
             b = w0 >> 16;
-            *(u32 *)&s->idx[0] = w0;
+            s->idx.w[0] = w0;
             w0 = w1 & 0xFFFF;
             a = v[a].sxy;
             b = v[b].sxy;
             gte_ldsxy01r(a, b);
-            *(u32 *)&s->idx[2] = w1;
+            s->idx.w[1] = w1;
             w1 = w1 >> 16;
             w0 = v[w0].sxy;
             w1 = v[w1].sxy;
-            *(u32 *)&s->sxy[0] = a;
-            *(u32 *)&s->sxy[1] = b;
+            s->sxy[0].w = a;
+            s->sxy[1].w = b;
             gte_ldsxy2r(w0);
-            *(u32 *)&s->sxy[2] = w0;
-            *(u32 *)&s->sxy[3] = w1;
+            s->sxy[2].w = w0;
+            s->sxy[3].w = w1;
             gte_nclip_b();
-            x0 = s->sxy[0].vx;
+            x0 = s->sxy[0].d.vx;
             //  high half of the (never stored) unaligned word at sxy[0].vy: lh with no HI temp,
             //            so the then-branch reload of sxy[1].vx survives cse
-        x1 = *(s32 *)&s->sxy[0].vy >> 16;
+        x1 = *(s32 *)&s->sxy[0].d.vy >> 16;
             if (x1 < x0) {
                 x1 = x0;
-                x0 = s->sxy[1].vx;
+                x0 = s->sxy[1].d.vx;
             }
 
-            x2 = s->sxy[2].vx;
-            x3 = *(s32 *)&s->sxy[2].vy >> 16;
+            x2 = s->sxy[2].d.vx;
+            x3 = *(s32 *)&s->sxy[2].d.vy >> 16;
             if (x3 < x2) {
                 x3 = x2;
-                x2 = s->sxy[3].vx;
+                x2 = s->sxy[3].d.vx;
             }
 
             mx = x3;
             if (mx < x1) mx = x1;
             mn = x2;
             if (x0 < mn) mn = x0;
-            if (mx < 0 || mn > 0x180) { p = (PrimHead *)((u8 *)p + (p->len << 2)); continue; }
+            if (mx < 0 || mn > 0x180) { p.w += p.h->w0.b.len; continue; }
             gte_stopz_m(&s->opz);
             gte_ldsxy0_m(&s->sxy[3]);
             gte_nclip();
-            x0 = s->sxy[0].vy;
-            x1 = (s32)(*(u32 *)&s->sxy[1].vy << 16) >> 16;
+            x0 = s->sxy[0].d.vy;
+            x1 = (s32)(*(u32 *)&s->sxy[1].d.vy << 16) >> 16;
             if (x1 < x0) {
                 x1 = x0;
-                x0 = s->sxy[1].vy;
+                x0 = s->sxy[1].d.vy;
             }
 
-            x2 = s->sxy[2].vy;
-            x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
+            x2 = s->sxy[2].d.vy;
+            x3 = (s32)(*(u32 *)&s->sxy[3].d.vy << 16) >> 16;
             if (x3 < x2) {
                 x3 = x2;
-                x2 = s->sxy[3].vy;
+                x2 = s->sxy[3].d.vy;
             }
 
             mx = x3;
             if (mx < x1) mx = x1;
             mn = x2;
             if (x0 < mn) mn = x0;
-            if (mx < 0 || mn > 0x100) { p = (PrimHead *)((u8 *)p + (p->len << 2)); continue; }
-            if (v[(s16)s->idx[0]].sz < 0x1B) { p = (PrimHead *)((u8 *)p + (p->len << 2)); continue; }
+            if (mx < 0 || mn > 0x100) { p.w += p.h->w0.b.len; continue; }
+            if (v[(s16)s->idx.h[0]].sz < 0x1B) { p.w += p.h->w0.b.len; continue; }
             gte_stopz(&s->opz2);
 
-            if (s->opz < 0 && s->opz2 > 0) { p = (PrimHead *)((u8 *)p + (p->len << 2)); continue; }
+            if (s->opz < 0 && s->opz2 > 0) { p.w += p.h->w0.b.len; continue; }
             {
                 ProjVertS16 *q0, *q1, *q2, *q3;
-                q0 = (ProjVertS16 *)(s->idx[0] << 3);
-                q1 = (ProjVertS16 *)(s->idx[1] << 3);
+                q0 = (ProjVertS16 *)(s->idx.h[0] << 3);
+                q1 = (ProjVertS16 *)(s->idx.h[1] << 3);
                 q0 = (ProjVertS16 *)((u32)q0 + (u32)v);
                 q1 = (ProjVertS16 *)((u32)q1 + (u32)v);
                 avsz2_cpu(q0, q1);
-                q2 = (ProjVertS16 *)(s->idx[2] << 3);
-                q3 = (ProjVertS16 *)(s->idx[3] << 3);
+                q2 = (ProjVertS16 *)(s->idx.h[2] << 3);
+                q3 = (ProjVertS16 *)(s->idx.h[3] << 3);
                 q2 = (ProjVertS16 *)((u32)q2 + (u32)v);
                 q3 = (ProjVertS16 *)((u32)q3 + (u32)v);
                 avsz4_cpu(q0, q1, q2, q3, s->otz);
@@ -5267,24 +5387,24 @@ void Model_DrawRainbow_8001D550(u32 *ot, ProjVertS16 *v, RainbowModel *obj) {
             s->otz = t;
             u1 = (u32)ot + (t << 2);
             w1 = getaddr24(u1);
-            setaddr24m(u1, (u32)prim << 8);
-            setaddr24m(prim, w1);
-            *(u32 *)(prim + 0x8) = *(u32 *)&s->sxy[0];
-            gte_stsxy_mm(12, prim + 0x20);
-            gte_stsxy_mm(13, prim + 0x10);
-            gte_stsxy_mm(14, prim + 0x18);
-            *(u32 *)(prim + 0x4) = ((u32 *)D_800EA120_vertWork)[(s16)s->idx[0]];
-            *(u32 *)(prim + 0xC) = ((u32 *)D_800EA120_vertWork)[(s16)s->idx[1]];
-            *(u32 *)(prim + 0x14) = ((u32 *)D_800EA120_vertWork)[(s16)s->idx[2]];
-            t = ((u32 *)D_800EA120_vertWork)[(s16)s->idx[3]];
-            prim[3] = 8;
-            *(u32 *)(prim + 0x1C) = t;
-            prim[7] = 0x38;
-            prim += 0x24;
-            p = (PrimHead *)((u8 *)p + (p->len << 2));
+            setaddr24m(u1, (u32)prim.b << 8);
+            setaddr24m(prim.b, w1);
+            prim.g4w->xy0 = s->sxy[0].w;
+            gte_stsxy_mm(12, &prim.g4w->xy3);
+            gte_stsxy_mm(13, &prim.g4w->xy1);
+            gte_stsxy_mm(14, &prim.g4w->xy2);
+            prim.g4w->rgbc.w = D_800EA120_vertWork.col[(s16)s->idx.h[0]];
+            prim.g4w->rgb1 = D_800EA120_vertWork.col[(s16)s->idx.h[1]];
+            prim.g4w->rgb2 = D_800EA120_vertWork.col[(s16)s->idx.h[2]];
+            t = D_800EA120_vertWork.col[(s16)s->idx.h[3]];
+            prim.g4w->len = 8;
+            prim.g4w->rgb3 = t;
+            prim.g4w->rgbc.c.code = 0x38;
+            prim.g4w++;
+            p.w += p.h->w0.b.len;
             continue;
         default:
-            D_800EC414_gamePrim = prim;
+            D_800EC414_gamePrim = prim.b;
             return;
         }
     }
@@ -5297,7 +5417,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, ProjVertS16 *v, RainbowModel *obj) {
 #define s (sp.p)
 #define CAVG(a, b) ((((a) & 0xFEFEFEFE) >> 1) + (((b) & 0xFEFEFEFE) >> 1))
 
-u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, SubdivQuadGT4 *p, s32 depth) {
+void *Model_SubdivGT4_8001DB94(u32 *ot, void *prim, SubdivQuadGT4 *p, s32 depth) {
     SubdivScratchPtr sp = { (SubdivScratch *)0x1F800000 };
     s32 x0, x1, x2, x3, mn, mx;
     s32 a, b;
@@ -5309,23 +5429,23 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, SubdivQuadGT4 *p, s32 depth) {
 
     gte_ldsxy3_m(&p->v[0].sxy.w, &p->v[1].sxy.w, &p->v[2].sxy.w);
     gte_stsxy3_nmm(&s->sxy[0], &s->sxy[1], &s->sxy[2]);
-    *(u32 *)&s->sxy[3] = p->v[3].sxy.w;
+    s->sxy[3].w = p->v[3].sxy.w;
     gte_nclip_b();
     // dead store: any conditional here works (its label gives combine a new label_tick, so the
     // sxy loads below stay lh); needed for the byte match
     if (prim) x0 = 0;
-    x0 = s->sxy[0].vx;
-    x1 = *(s32 *)&s->sxy[0].vy >> 16;
+    x0 = s->sxy[0].d.vx;
+    x1 = *(s32 *)&s->sxy[0].d.vy >> 16;
     if (x1 < x0) {
         x1 = x0;
-        x0 = s->sxy[1].vx;
+        x0 = s->sxy[1].d.vx;
     }
 
-    x2 = s->sxy[2].vx;
-    x3 = *(s32 *)&s->sxy[2].vy >> 16;
+    x2 = s->sxy[2].d.vx;
+    x3 = *(s32 *)&s->sxy[2].d.vy >> 16;
     if (x3 < x2) {
         x3 = x2;
-        x2 = s->sxy[3].vx;
+        x2 = s->sxy[3].d.vx;
     }
 
     mx = x3;
@@ -5337,21 +5457,21 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, SubdivQuadGT4 *p, s32 depth) {
     } while (0);
 
     if (mx < 0 || mn > 0x180) return prim;
-    x0 = s->sxy[0].vy;
-    x1 = (s32)(*(u32 *)&s->sxy[1].vy << 16) >> 16;
+    x0 = s->sxy[0].d.vy;
+    x1 = (s32)(*(u32 *)&s->sxy[1].d.vy << 16) >> 16;
     if (x1 < x0) {
         x1 = x0;
 
         do {
-            x0 = s->sxy[1].vy;
+            x0 = s->sxy[1].d.vy;
         } while (0);
     }
 
-    x2 = s->sxy[2].vy;
-    x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
+    x2 = s->sxy[2].d.vy;
+    x3 = (s32)(*(u32 *)&s->sxy[3].d.vy << 16) >> 16;
     if (x3 < x2) {
         x3 = x2;
-        x2 = s->sxy[3].vy;
+        x2 = s->sxy[3].d.vy;
     }
 
     mx = x3;
@@ -5369,7 +5489,7 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, SubdivQuadGT4 *p, s32 depth) {
         o = ot;
         if (!(s->emitFlags & 1)) o = ot + t;
         addp(o, prim);
-        q = (PolyGT4 *)prim;
+        q = prim;
         w3 = p->v[3].sxy.w;
         gte_stsxy3_mm(&q->xy0, &q->xy1, &q->xy2);
         q->xy3 = w3;
@@ -5391,7 +5511,7 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, SubdivQuadGT4 *p, s32 depth) {
         q->uv2 = w2;
         q->uv3 = w3;
         q->rc0.b.code = p->code;
-        prim += 0x34;
+        prim = q + 1;
     } else {
         p[1].v[0].sxy.w = p->v[0].sxy.w;
         p[1].v[0].zz.w = p->v[0].zz.w;
@@ -5646,7 +5766,7 @@ u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, SubdivQuadGT4 *p, s32 depth) {
 #define uv3h t3.uv3h
 #define s (sp.p)
 
-u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, SubdivQuadFT4 *p, s32 depth) {
+void *Model_SubdivFT4_8001E848(u32 *ot, void *prim, SubdivQuadFT4 *p, s32 depth) {
     SubdivScratchPtr sp = { (SubdivScratch *)0x1F800000 };
     s32 x0, x1, x2, x3, mn, mx;
     s32 a, b;
@@ -5655,28 +5775,28 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, SubdivQuadFT4 *p, s32 depth) {
     PolyFT4Halves *q;
     u32 w1;
 
-    *(u32 *)&s->sxy[0] = p->v[0].sxy.w;
-    *(u32 *)&s->sxy[1] = p->v[1].sxy.w;
-    *(u32 *)&s->sxy[2] = p->v[2].sxy.w;
-    gte_ldsxy3c((u32 *)0x1F8003CC);
+    s->sxy[0].w = p->v[0].sxy.w;
+    s->sxy[1].w = p->v[1].sxy.w;
+    s->sxy[2].w = p->v[2].sxy.w;
+    gte_ldsxy3c(s->sxy);
     gte_nclip();
-    *(u32 *)&s->sxy[3] = p->v[3].sxy.w;
+    s->sxy[3].w = p->v[3].sxy.w;
     // dead (flow deletes it), but its label survives until combine
     // and starts a new label_tick: the scratch loads below then narrow to lh;
     // needed for the byte match
     if (prim) x0 = 0;
-    x0 = s->sxy[0].vx;
-    x1 = *(s32 *)&s->sxy[0].vy >> 16;
+    x0 = s->sxy[0].d.vx;
+    x1 = *(s32 *)&s->sxy[0].d.vy >> 16;
     if (x1 < x0) {
         x1 = x0;
-        x0 = s->sxy[1].vx;
+        x0 = s->sxy[1].d.vx;
     }
 
-    x2 = s->sxy[2].vx;
-    x3 = *(s32 *)&s->sxy[2].vy >> 16;
+    x2 = s->sxy[2].d.vx;
+    x3 = *(s32 *)&s->sxy[2].d.vy >> 16;
     if (x3 < x2) {
         x3 = x2;
-        x2 = s->sxy[3].vx;
+        x2 = s->sxy[3].d.vx;
     }
 
     mx = x3;
@@ -5688,18 +5808,18 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, SubdivQuadFT4 *p, s32 depth) {
     } while (0);
 
     if (mx < 0 || mn > 0x180) return prim;
-    x0 = s->sxy[0].vy;
-    x1 = (s32)(*(u32 *)&s->sxy[1].vy << 16) >> 16;
+    x0 = s->sxy[0].d.vy;
+    x1 = (s32)(*(u32 *)&s->sxy[1].d.vy << 16) >> 16;
     if (x1 < x0) {
         x1 = x0;
-        x0 = s->sxy[1].vy;
+        x0 = s->sxy[1].d.vy;
     }
 
-    x2 = s->sxy[2].vy;
-    x3 = (s32)(*(u32 *)&s->sxy[3].vy << 16) >> 16;
+    x2 = s->sxy[2].d.vy;
+    x3 = (s32)(*(u32 *)&s->sxy[3].d.vy << 16) >> 16;
     if (x3 < x2) {
         x3 = x2;
-        x2 = s->sxy[3].vy;
+        x2 = s->sxy[3].d.vy;
     }
 
     mx = x3;
@@ -5725,7 +5845,7 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, SubdivQuadFT4 *p, s32 depth) {
         o = ot;
         if (!(s->emitFlags & 1)) o = ot + t;
         addp(o, prim);
-        q = (PolyFT4Halves *)prim;
+        q = prim;
         mn = p->v[0].sxy.w;
         w1 = p->v[1].sxy.w;
         q->xy0 = mn;
@@ -5746,7 +5866,7 @@ u8 *Model_SubdivFT4_8001E848(u32 *ot, u8 *prim, SubdivQuadFT4 *p, s32 depth) {
         q->len = 9;
         q->uv3_ = mn;
         q->rc.b.code = p->code;
-        prim += 0x28;
+        prim = q + 1;
     } else {
     p[1].v[0].sxy.w = p->v[0].sxy.w;
     p[1].v[0].zw = p->v[0].zw;

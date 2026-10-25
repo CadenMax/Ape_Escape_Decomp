@@ -9,7 +9,7 @@
 typedef struct Player {
     s32 model;              // 0x00 model header
     u8 pad04[0xC];
-    u8 *verts;              // 0x10 vertex array
+    SVECTOR *verts;         // 0x10 vertex array
     s32 boneMats;           // 0x14 MATRIX * per bone
     s32 animData;           // 0x18 animation data (per held gadget)
     s16 rootTrans[3];       // 0x1C root-bone translation

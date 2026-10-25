@@ -251,7 +251,7 @@ extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void Model_ProjectRigid_800161E0(ScreenModel *, MATRIX *, void *);
@@ -289,16 +289,16 @@ void Ot_SkipEmptyRuns_8001F3C0(u32 ot) {
     u32 *found;
 
     base = ot & 0xFFFFFF;
-    found = (u32 *)0;
+    found = 0;
 
     for (ptr = (u32 *)(base + 0x3FFC); base < (u32)ptr; ptr--) {
-        if (found == (u32 *)0) {
+        if (found == 0) {
             if ((*ptr & 0xFFFFFF) == (u32)(ptr - 1)) {
                 found = ptr;
             }
         } else if ((*ptr & 0xFFFFFF) != (u32)(ptr - 1)) {
             *found = (*found & 0xFF000000) | ((u32)ptr & 0xFFFFFF);
-            found = (u32 *)0;
+            found = 0;
         }
     }
 }
@@ -420,7 +420,7 @@ void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot) {
     gte_stsxy3_m(&p[0].xy0, &p[0].xy1, &p[0].xy2);
     gte_stsxy02_m(&p[1].xy0, &p[1].xy1);
     gte_ldv01_m(&w->d, &w->e);
-    ((u8 *)p)[3] = 9;
+    setlen(p, 9);
     p->code = 0x2F;
     gte_rtpt_b();
     p->uv0 = 0x40E0;
@@ -434,7 +434,7 @@ void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot) {
     p++;
     gte_stsxy0_m(&p->xy3);
     gte_stsxy1_m(&p->xy2);
-    ((u8 *)p)[3] = 9;
+    setlen(p, 9);
     p->code = 0x2F;
     p->uv0 = 0x40E0;
     p->uv1 = 0x4FEF;
@@ -450,28 +450,24 @@ void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot) {
 // ---- Stun Club trail -----------------------------------------------------
 
 void Trail_Clear_8001F8A4(void) {
-    char *p;
     s32 i;
 
     D_800B8B70_trail.head = 0;
     i = 0xB;
-    p = (char *)&D_800B8B70_trail;
-    p += 0xDC;
     do {
-        *(s32 *)(p + 0x14) = 0;
+        D_800B8B70_trail.pt[i].life = 0;
         i -= 1;
-        p += -0x14;
     } while (i >= 0);
 }
 
 void Trail_Push_8001F8D0(void) {
     s32 idx;
 
-    idx = (((TrailBytes *)&D_800B8B70_trail)->count + 1) % 12;
+    idx = (D_800B8B70_trail.head + 1) % 12;
     ((TrailBytes *)&D_800B8B70_trail)->items[idx].lo = ((StunClubPts *)&D_800F51E0_gadgets)->outer;
     ((TrailBytes *)&D_800B8B70_trail)->items[idx].hi = ((StunClubPts *)&D_800F51E0_gadgets)->inner;
     ((TrailBytes *)&D_800B8B70_trail)->items[idx].life = 0xFF;
-    ((TrailBytes *)&D_800B8B70_trail)->count = idx;
+    D_800B8B70_trail.head = idx;
 }
 
 void Trail_Draw_8001F974(void) {
@@ -531,7 +527,7 @@ void Trail_Draw_8001F974(void) {
         gte_stsxy3_m(&p->xy0, &p->xy1, &p->xy2);
         gte_ldv0_m(&n->b);
         gte_rtps();
-        ((u8 *)p)[3] = 9;
+        setlen(p, 9);
         p->tpage = 0xE1000220;
         p->code = 0x3A;
         addPrim(ot, p);
@@ -710,7 +706,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb3 = 0;
     *(u32 *)&p->r0 = color;
     p->rgb2 = color;
-    ((u8 *)p)[3] = 9;
+    setlen(p, 9);
     p->tpage = 0xE1000220;
     p->code = 0x3A;
     *(u32 *)&p->x0 = *(u32 *)a;
@@ -730,7 +726,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb3 = 0;
     *(u32 *)&p->r0 = color;
     p->rgb2 = color;
-    ((u8 *)p)[3] = 9;
+    setlen(p, 9);
     p->tpage = 0xE1000220;
     p->code = 0x3A;
     *(u32 *)&p->x0 = *(u32 *)a;
@@ -746,7 +742,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb3 = 0;
     *(u32 *)&p->r0 = 0;
     p->rgb2 = color;
-    ((u8 *)p)[3] = 9;
+    setlen(p, 9);
     p->tpage = 0xE1000220;
     p->code = 0x3A;
     *(u32 *)&p->x2 = *(u32 *)a;
@@ -765,7 +761,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb3 = 0;
     *(u32 *)&p->r0 = 0;
     p->rgb2 = color;
-    ((u8 *)p)[3] = 9;
+    setlen(p, 9);
     p->tpage = 0xE1000220;
     p->code = 0x3A;
     *(u32 *)&p->x2 = *(u32 *)a;
@@ -782,7 +778,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb3 = 0;
     *(u32 *)&p->r0 = 0;
     p->rgb2 = 0;
-    ((u8 *)p)[3] = 9;
+    setlen(p, 9);
     p->tpage = 0xE1000220;
     p->code = 0x3A;
     *(u32 *)&p->x1 = *(u32 *)b;
@@ -801,7 +797,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb3 = 0;
     *(u32 *)&p->r0 = 0;
     p->rgb2 = 0;
-    ((u8 *)p)[3] = 9;
+    setlen(p, 9);
     p->tpage = 0xE1000220;
     p->code = 0x3A;
     *(u32 *)&p->x1 = *(u32 *)b;

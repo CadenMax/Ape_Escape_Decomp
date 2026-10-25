@@ -15,7 +15,7 @@ s32 Zako_FindSlotByType_800569E4(s16 type, s16 active) {
     }
 
     count = D_800E7890_zakoCtl.count;
-    r = (u16)(D_800AE9D2_rand2 * 5 + 1);
+    r = (D_800AE9D2_rand2 * 5 + 1);
     idx = (r >> 8) % count;
     D_800AE9D2_rand2 = r;
 

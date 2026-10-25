@@ -18,7 +18,7 @@ extern s32 D_8014035C_camY;
 extern s32 D_80140360_camZ;
 extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40_modelViewTrans;
-extern s32 Ski_Atan2_8011DD7C(s32, s32);
+extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void ApplyMatrix(MATRIX *, SVECTOR *, VECTOR *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
@@ -79,7 +79,7 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     if (D_8014048C_camMode[id] != k) {
         D_8014048C_camMode[id] = k;
         D_80140368_camPitch[id] = 0x3000;
-        D_80140448_camHeading[id] = (0x800 - (s16)Ski_Atan2_8011DD7C(pa->vz, pa->pad)) << 6;
+        D_80140448_camHeading[id] = (0x800 - Ski_Atan2_8011DD7C(pa->vz, pa->pad)) << 6;
     }
 
     D_8014039E_geomScreen = 0x1E0;

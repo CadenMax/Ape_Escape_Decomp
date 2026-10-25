@@ -10,7 +10,7 @@ extern s16 D_80135DCC_bgmVolume;
 extern u8 D_80100040_errFmt[];
 extern S17 D_8010004C_cdPrefix;
 extern S17 D_80168FD0_pathBuf;
-extern void Snd_SetSeqVolume_801280E0(s32, s32);
+extern s16 Snd_SetSeqVolume_801280E0(s16 seq, s16 vol);
 extern void printf(u8 *, void *);
 extern void strcat(S17 *, void *);
 

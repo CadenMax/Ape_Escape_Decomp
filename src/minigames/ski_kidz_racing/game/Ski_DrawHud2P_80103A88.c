@@ -51,7 +51,7 @@ typedef struct {
     s32 wh;                             // SPRT w | h << 16, one word
 } Box;
 
-extern u8 *D_801403A4_curOt;
+extern u32 *D_801403A4_curOt;
 extern s16 D_80140366_textClut;
 extern s16 D_801403D8_textGlyphCount;
 extern s16 D_801403D0_bufIdx;
@@ -89,11 +89,11 @@ extern void sprintf(u8 *, u8 *, ...);
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
     s16 x0;
-    u8 *t;
+    u32 *t;
     Glyph *g;
 
     x0 = x;
-    t = D_801403A4_curOt + 0x10F8;
+    t = D_801403A4_curOt + 0x43E;
 
     for (;;) {
         c = *str++;
@@ -134,7 +134,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
 
 void Ski_DrawHud2P_80103A88(s16 active) {
     u8 buf[0x40];
-    u8 *ot;
+    u32 *ot;
     s16 i;
     s16 j;
     u8 *p;
@@ -153,7 +153,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
     SkiRacer *pl;
     Box *b;
 
-    ot = D_801403A4_curOt + 0x10F8;
+    ot = D_801403A4_curOt + 0x43E;
 
     if (active != 0) {
         for (i = 1; i >= 0; i--) {

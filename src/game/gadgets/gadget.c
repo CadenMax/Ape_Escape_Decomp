@@ -158,8 +158,8 @@ extern s32 D_800F5194_captureModelPos[];
 extern CaptureNetJoint D_800B2268_captureNetJointsSwim[];
 extern CaptureNetJoint D_800B2220_captureNetJoints[];
 
-extern void Sound_StopSE_80088144(s32, s16);
-extern void Sound_PlaySE_800878D0(s32);
+extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
+extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void Camera_GetCurrentAt_8004B56C(SVECTOR *);
 extern s32 VectorNormalSS(void *, void *);
 extern Vec3s16 *Target_FindAlongDir_8007CE5C(void *, void *, s32);
@@ -174,13 +174,13 @@ extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
 extern void Matrix_FromDirYAxis_80014AA4(void *, void *, MATRIX *, s32);
 extern void Slingshot_DrawLockOnRing_80085ED8(s32, s32, s32);
 extern void Player_SetState_80064268(s32);
 extern void Collision_Set_80071EA4(s32, void *, void *);
-extern void PlayerShot_Fire_80085700(void *, Vec3s16 *, s32);
+extern s32 PlayerShot_Fire_80085700(void *pos, void *dir, s32 kind);
 extern void Trail_Clear_8001F8A4(void);
 extern void Camera_StartSlingshotAim_8004B4D8(void);
 extern void RCCar_Spawn_80099440(s32, s32, s32);
@@ -200,7 +200,7 @@ extern void Player_SetIdleAnim_80032AFC(s32);
 extern void Camera_ExitLook_80048450(void);
 extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern s32 Stage_CaptureGoalMet_80097B40(void);
-extern void Hud_ShowMonkeyPanel_80095324(s32);
+extern s32 Hud_ShowMonkeyPanel_80095324(s32 hold);
 extern void Mem_Sfree_8008C144(void *);
 extern void Model_Bind_80015AE0(void *, s32);
 extern s32 Player_IsSwimming_80068BDC(void);
@@ -288,17 +288,17 @@ void Gadget_StopSounds_8007A1E0(s32 gadget) {
 // ---- Slingshot lock-on ----------------------------------------------------
 
 void Slingshot_ClearLockOns_8007A364(void) {
-    s32 *p;
+    SlingLockOn *p;
     s32 i;
-    u8 *base;
+    SlingLockOn *base;
 
     i = 2;
-    base = (u8 *)D_800F5150_slingLockOns;
-    p = (s32 *)(base + 0x10);
+    base = D_800F5150_slingLockOns;
+    p = base + 2;
     do {
-        *p = 0;
+        p->target = 0;
         i -= 1;
-        p -= 2;
+        p--;
     } while (i >= 0);
 }
 
@@ -625,14 +625,14 @@ void Slingshot_Fire_8007AAF8(void) {
     } else {
         target = Target_FindAlongDir_8007CE5C(&D_800EC2C4_playerPosX, &D_800EC2C4_playerPosX.dir, 0x190);
         if (target != 0) {
-            p = (Player *)((u8 *)&D_800EC2C4_playerPosX - 0x24);
+            p = (Player *)((u8 *)&D_800EC2C4_playerPosX - offsetof(Player, posX));
             toTarget.x = target->x - p->posX;
             toTarget.y = target->y - p->posY;
             toTarget.z = target->z - p->posZ;
             VectorNormalSS(&toTarget, &toTarget);
-            PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &toTarget, mode);
+            PlayerShot_Fire_80085700(((Player *)((u8 *)&D_800EC2C4_playerPosX - offsetof(Player, posX)))->rootTrans, &toTarget, mode);
         } else {
-            PlayerShot_Fire_80085700((u8 *)&D_800EC2C4_playerPosX - 8, &D_800EC2C4_playerPosX.dir, mode);
+            PlayerShot_Fire_80085700(((Player *)((u8 *)&D_800EC2C4_playerPosX - offsetof(Player, posX)))->rootTrans, &D_800EC2C4_playerPosX.dir, mode);
         }
     }
 }
@@ -1188,7 +1188,7 @@ void Capture_InitModel_8007BD14(void) {
 
     if (D_800EC410_game.stage != 0x20) {
         Model_Bind_80015AE0(&D_800F5170_captureModel, D_800EC410_game.monkeyLods[0]);
-        D_800F5170_captureModel.animData = (void *)((u32 *)p + p->captureAnimDataOfs);
+        D_800F5170_captureModel.animData = ((u32 *)p + p->captureAnimDataOfs);
         D_800B4E60_captureAnims = (void *)((u32 *)p + p->captureAnimsOfs);
     }
 }
@@ -1320,7 +1320,7 @@ void Capture_Update_8007C300(void) {
     Player *p;
 
     base = D_800EC300_playerDir.dir;
-    p = (Player *)((u8 *)base - 0x60);
+    p = (Player *)((u8 *)base - offsetof(Player, dir));
 
     Matrix_FromDirYAxis_80014AA4(base, D_800EC300_playerDir.up, (MATRIX *)p->boneMats, 0);
     Anim_DecodeFrame_80014D90(p);
@@ -1481,7 +1481,7 @@ void WaterNet_ShotUpdate_8007C72C(void) {
                     shape->x = D_800F5290_swim.x;
                     shape->y = D_800F5290_swim.y;
                     shape->z = D_800F5290_swim.z;
-                    shape->radius = (u16)D_800F5290_swim.shotTimer << 4;
+                    shape->radius = D_800F5290_swim.shotTimer << 4;
                     Collision_Set_80071EA4(8, shape, &D_800EC2A0_player);
                     shape->attack = 0x100;
                     shape->flags = 0;
@@ -1518,7 +1518,7 @@ void Gadget_RestoreLoadout_8007CA70(void) {
     D_800F51E0_gadgets.buttons[1] = D_800F51E0_gadgets.savedButtons[1];
     D_800F51E0_gadgets.buttons[2] = D_800F51E0_gadgets.savedButtons[2];
     D_800F51E0_gadgets.buttons[3] = D_800F51E0_gadgets.savedButtons[3];
-    D_800EC392_heldGadget = *(u8 *)&D_800F51E0_gadgets.savedHeld;
+    D_800EC392_heldGadget = D_800F51E0_gadgets.savedHeld;
 }
 
 s32 Gadget_CanUse_8007CAA8(s32 arg0) {
@@ -1541,19 +1541,19 @@ s32 Gadget_CanUse_8007CAA8(s32 arg0) {
     }
 
     state = D_800EC2A0_player.state;
-    if ((u32) (state - 0xE) < 2U) {
+    if ((state - 0xE) < 2U) {
         return 0;
     }
 
-    if ((u32) (state - 0x2F) < 2U) {
+    if ((state - 0x2F) < 2U) {
         return 0;
     }
 
-    if ((u32) (state - 0x42) < 2U) {
+    if ((state - 0x42) < 2U) {
         return 0;
     }
 
-    return ((u32) (state - 0x1B) < 7U) ^ 1;
+    return ((state - 0x1B) < 7U) ^ 1;
 }
 
 // ---- Magic Punch drawing --------------------------------------------------

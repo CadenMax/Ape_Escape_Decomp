@@ -14,6 +14,7 @@
 #include "libgpu.h"
 #include "pad.h"
 #include "sound.h"
+#include "roommodel.h"
 
 typedef struct {
     u8 tag[3];
@@ -180,7 +181,6 @@ extern u16 D_80136E30_timer;
 extern u8 D_80136E34_loadList[];
 extern Cam D_80137010_camera;
 extern CdManager D_800E3950_cd;
-extern u32 *D_800B4E24_roomModels;
 extern Actor D_80136F00_models;
 extern MATRIX D_800E7DC0_projVerts;
 extern Unk80136F88 D_80136F88_character;
@@ -194,7 +194,7 @@ extern void VectorNormal(VECTOR *, VECTOR *);
 extern s32 SquareRoot0(s32);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void Mem_Init_8008C0FC(void);
 extern void ClearImage(void *, s32, s32, s32);
@@ -205,7 +205,7 @@ extern void DrawOTag(void *);
 extern void VSync(s32);
 extern void Load_StartList_80011194(void *);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void DebugText_Reset_8008C470(void);
 extern void *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(void *, u32 *);
@@ -223,7 +223,7 @@ extern void Matrix_FromDirXZ_80014824(UnkD *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void Cd_PlayXA_80011F6C(void *arg0);
 extern s32 Save_StageStatus_80096660(s32);
-extern s32 Save_ProgressByte_8009648C(s32);
+extern u32 Save_ProgressByte_8009648C(u32 idx);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -453,7 +453,7 @@ s32 GameOver_LoadModels_80136780(void) {
     D_800B4E24_roomModels = Mem_Smalloc_8008C17C(0x40);
 
     for (i = 0; i < D_800EC410_game.modelCount; i++) {
-        RoomModel_Bind_80015C54(D_800B4E24_roomModels + i * 8, (u32 *)hdr + hdr->s[i].off);
+        RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u32 *)hdr + hdr->s[i].off);
     }
 
     for (i = 0; i < 2; i++) {
@@ -496,8 +496,8 @@ void GameOver_DrawSpinModels_801368CC(void) {
     Model_PoseBones_800157A0(&D_80136F00_models, 1);
     Model_ProjectVerts_80016A80(&D_80136F00_models);
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_80136F00_models);
-    RoomModel_Project_8001610C((* &D_800B4E24_roomModels), D_80136F00_models.boneMats, &D_800E7DC0_projVerts);
-    RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, (* &D_800B4E24_roomModels), 0);
+    RoomModel_Project_8001610C(D_800B4E24_roomModels, D_80136F00_models.boneMats, &D_800E7DC0_projVerts);
+    RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels, 0);
 
     rot.vx = 0;
     rot.vz = 0;
@@ -515,8 +515,8 @@ void GameOver_DrawSpinModels_801368CC(void) {
     mtx.t[2] = 0x60;
     CompMatrix(D_80136F00_models.boneMats, &mtx, &mtx);
 
-    RoomModel_Project_8001610C((*(u8 **)&D_800B4E24_roomModels) + 0x20, &mtx, &D_800E7DC0_projVerts);
-    RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, (*(u8 **)&D_800B4E24_roomModels) + 0x20, 0);
+    RoomModel_Project_8001610C(&D_800B4E24_roomModels[1], &mtx, &D_800E7DC0_projVerts);
+    RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[1], 0);
 }
 
 void GameOver_DrawCharacter_80136AA0(void) {

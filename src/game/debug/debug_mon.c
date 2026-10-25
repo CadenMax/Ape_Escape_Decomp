@@ -21,7 +21,7 @@ typedef struct {
 } DebugMenuItem;
 
 extern DebugMenuMain D_800B00EC_debugMenuMain;
-extern u8 D_800AED00_monCountMenuItems[];
+extern DebugMenuItem D_800AED00_monCountMenuItems[];
 extern u8 D_800AEC46_aliveMonkeys[];
 extern u8 D_800F459C_totalMonkeys[];
 extern DebugMenuItem D_800AED6C_monParamMenuItems[];
@@ -42,7 +42,7 @@ void DebugMenu_SetupMonCount_80043080(void) {
     p->monCountItems = D_800AED00_monCountMenuItems;
     p->monParamItems = D_800AED6C_monParamMenuItems;
     DebugMenu_BindValue_8007D240(D_800AED00_monCountMenuItems, D_800F459C_totalMonkeys, 1);
-    p = (DebugMenuMain *)(D_800AED00_monCountMenuItems + 0x24);
+    p = (DebugMenuMain *)&D_800AED00_monCountMenuItems[1]; // the second count row, through the same pointer
     DebugMenu_SetRange_8007D2F0(D_800AED00_monCountMenuItems, 0, 8);
     DebugMenu_BindValue_8007D240(p, D_800AEC46_aliveMonkeys, 1);
     DebugMenu_SetRange_8007D2F0(p, 0, 4);
@@ -56,7 +56,7 @@ void DebugMenu_SetupMonParams_80043110(s32 idx) {
 
     m = &D_800E55C0_monkeys[idx];
     item = D_800AED6C_monParamMenuItems;
-    fn = (void *)DebugMenu_MonParamsChanged_80043378;
+    fn = DebugMenu_MonParamsChanged_80043378;
 
     DebugMenu_BindValue_8007D240(item, D_800B4E04_radarTarget, 0);
     DebugMenu_SetRange_8007D2F0(item, 0, 7);

@@ -14,6 +14,7 @@
 #include "player.h"
 #include "camera.h"
 #include "gadget.h"
+#include "zako.h"
 #include "libgpu.h"                     // RECT (ClearImage)
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
@@ -102,7 +103,7 @@ typedef struct {
 } CdManagerXaView;
 
 extern Monkey D_800E55C0_monkeys[];
-extern u8 D_800E6A20_zako[];
+extern Zako D_800E6A20_zako[];
 extern Gadgets D_800F51E0_gadgets;
 extern void *D_800A8B30_demoInput;
 extern RoomDef D_800A8290_rooms[];
@@ -146,12 +147,12 @@ extern void *Mem_GetBufBelowBumpPtrVar_8008C0E0(s32);
 extern void Mem_ZeroWords_80032728(void *, s32);
 extern u32 Vec_Length_80046638(s32, s32, s32);
 extern void Tim_LoadList_80068D70(s32);
-extern void Text_SetPos_8008DE90(s32, s32);
-extern void Text_Print_8008DEA8(s32 *);
-extern void Sound_LoadBank_80086D84(s32);
+extern void Text_SetPos_8008DE90(s16 x, s16 y);
+extern void Text_Print_8008DEA8(void *s);
+extern s32 Sound_LoadBank_80086D84(s32 bank);
 extern CardSlot *Save_GetBlock_8009636C(void);
-extern void Sound_SaveVolume_800865B4(void);
-extern void Sound_RestoreVolume_800865D4(void);
+extern s32 Sound_SaveVolume_800865B4(void);
+extern s32 Sound_RestoreVolume_800865D4(void);
 extern void Game_ShutdownSystem_8005CEE0(void);
 extern void Game_InitSystem_8005CD70(void);
 extern s32 Sound_SetCDVolume_80086320(s32);
@@ -185,7 +186,7 @@ s32 Game_ResetActors_80010B50(s32 room) {
     void *buf;
     s32 i;
     Monkey *m;
-    u8 *zako;
+    Zako *zako;
 
     buf = Mem_GetBufBelowBumpPtrVar_8008C0E0(0x7800);
     D_800A8B30_demoInput = buf;
@@ -206,7 +207,7 @@ s32 Game_ResetActors_80010B50(s32 room) {
     while (i < 0x10) {
         Mem_ZeroWords_80032728(zako, 0x39);
         i++;
-        zako += 0xE4;
+        zako++;
     }
 
     Mem_ZeroWords_80032728(&D_800E6990_cameraCtl, 0x1F);
@@ -399,7 +400,7 @@ s32 Load_ReadCurrent_80011208(void) {
     req.sectors = filePos.size >> 11;
     Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result, 0);
     Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
-    Cd_Queue_80012360(1, (void *)0, D_800E3950_cd.result, 0);
+    Cd_Queue_80012360(1, 0, D_800E3950_cd.result, 0);
     Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, 0);
     return 0;
 }
@@ -461,7 +462,7 @@ s32 Load_SeekRoom_800114D8(s32 room) {
     cd->room = room;
     cd->list = files;
 
-    if (Load_StartsAtFirstFile_800115F4(c->room, (s16)room) != 0) {
+    if (Load_StartsAtFirstFile_800115F4(c->room, room) != 0) {
         cd->listIdx = 0;
         Cd_FilePos_80012C0C(&filePos, files[0].file);
     } else {
@@ -817,7 +818,7 @@ s32 Cd_PlayXA_80011F6C(s32 track) {
     Cd_Queue_80012360(0x1B, pos, D_800E3994_cdResult, 0);
     Cd_Queue_80012360(0xB, 0, D_800E3994_cdResult, 0);
     Cd_Queue_80012360(9, 0, D_800E3994_cdResult, 0);
-    c = (CdManagerXaView *)(D_800E3994_cdResult - 0x44);
+    c = (CdManagerXaView *)(D_800E3994_cdResult - offsetof(CdManager, result));
     c->xaTrack = track;
     c->xaSector = D_800A8610_xaTracks[track].start;
     return 0;
@@ -919,8 +920,8 @@ s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag) {
         *D_800E3950_cd.q[D_800E3950_cd.head].data = ((s32 *)args)[0];
 
         if (cmd == 0x20) {
-            ((s32 *)&D_800E3950_cd.q[D_800E3950_cd.head])[2] = ((s32 *)args)[1];
-            ((s32 *)&D_800E3950_cd.q[D_800E3950_cd.head])[3] = ((s32 *)args)[2];
+            (&D_800E3950_cd.q[D_800E3950_cd.head])->data[1] = ((s32 *)args)[1];
+            *(u32 *)&(&D_800E3950_cd.q[D_800E3950_cd.head])->data[2] = ((s32 *)args)[2];
         }
     }
 

@@ -2,7 +2,7 @@
 #include "player.h"
 #include "zako.h"
 
-extern void Zako_SetMoveDir_80055544(Zako *, s16 *, s16, s16);
+extern void Zako_SetMoveDir_80055544(Zako *z, s16 *dir, s32 speed, s16 turnFlag);
 
 void Zako_RunFromPlayer_80056148(Zako *z, s16 speed) {
     s16 d[3];
@@ -10,16 +10,16 @@ void Zako_RunFromPlayer_80056148(Zako *z, s16 speed) {
     s16 dz;
     s16 r;
 
-    dx = (u16)z->posX - z->homeX;
+    dx = z->posX - z->homeX;
     d[1] = 0;
     d[0] = dx;
-    dz = (u16)z->posZ - z->homeZ;
+    dz = z->posZ - z->homeZ;
     d[2] = dz;
     r = z->areaRadius;
     if (((dx * dx) + (dz * dz)) < (r * r)) {
-        d[0] = (u16)z->posX - D_800EC2A0_player.posX;
+        d[0] = z->posX - D_800EC2A0_player.posX;
         d[1] = 0;
-        d[2] = (u16)z->posZ - D_800EC2A0_player.posZ;
+        d[2] = z->posZ - D_800EC2A0_player.posZ;
         Zako_SetMoveDir_80055544(z, d, speed, 0);
         return;
     }

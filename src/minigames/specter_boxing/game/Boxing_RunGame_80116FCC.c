@@ -21,10 +21,10 @@ extern u16 D_80135D08_gameFlags;
 extern s16 D_80135E38_vibSmallTimer[2];
 extern s16 D_80135E40_vibLargeTimer[2];
 extern s16 D_80135E3C_vibLevel[2];
-extern u8 D_801473D0_hudOts[];
-extern u8 D_801477A0_ots[];
-extern u8 *D_80135D90_curOt;
-extern u8 *D_80135D94_curOt2;
+extern u32 D_801473D0_hudOts[][0x10];
+extern u32 D_801477A0_ots[][2][0x400];
+extern u32 *D_80135D90_curOt;
+extern u32 *D_80135D94_curOt2;
 extern s16 D_80135D98_bufIdx;
 extern s16 D_80135D1A_sceneTimer;
 extern s16 D_80135D00_frameCount;
@@ -36,7 +36,7 @@ extern void bcopy(Buf *, Buf *, s32);
 extern void Boxing_ClearScreen_801119F4(void);
 extern void SetDispMask(s32);
 extern void Boxing_SeedRand_80111D28(void);
-extern void Boxing_Rand_80111D38(void);
+extern s16 Boxing_Rand_80111D38(void);
 extern void Boxing_ResetCamera_80110324(void);
 extern void Boxing_InitBoxers_801053FC(void);
 extern void Boxing_InitTrainingHud_8010E0B4(void);
@@ -45,10 +45,10 @@ extern void Boxing_EmptyStub_80104CF8(void);
 extern void Boxing_EmptyStub_80104D00(void);
 extern void Boxing_HideBanner_801049F8(void);
 extern void Boxing_InitCrowdNoise_80110490(void);
-extern void ClearOTag(u8 *, s32);
+extern void ClearOTag(u32 *, s32);
 extern s16 Boxing_RunMatch_801158F8(s16);
 extern s16 Boxing_RunTraining_80116D74(void);
-extern s16 Boxing_FightFrame_8011493C(void);
+extern s32 Boxing_FightFrame_8011493C(void);
 extern s16 Boxing_RunDemo_80116B00(s16);
 extern void Boxing_StopCrowdNoise_801104EC(void);
 extern void DrawSync(s32);
@@ -131,14 +131,14 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
     Boxing_InitCrowdNoise_80110490();
 
     for (i = 0; i < 2; i++) {
-        ClearOTag(D_801473D0_hudOts + i * 64, 0x10);
-        ClearOTag(D_801477A0_ots + i * 0x2000, 0x400);
-        ClearOTag(D_801477A0_ots + 0x1000 + i * 0x2000, 0x400);
+        ClearOTag(D_801473D0_hudOts[i], 0x10);
+        ClearOTag(D_801477A0_ots[i][0], 0x400);
+        ClearOTag(D_801477A0_ots[i][1], 0x400);
     }
 
-    D_80135D50_hudOt = D_801473D0_hudOts;
-    D_80135D90_curOt = D_801477A0_ots;
-    D_80135D94_curOt2 = D_801477A0_ots + 0x1000;
+    D_80135D50_hudOt = D_801473D0_hudOts[0];
+    D_80135D90_curOt = D_801477A0_ots[0][0];
+    D_80135D94_curOt2 = D_801477A0_ots[0][1];
     D_80135D98_bufIdx = 0;
     D_80135D1A_sceneTimer = 0;
     D_80135D00_frameCount = 0;

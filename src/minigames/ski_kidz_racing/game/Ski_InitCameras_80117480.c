@@ -13,7 +13,7 @@ extern s16 D_80140490_camRacer;
 extern s16 D_8014048E; // set -1 here; nothing reads it
 extern s16 D_8014048C_camMode;
 extern s16 D_8014049E_camCutCount;
-extern s32 Ski_Rand_8011EF80(void);
+extern s16 Ski_Rand_8011EF80(void);
 
 void Ski_InitCameras_80117480(void) {
     s16 i;

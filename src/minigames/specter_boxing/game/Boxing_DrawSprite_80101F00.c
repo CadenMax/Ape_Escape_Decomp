@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 #include "mini2_sprt.h"
 
 extern u16 D_80135EA0_textures[];
@@ -36,5 +37,5 @@ void Boxing_DrawSprite_80101F00(s32 ctx, s16 x, s16 y, s16 idx) {
     D_80135D28_primCursor++;
     SetDrawMode(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
     AddPrim(ctx, D_80135D28_primCursor);
-    D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + 0xC);
+    D_80135D28_primCursor = (Sprt *)((DR_MODE *)D_80135D28_primCursor + 1);
 }

@@ -59,7 +59,7 @@ extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern s32 Camera_ResetFollowToEye_80049534(void);
+extern void Camera_ResetFollowToEye_80049534(void);
 extern void Camera_CallMotionHook_8004D8A0(CameraActor *, s32);
 
 s32 Camera_StartScript_8004BB88(s32 id, s32 keepCur, s32 fromData);
@@ -206,13 +206,13 @@ void Camera_SetAllZonesPersistent_8004BD2C(void) {
             i += 1;
             p->flags |= 0x6000;
             p++;
-        } while (i < (s32) D_800E6990_cameraCtl.zoneCount);
+        } while (i < D_800E6990_cameraCtl.zoneCount);
     }
 }
 
 void Camera_SetZonePersistent_8004BD74(s32 zone) {
     // >= lets zone == zoneCount through (one past the last zone)
-    if ((s32) D_800E6990_cameraCtl.zoneCount >= zone) {
+    if (D_800E6990_cameraCtl.zoneCount >= zone) {
         D_800E6990_cameraCtl.zones[zone].flags |= 0x6000;
     }
 }
@@ -426,7 +426,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
 
     pc = o->script;
     do {
-        op = *(u16 *)pc;
+        op = *pc;
         pc++;
         k = op;
         switch (k) {
@@ -586,7 +586,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             done = 1;
             o->duration = v5;
             o->timer = v5;
-            o->motionHook = *(u8 *)pc;
+            o->motionHook = *pc;
             pc++;
             break;
         case 6:
@@ -752,8 +752,8 @@ void Camera_DrawZoomBlur_8004CED4(void) {
         p[8] = 0x012000C0;
         p[3] = 0;
         p[5] = 0xBF | (getTPage(2, 0, 0, y) << 16);
-        ((u16 *) p)[14] = 0xFF00;
-        ((u16 *) p)[18] = 0xFFBF;
+        *(u16 *)&((POLY_FT4 *)p)->u2 = 0xFF00;     // u2, v2
+        *(u16 *)&((POLY_FT4 *)p)->u3 = 0xFFBF;     // u3, v3
         addPrim(ot, p);
         p += 10;
 
@@ -765,8 +765,8 @@ void Camera_DrawZoomBlur_8004CED4(void) {
         p[8] = 0x012001A0;
         p[3] = 0;
         p[5] = 0xBF | (getTPage(2, 0, 192, y) << 16);
-        ((u16 *) p)[14] = 0xFF00;
-        ((u16 *) p)[18] = 0xFFBF;
+        *(u16 *)&((POLY_FT4 *)p)->u2 = 0xFF00;     // u2, v2
+        *(u16 *)&((POLY_FT4 *)p)->u3 = 0xFFBF;     // u3, v3
         addPrim(ot, p);
         p += 10;
 

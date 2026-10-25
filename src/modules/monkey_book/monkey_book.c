@@ -185,16 +185,16 @@ extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 extern s32 Save_StageStatus_80096660(s32);
-extern s32 Save_TotalMonkeysCaught_80096390(s32);
+extern s32 Save_TotalMonkeysCaught_80096390(u8 *counts);
 extern void Mem_Init_8008C0FC(void);
 extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(Model *, void *);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32, s32, s32, s32);
+extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void Room_ApplyFog_80032418(void);
 extern void Matrix_Identity_8004639C(void *);
 extern s32 Stage_FirstRoom_8009772C(s32);
-extern u8 *Save_GetRoomMonkeyStates_80096384(void);
+extern void *Save_GetRoomMonkeyStates_80096384(void);
 extern void Cd_ReadSectors_800113CC(s32, s32, s32, s32);
 extern void RotMatrixZ(s32, Mat *);
 extern void RotMatrixY(s32, Mat *);
@@ -231,18 +231,29 @@ s32 MonkeyBook_UploadPortrait_80138D7C(void);
 
 // ---- Text, panels and the camera ------------------------------------------
 
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    DR_TPAGE *tpage;
+    SPRT *sprt;
+    SprtT *sprtT;
+    TILE *tile;
+} PacketCursor;
+
 void MonkeyBook_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
-    u8 *prim = D_800EC410_game.prim;
+    PacketCursor prim;
     u32 *ot = D_800EC410_game.ot;
     SprtT *sprt;
     u8 c;
+
+    prim.b = D_800EC410_game.prim;
 
     if (x < 0) {
         x = 0xC0 - MonkeyBook_TextWidth_80136120(str) / 2;
     }
 
     for (c = *str; c != 0; c = *str) {
-        sprt = (SprtT *)prim;
+        sprt = prim.sprtT;
         setlen(sprt, 5);
         sprt->tpage = 0xE1000226;
         sprt->code = 0x67;
@@ -253,13 +264,13 @@ void MonkeyBook_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
         sprt->clut = ((clutY + 0xF8) << 6) | 0x1C;
         sprt->w = 0x10;
         sprt->h = 0x10;
-        addpDrawText(ot, prim);
-        prim += 0x18;
+        addpDrawText(ot, prim.b);
+        prim.sprtT++;
         str++;
         x += D_80139230_glyphWidths[c];
     }
 
-    D_800EC410_game.prim = prim;
+    D_800EC410_game.prim = prim.b;
 }
 
 s32 MonkeyBook_TextWidth_80136120(u8 *str) {
@@ -290,7 +301,7 @@ s32 MonkeyBook_DrawBluePanel_80136160(s32 x, s32 y, s32 w, s32 h) {
     hm = h - 8;
 
     for (i = 0; i < 6; i++) {
-        *((u8 *)p + 3) = 0xC;
+        setlen(p, 0xC);
         p->code = 0x3E;
 
         if (i < 3) {
@@ -366,7 +377,7 @@ s32 MonkeyBook_DrawPanel_80136554(s32 x, s32 y, s32 w, s32 h) {
     ot = D_800EC410_game.ot;
 
     for (i = 0; i < 9; i++) {
-        *((u8 *)p + 3) = 9;
+        setlen(p, 9);
         p->code = 0x2E;
         p->r0 = 0x40;
         p->g0 = 0x40;
@@ -566,10 +577,11 @@ s32 MonkeyBook_Main_80136AB8(void) {
 }
 
 s32 MonkeyBook_Init_80136CC4(void) {
-    Archive *archive = (Archive *)0x80154000;
+    Archive *archive;
     s32 i;
     s16 count;
 
+    archive = (Archive *)0x80154000;
     D_801391AA_showTotal = 0;
 
     if (Save_StageStatus_80096660(0x18) > 0) {
@@ -756,13 +768,13 @@ s32 MonkeyBook_FormatNumber3_8013734C(s16 num, u8 *buf) {
     int first;
     u8 second;
 
-    buf[0] = D_801391E0_digitGlyphs[(s16)(num / 100)];
+    buf[0] = D_801391E0_digitGlyphs[(num / 100)];
     if (buf[0] == 0x6A) {
         buf[0] = 0xEF;
     }
 
     first = buf[0];
-    second = D_801391E0_digitGlyphs[(s16)((num % 100) / 10)];
+    second = D_801391E0_digitGlyphs[((num % 100) / 10)];
     buf[1] = second;
 
     if (first == 0xEF) {
@@ -771,7 +783,7 @@ s32 MonkeyBook_FormatNumber3_8013734C(s16 num, u8 *buf) {
         }
     }
 
-    buf[2] = D_801391E0_digitGlyphs[(s16)(num % 10)];
+    buf[2] = D_801391E0_digitGlyphs[(num % 10)];
     buf[3] = 0;
     return 0;
 }
@@ -805,8 +817,8 @@ s32 MonkeyBook_ListPage_801374DC(void) {
     MonkeyBook_DrawText_80136000((u8 *)a, 0xC0 - MonkeyBook_TextWidth_80136120((u8 *)a) / 2, 0x18, 1);
     MonkeyBook_DrawText_80136000((u8 *)b, 0xC0 - MonkeyBook_TextWidth_80136120((u8 *)b) / 2, 0x2A, 0);
     MonkeyBook_DrawButtonIcons_80137C04();
-    MonkeyBook_DrawText_80136000((u8 *)((s32)D_80138F80_listLabels[0].text), D_80138F80_listLabels[0].x, D_80138F80_listLabels[0].y, 0);
-    MonkeyBook_DrawText_80136000((u8 *)((s32)D_80138F80_listLabels[1].text), D_80138F80_listLabels[1].x, D_80138F80_listLabels[1].y, 0);
+    MonkeyBook_DrawText_80136000(D_80138F80_listLabels[0].text, D_80138F80_listLabels[0].x, D_80138F80_listLabels[0].y, 0);
+    MonkeyBook_DrawText_80136000(D_80138F80_listLabels[1].text, D_80138F80_listLabels[1].x, D_80138F80_listLabels[1].y, 0);
     MonkeyBook_DrawClearMarks_80137D40();
     MonkeyBook_DrawMonkeyGrid_80137EF8();
     MonkeyBook_DrawBluePanel_80136160(0xC, 0x40, 0x160, 0x90);
@@ -1012,7 +1024,7 @@ s32 MonkeyBook_DrawButtonIcons_80137C04(void) {
     setlen(t, 1);
     ((DR_TPAGE *)t)->code[0] = 0xE1000217;
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
-    t = (SPRT *)((u8 *)t + 8);
+    t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     D_800EC410_game.prim = t;
     return 0;
 }
@@ -1059,7 +1071,7 @@ s32 MonkeyBook_DrawClearMarks_80137D40(void) {
         setlen(t, 1);
         ((DR_TPAGE *)t)->code[0] = 0xE1000207;
         addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
-        t = (SPRT *)((u8 *)t + 8);
+        t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
         D_800EC410_game.prim = t;
     }
 
@@ -1067,14 +1079,14 @@ s32 MonkeyBook_DrawClearMarks_80137D40(void) {
 }
 
 s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
-    u8 *p;
+    PacketCursor p;
     SPRT *s;
     s32 off;
     s32 i;
     s32 j;
     DrawMonkeyGridSlot *slot;
 
-    p = D_800EC414_gamePrim;
+    p.b = D_800EC414_gamePrim;
 
     if (D_801391BE_stageSlide == 0) {
         off = 0;
@@ -1093,8 +1105,8 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
                 goto done;
             }
 
-            s = (SPRT *)p;
-            *((u8 *)s + 3) = 4;
+            s = p.sprt;
+            setlen(s, 4);
             s->code = 0x65;
             s->clut = 0x3FDC;
             s->x0 = j * 42 + (s16)(off + 24);
@@ -1138,34 +1150,34 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
                 }
             }
 
-            addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
-            p += sizeof(SPRT);
+            addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p.b);
+            p.sprt++;
         }
     }
 done:
-    p[3] = 1;
-    ((DR_TPAGE *)p)->code[0] = 0xE1000287;
-    addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
-    p += sizeof(DR_TPAGE);
+    p.b[3] = 1;
+    p.tpage->code[0] = 0xE1000287;
+    addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p.b);
+    p.tpage++;
 
     if (D_801391BE_stageSlide == 0) {
-        s = (SPRT *)p;
-        *((u8 *)s + 3) = 4;
+        s = p.sprt;
+        setlen(s, 4);
         s->code = 0x65;
         s->clut = 0x3F9D;
-        s->x0 = (s16)(D_801391B0_cursor % 8) * 42 + 15;
+        s->x0 = (D_801391B0_cursor % 8) * 42 + 15;
         s->y0 = (D_801391B0_cursor / 8) * 48 + 0x3C;
         s->w = 0x30;
         s->h = 0x30;
         s->u0 = 0;
         s->v0 = 0x80;
-        addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
-        p += sizeof(SPRT);
+        addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p.b);
+        p.sprt++;
     }
 
     if (D_801391BA_stageIdx > 0) {
-        s = (SPRT *)p;
-        *((u8 *)s + 3) = 4;
+        s = p.sprt;
+        setlen(s, 4);
         s->code = 0x65;
         s->clut = 0x3F9E;
         s->x0 = 0x12;
@@ -1174,13 +1186,13 @@ done:
         s->h = 0x10;
         s->u0 = 0;
         s->v0 = 0x40;
-        addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
-        p += sizeof(SPRT);
+        addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p.b);
+        p.sprt++;
     }
 
     if (D_80139200_stageOrder[D_801391BA_stageIdx] < D_801391BC_furthestStage) {
-        s = (SPRT *)p;
-        *((u8 *)s + 3) = 4;
+        s = p.sprt;
+        setlen(s, 4);
         s->code = 0x65;
         s->clut = 0x3F9E;
         s->x0 = 0x146;
@@ -1189,15 +1201,15 @@ done:
         s->h = 0x10;
         s->u0 = 0;
         s->v0 = 0x30;
-        addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
-        p += sizeof(SPRT);
+        addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p.b);
+        p.sprt++;
     }
 
-    p[3] = 1;
-    ((DR_TPAGE *)p)->code[0] = 0xE1000207;
-    addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
-    p += sizeof(DR_TPAGE);
-    D_800EC410_game.prim = p;
+    p.b[3] = 1;
+    p.tpage->code[0] = 0xE1000207;
+    addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p.b);
+    p.tpage++;
+    D_800EC410_game.prim = p.b;
     return 0;
 }
 
@@ -1249,7 +1261,7 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
         }
 
         for (j = 0; j < 5; j++) {
-            *((u8 *)p + 3) = 8;
+            setlen(p, 8);
             p->code = 0x38;
 
             if (j >= n) {
@@ -1308,11 +1320,11 @@ s32 MonkeyBook_DrawPortrait_801388A4(void) {
     t->u0 = 0;
     t->v0 = 0;
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
-    t = (SPRT *)((u8 *)t + 0x14);
+    t = (SPRT *)((u8 *)t + sizeof(SPRT));
     setlen(t, 1);
     ((DR_TPAGE *)t)->code[0] = 0xE1000289;
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
-    t = (SPRT *)((u8 *)t + 8);
+    t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     D_800EC410_game.prim = t;
     return 0;
 }
@@ -1401,40 +1413,42 @@ s32 MonkeyBook_UpdateFade_80138AEC(void) {
 }
 
 s32 MonkeyBook_DrawFade_80138C44(void) {
-    u8 *p = D_800EC414_gamePrim;
+    PacketCursor p;
  s32 tp = 0x40;
 
+    p.b = D_800EC414_gamePrim;
+
     if ((u16)(D_801391B6_fadeState - 3) < 2) {
-        ((TILE *)p)->r0 = ((TILE *)p)->g0 = ((TILE *)p)->b0 = D_801391B8_fadeLevel * 17;
+        p.tile->r0 = p.tile->g0 = p.tile->b0 = D_801391B8_fadeLevel * 17;
     } else {
-        ((TILE *)p)->r0 = ((TILE *)p)->g0 = ((TILE *)p)->b0 = D_801391B8_fadeLevel * 255 / 30;
+        p.tile->r0 = p.tile->g0 = p.tile->b0 = D_801391B8_fadeLevel * 255 / 30;
     }
 
-    setlen(p, 3);
-    ((TILE *)p)->code = 0x62;
-    ((TILE *)p)->w = 0x180;
-    ((TILE *)p)->x0 = 0;
-    ((TILE *)p)->y0 = 0;
-    ((TILE *)p)->h = 0x100;
+    setlen(p.b, 3);
+    p.tile->code = 0x62;
+    p.tile->w = 0x180;
+    p.tile->x0 = 0;
+    p.tile->y0 = 0;
+    p.tile->h = 0x100;
     {
         u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
-        setaddr24(ot, (u32)p << 8);
-        setaddr24(p, t);
+        setaddr24(ot, (u32)p.b << 8);
+        setaddr24(p.b, t);
     }
 
-    p += sizeof(TILE);
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE1000200 | tp;
+    p.tile++;
+    setlen(p.b, 1);
+    p.tpage->code[0] = 0xE1000200 | tp;
     {
         u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
-        setaddr24(ot, (u32)p << 8);
-        setaddr24(p, t);
+        setaddr24(ot, (u32)p.b << 8);
+        setaddr24(p.b, t);
     }
 
-    p += sizeof(DR_TPAGE);
-    D_800EC410_game.prim = p;
+    p.tpage++;
+    D_800EC410_game.prim = p.b;
     return 0;
 }
 

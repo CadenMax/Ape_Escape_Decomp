@@ -233,7 +233,7 @@ extern void RotMatrixZ(s32, MATRIX *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void RotMatrixX(s32, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void Matrix_Identity_8004639C(MATRIX *);
+extern void Matrix_Identity_8004639C(void *m);
 extern void Hud_DrawButtonHints_80046BE4(void);
 extern void StageClock_Start_8005DD48(void);
 extern s32 StageClock_GetFreeze_8005DD64(void);
@@ -242,28 +242,28 @@ extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
 extern void Hud_DrawLivesIcon_8005F62C(s32, s32);
 extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
 extern void Hud_DrawNumber_8005F8AC(s32, s32, s32);
-extern void Hud_DrawTime_8005F9A8(s32, s32, s32);
+extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
 extern void Hud_DrawClockIcon_8005FCC4(s32, s32, s32);
 extern s32 Hud_DrawChipCount_8005FDA0(void);
 extern void Hud_DrawFreezeGauge_8005FFF4(s32);
 extern s32 Gadget_CanSwitch_80066FB0(void);
 extern s32 Pause_ResumeSounds_80072A2C(void);
-extern void Gadget_Switch_8007ACC4(s32, s32);
+extern s32 Gadget_Switch_8007ACC4(s32 a, s32 b);
 extern void MagicPunch_Draw_8007CB40(MATRIX *, s32, s32);
 extern void Pause_OptionsInit_80082E10(void);
 extern s32 Pause_OptionsScreen_80082E3C(void);
 extern void Mem_Sfree_8008C144(u8 *);
 extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void DebugText_Reset_8008C470(void);
-extern void Text_SetPos_8008DE90(s32, s32);
+extern void Text_SetPos_8008DE90(s16 x, s16 y);
 extern void Text_Print_8008DEA8(u8 *);
-extern s32 Text_WidthUntil_8008DF48(u8 *, u16);
-extern void Hud_ShowMonkeyPanel_80095324(s32);
-extern void Hud_ShowLivesPanel_800956E0(s32, s32);
+extern s32 Text_WidthUntil_8008DF48(void *s, u16 stop);
+extern s32 Hud_ShowMonkeyPanel_80095324(s32 hold);
+extern s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
 extern s32 Hud_ShowChipCounter_800959A0(s32);
 extern s32 Stage_IsTimed_80097758(void);
 extern void Radar_DrawGadgetModel_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
-extern void StunClub_DrawModel_8009ACD4(MATRIX *, MATRIX *, s16);
+extern void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s32 stretch);
 extern void printf(u8 *, ...);
 extern s32 Player_IsSwimming_80068BDC(void);
 extern void Gfx_WaitFlip_8005DEBC(void);
@@ -294,6 +294,21 @@ static inline void addpOtM(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24
 // gas_fence() (include/gte_extra.h, used below): GAS 2.6 forgets the previous instruction at #NO_APP, so no delay slot is filled from before an asm block
 
 // ---- Cheat input and pause state -----------------------------------------
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    DR_TPAGE *tpage;
+    Sprt8UVClut *sprt8UVClut;
+    SprtWords *sprtWords;
+} PacketCursor;
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    ModeSprt *modeSprt;
+    PolyF4 *polyF4;
+} PacketCursor2;
 
 void Pause_ResetCheat_8007F460(void) {
     D_800BF030_cheatHistory = 0;
@@ -653,7 +668,7 @@ s32 Pause_Run_8007FAB0(void) {
         D_800EC410_game.frame++;
         ClearOTagR((u32 *)&D_800EC490_gameDbOt[D_800EC410_game.bufIdx], 0x1000);
         D_800EC410_game.prim = bufs[D_800EC410_game.bufIdx];
-        *(u32 *)((u8 *)&D_800EC410_game + D_800EC410_game.bufIdx * sizeof(DrawBuffer) + 0x4080) = 0xFFFFFF;
+        *&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm = 0xFFFFFF;
         ot = (u32 *)&D_800EC490_gameDbOt[D_800EC410_game.bufIdx];
         D_800EC410_game.ot = ot;
         DebugText_Reset_8008C470();
@@ -881,7 +896,7 @@ s32 Pause_Run_8007FAB0(void) {
                     s16 x;
                     u32 t;
 
-                    d = (ModeSprt *)D_800EC410_game.prim;
+                    d = D_800EC410_game.prim;
                     f = D_800EC410_game.frame & 0xF;
                     if (f >= 8) {
                         f = (f - 8) ^ 7;
@@ -912,7 +927,7 @@ s32 Pause_Run_8007FAB0(void) {
                         y += f + 16 + f;
                     }
 
-                    D_800EC410_game.prim = (u8 *)d;
+                    D_800EC410_game.prim = d;
 
                     if ((1 << i) & D_800F5284_gadgetsOwned[0]) {
                         s32 t;
@@ -926,7 +941,7 @@ s32 Pause_Run_8007FAB0(void) {
                             t = 0x10;
                         }
 
-                        Text_SetPos_8008DE90((s16)t, (s16)(y0 + 0x20));
+                        Text_SetPos_8008DE90(t, (y0 + 0x20));
                         Text_Print_8008DEA8(hp->s[0]);
                         Text_SetPos_8008DE90(0x10, 0xA8);
                         Text_Print_8008DEA8(hp->s[1]);
@@ -1096,7 +1111,7 @@ s32 Pause_Run_8007FAB0(void) {
             p = D_800EC410_game.prim;
             SetPriority(p, 0, 0);
             addpBothM(ot + 0xFFE, p);
-            p += 0xC;
+            p += sizeof(DR_STP);     // SetPriority writes a mask-bit (0xE6) packet, the same size
 
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
                 D_800BF034_pause.state = 2;
@@ -1242,7 +1257,7 @@ void Gadget_ReplaceOnButtons_800811D8(s32 from, s8 to) {
 // Draws the oxygen meter while Spike swims: one quad per 15 units of D_800F4E88_hudOxygen. The game's help
 // text names it the "oxygen meter" (PAL .bin 0x29FDB3).
 void Hud_DrawOxygenMeter_80081214(void) {
-    PolyF4 *p;
+    PacketCursor2 p;
     u32 *ot;
     s32 n;
     u32 color;
@@ -1253,21 +1268,21 @@ void Hud_DrawOxygenMeter_80081214(void) {
     s32 ns;
     s32 nc;
 
-    p = (PolyF4 *)D_800EC410_game.prim;
-    ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
-    ((ModeSprt *)p)->len = 5;
-    ((ModeSprt *)p)->code = 0x67;
-    ((ModeSprt *)p)->x = 0x118;
-    ((ModeSprt *)p)->y = 0x1C;
-    ((ModeSprt *)p)->v = 0xC0;
-    ((ModeSprt *)p)->w = 0x40;
-    ((ModeSprt *)p)->h = 0x40;
-    ((ModeSprt *)p)->clut = 0x766B;
-    ((ModeSprt *)p)->mode = 0xE100023A;
-    ((ModeSprt *)p)->u = 0;
-    addpBothM(ot, p);
+    p.polyF4 = D_800EC410_game.prim;
+    ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].otTerm;
+    p.polyF4->len = 5;
+    p.modeSprt->code = 0x67;
+    p.modeSprt->x = 0x118;
+    p.modeSprt->y = 0x1C;
+    p.modeSprt->v = 0xC0;
+    p.modeSprt->w = 0x40;
+    p.modeSprt->h = 0x40;
+    p.modeSprt->clut = 0x766B;
+    p.modeSprt->mode = 0xE100023A;
+    p.modeSprt->u = 0;
+    addpBothM(ot, p.polyF4);
     n = D_800F4E88_hudOxygen;
-    p = (PolyF4 *)((u8 *)p + sizeof(ModeSprt));
+    p.polyF4 = (PolyF4 *)((u8 *)p.polyF4 + sizeof(ModeSprt));
 
     if (n < 150) {
         color = 0xFF;
@@ -1281,27 +1296,27 @@ void Hud_DrawOxygenMeter_80081214(void) {
     c = rcos(a);
 
     for (i = 0; i < n; i += 15) {
-        p->len = 5;
-        p->color = color;
-        ((u8 *)&p->color)[3] = 0x28;
-        p->y0 = 60 - ((s * 28) >> 12);
-        p->y1 = 60 - ((s * 12) >> 12);
-        p->x0 = ((c * 28) >> 12) + 312;
-        p->x1 = ((c * 12) >> 12) + 312;
+        p.polyF4->len = 5;
+        p.polyF4->color = color;
+        setcode(p.polyF4, 0x28);
+        p.polyF4->y0 = 60 - ((s * 28) >> 12);
+        p.polyF4->y1 = 60 - ((s * 12) >> 12);
+        p.polyF4->x0 = ((c * 28) >> 12) + 312;
+        p.polyF4->x1 = ((c * 12) >> 12) + 312;
         ns = rsin(a + 0x40);
-        p->y2 = 60 - ((ns * 28) >> 12);
-        p->y3 = 60 - ((ns * 12) >> 12);
+        p.polyF4->y2 = 60 - ((ns * 28) >> 12);
+        p.polyF4->y3 = 60 - ((ns * 12) >> 12);
         nc = rcos(a + 0x40);
-        p->x2 = ((nc * 28) >> 12) + 312;
-        p->x3 = ((nc * 12) >> 12) + 312;
-        addpBothM(ot, p);
-        p++;
+        p.polyF4->x2 = ((nc * 28) >> 12) + 312;
+        p.polyF4->x3 = ((nc * 12) >> 12) + 312;
+        addpBothM(ot, p.polyF4);
+        p.polyF4++;
         s = ns;
         c = nc;
         a += 0x40;
     }
 
-    D_800EC410_game.prim = (u8 *)p;
+    D_800EC410_game.prim = p.polyF4;
 }
 
 void Hud_DrawSlingshotAmmo_8008146C(void) {
@@ -1312,7 +1327,7 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
     s32 y;
     s32 n;
 
-    ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
+    ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].otTerm;
     p = D_800EC410_game.prim;
     x = D_800F51E0_gadgets.ammoPanelX;
 
@@ -1394,7 +1409,7 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
 
 void Hud_DrawGadgets_800816F8(void) {
     s32 sel = D_800EC2A0_player.heldGadget;
-    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
+    u32 *ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].otTerm;
     ModeSprt *p;
     s32 cy;
     s32 cx;
@@ -1512,7 +1527,7 @@ void Hud_ResetGadgetCursor_80081A10(void) {
 }
 
 ModeSprt *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, ModeSprt *p) {
-    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
+    u32 *ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].otTerm;
     s32 q;
 
     if (n == -1) {
@@ -1622,9 +1637,10 @@ void Pause_SetLabelLayout_80081C30(s32 layout) {
 }
 
 void Pause_DrawLabels_80081DE8(void) {
-    u8 *p = D_800EC410_game.prim;
-    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
+    PacketCursor p;
+    u32 *ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].otTerm;
     s32 i;
+    p.b = D_800EC410_game.prim;
 
     if (Stage_IsTimed_80097758() != 0 && D_800BF034_pause.state != 2) {
         return;
@@ -1632,27 +1648,27 @@ void Pause_DrawLabels_80081DE8(void) {
 
     for (i = 0; i < 4; i++) {
         if (Pause_ButtonEnabled_800820C4(i)) {
-            ((SprtWords *)p)->len = 4;
-            ((SprtWords *)p)->rgbc = 0x64808080;
+            p.sprtWords->len = 4;
+            p.sprtWords->rgbc = 0x64808080;
         } else {
-            ((SprtWords *)p)->len = 4;
-            ((SprtWords *)p)->rgbc = 0x64202020;
+            p.sprtWords->len = 4;
+            p.sprtWords->rgbc = 0x64202020;
         }
 
         D_800B2724_pauseLabels[i].tx = (D_800B2724_pauseLabels[i].tx * 2 + D_800B2724_pauseLabels[i].x) / 3;
         D_800B2724_pauseLabels[i].ty = (D_800B2724_pauseLabels[i].ty * 2 + D_800B2724_pauseLabels[i].y) / 3;
-        ((SprtWords *)p)->xy = ((u32 *)D_800B2724_pauseLabels)[i * 3 + 1];
-        ((SprtWords *)p)->uvclut = ((u32 *)D_800B2724_pauseLabels)[i * 3 + 2];
-        ((SprtWords *)p)->wh = 0x100080;
-        addpOtM(ot, p);
-        p += 0x14;
+        p.sprtWords->xy = ((u32 *)D_800B2724_pauseLabels)[i * 3 + 1];
+        p.sprtWords->uvclut = ((u32 *)D_800B2724_pauseLabels)[i * 3 + 2];
+        p.sprtWords->wh = 0x100080;
+        addpOtM(ot, p.b);
+        p.sprtWords++;
     }
 
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE100021A;
-    addpOtM(ot, p);
-    p += 8;
-    D_800EC410_game.prim = p;
+    setlen(p.b, 1);
+    p.tpage->code[0] = 0xE100021A;
+    addpOtM(ot, p.b);
+    p.tpage++;
+    D_800EC410_game.prim = p.b;
 }
 
 void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h) {
@@ -1724,29 +1740,30 @@ s32 Pause_ButtonEnabled_800820C4(s32 button) {
 }
 
 u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width) {
-    u8 *p = D_800EC410_game.prim;
+    PacketCursor p;
     u32 *ot = D_800EC410_game.ot;
+    p.b = D_800EC410_game.prim;
 
     width >>= 1;
-    ((Sprt8UVClut *)p)->len = 3;
-    ((Sprt8UVClut *)p)->code = 0x7D;
-    ((Sprt8UVClut *)p)->x = x - width;
-    ((Sprt8UVClut *)p)->y = y;
-    ((Sprt8UVClut *)p)->uvclut = 0x7F2BC0E0;
-    addPrim24(ot, p);
-    p += 16;
-    ((Sprt8UVClut *)p)->len = 3;
-    ((Sprt8UVClut *)p)->code = 0x7D;
-    ((Sprt8UVClut *)p)->x = x + width - 16;
-    ((Sprt8UVClut *)p)->y = y;
-    ((Sprt8UVClut *)p)->uvclut = 0x7F2BC0F0;
-    addPrim24(ot, p);
-    p += 16;
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE100021A;
-    addPrim24(ot, p);
-    p += 8;
-    return D_800EC410_game.prim = p;
+    p.sprt8UVClut->len = 3;
+    p.sprt8UVClut->code = 0x7D;
+    p.sprt8UVClut->x = x - width;
+    p.sprt8UVClut->y = y;
+    p.sprt8UVClut->uvclut = 0x7F2BC0E0;
+    addPrim24(ot, p.b);
+    p.sprt8UVClut++;
+    p.sprt8UVClut->len = 3;
+    p.sprt8UVClut->code = 0x7D;
+    p.sprt8UVClut->x = x + width - 16;
+    p.sprt8UVClut->y = y;
+    p.sprt8UVClut->uvclut = 0x7F2BC0F0;
+    addPrim24(ot, p.b);
+    p.sprt8UVClut++;
+    setlen(p.b, 1);
+    p.tpage->code[0] = 0xE100021A;
+    addPrim24(ot, p.b);
+    p.tpage++;
+    return D_800EC410_game.prim = p.b;
 }
 
 // Called by Game_InGame_8005BF90 on every frame that is not an exit (transitionReq 6); when a pause was requested
@@ -1792,7 +1809,7 @@ void SetUnreadGlobal_80082310(s32 value) {
 
 void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette) {
     SPRT_16 *p = D_800EC410_game.prim;
-    u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
+    u32 *ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].otTerm;
     u32 ch;
 
     while ((ch = *text) != 0) {
@@ -1836,7 +1853,7 @@ void Pause_StatusScreen_8008242C(void) {
     u8 *buf;
     u8 *b2;
 
-    sp = (SPRT *)D_800EC410_game.prim;
+    sp = D_800EC410_game.prim;
     ot = D_800EC410_game.ot;
 
     for (i = 0; i < D_800EC410_game.stageMonkeys; i++) {
@@ -1846,7 +1863,7 @@ void Pause_StatusScreen_8008242C(void) {
         sp->h = 0x20;
 
         if (i < D_800EC410_game.monkeysCaught) {
-            ((u8 *)sp)[3] = 4;
+            setlen(sp, 4);
             sp->code = 0x67;
             v = 0x60;
 
@@ -1860,10 +1877,10 @@ void Pause_StatusScreen_8008242C(void) {
         } else {
             if (i >= D_800EC410_game.monkeysToCatch && (Save_StageStatus_80096660(D_800EC410_game.stage) <= 0 || D_800EC410_game.clearStatus == 2)) {
                 *(u32 *)&sp->r0 = 0x101010;
-                ((u8 *)sp)[3] = 4;
+                setlen(sp, 4);
                 sp->code = 0x64;
             } else {
-                ((u8 *)sp)[3] = 4;
+                setlen(sp, 4);
                 sp->code = 0x67;
             }
 
@@ -1882,11 +1899,11 @@ void Pause_StatusScreen_8008242C(void) {
         sp++;
     }
 
-    ((u8 *)sp)[3] = 1;
+    setlen(sp, 1);
     ((DR_TPAGE *)sp)->code[0] = 0xE100020F;
     addpOtM(ot, sp);
-    sp = (SPRT *)((u8 *)sp + 8);
-    D_800EC410_game.prim = (u8 *)sp;
+    sp = (SPRT *)((u8 *)sp + sizeof(DR_TPAGE));
+    D_800EC410_game.prim = sp;
     Pause_DrawWobbleModel_800829C0(0x114, 0xB4);
     buf = (u8 *)0x1F800000;
 
@@ -1984,7 +2001,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
     Game *g = &D_800EC410_game;
 
     Pause_DrawWobbleModel_800829C0(0x114, 0x70);
-    d = (s16)(g->coins / 10);
+    d = (g->coins / 10);
     buf = (u8 *)0x1F800000;
 
     if (d == 0) {
@@ -1995,7 +2012,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
         len = 2;
     }
 
-    d = (s16)(D_800EC410_game.coins % 10);
+    d = (D_800EC410_game.coins % 10);
     buf[1] = DIG(d);
 
     if (Save_StageStatus_80096660(0x18) > 0) {

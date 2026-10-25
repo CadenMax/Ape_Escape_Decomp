@@ -24,16 +24,20 @@ s32 Banana_LoadTimFile_80101B8C(name, px, py, cx, cy, out)
     RECT *out;
 {
     RECT *o = out;
-    u8 buf[0x18000 + sizeof(TimImage)];
+    struct {
+        u8 data[0x18000];               // the file
+        TimImage img;                   // ReadTIM's result
+    } buf;
+
     TimImage *img;
     s32 mul;
     s32 mode;
 
-    Banana_ReadFile_80101D78(name, buf, 0x18000);
-    img = (TimImage *)(buf + 0x18000);
+    Banana_ReadFile_80101D78(name, buf.data, sizeof(buf.data));
+    img = &buf.img;
     mul = 1;
 
-    if (OpenTIM((u32 *)buf) == 0 && ReadTIM(img) != 0) {
+    if (OpenTIM((u32 *)buf.data) == 0 && ReadTIM(img) != 0) {
         if (img->caddr != 0) {
             img->crect->x = cx;
             img->crect->y = cy;

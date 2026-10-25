@@ -19,15 +19,15 @@ extern s16 D_80135E1C_clockSeconds;
 extern s16 D_80135E44_secondFrames;
 extern Txt D_8012EED4_trainingTimeText;
 
-extern void Boxing_FadeOutBgm_801121B4(s32);
+extern void Boxing_FadeOutBgm_801121B4(s16 frames);
 extern void DrawSync(s32);
 extern void VSync(s32);
-extern void Boxing_PlayBgm_8011187C(s32);
+extern void Boxing_PlayBgm_8011187C(s16 idx);
 extern void Boxing_ResetRound_8010A19C(void);
 extern s16 Boxing_FightFrame_8011493C(void);
 extern s16 Boxing_PauseMenu_80115728();
-extern void Boxing_ShowBanner_80104A04(s32, s32);
-extern void Boxing_PlaySE_80112038(s32);
+extern void Boxing_ShowBanner_80104A04(s16 idx, s16 val);
+extern s16 Boxing_PlaySE_80112038(s16 idx);
 extern void Boxing_PrintText_80104BA4(Txt *);
 extern void Boxing_EmptyStub_8010A22C(void);
 

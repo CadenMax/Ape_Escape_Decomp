@@ -7,7 +7,7 @@ extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
-extern s32 Zako_SpawnType_80056BE4(s32 arg0, s32 arg1, s32 arg2);
+extern Zako *Zako_SpawnType_80056BE4(s16 type, s32 pos, s16 parent);
 
 void Zako_Generator2_80057A48(void) {
     Zako *z;

@@ -20,7 +20,7 @@ typedef struct {
 
 extern u8 *D_801403FC_terrainPrimBufs;
 extern Panel D_80177F00_skyPanels[];
-extern u8 *Ski_Alloc_8011F054(s32);
+extern void *Ski_Alloc_8011F054(s32 size);
 extern void Ski_Fatal_8011F598(void);
 extern void SetTile(TILE *);
 extern void SetSprt(Sprt *);

@@ -51,7 +51,7 @@ void Banana_CaptionInit_80106648(Obj *o, s16 x, s16 y, s16 tx, s16 ty) {
             SetShadeTex(&o->ft[i][j], 0);
             setRGB0(&o->ft[i][j], 128, 128, 128);
             // a byte offset, not o->ft[i][j]: the target keeps i * 0x2F8 as its own induction variable
-            ((POLY_FT4 *)((u8 *)o + (i * 0x2F8 + j * 0x28) + 0x30))->tpage = getTPage(2, 0, tx, ty);
+            ((POLY_FT4 *)((u8 *)o + (i * sizeof(o->ft[0]) + j * sizeof(POLY_FT4)) + offsetof(Obj, ft)))->tpage = getTPage(2, 0, tx, ty);
             setUVWH(&o->ft[i][j], bx - tx / 64 * 64 + (j % 4) * 16, by - ty / 256 * 256 + (j / 4) * 16, 16, 16);
             Banana_CaptionLayout_80106920(o);
         }

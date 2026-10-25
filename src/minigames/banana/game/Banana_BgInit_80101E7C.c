@@ -91,7 +91,7 @@ void Banana_BgInit_80101E7C(Obj *o) {
     for (i = 0; ({ s32 t = i; t < 2; }); i++) {
         for (j = 0; j < 7; j++) {
             p = (POLY_FT4 *)(j * 0x28 + (i * 0x118 + (s32)o));
-            ((u8 *)p)[3] = 9;
+            setlen(p, 9);
             p->code = 0x2C;
             SetSemiTrans(p, 0);
             SetShadeTex(p, 0);

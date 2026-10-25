@@ -41,7 +41,7 @@ extern s16 D_80135D0A_playerFlags;
 extern u8 *D_80135D48_models;
 extern s32 D_80135D90_curOt;
 extern s32 D_80135D94_curOt2;
-extern u8 *D_80135D50_hudOt;
+extern u32 *D_80135D50_hudOt;
 extern s16 D_80135D98_bufIdx;
 extern s16 D_80135D2C_downTimer;
 extern u16 D_80135D2E_downCount;
@@ -65,14 +65,14 @@ extern void SetGeomOffset(s32, s32);
 extern void SetRotMatrix(void *);
 extern void SetTransMatrix(void *);
 extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
-extern void AddPrim(u8 *, void *);
+extern void AddPrim(u32 *, void *);
 extern void MatrixNormal(MATRIX *, MATRIX *);
 extern void MulMatrix(MATRIX *, MATRIX *);
 extern void ApplyMatrixLV(MATRIX *, SVECTOR *, VECTOR *);
 extern void Boxing_DrawConfetti_80104434(MATRIX *, s32);
-extern void Boxing_DrawSprite_80101F00(u8 *, s32, s32, s32);
+extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
 extern void Boxing_DrawSpriteList_80101D1C(s32);
-extern void Boxing_DrawText_80102150(u8 *, u8 *, u8 *, s32, s32, s32);
+extern void Boxing_DrawText_80102150(u8 *, u32 *, u8 *, s32, s32, s32);
 
 #define MDL(off) ((Mdl *)(D_80135D48_models + *(s32 *)(D_80135D48_models + (off))))
 
@@ -121,7 +121,7 @@ static inline void drawz(Mdl *m, void *mat, s32 ot, s32 depthBias) {
     SetTransMatrix(mat);
     out = buf - 1;
     z = (s16 *)0x1F7FFFFE;
-    bias = (s16)depthBias; bias -= 0x800;
+    bias = depthBias; bias -= 0x800;
     v = (SVECTOR *)((u8 *)m + m->vertOfs);
     n = m->vertCount;
     gte_ldv0(v);
@@ -243,13 +243,13 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
     if (D_80135D08_gameFlags & 0x20) {
         if (D_80135D08_gameFlags & 0x800) {
             if ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20) {
-                Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0x34, -0x7F60, 0x70, 0xE);
+                Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0xD, -0x7F60, 0x70, 0xE);
             }
         } else if ((D_80135D08_gameFlags & 0xD20) == 0x20 && D_80135D2C_downTimer > 0) {
             Boxing_DrawSpriteList_80101D1C(D_8012C514_downSpriteLists[0]);
 
             if ((((s16)D_80135D08_gameFlags << 8) & D_80135D0A_playerFlags & 0xC000) && (D_80135D00_frameCount & 0x18)) {
-                Boxing_DrawText_80102150(D_8012F174_rotateStickText, D_80135D50_hudOt + 0x38, D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
+                Boxing_DrawText_80102150(D_8012F174_rotateStickText, D_80135D50_hudOt + 0xE, D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
             }
         }
 
@@ -263,8 +263,8 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
                 x = (s8)D_8012C8B4_countDigitGlyphs[j];
                 y = (s8)D_8012C8B4_countDigitGlyphs[j + 1];
                 uv = D_80135EA0_textures[0x6C] + *(u16 *)&D_8012C8B4_countDigitGlyphs[j + 2];
-                ((u8 *)D_80135D28_primCursor)[7] = 0x2F;
-                ((u8 *)D_80135D28_primCursor)[3] = 9;
+                D_80135D28_primCursor->code = 0x2F;
+                D_80135D28_primCursor->len = 9;
                 D_80135D28_primCursor->uv0 = uv;
                 D_80135D28_primCursor->uv1 = uv + w - 1;
                 uv2 = uv + ((h - 1) << 8);
@@ -277,7 +277,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
                 D_80135D28_primCursor->y2 = D_80135D28_primCursor->y3 = (((y + h) * k) >> 4) + 0x80;
                 D_80135D28_primCursor->clut = D_80135EA0_textures[0x69];
                 D_80135D28_primCursor->tpage = D_80135EA0_textures[0x68];
-                AddPrim(D_80135D50_hudOt + 0x34, D_80135D28_primCursor);
+                AddPrim(D_80135D50_hudOt + 0xD, D_80135D28_primCursor);
                 D_80135D28_primCursor++;
             }
         }

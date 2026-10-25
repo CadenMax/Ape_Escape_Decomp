@@ -4,7 +4,7 @@ extern s32 CdReset_8010DE6C(s32);
 extern void CdSyncCallback_8010DFB4(void *);
 extern void CdReadyCallback_8010DFC8(void *);
 extern void CdReadCallback_80110F58(void *);
-extern void CdReadMode_80110F6C(s32);
+extern s32 CdReadMode_80110F6C(s32 mode);
 extern void printf(char *);
 extern void DeliverEvent(u32, s32);
 extern char D_80100818_cdInitFailedStr[];

@@ -251,18 +251,18 @@ extern Unk84 D_8013F998_footJetEffect[];
 extern s32 D_800EC2C8_playerPosY;
 extern u8 D_800E69C8_camRadarView;
 
-extern s16 Ground_GetHeight_80043420(s16, s16, s16);
+extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void Effect_Spawn_80069918(int, SVECTOR *);
-extern void Sound_PlaySE_800878D0(s32);
+extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void memset(void *, s32, s32);
 extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
 extern int rcos(int);
 extern int rsin(int);
-extern void Effect_SpawnZigzag_80070BD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void Effect_SpawnZigzag_80070BD0(s32 pos, u8 posIsVector, s32 tmplFlags, s32 scale);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern Shape *Collision_AllocShape_80072280(void);
@@ -274,12 +274,12 @@ extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(Zako *, s32);
 extern void Zako_GetBonePoint_80051640(Zako *, s32, s32, Type6CUpdateBonePointsEntry *);
 extern s32 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, void *arg2);
-extern void Sound_FreeLoopSlot_800881F8(s32);
+extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Obj_TurnToward_8005687C(Zako *a, s16 b, s16 c, s32 d, s32 e);
+extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
 extern s32 Zako_IsNearPathPoint_8005848C(Zako *, void *, s32, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern void Zako_StepOrbitAngle_80055A08(Zako *, s32);
+extern void Zako_StepOrbitAngle_80055A08(Zako *z, s16 speed);
 extern Type6CCheckHitEntry *Collision_GetShape_800721D0(s32);
 extern void Zako_TakeDamage_800525C0(Zako *, Type6CCheckHitEntry *);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
@@ -289,15 +289,22 @@ extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_DropItems_8005218C(Zako *);
-extern void Effect_DrawBolt_8006F2D4(SVECTOR *, SVECTOR *, s32);
+extern void Effect_DrawBolt_8006F2D4(SVECTOR *from, SVECTOR *to, u16 seed);
 extern s32 Vec_Length_80046638(s32, s32, s32);
-extern s16 Sound_PlayLooped_800879B8(s32, s32);
-extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
-extern void Sound_StopSE_80088144(s32, s32);
+extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
+extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
+extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
 
 s32 Mechanism_ShockFenceHit_8013F6BC(s16 kind, Box *box, s16 radius);
 
 // ---- Mechanisms -----------------------------------------------------------
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    DR_TPAGE *tpage;
+    PolyG3 *polyG3;
+} PacketCursor;
 
 // The room 0x51 handler table has six entries. This pair is the sixth; its group word lies past the end of the file, in BSS.
 s32 Mechanism_DebrisInit_8013D000(void) {
@@ -343,7 +350,7 @@ void Mechanism_DebrisSpawn_8013D028(Struct8013D6B8 *pos, s32 count) {
 s32 Mechanism_DebrisUpdate_8013D218(void) {
     Scratch *sp = (Scratch *)0x1F800000;
     Debris *p;
-    PolyG3 *prim;
+    PacketCursor prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -386,7 +393,7 @@ s32 Mechanism_DebrisUpdate_8013D218(void) {
     sp->tri[3].v[2].vx = 0;
     sp->tri[3].v[2].vy = v / 2;
     sp->tri[3].v[2].vz = 0;
-    prim = D_800EC410_game.prim;
+    prim.polyG3 = D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (i = 15; i >= 0; i--) {
@@ -429,24 +436,24 @@ s32 Mechanism_DebrisUpdate_8013D218(void) {
             gte_stszotz(&sp->otz);
 
             if ((u32)(sp->otz - 1) < 0xFFF) {
-                setlen(prim, 6);
-                prim->c0 = 0x323C8028;
-                prim->c1 = 0x1E4014;
-                prim->c2 = 0xA1C00;
-                prim->xy0 = sp->sxy[0];
-                prim->xy1 = sp->sxy[1];
-                prim->xy2 = sp->sxy[2];
-                addPrim(&ot[sp->otz], prim);
-                prim++;
-                setlen(prim, 1);
-                ((DR_TPAGE *)prim)->code[0] = 0xE1000220;
-                addPrim(&ot[sp->otz], prim);
-                prim = (PolyG3 *)((DR_TPAGE *)prim + 1);
+                setlen(prim.polyG3, 6);
+                prim.polyG3->c0 = 0x323C8028;
+                prim.polyG3->c1 = 0x1E4014;
+                prim.polyG3->c2 = 0xA1C00;
+                prim.polyG3->xy0 = sp->sxy[0];
+                prim.polyG3->xy1 = sp->sxy[1];
+                prim.polyG3->xy2 = sp->sxy[2];
+                addPrim(&ot[sp->otz], prim.polyG3);
+                prim.polyG3++;
+                setlen(prim.polyG3, 1);
+                prim.tpage->code[0] = 0xE1000220;
+                addPrim(&ot[sp->otz], prim.polyG3);
+                prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
             }
         }
     }
 
-    D_800EC414_gamePrim = (u8 *)prim;
+    D_800EC414_gamePrim = (u8 *)prim.polyG3;
     return 0;
 }
 

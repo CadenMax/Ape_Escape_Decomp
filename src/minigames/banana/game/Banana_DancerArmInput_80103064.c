@@ -51,7 +51,7 @@ extern s8 D_80118CD8_armShakeTimer[4];
 extern s32 func_801077B0(s32);
 extern s32 rand(void);
 extern void Banana_PadMotorPulse_80101818(void *, s32, s32, s32);
-extern void Banana_PadSetMotor_80101844(void *, s32, s32, s32, s32, s32);
+extern void Banana_PadSetMotor_80101844(u8 *base, s32 port, s32 motor, u8 val, s32 frames, u8 force);
 
 #define SETUV(p, u, v, w, h) \
     (p)->u0 = (u);           \
@@ -252,7 +252,7 @@ void Banana_DancerArmInput_80103064(Obj *o, void *pad, s32 idx, s32 x, s32 y, s3
             d = 0x3C;
         }
 
-        Banana_PadSetMotor_80101844(pad, 0, 1, (u8)d, 4, 0);
+        Banana_PadSetMotor_80101844(pad, 0, 1, d, 4, 0);
         e->x = x;
         e->y = y;
     }

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 #include "gte_extra.h"
 
 typedef struct FT4 {
@@ -59,7 +60,7 @@ void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
 
     gte_ldv0(&o->pos);
     dm = (u8 *)D_80135D28_primCursor;
-    D_80135D28_primCursor = (FT4 *)(dm + 0xC);
+    D_80135D28_primCursor = (FT4 *)(dm + sizeof(DR_MODE));
     gte_rtps_b();
     D_80135D28_primCursor->len = 9;
     t = o->life * 16 + 0x20;
@@ -79,7 +80,7 @@ void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
         }
 
         if (flag != 0 && size > 0x10) {
-            size = (u32)(size + 0x10) >> 1;
+            size = (size + 0x10) >> 1;
         }
 
         z -= 0x204;
@@ -100,7 +101,7 @@ void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
             D_80135D28_primCursor->tpage = o->tex->tpage;
             D_80135D28_primCursor->clut = o->tex->clut;
             AddPrim(e, D_80135D28_primCursor);
-            D_80135D28_primCursor = (FT4 *)((u8 *)D_80135D28_primCursor + 0x28);
+            D_80135D28_primCursor++;
         }
     }
 }

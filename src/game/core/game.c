@@ -78,63 +78,63 @@ void Gfx_WaitFlip_8005DEBC(void);
 extern void ResetCallback(void);
 extern void InitGeom(void);
 extern void Snd_Init_800A14CC(void);
-extern void Sound_Init_80086110(void);
+extern s32 Sound_Init_80086110(void);
 extern void CdInit(void);
-extern void Cd_InitManager_800110B0(void);
+extern s32 Cd_InitManager_800110B0(void);
 extern void Card_Init_80010AF0(void);
 extern void PadInitDirect(void *, void *);
 extern void PadStartCom(void);
 extern void ChangeClearPAD(int);
-extern void Pad_Setup_80012CA0(int);
+extern s32 Pad_Setup_80012CA0(s32 mode);
 extern void Mem_Init_8008C0FC(void);
 extern void Gte_SetProjection_80020AA8(void);
 extern void DrawSyncCallback(void *);
 extern void VSyncCallback(void *);
-extern void Cd_LoadFileTable_80011CF8(void);
+extern s32 Cd_LoadFileTable_80011CF8(void);
 extern s32 Sound_ResetVolume_80086500(s32);
 extern s32 Sound_SetStereo_80087D3C(s32);
 extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
-extern void Save_NewGame_80095A40(void);
+extern s32 Save_NewGame_80095A40(void);
 extern void Pad_ReadSticks_8001300C(void);
 extern void Snd_Tick_8009BB70(void);
-extern void Sound_ClearFrameSE_80088650(void);
+extern s32 Sound_ClearFrameSE_80088650(void);
 extern int VSync(int a0);
 extern void SetGeomOffset(s32, s32);
 extern void SetDefDrawEnv(void *, s32, s32, s32, s32);
 extern void SetDefDispEnv(void *, s32, s32, s32, s32);
 extern void SetDispMask(s32);
-extern void Stage_EnterRoom_80096794(s32);
-extern void Player_Init_8003274C(void);
-extern void Room_Enter_80031B80(s32, s32);
+extern s32 Stage_EnterRoom_80096794(s32 room);
+extern s32 Player_Init_8003274C(void);
+extern s32 Room_Enter_80031B80(s32 room, s32 entrance);
 extern void ClearImage(RECT *, s32, s32, s32);
 extern void DrawSync(s32);
-extern void Room_RestoreStateOnEnter_800973C0(s32);
+extern s32 Room_RestoreStateOnEnter_800973C0(s32 room);
 extern s32 Sound_RoomSwapsBGM_80086FD8(s32, s32);
-extern void Transition_ArrivalInit_80095000(void);
-extern void Transition_StageStartInit_80095028(void);
-extern void Save_SetProgressByte_80096440(s32, s32);
-extern void Stage_StoreProgress_80096EEC(void);
-extern void Sound_FadeOutBGM_800876E4(void);
+extern int Transition_ArrivalInit_80095000(void);
+extern s32 Transition_StageStartInit_80095028(void);
+extern u32 Save_SetProgressByte_80096440(u32 idx, u32 value);
+extern s32 Stage_StoreProgress_80096EEC(void);
+extern s32 Sound_FadeOutBGM_800876E4(void);
 extern void Camera_ExitLook_80048450(void);
-extern void Stage_UpdateClearStatus_80097CDC(void);
-extern void Save_StoreStageStatus_80096718(s32);
-extern void Load_SeekRoom_800114D8(s32);
-extern void Room_StoreStateOnExit_8009708C(s32);
+extern s32 Stage_UpdateClearStatus_80097CDC(void);
+extern s32 Save_StoreStageStatus_80096718(s32 level);
+extern s32 Load_SeekRoom_800114D8(s32 room);
+extern s32 Room_StoreStateOnExit_8009708C(s32 next);
 extern s32 Load_StartsAtFirstFile_800115F4(s16, s16);
-extern void Load_ReadCurrent_80011208(void);
-extern void Transition_StageClearInit_8009551C(void);
-extern void Transition_LeaveStageInit_8009554C(void);
-extern void Cd_PlayXA_80011F6C(s32);
+extern s32 Load_ReadCurrent_80011208(void);
+extern int Transition_StageClearInit_8009551C(void);
+extern s32 Transition_LeaveStageInit_8009554C(void);
+extern s32 Cd_PlayXA_80011F6C(s32 track);
 extern void Transition_LeaveStageEndInit_80095668(void);
 extern void func_8013EA24(void);
 extern s32 Room_CheckTriggerZones_80010D80(s32);
 extern s32 Load_RoomStartSector_80010D04(s32);
 extern void Transition_SwapAndWipe_8007A1AC(void);
-extern void Transition_ArrivalUpdate_80095020(void);
-extern void Transition_StageStartUpdate_80095110(void);
-extern void Transition_StageClearUpdate_80095544(void);
-extern void Transition_LeaveStageUpdate_800955A4(void);
-extern void Transition_LeaveStageEnd_800956A8(void);
+extern int Transition_ArrivalUpdate_80095020(void);
+extern s32 Transition_StageStartUpdate_80095110(void);
+extern int Transition_StageClearUpdate_80095544(void);
+extern s32 Transition_LeaveStageUpdate_800955A4(void);
+extern s32 Transition_LeaveStageEnd_800956A8(void);
 extern void PutDispEnv(s32);
 extern void PutDrawEnv(s32);
 extern void DrawOTag(s32);
@@ -251,7 +251,7 @@ s32 Gfx_InitBuffers_8005D00C(void) {
 
     p0 = &D_800EC420_gameDb[0];
     p1 = &D_800EC420_gameDb[1];
-    hdr = (Game *)((u8 *)p0 - 0x10);
+    hdr = (Game *)((u8 *)p0 - offsetof(Game, db));
 
     SetDefDrawEnv(p0, 0, 0, 0x180, 0x100);
     SetDefDrawEnv(p1, 0, 0x100, 0x180, 0x100);
@@ -672,7 +672,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
 }
 
 s32 Game_PlayerInControl_8005DCA8(void) {
-    if ((u32) (D_800EC410_game.transitionReq.b - 3) < 3U) {
+    if ((D_800EC410_game.transitionReq.b - 3) < 3U) {
         if ((D_800EC2A0_player.state != 0x23) && (D_800EC2A0_player.state != 0x4A) &&
             (D_800EC2A0_player.state != 0x2D) && ((D_800EC2A0_player.stateFlags & 0xF0) != 0xE0)) {
             return 1;

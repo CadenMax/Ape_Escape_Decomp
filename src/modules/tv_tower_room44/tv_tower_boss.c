@@ -224,7 +224,12 @@ extern TVBossGroundWave D_80144570_groundWaves[];
 extern Tbl D_80143AA4_groundWaveParams[];
 extern TVBossBomb D_80144598_bomb[];
 extern u8 D_800B1CB4_ringTemplates[];
-extern u8 D_801439F4_bombBlastRings[];
+// A ring template (0x54 bytes; Effect_SpawnRings_800702E4).
+typedef struct {
+    u8 pad[0x54];
+} RingTemplate;
+
+extern RingTemplate D_801439F4_bombBlastRings[];
 extern Q D_80143260_bombScale;
 extern TVBossDrone D_80143AF0_drones[];
 extern u8 D_801438A4_droneBurstRing[];
@@ -235,7 +240,7 @@ extern u8 D_80143F05_itemDropped;
 extern u8 D_80143850_frontRing[];
 extern SVECTOR D_80143AC4_divePoints[];
 extern u8 D_80143754_shakeRing[];
-extern u8 D_801437A8_explodeRings[];
+extern RingTemplate D_801437A8_explodeRings[];
 extern u8 D_8014394C_chargeRings[];
 extern u8 D_801438F8_groundWaveRing[];
 
@@ -249,13 +254,13 @@ extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void Items_Drop_80083B78(s32, s32, s32, s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern void Sound_StopSE_80088144(s32 arg0, s32 arg1);
-extern s32 Save_ProgressByte_8009648C(s32);
+extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
+extern u32 Save_ProgressByte_8009648C(u32 idx);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Camera_Shake_80048A20(s32);
-extern void Sound_PlaySE_800878D0(s32 arg0);
+extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void *memset(void *, int, int);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
@@ -271,7 +276,7 @@ extern void Model_ProjectVerts_80016A80(TVBossActor *);
 extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
 extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
-extern void Target_Add_8007CDE8(SVECTOR *);
+extern s32 Target_Add_8007CDE8(void *target);
 extern void Collision_Remove_80072078(VECTOR *);
 extern void Target_Remove_8007CE24(SVECTOR *);
 extern s32 rsin(s32);
@@ -295,6 +300,13 @@ void TVTower_SetActorAnim_80140948(TVBossActor *obj, s32 anim);
 void TVTower_Boss_StartTakeoff_8014097C(TVBossActor *self);
 
 // ---- Models and attack shapes ---------------------------------------------
+
+// A packet cursor: one packet after another, of several kinds.
+typedef union {
+    u8 *b;
+    DR_TPAGE *tpage;
+    PolyG3 *polyG3;
+} PacketCursor;
 
 void TVTower_BindActorModel_8013D1F0(s32 idx, Obj *obj, void **animOut) {
     Header *h;
@@ -415,13 +427,13 @@ void TVTower_SpawnDebris_8013D554(SparkSrc *src) {
 void TVTower_UpdateDebris_8013D6BC(void) {
     UpdateDebrisScratch *sp = (UpdateDebrisScratch *)0x1F800000;
     TVBossDebris *p;
-    PolyG3 *prim;
+    PacketCursor prim;
     u32 *ot;
     s32 i;
     s32 v;
 
     sp->base = D_800E7980_viewMatrix;
-    prim = D_800EC410_game.prim;
+    prim.polyG3 = D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     v = 0x18;
     sp->tri[0].v[0].vx = -v;
@@ -485,24 +497,24 @@ void TVTower_UpdateDebris_8013D6BC(void) {
             gte_stszotz(&sp->otz);
 
             if ((u32)(sp->otz - 1) < 0xFFF) {
-                setlen(prim, 6);
-                prim->c0 = 0x32808080;
-                prim->c1 = 0x404040;
-                prim->c2 = 0;
-                prim->xy0 = sp->sxy[0];
-                prim->xy1 = sp->sxy[1];
-                prim->xy2 = sp->sxy[2];
-                addPrim(&ot[sp->otz], prim);
-                prim++;
+                setlen(prim.polyG3, 6);
+                prim.polyG3->c0 = 0x32808080;
+                prim.polyG3->c1 = 0x404040;
+                prim.polyG3->c2 = 0;
+                prim.polyG3->xy0 = sp->sxy[0];
+                prim.polyG3->xy1 = sp->sxy[1];
+                prim.polyG3->xy2 = sp->sxy[2];
+                addPrim(&ot[sp->otz], prim.polyG3);
+                prim.polyG3++;
             }
         }
     }
 
-    setlen(prim, 1);
-    ((DR_TPAGE *)prim)->code[0] = 0xE1000200;
-    addPrim(ot, prim);
-    prim = (PolyG3 *)((DR_TPAGE *)prim + 1);
-    D_800EC410_game.prim = prim;
+    setlen(prim.polyG3, 1);
+    prim.tpage->code[0] = 0xE1000200;
+    addPrim(ot, prim.polyG3);
+    prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+    D_800EC410_game.prim = prim.polyG3;
 }
 
 // ---- Rumble and item drop -------------------------------------------------
@@ -1233,7 +1245,7 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
                 Effect_SpawnGlow_8006EDD8(&v, 0, 0x578, 0);
                 Effect_SpawnGlow_8006EDD8(&v, 0, 0x384, 4);
                 Effect_SpawnRings_800702E4(&v, D_801439F4_bombBlastRings, 1, 6, 0);
-                Effect_SpawnRings_800702E4(&v, D_801439F4_bombBlastRings + 0x54, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&v, &D_801439F4_bombBlastRings[1], 1, 0, 0);
                 Effect_Spawn_80069918(0x109, &v);
                 Sound_PlaySE_800878D0(0x80);
                 Sound_PlaySE_800878D0(0x6C);
@@ -1610,7 +1622,7 @@ void TVTower_Boss_Camera_801402D8(void *cam) {
         e->cy = e->py - 0x17C;
     }
 
-    p = ((TVBossBomb *)&D_80144598_bomb);
+    p = D_80144598_bomb;
     if (p->state != 0) {
         v.vy = 0;
         v.vx = p->posX - e->px;
@@ -1736,9 +1748,9 @@ void TVTower_Boss_RingEffects_80140A90(TVBossActor *ent, int arg1, int arg2) {
     sp20.w = ent->dir.vz;
     dir = sp20;
     memset(&pos, 0, 8);
-    pos.x = (s16)ent->posX + ent->dir.vx / 4;
-    pos.y = (s16)ent->posY - 0xA0;
-    pos.w = (s16)ent->posZ + ent->dir.vz / 4;
+    pos.x = ent->posX + ent->dir.vx / 4;
+    pos.y = ent->posY - 0xA0;
+    pos.w = ent->posZ + ent->dir.vz / 4;
     sp20 = pos;
 
     if (ent->pitch > 0) {
@@ -2010,11 +2022,11 @@ void TVTower_Boss_Update_80140D60(void) {
             Effect_SpawnGlow_8006EDD8(&v28, 0, 0xBB8, 5);
             Effect_SpawnRings_800702E4(&v28, D_801437A8_explodeRings, 3, 0, 0);
             v28.vy = -0x1040;
-            Effect_SpawnRings_800702E4(&v28, D_801437A8_explodeRings + 0x54, 1, 6, 0);
+            Effect_SpawnRings_800702E4(&v28, &D_801437A8_explodeRings[1], 1, 6, 0);
             v28.vy = -0x129E;
-            Effect_SpawnRings_800702E4(&v28, D_801437A8_explodeRings + 0x54, 1, 0xD, 0);
+            Effect_SpawnRings_800702E4(&v28, &D_801437A8_explodeRings[1], 1, 0xD, 0);
             v28.vy = -0x13E8;
-            Effect_SpawnRings_800702E4(&v28, D_801437A8_explodeRings + 0x54, 1, 0x16, 0);
+            Effect_SpawnRings_800702E4(&v28, &D_801437A8_explodeRings[1], 1, 0x16, 0);
             { s32 k; for (k = 0x14; k >= 0; k--) {
                 v28.vx = o->posX + (((u16)RND() >> 8) - 0x80) * 4;
                 { s32 dy = (RND() >> 6) & 0x3FC; v28.vy = -0x1000 - dy; }
@@ -2079,7 +2091,7 @@ void TVTower_Boss_Update_80140D60(void) {
         }
 
         if (o->timer == 0x1E) {
-            (*(s16 *)&D_800E6A7E_zako0Status) = 1;
+            (*D_800E6A7E_zako0Status) = 1;
         }
         break;
     case 0:

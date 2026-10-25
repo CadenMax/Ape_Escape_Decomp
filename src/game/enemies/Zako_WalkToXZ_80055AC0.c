@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern void Obj_TurnToward_8005687C(Zako *arg0, s16 arg1, s16 arg2, s32 arg3, s16 arg4);
+extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
 extern void Zako_SetForwardVel_80056220(Zako *arg0, s16 arg1);
 
 s32 Zako_WalkToXZ_80055AC0(Zako *z, s32 targetX, s32 targetZ, s32 step) {

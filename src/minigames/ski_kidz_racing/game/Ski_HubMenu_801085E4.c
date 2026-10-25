@@ -58,7 +58,7 @@ extern s16 D_80140380_player1Char;
 extern s16 D_801403A0_player2Char;
 extern s32 D_80140394_padHeld;
 extern s16 D_80140430_bgmVolume;
-extern u8 *D_801403A4_curOt;
+extern u32 *D_801403A4_curOt;
 extern s16 D_801403D0_bufIdx;
 extern s16 D_8014040E_propTextCount;
 extern s16 D_801403D8_textGlyphCount;
@@ -88,33 +88,33 @@ extern void Ski_Fatal_8011F598(void);
 extern s32 Ski_Decompress_8011E748(s32 *, s32);
 extern void Ski_LoadTim_8011EC00(s32, s32, s32, s32, s32);
 extern void DrawSync(s32);
-extern void Ski_Free_8011F244(s32);
+extern void Ski_Free_8011F244(void *ptr);
 extern void SetSprt(Spr *);
 extern void SetSemiTrans(void *, s32);
 extern void SetShadeTex(Spr *, s32);
 extern void SetTile(TILE *);
 extern void SetDrawMode(Mode *, s32, s32, s32, s32);
-extern void Ski_InitMenuBackground_80104C60(s32);
+extern void Ski_InitMenuBackground_80104C60(s16 theme);
 extern void SetDispMask(s32);
 extern void Ski_ResetOTs_80123760(void);
 extern void Ski_StopAllSE_8011F424(void);
 extern void VSync(s32);
 extern void Ski_StartLoopSE_80112354(void);
-extern void Ski_PlayBGM_8011E9FC(s32);
+extern void Ski_PlayBGM_8011E9FC(s16 bgm);
 extern void Ski_UpdatePads_8011F930(void);
-extern void Ski_StartFrame_8011FADC(s32);
+extern void Ski_StartFrame_8011FADC(s16 stick);
 extern void Ski_DrawMenuBackground_80105118(void);
-extern void AddPrim(u8 *, void *);
-extern void Ski_PlaySE_8011F2E0(s32);
+extern void AddPrim(u32 *, void *);
+extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
     s16 x0;
-    u8 *t;
+    u32 *t;
     Glyph *g;
 
     x0 = x;
-    t = D_801403A4_curOt + 0x10F8;
+    t = D_801403A4_curOt + 0x43E;
 
     for (;;) {
         c = *str++;
@@ -231,7 +231,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         p = (s32 *)Ski_Decompress_8011E748(p, 0);
         Ski_LoadTim_8011EC00((s32)p, -1, -1, -1, -1);
         DrawSync(0);
-        Ski_Free_8011F244((s32)p);
+        Ski_Free_8011F244(p);
     }
 
     cur = sel;
@@ -307,9 +307,9 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         Ski_UpdatePads_8011F930();
         Ski_StartFrame_8011FADC(1);
         Ski_DrawMenuBackground_80105118();
-        AddPrim(D_801403A4_curOt + 4, &sa[D_801403D0_bufIdx]);
-        AddPrim(D_801403A4_curOt + 4, &tb[D_801403D0_bufIdx]);
-        AddPrim(D_801403A4_curOt + 4, &mc[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 1, &sa[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 1, &tb[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 1, &mc[D_801403D0_bufIdx]);
 
         if (mode == 0) {
             i = 0x11;
@@ -339,11 +339,11 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
             se[D_801403D0_bufIdx][j].x = 0xD3 - d;
             se[D_801403D0_bufIdx][j].y = (s16)(y + 0x57) - d;
             sd[D_801403D0_bufIdx][j].clut = clut;
-            AddPrim(D_801403A4_curOt + 4, &sd[D_801403D0_bufIdx][j]);
-            AddPrim(D_801403A4_curOt + 4, &se[D_801403D0_bufIdx][j]);
+            AddPrim(D_801403A4_curOt + 1, &sd[D_801403D0_bufIdx][j]);
+            AddPrim(D_801403A4_curOt + 1, &se[D_801403D0_bufIdx][j]);
         }
 
-        AddPrim(D_801403A4_curOt + 4, &mf[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 1, &mf[D_801403D0_bufIdx]);
 
         if (scroll >= 0) {
             h2 = D_801384B4_menuScrollCurve[scroll];
@@ -394,9 +394,9 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         s->u = e->u;
         s->v = e->v;
         SetDrawMode(&mm[D_801403D0_bufIdx][0], 0, 0, e->tp + 0xA, 0);
-        AddPrim(D_801403A4_curOt + 0x10F8, s);
-        AddPrim(D_801403A4_curOt + 0x10F8, tl);
-        AddPrim(D_801403A4_curOt + 0x10F8, &mm[D_801403D0_bufIdx][0]);
+        AddPrim(D_801403A4_curOt + 0x43E, s);
+        AddPrim(D_801403A4_curOt + 0x43E, tl);
+        AddPrim(D_801403A4_curOt + 0x43E, &mm[D_801403D0_bufIdx][0]);
     
         s = &sg[D_801403D0_bufIdx][1];
         tl = &th[D_801403D0_bufIdx][1];
@@ -412,9 +412,9 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         s->u = e->u;
         s->v = e->v;
         SetDrawMode(&mm[D_801403D0_bufIdx][1], 0, 0, e->tp + 0xA, 0);
-        AddPrim(D_801403A4_curOt + 0x10F8, s);
-        AddPrim(D_801403A4_curOt + 0x10F8, tl);
-        AddPrim(D_801403A4_curOt + 0x10F8, &mm[D_801403D0_bufIdx][1]);
+        AddPrim(D_801403A4_curOt + 0x43E, s);
+        AddPrim(D_801403A4_curOt + 0x43E, tl);
+        AddPrim(D_801403A4_curOt + 0x43E, &mm[D_801403D0_bufIdx][1]);
     
         s = &sg[D_801403D0_bufIdx][2];
         tl = &th[D_801403D0_bufIdx][2];
@@ -430,9 +430,9 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         s->u = e->u;
         s->v = e->v;
         SetDrawMode(&mm[D_801403D0_bufIdx][2], 0, 0, e->tp + 0xA, 0);
-        AddPrim(D_801403A4_curOt + 0x10F8, s);
-        AddPrim(D_801403A4_curOt + 0x10F8, tl);
-        AddPrim(D_801403A4_curOt + 0x10F8, &mm[D_801403D0_bufIdx][2]);
+        AddPrim(D_801403A4_curOt + 0x43E, s);
+        AddPrim(D_801403A4_curOt + 0x43E, tl);
+        AddPrim(D_801403A4_curOt + 0x43E, &mm[D_801403D0_bufIdx][2]);
     
         D_8014040E_propTextCount = 0;
         D_801403D8_textGlyphCount = 0;
@@ -444,17 +444,17 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
                 }
             }
 
-            AddPrim(D_801403A4_curOt + 0x10F8, &sn[0][D_801403D0_bufIdx]);
+            AddPrim(D_801403A4_curOt + 0x43E, &sn[0][D_801403D0_bufIdx]);
             text(0xEC, 0xE8, D_80139948_gridLabels[i], D_80140366_textClut + 3);
             text(0xEC, 0xDC, D_8013995C_courseNames[D_8014043A_course], D_80140366_textClut + 5);
         } else {
-            AddPrim(D_801403A4_curOt + 0x10F8, &sn[0][D_801403D0_bufIdx]);
-            AddPrim(D_801403A4_curOt + 0x10F8, &sn[1][D_801403D0_bufIdx]);
+            AddPrim(D_801403A4_curOt + 0x43E, &sn[0][D_801403D0_bufIdx]);
+            AddPrim(D_801403A4_curOt + 0x43E, &sn[1][D_801403D0_bufIdx]);
             text(0xEE, 0xD6, D_801402BC_vsStr, D_80140366_textClut);
             text(0xD4, 0xEC, D_8013995C_courseNames[D_8014043A_course], D_80140366_textClut + 5);
         }
 
-        AddPrim(D_801403A4_curOt + 0x10F8, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 0x43E, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
 
         if (timer == 0) {
             if (D_80140434_padPressed & 0x860) {
