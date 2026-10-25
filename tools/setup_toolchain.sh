@@ -26,6 +26,17 @@ SPIMDISASM_VER=1.42.2
 RABBITIZER_VER=1.16.2
 PSYQ41_SHA1=866836bdfd1752ccbd07405ebaa904fc92ebc0c1
 
+# the host tools the source builds below need; say which is missing up front,
+# since a failing configure only writes its reason to a log
+missing=""
+for t in git curl python3 make cc c++ m4 xz tar perl; do
+    command -v "$t" >/dev/null 2>&1 || missing="$missing $t"
+done
+if [ -n "$missing" ]; then
+    echo "error: missing host tools:$missing (see the README's 'Install the basics')" >&2
+    exit 1
+fi
+
 # --- GCC PSX (cc1 + cpp): both versions are selected by audited assignments ---
 for ver in 2.8.1 2.7.2; do
     [ -x "gcc-$ver-psx/cc1" ] && continue

@@ -62,7 +62,7 @@ You need macOS or Linux (Linux is less tested), and your own copy of the game.
 **1. Install the basics**
 
 - macOS: `xcode-select --install`
-- Debian/Ubuntu: `sudo apt install git curl python3 build-essential zlib1g-dev xz-utils`
+- Debian/Ubuntu: `sudo apt install git curl python3 build-essential zlib1g-dev xz-utils m4`
 
 **2. Get the code**
 
