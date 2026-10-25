@@ -36,14 +36,18 @@ if [ -n "$missing" ]; then
     echo "error: missing host tools:$missing (see the README's 'Install the basics')" >&2
     exit 1
 fi
-# decompals/old-gcc ships the old compilers for macOS and for x86-64 Linux only
-if [ "$(uname -s)" = Linux ] && [ "$(uname -m)" != x86_64 ]; then
-    if ! ( [ -e /proc/sys/fs/binfmt_misc/rosetta ] || ls /proc/sys/fs/binfmt_misc 2>/dev/null | grep -qi 'x86.64\|qemu-x86_64' ); then
-        echo "error: the PSX compilers are x86-64 Linux binaries and this is $(uname -m) Linux;" >&2
-        echo "       enable x86-64 emulation first (qemu-user-static + binfmt, or Rosetta in a VM)" >&2
-        exit 1
-    fi
-fi
+# decompals/old-gcc ships the old compilers for macOS and, on Linux, as static
+# 32-bit x86 (i386) binaries: any x86-64 Linux runs them, an ARM one needs i386
+# emulation (Rosetta only translates x86-64, so it is not enough)
+case "$(uname -s)/$(uname -m)" in
+    Linux/x86_64|Linux/i?86|Darwin/*) ;;
+    Linux/*)
+        if ! ls /proc/sys/fs/binfmt_misc 2>/dev/null | grep -q 'qemu-i386'; then
+            echo "error: the PSX compilers are 32-bit x86 Linux binaries and this is $(uname -m) Linux;" >&2
+            echo "       install i386 emulation first (Debian/Ubuntu: sudo apt install qemu-user-static)" >&2
+            exit 1
+        fi ;;
+esac
 
 # --- GCC PSX (cc1 + cpp): both versions are selected by audited assignments ---
 for ver in 2.8.1 2.7.2; do
