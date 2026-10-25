@@ -57,7 +57,8 @@ Spotted a wrong name or comment? Please open an issue with what you saw.
 
 ## Build it
 
-You need macOS or Linux (Linux is less tested), and your own copy of the game.
+You need macOS or Linux, and your own copy of the game. On Linux the old compilers are 32-bit x86 programs:
+any x86-64 Linux runs them; on ARM Linux, install `qemu-user-static` first.
 
 **1. Install the basics**
 
