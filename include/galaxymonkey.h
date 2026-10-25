@@ -106,7 +106,7 @@ typedef struct GalaxyPlayState {
     GalaxyWaveCmd *pc;      // 0x00 wave script position (GalaxyMonkey_RunWaveScript_8013B570)
     s16 spawnDirX;          // 0x04 dir.vx / dir.vy given to new enemies (script b / c << 6; alias D_8013F424 as a word)
     s16 spawnDirY;          // 0x06 0x1000 at reset
-    s16 unk08;              // 0x08
+    s16 unk08;              // 0x08 set 0 by GalaxyMonkey_ResetWaveScript_8013B4F4; nothing reads it
     s16 unk0A;
     s32 wait;               // 0x0C script wait counter
     s32 level;              // 0x10 level counter (alias D_8013F430_level): enemy slots level / 10 + 2, enemy shots level * 32 / 100
@@ -217,7 +217,7 @@ typedef struct GalaxyPointer {
 // D_8013FD98_gameOverState (GalaxyMonkey_GameOver_8013E754), 8 bytes.
 typedef struct GalaxyGameOver {
     s16 timer;              // 0x0 frames since game over: "GAME OVER" slides in
-    s16 unk2;               // 0x2
+    s16 unk2;               // 0x2 set 0 by GalaxyMonkey_ResetGameOver_8013E738; nothing reads it
     s32 loopHandle;         // 0x4 handle of the looped SE 0x50 from Sound_PlayLooped_800879B8 (GalaxyMonkey_GameOver_8013E754), -1 = none;
                                 //     runtime: 2 through the whole game-over screen, never the SE id (evidence/exp-galaxy-gameover-loop.json.gz)
 } GalaxyGameOver;

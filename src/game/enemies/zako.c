@@ -126,7 +126,6 @@ extern s8 D_800E78AF_zakoWeight;
 extern KnockbackKind D_800AF410_knockbackTable[];
 extern s8 D_800E78A8_zakoLife;
 extern s8 D_800E78A2_zakoGenTrigger;
-extern s8 D_800E78A3;
 extern void (*D_800AF654_zakoGenHandlers[])(void);
 extern void (*D_800AF430_zakoHandlers[])(Zako *);
 
@@ -1344,9 +1343,9 @@ void Zako_TriggerGenerator_80052D0C(s8 trigger) {
     D_800E78A2_zakoGenTrigger = trigger;
 }
 
-// sets D_800E78A3 (D_800E7890_zakoCtl+0x13); no callers
+// sets D_800E7890_zakoCtl.unk13; no callers
 void Unused_SetZakoCtl13_80052D18(s8 value) {
-    D_800E78A3 = value;
+    D_800E7890_zakoCtl.unk13 = value;
 }
 
 s32 Zako_GetHomeBySpawn_80052D24(s32 spawn, Vec3s32 *out) {

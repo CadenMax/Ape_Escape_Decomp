@@ -124,7 +124,7 @@ extern s8 D_800EC392_heldGadget;
 extern Gadgets D_800F51E0_gadgets;
 extern Monkey D_800E55C0_monkeys[8];
 extern s16 D_800B38B0_briefingStageByKind[];
-extern s16 D_800B38D0[];
+extern s16 D_800B38D0[]; // s16 table (0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 5, ...; 36 entries up to D_800B3918_stageFirstRoom) read only by Unused_GetTableB38D0_80097710, which has no caller
 extern s16 D_800B3918_stageFirstRoom[];
 extern s16 D_800B395C_trainingRooms[];
 extern u16 D_800B396C_demoMonkeyCounts[];
@@ -132,7 +132,6 @@ extern s16 D_800B3978_entryShowsHud;
 extern s16 D_800B397A_trainingReturnPadRepeat;
 extern s16 D_800B397C_trainingReturnRoom;
 extern u8 D_800B3980_trainingBits[];
-extern s32 D_801544CC;
 
 extern void Save_ClearCoins_80084990(void);
 extern u16 Save_CountCoins_80084AD4(void);

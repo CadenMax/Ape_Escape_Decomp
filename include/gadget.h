@@ -6,7 +6,7 @@
 // new gadget, so the per-gadget views overlap in `u`. Gadget ids: 0 Stun Club, 1 Time Net,
 // 2 Monkey Radar, 3 Slingshot, 4 Dash Hoop, 5 Magic Punch, 6 Propeller, 7 RC Car.
 // Several fields are also reached through absolute aliases, which stay as they are:
-// D_800F51E4 = the start of u (u.dashHoop.dashing, u.slingshot.forkR, u.stunClub.mat), D_800F51E6_punchReach = u.magicPunch.reach, D_800F51E8 = u.dashHoop.charge,
+// D_800F51E6_punchReach = u.magicPunch.reach,
 // D_800F51EC_slingForkL/F4 = u.slingshot.forkL/pouch, D_800F5204_slingPouchSet = u.slingshot.pouchSet,
 // D_800F5224_clubSpinHold = u.stunClub.spinHold, D_800F5234_captureTimer = captureTimer, D_800F5240_netPosX = netPos.vx,
 // D_800F526B_gadgetButtonCross = buttons[3], D_800F527C_ammoPanelIn = ammoPanelIn, D_800F5281_slingAmmoFlash = slingAmmoFlash,

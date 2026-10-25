@@ -17,12 +17,9 @@
 
 extern u8 D_80136CF8_noticeLoadList[];
 extern s16 D_80136CF0_page;
-extern s16 D_801391BA;
 extern s16 D_80136CF4_fadeLevel;
 extern RECT D_80136CE0_clearRect;
-extern s16 D_8013AF7E;
 extern s16 D_80136CF2_fadeState;
-extern s16 D_8013AF90;
 extern u8 *D_800EC414_gamePrim;
 extern char D_80136D18_noticeWords[][0x20];
 extern u8 D_80136D08_pictureLoadList[];

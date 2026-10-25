@@ -8,7 +8,7 @@
 // The Load_* functions keep their file-list cursor in the same block.
 // Several fields are also reached through absolute aliases, which stay as they are:
 // D_800E3958_cdLoadPhase = loadPhase, D_800E3960_cdSeekSector = seekSector, D_800E3974_cdLoadRoom = room,
-// D_800E3978 = unk28, D_800E3994_cdResult = result, D_800E39A4_cdLoadEnd = loadEnd.
+// D_800E3994_cdResult = result, D_800E39A4_cdLoadEnd = loadEnd.
 // Evidence: docs/engine.md.
 
 // One entry of a load list (D_800A7200_loadTables, D_800A8290_rooms[n].files):
@@ -43,7 +43,7 @@ typedef struct CdManager {
     LoadEntry *list;        // 0x1C load list being read
     s32 listIdx;            // 0x20 entry being read (Load_Poll_800116C0 advances it)
     s32 room;               // 0x24 room whose list is loading, -1 for a table or caller list (alias D_800E3974_cdLoadRoom)
-    s32 unk28;              // 0x28 cleared by Load_StartTable_80011104 (alias D_800E3978)
+    s32 unk28;              // 0x28 cleared by Load_StartTable_80011104; nothing reads it
     s32 ticks;              // 0x2C Cd_Manage call count: it runs Cd_XAManage on every 5th; XAManage reads the status on every 10th
     s32 xaSector;           // 0x30 XA: current sector (CdlGetlocP), start sector at Cd_PlayXA_80011F6C
     s32 wait;               // 0x34 Cd_XAManage_80012110 calls (every 5th Cd_Manage tick) before it polls again (2 or 0x14 after a command)

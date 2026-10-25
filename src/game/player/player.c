@@ -290,7 +290,6 @@ extern s32 D_800EC2D4_playerMoveY;
 extern u8 D_800E69D6_camSlingshotAim;
 extern unsigned short D_800EC3D8_playerArea;
 extern u32 D_800EC2F0_playerContact;
-extern short D_800F51E4;
 extern KakeruParams D_800EC0D0_kakeruParams;
 extern int (*D_800B03DC_playerCond25)(void);
 extern s32 D_800EC0DC_jump2;
@@ -2838,9 +2837,9 @@ s32 PlayerCond_NoCookies_80065B80(void) {
     return ret;
 }
 
-// Player condition 66: D_800F51E4 (D_800F51E0_gadgets.u.dashHoop.dashing) == 1, the Dash Hoop's dashing flag (cleared by PlayerAct_Jump, Player_Draw, Player_Update, Player_SetMode, Gadget_Switch and DashHoop_Update). Hoop list: 2/3/5 -> 0x8D on it, 0x8D -> 5 on its negation.
+// Player condition 66: D_800F51E0_gadgets.u.dashHoop.dashing == 1, the Dash Hoop's dashing flag (cleared by PlayerAct_Jump, Player_Draw, Player_Update, Player_SetMode, Gadget_Switch and DashHoop_Update). Hoop list: 2/3/5 -> 0x8D on it, 0x8D -> 5 on its negation.
 int PlayerCond_HoopDashing_80065BB4(void) {
-    return D_800F51E4 == 1;
+    return D_800F51E0_gadgets.u.dashHoop.dashing == 1;
 }
 
 // Player condition 30: the state's animation has passed its end (animFrame +0x5C, plus 1 while animFrac > 0,

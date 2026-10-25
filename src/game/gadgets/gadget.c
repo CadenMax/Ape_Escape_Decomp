@@ -18,7 +18,7 @@
 typedef struct PunchScratch {
     u8 pad0[0x28];
     MATRIX m;
-    s32 unk48;
+    PlayerAnimState *states;    // 0x48 Player_Update's scratch state table (PlayerScratch.states in player.c)
 } PunchScratch;
 
 // A 3 x s16 vector: Slingshot_Fire's aim vectors are 6 bytes on the stack, not an 8-byte SVECTOR
@@ -118,7 +118,6 @@ extern s8 D_800EC392_heldGadget;
 extern s16 D_800EC3A0_playerFlyTimer;
 extern Gadgets D_800F51E0_gadgets;
 extern s16 D_800F51E6_punchReach;
-extern s32 D_800F51E8;
 extern s16 D_800F5234_captureTimer;
 extern s8 D_800F526B_gadgetButtonCross;
 extern u8 D_800F5283_gadgetShown;
@@ -134,8 +133,8 @@ extern HudPanels D_800F4E70_hudPanels;
 extern s32 D_800F4E90_hudPanelFlags;
 extern IdleAnimBuf *D_800B4E30_idleAnim;
 extern void (*D_800B4E90_tankIdleCb)(s32);
-extern SVECTOR D_800A5FD0;
-extern s32 D_800F4EF4;
+extern SVECTOR D_800A5FD0; // (0, 0, -0x200, 0), copied by MagicPunch_Update_8007A574 into a local it never reads
+extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
 extern MATRIX D_800F4810_poseMat1;
 extern PoseMatTranslations D_800F47F0_poseMats;
 extern MATRIX D_800E7980_viewMatrix;
@@ -379,7 +378,7 @@ void MagicPunch_Update_8007A574(void) {
 
     // sv is never read, but the original performs this copy; needed for the byte match
     sv = D_800A5FD0;
-    sc->unk48 = D_800F4EF4;
+    sc->states = D_800F4EA0_playerAnimSets[5].states;
 
     pa = &D_800F51E0_gadgets;
     st = pa->u.magicPunch.state;
@@ -672,7 +671,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         break;
     case 6:
         if (b != 6) {
-            D_800F51E8 = 0;
+            D_800F51E0_gadgets.u.propeller.playing = 0;
         }
         break;
     case 3:

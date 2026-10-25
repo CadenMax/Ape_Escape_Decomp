@@ -111,7 +111,6 @@ extern u8 D_800A7D00_room46FilesAlt[];
 extern void *D_800A84C0_room46FilesPtr;
 extern CdManager D_800E3950_cd;
 extern LoadEntry D_800A7200_loadTables[];
-extern s32 D_800E3978;
 extern u8 D_800A85FC_firstFileRooms[];
 extern s16 D_800A8608_nowLoadingTables[];
 extern s32 D_800A85EC_strNowLoading;
@@ -370,7 +369,7 @@ s32 Load_StartTable_80011104(s32 kind, s32 n) {
         D_800E3950_cd.room = n;
     }
 
-    D_800E3978 = 0;
+    D_800E3950_cd.unk28 = 0;
     Cd_ReadFile_800112E4(file, dest);
     return 0;
 }

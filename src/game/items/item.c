@@ -63,7 +63,7 @@ extern char D_800A6240_strItemSightOverflow[];
 extern u8 D_800B2970_lifeDropCooldown;
 extern u8 D_800B2971_itemsSpawningRoom;
 extern u8 D_800B2972_coinRiseTimer;
-extern u8 D_800BF375;
+extern u8 D_800BF375; // set 0 by Items_SpawnRoom_80083540; nothing reads it
 extern u8 D_800BF3B8_dropTable; // an index into D_800B2962_dropTables, not a table
 extern u8 D_800B29E0_stageDropTable[];
 extern u8 D_800B2962_dropTables[][5][5];

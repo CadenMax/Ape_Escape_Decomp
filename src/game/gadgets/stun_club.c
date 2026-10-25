@@ -14,7 +14,6 @@ extern GadgetModel D_800EC120_gadgetModels[];
 extern MATRIX D_800E9F00_gadgetBoneMat[];
 extern MATRIX D_800F49D0_gadgetPoseMat;
 extern s32 D_800E7DC0_projVerts[];
-extern MATRIX D_800F51E4;
 
 void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s32 stretch);
 extern void SetRotMatrix(MATRIX *);
@@ -175,7 +174,7 @@ void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s32 stretch) {
     Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, p);
 
     if (poseMat != 0) {
-        CompMatrix(poseMat, &clubMtx, &D_800F51E4);
+        CompMatrix(poseMat, &clubMtx, &D_800F51E0_gadgets.u.stunClub.mat);
     }
 
     CompMatrix(mtx, &clubMtx, &clubMtx);

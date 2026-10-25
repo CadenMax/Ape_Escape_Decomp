@@ -28,8 +28,8 @@ typedef struct CardHeader {
     u8 pocketId[4];         // 0x52 PocketStation id "CRD0": in the memory-card file header format "CRD0" marks a save with no
                             //      PocketStation application ("MCX0"/"MCX1" mark one); the 86% save holds it
     u8 apIconCount[2];      // 0x56 PocketStation AP icon count (0)
-    s32 unk58;              // 0x58 zeroed
-    s32 unk5C;              // 0x5C zeroed
+    s32 reserved58;         // 0x58 zeroed (Card_BuildHeader_8001088C); inside Sony's reserve[28] (0x44-0x5F, "don't use"), Psy-Q sample CARDCONF/CARD.H
+    s32 reserved5C;         // 0x5C zeroed; same reserved area
     CardClut clut;          // 0x60 icon CLUT (D_800A6B90_cardIconClut)
     CardIcon icon[2];       // 0x80 icon frames (D_800A6BB0_cardIconFrame1, D_800A6C30_cardIconFrame2)
 } CardHeader;

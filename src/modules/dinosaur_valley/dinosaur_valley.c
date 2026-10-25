@@ -119,7 +119,7 @@ extern u16 D_800AE9D0_rand1;
 extern u8 D_80141064_type04SmashChunks[];
 extern u8 D_800B1DB0_ringTemplate3[];
 extern s32 D_80141154_type04SmashPending;
-extern s32 D_80141150;
+extern s32 D_80141150; // set 0 by ZakoAI_Type04_Init_8013D95C; nothing reads it
 extern s32 D_80141158_type01BombHit;
 extern s32 D_80141160_type01StopAngle;
 extern VECTOR D_80141168_type01BodyBox;

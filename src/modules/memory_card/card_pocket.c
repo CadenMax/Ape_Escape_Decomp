@@ -124,7 +124,7 @@ extern s16 D_8013AF90_fadeLevel;
 extern s32 D_8013F2C8_downloadStartTime;
 extern s32 D_800E1A50_cardFilePocketCounts[];
 extern UnkStruct8013E1A8 *D_800E394C_cardPocketImage;
-extern s16 D_8013F620;
+extern s16 D_8013F620; // set 0 by CardMenu_PocketSetState_8013CD3C; nothing reads it
 extern s16 D_8013F62C_countDeltas[];
 extern s16 D_8013F644_countStart[];
 extern s32 D_8013F2C4_countAnimFrame;

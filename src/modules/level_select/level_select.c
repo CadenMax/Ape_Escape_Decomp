@@ -186,11 +186,11 @@ typedef struct {
 } DrawDotsDrawBuf;
 
 extern RECT D_801389B0_clearRect; // {0, 0, 384, 512}
-extern Unk16 D_801389B8;
+extern Unk16 D_801389B8; // 16 bytes (words 0x4000, 0x4000, 0x4000, 0) copied by LevelSelect_Main_8013606C into a local it never reads
 extern TextState D_80139CD0_textCursor;
 extern RoomGridView D_800EC060_roomGrid;
 extern u8 D_80139B80_loadList[];
-extern s32 D_80139BA0;
+extern s32 D_80139BA0; // set 0 by LevelSelect_Main_8013606C; nothing reads it
 extern s32 D_80139BA4_selEra;
 extern s32 D_80139BA8_selRoom;
 extern s32 D_80139BAC_selStage;

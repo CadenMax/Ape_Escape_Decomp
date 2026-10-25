@@ -403,8 +403,8 @@ s32 Card_BuildHeader_8001088C(void) {
     D_800E1940_cardFile.hdr.pocketId[3] = 0x30;
     D_800E1940_cardFile.hdr.apIconCount[0] = 0;
     D_800E1940_cardFile.hdr.apIconCount[1] = 0;
-    D_800E1940_cardFile.hdr.unk58 = 0;
-    D_800E1940_cardFile.hdr.unk5C = 0;
+    D_800E1940_cardFile.hdr.reserved58 = 0;
+    D_800E1940_cardFile.hdr.reserved5C = 0;
     D_800E1940_cardFile.hdr.clut = D_800A6B90_cardIconClut;
     D_800E1940_cardFile.hdr.icon[0] = D_800A6BB0_cardIconFrame1;
     D_800E1A40_cardFileIconFrame2 = D_800A6C30_cardIconFrame2;

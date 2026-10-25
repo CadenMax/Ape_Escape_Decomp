@@ -30,8 +30,8 @@ typedef struct Hdr {
 
 extern u8 D_80155940_terrainFogColors[128][256];
 extern u8 D_80177E00_cellShadeColors[64][4];
-extern Col D_801386DC[];
-extern u32 D_80140488;
+extern Col D_801386DC[]; // per course, 0x12 bytes each; only r/g/b (+0xC) are read, to build D_80140488
+extern u32 D_80140488; // 0x40000000 | the course's B << 16 | G << 8 | R (D_801386DC); nothing reads it
 extern u8 *D_80140440_courseData;
 extern u8 *D_8014047C_cellIndex;
 extern u8 *D_80140494_cellGrid;
@@ -45,7 +45,7 @@ extern u16 D_801404A4_courseNodeTotal;
 extern s16 *D_801404A0_camPoints;
 extern u16 D_80140472_courseNodeCount;
 extern u16 D_80140470_gateCount;
-extern u16 D_8014049C;
+extern u16 D_8014049C; // the course header's +0xE (Hdr.unkE); nothing reads it
 extern s16 *D_80140474_gates;
 extern s16 D_80173DD0_gridX[];
 extern s16 D_80173DF0_gridZ[];

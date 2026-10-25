@@ -155,7 +155,7 @@ extern RingTemplate D_800B1D08_ringTemplate1;
 extern u8 D_800B1FFC_explosionDisc[];
 extern s32 D_800B1CB4_ringTemplates;
 extern WaterEffect D_800BAE38_playerEffect;
-extern s32 D_800BAE30;
+extern s32 D_800BAE30; // set 0 by Player_ResetEffects_8006B83C; nothing reads it
 extern s16 D_800B4E50_waterSurfaceY;
 extern u16 D_800BAE3C_waterEffectSurfaceY;
 extern u8 D_800BAE3B_playerInWater;

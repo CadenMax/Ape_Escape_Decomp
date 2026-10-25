@@ -38,7 +38,7 @@ typedef struct TVBossActor {
     u16 pad5E;
     SVECTOR dir;            // 0x60 facing ((0x1000, 0, 0) at Init); .vy = sin(pitch)
     u8 pad68[8];
-    u8 unk70;               // 0x70 read only as part of the word test (word & 0xFF00FF00) != 0x900 (state 9 with turning 0 skips the turn)
+    u8 unk70;               // 0x70 never read or stored by name: the word test (word & 0xFF00FF00) != 0x900 (state 9 with turning 0 skips the turn) masks this byte out
     u8 state;               // 0x71 docs/tv-tower.md "States" (0 landed ... 23 exploding)
     u8 divePoint;           // 0x72 index into D_80143AC4_divePoints picked for the dive (state 9 -> 10)
     u8 turning;             // 0x73 1 while still turning toward lookAt; cleared once dir is within 2 * turnRate of it

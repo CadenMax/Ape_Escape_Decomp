@@ -97,8 +97,8 @@ extern void StopCallback(void);
 
 extern volatile u16 D_80140502_vsyncFlags;
 extern s32 D_801404E0_prevVSyncCallback;
-extern s16 D_80140506;
-extern s16 D_80140504;
+extern s16 D_80140506; // set 0 here; nothing reads it
+extern s16 D_80140504; // set 0 here; nothing reads it
 extern s16 D_801404E4_vsyncCount;
 extern u16 D_8014040C_options;
 extern s16 D_80140438_frameCount;

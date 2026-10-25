@@ -192,15 +192,15 @@ extern s32 D_8013AFA0_carouselAngle;
 extern s32 D_800E5548_padRepeat;
 extern s16 D_8013AF78_fileListMode;
 extern s16 D_8013AF7C_choosingSlot;
-extern s16 D_8013AF88;
-extern s16 D_8013AF8A;
+extern s16 D_8013AF88; // set 0 by CardMenu_RunFileScreen_8013758C; nothing reads it
+extern s16 D_8013AF8A; // set 0 by CardMenu_RunFileScreen_8013758C; nothing reads it
 extern s16 D_8013AF82_yesNoCursor;
 extern s16 D_8013AF84_formatDelay;
 extern s16 D_8013B010_actionEnabled[];
 extern DrawSlotInfoEntry D_8013B238_slotInfo[];
 extern CardFile D_800E1940_cardFile;
 extern u8 D_8013B040_digitGlyphs[];
-extern s16 D_8013AF80;
+extern s16 D_8013AF80; // 5 in the module's data, never written; passed as CardMenu_SetState_8013784C(0x10, ...)'s fileListMode, which state 0x10 does not use
 extern s16 D_800E3944_cardOp;
 extern s16 D_8013AF8C_unformatted;
 extern s16 D_800E3946_cardSlot;

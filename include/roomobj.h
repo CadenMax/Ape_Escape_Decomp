@@ -154,7 +154,7 @@ typedef struct MessageObjs {
     MessageObjModel models[2]; // 0x004
     MessageObjEntry entries[4]; // 0x0E4
     s32 text;               // 0x144 0x800-byte text buffer (Mem_Smalloc_8008C17C), freed by MessageObj_FreeText_80071614
-    u8 unk148;              // 0x148
+    u8 unk148;              // 0x148 no store by name; MessageObj_DrawAll_80071A58's word test ((word & 0xFFFF00) == 0x10100) masks this byte out
     u8 readState;           // 0x149 0 idle, 1 text loading, 2 text shown (MessageObj_IsReadDone_8007165C)
     u8 textLoaded;          // 0x14A the CD read's done flag (Cd_Queue_80012360's last argument in MessageObj_Activate_80071814)
     u8 unk14B;              // 0x14B

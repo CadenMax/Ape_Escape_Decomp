@@ -1,8 +1,8 @@
 #include "ctx.h"
 
-extern s16 D_80135DE2;
+extern s16 D_80135DE2; // set 0 here; nothing reads it
 extern s16 D_80135DE6_orbitYawStep;
-extern s16 D_80135DE4;
+extern s16 D_80135DE4; // set 0 here; nothing reads it
 extern s16 D_80135D44_camRotZ;
 extern s16 D_80135D42_camRotY;
 extern s16 D_80135D40_camRot;

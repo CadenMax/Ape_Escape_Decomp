@@ -117,7 +117,7 @@ typedef struct Boxer {
     s16 damageBuildup;      // 0x32A +h*16 per hit while not down, decays while up, +bonus at the knock-down, drains while down (get up below 0)
     s16 knockdownBuildup;   // 0x32C damageBuildup at the knock-down; picks fall anim 4 (< 0x4268) or 5 (Boxing_UpdateDowned_8010559C)
     s16 knockdowns;         // 0x32E +1 per knock-down
-    s16 unk330;             // 0x330
+    s16 unk330;             // 0x330 set 0 by Boxing_ResetBoxerState_80104DC8; nothing reads it
     u8 pad332[2];
     s32 downAnimClock;             // 0x334 0 at a knock-down, += clamp(damageBuildup >> 9, 8, 0x40) per frame while down (Boxing_UpdateBoxer_80108468), read only as the frame of anim 2 (downAnimClock * 1.5)
     s16 unk338;             // 0x338 fallVelX-blowPose4Z: the knock-down fall, set from the blow's direction (Boxing_UpdateBoxers_80108668) and run by Boxing_UpdateDowned_8010559C
@@ -143,7 +143,7 @@ typedef struct Boxer {
     s16 unk360;             // 0x360
     s16 fallAngle;          // 0x362 Boxing_Atan2_80110B90 of the knock-down blow (vx, |vz|); pose[0].vy (root rotation) eases toward it while down, and Boxing_UpdateBoxer_80108468 passes it to Boxing_PoseFromAnim_8010A720 as the angle
     s16 pose23VelY;                 // 0x364 moves pose[2].vy / pose[3].vy during the fall (+0x20 per frame, bounce when their sum < -0x1F); also feeds pose[4].vx and pose8VelZ/pose9VelZ; too many consumers for a pose-component name
-    s16 unk366;             // 0x366
+    s16 unk366;             // 0x366 -(c * 4400) / 256 in the knockdown setup of Boxing_UpdateBoxers_80108668 (next to pose23VelY's -(c * 4000) / 256); nothing reads it
     s16 blowPose4Z;                 // 0x368 blow angle * c / 2 at the knock-down, decays 1/32, pose[4].vz = angdiff(0, blowPose4Z) >> 4
     s16 gloveGapSum;            // 0x36A += hypot(stick target - glove offset) >> 12 per glove per frame (damped when the glove is further out than its target), -2 per frame, clamped 0..0x6000, doubled at a knock-down
     s16 gloveGapLevel;          // 0x36C (gloveGapSum - 0x1000) >> 8, doubled-minus-0x10 above 0x10, 0 below; divides the get-up drain and maxHealth regen, picks the KO-win script (0 / > 0 / >= 0x21)

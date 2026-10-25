@@ -55,7 +55,7 @@ typedef struct SkiRacer {
     s16 groundSlope0;                  // 0x40 cell-average height minus the height sampled along heading - angleSmooth0, eased 1/8 (groundSlope1: heading - angleSmooth1, groundSlopeAcross: heading + 0x100, sideways); render record +0x24..+0x28 feed the pose (func_8011028C)
     s16 groundSlope1;              // 0x42
     s16 groundSlopeAcross;              // 0x44
-    s16 unk46;              // 0x46
+    s16 unk46;              // 0x46 set 0 by Ski_ResetRacer_80111B78; nothing reads it
     s16 lateralVel;                  // 0x48 += lateral velocity across both skis (0x1000 dead zone) >> 4, decays 1/8, clamp +-0x2000; the CPU corrects its turn by it (Ski_CpuSetTargets_8010CD7C); render record +0x2A
     s16 wallHitTimer;       // 0x4A 0x40 after a wall collision, -1 per frame; walls tested again below 0x3D, hit SE 0x11 only below 0x30; fades both pushes while >= 0x1F
     s16 bumpTimer;          // 0x4C 8 after a racer-racer bump, counts down; no bump sound or push while set

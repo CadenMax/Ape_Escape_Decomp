@@ -5,7 +5,7 @@ extern volatile u8 *D_801179BC_cdReg1;
 extern volatile u8 *D_801179C0_cdReg2;
 extern volatile u8 *D_801179C4_cdReg3;
 extern u8 D_80117711_cdLastCom;
-extern s32 D_801178B8[];
+extern s32 D_801178B8_cdAckSetsStatus[]; // per CD command, 32 words: nonzero = an Acknowledge interrupt (intr 3, cdIntrNames) stores result bytes 0/1 in cdStatus/cdStatus1; 0 only for commands 0x10/0x11 (GetlocL/GetlocP)
 extern s32 D_801177B8_ComAttr[];
 extern s32 D_80117700_cdStatus;
 extern s32 D_80117704_cdStatus1; // result byte 1 of the last CD interrupt that also set D_80117700_cdStatus (libcd CD_status1)
@@ -69,7 +69,7 @@ s32 LibCd_getintr_8010E5C0(void)
     *D_801179C4_cdReg3 = 7;
     *D_801179C0_cdReg2 = 7;
 
-    if (intr != 3 || D_801178B8[D_80117711_cdLastCom] != 0) {
+    if (intr != 3 || D_801178B8_cdAckSetsStatus[D_80117711_cdLastCom] != 0) {
         if (!(D_80117700_cdStatus & 0x10) && (result[0] & 0x10)) {
             D_80117708_cdShellOpenCount++;
         }

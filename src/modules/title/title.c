@@ -136,7 +136,7 @@ extern MATRIX D_800F47F0_poseMats[];
 extern s32 D_800F4670_cameraEye;
 extern s32 D_800F4678_cameraAt;
 extern s32 D_800EC3F0_cameraRot;
-extern ObjC D_801378C0[];
+extern ObjC D_801378C0[]; // not an object of its own: Title_LoadModels_80136AC0 only uses [6] (0x801378C0 + 6 * 0x20 = D_80137980_groundModel), so the base lies 0xC0 bytes before it, inside D_80137870_actors
 extern s32 D_8013786C_cursor;
 extern s32 D_80137834_optionRow;
 extern s32 D_800E55A0_padActionStickMode;

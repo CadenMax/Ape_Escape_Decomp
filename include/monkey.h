@@ -52,7 +52,7 @@ typedef struct Monkey {
     s16 screenX;            // 0x80
     s16 screenY;            // 0x82 screen y of the point 0x190 above the position (Monkey_IsOffscreen_80039404)
     SVECTOR angVel;         // 0x84 turn per frame (RotMatrix'd into dir)
-    s16 unk8C;              // 0x8C
+    s16 unk8C;              // 0x8C set 0x64 by Monkey_Init_8003A434; nothing reads it
     s16 hp;                     // 0x8E hit points: 1000 at spawn and fly start; -300/-400/-500 per attack hit (power 0x10/0x20/0x30), -200 when flying; removed below 0 in room 0x46, a flying monkey crashes at <= 400
     u16 catchFlash;         // 0x90 state-3 (caught) countdown; only ever set to 1 (Monkey_Init), so state 3 ends on its first Think
                             //      frame and Monkey_Draw's catchFlash % 3 blink never runs

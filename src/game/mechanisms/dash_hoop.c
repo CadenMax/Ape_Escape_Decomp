@@ -32,7 +32,6 @@ typedef struct HoopDrawScratch {
 
 extern s16 D_800EC388_playerCookies;
 extern Gadgets D_800F51E0_gadgets;
-extern s32 D_800F51E8;
 extern RigidModelHdr *D_800EC160_dashHoopModel;
 extern GadgetModel D_800EC120_gadgetModels[];
 extern MATRIX D_800E9D20_boneMats[];
@@ -153,7 +152,7 @@ void DashHoop_Update_800987C0(void) {
                 d = 0;
             }
 
-            D_800F51E8 = d;
+            D_800F51E0_gadgets.u.dashHoop.charge = d;
         } else {
             f->u.dashHoop.stickX = 0;
             f->u.dashHoop.stickZ = 0;
@@ -219,7 +218,7 @@ void DashHoop_Update_800987C0(void) {
         case 0x32:
         case 0x33:
             Gadget_SetShown_8007CD6C(0);
-            D_800F51E8 = 0;
+            D_800F51E0_gadgets.u.dashHoop.charge = 0;
             break;
         default:
             Gadget_SetShown_8007CD6C(1);

@@ -90,7 +90,7 @@ typedef struct Game {
     s32 bufIdx;                     // 0x000C draw buffer being built (0/1)
     DrawBuffer db[2];               // 0x0010
     s32 freezeFlags;            // 0x8100 systems paused: bit 0 Spike/camera/gadgets, bit 1 monkeys, bit 2 ZAKO, bit 3 room objects and mechanisms; 7 while an event camera plays, 1 on stage entry, -1 while exiting
-    s32 unk8104;                    // 0x8104
+    s32 unk8104;                    // 0x8104 returned by Unused_GetGame8104_8005E00C (no caller); nothing writes it
     u8 stageName[0x10];             // 0x8108 glyph bytes (ASCII - 0x31)
     u8 pad8118[0x10];
     u16 gameMode;                   // 0x8128 docs/game-modes.md
@@ -128,7 +128,7 @@ typedef struct Game {
     u16 demoIdx;                    // 0x8164 attract demo
     u16 arcadeGame;                 // 0x8166 arcade game (ARCADE_*): set by the room 0x5B pads in the Time Station module (bns.0C3000), which also start exit reason 21 (0 / 1) or 30 (2). Verified in PCSX-Redux 2026-10-01 from the title screens each pad opens
     u16 zakoKills;              // 0x8168 ZAKO kills in the level (read by Mechanism_ZakoKillTriggerUpdate_8013D8A8)
-    s16 monkeyBookStageIdx;     // 0x816A the Monkey Book's level index (D_801391BA, into its D_80139200_stageOrder) stored when the book closes; 0 on a new game; no reader found
+    s16 monkeyBookStageIdx;     // 0x816A the Monkey Book's level index (D_801391BA_stageIdx, into its D_80139200_stageOrder) stored when the book closes; 0 on a new game; no reader found
     s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
     s16 monkeysCaught;              // 0x816E this stage
     s16 energyChips;                // 0x8170 Energy Chips collected; items 3/5 add 1/5 (Item_Collect_80078A78), 100 give a life. Named "Energy Chips" in the game help text (PAL .bin 0x2BA44B); verified in PCSX-Redux: pickups raise it by 1 and 5 and the HUD chip counter shows it
@@ -169,7 +169,7 @@ typedef struct Game {
     void *stageData;                // 0x823C 0x80154000
     void *triggerZones;             // 0x8240 0x28 bytes each, triggerZoneCount
     u16 gadgetModelCount;       // 0x8244 gadget models bound to D_800EC120_gadgetModels (gadgetModels[0] - 1)
-    u16 unk8246;                    // 0x8246
+    u16 unk8246;                    // 0x8246 set 6 by Player_Init_8003274C; nothing reads it
     s32 monkeyData;                 // 0x8248 Monkeys_InitRoom
     void *zakoData;                 // 0x824C
     void *itemData;                 // 0x8250 the room's .ITM file
@@ -180,7 +180,7 @@ typedef struct Game {
     void *cameraTable;              // 0x825C 0x80102800
     SVECTOR cameraEye;              // 0x8260 D_800F4670_cameraEye
     SVECTOR cameraAt;               // 0x8268 D_800F4678_cameraAt
-    u16 unk8270;                    // 0x8270
+    u16 unk8270;                    // 0x8270 set 0 by Room_Enter_80031B80; nothing reads it
     u8 pad8272[0x12];
     u32 cameraArea;                 // 0x8284 Room_AreaAt_80079858(eye)
     s32 modelCount;                 // 0x8288 D_800B4E24_roomModels entries
@@ -200,7 +200,7 @@ typedef struct Game {
     s32 gridHalfZ;                  // 0x82B4 << 8
     s32 unk82B8;                // 0x82B8 Game_InGame subtracts it from VSync(1) for D_800B9870_frameTime (never read); nothing writes it (reads 0 in play)
     s32 pad82BC;
-    u16 unk82C0;                    // 0x82C0
+    u16 unk82C0;                    // 0x82C0 set 0 by Room_Enter_80031B80; nothing reads it
     u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some modules OR in 2
     s32 pad82C4;
     Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4_monColorByRoom[room % 9] (room id) into it; no gameplay reader (backlog #22)

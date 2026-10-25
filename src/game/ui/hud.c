@@ -172,7 +172,6 @@ typedef struct {
 extern s16 D_800E798E_viewMatrixM21;
 extern u8 D_800E69C8_camRadarView;
 extern HudPanels D_800F4E70_hudPanels;
-extern s16 D_800F4E8C;
 extern s16 D_800EC388_playerCookies;
 extern CookiePos D_800B02C0_cookiePos[];
 extern s32 D_800EC310_playerStateFlags[];
@@ -347,7 +346,7 @@ void Hud_Draw_8005E120(void) {
 void Hud_ShowCookies_8005E45C(s32 mode) {
     switch (mode) {
     case 0:
-        D_800F4E8C = 0;
+        D_800F4E70_hudPanels.unk1C = 0;
         break;
     case 1:
         if (D_800F4E70_hudPanels.flags & 0x10) {

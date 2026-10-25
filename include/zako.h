@@ -189,7 +189,7 @@ typedef struct ZakoSpawn {
 // (Zako_InitDebugMenu_8005880C binds them; the names are its labels). Many fields
 // are also reached through absolute aliases, which stay as they are:
 // D_800E7894_zakoSpawnPoints = spawns, D_800E7898_zakoPaths = paths, D_800E78A0_zakoCount = count,
-// D_800E78A2_zakoGenTrigger = genTrigger, D_800E78A3 = unk13, D_800E78A4_zakoMask = mask,
+// D_800E78A2_zakoGenTrigger = genTrigger, D_800E78A4_zakoMask = mask,
 // D_800E78A5_zakoAreaDisp = areaDisp, D_800E78A8_zakoLife = life, D_800E78AB_zakoSearchLen = searchLen,
 // D_800E78AC_zakoValue2 = value2, D_800E78AD_zakoValue3 = value3, D_800E78AE_zakoSize = size,
 // D_800E78AF_zakoWeight = weight, D_800E78B0_zakoTime = time, D_800E78B1_zakoHoming = homing.

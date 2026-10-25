@@ -234,7 +234,7 @@ extern Event D_801399B0_textEvents[];
 extern u8 D_80139980_strings[];
 extern Sys D_800F4410_gameHi;
 extern u8 D_800E7DC0_projVerts[];
-extern s32 D_80139B04;
+extern s32 D_80139B04; // Results_DrawBanner_80138368 sets it to 1 when it is 0; nothing else reads it
 extern u8 D_80139B08_timeAttackText[];
 extern s32 D_80139BBC_xaTrack;
 extern s32 D_80139B50_jitterTimer;

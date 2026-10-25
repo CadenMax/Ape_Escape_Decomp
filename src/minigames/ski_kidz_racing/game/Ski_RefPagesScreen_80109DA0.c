@@ -8,7 +8,7 @@ extern s32 D_801403B0_pad2Held;
 extern s32 D_801403A8_pad1Held;
 extern s32 D_80140394_padHeld;
 extern s32 D_80140434_padPressed;
-extern s16 D_80179C2C[5];
+extern s16 D_80179C2C[5]; // [0] and [4] set 0 here; nothing reads the array
 extern void Ski_PlayMenuBGM_8010A094(void);
 extern void Ski_Free_8011F0D4(u8 *);
 extern void Ski_FreeIfSet_8011F198(u8 *);

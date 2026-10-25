@@ -39,7 +39,7 @@ extern u16 D_8012EF68_decisionLossScriptA[];
 extern u16 D_8012EF84_decisionLossScriptB[];
 extern u16 D_8012EF2C_decisionWinScript[];
 extern u16 D_8012EFA0_koWinScript[];
-extern u16 D_8012EFB0[];
+extern u16 D_8012EFB0_koWinAltHeadScript[]; // koWinScript's moves (anims 11, 12) with altHeadIndex 1 (command 0x8001); the KO winner's script when its gloveGapLevel is 1..0x20
 extern u16 D_8012EFC0_koWinCrouchScript[];
 extern u16 D_8012EFD0_koWinJumpScript[];
 extern Txt D_8012F0B4_winnerText;
@@ -379,7 +379,7 @@ s16 Boxing_RunMatch_801158F8(void) {
                 p = D_8012EFA0_koWinScript;
                 m = D_80146380_boxers[k].gloveGapLevel;
                 if (m != 0) {
-                    p = D_8012EFB0;
+                    p = D_8012EFB0_koWinAltHeadScript;
                 }
 
                 if (m >= 0x21) {

@@ -44,7 +44,6 @@ extern s32 D_800E7DC0_projVerts[];
 extern MATRIX D_800F49D0_gadgetPoseMat[];
 extern MATRIX D_800E7980_viewMatrix;
 extern s16 D_800F5204_slingPouchSet;
-extern SVECTOR D_800F51E4;
 extern SVECTOR D_800F51EC_slingForkL;
 extern SVECTOR D_800F51F4_slingPouch;
 
@@ -143,7 +142,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     p = (LineG3 *)D_800EC410_game.prim;
-    gte_ldv3(&D_800F51EC_slingForkL, &D_800F51F4_slingPouch, &D_800F51E4);
+    gte_ldv3(&D_800F51EC_slingForkL, &D_800F51F4_slingPouch, &D_800F51E0_gadgets.u.slingshot.forkR);
     gte_rtpt();
     p->c0 = 0x667788;
     p->c1 = 0xCCBBBB;
