@@ -962,8 +962,8 @@ void Zako_SetTypeModel_80052058(s32 model, s32 type) {
 s32 Zako_GetAnimTable_800520C8(Zako *obj, s32 type) {
     ZakoTypeData *table;
     s32 idx;
-    u16 *p;
-    u16 *q;
+    ZakoAnimBlock *p;
+    AnimRange *q;
 
     table = (ZakoTypeData *)D_800E7894_zakoSpawnPoints;
     idx = Zako_FindEntryByType_80052008(type);
@@ -971,9 +971,9 @@ s32 Zako_GetAnimTable_800520C8(Zako *obj, s32 type) {
         return 0;
     }
 
-    p = (u16 *)((s32)D_800EC410_game.zakoData + table[idx].animOfs);
-    q = p + 2;
-    obj->animData = (s32)(q + (*p * 2));
+    p = (ZakoAnimBlock *)((s32)D_800EC410_game.zakoData + table[idx].animOfs);
+    q = p->ranges;
+    obj->animData = (s32)(q + p->count);
     return (s32)q;
 }
 

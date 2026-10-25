@@ -9,7 +9,8 @@
 #include "inline_n.h"
 #include "gte_extra.h"
 
-extern u8 D_80137AB0_vlcCodeTable[];       // in FmvPlayer_Decompress's object, right behind its code
+// in FmvPlayer_Decompress's object, right behind its code: a row of 64 codes per leading-zero count (t = count << 8)
+extern u32 D_80137AB0_vlcCodeTable[][64];
 extern u8 *FmvPlayer_Decompress_801379B0(u8 *dst, u8 *src, s32 n);
 
 // strNextVlc's VLC step for the IKI frames (it stands where the sample calls DecDCTvlc2): turns one frame's
@@ -113,7 +114,7 @@ void FmvPlayer_DecodeVlc_80137720(u16 *bs, u16 *out) {
                 }
 
                 t += (bits >> (23 - len)) & 0xFC;
-                v = *(u32 *)(D_80137AB0_vlcCodeTable - 0x100 + t);
+                v = *(u32 *)((u8 *)(D_80137AB0_vlcCodeTable - 1) + t); // row 0 is one leading zero
                 len = v >> 26;
                 dst++;
                 dst[-1] = v;            // the store after the increment, as the original schedules it

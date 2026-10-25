@@ -1041,14 +1041,14 @@ s32 CardMenu_RunFileScreen_8013758C(s32 caller) {
 }
 
 // Coin-table entries plus 5 for each of race flags 0x10 and 0x1000.
-int CardMenu_SlotCoinCount_801377F8(unsigned char *entry, int flags)
+int CardMenu_SlotCoinCount_801377F8(u16 *entry, int flags)
 {
     int count = 0;
     int i = count;
     int terminator = 0xFF;
 
-    for (; i < 128; i++, entry += 2) {
-        if (entry[0] == terminator)
+    for (; i < 128; i++, entry++) {
+        if ((u8)*entry == terminator) // the entry's low byte is the room; 0xFF ends
             break;
         count++;
     }
@@ -1106,7 +1106,7 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
                 D_8013B238_slotInfo[i].monkeysCaught += D_800E1940_cardFile.slot[i].monkeysCaught[j];
             }
 
-            D_8013B238_slotInfo[i].coins = CardMenu_SlotCoinCount_801377F8((unsigned char *)D_800E1940_cardFile.slot[i].coinTable, D_800E1940_cardFile.slot[i].raceFlags);
+            D_8013B238_slotInfo[i].coins = CardMenu_SlotCoinCount_801377F8(D_800E1940_cardFile.slot[i].coinTable, D_800E1940_cardFile.slot[i].raceFlags);
             v = Save_CompletionScore_8009824C(&D_800E1940_cardFile.slot[i].room);
             D_8013B238_slotInfo[i].completion = v;
 

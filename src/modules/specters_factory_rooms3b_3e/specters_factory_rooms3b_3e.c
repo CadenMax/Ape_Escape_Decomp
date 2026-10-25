@@ -20,8 +20,8 @@
 
 #define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
 
-// D_800AE9D2_rand2 reached through rand1's address + 2, as this function computes it
-#define RAND2_VIA_RAND1 (*(u16 *) ((u8 *) &D_800AE9D0_rand1 + 2))
+// D_800AE9D2_rand2 reached as the halfword after D_800AE9D0_rand1, as these functions compute it
+#define RAND2_VIA_RAND1 ((&D_800AE9D0_rand1)[1])
 
 typedef struct Obj {
     s8 pad0[0xA]; // 0x000
@@ -1219,8 +1219,8 @@ void ZakoAI_Type3F_DamageEffect7_8013F058(Zako *actor, s32 arg1) {
     }
 
     pos[0] = actor->posX + ((rcos(angle) * 256) >> 12);
-    r = *(u16 *) ((u8 *) &D_800AE9D0_rand1 + 2) * 5 + 1;
-    *(u16 *) ((u8 *) &D_800AE9D0_rand1 + 2) = r;
+    r = RAND2_VIA_RAND1 * 5 + 1;
+    RAND2_VIA_RAND1 = r;
     pos[1] = actor->posY - (r >> 8) - 0xC8;
     pos[2] = actor->posZ + ((rsin(angle) * 256) >> 12);
     Effect_Spawn_80069918(7, (SVECTOR *)pos);

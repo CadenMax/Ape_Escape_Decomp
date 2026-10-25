@@ -1,5 +1,13 @@
 #include "ctx.h"
 
+// The course data's head: byte offsets of its sections (cell grid, -, course header, BGM sequence).
+typedef struct CourseFile {
+    s32 cellsOfs;                       // CellGrid (Ski_InitCourseData_8011A034)
+    s32 unk4;
+    s32 hdrOfs;                         // the course header: nodes, gates, start line (Ski_InitCourseData_8011A034)
+    s32 bgmOfs;                         // the course's BGM sequence (Ski_PlayBGM_8011E9FC)
+} CourseFile;
+
 extern s16 D_80140372_bgmSeq;
 extern s16 D_80140376_bgmIndex;
 extern s16 D_8014037A_bgmBank;
@@ -31,7 +39,7 @@ void Ski_PlayBGM_8011E9FC(s16 bgm) {
 
     if (bgm >= 0) {
         if (bgm == 0) {
-            p = D_80140440_courseData + ((s32 *)D_80140440_courseData)[3];
+            p = D_80140440_courseData + ((CourseFile *)D_80140440_courseData)->bgmOfs;
         } else {
             p = D_8014043C_sndTables + ((s32 *)D_8014043C_sndTables)[bgm + 1];
         }

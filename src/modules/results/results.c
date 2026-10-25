@@ -623,8 +623,8 @@ s32 Results_Update_801368FC(void) {
         base = (Table *)0x80154000;
         pp = &D_800B4E24_roomModels;
         D_800EC410_game.modelTable = (u8 *)base + base->ent[10].off * 4;
-        D_800EC410_game.modelPlacements = (u8 *)base + base->ent[11].off * 4 + 4;
-        D_800EC410_game.modelCount = *(s32 *)((u8 *)base + base->ent[11].off * 4);
+        D_800EC410_game.modelPlacements = (s32 *)base + base->ent[11].off + 1;
+        D_800EC410_game.modelCount = ((s32 *)base)[base->ent[11].off];
         *pp = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
 
         for (i = 0; i < D_800EC410_game.modelCount; i++) {
@@ -643,8 +643,8 @@ s32 Results_Update_801368FC(void) {
             t = &((Anim *)&D_80139BD0_models)[i];
             Model_Bind_80015AE0(t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
             q = (s32 *)(((u16 *)base)[i * 2 + 12] * 4 + (u32)base);
-            t->animData = (u8 *)q + *q * 4 + 4;
-            t->anims = (u8 *)base + ((u16 *)base)[i * 2 + 12] * 4 + 4;
+            t->animData = q + *q + 1;
+            t->anims = (s32 *)base + ((u16 *)base)[i * 2 + 12] + 1;
             t->animFrame = 0;
             t->anim = 0;
             t->loopAnim = 0;

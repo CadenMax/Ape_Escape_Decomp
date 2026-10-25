@@ -72,7 +72,14 @@ typedef struct {
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 extern E8 *D_8016F7B0_modelBones[6];
-extern s16 *D_8016F798_modelHeaders[6];
+// A racer model (Ski_InitModels_8010F10C): the vertex and face counts, the vertices, then the faces.
+typedef struct SkiModel {
+    s16 nverts;
+    s16 nfaces;
+    SVECTOR verts[1];
+} SkiModel;
+
+extern SkiModel *D_8016F798_modelHeaders[6];
 extern s32 D_80173A88_modelBoneOrigins[6][32];
 extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40_modelViewTrans;
@@ -118,7 +125,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     s16 ret;
     s16 nv;
     s16 nf;
-    s16 *hdr;
+    SkiModel *hdr;
     E8 *bones;
     s32 *tab;
     s16 h;
@@ -188,18 +195,18 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     tab[29] = (bones[7].x + pose[9].vx) << 10;
     tab[30] = (bones[7].y + pose[9].vy) << 10;
     tab[31] = (bones[7].z + pose[9].vz) << 10;
-    ((SVECTOR *)(hdr + 2))[42].vz = ((SVECTOR *)(hdr + 2))[43].vz = ((SVECTOR *)(hdr + 2))[40].vz + pose[10].vx;
-    ((SVECTOR *)(hdr + 2))[52].vz = ((SVECTOR *)(hdr + 2))[53].vz = ((SVECTOR *)(hdr + 2))[50].vz + pose[10].vy;
+    hdr->verts[42].vz = hdr->verts[43].vz = hdr->verts[40].vz + pose[10].vx;
+    hdr->verts[52].vz = hdr->verts[53].vz = hdr->verts[50].vz + pose[10].vy;
     if (pose[10].vz < 0x80) {
         i = (0x80 - pose[10].vz) >> 2;
     } else {
         i = 0;
     }
 
-    ((SVECTOR *)(hdr + 2))[42].vx = ((SVECTOR *)(hdr + 2))[40].vx - i;
-    ((SVECTOR *)(hdr + 2))[43].vx = ((SVECTOR *)(hdr + 2))[41].vx + i;
-    ((SVECTOR *)(hdr + 2))[52].vx = ((SVECTOR *)(hdr + 2))[50].vx + i;
-    ((SVECTOR *)(hdr + 2))[53].vx = ((SVECTOR *)(hdr + 2))[51].vx - i;
+    hdr->verts[42].vx = hdr->verts[40].vx - i;
+    hdr->verts[43].vx = hdr->verts[41].vx + i;
+    hdr->verts[52].vx = hdr->verts[50].vx + i;
+    hdr->verts[53].vx = hdr->verts[51].vx - i;
     clad = (pose[10].vz >> 4) - 8;
     key = 0x7C20;
     p = D_80138658_modelBoneLists;
@@ -233,15 +240,15 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
         }
     }
 
-    nf = hdr[1];
-    nv = hdr[0];
+    nf = hdr->nfaces;
+    nv = hdr->nverts;
     if (nv > 0x100) {
         return ret;
     }
 
     sc = SCR - 1;
     zc = mats[0].t[2];
-    p = hdr + 2;
+    p = (u16 *)hdr->verts;
     gte_ldv0(p);
 
     for (i = 0; i < 8; i++) {
@@ -272,7 +279,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     {
     u32 *ot2;
     prim.b = D_80140464_modelPrimCursor;
-    fl = (s16 *)((SVECTOR *)(hdr + 2) + nv);
+    fl = (s16 *)(hdr->verts + nv);
     ot2 = ot + 62;
 
     for (i = 0; i < nf; i++) {

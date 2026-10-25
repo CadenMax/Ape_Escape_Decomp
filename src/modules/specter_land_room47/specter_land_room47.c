@@ -548,7 +548,7 @@ void ZakoAI_Type56_SatelliteDraw_8013DAC8(Type56Satellite *obj, s32 size, s8 *un
 void ZakoAI_Type56_SatelliteTrail_8013DCC4(Type56Satellite *sat) {
     SVECTOR pos;
 
-    ApplyMatrixSV(&D_800F48D0_poseMat7, sat->verts + 0x2F0, &pos);
+    ApplyMatrixSV(&D_800F48D0_poseMat7, &sat->verts[0x5E], &pos);
     pos.vx += D_800F48D0_poseMat7.t[0];
     pos.vy += D_800F48D0_poseMat7.t[1];
     pos.vz += D_800F48D0_poseMat7.t[2];

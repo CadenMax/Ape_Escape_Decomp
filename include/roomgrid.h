@@ -25,8 +25,9 @@ typedef struct RoomFileHdr {
     s32 offsetTableOfs;                 // word offset of a table of 5 byte offsets: floor grid, floor nodes, room objects, path nodes, links (Room_Enter)
     u16 unk14;
     u16 unk16;                          // RoomGrid_Draw_80043AAC's lim
-    CVECTOR c18;                        // background colour (Hud_Draw)
-    CVECTOR c1C;                        // background colour (Hud_Draw)
+    CVECTOR bgBottomColour;             // colour of Hud_Draw_8005E120's full-width tile at the back of the OT, from the split
+                                        //      y = 0x80 - D_800E798E_viewMatrixM21 / 16 down
+    CVECTOR bgTopColour;                // colour of the same kind of tile from y 0 to the split
     RoomColour fogColour;               // fog colour, copied to D_800EC060_roomGrid.fogColour
     u8 fadeR;                           // fade texture target colour r
     u8 fadeG;                           // fade texture target colour g

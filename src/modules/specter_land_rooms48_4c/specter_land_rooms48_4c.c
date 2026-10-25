@@ -135,10 +135,6 @@ typedef struct Glob {
     RideReadMarkersNode *links;                        // Game.links (D_800F4410_gameHi + 0x220 = 0x800EC410 + 0x8220)
 } Glob;
 
-typedef struct Arg {
-    u8 pad0[0x30];
-    s16 link;                           // 0x30 RoomObj.link: first link node, -1 = none
-} Arg;
 
 typedef struct Ent {
     char pad0[2];
@@ -415,7 +411,7 @@ s32 SpecterLand_RideFall_801408CC(RideStepObj *self);
 // Called through a cast where the bytes need it: calls that pass 1 argument.
 s32 SpecterLand_RideFallStep_80140988(void);
 // Called through a cast where the bytes need it: calls that pass 4 arguments.
-s32 SpecterLand_RideReadMarkers_801409E8(Arg *obj, s32 *out);
+s32 SpecterLand_RideReadMarkers_801409E8(RoomObj *obj, s32 *out);
 
 // ---- Specter Land ---------------------------------------------------------
 
@@ -1585,7 +1581,7 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
     D_800E7940_rideCar.markS = 0;
     D_800E7940_rideCar.markE = 0xFFFF;
     D_800E7940_rideCar.branchState = -1;
-    ((void (*)(RoomObj *, s32 *, RideCar *, void *))SpecterLand_RideReadMarkers_801409E8)(&D_800EC410_game.roomObjs[objIdx], &D_800E7940_rideCar.branchStart, &D_800E7940_rideCar, (u8 *)&D_800EC410_game + 0x8000);
+    SpecterLand_RideReadMarkers_801409E8(&D_800EC410_game.roomObjs[objIdx], &D_800E7940_rideCar.branchStart);
     return 0;
 }
 
@@ -1875,7 +1871,7 @@ s32 SpecterLand_RideFallStep_80140988(void) {
     return 0;
 }
 
-s32 SpecterLand_RideReadMarkers_801409E8(Arg *obj, s32 *out) {
+s32 SpecterLand_RideReadMarkers_801409E8(RoomObj *obj, s32 *out) {
     s16 i;
     RideReadMarkersNode *n;
 

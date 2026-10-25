@@ -12,6 +12,7 @@
 #include "game.h"
 #include "roomgrid.h"
 #include "player.h"
+#include "zako.h"
 #include "room46boss.h"
 #include "inline_n.h"
 #include "ottag.h"
@@ -175,7 +176,7 @@ typedef struct {
 } Pos4;
 
 extern void *D_80142240_actorModels[];
-extern u16 *D_80142250_actorAnims[];
+extern ZakoAnimBlock *D_80142250_actorAnims[];
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0_projVerts;
 extern Room46BossDebris D_80142368_debris[];
@@ -281,15 +282,15 @@ typedef union {
 void SpecterLand_BindModel_8013D440(s32 idx, AnimObj *obj, Room46BossAnimRange **anims) {
     AnimFile *file;
     AnimEntry *table;
-    u16 *ptr;
+    ZakoAnimBlock *ptr;
     void *next;
 
     file = D_800EC410_game.zakoData;
     D_80142240_actorModels[idx] = (u8 *)file + (table = (AnimEntry *)((u8 *)file + file->spawnsOfs))[idx].modelOfs;
     D_80142250_actorAnims[idx] = ptr = (D_800EC410_game.zakoData + table[idx].animOfs);
-    next = (u8 *)ptr + 4;
+    next = ptr->ranges;
     *anims = next;
-    obj->animData = next + (*ptr * 4);
+    obj->animData = (AnimRange *)next + ptr->count;
     Model_BindAuto_80015BC0(obj, D_80142240_actorModels[idx]);
 }
 

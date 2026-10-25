@@ -9,6 +9,7 @@
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas;
 // SpecterLand_Room53Boss_UpdateShockwave_8013D860: GCC 2.8.1 -O2 -G0 -mhard-float with maspsx.
 #include "ctx.h"
+#include "zako.h"
 #include "game.h"
 #include "room53boss.h"
 #include "roomgrid.h"
@@ -244,7 +245,7 @@ extern s16 D_800EC388_playerCookies;
 extern u16 D_800AE9D0_rand1;
 extern u8 D_800F5281_slingAmmoFlash;
 extern u8 *D_80140870_partModels[];
-extern u16 *D_80140898_partAnims[];
+extern ZakoAnimBlock *D_80140898_partAnims[];
 extern Room53BossPart D_80140470_bossParts[];
 extern Room53BossCtl D_801408C0_bossCtl;
 extern s16 D_800E6A7E_zako0Status[];
@@ -368,8 +369,8 @@ void SpecterLand_Room53Boss_DropItem_8013D078(s32 pos) {
 void SpecterLand_Room53Boss_BindPartModel_8013D10C(s32 idx, Room53BossPart *mdl, void **outAnim) {
     Header *h;
     Elem *e;
-    u16 *p;
-    u8 *q;
+    ZakoAnimBlock *p;
+    AnimRange *q;
     u8 *base;
 
     h = D_800EC410_game.zakoData;
@@ -377,9 +378,9 @@ void SpecterLand_Room53Boss_BindPartModel_8013D10C(s32 idx, Room53BossPart *mdl,
     D_80140870_partModels[idx] = (u8 *)h + ((Elem *)(base + (idx * 0x20)))->modelOfs;
     e = (Elem *)(base + (idx * 0x20));
     D_80140898_partAnims[idx] = p = (D_800EC410_game.zakoData + e->animOfs);
-    q = (u8 *)p + 4;
+    q = p->ranges;
     *outAnim = q;
-    mdl->animData = q + (*p * 4);
+    mdl->animData = q + p->count;
     Model_BindAuto_80015BC0(mdl, D_80140870_partModels[idx]);
 }
 
@@ -1370,8 +1371,10 @@ void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
             D_80140D30_readout.cur = 0;
             {
                 u8 *q;
-                for (i = 0x11, q = (u8 *)&D_80140D30_readout + 0x11; i >= 0; i--, q--) {
-                    q[0x1A] = 0;
+                // clears len[17..0] through a byte cursor at the readout + row; len[i] in a plain loop is strength-reduced
+                // differently; needed for the byte match
+                for (i = 0x11, q = (u8 *)&D_80140D30_readout + i; i >= 0; i--, q--) {
+                    q[offsetof(Room53BossReadout, len)] = 0;
                 }
             }
         } else if (D_80140D30_readout.cur >= 0x12) {

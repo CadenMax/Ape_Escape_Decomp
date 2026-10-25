@@ -612,6 +612,8 @@ void Pause_BlurStep_8007FA30(void) {
 // Magic Punch, Propeller, RC Car (from D_800B2678_gadgetHelp).
 // D_800F51E0_gadgets+0x88[4] is the gadget on Triangle / Square / Circle / Cross and
 // +0xA4 the owned-gadget mask (assigning an unowned one plays SE 0x30).
+// Each of the two packet buffers is this big; a frame whose packets run past it prints D_800A61C4_strPacketFlow.
+#define PAUSE_PACKET_BUF_SIZE 0x9000
 s32 Pause_Run_8007FAB0(void) {
     MATRIX m;
     MATRIX m2;
@@ -646,8 +648,8 @@ s32 Pause_Run_8007FAB0(void) {
     StoreImage(&rect, (void *)0x801A8000);
     DrawSync(0);
     Pause_BlurReset_8007F890();
-    bufs[0] = Mem_Smalloc_8008C17C(0x9000);
-    bufs[1] = Mem_Smalloc_8008C17C(0x9000);
+    bufs[0] = Mem_Smalloc_8008C17C(PAUSE_PACKET_BUF_SIZE);
+    bufs[1] = Mem_Smalloc_8008C17C(PAUSE_PACKET_BUF_SIZE);
     D_800F4E70_hudPanels.flags |= 0x10;
     Hud_ShowMonkeyPanel_80095324(1);
     Hud_ShowLivesPanel_800956E0(1, 0);
@@ -1218,7 +1220,7 @@ s32 Pause_Run_8007FAB0(void) {
 
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm);
 
-        if ((u32)(bufs[D_800EC410_game.bufIdx] + 0x9000) < (u32)D_800EC410_game.prim) {
+        if ((u32)(bufs[D_800EC410_game.bufIdx] + PAUSE_PACKET_BUF_SIZE) < (u32)D_800EC410_game.prim) {
             printf(D_800A61C4_strPacketFlow);
         }
 

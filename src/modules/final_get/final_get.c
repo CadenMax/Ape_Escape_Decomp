@@ -14,6 +14,7 @@
 #include "finalget.h"
 #include "roomgrid.h"
 #include "player.h"
+#include "zako.h"
 #include "inline_n.h"
 #include "ottag.h"
 #include "libgpu.h"
@@ -189,7 +190,7 @@ typedef struct UPos {
 } UPos;
 
 extern void *D_80142330_bossModels[];
-extern u16 *D_80142334_bossAnims[];
+extern ZakoAnimBlock *D_80142334_bossAnims[];
 extern FinalGetChunk D_801423D8_chunks[];
 extern u16 D_800AE9D0_rand1;
 extern u8 *D_800EC414_gamePrim;
@@ -304,18 +305,18 @@ typedef union {
 
 void FinalGet_BindModel_8013D000(s32 idx, FinalGetBoss *self, FinalGetAnim **animOut) {
     ModelEntry *entries;
-    u16 **p334;
-    u16 *ptr;
-    u8 *next;
+    ZakoAnimBlock **p334;
+    ZakoAnimBlock *ptr;
+    AnimRange *next;
 
     entries = D_800EC410_game.zakoData + ((ModelFile *)D_800EC410_game.zakoData)->spawnsOfs;
     D_80142330_bossModels[idx] = D_800EC410_game.zakoData + entries[idx].modelOfs;
     p334 = &D_80142334_bossAnims[idx];
     ptr = D_800EC410_game.zakoData + entries[idx].animOfs;
     *p334 = ptr;
-    next = (u8 *)ptr + 4;
+    next = ptr->ranges;
     *animOut = (FinalGetAnim *)next;
-    self->animData = (u16 *)(next + (*ptr * 4));
+    self->animData = (u16 *)(next + ptr->count);
     Model_BindAuto_80015BC0(self, D_80142330_bossModels[idx]);
 }
 

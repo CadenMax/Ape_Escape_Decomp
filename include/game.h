@@ -141,7 +141,7 @@ typedef struct Game {
     s16 stageMonkeys;           // 0x818E monkeys in the level (Stage_MonkeyCount; 24 for Specter Land); catching them all = clear status 2
     s16 monkeysToCatch;             // 0x8190 HUD monkey heads
     s16 stageCoins;             // 0x8192 coins in the level (level table byte 3; summed over levels 0x18-0x1D)
-    u8 *unk8194;                // 0x8194 the stage-file section at 0x80154000 + [0x801544CC], stored by Stage_EnterRoom_80096794; no reader
+    struct StageSection2 *unk8194;  // 0x8194 the stage-file section at 0x80154000 + [0x801544CC], stored by Stage_EnterRoom_80096794; no reader
     s32 unk8198;                    // 0x8198
     struct RoomFileHdr *roomHeader; // 0x819C the current room's header: 0x80154000 + entry 3 of the room file's table, set on every
                                     //        Room_Enter; its flag word differs between rooms of one level (runtime

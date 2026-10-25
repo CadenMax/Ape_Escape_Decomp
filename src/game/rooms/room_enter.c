@@ -190,6 +190,19 @@ extern void Camera_InitRoom_80047774(void);
 
 // ---- Entering a room -----------------------------------------------------
 
+// The room file's map sections (RoomFileHdr.offsetTableOfs lists their byte offsets): section 0 is the floor
+// grid, sections 1-4 (floor nodes, room objects, path nodes, links) start with a halfword, then their records.
+typedef struct RoomGridSection {
+    s16 w;                              // grid width (Game.gridW)
+    s16 h;                              // grid height (Game.gridH)
+    s16 cells[1];                       // Game.floorGrid
+} RoomGridSection;
+
+typedef struct RoomSection {
+    u16 count;                          // the room objects' count (Game.roomObjCount); not read for the other sections
+    u16 data[1];
+} RoomSection;
+
 // Sets up room `room` (a room id) at `entrance`: records its kind
 // (D_800EC410_game+0x812A) and level number (+0x812C), walks the room file's sections,
 // restarts music when needed and runs the room initialisers (Monkeys_InitRoom,
@@ -353,18 +366,18 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     o2 = ((s32 *)p)[p->offsetTableOfs + 2];
     o3 = ((s32 *)p)[p->offsetTableOfs + 3];
     o4 = ((s32 *)p)[p->offsetTableOfs + 4];
-    D_800EC410_game.floorNodes = (u8 *)&((s32 *)p)[p->offsetTableOfs] + o1 + 2;
-    D_800EC410_game.floorGrid = (u8 *)((s32 *)p + p->offsetTableOfs) + o0 + 4;
-    x = *(s16 *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o0);
+    D_800EC410_game.floorNodes = ((RoomSection *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o1))->data;
+    D_800EC410_game.floorGrid = ((RoomGridSection *)((u8 *)((s32 *)p + p->offsetTableOfs) + o0))->cells;
+    x = ((RoomGridSection *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o0))->w;
     D_800EC410_game.gridW = x;
-    y = *(s16 *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o0 + 2);
+    y = ((RoomGridSection *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o0))->h;
     D_800EC410_game.gridHalfX = x << 8;
     D_800EC410_game.gridH = y;
     D_800EC410_game.gridHalfZ = y << 8;
-    D_800EC410_game.roomObjs = (u8 *)((s32 *)p + p->offsetTableOfs) + o2 + 2;
-    D_800EC410_game.roomObjCount = *(u16 *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o2);
-    D_800EC410_game.pathNodes = (u8 *)((s32 *)p + p->offsetTableOfs) + o3 + 2;
-    D_800EC410_game.links = (u8 *)((s32 *)p + p->offsetTableOfs) + o4 + 2;
+    D_800EC410_game.roomObjs = (void *)((RoomSection *)((u8 *)((s32 *)p + p->offsetTableOfs) + o2))->data;
+    D_800EC410_game.roomObjCount = ((RoomSection *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o2))->count;
+    D_800EC410_game.pathNodes = ((RoomSection *)((u8 *)((s32 *)p + p->offsetTableOfs) + o3))->data;
+    D_800EC410_game.links = ((RoomSection *)((u8 *)((s32 *)p + p->offsetTableOfs) + o4))->data;
     D_800EC410_game.modelTable = (s32 *)p + p->modelTableOfs;
     D_800EC410_game.modelPlacements = (s32 *)p + p->modelPlacementsOfs + 1;
     D_800EC410_game.modelCount = ((s32 *)p)[p->modelPlacementsOfs];

@@ -17,6 +17,9 @@ extern s16 D_80140378_racerCount;
 extern s16 D_80140380_player1Char;
 extern u32 *D_801403A4_curOt;
 extern u8 D_8016F980_modelPrimBufs[];
+
+// Split screen: the second view's model packets start this far into the frame's 0x2000-byte buffer.
+#define MODEL_PRIM_VIEW_BYTES 0x1000
 extern s16 D_80179D58_gridOrder[];
 extern Obj D_80173980_racerRender[];
 extern void *D_80173D88_racerPoses[];
@@ -46,7 +49,7 @@ void Ski_DrawRacers_80115D3C(s32 arg0, s16 view) {
         D_80140464_modelPrimCursor = D_8016F980_modelPrimBufs + (D_801403D0_bufIdx << 13);
 
         if (view) {
-            D_80140464_modelPrimCursor += 0x1000;
+            D_80140464_modelPrimCursor += MODEL_PRIM_VIEW_BYTES;
         }
     }
 

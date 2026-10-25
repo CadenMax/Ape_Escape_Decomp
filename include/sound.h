@@ -243,6 +243,16 @@ typedef struct SndSeqFile {
     u8 events[1];           // 0x110 first event (SndSeq.pos starts here)
 } SndSeqFile;
 
+// A bank's SE data, at bank header + SndBankHdr.seProgOff: a 16-byte head, 24 channel records (one per SE
+// slot: Snd_SetBankSEVolume_800A2720 steps all 24), then the program records, which the SE program table
+// entries are offsets into (Snd_LookupProgram_8009D950).
+typedef struct SndSeData {
+    u8 masterVol;           // 0x00 SE master volume (SndChannel.outVol = volume x this >> 7, Snd_SetBankSEVolume_800A2720)
+    u8 unk01[0xF];
+    SndChannel ch[24];      // 0x10
+    u8 programs[1];         // 0x190
+} SndSeData;
+
 // The SPU register block at 0x1F801C00. The driver keeps a pointer to it
 // (main D_800E1934_spuRegs, MINI1 D_8017EBB4_spuRegs, MINI2 D_8016F3F4_spuRegs), set by
 // Snd_Init_800A14CC. Register names follow the hardware (nocash psx-spx).

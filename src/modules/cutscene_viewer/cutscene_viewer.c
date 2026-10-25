@@ -264,6 +264,8 @@ void CutsceneViewer_DrawText_8014666C(u8 *str, s32 x, s32 y, s32 clutY) {
 
     SetDrawTPage(prim, 0, 1, 0x16);
     addPrim24(ot, prim);
-    prim += 0x10;
+    // a DR_TPAGE is 8 bytes, but the cursor steps 0x10, the same sizeof(SPRT_16) step as the loop above (the
+    // bytes give only the 0x10)
+    prim += sizeof(SPRT_16);
     D_800EC410_game.prim = prim;
 }

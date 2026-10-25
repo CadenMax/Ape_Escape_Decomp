@@ -74,7 +74,8 @@ extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
 extern void Boxing_DrawSpriteList_80101D1C(s32);
 extern void Boxing_DrawText_80102150(u8 *, u32 *, u8 *, s32, s32, s32);
 
-#define MDL(off) ((Mdl *)(D_80135D48_models + *(s32 *)(D_80135D48_models + (off))))
+// model i of the scene's model file: its offset table gives each model's byte offset
+#define MDL(i) ((Mdl *)(D_80135D48_models + ((s32 *)D_80135D48_models)[i]))
 
 static inline void draw0(Mdl *m, void *mat, s32 ot) {
     s32 buf[0x200];
@@ -152,14 +153,14 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
 
     switch (D_80135D08_gameFlags & 0x1010) {
     default:
-        body = MDL(8);
+        body = MDL(2);
         break;
     case 0x1000:
-        body = MDL(0xC);
+        body = MDL(3);
         break;
     case 0x10:
     case 0x1010:
-        body = MDL(0x1C);
+        body = MDL(7);
         break;
     }
 
@@ -171,12 +172,12 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             draw0(body, &D_801360E0_camMatrix, D_80135D90_curOt);
 
             if ((D_80135D08_gameFlags & 0x10C0) != 0x10C0) {
-                drawz(MDL(0x18), &D_801360E0_camMatrix, D_80135D90_curOt, -0x20);
+                drawz(MDL(6), &D_801360E0_camMatrix, D_80135D90_curOt, -0x20);
             }
 
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
-            draw0(MDL(0x10), &D_80147450_camMatrix2, D_80135D94_curOt2);
+            draw0(MDL(4), &D_80147450_camMatrix2, D_80135D94_curOt2);
         } else {
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
@@ -185,7 +186,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             if (D_80135D08_gameFlags & 0x2000) {
                 Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
                 Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
-                draw0(MDL(0x10), &D_80147450_camMatrix2, D_80135D94_curOt2);
+                draw0(MDL(4), &D_80147450_camMatrix2, D_80135D94_curOt2);
                 break;
             }
         }
@@ -196,19 +197,19 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
         Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 1);
         drawz(MDL(0), &D_801360E0_camMatrix, D_80135D90_curOt, 0xE0);
         Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 1);
-        drawz(MDL(4), &D_80147450_camMatrix2, D_80135D94_curOt2, 0xE0);
+        drawz(MDL(1), &D_80147450_camMatrix2, D_80135D94_curOt2, 0xE0);
         break;
     case 3:
         Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 1);
-        drawz(MDL(0x20), &D_801360E0_camMatrix, D_80135D90_curOt, 0xE0);
+        drawz(MDL(8), &D_801360E0_camMatrix, D_80135D90_curOt, 0xE0);
         Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 1);
-        drawz(MDL(0x24), &D_80147450_camMatrix2, D_80135D94_curOt2, 0xE0);
+        drawz(MDL(9), &D_80147450_camMatrix2, D_80135D94_curOt2, 0xE0);
         break;
     case 2:
         Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 1);
         Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 1);
         drawz(body, &D_801360E0_camMatrix, D_80135D90_curOt, 0xE0);
-        drawz(MDL(0x14), &D_801360E0_camMatrix, D_80135D90_curOt, -0x40);
+        drawz(MDL(5), &D_801360E0_camMatrix, D_80135D90_curOt, -0x40);
         return;
     case 4:
         Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 1);
@@ -231,12 +232,12 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             m.t[0] += D_801360E0_camMatrix.t[0];
             m.t[1] += D_801360E0_camMatrix.t[1];
             m.t[2] += D_801360E0_camMatrix.t[2];
-            drawz(MDL(0x28), &m, D_80135D90_curOt, -8);
+            drawz(MDL(10), &m, D_80135D90_curOt, -8);
         }
 
         Boxing_DrawConfetti_80104434(&D_801360E0_camMatrix, D_80135D90_curOt + 0xFFC);
         drawz(body, &D_801360E0_camMatrix, D_80135D90_curOt, 0xE0);
-        drawz(MDL(0x14), &D_801360E0_camMatrix, D_80135D90_curOt, -0x40);
+        drawz(MDL(5), &D_801360E0_camMatrix, D_80135D90_curOt, -0x40);
         return;
     }
 

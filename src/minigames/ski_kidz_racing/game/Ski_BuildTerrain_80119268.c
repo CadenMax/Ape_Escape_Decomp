@@ -11,6 +11,20 @@ extern Vec D_80173DA0_crossVec;
 extern Vec D_80173DB0_crossNormal;
 extern void VectorNormal(Vec *, Vec *);
 
+// The course's terrain data: byte offsets of its height section and shade section.
+typedef struct TerrainFile {
+    s32 heightsOfs;
+    s32 unk4;
+    s32 shadesOfs;
+} TerrainFile;
+
+// The height section: the map's width and height, then one height byte per cell.
+typedef struct TerrainHeights {
+    u16 w;
+    u16 h;
+    u8 cells[1];
+} TerrainHeights;
+
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 static inline void nrm(s32 ax, s32 az, s32 bx, s32 by, s32 bz, s32 ay) {
@@ -38,7 +52,7 @@ void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag) {
     s16 h;
     u8 *src;
     u8 *shade;
-    u8 *hdr;
+    TerrainHeights *hdr;
     s16 i;
     s16 j;
     s16 k;
@@ -51,19 +65,19 @@ void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag) {
     s32 st;
     s32 zi;
 
-    src = data + *(s32 *)data + 4;
+    src = ((TerrainHeights *)(data + ((TerrainFile *)data)->heightsOfs))->cells;
 
     if (flag) {
         shade = 0;
     } else {
-        shade = data + *(s32 *)(data + 8);
+        shade = data + ((TerrainFile *)data)->shadesOfs;
     }
 
-    hdr = data + *(s32 *)data;
-    w = ((u16 *)hdr)[0];
-    h = ((u16 *)hdr)[1];
-    ox = (0x100 - ((s16 *)hdr)[0]) / 2;
-    oz = (0x100 - ((s16 *)hdr)[1]) / 2;
+    hdr = (TerrainHeights *)(data + ((TerrainFile *)data)->heightsOfs);
+    w = hdr->w;
+    h = hdr->h;
+    ox = (0x100 - (s16)hdr->w) / 2;
+    oz = (0x100 - (s16)hdr->h) / 2;
 
     for (i = 0; i < 256; i++) {
         for (j = 0; j < 256; j++) {

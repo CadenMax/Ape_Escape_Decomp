@@ -51,6 +51,13 @@ typedef struct LevelEntry {
 
 // The monkey states of one room of the stage: bytes 0-7 = a room's monkey states (from Game.savedMonkeyStates, copied
 // to D_800DF8E0_roomMonkeyStates); bytes 8-0x17 unused here.
+// Section 2 of the stage file at 0x80154000 (its offset is the word at 0x801544CC). Stage_EnterRoom_80096794
+// reads only the u16 array at +0x40, from entry 3 on: two per room, copied into D_800E00A0_roomMonkeyCounts.
+typedef struct StageSection2 {
+    u8 unk0[0x40];
+    u16 unk40[1];                   // 0x40
+} StageSection2;
+
 typedef struct StageMonkeyStates {
     u8 states[0x18];
 } StageMonkeyStates;
@@ -598,8 +605,8 @@ s32 Stage_EnterRoom_80096794(s32 room) {
     s16 j;
     s32 firstRoom;
     LevelEntry *tbl;
-    u8 *hdr;
-    u8 *p;
+    StageSection2 *hdr;
+    u16 *p;
 
     D_800EC410_game.stageKind = Room_Kind_80010CA4(room);
     D_800EC410_game.stage = Room_Stage_80010CC0(room);
@@ -626,9 +633,9 @@ s32 Stage_EnterRoom_80096794(s32 room) {
     firstRoom = Stage_FirstRoom_8009772C(D_800EC410_game.stage);
     if (firstRoom == room && D_800EC410_game.stage != 0x1F && D_800EC410_game.stage != 0x20 && D_800EC410_game.stage != 0x22 &&
         D_800EC410_game.stage != 0x21 && D_800EC410_game.stageKind != 3) {
-        hdr = (u8 *)0x80154000 + *(s32 *)0x801544CC;
+        hdr = (StageSection2 *)(0x80154000 + *(s32 *)0x801544CC);
         tbl = (LevelEntry *)0x80102400;
-        p = hdr + 0x40;
+        p = hdr->unk40;
         D_800EC410_game.unk8194 = hdr;
         D_800EC410_game.roomCount = tbl[D_800EC410_game.stage].roomCount;
 
@@ -642,7 +649,7 @@ s32 Stage_EnterRoom_80096794(s32 room) {
         D_800EC410_game.stageMonkeys = Stage_MonkeyCount_800966CC(D_800EC410_game.stage);
 
         for (; i < D_800EC410_game.roomCount * 2; i++) {
-            D_800E00A0_roomMonkeyCounts[i] = ((u16 *)(p + 6))[i];
+            D_800E00A0_roomMonkeyCounts[i] = p[i + 3];
         }
 
         if ((u16)(D_800EC410_game.stage - 0x18) < 6) {

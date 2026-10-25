@@ -176,6 +176,9 @@ typedef struct ScriptHitSphere {
     u16 flags;                          // 0x0A written to the shape's flags
 } ScriptHitSphere;
 
+// A state script entry's head: state, frame, kind, argument (Player_RunStateScript_800644B4); any data follows it.
+#define SCRIPT_HEAD_SIZE 4
+
 // A transition list entry: from state id, condition (negative = must not hold), next state, action.
 typedef struct {
     u8 id;
@@ -1915,7 +1918,7 @@ void Player_RunStateScript_800644B4(Anim *tbl, u8 *script) {
     // high half and uses addiu for D_800F47F0_poseMats in case 3.
     matrixBase = 0x800F0000LL;
     p = script;
-    off = 4;
+    off = SCRIPT_HEAD_SIZE; // the entry's data
     // goto loop, not while: a real loop goes through loop.c and changes the register
     // allocation -- needed for the byte match
 loop:
@@ -2004,20 +2007,22 @@ loop:
             }
         }
 
+        // to the next entry: its 4-byte head, plus a ScriptHitSphere for kinds 2 and 6, or just the
+        // sphere's x, y, z and radius for kinds 3 and 7
         switch (p[2]) {
         case 2:
         case 6:
-            p += 16;
-            off += 16;
+            p += SCRIPT_HEAD_SIZE + sizeof(ScriptHitSphere);
+            off += SCRIPT_HEAD_SIZE + sizeof(ScriptHitSphere);
             break;
         case 3:
         case 7:
-            p += 8;
-            off += 8;
+            p += SCRIPT_HEAD_SIZE + offsetof(ScriptHitSphere, yaw);
+            off += SCRIPT_HEAD_SIZE + offsetof(ScriptHitSphere, yaw);
             break;
         default:
-            p += 4;
-            off += 4;
+            p += SCRIPT_HEAD_SIZE;
+            off += SCRIPT_HEAD_SIZE;
             break;
         }
 

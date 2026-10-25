@@ -1,9 +1,17 @@
 #include "ctx.h"
 #include "boxer.h"
 
+// A boxer model file (a BXSARU.BIN entry): byte offsets of the model and of its skeleton data.
+typedef struct BoxerModelFile {
+    s32 modelOfs;
+    s32 skeletonOfs;
+} BoxerModelFile;
+
 extern Boxer D_80146380_boxers[];
-extern u8 D_8014B7A0_boxerModelBufs[];
-extern u8 D_80159FA0_boxerModelCopies[];
+// The four 0x7400-byte model buffers lie back to back: the boxers' models, then their copies
+// (D_801613A0_boxer2ModelCopy is the fourth).
+extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
+extern u8 D_80159FA0_boxerModelCopies[][0x7400];
 extern u8 D_801613A0_boxer2ModelCopy[];
 extern u8 *D_80135D84_anims;
 extern s16 D_80135D2E_downCount;
@@ -38,16 +46,16 @@ void Boxing_InitBoxers_801053FC(void) {
 
     q = D_80146380_boxers;
     q[1].facing = 0x800;
-    d = D_8014B7A0_boxerModelBufs;
-    q[0].skeleton = d + ((s32 *)d)[1];
-    q[0].model[0] = d + ((s32 *)d)[0];
-    d = D_80159FA0_boxerModelCopies;
-    q[0].model[1] = d + ((s32 *)d)[0];
-    d -= 0x7400;
-    q[1].skeleton = d + ((s32 *)d)[1];
-    q[1].model[0] = d + ((s32 *)d)[0];
+    d = D_8014B7A0_boxerModelBufs[0];
+    q[0].skeleton = d + ((BoxerModelFile *)d)->skeletonOfs;
+    q[0].model[0] = d + ((BoxerModelFile *)d)->modelOfs;
+    d = D_80159FA0_boxerModelCopies[0];
+    q[0].model[1] = d + ((BoxerModelFile *)d)->modelOfs;
+    d -= sizeof(D_80159FA0_boxerModelCopies[0]); // back one buffer: boxer 1's model, D_8014B7A0_boxerModelBufs[1]
+    q[1].skeleton = d + ((BoxerModelFile *)d)->skeletonOfs;
+    q[1].model[0] = d + ((BoxerModelFile *)d)->modelOfs;
     d = D_801613A0_boxer2ModelCopy;
-    q[1].model[1] = d + ((s32 *)d)[0];
+    q[1].model[1] = d + ((BoxerModelFile *)d)->modelOfs;
     Boxing_InitBoxerPrims_80104FF0(&q[0], 0);
     Boxing_ResetBoxerState_80104DC8(&q[0], 0);
     q[0].downTimer = 0;

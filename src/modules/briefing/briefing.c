@@ -380,13 +380,13 @@ extern s16 D_8013B4C6_blinkRow;
 extern u16 D_8013B4C0_blinkX[];
 extern Sys D_800F4410_gameHi;
 extern u8 D_8013B4CC_messages[];
-extern u8 D_8013B608_linesRaceRule[];
-extern u8 D_8013B5D2_linesCatchSpecter[];
-extern u8 D_8013B58A_linesRemaining[];
-extern u8 D_8013B578_linesCapture[];
-extern u8 D_8013B5AE_linesCaptureMore[];
-extern u8 D_8013B59C_linesCleared[];
-extern u8 D_8013B5C0_linesCompleted[];
+extern TriEntry D_8013B608_linesRaceRule[];
+extern TriEntry D_8013B5D2_linesCatchSpecter[];
+extern TriEntry D_8013B58A_linesRemaining[];
+extern TriEntry D_8013B578_linesCapture[];
+extern TriEntry D_8013B5AE_linesCaptureMore[];
+extern TriEntry D_8013B59C_linesCleared[];
+extern TriEntry D_8013B5C0_linesCompleted[];
 extern s16 D_8013B82A_model1Flags;
 extern u8 D_8013B61C_glyphWidths[];
 extern s32 D_8013B71C_countUp;
@@ -1903,12 +1903,12 @@ void Briefing_DrawStageInfo_80139248(void) {
     s32 r;
     s32 g;
     s32 x;
-    u8 *q;
+    TriEntry *q;
     u16 m;
 
     m = D_800EC410_game.room;
     if (m == 0x13 || m == 0x24) {
-        Briefing_DrawLines_8013912C((TriEntry *)D_8013B608_linesRaceRule, 3);
+        Briefing_DrawLines_8013912C(D_8013B608_linesRaceRule, 3);
         return;
     }
 
@@ -1921,14 +1921,14 @@ void Briefing_DrawStageInfo_80139248(void) {
         switch ((s16)sc->clearStatus) {
         case 0:
             if (lvl == 0x11 || (u32)(lvl - 0x16) < 9) {
-                Briefing_DrawLines_8013912C((TriEntry *)D_8013B5D2_linesCatchSpecter, 2);
+                Briefing_DrawLines_8013912C(D_8013B5D2_linesCatchSpecter, 2);
             } else if ((s16)sc->monkeysCaught > 0) {
                 v = (s16)sc->monkeysToCatch - (s16)sc->monkeysCaught;
-                Briefing_DrawLines_8013912C((TriEntry *)D_8013B58A_linesRemaining, 3);
+                Briefing_DrawLines_8013912C(D_8013B58A_linesRemaining, 3);
                 Briefing_DrawBigNumber_8013982C(0x30, 0x58, v);
             } else {
                 v = (s16)sc->monkeysToCatch;
-                Briefing_DrawLines_8013912C((TriEntry *)D_8013B578_linesCapture, 3);
+                Briefing_DrawLines_8013912C(D_8013B578_linesCapture, 3);
                 Briefing_DrawBigNumber_8013982C(0x80, 0x58, v);
             }
             break;
@@ -1937,15 +1937,15 @@ void Briefing_DrawStageInfo_80139248(void) {
 
             if ((s16)sc->stage18Status > 0) {
                 v = (s16)sc->stageMonkeys - (s16)sc->monkeysCaught;
-                Briefing_DrawLines_8013912C((TriEntry *)D_8013B5AE_linesCaptureMore, 3);
+                Briefing_DrawLines_8013912C(D_8013B5AE_linesCaptureMore, 3);
                 Briefing_DrawBigNumber_8013982C(0x90, 0x58, v);
             } else {
-                Briefing_DrawLines_8013912C((TriEntry *)D_8013B59C_linesCleared, 2);
+                Briefing_DrawLines_8013912C(D_8013B59C_linesCleared, 2);
                 D_8013B82A_model1Flags = 0;
             }
             break;
         case 2:
-            Briefing_DrawLines_8013912C((TriEntry *)D_8013B5C0_linesCompleted, 2);
+            Briefing_DrawLines_8013912C(D_8013B5C0_linesCompleted, 2);
             D_8013B82A_model1Flags = 0;
             break;
         }
@@ -1956,16 +1956,19 @@ void Briefing_DrawStageInfo_80139248(void) {
         break;
     case 0x12:
         v = (s16)sc->monkeysToCatchTimeAttack;
-        Briefing_DrawLines_8013912C((TriEntry *)D_8013B578_linesCapture, 3);
+        Briefing_DrawLines_8013912C(D_8013B578_linesCapture, 3);
         Briefing_DrawBigNumber_8013982C(0x80, 0x58, v);
         r = TimeAttack_RankTimes_80097F40(lvl);
         g = D_800EC410_game.nextRankTime;
         if (g != -1) {
-            q = D_8013B578_linesCapture + 0x7E;
-            Briefing_DrawLines_8013912C((TriEntry *)q, 1);
-            x = Font_StringWidth_800822C4(Briefing_NthString_801361D8(D_8013B4CC_messages, *(s16 *)(D_8013B578_linesCapture + 0x7E)));
-            Hud_DrawTime_8005F9A8(((s16 *)q)[1] + x + 0x18, 0xC0, g);
-            Hud_DrawRankIcon_8005F6BC(((s16 *)q)[1] + x, 0xB8, g, r);
+            // the line tables are 3-entry rows back to back from D_8013B578_linesCapture; row 7 (0x8013B5F6) is
+            // message 8, "Beat the best time". Reached from linesCapture: its own symbol changes the register
+            // allocation; needed for the byte match
+            q = &D_8013B578_linesCapture[7 * 3];
+            Briefing_DrawLines_8013912C(q, 1);
+            x = Font_StringWidth_800822C4(Briefing_NthString_801361D8(D_8013B4CC_messages, D_8013B578_linesCapture[7 * 3].message));
+            Hud_DrawTime_8005F9A8(q->x + x + 0x18, 0xC0, g);
+            Hud_DrawRankIcon_8005F6BC(q->x + x, 0xB8, g, r);
         }
         break;
     }

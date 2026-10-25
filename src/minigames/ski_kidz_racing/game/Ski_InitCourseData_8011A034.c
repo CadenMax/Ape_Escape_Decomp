@@ -7,6 +7,23 @@ typedef struct Col {
     s16 b;
 } Col;
 
+// The course's cell section (offset in the course data's first word): a 64 x 64 index of halfword offsets
+// into the cell shapes that follow it (Ski_DrawCellShape_8011A454).
+typedef struct CellGrid {
+    s16 unk0;                           // unk0 and unk2 must both be 0x40, the index's side
+    s16 unk2;
+    s32 index[64 * 64];                 // 0x4
+    s16 shapes[1];                      // 0x4004
+} CellGrid;
+
+// The course data's head: byte offsets of its sections (cell grid, -, course header, BGM sequence).
+typedef struct CourseFile {
+    s32 cellsOfs;                       // CellGrid (Ski_InitCourseData_8011A034)
+    s32 unk4;
+    s32 hdrOfs;                         // the course header: nodes, gates, start line (Ski_InitCourseData_8011A034)
+    s32 bgmOfs;                         // the course's BGM sequence (Ski_PlayBGM_8011E9FC)
+} CourseFile;
+
 typedef struct Hdr {
     u8 pad0[4];
     s16 nodesOfs;                       // halfword offset of the course node table
@@ -33,9 +50,9 @@ extern u8 D_80177E00_cellShadeColors[64][4];
 extern Col D_801386DC[]; // per course, 0x12 bytes each; only r/g/b (+0xC) are read, to build D_80140488
 extern u32 D_80140488; // 0x40000000 | the course's B << 16 | G << 8 | R (D_801386DC); nothing reads it
 extern u8 *D_80140440_courseData;
-extern u8 *D_8014047C_cellIndex;
-extern u8 *D_80140494_cellGrid;
-extern u8 *D_80140480_cellShapes;
+extern s32 *D_8014047C_cellIndex;
+extern CellGrid *D_80140494_cellGrid;
+extern s16 *D_80140480_cellShapes;
 extern Hdr *D_801404A8_courseNodes;
 extern s16 D_80140478_startLineX;
 extern s16 D_8014047A_startLineZ;
@@ -60,7 +77,7 @@ void Ski_InitCourseData_8011A034(s16 idx) {
     s16 r;
     s16 g;
     s16 b;
-    u8 *h;
+    CellGrid *h;
     Hdr *q1;
     Hdr *q2;
     s32 v;
@@ -89,22 +106,23 @@ void Ski_InitCourseData_8011A034(s16 idx) {
         d[2] = v;
     }
 
-    h = D_80140440_courseData + *(s32 *)D_80140440_courseData;
-    D_8014047C_cellIndex = h + 4;
+    h = (CellGrid *)(D_80140440_courseData + ((CourseFile *)D_80140440_courseData)->cellsOfs);
+    D_8014047C_cellIndex = h->index;
     D_80140494_cellGrid = h;
-    D_80140480_cellShapes = h + 0x4004;
+    D_80140480_cellShapes = h->shapes;
 
-    if (*(s16 *)h != 0x40) {
+    // *&: a plain member load is scheduled ahead of the D_80140494_cellGrid store; needed for the byte match
+    if (*&h->unk0 != 0x40) {
         for (;;) {
         }
     }
 
-    if (((s16 *)D_80140494_cellGrid)[1] != 0x40) {
+    if (D_80140494_cellGrid->unk2 != 0x40) {
         for (;;) {
         }
     }
 
-    q1 = (Hdr *)(D_80140440_courseData + ((s32 *)D_80140440_courseData)[2]);
+    q1 = (Hdr *)(D_80140440_courseData + ((CourseFile *)D_80140440_courseData)->hdrOfs);
     D_801404A8_courseNodes = q1;
     D_80140478_startLineX = q1->startLineX;
     D_8014047A_startLineZ = q1->startLineZ;

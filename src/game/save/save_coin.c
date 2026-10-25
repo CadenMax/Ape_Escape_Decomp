@@ -67,14 +67,14 @@ void Save_AddRoomCoin_80084A34(u16 room) {
 }
 
 int Save_CountCoins_80084AD4(void) {
-    unsigned char *result = (unsigned char *)Save_GetCoinTable_800963C8();
+    CoinEntry *result = Save_GetCoinTable_800963C8();
     int count = 0;
     int i = count;
     int terminator = 0xFF;
-    unsigned char *entry = result;
+    CoinEntry *entry = result;
 
-    for (; i < 128; i++, entry += 2) {
-        if (entry[0] == terminator)
+    for (; i < 128; i++, entry++) {
+        if (entry->room == terminator)
             break;
         count++;
     }

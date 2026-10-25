@@ -401,7 +401,8 @@ void Cutscene_CmdFadeTile_801383D4(s32 cmd, u8 *args) {
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
     ((DR_TPAGE *)p)->code[0] = 0xE1000000 | ((args[3] & 3) << 5);
     setlen(p, 4);
-    p += 4;
+    // one 5-word packet: past its tag, the draw-mode word stands where the Tile's own tag would be
+    p += sizeof(u32);
     ((Tile *)p)->w = 0x180;
     ((Tile *)p)->xy = 0;
     ((Tile *)p)->h = 0x100;

@@ -32,6 +32,12 @@ typedef struct {
 } PolyFT4;
 
 extern s32 *D_80135D24_altBoneVerts;
+
+// One set of D_80135D24_altBoneVerts (its offset table gives each set's byte offset): a word, then the vertices.
+typedef struct AltBoneVerts {
+    s32 unk0;
+    SVECTOR verts[1];
+} AltBoneVerts;
 extern s16 D_80135D98_bufIdx;
 extern u16 D_8012E354_sinTable[];
 
@@ -54,7 +60,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     SVECTOR v;
     s32 z;
     s16 which;
-    u8 *alt;
+    SVECTOR *alt;
     Mdl *mdl;
     s16 cnt;
     s16 flag;
@@ -82,7 +88,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         useAltHead = 0;
     }
 
-    alt = (u8 *)D_80135D24_altBoneVerts + D_80135D24_altBoneVerts[o->altHeadIndex - 1] + 4;
+    alt = ((AltBoneVerts *)((u8 *)D_80135D24_altBoneVerts + D_80135D24_altBoneVerts[o->altHeadIndex - 1]))->verts;
     pc = (u16 *)o->skeleton;
     mdl = o->model[idx];
     cnt = *pc;
@@ -109,7 +115,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
             vp = vb;
 
             if (i == 2 && flag != 0) {
-                vp = (SVECTOR *)alt;
+                vp = alt;
             }
 
             vb += n;

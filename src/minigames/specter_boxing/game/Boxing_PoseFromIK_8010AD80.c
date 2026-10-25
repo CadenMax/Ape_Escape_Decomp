@@ -1,6 +1,19 @@
 #include "ctx.h"
 #include "boxer.h"
 
+// The skeleton data (Boxer.skeleton): a bone count, then one 10-byte record per bone. Boxing_DrawBoxer_80101620
+// projects nverts vertices per bone; here ofs is the bone's offset from its parent (x and z negated).
+typedef struct BoxerBoneRec {
+    s16 nverts;
+    s16 unk2;
+    s16 ofs[3];
+} BoxerBoneRec;
+
+typedef struct BoxerSkeleton {
+    u16 count;
+    BoxerBoneRec bones[1];
+} BoxerSkeleton;
+
 typedef struct {
     s16 m[3][3];
 } M33;
@@ -74,7 +87,8 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
     }
 
     dst = &obj->bones[1];
-    ofs = (s16 *)(obj->skeleton + 0x10);
+    ofs = ((BoxerSkeleton *)obj->skeleton)->bones[1].ofs;
+    // ofs += 5: one bone record; a BoxerBoneRec pointer stepped instead changes the code; needed for the byte match
     for (i = 1; i < 0xE; dst++, ofs += 5, i++) {
         code = *s++;
         cur = &obj->bones[code & 0xFF];

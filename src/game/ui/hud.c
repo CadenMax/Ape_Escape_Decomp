@@ -257,7 +257,7 @@ void Hud_Draw_8005E120(void) {
     a = b;
     p = D_800EC410_game.prim;
     gte_ldirv(0x1000, 0, 0);
-    gte_ldrgb(&env->c1C);
+    gte_ldrgb(&env->bgTopColour);
     p->x0 = 0;
     p->y0 = 0;
     gte_cc_b();
@@ -269,7 +269,7 @@ void Hud_Draw_8005E120(void) {
     addp(&D_800EC410_game.ot[0xFFF], p);
     p++;
     gte_ldirv(0x1000, 0, 0);
-    gte_ldrgb(&env->c18);
+    gte_ldrgb(&env->bgBottomColour);
     p->x0 = 0;
     p->y0 = a;
     gte_cc_b();

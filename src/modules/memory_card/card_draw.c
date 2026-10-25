@@ -33,11 +33,6 @@ typedef struct Entry2 {
     u8 data[0x20];
 } Entry2;
 
-typedef struct Pair {
-    s16 x;
-    s16 y;
-} Pair;
-
 typedef struct Sub {
     u8 unk0[0x24];
 } Sub;
@@ -115,6 +110,8 @@ s32 CardMenu_DrawMenuTitle_8013FB60(s32 menu) {
                   ((Elem *)(D_801414AC_menuTitles - offsetof(Elem, text)))[menu].x,
                   ((Elem *)(D_801414AC_menuTitles - offsetof(Elem, text)))[menu].y, 1);
 
+    // the subtitles are rows of one Elem table from 0x80141514: pocket rows 0-1, card row 2, monkey book row 3;
+    // cases 1 and 2 find the table's start from their own row's text
     switch (menu) {
     case 0:
         p = D_80141518_pocketSubtitle;
@@ -127,7 +124,7 @@ s32 CardMenu_DrawMenuTitle_8013FB60(s32 menu) {
         Elem *f;
 
         q = D_80141560_cardSubtitle;
-        f = (Elem *)(q - 0x4C);
+        f = (Elem *)(q - offsetof(Elem, text)) - 2;
         CardMenu_DrawText_80136000(q, f[2].x, f[2].y, 0);
         break;
     }
@@ -136,7 +133,7 @@ s32 CardMenu_DrawMenuTitle_8013FB60(s32 menu) {
         Elem *g;
 
         r = D_80141584_monkeyBookSubtitle;
-        g = (Elem *)(r - 0x70);
+        g = (Elem *)(r - offsetof(Elem, text)) - 3;
         CardMenu_DrawText_80136000(r, g[3].x, g[3].y, 0);
         break;
     }
@@ -179,12 +176,12 @@ u8 *CardMenu_GetDefaultName_8013FD74(void) {
 s32 CardMenu_DrawNameEntryLabels_8013FD80(s16 *shown) {
     s32 i;
     Sub *sb;
-    Pair *pr;
+    Elem *pr;
 
     for (i = 0; i < 7; i++) {
         if (shown[i] == 1) {
             sb = &D_80141734_nameEntryLabels[i];
-            pr = (Pair *)((u8 *)&D_80141734_nameEntryLabels[i] - 4);
+            pr = (Elem *)((u8 *)&D_80141734_nameEntryLabels[i] - offsetof(Elem, text));
             CardMenu_DrawText_80136000(sb, pr->x, pr->y, 0);
         }
     }
@@ -197,14 +194,14 @@ int CardMenu_PocketDrawMenu_8013FE14(int selected, short *enabled)
     int i;
     short active = 1;
     char (*text)[36] = (char (*)[36])D_80141854_pocketMenuItems;
-    short *coords = (short *)D_80141854_pocketMenuItems - 2;
+    Elem *coords = (Elem *)(D_80141854_pocketMenuItems - offsetof(Elem, text));
 
     for (i = 0; i < 7; i++) {
         if (enabled[i] == active) {
             if (selected == i) {
-                CardMenu_DrawText_80136000(text[i], coords[i * 18], coords[i * 18 + 1], 1);
+                CardMenu_DrawText_80136000(text[i], coords[i].x, coords[i].y, 1);
             } else {
-                CardMenu_DrawText_80136000(text[i], coords[i * 18], coords[i * 18 + 1], 0);
+                CardMenu_DrawText_80136000(text[i], coords[i].x, coords[i].y, 0);
             }
         }
     }

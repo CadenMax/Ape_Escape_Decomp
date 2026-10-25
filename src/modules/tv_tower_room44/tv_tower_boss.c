@@ -12,6 +12,7 @@
 #include "game.h"
 #include "roomgrid.h"
 #include "player.h"
+#include "zako.h"
 #include "tvtowerboss.h"
 #include "inline_n.h"
 #include "ottag.h"
@@ -199,7 +200,7 @@ typedef struct {
 } Hit;
 
 extern u8 *D_80143D50_actorModels[];
-extern u16 *D_80143D60_actorAnims[];
+extern ZakoAnimBlock *D_80143D60_actorAnims[];
 extern TVBossDebris D_80143F08_debris[];
 extern u16 D_800AE9D0_rand1;
 extern u8 *D_800EC414_gamePrim;
@@ -311,8 +312,8 @@ typedef union {
 void TVTower_BindActorModel_8013D1F0(s32 idx, Obj *obj, void **animOut) {
     Header *h;
     Elem *e;
-    u16 *p;
-    u8 *q;
+    ZakoAnimBlock *p;
+    AnimRange *q;
     u8 *base;
 
     h = D_800EC410_game.zakoData;
@@ -320,9 +321,9 @@ void TVTower_BindActorModel_8013D1F0(s32 idx, Obj *obj, void **animOut) {
     D_80143D50_actorModels[idx] = (u8 *)h + ((Elem *)(base + (idx * 0x20)))->modelOfs;
     e = (Elem *)(base + (idx * 0x20));
     D_80143D60_actorAnims[idx] = p = (D_800EC410_game.zakoData + e->animOfs);
-    q = (u8 *)p + 4;
+    q = p->ranges;
     *animOut = q;
-    obj->animData = q + (*p * 4);
+    obj->animData = q + p->count;
     Model_BindAuto_80015BC0(obj, D_80143D50_actorModels[idx]);
 }
 

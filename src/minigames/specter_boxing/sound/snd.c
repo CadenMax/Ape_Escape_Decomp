@@ -19,12 +19,23 @@
 #include "ctx.h"
 #include "sound.h"
 
-// The start of a program record (D_80170F40_sndProgram).
-typedef struct SndProgramHead {
+// A program record (D_80170F40_sndProgram): an 8-byte head, then its tones.
+typedef struct SndProgram {
     u8 lastTone;                        // low 7 bits = last tone index (tones 0..n); bit 7 clears singleTone; 0xFF = one tone picked by key - program[6] (Snd_EvNoteOn)
     u8 volume;                          // program volume (SndVoice.volProg)
     u8 pan;                             // program pan, combined with the tone and channel pan
-} SndProgramHead;
+    u8 unk03[5];                        // bytes 4-6 are read by index through the u8 pointer
+    SndTone tones[1];                   // 0x08
+} SndProgram;
+
+// A controller event in the sequence data, at the read position.
+typedef struct SndCtlEvent {
+    u8 unk0;
+    u8 unk1;
+    u8 value;                           // controller value (event byte 2)
+    u8 tag;                             // SE form: voice tag (event byte 3)
+    u8 note;                            // SE form: note (event byte 4)
+} SndCtlEvent;
 
 // A slot of a sequence's channel table, 16 bytes.
 typedef struct SndSlotEntry {
@@ -888,11 +899,11 @@ u8 Snd_LookupProgram_80123564(u8 seq) {
 
     if ((*(u32 *)&p->loaded & 0xFF00FF00) == 0x01000000 && *(h = &D_8016F3F0_sndBankHeader->seProgOff) != -1) {
         base = ctrl->bank;
-        D_80170F40_sndProgram = base + *h + (D_8016F3D8_sndProgramTable[D_8016F3D4_sndSeqData[p->pos + 3] + 0xC9] + 0x190);
+        D_80170F40_sndProgram = ((SndSeData *)(base + *h))->programs + D_8016F3D8_sndProgramTable[D_8016F3D4_sndSeqData[p->pos + 3] + 0xC9];
         { u16 *q = &D_8016F3D8_sndProgramTable[D_8016F3D4_sndSeqData[p->pos + 3] + 0xC9];
         D_80170F48_sndCurData = base + *h;
-        D_80170F4C_sndChannel = (SndChannel *)(base + *h + (seq * 16 + 16));
-        D_80170F44_sndTone = (SndTone *)((u8 *)(*q + (s32)(base + *h)) + 0x198); }
+        D_80170F4C_sndChannel = &((SndSeData *)(base + *h))->ch[seq];
+        D_80170F44_sndTone = ((SndProgram *)(((SndSeData *)(base + *h))->programs + *q))->tones; }
         seq = 1;
     } else {
         k = p->status & 0xF;
@@ -909,8 +920,8 @@ u8 Snd_LookupProgram_80123564(u8 seq) {
             D_80170F40_sndProgram = (u8 *)(D_8016F3F0_sndBankHeader->progOff + (s32)ctrl->bank + D_8016F3D8_sndProgramTable[(e2 = (u8 *)(k * 16 + (s32)D_8016F3D4_sndSeqData))[offsetof(SndSeqFile, ch[0].program)] + 1]);
             { u16 *q = &D_8016F3D8_sndProgramTable[e2[offsetof(SndSeqFile, ch[0].program)] + 1];
             D_80170F48_sndCurData = p->data;
-            D_80170F4C_sndChannel = (SndChannel *)(p->data + (k * 16 + 16));
-            D_80170F44_sndTone = (SndTone *)(D_8016F3F0_sndBankHeader->progOff + (s32)ctrl->bank + *q + 8); } }
+            D_80170F4C_sndChannel = &((SndSeqFile *)p->data)->ch[k];
+            D_80170F44_sndTone = ((SndProgram *)(D_8016F3F0_sndBankHeader->progOff + (s32)ctrl->bank + *q))->tones; } }
         }
     }
 
@@ -1267,7 +1278,7 @@ u16 Snd_CalcNoteVolume_80124368(u8 seq, u8 pan, u8 side) {
 
     p = D_8016F3F8_sndSeqs;
     p += seq;
-    temp = D_80170F4C_sndChannel->outVol * ((SndProgramHead *)D_80170F40_sndProgram)->volume *
+    temp = D_80170F4C_sndChannel->outVol * ((SndProgram *)D_80170F40_sndProgram)->volume *
            D_8016F3E0_sndVelocityTable[p->data2 + 2] * D_80170F44_sndTone->volume;
     tmp = ((temp >> 14) * ((u8 *)D_801358CC_panTable)[side + ((pan >> 1) & 0x7E)]) >> 7;
     val = tmp;
@@ -1288,7 +1299,7 @@ u8 Snd_CalcPan_80124438(s32 arg0, s32 tone) {
     if ((arg0 & 0xFF) == 4) {
         arg0 = p->pan;
     } else {
-        arg0 = D_801354CC_sndPanCurve[(D_801354CC_sndPanCurve[(p->pan >> 2) + ((((SndProgramHead *)D_80170F40_sndProgram)->pan >> 2) << 5)] >> 2) + ((D_80170F4C_sndChannel->pan >> 2) << 5)];
+        arg0 = D_801354CC_sndPanCurve[(D_801354CC_sndPanCurve[(p->pan >> 2) + ((((SndProgram *)D_80170F40_sndProgram)->pan >> 2) << 5)] >> 2) + ((D_80170F4C_sndChannel->pan >> 2) << 5)];
     }
 
     D_80170F44_sndTone = D_80170F44_sndTone - (tone & 0xFF);
@@ -1470,13 +1481,13 @@ void Snd_CtlModulation_801248FC(u8 seq) {
 
         p->pos += 5;
     } else {
-        D_80170F4C_sndChannel->modulation = ((u8 *)(p->pos + (u32)D_8016F3D4_sndSeqData))[2];
+        D_80170F4C_sndChannel->modulation = ((SndCtlEvent *)(p->pos + (u32)D_8016F3D4_sndSeqData))->value;
 
         for (; i < 0x18; i++) {
             e2 = &D_8016E370_sndVoices.v[i];
             if ((e2->midiCh == (p->status & 0xF)) && (e2->bank == p->bank) &&
                 (e2->seq == seq) && (e2->active == 1)) {
-                tmp2 = ((u8 *)(p->pos + (u32)D_8016F3D4_sndSeqData))[2];
+                tmp2 = ((SndCtlEvent *)(p->pos + (u32)D_8016F3D4_sndSeqData))->value;
                 e2->vibOn = e2->active;
                 e2->vibDepth = tmp2;
             }
@@ -1495,7 +1506,7 @@ void Snd_CtlVibratoRate_80124ADC(u8 seq) {
 
     p = D_8016F3F8_sndSeqs;
     p = &p[seq];
-    val = 240 / (60 - ((((u8 *)(p->pos + (u32)D_8016F3D4_sndSeqData))[2] * 58) / 127));
+    val = 240 / (60 - ((((SndCtlEvent *)(p->pos + (u32)D_8016F3D4_sndSeqData))->value * 58) / 127));
 
     if (p->sePlaying != 0) {
         for (i = 0; i < 0x18; i++) {
@@ -2066,6 +2077,9 @@ void Snd_SetDmaCallback_8012637C(void *callback) {
     DMACallback(4, callback);
 }
 
+// The SPU DMA-complete callback, its own function right after Snd_SetDmaCallback_8012637C, which Snd_Init_80127078 registers it
+// with (DMACallback channel 4, the SPU). Clears SPUCNT's transfer bits and dmaBusy, starts the next queued transfer,
+// and calls the driver's DMA callback once the queue is empty.
 void func_801263A0(void) {
     SndCtl *ctrl;
     u8 i;
@@ -3039,7 +3053,7 @@ s16 Snd_SetBankSEVolume_80128300(s16 id, s16 vol) {
     D_80170F48_sndCurData = (u8 *)e->hdr + off;
     ret = *D_80170F48_sndCurData;
     *D_80170F48_sndCurData = vol;
-    D_80170F4C_sndChannel = (SndChannel *)((u8 *)e->hdr + D_8016F3F0_sndBankHeader->seProgOff + 0x10);
+    D_80170F4C_sndChannel = ((SndSeData *)((u8 *)e->hdr + D_8016F3F0_sndBankHeader->seProgOff))->ch;
 
     for (i = 0; i < 0x18; i++) {
         D_80170F4C_sndChannel->outVol = (D_80170F4C_sndChannel->volume * vol) >> 7;

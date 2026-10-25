@@ -1,46 +1,49 @@
 #include "ctx.h"
+#include "libgpu.h"
 
 extern s16 D_80135D98_bufIdx;
 extern s32 NormalClip(s32, s32, s32);
 extern s32 AverageZ3(u16, u16, u16);
 extern void AddPrim(u32 *, void *);
 
-#define TRI(STRIDE, PSZ, O1, O2)                                                    \
+// One record per primitive: packet type T twice (one per draw buffer, D_80135D98_bufIdx picks), then its 3 or 4
+// vertex indices (byte offsets into sxy, halved for zt). The screen xy words are stored into the packet's x0.. slots.
+#define TRI(T)                                                                      \
     for (; cnt != 0; cnt--) {                                                       \
-        i0 = ((s32 *)(p + (STRIDE) - 12))[0];                                       \
-        i1 = ((s32 *)(p + (STRIDE) - 12))[1];                                       \
-        i2 = ((s32 *)(p + (STRIDE) - 12))[2];                                       \
+        i0 = ((s32 *)(p + 2 * sizeof(T)))[0];                                       \
+        i1 = ((s32 *)(p + 2 * sizeof(T)))[1];                                       \
+        i2 = ((s32 *)(p + 2 * sizeof(T)))[2];                                       \
         v0 = *(s32 *)(sxy + i0);                                                    \
         v1 = *(s32 *)(sxy + i1);                                                    \
         v2 = *(s32 *)(sxy + i2);                                                    \
-        if (NormalClip(v0, v1, v2) >= 0) {                                       \
-            *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + 8) = v0;                              \
-            *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + (O1)) = v1;                           \
-            *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + (O2)) = v2;                           \
-            AddPrim(ot - AverageZ3(*(u16 *)(zt + (i0 >> 1)), *(u16 *)(zt + (i1 >> 1)), *(u16 *)(zt + (i2 >> 1))), p + D_80135D98_bufIdx * (PSZ)); \
+        if (NormalClip(v0, v1, v2) >= 0) {                                          \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x0)) = v0;     \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x1)) = v1;     \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x2)) = v2;     \
+            AddPrim(ot - AverageZ3(*(u16 *)(zt + (i0 >> 1)), *(u16 *)(zt + (i1 >> 1)), *(u16 *)(zt + (i2 >> 1))), p + D_80135D98_bufIdx * sizeof(T)); \
         }                                                                           \
-        p += (STRIDE);                                                              \
+        p += 2 * sizeof(T) + 3 * sizeof(s32);                                       \
     }                                                                               \
     break;
 
-#define QUAD(STRIDE, PSZ, O1, O2, O3)                                               \
+#define QUAD(T)                                                                     \
     for (; cnt != 0; cnt--) {                                                       \
-        i0 = ((s32 *)(p + (STRIDE) - 16))[0];                                       \
-        i1 = ((s32 *)(p + (STRIDE) - 16))[1];                                       \
-        i2 = ((s32 *)(p + (STRIDE) - 16))[2];                                       \
-        i3 = ((s32 *)(p + (STRIDE) - 16))[3];                                       \
+        i0 = ((s32 *)(p + 2 * sizeof(T)))[0];                                       \
+        i1 = ((s32 *)(p + 2 * sizeof(T)))[1];                                       \
+        i2 = ((s32 *)(p + 2 * sizeof(T)))[2];                                       \
+        i3 = ((s32 *)(p + 2 * sizeof(T)))[3];                                       \
         v0 = *(s32 *)(sxy + i0);                                                    \
         v1 = *(s32 *)(sxy + i1);                                                    \
         v2 = *(s32 *)(sxy + i2);                                                    \
         v3 = *(s32 *)(sxy + i3);                                                    \
-        if (NormalClip(v0, v1, v2) >= 0 || NormalClip(v1, v3, v2) >= 0) {     \
-            *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + 8) = v0;                                                \
-            *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + (O1)) = v1;                                             \
-            *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + (O2)) = v2;                                             \
-            *(s32 *)(D_80135D98_bufIdx * (PSZ) + p + (O3)) = v3;                                             \
-            AddPrim(ot - ((*(u16 *)(zt + (i0 >> 1)) + *(u16 *)(zt + (i1 >> 1)) + *(u16 *)(zt + (i2 >> 1)) + *(u16 *)(zt + (i3 >> 1))) >> 4), D_80135D98_bufIdx * (PSZ) + p); \
+        if (NormalClip(v0, v1, v2) >= 0 || NormalClip(v1, v3, v2) >= 0) {           \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x0)) = v0;     \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x1)) = v1;     \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x2)) = v2;     \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x3)) = v3;     \
+            AddPrim(ot - ((*(u16 *)(zt + (i0 >> 1)) + *(u16 *)(zt + (i1 >> 1)) + *(u16 *)(zt + (i2 >> 1)) + *(u16 *)(zt + (i3 >> 1))) >> 4), D_80135D98_bufIdx * sizeof(T) + p); \
         }                                                                           \
-        p += (STRIDE);                                                              \
+        p += 2 * sizeof(T) + 4 * sizeof(s32);                                       \
     }                                                                               \
     break;
 
@@ -71,21 +74,21 @@ void Boxing_DrawModelPrims_80100CC0(u8 *base, u8 *sxy, u8 *zt, u32 *ot) {
 
         switch (type) {
         case 8:
-            TRI(0x4C, 0x20, 0x10, 0x18)
+            TRI(POLY_FT3)
         case 9:
-            QUAD(0x60, 0x28, 0x10, 0x18, 0x20)
+            QUAD(POLY_FT4)
         case 10:
-            TRI(0x5C, 0x28, 0x14, 0x20)
+            TRI(POLY_GT3)
         case 11:
-            QUAD(0x78, 0x34, 0x14, 0x20, 0x2C)
+            QUAD(POLY_GT4)
         case 12:
-            TRI(0x34, 0x14, 0xC, 0x10)
+            TRI(POLY_F3)
         case 13:
-            QUAD(0x40, 0x18, 0xC, 0x10, 0x14)
+            QUAD(POLY_F4)
         case 14:
-            TRI(0x44, 0x1C, 0x10, 0x18)
+            TRI(POLY_G3)
         case 15:
-            QUAD(0x58, 0x24, 0x10, 0x18, 0x20)
+            QUAD(POLY_G4)
         }
     }
 }

@@ -19,7 +19,7 @@ extern s32 D_80140358_camX;
 extern s32 D_80140360_camZ;
 extern s32 D_80140398_terrainPrimIdx;
 extern u32 *D_80140388_terrainPrims;
-extern u8 *D_801403FC_terrainPrimBufs;
+extern u32 *D_801403FC_terrainPrimBufs;
 extern s16 D_80140460_modelPrimWords;
 extern u8 *D_80140464_modelPrimCursor;
 extern s16 D_80140410_viewWidth;
@@ -44,6 +44,13 @@ extern void Ski_DrawTerrainLod2_8010AFD4(s32, s32, s32, s32, s32, s32);
 extern void Ski_DrawTerrainLod1_8010BBA8(s16, s16);
 extern void Ski_DrawTerrainLod3_8010BFC0(s16, s16, s16, s16, s16, s16);
 extern void Ski_DrawTerrainLod4_8010C6D0(s16, s16);
+
+// One frame's terrain packet buffer, in words (Ski_InitSky_80119E10 allocates two: 0xA900 bytes). The packets
+// are written from the end down (D_80140398_terrainPrimIdx); split screen gives each view half.
+#define TERRAIN_BUF_WORDS 0x1520
+
+// Split screen: the second view's model packets start this far into the frame's 0x2000-byte buffer.
+#define MODEL_PRIM_VIEW_BYTES 0x1000
 
 #define ABS(x) abs(x)
 extern int abs(int);
@@ -85,7 +92,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     s16 xl;
     s16 u1r;
     s16 xr;
-    u8 *pp;
+    u32 *pp;
     s16 m;
     s16 tm;
     s32 lo2;
@@ -245,31 +252,31 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     SetGeomOffset(D_80140412_geomOffsetX, D_80140414_geomOffsetY);
 
     if (!(D_801403F8_raceFlags & 0x400)) {
-        D_80140398_terrainPrimIdx = 0x1520;
+        D_80140398_terrainPrimIdx = TERRAIN_BUF_WORDS;
         D_80140460_modelPrimWords = 0;
         pp = D_801403FC_terrainPrimBufs;
 
         if (D_801403D0_bufIdx != 0) {
-            pp += 0x5480;
+            pp += TERRAIN_BUF_WORDS;
         }
 
-        D_80140388_terrainPrims = (u32 *)pp;
+        D_80140388_terrainPrims = pp;
         D_80140464_modelPrimCursor = &D_80173E00_cellShapePrimBufs[D_801403D0_bufIdx << 13];
     } else {
-        D_80140398_terrainPrimIdx = 0xA90;
+        D_80140398_terrainPrimIdx = TERRAIN_BUF_WORDS / 2;
         D_80140460_modelPrimWords = 0x400;
         pp = D_801403FC_terrainPrimBufs;
 
         if (D_801403D0_bufIdx != 0) {
-            pp += 0x5480;
+            pp += TERRAIN_BUF_WORDS;
         }
 
-        D_80140388_terrainPrims = (u32 *)pp;
+        D_80140388_terrainPrims = pp;
         D_80140464_modelPrimCursor = &D_80173E00_cellShapePrimBufs[D_801403D0_bufIdx << 13];
 
         if (view) {
-            D_80140388_terrainPrims = (u32 *)(pp + 0x2A40);
-            D_80140464_modelPrimCursor = D_80140464_modelPrimCursor + 0x1000;
+            D_80140388_terrainPrims = pp + TERRAIN_BUF_WORDS / 2;
+            D_80140464_modelPrimCursor = D_80140464_modelPrimCursor + MODEL_PRIM_VIEW_BYTES;
         }
     }
 

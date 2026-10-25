@@ -59,6 +59,9 @@ extern u16 D_801403F8_raceFlags;
 extern u16 D_80140350_raceSeed;
 extern u16 D_801403BE_sessionSeed;
 extern u8 *D_80140348_replayOt2Buf;
+// Ordering-table entries per buffer (the ClearOTag length); the buffers sit back to back.
+#define OT_LEN 0x440
+
 extern u32 *D_80140418_ot2Bufs;
 extern u32 *D_8014041C_ot2Buf1;
 extern s16 D_80140378_racerCount;
@@ -154,7 +157,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     }
 
     D_80140418_ot2Bufs = (u32 *)D_80140348_replayOt2Buf;
-    D_8014041C_ot2Buf1 = (u32 *)D_80140348_replayOt2Buf + 0x440;
+    D_8014041C_ot2Buf1 = (u32 *)D_80140348_replayOt2Buf + OT_LEN;
 
     if (!(D_801403F8_raceFlags & 0x400)) {
         D_80140378_racerCount = 5;
@@ -228,12 +231,12 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     D_801404F4_rumbleLarge = 0;
     D_801404F2_rumbleSmallP2 = 0;
     D_801404F6_rumbleLargeP2 = 0;
-    ClearOTag(D_80142C28_otBufs, 0x440);
-    ClearOTag(D_80142C28_otBufs + 0x440, 0x440);
+    ClearOTag(D_80142C28_otBufs, OT_LEN);
+    ClearOTag(D_80142C28_otBufs + OT_LEN, OT_LEN);
 
     if (D_801403F8_raceFlags & 0x400) {
-        ClearOTag(D_80140418_ot2Bufs, 0x440);
-        ClearOTag(D_8014041C_ot2Buf1, 0x440);
+        ClearOTag(D_80140418_ot2Bufs, OT_LEN);
+        ClearOTag(D_8014041C_ot2Buf1, OT_LEN);
     }
 
     D_80140394_padHeld = D_801403A8_pad1Held = D_801403B0_pad2Held = -1;
@@ -305,12 +308,12 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     Snd_Tick_8012D298();
     Ski_StartLoopSE_80112354();
     Ski_PlayCourseBGM_8011F688();
-    ClearOTag(D_80142C28_otBufs, 0x440);
-    ClearOTag(D_80142C28_otBufs + 0x440, 0x440);
+    ClearOTag(D_80142C28_otBufs, OT_LEN);
+    ClearOTag(D_80142C28_otBufs + OT_LEN, OT_LEN);
 
     if (D_801403F8_raceFlags & 0x400) {
-        ClearOTag(D_80140418_ot2Bufs, 0x440);
-        ClearOTag(D_8014041C_ot2Buf1, 0x440);
+        ClearOTag(D_80140418_ot2Bufs, OT_LEN);
+        ClearOTag(D_8014041C_ot2Buf1, OT_LEN);
     }
 
     frame = 0;
@@ -653,7 +656,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             Ski_DrawTerrain_8011C310(active, 1);
             AddPrim(D_801403A4_curOt, &o1[D_801403D0_bufIdx]);
             AddPrim(D_801403A4_curOt, &a1[D_801403D0_bufIdx]);
-            D_801403A4_curOt = D_80142C28_otBufs + D_801403D0_bufIdx * 0x440;
+            D_801403A4_curOt = D_80142C28_otBufs + D_801403D0_bufIdx * OT_LEN;
             Ski_DrawHud2P_80103A88(active);
             AddPrim(D_801403A4_curOt + 0x43E, &tl[D_801403D0_bufIdx]);
             AddPrim(D_801403A4_curOt + 0x43E, &o2[D_801403D0_bufIdx]);

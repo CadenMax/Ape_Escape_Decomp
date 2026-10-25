@@ -8,6 +8,14 @@ typedef struct AnimRange {
     u16 end;                // 0x02 last frame of the animation
 } AnimRange;
 
+// A .ZED animation block (at ZakoTypeData.animOfs): the count of AnimRange pairs, the pairs, then the frame data
+// (Zako_GetAnimTable_800520C8: animTable = ranges, animData = &ranges[count]).
+typedef struct ZakoAnimBlock {
+    u16 count;              // 0x00
+    u16 unk2;
+    AnimRange ranges[1];    // 0x04
+} ZakoAnimBlock;
+
 // A ZAKO (regular enemy) slot: D_800E6A20_zako[16], 0xE4 bytes each
 // (Game_ResetActors_80010B50 clears 0x39 words per slot; Zako_UpdateAll_800511C4 steps 0xE4).
 // Each frame Zako_UpdateAll calls D_800AF430_zakoHandlers[type](slot); the handlers live in

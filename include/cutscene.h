@@ -56,6 +56,14 @@ typedef struct CutObjEntry {
     u8 type;                // 0x03 2 = room-format model, 3 = boned model, 4 = copy of object ref (Cutscene_GetObjectType)
 } CutObjEntry;
 
+// The head of a command packet in a scene's command list: Cutscene_Play* runs each through
+// D_8013C21C_cmdHandlers[cmd] with the data after the head, then steps to the next packet by len halfwords.
+typedef struct CutCmdHead {
+    u16 len;                // 0x00 packet length in halfwords; 0 ends the list
+    u8 cmd;                 // 0x02 command number, index into D_8013C21C_cmdHandlers
+    u8 unk3;
+} CutCmdHead;
+
 // The last model-drawing command: D_8013C5C0_lastDrawCmd. Each draw command stores a handler (itself,
 // or Cutscene_CmdDrawBonedScaled for commands 31/32) and its packet data here; no reader was found.
 typedef struct CutDrawCmd {

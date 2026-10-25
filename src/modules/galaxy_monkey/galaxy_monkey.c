@@ -4290,15 +4290,24 @@ void GalaxyMonkey_ResetBonusTally_8013DFB4(void) {
     D_8013FD80_bonusTally.step = 0;
 }
 
+// The bonus tally's text, built in the scratchpad: each player's level and lives as digits, and the four
+// bonus amounts (GalaxyMonkey_FormatNumber_8013DF34).
+typedef struct BonusText {
+    u8 level[2][5];
+    u8 lives[2][10];
+    u8 livesBonus[2][10];
+    u8 levelBonus[2][10];
+} BonusText;
+
 s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
-    u8 *buf;
+    BonusText *txt;
     s32 pad;
     s32 done;
     s32 ticked;
     s32 n;
 
     done = 1;
-    buf = (u8 *)0x1F800000;
+    txt = (BonusText *)0x1F800000;
     pad = (D_8013FC38_players.held1 & D_8013FC38_players.changed1) | (D_8013FC38_players.held2 & D_8013FC38_players.changed2);
 
     if (D_8013FD80_bonusTally.step == 0) {
@@ -4317,32 +4326,32 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
         GalaxyMonkey_DrawText_801383A8(0xA2, 0x34, D_8013EFE0_strBonus, 0x808080);
         n = D_8013FC38_players.pl[0].level;
         if (n < 10) {
-            buf[0] = n + '0';
-            buf[1] = 0;
+            txt->level[0][0] = n + '0';
+            txt->level[0][1] = 0;
         } else {
-            buf[2] = 0;
-            buf[0] = n / 10 + '0';
-            buf[1] = n % 10 + '0';
+            txt->level[0][2] = 0;
+            txt->level[0][0] = n / 10 + '0';
+            txt->level[0][1] = n % 10 + '0';
         }
 
         n = D_8013FCAC_pl1Level;
         if (n < 10) {
-            buf[5] = n + '0';
-            buf[6] = 0;
+            txt->level[1][0] = n + '0';
+            txt->level[1][1] = 0;
         } else {
-            buf[7] = 0;
-            buf[5] = n / 10 + '0';
-            buf[6] = n % 10 + '0';
+            txt->level[1][2] = 0;
+            txt->level[1][0] = n / 10 + '0';
+            txt->level[1][1] = n % 10 + '0';
         }
 
-        buf[11] = 0;
-        buf[21] = 0;
-        buf[10] = D_8013FC38_players.pl[0].lives + '0';
-        buf[20] = D_8013FC38_players.pl[1].lives + '0';
-        GalaxyMonkey_FormatNumber_8013DF34(D_8013FD80_bonusTally.livesBonus1, buf + 0x1E);
-        GalaxyMonkey_FormatNumber_8013DF34(D_8013FD80_bonusTally.livesBonus2, buf + 0x28);
-        GalaxyMonkey_FormatNumber_8013DF34(D_8013FD80_bonusTally.levelBonus1, buf + 0x32);
-        GalaxyMonkey_FormatNumber_8013DF34(D_8013FD80_bonusTally.levelBonus2, buf + 0x3C);
+        txt->lives[0][1] = 0;
+        txt->lives[1][1] = 0;
+        txt->lives[0][0] = D_8013FC38_players.pl[0].lives + '0';
+        txt->lives[1][0] = D_8013FC38_players.pl[1].lives + '0';
+        GalaxyMonkey_FormatNumber_8013DF34(D_8013FD80_bonusTally.livesBonus1, txt->livesBonus[0]);
+        GalaxyMonkey_FormatNumber_8013DF34(D_8013FD80_bonusTally.livesBonus2, txt->livesBonus[1]);
+        GalaxyMonkey_FormatNumber_8013DF34(D_8013FD80_bonusTally.levelBonus1, txt->levelBonus[0]);
+        GalaxyMonkey_FormatNumber_8013DF34(D_8013FD80_bonusTally.levelBonus2, txt->levelBonus[1]);
         ticked = 0;
 
         if (D_8013F420_playState.joined & 1) {
@@ -4352,10 +4361,10 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
             GalaxyMonkey_DrawLifeIcon_8013B484(0x50, 0x54);
             GalaxyMonkey_DrawSmallText_8013850C(0x70, 0x64, D_8013EFE8_strX, 0x808080);
             GalaxyMonkey_DrawText_801383A8(0x50, 0x76, D_8013EFEC_strLevel, 0x808080);
-            GalaxyMonkey_DrawText_801383A8(0x80, 0x60, buf + 10, 0x808080);
-            GalaxyMonkey_DrawText_801383A8(0x98, 0x76, buf, 0x808080);
-            GalaxyMonkey_DrawText_801383A8(0xDC, 0x60, buf + 0x1E, 0x808080);
-            GalaxyMonkey_DrawText_801383A8(0xDC, 0x76, buf + 0x32, 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0x80, 0x60, txt->lives[0], 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0x98, 0x76, txt->level[0], 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0xDC, 0x60, txt->livesBonus[0], 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0xDC, 0x76, txt->levelBonus[0], 0x808080);
 
             if (D_8013FD80_bonusTally.step >= 0xB5) {
                 if (pad & 0x860) {
@@ -4389,10 +4398,10 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
             GalaxyMonkey_DrawLifeIcon_8013B484(0x50, 0x96);
             GalaxyMonkey_DrawSmallText_8013850C(0x70, 0xA6, D_8013EFE8_strX, 0x808080);
             GalaxyMonkey_DrawText_801383A8(0x50, 0xB8, D_8013EFEC_strLevel, 0x808080);
-            GalaxyMonkey_DrawText_801383A8(0x80, 0xA2, buf + 20, 0x808080);
-            GalaxyMonkey_DrawText_801383A8(0x98, 0xB8, buf + 5, 0x808080);
-            GalaxyMonkey_DrawText_801383A8(0xDC, 0xA2, buf + 0x28, 0x808080);
-            GalaxyMonkey_DrawText_801383A8(0xDC, 0xB8, buf + 0x3C, 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0x80, 0xA2, txt->lives[1], 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0x98, 0xB8, txt->level[1], 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0xDC, 0xA2, txt->livesBonus[1], 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0xDC, 0xB8, txt->levelBonus[1], 0x808080);
 
             if (D_8013FD80_bonusTally.step >= 0xB5) {
                 if (pad & 0x60) {

@@ -1,6 +1,9 @@
 #include "ctx.h"
 
-extern s8 D_8015F240_heightMap[256][256];
+// The height map's side: 256 x 256 cells, so a cell's pointer + HEIGHTMAP_W is the cell one row down.
+#define HEIGHTMAP_W 256
+
+extern s8 D_8015F240_heightMap[HEIGHTMAP_W][HEIGHTMAP_W];
 
 s32 Ski_GetTerrainHeight_80117324(s16 px, s16 pz) {
     s16 x;
@@ -17,8 +20,8 @@ s32 Ski_GetTerrainHeight_80117324(s16 px, s16 pz) {
         p = &D_8015F240_heightMap[y & 0xFF][x & 0xFF];
         p00 = p[0] * 3;
         p10 = p[1] * 3;
-        p01 = p[0x100] * 3;
-        p11 = p[0x101] * 3;
+        p01 = p[HEIGHTMAP_W] * 3;
+        p11 = p[HEIGHTMAP_W + 1] * 3;
     } else {
         p00 = D_8015F240_heightMap[y & 0xFF][x & 0xFF] * 3;
         p10 = D_8015F240_heightMap[y & 0xFF][(x + 1) & 0xFF] * 3;

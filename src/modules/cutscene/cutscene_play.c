@@ -257,7 +257,7 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
         Gfx_SwapBuffers_8005DF78();
         p = cmds;
         while (*p != 0) {
-            D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
+            D_8013C21C_cmdHandlers[((CutCmdHead *)p)->cmd](p, p + 2);
 
             p += *p;
         }
@@ -814,7 +814,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         Gfx_SwapBuffers_8005DF78();
         p = cmds;
         while (*p != 0) {
-            D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
+            D_8013C21C_cmdHandlers[((CutCmdHead *)p)->cmd](p, p + 2);
             p += *p;
         }
 

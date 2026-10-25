@@ -887,7 +887,7 @@ void RoomModel_StepFrame_80016E88(RoomModel *rm) {
     inner = rm->model;
     frame = rm->frame;
     flags = rm->animFlags;
-    ptr = (u16 *)((u8 *)inner + inner->tblofs * 4);
+    ptr = (u16 *)((u32 *)inner + inner->tblofs);
     next = frame + 1;
 
     if (!(flags & 1)) {
@@ -1059,6 +1059,10 @@ typedef struct {
 typedef union { EmitG4Scratch *p; u32 i; } EmitG4ScratchPtr;
 
 extern MATRIX D_800E7980_viewMatrix;
+
+// The MATRIX block in front of D_800E7DC0_projVerts: D_800E7980_viewMatrix, D_800E79A0_lightColorSaved and the
+// 32 D_800E79C0_roomModelMats, so projVerts - VIEW_MATRIX_BLOCK_LEN matrices is the view matrix again.
+#define VIEW_MATRIX_BLOCK_LEN 34
 struct ProjVertZ;
 
 extern MATRIX D_800AE920_identityMatrix;
@@ -1103,8 +1107,8 @@ void RoomModels_Draw_80016F54(void) {
 
     base = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     far = D_800EC060_roomGrid.modelFarZ;
-    SetRotMatrix((MATRIX *)((s32 *)D_800E7DC0_projVerts - 0x110));
-    SetTransMatrix((MATRIX *)((s32 *)D_800E7DC0_projVerts - 0x110));
+    SetRotMatrix((MATRIX *)D_800E7DC0_projVerts - VIEW_MATRIX_BLOCK_LEN);
+    SetTransMatrix((MATRIX *)D_800E7DC0_projVerts - VIEW_MATRIX_BLOCK_LEN);
     {
     RoomDrawScratch *sc = (RoomDrawScratch *)0x1F800000;
     sc->unk3C6 = 0;
@@ -1135,7 +1139,7 @@ void RoomModels_Draw_80016F54(void) {
             four = 4;
             st = &D_800F4410_gameHi;
             // the do/while(0) nest only shifts loop.c's hoisting thresholds; needed for the byte match
-            do { do { cam45 = (u8 *)&D_800E7980_viewMatrix + 0x440; } while (0); } while (0);
+            do { do { cam45 = &D_800E7980_viewMatrix + VIEW_MATRIX_BLOCK_LEN; } while (0); } while (0);
 
             do {
                 gte_SetTransMatrix(&D_800AE920_identityMatrix);
@@ -1153,7 +1157,7 @@ void RoomModels_Draw_80016F54(void) {
                 RoomModel_ProjectTurned_800162B4(&D_800B4E24_roomModels[i], cam45);
                 Model_DrawFlags7_8001A434(base + 0xFFF, cam45, &D_800B4E24_roomModels[i]);
                 // same address as &D_800E7980_viewMatrix; the other symbol keeps this %hi local (built in a0)
-                SetTransMatrix((MATRIX *)((s32 *)D_800E7DC0_projVerts - 0x110));
+                SetTransMatrix((MATRIX *)D_800E7DC0_projVerts - VIEW_MATRIX_BLOCK_LEN);
                 i--;
                 if (i < 0) {
                     break;
@@ -1642,6 +1646,11 @@ void Model_EmitPrims_800180D8(void *ot, ModelPrims p, void *verts) {
 
 #define s (sp.p)
 
+// Where field f of packet type T lies from the packet's code byte, which the gouraud emitters keep their cursor cp at
+// (the tag's len byte is AT_CODE(T, tag) + 3). With a draw-mode word in front, cp moves one word on and the poly
+// follows it, the word standing in its r0 slot.
+#define AT_CODE(T, f) ((s32)offsetof(T, f) - (s32)offsetof(T, code))
+
 PrimHeadCI *Model_EmitG3_80018270(u32 *ot0, PrimHeadCI *p, ProjVert *v) {
     EmitG3ScratchPtr sp = { (EmitG3Scratch *)0x1F800000 };
     PacketPtr prim;
@@ -1758,7 +1767,7 @@ loop:
 
         t = getaddr24(b);
         setaddr24m(b, (u32)prim.b << 8);
-        setaddr24m(cp - 7, t);
+        setaddr24m(cp + AT_CODE(POLY_G3, tag), t);
         mn = ((s->otz - s->fogStart) * s->fogScale) >> 12;
         s->otz = mn;
 
@@ -1781,12 +1790,12 @@ loop:
 
         if (s->w0.b[3] & 2) {
             c0 = s->w0.b[2];
-            cp[-4] = 7;
-            *(u32 *)(cp - 3) = (c0 << 2) | 0xE1000200;
-            cp += 4;
+            cp[AT_CODE(POLY_G3, tag) + 3] = 7;
+            *(u32 *)(cp + AT_CODE(POLY_G3, r0)) = (c0 << 2) | 0xE1000200;
+            cp += sizeof(u32);
             prim.w++;
         } else {
-            cp[-4] = 6;
+            cp[AT_CODE(POLY_G3, tag) + 3] = 6;
         }
 
         p++;
@@ -1794,7 +1803,7 @@ loop:
         gte_stsxy3_g3(prim.g3);
         prim.g3++;
         *cp = s->w0.b[3];
-        cp += 0x1C;
+        cp += sizeof(POLY_G3);
         t = mx; // dead: keeps mx canonical over mn in cse; needed for the byte match
     } while (0); // loop notes: weights refs without loop.c strength reduction
 test:
@@ -1959,15 +1968,15 @@ loop:
 
             t = getaddr24(o0);
             setaddr24m(o0, (u32)prim.b << 8);
-            setaddr24m(cp - 7, t);
+            setaddr24m(cp + AT_CODE(POLY_G4, tag), t);
 
             if (s->w0.b[3] & 2) {
                 prim.w++;
-                *(u32 *)(cp - 3) = ((s->w0.b[2] << 2) & 0x9FF) | ec;
-                cp[-4] = 9;
-                cp += 4;
+                *(u32 *)(cp + AT_CODE(POLY_G4, r0)) = ((s->w0.b[2] << 2) & 0x9FF) | ec;
+                cp[AT_CODE(POLY_G4, tag) + 3] = 9;
+                cp += sizeof(u32);
             } else {
-                cp[-4] = 8;
+                cp[AT_CODE(POLY_G4, tag) + 3] = 8;
             }
 
             if (s->clip) {
@@ -1978,24 +1987,24 @@ loop:
                 gte_lddp_n(zz);
                 gte_dpcs();
                 c0 = s->ci.b[1];
-                gte_strgb_m(cp - 3);
+                gte_strgb_m(cp + AT_CODE(POLY_G4, r0));
                 gte_stszn_r(17, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
                 c0 = s->ci.b[2];
-                gte_strgb_m(cp + 5);
+                gte_strgb_m(cp + AT_CODE(POLY_G4, r1));
                 gte_stszn_r(18, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
                 c0 = s->ci.b[3];
-                gte_strgb_m(cp + 13);
+                gte_strgb_m(cp + AT_CODE(POLY_G4, r2));
                 gte_stszn_r(19, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
-                gte_strgb_m(cp + 21);
+                gte_strgb_m(cp + AT_CODE(POLY_G4, r3));
             } else {
                 s32 c0, c1;
                 c0 = s->ci.b[0];
@@ -2004,21 +2013,21 @@ loop:
                 gte_ldrgb1_m(&s->cols[c1]);
                 c0 = s->ci.b[2];
                 c1 = s->ci.b[3];
-                gte_strgbn_mm(20, cp - 3);
-                gte_strgbn_mm(21, cp + 5);
+                gte_strgbn_mm(20, cp + AT_CODE(POLY_G4, r0));
+                gte_strgbn_mm(21, cp + AT_CODE(POLY_G4, r1));
                 gte_ldrgb0_m(&s->cols[c0]);
                 gte_ldrgb1_m(&s->cols[c1]);
-                gte_strgbn_nmm(20, cp + 13);
-                gte_strgbn_mm(21, cp + 21);
+                gte_strgbn_nmm(20, cp + AT_CODE(POLY_G4, r2));
+                gte_strgbn_mm(21, cp + AT_CODE(POLY_G4, r3));
             }
 
-            *(u32 *)(cp + 1) = s->sxy[0].w;
+            *(u32 *)(cp + AT_CODE(POLY_G4, x0)) = s->sxy[0].w;
             p++;
             *cp = s->w0.b[3];
             gte_stsxy_mm(12, &prim.g4->x3);
             gte_stsxy_mm(13, &prim.g4->x1);
             gte_stsxy_mm(14, &prim.g4->x2);
-            cp += 0x24;
+            cp += sizeof(POLY_G4);
             prim.g4++;
             break;
         case 1:
@@ -2031,15 +2040,15 @@ loop:
 
             t = getaddr24(o1);
             setaddr24m(o1, (u32)prim.b << 8);
-            setaddr24m(cp - 7, t);
+            setaddr24m(cp + AT_CODE(POLY_G3, tag), t);
 
             if (s->w0.b[3] & 2) {
                 prim.w++;
-                *(u32 *)(cp - 3) = ((s->w0.b[2] << 2) & 0x9FF) | ec;
-                cp[-4] = k7;
-                cp += 4;
+                *(u32 *)(cp + AT_CODE(POLY_G3, r0)) = ((s->w0.b[2] << 2) & 0x9FF) | ec;
+                cp[AT_CODE(POLY_G3, tag) + 3] = k7;
+                cp += sizeof(u32);
             } else {
-                cp[-4] = 6;
+                cp[AT_CODE(POLY_G3, tag) + 3] = 6;
             }
 
             if (s->clip) {
@@ -2050,18 +2059,18 @@ loop:
                 gte_lddp_n(zz);
                 gte_dpcs();
                 c0 = s->ci.b[1];
-                gte_strgb_m(cp - 3);
+                gte_strgb_m(cp + AT_CODE(POLY_G3, r0));
                 gte_stszn_r(17, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
                 c0 = s->ci.b[2];
-                gte_strgb_m(cp + 5);
+                gte_strgb_m(cp + AT_CODE(POLY_G3, r1));
                 gte_stszn_r(18, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
-                gte_strgb_m(cp + 13);
+                gte_strgb_m(cp + AT_CODE(POLY_G3, r2));
             } else {
                 s32 c0, c1, c2;
                 c0 = s->ci.b[0];
@@ -2070,18 +2079,18 @@ loop:
                 gte_ldrgb0_m(&s->cols[c0]);
                 gte_ldrgb1_m(&s->cols[c1]);
                 gte_ldrgb2_m(&s->cols[c2]);
-                gte_strgbn_nmm(20, cp - 3);
-                gte_strgbn_mm(21, cp + 5);
-                gte_strgbn_mm(22, cp + 13);
+                gte_strgbn_nmm(20, cp + AT_CODE(POLY_G3, r0));
+                gte_strgbn_mm(21, cp + AT_CODE(POLY_G3, r1));
+                gte_strgbn_mm(22, cp + AT_CODE(POLY_G3, r2));
             }
 
-            *(u32 *)(cp + 1) = s->sxy[0].w;
+            *(u32 *)(cp + AT_CODE(POLY_G3, x0)) = s->sxy[0].w;
             p++;
-            gte_stsxy_mm(13, cp + 9);
-            gte_stsxy_mm(14, cp + 17);
+            gte_stsxy_mm(13, cp + AT_CODE(POLY_G3, x1));
+            gte_stsxy_mm(14, cp + AT_CODE(POLY_G3, x2));
             prim.g3++;
             *cp = s->w0.b[3] ^ 8;
-            cp += 0x1C;
+            cp += sizeof(POLY_G3);
             break;
         case 2:
             o2 = ot;
@@ -2093,15 +2102,15 @@ loop:
 
             t = getaddr24(o2);
             setaddr24m(o2, (u32)prim.b << 8);
-            setaddr24m(cp - 7, t);
+            setaddr24m(cp + AT_CODE(POLY_G3, tag), t);
 
             if (s->w0.b[3] & 2) {
                 prim.w++;
-                *(u32 *)(cp - 3) = ((s->w0.b[2] << 2) & 0x9FF) | ec;
-                cp[-4] = k7;
-                cp += 4;
+                *(u32 *)(cp + AT_CODE(POLY_G3, r0)) = ((s->w0.b[2] << 2) & 0x9FF) | ec;
+                cp[AT_CODE(POLY_G3, tag) + 3] = k7;
+                cp += sizeof(u32);
             } else {
-                cp[-4] = 6;
+                cp[AT_CODE(POLY_G3, tag) + 3] = 6;
             }
 
             if (s->clip) {
@@ -2112,18 +2121,18 @@ loop:
                 gte_lddp_n(zz);
                 gte_dpcs();
                 c0 = s->ci.b[2];
-                gte_strgb_m(cp - 3);
+                gte_strgb_m(cp + AT_CODE(POLY_G3, r0));
                 gte_stszn_r(17, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
                 c0 = s->ci.b[3];
-                gte_strgb_m(cp + 5);
+                gte_strgb_m(cp + AT_CODE(POLY_G3, r1));
                 gte_stszn_r(18, zz);
                 gte_ldrgb_m(&s->cols[c0]);
                 gte_lddp_n(zz);
                 gte_dpcs();
-                gte_strgb_m(cp + 13);
+                gte_strgb_m(cp + AT_CODE(POLY_G3, r2));
             } else {
                 s32 c0, c1, c2;
                 c0 = s->ci.b[1];
@@ -2132,18 +2141,18 @@ loop:
                 gte_ldrgb0_m(&s->cols[c0]);
                 gte_ldrgb1_m(&s->cols[c1]);
                 gte_ldrgb2_m(&s->cols[c2]);
-                gte_strgbn_nmm(20, cp - 3);
-                gte_strgbn_mm(21, cp + 5);
-                gte_strgbn_mm(22, cp + 13);
+                gte_strgbn_nmm(20, cp + AT_CODE(POLY_G3, r0));
+                gte_strgbn_mm(21, cp + AT_CODE(POLY_G3, r1));
+                gte_strgbn_mm(22, cp + AT_CODE(POLY_G3, r2));
             }
 
             p++;
-            gte_stsxy_mm(12, cp + 17);
-            gte_stsxy_mm(13, cp + 1);
-            gte_stsxy_mm(14, cp + 9);
+            gte_stsxy_mm(12, cp + AT_CODE(POLY_G3, x2));
+            gte_stsxy_mm(13, cp + AT_CODE(POLY_G3, x0));
+            gte_stsxy_mm(14, cp + AT_CODE(POLY_G3, x1));
             prim.g3++;
             *cp = s->w0.b[3] ^ 8;
-            cp += 0x1C;
+            cp += sizeof(POLY_G3);
             break;
         case 3:
         // culled quads from the bounds/depth/fog tests above jump here; a break or continue there would need the
@@ -2165,7 +2174,7 @@ loop:
 // ---- Prim emitters -------------------------------------------------------
 
 // Some addresses below stay integer sums or byte offsets ((c << 2) + (u32)s, (u32)ot + (otz << 2), the
-// D_800E7DC0_projVerts - 0x110 alias of the view matrix): the typed forms (&s->cols[c], ot + otz,
+// D_800E7DC0_projVerts - VIEW_MATRIX_BLOCK_LEN alias of the view matrix): the typed forms (&s->cols[c], ot + otz,
 // &D_800E7980_viewMatrix) add in the other operand order or reschedule; needed for the byte match.
 
 // GTE macros from include/gte_extra.h: gte_nclip_bm (nclip + "memory" clobber, so cse does not forward the

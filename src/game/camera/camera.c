@@ -120,12 +120,6 @@ typedef struct {
     u16 dataOfs;                        // byte offset of the data script list (u16 count; the entries start 8 bytes after it)
 } CameraFileHeader;
 
-// CameraActor as Camera_Update_80047BF0 reads its roll: a halfword.
-typedef struct {
-    u8 pad0[0x2C];
-    s16 roll;                           // CameraActor.roll, read as s16
-} RollView;
-
 // The camera shake: D_800E6A10_camShake.
 typedef struct {
     s16 ofsX;                           // shake offset x: added to cameraEye.vx and *3/2 to cameraAt.vx, negated each frame
@@ -904,7 +898,9 @@ void Camera_Update_80047BF0(void) {
     p1->vx += dx;
     p1->vy += dy;
     p1->vz += dz;
-    Camera_LookAt_80046690(p0, p1, &D_800E7980_viewMatrix, &D_800EC3F0_cameraRot, (*(RollView **)((u8 *)&D_800E69A0_camShift - 8))->roll);
+    // the current camera through the CameraCtl that holds camShift (D_800E6990_cameraCtl.cur): the load reuses
+    // camShift's address register; needed for the byte match
+    Camera_LookAt_80046690(p0, p1, &D_800E7980_viewMatrix, &D_800EC3F0_cameraRot, ((CameraCtl *)((u8 *)&D_800E69A0_camShift - offsetof(CameraCtl, shift)))->cur->roll);
     Camera_UpdateDarkenFade_80046A98();
 }
 

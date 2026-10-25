@@ -20,7 +20,7 @@ typedef struct Type56AnimRange {
 typedef struct Type56Satellite {
     s32 model;              // 0x00 model header (Zako_SetTypeModel_80052058)
     u8 pad04[0xC];
-    u8 *verts;              // 0x10 vertex array (SatelliteTrail spawns its effects at vertex 0x5E)
+    SVECTOR *verts;         // 0x10 vertex array (SatelliteTrail spawns its effects at vertex 0x5E)
     s32 boneMats;           // 0x14 MATRIX * per bone
     s32 animData;           // 0x18 animation data
     s16 rootTrans[3];       // 0x1C root-bone translation: the target point (Target_Add) and the explosion's hit sphere
