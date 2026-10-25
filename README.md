@@ -6,7 +6,7 @@ Every function on the disc is accounted for: the game's own code is rewritten in
 back into the **exact same bytes** as the original game, and the build checks this byte for byte.
 Sony's library code is linked from Sony's SDK (or assembled from the disassembly when you don't have it),
 and six functions stay handwritten assembly because no compiler produces their instructions
-(two startup routines, three that program the CPU's debug registers, and one unpacker).
+(two startup routines, three that use the CPU's debug registers, and one unpacker).
 
 This repository contains no game code or data. You need your own copy of the game.
 
