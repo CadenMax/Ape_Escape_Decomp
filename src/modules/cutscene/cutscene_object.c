@@ -131,7 +131,6 @@ void Cutscene_BindObjects_8013998C(u32 *data) {
     Obj *o;
     Obj *src;
     Obj ***pp;
-    Obj *dst;
     s32 m;
     s32 len;
     u32 v;

@@ -381,8 +381,6 @@ s32 CardMenu_DrawWindow_80136160(s32 x, s32 y, s32 w, s32 h) {
     POLY_GT4 *p;
     u32 *ot;
     s32 i;
-    s32 c;
-    s32 d;
     s32 wm, hm;
 
     p = D_800EC410_game.prim;
@@ -638,6 +636,7 @@ if (D_800EC410_game.gameMode == 0x15) { D_8013AF92_caller = 0x15; CardMenu_RunMe
         case 3:
         case 13:
         case 28:
+            // goto end leaves the menu loop from inside the switch; a flag or a copied tail changes the code; needed for the byte match
             goto end;
         case 14:
             CardMenu_RunFileScreen_8013758C(D_8013AF92_caller);
@@ -723,6 +722,7 @@ s32 CardMenu_RunMenu_80136ED8(void) {
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
+    // i = 0 / i = 1 and &db[i], not &db[0] / &db[1]: the constant index changes the code; needed for the byte match
     i = 0;
     p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;
@@ -791,6 +791,7 @@ s32 CardMenu_RunSavePrompt_80137104(void) {
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
+    // i = 0 / i = 1 and &db[i], not &db[0] / &db[1]: the constant index changes the code; needed for the byte match
     i = 0;
     p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;
@@ -960,6 +961,7 @@ s32 CardMenu_RunFileScreen_8013758C(s32 caller) {
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
+    // i = 0 / i = 1 and &db[i], not &db[0] / &db[1]: the constant index changes the code; needed for the byte match
     i = 0;
     p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;
@@ -1055,9 +1057,6 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
     s32 i;
     s32 j;
     s16 v;
-    DrawSlotInfoEntry *p;
-    CardSlot *q;
-    u8 t0, t1;
 
     D_8013AF7E_state = state;
 
@@ -2305,6 +2304,7 @@ s32 CardMenu_FileScreenInput_80139FE0(void) {
             }
         } else if (D_8013AF7A_actionCursor == 2) {
             if (D_800E1940_cardFile.slot[D_800E3946_cardSlot].room < 0) {
+                // goto bad: the three empty-slot cases share the error beep; a copy in each case orders the blocks differently; needed for the byte match
                 goto bad;
             }
 

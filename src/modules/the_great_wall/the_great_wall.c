@@ -1827,6 +1827,7 @@ s32 Mechanism_RaiseTiltUpdate_801400B8(Ent *self) {
     st = self->state;
     if (st != 2) {
         if ((st < 3) || (st == 4) || (st != 5)) {
+            // goto end skips the apply to the shared return; a return 0 or a switch on the state changes the code; needed for the byte match
             goto end;
         }
 
@@ -2263,7 +2264,6 @@ s32 Mechanism_RotateBarInit_80140B58(RotateBarInitArg *self) {
 s32 Mechanism_RotateBarUpdate_80140EB0(RotateBarUpdateCtrl *ctrl) {
     RoomObj *a;
     RoomObj *b;
-    RoomObj *c;
     s32 c0 = ctrl->boxIds >> 8;
     s32 c1 = ctrl->boxIds & 0xFF;
     s32 e0 = ctrl->touchIds1 >> 8;

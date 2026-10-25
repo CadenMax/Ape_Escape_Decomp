@@ -318,7 +318,6 @@ void Items_Drop_80083B78(s32 type, void *pos, s32 spawnMode, s32 mode) {
     s32 i;
     u8 acc;
     u16 rnd;
-    u8 r;
     s32 kind;
     u8 *p;
     u8 *row;

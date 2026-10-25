@@ -131,7 +131,6 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     s16 n;
     s16 hl;
     s32 base;
-    u16 v;
     u8 *str;
     s16 *src;
     s16 y;
@@ -390,6 +389,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     }
 
                     if (sel != 0) {
+                        // goto done leaves the frame loop from inside the switch; a flag or a copied tail changes the code; needed for the byte match
                         goto done;
                     }
                 } else if (timer >= 0x80) {

@@ -1170,7 +1170,6 @@ s32 Stage_UpdateClearStatus_80097CDC(void) {
 s32 Stage_GetInfo_80097DEC(u32 idx, StageInfo *out) {
     LevelEntry *e;
     s32 i;
-    LevelEntry *q;
 
     if (idx >= 0x20) {
         return -1;

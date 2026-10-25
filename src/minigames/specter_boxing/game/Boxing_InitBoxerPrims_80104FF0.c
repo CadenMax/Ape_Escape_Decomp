@@ -28,6 +28,7 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
     s16 i;
     s16 j;
     TexUV *t;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[8];
 
     obj->flags = 0x80;

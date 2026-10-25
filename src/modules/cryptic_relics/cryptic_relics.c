@@ -734,6 +734,7 @@ s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
                         Pad_Vibrate_8001418C(0, 1, 3);
                     }
 
+                    // goto end skips the fall to the shared return; a return 0 here changes the code; needed for the byte match
                     goto end;
                 }
 

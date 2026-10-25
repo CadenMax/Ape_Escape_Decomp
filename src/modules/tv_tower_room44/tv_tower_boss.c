@@ -1811,7 +1811,6 @@ void TVTower_Boss_Update_80140D60(void) {
     s32 t;
     s32 a;
     s32 kk;
-    s32 tb;
     s32 tc;
     s32 u;
 

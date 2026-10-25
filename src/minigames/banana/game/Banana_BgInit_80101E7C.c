@@ -57,6 +57,7 @@ static inline void setup(Obj *o, s32 i) {
     {
         s16 w;
 
+        // the dead reset at the end gives w two sets, as in Banana_DancerInit; needed for the byte match
         w = 0x80;
         setuv0(&b[0], w, 0xE0);
         setuv0(&b[1], w, 0xE0);

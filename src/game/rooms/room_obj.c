@@ -1426,7 +1426,6 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNodeS *n, s32 dist, s16 id) {
     s16 kind;
     s32 lo;
     u16 st;
-    RoomObj *t;
     s16 c;
     s16 m;
     s32 h;

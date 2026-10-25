@@ -78,6 +78,7 @@ s32 LibPad_intFuncData_80113A08(Port *p) {
 
         while (1) {
             if (*st < 0) {
+                // goto out leaves both loops; a break plus a test after the loop adds a compare; needed for the byte match
                 goto out;
             }
 

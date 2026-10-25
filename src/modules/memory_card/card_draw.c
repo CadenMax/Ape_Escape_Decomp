@@ -226,7 +226,6 @@ s32 CardMenu_PocketDrawButtonLabels_8013FED0(void) {
 s32 CardMenu_DrawChecking_8013FF2C(s32 fileScreen) {
     s32 base;
     s32 i;
-    Item *e;
 
     base = 0x2A;
 

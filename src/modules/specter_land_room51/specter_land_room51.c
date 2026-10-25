@@ -588,7 +588,6 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
     s32 i;
     s32 k;
     s16 r;
-    s32 d;
     SVECTOR *q;
 
     for (i = 3, e = D_8013FB90_beams; i >= 0; i--, e++) {

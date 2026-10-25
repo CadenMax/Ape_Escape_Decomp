@@ -718,7 +718,6 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
     s32 i;
     s32 j;
     s32 k;
-    u16 r;
     s32 n;
     u8 c;
 
@@ -1080,9 +1079,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     Scr *scr;
     u8 *p;
     OtTag *ot;
-    Icon *e;
     s32 i;
-    s32 k;
     s32 col;
     s16 y;
     u16 sx;
@@ -1303,9 +1300,6 @@ void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
     s32 i;
     s32 j;
     s32 n;
-    s32 old;
-    u32 y;
-    u32 x;
     u16 r;
 
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;

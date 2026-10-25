@@ -263,10 +263,7 @@ s32 Cutscene_PlayScene_80136074(s32 scene) {
         Gfx_SwapBuffers_8005DF78();
         p = cmds;
         while (*p != 0) {
-            // do/while(0): the extra loop depth weights p for register allocation; needed for the byte match
-            do {
-                D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
-            } while (0);
+            D_8013C21C_cmdHandlers[((u8 *)p)[2]](p, p + 2);
 
             p += *p;
         }
@@ -802,8 +799,8 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     Cutscene_StreamStart_8013644C(((s32 (*)(s32, void *))CdIntToPos)(CdPosToInt((CdlLOC *)D_8013C2B4_inGameScenes[scene].cdFile) + 5, D_8013C2B4_inGameScenes[scene].cdFile), mode);
 
     if (Cutscene_StreamNext_80136E68((s32)&cmds, (s32)&header) != 0) {
-        // two nested do/while(0): the loop depth weights x and buf for register allocation; needed for the byte match
-        do { do { Cutscene_EndInGame_80137950(x, buf); } while (0); } while (0);
+        // do/while(0): the loop depth weights x and buf for register allocation; needed for the byte match
+        do { Cutscene_EndInGame_80137950(x, buf); } while (0);
         return 1;
     }
 

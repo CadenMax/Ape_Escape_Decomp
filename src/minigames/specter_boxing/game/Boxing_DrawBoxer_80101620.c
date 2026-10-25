@@ -65,7 +65,6 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     SVECTOR *vb;
     s32 i;
     s32 n;
-    s32 off;
     s32 c;
     s32 r;
     s16 d;

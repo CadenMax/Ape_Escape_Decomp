@@ -83,6 +83,7 @@ static inline void *heap_alloc(s32 size) {
 
 u8 *Boxing_LoadFile_801112FC(char *name, u8 *dst) {
     CdFile file;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[8];
     u8 result[8];
     u8 sector[0x800];

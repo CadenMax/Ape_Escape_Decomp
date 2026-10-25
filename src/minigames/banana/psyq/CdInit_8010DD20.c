@@ -17,11 +17,12 @@ s32 CdInit_8010DD20(void) {
     s32 i;
 
     i = 4;
-loop:
-    if (CdReset_8010DE6C(1) != 1) {
-        if (--i != -1) goto loop;
-        printf(D_80100818_cdInitFailedStr);
-        return 0;
+
+    while (CdReset_8010DE6C(1) != 1) {
+        if (--i == -1) {
+            printf(D_80100818_cdInitFailedStr);
+            return 0;
+        }
     }
 
     CdSyncCallback_8010DFB4(LibCd_def_cbsync_8010DDA4);

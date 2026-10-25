@@ -603,6 +603,7 @@ void DebugText_Log_8008D144(s32 text, s32 value) {
 // unreachable: the cursor wraps at 2 and only rows below 2 are returned.
 s32 DebugMinigameMenu_Main_8008D2D0(void) {
     RECT rect;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[8];
     s32 r;
     s32 v;

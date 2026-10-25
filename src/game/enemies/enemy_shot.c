@@ -468,8 +468,6 @@ void EnemyShots_Update_80059FC4(void) {
     s32 i;
     s32 d;
     s32 g;
-    s32 k1;
-    s32 k2;
     SVECTOR v10;
     SVECTOR v18;
 

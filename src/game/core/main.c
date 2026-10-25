@@ -31,6 +31,7 @@ extern void VSync(s32);
 // overlay slot 0x80136000 before the handler runs. Handlers set the next mode
 // and return. Full mode list: docs/game-modes.md.
 s32 Game_Main_8005BDE0(void) {
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     s32 unused[2];
     s32 temp;
 

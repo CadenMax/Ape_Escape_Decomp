@@ -6,6 +6,7 @@ extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 extern s32 Ski_Atan2_8011DD7C(s32, s32);
 
 s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out) {
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     s16 unused[4];
     s16 iter;
     u16 cell;
@@ -21,7 +22,7 @@ s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out)
     u16 flags;
     s16 x0, z0, dx, dz;
     s16 len, ux, uz, relx, relz, r;
-    s32 t, d, c1, c2;
+    s32 t, d, c2;
 
     cell = ((((z >> 10) + 0x20) & 0x3F) << 6) | (((x >> 10) + 0x20) & 0x3F);
     hit = 0;

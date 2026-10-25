@@ -1341,6 +1341,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
 
         if (!(D_801403F8_raceFlags & 0x400)) {
             if ((D_801403E2_raceFrame ^ id) & 3) {
+                // goto done skips the loop-sound update; nesting it under the tests changes the register allocation; needed for the byte match
                 goto done;
             }
 

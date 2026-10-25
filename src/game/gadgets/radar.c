@@ -122,7 +122,6 @@ void Radar_UpdateGadget_80099E50(void) {
     u32 *ot;
     u32 c;
     u8 *p;
-    Gadgets *f;
     Game *g;
 
     if (D_800EC410_game.freezeFlags & 1) {
@@ -236,7 +235,6 @@ s32 Radar_SignalStrength_8009A284(void) {
     s32 k;
     s32 d;
     s32 dot;
-    s32 w;
 
     total = 0;
     cnt = 0;

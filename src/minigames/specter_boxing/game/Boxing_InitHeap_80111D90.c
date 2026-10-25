@@ -61,6 +61,7 @@ void *func_80111DC0(s32 size) {
 }
 
 void func_80111E28(void *ptr) {
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     Block save[2];
     Block *blk;
     Block *cur;

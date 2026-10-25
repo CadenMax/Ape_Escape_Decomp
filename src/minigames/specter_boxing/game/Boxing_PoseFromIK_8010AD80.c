@@ -25,6 +25,7 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
     MATRIX m2;
     SVECTOR sv;
     VECTOR v;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[0x110];
     VECTOR a;
     VECTOR b;

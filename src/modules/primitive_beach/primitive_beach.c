@@ -674,7 +674,6 @@ s32 Mechanism_AutoTiltInit_8013E1E4(Arg *e) {
 
 s32 Mechanism_AutoTiltUpdate_8013E278(Arg0 *e) {
     RoomObj *obj;
-    s32 state;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
 
@@ -773,6 +772,7 @@ s32 Mechanism_SquashPairUpdate_8013E52C(Mechanism *e) {
             e->state = 2;
         }
 
+        // goto common: case 1 joins case 2's shared tail; a copy of the tail changes the code; needed for the byte match
         goto common;
     case 2:
         if (a->contact >= 0 || b->contact >= 0) {

@@ -289,7 +289,6 @@ s32 Gfx_InitBuffers_8005D00C(void) {
 // While the reason is 0x20 or 0x22 further requests are ignored.
 s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
     RECT r;
-    s32 v;
 
     r = D_800A59C0_transitionClearRect;
 

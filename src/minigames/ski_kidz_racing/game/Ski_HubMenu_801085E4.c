@@ -189,7 +189,6 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
     u16 ofs;
     s16 timer;
     s16 j;
-    s16 k;
     s16 n;
     s16 idx;
     s16 i;
@@ -204,16 +203,11 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
     s16 dir;
     s32 base;
     s16 y;
-    s32 h;
     s32 *p;
     Spr *s;
-    Spr *s2;
     TILE *tl;
     Pic *e;
-    u16 u0;
     s16 x;
-    s16 ww;
-    u16 *tab;
 
     if (mode == 0) {
         count = 7;
@@ -370,6 +364,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
                     t = 0;
                 }
 
+                // x is not read after the clamp; dropping the store changes the code; needed for the byte match
                 if (x >= 0x100) {
                     x = 0x100;
                 }

@@ -1518,7 +1518,6 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
     Room56BossAnimRange *r;
     s32 i;
     s32 k;
-    s32 x;
     u8 c;
 
     for (i = 0, o = D_80144AA8_drones; i < 2; i++, o++) {
@@ -1888,7 +1887,6 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
     s32 k2;
     u8 k;
     u8 prev;
-    s16 t;
 
     v = (SVECTOR *)0x1F800000;
 
@@ -3059,7 +3057,6 @@ s32 SpecterLand_Room56Boss_CameraHook_80143854(Room56BossCameraHookEntity *a) {
     s32 d;
     s32 h;
     s32 e;
-    u8 k;
 
     if (D_80144BE8_bossCtl.dormant != 0) {
         return 0;
@@ -3105,7 +3102,8 @@ s32 SpecterLand_Room56Boss_CameraHook_80143854(Room56BossCameraHookEntity *a) {
             sp->eyeTargetY = e - 0x200;
         } else if (D_80144BE8_bossCtl.state == 1 || D_80144BE8_bossCtl.state == 2) {
             sp->atTargetY = h - 0x3680;
-            d = ((((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x7F) * 3 + 0x6A4;
+            d = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x7F) * 3 + 0x6A4;
+            // the (u16) casts: dropping either one changes GCC 2.8.1's code (clang treats the inner one as a no-op); needed for the byte match
             sp->eyeTargetY = (u16)(e + (u16)(((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) & 0x3F) - 0x20));
         } else if (D_80144BE8_bossCtl.state == 13 || D_80144BE8_bossCtl.state == 14 || o[3].attach == 2 || o[4].attach == 2) {
             d = 0xAF0;

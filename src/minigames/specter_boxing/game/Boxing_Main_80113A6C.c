@@ -192,7 +192,6 @@ s32 Boxing_Main_80113A6C(void) {
     s32 *p;
     s32 *p1;
     Save *sv;
-    s16 sum;
     u32 flags;
     s16 ret;
     s16 st;
@@ -201,11 +200,8 @@ s32 Boxing_Main_80113A6C(void) {
     s16 a;
     s16 b;
     s32 x;
-    u16 c;
     s32 *q;
-    s32 a0v, a1v, a2v;
     DRAWENV *d;
-    Boxer *e;
     s16 t;
     s16 m;
     u32 m32;

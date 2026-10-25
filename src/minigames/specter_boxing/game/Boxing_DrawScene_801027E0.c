@@ -143,13 +143,11 @@ static inline void drawz(Mdl *m, void *mat, s32 ot, s32 depthBias) {
 
 void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
     Mdl *body;
-    s16 i;
     s16 j;
     s16 k;
     s16 a;
     u16 uv;
     u16 uv2;
-    FT4 *p;
     s16 x, y, w, h;
 
     switch (D_80135D08_gameFlags & 0x1010) {
@@ -228,6 +226,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             MatrixNormal(&p, &p);
             m = D_801360E0_camMatrix;
             MulMatrix(&m, &p);
+            // casts on the t arrays: without them cc1 2.8.1 crashes on the incompatible-pointer warning; needed to build
             ApplyMatrixLV(&D_801360E0_camMatrix, (SVECTOR *)p.t, (VECTOR *)m.t);
             m.t[0] += D_801360E0_camMatrix.t[0];
             m.t[1] += D_801360E0_camMatrix.t[1];

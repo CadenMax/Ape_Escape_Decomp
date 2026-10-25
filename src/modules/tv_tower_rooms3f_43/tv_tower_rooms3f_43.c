@@ -812,6 +812,7 @@ s32 Mechanism_SinkAndHideUpdate_8013D210(SinkAndHideUpdateActor *actor) {
     Mechanism *entry;
     s16 state;
     s32 next;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     s32 unused[2];
 
     entry = &D_800EC410_game.mechanisms[actor->watchEntry];
@@ -1554,6 +1555,7 @@ s32 Mechanism_PathAppearInit_8013EA44(Arg8013EA44 *g) {
     g->unk6 = 0;
 
     if (slot < 0) {
+        // goto fail: both checks share the failure tail; early returns with the tail copied change the code; needed for the byte match
         goto fail;
     }
 
@@ -3130,7 +3132,6 @@ void TVTower_TankRidden_801428E4(void) {
     s32 flag[2];
     Vehicle *tank;
     s32 ang;
-    s32 t0, t1, t2;
     s32 pressed;
 
     tank = D_800B4E84_vehicle;

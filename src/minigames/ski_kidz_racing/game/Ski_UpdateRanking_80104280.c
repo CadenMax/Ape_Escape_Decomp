@@ -49,7 +49,6 @@ void Ski_UpdateRanking_80104280(void) {
     s16 i;
     s16 j;
     s16 k;
-    s16 t;
     s16 mine;
     SkiRacer *pi;
     u16 flags;

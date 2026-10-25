@@ -33,7 +33,6 @@ extern s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *);
 void LibPad_dirRecvAuto_801144EC(Pad *p) {
     s32 old;
     s32 i;
-    u32 r;
 
     old = p->curId;
 

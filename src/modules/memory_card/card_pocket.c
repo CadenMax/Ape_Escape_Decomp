@@ -226,6 +226,7 @@ s32 CardMenu_RunPocketStation_8013C810(void) {
         switch (D_8013F2B0_pocketScreen) {
         case 0:
             if (CardMenu_PocketRunMenu_8013F660() < 0) {
+                // goto done leaves the loop from inside the switch; a return with the tail copied, or an if chain, changes the code; needed for the byte match
                 goto done;
             }
             break;
@@ -254,8 +255,6 @@ int CardMenu_PocketGetStats_8013C908(void) {
 
 s32 CardMenu_PocketRunDownload_8013C974(void) {
     Unk8 rect;
-    s16 var_s2;
-    s32 temp;
     s32 idx;
     s32 i;
     DrawBuffer *p;
@@ -264,6 +263,7 @@ s32 CardMenu_PocketRunDownload_8013C974(void) {
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
+    // i = 0 / i = 1 and &db[i], not &db[0] / &db[1]: the constant index changes the code; needed for the byte match
     i = 0;
     p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;
@@ -316,8 +316,6 @@ s32 CardMenu_PocketRunDownload_8013C974(void) {
 
 s32 CardMenu_PocketRunTransfer_8013CB50(void) {
     Unk8 rect;
-    s16 var_s2;
-    s32 temp;
     s32 idx;
     s32 i;
     DrawBuffer *p;
@@ -326,6 +324,7 @@ s32 CardMenu_PocketRunTransfer_8013CB50(void) {
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
+    // i = 0 / i = 1 and &db[i], not &db[0] / &db[1]: the constant index changes the code; needed for the byte match
     i = 0;
     p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;

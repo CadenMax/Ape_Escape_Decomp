@@ -527,7 +527,6 @@ void Pause_UploadBackground_8007F8A8(void) {
 
 void Pause_BlurRow_8007F954(s32 row) {
     u16 *p;
-    BlurTap *t;
     s32 x, k;
     s32 r, g, b;
     s32 ir1, ir2, ir3;
@@ -1626,7 +1625,6 @@ void Pause_DrawLabels_80081DE8(void) {
     u8 *p = D_800EC410_game.prim;
     u32 *ot = (u32 *)((u8 *)&((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx] + 0x4000);
     s32 i;
-    u32 c;
 
     if (Stage_IsTimed_80097758() != 0 && D_800BF034_pause.state != 2) {
         return;
@@ -1829,7 +1827,6 @@ void Pause_StatusScreen_8008242C(void) {
     Game *g;
     Game *g2;
     SPRT *sp;
-    DR_TPAGE *dr;
     u32 *ot;
     s32 i;
     s32 v;
@@ -1983,7 +1980,6 @@ void Pause_HubStatusScreen_80082ACC(void) {
     s32 len;
     s32 d;
     s32 t;
-    s32 q;
     u8 *p2;
     Game *g = &D_800EC410_game;
 

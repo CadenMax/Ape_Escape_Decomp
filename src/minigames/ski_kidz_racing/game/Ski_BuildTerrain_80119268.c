@@ -45,15 +45,11 @@ void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag) {
     s16 l;
     s32 sum;
     s16 c;
-    s16 s;
     s16 x;
-    s16 x2;
     s16 z;
     s32 hc;
     s32 st;
     s32 zi;
-    s32 one = 1;
-    s32 ax, ay, az, bx, by, bz;
 
     src = data + *(s32 *)data + 4;
 

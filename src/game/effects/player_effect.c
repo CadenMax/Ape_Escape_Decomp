@@ -209,16 +209,13 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
     Game *gc;
     s32 n, i, j;
     s32 a;
-    s32 d;
-    u32 z;
     u16 sx;
     s16 sy;
     s32 sz, w, h;
     s32 dx, dy;
     u32 r, g, b;
     u32 r4, ra, rb; s16 r5;
-    u16 *uvt;
-    u32 x0, x1, y0, y1, xy0, xy1, xy2, xy3;
+    u32 xy0, xy1, xy2, xy3;
 
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);

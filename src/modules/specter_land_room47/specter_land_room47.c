@@ -1337,7 +1337,6 @@ void ZakoAI_Type39_DownedSparkles_8013F6FC(Zako *z) {
 void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
     Vec3s v;
     s32 i;
-    u16 t;
 
     if (((z->flags.w >> 3) & 1) == 0) {
         ZakoAI_Type39_Init_8013F528(z);
@@ -1685,6 +1684,7 @@ s32 Mechanism_BreakAwayInit_801403CC(Unk801403CC *e) {
 // State 2 instead restores its collision and model once Spike is near (0, -0xA00, 0xD00) at y >= -0xC2F.
 s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
     RoomObj *obj;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     s32 unused[2];
 
     if (D_800EC410_game.mechanisms->state == 5) {

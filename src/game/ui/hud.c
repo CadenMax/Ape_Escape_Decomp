@@ -405,8 +405,6 @@ void Hud_DrawCookies_8005E4D8(void) {
 void Hud_DebugStateBar_8005E624(void) {
     ModePolyG4 *p = D_800EC410_game.prim;
     s32 k;
-    s32 x;
-    s32 c;
     u32 *ot;
 
     p->len = 9;

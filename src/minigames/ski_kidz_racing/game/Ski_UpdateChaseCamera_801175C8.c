@@ -29,8 +29,10 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     SVECTOR r;
     VECTOR v;
     VECTOR w;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     VECTOR unused;
     SVECTOR a;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     SVECTOR unused2;
     SVECTOR *pa;
     SkiRacer *p;
@@ -40,7 +42,7 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     s32 px, py, pz;
     s32 ang, cur, d, m;
     s32 cur2, d2;
-    s32 t, tgt, s;
+    s32 t, s;
     s32 tx;
 
     p = &D_80141E30_racers[D_80179D58_gridOrder[id]];

@@ -227,7 +227,6 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     s32 *tbl;
     s32 *tbl2;
     RoomFileHdr *p;
-    u8 *q;
     s32 i;
     s32 t;
     u16 old;
@@ -235,7 +234,6 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     u8 *base;
     s32 *src;
     u32 *dst;
-    s32 *e;
     s32 d;
     s32 x, y;
     s32 z;
@@ -477,7 +475,6 @@ void Room_ApplyFog_80032418(void) {
 s32 Room_SetupModels_8003246C(void) {
     s32 i;
     s32 cnt;
-    MATRIX *mp;
     RoomModel *o;
     s32 x, y, z;
 

@@ -46,16 +46,12 @@ void Boxing_UpdateBoxers_80108668(void) {
     SVECTOR x;
     SVECTOR *a;
     SVECTOR *b;
-    SVECTOR *s;
     s16 i;
     s16 j;
     s32 dd;
     s16 n;
     s32 m;
-    s32 e;
-    s32 f;
     s32 g;
-    s32 h;
     s32 inc;
     s16 c;
     s16 idx;
@@ -264,7 +260,6 @@ void Boxing_UpdateBoxers_80108668(void) {
                     s32 dg;
                     s32 e;
                     s32 f;
-                    s32 m;
                     s32 h;
                     s16 c;
                     SVECTOR *s;

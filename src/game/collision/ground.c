@@ -213,6 +213,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
                                 break;
                             }
 
+                            // goto done leaves both node loops; a break plus a test after the outer loop adds a compare; needed for the byte match
                             goto done;
                         }
 
@@ -1195,7 +1196,6 @@ s32 Ground_CurvedRampHeight_8004F9A4(ShapeObj *o, GroundPos *p, GroundPos *q, s1
     s32 t;
     s32 a;
     s32 k;
-    s32 lim;
     s32 res;
 
     m = q->x;
@@ -1392,7 +1392,6 @@ s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, GroundBox *box, GroundPos *pos,
 s32 Ground_LyingTubeHeight_800500F8(s16 shape, GroundBox *box, GroundPos *pos, s32 *height) {
     s32 d;
     s32 r;
-    s32 t;
 
     *height = 0;
 

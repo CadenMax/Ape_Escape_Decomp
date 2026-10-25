@@ -1866,7 +1866,6 @@ void SpecterFactory_TankRidden_8014085C(void) {
     s32 sp50[2];
     Vehicle *tank;
     s32 ang;
-    s32 t0, t1, t2;
     s32 pressed;
 
     tank = D_800B4E84_vehicle;

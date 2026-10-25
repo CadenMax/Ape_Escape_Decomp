@@ -196,6 +196,7 @@ void Snd_Tick_8012D298(void) {
                         switch (p->data1) {
                         case 0x2F:
                             Snd_EvEndOfTrack_80130280(c->curSeq);
+                            // goto out leaves the event loop from inside the switch; a stop flag in the loop test changes the code; needed for the byte match
                             goto out;
                         case 0x51:
                             Snd_EvTempo_80130358(c->curSeq);
@@ -686,13 +687,10 @@ void Snd_UpdateVoices_8012E654(void) {
     u8 bend;
     u8 bendRange;
     u8 t;
-    s32 v;
     s32 q;
     s32 w;
     s32 fa;
     s32 fb;
-    s32 d;
-    s32 n;
     s16 scale;
     s16 l;
     s16 r;
@@ -882,39 +880,34 @@ u8 Snd_LookupProgram_8012F084(u8 seq) {
     p = &p[seq];
     ctrl = &D_801806C0_sndCtl;
 
-    if ((*(u32 *)&p->loaded & 0xFF00FF00) == 0x01000000) {
-        h = &D_8017EBB0_sndBankHeader->seProgOff;
-        if (*h != -1) {
-            base = ctrl->bank;
-            D_80180700_sndProgram = base + *h + (D_8017EB98_sndProgramTable[D_8017EB94_sndSeqData[p->pos + 3] + 0xC9] + 0x190);
-            { u16 *q = &D_8017EB98_sndProgramTable[D_8017EB94_sndSeqData[p->pos + 3] + 0xC9];
-            D_80180708_sndCurData = base + *h;
-            D_8018070C_sndChannel = (SndChannel *)(base + *h + (seq * 16 + 16));
-            D_80180704_sndTone = (SndTone *)((u8 *)(*q + (s32)(base + *h)) + 0x198); }
-            seq = 1;
-            goto end;
-        }
-    }
+    if ((*(u32 *)&p->loaded & 0xFF00FF00) == 0x01000000 && *(h = &D_8017EBB0_sndBankHeader->seProgOff) != -1) {
+        base = ctrl->bank;
+        D_80180700_sndProgram = base + *h + (D_8017EB98_sndProgramTable[D_8017EB94_sndSeqData[p->pos + 3] + 0xC9] + 0x190);
+        { u16 *q = &D_8017EB98_sndProgramTable[D_8017EB94_sndSeqData[p->pos + 3] + 0xC9];
+        D_80180708_sndCurData = base + *h;
+        D_8018070C_sndChannel = (SndChannel *)(base + *h + (seq * 16 + 16));
+        D_80180704_sndTone = (SndTone *)((u8 *)(*q + (s32)(base + *h)) + 0x198); }
+        seq = 1;
+    } else {
+        k = p->status & 0xF;
 
-    k = p->status & 0xF;
-
-    if (p->status < 0xA0) {
-        e = (u8 *)(k * 16 + (s32)D_8017EB94_sndSeqData);
-        if (D_8017EB98_sndProgramTable[e[0x12] + 1] == 0xFFFF || D_8017EB98_sndProgramTable[0] < e[0x12] || D_8017EBB0_sndBankHeader->progOff == -1) {
+        if (p->status < 0xA0
+            && (e = (u8 *)(k * 16 + (s32)D_8017EB94_sndSeqData),
+                D_8017EB98_sndProgramTable[e[0x12] + 1] == 0xFFFF || D_8017EB98_sndProgramTable[0] < e[0x12]
+                || D_8017EBB0_sndBankHeader->progOff == -1)) {
             seq = 0;
-            goto end;
+        } else {
+            seq = 1;
+
+            { u8 *e2;
+            D_80180700_sndProgram = (u8 *)(D_8017EBB0_sndBankHeader->progOff + (s32)ctrl->bank + D_8017EB98_sndProgramTable[(e2 = (u8 *)(k * 16 + (s32)D_8017EB94_sndSeqData))[0x12] + 1]);
+            { u16 *q = &D_8017EB98_sndProgramTable[e2[0x12] + 1];
+            D_80180708_sndCurData = p->data;
+            D_8018070C_sndChannel = (SndChannel *)(p->data + (k * 16 + 16));
+            D_80180704_sndTone = (SndTone *)(D_8017EBB0_sndBankHeader->progOff + (s32)ctrl->bank + *q + 8); } }
         }
     }
 
-    seq = 1;
-
-    { u8 *e2;
-    D_80180700_sndProgram = (u8 *)(D_8017EBB0_sndBankHeader->progOff + (s32)ctrl->bank + D_8017EB98_sndProgramTable[(e2 = (u8 *)(k * 16 + (s32)D_8017EB94_sndSeqData))[0x12] + 1]);
-    { u16 *q = &D_8017EB98_sndProgramTable[e2[0x12] + 1];
-    D_80180708_sndCurData = p->data;
-    D_8018070C_sndChannel = (SndChannel *)(p->data + (k * 16 + 16));
-    D_80180704_sndTone = (SndTone *)(D_8017EBB0_sndBankHeader->progOff + (s32)ctrl->bank + *q + 8); } }
-end:
     return seq;
 }
 
@@ -939,6 +932,7 @@ u8 Snd_AllocVoice_8012F2A0(void) {
 
         g->allocCursor = idx;
         if (D_8017DB30_sndVoices.v[g->allocCursor].active == 0) {
+            // goto end / found: one shared exit and a skip past the not-found case; returns or a break plus a test change the code; needed for the byte match
             goto end;
         }
 
@@ -986,7 +980,6 @@ u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
     u8 j;
     u8 min;
     u8 found;
-    u16 x;
     u16 y;
     u16 w;
     u8 idx;
@@ -1006,6 +999,7 @@ u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
 
                 arg0 = i;
                 g->voices--;
+                // goto end / shift: one shared exit and a skip to the age shift; returns change the code (as in main's Snd_AllocSEVoice); needed for the byte match
                 goto end;
             }
         }
@@ -1728,6 +1722,7 @@ void Snd_CtlDataEntry_801312B8(u8 seq) {
     case 0:
         p->nrpnParam = 0;
         p->dataEntry = p->data2;
+        // goto end skips the voice update to the shared pos += 3; a copied tail with a return in each case changes the code; needed for the byte match
         goto end;
     case 4:
         D_80180704_sndTone->adsr1 &= 0xFF;
@@ -2009,6 +2004,7 @@ void Snd_FreeVoices_80131C4C(void) {
         if (tmp == 1 && p->seActive == tmp) {
             for (j = 0; j < 24; j++) {
                 if (D_8017DB30_sndVoices.w[j][3] == i) {
+                    // goto next continues the outer loop from the inner one; a break plus a j < 0x18 test changes the code; needed for the byte match
                     goto next;
                 }
             }
@@ -2530,6 +2526,7 @@ s16 Snd_QueueSpuWrite_80133004(u32 src, u32 spu, u32 size) {
     s16 ret;
 
     if (spu > 0x80000 || size > 0x80000 || (src & 3)) {
+        // goto fail / end: one shared exit; an if/else chain setting ret lays the blocks out differently; needed for the byte match
         goto fail;
     }
 
@@ -2560,6 +2557,7 @@ s16 func_80133100(u32 spu, u32 dst, u32 size) {
     s16 ret;
 
     if (spu > 0x80000 || size > 0x80000) {
+        // goto fail / end: one shared exit, as in Snd_QueueSpuWrite; an if/else chain lays the blocks out differently; needed for the byte match
         goto fail;
     }
 
@@ -2609,6 +2607,7 @@ s16 Snd_OpenBank_80133230(s32 src, SndBankHdr *hdr, u32 spu) {
     p = &D_801806C0_sndCtl;
 
     if ((src & 3) || ((s32)hdr & 3) || spu > 0x80000 || (spu & 0xF)) {
+        // goto error / end: the checks share one failure exit; early returns sign-extend at each return; needed for the byte match
         goto error;
     }
 
@@ -2685,6 +2684,7 @@ s16 Snd_OpenSeq_801334E0(s16 id, u8 *data) {
     u16 *h;
 
     if (((s32)data & 3) != 0) {
+        // goto fail / done / found / next: shared exits and the retry search's jumps set the block layout; returns and structured loops move them; needed for the byte match
         goto fail;
     }
 

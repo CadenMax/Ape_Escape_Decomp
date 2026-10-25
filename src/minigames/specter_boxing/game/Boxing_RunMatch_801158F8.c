@@ -75,7 +75,6 @@ s16 Boxing_RunMatch_801158F8(void) {
     s16 i;
     s16 ret;
     s16 k;
-    s16 v;
     s16 cnt;
     s16 x;
     u16 r;

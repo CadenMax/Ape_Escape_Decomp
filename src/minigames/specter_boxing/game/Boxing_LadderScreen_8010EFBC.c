@@ -88,7 +88,6 @@ s32 Boxing_LadderScreen_8010EFBC(s16 sel) {
     s16 y;
     u16 n;
     Tile *t;
-    TexS *tx;
     s16 y2;
 
     Boxing_ClearOTs_80117EC4();

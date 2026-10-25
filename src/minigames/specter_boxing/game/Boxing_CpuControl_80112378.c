@@ -14,6 +14,7 @@ extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 void Boxing_CpuControl_80112378(Boxer *o) {
     SVECTOR v;
     SVECTOR d;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     SVECTOR pad;
     s16 tgt[2];
     SVECTOR a;

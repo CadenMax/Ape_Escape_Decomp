@@ -444,8 +444,6 @@ void Model_ProjectRigid_800161E0(RigidVertModel *mdl, MATRIX *m, s32 *out) {
 void RoomModel_ProjectTurned_800162B4(TurnedRoomModel *o, ProjVert *out) {
     TurnScratchPtr sp = { (TurnScratch *)0x1F8003C8 };
     SVECTOR *p;
-    SVECTOR *q;
-    SVECTOR *pp;
     s32 n;
     s32 x, y, z;
     s32 i;
@@ -1878,7 +1876,7 @@ loop:
                 gte_dpcs();
                 gte_strgb_m(cp + 21);
             } else {
-                s32 c0, c1, c2;
+                s32 c0, c1;
                 c0 = s->ci[0];
                 c1 = s->ci[1];
                 gte_ldrgb0_m(&s->cols[c0]);
@@ -4128,7 +4126,7 @@ u8 *Model_EmitGT4_8001B3EC(u32 *ot, u8 *p, ProjVertZ *v) {
                     }
 
                     {
-                        u32 c; u32 ta0, ta1, ta2, ta3; u32 tb0, tb1, tb2, tb3; u32 tc0, tc1, tc2, tc3; s32 zz;
+                        u32 c; u32 ta0, ta1, ta2; u32 tb0, tb1, tb2, tb3; u32 tc2; s32 zz;
                         c = s->ci[0];
                         gte_stszn_r(16, zz);
                         gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
@@ -4358,7 +4356,7 @@ cb = *(u32 *)((k1<<2)+(u32)s);
                 }
 
                 {
-                    s32 zz; u32 ta, tb, tc, c; u32 a1_, b1_, c1_; u32 a3_, c3_;
+                    s32 zz; u32 ta, c; u32 a1_, b1_, c1_; u32 a3_;
                     c = s->ci[0];
                     gte_stszn_r(16, zz);
                     gte_ldrgb((CVECTOR *)((c << 2) + (u32)s));
@@ -4750,11 +4748,11 @@ void Model_DrawScreenTex_8001C308(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
             prim += sizeof(POLY_FT4);
             p += p[1] * 4;
             continue;
-        default:
-            goto done;
         }
+
+        break;
     }
-done:
+
     D_800EC414_gamePrim = prim;
 }
 
@@ -4877,11 +4875,11 @@ void Model_DrawWireframe_8001C938(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
             prim += sizeof(LineF5);
             p += p[1] * 4;
             continue;
-        default:
-            goto done;
         }
+
+        break;
     }
-done:
+
     D_800EC414_gamePrim = prim;
 }
 
@@ -5028,11 +5026,11 @@ void Model_DrawEnvMap_8001CE74(u32 *ot, ProjVertXY *v, PrimListModel *m) {
             prim++;
             p += p[1] * 4;
             continue;
-        default:
-            goto done;
         }
+
+        break;
     }
-done:
+
     D_800EC414_gamePrim = (u8 *)prim;
 }
 

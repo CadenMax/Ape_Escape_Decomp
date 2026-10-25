@@ -630,7 +630,6 @@ void TrickCastle_DrawFadeQuad_8013D230(Half *v, s32 a, s32 b, s32 n) {
     s32 otz[1];
     PolyG4 *p;
     DR_TPAGE *t;
-    u32 tp;
     u8 c1, c2;
     u8 h1, h2;
     u32 *ot;
@@ -1003,6 +1002,7 @@ s32 ZakoAI_Type3C_SwordHitResult_8013E334(Zako *z) {
 void ZakoAI_Type3C_SwordHitSpheres_8013E384(Zako *z, Vec3s *from, Vec3s *to) {
     s32 flag;
 
+    // (s32): a no-op for the != test, but GCC 2.8.1 compiles the unsigned form differently; needed for the byte match
     if (((s32)z->flags.w & 1) != (flag = 1)) {
         if (((s32 (*)(void))ZakoAI_Type3C_SwordHitResult_8013E334)() != 0) {
             z->flags.w = z->flags.w | flag;
@@ -3529,6 +3529,7 @@ s32 Mechanism_SideHazardInit_80144240(Mechanism *e) {
 }
 
 s32 Mechanism_SideHazardUpdate_80144280(Mechanism *e) {
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[16];
     SVECTOR rot;
     VECTOR pos;

@@ -1114,15 +1114,11 @@ s32 Collision_MoveVertical_80072E2C(MoveShape *shape, s32 ownerType, s32 arg2) {
 //
 
 s32 Collision_GatherNearby_800730AC(s16 ownerType, GatherPos *pos) {
-    CollisionProbe *e;
     s16 i;
-    s32 x;
     s16 y;
-    s32 z;
     s32 quad;
     s32 t;
     GroundNode *node;
-    CollisionProbe *p;
 
     D_800B2190_collisionProbes[0].x = pos->vx;
     y = pos->vy;
@@ -1218,7 +1214,6 @@ s32 Collision_PushOut_800734B0(s32 ownerType, Mover *o) {
     s16 i;
     s32 maxv;
     RoomObj *obj;
-    s32 ret;
     s32 (**fp1)(CollisionProbe *, s32 *, s32 *);
     CollisionProbe *ent;
     s32 (**fp2)(RoomObj *, s32 *, s32 *);
@@ -1474,7 +1469,6 @@ s32 Collision_ShapeProfiledBox_80074034(ShapeBox *box, ShapeQuery *query, s32 *o
     s32 dx;
     s32 dz;
     s32 a;
-    s32 b;
     s16 side;
     CollisionPos *p;
 
@@ -1573,14 +1567,11 @@ s32 Collision_ShapeDiagonal_800744FC(ShapeBox *shape, ShapeQuery *query, s32 *ou
     s16 side;
     s32 dx;
     s32 dz;
-    s32 a;
-    s32 b;
     s16 q;
     s32 ax;
     s32 az;
     s32 ux;
     s32 uz;
-    CollisionPos *p;
     s32 e1, e3;
 
     dirs = D_800A5E64_diagonalDirs;
@@ -1941,7 +1932,6 @@ s32 Collision_ShapeLyingTube_80075AA0(LyingTubeBox *cyl, ShapeQueryHalves *shape
     s32 a;
     s32 b;
     s32 r;
-    s32 t;
     s16 i;
 
     type = shape->subShape;
@@ -1964,6 +1954,7 @@ s32 Collision_ShapeLyingTube_80075AA0(LyingTubeBox *cyl, ShapeQueryHalves *shape
         d[2] = ((s32 *)D_800B2194_collisionPos)[2] - cyl->z;
         b = SquareRoot0(d[1] * d[1] + d[2] * d[2]);
         if (cyl->sizeZ - 0xC0 < a || cyl->sizeZ - 0xC0 < b) {
+            // goto copy: the three misses share the fallback to the lying-cylinder test at the end; a copy of it at each miss changes the code; needed for the byte match
             goto copy;
         }
 
@@ -2037,7 +2028,6 @@ s32 Collision_ShapeCentreWall_80075FA8(ShapeBox *wall, ShapeQuery *query, ShapeP
     s32 dx;
     s32 dz;
     s32 mode;
-    s32 dist;
 
     r = query->radius;
     flags = query->shape;
@@ -2122,8 +2112,6 @@ s32 Collision_ShapeEdgeWall_8007620C(ShapeBox *wall, ShapeQuery *query, ShapePus
     s32 mode;
     s32 cx;
     s32 cz;
-    s32 hi;
-    s32 lo;
     s32 w;
 
     d = query->radius + 0xC;
@@ -2302,7 +2290,6 @@ s32 Collision_ShapeCurvedRamp_80076B28(CurvedRampBox *ramp, ShapeQuery *query, S
     s32 dist;
     s32 r1;
     s32 r2;
-    s32 d;
     s32 m;
     s32 t;
     s32 k;
@@ -2835,7 +2822,6 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
     u32 f;
     s32 dist;
     s16 h;
-    s32 lim;
     s32 dy;
     s32 sh;
     s32 mode;
@@ -2933,10 +2919,9 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
                 node->shape->contact = 0xF0000000;
             } else {
                 do { if (type != 8) goto cont; } while (0);
-                // the dead dy stores are needed for the byte match
+                // the dead dy store is needed for the byte match
                 if (node->type == 3) {
                     if (node->shape->flags & 0x4000) continue;
-                    dy = 0;
                 } else {
                     dy = 0;
                 }

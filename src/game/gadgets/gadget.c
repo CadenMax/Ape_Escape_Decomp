@@ -362,6 +362,7 @@ void Slingshot_AddLockOn_8007A4EC(s32 target) {
 // ---- Magic Punch ----------------------------------------------------------
 
 void MagicPunch_Update_8007A574(void) {
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[0x50];
     SVECTOR sv;
     PunchScratch *sc = (PunchScratch *)0x1F800000;
@@ -370,7 +371,6 @@ void MagicPunch_Update_8007A574(void) {
     Gadgets *pb;
     Gadgets *pc;
     CollisionShape *o;
-    MATRIX *m;
     MATRIX *mm;
     s32 st;
     s32 t;
@@ -1201,6 +1201,7 @@ void Capture_Draw_8007BD98(void) {
     SVECTOR c;
     SVECTOR mid;
     SVECTOR d1;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     SVECTOR unused;
     SVECTOR d2;
     VECTOR sc;
@@ -1215,7 +1216,6 @@ void Capture_Draw_8007BD98(void) {
     GadgetModel *mdl2;
     CaptureNetJoint *j;
     s32 i;
-    s32 *buf;
 
     if (Player_IsSwimming_80068BDC() != 0) {
         Model_ProjectRigid_800161E0(&D_800EC1A0_waterNetModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);

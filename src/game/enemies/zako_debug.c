@@ -157,12 +157,10 @@ void Zako_DebugDrawAreas_80058974(void) {
     s16 c;
     s16 r;
     s16 ang;
-    u32 code;
     s32 k;
     s32 t;
     u32 col;
     s32 z;
-    s32 rr;
     SVECTOR *pts;
 
     if (D_800E7890_zakoCtl.areaDisp == 0) {

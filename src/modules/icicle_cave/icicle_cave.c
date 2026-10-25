@@ -1615,7 +1615,6 @@ s32 IcicleCave_UpdateDrops_80140124(void) {
     s16 w, h;
     s16 x0;
     s16 y0;
-    s32 xy;
 
     scr = (Scr *)0x1F800000;
 

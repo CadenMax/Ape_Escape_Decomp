@@ -784,7 +784,7 @@ void Camera_InitRoom_80047774(void) {
             do { lk = l->name; } while (0);
             if (ek[0] != lk[0] || ek[1] != lk[1] || ek[2] != lk[2] || ek[3] != lk[3] ||
                 ek[4] != lk[4] || ek[5] != lk[5] || ek[6] != lk[6] || ek[7] != lk[7]) {
-                do { do { if (j == *cnt - 1) { do { printf(&D_800A4DA0_strCameraNameError, ek); } while (0); } } while (0); } while (0);
+                do { do { if (j == *cnt - 1) { printf(&D_800A4DA0_strCameraNameError, ek); } } while (0); } while (0);
             } else {
                 do { do { e->script = j; e->flags = l->flags; } while (0); } while (0);
                 continue;

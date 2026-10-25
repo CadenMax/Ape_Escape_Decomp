@@ -480,7 +480,6 @@ void Cutscene_CmdNop_801387A8(void) {
 void Cutscene_CmdCopyVramRects_801387B0(s32 cmd, CmdCopyVramRectsArg *args) {
     u8 *prim = D_800EC410_game.prim;
     RECT r;
-    u8 *ot;
     s16 ofs;
     s32 f;
 
@@ -534,6 +533,7 @@ void Cutscene_CmdNop_80138968(void) {
 
 // Command 25 (D_8013C21C_cmdHandlers[25]): copies the packet's 3 halfwords into an unused SVECTOR; only when the in-game scene D_800F5B60_cutsceneReq+3 is 7 does it call Cutscene_DrawFixedQuad_80138A00.
 void Cutscene_CmdDrawFixedQuad_80138970(s32 cmd, u16 *packet) {
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[0x40];
     Vec3s vecCopy;
     Vec3s vec;
@@ -542,6 +542,7 @@ void Cutscene_CmdDrawFixedQuad_80138970(s32 cmd, u16 *packet) {
     vec.vx = packet[0];
     vec.vy = packet[1];
     vec.vz = packet[2];
+    // vecCopy is never read, but the original performs this copy; needed for the byte match
     vecCopy = vec;
 
     if (D_800F5B63_cutsceneScene == 7) {

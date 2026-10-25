@@ -58,8 +58,6 @@ s32 NoticeScreen_DrawFade_80136B00(void);
 
 s32 NoticeScreen_MainNotice_80136000(void) {
     RECT rect;
-    s16 var_s2;
-    s32 temp;
     s32 idx;
     s32 i;
     DrawBuffer *p;
@@ -80,6 +78,7 @@ s32 NoticeScreen_MainNotice_80136000(void) {
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
+    // i = 0 / i = 1 and &db[i], not &db[0] / &db[1]: the constant index changes the code; needed for the byte match
     i = 0;
     p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;
@@ -233,8 +232,6 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
 
 s32 NoticeScreen_MainPicture_8013668C(void) {
     RECT rect;
-    s16 var_s2;
-    s32 temp;
     s32 idx;
     s32 i;
     DrawBuffer *p;
@@ -255,6 +252,7 @@ s32 NoticeScreen_MainPicture_8013668C(void) {
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
+    // i = 0 / i = 1 and &db[i], not &db[0] / &db[1]: the constant index changes the code; needed for the byte match
     i = 0;
     p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;

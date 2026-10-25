@@ -998,6 +998,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
 
                 ((PolyFT4 *)pr)->uv0 = 0x6C18;
                 ((PolyFT4 *)pr)->uv1 = 0x6CA8;
+                // (s16) stores: the target builds these constants sign-extended (addiu); as u16 0xD418/0xD4A8 they become ori; needed for the byte match
                 *(s16 *)&((PolyFT4 *)pr)->uv2 = -0x2BE8;
                 *(s16 *)&((PolyFT4 *)pr)->uv3 = -0x2B58;
                 *(u32 *)&((PolyFT4 *)pr)->r0 = rgb;

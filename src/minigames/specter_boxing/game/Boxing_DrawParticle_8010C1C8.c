@@ -54,6 +54,7 @@ void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
     s16 size;
     s32 w;
     u32 *e;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[8];
 
     gte_ldv0(&o->pos);

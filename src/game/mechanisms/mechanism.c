@@ -938,9 +938,9 @@ s32 TiltPanel_UpdateBox_80092404(TiltBoxMech *a, RoomObj *t) {
     s32 w;
     s32 ret;
     s32 v;
-    Player *c;
     Player *c2;
     s16 r;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     s32 unused[2];
 
     // t->unk32/34/36 hold the sizeX/sizeY/sizeZ backup that TiltPanel_Init_80092090 copies there

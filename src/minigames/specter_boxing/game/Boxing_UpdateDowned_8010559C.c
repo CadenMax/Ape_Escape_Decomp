@@ -29,6 +29,7 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
     MATRIX m;
     SVECTOR v;
     SVECTOR r;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     SVECTOR pad;
     s16 n;
     s16 s;

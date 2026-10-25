@@ -6,6 +6,7 @@ extern SVECTOR D_8012CE34_bodyPointOffsets[];
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 
 void Boxing_UpdateBodyPoints_8010B960(Boxer *p) {
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     SVECTOR unused[2];
 
     p->head[1] = p->head[0];

@@ -17,6 +17,7 @@ extern Panic D_801FFFFF_heapPanic;
 #define HEAP_PANIC() (D_801FFFFF_heapPanic.flag = 0)
 
 void Ski_FreeIfSet_8011F198(void *ptr) {
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     Block save[2];
     Block *blk;
     Block *cur;

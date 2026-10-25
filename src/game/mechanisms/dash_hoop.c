@@ -91,16 +91,11 @@ void DashHoop_Update_800987C0(void) {
     CollisionShape *o;
     s32 d;
     s32 a;
-    s32 s;
-    s32 c;
     s32 flag;
-    u16 st;
     Gadgets *g;
     s32 e;
     s32 ang;
-    s32 sn;
     s32 cs;
-    s32 m;
 
     sc = (HoopScratch *)0x1F800000;
 

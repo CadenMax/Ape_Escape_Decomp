@@ -284,8 +284,6 @@ s32 MonkeyBook_DrawBluePanel_80136160(s32 x, s32 y, s32 w, s32 h) {
     POLY_GT4 *p;
     u32 *ot;
     s32 i;
-    s32 c;
-    s32 d;
     s32 wm, hm;
 
     p = D_800EC410_game.prim;
@@ -505,8 +503,6 @@ u8 *MonkeyBook_NthString_80136A88(u8 *p, s32 n) {
 
 s32 MonkeyBook_Main_80136AB8(void) {
     Unk8 rect;
-    s16 var_s2;
-    s32 temp;
     s32 idx;
     s32 i;
     DrawBuffer *buf;
@@ -525,6 +521,7 @@ s32 MonkeyBook_Main_80136AB8(void) {
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
+    // i = 0 / i = 1 and &db[i], not &db[0] / &db[1]: the constant index changes the code; needed for the byte match
     i = 0;
     buf = &D_800EC410_game.db[i];
     buf->draw.r0 = 0;
@@ -574,7 +571,6 @@ s32 MonkeyBook_Init_80136CC4(void) {
     Archive *archive = (Archive *)0x80154000;
     s32 i;
     s16 count;
-    u8 key;
 
     D_801391AA_showTotal = 0;
 
@@ -1095,6 +1091,7 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 8; j++) {
             if (i * 8 + j >= D_801391B4_monkeyCount) {
+                // goto done leaves both loops; a break plus a test after the inner loop adds a compare; needed for the byte match
                 goto done;
             }
 
@@ -1407,7 +1404,7 @@ s32 MonkeyBook_UpdateFade_80138AEC(void) {
 
 s32 MonkeyBook_DrawFade_80138C44(void) {
     u8 *p = D_800EC414_gamePrim;
-    s32 c; s32 tp = 0x40;
+ s32 tp = 0x40;
 
     if ((u16)(D_801391B6_fadeState - 3) < 2) {
         ((TILE *)p)->r0 = ((TILE *)p)->g0 = ((TILE *)p)->b0 = D_801391B8_fadeLevel * 17;

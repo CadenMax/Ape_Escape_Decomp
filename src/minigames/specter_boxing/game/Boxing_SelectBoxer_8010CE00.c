@@ -72,7 +72,6 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
     s32 pad;
     s16 d;
     s16 ofs;
-    s16 k;
     u8 *name;
     s32 c;
     s16 s;

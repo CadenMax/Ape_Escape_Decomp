@@ -35,7 +35,6 @@ extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 // Main's ZakoAI_Type59to5E runs this for types 0x59-0x5E at levels 7 and 14; types 0x59-0x5B take the branch below.
 void ZakoAI_Type59_Update_8013D770(Zako *obj) {
     VECTOR v;
-    AnimRange *e;
     s32 a;
     s32 s;
     s32 c;

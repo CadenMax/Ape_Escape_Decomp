@@ -551,6 +551,7 @@ void RoomGrid_Draw_80043AAC(void) {
                         gte_stopz(&s->d1);
 
                         if (s->d0 < 0 && s->d1 > 0) {
+                            // goto half2 skips the first half-cell's draw to the second; nesting the three tests changes the register allocation; needed for the byte match
                             goto half2;
                         }
 
@@ -1557,7 +1558,6 @@ typedef struct {
 // emits a POLY_G4 (or a POLY_G3 when one half is back-facing, NCLIP) from 4 scratchpad screen vertices, vertex colours from the scratchpad colour array (CVECTOR cols[], indexed by ci[]), depth-cued (DPCT) by D_800EC060_roomGrid +0x24/+0x28; called 3 times from RoomGrid_Draw_80043AAC
 void Gfx_EmitDepthCuedG4_80045C04(void) {
     DepthCuedG4Scratch *s = (DepthCuedG4Scratch *)0x1F800000;
-    u32 *ot;
     s32 k;
 
     gte_ldsxy3_n(s->v[0].sxy, s->v[1].sxy, s->v[2].sxy);

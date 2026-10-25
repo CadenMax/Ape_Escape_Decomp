@@ -404,7 +404,6 @@ s32 PrimitiveOcean_UpdateDrips_8013D15C(void) {
     s16 w, h;
     s16 x0;
     s16 y0;
-    s32 xy;
 
     scr = (Scr *)0x1F800000;
 
@@ -816,7 +815,6 @@ void ZakoAI_Type0A_BackOff_8013E004(Zako *actor)
 }
 
 void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
-    s16 t;
     s32 d;
     s32 k;
 

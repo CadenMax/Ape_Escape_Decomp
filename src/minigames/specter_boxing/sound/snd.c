@@ -202,6 +202,7 @@ void Snd_Tick_80121778(void) {
                         switch (p->data1) {
                         case 0x2F:
                             Snd_EvEndOfTrack_80124760(c->curSeq);
+                            // goto out leaves the event loop from inside the switch; a stop flag in the loop test changes the code; needed for the byte match
                             goto out;
                         case 0x51:
                             Snd_EvTempo_80124838(c->curSeq);
@@ -692,13 +693,10 @@ void Snd_UpdateVoices_80122B34(void) {
     u8 bend;
     u8 bendRange;
     u8 t;
-    s32 v;
     s32 q;
     s32 w;
     s32 fa;
     s32 fb;
-    s32 d;
-    s32 n;
     s16 scale;
     s16 l;
     s16 r;
@@ -888,39 +886,34 @@ u8 Snd_LookupProgram_80123564(u8 seq) {
     p = &p[seq];
     ctrl = &D_80170F00_sndCtl;
 
-    if ((*(u32 *)&p->loaded & 0xFF00FF00) == 0x01000000) {
-        h = &D_8016F3F0_sndBankHeader->seProgOff;
-        if (*h != -1) {
-            base = ctrl->bank;
-            D_80170F40_sndProgram = base + *h + (D_8016F3D8_sndProgramTable[D_8016F3D4_sndSeqData[p->pos + 3] + 0xC9] + 0x190);
-            { u16 *q = &D_8016F3D8_sndProgramTable[D_8016F3D4_sndSeqData[p->pos + 3] + 0xC9];
-            D_80170F48_sndCurData = base + *h;
-            D_80170F4C_sndChannel = (SndChannel *)(base + *h + (seq * 16 + 16));
-            D_80170F44_sndTone = (SndTone *)((u8 *)(*q + (s32)(base + *h)) + 0x198); }
-            seq = 1;
-            goto end;
-        }
-    }
+    if ((*(u32 *)&p->loaded & 0xFF00FF00) == 0x01000000 && *(h = &D_8016F3F0_sndBankHeader->seProgOff) != -1) {
+        base = ctrl->bank;
+        D_80170F40_sndProgram = base + *h + (D_8016F3D8_sndProgramTable[D_8016F3D4_sndSeqData[p->pos + 3] + 0xC9] + 0x190);
+        { u16 *q = &D_8016F3D8_sndProgramTable[D_8016F3D4_sndSeqData[p->pos + 3] + 0xC9];
+        D_80170F48_sndCurData = base + *h;
+        D_80170F4C_sndChannel = (SndChannel *)(base + *h + (seq * 16 + 16));
+        D_80170F44_sndTone = (SndTone *)((u8 *)(*q + (s32)(base + *h)) + 0x198); }
+        seq = 1;
+    } else {
+        k = p->status & 0xF;
 
-    k = p->status & 0xF;
-
-    if (p->status < 0xA0) {
-        e = (u8 *)(k * 16 + (s32)D_8016F3D4_sndSeqData);
-        if (D_8016F3D8_sndProgramTable[e[0x12] + 1] == 0xFFFF || D_8016F3D8_sndProgramTable[0] < e[0x12] || D_8016F3F0_sndBankHeader->progOff == -1) {
+        if (p->status < 0xA0
+            && (e = (u8 *)(k * 16 + (s32)D_8016F3D4_sndSeqData),
+                D_8016F3D8_sndProgramTable[e[0x12] + 1] == 0xFFFF || D_8016F3D8_sndProgramTable[0] < e[0x12]
+                || D_8016F3F0_sndBankHeader->progOff == -1)) {
             seq = 0;
-            goto end;
+        } else {
+            seq = 1;
+
+            { u8 *e2;
+            D_80170F40_sndProgram = (u8 *)(D_8016F3F0_sndBankHeader->progOff + (s32)ctrl->bank + D_8016F3D8_sndProgramTable[(e2 = (u8 *)(k * 16 + (s32)D_8016F3D4_sndSeqData))[0x12] + 1]);
+            { u16 *q = &D_8016F3D8_sndProgramTable[e2[0x12] + 1];
+            D_80170F48_sndCurData = p->data;
+            D_80170F4C_sndChannel = (SndChannel *)(p->data + (k * 16 + 16));
+            D_80170F44_sndTone = (SndTone *)(D_8016F3F0_sndBankHeader->progOff + (s32)ctrl->bank + *q + 8); } }
         }
     }
 
-    seq = 1;
-
-    { u8 *e2;
-    D_80170F40_sndProgram = (u8 *)(D_8016F3F0_sndBankHeader->progOff + (s32)ctrl->bank + D_8016F3D8_sndProgramTable[(e2 = (u8 *)(k * 16 + (s32)D_8016F3D4_sndSeqData))[0x12] + 1]);
-    { u16 *q = &D_8016F3D8_sndProgramTable[e2[0x12] + 1];
-    D_80170F48_sndCurData = p->data;
-    D_80170F4C_sndChannel = (SndChannel *)(p->data + (k * 16 + 16));
-    D_80170F44_sndTone = (SndTone *)(D_8016F3F0_sndBankHeader->progOff + (s32)ctrl->bank + *q + 8); } }
-end:
     return seq;
 }
 
@@ -994,7 +987,6 @@ u8 Snd_AllocSEVoice_80123964(u8 arg0, u8 priority) {
     u8 j;
     u8 min;
     u8 found;
-    u16 x;
     u16 y;
     u16 w;
     u8 idx;
@@ -1014,6 +1006,7 @@ u8 Snd_AllocSEVoice_80123964(u8 arg0, u8 priority) {
 
                 arg0 = i;
                 g->voices--;
+                // goto end / shift: one shared exit and a skip to the age shift; returns change the code (as in main's Snd_AllocSEVoice); needed for the byte match
                 goto end;
             }
         }
@@ -1747,6 +1740,7 @@ void Snd_CtlDataEntry_80125798(u8 seq) {
     case 0:
         p->nrpnParam = 0;
         p->dataEntry = p->data2;
+        // goto end skips the voice update to the shared pos += 3; a copied tail with a return in each case changes the code; needed for the byte match
         goto end;
     case 4:
         D_80170F44_sndTone->adsr1 &= 0xFF;
@@ -2016,6 +2010,7 @@ void Snd_FreeVoices_8012612C(void) {
             if (p->seActive == p->seDone) {
                 for (j = 0; j < 0x18; j++) {
                     if (D_8016E370_sndVoices.w[j][3] == i) {
+                        // goto next continues the outer loop from the inner one; a break plus a j < 0x18 test changes the code; needed for the byte match
                         goto next;
                     }
                 }
@@ -2623,6 +2618,7 @@ s16 Snd_OpenBank_80127710(u32 src, SndBankHdr *hdr, u32 spuAddr) {
                 } else {
                     p->dmaQueued--;
                     ret = -1;
+                    // goto end skips the bank claim to the shared return; a return -1 here changes the code; needed for the byte match
                     goto end;
                 }
             } else if (sampleSize != 0) {
@@ -3023,6 +3019,7 @@ s16 Snd_SetBankSEVolume_80128300(s16 id, s16 vol) {
     D_8016F3F0_sndBankHeader = h;
 
     if (e->used != 1) {
+        // goto fail / end: the checks share one failure exit; early returns or an if/else lay the blocks out differently; needed for the byte match
         goto fail;
     }
 
@@ -3068,6 +3065,7 @@ s16 func_801284A4(s16 len, s16 vol) {
     s16 ret;
 
     if (len >= 0x100) {
+        // goto fail / end: a shared failure exit; folding the len test into the if (as func_80128544 does) changes the code; needed for the byte match
         goto fail;
     }
 

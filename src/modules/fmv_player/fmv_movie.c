@@ -128,6 +128,7 @@ s32 FmvPlayer_Main_801385B0(void) {
     DrawSync(0);
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
+    // i = 0 / i = 1 and &db[i], not &db[0] / &db[1]: the constant index changes the code; needed for the byte match
     i = 0;
     p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;
@@ -164,6 +165,7 @@ s32 FmvPlayer_Main_801385B0(void) {
 // PadStop/ResetGraph/StopCallback epilogue.
 s32 anim_801386FC(void) {
     DISPENV disp;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     DRAWENV draw;
     s32 id;
     CdlFILE file;
@@ -372,6 +374,7 @@ loop:
     VSync(3);
 
     if (CdRead2(0x1E0) == 0) {
+        // goto loop, as in the sample's own strKickCD (cd/MOVIE/TUTO0.C); a do/while compiles to the same bytes
         goto loop;
     }
 }

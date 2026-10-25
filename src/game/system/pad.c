@@ -82,6 +82,7 @@ s32 Pad_Setup_80012CA0(s32 mode) {
                     }
 
                     p->flags = 1;
+                    // goto next skips the not-found return; a break plus an i >= n test changes the code; needed for the byte match
                     goto next;
                 }
             }
@@ -279,11 +280,9 @@ void Pad_Update_80013254(s32 mode) {
     s32 cur;
     s32 prev;
     s32 d1;
-    s32 d2;
     s32 sum;
     s32 a;
     s32 a2v;
-    s32 b;
     s32 t;
     s32 x;
     s32 z;
@@ -296,7 +295,6 @@ void Pad_Update_80013254(s32 mode) {
     s32 fb;
     s32 r2;
     s32 t2;
-    s32 sum8;
     s32 prev8;
     s32 n8;
     s32 k8;

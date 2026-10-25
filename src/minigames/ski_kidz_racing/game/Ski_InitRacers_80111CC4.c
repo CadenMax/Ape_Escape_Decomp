@@ -38,14 +38,12 @@ extern void Ski_InitCpuThinkOrder_8010E91C(void);
 
 void Ski_InitRacers_80111CC4(void) {
     s16 last;
-    s16 k;
     s16 i;
     s16 r;
     s16 j;
     s16 nx;
     SkiRacer *p;
     Node *n;
-    Node *m;
 
     last = 0;
     {

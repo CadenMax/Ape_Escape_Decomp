@@ -1221,7 +1221,6 @@ void ZakoAI_Type10_Update_8013E02C(Zako *z) {
 // Main's ZakoAI_Type59to5E runs this for types 0x59-0x5E at level 29; types 0x59-0x5B take the branch below.
 void ZakoAI_Type59_Update_8013E340(Zako *obj) {
     VECTOR v;
-    AnimRange *e;
     s32 a;
     s32 s;
     s32 c;
@@ -1920,8 +1919,6 @@ void ZakoAI_Type6B_Init_8013FBDC(Zako *a) {
 
 // A big shooter that waits high above its home (posY - 0xBB8). Each one counts itself into D_80144650_type6BDropCount when Spike comes near, and they all drop together once the count reaches D_800E7861_zakoGenLive. It fires missiles (state 7) or shots (state 9); when CheckHit sees flag bit 20 with Spike within 1000 it emits puffs instead (state 10). When the last one is removed, Mechanism_Signal(0xF, 0x1E, 0) advances spawn entry 0x1E.
 void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
-    s32 d;
-
     if (((z->flags.w >> 3) & 1) == 0) {
         ZakoAI_Type6B_Init_8013FBDC(z);
         z->flags.w |= 8;
@@ -3120,7 +3117,6 @@ s32 Mechanism_FlagZapBarrierUpdate_80142508(Mechanism *self) {
     VECTOR pos;
     Eff *e;
     s32 i;
-    s32 j;
     s32 d;
     s32 c;
     SVECTOR *pp;

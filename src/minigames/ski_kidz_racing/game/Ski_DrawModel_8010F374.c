@@ -101,6 +101,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     MATRIX mats[8];
     MATRIX m138;
     MATRIX m158;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     s32 pad[2];
     s32 sz;
     s16 i;

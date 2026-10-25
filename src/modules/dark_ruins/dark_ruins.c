@@ -1954,7 +1954,6 @@ s32 Mechanism_CycleTiltInit_801406D4(Actor *g) {
 
 s32 Mechanism_CycleTiltUpdate_80140768(Arg0 *g) {
     RoomObj *obj;
-    s32 state;
 
     obj = D_800EC410_game.roomObjs + g->roomObj;
 

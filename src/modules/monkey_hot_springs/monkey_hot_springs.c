@@ -1030,7 +1030,6 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *z) {
 // shadow, both circling it at 797 units with the angle taken from its anim frame.
 void ZakoAI_Type59_Update_8013EFBC(Zako *obj) {
     VECTOR v;
-    AnimRange *e;
     s32 a;
     s32 s;
     s32 c;
@@ -1605,6 +1604,7 @@ s32 Mechanism_FallingFloorUpdate_80140730(Ctrl *ctrl) {
     s32 dx, dy, dz;
     s32 d;
     s16 v;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[8];
 
     switch (ctrl->state) {

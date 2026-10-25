@@ -106,7 +106,6 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
     s32 xy0, mid;
     s32 n;
     s32 n2;
-    s32 xs;
 
     e = (SPEnt *)0x1F800000 - 1;
     zmin = D_8014039E_geomScreen >> 3;

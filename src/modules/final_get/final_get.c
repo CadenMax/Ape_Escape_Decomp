@@ -1878,6 +1878,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
     SVECTOR v20;
     SVECTOR v28;
     MATRIX m;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     SVECTOR pad;
     s32 dist;
     s32 dx;

@@ -59,9 +59,7 @@ extern void Snd_Tick_8012D298(void);
 void Ski_StartFrame_8011FADC(s16 stick) {
     s16 i;
     s32 k;
-    s32 v;
     u32 b;
-    u32 old;
 
     D_80140502_vsyncFlags |= 5;
     while (D_80140502_vsyncFlags & 4) {

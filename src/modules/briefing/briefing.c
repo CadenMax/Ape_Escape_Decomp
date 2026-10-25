@@ -1181,7 +1181,6 @@ s32 Briefing_Screen_801375B4(void) {
     Buf8 rect;
     s32 k;
     s32 j;
-    void *ptr;
     s32 a;
     Range *r;
     s32 v;
@@ -1331,6 +1330,7 @@ s32 Briefing_Screen_801375B4(void) {
 }
 
 s32 Briefing_ScreenUpdate_80137C88(void) {
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     SVECTOR sv;
     s32 x;
     s32 y;
@@ -1595,10 +1595,6 @@ void Briefing_RunScript_801385B0(void) {
     s16 n;
     s32 k;
     s32 d;
-    s32 dx;
-    s32 dy;
-    s32 dz;
-    s32 i;
     s32 v;
     Event *e;
     s32 w;
@@ -1702,6 +1698,7 @@ void Briefing_RunScript_801385B0(void) {
         case 0x200:
             if (D_8013B9D8_scriptCtl.wait != 0) {
                 D_8013B9D8_scriptCtl.wait--;
+                // goto done leaves the script loop from inside the switch; a flag or a copied tail changes the code; needed for the byte match
                 goto done;
             }
             break;

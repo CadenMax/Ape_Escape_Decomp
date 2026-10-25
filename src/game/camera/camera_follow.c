@@ -1071,8 +1071,6 @@ void Slingshot_AimMarker_8004AF98(AimCamView *o) {
     s16 h;
     s32 t;
     AimPad *pad;
-    LineF2 *l;
-    DR_TPAGE *tp;
     PolyFT4 *p;
     u8 *pp;
     u32 *ot;

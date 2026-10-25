@@ -72,6 +72,7 @@ void FmvPlayer_DecodeVlc_80137720(u16 *bs, u16 *out) {
                     *dst++ = 0xFE00;
                     left -= 2;
                     bits <<= 2;
+
                     if (left <= 0) {
                         left += 16;
                         bits |= *p++ << (16 - left);
@@ -89,20 +90,25 @@ void FmvPlayer_DecodeVlc_80137720(u16 *bs, u16 *out) {
                 if ((bits >> 23) == 0) {
                     left -= 9;
                     bits <<= 9;
+
                     if (left <= 0) {
                         left += 16;
                         bits |= *p++ << (16 - left);
                     }
+
                     len -= 9;
                 } else if (len == 5) {
                     left -= 6;
                     bits <<= 6;
+
                     if (left <= 0) {
                         left += 16;
                         bits |= *p++ << (16 - left);
                     }
+
                     *dst++ = bits >> 16;
                     len = 16;
+                    // goto consume jumps into the shared bit-consume step; a copy of it here changes the code; needed for the byte match
                     goto consume;
                 }
 
@@ -116,6 +122,7 @@ void FmvPlayer_DecodeVlc_80137720(u16 *bs, u16 *out) {
         consume:
             left -= len;
             bits <<= len;
+
             if (left <= 0) {
                 left += 16;
                 bits |= *p++ << (16 - left);

@@ -785,7 +785,6 @@ s32 Cd_PlayXA_80011F6C(s32 track) {
     u8 filter[8];
     u8 pos[8];
     u8 mode[8];
-    XaTrack *e;
     s32 vol;
     CdManagerXaView *c;
 

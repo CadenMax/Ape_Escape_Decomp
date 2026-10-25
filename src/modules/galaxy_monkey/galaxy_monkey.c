@@ -559,7 +559,7 @@ void GalaxyMonkey_ResetGameOver_8013E738(void);
 s32 GalaxyMonkey_GameOver_8013E754(void);
 void GalaxyMonkey_Vibrate_8013E8AC(s32 player, s32 motor, u8 power, s16 time);
 void GalaxyMonkey_UpdateVibration_8013E908(void);
-void GalaxyMonkey_DrawSegmentNumber_8013E978(u8 *x, void *y, s32 num);
+void GalaxyMonkey_DrawSegmentNumber_8013E978(s32 x, s32 y, s32 num);
 void GalaxyMonkey_DrawHighScores_8013EA18(void);
 
 // ---- Explosions and high scores -------------------------------------------
@@ -1030,8 +1030,6 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
     s32 pad;
     s32 i;
     s32 t;
-    GalaxyBody *o;
-    Model *o2;
     SprtT *p;
 
     sel = 0;
@@ -2218,6 +2216,7 @@ void GalaxyMonkey_UpdatePlayerShots_801398C8(void) {
     u32 *ot = D_800EC410_game.ot;
     GalaxyShot *q;
     SVECTOR v;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     VECTOR unused;
     s32 i;
 
@@ -2281,6 +2280,7 @@ void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
     u32 frame = D_800EC410_game.frame >> 2;
     GalaxyShot *q;
     SVECTOR v;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     VECTOR unused;
     s32 i;
 
@@ -2324,8 +2324,6 @@ void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
 void GalaxyMonkey_UpdateShips_80139C38(void) {
     GalaxyPlayer *e;
     GalaxyBody *pl;
-    GalaxyBody *p0;
-    GalaxyBody *p1;
     VECTOR *v;
     s32 i;
     s32 dx, dy;
@@ -2854,11 +2852,11 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, DrawModelFlashModel 
             prim++;
             p += p[1] * 4;
             continue;
-        default:
-            goto done;
         }
+
+        break;
     }
-done:
+
     D_800EC414_gamePrim = (u8 *)prim;
 }
 
@@ -2981,8 +2979,8 @@ void GalaxyMonkey_ShipFlyIn_8013B000(s32 player) {
 
 void GalaxyMonkey_DrawHud_8013B18C(void) {
     u8 *buf = (u8 *)0x1F800000;
-    u32 t, q;
-    s32 st, sq;
+    u32 t;
+    s32 st;
     s32 i;
     s32 d;
 
@@ -3264,7 +3262,6 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
 // local, gte_extra.h style (the two-register form of gte_ldirv)
 void GalaxyMonkey_CollectPowerUps_8013BB00(s32 player) {
     GalaxyBody *pl;
-    GalaxyPowerUp *p;
     s32 px, py;
     s32 a, b;
     s32 i;
@@ -4440,13 +4437,13 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
     if (D_8013F420_playState.joined & 1) {
         GalaxyMonkey_SetTextPalette_80138390(0);
         GalaxyMonkey_DrawText_801383A8(0xB4, 0x4A, T_8013EAD0, 0x808080);
-        GalaxyMonkey_DrawSegmentNumber_8013E978((u8 *)0x66, (void *)0x62, D_8013FC38_players.pl[0].score);
+        GalaxyMonkey_DrawSegmentNumber_8013E978(0x66, 0x62, D_8013FC38_players.pl[0].score);
     }
 
     if (D_8013F420_playState.joined & 2) {
         GalaxyMonkey_SetTextPalette_80138390(1);
         GalaxyMonkey_DrawText_801383A8(0xB4, 0x8C, D_8013EAEC_str2P, 0x808080);
-        GalaxyMonkey_DrawSegmentNumber_8013E978((u8 *)0x66, (void *)0xA4, D_8013FC38_players.pl[1].score);
+        GalaxyMonkey_DrawSegmentNumber_8013E978(0x66, 0xA4, D_8013FC38_players.pl[1].score);
     }
 
     if (pad & 0x60) {
@@ -4569,7 +4566,7 @@ void GalaxyMonkey_UpdateVibration_8013E908(void) {
 
 // ---- High score table -----------------------------------------------------
 
-void GalaxyMonkey_DrawSegmentNumber_8013E978(u8 *x, void *y, s32 num) {
+void GalaxyMonkey_DrawSegmentNumber_8013E978(s32 x, s32 y, s32 num) {
     s32 i;
     s32 d;
 
@@ -4578,18 +4575,19 @@ void GalaxyMonkey_DrawSegmentNumber_8013E978(u8 *x, void *y, s32 num) {
     for (i = 7; i >= 0; i--) {
         d = num % 10;
         num = num / 10;
-        GalaxyMonkey_DrawSegmentDigit_8013CAD4(d, (s32)x, (s32)y, 2);
+        GalaxyMonkey_DrawSegmentDigit_8013CAD4(d, x, y, 2);
         x -= 0x12;
     }
 }
 
 void GalaxyMonkey_DrawHighScores_8013EA18(void) {
     GalaxyMonkey_SetTextPalette_80138390(2);
+    // (u8 *) on the const strings: without it cc1 2.8.1 crashes on the pointer-sign warning; needed to build
     GalaxyMonkey_DrawText_801383A8(0x7E, 0x34, (u8 *)D_8013F008_strHighScores, 0x808080);
     GalaxyMonkey_SetTextPalette_80138390(0);
     GalaxyMonkey_DrawText_801383A8(0x7E, 0x4A, (u8 *)D_8013EBA0_strNormalPlay, 0x808080);
-    GalaxyMonkey_DrawSegmentNumber_8013E978((u8 *)0x66, (void *)0x62, D_8013F420_playState.hiNormal);
+    GalaxyMonkey_DrawSegmentNumber_8013E978(0x66, 0x62, D_8013F420_playState.hiNormal);
     GalaxyMonkey_SetTextPalette_80138390(0);
     GalaxyMonkey_DrawText_801383A8(0x48, 0x8C, (u8 *)D_8013EBAC_strTimeAttack, 0x808080);
-    GalaxyMonkey_DrawSegmentNumber_8013E978((u8 *)0x66, (void *)0xA4, D_8013F420_playState.hiTimeAttack);
+    GalaxyMonkey_DrawSegmentNumber_8013E978(0x66, 0xA4, D_8013F420_playState.hiTimeAttack);
 }

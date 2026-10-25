@@ -60,6 +60,7 @@ s32 CardMenu_PocketRunMenu_8013F660(void) {
 
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
+    // i = 0 / i = 1 and &db[i], not &db[0] / &db[1]: the constant index changes the code; needed for the byte match
     i = 0;
     p = &D_800EC410_game.db[i];
     p->draw.r0 = 0;

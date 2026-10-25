@@ -40,7 +40,6 @@ s16 Boxing_Championship_801179EC(void) {
     s16 r;
     s16 n;
     s16 j;
-    u16 id;
     s16 t;
 
     D_80135E20_loadedModel = D_80135E22_loadedModelP2 = -1;

@@ -511,15 +511,10 @@ s32 NewGadget_Update_80136954(void) {
     s16 i;
     Table *base;
     RoomModel **pp;
-    Rec *e;
     RoomModel *o;
     Anim *t;
     s32 *q;
-    POLY_FT4 *p;
-    UpdateDrawBuf *buf;
-    s32 k;
-    s32 x;
-    s32 y;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     s32 unused[2];
 
     switch (D_801389F0_state) {
@@ -799,7 +794,6 @@ void NewGadget_DrawText_80137210(u8 *text) {
     u32 ch;
 
     for (; (ch = *text) != 0; text++) {
-        u32 *ot;
         s32 u, v;
 
         p->x1 = x + scale;
@@ -892,9 +886,6 @@ void NewGadget_RunScript_801374CC(void) {
     s16 n;
     s32 k;
     s32 d;
-    s32 dx;
-    s32 dy;
-    s32 dz;
     s32 i;
     s32 v;
     Event *e;
@@ -1013,6 +1004,7 @@ void NewGadget_RunScript_801374CC(void) {
         case 0x200:
             if (D_80138CE0_scriptCtl.wait != 0) {
                 D_80138CE0_scriptCtl.wait--;
+                // goto done leaves the script loop from inside the switch; a flag or a copied tail changes the code; needed for the byte match
                 goto done;
             }
             break;

@@ -63,11 +63,10 @@ extern void Propeller_FlightParticles_8006CF50(void);
 
 void Slingshot_UpdateGadget_8009AE40(void) {
     s32 one;
-    s32 a, b, c;
-    s32 ax, ay, az;
-    s32 bx, by, bz;
+    s32 a, b;
+    s32 ax, ay;
+    s32 bx, by;
     s32 z;
-    s32 y;
     LineG3 *p;
 
     if (D_800EC410_game.inputLock != 0xB && (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400)) {

@@ -609,7 +609,6 @@ void Gadget_SmoothAndProjectHeldPts_8001FBB8(void) {
 void Player_DebugDrawVectors_80020030(void) {
     SVECTOR v;
     LINE_F2 *p;
-    u32 *ot;
 
     p = D_800EC410_game.prim;
     SetRotMatrix(&D_800E7980_viewMatrix);

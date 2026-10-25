@@ -64,6 +64,7 @@ void Banana_DancerControl_80102C50(Obj *o, Pad *pad) {
     for (i = 0; ; i++) {
 
         if (i >= 2) {
+            // goto done, not break or a for condition: either one lets loop.c treat this as a loop; needed for the byte match
             goto done;
         }
 

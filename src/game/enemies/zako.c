@@ -614,7 +614,6 @@ s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 wide) {
     s32 z;
     s16 margin;
     s16 lim;
-    s32 lo;
     u16 x;
     u16 y;
     s16 v;
@@ -1256,7 +1255,6 @@ void Zako_CheckHit_800529C0(Zako *z) {
 
 s16 Zako_UpdateKnockback_80052A44(Zako *obj) {
     s16 ground;
-    u16 r;
     s32 v;
     s32 t;
 

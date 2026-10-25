@@ -402,7 +402,6 @@ void Effect_SpawnChunks_80070310(SVECTOR *pos, ChunkParams *prm) {
     s32 r;
     u32 u;
     s32 t;
-    u8 b;
 
     i = 31;
     ground = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
@@ -526,10 +525,9 @@ void Effect_UpdateChunks_800705C0(void) {
     ChunkFace *f;
     s32 i, j;
     u32 flag;
-    u32 tp;
     u32 tpg;
     u32 uu, vv, cl, du, dv;
-    u32 uv0, uv1, uv2;
+    u32 uv1;
 
     flag = (D_800EC410_game.room == 0x23) << 25;
     scr->cam = D_800E7980_viewMatrix;

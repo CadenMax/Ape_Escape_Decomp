@@ -90,7 +90,6 @@ static inline void setspr(SubA *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32
 void Ski_InitRaceHud_80102018(void) {
     s16 i;
     s16 j;
-    SubA *q;
     s16 x;
     s32 k;
     s16 u;

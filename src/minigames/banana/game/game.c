@@ -696,6 +696,7 @@ void Banana_GameScoreStep_80105DC0(GameScoreObj *o) {
                 break;
             }
 
+            // goto penalty / c3: cases share the penalty tails; copying them into each case changes the code; needed for the byte match
             goto penalty;
         case 1:
             if (!(((u8 *)o + i)[0x85E3] & 4) || o->pattern[o->stepIndex].t[i].tgt == 0) {

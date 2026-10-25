@@ -91,7 +91,6 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
     s16 ang;
     s16 k;
     s16 t;
-    s16 a;
     s32 v;
     s32 z;
     u8 *txt;

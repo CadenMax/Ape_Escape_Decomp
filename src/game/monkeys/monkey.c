@@ -468,7 +468,6 @@ void Monkeys_RestoreStates_80033318(void) {
 
 void Monkeys_SaveStates_800334E8(void) {
     s32 i;
-    u8 v;
 
     for (i = 0; i < 8; i++) {
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
@@ -819,11 +818,9 @@ void Monkey_FireGun_80033E6C(s16 kind) {
     s32 k;
     s32 j;
     s32 px, py, pz;
-    s32 a;
     s32 n;
     s32 y;
     s16 t;
-    Monkey *p;
 
     vel.vx = ((TargetPosLow *)D_800B4DB8_monkeyTarget)->posX + rcos((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posX;
     vel.vz = ((TargetPosLow *)D_800B4DB8_monkeyTarget)->posZ + rsin((D_800AEC40_monkeyClock << 12) / 100) * 400 / 4096 - D_800B4DC8_curMonkey->posZ;
@@ -2454,7 +2451,6 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
     s16 list[52];
     SVECTOR toTarget;
     s32 speed;
-    s32 a;
     s32 i;
     s16 cnt;
     s16 best;
@@ -3234,8 +3230,6 @@ void Monkey_Draw_80039EF4(void) {
     GadgetModel *snd;
     s16 i;
     s32 k;
-    s32 t;
-    Game *g;
     u8 *a;
 
     if (D_800B4DC8_curMonkey->state == 4 || (D_800B4DC8_curMonkey->state == 3 && (D_800B4DC8_curMonkey->catchFlash % 3) == 0)) {
@@ -4487,17 +4481,12 @@ void MonkeyAct_InPlace_8003DC9C(void) {
     VECTOR pos1;
     Monkey *q1;
     Monkey *q7;
-    MonkeyNode *s2, *s5, *s8, *s9;
     u32 fl5, fl8;
     s32 objIdx, st4, st6, st10;
     u8 c;
     s32 st3;
     Monkey *pq;
-    MonkeyNode *s;
-    MonParams *z;
     s32 lostCount;
-    s32 st;
-    u32 fl;
     Monkey **pp;
     MonkeyNode **ps;
     Monkey *p;
@@ -5349,7 +5338,6 @@ void Monkey_ClearGoalField_80040810(void) {
 
 void Monkey_SpreadGoalField_8004088C(void) {
     Monkey *p;
-    u8 *e;
     s32 flag;
     s32 i;
     s32 j;

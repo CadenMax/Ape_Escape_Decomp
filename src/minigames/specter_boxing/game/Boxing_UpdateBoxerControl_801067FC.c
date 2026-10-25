@@ -29,7 +29,6 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
     s16 m1;
     s16 m2;
     s16 i;
-    s16 n;
     s16 tgt;
     s16 mul;
     s16 d;
@@ -49,8 +48,6 @@ void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
     s16 c;
     s16 ee;
     s16 g;
-    s16 h;
-    s32 r;
     s16 p;
     s16 q;
     s16 u;

@@ -325,8 +325,8 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             x = obj->x;
             y = obj->y * 4 - 0x8000;
             z = obj->z;
-            // nested do/while (0): loop depth shifts register allocation for ex/ey/ez; needed for the byte match
-            do { do { ex += (x - ex) / 2; } while (0); } while (0);
+            // do/while (0) wrappers (nested for ey): loop depth shifts register allocation for ex/ey/ez; needed for the byte match
+            do { ex += (x - ex) / 2; } while (0);
 
             do { do { do { ey += (y - ey) / 2; } while (0); } while (0); } while (0);
             do { ez += (z - ez) / 2; } while (0);

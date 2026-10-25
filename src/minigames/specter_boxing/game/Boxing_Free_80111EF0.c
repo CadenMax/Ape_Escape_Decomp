@@ -17,6 +17,7 @@ extern Panic D_801FFFFF_heapPanic;
 #define HEAP_PANIC() (D_801FFFFF_heapPanic.flag = 0)
 
 void Boxing_Free_80111EF0(void *ptr) {
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     Block save[2];
     Block *blk;
     Block *cur;
@@ -61,6 +62,7 @@ s32 func_80111F90(void) {
 }
 
 void func_80111F9C(void *ptr) {
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     Block save[2];
     Block *blk;
     Block *cur;

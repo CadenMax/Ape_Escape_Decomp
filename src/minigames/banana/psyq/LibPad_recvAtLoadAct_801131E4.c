@@ -13,7 +13,6 @@ s32 LibPad_recvAtLoadAct_801131E4(Port *p) {
     Act *a;
     u8 *src;
     s32 n;
-    u8 **pp;
     u8 *d;
 
     switch (p->step) {
@@ -84,6 +83,7 @@ s32 LibPad_recvAtLoadAct_801131E4(Port *p) {
         }
 
         p->combBytesLeft = 0;
+        // goto ret0 shares the return 0 above; a second return 0 here changes the code; needed for the byte match
         goto ret0;
     }
 

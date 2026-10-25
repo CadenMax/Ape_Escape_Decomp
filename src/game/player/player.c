@@ -441,13 +441,12 @@ void Player_SwimSound_80068C20(void);
 void Player_Update_800607E0(void) {
     PlayerScratch *sc = (PlayerScratch *)0x1F800000;
     SVECTOR sv10;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     VECTOR pad18;
-    Anim *e;
     u32 s2;
     s32 v;
     s32 a;
     s32 lim;
-    s32 d;
 
     if (D_800EC410_game.playerMode == 0) {
         if (D_800EC410_game.inputLock != 0xB && D_800E53E0_pad.state.any == 0 &&
@@ -640,6 +639,7 @@ void Player_Update_800607E0(void) {
     case 5:
         Gadget_SwitchOnPress_800679D4();
         Player_UpdateClimb_80067D0C();
+        // goto L62CC8 jumps from the switch to the shared contact handling at the end; a call and return copied into each case changes the code; needed for the byte match
         goto L62CC8;
     case 6:
         Gadget_SwitchOnPress_800679D4();
@@ -1109,6 +1109,7 @@ void Player_Update_800607E0(void) {
         VectorNormalSS(&sv10, &sv10);
 
         if (D_800EC2A0_player.posY >= D_800EC2A0_player.groundY) {
+            // volatile scratchpad view: a plain pointer changes the code; needed for the byte match
             volatile ScratchSurface *q = (volatile ScratchSurface *)0x1F8003F0;
             SVECTOR b;
             s2 = (q->colFlags >> 1) & 7;
@@ -1383,7 +1384,6 @@ L62CC8:
         }
 
         {
-            s32 t;
             v = abs(D_800E53E0_pad.rightSide * 4);
             v = v < 0 ? 0 : (v > 0x1000 ? 0x1000 : v);
             if (v - D_800EC2A0_player.animFrac > 0x80) {
@@ -3131,7 +3131,7 @@ void PlayerAct_AnimSpeedHalf_80066540(void) {
 }
 
 void PlayerAct_SwingStart_80066550(void) {
-    volatile PlayerScratch *sp = (volatile PlayerScratch *)0x1F800000;
+    PlayerScratch *sp = (PlayerScratch *)0x1F800000;
     PlayerAct_AimRightStick_800661F8();
 
     if (sp->rightFlick & 4) {
@@ -3461,10 +3461,9 @@ s32 Player_HandleContact_80067028(void) {
     s32 s1;
     s32 s2; s32 s3;
     s32 a; s32 a_g6;
-    s32 b;
     s32 a_g2, b_g2;
     s32 a_g3, b_g3;
-    s32 a_g4, b_g4;
+    s32 a_g4;
     s32 a_g5, b_g5;
     u32 k2;
 
@@ -4174,7 +4173,6 @@ void Player_UpdateSegment_80068244(void) {
 void Player_UpdateGrabbed_80068694(void) {
     PlayerScratch *sc = (PlayerScratch *)0x1F800000;
     CollisionShape *sp;
-    u16 v;
     s32 t;
 
     if (D_800EC2A0_player.state < 0x80)

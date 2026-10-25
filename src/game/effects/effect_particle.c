@@ -894,7 +894,6 @@ void Effect_SpawnWaterGlow_8006EF68(Vec3s16 *pos) {
 // (under the boat; with this stubbed the patch goes and the ring effects stay; in-game check 2026-10-09). Was DrawRipples; the half-size (t*12 + 0x18) and the colour both shrink as the life t counts down. Called by Player_UpdateEffects_8006B860.
 void Effect_DrawWaterGlows_8006EFE8(void) {
     WaterGlowScratch *scr;
-    WaterGlow *e;
     PolyFT4 *p;
     OtTag *ot;
     s32 i;

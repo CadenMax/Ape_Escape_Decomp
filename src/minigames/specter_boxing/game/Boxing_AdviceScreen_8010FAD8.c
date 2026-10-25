@@ -86,7 +86,6 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     s8 *seq;
     s16 mark;
     s16 cnt;
-    s16 old;
     s16 c;
     s16 d;
     s8 k;

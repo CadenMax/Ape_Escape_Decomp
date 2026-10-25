@@ -51,6 +51,7 @@ static inline void *heap_alloc(s32 size) {
 typedef union { s32 i; float f; } ZF;
 u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst) {
     ZF count;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[16];
     u8 ring[256];
     s32 size;

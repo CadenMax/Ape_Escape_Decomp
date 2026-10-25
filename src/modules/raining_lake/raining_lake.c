@@ -757,7 +757,6 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
     s16 w, h;
     s16 x0;
     s16 y0;
-    s32 xy;
 
     scr = (Scr *)0x1F800000;
 

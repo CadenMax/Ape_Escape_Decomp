@@ -521,7 +521,6 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Zako *z, s16 side, s16 height, s16 fwd, s32
     s32 t;
     s32 n;
     s32 d;
-    s32 y;
 
     idx = ZakoAI_Type3F_FindFreeShot_8013D2AC();
     if (idx == -1) {

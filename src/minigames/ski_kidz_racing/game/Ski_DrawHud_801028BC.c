@@ -156,7 +156,6 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
 void Ski_DrawHud_801028BC(s16 active) {
     u8 buf[0x40];
     u8 *ot;
-    s16 j;
     s16 k;
     u8 *p;
     u8 *q;
@@ -175,7 +174,6 @@ void Ski_DrawHud_801028BC(s16 active) {
     s16 x;
     s16 y;
     s16 col;
-    SkiRacer *pl;
     SubA *sp;
 
     ot = D_801403A4_curOt + 0x10F8;

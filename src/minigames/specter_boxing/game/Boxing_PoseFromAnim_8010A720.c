@@ -24,8 +24,8 @@ void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5)
     MATRIX m1;
     MATRIX m2;
     SVECTOR sv;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     SVECTOR unused;
-    SVECTOR *v;
     s16 i;
     MATRIX *dst;
     MATRIX *src;
@@ -37,7 +37,6 @@ void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5)
     u16 nbu;
     s32 d;
     s32 e;
-    s16 zz;
 
     sv.vx = 0;
     sv.vz = 0;

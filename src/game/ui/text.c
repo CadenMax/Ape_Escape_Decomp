@@ -61,7 +61,6 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused) {
     s32 c;
     s32 i;
     s32 n;
-    P_TAG *oo;
 
     if (ch == 0xD) {
         D_800DF8D0_textPos.x = D_800DF8D0_textPos.lineStartX;
@@ -79,9 +78,8 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused) {
     p = D_800EC410_game.prim;
     y = D_800DF8D0_textPos.y;
     ot = (P_TAG *)&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
-    // oo is dead: the copy inside an empty loop only adds weight to ot's
-    // register priority; needed for the byte match
-    do { oo = ot; } while (0);
+    // empty do/while(0): a scheduling barrier; without it the code changes, needed for the byte match
+    do { } while (0);
 
     if (ch & 0x100) {
         c = ch & 0xFF;

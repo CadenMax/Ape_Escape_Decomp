@@ -309,6 +309,7 @@ int LevelSelect_ClearScreen_80136000(void)
 // turned into the next Game.gameMode. PCSX-Redux: LevelSelect_Update returns to 0x80137360, inside this loop.
 s32 LevelSelect_Main_8013606C(void) {
     MATRIX m;
+    // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     SVECTOR sp30;
     SVECTOR sp38;
     SVECTOR sp40;
@@ -335,7 +336,6 @@ s32 LevelSelect_Main_8013606C(void) {
     s32 h;
     s32 res;
     s32 ret;
-    s32 id;
     u8 *s;
     PolyFT4 *p;
     LineG2 *l;
@@ -973,15 +973,12 @@ void LevelSelect_DrawEnvMapModel_80137848(SVECTOR *pos, void *rot, void *model) 
 // 1 = back, 0xB = era change. D_80139BB8_slidePhase / D_80139BB4_slideX drive the sideways
 // slide when the era changes (LevelSelect_Main_8013606C animates it).
 s32 LevelSelect_Update_8013792C(void) {
-    u32 pad;
     s32 i;
     s32 t;
     s32 r;
     u8 *s;
     s32 idx;
     s32 u;
-    Obj4078 *ot;
-    Game *gc;
 
     switch (D_80139BBC_menuState) {
     case 0:

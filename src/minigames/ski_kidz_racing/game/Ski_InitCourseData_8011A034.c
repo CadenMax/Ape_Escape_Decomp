@@ -60,7 +60,6 @@ void Ski_InitCourseData_8011A034(s16 idx) {
     s16 r;
     s16 g;
     s16 b;
-    u8 *p;
     u8 *h;
     Hdr *q1;
     Hdr *q2;

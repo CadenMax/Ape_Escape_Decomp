@@ -14,7 +14,6 @@ void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
     s16 v;
     s16 amp;
     s16 s;
-    s16 h;
     s16 d;
     s16 t;
     s32 k;

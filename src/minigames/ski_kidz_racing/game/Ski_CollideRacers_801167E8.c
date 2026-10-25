@@ -25,9 +25,8 @@ void Ski_CollideRacers_801167E8(void) {
     SkiRacer *a;
     SkiRacer *b;
     s32 dx, dz, d;
-    s32 nx, nz;
     s32 rvx, rvz;
-    s32 dot, px, pz;
+    s32 px, pz;
     s32 m;
 
     for (i = 0; i < D_80140378_racerCount - 1; i++) {
