@@ -102,7 +102,7 @@ typedef struct LinkNode {
     s16 unk6;               // 0x06
     u16 unk8;               // 0x08
     u16 unkA;               // 0x0A
-    s16 unkC;               // 0x0C
+    s16 unkC;               // 0x0C file data: no code reads it, in retail or the 1999 prototype
     s16 next;               // 0x0E index of the next link node, < 0 = end of chain
 } LinkNode;
 
@@ -146,7 +146,7 @@ typedef struct MechanismGroup {
     s16 count;              // 0x00 entries in the group
     s16 unk2;               // 0x02 cleared by Mechanisms_StartRoom_8005B558
     s16 first;              // 0x04 index of the first entry in mechanisms
-    s16 unk6;               // 0x06
+    s16 unk6;               // 0x06 file data: no code reads it, in retail or the 1999 prototype
 } MechanismGroup;
 
 // A message object's model (0x70 bytes): the object header shared with the player and the RC Car
@@ -154,16 +154,20 @@ typedef struct MechanismGroup {
 // models[1] = D_800BBD84_messageModel2 (room section 17, type 2).
 typedef struct MessageObjModel {
     s32 model;              // 0x00 model header
-    u8 pad04[0x10];
+    u8 pad04[0x10];         // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims/verts
+                            //      (Model_Bind_80015AE0, Model_DrawWithClut_80017DB4 get this object as its model)
     s32 boneMats;           // 0x14 per-bone matrices (Matrix_FromDirXZ_80014824 writes the facing into it)
     s32 animData;           // 0x18 animation data (MessageObj_BindModel_8007169C)
-    u8 pad1C[8];
+    u8 pad1C[8];            // 0x1C the shared object layout's SkinnedModel slot (rootTrans); no access in retail or the
+                            //      1999 prototype
     s32 posX;               // 0x24 position (Shadow_Draw_8001F624 takes &posX)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    u8 pad30[0x2C];
+    u8 pad30[0x2C];         // 0x30 the shared object layout's CollisionShape slots (moveX .. floorObj); no access in
+                            //      retail or the 1999 prototype
     s16 animFrame;          // 0x5C
-    u8 pad5E[0x12];
+    u8 pad5E[0x12];         // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
+                            //      1999 prototype
 } MessageObjModel;
 
 // MessageObjEntry.type 2: MessageObj_Activate_80071814 drops three item-1 pickups (cookies, Item_Collect_80078A78
@@ -193,7 +197,8 @@ typedef struct MessageObjs {
     u8 unk148;              // 0x148 no store by name; MessageObj_DrawAll_80071A58's word test ((word & 0xFFFF00) == 0x10100) masks this byte out
     u8 readState;           // 0x149 0 idle, 1 text loading, 2 text shown (MessageObj_IsReadDone_8007165C)
     u8 textLoaded;          // 0x14A the CD read's done flag (Cd_Queue_80012360's last argument in MessageObj_Activate_80071814)
-    u8 unk14B;              // 0x14B
+    u8 unk14B;              // 0x14B read only inside MessageObj_DrawAll_80071A58's word test ((word & 0xFFFF00) ==
+                            //      0x10100), which masks it out
 } MessageObjs;
 
 // defined elsewhere; declared here for the prototypes below

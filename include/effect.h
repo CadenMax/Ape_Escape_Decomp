@@ -9,7 +9,6 @@ typedef struct EffectPos {
     s16 vy;                 // 0x02
     s16 vz;                 // 0x04
     s8 fade;                // 0x06 subtracted from each colour channel every frame (ops 39/40)
-    u8 pad;                 // 0x07
 } EffectPos;
 
 // A texture coordinate pair, read as a halfword or as u/v bytes.
@@ -77,7 +76,6 @@ typedef struct RingEffect {
     s16 cx;                 // 0x0A
     s16 cy;                 // 0x0C
     u8 n;                   // 0x0E segment count (0x10 from Effect_AllocRing_8006FEDC)
-    u8 padF;
     s16 r1;                 // 0x10 radius of the cx/cy-offset vertices
     s16 r2;                 // 0x12 second radius
     s16 angle;              // 0x14 rotation passed to RotMatrixZ (* 7 / 8 per frame)
@@ -96,7 +94,7 @@ typedef struct RingEffect {
     u8 addShape;            // 0x4B nonzero: register a type-0x10 collision shape each frame; set 0 once the shape's contact >> 28 is 6 (attack node type)
     u16 unk4C;              // 0x4C or-ed with 1 into the shape's attack word
     u8 delay;               // 0x4E frames before the ring starts (counts down, ring not updated meanwhile)
-    u8 unk4F;               // 0x4F
+    u8 unk4F;               // 0x4F no access in retail or the 1999 prototype
     struct CollisionShape *shape; // 0x50 the type-0x10 collision shape (Collision_AllocShape_80072280)
 } RingEffect;
 

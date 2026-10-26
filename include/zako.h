@@ -12,7 +12,7 @@ typedef struct AnimRange {
 // (Zako_GetAnimTable_800520C8: animTable = ranges, animData = &ranges[count]).
 typedef struct ZakoAnimBlock {
     u16 count;              // 0x00
-    u16 unk2;
+    u16 unk2;               // 0x02 file data: no code reads it, in retail or the 1999 prototype
     AnimRange ranges[1];    // 0x04
 } ZakoAnimBlock;
 
@@ -24,16 +24,19 @@ typedef struct ZakoAnimBlock {
 // (include/player.h, include/monkey.h). Evidence: docs/zako.md.
 typedef struct Zako {
     s32 model;              // 0x00 model header
-    u8 pad04[0xC];
+    u8 pad04[0xC];          // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims
+                            //      (Model_BindAuto_80015BC0, ZakoAI_Type26_BindShotModel_8013DF78 get this object as
+                            //      its model)
     u8 *verts;              // 0x10 vertex array
     s32 boneMats;           // 0x14 MATRIX * per bone
     s32 animData;           // 0x18 animation data (Zako_GetAnimTable_800520C8)
     s16 rootTrans[3];       // 0x1C root-bone translation
-    u16 pad22;
     s32 posX;               // 0x24 position
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    u8 pad30[0x14];
+    u8 pad30[0x14];         // 0x30 the shared object layout's CollisionShape slots (moveX .. dir); only
+                            //      Game_ResetActors_80010B50's clear of the whole slot touches it; no other access in
+                            //      retail or the 1999 prototype
     s16 radius;                 // 0x44 collision radius (body shape at &posX, shape+0x20); hit spheres often use radius + 0x32
     s16 height;                 // 0x46 body height (CollisionShape.height at shape+0x22): the body centre is posY - height/2; forced to 20000 the enemy is culled (runtime: experiments/runtime/evidence/exp-zako-viewradius-*.json)
     s16 attack;                 // 0x48 attack word (shape+0x24, passed to hit spheres): low nibble = Spike damage, bits 8-15 hit reaction (0x200/0x300/0x400 SE+flash, 0x600 stun, 0xA00, 0xB00), 0xC00 also breaks surfaces
@@ -41,14 +44,19 @@ typedef struct Zako {
     s16 collNode;               // 0x4C collision node index (Collision_Set)
     s16 collLife;               // 0x4E collision shape life (shape+0x2A, CollisionShape.life): Collision_Set sets 0 for this type-4 body shape; zako code never touches it
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack shape), low 12 bits collider index
-    u8 pad54[8];
+    u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); only
+                            //      Game_ResetActors_80010B50's clear of the whole slot touches it; no other access in
+                            //      retail or the 1999 prototype
     u16 animFrame;          // 0x5C
     s16 status;                 // 0x5E status seen by others through Zako_GetStatusBySpawn: 1 = killed/down (some types also set 1 while reacting to a hit, e.g. type 0x54), 2 = hit by an attack (contact kind 0xB) on the first latched frame (Zako_UpdateAttackLatch_80052BE8)
     SVECTOR dir;            // 0x60 facing (sin/cos of heading)
-    u8 pad68[8];
+    u8 pad68[8];            // 0x68 only Game_ResetActors_80010B50's clear of the whole slot touches it; no other access
+                            //      in retail or the 1999 prototype
     u16 roomObj;                // 0x70 room object carried by this zako (D_800EC410_game.roomObjs index from the spawn entry, 0xFFFF = none)
-    u8 unk72;               // 0x72
-    s8 unk73;               // 0x73
+    u8 unk72;               // 0x72 only Game_ResetActors_80010B50's clear of the whole slot touches it; no other access
+                            //      in retail or the 1999 prototype
+    s8 unk73;               // 0x73 only Game_ResetActors_80010B50's clear of the whole slot touches it; no other access
+                            //      in retail or the 1999 prototype
     s32 attach0;                // 0x74 attach point 0 (D_800E78C0_zakoAttachPoints record from Zako_AllocAttachPoint_80057160; bone point refreshed by Zako_UpdateAttachPoints when flags bit 13)
     s32 attach1;                // 0x78 attach point 1 (second D_800E78C0_zakoAttachPoints record; see attach0)
     s8 loopSE;                  // 0x7C looping sound slot (Sound_AddLoopEntry; -1 = none)
@@ -167,7 +175,7 @@ typedef struct ZakoGen {
     s16 rideX;              // 0x08 ride point (types 0x0B/0x29 carriers write it; Zako_PlaceRoomObjAtRidePoint_80051760 moves the carried room object here)
     s16 rideY;              // 0x0A
     s16 rideZ;              // 0x0C
-    u16 pad0E;
+    u16 pad0E;              // 0x0E no access in retail or the 1999 prototype
 } ZakoGen;
 
 // One spawn entry of the room's .ZED enemy file (0x20 bytes), in the list at
@@ -194,10 +202,10 @@ typedef struct ZakoSpawn {
     u16 path;               // 0x0E patrol path index for Zako_SetPath_800583DC (0xFFFF = none)
     u16 spawnCount;         // 0x10 spawn point: spawns left (Zako_RunSpawners, -1 per spawn; shown by Zako_DebugDrawAreas)
     u16 spawnRadius;        // 0x12 spawn point: spawns once Spike is farther than this in x/z
-    u8 pad14[2];
+    u8 pad14[2];            // 0x14 file data: no code reads it, in retail or the 1999 prototype
     u8 spawned;             // 0x16 1 while it has a live zako: set by Zako_Spawn, cleared by Zako_Kill_80051EB8;
                             //      Zako_SaveRoomKills_800509EC records 0 as killed
-    u8 pad17[9];
+    u8 pad17[9];            // 0x17 file data: no code reads it, in retail or the 1999 prototype
 } ZakoSpawn;
 
 // The ZAKO room and debug state: D_800E7890_zakoCtl, 0x30 bytes, ending at
@@ -234,9 +242,9 @@ typedef struct ZakoCtl {
     s8 weight;              // 0x1F "Weight   5+": subtracted from the knockback scale; 0 per room
     u8 time;                // 0x20 "time"
     u8 homing;              // 0x21 "Homing"
-    u8 unk22;               // 0x22
+    u8 unk22;               // 0x22 no access in retail or the 1999 prototype
     u8 attachCount;         // 0x23 D_800E78C0_zakoAttachPoints records handed out (Zako_AllocAttachPoint_80057160, max 10)
-    u8 pad24[0xC];
+    u8 pad24[0xC];          // 0x24 no access in retail or the 1999 prototype
 } ZakoCtl;
 
 extern Zako D_800E6A20_zako[];

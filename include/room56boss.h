@@ -22,25 +22,32 @@ typedef struct Room56BossAnimRange {
 // Part 0 is the body, parts 3 and 4 are the arms.
 typedef struct Room56BossPart {
     s32 model;              // 0x00 model header
-    u8 pad04[0xC];
+    u8 pad04[0xC];          // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims
+                            //      (SpecterLand_Room56Boss_BindPartModel_8013D000,
+                            //      SpecterLand_Room56Boss_DrawPart_8013D1FC get this object as its model)
     u8 *verts;              // 0x10 vertex array (UpdatePart / DrawPhase2Body transform single vertices of it into base / tip)
     MATRIX *boneMats;       // 0x14 matrix per bone
-    u8 pad18[0xC];
+    u8 pad18[0xC];          // 0x18 same bytes as the model slot SkinnedModel.anim
+                            //      (SpecterLand_Room56Boss_BindPartModel_8013D000 gets this object as its model)
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    u8 pad30[0x14];
+    u8 pad30[0x14];         // 0x30 the shared object layout's CollisionShape slots (moveX .. dir); no access in retail
+                            //      or the 1999 prototype
     s16 radius;             // 0x44 collision radius (0x258 body parts, 0x200 core)
     s16 height;             // 0x46 collision height (0x384)
     s16 hitWord;             // 0x48 set to 0 at Init / StartPhase2; not read in this overlay
     s16 collFlags;          // 0x4A collision flags (-0x4000)
-    u8 pad4C[4];
+    u8 pad4C[4];            // 0x4C same bytes as CollisionShape.life (Collision_Set_80071EA4 gets the shape at posX);
+                            //      CollisionOwner.collNode (Collision_Set_80071EA4 gets it as the shape's owner)
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack, see collision.h), low 12 bits collider index
-    u8 pad54[8];
+    u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
+                            //      retail or the 1999 prototype
     u16 animFrame;          // 0x5C D_80144BE8_bossCtl.animFrame every frame; 2 while falling
-    u16 pad5E;
+    u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
+                            //      1999 prototype
     SVECTOR dir;            // 0x60 facing ((0, 0, -0x1000) at Init); spun while the part falls
-    u8 pad68[0xC];
+    u8 pad68[0xC];          // 0x68 no access in retail or the 1999 prototype
     SVECTOR base;           // 0x74 arm base / effect point, from a vertex of the posed model
     SVECTOR tip;            // 0x7C arm tip point (the tip hit box D_80144888_armTipBoxes follows it)
     Room56BossAnimRange *animTable; // 0x84 written by BindPartModel; part 0's (D_801444E4_bodyAnimTable) drives the body
@@ -58,18 +65,22 @@ typedef struct Room56BossPart {
 // Hit box on an arm tip: D_80144888_armTipBoxes[2], 0x78 bytes (one per arm,
 // collision type 5). The header matches Room56BossPart's up to contact.
 typedef struct Room56BossTipBox {
-    u8 pad00[0x24];
+    u8 pad00[0x24];         // 0x00 the shared object layout's SkinnedModel slots (model .. rootTrans); no access in
+                            //      retail or the 1999 prototype
     s32 posX;               // 0x24 position = the arm's tip (+0x50 in y), refreshed while the arm has hits left
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    u8 pad30[0x14];
+    u8 pad30[0x14];         // 0x30 the shared object layout's CollisionShape slots (moveX .. dir); no access in retail
+                            //      or the 1999 prototype
     s16 radius;             // 0x44 0x62
     s16 height;             // 0x46 0xA0
     s16 hitWord;             // 0x48 0
     s16 collFlags;          // 0x4A -0x4000
-    u8 pad4C[4];
+    u8 pad4C[4];            // 0x4C same bytes as CollisionShape.life (Collision_Set_80071EA4 gets the shape at posX);
+                            //      CollisionOwner.collNode (Collision_Set_80071EA4 gets it as the shape's owner)
     u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by an attack), low 12 bits collider index
-    u8 pad54[0x1C];
+    u8 pad54[0x1C];         // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
+                            //      retail or the 1999 prototype
     SVECTOR stump;          // 0x70 shoulder point ((+-0x180, -0x3334, 0x10B8)): sparks and zaps there once the arm is gone
 } Room56BossTipBox;
 
@@ -77,18 +88,23 @@ typedef struct Room56BossTipBox {
 // Same 0x60-byte object header as Room56BossPart.
 typedef struct Room56BossDrone {
     s32 model;              // 0x00 model header
-    u8 pad04[0xC];
+    u8 pad04[0xC];          // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims
+                            //      (SpecterLand_Room56Boss_BindPartModel_8013D000,
+                            //      SpecterLand_Room56Boss_DrawPart_8013D1FC get this object as its model)
     u8 *verts;              // 0x10
     MATRIX *boneMats;       // 0x14
-    u8 pad18[0xC];
+    u8 pad18[0xC];          // 0x18 same bytes as the model slot SkinnedModel.anim
+                            //      (SpecterLand_Room56Boss_BindPartModel_8013D000 gets this object as its model)
     s32 posX;               // 0x24 position
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    u8 pad30[0x2C];
+    u8 pad30[0x2C];         // 0x30 the shared object layout's CollisionShape slots (moveX .. floorObj); no access in
+                            //      retail or the 1999 prototype
     u16 animFrame;          // 0x5C
-    u16 pad5E;
+    u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
+                            //      1999 prototype
     SVECTOR dir;            // 0x60 facing
-    u8 pad68[0xC];
+    u8 pad68[0xC];          // 0x68 no access in retail or the 1999 prototype
     SVECTOR base;           // 0x74 position as shorts (beam source for FireBeam, ExplodeDrones effect point)
     SVECTOR tip;            // 0x7C muzzle: position + dir / 64
     SVECTOR cur;            // 0x84 position as shorts at the start of the frame (zap target)
@@ -98,7 +114,6 @@ typedef struct Room56BossDrone {
     u8 culled;              // 0x93 SpecterLand_Room56Boss_DrawPart_8013D1FC result, nonzero = not drawn; DronesAttack sets 1 and state 4 waits for 0
     SVECTOR vel;            // 0x94 hover drift; .pad (0x9A) is the home x the drone is pulled back to
     u16 timer;              // 0x9C frames in the state
-    u16 pad9E;
 } Room56BossDrone;
 
 // The boss controller: D_80144BE8_bossCtl, 0x30 bytes. Absolute aliases of
@@ -107,7 +122,7 @@ typedef struct Room56BossDrone {
 // D_80144C0C_paletteFlash (paletteFlash).
 typedef struct Room56BossCtl {
     u16 anim;               // 0x00 current body animation (SetAnim)
-    u16 unk2;               // 0x02
+    u16 unk2;               // 0x02 no access in retail or the 1999 prototype
     u16 animFrame;          // 0x04 copied into every part's animFrame
     u8 animPlaying;         // 0x06 1 on SetAnim, 0 once the frame reaches the anim's end (states wait on it)
     u8 animHold;            // 0x07 1: stop on the last frame instead of looping
@@ -136,7 +151,6 @@ typedef struct Room56BossCtl {
     s16 knockX;             // 0x28 knockback step added to Spike's x, * 7 / 8 per frame
     s16 knockY;             // 0x2A 0
     s16 knockZ;             // 0x2C knockback step added to Spike's z
-    u16 pad2E;
 } Room56BossCtl;
 
 // A beam: D_801452E0_beams[4], 0x2C bytes (FireBeam takes the first free slot).
@@ -149,7 +163,6 @@ typedef struct Room56BossBeam {
     u8 state;               // 0x14 0 free, 1 charging, 2 flying, 3 ended (reached the floor, flight 0x20, or shape contact type 6), fades out
     u8 kind;                // 0x15 0 boss (arm or core), 1 drone: picks the rings, effects, sounds and width
     s8 width;               // 0x16 strip width
-    u8 pad17;
     u16 timer;              // 0x18 charge time (0x40, * 3 / 4 per frame), then the fade frames
     u16 flight;             // 0x1A frames in flight (at most 0x20)
     SVECTOR *from;          // 0x1C shooter's base (Room56BossPart / Room56BossDrone base): vel points from it to the muzzle
@@ -165,7 +178,6 @@ typedef struct Room56BossMortar {
     s16 y;                  // 0x06
     s16 z;                  // 0x08
     u8 state;               // 0x0A 0 free, 1 rising, 2 falling on a random spot, 3 landed (hit sphere stays for timer 0x28 frames)
-    u8 pad0B;
     s16 vx;                 // 0x0C velocity
     s16 vy;                 // 0x0E
     s16 vz;                 // 0x10
@@ -192,7 +204,7 @@ typedef struct Room56BossSpark {
     s16 vx;                 // 0x8 (centre - start) / 6
     s16 vy;                 // 0xA
     s16 vz;                 // 0xC
-    s16 padE;
+    s16 padE;               // 0x0E no access in retail or the 1999 prototype
 } Room56BossSpark;
 
 // A shard: D_80144C18_shards[80], 0xC bytes (SpawnShardBurst fills all 80).
@@ -204,7 +216,6 @@ typedef struct Room56BossShard {
     s8 vx;                  // 0x8
     s8 vz;                  // 0x9
     u8 life;                // 0xA 0x28-0x47 at spawn, 0 = free
-    u8 padB;
 } Room56BossShard;
 
 // One of the three phase-2 floor sections: D_80145430_floorSections[3], 0xC bytes
@@ -215,11 +226,10 @@ typedef struct Room56BossFloorSection {
     s16 x;                  // 0x0 centre (RestoreFloor)
     s16 y;                  // 0x2
     s16 z;                  // 0x4
-    s16 pad6;
+    s16 pad6;               // 0x06 no access in retail or the 1999 prototype
     u8 state;               // 0x8 0 broken, 1 intact, 2 breaking (blinks), 3 restoring (blinks)
     u8 blink;               // 0x9 frames of state 2 (0x32) or 3 (0x1E)
     u8 brokenTimer;         // 0xA frames of state 0 (0xB4)
-    u8 padB;
 } Room56BossFloorSection;
 
 // A falling floor piece: D_80145458_floorPieces[12], 0x2C bytes; pieces 6-11
@@ -228,13 +238,12 @@ typedef struct Room56BossFloorPiece {
     struct RoomModel *model; // 0x00 &D_800B4E24_roomModels[D_801443A4_floorPieceModels[i]]
     s16 pos[3];             // 0x04
     u8 active;              // 0x0A
-    u8 pad0B;
     s16 vel[3];             // 0x0C y gains 8 per frame
-    s16 pad12;
+    s16 pad12;              // 0x12 no access in retail or the 1999 prototype
     s16 rot[3];             // 0x14
-    s16 pad1A;
+    s16 pad1A;              // 0x1A no access in retail or the 1999 prototype
     s16 rotVel[3];          // 0x1C
-    s16 pad22;
+    s16 pad22;              // 0x22 no access in retail or the 1999 prototype
     s16 home[4];            // 0x24 start position (InitFloorPieces copies 8 bytes from D_801443B0)
 } Room56BossFloorPiece;
 

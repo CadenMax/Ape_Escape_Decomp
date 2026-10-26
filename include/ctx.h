@@ -45,7 +45,7 @@ typedef volatile s32 vs32;
 /* PSY-Q libgte types (operands of the gte_* macros) */
 typedef struct {
     long vx, vy, vz;
-    long pad;
+    long pad;               // 0x0C Sony's libgte VECTOR layout; GTE stores and whole-VECTOR copies carry it
 } VECTOR;
 
 typedef struct {

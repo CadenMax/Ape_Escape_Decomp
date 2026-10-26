@@ -9,7 +9,7 @@
 
 // The GPU jump table D_80116440_gpuJtbPtr points to: one routine per slot, called without prototypes.
 typedef struct GpuJtb {
-    s32 unk0;               // 0x00
+    s32 unk0;               // 0x00 libgpu's jump-table slot 0 (Sony's code); MINI3's linked libgpu never calls it
     s32 (*addque)();        // 0x04 sys.o _addque
     s32 (*addque2)();       // 0x08 sys.o _addque2: queue a routine with its parameter block
     s32 (*clr)();           // 0x0C sys.o _clr

@@ -16,7 +16,6 @@ typedef struct BananaDisp {
     u8 r;                   // 0x086 background colour
     u8 g;                   // 0x087
     u8 b;                   // 0x088
-    u8 pad89[3];
     DRAWENV drawEnv[2];     // 0x08C DRAWENV per buffer
     DISPENV dispEnv[2];     // 0x144 DISPENV per buffer
     void (*vtable)();       // 0x16C C++ vtable pointer (D_80100000_dispVtable)
@@ -33,7 +32,7 @@ typedef struct BananaStick {
 // Banana_GameDestroy_801050A4 calls a dancer's through it with this + delta.
 typedef struct BananaVtableSlot {
     s16 delta;              // 0x0 added to this before the call
-    s16 unk2;
+    s16 unk2;               // 0x02 no access in retail or the 1999 prototype
     void (*fn)(void *, s32); // 0x4
 } BananaVtableSlot;
 
@@ -62,7 +61,7 @@ typedef struct BananaArmMove {
     u8 dst;                 // 0x2 target pose index
     s8 posX;                // 0x3 pom-pom offset X x4, the output of the move
     s8 posY;                // 0x4 pom-pom offset Y x4
-    u8 unk5;
+    u8 unk5;                // 0x05 no access in retail or the 1999 prototype
     union {
         struct {
             s8 tx, ty;      // 0x6 target position
@@ -76,7 +75,6 @@ typedef struct BananaArmMove {
         } turn;             // 0x6 turn
     } u;                    // 0x6 the move's own state, by state
     s8 count;               // 0xC frames left (ArmStart's dur argument)
-    u8 padD;
 } BananaArmMove;
 
 // A pom-pom's stick input (11 bytes, BananaDancer.input[2]); only the player's dancer reads the stick
@@ -114,7 +112,6 @@ typedef struct BananaDancer {
     BananaFootLift lift[2]; // 0x244 per foot
     u8 move;                // 0x248 0 none, 1 lift foot 0, 2 lift foot 1, 3 jump (Banana_DancerSetMove_80104234)
     u8 bounceState;         // 0x249 0/1 wait for bob frame 0, 2 bobbing (Banana_DancerBounce_80103E5C)
-    u8 pad24A[2];
     BananaVtableSlot *vtable; // 0x24C C++ vtable pointer (D_801000B8_dancerVtable)
 } BananaDancer;
 
@@ -150,7 +147,6 @@ typedef struct BananaCaption {
     u8 highlighted;         // 0x2C5E glyphs recoloured so far
     u8 glyphCount;          // 0x2C5F glyphs in the text
     s8 timer;               // 0x2C60 frames to the next list step (0x30 reload)
-    u8 pad2C61[3];
     void *vtable;           // 0x2C64 C++ vtable pointer (D_80100198_captionVtable)
 } BananaCaption;
 
@@ -185,12 +181,12 @@ typedef struct BananaDanceStep {
 // marked "in the debug overlay" are the labels of its own format strings (D_801000DC_elapsedFmt ..
 // D_80100164_sumFmt, Banana_GameDrawDebug_80106298).
 typedef struct BananaGameHi {
-    u8 pad0[0x5D4];         // 0x000 the end of the caption bar (BananaGame.caption)
+    u8 pad0[0x5D4];         // 0x000 the end of the caption bar (BananaGame.caption); this view only reaches the fields
+                            //      from 0x5D4
     u8 state;               // 0x5D4 0 demo, 1 play (Banana_GameUpdate_8010527C also has an empty case 2)
     s8 beatTimer;           // 0x5D5 frames left in the 0x30-frame beat; the demo reloads it to 0x30 below 0 (a new random
                             //       move every 49 frames)
     u8 debugOn;             // 0x5D6 debug overlay shown
-    u8 pad5D7;
     s16 elapsed;            // 0x5D8 "ELAPSED" in the debug overlay
     union { s16 s; u16 u; } loop; // 0x5DA "LOOP" in the debug overlay (printed + 1); Banana_GameCheckLevelUp_80105504
                             //       counts it as a u16
@@ -203,7 +199,6 @@ typedef struct BananaGameHi {
     u8 matchDone[2];        // 0x5E1 per pom-pom, 1 once match reached 7 (all checks passed)
     u8 match[2];            // 0x5E3 left / right pom-pom check bits (Banana_GameCheckStep_80106090): & 4 = "MOVE" OK,
                             //       & 1 = "POS" OK
-    u8 pad5E5;
     s16 sum;                // 0x5E6 "SUM" in the debug overlay
     s16 pointLast;          // 0x5E8 "POINT LAST" in the debug overlay
     u8 level;               // 0x5EA "LEVEL" in the debug overlay (printed + 1)

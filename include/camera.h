@@ -28,14 +28,14 @@ typedef struct CameraZone {
 typedef struct CameraScriptRef {
     u16 flags;              // 0x00 copied into the matching zone's flags (Camera_InitRoom_80047774)
     u16 offset;             // 0x02 script offset from the list base
-    u8 pad4[4];
+    u8 pad4[4];             // 0x04 file data: no code reads it, in retail or the 1999 prototype
     s32 name[8];            // 0x08 32-byte name
 } CameraScriptRef;
 
 // The table scripts' list (Game.cameraTable): two words, then the script list.
 typedef struct CameraTable {
-    u32 unk0;
-    u32 unk4;
+    u32 unk0;                  // 0x00 file data: no code reads it, in retail or the 1999 prototype
+    u32 unk4;                  // 0x04 file data: no code reads it, in retail or the 1999 prototype
     CameraScriptRef unk8[0];   // 0x08 the script list (CameraCtl.tblList)
 } CameraTable;
 
@@ -68,11 +68,13 @@ typedef struct CameraCtl {
     s16 eyeYOverride;       // 0x34 replaces the follow camera's eyeOfsY when useEyeY
     s16 distOverride;       // 0x36 replaces the follow camera's baseDist when useDist
     u8 radarView;               // 0x38 1 = Monkey Radar close-up (Camera_UpdateRadar_8004877C; D_800E69C8_camRadarView). The game's help text calls it the "Monkey Camera" (PAL .bin 0x2A192E) and the radar's "close-up view" (0xC9D5C)
-    u8 pad39;
+    u8 pad39;                   // 0x39 only Game_ResetActors_80010B50's clear of the whole block touches it; no other
+                                //      access in retail or the 1999 prototype
     u8 darkenCount;              // 0x3A frames of screen darken left (Camera_StartDarkenFade / Camera_UpdateDarkenFade)
     u8 darkenLevel;              // 0x3B passed to Screen_Darken_800469B0 (subtractive full-screen TILE)
     s8 darkenStep;           // 0x3C added to darkenLevel each frame
-    u8 pad3D;
+    u8 pad3D;                // 0x3D only Game_ResetActors_80010B50's clear of the whole block touches it; no other
+                             //      access in retail or the 1999 prototype
     u8 locked;                  // 0x3E 1 = stage-clear shot: skips the zone check, and refuses look mode and recenter (Camera_StartStageClearShot_8004BC10 sets it; Camera_InitRoom clears)
     u8 useEyeY;             // 0x3F eyeYOverride is active (camera script op 3)
     u8 useDist;             // 0x40 distOverride is active (camera script op 4)
@@ -80,11 +82,11 @@ typedef struct CameraCtl {
     u8 forceFollow;             // 0x42 1 = select the follow camera over the zone camera (Camera_ForceFollow_8004B5A0, stage camera hooks); Camera_UpdateZone clears (D_800E69D2_camForceFollow)
     u8 unk43;                   // 0x43 only cleared (Camera_InitRoom); nothing reads it
     u8 unk44;                   // 0x44 only cleared (Camera_InitRoom); nothing reads it
-    u8 pad45;
+    u8 pad45;                   // 0x45 only Game_ResetActors_80010B50's clear of the whole block touches it; no other
+                                //      access in retail or the 1999 prototype
     u8 slingshotAim;            // 0x46 1 = Slingshot targeting view (Camera_StartSlingshotAim_8004B4D8; D_800E69D6_camSlingshotAim), toggled by L2 with the Slingshot held (Camera_UpdateLook_80048474); the game calls it the "target view" (PAL .bin 0x297D4E, "Press L2 button for targeting" 0xC9DF4)
     u8 followDone;              // 0x47 the follow camera already ran this frame (Camera_FollowStep_80049614; Camera_Update clears)
     u8 radarHeightNeg;          // 0x48 1 = the radar target's height (Monkey.height, +0x46) is negative: Camera_FocusRadarTarget lowers its focus by 0x180 and Camera_FollowStep (mode != 0) uses eye offset 0 / look-at offset -0x8C; reset only while a target is set
-    u8 pad49[3];
     CameraZone *zones;      // 0x4C
     s32 tblBase;            // 0x50 Game.cameraTable: base of the table scripts
     u16 *dataBase;          // 0x54 cameraData + hdr+0xE: u16 count, then dataList (base of the data scripts)
@@ -104,7 +106,7 @@ typedef struct CameraCtl {
 // (CameraScript_Run_8004C338, moved by Camera_MoveScripted_8004CA90).
 typedef struct CameraActor {
     u8 type;                // 0x00 0 = free
-    u8 unk1;                // 0x01
+    u8 unk1;                // 0x01 no access in retail or the 1999 prototype
     u8 slot;                    // 0x02 own index (Camera_Create_80047204); script op 2 frees it
     u8 motionHook;              // 0x03 nonzero: Camera_MoveScripted calls D_800AF220_camMotionHooks[motionHook](cam) instead of its own motion (script op 23)
     s16 baseDist;           // 0x04 default distance (0x460)
@@ -116,7 +118,7 @@ typedef struct CameraActor {
     s16 lastPosY;             // 0x1C Spike's (or the radar target's) y at the last follow step, not the focus point's (that is 0x80 higher):
                                 //      equal to Spike's posY on every frame of a walk and two jumps (runtime evidence/exp-camera-lastposy.json.gz)
     s16 lastFocusZ;             // 0x1E focus z at the last follow step
-    u8 pad20[0xC];
+    u8 pad20[0xC];              // 0x20 no access in retail or the 1999 prototype
     s32 roll;                   // 0x2C view roll passed to Camera_LookAt_80046690 each frame (rotation about the view Z axis when nonzero); 0 from Camera_InitActor, written by bns.0AB000's room 0x53 boss camera hook (bossCtl.roll degrees * 4096 / 360) and bns.09C000's ride follow camera (eased turn term, clamped +-0x2BC)
     u8 stillFrames;             // 0x30 frames the focus hasn't moved (Camera_TrackFocus vs lastFocus; radar: target velocity zero)
     u8 moveFrames;              // 0x31 frames the focus is moving (follow: left stick leftMag > 0x64; radar: target velocity nonzero); gates the auto swing-behind
@@ -127,33 +129,32 @@ typedef struct CameraActor {
     u8 blockFrames;             // 0x36 frames the eye-to-eye-target ground probe was blocked (capped 0xFF); >= 5 pulls dist in by 0x30 to 0x180 and copies it to baseDist
     u8 clearFrames;             // 0x37 frames the probe found no block while the focus moves (capped 0xFF); >= 0xD eases baseDist back to 0x460
     s32 dist;               // 0x38 distance from the focus (orbit radius in script mode 5)
-    s32 unk3C;              // 0x3C
+    s32 unk3C;              // 0x3C no access in retail or the 1999 prototype
     s32 yaw;                // 0x40 heading around the focus (Math_AngleXZ)
     s32 prevYaw;                // 0x44 yaw at the end of the last follow step; a blocked second probe restores it
     s32 behindYaw;              // 0x48 the yaw that puts the camera behind the focus direction (Camera_TrackFocus_80048DF0); the L1 Back
                                 //      Camera swings yaw onto it (runtime evidence/exp-camera-behindyaw.json.gz)
     s32 yawDiff;            // 0x4C yaw - facing, wrapped to +-0x800
-    u8 pad50[2];
+    u8 pad50[2];            // 0x50 no access in retail or the 1999 prototype
     s16 eyeNudgeY;              // 0x52 eye y added each follow step, decaying 7/8 (set from Spike's step up/down, or 8 when pulled in close)
-    u8 pad54[6];
+    u8 pad54[6];                // 0x54 no access in retail or the 1999 prototype
     s16 atNudgeY;               // 0x5A look-at y added each follow step, decaying 7/8, capped 0x60
-    u8 pad5C[4];
+    u8 pad5C[4];                // 0x5C no access in retail or the 1999 prototype
     s32 turnRate;               // 0x60 cross product of focusDir with last frame's (>>12): how fast the focus turns; the auto swing-behind needs |turnRate| < 0x640
     SVECTOR prevFocusDir;       // 0x64 focusDir as of the last Camera_TrackFocus
     s16 inputEyeY;                // 0x6C eye y added per frame from d-pad up/down or the radar left stick (+-0x30, clamped to the focus y band)
     s16 inputYaw;                 // 0x6E yaw added per frame from d-pad left/right or the radar left stick (+-0x22)
     s32 recenterYaw;            // 0x70 yaw during a recenter, eased 7/8 toward recenterTo each frame
     s32 recenterTo;             // 0x74 recenter target yaw (facing when it started)
-    u8 pad78[8];
+    u8 pad78[8];                // 0x78 no access in retail or the 1999 prototype
     u8 rcSwing;                 // 0x80 RC Car view: how fast the follow camera swings behind (0, or 0x10-0x28 from the car's screen depth)
     u8 rcAim;                   // 0x81 1 = RC Car view turns focusDir toward the car (set on gadget switch / rightMag > 20, cleared by recenter)
-    u8 pad82[2];
     s16 *script;            // 0x84 camera script program counter (CameraScript_Run)
     s16 timer;              // 0x88 frames left; nonzero pauses the script
     s16 duration;           // 0x8A timer's start value
     s16 orbitSpeed;         // 0x8C angle step in script mode 5
     u8 zoneMode;                // 0x8E zone flags bits 13-14 (Camera_SetScript_8004BAF8); 1 = kind 5
-    u8 unk8F;               // 0x8F
+    u8 unk8F;               // 0x8F no access in retail or the 1999 prototype
     u8 mode;                    // 0x90 script motion mode (Camera_MoveScripted_8004CA90: 2, 5, 7, 8, 9)
     u8 aim;                     // 0x91 focus source for Camera_GetAimPoint_8004B914 (0 Spike, 1 none, 2 zone point)
     u8 unk92;                   // 0x92 script op 14 = 0, op 15 = 1; Camera_InitScripted clears; nothing reads it
@@ -180,9 +181,9 @@ typedef struct EventCamEntry {
     s16 frames;             // 0x0E length in frames (0 -> 1)
     s16 angles[3];          // 0x10 start view angles; the view direction is column 2 of their rotation matrix
     u8 next;                // 0x16 event camera to chain to + 1 (0 = none)
-    u8 unk17;               // 0x17
+    u8 unk17;               // 0x17 file data: no code reads it, in retail or the 1999 prototype
     s16 endAngles[3];       // 0x18 end view angles
-    s16 unk1E;              // 0x1E
+    s16 unk1E;              // 0x1E file data: no code reads it, in retail or the 1999 prototype
 } EventCamEntry;
 
 // Event camera playback: the single object D_800B8D80_eventCam, 0x30 bytes (the next
@@ -201,12 +202,12 @@ typedef struct EventCam {
     s8 seqLeft;             // 0x24 sequence cameras left + 1 (EventCam_StartSequence_8004D75C); 0 = no sequence
     s8 seqIndex;            // 0x25 next seqCams index
     s8 id;                  // 0x26 current camera id (EventCam_GetStatus_8004D134)
-    s8 unk27;               // 0x27
+    s8 unk27;               // 0x27 no access in retail or the 1999 prototype
     u8 next;                // 0x28 EventCamEntry.next: chained event camera + 1
     u8 inSequence;          // 0x29 1 = playing the seqCams sequence, 0 = a single event camera
-    u8 unk2A;               // 0x2A
-    u8 unk2B;               // 0x2B
-    u8 pad2C[4];
+    u8 unk2A;               // 0x2A no access in retail or the 1999 prototype
+    u8 unk2B;               // 0x2B no access in retail or the 1999 prototype
+    u8 pad2C[4];            // 0x2C no access in retail or the 1999 prototype
 } EventCam;
 
 // D_800E6980_camZoneBox: the current camera zone's box (0x10 bytes; D_800E6990_cameraCtl follows).

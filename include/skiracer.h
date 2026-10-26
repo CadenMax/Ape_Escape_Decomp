@@ -26,7 +26,6 @@ typedef struct SkiLoopSound {
     s16 voice1VolL;         // 0x14 second loop voice: volume scales, left / right; (push0 + push1) times the pan split
     s16 voice1VolR;         // 0x16
     s16 voice1Pitch;        // 0x18 second loop voice: pitch scale, (prevCamDist - camDist) + pushBoost * 2 + 0xE00 (Ski_UpdateRacer_80112690), cap 0x2000
-    u8 pad1A[2];
 } SkiLoopSound;
 
 typedef struct SkiRacer {
@@ -49,7 +48,6 @@ typedef struct SkiRacer {
     s16 pushBoost;                  // 0x30 bit 0x8000 = active: multiplies both pushes by 1 + (pushBoost & 0x7FFF) / 512; +3 per frame while charged, at 0x100 becomes 0x8100 (SE 0x13 + rumble), -2 per frame; Ski_CpuSetTargets_8010CD7C zeroes it
     s16 pushBoostPulse;                  // 0x32 0x200 when pushBoost goes active, 0x100 at random while active, -0x10 per frame; drives the rumble and is subtracted in the render record
     u16 flags;              // 0x34 0x4000 finished, 0x2000 race called (set on unfinished racers once the rank-0 racer finished, or rank 2 when not raceFlags & 0x400; Ski_UpdateRanking), 0x100 no rumble, 0x1 on the ground; 1 at reset
-    u8 pad36[2];
     s32 ySpring;                  // 0x38 follows y through ySpringVel, clamped to y +- 0x2000; y at the start; render record +0x10 = ySpring - y
     s32 ySpringVel;                  // 0x3C the velocity ySpring follows y through; its change drives a rumble; 0 at reset
     s16 groundSlope0;                  // 0x40 cell-average height minus the height sampled along heading - angleSmooth0, eased 1/8 (groundSlope1: heading - angleSmooth1, groundSlopeAcross: heading + 0x100, sideways); render record +0x24..+0x28 feed the pose (Ski_DrawRacer_8011028C)
@@ -81,7 +79,6 @@ typedef struct SkiRacer {
     s16 wrongWayTimer;      // 0x70 +1 per frame while the wrong-way test holds, -0xA otherwise; at 0x79 shows D_801398C8 ("\x18WRONG WAY") and drops to 0x38; SE 7 at 0x68 / 0x78
     s16 character;          // 0x72 character id (the racer id, or the player's pick)
     s16 rumbleCounter;                  // 0x74 with bit 0x8000 it counts thrust-rumble frames (cap 0x5A); without it, frames with pushes < 0x10, setting flags 0x100 (no rumble) after 0xFA
-    u8 pad76[2];
     SkiLoopSound *loopSounds[2]; // 0x78 the racer's loop-sound sources; both point at the same entry except for the two grid-order racers when raceFlags & 0x400 (Ski_AssignLoopSounds_80112214)
 } SkiRacer;
 

@@ -37,7 +37,6 @@ typedef struct CollisionShape {
     u32 contact;            // 0x2C 0 each frame, else (hitter type << 28) | hitter node; 0xB = hit by an attack
     s32 unk30;              // 0x30
     s16 floorObj;           // 0x34 room object under it (Collision_FindObjUnder_80079328); -1 each frame for types 1/2
-    u8 pad36[2];            // 0x36
 } CollisionShape;
 
 // The head of an object that keeps one hit sphere near the player (the twin AddHitSphere functions of the boss
@@ -53,9 +52,9 @@ typedef struct HitSphereObj {
 // The owner object a node points back to (the player, a monkey, the RC Car...): only the fields the
 // collision code touches.
 typedef struct CollisionOwner {
-    u8 pad00[0x4C];
+    u8 pad00[0x4C];         // 0x00 the owner's own fields (Player, Monkey, Zako ...): the collision code only reaches
+                            //      collNode and contact through this view
     s16 collNode;           // 0x4C index of its node (Collision_Set_80071EA4 for types 1-5)
-    u8 pad4E[2];
     u32 contact;            // 0x50 bits 28-31 kind of object touching it
 } CollisionOwner;
 

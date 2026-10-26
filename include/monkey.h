@@ -25,7 +25,8 @@ typedef struct MonkeyAnim {
 
 typedef struct Monkey {
     s32 model;              // 0x00 model header (bone count at +4)
-    u8 pad04[0xC];
+    u8 pad04[0xC];          // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims (Model_Bind_80015AE0,
+                            //      Model_DrawWithClut_80017DB4 get this object as its model)
     u8 *verts;              // 0x10 vertex array, 8 bytes per vertex
     s32 boneMats;           // 0x14 MATRIX * per bone
     s32 animData;           // 0x18 animation data (from D_800EC410_game)
@@ -44,7 +45,9 @@ typedef struct Monkey {
     s16 collNode;           // 0x4C collision node index (Collision_Set); only collision code reads it
     s16 collLife;               // 0x4E collision-shape life (CollisionShape.life, shape+0x2A): Collision_Set writes 0 for this type-3 body; Monkey_Init zeroes it
     s32 contact;            // 0x50 bits 28-31 kind of object touching, low 12 bits collider index
-    u8 pad54[8];
+    u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); only
+                            //      Game_ResetActors_80010B50's clear of the whole slot touches it; no other access in
+                            //      retail or the 1999 prototype
     u16 animFrame;          // 0x5C
     s16 animId;                 // 0x5E current animation id (index into animTable)
     SVECTOR dir;            // 0x60 facing direction
@@ -55,7 +58,6 @@ typedef struct Monkey {
     u8 state;               // 0x7A 0 spawned, 1 far, 2 empty/removed, 3 being caught, 4 active
     u8 nearSlot;            // 0x7B slot in D_800E55B0_nearMonkeys
     u8 id;                  // 0x7C monkey id
-    u8 pad7D;
     s16 animStart;          // 0x7E animation start frame
     s16 screenX;            // 0x80
     s16 screenY;            // 0x82 screen y of the point 0x190 above the position (Monkey_IsOffscreen_80039404)
@@ -72,7 +74,8 @@ typedef struct Monkey {
     s16 idleWait;               // 0x9A frames of idle (action 1) before the next look
     MATRIX mat;                 // 0x9C per-frame turn step (rotation by +-step about Y, Monkey_PlanTurn), applied to dir while turnSteps > 0
     VECTOR dest;            // 0xBC destination position
-    u8 padCC[8];
+    u8 padCC[8];            // 0xCC only Game_ResetActors_80010B50's clear of the whole slot touches it; no other access
+                            //      in retail or the 1999 prototype
     s8 ignoreTargetCount;       // 0xD4 calls of Monkey_IgnoreTargetDir left (4 after its 3% roll); while > 0 that returns true and Monkey_AttackChance returns attack 7's chance * 100 (other attacks fall off the end with no return value)
     u8 lod;                 // 0xD5 level of detail
     u8 startNodeCount;      // 0xD6 candidate start nodes
@@ -90,7 +93,6 @@ typedef struct Monkey {
     s16 spreadCount;            // 0xEE qualifying links the last goal-field spread found (a node with several counts more than once); 1 after a new goal
     s16 popStep;                // 0xF0 hide/show scale step: counts up to 1 while flags.h[1]&3 is 1 (show) or 2 (hide); Monkey_Draw scales the bones while it is <= 0; it starts at 0 (Monkey_Init, Monkey_Hide), so the scale lasts one frame
     u16 nodeHistory[6];     // 0xF2
-    u16 padFE;
     VECTOR turnFrom;        // 0x100
     VECTOR turnTo;          // 0x110
     s16 turnLeft;           // 0x120 turn steps left
@@ -98,21 +100,18 @@ typedef struct Monkey {
     s16 bodyHitCooldown;        // 0x124 frames (120 after a hit or a fall) in which a contact of kind 3 (a type-3 pushing body) does not count as a hit; Monkey_CheckHit tests it only in action 2, idle/looking, or on a 0x8000 edge
     u16 hitKind;            // 0x126 last hit (8 = net -> caught, 0xB = attack)
     u16 actionLen;          // 0x128 length of the current action in frames (jump duration, 0xC for attacks; see actionTime)
-    u16 pad12A;
     VECTOR jumpStart;       // 0x12C
     VECTOR jumpVel;         // 0x13C
     s32 lampClut;                // 0x14C helmet-lamp colour as a CLUT offset (+ MonParams.variant, Model_DrawWithClut_80017DB4): LAMP_BLUE 0 calm, LAMP_YELLOW 0x1C0 on guard, LAMP_RED 0x380 alerted
     s16 lampFlash;              // 0x150 lamp flash frames (10 after a colour change or a banana throw)
-    u16 pad152;
     s32 unk154;                 // 0x154 reset to -1 together with loopSnd0/loopSnd1 and with flags bit 21 (hit-sound latch); nothing stores a real value
     s16 unk158;                 // 0x158 50-frame countdown started with the hit sound 0x4E (flags bit 21); only counted down
-    u16 pad15A;
     s32 loopSnd0;           // 0x15C looping-sound handle (sound 0x6050)
     s32 loopSnd1;           // 0x160 looping-sound handle (sound 0x602D)
-    u16 pad164;
+    u16 pad164;             // 0x164 only Game_ResetActors_80010B50's clear of the whole slot touches it; no other
+                            //      access in retail or the 1999 prototype
     s16 velDamp;            // 0x166 velocity damping
     s16 shadowSize;         // 0x168
-    u16 pad16A;
     struct MonkeyAnim *animTable; // 0x16C 8 bytes per animation id: {start, end, framesPerKey, firstKey} (Anim_SampleTable_80014E54)
     s16 animSpan;           // 0x170
     s16 animOfs;            // 0x172
@@ -128,13 +127,11 @@ typedef struct Monkey {
     s32 targetAngle;        // 0x21C angle from facing to the target
     s16 speed;                  // 0x220 current move speed (200 at spawn; 50 while jumping); arrival radius
     s8 shotsLeft;               // 0x222 attack repeats left (slot count x MON PRM count); the attack action ends at <= 0
-    u8 pad223;
     s16 edgeA;              // 0x224 current edge (node pair)
     s16 edgeB;              // 0x226
     u32 edgeFlags;          // 0x228 from D_800B4DDC_monkeyEdges
     u16 nodeWait;               // 0x22C frames to wait at a flag-4 node (action 0x42), from the node's +0x10
     u8 climbDir;                // 0x22E current edge is near-vertical: 0 no, 1 climbing up, 2 climbing down (y grows downward)
-    u8 pad22F;
     s32 flyTime;                // 0x230 frames since the fly started (hidden < 30, climbing < 240, hittable > 240)
     s32 flyCenterX;             // 0x234 fly circle centre (the start node's position)
     s32 flyCenterY;             // 0x238 written only (the fly paths use X and Z)
@@ -188,7 +185,7 @@ typedef struct MonParams {
     u16 variant;            // 0x00 0/0x40/0xC0/0x140: CLUT offset (added to lampClut in Monkey_Draw_80039EF4), voice set and attached model (>> 6)
     s16 speed1;             // 0x02 "Speed1": move speed (Monkey_UpdateSpeed; both speeds 0 = a monkey that stays in place)
     s16 speed2;             // 0x04 "Speed2": move speed, most Monkey_UpdateSpeed cases; 0 = no foot effects, no walk animation for actions 3/8
-    s16 unk06;              // 0x06
+    s16 unk06;              // 0x06 file data: no code reads it, in retail or the 1999 prototype
     s16 idleChance;         // 0x08 percent chance of idling after a look (Monkey_DecideCalm)
     s16 idleTime;           // 0x0A idle length base (Monkey_StartIdle: idleWait = 2t - (2 * rand) % t)
     s16 sight[8];           // 0x0C sight distance per target posture: "TO-MEI" "RUN" "WALK" "SEISHI" "HAI+FURI" "HAI" "FUSE" "MARU"

@@ -14,7 +14,8 @@ typedef struct Block {
 // deliberate crash on a bad free or a corrupt block.
 typedef struct Panic {
     s16 flag;               // 0x0
-    s16 pad[5];
+    s16 pad[5];             // 0x02 only the halfword store to 0x801FFFFF matters; the rest of this fake struct is never
+                            //      touched
 } Panic;
 
 // The files declare D_801FFFFF_heapPanic themselves: as a Panic, or (Ski_Decompress_8011E748, Boxing_Decompress_801116E0)

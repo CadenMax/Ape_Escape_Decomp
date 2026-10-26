@@ -24,7 +24,6 @@ typedef struct Tex {
 typedef struct BoxingNumber {
     s16 val;                // 0x00 the value
     u8 d[4];                // 0x02 its digits, thousands first (D_80135C34_digitDivisors)
-    u8 pad6[2];
     SPRT spr[2][8];         // 0x08 per buffer, one per digit slot
 } BoxingNumber;
 
@@ -37,7 +36,7 @@ typedef struct BoxingParticle {
     s32 px;                 // 0x10 x << 8 (sub-unit position)
     s32 py;                 // 0x14 y << 8
     s32 pz;                 // 0x18 z << 8
-    s32 unk1C;
+    s32 unk1C;              // 0x1C no access in retail or the 1999 prototype
     u8 type;                // 0x20 particle type: indexes D_8012CEC4_particleLife and D_8012CED4_particleTex; type 3 grows
                             //      instead of shrinking
     u8 life;                // 0x21 frames left, from D_8012CEC4_particleLife[type]; 0 = free slot; brightness =
@@ -85,7 +84,7 @@ typedef struct BoxingNameplateGlyph {
             u8 h;           // 0x5 height
         } s;
     } e;                    // 0x4
-    s16 pad6;
+    s16 pad6;               // 0x06 file data: no code reads it, in retail or the 1999 prototype
 } BoxingNameplateGlyph;
 
 // defined elsewhere; declared here for the prototypes below

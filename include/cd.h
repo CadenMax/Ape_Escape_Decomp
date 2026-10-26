@@ -24,7 +24,6 @@ typedef struct LoadEntry {
 // One command in the ring (Cd_Queue_80012360 fills it, Cd_Issue_80012A0C sends it).
 typedef struct CdCommand {
     u8 com;                 // 0x00 CdControl command; 0x20 = CdlReadN serviced by Cd_ReadyCallback_800128C8
-    u8 pad1[3];
     s32 data[3];            // 0x04 copy of the parameter: CdlLOC, and for 0x20 also dest and sector count
     s32 result;             // 0x10 CdControl result buffer
     u8 *flag;               // 0x14 set to 0 when queued, 1 when issued (0x20: 1 when the read is done)
@@ -51,7 +50,7 @@ typedef struct CdManager {
     s32 modeTail;           // 0x38 ring tail when the last CdlSetmode was issued
     s32 issueTime;          // 0x3C VSync(-1) at the last issue; a read times out after 0x259
     u16 xaTrack;            // 0x40 XA track playing (D_800A8610_xaTracks index)
-    u16 pad42;
+    u16 pad42;              // 0x42 no access in retail or the 1999 prototype
     u8 result[8];           // 0x44 CdControl result buffer (alias D_800E3994_cdResult)
     s32 readPtr;            // 0x4C where the next sector goes (+0x800 per sector)
     s32 readDst;            // 0x50 read destination, kept for a retry
@@ -63,7 +62,7 @@ typedef struct CdManager {
     s32 pos;                // 0x68 CdPosToInt of the head position; -1 while a seek is pending
     s32 setlocPos;          // 0x6C CdPosToInt of the last CdlSetloc
     u8 mode;                // 0x70 CdlSetmode parameter (0x80 = double speed)
-    u8 pad71[3];
+    u8 pad71[3];            // 0x71 no access in retail or the 1999 prototype
     s16 tail;               // 0x74 ring: next command to issue
     s16 head;               // 0x76 ring: next free entry
     CdCommand q[16];        // 0x78 command ring

@@ -60,19 +60,24 @@ typedef struct CardSlot {
     s32 briefedEras;        // 0x68C D_800DFEB8_briefedEras
     s32 bestTimes[0x20];    // 0x690 D_800DFE00_bestTimes
     u16 gameOvers;          // 0x710 Game.gameOvers
-    u16 pad712;
+    u16 pad712;             // 0x712 the top half of the gameOvers word: Save_NewGame_80095A40 and Save_Commit_80095C1C
+                            //      store CardSlotGameOverWord.gameOvers with sw, clearing it
     u32 stageCursor;        // 0x714 selEra << 16 | selStage (alias D_800E07EC_saveStageCursor)
     s32 seenCutscenes;      // 0x718 D_800DFEBC_seenCutscenes
-    u8 pad71C[0x78];
+    u8 pad71C[0x78];        // 0x71C saved and loaded with the rest of the slot (Card_StoreSave_8001078C copies the
+                            //      whole CardSlot into the card file); no code reads or writes it by name, in retail or
+                            //      the 1999 prototype
     s32 unk794;             // 0x794 cleared by Save_NewGame_80095A40
-    u8 pad798[8];
+    u8 pad798[8];           // 0x798 saved and loaded with the rest of the slot (Card_StoreSave_8001078C copies the
+                            //      whole CardSlot into the card file); no code reads or writes it by name, in retail or
+                            //      the 1999 prototype
 } CardSlot;
 
 // The word at CardSlot+0x710 (gameOvers + pad712) seen as one s32. Save_NewGame_80095A40
 // and Save_Commit_80095C1C store gameOvers with sw (clearing pad712), Save_Load_80095F60
 // reads it back with lhu. Save_NewGame only matches through a struct member here, not a cast.
 typedef struct CardSlotGameOverWord {
-    u8 pad0[0x710];
+    u8 pad0[0x710];         // 0x00 CardSlot 0x000-0x70F (this view only reaches gameOvers)
     s32 gameOvers;          // 0x710 CardSlot.gameOvers as a word
 } CardSlotGameOverWord;
 
@@ -88,11 +93,10 @@ typedef struct CardFile {
 // D_800E3948_cardRetries = retries, D_800E394C_cardPocketImage = pktData. Evidence: docs/memory-card.md.
 typedef struct CardState {
     s16 status;             // 0x00 1 busy, 0 done; -1 retries exhausted, -2 failed, -4 full, -5 no file, -6 file exists (create), -7 no card, -8 unformatted
-    u16 pad02;
+    u16 pad02;              // 0x02 no access in retail or the 1999 prototype
     s16 op;                 // 0x04 last op passed to Card_Request_80010000 (0 accept, 1 read SYS, 4 exist, 5 create, 13 write PKT, ...)
     s16 slot;               // 0x06 selected save slot (0-3)
     s16 retries;            // 0x08 Card_Retry_800106C4 gives up (status -1) after 6
-    u16 pad0A;
     void *pktData;          // 0x0C PocketStation file data written by ops 13/14/15 (0x80158000, set by CardMenu_PocketStartCheck_8013D1BC)
 } CardState;
 

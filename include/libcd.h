@@ -92,7 +92,7 @@ typedef struct {
 typedef struct {
     u8 file;                            // 0x00 file ID (always 1)
     u8 chan;                            // 0x01 channel ID
-    u16 pad;                            // 0x02
+    u16 pad;                            // 0x02 Sony's libcd CdlFILTER layout
 } CdlFILTER;
 
 // An attenuator setting (CdMix).

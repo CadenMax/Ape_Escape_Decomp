@@ -19,15 +19,15 @@ typedef struct BoxerCpuParams {
     s16 guardEaseShift;     // 0x02 shift easing the sticks toward the guard targets when no punch runs
     s16 punchChance[2];     // 0x04 per glove: (rand & 0x1FF) < punchChance[i] starts cpuPunchTimer[i] = 0x240 (only while cpuTimer & 0x4000 is clear)
     u16 guardStickY;            // 0x08 stick-Y guard target is -guardStickY (minus the 0x2000 weave); 0x40 - guardStickY caps the dodge
-    u16 unkA;               // 0x0A 0 in all four table sets
+    u16 unkA;               // 0x0A 0 in all four table sets; none in the 1999 prototype either
     u16 timerReload;        // 0x0C Boxer.cpuTimer reload at init, while down, and when the running value had 0x8000 set (sets 0/1: 0x61E0 = no punches + weave, 0x1E0 frames)
     u16 timerReloadAlt;     // 0x0E Boxer.cpuTimer reload when the running value had 0x8000 clear, so the two alternate (sets 0/1: 0x8168)
     s16 repunchChance;      // 0x10 when cpuPunchTimer[i] runs out, (rand & 0x1FF) < repunchChance re-arms the same glove (0x240)
     s16 otherGloveChance;   // 0x12 (rand & 0x1FF) < otherGloveChance starts the other glove's punch (cpuPunchTimer[i ^ 1] = 0x240)
-    u8 pad14[4];
+    u8 pad14[4];            // 0x14 file data: no code reads it, in retail or the 1999 prototype
     s16 downSpinBase;       // 0x18 while downTimer is set, the stick angle advances by (downSpinBase + (downSpinRandMask & rand)) * 6 / 5 per frame
     u16 downSpinRandMask;   // 0x1A mask ANDed with Boxing_Rand_80111D38, added to downSpinBase
-    u8 pad1C[4];
+    u8 pad1C[4];            // 0x1C file data: no code reads it, in retail or the 1999 prototype
 } BoxerCpuParams;
 
 // A textured quad as Boxing_InitBoxerPrims_80104FF0 fills it (a POLY_FT4 with
@@ -46,10 +46,10 @@ typedef struct BoxerFT4 {
     u16 tpage;              // 0x16
     s32 xy2;                // 0x18
     u8 u2, v2;              // 0x1C
-    u16 pad2;               // 0x1E
+    u16 pad2;               // 0x1E the GPU packet's unused uv halfword (POLY_FT4 pad); sent to the GPU with the packet
     s32 xy3;                // 0x20
     u8 u3, v3;              // 0x24
-    u16 pad3;               // 0x26
+    u16 pad3;               // 0x26 the GPU packet's unused uv halfword (POLY_FT4 pad); sent to the GPU with the packet
 } BoxerFT4;
 
 // A DR_MODE, set up by SetDrawMode.
@@ -82,7 +82,6 @@ typedef struct Boxer {
     s16 stickOutLY;         // 0x00C the same from stick[1]
     s16 stickOutRX;         // 0x00E the same from stick[2]
     s16 stickOutRY;         // 0x010 the same from stick[3]
-    u8 pad12[2];
     s32 leftGloveX;         // 0x014 left glove offset in body space, << 8 (pose[8] gets / 256), not a world position: chases stickOutLX * 0xBC through leftGloveVelX, clamped to radius 0x6500; hypot(leftGloveX, leftGloveZ) = the glove's reach, used in the glove/head hit strength (Boxing_UpdateBoxers_80108668)
     s32 leftGloveZ;         // 0x018 the same on the Z axis (from stickOutLY); > 0x4000 = extended (Boxing_CpuControl_80112378)
     s32 rightGloveX;        // 0x01C right glove offset in body space, << 8, the same (stickOutRX * 0x94; pose[9])
@@ -100,7 +99,6 @@ typedef struct Boxer {
     s16 clashCooldown[2];   // 0x040 per glove, 0x13 after a glove/glove clash
     s16 hitCooldown[2];     // 0x044 per glove, 3 after a glove/head hit
     s16 hitsTaken;          // 0x048 +1 per hit landed on this boxer
-    u8 pad4A[2];
     s32 health;             // 0x04C 0x4000 = full; a knock-down when it or maxHealth goes below 0 (both clamp to 0 unless gameFlags & 0x200)
     s32 maxHealth;          // 0x050 health regenerates up to this; it regenerates toward 0x4000
     MATRIX bones[14];       // 0x054 bone matrices (Boxing_PoseFromAnim_8010A720, Boxing_PoseFromIK_8010AD80); 2 = head, 5 / 6 = gloves, 11 / 12 = feet
@@ -118,29 +116,35 @@ typedef struct Boxer {
     s16 knockdownBuildup;   // 0x32C damageBuildup at the knock-down; picks fall anim 4 (< 0x4268) or 5 (Boxing_UpdateDowned_8010559C)
     s16 knockdowns;         // 0x32E +1 per knock-down
     s16 unk330;             // 0x330 set 0 by Boxing_ResetBoxerState_80104DC8; nothing reads it
-    u8 pad332[2];
     s32 downAnimClock;             // 0x334 0 at a knock-down, += clamp(damageBuildup >> 9, 8, 0x40) per frame while down (Boxing_UpdateBoxer_80108468), read only as the frame of anim 2 (downAnimClock * 1.5)
-    s16 unk338;             // 0x338 fallVelX-blowPose4Z: the knock-down fall, set from the blow's direction (Boxing_UpdateBoxers_80108668) and run by Boxing_UpdateDowned_8010559C
+    s16 unk338;             // 0x338 fallVelX-blowPose4Z: the knock-down fall, set from the blow's direction
+                            //      (Boxing_UpdateBoxers_80108668) and run by Boxing_UpdateDowned_8010559C; the first
+                            //      halfword itself: no access in retail or the 1999 prototype
     s16 fallVelX;           // 0x33A fall velocity of pose[1] (root offset): decays 1 / 32, pose[1] += fallVel / 16, zeroed on landing
     s16 fallVelY;           // 0x33C += 0x14 per frame (gravity), bounces (-v / 2 + 4) when pose[1].vy > 0
     s16 fallVelZ;           // 0x33E
-    s16 unk340;             // 0x340
+    s16 unk340;             // 0x340 the unused first halfword of a 4-halfword knock-down fall group (see unk338); no
+                            //      access in retail or the 1999 prototype
     s16 pose12VelX;             // 0x342 knock-down fall: -= /16 from pose[12].vx and pose[10].vx; decays 1/16; zeroed on landing (named by the pose component it moves, not a world axis; which joint is open)
     s16 pose12VelZ;             // 0x344 knock-down fall: pose[12].vz -= (pose12VelZ - fallVelY) / 16; +0x10 per frame; bounces -v/2+4 when pose[12].vz reaches pose[1].vy (named by the pose component it moves, not a world axis; which joint is open)
     s16 pose12VelY;             // 0x346 knock-down fall: -= /16 from pose[12].vy and pose[10].vy; seeded from fallVelZ; zeroed on landing (named by the pose component it moves, not a world axis; which joint is open)
-    s16 unk348;             // 0x348
+    s16 unk348;             // 0x348 the unused first halfword of a 4-halfword knock-down fall group (see unk338); no
+                            //      access in retail or the 1999 prototype
     s16 pose13VelX;             // 0x34A knock-down fall: the same as pose12VelX for pose[13] / pose[11] (named by the pose component it moves, not a world axis; which joint is open)
     s16 pose13VelZ;             // 0x34C knock-down fall: the same as pose12VelZ for pose[13] (named by the pose component it moves, not a world axis; which joint is open)
     s16 pose13VelY;             // 0x34E knock-down fall: the same as pose12VelY for pose[13] / pose[11] (named by the pose component it moves, not a world axis; which joint is open)
-    s16 unk350;             // 0x350
+    s16 unk350;             // 0x350 the unused first halfword of a 4-halfword knock-down fall group (see unk338); no
+                            //      access in retail or the 1999 prototype
     s16 pose8VelX;              // 0x352 knock-down fall: pose[8].vx += pose8VelX / 16 (pose[8] takes the left glove), decays 1/16 (named by the pose component it moves, not a world axis; which joint is open)
     s16 pose8VelZ;              // 0x354 knock-down fall: pose[8].vz -= (pose8VelZ - pose23VelY / 2) / 16; +0x10 per frame; bounces when pose[8].vz < pose[1].vy - 0x10 (named by the pose component it moves, not a world axis; which joint is open)
     s16 pose8VelY;              // 0x356 knock-down fall: pose[8].vy += pose8VelY / 16, decays 1/16 (named by the pose component it moves, not a world axis; which joint is open)
-    s16 unk358;             // 0x358
+    s16 unk358;             // 0x358 the unused first halfword of a 4-halfword knock-down fall group (see unk338); no
+                            //      access in retail or the 1999 prototype
     s16 pose9VelX;              // 0x35A knock-down fall: the same as pose8VelX for pose[9] (right glove) (named by the pose component it moves, not a world axis; which joint is open)
     s16 pose9VelZ;              // 0x35C knock-down fall: the same as pose8VelZ for pose[9] (named by the pose component it moves, not a world axis; which joint is open)
     s16 pose9VelY;              // 0x35E knock-down fall: the same as pose8VelY for pose[9] (named by the pose component it moves, not a world axis; which joint is open)
-    s16 unk360;             // 0x360
+    s16 unk360;             // 0x360 the unused first halfword of a 4-halfword knock-down fall group (see unk338); no
+                            //      access in retail or the 1999 prototype
     s16 fallAngle;          // 0x362 Boxing_Atan2_80110B90 of the knock-down blow (vx, |vz|); pose[0].vy (root rotation) eases toward it while down, and Boxing_UpdateBoxer_80108468 passes it to Boxing_PoseFromAnim_8010A720 as the angle
     s16 pose23VelY;                 // 0x364 moves pose[2].vy / pose[3].vy during the fall (+0x20 per frame, bounce when their sum < -0x1F); also feeds pose[4].vx and pose8VelZ/pose9VelZ; too many consumers for a pose-component name
     s16 unk366;             // 0x366 -(c * 4400) / 256 in the knockdown setup of Boxing_UpdateBoxers_80108668 (next to pose23VelY's -(c * 4000) / 256); nothing reads it
@@ -161,10 +165,8 @@ typedef struct Boxer {
     u8 *skeleton;           // 0x3AC per-bone data from the same entry (vertex count, offset)
     u8 *anim;               // 0x3B0 current animation (D_80135D84_anims)
     s16 animFrame;          // 0x3B4
-    u8 pad3B6[2];
     u16 *animScript;        // 0x3B8 animation script (Boxing_StartAnimScript_8010A3CC)
     s16 altHeadIndex;           // 0x3BC set by animScript command 0x80xx; nonzero = 1-based index into D_80135D24_altBoneVerts of alternate vertices that Boxing_DrawBoxer_80101620 draws for bone 2 (the head) when its useAltHead is set
-    u8 pad3BE[2];
     BoxerFT4 shadow[2][8];  // 0x3C0 [buffer][viewport * 4 + foot * 2 + half]
     BoxerDrMode shadowMode[2][4]; // 0x640 [buffer][viewport * 2 + foot]
     BoxerFT4 lowHealthEffect[2][2];   // 0x6A0 [buffer][viewport], drawn at bones[13] when down or health < 0x1800
@@ -172,7 +174,7 @@ typedef struct Boxer {
     s16 stick[4];           // 0x770 stick input: left x, left y, right x, right y
     BoxerCpuParams *cpuParams; // 0x778 AI parameter set
     s16 cpuPunchTimer[2];   // 0x77C
-    u8 pad780[4];
+    u8 pad780[4];           // 0x780 no access in retail or the 1999 prototype
     u16 cpuTimer;           // 0x784 low 12 bits countdown; 0x2000 guard weave, 0x4000 no new punch, 0x8000 reload from CpuParams.timerReload else timerReloadAlt (Boxing_CpuControl)
     s16 padPort;            // 0x786
     BoxerTile healthBar[5][2]; // 0x788 [bar][buffer]: health, regenerable, lost, and the two blend pixels

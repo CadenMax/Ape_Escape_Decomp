@@ -21,7 +21,7 @@ typedef struct ZakoType42Shot {
     s16 timer;              // 0x0C frames alive; 0 = free (FindFreeShot, InitShots clears it), FireShot sets 1
     s16 owner;              // 0x0E slot of the firing zako (D_800E6A20_zako index)
     s16 gravity;            // 0x10 added to vy every frame: 0 aimed straight at Spike, 1 lob at long range, 2 fixed lob (FireShot mode 0)
-    u8 pad12[2];
+    u8 pad12[2];            // 0x12 no access in retail or the 1999 prototype
 } ZakoType42Shot;
 
 // One shot of the type-0x28 pop-up shooter (Dinosaur Valley 033000 D_801411A0_type28Shots,
@@ -36,7 +36,8 @@ typedef struct ZakoType28Shot {
     s16 vz;                 // 0x0A
     s16 timer;              // 0x0C frames alive; 0 = free
     s16 owner;              // 0x0E slot of the firing zako
-    u8 pad10[4];            // 0x10 never accessed (InitShots' local type called it an s32)
+    u8 pad10[4];            // 0x10 never accessed (InitShots' local type called it an s32); none in the 1999 prototype
+                            //      either
 } ZakoType28Shot;
 
 // One shot of the type-0x26 pop-up shooter (the same design as type 0x28;
@@ -52,7 +53,7 @@ typedef struct ZakoType26Shot {
     s16 vz;                 // 0x0A
     s16 timer;              // 0x0C frames alive; 0 = free
     s16 owner;              // 0x0E slot of the firing zako
-    u8 pad10[4];            // 0x10 never accessed
+    u8 pad10[4];            // 0x10 never accessed; none in the 1999 prototype either
 } ZakoType26Shot;
 
 // One shot of the type-0x1A stack segment (Dark Ruins 03E000 D_80141418_type1AShots),
@@ -63,15 +64,15 @@ typedef struct ZakoType1AShot {
     s16 x;                  // 0x00 position
     s16 y;                  // 0x02
     s16 z;                  // 0x04
-    s16 unk06;              // 0x06
+    s16 unk06;              // 0x06 no access in retail or the 1999 prototype
     s16 vx;                 // 0x08 velocity, added to the position every frame
     s16 vy;                 // 0x0A
     s16 vz;                 // 0x0C
-    s16 unk0E;              // 0x0E
+    s16 unk0E;              // 0x0E no access in retail or the 1999 prototype
     s8 life;                // 0x10 frames left (SpawnShot sets 6); 0 = free
-    s8 unk11;               // 0x11
+    s8 unk11;               // 0x11 no access in retail or the 1999 prototype
     s8 owner;               // 0x12 slot of the firing zako (ZakoAI_Type20_ShotHitTest adds its hit sphere to it)
-    s8 unk13;               // 0x13
+    s8 unk13;               // 0x13 no access in retail or the 1999 prototype
 } ZakoType1AShot;
 
 // One puff of the type-0x6B shooter (Specter Land 0A3000 D_80144A28_type6BPuffs),
@@ -82,13 +83,13 @@ typedef struct ZakoType6BPuff {
     s16 x;                  // 0x00 position
     s16 y;                  // 0x02
     s16 z;                  // 0x04
-    s16 unk06;              // 0x06
+    s16 unk06;              // 0x06 no access in retail or the 1999 prototype
     s16 vx;                 // 0x08 velocity, added to the position every frame
     s16 vy;                 // 0x0A
     s16 vz;                 // 0x0C
-    s16 unk0E;              // 0x0E
+    s16 unk0E;              // 0x0E no access in retail or the 1999 prototype
     s8 life;                // 0x10 frames left (SpawnPuff sets 8); 0 = free
-    s8 unk11;               // 0x11
+    s8 unk11;               // 0x11 no access in retail or the 1999 prototype
     s8 owner;               // 0x12 slot of the emitting zako (ZakoAI_Type6B_PuffHitTest adds its hit sphere to it)
     s8 hurts;               // 0x13 nonzero: UpdatePuffs runs the hit test (ZakoAI_Type6B_EmitPuff passes 1 except in anim 5)
 } ZakoType6BPuff;
@@ -99,17 +100,22 @@ typedef struct ZakoType6BPuff {
 // motion. ZakoAI_Type57_InitDebris loads models 0xA1/0xA2, ZakoAI_Type57_BurstDebris
 // scatters the pieces, ZakoAI_Type57_UpdateDebris (frame hook) moves and draws them.
 typedef struct ZakoType57Debris {
-    u8 pad00[0x14];
+    u8 pad00[0x14];         // 0x00 same bytes as the model slots SkinnedModel.bones/colours/model/prims/verts
+                            //      (Model_DrawEnvOrLit_80016EDC, Model_ProjectVerts_80016A80 get this object as its
+                            //      model)
     s32 boneMats;           // 0x14 MATRIX * (rotated by rotX..Z, scaled by scale)
-    u8 pad18[0xC];
+    u8 pad18[0xC];          // 0x18 the shared object layout's SkinnedModel slots (anim/rootTrans); no access in retail
+                            //      or the 1999 prototype
     s32 posX;               // 0x24 position
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    u8 pad30[0x2C];
+    u8 pad30[0x2C];         // 0x30 the shared object layout's CollisionShape slots (moveX .. floorObj); no access in
+                            //      retail or the 1999 prototype
     s16 animFrame;              // 0x5C animation frame posed by Model_PoseBones_800157A0 (InitDebris sets 0); the offset of Zako.animFrame
-    u8 pad5E[2];
+    u8 pad5E[2];                // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or
+                                //      the 1999 prototype
     SVECTOR unk60;          // 0x60 InitDebris sets (0, 0, 0x1000, 3) (Zako's dir offset); no reader
-    u8 pad68[8];
+    u8 pad68[8];            // 0x68 no access in retail or the 1999 prototype
     s16 velX;               // 0x70 velocity; UpdateDebris adds 7 to velY per frame
     s16 velY;               // 0x72
     s16 velZ;               // 0x74
@@ -136,15 +142,15 @@ typedef struct ZakoType07Collider {
     s32 x;                  // 0x00 centre (also the base of the type-0x1B rider, ZakoAI_Type1B_RideHost)
     s32 y;                  // 0x04
     s32 z;                  // 0x08
-    u8 pad0C[0x14];
+    u8 pad0C[0x14];         // 0x0C no access in retail or the 1999 prototype
     s16 radius;             // 0x20 0x96
     s16 height;             // 0x22 0x12C (Zako_DebugDrawBox_800590EC draws radius x height)
     s16 attack;             // 0x24 0
     s16 collFlags;          // 0x26 0x8103: solid, push knockback, table index 3
-    u8 pad28[4];
+    u8 pad28[4];            // 0x28 same bytes as CollisionShape.life (Collision_Set_80071EA4 gets it as the shape)
     u32 contact;            // 0x2C bits 28-31 kind of contact (0xB = hit by an attack shape), bits 12-27 the attack word,
                             //      low 12 bits the other node's index
-    u8 pad30[8];
+    u8 pad30[8];            // 0x30 no access in retail or the 1999 prototype
 } ZakoType07Collider;
 
 // A ZAKO shot model (0x70 bytes): the D_<addr>_type16ShotModel / type26 / type28 records and the type 0x3F / 0x42
@@ -152,17 +158,24 @@ typedef struct ZakoType07Collider {
 // the head of a Zako (include/zako.h) and the overlays pass it to the Zako model functions (Zako_SetTypeModel_80052058,
 // Zako_GetAnimTable_800520C8) as a Zako *; the names are Zako's.
 typedef struct ShotModel {
-    u8 pad00[0x14];
+    u8 pad00[0x14];         // 0x00 same bytes as Zako.model/verts (Zako_SetTypeModel_80052058 gets it as a Zako); the
+                            //      model slots SkinnedModel.bones/colours/model/prims/verts
+                            //      (Model_DrawEnvOrLit_80016EDC, ZakoAI_Type26_BindShotModel_8013DF78 get this object
+                            //      as its model)
     s32 boneMats;           // 0x14 MATRIX * per bone (Zako.boneMats)
-    u8 pad18[0xC];
+    u8 pad18[0xC];          // 0x18 same bytes as Zako.animData (Zako_GetAnimTable_800520C8 gets it as a Zako); the
+                            //      model slot SkinnedModel.anim (ZakoAI_Type26_BindShotModel_8013DF78 gets this object
+                            //      as its model)
     s32 posX;               // 0x24 position (Zako.posX)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    u8 pad30[0x2C];
+    u8 pad30[0x2C];         // 0x30 the shared object layout's CollisionShape slots (moveX .. floorObj); no access in
+                            //      retail or the 1999 prototype
     u16 animFrame;          // 0x5C (Zako.animFrame)
-    u16 pad5E;
+    u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
+                            //      1999 prototype
     SVECTOR dir;            // 0x60 facing (Zako.dir): the shot's velocity, normalised by VectorNormalSS
-    u8 pad68[8];
+    u8 pad68[8];            // 0x68 no access in retail or the 1999 prototype
 } ShotModel;
 
 #endif

@@ -12,7 +12,7 @@
 // One triangle of a piece: three vertices loaded into the GTE together.
 typedef struct DebrisTri {
     SVECTOR v[3];           // 0x00
-    u8 pad[8];
+    u8 pad[8];              // 0x18 no access in retail or the 1999 prototype
 } DebrisTri;
 
 // The scratchpad (0x1F800000) work area of the update loops.

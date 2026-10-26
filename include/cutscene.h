@@ -22,7 +22,10 @@ typedef union SceneFlags {
 // The 0xC bytes a scene copies from its .ALL file header (+0x18 there, +0xC in the scene entry;
 // Cutscene_LoadSceneFiles_80136898 copies them as one struct).
 typedef struct SceneHdr {
-    s32 unk0;               // 0x00 no reader found
+    s32 unk0;               // 0x00 no reader in retail (Cutscene_LoadSceneFiles_80136898 only copies it with the
+                            //      header). The 1999 prototype read its low halfword as the scene's frame rate: its
+                            //      Cutscene_SetupScene (KKIIDDZZ.BNS +0x0, 0x801364FC) set the VSync rate to 60 / value
+                            //      (0 when that is 1), where retail reads Scene.vsyncRate
     SceneFlags flags;       // 0x04 see SceneFlags
     u32 endFrame;           // 0x08 Cutscene_PlayScene ends the scene at this frame; 0 = none
 } SceneHdr;
@@ -32,7 +35,8 @@ typedef struct SceneHdr {
 typedef struct Scene {
     u8 vsyncRate;           // 0x00 copied to D_8013C520_sceneVSyncRate
     u8 ringSectors;         // 0x01 stream ring-buffer sectors (Cutscene_StreamInit)
-    u8 unk2;                // 0x02 no reader found
+    u8 unk2;                // 0x02 no access in retail. The 1999 prototype's scene entries are 0x18 bytes and start at
+                            //      allName, so vsyncRate .. fadeType (0x00-0x03) were added after it
     u8 fadeType;            // 0x03 Cutscene_FadeOut: 2/3/6 fade to white, 1/4/5 to black, 0/7/8 cut
     char *allName;          // 0x04 "\DEMO\<name>.ALL;1" (CdSearchFile in Cutscene_LoadSceneFiles)
     char *strName;          // 0x08 "\DEMO\<name>.STR;1"

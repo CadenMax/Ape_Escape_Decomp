@@ -53,14 +53,16 @@ typedef struct DrawBuffer {
 typedef struct OtBuf {
     u32 ot[0x1000];
     u32 otTerm;                     // DrawBuffer.otTerm
-    u8 pad[0x74];
+    u8 pad[0x74];                   // 0x4004 DrawBuffer.primBase and the next buffer's draw/disp: this view only
+                                    //      reaches the ordering table
 } OtBuf;
 
 // The same view with the ordering-table entries as OtTag (include/ottag.h): code that links primitives into
 // db[i].ot through the tag's bitfields (Screen_Darken_800469B0, the debug and HUD draws).
 typedef struct OtTagBuf {
     OtTag ot[0x1000];               // DrawBuffer.ot
-    u8 pad[0x78];
+    u8 pad[0x78];                   // 0x4000 DrawBuffer.otTerm, primBase and the next buffer's draw/disp: this view
+                                    //      only reaches the ordering table
 } OtTagBuf;
 
 // Level clear status: Game.clearStatus and D_800DFD30_stageStatus[level] (Save_StageStatus_80096660).
@@ -97,7 +99,11 @@ typedef struct Game {
     s32 freezeFlags;            // 0x8100 systems paused: bit 0 Spike/camera/gadgets, bit 1 monkeys, bit 2 ZAKO, bit 3 room objects and mechanisms; 7 while an event camera plays, 1 on stage entry, -1 while exiting
     s32 unk8104;                    // 0x8104 returned by Unused_GetGame8104_8005E00C (no caller); nothing writes it
     u8 stageName[0x10];             // 0x8108 glyph bytes (ASCII - 0x31)
-    u8 pad8118[0x10];
+    u8 pad8118[0x10];               // 0x8118 the tail of the stage name: Briefing_Main_8013683C (bns.021800) copies the
+                                    //      whole NUL-terminated name from 0x8108 (up to 18 characters plus the NUL,
+                                    //      e.g. "Monkey Hot Springs"), so it runs into these bytes, and
+                                    //      Pause_StatusScreen_8008242C draws it from D_800F4518_stageName. The 1999
+                                    //      prototype has no such gap: its gameMode follows the 16-byte name directly
     u16 gameMode;                   // 0x8128 docs/game-modes.md
     u16 stageKind;                  // 0x812A Room_Kind_80010CA4(room id) (Room_Enter_80031B80)
     u16 stage;                      // 0x812C
@@ -120,7 +126,6 @@ typedef struct Game {
     u8 remoteVib;               // 0x8141 debug OPTION MENU "Remote VIB" toggle; nothing else reads it
     u16 stereo;                 // 0x8142 sound output option (1 = stereo, 0 = mono)
     u16 lives;                      // 0x8144
-    u16 pad8146;
     s32 stageClock;                 // 0x8148 PAL frames (Hud_DrawTime)
     s32 bestTime;                   // 0x814C for the current level
     s32 nextRankTime;           // 0x8150 Time Attack: the next rank time to beat (TimeAttack_RankTimes entry), -1 outside mode 0x12 or once every rank is beaten. The pause STATUS page draws it under "Target Time" (D_800B279C_targetTimeLabel, SCES_015.64 file 0xA2F9C)
@@ -140,13 +145,14 @@ typedef struct Game {
     s16 energyChips;                // 0x8170 Energy Chips collected; items 3/5 add 1/5 (Item_Collect_80078A78), 100 give a life. Named "Energy Chips" in the game help text (PAL .bin 0x2BA44B); verified in PCSX-Redux: pickups raise it by 1 and 5 and the HUD chip counter shows it
     s16 coins;                  // 0x8172 coins collected, capped at 60 (Item_Collect item 4). The game's help text: Specter Coins "open up the mini games" (PAL .bin 0x2BB686); the link to this counter is not tied by code
     u8 savedMonkeyStates[8];        // 0x8174 copied back to D_800E55C0_monkeys[i].state
-    u8 pad817C[0x10];
+    u8 pad817C[0x10];               // 0x817C no access in retail; the 1999 prototype has the same 16 bytes between
+                                    //      savedMonkeyStates and totalMonkeys and does not touch them either
     s16 totalMonkeys;               // 0x818C developer menu "total monkeys"
     s16 stageMonkeys;           // 0x818E monkeys in the level (Stage_MonkeyCount; 24 for Specter Land); catching them all = clear status 2
     s16 monkeysToCatch;             // 0x8190 HUD monkey heads
     s16 stageCoins;             // 0x8192 coins in the level (level table byte 3; summed over levels 0x18-0x1D)
     struct StageSection2 *unk8194;  // 0x8194 the stage-file section at 0x80154000 + [0x801544CC], stored by Stage_EnterRoom_80096794; no reader
-    s32 unk8198;                    // 0x8198
+    s32 unk8198;                    // 0x8198 no access in retail or the 1999 prototype
     struct RoomFileHdr *roomHeader; // 0x819C the current room's header: 0x80154000 + entry 3 of the room file's table, set on every
                                     //        Room_Enter; its flag word differs between rooms of one level (runtime
                                     //        evidence/exp-game-levelheader-per-room.json.gz)
@@ -156,7 +162,7 @@ typedef struct Game {
     s32 monkeyLods[4];              // 0x81AC monkey model per level of detail
     s32 monkeyAnimA;                // 0x81BC monkey animation data
     s32 monkeyAnimB;                // 0x81C0
-    u8 pad81C4[0x40];
+    u8 pad81C4[0x40];               // 0x81C4 no access in retail or the 1999 prototype, whose Game has these bytes too
     u16 *gadgetModels;          // 0x8204 gadget model table in the player data file (count+1, then offsets); bound to D_800EC120_gadgetModels[], the last to the Time Net
     s32 *itemModelTable;            // 0x8208 item model offset table in the player data file (count, then offsets; Player_Init hdr[6]); bound to D_800F4CF0_itemModels[]
     s32 *monkeyAttachModelTable;    // 0x820C monkey-attach model offset table in the player data file (count, then offsets; Player_Init hdr[8]); bound to D_800F46F0_monkeyAttachModels[]
@@ -187,52 +193,50 @@ typedef struct Game {
     SVECTOR cameraEye;              // 0x8260 D_800F4670_cameraEye
     SVECTOR cameraAt;               // 0x8268 D_800F4678_cameraAt
     u16 unk8270;                    // 0x8270 set 0 by Room_Enter_80031B80; nothing reads it
-    u8 pad8272[0x12];
+    u8 pad8272[0x12];               // 0x8272 no access in retail or the 1999 prototype, whose Game has these bytes too
     u32 cameraArea;                 // 0x8284 Room_AreaAt_80079858(eye)
     s32 modelCount;                 // 0x8288 D_800B4E24_roomModels entries
     s16 roomObjCount;               // 0x828C
-    u16 pad828E;
     s32 mechanismGroupCount;          // 0x8290 groups in mechanismGroups (same evidence)
     s32 triggerZoneCount;           // 0x8294
     s16 floorIgnoreObj;         // 0x8298 room object skipped by Ground_FindFloor (the object doing the query), -1 none
-    u16 pad829A;
+    u16 pad829A;                // 0x829A no access in retail or the 1999 prototype, whose Game has these bytes too
     s16 areaObj;                // 0x829C index of the kind-9 area box found by Room_AreaAt, -1 none
     s16 queryMode;              // 0x829E one-shot collision query mode: 0 normal, 1 probe (shapes that are solid only when queried so), 2 attack/weapon; Ground_FindFloor resets it
     s16 skipAreaFloor;          // 0x82A0 1 = the next Ground_FindFloor skips its Room_AreaAt floor pass; reset after each query
-    u8 pad82A2[6];
+    u8 pad82A2[6];              // 0x82A2 no access in retail or the 1999 prototype, whose Game has these bytes too
     s32 gridW;                      // 0x82A8
     s32 gridH;                      // 0x82AC
     s32 gridHalfX;                  // 0x82B0 << 8
     s32 gridHalfZ;                  // 0x82B4 << 8
     s32 unk82B8;                // 0x82B8 Game_InGame subtracts it from VSync(1) for D_800B9870_frameTime (never read); nothing writes it (reads 0 in play)
-    s32 pad82BC;
+    s32 pad82BC;                // 0x82BC no access in retail or the 1999 prototype, whose Game has these bytes too
     u16 unk82C0;                    // 0x82C0 set 0 by Room_Enter_80031B80; nothing reads it
     u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some overlays OR in 2
-    s32 pad82C4;
+    s32 pad82C4;                // 0x82C4 no access in retail or the 1999 prototype, whose Game has these bytes too
     Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4_monColorByRoom[room % 9] (room id) into it; no gameplay reader (backlog #22)
     u8 colTest[6];                  // 0x82CC debug "COLTEST" window bytes TYPE/LEVEL/SPEC/DOWN/HBAK/RAD (DebugMenu_SetupColTest, alias D_800F46DC_colTest); no gameplay reader (backlog #22)
-    u8 pad82D2[2];
+    u8 pad82D2[2];                  // 0x82D2 no access in retail or the 1999 prototype, whose Game has these bytes too
     s8 selEra;                      // 0x82D4 level-select row cursor: each row of up to 3 levels has an on-screen title, e.g.
                                     //        "Prehistoric Era", "Ice age", "Dimension" (PCSX-Redux screenshots with the cursor
                                     //        written; experiments/runtime/evidence/exp-levelselect-row-titles.json.gz)
     s8 selStage;                    // 0x82D5
     u8 selAdvance;              // 0x82D6 1 = level select presses Right once on entry (moves the cursor to the next level), then clears it; set by the results screen
-    u8 pad82D7;
     s32 lastIdleAnim;           // 0x82D8 last idle animation variant (0-7) Spike played; the next pick skips it
-    s32 pad82DC;
+    s32 pad82DC;                // 0x82DC no access in retail or the 1999 prototype, whose Game has these bytes too
 } Game;
 
 // D_800F4410_gameHi: the game block seen from its alias symbol at +0x8000 (docs/game-block.md). Only the fields
 // the code reaches through the alias are here, under Game's names and types, at Game's offset - 0x8000.
 typedef struct GameHi {
-    u8 pad0[0x100];
+    u8 pad0[0x100];                 // 0x00 Game.db (reached through Game)
     s32 freezeFlags;                // 0x100 Game.freezeFlags (0x8100)
     s32 unk8104;                    // 0x104 Game.unk8104 (0x8104)
-    u8 pad108[0x20];
+    u8 pad108[0x20];                // 0x108 Game.stageName (reached through Game)
     u16 gameMode;                   // 0x128 Game.gameMode (0x8128)
-    u8 pad12A[0x4];
+    u8 pad12A[0x4];                 // 0x12A Game.stageKind/stage (reached through Game)
     u16 room;                       // 0x12E Game.room (0x812E)
-    u8 pad130[0x4];
+    u8 pad130[0x4];                 // 0x130 Game.roomCount/entrance (reached through Game)
     union {
         u8 b;
         u16 h;
@@ -241,42 +245,41 @@ typedef struct GameHi {
     u16 clearStatus;                // 0x136 Game.clearStatus (0x8136)
     u16 transitionKind;             // 0x138 Game.transitionKind (0x8138)
     s16 transitionTimer;            // 0x13A Game.transitionTimer (0x813A)
-    u8 pad13C[0x4];
+    u8 pad13C[0x4];                 // 0x13C Game.savedBufIdx/showCurBufOnce (reached through Game)
     u8 vibration;                   // 0x140 Game.vibration (0x8140)
     u8 remoteVib;                   // 0x141 Game.remoteVib (0x8141)
     u16 stereo;                     // 0x142 Game.stereo (0x8142)
     u16 lives;                      // 0x144 Game.lives (0x8144)
-    u8 pad146[0x2];
     s32 stageClock;                 // 0x148 Game.stageClock (0x8148)
     s32 bestTime;                   // 0x14C Game.bestTime (0x814C)
-    u8 pad150[0x8];
+    u8 pad150[0x8];                 // 0x150 Game.nextRankTime/ultraTime (reached through Game)
     u16 playerMode;                 // 0x158 Game.playerMode (0x8158)
     u16 inputLock;                  // 0x15A Game.inputLock (0x815A)
     u16 slingFlashMax;              // 0x15C Game.slingFlashMax (0x815C)
     u16 slingGuidedMax;             // 0x15E Game.slingGuidedMax (0x815E)
     u16 gameOvers;                  // 0x160 Game.gameOvers (0x8160)
-    u8 pad162[0x4];
+    u8 pad162[0x4];                 // 0x162 Game.cutscene/demoIdx (reached through Game)
     u16 arcadeGame;                 // 0x166 Game.arcadeGame (0x8166)
-    u8 pad168[0x2];
+    u8 pad168[0x2];                 // 0x168 Game.zakoKills (reached through Game)
     s16 monkeyBookStageIdx;         // 0x16A Game.monkeyBookStageIdx (0x816A)
-    u8 pad16C[0x2];
+    u8 pad16C[0x2];                 // 0x16C Game.libCryptFailed (reached through Game)
     s16 monkeysCaught;              // 0x16E Game.monkeysCaught (0x816E)
     s16 energyChips;                // 0x170 Game.energyChips (0x8170)
     s16 coins;                      // 0x172 Game.coins (0x8172)
-    u8 pad174[0xA0];
+    u8 pad174[0xA0];                // 0x174 Game.savedMonkeyStates .. floorNodes (reached through Game)
     struct RoomObj *roomObjs;       // 0x214 Game.roomObjs (0x8214)
-    u8 pad218[0x4];
+    u8 pad218[0x4];                 // 0x218 Game.floorGrid (reached through Game)
     struct PathNode *pathNodes;     // 0x21C Game.pathNodes (0x821C)
     struct LinkNode *links;         // 0x220 Game.links (0x8220)
-    u8 pad224[0x4];
+    u8 pad224[0x4];                 // 0x224 Game.mechanismGroups (reached through Game)
     struct Mechanism *mechanisms;   // 0x228 Game.mechanisms (0x8228)
-    u8 pad22C[0x34];
+    u8 pad22C[0x34];                // 0x22C Game.modelTable .. cameraTable (reached through Game)
     SVECTOR cameraEye;              // 0x260 Game.cameraEye (0x8260)
-    u8 pad268[0x30];
+    u8 pad268[0x30];                // 0x268 Game.cameraAt .. triggerZoneCount (reached through Game)
     s16 floorIgnoreObj;             // 0x298 Game.floorIgnoreObj (0x8298)
-    u8 pad29A[0x28];
+    u8 pad29A[0x28];                // 0x29A Game.areaObj .. unk82C0 (reached through Game)
     u16 debugText;                  // 0x2C2 Game.debugText (0x82C2)
-    u8 pad2C4[0x10];
+    u8 pad2C4[0x10];                // 0x2C4 Game.monColor/colTest (reached through Game)
     s8 selEra;                      // 0x2D4 Game.selEra (0x82D4)
     s8 selStage;                    // 0x2D5 Game.selStage (0x82D5)
     u8 selAdvance;                  // 0x2D6 Game.selAdvance (0x82D6)
@@ -300,7 +303,6 @@ typedef struct CutsceneReq {
     u8 loaded;              // 0x02 the read's done flag (Cd_Queue_80012360's last argument)
     u8 scene;               // 0x03 scene id for Cutscene_PlayInGame_801372A8 (alias D_800F5B63_cutsceneScene)
     s16 barShade;           // 0x04 subtractive shade of the fixed 0x1E-pixel letterbox bars, 0..0xF0 in steps of 0x10 (Cutscene_DrawBars_8009BAA8 colour)
-    u8 pad06[2];
     void *objects;          // 0x08 room-file chunk 48 (Cutscene_SetRoomData_8009B8A8): the scene's object table; 0 = "Demo Error"
     s32 text;               // 0x0C room-file chunk 49 (Cutscene_SetRoomData49_8009B8C4): text for Cutscene_LoadText_8013A910
     s32 text50;             // 0x10 room-file chunk 50 (Cutscene_SetRoomData50_8009B8D0), copied to text for scenes 1, 3 and 8

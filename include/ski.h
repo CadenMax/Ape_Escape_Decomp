@@ -78,7 +78,6 @@ typedef struct SkiRacerRender {
     s16 unk2C;
     s16 unk2E;
     u16 unk30;
-    s16 pad32;
 } SkiRacerRender;
 
 // A racer's loop-sound voices (D_8016F258_loopSEVoices[], Ski_StartLoopSE_80112354): the handles of the two loop SEs

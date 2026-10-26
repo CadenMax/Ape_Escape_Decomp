@@ -30,10 +30,10 @@ typedef struct PolyFT4Words {
     u32 uv1;                // 0x14 u1, v1 and the tpage
     u32 xy2;                // 0x18 vertex 2
     u16 uv2;                // 0x1C u2, v2
-    u16 pad2;
+    u16 pad2;               // 0x1E the GPU packet's unused uv halfword (POLY_FT4 pad); sent to the GPU with the packet
     u32 xy3;                // 0x20 vertex 3
     u16 uv3;                // 0x24 u3, v3
-    u16 pad3;
+    u16 pad3;               // 0x26 the GPU packet's unused uv halfword (POLY_FT4 pad); sent to the GPU with the packet
 } PolyFT4Words;
 
 // Sony's SPRT (libgpu.h) with u0 / v0 as one halfword and w / h as one word, the way MINI1's HUD stores them.

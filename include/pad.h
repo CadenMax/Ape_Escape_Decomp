@@ -44,7 +44,8 @@ typedef struct PadRecv {
     u8 id;                  // 0x01 terminal type, 0x73 = analog (Pad_ReadSticks_8001300C)
     u8 btn[2];              // 0x02 active-low button bytes
     u8 rx, ry, lx, ly;      // 0x04 analog sticks, 0x80 = centre
-    u8 pad08[0x1A];
+    u8 pad08[0x1A];         // 0x08 the rest of libpad's receive buffer: PadInitDirect gets the whole buffer and the pad
+                            //      driver fills it
 } PadRecv;
 
 // One stick sample, written by Pad_ReadSticks_8001300C from the receive buffer:
@@ -81,7 +82,6 @@ typedef struct Pad {
     u8 act2[4];             // 0x14C PadSetAct buffer, port 2 (length 0)
     u8 actAlign[6];         // 0x150 PadSetActAlign table (Pad_Setup_80012CA0)
     u8 actAligned;          // 0x156 PadSetActAlign done
-    u8 pad157;
     s32 held;               // 0x158 port 1 buttons down, PAD_* bits (alias D_800E5538_padHeld)
     s32 held2;              // 0x15C port 2
     s32 changed;            // 0x160 held ^ last frame's held; (changed & held) = newly pressed
@@ -112,7 +112,7 @@ typedef struct Pad {
     s16 rightTravel;        // 0x1BC sum of |change| of the right stick over the ring (shaking)
     s16 leftTravel;         // 0x1BE same for the left stick
     s32 actionStickMode;    // 0x1C0 debug OPTION MENU "Action Stick": 0 Objective, 1 Subjective (alias D_800E55A0_padActionStickMode)
-    u8 pad1C4[0xC];
+    u8 pad1C4[0xC];         // 0x1C4 no access in retail or the 1999 prototype
 } Pad;
 
 extern Pad D_800E53E0_pad;

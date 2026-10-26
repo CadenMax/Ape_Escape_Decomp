@@ -9,12 +9,12 @@
 // names: JOY_DATA, JOY_STAT, JOY_MODE, JOY_CTRL, JOY_BAUD).
 typedef struct SioRegs {
     volatile u8 data;       // 0x0 JOY_DATA (1F801040h): the byte sent / received
-    u8 pad1[3];
+    u8 pad1[3];             // 0x01 SIO0 register gap (hardware)
     volatile u16 stat;      // 0x4 JOY_STAT (1F801044h)
-    u16 pad6;
+    u16 pad6;               // 0x06 SIO0 register gap (hardware)
     volatile u16 mode;      // 0x8 JOY_MODE (1F801048h)
     volatile u16 ctrl;      // 0xA JOY_CTRL (1F80104Ah)
-    u16 padC;
+    u16 padC;               // 0x0C SIO0 register gap (hardware)
     volatile u16 baud;      // 0xE JOY_BAUD (1F80104Eh)
 } SioRegs;
 
@@ -30,7 +30,7 @@ typedef struct PadActInfo {
 // One combination list (PadInfoComb): n bytes at data.
 typedef struct PadCombEntry {
     u8 n;                   // 0x0 bytes in the list (PadInfoComb with b < 0)
-    u8 pad1[3];
+    u8 pad1[3];             // 0x01 libpad's own table layout (MINI3 links Sony's libpad)
     u8 *data;               // 0x4 the list (PadInfoComb with b >= 0 returns data[b])
 } PadCombEntry;
 
@@ -43,10 +43,12 @@ typedef struct PadPort {
     struct PadPort *unk10;  // 0x10 the block's own address; PadGetState compares it with the block
     void (*sendFunc)();     // 0x14 command-sequence send step (0 = the default)
     s32 (*recvFunc)();      // 0x18 command-sequence receive step (0 = LibPad_padRecvAtLoadInfo_80112EE4)
-    u8 pad1C[4];
+    u8 pad1C[4];            // 0x1C libpad's own state block (MINI3 links Sony's libpad); the linked code never touches
+                            //      these bytes by name
     u8 *alignData;          // 0x20 PadSetActAlign data argument
     u8 cmdParam;            // 0x24 one-byte command parameter
-    u8 pad25[3];
+    u8 pad25[3];            // 0x25 libpad's own state block (MINI3 links Sony's libpad); the linked code never touches
+                            //      these bytes by name
     u8 *actData;            // 0x28 PadSetAct data
     u8 *cmdData;            // 0x2C command data
     u8 *recvBuf;            // 0x30 caller receive buffer (PadInitDirect argument)
@@ -55,7 +57,8 @@ typedef struct PadPort {
     u8 cmd;                 // 0x36 pending command byte, 0 = plain read
     u8 lastCmd;             // 0x37 command just completed
     u8 unk38;               // 0x38
-    u8 pad39[3];
+    u8 pad39[3];            // 0x39 libpad's own state block (MINI3 links Sony's libpad); the linked code never touches
+                            //      these bytes by name
     u8 *rxRaw;              // 0x3C raw received bytes (D_8011CB10_rxrawdata[port])
     u8 *txRaw;              // 0x40 raw sent bytes (D_8011CB58_txrawdata[port])
     u8 rxCount;             // 0x44 bytes received this exchange (0xFF = none yet)
@@ -65,21 +68,26 @@ typedef struct PadPort {
     u8 combBytesLeft;       // 0x48 bytes of the current combination entry still to copy (step 4 of LibPad_recvAtLoadAct_801131E4)
     u8 state;               // 0x49 port state; PadGetState returns it, but reports 2 and 3 as 1 and 6 as 4 in some cases
     u8 failCount;           // 0x4A consecutive failed exchanges
-    u8 pad4B;
+    u8 pad4B;               // 0x4B libpad's own state block (MINI3 links Sony's libpad); the linked code never touches
+                            //      these bytes by name
     s32 failTotal;          // 0x4C failed exchanges ever (PadInfoMode 100)
     u8 unk50;               // 0x50
     u8 unk51[6];            // 0x51 the command data LibPad_sendAtMainMode_8011363C points cmdData at
     u8 unk57[6];            // 0x57 read by LibPad_getTxByte_80114050
     u8 actAlign[6];         // 0x5D actuator alignment table, 6 bytes, 0xFF = unused
-    u8 unk63[0x80];         // 0x63 passed to _padLoadActInfo by LibPad_padRecvAtLoadInfo_80112EE4
+    u8 unk63[0x80];         // 0x63 passed to _padLoadActInfo by LibPad_padRecvAtLoadInfo_80112EE4; libpad's own state
+                            //      block; the buffer's address is passed to _padLoadActInfo by
+                            //      LibPad_padRecvAtLoadInfo_80112EE4, which fills it
     u8 idCount;             // 0xE3 entries in idTable (PadInfoMode InfoModeIdTable, b < 0)
     u8 curExOffs;           // 0xE4 current mode offset (InfoModeCurExOffs)
-    u8 padE5;
+    u8 padE5;               // 0xE5 libpad's own state block (MINI3 links Sony's libpad); the linked code never touches
+                            //      these bytes by name
     u16 curExId;            // 0xE6 current extended ID (InfoModeCurExID)
     u8 curId;               // 0xE8 current terminal ID (InfoModeCurID)
     u8 actCount;            // 0xE9 actuators (PadInfoAct with act < 0)
     u8 combCount;           // 0xEA combination entries (PadInfoComb with a < 0)
-    u8 padEB;
+    u8 padEB;               // 0xEB libpad's own state block (MINI3 links Sony's libpad); the linked code never touches
+                            //      these bytes by name
     u8 *combSize;           // 0xEC bytes the combination lists need
 } PadPort;
 

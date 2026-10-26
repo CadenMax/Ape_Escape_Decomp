@@ -23,7 +23,8 @@ typedef struct FinalGetXYZ {
 
 // Collision shape from Collision_AllocShape_80072280 (FinalGet_AddHitSphere_8013D1FC).
 typedef struct FinalGetShape {
-    u8 pad00[0x2C];
+    u8 pad00[0x2C];         // 0x00 CollisionShape x .. node (Collision_AllocShape_80072280's shape; this view only
+                            //      reads contact)
     u32 contact;            // 0x2C bits 28-31 kind of object touching (6 ends an orb)
 } FinalGetShape;
 
@@ -32,34 +33,43 @@ typedef struct FinalGetShape {
 // Phase 1 is model 0 (hp 4), phase 2 (FinalGet_BossPhase2Init_80140E70) model 1 (hp 5).
 typedef struct FinalGetBoss {
     s32 model;              // 0x00 model header
-    u8 pad04[0x10];
+    u8 pad04[0x10];         // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims/verts
+                            //      (FinalGet_DrawModelTinted_8013D0A0, Model_BindAuto_80015BC0 get this object as its
+                            //      model)
     MATRIX *boneMats;       // 0x14 matrix per bone (BossDraw)
     u16 *animData;          // 0x18 animation data (BindModel)
-    u8 pad1C[8];
+    u8 pad1C[8];            // 0x1C the shared object layout's SkinnedModel slot (rootTrans); no access in retail or the
+                            //      1999 prototype
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    u8 pad30[0x14];
+    u8 pad30[0x14];         // 0x30 the shared object layout's CollisionShape slots (moveX .. dir); no access in retail
+                            //      or the 1999 prototype
     s16 radius;             // 0x44 collision radius (0xB4; phase 2 0x80, the shield's size while it is up)
     s16 height;             // 0x46 collision height (0x320; phase 2 0x100)
     s16 hitWord;             // 0x48 1 at Init, 0 once caught-able; not read in this overlay
     s16 collFlags;          // 0x4A collision flags (-0x3E00; -0x8000 as a monkey)
-    u8 pad4C[4];
+    u8 pad4C[4];            // 0x4C same bytes as CollisionShape.life (Collision_Set_80071EA4 gets the shape at posX);
+                            //      CollisionOwner.collNode (Collision_Set_80071EA4 gets it as the shape's owner)
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack), low 12 bits collider index
-    u8 pad54[8];
+    u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
+                            //      retail or the 1999 prototype
     u16 animFrame;          // 0x5C
-    u16 pad5E;
+    u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
+                            //      1999 prototype
     SVECTOR dir;            // 0x60 facing ((0, 0, 0x1000) at Init): toward Spike in phase 1, toward (velX, velZ) in phase 2;
                             //      BossDraw spins it during the capture
-    u8 pad68[0xC];
+    u8 pad68[0xC];          // 0x68 no access in retail or the 1999 prototype
     FinalGetAnim *anims;    // 0x74 anim table (BindModel)
     u16 anim;               // 0x78 current animation (SetBossAnim)
     u8 animPlaying;         // 0x7A 1 on SetBossAnim, 0 once the frame reaches the anim's end (states wait on it)
     u8 animHold;            // 0x7B 1: stop on the last frame instead of looping
     u8 undefeated;          // 0x7C 1; 0 at phase-2 hp 0: beaten (catchable, still drawn), not dead
-    u8 pad7D;
+    u8 pad7D;               // 0x7D unused in retail. The 1999 prototype used it as a hit cooldown (its Final Get
+                            //      overlay, KKIIDDZZ.BNS +0x90000: 0x8013EFC4 and 0x8013FEF8 count it down each frame,
+                            //      a contact of kind 0xD only counts while it is 0, and a hit sets it to 0x5A); retail
+                            //      does this with invuln (0x90)
     u8 hp;                  // 0x7E hits left: 4, then 5 in phase 2
-    u8 pad7F;
     s16 velX;               // 0x80 velocity (the phase-1 fall, the phase-2 wander)
     s16 velY;               // 0x82
     s16 velZ;               // 0x84
@@ -68,14 +78,13 @@ typedef struct FinalGetBoss {
     u8 idleMode;            // 0x89 nonzero: count idleTimer down, then teleport (state 4 clears it); 0: roll 1/64 per frame for the attack (state 10). Init 2, after an attack 1; only zero/nonzero matters
     s16 idleTimer;          // 0x8A frames until the next teleport (0x5A, then 0x3C-0x5B)
     u8 pulse;               // 0x8C frame counter in phase-2 state 0x15 only, drives the shield pulse
-    u8 pad8D;
     s16 timer;              // 0x8E phase-2 timer: orb launches every 0x14, 0x12C after a failed spawn, shield down time
     u16 invuln;             // 0x90 no hit counts while > 0 (0xFFFF after a phase-1 hit)
     s16 shield;             // 0x92 15, -1 per orb launch attempt (even with no free slot), -2 per Spike hit; hp only drops while 0
     s16 targetX;            // 0x94 phase-2 wander target around (-0x100, -0x100)
     s16 targetY;            // 0x96 0; never read
     s16 targetZ;            // 0x98
-    s16 pad9A;
+    s16 pad9A;              // 0x9A no access in retail or the 1999 prototype
     s16 knockX;             // 0x9C phase-2 knock-back velocity, * 7 / 8 per frame
     s16 knockZ;             // 0x9E
 } FinalGetBoss;
@@ -104,7 +113,6 @@ typedef struct FinalGetChunk {
     s8 vx;                  // 0x8
     s8 vz;                  // 0x9
     u8 life;                // 0xA 0x28-0x47 at spawn, 0 = free
-    u8 padB;
 } FinalGetChunk;
 
 // The phase-1 shot: D_801427A0_shockwave[1], 0x1C bytes. Starts with the
@@ -119,7 +127,6 @@ typedef struct FinalGetShockwave {
     s16 vy;                 // 0x16
     s16 vz;                 // 0x18
     u8 ring;                // 0x1A ring set (D_80142004_shockwaveRings[ring]): 0, then 1
-    u8 pad1B;
 } FinalGetShockwave;
 
 // A charge line: D_801427C0_chargeLines[32], 0xC bytes, easing into the boss.
@@ -130,7 +137,6 @@ typedef struct FinalGetChargeLine {
     u8 life;                // 0x6 0x20 at spawn, 0 = free
     u8 effect;              // 0x7 1: drawn as effect 0xCF, 0: a line to the boss
     u8 delay;               // 0x8 0-15 frames before it moves
-    u8 pad9;
     s16 dy;                 // 0xA y offset of the point it eases to (-0x24E or -0x40)
 } FinalGetChargeLine;
 
@@ -148,7 +154,6 @@ typedef struct FinalGetOrb {
     s32 angB;               // 0x18 orbit angle
     s16 dAngB;              // 0x1C orbit speed (+-0x20..0x60)
     u8 bright;              // 0x1E colour level (at most 0x60)
-    u8 pad1F;
 } FinalGetOrb;
 
 // A floor debris piece: D_801429C0_floorDebris[32], 0xC bytes (the same code as 0B9000's Mechanism_Debris*).

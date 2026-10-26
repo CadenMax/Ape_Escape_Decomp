@@ -23,20 +23,25 @@ typedef struct RideSndLoop {
 // include/zakoshots.h ZakoType57Debris (bns.062800) stores scale at 0x86 and writes posY-0x32 to
 // 0x84, but has no floor bounce, so 0x84 is never read.
 typedef struct ZakoDebris {
-    u8 pad00[0x14];         // 0x00 model header (Zako_SetTypeModel_80052058)
+    u8 pad00[0x14];         // 0x00 model header (Zako_SetTypeModel_80052058); same bytes as the model slots
+                            //      SkinnedModel.bones/colours/model/prims/verts (Model_DrawEnvOrLit_80016EDC,
+                            //      Model_ProjectVerts_80016A80 get this object as its model)
     void *boneMats;         // 0x14 the matrix UpdateDebris rotates (RotMatrixYXZ) and scales (ScaleMatrix); Zako's boneMats offset
-    u8 pad18[0xC];
+    u8 pad18[0xC];          // 0x18 the shared object layout's SkinnedModel slots (anim/rootTrans); no access in retail
+                            //      or the 1999 prototype
     s32 posX;               // 0x24 position (passed to Obj_IsOffscreen_80051430 as &posX)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    u8 pad30[0x2C];
+    u8 pad30[0x2C];         // 0x30 the shared object layout's CollisionShape slots (moveX .. floorObj); no access in
+                            //      retail or the 1999 prototype
     s16 animFrame;              // 0x5C cleared at init (Zako's animFrame offset)
-    u8 pad5E[2];
+    u8 pad5E[2];                // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or
+                                //      the 1999 prototype
     s16 unk60;              // 0x60 cleared at init
     s16 unk62;              // 0x62 cleared at init
     s16 unk64;              // 0x64 0x1000 at init
     s16 unk66;              // 0x66 3 at init
-    u8 pad68[8];
+    u8 pad68[8];            // 0x68 no access in retail or the 1999 prototype
     s16 velX;               // 0x70 added to posX each frame; a random -16..15 at the burst
     s16 velY;               // 0x72 added to posY; +7 per frame, halved and negated on hitting floorY
     s16 velZ;               // 0x74 added to posZ

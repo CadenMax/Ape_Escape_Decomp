@@ -8,7 +8,8 @@
 
 // Collision shape from Collision_AllocShape_80072280 (the missiles' and the shockwave's hit shapes).
 typedef struct Room53BossShape {
-    u8 pad00[0x2C];
+    u8 pad00[0x2C];         // 0x00 CollisionShape x .. node (Collision_AllocShape_80072280's shape; this view only
+                            //      reads contact)
     u32 contact;            // 0x2C bits 28-31 kind of object touching (6 = this attack shape itself touched a body or Spike, per Collision_UpdateAttack and Collision_RingVsPlayer: a missile is then destroyed and the ring's shape removed)
 } Room53BossShape;
 
@@ -18,28 +19,34 @@ typedef struct Room53BossShape {
 // the names match. Parts whose model entry is 0xD4 are registered as collision type 5.
 typedef struct Room53BossPart {
     s32 model;              // 0x00 model header
-    u8 pad04[0x10];
+    u8 pad04[0x10];         // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims/verts
+                            //      (Model_BindAuto_80015BC0, Model_ProjectVerts_80016A80 get this object as its model)
     MATRIX *boneMats;       // 0x14 matrix per bone (DrawPart)
     void *animData;         // 0x18 animation data (BindPartModel)
-    u8 pad1C[8];
+    u8 pad1C[8];            // 0x1C the shared object layout's SkinnedModel slot (rootTrans); no access in retail or the
+                            //      1999 prototype
     s32 posX;               // 0x24 position ((0, -0x3600, 0x12B8) for every part)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    u8 pad30[0x14];
+    u8 pad30[0x14];         // 0x30 the shared object layout's CollisionShape slots (moveX .. dir); no access in retail
+                            //      or the 1999 prototype
     s16 radius;             // 0x44 collision radius (0x230)
     s16 height;             // 0x46 collision height (0x384)
     s16 hitWord;            // 0x48 CollisionShape.attack of this body: copied into the contact of whatever hits it (Collision_SphereVsBodies); Init writes 0, nothing here reads it
     s16 collFlags;          // 0x4A collision flags (-0x4000)
-    u8 pad4C[4];
+    u8 pad4C[4];            // 0x4C same bytes as CollisionShape.life (Collision_Set_80071EA4 gets the shape at posX);
+                            //      CollisionOwner.collNode (Collision_Set_80071EA4 gets it as the shape's owner)
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack; Update ignores hit kinds 0xD/0xF and RC Car type 2), low 12 bits collider index
-    u8 pad54[8];
+    u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
+                            //      retail or the 1999 prototype
     u16 animFrame;          // 0x5C
-    u16 pad5E;
+    u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
+                            //      1999 prototype
     SVECTOR dir;            // 0x60 facing ((0, 0, -0x1000) at Init)
-    u8 pad68[8];
+    u8 pad68[8];            // 0x68 no access in retail or the 1999 prototype
     void *anims;            // 0x70 anim table (BindPartModel)
     s32 unk74;              // 0x74 0 at Init
-    u8 pad78[8];
+    u8 pad78[8];            // 0x78 no access in retail or the 1999 prototype
 } Room53BossPart;
 
 // The boss controller: D_801408C0_bossCtl, 0x40 bytes. Absolute aliases of its fields:
@@ -49,7 +56,6 @@ typedef struct Room53BossCtl {
     s32 frame;              // 0x00 +1 per frame (HUD dot scroll and blinks)
     s32 lockOnWait;         // 0x04 no new lock-on while > 0: 0xF after one, 0x1E at Activate, 0x3C when the shockwave ring appears; the HUD sprite blinks meanwhile
     u8 unk8;                // 0x08 1 at Init
-    u8 pad09[3];
     s32 hitTimer;           // 0x0C 0x20 after a hit, no hits count meanwhile; tints the HUD gradient
     s32 roll;               // 0x10 camera roll in degrees (+-, while hitTimer > 0x10); also shakes the muzzle sprite
     s16 spikeSX;            // 0x14 Spike's screen position (the lock-on box is 0xA0-0xE0, 0x68-0x98)
@@ -59,7 +65,7 @@ typedef struct Room53BossCtl {
     s16 knockX;             // 0x1C knockback step, * 7 / 8 per frame
     s16 knockY;             // 0x1E
     s16 knockZ;             // 0x20
-    s16 pad22;
+    s16 pad22;              // 0x22 no access in retail or the 1999 prototype
     SVECTOR muzzle;         // 0x24 part 0 + (toward Spike) / 22, y part 0 + eyeOfs: the missiles start here
     SVECTOR zapPoint;       // 0x2C Spike's position - 0x80 in y, the zaps' end point
     s32 dist;               // 0x34 Spike's distance from part 0 (knockback inside 0x300, HUD panel inside 0x47C)
@@ -67,7 +73,6 @@ typedef struct Room53BossCtl {
     u8 dormant;             // 0x3A 1 from Init until Activate, and again at hp 0 (UpdateDormant)
     u8 hp;                  // 0x3B hits left (6)
     u8 lockOnCount;         // 0x3C lock-ons completed since the last shockwave; the shockwave starts when it exceeds 0x11 + rand(0..7)
-    u8 pad3D[3];
 } Room53BossCtl;
 
 // The floor shockwave: D_80140900_shockwave, 0x48 bytes. The first 0x40 bytes are the
@@ -80,7 +85,6 @@ typedef struct Room53BossShockwave {
     s16 cx;                 // 0x0A 0
     s16 cy;                 // 0x0C 0
     u8 n;                   // 0x0E ring segments (0x20)
-    u8 padF;
     s16 r1;                 // 0x10 outer radius (timer * 96 + 0x100)
     s16 r2;                 // 0x12 inner radius (timer * 96)
     s16 angle;              // 0x14 0x38E
@@ -103,11 +107,11 @@ typedef struct Room53BossMissile {
     s16 vx;                 // 0x4C velocity (clamped to +-0xC4)
     s16 vy;                 // 0x4E
     s16 vz;                 // 0x50
-    s16 pad52;
+    s16 pad52;              // 0x52 the pad of vx/vy/vz seen as an SVECTOR: &vx goes to Effect_SpawnRings_800702E4 as
+                            //      one
     u8 state;               // 0x54 0 free, 1 launch flash, 2 homing, 3 exploded (timer frames)
-    u8 pad55;
+    u8 pad55;               // 0x55 no access in retail or the 1999 prototype
     s8 size;                // 0x56 strip width (grows by 2 to 0x14)
-    u8 pad57;
     u16 timer;              // 0x58 state 1: 1 at spawn, flash size; state 3: frames left
     u16 count;              // 0x5A frames homing (explodes at 0x40)
 } Room53BossMissile;
@@ -123,7 +127,6 @@ typedef struct Room53BossZap {
     u16 seed;               // 0x1E jitter seed
     s8 unk20;               // 0x20 SpawnZap's fourth argument (8 or 0x10)
     s8 unk21;               // 0x21 SpawnZap's fifth argument (0x20 or 0x80)
-    u8 pad22[2];
 } Room53BossZap;
 
 // A lock-on marker: D_80140D00_lockOns[4], 0xC bytes, shrinking on Spike's position.
@@ -134,7 +137,7 @@ typedef struct Room53BossLockOn {
     u8 active;              // 0x6
     u8 timer;               // 0x7 0x1B at start; a missile fires at 0
     u8 size;                // 0x8 0x40, * 3 / 4 per frame
-    u8 pad9[3];
+    u8 pad9[3];             // 0x09 no access in retail or the 1999 prototype
 } Room53BossLockOn;
 
 // The typed-out readout: D_80140D30_readout, 0x2C bytes, 18 rows of random glyphs.

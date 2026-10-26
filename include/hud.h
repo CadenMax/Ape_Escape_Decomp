@@ -25,13 +25,13 @@ typedef struct HudPanels {
     u8 chipPending;         // 0x02 chips not yet counted up; the counter shows Game.energyChips minus this (alias D_800F4E72_hudChipPending)
     u8 chipTickDelay;       // 0x03 frames to the next count-up tick (reset to 3)
     s16 hintsOffsetY;       // 0x04 y shift of the button hints while the lives panel slides (0; slide y - 0x1C in Hud_DrawLivesPanel, -0x14 in Hud_ShowLivesPanel, -0x1C in Pause_Run)
-    u8 pad06[2];
+    u8 pad06[2];            // 0x06 no access in retail or the 1999 prototype
     s16 monkeyTimer;        // 0x08 monkey panel slide/hold timer (0x28 per phase)
     s16 monkeyPhase;        // 0x0A monkey panel phase: 0 start, 1 slide in, 2 hold, 3 slide out, 4 done
     s16 livesTimer;         // 0x0C lives panel slide/hold timer (0x28 per phase)
     s16 livesPhase;         // 0x0E lives panel phase, as monkeyPhase
     s16 livesFlash;         // 0x10 extra-life flash timer (0x34 from Hud_ShowLivesPanel_800956E0 flash)
-    u8 pad12[2];
+    u8 pad12[2];            // 0x12 no access in retail or the 1999 prototype
     s16 lastDamage;                  // 0x14 the n (cookies taken) of the last Player_Damage_8005E720 call, nothing reads it (runtime evidence/exp-hud-cookieloss-readers.json.gz); alias D_800F4E84_hudLastDamage
     s16 unk16;                  // 0x16 set to 12 by Player_Damage_8005E720 together with lastDamage, never read or counted down (same evidence)
     s16 oxygen;             // 0x18 oxygen meter, 0..600 (Player_Update_800607E0; alias D_800F4E88_hudOxygen). The game's help text calls it the "oxygen meter" (PAL .bin 0x29FDB3); at 0 Spike takes Player_Damage(5)
