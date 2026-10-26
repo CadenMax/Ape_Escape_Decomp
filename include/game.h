@@ -286,7 +286,7 @@ typedef struct GameHi {
 typedef struct RoomDef {
     struct LoadEntry *files; // 0x00 the room's load list (include/cd.h): Load_StartTable_80011104 kind 1, Load_SeekRoom_800114D8;
                             //      entry 3's dest is the room buffer (Game_ResetActors_80010B50)
-    s16 stage;              // 0x04 level number (Room_Stage_80010CC0)
+    s16 stage;              // 0x04 stage number (Room_Stage_80010CC0)
     s16 kind;               // 0x06 stage kind (Room_Kind_80010CA4, Game.stageKind)
 } RoomDef;
 
