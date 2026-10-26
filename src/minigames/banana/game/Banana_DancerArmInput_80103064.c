@@ -15,7 +15,9 @@ extern u8 D_80118CD0_armMoved[4];
 extern u8 D_80118CD4_armStill[4];
 extern s8 D_80118CD8_armShakeTimer[4];
 
-extern s32 func_801077B0(s32);
+// Sony's abs (LIBC2), called: cc1 expands a direct abs() as its built-in, so each call
+// goes through a pointer of the same type to keep the jal the shipped code has
+extern s32 abs(s32);
 extern s32 rand(void);
 extern void Banana_PadMotorPulse_80101818(BananaPad *, s32, s32, s32);
 extern void Banana_PadSetMotor_80101844(BananaPad *pad, s32 port, s32 motor, u8 val, s32 frames, u8 force);
@@ -42,7 +44,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
     dir = 0;
 
     if (x + y != 0) {
-        if (func_801077B0(ang) > 0x700) {
+        if (((s32 (*)(s32))abs)(ang) > 0x700) {
             dir = 1;
         } else if (ang >= 0x500 && ang <= 0x700) {
             dir = 2;
@@ -50,7 +52,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
             dir = 3;
         } else if (ang >= 0x100 && ang <= 0x300) {
             dir = 4;
-        } else if (func_801077B0(ang) < 0x100) {
+        } else if (((s32 (*)(s32))abs)(ang) < 0x100) {
             dir = 5;
         } else if (ang >= -0x300 && ang <= -0x100) {
             dir = 6;

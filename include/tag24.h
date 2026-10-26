@@ -19,13 +19,13 @@
 // The operand kinds are fixed by two functions and cannot be changed freely:
 //   - getaddr24 takes the pointer in a REGISTER. With a memory operand GCC folds
 //     the +2 into the surrounding address arithmetic and the separate
-//     `addiu v0, v0, 0x407C` of bns.000000:func_80138B48 disappears.
+//     `addiu v0, v0, 0x407C` of bns.000000:Cutscene_CmdSetStp_80138B48 disappears.
 //   - setaddr24 exposes the byte at +2 as a MEMORY operand: in the sprite loop of
-//     bns.0D8000:func_80136BF8 the strength-reduced base register is prim+2, which
+//     bns.0D8000:NoticeScreen_DrawGlyphText_80136BF8 the strength-reduced base register is prim+2, which
 //     only a visible offset-2 access produces (with a register operand the base
 //     becomes prim+14, the last field written). It also carries the pointer as an
 //     extra register input; without it the register roles of the OT address in
-//     func_80138B48 flip.
+//     Cutscene_CmdSetStp_80138B48 flip.
 // Byte-identical on 000000:80138B48, 01D800:80137CA4, 02D000:80137CD0 and
 // 0D8000:80136BF8. `ot` is the OT entry (or any P_TAG-headed primitive), `prim` the
 // primitive being linked in front of it; getaddr24 returns the address left-shifted
@@ -33,8 +33,8 @@
 //
 // All three are `__asm__ volatile`. The stores were plain `__asm__` until
 // 2026-09-24, and that let sched2 move the NEXT statement's arithmetic (a call's
-// argument setup) up above the swl pair: bns.00E000 func_80138DD8 (202 words off)
-// and func_80139588 (200+) match only with volatile stores, and every function
+// argument setup) up above the swl pair: bns.00E000 CardMenu_DrawSlotInfo_80138DD8 (202 words off)
+// and CardMenu_DrawSlotCursor_80139588 (200+) match only with volatile stores, and every function
 // already matched with this header rebuilt byte-identical with them (all images).
 //
 #define getaddr24(p) ({ u32 _v; __asm__ volatile ("lwl %0, 2(%1)" : "=r"(_v) : "r"(p)); _v; })
@@ -44,7 +44,7 @@
 //  The same store WITHOUT the pointer as an extra register input. Some of the main
 // EXE's packet builders (Radar_DrawFrame_80060354) keep the OT address in the register the
 // plain memory operand gives it, and flip it with the extra input -- the opposite
-// of func_80138B48 above. Two call sites, two source spellings of one macro; use
+// of Cutscene_CmdSetStp_80138B48 above. Two call sites, two source spellings of one macro; use
 // this form only where it is what the target's register roles say.
 //
 #define setaddr24m(p, addr) __asm__ volatile ("swl %1, %0" : "=m"(((u8 *)(p))[2]) : "r"(addr))

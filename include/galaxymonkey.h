@@ -66,9 +66,9 @@ typedef struct GalaxyEnemy {
 // A player's state, D_8013FC38_players.pl[i] (alias D_8013FC48[i]), 0x38 bytes.
 typedef struct GalaxyPlayer {
     PadRecv *recv;          // 0x00 libpad receive buffer (&D_800E5390_padBufs[i], GalaxyMonkey_ReadPads_801360F0)
-    u8 actAlign[6];         // 0x04 DualShock actuator alignment (func_8002B88C), 0xFF = unused
+    u8 actAlign[6];         // 0x04 DualShock actuator alignment (PadSetActAlign), 0xFF = unused
     u8 motor[2];            // 0x0A actuator values: small / large motor (GalaxyMonkey_Vibrate_8013E8AC)
-    u8 padFlags;            // 0x0C bit 0 main mode switched to id 7 (func_8002B8C4 = libpad PadSetMainMode, tools/psyq_names.json), bit 1 actuator alignment accepted (func_8002B88C); GalaxyMonkey_SetupPadActuators_8013628C, PollPadState tests != 3
+    u8 padFlags;            // 0x0C bit 0 main mode switched to id 7 (libpad PadSetMainMode), bit 1 actuator alignment accepted (PadSetActAlign); GalaxyMonkey_SetupPadActuators_8013628C, PollPadState tests != 3
     u8 state;               // 0x0D 0 out, 1 respawn, 2 fly-in, 3+ playing; joined when non-zero
     u8 flyIn;               // 0x0E fly-in phase (GalaxyMonkey_ShipFlyIn_8013B000): 0 slide to x 0, 1 turn and move to depth 0xA40
     u8 pad0F;

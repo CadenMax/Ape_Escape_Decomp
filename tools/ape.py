@@ -119,7 +119,7 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       version with any camp's flags: 2.95.2
                                       (native) or psyq4.1/4.3/4.4/4.6 (the
                                       original CC1PSX.EXE via win32emu)
-  check-c [--all-images]              reject new explicit asm/register bindings
+  check-c [--all-images]              reject new explicit asm/register bindings and stale func_ names
   units                               build.sh's compile list, `<key> <source>
                                       <dir>`; a file whose functions need
                                       different configs is compiled in parts,
@@ -1673,11 +1673,102 @@ def check_c_sources(paths):
     return counts
 
 
+# A reference by the old address name (func_80114F98) to a function that now has a real name
+# (Boxing_DrawFrame_80114F98) still links: gen-undefined defines every func_ADDR symbol from its
+# address, so the build cannot catch it. Addresses are unique only per image (the BNS modules share
+# load addresses, the minigames overlap), so a reference is stale only when the address is named in
+# the image the file belongs to: its src/ directory, or for an include/ header every image whose
+# sources include it. A BNS module also sees the main EXE's names (it calls into the resident EXE).
+_FUNC_REF_RE = re.compile(r"\bfunc_([0-9A-Fa-f]{8})\b")
+_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
+
+
+def _image_func_names(key):
+    """VRAM address -> real name of every named function the image defines (C or handwritten asm)
+    or links from Sony's objects (its psyq_names file, synthetic labels left out)."""
+    saved, out = IMAGE_KEY, {}
+    globals()["IMAGE_KEY"] = key
+    try:
+        for p in src_files():
+            for n in unit_functions(p):
+                if not n.startswith("func_"):
+                    out[addr_in_name(n)] = n
+        img_dir = ROOT / image_by_key(key)["src"]
+        for p in img_dir.rglob("*.s") if img_dir.is_dir() else ():
+            if addr_in_name(p.stem) is not None and not p.stem.startswith("func_"):
+                out[addr_in_name(p.stem)] = p.stem
+    finally:
+        globals()["IMAGE_KEY"] = saved
+    names_file, _ = psyq_paths(key)
+    if names_file.exists():
+        for a, v in json.loads(names_file.read_text()).items():
+            name = v.get("name") if isinstance(v, dict) else None
+            if name and not _SDK_SYNTHETIC.match(name):
+                out.setdefault(int(a, 16), name)
+    return out
+
+
+def stale_func_refs(keys):
+    """(path, line, func_ADDR, real name) for every reference in src/ or include/ (code and comments)
+    to a function by its address name although the file's image names it. Frozen legacy units
+    (tools/legacy_asm.json) are left alone: their text is pinned by hash."""
+    legacy = set(json.loads((ROOT / "tools" / "legacy_asm.json").read_text()))
+    dirs = {k: ROOT / image_by_key(k)["src"] for k in dump_keys()}
+    names = {k: _image_func_names(k) for k in keys}
+    if any(k.startswith("bns.") for k in keys):
+        main = names.get("main") or _image_func_names("main")
+        for k in keys:
+            if k.startswith("bns."):
+                for a, n in main.items():
+                    if a < 0x80100000:
+                        names[k].setdefault(a, n)
+
+    def image_of(path):
+        return next((k for k, d in dirs.items() if d in path.parents), None)
+
+    sources = sorted(p for p in (ROOT / "src").rglob("*") if p.suffix in (".c", ".h"))
+    headers = {h.name: h for h in sorted((ROOT / "include").iterdir()) if h.is_file()}
+    users = {h: set() for h in headers}
+    for p in sources:
+        for inc in _INCLUDE_RE.findall(p.read_text(errors="replace")):
+            if Path(inc).name in users:
+                users[Path(inc).name].add(image_of(p))
+    grew = True
+    while grew:                                  # a header included by a header has its users too
+        grew = False
+        for h, path in headers.items():
+            for inc in _INCLUDE_RE.findall(path.read_text(errors="replace")):
+                inc = Path(inc).name
+                if inc in users and not users[h] <= users[inc]:
+                    users[inc] |= users[h]
+                    grew = True
+    todo = [(p, {image_of(p)}) for p in sources] + [(headers[h], users[h]) for h in headers]
+    out = []
+    for path, imgs in todo:
+        rel = str(path.relative_to(ROOT))
+        imgs = [k for k in imgs if k in names]
+        if rel in legacy or not imgs:
+            continue
+        for ln, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
+            for m in _FUNC_REF_RE.finditer(line):
+                a = int(m.group(1), 16)
+                real = sorted({names[k][a] for k in imgs if a in names[k]})
+                if real:
+                    out.append((rel, ln, m.group(0), "/".join(real)))
+    return out
+
+
 def cmd_check_c(args):
     paths = sorted((ROOT / "src").rglob("*.c")) if args.all_images else src_files()
     counts = check_c_sources(paths)
     print(f"check-c: {counts['plain']} sources without explicit asm; "
           f"{counts['legacy']} frozen assembly-assisted sources (tools/legacy_asm.json)")
+    stale = stale_func_refs(dump_keys() if args.all_images else [IMAGE_KEY])
+    for rel, ln, old, real in stale:
+        print(f"check-c: {rel}:{ln}: {old} is {real} in this image; use the name", file=sys.stderr)
+    if stale:
+        sys.exit(f"check-c: {len(stale)} references by an old func_ address name (see above)")
+    print("check-c: no references by an old func_ address name to a named function")
 
 
 def cmd_gen_link(args):

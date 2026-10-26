@@ -5,11 +5,13 @@ extern u16 D_80118CF0_dancerButtons;
 extern u8 D_80118CCC_l1Held;
 extern u8 D_80118CCD_r1Held;
 
-extern void func_80107810(void *, s32, s32);
+extern void *memset(void *, s32, s32);
 extern s32 ratan2(s32, s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern s32 func_801077B0(s32);
+// Sony's abs (LIBC2), called: cc1 expands a direct abs() as its built-in, so each call
+// goes through a pointer of the same type to keep the jal the shipped code has
+extern s32 abs(s32);
 extern void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s32 x, s32 y, s32 unused, s32 ang);
 extern s32 Banana_DancerLiftFoot_8010415C(BananaDancer *o, s32 i, u8 *out);
 extern void Banana_DancerBounce_80103E5C(BananaDancer *);
@@ -29,7 +31,7 @@ void Banana_DancerControl_80102C50(BananaDancer *o, BananaPad *pad) {
     s32 c;
     u8 flag;
 
-    func_80107810(buf, 0, 4);
+    memset(buf, 0, 4);
     cur = pad->held[0];
     stick[0] = pad->leftStick[0];
     stick[1] = pad->rightStick[0];
@@ -52,8 +54,8 @@ void Banana_DancerControl_80102C50(BananaDancer *o, BananaPad *pad) {
             a = ratan2(y, x);
             s = rcos(a) / 32;
             c = rsin(a) / 32;
-            x = (func_801077B0(x) > func_801077B0(s)) ? s : x;
-            y = (func_801077B0(y) > func_801077B0(c)) ? c : y;
+            x = (((s32 (*)(s32))abs)(x) > ((s32 (*)(s32))abs)(s)) ? s : x;
+            y = (((s32 (*)(s32))abs)(y) > ((s32 (*)(s32))abs)(c)) ? c : y;
             x -= rcos(a) * 37 / 4096;
             y -= rsin(a) * 37 / 4096;
         }

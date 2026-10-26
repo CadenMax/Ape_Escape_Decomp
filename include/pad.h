@@ -37,7 +37,7 @@
 
 // A libpad receive buffer (PadInitDirect): D_800E5390_padBufs (port 1), D_800E53B2_padBufPort2 (port 2).
 // The two are one array, declared `extern PadRecv D_800E5390_padBufs[2];` ([1] is D_800E53B2_padBufPort2):
-// Game_InitSystem_8005CD70 and CardMenu_Main_80136AB8 pass &[0] / &[1] to PadInitDirect (func_8002B960),
+// Game_InitSystem_8005CD70 and CardMenu_Main_80136AB8 pass &[0] / &[1] to PadInitDirect,
 // Boot_Main_80136000 shows the pad notice unless status is 0 and id >> 4 == 7 (an analog pad).
 typedef struct PadRecv {
     u8 status;              // 0x00 0xFF = no controller (Pad_FixRecv_800130D8)
@@ -95,7 +95,7 @@ typedef struct Pad {
     u16 rightFlick;         // 0x17E bits raised this frame when the stick reaches full deflection: 8 after a fast jump, 4 otherwise (alias D_800E555E_padRightFlick)
     u16 leftMag;            // 0x180 left stick deflection 0-127 after a dead zone of 21 (alias D_800E5560_padLeftMag)
     u16 rightMag;           // 0x182 right stick deflection 0-127 (alias D_800E5562_padRightMag)
-    SVECTOR leftDir;        // 0x184 left stick unit direction (func_80030200)
+    SVECTOR leftDir;        // 0x184 left stick unit direction (VectorNormalSS)
     SVECTOR rightDir;       // 0x18C right stick unit direction
     SVECTOR leftWorld;      // 0x194 leftDir rotated by the camera matrix D_800EC3F0_cameraRot
     SVECTOR rightWorld;     // 0x19C rightDir rotated by the camera matrix

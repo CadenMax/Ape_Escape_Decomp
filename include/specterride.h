@@ -24,7 +24,7 @@ typedef struct RideSndLoop {
 // 0x84, but has no floor bounce, so 0x84 is never read.
 typedef struct ZakoDebris {
     u8 pad00[0x14];         // 0x00 model header (Zako_SetTypeModel_80052058)
-    void *boneMats;         // 0x14 the matrix UpdateDebris rotates (func_80030FC0) and scales (func_80030E80); Zako's boneMats offset
+    void *boneMats;         // 0x14 the matrix UpdateDebris rotates (RotMatrixYXZ) and scales (ScaleMatrix); Zako's boneMats offset
     u8 pad18[0xC];
     s32 posX;               // 0x24 position (passed to Obj_IsOffscreen_80051430 as &posX)
     s32 posY;               // 0x28
@@ -43,7 +43,7 @@ typedef struct ZakoDebris {
     s16 spinX;              // 0x76 added to rotX each frame (mod 4096)
     s16 spinY;              // 0x78 added to rotY
     s16 spinZ;              // 0x7A added to rotZ
-    s16 rotX;               // 0x7C rotation angles (&rotX is the SVECTOR for func_80030FC0)
+    s16 rotX;               // 0x7C rotation angles (&rotX is the SVECTOR for RotMatrixYXZ)
     s16 rotY;               // 0x7E
     s16 rotZ;               // 0x80
     u8 owner;               // 0x82 the type-0x60 zako's slot (no reader found)

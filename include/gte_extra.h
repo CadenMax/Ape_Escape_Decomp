@@ -93,13 +93,13 @@
 
 //  SZ3 (data reg 19) and SXY2 (data reg 14) read into a general-purpose register after
 // an rtps: the vendored headers only store them to memory (gte_stsz3 / gte_stsxy2).
-// MINI2's func_8010C1C8 sizes a billboard from them (2026-09-16).
+// MINI2's Boxing_DrawParticle_8010C1C8 sizes a billboard from them (2026-09-16).
 #define gte_ReadSZ3( r0 ) __asm__ volatile ( \
         "mfc2   %0, $19"                     \
         : "=r"( r0 ) )
 
 // The same read with the destination also named as an input ("0"), which keeps
-// the variable live around the loop it sits in. MINI1's func_8010C6D0 needs the
+// the variable live around the loop it sits in. MINI1's Ski_DrawTerrainLod4_8010C6D0 needs the
 // register pressure that creates (z pinned in $a2, the height-map base pushed
 // to $s0); the plain form lets z take $v0 and shifts every register after it.
 #define gte_ReadSZ3_io( r0 ) __asm__ volatile ( \
@@ -111,7 +111,7 @@
         : "=r"( r0 ) )
 
 //  Both rtps results at once, with the trailing hazard nop the original carries
-// before the first use (MINI2 func_8010C1C8).
+// before the first use (MINI2 Boxing_DrawParticle_8010C1C8).
 #define gte_ReadSZ3SXY2( r0, r1 ) __asm__ volatile ( \
         "mfc2   %0, $19;"                            \
         "mfc2   %1, $14;"                            \
@@ -145,7 +145,7 @@
 // -------------------------------------------------------------------------
 
 //  Rotation matrix loaded one control register at a time (ctc2 $0-$4): the vendored
-// gte_SetRotMatrix takes a MATRIX * and goes through memory; bns.0C4800 func_80139880
+// gte_SetRotMatrix takes a MATRIX * and goes through memory; bns.0C4800 GalaxyMonkey_SetSpreadRotation_80139880
 // builds the packed words in registers.
 #ifndef gte_ldR11R12
 #define gte_ldR11R12( r0 ) __asm__ volatile ( \
@@ -304,9 +304,9 @@
         : "memory" )
 #endif
 
-//  bns.0C4800: V0 through $t0 with explicit load-delay nops (func_801395F8,
-// func_801397CC -- the original loads with lw/mtc2, not lwc2), IR1-3 read into
-// registers, and IR3/IR1/IR2 written in that order (func_8013A308).
+//  bns.0C4800: V0 through $t0 with explicit load-delay nops (GalaxyMonkey_SpawnEnemyShot3Way_801395F8,
+// GalaxyMonkey_SpawnPlayerShot3Way_801397CC -- the original loads with lw/mtc2, not lwc2), IR1-3 read into
+// registers, and IR3/IR1/IR2 written in that order (GalaxyMonkey_CheckEnemyHits_8013A308).
 #ifndef gte_ldv0_t0
 #define gte_ldv0_t0( r0 ) __asm__ volatile ( \
         "lw     $8, %0;"                      \

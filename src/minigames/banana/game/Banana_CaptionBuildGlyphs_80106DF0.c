@@ -2,7 +2,7 @@
 #include "libgpu.h"
 #include "banana.h"
 
-extern void func_80107810(void *, s32, s32);
+extern void *memset(void *, s32, s32);
 extern void Banana_GlyphFromKrom_80106FA4(BananaCaption *, u16 *, BananaGlyph *);
 extern void LoadImage_80108B18(RECT *, void *);
 extern void DrawSync_8010886C(s32);
@@ -13,7 +13,7 @@ void Banana_CaptionBuildGlyphs_80106DF0(BananaCaption *o) {
     RECT r0;
     s32 i;
 
-    func_80107810(&r0, 0, 8);
+    memset(&r0, 0, 8);
     r0.x = o->vramX;
     r0.y = o->vramY;
     r0.w = 16;

@@ -186,7 +186,7 @@ typedef struct MessageObjEntry {
 // animates and draws it every frame. Aliases kept as they are: D_800BBD14_messageModel = models[0],
 // D_800BBD84_messageModel2 = models[1], D_800BBDF4_messageEntries = entries, D_800BBE59_messageReadState = readState.
 typedef struct MessageObjs {
-    s32 count;              // 0x000 entries in use (max 4, else func_800A37E0(1))
+    s32 count;              // 0x000 entries in use (max 4, else exit(1))
     MessageObjModel models[2]; // 0x004
     MessageObjEntry entries[4]; // 0x0E4
     s32 text;               // 0x144 0x800-byte text buffer (Mem_Smalloc_8008C17C), freed by MessageObj_FreeText_80071614

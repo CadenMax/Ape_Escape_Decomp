@@ -2,7 +2,7 @@
 #include "libgpu.h"
 
 extern u8 D_801164B4_gpuDispEnv[];
-extern void func_8010B510(void *, void *, s32);
+extern void *memcpy(void *, void *, s32);
 extern u32 LibGpu_get_tw_80109D68(RECT *);
 extern u32 LibGpu_get_cs_80109C1C(s16 x, s16 y);
 extern u32 LibGpu_get_ce_80109CB4(s16 x, s16 y);
@@ -11,6 +11,6 @@ extern u32 LibGpu_get_mode_80109BFC(s32 dfe, s32 dtd, s32 tpage);
 
 
 void *GetDispEnv_80109594(void *env) {
-    func_8010B510(env, D_801164B4_gpuDispEnv, 0x14);
+    memcpy(env, D_801164B4_gpuDispEnv, 0x14);
     return env;
 }

@@ -34,14 +34,14 @@ typedef struct ScratchBA20 {
 } ScratchBA20;
 
 extern s32 D_8013C850_savedVramRectCount;
-extern CutRect D_8013C820_savedVramRects[];
-extern CutRect D_8013C810_vramStripRect;
+extern RECT D_8013C820_savedVramRects[];
+extern RECT D_8013C810_vramStripRect;
 extern u8 *D_800EC414_gamePrim;
 
 extern void Model_EmitPrims_800180D8(void *, void *, void *);
-extern void StoreImage(CutRect *, u32 *);
-extern void LoadImage(CutRect *, u32 *);
-extern void SetDrawMove(u8 *, CutRect *, s32, s32);
+extern void StoreImage(RECT *, u32 *);
+extern void LoadImage(RECT *, u32 *);
+extern void SetDrawMove(u8 *, RECT *, s32, s32);
 extern void SetDrawStp(u8 *, s32);
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
@@ -104,14 +104,14 @@ s32 Cutscene_VramRectCount_8013BBFC(void) {
     return 6;
 }
 
-CutRect *Cutscene_GetVramRect_8013BC04(s32 idx) {
+RECT *Cutscene_GetVramRect_8013BC04(s32 idx) {
     return &D_8013C820_savedVramRects[idx];
 }
 
 // No caller: SetDrawMove of the six 64-wide rects D_8013C820_savedVramRects into draw-area columns i * 64 (y = draw offset), then SetDrawStp(1).
 void Cutscene_DrawSavedVramRects_8013BC18(void) {
     u8 *prim;
-    CutRect r;
+    RECT r;
     s32 i;
 
     prim = D_800EC410_game.prim;
@@ -138,7 +138,7 @@ void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
     u8 *p;
     s32 i;
     s32 c;
-    CutRect *tx;
+    RECT *tx;
     s16 xx;
 
     c = (fade & 0xFF) * 2 - 0xFF;

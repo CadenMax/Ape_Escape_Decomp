@@ -19,7 +19,7 @@
 extern s32 D_8013C780_textIdx;
 extern s32 D_8013C784_textCount;
 extern CutTextEntry *D_8013C7C8_textEntries;
-extern CutRect D_8013C770_textClutRect;
+extern RECT D_8013C770_textClutRect;
 extern u16 D_8013C788_savedTextClut[];
 extern s32 D_8013C7D0_cdReadBusy;
 extern s32 D_8013C7E0_cdReadSectors;
@@ -29,8 +29,8 @@ extern s32 D_8013C7EC_savedReadyCallback;
 extern s32 D_8013C7F0_jitterTimer;
 extern u16 D_800AE9D0_rand1;
 
-extern void StoreImage(CutRect *, u16 *);
-extern void LoadImage(CutRect *arg0, u16 *arg1);
+extern void StoreImage(RECT *, u16 *);
+extern void LoadImage(RECT *arg0, u16 *arg1);
 extern void DrawSync(s32 arg0);
 extern s32 Text_WidthUntil_8008DF48(void *s, u16 stop);
 extern void Text_SetPos_8008DE90(s16 x, s16 y);
@@ -54,7 +54,7 @@ void Cutscene_DrawString_8013ADB0(s32 str, s32 color);
 void Cutscene_CdReadCallback_8013AF00(u8 intr);
 
 void Cutscene_LoadText_8013A910(s32 *data) {
-    CutRect r;
+    RECT r;
     u16 clut[32];
     s32 i, j;
     u8 *text;
@@ -94,7 +94,7 @@ void Cutscene_LoadText_8013A910(s32 *data) {
 }
 
 void Cutscene_RestoreTextClut_8013AAE0(void) {
-    CutRect rect;
+    RECT rect;
 
     rect = D_8013C770_textClutRect;
     LoadImage(&rect, D_8013C788_savedTextClut);

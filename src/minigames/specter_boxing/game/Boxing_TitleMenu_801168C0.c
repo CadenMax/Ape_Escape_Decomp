@@ -35,7 +35,7 @@ s16 Boxing_TitleMenu_801168C0(s16 arg) {
         }
     } else {
         if (D_80135D00_frameCount & 0x10) {
-            Boxing_PrintText_80104BA4(&D_8012F094_pressStartText);
+            Boxing_PrintText_80104BA4((s32)&D_8012F094_pressStartText);
         }
 
         if (D_80135D8C_padPressed & 0x860) {

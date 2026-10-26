@@ -52,7 +52,7 @@ typedef struct BoxerFT4 {
     u16 pad3;               // 0x26
 } BoxerFT4;
 
-// A DR_MODE, set up by func_8011C468 (SetDrawMode).
+// A DR_MODE, set up by SetDrawMode.
 typedef struct BoxerDrMode {
     u32 tag;                // 0x0
     u32 code[2];            // 0x4

@@ -83,14 +83,6 @@ typedef struct CutTextEntry {
     u16 count;              // 0x06 byte length; Cutscene_LoadText replaces it with the line count
 } CutTextEntry;
 
-// A VRAM rectangle (the libgpu RECT layout).
-typedef struct CutRect {
-    s16 x;                  // 0x00
-    s16 y;                  // 0x02
-    s16 w;                  // 0x04
-    s16 h;                  // 0x06
-} CutRect;
-
 // One ring point: built as an SVECTOR, read back as a screen xy word.
 typedef union CutRingPt {
     SVECTOR v;

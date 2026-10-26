@@ -15,9 +15,9 @@
 // D_801403AC_loopSoundCount). Each racer points at one or two of them
 // (Ski_AssignLoopSounds_80112214).
 typedef struct SkiLoopSound {
-    s32 camDist;            // 0x00 Ski_Dist2D of the racer's camera-relative x / z (func_8011028C, each draw), -1 when raceFlags & 0x200 and at reset; (camDist >> 6) - 8 sets the volume (Ski_PlayRacerSE_8010EE00, Ski_CollideRacers_801167E8)
+    s32 camDist;            // 0x00 Ski_Dist2D of the racer's camera-relative x / z (Ski_DrawRacer_8011028C, each draw), -1 when raceFlags & 0x200 and at reset; (camDist >> 6) - 8 sets the volume (Ski_PlayRacerSE_8010EE00, Ski_CollideRacers_801167E8)
     s32 prevCamDist;        // 0x04 camDist at the end of the last update; prevCamDist - camDist is added to voice1Pitch (Ski_UpdateRacer_80112690); -1 at reset
-    s16 panAngle;           // 0x08 Atan2 of the camera-relative position (func_8011028C), used as the L/R volume split; 0 at reset
+    s16 panAngle;           // 0x08 Atan2 of the camera-relative position (Ski_DrawRacer_8011028C), used as the L/R volume split; 0 at reset
     s16 voice0Level;                   // 0x0A eased 1/4 toward (|lateral velocity of ski 0| + |ski 1| - 0x3000) >> 5, 0..0x100; scales voice0 volume and lowers voice0Pitch past 0xC0 (Ski_UpdateRacer_80112690)
     s16 mixDist;            // 0x0C (camDist >> 6) - 8, 0 out of range; Ski_MixLoopSE_80112454 takes the 4 smallest non-zero entries
     s16 voice0VolL;         // 0x0E first loop voice: volume scales, left / right (Snd_SetSEVolScale_80134D18); voice0Level times the pan split
@@ -52,7 +52,7 @@ typedef struct SkiRacer {
     u8 pad36[2];
     s32 ySpring;                  // 0x38 follows y through ySpringVel, clamped to y +- 0x2000; y at the start; render record +0x10 = ySpring - y
     s32 ySpringVel;                  // 0x3C the velocity ySpring follows y through; its change drives a rumble; 0 at reset
-    s16 groundSlope0;                  // 0x40 cell-average height minus the height sampled along heading - angleSmooth0, eased 1/8 (groundSlope1: heading - angleSmooth1, groundSlopeAcross: heading + 0x100, sideways); render record +0x24..+0x28 feed the pose (func_8011028C)
+    s16 groundSlope0;                  // 0x40 cell-average height minus the height sampled along heading - angleSmooth0, eased 1/8 (groundSlope1: heading - angleSmooth1, groundSlopeAcross: heading + 0x100, sideways); render record +0x24..+0x28 feed the pose (Ski_DrawRacer_8011028C)
     s16 groundSlope1;              // 0x42
     s16 groundSlopeAcross;              // 0x44
     s16 unk46;              // 0x46 set 0 by Ski_ResetRacer_80111B78; nothing reads it
