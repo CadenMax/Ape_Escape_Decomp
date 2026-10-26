@@ -18,9 +18,9 @@ extern u32 *D_80135D50_hudOt;
 extern u16 D_80135F98_digitTexUv[];
 extern void AddPrim(u32 *, void *);
 
-void Boxing_CountTrainingHit_80110650(s16 arg0) {
-    if (arg0 > D_80135DEE_gaugeTarget) {
-        D_80135DEE_gaugeTarget = arg0;
+void Boxing_CountTrainingHit_80110650(s16 gauge) {
+    if (gauge > D_80135DEE_gaugeTarget) {
+        D_80135DEE_gaugeTarget = gauge;
         D_80135DF2_gaugeHoldTimer = 0x10;
     }
 

@@ -272,9 +272,9 @@ void Anim_BlendFrames_80014FC0(SkinnedModel *anim, s32 frameA, s32 frameB, s32 t
 }
 
 // Anim_FramePtr_80015260 - verified byte-identical
-int *Anim_FramePtr_80015260(void **a0, int i) {
-    unsigned short *p = a0[0];
-    return (int *)a0[6] + (p[2] + 2) * i;
+int *Anim_FramePtr_80015260(void **obj, int i) {
+    unsigned short *p = obj[0];
+    return (int *)obj[6] + (p[2] + 2) * i;
 }
 
 void Anim_BlendFramePtrs_8001528C(SkinnedModel *anim, PackedXYZ *p1, PackedXYZ *p2, s32 t) {
@@ -329,7 +329,7 @@ extern MATRIX D_800E9D20_boneMats[];
 extern MATRIX D_800EC0B0_lightColor;
 extern MATRIX D_800E79A0_lightColorSaved;
 
-void Matrix_Copy_80015F44(void *a0, void *a1);
+void Matrix_Copy_80015F44(void *dst, void *src);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
@@ -609,30 +609,30 @@ void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b) {
 }
 
 // Matrix_Copy_80015F44 - verified byte-identical
-void Matrix_Copy_80015F44(void *a0, void *a1) {
-    s32 *d = a0;
-    s32 *s = a1;
-    s32 v0, v1, a2;
+void Matrix_Copy_80015F44(void *dst, void *src) {
+    s32 *d = dst;
+    s32 *s = src;
+    s32 w0, w1, w2;
 
-    v0 = s[0];
-    v1 = s[1];
-    a2 = s[2];
+    w0 = s[0];
+    w1 = s[1];
+    w2 = s[2];
 
-    d[0] = v0;
-    d[1] = v1;
-    d[2] = a2;
+    d[0] = w0;
+    d[1] = w1;
+    d[2] = w2;
 
-    v0 = s[3];
-    v1 = s[4];
+    w0 = s[3];
+    w1 = s[4];
 
-    d[3] = v0;
-    d[4] = v1;
+    d[3] = w0;
+    d[4] = w1;
 
-    v0 = s[5];
-    v1 = s[6];
-    a2 = s[7];
+    w0 = s[5];
+    w1 = s[6];
+    w2 = s[7];
 
-    d[5] = v0;
-    d[6] = v1;
-    d[7] = a2;
+    d[5] = w0;
+    d[6] = w1;
+    d[7] = w2;
 }

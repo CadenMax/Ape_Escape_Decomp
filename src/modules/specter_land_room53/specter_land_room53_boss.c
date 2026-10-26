@@ -760,7 +760,7 @@ void SpecterLand_Room53Boss_ClearZaps_8013E4D8(void) {
 }
 
 // Called through a cast where the bytes need it: calls that pass s32 where it takes s8.
-void SpecterLand_Room53Boss_SpawnZap_8013E500(SVECTOR *pos, SVECTOR *to, s32 arg2, s8 arg3, s8 arg4) {
+void SpecterLand_Room53Boss_SpawnZap_8013E500(SVECTOR *pos, SVECTOR *to, s32 randomOffset, s8 unk20, s8 unk21) {
     Room53BossZap *p;
     u32 r;
 
@@ -772,10 +772,10 @@ void SpecterLand_Room53Boss_SpawnZap_8013E500(SVECTOR *pos, SVECTOR *to, s32 arg
     r = D_800AE9D0_rand1 * 5 + 1;
     D_800AE9D0_rand1 = r;
     p->seed = (r >> 4) & 0xFF0;
-    p->unk20 = arg3;
-    p->unk21 = arg4;
+    p->unk20 = unk20;
+    p->unk21 = unk21;
 
-    if (arg2 == 0) {
+    if (randomOffset == 0) {
         p->unkC.vx = 0;
         p->unkC.vy = 0;
         p->unkC.vz = 0;

@@ -728,19 +728,20 @@ void ZakoAI_Type56_SatellitesUpdate_8013E4E0(void *boss) {
     }
 }
 
-void ZakoAI_Type56_SatelliteEmerge_8013E650(Zako *boss, s32 arg1) {
+// framesLeft (the boss animation's frames to its end) picks the satellite (/ 5) and is reused for its size (5 - % 5).
+void ZakoAI_Type56_SatelliteEmerge_8013E650(Zako *boss, s32 framesLeft) {
     Type56Satellite *p;
     s32 idx;
     Vec3s pos;
 
-    idx = arg1 / 5;
-    arg1 = 5 - (arg1 % 5);
+    idx = framesLeft / 5;
+    framesLeft = 5 - (framesLeft % 5);
     p = &D_80140A60_satellites[idx];
-    p->size = arg1;
+    p->size = framesLeft;
     p->state = 1;
     ZakoAI_Type56_SatelliteSetAnim_8013D8F0(p, 0);
 
-    if (arg1 == 5) {
+    if (framesLeft == 5) {
         pos.x = p->posX;
         pos.y = p->posY;
         pos.z = p->posZ;

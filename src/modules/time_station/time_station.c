@@ -29,7 +29,7 @@ typedef struct {
 extern s16 D_800EC2F8_playerFloorObj;
 
 extern s32 func_8009800C(void);
-extern int Training_IsDone_800979C0(int a0);
+extern int Training_IsDone_800979C0(int n);
 extern int Save_CountCoins_80084AD4(void);
 extern s32 Save_RaceFlags_80096590(s32);
 

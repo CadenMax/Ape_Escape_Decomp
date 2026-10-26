@@ -982,20 +982,20 @@ void Zako_DropItems_8005218C(Zako *z) {
     }
 }
 
-void Zako_StartKnockback_800522C8(Zako *z, SVECTOR *dir, s32 speed, s16 arg3) {
+void Zako_StartKnockback_800522C8(Zako *z, SVECTOR *dir, s32 speed, s16 angleOrDecel) {
     MATRIX mtx;
 
     switch (z->kbMode) {
     case 4:
         z->velX = 0;
-        z->velY = -((rsin(arg3) * (s16)speed * 2) >> 12);
-        z->velZ = -((rcos(arg3) * (s16)speed * 2) >> 12);
+        z->velY = -((rsin(angleOrDecel) * (s16)speed * 2) >> 12);
+        z->velZ = -((rcos(angleOrDecel) * (s16)speed * 2) >> 12);
         break;
     case 5:
         z->velZ = -speed;
         z->velY = 0;
         z->velX = 0;
-        z->kbSlideDecel = arg3;
+        z->kbSlideDecel = angleOrDecel;
         z->kbSlide = speed * 8;
         break;
     }
@@ -1012,18 +1012,18 @@ void Zako_StartKnockback_800522C8(Zako *z, SVECTOR *dir, s32 speed, s16 arg3) {
 
 void Zako_ApplyKnockback_8005242C(Zako *z, CollisionShape *shape) {
     s16 speed;
-    s16 var_a3;
+    s16 angleOrDecel;
     KnockbackKind *entry;
 
     switch (D_800E7890_zakoCtl.kbMode) {
     case 1:
         speed = D_800E7890_zakoCtl.value1;
-        var_a3 = (D_800E7890_zakoCtl.value2 << 12) / 360;
+        angleOrDecel = (D_800E7890_zakoCtl.value2 << 12) / 360;
         z->kbMode = 4;
         break;
     case 2:
         speed = D_800E7890_zakoCtl.value1;
-        var_a3 = D_800E7890_zakoCtl.value2;
+        angleOrDecel = D_800E7890_zakoCtl.value2;
         z->kbMode = 5;
         break;
     default:
@@ -1044,9 +1044,9 @@ void Zako_ApplyKnockback_8005242C(Zako *z, CollisionShape *shape) {
         if (z->kbMode == 4) {
             entry = &D_800AF410_knockbackTable[z->kbIndex];
             speed = (s8) entry->speed;
-            var_a3 = (entry->angle << 12) / 360;
+            angleOrDecel = (entry->angle << 12) / 360;
         } else {
-            var_a3 = 0x14;
+            angleOrDecel = 0x14;
         }
         break;
     }
@@ -1057,7 +1057,7 @@ void Zako_ApplyKnockback_8005242C(Zako *z, CollisionShape *shape) {
         speed = (speed * (10 - D_800E78AF_zakoWeight - (s8)z->weight)) / 10;
     }
 
-    Zako_StartKnockback_800522C8(z, &shape->dir, speed, var_a3);
+    Zako_StartKnockback_800522C8(z, &shape->dir, speed, angleOrDecel);
 }
 
 s32 Zako_TakeDamage_800525C0(Zako *z, CollisionShape *hit) {

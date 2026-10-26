@@ -1060,7 +1060,7 @@ void ZakoAI_Type44_Update_8013EF7C(Zako *z) {
 void ZakoAI_Type13_StartReturn_8013F0EC(Zako *z) {
     s32 angle;
     s32 shifted;
-    s32 var_v0;
+    s32 biased;
 
     z->state = 4;
     z->anim = 0;
@@ -1068,13 +1068,13 @@ void ZakoAI_Type13_StartReturn_8013F0EC(Zako *z) {
     z->flags.w = z->flags.w & 0xFF3FFFFF;
     angle = Math_AngleXZ_80046360(z->homeX - z->posX, z->homeZ - z->posZ);
     shifted = angle + 0x1000;
-    var_v0 = shifted;
+    biased = shifted;
 
     if (shifted < 0) {
-        var_v0 = angle + 0x1FFF;
+        biased = angle + 0x1FFF;
     }
 
-    z->orbitAngle = shifted - ((var_v0 >> 12) << 12);
+    z->orbitAngle = shifted - ((biased >> 12) << 12);
 }
 
 void ZakoAI_Type13_StartAttack_8013F178(Zako *z) {
@@ -1242,8 +1242,8 @@ void ZakoAI_Type13_Update_8013F460(Zako *z) {
 
 // ---- Zako type 0x12 -------------------------------------------------------
 
-void ZakoAI_Type12_Spark_8013F7F8(Zako *z, s32 arg1) {
-    if (arg1 != 0) {
+void ZakoAI_Type12_Spark_8013F7F8(Zako *z, s32 useModel12) {
+    if (useModel12 != 0) {
         Zako_SetTypeModel_80052058(z, 0x12);
     } else {
         Zako_SetTypeModel_80052058(z, 0xA7);

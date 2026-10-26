@@ -136,7 +136,7 @@ extern void Items_SpawnRoom_80083540(void);
 extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
 extern void RCCar_Remove_8009954C(void);
 extern void SetFarColor(u8 arg0, u8 arg1, u8 arg2);
-extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 arg3);
+extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
 extern void RotMatrixY(s32, MATRIX *);
 extern void printf(u8 *);
 extern void exit(s32);

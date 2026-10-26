@@ -80,7 +80,7 @@ typedef struct Vehicle {
     s16 savedZ;             // 0x7C   callback returns there
     s16 pad7E;
     SVECTOR savedDir;       // 0x80 spawn facing, restored into dir by the tank's reset callback
-    s32 kind;               // 0x88 1 or 2 (Vehicle_Place_8009B658 arg0; sets D_800F51E0_gadgets.vehicleFlags bit 4 / 8)
+    s32 kind;               // 0x88 1 or 2 (Vehicle_Place_8009B658 kind; sets D_800F51E0_gadgets.vehicleFlags bit 4 / 8)
     union {                 // per kind (runtime: experiments/runtime/evidence/exp-r15-V0-*.json.gz)
         struct {            // kind 1, the tank
             u8 cannonReload;        // 0x8C game frames since the last shell, +1 a frame (u8, wraps at 256); R3 fires

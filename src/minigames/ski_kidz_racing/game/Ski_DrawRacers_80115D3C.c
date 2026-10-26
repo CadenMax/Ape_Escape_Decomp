@@ -29,7 +29,7 @@ extern void AddPrim(u32 *, void *);
 // and 1 in split screen), and it calls Ski_DrawRacer once for each of the racerCount racers.
 // A racer's render record, 0x34 bytes (D_80173980_racerRender), filled each frame and
 // drawn by Ski_DrawRacer_8011028C; only the position is read here.
-void Ski_DrawRacers_80115D3C(s32 arg0, s16 view) {
+void Ski_DrawRacers_80115D3C(s32 unused, s16 view) {
     s16 i;
     s16 id;
     s16 x;

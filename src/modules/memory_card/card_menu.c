@@ -264,7 +264,7 @@ int CardMenu_TotalMonkeyCount_80137424(void);
 s16 CardMenu_MenuUpdate_80137454(void);
 s32 CardMenu_RunFileScreen_8013758C(s32 caller);
 s32 CardMenu_FormatNumber_80137C9C(s16 value, u8 *buf);
-s32 CardMenu_StartCheck_80137DC0(s32 arg0);
+s32 CardMenu_StartCheck_80137DC0(s32 keepState);
 s32 CardMenu_FileScreenUpdate_80137E34(void);
 s32 CardMenu_FileScreenStep_80137E64(void);
 void CardMenu_CardThread_801382B4(void);
@@ -1192,7 +1192,7 @@ s32 CardMenu_FormatNumber_80137C9C(s16 value, u8 *buf) {
     return 0;
 }
 
-s32 CardMenu_StartCheck_80137DC0(s32 arg0) {
+s32 CardMenu_StartCheck_80137DC0(s32 keepState) {
     s32 request;
 
     Card_Request_80010000(8, 0);
@@ -1201,7 +1201,7 @@ s32 CardMenu_StartCheck_80137DC0(s32 arg0) {
     D_800E3940_card.retries = 0;
     D_800E3940_card.status = 1;
 
-    if (arg0 == 0) {
+    if (keepState == 0) {
         D_8013AF7E_state = 0;
         request = 0;
     } else {

@@ -109,7 +109,7 @@ extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
 extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
-s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, Vec3s *pos, s32 side, s32 arg3);
+s32 GreatWall_ExtendPairHit_8013FC68(s16 targetScale, Vec3s *pos, s32 side, s32 scale);
 s32 GreatWall_RaiseTiltApply_8014019C(Mechanism *self);
 s32 GreatWall_CountGrowApply_801404B0(RoomObj *obj, Mechanism *ctl);
 
@@ -1049,7 +1049,7 @@ s32 Mechanism_CarriedHazardInit_8013F1C0(Mechanism *self) {
 //   unkE (carrierStartY): the carrier's y copied at init and never updated; every frame Update adds carrier y - this to the object and its model
 //   unk10 (carrierStartZ): the carrier's z copied at init and never updated; every frame Update adds carrier z - this to the object and its model
 //   unk14 (loopSE): Sound_PlayLooped handle for SE 0xB2
-s32 Mechanism_CarriedHazardUpdate_8013F240(Mechanism *self, s32 arg1) {
+s32 Mechanism_CarriedHazardUpdate_8013F240(Mechanism *self, s32 unused) {
     Vec6 box;
     RoomObj *objs;
     RoomObj *obj;
@@ -1363,15 +1363,15 @@ s32 Mechanism_ExtendPairUpdate_8013F8FC(MechanismList *c) {
 
 // ---- Great Wall -----------------------------------------------------------
 
-s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, Vec3s *pos, s32 side, s32 arg3) {
+s32 GreatWall_ExtendPairHit_8013FC68(s16 targetScale, Vec3s *pos, s32 side, s32 scale) {
     s32 half;
     s32 zpos;
     s16 ypos;
     CollisionShape *shape;
     SVECTOR rot;
 
-    if (arg3 != 0x100 && arg0 == 0x1000) {
-        half = arg3 / 8;
+    if (scale != 0x100 && targetScale == 0x1000) {
+        half = scale / 8;
         zpos = pos->z + side * half;
 
         if ((pos->x - 0x300) < D_800EC2A0_player.posX && D_800EC2A0_player.posX < (pos->x + 0x300)) {

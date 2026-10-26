@@ -55,9 +55,9 @@ typedef struct SndSeq {
     u8 pad14[4];
     s32 stopped;            // 0x18 1 after a stop (Snd_StopOrPauseSeq_800A2C4C); pause/resume refuse to restart it
     u8 pad1C;
-    u8 seProg;              // 0x1D SE program (Snd_StartSE_8009EA20 arg1)
+    u8 seProg;              // 0x1D SE program (Snd_StartSE_8009EA20 prog)
     u8 pad1E;
-    u8 seKey;               // 0x1F SE key within the program (Snd_StartSE_8009EA20 arg2)
+    u8 seKey;               // 0x1F SE key within the program (Snd_StartSE_8009EA20 key)
     u8 bank;                // 0x20 index into the bank table D_800E1240_sndBanks
     u8 toneLo;              // 0x21 first tone tried for a note on (Snd_EvNoteOn_8009C85C)
     u8 pad22;
@@ -390,8 +390,8 @@ extern s32 Sound_GetVolume_8008658C(struct VolumeOut *out);
 extern s32 Sound_Shutdown_80087334(void);
 extern s32 Sound_PlaySEAt_80087AF8(s32 se, Vec3u *pos);
 extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
-extern s32 Sound_ScaleSEVolume_80087C7C(s16 arg0, s16 handle, s16 num, s16 den);
-extern s32 Sound_SetSEPitch_80087D00(s32 arg0, s16 handle, s16 pitch);
+extern s32 Sound_ScaleSEVolume_80087C7C(s16 unused, s16 handle, s16 num, s16 den);
+extern s32 Sound_SetSEPitch_80087D00(s32 unused, s16 handle, s16 pitch);
 extern s32 Sound_SetStereo_80087D3C(s16 stereo);
 extern s16 Sound_FindLoopHandle_80088358(s16 sound);
 extern s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 rangeOrMonkey, void *posPtr);

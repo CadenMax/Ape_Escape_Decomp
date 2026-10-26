@@ -700,10 +700,10 @@ s32 Pad_StickToDpad_800140D8(s32 buttons) {
 }
 
 // Unused_CompareToPlusMinus_80014140 - verified byte-identical
-// Returns (a1 < -a0) + 2 * (a1 < a0); no callers.
-int Unused_CompareToPlusMinus_80014140(int a0, int a1) {
-    int v0 = (a1 < -a0);
-    if (a1 < a0) v0 += 2;
+// Returns (value < -limit) + 2 * (value < limit); no callers.
+int Unused_CompareToPlusMinus_80014140(int limit, int value) {
+    int v0 = (value < -limit);
+    if (value < limit) v0 += 2;
     return v0;
 }
 

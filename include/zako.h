@@ -269,7 +269,7 @@ extern void Zako_MoveTowardHome_80055694(Zako *z, s32 speed, s32 flag);
 extern s32 Zako_MoveToPoint_80055738(Zako *z, s16 x, s16 y, s16 zPos, s32 speed);
 extern s32 Zako_WalkToXZ_80055AC0(Zako *z, s32 targetX, s32 targetZ, s32 step);
 extern void Zako_SetRandomDir_80055D48(Zako *z, s16 speed, s16 turnFlag);
-extern int Zako_Wander_80055DE0(struct Actor *actor, int arg1, int arg2);
+extern int Zako_Wander_80055DE0(struct Actor *actor, s16 speed, s16 turnFlag);
 extern s16 Zako_AnimPhaseWave_80056030(Zako *z, s16 a, s16 b, s32 offset);
 extern void Zako_RunFromPlayer_80056148(Zako *z, s16 speed);
 extern void Zako_OrbitPoint_80056258(Zako *z, s16 cx, s16 cz, s16 radius, s16 step);

@@ -3,7 +3,7 @@
 
 extern u8 *D_80135D84_anims;
 
-extern void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5);
+extern void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 facing, s32 fallAngle);
 extern void Boxing_UpdateBodyPoints_8010B960(Boxer *);
 
 static __inline__ s32 seq_step(Boxer *o) {

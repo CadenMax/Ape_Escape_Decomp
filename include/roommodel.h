@@ -175,7 +175,7 @@ extern void Anim_DecodeFrame_80014D90(SkinnedModel *anim);
 extern void Anim_SampleTable_80014E54(struct AnimModel *anim);
 extern void Anim_SampleEntry_80014F10(SkinnedModel *anim, struct MonkeyAnim *e);
 extern void Anim_BlendFrames_80014FC0(SkinnedModel *anim, s32 frameA, s32 frameB, s32 t);
-extern int *Anim_FramePtr_80015260(void **a0, int i);
+extern int *Anim_FramePtr_80015260(void **obj, int i);
 extern void Anim_BlendFramePtrs_8001528C(SkinnedModel *anim, PackedXYZ *p1, PackedXYZ *p2, s32 t);
 extern void Model_GetRootTrans_800154FC(SkinnedModel *mdl, Bytes8 *out);
 extern void Model_BuildBoneMats_80015524(SkinnedModel *mdl, s32 flags);

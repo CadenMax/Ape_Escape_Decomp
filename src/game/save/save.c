@@ -165,7 +165,7 @@ s32 Save_PackHeader_80095E24(void);
 s32 Stage_FirstRoom_8009772C(s32 idx);
 s32 Stage_IsTimed_80097758(void);
 s32 Training_Pending_8009789C(s32 id);
-int Training_IsDone_800979C0(int a0);
+int Training_IsDone_800979C0(int n);
 StageMonkeyStates *Room_MonkeyStates_80097F68(s32 room, s32 *out);
 s32 Save_CompletionScore_8009824C(CardSlotScore *save);
 
@@ -538,8 +538,8 @@ s32 Save_SetEraBriefed_800965BC(s32 index) {
  return 0;
 }
 
-s32 Save_EraBriefed_800965F4(s32 arg0) {
-    return ((u32)D_800DFEB8_briefedEras >> Room_Kind_80010CA4(arg0)) & 1;
+s32 Save_EraBriefed_800965F4(s32 room) {
+    return ((u32)D_800DFEB8_briefedEras >> Room_Kind_80010CA4(room)) & 1;
 }
 
 // Sets bit `n` of D_800DFEBC_seenCutscenes and copies the word to the save record (CardSlot.seenCutscenes,
@@ -551,8 +551,8 @@ s32 Save_MarkCutsceneSeen_80096620(s32 n) {
 }
 
 // Bit `n` of D_800DFEBC_seenCutscenes (Results_Main_80136208 tests 1 and 4).
-s32 Save_CutsceneSeen_80096648(s32 arg0) {
-    return ((u32)D_800DFEBC_seenCutscenes >> arg0) & 1;
+s32 Save_CutsceneSeen_80096648(s32 n) {
+    return ((u32)D_800DFEBC_seenCutscenes >> n) & 1;
 }
 
 // Clear status of `level` (D_800DFD30_stageStatus, CLEAR_STATUS_* in game.h): 2 shows "All Clear" in the
@@ -1025,9 +1025,9 @@ s32 Training_Complete_80097900(void) {
     return 0;
 }
 
-int Training_IsDone_800979C0(int a0) {
+int Training_IsDone_800979C0(int n) {
     unsigned int t = 1u;
-    t <<= a0;
+    t <<= n;
     t &= D_800DFE8C_trainingDone;
     return t != 0;
 }

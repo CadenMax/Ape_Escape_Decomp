@@ -7,11 +7,11 @@ extern void setRC2wait(s32);
 extern s32 _padClrIntSio0(void);
 
 // Psy-Q LIBPAD padmain.obj internal, a variant of main's LIBPAD_PADMAIN_794 (0.87 op match; 50 vs 60 instructions): port transfer step.
-void LibPad_execIntState_80112894(s32 arg0) {
+void LibPad_execIntState_80112894(s32 port) {
     s32 r;
     
 
-    r = D_80118C84_padIntFunc[D_80118C44_padSioState++](arg0);
+    r = D_80118C84_padIntFunc[D_80118C44_padSioState++](port);
     if (r >= 0) {
         if (D_80118C44_padSioState != 0) {
             setRC2wait(0x3C);

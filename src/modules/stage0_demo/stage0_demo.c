@@ -29,8 +29,8 @@ extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
 
-s32 Stage0Demo_Run_801361D0(s32 arg0);
-s32 Stage0Demo_Update_80136350(s32 arg0);
+s32 Stage0Demo_Run_801361D0(s32 number);
+s32 Stage0Demo_Update_80136350(s32 number);
 
 // Game mode 7 (bns.00C800). Unused: nothing sets mode 7. Runs Stage0Demo_Run(0), which draws "STAGE0 Demo (0)" /
 // "Push Start" until Start, then goes to mode 9 (level select). Checked in PCSX-Redux.
@@ -80,8 +80,8 @@ s32 Stage0Demo_LoadRoom0_80136038(void) {
     return 0;
 }
 
-// Clears the screen, then each frame runs Stage0Demo_Update(arg0) until it returns < 0.
-s32 Stage0Demo_Run_801361D0(s32 arg0) {
+// Clears the screen, then each frame runs Stage0Demo_Update(number) until it returns < 0.
+s32 Stage0Demo_Run_801361D0(s32 number) {
     Bytes8 rect;
     s32 idx;
 
@@ -99,7 +99,7 @@ s32 Stage0Demo_Run_801361D0(s32 arg0) {
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
 
-        if (Stage0Demo_Update_80136350(arg0) < 0) {
+        if (Stage0Demo_Update_80136350(number) < 0) {
             break;
         }
 
@@ -115,11 +115,11 @@ s32 Stage0Demo_Run_801361D0(s32 arg0) {
     return 0;
 }
 
-// Draws "STAGE0 Demo (arg0)" and "Push Start" with DebugText (blank unless debugText is on). Start plays SE 2
+// Draws "STAGE0 Demo (number)" and "Push Start" with DebugText (blank unless debugText is on). Start plays SE 2
 // and returns -1 (exit); otherwise 0.
-s32 Stage0Demo_Update_80136350(s32 arg0) {
+s32 Stage0Demo_Update_80136350(s32 number) {
     DebugText_SetPos_8008C4A0(0x82, 0x46);
-    DebugText_Printf_8008C7D0((s8 *)D_801363E8_strStage0Demo, arg0);
+    DebugText_Printf_8008C7D0((s8 *)D_801363E8_strStage0Demo, number);
     DebugText_SetPos_8008C4A0(0x82, 0xD2);
     DebugText_Printf_8008C7D0((s8 *)D_801363FC_strPushStart);
 

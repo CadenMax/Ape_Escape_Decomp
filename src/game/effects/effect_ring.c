@@ -268,9 +268,9 @@ void Effect_SpawnRingsStep_80070190(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 b
 }
 
 // Effect_SpawnRingsStep_80070190 with step 6: spawns n copies of a ring template. Composite effect command 0x32 (Effect_SpawnFrom) and the rest of its 152 call sites in 82 files.
-void Effect_SpawnRings_800702E4(SVECTOR *a0, RingEffect *a1, s32 a2, s32 a3, SVECTOR *a4)
+void Effect_SpawnRings_800702E4(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 base, SVECTOR *rot)
 {
-    Effect_SpawnRingsStep_80070190(a0, a1, a2, a3, 6, a4);
+    Effect_SpawnRingsStep_80070190(pos, tmpl, n, base, 6, rot);
 }
 
 void Effect_SpawnChunks_80070310(SVECTOR *pos, ChunkParams *prm) {

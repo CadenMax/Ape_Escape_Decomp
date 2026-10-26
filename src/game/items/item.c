@@ -551,7 +551,7 @@ void Items_Update_80083D88(void) {
 void Items_Draw_8008442C(void) {
     Vec3s pos;
     s32 sxy;
-    s32 sp1C;
+    s32 ignored;
     Item *e;
     Item *q;
     s32 max;
@@ -579,7 +579,7 @@ void Items_Draw_8008442C(void) {
 
         SetRotMatrix(&D_800E7980_viewMatrix);
         SetTransMatrix(&D_800E7980_viewMatrix);
-        depth = RotTransPers(&e->x, &sxy, &sp1C, &sp1C);
+        depth = RotTransPers(&e->x, &sxy, &ignored, &ignored);
         if (depth > max || depth <= 0) {
             continue;
         }

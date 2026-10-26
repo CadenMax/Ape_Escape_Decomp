@@ -57,7 +57,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     s16 czm;
     s16 l;
     s16 l2;
-    s16 a0;
+    s16 ang2;
     u16 da;
     s16 ra;
     s16 rs;
@@ -186,14 +186,14 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     } while (0);
 
     if (type < 5 || (type >= 7 && type != 9)) {
-        a0 = -Ski_Atan2_8011DD7C(x2 - px, z2 - pz) + 0x800;
-        da = -Ski_Atan2_8011DD7C(x2 + ww - px, z2 + wd - pz) + 0x800 - a0;
+        ang2 = -Ski_Atan2_8011DD7C(x2 - px, z2 - pz) + 0x800;
+        da = -Ski_Atan2_8011DD7C(x2 + ww - px, z2 + wd - pz) + 0x800 - ang2;
         ra = da & 0xFFF;
-        m = (ang - a0) & 0xFFF;
+        m = (ang - ang2) & 0xFFF;
 
         if (da & 0x800) {
             ra = (da & 0xFFF) ^ 0xFFF;
-            m = ((ang - a0) & 0xFFF) ^ 0xFFF;
+            m = ((ang - ang2) & 0xFFF) ^ 0xFFF;
         }
 
         if (ra == 0) {
@@ -210,14 +210,14 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         ex = x2 + ww * m / (ra * 4);
         ez = z2 + wd * m / (ra * 4);
     } else {
-        a0 = -Ski_Atan2_8011DD7C(x2 - px, z2 - pz) + 0x800;
-        da = -Ski_Atan2_8011DD7C(x2 + ww - px, z2 + wd - pz) + 0x800 - a0;
+        ang2 = -Ski_Atan2_8011DD7C(x2 - px, z2 - pz) + 0x800;
+        da = -Ski_Atan2_8011DD7C(x2 + ww - px, z2 + wd - pz) + 0x800 - ang2;
         ra = da & 0xFFF;
-        m = (ang - a0) & 0xFFF;
+        m = (ang - ang2) & 0xFFF;
 
         if (da & 0x800) {
             ra = (da & 0xFFF) ^ 0xFFF;
-            m = ((ang - a0) & 0xFFF) ^ 0xFFF;
+            m = ((ang - ang2) & 0xFFF) ^ 0xFFF;
         }
 
         if (ra == 0) {

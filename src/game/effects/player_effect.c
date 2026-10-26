@@ -761,21 +761,21 @@ void Player_UpdateHurtEffect_8006C394(void) {
 // 2-step jump burst: emitter D_800B1F54_twoStepJumpRing moving with Spike plus two each of effects 4 and 3, all 0x50 above his position (posY - 0x50). Called by PlayerCond_TwoStepJumpPressed when it fires.
 void Player_TwoStepJumpBurst_8006C5EC(void) {
     SVECTOR pos;
-    SVECTOR sp20;
+    SVECTOR vec;
     SVECTOR move;
     s32 i;
 
-    memset(&sp20, 0, 8);
-    sp20.vx = D_800EC2A0_player.posX;
-    sp20.vy = D_800EC2A0_player.posY - 0x50;
-    sp20.vz = D_800EC2A0_player.posZ;
-    pos = sp20;
+    memset(&vec, 0, 8);
+    vec.vx = D_800EC2A0_player.posX;
+    vec.vy = D_800EC2A0_player.posY - 0x50;
+    vec.vz = D_800EC2A0_player.posZ;
+    pos = vec;
     memset(&move, 0, 8);
     move.vx = D_800EC2A0_player.moveX;
     move.vy = D_800EC2A0_player.moveY;
     move.vz = D_800EC2A0_player.moveZ;
-    sp20 = move;
-    Effect_SpawnRings_800702E4(&pos, (RingEffect *)D_800B1F54_twoStepJumpRing, 1, 0, &sp20);
+    vec = move;
+    Effect_SpawnRings_800702E4(&pos, (RingEffect *)D_800B1F54_twoStepJumpRing, 1, 0, &vec);
     i = 0;
     do {
         Effect_Spawn_80069918(4, &pos);
@@ -982,7 +982,7 @@ void Player_GadgetSwitchGlow_8006CE40(void) {
 }
 
 // Ring D_800B1D08_ringTemplate1 and effect 0x116 at Spike's body point D_800B4E48_playerBodyPoint. Only caller Player_SetPush (state 6, pushed).
-void Player_PushEffect_8006CEFC(s32 a0, s32 a1, s32 a2) {
+void Player_PushEffect_8006CEFC(s32 unused0, s32 unused1, s32 unused2) {
     Effect_SpawnRings_800702E4(&D_800B4E48_playerBodyPoint, &D_800B1D08_ringTemplate1, 1, 0, (SVECTOR *)&D_800EC300_playerDir);
     Effect_Spawn_80069918(0x116, &D_800B4E48_playerBodyPoint);
 }

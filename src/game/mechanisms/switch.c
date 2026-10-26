@@ -24,7 +24,7 @@ s32 Mechanism_EnableChain_80090310(Mechanism *e);
 s32 Mechanism_BoxOccupied_80090834(s32 checkMonkeys, RoomObj *obj);
 int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
 s32 CaughtTrigger_Update_80090E74(Mechanism *trig);
-s32 Mechanism_SwapModel_80090F34(s16 model, s16 mesh, s16 arg2, s16 arg3);
+s32 Mechanism_SwapModel_80090F34(s16 model, s16 mesh, s16 guard1, s16 guard2);
 extern s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode);
 extern void func_801414A0(Mechanism *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
@@ -628,9 +628,9 @@ s32 CaughtTrigger_Update_80090E74(Mechanism *trig) {
     return 0;
 }
 
-// arg2 and arg3 are only guards: the model is bound when both (and model) are >= 0.
-s32 Mechanism_SwapModel_80090F34(s16 model, s16 mesh, s16 arg2, s16 arg3) {
-    if (arg2 >= 0 && arg3 >= 0 && model >= 0) {
+// guard1 and guard2 are only guards: the model is bound when both (and model) are >= 0.
+s32 Mechanism_SwapModel_80090F34(s16 model, s16 mesh, s16 guard1, s16 guard2) {
+    if (guard1 >= 0 && guard2 >= 0 && model >= 0) {
         RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[model], mesh);
     }
 

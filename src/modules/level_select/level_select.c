@@ -238,14 +238,14 @@ int LevelSelect_ClearScreen_80136000(void)
 s32 LevelSelect_Main_8013606C(void) {
     MATRIX m;
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
-    SVECTOR sp30;
-    SVECTOR sp38;
-    SVECTOR sp40;
-    Unk16 sp48;
-    SVECTOR sp58;
-    SVECTOR sp60;
-    SVECTOR sp68;
-    SVECTOR sp70;
+    SVECTOR stackPad;
+    SVECTOR pos;
+    SVECTOR rot;
+    Unk16 unusedCopy;
+    SVECTOR target;
+    SVECTOR eye;
+    SVECTOR target2;
+    SVECTOR eye2;
     s32 sz0;
     s32 sz1;
     s32 speed;
@@ -269,15 +269,15 @@ s32 LevelSelect_Main_8013606C(void) {
     LineG2 *l;
     u32 *ot;
     u32 r;
-    Sprt *spA;
+    Sprt *sprt;
     s32 w2;
     s32 h2;
     PolyFT4 *p2;
     u32 *ot3;
     u32 *ot2;
 
-    // sp48 is never read, but the original performs this copy; needed for the byte match
-    sp48 = D_801389B8;
+    // unusedCopy is never read, but the original performs this copy; needed for the byte match
+    unusedCopy = D_801389B8;
     Mem_Init_8008C0FC();
     LevelSelect_ClearScreen_80136000();
     D_80139CD0_textCursor.clut = 0x3F63;
@@ -352,13 +352,13 @@ s32 LevelSelect_Main_8013606C(void) {
 
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
-        sp58.vy = 0;
-        sp58.vx = 0;
-        sp58.vz = 0xA40;
-        sp60.vz = 0;
-        sp60.vx = 0;
-        sp60.vy = 0;
-        LevelSelect_LookAt_8013853C(&sp60, &sp58);
+        target.vy = 0;
+        target.vx = 0;
+        target.vz = 0xA40;
+        eye.vz = 0;
+        eye.vx = 0;
+        eye.vy = 0;
+        LevelSelect_LookAt_8013853C(&eye, &target);
 
         if (D_80139BBC_menuState != 1) {
             Vram_AnimateTextures_80069258();
@@ -370,18 +370,18 @@ s32 LevelSelect_Main_8013606C(void) {
             RoomModel_Project_8001610C((RoomModel *)models, &m, (s32 *)&D_800E7DC0_projVerts);
             Model_DrawFlags7_8001A434(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF], &D_800E7DC0_projVerts, (RoomModel *)models);
             SetGeomScreen(0x520);
-            sp38.vx = -0x2EE;
-            sp38.vy = -0x1CC;
-            sp38.vz = 0x1EA0;
-            sp40.vx = 0;
-            sp40.vy = ang;
-            sp40.vz = 0;
-            LevelSelect_DrawModel_801376F0(&sp38, &sp40, (Model *)&models[8], 0x1000);
-            sp38.vx = -0x2EE;
-            sp38.vy = -0x1CC;
-            sp38.vz = 0x1EA0;
-            sp40.vx = 0;
-            sp40.vy = 0;
+            pos.vx = -0x2EE;
+            pos.vy = -0x1CC;
+            pos.vz = 0x1EA0;
+            rot.vx = 0;
+            rot.vy = ang;
+            rot.vz = 0;
+            LevelSelect_DrawModel_801376F0(&pos, &rot, (Model *)&models[8], 0x1000);
+            pos.vx = -0x2EE;
+            pos.vy = -0x1CC;
+            pos.vz = 0x1EA0;
+            rot.vx = 0;
+            rot.vy = 0;
 
             if (D_80139BB4_slideX == 0) {
                 speed = Math_StepToward_800463C4(speed, 0x10, 0x20);
@@ -391,65 +391,65 @@ s32 LevelSelect_Main_8013606C(void) {
                 ang += speed;
             }
 
-            sp40.vz = ang;
-            LevelSelect_DrawModel_801376F0(&sp38, &sp40, (Model *)&models[7], 0x1000);
-            sp38.vx = -0x2EE;
-            sp38.vy = -0x1CC;
-            sp38.vz = 0x1EA0;
-            sp40.vx = ang * 2;
-            sp40.vy = ang * 3;
-            sp40.vz = ang;
-            ((void (*)(SVECTOR *, SVECTOR *, void *, s32))LevelSelect_DrawEnvMapModel_80137848)(&sp38, &sp40, &models[2], 0x1000);
-            sp38.vx = 0x2EE;
-            sp38.vy = -0x230;
-            sp38.vz = 0x1EA0;
-            sp40.vx = 0;
-            sp40.vy = -ang;
-            sp40.vz = 0;
-            LevelSelect_DrawModel_801376F0(&sp38, &sp40, (Model *)&models[5], 0x1000);
-            sp38.vx = 0x2EE;
-            sp38.vy = -0x168;
-            sp38.vz = 0x1EA0;
-            sp40.vx = 0;
-            sp40.vy = -ang;
-            sp40.vz = 0;
-            LevelSelect_DrawModel_801376F0(&sp38, &sp40, (Model *)&models[6], 0x1000);
-            sp38.vx = 0x2EE;
-            sp38.vy = -0x1CC;
-            sp38.vz = 0x1EA0;
-            sp40.vx = 0;
-            sp40.vy = ang;
-            sp40.vz = 0;
-            LevelSelect_DrawModel_801376F0(&sp38, &sp40, (Model *)&models[4], 0x1000);
+            rot.vz = ang;
+            LevelSelect_DrawModel_801376F0(&pos, &rot, (Model *)&models[7], 0x1000);
+            pos.vx = -0x2EE;
+            pos.vy = -0x1CC;
+            pos.vz = 0x1EA0;
+            rot.vx = ang * 2;
+            rot.vy = ang * 3;
+            rot.vz = ang;
+            ((void (*)(SVECTOR *, SVECTOR *, void *, s32))LevelSelect_DrawEnvMapModel_80137848)(&pos, &rot, &models[2], 0x1000);
+            pos.vx = 0x2EE;
+            pos.vy = -0x230;
+            pos.vz = 0x1EA0;
+            rot.vx = 0;
+            rot.vy = -ang;
+            rot.vz = 0;
+            LevelSelect_DrawModel_801376F0(&pos, &rot, (Model *)&models[5], 0x1000);
+            pos.vx = 0x2EE;
+            pos.vy = -0x168;
+            pos.vz = 0x1EA0;
+            rot.vx = 0;
+            rot.vy = -ang;
+            rot.vz = 0;
+            LevelSelect_DrawModel_801376F0(&pos, &rot, (Model *)&models[6], 0x1000);
+            pos.vx = 0x2EE;
+            pos.vy = -0x1CC;
+            pos.vz = 0x1EA0;
+            rot.vx = 0;
+            rot.vy = ang;
+            rot.vz = 0;
+            LevelSelect_DrawModel_801376F0(&pos, &rot, (Model *)&models[4], 0x1000);
             SetGeomScreen(0xA4);
 
             if (D_80139BAC_selStage == 0 && D_80139BA4_selEra != 0 && D_80139BA4_selEra != 9) {
-                sp38.vx = -0x60C;
-                sp38.vy = 0x320;
-                sp38.vz = (rcos((&D_800EC410_game)->frame << 4) >> 4) + 0x800;
-                sp40.vx = 0;
-                sp40.vy = 0x800;
-                sp40.vz = 0;
-                LevelSelect_DrawModel_801376F0(&sp38, &sp40, (Model *)&models[1], 0x1000);
+                pos.vx = -0x60C;
+                pos.vy = 0x320;
+                pos.vz = (rcos((&D_800EC410_game)->frame << 4) >> 4) + 0x800;
+                rot.vx = 0;
+                rot.vy = 0x800;
+                rot.vz = 0;
+                LevelSelect_DrawModel_801376F0(&pos, &rot, (Model *)&models[1], 0x1000);
             }
 
             if (D_80139BAC_selStage == D_801398F4_eraStages[D_80139BA4_selEra].pairs[0].unk0 - 1 && D_80139BA4_selEra < 10 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra + 1, 0)) {
-                sp38.vx = 0x60C;
-                sp38.vy = 0x320;
-                sp38.vz = (rcos((&D_800EC410_game)->frame << 4) >> 4) + 0x800;
-                sp40.vx = 0;
-                sp40.vy = 0;
-                sp40.vz = 0;
-                LevelSelect_DrawModel_801376F0(&sp38, &sp40, (Model *)&models[1], 0x1000);
+                pos.vx = 0x60C;
+                pos.vy = 0x320;
+                pos.vz = (rcos((&D_800EC410_game)->frame << 4) >> 4) + 0x800;
+                rot.vx = 0;
+                rot.vy = 0;
+                rot.vz = 0;
+                LevelSelect_DrawModel_801376F0(&pos, &rot, (Model *)&models[1], 0x1000);
             }
 
-            sp68.vy = 0;
-            sp68.vx = 0;
-            sp68.vz = 0xA40;
-            sp70.vz = 0;
-            sp70.vx = 0;
-            sp70.vy = fp;
-            LevelSelect_LookAt_8013853C(&sp70, &sp68);
+            target2.vy = 0;
+            target2.vx = 0;
+            target2.vz = 0xA40;
+            eye2.vz = 0;
+            eye2.vx = 0;
+            eye2.vy = fp;
+            LevelSelect_LookAt_8013853C(&eye2, &target2);
 
             if (D_80139BA4_selEra == 7 && D_80139BAC_selStage == 2) {
                 if (fp < -0x577) {
@@ -478,39 +478,39 @@ s32 LevelSelect_Main_8013606C(void) {
             }
 
             for (i = 0; i < D_801398F4_eraStages[D_80139BA4_selEra].pairs[0].unk0; i++) {
-                sp38.vx = D_80139BB4_slideX + (rsin(D_80139BB0_selStageAngle + (i << 9)) >> 1);
-                sp38.vy = (rcos(D_80139BB0_selStageAngle + (i << 9)) >> 2) - 0x12C;
-                sp38.vz = 0xED8 - (rcos(D_80139BB0_selStageAngle + (i << 9)) >> 1);
-                sp40.vx = 0x80;
-                sp40.vy = -(u16)(&D_800EC410_game)->frame * 8;
-                sp40.vz = 0;
-                LevelSelect_DrawStageModel_8013759C(&sp38, &sp40, (Model *)&mp[i], LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, i) ? 0x1000 : 0x200);
+                pos.vx = D_80139BB4_slideX + (rsin(D_80139BB0_selStageAngle + (i << 9)) >> 1);
+                pos.vy = (rcos(D_80139BB0_selStageAngle + (i << 9)) >> 2) - 0x12C;
+                pos.vz = 0xED8 - (rcos(D_80139BB0_selStageAngle + (i << 9)) >> 1);
+                rot.vx = 0x80;
+                rot.vy = -(u16)(&D_800EC410_game)->frame * 8;
+                rot.vz = 0;
+                LevelSelect_DrawStageModel_8013759C(&pos, &rot, (Model *)&mp[i], LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, i) ? 0x1000 : 0x200);
                 k = ((s32 (*)(s32, s32))LevelSelect_ClearStatus_801383C8)(D_80139BA4_selEra, i);
                 if (k == 1 || (k == 2 && (((&D_800EC410_game)->frame / 15) & 1))) {
                     p = D_800EC410_game.prim;
-                    sp38.vz = 0;
-                    sp38.vx = 0;
-                    sp38.vy = -0x400;
+                    pos.vz = 0;
+                    pos.vx = 0;
+                    pos.vy = -0x400;
                     ot2 = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-                    gte_ldv0(&sp38);
+                    gte_ldv0(&pos);
                     gte_rtps();
                     setlen(p, 9);
                     p->code = 0x2D;
-                    gte_stsxy(&sp38);
+                    gte_stsxy(&pos);
                     gte_stsz(&sz0);
 
                     switch (k) {
                     case 1:
                         w = 0xE6A0 / sz0;
                         h = 0x6680 / sz0;
-                        p->x0 = sp38.vx - w;
-                        p->y0 = sp38.vy;
-                        p->x1 = sp38.vx + w;
-                        p->y1 = sp38.vy;
-                        p->x2 = sp38.vx - w;
-                        p->y2 = sp38.vy + h;
-                        p->x3 = sp38.vx + w;
-                        p->y3 = sp38.vy + h;
+                        p->x0 = pos.vx - w;
+                        p->y0 = pos.vy;
+                        p->x1 = pos.vx + w;
+                        p->y1 = pos.vy;
+                        p->x2 = pos.vx - w;
+                        p->y2 = pos.vy + h;
+                        p->x3 = pos.vx + w;
+                        p->y3 = pos.vy + h;
                         p->uv1 = 0x47;
                         p->uv2 = 0xF00;
                         p->uv3 = 0xF47;
@@ -520,14 +520,14 @@ s32 LevelSelect_Main_8013606C(void) {
                     case 2:
                         w = 0xE6A0 / sz0;
                         h = 0x6680 / sz0;
-                        p->x0 = sp38.vx - w;
-                        p->y0 = sp38.vy;
-                        p->x1 = sp38.vx + w;
-                        p->y1 = sp38.vy;
-                        p->x2 = sp38.vx - w;
-                        p->y2 = sp38.vy + h;
-                        p->x3 = sp38.vx + w;
-                        p->y3 = sp38.vy + h;
+                        p->x0 = pos.vx - w;
+                        p->y0 = pos.vy;
+                        p->x1 = pos.vx + w;
+                        p->y1 = pos.vy;
+                        p->x2 = pos.vx - w;
+                        p->y2 = pos.vy + h;
+                        p->x3 = pos.vx + w;
+                        p->y3 = pos.vy + h;
                         p->uv0 = 0x1000;
                         p->uv1 = 0x1047;
                         p->uv2 = 0x1F00;
@@ -544,26 +544,26 @@ s32 LevelSelect_Main_8013606C(void) {
 
                 if (LevelSelect_AllCoins_80138444(D_80139BA4_selEra, i)) {
                     p2 = D_800EC410_game.prim;
-                    sp38.vz = 0;
-                    sp38.vx = 0;
-                    sp38.vy = -0x200;
+                    pos.vz = 0;
+                    pos.vx = 0;
+                    pos.vy = -0x200;
                     ot3 = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-                    gte_ldv0(&sp38);
+                    gte_ldv0(&pos);
                     gte_rtps();
                     setlen(p2, 9);
                     p2->code = 0x2D;
-                    gte_stsxy(&sp38);
+                    gte_stsxy(&pos);
                     gte_stsz(&sz1);
                     w2 = 0x6BA0 / sz1;
                     h2 = 0xC2C0 / sz1;
-                    p2->x0 = sp38.vx - w2;
-                    p2->y0 = sp38.vy;
-                    p2->x1 = sp38.vx + w2;
-                    p2->y1 = sp38.vy;
-                    p2->x2 = sp38.vx - w2;
-                    p2->y2 = sp38.vy + h2;
-                    p2->x3 = sp38.vx + w2;
-                    p2->y3 = sp38.vy + h2;
+                    p2->x0 = pos.vx - w2;
+                    p2->y0 = pos.vy;
+                    p2->x1 = pos.vx + w2;
+                    p2->y1 = pos.vy;
+                    p2->x2 = pos.vx - w2;
+                    p2->y2 = pos.vy + h2;
+                    p2->x3 = pos.vx + w2;
+                    p2->y3 = pos.vy + h2;
                     p2->uv0 = 0x6080;
                     p2->uv1 = 0x60A0;
                     p2->uv2 = 0x7F80;
@@ -624,32 +624,32 @@ s32 LevelSelect_Main_8013606C(void) {
                 break;
             }
 
-            spA = D_800EC410_game.prim;
-            spA->mode = 0xE1000207;
-            setlen(spA, 5);
-            spA->code = 0x65;
-            spA->x = 0xCA;
-            spA->y = 0xB4;
-            spA->u = 0x80;
-            spA->v = (((&D_800EC410_game)->frame >> 2) % 3 << 6) + 0x40;
-            spA->w = 0x80;
-            spA->h = 0x40;
-            spA->clut = 0x7F27;
-            addPrim24MM(D_800EC410_game.ot, spA);
-            spA++;
-            spA->mode = 0xE1000219;
-            spA->x = 0xBC;
-            spA->v = 0xC0;
-            spA->w = 0xC0;
-            setlen(spA, 5);
-            spA->code = 0x65;
-            spA->y = 0xB4;
-            spA->u = 0;
-            spA->h = 0x40;
-            spA->clut = 0x7F67;
-            addPrim24MM(D_800EC410_game.ot, spA);
-            spA++;
-            D_800EC410_game.prim = spA;
+            sprt = D_800EC410_game.prim;
+            sprt->mode = 0xE1000207;
+            setlen(sprt, 5);
+            sprt->code = 0x65;
+            sprt->x = 0xCA;
+            sprt->y = 0xB4;
+            sprt->u = 0x80;
+            sprt->v = (((&D_800EC410_game)->frame >> 2) % 3 << 6) + 0x40;
+            sprt->w = 0x80;
+            sprt->h = 0x40;
+            sprt->clut = 0x7F27;
+            addPrim24MM(D_800EC410_game.ot, sprt);
+            sprt++;
+            sprt->mode = 0xE1000219;
+            sprt->x = 0xBC;
+            sprt->v = 0xC0;
+            sprt->w = 0xC0;
+            setlen(sprt, 5);
+            sprt->code = 0x65;
+            sprt->y = 0xB4;
+            sprt->u = 0;
+            sprt->h = 0x40;
+            sprt->clut = 0x7F67;
+            addPrim24MM(D_800EC410_game.ot, sprt);
+            sprt++;
+            D_800EC410_game.prim = sprt;
             res = Room_Stage_80010CC0(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[D_801398F4_eraStages[D_80139BA4_selEra].pairs[D_80139BAC_selStage].firstRoom]);
             Stage_GetInfo_80097DEC(res, (void *)0x1F800000);
             D_800F4410_gameHi.bestTime = *(s32 *)0x1F800000;

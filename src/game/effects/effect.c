@@ -204,12 +204,12 @@ void Effect_Spawn_80069918(s32 id, void *pos) {
     Effect_SpawnFrom_8006974C(id, pos, &D_800B183C_effectScripts, (s16 **)&D_800B1908_effectComposites);
 }
 
-void Effect_SpawnXYZ_80069944(int a0, s16 a1, s16 a2, s16 a3) {
+void Effect_SpawnXYZ_80069944(int id, s16 x, s16 y, s16 z) {
     Vec3s local;
-    local.x = a1;
-    local.y = a2;
-    local.z = a3;
-    Effect_SpawnFrom_8006974C(a0, &local, &D_800B183C_effectScripts, (s16 **)&D_800B1908_effectComposites);
+    local.x = x;
+    local.y = y;
+    local.z = z;
+    Effect_SpawnFrom_8006974C(id, &local, &D_800B183C_effectScripts, (s16 **)&D_800B1908_effectComposites);
 }
 
 #define scr (sp.p)

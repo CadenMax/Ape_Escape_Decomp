@@ -415,7 +415,7 @@ s32 Credits_Update_80136730(void) {
     s32 c;
     s32 x;
     s32 m;
-    u32 a2;
+    u32 shade;
 
     Credits_UpdateParticles_80136E7C();
     Credits_DrawMesh_801376EC();
@@ -523,7 +523,7 @@ s32 Credits_Update_80136730(void) {
             p++;
         }
     } else {
-        a2 = (t4 << 3) ^ 0x7F;
+        shade = (t4 << 3) ^ 0x7F;
         m = 2;
 
         if (D_801380C0_creditsState.nextPicture == 1) {
@@ -534,8 +534,8 @@ s32 Credits_Update_80136730(void) {
             t6 ^= 1;
             setlen(p, 5);
             p->mode = (*(u16 *)((u8 *)D_80137988_pictureTpages + k) & 0x9FF) | 0xE1000200;
-            p->code = (a2 << 16) | (a2 << 8) | a2 | 0x66000000;
-            a2 ^= 0x7F;
+            p->code = (shade << 16) | (shade << 8) | shade | 0x66000000;
+            shade ^= 0x7F;
             p->xy = 0x7000B0;
             p->wh = 0x8000C0;
             m--;

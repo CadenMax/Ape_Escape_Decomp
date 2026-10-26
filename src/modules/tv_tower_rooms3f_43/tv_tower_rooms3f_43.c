@@ -1667,7 +1667,7 @@ void ZakoAI_Type42_LoadParts_8013FD8C(Zako *z) {
 }
 
 void ZakoAI_Type42_EmergeEffect_8013FE00(Zako *z, s32 phase) {
-    SVECTOR sp18;
+    SVECTOR spawnPos;
     SVECTOR pos;
 
     if ((D_800EC410_game.frame & 3) == 0) {
@@ -1675,9 +1675,9 @@ void ZakoAI_Type42_EmergeEffect_8013FE00(Zako *z, s32 phase) {
         pos.vx = z->homeX;
         pos.vy = z->homeY;
         pos.vz = z->homeZ;
-        sp18 = pos;
-        Effect_SpawnRings_800702E4(&sp18, (RingEffect *)&D_80144418_emergeRings[phase * 0xA8], 1, 0, 0);
-        Effect_SpawnRings_800702E4(&sp18, (RingEffect *)&D_80144418_emergeRings[phase * 0xA8 + 0x54], 1, 0, 0);
+        spawnPos = pos;
+        Effect_SpawnRings_800702E4(&spawnPos, (RingEffect *)&D_80144418_emergeRings[phase * 0xA8], 1, 0, 0);
+        Effect_SpawnRings_800702E4(&spawnPos, (RingEffect *)&D_80144418_emergeRings[phase * 0xA8 + 0x54], 1, 0, 0);
     }
 }
 
@@ -1800,7 +1800,7 @@ void ZakoAI_Type42_HandleSignal_8014020C(Zako *z) {
 // SVECTOR fields as ZakoAI_Type42_TakeHit_80140298 uses them:
 //   pad (w)
 s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
-    SVECTOR sp18;
+    SVECTOR spawnPos;
     SVECTOR pos;
     s32 life;
     s32 left;
@@ -1811,9 +1811,9 @@ s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
         pos.vx = self->posX;
         pos.vy = self->posY;
         pos.vz = self->posZ;
-        sp18 = pos;
-        Effect_Spawn_80069918(5, &sp18);
-        Effect_Spawn_80069918(0x108, &sp18);
+        spawnPos = pos;
+        Effect_Spawn_80069918(5, &spawnPos);
+        Effect_Spawn_80069918(0x108, &spawnPos);
         life = self->life;
         self->status = 0;
 
@@ -2338,15 +2338,15 @@ void ZakoAI_Type12_Spark_8014173C(Zako *e, s32 mode) {
     }
 }
 
-s32 ZakoAI_Type12_ShouldChase_80141840(Zako *z, s32 arg1) {
+s32 ZakoAI_Type12_ShouldChase_80141840(Zako *z, s32 bySight) {
     u32 ret;
     u32 pastGate;
-    u8 temp_s2;
+    u8 pastGateByte;
 
     pastGate = (D_800EC2C8_playerPosY < D_80144850_type12HeightGate) ^ 1;
-    temp_s2 = pastGate;
+    pastGateByte = pastGate;
 
-    if (arg1 != 0) {
+    if (bySight != 0) {
         ret = 0;
 
         if (Zako_SeesPlayerFromHome_80056694(z, 0x5A, 0xB50) != 0) {
@@ -2359,7 +2359,7 @@ s32 ZakoAI_Type12_ShouldChase_80141840(Zako *z, s32 arg1) {
     ret = 0;
 
     if (Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->areaRadius) == 0) {
-        ret = ret < temp_s2;
+        ret = ret < pastGateByte;
     }
 
     return ret;
@@ -2706,10 +2706,10 @@ s32 Mechanism_ShellShardsUpdate_80142200(void) {
 
 // ---- TV Tower -------------------------------------------------------------
 
-void TVTower_TankShellImpact_8014263C(s32 pos, s32 arg1) {
+void TVTower_TankShellImpact_8014263C(s32 pos, s32 rot) {
     TVTower_AddShards_80142080((u16 *)pos, 0x20);
-    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[0], 1, 0, (SVECTOR *)arg1);
-    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[8], 1, 0, (SVECTOR *)arg1);
+    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[0], 1, 0, (SVECTOR *)rot);
+    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[8], 1, 0, (SVECTOR *)rot);
 }
 
 // ---- Mechanisms -----------------------------------------------------------

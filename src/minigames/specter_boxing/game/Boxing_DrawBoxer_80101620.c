@@ -51,7 +51,7 @@ extern void ApplyMatrixLV(MATRIX *, SVECTOR *, VECTOR *);
 extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
 extern void AddPrim(s32, void *);
 
-void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, u16 useAltHead) {
+void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 view, u16 useAltHead) {
     s32 buf[0x200];
     MATRIX m;
     s32 pr[2];
@@ -82,7 +82,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
     s16 x, y;
     s16 tx;
 
-    which = arg4;
+    which = view;
 
     if (o->altHeadIndex == 0) {
         useAltHead = 0;

@@ -163,7 +163,7 @@ typedef struct Boxer {
     s16 animFrame;          // 0x3B4
     u8 pad3B6[2];
     u16 *animScript;        // 0x3B8 animation script (Boxing_StartAnimScript_8010A3CC)
-    s16 altHeadIndex;           // 0x3BC set by animScript command 0x80xx; nonzero = 1-based index into D_80135D24_altBoneVerts of alternate vertices that Boxing_DrawBoxer_80101620 draws for bone 2 (the head) when its arg5 is set
+    s16 altHeadIndex;           // 0x3BC set by animScript command 0x80xx; nonzero = 1-based index into D_80135D24_altBoneVerts of alternate vertices that Boxing_DrawBoxer_80101620 draws for bone 2 (the head) when its useAltHead is set
     u8 pad3BE[2];
     BoxerFT4 shadow[2][8];  // 0x3C0 [buffer][viewport * 4 + foot * 2 + half]
     BoxerDrMode shadowMode[2][4]; // 0x640 [buffer][viewport * 2 + foot]

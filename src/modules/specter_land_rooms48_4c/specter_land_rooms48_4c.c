@@ -129,7 +129,7 @@ extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void ApplyMatrix();
 
 void ZakoAI_Type60_UpdateDebris_8013F618(void);
-s32 SpecterLand_RideGetNode_8013FA8C(void **outNode, void **arg1);
+s32 SpecterLand_RideGetNode_8013FA8C(void **outNode, void **outUnk32);
 s32 SpecterLand_RideStep_80140430(RoomObj *o);
 s32 SpecterLand_RideFall_801408CC(RoomObj *self);
 // Called through a cast where the bytes need it: calls that pass 1 argument.
@@ -847,11 +847,11 @@ void ZakoAI_Type0F_Update_8013EA6C(Zako *obj) {
 
 // ---- Zako type 0x18 -------------------------------------------------------
 
-void ZakoAI_Type18_EmergeEffect_8013ECA8(Zako *z, s32 arg1) {
+void ZakoAI_Type18_EmergeEffect_8013ECA8(Zako *z, s32 step) {
     SVECTOR pos;
 
     pos.vx = z->posX;
-    pos.vy = (z->posY - arg1 * 11) - 0xC8;
+    pos.vy = (z->posY - step * 11) - 0xC8;
     pos.vz = z->posZ;
     Effect_Spawn_80069918(0x2D, &pos);
 }
@@ -901,12 +901,12 @@ void ZakoAI_Type18_CheckRange_8013EE30(Zako *z, Zako *parent) {
     }
 }
 
-void ZakoAI_Type18_Fly_8013EEF4(Zako *z, s32 arg1, s32 arg2) {
-    if ((z->flags.h[1] & 1) == arg1) {
+void ZakoAI_Type18_Fly_8013EEF4(Zako *z, s32 rampFlag, s32 chase) {
+    if ((z->flags.h[1] & 1) == rampFlag) {
         Zako_StepSpeedRamp_80056DE4(z, 0x32, 0xA, 0);
     }
 
-    if (arg2 != 0) {
+    if (chase != 0) {
         Zako_WalkToXZ_80055AC0(z, (s16)D_800EC2A0_player.posX, (s16)D_800EC2A0_player.posZ, ((u16)z->unkA8 << 0x10) >> 0x13);
         z->velY = (D_800EC2A0_player.posY - z->posY) >> 2;
     } else {
@@ -1193,7 +1193,7 @@ void ZakoAI_Type60_Update_8013F894(Zako *z) {
 
 // ---- Specter Land ---------------------------------------------------------
 
-s32 SpecterLand_RideGetNode_8013FA8C(void **outNode, void **arg1) {
+s32 SpecterLand_RideGetNode_8013FA8C(void **outNode, void **outUnk32) {
     RoomObj *obj;
     s16 idx;
 
@@ -1208,7 +1208,7 @@ s32 SpecterLand_RideGetNode_8013FA8C(void **outNode, void **arg1) {
     }
 
     *outNode = &D_800EC410_game.pathNodes[idx];
-    *arg1 = &obj->unk32;
+    *outUnk32 = &obj->unk32;
     return 1;
 }
 

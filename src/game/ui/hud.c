@@ -1004,7 +1004,7 @@ void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame) {
 // Counter of Game.energyChips (Item_Collect items 3/5 add 1/5), ticking up one per 3 frames from D_800F4E70_hudPanels.chipPending with SE 0x7A, plus the spinning model D_800F4DE0_itemModel15; returns 1 after 0x5B frames. Hud_DrawChipCounter_80095A04, Pause_Run.
 s32 Hud_DrawChipCount_8005FDA0(void) {
     SVECTOR pos;
-    SVECTOR sp18;
+    SVECTOR drawRot;
     SVECTOR rot;
     VECTOR scale;
     s32 timer;
@@ -1059,9 +1059,9 @@ s32 Hud_DrawChipCount_8005FDA0(void) {
     memset(&rot, 0, 8);
     *(s32 *)0x1F8003C8 = 2;
     rot.vy = D_800EC410_game.frame << 5;
-    sp18 = rot;
+    drawRot = rot;
     scale = D_800A5AF0_itemCountModelScale;
-    Model_DrawScreen_800207D4((struct GadgetModel *)D_800F4DE0_itemModel15, &pos, &sp18, &scale);
+    Model_DrawScreen_800207D4((struct GadgetModel *)D_800F4DE0_itemModel15, &pos, &drawRot, &scale);
     D_800F4E70_hudPanels.chipTimer = timer;
     return 0;
 }

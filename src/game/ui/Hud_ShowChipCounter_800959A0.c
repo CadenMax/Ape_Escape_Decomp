@@ -3,13 +3,13 @@
 
 extern HudPanels D_800F4E70_hudPanels;
 
-s32 Hud_ShowChipCounter_800959A0(s32 arg0) {
+s32 Hud_ShowChipCounter_800959A0(s32 restart) {
     s32 timer;
 
     D_800F4E70_hudPanels.flags |= 1;
     timer = D_800F4E70_hudPanels.chipTimer;
 
-    if (arg0 != 0) {
+    if (restart != 0) {
         D_800F4E70_hudPanels.chipTimer = 0x4B;
         return 0;
     }

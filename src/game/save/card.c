@@ -64,7 +64,7 @@ extern void MemCardClose(void);
 extern void MemCardInit(int a0);
 extern void MemCardStart(void);
 
-s32 Card_Request_80010000(s32 op, s32 arg1) {
+s32 Card_Request_80010000(s32 op, s32 unused) {
     s32 info;
     s32 info2;
 

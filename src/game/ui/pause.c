@@ -389,7 +389,7 @@ signed char Pause_GetState_8007F634(void)
 // Draws face-button i of the pause ring (model D_800F4D60_itemModel7[n], greyed when
 // Pause_ButtonEnabled is 0) at (x, y) from the screen centre; Pause_Run calls it
 // four times per frame in ring states 1-3, passing its OT as well (unused).
-u8 *Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, u8 *prim, u32 *ot) {
+u8 *Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 mode, u8 *prim, u32 *ot) {
     ScratchDrawMode *scr = (ScratchDrawMode *)0x1F800000;
     Vec3s pos;
     Vec3s rot;
@@ -398,7 +398,7 @@ u8 *Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, u8 *prim, 
     s32 temp2;
     s32 temp3;
 
-    if (arg3 >= 0) {
+    if (mode >= 0) {
         rot.x = rcos(D_800EC410_game.frame << 6) >> 4;
         rot.y = rsin(D_800EC410_game.frame << 6) >> 4;
         rot.z = 0;
@@ -416,7 +416,7 @@ u8 *Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, u8 *prim, 
         scale[2] = temp;
         // fallthrough
     case 3:
-        if (arg3 == -1) {
+        if (mode == -1) {
             temp2 = D_800BF036_pauseTimer * 0x600;
         } else {
             temp2 = 0x1000 - (D_800BF036_pauseTimer << 8);

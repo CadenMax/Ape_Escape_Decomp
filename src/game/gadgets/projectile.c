@@ -118,9 +118,9 @@ void Projectile_SetTrail_80084C44(Projectile *p, s32 trail) {
     p->trailLength = D_800B2A10_trailStyles[trail].length;
 }
 
-void Projectile_SetLife_80084C88(char *a0, char a1)
+void Projectile_SetLife_80084C88(char *proj, char life)
 {
-    a0[2] = a1;
+    proj[2] = life;
 }
 
 void Projectile_End_80084C90(Projectile *p, s32 reason) {

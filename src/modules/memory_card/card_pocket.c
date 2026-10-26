@@ -187,11 +187,11 @@ s32 CardMenu_PocketOnDownloadNoCard_8013DA9C(void);
 s32 CardMenu_PocketOnTransferNoCard_8013DB68(void);
 s32 CardMenu_PocketOnDownloading_8013DC10(void);
 // Called through a cast where the bytes need it: calls that pass no arguments.
-s32 CardMenu_PocketOnDownloadConfirm_8013DC98(Unk8013E034 *arg0);
+s32 CardMenu_PocketOnDownloadConfirm_8013DC98(Unk8013E034 *unused);
 s32 CardMenu_PocketOnLoading_8013DE10(void);
 s32 CardMenu_PocketOnLoadDone_8013DED4(void);
 // Called through a cast where the bytes need it: calls that pass no arguments.
-s32 CardMenu_PocketOnFormat_8013DF60(Unk8013E034 *arg0);
+s32 CardMenu_PocketOnFormat_8013DF60(Unk8013E034 *unused);
 s32 CardMenu_PocketCheckType_8013E0B8(void);
 s32 CardMenu_PocketAppRunning_8013E134(void);
 s32 CardMenu_PocketShowTransfer_8013E1A8(s32 reset);
@@ -378,7 +378,7 @@ s32 CardMenu_PocketRunTransfer_8013CB50(void) {
     return 0;
 }
 
-s32 CardMenu_PocketSetState_8013CD3C(s32 state, s32 arg1) {
+s32 CardMenu_PocketSetState_8013CD3C(s32 state, s32 keepCounts) {
     s32 i;
     s32 *p;
     s32 *q;
@@ -453,7 +453,7 @@ s32 CardMenu_PocketSetState_8013CD3C(s32 state, s32 arg1) {
         p[6] = q[6];
         break;
     case 29:
-        if (arg1 == 0) {
+        if (keepCounts == 0) {
             q = D_800E1A50_cardFilePocketCounts;
             D_8013F614_counts[6] = q[6];
             D_8013F614_counts[7] = q[0];
@@ -935,7 +935,7 @@ s32 CardMenu_PocketOnDownloading_8013DC10(void) {
     return 0;
 }
 
-s32 CardMenu_PocketOnDownloadConfirm_8013DC98(Unk8013E034 *arg0) {
+s32 CardMenu_PocketOnDownloadConfirm_8013DC98(Unk8013E034 *unused) {
     switch ((s16)(D_800E3940_card.status + 8)) {
     case 8:
         if (D_8013F2C0_downloadConfirmed == 0) break;
@@ -1048,7 +1048,7 @@ s32 CardMenu_PocketOnLoadDone_8013DED4(void) {
     return 0;
 }
 
-s32 CardMenu_PocketOnFormat_8013DF60(Unk8013E034 *arg0) {
+s32 CardMenu_PocketOnFormat_8013DF60(Unk8013E034 *unused) {
     D_8013F2BC_pocketFormatDelay = D_8013F2BC_pocketFormatDelay + 1;
     if (D_8013F2BC_pocketFormatDelay < 3) {
         return 0;

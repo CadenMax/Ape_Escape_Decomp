@@ -1828,15 +1828,15 @@ void ZakoAI_Type3E_Update_801407F8(Zako *z) {
 
 // ---- Zako type 0x2E -------------------------------------------------------
 
-// Update calls this with z alone, so the divisor arg1 is whatever a1 holds at the call
+// Update calls this with z alone, so divisor is whatever a1 holds at the call
 // Called through a cast where the bytes need it: calls that pass 1 argument.
-void ZakoAI_Type2E_SpawnTrail_80140A70(Zako *z, s32 arg1) {
+void ZakoAI_Type2E_SpawnTrail_80140A70(Zako *z, s32 divisor) {
     SVECTOR pos;
     s32 dx;
     s32 dz;
 
-    dx = ((z->dir.vx * 25) >> 9) / arg1;
-    dz = ((z->dir.vz * 25) >> 9) / arg1;
+    dx = ((z->dir.vx * 25) >> 9) / divisor;
+    dz = ((z->dir.vz * 25) >> 9) / divisor;
 
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     pos.vx = z->posX - dx + (((D_800AE9D0_rand1 >> 8) - 0x80) / 2);

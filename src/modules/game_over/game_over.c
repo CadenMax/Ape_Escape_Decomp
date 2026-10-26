@@ -235,7 +235,7 @@ void GameOver_LookAt_80136000(SVECTOR *a, SVECTOR *b) {
 }
 
 u8 *GameOver_NthString_801361D8(u8 *strs, s32 n) {
-    s32 var_v0;
+    s32 more;
     s32 count;
     u8 *p;
 
@@ -248,9 +248,9 @@ u8 *GameOver_NthString_801361D8(u8 *strs, s32 n) {
                 count += 1;
             }
 
-            var_v0 = count < n;
+            more = count < n;
             p += 1;
-        } while (var_v0 != 0);
+        } while (more != 0);
     }
 
     return p;

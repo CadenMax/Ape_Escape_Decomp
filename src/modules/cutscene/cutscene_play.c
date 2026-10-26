@@ -150,19 +150,19 @@ extern void ClearImage(RECT *rect, s32 r, s32 g, s32 b);
 void Cutscene_StreamStart_8013644C(s32 pos, s32 mode);
 s32 Cutscene_SetupScene_80136684(s32 *mode, s32 sceneId);
 s32 Cutscene_LoadSceneFiles_80136898(s32 sceneId);
-void Cutscene_EndScene_80136A38(s32 arg0);
+void Cutscene_EndScene_80136A38(s32 reason);
 void Cutscene_InitDisplay_80136C2C(void);
 s32 Cutscene_StreamNext_80136E68(s32 addr, s32 header);
 void Cutscene_SetXAChannel_80136ED0(u8 value);
 void Cutscene_FadeInBars_80136F08(void);
-void Cutscene_FadeOut_80137050(s32 arg0);
+void Cutscene_FadeOut_80137050(s32 reason);
 void Cutscene_SetLetterboxClip_801378D8(void);
-void Cutscene_EndInGame_80137950(s32 arg0, u8 *savedFlags);
+void Cutscene_EndInGame_80137950(s32 unused, u8 *savedFlags);
 void Cutscene_ClearScreens_80137AC4(void);
 
 // ---- Story scenes ---------------------------------------------------------
 
-void Cutscene_StreamInit_80136000(void *arg0, s32 nSectors) {
+void Cutscene_StreamInit_80136000(void *unused, s32 nSectors) {
     s32 count;
 
     count = nSectors;
@@ -445,7 +445,9 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 sceneId) {
     return 0;
 }
 
-void Cutscene_EndScene_80136A38(s32 arg0) {
+// reason is the caller's exit path: 0 the scene reached its end frame or end marker (the only case that plays
+// cutscene 6's XA), 1 a button press or a failed stream read, 2 no first frame; Cutscene_FadeOut gets it too.
+void Cutscene_EndScene_80136A38(s32 reason) {
     CdlLOC a;
     CdlLOC b;
     s32 base;
@@ -453,7 +455,7 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
 
     StUnSetRing();
 
-    if (D_800EC410_game.cutscene == 6 && arg0 == 0) {
+    if (D_800EC410_game.cutscene == 6 && reason == 0) {
         base = CdPosToInt(&D_8013C1C0_end3StrPos);
         a.minute = 0;
         a.second = 0x25;
@@ -477,7 +479,7 @@ void Cutscene_EndScene_80136A38(s32 arg0) {
     while (CdControl(9, 0, 0) == 0) {
     }
 
-    Cutscene_FadeOut_80137050(arg0);
+    Cutscene_FadeOut_80137050(reason);
     Cutscene_FreeObjects_80139E2C();
     Mem_Sfree_8008C144(D_8013C218_ringBuf);
     D_8013C218_ringBuf = 0;
@@ -611,7 +613,7 @@ void Cutscene_FadeInBars_80136F08(void) {
     }
 }
 
-void Cutscene_FadeOut_80137050(s32 arg0) {
+void Cutscene_FadeOut_80137050(s32 reason) {
     CVECTOR col;
     RECT r;
     s32 n;
@@ -620,7 +622,7 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
     if ((D_8013C4F4_scene->hdr.flags.w >> 3) & 1) {
         n = 0x100;
     } else {
-        n = (arg0 != 0) << 8;
+        n = (reason != 0) << 8;
     }
 
     switch (D_8013C4F4_scene->fadeType) {
@@ -867,7 +869,7 @@ void Cutscene_SetLetterboxClip_801378D8(void) {
     p[1].draw.ofs[1] = 0x100;
 }
 
-void Cutscene_EndInGame_80137950(s32 arg0, u8 *savedFlags) {
+void Cutscene_EndInGame_80137950(s32 unused, u8 *savedFlags) {
     s32 i;
     RoomModel *e;
     RoomModelHdr *p;

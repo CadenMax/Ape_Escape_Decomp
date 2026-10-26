@@ -4037,7 +4037,7 @@ REST:
 
 // HowTo calls it with no arguments; neither parameter is read.
 // Called through a cast where the bytes need it: calls that pass no arguments.
-void GalaxyMonkey_HowToPlaceEnemies_8013D8F0(Entity *arg0, s32 arg1) {
+void GalaxyMonkey_HowToPlaceEnemies_8013D8F0(Entity *unused0, s32 unused1) {
     D_8013FEA0_enemyTemplates[0].posX = 0x600;
     D_8013FEA0_enemyTemplates[0].posY = -0x300;
     D_8013FEA0_enemyTemplates[1].posX = 0x780;

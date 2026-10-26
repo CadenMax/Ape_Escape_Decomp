@@ -248,7 +248,7 @@ extern void Camera_CallVehicleHook_8004B5B0(int idx, int arg, VehicleCamFn *tbl)
 extern void Camera_FollowBoat_8004B61C(CameraActor *cam);
 
 // src/game/camera/camera_hook.c
-extern void Camera_CallMotionHook_8004D8A0(s32 a0, s32 index);
+extern void Camera_CallMotionHook_8004D8A0(s32 cam, s32 index);
 
 // src/game/camera/camera_script.c
 extern void Camera_GetAimPoint_8004B914(CameraActor *cam, s32 mode, SVECTOR *out);

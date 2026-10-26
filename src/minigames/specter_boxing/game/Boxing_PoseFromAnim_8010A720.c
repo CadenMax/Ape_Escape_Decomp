@@ -18,7 +18,7 @@ extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void MulMatrix(MATRIX *, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 
-void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5) {
+void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 facing, s32 fallAngle) {
     MATRIX mt;
     MATRIX m3;
     MATRIX m1;
@@ -40,10 +40,10 @@ void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5)
 
     sv.vx = 0;
     sv.vz = 0;
-    sv.vy = a4 + a5;
+    sv.vy = facing + fallAngle;
     RotMatrix(&sv, &m1);
     sv.vx = 0;
-    sv.vy = a4;
+    sv.vy = facing;
     sv.vz = 0;
     RotMatrix(&sv, &m2);
     o->bodyMat = m1;

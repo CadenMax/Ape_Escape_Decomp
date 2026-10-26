@@ -1610,8 +1610,8 @@ void Results_DrawSwirl_80138E74(void) {
 // Sets the model-hide bits (ctl+0x48), the XA track (ctl+0x4C; D_80139BBC_xaTrack in race mode 0x19) and the time-attack loop animation (ctl+0x50) for this results screen.
 void Results_SelectVoiceAndRank_80138F8C(void) {
     s16 *p;
-    s32 a3;
-    s32 a1;
+    s32 bestTimeRank;
+    s32 clockRank;
 
     D_80139B70_scriptCtl.u.results.hideModels = 0;
     D_80139B70_scriptCtl.xaTrack = 0;
@@ -1644,8 +1644,8 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
     case 0x14:
         // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         p = TimeAttack_RankTimes_80097F40(Room_Stage_80010CC0(D_800EC410_game.room));
-        a3 = 0;
-        a1 = 0;
+        bestTimeRank = 0;
+        clockRank = 0;
 
         if (p[0] < (u32)D_800EC410_game.stageClock) {
             D_80139B70_scriptCtl.resultLoopAnim = 4;
@@ -1655,30 +1655,30 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
             }
         } else {
             if (p[0] >= (u32)D_800EC410_game.bestTime) {
-                a3 = 1;
+                bestTimeRank = 1;
 
                 if (p[1] >= (u32)D_800EC410_game.bestTime) {
-                    a3 = 2;
+                    bestTimeRank = 2;
 
                     if (p[2] >= (u32)D_800EC410_game.bestTime) {
-                        a3 = 3;
+                        bestTimeRank = 3;
                     }
                 }
             }
 
             if (p[0] >= (u32)D_800EC410_game.stageClock) {
-                a1 = 1;
+                clockRank = 1;
 
                 if (p[1] >= (u32)D_800EC410_game.stageClock) {
-                    a1 = 2;
+                    clockRank = 2;
 
                     if (p[2] >= (u32)D_800EC410_game.stageClock) {
-                        a1 = 3;
+                        clockRank = 3;
                     }
                 }
             }
 
-            if (a3 >= a1) {
+            if (bestTimeRank >= clockRank) {
                 if ((u32)D_800EC410_game.stageClock < D_800EC410_game.bestTime) {
                     if (!(D_80139B70_scriptCtl.u.results.hideModels & 2)) {
                         D_80139B70_scriptCtl.xaTrack = 0x24;
@@ -1690,7 +1690,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
                     D_80139B70_scriptCtl.resultLoopAnim = 8;
                 }
             } else {
-                switch (a1) {
+                switch (clockRank) {
                 case 1:
                     D_80139B70_scriptCtl.xaTrack = 0x21;
                     D_80139B70_scriptCtl.resultLoopAnim = 5;

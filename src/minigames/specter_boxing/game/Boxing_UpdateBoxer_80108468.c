@@ -5,7 +5,7 @@
 extern u16 D_80135D08_gameFlags;
 extern s16 D_80135D2C_downTimer;
 extern void Boxing_UpdateBoxerControl_801067FC(Boxer *);
-extern void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5);
+extern void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 facing, s32 fallAngle);
 extern void Boxing_UpdateBodyPoints_8010B960(Boxer *);
 extern void Boxing_PoseFromIK_8010AD80(Boxer *);
 

@@ -3205,13 +3205,13 @@ s32 Mechanism_SwapModelUpdate_8014369C(Mechanism *self) {
     return 0;
 }
 
-s32 Mechanism_ModelOnTriggerInit_801437B4(Mechanism *self, s32 arg1, RoomObj *arg2) {
+s32 Mechanism_ModelOnTriggerInit_801437B4(Mechanism *self, s32 unused, RoomObj *passedObj) {
     s32 idx;
     s32 mode;
     RoomObj *obj;
     Mechanism *e;
 
-    obj = arg2;
+    obj = passedObj;
     idx = self->roomObj;
     if (idx >= 0) {
         obj = D_800EC410_game.roomObjs + idx;
@@ -3249,7 +3249,7 @@ s32 Mechanism_ModelOnTriggerInit_801437B4(Mechanism *self, s32 arg1, RoomObj *ar
 //   unkA (mode): 0 hide the model (and the object), 1 hidden until triggered then shown, 2 rebind the model from the table
 //   unkC (model): index into D_800B4E24_roomModels
 //   unkE (mesh): mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
-s32 Mechanism_ModelOnTriggerUpdate_801438E8(Mechanism *self, s32 arg1, RoomObj *obj) {
+s32 Mechanism_ModelOnTriggerUpdate_801438E8(Mechanism *self, s32 unused, RoomObj *obj) {
     s32 mode;
     Mechanism *e;
 

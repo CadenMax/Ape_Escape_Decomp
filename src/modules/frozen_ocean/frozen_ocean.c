@@ -577,7 +577,7 @@ void ZakoAI_Type1B_Shoot_8013DF80(Zako *z) {
 }
 
 // The type-7 walker's rider, spawned by ZakoAI_Type07_Init with the host's slot in parent; killed when the host's status is 1 (Type07 sets it once its back target is off).
-void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 arg1, s32 arg2) {
+void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 unused1, s32 unused2) {
     Zako *host;
     s32 state;
 
@@ -971,22 +971,22 @@ void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
 
 void ZakoAI_Type13_StartReturn_8013EF6C(Zako *z) {
     s32 angle;
-    s32 temp_v1;
-    s32 var_v0;
+    s32 shifted;
+    s32 biased;
 
     z->state = 4;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
     z->flags.w = z->flags.w & 0xFF3FFFFF;
     angle = Math_AngleXZ_80046360(z->homeX - z->posX, z->homeZ - z->posZ);
-    temp_v1 = angle + 0x1000;
-    var_v0 = temp_v1;
+    shifted = angle + 0x1000;
+    biased = shifted;
 
-    if (temp_v1 < 0) {
-        var_v0 = angle + 0x1FFF;
+    if (shifted < 0) {
+        biased = angle + 0x1FFF;
     }
 
-    z->orbitAngle = temp_v1 - ((var_v0 >> 12) << 12);
+    z->orbitAngle = shifted - ((biased >> 12) << 12);
 }
 
 void ZakoAI_Type13_StartAttack_8013EFF8(Zako *z) {

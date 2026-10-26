@@ -72,7 +72,7 @@ void Cutscene_InitRing_8013A4D0(CVECTOR *color, s16 w, s16 h) {
     D_8013C76C_ringInited = 1;
 }
 
-PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Vec2s *pos, s32 arg3) {
+PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Vec2s *pos, s32 weight) {
     Vec2s tmp;
     s32 i;
     s32 j;
@@ -88,7 +88,7 @@ PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Vec2s *pos, s32 arg3) {
         r->a[i].xy = *(u32 *)pos;
     }
 
-    gteMIMefunc(D_8013C600_ring.a, D_8013C600_ring.b, 15, arg3);
+    gteMIMefunc(D_8013C600_ring.a, D_8013C600_ring.b, 15, weight);
     D_8013C600_ring.rgbc.b[3] = 0x29;
 
     for (i = 0; i < 14; i++) {

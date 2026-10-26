@@ -30,7 +30,7 @@ typedef struct HudPanels {
     s16 monkeyPhase;        // 0x0A monkey panel phase: 0 start, 1 slide in, 2 hold, 3 slide out, 4 done
     s16 livesTimer;         // 0x0C lives panel slide/hold timer (0x28 per phase)
     s16 livesPhase;         // 0x0E lives panel phase, as monkeyPhase
-    s16 livesFlash;         // 0x10 extra-life flash timer (0x34 from Hud_ShowLivesPanel_800956E0 arg1)
+    s16 livesFlash;         // 0x10 extra-life flash timer (0x34 from Hud_ShowLivesPanel_800956E0 flash)
     u8 pad12[2];
     s16 lastDamage;                  // 0x14 the n (cookies taken) of the last Player_Damage_8005E720 call, nothing reads it (runtime evidence/exp-hud-cookieloss-readers.json.gz); alias D_800F4E84_hudLastDamage
     s16 unk16;                  // 0x16 set to 12 by Player_Damage_8005E720 together with lastDamage, never read or counted down (same evidence)

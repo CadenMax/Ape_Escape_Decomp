@@ -151,13 +151,13 @@ typedef struct SlingLockOn {
 struct Projectile;
 
 // src/game/gadgets/gadget.c
-extern void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 radius, s16 arg2, s16 collFlags);
+extern void Gadget_SpawnHitSpheres_8007C4C8(s32 unused, s16 radius, s16 attack, s16 collFlags);
 
 // src/game/gadgets/projectile.c
 extern struct Projectile *Projectile_Alloc_80084B98(void);
 extern void Projectile_Set_80084C18(struct Projectile *p, SVECTOR *pos, s16 *vel, u8 flags);
 extern void Projectile_SetTrail_80084C44(struct Projectile *p, s32 trail);
-extern void Projectile_SetLife_80084C88(char *a0, char a1);
+extern void Projectile_SetLife_80084C88(char *proj, char life);
 extern void Projectile_SetHitEffect_80084D48(struct Projectile *p, s16 effect, u8 hitSE, u8 surfaceSE);
 
 // src/game/gadgets/time_net.c

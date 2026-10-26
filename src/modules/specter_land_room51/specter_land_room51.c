@@ -372,7 +372,7 @@ void ZakoAI_Type6C_DyingBlast_8013D9A8(Zako *z) {
 }
 
 // Called through a cast where the bytes need it: calls that pass 1 argument.
-void ZakoAI_Type6C_DyingBlasts_8013DAC8(Zako *z, u8 arg1, void *arg2) {
+void ZakoAI_Type6C_DyingBlasts_8013DAC8(Zako *z, u8 unused1, void *unused2) {
     if (((D_800EC410_game.frame % 5) == 0) || ((D_800EC410_game.frame % 17) == 0)) {
         ZakoAI_Type6C_DyingBlast_8013D9A8(z);
     }
@@ -660,7 +660,7 @@ s32 ZakoAI_Type6C_PickPathPoint_8013E494(Zako *self, s32 away) {
     return self->pathIdx - 1;
 }
 
-void ZakoAI_Type6C_SetPathTarget_8013E670(Zako *z, s32 arg1) {
+void ZakoAI_Type6C_SetPathTarget_8013E670(Zako *z, s32 faceAway) {
     u8 idx;
     s16 *vel;
     Point8 *pt;
@@ -674,7 +674,7 @@ void ZakoAI_Type6C_SetPathTarget_8013E670(Zako *z, s32 arg1) {
     z->velZ = pt->z - z->posZ;
     VectorNormalSS((SVECTOR *)vel, (SVECTOR *)vel);
 
-    if (arg1 != 0) {
+    if (faceAway != 0) {
         Obj_TurnToward_8005687C(z, -z->velX, -z->velZ, 0, z->turnSpeed);
     } else {
         Obj_TurnToward_8005687C(z, z->velX, z->velZ, 0, z->turnSpeed);

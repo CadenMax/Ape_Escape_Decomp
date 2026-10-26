@@ -314,7 +314,7 @@ extern void Radar_ResetGadget_80099E00(void);
 extern void Player_SplashOut_8006B9B0(void);
 extern void Slingshot_Fire_8007AAF8(void);
 extern void RotMatrixY(s32, MATRIX *);
-extern void Player_PushEffect_8006CEFC(s32 a0, s32 a1, s32 a2);
+extern void Player_PushEffect_8006CEFC(s32 unused0, s32 unused1, s32 unused2);
 extern void VectorNormalS(VECTOR *, SVECTOR *);
 extern void Camera_EndRadarView_80048768(void);
 extern void Player_HitFlash_8006C320(void);
@@ -2774,16 +2774,16 @@ int PlayerCond_HoopDashing_80065BB4(void) {
 s32 PlayerCond_AnimDone_80065BCC(void) {
     Anim *base;
     s32 idx;
-    s32 a1;
-    s32 v0;
-    s32 v1;
+    s32 hasFrac;
+    s32 frame;
+    s32 end;
 
-    a1 = 0 < D_800EC2A0_player.animFrac;
+    hasFrac = 0 < D_800EC2A0_player.animFrac;
     idx = D_800EC2A0_player.state & 0x7F;
     base = *(Anim **)0x1F800048;
-    v0 = D_800EC2A0_player.animFrame;
-    v1 = base[idx].end;
-    return v1 < (v0 + a1);
+    frame = D_800EC2A0_player.animFrame;
+    end = base[idx].end;
+    return end < (frame + hasFrac);
 }
 
 // PlayerCond_AlwaysFalse_80065C08 - verified byte-identical
@@ -2952,13 +2952,13 @@ void PlayerAct_ImpulseForward_80066148(void) {
 // Player action 10: sets this frame's facing (scratch newDir, 0x1F800008) to -moveDiff (scratch 0x1F800000) in x / z, y 0. Run on the PlayerCond_PushingObject (21) edges 3/4/5/7 -> 0x26.
 void PlayerAct_NegateScratchXZ_8006617C(void) {
     PlayerScratch *reg = &D_1F800000_scratchpad;
-    u16 v1 = reg->moveDiff.vx;
-    u16 a0 = reg->moveDiff.vz;
+    u16 x = reg->moveDiff.vx;
+    u16 z = reg->moveDiff.vz;
     reg->newDir.vy = 0;
-    v1 = -v1;
-    a0 = -a0;
-    reg->newDir.vx = v1;
-    reg->newDir.vz = a0;
+    x = -x;
+    z = -z;
+    reg->newDir.vx = x;
+    reg->newDir.vz = z;
 }
 
 void PlayerAct_TurnAround_800661A0(void) {
@@ -3136,14 +3136,14 @@ void PlayerAct_Turn90Neg_800666E0(void) {
 
 // Player action 34: turns dir 90 degrees the other way (z, 0, -x).
 void PlayerAct_Turn90Pos_80066704(void) {
-    s32 a0;
-    s32 v1;
+    s32 z;
+    s32 x;
 
-    a0 = D_800EC2A0_player.dir.vz;
-    v1 = D_800EC2A0_player.dir.vx;
+    z = D_800EC2A0_player.dir.vz;
+    x = D_800EC2A0_player.dir.vx;
     D_800EC2A0_player.dir.vy = 0;
-    D_800EC2A0_player.dir.vx = a0;
-    D_800EC2A0_player.dir.vz = -v1;
+    D_800EC2A0_player.dir.vx = z;
+    D_800EC2A0_player.dir.vz = -x;
 }
 
 // Player action 16: when the newest rightGesture is 0x10 or 0x20 (turning), targetDir = the right stick's world direction.

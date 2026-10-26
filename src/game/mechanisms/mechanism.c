@@ -76,7 +76,7 @@ extern void Vehicle_Place_8009B658(s32, s32, s32, Mechanism *);
 extern s32 Stage_IsTimed_80097758(void);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void MessageObj_Activate_80071814(s32 arg0, s32 arg1);
-extern void Effect_SpawnXYZ_80069944(int a0, s16 a1, s16 a2, s16 a3);
+extern void Effect_SpawnXYZ_80069944(int id, s16 x, s16 y, s16 z);
 extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);

@@ -304,7 +304,7 @@ s32 TrickCastle_CountGrowApply_80143E94(RoomObj *obj, Cmd *cmd);
 // ---- Trick Castle ---------------------------------------------------------
 
 // Reached only from main Cutscene_EndRoomFixup_8005BC30 (room 0x30) after a cutscene; types 0x51/0x64/0x65 all run ZakoAI_Type51_Update_80141C90.
-void TrickCastle_RemoveCutsceneActors_8013D000(s32 arg0) {
+void TrickCastle_RemoveCutsceneActors_8013D000(s32 unused) {
     s32 slot;
 
     slot = Zako_FindSlotByType_800569E4(0x64, 1);

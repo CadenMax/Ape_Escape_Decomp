@@ -172,7 +172,7 @@ s32 RCCar_EngineSound_80072A74(CollisionShape *car);
 s32 Tank_EngineSound_80072C48(CollisionShape *shape);
 s32 Collision_ClampFallToGround_80072D88(CollisionShape *shape);
 int Collision_ReturnZero_80072E24(CollisionShape *shape);
-s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 arg2);
+s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pushY);
 s32 Collision_GatherNearby_800730AC(s16 ownerType, CollisionShape *pos);
 s32 Collision_OffsetProbes_8007343C(s32 dx, s32 dz);
 s32 Collision_PushOut_800734B0(s32 ownerType, CollisionShape *o);
@@ -191,7 +191,7 @@ s32 Collision_SphereVsBodies_80077F48(s32 ownerType, CollisionNode *body);
 s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self);
 s32 Collision_HitSurfaceSE_80078868(s16 bodyType, s16 surface);
 s32 Collision_OwnerType_800788C4(CollisionOwner *obj);
-s32 Item_CheckPickup_80078918(s32 arg0, CollisionNode *item);
+s32 Item_CheckPickup_80078918(s32 unused, CollisionNode *item);
 void Item_Collect_80078A78(s16 type);
 s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit);
 s32 Collision_FindObjUnder_80079328(struct FindPos *pos, s16 mode);
@@ -853,9 +853,9 @@ int Collision_ReturnZero_80072E24(CollisionShape *shape) {
     return 0;
 }
 
-s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 arg2) {
+s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pushY) {
     GroundHit *groundInfo = (GroundHit *)0x1F8003F0;
-    MoveScratch *spA = (MoveScratch *)0x1F8000F0;
+    MoveScratch *scratch = (MoveScratch *)0x1F8000F0;
     Vec3s pos;
     s32 ground;
     s32 y;
@@ -865,14 +865,14 @@ s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 ar
     D_800EC410_game.skipAreaFloor = 1;
     // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     ground = Ground_GetHeight_80043420(shape->x, (shape->y + shape->moveY) - (shape->height / 2), shape->z);
-    spA->unkC = ground;
+    scratch->unkC = ground;
     y = shape->y;
     dy = shape->moveY;
     if (ground < y + dy) {
         shape->moveY = ground - y;
-        shape->y = spA->unkC;
+        shape->y = scratch->unkC;
     } else {
-        shape->y = y + (dy + arg2);
+        shape->y = y + (dy + pushY);
     }
 
     if (shape->y - D_800B2198_collisionPrev->y < -0xFF) {
@@ -921,8 +921,8 @@ s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 ar
 
 //  PAL runtime evidence (Ancient Plain, 2026-09-10): a write watchpoint at
 // 0x800EC2C8 reached this function with s0=0x800EC2C4. The idle control hit
-// 0x80072EE0 (the shape->y = spA->unkC store); an R1 jump also hit 0x80072EEC
-// (the y + dy + arg2 assignment). This supports a vertical-position role
+// 0x80072EE0 (the shape->y = scratch->unkC store); an R1 jump also hit 0x80072EEC
+// (the y + dy + pushY assignment). This supports a vertical-position role
 // for this invocation, not a name for the whole function or every caller.
 // See docs/experiments.md and its recorded jump evidence.
 //
@@ -2844,7 +2844,7 @@ s32 Collision_OwnerType_800788C4(CollisionOwner *obj) {
 
 // ---- Item pickup ---------------------------------------------------------
 
-s32 Item_CheckPickup_80078918(s32 arg0, CollisionNode *item) {
+s32 Item_CheckPickup_80078918(s32 unused, CollisionNode *item) {
     CollisionNode *node;
     CollisionShape *obj;
     s16 *pos;
@@ -2888,7 +2888,7 @@ extern HudPanels D_800F4E70_hudPanels;
 extern void Player_AddCookies_8005E7C4(s32);
 extern s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
 extern void StageClock_AddFreeze_8005DDA8(s16 units);
-extern s32 Hud_ShowChipCounter_800959A0(s32 arg0);
+extern s32 Hud_ShowChipCounter_800959A0(s32 restart);
 extern void Save_AddRoomCoin_80084A34(u16 room);
 
 void Item_Collect_80078A78(s16 type) {

@@ -553,19 +553,20 @@ void ZakoAI_Type01_StepPuff_8013E010(Zako *z) {
     }
 }
 
-void ZakoAI_Type01_PlayStepSE_8013E174(Zako *z, s32 arg1, s32 arg2) {
+// SE 0xAC at animation frame frame1, 0xAD at frame2; frame1 is reused for the SE number.
+void ZakoAI_Type01_PlayStepSE_8013E174(Zako *z, s32 frame1, s32 frame2) {
     s32 frame;
 
     frame = z->animFrame - z->animTable[z->anim].start;
-    if (frame == arg1) {
-        arg1 = 0xAC;
-    } else if (frame == arg2) {
-        arg1 = 0xAD;
+    if (frame == frame1) {
+        frame1 = 0xAC;
+    } else if (frame == frame2) {
+        frame1 = 0xAD;
     } else {
         return;
     }
 
-    Obj_PlaySE_80055424(z, arg1);
+    Obj_PlaySE_80055424(z, frame1);
 }
 
 void ZakoAI_Type01_StepSounds_8013E1C4(Zako *z) {
@@ -1090,9 +1091,9 @@ s32 ZakoAI_Type00_IsSpikeInGrab_8013F3A4(Zako *z) {
     return ret;
 }
 
-// arg1..arg3 are never read; the only caller (Update) passes z alone
+// unused1..unused3 are never read; the only caller (Update) passes z alone
 // Called through a cast where the bytes need it: calls that pass 1 argument.
-void ZakoAI_Type00_Swoop_8013F484(Zako *z, s16 arg1, s16 arg2, s16 arg3) {
+void ZakoAI_Type00_Swoop_8013F484(Zako *z, s16 unused1, s16 unused2, s16 unused3) {
     s16 dir[3];
     s16 grab[3];
     s32 groundY;
@@ -1700,7 +1701,7 @@ void DinosaurValley_CameraFaceZone_80140B0C(CameraActor *cam) {
     SVECTOR pos;
     SVECTOR dir;
     SVECTOR delta;
-    SVECTOR sp28;
+    SVECTOR diff;
     SVECTOR *sc = (SVECTOR *)0x1F800000;
     s32 dist;
     s32 scale;
@@ -1714,10 +1715,10 @@ void DinosaurValley_CameraFaceZone_80140B0C(CameraActor *cam) {
     dir.vx = pos.vx - sc[2].vx;
     dir.vz = pos.vz - sc[2].vz;
     VectorNormalSS(&dir, &dir);
-    memset(&sp28, 0, 8);
-    sp28.vx = sc[2].vx - pos.vx;
-    sp28.vz = sc[2].vz - pos.vz;
-    delta = sp28;
+    memset(&diff, 0, 8);
+    diff.vx = sc[2].vx - pos.vx;
+    diff.vz = sc[2].vz - pos.vz;
+    delta = diff;
     scale = 2000;
     dist = SquareRoot0(delta.vx * delta.vx + delta.vz * delta.vz);
     if (dist >= 1001) {
@@ -1736,10 +1737,10 @@ void DinosaurValley_CameraFaceZone_80140B0C(CameraActor *cam) {
     sc[0].vz = pos.vz - ((dir.vz * scale) >> 12);
     Camera_EaseAt_80047578(cam, 8, 8, 8);
     Camera_EaseEye_80047484(cam, 8, 0x10, 8);
-    memset(&sp28, 0, 8);
-    sp28.vx = cam->eye.vx - pos.vx;
-    sp28.vz = cam->eye.vz - pos.vz;
-    delta = sp28;
+    memset(&diff, 0, 8);
+    diff.vx = cam->eye.vx - pos.vx;
+    diff.vz = cam->eye.vz - pos.vz;
+    delta = diff;
     len = VectorNormalSS(&delta, &delta);
     if (len < 1960000) {
         cam->at.vx = (pos.vx + delta.vx * 350) >> 12;

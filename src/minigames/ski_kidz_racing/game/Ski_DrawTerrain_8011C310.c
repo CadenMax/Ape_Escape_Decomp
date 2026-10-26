@@ -46,7 +46,7 @@ extern void Ski_DrawTerrainLod4_8010C6D0(s16, s16);
 extern int abs(int);
 #define GRID(v) ((((v) / 1024 >> 7) - 0x24) & ~7)
 
-void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
+void Ski_DrawTerrain_8011C310(s32 unused, s16 view) {
     SVECTOR sv;
     s32 flag[2];
     u16 grid[9][9];

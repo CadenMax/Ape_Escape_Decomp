@@ -822,7 +822,7 @@ void ZakoAI_Type3F_Explode_8013EADC(Zako *z) {
     Zako_DisableCollision_80051E54(z);
 }
 
-void ZakoAI_Type3F_StartJump_8013EB94(Zako *z, s32 arg1) {
+void ZakoAI_Type3F_StartJump_8013EB94(Zako *z, s32 scale) {
     Sub8013F660 *anims;
 
     anims = (Sub8013F660 *)z->animTable;
@@ -831,7 +831,7 @@ void ZakoAI_Type3F_StartJump_8013EB94(Zako *z, s32 arg1) {
     z->velX = 0;
     z->anim = 3;
     z->animFrame = anims->anim3Start;
-    z->velY = -(arg1 * (s16) ((anims->anim4End + 5) - anims->anim4Start - 1)) / 2;
+    z->velY = -(scale * (s16) ((anims->anim4End + 5) - anims->anim4Start - 1)) / 2;
 }
 
 void ZakoAI_Type3F_LocalToWorld_8013EBF4(Zako *actor, SVECTOR *vector)
@@ -961,12 +961,12 @@ void ZakoAI_Type3F_KnockbackBlink_8013F010(Zako *z) {
     Zako_SetTypeModel_80052058(z, model);
 }
 
-void ZakoAI_Type3F_DamageEffect7_8013F058(Zako *actor, s32 arg1) {
+void ZakoAI_Type3F_DamageEffect7_8013F058(Zako *actor, s32 behind) {
     s16 pos[3];
     s32 angle;
     u16 r;
 
-    if (arg1 != 0) {
+    if (behind != 0) {
         r = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = r;
         angle = (actor->heading + (((r >> 8) << 12) / 1020) + 0x600) % 0x1000;
@@ -999,11 +999,11 @@ void ZakoAI_Type3F_DamageSparks_8013F1C0(Zako *z) {
     }
 }
 
-void ZakoAI_Type3F_DamagePuffs_8013F240(Zako *z, s32 arg1) {
+void ZakoAI_Type3F_DamagePuffs_8013F240(Zako *z, s32 behind) {
     Vec3s pos;
     s32 ang;
 
-    if (arg1 != 0) {
+    if (behind != 0) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         ang = (z->heading + ((D_800AE9D0_rand1 >> 8) << 12) / 1020 + 0x600) % 4096;
     } else {
@@ -2087,13 +2087,13 @@ s32 Mechanism_AmbientLoopsUpdate_801417DC(Actor801417DC *e) {
     return 0;
 }
 
-s32 Mechanism_RandomSEUpdate_80141960(s32 arg0) {
+s32 Mechanism_RandomSEUpdate_80141960(s32 self) {
     u32 rnd;
 
     if (D_800EC410_game.frame == (D_800EC410_game.frame / 10) * 10) {
         rnd = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = rnd;
-        Sound_PlaySEAt_80087AF8(((rnd >> 8) & 3) + 0xB6, (Vec3u *)((RoomObj *)(arg0 + 8)));
+        Sound_PlaySEAt_80087AF8(((rnd >> 8) & 3) + 0xB6, (Vec3u *)((RoomObj *)(self + 8)));
     }
 
     return 0;

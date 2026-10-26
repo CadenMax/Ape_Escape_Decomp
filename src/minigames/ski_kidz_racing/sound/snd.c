@@ -118,13 +118,13 @@ void Snd_SpinDelay_8012EFB0(int count);
 SndBankHdr *Snd_SelectSlot_8012EFDC(u32 seq);
 u8 Snd_LookupProgram_8012F084(u8 seq);
 u8 Snd_AllocVoice_8012F2A0(void);
-u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority);
+u8 Snd_AllocSEVoice_8012F484(u8 group, u8 priority);
 u8 Snd_SENoteOff_8012F8F8(u8 seq);
 u8 Snd_EvNoteOff_8012FAB0(u8 seq);
 void Snd_SetKeyOnBit_8012FC08(u8 seq, u8 voice);
 void Snd_SetNoiseBit_8012FC64(s32 seq, u32 voice);
 void Snd_SetKeyOffBit_8012FCAC(u32 seq, u32 voice);
-u8 Snd_ToneKeyInRange_8012FD08(u8 arg0, u8 tone, u8 key);
+u8 Snd_ToneKeyInRange_8012FD08(u8 lastTone, u8 tone, u8 key);
 u16 Snd_CalcPitch_8012FD68(u8 root, u8 note, s8 fine, u8 pb, u8 range);
 u16 Snd_CalcNoteVolume_8012FE88(u8 seq, u32 pan, u8 side);
 u8 Snd_CalcPan_8012FF58(u8 mode, u8 tone);
@@ -976,7 +976,8 @@ end:
     return g->allocCursor;
 }
 
-u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
+// `group` (nonzero: reuse the SE voice of that group) is reused for the returned voice index.
+u8 Snd_AllocSEVoice_8012F484(u8 group, u8 priority) {
     SndCtl *g;
     u8 i;
     u8 j;
@@ -990,16 +991,16 @@ u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
     g = &D_801806C0_sndCtl;
     min = 0x18;
 
-    if (arg0 != 0) {
+    if (group != 0) {
         for (i = 0; i < 0x18; i++) {
-            if (D_8017DB30_sndVoices.v[i].isSE == 1 && D_8017DB30_sndVoices.v[i].seGroup == arg0) {
+            if (D_8017DB30_sndVoices.v[i].isSE == 1 && D_8017DB30_sndVoices.v[i].seGroup == group) {
                 for (j = 0; j < 0x18; j++) {
                     if (D_8017DB30_sndVoices.v[i].age < D_8017DB30_sndVoices.v[j].age && D_8017DB30_sndVoices.v[i].age != 0x40) {
                         D_8017DB30_sndVoices.v[j].age = D_8017DB30_sndVoices.v[j].age - 1;
                     }
                 }
 
-                arg0 = i;
+                group = i;
                 g->voices--;
                 // goto end / shift: one shared exit and a skip to the age shift; returns change the code (as in main's Snd_AllocSEVoice); needed for the byte match
                 goto end;
@@ -1026,7 +1027,7 @@ u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
                     }
                 }
 
-                arg0 = found;
+                group = found;
                 g->voices--;
                 goto end;
             }
@@ -1034,7 +1035,7 @@ u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
             min = 0x18;
         }
 
-        arg0 = 0xFF;
+        group = 0xFF;
         goto end;
     }
 
@@ -1049,7 +1050,7 @@ u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
         g->allocCursor = idx;
         if (D_8017DB30_sndVoices.v[g->allocCursor].active == 0) {
             g->seVoices++;
-            arg0 = g->allocCursor;
+            group = g->allocCursor;
             goto end;
         }
     }
@@ -1059,7 +1060,7 @@ u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
             for (j = i; j < 0x18; j++) {
                 if (D_8017DB30_sndVoices.v[j].released == 1 && D_8017DB30_sndVoices.v[j].isSE != 1 && D_8017DB30_sndVoices.v[j].age < min) {
                     min = D_8017DB30_sndVoices.v[j].age;
-                    arg0 = j;
+                    group = j;
                 }
             }
 
@@ -1071,7 +1072,7 @@ u8 Snd_AllocSEVoice_8012F484(u8 arg0, u8 priority) {
     for (i = 0; i < 0x18; i++) {
         if (D_8017DB30_sndVoices.v[i].isSE != 1 && D_8017DB30_sndVoices.v[i].age < min) {
             min = D_8017DB30_sndVoices.v[i].age;
-            arg0 = i;
+            group = i;
         }
     }
 shift:
@@ -1085,7 +1086,7 @@ shift:
     g->seVoices++;
     g->voices--;
 end:
-    return arg0;
+    return group;
 }
 
 u8 Snd_SENoteOff_8012F8F8(u8 seq) {
@@ -1206,21 +1207,22 @@ void Snd_SetKeyOffBit_8012FCAC(u32 seq, u32 voice) {
 
 // ---- Pitch, volume and pan -----------------------------------------------
 
-u8 Snd_ToneKeyInRange_8012FD08(u8 arg0, u8 tone, u8 key) {
-    if (arg0 == 0xFF) {
-        arg0 = 1;
+// lastTone is the program's byte 0 (0xFF: every key is in range); it is reused for the result.
+u8 Snd_ToneKeyInRange_8012FD08(u8 lastTone, u8 tone, u8 key) {
+    if (lastTone == 0xFF) {
+        lastTone = 1;
     } else {
         D_80180704_sndTone += tone;
-        arg0 = 0;
+        lastTone = 0;
 
         if (key >= D_80180704_sndTone->keyLo) {
-            arg0 = (D_80180704_sndTone->keyHi < key) ^ 1;
+            lastTone = (D_80180704_sndTone->keyHi < key) ^ 1;
         }
 
         D_80180704_sndTone -= tone;
     }
 
-    return arg0;
+    return lastTone;
 }
 
 u16 Snd_CalcPitch_8012FD68(u8 root, u8 note, s8 fine, u8 pb, u8 range) {
@@ -3364,13 +3366,13 @@ s16 Snd_GetStatus_80134810(s16 seq) {
     return r | (ctrl->fadeIn << 4) | (ctrl->fadeOut << 5);
 }
 
-s16 Snd_GetChannelProgram_8013489C(s16 seq, s16 ch, s16 arg2) {
+s16 Snd_GetChannelProgram_8013489C(s16 seq, s16 ch, s16 skip) {
     SndSeq *p;
     s16 ret;
 
     p = D_8017EBB8_sndSeqs;
     p = &p[seq];
-    if (arg2 == 0 && p->loaded != 0 && ch >= 0 && ch < 0x10) {
+    if (skip == 0 && p->loaded != 0 && ch >= 0 && ch < 0x10) {
         ret = ((u8 *)&((Bytes16 *)p->data)[ch])[offsetof(SndSeqFile, ch[0].program)];
         if (ret == 0xFF) {
             ret = -1;

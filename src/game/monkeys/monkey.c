@@ -231,7 +231,7 @@ void Monkey_Splash_80039268(void);
 void Monkey_SpawnPuff_800392BC(void);
 void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot);
 void Monkey_ScoreLinks_8003AC74(s16 node);
-s32 Monkey_SelectNode_8003B094(s16 force, s16 arg1);
+s32 Monkey_SelectNode_8003B094(s16 force, s16 forceStep);
 void Monkey_TargetEdgeDots_8003B554(s16 *dot0, s16 *dot1);
 void Monkey_SetEdge_8003B694(s16 from, s16 to);
 s32 Monkey_FindEdge_8003B8A0(s16 from, s16 to, s32 *param);
@@ -2634,13 +2634,13 @@ void Monkey_AvoidTargetEdge_80038934(void) {
     }
 }
 
-s32 Monkey_RouteGoal_80038A3C(s16 force, s16 arg1) {
+s32 Monkey_RouteGoal_80038A3C(s16 force, s16 forceStep) {
     s16 next;
 
     Monkey_UpdateDest_80035494();
 
     if ((force != 0) || (Monkey_ReachedDest_8003518C() != 0)) {
-        next = Monkey_StepTowardGoal_80038140(arg1);
+        next = Monkey_StepTowardGoal_80038140(forceStep);
         if (next == -1) {
             return 0;
         }
@@ -2652,7 +2652,7 @@ s32 Monkey_RouteGoal_80038A3C(s16 force, s16 arg1) {
     return Monkey_CheckTurnBack_800386E8();
 }
 
-s32 Monkey_RouteAway_80038ABC(s16 force, s16 arg1) {
+s32 Monkey_RouteAway_80038ABC(s16 force, s16 takeBest) {
     s32 lim;
     s16 i;
     s16 link;
@@ -2706,7 +2706,7 @@ s32 Monkey_RouteAway_80038ABC(s16 force, s16 arg1) {
             }
         }
 
-        if (arg1 == 0 && !(best < lim)) {
+        if (takeBest == 0 && !(best < lim)) {
             Monkey_RefreshNodeDest_800355FC();
             return 0;
         }
@@ -2916,9 +2916,9 @@ s32 Monkey_IsOffscreen_80039404(void) {
 }
 
 // Returns animTable of monkey 0 +0xC8/+0xCA and D_800EC410_game.monkeyData + header +0x20; no callers.
-void Monkey_GetBankAAndAnim25Range_80039550(s32 *outData, u16 *arg1, u16 *arg2) {
-    *arg1 = D_800E55C0_monkeys[0].animTable[25].start;
-    *arg2 = D_800E55C0_monkeys[0].animTable[25].end;
+void Monkey_GetBankAAndAnim25Range_80039550(s32 *outData, u16 *outStart, u16 *outEnd) {
+    *outStart = D_800E55C0_monkeys[0].animTable[25].start;
+    *outEnd = D_800E55C0_monkeys[0].animTable[25].end;
     *outData = D_800EC410_game.monkeyData + D_800B4DD4_monkeyHeader->animAOfs;
 }
 
@@ -3549,10 +3549,10 @@ void Monkey_NextGoal_8003ADBC(void) {
 }
 
 // Picks the current monkey's next navigation node through Monkey_RouteGoal, else
-// Monkey_RouteAway (`force` is passed on; Monkey_RouteGoal gets arg1 only while the monkey is alerted
+// Monkey_RouteAway (`force` is passed on; Monkey_RouteGoal gets forceStep only while the monkey is alerted
 // (forced to 1 in the Monkey_StageKind368OrRoom46 mode), otherwise 1, and Monkey_RouteAway always gets 1); the node
-// history is kept in +0xF2[6]. A failure with arg1 != 0 prints "select node failed(%d)".
-s32 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
+// history is kept in +0xF2[6]. A failure with forceStep != 0 prints "select node failed(%d)".
+s32 Monkey_SelectNode_8003B094(s16 force, s16 forceStep) {
     u16 saved[6];
     s32 others[10];
     s32 i;
@@ -3586,13 +3586,13 @@ s32 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
         }
     } else {
         if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
-            arg1 = 1;
+            forceStep = 1;
         }
 
-        if (Monkey_RouteGoal_80038A3C(force, arg1) != 0 ||
+        if (Monkey_RouteGoal_80038A3C(force, forceStep) != 0 ||
             (Monkey_StageKind368OrRoom46_80033A0C() == 0 && D_800B4DC8_curMonkey->action != 0x3D &&
              Monkey_RouteAway_80038ABC(force, 1) != 0)) {
-            if (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && arg1 != 1 &&
+            if (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && forceStep != 1 &&
                 Monkey_IsNodeLooping_80035624() != 0) {
                 bestVal = 0x40000000;
                 Monkey_ScoreLinks_8003AC74(D_800B4DC8_curMonkey->nodeHistory[1]);
@@ -3649,7 +3649,7 @@ s32 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
         Monkey_SetEdge_8003B694(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]);
     }
 
-    if (arg1 != 0 && flag == 0) {
+    if (forceStep != 0 && flag == 0) {
         printf(D_800A4A7C_strSelectNodeFailed, oldNode);
     }
 

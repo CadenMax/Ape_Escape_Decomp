@@ -116,7 +116,7 @@ typedef struct Room53BossMissile {
 typedef struct Room53BossZap {
     SVECTOR from;           // 0x00 start point
     SVECTOR *to;            // 0x08 end point (D_801408EC_zapPoint)
-    SVECTOR unkC;           // 0x0C random offset (+-0x10, +-7, +-0x10) or 0 when SpawnZap arg2 == 0; never read here
+    SVECTOR unkC;           // 0x0C random offset (+-0x10, +-7, +-0x10) or 0 when SpawnZap's randomOffset == 0; never read here
     SVECTOR unk14;          // 0x14 copy of unkC; never read here
     u8 count;               // 0x1C strip points left: 8 at spawn, -1 per frame
     u8 unk1D;               // 0x1D 1 at spawn

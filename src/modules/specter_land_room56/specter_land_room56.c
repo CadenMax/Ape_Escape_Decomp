@@ -677,7 +677,7 @@ void SpecterLand_Room56Boss_ClearChargeSparks_8013E070(void) {
 
 // Called through a cast where the bytes need it: calls that pass 1 argument; unprototyped calls (no argument
 // conversions).
-void SpecterLand_Room56Boss_SpawnChargeSparks_8013E098(SVECTOR *pos, s16 arg1, s16 arg2) {
+void SpecterLand_Room56Boss_SpawnChargeSparks_8013E098(SVECTOR *pos, s16 unused1, s16 unused2) {
     Vec3u delta;
     Room56BossSpark *p;
     s32 i;
@@ -1735,8 +1735,8 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
     Room56BossPart *o;
     Room56BossPart *p0;
     Room56BossCtl *c;
-    Room56BossPart *a6;
-    Room56BossPart *a7;
+    Room56BossPart *arm6;
+    Room56BossPart *arm7;
     Room56BossTipBox *q;
     SVECTOR *pv;
     SVECTOR *pv6;
@@ -1905,9 +1905,9 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
         }
         break;
     case 6:
-        a6 = D_80144BE8_bossCtl.armPart;
+        arm6 = D_80144BE8_bossCtl.armPart;
         D_80144BE8_bossCtl.timer++;
-        pv6 = &a6->tip;
+        pv6 = &arm6->tip;
 
         if (D_80144BE8_bossCtl.timer & 1) {
             { u8 cc = D_80144BE8_bossCtl.timer * 2 + 0x20; Effect_DrawTexturedSphere_8006E614(pv6, D_80144BE8_bossCtl.timer * 24, 5, (cc << 16) | (cc << 8) | cc); }
@@ -1933,11 +1933,11 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
         break;
     case 7:
         D_80144BE8_bossCtl.timer--;
-        a7 = D_80144BE8_bossCtl.armPart;
-        pv7 = &a7->tip;
+        arm7 = D_80144BE8_bossCtl.armPart;
+        pv7 = &arm7->tip;
 
         if ((D_80144BE8_bossCtl.timer & 3) == 0) {
-            SpecterLand_Room56Boss_LaunchMortar_8013F0A4(a7);
+            SpecterLand_Room56Boss_LaunchMortar_8013F0A4(arm7);
             D_80144BE8_bossCtl.recoilVel = -0x18;
             D_80144BE8_bossCtl.recoil = -0x18;
             D_80144BE8_bossCtl.recoilAxis = 1;

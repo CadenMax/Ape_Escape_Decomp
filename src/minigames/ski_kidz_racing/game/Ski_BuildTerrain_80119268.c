@@ -46,7 +46,7 @@ static inline void nrm(s32 ax, s32 az, s32 bx, s32 by, s32 bz, s32 ay) {
     }
 }
 
-void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag) {
+void Ski_BuildTerrain_80119268(u8 *data, s32 unused, s16 flag) {
     Vec n[4];
     s16 ox;
     s16 oz;

@@ -19,7 +19,7 @@ extern u16 D_80140390_courseMapH __attribute__((section(".data")));
 extern u8 D_80139A64_courseGrdNames[];
 extern u8 D_80139A04_courseBinNames[];
 extern void Ski_PlayBGM_8011E9FC(s16 bgm);
-extern void Ski_BuildTerrain_80119268(u8 *data, s32 arg1, s16 flag);
+extern void Ski_BuildTerrain_80119268(u8 *data, s32 unused, s16 flag);
 extern void VSync(s32);
 extern void Ski_InitCourseData_8011A034(s16 idx);
 

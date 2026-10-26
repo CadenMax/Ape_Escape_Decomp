@@ -167,7 +167,7 @@ extern void Snd_Shutdown_800A17F8(void);
 extern void Snd_PlaySeq_800A2BAC(s16);
 extern s32 Snd_FadeInSeq_800A2F1C(s16 seq, s16 frames, s16 target);
 extern s16 Snd_FadeSeqTo_800A3034(s16 seq, s16 frames, s16 target);
-extern s16 Snd_GetChannelProgram_800A31B8(s16 seq, s16 ch, s16 arg2);
+extern s16 Snd_GetChannelProgram_800A31B8(s16 seq, s16 ch, s16 skip);
 extern void Snd_SetSEPitchScale_800A36DC(s16 seq, s32 scale);
 extern void Snd_SetMono_800A2374(s16 arg0);
 extern s32 SquareRoot0(s32);
@@ -1136,7 +1136,8 @@ int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *p
     return 0;
 }
 
-s32 Sound_ScaleSEVolume_80087C7C(s16 arg0, s16 handle, s16 num, s16 den) {
+// The first parameter is never read; every caller passes the sound's SE number there.
+s32 Sound_ScaleSEVolume_80087C7C(s16 unused, s16 handle, s16 num, s16 den) {
     s16 vol[2];
     s16 scale;
 
@@ -1151,7 +1152,8 @@ s32 Sound_ScaleSEVolume_80087C7C(s16 arg0, s16 handle, s16 num, s16 den) {
     return 0;
 }
 
-s32 Sound_SetSEPitch_80087D00(s32 arg0, s16 handle, s16 pitch) {
+// The first parameter is never read; every caller passes the sound's SE number there.
+s32 Sound_SetSEPitch_80087D00(s32 unused, s16 handle, s16 pitch) {
     if (handle < 0) {
         return -1;
     }

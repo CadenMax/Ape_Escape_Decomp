@@ -1454,10 +1454,10 @@ s32 Mechanism_ShellShardsUpdate_8013FDF0(void) {
 
 // ---- Specter Factory ------------------------------------------------------
 
-void SpecterFactory_TankShellImpact_8014022C(void *pos, void *arg1) {
+void SpecterFactory_TankShellImpact_8014022C(void *pos, void *rot) {
     SpecterFactory_AddShards_8013FC70(pos, 0x20);
-    Effect_SpawnRings_800702E4(pos, &D_800B1D5C_ringTemplate2[0], 1, 0, arg1);
-    Effect_SpawnRings_800702E4(pos, &D_800B1D5C_ringTemplate2[8], 1, 0, arg1);
+    Effect_SpawnRings_800702E4(pos, &D_800B1D5C_ringTemplate2[0], 1, 0, rot);
+    Effect_SpawnRings_800702E4(pos, &D_800B1D5C_ringTemplate2[8], 1, 0, rot);
 }
 
 // ---- Mechanisms -----------------------------------------------------------
@@ -1658,7 +1658,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
     MATRIX m;
     SVECTOR r;
     SVECTOR d;
-    s32 sp50[2];
+    s32 gteFlag[2];
     Vehicle *tank;
     s32 ang;
     s32 pressed;
@@ -1766,7 +1766,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
             if ((D_800E5538_padHeld & 0x400) && tank->u.tank.cannonReload >= 0x1F) {
                 SetRotMatrix(&D_800F47F0_poseMats);
                 SetTransMatrix(&D_800F47F0_poseMats);
-                RotTransSV(D_80141718_shellMuzzle, &v, sp50);
+                RotTransSV(D_80141718_shellMuzzle, &v, gteFlag);
                 ApplyMatrixSV(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 5);
                 tank->u.tank.cannonReload = 0;
@@ -1777,7 +1777,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
             if ((D_800E5538_padHeld & 0x200) && tank->u.tank.machineGunReload >= 6) {
                 SetRotMatrix(&D_800F47F0_poseMats);
                 SetTransMatrix(&D_800F47F0_poseMats);
-                RotTransSV(D_80141720_gunMuzzle, &v, sp50);
+                RotTransSV(D_80141720_gunMuzzle, &v, gteFlag);
                 ApplyMatrixSV(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 4);
                 tank->u.tank.machineGunReload = 0;

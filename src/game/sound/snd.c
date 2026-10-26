@@ -117,10 +117,10 @@ u8 Snd_EvNoteOff_8009E3BC(u8 seq);
 void Snd_SetKeyOnBit_8009E514(u8 seq, u8 voice);
 void Snd_SetNoiseBit_8009E570(s32 seq, u32 voice);
 void Snd_SetKeyOffBit_8009E5B8(u8 seq, u8 voice);
-s32 Snd_ToneKeyInRange_8009E614(s32 arg0, u8 tone, u8 key);
+s32 Snd_ToneKeyInRange_8009E614(s32 lastTone, u8 tone, u8 key);
 u16 Snd_CalcPitch_8009E674(u8 root, u8 note, s8 fine, u8 pb, u8 range);
 u16 Snd_CalcNoteVolume_8009E794(u8 seq, u8 pan, u8 side);
-u8 Snd_CalcPan_8009E864(s32 arg0, s32 toneIdx);
+u8 Snd_CalcPan_8009E864(s32 mode, s32 toneIdx);
 void Snd_EvEndOfTrack_8009EB8C(u8 seq);
 void Snd_EvTempo_8009EC64(u8 index);
 void Snd_EvProgramChange_8009ECB0(u8 seq);
@@ -1204,24 +1204,25 @@ void Snd_SetKeyOffBit_8009E5B8(u8 seq, u8 voice) {
 
 // ---- Pitch, volume and pan -----------------------------------------------
 
-s32 Snd_ToneKeyInRange_8009E614(s32 arg0, u8 tone, u8 key) {
+// lastTone is the program's byte 0 (0xFF: every key is in range); it is reused for the result.
+s32 Snd_ToneKeyInRange_8009E614(s32 lastTone, u8 tone, u8 key) {
     SndTone *p;
 
-    if ((arg0 & 0xFF) == 0xFF) {
-        arg0 = 1;
+    if ((lastTone & 0xFF) == 0xFF) {
+        lastTone = 1;
     } else {
         p = D_800B4EB0_sndTone + (tone & 0xFF);
         D_800B4EB0_sndTone = p;
-        arg0 = 0;
+        lastTone = 0;
 
         if ((key & 0xFF) >= p->keyLo) {
-            arg0 = (p->keyHi < (key & 0xFF)) ^ 1;
+            lastTone = (p->keyHi < (key & 0xFF)) ^ 1;
         }
 
         D_800B4EB0_sndTone = p - (tone & 0xFF);
     }
 
-    return arg0 & 0xFF;
+    return lastTone & 0xFF;
 }
 
 u16 Snd_CalcPitch_8009E674(u8 root, u8 note, s8 fine, u8 pb, u8 range) {
@@ -1270,20 +1271,21 @@ u16 Snd_CalcNoteVolume_8009E794(u8 seq, u8 pan, u8 side) {
     return val;
 }
 
-u8 Snd_CalcPan_8009E864(s32 arg0, s32 toneIdx) {
+// mode 4 = use the tone's own pan, else the pan curve of tone, program and channel pans; `mode` is reused for the result.
+u8 Snd_CalcPan_8009E864(s32 mode, s32 toneIdx) {
     SndTone *p;
 
     p = D_800B4EB0_sndTone + (toneIdx & 0xFF);
     D_800B4EB0_sndTone = p;
 
-    if ((arg0 & 0xFF) == 4) {
-        arg0 = p->pan;
+    if ((mode & 0xFF) == 4) {
+        mode = p->pan;
     } else {
-        arg0 = D_800B3E50_sndPanCurve[(D_800B3E50_sndPanCurve[(p->pan >> 2) + ((((SndProgram *)D_800B4EA8_sndProgram)->pan >> 2) << 5)] >> 2) + ((D_800B4EA0_sndChannel->pan >> 2) << 5)];
+        mode = D_800B3E50_sndPanCurve[(D_800B3E50_sndPanCurve[(p->pan >> 2) + ((((SndProgram *)D_800B4EA8_sndProgram)->pan >> 2) << 5)] >> 2) + ((D_800B4EA0_sndChannel->pan >> 2) << 5)];
     }
 
     D_800B4EB0_sndTone = D_800B4EB0_sndTone - (toneIdx & 0xFF);
-    return arg0 & 0xFF;
+    return mode & 0xFF;
 }
 
 // ---- Sound effects -------------------------------------------------------
@@ -3394,13 +3396,13 @@ s16 Snd_GetStatus_800A312C(s16 seq) {
     return r | (ctrl->fadeIn << 4) | (ctrl->fadeOut << 5);
 }
 
-s16 Snd_GetChannelProgram_800A31B8(s16 seq, s16 ch, s16 arg2) {
+s16 Snd_GetChannelProgram_800A31B8(s16 seq, s16 ch, s16 skip) {
     SndSeq *p;
     s16 ret;
 
     p = D_800F5B80_sndSeqs;
     p = &p[seq];
-    if (arg2 == 0 && p->loaded != 0 && ch >= 0 && ch < 0x10) {
+    if (skip == 0 && p->loaded != 0 && ch >= 0 && ch < 0x10) {
         ret = ((u8 *)&((Bytes16 *)p->data)[ch])[offsetof(SndSeqFile, ch[0].program)];
         if (ret == 0xFF) {
             ret = -1;

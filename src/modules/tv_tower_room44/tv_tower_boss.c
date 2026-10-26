@@ -259,8 +259,8 @@ void TVTower_AddAttackShape_8013D3EC(HitSphereObj *em, s32 owner, s32 radius, s1
     }
 }
 
-void TVTower_AddAttackShapeNoAttack_8013D500(int a0, int a1, int a2, s16 a3) {
-    TVTower_AddAttackShape_8013D3EC((HitSphereObj *)a0, a1, a2, 0, a3);
+void TVTower_AddAttackShapeNoAttack_8013D500(int em, int owner, int radius, s16 collFlags) {
+    TVTower_AddAttackShape_8013D3EC((HitSphereObj *)em, owner, radius, 0, collFlags);
 }
 
 // ---- Debris ---------------------------------------------------------------
@@ -521,7 +521,7 @@ void TVTower_Boss_Init_8013DC68(void) {
 // ---- Missiles -------------------------------------------------------------
 
 // Called through a cast where the bytes need it: calls that pass 1 argument.
-void TVTower_SpawnStreaks8_8013DE24(SpawnStreaks8Actor *pos, s32 arg1, s32 arg2) {
+void TVTower_SpawnStreaks8_8013DE24(SpawnStreaks8Actor *pos, s32 unused1, s32 unused2) {
     s32 i;
 
     i = 8;
@@ -771,7 +771,7 @@ void TVTower_Boss_UpdateChargeEffect_8013E6E4(void) {
 
 // ---- Drawing --------------------------------------------------------------
 
-s32 TVTower_DrawActorModel_8013E9C8(TVBossActor *actor, void *scale, s32 tint, s32 arg3) {
+s32 TVTower_DrawActorModel_8013E9C8(TVBossActor *actor, void *scale, s32 tint, s32 useBossRoll) {
     SVECTOR pos;
     s32 screen;
     s32 flags;
@@ -793,7 +793,7 @@ s32 TVTower_DrawActorModel_8013E9C8(TVBossActor *actor, void *scale, s32 tint, s
         return 0;
     }
 
-    if (arg3 == 0) {
+    if (useBossRoll == 0) {
         Matrix_FromDir_8001486C(&actor->dir, actor->boneMats);
         ScaleMatrix(actor->boneMats, scale);
         Model_PoseBones_800157A0((SkinnedModel *)actor, 3);
@@ -1608,28 +1608,28 @@ void TVTower_Boss_StartRetreat_80140A18(TVBossActor *self) {
 }
 
 // Called through a cast where the bytes need it: calls that pass 1 argument.
-void TVTower_Boss_RingEffects_80140A90(TVBossActor *ent, int arg1, int arg2) {
+void TVTower_Boss_RingEffects_80140A90(TVBossActor *ent, int unused1, int unused2) {
     RECT dir;
-    RECT sp20;
+    RECT spawnPos;
     RECT pos;
 
-    memset(&sp20, 0, 8);
-    sp20.x = ent->dir.vx;
-    sp20.w = ent->dir.vz;
-    dir = sp20;
+    memset(&spawnPos, 0, 8);
+    spawnPos.x = ent->dir.vx;
+    spawnPos.w = ent->dir.vz;
+    dir = spawnPos;
     memset(&pos, 0, 8);
     pos.x = ent->posX + ent->dir.vx / 4;
     pos.y = ent->posY - 0xA0;
     pos.w = ent->posZ + ent->dir.vz / 4;
-    sp20 = pos;
+    spawnPos = pos;
 
     if (ent->pitch > 0) {
-        sp20.y += ent->pitch;
+        spawnPos.y += ent->pitch;
     }
 
-    Effect_SpawnRings_800702E4((SVECTOR *)&sp20, (RingEffect *)D_80143850_frontRing, 1, 0, (SVECTOR *)&dir);
-    ((void (*)(RECT *))TVTower_SpawnStreaks8_8013DE24)(&sp20);
-    ((void (*)(RECT *))TVTower_SpawnStreaks8_8013DE24)(&sp20);
+    Effect_SpawnRings_800702E4((SVECTOR *)&spawnPos, (RingEffect *)D_80143850_frontRing, 1, 0, (SVECTOR *)&dir);
+    ((void (*)(RECT *))TVTower_SpawnStreaks8_8013DE24)(&spawnPos);
+    ((void (*)(RECT *))TVTower_SpawnStreaks8_8013DE24)(&spawnPos);
     Sound_PlaySE_800878D0(0x27);
     Sound_PlaySE_800878D0(0x28);
 }
@@ -1878,7 +1878,7 @@ void TVTower_Boss_Update_80140D60(void) {
         }
 
         if (o->timer < 0xAE && o->spinOrTint != 0) {
-            { u8 a8 = o->spinOrTint; TVTower_ScreenTint_8013E464(((a8 >> 2) << 16) | ((a8 >> 1) << 8) | a8); }
+            { u8 tint = o->spinOrTint; TVTower_ScreenTint_8013E464(((tint >> 2) << 16) | ((tint >> 1) << 8) | tint); }
             o->spinOrTint--;
         }
 

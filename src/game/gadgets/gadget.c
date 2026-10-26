@@ -526,22 +526,22 @@ void MagicPunch_Update_8007A574(void) {
 // State-script op 4 entry 6 (D_800B035C_playerScriptCallbacks): sets angle gadgets+0x28 = 0 (despite the name a stretch: StunClub_Update passes min(angle, 0x800) + 0x800 to StunClub_DrawModel as the club's y scale), speed +0x2A = 0x190 / 0x320 and accel +0x2C = -0x40 / -0x80 by D_800E555E_padRightFlick & 8 (StunClub_Update_8009A8E0 integrates them). Which in-game move this is has not been checked; the 360 spin of the help text is driven by spinHold (PlayerAct_ClubSpinStart).
 void StunClub_InitSpin_8007AA7C(void) {
     Gadgets *p;
-    s16 var_v1;
+    s16 value;
 
     if (D_800E555E_padRightFlick & 8) {
         p = &D_800F51E0_gadgets;
-        var_v1 = 0x190;
-        p->u.stunClub.stretchSpeed = var_v1;
-        var_v1 = -0x40;
+        value = 0x190;
+        p->u.stunClub.stretchSpeed = value;
+        value = -0x40;
     } else {
         p = &D_800F51E0_gadgets;
-        var_v1 = 0x320;
-        p->u.stunClub.stretchSpeed = var_v1;
-        var_v1 = -0x80;
+        value = 0x320;
+        p->u.stunClub.stretchSpeed = value;
+        value = -0x80;
     }
 
     p->u.stunClub.stretch = 0;
-    p->u.stunClub.accel = var_v1;
+    p->u.stunClub.accel = value;
 }
 
 // Resets the Stun Club state gadgets+0x24..+0x50 (angle/speed/accel +0x28..+0x2C = 0, +0x48 = -1, +0x4A = 0x1000); Gadget_Switch runs it when switching to gadget 0 from another gadget.
@@ -1335,8 +1335,8 @@ void Capture_Update_8007C300(void) {
 
 // ---- Stun Club hit spheres ------------------------------------------------
 
-// arg0 is unused (Player_RunStateScript passes &sv). The two spheres sit between the u.stunClub inner and outer points, 1/8 and 5/8 of the way out; the first is 0x20 wider.
-void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 radius, s16 arg2, s16 collFlags) {
+// The first parameter is unused (Player_RunStateScript passes &sv). The two spheres sit between the u.stunClub inner and outer points, 1/8 and 5/8 of the way out; the first is 0x20 wider.
+void Gadget_SpawnHitSpheres_8007C4C8(s32 unused, s16 radius, s16 attack, s16 collFlags) {
     CollisionShape *shape;
 
     shape = Collision_AllocShape_80072280();
@@ -1346,7 +1346,7 @@ void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 radius, s16 arg2, s16 collFla
         shape->z = (D_800F51E0_gadgets.u.stunClub.outer.vz + D_800F51E0_gadgets.u.stunClub.inner.vz * 7) >> 3;
         shape->radius = radius + 0x20;
         shape->dir = D_800EC2A0_player.dir;
-        shape->attack = arg2;
+        shape->attack = attack;
         shape->flags = collFlags;
         D_800F51E0_gadgets.u.stunClub.hitA = shape;
         Collision_Set_80071EA4(6, shape, (CollisionOwner *)&D_800EC2A0_player);
@@ -1359,7 +1359,7 @@ void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 radius, s16 arg2, s16 collFla
         shape->z = (D_800F51E0_gadgets.u.stunClub.outer.vz * 5 + D_800F51E0_gadgets.u.stunClub.inner.vz * 3) >> 3;
         shape->radius = radius;
         shape->dir = D_800EC2A0_player.dir;
-        shape->attack = arg2;
+        shape->attack = attack;
         shape->flags = collFlags;
         D_800F51E0_gadgets.u.stunClub.hitB = shape;
         Collision_Set_80071EA4(6, shape, (CollisionOwner *)&D_800EC2A0_player);
@@ -1498,7 +1498,7 @@ void Gadget_RestoreLoadout_8007CA70(void) {
     D_800EC392_heldGadget = D_800F51E0_gadgets.savedHeld;
 }
 
-s32 Gadget_CanUse_8007CAA8(s32 arg0) {
+s32 Gadget_CanUse_8007CAA8(s32 unused) {
     u16 state;
 
     if (D_800EC2A0_player.cookies <= 0) {
@@ -1540,7 +1540,7 @@ void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
     SVECTOR rot;
     MATRIX m1;
     MATRIX m2;
-    s32 sp68[2];
+    s32 gteFlag[2];
     s32 temp;
     s32 val;
 
@@ -1566,7 +1566,7 @@ void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist) {
     rot.vz = -0x1AE;
     SetRotMatrix(&m1);
     SetTransMatrix(&m1);
-    RotTrans(&rot, (VECTOR *)&m2.t[0], (VECTOR *)sp68);
+    RotTrans(&rot, (VECTOR *)&m2.t[0], (VECTOR *)gteFlag);
 
     if (setFist != 0) {
         D_800F51E0_gadgets.u.magicPunch.fist.vx = m2.t[0];

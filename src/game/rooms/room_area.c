@@ -1637,7 +1637,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
 #undef MAX
 #undef CLAMP
 
-s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 arg3) {
+s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll) {
     s32 i;
     s32 result;
     s32 dx;
@@ -1678,7 +1678,7 @@ s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 arg3) {
     if (result == 0) {
         result = 0xFFFF;
 
-        if (arg3 == 0) {
+        if (defaultAll == 0) {
             result = 0x8000;
         }
     }

@@ -88,8 +88,8 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     s16 rx;
     s16 ry;
     s16 m;
-    s16 a0;
-    s16 a1;
+    s16 ang0;
+    s16 ang1;
     s16 d;
     s32 fz;
     s32 gx;
@@ -253,7 +253,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             a = a * m / 16;
         }
 
-        a0 = a;
+        ang0 = a;
         m = Ski_Dist2D_8011EDE0(rx, ry);
 
         if (ry < 0) {
@@ -277,29 +277,29 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             a = a * m / 16;
         }
 
-        a1 = a;
+        ang1 = a;
 
-        if (a0 & 0x200) {
-            a0 |= 0xFE00;
+        if (ang0 & 0x200) {
+            ang0 |= 0xFE00;
         } else {
-            a0 &= 0x1FF;
+            ang0 &= 0x1FF;
         }
 
-        if (a1 & 0x200) {
-            a1 |= 0xFE00;
+        if (ang1 & 0x200) {
+            ang1 |= 0xFE00;
         } else {
-            a1 &= 0x1FF;
+            ang1 &= 0x1FF;
         }
 
-        d = a1 - a0;
+        d = ang1 - ang0;
         if (d >= 0) {
             if (d < 0x41) {
                 m = 0x80 - d * 2;
-                a0 = o->angle1 = (a0 + a1) / 2;
+                ang0 = o->angle1 = (ang0 + ang1) / 2;
             } else {
-                a0 += 0x20;
-                a1 -= 0x20;
-                m = a1 - a0;
+                ang0 += 0x20;
+                ang1 -= 0x20;
+                m = ang1 - ang0;
                 if (m >= 0x180) {
                     m = 0x180;
                 }
@@ -310,12 +310,12 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
 
                 m = 0x80 - d * 2;
                 t_2 = -d;
-                a0 -= t_2 / 4;
-                a1 += t_2 / 4;
+                ang0 -= t_2 / 4;
+                ang1 += t_2 / 4;
             } else {
-                a0 -= 0x10;
-                a1 += 0x10;
-                m = (a0 - a1 - 0x20) / 2 + 0x100;
+                ang0 -= 0x10;
+                ang1 += 0x10;
+                m = (ang0 - ang1 - 0x20) / 2 + 0x100;
                 if (m >= 0x180) {
                     m = 0x180;
                 }
@@ -335,22 +335,22 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         }
 
         {
-            s32 t_4 = (a0 - o->angle0) / 4;
+            s32 t_4 = (ang0 - o->angle0) / 4;
 
             if (t_4 != 0) {
                 o->angle0 += t_4;
             } else {
-                o->angle0 = a0;
+                o->angle0 = ang0;
             }
         }
 
         {
-            s32 t_5 = (a1 - o->angle1) / 4;
+            s32 t_5 = (ang1 - o->angle1) / 4;
 
             if (t_5 != 0) {
                 o->angle1 += t_5;
             } else {
-                o->angle1 = a1;
+                o->angle1 = ang1;
             }
         }
     } else {
@@ -395,22 +395,22 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
 
     o->angleSmooth0 += (o->angle0 - o->angleSmooth0) >> 2;
     o->angleSmooth1 += (o->angle1 - o->angleSmooth1) >> 2;
-    a0 = o->angleSmooth0;
-    a1 = o->angleSmooth1;
+    ang0 = o->angleSmooth0;
+    ang1 = o->angleSmooth1;
 
-    if (a0 & 0x200) {
-        a0 |= 0xFE00;
+    if (ang0 & 0x200) {
+        ang0 |= 0xFE00;
     } else {
-        a0 &= 0x1FF;
+        ang0 &= 0x1FF;
     }
 
-    if (a1 & 0x200) {
-        a1 |= 0xFE00;
+    if (ang1 & 0x200) {
+        ang1 |= 0xFE00;
     } else {
-        a1 &= 0x1FF;
+        ang1 &= 0x1FF;
     }
 
-    mid = (a0 + a1) / 2;
+    mid = (ang0 + ang1) / 2;
 
     if (o->push0 + o->push1 >= 0x20 && o->skiSpread < 0x90) {
         o->pushBoostCharge += (0x90 - o->skiSpread) >> 1;
@@ -461,8 +461,8 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     }
 
     th = o->heading >> 8;
-    sn = SIN(th - a0);
-    cs = COS(th - a0);
+    sn = SIN(th - ang0);
+    cs = COS(th - ang0);
     acc = 0;
     fwd = (sn * o->velX + cs * o->velZ) / 0x40000;
     m = (o->skiSpread >> 2) + 0x18;
@@ -499,8 +499,8 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     }
 
     {
-        sn = SIN(th - a1);
-        cs = COS(th - a1);
+        sn = SIN(th - ang1);
+        cs = COS(th - ang1);
 
         if (v48 != 0) {
             if (fwd >= 0x100) {
@@ -574,14 +574,14 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         s32 e1;
 
         // fwd is reused for the projected speed: its long-lived pseudo keeps p0 out of a0
-        sn = SIN(th - a0);
-        cs = COS(th - a0);
+        sn = SIN(th - ang0);
+        cs = COS(th - ang0);
         fwd = (sn * vx_2 + cs * vz) / 1024;
         s50 = (cs * vx_2 - sn * vz) / 1024;
         q0x = sn * fwd / 1024;
         q0z = cs * fwd / 1024;
-        sn = SIN(th - a1);
-        cs = COS(th - a1);
+        sn = SIN(th - ang1);
+        cs = COS(th - ang1);
         fwd = (sn * vx_2 + cs * vz) / 1024;
         s54 = (cs * vx_2 - sn * vz) / 1024;
         e1 = sn * fwd / 1024;
@@ -592,9 +592,9 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         if (o->flags & 1) {
             s16 lv;
 
-            m = a0;
+            m = ang0;
 
-            if (a0 < 0) {
+            if (ang0 < 0) {
                 m = -m;
             }
 
@@ -603,10 +603,10 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                 m = 0;
             }
 
-            a = a1;
+            a = ang1;
 
-            if (a1 < 0) {
-                a = -a1;
+            if (ang1 < 0) {
+                a = -ang1;
             }
 
             a -= 0x40;
@@ -846,13 +846,13 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             s16 t_7;
             s32 v;
 
-            t_7 = (o->heading >> 8) - a0;
+            t_7 = (o->heading >> 8) - ang0;
             k = (SIN(t_7) >> 4) + 0x80;
             q_1 = h00 * 0x100 + (h01 - h00) * k;
             v = (COS(t_7) >> 4) + 0x80;
             r1 = h10 * 0x100 + (h11 - h10) * k;
             o->groundSlope0 += (s16)((h00 + h01 + h10 + h11) * 4 - (((q_1 << 8) + (r1 - q_1) * v) >> 12)) - o->groundSlope0 >> 3;
-            t_7 = (o->heading >> 8) - a1;
+            t_7 = (o->heading >> 8) - ang1;
             k = (SIN(t_7) >> 4) + 0x80;
             q_1 = h00 * 0x100 + (h01 - h00) * k;
             v = (COS(t_7) >> 4) + 0x80;
@@ -967,8 +967,8 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     r->ySpringOffset = o->ySpring - o->y;
     r->heading = o->heading / 256;
     r->skiSpread = o->skiSpread + 0x60;
-    r->angleSmooth0 = a0;
-    r->angleSmooth1 = a1;
+    r->angleSmooth0 = ang0;
+    r->angleSmooth1 = ang1;
     r->angleAvg = (o->angle0 + o->angle1) / 2;
     r->push0 = v40;
     r->push1 = v48;

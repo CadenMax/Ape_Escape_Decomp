@@ -96,7 +96,7 @@ struct SndBankHdr;
 struct Vec;
 
 extern void Boxing_DrawModelPrims_80100CC0(u8 *base, u8 *sxy, u8 *zt, u32 *ot);
-extern void Boxing_DrawBoxer_80101620(struct Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, u16 useAltHead);
+extern void Boxing_DrawBoxer_80101620(struct Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 view, u16 useAltHead);
 extern void Boxing_DrawSpriteList_80101D1C(s16 *rec);
 extern void Boxing_DrawSprite_80101F00(u32 *ot, s16 x, s16 y, s16 idx);
 extern void Boxing_DrawText_80102150(u16 *s, s32 ot, struct Glyph *g, s16 uv, s16 clut, s16 tpage);
@@ -118,7 +118,7 @@ extern void Boxing_SpawnLightImpactParticles_8010C554(s16 x, s16 y, s16 z, SVECT
 extern void Boxing_InitNumber_8010DC20(BoxingNumber *n, s16 v);
 extern void Boxing_SetGaugeNeedle_8010E9E8(POLY_FT4 *poly, s16 value);
 extern void Boxing_DrawTrainingHud_8010EAFC(s32 unused);
-extern void Boxing_CountTrainingHit_80110650(s16 arg0);
+extern void Boxing_CountTrainingHit_80110650(s16 gauge);
 extern s32 Boxing_LoadTim_801107AC(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy);
 extern s16 Boxing_Atan2_80110B90(s16 x, s16 y);
 extern u8 *Boxing_LoadFile_801112FC(char *name, u8 *dst);
