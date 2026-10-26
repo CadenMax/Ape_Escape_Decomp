@@ -5667,7 +5667,18 @@ def _verified_counts():
     saved = IMAGE_KEY
     for img in images():
         cells, _ = _cells_for_row(img)
-        for n, c, src, key in cells:
+        # a C function inside a span the disassembler merged with the one
+        # before it has no cell of its own, but it is a function with a name
+        starts = {(key, addr_in_name(n)) for n, _, _, key in cells}
+        extra = []
+        for key in _segment_keys(img):
+            try:
+                select_image(key)
+            except SystemExit:
+                continue
+            extra += [(name, "m", path, key) for addr, (name, path) in src_funcs_by_addr().items()
+                      if (key, addr) not in starts]
+        for n, c, src, key in cells + extra:
             addr = addr_in_name(n)
             a = f"{addr:08X}" if addr is not None else ""
             name = src_func_name(src, addr) if src is not None else n
