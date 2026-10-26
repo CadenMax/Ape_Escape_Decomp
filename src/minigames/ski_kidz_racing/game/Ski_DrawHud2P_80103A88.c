@@ -1,26 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-typedef struct {
-    s32 unk0; // 0x00
-    u8 r0;                              // SPRT r0
-    u8 g0;                              // SPRT g0
-    u8 b0;                              // SPRT b0
-    u8 unk7; // 0x07
-    s16 x0;                             // SPRT x0
-    s16 y0;                             // SPRT y0
-    u8 u0;                              // SPRT u0
-    u8 v0;                              // SPRT v0
-    s16 clut;                           // SPRT clut
-    s16 w;                              // SPRT w
-    s16 h;                              // SPRT h
-} SubA;
-
-typedef struct {
-    s32 unk0; // 0x00
-    s32 unk4; // 0x04
-    s32 unk8; // 0x08
-} SubB;
+#include "banana.h"
 
 typedef struct {
     u16 x;                              // screen x
@@ -64,12 +44,12 @@ extern s16 D_80144E60_messageX[];
 extern s16 D_80144E70_messageY[];
 extern u8 *D_80155920_messageText[];
 extern Entry D_8013832C_bannerTable[];
-extern SubA D_80141D30_bannerSprites[];
-extern SubB D_80140518_bannerDrawMode[];
-extern SubB D_801420B0_textDrawModesCopy[];
-extern SubB D_8015F228_textDrawModes[];
-extern SubA D_80141D58_courseMapSprites[];
-extern SubB D_80144E28_courseMapDrawModes[];
+extern SPRT D_80141D30_bannerSprites[];
+extern DR_MODE D_80140518_bannerDrawMode[];
+extern DR_MODE D_801420B0_textDrawModesCopy[];
+extern DR_MODE D_8015F228_textDrawModes[];
+extern SPRT D_80141D58_courseMapSprites[];
+extern DR_MODE D_80144E28_courseMapDrawModes[];
 extern Box D_801558D0_rankSprites[];
 extern s16 D_80179D58_gridOrder[];
 extern s16 D_80179D38_rankOrder[];
@@ -80,10 +60,10 @@ extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 
 extern void Ski_DrawPropText_8010147C(s16, s16, u8 *, s16);
 extern void AddPrim(void *, void *);
-extern void SetSprt(SubA *);
-extern void SetSemiTrans(SubA *, s32);
-extern void SetShadeTex(SubA *, s32);
-extern void SetDrawMode(SubB *, s32, s32, s32, s32);
+extern void SetSprt(SPRT *);
+extern void SetSemiTrans(SPRT *, s32);
+extern void SetShadeTex(SPRT *, s32);
+extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
 extern void sprintf(u8 *, u8 *, ...);
 
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {

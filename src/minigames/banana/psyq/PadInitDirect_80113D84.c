@@ -1,18 +1,5 @@
 #include "ctx.h"
-
-typedef struct Pad {
-    u8 pad0[0xC];
-    s32 unkC;                           // base of further 0xF0-byte port blocks (unkC + n * 0xF0 goes to the send/receive steps); 0 here; multitap use unverified
-    struct Pad *unk10;                  // set to the port block's own address here; PadGetState compares it with the block
-    u8 pad14[0x30 - 0x14];
-    u8 *recvBuf;                        // caller receive buffer (PadInitDirect argument)
-    u8 pad34[0x3C - 0x34];
-    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
-    u8 *txRaw;                          // raw sent bytes (D_8011CB58_txrawdata[port])
-    u8 pad44[0x5D - 0x44];
-    u8 actAlign[6];                     // actuator alignment table, 6 bytes, 0xFF = unused
-    u8 pad63[0xF0 - 0x63];
-} Pad;
+#include "mini3_libpad.h"
 
 extern s32 D_80118C38_padIntExec;
 extern s32 D_80118C4C_padModeMtap;
@@ -23,8 +10,8 @@ extern void *D_80118C0C_padFuncCurrLimit;
 extern void *D_80118C10_padFuncPtr2Port;
 extern void *D_80118C14_padFuncPort2Info;
 extern void *D_80118C24_padFuncClrCmdNo;
-extern Pad *D_80118C34_padPorts;
-extern Pad D_8011CBA0_padPortBufs[];
+extern PadPort *D_80118C34_padPorts;
+extern PadPort D_8011CBA0_padPortBufs[];
 extern u8 D_8011CB10_rxrawdata[][0x23];
 extern u8 D_8011CB58_txrawdata[][0x23];
 extern void LibPad_padInitDirSeq_801143E4(void);
@@ -39,7 +26,7 @@ extern u8 *LibPad_port2PadInfo_801143C0(s32 port);
 extern s32 LibPad_dirClrCmdNo_80114040();
 
 void PadInitDirect_80113D84(u8 *buf0, u8 *buf1) {
-    Pad *p;
+    PadPort *p;
     s32 i;
     s32 j;
     u8 *q;

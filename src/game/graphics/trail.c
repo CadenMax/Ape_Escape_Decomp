@@ -14,6 +14,7 @@
 #include "libgpu.h"
 #undef addPrim                          // this file links with its own tag24.h addPrim below, not the SDK macro
 #include "roomgrid.h"
+#include "roommodel.h"
 
 // Memory-operand forms (offsets folded into the lwc2/swc2), gte_extra.h style
 #define gte_ldv2_m( r0 ) __asm__ volatile (                     \
@@ -110,11 +111,6 @@ typedef struct {
     u16 uv3;
     u16 pad3;
 } PolyFT4;
-
-// 8 bytes copied as one unaligned block.
-typedef struct {
-    u8 b[8];
-} Bytes8;
 
 // A trail point as Trail_Push_8001F8D0 copies it in (TrailPt as bytes).
 typedef struct {
@@ -215,12 +211,6 @@ typedef struct {
     s8 pad3CC[0x3F4 - 0x3CC];
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } ScreenDrawScratch;
-
-// A model header as Model_SetFlatColour_80020A40 reads it: the colour count.
-typedef struct ColourCountHdr {
-    char pad0[8];
-    u16 colourCount;                    // colour count
-} ColourCountHdr;
 
 // The scratchpad (0x1F800000) as Model_SetFlatColour_80020A40 fills it.
 typedef struct FlatColourScratch {
@@ -868,7 +858,10 @@ void Model_DrawScreen_800207D4(ScreenModel *m, SVECTOR *pos, SVECTOR *rot, VECTO
 }
 
 // Fills the scratchpad colour table with one colour (colour) for the model's colour count and sets uv offset +0x3C6 = uvOffset, clut offset +0x3C4 = clut, emit flags +0x3F4 = flags and the fog pair. Only caller Radar_UpdateGadget_80099E50 (flags 6).
-void Model_SetFlatColour_80020A40(ColourCountHdr **mdl, u16 uvOffset, u16 clut, u8 flags, u32 colour) {
+// A model header as Model_SetFlatColour_80020A40 reads it: the colour count.
+// ModelHdr fields as Model_SetFlatColour_80020A40 uses them:
+//   colourCount: colour count
+void Model_SetFlatColour_80020A40(ModelHdr **mdl, u16 uvOffset, u16 clut, u8 flags, u32 colour) {
     FlatColourScratch *s = (FlatColourScratch *)0x1F800000;
     s32 i;
 

@@ -59,4 +59,32 @@ typedef struct RoomModel {
 extern RoomModel *D_800B4E24_roomModels;
 extern void RoomModels_Draw_80016F54(void);
 
+// A model header (the zako, player, gadget and object models of the model files): the bone count (for a rigid model,
+// the bone it hangs on), the vertex and colour counts, then the colour words.
+typedef struct ModelHdr {
+    s32 unk0;               // 0x0
+    u16 boneCount;          // 0x4 bone count (bone records, boneAngles, matrices); Model_BindRigid_80015D30: the bone the model hangs on
+    u16 vertCount;          // 0x6 vertex count (8-byte verts; 16-byte in Model_BindWide / BindAuto with +0xA set)
+    u16 colourCount;        // 0x8 CVECTOR colour words after the header (+0xC)
+    u16 unkA;               // 0xA
+    u32 colours[1];         // 0xC the colour words (CVECTOR words, colourCount of them)
+} ModelHdr;
+
+// A model placement record of the room file: D_800EC410_game.modelPlacements[i] places D_800B4E24_roomModels[i].
+typedef struct ModelPlacement {
+    u16 model;              // 0x0 entry of Game.modelTable (ModelTableEntry) the model is bound from
+    u16 rot;                // 0x2 placement Y rotation: RotMatrixY (RotMatrixY, SDK) builds the type-3 model matrix from it; other types keep it in RoomModel.rotOrMtx
+    u16 x;                  // 0x4 position, copied into RoomModel.posX
+    u16 y;                  // 0x6
+    u16 z;                  // 0x8
+    u16 padA;
+} ModelPlacement;
+
+// An entry of D_800EC410_game.modelTable as RoomModel_BindFromTable_80015CE8 and Room_SetupModels_8003246C read
+// it: they step the table by entry * 4 and read the halfword 4 bytes on, past the table's first word.
+typedef struct ModelTableEntry {
+    u8 pad0[4];
+    u16 hdrOfs;             // 0x4 word offset of the model header in Game.modelTable
+} ModelTableEntry;
+
 #endif

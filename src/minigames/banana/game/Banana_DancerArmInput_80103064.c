@@ -2,10 +2,6 @@
 #include "libgpu.h"
 
 typedef struct {
-    s16 x, y;
-} Pos;
-
-typedef struct {
     u8 prev;
     u8 state;
     u8 dir;
@@ -36,8 +32,8 @@ typedef struct {
 
 typedef struct {
     POLY_FT4 prims[2][6];
-    Pos pos[6];
-    Pos off[6];
+    Vec2s pos[6];
+    Vec2s off[6];
     u8 pad210[0x1C];
     Ent1 ent[2];
 } Obj;

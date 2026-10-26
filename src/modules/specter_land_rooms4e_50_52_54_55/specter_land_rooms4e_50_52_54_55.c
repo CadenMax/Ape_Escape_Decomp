@@ -18,6 +18,8 @@
 #include "rccar.h"
 #include "ottag.h"
 #include "libgpu.h"
+#include "collision.h"
+#include "debris.h"
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -40,47 +42,6 @@ typedef struct {
     s8 vz;                              // z velocity (s8)
     u8 life;                            // frames left, 0 = free slot
 } Debris;
-
-typedef struct {
-    s16 x;                              // spawn position x; burst position x
-    s16 y;                              // spawn position y; burst position y
-    s16 z;                              // spawn position z; burst position z
-    s16 unk6;
-} Struct8013D6B8;
-
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 c1;
-    u32 xy1;
-    u32 c2;
-    u32 xy2;
-} PolyG3;
-
-typedef struct {
-    SVECTOR v[3];
-    u8 pad[8];
-} Tri;
-
-typedef struct {
-    MATRIX m;
-    MATRIX base;
-    SVECTOR rot;
-    Tri tri[4];
-    u32 sxy[3];
-    s32 otz;
-} Scratch;
-
-typedef struct {
-    s16 vx, vy, vz, pad;
-} Type19StartColumnEffectVec3s;
-
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
 
 typedef struct {
     u8 pad0[0x14];                      // 0x00
@@ -121,16 +82,6 @@ typedef struct {
     s16 mode, id;
 } Type6BSetAnimEntry;
 
-typedef struct {
-    u16 x;                              // 0x00 CollisionShape.x (low half)
-    u16 unk2;
-    u16 y;                              // 0x04 CollisionShape.y (low half)
-    u16 unk6;
-    u16 z;                              // 0x08 CollisionShape.z (low half)
-    u8 padA[0x1A];
-    s16 unk24;
-} Ent80140730;
-
 typedef struct Part {
     char pad0[8];
     s16 bone;                           // attach point bone
@@ -156,13 +107,9 @@ typedef struct {
     s32 timer;                          // frames left to draw, 0 = free slot
 } Type08FindFreeBoltEntry;
 
-typedef struct Blk8 {
-    u8 unk0[8];
-} Blk8;
-
 typedef struct Ent {
-    Blk8 start;                         // bolt start point
-    Blk8 end;                           // bolt end point
+    Bytes8 start;                         // bolt start point
+    Bytes8 end;                           // bolt end point
     s32 timer;                          // frames left to draw
 } Ent;
 
@@ -176,22 +123,6 @@ typedef struct Unk80140380 {
     s32 unk00;
     s32 unk04;
 } Unk80140380;
-
-typedef struct {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;                           // nonzero starts in state 1 with the target triggered (that it holds a saved state is unverified)
-    s16 target;                         // spawn entry triggered; spawn entry triggered on each change
-} Unk80140AA0;
-
-typedef struct AllListedOnEntry {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s8 pad[0x14];
-} AllListedOnEntry;
 
 typedef struct AllListedOnObj {
     s8 pad0[0xE];
@@ -213,133 +144,6 @@ typedef struct {
     short field16;
 } Task;
 
-typedef struct Arg0 {
-    s16 unk0;
-    s16 unk2;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 plusEntry;                      // spawn entry whose count pushes the object toward -z (-1 = none)
-    s16 minusEntry;                     // spawn entry whose count is subtracted (-1 = none)
-    s16 limit;                          // largest offset either way
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 loopSE;                         // handle of loop SE 0x7F while moved, -1 = none (the Mechanism.unk16 slot)
-} Arg0;
-
-typedef struct WorkArg {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 bounceEntry;                    // spawn entry whose room object ends the drift: on overlap SE 0xB6 and the platform goes back (-1 = none)
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 endX;                           // x at which the drift restarts: the bounce object's baseX
-    s16 unk12;
-    u16 moveZ;                          // state 0: z = baseZ - moveZ by the time x reaches endX (random each drift); after a hit: z step per frame (state 2 z += moveZ)
-} WorkArg;
-
-typedef struct {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 bounceEntry;                    // spawn entry whose room object ends the drift: on overlap SE 0xB6 and the platform goes back (-1 = none)
-    s16 padA;
-    s16 speed;                          // x distance per frame while drifting, also the return speed after an off-centre hit
-    s16 speedCentre;                    // return x speed after a centre hit
-    s16 endX;                           // x at which the drift restarts (the bounce object's baseX, Init)
-    s16 pad12;
-    s16 moveZ;                          // state 0: z = baseZ - moveZ by the time x reaches endX (random each drift); after a hit: z step per frame (state 2 z += moveZ)
-    s16 moveX;                          // x step per frame in state 2 (the Mechanism.unk16 slot)
-} Ctrl;
-
-typedef struct CountStretchInitArg0 {
-    s16 unk0; // 0x00
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6; // 0x06
-    s16 countEntry;                     // spawn entry whose count drives the z scale (-1 = none)
-    s16 scaleMax;                       // largest z scale; reaching it starts the hold
-    s16 scaleMin;                       // smallest (rest) z scale
-    s16 unkE; // 0x0E
-    s16 unk10; // 0x10
-    s16 scaleZ;                         // current z scale (0x1000 = 1)
-    s16 baseSizeZ;                      // the object's sizeZ at scale 1
-    s16 loopSE;                         // handle of loop SE 0x7F, -1 = none (the Mechanism.unk16 slot)
-} CountStretchInitArg0;
-
-typedef struct SndA {
-    s16 unk0[5];
-    s16 sizeZ;                          // 0x0A RoomObj.sizeZ
-    s16 unkC;
-    s16 model;                          // 0x0E RoomObj.model
-    s16 unk10[20];
-} SndA;
-
-typedef struct SndB {
-    s16 unk0[11];
-    s16 count;                          // 0x16 Mechanism.unk16
-} SndB;
-
-typedef struct Ctl {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // hold countdown in state 1
-    s16 countEntry;                     // spawn entry whose count drives the z scale (-1 = none)
-    s16 scaleMax;                       // largest z scale; reaching it starts the hold
-    s16 scaleMin;                       // smallest (rest) z scale
-    s16 shrinkStep;                     // subtracted from the scale per frame in state 2
-    s16 holdFrames;                     // loaded into timer on reaching scaleMax from state 0; the hold (state 1) lasts holdFrames + 1 frames
-    s16 scaleZ;                         // current z scale
-    s16 baseSizeZ;                      // the object's sizeZ at scale 1
-    s16 loopSE;                         // handle of loop SE 0x7F, -1 = none
-} Ctl;
-
-typedef struct SVec3 {
-    s16 x;
-    s16 y;
-    s16 z;
-} SVec3;
-
-struct Glob {
-    u8 pad0[0x8214];
-    SndA *roomObjs;                     // Game.roomObjs (0x8214)
-    u8 pad1[0x10];
-    SndB *mechanisms;                 // Game.mechanisms (0x8228)
-};
-
-typedef struct Entry38 {
-    char pad0[0xE];
-    s16 model;                          // 0x0E RoomObj.model
-    char pad10[8];
-    u16 flags;                          // 0x18 RoomObj.flags
-    char pad1A[0x1E];
-} Entry38;
-
-typedef struct S800F4410 {
-    char pad0[0x214];
-    Entry38 *roomObjs;                  // Game.roomObjs
-} S800F4410;
-
-typedef struct Struct8014 {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 timer;                          // frame counter of the sequence
-    s16 unk8;
-    s16 duration;                       // length of the sequence in 2-frame units
-    u16 objIds01;                       // room objects 0 (high byte) and 1 (low byte) to reveal, 0xFF = none
-    u16 objIds23;                       // room objects 2 and 3 to reveal (high / low byte)
-    u16 objIds45;                       // room objects 4 and 5 to reveal (high / low byte)
-    u16 objIds67;                       // room objects 6 and 7 to reveal (high / low byte)
-    s16 interval;                       // frames between reveals / 2: duration / object count
-} Struct8014;
-
 typedef struct Anim801418DC {
     u8 pad0[0x06]; // 0x00
     s16 timer;                          // frame counter of the sequence
@@ -351,32 +155,6 @@ typedef struct Anim801418DC {
     u16 objIds67;                       // room objects 6 and 7 to reveal (high / low byte)
     s16 interval;                       // frames between reveals / 2: duration / object count
 } Anim801418DC;
-
-typedef struct AppearOnTriggerInitCtrl {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 unk8;
-    s16 watchEntry;                     // spawn entry whose state 1 makes the object appear (-1 = none)
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 count;                          // 0x16 Mechanism.unk16; set -1 here when the watched entry is not on, not read by this mechanism
-} AppearOnTriggerInitCtrl;
-
-typedef struct Msg {
-    s16 unk0; // 0x00
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6; // 0x06
-    s16 unk8; // 0x08
-    s16 watchEntry;                     // spawn entry whose state 1 makes the object appear
-    s16 unkC; // 0x0C
-    s16 seStep;                         // value of the room object's unk32 (path step counter on path kinds) at which SE 0x9B plays in state 1
-} Msg;
 
 typedef struct Anim {
     s16 unk0;
@@ -393,228 +171,10 @@ typedef struct Anim {
     s16 holdTimer;                      // frames held at full height (state 2)
 } Anim;
 
-typedef struct Scale {
-    s16 x;
-    s16 y;
-    s16 z;
-} Scale;
-
-typedef struct {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj, -1 = use the passed object; 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 (or D_800AFB04_poweredRideFlag) applies the change; spawn entry whose state 1 sets D_800AFB02_barrierFlag; spawn entry whose state 1 starts the object running (flags mode 2)
-    s16 mode;                           // 0 hide the model (and the object), 1 hidden until triggered then shown, 2 rebind the model from the table
-    s16 model;                          // index into D_800B4E24_roomModels
-    s16 mesh;                           // mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
-} BarrierFlagUpdateArg0;
-
-typedef struct Arg8014205C {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 starts the object (event camera, freezeFlags 7)
-    s16 unkA;
-    s16 stopStep;                       // half the room object's unk32 (path step counter on path kinds) at which it stops: flags mode 1, state 2
-} Arg8014205C;
-
-typedef struct ShrinkAwayUpdateCtl {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // shrink frame counter
-    s16 watchEntry;                     // spawn entry whose state 1 starts the shrink (-1 = none)
-    s16 unkA;
-    s16 shrinkFrames;                   // frames to shrink to nothing
-} ShrinkAwayUpdateCtl;
-
-typedef struct Obj {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 sets D_800AFB02_barrierFlag; spawn entry whose state 1 starts the event camera
-} Obj;
-
-typedef struct Eff {
-    VECTOR pos;
-    u8 pad10[8];
-    SVECTOR rot;
-    s16 radius;                         // 0x20 CollisionShape.radius
-    u8 pad22[2];
-    s16 unk24;
-    s16 flags;                          // 0x26 CollisionShape.flags
-} Eff;
-
-typedef struct {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state; 3 when the watched entry is already 1, else 0
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 powers the ride and sets D_800AFB04_poweredRideFlag
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 hideEntry;                      // spawn entry whose room object is hidden (flag 0x8000, model areaMask 0) at init when already powered
-} Arg;
-
-typedef struct PoweredRideUpdateAnim {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frame counter in states 1, 2 and 4
-    s16 watchEntry;                     // spawn entry whose state 1 starts state 1 (event camera 0, target triggered, loop SE 0xC0)
-    s16 powerFrames;                    // state 1 (loop SE 0xC0) ends, to state 3, once timer passes it: powerFrames + 1 frames
-    s16 target;                         // spawn entry triggered when powered
-    s16 runFrames;                      // frames the object runs (flags mode 2) after Spike steps on, then back to mode 1
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 loopSE;                         // handle of loop SE 0xC0 (the Mechanism.unk16 slot)
-} PoweredRideUpdateAnim;
-
-typedef struct Unk38 {
-    u16 x;                              // 0x00 RoomObj.x
-    u8 pad2[0xC];
-    s16 model;                          // 0x0E RoomObj.model
-    u8 pad10[8];
-    u16 flags;                          // 0x18 RoomObj.flags
-    u8 pad1A[0x1E];
-} Unk38;
-
-typedef struct ShowByFlagInitArg0 {
-    u8 pad0[4];
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    u8 pad6[2];
-    s16 mode;                           // 0 hidden unless the flag is 1, 1 hidden when the flag is set, else moved by shiftX when the flag is 1
-    s16 shiftX;                         // x offset added to the object and its model when the flag is 1 (mode 2+)
-} ShowByFlagInitArg0;
-
-struct UnkBig {
-    u8 pad0[0x812E];
-    u16 room;                           // Game.room (0x812E)
-    u8 pad8130[0xE4];
-    Unk38 *roomObjs;                    // Game.roomObjs (0x8214)
-};
-
-typedef struct {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting for count > threshold with playerMode 8, 1 waiting for playerMode 0, 2 done
-    s16 unk4;
-    s16 unk6;
-    s16 countEntry;                     // spawn entry whose count is tested
-    s16 threshold;                      // count that must be exceeded
-    s16 eventCam;                       // event camera number + 1, 0 = none
-    s16 target;                         // first spawn entry triggered
-    s16 target2;                        // second spawn entry triggered
-} Actor;
-
-typedef struct EnableOnCrossXInitActor {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 (or story byte 13 = 5) starts the mechanism finished
-    s16 unkA;
-    s16 enableEntry;                    // spawn entry held in state 3 until Spike passes x 0, then set to state 0; its room object gets flag 0x8000 at init
-    s16 unkE;
-} EnableOnCrossXInitActor;
-
-typedef struct EnableOnCrossXUpdateArg {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 eventCam;                       // event camera number + 1, 0 = none
-    s16 enableEntry;                    // spawn entry set to state 0 when Spike passes x 0
-} EnableOnCrossXUpdateArg;
-
-typedef struct StepRideUpdateActor {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames since Spike stepped on
-    s16 runFrames;                      // frames the object runs (flags mode 2), then back to mode 1
-} StepRideUpdateActor;
-
-typedef struct Entity801430B0 {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state; 2 when the watched entry is already 1, else 0
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 turns the barrier off (state 2 at init, fade in Update)
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 loopSE;                         // handle of loop SE 0x66 (the Mechanism.unk16 slot)
-} Entity801430B0;
-
-typedef struct {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // fade frame counter in state 1
-    s16 watchEntry;                     // spawn entry whose state 1 starts the fade (event camera 0, loop SE 0x66 stopped)
-    u8 padA[0xC];
-    s16 loopSE;                         // handle of loop SE 0x66
-} ZapBarrierUpdateCtrl;
-
 typedef struct {
     SVECTOR rot;
     s32 x, y, z;
 } Spawn;
-
-typedef struct {
-    s32 x, y, z;
-    u8 padC[0xC];
-    SVECTOR rot;
-    s16 radius;                         // 0x20 CollisionShape.radius
-    u8 pad22[2];
-    s16 unk24;
-    s16 flags;                          // 0x26 CollisionShape.flags
-} ZapBarrierUpdateEff;
-
-typedef struct SwapModelInitActor {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 swaps the model
-    s16 unkA;
-    s16 model;                          // index into D_800B4E24_roomModels
-    s16 mesh;                           // mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
-} SwapModelInitActor;
-
-typedef struct Entity {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 timer;                          // countdown from 300 after the swap: the BGM starts at 90 and SE 0xB9 fades below it
-    s16 watchEntry;                     // spawn entry whose state 1 swaps the model
-    s16 unkA;
-    s16 model;                          // index into D_800B4E24_roomModels
-    s16 mesh;                           // mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
-    s16 unk10;
-    s16 unk12;
-    s16 loopSE;                         // handle of loop SE 0xB9
-} Entity;
-
-typedef struct Cmd {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj, -1 = use the passed object
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 (or D_800AFB04_poweredRideFlag) applies the change
-    s16 mode;                           // 0 hide the model (and the object), 1 hidden until triggered then shown, 2 rebind the model from the table
-    s16 model;                          // index into D_800B4E24_roomModels
-    s16 mesh;                           // mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
-} Cmd;
 
 typedef struct AmbientSEInitActor {
     u8 unk00[8]; // 0x00
@@ -632,29 +192,6 @@ typedef struct AmbientSEUpdateObj {
     s16 loopSEB8;                       // handle of loop SE 0xB8
     s16 watchEntry;                     // spawn entry whose state gates SE 0x91 in room 0x4E
 } AmbientSEUpdateObj;
-
-typedef struct EventCamOnTriggerUpdateActor {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 starts event camera 0
-} EventCamOnTriggerUpdateActor;
-
-typedef struct Unk80143D80 {
-    s16 unk0; // 0x00
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4; // 0x04
-    s16 unk6; // 0x06
-    u16 startState;                     // the state the entry starts in
-} Unk80143D80;
-
-typedef struct FinishOnTriggerUpdateActor {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s8  unk4[8];
-    s16 watchEntry;                     // spawn entry whose state 1 moves this one to state 5
-} FinishOnTriggerUpdateActor;
 
 extern Debris D_80144590_debris[];
 extern u16 D_800AE9D0_rand1;
@@ -675,7 +212,7 @@ extern Type08FindFreeBoltEntry D_80144AD0_type08Bolts[];
 extern u8 D_8014416C_fireRing[];
 extern u8 *D_800F4638_mechanisms;
 extern RCCar D_800F5AE0_rcCar;
-extern S800F4410 D_800F4410_gameHi;
+extern GameHi D_800F4410_gameHi;
 extern s16 D_800EC2F8_playerFloorObj;
 extern s16 D_800AFB02_barrierFlag;
 extern s32 D_800EC2C4_playerPosX;
@@ -691,7 +228,7 @@ extern void SetTransMatrix(MATRIX *);
 extern void Effect_Spawn_80069918(int, SVECTOR *);
 extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void *memset(void *dst, s32 c, s32 n);
-extern void Effect_SpawnGlow_8006EDD8(Struct8013D6B8 *, s32, s32, s32);
+extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
 extern int rcos(int);
 extern int rsin(int);
 extern void Effect_SpawnZigzag_80070BD0(void *, int, int, int);
@@ -719,7 +256,7 @@ extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 extern s32 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, void *arg2);
 extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
-extern void Effect_StartLightColumn_8006B37C(Type19StartColumnEffectVec3s *v);
+extern void Effect_StartLightColumn_8006B37C(SVECTOR *v);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 // Called through a cast where the bytes need it: calls that read an s32 return value.
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
@@ -741,14 +278,14 @@ extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 extern void Zako_Kill_80051EB8(s32, s32);
 extern void Zako_DropItems_8005218C(Zako *);
 extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
-extern Ent80140730 *Collision_GetShape_800721D0(s32);
+extern CollisionShape *Collision_GetShape_800721D0(s32);
 extern s32 Collision_GetType_80072214(s32);
 extern s32 Zako_FallToGround_800564AC(Zako *);
 extern void Effect_DrawBolt_8006F2D4(SVECTOR *from, SVECTOR *to, u16 seed);
 extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
 extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s16, s16, s16);
-extern void Mechanism_Trigger_8008FD10(s32, Actor *);
+extern void Mechanism_Trigger_8008FD10(s32, Mechanism *);
 extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
 extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
 extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
@@ -758,8 +295,8 @@ extern void Matrix_FromScale_800147F0(SVECTOR *, void *);
 extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
 // Called through a cast where the bytes need it: calls that pass 2 arguments; calls that pass 3 arguments.
 extern void EventCam_Start_8004D3BC(s32);
-extern ZapBarrierUpdateEff *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, ZapBarrierUpdateEff *, s32);
+extern CollisionShape *Collision_AllocShape_80072280(void);
+extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
 extern u32 Save_ProgressByte_8009648C(u32 idx);
 // Called through a cast where the bytes need it: calls that pass 2 arguments.
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s16, RoomObj *);
@@ -775,13 +312,6 @@ s32 Mechanism_AllListedOn_80140B7C(AllListedOnObj *self);
 
 // ---- Mechanisms -----------------------------------------------------------
 
-// A packet cursor: one packet after another, of several kinds.
-typedef union {
-    u8 *b;
-    DR_TPAGE *tpage;
-    PolyG3 *polyG3;
-} PacketCursor;
-
 s32 Mechanism_DebrisInit_8013D000(void) {
     s32 i;
 
@@ -794,7 +324,7 @@ s32 Mechanism_DebrisInit_8013D000(void) {
 
 // ---- Specter Land ---------------------------------------------------------
 
-void SpecterLand_AddDebris_8013D028(Struct8013D6B8 *pos, s32 n) {
+void SpecterLand_AddDebris_8013D028(SVECTOR *pos, s32 n) {
     s32 i;
     s32 count;
     u16 x;
@@ -803,10 +333,10 @@ void SpecterLand_AddDebris_8013D028(Struct8013D6B8 *pos, s32 n) {
     s16 groundY;
 
     count = n;
-    x = pos->x;
-    y = pos->y;
-    z = pos->z;
-    groundY = Ground_GetHeight_80043420(pos->x, pos->y, pos->z);
+    x = pos->vx;
+    y = pos->vy;
+    z = pos->vz;
+    groundY = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
 
     for (i = 15; i >= 0; i--) {
         if (D_80144590_debris[i].life == 0) {
@@ -829,9 +359,9 @@ void SpecterLand_AddDebris_8013D028(Struct8013D6B8 *pos, s32 n) {
 // ---- Mechanisms -----------------------------------------------------------
 
 s32 Mechanism_DebrisUpdate_8013D218(void) {
-    Scratch *sp = (Scratch *)0x1F800000;
+    DebrisScratch *sp = (DebrisScratch *)0x1F800000;
     Debris *p;
-    PacketCursor prim;
+    DebrisPacket prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -929,7 +459,7 @@ s32 Mechanism_DebrisUpdate_8013D218(void) {
                 setlen(prim.polyG3, 1);
                 prim.tpage->code[0] = 0xE1000220;
                 addPrim(&ot[sp->otz], prim.polyG3);
-                prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+                prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
             }
         }
     }
@@ -942,14 +472,14 @@ s32 Mechanism_DebrisUpdate_8013D218(void) {
 
 // Main's handler for types 0x3A and 0x43 (ZakoAI_Type3A_43) calls 0x8013D6B8 in rooms 0x51 and 0x52 and 0x80141418 in other rooms; this module's copy runs in room 0x52. bns.0B9000 (room 0x51) has the same function at the same address, and bns.0AB000 has it at 0x80141418.
 void ZakoAI_Type3A_DefeatBurst_8013D6B8(s16 x, s32 y, s16 z) {
-    Struct8013D6B8 pos;
+    SVECTOR pos;
 
     memset(&pos, 0, 8);
-    pos.x = x;
-    pos.y = y - 0x60;
-    pos.z = z;
+    pos.vx = x;
+    pos.vy = y - 0x60;
+    pos.vz = z;
     SpecterLand_AddDebris_8013D028(&pos, 0x10);
-    Effect_Spawn_80069918(0x112, (SVECTOR *)&pos);
+    Effect_Spawn_80069918(0x112, &pos);
     Effect_SpawnGlow_8006EDD8(&pos, 5, 0x80, 0);
 }
 
@@ -974,7 +504,7 @@ void ZakoAI_Type6B_DamageZigzag_8013D840(Zako *z) {
     D_800AE9D0_rand1 = r;
 
     if (((r >> 8) & 0xF) == 0) {
-        Obj_PlaySE_80055424((Zako *)z, 0x5B);
+        Obj_PlaySE_80055424(z, 0x5B);
     }
 }
 
@@ -1288,7 +818,7 @@ void ZakoAI_Type59_Update_8013E340(Zako *obj) {
         v.vx = obj->posX + s;
         v.vy = obj->posY;
         v.vz = obj->posZ + c;
-        Shadow_Draw_8001F624(&v, ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
+        Shadow_Draw_8001F624(&v, (Ground_GetHeight_80043420)(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
     }
 }
 
@@ -1312,8 +842,8 @@ void ZakoAI_Type19_StopLoopSE_8013E6B4(Zako *z) {
 }
 
 void ZakoAI_Type19_StartColumnEffect_8013E6F8(Zako *z) {
-    Type19StartColumnEffectVec3s pos;
-    Type19StartColumnEffectVec3s base;
+    SVECTOR pos;
+    SVECTOR base;
 
     memset(&base, 0, 8);
     base.vx = z->posX;
@@ -1772,7 +1302,7 @@ void ZakoAI_Type6B_Explode_8013F850(Zako *z) {
 
 s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
     u32 flags;
-    Ent80140730 *obj;
+    CollisionShape *obj;
     s32 kind;
 
     if (z->kbMode != 0) {
@@ -1827,7 +1357,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
         if ((z->contact >> 28) == 0xB) {
             obj = Collision_GetShape_800721D0((u16) z->contact & 0xFFF);
             kind = Collision_GetType_80072214((u16) z->contact & 0xFFF);
-            if (((obj->unk24 & 0xFF00) != 0xD00) && (kind != 2)) {
+            if (((obj->attack & 0xFF00) != 0xD00) && (kind != 2)) {
                 z->prevAnim = z->anim;
                 z->anim = z->hitAnim;
                 z->animFrame = z->animTable[z->anim].start;
@@ -2089,7 +1619,7 @@ s32 ZakoAI_Type08_FindFreeBolt_80140238(void) {
     return -1;
 }
 
-void ZakoAI_Type08_SpawnBolt_80140274(Blk8 *pos, Blk8 *end) {
+void ZakoAI_Type08_SpawnBolt_80140274(Bytes8 *pos, Bytes8 *end) {
     s32 idx;
     Ent *bolt;
 
@@ -2137,7 +1667,7 @@ void ZakoAI_Type08_ChargeEffect_801403E8(Zako *z) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             vel.vz = z->velZ + ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
             ZakoAI_Type08_MuzzlePos_80140380(z, (SVECTOR *)&muzzle, 0x72);
-            ZakoAI_Type08_SpawnBolt_80140274((Blk8 *)&muzzle, (Blk8 *)&vel);
+            ZakoAI_Type08_SpawnBolt_80140274((Bytes8 *)&muzzle, (Bytes8 *)&vel);
         }
 
         if (z->countdown >= 0x4B) {
@@ -2214,17 +1744,17 @@ s32 ZakoAI_Type08_PlayerNearHome_801406FC(Zako *z) {
 }
 
 s32 ZakoAI_Type08_CheckHit_80140730(Zako *z) {
-    Ent80140730 *shape;
+    CollisionShape *shape;
 
     if ((z->contact >> 0x1C) == 0xB) {
         shape = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
-        if ((z->state != 1) || ((shape->unk24 & 0xFF00) == 0x800)) {
+        if ((z->state != 1) || ((shape->attack & 0xFF00) == 0x800)) {
             Zako_TakeHit_80052600(z);
             Zako_PlayHitEffect_80052884(z);
             return 1;
         }
 
-        Zako_SpawnDeflectSparks_8005746C(z, (shape->x - z->posX), (z->posY - shape->y), (shape->z - z->posZ));
+        Zako_SpawnDeflectSparks_8005746C(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
         Obj_PlaySE_80055424(z, 0x67);
         return 0;
     }
@@ -2310,28 +1840,38 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-s32 Mechanism_AllOnTriggerInit_80140AA0(Unk80140AA0 *self) {
+// Mechanism fields as Mechanism_AllOnTriggerInit_80140AA0 and Mechanism_AllOnTriggerUpdate_80140AF0 use them:
+//   unkA: nonzero starts in state 1 with the target triggered (that it holds a saved state is unverified)
+//   unkC (target): spawn entry triggered; spawn entry triggered on each change
+// Mechanism fields as Mechanism_AllOnTriggerInit_80140AA0, Mechanism_AllOnTriggerUpdate_80140AF0, Mechanism_PoweredRideUpdate_80142908, Mechanism_TriggerOnCountInit_80142C10 and Mechanism_TriggerOnCountUpdate_80142C9C use them:
+//   state: 0 waiting for count > threshold with playerMode 8, 1 waiting for playerMode 0, 2 done
+//   unk8 (countEntry): spawn entry whose count is tested
+//   unkA (threshold): count that must be exceeded
+//   unkC (eventCam): event camera number + 1, 0 = none
+//   unkE (target): first spawn entry triggered
+//   unk10 (target2): second spawn entry triggered
+s32 Mechanism_AllOnTriggerInit_80140AA0(Mechanism *self) {
     if (self->unkA == 0) {
         self->state = 0;
     } else {
-        Mechanism_Trigger_8008FD10(self->target, (Actor *)self);
+        Mechanism_Trigger_8008FD10(self->unkC, self);
         self->state = 1;
     }
 
     return 0;
 }
 
-s32 Mechanism_AllOnTriggerUpdate_80140AF0(Unk80140AA0 *self) {
+s32 Mechanism_AllOnTriggerUpdate_80140AF0(Mechanism *self) {
     switch (self->state) {
     case 0:
         if (Mechanism_AllListedOn_80140B7C((AllListedOnObj *)self) != 0) {
-            Mechanism_Trigger_8008FD10(self->target, (Actor *)self);
+            Mechanism_Trigger_8008FD10(self->unkC, self);
             self->state = 1;
         }
         break;
     case 1:
         if (Mechanism_AllListedOn_80140B7C((AllListedOnObj *)self) == 0) {
-            Mechanism_Trigger_8008FD10(self->target, (Actor *)self);
+            Mechanism_Trigger_8008FD10(self->unkC, self);
             self->state = 0;
         }
         break;
@@ -2343,7 +1883,7 @@ s32 Mechanism_AllOnTriggerUpdate_80140AF0(Unk80140AA0 *self) {
 s32 Mechanism_AllListedOn_80140B7C(AllListedOnObj *self) {
     s16 i;
     s16 n;
-    AllListedOnEntry *e;
+    Mechanism *e;
 
     n = self->count;
     if (n <= 0) {
@@ -2351,7 +1891,7 @@ s32 Mechanism_AllListedOn_80140B7C(AllListedOnObj *self) {
     }
 
     for (i = 0; i < n; i++) {
-        e = (AllListedOnEntry *) (D_800F4638_mechanisms + *(s16 *) (i * 2 + (s32) self + 0x10) * sizeof(AllListedOnEntry));
+        e = (Mechanism *) (D_800F4638_mechanisms + *(s16 *) (i * 2 + (s32) self + 0x10) * sizeof(Mechanism));
         if (e->state != 1) {
             return 0;
         }
@@ -2389,7 +1929,12 @@ int Mechanism_CountSlideZInit_80140C00(Task *task)
     return 0;
 }
 
-s32 Mechanism_CountSlideZUpdate_80140CB4(Arg0 *self) {
+// Mechanism fields as Mechanism_CountSlideZUpdate_80140CB4 uses them:
+//   unk8 (plusEntry): spawn entry whose count pushes the object toward -z (-1 = none)
+//   unkA (minusEntry): spawn entry whose count is subtracted (-1 = none)
+//   unkC (limit): largest offset either way
+//   unk16 (loopSE): handle of loop SE 0x7F while moved, -1 = none (the Mechanism.unk16 slot)
+s32 Mechanism_CountSlideZUpdate_80140CB4(Mechanism *self) {
     RoomObj *obj;
     Mechanism *n;
     s32 val;
@@ -2398,17 +1943,17 @@ s32 Mechanism_CountSlideZUpdate_80140CB4(Arg0 *self) {
     val = 0;
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
-    if (self->plusEntry >= 0) {
-        n = &D_800EC410_game.mechanisms[self->plusEntry];
+    if (self->unk8 >= 0) {
+        n = &D_800EC410_game.mechanisms[self->unk8];
         val = n->unk16;
     }
 
-    if (self->minusEntry >= 0) {
-        n = &D_800EC410_game.mechanisms[self->minusEntry];
+    if (self->unkA >= 0) {
+        n = &D_800EC410_game.mechanisms[self->unkA];
         val -= n->unk16;
     }
 
-    c = self->limit;
+    c = self->unkC;
     if (val > c) {
         val = c;
     } else if (val < -c) {
@@ -2416,14 +1961,14 @@ s32 Mechanism_CountSlideZUpdate_80140CB4(Arg0 *self) {
     }
 
     if (val != 0) {
-        if (self->loopSE < 0) {
-            self->loopSE = Sound_PlayLooped_800879B8(1, 0x7F);
+        if (self->unk16 < 0) {
+            self->unk16 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, self->loopSE, 0x1000, obj);
+            Sound_SetSEPosVolume_80087C0C(0x7F, self->unk16, 0x1000, obj);
         }
-    } else if (self->loopSE >= 0) {
-        Sound_StopSE_80088144(0x7F, self->loopSE);
-        self->loopSE = -1;
+    } else if (self->unk16 >= 0) {
+        Sound_StopSE_80088144(0x7F, self->unk16);
+        self->unk16 = -1;
     }
 
     obj->z = obj->baseZ - val;
@@ -2435,7 +1980,11 @@ s32 Mechanism_CountSlideZUpdate_80140CB4(Arg0 *self) {
     return 0;
 }
 
-s32 Mechanism_DriftPlatformInit_80140E1C(WorkArg *self) {
+// Mechanism fields as Mechanism_DriftPlatformInit_80140E1C uses them:
+//   unk8 (bounceEntry): spawn entry whose room object ends the drift: on overlap SE 0xB6 and the platform goes back (-1 = none)
+//   unk10 (endX): x at which the drift restarts: the bounce object's baseX
+//   unk14 (moveZ): state 0: z = baseZ - moveZ by the time x reaches endX (random each drift); after a hit: z step per frame (state 2 z += moveZ)
+s32 Mechanism_DriftPlatformInit_80140E1C(Mechanism *self) {
     RoomObj *ent;
     Mechanism *node;
     s32 t;
@@ -2448,30 +1997,37 @@ s32 Mechanism_DriftPlatformInit_80140E1C(WorkArg *self) {
     self->state = 0;
     self->unk6 = 0;
 
-    if (self->bounceEntry >= 0) {
-        node = D_800EC410_game.mechanisms + self->bounceEntry;
+    if (self->unk8 >= 0) {
+        node = D_800EC410_game.mechanisms + self->unk8;
         ent = &D_800EC410_game.roomObjs[node->roomObj];
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        self->endX = ent->baseX;
+        self->unk10 = ent->baseX;
         self->unk12 = ent->baseY;
         t = ((D_800AE9D0_rand1 >> 8) * 0x740) / 256;
         v = t - 0x3A0;
-        self->moveZ = v;
+        self->unk14 = v;
 
         if (v < 0) {
-            self->moveZ = t - 0x520;
+            self->unk14 = t - 0x520;
         } else {
-            self->moveZ = t - 0x220;
+            self->unk14 = t - 0x220;
         }
 
-        self->moveZ += 0x80;
+        self->unk14 += 0x80;
     }
 
     return 0;
 }
 
 // Carries Spike and the RC car only while returning (state 2).
-s32 Mechanism_DriftPlatformUpdate_80140F24(Ctrl *p) {
+// Mechanism fields as Mechanism_DriftPlatformUpdate_80140F24 uses them:
+//   unk8 (bounceEntry): spawn entry whose room object ends the drift: on overlap SE 0xB6 and the platform goes back (-1 = none)
+//   unkC (speed): x distance per frame while drifting, also the return speed after an off-centre hit
+//   unkE (speedCentre): return x speed after a centre hit
+//   unk10 (endX): x at which the drift restarts (the bounce object's baseX, Init)
+//   unk14 (moveZ): state 0: z = baseZ - moveZ by the time x reaches endX (random each drift); after a hit: z step per frame (state 2 z += moveZ)
+//   unk16 (moveX): x step per frame in state 2 (the Mechanism.unk16 slot)
+s32 Mechanism_DriftPlatformUpdate_80140F24(Mechanism *p) {
     RoomObj *e;
     RoomObj *f;
     Mechanism *u;
@@ -2484,32 +2040,32 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Ctrl *p) {
 
     switch (p->state) {
     case 0:
-        p->unk6 += p->speed;
+        p->unk6 += p->unkC;
         e->x = e->baseX - p->unk6;
-        e->z = e->baseZ - (p->unk6 * p->moveZ) / (e->baseX - p->endX);
+        e->z = e->baseZ - (p->unk6 * p->unk14) / (e->baseX - p->unk10);
 
         if (e->model >= 0) {
             D_800B4E24_roomModels[e->model].posX = e->x;
             D_800B4E24_roomModels[e->model].posZ = e->z;
         }
 
-        if (p->bounceEntry >= 0) {
-            u = &D_800EC410_game.mechanisms[p->bounceEntry];
+        if (p->unk8 >= 0) {
+            u = &D_800EC410_game.mechanisms[p->unk8];
             f = &D_800EC410_game.roomObjs[u->roomObj];
             if (e->z + e->sizeZ > f->z - f->sizeZ && e->z - e->sizeZ < f->z + f->sizeZ &&
                 e->x - f->x < e->sizeX + f->sizeX) {
                 half = f->sizeZ / 2;
                 if ((e->z - f->z < 0 ? -(e->z - f->z) : (e->z - f->z)) < half) {
-                    p->moveZ = (e->baseZ - e->z) / ((e->baseX - f->x) / p->speedCentre);
-                    p->moveX = p->speedCentre;
+                    p->unk14 = (e->baseZ - e->z) / ((e->baseX - f->x) / p->unkE);
+                    p->unk16 = p->unkE;
                     p->state = 1;
                 } else {
-                    p->moveX = p->speed;
+                    p->unk16 = p->unkC;
 
                     if (e->z < f->z) {
-                        p->moveZ = -p->speed;
+                        p->unk14 = -p->unkC;
                     } else {
-                        p->moveZ = p->speed;
+                        p->unk14 = p->unkC;
                     }
 
                     p->state = 2;
@@ -2521,18 +2077,18 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Ctrl *p) {
             }
         }
 
-        if (e->x < p->endX) {
+        if (e->x < p->unk10) {
             p->unk6 = 0;
             v = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 0x740) / 256;
-            p->moveZ = v - 0x3A0;
+            p->unk14 = v - 0x3A0;
 
             if (v - 0x3A0 < 0) {
-                p->moveZ = v - 0x520;
+                p->unk14 = v - 0x520;
             } else {
-                p->moveZ = v - 0x220;
+                p->unk14 = v - 0x220;
             }
 
-            p->moveZ += 0x80;
+            p->unk14 += 0x80;
             Sound_PlaySEAt_80087AF8(0xB5, &e->baseX);
         }
         break;
@@ -2545,8 +2101,8 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Ctrl *p) {
     case 2:
         ox = e->x;
         oz = e->z;
-        e->x += p->moveX;
-        e->z += p->moveZ;
+        e->x += p->unk16;
+        e->z += p->unk14;
 
         if (e->model >= 0) {
             D_800B4E24_roomModels[e->model].posX = e->x;
@@ -2566,16 +2122,16 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Ctrl *p) {
         if (e->x > e->baseX) {
             p->unk6 = 0;
             v = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 0x740) / 256;
-            p->moveZ = v - 0x3A0;
+            p->unk14 = v - 0x3A0;
 
             if (v - 0x3A0 < 0) {
-                p->moveZ = v - 0x520;
+                p->unk14 = v - 0x520;
             } else {
-                p->moveZ = v - 0x220;
+                p->unk14 = v - 0x220;
             }
 
             p->state = 0;
-            p->moveZ += 0x80;
+            p->unk14 += 0x80;
             Sound_PlaySEAt_80087AF8(0xB5, &e->baseX);
         }
         break;
@@ -2584,7 +2140,14 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Ctrl *p) {
     return 0;
 }
 
-s32 Mechanism_CountStretchInit_8014143C(CountStretchInitArg0 *self) {
+// Mechanism fields as Mechanism_CountStretchInit_8014143C uses them:
+//   unk8 (countEntry): spawn entry whose count drives the z scale (-1 = none)
+//   unkA (scaleMax): largest z scale; reaching it starts the hold
+//   unkC (scaleMin): smallest (rest) z scale
+//   unk12 (scaleZ): current z scale (0x1000 = 1)
+//   unk14 (baseSizeZ): the object's sizeZ at scale 1
+//   unk16 (loopSE): handle of loop SE 0x7F, -1 = none (the Mechanism.unk16 slot)
+s32 Mechanism_CountStretchInit_8014143C(Mechanism *self) {
     SVECTOR scale;
     RoomObj *obj;
     Mechanism *e;
@@ -2594,22 +2157,22 @@ s32 Mechanism_CountStretchInit_8014143C(CountStretchInitArg0 *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     self->state = 0;
     self->unk6 = 0;
-    self->scaleZ = self->scaleMin;
-    self->baseSizeZ = obj->sizeZ;
-    idx = self->countEntry;
-    self->loopSE = -1;
+    self->unk12 = self->unkC;
+    self->unk14 = obj->sizeZ;
+    idx = self->unk8;
+    self->unk16 = -1;
 
     if (idx >= 0) {
         e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + (idx * 0x18));
-        e->unk6 = self->scaleMax;
+        e->unk6 = self->unkA;
     }
 
     if (obj->model > 0) {
         scale.vy = 0x1000;
         scale.vx = 0x1000;
-        scale.vz = self->scaleZ;
+        scale.vz = self->unk12;
         Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
-        size = self->baseSizeZ * self->scaleZ;
+        size = self->unk14 * self->unk12;
         if (size < 0) {
             size += 0xFFF;
         }
@@ -2620,76 +2183,88 @@ s32 Mechanism_CountStretchInit_8014143C(CountStretchInitArg0 *self) {
     return 0;
 }
 
-s32 Mechanism_CountStretchUpdate_8014153C(Ctl *self) {
-    SVec3 scale;
-    SndA *obj;
-    SndB *e;
+// Mechanism fields as Mechanism_CountStretchUpdate_8014153C uses them:
+//   unk16 (count)
+// Mechanism fields as Mechanism_CountStretchUpdate_8014153C uses them:
+//   unk6 (timer): hold countdown in state 1
+//   unk8 (countEntry): spawn entry whose count drives the z scale (-1 = none)
+//   unkA (scaleMax): largest z scale; reaching it starts the hold
+//   unkC (scaleMin): smallest (rest) z scale
+//   unkE (shrinkStep): subtracted from the scale per frame in state 2
+//   unk10 (holdFrames): loaded into timer on reaching scaleMax from state 0; the hold (state 1) lasts holdFrames + 1 frames
+//   unk12 (scaleZ): current z scale
+//   unk14 (baseSizeZ): the object's sizeZ at scale 1
+//   unk16 (loopSE): handle of loop SE 0x7F, -1 = none
+s32 Mechanism_CountStretchUpdate_8014153C(Mechanism *self) {
+    Vec3s scale;
+    RoomObj *obj;
+    Mechanism *e;
     s32 count;
     s32 prod;
 
     count = 0;
-    obj = &((struct Glob *)&D_800EC410_game)->roomObjs[self->roomObj];
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
 
-    if (self->countEntry >= 0) {
-        e = self->countEntry + ((struct Glob *)&D_800EC410_game)->mechanisms;
-        count = e->count;
+    if (self->unk8 >= 0) {
+        e = self->unk8 + D_800EC410_game.mechanisms;
+        count = e->unk16;
     }
 
     switch (self->state) {
     case 0:
-        if (count < self->scaleZ) {
+        if (count < self->unk12) {
             self->state = 2;
         } else {
-            self->scaleZ = count;
+            self->unk12 = count;
 
-            if (count >= self->scaleMax) {
-                self->scaleZ = self->scaleMax;
+            if (count >= self->unkA) {
+                self->unk12 = self->unkA;
                 self->state = 1;
-                self->timer = self->holdFrames;
+                self->unk6 = self->unk10;
             }
         }
         break;
     case 1:
-        self->timer -= 1;
-        if (self->timer < 0) {
+        self->unk6 -= 1;
+        if (self->unk6 < 0) {
             self->state = 2;
         }
         break;
     case 2:
-        self->scaleZ -= self->shrinkStep;
-        if (self->scaleZ < count) {
-            self->scaleZ = count;
+        self->unk12 -= self->unkE;
+        if (self->unk12 < count) {
+            self->unk12 = count;
 
-            if (count >= self->scaleMax) {
-                self->scaleZ = self->scaleMax;
+            if (count >= self->unkA) {
+                self->unk12 = self->unkA;
                 self->state = 1;
-                self->timer = self->scaleMin; // scaleMin, not holdFrames (true to the bytes)
+                self->unk6 = self->unkC; // scaleMin, not holdFrames (true to the bytes)
             } else {
                 self->state = 0;
             }
-        } else if (self->scaleZ < self->scaleMin) {
-            self->scaleZ = self->scaleMin;
+        } else if (self->unk12 < self->unkC) {
+            self->unk12 = self->unkC;
             self->state = 0;
         }
         break;
     }
 
-    if (self->scaleZ > self->scaleMin) {
-        if (self->loopSE < 0) {
-            self->loopSE = Sound_PlayLooped_800879B8(1, 0x7F);
+    if (self->unk12 > self->unkC) {
+        if (self->unk16 < 0) {
+            self->unk16 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, self->loopSE, 0x1800, obj);
+            Sound_SetSEPosVolume_80087C0C(0x7F, self->unk16, 0x1800, obj);
         }
-    } else if (self->loopSE >= 0) {
-        Sound_StopSE_80088144(0x7F, self->loopSE);
-        self->loopSE = -1;
+    } else if (self->unk16 >= 0) {
+        Sound_StopSE_80088144(0x7F, self->unk16);
+        self->unk16 = -1;
     }
 
     if (obj->model > 0) {
         scale.x = scale.y = 0x1000;
-        scale.z = self->scaleZ;
+        scale.z = self->unk12;
         Matrix_FromScale_800147F0((SVECTOR *)&scale, (void *)D_800B4E24_roomModels[obj->model].rotOrMtx);
-        prod = self->baseSizeZ * self->scaleZ;
+        prod = self->unk14 * self->unk12;
         if (prod < 0) {
             prod += 0xFFF;
         }
@@ -2700,22 +2275,30 @@ s32 Mechanism_CountStretchUpdate_8014153C(Ctl *self) {
     return 0;
 }
 
-s32 Mechanism_RevealSeqInit_80141790(Struct8014 *self) {
+// Mechanism fields as Mechanism_RevealSeqInit_80141790 uses them:
+//   unk6 (timer): frame counter of the sequence
+//   unkA (duration): length of the sequence in 2-frame units
+//   unkC (objIds01): room objects 0 (high byte) and 1 (low byte) to reveal, 0xFF = none
+//   unkE (objIds23): room objects 2 and 3 to reveal (high / low byte)
+//   unk10 (objIds45): room objects 4 and 5 to reveal (high / low byte)
+//   unk12 (objIds67): room objects 6 and 7 to reveal (high / low byte)
+//   unk14 (interval): frames between reveals / 2: duration / object count
+s32 Mechanism_RevealSeqInit_80141790(Mechanism *self) {
     s16 ids[8];
     s16 i;
     s16 count;
-    Entry38 *e;
+    RoomObj *e;
     s16 id;
     u16 t;
 
-    ids[0] = self->objIds01 >> 8;
-    ids[1] = self->objIds01 & 0xFF;
-    ids[2] = self->objIds23 >> 8;
-    ids[3] = self->objIds23 & 0xFF;
-    ids[4] = self->objIds45 >> 8;
-    ids[5] = self->objIds45 & 0xFF;
-    ids[6] = self->objIds67 >> 8;
-    ids[7] = self->objIds67 & 0xFF;
+    ids[0] = (u16)self->unkC >> 8;
+    ids[1] = (u16)self->unkC & 0xFF;
+    ids[2] = (u16)self->unkE >> 8;
+    ids[3] = (u16)self->unkE & 0xFF;
+    ids[4] = (u16)self->unk10 >> 8;
+    ids[5] = (u16)self->unk10 & 0xFF;
+    ids[6] = (u16)self->unk12 >> 8;
+    ids[7] = (u16)self->unk12 & 0xFF;
     i = 0;
     count = 0;
 
@@ -2732,8 +2315,8 @@ s32 Mechanism_RevealSeqInit_80141790(Struct8014 *self) {
     }
 
     self->state = 0;
-    self->timer = 0;
-    self->interval = self->duration / count;
+    self->unk6 = 0;
+    self->unk14 = self->unkA / count;
     return 0;
 }
 
@@ -2767,7 +2350,10 @@ s32 Mechanism_RevealSeqUpdate_801418DC(Anim801418DC *self) {
     return 0;
 }
 
-s32 Mechanism_AppearOnTriggerInit_80141A6C(AppearOnTriggerInitCtrl *self) {
+// Mechanism fields as Mechanism_AppearOnTriggerInit_80141A6C uses them:
+//   unkA (watchEntry): spawn entry whose state 1 makes the object appear (-1 = none)
+//   unk16 (count): set -1 here when the watched entry is not on, not read by this mechanism
+s32 Mechanism_AppearOnTriggerInit_80141A6C(Mechanism *self) {
     s32 mdl;
     s32 st;
     s32 idx;
@@ -2782,7 +2368,7 @@ s32 Mechanism_AppearOnTriggerInit_80141A6C(AppearOnTriggerInitCtrl *self) {
         D_800B4E24_roomModels[mdl].areaMask = 0;
     }
 
-    idx = self->watchEntry;
+    idx = self->unkA;
     self->unk6 = 0;
 
     if (idx >= 0) {
@@ -2801,11 +2387,14 @@ s32 Mechanism_AppearOnTriggerInit_80141A6C(AppearOnTriggerInitCtrl *self) {
     }
 
     self->state = 0;
-    self->count = -1;
+    self->unk16 = -1;
     return 0;
 }
 
-s32 Mechanism_AppearOnTriggerUpdate_80141B4C(Msg *self) {
+// Mechanism fields as Mechanism_AppearOnTriggerUpdate_80141B4C uses them:
+//   unkA (watchEntry): spawn entry whose state 1 makes the object appear
+//   unkE (seStep): value of the room object's unk32 (path step counter on path kinds) at which SE 0x9B plays in state 1
+s32 Mechanism_AppearOnTriggerUpdate_80141B4C(Mechanism *self) {
     RoomObj *obj;
     Mechanism *slot;
     int mode;
@@ -2817,7 +2406,7 @@ s32 Mechanism_AppearOnTriggerUpdate_80141B4C(Msg *self) {
     mode = self->state;
     switch (mode) {
     case 0:
-        idx = self->watchEntry;
+        idx = self->unkA;
         if (idx >= 0) {
             slot = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + idx * 24);
             st = slot->state;
@@ -2833,7 +2422,7 @@ s32 Mechanism_AppearOnTriggerUpdate_80141B4C(Msg *self) {
         }
         break;
     case 1:
-        if (obj->unk32 == self->seStep) {
+        if (obj->unk32 == self->unkE) {
             ((void (*)(s32))Sound_PlaySEAt_80087AF8)(0x9B);
         }
         break;
@@ -2868,7 +2457,7 @@ s32 Mechanism_GrowOnStepInit_80141C3C(Mechanism *e) {
 }
 
 s32 Mechanism_GrowOnStepUpdate_80141CB4(Anim *self) {
-    Scale scale;
+    Vec3s scale;
     Game *bank;
     RoomObj *obj;
     s16 id;
@@ -2942,13 +2531,19 @@ s32 Mechanism_GrowOnStepUpdate_80141CB4(Anim *self) {
     return 0;
 }
 
-s32 Mechanism_RunOnTriggerInit_80141FCC(BarrierFlagUpdateArg0 *self) {
+// Mechanism fields as Mechanism_RunOnTriggerInit_80141FCC, Mechanism_BarrierFlagUpdate_80142424 and Mechanism_ModelOnTriggerInit_801437B4 use them:
+//   roomObj: -1 = use the passed object; 0x04 Mechanism.roomObj
+//   unk8 (watchEntry): spawn entry whose state 1 (or D_800AFB04_poweredRideFlag) applies the change; spawn entry whose state 1 sets D_800AFB02_barrierFlag; spawn entry whose state 1 starts the object running (flags mode 2)
+//   unkA (mode): 0 hide the model (and the object), 1 hidden until triggered then shown, 2 rebind the model from the table
+//   unkC (model): index into D_800B4E24_roomModels
+//   unkE (mesh): mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
+s32 Mechanism_RunOnTriggerInit_80141FCC(Mechanism *self) {
     RoomObj *obj;
     Mechanism *e;
     s32 state;
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
-    e = D_800EC410_game.mechanisms + self->watchEntry;
+    e = D_800EC410_game.mechanisms + self->unk8;
     state = e->state;
     if (state == 1) {
         self->state = state;
@@ -2962,7 +2557,10 @@ s32 Mechanism_RunOnTriggerInit_80141FCC(BarrierFlagUpdateArg0 *self) {
     return 0;
 }
 
-s32 Mechanism_RunOnTriggerUpdate_8014205C(Arg8014205C *self) {
+// Mechanism fields as Mechanism_RunOnTriggerUpdate_8014205C uses them:
+//   unk8 (watchEntry): spawn entry whose state 1 starts the object (event camera, freezeFlags 7)
+//   unkC (stopStep): half the room object's unk32 (path step counter on path kinds) at which it stops: flags mode 1, state 2
+s32 Mechanism_RunOnTriggerUpdate_8014205C(Mechanism *self) {
     RoomObj *obj;
     Mechanism *e;
     int state;
@@ -2971,17 +2569,17 @@ s32 Mechanism_RunOnTriggerUpdate_8014205C(Arg8014205C *self) {
 
     switch (self->state) {
     case 0:
-        e = &D_800EC410_game.mechanisms[self->watchEntry];
+        e = &D_800EC410_game.mechanisms[self->unk8];
         state = e->state;
         if (state == 1) {
             self->state = state;
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            ((void (*)(s32, Arg8014205C *, s32))EventCam_Start_8004D3BC)(0, self, 1);
+            ((void (*)(s32, Mechanism *, s32))EventCam_Start_8004D3BC)(0, self, 1);
             D_800EC410_game.freezeFlags = 7;
         }
         break;
     case 1:
-        if (obj->unk32 >= self->stopStep * 2) {
+        if (obj->unk32 >= self->unkC * 2) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 2;
         }
@@ -3016,7 +2614,11 @@ s32 Mechanism_ShrinkAwayInit_80142154(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_ShrinkAwayUpdate_801421E4(ShrinkAwayUpdateCtl *self) {
+// Mechanism fields as Mechanism_ShrinkAwayUpdate_801421E4 uses them:
+//   unk6 (timer): shrink frame counter
+//   unk8 (watchEntry): spawn entry whose state 1 starts the shrink (-1 = none)
+//   unkC (shrinkFrames): frames to shrink to nothing
+s32 Mechanism_ShrinkAwayUpdate_801421E4(Mechanism *self) {
     SVECTOR scale;
     RoomObj *obj;
     Mechanism *e;
@@ -3025,11 +2627,11 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(ShrinkAwayUpdateCtl *self) {
 
     switch (self->state) {
     case 0:
-        if (self->watchEntry >= 0) {
-            e = &D_800EC410_game.mechanisms[self->watchEntry];
+        if (self->unk8 >= 0) {
+            e = &D_800EC410_game.mechanisms[self->unk8];
             if (e->state == 1) {
                 self->state = 1;
-                self->timer = 0;
+                self->unk6 = 0;
                 Sound_PlaySE_800878D0(0xAA);
                 EventCam_Start_8004D3BC(0);
                 D_800EC410_game.freezeFlags = 7;
@@ -3037,8 +2639,8 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(ShrinkAwayUpdateCtl *self) {
         }
         break;
     case 1:
-        self->timer++;
-        if (self->timer >= self->shrinkFrames) {
+        self->unk6++;
+        if (self->unk6 >= self->unkC) {
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
             }
@@ -3048,8 +2650,8 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(ShrinkAwayUpdateCtl *self) {
         } else {
             scale.vz = 0x1000;
             scale.vx = 0x1000;
-            scale.vy = ((self->shrinkFrames - self->timer) << 12) / self->shrinkFrames;
-            obj->sizeY = (obj->unk34 * (self->shrinkFrames - self->timer)) / self->shrinkFrames;
+            scale.vy = ((self->unkC - self->unk6) << 12) / self->unkC;
+            obj->sizeY = (obj->unk34 * (self->unkC - self->unk6)) / self->unkC;
 
             if (obj->model >= 0) {
                 Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
@@ -3063,11 +2665,13 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(ShrinkAwayUpdateCtl *self) {
     return 0;
 }
 
-s32 Mechanism_BarrierFlagInit_801423C8(Obj *self) {
+// Mechanism fields as Mechanism_BarrierFlagInit_801423C8 and Mechanism_EventCamOnTriggerInit_80143CB8 use them:
+//   unk8 (watchEntry): spawn entry whose state 1 sets D_800AFB02_barrierFlag; spawn entry whose state 1 starts the event camera
+s32 Mechanism_BarrierFlagInit_801423C8(Mechanism *self) {
     s32 st;
     Mechanism *e;
 
-    e = (Mechanism *)((u32)D_800EC410_game.mechanisms + self->watchEntry * sizeof(Mechanism));
+    e = (Mechanism *)((u32)D_800EC410_game.mechanisms + self->unk8 * sizeof(Mechanism));
     st = e->state;
     if (st == 1) {
         self->state = st;
@@ -3081,13 +2685,13 @@ s32 Mechanism_BarrierFlagInit_801423C8(Obj *self) {
     return 0;
 }
 
-s32 Mechanism_BarrierFlagUpdate_80142424(BarrierFlagUpdateArg0 *self) {
-    BarrierFlagUpdateArg0 *p = self;
+s32 Mechanism_BarrierFlagUpdate_80142424(Mechanism *self) {
+    Mechanism *p = self;
     Mechanism *e;
     s32 st;
 
     if (p->state == 0) {
-        e = D_800EC410_game.mechanisms + p->watchEntry;
+        e = D_800EC410_game.mechanisms + p->unk8;
         st = e->state;
         if (st == 1) {
             p->state = st;
@@ -3122,7 +2726,7 @@ s32 Mechanism_FlagZapBarrierUpdate_80142508(Mechanism *self) {
     SVECTOR p1;
     SVECTOR rot;
     VECTOR pos;
-    Eff *e;
+    CollisionShape *e;
     s32 i;
     s32 d;
     s32 c;
@@ -3167,16 +2771,16 @@ s32 Mechanism_FlagZapBarrierUpdate_80142508(Mechanism *self) {
                         pos.vx = D_800EC2A0_player.posX + 0x40;
                         pos.vy = D_800EC2A0_player.posY;
                         pos.vz = D_800EC2A0_player.posZ;
-                        e = (Eff *)Collision_AllocShape_80072280();
+                        e = Collision_AllocShape_80072280();
                         if (e != 0) {
-                            e->rot = rot;
-                            e->pos.vx = pos.vx;
-                            e->pos.vy = pos.vy;
-                            e->pos.vz = pos.vz;
+                            e->dir = rot;
+                            e->x = pos.vx;
+                            e->y = pos.vy;
+                            e->z = pos.vz;
                             e->radius = 0x80;
-                            e->unk24 = 0x401;
+                            e->attack = 0x401;
                             e->flags = 0x202;
-                            Collision_Set_80071EA4(6, (ZapBarrierUpdateEff *)e, 0);
+                            Collision_Set_80071EA4(6, e, 0);
                         }
                     }
                 }
@@ -3187,7 +2791,11 @@ s32 Mechanism_FlagZapBarrierUpdate_80142508(Mechanism *self) {
     return 0;
 }
 
-s32 Mechanism_PoweredRideInit_8014281C(Arg *self) {
+// Mechanism fields as Mechanism_PoweredRideInit_8014281C uses them:
+//   state: 3 when the watched entry is already 1, else 0
+//   unk8 (watchEntry): spawn entry whose state 1 powers the ride and sets D_800AFB04_poweredRideFlag
+//   unk10 (hideEntry): spawn entry whose room object is hidden (flag 0x8000, model areaMask 0) at init when already powered
+s32 Mechanism_PoweredRideInit_8014281C(Mechanism *self) {
     RoomObj *obj;
     RoomObj *switchObj;
     Mechanism *e;
@@ -3196,12 +2804,12 @@ s32 Mechanism_PoweredRideInit_8014281C(Arg *self) {
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
-    e = &D_800EC410_game.mechanisms[self->watchEntry];
+    e = &D_800EC410_game.mechanisms[self->unk8];
     state = e->state;
     if (state == 1) {
         self->state = 3;
         D_800AFB04_poweredRideFlag = state;
-        e = &D_800EC410_game.mechanisms[self->hideEntry];
+        e = &D_800EC410_game.mechanisms[self->unk10];
         switchObj = &D_800EC410_game.roomObjs[e->roomObj];
         idx = switchObj->model;
         switchObj->flags |= 0x8000;
@@ -3218,7 +2826,14 @@ s32 Mechanism_PoweredRideInit_8014281C(Arg *self) {
     return 0;
 }
 
-s32 Mechanism_PoweredRideUpdate_80142908(PoweredRideUpdateAnim *self) {
+// Mechanism fields as Mechanism_PoweredRideUpdate_80142908 uses them:
+//   unk6 (timer): frame counter in states 1, 2 and 4
+//   unk8 (watchEntry): spawn entry whose state 1 starts state 1 (event camera 0, target triggered, loop SE 0xC0)
+//   unkA (powerFrames): state 1 (loop SE 0xC0) ends, to state 3, once timer passes it: powerFrames + 1 frames
+//   unkC (target): spawn entry triggered when powered
+//   unkE (runFrames): frames the object runs (flags mode 2) after Spike steps on, then back to mode 1
+//   unk16 (loopSE): handle of loop SE 0xC0 (the Mechanism.unk16 slot)
+s32 Mechanism_PoweredRideUpdate_80142908(Mechanism *self) {
     RoomObj *obj;
     Mechanism *e;
     s32 state;
@@ -3227,30 +2842,30 @@ s32 Mechanism_PoweredRideUpdate_80142908(PoweredRideUpdateAnim *self) {
 
     switch (self->state) {
     case 0:
-        e = &D_800EC410_game.mechanisms[self->watchEntry];
+        e = &D_800EC410_game.mechanisms[self->unk8];
         state = e->state;
         if (state == 1) {
             self->state = state;
-            self->timer = 0;
+            self->unk6 = 0;
             D_800AFB04_poweredRideFlag = state;
             EventCam_Start_8004D3BC(0);
-            Mechanism_Trigger_8008FD10(self->target, (Actor *)self);
-            self->loopSE = Sound_PlayLooped_800879B8(0, 0xC0);
+            Mechanism_Trigger_8008FD10(self->unkC, self);
+            self->unk16 = Sound_PlayLooped_800879B8(0, 0xC0);
             D_800EC410_game.freezeFlags = 7;
         }
         break;
     case 1:
-        self->timer++;
-        if (self->powerFrames < self->timer) {
+        self->unk6++;
+        if (self->unkA < self->unk6) {
             self->state = 3;
-            self->timer = 0;
-            Sound_StopSE_80088144(0xC0, self->loopSE);
+            self->unk6 = 0;
+            Sound_StopSE_80088144(0xC0, self->unk16);
         }
         break;
     case 3:
         if (D_800EC2F8_playerFloorObj == self->roomObj) {
             self->state = 4;
-            self->timer = 0;
+            self->unk6 = 0;
             obj->flags = (obj->flags & 0xFFF0) | 2;
             Sound_PlaySE_800878D0(0x9C);
             Player_SetMode_8007B3D4(0xB);
@@ -3259,8 +2874,8 @@ s32 Mechanism_PoweredRideUpdate_80142908(PoweredRideUpdateAnim *self) {
         break;
     case 2:
     case 4:
-        self->timer++;
-        if (self->timer >= self->runFrames) {
+        self->unk6++;
+        if (self->unk6 >= self->unkE) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
         break;
@@ -3270,9 +2885,12 @@ s32 Mechanism_PoweredRideUpdate_80142908(PoweredRideUpdateAnim *self) {
 }
 
 // D_800AFB04_poweredRideFlag is set by Mechanism_PoweredRide in room 0x52. Story byte 13 == 5 is the same test the room 0x4E/0x4F/0x55 mechanisms use.
-s32 Mechanism_ShowByFlagInit_80142ACC(ShowByFlagInitArg0 *self) {
+// Mechanism fields as Mechanism_ShowByFlagInit_80142ACC uses them:
+//   unk8 (mode): 0 hidden unless the flag is 1, 1 hidden when the flag is set, else moved by shiftX when the flag is 1
+//   unkA (shiftX): x offset added to the object and its model when the flag is 1 (mode 2+)
+s32 Mechanism_ShowByFlagInit_80142ACC(Mechanism *self) {
     s16 flag;
-    Unk38 *obj;
+    RoomObj *obj;
 
     if (D_800EC410_game.room == 0x50) {
         flag = D_800AFB04_poweredRideFlag;
@@ -3280,9 +2898,9 @@ s32 Mechanism_ShowByFlagInit_80142ACC(ShowByFlagInitArg0 *self) {
         flag = Save_ProgressByte_8009648C(13) == 5;
     }
 
-    obj = &((struct UnkBig *)&D_800EC410_game)->roomObjs[self->roomObj];
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
 
-    if (self->mode == 0) {
+    if (self->unk8 == 0) {
         if (flag != 1) {
             obj->flags |= 0x8000;
 
@@ -3292,7 +2910,7 @@ s32 Mechanism_ShowByFlagInit_80142ACC(ShowByFlagInitArg0 *self) {
         }
 
         return 0;
-    } else if (self->mode == 1) {
+    } else if (self->unk8 == 1) {
         if (flag != 0) {
             obj->flags |= 0x8000;
 
@@ -3303,24 +2921,24 @@ s32 Mechanism_ShowByFlagInit_80142ACC(ShowByFlagInitArg0 *self) {
 
         return 0;
     } else if (flag == 1) {
-        if (self->shiftX != 0) {
-            obj->x += self->shiftX;
-            D_800B4E24_roomModels[obj->model].posX += self->shiftX;
+        if (self->unkA != 0) {
+            obj->x += self->unkA;
+            D_800B4E24_roomModels[obj->model].posX += self->unkA;
         }
     }
 
     return 0;
 }
 
-s32 Mechanism_TriggerOnCountInit_80142C10(Actor *self) {
+s32 Mechanism_TriggerOnCountInit_80142C10(Mechanism *self) {
     Mechanism *base;
     s32 off;
 
     base = D_800EC410_game.mechanisms;
-    off = self->countEntry * sizeof(Mechanism);
-    if (((Mechanism *)((u8 *)base + off))->unk16 > self->threshold) {
-        Mechanism_Trigger_8008FD10(self->target, self);
-        Mechanism_Trigger_8008FD10(self->target2, self);
+    off = self->unk8 * sizeof(Mechanism);
+    if (((Mechanism *)((u8 *)base + off))->unk16 > self->unkA) {
+        Mechanism_Trigger_8008FD10(self->unkE, self);
+        Mechanism_Trigger_8008FD10(self->unk10, self);
         self->state = 2;
     } else {
         self->state = 0;
@@ -3329,15 +2947,15 @@ s32 Mechanism_TriggerOnCountInit_80142C10(Actor *self) {
     return 0;
 }
 
-s32 Mechanism_TriggerOnCountUpdate_80142C9C(Actor *self) {
+s32 Mechanism_TriggerOnCountUpdate_80142C9C(Mechanism *self) {
     Mechanism *e;
     s16 cam;
 
     if (self->state != 1) {
         if (self->state < 2) {
             if (self->state == 0) {
-                e = &D_800EC410_game.mechanisms[self->countEntry];
-                if (e->unk16 > self->threshold) {
+                e = &D_800EC410_game.mechanisms[self->unk8];
+                if (e->unk16 > self->unkA) {
                     if (D_800EC410_game.playerMode == 8) {
                         self->state = 1;
                     }
@@ -3346,9 +2964,9 @@ s32 Mechanism_TriggerOnCountUpdate_80142C9C(Actor *self) {
         }
     } else {
         if (D_800EC410_game.playerMode == 0) {
-            Mechanism_Trigger_8008FD10(self->target, self);
-            Mechanism_Trigger_8008FD10(self->target2, self);
-            cam = self->eventCam;
+            Mechanism_Trigger_8008FD10(self->unkE, self);
+            Mechanism_Trigger_8008FD10(self->unk10, self);
+            cam = self->unkC;
             if (cam > 0) {
                 EventCam_Start_8004D3BC(cam - 1);
                 D_800EC410_game.freezeFlags = 7;
@@ -3361,18 +2979,21 @@ s32 Mechanism_TriggerOnCountUpdate_80142C9C(Actor *self) {
     return 0;
 }
 
-s32 Mechanism_EnableOnCrossXInit_80142D9C(EnableOnCrossXInitActor *self) {
+// Mechanism fields as Mechanism_EnableOnCrossXInit_80142D9C uses them:
+//   unk8 (watchEntry): spawn entry whose state 1 (or story byte 13 = 5) starts the mechanism finished
+//   unkC (enableEntry): spawn entry held in state 3 until Spike passes x 0, then set to state 0; its room object gets flag 0x8000 at init
+s32 Mechanism_EnableOnCrossXInit_80142D9C(Mechanism *self) {
     Mechanism *e;
     RoomObj *obj;
 
-    e = &D_800EC410_game.mechanisms[self->watchEntry];
+    e = &D_800EC410_game.mechanisms[self->unk8];
     if ((e->state == 1) || (Save_ProgressByte_8009648C(0xD) == 5)) {
         self->state = 2;
-        e = &D_800EC410_game.mechanisms[self->enableEntry];
+        e = &D_800EC410_game.mechanisms[self->unkC];
         e->state = 0;
     } else {
         self->state = 0;
-        e = &D_800EC410_game.mechanisms[self->enableEntry];
+        e = &D_800EC410_game.mechanisms[self->unkC];
         e->state = 3;
     }
 
@@ -3382,12 +3003,15 @@ s32 Mechanism_EnableOnCrossXInit_80142D9C(EnableOnCrossXInitActor *self) {
     return 0;
 }
 
-s32 Mechanism_EnableOnCrossXUpdate_80142EA0(EnableOnCrossXUpdateArg *self) {
+// Mechanism fields as Mechanism_EnableOnCrossXUpdate_80142EA0 uses them:
+//   unkA (eventCam): event camera number + 1, 0 = none
+//   unkC (enableEntry): spawn entry set to state 0 when Spike passes x 0
+s32 Mechanism_EnableOnCrossXUpdate_80142EA0(Mechanism *self) {
     s32 cam;
     Mechanism *e;
 
     if ((self->state == 0) && (D_800EC2C4_playerPosX > 0)) {
-        cam = self->eventCam;
+        cam = self->unkA;
         self->state = 2;
         self->unk6 = 0;
 
@@ -3396,7 +3020,7 @@ s32 Mechanism_EnableOnCrossXUpdate_80142EA0(EnableOnCrossXUpdateArg *self) {
             D_800EC410_game.freezeFlags = 5;
         }
 
-        e = D_800EC410_game.mechanisms + self->enableEntry;
+        e = D_800EC410_game.mechanisms + self->unkC;
         e->state = 0;
     }
 
@@ -3418,7 +3042,10 @@ s32 Mechanism_StoryStateInit_80142F40(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_StepRideUpdate_80142FB8(StepRideUpdateActor *self) {
+// Mechanism fields as Mechanism_StepRideUpdate_80142FB8 uses them:
+//   unk6 (timer): frames since Spike stepped on
+//   unk8 (runFrames): frames the object runs (flags mode 2), then back to mode 1
+s32 Mechanism_StepRideUpdate_80142FB8(Mechanism *self) {
     s16 idx;
     s16 state;
     RoomObj *obj;
@@ -3435,7 +3062,7 @@ s32 Mechanism_StepRideUpdate_80142FB8(StepRideUpdateActor *self) {
     case 0:
         if (D_800EC2F8_playerFloorObj == idx) {
             self->state = 1;
-            self->timer = 0;
+            self->unk6 = 0;
             obj->flags = (obj->flags & 0xFFF0) | 2;
             Player_SetMode_8007B3D4(0xB);
             D_800EC410_game.freezeFlags = 0;
@@ -3443,8 +3070,8 @@ s32 Mechanism_StepRideUpdate_80142FB8(StepRideUpdateActor *self) {
 
         return 0;
     case 1:
-        self->timer = self->timer + 1;
-        if (self->timer >= self->runFrames) {
+        self->unk6 = self->unk6 + 1;
+        if (self->unk6 >= self->unk8) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
 
@@ -3454,30 +3081,38 @@ s32 Mechanism_StepRideUpdate_80142FB8(StepRideUpdateActor *self) {
     return 0;
 }
 
-s32 Mechanism_ZapBarrierInit_801430B0(Entity801430B0 *self) {
+// Mechanism fields as Mechanism_ZapBarrierInit_801430B0 uses them:
+//   state: 2 when the watched entry is already 1, else 0
+//   unk8 (watchEntry): spawn entry whose state 1 turns the barrier off (state 2 at init, fade in Update)
+//   unk16 (loopSE): handle of loop SE 0x66 (the Mechanism.unk16 slot)
+s32 Mechanism_ZapBarrierInit_801430B0(Mechanism *self) {
     RoomObj *obj;
     Mechanism *e;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     obj->flags |= 0x8000;
-    e = &D_800EC410_game.mechanisms[self->watchEntry];
+    e = &D_800EC410_game.mechanisms[self->unk8];
     if (e->state == 1) {
         self->state = 2;
     } else {
         self->state = 0;
-        self->loopSE = Sound_PlayLooped_800879B8(1, 0x66);
+        self->unk16 = Sound_PlayLooped_800879B8(1, 0x66);
     }
 
     self->unk6 = 0;
     return 0;
 }
 
-s32 Mechanism_ZapBarrierUpdate_80143158(ZapBarrierUpdateCtrl *p) {
+// Mechanism fields as Mechanism_ZapBarrierUpdate_80143158 uses them:
+//   unk6 (timer): fade frame counter in state 1
+//   unk8 (watchEntry): spawn entry whose state 1 starts the fade (event camera 0, loop SE 0x66 stopped)
+//   unk16 (loopSE): handle of loop SE 0x66
+s32 Mechanism_ZapBarrierUpdate_80143158(Mechanism *p) {
     SVECTOR a;
     SVECTOR b;
     Spawn s;
     RoomObj *sp;
-    ZapBarrierUpdateEff *e;
+    CollisionShape *e;
     Mechanism *u;
     s32 i;
 
@@ -3485,13 +3120,13 @@ s32 Mechanism_ZapBarrierUpdate_80143158(ZapBarrierUpdateCtrl *p) {
 
     switch (p->state) {
     case 0:
-        u = &D_800EC410_game.mechanisms[p->watchEntry];
+        u = &D_800EC410_game.mechanisms[p->unk8];
         if (u->state == 1) {
             p->state = 1;
-            p->timer = 0;
+            p->unk6 = 0;
             EventCam_Start_8004D3BC(0);
             D_800EC410_game.freezeFlags = 7;
-            Sound_StopSE_80088144(0x66, p->loopSE);
+            Sound_StopSE_80088144(0x66, p->unk16);
         }
 
         a.vz = b.vz = sp->z;
@@ -3503,7 +3138,7 @@ s32 Mechanism_ZapBarrierUpdate_80143158(ZapBarrierUpdateCtrl *p) {
         s.rot.vx = sp->x;
         s.rot.vy = sp->y - sp->sizeY + 0x80;
         s.rot.vz = sp->z;
-        Sound_SetSEPosVolume_80087C0C(0x66, p->loopSE, 0x1800, &s);
+        Sound_SetSEPosVolume_80087C0C(0x66, p->unk16, 0x1800, &s);
 
         if (((D_800EC2C4_playerPosX - sp->x) < 0 ? -(D_800EC2C4_playerPosX - sp->x) : (D_800EC2C4_playerPosX - sp->x)) <= sp->sizeX &&
             ((D_800EC2CC_playerPosZ - sp->z) < 0 ? -(D_800EC2CC_playerPosZ - sp->z) : (D_800EC2CC_playerPosZ - sp->z)) <= sp->sizeZ) {
@@ -3515,30 +3150,30 @@ s32 Mechanism_ZapBarrierUpdate_80143158(ZapBarrierUpdateCtrl *p) {
             s.z = D_800EC2A0_player.posZ + 0x40;
             e = Collision_AllocShape_80072280();
             if (e != 0) {
-                e->rot = s.rot;
+                e->dir = s.rot;
                 e->x = s.x;
                 e->y = s.y;
                 e->z = s.z;
                 e->radius = 0x80;
-                e->unk24 = 0x401;
+                e->attack = 0x401;
                 e->flags = 0x202;
                 Collision_Set_80071EA4(6, e, 0);
             }
         }
         break;
     case 1:
-        if (++p->timer > 0x48) {
-            p->timer = 0;
+        if (++p->unk6 > 0x48) {
+            p->unk6 = 0;
             p->state = 2;
             break;
         }
 
-        if (p->timer % 9 == 0) {
+        if (p->unk6 % 9 == 0) {
             Sound_PlaySE_800878D0(0x75);
         }
 
         // fixed world spot (x 0x800, z -0x600..-0xA00), not this object's position as in state 0
-        for (i = 0; i < 8 - p->timer / 9; i++) {
+        for (i = 0; i < 8 - p->unk6 / 9; i++) {
             a.vx = b.vx = 0x800;
             a.vz = -0x600;
             b.vz = -0xA00;
@@ -3554,13 +3189,17 @@ s32 Mechanism_ZapBarrierUpdate_80143158(ZapBarrierUpdateCtrl *p) {
     return 0;
 }
 
-s32 Mechanism_SwapModelInit_80143600(SwapModelInitActor *self) {
+// Mechanism fields as Mechanism_SwapModelInit_80143600 uses them:
+//   unk8 (watchEntry): spawn entry whose state 1 swaps the model
+//   unkC (model): index into D_800B4E24_roomModels
+//   unkE (mesh): mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
+s32 Mechanism_SwapModelInit_80143600(Mechanism *self) {
     Mechanism *e;
 
-    e = &D_800EC410_game.mechanisms[self->watchEntry];
+    e = &D_800EC410_game.mechanisms[self->unk8];
     if (e->state == 1 || Save_ProgressByte_8009648C(0xD) == 5) {
         self->state = 2;
-        ((void (*)(void *, s32))RoomModel_BindFromTable_80015CE8)((*(u8 **)&D_800B4E24_roomModels) + (self->model << 5), self->mesh);
+        ((void (*)(void *, s32))RoomModel_BindFromTable_80015CE8)((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5), self->unkE);
     } else {
         self->state = 0;
     }
@@ -3568,7 +3207,13 @@ s32 Mechanism_SwapModelInit_80143600(SwapModelInitActor *self) {
     return 0;
 }
 
-s32 Mechanism_SwapModelUpdate_8014369C(Entity *self) {
+// Mechanism fields as Mechanism_SwapModelUpdate_8014369C uses them:
+//   unk6 (timer): countdown from 300 after the swap: the BGM starts at 90 and SE 0xB9 fades below it
+//   unk8 (watchEntry): spawn entry whose state 1 swaps the model
+//   unkC (model): index into D_800B4E24_roomModels
+//   unkE (mesh): mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
+//   unk14 (loopSE): handle of loop SE 0xB9
+s32 Mechanism_SwapModelUpdate_8014369C(Mechanism *self) {
     Mechanism *e;
     s32 trig;
     s16 timer;
@@ -3577,25 +3222,26 @@ s32 Mechanism_SwapModelUpdate_8014369C(Entity *self) {
     state = self->state;
     switch (state) {
     case 0:
-        e = D_800EC410_game.mechanisms + self->watchEntry;
+        e = D_800EC410_game.mechanisms + self->unk8;
         trig = e->state;
         if (trig == 1) {
             self->state = trig;
-            self->timer = 0x12C;
-            ((void (*)(RoomModel *, s32))RoomModel_BindFromTable_80015CE8)(&D_800B4E24_roomModels[self->model], self->mesh);
-            self->loopSE = Sound_PlayLooped_800879B8(0, 0xB9);
+            self->unk6 = 0x12C;
+            ((void (*)(RoomModel *, s32))RoomModel_BindFromTable_80015CE8)(&D_800B4E24_roomModels[self->unkC], self->unkE);
+            self->unk14 = Sound_PlayLooped_800879B8(0, 0xB9);
         }
         break;
     case 1:
-        timer = self->timer - 1;
-        self->timer = timer;
+        timer = self->unk6 - 1;
+        self->unk6 = timer;
+
         if (timer < 0) {
-            Sound_StopSE_80088144(0xB9, self->loopSE);
+            Sound_StopSE_80088144(0xB9, self->unk14);
             self->state = 2;
         } else if (timer == 0x5A) {
             Sound_StartBGM_80087534();
         } else if (timer < 0x5A) {
-            Sound_ScaleSEVolume_80087C7C(0xB9, self->loopSE, timer, 0x5A);
+            Sound_ScaleSEVolume_80087C7C(0xB9, self->unk14, timer, 0x5A);
         }
         break;
     case 2:
@@ -3605,7 +3251,7 @@ s32 Mechanism_SwapModelUpdate_8014369C(Entity *self) {
     return 0;
 }
 
-s32 Mechanism_ModelOnTriggerInit_801437B4(BarrierFlagUpdateArg0 *self, s32 arg1, RoomObj *arg2) {
+s32 Mechanism_ModelOnTriggerInit_801437B4(Mechanism *self, s32 arg1, RoomObj *arg2) {
     s32 idx;
     s32 mode;
     RoomObj *obj;
@@ -3617,32 +3263,38 @@ s32 Mechanism_ModelOnTriggerInit_801437B4(BarrierFlagUpdateArg0 *self, s32 arg1,
         obj = D_800EC410_game.roomObjs + idx;
     }
 
-    e = D_800EC410_game.mechanisms + self->watchEntry;
+    e = D_800EC410_game.mechanisms + self->unk8;
     if ((e->state == 1) || (D_800AFB04_poweredRideFlag == 1)) {
-        mode = self->mode;
+        mode = self->unkA;
         self->state = 1;
 
         if (mode == 0) {
-            D_800B4E24_roomModels[self->model].areaMask = 0;
+            D_800B4E24_roomModels[self->unkC].areaMask = 0;
 
             if (self->roomObj >= 0) {
                 obj->flags |= 0x8000;
             }
         } else if (mode == 2) {
-            RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[self->model], self->mesh, obj);
+            RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[self->unkC], self->unkE, obj);
         }
     } else {
         self->state = 0;
 
-        if (self->mode == 1) {
-            D_800B4E24_roomModels[self->model].areaMask = 0;
+        if (self->unkA == 1) {
+            D_800B4E24_roomModels[self->unkC].areaMask = 0;
         }
     }
 
     return 0;
 }
 
-s32 Mechanism_ModelOnTriggerUpdate_801438E8(Cmd *self, s32 arg1, RoomObj *obj) {
+// Mechanism fields as Mechanism_ModelOnTriggerUpdate_801438E8 uses them:
+//   roomObj: -1 = use the passed object
+//   unk8 (watchEntry): spawn entry whose state 1 (or D_800AFB04_poweredRideFlag) applies the change
+//   unkA (mode): 0 hide the model (and the object), 1 hidden until triggered then shown, 2 rebind the model from the table
+//   unkC (model): index into D_800B4E24_roomModels
+//   unkE (mesh): mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
+s32 Mechanism_ModelOnTriggerUpdate_801438E8(Mechanism *self, s32 arg1, RoomObj *obj) {
     s32 mode;
     Mechanism *e;
 
@@ -3651,21 +3303,21 @@ s32 Mechanism_ModelOnTriggerUpdate_801438E8(Cmd *self, s32 arg1, RoomObj *obj) {
     }
 
     if (self->state == 0) {
-        e = &D_800EC410_game.mechanisms[self->watchEntry];
+        e = &D_800EC410_game.mechanisms[self->unk8];
         if ((e->state == 1) || (D_800AFB04_poweredRideFlag == 1)) {
-            mode = self->mode;
+            mode = self->unkA;
             self->state = 1;
 
             if (mode == 0) {
-                D_800B4E24_roomModels[self->model].areaMask = 0;
+                D_800B4E24_roomModels[self->unkC].areaMask = 0;
 
                 if (self->roomObj >= 0) {
                     obj->flags |= 0x8000;
                 }
             } else if (mode == 2) {
-                ((void (*)(RoomModel *, s16))RoomModel_BindFromTable_80015CE8)(&D_800B4E24_roomModels[self->model], self->mesh);
+                ((void (*)(RoomModel *, s16))RoomModel_BindFromTable_80015CE8)(&D_800B4E24_roomModels[self->unkC], self->unkE);
             } else {
-                D_800B4E24_roomModels[self->model].areaMask = 0xFFFF;
+                D_800B4E24_roomModels[self->unkC].areaMask = 0xFFFF;
             }
         }
     }
@@ -3759,11 +3411,11 @@ s32 Mechanism_RiseOnActorAltInit_80143BE4(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_EventCamOnTriggerInit_80143CB8(Obj *self) {
+s32 Mechanism_EventCamOnTriggerInit_80143CB8(Mechanism *self) {
     Mechanism *e;
     s32 state;
 
-    e = D_800EC410_game.mechanisms + self->watchEntry;
+    e = D_800EC410_game.mechanisms + self->unk8;
     state = e->state;
     if (state == 1) {
         self->state = state;
@@ -3774,15 +3426,17 @@ s32 Mechanism_EventCamOnTriggerInit_80143CB8(Obj *self) {
     return 0;
 }
 
-s32 Mechanism_EventCamOnTriggerUpdate_80143D08(EventCamOnTriggerUpdateActor *self) {
+// Mechanism fields as Mechanism_EventCamOnTriggerUpdate_80143D08 uses them:
+//   unk8 (watchEntry): spawn entry whose state 1 starts event camera 0
+s32 Mechanism_EventCamOnTriggerUpdate_80143D08(Mechanism *self) {
     Mechanism *e;
 
     if (self->state == 0) {
         e = D_800EC410_game.mechanisms;
-        e += self->watchEntry;
+        e += self->unk8;
         if (e->state == 1) {
             self->state = 1;
-            ((void (*)(s32, EventCamOnTriggerUpdateActor *))EventCam_Start_8004D3BC)(0, self);
+            ((void (*)(s32, Mechanism *))EventCam_Start_8004D3BC)(0, self);
             D_800EC410_game.freezeFlags = 7;
         }
     }
@@ -3791,18 +3445,22 @@ s32 Mechanism_EventCamOnTriggerUpdate_80143D08(EventCamOnTriggerUpdateActor *sel
 }
 
 // Room 0x55's last table entry lies at 0x80144574, the last words of the module file.
-s32 Mechanism_StateFromArgInit_80143D80(Unk80143D80 *self) {
+// Mechanism fields as Mechanism_StateFromArgInit_80143D80 uses them:
+//   unk8 (startState): the state the entry starts in
+s32 Mechanism_StateFromArgInit_80143D80(Mechanism *self) {
     self->unk6 = 0;
-    self->state = self->startState;
+    self->state = self->unk8;
     return 0;
 }
 
-s32 Mechanism_FinishOnTriggerUpdate_80143D94(FinishOnTriggerUpdateActor *self) {
-    FinishOnTriggerUpdateActor *actor = self;
+// Mechanism fields as Mechanism_FinishOnTriggerUpdate_80143D94 uses them:
+//   unkC (watchEntry): spawn entry whose state 1 moves this one to state 5
+s32 Mechanism_FinishOnTriggerUpdate_80143D94(Mechanism *self) {
+    Mechanism *actor = self;
     Mechanism *e;
 
     if (actor->state == 0) {
-        e = D_800EC410_game.mechanisms + actor->watchEntry;
+        e = D_800EC410_game.mechanisms + actor->unkC;
         if (e->state == 1) {
             actor->state = 5;
         }

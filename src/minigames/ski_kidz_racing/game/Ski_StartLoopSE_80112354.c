@@ -1,10 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad[0xC];
-    s16 mixDist;            // SkiLoopSound.mixDist (include/skiracer.h)
-    u8 pad2[0xE];
-} Unk1C;
+#include "skiracer.h"
 
 typedef struct {
     s16 voice0;                         // handle of loop SE 0x14
@@ -12,7 +7,7 @@ typedef struct {
 } Pair;
 
 extern s16 D_801403AC_loopSoundCount;
-extern Unk1C D_80141D80_loopSounds[];
+extern SkiLoopSound D_80141D80_loopSounds[];
 extern Pair D_8016F258_loopSEVoices[];
 extern s16 Ski_PlaySEPan_8011F358(s16, s16, s16, s16);
 

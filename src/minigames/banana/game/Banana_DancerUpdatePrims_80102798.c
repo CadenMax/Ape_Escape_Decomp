@@ -2,13 +2,9 @@
 #include "libgpu.h"
 
 typedef struct {
-    s16 x, y;
-} Pos;
-
-typedef struct {
     POLY_FT4 prims[2][6];
-    Pos pos[6];
-    Pos off[6];
+    Vec2s pos[6];
+    Vec2s off[6];
 } Obj;
 
 #define SETQ(p, k, w, h)                                  \

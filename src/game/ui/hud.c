@@ -26,7 +26,6 @@
 // The plain TILE, POLY_F4, SPRT and SPRT_8 primitives and the draw-mode primitive (DR_TPAGE) are libgpu.h's;
 // the packets below keep the game's own views (a draw-mode word in front, colours or coordinates as words).
 
-
 // A draw-mode word followed by a SPRT, with the colour as one word.
 typedef struct {
     u8 tag[3], len;
@@ -55,15 +54,6 @@ typedef struct {
     u8 r3, g3, b3, pad3;
     s16 x3, y3;
 } ModePolyG4;
-
-// A colour passed by value (Room_BuildFadeTextures).
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 pad;
-} Color4;
-
 
 // A draw-mode word followed by a POLY_F4.
 typedef struct {
@@ -478,7 +468,7 @@ void Player_AddCookies_8005E7C4(s32 n) {
 // ---- Room fade textures --------------------------------------------------
 
 // Room_Enter (header fadeTex +0x2A set): StoreImages the rect, LoadImages it unchanged to D_800A5AE0_fadeTexDstRect (0x240,0x100, slot 0) and 7 copies faded i/8 (i = 1..7) toward the header's colour (bytes 0x24-0x26) to slots 1-7 at x 0x240+ (pixels of value 0 stay unchanged), keeping the rect in D_800B9990_fadeTexRects[idx]; Room_DrawFadeTextures uses them.
-void Room_BuildFadeTextures_8005E81C(RECT *rect, s32 idx, Color4 col) {
+void Room_BuildFadeTextures_8005E81C(RECT *rect, s32 idx, RoomColour col) {
     RECT dstRect;
     u16 *src;
     u16 *dst;

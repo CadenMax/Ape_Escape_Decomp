@@ -1,5 +1,7 @@
 #include "ctx.h"
 
+// Kept view of PadPort (include/mini3_libpad.h): here rxRaw is volatile, which the bytes need (it is loaded again
+// after every store); PadPort's is not.
 typedef struct Pad {
     u8 pad0[0x3C];
     u8 * volatile rxRaw;                // raw received bytes (D_8011CB10_rxrawdata[port])

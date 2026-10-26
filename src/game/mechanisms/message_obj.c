@@ -78,13 +78,6 @@ typedef struct {
     s32 unkC;
 } CdReadParam;
 
-// A position as three s16.
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
 extern MessageObjs D_800BBD10_messageObjs;
 extern HudPanels D_800F4E70_hudPanels;
 extern u8 D_800BBE59_messageReadState;
@@ -150,7 +143,7 @@ s32 MessageObj_IsReadDone_8007165C(void) {
 // Room_Enter room-file section 16: builds model D_800BBD14_messageModel (Model_Bind_80015AE0) and its animation pointer; used by MessageObj_DrawAll_80071A58 for entry types 0/1.
 void MessageObj_BindModel_8007169C(ModelSection *sec) {
     Model_Bind_80015AE0(&D_800BBD14_messageModel, (void *)((s32)sec + sec->modelOfs * 4));
-    D_800BBD14_messageModel.animData = (s32)((s32)sec + sec->animOfs * 4);
+    D_800BBD14_messageModel.animData = ((s32)sec + sec->animOfs * 4);
 }
 
 // Room_Enter room-file section 17: builds model D_800BBD84_messageModel2; used by MessageObj_DrawAll_80071A58 for every entry type except 0 and 1.
@@ -221,7 +214,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         Cd_Queue_80012360(0x20, &readReq, D_800E3994_cdResult, &g->textLoaded);
         g->readState = 1;
         Game_Transition_8005D130(3, 0, 0);
-        h = (CdManager *)((u8 *)D_800E3994_cdResult - offsetof(CdManager, result));
+        h = (CdManager *)(D_800E3994_cdResult - offsetof(CdManager, result));
         h->loadPhase = 0;
         h->seekSector = -1;
         Player_SetMode_8007B3D4(0xB);

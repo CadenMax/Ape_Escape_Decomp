@@ -14,25 +14,11 @@
 #include "sound.h"
 #include "pad.h"
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
 // Game.cameraEye as Camera_GetEye_800470EC copies it: two words.
 typedef struct EyeWords {
     s32 unk00;
     s32 unk04;
 } EyeWords;
-
-// The Game fields above +0x8000, read through D_800F4410_gameHi (= D_800EC410_game + 0x8000).
-typedef struct {
-    u8 pad0[0x260];
-    s16 cameraEyeX;                     // Game.cameraEye.vx (gameHi + 0x260 = game + 0x8260)
-    s16 pad262;
-    s16 cameraEyeZ;                     // Game.cameraEye.vz (game + 0x8264)
-} GameHi;
 
 extern u8 D_800AF211_scriptLookDown;
 extern Vec3s D_800B4E48_playerBodyPoint;
@@ -488,8 +474,8 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             a = *pc;
             Camera_GetAimPoint_8004B914(o, o->aim, &p10);
             d.vy = 0;
-            d.vx = D_800F4410_gameHi.cameraEyeX - p10.vx;
-            d.vz = D_800F4410_gameHi.cameraEyeZ - p10.vz;
+            d.vx = D_800F4410_gameHi.cameraEye.vx - p10.vx;
+            d.vz = D_800F4410_gameHi.cameraEye.vz - p10.vz;
             VectorNormalSS(&d, &d);
             r = Math_AngleXZ_80046360(d.vx, d.vz);
             pc++;

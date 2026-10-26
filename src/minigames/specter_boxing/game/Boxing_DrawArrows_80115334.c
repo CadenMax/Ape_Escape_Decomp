@@ -25,29 +25,22 @@ typedef struct {
     u8 padA[6];
 } Tex;
 
-typedef struct {
-    u16 x;                              // menu rect x
-    u16 y;                              // menu rect y
-    u16 w;                              // menu rect w
-    s16 h;                              // menu rect h
-} Box;
-
 extern Spr *D_80135D28_primCursor;
 extern Tex D_80136060_arrowTex;
 extern void AddPrim(s32, Spr *);
 extern void SetDrawMode(Spr *, s32, s32, s32, s32);
 
-void Boxing_DrawArrows_80115334(Box *o, s32 ot, u16 flags) {
+void Boxing_DrawArrows_80115334(RECT *o, s32 ot, u16 flags) {
     Tex *t;
     s32 y;
 
     t = &D_80136060_arrowTex;
-    y = o->y + (o->h >> 1) - 9;
+    y = (u16)o->y + (o->h >> 1) - 9;
 
     if (flags & 1) {
         D_80135D28_primCursor->rgbc = 0x64008070;
         D_80135D28_primCursor->len = 4;
-        D_80135D28_primCursor->x0 = o->x - 0x1A;
+        D_80135D28_primCursor->x0 = (u16)o->x - 0x1A;
         D_80135D28_primCursor->w = 0xC;
         D_80135D28_primCursor->y0 = y;
         D_80135D28_primCursor->h = 0x12;
@@ -61,7 +54,7 @@ void Boxing_DrawArrows_80115334(Box *o, s32 ot, u16 flags) {
     if (flags & 2) {
         D_80135D28_primCursor->rgbc = 0x64008070;
         D_80135D28_primCursor->len = 4;
-        D_80135D28_primCursor->x0 = o->x + o->w + 0xE;
+        D_80135D28_primCursor->x0 = (u16)o->x + (u16)o->w + 0xE;
         D_80135D28_primCursor->w = 0xC;
         D_80135D28_primCursor->y0 = y;
         D_80135D28_primCursor->h = 0x12;

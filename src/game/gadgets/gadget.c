@@ -21,21 +21,13 @@ typedef struct PunchScratch {
     PlayerAnimState *states;    // 0x48 Player_Update's scratch state table (PlayerScratch.states in player.c)
 } PunchScratch;
 
-// A 3 x s16 vector: Slingshot_Fire's aim vectors are 6 bytes on the stack, not an 8-byte SVECTOR
-// (the frame layout depends on it).
-typedef struct Vec3s16 {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s16;
-
 // The player seen from D_800EC2C4_playerPosX (Player.posX, player + 0x24).
 typedef struct PlayerFromPos {
     s32 x;
     s32 y;
     s32 z;
     u8 pad0C[0x30];
-    Vec3s16 dir;                        // Player.dir (+0x60)
+    Vec3s dir;                        // Player.dir (+0x60)
 } PlayerFromPos;
 
 // The idle animation state D_800B4E30_idleAnim points to (player mode 10).
@@ -162,7 +154,7 @@ extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
 extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void Camera_GetCurrentAt_8004B56C(SVECTOR *);
 extern s32 VectorNormalSS(void *, void *);
-extern Vec3s16 *Target_FindAlongDir_8007CE5C(void *, void *, s32);
+extern Vec3s *Target_FindAlongDir_8007CE5C(void *, void *, s32);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
@@ -302,6 +294,8 @@ void Slingshot_ClearLockOns_8007A364(void) {
     } while (i >= 0);
 }
 
+// A 3 x s16 vector: Slingshot_Fire's aim vectors are 6 bytes on the stack, not an 8-byte SVECTOR
+// (the frame layout depends on it).
 void Slingshot_UpdateLockOn_8007A38C(void) {
     SVECTOR aimDir;
     s32 sxy;
@@ -587,10 +581,10 @@ void StunClub_ResetState_8007AAC4(void) {
 // ---- Slingshot firing -----------------------------------------------------
 
 void Slingshot_Fire_8007AAF8(void) {
-    Vec3s16 toTarget;
-    Vec3s16 aimDir;
+    Vec3s toTarget;
+    Vec3s aimDir;
     s32 mode;
-    Vec3s16 *target;
+    Vec3s *target;
     Player *p;
 
     mode = SHOT_NORMAL;

@@ -11,6 +11,7 @@
 #include "collision.h"
 #include "sound.h"
 #include "camera.h"
+#include "gpuwords.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -64,32 +65,6 @@ typedef struct {
     u8 padA[2];
 } MissileLaunchProfile;
 
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-    u32 code;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
-
-typedef struct {
-    Tag ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
-
 // RotTransPers' screen position and depth.
 typedef struct {
     union { struct { s16 x; s16 y; } s; u32 xy; } u;
@@ -125,7 +100,7 @@ extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 extern void Matrix_FromDir_8001486C(s16 *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Model_ProjectRigid_800161E0(Model *, MATRIX *, s32 *);
-extern void Model_Draw_80017CF4(DrawBuf *, s32 *, Model *);
+extern void Model_Draw_80017CF4(OtTagBuf *, s32 *, Model *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 RotTransPers(SVECTOR *, ScreenPos *, s32 *, s32 *);
@@ -380,6 +355,9 @@ void EnemyShots_UpdateAndDraw_80059B28(void) {
     EnemyShots_Draw_80059B74();
 }
 
+// PolyFT4Words fields as EnemyShots_Draw_80059B74 uses them:
+//   +0x0 (addr)
+//   +0x3 (len)
 void EnemyShots_Draw_80059B74(void) {
     MATRIX m;
     VECTOR v2;
@@ -396,8 +374,8 @@ void EnemyShots_Draw_80059B74(void) {
     s16 h;
     s16 x0;
     s32 y0;
-    PolyFT4 *p;
-    Tag *ot;
+    PolyFT4Words *p;
+    OtTag *ot;
 
     // dead store (y is set before every use); needed for the byte match
     y = 0;
@@ -421,7 +399,7 @@ void EnemyShots_Draw_80059B74(void) {
             m.t[2] = e->z;
             CompMatrix(&D_800E7980_viewMatrix, &m, &m);
             Model_ProjectRigid_800161E0(&D_800F4CF0_itemModels[e->model], &m, &D_800E7DC0_projVerts);
-            Model_Draw_80017CF4((DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800F4CF0_itemModels[e->model]);
+            Model_Draw_80017CF4((OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800F4CF0_itemModels[e->model]);
             continue;
         }
 
@@ -446,9 +424,9 @@ void EnemyShots_Draw_80059B74(void) {
         xl = x0 & 0xFFFF; x1 = x0 + w;
         y0 = y - h;
         o.u.xy = (y0 << 16) | xl;
-        ot = (Tag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-        p->len = 9;
-        p->code = 0x2D000000;
+        ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        p->tag.len = 9;
+        p->c0 = 0x2D000000;
         p->xy0 = o.u.xy;
         p->xy1 = (y0 << 16) | x1;
         p->xy2 = (y << 16) | xl;
@@ -457,7 +435,7 @@ void EnemyShots_Draw_80059B74(void) {
         p->uv1 = ((e->v << 8) | (e->u + e->w)) | (e->tpage << 16);
         p->uv2 = e->u | ((e->v + e->h) << 8);
         p->uv3 = ((e->v + e->h) << 8) | (e->u + e->w);
-        p->addr = ot[d].addr;
+        p->tag.addr = ot[d].addr;
         ot[d].addr = (u32)p;
         p++; D_800EC410_game.prim = p;
     }

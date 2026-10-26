@@ -52,10 +52,6 @@ typedef struct {
     s16 h;
 } SprtT;
 
-typedef struct Unk8 {
-    u8 b[8];
-} Unk8;
-
 typedef struct SourceEntry {
     u16 offset;
     u8 type, pad;
@@ -71,16 +67,9 @@ typedef struct {
     u8 pad0[0x20];
 } Mdl;
 
-typedef struct Color3 {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 pad;
-} Color3;
-
 typedef struct ColorPair {
-    Color3 a;
-    Color3 b;
+    CVECTOR a;
+    CVECTOR b;
 } ColorPair;
 
 typedef struct {
@@ -126,8 +115,6 @@ typedef struct {
     u8 name[0x7A0];
 } DrawSlotInfoSave;
 
-typedef struct {u32 ot[4096];u8 pad[0x78];} DrawBuf;
-
 typedef struct {u16 clutX,clutY,w,h;u8 u,pad9,v,padB;} Texture;
 
 typedef struct {
@@ -136,16 +123,6 @@ typedef struct {
     s32 unk15C;
     s32 unk160;
 } UnkE53E0;
-
-typedef struct {
-    OtTag ot[0x1000];
-    u8 pad[0x78];
-} DrawBackgroundDrawBuf;
-
-typedef struct {
-    s16 m[3][3];
-    s32 t[3];
-} Mat;
 
 typedef struct {
     RECT r[4];
@@ -173,7 +150,7 @@ extern u8 D_8013B04C_glyphWidths[];
 extern POLY_FT4 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
-extern Unk8 D_8013A9EC_clearRect;
+extern Bytes8 D_8013A9EC_clearRect;
 extern PadRecv D_800E5390_padBufs[2];
 extern s32 D_800E55A0_padActionStickMode;
 extern s16 D_8013AF92_caller;
@@ -267,9 +244,9 @@ extern s32 CardMenu_OnRenameWrite_8013B420(void);
 extern s32 CardMenu_DrawActionList_8013FC5C(s32 sel, s16 *avail);
 extern s32 CardMenu_DrawEmptySlot_80140124(s32 slot);
 extern s32 CardMenu_DrawButtonHelp_801400A4(s32 choosingSlot);
-extern void RotMatrixZ(s32, Mat *);
-extern void RotMatrixY(s32, Mat *);
-extern void RotMatrixX(s32, Mat *);
+extern void RotMatrixZ(s32, MATRIX *);
+extern void RotMatrixY(s32, MATRIX *);
+extern void RotMatrixX(s32, MATRIX *);
 extern void RoomModel_Project_8001610C(void *a, MATRIX *m, MATRIX *n);
 extern void Model_DrawFlags7_8001A434(OtTag *, u8 *, Mdl *);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
@@ -608,7 +585,7 @@ u8 *CardMenu_NthString_80136A88(u8 *str, s32 count) {
 
 // Module entry for game modes 0xE, 0x15, 0x16 and 0x23; runs each mode's frame loop until gameMode becomes 0, 3, 0xD or 0x1C.
 s32 CardMenu_Main_80136AB8(void) {
-    Unk8 rect;
+    Bytes8 rect;
 
     rect = D_8013A9EC_clearRect;
     PadStopCom();
@@ -718,7 +695,7 @@ s32 CardMenu_Init_80136D90(void) {
 // ---- Menu -----------------------------------------------------------------
 
 s32 CardMenu_RunMenu_80136ED8(void) {
-    Unk8 rect;
+    Bytes8 rect;
     s16 nextMode;
     s32 temp;
     s32 idx;
@@ -787,7 +764,7 @@ s32 CardMenu_RunMenu_80136ED8(void) {
 }
 
 s32 CardMenu_RunSavePrompt_80137104(void) {
-    Unk8 rect;
+    Bytes8 rect;
     s16 nextMode;
     s32 temp;
     s32 idx;
@@ -856,8 +833,8 @@ s32 CardMenu_RunSavePrompt_80137104(void) {
 }
 
 s32 CardMenu_MenuInit_8013730C(void) {
-    Color3 caughtText;
-    Color3 totalText;
+    CVECTOR caughtText;
+    CVECTOR totalText;
     s32 flag;
     s16 id;
     ColorPair *ptr;
@@ -882,7 +859,7 @@ s32 CardMenu_MenuInit_8013730C(void) {
     ptr->b.r = totalText.r;
     ptr->b.g = totalText.g;
     ptr->b.b = totalText.b;
-    ptr->b.pad = 0;
+    ptr->b.cd = 0;
     D_8013AF7A_actionCursor = 1;
     D_8013AFA0_carouselAngle = -0x200;
     D_8013AF8E_fadeState = 0;
@@ -1953,7 +1930,7 @@ s32 CardMenu_DrawSavedSlot_801391C8(void) {
 }
 
 s32 CardMenu_DrawIcon_80139484(s32 texture,s32 x,s32 y) {
- DrawBuf *buf;
+ OtBuf *buf;
  u32 *ot;
  setlen(D_800EC410_game.prim, 4);
  ((SPRT *)D_800EC410_game.prim)->code=0x65;
@@ -1964,7 +1941,7 @@ s32 CardMenu_DrawIcon_80139484(s32 texture,s32 x,s32 y) {
  ((SPRT *)D_800EC410_game.prim)->h=D_8013B14C_iconTextures[texture].h;
  ((SPRT *)D_800EC410_game.prim)->u0=D_8013B14C_iconTextures[texture].u;
  ((SPRT *)D_800EC410_game.prim)->v0=D_8013B14C_iconTextures[texture].v;
- buf=(DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+ buf=(OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
  ot=buf->ot;
  addPrim24(ot,D_800EC410_game.prim);
  D_800EC410_game.prim = (SPRT *)D_800EC410_game.prim + 1;
@@ -2070,7 +2047,7 @@ s32 CardMenu_DrawMainWindow_80139A54(void) {
 }
 
 s32 CardMenu_DrawBackground_80139A80(void) {
-    Mat m;
+    MATRIX m;
     SVECTOR a;
     SVECTOR b;
     SVECTOR pos;
@@ -2078,7 +2055,7 @@ s32 CardMenu_DrawBackground_80139A80(void) {
     s32 t;
     s32 lim;
     s32 i;
-    DrawBackgroundDrawBuf *buf;
+    OtTagBuf *buf;
     Game *g;
 
     b.vy = 0;
@@ -2093,8 +2070,8 @@ s32 CardMenu_DrawBackground_80139A80(void) {
     RotMatrixZ(D_8013AF98_spinAngle / 8, &m);
     RotMatrixY(D_8013AF98_spinAngle / 8, &m);
     RotMatrixX(D_8013AF98_spinAngle / 8, &m);
-    RoomModel_Project_8001610C(D_8013B234_models, (MATRIX *)&m, &D_800E7DC0_projVerts);
-    buf = (DrawBackgroundDrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    RoomModel_Project_8001610C(D_8013B234_models, &m, &D_800E7DC0_projVerts);
+    buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     g = &D_800EC410_game;
     Model_DrawFlags7_8001A434(&buf->ot[0xFFF], ((u8 *)&D_800E7DC0_projVerts), D_8013B234_models);
 

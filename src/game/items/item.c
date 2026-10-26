@@ -12,11 +12,6 @@
 #include "gadget.h"
 #include "collision.h"
 
-// A 3 x s16 position on the stack (6 bytes, not an 8-byte SVECTOR: the frame layout depends on it).
-typedef struct {
-    s16 x, y, z;
-} Vec3s16;
-
 // One record of the room's .ITM file.
 typedef struct {
     u16 type;
@@ -110,8 +105,9 @@ extern void Model_DrawEnvMap_8001CE74(void *, void *, GadgetModel *);
 // D_800BF378_itemsCollected[sight_idx] are skipped. "sight_idx" (their error text:
 // "item.c: sight_idx overflow") is the room's index within its level, room id -
 // Stage_FirstRoom_8009772C(level), and must be < 8.
+// A 3 x s16 position on the stack (6 bytes, not an 8-byte SVECTOR: the frame layout depends on it).
 void Items_SpawnRoom_80083540(void) {
-    Vec3s16 pos;
+    Vec3s pos;
     ItemFileHdr *h;
     ItemFileRec *rec;
     s32 i;
@@ -561,7 +557,7 @@ void Items_Update_80083D88(void) {
 }
 
 void Items_Draw_8008442C(void) {
-    Vec3s16 pos;
+    Vec3s pos;
     s32 sxy;
     s32 sp1C;
     Item *e;

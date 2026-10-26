@@ -9,21 +9,7 @@
 #include "game.h"
 #include "ottag.h"
 #include "libgpu.h"
-
-typedef struct {
-    OtTag tag;
-    u32 rgbc;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
+#include "gpuwords.h"
 
 typedef struct {
     SVECTOR v;
@@ -57,7 +43,7 @@ extern s32 rsin(s32);
 void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
     MATRIX m;
     Scratch *sp;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     u32 *ot;
     s32 fp;
     s32 ang;
@@ -159,7 +145,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
                 r = (r >> 2) + ((r * (5 - j)) >> 2);
                 g = (g >> 2) + ((g * (5 - j)) >> 2);
                 b = (b >> 2) + ((b * (5 - j)) >> 2);
-                p->rgbc = (b << 16) | (g << 8) | r | 0x2E000000;
+                p->c0 = (b << 16) | (g << 8) | r | 0x2E000000;
                 p->uv0 = D_8013C800_glowCluts[(j & 3) == 2] << 16;
                 p->uv2 = 0x3F00;
                 p->uv1 = 0x3B003F;

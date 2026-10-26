@@ -8,22 +8,7 @@ typedef struct {
     s16 x, y;
     u8 u, v;
     s16 clut;
-    s16 w, h;
-} Spr;
-
-typedef struct {
-    s32 tag;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    s16 clut;
 } Spr8;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Mode;
 
 typedef struct {
     u8 len[4];
@@ -81,11 +66,11 @@ extern void Ski_LoadTim_8011EC00(s32, s32, s32, s32, s32);
 extern s32 Ski_Alloc_8011F054(s32);
 extern void DrawSync(s32);
 extern void Ski_Free_8011F244(void *ptr);
-extern void SetSprt(Spr *);
+extern void SetSprt(SPRT *);
 extern void SetSemiTrans(void *, s32);
-extern void SetShadeTex(Spr *, s32);
+extern void SetShadeTex(SPRT *, s32);
 extern void SetTile(TILE *);
-extern void SetDrawMode(Mode *, s32, s32, s32, s32);
+extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
 extern s32 GetTPage(s32, s32, s32, s32);
 extern void Ski_InitMenuBackground_80104C60(s16 theme);
 extern void VSync(s32);
@@ -109,23 +94,23 @@ extern u8 *Ski_FormatTime_8010198C(u8 *);
 extern s16 Ski_CompareTime_8011ED9C(u8 *, u8 *);
 extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 
-static inline void setspr(Spr *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
+static inline void setspr(SPRT *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
     SetSprt(s);
     SetSemiTrans(s, 0);
     SetShadeTex(s, 1);
-    s->r = 0x80;
-    s->g = 0x80;
-    s->b = 0x80;
-    s->x = x;
-    s->y = y;
+    s->r0 = 0x80;
+    s->g0 = 0x80;
+    s->b0 = 0x80;
+    s->x0 = x;
+    s->y0 = y;
     s->w = w;
     s->h = h;
-    s->u = u;
-    s->v = v;
+    s->u0 = u;
+    s->v0 = v;
     s->clut = clut;
 }
 
-static inline void drawicon(Spr *s, s16 x, s16 y, s16 m) {
+static inline void drawicon(SPRT *s, s16 x, s16 y, s16 m) {
     s16 k = D_801404D0_courseRanks[m] & 7;
     if (k < 3) {
         setspr(s, x, y, 0x28, 0x20, k * 0x28 + 0x80, 0xC0, k + 0x78E0);
@@ -184,20 +169,20 @@ static inline void puttext(s16 x, s16 y, u8 *s, u16 clut) {
 s16 Ski_CourseSelect_8010560C(u16 flags) {
     s16 ma[4];
     s16 mb[4];
-    Spr sa[2];
+    SPRT sa[2];
     TILE tb[2];
-    Mode mc[2];
-    Spr sd[2];
-    Spr se[2];
-    Spr sf[2];
-    Spr sg[2];
-    Spr sh[2];
-    Spr si[2];
-    Spr sj[2];
-    Spr sk[2];
-    Mode mm[2];
-    Spr sl[3][2];
-    Mode mn[2];
+    DR_MODE mc[2];
+    SPRT sd[2];
+    SPRT se[2];
+    SPRT sf[2];
+    SPRT sg[2];
+    SPRT sh[2];
+    SPRT si[2];
+    SPRT sj[2];
+    SPRT sk[2];
+    DR_MODE mm[2];
+    SPRT sl[3][2];
+    DR_MODE mn[2];
     SVECTOR rot;
     DrEnv pa[2];
     DrEnv pb[2][3];
@@ -323,46 +308,46 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         AddPrim(D_801403A4_curOt + 1, &mc[D_801403D0_bufIdx]);
         v = abs(scroll) - 8;
         if (v <= 0) {
-            sd[D_801403D0_bufIdx].x = 0xCC;
-            sd[D_801403D0_bufIdx].y = 0x50;
-            se[D_801403D0_bufIdx].x = 0xCF;
-            se[D_801403D0_bufIdx].y = 0x53;
-            sf[D_801403D0_bufIdx].x = 0x104;
-            sf[D_801403D0_bufIdx].y = 0x84;
-            sg[D_801403D0_bufIdx].x = 0x107;
-            sg[D_801403D0_bufIdx].y = 0x87;
-            sh[D_801403D0_bufIdx].x = 0x104;
-            sh[D_801403D0_bufIdx].y = 0x92;
-            si[D_801403D0_bufIdx].x = 0x107;
-            si[D_801403D0_bufIdx].y = 0x95;
-            sj[D_801403D0_bufIdx].x = 0xCC;
-            sj[D_801403D0_bufIdx].y = 0x68;
-            sk[D_801403D0_bufIdx].x = 0xD1;
-            sk[D_801403D0_bufIdx].y = 0x6D;
+            sd[D_801403D0_bufIdx].x0 = 0xCC;
+            sd[D_801403D0_bufIdx].y0 = 0x50;
+            se[D_801403D0_bufIdx].x0 = 0xCF;
+            se[D_801403D0_bufIdx].y0 = 0x53;
+            sf[D_801403D0_bufIdx].x0 = 0x104;
+            sf[D_801403D0_bufIdx].y0 = 0x84;
+            sg[D_801403D0_bufIdx].x0 = 0x107;
+            sg[D_801403D0_bufIdx].y0 = 0x87;
+            sh[D_801403D0_bufIdx].x0 = 0x104;
+            sh[D_801403D0_bufIdx].y0 = 0x92;
+            si[D_801403D0_bufIdx].x0 = 0x107;
+            si[D_801403D0_bufIdx].y0 = 0x95;
+            sj[D_801403D0_bufIdx].x0 = 0xCC;
+            sj[D_801403D0_bufIdx].y0 = 0x68;
+            sk[D_801403D0_bufIdx].x0 = 0xD1;
+            sk[D_801403D0_bufIdx].y0 = 0x6D;
         } else {
             d = v / 3;
-            sd[D_801403D0_bufIdx].x = d + 0xCC;
-            sd[D_801403D0_bufIdx].y = d + 0x50;
-            se[D_801403D0_bufIdx].x = 0xCF - d;
-            se[D_801403D0_bufIdx].y = 0x53 - d;
-            sf[D_801403D0_bufIdx].x = d + 0x104;
-            sf[D_801403D0_bufIdx].y = d + 0x84;
-            sg[D_801403D0_bufIdx].x = 0x107 - d;
-            sg[D_801403D0_bufIdx].y = 0x87 - d;
-            sh[D_801403D0_bufIdx].x = d + 0x104;
-            sh[D_801403D0_bufIdx].y = d + 0x92;
-            si[D_801403D0_bufIdx].x = 0x107 - d;
-            si[D_801403D0_bufIdx].y = 0x95 - d;
-            sj[D_801403D0_bufIdx].x = d + 0xCC;
-            sj[D_801403D0_bufIdx].y = d + 0x68;
-            sk[D_801403D0_bufIdx].x = 0xD1 - v / 2;
-            sk[D_801403D0_bufIdx].y = 0x6D - v / 2;
+            sd[D_801403D0_bufIdx].x0 = d + 0xCC;
+            sd[D_801403D0_bufIdx].y0 = d + 0x50;
+            se[D_801403D0_bufIdx].x0 = 0xCF - d;
+            se[D_801403D0_bufIdx].y0 = 0x53 - d;
+            sf[D_801403D0_bufIdx].x0 = d + 0x104;
+            sf[D_801403D0_bufIdx].y0 = d + 0x84;
+            sg[D_801403D0_bufIdx].x0 = 0x107 - d;
+            sg[D_801403D0_bufIdx].y0 = 0x87 - d;
+            sh[D_801403D0_bufIdx].x0 = d + 0x104;
+            sh[D_801403D0_bufIdx].y0 = d + 0x92;
+            si[D_801403D0_bufIdx].x0 = 0x107 - d;
+            si[D_801403D0_bufIdx].y0 = 0x95 - d;
+            sj[D_801403D0_bufIdx].x0 = d + 0xCC;
+            sj[D_801403D0_bufIdx].y0 = d + 0x68;
+            sk[D_801403D0_bufIdx].x0 = 0xD1 - v / 2;
+            sk[D_801403D0_bufIdx].y0 = 0x6D - v / 2;
         }
 
-        sd[D_801403D0_bufIdx].v = se[D_801403D0_bufIdx].v = cur * 12 + 0xB8;
-        sf[D_801403D0_bufIdx].v = sg[D_801403D0_bufIdx].v = cur * 12 + 0xB8;
-        sh[D_801403D0_bufIdx].v = si[D_801403D0_bufIdx].v = cur < 2 ? 0xB8 : 0xC4;
-        sj[D_801403D0_bufIdx].v = sk[D_801403D0_bufIdx].v = (cur << 4) - 0x30;
+        sd[D_801403D0_bufIdx].v0 = se[D_801403D0_bufIdx].v0 = cur * 12 + 0xB8;
+        sf[D_801403D0_bufIdx].v0 = sg[D_801403D0_bufIdx].v0 = cur * 12 + 0xB8;
+        sh[D_801403D0_bufIdx].v0 = si[D_801403D0_bufIdx].v0 = cur < 2 ? 0xB8 : 0xC4;
+        sj[D_801403D0_bufIdx].v0 = sk[D_801403D0_bufIdx].v0 = (cur << 4) - 0x30;
         AddPrim(D_801403A4_curOt + 1, &sd[D_801403D0_bufIdx]);
         AddPrim(D_801403A4_curOt + 1, &se[D_801403D0_bufIdx]);
         AddPrim(D_801403A4_curOt + 1, &sf[D_801403D0_bufIdx]);

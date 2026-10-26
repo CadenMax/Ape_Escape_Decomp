@@ -12,6 +12,7 @@
 #include "game.h"
 #include "player.h"
 #include "sound.h"
+#include "debris.h"
 
 // A particle's position (EffectPos, include/effect.h) copied as bytes.
 typedef struct {
@@ -44,40 +45,6 @@ typedef struct {
     s32 color;                          // EffectParticle.color
 } SpawnedParticle;
 
-// A 3 x s16 position.
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s16;
-
-// A ring template of D_800B1CB4_ringTemplates (0x54 bytes).
-typedef struct {
-    u8 unk0[0x54];
-} RingTemplate;
-
-// An ordering table entry.
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} OtTag;
-
-// A POLY_FT4 packet.
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
-
 // A particle's projected screen position and depth in the scratchpad.
 typedef struct {
     u16 sx;
@@ -91,7 +58,7 @@ typedef union { ProjectedXY *p; u32 i; } ProjectedXYPtr;
 extern EffectParticle D_800B99C0_effects[100];
 extern u8 D_800BAE10_effectNext;
 extern u16 D_800AE9D0_rand1;
-extern RingTemplate D_800B1CB4_ringTemplates[];
+extern RingEffect D_800B1CB4_ringTemplates[];
 extern s32 D_800B183C_effectScripts;
 extern s32 D_800B1908_effectComposites;
 extern u8 *D_800EC414_gamePrim;
@@ -178,8 +145,8 @@ void Effect_SpawnOne_8006968C(s32 id, EffectPosBytes *pos, s32 *scripts) {
 // id - 0x100, or id - 0x1C8 from 0x1C8 up): a 0-terminated list of {cmd, height offset, args}. cmd 0x32 spawns
 // ring templates (Effect_SpawnRings), 0x33 a glow (Effect_SpawnGlow), any other cmd starts particle cmd
 // count + random extra times.
-void Effect_SpawnFrom_8006974C(s32 id, Vec3s16 *pos, void *scripts, s16 **table) {
-    Vec3s16 pt;
+void Effect_SpawnFrom_8006974C(s32 id, Vec3s *pos, void *scripts, s16 **table) {
+    Vec3s pt;
     s16 *p;
     u16 cmd;
     s32 count;
@@ -236,11 +203,11 @@ void Effect_SpawnFrom_8006974C(s32 id, Vec3s16 *pos, void *scripts, s16 **table)
 
 // Spawns effect `a` at position `b` with the default script tables D_800B183C_effectScripts / D_800B1908_effectComposites (311 call sites in 172 files).
 void Effect_Spawn_80069918(int a, int b) {
-    Effect_SpawnFrom_8006974C(a, (Vec3s16 *)b, &D_800B183C_effectScripts, (s16 **)&D_800B1908_effectComposites);
+    Effect_SpawnFrom_8006974C(a, (Vec3s *)b, &D_800B183C_effectScripts, (s16 **)&D_800B1908_effectComposites);
 }
 
 void Effect_SpawnXYZ_80069944(int a0, s16 a1, s16 a2, s16 a3) {
-    Vec3s16 local;
+    Vec3s local;
     local.x = a1;
     local.y = a2;
     local.z = a3;
@@ -252,7 +219,7 @@ void Effect_SpawnXYZ_80069944(int a0, s16 a1, s16 a2, s16 a3) {
 void Effects_Draw_80069980(void) {
     ProjectedXYPtr sp = { (ProjectedXY *)0x1F800000 };
     EffectParticle *e;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     OtTag *ot;
     s32 i;
     u16 sx;
@@ -344,7 +311,7 @@ extern u8 D_800B1C58_stripTextures[];
 extern void printf();
 extern void memset(void *, s32, s32);
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
-extern void Effect_SpawnDebris_80071180(Vec3s16 *pos, s32 model);
+extern void Effect_SpawnDebris_80071180(Vec3s *pos, s32 model);
 
 #define RAND(n) ((u16)((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8))
 #define RANDS(n) ((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8)

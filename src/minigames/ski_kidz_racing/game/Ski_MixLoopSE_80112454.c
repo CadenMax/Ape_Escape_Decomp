@@ -1,17 +1,5 @@
 #include "ctx.h"
-
-// A SkiLoopSound (include/skiracer.h) as this file sees it.
-typedef struct {
-    u8 pad0[0xC];
-    s16 mixDist;
-    s16 voice0VolL;
-    s16 voice0VolR;
-    s16 voice0Pitch;
-    s16 voice1VolL;
-    s16 voice1VolR;
-    s16 voice1Pitch;
-    u8 pad1A[2];
-} E;
+#include "skiracer.h"
 
 typedef struct {
     s16 a;
@@ -19,7 +7,7 @@ typedef struct {
 } P;
 
 extern s16 D_801403AC_loopSoundCount;
-extern E D_80141D80_loopSounds[];
+extern SkiLoopSound D_80141D80_loopSounds[];
 extern P D_8016F258_loopSEVoices[];
 extern void Snd_SetSEVolScale_80134D18(s16 seq, s16 volL, s16 volR);
 extern void Snd_SetSEPitchScale_80134DA4(s16 seq, s32 scale);
@@ -31,7 +19,7 @@ void Ski_MixLoopSE_80112454(void) {
     s16 j;
     s16 best;
     s16 bi;
-    E *e;
+    SkiLoopSound *e;
 
     mask = 0;
 

@@ -18,11 +18,6 @@
 
 #define SCRATCH ((FacingScratch *)0x1F800000)
 
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
 // A flat rectangle packet (Screen_Darken_800469B0).
 typedef struct {
     u32 addr:24;
@@ -42,11 +37,6 @@ typedef struct {
     u32 uvclut;
     u32 wh;
 } PrimSprite;
-
-typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
 
 // A HUD icon: D_800AF1C0_hudIconSprites[].
 typedef struct {
@@ -322,10 +312,10 @@ void Camera_StartDarkenFade_80046998(s32 count, s32 level, s32 step) {
 
 void Screen_Darken_800469B0(s32 shade) {
     PrimTile *p;
-    DrawBuf *b;
+    OtTagBuf *b;
 
     p = D_800EC410_game.prim;
-    b = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    b = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p->len = 3;
     p->code = (shade << 16 | shade << 8 | shade) | 0x62000000;
     p->xy = 0;
@@ -351,7 +341,7 @@ void Camera_UpdateDarkenFade_80046A98(void) {
 void Hud_DrawIcon_80046AEC(s32 icon, s32 x, s32 y, s32 semi) {
     PrimSprite *p;
     HudIconSprite *d;
-    Tag *ot;
+    OtTag *ot;
     u32 code;
     u32 xy;
     s32 buf;
@@ -370,7 +360,7 @@ void Hud_DrawIcon_80046AEC(s32 icon, s32 x, s32 y, s32 semi) {
     p->xy = xy;
     p->wh = (d->h << 16) | d->w;
     p->uvclut = (d->v << 8) | d->u | (d->clut << 16);
-    ot = (Tag *)&D_800EC410_game.db[buf].otTerm;
+    ot = (OtTag *)&D_800EC410_game.db[buf].otTerm;
     p->addr = (p->addr & 0xFF000000) | (*(u32 *)ot & mk);
     *(u32 *)ot = (*(u32 *)ot & 0xFF000000) | ((u32)p & mk);
     p++;

@@ -19,21 +19,9 @@
 #include "libgpu.h"
 #include "scanline.h"
 #include "ottag.h"
+#include "zako.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
-
-typedef struct Unk8 {
-    u8 b[8];
-} Unk8;
-
-typedef struct {
-    u8 pad0[0x18];
-    u8 isbg;
-    u8 r0;
-    u8 g0;
-    u8 b0;
-    u8 pad1C[0x5C - 0x1C];
-} DrawEnv;
 
 typedef struct {
     s16 unk0;
@@ -53,61 +41,12 @@ typedef struct {
     Ent ent[1];
 } Table;
 
-typedef struct {
-    u16 model;                          // index into Game.modelTable
-    u16 rot;                            // placement rotation, stored in RoomModel.rotOrMtx
-    u16 x;                              // placement x
-    u16 y;                              // placement y
-    u16 z;                              // placement z
-    u16 unkA;
-} Rec;
-
-typedef struct {
-    u32 ot[0x1000];
-    u8 pad[0x78];
-} UpdateDrawBuf;
-
-typedef struct {
-    u8 pad0[0x18];
-    void *animData;                     // animation data (after the anim table)
-    u8 pad1C[0x5C - 0x1C];
-    s16 animFrame;                      // current animation frame
-    s16 anim;                           // current animation
-    u8 pad60[0x10];
-    s16 loopAnim;                       // animation started when the current one passes its end
-    s16 flags;                          // bit 0 = active
-    void *anims;                        // {start, end} per animation
-    u8 pad78[0x88 - 0x78];
-} Anim;
-
-typedef struct {
-    OtTag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct Entry {
-    u16 start;                          // first frame of the animation
-    u16 unk2;
-} Entry;
-
-typedef struct Obj {
-    u8 pad0[0x5C];
-    u16 animFrame;                      // current animation frame
-    s16 anim;                           // current animation (index into anims)
-    u8 pad60[0x70 - 0x60];
-    u16 loopAnim;                       // animation started when the current one passes its end
-    u16 flags;                          // bit 0 = active
-    Entry *anims;                       // {start, end} per animation
-    u16 dirToX;                         // facing lerp destination x
-    u16 dirToY;                         // facing lerp destination y
-    u16 dirToZ;                         // facing lerp destination z
-    u16 dirSteps;                       // frames left in the facing lerp
-    u16 posToX;                         // position lerp destination x
-    u16 posToY;                         // position lerp destination y
-    u16 posToZ;                         // position lerp destination z
-    u16 posSteps;                       // frames left in the position lerp
-} Obj;
-
+// ModelPlacement fields as this file use them:
+//   model: index into Game.modelTable
+//   rot: placement rotation, stored in RoomModel.rotOrMtx
+//   x: placement x
+//   y: placement y
+//   z: placement z
 typedef struct TEnt {
     s16 unk0;
     s16 unk2;
@@ -133,38 +72,6 @@ typedef struct Sys {
     u16 unk128;
 } Sys;
 
-typedef struct Pair {
-    u16 start;                          // first frame of the animation
-    s16 end;                            // last frame of the animation
-} Pair;
-
-typedef struct Item {
-    u8 pad0[0x14];
-    s32 boneMats;                       // MATRIX * per bone
-    u8 pad18[0xC];
-    s32 posX;                           // position x
-    s32 posY;                           // position y
-    s32 posZ;                           // position z
-    u8 pad30[0x2C];
-    u16 animFrame;                      // current animation frame
-    u16 anim;                           // current animation (index into anims)
-    s16 dirX;                           // facing direction x
-    s16 dirY;                           // facing direction y
-    s16 dirZ;                           // facing direction z
-    u8 pad66[0xA];
-    s16 loopAnim;                       // animation started when the current one passes its end
-    u16 flags;                          // bit 0 = active (updated and drawn)
-    Pair *anims;                        // {start, end} per animation
-    s16 dirToX;                         // facing lerp destination x
-    s16 dirToY;                         // facing lerp destination y
-    s16 dirToZ;                         // facing lerp destination z
-    s16 dirSteps;                       // frames left in the facing lerp
-    s16 posToX;                         // position lerp destination x
-    s16 posToY;                         // position lerp destination y
-    s16 posToZ;                         // position lerp destination z
-    s16 posSteps;                       // frames left in the position lerp
-} Item;
-
 typedef struct {
     u8 unk00[0x1C];
     u16 unk1C;
@@ -172,7 +79,7 @@ typedef struct {
 
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
-extern Unk8 D_801388C0_clearRect;
+extern Bytes8 D_801388C0_clearRect;
 extern ScriptCtl D_80138CE0_scriptCtl;
 extern Unk801389F4 D_801389F4_loadList;
 extern s16 D_801389F0_state;
@@ -181,7 +88,7 @@ extern s32 D_80138D28_gadgetId;
 extern Gadgets D_800F51E0_gadgets;
 extern s16 D_80138BCC_loading;
 extern s16 D_80138BCE_waitTimer;
-extern Obj D_80138D40_models[];
+extern ScriptModel D_80138D40_models[];
 extern s16 D_80138AA4_scriptGadget7[];
 extern s16 D_80138A14_script[];
 extern u8 *D_800EC414_gamePrim;
@@ -223,7 +130,7 @@ extern s32 Sound_StopSEResetVolume_80086248(void);
 extern void Room_SetAreaBoxes_800433A0(s32 *data);
 extern RoomModel *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(RoomModel *rm, RoomModelHdr *hdr);
-extern void Model_Bind_80015AE0(Anim *, void *);
+extern void Model_Bind_80015AE0(ScriptModel *, void *);
 extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void Text_SetPos_8008DE90(s16 arg0, s16 arg1);
 extern void Text_Print_8008DEA8(s32 arg0);
@@ -231,8 +138,8 @@ extern void SetDrawMove(void *, RECT *, s32, s32);
 extern void SetDrawStp(u8 *, s32);
 extern void VectorNormalSS(s16 *, void *);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
-extern void Model_PoseBones_800157A0(Item *, s32);
-extern void Model_ProjectVerts_80016A80(Item *);
+extern void Model_PoseBones_800157A0(ScriptModel *, s32);
+extern void Model_ProjectVerts_80016A80(ScriptModel *);
 extern void Model_Draw_80017CF4(void *, s32 *, GadgetModel *);
 extern void RotMatrixZ(s32, MATRIX *);
 extern void RotMatrixY(s32, MATRIX *);
@@ -262,7 +169,7 @@ s32 NewGadget_Update_80136954(void);
 void NewGadget_RunScript_801374CC(void);
 void NewGadget_AddDrawStp_80137CD0(void);
 void NewGadget_CopyVramTile_80137D48(s32 tile);
-void NewGadget_UpdateModels_80137DEC(Item *arr);
+void NewGadget_UpdateModels_80137DEC(ScriptModel *arr);
 void NewGadget_DrawGadget_801380D4(void);
 void NewGadget_SetCounterLimits_801383B4(void);
 void NewGadget_PlayXA_80138464(void);
@@ -347,7 +254,7 @@ u8 *NewGadget_NthString_801361D8(u8 *p, s32 n) {
 // the running game: a level-select pick went mode 9 -> 0x10 -> 0x11 in room
 // 0x5F, the training room (ledger Training_Pending_8009789C).
 s32 NewGadget_Main_80136208(void) {
-    Unk8 rect;
+    Bytes8 rect;
     s32 k;
     s32 j;
 
@@ -438,6 +345,26 @@ s32 NewGadget_Main_80136208(void) {
         Gfx_SwapBuffers_8005DF78();
         D_80138CE0_scriptCtl.ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
 
+// ScriptModel fields as NewGadget_Update_80136954 and NewGadget_RunScript_801374CC use them:
+//   dirToX: facing lerp destination x
+//   dirToY: facing lerp destination y
+//   dirToZ: facing lerp destination z
+//   posToX: position lerp destination x
+//   posToY: position lerp destination y
+//   posToZ: position lerp destination z
+// ScriptModel fields as NewGadget_Update_80136954 and NewGadget_UpdateModels_80137DEC use them:
+//   posX: position x
+//   posY: position y
+//   posZ: position z
+//   dirX: facing direction x
+//   dirY: facing direction y
+//   dirZ: facing direction z
+//   dirToX: facing lerp destination x
+//   dirToY: facing lerp destination y
+//   dirToZ: facing lerp destination z
+//   posToX: position lerp destination x
+//   posToY: position lerp destination y
+//   posToZ: position lerp destination z
         if (NewGadget_Update_80136954() < 0) {
             break;
         }
@@ -513,7 +440,7 @@ s32 NewGadget_Update_80136954(void) {
     Table *base;
     RoomModel **pp;
     RoomModel *o;
-    Anim *t;
+    ScriptModel *t;
     s32 *q;
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     s32 unused[2];
@@ -539,28 +466,28 @@ s32 NewGadget_Update_80136954(void) {
         base = (Table *)0x80154000;
         pp = &D_800B4E24_roomModels;
         D_800EC410_game.modelTable = ((u8 *)base + base->ent[4].off * 4);
-        D_800EC410_game.modelPlacements = (s32 *)base + base->ent[5].off + 1;
+        D_800EC410_game.modelPlacements = (void *)((s32 *)base + base->ent[5].off + 1);
         D_800EC410_game.modelCount = ((s32 *)base)[base->ent[5].off];
         *pp = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
 
         for (i = 0; i < D_800EC410_game.modelCount; i++) {
-            D_800B4E24_roomModels[i].posX = ((Rec *)D_800EC410_game.modelPlacements)[i].x;
-            D_800B4E24_roomModels[i].posZ = ((Rec *)D_800EC410_game.modelPlacements)[i].z;
-            D_800B4E24_roomModels[i].posY = ((Rec *)D_800EC410_game.modelPlacements)[i].y;
+            D_800B4E24_roomModels[i].posX = D_800EC410_game.modelPlacements[i].x;
+            D_800B4E24_roomModels[i].posZ = D_800EC410_game.modelPlacements[i].z;
+            D_800B4E24_roomModels[i].posY = D_800EC410_game.modelPlacements[i].y;
             D_800B4E24_roomModels[i].areaMask = 0;
-            RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[((Rec *)D_800EC410_game.modelPlacements)[i].model * 2 + 2] * 4);
-            D_800B4E24_roomModels[i].rotOrMtx = ((Rec *)D_800EC410_game.modelPlacements)[i].rot;
+            RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[D_800EC410_game.modelPlacements[i].model * 2 + 2] * 4);
+            D_800B4E24_roomModels[i].rotOrMtx = D_800EC410_game.modelPlacements[i].rot;
             o = &D_800B4E24_roomModels[i];
             o->model->flags &= 0xFFFF1FFF;
             o->areaMask = 0xFFFF;
         }
 
         for (i = 0; i < 2; i++) {
-            t = &((Anim *)&D_80138D40_models)[i];
+            t = &D_80138D40_models[i];
             Model_Bind_80015AE0(t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
             q = (s32 *)(((u16 *)base)[i * 2 + 6] * 4 + (u32)base);
-            t->animData = q + *q + 1;
-            t->anims = (s32 *)base + ((u16 *)base)[i * 2 + 6] + 1;
+            t->animData = (u32 *)(q + *q + 1);
+            t->anims = (AnimRange *)((s32 *)base + ((u16 *)base)[i * 2 + 6] + 1);
             t->animFrame = 0;
             t->anim = 0;
             t->loopAnim = 0;
@@ -578,7 +505,7 @@ s32 NewGadget_Update_80136954(void) {
         NewGadget_RunScript_801374CC();
         NewGadget_LookAt_80136000(&D_80138CE0_scriptCtl.eye, &D_80138CE0_scriptCtl.target);
         RoomModels_Draw_80016F54();
-        NewGadget_UpdateModels_80137DEC((Item *)(&D_80138D40_models));
+        NewGadget_UpdateModels_80137DEC(D_80138D40_models);
         D_801389F0_state = 1;
         D_80138CE0_scriptCtl.wipePhase = 0;
         D_80138CE0_scriptCtl.wipeStep = 0;
@@ -586,10 +513,10 @@ s32 NewGadget_Update_80136954(void) {
         return 0;
     case 1:
         {
-        UpdateDrawBuf *buf;
+        OtBuf *buf;
         POLY_FT4 *p;
         s32 x, y;
-        buf = (UpdateDrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        buf = (OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p = D_800EC410_game.prim;
 
         if (D_80138CE0_scriptCtl.wipeStep < 6) {
@@ -627,7 +554,7 @@ s32 NewGadget_Update_80136954(void) {
         p->v2 = 0xFF;
         p->u3 = 0xC0;
         p->v3 = 0xFF;
-        addp(&buf->ot[0xFFF], p);
+        addp(&buf->ot[4095], p);
         p++;
         setlen(p, 9);
         p->code = 0x2D;
@@ -648,7 +575,7 @@ s32 NewGadget_Update_80136954(void) {
         p->v2 = 0xFF;
         p->u3 = 0xC0;
         p->v3 = 0xFF;
-        addp(&buf->ot[0xFFF], p);
+        addp(&buf->ot[4095], p);
         p++;
         D_800EC410_game.prim = p;
 
@@ -662,7 +589,7 @@ s32 NewGadget_Update_80136954(void) {
         NewGadget_RunScript_801374CC();
         NewGadget_LookAt_80136000(&D_80138CE0_scriptCtl.eye, &D_80138CE0_scriptCtl.target);
         RoomModels_Draw_80016F54();
-        NewGadget_UpdateModels_80137DEC((Item *)(&D_80138D40_models));
+        NewGadget_UpdateModels_80137DEC(D_80138D40_models);
         NewGadget_DrawScanlines_8013848C();
 
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_80138CE0_scriptCtl.pc == 0x3FC0) {
@@ -675,10 +602,10 @@ s32 NewGadget_Update_80136954(void) {
         return 0;
     case 3:
         {
-        UpdateDrawBuf *buf;
+        OtBuf *buf;
         POLY_FT4 *p;
         s32 x, y;
-        buf = (UpdateDrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        buf = (OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         p = D_800EC410_game.prim;
 
         if (D_80138CE0_scriptCtl.wipeStep < 6) {
@@ -715,7 +642,7 @@ s32 NewGadget_Update_80136954(void) {
         p->v2 = 0xFF;
         p->u3 = 0xC0;
         p->v3 = 0xFF;
-        addp(&buf->ot[0xFFF], p);
+        addp(&buf->ot[4095], p);
         p++;
         p->code = 0x2D;
         setlen(p, 9);
@@ -736,7 +663,7 @@ s32 NewGadget_Update_80136954(void) {
         p->v2 = 0xFF;
         p->u3 = 0xC0;
         p->v3 = 0xFF;
-        addp(&buf->ot[0xFFF], p);
+        addp(&buf->ot[4095], p);
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
@@ -745,7 +672,7 @@ s32 NewGadget_Update_80136954(void) {
         p->y0 = 0;
         ((TILE *)p)->w = 0x180;
         ((TILE *)p)->h = 0x80 - y;
-        addp(&buf->ot[0xFFF], p);
+        addp(&buf->ot[4095], p);
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
@@ -754,7 +681,7 @@ s32 NewGadget_Update_80136954(void) {
         p->y0 = y + 0x80;
         ((TILE *)p)->w = 0x180;
         ((TILE *)p)->h = 0x80 - y;
-        addp(&buf->ot[0xFFF], p);
+        addp(&buf->ot[4095], p);
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
@@ -763,7 +690,7 @@ s32 NewGadget_Update_80136954(void) {
         p->y0 = 0;
         ((TILE *)p)->w = 0xC0 - x;
         ((TILE *)p)->h = 0x100;
-        addp(&buf->ot[0xFFF], p);
+        addp(&buf->ot[4095], p);
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
@@ -772,7 +699,7 @@ s32 NewGadget_Update_80136954(void) {
         p->y0 = 0;
         ((TILE *)p)->w = 0xC0 - x;
         ((TILE *)p)->h = 0x100;
-        addp(&buf->ot[0xFFF], p);
+        addp(&buf->ot[4095], p);
         p++;
         D_800EC410_game.prim = p;
 
@@ -841,7 +768,7 @@ void NewGadget_AnimateTexture_801373A0(void) {
     s32 n = D_80138D3C_scriptCtlCounter;
     s32 k = 0;
     u8 *prim;
-    DrawBuf *buf;
+    OtTagBuf *buf;
     OtTag *ot;
     RECT r;
 
@@ -861,7 +788,7 @@ void NewGadget_AnimateTexture_801373A0(void) {
         r.w = 0x10;
         r.h = 0x10;
         r.x = 0x230;
-        buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         ot = &buf->ot[0xFFF];
 
         switch (k) {
@@ -1103,11 +1030,11 @@ done:
 
 void NewGadget_AddDrawStp_80137CD0(void) {
     u8 *prim = D_800EC410_game.prim;
-    DrawBuf *buf;
+    OtTagBuf *buf;
     OtTag *ot;
 
     SetDrawStp(prim, 1);
-    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);
     D_800EC410_game.prim = prim + sizeof(DR_STP);
@@ -1115,7 +1042,7 @@ void NewGadget_AddDrawStp_80137CD0(void) {
 
 void NewGadget_CopyVramTile_80137D48(s32 tile) {
     u8 *prim = D_800EC410_game.prim;
-    DrawBuf *buf;
+    OtTagBuf *buf;
     OtTag *ot;
     RECT r;
 
@@ -1124,7 +1051,7 @@ void NewGadget_CopyVramTile_80137D48(s32 tile) {
     r.x = 0x230;
     r.y = tile * 64 + 0x40;
     SetDrawMove(prim, &r, 0x230, 0);
-    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);
     D_800EC410_game.prim = prim + sizeof(DR_MOVE);
@@ -1132,14 +1059,14 @@ void NewGadget_CopyVramTile_80137D48(s32 tile) {
 
 // ---- The gadget model -----------------------------------------------------
 
-void NewGadget_UpdateModels_80137DEC(Item *arr) {
+void NewGadget_UpdateModels_80137DEC(ScriptModel *arr) {
     u8 m[8];
     s32 i;
     s32 dx, dy, dz;
     s32 n;
     s32 m1;
-    Pair *tbl;
-    Item *p;
+    AnimRange *tbl;
+    ScriptModel *p;
 
     for (i = 0; i < 5; i++) {
         p = &arr[i];
@@ -1168,7 +1095,7 @@ void NewGadget_UpdateModels_80137DEC(Item *arr) {
         Matrix_FromDirXZ_80014824(m, p->boneMats);
         p->animFrame++;
         tbl = p->anims;
-        if (tbl[p->anim].end < p->animFrame) {
+        if ((s16)tbl[(u16)p->anim].end < p->animFrame) {
             p->animFrame = tbl[p->loopAnim].start;
             p->anim = p->loopAnim;
         }

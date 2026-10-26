@@ -81,6 +81,31 @@ typedef struct RoomObj {
                             //   mechanisms: sizeZ backup; bns/062800 SpinRamp/SpinStart/SpinOnFlag (and SpinRamp's init) set it to 0
 } RoomObj;
 
+// A path node, D_800EC410_game.pathNodes[i] (a room-file section, set by Room_Enter_80031B80): the points room objects
+// with a path kind move along (RoomObj_PathStep / PathLerp in src/game/rooms/room_obj.c).
+typedef struct PathNode {
+    s16 x;                  // 0x00 node position x
+    s16 y;                  // 0x02 node position y
+    s16 z;                  // 0x04 node position z
+    s16 unk6;               // 0x06
+    s16 unk8;               // 0x08
+    s16 unkA;               // 0x0A
+    s16 duration;           // 0x0C segment length in units of 2 frames: kind 2 lerps toward this node over duration * 2 frames; a node reached with duration <= 0 is passed at once (base set to it, target = its next)
+    s16 next;               // 0x0E index of the next path node
+} PathNode;
+
+// A link node, D_800EC410_game.links[i] (a room-file section, set by Room_Enter_80031B80), chained by next.
+typedef struct LinkNode {
+    s16 type;               // 0x00 link node type: 3 = trigger letter (RoomObj_LinkTrigger), 5 = path switch
+    s16 letter;             // 0x02 letter code: RoomObj_LinkTrigger_8008BA60 switches on 'A' (no-op), 'M', 'T', 'C', 'S', 'Z'; type 5 tests 'P' (0x50)
+    s16 unk4;               // 0x04
+    s16 unk6;               // 0x06
+    u16 unk8;               // 0x08
+    u16 unkA;               // 0x0A
+    s16 unkC;               // 0x0C
+    s16 next;               // 0x0E index of the next link node, < 0 = end of chain
+} LinkNode;
+
 // A mechanism entry: D_800EC410_game.mechanisms, 0x18 bytes each (Mechanism_SaveState_8005B150 copies
 // one as a 12-halfword struct). The entries come in groups (MechanismGroup); group i
 // belongs to handler i of the room's table D_800AF948_mechanismTables[room], and Mechanisms_StartRoom_8005B558
@@ -104,6 +129,17 @@ typedef struct Mechanism {
                             //      index or, in per-type views, a tilt angle / x step. Runtime values by handler: 2..20 (CaughtTrigger),
                             //      20..70 step 5 (PathMover), -1, -40, 64, 0xAB34 (runtime evidence/exp-spawnentry-slot16.json.gz)
 } Mechanism;
+
+// A Mechanism (above) with its per-type slots 0x08-0x16 as one array: the handlers that index those slots with a
+// variable (a list of spawn entries, models or meshes) read their entry through this; the slots are Mechanism's
+// unk8 .. unk16.
+typedef struct MechanismList {
+    s16 type;               // 0x00 Mechanism.type
+    s16 state;              // 0x02 Mechanism.state
+    s16 roomObj;            // 0x04 Mechanism.roomObj
+    s16 unk6;               // 0x06 Mechanism.unk6
+    s16 list[8];            // 0x08 Mechanism.unk8 .. unk16, indexed
+} MechanismList;
 
 // D_800EC410_game.mechanismGroups[mechanismGroupCount]: 8 bytes each (Mechanisms_SaveRoomStates_8005AE18, Mechanisms_LoadSaveProgress_8005B338, Mechanisms_StartRoom_8005B558).
 typedef struct MechanismGroup {

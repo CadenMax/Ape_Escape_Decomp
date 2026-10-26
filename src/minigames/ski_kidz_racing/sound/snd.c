@@ -35,16 +35,6 @@ typedef struct SndCtlEvent {
     u8 note;                            // SE form: note (event byte 4)
 } SndCtlEvent;
 
-// A slot of a sequence's channel table, 16 bytes.
-typedef struct SndSlotEntry {
-    u8 unk0[0x10];
-} SndSlotEntry;
-
-// The 16-byte SPU block Snd_Init uploads.
-typedef struct SpuBlock16 {
-    u8 b[0x10];
-} SpuBlock16;
-
 // A queued SPU transfer (D_8017EAC0_sndDmaQueue): RAM address, size (bit 31 = read back from the SPU), SPU address.
 typedef struct SndDmaXfer {
     u32 addr;
@@ -96,7 +86,7 @@ extern u16 *D_8017EBAC_sndSEMap;
 extern u16 *D_8017EB98_sndProgramTable;
 extern s16 D_801806DC_sndDmaBusy;
 extern void (*D_801806B8_sndDmaCallback)(void);
-extern SpuBlock16 D_80101134_spuDummyBlock; // 16 bytes of 0x07; Snd_Init uploads it to SPU address 0x1010
+extern Bytes16 D_80101134_spuDummyBlock; // 16 bytes of 0x07; Snd_Init uploads it to SPU address 0x1010
 extern u32 *D_8017EB80_spuDmaMadr;
 extern u32 *D_8017EB84_spuDmaBcr;
 extern u32 *D_8017EB88_spuDmaChcr;
@@ -2430,7 +2420,7 @@ s32 Snd_WaitTickIdle_80132B44() {
 
 void Snd_Init_80132B98(void) {
     SndCtl *ctl;
-    SpuBlock16 buf;
+    Bytes16 buf;
     u16 *p;
     void *tmp;
     u16 i;
@@ -3380,7 +3370,7 @@ s16 Snd_GetChannelProgram_8013489C(s16 seq, s16 ch, s16 arg2) {
     p = D_8017EBB8_sndSeqs;
     p = &p[seq];
     if (arg2 == 0 && p->loaded != 0 && ch >= 0 && ch < 0x10) {
-        ret = ((u8 *)&((SndSlotEntry *)p->data)[ch])[offsetof(SndSeqFile, ch[0].program)];
+        ret = ((u8 *)&((Bytes16 *)p->data)[ch])[offsetof(SndSeqFile, ch[0].program)];
         if (ret == 0xFF) {
             ret = -1;
         }

@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct Block {
-    struct Block *next;
-    s32 size;
-} Block;
+#include "minigame_heap.h"
 
 extern Block *D_801404B8_heapHead;
 extern u8 *D_801404BC_heapEnd;

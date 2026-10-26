@@ -13,11 +13,6 @@
 #include "player.h"
 #include "sound.h"
 
-// 8 bytes copied as one unaligned block.
-typedef struct {
-    u8 b[8];
-} Bytes8;
-
 // The model emitters' settings in the scratchpad (0x1F8003C0).
 typedef struct {
     u8 pad[0x3C0];
@@ -34,25 +29,6 @@ typedef struct {
     s32 n;
     u32 data[1];
 } RoomMapHdr;
-
-// A model placement record of the room file.
-typedef struct {
-    u16 model;
-    u16 rot;                            // placement Y rotation: RotMatrixY (RotMatrixY, SDK) builds the type-3 model matrix from it; other types keep it in RoomModel.rotOrMtx
-    u16 x;
-    u16 y;
-    u16 z;
-    u16 padA;
-} ModelPlacement;
-
-// An entry of Game.modelTable.
-typedef struct {
-    u8 pad0[4];
-    u16 hdrOfs;                         // word offset of the model header in Game.modelTable
-} ModelTableEntry;
-
-// An object's 16 bytes of model words.
-typedef struct { u8 unk0[0x10]; } ModelWords16;
 
 // An object file header: word offsets of its parts.
 typedef struct ObjFileHdr {
@@ -95,13 +71,6 @@ typedef struct {
     s32 unk24;
 } EntranceInfo;
 
-// A 3 x s16 vector (6 bytes).
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s16;
-
 extern s32 D_800A8B34_demoInputIdx;
 extern s32 D_800A8B38_demoPlaying;
 extern s16 D_800AE9D0_rand1;
@@ -121,8 +90,8 @@ extern MATRIX D_800E79C0_roomModelMats[];
 extern u8 D_800A49C0_strRtModelOver[];
 extern KakeruParams D_800EC0D0_kakeruParams;
 extern GadgetModel D_800EC120_gadgetModels[];
-extern ModelWords16 D_800F4CF0_itemModels[];
-extern ModelWords16 D_800F46F0_monkeyAttachModels[];
+extern Bytes16 D_800F4CF0_itemModels[];
+extern Bytes16 D_800F46F0_monkeyAttachModels[];
 extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
 extern s16 D_800F4E84_hudLastDamage;
 extern IdleAnim *D_800B4E30_idleAnim;
@@ -376,10 +345,10 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     D_800EC410_game.gridHalfZ = y << 8;
     D_800EC410_game.roomObjs = (void *)((RoomSection *)((u8 *)((s32 *)p + p->offsetTableOfs) + o2))->data;
     D_800EC410_game.roomObjCount = ((RoomSection *)((u8 *)&((s32 *)p)[p->offsetTableOfs] + o2))->count;
-    D_800EC410_game.pathNodes = ((RoomSection *)((u8 *)((s32 *)p + p->offsetTableOfs) + o3))->data;
-    D_800EC410_game.links = ((RoomSection *)((u8 *)((s32 *)p + p->offsetTableOfs) + o4))->data;
+    D_800EC410_game.pathNodes = (void *)((RoomSection *)((u8 *)((s32 *)p + p->offsetTableOfs) + o3))->data;
+    D_800EC410_game.links = (void *)((RoomSection *)((u8 *)((s32 *)p + p->offsetTableOfs) + o4))->data;
     D_800EC410_game.modelTable = (s32 *)p + p->modelTableOfs;
-    D_800EC410_game.modelPlacements = (s32 *)p + p->modelPlacementsOfs + 1;
+    D_800EC410_game.modelPlacements = (void *)((s32 *)p + p->modelPlacementsOfs + 1);
     D_800EC410_game.modelCount = ((s32 *)p)[p->modelPlacementsOfs];
     D_800EC410_game.mechanismGroups = (u8 *)0x80154004 + tbl[4];
     z = *(s32 *)(tbl[4] + 0x80154000);
@@ -479,10 +448,10 @@ s32 Room_SetupModels_8003246C(void) {
     D_800B4E24_roomModels = (o = Mem_BumpAlloc_8008C298(D_800EC410_game.modelCount << 5));
 
     for (i = cnt = 0; i < D_800EC410_game.modelCount; i++) {
-        RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u8 *)D_800EC410_game.modelTable + ((ModelTableEntry *)((u8 *)D_800EC410_game.modelTable + ((ModelPlacement *)D_800EC410_game.modelPlacements)[i].model * 4))->hdrOfs * 4);
-        x = D_800B4E24_roomModels[i].posX = ((ModelPlacement *)D_800EC410_game.modelPlacements)[i].x;
-        y = D_800B4E24_roomModels[i].posY = ((ModelPlacement *)D_800EC410_game.modelPlacements)[i].y;
-        z = D_800B4E24_roomModels[i].posZ = ((ModelPlacement *)D_800EC410_game.modelPlacements)[i].z;
+        RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u8 *)D_800EC410_game.modelTable + ((ModelTableEntry *)((u8 *)D_800EC410_game.modelTable + D_800EC410_game.modelPlacements[i].model * 4))->hdrOfs * 4);
+        x = D_800B4E24_roomModels[i].posX = D_800EC410_game.modelPlacements[i].x;
+        y = D_800B4E24_roomModels[i].posY = D_800EC410_game.modelPlacements[i].y;
+        z = D_800B4E24_roomModels[i].posZ = D_800EC410_game.modelPlacements[i].z;
 
         switch (D_800B4E24_roomModels[i].model->flags & 0xFF) {
         case 4:
@@ -495,11 +464,11 @@ s32 Room_SetupModels_8003246C(void) {
         }
 
         if ((D_800B4E24_roomModels[i].model->flags & 0xF) != 3) {
-            D_800B4E24_roomModels[i].rotOrMtx = ((ModelPlacement *)D_800EC410_game.modelPlacements)[i].rot;
+            D_800B4E24_roomModels[i].rotOrMtx = D_800EC410_game.modelPlacements[i].rot;
         } else {
             D_800B4E24_roomModels[i].rotOrMtx = (s32)&D_800E79C0_roomModelMats[cnt];
             Matrix_Identity_8004639C(&D_800E79C0_roomModelMats[cnt]);
-            RotMatrixY(((ModelPlacement *)D_800EC410_game.modelPlacements)[i].rot, &D_800E79C0_roomModelMats[cnt]);
+            RotMatrixY(D_800EC410_game.modelPlacements[i].rot, &D_800E79C0_roomModelMats[cnt]);
 
             if (++cnt > 0x20) {
                 printf(D_800A49C0_strRtModelOver);
@@ -655,7 +624,7 @@ void Player_SetIdleAnim_80032AFC(ObjFileHdr *file) {
 
 s32 Player_PlaceAtEntrance_80032BDC(void) {
     EntranceInfo entrance;
-    Vec3s16 dir;
+    Vec3s dir;
     s16 temp;
 
     Room_GetEntrance_80010C3C(D_800EC410_game.room, D_800EC410_game.entrance, &entrance);

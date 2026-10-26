@@ -11,12 +11,6 @@
         "mfc2   %0, $31"                      \
         : "=r"( r0 ) )
 
-typedef struct Vec3s16 {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s16;
-
 extern s32 ratan2(s32, s32);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 
@@ -65,7 +59,7 @@ s32 Math_StepToward_800463C4(s32 cur, s32 target, s32 step) {
     return target;
 }
 
-void Vec_MoveToward_80046404(Vec3s16 *pos, Vec3s16 *target, s32 step) {
+void Vec_MoveToward_80046404(Vec3s *pos, Vec3s *target, s32 step) {
     s32 dx;
     s32 dy;
     s32 dz;

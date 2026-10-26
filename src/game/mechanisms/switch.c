@@ -17,41 +17,13 @@
 #include "rccar.h"
 #include "sound.h"
 
-// A Mechanism (include/roomobj.h) as the touch turner reads it.
-typedef struct TouchTurnerMech {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 turnMax;                        // cap of count (box sizeY * 2)
-    s16 unk8[5];                        // 0x08 [1..4]: the models it turns
-    s16 unk12;                          // 0x12
-    s16 rate;                           // turn added to count each frame
-    s16 turn;                           // 0x16 Mechanism.unk16 slot (other entries read it as count); here the accumulated turn, capped at turnMax
-} TouchTurnerMech;
-
-// A Mechanism (include/roomobj.h) as the caught-count trigger reads it.
-typedef struct CaughtTriggerMech {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 fired;                          // 1 once unkC has been triggered
-    s16 countMode;                      // 0 = the room's caught count (Lamp_RoomCaughtCheck), else Stage_CountCaughtMonkeys
-    s16 threshold;                      // count that fires the trigger (< 0: fires when Lamp_RoomCaughtCheck reports all of the room's monkeys caught)
-    s16 target;                         // spawn entry triggered
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 count;                          // 0x16 Mechanism.unk16: the caught count
-} CaughtTriggerMech;
-
 extern RCCar D_800F5AE0_rcCar;
 extern Monkey D_800E55C0_monkeys[8];
 
 s32 Mechanism_EnableChain_80090310(Mechanism *e);
 s32 Mechanism_BoxOccupied_80090834(s32 checkMonkeys, RoomObj *obj);
 int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
-s32 CaughtTrigger_Update_80090E74(CaughtTriggerMech *trig);
+s32 CaughtTrigger_Update_80090E74(Mechanism *trig);
 s32 Mechanism_SwapModel_80090F34(s16 model, s16 mesh, s16 arg2, s16 arg3);
 extern s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
@@ -505,19 +477,24 @@ int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z)
 }
 
 // Mechanism init paired with Mechanism_TouchTurnerUpdate_80090ADC in 14 handler tables: sets unk12 = -1, clears rate, turn and state, and sets turnMax = the box's sizeY * 2.
-s32 Mechanism_TouchTurnerInit_80090A88(TouchTurnerMech *e) {
+// MechanismList fields as Mechanism_TouchTurnerInit_80090A88 and Mechanism_TouchTurnerUpdate_80090ADC use them:
+//   unk6 (turnMax): cap of count (box sizeY * 2)
+//   list: [1..4]: the models it turns
+//   list[6] (rate): turn added to count each frame
+//   list[7] (turn): (other entries read it as count); here the accumulated turn, capped at turnMax
+s32 Mechanism_TouchTurnerInit_80090A88(MechanismList *e) {
     s32 idx;
     RoomObj *table;
     RoomObj *obj;
 
     idx = e->roomObj;
     table = D_800EC410_game.roomObjs;
-    e->unk12 = -1;
-    e->rate = 0;
-    e->turn = 0;
+    e->list[5] = -1;
+    e->list[6] = 0;
+    e->list[7] = 0;
     e->state = 0;
     obj = (RoomObj *)((u8 *)table + idx * 0x38);
-    e->turnMax = (obj->sizeY * 2);
+    e->unk6 = (obj->sizeY * 2);
     return 0;
 }
 
@@ -528,7 +505,7 @@ s32 Mechanism_TouchTurnerInit_80090A88(TouchTurnerMech *e) {
 // of a "round handle that looks like a big cogwheel" turned with the Stun Club and the right stick (PAL .bin 0x2BF6EC /
 // 0x2BF71D); it is room 0x2A's letter, message 72 (seen in PCSX-Redux, in-game tests round 14). Room 0x2A's entry turns models 0x2E-0x31 (46-49 in
 // the in-game run). Room 0x08's two (sub-types 0x37 / 0x3A) beside its "strange device ... Use the Stun Club to hit" letter (message 41, PAL .bin 0x2ADA08) are the room data's (entry 0: object 47, models 66-69; entry 1: object 48, models 62-65), updated every frame; touching object 47 turns only its own device (seen in PCSX-Redux, in-game tests round 14).
-s32 Mechanism_TouchTurnerUpdate_80090ADC(TouchTurnerMech *e) {
+s32 Mechanism_TouchTurnerUpdate_80090ADC(MechanismList *e) {
     SVECTOR rot;
     RoomObj *obj;
     s16 i;
@@ -537,36 +514,36 @@ s32 Mechanism_TouchTurnerUpdate_80090ADC(TouchTurnerMech *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     if (obj->contact >= 0) {
-        e->rate += 0x60;
-        if (e->rate >= 0xB5) {
-            e->rate = 0xB4;
+        e->list[6] += 0x60;
+        if (e->list[6] >= 0xB5) {
+            e->list[6] = 0xB4;
         }
-    } else if (e->rate > 0) {
-        delta = (e->rate / 100) * 8 + 8;
-        e->rate -= delta;
-    } else if (e->turn > 0) {
-        e->rate = -0x10;
+    } else if (e->list[6] > 0) {
+        delta = (e->list[6] / 100) * 8 + 8;
+        e->list[6] -= delta;
+    } else if (e->list[7] > 0) {
+        e->list[6] = -0x10;
     } else {
-        e->rate = 0;
-        e->turn = 0;
+        e->list[6] = 0;
+        e->list[7] = 0;
     }
 
-    e->turn += e->rate;
-    if (e->turnMax < e->turn) {
-        e->turn = e->turnMax;
+    e->list[7] += e->list[6];
+    if (e->unk6 < e->list[7]) {
+        e->list[7] = e->unk6;
     }
 
     // unk8[0] is the sub-type (0x37-0x3A: axis x or z and direction), unk8[1..4] the four room models turned
     for (i = 0; i < 4; i++) {
-        if (e->unk8[i + 1] >= 0) {
+        if (e->list[i + 1] >= 0) {
             ang = (i << 8) + 0x80;
             rot.vz = 0;
             rot.vy = 0;
             rot.vx = 0;
 
-            switch (e->unk8[0]) {
+            switch (e->list[0]) {
             case 0x38:
-                rot.vx = -ang - e->turn;
+                rot.vx = -ang - e->list[7];
                 while (rot.vx < -0x400) {
                     rot.vx += 0x400;
                 }
@@ -575,7 +552,7 @@ s32 Mechanism_TouchTurnerUpdate_80090ADC(TouchTurnerMech *e) {
                 }
                 break;
             case 0x37:
-                rot.vx = e->turn + ang;
+                rot.vx = e->list[7] + ang;
                 while (rot.vx > 0x400) {
                     rot.vx -= 0x400;
                 }
@@ -584,7 +561,7 @@ s32 Mechanism_TouchTurnerUpdate_80090ADC(TouchTurnerMech *e) {
                 }
                 break;
             case 0x39:
-                rot.vz = -ang - e->turn;
+                rot.vz = -ang - e->list[7];
                 while (rot.vz < -0x400) {
                     rot.vz += 0x400;
                 }
@@ -593,7 +570,7 @@ s32 Mechanism_TouchTurnerUpdate_80090ADC(TouchTurnerMech *e) {
                 }
                 break;
             case 0x3A:
-                rot.vz = e->turn + ang;
+                rot.vz = e->list[7] + ang;
                 while (rot.vz > 0x400) {
                     rot.vz -= 0x400;
                 }
@@ -603,47 +580,53 @@ s32 Mechanism_TouchTurnerUpdate_80090ADC(TouchTurnerMech *e) {
                 break;
             }
 
-            RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[e->unk8[i + 1]].rotOrMtx);
+            RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[e->list[i + 1]].rotOrMtx);
         }
     }
 
     return 0;
 }
 
-s32 CaughtTrigger_Init_80090E4C(CaughtTriggerMech *m) {
+// Mechanism fields as CaughtTrigger_Init_80090E4C and CaughtTrigger_Update_80090E74 use them:
+//   unk6 (fired): 1 once unkC has been triggered
+//   unk8 (countMode): 0 = the room's caught count (Lamp_RoomCaughtCheck), else Stage_CountCaughtMonkeys
+//   unkA (threshold): count that fires the trigger (< 0: fires when Lamp_RoomCaughtCheck reports all of the room's monkeys caught)
+//   unkC (target): spawn entry triggered
+//   unk16 (count): the caught count
+s32 CaughtTrigger_Init_80090E4C(Mechanism *m) {
     m->state = 0;
-    m->fired = 0;
-    m->count = 0;
+    m->unk6 = 0;
+    m->unk16 = 0;
     CaughtTrigger_Update_80090E74(m);
     return 0;
 }
 
 // Triggers entry `target` once the caught-monkey count reaches `threshold`, and keeps the count in `count` (+0x16).
-s32 CaughtTrigger_Update_80090E74(CaughtTriggerMech *trig) {
+s32 CaughtTrigger_Update_80090E74(Mechanism *trig) {
     s32 count;
     s32 caught;
     s16 need;
 
-    if (trig->fired != 0) {
+    if (trig->unk6 != 0) {
         return 0;
     }
 
-    if (trig->countMode == 0) {
+    if (trig->unk8 == 0) {
         caught = Monkey_RoomCaughtCheck_80097534(&count);
-        need = trig->threshold;
+        need = trig->unkA;
         if ((need < 0 && caught != 0) || (count >= need && need >= 0)) {
-            Mechanism_Trigger_8008FD10(trig->target, (Mechanism *)trig);
-            trig->fired = 1;
+            Mechanism_Trigger_8008FD10(trig->unkC, trig);
+            trig->unk6 = 1;
         }
     } else {
         count = Stage_CountCaughtMonkeys_800975E4();
-        if (count >= trig->threshold) {
-            Mechanism_Trigger_8008FD10(trig->target, (Mechanism *)trig);
-            trig->fired = 1;
+        if (count >= trig->unkA) {
+            Mechanism_Trigger_8008FD10(trig->unkC, trig);
+            trig->unk6 = 1;
         }
     }
 
-    trig->count = count;
+    trig->unk16 = count;
     return 0;
 }
 

@@ -2,10 +2,6 @@
 #include "game.h"
 #include "zako.h"
 
-typedef struct Vec8 {
-    s16 vx, vy, vz, pad;
-} Vec8;
-
 // two overlay entry points that share one load address (Game.room 0x51 / 0x52)
 extern void D_8013D6B8_room51BreakBurst(s32, s32, s32);
 extern void D_8013D6B8_room52DefeatBurst(s32, s32, s32);
@@ -19,8 +15,8 @@ extern void Obj_PlaySE_80055424(Zako *, s32);
 
 // The handler for zako types 0x3A, 0x43: D_800AF430_zakoHandlers[0x3A], [0x43] all point here.
 void ZakoAI_Type3A_43_80055194(Zako *o) {
-    Vec8 pos;
-    Vec8 v;
+    SVECTOR pos;
+    SVECTOR v;
     void (*fn)(s32, s32, s32);
 
     if (!((o->flags.w >> 3) & 1)) {

@@ -15,17 +15,9 @@
 #include "player.h"
 #include "roomobj.h"
 #include "collision.h"
+#include "roommodel.h"
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
-
-// The header of a room's .ZED enemy file (Game.zakoData).
-typedef struct {
-    s32 magic;                          // ".ZED"
-    u16 spawnCount;                     // spawn entry count
-    u16 pathCount;                      // path table entry count
-    s32 spawnsOfs;                      // file offset of the spawn entries
-    s32 pathsOfs;                       // file offset of the path table
-} ZedHeader;
 
 // A spawn entry (ZakoSpawn) as the type lookups read it: the model and animation data of its type.
 typedef struct {
@@ -33,12 +25,6 @@ typedef struct {
     s32 modelOfs;                       // 0x18 .ZED offset of this type's model data
     s32 animOfs;                        // 0x1C .ZED offset of this type's animation block (u16 count, a second u16, then count {start, end} pairs)
 } ZakoTypeData;
-
-// The Game fields above +0x8000, read through D_800F4410_gameHi (= D_800EC410_game + 0x8000).
-typedef struct {
-    u8 pad0[0x298];
-    u16 floorIgnoreObj;                 // Game.floorIgnoreObj (0x8298 = gameHi + 0x298)
-} GameHi;
 
 // RotTransPers' screen position and depth.
 typedef struct {
@@ -68,17 +54,9 @@ typedef struct {
     s16 unk1E;
 } PoseMatrix;
 
-typedef struct Model {
-    u8 pad0[6];
-    u16 vertCount;                      // model header vertex count (rainbow colour count)
-    u16 colourCount;                    // colours lit by the GTE loop
-    u16 unkA;
-    u32 colours[1];                     // the model's colours (header + 0xC)
-} Model;
-
 // The model part at the head of a Zako.
 typedef struct Actor {
-    Model *model;                       // model header
+    ModelHdr *model;                       // model header
     s32 unk4;
     s32 prims;                          // polygon packets for Model_EmitPrims_800180D8
 } Actor;
@@ -100,12 +78,6 @@ typedef struct {
     s8 gravity;                         // added to velY every frame of the airborne knockback (debug kbMode 1 adds zakoCtl value3 instead)
     u8 unk3;
 } KnockbackKind;
-
-typedef struct Vec3s32 {
-    s32 x;
-    s32 y;
-    s32 z;
-} Vec3s32;
 
 extern ZakoCtl D_800E7890_zakoCtl;
 extern s8 D_800E7870_zakoSpawnSlots[];
@@ -786,6 +758,10 @@ void Zako_UpdateHidden_80051A48(Zako *z) {
     }
 }
 
+// ModelHdr fields as Zako_DrawModel_80051AC4 and Zako_Draw_80051C20 use them:
+//   vertCount: model header vertex count (rainbow colour count)
+//   colourCount: colours lit by the GTE loop
+//   colours: the model's colours (header + 0xC)
 void Zako_DrawModel_80051AC4(s32 *ot, s32 *verts, Actor *obj, s32 tint) {
     Scratch *sp = (Scratch *)0x1F800000;
     s32 temp = obj->prims;
@@ -849,7 +825,7 @@ void Zako_Draw_80051C20(Zako *z) {
     Model_ProjectVerts_80016A80(z);
 
     if ((z->flags.w >> 0x1A) & 1) {
-        Model_RainbowColours_8001D4C8(D_800E7DC0_projVerts, ((Model *)z->model)->vertCount);
+        Model_RainbowColours_8001D4C8(D_800E7DC0_projVerts, ((ModelHdr *)z->model)->vertCount);
         Model_DrawRainbow_8001D550((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, z);
         return;
     }
@@ -1347,7 +1323,7 @@ void Unused_SetZakoCtl13_80052D18(s8 value) {
     D_800E7890_zakoCtl.unk13 = value;
 }
 
-s32 Zako_GetHomeBySpawn_80052D24(s32 spawn, Vec3s32 *out) {
+s32 Zako_GetHomeBySpawn_80052D24(s32 spawn, Vec3i *out) {
     s32 idx;
 
     idx = D_800E7870_zakoSpawnSlots[spawn];

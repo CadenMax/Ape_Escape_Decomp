@@ -1,21 +1,11 @@
 #include "ctx.h"
-
-typedef struct {
-    u32 tag;
-    u32 rgbc;
-    s16 x0;
-    s16 y0;
-    u16 uv;                             // u0 | v0 << 8
-    u16 clut;
-    s16 w;
-    s16 h;
-} NumSprt;
+#include "mini2_sprt.h"
 
 typedef struct {
     s16 val;
     u8 d[4];
     u8 pad6[2];
-    NumSprt spr[2][8];                  // per frame buffer, one per digit slot
+    Sprt spr[2][8];                  // per frame buffer, one per digit slot
 } Num;
 
 extern s16 D_80135DEE_gaugeTarget;
@@ -43,7 +33,7 @@ void Boxing_CountTrainingHit_80110650(s16 arg0) {
 
 void func_801106A4(Num *n, s16 x, s16 y, u8 *widths) {
     s16 i;
-    NumSprt *p;
+    Sprt *p;
     u16 *uv;
     u16 tp;
 
@@ -53,7 +43,7 @@ void func_801106A4(Num *n, s16 x, s16 y, u8 *widths) {
     for (i = 0; i < 4; i++) {
         p->x0 = x;
         p->y0 = y;
-        uv = &p->uv;    // stored through a plain u16 pointer: the member store schedules differently
+        uv = &*(u16 *)&p->u0;    // stored through a plain u16 pointer: the member store schedules differently
         *uv = tp + n->d[i] * 12;
         AddPrim(D_80135D50_hudOt + 0xD, p);
         p++;

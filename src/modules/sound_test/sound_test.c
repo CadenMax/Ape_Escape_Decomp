@@ -14,17 +14,13 @@
 #include "sound.h"
 #include "cd.h"
 
-typedef struct Unk8 {
-    u8 b[8];
-} Unk8;
-
 typedef struct {
     u8 name[0x10]; // row name, e.g. "AWORLD", "SELECT", "END1", "LABDEMO" (not all stages)
     u8 name2[8]; // second name printed beside it, e.g. "KIDZ13", "LAB02"
     u16 val; // HED file id written into D_80136FB4_sightLoadList (kind 2) for main's Load_StartList_80011194
 } Rec;
 
-extern Unk8 D_80136A80_clearRect;
+extern Bytes8 D_80136A80_clearRect;
 extern s32 D_80136B40_sightSet;
 extern s32 D_80136B4C_page;
 extern s32 D_80136B50_menuRow;
@@ -75,7 +71,7 @@ s32 SoundTest_SightTest_8013684C(void);
 // runs SoundTest_Update each frame until it returns < 0, then sets the next
 // game mode D_800EC410_game+0x8128 to 3.
 s32 SoundTest_Main_80136000(void) {
-    Unk8 rect;
+    Bytes8 rect;
     s32 idx;
 
     rect = D_80136A80_clearRect;

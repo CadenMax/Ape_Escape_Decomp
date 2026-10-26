@@ -1,10 +1,6 @@
 #include "ctx.h"
 
 typedef struct {
-    u8 b[16];
-} E16;
-
-typedef struct {
     u8 b[64];
 } E64;
 
@@ -20,7 +16,7 @@ extern u32 *D_80135D50_hudOt;
 extern s16 D_80135D00_frameCount;
 extern s16 D_80135D1A_sceneTimer;
 extern s16 D_80135D98_bufIdx;
-extern E16 D_8012ED0C_splitDividers[];
+extern Bytes16 D_8012ED0C_splitDividers[];
 extern E64 D_8016A3E8_drawEnvPrims[];
 extern Pair D_8016A588_splitDrawOffsets[];
 extern Pair D_8016A4A0_splitDrawAreas[];

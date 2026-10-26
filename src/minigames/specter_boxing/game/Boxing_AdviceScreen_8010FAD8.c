@@ -1,10 +1,7 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "libgpu.h"
-
-typedef struct {
-    s16 x, y;
-} DVec;
+#include "mini2_sprt.h"
 
 typedef struct {
     u32 a, b, c;
@@ -13,13 +10,6 @@ typedef struct {
 typedef struct {
     u8 pad[0x40];
 } Blk40;
-
-typedef struct {
-    u8 pad0[0xC];
-    u8 u0;                              // SPRT u0 of the sprite Boxing_DrawSprite_80101F00 just built
-    u8 padD[3];
-    s16 w;                              // SPRT width
-} Prim;
 
 extern s32 *D_80135D48_models;
 extern u32 *D_80135D50_hudOt;
@@ -32,7 +22,7 @@ extern s32 D_80135D20_padHeld;
 extern s16 D_80135DC2_bgmIndex;
 extern s16 D_80135DCC_bgmVolume;
 extern u32 *D_80135D90_curOt;
-extern Prim *D_80135D28_primCursor;
+extern Sprt *D_80135D28_primCursor;
 extern SVECTOR D_80135D40_camRot;
 extern s32 D_80135D8C_padPressed;
 
@@ -47,7 +37,7 @@ extern MATRIX D_801360E0_camMatrix;
 extern Blk40 D_8016A3E8_drawEnvPrims[];
 
 extern void memcpy(void *, void *, s32);
-extern void SetDrawOffset(void *, DVec *);
+extern void SetDrawOffset(void *, Vec2s *);
 extern void Boxing_InitBoxers_801053FC(void);
 extern void Boxing_ResetRound_8010A19C(void);
 extern void Boxing_ClearOTs_80117EC4(void);
@@ -73,7 +63,7 @@ extern s16 Boxing_PlaySE_80112038(s16 idx);
 void Boxing_AdviceScreen_8010FAD8(void) {
     Spr spr[2];
     u8 *bufs[4];
-    DVec ofs;
+    Vec2s ofs;
     RECT box;
     SVECTOR rot;
     MATRIX m;
@@ -89,7 +79,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     s16 c;
     s16 d;
     s8 k;
-    Prim *p;
+    Sprt *p;
     Boxer *e;
 
     dst = D_80159FA0_boxerModelCopies;

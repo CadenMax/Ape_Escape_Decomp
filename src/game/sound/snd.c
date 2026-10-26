@@ -35,22 +35,12 @@ typedef struct SndCtlEvent {
     u8 note;                            // SE form: note (event byte 4)
 } SndCtlEvent;
 
-// The 16-byte SPU block Snd_Init uploads.
-typedef struct SpuBlock16 {
-    u8 b[0x10];
-} SpuBlock16;
-
 // A queued SPU transfer (D_800E1840_sndDmaQueue): RAM address, size (bit 31 = read back from the SPU), SPU address.
 typedef struct SndDmaXfer {
     u32 addr;
     u32 size;
     u32 spu;
 } SndDmaXfer;
-
-// A slot of a sequence's channel table, 16 bytes.
-typedef struct SndSlotEntry {
-    u8 unk0[0x10];
-} SndSlotEntry;
 
 // The voices, also read as 51 halfwords each by the functions that clear or scan them whole.
 typedef union SndVoices {
@@ -100,7 +90,7 @@ extern u32 *D_800E1904_spuDmaBcr;
 extern u32 *D_800E1908_spuDmaChcr;
 extern volatile u32 *D_800E190C_dmaDpcr;
 extern s32 D_800B44E4_sndTickLock;
-extern SpuBlock16 D_800A6B80_spuDummyBlock; // 16 bytes of 0x07 (shift 7; flags 7 = loop start/end/repeat); Snd_Init uploads it to SPU address 0x1010
+extern Bytes16 D_800A6B80_spuDummyBlock; // 16 bytes of 0x07 (shift 7; flags 7 = loop start/end/repeat); Snd_Init uploads it to SPU address 0x1010
 extern s16 D_800F769C_sndDmaBusy;
 extern u16 D_800F76B0_sndReverbType;
 extern u16 D_800F76B2_sndMono;
@@ -2435,7 +2425,7 @@ s32 Snd_WaitTickIdle_800A1478(void) {
 void Snd_Init_800A14CC(void) {
     SndCtl *ctrl = &D_800F7680_sndCtl;
     volatile u16 *spu = (volatile u16 *)0x1F801C00;
-    SpuBlock16 buf = D_800A6B80_spuDummyBlock;
+    Bytes16 buf = D_800A6B80_spuDummyBlock;
     u16 i;
     u16 j;
 
@@ -3411,7 +3401,7 @@ s16 Snd_GetChannelProgram_800A31B8(s16 seq, s16 ch, s16 arg2) {
     p = D_800F5B80_sndSeqs;
     p = &p[seq];
     if (arg2 == 0 && p->loaded != 0 && ch >= 0 && ch < 0x10) {
-        ret = ((u8 *)&((SndSlotEntry *)p->data)[ch])[offsetof(SndSeqFile, ch[0].program)];
+        ret = ((u8 *)&((Bytes16 *)p->data)[ch])[offsetof(SndSeqFile, ch[0].program)];
         if (ret == 0xFF) {
             ret = -1;
         }

@@ -16,14 +16,9 @@
 #include "sound.h"
 #include "camera.h"
 #include "pad.h"
+#include "collision.h"
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
-
-typedef struct Unk8013D1CC {
-    u8 unk00[0x7E];
-    u8 type;                            // 0x7E Zako.type
-    u8 anim;                            // 0x7F Zako.anim
-} Unk8013D1CC;
 
 typedef struct Unk90 {
     s16 point0X;                        // path point 0 x
@@ -46,31 +41,6 @@ typedef struct Particle {
     s8  index;
 } Particle;
 
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
-typedef struct Target {
-    u16 x;                              // low half of CollisionShape.x
-    u16 unk2;
-    u16 y;                              // low half of CollisionShape.y
-    u16 unk6;
-    u16 z;                              // low half of CollisionShape.z
-    u8 padA[0x24 - 0xA];
-    s16 unk24;
-} Target;
-
-typedef struct Type20Stack {
-    s32 hitState;                       // +0x00 of D_801413F0_type20Stack: 0 none, 1 a segment was hit, 2 a segment was knocked out
-    s32 hitCooldown;                    // +0x04 of D_801413F0_type20Stack: frames during which segment hits are ignored
-    s32 dropVel;                        // +0x08 of D_801413F0_type20Stack: fall speed of the segments above a knocked-out one (+4 per frame; reversed to -dropVel/4 each time dropOffset reaches 0x118)
-    s32 dropOffset;                     // +0x0C of D_801413F0_type20Stack: y offset of the segments above the knocked-out one, up to 0x118 (one segment)
-    s32 hitSegment;                     // +0x10 of D_801413F0_type20Stack: segment number (Zako.unk8F) of the segment hit last
-    s32 newHit;                         // +0x14 of D_801413F0_type20Stack: 1 when a segment hit has not been handled yet
-} Type20Stack;
-
 typedef struct {
     s32 hitState;                       // +0x00 of D_801413F0_type20Stack: 0 none, 1 a segment was hit, 2 a segment was knocked out
     s32 hitCooldown;                    // +0x04 of D_801413F0_type20Stack: frames during which segment hits are ignored
@@ -81,178 +51,7 @@ typedef struct {
     s32 spinAngle;                      // +0x18 of D_801413F0_type20Stack: stack spin angle, 0-4095 (alias D_80141408_type20StackSpin)
     s32 unk1C;
     s32 spinAdd;                        // +0x20 of D_801413F0_type20Stack: degrees per frame added to the base spin of 3; +2 after each knockout
-} State;
-
-typedef struct Obj {
-    char pad0[0x44];
-    s16 radius;                         // 0x44 Zako.radius
-    s16 height;                         // 0x46 Zako.height (body height)
-    s16 attack;                         // 0x48 Zako.attack
-    s16 collFlags;                      // 0x4A Zako.collFlags
-    char pad4C[0x5C - 0x4C];
-    u16 animFrame;                      // 0x5C Zako.animFrame
-    char pad5E[0x7F - 0x5E];
-    u8 anim;                            // 0x7F Zako.anim
-    u8 state;                           // 0x80 Zako.state
-    char pad81[0x88 - 0x81];
-    AnimRange *animTable;                           // 0x88 Zako.animTable
-    char pad8C[0xA0 - 0x8C];
-    s16 shadowSize;                     // 0xA0 Zako.shadowSize
-    char padA2[0xA8 - 0xA2];
-    s16 unkA8;
-    char padAA[0xB0 - 0xAA];
-    s16 turnSpeed;                      // 0xB0 Zako.turnSpeed
-    char padB2[0xC8 - 0xB2];
-    u8 size;                            // 0xC8 Zako.size
-    char padC9[0xCD - 0xC9];
-    u8 hitAnim;                         // 0xCD Zako.hitAnim
-    char padCE[0xDC - 0xCE];
-    u8 drops;                           // 0xDC Zako.drops
-    char padDD[0xE0 - 0xDD];
-    u32 flags;                          // 0xE0 Zako.flags
-} Obj;
-
-typedef struct Vec3u {
-    u16 x;
-    u16 y;
-    u16 z;
-} Vec3u;
-
-typedef struct Pair {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: 0 armed, 1 broken
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk06;
-    s16 unk08;
-    s16 roomObj2;                       // the second room object: both break when it comes within roomObj's x/z half-sizes and within sizeY + 0x80 in y (-1 = none)
-} Pair;
-
-typedef struct Ctrl {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames into the ramp up / hold; counts down during the ramp down
-    s16 watchEntry;                     // spawn entry whose state 1 starts the fan (-1 = none)
-    s16 watchEntry2;                    // second spawn entry whose state 1 starts the fan (-1 = none)
-    s16 model;                          // room model spun about z (D_800B4E24_roomModels index)
-    s16 topSpeed;               // 0x0E spin speed (degrees per frame) at full power
-    s16 rampFrames;             // 0x10 frames to ramp up / down
-    s16 holdFrames;             // 0x12 frames held at topSpeed
-    s16 angle;                          // spin angle in degrees (wraps at 360)
-    s16 pushAtTop;              // 0x16 room object unk1C (area push strength) at topSpeed
-} Ctrl;
-
-typedef struct RidePlatformUpdateObj {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state; // 0x02
-    s16 index; // 0x04
-    s16 steppedOn;                      // 1 once Spike has stood on it; cleared when he stands on no room object; a run starts only from 0
-    s16 unk8; // 0x08
-    s16 unkA; // 0x0A
-    s16 endStep;                        // the outbound run stops when RoomObj.unk32 reaches endStep * 2 + 1
-    s16 unkE; // 0x0E
-    s16 unk10; // 0x10
-    s16 unk12; // 0x12
-    s16 unk14; // 0x14
-    s16 loopSE;                         // handle of loop SE 0x7C while it moves
-} RidePlatformUpdateObj;
-
-typedef struct RidePlatformStepPathAnim {
-    s16 x;                              // node position x
-    s16 y;                              // node position y
-    s16 z;                              // node position z
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 duration;                       // segment length in units of 2 frames; a node reached with duration <= 0 is passed at once
-    s16 next;                           // index of the next path node
-} RidePlatformStepPathAnim;
-
-typedef struct RidePlatformStepPathObj {
-    s16 x;                              // 0x00 RoomObj.x
-    s16 y;                              // 0x02 RoomObj.y
-    s16 z;                              // 0x04 RoomObj.z
-    s16 unk6[3];
-    s16 phase;                          // 0x0C RoomObj.phase: frame within the path segment
-    s16 model;                          // 0x0E RoomObj.model
-    s16 unk10[8];
-    s16 areaMask;                       // 0x20 RoomObj.areaMask
-    s16 unk22;
-    s16 baseX;                          // 0x24 RoomObj.baseX: segment start
-    s16 baseY;                          // 0x26 RoomObj.baseY
-    s16 baseZ;                          // 0x28 RoomObj.baseZ
-    s16 unk2A[4];
-    s16 unk32;
-} RidePlatformStepPathObj;
-
-typedef struct Unk8014060C {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 unk6;
-} Unk8014060C;
-
-typedef struct Actor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 holdTimer;                      // frames held at angle 0 (state 1)
-    s16 dir;                            // box direction 0-7 read by TiltPanel_UpdateBox; not passed to RotateByDir: 1 rotates the model with RotateByDir dir 3 (+vz), any other value with dir 2 (-vz)
-    s16 angleMax;                       // largest tilt angle
-    s16 pad0C[5]; // 0x0C
-    s16 angle;                          // 0x16 Mechanism.unk16 slot; here the tilt angle (RoomModel_RotateByDir angle)
-} Actor;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 holdTimer;                      // frames held at angle 0 (state 1); 0x06
-    s16 dir;                            // box direction 0-7 read by TiltPanel_UpdateBox; not passed to RotateByDir: 1 rotates the model with RotateByDir dir 3 (+vz), any other value with dir 2 (-vz)
-    s16 angleMax;                       // largest tilt angle
-    s16 model;                          // room model rotated (RoomModel_RotateByDir idx)
-    s16 angleUpStep;                    // added to angle per frame while it rises
-    s16 unk10; // 0x10
-    s16 holdFrames;                     // frames held at angle 0; 0x12
-    s16 angleDownStep;                  // subtracted from angle per frame while it falls
-    s16 angle;                          // 0x16 Mechanism.unk16 slot; here the tilt angle (RoomModel_RotateByDir angle)
-} Arg0;
-
-typedef struct TriggeredTiltInitActor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 dir;                            // box direction 0-7 read by TiltPanel_UpdateBox; not passed to RotateByDir: 1 rotates the model with RotateByDir dir 3 (+vz), any other value with dir 2 (-vz)
-    s16 unkA;
-    s16 model;                          // room model rotated (RoomModel_RotateByDir idx)
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 angle;                          // 0x16 Mechanism.unk16 slot; here the tilt angle (RoomModel_RotateByDir angle)
-} TriggeredTiltInitActor;
-
-typedef struct FallingFloorUpdateCtrl {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;                           // two uses: state 1 frame counter up to delayFrames, state 2 fall speed (+fallAccel per frame)
-    s16 delayFrames;                    // frames between being stood on and the drop
-    s16 fallAccel;                      // added to the fall speed (unk6) per frame
-    s16 fallDepth;                      // how far it drops below baseY
-    s16 resetDist;                      // the floor re-arms (state 0) once the player is farther than this from it (SquareRoot0 of the squared 3D distance)
-    s16 unk10;                          // nonzero = when the drop starts it spawns Effect_Spawn 0x100, Effect_SpawnWaterGlow, D_800B1E04_waterRing rings and SE 0x72, and the floor stays at baseY + fallDepth until it resets (y back to baseY); zero = past fallDepth it vanishes (flags 0x8000, model areaMask 0, y back to baseY) and reappears on reset
-    s16 unk12;
-    s16 fallOffset;                     // current drop below baseY (the Mechanism unk14 slot)
-} FallingFloorUpdateCtrl;
-
-typedef struct Arg {
-    s8 unk00[4];
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk06;
-    s16 seStep;                         // plays SE 0xAE when the room object's unk32 equals this (unk32 is the path step counter on path kinds 2/8/12/14)
-} Arg;
+} Type20Stack;
 
 extern s16 D_800E78A0_zakoCount;
 extern u16 D_800AE9D0_rand1;
@@ -260,7 +59,7 @@ extern u8 D_80141248_type1FDeathChunks[];
 extern ZakoType1AShot D_80141418_type1AShots[];
 extern s32 D_800EC2C8_playerPosY;
 extern u8 D_80141254_type1ADeathChunks[];
-extern s32 D_801413F0_type20Stack;
+extern Type20Stack D_801413F0_type20Stack;
 extern s32 D_80141408_type20StackSpin;
 extern u8 D_800E7861_zakoGenLive;
 extern u8 D_800B1D08_ringTemplate1[];
@@ -301,9 +100,9 @@ extern void Zako_AddFrameHook_800575A8(void *);
 extern void Zako_AddHitSphere_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
 extern void Effect_SpawnPuff_8006D5A8(ZakoType1AShot *);
 extern void memset(void *, s32, s32);
-extern Target *Collision_GetShape_800721D0(s32);
-extern void Zako_TakeDamage_800525C0(Zako *, Target *);
-extern void Zako_ApplyKnockback_8005242C(Zako *, Target *);
+extern CollisionShape *Collision_GetShape_800721D0(s32);
+extern void Zako_TakeDamage_800525C0(Zako *, CollisionShape *);
+extern void Zako_ApplyKnockback_8005242C(Zako *, CollisionShape *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
@@ -327,9 +126,9 @@ extern void Sound_SetSEPosVolume_80087C0C(s32, s32, s32, void *);
 extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern void RotMatrixZYX(SVECTOR *, s32);
 extern void Sound_PlaySEAt_80087AF8(s32 arg0, RoomObj *arg1);
-extern s16 RoomObj_AreaMask_80088ACC(RidePlatformStepPathObj *);
+extern s16 RoomObj_AreaMask_80088ACC(RoomObj *);
 // Called through a cast where the bytes need it: calls that pass 4 arguments.
-extern s16 TiltPanel_UpdateBox_80092404(Arg0 *, RoomObj *);
+extern s16 TiltPanel_UpdateBox_80092404(Mechanism *, RoomObj *);
 extern s32 SquareRoot0(s32);
 extern void Effect_Spawn_80069918(s32, RoomObj *);
 extern void Effect_SpawnWaterGlow_8006EF68(RoomObj *);
@@ -343,7 +142,7 @@ static inline void set_y(RoomObj *o, s16 y) {
 }
 
 void ZakoAI_Type20_UpdateShots_8013DDD8(void);
-s32 Mechanism_RidePlatformStepPath_80140368(RidePlatformStepPathObj *obj);
+s32 Mechanism_RidePlatformStepPath_80140368(RoomObj *obj);
 s32 Mechanism_FallingFloorMonkeyOn_80141034(s16 *box);
 
 // ---- Zako type 0x67 -------------------------------------------------------
@@ -417,9 +216,9 @@ Zako *ZakoAI_Type67_FindTwin_8013D130(Zako *self, s32 type, s32 active) {
 
 // A type-0x68 slot whose type-0x67 twin at the same home is still active is a reserve slot, so ZakoAI_Type67_Update kills it at init.
 // Called through a cast where the bytes need it: calls that pass no arguments.
-s32 ZakoAI_Type67_ParentAlive_8013D1CC(Unk8013D1CC *z) {
+s32 ZakoAI_Type67_ParentAlive_8013D1CC(Zako *z) {
     if (z->type == 0x68) {
-        return (s32)ZakoAI_Type67_FindTwin_8013D130((Zako *)z, 0x67, 1);
+        return (s32)ZakoAI_Type67_FindTwin_8013D130(z, 0x67, 1);
     }
 
     return 0;
@@ -856,17 +655,17 @@ void ZakoAI_Type1A_Fire_8013DF40(Zako *e) {
 }
 
 void ZakoAI_Type1A_CheckHit_8013E020(Zako *self) {
-    Target *t;
+    CollisionShape *t;
 
     if (self->state == 1 || self->state == 2) {
         return;
     }
 
-    if (((Type20Stack *)&D_801413F0_type20Stack)->hitCooldown != 0) {
+    if (D_801413F0_type20Stack.hitCooldown != 0) {
         return;
     }
 
-    if (((Type20Stack *)&D_801413F0_type20Stack)->hitState == 2) {
+    if (D_801413F0_type20Stack.hitState == 2) {
         return;
     }
 
@@ -875,7 +674,7 @@ void ZakoAI_Type1A_CheckHit_8013E020(Zako *self) {
     }
 
     t = Collision_GetShape_800721D0((u16)self->contact & 0xFFF);
-    if ((t->unk24 & 0xFF00) == 0xD00) {
+    if ((t->attack & 0xFF00) == 0xD00) {
         return;
     }
 
@@ -883,25 +682,25 @@ void ZakoAI_Type1A_CheckHit_8013E020(Zako *self) {
 
     if (self->life == 0) {
         Zako_ApplyKnockback_8005242C(self, t);
-        ((Type20Stack *)&D_801413F0_type20Stack)->hitState = 2;
-        ((Type20Stack *)&D_801413F0_type20Stack)->dropVel = 0;
-        ((Type20Stack *)&D_801413F0_type20Stack)->dropOffset = 0;
+        D_801413F0_type20Stack.hitState = 2;
+        D_801413F0_type20Stack.dropVel = 0;
+        D_801413F0_type20Stack.dropOffset = 0;
         D_800E7860_zakoGen.live--;
     } else {
-        ((Type20Stack *)&D_801413F0_type20Stack)->hitState = 1;
+        D_801413F0_type20Stack.hitState = 1;
     }
 
-    ((Type20Stack *)&D_801413F0_type20Stack)->hitSegment = self->unk8F;
-    ((Type20Stack *)&D_801413F0_type20Stack)->hitCooldown = 0x14;
-    ((Type20Stack *)&D_801413F0_type20Stack)->newHit = 1;
+    D_801413F0_type20Stack.hitSegment = self->unk8F;
+    D_801413F0_type20Stack.hitCooldown = 0x14;
+    D_801413F0_type20Stack.newHit = 1;
     self->hitFlash = 0x14;
-    Zako_SpawnHitEffect_800573C0(self, (s16)(t->x - self->posX), (s16)(t->y - self->posY), (s16)(t->z - self->posZ));
+    Zako_SpawnHitEffect_800573C0(self, (s16)(*(u16 *)&t->x - self->posX), (s16)(*(u16 *)&t->y - self->posY), (s16)(*(u16 *)&t->z - self->posZ));
     Obj_PlaySE_80055424(self, 0x15);
     Obj_PlaySE_80055424(self, 0xB1);
 }
 
 void ZakoAI_Type1A_ApplyStackState_8013E1A0(Zako *self) {
-    switch (D_801413F0_type20Stack) {
+    switch (D_801413F0_type20Stack.hitState) {
     case 0:
         self->state = 3;
         self->anim = 2;
@@ -995,7 +794,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
         ZakoAI_Type1A_Fire_8013DF40(obj);
 
-        if (((State *)&D_801413F0_type20Stack)->hitState != 0) {
+        if (D_801413F0_type20Stack.hitState != 0) {
             ZakoAI_Type1A_ApplyStackState_8013E1A0(obj);
         }
         break;
@@ -1004,18 +803,18 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
         ZakoAI_Type1A_Fire_8013DF40(obj);
 
-        if (((State *)&D_801413F0_type20Stack)->hitState != 1) {
+        if (D_801413F0_type20Stack.hitState != 1) {
             ZakoAI_Type1A_ApplyStackState_8013E1A0(obj);
         }
         break;
     case 5:
         ZakoAI_Type1A_Fire_8013DF40(obj);
 
-        if (((State *)&D_801413F0_type20Stack)->hitSegment < obj->unk8F) {
-            obj->posY = obj->homeY + ((State *)&D_801413F0_type20Stack)->dropOffset;
+        if (D_801413F0_type20Stack.hitSegment < obj->unk8F) {
+            obj->posY = obj->homeY + D_801413F0_type20Stack.dropOffset;
         }
 
-        if (((State *)&D_801413F0_type20Stack)->hitState == 0) {
+        if (D_801413F0_type20Stack.hitState == 0) {
             obj->state = 3;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;
@@ -1054,10 +853,10 @@ void ZakoAI_Type20_ResetSegmentHomes_8013E600(void) {
 }
 
 void ZakoAI_Type20_HandleHit_8013E680(Zako *self) {
-    if (((Type20Stack *)&D_801413F0_type20Stack)->newHit != 0) {
-        ((Type20Stack *)&D_801413F0_type20Stack)->newHit = 0;
+    if (D_801413F0_type20Stack.newHit != 0) {
+        D_801413F0_type20Stack.newHit = 0;
 
-        switch (((Type20Stack *)&D_801413F0_type20Stack)->hitState) {
+        switch (D_801413F0_type20Stack.hitState) {
         case 1:
             self->state = 4;
             Obj_Countdown_800558AC(self, 0x14);
@@ -1101,8 +900,8 @@ void ZakoAI_Type20_SpawnSegments_8013E74C(Zako *self) {
 void ZakoAI_Type20_Spin_8013E810(void) {
     s32 temp;
 
-    temp = ((State *)&D_801413F0_type20Stack)->spinAngle + (((((State *)&D_801413F0_type20Stack)->spinAdd + 3) << 12) / 360);
-    ((State *)&D_801413F0_type20Stack)->spinAngle = temp % 4096;
+    temp = D_801413F0_type20Stack.spinAngle + (((D_801413F0_type20Stack.spinAdd + 3) << 12) / 360);
+    D_801413F0_type20Stack.spinAngle = temp % 4096;
 }
 
 // ZAKO type 0x20 (D_800AF430_zakoHandlers[0x20]): controller of a spinning stack of type-0x1A segments sharing D_801413F0_type20Stack; knocking out a segment drops the ones above and speeds the stack up; clearing it signals the room's mechanisms.
@@ -1116,12 +915,12 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
         obj->loopSE = -1;
         obj->flags.w &= ~0x1000;
         ZakoAI_Type20_SpawnSegments_8013E74C(obj);
-        ((State *)&D_801413F0_type20Stack)->hitState = 0;
-        ((State *)&D_801413F0_type20Stack)->newHit = 0;
-        ((State *)&D_801413F0_type20Stack)->hitCooldown = 0;
-        ((State *)&D_801413F0_type20Stack)->unk1C = 0;
-        ((State *)&D_801413F0_type20Stack)->spinAngle = 0;
-        ((State *)&D_801413F0_type20Stack)->spinAdd = 0;
+        D_801413F0_type20Stack.hitState = 0;
+        D_801413F0_type20Stack.newHit = 0;
+        D_801413F0_type20Stack.hitCooldown = 0;
+        D_801413F0_type20Stack.unk1C = 0;
+        D_801413F0_type20Stack.spinAngle = 0;
+        D_801413F0_type20Stack.spinAdd = 0;
         ZakoAI_Type20_ClearShots_8013DBF8();
 
         if (obj->pathLen != 0) {
@@ -1136,8 +935,8 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
 
     Zako_EmptyStub_80058154(obj, obj->radius);
 
-    if (((State *)&D_801413F0_type20Stack)->hitCooldown != 0) {
-        ((State *)&D_801413F0_type20Stack)->hitCooldown--;
+    if (D_801413F0_type20Stack.hitCooldown != 0) {
+        D_801413F0_type20Stack.hitCooldown--;
     }
 
     ZakoAI_Type20_HandleHit_8013E680(obj);
@@ -1169,7 +968,7 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
         }
 
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
-            ((State *)&D_801413F0_type20Stack)->hitState = 0;
+            D_801413F0_type20Stack.hitState = 0;
             obj->state = 3;
             ZakoAI_Type20_StartLoopSE_8013E57C(obj);
         }
@@ -1177,32 +976,32 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
     case 5:
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             if (D_800E7860_zakoGen.live != 0) {
-                ((State *)&D_801413F0_type20Stack)->dropVel += 4;
-                ((State *)&D_801413F0_type20Stack)->dropOffset += ((State *)&D_801413F0_type20Stack)->dropVel;
-                if (((State *)&D_801413F0_type20Stack)->dropOffset >= 0x118) {
+                D_801413F0_type20Stack.dropVel += 4;
+                D_801413F0_type20Stack.dropOffset += D_801413F0_type20Stack.dropVel;
+                if (D_801413F0_type20Stack.dropOffset >= 0x118) {
                     obj->unk8F++;
-                    ((State *)&D_801413F0_type20Stack)->dropOffset = 0x118;
+                    D_801413F0_type20Stack.dropOffset = 0x118;
 
                     if (D_800E7860_zakoGen.live != 0) {
                         Obj_PlaySE_80055424(obj, 0xB1);
                     }
 
                     if (obj->unk8F >= 4) {
-                        ((State *)&D_801413F0_type20Stack)->hitState = 0;
+                        D_801413F0_type20Stack.hitState = 0;
                         obj->state = 3;
-                        ((State *)&D_801413F0_type20Stack)->hitCooldown = 2;
-                        ((State *)&D_801413F0_type20Stack)->spinAdd += 2;
+                        D_801413F0_type20Stack.hitCooldown = 2;
+                        D_801413F0_type20Stack.spinAdd += 2;
 
                         if (D_800E7860_zakoGen.live != 0) {
                             ZakoAI_Type20_StartLoopSE_8013E57C(obj);
                         }
                     } else {
-                        ((State *)&D_801413F0_type20Stack)->dropVel = -(((State *)&D_801413F0_type20Stack)->dropVel / 4);
+                        D_801413F0_type20Stack.dropVel = -(D_801413F0_type20Stack.dropVel / 4);
                     }
                 }
             } else {
                 ZakoAI_Type20_SignalCleared_8013DF08();
-                ((State *)&D_801413F0_type20Stack)->hitState = 0;
+                D_801413F0_type20Stack.hitState = 0;
                 obj->state = 3;
             }
         }
@@ -1238,7 +1037,7 @@ s32 ZakoAI_Type14_ExplosionStep_8013EC28(Zako *self, s32 steps, s32 step) {
 }
 
 // Called through a cast where the bytes need it: calls that pass no arguments.
-void ZakoAI_Type14_Init_8013ED0C(Obj *obj) {
+void ZakoAI_Type14_Init_8013ED0C(Zako *obj) {
     obj->shadowSize = 0x32;
     obj->turnSpeed = 0x88;
     obj->radius = 0x3C;
@@ -1251,7 +1050,7 @@ void ZakoAI_Type14_Init_8013ED0C(Obj *obj) {
     obj->height = 0;
     obj->unkA8 = 0;
     obj->anim = 0;
-    obj->flags |= 0x200000;
+    obj->flags.w |= 0x200000;
     obj->animFrame = obj->animTable[0].start;
 }
 
@@ -1612,7 +1411,10 @@ s32 Mechanism_BreakOnContactInit_8013F9C0(Mechanism *g) {
 // Breaks two room objects once room object roomObj2 comes within roomObj's x/z half-sizes and sizeY + 0x80 in y (state 1, camera shake, pad vibration; both get flags 0x8000, their models hidden and Effect_Break).
 // Seen in the running game in room 0x0B: the block with the green hand print and the floor panel it sits in burst apart
 // and leave a hole (experiments/runtime/verify/2026-10-09-ingame-tests-round4/S5-verdicts.tsv; ledger bns.03E000 8013FA8C). It gets there by falling off the walkway's end after Spike pushes it: Mechanism_ToppleUpdate_8013F6FC tips it over the edge first, but with Topple stubbed the pushed block still slides off upright, falls onto the panel and breaks it (seen in PCSX-Redux, in-game tests round 14).
-s32 Mechanism_BreakOnContactUpdate_8013FA8C(Pair *g) {
+// Mechanism fields as Mechanism_BreakOnContactUpdate_8013FA8C uses them:
+//   state: 0 armed, 1 broken
+//   unkA (roomObj2): the second room object: both break when it comes within roomObj's x/z half-sizes and within sizeY + 0x80 in y (-1 = none)
+s32 Mechanism_BreakOnContactUpdate_8013FA8C(Mechanism *g) {
     s16 idx;
     RoomObj *a;
     RoomObj *b;
@@ -1620,7 +1422,7 @@ s32 Mechanism_BreakOnContactUpdate_8013FA8C(Pair *g) {
     s32 dz;
     s32 dy;
 
-    idx = g->roomObj2;
+    idx = g->unkA;
     if (idx >= 0 &&
         (a = D_800EC410_game.roomObjs + g->roomObj,
          b = D_800EC410_game.roomObjs + idx,
@@ -1682,7 +1484,17 @@ s32 Mechanism_FanInit_8013FC18(Mechanism *g) {
 // RoomObjKind09_AreaPush_8008A590 multiplies: in room 0x0C's data the fan box (object 0x16) is a kind-9 area box, kind word
 // 0x309. The game's help text names it (PAL .bin 0x2A34AA / 0x2A34DD, room 0x0C's letter, message 23): the
 // monkey turns on the fan if they see you, and the wind is strong enough to blow you away.
-s32 Mechanism_FanUpdate_8013FC64(Ctrl *c) {
+// Mechanism fields as Mechanism_FanUpdate_8013FC64 uses them:
+//   unk6 (timer): frames into the ramp up / hold; counts down during the ramp down
+//   unk8 (watchEntry): spawn entry whose state 1 starts the fan (-1 = none)
+//   unkA (watchEntry2): second spawn entry whose state 1 starts the fan (-1 = none)
+//   unkC (model): room model spun about z (D_800B4E24_roomModels index)
+//   unkE (topSpeed): spin speed (degrees per frame) at full power
+//   unk10 (rampFrames): frames to ramp up / down
+//   unk12 (holdFrames): frames held at topSpeed
+//   unk14 (angle): spin angle in degrees (wraps at 360)
+//   unk16 (pushAtTop): room object unk1C (area push strength) at topSpeed
+s32 Mechanism_FanUpdate_8013FC64(Mechanism *c) {
     SVECTOR rot;
     SVECTOR pos;
     RoomObj *obj;
@@ -1693,17 +1505,17 @@ s32 Mechanism_FanUpdate_8013FC64(Ctrl *c) {
 
     obj = &D_800EC410_game.roomObjs[c->roomObj];
 
-    if (c->watchEntry >= 0) {
-        a = D_800EC410_game.mechanisms[c->watchEntry].state;
+    if (c->unk8 >= 0) {
+        a = D_800EC410_game.mechanisms[c->unk8].state;
     }
 
-    if (c->watchEntry2 >= 0) {
-        b = D_800EC410_game.mechanisms[c->watchEntry2].state;
+    if (c->unkA >= 0) {
+        b = D_800EC410_game.mechanisms[c->unkA].state;
     }
 
     if (a == 1 || b == 1) {
         if (c->state == 2) {
-            c->timer = 0;
+            c->unk6 = 0;
         } else {
             c->state = 1;
 
@@ -1722,57 +1534,57 @@ s32 Mechanism_FanUpdate_8013FC64(Ctrl *c) {
         spd = 0;
         break;
     case 1:
-        if (c->rampFrames < ++c->timer) {
-            spd = c->topSpeed;
-            c->timer = 0;
+        if (c->unk10 < ++c->unk6) {
+            spd = c->unkE;
+            c->unk6 = 0;
             c->state = 2;
             break;
         }
 
-        spd = c->topSpeed * c->timer / c->rampFrames;
-        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->model].posX);
+        spd = c->unkE * c->unk6 / c->unk10;
+        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
         Effect_SpawnFrom_8006974C(0xC9, &pos, D_80141240_fanPuffEffect, 0);
         break;
     case 2:
-        spd = c->topSpeed;
+        spd = c->unkE;
 
-        if (c->holdFrames < ++c->timer) {
+        if (c->unk12 < ++c->unk6) {
             c->state = 3;
-            c->timer = c->rampFrames;
+            c->unk6 = c->unk10;
         }
 
         Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240_fanPuffEffect, 0);
         break;
     case 3:
-        if (--c->timer < 0) {
+        if (--c->unk6 < 0) {
             spd = 0;
-            c->timer = 0;
+            c->unk6 = 0;
             c->state = 0;
             Sound_StopSE_80088144(0xAD, D_801413E8_fanSe);
             D_801413E8_fanSe = -1;
             break;
         }
 
-        spd = c->topSpeed * c->timer / c->rampFrames;
-        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->model].posX);
+        spd = c->unkE * c->unk6 / c->unk10;
+        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
         Effect_SpawnFrom_8006974C(0xC8, &pos, D_80141240_fanPuffEffect, 0);
         break;
     }
 
-    c->angle += spd;
-    if (c->angle > 360) {
-        c->angle -= 360;
+    c->unk14 += spd;
+    if (c->unk14 > 360) {
+        c->unk14 -= 360;
     }
 
     rot.vy = 0;
     rot.vx = 0;
-    rot.vz = (c->angle << 12) / 360;
-    node = (RoomModel *)((c->model << 5) + (u32)D_800B4E24_roomModels);
+    rot.vz = (c->unk14 << 12) / 360;
+    node = (RoomModel *)((c->unkC << 5) + (u32)D_800B4E24_roomModels);
     if ((node->model->flags & 0xF) == 3) {
         RotMatrixZYX(&rot, node->rotOrMtx);
     }
 
-    obj->unk1C = spd * c->pushAtTop / c->topSpeed;
+    obj->unk1C = spd * c->unk16 / c->unkE;
     return 0;
 }
 
@@ -1788,11 +1600,15 @@ s32 Mechanism_RidePlatformInit_80140098(Mechanism *g) {
 
 // D_800EC2F8_playerFloorObj is player.floorObj (+0x58), the room object Spike stands on. In state 0, if Spike is at
 // posY >= -0xBFF and posZ >= -0x1FFF, the platform is stepped straight to the end of its outbound run (state 2).
-s32 Mechanism_RidePlatformUpdate_801400E4(RidePlatformUpdateObj *g) {
+// Mechanism fields as Mechanism_RidePlatformUpdate_801400E4 uses them:
+//   unk6 (steppedOn): 1 once Spike has stood on it; cleared when he stands on no room object; a run starts only from 0
+//   unkC (endStep): the outbound run stops when RoomObj.unk32 reaches endStep * 2 + 1
+//   unk16 (loopSE): handle of loop SE 0x7C while it moves
+s32 Mechanism_RidePlatformUpdate_801400E4(Mechanism *g) {
     RoomObj *obj;
     s16 idx;
 
-    idx = g->index;
+    idx = g->roomObj;
     obj = &D_800EC410_game.roomObjs[idx];
 
     switch (g->state) {
@@ -1800,37 +1616,37 @@ s32 Mechanism_RidePlatformUpdate_801400E4(RidePlatformUpdateObj *g) {
         if (D_800EC2A0_player.posY >= -0xBFF && D_800EC2A0_player.posZ >= -0x1FFF) {
             g->state = 2;
 
-            while (obj->unk32 < g->endStep * 2 + 1) {
-                Mechanism_RidePlatformStepPath_80140368((RidePlatformStepPathObj *)obj);
+            while (obj->unk32 < g->unkC * 2 + 1) {
+                Mechanism_RidePlatformStepPath_80140368(obj);
             }
-        } else if ((D_800EC2F8_playerFloorObj == g->index) && (g->steppedOn == 0)) {
+        } else if ((D_800EC2F8_playerFloorObj == g->roomObj) && (g->unk6 == 0)) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            g->steppedOn = 1;
+            g->unk6 = 1;
             g->state = 1;
             Sound_PlaySEAt_80087AF8(0x80, obj);
-            g->loopSE = Sound_PlayLooped_800879B8(0, 0x7C);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (g->steppedOn != 0)) {
-            g->steppedOn = 0;
+            g->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (g->unk6 != 0)) {
+            g->unk6 = 0;
         }
         break;
     case 1:
-        if (obj->unk32 >= g->endStep * 2 + 1) {
+        if (obj->unk32 >= g->unkC * 2 + 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             g->state = 2;
             Sound_PlaySEAt_80087AF8(0x80, obj);
-            Sound_StopSE_80088144(0x7C, g->loopSE);
-            g->steppedOn = (D_800EC2F8_playerFloorObj == g->index);
+            Sound_StopSE_80088144(0x7C, g->unk16);
+            g->unk6 = (D_800EC2F8_playerFloorObj == g->roomObj);
         }
         break;
     case 2:
-        if ((D_800EC2F8_playerFloorObj == idx) && (g->steppedOn == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (g->unk6 == 0)) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             g->state = 3;
-            g->steppedOn = 1;
+            g->unk6 = 1;
             Sound_PlaySEAt_80087AF8(0x80, obj);
-            g->loopSE = Sound_PlayLooped_800879B8(0, 0x7C);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (g->steppedOn != 0)) {
-            g->steppedOn = 0;
+            g->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (g->unk6 != 0)) {
+            g->unk6 = 0;
         }
         break;
     case 3:
@@ -1838,8 +1654,8 @@ s32 Mechanism_RidePlatformUpdate_801400E4(RidePlatformUpdateObj *g) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             g->state = 0;
             Sound_PlaySEAt_80087AF8(0x80, obj);
-            Sound_StopSE_80088144(0x7C, g->loopSE);
-            g->steppedOn = (D_800EC2F8_playerFloorObj == g->index);
+            Sound_StopSE_80088144(0x7C, g->unk16);
+            g->unk6 = (D_800EC2F8_playerFloorObj == g->roomObj);
         }
         break;
     }
@@ -1847,8 +1663,8 @@ s32 Mechanism_RidePlatformUpdate_801400E4(RidePlatformUpdateObj *g) {
     return 0;
 }
 
-s32 Mechanism_RidePlatformStepPath_80140368(RidePlatformStepPathObj *obj) {
-    RidePlatformStepPathAnim *anim;
+s32 Mechanism_RidePlatformStepPath_80140368(RoomObj *obj) {
+    PathNode *anim;
     RoomModel *node;
     s16 t;
     s16 idx;
@@ -1861,7 +1677,7 @@ s32 Mechanism_RidePlatformStepPath_80140368(RidePlatformStepPathObj *obj) {
         return 0;
     }
 
-    anim = &((RidePlatformStepPathAnim *)D_800EC410_game.pathNodes)[obj->unk22];
+    anim = &(D_800EC410_game.pathNodes)[obj->unk22];
     t = obj->phase;
     denom = anim->duration * 2;
     nx = (u16)obj->baseX + t * (anim->x - obj->baseX) / denom;
@@ -1886,11 +1702,11 @@ s32 Mechanism_RidePlatformStepPath_80140368(RidePlatformStepPathObj *obj) {
     if (obj->phase >= anim->duration * 2) {
         obj->phase = 0;
         obj->unk22 = anim->next;
-        if (((RidePlatformStepPathAnim *)D_800EC410_game.pathNodes)[obj->unk22].duration <= 0) {
-            obj->baseX = ((RidePlatformStepPathAnim *)D_800EC410_game.pathNodes)[obj->unk22].x;
-            obj->baseY = ((RidePlatformStepPathAnim *)D_800EC410_game.pathNodes)[obj->unk22].y;
-            obj->baseZ = ((RidePlatformStepPathAnim *)D_800EC410_game.pathNodes)[obj->unk22].z;
-            obj->unk22 = ((RidePlatformStepPathAnim *)D_800EC410_game.pathNodes)[obj->unk22].next;
+        if ((D_800EC410_game.pathNodes)[obj->unk22].duration <= 0) {
+            obj->baseX = (D_800EC410_game.pathNodes)[obj->unk22].x;
+            obj->baseY = (D_800EC410_game.pathNodes)[obj->unk22].y;
+            obj->baseZ = (D_800EC410_game.pathNodes)[obj->unk22].z;
+            obj->unk22 = (D_800EC410_game.pathNodes)[obj->unk22].next;
             obj->unk32 = 0;
         } else {
             obj->baseX = anim->x;
@@ -1902,7 +1718,7 @@ s32 Mechanism_RidePlatformStepPath_80140368(RidePlatformStepPathObj *obj) {
     return 0;
 }
 
-s32 Mechanism_ZTriggerInit_8014060C(Unk8014060C *g) {
+s32 Mechanism_ZTriggerInit_8014060C(Mechanism *g) {
     g->unk6 = 0;
     g->state = 0;
     return 0;
@@ -1935,7 +1751,21 @@ s32 Mechanism_ZTriggerUpdate_8014061C(Mechanism *g) {
     return 0;
 }
 
-s32 Mechanism_CycleTiltInit_801406D4(Actor *g) {
+// Mechanism fields as Mechanism_CycleTiltInit_801406D4 uses them:
+//   unk6 (holdTimer): frames held at angle 0 (state 1)
+//   unk8 (dir): box direction 0-7 read by TiltPanel_UpdateBox; not passed to RotateByDir: 1 rotates the model with RotateByDir dir 3 (+vz), any other value with dir 2 (-vz)
+//   unkA (angleMax): largest tilt angle
+//   unk16 (angle): here the tilt angle (RoomModel_RotateByDir angle)
+// Mechanism fields as Mechanism_CycleTiltInit_801406D4, Mechanism_CycleTiltUpdate_80140768, Mechanism_TriggeredTiltInit_8014090C and Mechanism_TriggeredTiltUpdate_801409D8 use them:
+//   unk6 (holdTimer): frames held at angle 0 (state 1); 0x06
+//   unk8 (dir): box direction 0-7 read by TiltPanel_UpdateBox; not passed to RotateByDir: 1 rotates the model with RotateByDir dir 3 (+vz), any other value with dir 2 (-vz)
+//   unkA (angleMax): largest tilt angle
+//   unkC (model): room model rotated (RoomModel_RotateByDir idx)
+//   unkE (angleUpStep): added to angle per frame while it rises
+//   unk12 (holdFrames): frames held at angle 0; 0x12
+//   unk14 (angleDownStep): subtracted from angle per frame while it falls
+//   unk16 (angle): here the tilt angle (RoomModel_RotateByDir angle)
+s32 Mechanism_CycleTiltInit_801406D4(Mechanism *g) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + g->roomObj;
@@ -1946,37 +1776,37 @@ s32 Mechanism_CycleTiltInit_801406D4(Actor *g) {
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
     g->state = 0;
-    g->holdTimer = 0;
-    g->angle = g->angleMax;
-    obj->shape = TiltPanel_UpdateBox_80092404((Arg0 *)g, obj);
+    g->unk6 = 0;
+    g->unk16 = g->unkA;
+    obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
     return 0;
 }
 
-s32 Mechanism_CycleTiltUpdate_80140768(Arg0 *g) {
+s32 Mechanism_CycleTiltUpdate_80140768(Mechanism *g) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + g->roomObj;
 
     switch (g->state) {
     case 0:
-        g->angle -= g->angleDownStep;
-        if (g->angle < 0) {
-            g->angle = 0;
+        g->unk16 -= g->unk14;
+        if (g->unk16 < 0) {
+            g->unk16 = 0;
             g->state = 1;
-            g->holdTimer = 0;
+            g->unk6 = 0;
         }
         break;
     case 1:
-        g->holdTimer++;
-        if (g->holdFrames < g->holdTimer) {
+        g->unk6++;
+        if (g->unk12 < g->unk6) {
             g->state = 2;
             Sound_PlaySEAt_80087AF8(0xAF, obj);
         }
         break;
     case 2:
-        g->angle += g->angleUpStep;
-        if (g->angleMax < g->angle) {
-            g->angle = g->angleMax;
+        g->unk16 += g->unkE;
+        if (g->unkA < g->unk16) {
+            g->unk16 = g->unkA;
             g->state = 0;
         }
         break;
@@ -1985,22 +1815,26 @@ s32 Mechanism_CycleTiltUpdate_80140768(Arg0 *g) {
 done:
     obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
 
-    if (g->angleMax / 2 < g->angle) {
+    if (g->unkA / 2 < g->unk16) {
         obj->colFlags = 0xE;
     } else {
         obj->colFlags = 6;
     }
 
-    if (g->dir == 1) {
-        RoomModel_RotateByDir_80091CE4(3, g->model, g->angle);
+    if (g->unk8 == 1) {
+        RoomModel_RotateByDir_80091CE4(3, g->unkC, g->unk16);
     } else {
-        RoomModel_RotateByDir_80091CE4(2, g->model, g->angle);
+        RoomModel_RotateByDir_80091CE4(2, g->unkC, g->unk16);
     }
 
     return 0;
 }
 
-s32 Mechanism_TriggeredTiltInit_8014090C(TriggeredTiltInitActor *g) {
+// Mechanism fields as Mechanism_TriggeredTiltInit_8014090C uses them:
+//   unk8 (dir): box direction 0-7 read by TiltPanel_UpdateBox; not passed to RotateByDir: 1 rotates the model with RotateByDir dir 3 (+vz), any other value with dir 2 (-vz)
+//   unkC (model): room model rotated (RoomModel_RotateByDir idx)
+//   unk16 (angle): here the tilt angle (RoomModel_RotateByDir angle)
+s32 Mechanism_TriggeredTiltInit_8014090C(Mechanism *g) {
     RoomObj *obj;
     s32 tmp4;
     s32 tmp6;
@@ -2016,19 +1850,19 @@ s32 Mechanism_TriggeredTiltInit_8014090C(TriggeredTiltInitActor *g) {
     obj->unk36 = obj->sizeZ;
     g->state = 0;
     g->unk6 = 0;
-    g->angle = 0;
-    obj->shape = ((s16 (*)(TriggeredTiltInitActor *, RoomObj *, s32, s32))TiltPanel_UpdateBox_80092404)(g, obj, tmp4, tmp6);
+    g->unk16 = 0;
+    obj->shape = ((s16 (*)(Mechanism *, RoomObj *, s32, s32))TiltPanel_UpdateBox_80092404)(g, obj, tmp4, tmp6);
 
-    if (g->dir == 1) {
-        RoomModel_RotateByDir_80091CE4(3, g->model, g->angle);
+    if (g->unk8 == 1) {
+        RoomModel_RotateByDir_80091CE4(3, g->unkC, g->unk16);
     } else {
-        RoomModel_RotateByDir_80091CE4(2, g->model, g->angle);
+        RoomModel_RotateByDir_80091CE4(2, g->unkC, g->unk16);
     }
 
     return 0;
 }
 
-s32 Mechanism_TriggeredTiltUpdate_801409D8(Arg0 *g) {
+s32 Mechanism_TriggeredTiltUpdate_801409D8(Mechanism *g) {
     RoomObj *obj;
     s32 state;
 
@@ -2038,38 +1872,38 @@ s32 Mechanism_TriggeredTiltUpdate_801409D8(Arg0 *g) {
     case 0:
         break;
     case 1:
-        if (g->angle == g->angleUpStep) {
+        if (g->unk16 == g->unkE) {
             Sound_PlaySEAt_80087AF8(0xAF, obj);
         }
 
-        g->angle += g->angleUpStep;
-        if (g->angleMax < g->angle) {
-            g->angle = g->angleMax;
+        g->unk16 += g->unkE;
+        if (g->unkA < g->unk16) {
+            g->unk16 = g->unkA;
             g->state = 3;
         }
         break;
     case 3:
-        g->angle -= g->angleDownStep;
-        if (g->angle < 0) {
-            g->angle = 0;
+        g->unk16 -= g->unk14;
+        if (g->unk16 < 0) {
+            g->unk16 = 0;
             g->state = 0;
-            g->holdTimer = 0;
+            g->unk6 = 0;
         }
         break;
     }
 
     obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
 
-    if (g->angleMax / 2 < g->angle) {
+    if (g->unkA / 2 < g->unk16) {
         obj->colFlags = 0xE;
     } else {
         obj->colFlags = 6;
     }
 
-    if (g->dir == 1) {
-        RoomModel_RotateByDir_80091CE4(3, g->model, g->angle);
+    if (g->unk8 == 1) {
+        RoomModel_RotateByDir_80091CE4(3, g->unkC, g->unk16);
     } else {
-        RoomModel_RotateByDir_80091CE4(2, g->model, g->angle);
+        RoomModel_RotateByDir_80091CE4(2, g->unkC, g->unk16);
     }
 
     return 0;
@@ -2138,7 +1972,15 @@ s32 Mechanism_FallingFloorInit_80140CF8(Mechanism *g) {
     return 0;
 }
 
-s32 Mechanism_FallingFloorUpdate_80140D4C(FallingFloorUpdateCtrl *ctrl) {
+// Mechanism fields as Mechanism_FallingFloorUpdate_80140D4C uses them:
+//   unk6: two uses: state 1 frame counter up to delayFrames, state 2 fall speed (+fallAccel per frame)
+//   unk8 (delayFrames): frames between being stood on and the drop
+//   unkA (fallAccel): added to the fall speed (unk6) per frame
+//   unkC (fallDepth): how far it drops below baseY
+//   unkE (resetDist): the floor re-arms (state 0) once the player is farther than this from it (SquareRoot0 of the squared 3D distance)
+//   unk10: nonzero = when the drop starts it spawns Effect_Spawn 0x100, Effect_SpawnWaterGlow, D_800B1E04_waterRing rings and SE 0x72, and the floor stays at baseY + fallDepth until it resets (y back to baseY); zero = past fallDepth it vanishes (flags 0x8000, model areaMask 0, y back to baseY) and reappears on reset
+//   unk14 (fallOffset): current drop below baseY (the Mechanism unk14 slot)
+s32 Mechanism_FallingFloorUpdate_80140D4C(Mechanism *ctrl) {
     RoomObj *o = &D_800EC410_game.roomObjs[ctrl->roomObj];
     s32 dx, dy, dz;
     s32 d;
@@ -2154,10 +1996,10 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(FallingFloorUpdateCtrl *ctrl) {
         break;
     case 1:
         ctrl->unk6++;
-        if (ctrl->delayFrames < ctrl->unk6) {
+        if (ctrl->unk8 < ctrl->unk6) {
             ctrl->state = 2;
             ctrl->unk6 = 0;
-            ctrl->fallOffset = 0;
+            ctrl->unk14 = 0;
 
             if (ctrl->unk10 != 0) {
                 Effect_Spawn_80069918(0x100, o);
@@ -2168,9 +2010,9 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(FallingFloorUpdateCtrl *ctrl) {
         }
         break;
     case 2:
-        ctrl->unk6 += ctrl->fallAccel;
-        ctrl->fallOffset += ctrl->unk6;
-        if (ctrl->fallDepth < ctrl->fallOffset) {
+        ctrl->unk6 += ctrl->unkA;
+        ctrl->unk14 += ctrl->unk6;
+        if (ctrl->unkC < ctrl->unk14) {
             ctrl->state = 3;
             ctrl->unk6 = 0;
 
@@ -2184,10 +2026,10 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(FallingFloorUpdateCtrl *ctrl) {
                     D_800B4E24_roomModels[o->model].areaMask = 0;
                 }
             } else {
-                set_y(o, o->baseY + ctrl->fallDepth);
+                set_y(o, o->baseY + ctrl->unkC);
             }
         } else {
-            set_y(o, o->baseY + ctrl->fallOffset);
+            set_y(o, o->baseY + ctrl->unk14);
         }
         break;
     case 3:
@@ -2195,7 +2037,7 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(FallingFloorUpdateCtrl *ctrl) {
         dy = D_800EC2A0_player.posY - o->y;
         dz = D_800EC2A0_player.posZ - o->z;
         d = SquareRoot0(dx * dx + dy * dy + dz * dz);
-        if (ctrl->resetDist < d) {
+        if (ctrl->unkE < d) {
             ctrl->state = 0;
             ctrl->unk6 = 0;
 
@@ -2239,11 +2081,13 @@ s32 Mechanism_FallingFloorMonkeyOn_80141034(s16 *box) {
     return 0;
 }
 
-s32 Mechanism_StepSE_801410F4(Arg *g) {
+// Mechanism fields as Mechanism_StepSE_801410F4 uses them:
+//   unk8 (seStep): plays SE 0xAE when the room object's unk32 equals this (unk32 is the path step counter on path kinds 2/8/12/14)
+s32 Mechanism_StepSE_801410F4(Mechanism *g) {
     RoomObj *e;
 
     e = D_800EC410_game.roomObjs + g->roomObj;
-    if (e->unk32 == g->seStep) {
+    if (e->unk32 == g->unk8) {
         Sound_PlaySEAt_80087AF8(0xAE, e);
     }
 

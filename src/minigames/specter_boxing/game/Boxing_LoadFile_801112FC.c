@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct Block {
-    struct Block *next;
-    s32 size;
-} Block;
+#include "minigame_heap.h"
 
 typedef struct Str17 {
     char s[17];

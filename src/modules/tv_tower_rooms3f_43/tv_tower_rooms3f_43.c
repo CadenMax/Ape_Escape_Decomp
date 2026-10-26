@@ -22,143 +22,14 @@
 #include "libgpu.h"
 #include "sound.h"
 #include "effect.h"
+#include "collision.h"
+#include "debris.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state; 0x02 Mechanism.state: 0 waiting, 1 count reached, 2 fired
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose count is compared with threshold
-    s16 threshold;                      // the count must exceed this
-    s16 eventCam;                       // event camera number + 1 (0 = none); event camera number + 1 (0 = none); started by the Update
-    s16 target1;                        // first spawn entry triggered
-    s16 target2;                        // second spawn entry triggered
-} Arg8013D08C;
-
-typedef struct Slot8013D08C {
-    char pad0[0x16];
-    s16 count;                          // 0x16 Mechanism.unk16
-} Slot8013D08C;
-
-typedef struct EntA {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 offsetY;                        // y offset added to startY
-    s16 watchEntry;                     // spawn entry whose state starts the move
-    s16 unkA;
-    s16 model;                          // room model moved and hidden (D_800B4E24_roomModels index)
-} EntA;
-
-typedef struct SinkAndHideUpdateActor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    u16 offsetY;                        // y offset added to startY
-    s16 watchEntry;                     // spawn entry whose state 1 starts the move
-    u16 startY;                         // the model's posY when the move started
-    s16 model;                          // room model moved and hidden (D_800B4E24_roomModels index)
-    u16 stepY;                          // added to offsetY per frame
-    s16 maxOffsetY;                     // once offsetY passes it the model is hidden
-} SinkAndHideUpdateActor;
-
-typedef struct Actor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 swaps the model
-    s16 unkA;
-    s16 model;                          // room model swapped (D_800B4E24_roomModels index, < 0 = none)
-    s16 mesh;                           // table mesh bound to it; < 0 hides the model instead
-} Actor;
-
-typedef struct {
-    short type, state, object, counter; // 0x00 Mechanism.type
-    short entries[4];
-} Task;
-
-typedef struct Ctrl {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;
-    s16 index;
-    s16 steppedOn;                      // 1 once the player has stood on it (playerFloorObj == the room object); cleared when he stands on no room object; a run starts only from 0
-    s16 unk8;
-    s16 unkA;
-    s16 endStep;                        // the run stops when RoomObj.unk32 reaches endStep * 2 + 1 (SE 0x9C when the run starts, at the halfway step and when it stops)
-    s16 targetEntry;                    // spawn entry whose state this sets: 2 when a run starts (its room object's model is shown), 5 when it ends
-} Ctrl;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose nonzero state shows the object; spawn entry whose state 1 starts event camera 3
-    s16 unkA;
-    s16 unkC;
-    s16 targetEntry;                    // spawn entry whose state this sets: 5 here; the Update sets 2 when a run starts (showing its room object's model) and 5 when it ends
-} Arg;
-
-typedef struct Anim {
-    s16 x;                              // node position x
-    s16 y;                              // node position y
-    s16 z;                              // node position z
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 duration;                       // segment length in units of 2 frames; a node reached with duration <= 0 is passed at once
-    s16 next;                           // index of the next path node
-} Anim;
-
-typedef struct Obj {
-    s16 x;                              // 0x00 RoomObj.x
-    s16 y;                              // 0x02 RoomObj.y
-    s16 z;                              // 0x04 RoomObj.z
-    s16 unk6[3];
-    s16 phase;                          // 0x0C RoomObj.phase: frame within the path segment
-    s16 model;                          // 0x0E RoomObj.model
-    s16 unk10[8];
-    s16 areaMask;                       // 0x20 RoomObj.areaMask
-    s16 unk22;
-    s16 baseX;                          // 0x24 RoomObj.baseX: segment start
-    s16 baseY;                          // 0x26 RoomObj.baseY
-    s16 baseZ;                          // 0x28 RoomObj.baseZ
-    s16 unk2A[4];
-    s16 unk32;
-} Obj;
-
-typedef struct TriggerCamSEInitActor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 starts the camera
-    s16 unkA;
-    s32 unkC;
-    s32 unk10;
-    s16 unk14;                          // nonzero starts in state 2 (done); Mechanisms_RestoreStates_8005AF6C writes it from the saved state on room re-entry (the entry's type is 42; 7 was the table index), so a finished camera stays done (seen in PCSX-Redux, in-game tests round 14)
-    s16 unk16;
-} TriggerCamSEInitActor;
-
-typedef struct TriggerCamSEUpdateActor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames since the camera started; the SE stops at 0x3D
-    s16 watchEntry;                     // spawn entry whose state 1 starts the camera (< 0 = disabled)
-    s16 unkA;
-    s16 eventCam;                       // event camera number + 1
-    s16 unkE;
-    s16 unk10;
-    s16 loopSE;                         // loop SE 0xB9 handle
-} TriggerCamSEUpdateActor;
 
 typedef struct Unk8013DD64_Obj {
     char pad0[8];
@@ -169,114 +40,6 @@ typedef struct Unk8013DD64_Obj {
     s16 countOffset;                    // subtracted from the watched count before it is compared with the model index
 } Unk8013DD64_Obj;
 
-typedef struct Thing {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose count is compared with threshold
-    s16 threshold;                      // count at which the camera zones are made persistent
-} Thing;
-
-typedef struct CamZonesPersistentInitEntry {
-    s8 unk0[0x16];
-    s16 count;                          // 0x16 Mechanism.unk16
-} CamZonesPersistentInitEntry;
-
-typedef struct UnkB {
-    u8 unk00[0x16];
-    s16 count;                          // 0x16 Mechanism.unk16
-} UnkB;
-
-typedef struct CamZonesPersistentUpdateActor {
-    u8 unk00[2];
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting, 1 count reached, 2 done
-    u8 unk04[4];
-    s16 watchEntry;                     // spawn entry whose count is compared with threshold
-    s16 threshold;                      // count at which the camera zones are made persistent
-} CamZonesPersistentUpdateActor;
-
-typedef struct SignalMoverInitActor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk06;
-    s16 watchEntry;                     // spawn entry whose state 2 starts the path
-    s16 unk0A;
-    s16 unk0C;
-    s16 unk0E;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 sound;                          // loop SE 0xB1 handle (-1 = none)
-} SignalMoverInitActor;
-
-typedef struct Arg8013E004 {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 2 starts the path
-    s16 unkA;
-    s16 endStep;                        // the path run stops when RoomObj.unk32 reaches endStep * 2
-    u8 padE[8];
-    s16 sound;
-} Arg8013E004;
-
-typedef struct ArgStruct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose nonzero state shows the object
-} ArgStruct;
-
-typedef struct SpinEaseInitActor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose nonzero state starts the ease
-    s16 easeTarget;                     // value both room objects' unk2A are eased to over 30 frames: their spin period (roomobj.h unk2A for spin shapes; seen in the running game, the spin phase wraps at the new value after the ease)
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 loopSE;                         // loop SE 0xB4 handle
-    s16 easeStart0;                     // roomObjs[roomObj].unk2A at room start, the start of the ease
-    s16 easeStart1;                     // roomObjs[roomObj + 1].unk2A at room start, the start of the ease
-} SpinEaseInitActor;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames into the 30-frame ease
-    s16 watchEntry;                     // spawn entry whose nonzero state starts the ease
-    s16 easeTarget;                     // value both room objects' unk2A are eased to over 30 frames: their spin period (roomobj.h unk2A for spin shapes; seen in the running game, the spin phase wraps at the new value after the ease)
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 loopSE;                         // loop SE 0xB4 handle
-    s16 easeStart0;                     // roomObjs[roomObj].unk2A at room start, the start of the ease
-    s16 easeStart1;                     // roomObjs[roomObj + 1].unk2A at room start, the start of the ease
-} StructA;
-
-typedef struct {
-    short type;
-    short code;
-    short value;
-    unsigned char pad6[0xA];
-} Link;
-
-typedef struct {
-    short type;                         // 0x00 Mechanism.type
-    short state;
-    short object;
-    short counter;
-    short entry;
-    short value;
-} LinkValueOnSignalInitTask;
-
 typedef struct {
     unsigned char pad0[0x30];
     short link;
@@ -284,109 +47,18 @@ typedef struct {
 } Object;
 
 typedef struct {
-    short type;                         // 0x00 Mechanism.type
-    short state;
-    unsigned char pad4[0x14];
-} LinkValueOnSignalUpdateEntry;
-
-typedef struct {
     unsigned char pad0[0x214];
     Object *objects;
     unsigned char pad218[8];
-    Link *links;
+    LinkNode *links;
     unsigned char pad224[4];
-    LinkValueOnSignalUpdateEntry *entries;
+    Mechanism *entries;
 } Engine;
-
-typedef struct RideSinkInitActor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames before it returns after Spike leaves
-    u8 pad8[8]; // 0x08
-    s16 prevX;                          // room object x last carried (Mechanism_CarryLinked prevPos)
-    s16 prevY;                          // room object y last carried (Mechanism_CarryLinked prevPos)
-    s16 prevZ;                          // room object z last carried (Mechanism_CarryLinked prevPos)
-} RideSinkInitActor;
-
-typedef struct RideSinkUpdateArg {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames before it returns after Spike leaves
-    s16 linked;                         // linked spawn entry (-1 = none): ridden chain test and carried entry
-    s16 rideLimit;                      // largest y offset from baseY while ridden
-    s16 returnStep;                     // subtracted from y per frame on the way back (half in state 4)
-    s16 rideStep;                       // added to y (and Spike's moveY) per frame while ridden
-    s16 prevPos[3];                     // room object position last carried (Mechanism_CarryLinked prevPos)
-    s16 watchEntry;                     // spawn entry whose state 1 sends it back to baseY
-} RideSinkUpdateArg;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 unk8;
-    s16 watchEntry;                     // spawn entry whose state 1 starts the object (< 0 = none)
-    s16 endStep;                        // RoomObj.unk32 step count at which the path run stops (Init fast-forwards to it with Mechanism_PathSkipNode)
-    s16 useSE;                          // > 0: loop SE 0xB1 while it runs, plus SE 0x9B when it starts and when it stops (Update)
-} Arg8013EA44;
-
-typedef struct Obj8013EB94 {
-    u8 pad0[2];
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames since the signal; appears at 11
-    u8 pad8[2];
-    s16 watchEntry;                     // spawn entry whose state 1 starts the object (< 0 = none)
-    s16 endStep;                        // RoomObj.unk32 step count at which the path run stops (Init fast-forwards to it with Mechanism_PathSkipNode)
-    s16 useSE;                          // > 0: loop SE 0xB1 while it runs, plus SE 0x9B when it starts and when it stops
-    u8 pad10[4];
-    s16 loopSE;                         // loop SE 0xB1 handle
-} Obj8013EB94;
-
-typedef struct Frame {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;                           // with unk8/unkA: copied into RoomObj.sizeX/Y/Z here; RoomObjKind08_PathStep_80089E4C (room_obj.c) copies them to sizeX/Y/Z for kind 12 but reads them as rotations in degrees*100 for kind 8 and as scale numerators for the other kinds, so the role depends on the kind
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 next;                           // index of the next path node
-} Frame;
-
-typedef struct CamOnTriggerInitObj {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 starts event camera 3
-} CamOnTriggerInitObj;
 
 typedef struct {
     u32 tag;
     u32 code[5];
 } Prim24;
-
-typedef struct TankCamFollowEntity {
-    u8 pad0[0xC];
-    u16 eyeY;                           // 0x0C CameraActor.eye.vy
-    u8 padE[0x32 - 0xE];
-    s8 recenterTimer;                   // 0x32 CameraActor.recenterTimer
-    s8 unk33;
-    s8 swingTimer;                      // 0x34 CameraActor.swingTimer
-    u8 pad35[3];
-    s32 dist;                           // 0x38 CameraActor.dist
-    s32 unk3C;
-    s32 yaw;                            // 0x40 CameraActor.yaw
-    s32 prevYaw;                        // 0x44 CameraActor.prevYaw
-    s32 facing;                         // 0x48 CameraActor.facing
-    s32 yawDiff;                        // 0x4C CameraActor.yawDiff
-    u8 pad50[0x6C - 0x50];
-    u16 inputEyeY;                        // 0x6C CameraActor.inputEyeY
-} TankCamFollowEntity;
 
 typedef struct Spad {
     u16 eyeTargetX;                     // eye target x: Camera_EaseEye_80047484 eases the eye toward scratchpad +0/+2/+4
@@ -426,10 +98,6 @@ typedef struct LocalVec {
     s16 z;
 } LocalVec;
 
-typedef struct UnkBytes8 {
-    u8 b[8];
-} UnkBytes8;
-
 typedef struct UnkD80144690 {
     u8 unk00[0x24];
     s32 posX;                           // position (the zako's)
@@ -438,7 +106,7 @@ typedef struct UnkD80144690 {
     u8 unk30[0x2C];
     s16 animFrame;                      // animation frame
     u8 unk5E[2];
-    UnkBytes8 dir;                      // facing (copied from the zako's dir)
+    Bytes8 dir;                      // facing (copied from the zako's dir)
     s16 unk68;
     u8 unk6A[6];
 } UnkD80144690;
@@ -451,21 +119,6 @@ typedef struct Obj70 {
     s32 dir[4];                         // facing
 } Obj70;
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
-typedef struct ShotTarget {
-    u8 pad0[0x24];
-    s32 posX;                           // part 3 (the shell model) position = the shot
-    s32 posY;                           // part 3 (the shell model) position = the shot
-    s32 posZ;                           // part 3 (the shell model) position = the shot
-    u8 pad30[0x30];
-    SVECTOR dir;                        // part 3 facing = the shot's normalised velocity
-} ShotTarget;
-
 typedef struct Type42LoadPartsUnkD80144690 {
     u8 unk00[0x70];
 } Type42LoadPartsUnkD80144690;
@@ -475,10 +128,6 @@ typedef struct Globals {
     u16 animFrame;                      // part 0's animation frame; Emerge also uses it as its timer (to 0x37)
 } Globals;
 
-typedef struct Blk8 {
-    char b[8];
-} Blk8;
-
 typedef struct Type42DrawAnimPartThing {
     char pad00[0x24];
     s32 posX;                           // position (the zako's)
@@ -487,7 +136,7 @@ typedef struct Type42DrawAnimPartThing {
     char pad30[0x5C - 0x30];
     u16 animFrame;                      // animation frame, cycled 0-3 (4-0x12 in state 5)
     u16 unk5E;
-    Blk8 dir;                           // facing (the zako's)
+    Bytes8 dir;                           // facing (the zako's)
     char pad68[0x80 - 0x68];
     u8 unk80;
     char pad81[0xC8 - 0x81];
@@ -496,62 +145,15 @@ typedef struct Type42DrawAnimPartThing {
     u32 unkE0;
 } Type42DrawAnimPartThing;
 
-typedef struct Type42CheckValidHitEntity {
-    char unk00[0x24];
-    s32 posX;                           // 0x24 Zako.posX
-    char unk28[0x4];
-    s32 posZ;                           // 0x2C Zako.posZ
-    char unk30[0x20];
-    u32 contact;                        // 0x50 Zako.contact
-} Type42CheckValidHitEntity;
-
 typedef struct EntityInfo {
     char unk00[0x24];
     s16 unk24;
 } EntityInfo;
 
-typedef struct Vec3u {
-    u16 x;
-    u16 y;
-    u16 z;
-    u16 w;
-} Vec3u;
-
 typedef struct SubA {
     s16 unk0;
     u16 y;                              // attach point y
 } SubA;
-
-typedef struct EntityB {
-    u16 x;                              // CollisionShape.x (low half)
-    u16 unk02; // 0x02
-    u16 y;                              // CollisionShape.y (low half)
-    u16 unk06; // 0x06
-    u16 z;                              // CollisionShape.z (low half)
-    u8 pad0A[0x24 - 0x0A]; // 0x0A
-    s16 unk24; // 0x24
-    u16 unk26; // 0x26
-} EntityB;
-
-typedef struct Type06ShootAtPlayerThing {
-    char pad0[0x24];
-    u16 posX;                           // 0x24 Zako.posX (low half)
-    u16 unk26;
-    u16 posY;                           // 0x28 Zako.posY (low half)
-    u16 unk2A;
-    u16 posZ;                           // 0x2C Zako.posZ (low half)
-    char pad2E[0x60 - 0x2E];
-    s16 dirX;                           // 0x60 Zako.dir.vx
-    s16 unk62;
-    s16 dirZ;                           // 0x64 Zako.dir.vz
-} Type06ShootAtPlayerThing;
-
-typedef struct Point {
-    u16 x;
-    u16 y;
-    u16 z;
-    u16 pad;
-} Point;
 
 typedef struct Unk80144858 {
     u8 unk0[10];
@@ -569,35 +171,6 @@ typedef struct {
     u8 life;                            // frames left, 0 = free slot
     u8 unkB;
 } Particle;
-
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 c1;
-    u32 xy1;
-    u32 c2;
-    u32 xy2;
-} PolyG3;
-
-typedef struct {
-    SVECTOR v[3];
-    u8 pad[8];
-} Tri;
-
-typedef struct {
-    MATRIX m;
-    MATRIX base;
-    SVECTOR rot;
-    Tri tri[4];
-    u32 sxy[3];
-    s32 otz;
-} Scratch;
-
-typedef struct {
-    u8 pad[0x24];
-    u16 unk24;
-} Unk721D0;
 
 typedef struct { u16 a : 1; u16 b : 3; } Bits;
 
@@ -624,7 +197,7 @@ extern u16 D_800E698A_camZoneHalfY;
 extern Type42LoadPartsUnkD80144690 D_80144690_type42Parts[4];
 extern s32 D_800E7DC0_projVerts;
 extern ZakoType42Shot D_80144640_type42Shots[];
-extern ShotTarget D_801447E0_type42ShellModel;
+extern ShotModel D_801447E0_type42ShellModel;
 extern u8 D_80144418_emergeRings[];
 extern Type42DrawAnimPartThing D_80144770_type42AnimPart;
 extern u16 D_800AE9D0_rand1;
@@ -637,12 +210,8 @@ extern s32 D_800EC2CC_playerPosZ;
 extern Particle D_80144858_shellShards[];
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-// A ring template (0x54 bytes; Effect_SpawnRings_800702E4).
-typedef struct {
-    u8 pad[0x54];
-} RingTemplate;
 
-extern RingTemplate D_800B1D5C_ringTemplate2[];
+extern RingEffect D_800B1D5C_ringTemplate2[];
 extern u8 D_80144608_effectScripts[];
 extern SVECTOR D_800F4BF0_boneAngles[3];
 extern MATRIX D_800E9D20_boneMats;
@@ -657,25 +226,25 @@ extern s32 D_800E5588_padLeftTurn;
 extern s32 D_800EC0D4_gravt;
 extern u8 D_800E69C2_camLookMode;
 
-extern void Mechanism_Trigger_8008FD10(s32, Arg8013D08C *);
+extern void Mechanism_Trigger_8008FD10(s32, Mechanism *);
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern s16 RoomObj_AreaMask_80088ACC(Obj *);
+extern s16 RoomObj_AreaMask_80088ACC(RoomObj *);
 extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
 extern s32 Mechanism_ChainRidden_80094B28(s32);
 extern void Mechanism_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
 extern void Matrix_FromScale_800147F0(SVECTOR *, void *);
 extern void Camera_ExitLook_80048450(void);
 extern void Camera_EndRadarView_80048768(void);
-extern void Camera_TrackFocus_80048DF0(TankCamFollowEntity *);
-extern void Camera_ReadDpad_8004925C(TankCamFollowEntity *);
+extern void Camera_TrackFocus_80048DF0(CameraActor *);
+extern void Camera_ReadDpad_8004925C(CameraActor *);
 extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
 extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
-extern void Camera_KeepEyeAboveGround_80048F8C(TankCamFollowEntity *);
+extern void Camera_KeepEyeAboveGround_80048F8C(CameraActor *);
 extern void Camera_GetAimPoint_8004B914(s32, s32, LocalVec *);
 extern void Zako_SetTypeModel_80052058(Zako *arg0, s32 arg1);
 extern void Zako_GetAnimTable_800520C8(UnkD80144690 *, s32);
@@ -714,7 +283,7 @@ extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s16, s16, s16);
 extern s16 Zako_AnimPhaseWave_80056030(Zako *z, s16 a, s16 b, s32 offset);
 extern s32 Zako_FollowPath_800585F0(Zako *z, s16 speed, s8 pingPong, s8 use3D);
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
-extern void EnemyShot_Spawn_80059324(SVECTOR *a, Type06ShootAtPlayerThing *b, s32 c, SVECTOR *d);
+extern void EnemyShot_Spawn_80059324(SVECTOR *a, Zako *b, s32 c, SVECTOR *d);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern s32 Zako_SeesPlayerFromHome_80056694(Zako *, s32, s32);
 extern s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s16 maxSpeed, s32 accel, s32 decel);
@@ -742,26 +311,25 @@ extern void Anim_DecodeFrame_80014D90(void *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void Boat_UpdateSplashes_8006C018(void);
 
-s32 Mechanism_MoverPathStep_8013D94C(Obj *obj);
+s32 Mechanism_MoverPathStep_8013D94C(RoomObj *obj);
 s32 Mechanism_PathSkipNode_8013ED24(RoomObj *obj);
 // Called through a cast where the bytes need it: calls that pass 1 argument.
 void Mechanism_SpinEaseEffects_801426B0(void);
 
 // ---- Mechanisms -----------------------------------------------------------
 
-// A packet cursor: one packet after another, of several kinds.
-typedef union {
-    u8 *b;
-    DR_TPAGE *tpage;
-    PolyG3 *polyG3;
-} PacketCursor;
+// Mechanism fields as Mechanism_CountEventInit_8013D000, Mechanism_CountEventUpdate_8013D08C, Mechanism_TriggerOnCountInit_8013EDA0 and Mechanism_TriggerOnCountUpdate_8013EE2C use them:
+//   unk8 (watchEntry): spawn entry whose count is compared with threshold
+//   unkA (threshold): the count must exceed this
+//   unkC (eventCam): event camera number + 1 (0 = none); event camera number + 1 (0 = none); started by the Update
+//   unkE (target1): first spawn entry triggered
+//   unk10 (target2): second spawn entry triggered
+s32 Mechanism_CountEventInit_8013D000(Mechanism *g) {
+    Mechanism *e = &D_800EC410_game.mechanisms[g->unk8];
 
-s32 Mechanism_CountEventInit_8013D000(Arg8013D08C *g) {
-    Mechanism *e = &D_800EC410_game.mechanisms[g->watchEntry];
-
-    if (e->unk16 > g->threshold) {
-        Mechanism_Trigger_8008FD10(g->target1, g);
-        Mechanism_Trigger_8008FD10(g->target2, g);
+    if (e->unk16 > g->unkA) {
+        Mechanism_Trigger_8008FD10(g->unkE, g);
+        Mechanism_Trigger_8008FD10(g->unk10, g);
         g->state = 2;
     } else {
         g->state = 0;
@@ -770,25 +338,27 @@ s32 Mechanism_CountEventInit_8013D000(Arg8013D08C *g) {
     return 0;
 }
 
-s32 Mechanism_CountEventUpdate_8013D08C(Arg8013D08C *g) {
-    Slot8013D08C *p;
+// Mechanism fields as Mechanism_CountEventUpdate_8013D08C uses them:
+//   unk16 (count)
+s32 Mechanism_CountEventUpdate_8013D08C(Mechanism *g) {
+    Mechanism *p;
 
     switch (g->state) {
     case 0:
-        p = (Slot8013D08C *)((char *)D_800EC410_game.mechanisms + g->watchEntry * 0x18);
-        if (p->count > g->threshold && D_800EC410_game.playerMode == 8) {
+        p = (Mechanism *)((char *)D_800EC410_game.mechanisms + g->unk8 * 0x18);
+        if (p->unk16 > g->unkA && D_800EC410_game.playerMode == 8) {
             g->state = 1;
         }
         break;
     case 1:
         if (D_800EC410_game.playerMode == 0) {
-            Mechanism_Trigger_8008FD10(g->target1, g);
-            Mechanism_Trigger_8008FD10(g->target2, g);
+            Mechanism_Trigger_8008FD10(g->unkE, g);
+            Mechanism_Trigger_8008FD10(g->unk10, g);
             g->state = 2;
 
             if (D_800EC410_game.gameMode != 0x13) {
-                if (g->eventCam > 0) {
-                    EventCam_Start_8004D3BC(g->eventCam - 1);
+                if (g->unkC > 0) {
+                    EventCam_Start_8004D3BC(g->unkC - 1);
                     D_800EC410_game.freezeFlags = 7;
                 }
             }
@@ -801,17 +371,21 @@ s32 Mechanism_CountEventUpdate_8013D08C(Arg8013D08C *g) {
     return 0;
 }
 
-s32 Mechanism_SinkAndHideInit_8013D19C(EntA *g) {
+// Mechanism fields as Mechanism_SinkAndHideInit_8013D19C uses them:
+//   unk6 (offsetY): y offset added to startY
+//   unk8 (watchEntry): spawn entry whose state starts the move
+//   unkC (model): room model moved and hidden (D_800B4E24_roomModels index)
+s32 Mechanism_SinkAndHideInit_8013D19C(Mechanism *g) {
     s16 model;
     Mechanism *e;
 
-    g->offsetY = 0;
-    e = &D_800EC410_game.mechanisms[g->watchEntry];
+    g->unk6 = 0;
+    e = &D_800EC410_game.mechanisms[g->unk8];
     if (e->state == 0) {
         g->state = 0;
     } else {
         g->state = 2;
-        model = g->model;
+        model = g->unkC;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
@@ -820,14 +394,21 @@ s32 Mechanism_SinkAndHideInit_8013D19C(EntA *g) {
     return 0;
 }
 
-s32 Mechanism_SinkAndHideUpdate_8013D210(SinkAndHideUpdateActor *actor) {
+// Mechanism fields as Mechanism_SinkAndHideUpdate_8013D210 uses them:
+//   unk6 (offsetY): y offset added to startY
+//   unk8 (watchEntry): spawn entry whose state 1 starts the move
+//   unkA (startY): the model's posY when the move started
+//   unkC (model): room model moved and hidden (D_800B4E24_roomModels index)
+//   unkE (stepY): added to offsetY per frame
+//   unk10 (maxOffsetY): once offsetY passes it the model is hidden
+s32 Mechanism_SinkAndHideUpdate_8013D210(Mechanism *actor) {
     Mechanism *entry;
     s16 state;
     s32 next;
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     s32 unused[2];
 
-    entry = &D_800EC410_game.mechanisms[actor->watchEntry];
+    entry = &D_800EC410_game.mechanisms[actor->unk8];
     state = actor->state;
     if (state != 1) {
         if (state < 2) {
@@ -835,42 +416,46 @@ s32 Mechanism_SinkAndHideUpdate_8013D210(SinkAndHideUpdateActor *actor) {
                 next = entry->state;
                 if (next == 1) {
                     actor->state = next;
-                    actor->offsetY = 0;
-                    actor->startY = D_800B4E24_roomModels[actor->model].posY;
+                    actor->unk6 = 0;
+                    actor->unkA = D_800B4E24_roomModels[actor->unkC].posY;
                 }
             }
         }
     } else {
-        actor->offsetY = actor->offsetY + actor->stepY;
-        if (actor->maxOffsetY < (s16)actor->offsetY) {
+        actor->unk6 = actor->unk6 + actor->unkE;
+        if (actor->unk10 < actor->unk6) {
             actor->state = 2;
 
-            if (actor->model >= 0) {
-                D_800B4E24_roomModels[actor->model].areaMask = 0;
+            if (actor->unkC >= 0) {
+                D_800B4E24_roomModels[actor->unkC].areaMask = 0;
             }
         }
 
-        D_800B4E24_roomModels[actor->model].posY = actor->startY + actor->offsetY;
+        D_800B4E24_roomModels[actor->unkC].posY = actor->unkA + actor->unk6;
     }
 
     return 0;
 }
 
-s32 Mechanism_ModelSwapInit_8013D31C(Actor *g) {
+// Mechanism fields as Mechanism_ModelSwapInit_8013D31C and Mechanism_ModelSwapUpdate_8013D3C4 use them:
+//   unk8 (watchEntry): spawn entry whose state 1 swaps the model
+//   unkC (model): room model swapped (D_800B4E24_roomModels index, < 0 = none)
+//   unkE (mesh): table mesh bound to it; < 0 hides the model instead
+s32 Mechanism_ModelSwapInit_8013D31C(Mechanism *g) {
     s32 idx;
     s32 sub;
     Mechanism *e;
 
     g->unk6 = 0;
-    e = &D_800EC410_game.mechanisms[g->watchEntry];
+    e = &D_800EC410_game.mechanisms[g->unk8];
     if (e->state == 0) {
         g->state = 0;
     } else {
-        idx = g->model;
+        idx = g->unkC;
         g->state = 1;
 
         if (idx >= 0) {
-            sub = g->mesh;
+            sub = g->unkE;
             if (sub >= 0) {
                 RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[idx], sub);
             } else {
@@ -882,21 +467,21 @@ s32 Mechanism_ModelSwapInit_8013D31C(Actor *g) {
     return 0;
 }
 
-s32 Mechanism_ModelSwapUpdate_8013D3C4(Actor *g) {
+s32 Mechanism_ModelSwapUpdate_8013D3C4(Mechanism *g) {
     Mechanism *entry;
     s32 state;
     s32 idx;
     s32 sub;
 
-    entry = &D_800EC410_game.mechanisms[g->watchEntry];
+    entry = &D_800EC410_game.mechanisms[g->unk8];
 
     if (g->state == 0) {
         state = entry->state;
         if (state == 1) {
             g->state = state;
-            idx = g->model;
+            idx = g->unkC;
             if (idx >= 0) {
-                sub = g->mesh;
+                sub = g->unkE;
                 if (sub >= 0) {
                     RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[idx], sub);
                 } else {
@@ -910,14 +495,16 @@ s32 Mechanism_ModelSwapUpdate_8013D3C4(Actor *g) {
 }
 
 // Room 0x41 mechanism init: if entry unk8's state is already nonzero, clears this mechanism's own room object's motion bits (kind &= 0xFF) and sets flag 0x8000 on the room objects of entries unkC / unkE.
-int Mechanism_StopOnTriggerInit_8013D46C(Task *task)
+// MechanismList fields as Mechanism_StopOnTriggerInit_8013D46C and Mechanism_StopOnTriggerUpdate_8013D548 use them:
+//   unk6 (counter)
+int Mechanism_StopOnTriggerInit_8013D46C(MechanismList *task)
 {
     RoomObj *object = D_800EC410_game.roomObjs;
     Mechanism *entry;
     int i;
-    task->counter = 0;
-    entry = &D_800EC410_game.mechanisms[task->entries[0]];
-    object += task->object;
+    task->unk6 = 0;
+    entry = &D_800EC410_game.mechanisms[task->list[0]];
+    object += task->roomObj;
 
     if (entry->state == 0) {
         task->state = 0;
@@ -926,8 +513,8 @@ int Mechanism_StopOnTriggerInit_8013D46C(Task *task)
         object->kind &= 0xFF;
 
         for (i = 0; i < 2; i++) {
-            if (task->entries[i + 2] >= 0) {
-                Mechanism *linked = &D_800EC410_game.mechanisms[task->entries[i + 2]];
+            if (task->list[i + 2] >= 0) {
+                Mechanism *linked = &D_800EC410_game.mechanisms[task->list[i + 2]];
                 object = &D_800EC410_game.roomObjs[linked->roomObj];
                 object->flags |= 0x8000;
             }
@@ -938,10 +525,10 @@ int Mechanism_StopOnTriggerInit_8013D46C(Task *task)
 }
 
 // Room 0x41 mechanism update: when entry unk8's state becomes 1, clears this mechanism's own room object's motion bits (kind &= 0xFF) and sets flag 0x8000 on the room objects of entries unkC / unkE.
-int Mechanism_StopOnTriggerUpdate_8013D548(Task *task)
+int Mechanism_StopOnTriggerUpdate_8013D548(MechanismList *task)
 {
-    RoomObj *object = &D_800EC410_game.roomObjs[task->object];
-    Mechanism *entry = &D_800EC410_game.mechanisms[task->entries[0]];
+    RoomObj *object = &D_800EC410_game.roomObjs[task->roomObj];
+    Mechanism *entry = &D_800EC410_game.mechanisms[task->list[0]];
     int i;
 
     if (task->state == 0 && entry->state == 1) {
@@ -949,8 +536,8 @@ int Mechanism_StopOnTriggerUpdate_8013D548(Task *task)
         object->kind &= 0xFF;
 
         for (i = 0; i < 2; i++) {
-            if (task->entries[i + 2] >= 0) {
-                Mechanism *linked = &D_800EC410_game.mechanisms[task->entries[i + 2]];
+            if (task->list[i + 2] >= 0) {
+                Mechanism *linked = &D_800EC410_game.mechanisms[task->list[i + 2]];
                 object = &D_800EC410_game.roomObjs[linked->roomObj];
                 object->flags |= 0x8000;
             }
@@ -970,26 +557,30 @@ s32 Mechanism_StepPathLiftInit_8013D620(Mechanism *e) {
 
     if (obj->unk32 < ((e->unkA * 2) + 1)) {
         do {
-            Mechanism_MoverPathStep_8013D94C((Obj *)obj);
+            Mechanism_MoverPathStep_8013D94C(obj);
         } while (obj->unk32 < ((e->unkA * 2) + 1));
     }
 
     return 0;
 }
 
-s32 Mechanism_StepPathLiftUpdate_8013D6D0(Ctrl *c) {
-    RoomObj *obj = &D_800EC410_game.roomObjs[c->index];
+// Mechanism fields as Mechanism_StepPathLiftUpdate_8013D6D0 uses them:
+//   unk6 (steppedOn): 1 once the player has stood on it (playerFloorObj == the room object); cleared when he stands on no room object; a run starts only from 0
+//   unkC (endStep): the run stops when RoomObj.unk32 reaches endStep * 2 + 1 (SE 0x9C when the run starts, at the halfway step and when it stops)
+//   unkE (targetEntry): spawn entry whose state this sets: 2 when a run starts (its room object's model is shown), 5 when it ends
+s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
+    RoomObj *obj = &D_800EC410_game.roomObjs[c->roomObj];
     Mechanism *e;
 
     switch (c->state) {
     case 0:
         break;
     case 1:
-        if (c->steppedOn == 0 && D_800EC2F8_playerFloorObj == c->index) {
+        if (c->unk6 == 0 && D_800EC2F8_playerFloorObj == c->roomObj) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            c->steppedOn = 1;
+            c->unk6 = 1;
             c->state = 2;
-            e = &D_800EC410_game.mechanisms[c->targetEntry];
+            e = &D_800EC410_game.mechanisms[c->unkE];
             e->state = 2;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
             if (obj->model >= 0) {
@@ -997,22 +588,22 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Ctrl *c) {
             }
 
             Sound_PlaySEAt_80087AF8(0x9C, obj);
-        } else if (D_800EC2F8_playerFloorObj < 0 && c->steppedOn != 0) {
-            c->steppedOn = 0;
+        } else if (D_800EC2F8_playerFloorObj < 0 && c->unk6 != 0) {
+            c->unk6 = 0;
         }
         break;
     case 2:
-        if (obj->unk32 == ((c->endStep / 2) * 2 | 1)) {
+        if (obj->unk32 == ((c->unkC / 2) * 2 | 1)) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
 
-        if (obj->unk32 >= c->endStep * 2 + 1) {
+        if (obj->unk32 >= c->unkC * 2 + 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
-            e = &D_800EC410_game.mechanisms[c->targetEntry];
+            e = &D_800EC410_game.mechanisms[c->unkE];
             e->state = 5;
             c->state = 1;
             Sound_PlaySEAt_80087AF8(0x9C, obj);
-            c->steppedOn = (D_800EC2F8_playerFloorObj == c->index);
+            c->unk6 = (D_800EC2F8_playerFloorObj == c->roomObj);
         }
         break;
     }
@@ -1020,21 +611,24 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Ctrl *c) {
     return 0;
 }
 
-s32 Mechanism_StepPathLiftInitReady_8013D8D8(Arg *g) {
+// Mechanism fields as Mechanism_StepPathLiftInitReady_8013D8D8, Mechanism_AppearOnSignalUpdate_8013E20C and Mechanism_CamOnTriggerUpdate_8013EF7C use them:
+//   unk8 (watchEntry): spawn entry whose nonzero state shows the object; spawn entry whose state 1 starts event camera 3
+//   unkE (targetEntry): spawn entry whose state this sets: 5 here; the Update sets 2 when a run starts (showing its room object's model) and 5 when it ends
+s32 Mechanism_StepPathLiftInitReady_8013D8D8(Mechanism *g) {
     RoomObj *obj;
     Mechanism *e;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
-    e = &D_800EC410_game.mechanisms[g->targetEntry];
+    e = &D_800EC410_game.mechanisms[g->unkE];
     e->state = 5;
     g->state = 1;
     g->unk6 = 0;
     return 0;
 }
 
-s32 Mechanism_MoverPathStep_8013D94C(Obj *obj) {
-    Anim *anim;
+s32 Mechanism_MoverPathStep_8013D94C(RoomObj *obj) {
+    PathNode *anim;
     RoomModel *node;
     s16 t;
     s16 idx;
@@ -1047,7 +641,7 @@ s32 Mechanism_MoverPathStep_8013D94C(Obj *obj) {
         return 0;
     }
 
-    anim = &((Anim *)D_800EC410_game.pathNodes)[obj->unk22];
+    anim = &(D_800EC410_game.pathNodes)[obj->unk22];
     t = obj->phase;
     denom = anim->duration * 2;
     nx = (u16)obj->baseX + t * (anim->x - obj->baseX) / denom;
@@ -1072,11 +666,11 @@ s32 Mechanism_MoverPathStep_8013D94C(Obj *obj) {
     if (obj->phase >= anim->duration * 2) {
         obj->phase = 0;
         obj->unk22 = anim->next;
-        if (((Anim *)D_800EC410_game.pathNodes)[obj->unk22].duration <= 0) {
-            obj->baseX = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].x;
-            obj->baseY = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].y;
-            obj->baseZ = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].z;
-            obj->unk22 = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].next;
+        if ((D_800EC410_game.pathNodes)[obj->unk22].duration <= 0) {
+            obj->baseX = (D_800EC410_game.pathNodes)[obj->unk22].x;
+            obj->baseY = (D_800EC410_game.pathNodes)[obj->unk22].y;
+            obj->baseZ = (D_800EC410_game.pathNodes)[obj->unk22].z;
+            obj->unk22 = (D_800EC410_game.pathNodes)[obj->unk22].next;
             obj->unk32 = 0;
         } else {
             obj->baseX = anim->x;
@@ -1088,14 +682,17 @@ s32 Mechanism_MoverPathStep_8013D94C(Obj *obj) {
     return 0;
 }
 
-s32 Mechanism_TriggerCamSEInit_8013DBF0(TriggerCamSEInitActor *g) {
+// Mechanism fields as Mechanism_TriggerCamSEInit_8013DBF0 uses them:
+//   unk8 (watchEntry): spawn entry whose state 1 starts the camera
+//   unk14: nonzero starts in state 2 (done); Mechanisms_RestoreStates_8005AF6C writes it from the saved state on room re-entry (the entry's type is 42; 7 was the table index), so a finished camera stays done (seen in PCSX-Redux, in-game tests round 14)
+s32 Mechanism_TriggerCamSEInit_8013DBF0(Mechanism *g) {
     Mechanism *e;
     s32 state;
 
     g->unk6 = 0;
 
     if (g->unk14 == 0) {
-        e = &D_800EC410_game.mechanisms[g->watchEntry];
+        e = &D_800EC410_game.mechanisms[g->unk8];
         state = e->state;
         if (state == 1) {
             g->state = state;
@@ -1109,12 +706,17 @@ s32 Mechanism_TriggerCamSEInit_8013DBF0(TriggerCamSEInitActor *g) {
     return 0;
 }
 
-s32 Mechanism_TriggerCamSEUpdate_8013DC5C(TriggerCamSEUpdateActor *g) {
+// Mechanism fields as Mechanism_TriggerCamSEUpdate_8013DC5C uses them:
+//   unk6 (timer): frames since the camera started; the SE stops at 0x3D
+//   unk8 (watchEntry): spawn entry whose state 1 starts the camera (< 0 = disabled)
+//   unkC (eventCam): event camera number + 1
+//   unk12 (loopSE): loop SE 0xB9 handle
+s32 Mechanism_TriggerCamSEUpdate_8013DC5C(Mechanism *g) {
     s16 slot;
     s32 state;
     Mechanism *e;
 
-    slot = g->watchEntry;
+    slot = g->unk8;
     if (slot < 0) {
         return 0;
     }
@@ -1125,18 +727,18 @@ s32 Mechanism_TriggerCamSEUpdate_8013DC5C(TriggerCamSEUpdateActor *g) {
         e += slot;
         state = e->state;
         if (state == 1) {
-            g->loopSE = Sound_PlayLooped_800879B8(0, 0xB9);
-            EventCam_Start_8004D3BC(g->eventCam - 1);
+            g->unk12 = Sound_PlayLooped_800879B8(0, 0xB9);
+            EventCam_Start_8004D3BC(g->unkC - 1);
             D_800EC410_game.freezeFlags = 7;
             D_800EC2F8_playerFloorObj = -1;
             g->state = state;
-            g->timer = 0;
+            g->unk6 = 0;
         }
         break;
     case 1:
-        g->timer += 1;
-        if (g->timer >= 0x3D) {
-            Sound_StopSE_80088144(0xB9, g->loopSE);
+        g->unk6 += 1;
+        if (g->unk6 >= 0x3D) {
+            Sound_StopSE_80088144(0xB9, g->unk12);
             g->state = 2;
         }
         break;
@@ -1168,31 +770,42 @@ s32 Mechanism_CountModels_8013DD64(Unk8013DD64_Obj *obj) {
     return 0;
 }
 
-s32 Mechanism_CamZonesPersistentInit_8013DE4C(Thing *g) {
+// Mechanism fields as Mechanism_CamZonesPersistentInit_8013DE4C uses them:
+//   unk8 (watchEntry): spawn entry whose count is compared with threshold
+//   unkA (threshold): count at which the camera zones are made persistent
+// Mechanism fields as Mechanism_CamZonesPersistentInit_8013DE4C uses them:
+//   unk16 (count)
+s32 Mechanism_CamZonesPersistentInit_8013DE4C(Mechanism *g) {
     s32 slot;
     s32 cond;
-    CamZonesPersistentInitEntry *p;
+    Mechanism *p;
 
-    slot = g->watchEntry;
-    p = (CamZonesPersistentInitEntry *)((s8 *)D_800EC410_game.mechanisms + slot * 0x18);
-    cond = p->count < g->threshold;
+    slot = g->unk8;
+    p = (Mechanism *)((s8 *)D_800EC410_game.mechanisms + slot * 0x18);
+    cond = p->unk16 < g->unkA;
     g->state = 0;
 
     if (!cond) {
         g->state = 2;
-        ((s32 (*)(s32, Thing *))Camera_SetAllZonesPersistent_8004BD2C)(slot, g);
+        ((s32 (*)(s32, Mechanism *))Camera_SetAllZonesPersistent_8004BD2C)(slot, g);
     }
 
     return 0;
 }
 
-s32 Mechanism_CamZonesPersistentUpdate_8013DEB4(CamZonesPersistentUpdateActor *p) {
-    UnkB *e;
+// Mechanism fields as Mechanism_CamZonesPersistentUpdate_8013DEB4 uses them:
+//   unk16 (count)
+// Mechanism fields as Mechanism_CamZonesPersistentUpdate_8013DEB4 uses them:
+//   state: 0 waiting, 1 count reached, 2 done
+//   unk8 (watchEntry): spawn entry whose count is compared with threshold
+//   unkA (threshold): count at which the camera zones are made persistent
+s32 Mechanism_CamZonesPersistentUpdate_8013DEB4(Mechanism *p) {
+    Mechanism *e;
 
     switch (p->state) {
     case 0:
-        e = (UnkB *)((u8 *)D_800EC410_game.mechanisms + p->watchEntry * 0x18);
-        if (e->count >= p->threshold) {
+        e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + p->unk8 * 0x18);
+        if (e->unk16 >= p->unkA) {
             if (D_800EC410_game.playerMode == 8) {
                 p->state = 1;
             }
@@ -1211,12 +824,15 @@ s32 Mechanism_CamZonesPersistentUpdate_8013DEB4(CamZonesPersistentUpdateActor *p
     return 0;
 }
 
-s32 Mechanism_SignalMoverInit_8013DF6C(SignalMoverInitActor *g) {
+// Mechanism fields as Mechanism_SignalMoverInit_8013DF6C uses them:
+//   unk8 (watchEntry): spawn entry whose state 2 starts the path
+//   unk16 (sound): loop SE 0xB1 handle (-1 = none)
+s32 Mechanism_SignalMoverInit_8013DF6C(Mechanism *g) {
     RoomObj *obj;
     Mechanism *e;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
-    e = &D_800EC410_game.mechanisms[g->watchEntry];
+    e = &D_800EC410_game.mechanisms[g->unk8];
     if (e->state == 2) {
         g->state = 1;
         obj->flags = (obj->flags & 0xFFF0) | 2;
@@ -1225,12 +841,16 @@ s32 Mechanism_SignalMoverInit_8013DF6C(SignalMoverInitActor *g) {
         obj->flags = (obj->flags & 0xFFF0) | 1;
     }
 
-    g->sound = -1;
-    g->unk06 = 0;
+    g->unk16 = -1;
+    g->unk6 = 0;
     return 0;
 }
 
-s32 Mechanism_SignalMoverUpdate_8013E004(Arg8013E004 *g) {
+// Mechanism fields as Mechanism_SignalMoverUpdate_8013E004 uses them:
+//   unk8 (watchEntry): spawn entry whose state 2 starts the path
+//   unkC (endStep): the path run stops when RoomObj.unk32 reaches endStep * 2
+//   unk16 (sound)
+s32 Mechanism_SignalMoverUpdate_8013E004(Mechanism *g) {
     RoomObj *obj;
     Mechanism *e;
     int state;
@@ -1239,7 +859,7 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Arg8013E004 *g) {
 
     switch (g->state) {
     case 0:
-        e = &D_800EC410_game.mechanisms[g->watchEntry];
+        e = &D_800EC410_game.mechanisms[g->unk8];
         state = e->state;
         if (state == 2) {
             g->state = 1;
@@ -1247,14 +867,14 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Arg8013E004 *g) {
             EventCam_Start_8004D3BC(2);
             g->unk6 = 0;
             D_800EC410_game.freezeFlags = 7;
-            g->sound = Sound_PlayLooped_800879B8(0, 0xB1);
+            g->unk16 = Sound_PlayLooped_800879B8(0, 0xB1);
         }
         break;
     case 1:
-        if (obj->unk32 >= g->endStep * 2) {
+        if (obj->unk32 >= g->unkC * 2) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             g->state = 2;
-            Sound_StopSE_80088144(0xB1, g->sound);
+            Sound_StopSE_80088144(0xB1, g->unk16);
             D_800EC410_game.freezeFlags = 0;
         }
         break;
@@ -1265,7 +885,9 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Arg8013E004 *g) {
     return 0;
 }
 
-s32 Mechanism_AppearOnSignalInit_8013E120(ArgStruct *g) {
+// Mechanism fields as Mechanism_AppearOnSignalInit_8013E120 uses them:
+//   unk8 (watchEntry): spawn entry whose nonzero state shows the object
+s32 Mechanism_AppearOnSignalInit_8013E120(Mechanism *g) {
     RoomObj *obj;
     Mechanism *ent;
     int i;
@@ -1273,7 +895,7 @@ s32 Mechanism_AppearOnSignalInit_8013E120(ArgStruct *g) {
     int k;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
-    ent = &D_800EC410_game.mechanisms[g->watchEntry];
+    ent = &D_800EC410_game.mechanisms[g->unk8];
     if (ent->state != 0) {
         g->state = 1;
 
@@ -1302,7 +924,7 @@ s32 Mechanism_AppearOnSignalInit_8013E120(ArgStruct *g) {
     return 0;
 }
 
-s32 Mechanism_AppearOnSignalUpdate_8013E20C(Arg *g) {
+s32 Mechanism_AppearOnSignalUpdate_8013E20C(Mechanism *g) {
     RoomObj *obj;
     Mechanism *e;
     s32 idx;
@@ -1310,7 +932,7 @@ s32 Mechanism_AppearOnSignalUpdate_8013E20C(Arg *g) {
     obj = D_800EC410_game.roomObjs + g->roomObj;
 
     if (g->state == 0) {
-        e = D_800EC410_game.mechanisms + g->watchEntry;
+        e = D_800EC410_game.mechanisms + g->unk8;
         if (e->state != 0) {
             g->state = 1;
             idx = obj->model;
@@ -1325,29 +947,42 @@ s32 Mechanism_AppearOnSignalUpdate_8013E20C(Arg *g) {
     return 0;
 }
 
-s32 Mechanism_SpinEaseInit_8013E2A8(SpinEaseInitActor *g) {
-    Mechanism *e = &D_800EC410_game.mechanisms[g->watchEntry];
+// Mechanism fields as Mechanism_SpinEaseInit_8013E2A8 uses them:
+//   unk8 (watchEntry): spawn entry whose nonzero state starts the ease
+//   unkA (easeTarget): value both room objects' unk2A are eased to over 30 frames: their spin period (roomobj.h unk2A for spin shapes; seen in the running game, the spin phase wraps at the new value after the ease)
+//   unk12 (loopSE): loop SE 0xB4 handle
+//   unk14 (easeStart0): roomObjs[roomObj].unk2A at room start, the start of the ease
+//   unk16 (easeStart1): roomObjs[roomObj + 1].unk2A at room start, the start of the ease
+s32 Mechanism_SpinEaseInit_8013E2A8(Mechanism *g) {
+    Mechanism *e = &D_800EC410_game.mechanisms[g->unk8];
     RoomObj *obj;
 
     if (e->state != 0) {
         g->state = 2;
         obj = &D_800EC410_game.roomObjs[g->roomObj];
-        obj->unk2A = g->easeTarget;
+        obj->unk2A = g->unkA;
         obj = &D_800EC410_game.roomObjs[g->roomObj + 1];
-        obj->unk2A = g->easeTarget;
+        obj->unk2A = g->unkA;
     } else {
         g->state = 0;
         obj = &D_800EC410_game.roomObjs[g->roomObj];
-        g->easeStart0 = obj->unk2A;
-        g->easeStart1 = D_800EC410_game.roomObjs[g->roomObj + 1].unk2A;
-        g->loopSE = Sound_PlayLooped_800879B8(0, 0xB4);
+        g->unk14 = obj->unk2A;
+        g->unk16 = D_800EC410_game.roomObjs[g->roomObj + 1].unk2A;
+        g->unk12 = Sound_PlayLooped_800879B8(0, 0xB4);
     }
 
     g->unk6 = 0;
     return 0;
 }
 
-s32 Mechanism_SpinEaseUpdate_8013E3A4(StructA *g) {
+// Mechanism fields as Mechanism_SpinEaseUpdate_8013E3A4 uses them:
+//   unk6 (timer): frames into the 30-frame ease
+//   unk8 (watchEntry): spawn entry whose nonzero state starts the ease
+//   unkA (easeTarget): value both room objects' unk2A are eased to over 30 frames: their spin period (roomobj.h unk2A for spin shapes; seen in the running game, the spin phase wraps at the new value after the ease)
+//   unk12 (loopSE): loop SE 0xB4 handle
+//   unk14 (easeStart0): roomObjs[roomObj].unk2A at room start, the start of the ease
+//   unk16 (easeStart1): roomObjs[roomObj + 1].unk2A at room start, the start of the ease
+s32 Mechanism_SpinEaseUpdate_8013E3A4(Mechanism *g) {
     RoomObj *obj;
     Mechanism *e;
     s16 slot;
@@ -1355,78 +990,84 @@ s32 Mechanism_SpinEaseUpdate_8013E3A4(StructA *g) {
     if (g->state != 1) {
         if (g->state < 2) {
             if (g->state == 0) {
-                slot = g->watchEntry;
+                slot = g->unk8;
                 e = D_800EC410_game.mechanisms + slot;
                 if (e->state != 0) {
                     g->state = 1;
-                    g->timer = 0;
+                    g->unk6 = 0;
                 }
 
                 ((void (*)(s32))Mechanism_SpinEaseEffects_801426B0)(slot);
             }
         }
     } else {
-        g->timer++;
-        if (g->timer >= 30) {
+        g->unk6++;
+        if (g->unk6 >= 30) {
             g->state = 2;
-            Sound_StopSE_80088144(0xB4, g->loopSE);
+            Sound_StopSE_80088144(0xB4, g->unk12);
             obj = D_800EC410_game.roomObjs + g->roomObj;
-            obj->unk2A = g->easeTarget;
+            obj->unk2A = g->unkA;
             obj = &D_800EC410_game.roomObjs[g->roomObj + 1];
-            obj->unk2A = g->easeTarget;
+            obj->unk2A = g->unkA;
         } else {
-            Sound_ScaleSEVolume_80087C7C(0xB4, g->loopSE, 30 - g->timer, 30);
+            Sound_ScaleSEVolume_80087C7C(0xB4, g->unk12, 30 - g->unk6, 30);
             obj = D_800EC410_game.roomObjs + g->roomObj;
-            obj->unk2A = g->easeStart0 + (g->easeTarget - g->easeStart0) * g->timer / 30;
+            obj->unk2A = g->unk14 + (g->unkA - g->unk14) * g->unk6 / 30;
             obj = &D_800EC410_game.roomObjs[g->roomObj + 1];
-            obj->unk2A = g->easeStart1 + (g->easeTarget - g->easeStart1) * g->timer / 30;
+            obj->unk2A = g->unk16 + (g->unkA - g->unk16) * g->unk6 / 30;
         }
     }
 
     return 0;
 }
 
-int Mechanism_LinkValueOnSignalInit_8013E59C(LinkValueOnSignalInitTask *task)
+// Mechanism fields as Mechanism_LinkValueOnSignalInit_8013E59C and Mechanism_LinkValueOnSignalUpdate_8013E64C use them:
+//   unk6 (counter)
+//   unk8 (entry)
+//   unkA (value)
+// LinkNode fields as Mechanism_LinkValueOnSignalInit_8013E59C and Mechanism_LinkValueOnSignalUpdate_8013E64C use them:
+//   unk4 (value)
+int Mechanism_LinkValueOnSignalInit_8013E59C(Mechanism *task)
 {
-    Mechanism *entry = &D_800EC410_game.mechanisms[task->entry];
+    Mechanism *entry = &D_800EC410_game.mechanisms[task->unk8];
     RoomObj *object;
-    Link *link;
+    LinkNode *link;
 
     if (entry->state != 0) {
         task->state = 1;
-        object = &D_800EC410_game.roomObjs[task->object];
+        object = &D_800EC410_game.roomObjs[task->roomObj];
         if (object->link >= 0) {
-            link = &((Link *)D_800EC410_game.links)[object->link];
-            if (link->type == 3 && link->code == 90) {
-                link->value = task->value;
+            link = &(D_800EC410_game.links)[object->link];
+            if (link->type == 3 && link->letter == 90) {
+                link->unk4 = task->unkA;
             }
         }
     } else {
         task->state = 0;
     }
 
-    task->counter = 0;
+    task->unk6 = 0;
     return 0;
 }
 
-int Mechanism_LinkValueOnSignalUpdate_8013E64C(LinkValueOnSignalInitTask *task)
+int Mechanism_LinkValueOnSignalUpdate_8013E64C(Mechanism *task)
 {
     u32 base = (u32)(&D_800EC410_game);
     Engine *engine;
-    LinkValueOnSignalUpdateEntry *entry;
+    Mechanism *entry;
     Object *object;
-    Link *link;
+    LinkNode *link;
     engine = (Engine *)(base + 0x8000);
 
     if (task->state == 0) {
-        entry = &engine->entries[task->entry];
+        entry = &engine->entries[task->unk8];
         if (entry->state != 0) {
             task->state = 1;
-            object = &engine->objects[task->object];
+            object = &engine->objects[task->roomObj];
             if (object->link >= 0) {
                 link = &engine->links[object->link];
-                if (link->type == 3 && link->code == 90) {
-                    link->value = task->value;
+                if (link->type == 3 && link->letter == 90) {
+                    link->unk4 = task->unkA;
                 }
             }
         }
@@ -1435,15 +1076,20 @@ int Mechanism_LinkValueOnSignalUpdate_8013E64C(LinkValueOnSignalInitTask *task)
     return 0;
 }
 
-s32 Mechanism_RideSinkInit_8013E704(RideSinkInitActor *g) {
+// Mechanism fields as Mechanism_RideSinkInit_8013E704 uses them:
+//   unk6 (timer): frames before it returns after Spike leaves
+//   unk10 (prevX): room object x last carried (Mechanism_CarryLinked prevPos)
+//   unk12 (prevY): room object y last carried (Mechanism_CarryLinked prevPos)
+//   unk14 (prevZ): room object z last carried (Mechanism_CarryLinked prevPos)
+s32 Mechanism_RideSinkInit_8013E704(Mechanism *g) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + g->roomObj;
     g->state = 0;
-    g->timer = 0;
-    g->prevX = obj->x;
-    g->prevY = obj->y;
-    g->prevZ = obj->z;
+    g->unk6 = 0;
+    g->unk10 = obj->x;
+    g->unk12 = obj->y;
+    g->unk14 = obj->z;
     D_80144630_liftLoopSE = -1;
     obj->baseY = obj->y;
     return 0;
@@ -1451,7 +1097,15 @@ s32 Mechanism_RideSinkInit_8013E704(RideSinkInitActor *g) {
 
 // Lift that sinks (y grows, up to rideLimit) while Spike stands on it or its linked chain is ridden,
 // and rises back to baseY at half returnStep once a 30-frame timer runs below 0 after he leaves (at full returnStep while the watched entry's state is 1). Does nothing while playerMode is 8 or mechanisms[18].state is 1. Shares one loop-SE handle (D_80144630_liftLoopSE) across all instances.
-s32 Mechanism_RideSinkUpdate_8013E774(RideSinkUpdateArg *g) {
+// Mechanism fields as Mechanism_RideSinkUpdate_8013E774 uses them:
+//   unk6 (timer): frames before it returns after Spike leaves
+//   unk8 (linked): linked spawn entry (-1 = none): ridden chain test and carried entry
+//   unkA (rideLimit): largest y offset from baseY while ridden
+//   unkC (returnStep): subtracted from y per frame on the way back (half in state 4)
+//   unkE (rideStep): added to y (and Spike's moveY) per frame while ridden
+//   unk10 (prevPos): room object position last carried (Mechanism_CarryLinked prevPos)
+//   unk16 (watchEntry): spawn entry whose state 1 sends it back to baseY
+s32 Mechanism_RideSinkUpdate_8013E774(Mechanism *g) {
     Mechanism *e;
     RoomObj *obj;
 
@@ -1464,14 +1118,14 @@ s32 Mechanism_RideSinkUpdate_8013E774(RideSinkUpdateArg *g) {
     }
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
-    e = &D_800EC410_game.mechanisms[g->watchEntry];
+    e = &D_800EC410_game.mechanisms[g->unk16];
     if (e->state == 1) {
         g->state = 1;
 
         if (D_80144630_liftLoopSE < 0) {
             D_80144630_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         }
-    } else if (D_800EC2F8_playerFloorObj == g->roomObj || Mechanism_ChainRidden_80094B28(g->linked) != 0) {
+    } else if (D_800EC2F8_playerFloorObj == g->roomObj || Mechanism_ChainRidden_80094B28(g->unk8) != 0) {
         g->state = 2;
 
         if (D_80144630_liftLoopSE < 0) {
@@ -1490,8 +1144,8 @@ s32 Mechanism_RideSinkUpdate_8013E774(RideSinkUpdateArg *g) {
     case 0:
         break;
     case 1:
-        g->timer = 0x1E;
-        obj->y -= g->returnStep;
+        g->unk6 = 0x1E;
+        obj->y -= g->unkC;
         if (obj->y < obj->baseY) {
             obj->y = obj->baseY;
 
@@ -1502,11 +1156,11 @@ s32 Mechanism_RideSinkUpdate_8013E774(RideSinkUpdateArg *g) {
         }
         break;
     case 2:
-        g->timer = 0x1E;
-        D_800EC2A0_player.moveY += g->rideStep;
-        obj->y += g->rideStep;
-        if (obj->baseY + g->rideLimit < obj->y) {
-            obj->y = obj->baseY + g->rideLimit;
+        g->unk6 = 0x1E;
+        D_800EC2A0_player.moveY += g->unkE;
+        obj->y += g->unkE;
+        if (obj->baseY + g->unkA < obj->y) {
+            obj->y = obj->baseY + g->unkA;
 
             if (D_80144630_liftLoopSE >= 0) {
                 Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
@@ -1515,13 +1169,13 @@ s32 Mechanism_RideSinkUpdate_8013E774(RideSinkUpdateArg *g) {
         }
         break;
     case 3:
-        g->timer--;
-        if (g->timer < 0) {
+        g->unk6--;
+        if (g->unk6 < 0) {
             g->state = 4;
         }
         break;
     case 4:
-        obj->y -= g->returnStep / 2;
+        obj->y -= g->unkC / 2;
         if (obj->y < obj->baseY) {
             obj->y = obj->baseY;
 
@@ -1541,14 +1195,18 @@ s32 Mechanism_RideSinkUpdate_8013E774(RideSinkUpdateArg *g) {
         D_800B4E24_roomModels[obj->model].posY = obj->y;
     }
 
-    if (g->linked >= 0) {
-        Mechanism_CarryLinked_80094C4C(g->linked, obj, g->prevPos);
+    if (g->unk8 >= 0) {
+        Mechanism_CarryLinked_80094C4C(g->unk8, obj, &g->unk10);
     }
 
     return 0;
 }
 
-s32 Mechanism_PathAppearInit_8013EA44(Arg8013EA44 *g) {
+// Mechanism fields as Mechanism_PathAppearInit_8013EA44 uses them:
+//   unkA (watchEntry): spawn entry whose state 1 starts the object (< 0 = none)
+//   unkC (endStep): step count at which the path run stops (Init fast-forwards to it with Mechanism_PathSkipNode)
+//   unkE (useSE): > 0: loop SE 0xB1 while it runs, plus SE 0x9B when it starts and when it stops (Update)
+s32 Mechanism_PathAppearInit_8013EA44(Mechanism *g) {
     SVECTOR scale;
     RoomObj *obj;
     Mechanism *e;
@@ -1563,7 +1221,7 @@ s32 Mechanism_PathAppearInit_8013EA44(Arg8013EA44 *g) {
         D_800B4E24_roomModels[idx].areaMask = 0;
     }
 
-    slot = g->watchEntry;
+    slot = g->unkA;
     g->unk6 = 0;
 
     if (slot < 0) {
@@ -1584,7 +1242,7 @@ s32 Mechanism_PathAppearInit_8013EA44(Arg8013EA44 *g) {
     g->state = 3;
     // tested at the top on every pass (a plain while loop gets rotated); needed for the byte match
     while (1) {
-        if (obj->unk32 >= g->endStep) {
+        if (obj->unk32 >= g->unkC) {
             break;
         }
 
@@ -1604,7 +1262,13 @@ fail:
     return 0;
 }
 
-s32 Mechanism_PathAppearUpdate_8013EB94(Obj8013EB94 *g) {
+// Mechanism fields as Mechanism_PathAppearUpdate_8013EB94 uses them:
+//   unk6 (timer): frames since the signal; appears at 11
+//   unkA (watchEntry): spawn entry whose state 1 starts the object (< 0 = none)
+//   unkC (endStep): step count at which the path run stops (Init fast-forwards to it with Mechanism_PathSkipNode)
+//   unkE (useSE): > 0: loop SE 0xB1 while it runs, plus SE 0x9B when it starts and when it stops
+//   unk14 (loopSE): loop SE 0xB1 handle
+s32 Mechanism_PathAppearUpdate_8013EB94(Mechanism *g) {
     RoomObj *obj;
     Mechanism *e;
     s32 state;
@@ -1614,18 +1278,18 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Obj8013EB94 *g) {
 
     switch (g->state) {
     case 0:
-        if (g->watchEntry >= 0) {
-            e = &D_800EC410_game.mechanisms[g->watchEntry];
+        if (g->unkA >= 0) {
+            e = &D_800EC410_game.mechanisms[g->unkA];
             state = e->state;
             if (state == 1) {
                 g->state = state;
-                g->timer = 0;
+                g->unk6 = 0;
             }
         }
         break;
     case 1:
-        g->timer = g->timer + 1;
-        if (g->timer >= 0xB) {
+        g->unk6 = g->unk6 + 1;
+        if (g->unk6 >= 0xB) {
             idx = obj->model;
             if (idx >= 0) {
                 D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
@@ -1634,19 +1298,19 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Obj8013EB94 *g) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             g->state = 2;
 
-            if (g->useSE > 0) {
-                g->loopSE = Sound_PlayLooped_800879B8(0, 0xB1);
+            if (g->unkE > 0) {
+                g->unk14 = Sound_PlayLooped_800879B8(0, 0xB1);
                 Sound_PlaySE_800878D0(0x9B);
             }
         }
         break;
     case 2:
-        if (obj->unk32 >= g->endStep) {
+        if (obj->unk32 >= g->unkC) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             g->state = 3;
 
-            if (g->useSE > 0) {
-                Sound_StopSE_80088144(0xB1, g->loopSE);
+            if (g->unkE > 0) {
+                Sound_StopSE_80088144(0xB1, g->unk14);
                 Sound_PlaySE_800878D0(0x9B);
             }
         }
@@ -1656,31 +1320,33 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Obj8013EB94 *g) {
     return 0;
 }
 
+// PathNode fields as Mechanism_PathSkipNode_8013ED24 uses them:
+//   unk6: with unk8/unkA: copied into RoomObj.sizeX/Y/Z here; RoomObjKind08_PathStep_80089E4C (room_obj.c) copies them to sizeX/Y/Z for kind 12 but reads them as rotations in degrees*100 for kind 8 and as scale numerators for the other kinds, so the role depends on the kind
 s32 Mechanism_PathSkipNode_8013ED24(RoomObj *obj) {
-    Frame *frame;
+    PathNode *frame;
     s16 next;
 
     if (obj->unk22 < 0) {
         return 0;
     }
 
-    frame = &((Frame *)D_800EC410_game.pathNodes)[obj->unk22];
+    frame = &(D_800EC410_game.pathNodes)[obj->unk22];
     obj->sizeX = frame->unk6;
     obj->sizeY = frame->unk8;
     obj->sizeZ = frame->unkA;
-    next = ((Frame *)D_800EC410_game.pathNodes)[obj->unk22].next;
+    next = (D_800EC410_game.pathNodes)[obj->unk22].next;
     obj->unk32 = obj->unk32 + 1;
     obj->unk22 = next;
     return 0;
 }
 
-s32 Mechanism_TriggerOnCountInit_8013EDA0(Arg8013D08C *g) {
+s32 Mechanism_TriggerOnCountInit_8013EDA0(Mechanism *g) {
     Mechanism *e;
 
-    e = D_800EC410_game.mechanisms + g->watchEntry;
-    if (e->unk16 > g->threshold) {
-        Mechanism_Trigger_8008FD10(g->target1, g);
-        Mechanism_Trigger_8008FD10(g->target2, g);
+    e = D_800EC410_game.mechanisms + g->unk8;
+    if (e->unk16 > g->unkA) {
+        Mechanism_Trigger_8008FD10(g->unkE, g);
+        Mechanism_Trigger_8008FD10(g->unk10, g);
         g->state = 2;
     } else {
         g->state = 0;
@@ -1689,7 +1355,7 @@ s32 Mechanism_TriggerOnCountInit_8013EDA0(Arg8013D08C *g) {
     return 0;
 }
 
-s32 Mechanism_TriggerOnCountUpdate_8013EE2C(Arg8013D08C *g) {
+s32 Mechanism_TriggerOnCountUpdate_8013EE2C(Mechanism *g) {
     s16 t;
 
     t = g->state;
@@ -1698,8 +1364,8 @@ s32 Mechanism_TriggerOnCountUpdate_8013EE2C(Arg8013D08C *g) {
             if (t == 0) {
                 Mechanism *e;
 
-                e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + g->watchEntry * sizeof(Mechanism));
-                if (e->unk16 > g->threshold) {
+                e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + g->unk8 * sizeof(Mechanism));
+                if (e->unk16 > g->unkA) {
                     if (D_800EC410_game.playerMode == 8) {
                         g->state = 1;
                     }
@@ -1708,11 +1374,11 @@ s32 Mechanism_TriggerOnCountUpdate_8013EE2C(Arg8013D08C *g) {
         }
     } else {
         if (D_800EC410_game.playerMode == 0) {
-            Mechanism_Trigger_8008FD10(g->target1, g);
-            Mechanism_Trigger_8008FD10(g->target2, g);
+            Mechanism_Trigger_8008FD10(g->unkE, g);
+            Mechanism_Trigger_8008FD10(g->unk10, g);
 
-            if (g->eventCam > 0) {
-                EventCam_Start_8004D3BC(g->eventCam - 1);
+            if (g->unkC > 0) {
+                EventCam_Start_8004D3BC(g->unkC - 1);
                 D_800EC410_game.freezeFlags = 7;
             }
 
@@ -1723,11 +1389,13 @@ s32 Mechanism_TriggerOnCountUpdate_8013EE2C(Arg8013D08C *g) {
     return 0;
 }
 
-s32 Mechanism_CamOnTriggerInit_8013EF2C(CamOnTriggerInitObj *g) {
+// Mechanism fields as Mechanism_CamOnTriggerInit_8013EF2C uses them:
+//   unk8 (watchEntry): spawn entry whose state 1 starts event camera 3
+s32 Mechanism_CamOnTriggerInit_8013EF2C(Mechanism *g) {
     Mechanism *e;
     s32 state;
 
-    e = D_800EC410_game.mechanisms + g->watchEntry;
+    e = D_800EC410_game.mechanisms + g->unk8;
     state = e->state;
     if (state == 1) {
         g->state = state;
@@ -1738,12 +1406,12 @@ s32 Mechanism_CamOnTriggerInit_8013EF2C(CamOnTriggerInitObj *g) {
     return 0;
 }
 
-s32 Mechanism_CamOnTriggerUpdate_8013EF7C(Arg *g) {
+s32 Mechanism_CamOnTriggerUpdate_8013EF7C(Mechanism *g) {
     s32 state;
     Mechanism *e;
 
     if (g->state == 0) {
-        e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + g->watchEntry * sizeof(Mechanism));
+        e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + g->unk8 * sizeof(Mechanism));
         state = e->state;
         if (state == 1) {
             g->state = state;
@@ -1792,7 +1460,7 @@ void TVTower_TankFirstPersonSprite_8013F058(void) {
     D_800EC410_game.prim = p + 1;
 }
 
-void TVTower_TankCamFollow_8013F148(TankCamFollowEntity *a) {
+void TVTower_TankCamFollow_8013F148(CameraActor *a) {
     SVECTOR vec;
     MATRIX mtx;
     Spad *sp = (Spad *)0x1F800000;
@@ -1810,7 +1478,7 @@ void TVTower_TankCamFollow_8013F148(TankCamFollowEntity *a) {
     }
 
     d = a->yawDiff + 0x1000;
-    a->yaw = (a->facing + d) % 0x1000;
+    a->yaw = (a->behindYaw + d) % 0x1000;
     a->swingTimer = 0;
     a->recenterTimer = 0;
     Matrix_FromDirYAxis_80014AA4((SVECTOR *)D_800EC300_playerDir, (SVECTOR *)(D_800EC300_playerDir + sizeof(SVECTOR)), (s32)&mtx, 0);
@@ -1829,7 +1497,7 @@ void TVTower_TankCamFollow_8013F148(TankCamFollowEntity *a) {
     sp->eyeTargetZ = sp->atTargetZ + ((rsin(a->yaw) * a->dist) >> 12);
     Camera_EaseAt_80047578((s32)a, 2, 8, 2);
     Camera_EaseEye_80047484((s32)a, 2, 4, 2);
-    a->eyeY += a->inputEyeY;
+    a->eye.vy += (u16)a->inputEyeY;
     Camera_KeepEyeAboveGround_80048F8C(a);
     a->prevYaw = a->yaw;
 }
@@ -1862,7 +1530,7 @@ void ZakoAI_Type42_InitPart_8013F4B0(Zako *z, UnkD80144690 *part, s32 model) {
     Zako_GetAnimTable_800520C8(part, model);
     part->animFrame = 0;
     *(s16 *)&part->dir.b[6] = 3;
-    part->dir = *(UnkBytes8 *)&z->dir;
+    part->dir = *(Bytes8 *)&z->dir;
     part->posX = z->posX;
     part->posY = z->posY;
     part->posZ = z->posZ;
@@ -1998,7 +1666,7 @@ void ZakoAI_Type42_UpdateShots_8013FB40(void) {
     Zako *owner;
     s32 i;
     s32 res;
-    ShotTarget *g = &D_801447E0_type42ShellModel;
+    ShotModel *g = &D_801447E0_type42ShellModel;
 
     for (i = 3; i >= 0; i--) {
         p = &D_80144640_type42Shots[i];
@@ -2132,7 +1800,7 @@ void ZakoAI_Type42_DrawAnimPart_801400A4(Zako *z) {
         p->posX = z->posX;
         p->posY = z->posY;
         p->posZ = z->posZ;
-        p->dir = *(Blk8 *)&z->dir;
+        p->dir = *(Bytes8 *)&z->dir;
         old = p->animFrame;
         nw = old + 1;
         p->animFrame = nw;
@@ -2150,13 +1818,13 @@ void ZakoAI_Type42_DrawAnimPart_801400A4(Zako *z) {
 }
 
 // Called through a cast where the bytes need it: calls that pass no arguments.
-s32 ZakoAI_Type42_CheckValidHit_8014018C(Type42CheckValidHitEntity *z) {
+s32 ZakoAI_Type42_CheckValidHit_8014018C(Zako *z) {
     if (((z->contact >> 0x1C) == 0xB) && (Player_WithinXZ_80057114(z->posX, z->posZ, 0x1200) != 0)) {
         if ((Collision_GetShape_800721D0((u16)z->contact & 0xFFF)->unk24 & 0xFF00) == 0x800) {
             return 1;
         }
 
-        Obj_PlaySE_80055424((Zako *)z, 0x67);
+        Obj_PlaySE_80055424(z, 0x67);
         return 0;
     }
 
@@ -2183,18 +1851,20 @@ void ZakoAI_Type42_HandleSignal_8014020C(Zako *z) {
     }
 }
 
+// SVECTOR fields as ZakoAI_Type42_TakeHit_80140298 uses them:
+//   pad (w)
 s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
-    Vec3u sp18;
-    Vec3u pos;
+    SVECTOR sp18;
+    SVECTOR pos;
     s32 life;
     s32 left;
 
     // CheckValidHit takes the zako; self reaches it through a0
     if ((self->state != 5) && (self->state != 2) && (((s32 (*)(void))ZakoAI_Type42_CheckValidHit_8014018C)() != 0)) {
         memset(&pos, 0, 8);
-        pos.x = self->posX;
-        pos.y = self->posY;
-        pos.z = self->posZ;
+        pos.vx = self->posX;
+        pos.vy = self->posY;
+        pos.vz = self->posZ;
         sp18 = pos;
         Effect_Spawn_80069918(5, (short *)&sp18);
         Effect_Spawn_80069918(0x108, (short *)&sp18);
@@ -2444,11 +2114,11 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
 // ---- Zako type 0x48 -------------------------------------------------------
 
 void ZakoAI_Type48_CheckHit_80140DAC(Zako *z) {
-    EntityB *shape;
+    CollisionShape *shape;
 
     if ((z->contact >> 28) == 0xB) {
-        shape = (EntityB *)Collision_GetShape_800721D0(((u16) z->contact) & 0xFFF);
-        if ((shape->unk24 & 0xFF00) == 0x800) {
+        shape = (CollisionShape *)Collision_GetShape_800721D0(((u16) z->contact) & 0xFFF);
+        if ((shape->attack & 0xFF00) == 0x800) {
             z->prevAnim = z->anim;
             z->anim = z->hitAnim;
             z->animFrame = z->animTable[z->anim].start;
@@ -2458,7 +2128,7 @@ void ZakoAI_Type48_CheckHit_80140DAC(Zako *z) {
         }
 
         Obj_PlaySE_80055424(z, 0x67);
-        Zako_SpawnDeflectSparks_8005746C(z, (shape->x - z->posX), (z->posY - shape->y), (shape->z - z->posZ));
+        Zako_SpawnDeflectSparks_8005746C(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
     }
 }
 
@@ -2522,7 +2192,7 @@ void ZakoAI_Type06_SetFlashModel_8014102C(Zako *z, s32 flash) {
     }
 }
 
-void ZakoAI_Type06_ShootAtPlayer_8014105C(Type06ShootAtPlayerThing *z, s32 yOfs, s32 fwd) {
+void ZakoAI_Type06_ShootAtPlayer_8014105C(Zako *z, s32 yOfs, s32 fwd) {
     SVECTOR pos;
     SVECTOR dir;
     SVECTOR *p;
@@ -2536,24 +2206,24 @@ void ZakoAI_Type06_ShootAtPlayer_8014105C(Type06ShootAtPlayerThing *z, s32 yOfs,
         speed = D_800E78AC_zakoValue2;
     }
 
-    dir.vx = D_800EC2A0_player.posX - z->posX;
+    dir.vx = D_800EC2A0_player.posX - *(u16 *)&z->posX;
     p = &dir;
-    dir.vy = yOfs + (D_800EC2A0_player.posY - (z->posY + 0x80));
-    dir.vz = D_800EC2A0_player.posZ - z->posZ;
+    dir.vy = yOfs + (D_800EC2A0_player.posY - (*(u16 *)&z->posY + 0x80));
+    dir.vz = D_800EC2A0_player.posZ - *(u16 *)&z->posZ;
     VectorNormalSS(p, p);
     dir.vx = dir.vx / speed;
     dir.vy = dir.vy / speed;
     dir.vz = dir.vz / speed;
-    dx = z->dirX * (s16)fwd;
-    dz = z->dirZ * (s16)fwd;
-    pos.vx = z->posX + (dx >> 12);
-    pos.vy = z->posY - yOfs;
-    pos.vz = z->posZ + (dz >> 12);
+    dx = z->dir.vx * (s16)fwd;
+    dz = z->dir.vz * (s16)fwd;
+    pos.vx = *(u16 *)&z->posX + (dx >> 12);
+    pos.vy = *(u16 *)&z->posY - yOfs;
+    pos.vz = *(u16 *)&z->posZ + (dz >> 12);
     EnemyShot_Spawn_80059324(&pos, z, 2, p);
 }
 
 void ZakoAI_Type06_Fire_80141214(Zako *z) {
-    ZakoAI_Type06_ShootAtPlayer_8014105C((Type06ShootAtPlayerThing *)z, 0, 0);
+    ZakoAI_Type06_ShootAtPlayer_8014105C(z, 0, 0);
     Obj_PlaySE_80055424(z, 0xA0);
 }
 
@@ -2581,7 +2251,7 @@ s32 ZakoAI_Type06_CheckPlayerLeft_801412BC(Zako *z) {
 
 // ZAKO type 6 (level 22 only): follows its path; at each path point it stops, turns toward Spike, sweeps its heading back and forth and turns to the next point (states 2/4/5/6). Only while stopped, if Spike is within searchRadius of its home (SE 0x9E), it turns to him, flashes between models 6 and 0xC for 30 frames and fires one EnemyShot_Spawn kind-2 shot (SE 0xA0).
 void ZakoAI_Type06_Update_801412FC(Zako *self) {
-    Point *p;
+    SVECTOR *p;
     s16 d;
 
     if (((self->flags.w >> 3) & 1) == 0) {
@@ -2643,8 +2313,8 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
         if (self->orbitAngle > 0x1000) {
             self->orbitAngle = self->orbitAngle % 0x1000;
             self->state = 6;
-            p = &((Point *)self->path)[self->pathIdx];
-            Obj_TurnToward_8005687C(self, p->x - self->posX, p->z - self->posZ, 0, self->turnSpeed);
+            p = &((SVECTOR *)self->path)[self->pathIdx];
+            Obj_TurnToward_8005687C(self, (u16)p->vx - self->posX, (u16)p->vz - self->posZ, 0, self->turnSpeed);
         } else {
             d = (((rsin(self->orbitAngle) << 10) >> 12) + 0x1000) % 0x1000;
             self->heading = (self->turnStep + d + 0x1000) % 0x1000;
@@ -2993,9 +2663,9 @@ void TVTower_AddShards_80142080(u16 *pos, s32 count) {
 // ---- Mechanisms -----------------------------------------------------------
 
 s32 Mechanism_ShellShardsUpdate_80142200(void) {
-    Scratch *sp = (Scratch *)0x1F800000;
+    DebrisScratch *sp = (DebrisScratch *)0x1F800000;
     Particle *p;
-    PacketCursor prim;
+    DebrisPacket prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -3077,7 +2747,7 @@ s32 Mechanism_ShellShardsUpdate_80142200(void) {
                 setlen(prim.polyG3, 1);
                 prim.tpage->code[0] = 0xE1000220;
                 addPrim(&ot[sp->otz], prim.polyG3);
-                prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+                prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
             }
         }
     }

@@ -17,18 +17,16 @@
 #include "inline_n.h"
 #include "ottag.h"
 #include "libgpu.h"
+#include "collision.h"
+#include "debris.h"
+#include "effect.h"
+#include "roommodel.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
-
-typedef struct Header {
-    s32 unk0;
-    s32 unk4;
-    s32 spawnsOfs;                      // .ZED header +8: file offset of the spawn entries
-} Header;
 
 typedef struct Elem {
     s32 pad[6];
@@ -41,15 +39,8 @@ typedef struct Obj {
     void *animData;                     // object header animData (player.h 0x18): the data after the anim table
 } Obj;
 
-typedef struct Model {
-    u8 pad0[8];
-    u16 colourCount;                    // colour count (Model_BindAuto Hdr.colourCount)
-    u16 unkA;
-    u32 colours[1];                     // CVECTOR colour words after the header (+0xC), lit by the GTE
-} Model;
-
 typedef struct Actor {
-    Model *model;                       // model header (object header +0x00)
+    ModelHdr *model;                       // model header (object header +0x00)
     s32 unk4;
     s32 prims;                          // polygon list passed to Model_EmitPrims
 } Actor;
@@ -64,66 +55,12 @@ typedef struct Scratch {
     u8 emitFlags;                       // scratchpad draw block +0x3F4 (6 here, as Model_DrawWithClut)
 } Scratch;
 
-typedef struct AddAttackShapeObj {
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 moveX;                          // CollisionShape.moveX (not used here)
-    s32 moveY;                          // CollisionShape.moveY (not used here)
-    s32 moveZ;                          // CollisionShape.moveZ (not used here)
-    s32 unk18;
-    s32 unk1C;
-    s16 radius;                         // CollisionShape.radius (the radius parameter)
-    s16 height;                         // CollisionShape.height (not written here)
-    s16 unk24;
-    s16 flags;                          // CollisionShape.flags (the collFlags parameter)
-} AddAttackShapeObj;
-
 typedef struct Emitter {
-    AddAttackShapeObj *obj;
+    CollisionShape *obj;
     s16 x;
     s16 y;
     s16 z;
 } Emitter;
-
-typedef struct SparkSrc {
-    u16 x;
-    u16 y;
-    u16 z;
-} SparkSrc;
-
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 c1;
-    u32 xy1;
-    u32 c2;
-    u32 xy2;
-} PolyG3;
-
-typedef struct {
-    SVECTOR v[3];
-    u8 pad[8];
-} Tri;
-
-typedef struct {
-    MATRIX m;
-    MATRIX base;
-    SVECTOR rot;
-    Tri tri[4];
-    u32 sxy[3];
-    s32 otz;
-} UpdateDebrisScratch;
-
-typedef struct Src {
-    u16 type;                           // ZakoSpawn.type (0xC8 = the boss)
-    s16 x;                              // ZakoSpawn.x: spawn position
-    s16 y;                              // ZakoSpawn.y
-    s16 z;                              // ZakoSpawn.z
-    s32 spawnsOfs;                      // .ZED header +8: file offset of the spawn entries; read only through hdr (Src doubles as the header view); in a spawn entry this offset is ZakoSpawn.searchRadius, unused here
-    u8 padC[0x14];
-} Src;
 
 typedef struct SpawnStreaks8Actor {
     char pad[0x74];
@@ -137,18 +74,6 @@ typedef struct {
     u32 wh;
 } MY_TILE;
 
-typedef struct Entity {
-    u16 x;
-    u16 y;
-    u16 z;
-} Entity;
-
-typedef struct Vec3s {
-    u16 x;
-    u16 y;
-    u16 z;
-} Vec3s;
-
 typedef struct {
     OtTag tag;
     u32 tpage;
@@ -157,10 +82,6 @@ typedef struct {
     u32 c1;
     u32 xy1;
 } LineG2T;
-
-typedef struct {
-    u8 data[0x4078];
-} Buffer;
 
 typedef struct Tbl {
     s16 f0;
@@ -186,18 +107,6 @@ typedef struct Cam {
     s16 py;
     s16 pz;
 } Cam;
-
-typedef struct Rect {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} Rect;
-
-typedef struct {
-    u8 pad[0x24];
-    s16 unk24;
-} Hit;
 
 extern u8 *D_80143D50_actorModels[];
 extern ZakoAnimBlock *D_80143D60_actorAnims[];
@@ -225,12 +134,8 @@ extern TVBossGroundWave D_80144570_groundWaves[];
 extern Tbl D_80143AA4_groundWaveParams[];
 extern TVBossBomb D_80144598_bomb[];
 extern u8 D_800B1CB4_ringTemplates[];
-// A ring template (0x54 bytes; Effect_SpawnRings_800702E4).
-typedef struct {
-    u8 pad[0x54];
-} RingTemplate;
 
-extern RingTemplate D_801439F4_bombBlastRings[];
+extern RingEffect D_801439F4_bombBlastRings[];
 extern Q D_80143260_bombScale;
 extern TVBossDrone D_80143AF0_drones[];
 extern u8 D_801438A4_droneBurstRing[];
@@ -241,13 +146,13 @@ extern u8 D_80143F05_itemDropped;
 extern u8 D_80143850_frontRing[];
 extern SVECTOR D_80143AC4_divePoints[];
 extern u8 D_80143754_shakeRing[];
-extern RingTemplate D_801437A8_explodeRings[];
+extern RingEffect D_801437A8_explodeRings[];
 extern u8 D_8014394C_chargeRings[];
 extern u8 D_801438F8_groundWaveRing[];
 
 extern void Model_BindAuto_80015BC0(Obj *, void *);
 extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
-extern AddAttackShapeObj *Collision_AllocShape_80072280(void);
+extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, VECTOR *, TVBossDrone *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
@@ -287,7 +192,7 @@ extern void Slingshot_AimMarker_8004AF98(void *);
 extern void Camera_EaseAt_80047578(void *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(void *, s32, s32, s32);
 extern void Camera_AddShift_80047740(s32, s32, s32);
-extern Hit *Collision_GetShape_800721D0(s32);
+extern CollisionShape *Collision_GetShape_800721D0(s32);
 extern void Effect_Explosion_8006B450(s16, s16, s16);
 extern void Camera_EndSlingshotAim_8004B530(void);
 extern u32 SquareRoot0(s32);
@@ -302,15 +207,8 @@ void TVTower_Boss_StartTakeoff_8014097C(TVBossActor *self);
 
 // ---- Models and attack shapes ---------------------------------------------
 
-// A packet cursor: one packet after another, of several kinds.
-typedef union {
-    u8 *b;
-    DR_TPAGE *tpage;
-    PolyG3 *polyG3;
-} PacketCursor;
-
 void TVTower_BindActorModel_8013D1F0(s32 idx, Obj *obj, void **animOut) {
-    Header *h;
+    ZedHeader *h;
     Elem *e;
     ZakoAnimBlock *p;
     AnimRange *q;
@@ -327,6 +225,9 @@ void TVTower_BindActorModel_8013D1F0(s32 idx, Obj *obj, void **animOut) {
     Model_BindAuto_80015BC0(obj, D_80143D50_actorModels[idx]);
 }
 
+// ModelHdr fields as TVTower_EmitModelTinted_8013D290 uses them:
+//   colourCount: colour count (Model_BindAuto Hdr.colourCount)
+//   colours: CVECTOR colour words after the header (+0xC), lit by the GTE
 void TVTower_EmitModelTinted_8013D290(s32 *ot, s32 *verts, Actor *actor, s32 tint) {
     Scratch *sp = (Scratch *)0x1F800000;
     s32 temp = actor->prims;
@@ -368,7 +269,7 @@ void TVTower_EmitModelTinted_8013D290(s32 *ot, s32 *verts, Actor *actor, s32 tin
 void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 owner, s32 radius, s16 hitWord, s16 collFlags) {
     s32 dx;
     s32 dz;
-    AddAttackShapeObj *obj;
+    CollisionShape *obj;
 
     dx = D_800EC2A0_player.posX - em->x;
     dz = D_800EC2A0_player.posZ - em->z;
@@ -384,7 +285,7 @@ void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 owner, s32 radius, s16 hit
         em->obj->y = em->y;
         em->obj->z = em->z;
         em->obj->radius = radius;
-        em->obj->unk24 = hitWord | 1;
+        em->obj->attack = hitWord | 1;
         em->obj->flags = collFlags;
         Collision_Set_80071EA4(7, (VECTOR *)em->obj, (TVBossDrone *)owner);
     }
@@ -404,7 +305,7 @@ void TVTower_ClearDebris_8013D52C(void) {
     }
 }
 
-void TVTower_SpawnDebris_8013D554(SparkSrc *src) {
+void TVTower_SpawnDebris_8013D554(Vec3u *src) {
     s32 i;
     u16 x;
     u16 y;
@@ -426,9 +327,9 @@ void TVTower_SpawnDebris_8013D554(SparkSrc *src) {
 }
 
 void TVTower_UpdateDebris_8013D6BC(void) {
-    UpdateDebrisScratch *sp = (UpdateDebrisScratch *)0x1F800000;
+    DebrisScratch *sp = (DebrisScratch *)0x1F800000;
     TVBossDebris *p;
-    PacketCursor prim;
+    DebrisPacket prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -514,7 +415,7 @@ void TVTower_UpdateDebris_8013D6BC(void) {
     setlen(prim.polyG3, 1);
     prim.tpage->code[0] = 0xE1000200;
     addPrim(ot, prim.polyG3);
-    prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+    prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
     D_800EC410_game.prim = prim.polyG3;
 }
 
@@ -588,8 +489,8 @@ void TVTower_LoopSEBStop_8013DC38(s32 sound) {
 
 void TVTower_Boss_Init_8013DC68(void) {
     TVBossCtl *st;
-    Src *hdr;
-    Src *src;
+    ZedHeader *hdr;
+    ZakoSpawn *src;
     TVBossActor *o;
     s32 i;
 
@@ -805,8 +706,8 @@ void TVTower_ScreenTint_8013E464(u32 color) {
     D_800EC410_game.prim = p;
 }
 
-void TVTower_Boss_StartChargeEffect_8013E53C(Entity *pos, s32 color) {
-    Vec3s d;
+void TVTower_Boss_StartChargeEffect_8013E53C(Vec3u *pos, s32 color) {
+    Vec3u d;
     TVBossStreak *p;
     s32 i;
     s32 life;
@@ -1740,9 +1641,9 @@ void TVTower_Boss_StartRetreat_80140A18(TVBossActor *self) {
 
 // Called through a cast where the bytes need it: calls that pass 1 argument.
 void TVTower_Boss_RingEffects_80140A90(TVBossActor *ent, int arg1, int arg2) {
-    Rect dir;
-    Rect sp20;
-    Rect pos;
+    RECT dir;
+    RECT sp20;
+    RECT pos;
 
     memset(&sp20, 0, 8);
     sp20.x = ent->dir.vx;
@@ -1759,8 +1660,8 @@ void TVTower_Boss_RingEffects_80140A90(TVBossActor *ent, int arg1, int arg2) {
     }
 
     Effect_SpawnRings_800702E4((SVECTOR *)&sp20, D_80143850_frontRing, 1, 0, (SVECTOR *)&dir);
-    ((void (*)(Rect *))TVTower_SpawnStreaks8_8013DE24)(&sp20);
-    ((void (*)(Rect *))TVTower_SpawnStreaks8_8013DE24)(&sp20);
+    ((void (*)(RECT *))TVTower_SpawnStreaks8_8013DE24)(&sp20);
+    ((void (*)(RECT *))TVTower_SpawnStreaks8_8013DE24)(&sp20);
     Sound_PlaySE_800878D0(0x27);
     Sound_PlaySE_800878D0(0x28);
 }
@@ -1811,7 +1712,7 @@ void TVTower_Boss_Update_80140D60(void) {
     SVECTOR v68;
     TVBossActor *o;
     SVECTOR *sc;
-    Hit *h;
+    CollisionShape *h;
     TVBossCtl *e;
     Player *pl;
     SVECTOR *tp;
@@ -1860,7 +1761,7 @@ void TVTower_Boss_Update_80140D60(void) {
         v18.vz = o->posZ + o->dir.vz / 4;
 
         if ((o->animIdx == 1 || o->animIdx == 8 || o->animIdx == 3 || o->animIdx == 6)
-            && (h->unk24 & 0xFF00) != 0xD00 && (h->unk24 & 0xFF00) != 0xF00) {
+            && (h->attack & 0xFF00) != 0xD00 && (h->attack & 0xFF00) != 0xF00) {
             if (o->posY >= -0x11FF) {
                 v18.vy = o->posY - 0x200;
             } else {
@@ -1868,7 +1769,7 @@ void TVTower_Boss_Update_80140D60(void) {
             }
 
             Effect_Explosion_8006B450(v18.vx, v18.vy, v18.vz);
-            TVTower_SpawnDebris_8013D554((SparkSrc *)&v18);
+            TVTower_SpawnDebris_8013D554((Vec3u *)&v18);
             Camera_Shake_80048A20(1);
             memset(&v28, 0, 8);
             v28.vx = D_800EC2A0_player.dir.vx;
@@ -2019,7 +1920,7 @@ void TVTower_Boss_Update_80140D60(void) {
             v30.vx = o->posX;
             v30.vz = o->posZ;
             v28 = v30;
-            TVTower_SpawnDebris_8013D554((SparkSrc *)&v28);
+            TVTower_SpawnDebris_8013D554((Vec3u *)&v28);
             Effect_SpawnGlow_8006EDD8(&v28, 0, 0xBB8, 5);
             Effect_SpawnRings_800702E4(&v28, D_801437A8_explodeRings, 3, 0, 0);
             v28.vy = -0x1040;
@@ -2153,7 +2054,7 @@ void TVTower_Boss_Update_80140D60(void) {
                 e2->timer = 0x12C;
                 e2->itemDropped = 0;
                 v48.vz = o->posZ + o->dir.vz / 3;
-                TVTower_Boss_StartChargeEffect_8013E53C((Entity *)&v48, e2->attack);
+                TVTower_Boss_StartChargeEffect_8013E53C((Vec3u *)&v48, e2->attack);
                 Sound_PlaySE_800878D0(0x8E);
                 Sound_PlaySE_800878D0(0x80);
                 Effect_SpawnRings_800702E4(&v48, D_8014394C_chargeRings + e2->attack * 0x54, 3, 6, &o->dir);

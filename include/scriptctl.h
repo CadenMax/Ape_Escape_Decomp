@@ -49,4 +49,36 @@ typedef struct ScriptCtl {
     s32 counter;            // 0x5C frame counter for ops 0x340 / 0x380
 } ScriptCtl;
 
+// One of the scripted screens' five animated models (0x88 bytes): D_80139BD0_models (results), D_8013B730_models
+// (briefing), D_80138D40_models (new gadget). The head is a model object's (the Zako layout, include/zako.h);
+// *_UpdateModels advances the animation and runs the facing / position lerps the script ops start.
+typedef struct ScriptModel {
+    struct ModelHdr *model; // 0x00 model header
+    u8 pad04[0x10];
+    s32 boneMats;           // 0x14 MATRIX * per bone
+    u32 *animData;          // 0x18 animation data (after the anim table)
+    u8 pad1C[8];
+    s32 posX;               // 0x24 position
+    s32 posY;               // 0x28
+    s32 posZ;               // 0x2C
+    u8 pad30[0x2C];
+    u16 animFrame;          // 0x5C current animation frame
+    s16 anim;               // 0x5E current animation (index into anims)
+    s16 dirX;               // 0x60 facing direction
+    s16 dirY;               // 0x62
+    s16 dirZ;               // 0x64
+    u8 pad66[0xA];
+    s16 loopAnim;           // 0x70 animation started when the current one passes its end; -1 holds the last frame
+    u16 flags;              // 0x72 bit 0 = active (updated and drawn), bit 1 = drawn half solid / half wireframe
+    struct AnimRange *anims; // 0x74 {start, end} per animation
+    s16 dirToX;             // 0x78 facing lerp destination
+    s16 dirToY;             // 0x7A
+    s16 dirToZ;             // 0x7C
+    s16 dirSteps;           // 0x7E frames left in the facing lerp
+    s16 posToX;             // 0x80 position lerp destination
+    s16 posToY;             // 0x82
+    s16 posToZ;             // 0x84
+    s16 posSteps;           // 0x86 frames left in the position lerp
+} ScriptModel;
+
 #endif

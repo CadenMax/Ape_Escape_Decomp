@@ -16,14 +16,9 @@
 #define gte_ReadIR3( r0 ) __asm__ volatile ( "mfc2   %0, $11" : "=r"( r0 ) )
 #define gte_ReadSZ2( r0 ) __asm__ volatile ( "mfc2   %0, $18" : "=r"( r0 ) )
 
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
 // The Slingshot band: a gouraud line through three points (fork L, pouch, fork R), terminated.
 typedef struct {
-    Tag tag;
+    OtTag tag;
     union { u32 w; u8 b[4]; } c0;       // colour word; byte 3 the GPU code
     u32 xy0;
     u32 c1;
@@ -155,8 +150,8 @@ void Slingshot_UpdateGadget_8009AE40(void) {
 
     if (z < 0xA40) {
         gte_stsxy3(&p->xy0, &p->xy1, &p->xy2);
-        p->tag.addr = (*(Tag *)((u8 *)(D_800EC410_game.db[0].ot + (z >> 2)) + D_800EC410_game.bufIdx * sizeof(DrawBuffer))).addr;
-        (*(Tag *)((u8 *)(D_800EC410_game.db[0].ot + (z >> 2)) + D_800EC410_game.bufIdx * sizeof(DrawBuffer))).addr = (u32)p;
+        p->tag.addr = (*(OtTag *)((u8 *)(D_800EC410_game.db[0].ot + (z >> 2)) + D_800EC410_game.bufIdx * sizeof(DrawBuffer))).addr;
+        (*(OtTag *)((u8 *)(D_800EC410_game.db[0].ot + (z >> 2)) + D_800EC410_game.bufIdx * sizeof(DrawBuffer))).addr = (u32)p;
         p++;
         D_800EC410_game.prim = p;
     }

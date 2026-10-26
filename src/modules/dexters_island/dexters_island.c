@@ -16,6 +16,7 @@
 #include "roommodel.h"
 #include "sound.h"
 #include "camera.h"
+#include "collision.h"
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -24,31 +25,6 @@
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 typedef struct { u16 x,y,z,pad,x2,y2,z2,pad2,x3,y3,z3; } Scratch;
-
-typedef struct Unk8013D0C8 {
-    u8 unk0[0xA]; // 0x00
-    u16 eyeX;                           // 0x0A CameraActor.eye.vx
-    s16 eyeY;                           // 0x0C CameraActor.eye.vy
-    u16 eyeZ;                           // 0x0E CameraActor.eye.vz
-    s16 unk10; // 0x10
-    s16 atX;                            // 0x12 CameraActor.at.vx
-    s16 atY;                            // 0x14 CameraActor.at.vy
-    s16 atZ;                            // 0x16 CameraActor.at.vz
-} Unk8013D0C8;
-
-typedef struct Struct800E6E94 {
-    u8 unk0[0x28]; // 0x00
-    s32 posY;                           // 0x28 Zako.posY
-    u8 unk2C[0xB4]; // 0x2C
-    u32 flags;                          // 0xE0 Zako.flags (bit 4 = active)
-} Struct800E6E94;
-
-typedef struct ScratchVec {
-    u8 unk0[0x10]; // 0x00
-    s16 vx; // 0x10
-    s16 vy; // 0x12
-    s16 vz; // 0x14
-} ScratchVec;
 
 typedef struct Unk8013D454Sub {
     u16 pt0X;                           // path point 0 x
@@ -64,22 +40,6 @@ typedef struct Unk8013D454Sub {
     u16 pt2Z;                           // path point 2 z
 } Unk8013D454Sub;
 
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 unk0C[5];
-    s16 radius;                         // 0x26 CollisionShape.flags; 0x20 CollisionShape.radius
-    s16 height;                         // 0x26 CollisionShape.flags; 0x22 CollisionShape.height
-    s16 unk24;                          // 0x26 CollisionShape.flags
-    s16 flags;                          // 0x26 CollisionShape.flags
-} Effect;
-
-typedef struct Unk142CA0 {
-    u8 pad0[0x2C];
-    u32 contact;                        // 0x2C CollisionShape.contact
-} Unk142CA0;
-
 typedef struct Unk8013 {
     u8 unk00[0x5C];
     s16 animFrame;                      // 0x5C animation frame (Zako.animFrame offset)
@@ -90,68 +50,6 @@ typedef struct Unk8013 {
     s16 unk66;
     u8 unk68[0x20];
 } Unk8013;
-
-typedef struct {
-    u8 pad0[0x14];
-    s32 boneMats;                       // 0x14 MATRIX * (rotated and scaled here)
-    u8 pad18[0xC];
-    s32 posX;                           // 0x24 position; also read as x
-    s32 posY;                           // 0x28; also read as y
-    s32 posZ;                           // 0x2C; also read as z
-    u8 pad30[0x40];
-    s16 velX;                           // 0x70 velocity; UpdateDebris adds 7 to velY per frame
-    s16 velY;                           // 0x72
-    s16 velZ;                           // 0x74
-    s16 spinX;                          // 0x76 added to rotX..Z per frame (mod 0x1000)
-    s16 spinY;                          // 0x78
-    s16 spinZ;                          // 0x7A
-    s16 rotX;                           // 0x7C rotation angles (RotMatrixYXZ)
-    s16 rotY;                           // 0x7E
-    s16 rotZ;                           // 0x80
-    u8 owner;                           // 0x82 slot of the zako that burst
-    u8 life;                            // 0x83 frames left; 0 = not drawn
-    s16 floorY;                         // 0x84 y the piece bounces on (ScatterDebris: the zako's posY - 0x32); 0x84 y the piece bounces on: the zako's posY - 0x32
-    s16 scale;                          // 0x86 model scale; 0x86 model scale ((i % 3 + 2) << 12)
-} Deb;
-
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-} Vec3i;
-
-typedef struct Type2CCheckSpikeHitSubB4 {
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 pad0C[0x2C - 0x0C];
-    u32 contact;                        // 0x2C CollisionShape.contact
-} Type2CCheckSpikeHitSubB4;
-
-typedef struct Entry {
-    s32 x;                              // 0x00 CollisionShape.x
-    s32 y;                              // 0x04 CollisionShape.y
-    s32 z;                              // 0x08 CollisionShape.z
-    s32 moveX;                          // 0x0C CollisionShape.moveX
-    s32 moveY;                          // 0x10 CollisionShape.moveY
-    s32 moveZ;                          // 0x14 CollisionShape.moveZ
-    s32 unk18;
-    s32 unk1C;
-    s16 radius;                         // 0x20 CollisionShape.radius
-    s16 height;                         // 0x22 CollisionShape.height
-    s16 unk24;
-    s16 flags;                          // 0x26 CollisionShape.flags
-    s32 unk28;
-    s32 contact;                        // 0x2C CollisionShape.contact
-    s32 unk30;
-    s32 unk34;
-} Entry;
 
 typedef struct {
     u8 pad0[0x14];
@@ -181,180 +79,10 @@ typedef struct {
     u8 life;                            // 0x83 frames left (0x3C); 0 = not drawn
 } Type71ScatterDebrisDeb;
 
-typedef struct Obj {
-    u8 pad0[0x24];
-    s32 x;
-    s32 y;
-    s32 z;
-    u8 pad30[0xCB - 0x30];
-    u8 slot;                            // 0xCB Zako.slot
-} Obj;
-
-typedef struct Vec { s32 x, y, z; } Vec;
-
-typedef struct {
-    s32 x;                              // 0x00 CollisionShape.x
-    s32 y;                              // 0x04 CollisionShape.y
-    s32 z;                              // 0x08 CollisionShape.z
-    u8 padC[0x20];
-    u32 contact;                        // 0x2C CollisionShape.contact
-} Type71CheckSpikeHitEntry;
-
-typedef struct Type71InitSubB4 {
-    char pad0[0x20];
-    s16 radius;                         // 0x20 CollisionShape.radius
-    s16 height;                         // 0x22 CollisionShape.height
-} Type71InitSubB4;
-
-typedef struct Unk801401E8 {
-    s16 x;                              // attach point x
-    s16 y;                              // attach point y
-    s16 z;                              // attach point z
-} Unk801401E8;
-
-typedef struct Unk80140234B {
-    s16 x;                              // attach point x
-    s16 y;                              // attach point y
-    s16 z;                              // attach point z
-} Unk80140234B;
-
-typedef struct Type1CShatterVec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 pad;
-} Type1CShatterVec3s;
-
-typedef struct Blob8 {
-    u8 b[8];
-} Blob8;
-
-// The model block of a Zako (its first 0x70 bytes; the same offsets as Zako).
-typedef struct Entry80140938 {
-    u8 unk00[0x14];
-    s32 boneMats;                       // 0x14 MATRIX * (Zako.boneMats offset)
-    u8 unk18[0xC];
-    s32 posX;                           // 0x24 Zako.posX
-    s32 posY;                           // 0x28 Zako.posY
-    s32 posZ;                           // 0x2C Zako.posZ
-    u8 unk30[0x2C];
-    u16 animFrame;                      // 0x5C Zako.animFrame
-    s16 unk5E;
-    SVECTOR dir;                        // 0x60 Zako.dir
-    u8 unk68[8];
-} Entry80140938;
-
-typedef struct Type28ShotTrailVec3s16 {
-    u16 x;
-    u16 y;
-    u16 z;
-} Type28ShotTrailVec3s16;
-
-typedef struct ShotTarget {
-    u8 pad0[0x24];
-    s32 posX;                           // 0x24 position (Zako.posX offset)
-    s32 posY;                           // 0x28
-    s32 posZ;       // 0x2C
-    u8 pad30[0x30];
-    SVECTOR dir;                        // 0x60 facing (Zako.dir offset), the shot's normalised velocity
-} ShotTarget;
-
-typedef struct {
-    short type;                         // 0x00 Mechanism.type
-    short state;
-    short roomObj;                      // 0x04 Mechanism.roomObj
-    short counter;
-    short watchEntry;                   // spawn entry whose count is compared with threshold
-    short threshold;                    // count at which it fires
-    short eventCam;                     // event camera number + 1
-    short target;                       // spawn entry set to state 5 when it fires
-} Task;
-
-typedef struct Arg {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose count is compared with threshold (< 0 = disabled)
-    s16 threshold;                      // count at which it fires (while Game.playerMode is 8)
-    s16 eventCam;                       // event camera number + 1
-    s16 target;                         // spawn entry set to state 5 when it fires
-} Arg;
-
-typedef struct Actor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames since the camera started; the SE stops at 0x59
-    s16 watchEntry;                     // spawn entry whose state 1 starts the camera (< 0 = disabled)
-} Actor;
-
-typedef struct TriggerCamUpdateActor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames since the camera started; the SE stops at 0x59
-    s16 watchEntry;                     // spawn entry whose state 1 starts the camera (< 0 = disabled)
-    s16 eventCam;                       // event camera number + 1
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 loopSE;                         // loop SE 0x7C handle
-} TriggerCamUpdateActor;
-
-typedef struct {
-    s16 type, state;                    // 0x00 Mechanism.type
-    u8 pad4[4];
-    s16 index;
-} Object;
-
-typedef struct {
-    s16 type, state;                    // 0x00 Mechanism.type
-    u8 pad4[20];
-} GeneratorTriggerUpdateEntry;
-
 typedef struct {
     u8 pad0[0x228];
-    GeneratorTriggerUpdateEntry *entries;
+    Mechanism *entries;
 } Context;
-
-typedef struct RiseLowerInitArg {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 raised;                         // how far above baseY it has risen (0 .. sizeY)
-    s16 unk8;
-    s16 frame;                          // model frame written to RoomModel.frame (0 .. 0x2000)
-} RiseLowerInitArg;
-
-typedef struct RiseInitActor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 raised;                         // how far above baseY it has risen (0 .. sizeY)
-    s16 unk8;
-    s16 frame;                          // model frame written to RoomModel.frame (0 .. 0x2000)
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 startState;                     // 4: start in state 4 (waiting; model header flag 0x2000 = frame set by code); anything else: start in the end state 1 (model hidden, collision off). on room re-entry Mechanisms_RestoreStates_8005AF6C writes the room's saved state here, so a risen entry stays risen (seen in PCSX-Redux, in-game tests round 14)
-} RiseInitActor;
-
-typedef struct Unk801426D4 {
-    s16 x;                              // 0x00 RoomObj.x
-    s16 y;                              // 0x02 RoomObj.y
-    s16 z;                              // 0x04 RoomObj.z
-    s16 sizeX;                          // 0x06 RoomObj.sizeX
-    s16 sizeY;                          // 0x08 RoomObj.sizeY (the y band is baseY +- sizeY)
-    s16 sizeZ;                          // 0x0A RoomObj.sizeZ
-    s8 pad[0x18];
-    s16 baseX;                          // 0x24 RoomObj.baseX
-    s16 baseY;                          // 0x26 RoomObj.baseY
-    s16 baseZ;                          // 0x28 RoomObj.baseZ
-} Unk801426D4;
 
 typedef struct UnkArg1 {
     s16 rangeX;                         // x half-range around baseX
@@ -370,30 +98,32 @@ typedef struct {
     short limit;
 } CounterState;
 
-typedef struct {
-    s32 unk0;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-} Arg0;
+typedef struct ScratchVec {
+    u8 unk0[0x10]; // 0x00
+    s16 vx; // 0x10
+    s16 vy; // 0x12
+    s16 vz; // 0x14
+} ScratchVec;
 
 extern s32 D_80142A60_type71CamFlag;
-extern Struct800E6E94 D_800E6E94_zako5;
+extern Zako D_800E6E94_zako5;
 extern s32 D_800EC2C8_playerPosY;
 extern u8 D_800E78A2_zakoGenTrigger;
 extern u32 D_80142CA0_type15BodyShape[];
 extern SVECTOR D_80142CD8_type15Target;
-extern Deb D_80142CE0_type57Debris[20];
+extern ZakoType57Debris D_80142CE0_type57Debris[20];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern u8 D_800E7DC0_projVerts[];
 extern unsigned char D_800E78A5_zakoAreaDisp;
 extern s32 D_8014389C_childrenAway;
 extern s32 D_80143898_childrenCleared;
-extern Entry D_80143780_bodyBoxes[];
+extern CollisionShape D_80143780_bodyBoxes[];
 extern s32 D_801438A0_nextBodyBox;
 extern Type71ScatterDebrisDeb D_801438B0_type71Debris[16];
 extern SVECTOR D_801438A8_type71Target;
 extern u8 D_80142A64_shatterChunks[];
-extern Entry80140938 D_80144190_type28ShotModel[];
+extern ShotModel D_80144190_type28ShotModel[];
 extern ZakoType28Shot D_801440F0_type28Shots[];
 extern s32 D_800EC2CC_playerPosZ;
 extern s32 D_800EC2C4_playerPosX;
@@ -408,7 +138,7 @@ extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
 // Called through a cast where the bytes need it: calls that read an s32 return value.
 extern s32 Zako_FollowPath_800585F0(Zako *z, s16 speed, s8 pingPong, s8 use3D);
-extern s32 Collision_Set_80071EA4(s32, Effect *, Zako *);
+extern s32 Collision_Set_80071EA4(s32, CollisionShape *, Zako *);
 extern void Target_Add_8007CDE8(SVECTOR *);
 extern void Collision_Remove_80072078(void *);
 extern void Target_Remove_8007CE24(void *);
@@ -460,7 +190,7 @@ extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 extern Zako *Zako_SpawnType_80056BE4(s16 type, s32 pos, s16 parent);
 extern void Effect_DrawGlow_8006AC50(SVECTOR *, s32, s32);
 extern void *memset(void *dst, s32 c, s32 n);
-extern void Effect_SpawnChunks_80070310(Type1CShatterVec3s *v, u8 *arg1);
+extern void Effect_SpawnChunks_80070310(SVECTOR *v, u8 *arg1);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Matrix_FromDir_8001486C(void *, s32);
 extern void Zako_SpawnHitEffect_800573C0(Zako *z, s32 dx, s32 dy, s32 dz);
@@ -474,7 +204,7 @@ extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 void ZakoAI_Type57_UpdateDebris_8013DE2C(void);
 void ZakoAI_Type71_UpdateDebris_8013FAB8(void);
 void ZakoAI_Type28_UpdateShots_80140CAC(void);
-s32 Mechanism_PlayerNearBase_801426D4(Unk801426D4 *obj, UnkArg1 *range);
+s32 Mechanism_PlayerNearBase_801426D4(RoomObj *obj, UnkArg1 *range);
 
 // ---- Dexters Island -------------------------------------------------------
 
@@ -513,9 +243,9 @@ void ZakoAI_Type71_ClearCamFlag_8013D0BC(void) {
 // ---- Dexters Island -------------------------------------------------------
 
 // D_800AF220_camMotionHooks[13] (062800 also has a function at 0x8013D0C8). This one belongs with ZakoAI_Type71 because it reads the D_80142A60_type71CamFlag flag that Type71 sets. While that flag is set and zako slot 5 (D_800E6E94_zako5) is active it follows slot 5's posY. Slot 5 holds the type 0x30 rider, which rises with the type 0x71 machine (room 0x1B) (seen in PCSX-Redux, in-game tests round 14).
-void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *cam) {
+void DextersIsland_CameraFixedXZ_8013D0C8(CameraActor *cam) {
     s16 rel[3];
-    Struct800E6E94 *p;
+    Zako *p;
     s32 temp;
     s32 val;
     s32 base;
@@ -532,33 +262,33 @@ void DextersIsland_CameraFixedXZ_8013D0C8(Unk8013D0C8 *cam) {
 
     VectorNormalSS((SVECTOR *)rel, (SVECTOR *)rel);
 
-    cam->atY = (cam->atY * 7 + (cam->eyeY + (rel[1] + 0xA3E) / 2)) / 8;
+    cam->at.vy = (cam->at.vy * 7 + (cam->eye.vy + (rel[1] + 0xA3E) / 2)) / 8;
 
-    if (((p->flags >> 4) & 1) && (D_80142A60_type71CamFlag != 0)) {
-        temp = cam->eyeY * 3 - 0x320;
-        cam->eyeY = (temp + p->posY) / 4;
-        if (cam->eyeY < -0x1156) {
-            cam->eyeY = -0x1156;
+    if (((p->flags.w >> 4) & 1) && (D_80142A60_type71CamFlag != 0)) {
+        temp = cam->eye.vy * 3 - 0x320;
+        cam->eye.vy = (temp + p->posY) / 4;
+        if (cam->eye.vy < -0x1156) {
+            cam->eye.vy = -0x1156;
         }
 
-        val = cam->atY;
+        val = cam->at.vy;
         base = p->posY;
         if (base - 0x80 < val) {
             val2 = val - 0x80;
-            cam->atY = (val2 + base) / 2;
+            cam->at.vy = (val2 + base) / 2;
         }
 
-        if (cam->atY < -0x1256) {
-            cam->atY = -0x1256;
+        if (cam->at.vy < -0x1256) {
+            cam->at.vy = -0x1256;
         }
     } else {
-        cam->eyeY = (cam->eyeY * 3 - 0x1156) / 4;
+        cam->eye.vy = (cam->eye.vy * 3 - 0x1156) / 4;
     }
 
-    cam->eyeX = 0x4C4;
-    cam->eyeZ = 0xA4F;
-    cam->atX = cam->eyeX + (rel[0] - 0x7C2) / 2;
-    cam->atZ = cam->eyeZ + (rel[2] + 0x98B) / 2;
+    cam->eye.vx = 0x4C4;
+    cam->eye.vz = 0xA4F;
+    cam->at.vx = (u16)cam->eye.vx + (rel[0] - 0x7C2) / 2;
+    cam->at.vz = (u16)cam->eye.vz + (rel[2] + 0x98B) / 2;
 }
 
 // ---- Zako type 0x29 -------------------------------------------------------
@@ -678,14 +408,14 @@ void ZakoAI_Type29_Update_8013D4BC(Zako *obj) {
 // ---- Zako type 0x15 -------------------------------------------------------
 
 void ZakoAI_Type15_AddBodyBox_8013D72C(Zako *obj) {
-    Effect *effect = ((Effect *)&D_80142CA0_type15BodyShape);
+    CollisionShape *effect = ((CollisionShape *)&D_80142CA0_type15BodyShape);
     s32 dz = obj->dir.vz;
     s32 dx = obj->dir.vx;
 
     effect->x = obj->posX + ((dx * 25) >> 6);
     effect->y = obj->posY;
     effect->z = obj->posZ + ((dz * 25) >> 6);
-    effect->unk24 = 0;
+    effect->attack = 0;
     effect->flags = -0x4000;
     effect->radius = 700;
     effect->height = 1436;
@@ -698,7 +428,7 @@ void ZakoAI_Type15_AddBodyBox_8013D72C(Zako *obj) {
 }
 
 void ZakoAI_Type15_CheckSpikeHit_8013D7FC(Zako *z) {
-    if ((((Unk142CA0 *)&D_80142CA0_type15BodyShape)->contact >> 0x1C) == 0xB) {
+    if ((((CollisionShape *)&D_80142CA0_type15BodyShape)->contact >> 0x1C) == 0xB) {
         Collision_Remove_80072078(&D_80142CA0_type15BodyShape);
         Target_Remove_8007CE24(&D_80142CD8_type15Target);
         z->state = 2;
@@ -795,7 +525,7 @@ void ZakoAI_Type57_InitDebris_8013DA9C(void) {
 }
 
 void ZakoAI_Type57_ScatterDebris_8013DB44(Zako *obj) {
-    Deb *p;
+    ZakoType57Debris *p;
     s32 i;
     s32 a;
     u16 t;
@@ -825,7 +555,7 @@ void ZakoAI_Type57_ScatterDebris_8013DB44(Zako *obj) {
 void ZakoAI_Type57_UpdateDebris_8013DE2C(void) {
     VECTOR scale;
     SVECTOR pos;
-    Deb *e;
+    ZakoType57Debris *e;
     s32 i;
     s16 w;
 
@@ -1184,12 +914,12 @@ void DextersIsland_DrawShadow_8013EC9C(Vec3i *pos, s32 size) {
 void ZakoAI_Type2C_UpdateBody_8013ECF8(Zako *z) {
     Vec3i center;
     Vec3s *pos;
-    Effect *out;
+    CollisionShape *out;
     s32 cur;
     s32 start;
 
     pos = (Vec3s *)z->attach0;
-    out = (Effect *)z->hit[0];
+    out = (CollisionShape *)z->hit[0];
     out->x = pos->x;
     out->y = pos->y + 0x19;
     out->z = pos->z;
@@ -1213,9 +943,9 @@ void ZakoAI_Type2C_UpdateBody_8013ECF8(Zako *z) {
 
 s32 ZakoAI_Type2C_CheckSpikeHit_8013EE1C(Zako *z) {
     SVECTOR pos;
-    Type2CCheckSpikeHitSubB4 *box;
+    CollisionShape *box;
 
-    box = (Type2CCheckSpikeHitSubB4 *)z->hit[0];
+    box = (CollisionShape *)z->hit[0];
 
     if (z->hitFlash != 0) {
         return 0;
@@ -1260,7 +990,7 @@ s32 ZakoAI_Type2C_CheckSpikeHit_8013EE1C(Zako *z) {
 // ---- Dexters Island -------------------------------------------------------
 
 void DextersIsland_AddBodyBox_8013EF98(Zako *actor, s32 idx) {
-    Entry *e;
+    CollisionShape *e;
 
     e = &D_80143780_bodyBoxes[idx];
     e->x = actor->posX;
@@ -1268,10 +998,10 @@ void DextersIsland_AddBodyBox_8013EF98(Zako *actor, s32 idx) {
     e->z = actor->posZ;
     e->flags = -0x4000;
     e->radius = 0x96;
-    e->unk24 = 0;
+    e->attack = 0;
     e->height = 0xFA;
     actor->hit[0] = (s32)e;
-    Collision_Set_80071EA4(4, (Effect *)e, actor);
+    Collision_Set_80071EA4(4, e, actor);
 }
 
 // ---- Zako type 0x2C -------------------------------------------------------
@@ -1450,11 +1180,11 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
 // ---- Zako type 0x71 -------------------------------------------------------
 
 // Called through a cast where the bytes need it: unprototyped calls (no argument conversions).
-void ZakoAI_Type71_ScatterDebris_8013F78C(Obj *obj) {
+void ZakoAI_Type71_ScatterDebris_8013F78C(Zako *obj) {
     Type71ScatterDebrisDeb *p;
     s32 i;
     u16 t;
-    Vec *v = ((Vec *)&D_80143780_bodyBoxes);
+    Vec3i *v = ((Vec3i *)&D_80143780_bodyBoxes);
 
     for (i = 0; i < 16; i++) {
         p = &D_801438B0_type71Debris[i];
@@ -1535,7 +1265,7 @@ void ZakoAI_Type71_Wreck_8013FCB4(Zako *z) {
 
 s32 ZakoAI_Type71_CheckSpikeHit_8013FD00(Zako *z) {
     SVECTOR pos;
-    Type71CheckSpikeHitEntry *entry = (Type71CheckSpikeHitEntry *)z->hit[0];
+    CollisionShape *entry = (CollisionShape *)z->hit[0];
 
     if (entry->contact >> 28 != 0xB) {
         return 0;
@@ -1565,8 +1295,8 @@ void ZakoAI_Type71_UpdateBody_8013FDD0(Zako *actor)
 {
     VECTOR position;
     SVECTOR *source = (SVECTOR *)actor->attach0;
-    Effect *effect;
-    effect = (Effect *)actor->hit[0];
+    CollisionShape *effect;
+    effect = (CollisionShape *)actor->hit[0];
     D_801438A8_type71Target.vx = effect->x = source->vx;
     D_801438A8_type71Target.vy = effect->y = source->vy + 190;
     D_801438A8_type71Target.vz = effect->z = source->vz;
@@ -1595,8 +1325,8 @@ void ZakoAI_Type71_Init_8013FE88(Zako *z) {
     z->homeY -= 0x1F4;
     z->posY = z->homeY;
     DextersIsland_AddBodyBox_8013EF98(z, 0);
-    ((Type71InitSubB4 *)z->hit[0])->radius = 0x10E;
-    ((Type71InitSubB4 *)z->hit[0])->height = 0x1D6;
+    ((CollisionShape *)z->hit[0])->radius = 0x10E;
+    ((CollisionShape *)z->hit[0])->height = 0x1D6;
     z->flags.w |= 0x2000;
     z->attach0 = Zako_AllocAttachPoint_80057160(z, 9, -1);
     Target_Add_8007CDE8(&D_801438A8_type71Target);
@@ -1691,9 +1421,9 @@ void ZakoAI_Type71_Update_8013FFA8(Zako *a) {
 
 void ZakoAI_Type30_AttachEffect_801401E8(Zako *z) {
     SVECTOR pos;
-    Unk801401E8 *attach;
+    Vec3s *attach;
 
-    attach = (Unk801401E8 *)z->attach0;
+    attach = (Vec3s *)z->attach0;
     pos.vx = attach->x;
     pos.vy = attach->y + 0xDC;
     pos.vz = attach->z;
@@ -1701,9 +1431,9 @@ void ZakoAI_Type30_AttachEffect_801401E8(Zako *z) {
 }
 
 void ZakoAI_Type30_FollowParent_80140234(Zako *z, Zako *parent) {
-    Unk80140234B *attach;
+    Vec3s *attach;
 
-    attach = (Unk80140234B *)parent->attach0;
+    attach = (Vec3s *)parent->attach0;
     z->posX = attach->x;
     z->posY = attach->y + 0xBE;
     z->posZ = attach->z;
@@ -1790,13 +1520,13 @@ void ZakoAI_Type1C_CheckHit_8014045C(Zako *z) {
 }
 
 void ZakoAI_Type1C_Shatter_801404FC(Zako *z) {
-    Type1CShatterVec3s pos;
-    Type1CShatterVec3s src;
+    SVECTOR pos;
+    SVECTOR src;
 
     memset(&src, 0, 8);
-    src.x = z->posX;
-    src.y = z->posY;
-    src.z = z->posZ;
+    src.vx = z->posX;
+    src.vy = z->posY;
+    src.vz = z->posZ;
     pos = src;
     Effect_SpawnChunks_80070310(&pos, D_80142A64_shatterChunks);
     Sound_FreeLoopSlot_800881F8(z->loopSE);
@@ -1892,12 +1622,12 @@ void ZakoAI_Type1C_Update_80140624(Zako *z) {
 
 // ---- Zako type 0x28 -------------------------------------------------------
 
-void ZakoAI_Type28_LoadShotModel_80140898(Zako *src, Entry80140938 *dst, s32 id) {
+void ZakoAI_Type28_LoadShotModel_80140898(Zako *src, ShotModel *dst, s32 id) {
     Zako_SetTypeModel_80052058((Zako *)dst, id);
     Zako_GetAnimTable_800520C8((u8 *)dst, id);
     dst->animFrame = 0;
     dst->dir.pad = 3;
-    *(Blob8 *)&dst->dir = *(Blob8 *)&src->dir;     // a byte-aligned 8-byte copy, not an SVECTOR assignment
+    *(Bytes8 *)&dst->dir = *(Bytes8 *)&src->dir;     // a byte-aligned 8-byte copy, not an SVECTOR assignment
     dst->posX = src->posX;
     dst->posY = src->posY;
     dst->posZ = src->posZ;
@@ -1905,7 +1635,7 @@ void ZakoAI_Type28_LoadShotModel_80140898(Zako *src, Entry80140938 *dst, s32 id)
 
 void ZakoAI_Type28_DrawShot_80140938(s32 idx, s32 scale) {
     s32 scl[3];
-    Entry80140938 *shot;
+    ShotModel *shot;
 
     shot = &D_80144190_type28ShotModel[idx];
     if (Obj_IsOffscreen_80051430(&shot->posX, 0, 0) == 0) {
@@ -1971,7 +1701,7 @@ s32 ZakoAI_Type28_ShotHitGround_80140BC8(ZakoType28Shot *pos) {
 }
 
 void ZakoAI_Type28_ShotTrail_80140C0C(ZakoType28Shot *shot) {
-    Type28ShotTrailVec3s16 pos;
+    Vec3u pos;
 
     pos.x = shot->x;
     pos.y = shot->y;
@@ -1997,7 +1727,7 @@ void ZakoAI_Type28_UpdateShots_80140CAC(void) {
     ZakoType28Shot *p;
     Zako *owner;
     s32 i;
-    ShotTarget *g = ((ShotTarget *)&D_80144190_type28ShotModel);
+    ShotModel *g = D_80144190_type28ShotModel;
 
     for (i = 7; i >= 0; i--) {
         p = &D_801440F0_type28Shots[i];
@@ -2351,15 +2081,21 @@ void ZakoAI_Type10_Update_80141760(Zako *z) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-int Mechanism_CountUnlockInit_80141A54(Task *task)
+// Mechanism fields as Mechanism_CountUnlockInit_80141A54 uses them:
+//   unk6 (counter)
+//   unk8 (watchEntry): spawn entry whose count is compared with threshold
+//   unkA (threshold): count at which it fires
+//   unkC (eventCam): event camera number + 1
+//   unkE (target): spawn entry set to state 5 when it fires
+int Mechanism_CountUnlockInit_80141A54(Mechanism *task)
 {
     Mechanism *entry;
 
-    task->counter = 0;
-    entry = &D_800EC410_game.mechanisms[task->watchEntry];
-    if (entry->unk16 >= task->threshold) {
+    task->unk6 = 0;
+    entry = &D_800EC410_game.mechanisms[task->unk8];
+    if (entry->unk16 >= task->unkA) {
         task->state = 2;
-        entry = &D_800EC410_game.mechanisms[task->target];
+        entry = &D_800EC410_game.mechanisms[task->unkE];
         entry->state = 5;
     } else {
         task->state = 0;
@@ -2368,11 +2104,16 @@ int Mechanism_CountUnlockInit_80141A54(Task *task)
     return 0;
 }
 
-s32 Mechanism_CountUnlockUpdate_80141AD0(Arg *self) {
+// Mechanism fields as Mechanism_CountUnlockUpdate_80141AD0 uses them:
+//   unk8 (watchEntry): spawn entry whose count is compared with threshold (< 0 = disabled)
+//   unkA (threshold): count at which it fires (while Game.playerMode is 8)
+//   unkC (eventCam): event camera number + 1
+//   unkE (target): spawn entry set to state 5 when it fires
+s32 Mechanism_CountUnlockUpdate_80141AD0(Mechanism *self) {
     s16 idx;
     Mechanism *sp;
 
-    idx = self->watchEntry;
+    idx = self->unk8;
     if (idx < 0) {
         return 0;
     }
@@ -2380,15 +2121,15 @@ s32 Mechanism_CountUnlockUpdate_80141AD0(Arg *self) {
     switch (self->state) {
     case 0:
         sp = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + idx * sizeof(Mechanism));
-        if ((sp->unk16 >= self->threshold) && (D_800EC410_game.playerMode == 8)) {
+        if ((sp->unk16 >= self->unkA) && (D_800EC410_game.playerMode == 8)) {
             self->state = 1;
         }
         break;
     case 1:
         if (D_800EC410_game.playerMode == 0) {
-            sp = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + self->target * sizeof(Mechanism));
+            sp = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + self->unkE * sizeof(Mechanism));
             sp->state = 5;
-            EventCam_Start_8004D3BC(self->eventCam - 1);
+            EventCam_Start_8004D3BC(self->unkC - 1);
             D_800EC410_game.freezeFlags = 7;
             self->state = 2;
             Sound_PlaySE_800878D0(0x80);
@@ -2401,12 +2142,15 @@ s32 Mechanism_CountUnlockUpdate_80141AD0(Arg *self) {
     return 0;
 }
 
-s32 Mechanism_TriggerCamInit_80141BE4(Actor *self) {
+// Mechanism fields as Mechanism_TriggerCamInit_80141BE4 uses them:
+//   unk6 (timer): frames since the camera started; the SE stops at 0x59
+//   unk8 (watchEntry): spawn entry whose state 1 starts the camera (< 0 = disabled)
+s32 Mechanism_TriggerCamInit_80141BE4(Mechanism *self) {
     s32 state;
     Mechanism *target;
 
-    self->timer = 0;
-    target = D_800EC410_game.mechanisms + self->watchEntry;
+    self->unk6 = 0;
+    target = D_800EC410_game.mechanisms + self->unk8;
     state = target->state;
     if (state == 1) {
         self->state = state;
@@ -2417,14 +2161,19 @@ s32 Mechanism_TriggerCamInit_80141BE4(Actor *self) {
     return 0;
 }
 
-s32 Mechanism_TriggerCamUpdate_80141C38(TriggerCamUpdateActor *p) {
+// Mechanism fields as Mechanism_TriggerCamUpdate_80141C38 uses them:
+//   unk6 (timer): frames since the camera started; the SE stops at 0x59
+//   unk8 (watchEntry): spawn entry whose state 1 starts the camera (< 0 = disabled)
+//   unkA (eventCam): event camera number + 1
+//   unk16 (loopSE): loop SE 0x7C handle
+s32 Mechanism_TriggerCamUpdate_80141C38(Mechanism *p) {
     s16 idx;
     s16 st;
     s32 tmp;
     s16 tmr;
     Mechanism *e;
 
-    idx = p->watchEntry;
+    idx = p->unk8;
     if (idx < 0) {
         return 0;
     }
@@ -2437,20 +2186,20 @@ s32 Mechanism_TriggerCamUpdate_80141C38(TriggerCamUpdateActor *p) {
                 tmp = e->state;
                 if (tmp == 1) {
                     p->state = tmp;
-                    EventCam_Start_8004D3BC(p->eventCam - 1);
+                    EventCam_Start_8004D3BC(p->unkA - 1);
                     D_800EC410_game.freezeFlags = 3;
-                    p->timer = 0;
-                    p->loopSE = Sound_PlayLooped_800879B8(0, 0x7C);
+                    p->unk6 = 0;
+                    p->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
                     Sound_PlaySE_800878D0(0x74);
                 }
             }
         }
     } else {
-        tmr = p->timer + 1;
-        p->timer = tmr;
+        tmr = p->unk6 + 1;
+        p->unk6 = tmr;
 
         if (tmr >= 0x59) {
-            Sound_StopSE_80088144(0x7C, p->loopSE);
+            Sound_StopSE_80088144(0x7C, p->unk16);
             p->state = 2;
         }
     }
@@ -2458,14 +2207,16 @@ s32 Mechanism_TriggerCamUpdate_80141C38(TriggerCamUpdateActor *p) {
     return 0;
 }
 
-s32 Mechanism_GeneratorTriggerUpdate_80141D38(Object *obj) {
+// Mechanism fields as Mechanism_GeneratorTriggerUpdate_80141D38 uses them:
+//   unk8 (index)
+s32 Mechanism_GeneratorTriggerUpdate_80141D38(Mechanism *obj) {
     u32 base = (u32)(&D_800EC410_game);
     Context *ctx;
 
     ctx = (Context *)(base + 0x8000);
 
     if (obj->state == 0) {
-        GeneratorTriggerUpdateEntry *entry = ctx->entries + obj->index;
+        Mechanism *entry = ctx->entries + obj->unk8;
         s32 state = entry->state;
         if (state == 1) {
             Zako_TriggerGenerator_80052D0C(1);
@@ -2476,7 +2227,10 @@ s32 Mechanism_GeneratorTriggerUpdate_80141D38(Object *obj) {
     return 0;
 }
 
-s32 Mechanism_RiseLowerInit_80141DB8(RiseLowerInitArg *self) {
+// Mechanism fields as Mechanism_RiseLowerInit_80141DB8 uses them:
+//   unk6 (raised): how far above baseY it has risen (0 .. sizeY)
+//   unkA (frame): model frame written to RoomModel.frame (0 .. 0x2000)
+s32 Mechanism_RiseLowerInit_80141DB8(Mechanism *self) {
     RoomObj *obj;
     s16 idx;
 
@@ -2485,8 +2239,8 @@ s32 Mechanism_RiseLowerInit_80141DB8(RiseLowerInitArg *self) {
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
     self->state = 4;
-    self->raised = 0;
-    self->frame = 0;
+    self->unk6 = 0;
+    self->unkA = 0;
     idx = obj->model;
     if (idx >= 0) {
         D_800B4E24_roomModels[idx].model->flags |= 0x2000;
@@ -2566,7 +2320,11 @@ end:
     return 0;
 }
 
-s32 Mechanism_RiseInit_80142088(RiseInitActor *self) {
+// Mechanism fields as Mechanism_RiseInit_80142088 uses them:
+//   unk6 (raised): how far above baseY it has risen (0 .. sizeY)
+//   unkA (frame): model frame written to RoomModel.frame (0 .. 0x2000)
+//   unk14 (startState): 4: start in state 4 (waiting; model header flag 0x2000 = frame set by code); anything else: start in the end state 1 (model hidden, collision off). on room re-entry Mechanisms_RestoreStates_8005AF6C writes the room's saved state here, so a risen entry stays risen (seen in PCSX-Redux, in-game tests round 14)
+s32 Mechanism_RiseInit_80142088(Mechanism *self) {
     RoomObj *obj;
     int mode;
     int idx;
@@ -2575,11 +2333,11 @@ s32 Mechanism_RiseInit_80142088(RiseInitActor *self) {
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
-    mode = self->startState;
+    mode = self->unk14;
     if (mode == 4) {
         self->state = mode;
-        self->raised = 0;
-        self->frame = 0;
+        self->unk6 = 0;
+        self->unkA = 0;
         idx = obj->model;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].model->flags |= 0x2000;
@@ -2686,7 +2444,7 @@ s32 Mechanism_ProximityRiseUpdate_801423F8(Mechanism *e) {
 
     switch (e->state) {
     case 0:
-        if (Mechanism_PlayerNearBase_801426D4((Unk801426D4 *)obj, (UnkArg1 *)&e->unkE) != 0) {
+        if (Mechanism_PlayerNearBase_801426D4(obj, (UnkArg1 *)&e->unkE) != 0) {
             e->state = 1;
             e->unk6 = 0;
         }
@@ -2726,7 +2484,7 @@ s32 Mechanism_ProximityRiseUpdate_801423F8(Mechanism *e) {
         }
         break;
     case 2:
-        if (Mechanism_PlayerNearBase_801426D4((Unk801426D4 *)obj, (UnkArg1 *)&e->unkE) == 0) {
+        if (Mechanism_PlayerNearBase_801426D4(obj, (UnkArg1 *)&e->unkE) == 0) {
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
@@ -2768,7 +2526,7 @@ s32 Mechanism_ProximityRiseUpdate_801423F8(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_PlayerNearBase_801426D4(Unk801426D4 *obj, UnkArg1 *range) {
+s32 Mechanism_PlayerNearBase_801426D4(RoomObj *obj, UnkArg1 *range) {
     s32 z = obj->baseZ;
     s32 rz = range->rangeZ;
     s32 tz = D_800EC2CC_playerPosZ - z;
@@ -2818,8 +2576,8 @@ int Unused_MechanismCounter_801427C4(CounterState *object)
     return 0;
 }
 
-s32 Mechanism_EffectColumn_80142810(Arg0 *self) {
-    Type1CShatterVec3s pos;
+s32 Mechanism_EffectColumn_80142810(Mechanism *self) {
+    SVECTOR pos;
     RoomObj *obj;
     s32 step;
     s32 i;
@@ -2831,9 +2589,9 @@ s32 Mechanism_EffectColumn_80142810(Arg0 *self) {
     }
 
     for (i = 0; i < 20; i++) {
-        pos.x = obj->x + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * obj->sizeX)) / 255 - obj->sizeX / 2;
-        pos.y = 0xF6E0 - (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) - (i * step) / 20;
-        pos.z = obj->z + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * obj->sizeZ)) / 255 - obj->sizeZ / 2;
+        pos.vx = obj->x + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * obj->sizeX)) / 255 - obj->sizeX / 2;
+        pos.vy = 0xF6E0 - (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) - (i * step) / 20;
+        pos.vz = obj->z + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * obj->sizeZ)) / 255 - obj->sizeZ / 2;
         Effect_Spawn_80069918(5, (u16 *)&pos);
     }
 

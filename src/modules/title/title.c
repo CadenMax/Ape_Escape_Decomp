@@ -14,6 +14,9 @@
 #include "libgpu.h"
 #include "pad.h"
 #include "ottag.h"
+#include "gadget.h"
+#include "roommodel.h"
+#include "zako.h"
 
 #define PRESSED(m) ((D_800E53E0_pad.changed & D_800E53E0_pad.held) & (m))
 
@@ -39,11 +42,6 @@ typedef struct {
 } ModeSprite;
 
 typedef struct {
-    u16 start;                          // first frame of the animation
-    s16 end;                            // last frame of the animation
-} AnimEntry;
-
-typedef struct {
     s8 pad0[0x14];
     MATRIX *boneMats;                   // MATRIX * per bone
     s8 pad18[0xC];
@@ -57,7 +55,7 @@ typedef struct {
     s8 pad68[0x8];
     u16 nextAnim;                       // animation switched to when the current one passes its end frame
     s8 pad72[2];
-    AnimEntry *animTable;               // {start, end} frames per animation
+    AnimRange *animTable;               // {start, end} frames per animation
     s8 pad78[0x10];
 } Actor;
 
@@ -65,11 +63,6 @@ typedef struct {
     u8 pad0[4];
     u16 bone;                           // bone the model hangs on (D_800E9D20_boneMats index)
 } Model;
-
-typedef struct {
-    Model *model;                       // rigid model header (GadgetModel.model)
-    u8 pad4[0xC];
-} Obj;
 
 typedef struct Ent {
     u16 ofs;
@@ -97,15 +90,6 @@ typedef struct ObjA {
     u8 pad78[0x10];
 } ObjA;
 
-typedef struct ObjB {
-    u8 pad0[0x10];
-} ObjB;
-
-typedef struct ObjC {
-    u8 pad0[0x1C];
-    s32 rotOrMtx;                            // RoomModel.rotOrMtx (include/roommodel.h)
-} ObjC;
-
 typedef struct {
     u8 tag[3];
     u8 len;
@@ -130,13 +114,13 @@ extern u32 D_80137868_groundScroll;
 extern u8 D_80137980_groundModel[];
 extern MATRIX D_800E7DC0_projVerts;
 extern Actor D_80137870_actors[2];
-extern Obj D_801379C0_attachModels[2];
+extern GadgetModel D_801379C0_attachModels[2];
 extern MATRIX D_800E9D20_boneMats[];
 extern MATRIX D_800F47F0_poseMats[];
 extern s32 D_800F4670_cameraEye;
 extern s32 D_800F4678_cameraAt;
 extern s32 D_800EC3F0_cameraRot;
-extern ObjC D_801378C0[]; // not an object of its own: Title_LoadModels_80136AC0 only uses [6] (0x801378C0 + 6 * 0x20 = D_80137980_groundModel), so the base lies 0xC0 bytes before it, inside D_80137870_actors
+extern RoomModel D_801378C0[]; // not an object of its own: Title_LoadModels_80136AC0 only uses [6] (0x801378C0 + 6 * 0x20 = D_80137980_groundModel), so the base lies 0xC0 bytes before it, inside D_80137870_actors
 extern s32 D_8013786C_cursor;
 extern s32 D_80137834_optionRow;
 extern s32 D_800E55A0_padActionStickMode;
@@ -187,14 +171,14 @@ extern void Model_DrawWithClut_80017DB4(void *, MATRIX *, void *, s32);
 extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Model_ProjectRigid_800161E0(Obj *, MATRIX *, MATRIX *);
+extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Effect_DrawGlow_8006AC50(SVECTOR *, s32, s32);
 extern void Mem_Init_8008C0FC(void);
 extern void Model_BindWide_80015B50(ObjA *, u32 *);
 extern void Model_Bind_80015AE0(ObjA *, u32 *);
-extern void Model_BindRigid_80015D30(ObjB *, u32 *);
-extern void RoomModel_Bind_80015C54(ObjC *, u32 *);
+extern void Model_BindRigid_80015D30(Bytes16 *, u32 *);
+extern void RoomModel_Bind_80015C54(RoomModel *, u32 *);
 extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void Sound_SetStereo_80087D3C(s32);
 extern void DebugText_SetPosThunk_8008CD40(s32, s32);
@@ -459,7 +443,7 @@ void Title_DrawScene_8013674C(void) {
     a->posZ = 0x200;
     Matrix_FromDirXZ_80014824(&a->dir, a->boneMats);
     a->animFrame++;
-    if (a->animTable[a->anim].end < a->animFrame) {
+    if ((s16)a->animTable[a->anim].end < a->animFrame) {
         a->animFrame = a->animTable[(s16)a->nextAnim].start;
         a->anim = a->nextAnim;
     }
@@ -486,7 +470,7 @@ void Title_DrawScene_8013674C(void) {
     a->posZ = -0x200;
     Matrix_FromDirXZ_80014824(&a->dir, a->boneMats);
     a->animFrame++;
-    if (a->animTable[a->anim].end < a->animFrame) {
+    if ((s16)a->animTable[a->anim].end < a->animFrame) {
         a->animFrame = a->animTable[(s16)a->nextAnim].start;
         a->anim = a->nextAnim;
     }
@@ -541,12 +525,12 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
     }
 
     for (i = 4; i < 6; i++) { // groundModel[4..5] (0x10 each) are D_801379C0_attachModels[0..1]
-        Model_BindRigid_80015D30(&((ObjB *)&D_80137980_groundModel)[i], (u32 *)h + h->e[i].ofs);
+        Model_BindRigid_80015D30(&((Bytes16 *)&D_80137980_groundModel)[i], (u32 *)h + h->e[i].ofs);
     }
 
     for (i = 6; i < 7; i++) {
         RoomModel_Bind_80015C54(&D_801378C0[i], (u32 *)h + h->e[i].ofs);
-        ((ObjC *)(((i - 6) << 5) + (u32)&D_801378C0[6]))->rotOrMtx = 0;
+        ((RoomModel *)(((i - 6) << 5) + (u32)&D_801378C0[6]))->rotOrMtx = 0;
     }
 }
 

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "banana.h"
 
 // The objects, as main sees them: only their sizes (the frame layout) and the pad-1 held bits.
 typedef struct Pad {
@@ -6,10 +7,6 @@ typedef struct Pad {
     u16 held;                           // pad 1 buttons held (Banana_PadUpdate_801018A8)
     u8 pad66[0x78 - 0x66];
 } Pad;
-
-typedef struct Disp {
-    u8 pad0[0x170];
-} Disp;
 
 typedef struct Game {
     u8 pad0[0x85F4];
@@ -21,20 +18,20 @@ extern void InitGeom(void);
 extern s32 CdInit_8010DD20(void);
 extern s32 CdSetDebug_8010DEF8(s32 level);
 extern Pad *Banana_PadCreate_80101450(Pad *);
-extern Disp *Banana_DispCreate_80100FA4(Disp *);
+extern BananaDisp *Banana_DispCreate_80100FA4(BananaDisp *);
 extern Game *Banana_GameCreate_80105014(Game *);
 extern void Banana_PadInit_80101514(Pad *, s32, s32);
-extern void Banana_DispInit_801010C0(Disp *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Banana_DispSetClearBg_80101294(Disp *, s32);
+extern void Banana_DispInit_801010C0(BananaDisp *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Banana_DispSetClearBg_80101294(BananaDisp *, s32);
 extern void Banana_GameInit_80105184(Game *);
 extern void Banana_LoadDebugFont_80100F40(void);
 extern void Banana_PadUpdate_801018A8(Pad *);
-extern void Banana_GameUpdate_8010527C(Game *, Pad *, Disp *);
-extern void Banana_DispFlip_80101368(Disp *);
+extern void Banana_GameUpdate_8010527C(Game *, Pad *, BananaDisp *);
+extern void Banana_DispFlip_80101368(BananaDisp *);
 extern s32 VSync(s32);
 extern void srand(u32);
 extern void Banana_GameDestroy_801050A4(Game *, s32);
-extern void Banana_DispDestroy_80101060(Disp *, s32);
+extern void Banana_DispDestroy_80101060(BananaDisp *, s32);
 extern void Banana_PadDestroy_801014C0(Pad *, s32);
 extern void StopRCnt(u32);
 extern void StopCallback(void);
@@ -46,7 +43,7 @@ extern void StopCallback(void);
 // (docs/hidden-code.md).
 s32 Banana_Main_80100DB8(void) {
     Pad pad;
-    Disp disp;
+    BananaDisp disp;
     Game game;
 
     Gcc_main_80107628();

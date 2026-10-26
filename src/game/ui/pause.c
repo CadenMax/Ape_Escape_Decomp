@@ -34,26 +34,12 @@
 // The glyph of time digit d in the status screens' font.
 #define DIG(d) (((d) < 6) ? (d) + 0x6A : (d) + 0x74)
 
-// The Game block (include/game.h) from +0x8000 (D_800F4410_gameHi) as the slingshot ammo panel reads it: the two bullet caps, signed.
-typedef struct GameHiSling {
-    u8 pad0[0x15C];
-    s16 slingFlashMax;                  // Game.slingFlashMax (gameHi +0x15C = Game +0x815C)
-    s16 slingGuidedMax;                 // Game.slingGuidedMax (gameHi +0x15E = Game +0x815E)
-} GameHiSling;
-
 // The pause screen D_800BF034_pause.
 typedef struct PauseState {
     s8 state; // pause screen, see Pause_Run_8007FAB0
     s8 toGadgets; // open straight into gadget select
     s16 timer;
 } PauseState;
-
-// A position or rotation as three s16.
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s16;
 
 // The scratchpad (0x1F800000) as Pause_DrawRingButton reads it: Model_DrawScreen_800207D4's draw mode word.
 typedef struct {
@@ -116,12 +102,6 @@ typedef struct {
     u16 clut;
 } GadgetIcon;
 
-// The centre of a gadget button slot (D_800B2314_hudGadgetPos).
-typedef struct GadgetSlotPos {
-    s16 x;                              // centre x of gadget button slot i (the 32x32 button sprites are drawn at x - 0x10)
-    s16 y;                              // centre y of gadget button slot i (sprites drawn at y - 0x10)
-} GadgetSlotPos;
-
 // A pause-screen label (D_800B2724_pauseLabels): position, text position and sprite.
 typedef struct {
     s16 x;
@@ -151,7 +131,7 @@ typedef struct {
 } Sprt8UVClut;
 
 extern s32 D_800BF030_cheatHistory;
-extern GameHiSling D_800F4410_gameHi;
+extern GameHi D_800F4410_gameHi;
 extern s32 D_800B2300_cheatCodes[];
 extern PauseState D_800BF034_pause;
 extern PauseState D_800BF034_pause;
@@ -183,7 +163,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern s16 D_800F4E88_hudOxygen;
 extern u32 D_800B27F4_slingAmmoIconUVs[];
 extern s16 D_800F527C_ammoPanelIn;
-extern GadgetSlotPos D_800B2314_hudGadgetPos[];
+extern Vec2s D_800B2314_hudGadgetPos[];
 extern GadgetIcon D_800B2334_gadgetIcons[];
 extern PauseLabel D_800B2724_pauseLabels[];
 extern u8 D_800B2800_fontWidths[];
@@ -422,8 +402,8 @@ signed char Pause_GetState_8007F634(void)
 // four times per frame in ring states 1-3, passing its OT as well (unused).
 u8 *Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, u8 *prim, u32 *ot) {
     ScratchDrawMode *scr = (ScratchDrawMode *)0x1F800000;
-    Vec3s16 pos;
-    Vec3s16 rot;
+    Vec3s pos;
+    Vec3s rot;
     s32 scale[3];
     s32 temp;
     s32 temp2;

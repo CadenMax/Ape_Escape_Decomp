@@ -17,6 +17,8 @@
 #include "ottag.h"
 #include "sound.h"
 #include "camera.h"
+#include "collision.h"
+#include "debris.h"
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
@@ -61,21 +63,6 @@ typedef struct {
 } Particle;
 
 typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
-
-typedef struct {
     u8 active;
     u8 tick;
     s16 limit;
@@ -98,12 +85,6 @@ typedef struct {
     MATRIX out;
 } Scratch;
 
-typedef struct Pos8013E560 {
-    s16 x;
-    s16 y;
-    s16 z;
-} Pos8013E560;
-
 typedef struct Unk8013E688 {
     u16 x;                              // CollisionShape x (low half)
     u16 unk2;
@@ -111,12 +92,6 @@ typedef struct Unk8013E688 {
     u16 unk6;
     u16 z;                              // CollisionShape z (low half)
 } Unk8013E688;
-
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
 
 // the two attach points at 0x74/0x78 (Zako attach0/attach1)
 typedef struct AttachPoints {
@@ -134,14 +109,6 @@ typedef struct Pair {
     s16 pad3;
 } Pair;
 
-typedef struct UnkStruct8013 {
-    u8 unk00[0x20];
-    s16 radius;                         // CollisionShape radius
-    s16 height;                         // CollisionShape height
-    s16 unk24;
-    s16 flags;                          // CollisionShape flags (-0x4000 = bits 14 and 15)
-} UnkStruct8013;
-
 typedef struct {
     s32 unk00;     // 0x00
     s32 unk04;                          // 0x04
@@ -150,28 +117,11 @@ typedef struct {
     s32 life;                           // frames left to draw, 0 = free
 } Type52FindFreeBoltEntry;
 
-typedef struct Blob8 {
-    char data[8];
-} Blob8;
-
 typedef struct Type52SpawnBoltEntry {
-    Blob8 from;                         // bolt start point
-    Blob8 to;                           // bolt end point
+    Bytes8 from;                         // bolt start point
+    Bytes8 to;                           // bolt end point
     s32 life;                           // frames left to draw, 0 = free
 } Type52SpawnBoltEntry;
-
-typedef struct Unk8013FA90B {
-    s16 x;                              // muzzle x
-    s16 y;                              // muzzle y
-    s16 z;                              // muzzle z
-} Unk8013FA90B;
-
-typedef struct {
-    s16 x;
-    s16 y;                              // muzzle y
-    s16 z;                              // muzzle z
-    s16 unk6;
-} Unk8013FE94;
 
 typedef struct Sub {
     s16 x;                              // path point 0 x
@@ -193,13 +143,6 @@ typedef struct Unk80140538 {
     s8 unk00[0x7C];
     s8 loopSE;                          // looping sound slot (Zako +0x7C)
 } Unk80140538;
-
-typedef struct {
-    short x;
-    short y;
-    short z;
-    short pad;
-} Type19StartLightColumnVec3s;
 
 typedef struct HwBlk {
     u8 pad00[0xA]; // 0x00
@@ -283,7 +226,7 @@ extern void Zako_DropItems_8005218C(s32);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void memset(void *, s32, s32);
 extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
-extern void Collision_Set_80071EA4(s32 arg0, UnkStruct8013 *arg1, s32 arg2);
+extern void Collision_Set_80071EA4(s32 arg0, CollisionShape *arg1, s32 arg2);
 extern void Effect_DrawBolt_8006F2D4(Type52FindFreeBoltEntry *, void *, u16);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
@@ -295,7 +238,7 @@ extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
 extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
 extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern s32 Zako_FollowPath_800585F0(Zako *z, s16 speed, s8 pingPong, s8 use3D);
-extern void Effect_StartLightColumn_8006B37C(Type19StartLightColumnVec3s *v);
+extern void Effect_StartLightColumn_8006B37C(SVECTOR *v);
 extern void Zako_OrbitPoint_80056258(Zako *z, s16 cx, s16 cz, s16 radius, s16 step);
 extern void Vec_Length_80046638(s32, s32, s32);
 extern void Zako_SpawnEffect_80057524(Zako *z, s16 effectId, s32 dx, s32 dy, s32 dz);
@@ -860,7 +803,7 @@ void ZakoAI_Type4E_DrawLeaves_8013E1E0(void) {
     MATRIX m;
     Scratch *sp = (Scratch *)0x1F800000;
     Leaf *p;
-    PolyFT4 *prim;
+    PolyFT4Words *prim;
     u32 *ot;
     s32 i;
     s32 sy;
@@ -939,7 +882,7 @@ void ZakoAI_Type4E_DrawLeaves_8013E1E0(void) {
 }
 
 void ZakoAI_Type4E_Blow_8013E560(Zako *z) {
-    Pos8013E560 pos;
+    Vec3s pos;
     s32 vx;
     s32 vz;
 
@@ -1441,12 +1384,12 @@ void ZakoAI_Type52_UpdateCollider_8013F844(Zako *self) {
 }
 
 void ZakoAI_Type52_RegisterCollider_8013F8A4(s32 owner) {
-    ((UnkStruct8013 *)&D_80143170_type52Collider)->flags = -0x4000;
-    ((UnkStruct8013 *)&D_80143170_type52Collider)->radius = 0x258;
-    ((UnkStruct8013 *)&D_80143170_type52Collider)->unk24 = 0;
-    ((UnkStruct8013 *)&D_80143170_type52Collider)->height = 0x320;
+    ((CollisionShape *)&D_80143170_type52Collider)->flags = -0x4000;
+    ((CollisionShape *)&D_80143170_type52Collider)->radius = 0x258;
+    ((CollisionShape *)&D_80143170_type52Collider)->attack = 0;
+    ((CollisionShape *)&D_80143170_type52Collider)->height = 0x320;
     ((void (*)(void))ZakoAI_Type52_UpdateCollider_8013F844)();
-    Collision_Set_80071EA4(4, ((UnkStruct8013 *)&D_80143170_type52Collider), owner);
+    Collision_Set_80071EA4(4, ((CollisionShape *)&D_80143170_type52Collider), owner);
 }
 
 void ZakoAI_Type52_ClearBolts_8013F904(void) {
@@ -1471,7 +1414,7 @@ s32 ZakoAI_Type52_FindFreeBolt_8013F948(void) {
     return -1;
 }
 
-void ZakoAI_Type52_SpawnBolt_8013F984(Blob8 *from, Blob8 *to) {
+void ZakoAI_Type52_SpawnBolt_8013F984(Bytes8 *from, Bytes8 *to) {
     s32 idx;
     Type52SpawnBoltEntry *p;
 
@@ -1497,7 +1440,7 @@ void ZakoAI_Type52_DrawBolts_8013FA20(void) {
     }
 }
 
-void ZakoAI_Type52_MuzzlePos_8013FA90(Zako *self, Unk8013FA90B *out) {
+void ZakoAI_Type52_MuzzlePos_8013FA90(Zako *self, Vec3s *out) {
     out->x = self->posX + ((self->dir.vx * 195) >> 9);
     out->y = self->posY - 100;
     out->z = self->posZ + ((self->dir.vz * 195) >> 9);
@@ -1517,7 +1460,7 @@ void ZakoAI_Type52_Zap_8013FAF4(Zako *obj, SVECTOR *pos) {
         v.vx = D_800EC2A0_player.posX;
         v.vy = D_800EC2A0_player.posY;
         v.vz = D_800EC2A0_player.posZ;
-        ZakoAI_Type52_SpawnBolt_8013F984((Blob8 *)pos, (Blob8 *)&v);
+        ZakoAI_Type52_SpawnBolt_8013F984((Bytes8 *)pos, (Bytes8 *)&v);
     }
 
     for (i = 8; i > 0; i--) {
@@ -1537,7 +1480,7 @@ void ZakoAI_Type52_Zap_8013FAF4(Zako *obj, SVECTOR *pos) {
         v.vx = pos->vx + ((v.vx * scale) >> 12);
         v.vy = pos->vy + ((v.vy * scale) >> 12);
         v.vz = pos->vz + ((v.vz * scale) >> 12);
-        ZakoAI_Type52_SpawnBolt_8013F984((Blob8 *)pos, (Blob8 *)&v);
+        ZakoAI_Type52_SpawnBolt_8013F984((Bytes8 *)pos, (Bytes8 *)&v);
     }
 
     if (!(obj->flags.w & 1)) {
@@ -1575,12 +1518,12 @@ void ZakoAI_Type52_StopZap_8013FE4C(Zako *self) {
 }
 
 void ZakoAI_Type52_ZapIfPlayerNear_8013FE94(Zako *self) {
-    Unk8013FE94 muzzle;
+    SVECTOR muzzle;
 
-    ZakoAI_Type52_MuzzlePos_8013FA90(self, (Unk8013FA90B *)&muzzle);
+    ZakoAI_Type52_MuzzlePos_8013FA90(self, (Vec3s *)&muzzle);
 
-    if (Player_WithinXZ_80057114(muzzle.x, muzzle.z, 0x400) != 0) {
-        ZakoAI_Type52_Zap_8013FAF4(self, (SVECTOR *)&muzzle);
+    if (Player_WithinXZ_80057114(muzzle.vx, muzzle.vz, 0x400) != 0) {
+        ZakoAI_Type52_Zap_8013FAF4(self, &muzzle);
 
         if (D_800EC410_game.frame & 1) {
             Zako_SetTypeModel_80052058(self, 0x52);
@@ -1736,7 +1679,7 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
         ZakoAI_Type52_TurnToPlayer_8013FF1C(obj);
 
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
-            ZakoAI_Type52_MuzzlePos_8013FA90(obj, (Unk8013FA90B *)&v);
+            ZakoAI_Type52_MuzzlePos_8013FA90(obj, (Vec3s *)&v);
 
             if (Player_WithinXZ_80057114(v.vx, v.vz, 0x400) != 0) {
                 obj->state = 4;
@@ -2039,13 +1982,13 @@ void ZakoAI_Type19_StopLoopSE_80140EDC(Zako *z) {
 }
 
 void ZakoAI_Type19_StartLightColumn_80140F20(Zako *z) {
-    Type19StartLightColumnVec3s pos;
-    Type19StartLightColumnVec3s v;
+    SVECTOR pos;
+    SVECTOR v;
 
     memset(&v, 0, 8);
-    v.x = z->posX;
-    v.y = z->posY;
-    v.z = z->posZ;
+    v.vx = z->posX;
+    v.vy = z->posY;
+    v.vz = z->posZ;
     pos = v;
     Effect_StartLightColumn_8006B37C(&pos);
 }

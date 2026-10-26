@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "banana.h"
 
 typedef struct {
     POLY_FT4 e[2];
@@ -13,14 +14,9 @@ typedef struct {
     s32 vramY;                          // glyph cell area VRAM y (ty)
 } Obj;
 
-typedef struct {
-    u8 pad[0x84];
-    u8 bufIndex;                        // display double-buffer index (Banana_Disp* +0x84)
-} Arg;
-
 extern s32 MoveImage_80108BD8(RECT *rect, s32 x, s32 y);
 
-void Banana_DebugTextPrint_80107338(Obj *o, Arg *a, s32 x, s32 y, u8 *str) {
+void Banana_DebugTextPrint_80107338(Obj *o, BananaDisp *a, s32 x, s32 y, u8 *str) {
     RECT r;
     s32 k = a->bufIndex;
 

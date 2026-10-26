@@ -1,20 +1,11 @@
 #include "ctx.h"
-
-typedef struct Block {
-    struct Block *next;
-    s32 size;
-} Block;
+#include "minigame_heap.h"
 
 extern Block *D_801404B8_heapHead;
 extern u8 *D_801404BC_heapEnd;
 extern s32 D_801404B0_lastFileSize;
-typedef struct {
-    s16 flag;
-    s16 pad[5];
-} Panic;
 
 extern Panic D_801FFFFF_heapPanic;
-#define HEAP_PANIC() (D_801FFFFF_heapPanic.flag = 0)
 
 void Ski_Free_8011F244(void *ptr) {
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match

@@ -29,11 +29,6 @@ typedef struct {
     UnalignedPair dir;
 } RadarDir;
 
-// One draw buffer's ordering table (DrawBuffer is 0x4078 bytes).
-typedef struct Entry {
-    u32 ot[4126];
-} Entry;
-
 // The projected-vertex buffer read at +0x140 (the screen point the radar's blip is drawn at).
 typedef struct ProjVertsView {
     u8 pad0[0x140];
@@ -136,7 +131,7 @@ void Radar_UpdateGadget_80099E50(void) {
 
         if (n > 0) {
             g = &D_800EC410_game;
-            { Entry *e = (Entry *)g->db[0].ot; ot = (e + g->bufIdx)->ot + 1; }
+            { OtBuf *e = (OtBuf *)g->db[0].ot; ot = (e + g->bufIdx)->ot + 1; }
 
             if (n < 0x15) {
                 c = n * 8 + 0x20;

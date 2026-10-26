@@ -1,16 +1,13 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad[0xF0];
-} Pad;
+#include "mini3_libpad.h"
 
 extern s32 D_80118C54_padChanStop;
 extern s32 D_80118C50_padChanStart;
 extern s32 D_80118C38_padIntExec;
 extern s32 D_8011CAF0_padRestPeriod[];
 extern s32 D_8011CAF4_padRestPeriod1[];
-extern Pad *D_80118C34_padPorts;
-extern void (*D_80118C04_padFuncClrInfo)(Pad *);
+extern PadPort *D_80118C34_padPorts;
+extern void (*D_80118C04_padFuncClrInfo)(PadPort *);
 
 s32 PadEnableCom_80112244(s32 mode) {
     u32 cur;

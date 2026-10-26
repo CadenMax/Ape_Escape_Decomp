@@ -16,6 +16,8 @@
 #include "roommodel.h"
 #include "ottag.h"
 #include "libgpu.h"
+#include "collision.h"
+#include "effect.h"
 
 #define RND() ((((s32)((u32)(u16)(D_800AE9D0_rand1 = (u16)(D_800AE9D0_rand1 * 5 + 1)) >> 8)) - 0x80) / 4)
 
@@ -47,25 +49,17 @@ typedef struct {
     u32 xy3;
 } PolyG4;
 
-typedef struct Blob8 {
-    s8 b[8];
-} Blob8;
-
 typedef struct {
-    Blob8 pos;                          // first 8 bytes: the position (ring centre, drift position, ribbon's first edge point)
-    Blob8 unk08;
+    Bytes8 pos;                          // first 8 bytes: the position (ring centre, drift position, ribbon's first edge point)
+    Bytes8 unk08;
     s8 timer;                           // frames left, 0 = free; frames left (8, or 0x10 for kind 2)
     s8 prev;                            // the `prev` argument: slot the ribbon joins
     s8 zakoSlot;                        // owning zako slot; also read as object
     s8 type;                            // handler index (0 ribbon, 1 drift, 2 ring)
 } AddEffectEntry;
 
-typedef struct Half {
-    s8 b[8];
-} Half;
-
 typedef struct Anim {
-    Half h[2];
+    Bytes8 h[2];
     s8 timer;                           // frames left; passed (minus 1) as the fade of each edge
     s8 prev;                            // slot of the entry the ribbon joins
     s8 zakoSlot;                        // owning zako slot (type 0x3C draws mode 8)
@@ -88,16 +82,6 @@ typedef struct {
     s8 size;
 } Ring;
 
-typedef struct {
-    u16 x;
-    u16 y;
-    u16 z;
-} Vec3us;
-
-typedef struct Unk60 {
-    u8 b[8];
-} Unk60;
-
 typedef struct Unk80144F38 {
     char pad0[0x24];
     s32 posX;                           // 0x24 position (object header posX)
@@ -106,7 +90,7 @@ typedef struct Unk80144F38 {
     char pad30[0x5C - 0x30];
     s16 animFrame;                      // 0x5C animFrame
     char pad5E[2];
-    Unk60 dir;                          // 0x60 facing, copied from the zako's dir
+    Bytes8 dir;                          // 0x60 facing, copied from the zako's dir
     char pad68[0x70 - 0x68];
     s16 velX;                           // velocity x, added to posX per frame (halved on each bounce)
     s16 velY;                           // velocity y: +4 per frame (gravity), negated / 3 on a bounce
@@ -129,23 +113,6 @@ typedef struct Entity {
     s16 velZ;                           // velocity z
     s16 bounces;                        // ground hits; 2 = stopped and not drawn
 } Entity;
-
-typedef struct {
-    u8 pad0[0x4078];
-} Big;
-
-typedef struct Vec3s {
-    s16 x;    // 0x00
-    s16 y;                              // 0x02
-    s16 z;    // 0x04
-} Vec3s;
-
-typedef struct Point {
-    u16 x;
-    u16 y;
-    u16 z;
-    u16 pad;
-} Point;
 
 typedef struct Particle {
     u16 x;
@@ -188,20 +155,6 @@ typedef struct {
 } Task;
 
 typedef struct {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting, 1 sliding, 2 ramping RoomObj.unk2E, 3 done; 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (first of the two objects; the second is roomObj + 1)
-    s16 timer;                          // frame counter of the slide and then of the unk2E ramp; frame counter of the sequence
-    s16 watchEntry;                     // spawn entry whose state 1 starts the slide; spawn entry whose state 1 starts the sequence
-    s16 duration;                       // slide length in frames
-    s16 offsetZ;                        // z distance both objects slide from baseZ
-    s16 rampEnd;                        // end value of the RoomObj.unk2E ramp on both objects (runs from 360 down to it); the Init writes it straight in when already triggered; unk2E is a spin period in frames for kinds 2-5 with shape 0x3000 (include/roomobj.h)
-    s16 rampDuration;                   // length in frames of the unk2E ramp (state 2; state 3 when the timer passes it)
-    s16 unk12;
-    s16 loopSE;                         // handle of loop SE 0x7F while sliding
-} EventSeqInitActor;
-
-typedef struct {
     s16 unk0, state, index, counter, channel, kind, value;
 } SpinRampInitTask;
 
@@ -232,37 +185,6 @@ typedef struct {
     Channel *channels;
 } Extra;
 
-typedef struct SpinRampUpdateAnim {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting, 1 ramping, 2 done
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // ramp frame counter
-    s16 watchEntry;                     // spawn entry whose state 2 starts the ramp
-    s16 mode;                           // 1 ramps RoomObj.unk2E; 2 also switches the object to kind 3 (kind |= 0x103, mode 2, unk1C = 2, unk36 = 0, phase converted) and ramps unk2C
-    s16 rampEnd;                        // end value of the ramp (360 down to abs(rampEnd)), negated when rampEnd < 0; the Init writes it straight in when the watched entry is already at state 3; unk2C/unk2E are spin periods in frames for kinds 2-5 with shape 0x3000 (include/roomobj.h)
-    s16 duration;                       // ramp length in frames
-} SpinRampUpdateAnim;
-
-typedef struct UnkArg {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // slide frame counter
-    s16 watchEntry;                     // spawn entry whose state 1 starts the slide
-    s16 unkA;
-    u16 offsetZ;                        // z distance of the slide
-} UnkArg;
-
-typedef struct SlideZUpdateAnim {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting, 1 sliding, 2 done
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // slide frame counter
-    s16 watchEntry;                     // spawn entry whose state 1 starts the slide (and sets D_800AFB00_slideZFlag)
-    s16 duration;                       // slide length in frames
-    s16 offsetZ;                        // z distance of the slide from baseZ
-} SlideZUpdateAnim;
-
 typedef struct HideOnFlagInitEntry {
     s32 type;                           // 0x00 trigger zone type (Room_CheckTriggerZones' Zone.type); type-3 zones are disabled (set to 0) once D_800AFB00_slideZFlag is set
     u8 pad4[0x24];
@@ -273,36 +195,6 @@ typedef struct HideOnFlagInitActor {
     s16 model;                          // index into D_800B4E24_roomModels hidden (areaMask 0) when the flag is set, < 0 = none
 } HideOnFlagInitActor;
 
-typedef struct EventSeqUpdateAnim {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting, 1 after camera 0, 2 after camera 1, 3 done
-    s16 unk4;
-    s16 timer;                          // frame counter of the current step
-    s16 watchEntry;                     // spawn entry whose state 1 starts event camera 0 (< 0 = mechanism off)
-    s16 delay1;                         // frames after camera 0 before camera 1
-    s16 delay2;                         // frames after camera 1 before camera 2
-    s16 target1;                        // first spawn entry set to state 1 with camera 1
-    s16 target2;                        // second spawn entry set to state 1 with camera 1
-    s16 target3;                        // spawn entry set to state 5 with camera 2 and SE 0xB3
-} EventSeqUpdateAnim;
-
-typedef struct Unk80143524 {
-    s16 unk0; // 0x00
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4; // 0x04
-    s16 timer;                          // ramp frame counter (Mechanism_SpinStartUpdate counts it up to unkA)
-} Unk80143524;
-
-typedef struct Arg801436A8 {
-    s16 unk0;
-    u16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 timer;                          // frame counter of BossRoomUpdate's state 4 (Game_Transition(0x12) once it passes limit)
-    u16 startState;                     // state the mechanism starts in (copied to state); 5 sets entry `index` from 4 to 5 and hides that entry's object
-    s16 unkA;
-    s16 index;                          // spawn entry BossRoomUpdate sets from state 4 to 5 (SE 0xB3) once `ready` is set; Init does the same and hides its object when starting in state 5 or in Time Attack (game mode 0x13)
-} Arg801436A8;
-
 typedef struct { s16 p0,state,p4,timer,p8,pA,index,limit,ready; } BossRoomUpdateActor;
 
 typedef struct {
@@ -312,73 +204,9 @@ typedef struct {
 } Object;
 
 typedef struct {
-    s16 unk0, state;
-    u8 pad4[20];
-} OpenPairInitEntry;
-
-typedef struct {
     u8 pad0[0x228];
-    OpenPairInitEntry *entries;
+    Channel *entries;
 } Context;
-
-typedef struct OpenPairUpdateEntry {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 unk6;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} OpenPairUpdateEntry;
-
-typedef struct {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting for Spike, 1 running; 0x02 Mechanism.state: 1 opens both entries, then 2; 0x02 Mechanism.state: 0 waiting, 1 started
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 index1;                         // first spawn entry opened (state 4 -> 5)
-    s16 index2;                         // second spawn entry opened (state 4 -> 5)
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 startRunning;                   // 1 = start in object mode 2 (running) with state 1; else mode 1 (links only), state 0 until Spike stands on it
-} Arg;
-
-typedef struct Bank {
-    u8 pad0[0x100];
-    s32 freezeFlags;                    // 0x8100 Game.freezeFlags
-    u8 pad104[0x124];
-    OpenPairUpdateEntry *mechanisms;                // 0x8228 Game.mechanisms
-} Bank;
-
-typedef struct GrowObj {
-    s16 unk0;
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 scale;                          // current scale, 0x1000 = full size; passed to the apply function
-    s16 axis;                           // 0 scales x (sizeX), 1 z (sizeZ), else y (sizeY)
-    s16 countEntry;                     // spawn entry whose count drives the scale (< 0 = use the count argument)
-    s16 holdFrames;                     // hold length loaded on reaching full scale
-    s16 shrinkStep;                     // subtracted from the scale per frame in state 2
-    s16 scaleMin;                       // smallest (rest) scale; the loop SE runs while scale != scaleMin
-    s16 timer;                          // hold countdown in state 1
-    s16 loopSE;                         // handle of loop SE 0x7F, -1 = none
-} GrowObj;
-
-typedef struct Obj {
-    s8 pad0[6];
-    s16 sizeX;                          // 0x06 RoomObj.sizeX
-    s16 sizeY;                          // 0x08 RoomObj.sizeY
-    s16 sizeZ;                          // 0x0A RoomObj.sizeZ
-    s8 padC[2];
-    s16 model;                          // 0x0E RoomObj.model
-    s8 pad10[0x22];
-    s16 baseSizeX;                      // 0x32 RoomObj.unk32: sizeX at scale 1 (Mechanism_CountGrowInit copies sizeX here)
-    s16 baseSizeY;                      // 0x34 RoomObj.unk34: sizeY at scale 1
-    s16 baseSizeZ;                      // 0x36 RoomObj.unk36: sizeZ at scale 1
-} Obj;
 
 typedef struct Cmd {
     s8 pad0[6];
@@ -396,52 +224,6 @@ typedef struct WobbleOnHitUpdateActor {
     s16 model2;                         // room model wobbled the opposite way (-angle), < 0 = none
     s16 unkE;
 } WobbleOnHitUpdateActor;
-
-typedef struct Eff {
-    VECTOR pos;
-    u8 pad10[8];
-    SVECTOR rot;
-    s16 radius;                         // 0x20 CollisionShape.radius
-    u8 pad22[2];
-    s16 unk24;
-    s16 flags;                          // 0x26 CollisionShape.flags
-} Eff;
-
-typedef struct GrowInInitTask {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // grow frame counter (the Update compares it with duration)
-    s16 watchEntry;                     // spawn entry whose state 1 starts the grow-in
-} GrowInInitTask;
-
-typedef struct Ent {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state: 0 hidden, waiting for watchEntry; 1 growing; 2 done
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames grown so far (z scale = timer / duration)
-    s16 watchEntry;                     // spawn entry whose state 1 starts the grow-in
-    s16 duration;                       // grow length in frames
-} Ent;
-
-typedef struct Scale {
-    s16 x;
-    s16 y;
-    s16 z;
-} Scale;
-
-typedef struct StepLiftUpdateActor {
-    s16 unk0;
-    s16 state;
-    s16 index;
-    s16 stepLatch;                      // 1 after the lift started until Spike's floor object goes < 0; blocks restarting while he stays on
-    s16 loopSE;                         // handle of loop SE 0xAE while it runs
-    s16 unkA;
-    s16 stopStep;                       // the lift stops (mode 1, SE 0xAE stopped) when RoomObj.unk32 reaches stopStep * 2 + 1 (unk32 is the path step counter on kinds 2 and 8/12/14, include/roomobj.h)
-    s16 startX;                         // object position when it started (written, no reader in this module)
-    s16 startY;                         // see startX
-    s16 startZ;                         // see startX
-} StepLiftUpdateActor;
 
 typedef struct { s16 v; } S16w;
 
@@ -470,15 +252,11 @@ extern u16 D_800AE9D2_rand2;
 extern u8 D_800E78A2_zakoGenTrigger;
 extern ZakoCtl D_800E7890_zakoCtl;
 extern u8 D_801449D8_slamChunks[];
-// A ring template (0x54 bytes; Effect_SpawnRings_800702E4).
-typedef struct {
-    u8 pad[0x54];
-} RingTemplate;
 
-extern RingTemplate D_801449F0_slamRings[];
+extern RingEffect D_801449F0_slamRings[];
 extern s16 D_80145D30_type1EArcPoint[3];
 extern u8 D_801449E4_appearChunks;
-extern RingTemplate D_80144AEC_growInRings[];
+extern RingEffect D_80144AEC_growInRings[];
 extern u8 D_800B1DB0_ringTemplate3[];
 extern u8 D_80145D48_boltStrikePoints[];
 extern u8 D_80145D40_emitterPoints[];
@@ -506,7 +284,7 @@ extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void Matrix_FromDirXZ_80014824(void *, s32);
 extern void Model_PoseBones_800157A0(ZakoType57Debris *, s32);
 extern void Model_ProjectVerts_80016A80(ZakoType57Debris *);
-extern void Model_DrawEnvOrLit_80016EDC(Big *, u8 *, ZakoType57Debris *);
+extern void Model_DrawEnvOrLit_80016EDC(void *, u8 *, ZakoType57Debris *);
 extern void Zako_DropItems_8005218C(Zako *);
 extern s32 Zako_SeesPlayer_800567D8(Zako *z, s32 fovDeg, s32 minDot, s16 radius);
 extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
@@ -567,12 +345,12 @@ extern void Camera_Shake_80048A20(s32);
 extern void Zako_TriggerGenerator_80052D0C(s8 trigger);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern Eff *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, Eff *, s32);
+extern CollisionShape *Collision_AllocShape_80072280(void);
+extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
 
 void TrickCastle_UpdateEffectSlots_8013DAFC(void);
 void ZakoAI_Type57_UpdateDebris_8013F4B4(void);
-s32 TrickCastle_CountGrowApply_80143E94(Obj *obj, Cmd *cmd);
+s32 TrickCastle_CountGrowApply_80143E94(RoomObj *obj, Cmd *cmd);
 
 // ---- Trick Castle ---------------------------------------------------------
 
@@ -630,7 +408,7 @@ void TrickCastle_InitEffectSlots_8013D13C(void) {
     Zako_AddFrameHook_800575A8(&TrickCastle_UpdateEffectSlots_8013DAFC);
 }
 
-void TrickCastle_DrawFadeQuad_8013D230(Half *v, s32 a, s32 b, s32 n) {
+void TrickCastle_DrawFadeQuad_8013D230(Bytes8 *v, s32 a, s32 b, s32 n) {
     u32 sxy[4];
     s32 otz[1];
     PolyG4 *p;
@@ -704,7 +482,7 @@ s32 TrickCastle_FindFreeEffectSlot_8013D4F8(void) {
     return -1;
 }
 
-s32 TrickCastle_AddEffect_8013D54C(s32 type, s32 zakoSlot, Blob8 *p0, Blob8 *p1, s32 prev) {
+s32 TrickCastle_AddEffect_8013D54C(s32 type, s32 zakoSlot, Bytes8 *p0, Bytes8 *p1, s32 prev) {
     s32 slot;
     AddEffectEntry *fx;
 
@@ -728,7 +506,7 @@ s32 TrickCastle_AddEffect_8013D54C(s32 type, s32 zakoSlot, Blob8 *p0, Blob8 *p1,
 }
 
 void TrickCastle_EffectRibbon_8013D628(Anim *fx) {
-    Half quad[4];
+    Bytes8 quad[4];
     Anim *other;
     s32 mode;
 
@@ -850,8 +628,8 @@ void TrickCastle_UpdateEffectSlots_8013DAFC(void) {
 
 // ---- Zako type 0x3C -------------------------------------------------------
 
-void ZakoAI_Type3C_PieceDust_8013DC04(Vec3us *pos) {
-    Vec3us dust;
+void ZakoAI_Type3C_PieceDust_8013DC04(Vec3u *pos) {
+    Vec3u dust;
     s32 i;
 
     Effect_SpawnFrom_8006974C(0xC8, pos, D_801449D4_effectScripts, 0);
@@ -881,7 +659,7 @@ void ZakoAI_Type3C_InitPieces_8013DD64(Zako *z) {
         Zako_SetTypeModel_80052058((s32)p, id);
         Zako_GetAnimTable_800520C8((ZakoType57Debris *)p, id);
         p->animFrame = 0;
-        p->dir = *(Unk60 *)&z->dir;
+        p->dir = *(Bytes8 *)&z->dir;
         p->posX = z->posX;
         p->posY = z->posY;
         p->posZ = z->posZ;
@@ -915,7 +693,7 @@ void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *obj) {
             if (obj->posY < D_80144F38_type3CPieces[i].posY) {
                 D_80144F38_type3CPieces[i].posY = obj->posY;
                 D_80144F38_type3CPieces[i].bounces++;
-                ZakoAI_Type3C_PieceDust_8013DC04((Vec3us *)e->rootTrans);
+                ZakoAI_Type3C_PieceDust_8013DC04((Vec3u *)e->rootTrans);
 
                 if (i % 3 == 0) {
                     Obj_PlaySE_80055424(obj, 0x60);
@@ -933,7 +711,7 @@ void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *obj) {
                 Matrix_FromDirXZ_80014824(e->dir, e->boneMats);
                 Model_PoseBones_800157A0((ZakoType57Debris *)e, 3);
                 Model_ProjectVerts_80016A80((ZakoType57Debris *)e);
-                Model_DrawEnvOrLit_80016EDC((Big *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (ZakoType57Debris *)e);
+                Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (ZakoType57Debris *)e);
                 ZakoAI_Type3C_PieceEffect_8013DD40(e->rootTrans);
             }
         }
@@ -1093,7 +871,7 @@ void ZakoAI_Type3C_Attack_8013E6A4(Zako *e) {
         ZakoAI_Type3C_FrameSE_8013E654(e, 0x23, -1);
     }
 
-    e->unkDE = TrickCastle_AddEffect_8013D54C(0, e->slot, (Blob8 *)e->attach1, (Blob8 *)e->attach0, e->unkDE);
+    e->unkDE = TrickCastle_AddEffect_8013D54C(0, e->slot, (Bytes8 *)e->attach1, (Bytes8 *)e->attach0, e->unkDE);
     ZakoAI_Type3C_CheckHit_8013E1F4(e, swinging);
 }
 
@@ -1305,7 +1083,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
                 vel.x = 0;
                 vel.y = -0x46;
                 vel.z = 0;
-                TrickCastle_AddEffect_8013D54C(1, z->slot, (Blob8 *)&pos, (Blob8 *)&vel, 0);
+                TrickCastle_AddEffect_8013D54C(1, z->slot, (Bytes8 *)&pos, (Bytes8 *)&vel, 0);
             }
 
             if (z->animFrame >= z->animTable[z->anim].end) {
@@ -1329,7 +1107,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
 
         if (Zako_FollowPath_800585F0(z, ZakoAI_Type3C_MoveSpeed_8013E308((s32)z), 0, 1) != 0) {
             z->state = 8;
-            Obj_TurnToward_8005687C(z, ((Point *)z->path)[1].x - z->posX, ((Point *)z->path)[1].z - z->posZ, 0, z->turnSpeed);
+            Obj_TurnToward_8005687C(z, (u16)((SVECTOR *)z->path)[1].vx - z->posX, (u16)((SVECTOR *)z->path)[1].vz - z->posZ, 0, z->turnSpeed);
         }
 
         Obj_ApplyVelocity_80055510(z);
@@ -1443,7 +1221,7 @@ void ZakoAI_Type57_UpdateDebris_8013F4B4(void) {
                 ScaleMatrix(e->boneMats, scale);
                 Model_PoseBones_800157A0(e, 3);
                 Model_ProjectVerts_80016A80(e);
-                Model_DrawEnvOrLit_80016EDC((Big *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
+                Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
             }
         }
     }
@@ -1857,7 +1635,7 @@ void ZakoAI_Type1E_Attack_801403FC(Zako *self) {
             ZakoAI_Type1E_SlamEffect_801400B4(self, D_80145D38_type1ECharged);
         }
 
-        self->unkDE = TrickCastle_AddEffect_8013D54C(0, self->slot, (Blob8 *)p0, (Blob8 *)p1, self->unkDE);
+        self->unkDE = TrickCastle_AddEffect_8013D54C(0, self->slot, (Bytes8 *)p0, (Bytes8 *)p1, self->unkDE);
     }
 }
 
@@ -2030,7 +1808,7 @@ void ZakoAI_Type1E_AppearEffect_80140B40(Zako *z) {
 
     if (((rnd >> 8) & 0xF) == 0) {
         Obj_PlaySE_80055424(z, 0x5B);
-        TrickCastle_AddEffect_8013D54C(2, z->slot, (Blob8 *)&pos, (Blob8 *)&pos, 0);
+        TrickCastle_AddEffect_8013D54C(2, z->slot, (Bytes8 *)&pos, (Bytes8 *)&pos, 0);
     }
 
     if (D_800EC410_game.frame % 10 == 0) {
@@ -2196,7 +1974,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
 
                 if (z->animFrame < z->animTable[z->anim].start + 0x18) {
                     hand = z->attach0;
-                    TrickCastle_AddEffect_8013D54C(2, z->slot, (Blob8 *)hand, (Blob8 *)hand, 0);
+                    TrickCastle_AddEffect_8013D54C(2, z->slot, (Bytes8 *)hand, (Bytes8 *)hand, 0);
                 }
             }
 
@@ -2780,7 +2558,16 @@ int Mechanism_SlidePairInit_80142840(Task *task)
     return 0;
 }
 
-s32 Mechanism_SlidePairUpdate_8014296C(EventSeqInitActor *p) {
+// Mechanism fields as Mechanism_SlidePairUpdate_8014296C and Mechanism_EventSeqInit_801432F0 use them:
+//   state: 0 waiting, 1 sliding, 2 ramping RoomObj.unk2E, 3 done; 0x02 Mechanism.state
+//   unk6 (timer): frame counter of the slide and then of the unk2E ramp; frame counter of the sequence
+//   unk8 (watchEntry): spawn entry whose state 1 starts the slide; spawn entry whose state 1 starts the sequence
+//   unkA (duration): slide length in frames
+//   unkC (offsetZ): z distance both objects slide from baseZ
+//   unkE (rampEnd): end value of the RoomObj.unk2E ramp on both objects (runs from 360 down to it); the Init writes it straight in when already triggered; unk2E is a spin period in frames for kinds 2-5 with shape 0x3000 (include/roomobj.h)
+//   unk10 (rampDuration): length in frames of the unk2E ramp (state 2; state 3 when the timer passes it)
+//   unk14 (loopSE): handle of loop SE 0x7F while sliding
+s32 Mechanism_SlidePairUpdate_8014296C(Mechanism *p) {
     RoomObj *ent;
     Mechanism *sb;
     s32 state;
@@ -2794,26 +2581,26 @@ s32 Mechanism_SlidePairUpdate_8014296C(EventSeqInitActor *p) {
 
     switch (p->state) {
     case 0:
-        sb = &D_800EC410_game.mechanisms[p->watchEntry];
+        sb = &D_800EC410_game.mechanisms[p->unk8];
         state = sb->state;
         if (state == 1) {
             p->state = state;
-            p->timer = 0;
-            p->loopSE = Sound_PlayLooped_800879B8(0, 0x7F);
+            p->unk6 = 0;
+            p->unk14 = Sound_PlayLooped_800879B8(0, 0x7F);
         }
         break;
     case 1:
-        lim = p->duration;
-        p->timer = p->timer + 1;
-        if (lim < p->timer) {
+        lim = p->unkA;
+        p->unk6 = p->unk6 + 1;
+        if (lim < p->unk6) {
             p->state = 2;
-            p->timer = 0;
-            Sound_StopSE_80088144(0x7F, p->loopSE);
+            p->unk6 = 0;
+            Sound_StopSE_80088144(0x7F, p->unk14);
             Sound_PlaySE_800878D0(0x6B);
-            ent->z = ent->baseZ + p->offsetZ;
+            ent->z = ent->baseZ + p->unkC;
             ent->baseZ = ent->z;
             ent = &D_800EC410_game.roomObjs[p->roomObj + 1];
-            pos = ent->baseZ + p->offsetZ;
+            pos = ent->baseZ + p->unkC;
             idx = ent->model;
             ent->z = pos;
 
@@ -2823,9 +2610,9 @@ s32 Mechanism_SlidePairUpdate_8014296C(EventSeqInitActor *p) {
 
             ent->baseZ = ent->z;
         } else {
-            ent->z = ent->baseZ + p->timer * p->offsetZ / lim;
+            ent->z = ent->baseZ + p->unk6 * p->unkC / lim;
             ent = &D_800EC410_game.roomObjs[p->roomObj + 1];
-            pos2 = ent->baseZ + p->timer * p->offsetZ / p->duration;
+            pos2 = ent->baseZ + p->unk6 * p->unkC / p->unkA;
             idx2 = ent->model;
             ent->z = pos2;
 
@@ -2835,15 +2622,15 @@ s32 Mechanism_SlidePairUpdate_8014296C(EventSeqInitActor *p) {
         }
         break;
     case 2:
-        p->timer = p->timer + 1;
-        if (p->rampDuration < p->timer) {
+        p->unk6 = p->unk6 + 1;
+        if (p->unk10 < p->unk6) {
             p->state = 3;
-            p->timer = p->rampDuration;
+            p->unk6 = p->unk10;
         }
 
-        ent->unk2E = 0x168 - p->timer * (0x168 - p->rampEnd) / p->rampDuration;
+        ent->unk2E = 0x168 - p->unk6 * (0x168 - p->unkE) / p->unk10;
         ent = &D_800EC410_game.roomObjs[p->roomObj + 1];
-        ent->unk2E = 0x168 - p->timer * (0x168 - p->rampEnd) / p->rampDuration;
+        ent->unk2E = 0x168 - p->unk6 * (0x168 - p->unkE) / p->unk10;
         break;
     }
 
@@ -2879,7 +2666,14 @@ s32 Mechanism_SpinRampInit_80142CCC(SpinRampInitTask *task) {
     return 0;
 }
 
-s32 Mechanism_SpinRampUpdate_80142DB0(SpinRampUpdateAnim *self) {
+// Mechanism fields as Mechanism_SpinRampUpdate_80142DB0 uses them:
+//   state: 0 waiting, 1 ramping, 2 done
+//   unk6 (timer): ramp frame counter
+//   unk8 (watchEntry): spawn entry whose state 2 starts the ramp
+//   unkA (mode): 1 ramps RoomObj.unk2E; 2 also switches the object to kind 3 (kind |= 0x103, mode 2, unk1C = 2, unk36 = 0, phase converted) and ramps unk2C
+//   unkC (rampEnd): end value of the ramp (360 down to abs(rampEnd)), negated when rampEnd < 0; the Init writes it straight in when the watched entry is already at state 3; unk2C/unk2E are spin periods in frames for kinds 2-5 with shape 0x3000 (include/roomobj.h)
+//   unkE (duration): ramp length in frames
+s32 Mechanism_SpinRampUpdate_80142DB0(Mechanism *self) {
     RoomObj *obj;
     Mechanism *trigger;
     s32 angle;
@@ -2889,12 +2683,12 @@ s32 Mechanism_SpinRampUpdate_80142DB0(SpinRampUpdateAnim *self) {
 
     switch (self->state) {
     case 0:
-        trigger = &D_800EC410_game.mechanisms[self->watchEntry];
+        trigger = &D_800EC410_game.mechanisms[self->unk8];
         if (trigger->state == 2) {
             self->state = 1;
-            self->timer = 0;
+            self->unk6 = 0;
 
-            if (self->mode == 2) {
+            if (self->unkA == 2) {
                 obj->unk1C = 2;
                 obj->unk36 = 0;
                 obj->kind |= 0x103;
@@ -2905,23 +2699,23 @@ s32 Mechanism_SpinRampUpdate_80142DB0(SpinRampUpdateAnim *self) {
         }
         break;
     case 1:
-        self->timer++;
-        if (self->duration < self->timer) {
+        self->unk6++;
+        if (self->unkE < self->unk6) {
             self->state = 2;
-            self->timer = self->duration;
+            self->unk6 = self->unkE;
         }
 
-        if (self->mode == 1) {
-            obj->unk2E = 360 - (self->timer * (360 - __builtin_abs(self->rampEnd))) / self->duration;
+        if (self->unkA == 1) {
+            obj->unk2E = 360 - (self->unk6 * (360 - __builtin_abs(self->unkC))) / self->unkE;
 
-            if (self->rampEnd < 0) {
+            if (self->unkC < 0) {
                 spin = obj->unk2E;
                 obj->unk2E = -spin;
             }
-        } else if (self->mode == 2) {
-            obj->unk2C = 360 - (self->timer * (360 - __builtin_abs(self->rampEnd))) / self->duration;
+        } else if (self->unkA == 2) {
+            obj->unk2C = 360 - (self->unk6 * (360 - __builtin_abs(self->unkC))) / self->unkE;
 
-            if (self->rampEnd < 0) {
+            if (self->unkC < 0) {
                 spin = obj->unk2C;
                 obj->unk2C = -spin;
             }
@@ -2934,18 +2728,22 @@ s32 Mechanism_SpinRampUpdate_80142DB0(SpinRampUpdateAnim *self) {
     return 0;
 }
 
-s32 Mechanism_SlideZInit_80142FD8(UnkArg *self) {
+// Mechanism fields as Mechanism_SlideZInit_80142FD8 uses them:
+//   unk6 (timer): slide frame counter
+//   unk8 (watchEntry): spawn entry whose state 1 starts the slide
+//   unkC (offsetZ): z distance of the slide
+s32 Mechanism_SlideZInit_80142FD8(Mechanism *self) {
     RoomObj *obj;
     Mechanism *trigger;
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
-    trigger = D_800EC410_game.mechanisms + self->watchEntry;
+    trigger = D_800EC410_game.mechanisms + self->unk8;
     if (trigger->state == 1) {
         self->state = 2;
-        obj->z = obj->z + self->offsetZ;
+        obj->z = obj->z + self->unkC;
     } else {
         self->state = 0;
-        self->timer = 0;
+        self->unk6 = 0;
         obj->baseZ = obj->z;
     }
 
@@ -2953,7 +2751,13 @@ s32 Mechanism_SlideZInit_80142FD8(UnkArg *self) {
 }
 
 // D_800AFB00_slideZFlag (cleared by Mechanisms_ClearSavedStates, and by Mechanism_HideOnFlagInit when room 0x2D is entered by entrance 0) carries this across rooms: Mechanism_HideOnFlagInit (room 0x2D) and Mechanism_SpinOnFlagInit (room 0x2E) read it.
-s32 Mechanism_SlideZUpdate_80143068(SlideZUpdateAnim *self) {
+// Mechanism fields as Mechanism_SlideZUpdate_80143068 uses them:
+//   state: 0 waiting, 1 sliding, 2 done
+//   unk6 (timer): slide frame counter
+//   unk8 (watchEntry): spawn entry whose state 1 starts the slide (and sets D_800AFB00_slideZFlag)
+//   unkA (duration): slide length in frames
+//   unkC (offsetZ): z distance of the slide from baseZ
+s32 Mechanism_SlideZUpdate_80143068(Mechanism *self) {
     RoomObj *obj;
     Mechanism *trigger;
     s32 duration;
@@ -2966,25 +2770,25 @@ s32 Mechanism_SlideZUpdate_80143068(SlideZUpdateAnim *self) {
     if (phase != 1) {
         if (phase < 2) {
             if (phase == 0) {
-                trigger = &D_800EC410_game.mechanisms[self->watchEntry];
+                trigger = &D_800EC410_game.mechanisms[self->unk8];
                 state = trigger->state;
                 if (state == 1) {
                     self->state = state;
-                    self->timer = 0;
+                    self->unk6 = 0;
                     D_800AFB00_slideZFlag = state;
                 }
             }
         }
     } else {
-        duration = self->duration;
-        self->timer = self->timer + 1;
-        timer = self->timer;
+        duration = self->unkA;
+        self->unk6 = self->unk6 + 1;
+        timer = self->unk6;
         if (duration < timer) {
             self->state = 2;
-            self->timer = 0;
-            obj->z = obj->baseZ + self->offsetZ;
+            self->unk6 = 0;
+            obj->z = obj->baseZ + self->unkC;
         } else {
-            obj->z = obj->baseZ + (timer * self->offsetZ) / duration;
+            obj->z = obj->baseZ + (timer * self->unkC) / duration;
         }
     }
 
@@ -3051,10 +2855,10 @@ s32 Mechanism_SpinOnFlagUpdate_801432E8(void) {
     return 0;
 }
 
-s32 Mechanism_EventSeqInit_801432F0(EventSeqInitActor *self) {
+s32 Mechanism_EventSeqInit_801432F0(Mechanism *self) {
     Mechanism *e;
-    self->timer = 0;
-    e = D_800EC410_game.mechanisms + self->watchEntry;
+    self->unk6 = 0;
+    e = D_800EC410_game.mechanisms + self->unk8;
     if (e->state == 1) {
         self->state = 3;
     } else {
@@ -3064,46 +2868,55 @@ s32 Mechanism_EventSeqInit_801432F0(EventSeqInitActor *self) {
     return 0;
 }
 
-s32 Mechanism_EventSeqUpdate_80143344(EventSeqUpdateAnim *self) {
+// Mechanism fields as Mechanism_EventSeqUpdate_80143344 uses them:
+//   state: 0 waiting, 1 after camera 0, 2 after camera 1, 3 done
+//   unk6 (timer): frame counter of the current step
+//   unk8 (watchEntry): spawn entry whose state 1 starts event camera 0 (< 0 = mechanism off)
+//   unkA (delay1): frames after camera 0 before camera 1
+//   unkC (delay2): frames after camera 1 before camera 2
+//   unkE (target1): first spawn entry set to state 1 with camera 1
+//   unk10 (target2): second spawn entry set to state 1 with camera 1
+//   unk12 (target3): spawn entry set to state 5 with camera 2 and SE 0xB3
+s32 Mechanism_EventSeqUpdate_80143344(Mechanism *self) {
     Mechanism *sub;
     s32 state;
 
-    if (self->watchEntry >= 0) {
+    if (self->unk8 >= 0) {
         switch (self->state) {
         case 0:
-            sub = &D_800EC410_game.mechanisms[self->watchEntry];
+            sub = &D_800EC410_game.mechanisms[self->unk8];
             state = sub->state;
             if (state == 1) {
                 EventCam_Start_8004D3BC(0);
                 D_800EC410_game.freezeFlags = 7;
                 D_800EC2F8_playerFloorObj = -1;
                 self->state = state;
-                self->timer = 0;
+                self->unk6 = 0;
             }
 
             return 0;
         case 1:
-            self->timer++;
-            if (self->timer >= self->delay1) {
+            self->unk6++;
+            if (self->unk6 >= self->unkA) {
                 EventCam_Start_8004D3BC(1);
                 D_800EC410_game.freezeFlags = 7;
                 self->state = 2;
-                self->timer = 0;
-                sub = &D_800EC410_game.mechanisms[self->target1];
+                self->unk6 = 0;
+                sub = &D_800EC410_game.mechanisms[self->unkE];
                 sub->state = 1;
-                sub = &D_800EC410_game.mechanisms[self->target2];
+                sub = &D_800EC410_game.mechanisms[self->unk10];
                 sub->state = 1;
             }
 
             return 0;
         case 2:
-            self->timer++;
-            if (self->timer >= self->delay2) {
+            self->unk6++;
+            if (self->unk6 >= self->unkC) {
                 EventCam_Start_8004D3BC(2);
                 D_800EC410_game.freezeFlags = 7;
                 self->state = 3;
-                self->timer = 0;
-                sub = &D_800EC410_game.mechanisms[self->target3];
+                self->unk6 = 0;
+                sub = &D_800EC410_game.mechanisms[self->unk12];
                 sub->state = 5;
                 Sound_PlaySE_800878D0(0xB3);
             }
@@ -3115,9 +2928,11 @@ s32 Mechanism_EventSeqUpdate_80143344(EventSeqUpdateAnim *self) {
     return 0;
 }
 
-s32 Mechanism_SpinStartInit_80143524(Unk80143524 *self) {
+// Mechanism fields as Mechanism_SpinStartInit_80143524 uses them:
+//   unk6 (timer): ramp frame counter (Mechanism_SpinStartUpdate counts it up to unkA)
+s32 Mechanism_SpinStartInit_80143524(Mechanism *self) {
     self->state = 0;
-    self->timer = 0;
+    self->unk6 = 0;
     return 0;
 }
 
@@ -3160,7 +2975,11 @@ s32 Mechanism_SpinStartUpdate_80143534(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_BossRoomInit_801436A8(Arg801436A8 *self) {
+// Mechanism fields as Mechanism_BossRoomInit_801436A8 uses them:
+//   unk6 (timer): frame counter of BossRoomUpdate's state 4 (Game_Transition(0x12) once it passes limit)
+//   unk8 (startState): state the mechanism starts in (copied to state); 5 sets entry `index` from 4 to 5 and hides that entry's object
+//   unkC (index): spawn entry BossRoomUpdate sets from state 4 to 5 (SE 0xB3) once `ready` is set; Init does the same and hides its object when starting in state 5 or in Time Attack (game mode 0x13)
+s32 Mechanism_BossRoomInit_801436A8(Mechanism *self) {
     Mechanism *ent;
     RoomObj *obj;
     s32 model;
@@ -3169,7 +2988,7 @@ s32 Mechanism_BossRoomInit_801436A8(Arg801436A8 *self) {
     u16 raw;
 
     if (D_800EC410_game.gameMode == 0x13) {
-        ent = &D_800EC410_game.mechanisms[self->index];
+        ent = &D_800EC410_game.mechanisms[self->unkC];
         if (ent->state == 4) {
             ent->state = 5;
         }
@@ -3186,12 +3005,12 @@ s32 Mechanism_BossRoomInit_801436A8(Arg801436A8 *self) {
         return 0;
     }
 
-    raw = self->startState;
-    self->timer = 0;
+    raw = self->unk8;
+    self->unk6 = 0;
     self->state = raw;
     state = (s16) raw;
     if (state == 5) {
-        ent = &D_800EC410_game.mechanisms[self->index];
+        ent = &D_800EC410_game.mechanisms[self->unkC];
         if (ent->state == 4) {
             ent->state = state;
         }
@@ -3267,7 +3086,7 @@ s32 Mechanism_BossRoomUpdate_801437E8(BossRoomUpdateActor* actor) {
 
 s32 Mechanism_OpenPairInit_801439C8(Object *obj) {
     u32 base = (u32)(&D_800EC410_game);
-    OpenPairInitEntry *entry;
+    Channel *entry;
     Context *ctx = (Context *)(base + 0x8000);
 
     obj->timer = 0;
@@ -3291,20 +3110,25 @@ s32 Mechanism_OpenPairInit_801439C8(Object *obj) {
     return 0;
 }
 
-s32 Mechanism_OpenPairUpdate_80143A64(Arg *self) {
+// Mechanism fields as Mechanism_OpenPairUpdate_80143A64, Mechanism_StartOnStepInit_80143B14 and Mechanism_StartOnStepUpdate_80143B8C use them:
+//   state: 0 waiting for Spike, 1 running; 0x02 Mechanism.state: 1 opens both entries, then 2; 0x02 Mechanism.state: 0 waiting, 1 started
+//   unk8 (index1): first spawn entry opened (state 4 -> 5)
+//   unkA (index2): second spawn entry opened (state 4 -> 5)
+//   unk14 (startRunning): 1 = start in object mode 2 (running) with state 1; else mode 1 (links only), state 0 until Spike stands on it
+s32 Mechanism_OpenPairUpdate_80143A64(Mechanism *self) {
     u8 *base = ((u8 *)&D_800EC410_game);
     u32 off = 0x8000;
-    Bank *g = (Bank *)(base + off);
-    OpenPairUpdateEntry *e;
+    GameHi *g = (GameHi *)(base + off);
+    Mechanism *e;
 
     if (self->state == 1) {
         self->state = 2;
-        e = &g->mechanisms[self->index1];
+        e = &g->mechanisms[self->unk8];
         if (e->state == 4) {
             e->state = 5;
         }
 
-        e = &g->mechanisms[self->index2];
+        e = &g->mechanisms[self->unkA];
         if (e->state == 4) {
             e->state = 5;
         }
@@ -3316,12 +3140,12 @@ s32 Mechanism_OpenPairUpdate_80143A64(Arg *self) {
     return 0;
 }
 
-s32 Mechanism_StartOnStepInit_80143B14(Arg *self) {
+s32 Mechanism_StartOnStepInit_80143B14(Mechanism *self) {
     RoomObj *obj;
     s32 startOn;
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
-    startOn = self->startRunning;
+    startOn = self->unk14;
     if (startOn == 1) {
         obj->flags = (obj->flags & 0xFFF0) | 2;
         self->state = startOn;
@@ -3333,7 +3157,7 @@ s32 Mechanism_StartOnStepInit_80143B14(Arg *self) {
     return 0;
 }
 
-s32 Mechanism_StartOnStepUpdate_80143B8C(Arg *self) {
+s32 Mechanism_StartOnStepUpdate_80143B8C(Mechanism *self) {
     s16 idx;
     RoomObj *obj;
 
@@ -3348,6 +3172,10 @@ s32 Mechanism_StartOnStepUpdate_80143B8C(Arg *self) {
     return 0;
 }
 
+// RoomObj fields as Mechanism_CountGrowInit_80143BF8, Mechanism_CountGrowUpdate_80143CC0 and TrickCastle_CountGrowApply_80143E94 use them:
+//   unk32 (baseSizeX): sizeX at scale 1 (Mechanism_CountGrowInit copies sizeX here)
+//   unk34 (baseSizeY): sizeY at scale 1
+//   unk36 (baseSizeZ): sizeZ at scale 1
 s32 Mechanism_CountGrowInit_80143BF8(Mechanism *e) {
     RoomObj *obj;
     Mechanism *target;
@@ -3369,13 +3197,22 @@ s32 Mechanism_CountGrowInit_80143BF8(Mechanism *e) {
     }
 
     if (obj->model >= 0) {
-        TrickCastle_CountGrowApply_80143E94((Obj *)obj, (Cmd *)e);
+        TrickCastle_CountGrowApply_80143E94(obj, (Cmd *)e);
     }
 
     return 0;
 }
 
-s32 Mechanism_CountGrowUpdate_80143CC0(GrowObj *self, s32 count) {
+// Mechanism fields as Mechanism_CountGrowUpdate_80143CC0 uses them:
+//   unk6 (scale): current scale, 0x1000 = full size; passed to the apply function
+//   unk8 (axis): 0 scales x (sizeX), 1 z (sizeZ), else y (sizeY)
+//   unkA (countEntry): spawn entry whose count drives the scale (< 0 = use the count argument)
+//   unkC (holdFrames): hold length loaded on reaching full scale
+//   unkE (shrinkStep): subtracted from the scale per frame in state 2
+//   unk10 (scaleMin): smallest (rest) scale; the loop SE runs while scale != scaleMin
+//   unk12 (timer): hold countdown in state 1
+//   unk14 (loopSE): handle of loop SE 0x7F, -1 = none
+s32 Mechanism_CountGrowUpdate_80143CC0(Mechanism *self, s32 count) {
     s32 cur;
     RoomObj *obj;
     Mechanism *ent;
@@ -3383,60 +3220,60 @@ s32 Mechanism_CountGrowUpdate_80143CC0(GrowObj *self, s32 count) {
     cur = count;
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
-    if (self->countEntry >= 0) {
-        ent = &D_800EC410_game.mechanisms[self->countEntry];
+    if (self->unkA >= 0) {
+        ent = &D_800EC410_game.mechanisms[self->unkA];
         cur = ent->unk16;
     }
 
     switch (self->state) {
     case 0:
-        if (cur < self->scale) {
+        if (cur < self->unk6) {
             self->state = 2;
         } else {
-            self->scale = cur;
+            self->unk6 = cur;
 
             if (cur >= 0x1000) {
-                self->scale = 0x1000;
+                self->unk6 = 0x1000;
                 self->state = 1;
-                self->timer = self->holdFrames;
+                self->unk12 = self->unkC;
             }
         }
         break;
     case 1:
-        if (--self->timer < 0) {
+        if (--self->unk12 < 0) {
             self->state = 2;
         }
         break;
     case 2:
-        self->scale -= self->shrinkStep;
-        if (self->scale < cur) {
-            self->scale = cur;
+        self->unk6 -= self->unkE;
+        if (self->unk6 < cur) {
+            self->unk6 = cur;
             self->state = 0;
-        } else if (self->scale < self->scaleMin) {
-            self->scale = self->scaleMin;
+        } else if (self->unk6 < self->unk10) {
+            self->unk6 = self->unk10;
             self->state = 0;
         }
         break;
     }
 
-    if (self->scale != self->scaleMin) {
-        if (self->loopSE < 0) {
-            self->loopSE = Sound_PlayLooped_800879B8(1, 0x7F);
+    if (self->unk6 != self->unk10) {
+        if (self->unk14 < 0) {
+            self->unk14 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, self->loopSE, 0x1800, obj);
+            Sound_SetSEPosVolume_80087C0C(0x7F, self->unk14, 0x1800, obj);
         }
-    } else if (self->loopSE >= 0) {
-        Sound_StopSE_80088144(0x7F, self->loopSE);
-        self->loopSE = -1;
+    } else if (self->unk14 >= 0) {
+        Sound_StopSE_80088144(0x7F, self->unk14);
+        self->unk14 = -1;
     }
 
-    TrickCastle_CountGrowApply_80143E94((Obj *)obj, (Cmd *)self);
+    TrickCastle_CountGrowApply_80143E94(obj, (Cmd *)self);
     return 0;
 }
 
 // ---- Trick Castle ---------------------------------------------------------
 
-s32 TrickCastle_CountGrowApply_80143E94(Obj *obj, Cmd *cmd) {
+s32 TrickCastle_CountGrowApply_80143E94(RoomObj *obj, Cmd *cmd) {
     SVECTOR scale;
     s32 size;
     s16 mode;
@@ -3444,19 +3281,19 @@ s32 TrickCastle_CountGrowApply_80143E94(Obj *obj, Cmd *cmd) {
 
     mode = cmd->axis;
     if (mode == 0) {
-        size = (obj->baseSizeX * cmd->scale) / 4096;
+        size = (obj->unk32 * cmd->scale) / 4096;
         obj->sizeX = size;
         scale.vx = cmd->scale;
         scale.vy = scale.vz = 0x1000;
     } else if (mode == 1) {
         scale.vx = scale.vy = 0x1000;
         scale.vz = cmd->scale;
-        size = (obj->baseSizeZ * cmd->scale) / 4096;
+        size = (obj->unk36 * cmd->scale) / 4096;
         obj->sizeZ = size;
     } else {
         scale.vx = scale.vz = 0x1000;
         scale.vy = cmd->scale;
-        size = (obj->baseSizeY * cmd->scale) / 4096;
+        size = (obj->unk34 * cmd->scale) / 4096;
         obj->sizeY = size;
     }
 
@@ -3539,7 +3376,7 @@ s32 Mechanism_SideHazardUpdate_80144280(Mechanism *e) {
     SVECTOR rot;
     VECTOR pos;
     RoomObj *obj;
-    Eff *shape;
+    CollisionShape *shape;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     if (obj->sizeX >= ABS_SIDEHAZARDUPDATE(D_800EC2A0_player.posX - obj->x)) {
@@ -3560,12 +3397,12 @@ s32 Mechanism_SideHazardUpdate_80144280(Mechanism *e) {
                 pos.vz = D_800EC2A0_player.posZ;
                 shape = Collision_AllocShape_80072280();
                 if (shape != 0) {
-                    shape->rot = rot;
-                    shape->pos.vx = pos.vx;
-                    shape->pos.vy = pos.vy;
-                    shape->pos.vz = pos.vz;
+                    shape->dir = rot;
+                    shape->x = pos.vx;
+                    shape->y = pos.vy;
+                    shape->z = pos.vz;
                     shape->radius = 0x80;
-                    shape->unk24 = 1;
+                    shape->attack = 1;
                     shape->flags = 0x202;
                     Collision_Set_80071EA4(6, shape, 0);
                 }
@@ -3576,13 +3413,16 @@ s32 Mechanism_SideHazardUpdate_80144280(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_GrowInInit_80144438(GrowInInitTask *self) {
+// Mechanism fields as Mechanism_GrowInInit_80144438 uses them:
+//   unk6 (timer): grow frame counter (the Update compares it with duration)
+//   unk8 (watchEntry): spawn entry whose state 1 starts the grow-in
+s32 Mechanism_GrowInInit_80144438(Mechanism *self) {
     RoomObj *obj;
     Mechanism *trigger;
     s32 model;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
-    trigger = &D_800EC410_game.mechanisms[self->watchEntry];
+    trigger = &D_800EC410_game.mechanisms[self->unk8];
     if (trigger->state == 1) {
         self->state = 2;
     } else {
@@ -3594,7 +3434,7 @@ s32 Mechanism_GrowInInit_80144438(GrowInInitTask *self) {
         }
 
         self->state = 0;
-        self->timer = 0;
+        self->unk6 = 0;
         obj->unk32 = obj->sizeX;
         obj->unk34 = obj->sizeY;
         obj->unk36 = obj->sizeZ;
@@ -3603,8 +3443,13 @@ s32 Mechanism_GrowInInit_80144438(GrowInInitTask *self) {
     return 0;
 }
 
-s32 Mechanism_GrowInUpdate_801444E4(Ent *self) {
-    Scale scale;
+// Mechanism fields as Mechanism_GrowInUpdate_801444E4 uses them:
+//   state: 0 hidden, waiting for watchEntry; 1 growing; 2 done
+//   unk6 (timer): frames grown so far (z scale = timer / duration)
+//   unk8 (watchEntry): spawn entry whose state 1 starts the grow-in
+//   unkA (duration): grow length in frames
+s32 Mechanism_GrowInUpdate_801444E4(Mechanism *self) {
+    Vec3s scale;
     RoomObj *obj;
     Mechanism *trigger;
     s16 timer;
@@ -3617,10 +3462,10 @@ s32 Mechanism_GrowInUpdate_801444E4(Ent *self) {
     if (state != 1) {
         if (state < 2) {
             if (state == 0) {
-                trigger = &D_800EC410_game.mechanisms[self->watchEntry];
+                trigger = &D_800EC410_game.mechanisms[self->unk8];
                 if (trigger->state == 1) {
                     self->state = 1;
-                    self->timer = 0;
+                    self->unk6 = 0;
                     model = obj->model;
                     if (model >= 0) {
                         D_800B4E24_roomModels[model].areaMask = 0xFFFFU;
@@ -3634,9 +3479,10 @@ s32 Mechanism_GrowInUpdate_801444E4(Ent *self) {
             }
         }
     } else {
-        duration = self->duration;
-        timer = self->timer + 1;
-        self->timer = timer;
+        duration = self->unkA;
+        timer = self->unk6 + 1;
+        self->unk6 = timer;
+
         if (duration < timer) {
             self->state = 2;
             Sound_PlaySE_800878D0(0x9C);
@@ -3647,7 +3493,7 @@ s32 Mechanism_GrowInUpdate_801444E4(Ent *self) {
 
         scale.y = 0x1000;
         scale.x = 0x1000;
-        scale.z = (self->timer << 12) / self->duration;
+        scale.z = (self->unk6 << 12) / self->unkA;
         model = obj->model;
         if (model >= 0) {
             Matrix_FromScale_800147F0((SVECTOR *)&scale, (void *)D_800B4E24_roomModels[model].rotOrMtx);
@@ -3657,37 +3503,44 @@ s32 Mechanism_GrowInUpdate_801444E4(Ent *self) {
     return 0;
 }
 
-s32 Mechanism_StepLiftUpdate_801446D4(StepLiftUpdateActor *self) {
+// Mechanism fields as Mechanism_StepLiftUpdate_801446D4 uses them:
+//   unk6 (stepLatch): 1 after the lift started until Spike's floor object goes < 0; blocks restarting while he stays on
+//   unk8 (loopSE): handle of loop SE 0xAE while it runs
+//   unkC (stopStep): the lift stops (mode 1, SE 0xAE stopped) when RoomObj.unk32 reaches stopStep * 2 + 1 (unk32 is the path step counter on kinds 2 and 8/12/14, include/roomobj.h)
+//   unkE (startX): object position when it started (written, no reader in this module)
+//   unk10 (startY): see startX
+//   unk12 (startZ): see startX
+s32 Mechanism_StepLiftUpdate_801446D4(Mechanism *self) {
     RoomObj *obj;
     s16 state;
     s16 idx;
 
-    idx = self->index;
+    idx = self->roomObj;
     state = self->state;
     obj = D_800EC410_game.roomObjs + idx;
 
     switch (state) {
     case 0:
-        if (self->stepLatch == 0 && ((S16w *)&D_800EC2F8_playerFloorObj)->v == idx) {
+        if (self->unk6 == 0 && ((S16w *)&D_800EC2F8_playerFloorObj)->v == idx) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            self->stepLatch = 1;
+            self->unk6 = 1;
             self->state = 1;
-            self->startX = obj->x;
-            self->startY = obj->y;
-            self->startZ = obj->z;
-            self->loopSE = Sound_PlayLooped_800879B8(1, 0xAE);
-        } else if (((S16w *)&D_800EC2F8_playerFloorObj)->v < 0 && self->stepLatch != 0) {
-            self->stepLatch = 0;
+            self->unkE = obj->x;
+            self->unk10 = obj->y;
+            self->unk12 = obj->z;
+            self->unk8 = Sound_PlayLooped_800879B8(1, 0xAE);
+        } else if (((S16w *)&D_800EC2F8_playerFloorObj)->v < 0 && self->unk6 != 0) {
+            self->unk6 = 0;
         }
         break;
     case 1:
-        if (obj->unk32 >= self->stopStep * 2 + 1) {
+        if (obj->unk32 >= self->unkC * 2 + 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 0;
-            self->stepLatch = (((S16w *)&D_800EC2F8_playerFloorObj)->v == self->index);
-            Sound_StopSE_80088144(0xAE, self->loopSE);
+            self->unk6 = (((S16w *)&D_800EC2F8_playerFloorObj)->v == self->roomObj);
+            Sound_StopSE_80088144(0xAE, self->unk8);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0xAE, self->loopSE, 0x1000, obj);
+            Sound_SetSEPosVolume_80087C0C(0xAE, self->unk8, 0x1000, obj);
         }
         break;
     }

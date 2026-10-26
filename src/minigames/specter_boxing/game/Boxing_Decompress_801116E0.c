@@ -1,18 +1,10 @@
 #include "ctx.h"
+#include "minigame_heap.h"
 
-typedef struct Block {
-    struct Block *next;
-    s32 size;
-} Block;
+extern s16 D_801FFFFF_heapPanic __attribute__((section(".data")));
 
 extern Block *D_80135E0C_heapHead;
 extern u8 *D_80135E10_heapEnd;
-typedef struct {
-    s16 flag;
-    s16 pad[5];
-} Panic;
-
-extern s16 D_801FFFFF_heapPanic __attribute__((section(".data")));
 
 static inline void *heap_alloc(s32 size) {
     Block *cur;

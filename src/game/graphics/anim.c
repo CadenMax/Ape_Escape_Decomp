@@ -11,17 +11,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "roommodel.h"
-
-// A model header: the bone count (for a rigid model, the bone it hangs on), the vertex and colour
-// counts, then the colour words.
-typedef struct {
-    s32 unk0;
-    u16 boneCount;                      // bone count (bone records, boneAngles, matrices); Model_BindRigid_80015D30: the bone the model hangs on
-    u16 vertCount;                      // vertex count (8-byte verts; 16-byte in Model_BindWide / BindAuto with +0xA set)
-    u16 colourCount;                    // CVECTOR colour words after the header (+0xC)
-    u16 unkA;
-    s32 data[1];
-} ModelHdr;
+#include "monkey.h"
 
 // A bone record (12 bytes): the root bone's offset is written from the frame's translation word.
 typedef struct {
@@ -39,14 +29,6 @@ typedef struct {
     s32 z : 10;
 } PackedXYZ;
 
-// An animation of an object's animTable.
-typedef struct {
-    u16 start;                          // first animFrame of the animation
-    u16 end;                            // last animFrame
-    u16 framesPerKey;                   // animFrames per animData key: key = (animFrame - start) / framesPerKey, blend = remainder * 0x1000 / framesPerKey
-    u16 firstKey;                       // animData key of the animation's first frame
-} AnimTableEntry;
-
 // An animated object as these functions read it: the model words every object header starts with
 // (include/player.h), the frame being shown and its animation table.
 typedef struct {
@@ -61,7 +43,7 @@ typedef struct {
     u16 animFrame;                      // 0x5C current animation frame
     u16 animId;                         // 0x5E animation id, index into animTable (Player.state when the caller passes &D_800EC2A0_player)
     u8 unk60[0x10C];
-    AnimTableEntry *animTable;          // 0x16C {start, end, ...} per animation id; Anim_SampleEntry_80014F10 takes its entry as an argument instead
+    MonkeyAnim *animTable;          // 0x16C {start, end, ...} per animation id; Anim_SampleEntry_80014F10 takes its entry as an argument instead
 } AnimModel;
 
 extern SVECTOR D_800F4BF0_boneAngles[];
@@ -219,8 +201,14 @@ void Anim_DecodeFrame_80014D90(AnimModel *anim) {
     anim->bones->y = p[1].y;
 }
 
+// An animation of an object's animTable.
+// MonkeyAnim fields as Anim_SampleTable_80014E54 and Anim_SampleEntry_80014F10 use them:
+//   start: first animFrame of the animation
+//   end: last animFrame
+//   framesPerKey: animFrames per animData key: key = (animFrame - start) / framesPerKey, blend = remainder * 0x1000 / framesPerKey
+//   firstKey: animData key of the animation's first frame
 void Anim_SampleTable_80014E54(AnimModel *anim) {
-    AnimTableEntry *entry;
+    MonkeyAnim *entry;
     s32 time;
     s32 total;
     s32 frac;
@@ -238,8 +226,8 @@ void Anim_SampleTable_80014E54(AnimModel *anim) {
     Anim_BlendFrames_80014FC0(anim, time, time + 1, total - ((frac >> 12) << 12));
 }
 
-void Anim_SampleEntry_80014F10(AnimModel *anim, AnimTableEntry *e) {
-    AnimTableEntry *entry = e;
+void Anim_SampleEntry_80014F10(AnimModel *anim, MonkeyAnim *e) {
+    MonkeyAnim *entry = e;
     s32 time;
     s32 total;
     s32 frac;
@@ -357,11 +345,6 @@ void Anim_BlendFramePtrs_8001528C(AnimModel *anim, PackedXYZ *p1, PackedXYZ *p2,
 
 // ---- Bones ---------------------------------------------------------------
 
-// 8 bytes copied as one unaligned block.
-typedef struct {
-    u8 data[8];
-} Bytes8;
-
 // One key of an animation frame: which bone it moves and how.
 typedef struct {
     u8 bone;
@@ -412,14 +395,6 @@ typedef struct {
     void *prims;                        // GadgetModel.prims
     void *verts;                        // GadgetModel.verts
 } RigidModel;
-
-
-
-// An entry of Game.modelTable.
-typedef struct {
-    u8 pad00[4];
-    u16 hdrOfs;                         // word offset of the model header in Game.modelTable
-} ModelTableEntry;
 
 extern MATRIX D_800F47F0_poseMats[];
 extern MATRIX D_800E7980_viewMatrix;
@@ -575,7 +550,7 @@ void Model_Bind_80015AE0(BoundModel *o, u8 *p) {
     p += (o->model->colourCount + o->model->boneCount * 3) * 4 + 0xC;
     o->verts = p;
     o->prims = p + o->model->vertCount * 8;
-    o->colours = o->model->data;
+    o->colours = o->model->colours;
     o->boneMats = &D_800E9D20_boneMats;
 }
 
@@ -586,7 +561,7 @@ void Model_BindWide_80015B50(BoundModel *o, u8 *p) {
     p += (o->model->colourCount + o->model->boneCount * 3) * 4 + 0xC;
     o->verts = p;
     o->prims = p + o->model->vertCount * 16;
-    o->colours = o->model->data;
+    o->colours = o->model->colours;
     o->boneMats = &D_800E9D20_boneMats;
 }
 
@@ -596,7 +571,7 @@ void Model_BindAuto_80015BC0(BoundModel *o, u8 *p) {
     o->bones = p + (h->colourCount * 4 + 0xC);
     p += (o->model->colourCount + o->model->boneCount * 3) * 4 + 0xC;
     o->verts = p;
-    o->colours = o->model->data;
+    o->colours = o->model->colours;
 
     if (o->model->unkA != 0) {
         o->prims = o->verts + o->model->vertCount * 16;
@@ -641,10 +616,10 @@ void Model_BindRigid_80015D30(RigidModel *out, ModelHdr *hdr) {
     ModelHdr *old;
 
     out->model = hdr;
-    out->prims = &hdr->data[hdr->vertCount * 2 + hdr->colourCount];
+    out->prims = &hdr->colours[hdr->vertCount * 2 + hdr->colourCount];
     old = hdr;
-    hdr = (ModelHdr *)&hdr->data[hdr->colourCount];
-    out->colours = old->data;
+    hdr = (ModelHdr *)&hdr->colours[hdr->colourCount];
+    out->colours = old->colours;
     out->verts = hdr;
 }
 

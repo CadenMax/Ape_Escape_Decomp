@@ -109,15 +109,6 @@ typedef struct ScratchArea {
     u16 sizeY;                          // 0x10 area box height (the top is y - sizeY)
 } ScratchArea;
 
-// A collision shape's position read by the low halves of x, y, z.
-typedef struct ShapePosLow {
-    u16 x;                              // 0x00 shape position x
-    u8 pad2[2];
-    u16 y;                              // 0x04 shape position y
-    u8 pad6[2];
-    u16 z;                              // 0x08 shape position z
-} ShapePosLow;
-
 // The start of a model: its vertex count at 0x06.
 typedef struct ModelHead {
     u8 pad0[6];
@@ -157,12 +148,6 @@ typedef struct {
     s32 unk14;
 } Box;
 
-// The Game fields above +0x8000, read through D_800F4410_gameHi (= D_800EC410_game + 0x8000).
-typedef struct GameHi {
-    u8 pad0[0x15A];
-    u16 unk15A;
-} GameHi;
-
 // A hit sphere entry of a state script: offset, radius, direction angles, attack and flags of the shape.
 typedef struct ScriptHitSphere {
     signed char x;
@@ -192,13 +177,6 @@ typedef struct MatrixRot {
     u8 unk0[0x14];
 } MatrixRot;
 
-// A position of three unsigned shorts.
-typedef struct {
-    u16 vx;                             // 0x00 segment end x
-    u16 vy;                             // 0x02 segment end y
-    u16 vz;                             // 0x04 segment end z
-} Vec3u16;
-
 // A push direction: vx and vy as one word, then vz.
 typedef struct {
     s32 xy;                             // 0x00 direction vx and vy as one word
@@ -210,17 +188,6 @@ typedef struct {
     u16 speed;                          // 0x00 knockback speed
     u16 angle;                          // 0x02 knockback elevation angle
 } ContactKnockback;
-
-// An ordering-table entry or a primitive's tag: the next packet's address and the packet length in words.
-typedef struct {
-    u32 addr:24, len:8;
-} Tag;
-
-// A draw buffer seen from its ordering table, (DrawBuf *)D_800EC410_game.db[i].ot.
-typedef struct {
-    Tag ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
 
 // The idle animation (D_800B4E30_idleAnim, 0x88 bytes from Mem_Smalloc): an animation set, then an object.
 typedef struct IdleAnim {
@@ -244,13 +211,6 @@ typedef struct IdleAnim {
     u8 pad84[2];
     s16 variant;                        // 0x86 idle animation variant 0-7 (also Game.lastIdleAnim)
 } IdleAnim;
-
-// A vector of three ints (ScaleMatrixL's scale).
-typedef struct Vec3 {
-    s32 x;
-    s32 y;
-    s32 z;
-} Vec3;
 
 extern IdleAnim *D_800B4E30_idleAnim;
 extern void (*D_800B4E88_tankRiddenCb)(void);
@@ -403,7 +363,7 @@ extern s32 Cutscene_IsActive_8009B880(void);
 extern void SetDrawMove(void *, RECT *, s32, s32);
 extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
 extern void Model_PoseBones_800157A0(void *, s32);
-extern void ScaleMatrixL(MATRIX *, Vec3 *);
+extern void ScaleMatrixL(MATRIX *, Vec3i *);
 extern void Model_RainbowColours_8001D4C8(s32 *, u16);
 extern void Model_DrawRainbow_8001D550(s32 *, s32 *, Player *);
 extern void Player_WarpInEffects_8006C98C(void);
@@ -582,10 +542,10 @@ void Player_Update_800607E0(void) {
 
     if ((D_800EC2A0_player.contact >> 28) == 8) {
         SVECTOR s28;
-        ShapePosLow *t = (ShapePosLow *)Collision_GetShape_800721D0(D_800EC2A0_player.contact);
-        s28.vx = t->x;
-        s28.vy = t->y - 0x80;
-        s28.vz = t->z;
+        CollisionShape *t = Collision_GetShape_800721D0(D_800EC2A0_player.contact);
+        s28.vx = *(u16 *)&t->x;
+        s28.vy = *(u16 *)&t->y - 0x80;
+        s28.vz = *(u16 *)&t->z;
 
         if (Game_NoQuitPending_8005DD14()) {
             if (D_800EC410_game.room == 0x57) {
@@ -1955,12 +1915,12 @@ loop:
                 }
                 break;
             case 3:
-                if (g->unk15A != 0xB && pl->cookies > 0) {
+                if (g->inputLock != 0xB && pl->cookies > 0) {
                     o3 = Collision_AllocShape_80072280();
                     if (o3 != 0) {
                         q3 = (ScriptHitSphere *)(script + off);
                         o3->dir = pl->dir;
-                        m3 = (MATRIX *)(u32)(matrixBase + 0x47F0);
+                        m3 = (MATRIX *)(matrixBase + 0x47F0);
                         sv.vx = q3->x * 8;
                         sv.vy = q3->y * 8;
                         sv.vz = q3->z * 8;
@@ -1976,7 +1936,7 @@ loop:
                 }
                 break;
             case 7:
-                if (g->unk15A != 0xB && pl->cookies > 0) {
+                if (g->inputLock != 0xB && pl->cookies > 0) {
                     o7 = Collision_AllocShape_80072280();
                     if (o7 != 0) {
                         o7->dir = pl->dir;
@@ -3403,15 +3363,15 @@ void Player_SetClimb_80066E88(s16 x, s16 y, s16 z, s16 radius, s32 height, s32 t
     }
 }
 
-void Player_SetSegment_80066EEC(Vec3u16 *a, Vec3u16 *b) {
+void Player_SetSegment_80066EEC(Vec3u *a, Vec3u *b) {
     u16 tmp;
 
-    D_800EC2A0_player.segAX = a->vx;
-    D_800EC2A0_player.segAY = (a->vy + 0x100);
-    D_800EC2A0_player.segAZ = a->vz;
-    D_800EC2A0_player.segBX = b->vx;
-    D_800EC2A0_player.segBY = (b->vy + 0x100);
-    tmp = b->vz;
+    D_800EC2A0_player.segAX = a->x;
+    D_800EC2A0_player.segAY = (a->y + 0x100);
+    D_800EC2A0_player.segAZ = a->z;
+    D_800EC2A0_player.segBX = b->x;
+    D_800EC2A0_player.segBY = (b->y + 0x100);
+    tmp = b->z;
     D_800EC2A0_player.flags |= 4;
     D_800EC2A0_player.segBZ = tmp;
 }
@@ -3906,14 +3866,14 @@ void Player_UpdateEyes_80067B50(void) {
 void Player_SetEyeTexture_80067C68(s32 index) {
     DR_MOVE *p = D_800EC410_game.prim;
     RECT rect;
-    DrawBuf *buf;
-    Tag *ot;
+    OtTagBuf *buf;
+    OtTag *ot;
 
     rect.x = (index << 4) + 0x3D0;
     rect.y = 0;
     rect.w = 16;
     rect.h = 64;
-    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[4095];
     SetDrawMove(p, &rect, 0x3C0, 0);
     addPrim24(ot, p);
@@ -4232,7 +4192,7 @@ void Player_UpdateIdleAnim_80068838(void) {
     D_800B4E30_idleAnim->obj.posY = D_800EC2A0_player.posY;
     D_800B4E30_idleAnim->obj.posZ = D_800EC2A0_player.posZ;
     D_800B4E30_idleAnim->obj.animFrame = D_800EC2A0_player.animFrame;
-    Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, (MATRIX *)D_800B4E30_idleAnim->obj.boneMats, 1);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, D_800B4E30_idleAnim->obj.boneMats, 1);
     Model_PoseBones_800157A0(&D_800B4E30_idleAnim->obj, 1);
     Model_ProjectVerts_80016A80(&D_800B4E30_idleAnim->obj);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts,
@@ -4294,14 +4254,14 @@ void Player_PlaySE_800689CC(s32 id) {
 
 // Player modes 12/13: while flyWarpTimer < 8, animates Spike and scales his bones (x/z shrink, y stretch by flyWarpTimer) before drawing. Called by Player_UpdateWarpIn_80068B3C and Player_UpdateWarpOut_80068B7C.
 void Player_DrawWarp_80068A50(void) {
-    Vec3 scale;
+    Vec3i scale;
     s16 timer;
     s32 t;
 
     timer = D_800EC2A0_player.flyWarpTimer;
     if (timer < 8) {
         Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
-        Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, (MATRIX *)((MATRIX *)D_800EC2A0_player.boneMats), 0);
+        Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, (MATRIX *)(D_800EC2A0_player.boneMats), 0);
         t = 0x1000 - (timer << 9);
         scale.x = t;
         scale.y = (timer << 11) + 0x1000;

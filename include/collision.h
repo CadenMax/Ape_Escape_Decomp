@@ -29,13 +29,13 @@ typedef struct CollisionShape {
                             //      touches (Collision_SphereVsBodies_80077F48, Collision_UpdateAttack_800780E8,
                             //      Collision_RingVsPlayer_80077D78); stage modules
                             //      read it through Collision_GetShape_800721D0
-    u16 flags;              // 0x26 bit 14 = type-8 attacks ignore this type-3 body (Collision_UpdateAttack_800780E8); bit 15 = moves the player /
+    s16 flags;              // 0x26 bit 14 = type-8 attacks ignore this type-3 body (Collision_UpdateAttack_800780E8); bit 15 = moves the player /
                             //      RC Car it pushes (set by Collision_Set_80071EA4 for type 3, read by Collision_PushBodies_8007780C)
     s16 node;               // 0x28 the node's index (the owner's collNode)
     u16 life;               // 0x2A frames an attack shape lives (types 6-8, 12-17: 1 at Collision_Set, counted down
                             //      each frame, freed at 0); 0 for a body
     u32 contact;            // 0x2C 0 each frame, else (hitter type << 28) | hitter node; 0xB = hit by an attack
-    u8 pad30[4];            // 0x30
+    s32 unk30;              // 0x30
     s16 floorObj;           // 0x34 room object under it (Collision_FindObjUnder_80079328); -1 each frame for types 1/2
     u8 pad36[2];            // 0x36
 } CollisionShape;

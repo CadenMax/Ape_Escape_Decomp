@@ -18,28 +18,7 @@
 #include "camera.h"
 #include "rccar.h"
 #include "sound.h"
-
-// An ordering table entry.
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} OtTag;
-
-// A POLY_FT4 packet.
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
+#include "debris.h"
 
 // Effect_DrawGlow_8006AC50's scratchpad work area.
 typedef struct {
@@ -50,24 +29,11 @@ typedef struct {
     s32 sxy;
 } GlowScratch;
 
-// A 4 x s16 position.
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 unk6;
-} Vec4h;
-
 // The light column D_800BAE28_lightColumn: its base and the follow-up timer.
 typedef struct {
-    Vec4h vec;
+    SVECTOR vec;
     s32 timer;                          // 0x08 frames left, 0x10F from Effect_StartLightColumn_8006B37C
 } LightColumn;
-
-// 8 bytes copied as one unaligned block.
-typedef struct Bytes8 {
-    s8 unk0[8];
-} Bytes8;
 
 // D_800BAE28_lightColumn as Effect_StartLightColumn_8006B37C writes it: the base copied as bytes.
 typedef struct {
@@ -82,20 +48,6 @@ typedef struct {
     u8 padC[4];
     u16 sizeY;                          // 0x10 area box height (the top is y - sizeY)
 } AreaBoxScratch;
-
-// A 3 x s16 position.
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s16;
-
-// The capture effect's position D_800BAE44_captureEffectPos.
-typedef struct {
-    u16 vx;                             // 0x00 effect position x
-    s16 vy;                             // 0x02 effect position y
-    u16 vz;                             // 0x04 effect position z
-} CaptureEffectPos;
 
 // The position Capture_StartEffects_8006C704 is given: three words, of which the low halves are read.
 typedef struct {
@@ -113,11 +65,6 @@ typedef struct {
     SVECTOR pos;
 } CaptureEffect;
 
-// A ring template (0x54 bytes; Effect_SpawnRings_800702E4).
-typedef struct {
-    u8 pad[0x54];
-} RingTemplate;
-
 // The RC car signal state D_800BAE50_rcSignalEmitter.
 typedef struct {
     u16 vx;                             // 0x00 emitter position x
@@ -129,12 +76,6 @@ typedef struct {
 } RcSignalEmitter;
 
 // D_800B4E48_playerBodyPoint read as unsigned halfwords (Player_GadgetSwitchGlow_8006CE40).
-typedef struct BodyPointU16 {
-    u16 vx;                             // 0x00 body point x
-    u16 vy;                             // 0x02 body point y
-    u16 vz;                             // 0x04 body point z
-} BodyPointU16;
-
 // A MATRIX whose translation words are read as their low halves (RCCar_SetSignalOrigin_8006D01C).
 typedef struct TransMatrixHalves {
     u8 unk0[0x14];
@@ -150,8 +91,8 @@ extern u16 D_800AE9D2_rand2;
 extern u16 D_800B1970_glowCluts[];
 extern MATRIX D_800E7980_viewMatrix;
 extern LightColumn D_800BAE28_lightColumn;
-extern RingTemplate D_800B1974_lightColumnRings[];
-extern RingTemplate D_800B1D08_ringTemplate1;
+extern RingEffect D_800B1974_lightColumnRings[];
+extern RingEffect D_800B1D08_ringTemplate1;
 extern u8 D_800B1FFC_explosionDisc[];
 extern s32 D_800B1CB4_ringTemplates;
 extern WaterEffect D_800BAE38_playerEffect;
@@ -167,12 +108,12 @@ extern SVECTOR D_800B4E48_playerBodyPoint;
 extern u32 D_800EC398_playerColourTarget;
 extern u16 D_800BAE3E_hurtEffectTimer;
 extern u8 D_800B1F54_twoStepJumpRing[];
-extern CaptureEffectPos D_800BAE44_captureEffectPos;
+extern Vec3s D_800BAE44_captureEffectPos;
 extern CaptureEffect D_800BAE40_captureEffect;
 extern s32 D_800B1B6C_tiltedRingsTemplate;
 extern s32 D_800B1BC0_captureStartRing;
 extern s32 D_800B1B18_lateRingsTemplate;
-extern RingTemplate D_800B1A1C_captureEndColumn[];
+extern RingEffect D_800B1A1C_captureEndColumn[];
 extern SVECTOR D_800BAE20_warpInBoltPos;
 extern s32 D_800EC300_playerDir;
 extern s16 D_800EC3A0_playerFlyTimer;
@@ -204,7 +145,7 @@ extern void ApplyMatrixSV(void *, void *, void *);
 // Draws screen-aligned textured quads 0xD6 above pos (y grows down): 1 layer, or 4 when flag is set and the camera eye is within 0x335 of pos vertically; each layer is a pair of quads offset to either side along a direction that turns with the frame counter, randomly sized and tinted by mode (0 blue, 1 yellow-orange, 2 red). Callers: Title_DrawScene, Monkey_UpdateLamp_80039C58 and zako types 0x10/0x1B/0x30/0x42 in stage modules.
 void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
     GlowScratch *scr = (GlowScratch *)0x1F800000;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     OtTag *ot;
     Game *gc;
     s32 n, i, j;
@@ -313,26 +254,26 @@ void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
 
 // While D_800BAE28_lightColumn.timer counts down (0x10F from Effect_StartLightColumn_8006B37C), spawns effects 5 / 0x2B at a random point up to 0x1FE above it (y grows down) and, every 4th frame, the two ring templates D_800B1974_lightColumnRings (Effect_SpawnRings_800702E4) at D_800BAE28_lightColumn's fixed position with a random height offset. Called each frame by Player_UpdateEffects_8006B860.
 void Effect_UpdateLightColumn_8006B1C8(void) {
-    Vec4h pos;
+    SVECTOR pos;
 
     if (D_800BAE28_lightColumn.timer != 0) {
         pos = D_800BAE28_lightColumn.vec;
         D_800BAE28_lightColumn.timer--;
         if ((D_800BAE28_lightColumn.timer & 3) == 0) {
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            pos.y = D_800BAE28_lightColumn.vec.y - (D_800AE9D0_rand1 >> 9);
+            pos.vy = D_800BAE28_lightColumn.vec.vy - (D_800AE9D0_rand1 >> 9);
             Effect_SpawnRings_800702E4(&pos, &D_800B1974_lightColumnRings[0], 1, 0, 0);
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            pos.y = D_800BAE28_lightColumn.vec.y - (D_800AE9D0_rand1 >> 9);
+            pos.vy = D_800BAE28_lightColumn.vec.vy - (D_800AE9D0_rand1 >> 9);
             Effect_SpawnRings_800702E4(&pos, &D_800B1974_lightColumnRings[1], 1, 0, 0);
         }
 
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        pos.x = D_800BAE28_lightColumn.vec.x + ((D_800AE9D0_rand1 >> 8) - 128);
+        pos.vx = D_800BAE28_lightColumn.vec.vx + ((D_800AE9D0_rand1 >> 8) - 128);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        pos.y = D_800BAE28_lightColumn.vec.y - ((D_800AE9D0_rand1 >> 8) * 2);
+        pos.vy = D_800BAE28_lightColumn.vec.vy - ((D_800AE9D0_rand1 >> 8) * 2);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        pos.z = D_800BAE28_lightColumn.vec.z + ((D_800AE9D0_rand1 >> 8) - 128);
+        pos.vz = D_800BAE28_lightColumn.vec.vz + ((D_800AE9D0_rand1 >> 8) - 128);
         Effect_Spawn_80069918(5, &pos);
         Effect_Spawn_80069918(0x2B, &pos);
     }
@@ -437,8 +378,8 @@ void PlayerScript_Empty_8006B764(void) {
 
 // Script callback D_800B035C_playerScriptCallbacks[3] (also Player_Update): every other frame, effect 4 (the generic puff BNS modules also use for shot trails and debris) behind the body centre (pos - move * 2, y - 0x20); in room 2 calls func_8013F0C0 instead. Player_Update calls it only while velSettled is 0, i.e. while Spike's speed is changing: in PCSX-Redux (run --watch exec:0x8006B76C) a run from standing in `fossil-field-idle` calls it at ticks 5 and 9 and never after, so it is a kick-up puff on acceleration, not footstep dust.
 void Player_SpawnPuff_8006B76C(void) {
-    Vec4h effectPos;
-    Vec4h pos;
+    SVECTOR effectPos;
+    SVECTOR pos;
 
     if (D_800EC410_game.room == 2) {
         func_8013F0C0();
@@ -447,9 +388,9 @@ void Player_SpawnPuff_8006B76C(void) {
 
     if (D_800EC410_game.frame & 1) {
         memset(&pos, 0, 8);
-        pos.x = D_800EC2A0_player.posX - (D_800EC2A0_player.moveX * 2);
-        pos.y = D_800EC2A0_player.posY - 0x20;
-        pos.z = D_800EC2A0_player.posZ - (D_800EC2A0_player.moveZ * 2);
+        pos.vx = D_800EC2A0_player.posX - (D_800EC2A0_player.moveX * 2);
+        pos.vy = D_800EC2A0_player.posY - 0x20;
+        pos.vz = D_800EC2A0_player.posZ - (D_800EC2A0_player.moveZ * 2);
         effectPos = pos;
         Effect_Spawn_80069918(4, &effectPos);
     }
@@ -680,7 +621,7 @@ void Player_GroundImpact_8006BFE4(void) {
 
 // Boat splashes (the three BoatRidden callbacks): every other frame a water glow (Effect_SpawnWaterGlow) behind the ridden object D_800B4E84_vehicle, plus a water ring D_800B1E04_waterRing at it every 8th frame (every 16th while a stick is pushed); and splash 0x10F + water ring at an offset to either side (perpendicular to the player's dir) for each of unk8D/unk8C with bit 0x10 set.
 void Boat_UpdateSplashes_8006C018(void) {
-    Vec3s16 pos;
+    Vec3s pos;
     Vehicle *boat;
     s32 mask;
 
@@ -768,7 +709,7 @@ void Player_StartHurtEffect_8006C348(int kind) {
 
 // Runs the hurt effect started by Player_StartHurtEffect_8006C348 while hurtTimer counts down (kind 1: two each of effects 0x24 and 3 around the body; kind 2: effects 2 and 0x1C / 7 plus Effect_SpawnPuffSmall every 4th frame; kind 3: a zigzag at the foot point every 4th frame), then restores colourTarget to 0xFFFFFF.
 void Player_UpdateHurtEffect_8006C394(void) {
-    Vec3s16 pos;
+    Vec3s pos;
     Player *p;
     s32 i;
     s32 id;
@@ -852,10 +793,10 @@ void Player_TwoStepJumpBurst_8006C5EC(void) {
 
 // Arms the 0x1E-frame capture effect D_800BAE40_captureEffect at a point 0x40 above arg. Called by Capture_Update_8007C300 as a capture starts (D_800F5234_captureTimer == 0x26) and bns FinalGet_CaptureSequence.
 void Capture_StartEffects_8006C704(CapturePosArg *pos) {
-    D_800BAE44_captureEffectPos.vx = pos->x;
-    D_800BAE44_captureEffectPos.vy = pos->y - 0x40;
-    *(s8 *)&((CaptureEffect *)((u8 *)&D_800BAE44_captureEffectPos - offsetof(CaptureEffect, pos)))->timer = 0x1E; // D_800BAE40_captureEffect.timer through the position's symbol (one address load for both), as a plain byte store; needed for the byte match
-    D_800BAE44_captureEffectPos.vz = pos->z;
+    D_800BAE44_captureEffectPos.x = pos->x;
+    D_800BAE44_captureEffectPos.y = pos->y - 0x40;
+    * &((CaptureEffect *)((u8 *)&D_800BAE44_captureEffectPos - offsetof(CaptureEffect, pos)))->timer = 0x1E; // D_800BAE40_captureEffect.timer through the position's symbol (one address load for both), as a plain byte store; needed for the byte match
+    D_800BAE44_captureEffectPos.z = pos->z;
 }
 
 // Runs the capture effect armed by Capture_StartEffects_8006C704: rings, effects 0x112/0x108, a glow and SE 0x36/0x37 at 30, SE 0x38 at 18, SE 0x39 at 14, rings at 5, and a 20 x effect 0x29 burst with SE 0x3A-0x3C at 1.
@@ -1104,7 +1045,7 @@ void RCCar_DrawSignal_8006D0A4(void) {
     SVECTOR v[2];
     SignalScratch *scr = (SignalScratch *)0x1F800000;
     RCCar *pl;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     OtTag *ot;
     s32 frame;
     s32 k;

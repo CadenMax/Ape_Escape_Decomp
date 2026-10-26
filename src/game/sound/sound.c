@@ -23,11 +23,6 @@ typedef struct {
     s32 bgmVol;                         // SoundState.bgmVol
 } VolumeOut;
 
-// A position as three s32 (what a type-0x7000 loop follows).
-typedef struct {
-    s32 vx, vy, vz;
-} Vec3;
-
 // A looping sound, D_800BF430_soundLoops[24].
 typedef struct SoundLoop {
     s16 id;                             // sound id; high nibble = type (0 plain; 0x1000 no position, volume set only while a transition runs (0x1000 scaled by the transition timer); 0x2000 point; 0x3000/0x4000 line; 0x5000 kept by Sound_StartRoomLoops; 0x6000 follows a monkey; 0x7000 follows posPtr); -1 = free
@@ -42,7 +37,7 @@ typedef struct SoundLoop {
     s16 playing;                        // 1 while the handle plays, 0 after it is stopped or failed to start
     s16 slot;                           // own index in the table; -1 = free
     s16 quietStart;                     // 1 = Sound_PlayLooped(1, ...) started it through Snd_PlaySEEx at volume 1/1 (of 0x1000), and Sound_SetLoopsAudible(1) leaves its volume alone; only plain (type 0) ids store it; 16 of the 25 files that call Sound_PlayLooped(1, ...) also call Sound_SetSEPosVolume
-    Vec3 *posPtr;                       // position the sound follows (type 0x7000)
+    Vec3i *posPtr;                       // position the sound follows (type 0x7000)
 } SoundLoop;
 
 // A room's loop record (D_800B2A70_roomSoundLoops[room].loops), copied into a loop slot by Sound_StartRoomLoops.
@@ -62,15 +57,6 @@ typedef struct {
     RoomLoopRec *loops;                 // the room's loop record list, ended by id < 0; NULL = none
     s32 unk4;
 } RoomLoops;
-
-// The Game block (include/game.h) from +0x8000 (D_800F4410_gameHi) as the loop update reads it.
-typedef struct {
-    u8 pad[0x100];
-    s32 freezeFlags;                    // Game.freezeFlags (0x8100)
-    u8 pad104[0x138 - 0x104];
-    u16 transitionKind;                 // Game.transitionKind (0x8138)
-    s16 transitionTimer;                // Game.transitionTimer (0x813A)
-} GameHiTransition;
 
 // A sound bank handle (D_800BF732_soundBgmBank, D_800BF734_soundStageBank).
 typedef struct {
@@ -98,11 +84,6 @@ typedef struct SoundEntry {
     s16 key;                            // SE key within the program (Snd_PlaySE key); the Sound Test prints it as "No"
     s16 handle;                         // result of the last play (SndSeq slot, -1 = failed)
 } SoundEntry;
-
-// A sound position (Sound_PlaySEAt_80087AF8).
-typedef struct {
-    u16 x, y, z;
-} SoundPos;
 
 // Sound_PlaySEAt's left and right volume from Sound_CalcPosVolume_80087D64.
 typedef struct {
@@ -137,7 +118,7 @@ extern SoundLoop D_800BF430_soundLoops[];
 extern RoomLoops D_800B2A70_roomSoundLoops[];
 extern char D_800A62E0_strSndLoopGetErrorLoop[];
 extern Monkey D_800E55C0_monkeys[];
-extern GameHiTransition D_800F4410_gameHi;
+extern GameHi D_800F4410_gameHi;
 extern SVECTOR D_800BF748_soundListener;
 extern u8 D_800E69C8_camRadarView;
 extern BankHandle D_800BF732_soundBgmBank;
@@ -198,7 +179,6 @@ extern void Snd_SetSEPitchScale_800A36DC(s16 seq, s32 scale);
 extern void Snd_SetMono_800A2374(s16 arg0);
 extern s32 SquareRoot0(s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-
 
 // ---- Setup and volume ----------------------------------------------------
 
@@ -606,9 +586,9 @@ s32 Sound_UpdateLoops_80086944(void) {
                 vol[1] = 0;
                 vol[0] = 0;
             } else {
-                pos.vx = e->posPtr->vx;
-                pos.vy = e->posPtr->vy;
-                pos.vz = e->posPtr->vz;
+                pos.vx = e->posPtr->x;
+                pos.vy = e->posPtr->y;
+                pos.vz = e->posPtr->z;
 
                 if (Sound_CalcPosVolume_80087D64(&pos, e->rangeOrMonkey, vol) == 0) {
                     if (e->playing == 0) {
@@ -1104,7 +1084,7 @@ s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound) {
 // Positional Sound_PlaySE: plays sound `se` only if position `pos` is within
 // hearing range (Sound_CalcPosVolume_80087D64, range 0x2000), with the volume / pan that gives.
 // Returns 0, or -1 when the SE's bank is not loaded; the handle goes only into the SE table entry.
-s32 Sound_PlaySEAt_80087AF8(s32 se, SoundPos *pos) {
+s32 Sound_PlaySEAt_80087AF8(s32 se, Vec3u *pos) {
     SoundVolumes vol;
     s16 *tbl;
     SoundEntry *base;
@@ -1480,7 +1460,7 @@ s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 rangeOrMonkey, s32 posPtr) {
     p->playing = 0;
     p->id = sound;
     p->rangeOrMonkey = rangeOrMonkey;
-    p->posPtr = (Vec3 *)posPtr;
+    p->posPtr = (Vec3i *)posPtr;
     return p->slot;
 }
 

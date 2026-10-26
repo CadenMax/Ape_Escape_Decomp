@@ -17,6 +17,7 @@
 #include "ridecar.h"
 #include "roommodel.h"
 #include "pad.h"
+#include "collision.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -46,122 +47,17 @@ typedef struct {
     s16 atTargetX, atTargetY, atTargetZ, pad1; // look-at target (scratchpad 0x1F800008, eased toward by Camera_EaseAt_80047578)
 } Scr;
 
-typedef struct Unk8013D540 {
-    char unk00[0x28];
-    s32 posY;                           // 0x28 Zako.posY
-    char unk2C[0x9A - 0x2C];
-    s16 homeX;                          // 0x9A Zako.homeX
-    s16 homeY;                          // 0x9C Zako.homeY
-    s16 homeZ;                          // 0x9E Zako.homeZ
-    char unkA0[0x4];
-    s16 searchRadius;                   // 0xA4 Zako.searchRadius
-} Unk8013D540;
-
-typedef struct BigElem {
-    u8 pad[0x4078];
-} BigElem;
-
-typedef struct Obj721D0 {
-    u8 pad0[0x24];
-    s16 unk24;
-} Obj721D0;
-
 typedef struct {
     s16 prevPitch;                      // pitch of SE 0x50AD set last frame
     s16 pitch;                          // pitch of SE 0x50AD (0..0x1FFF), passed to Sound_SetSEPitch_80087D00
 } Pair;
 
-typedef struct {
-    u16 x, y, z;
-    s16 rx, ry, rz;
-    u8 padC[4];
-} Node;
-
-typedef struct {
-    u16 x;                              // 0x00 RoomObj.x
-    u16 y;                              // 0x02 RoomObj.y
-    u16 z;                              // 0x04 RoomObj.z
-    u8 pad6[0x2];
-    s16 sizeY;                          // 0x08 RoomObj.sizeY
-    u8 padA[0x4];
-    s16 model;                          // 0x0E RoomObj.model (D_800B4E24_roomModels index)
-    u8 pad10[0x10];
-    s16 areaMask;                       // 0x20 RoomObj.areaMask
-    s16 node;                           // 0x22 RoomObj.unk22, kind 13: current path node; 0x22 RoomObj.unk22, kind 13: current path node (index into Game.pathNodes), < 0 = none
-    u8 pad24[0xE];
-    u16 nodeCounter;                    // 0x32 RoomObj.unk32, kind 13: ride node counter (+1 per node, 0 at a node with duration <= 0)
-    u8 pad34[0x2];
-    s16 rideMode;                       // 0x36 RoomObj.unk36, kind 13: ride mode; set to 2 once the fall passes y offset 0x800 (with Game_Transition 0xA); 0x36 RoomObj.unk36, kind 13: ride mode (4 = runs empty); 0x36 RoomObj.unk36, kind 13: ride mode (0 ride, 1 falling, 2 fall step, 3 stopped, 4 runs empty)
-} RideStepObj;
-
-typedef struct EntityA {
-    char pad0[0x18];
-    u16 flags;                          // 0x18 RoomObj.flags (low nibble mode)
-    char pad1A[0x36 - 0x1A];
-    s16 rideMode;                       // 0x36 RoomObj.unk36, kind 13: ride mode; 3 = stopped
-} EntityA;
-
-typedef struct Entity {
-    u8 pad0[0x18];
-    u16 flags;                          // 0x18 RoomObj.flags
-    u8 pad1A[0x1C];
-    s16 rideMode;                       // 0x36 RoomObj.unk36, kind 13: ride mode; 4 = runs without the player
-} Entity;
-
-typedef struct {
-    s16 x;                              // path node x
-    s16 y;                              // path node y
-    s16 z;                              // path node z
-    s16 rx;                             // path node x angle (degrees * 100)
-    s16 ry;                             // path node y angle (degrees * 100)
-    s16 rz;                             // path node z angle (degrees * 100)
-    s16 duration;                       // path node duration (<= 0 ends the counted run / the branch)
-    s16 next;                           // path node: index of the next node
-} RideStepNode;
-
-typedef struct RideReadMarkersNode {
-    s16 type;
-    s16 letter;                         // link letter ('P', 'S', 'E' markers here)
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 next;
-} RideReadMarkersNode;
-
 typedef struct Glob {
     u8 pad0[0x220];
-    RideReadMarkersNode *links;                        // Game.links (D_800F4410_gameHi + 0x220 = 0x800EC410 + 0x8220)
+    LinkNode *links;                        // Game.links (D_800F4410_gameHi + 0x220 = 0x800EC410 + 0x8220)
 } Glob;
 
-
-typedef struct Ent {
-    char pad0[2];
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    u16 timer;                          // frames since boarding; boardSE stops at 0x21
-    char pad8[2];
-    s16 stopOfs;                        // stop node = startNode + stopOfs; also the nodes RideTripInit walks to place the car
-    s16 startNode;                      // the car's starting path node: entrance 0 copies it from the car (before walking stopOfs nodes), other entrances put the car back on it
-} Ent;
-
 typedef struct { s16 p0,state,index,timer,start,end,value; } Actor;
-
-typedef struct RideMountInitActor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames since boarding (Mechanism_RideMountUpdate)
-} RideMountInitActor;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames since boarding; boardSE stops at 0x21
-    s16 cueAt;                          // ride node-counter value at which SE 0x78 plays
-} Arg0;
 
 typedef struct LinkRunInitGlob {
 u8 pad0[0x214]; // 0x000
@@ -169,132 +65,6 @@ RoomObj *roomObjs;                      // Game.roomObjs (D_800F4410_gameHi + 0x
 u8 pad218[0x228 - 0x218]; // 0x218
 Mechanism *mechanisms;               // Game.mechanisms (0x8228)
 } LinkRunInitGlob;
-
-typedef struct LinkRunTriggerArg {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 unk8;
-    s16 linked;                         // first linked spawn entry of the chain (each entry's unkA is the next), -1 = none
-    s16 unkC;
-    s16 prevX;                          // room object x as of the last carry step (Mechanism_CarryLinked_80094C4C prevPos)
-    s16 prevY;                          // room object y as of the last carry step
-    s16 prevZ;                          // room object z as of the last carry step
-} LinkRunTriggerArg;
-
-typedef struct Unk801415D4 {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frames since the crash (Mechanism_RideObstacleUpdate)
-} Unk801415D4;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    u8 pad4[0x6];
-    s16 obstacleObj;                    // room object of the obstacle entry, hidden (flags bit 15, model areaMask 0) with the entry
-    u8 padC[0x18 - 0xC];
-} E18;
-
-typedef struct {
-    u8 pad0[0x214];
-    RoomObj *roomObjs;                  // Game.roomObjs (D_800F4410_gameHi + 0x214 = 0x800EC410 + 0x8214)
-    u8 pad218[0x10];
-    E18 *mechanisms;                 // Game.mechanisms (0x8228)
-} Tables;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 entryCount;                     // number of candidate obstacle entries (spawn entries 1..entryCount)
-    s16 keepCount;                      // obstacles left in place; the other entryCount - keepCount go to state 3
-} Ctrl;
-
-typedef struct {
-    int unk0;
-    short roomObj;                      // 0x04 Mechanism.roomObj
-    short unk6;
-    short start;                        // first ride node-counter value of the no-hop zone
-    short end;                          // last ride node-counter value of the no-hop zone
-} RideNoHopZoneArg;
-
-typedef struct Obj80141D30 {
-    char unk0[0x2];
-    s16 state;                          // 0x02 Mechanism.state
-    char unk4[0x2];
-    s16 unk6;
-    u16 startState;                     // state the entry starts in
-    char unkA[0x2];
-    s16 model;                          // D_800B4E24_roomModels index hidden once progress byte 5 is 5
-} Obj80141D30;
-
-typedef struct CountCutsceneUpdateActor {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 model;                          // D_800B4E24_roomModels index hidden when the cutscene starts
-    s16 threshold;                      // count of the watched entry (watchEntry) that starts Cutscene_Request_8009B890(5)
-    s16 hideEntry;                      // spawn entry whose room object is hidden when the cutscene starts
-    s16 watchEntry;                     // spawn entry whose count is watched
-} CountCutsceneUpdateActor;
-
-typedef struct ZoneCutsceneInitEntity {
-    char unk0[0x2];
-    s16 state;                          // 0x02 Mechanism.state
-    char unk4[0x2];
-    s16 unk6;
-    u16 startState;                     // state the entry starts in
-    char unkA[0x2];
-    s16 model;                          // D_800B4E24_roomModels index hidden once progress byte 5 is 5
-} ZoneCutsceneInitEntity;
-
-typedef struct Unk80141F6C {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-} Unk80141F6C;
-
-typedef struct {
-    short type;                         // 0x00 Mechanism.type
-    short state;
-    short roomObj;                      // 0x04 Mechanism.roomObj
-    short timer;                        // frame counter (see Mechanism_SwingHitUpdate_801420E8)
-    unsigned char pad8[4];
-    short model;                        // D_800B4E24_roomModels index; < 0 = state 4
-    short restAngle;                    // Z angle in degrees at rest
-} Task;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // frame counter of states 1-3
-    s16 triggerDist;                    // z distance from the model within which Spike (x < -0x200) starts the swing
-    s16 padA;
-    s16 model;                          // D_800B4E24_roomModels index of the swinging model; < 0 = no attack shape (and Init puts the entry in state 4)
-    s16 restAngle;                      // Z angle in degrees at rest (state 0)
-    s16 swingAngle;                     // Z angle in degrees held in state 2
-    s16 swingFrames;                    // frames of the swing out (state 1) and back (state 3)
-    s16 holdFrames;                     // frames held at swingAngle (state 2)
-} Door;
-
-typedef struct {
-    s32 x, y, z;
-    u8 padC[0xC];
-    SVECTOR rot;
-    s16 radius;                         // 0x20 CollisionShape.radius
-    s16 pad22;
-    s16 unk24;
-    s16 flags;                          // 0x26 CollisionShape.flags
-} Eff;
 
 extern u8 D_800E78A2_zakoGenTrigger;
 extern s32 D_800EC2C8_playerPosY;
@@ -315,7 +85,7 @@ extern s32 D_800E7958_rideCarPitch;
 extern s16 D_80142C3C_vibeStrength;
 extern s16 D_80142C3E_vibeLength;
 extern s32 D_800EC2D4_playerMoveY;
-extern Tables D_800F4410_gameHi;
+extern GameHi D_800F4410_gameHi;
 extern s16 D_800EC2F8_playerFloorObj;
 extern s16 D_800EC388_playerCookies;
 extern s32 D_800E7948_rideCarOffY;
@@ -372,8 +142,8 @@ extern void RotMatrixYXZ(void *, void *);
 extern void ScaleMatrix(void *, VECTOR *);
 extern void Model_PoseBones_800157A0(ZakoDebris *, s32);
 extern void Model_ProjectVerts_80016A80(ZakoDebris *);
-extern void Model_DrawEnvOrLit_80016EDC(BigElem *, u8 *, ZakoDebris *);
-extern Obj721D0 *Collision_GetShape_800721D0(int);
+extern void Model_DrawEnvOrLit_80016EDC(void *, u8 *, ZakoDebris *);
+extern CollisionShape *Collision_GetShape_800721D0(int);
 extern int RoomObj_Kind13Index_80088A84(void);
 extern s32 Sound_ScaleSEVolume_80087C7C(s16 arg0, s16 handle, s16 num, s16 den);
 extern s32 Sound_FindLoopHandle_80088358(s32);
@@ -381,7 +151,7 @@ extern s32 Sound_PlayLoopedAddSlot_80088590(s16 quietStart, s16 sound);
 extern void MulMatrix2(MATRIX *, MATRIX *);
 extern void MulMatrix(MATRIX *, MATRIX *);
 extern void Player_SetRootMatrix_80066E0C(MATRIX *, s32, s32, s32);
-extern s16 RoomObj_AreaMask_80088ACC(RideStepObj *);
+extern s16 RoomObj_AreaMask_80088ACC(RoomObj *);
 // Called through a cast where the bytes need it: calls that read an s32 return value.
 extern s32 Sound_StopLoop_800881A8(s16 sound, s32 handle);
 extern s32 SquareRoot0(s32);
@@ -397,8 +167,8 @@ extern s32 Sound_SetBGMVolume_80086488(s32 mode, s32 vol);
 extern void Cutscene_Request_8009B890(u8 scene);
 extern s32 Cutscene_IsActive_8009B880(void);
 extern void Camera_SetAllZonesPersistent_8004BD2C(void);
-extern Eff *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, Eff *, s32);
+extern CollisionShape *Collision_AllocShape_80072280(void);
+extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
 extern void Anim_DecodeFrame_80014D90();
 extern void ApplyMatrix();
 extern void Model_BuildBoneMats_80015524();
@@ -406,8 +176,8 @@ extern void Model_Draw_80017CF4();
 
 void ZakoAI_Type60_UpdateDebris_8013F618(void);
 s32 SpecterLand_RideGetNode_8013FA8C(void **outNode, void **arg1);
-s32 SpecterLand_RideStep_80140430(RideStepObj *o);
-s32 SpecterLand_RideFall_801408CC(RideStepObj *self);
+s32 SpecterLand_RideStep_80140430(RoomObj *o);
+s32 SpecterLand_RideFall_801408CC(RoomObj *self);
 // Called through a cast where the bytes need it: calls that pass 1 argument.
 s32 SpecterLand_RideFallStep_80140988(void);
 // Called through a cast where the bytes need it: calls that pass 4 arguments.
@@ -498,8 +268,8 @@ void ZakoAI_Type0D_FireShot_8013D444(Zako *z) {
 }
 
 // Called through a cast where the bytes need it: calls that pass no arguments.
-s32 ZakoAI_Type0D_PlayerInRange_8013D540(Unk8013D540 *z) {
-    return Zako_IsPlayerOutOfRange_8005656C((Zako *)z, z->homeX, z->posY, z->homeZ, z->searchRadius) == 0;
+s32 ZakoAI_Type0D_PlayerInRange_8013D540(Zako *z) {
+    return Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->searchRadius) == 0;
 }
 
 void ZakoAI_Type0D_CheckAttack_8013D574(Zako *z) {
@@ -1391,14 +1161,14 @@ void ZakoAI_Type60_UpdateDebris_8013F618(void) {
             ScaleMatrix(p->boneMats, &scale);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
-            Model_DrawEnvOrLit_80016EDC((BigElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, p);
+            Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, p);
         }
     }
 }
 
 void ZakoAI_Type60_CheckHit_8013F818(Zako *z) {
     if ((z->contact >> 28) == 0xB) {
-        if ((Collision_GetShape_800721D0((u16)z->contact & 0xFFF)->unk24 & 0xFF00) != 0xD00) {
+        if ((Collision_GetShape_800721D0((u16)z->contact & 0xFFF)->attack & 0xFF00) != 0xD00) {
             Obj_PlaySE_80055424(z, 0x15);
             ZakoAI_Type60_BurstDebris_8013F418(z);
             Zako_Defeat_80051F3C(z);
@@ -1479,7 +1249,7 @@ s32 SpecterLand_RideGetNode_8013FA8C(void **outNode, void **arg1) {
         return 0;
     }
 
-    *outNode = D_800EC410_game.pathNodes + idx * 0x10;
+    *outNode = &D_800EC410_game.pathNodes[idx];
     *arg1 = &obj->unk32;
     return 1;
 }
@@ -1586,24 +1356,32 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
 }
 
 // Kind-13 room object update (D_800B3404_roomObjHandlers[13]). unk22 = current path node, unk32 = node counter, unk36 = mode (0 ride, 1 fall + death, 2 fall, 3 stopped, 4 running empty). D_800E7940_rideCar: +0/+4/+8 x/z/y offset, +0xC/+0x10 drift, +0x14 vertical speed, +0x18 pitch, +0x1C on-branch flag, +0x20.. marker values.
-s32 SpecterLand_RideUpdate_8013FE4C(RideStepObj *o) {
+// RoomObj fields as SpecterLand_RideUpdate_8013FE4C, SpecterLand_RideStep_80140430 and SpecterLand_RideFall_801408CC use them:
+//   unk22 (node): kind 13: current path node; 0x22 RoomObj.unk22, kind 13: current path node (index into Game.pathNodes), < 0 = none
+//   unk32 (nodeCounter): kind 13: ride node counter (+1 per node, 0 at a node with duration <= 0)
+//   unk36 (rideMode): kind 13: ride mode; set to 2 once the fall passes y offset 0x800 (with Game_Transition 0xA); 0x36 RoomObj.unk36, kind 13: ride mode (4 = runs empty); 0x36 RoomObj.unk36, kind 13: ride mode (0 ride, 1 falling, 2 fall step, 3 stopped, 4 runs empty)
+// PathNode fields as SpecterLand_RideUpdate_8013FE4C uses them:
+//   unk6 (rx)
+//   unk8 (ry)
+//   unkA (rz)
+s32 SpecterLand_RideUpdate_8013FE4C(RoomObj *o) {
     SVECTOR rot;
     MATRIX m1;
     MATRIX m2;
-    Node *t;
+    PathNode *t;
     MATRIX *m;
     u16 x;
     u16 y;
     u16 z;
 
-    if (o->node < 0) {
+    if (o->unk22 < 0) {
         return 0;
     }
 
-    t = &((Node *)D_800EC410_game.pathNodes)[o->node];
-    x = t->x + D_800E7940_rideCar.offX;
-    y = t->y + D_800E7940_rideCar.offY;
-    z = t->z + D_800E7940_rideCar.offZ;
+    t = &(D_800EC410_game.pathNodes)[o->unk22];
+    x = (u16)t->x + D_800E7940_rideCar.offX;
+    y = (u16)t->y + D_800E7940_rideCar.offY;
+    z = (u16)t->z + D_800E7940_rideCar.offZ;
 
     if (o->model >= 0) {
         D_800B4E24_roomModels[o->model].posX = x;
@@ -1611,15 +1389,15 @@ s32 SpecterLand_RideUpdate_8013FE4C(RideStepObj *o) {
         D_800B4E24_roomModels[o->model].posZ = z;
 
         if ((D_800B4E24_roomModels[o->model].model->flags & 0xF) == 3) {
-            if (o->rideMode != 4) {
+            if (o->unk36 != 4) {
                 D_800EC2A0_player.posX = (s16)x;
                 D_800EC2A0_player.posY = (s16)y;
                 D_800EC2A0_player.posZ = (s16)z;
             }
 
-            rot.vx = ((-t->rx / 100) << 12) / 360;
-            rot.vy = ((-t->ry / 100) << 12) / 360;
-            rot.vz = ((-t->rz / 100) << 12) / 360;
+            rot.vx = ((-t->unk6 / 100) << 12) / 360;
+            rot.vy = ((-t->unk8 / 100) << 12) / 360;
+            rot.vz = ((-t->unkA / 100) << 12) / 360;
             m = (MATRIX *)D_800B4E24_roomModels[o->model].rotOrMtx;
             RotMatrixZYX(&rot, m);
             rot.vx = 0;
@@ -1655,7 +1433,7 @@ s32 SpecterLand_RideUpdate_8013FE4C(RideStepObj *o) {
             MulMatrix(&m1, &m2);
             *m = m1;
 
-            if (o->rideMode != 4) {
+            if (o->unk36 != 4) {
                 Player_SetRootMatrix_80066E0C(m, 0, -o->sizeY, 0);
             }
         }
@@ -1666,7 +1444,7 @@ s32 SpecterLand_RideUpdate_8013FE4C(RideStepObj *o) {
     o->z = z;
     o->areaMask = RoomObj_AreaMask_80088ACC(o);
 
-    switch (o->rideMode) {
+    switch (o->unk36) {
     case 0:
     case 4:
         SpecterLand_RideStep_80140430(o);
@@ -1675,7 +1453,7 @@ s32 SpecterLand_RideUpdate_8013FE4C(RideStepObj *o) {
         SpecterLand_RideFall_801408CC(o);
         return 0;
     case 2:
-        ((void (*)(RideStepObj *))SpecterLand_RideFallStep_80140988)(o);
+        ((void (*)(RoomObj *))SpecterLand_RideFallStep_80140988)(o);
         break;
     case 3:
         break;
@@ -1685,8 +1463,10 @@ s32 SpecterLand_RideUpdate_8013FE4C(RideStepObj *o) {
 }
 
 // Called through a cast where the bytes need it: calls that pass 1 argument.
-s32 SpecterLand_RideStop_801402D8(EntityA *e, s32 unused) {
-    e->rideMode = 3;
+// RoomObj fields as SpecterLand_RideStop_801402D8, Mechanism_RideTripUpdate_80140D18, Mechanism_RideArriveInit_80140F30 and Mechanism_RideArriveUpdate_80140FE0 use them:
+//   unk36 (rideMode): kind 13: ride mode; 3 = stopped
+s32 SpecterLand_RideStop_801402D8(RoomObj *e, s32 unused) {
+    e->unk36 = 3;
     e->flags = (e->flags & 0xFFF0) | 1;
     return 0;
 }
@@ -1707,8 +1487,10 @@ s32 SpecterLand_RideStopSounds_801402F8(void) {
     return 0;
 }
 
-s16 SpecterLand_RideRunEmpty_80140374(Entity *e) {
-    e->rideMode = 4;
+// RoomObj fields as SpecterLand_RideRunEmpty_80140374 and Mechanism_RideArriveUpdate_80140FE0 use them:
+//   unk36 (rideMode): kind 13: ride mode; 4 = runs without the player
+s16 SpecterLand_RideRunEmpty_80140374(RoomObj *e) {
+    e->unk36 = 4;
     e->flags = (e->flags & 0xFFF0) | 2;
     D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AD);
     D_801434C0_rideLoopSE_50AD.active = 1;
@@ -1728,9 +1510,13 @@ s16 SpecterLand_RideRunEmpty_80140374(Entity *e) {
 }
 
 // One node per frame. An R1/R2 press while riding (moveY < 0, set by RidePlayerUpdate) hops the car unless noHop is set or the car runs empty (mode 4): y offset -0x80 then gravity 0x10/frame, loops 0x50AD/0x50AE stop in the air and restart on landing (SE 0x19, Camera_Shake). Being in the air while the node counter is within branchStart..branchStart+15 (the 'P' marker) takes the branch track, whose end returns to the marker's branchReturn node.
-s32 SpecterLand_RideStep_80140430(RideStepObj *o) {
-    RideStepNode *cur;
-    RideStepNode *nxt;
+// PathNode fields as SpecterLand_RideStep_80140430 and Mechanism_RideTripInit_80140AC4 use them:
+//   unk6 (rx): path node x angle (degrees * 100)
+//   unk8 (ry): path node y angle (degrees * 100)
+//   unkA (rz): path node z angle (degrees * 100)
+s32 SpecterLand_RideStep_80140430(RoomObj *o) {
+    PathNode *cur;
+    PathNode *nxt;
     s32 d;
     s32 n;
     s32 i;
@@ -1743,27 +1529,27 @@ s32 SpecterLand_RideStep_80140430(RideStepObj *o) {
         D_80142C3E_vibeLength--;
     }
 
-    i = o->node;
-    cur = &((RideStepNode *)D_800EC410_game.pathNodes)[i];
-    nxt = &((RideStepNode *)D_800EC410_game.pathNodes)[o->node = cur->next];
-    o->nodeCounter++;
+    i = o->unk22;
+    cur = &(D_800EC410_game.pathNodes)[i];
+    nxt = &(D_800EC410_game.pathNodes)[o->unk22 = cur->next];
+    o->unk32++;
 
     if (D_800E7940_rideCar.branchState == -1) {
         if (nxt->duration <= 0) {
-            o->nodeCounter = 0;
-        } else if ((s16)o->nodeCounter >= D_800E7940_rideCar.branchStart && D_800E7940_rideCar.branchStart + 15 >= (s16)o->nodeCounter &&
+            o->unk32 = 0;
+        } else if (o->unk32 >= D_800E7940_rideCar.branchStart && D_800E7940_rideCar.branchStart + 15 >= o->unk32 &&
                    D_800E7940_rideCar.branchStart >= 0 && D_800E7940_rideCar.offY != 0) {
             D_80142C3C_vibeStrength = 0xF0;
             D_80142C3E_vibeLength = 5;
-            o->node = D_800E7940_rideCar.branchNode;
+            o->unk22 = D_800E7940_rideCar.branchNode;
             D_800E7940_rideCar.branchState = 0;
         }
     } else if (nxt->duration <= 0) {
         D_80142C3C_vibeStrength = 0xF0;
-        o->node = D_800E7940_rideCar.branchReturn;
+        o->unk22 = D_800E7940_rideCar.branchReturn;
         D_800E7940_rideCar.branchState = -1;
         D_80142C3E_vibeLength = 5;
-        d = (s16)(((RideStepNode *)D_800EC410_game.pathNodes)[o->node].y - ((RideStepNode *)D_800EC410_game.pathNodes)[i].y);
+        d = (s16)((D_800EC410_game.pathNodes)[o->unk22].y - (D_800EC410_game.pathNodes)[i].y);
         if (d > 0) {
             D_800E7940_rideCar.offY -= d;
         }
@@ -1817,7 +1603,7 @@ s32 SpecterLand_RideStep_80140430(RideStepObj *o) {
             D_80142C3C_vibeStrength = 0xF0;
             D_80142C3E_vibeLength = 5;
         }
-    } else if (D_800EC2D4_playerMoveY < 0 && D_801434D2_noHop == 0 && o->rideMode != 4) {
+    } else if (D_800EC2D4_playerMoveY < 0 && D_801434D2_noHop == 0 && o->unk36 != 4) {
         D_800E7940_rideCar.velY = -0x80;
         D_800E7940_rideCar.offY = -0x80;
 
@@ -1838,14 +1624,14 @@ s32 SpecterLand_RideStep_80140430(RideStepObj *o) {
         Pad_Vibrate_8001418C(1, D_80142C3C_vibeStrength, D_80142C3E_vibeLength);
     }
 
-    if (o->rideMode != 4) {
+    if (o->unk36 != 4) {
         D_800EC2D4_playerMoveY = 0;
     }
 
     return 0;
 }
 
-s32 SpecterLand_RideFall_801408CC(RideStepObj *self) {
+s32 SpecterLand_RideFall_801408CC(RoomObj *self) {
     Pad_Vibrate_8001418C(0, 1, 2);
     D_800E7940_rideCar.velY += 0x10;
     D_800E7940_rideCar.offY += D_800E7940_rideCar.velY;
@@ -1854,7 +1640,7 @@ s32 SpecterLand_RideFall_801408CC(RideStepObj *self) {
 
     if (D_800E7940_rideCar.offY >= 0x801) {
         Game_Transition_8005D130(0xA, D_800EC410_game.room, D_800EC410_game.entrance);
-        self->rideMode = 2;
+        self->unk36 = 2;
     }
 
     return 0;
@@ -1873,7 +1659,7 @@ s32 SpecterLand_RideFallStep_80140988(void) {
 
 s32 SpecterLand_RideReadMarkers_801409E8(RoomObj *obj, s32 *out) {
     s16 i;
-    RideReadMarkersNode *n;
+    LinkNode *n;
 
     out[0] = -1;
     out[1] = -1;
@@ -1890,8 +1676,8 @@ s32 SpecterLand_RideReadMarkers_801409E8(RoomObj *obj, s32 *out) {
         if (n->type == 7) {
             if (n->letter == 'P') {
                 out[0] = n->unk6;
-                out[1] = n->unk8;
-                out[2] = n->unkA;
+                out[1] = (s16)n->unk8;
+                out[2] = (s16)n->unkA;
             } else if (n->letter == 'S') {
                 out[3] = n->unk4;
             } else if (n->letter == 'E') {
@@ -1910,7 +1696,7 @@ s32 SpecterLand_RideReadMarkers_801409E8(RoomObj *obj, s32 *out) {
 s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
     SVECTOR rot;
     RoomObj *obj;
-    RideStepNode *node;
+    PathNode *node;
     s32 i;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
@@ -1928,7 +1714,7 @@ s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
 
         if (self->unkA > 0) {
             do {
-                node = &((RideStepNode *)D_800EC410_game.pathNodes)[obj->unk22];
+                node = &(D_800EC410_game.pathNodes)[obj->unk22];
                 obj->unk22 = node->next;
                 i++;
             } while (i < self->unkA);
@@ -1940,9 +1726,9 @@ s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
         obj->x = node->x;
         obj->y = node->y;
         obj->z = node->z;
-        rot.vx = -(node->rx << 12) / 36000;
-        rot.vy = -(node->ry << 12) / 36000;
-        rot.vz = -(node->rz << 12) / 36000;
+        rot.vx = -(node->unk6 << 12) / 36000;
+        rot.vy = -(node->unk8 << 12) / 36000;
+        rot.vz = -(node->unkA << 12) / 36000;
         RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
     } else {
         self->state = 2;
@@ -1963,7 +1749,11 @@ s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
     return 0;
 }
 
-s32 Mechanism_RideTripUpdate_80140D18(Ent *e) {
+// Mechanism fields as Mechanism_RideTripUpdate_80140D18 uses them:
+//   unk6 (timer): frames since boarding; boardSE stops at 0x21
+//   unkA (stopOfs): stop node = startNode + stopOfs; also the nodes RideTripInit walks to place the car
+//   unkC (startNode): the car's starting path node: entrance 0 copies it from the car (before walking stopOfs nodes), other entrances put the car back on it
+s32 Mechanism_RideTripUpdate_80140D18(Mechanism *e) {
     RoomObj *s;
     s16 idx;
 
@@ -1987,12 +1777,12 @@ s32 Mechanism_RideTripUpdate_80140D18(Ent *e) {
             D_800B4E70_rideSEPitch.pitch = 0x1000;
             D_800E7940_rideCar.prevDist = 0;
             D_800E7940_rideCar.dist = 0;
-            e->timer = 0;
+            e->unk6 = 0;
         }
         break;
     case 1:
-        e->timer = e->timer + 1;
-        if ((s16)e->timer >= 0x21) {
+        e->unk6 = e->unk6 + 1;
+        if (e->unk6 >= 0x21) {
             Sound_StopSE_80088144(0xAC, D_801434C8_boardSE.handle);
             D_801434C8_boardSE.active = 0;
             D_801434C8_boardSE.handle = -1;
@@ -2000,7 +1790,7 @@ s32 Mechanism_RideTripUpdate_80140D18(Ent *e) {
         }
         break;
     case 2:
-        if (s->unk22 == e->stopOfs + e->startNode) {
+        if (s->unk22 == e->unkA + e->unkC) {
             e->state = 3;
             ((void (*)(RoomObj *))SpecterLand_RideStop_801402D8)(s);
             SpecterLand_RideStopSounds_801402F8();
@@ -2039,7 +1829,7 @@ s32 Mechanism_RideArriveInit_80140F30(Mechanism *self) {
             D_800B4E24_roomModels[idx].areaMask = 0;
         }
 
-        SpecterLand_RideStop_801402D8((EntityA *)e, idx);
+        SpecterLand_RideStop_801402D8(e, idx);
         SpecterLand_RideStopSounds_801402F8();
     }
 
@@ -2068,7 +1858,7 @@ s32 Mechanism_RideArriveUpdate_80140FE0(Actor* actor) {
         if (D_800EC2F8_playerFloorObj == actor->index) break;
         actor->state=3;
         actor->timer=0;
-        actor->value=SpecterLand_RideRunEmpty_80140374((Entity *)entry);
+        actor->value=SpecterLand_RideRunEmpty_80140374(entry);
         break;
     case 3:
         if (actor->end != entry->unk32) break;
@@ -2094,17 +1884,22 @@ s32 Mechanism_RideArriveUpdate_80140FE0(Actor* actor) {
     return 0;
 }
 
-s32 Mechanism_RideMountInit_8014119C(RideMountInitActor *self) {
+// Mechanism fields as Mechanism_RideMountInit_8014119C uses them:
+//   unk6 (timer): frames since boarding (Mechanism_RideMountUpdate)
+s32 Mechanism_RideMountInit_8014119C(Mechanism *self) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
-    self->timer = 0;
+    self->unk6 = 0;
     obj->flags = (obj->flags & 0xFFF0) | 1;
     self->state = 0;
     return 0;
 }
 
-s32 Mechanism_RideMountUpdate_801411E8(Arg0 *self) {
+// Mechanism fields as Mechanism_RideMountUpdate_801411E8 and Mechanism_RideCueSE_80141CD4 use them:
+//   unk6 (timer): frames since boarding; boardSE stops at 0x21
+//   unk8 (cueAt): ride node-counter value at which SE 0x78 plays
+s32 Mechanism_RideMountUpdate_801411E8(Mechanism *self) {
     RoomObj *e;
     s16 idx;
     s16 state;
@@ -2131,13 +1926,14 @@ s32 Mechanism_RideMountUpdate_801411E8(Arg0 *self) {
                     D_800B4E70_rideSEPitch.pitch = 0x1000;
                     D_800E7940_rideCar.prevDist = 0;
                     D_800E7940_rideCar.dist = 0;
-                    self->timer = 0;
+                    self->unk6 = 0;
                 }
             }
         }
     } else {
-        timer = self->timer + 1;
-        self->timer = timer;
+        timer = self->unk6 + 1;
+        self->unk6 = timer;
+
         if (timer >= 0x21) {
             Sound_StopSE_80088144(0xAC, D_801434C8_boardSE.handle);
             D_801434C8_boardSE.active = 0;
@@ -2194,7 +1990,12 @@ s32 Mechanism_LinkRunInit_8014134C(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_LinkRunTrigger_801414A0(LinkRunTriggerArg *self) {
+// Mechanism fields as Mechanism_LinkRunTrigger_801414A0 uses them:
+//   unkA (linked): first linked spawn entry of the chain (each entry's unkA is the next), -1 = none
+//   unkE (prevX): room object x as of the last carry step (Mechanism_CarryLinked_80094C4C prevPos)
+//   unk10 (prevY): room object y as of the last carry step
+//   unk12 (prevZ): room object z as of the last carry step
+s32 Mechanism_LinkRunTrigger_801414A0(Mechanism *self) {
     RoomObj *obj;
     Mechanism *node;
     s32 idx;
@@ -2214,10 +2015,10 @@ s32 Mechanism_LinkRunTrigger_801414A0(LinkRunTriggerArg *self) {
     }
 
     obj->flags = (obj->flags & 0xFFF0) | 2;
-    self->prevX = obj->x;
-    idx = self->linked;
-    self->prevY = obj->y;
-    self->prevZ = obj->z;
+    self->unkE = obj->x;
+    idx = self->unkA;
+    self->unk10 = obj->y;
+    self->unk12 = obj->z;
 
     if (idx >= 0) {
         do {
@@ -2234,8 +2035,10 @@ s32 Mechanism_LinkRunTrigger_801414A0(LinkRunTriggerArg *self) {
     return 0;
 }
 
-s32 Mechanism_RideObstacleInit_801415D4(Unk801415D4 *self) {
-    self->timer = 0;
+// Mechanism fields as Mechanism_RideObstacleInit_801415D4 uses them:
+//   unk6 (timer): frames since the crash (Mechanism_RideObstacleUpdate)
+s32 Mechanism_RideObstacleInit_801415D4(Mechanism *self) {
+    self->unk6 = 0;
     return 0;
 }
 
@@ -2361,14 +2164,19 @@ s32 Mechanism_RideObstacleUpdate_801415E0(Mechanism *self) {
 
 // RoomObj (now RoomObj): model = 0x0E RoomObj.model; flags = 0x18 RoomObj.flags (bit 15 = collision off)
 // Room 0x4A randomises its obstacles: keeps keepCount of the entryCount obstacle entries (spawn entries 1..entryCount); the others go to state 3 (which RideObstacleUpdate ignores) and their obstacleObj is hidden. The first loop indexes mechanisms with b[i] (still -1) instead of the new index, so its reset of state goes to entry -1.
-s32 Mechanism_RandomObstaclesInit_801419AC(Ctrl *p) {
+// Mechanism fields as Mechanism_RandomObstaclesInit_801419AC uses them:
+//   unkA (obstacleObj): room object of the obstacle entry, hidden (flags bit 15, model areaMask 0) with the entry
+// Mechanism fields as Mechanism_RandomObstaclesInit_801419AC uses them:
+//   unk8 (entryCount): number of candidate obstacle entries (spawn entries 1..entryCount)
+//   unkA (keepCount): obstacles left in place; the other entryCount - keepCount go to state 3
+s32 Mechanism_RandomObstaclesInit_801419AC(Mechanism *p) {
     s16 a[20];
     s16 b[20];
     s16 i;
     s16 j;
     s16 k;
     s16 r;
-    E18 *e;
+    Mechanism *e;
     RoomObj *t;
 
     for (i = 0; i < 20; i++) {
@@ -2376,17 +2184,17 @@ s32 Mechanism_RandomObstaclesInit_801419AC(Ctrl *p) {
         a[i] = -1;
     }
 
-    for (i = 0; i < p->entryCount; i++) {
+    for (i = 0; i < p->unk8; i++) {
         a[i] = i + 1;
         e = &D_800F4410_gameHi.mechanisms[b[i]];
         e->state = 0;
     }
 
-    for (i = 0; i < p->entryCount - p->keepCount; i++) {
-        r = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) % (p->entryCount - i);
+    for (i = 0; i < p->unk8 - p->unkA; i++) {
+        r = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) % (p->unk8 - i);
         k = 0;
 
-        for (j = 0; j < p->entryCount; j++) {
+        for (j = 0; j < p->unk8; j++) {
             if (a[j] >= 0) {
                 if (r == k) {
                     k = j;
@@ -2401,13 +2209,13 @@ s32 Mechanism_RandomObstaclesInit_801419AC(Ctrl *p) {
         a[k] = -1;
     }
 
-    for (i = 0; i < p->entryCount - p->keepCount; i++) {
+    for (i = 0; i < p->unk8 - p->unkA; i++) {
         if (b[i] >= 0) {
             e = &D_800F4410_gameHi.mechanisms[b[i]];
             e->state = 3;
 
-            if (e->obstacleObj >= 0) {
-                t = &D_800F4410_gameHi.roomObjs[e->obstacleObj];
+            if (e->unkA >= 0) {
+                t = &D_800F4410_gameHi.roomObjs[e->unkA];
                 t->flags |= 0x8000;
 
                 if (t->model >= 0) {
@@ -2424,7 +2232,10 @@ s32 Mechanism_Nop_80141C68(void) {
     return 0;
 }
 
-int Mechanism_RideNoHopZone_80141C70(RideNoHopZoneArg *arg) {
+// Mechanism fields as Mechanism_RideNoHopZone_80141C70 uses them:
+//   unk8 (start): first ride node-counter value of the no-hop zone
+//   unkA (end): last ride node-counter value of the no-hop zone
+int Mechanism_RideNoHopZone_80141C70(Mechanism *arg) {
     RoomObj *e;
     int val;
 
@@ -2432,34 +2243,37 @@ int Mechanism_RideNoHopZone_80141C70(RideNoHopZoneArg *arg) {
     val = e->unk32;
     D_801434D2_noHop = 0;
 
-    if ((val >= arg->start) && (arg->end >= val)) {
+    if ((val >= arg->unk8) && (arg->unkA >= val)) {
         D_801434D2_noHop = 1;
     }
 
     return 0;
 }
 
-s32 Mechanism_RideCueSE_80141CD4(Arg0 *self) {
+s32 Mechanism_RideCueSE_80141CD4(Mechanism *self) {
     s16 idx;
     RoomObj *e;
 
     idx = self->roomObj;
     e = &D_800EC410_game.roomObjs[idx];
-    if (e->unk32 == self->cueAt) {
+    if (e->unk32 == self->unk8) {
         Sound_PlaySE_800878D0(0x78);
     }
 
     return 0;
 }
 
-s32 Mechanism_CountCutsceneInit_80141D30(Obj80141D30 *self) {
+// Mechanism fields as Mechanism_CountCutsceneInit_80141D30 uses them:
+//   unk8 (startState): state the entry starts in
+//   unkC (model): index hidden once progress byte 5 is 5
+s32 Mechanism_CountCutsceneInit_80141D30(Mechanism *self) {
     s16 model;
 
     self->unk6 = 0;
-    self->state = self->startState;
+    self->state = self->unk8;
 
     if (Save_ProgressByte_8009648C(5) == 5) {
-        model = self->model;
+        model = self->unkC;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
@@ -2468,7 +2282,12 @@ s32 Mechanism_CountCutsceneInit_80141D30(Obj80141D30 *self) {
     return 0;
 }
 
-s32 Mechanism_CountCutsceneUpdate_80141D94(CountCutsceneUpdateActor *self) {
+// Mechanism fields as Mechanism_CountCutsceneUpdate_80141D94 uses them:
+//   unkC (model): index hidden when the cutscene starts
+//   unkE (threshold): count of the watched entry (watchEntry) that starts Cutscene_Request_8009B890(5)
+//   unk10 (hideEntry): spawn entry whose room object is hidden when the cutscene starts
+//   unk12 (watchEntry): spawn entry whose count is watched
+s32 Mechanism_CountCutsceneUpdate_80141D94(Mechanism *self) {
     s32 state;
     s32 link;
     s32 model;
@@ -2484,9 +2303,9 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(CountCutsceneUpdateActor *self) {
     if (state != 4) {
         if (state < 5) {
             if (state >= 0) {
-                e = &D_800EC410_game.mechanisms[self->watchEntry];
-                if (e->unk16 >= self->threshold && D_800EC410_game.playerMode == 0) {
-                    link = self->hideEntry;
+                e = &D_800EC410_game.mechanisms[self->unk12];
+                if (e->unk16 >= self->unkE && D_800EC410_game.playerMode == 0) {
+                    link = self->unk10;
                     self->state = 4;
                     self->unk6 = 0;
 
@@ -2501,7 +2320,7 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(CountCutsceneUpdateActor *self) {
                         }
                     }
 
-                    t3 = self->model;
+                    t3 = self->unkC;
                     if (t3 >= 0) {
                         D_800B4E24_roomModels[t3].areaMask = 0;
                     }
@@ -2522,14 +2341,17 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(CountCutsceneUpdateActor *self) {
     return 0;
 }
 
-s32 Mechanism_ZoneCutsceneInit_80141F08(ZoneCutsceneInitEntity *self) {
+// Mechanism fields as Mechanism_ZoneCutsceneInit_80141F08 uses them:
+//   unk8 (startState): state the entry starts in
+//   unkC (model): index hidden once progress byte 5 is 5
+s32 Mechanism_ZoneCutsceneInit_80141F08(Mechanism *self) {
     s16 mdl;
 
     self->unk6 = 0;
-    self->state = self->startState;
+    self->state = self->unk8;
 
     if (Save_ProgressByte_8009648C(5) == 5) {
-        mdl = self->model;
+        mdl = self->unkC;
         if (mdl >= 0) {
             D_800B4E24_roomModels[mdl].areaMask = 0;
         }
@@ -2538,7 +2360,7 @@ s32 Mechanism_ZoneCutsceneInit_80141F08(ZoneCutsceneInitEntity *self) {
     return 0;
 }
 
-s32 Mechanism_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *self) {
+s32 Mechanism_ZoneCutsceneUpdate_80141F6C(Mechanism *self) {
     s32 state;
 
     if (D_800EC410_game.gameMode != 0x13) {
@@ -2580,17 +2402,21 @@ s32 Mechanism_ZoneCutsceneUpdate_80141F6C(Unk80141F6C *self) {
     return 0;
 }
 
-int Mechanism_SwingHitInit_80142054(Task *task)
+// Mechanism fields as Mechanism_SwingHitInit_80142054 uses them:
+//   unk6 (timer): frame counter (see Mechanism_SwingHitUpdate_801420E8)
+//   unkC (model): index; < 0 = state 4
+//   unkE (restAngle): Z angle in degrees at rest
+int Mechanism_SwingHitInit_80142054(Mechanism *task)
 {
     SVECTOR rotation;
 
-    if (task->model >= 0) {
+    if (task->unkC >= 0) {
         task->state = 0;
-        task->timer = 0;
+        task->unk6 = 0;
         rotation.vy = 0;
         rotation.vx = 0;
-        rotation.vz = -task->restAngle * 4096 / 360;
-        RotMatrixZYX(&rotation, (MATRIX *)D_800B4E24_roomModels[task->model].rotOrMtx);
+        rotation.vz = -task->unkE * 4096 / 360;
+        RotMatrixZYX(&rotation, (MATRIX *)D_800B4E24_roomModels[task->unkC].rotOrMtx);
     } else {
         task->state = 4;
     }
@@ -2600,7 +2426,15 @@ int Mechanism_SwingHitInit_80142054(Task *task)
 
 // A model that swings about Z (SE 0x1A, then 0x60 at full swing) when Spike is within triggerDist of it in z and at x < -0x200; while he is under it, it places a kind-6
 // attack shape (unk24 = 1, radius 0x100) 0x80 beside him in Z each frame.
-s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
+// Mechanism fields as Mechanism_SwingHitUpdate_801420E8 uses them:
+//   unk6 (timer): frame counter of states 1-3
+//   unk8 (triggerDist): z distance from the model within which Spike (x < -0x200) starts the swing
+//   unkC (model): index of the swinging model; < 0 = no attack shape (and Init puts the entry in state 4)
+//   unkE (restAngle): Z angle in degrees at rest (state 0)
+//   unk10 (swingAngle): Z angle in degrees held in state 2
+//   unk12 (swingFrames): frames of the swing out (state 1) and back (state 3)
+//   unk14 (holdFrames): frames held at swingAngle (state 2)
+s32 Mechanism_SwingHitUpdate_801420E8(Mechanism *o) {
     SVECTOR rot;
     SVECTOR out;
     MATRIX m;
@@ -2609,7 +2443,7 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
     s32 base;
     s32 h;
     s32 off;
-    Eff *e;
+    CollisionShape *e;
 
     rot.vz = 0;
     rot.vy = 0;
@@ -2617,66 +2451,66 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
 
     switch (o->state) {
     case 0:
-        if (ABS(D_800EC2CC_playerPosZ - D_800B4E24_roomModels[o->model].posZ) < o->triggerDist && D_800EC2C4_playerPosX < -0x200) {
+        if (ABS(D_800EC2CC_playerPosZ - D_800B4E24_roomModels[o->unkC].posZ) < o->unk8 && D_800EC2C4_playerPosX < -0x200) {
             o->state = 1;
-            o->timer = 0;
+            o->unk6 = 0;
             Sound_PlaySE_800878D0(0x1A);
         }
 
         rot.vy = 0;
         rot.vx = 0;
-        a = ((-o->restAngle) << 12) / 360;
+        a = ((-o->unkE) << 12) / 360;
         rot.vz = a;
-        RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].rotOrMtx);
+        RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[o->unkC].rotOrMtx);
         break;
     case 1:
-        if (++o->timer > o->swingFrames) {
-            a = ((-o->swingAngle) << 12) / 360;
-            o->timer = 0;
+        if (++o->unk6 > o->unk12) {
+            a = ((-o->unk10) << 12) / 360;
+            o->unk6 = 0;
             o->state = 2;
             Sound_PlaySE_800878D0(0x60);
         } else {
-            s = rsin((o->timer << 10) / o->swingFrames);
-            a = ((-o->restAngle) << 12) / 360 + (ABS(o->swingAngle - o->restAngle) * s) / 360;
+            s = rsin((o->unk6 << 10) / o->unk12);
+            a = ((-o->unkE) << 12) / 360 + (ABS(o->unk10 - o->unkE) * s) / 360;
         }
 
         rot.vy = 0;
         rot.vx = 0;
         rot.vz = a;
-        RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].rotOrMtx);
+        RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[o->unkC].rotOrMtx);
         break;
     case 2:
-        if (++o->timer > o->holdFrames) {
+        if (++o->unk6 > o->unk14) {
             o->state = 3;
-            o->timer = o->swingFrames;
+            o->unk6 = o->unk12;
         }
 
         rot.vy = 0;
         rot.vx = 0;
-        a = ((-o->swingAngle) << 12) / 360;
+        a = ((-o->unk10) << 12) / 360;
         rot.vz = a;
-        RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].rotOrMtx);
+        RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[o->unkC].rotOrMtx);
         break;
     case 3:
-        if (--o->timer <= 0) {
-            a = ((-o->restAngle) << 12) / 360;
+        if (--o->unk6 <= 0) {
+            a = ((-o->unkE) << 12) / 360;
             o->state = 0;
-            o->timer = 0;
+            o->unk6 = 0;
         } else {
-            base = ((-o->restAngle) << 12) / 360;
-            a = base + (((ABS(o->swingAngle - o->restAngle) * o->timer) / o->swingFrames) << 12) / 360;
+            base = ((-o->unkE) << 12) / 360;
+            a = base + (((ABS(o->unk10 - o->unkE) * o->unk6) / o->unk12) << 12) / 360;
         }
 
         rot.vy = 0;
         rot.vx = 0;
         rot.vz = a;
-        RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[o->model].rotOrMtx);
+        RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[o->unkC].rotOrMtx);
         break;
     case 4:
         break;
     }
 
-    if (o->model < 0) {
+    if (o->unkC < 0) {
         return 0;
     }
 
@@ -2689,9 +2523,9 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
     rot.vz = 0;
     ApplyMatrixSV(&m, &rot, &out);
 
-    if (ABS(D_800EC2CC_playerPosZ - D_800B4E24_roomModels[o->model].posZ) < 0x80) {
-        if (ABS(D_800EC2C4_playerPosX - D_800B4E24_roomModels[o->model].posX) < abs(out.vx)) {
-            h = D_800B4E24_roomModels[o->model].posY - (out.vy * ABS(D_800EC2C4_playerPosX - D_800B4E24_roomModels[o->model].posX)) / abs(out.vx);
+    if (ABS(D_800EC2CC_playerPosZ - D_800B4E24_roomModels[o->unkC].posZ) < 0x80) {
+        if (ABS(D_800EC2C4_playerPosX - D_800B4E24_roomModels[o->unkC].posX) < abs(out.vx)) {
+            h = D_800B4E24_roomModels[o->unkC].posY - (out.vy * ABS(D_800EC2C4_playerPosX - D_800B4E24_roomModels[o->unkC].posX)) / abs(out.vx);
             if (D_800EC2A0_player.posY < h) {
                 return 0;
             }
@@ -2703,7 +2537,7 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
             rot.vy = 0;
             rot.vx = 0;
 
-            if (D_800B4E24_roomModels[o->model].posZ < D_800EC2A0_player.posZ) {
+            if (D_800B4E24_roomModels[o->unkC].posZ < D_800EC2A0_player.posZ) {
                 rot.vz = 0x1000;
                 off = -0x80;
             } else {
@@ -2713,12 +2547,12 @@ s32 Mechanism_SwingHitUpdate_801420E8(Door *o) {
 
             e = Collision_AllocShape_80072280();
             if (e != 0) {
-                e->rot = rot;
+                e->dir = rot;
                 e->x = D_800EC2A0_player.posX;
                 e->y = D_800EC2A0_player.posY;
                 e->z = D_800EC2A0_player.posZ + off;
                 e->radius = 0x100;
-                e->unk24 = 1;
+                e->attack = 1;
                 e->flags = 0x202;
                 Collision_Set_80071EA4(6, e, 0);
             }

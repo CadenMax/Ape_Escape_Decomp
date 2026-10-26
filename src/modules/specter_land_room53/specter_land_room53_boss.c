@@ -17,6 +17,9 @@
 #include "inline_n.h"
 #include "ottag.h"
 #include "libgpu.h"
+#include "collision.h"
+#include "roommodel.h"
+#include "gpuwords.h"
 
 #define ADDP(q) (((OtTag *)(q))->addr = ot[1].addr, ot[1].addr = (u32)(q))
 
@@ -37,32 +40,14 @@
         "swc2   $14, 0( $12 )"               \
         : : "i"( a ) : "memory" )
 
-typedef struct Header {
-    s32 unk0;
-    s32 unk4;
-    s32 spawnsOfs;                      // .ZED header +8: file offset of the spawn entries
-} Header;
-
 typedef struct Elem {
     s32 pad[6];
     s32 modelOfs;                       // .ZED offset of this entry's model data
     s32 animOfs;                        // .ZED offset of this entry's animation block (u16 count at +0, the {start, end} table from +4)
 } Elem;
 
-typedef struct Entry {
-    u16 type;                           // ZakoSpawn.type (0xD4 = registered as a collision body)
-    u8 pad2[0x1E];
-} Entry;
-
-typedef struct Model {
-    u8 pad0[8];
-    u16 colourCount;                    // colour count (Model_BindAuto Hdr.colourCount)
-    u16 unkA;
-    u32 colours[1];                     // CVECTOR colour words after the header (+0xC), lit by the GTE
-} Model;
-
 typedef struct Actor {
-    Model *model;                       // model header (object header +0x00)
+    ModelHdr *model;                       // model header (object header +0x00)
     s32 unk4;
     s32 prims;                          // polygon list passed to Model_EmitPrims
 } Actor;
@@ -78,52 +63,18 @@ typedef struct Scratch {
 } Scratch;
 
 typedef struct {
-    u8 data[0x4078];
-} Buffer;
-
-typedef struct {
     char pad0[0xC];
     s32 eyeY;                           // CameraActor.eye.vy (read as a word; only the low half reaches the s16 eyeOfs)
     char pad10[0x1C];
     s32 roll;                           // CameraActor.roll (bossCtl.roll degrees * 4096 / 360)
 } Room53BossCameraHookActor;
 
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 pad[5];
-    s16 radius;                         // CollisionShape.radius (arg2); CollisionShape.radius: the ring radius (r1)
-    s16 height;                         // CollisionShape.height (not written here); CollisionShape.height: the ring half width (|r1 - r2|)
-    s16 unk24;
-    s16 flags;                          // CollisionShape.flags (0x200)
-} Eff;
-
 typedef struct Thing {
-    Eff *obj;
+    CollisionShape *obj;
     s16 x;
     s16 y;
     s16 z;
 } Thing;
-
-typedef struct Blk8 {
-    char b[8];
-} Blk8;
-
-typedef struct {
-    s32 vx, vy, vz;
-} Vec3i;
-
-typedef struct {
-    u16 vx, vy, vz, pad;
-} USVEC;
-
-typedef struct {
-    u16 x;
-    u16 y;
-    u16 z;
-    u16 pad;
-} Vec3u;
 
 typedef struct {
     u32 tag;
@@ -173,21 +124,6 @@ typedef struct {
 
 typedef struct {
     OtTag tag;
-    u32 rgbc;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
-
-typedef struct {
-    OtTag tag;
     u32 c0;
     u32 xy0;
     u32 c1;
@@ -207,12 +143,6 @@ typedef struct {
     s16 y;
 } Icon;
 
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
 typedef struct {
     OtTag tag;
     u32 code;
@@ -228,11 +158,6 @@ typedef struct {
     u32 uvclut;
     u32 wh;
 } TSprt;
-
-typedef struct {
-    u8 pad0[0x24];
-    s16 unk24;
-} Obj24;
 
 typedef struct {
     u8 pad0[0x20];
@@ -288,7 +213,7 @@ extern void Model_ProjectVerts_80016A80(Room53BossPart *);
 extern s32 SquareRoot0(s32);
 extern void Camera_EaseAt_80047578(Room53BossCameraHookActor *, s32, s32, s32);
 extern void Camera_EaseEye_80047484(Room53BossCameraHookActor *, s32, s32, s32);
-extern Eff *Collision_AllocShape_80072280(void);
+extern CollisionShape *Collision_AllocShape_80072280(void);
 // Called through a cast where the bytes need it: calls that pass 4 arguments.
 extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void Camera_Shake_80048A20(s32);
@@ -303,7 +228,7 @@ extern void Effect_Spawn_80069918(s32, void *);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Shadow_Draw_8001F624(Vec3i *, s32, s32, s32);
 extern void Effect_DrawStrip_8006F430(void *, s32, void *, s32);
-extern Obj24 *Collision_GetShape_800721D0(s32);
+extern CollisionShape *Collision_GetShape_800721D0(s32);
 extern s32 Collision_GetType_80072214(s32);
 
 void SpecterLand_Room53Boss_ResetShockwave_8013D804(void);
@@ -320,7 +245,7 @@ typedef union {
     DR_TPAGE *tpage;
     LineW *lineW;
     PFT4 *pFT4;
-    PolyFT4 *polyFT4;
+    PolyFT4Words *polyFT4;
     PolyG4 *polyG4;
     Room53BossDrawHudSprM *room53BossDrawHudSprM;
     SprM *sprM;
@@ -367,7 +292,7 @@ void SpecterLand_Room53Boss_DropItem_8013D078(s32 pos) {
 // ---- Init, models and the camera ------------------------------------------
 
 void SpecterLand_Room53Boss_BindPartModel_8013D10C(s32 idx, Room53BossPart *mdl, void **outAnim) {
-    Header *h;
+    ZedHeader *h;
     Elem *e;
     ZakoAnimBlock *p;
     AnimRange *q;
@@ -388,14 +313,14 @@ void SpecterLand_Room53Boss_BindPartModel_8013D10C(s32 idx, Room53BossPart *mdl,
 void SpecterLand_Room53Boss_Init_8013D1AC(void) {
     s32 i;
     Room53BossPart *a;
-    Entry *e;
-    Header *h;
+    ZakoSpawn *e;
+    ZedHeader *h;
 
     i = 0;
     a = D_80140470_bossParts;
     h = D_800EC410_game.zakoData;
     D_800E6A7E_zako0Status[0] = 0;
-    e = (Entry *)((u8 *)h + h->spawnsOfs);
+    e = (ZakoSpawn *)((u8 *)h + h->spawnsOfs);
 
     for (; i < 8; i++, a++) {
         SpecterLand_Room53Boss_BindPartModel_8013D10C(i, a, &a->anims);
@@ -433,6 +358,9 @@ void SpecterLand_Room53Boss_Init_8013D1AC(void) {
     SpecterLand_Room53Boss_ResetShockwave_8013D804();
 }
 
+// ModelHdr fields as SpecterLand_Room53Boss_EmitModelTinted_8013D324 uses them:
+//   colourCount: colour count (Model_BindAuto Hdr.colourCount)
+//   colours: CVECTOR colour words after the header (+0xC), lit by the GTE
 void SpecterLand_Room53Boss_EmitModelTinted_8013D324(s32 *ot, s32 *verts, Actor *mdl, s32 tint) {
     Scratch *sp = (Scratch *)0x1F800000;
     s32 temp = mdl->prims;
@@ -541,7 +469,7 @@ s32 SpecterLand_Room53Boss_CameraHook_8013D57C(Room53BossCameraHookActor *cam) {
 void SpecterLand_Room53Boss_AddHitSphere_8013D708(Thing *part, s32 owner, s16 radius) {
     s32 dx;
     s32 dz;
-    Eff *obj;
+    CollisionShape *obj;
 
     dx = D_800EC2A0_player.posX - part->x;
     dz = D_800EC2A0_player.posZ - part->z;
@@ -557,7 +485,7 @@ void SpecterLand_Room53Boss_AddHitSphere_8013D708(Thing *part, s32 owner, s16 ra
         part->obj->y = part->y;
         part->obj->z = part->z;
         part->obj->radius = radius;
-        part->obj->unk24 = 1;
+        part->obj->attack = 1;
         part->obj->flags = 0x200;
         Collision_Set_80071EA4(7, (s32 *)part->obj, (Room53BossPart *)owner);
     }
@@ -570,11 +498,11 @@ void SpecterLand_Room53Boss_ResetShockwave_8013D804(void) {
 }
 
 // ZakoAI_Type47_80054810 case 0x1B also calls an 0x8013D810; that is level 27 (bns.09C000), not this module.
-void SpecterLand_Room53Boss_StartShockwave_8013D810(Blk8 *pos) {
+void SpecterLand_Room53Boss_StartShockwave_8013D810(Bytes8 *pos) {
     if (D_80140900_shockwave.state == 0) {
         D_80140900_shockwave.state = 1;
         D_80140900_shockwave.timer = 0x32;
-        *(Blk8 *)&D_80140900_shockwave.pos = *pos;
+        *(Bytes8 *)&D_80140900_shockwave.pos = *pos;
     }
 }
 
@@ -643,13 +571,13 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
             b->shape = (Room53BossShape *)Collision_AllocShape_80072280();
             if (b->shape != 0) {
                 s16 d = p->r1 - p->r2;
-                ((Eff *)b->shape)->x = p->pos.vx;
-                ((Eff *)b->shape)->y = p->pos.vy - 0x80;
-                ((Eff *)b->shape)->z = p->pos.vz;
-                ((Eff *)b->shape)->radius = p->r1;
-                ((Eff *)b->shape)->height = abs(d);
-                ((Eff *)b->shape)->unk24 = 0x201;
-                ((Eff *)b->shape)->flags = 0x200;
+                ((CollisionShape *)b->shape)->x = p->pos.vx;
+                ((CollisionShape *)b->shape)->y = p->pos.vy - 0x80;
+                ((CollisionShape *)b->shape)->z = p->pos.vz;
+                ((CollisionShape *)b->shape)->radius = p->r1;
+                ((CollisionShape *)b->shape)->height = abs(d);
+                ((CollisionShape *)b->shape)->attack = 0x201;
+                ((CollisionShape *)b->shape)->flags = 0x200;
                 Collision_Set_80071EA4(0x10, (s32 *)(b->shape), 0);
             }
         }
@@ -726,7 +654,7 @@ void SpecterLand_Room53Boss_SpawnMissile_8013DE38(s32 unused, SVECTOR *src) {
 }
 
 void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
-    USVEC d;
+    SVECTOR d;
     Vec3i v2;
     Vec3i v;
     Room53BossMissile *q;
@@ -781,7 +709,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
             d.vy = q->target.vy - q->trail[0].vy;
             d.vz = q->target.vz - q->trail[0].vz;
 
-            if (VectorNormalSS((SVECTOR *)&d, (SVECTOR *)&d) <= 0x960F || q->count >= 0x40 ||
+            if (VectorNormalSS(&d, &d) <= 0x960F || q->count >= 0x40 ||
                 (q->shape != 0 && (q->shape->contact >> 28) == 6)) {
                 q->trail[0].vy = -0x3620;
                 q->state = 3;
@@ -795,9 +723,9 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
             q->vx = (q->vx * 925) >> 10;
             q->vy = (q->vy * 925) >> 10;
             q->vz = (q->vz * 925) >> 10;
-            q->vx = q->vx + ((s16)d.vx >> 8);
-            { u16 t = q->vy + 4; q->vy = t + ((s16)d.vy >> 8); }
-            q->vz = q->vz + ((s16)d.vz >> 8);
+            q->vx = q->vx + (d.vx >> 8);
+            { u16 t = q->vy + 4; q->vy = t + (d.vy >> 8); }
+            q->vz = q->vz + (d.vz >> 8);
             q->trail[0].vx += q->vx;
             q->trail[0].vy += q->vy;
             q->trail[0].vz += q->vz;
@@ -809,9 +737,9 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
                 q->trail[0].vy = -0x3640;
             }
 
-            v.vx = q->trail[0].vx;
-            v.vy = q->trail[0].vy;
-            v.vz = q->trail[0].vz;
+            v.x = q->trail[0].vx;
+            v.y = q->trail[0].vy;
+            v.z = q->trail[0].vz;
             v2 = v;
             Shadow_Draw_8001F624(&v2, -0x3610, 0x40, 0);
             break;
@@ -888,11 +816,11 @@ void SpecterLand_Room53Boss_SpawnZap_8013E500(SVECTOR *pos, SVECTOR *to, s32 arg
 }
 
 void SpecterLand_Room53Boss_DrawZaps_8013E650(void) {
-    Vec3u buf[9];
+    SVECTOR buf[9];
     SVECTOR a;
     SVECTOR b;
     Room53BossZap *e;
-    Vec3u *p;
+    SVECTOR *p;
     s32 i;
     s32 j;
     s32 k;
@@ -916,9 +844,9 @@ void SpecterLand_Room53Boss_DrawZaps_8013E650(void) {
             for (j = e->count; j > 0; p++, j--) {
                 k = j - 1;
                 m = span - k;
-                p->x = (a.vx * k + b.vx * m) / 7;
-                p->y = (a.vy * k + b.vy * m) / 7;
-                p->z = (a.vz * k + b.vz * m) / 7;
+                p->vx = (a.vx * k + b.vx * m) / 7;
+                p->vy = (a.vy * k + b.vy * m) / 7;
+                p->vz = (a.vz * k + b.vz * m) / 7;
                 {
                     seed = seed * 5 + 1;
                     rx = ((s16)seed >> 8) - 0x80;
@@ -926,9 +854,9 @@ void SpecterLand_Room53Boss_DrawZaps_8013E650(void) {
                     ry = ((s16)seed >> 8) - 0x80;
                     seed = seed * 5 + 1;
                     rz = ((s16)seed >> 8) - 0x80;
-                    p->x += rx / 2;
-                    p->y += ry / 2;
-                    p->z += rz / 2;
+                    p->vx += rx / 2;
+                    p->vy += ry / 2;
+                    p->vz += rz / 2;
                 }
             }
 
@@ -1080,7 +1008,7 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
             if (c > ((D_800AE9D0_rand1 >> 8) & 7) + 0x11) {
                 tv = T_80140280;
                 b->lockOnCount = 0;
-                SpecterLand_Room53Boss_StartShockwave_8013D810((Blk8 *)&tv);
+                SpecterLand_Room53Boss_StartShockwave_8013D810((Bytes8 *)&tv);
             }
         }
     }
@@ -1156,7 +1084,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
 
     if (D_801408C0_bossCtl.dist < 0x47C && (D_801408C0_bossCtl.frame & 7) < 3) {
         setlen(p.b, 9);
-        p.polyFT4->rgbc = 0x2E000040;
+        p.polyFT4->c0 = 0x2E000040;
         p.polyFT4->xy0 = 0x400058;
         p.polyFT4->xy1 = 0x400128;
         p.polyFT4->xy2 = 0xC00058;
@@ -1431,7 +1359,7 @@ void SpecterLand_Room53Boss_Update_8013FD74(void) {
     Room53BossCtl *b = &D_801408C0_bossCtl;
     SVECTOR v;
     SVECTOR w;
-    Obj24 *o;
+    CollisionShape *o;
     s32 k;
     s16 sx;
     s32 sy;
@@ -1475,11 +1403,11 @@ void SpecterLand_Room53Boss_Update_8013FD74(void) {
     if ((obj->contact >> 28) == 0xB && D_801408C0_bossCtl.hitTimer == 0) {
         o = Collision_GetShape_800721D0(*(u16 *)&obj->contact & 0xFFF);
         k = Collision_GetType_80072214(*(u16 *)&obj->contact & 0xFFF);
-        if ((o->unk24 & 0xFF00) != 0xD00 && (o->unk24 & 0xFF00) != 0xF00 && k != 2) {
+        if ((o->attack & 0xFF00) != 0xD00 && (o->attack & 0xFF00) != 0xF00 && k != 2) {
             D_801408C0_bossCtl.hitTimer = 0x20;
             SpecterLand_Room53Boss_ClearLockOns_8013E8C0();
 
-            if ((o->unk24 & 0xFF00) != 0xE00) {
+            if ((o->attack & 0xFF00) != 0xE00) {
                 SpecterLand_Room53Boss_KnockbackPlayer_8013F694(obj, 0xC);
             }
 

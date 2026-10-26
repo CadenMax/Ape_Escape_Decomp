@@ -1,13 +1,8 @@
 #include "ctx.h"
-
-typedef struct Struct80116440 {
-    u8 unk00[0x3C];
-    void (*sync)(s32);                  // LIBGPU sys.o _sync (GPU jump table +0x3C)
-} Struct80116440;
+#include "mini3_libgpu.h"
 
 extern u8 D_8011644A_gpuDebugLevel;
 extern void (*D_80116444_gpuPrintf)(void *, s32);
-extern Struct80116440 *D_80116440_gpuJtbPtr;
 extern u8 D_80100370_drawSyncFmt[];
 
 void DrawSync_8010886C(s32 mode) {

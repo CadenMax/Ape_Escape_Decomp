@@ -17,24 +17,10 @@
 
 #define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
 
-typedef struct StructArg0 {
-    u8 unk0;
-    u8 unk1;
-    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
-    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
-} StructArg0;
-
 typedef struct StructInner {
     s16 unk0;
     u16 flagsHi;                        // bits 16-31 of the model header word (the word RoomModel_Bind_80015C54 calls flags); bits 0-3 pick the OT entry (n * 4), as RoomModels_Draw_80016F54 does with (w >> 12) & 0xF0
 } StructInner;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
-    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
-} Struct80137FE4Arg0;
 
 typedef struct {
     s32 geomScreen;                     // projection distance (SetGeomScreen)
@@ -42,34 +28,13 @@ typedef struct {
 } UnkArg8013808C;
 
 typedef struct {
-    s32 geomScreen;                     // projection distance; this variant keeps 0x148 and scales the view by 0x148 / geomScreen instead
-    MATRIX mtx;
-} Unk80138114;
-
-typedef struct {
-    OtTag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
-typedef struct {
-    s16 x, y; u16 w, h;
-} CmdCopyVramFrameRect;
-
-typedef struct {
     s16 x, y;
 } Pos __attribute__((aligned(4)));
 
 typedef struct {
-    CmdCopyVramFrameRect r;
+    RECT r;
     u16 n;
 } Arg;
-
-typedef struct UnkArg801382D4 {
-    u8 unk0;
-    u8 unk1;
-    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
-    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
-} UnkArg801382D4;
 
 typedef struct {
     u32 tag;
@@ -77,13 +42,6 @@ typedef struct {
     s32 xy;
     s16 w, h;
 } Tile;
-
-typedef struct UnkArg8013864C {
-    u8 unk0;
-    u8 unk1;
-    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
-    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
-} UnkArg8013864C;
 
 typedef struct {
     u8 tag[3];
@@ -105,31 +63,6 @@ typedef struct {
     s16 u0, v0;
     RECT frame;
 } CmdCopyVramRectsArg;
-
-typedef struct {
-    s16 vx, vy, vz, pad;
-} Vec3s;
-
-typedef struct Struct80138DDC {
-    u8 unk0;
-    u8 unk1;
-    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
-    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
-} Struct80138DDC;
-
-typedef struct Struct80138E98 {
-    u8 unk0;
-    u8 unk1;
-    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
-    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
-} Struct80138E98;
-
-typedef struct UnkArg80138F54 {
-    u8 unk0;
-    u8 unk1;
-    u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
-    u8 object;                          // packet byte 3: object index (Cutscene_GetObject_80139950)
-} UnkArg80138F54;
 
 typedef struct SubA {
     u8 pad0[8];
@@ -171,12 +104,6 @@ typedef struct Unk801396E4 {
     s32 ty;                             // MATRIX translation (MATRIX.t[1])
     s32 tz;                             // MATRIX translation (MATRIX.t[2])
 } Unk801396E4;
-
-typedef struct Vec3s32 {
-    s32 x;
-    s32 y;
-    s32 z;
-} Vec3s32;
 
 typedef struct {
     s32 unk0;
@@ -280,11 +207,11 @@ void Cutscene_CmdNop_80137E2C(void) {
 
 }
 
-void Cutscene_CmdDrawObjectScaled_80137E34(StructArg0 *cmd, s16 *args) {
+void Cutscene_CmdDrawObjectScaled_80137E34(CutCmdHead *cmd, s16 *args) {
     MATRIX mtx;
     StructInner **obj;
 
-    obj = (StructInner **)Cutscene_GetObject_80139950(cmd->object);
+    obj = (StructInner **)Cutscene_GetObject_80139950(cmd->unk3);
     D_8013C5C0_lastDrawCmd.handler = Cutscene_CmdDrawObjectScaled_80137E34;
     D_8013C5C0_lastDrawCmd.args = args;
     Cutscene_BuildMatrix_801396E4((Unk801396E4 *)&mtx, args, 1);
@@ -299,7 +226,7 @@ void Cutscene_CmdDrawObjectScaled_80137E34(StructArg0 *cmd, s16 *args) {
     D_8013C5C8_drawParams.emitFlags = 0;
     D_8013C5C8_drawParams.unk6 = 0;
 
-    if (Cutscene_GetObjectFlags_80139E64(cmd->object) & 1) {
+    if (Cutscene_GetObjectFlags_80139E64(cmd->unk3) & 1) {
         SetBackColor(0xFF, 0xFF, 0xFF);
         Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->flagsHi & 0xF) * 4], &D_800E7DC0_projVerts, (s32)obj, &D_8013C5C8_drawParams);
         SetBackColor(D_800EC060_roomGrid.backColour.r, D_800EC060_roomGrid.backColour.g, D_800EC060_roomGrid.backColour.b);
@@ -308,10 +235,10 @@ void Cutscene_CmdDrawObjectScaled_80137E34(StructArg0 *cmd, s16 *args) {
     }
 }
 
-void Cutscene_CmdDrawBonedScaled_80137FE4(Struct80137FE4Arg0 *cmd, void *args) {
+void Cutscene_CmdDrawBonedScaled_80137FE4(CutCmdHead *cmd, void *args) {
     s32 obj;
 
-    obj = Cutscene_GetObject_80139950(cmd->object);
+    obj = Cutscene_GetObject_80139950(cmd->unk3);
     D_8013C5C0_lastDrawCmd.handler = Cutscene_CmdDrawBonedScaled_80137FE4;
     D_8013C5C0_lastDrawCmd.args = args;
     Cutscene_SetBoneMatrices_801397B8(args, (SetBoneMatricesArg1 *)obj, 1);
@@ -331,7 +258,9 @@ void Cutscene_CmdSetCamera_8013808C(s32 cmd, UnkArg8013808C *args) {
     CompMatrix(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }
 
-void Cutscene_CmdSetCameraScaled_80138114(s32 cmd, Unk80138114 *args) {
+// UnkArg8013808C fields as Cutscene_CmdSetCameraScaled_80138114 uses them:
+//   geomScreen: projection distance; this variant keeps 0x148 and scales the view by 0x148 / geomScreen instead
+void Cutscene_CmdSetCameraScaled_80138114(s32 cmd, UnkArg8013808C *args) {
     MATRIX mtx;
     VECTOR scale;
     s32 s;
@@ -343,16 +272,16 @@ void Cutscene_CmdSetCameraScaled_80138114(s32 cmd, Unk80138114 *args) {
     scale.vz = s;
     Matrix_Identity_8004639C(&mtx);
     ScaleMatrix(&mtx, &scale);
-    D_800E7980_viewMatrix = args->mtx;
+    D_800E7980_viewMatrix = args->view;
     CompMatrix(&mtx, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
     CompMatrix(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
 }
 
 void Cutscene_CmdCopyVramFrame_8013820C(s32 cmd, Arg *args) {
-    CmdCopyVramFrameRect r;
+    RECT r;
     Pos pos;
     u8 *prim;
-    DrawBuf *buf;
+    OtTagBuf *buf;
     OtTag *ot;
     s32 d;
 
@@ -361,18 +290,18 @@ void Cutscene_CmdCopyVramFrame_8013820C(s32 cmd, Arg *args) {
     prim = D_800EC410_game.prim;
     D_800EC410_game.prim = prim;
     pos = *(Pos *)&r;
-    r.x += r.w * d;
-    SetDrawMove(prim, (RECT *)&r, pos.x, pos.y);
-    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    r.x += (u16)r.w * d;
+    SetDrawMove(prim, &r, pos.x, pos.y);
+    buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);
     D_800EC410_game.prim = prim + sizeof(DR_MOVE);
 }
 
-void Cutscene_CmdDrawBoned_801382D4(UnkArg801382D4 *cmd, s32 args) {
+void Cutscene_CmdDrawBoned_801382D4(CutCmdHead *cmd, s32 args) {
     s32 obj;
 
-    obj = Cutscene_GetObject_80139950(cmd->object);
+    obj = Cutscene_GetObject_80139950(cmd->unk3);
     D_8013C5C0_lastDrawCmd.handler = Cutscene_CmdDrawBoned_801382D4;
     D_8013C5C0_lastDrawCmd.args = args;
     Cutscene_SetBoneMatrices_801397B8((s16 *)args, (SetBoneMatricesArg1 *)obj, 0);
@@ -418,11 +347,11 @@ void Cutscene_CmdNop_8013847C(void) {
 
 }
 
-void Cutscene_CmdDrawObjectMatrix_80138484(StructArg0 *cmd, MATRIX *args) {
+void Cutscene_CmdDrawObjectMatrix_80138484(CutCmdHead *cmd, MATRIX *args) {
     MATRIX mtx;
     StructInner **obj;
 
-    obj = (StructInner **)Cutscene_GetObject_80139950(cmd->object);
+    obj = (StructInner **)Cutscene_GetObject_80139950(cmd->unk3);
     mtx = *args;
     D_8013C5C0_lastDrawCmd.handler = Cutscene_CmdDrawObjectMatrix_80138484;
     D_8013C5C0_lastDrawCmd.args = args;
@@ -433,7 +362,7 @@ void Cutscene_CmdDrawObjectMatrix_80138484(StructArg0 *cmd, MATRIX *args) {
     D_8013C5C8_drawParams.emitFlags = 0;
     D_8013C5C8_drawParams.unk6 = 0;
 
-    if (Cutscene_GetObjectFlags_80139E64(cmd->object) & 1) {
+    if (Cutscene_GetObjectFlags_80139E64(cmd->unk3) & 1) {
         SetBackColor(0xFF, 0xFF, 0xFF);
         Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->flagsHi & 0xF) * 4], &D_800E7DC0_projVerts, (s32)obj, &D_8013C5C8_drawParams);
         SetBackColor(D_800EC060_roomGrid.backColour.r, D_800EC060_roomGrid.backColour.g, D_800EC060_roomGrid.backColour.b);
@@ -442,10 +371,10 @@ void Cutscene_CmdDrawObjectMatrix_80138484(StructArg0 *cmd, MATRIX *args) {
     }
 }
 
-void Cutscene_CmdDrawBonedMatrix_8013864C(UnkArg8013864C *cmd, void *args) {
+void Cutscene_CmdDrawBonedMatrix_8013864C(CutCmdHead *cmd, void *args) {
     s32 obj;
 
-    obj = Cutscene_GetObject_80139950(cmd->object);
+    obj = Cutscene_GetObject_80139950(cmd->unk3);
     D_8013C5C0_lastDrawCmd.handler = Cutscene_CmdDrawBonedMatrix_8013864C;
     D_8013C5C0_lastDrawCmd.args = args;
     Cutscene_ComposeBoneMatrices_80139888(args, (SetBoneMatricesArg1 *)obj);
@@ -458,7 +387,7 @@ void Cutscene_CmdDrawBonedMatrix_8013864C(UnkArg8013864C *cmd, void *args) {
 
 void Cutscene_CmdGradientBg_801386F0(s32 cmd, u32 *args) {
     PolyG4 *p = D_800EC410_game.prim;
-    DrawBuf *buf;
+    OtTagBuf *buf;
     OtTag *ot;
 
     p->x0 = 0;
@@ -475,7 +404,7 @@ void Cutscene_CmdGradientBg_801386F0(s32 cmd, u32 *args) {
     p->c3 = args[3];
     setlen(p, 8);
     setcode(p, 0x38);
-    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addpCmdGradientBg(ot, p);
     D_800EC410_game.prim += sizeof(PolyG4);
@@ -543,8 +472,8 @@ void Cutscene_CmdNop_80138968(void) {
 void Cutscene_CmdDrawFixedQuad_80138970(s32 cmd, u16 *packet) {
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[0x40];
-    Vec3s vecCopy;
-    Vec3s vec;
+    SVECTOR vecCopy;
+    SVECTOR vec;
 
     memset(&vec, 0, 8);
     vec.vx = packet[0];
@@ -587,7 +516,7 @@ void Cutscene_DrawFixedQuad_80138A00(void) {
     p->clut = 0x3830;
     p->code = (p->code & ~1) | 2;
     {
-        DrawBuf *buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        OtTagBuf *buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         OtTag *ot = &buf->ot[1];
         u32 t = getaddr24(ot);
         setaddr24(ot, (u32)p << 8);
@@ -614,11 +543,11 @@ void Cutscene_CmdSpawnEffect_80138AEC(s32 cmd, s16 *args) {
 
 void Cutscene_CmdSetStp_80138B48(void) {
     u8 *prim = D_800EC410_game.prim;
-    DrawBuf *buf;
+    OtTagBuf *buf;
     OtTag *ot;
 
     SetDrawStp(prim, 1);
-    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addPrim24(ot, prim);
     D_800EC410_game.prim = prim + sizeof(DR_STP);
@@ -680,12 +609,12 @@ void Cutscene_CmdJitterLine_80138D60(s32 cmd, s16 *args) {
 }
 
 // Command 31: command 2 (Cutscene_CmdDrawBonedScaled, recorded in D_8013C5C0_lastDrawCmd) with packet halfword 0 x 64 as the second draw parameter (D_8013C5C8_drawParams+2 -> scratchpad +0x3C4); bone data from packet +4.
-void Cutscene_CmdDrawBonedScaledClut_80138DDC(Struct80138DDC *cmd, u16 *packet) {
+void Cutscene_CmdDrawBonedScaledClut_80138DDC(CutCmdHead *cmd, u16 *packet) {
     u16 *bones;
     s32 obj;
 
     bones = packet + 2;
-    obj = Cutscene_GetObject_80139950(cmd->object);
+    obj = Cutscene_GetObject_80139950(cmd->unk3);
     D_8013C5C0_lastDrawCmd.handler = Cutscene_CmdDrawBonedScaled_80137FE4;
     D_8013C5C0_lastDrawCmd.args = bones;
     Cutscene_SetBoneMatrices_801397B8(bones, (SetBoneMatricesArg1 *)obj, 1);
@@ -697,13 +626,13 @@ void Cutscene_CmdDrawBonedScaledClut_80138DDC(Struct80138DDC *cmd, u16 *packet) 
 }
 
 // Command 32: command 5 (bones without scale) with packet halfword 0 x 64 as the second draw parameter (D_8013C5C8_drawParams+2 -> scratchpad +0x3C4); records Cutscene_CmdDrawBonedScaled in D_8013C5C0_lastDrawCmd.
-void Cutscene_CmdDrawBonedClut_80138E98(Struct80138E98 *cmd, u16 *packet) {
+void Cutscene_CmdDrawBonedClut_80138E98(CutCmdHead *cmd, u16 *packet) {
     s32 obj;
     u16 *bones;
     s32 v;
 
     bones = &packet[2];
-    obj = Cutscene_GetObject_80139950(cmd->object);
+    obj = Cutscene_GetObject_80139950(cmd->unk3);
     D_8013C5C0_lastDrawCmd.handler = Cutscene_CmdDrawBonedScaled_80137FE4;
     D_8013C5C0_lastDrawCmd.args = bones;
     Cutscene_SetBoneMatrices_801397B8(bones, (SetBoneMatricesArg1 *)obj, 0);
@@ -716,12 +645,12 @@ void Cutscene_CmdDrawBonedClut_80138E98(Struct80138E98 *cmd, u16 *packet) {
 }
 
 // Command 33: command 16 (Cutscene_CmdDrawBonedMatrix, ready bone matrices) with packet halfword 0 x 64 as the second draw parameter (D_8013C5C8_drawParams+2 -> scratchpad +0x3C4).
-void Cutscene_CmdDrawBonedMatrixClut_80138F54(UnkArg80138F54 *cmd, u16 *packet) {
+void Cutscene_CmdDrawBonedMatrixClut_80138F54(CutCmdHead *cmd, u16 *packet) {
     s32 obj;
     void *bones;
 
     bones = packet + 2;
-    obj = Cutscene_GetObject_80139950(cmd->object);
+    obj = Cutscene_GetObject_80139950(cmd->unk3);
     D_8013C5C0_lastDrawCmd.handler = Cutscene_CmdDrawBonedMatrix_8013864C;
     D_8013C5C0_lastDrawCmd.args = bones;
     Cutscene_ComposeBoneMatrices_80139888(bones, (SetBoneMatricesArg1 *)obj);
@@ -732,11 +661,11 @@ void Cutscene_CmdDrawBonedMatrixClut_80138F54(UnkArg80138F54 *cmd, u16 *packet) 
     Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, obj, &D_8013C5C8_drawParams);
 }
 
-void Cutscene_CmdDrawObject_8013900C(StructArg0 *cmd, s16 *args) {
+void Cutscene_CmdDrawObject_8013900C(CutCmdHead *cmd, s16 *args) {
     MATRIX mtx;
     StructInner **obj;
 
-    obj = (StructInner **)Cutscene_GetObject_80139950(cmd->object);
+    obj = (StructInner **)Cutscene_GetObject_80139950(cmd->unk3);
     D_8013C5C0_lastDrawCmd.handler = Cutscene_CmdDrawObject_8013900C;
     D_8013C5C0_lastDrawCmd.args = args;
     Cutscene_BuildMatrix_801396E4((Unk801396E4 *)&mtx, args, 0);
@@ -747,7 +676,7 @@ void Cutscene_CmdDrawObject_8013900C(StructArg0 *cmd, s16 *args) {
     D_8013C5C8_drawParams.emitFlags = 0;
     D_8013C5C8_drawParams.unk6 = 0;
 
-    if (Cutscene_GetObjectFlags_80139E64(cmd->object) & 1) {
+    if (Cutscene_GetObjectFlags_80139E64(cmd->unk3) & 1) {
         SetBackColor(0xFF, 0xFF, 0xFF);
         Cutscene_DrawModel_8013BA20(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[((*obj)->flagsHi & 0xF) * 4], &D_800E7DC0_projVerts, (s32)obj, &D_8013C5C8_drawParams);
         SetBackColor(D_800EC060_roomGrid.backColour.r, D_800EC060_roomGrid.backColour.g, D_800EC060_roomGrid.backColour.b);
@@ -894,7 +823,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
 // ---- Matrices -------------------------------------------------------------
 
 void Cutscene_BuildMatrix_801396E4(Unk801396E4 *mtx, s16 *key, s32 mode) {
-    Vec3s32 vec;
+    Vec3i vec;
 
     if (mode == 1) {
         RotMatrixZYX(&key[6], mtx);

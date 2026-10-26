@@ -14,17 +14,6 @@
 #include "sound.h"
 #include "pad.h"
 
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} Tag;
-
-// One draw buffer seen from its ordering table, the tags as bitfields.
-typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} TagBuf;
-
 // The lock-on ring's textured quad.
 typedef struct {
     u32 addr:24;
@@ -59,18 +48,11 @@ typedef struct ShotProjectile {
     s16 collFlags;                      // 0x2C flags copied into the projectile's collision shape each frame
 } ShotProjectile;
 
-// A lock-on target's position (SlingLockOn.target).
-typedef struct ShotTarget {
-    s16 x;
-    s16 y;
-    s16 z;
-} ShotTarget;
-
 // A player shot: D_800BF3C0_playerShots[4], 0x1C bytes each.
 typedef struct PlayerShot {
     CollisionShape *shape;              // 0x00 collision shape of the kind-6 blast
     ShotProjectile *proj;               // 0x04 its projectile (D_800F5440_projectiles slot)
-    ShotTarget *target;                 // 0x08 lock-on target (SlingLockOn.target), 0 = none
+    Vec3s *target;                 // 0x08 lock-on target (SlingLockOn.target), 0 = none
     s16 posX;                           // 0x0C shot position x (PlayerShot_Spawn's pos)
     s16 posY;                           // 0x0E shot position y
     s16 posZ;                           // 0x10 shot position z
@@ -82,16 +64,8 @@ typedef struct PlayerShot {
     u8 pad1A[2];
 } PlayerShot;
 
-// The part of the game state at D_800F4410_gameHi this file reads.
-typedef struct GameHiView {
-    u8 pad0[0x260];
-    s16 cameraEyeX;                     // 0x260 Game.cameraEye.vx
-    s16 cameraEyeY;                     // 0x262 Game.cameraEye.vy
-    s16 cameraEyeZ;                     // 0x264 Game.cameraEye.vz
-} GameHiView;
-
 extern PlayerShot D_800BF3C0_playerShots[];
-extern GameHiView D_800F4410_gameHi;
+extern GameHi D_800F4410_gameHi;
 extern s32 D_800B2A20_guidedShotAngles[];
 extern SlingLockOn D_800F5150_slingLockOns[];
 extern u8 D_800B2A2C_playerShotModels[];
@@ -172,7 +146,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
         }
 
         e->proj = o;
-        e->target = (ShotTarget *)lockOn;
+        e->target = (Vec3s *)lockOn;
         e->kind = kind;
         Projectile_SetLife_80084C88(o, 0x1E);
         e->posX = pos->vx;
@@ -180,12 +154,12 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
         e->posZ = pos->vz;
 
         if (D_800E6990_cameraCtl.slingshotAim == 1) {
-            e->posX = D_800F4410_gameHi.cameraEyeX;
-            e->posZ = D_800F4410_gameHi.cameraEyeZ;
-            e->posY = D_800F4410_gameHi.cameraEyeY;
+            e->posX = D_800F4410_gameHi.cameraEye.vx;
+            e->posZ = D_800F4410_gameHi.cameraEye.vz;
+            e->posY = D_800F4410_gameHi.cameraEye.vy;
 
             if (kind == 5) {
-                e->posY = D_800F4410_gameHi.cameraEyeY + 0x20;
+                e->posY = D_800F4410_gameHi.cameraEye.vy + 0x20;
             }
         }
 
@@ -443,14 +417,14 @@ void PlayerShots_Update_800857CC(void) {
 // Draws the lock-on marker centred at screen (x, y): textured squares rotated by i and sized i * 3 + 0x14 for i = n + 4, n + 2, n (just i = 0 when n is 0), the outer two dimmer, so it shrinks as n counts down (in the running game it closes in onto the target). Slingshot_UpdateLockOn_8007A38C calls it for each D_800F5150_slingLockOns entry (the targets PlayerShot_Fire mode 3 aims at).
 void Slingshot_DrawLockOnRing_80085ED8(s16 x, s16 y, s32 n) {
     Poly *p;
-    TagBuf *b;
+    OtTagBuf *b;
     s32 i;
     s32 ang;
     s32 c;
     s32 s;
 
     p = D_800EC410_game.prim;
-    b = (TagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    b = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     i = n;
 
     if (n > 0) {

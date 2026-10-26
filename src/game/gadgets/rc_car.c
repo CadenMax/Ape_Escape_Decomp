@@ -20,13 +20,6 @@ typedef struct Vec8 {
     s16 w;
 } Vec8;
 
-// A 3 x s16 vector (PlayerShot_Fire's direction argument).
-typedef struct Vec3s16 {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s16;
-
 // The ground hit record Ground_GetHeight leaves in the scratchpad at 0x1F8003F0.
 typedef struct GroundHitScratch {
     u8 pad0[8];
@@ -117,7 +110,7 @@ void RCCar_Remove_8009954C(void) {
 // frames in water (area kind 1), or on contact 0xB (which also fires
 // PlayerShot_Fire mode 6).
 void RCCar_Update_80099588(void) {
-    Vec3s16 pos;
+    Vec3s pos;
     Vec8 shotPos;
     Vec8 tmp;
     GroundHitScratch *scr;

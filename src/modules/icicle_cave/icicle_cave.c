@@ -19,6 +19,7 @@
 #include "libgpu.h"
 #include "sound.h"
 #include "camera.h"
+#include "debris.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -27,21 +28,6 @@
 #define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
-typedef struct Type38UpdatePlayer {
-    char pad0[0x24]; // 0x00
-    u16 unk24; // 0x24
-    u16 unk26; // 0x26
-    u16 unk28; // 0x28
-    u16 unk2A; // 0x2A
-    u16 unk2C; // 0x2C
-} Type38UpdatePlayer;
 
 typedef struct Type40InitDebrisUnk88 {
     u8 pad[0x5C];
@@ -77,14 +63,6 @@ typedef struct {
     s16 floorY;                         // y the piece bounces on: the bursting zako's posY - 0x32
 } Deb;
 
-typedef struct Block {
-    u8 data[0x4078];
-} Block;
-
-typedef struct Blk8 {
-    u8 b[8];
-} Blk8;
-
 typedef struct Obj {
     u8 pad00[0x24];
     s32 posX;                           // 0x24 Zako.posX
@@ -94,7 +72,7 @@ typedef struct Obj {
     s16 animFrame;                      // 0x5C Zako.animFrame
     s16 unk5E;
     union {
-        Blk8 blk;
+        Bytes8 blk;
         struct {
             s16 a;
             s16 b;
@@ -103,34 +81,6 @@ typedef struct Obj {
         } h;
     } u60;
 } Obj;
-
-typedef struct Type26DrawShotObj {
-    u8 unk00[0x14];
-    s32 boneMats;                       // 0x14 MATRIX * per bone (Zako.boneMats)
-    u8 unk18[0xC];
-    s32 posX;                           // 0x24 Zako.posX
-    s32 posY;                           // 0x28
-    s32 posZ;                           // 0x2C
-    u8 unk30[0x30];
-    SVECTOR dir;                        // 0x60 Zako.dir
-    u8 unk68[8];
-} Type26DrawShotObj;
-
-typedef struct ShotTarget {
-    u8 pad0[0x24];
-    s32 posX;                           // 0x24 model position (Zako.posX)
-    s32 posY;  // 0x28
-    s32 posZ;  // 0x2C
-    u8 pad30[0x30];
-    SVECTOR dir;                        // 0x60 facing (Zako.dir): the shot's velocity, normalised by VectorNormalSS
-} ShotTarget;
-
-typedef struct {
-    s16 vx;                             // column base x (SVECTOR.vx), passed to Effect_StartLightColumn_8006B37C
-    s16 vy;                             // column base y
-    s16 vz;                             // column base z
-    s16 unk6;
-} Vec4s;
 
 typedef struct {
     u16 magic;
@@ -172,21 +122,6 @@ typedef struct {
     u16 unk1C;
     u16 unk1E;
 } DripSlot;
-
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
 
 typedef struct {
     s16 x, y, z;
@@ -238,7 +173,7 @@ extern u16 D_800AE9D0_rand1;
 extern Deb D_80141950_type40Debris[16];
 extern u16 D_800AE9D2_rand2;
 extern s32 D_800E7DC0_projVerts;
-extern u8 D_80142270_type26ShotModel[];
+extern ShotModel D_80142270_type26ShotModel[];
 extern ZakoType26Shot D_801421D0_type26Shots[];
 extern s32 D_800EC2C8_playerPosY;
 extern s32 D_801422E0_type12ChaseMinY;
@@ -269,9 +204,9 @@ extern void Zako_GetAnimTable_800520C8(Type40InitDebrisUnk88 *, s32);
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void RotMatrixYXZ(s16 *, s32);
 extern void ScaleMatrix(s32, VECTOR *);
-extern void Model_PoseBones_800157A0(Type26DrawShotObj *, s32);
+extern void Model_PoseBones_800157A0(ShotModel *, s32);
 extern void Model_ProjectVerts_80016A80(void *);
-extern void Model_DrawEnvOrLit_80016EDC(void *, void *, Type26DrawShotObj *);
+extern void Model_DrawEnvOrLit_80016EDC(void *, void *, ShotModel *);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
 extern s32 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, void *arg2);
@@ -294,7 +229,7 @@ extern void Zako_SetRandomDir_80055D48(Zako *z, s16 speed, s16 turnFlag);
 extern s32 Zako_SeesPlayer_800567D8(Zako *z, s32 fovDeg, s32 minDot, s16 radius);
 extern s32 Zako_IsSpikeInBoxXZ_80057084(Zako*,s32);
 extern void *memset(void *dst, s32 val, s32 len);
-extern void Effect_StartLightColumn_8006B37C(Vec4s *v);
+extern void Effect_StartLightColumn_8006B37C(SVECTOR *v);
 extern void Zako_SetStateAnim_80056E70(Zako *z, u8 state, u8 anim);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern s32 Zako_MoveToPoint_80055738(Zako *, s16, s16, s16, s32);
@@ -320,7 +255,7 @@ extern void Model_Draw_80017CF4(void *, s32 *, void *);
 extern void Matrix_Identity_8004639C(void *m);
 extern void Boat_UpdateSplashes_8006C018(void);
 
-static inline void setquad(PolyFT4 *p, s16 x, s16 y, s16 w, s16 h) {
+static inline void setquad(PolyFT4Words *p, s16 x, s16 y, s16 w, s16 h) {
     p->xy0 = (y << 16) | (x & 0xFFFF);
     p->xy1 = (y << 16) | ((x + w) & 0xFFFF);
     p->xy2 = ((y + h) << 16) | (x & 0xFFFF);
@@ -627,9 +562,9 @@ void ZakoAI_Type40_UpdateDebris_8013DB40(void) {
                 scale.vy = w;
                 scale.vx = w;
                 ScaleMatrix(e->boneMats, &scale);
-                Model_PoseBones_800157A0((Type26DrawShotObj *)e, 3);
+                Model_PoseBones_800157A0((ShotModel *)e, 3);
                 Model_ProjectVerts_80016A80(e);
-                Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (Type26DrawShotObj *)e);
+                Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (ShotModel *)e);
             }
         }
     }
@@ -710,7 +645,7 @@ void ZakoAI_Type26_BindShotModel_8013DF78(Obj *src, Obj *dst, void *modelId) {
 
 void ZakoAI_Type26_DrawShot_8013E018(s32 idx, s32 scale) {
     s32 scaleVec[3];
-    Type26DrawShotObj *obj = &((Type26DrawShotObj *)&D_80142270_type26ShotModel)[idx];
+    ShotModel *obj = &D_80142270_type26ShotModel[idx];
     if (Obj_IsOffscreen_80051430(&obj->posX, 0, 0) == 0) {
         scaleVec[2] = scale << 8;
         scaleVec[1] = scale << 8;
@@ -810,13 +745,13 @@ void ZakoAI_Type26_UpdateShots_8013E360(Zako *self) {
                 ZakoAI_Type26_ShotBurstEffect_8013E320((SVECTOR *)p);
                 Obj_PlaySE_80055424(self, 0x4D);
             } else {
-                ((ShotTarget *)&D_80142270_type26ShotModel)->posX = p->x;
-                ((ShotTarget *)&D_80142270_type26ShotModel)->posY = p->y;
-                ((ShotTarget *)&D_80142270_type26ShotModel)->posZ = p->z;
-                ((ShotTarget *)&D_80142270_type26ShotModel)->dir.vx = p->vx;
-                ((ShotTarget *)&D_80142270_type26ShotModel)->dir.vy = p->vy;
-                ((ShotTarget *)&D_80142270_type26ShotModel)->dir.vz = p->vz;
-                VectorNormalSS(&((ShotTarget *)&D_80142270_type26ShotModel)->dir, &((ShotTarget *)&D_80142270_type26ShotModel)->dir);
+                D_80142270_type26ShotModel[0].posX = p->x;
+                D_80142270_type26ShotModel[0].posY = p->y;
+                D_80142270_type26ShotModel[0].posZ = p->z;
+                D_80142270_type26ShotModel[0].dir.vx = p->vx;
+                D_80142270_type26ShotModel[0].dir.vy = p->vy;
+                D_80142270_type26ShotModel[0].dir.vz = p->vz;
+                VectorNormalSS(&D_80142270_type26ShotModel[0].dir, &D_80142270_type26ShotModel[0].dir);
                 ZakoAI_Type26_DrawShot_8013E018(0, 3);
                 self->hit[0] = Zako_AddHitSphere_8005815C(self, 0x1E, p->x, p->y, p->z, 1, 0x203);
             }
@@ -1032,8 +967,8 @@ void ZakoAI_Type19_StopLoopSE_8013ECA0(Zako *z) {
 }
 
 void ZakoAI_Type19_StartColumnEffect_8013ECE4(Zako *z) {
-    Vec4s pos;
-    Vec4s v;
+    SVECTOR pos;
+    SVECTOR v;
 
     memset(&v, 0, 8);
     v.vx = z->posX;
@@ -1613,7 +1548,7 @@ s32 IcicleCave_InitDrops_8013FFC8(void) {
 s32 IcicleCave_UpdateDrops_80140124(void) {
     Scr *scr;
     Puff *e;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     u32 *ot;
     s32 i;
     u16 sx;

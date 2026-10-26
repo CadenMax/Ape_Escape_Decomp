@@ -94,14 +94,6 @@ typedef struct {
     u32 sectors : 12;                   // length in sectors
 } HedEntry;
 
-// D_800E3950_cd's XA fields as Cd_PlayXA_80011F6C reaches them from D_800E3994_cdResult.
-typedef struct {
-    u8 pad0[0x30];
-    s32 xaSector;                       // CdManager.xaSector
-    u8 pad34[0xC];
-    s16 xaTrack;                        // CdManager.xaTrack
-} CdManagerXaView;
-
 extern Monkey D_800E55C0_monkeys[];
 extern Zako D_800E6A20_zako[];
 extern Gadgets D_800F51E0_gadgets;
@@ -786,7 +778,7 @@ s32 Cd_PlayXA_80011F6C(s32 track) {
     u8 pos[8];
     u8 mode[8];
     s32 vol;
-    CdManagerXaView *c;
+    CdManager *c;
 
     switch (D_800A8610_xaTracks[track].flags & 0xC) {
     case 4:
@@ -818,7 +810,7 @@ s32 Cd_PlayXA_80011F6C(s32 track) {
     Cd_Queue_80012360(0x1B, pos, D_800E3994_cdResult, 0);
     Cd_Queue_80012360(0xB, 0, D_800E3994_cdResult, 0);
     Cd_Queue_80012360(9, 0, D_800E3994_cdResult, 0);
-    c = (CdManagerXaView *)(D_800E3994_cdResult - offsetof(CdManager, result));
+    c = (CdManager *)(D_800E3994_cdResult - offsetof(CdManager, result));
     c->xaTrack = track;
     c->xaSector = D_800A8610_xaTracks[track].start;
     return 0;
@@ -921,7 +913,7 @@ s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag) {
 
         if (cmd == 0x20) {
             (&D_800E3950_cd.q[D_800E3950_cd.head])->data[1] = ((s32 *)args)[1];
-            *(u32 *)&(&D_800E3950_cd.q[D_800E3950_cd.head])->data[2] = ((s32 *)args)[2];
+            * &(&D_800E3950_cd.q[D_800E3950_cd.head])->data[2] = ((s32 *)args)[2];
         }
     }
 
@@ -981,7 +973,7 @@ void Cd_Manage_800125B8(void) {
         e = &D_800E3950_cd.q[D_800E3950_cd.tail];
         D_800E3950_cd.readLeft = D_800E3950_cd.readCount;
 
-        if (CdControlB(6, (void *)e->param, (void *)e->result) == 1) {
+        if (CdControlB(6, e->param, (void *)e->result) == 1) {
             D_800E3950_cd.issueTime = VSync(-1);
             D_800E3950_cd.state = 0x40000;
             CdReadyCallback(Cd_ReadyCallback_800128C8);

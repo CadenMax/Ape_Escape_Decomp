@@ -1,12 +1,7 @@
 #include "ctx.h"
+#include "cutscene.h"
 
-typedef struct {
-    s8 minute;                          // CdlLOC.minute (BCD)
-    s8 second;                          // CdlLOC.second (BCD)
-    s8 sector;                          // CdlLOC.sector (BCD)
-} Unk8010E43C;
-
-Unk8010E43C *CdIntToPos_8010E43C(s32 sector, Unk8010E43C *pos) {
+CdlLOC *CdIntToPos_8010E43C(s32 sector, CdlLOC *pos) {
     s32 total;
     s32 secs;
     s32 frames;

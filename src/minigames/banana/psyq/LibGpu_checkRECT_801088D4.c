@@ -1,16 +1,7 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "mini3_libgpu.h"
 
-typedef struct {
-    u8 version;                         // GPU type from LibGpu_reset (ResetGraph GEnv.version)
-    u8 que;                             // queue mode (ResetGraph / SetGraphQueue GEnv.que)
-    u8 debug;
-    u8 pad3;
-    s16 w;
-    s16 h;
-} GEnv;
-
-extern GEnv D_80116448_gpuEnv;
 extern s32 (*D_80116444_gpuPrintf)(char *, ...);
 extern char D_80100384_badRectFmt[];
 extern char D_80100390_rectFmt[];

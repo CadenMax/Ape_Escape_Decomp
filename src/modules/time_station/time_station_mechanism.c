@@ -30,12 +30,8 @@ typedef struct {
 } Unk8013DCE0;
 
 typedef struct {
-    s32 x, y, z;
-} Pos;
-
-typedef struct {
     u8 pad0[0x24];
-    Pos pos;
+    Vec3i pos;
 } StructF5170;
 
 extern u16 D_800AE9D0_rand1;

@@ -17,6 +17,7 @@
 #include "ottag.h"
 #include "libgpu.h"
 #include "sound.h"
+#include "debris.h"
 
 #define RND ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8)
 
@@ -26,44 +27,6 @@ typedef struct {
     s16 z;
     s16 w;
 } Vec4s;
-
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 c1;
-    u32 xy1;
-    u32 c2;
-    u32 xy2;
-} PolyG3;
-
-typedef struct {
-    SVECTOR v[3];
-    u8 pad[8];
-} Tri;
-
-typedef struct {
-    MATRIX m;
-    MATRIX base;
-    SVECTOR rot;
-    Tri tri[4];
-    u32 sxy[3];
-    s32 otz;
-} Scratch;
-
-typedef struct Unk8014149C {
-    s16 type;                           // Mechanism.type
-    s16 state;                          // Mechanism.state: loaded from unk8; a 5 becomes 2 unless Save_ProgressByte(3) is 5
-    s16 roomObj;                        // Mechanism.roomObj
-    s16 unk6;
-    u16 unk8;
-} Unk8014149C;
-
-typedef struct Obj {
-    s16 type;                           // Mechanism.type
-    s16 state;
-    s16 index;
-} Obj;
 
 typedef struct Effect {
     s32 type;
@@ -77,19 +40,6 @@ typedef struct Effect {
     s32 room;                           // destination room (0x56)
     s32 entrance;                       // entrance in the destination room (0)
 } Effect;
-
-typedef struct Actor {
-    s16 type;                           // Mechanism.type
-    s16 state;
-    s16 index;
-    s16 riderLatch;                     // set 1 when a run starts; a run starts only while 0; cleared whenever Spike is not standing on it (state 0); at the end of a run = whether he stands on it
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 stopStep;                       // the run ends (flags mode 1, state 0, SE 0x9C) when RoomObj.unk32 reaches stopStep * 2 + 1
-    s16 seStep1;                        // SE 0x9C also plays when RoomObj.unk32 equals seStep1 * 2 + 1 (state 3)
-    s16 seStep2;                        // second step that plays SE 0x9C (see seStep1)
-} Actor;
 
 extern Room53BossDebris D_80141880_debris[16];
 extern u16 D_800AE9D0_rand1;
@@ -113,13 +63,6 @@ extern void SpecterLand_Room53Boss_Activate_8013FC74(void);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 // ---- Mechanisms -----------------------------------------------------------
-
-// A packet cursor: one packet after another, of several kinds.
-typedef union {
-    u8 *b;
-    DR_TPAGE *tpage;
-    PolyG3 *polyG3;
-} PacketCursor;
 
 s32 Mechanism_DebrisInit_80140D60(void) {
     s32 i;
@@ -165,9 +108,9 @@ void Mechanism_DebrisSpawn_80140D88(Vec4s *p, s32 n) {
 
 // The pool's init is 0x80140D60, a 10-instruction function that the segment dump keeps inside T_80140280 (no C file).
 s32 Mechanism_DebrisUpdate_80140F78(void) {
-    Scratch *sp = (Scratch *)0x1F800000;
+    DebrisScratch *sp = (DebrisScratch *)0x1F800000;
     Room53BossDebris *p;
-    PacketCursor prim;
+    DebrisPacket prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -265,7 +208,7 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
                 setlen(prim.polyG3, 1);
                 prim.tpage->code[0] = 0xE1000220;
                 addPrim(&ot[sp->otz], prim.polyG3);
-                prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+                prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
             }
         }
     }
@@ -292,7 +235,9 @@ void ZakoAI_Type3A_BreakBurst_80141418(s16 x, s16 y, s16 z) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-s32 Mechanism_BossTriggerInit_8014149C(Unk8014149C *self) {
+// Mechanism fields as Mechanism_BossTriggerInit_8014149C uses them:
+//   state: loaded from unk8; a 5 becomes 2 unless Save_ProgressByte(3) is 5
+s32 Mechanism_BossTriggerInit_8014149C(Mechanism *self) {
     s16 mode;
 
     self->state = self->unk8;
@@ -308,14 +253,14 @@ s32 Mechanism_BossTriggerInit_8014149C(Unk8014149C *self) {
 }
 
 // State 3 calls Game_Transition(0x1F): Game_InGame turns exit reason 31 into game mode 0x1A with cutscene 8 (SFIN_D2). Nothing here sets state 4 (it comes from the entry's initial state unk8, or Mechanism_Signal 9 with value 3); once no cutscene is active it turns the first type-3 trigger zone into a type-0 zone at Spike's position that leads to room 0x56, entrance 0.
-s32 Mechanism_BossTriggerUpdate_801414F8(Obj *self) {
+s32 Mechanism_BossTriggerUpdate_801414F8(Mechanism *self) {
     Effect *e;
     s32 i, n;
     Effect *list;
 
     switch (self->state) {
     case 0:
-        if (D_800EC2F8_playerFloorObj == self->index) {
+        if (D_800EC2F8_playerFloorObj == self->roomObj) {
             self->state = 1;
             Sound_SetBGMVolume_80086488(2, 0x28);
             Cutscene_Request_8009B890(9);
@@ -329,7 +274,7 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Obj *self) {
         }
         break;
     case 2:
-        if (D_800EC2F8_playerFloorObj == self->index) {
+        if (D_800EC2F8_playerFloorObj == self->roomObj) {
             self->state = 3;
             SpecterLand_Room53Boss_Activate_8013FC74();
         }
@@ -374,40 +319,45 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Obj *self) {
     return 0;
 }
 
-s32 Mechanism_StepLiftUpdate_801416D8(Actor *self) {
+// Mechanism fields as Mechanism_StepLiftUpdate_801416D8 uses them:
+//   unk6 (riderLatch): set 1 when a run starts; a run starts only while 0; cleared whenever Spike is not standing on it (state 0); at the end of a run = whether he stands on it
+//   unkE (stopStep): the run ends (flags mode 1, state 0, SE 0x9C) when RoomObj.unk32 reaches stopStep * 2 + 1
+//   unk10 (seStep1): SE 0x9C also plays when RoomObj.unk32 equals seStep1 * 2 + 1 (state 3)
+//   unk12 (seStep2): second step that plays SE 0x9C (see seStep1)
+s32 Mechanism_StepLiftUpdate_801416D8(Mechanism *self) {
     RoomObj *obj;
     s16 state;
     s16 idx;
     s16 frame;
 
-    idx = self->index;
+    idx = self->roomObj;
     state = self->state;
     obj = D_800EC410_game.roomObjs + idx;
 
     switch (state) {
     case 0:
         if (D_800EC2F8_playerFloorObj == idx) {
-            if (self->riderLatch == 0) {
+            if (self->unk6 == 0) {
                 obj->flags = (obj->flags & 0xFFF0) | 2;
-                self->riderLatch = 1;
+                self->unk6 = 1;
                 self->state = 3;
                 Sound_PlaySEAt_80087AF8(0x9C, obj);
             }
         } else {
-            self->riderLatch = 0;
+            self->unk6 = 0;
         }
         break;
     case 3:
         frame = obj->unk32;
-        if ((frame == (self->seStep1 * 2) + 1) || (frame == (self->seStep2 * 2) + 1)) {
+        if ((frame == (self->unk10 * 2) + 1) || (frame == (self->unk12 * 2) + 1)) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
 
-        if (obj->unk32 >= (self->stopStep * 2) + 1) {
+        if (obj->unk32 >= (self->unkE * 2) + 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 0;
             Sound_PlaySEAt_80087AF8(0x9C, obj);
-            self->riderLatch = (D_800EC2F8_playerFloorObj == self->index);
+            self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
         }
         break;
     }

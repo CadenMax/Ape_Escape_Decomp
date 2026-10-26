@@ -26,10 +26,6 @@
 
 #define mesh_addPrim(ot, p) (mesh_setaddr(p, mesh_getaddr(ot)), mesh_setaddr(ot, p))
 
-typedef struct Unk8 {
-    u8 b[8];
-} Unk8;
-
 typedef struct {
     u32 addr:24;
     u32 len:8;
@@ -39,10 +35,6 @@ typedef struct {
     u32 uv;
     u32 wh;
 } TextPrim;
-
-typedef struct {
-    OtTag ot[4126];
-} GfxBuf;
 
 typedef struct {
     u8 phase;                           // 2 at Credits_Init; 1 once the end of the staff text is above y 0x99: the scroll stops and the ending runs (endTimer, fadeOut)
@@ -56,30 +48,6 @@ typedef struct {
     s32 endTimer;                       // frames since phase 1: 0x21C starts fadeOut, 0x258 fades the BGM, 0x30D ends the module
     s32 fadeOut;                        // screen fade to black: 0x3C at endTimer 0x21C, counted down to 1; a subtractive full-screen tile of 0xFF - fadeOut*4
 } Struct801380C0;
-
-typedef struct {
-    s8 data[8];
-} Struct8;
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-    u32 mode;
-    u32 code;
-    u32 xy;
-    u32 uv;
-    u32 wh;
-} CaptionPrim;
-
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-    u32 mode;
-    u32 code;
-    u32 xy;
-    u32 uv;
-    u32 wh;
-} SprPrim;
 
 typedef struct {
     u32 addr:24;
@@ -160,13 +128,13 @@ typedef struct {
     u32 rgb;
 } MESH_POINT;
 
-extern Unk8 D_80137830_clearRect;
+extern Bytes8 D_80137830_clearRect;
 extern u8 D_80137840_loadListEnd1[];
 extern u8 D_80137860_loadListEnd2[];
 extern u16 D_80137980_lineCluts[];
 extern u8 D_80137880_glyphWidths[];
 extern Credits D_801380C0_creditsState;
-extern Struct8 D_80137838_vramClearRect;
+extern Bytes8 D_80137838_vramClearRect;
 extern u8 D_80137990_staffText[];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_80137988_pictureTpages[];
@@ -199,7 +167,7 @@ void Credits_InitMesh_80137374(void);
 void Credits_DrawMesh_801376EC(void);
 
 s32 Credits_Main_80136000(void) {
-    Unk8 rect;
+    Bytes8 rect;
     s32 idx;
     s32 i;
     DrawBuffer *p;
@@ -246,6 +214,9 @@ s32 Credits_Main_80136000(void) {
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
 
+// TextPrim fields as Credits_Update_80136730 uses them:
+//   +0x0 (addr)
+//   +0x3 (len)
         if (Credits_Update_80136730() != 0) {
             break;
         }
@@ -301,7 +272,7 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 ypos, s32 flags) {
     inv = 0x100 - y;
     len = 5;
     {
-        GfxBuf *b = (GfxBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+        OtTagBuf *b = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         ot = (OtTag *)((fade << 2) + (u32)b->ot);
     }
 
@@ -383,7 +354,7 @@ void Credits_LoadPicture_80136494(s32 index, s32 slot) {
 }
 
 void Credits_Init_80136590(void) {
-    Struct8 rect;
+    Bytes8 rect;
 
     (&D_801380C0_creditsState)->phase = 2;
     D_801380C0_creditsState.unk4 = 0;
@@ -400,8 +371,11 @@ void Credits_Init_80136590(void) {
     DrawSync(0);
 }
 
+// TextPrim fields as Credits_DrawSonyCaption_80136624 uses them:
+//   +0x0 (addr)
+//   +0x3 (len)
 void Credits_DrawSonyCaption_80136624(s32 y) {
-    CaptionPrim *p;
+    TextPrim *p;
     u32 *ot;
 
     p = D_800EC410_game.prim;
@@ -435,7 +409,7 @@ s32 Credits_Update_80136730(void) {
     s32 kind;
     u8 *start;
     s32 n;
-    SprPrim *p;
+    TextPrim *p;
     u32 *ot;
     s32 t4;
     s32 t6;
@@ -576,7 +550,7 @@ s32 Credits_Update_80136730(void) {
         ((TilePrim *)p)->wh = 0x8000C0;
         ((TilePrim *)p)->code = 0x61000000;
         addPrim(&ot[2], p);
-        p = (SprPrim *)((TilePrim *)p + 1);
+        p = (TextPrim *)((TilePrim *)p + 1);
     }
 
     D_800EC410_game.prim = p;
@@ -645,10 +619,10 @@ void Credits_UpdateParticles_80136E7C(void) {
     s32 j;
     s32 cy;
     s16 cx;
-    GfxBuf *b2;
+    OtTagBuf *b2;
     Particle *p;
     FT4 *prim;
-    GfxBuf *b;
+    OtTagBuf *b;
     s16 w;
     s16 h;
     s32 t;
@@ -678,7 +652,7 @@ void Credits_UpdateParticles_80136E7C(void) {
     i = 0x5F;
     p = D_801380E8_particles;
     prim = D_800EC410_game.prim;
-    b = (GfxBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    b = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     do {
         if (p->active != 0) {
             w = p->size;
@@ -724,7 +698,7 @@ void Credits_UpdateParticles_80136E7C(void) {
         prim->xy1 = ((cy - h) << 16) | (((s16)t + cx) & 0xFFFF);
         prim->xy2 = ((h + cy) << 16) | ((cx - (s16)t) & 0xFFFF);
         prim->xy3 = ((h + cy) << 16) | (((s16)t + cx) & 0xFFFF);
-        b2 = (GfxBuf *)D_800EC410_game.db[j].ot;
+        b2 = (OtTagBuf *)D_800EC410_game.db[j].ot;
         addPrim(&b2->ot[0xFF0], prim);
         D_800EC410_game.prim = prim + 1;
     }

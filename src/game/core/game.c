@@ -17,31 +17,6 @@
 #include "sound.h"
 #include "camera.h"
 
-// The Game block (include/game.h) from +0x8000, as Game_ResetNewGame_8005CE24 writes it through a pointer to D_800EC410_game + 0x8000.
-typedef struct {
-    u8 pad0[0x104];
-    s32 unk104;
-    u8 pad108[0x26];
-    u16 room;                           // Game.room
-    u8 pad130[4];
-    s16 transitionReq, clearStatus;     // Game.clearStatus
-    u8 pad138[8];
-    u8 vibration, remoteVib;            // Game.remoteVib
-    u16 stereo, lives;                  // Game.lives
-    u8 pad146[2];
-    s32 stageClock;                     // Game.stageClock
-    u8 pad14C[16];
-    s16 slingFlashMax, slingGuidedMax, gameOvers; // Game.gameOvers
-    u8 pad162[4];
-    s16 arcadeGame;                     // Game.arcadeGame
-    u8 pad168[2];
-    s16 monkeyBookStageIdx;             // Game.monkeyBookStageIdx
-    u8 pad16C[2];
-    s16 monkeysCaught, energyChips, coins; // Game.coins
-    u8 pad174[0x160];
-    u8 selEra, selStage;                // Game.selStage
-} GameHi;
-
 // The queued buffer flip D_800B9880_vsyncFlip that the vsync callback applies.
 typedef struct FlipQueue {
     u16 vsyncCount;                     // vsyncs counted by Gfx_VSyncFlip; reset to 0 when a queued flip is applied
@@ -174,7 +149,7 @@ s32 Game_ResetNewGame_8005CE24(void) {
 
     ctx->vibration = 0;
     ctx->remoteVib = 0;
-    ctx->transitionReq = 0;
+    ctx->transitionReq.h = 0;
     ctx->clearStatus = 0;
     ctx->stereo = 1;
     ctx->lives = 5;
@@ -191,7 +166,7 @@ s32 Game_ResetNewGame_8005CE24(void) {
     ctx->stageClock = 0;
     ctx->selEra = 0;
     ctx->selStage = 0;
-    ctx->unk104 = 2;
+    ctx->unk8104 = 2;
     ctx->vibration = 1;
     Sound_ResetVolume_80086500(1);
     Sound_SetStereo_80087D3C(ctx->stereo);

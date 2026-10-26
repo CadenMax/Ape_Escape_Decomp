@@ -11,11 +11,7 @@
 #include "pad.h"
 #include "sound.h"
 
-typedef struct Unk8 {
-    u8 b[8];
-} Unk8;
-
-extern Unk8 D_8013C7E0_clearRect;
+extern Bytes8 D_8013C7E0_clearRect;
 extern u8 D_8013C7E8_nowWorking[];         // "Now working.\n"
 extern u8 D_8013C7F8_pushStart[];          // "Push START key.\n"
 
@@ -34,7 +30,7 @@ extern void DrawOTag(void *);
 // blue and prints "Now working." / "Push START key." with the debug text until Start (pad bit 0x800) is held, then
 // plays SE 2.
 s32 CardMenu_NowWorking_8013C600(void) {
-    Unk8 rect;
+    Bytes8 rect;
     s32 i;
     s32 idx;
     DrawBuffer *p;

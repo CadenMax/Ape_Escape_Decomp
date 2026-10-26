@@ -18,42 +18,6 @@
 #include "camera.h"
 #include "pad.h"
 
-// A position as three s16.
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
-// A Mechanism (include/roomobj.h) as the breakable box reads it.
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: 1 = broken
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 meshSlot;                       // index of the next unk8[] slot holding the mesh to bind (starts at 3); >= 8 or a negative mesh breaks it
-    s16 unk8[8];
-} BreakableMech;
-
-// A Mechanism (include/roomobj.h) as Mechanism_FallToGround reads it (roomObj unsigned).
-typedef struct {
-    u8 pad0[4];
-    u16 roomObj;                        // Mechanism.roomObj
-    u8 pad6[0x10];
-    s16 fallSpeed;                      // 0x16 Mechanism.unk16 slot; here the fall speed (+8 per frame, added to y, 0 on landing)
-} FallMech;
-
-// A sound position (Sound_PlaySEAt_80087AF8, Sound_SetSEPosVolume_80087C0C).
-typedef struct {
-    u16 x, y, z;
-} SoundPos;
-
-// A Mechanism (include/roomobj.h) as GrowBox_Apply reads it.
-typedef struct GrowBoxMech {
-    u8 pad0[6];
-    u16 scale;                          // current scale, 0 .. 0x1000
-    s16 axis;                           // 0 = x, 1 = z, else y
-} GrowBoxMech;
-
 // A Mechanism (include/roomobj.h) as HazardBox_Update reads it: the push mode and the box kept in the entry.
 typedef struct {
     char pad[8];
@@ -71,95 +35,13 @@ typedef struct HazardArea {
     s16 sizeZ;                          // half-depth
 } HazardArea;
 
-// A Mechanism (include/roomobj.h) as the tilt panel reads it.
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 holdTimer;                      // frames held at full tilt (state 1)
-    s16 dir;                            // direction 0-7 (RoomModel_RotateByDir / TiltPanel_UpdateBox)
-    u16 entryPair;                      // two spawn entry indices, low byte and high byte (0xFF = none); half their count is the weight
-    s16 model;                          // room model the tilt is applied to (RoomModel_RotateByDir idx)
-    s16 angleMax;                       // largest tilt; reaching it starts the hold
-    s16 unk10;
-    s16 angleStep;                      // subtracted from the tilt per frame while it returns
-    s16 holdFrames;                     // frames the full tilt is held
-    s16 angle;                          // 0x16 Mechanism.unk16 slot; here the tilt angle (RoomModel_RotateByDir_80091CE4 angle), clamped to angleMax
-} TiltPanelMech;
-
-// The tilt panel's entry as TiltPanel_UpdateBox reads it (the direction unsigned).
-typedef struct {
-    u8 pad0[0x8];
-    u16 dir;                            // direction 0-7
-    u8 padA[0x10 - 0xA];
-    s16 unk10;
-    u8 pad12[0x16 - 0x12];
-    s16 angle;                          // 0x16 Mechanism.unk16 slot; here the tilt angle (RoomModel_RotateByDir_80091CE4 angle), clamped to angleMax
-} TiltBoxMech;
-
-// A Mechanism (include/roomobj.h) as the pendulum reads it.
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: swing direction 0/1
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 counter;                        // frame within the current swing
-    s16 axis;                           // 0 swings about x, else about z
-    s16 halfPeriod;                     // frames per swing
-    s16 model;                          // room model swung (-1 = none)
-    s16 angle;                          // full swing: the angle runs between -angle/2 and +angle/2
-    s16 hitSize;                        // size of the hit box passed to Mechanism_HazardBox_80091E04 (mode 4 uses it as the sphere size)
-    s16 hitOffsetY;                     // y offset of the hit sphere from the model position, rotated with the swing
-} PendulumMech;
-
-// A Mechanism (include/roomobj.h) as the count display reads it.
-typedef struct CountDisplayMech {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 modelCount;                     // models in the display
-    s16 watchEntry;                     // mechanism whose count is shown
-    s16 firstModel;                     // first room model of the display
-    s16 mesh;                           // mesh bound to the counted models (RoomModel_BindFromTable)
-} CountDisplayMech;
-
-// A Mechanism (include/roomobj.h) as the camera-on-count trigger reads it.
-typedef struct CamOnCountMech {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting, 1 count reached, 2 done
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose count (unk16) is compared with threshold
-    s16 threshold;                      // count at which the camera starts
-    s16 eventCam;                       // event camera number + 1
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-} CamOnCountMech;
-
-// A Mechanism (include/roomobj.h) as the camera-on-trigger reads it.
-typedef struct CamOnTriggerMech {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting, 1 done
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 starts the camera
-    s16 unkA;
-    s16 eventCam;                       // event camera number + 1
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-} CamOnTriggerMech;
-
 // A point on the floor plane (x, z) as SpinBar_Update keeps it.
-typedef struct Vec2s {
+typedef struct PointXZPad {
     s16 x;
     s16 z;
     s16 unk4;
     s16 unk6;
-} Vec2s;
+} PointXZPad;
 
 // Math_PointToLineXZ_800934D8's result: the nearest point (x, z) and the distance from it.
 typedef struct Vec3l {
@@ -168,25 +50,6 @@ typedef struct Vec3l {
     s32 d;
     s32 unkC;
 } Vec3l;
-
-// A Mechanism (include/roomobj.h) as the spin bar reads it.
-typedef struct SpinBarMech {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 angle;                          // bar angle about y, 0 .. 0x1000
-    s16 unk8;
-    s16 speed;                          // added to angle each frame (sign = direction)
-    s16 model;                          // room model turned (-1 = off)
-    s16 hitRadius;                      // distance from the bar that hits Spike, and the hit sphere's radius
-    s16 length;                         // reach of the bar from its centre
-} SpinBarMech;
-
-// A point on the floor plane (Math_PointToLineXZ_800934D8).
-typedef struct PointXZ {
-    s16 x;
-    s16 y;
-} PointXZ;
 
 // A Mechanism (include/roomobj.h) as the hazard sphere reads it.
 typedef struct HazardSphereMech {
@@ -201,11 +64,11 @@ typedef struct HazardSphereMech {
 extern s32 D_800EC2C8_playerPosY;
 extern s16 D_800EC2F8_playerFloorObj;
 
-s32 Mechanism_FallToGround_80091678(RoomObj *obj, FallMech *entry);
-s32 GrowBox_Apply_80091BD0(RoomObj *obj, GrowBoxMech *e);
+s32 Mechanism_FallToGround_80091678(RoomObj *obj, Mechanism *entry);
+s32 GrowBox_Apply_80091BD0(RoomObj *obj, Mechanism *e);
 s32 Mechanism_HazardBox_80091E04(s16 dirMode, HazardArea *box, s16 radius);
-s32 TiltPanel_UpdateBox_80092404(TiltBoxMech *a, RoomObj *t);
-s32 Math_PointToLineXZ_800934D8(PointXZ *a, PointXZ *b, s16 ang, s32 *out);
+s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t);
+s32 Math_PointToLineXZ_800934D8(Vec2s *a, Vec2s *b, s16 ang, s32 *out);
 extern void Vehicle_Place_8009B658(s32, s32, s32, Mechanism *);
 extern void Vehicle_RequestBoard_8009B490(s32);
 extern s32 Stage_IsTimed_80097758(void);
@@ -216,7 +79,7 @@ extern void Effect_SpawnXYZ_80069944(int a0, s16 a1, s16 a2, s16 a3);
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *rm, s32 idx);
 extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
 extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
-extern void Sound_PlaySEAt_80087AF8(s32, SoundPos *);
+extern void Sound_PlaySEAt_80087AF8(s32, Vec3u *);
 extern void Matrix_FromScale_800147F0(void *arg0, void *arg1);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
@@ -405,7 +268,12 @@ s32 Breakable_Init_80091438(Mechanism *e) {
     return 0;
 }
 
-s32 Breakable_Update_800914CC(BreakableMech *e) {
+// Mechanism fields as Breakable_Update_800914CC and Mechanism_FallToGround_80091678 use them:
+//   unk16 (fallSpeed): here the fall speed (+8 per frame, added to y, 0 on landing)
+// MechanismList fields as Breakable_Update_800914CC uses them:
+//   state: 1 = broken
+//   unk6 (meshSlot): index of the next unk8[] slot holding the mesh to bind (starts at 3); >= 8 or a negative mesh breaks it
+s32 Breakable_Update_800914CC(MechanismList *e) {
     RoomObj *obj;
     s16 hit;
     s16 v;
@@ -423,17 +291,17 @@ s32 Breakable_Update_800914CC(BreakableMech *e) {
         // Magic Punch's 0x836 (MagicPunch_Update_8007A574, also PlayerShot_Spawn_80085324 case 5) and the zako crash sphere
         // 0x800 (Zako_AddHitSphereAttack800_8005838C). Room 0x5F's help text reads "Walls that look strange may be breakable
         // with the Magic Punch" (PAL .bin 0x2B1B23), and its three Breakables all have unk8[0] = 1 (seen in PCSX-Redux, in-game tests round 14).
-        if (e->unk8[0] == 1 && (hit & 0xFF00) != 0x800) {
+        if (e->list[0] == 1 && (hit & 0xFF00) != 0x800) {
             return 0;
         }
 
         // unk8[1] counts hits, unk8[2] is the hits per mesh step, unk8[3..7] the meshes in order
         Camera_Shake_80048A20(0);
-        e->unk8[1]++;
-        if (e->unk8[1] >= e->unk8[2]) {
-            e->unk8[1] = 0;
-            idx = (u8) e->meshSlot;
-            if (idx >= 8 || (v = e->unk8[idx]) < 0) {
+        e->list[1]++;
+        if (e->list[1] >= e->list[2]) {
+            e->list[1] = 0;
+            idx = (u8) e->unk6;
+            if (idx >= 8 || (v = e->list[idx]) < 0) {
                 e->state = 1;
                 obj->flags |= 0x8000;
                 Pad_Vibrate_8001418C(0, 1, 3);
@@ -457,22 +325,22 @@ s32 Breakable_Update_800914CC(BreakableMech *e) {
                 RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[obj->model], v);
             }
 
-            e->meshSlot++;
+            e->unk6++;
         }
     }
 
-    Mechanism_FallToGround_80091678(obj, (FallMech *)e);
+    Mechanism_FallToGround_80091678(obj, (Mechanism *)e);
     return 0;
 }
 
-s32 Mechanism_FallToGround_80091678(RoomObj *obj, FallMech *entry) {
+s32 Mechanism_FallToGround_80091678(RoomObj *obj, Mechanism *entry) {
     s32 groundY;
     s32 model;
 
     D_800EC410_game.floorIgnoreObj = entry->roomObj;
-    groundY = Ground_GetHeight_80043420(obj->x, obj->y + entry->fallSpeed + 8, obj->z);
-    if (groundY < obj->y + entry->fallSpeed + 8) {
-        entry->fallSpeed = 0;
+    groundY = Ground_GetHeight_80043420(obj->x, obj->y + entry->unk16 + 8, obj->z);
+    if (groundY < obj->y + entry->unk16 + 8) {
+        entry->unk16 = 0;
         model = obj->model;
         obj->y = groundY;
 
@@ -480,12 +348,12 @@ s32 Mechanism_FallToGround_80091678(RoomObj *obj, FallMech *entry) {
             D_800B4E24_roomModels[model].posY = groundY;
         }
     } else {
-        entry->fallSpeed += 8;
+        entry->unk16 += 8;
         model = obj->model;
-        obj->y += entry->fallSpeed;
+        obj->y += entry->unk16;
 
         if (model >= 0) {
-            D_800B4E24_roomModels[model].posY += entry->fallSpeed;
+            D_800B4E24_roomModels[model].posY += entry->unk16;
         }
     }
 
@@ -548,7 +416,7 @@ s32 Mechanism_MoveStepsUpdate_8009184C(Mechanism *e) {
     if (state == 1) {
         if (obj->unk32 == state) {
             if ((D_800EC410_game.stage != 6) && (D_800EC410_game.room != 0x65)) {
-                Sound_PlaySEAt_80087AF8(0x9B, (SoundPos *) obj);
+                Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *) obj);
             }
         }
 
@@ -557,7 +425,7 @@ s32 Mechanism_MoveStepsUpdate_8009184C(Mechanism *e) {
             e->state = 2;
 
             if ((D_800EC410_game.stage != 6) && (D_800EC410_game.room != 0x65)) {
-                Sound_PlaySEAt_80087AF8(0x9B, (SoundPos *) obj);
+                Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *) obj);
             }
         }
     }
@@ -565,6 +433,9 @@ s32 Mechanism_MoveStepsUpdate_8009184C(Mechanism *e) {
     return 0;
 }
 
+// Mechanism fields as GrowBox_Init_80091950, GrowBox_Update_800919DC, GrowBox_UpdateHold_80091AF8 and GrowBox_Apply_80091BD0 use them:
+//   unk6 (scale): current scale, 0 .. 0x1000
+//   unk8 (axis): 0 = x, 1 = z, else y
 s32 GrowBox_Init_80091950(Mechanism *e) {
     RoomObj *obj;
 
@@ -577,7 +448,7 @@ s32 GrowBox_Init_80091950(Mechanism *e) {
     obj->unk36 = obj->sizeZ;
 
     if (obj->model >= 0) {
-        GrowBox_Apply_80091BD0(obj, (GrowBoxMech *)e);
+        GrowBox_Apply_80091BD0(obj, e);
     }
 
     return 0;
@@ -595,14 +466,14 @@ s32 GrowBox_Update_800919DC(Mechanism *e) {
         break;
     case 1:
         if (e->unk6 == 0) {
-            Sound_PlaySEAt_80087AF8(0x9B, (SoundPos *)obj);
+            Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *)obj);
         }
 
         e->unk6 += e->unkA;
         if (e->unk6 > 0x1000) {
             e->unk6 = 0x1000;
             e->state = 2;
-            Sound_PlaySEAt_80087AF8(0x9B, (SoundPos *)obj);
+            Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *)obj);
         }
         break;
     case 2:
@@ -615,7 +486,7 @@ s32 GrowBox_Update_800919DC(Mechanism *e) {
     }
 
     if (e->state != 0) {
-        GrowBox_Apply_80091BD0(obj, (GrowBoxMech *)e);
+        GrowBox_Apply_80091BD0(obj, e);
     }
 
     return 0;
@@ -649,36 +520,36 @@ s32 GrowBox_UpdateHold_80091AF8(Mechanism *e) {
     }
 
     if (e->state != 0) {
-        GrowBox_Apply_80091BD0(obj, (GrowBoxMech *)e);
+        GrowBox_Apply_80091BD0(obj, e);
     }
 
     return 0;
 }
 
-s32 GrowBox_Apply_80091BD0(RoomObj *obj, GrowBoxMech *e) {
+s32 GrowBox_Apply_80091BD0(RoomObj *obj, Mechanism *e) {
     SVECTOR scale;
     s16 type;
     s32 size;
 
     // obj->unk32/34/36 are the sizeX/sizeY/sizeZ backup from GrowBox_Init_80091950
-    type = e->axis;
+    type = e->unk8;
     if (type == 0) {
-        size = obj->unk32 * (s16) e->scale / 4096;
+        size = obj->unk32 * e->unk6 / 4096;
         obj->sizeX = size;
-        scale.vx = e->scale;
+        scale.vx = e->unk6;
         scale.vz = 0x1000;
         scale.vy = 0x1000;
     } else if (type == 1) {
         scale.vy = 0x1000;
         scale.vx = 0x1000;
-        scale.vz = e->scale;
-        size = obj->unk36 * (s16) e->scale / 4096;
+        scale.vz = e->unk6;
+        size = obj->unk36 * e->unk6 / 4096;
         obj->sizeZ = size;
     } else {
         scale.vz = 0x1000;
         scale.vx = 0x1000;
-        scale.vy = e->scale;
-        size = obj->unk34 * (s16) e->scale / 4096;
+        scale.vy = e->unk6;
+        size = obj->unk34 * e->unk6 / 4096;
         obj->sizeY = size;
     }
 
@@ -817,7 +688,19 @@ s32 Mechanism_HazardBox_80091E04(s16 dirMode, HazardArea *box, s16 radius) {
 
 // ---- Tilt panel ----------------------------------------------------------
 
-s32 TiltPanel_Init_80092090(TiltPanelMech *panel) {
+// Mechanism fields as TiltPanel_Init_80092090 and TiltPanel_Update_8009218C use them:
+//   unk6 (holdTimer): frames held at full tilt (state 1)
+//   unk8 (dir): direction 0-7 (RoomModel_RotateByDir / TiltPanel_UpdateBox)
+//   unkA (entryPair): two spawn entry indices, low byte and high byte (0xFF = none); half their count is the weight
+//   unkC (model): room model the tilt is applied to (RoomModel_RotateByDir idx)
+//   unkE (angleMax): largest tilt; reaching it starts the hold
+//   unk12 (angleStep): subtracted from the tilt per frame while it returns
+//   unk14 (holdFrames): frames the full tilt is held
+//   unk16 (angle): here the tilt angle (RoomModel_RotateByDir_80091CE4 angle), clamped to angleMax
+// Mechanism fields as TiltPanel_Init_80092090, TiltPanel_Update_8009218C and TiltPanel_UpdateBox_80092404 use them:
+//   unk8 (dir)
+//   unk16 (angle): here the tilt angle (RoomModel_RotateByDir_80091CE4 angle), clamped to angleMax
+s32 TiltPanel_Init_80092090(Mechanism *panel) {
     RoomObj *obj;
     Mechanism *slot;
 
@@ -830,24 +713,24 @@ s32 TiltPanel_Init_80092090(TiltPanelMech *panel) {
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
     panel->state = 0;
-    panel->holdTimer = 0;
-    panel->angle = 0;
+    panel->unk6 = 0;
+    panel->unk16 = 0;
 
-    if ((panel->entryPair & 0xFF) != 0xFF) {
-        slot = D_800EC410_game.mechanisms + (panel->entryPair & 0xFF);
-        slot->unk6 = panel->angleMax * 2;
+    if (((u16)panel->unkA & 0xFF) != 0xFF) {
+        slot = D_800EC410_game.mechanisms + ((u16)panel->unkA & 0xFF);
+        slot->unk6 = panel->unkE * 2;
     }
 
-    if ((panel->entryPair >> 8) != 0xFF) {
-        slot = D_800EC410_game.mechanisms + (panel->entryPair >> 8);
-        slot->unk6 = panel->angleMax * 2;
+    if (((u16)panel->unkA >> 8) != 0xFF) {
+        slot = D_800EC410_game.mechanisms + ((u16)panel->unkA >> 8);
+        slot->unk6 = panel->unkE * 2;
     }
 
-    obj->shape = TiltPanel_UpdateBox_80092404((TiltBoxMech *)panel, obj);
+    obj->shape = TiltPanel_UpdateBox_80092404(panel, obj);
     return 0;
 }
 
-s32 TiltPanel_Update_8009218C(TiltPanelMech *panel) {
+s32 TiltPanel_Update_8009218C(Mechanism *panel) {
     RoomObj *obj;
     Mechanism *e;
     s32 weight;
@@ -857,7 +740,7 @@ s32 TiltPanel_Update_8009218C(TiltPanelMech *panel) {
     s16 tmp;
 
     weight = 0;
-    links = panel->entryPair;
+    links = panel->unkA;
     idx = links & 0xFF;
     obj = &D_800EC410_game.roomObjs[panel->roomObj];
 
@@ -874,49 +757,49 @@ s32 TiltPanel_Update_8009218C(TiltPanelMech *panel) {
 
     switch (panel->state) {
     case 0:
-        cur = panel->angle;
+        cur = panel->unk16;
 
-        if (weight < panel->angle) {
+        if (weight < panel->unk16) {
             panel->state = 2;
-            panel->angle = cur - panel->angleStep;
+            panel->unk16 = cur - panel->unk12;
         } else {
-            panel->angle = weight;
+            panel->unk16 = weight;
 
-            if ((s16)weight >= panel->angleMax) {
-                panel->angle = panel->angleMax;
-                panel->holdTimer = 0;
+            if ((s16)weight >= panel->unkE) {
+                panel->unk16 = panel->unkE;
+                panel->unk6 = 0;
                 panel->state = 1;
             }
         }
         break;
     case 1:
-        panel->holdTimer = panel->holdTimer + 1;
-        if (panel->holdFrames < panel->holdTimer) {
+        panel->unk6 = panel->unk6 + 1;
+        if (panel->unk14 < panel->unk6) {
             panel->state = 2;
         }
         break;
     case 2:
-        tmp = panel->angle - panel->angleStep;
-        panel->angle = tmp;
+        tmp = panel->unk16 - panel->unk12;
+        panel->unk16 = tmp;
 
         if (tmp < weight) {
-            panel->angle = weight;
+            panel->unk16 = weight;
 
-            if (panel->angleMax < (s16)weight) {
-                panel->angle = panel->angleMax;
-                panel->holdTimer = 0;
+            if (panel->unkE < (s16)weight) {
+                panel->unk16 = panel->unkE;
+                panel->unk6 = 0;
                 panel->state = 1;
             } else {
                 panel->state = 0;
             }
         } else if (tmp < 0) {
-            panel->angle = 0;
+            panel->unk16 = 0;
             panel->state = 0;
         }
         break;
     }
 
-    if (panel->angle > 0) {
+    if (panel->unk16 > 0) {
         if (obj->unk1C < 0) {
             obj->unk1C = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
@@ -927,12 +810,12 @@ s32 TiltPanel_Update_8009218C(TiltPanelMech *panel) {
         obj->unk1C = -1;
     }
 
-    obj->shape = TiltPanel_UpdateBox_80092404((TiltBoxMech *)panel, obj);
-    RoomModel_RotateByDir_80091CE4(panel->dir, panel->model, panel->angle);
+    obj->shape = TiltPanel_UpdateBox_80092404(panel, obj);
+    RoomModel_RotateByDir_80091CE4(panel->unk8, panel->unkC, panel->unk16);
     return 0;
 }
 
-s32 TiltPanel_UpdateBox_80092404(TiltBoxMech *a, RoomObj *t) {
+s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t) {
     s32 hit;
     s32 h;
     s32 w;
@@ -946,14 +829,14 @@ s32 TiltPanel_UpdateBox_80092404(TiltBoxMech *a, RoomObj *t) {
     // t->unk32/34/36 hold the sizeX/sizeY/sizeZ backup that TiltPanel_Init_80092090 copies there
     hit = 0;
 
-    if ((u16)(a->dir - 4) < 4) {
-        if ((u16)(a->dir - 6) < 2) {
-            h = t->unk36 * (rcos(a->angle) << 1) / 4096;
-            v = rsin(a->angle);
+    if ((u16)((u16)a->unk8 - 4) < 4) {
+        if ((u16)((u16)a->unk8 - 6) < 2) {
+            h = t->unk36 * (rcos(a->unk16) << 1) / 4096;
+            v = rsin(a->unk16);
             w = t->unk36 * (v << 1) / 8192;
         } else {
-            h = t->unk36 * (rsin(a->angle) << 1) / 4096;
-            v = rcos(a->angle);
+            h = t->unk36 * (rsin(a->unk16) << 1) / 4096;
+            v = rcos(a->unk16);
             w = t->unk36 * (v << 1) / 8192;
         }
 
@@ -983,14 +866,14 @@ s32 TiltPanel_UpdateBox_80092404(TiltBoxMech *a, RoomObj *t) {
 
         t->sizeZ = w;
         t->sizeY = h;
-    } else if (a->dir < 4) {
-        if ((u16)(a->dir - 2) < 2) {
-            h = t->unk32 * (rcos(a->angle) << 1) / 4096;
-            v = rsin(a->angle);
+    } else if ((u16)a->unk8 < 4) {
+        if ((u16)((u16)a->unk8 - 2) < 2) {
+            h = t->unk32 * (rcos(a->unk16) << 1) / 4096;
+            v = rsin(a->unk16);
             w = t->unk32 * (v << 1) / 8192;
         } else {
-            h = t->unk32 * (rsin(a->angle) << 1) / 4096;
-            v = rcos(a->angle);
+            h = t->unk32 * (rsin(a->unk16) << 1) / 4096;
+            v = rcos(a->unk16);
             w = t->unk32 * (v << 1) / 8192;
         }
 
@@ -1022,7 +905,7 @@ s32 TiltPanel_UpdateBox_80092404(TiltBoxMech *a, RoomObj *t) {
         t->sizeY = h;
     }
 
-    if (a->angle < 0x200 && hit == 0 && ret == 0x2000) {
+    if (a->unk16 < 0x200 && hit == 0 && ret == 0x2000) {
         t->colFlags = 0xE;
     } else {
         t->colFlags = 6;
@@ -1030,7 +913,7 @@ s32 TiltPanel_UpdateBox_80092404(TiltBoxMech *a, RoomObj *t) {
 
     t->y = t->baseY;
 
-    switch ((s16)a->dir) {
+    switch (a->unk8) {
     case 6:
         t->z = r = t->baseZ - (t->unk36 - w);
 
@@ -1131,28 +1014,37 @@ s32 TiltPanel_UpdateBox_80092404(TiltBoxMech *a, RoomObj *t) {
 
 // ---- Pendulum ------------------------------------------------------------
 
-int Pendulum_Init_80092B48(PendulumMech *task)
+// Mechanism fields as Pendulum_Init_80092B48 and Pendulum_Update_80092BEC use them:
+//   state: swing direction 0/1
+//   unk6 (counter): frame within the current swing
+//   unk8 (axis): 0 swings about x, else about z
+//   unkA (halfPeriod): frames per swing
+//   unkC (model): room model swung (-1 = none)
+//   unkE (angle): full swing: the angle runs between -angle/2 and +angle/2
+//   unk10 (hitSize): size of the hit box passed to Mechanism_HazardBox_80091E04 (mode 4 uses it as the sphere size)
+//   unk12 (hitOffsetY): y offset of the hit sphere from the model position, rotated with the swing
+int Pendulum_Init_80092B48(Mechanism *task)
 {
     SVECTOR rotation;
     task->state = 0;
-    task->counter = 0;
+    task->unk6 = 0;
 
-    if (task->model >= 0) {
+    if (task->unkC >= 0) {
         rotation.vx = rotation.vy = rotation.vz = 0;
 
-        if (task->axis == 0) {
-            rotation.vx = -task->angle / 2;
+        if (task->unk8 == 0) {
+            rotation.vx = -task->unkE / 2;
         } else {
-            rotation.vz = task->angle / 2;
+            rotation.vz = task->unkE / 2;
         }
 
-        RotMatrixZYX(&rotation, (MATRIX *)D_800B4E24_roomModels[task->model].rotOrMtx);
+        RotMatrixZYX(&rotation, (MATRIX *)D_800B4E24_roomModels[task->unkC].rotOrMtx);
     }
 
     return 0;
 }
 
-s32 Pendulum_Update_80092BEC(PendulumMech *p) {
+s32 Pendulum_Update_80092BEC(Mechanism *p) {
     SVECTOR sv;
     SVECTOR ofs;
     MATRIX mtx;
@@ -1165,29 +1057,29 @@ s32 Pendulum_Update_80092BEC(PendulumMech *p) {
 
     switch (p->state) {
     case 0:
-        p->counter++;
-        if (p->halfPeriod < p->counter) {
+        p->unk6++;
+        if (p->unkA < p->unk6) {
             p->state = 1;
-            p->counter = 0;
-            angle = p->angle / 2;
+            p->unk6 = 0;
+            angle = p->unkE / 2;
         } else {
-            angle = (-p->angle / 2) * rcos((p->counter << 11) / p->halfPeriod) / 4096;
+            angle = (-p->unkE / 2) * rcos((p->unk6 << 11) / p->unkA) / 4096;
         }
         break;
     case 1:
-        p->counter++;
-        if (p->halfPeriod < p->counter) {
+        p->unk6++;
+        if (p->unkA < p->unk6) {
             p->state = 0;
-            p->counter = 0;
-            angle = -p->angle / 2;
+            p->unk6 = 0;
+            angle = -p->unkE / 2;
         } else {
-            angle = (p->angle / 2) * rcos((p->counter << 11) / p->halfPeriod) / 4096;
+            angle = (p->unkE / 2) * rcos((p->unk6 << 11) / p->unkA) / 4096;
         }
         break;
     }
 
-    if (p->model >= 0) {
-        if (p->axis == 0) {
+    if (p->unkC >= 0) {
+        if (p->unk8 == 0) {
             sv.vx = angle;
         } else {
             sv.vz = angle;
@@ -1195,25 +1087,25 @@ s32 Pendulum_Update_80092BEC(PendulumMech *p) {
 
         RotMatrixZYX(&sv, &mtx);
         sv.vx = 0;
-        sv.vy = p->hitOffsetY;
+        sv.vy = p->unk12;
         sv.vz = 0;
         ApplyMatrixSV(&mtx, &sv, &ofs);
-        box.x = D_800B4E24_roomModels[p->model].posX + ofs.vx;
-        box.y = D_800B4E24_roomModels[p->model].posY + ofs.vy;
-        box.z = D_800B4E24_roomModels[p->model].posZ + ofs.vz;
-        box.sizeX = p->hitSize;
-        box.sizeY = p->hitSize;
-        box.sizeZ = p->hitSize;
-        Mechanism_HazardBox_80091E04(4, &box, p->hitSize);
-        *(MATRIX *)D_800B4E24_roomModels[p->model].rotOrMtx = mtx;
+        box.x = D_800B4E24_roomModels[p->unkC].posX + ofs.vx;
+        box.y = D_800B4E24_roomModels[p->unkC].posY + ofs.vy;
+        box.z = D_800B4E24_roomModels[p->unkC].posZ + ofs.vz;
+        box.sizeX = p->unk10;
+        box.sizeY = p->unk10;
+        box.sizeZ = p->unk10;
+        Mechanism_HazardBox_80091E04(4, &box, p->unk10);
+        *(MATRIX *)D_800B4E24_roomModels[p->unkC].rotOrMtx = mtx;
 
-        if (p->counter == p->halfPeriod / 2) {
+        if (p->unk6 == p->unkA / 2) {
             if (D_800EC410_game.room == 0x3C) {
                 if (D_800EC2C8_playerPosY < -0xB00) {
-                    Sound_PlaySEAt_80087AF8(0xB4, (SoundPos *)&box);
+                    Sound_PlaySEAt_80087AF8(0xB4, (Vec3u *)&box);
                 }
             } else if (D_800EC410_game.room == 0x17) {
-                Sound_PlaySEAt_80087AF8(0xB2, (SoundPos *)&box);
+                Sound_PlaySEAt_80087AF8(0xB2, (Vec3u *)&box);
             }
         }
     }
@@ -1227,20 +1119,25 @@ s32 Pendulum_Update_80092BEC(PendulumMech *p) {
 // 0x14 it watches CaughtTrigger entry 4 with 3 models and mesh 0x61 (seen in the running game, 2026-10-08-dossier-experiments-judged
 // v-m5-room14-caught). The 3 models are icon panels stacked in a box beside the door; mesh 0x61 shows a time-net
 // picture on blue on each (unbound: a monkey head on red) (seen in PCSX-Redux, in-game tests round 14).
-s32 CountDisplay_Update_80092F54(CountDisplayMech *self) {
+// Mechanism fields as CountDisplay_Update_80092F54 uses them:
+//   unk8 (modelCount): models in the display
+//   unkA (watchEntry): mechanism whose count is shown
+//   unkC (firstModel): first room model of the display
+//   unkE (mesh): mesh bound to the counted models (RoomModel_BindFromTable)
+s32 CountDisplay_Update_80092F54(Mechanism *self) {
     s16 idx;
     s32 count;
     s32 i;
     Mechanism *e;
 
-    idx = self->watchEntry;
-    if ((idx >= 0) && (self->firstModel >= 0) && (self->mesh >= 0)) {
+    idx = self->unkA;
+    if ((idx >= 0) && (self->unkC >= 0) && (self->unkE >= 0)) {
         e = &D_800EC410_game.mechanisms[idx];
         count = e->unk16;
 
-        for (i = 0; i < self->modelCount; i++) {
+        for (i = 0; i < self->unk8; i++) {
             if (i < count) {
-                RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[self->firstModel + i], self->mesh);
+                RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[self->unkC + i], self->unkE);
             }
         }
     }
@@ -1248,14 +1145,19 @@ s32 CountDisplay_Update_80092F54(CountDisplayMech *self) {
     return 0;
 }
 
-s32 CamOnCount_Init_80093030(CamOnCountMech *e) {
+// Mechanism fields as CamOnCount_Init_80093030 and CamOnCount_Update_8009309C use them:
+//   state: 0 waiting, 1 count reached, 2 done
+//   unk8 (watchEntry): spawn entry whose count (unk16) is compared with threshold
+//   unkA (threshold): count at which the camera starts
+//   unkC (eventCam): event camera number + 1
+s32 CamOnCount_Init_80093030(Mechanism *e) {
     Mechanism *target;
 
     e->unk6 = 0;
     // unk14 != 0 starts in state 2 (done). Mechanisms_RestoreStates_8005AF6C restores unk14 from a save slot for types 10/39/41/42/45-48, where Mechanism_SaveState_8005B150 stores a nonzero value when the state was set
     if (e->unk14 == 0) {
-        target = D_800EC410_game.mechanisms + e->watchEntry;
-        if (target->unk16 < e->threshold) {
+        target = D_800EC410_game.mechanisms + e->unk8;
+        if (target->unk16 < e->unkA) {
             e->state = 0;
         } else {
             e->state = 2;
@@ -1267,11 +1169,11 @@ s32 CamOnCount_Init_80093030(CamOnCountMech *e) {
     return 0;
 }
 
-s32 CamOnCount_Update_8009309C(CamOnCountMech *e) {
+s32 CamOnCount_Update_8009309C(Mechanism *e) {
     s16 idx;
     Mechanism *target;
 
-    idx = e->watchEntry;
+    idx = e->unk8;
     if (idx < 0) {
         return 0;
     }
@@ -1279,13 +1181,13 @@ s32 CamOnCount_Update_8009309C(CamOnCountMech *e) {
     switch (e->state) {
     case 0:
         target = &D_800EC410_game.mechanisms[idx];
-        if ((target->unk16 >= e->threshold) && (D_800EC410_game.playerMode == 8)) {
+        if ((target->unk16 >= e->unkA) && (D_800EC410_game.playerMode == 8)) {
             e->state = 1;
         }
         break;
     case 1:
         if (D_800EC410_game.playerMode == 0) {
-            EventCam_Start_8004D3BC(e->eventCam - 1);
+            EventCam_Start_8004D3BC(e->unkC - 1);
             D_800EC410_game.freezeFlags = 7;
             e->state = 2;
         }
@@ -1297,14 +1199,18 @@ s32 CamOnCount_Update_8009309C(CamOnCountMech *e) {
     return 0;
 }
 
-s32 CamOnTrigger_Init_80093184(CamOnTriggerMech *e) {
+// Mechanism fields as CamOnTrigger_Init_80093184 and CamOnTrigger_Update_800931F0 use them:
+//   state: 0 waiting, 1 done
+//   unk8 (watchEntry): spawn entry whose state 1 starts the camera
+//   unkC (eventCam): event camera number + 1
+s32 CamOnTrigger_Init_80093184(Mechanism *e) {
     Mechanism *target;
     s32 st;
 
     e->unk6 = 0;
     // unk14 != 0 starts in state 1 (done). Mechanisms_RestoreStates_8005AF6C restores unk14 from a save slot for types 10/39/41/42/45-48, where Mechanism_SaveState_8005B150 stores a nonzero value when the state was set
     if (e->unk14 == 0) {
-        target = D_800EC410_game.mechanisms + e->watchEntry;
+        target = D_800EC410_game.mechanisms + e->unk8;
         st = target->state;
         if (st == 1) {
             e->state = st;
@@ -1318,12 +1224,12 @@ s32 CamOnTrigger_Init_80093184(CamOnTriggerMech *e) {
     return 0;
 }
 
-s32 CamOnTrigger_Update_800931F0(CamOnTriggerMech *e) {
+s32 CamOnTrigger_Update_800931F0(Mechanism *e) {
     s16 idx;
     s32 state;
     Mechanism *target;
 
-    idx = e->watchEntry;
+    idx = e->unk8;
     if (idx < 0) {
         return 0;
     }
@@ -1335,7 +1241,7 @@ s32 CamOnTrigger_Update_800931F0(CamOnTriggerMech *e) {
     target = &D_800EC410_game.mechanisms[idx];
     state = target->state;
     if (state == 1) {
-        EventCam_Start_8004D3BC(e->eventCam - 1);
+        EventCam_Start_8004D3BC(e->unkC - 1);
         D_800EC410_game.freezeFlags = 7;
         D_800EC2F8_playerFloorObj = -1;
         e->state = state;
@@ -1353,61 +1259,67 @@ int SpinBar_Init_8009329C(short *e) {
     return 0;
 }
 
-s32 SpinBar_Update_800932A8(SpinBarMech *bar) {
+// Mechanism fields as SpinBar_Update_800932A8 uses them:
+//   unk6 (angle): bar angle about y, 0 .. 0x1000
+//   unkA (speed): added to angle each frame (sign = direction)
+//   unkC (model): room model turned (-1 = off)
+//   unkE (hitRadius): distance from the bar that hits Spike, and the hit sphere's radius
+//   unk10 (length): reach of the bar from its centre
+s32 SpinBar_Update_800932A8(Mechanism *bar) {
     SVECTOR v;
     Vec3l hit;
-    Vec2s center;
-    Vec2s pt;
+    PointXZPad center;
+    PointXZPad pt;
     CollisionShape *p;
     s16 ang;
 
-    if (bar->model < 0) {
+    if (bar->unkC < 0) {
         return 0;
     }
 
-    ang = bar->angle + bar->speed;
-    bar->angle = ang;
+    ang = bar->unk6 + bar->unkA;
+    bar->unk6 = ang;
 
     if (ang > 0x1000) {
-        bar->angle = ang - 0x1000;
+        bar->unk6 = ang - 0x1000;
     } else if (ang < 0) {
-        bar->angle = ang + 0x1000;
+        bar->unk6 = ang + 0x1000;
     }
 
     v.vz = 0;
     v.vx = 0;
-    v.vy = bar->angle;
-    RotMatrixZYX(&v, (MATRIX *)D_800B4E24_roomModels[bar->model].rotOrMtx);
+    v.vy = bar->unk6;
+    RotMatrixZYX(&v, (MATRIX *)D_800B4E24_roomModels[bar->unkC].rotOrMtx);
 
-    if (D_800B4E24_roomModels[bar->model].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
+    if (D_800B4E24_roomModels[bar->unkC].posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
 
-    if (D_800EC2A0_player.posY < D_800B4E24_roomModels[bar->model].posY) {
+    if (D_800EC2A0_player.posY < D_800B4E24_roomModels[bar->unkC].posY) {
         return 0;
     }
 
-    center.x = D_800B4E24_roomModels[bar->model].posX;
-    center.z = D_800B4E24_roomModels[bar->model].posZ;
+    center.x = D_800B4E24_roomModels[bar->unkC].posX;
+    center.z = D_800B4E24_roomModels[bar->unkC].posZ;
     pt.x = D_800EC2A0_player.posX;
     pt.z = D_800EC2A0_player.posZ;
 
-    if ((u32)Math_PointToLineXZ_800934D8((PointXZ *)&center, (PointXZ *)&pt, -bar->angle, (s32 *)&hit) > bar->length) {
+    if ((u32)Math_PointToLineXZ_800934D8((Vec2s *)&center, (Vec2s *)&pt, -bar->unk6, (s32 *)&hit) > bar->unk10) {
         return 0;
     }
 
-    if (hit.d < bar->hitRadius) {
+    if (hit.d < bar->unkE) {
         v.vx = D_800EC2A0_player.posX - hit.x;
-        v.vy = D_800EC2A0_player.posY - D_800B4E24_roomModels[bar->model].posY;
+        v.vy = D_800EC2A0_player.posY - D_800B4E24_roomModels[bar->unkC].posY;
         v.vz = D_800EC2A0_player.posZ - hit.z;
         VectorNormalSS(&v, &v);
         p = Collision_AllocShape_80072280();
         if (p != 0) {
             p->dir = v;
             p->x = hit.x;
-            p->y = D_800B4E24_roomModels[bar->model].posY;
+            p->y = D_800B4E24_roomModels[bar->unkC].posY;
             p->z = hit.z;
-            p->radius = bar->hitRadius;
+            p->radius = bar->unkE;
             p->attack = 1;
             p->flags = 0x203;
             Collision_Set_80071EA4(6, p, 0);
@@ -1417,7 +1329,7 @@ s32 SpinBar_Update_800932A8(SpinBarMech *bar) {
     return 0;
 }
 
-s32 Math_PointToLineXZ_800934D8(PointXZ *a, PointXZ *b, s16 ang, s32 *out) {
+s32 Math_PointToLineXZ_800934D8(Vec2s *a, Vec2s *b, s16 ang, s32 *out) {
     s32 cc;
     s32 ss;
     s32 cs;

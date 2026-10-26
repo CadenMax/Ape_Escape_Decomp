@@ -1,25 +1,8 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "mini3_libgpu.h"
 
-typedef struct {
-    u8 version;                         // GPU type from LibGpu_reset (ResetGraph GEnv.version)
-    u8 que;                             // queue mode (ResetGraph / SetGraphQueue GEnv.que)
-    u8 debug;
-    u8 pad3[9];
-    void *drawSyncCb;
-    DRAWENV draw;
-} GEnv;
-
-typedef struct {
-    u8 pad0[0x8];
-    void (*addque2)(void *, void *, s32, s32); // LIBGPU sys.o _addque2 (GPU jump table +0x8)
-    u8 padC[0x18 - 0xC];
-    void *cwc;                          // LIBGPU sys.o _cwc (GPU jump table +0x18)
-} GpuFuncs;
-
-extern GEnv D_80116448_gpuEnv;
 extern void (*D_80116444_gpuPrintf)();
-extern GpuFuncs *D_80116440_gpuJtbPtr;
 extern char D_80100428_putDrawEnvFmt[];
 extern char D_80100440_drawOTagEnvFmt[];
 extern void LibGpu_SetDrawEnv2_8010998C(void *, DRAWENV *);

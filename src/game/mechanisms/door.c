@@ -16,59 +16,19 @@
 #include "rccar.h"
 #include "roommodel.h"
 
-// A sound position (Sound_PlaySEAt_80087AF8, Sound_SetSEPosVolume_80087C0C).
-typedef struct {
-    u16 x, y, z;
-} SoundPos;
-
-// A position as three ints (the player's, the RC car's, a monkey's).
-typedef struct {
-    int x, y, z;
-} Position;
-
-// A Mechanism (include/roomobj.h) as SwingDoor_SetModelAngle reads it.
-typedef struct SwingDoorMech {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    u16 angle;                          // swing angle, 0 .. 0x400
-    s16 unk8;
-} SwingDoorMech;
-
-// A rotation as three s16 (RotMatrixZYX).
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
-// A Mechanism (include/roomobj.h) as the count-rise box reads it.
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: 3 at baseY, 5 raised, 0 past sizeY (hidden)
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    u16 counter;                        // Mechanism_CountRiseInit: 0, or sizeY when mode != 0
-    s16 unk8;
-    s16 unkA;
-    s16 mode;                           // Mechanism_CountRiseInit: 0 starts at baseY (state 3), else hidden (state 0)
-    s16 entry1;                         // first linked entry; its count raises the box
-    s16 entry2;                         // second linked entry
-    s16 loopSE;                         // looped SE 0x7F handle, -1 = none
-} CountRiseMech;
-
 extern VECTOR D_800EC2C4_playerPosX;
 extern RCCar D_800F5AE0_rcCar;
 extern Monkey D_800E55C0_monkeys[];
 
 s32 RoomObj_PlaySurfaceSE_8008EBC4(RoomObj *obj);
 s32 Mechanism_ActorInBox_8008EC38(void *bounds, s16 unused, s16 *extent);
-int Mechanism_PointInBox_8008ED50(Position *position, RoomObj *bounds, int unused, short *extent);
+int Mechanism_PointInBox_8008ED50(Vec3i *position, RoomObj *bounds, int unused, short *extent);
 s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode);
-s32 SwingDoor_SetModelAngle_8008F3E8(SwingDoorMech *e, s32 modelIdx);
+s32 SwingDoor_SetModelAngle_8008F3E8(Mechanism *e, s32 modelIdx);
 s32 SlideDoor_Move_8008FBB0(RoomObj *obj, s16 dir, s16 step);
 extern s32 RoomObj_SurfaceSoundId_8005BBB8(s32);
 extern s32 Sound_PlaySE_800878D0(s32 id);
-extern void Sound_PlaySEAt_80087AF8(s32, SoundPos *);
+extern void Sound_PlaySEAt_80087AF8(s32, Vec3u *);
 extern int abs(int);
 extern void RotMatrixZYX(Vec3s *, s32);
 extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
@@ -77,6 +37,8 @@ extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, 
 
 // ---- Swing door ----------------------------------------------------------
 
+// Mechanism fields as SwingDoor_Init_8008E6A0, SwingDoor_Update_8008E9EC and SwingDoor_SetModelAngle_8008F3E8 use them:
+//   unk6 (angle): swing angle, 0 .. 0x400
 s32 SwingDoor_Init_8008E6A0(Mechanism *e) {
     RoomObj *obj;
 
@@ -158,7 +120,7 @@ s32 SwingDoor_Init_8008E6A0(Mechanism *e) {
             obj->flags |= 0x8000;
             e->state = 0;
             e->unk6 = 0x400;
-            SwingDoor_SetModelAngle_8008F3E8((SwingDoorMech *)e, obj->model);
+            SwingDoor_SetModelAngle_8008F3E8(e, obj->model);
         } else {
             e->state = 3;
             e->unk6 = 0;
@@ -170,7 +132,7 @@ s32 SwingDoor_Init_8008E6A0(Mechanism *e) {
         SwingDoor_RotateBox_8008EDDC(obj, e->unk8, 2);
         e->state = 1;
         e->unk6 = 0x400;
-        SwingDoor_SetModelAngle_8008F3E8((SwingDoorMech *)e, obj->model);
+        SwingDoor_SetModelAngle_8008F3E8(e, obj->model);
     }
 
     return 0;
@@ -189,7 +151,7 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
         }
         break;
     case 5:
-        SwingDoor_SetModelAngle_8008F3E8((SwingDoorMech *)e, obj->model);
+        SwingDoor_SetModelAngle_8008F3E8(e, obj->model);
         e->unk6 += 0x20;
         if (e->unk6 == 0xC0) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
@@ -212,7 +174,7 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
         }
         break;
     case 2:
-        SwingDoor_SetModelAngle_8008F3E8((SwingDoorMech *)e, obj->model);
+        SwingDoor_SetModelAngle_8008F3E8(e, obj->model);
         e->unk6 -= 0x20;
         if (e->unk6 == 0x340) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
@@ -247,7 +209,7 @@ s32 RoomObj_PlaySurfaceSE_8008EBC4(RoomObj *obj) {
         if (D_800EC410_game.freezeFlags & 1) {
             Sound_PlaySE_800878D0(se);
         } else {
-            Sound_PlaySEAt_80087AF8(se, (SoundPos *)obj);
+            Sound_PlaySEAt_80087AF8(se, (Vec3u *)obj);
         }
     }
 
@@ -257,19 +219,19 @@ s32 RoomObj_PlaySurfaceSE_8008EBC4(RoomObj *obj) {
 s32 Mechanism_ActorInBox_8008EC38(void *bounds, s16 unused, s16 *extent) {
     s32 i;
 
-    if (Mechanism_PointInBox_8008ED50((Position *)&D_800EC2C4_playerPosX, bounds, unused, extent) != 0) {
+    if (Mechanism_PointInBox_8008ED50((Vec3i *)&D_800EC2C4_playerPosX, bounds, unused, extent) != 0) {
         return 1;
     }
 
     if (D_800F5AE0_rcCar.active != 0) {
-        if (Mechanism_PointInBox_8008ED50((Position *)&D_800F5AE0_rcCar.posX, bounds, unused, extent) != 0) {
+        if (Mechanism_PointInBox_8008ED50((Vec3i *)&D_800F5AE0_rcCar.posX, bounds, unused, extent) != 0) {
             return 1;
         }
     }
 
     for (i = 0; i < 8; i++) {
         if (D_800E55C0_monkeys[i].state == 4) {
-            if (Mechanism_PointInBox_8008ED50((Position *)&D_800E55C0_monkeys[i].posX, bounds, unused, extent) != 0) {
+            if (Mechanism_PointInBox_8008ED50((Vec3i *)&D_800E55C0_monkeys[i].posX, bounds, unused, extent) != 0) {
                 return 1;
             }
         }
@@ -278,7 +240,7 @@ s32 Mechanism_ActorInBox_8008EC38(void *bounds, s16 unused, s16 *extent) {
     return 0;
 }
 
-int Mechanism_PointInBox_8008ED50(Position *position, RoomObj *bounds, int unused, short *extent)
+int Mechanism_PointInBox_8008ED50(Vec3i *position, RoomObj *bounds, int unused, short *extent)
 {
     if (extent[1] > abs(position->z - bounds->baseZ)) {
         if (extent[0] > abs(position->x - bounds->baseX)) {
@@ -512,7 +474,7 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
 }
 
 // Turns the model by angle: about y for types 1/0x65, about x or z for types 3/0x14. Its only callers are SwingDoor_Init_8008E6A0 and SwingDoor_Update_8008E9EC.
-s32 SwingDoor_SetModelAngle_8008F3E8(SwingDoorMech *e, s32 modelIdx) {
+s32 SwingDoor_SetModelAngle_8008F3E8(Mechanism *e, s32 modelIdx) {
     Vec3s rot;
     s32 kind;
     s32 val;
@@ -530,9 +492,9 @@ s32 SwingDoor_SetModelAngle_8008F3E8(SwingDoorMech *e, s32 modelIdx) {
         rot.x = 0;
 
         if (e->unk8 & 1) {
-            val = e->angle;
+            val = (u16)e->unk6;
         } else {
-            val = -(s16) e->angle;
+            val = -e->unk6;
         }
 
         rot.y = val;
@@ -544,9 +506,9 @@ s32 SwingDoor_SetModelAngle_8008F3E8(SwingDoorMech *e, s32 modelIdx) {
             rot.y = 0;
 
             if (e->unk8 == 0x3C) {
-                val = e->angle;
+                val = (u16)e->unk6;
             } else {
-                val = -(s16) e->angle;
+                val = -e->unk6;
             }
 
             rot.x = val;
@@ -555,9 +517,9 @@ s32 SwingDoor_SetModelAngle_8008F3E8(SwingDoorMech *e, s32 modelIdx) {
             rot.y = 0;
 
             if (e->unk8 == 0x3D) {
-                val = -(s16) e->angle;
+                val = -e->unk6;
             } else {
-                val = e->angle;
+                val = (u16)e->unk6;
             }
 
             rot.z = val;
@@ -572,7 +534,14 @@ s32 SwingDoor_SetModelAngle_8008F3E8(SwingDoorMech *e, s32 modelIdx) {
 }
 
 // Mechanism init paired with Mechanism_CountRiseUpdate_8008F61C (bns 037800/042800/044800): records the base position, sets both linked entries' unk6 to sizeY, state 3 or 0 by mode, clears the sound handle.
-int Mechanism_CountRiseInit_8008F548(CountRiseMech *task)
+// Mechanism fields as Mechanism_CountRiseInit_8008F548 and Mechanism_CountRiseUpdate_8008F61C use them:
+//   state: 3 at baseY, 5 raised, 0 past sizeY (hidden)
+//   unk6 (counter): Mechanism_CountRiseInit: 0, or sizeY when mode != 0
+//   unkC (mode): Mechanism_CountRiseInit: 0 starts at baseY (state 3), else hidden (state 0)
+//   unkE (entry1): first linked entry; its count raises the box
+//   unk10 (entry2): second linked entry
+//   unk12 (loopSE): looped SE 0x7F handle, -1 = none
+int Mechanism_CountRiseInit_8008F548(Mechanism *task)
 {
     RoomObj *object = &D_800EC410_game.roomObjs[task->roomObj];
     short x = object->x;
@@ -582,30 +551,30 @@ int Mechanism_CountRiseInit_8008F548(CountRiseMech *task)
     object->baseY = y;
     object->baseZ = z;
 
-    if (task->entry1 >= 0) {
-        Mechanism *entry = &D_800EC410_game.mechanisms[task->entry1];
+    if (task->unkE >= 0) {
+        Mechanism *entry = &D_800EC410_game.mechanisms[task->unkE];
         entry->unk6 = object->sizeY;
     }
 
-    if (task->entry2 >= 0) {
-        Mechanism *entry = &D_800EC410_game.mechanisms[task->entry2];
+    if (task->unk10 >= 0) {
+        Mechanism *entry = &D_800EC410_game.mechanisms[task->unk10];
         entry->unk6 = object->sizeY;
     }
 
-    if (task->mode == 0) {
+    if (task->unkC == 0) {
         task->state = 3;
-        task->counter = 0;
+        task->unk6 = 0;
     } else {
         task->state = 0;
-        task->counter = object->sizeY;
+        task->unk6 = object->sizeY;
     }
 
-    task->loopSE = -1;
+    task->unk12 = -1;
     return 0;
 }
 
 // Mechanism update: raises the box and model to baseY - (sum of the two linked entries' count), loop SE 0x7F while the sum is > 0 and the surface SE (RoomObj_SurfaceSoundId_8005BBB8) when it returns to 0; hides the model once the sum passes sizeY.
-s32 Mechanism_CountRiseUpdate_8008F61C(CountRiseMech *entry) {
+s32 Mechanism_CountRiseUpdate_8008F61C(Mechanism *entry) {
     RoomObj *obj;
     Mechanism *e;
     s32 idx0;
@@ -618,13 +587,13 @@ s32 Mechanism_CountRiseUpdate_8008F61C(CountRiseMech *entry) {
 
     sum = 0;
     obj = &D_800EC410_game.roomObjs[entry->roomObj];
-    idx0 = entry->entry1;
+    idx0 = entry->unkE;
     if (idx0 >= 0) {
         e = &D_800EC410_game.mechanisms[idx0];
         sum = e->unk16;
     }
 
-    idx1 = entry->entry2;
+    idx1 = entry->unk10;
     if (idx1 >= 0) {
         e = &D_800EC410_game.mechanisms[idx1];
         sum += e->unk16;
@@ -641,7 +610,7 @@ s32 Mechanism_CountRiseUpdate_8008F61C(CountRiseMech *entry) {
         if (entry->state == 5) {
             sfx = RoomObj_SurfaceSoundId_8005BBB8(obj->surface);
             if (sfx >= 0) {
-                Sound_PlaySEAt_80087AF8(sfx, (SoundPos *)obj);
+                Sound_PlaySEAt_80087AF8(sfx, (Vec3u *)obj);
             }
         }
 
@@ -656,15 +625,15 @@ s32 Mechanism_CountRiseUpdate_8008F61C(CountRiseMech *entry) {
     }
 
     if (sum > 0) {
-        if (entry->loopSE < 0) {
-            entry->loopSE = Sound_PlayLooped_800879B8(1, 0x7F);
+        if (entry->unk12 < 0) {
+            entry->unk12 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, entry->loopSE, 0x1800, &obj->baseX);
+            Sound_SetSEPosVolume_80087C0C(0x7F, entry->unk12, 0x1800, &obj->baseX);
         }
     } else {
-        if (entry->loopSE >= 0) {
-            Sound_StopSE_80088144(0x7F, entry->loopSE);
-            entry->loopSE = -1;
+        if (entry->unk12 >= 0) {
+            Sound_StopSE_80088144(0x7F, entry->unk12);
+            entry->unk12 = -1;
         }
     }
 

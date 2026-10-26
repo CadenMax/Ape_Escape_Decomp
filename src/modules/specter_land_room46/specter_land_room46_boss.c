@@ -17,6 +17,10 @@
 #include "inline_n.h"
 #include "ottag.h"
 #include "libgpu.h"
+#include "collision.h"
+#include "debris.h"
+#include "effect.h"
+#include "roommodel.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -39,25 +43,13 @@ typedef struct AnimEntry {
     s32 animOfs;                        // .ZED offset of this entry's animation block (u16 count, then {start, end})
 } AnimEntry;
 
-typedef struct AnimFile {
-    u8 pad00[0x8]; // 0x00
-    s32 spawnsOfs;                      // .ZED header: file offset of the spawn entries
-} AnimFile;
-
 typedef struct AnimObj {
     u8 pad00[0x18]; // 0x00
     void *animData;                     // animation data past the {start, end} table
 } AnimObj;
 
-typedef struct Model {
-    u8 pad0[8];
-    u16 colourCount;                    // colours lit by the GTE loop
-    u16 unkA;
-    u32 colours[1];                     // the model's colours (header + 0xC)
-} Model;
-
 typedef struct Actor {
-    Model *model;                       // model header
+    ModelHdr *model;                       // model header
     s32 unk4;
     s32 prims;                          // polygon packets for Model_EmitPrims_800180D8
 } Actor;
@@ -83,61 +75,12 @@ typedef struct {
     SVECTOR dir;                        // facing
 } DrawModelActor;
 
-typedef struct {
-    u8 data[0x4078];
-} Buffer;
-
-typedef struct Obj {
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 unk0C;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s16 radius;                         // CollisionShape.radius
-    s16 unk22;
-    s16 unk24;
-    s16 flags;                          // CollisionShape.flags
-} Obj;
-
 typedef struct Holder {
-    Obj *obj;
+    CollisionShape *obj;
     s16 x;
     s16 y;
     s16 z;
 } Holder;
-
-typedef struct {
-    u16 x;
-    u16 y;
-    u16 z;
-} Pos;
-
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 c1;
-    u32 xy1;
-    u32 c2;
-    u32 xy2;
-} PolyG3;
-
-typedef struct {
-    SVECTOR v[3];
-    u8 pad[8];
-} Tri;
-
-typedef struct {
-    MATRIX m;
-    MATRIX base;
-    SVECTOR rot;
-    Tri tri[4];
-    u32 sxy[3];
-    s32 otz;
-} Room46BossDebrisUpdateScratch;
 
 typedef struct Unk8013E034 {
     u8 unk00[0x70];
@@ -145,13 +88,6 @@ typedef struct Unk8013E034 {
     u8 unk71[0xC];
     u8 unk7D;
 } Unk8013E034;
-
-typedef struct {
-    s32 vx;                             // x scale (VECTOR for ScaleMatrix in SpecterLand_DrawModel)
-    s32 vy;                             // y scale (VECTOR for ScaleMatrix in SpecterLand_DrawModel)
-    s32 vz;                             // z scale (VECTOR for ScaleMatrix in SpecterLand_DrawModel)
-    s32 unkC;
-} Struct16;
 
 typedef struct {
     SVECTOR eyeTarget;                  // camera eye target (Camera_EaseEye_80047484 reads scratchpad 0x00)
@@ -162,11 +98,6 @@ typedef struct {
 typedef struct {
     s32 w[4];
 } Tbl;
-
-typedef struct {
-    u8 pad[0x24];
-    s16 unk24;
-} Hit;
 
 typedef struct {
     u8 pad[4];
@@ -192,7 +123,7 @@ extern s16 D_800E6A7E_zako0Status;
 extern u8 D_800AF920_bossOff;
 extern Room46BossSeeker D_80141D20_seekers[];
 extern Room46BossFlungDriver D_801421C0_flungDriver;
-extern Struct16 D_80141384_flungDriverScale;
+extern VECTOR D_80141384_flungDriverScale;
 extern u8 D_80141881_bossState;
 extern s32 D_80141870_glowPhase;
 extern u8 D_80141860_bossScale[];
@@ -211,12 +142,8 @@ extern u8 D_80141708_chargeStartRing[];
 extern u8 D_80141660_jetRing[];
 extern u8 D_80141858_jetTexture[];
 extern u8 D_801416B4_crashRing[];
-// A ring template (0x54 bytes; Effect_SpawnRings_800702E4).
-typedef struct {
-    u8 pad[0x54];
-} RingTemplate;
 
-extern RingTemplate D_80141804_deathRings[];
+extern RingEffect D_80141804_deathRings[];
 extern u8 D_8014175C_hitRing[];
 
 extern void Model_BindAuto_80015BC0(AnimObj *, void *);
@@ -228,7 +155,7 @@ extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, void *);
 extern void Model_PoseBones_800157A0(DrawModelActor *, s32);
 extern void Model_ProjectVerts_80016A80(DrawModelActor *);
-extern Obj *Collision_AllocShape_80072280(void);
+extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
@@ -261,7 +188,7 @@ extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixY(s32, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern Hit *Collision_GetShape_800721D0(s32);
+extern CollisionShape *Collision_GetShape_800721D0(s32);
 extern s32 Collision_GetType_80072214(s32);
 
 void SpecterLand_Room46Boss_SeekersInit_8013E14C(void);
@@ -272,15 +199,8 @@ void SpecterLand_Room46Boss_MissilesInit_8013F544(void);
 
 // ---- Models and hit spheres -----------------------------------------------
 
-// A packet cursor: one packet after another, of several kinds.
-typedef union {
-    u8 *b;
-    DR_TPAGE *tpage;
-    PolyG3 *polyG3;
-} PacketCursor;
-
 void SpecterLand_BindModel_8013D440(s32 idx, AnimObj *obj, Room46BossAnimRange **anims) {
-    AnimFile *file;
+    ZedHeader *file;
     AnimEntry *table;
     ZakoAnimBlock *ptr;
     void *next;
@@ -295,6 +215,9 @@ void SpecterLand_BindModel_8013D440(s32 idx, AnimObj *obj, Room46BossAnimRange *
 }
 
 // Lights the model vertex colours with the GTE at full (tint 0) or half intensity plus the tint, then emits the prims.
+// ModelHdr fields as SpecterLand_EmitModelTinted_8013D4E0 uses them:
+//   colourCount: colours lit by the GTE loop
+//   colours: the model's colours (header + 0xC)
 void SpecterLand_EmitModelTinted_8013D4E0(s32 *ot, s32 *verts, Actor *actor, s32 tint) {
     Scratch *sp = (Scratch *)0x1F800000;
     s32 temp = actor->prims;
@@ -380,7 +303,7 @@ void SpecterLand_AddHitSphereEx_8013D77C(Holder *h, s32 owner, s32 radius, s16 a
         h->obj->y = h->y;
         h->obj->z = h->z;
         h->obj->radius = radius;
-        h->obj->unk24 = attack | 1;
+        h->obj->attack = attack | 1;
         h->obj->flags = collFlags;
         Collision_Set_80071EA4(7, h->obj, (void *)owner);
     }
@@ -400,7 +323,7 @@ void SpecterLand_Room46Boss_DebrisClear_8013D8BC(void) {
     }
 }
 
-void SpecterLand_Room46Boss_DebrisBurst_8013D8E4(Pos *pos) {
+void SpecterLand_Room46Boss_DebrisBurst_8013D8E4(Vec3u *pos) {
     s32 i;
     Room46BossDebris *p;
     u16 x;
@@ -424,9 +347,9 @@ void SpecterLand_Room46Boss_DebrisBurst_8013D8E4(Pos *pos) {
 }
 
 void SpecterLand_Room46Boss_DebrisUpdate_8013DA4C(void) {
-    Room46BossDebrisUpdateScratch *sp = (Room46BossDebrisUpdateScratch *)0x1F800000;
+    DebrisScratch *sp = (DebrisScratch *)0x1F800000;
     Room46BossDebris *p;
-    PacketCursor prim;
+    DebrisPacket prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -512,7 +435,7 @@ void SpecterLand_Room46Boss_DebrisUpdate_8013DA4C(void) {
     setlen(prim.polyG3, 1);
     prim.tpage->code[0] = 0xE1000200;
     addPrim(ot, prim.polyG3);
-    prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+    prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
     D_800EC410_game.prim = prim.polyG3;
 }
 
@@ -934,7 +857,7 @@ void SpecterLand_Room46Boss_FlungDriverLaunch_8013EC94(s16 x, s16 y, s16 z) {
 }
 
 void SpecterLand_Room46Boss_FlungDriverUpdate_8013ECD4(void) {
-    Struct16 scale;
+    VECTOR scale;
     SVECTOR fxPos;
     SVECTOR pos;
     s32 angle;
@@ -1304,7 +1227,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
     MATRIX mA0;
     Room46BossBody *o;
     Room46BossWeakPoint *q;
-    Hit *h;
+    CollisionShape *h;
     s32 i;
     s32 t;
     s32 k;
@@ -1548,7 +1471,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             v60.vx = o->posX;
             v60.vy = o->posY - 0x80;
             v60.vz = o->posZ + 0x200;
-            SpecterLand_Room46Boss_DebrisBurst_8013D8E4((Pos *)&v60);
+            SpecterLand_Room46Boss_DebrisBurst_8013D8E4((Vec3u *)&v60);
             Effect_SpawnRings_800702E4(&v60, D_801416B4_crashRing, 1, 0, &o->dir);
             { s32 i;
 
@@ -1799,7 +1722,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
                 Effect_SpawnFrom_8006974C(0xCF, &v90, D_80141640_effectScripts, 0);
             }
 
-            SpecterLand_Room46Boss_DebrisBurst_8013D8E4((Pos *)&v90);
+            SpecterLand_Room46Boss_DebrisBurst_8013D8E4((Vec3u *)&v90);
             Effect_SpawnGlow_8006EDD8(&v90, 0, 0x800, 5);
             Effect_SpawnGlow_8006EDD8(&v90, 0, 0x52C, 8);
             Effect_SpawnRings_800702E4(&v90, D_80141804_deathRings, 3, 0, 0);
@@ -1891,14 +1814,14 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
         q = &D_801422F8_weakPoint;
         if ((q->contact >> 28) == 0xB && o->weakHitCooldown == 0) {
             {
-            Hit *hh;
+            CollisionShape *hh;
             hh = Collision_GetShape_800721D0((u16)o->contact & 0xFFF);
             v88.vx = q->posX;
             v88.vy = q->posY - 0x80;
             v88.vz = q->posZ - 0x80;
 
-            if ((D_80141880_bossCtl.state == 0xE || D_80141880_bossCtl.state == 0x10) && (hh->unk24 & 0xFF00) != 0xD00 && (hh->unk24 & 0xFF00) != 0xF00) {
-                SpecterLand_Room46Boss_DebrisBurst_8013D8E4((Pos *)&v88);
+            if ((D_80141880_bossCtl.state == 0xE || D_80141880_bossCtl.state == 0x10) && (hh->attack & 0xFF00) != 0xD00 && (hh->attack & 0xFF00) != 0xF00) {
+                SpecterLand_Room46Boss_DebrisBurst_8013D8E4((Vec3u *)&v88);
                 Camera_Shake_80048A20(0);
                 Effect_Spawn_80069918(0x102, &v88);
                 Effect_SpawnGlow_8006EDD8(&v88, 0, 0x300, 0);
@@ -1942,7 +1865,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             v90.vz = o->posZ;
             Effect_SpawnRings_800702E4(&v90, D_8014175C_hitRing, 1, 0, 0);
 
-            if ((h->unk24 & 0xFF00) != 0xD00 && (h->unk24 & 0xFF00) != 0xE00 && (h->unk24 & 0xFF00) != 0xF00 && k != 2) {
+            if ((h->attack & 0xFF00) != 0xD00 && (h->attack & 0xFF00) != 0xE00 && (h->attack & 0xFF00) != 0xF00 && k != 2) {
                 v98.vy = 0;
                 v98.vx = D_800EC2A0_player.posX - o->posX;
                 v98.vz = D_800EC2A0_player.posZ - o->posZ;

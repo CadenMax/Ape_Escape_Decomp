@@ -7,10 +7,6 @@ typedef struct {
 } Pad8;
 
 typedef struct {
-    s16 x, y;
-} DVec;
-
-typedef struct {
     u32 a, b, c;
 } Spr;
 
@@ -137,7 +133,7 @@ extern void DrawPrim(void *);
 extern void SetDispMask(s32);
 extern void SetDrawEnv(void *, DRAWENV *);
 extern void SetDrawArea(void *, RECT *);
-extern void SetDrawOffset(void *, DVec *);
+extern void SetDrawOffset(void *, Vec2s *);
 extern void Boxing_ResetRecords_801139A4(void);
 extern s32 strncmp(void *, void *, s32);
 extern void strncpy(void *, void *, s32);
@@ -187,7 +183,7 @@ static inline void setbank(s16 i, s16 v) {
 s32 Boxing_Main_80113A6C(void) {
     Spr s[3];
     RECT r;
-    DVec v;
+    Vec2s v;
     s16 i;
     s32 *p;
     s32 *p1;

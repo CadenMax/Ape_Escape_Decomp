@@ -1,20 +1,11 @@
 #include "ctx.h"
-
-typedef struct Block {
-    struct Block *next;
-    s32 size;
-} Block;
+#include "minigame_heap.h"
 
 extern Block *D_80135E0C_heapHead;
 extern u8 *D_80135E10_heapEnd;
 extern Block **D_80135E14_heapHeadPtr;
-typedef struct {
-    s16 flag;
-    s16 pad[5];
-} Panic;
 
 extern Panic D_801FFFFF_heapPanic;
-#define HEAP_PANIC() (D_801FFFFF_heapPanic.flag = 0)
 
 void Boxing_InitHeap_80111D90(void) {
     Block *b = (Block *)0x80172000;

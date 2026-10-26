@@ -28,21 +28,6 @@ typedef struct MechanismHandler {
     MechanismGroup *grp;                // the group, set at room start (0 = run once with no entry)
 } MechanismHandler;
 
-// The Game fields above +0x8000, read through D_800F4410_gameHi (= D_800EC410_game + 0x8000).
-typedef struct {
-    u8 pad0[0x12E];
-    u16 room;                           // Game.room
-    u8 pad130[0xF8];
-    Mechanism *mechanisms;              // Game.mechanisms
-} GameHi;
-
-// What Mechanism_GetInfo_8005B7DC reports.
-typedef struct {
-    u16 type;                           // the entry's type
-    u16 state;                          // the entry's state
-    u16 roomObj;                        // the entry's room object
-} MechanismInfo;
-
 extern MechanismSave D_800B90F0_mechanismSaves[64];
 extern s16 D_800AFB00_slideZFlag;
 extern s16 D_800AFB02_barrierFlag;
@@ -396,7 +381,11 @@ s32 Mechanisms_UpdateRoom_8005B6AC(void) {
     return 0;
 }
 
-s32 Mechanism_GetInfo_8005B7DC(s16 idx, MechanismInfo *out) {
+// Mechanism fields as Mechanism_GetInfo_8005B7DC uses them:
+//   type: the entry's type
+//   state: the entry's state
+//   roomObj: the entry's room object
+s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out) {
     s32 i;
     s32 total;
 

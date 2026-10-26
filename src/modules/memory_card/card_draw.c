@@ -27,21 +27,9 @@ typedef struct Entry {
     u8 data[0x20];
 } Entry;
 
-typedef struct Entry2 {
-    s16 x;
-    s16 y;
-    u8 data[0x20];
-} Entry2;
-
 typedef struct Sub {
     u8 unk0[0x24];
 } Sub;
-
-typedef struct {
-    s16 x;                              // row x (CardMenu_DrawText_80136000 x; -1 centres)
-    s16 y;                              // row y (CardMenu_DrawText_80136000 y)
-    u8 text[32];                        // row text in the module glyph encoding
-} DrawYesNoThing;
 
 typedef struct Data {
     u8 pad[0x24];
@@ -56,47 +44,29 @@ typedef struct SlotName {
     u8 name[0x7A0];
 } SlotName;
 
-typedef struct Item {
-    s16 x;
-    s16 y;
-    u8 data[0x20];
-} Item;
-
 typedef struct {
     u8 data[0x20];
     s16 nx;
     s16 ny;
 } Buf;
 
-typedef struct {
-    s16 x;
-    s16 y;
-    u8 data[0x20];
-} Ent;
-
-typedef struct {
-    s16 x;                              // row x (CardMenu_DrawText_80136000 x; -1 centres)
-    s16 y;                              // row y (CardMenu_DrawText_80136000 y)
-    u8 text[0x20];                      // row text in the module glyph encoding
-} Unk80141;
-
 extern u8 D_801414AC_menuTitles[];
 extern u8 D_80141518_pocketSubtitle[];
 extern u8 D_80141560_cardSubtitle[];
 extern u8 D_80141584_monkeyBookSubtitle[];
 extern u8 D_801415A8_actionLabels[];
-extern Entry2 D_801415A4_actionPos[];
+extern Entry D_801415A4_actionPos[];
 extern u8 D_80141830_defaultName[];
 extern Sub D_80141734_nameEntryLabels[];
 extern char D_80141854_pocketMenuItems[];
 extern Data D_8014192C_pocketButtonLabels[];
-extern Item D_801404A0_messages[];
+extern Entry D_801404A0_messages[];
 extern TextRange D_80141970_stateMessages[];
 extern s16 D_8013AF7E_state;
 extern SlotName D_800E1AD8_cardSlotNames[];
 extern u8 D_80141464_yesNoLabels[];
 extern Buf D_80141680_buttonHelp[];
-extern Unk80141 D_801416E8_emptySlotLabels[2];
+extern Elem D_801416E8_emptySlotLabels[2];
 
 extern void CardMenu_DrawText_80136000(void *str, s32 x, s32 y, s32 clutY);
 extern s32 CardMenu_TextWidth_80136120(u8 *str);
@@ -211,10 +181,10 @@ int CardMenu_PocketDrawMenu_8013FE14(int selected, short *enabled)
 
 s32 CardMenu_PocketDrawButtonLabels_8013FED0(void) {
     Data *d;
-    DrawYesNoThing *p;
+    Elem *p;
 
     d = D_8014192C_pocketButtonLabels;
-    p = (DrawYesNoThing *)((u8 *)d - offsetof(DrawYesNoThing, text));
+    p = (Elem *)((u8 *)d - offsetof(Elem, text));
     CardMenu_DrawText_80136000(&d[0], p[0].x, p[0].y, 0);
     CardMenu_DrawText_80136000(&d[1], p[1].x, p[1].y, 0);
     return 0;
@@ -241,10 +211,10 @@ s32 CardMenu_DrawChecking_8013FF2C(s32 fileScreen) {
 
 s32 CardMenu_DrawYesNo_8014001C(s32 sel) {
     u8 *base;
-    DrawYesNoThing *p;
+    Elem *p;
 
     base = D_80141464_yesNoLabels;
-    p = (DrawYesNoThing *)(base - offsetof(DrawYesNoThing, text));
+    p = (Elem *)(base - offsetof(Elem, text));
     CardMenu_DrawText_80136000(base, p[0].x, p[0].y, sel == 0);
     CardMenu_DrawText_80136000(p[1].text, p[1].x, p[1].y, sel);
     Pause_DrawCursor_800821B0(0xC0, p[0].y + sel * 20, 0x4C);
@@ -253,10 +223,10 @@ s32 CardMenu_DrawYesNo_8014001C(s32 sel) {
 
 s32 CardMenu_DrawButtonHelp_801400A4(s32 choosingSlot) {
     Buf *b;
-    Ent *e;
+    Entry *e;
 
     b = D_80141680_buttonHelp;
-    e = (Ent *)((u8 *)b - offsetof(Ent, data));
+    e = (Entry *)((u8 *)b - offsetof(Entry, data));
     CardMenu_DrawText_80136000(&b[0], e[0].x, e[0].y, 0);
 
     if (choosingSlot == 1) {

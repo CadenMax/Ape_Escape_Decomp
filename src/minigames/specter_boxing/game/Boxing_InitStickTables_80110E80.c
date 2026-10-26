@@ -1,16 +1,11 @@
 #include "ctx.h"
 #include "mini2_inline.h"
 
-typedef struct {
-    s16 x;
-    s16 y;
-} P;
-
 extern s16 D_80135E08_deadzoneInner;
 extern s16 D_80135E0A_stickRange;
 extern s16 D_8012E354_sinTable[];
 extern s32 D_80169030_deadzoneScale[];
-extern P D_80169238_deadzoneRing[];
+extern Vec2s D_80169238_deadzoneRing[];
 
 void Boxing_InitStickTables_80110E80(s16 a, s16 b) {
     s16 i;

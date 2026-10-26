@@ -21,41 +21,6 @@
 #include "rccar.h"
 #include "sound.h"
 
-// A RoomObj (include/roomobj.h) as RoomObjs_Init_80088750 reads it (positions unsigned, kind as its low byte).
-typedef struct RoomObjU {
-    u16 x;                              // RoomObj.x (include/roomobj.h:14)
-    u16 y;                              // RoomObj.y (include/roomobj.h:15)
-    u16 z;                              // RoomObj.z (include/roomobj.h:16)
-    s16 pad6[3];
-    s16 phase;                          // RoomObj.phase (include/roomobj.h:20)
-    s16 model;                          // RoomObj.model (include/roomobj.h:27)
-    s16 shape;                          // RoomObj.shape (include/roomobj.h:28)
-    u8 kind;                            // RoomObj.kind (u8 here: the low byte) (include/roomobj.h:29)
-    u8 unk13;
-    s16 unk14[2];
-    u16 flags;                          // RoomObj.flags (include/roomobj.h:32)
-    s16 radius;                         // RoomObj.radius (include/roomobj.h:33)
-    s16 unk1C;
-    s16 contact;                        // RoomObj.contact (include/roomobj.h:42)
-    s16 areaMask;                       // RoomObj.areaMask (include/roomobj.h:43)
-    s16 pad22[4];
-    s16 unk2A;
-    s16 unk2C;
-    s16 unk2E;
-    s16 link;                           // RoomObj.link (include/roomobj.h:61)
-    s16 unk32;
-    s16 unk34;
-    s16 unk36;
-} RoomObjU;
-
-// The Game block (include/game.h) from +0x8000, as RoomObjs_Init_80088750 reaches it: the room objects and their count.
-typedef struct {
-    u8 pad[0x214];
-    RoomObjU *roomObjs;                 // Game.roomObjs (game.h:156)
-    u8 pad8218[0x28C - 0x218];
-    s16 roomObjCount;                   // Game.roomObjCount (game.h:185)
-} GameHiObjs;
-
 // The ground hit record at 0x1F8003F0 (Ground_GetHeight_80043420 fills it), as RoomObjKind00_Fall reads it.
 typedef struct GroundHitS {
     s16 unk0;
@@ -64,57 +29,6 @@ typedef struct GroundHitS {
     s16 unk6;
     s16 unk8;
 } GroundHitS;
-
-// A position or move as three s16.
-typedef struct Vec3s16 {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s16;
-
-// A path node, Game.pathNodes[i].
-typedef struct PathNode {
-    s16 x;                              // node position x
-    s16 y;                              // node position y
-    s16 z;                              // node position z
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 duration;                       // segment length in units of 2 frames: kind 2 lerps toward this node over duration * 2 frames; a node reached with duration <= 0 is passed at once (base set to it, target = its next)
-    s16 next;                           // index of the next path node
-} PathNode;
-
-// A RoomObj (include/roomobj.h) as RoomObjKind08_PathStep_80089E4C reads it (x unsigned, shape and kind as low bytes, the rest signed).
-typedef struct PathStepObj {
-    u16 x;                              // RoomObj.x (include/roomobj.h:14)
-    s16 y;                              // RoomObj.y (include/roomobj.h:15)
-    s16 z;                              // RoomObj.z (include/roomobj.h:16)
-    s16 sizeX;                          // RoomObj.sizeX (include/roomobj.h:17)
-    s16 sizeY;                          // RoomObj.sizeY (include/roomobj.h:18)
-    s16 sizeZ;                          // RoomObj.sizeZ (include/roomobj.h:19)
-    s16 phase;                          // RoomObj.phase (include/roomobj.h:20)
-    s16 model;                          // RoomObj.model (include/roomobj.h:27)
-    u8 shape;                           // RoomObj.shape (u8 here: the low byte) (include/roomobj.h:28)
-    u8 pad11;
-    u8 kind;                            // RoomObj.kind (u8 here: the low byte) (include/roomobj.h:29)
-    u8 pad13;
-    s16 colFlags;                       // RoomObj.colFlags (include/roomobj.h:30)
-    s16 surface;                        // RoomObj.surface (include/roomobj.h:31)
-    s16 flags;                          // RoomObj.flags (include/roomobj.h:32)
-    s16 radius;                         // RoomObj.radius (include/roomobj.h:33)
-    s16 unk1C;
-    s16 contact;                        // RoomObj.contact (include/roomobj.h:42)
-    s16 areaMask;                       // RoomObj.areaMask (include/roomobj.h:43)
-    s16 unk22;
-    s16 baseX;                          // RoomObj.baseX (include/roomobj.h:49)
-    s16 baseY;                          // RoomObj.baseY (include/roomobj.h:50)
-    s16 baseZ;                          // RoomObj.baseZ (include/roomobj.h:51)
-    s16 unk2A;
-    s16 unk2C;
-    s16 unk2E;
-    s16 link;                           // RoomObj.link (include/roomobj.h:61)
-    s16 unk32;
-} PathStepObj;
 
 // The ground hit record at 0x1F8003F0, as RoomObj_ProbeGround_8008B484 reads it (shape unsigned).
 typedef struct {
@@ -125,49 +39,16 @@ typedef struct {
     u16 unk8;
 } GroundHitU;
 
-// A link node, Game.links[i].
-typedef struct {
-    s16 type;                           // link node type: 3 = trigger letter (RoomObj_LinkTrigger), 5 = path switch
-    s16 letter;                         // letter code: RoomObj_LinkTrigger_8008BA60 switches on 'A' (no-op), 'M', 'T', 'C', 'S', 'Z'; type 5 tests 'P' (0x50)
-    s16 unk4;
-    s16 unk6;
-    u16 unk8;
-    u16 unkA;
-    s16 unkC;
-    s16 next;                           // index of the next link node, < 0 = end of chain
-} LinkNode;
-
-// A link node as RoomObj_LinkTrigger_8008BA60 reads it (all signed).
-typedef struct {
-    s16 type;                           // link node type: 3 = trigger letter (RoomObj_LinkTrigger), 5 = path switch
-    s16 letter;                         // letter code: RoomObj_LinkTrigger_8008BA60 switches on 'A' (no-op), 'M', 'T', 'C', 'S', 'Z'; type 5 tests 'P' (0x50)
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 next;                           // index of the next link node, < 0 = end of chain
-} LinkNodeS;
-
-// The Game block (include/game.h) from +0x8000 (D_800F4410_gameHi) as RoomObj_RunLinks_8008B8D8 reads it.
-typedef struct {
-    u8 pad0[0x214];
-    RoomObj *roomObjs;                  // Game.roomObjs (game.h:156)
-    u8 pad218[4];
-    PathNode *pathNodes;                // Game.pathNodes (game.h:158)
-    LinkNode *links;                    // Game.links (game.h:159)
-} GameHiLinks;
-
 extern s32 D_800B3444_kind13Obj;
 extern s32 D_800B3448_pushBlockSeTimer;
 extern RoomObj *D_800B3400_roomObjScratch;
 extern s32 D_800B3440_roomObjIdx;
 extern RCCar D_800F5AE0_rcCar;
 extern s16 D_800EC2F8_playerFloorObj;
-extern GameHiLinks D_800F4410_gameHi;
+extern GameHi D_800F4410_gameHi;
 
 s16 RoomObj_AreaMask_80088ACC(RoomObj *obj);
-s32 RoomObj_MoveRiders_8008AB4C(RoomObj *obj, Vec3s16 *delta, s16 id);
+s32 RoomObj_MoveRiders_8008AB4C(RoomObj *obj, Vec3s *delta, s16 id);
 s32 RoomObj_RotateRiders_8008AC90(RoomObj *obj, SVECTOR *center, s16 id);
 s32 RoomObj_RotateRiderPos_8008ADF4(RoomObj *obj, SVECTOR *center, SVECTOR *rel, s32 *out);
 s32 RoomObj_SpinDelta_8008B078(s16 rate, s16 phase);
@@ -175,7 +56,7 @@ s32 RoomObj_SpinModel_8008B140(RoomObj *a);
 s32 RoomObj_StepSpin_8008B308(RoomObj *obj);
 s32 RoomObj_ProbeGround_8008B484(RoomObj *box, s16 offX, s16 offZ, u16 *outY);
 s32 RoomObj_RunLinks_8008B8D8(RoomObj *obj, s16 id);
-s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNodeS *n, s32 dist, s16 id);
+s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id);
 s32 RoomObj_ResetToBase_8008BE94(RoomObj *obj);
 s32 RoomObj_ProbePoint_8008BF2C(RoomObj *obj, SVECTOR *out);
 extern void Matrix_FromScale_800147F0(SVECTOR *, MATRIX *);
@@ -187,7 +68,7 @@ extern s32 rcos(s32);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern s32 ratan2(s32 arg0, s32 arg1);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
-extern void Player_SetSegment_80066EEC(PathStepObj *, s16 *);
+extern void Player_SetSegment_80066EEC(RoomObj *, s16 *);
 extern void Player_SetClimb_80066E88(s16 x, s16 y, s16 z, s16 radius, s32 height, s32 toLedge);
 extern void func_8013FC18(s16, s16);
 extern void Camera_MoveCurrent_800476B0(s32 dx, s32 dy, s32 dz);
@@ -196,6 +77,8 @@ extern int abs(int);
 
 // ---- Setup and update ----------------------------------------------------
 
+// GameHi fields as RoomObjs_Init_80088750 uses them:
+//   pad268+36 (roomObjCount)
 s32 RoomObjs_Init_80088750(void) {
     SVECTOR v;
     RoomModel *n;
@@ -213,13 +96,13 @@ s32 RoomObjs_Init_80088750(void) {
     o8 = 0x8000;
 
     for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
-        GameHiObjs *g = (GameHiObjs *)(b + o8);
+        GameHi *g = (GameHi *)(b + o8);
         if (g->roomObjs[i].flags & 0x8000) {
             res = 0;
-        } else if (g->roomObjs[i].kind != 0 && g->roomObjs[i].kind != 9) {
+        } else if (*(u8 *)&g->roomObjs[i].kind != 0 && *(u8 *)&g->roomObjs[i].kind != 9) {
             res = 0x1111;
         } else {
-            res = RoomObj_AreaMask_80088ACC((RoomObj *)&g->roomObjs[i]);
+            res = RoomObj_AreaMask_80088ACC(&g->roomObjs[i]);
         }
 
         g->roomObjs[i].areaMask = res;
@@ -234,7 +117,7 @@ s32 RoomObjs_Init_80088750(void) {
             n->posZ = g->roomObjs[i].z;
         }
 
-        k = g->roomObjs[i].kind;
+        k = *(u8 *)&g->roomObjs[i].kind;
         if (k >= 3 && k < 7) {
             r = g->roomObjs[i].unk1C;
             c = g->roomObjs[i].phase * r / 180;
@@ -255,7 +138,7 @@ s32 RoomObjs_Init_80088750(void) {
             g->roomObjs[i].unk32 = g->roomObjs[i].phase;
 
             if (k == 12) {
-                { RoomObjU *t = g->roomObjs;
+                { RoomObj *t = g->roomObjs;
                 v.vx = 0;
                 v.vy = 0;
                 v.vz = 0;
@@ -423,7 +306,7 @@ s32 RoomObjKind00_Fall_80088E58(RoomObj *obj) {
 
 // D_800B3404_roomObjHandlers[1], the kind-1 push block: falls with gravity (+0x10 per frame) to RoomObj_ProbeGround, sliding on by last frame's move (unk34/unk36) while the ground there is lower; while player stateFlags & 0xF0 == 0x70 and unk32 >= 0 it moves by the player's moveX/moveZ instead, halving the step until clear, with SE 0xAE (room 0xB) or 0xB1 (rooms 0xF, 0x65) at most every 0x18 frames. Below y 0xC00 it hides its model and switches to mode 1.
 s32 RoomObjKind01_PushBlock_8008900C(RoomObj *obj, s16 id) {
-    Vec3s16 move;
+    Vec3s move;
     s16 groundY;
     s16 aheadY;
     s16 dx;
@@ -523,7 +406,7 @@ s32 RoomObjKind01_PushBlock_8008900C(RoomObj *obj, s16 id) {
 }
 
 s32 RoomObjKind02_PathLerp_800893A4(RoomObj *obj, s16 id) {
-    Vec3s16 v;
+    Vec3s v;
     PathNode *node;
     s16 idx;
     s16 nx;
@@ -539,7 +422,7 @@ s32 RoomObjKind02_PathLerp_800893A4(RoomObj *obj, s16 id) {
         return 0;
     }
 
-    node = &((PathNode *)D_800EC410_game.pathNodes)[idx];
+    node = &(D_800EC410_game.pathNodes)[idx];
     den = node->duration * 2;
     dx = obj->phase * (node->x - obj->baseX) / den;
     dy = obj->phase * (node->y - obj->baseY) / den;
@@ -580,11 +463,11 @@ s32 RoomObjKind02_PathLerp_800893A4(RoomObj *obj, s16 id) {
 
     obj->phase = 0;
     obj->unk22 = node->next;
-    if (((PathNode *)D_800EC410_game.pathNodes)[obj->unk22].duration <= 0) {
-        obj->baseX = ((PathNode *)D_800EC410_game.pathNodes)[obj->unk22].x;
-        obj->baseY = ((PathNode *)D_800EC410_game.pathNodes)[obj->unk22].y;
-        obj->baseZ = ((PathNode *)D_800EC410_game.pathNodes)[obj->unk22].z;
-        obj->unk22 = ((PathNode *)D_800EC410_game.pathNodes)[obj->unk22].next;
+    if ((D_800EC410_game.pathNodes)[obj->unk22].duration <= 0) {
+        obj->baseX = (D_800EC410_game.pathNodes)[obj->unk22].x;
+        obj->baseY = (D_800EC410_game.pathNodes)[obj->unk22].y;
+        obj->baseZ = (D_800EC410_game.pathNodes)[obj->unk22].z;
+        obj->unk22 = (D_800EC410_game.pathNodes)[obj->unk22].next;
         obj->unk32 = 0;
     } else {
         obj->baseX = node->x;
@@ -597,7 +480,7 @@ s32 RoomObjKind02_PathLerp_800893A4(RoomObj *obj, s16 id) {
 
 s32 RoomObjKind03_Orbit_800896D0(RoomObj *a, s16 id) {
     SVECTOR rot;
-    Vec3s16 v;
+    Vec3s v;
     s16 type;
     s16 kind;
     s16 cx, cy, cz;
@@ -779,8 +662,8 @@ int RoomObjKind07_None_80089E44(void) {
     return 0;
 }
 
-s32 RoomObjKind08_PathStep_80089E4C(PathStepObj *obj, s16 id) {
-    Vec3s16 d;
+s32 RoomObjKind08_PathStep_80089E4C(RoomObj *obj, s16 id) {
+    Vec3s d;
     SVECTOR r;
     u16 type;
     s32 t0;
@@ -796,16 +679,16 @@ s32 RoomObjKind08_PathStep_80089E4C(PathStepObj *obj, s16 id) {
         return 0;
     }
 
-    node = &((PathNode *)D_800EC410_game.pathNodes)[obj->unk22];
-    t0 = obj->kind;
+    node = &(D_800EC410_game.pathNodes)[obj->unk22];
+    t0 = *(u8 *)&obj->kind;
     x = node->x;
     y = node->y;
     z = node->z;
-    d.x = x - obj->x;
+    d.x = x - (u16)obj->x;
     d.y = y - obj->y;
     d.z = z - obj->z;
     cid = id;
-    RoomObj_MoveRiders_8008AB4C((RoomObj *)obj, &d, cid);
+    RoomObj_MoveRiders_8008AB4C(obj, &d, cid);
     type = t0;
     if (type == 0xE) {
         obj->baseX += d.x;
@@ -817,8 +700,8 @@ s32 RoomObjKind08_PathStep_80089E4C(PathStepObj *obj, s16 id) {
         }
     }
 
-    if ((obj->shape == 0x3B || obj->shape == 0x59) && D_800EC410_game.playerMode == 5 && D_800EC2F8_playerFloorObj == id) {
-        if (obj->shape == 0x3B) {
+    if ((*(u8 *)&obj->shape == 0x3B || *(u8 *)&obj->shape == 0x59) && D_800EC410_game.playerMode == 5 && D_800EC2F8_playerFloorObj == id) {
+        if (*(u8 *)&obj->shape == 0x3B) {
             Player_SetClimb_80066E88(x, y, z, obj->sizeX, obj->sizeY, 1);
         } else {
             Player_SetClimb_80066E88(x, y, z, obj->sizeX, obj->sizeY, 0);
@@ -860,13 +743,13 @@ s32 RoomObjKind08_PathStep_80089E4C(PathStepObj *obj, s16 id) {
 
                 if (D_800EC2A0_player.floorObj == id) {
                     D_800EC2A0_player.posY += obj->sizeY - node->unk8;
-                    D_800EC2A0_player.posX = (D_800EC2A0_player.posX < (s16)obj->x) ? D_800EC2A0_player.posX + (obj->sizeX - node->unk6) : D_800EC2A0_player.posX - (obj->sizeX - node->unk6);
+                    D_800EC2A0_player.posX = (D_800EC2A0_player.posX < obj->x) ? D_800EC2A0_player.posX + (obj->sizeX - node->unk6) : D_800EC2A0_player.posX - (obj->sizeX - node->unk6);
                     D_800EC2A0_player.posZ = (D_800EC2A0_player.posZ < obj->z) ? D_800EC2A0_player.posZ + (obj->sizeZ - node->unkA) : D_800EC2A0_player.posZ - (obj->sizeZ - node->unkA);
                 }
 
                 if (D_800F5AE0_rcCar.floorObj == id) {
                     D_800F5AE0_rcCar.posY += obj->sizeY - node->unk8;
-                    D_800F5AE0_rcCar.posX = (D_800F5AE0_rcCar.posX < (s16)obj->x) ? D_800F5AE0_rcCar.posX + (obj->sizeX - node->unk6) : D_800F5AE0_rcCar.posX - (obj->sizeX - node->unk6);
+                    D_800F5AE0_rcCar.posX = (D_800F5AE0_rcCar.posX < obj->x) ? D_800F5AE0_rcCar.posX + (obj->sizeX - node->unk6) : D_800F5AE0_rcCar.posX - (obj->sizeX - node->unk6);
                     D_800F5AE0_rcCar.posZ = (D_800F5AE0_rcCar.posZ < obj->z) ? D_800F5AE0_rcCar.posZ + (obj->sizeZ - node->unkA) : D_800F5AE0_rcCar.posZ - (obj->sizeZ - node->unkA);
                 }
             }
@@ -883,9 +766,9 @@ s32 RoomObjKind08_PathStep_80089E4C(PathStepObj *obj, s16 id) {
         obj->sizeZ = node->unkA;
     }
 
-    obj->areaMask = RoomObj_AreaMask_80088ACC((RoomObj *)obj);
+    obj->areaMask = RoomObj_AreaMask_80088ACC(obj);
     {
-        s16 nx = ((PathNode *)D_800EC410_game.pathNodes)[obj->unk22].next;
+        s16 nx = (D_800EC410_game.pathNodes)[obj->unk22].next;
         obj->unk32++;
         obj->unk22 = nx;
     }
@@ -994,7 +877,7 @@ s32 RoomObjKind09_AreaPush_8008A590(RoomObj *a) {
 
 // D_800B3404_roomObjHandlers[10] room-object handler: carries riders by the move since last frame (x/y/z - baseX/Y/Z), copies the unk2A-2E facing to Spike while he stands on it, then syncs the model and base.
 s32 RoomObjKind0A_External_8008A9FC(RoomObj *obj, s16 id) {
-    Vec3s16 move;
+    Vec3s move;
 
     move.x = obj->x - obj->baseX;
     move.y = obj->y - obj->baseY;
@@ -1030,7 +913,7 @@ int RoomObjKind0B_None_8008AB44(void) {
 
 // ---- Riders and spin -----------------------------------------------------
 
-s32 RoomObj_MoveRiders_8008AB4C(RoomObj *obj, Vec3s16 *delta, s16 id) {
+s32 RoomObj_MoveRiders_8008AB4C(RoomObj *obj, Vec3s *delta, s16 id) {
     s16 x;
 
     x = delta->x;
@@ -1401,7 +1284,7 @@ s32 RoomObj_RunLinks_8008B8D8(RoomObj *obj, s16 id) {
             case 7:
                 break;
             case 3:
-                RoomObj_LinkTrigger_8008BA60(obj, (LinkNodeS *)node, dist, id);
+                RoomObj_LinkTrigger_8008BA60(obj, node, dist, id);
                 break;
             case 5:
                 if (node->letter == 0x50 && node->unk4 >= 0 && node->unk6 >= 0) {
@@ -1421,7 +1304,7 @@ s32 RoomObj_RunLinks_8008B8D8(RoomObj *obj, s16 id) {
     return 0;
 }
 
-s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNodeS *n, s32 dist, s16 id) {
+s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
     s16 type;
     s16 kind;
     s32 lo;
@@ -1529,7 +1412,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNodeS *n, s32 dist, s16 id) {
 
         c = ++a->unk32;
         if (a->unk34 == 0) {
-            if (c > n->unkA) {
+            if (c > (s16)n->unkA) {
                 a->unk32 = 0;
                 a->unk34 = 1;
             }

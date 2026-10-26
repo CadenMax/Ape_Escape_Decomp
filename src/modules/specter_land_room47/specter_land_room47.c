@@ -53,77 +53,13 @@ typedef struct {
 } Src;
 
 typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 pad;
-} Vec4s;
-
-typedef struct {
     s32 a, b, c, d, e, f, g, h;
 } Mat32;
-
-typedef struct Unaligned8 {
-    char b[8];
-} Unaligned8;
-
-typedef struct Type56LaunchDir {
-    u8 unk00[0x24];
-    s32 posX;                           // Zako.posX of type 0x56
-    u8 unk28[4];
-    s32 posZ;                           // Zako.posZ of type 0x56
-    u8 unk30[0x92];
-    s16 launchDirX;                     // launch direction x (Zako.scaleX reused: rcos(heading + 0xC00), ZakoAI_Type56_UpdateLaunchDir_8013EBC0)
-    s16 unkC4;
-    s16 launchDirZ;                     // launch direction z (Zako.scaleZ reused: rsin(heading + 0xC00), ZakoAI_Type56_UpdateLaunchDir_8013EBC0)
-} Type56LaunchDir;
-
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
 
 typedef struct Sub8013E814 {
     char pad0[0x14];
     u16 anim5Start;                     // animTable[5].start
 } Sub8013E814;
-
-typedef struct {
-    unsigned char pad0[0x20];
-    short field20, field22, field24, flags26;
-} Effect;
-
-typedef struct Unk80140264 {
-    s16 unk0; // 0x0
-    s16 state;                          // Mechanism.state
-    s16 unk4; // 0x4
-    s16 unk6; // 0x6
-    u16 unk8;                           // start state: Init copies it to state; on room load Mechanisms_LoadSaveProgress_8005B338 writes it last, from progress byte 4 (seen in PCSX-Redux, in-game tests round 14)
-} Unk80140264;
-
-typedef struct Arg {
-    u8 pad0[0x2];
-    s16 state;                          // Mechanism.state: 0 waits for Spike z >= -0x7FF, 1 plays cutscene 2 (Cutscene_Request_8009B890 sets D_800F5B60_cutsceneReq.scene), 2 waits for z, 3 waits for signaled, 4 plays cutscene 3, 5 done
-    u8 pad4[0x2];
-    s16 unk6;
-    u8 pad8[0x6];
-    s16 signaled;                       // set to 1 by Mechanism_Signal_8005B8A0 cmd 6 (ZakoAI_Type39_SignalFightEnd_8013E7A0, called as the type 0x39 zako is killed); state 3 waits for it
-} Arg;
-
-typedef struct Unk801403CC {
-    s16 unk0;
-    s16 state;                          // Mechanism.state
-    s16 unk4;
-    s16 unk6;
-} Unk801403CC;
-
-typedef struct Unk80140564 {
-    s16 unk0;
-    s16 state;                          // Mechanism.state
-    s16 unk4;
-    s16 unk6;
-} Unk80140564;
 
 extern u16 D_800AE9D0_rand1;
 extern u8 D_800B1D08_ringTemplate1[];
@@ -290,13 +226,13 @@ s32 SpecterLand_FightOver_8013D280(void) {
 }
 
 void SpecterLand_DropItems_8013D2D0(Src *src) {
-    Vec4s dropPos;
-    Vec4s pos;
+    SVECTOR dropPos;
+    SVECTOR pos;
 
     memset(&pos, 0, 8);
-    pos.x = src->x;
-    pos.y = src->y - 0x32;
-    pos.z = src->z;
+    pos.vx = src->x;
+    pos.vy = src->y - 0x32;
+    pos.vz = src->z;
     dropPos = pos;
     Items_Drop_80083B78(1, &dropPos, 3, 1);
     Items_Drop_80083B78(3, &dropPos, 3, 0);
@@ -590,7 +526,12 @@ void ZakoAI_Type56_SatelliteFollow_8013DF10(Type56Satellite *a, Zako *b) {
 }
 
 // Called through a cast where the bytes need it: calls that pass 1 argument.
-s32 ZakoAI_Type56_SatelliteAtLaunchAngle_8013DF60(Type56Satellite *sat, Type56LaunchDir *boss) {
+// Zako fields as ZakoAI_Type56_SatelliteAtLaunchAngle_8013DF60 and ZakoAI_Type56_SatelliteCheckLaunch_8013E034 use them:
+//   posX: of type 0x56
+//   posZ: of type 0x56
+//   scaleX (launchDirX): launch direction x (Zako.scaleX reused: rcos(heading + 0xC00), ZakoAI_Type56_UpdateLaunchDir_8013EBC0)
+//   scaleZ (launchDirZ): launch direction z (Zako.scaleZ reused: rsin(heading + 0xC00), ZakoAI_Type56_UpdateLaunchDir_8013EBC0)
+s32 ZakoAI_Type56_SatelliteAtLaunchAngle_8013DF60(Type56Satellite *sat, Zako *boss) {
     SVECTOR dir;
     s32 dx;
     s32 dz;
@@ -602,7 +543,7 @@ s32 ZakoAI_Type56_SatelliteAtLaunchAngle_8013DF60(Type56Satellite *sat, Type56La
     dir.vx = dx;
     dir.vz = dz;
     VectorNormalSS(&dir, &dir);
-    dot = (dir.vx * boss->launchDirX) + (dir.vz * boss->launchDirZ);
+    dot = (dir.vx * boss->scaleX) + (dir.vz * boss->scaleZ);
     if (dot < 0) {
         dot += 0xFFF;
     }
@@ -1060,7 +1001,7 @@ void ZakoAI_Type56_Init_8013ED4C(Zako *actor)
     D_80140D00_upperCollider.radius = 160;
     D_80140D00_upperCollider.height = 360;
     D_80140D00_upperCollider.attack = 1;
-    ((Effect *)&D_80140D00_upperCollider)->flags26 = 0x8103;
+    (&D_80140D00_upperCollider)->flags = 0x8103;
     ZakoAI_Type56_PlaceUpperCollider_8013EC24(actor);
     Collision_Set_80071EA4(4, &D_80140D00_upperCollider, actor);
     Target_Add_8007CDE8(&D_80140D38_upperTarget);
@@ -1611,13 +1552,18 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-s32 Mechanism_FightCutscenesInit_80140264(Unk80140264 *e) {
+// Mechanism fields as Mechanism_FightCutscenesInit_80140264 uses them:
+//   unk8: start state: Init copies it to state; on room load Mechanisms_LoadSaveProgress_8005B338 writes it last, from progress byte 4 (seen in PCSX-Redux, in-game tests round 14)
+s32 Mechanism_FightCutscenesInit_80140264(Mechanism *e) {
     e->unk6 = 0;
     e->state = e->unk8;
     return 0;
 }
 
-s32 Mechanism_FightCutscenesUpdate_80140278(Arg *e) {
+// Mechanism fields as Mechanism_FightCutscenesUpdate_80140278 uses them:
+//   state: 0 waits for Spike z >= -0x7FF, 1 plays cutscene 2 (Cutscene_Request_8009B890 sets D_800F5B60_cutsceneReq.scene), 2 waits for z, 3 waits for signaled, 4 plays cutscene 3, 5 done
+//   unkE (signaled): set to 1 by Mechanism_Signal_8005B8A0 cmd 6 (ZakoAI_Type39_SignalFightEnd_8013E7A0, called as the type 0x39 zako is killed); state 3 waits for it
+s32 Mechanism_FightCutscenesUpdate_80140278(Mechanism *e) {
     if (D_800EC410_game.gameMode == 0x13) {
         return 0;
     }
@@ -1635,17 +1581,17 @@ s32 Mechanism_FightCutscenesUpdate_80140278(Arg *e) {
         if (Cutscene_IsActive_8009B880() == 0) {
             Sound_SetBGMVolume_80086488(0, 0);
             e->state = 3;
-            e->signaled = 0;
+            e->unkE = 0;
         }
         break;
     case 2:
         if (D_800EC2CC_playerPosZ >= -0x7FF) {
             e->state = 3;
-            e->signaled = 0;
+            e->unkE = 0;
         }
         break;
     case 3:
-        if (e->signaled != 0) {
+        if (e->unkE != 0) {
             e->state = 4;
             Sound_StopAndUnload_800870A8(2);
             Cutscene_Request_8009B890(3);
@@ -1674,7 +1620,7 @@ s32 Mechanism_EmptyUpdate_801403C4(void) {
     return 0;
 }
 
-s32 Mechanism_BreakAwayInit_801403CC(Unk801403CC *e) {
+s32 Mechanism_BreakAwayInit_801403CC(Mechanism *e) {
     e->state = 0;
     e->unk6 = 0;
     return 0;
@@ -1729,7 +1675,7 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_ZoneChainOffInit_80140564(Unk80140564 *e) {
+s32 Mechanism_ZoneChainOffInit_80140564(Mechanism *e) {
     e->state = 0;
     e->unk6 = 0;
     return 0;

@@ -16,38 +16,14 @@
 #include "sound.h"
 
 typedef struct {
-    RECT clip;
-    s16 ofs[2];
-    RECT tw;
-    u16 tpage;
-    u8 dtd;
-    u8 dfe;
-    u8 isbg;
-    u8 r0, g0, b0;
-    u32 dr_env[16];
-} MYDRAWENV;
-
-typedef struct {
-    RECT disp;
-    RECT screen;
-    u8 isinter;
-    u8 isrgb24;
-    u8 pad0, pad1;
-} MYDISPENV;
-
-typedef struct {
     u32 unk0;
     u32 unk4;
     u32 unk8;
     void *ptr;
-    MYDRAWENV draw;
-    MYDISPENV disp;
+    PsxDrawEnv draw;
+    PsxDispEnv disp;
     u32 buf[0xFFE];
 } DB;
-
-typedef struct {
-    u8 unk0[8];
-} Unk8;
 
 typedef struct {
     char unk0[4];
@@ -68,8 +44,8 @@ extern RECT D_80136B40_clearRect;
 extern u8 D_80136B50_bootLoadList[];
 extern PadRecv D_800E5390_padBufs[2];
 extern CdManager D_800E3950_cd;
-extern MYDRAWENV D_800EC420_gameDb;
-extern Unk8 D_80136B48_boxingClearRect;
+extern PsxDrawEnv D_800EC420_gameDb;
+extern Bytes8 D_80136B48_boxingClearRect;
 
 extern s32 VSync(s32);
 extern void Load_StartList_80011194(void *);
@@ -83,8 +59,8 @@ extern void ClearImage2(RECT *, s32, s32, s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void SetGeomOffset(s32, s32);
-extern void SetDefDrawEnv(MYDRAWENV *, s32, s32, s32, s32);
-extern void SetDefDispEnv(MYDISPENV *, s32, s32, s32, s32);
+extern void SetDefDrawEnv(PsxDrawEnv *, s32, s32, s32, s32);
+extern void SetDefDispEnv(PsxDispEnv *, s32, s32, s32, s32);
 extern void DrawOTag(void *);
 extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
 extern void Tim_LoadList_80068D70(void *);
@@ -244,18 +220,18 @@ s32 Boot_ShowScreen1_801362A8(void) {
 }
 
 s32 Boot_InitDisplay_80136428(void) {
-    MYDRAWENV *draw0;
-    MYDRAWENV *draw1;
+    PsxDrawEnv *draw0;
+    PsxDrawEnv *draw1;
     DB *db;
 
     SetGeomOffset(0xC0, 0x80);
 
     draw0 = &D_800EC420_gameDb;
     SetDefDrawEnv(draw0, 0, 0, 0x280, 0x200);
-    draw1 = (MYDRAWENV *)((u8 *)draw0 + sizeof(DB));
+    draw1 = (PsxDrawEnv *)((u8 *)draw0 + sizeof(DB));
     SetDefDrawEnv(draw1, 0, 0, 0x280, 0x200);
-    SetDefDispEnv((MYDISPENV *)(draw0 + 1), 0, 0, 0x280, 0x200);
-    SetDefDispEnv((MYDISPENV *)(draw1 + 1), 0, 0, 0x280, 0x200);
+    SetDefDispEnv((PsxDispEnv *)(draw0 + 1), 0, 0, 0x280, 0x200);
+    SetDefDispEnv((PsxDispEnv *)(draw1 + 1), 0, 0, 0x280, 0x200);
 
     db = (DB *)((u8 *)draw0 - offsetof(DB, draw));
     db[1].draw.dtd = 1;
@@ -392,7 +368,7 @@ s32 Boot_ShowPadNotice_801366FC(void) {
 }
 
 s32 Boot_RunBoxing_801368A4(void) {
-    Unk8 rect;
+    Bytes8 rect;
     Game *p;
     s32 tmp;
 

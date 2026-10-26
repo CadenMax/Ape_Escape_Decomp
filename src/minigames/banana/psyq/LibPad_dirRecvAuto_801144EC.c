@@ -1,36 +1,12 @@
 #include "ctx.h"
+#include "mini3_libpad.h"
 
-typedef struct Pad {
-    u8 pad0[0x14];
-    void *sendFunc;                     // command-sequence send step
-    s32 (*recvFunc)(struct Pad *);      // command-sequence receive step
-    u8 pad1C[0x30 - 0x1C];
-    u8 *recvBuf;                        // caller receive buffer (PadInitDirect argument)
-    u8 pad34[0x36 - 0x34];
-    u8 cmd;                             // pending command byte, 0 = plain read
-    u8 lastCmd;                         // command just completed
-    u8 pad38[0x3C - 0x38];
-    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
-    u8 pad40[0x44 - 0x40];
-    u8 rxCount;                         // bytes received this exchange (0xFF = none yet)
-    u8 pad45;
-    u8 step;                            // command-sequence step: 0 waiting for a pad (curId == 0), 1 start, 2-4 load steps, 0xFE done, 0xFF finished
-    u8 entryIndex;                      // index of the table entry being loaded within the current step (idTable / actInfo / combInfo); reset to 0 between steps
-    u8 pad48;
-    u8 state;                           // port state; PadGetState returns it, but reports 2 and 3 as 1 and 6 as 4 in some cases
-    u8 failCount;                       // consecutive failed exchanges
-    u8 pad4B[0x50 - 0x4B];
-    u8 unk50;
-    u8 pad51[0xE8 - 0x51];
-    u8 curId;                           // current terminal ID (InfoModeCurID)
-} Pad;
-
-extern void (*D_80118C04_padFuncClrInfo)(Pad *);
-extern s32 LibPad_dirChkEngCmd_8011482C(Pad *);
-extern s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *);
+extern void (*D_80118C04_padFuncClrInfo)(PadPort *);
+extern s32 LibPad_dirChkEngCmd_8011482C(PadPort *);
+extern s32 LibPad_padRecvAtLoadInfo_80112EE4(PadPort *);
 
 // Psy-Q LIBPAD padseqd.obj internal, a variant of main's LIBPAD_PADSEQD_144 (0.78 op match, not the same code): direct-mode sequence step.
-void LibPad_dirRecvAuto_801144EC(Pad *p) {
+void LibPad_dirRecvAuto_801144EC(PadPort *p) {
     s32 old;
     s32 i;
 

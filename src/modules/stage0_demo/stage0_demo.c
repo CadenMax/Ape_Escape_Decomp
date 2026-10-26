@@ -10,11 +10,7 @@
 #include "game.h"
 #include "pad.h"
 
-typedef struct Unk8 {
-    u8 b[8];
-} Unk8;
-
-extern Unk8 D_801363E0_clearRect;
+extern Bytes8 D_801363E0_clearRect;
 extern char D_801363E8_strStage0Demo[];
 extern char D_801363FC_strPushStart[];
 
@@ -50,7 +46,7 @@ s32 Stage0Demo_Main_80136000(void) {
 // Unused (no caller). Starts loading room 0's file list (Load_StartTable(1, 0)) and presents frames until
 // Load_Poll < 0, then clears game.room.
 s32 Stage0Demo_LoadRoom0_80136038(void) {
-    Unk8 rect;
+    Bytes8 rect;
     s32 idx;
 
     rect = D_801363E0_clearRect;
@@ -88,7 +84,7 @@ s32 Stage0Demo_LoadRoom0_80136038(void) {
 
 // Clears the screen, then each frame runs Stage0Demo_Update(arg0) until it returns < 0.
 s32 Stage0Demo_Run_801361D0(s32 arg0) {
-    Unk8 rect;
+    Bytes8 rect;
     s32 idx;
 
     rect = D_801363E0_clearRect;

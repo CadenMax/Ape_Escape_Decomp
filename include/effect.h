@@ -68,4 +68,47 @@ typedef struct WaterEffect {
 
 extern void Effect_Explosion_8006B450(s16, s16, s16);
 
+// A ring effect (0x54 bytes): an entry of D_800BAFC0_rings[16] (Effect_AllocRing_8006FEDC), or a template that
+// Effect_SpawnRingsStep_80070190 copies into one (D_800B1D08_ringTemplate1, D_800B1974_lightColumnRings[], the
+// stage modules' own tables). Effect_UpdateRings_8006FF48 runs it and Effect_DrawRing_8006FA70 draws it.
+typedef struct RingEffect {
+    SVECTOR pos;            // 0x00 ring centre (Effect_DrawRing_8006FA70's translation); Effect_SpawnRingsStep_80070190 copies the spawn position in
+    s16 r1Z;                // 0x08 local z of every r1-radius vertex (the r2 vertices get z 0)
+    s16 cx;                 // 0x0A
+    s16 cy;                 // 0x0C
+    u8 n;                   // 0x0E segment count (0x10 from Effect_AllocRing_8006FEDC)
+    u8 padF;
+    s16 r1;                 // 0x10 radius of the cx/cy-offset vertices
+    s16 r2;                 // 0x12 second radius
+    s16 angle;              // 0x14 rotation passed to RotMatrixZ (* 7 / 8 per frame)
+    u16 clut;               // 0x16 the quads' clut (Effect_DrawRing_8006FA70)
+    u8 u0;                  // 0x18 texture u of the first quad
+    u8 v0;                  // 0x19 texture v
+    u8 du;                  // 0x1A u step per quad
+    u8 dv;                  // 0x1B v extent
+    s32 color;              // 0x1C FT4 colour word; colorStep is subtracted from it every frame
+    MATRIX m;               // 0x20 the ring's rotation: Effect_SpawnRingsStep_80070190 copies it in, Effect_DrawRing_8006FA70 applies it
+    s32 colorStep;          // 0x40 subtracted from color every frame
+    s16 r1ZStep;            // 0x44 added to r1Z every frame, * 7 / 8 per frame
+    s16 r1Step;             // 0x46 added to r1 every frame, * 15 / 16 per frame
+    s16 r2Step;             // 0x48 added to r2 every frame, * 15 / 16 per frame
+    u8 life;                // 0x4A frames left, 0 = free slot
+    u8 addShape;            // 0x4B nonzero: register a type-0x10 collision shape each frame; set 0 once the shape's contact >> 28 is 6 (attack node type)
+    u16 unk4C;              // 0x4C or-ed with 1 into the shape's attack word
+    u8 delay;               // 0x4E frames before the ring starts (counts down, ring not updated meanwhile)
+    u8 unk4F;               // 0x4F
+    struct CollisionShape *shape; // 0x50 the type-0x10 collision shape (Collision_AllocShape_80072280)
+} RingEffect;
+
+// The chunk parameters Effect_SpawnChunks_80070310 is given (D_80141158_type09HitChunks and the other stage tables).
+typedef struct ChunkParams {
+    u8 count;               // 0x00 chunks to spawn
+    u8 spread;              // 0x01 scale of the random offset of each chunk from pos
+    u8 scaleA;              // 0x02 one end of the random size range
+    u8 scaleB;              // 0x03 other end of the random size range
+    u16 clut;               // 0x04
+    u16 tpage;              // 0x06
+    s32 uv;                 // 0x08 u, v, du, dv
+} ChunkParams;
+
 #endif

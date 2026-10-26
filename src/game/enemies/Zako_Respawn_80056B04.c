@@ -1,16 +1,10 @@
 #include "ctx.h"
 #include "zako.h"
 
-typedef struct Vec56B04 {
-    s32 x;
-    s32 y;
-    s32 z;
-} Vec56B04;
-
 extern void Collision_Set_80071EA4(s32, void *, s32);
 extern s32 Target_Add_8007CDE8(void *target);
 
-void Zako_Respawn_80056B04(Zako *z, Vec56B04 *pos, s16 parent) {
+void Zako_Respawn_80056B04(Zako *z, Vec3i *pos, s16 parent) {
     z->flags.w |= 0x10;
 
     if (pos != 0) {

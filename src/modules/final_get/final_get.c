@@ -18,15 +18,15 @@
 #include "inline_n.h"
 #include "ottag.h"
 #include "libgpu.h"
+#include "collision.h"
+#include "camera.h"
+#include "debris.h"
+#include "effect.h"
+#include "roommodel.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 #define SCR ((CameraFollowScratch *)0x1F800000)
-
-typedef struct ModelFile {
-    s8 pad0[8]; // 0x00
-    s32 spawnsOfs;                      // .ZED header: file offset of the spawn entries
-} ModelFile;
 
 typedef struct ModelEntry {
     s8 pad0[0x18]; // 0x00
@@ -34,15 +34,8 @@ typedef struct ModelEntry {
     s32 animOfs;                        // .ZED offset of this type's animation block (u16 count, then the {start, end} table)
 } ModelEntry;
 
-typedef struct Model {
-    u8 pad0[8];
-    u16 colourCount;                    // colour count (Model_BindAuto Hdr.colourCount): CVECTOR words lit into the scratchpad
-    u16 unkA;
-    u32 colours[1];                     // CVECTOR colour words after the header (+0xC), lit by the GTE
-} Model;
-
 typedef struct Actor {
-    Model *model;                       // 0x00 FinalGetBoss.model (model header)
+    ModelHdr *model;                       // 0x00 FinalGetBoss.model (model header)
     s32 unk4;
     s32 unk8;
 } Actor;
@@ -57,57 +50,12 @@ typedef struct DrawModelTintedScratch {
     u8 emitFlags;                       // Model_EmitPrims emit flags (6 here)
 } DrawModelTintedScratch;
 
-typedef struct Obj {
-    s32 x;                              // 0x00 CollisionShape.x
-    s32 y;                              // 0x04 CollisionShape.y
-    s32 z;                              // 0x08 CollisionShape.z
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s16 radius;                         // 0x20 CollisionShape.radius (the radius parameter)
-    s16 unk22;
-    s16 unk24;
-    s16 flags;                          // 0x26 CollisionShape.flags
-} Obj;
-
 typedef struct Emitter {
-    Obj *shape;                         // 0x00 hit sphere from Collision_AllocShape (0 when Spike is far)
+    CollisionShape *shape;                         // 0x00 hit sphere from Collision_AllocShape (0 when Spike is far)
     s16 x;                              // position (FinalGetShockwave / FinalGetOrb pos.vx)
     s16 y;                              // position (FinalGetShockwave / FinalGetOrb pos.vy)
     s16 z;                              // position (FinalGetShockwave / FinalGetOrb pos.vz)
 } Emitter;
-
-typedef struct SparkSrc {
-    u16 x; // 0x0
-    u16 y; // 0x2
-    u16 z; // 0x4
-} SparkSrc;
-
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 c1;
-    u32 xy1;
-    u32 c2;
-    u32 xy2;
-} PolyG3;
-
-typedef struct {
-    SVECTOR v[3];
-    u8 pad[8];
-} Tri;
-
-typedef struct {
-    MATRIX m;
-    MATRIX base;
-    SVECTOR rot;
-    Tri tri[4];
-    u32 sxy[3];
-    s32 otz;
-} Scratch;
 
 typedef struct Unk8013E730 {
     u8 unk00[0x1C];
@@ -153,21 +101,6 @@ typedef struct {
 } CameraFollowScratch;
 
 typedef struct {
-    u8 pad0[0xA];
-    s16 eyeX;                           // 0x0A CameraActor.eye.vx
-    s16 eyeY;                           // 0x0C CameraActor.eye.vy
-    s16 eyeZ;                           // 0x0E CameraActor.eye.vz
-    u8 pad10[2];
-    s16 atX;                            // 0x12 CameraActor.at.vx
-    s16 atY;                            // 0x14 CameraActor.at.vy
-    s16 atZ;                            // 0x16 CameraActor.at.vz
-} Cam;
-
-typedef struct {
-    u16 x, y, z, pad;
-} Off;
-
-typedef struct {
     OtTag tag;
     u32 tpage;
     u32 c0;
@@ -175,19 +108,6 @@ typedef struct {
     u32 c1;
     u32 xy1;
 } LineG2T;
-
-typedef struct BossUpdateStart {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 pad;
-} BossUpdateStart;
-
-typedef struct UPos {
-    u16 x; // 0x0
-    u16 y; // 0x2
-    u16 z; // 0x4
-} UPos;
 
 extern void *D_80142330_bossModels[];
 extern ZakoAnimBlock *D_80142334_bossAnims[];
@@ -201,7 +121,7 @@ extern s32 D_80142798_loopSE;
 extern s16 D_800E6A7E_zako0Status;
 extern u8 D_800AF920_bossOff;
 extern FinalGetBoss D_80142338_boss;
-extern BossUpdateStart D_80141CC0_teleportPoints[];
+extern SVECTOR D_80141CC0_teleportPoints[];
 extern FinalGetCtl D_80142320_bossCtl;
 extern MATRIX D_800E7DC0_projVerts;
 extern u32 *D_800EC418_gameOt;
@@ -212,13 +132,9 @@ extern u8 D_80141FB0_shockwaveLandRing[];
 extern u8 D_80142004_shockwaveRings[];
 extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6_camSlingshotAim;
-extern Off D_801422F8_captureEyeOffsets[];
-// A ring template (0x54 bytes; Effect_SpawnRings_800702E4).
-typedef struct {
-    u8 pad[0x54];
-} RingTemplate;
+extern SVECTOR D_801422F8_captureEyeOffsets[];
 
-extern RingTemplate D_80142250_captureRings[];
+extern RingEffect D_80142250_captureRings[];
 extern FinalGetChargeLine D_801427C0_chargeLines[];
 extern u8 D_80142321_bossState;
 extern SVECTOR D_80142310_bossCenter;
@@ -235,7 +151,7 @@ extern SVECTOR D_80142318_bossCenterP2;
 
 extern void Model_BindAuto_80015BC0(FinalGetBoss *, void *);
 extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
-extern Obj *Collision_AllocShape_80072280(void);
+extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, s32 *, FinalGetBoss *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
@@ -285,7 +201,7 @@ extern s32 Collision_GetType_80072214(s32 id);
 
 void FinalGet_ShockwaveClear_8013E020(void);
 s32 FinalGet_CameraPhase2_8013E8A8(s32 cam);
-void FinalGet_CaptureSequence_8013EA9C(Cam *c);
+void FinalGet_CaptureSequence_8013EA9C(CameraActor *c);
 void FinalGet_ChargeLinesClear_8013EE9C(void);
 void FinalGet_SetBossState_8013F398(s8 state);
 void FinalGet_SetBossAnim_8013F3A4(FinalGetBoss *actor, s32 idx);
@@ -296,20 +212,13 @@ void FinalGet_BossPhase2Update_80140FFC(void);
 
 // ---- Models and hit spheres -----------------------------------------------
 
-// A packet cursor: one packet after another, of several kinds.
-typedef union {
-    u8 *b;
-    DR_TPAGE *tpage;
-    PolyG3 *polyG3;
-} PacketCursor;
-
 void FinalGet_BindModel_8013D000(s32 idx, FinalGetBoss *self, FinalGetAnim **animOut) {
     ModelEntry *entries;
     ZakoAnimBlock **p334;
     ZakoAnimBlock *ptr;
     AnimRange *next;
 
-    entries = D_800EC410_game.zakoData + ((ModelFile *)D_800EC410_game.zakoData)->spawnsOfs;
+    entries = D_800EC410_game.zakoData + ((ZedHeader *)D_800EC410_game.zakoData)->spawnsOfs;
     D_80142330_bossModels[idx] = D_800EC410_game.zakoData + entries[idx].modelOfs;
     p334 = &D_80142334_bossAnims[idx];
     ptr = D_800EC410_game.zakoData + entries[idx].animOfs;
@@ -320,6 +229,9 @@ void FinalGet_BindModel_8013D000(s32 idx, FinalGetBoss *self, FinalGetAnim **ani
     Model_BindAuto_80015BC0(self, D_80142330_bossModels[idx]);
 }
 
+// ModelHdr fields as FinalGet_DrawModelTinted_8013D0A0 uses them:
+//   colourCount: colour count (Model_BindAuto Hdr.colourCount): CVECTOR words lit into the scratchpad
+//   colours: CVECTOR colour words after the header (+0xC), lit by the GTE
 void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, Actor *actor, s32 tint) {
     DrawModelTintedScratch *sp = (DrawModelTintedScratch *)0x1F800000;
     s32 model = actor->unk8;
@@ -361,7 +273,7 @@ void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, Actor *actor, s32 tint
 void FinalGet_AddHitSphere_8013D1FC(Emitter *em, s32 owner, s32 radius, s16 attack, s16 collFlags) {
     s32 dx;
     s32 dz;
-    Obj *obj;
+    CollisionShape *obj;
 
     dx = D_800EC2A0_player.posX - em->x;
     dz = D_800EC2A0_player.posZ - em->z;
@@ -378,7 +290,7 @@ void FinalGet_AddHitSphere_8013D1FC(Emitter *em, s32 owner, s32 radius, s16 atta
         em->shape->y = em->y;
         em->shape->z = em->z;
         em->shape->radius = radius;
-        em->shape->unk24 = attack | 1;
+        em->shape->attack = attack | 1;
         em->shape->flags = collFlags;
         Collision_Set_80071EA4(7, (s32 *)em->shape, (FinalGetBoss *)owner);
     }
@@ -398,7 +310,7 @@ void FinalGet_ChunksClear_8013D33C(void) {
     }
 }
 
-void FinalGet_ChunksBurst_8013D364(SparkSrc *src) {
+void FinalGet_ChunksBurst_8013D364(Vec3u *src) {
     s32 i;
     u16 x;
     u16 y;
@@ -420,9 +332,9 @@ void FinalGet_ChunksBurst_8013D364(SparkSrc *src) {
 }
 
 void FinalGet_ChunksUpdate_8013D4CC(void) {
-    Scratch *sp = (Scratch *)0x1F800000;
+    DebrisScratch *sp = (DebrisScratch *)0x1F800000;
     FinalGetChunk *p;
-    PacketCursor prim;
+    DebrisPacket prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -508,7 +420,7 @@ void FinalGet_ChunksUpdate_8013D4CC(void) {
     setlen(prim.polyG3, 1);
     prim.tpage->code[0] = 0xE1000200;
     addPrim(ot, prim.polyG3);
-    prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+    prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
     D_800EC410_game.prim = prim.polyG3;
 }
 
@@ -836,7 +748,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                 Effect_SpawnGlow_8006EDD8((SVECTOR *)&e->pos, 1, 0x400, 0);
                 Camera_Shake_80048A20(2);
                 Effect_SpawnRings_800702E4((SVECTOR *)&e->pos, D_80141FB0_shockwaveLandRing, 1, 0, 0);
-                FinalGet_ChunksBurst_8013D364((SparkSrc *)&e->pos);
+                FinalGet_ChunksBurst_8013D364((Vec3u *)&e->pos);
                 FinalGet_EffectBurst_8013DFB0((s32)&e->pos);
                 Sound_PlaySE_800878D0(0xB1);
                 FinalGet_RumbleStrong_8013D89C();
@@ -963,7 +875,7 @@ s32 FinalGet_CameraPhase2_8013E8A8(s32 cam) {
     s32 z;
 
     if (st->capture != 0) {
-        FinalGet_CaptureSequence_8013EA9C((Cam *)cam);
+        FinalGet_CaptureSequence_8013EA9C((CameraActor *)cam);
         return 1;
     }
 
@@ -1010,7 +922,7 @@ void FinalGet_CaptureStart_8013EA24(void) {
     }
 }
 
-void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
+void FinalGet_CaptureSequence_8013EA9C(CameraActor *c) {
     SVECTOR sv;
     VECTOR vb;
     VECTOR va;
@@ -1031,18 +943,18 @@ void FinalGet_CaptureSequence_8013EA9C(Cam *c) {
         Sound_PlaySE_800878D0(0x39);
         Sound_PlaySE_800878D0(0x3B);
         Sound_PlaySE_800878D0(0x6C);
-        c->eyeX = o->posX + D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].x;
-        c->eyeY = o->posY + D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].y;
-        c->eyeZ = o->posZ + D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].z;
-        c->atX = o->posX;
-        c->atY = o->posY - 0x80;
-        c->atZ = o->posZ;
+        c->eye.vx = o->posX + (u16)D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].vx;
+        c->eye.vy = o->posY + (u16)D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].vy;
+        c->eye.vz = o->posZ + (u16)D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].vz;
+        c->at.vx = o->posX;
+        c->at.vy = o->posY - 0x80;
+        c->at.vz = o->posZ;
     }
 
     if (D_80142320_bossCtl.captureRounds != 0) {
-        c->eyeX = (c->eyeX * 7 + c->atX) / 8;
-        c->eyeY = (c->eyeY * 7 + c->atY) / 8;
-        c->eyeZ = (c->eyeZ * 7 + c->atZ) / 8;
+        c->eye.vx = (c->eye.vx * 7 + c->at.vx) / 8;
+        c->eye.vy = (c->eye.vy * 7 + c->at.vy) / 8;
+        c->eye.vz = (c->eye.vz * 7 + c->at.vz) / 8;
     }
 
     if (D_80142320_bossCtl.captureCount < 0x32 && D_80142320_bossCtl.captureFrames % 5 == 4) {
@@ -1320,9 +1232,9 @@ void FinalGet_BossUpdate_8013F464(void) {
             } while (prev == r);
 
             o->point = r;
-            o->posX = D_80141CC0_teleportPoints[r].x;
-            o->posY = D_80141CC0_teleportPoints[r].y;
-            o->posZ = D_80141CC0_teleportPoints[r].z;
+            o->posX = D_80141CC0_teleportPoints[r].vx;
+            o->posY = D_80141CC0_teleportPoints[r].vy;
+            o->posZ = D_80141CC0_teleportPoints[r].vz;
             D_80142320_bossCtl.timer = 0;
             FinalGet_SetBossState_8013F398(4);
             FinalGet_SetBossAnim_8013F3A4(o, 8);
@@ -1430,7 +1342,7 @@ void FinalGet_BossUpdate_8013F464(void) {
             v28.vy = -0xA40;
             v28.vz = o->posZ;
             Effect_Explosion_8006B450(v28.vx, -0xA40, v28.vz);
-            FinalGet_ChunksBurst_8013D364((SparkSrc *)&v28);
+            FinalGet_ChunksBurst_8013D364((Vec3u *)&v28);
             Camera_Shake_80048A20(2);
             Sound_PlaySE_800878D0(0x6C);
             FinalGet_RumbleStrong_8013D89C();
@@ -1471,7 +1383,7 @@ void FinalGet_BossUpdate_8013F464(void) {
     if ((o->contact >> 28) == 0xB) {
         s = D_80142321_bossState;
         if (s == 1 && o->invuln == 0) {
-            FinalGet_ChunksBurst_8013D364((SparkSrc *)&D_80142310_bossCenter);
+            FinalGet_ChunksBurst_8013D364((Vec3u *)&D_80142310_bossCenter);
             Camera_Shake_80048A20(1);
 
             if (--o->hp == 0) {
@@ -1693,7 +1605,7 @@ void FinalGet_FloorDebrisClear_801407BC(void) {
     }
 }
 
-void FinalGet_FloorDebrisSpawn_801407E4(UPos *pos, s32 count) {
+void FinalGet_FloorDebrisSpawn_801407E4(Vec3u *pos, s32 count) {
     s32 i;
     s16 groundY;
     u16 x;
@@ -1731,9 +1643,9 @@ void FinalGet_FloorDebrisSpawn_801407E4(UPos *pos, s32 count) {
 }
 
 void FinalGet_FloorDebrisUpdate_801409D4(void) {
-    Scratch *sp = (Scratch *)0x1F800000;
+    DebrisScratch *sp = (DebrisScratch *)0x1F800000;
     FinalGetDebris *p;
-    PacketCursor prim;
+    DebrisPacket prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -1825,7 +1737,7 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
                 setlen(prim.polyG3, 1);
                 prim.tpage->code[0] = 0xE1000220;
                 addPrim(&ot[sp->otz], prim.polyG3);
-                prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+                prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
             }
         }
     }
@@ -1859,7 +1771,7 @@ void FinalGet_ShieldBreak_80140F08(FinalGetBoss *boss, SVECTOR *pos) {
     boss->timer = 0x168;
     boss->shield = 0;
     boss->radius = 0x80;
-    FinalGet_FloorDebrisSpawn_801407E4((UPos *)pos, 0x20);
+    FinalGet_FloorDebrisSpawn_801407E4((Vec3u *)pos, 0x20);
     Effect_Spawn_80069918(0x112, pos);
     Sound_PlaySE_800878D0(0x92);
     Camera_Shake_80048A20(1);
@@ -2107,7 +2019,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         Collision_GetType_80072214(*(u16 *)&o->contact & 0xFFF);
 
         if (o->shield == 0) {
-            FinalGet_ChunksBurst_8013D364((SparkSrc *)&D_80142318_bossCenterP2);
+            FinalGet_ChunksBurst_8013D364((Vec3u *)&D_80142318_bossCenterP2);
             Camera_Shake_80048A20(0);
             Effect_Explosion_8006B450(D_80142318_bossCenterP2.vx, D_80142318_bossCenterP2.vy, D_80142318_bossCenterP2.vz);
             FinalGet_SetBossState_8013F398(0x16);
@@ -2142,7 +2054,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             o->knockZ = -v10.vz / 32;
             Sound_PlaySE_800878D0(0x60);
             Sound_PlaySE_800878D0(0x69);
-            FinalGet_FloorDebrisSpawn_801407E4((UPos *)&D_80142318_bossCenterP2, 0x20);
+            FinalGet_FloorDebrisSpawn_801407E4((Vec3u *)&D_80142318_bossCenterP2, 0x20);
 
             if (o->shield != 0) {
                 o->shield -= 2;

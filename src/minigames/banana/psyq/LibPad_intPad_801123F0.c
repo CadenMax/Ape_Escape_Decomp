@@ -1,5 +1,6 @@
 #include "ctx.h"
-typedef struct { u8 pad[0xE]; u16 baud; } Reg; // SIO0 baud register (0x1F80104E)
+#include "mini3_libpad.h"
+// SIO0 baud register (0x1F80104E)
 extern s32 D_80118C50_padChanStart;
 extern s32 D_80118C54_padChanStop;
 extern s32 D_80118C68_padVsyncFlag;
@@ -8,7 +9,7 @@ extern s32 D_80118C34_padPorts;
 extern s32 D_80118C40_padSioChan;
 extern s32 D_80118C44_padSioState;
 extern s32 D_80118C48_padTotalCurr;
-extern Reg *D_80118C64_sioRegs;
+extern SioRegs *D_80118C64_sioRegs;
 extern s32 D_8011CAF0_padRestPeriod[];
 extern void (*D_80118C00_padFuncNextPort)(s32);
 extern s32 LibPad_padInitSioMode_80112680(s32);

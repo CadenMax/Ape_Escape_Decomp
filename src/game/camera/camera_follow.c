@@ -61,13 +61,6 @@ typedef struct {
     s16 eyeTargetZ;                     // eye z target
 } EyeTargetScratch;
 
-// A 3 x u16 vector on the stack (6 bytes; Camera_KeepEyeAboveGround_80048F8C).
-typedef struct {
-    u16 x;
-    u16 y;
-    u16 z;
-} Vec3u16;
-
 // RotTransPers' screen position and depth (Camera_FollowAimRCCar_8004AA78).
 typedef struct {
     u16 x;
@@ -153,35 +146,12 @@ typedef struct {
     s8 rcAim;                           // CameraActor.rcAim (1 here)
 } FollowInitView;
 
-// Pad.held through its absolute alias D_800E5538_padHeld (a struct: a plain u32 schedules differently).
-typedef struct {
-    u32 held;                           // Pad.held
-} PadHeld;
-
-// The left stick of Pad as Slingshot_AimMarker_8004AF98 reads it.
-typedef struct {
-    u8 pad0[0xA2];
-    s8 stickLeftX;                      // Pad.stick.b[2], left stick X
-    u8 padA3[0x180 - 0xA3];
-    u16 leftMag;                        // Pad.leftMag
-} AimPad;
-
-// CameraActor as Slingshot_AimMarker_8004AF98 reads it (dist as its low halfword).
-typedef struct {
-    u8 pad0[0x30];
-    u8 stillFrames;                     // CameraActor.stillFrames
-    u8 pad31[0x38 - 0x31];
-    u16 dist;                           // CameraActor.dist read as its low u16; the left stick Y adds / subtracts it to scratchpad[1]
-    u8 pad3A[0x40 - 0x3A];
-    s32 yaw;                            // CameraActor.yaw
-} AimCamView;
-
 // A vehicle camera hook of the stage modules (D_80141390_specterFactoryTankCams, D_8014440C_tvTowerTankCams).
 typedef void (*VehicleCamFn)(int);
 
 extern u32 D_800E5560_padLeftMag;
 extern u8 D_800E69C8_camRadarView;
-extern PadHeld D_800E5538_padHeld;
+extern Pad D_800E5538_padHeld;
 extern u8 D_800E69A8_camFollowCam;
 extern CameraActor *D_800B4E00_cameras;
 extern MATRIX D_800E7980_viewMatrix;
@@ -220,7 +190,7 @@ extern int EventCam_IsPlaying_8004D124(void);
 extern s32 Boss_DenySlingshotAim_8005AB8C(void);
 
 s32 RCCar_UseAimCamera_8004A998(void);
-void Slingshot_AimMarker_8004AF98(AimCamView *o);
+void Slingshot_AimMarker_8004AF98(CameraActor *o);
 void Camera_CallVehicleHook_8004B5B0(int idx, int arg, VehicleCamFn *tbl);
 
 void Camera_TrackFocus_80048DF0(CameraActor *cam) {
@@ -255,7 +225,7 @@ void Camera_TrackFocus_80048DF0(CameraActor *cam) {
 
 void Camera_KeepEyeAboveGround_80048F8C(CameraActor *cam) {
     FollowScratch *sc;
-    Vec3u16 dir;
+    Vec3u dir;
     s32 ground;
     s32 top;
 
@@ -324,6 +294,7 @@ void Camera_ProbeGroundBlock_8004908C(CameraActor *cam, s32 restoreYaw) {
     }
 }
 
+// Pad.held through its absolute alias D_800E5538_padHeld (a struct: a plain u32 schedules differently).
 void Camera_ReadDpad_8004925C(CameraActor *cam) {
     s32 stickX;
     s32 stickY;
@@ -343,11 +314,11 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
         cam->inputYaw = 0;
 
         if ((stickX != 0) || ((cam->swingTimer == 0) && (cam->recenterTimer == 0))) {
-            if ((D_800E5538_padHeld.held & 0x2000) || (stickX > 0)) {
+            if (((u32)D_800E5538_padHeld.samples[0].w & 0x2000) || (stickX > 0)) {
                 cam->inputYaw = 0x22;
                 cam->stillFrames = 0;
                 cam->clearFrames = 0;
-            } else if ((D_800E5538_padHeld.held & 0x8000) || (stickX < 0)) {
+            } else if (((u32)D_800E5538_padHeld.samples[0].w & 0x8000) || (stickX < 0)) {
                 cam->inputYaw = -0x22;
                 cam->stillFrames = 0;
                 cam->clearFrames = 0;
@@ -356,7 +327,7 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
 
         cam->inputEyeY = 0;
 
-        if ((D_800E5538_padHeld.held & 0x1000) || (stickY > 0)) {
+        if (((u32)D_800E5538_padHeld.samples[0].w & 0x1000) || (stickY > 0)) {
             limit = scratch[0xD] - 0x404;
             cam->inputEyeY = -0x30;
 
@@ -365,7 +336,7 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
             }
         }
 
-        if ((D_800E5538_padHeld.held & 0x4000) || (stickY < 0)) {
+        if (((u32)D_800E5538_padHeld.samples[0].w & 0x4000) || (stickY < 0)) {
             limit = scratch[0xD] + 0x100;
             cam->inputEyeY = 0x30;
 
@@ -722,7 +693,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     sc->eyeTargetY = sc->posY + (ofsB - 0x80);
 
     if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
-        Slingshot_AimMarker_8004AF98((AimCamView *)cam);
+        Slingshot_AimMarker_8004AF98(cam);
     }
 
     if (cam->blockHold != 0) {
@@ -1046,7 +1017,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     }
 
     if (D_800E6990_cameraCtl.slingshotAim == 1) {
-        Slingshot_AimMarker_8004AF98((AimCamView *)actor);
+        Slingshot_AimMarker_8004AF98(actor);
     }
 }
 
@@ -1056,7 +1027,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
 // Otherwise, only in those states, the left stick turns the camera actor's yaw (o->yaw) and its Y moves
 // scratchpad[1], and the sprite is drawn at half size at a point ahead of Spike and 0x80 above his feet, with
 // a short line at the ground below it.
-void Slingshot_AimMarker_8004AF98(AimCamView *o) {
+void Slingshot_AimMarker_8004AF98(CameraActor *o) {
     s16 *scr = (s16 *)0x1F800000;
     SVECTOR v;
     AimScreenPos out;
@@ -1070,7 +1041,7 @@ void Slingshot_AimMarker_8004AF98(AimCamView *o) {
     s16 w;
     s16 h;
     s32 t;
-    AimPad *pad;
+    Pad *pad;
     PolyFT4 *p;
     u8 *pp;
     u32 *ot;
@@ -1110,11 +1081,11 @@ void Slingshot_AimMarker_8004AF98(AimCamView *o) {
         }
 
         {
-            pad = (AimPad *)&D_800E53E0_pad;
+            pad = (Pad *)&D_800E53E0_pad;
             mode = 2;
 
             if ((pad->leftMag >= 0x33) && (Boss_RoomId_8005AB20() == 0)) {
-                if (pad->stickLeftX > 0) {
+                if (pad->stick.b[2] > 0) {
                     o->yaw = (o->yaw + 0xFEA) % 0x1000;
                     o->stillFrames = 0;
                 } else {
@@ -1123,7 +1094,7 @@ void Slingshot_AimMarker_8004AF98(AimCamView *o) {
                 }
 
                 if (D_800E5483_padStickLeftY < (-0x50)) {
-                    scr[1] += o->dist;
+                    scr[1] += *(u16 *)&o->dist;
                     {
                         s32 nv = scr[1];
 
@@ -1132,7 +1103,7 @@ void Slingshot_AimMarker_8004AF98(AimCamView *o) {
                         }
                     }
                 } else if (D_800E5483_padStickLeftY > 0x50) {
-                    scr[1] -= o->dist;
+                    scr[1] -= *(u16 *)&o->dist;
                 }
             }
 
@@ -1295,18 +1266,18 @@ void Camera_FollowBoat_8004B61C(CameraActor *cam) {
     cam->dist = (cam->dist + 0x464) / 2;
     Camera_FocusFacing_80047380(cam);
 
-    if ((D_800E5538_padHeld.held & 0xA000) == 0) {
+    if (((u32)D_800E5538_padHeld.samples[0].w & 0xA000) == 0) {
         if (sp->focusDirCross < -0xB6) {
             cam->yaw = (cam->yaw + 0x1016) % 0x1000;
         } else if (sp->focusDirCross >= 0xB7) {
             cam->yaw = (cam->yaw + 0xFEA) % 0x1000;
         }
     } else {
-        if (D_800E5538_padHeld.held & 0x8000) {
+        if ((u32)D_800E5538_padHeld.samples[0].w & 0x8000) {
             cam->yaw = (cam->yaw + 0xFC8) % 0x1000;
         }
 
-        if (D_800E5538_padHeld.held & 0x2000) {
+        if ((u32)D_800E5538_padHeld.samples[0].w & 0x2000) {
             cam->yaw = (cam->yaw + 0x1038) % 0x1000;
         }
     }

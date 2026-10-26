@@ -15,13 +15,6 @@
 #include "sound.h"
 #include "pad.h"
 
-typedef struct Actor {
-    s8 pad0[0xA];
-    s16 eyeX;                           // 0x0A CameraActor.eye.vx
-    s16 unkC;
-    s16 eyeZ;                           // 0x0E CameraActor.eye.vz
-} Actor;
-
 typedef struct Scratch {
     s16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484)
     s16 eyeTargetY;                     // eye target y
@@ -40,54 +33,12 @@ typedef struct Scratch {
     u16 eyeToFocusZ;                    // see eyeToFocusX; eyeTargetZ = focusZ - eyeToFocusZ / 3
 } Scratch;
 
-typedef struct Type1DUpdatePlayer {
-    char pad0[0x24]; // 0x00
-    u16 unk24; // 0x24
-    u16 unk26; // 0x26
-    u16 unk28; // 0x28
-    u16 unk2A; // 0x2A
-    u16 unk2C; // 0x2C
-} Type1DUpdatePlayer;
-
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 pad;
-} Vec3s;
-
 typedef struct {
     u8 pad0[0x134];
     u8 mode;
     u8 pad135[0x12B];
     s16 x;
 } Extra;
-
-typedef struct Arg {
-    u8  pad0[0x2];
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 holdTimer;                      // frames held at angle 0 (state 1)
-    u8  pad8[0x2];
-    u16 angleMax;                       // largest tilt angle
-    u8  padC[0xA];
-    u16 angle;                          // 0x16 Mechanism.unk16 slot; here the tilt angle (RoomModel_RotateByDir angle)
-} Arg;
-
-typedef struct Arg0 {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: 0 falls, 1 holds at 0, 2 rises
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 holdTimer;                      // frames held at angle 0 (state 1)
-    s16 dir;                            // TiltPanel_UpdateBox_80092404 dir, 0-7 (it shapes the box differently for 0-3 / 4-7 and switches on all eight); not read in this file, which always rotates with RotateByDir dir 3
-    s16 angleMax;                       // largest tilt angle
-    s16 model;                          // room model rotated (RoomModel_RotateByDir idx)
-    s16 angleUpStep;                    // added to angle per frame while it rises
-    s16 unk10; // 0x10
-    s16 holdFrames;                     // frames held at angle 0
-    s16 angleDownStep;                  // subtracted from angle per frame while it falls
-    s16 angle;                          // 0x16 Mechanism.unk16 slot; here the tilt angle (RoomModel_RotateByDir angle)
-} Arg0;
 
 extern u16 D_800AE9D0_rand1;
 extern s32 D_800EC2C8_playerPosY;
@@ -96,10 +47,10 @@ extern s16 D_800EC2C4_playerPosX;
 extern s16 D_8013E9A4_ambientSePhase;
 extern s16 D_8013E9A6_ambientSeTimer;
 
-extern void Camera_GetAimPoint_8004B914(Actor *, s32, DVECTOR *);
-extern void Camera_EaseAt_80047578(Actor *, s32, s32, s32);
+extern void Camera_GetAimPoint_8004B914(CameraActor *, s32, DVECTOR *);
+extern void Camera_EaseAt_80047578(CameraActor *, s32, s32, s32);
 extern void VectorNormalSS(void *, void *);
-extern void Camera_EaseEye_80047484(Actor *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(CameraActor *, s32, s32, s32);
 extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
 // Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
 extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
@@ -120,17 +71,17 @@ extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
 extern s16 Zako_MoveAboveGround_80056400(Zako *, s32);
 extern s32 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, void *arg2);
 extern void *memset(void *dst, s32 val, s32 len);
-extern void Effect_StartLightColumn_8006B37C(Vec3s *arg0);
+extern void Effect_StartLightColumn_8006B37C(SVECTOR *arg0);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
 // Called through a cast where the bytes need it: calls that read an s32 return value.
 extern void Sound_PlaySEAt_80087AF8(s32 arg0, RoomObj *arg1);
-extern s16 TiltPanel_UpdateBox_80092404(Arg0 *, RoomObj *);
+extern s16 TiltPanel_UpdateBox_80092404(Mechanism *, RoomObj *);
 extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
 // ---- Primitive Beach ------------------------------------------------------
 
-void PrimitiveBeach_CameraHook_8013D000(Actor *actor) {
+void PrimitiveBeach_CameraHook_8013D000(CameraActor *actor) {
     Scratch *sc = (Scratch *) 0x1F800000;
     DVECTOR aim;
     u16 px;
@@ -147,9 +98,9 @@ void PrimitiveBeach_CameraHook_8013D000(Actor *actor) {
     px = sc->focusX;
     sc->eyeTargetX = (aim.vx * 7 + (s16) px) / 8;
     sc->eyeTargetY = aim.vy - D_800E6980_camZoneBox.half.vy * 2;
-    sc->eyeToFocusX = px - actor->eyeX;
+    sc->eyeToFocusX = px - actor->eye.vx;
     sc->eyeToFocusY = 0;
-    sc->eyeToFocusZ = sc->focusZ - actor->eyeZ;
+    sc->eyeToFocusZ = sc->focusZ - actor->eye.vz;
     VectorNormalSS((void *) 0x1F800048, (void *) 0x1F800048);
     sc->eyeTargetZ = sc->focusZ - (s16) sc->eyeToFocusZ / 3;
     Camera_EaseEye_80047484(actor, 6, 6, 6);
@@ -525,13 +476,13 @@ void ZakoAI_Type19_StopLoopSE_8013DDB4(Zako *z) {
 }
 
 void ZakoAI_Type19_StartLightColumn_8013DDF8(Zako *z) {
-    Vec3s pos;
-    Vec3s tmp;
+    SVECTOR pos;
+    SVECTOR tmp;
 
     memset(&tmp, 0, 8);
-    tmp.x = z->posX;
-    tmp.y = z->posY;
-    tmp.z = z->posZ;
+    tmp.vx = z->posX;
+    tmp.vy = z->posY;
+    tmp.vz = z->posZ;
     pos = tmp;
     Effect_StartLightColumn_8006B37C(&pos);
 }
@@ -655,7 +606,21 @@ s32 PrimitiveBeach_AmbientSE_8013E0F4(void) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-s32 Mechanism_AutoTiltInit_8013E1E4(Arg *e) {
+// Mechanism fields as Mechanism_AutoTiltInit_8013E1E4 and Mechanism_AutoTiltUpdate_8013E278 use them:
+//   state: 0 falls, 1 holds at 0, 2 rises
+//   unk6 (holdTimer): frames held at angle 0 (state 1)
+//   unk8 (dir): TiltPanel_UpdateBox_80092404 dir, 0-7 (it shapes the box differently for 0-3 / 4-7 and switches on all eight); not read in this file, which always rotates with RotateByDir dir 3
+//   unkA (angleMax): largest tilt angle
+//   unkC (model): room model rotated (RoomModel_RotateByDir idx)
+//   unkE (angleUpStep): added to angle per frame while it rises
+//   unk12 (holdFrames): frames held at angle 0
+//   unk14 (angleDownStep): subtracted from angle per frame while it falls
+//   unk16 (angle): here the tilt angle (RoomModel_RotateByDir angle)
+// Mechanism fields as Mechanism_AutoTiltInit_8013E1E4 uses them:
+//   unk6 (holdTimer): frames held at angle 0 (state 1)
+//   unkA (angleMax): largest tilt angle
+//   unk16 (angle): here the tilt angle (RoomModel_RotateByDir angle)
+s32 Mechanism_AutoTiltInit_8013E1E4(Mechanism *e) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
@@ -666,29 +631,29 @@ s32 Mechanism_AutoTiltInit_8013E1E4(Arg *e) {
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
     e->state = 0;
-    e->holdTimer = 0;
-    e->angle = e->angleMax;
-    obj->shape = (s32)TiltPanel_UpdateBox_80092404((Arg0 *)e, obj);
+    e->unk6 = 0;
+    e->unk16 = e->unkA;
+    obj->shape = (s32)TiltPanel_UpdateBox_80092404(e, obj);
     return 0;
 }
 
-s32 Mechanism_AutoTiltUpdate_8013E278(Arg0 *e) {
+s32 Mechanism_AutoTiltUpdate_8013E278(Mechanism *e) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
 
     switch (e->state) {
     case 0:
-        e->angle -= e->angleDownStep;
-        if (e->angle < 0) {
-            e->angle = 0;
+        e->unk16 -= e->unk14;
+        if (e->unk16 < 0) {
+            e->unk16 = 0;
             e->state = 1;
-            e->holdTimer = 0;
+            e->unk6 = 0;
         }
         break;
     case 1:
-        e->holdTimer++;
-        if (e->holdFrames < e->holdTimer) {
+        e->unk6++;
+        if (e->unk12 < e->unk6) {
             e->state = 2;
 
             if (D_800EC2A0_player.posX >= 0 || D_800EC2A0_player.posZ < -0x7FF) {
@@ -697,9 +662,9 @@ s32 Mechanism_AutoTiltUpdate_8013E278(Arg0 *e) {
         }
         break;
     case 2:
-        e->angle += e->angleUpStep;
-        if (e->angleMax < e->angle) {
-            e->angle = e->angleMax;
+        e->unk16 += e->unkE;
+        if (e->unkA < e->unk16) {
+            e->unk16 = e->unkA;
             e->state = 0;
         }
         break;
@@ -708,13 +673,13 @@ s32 Mechanism_AutoTiltUpdate_8013E278(Arg0 *e) {
 done:
     obj->shape = TiltPanel_UpdateBox_80092404(e, obj);
 
-    if (e->angleMax / 2 < e->angle) {
+    if (e->unkA / 2 < e->unk16) {
         obj->colFlags = 0xE;
     } else {
         obj->colFlags = 6;
     }
 
-    RoomModel_RotateByDir_80091CE4(3, e->model, e->angle);
+    RoomModel_RotateByDir_80091CE4(3, e->unkC, e->unk16);
     return 0;
 }
 

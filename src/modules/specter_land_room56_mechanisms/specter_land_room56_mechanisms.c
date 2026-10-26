@@ -11,11 +11,6 @@
 #include "roommodel.h"
 #include "sound.h"
 
-typedef struct Arg {
-    u8 pad0[0x2];
-    s16 state;                          // Mechanism.state
-} Arg;
-
 extern u16 D_800E6A7E_zako0Status;
 extern s32 Cutscene_IsActive_8009B880(void);
 
@@ -30,7 +25,7 @@ s32 Mechanism_Room56BossEventInit_80145670(Mechanism *e) {
 }
 
 // Room 0x56 event: starts the boss fight at once, then cutscene 0xB once D_800E6A7E_zako0Status is 1, then Game_Transition(0x12).
-s32 Mechanism_Room56BossEventUpdate_80145684(Arg *ev) {
+s32 Mechanism_Room56BossEventUpdate_80145684(Mechanism *ev) {
     switch (ev->state) {
     case 0:
     case 2:

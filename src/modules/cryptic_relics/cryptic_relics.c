@@ -12,91 +12,6 @@
 #include "roomobj.h"
 #include "roommodel.h"
 
-typedef struct Foo {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 starts the event camera
-} Foo;
-
-typedef struct Ent {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    u8 pad4[4];
-    s16 watchEntry;                     // spawn entry whose state 1 starts the event camera (< 0 = none)
-    s16 eventCam;                       // event camera number + 1
-} Ent;
-
-typedef struct EntA {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 unk8;                           // 0 hides the room model (areaMask 0) until the chain starts it (PathChainStart / PathChainUpdate show it only when this is 0)
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;                          // start state: copied to state at init; 1 shows the model and puts the box in mode 2 (running); Mechanisms_RestoreStates_8005AF6C writes it from the saved state (1 if the chain was in state 3 when Spike left) (seen in PCSX-Redux, in-game tests round 14)
-    s16 unk16;
-} EntA;
-
-typedef struct Msg {
-    s16 unk0;
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 unk8;
-    u16 colFlags;                       // collision flags given to the box when triggered
-    s16 target;                         // spawn entry this one triggers
-    s16 unkE;
-} Msg;
-
-typedef struct Task {
-    s16 unk00; // 0x00
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk06; // 0x06
-    s16 unk08; // 0x08
-    s16 unk0A; // 0x0A
-    s16 stopStep;                       // the box stops (mode 1, state 2) once RoomObj.unk32 (path step counter) reaches stopStep*2
-    s16 unk0E; // 0x0E
-    s16 unk10; // 0x10
-    s16 unk12; // 0x12
-    s16 unk14; // 0x14
-    s16 seStep;                         // SE 0x2A plays when RoomObj.unk32 (path step counter) equals seStep*2
-} Task;
-
-typedef struct Anim {
-    s16 x;                              // path node x
-    s16 y;                              // path node y
-    s16 z;                              // path node z
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 duration;                       // segment length in units of 2 frames (lerp over duration*2 frames)
-    s16 next;                           // index of the next path node
-} Anim;
-
-typedef struct Obj {
-    s16 x;                              // 0x00 RoomObj.x
-    s16 y;                              // 0x02 RoomObj.y
-    s16 z;                              // 0x04 RoomObj.z
-    s16 unk6[3];
-    s16 phase;                          // 0x0C RoomObj.phase (kind 2: frame within the current segment)
-    s16 model;                          // 0x0E RoomObj.model, -1 = none
-    s16 unk10[8];
-    s16 areaMask;                       // 0x20 RoomObj.areaMask
-    s16 unk22;
-    s16 baseX;                          // 0x24 RoomObj.baseX (kind 2: the current segment's start)
-    s16 baseY;                          // 0x26 RoomObj.baseY
-    s16 baseZ;                          // 0x28 RoomObj.baseZ
-    s16 unk2A[4];
-    s16 unk32;
-} Obj;
-
 extern s32 D_800EC2C8_playerPosY;
 extern u8 D_8013E980_breakableChunks[];
 
@@ -115,7 +30,7 @@ extern void Zako_SetMoveDir_80055544(Zako *z, s16 *dir, s32 speed, s16 turnFlag)
 extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
 extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
 extern s16 Zako_MoveAboveGround_80056400(Zako *, s32);
-extern void EventCam_Start_8004D3BC(s32, Ent *);
+extern void EventCam_Start_8004D3BC(s32, Mechanism *);
 extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Mechanism_Trigger_8008FD10(s16, Mechanism *);
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
@@ -126,11 +41,11 @@ extern void Effect_SpawnAtPlayer_8006AB70(void);
 extern void Effect_SpawnChunks_80070310(RoomObj *, void *);
 extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
 extern void Mechanism_FallToGround_80091678(RoomObj *arg0, Mechanism *arg1);
-extern void Sound_PlaySE_800878D0(s32 arg0, Task *arg1);
-extern s16 RoomObj_AreaMask_80088ACC(Obj *);
+extern void Sound_PlaySE_800878D0(s32 arg0, Mechanism *arg1);
+extern s16 RoomObj_AreaMask_80088ACC(RoomObj *);
 
 s32 Mechanism_PathChainStart_8013DC70(s32 entryIdx, s16 state);
-s32 CrypticRelics_PathLerp_8013E54C(Obj *obj);
+s32 CrypticRelics_PathLerp_8013E54C(RoomObj *obj);
 
 // ---- Zako type 0x0D -------------------------------------------------------
 
@@ -382,12 +297,14 @@ void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-s32 Mechanism_CamOnTriggerInit_8013D950(Foo *e) {
+// Mechanism fields as Mechanism_CamOnTriggerInit_8013D950 uses them:
+//   unk8 (watchEntry): spawn entry whose state 1 starts the event camera
+s32 Mechanism_CamOnTriggerInit_8013D950(Mechanism *e) {
     s32 state;
     Mechanism *trigger;
 
     e->unk6 = 0;
-    trigger = D_800EC410_game.mechanisms + e->watchEntry;
+    trigger = D_800EC410_game.mechanisms + e->unk8;
     state = trigger->state;
     if (state == 1) {
         e->state = state;
@@ -398,13 +315,16 @@ s32 Mechanism_CamOnTriggerInit_8013D950(Foo *e) {
     return 0;
 }
 
-s32 Mechanism_CamOnTriggerUpdate_8013D9A4(Ent *e) {
+// Mechanism fields as Mechanism_CamOnTriggerUpdate_8013D9A4 uses them:
+//   unk8 (watchEntry): spawn entry whose state 1 starts the event camera (< 0 = none)
+//   unkA (eventCam): event camera number + 1
+s32 Mechanism_CamOnTriggerUpdate_8013D9A4(Mechanism *e) {
     s16 trigIdx;
     s32 state;
     s32 offset;
     Mechanism *trigger;
 
-    trigIdx = e->watchEntry;
+    trigIdx = e->unk8;
     if (trigIdx < 0) {
         return 0;
     }
@@ -419,14 +339,17 @@ s32 Mechanism_CamOnTriggerUpdate_8013D9A4(Ent *e) {
     state = trigger->state;
     if (state == 1) {
         e->state = state;
-        EventCam_Start_8004D3BC(e->eventCam - 1, e);
+        EventCam_Start_8004D3BC(e->unkA - 1, e);
         D_800EC410_game.freezeFlags = 3;
     }
 
     return 0;
 }
 
-s32 Mechanism_PathChainInit_8013DA34(EntA *e) {
+// Mechanism fields as Mechanism_PathChainInit_8013DA34 uses them:
+//   unk8: 0 hides the room model (areaMask 0) until the chain starts it (PathChainStart / PathChainUpdate show it only when this is 0)
+//   unk14: start state: copied to state at init; 1 shows the model and puts the box in mode 2 (running); Mechanisms_RestoreStates_8005AF6C writes it from the saved state (1 if the chain was in state 3 when Spike left) (seen in PCSX-Redux, in-game tests round 14)
+s32 Mechanism_PathChainInit_8013DA34(Mechanism *e) {
     RoomObj *obj;
     s16 model;
 
@@ -556,7 +479,10 @@ s32 Mechanism_TriggerRelayInit_8013DD08(Mechanism *e) {
 }
 
 // Room 0x10 mechanism update paired with Mechanism_TriggerRelayInit_8013DD08: state 1 (set by Mechanism_Trigger) applies its colFlags field and kind axis 0x400/0x500, triggers entry target and goes to state 2; state 0 keeps colFlags 0.
-s32 Mechanism_TriggerRelayUpdate_8013DDD8(Msg *e) {
+// Mechanism fields as Mechanism_TriggerRelayUpdate_8013DDD8 uses them:
+//   unkA (colFlags): collision flags given to the box when triggered
+//   unkC (target): spawn entry this one triggers
+s32 Mechanism_TriggerRelayUpdate_8013DDD8(Mechanism *e) {
     RoomObj *obj;
     s16 state;
     u16 kind;
@@ -572,17 +498,17 @@ s32 Mechanism_TriggerRelayUpdate_8013DDD8(Msg *e) {
         }
     } else {
         kind = obj->kind & 0xF0FF;
-        obj->colFlags = e->colFlags;
+        obj->colFlags = e->unkA;
         obj->kind = kind;
 
-        if (e->colFlags & 0xE) {
+        if (e->unkA & 0xE) {
             v = kind | 0x400;
         } else {
             v = kind | 0x500;
         }
 
         obj->kind = v;
-        Mechanism_Trigger_8008FD10(e->target, (Mechanism *)e);
+        Mechanism_Trigger_8008FD10(e->unkC, e);
         e->state = 2;
     }
 
@@ -777,25 +703,28 @@ s32 Mechanism_PathMoverInit_8013E3A4(Mechanism *e) {
         e->state = 2;
 
         while (obj->unk32 < e->unkC * 2 + 1) {
-            CrypticRelics_PathLerp_8013E54C((Obj *)obj);
+            CrypticRelics_PathLerp_8013E54C(obj);
         }
     }
 
     return 0;
 }
 
-s32 Mechanism_PathMoverUpdate_8013E4A8(Task *e) {
+// Mechanism fields as Mechanism_PathMoverUpdate_8013E4A8 uses them:
+//   unkC (stopStep): the box stops (mode 1, state 2) once RoomObj.unk32 (path step counter) reaches stopStep*2
+//   unk16 (seStep): SE 0x2A plays when RoomObj.unk32 (path step counter) equals seStep*2
+s32 Mechanism_PathMoverUpdate_8013E4A8(Mechanism *e) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
 
     if (e->state == 1) {
-        if (obj->unk32 >= (e->stopStep * 2)) {
+        if (obj->unk32 >= (e->unkC * 2)) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             e->state = 2;
         }
 
-        if (obj->unk32 == (e->seStep * 2)) {
+        if (obj->unk32 == (e->unk16 * 2)) {
             Sound_PlaySE_800878D0(0x2A, e);
         }
     }
@@ -805,8 +734,8 @@ s32 Mechanism_PathMoverUpdate_8013E4A8(Task *e) {
 
 // ---- Cryptic Relics -------------------------------------------------------
 
-s32 CrypticRelics_PathLerp_8013E54C(Obj *obj) {
-    Anim *anim;
+s32 CrypticRelics_PathLerp_8013E54C(RoomObj *obj) {
+    PathNode *anim;
     RoomModel *node;
     s16 t;
     s16 model;
@@ -819,7 +748,7 @@ s32 CrypticRelics_PathLerp_8013E54C(Obj *obj) {
         return 0;
     }
 
-    anim = &((Anim *)D_800EC410_game.pathNodes)[obj->unk22];
+    anim = &(D_800EC410_game.pathNodes)[obj->unk22];
     t = obj->phase;
     denom = anim->duration * 2;
     nx = (u16)obj->baseX + t * (anim->x - obj->baseX) / denom;
@@ -844,11 +773,11 @@ s32 CrypticRelics_PathLerp_8013E54C(Obj *obj) {
     if (obj->phase >= anim->duration * 2) {
         obj->phase = 0;
         obj->unk22 = anim->next;
-        if (((Anim *)D_800EC410_game.pathNodes)[obj->unk22].duration <= 0) {
-            obj->baseX = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].x;
-            obj->baseY = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].y;
-            obj->baseZ = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].z;
-            obj->unk22 = ((Anim *)D_800EC410_game.pathNodes)[obj->unk22].next;
+        if ((D_800EC410_game.pathNodes)[obj->unk22].duration <= 0) {
+            obj->baseX = (D_800EC410_game.pathNodes)[obj->unk22].x;
+            obj->baseY = (D_800EC410_game.pathNodes)[obj->unk22].y;
+            obj->baseZ = (D_800EC410_game.pathNodes)[obj->unk22].z;
+            obj->unk22 = (D_800EC410_game.pathNodes)[obj->unk22].next;
             obj->unk32 = 0;
         } else {
             obj->baseX = anim->x;

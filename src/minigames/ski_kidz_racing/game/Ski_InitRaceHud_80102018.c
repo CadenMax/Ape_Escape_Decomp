@@ -1,27 +1,8 @@
 // Sets up the race HUD: the course map sprite and dots, rank sprites, the three time labels, the racer icons, and resets the lap count, lap times, flash timers and message queue.
 #include "ctx.h"
 #include "skiracer.h"
-
-typedef struct {
-    s32 unk0; // 0x00
-    u8 r0;                              // SPRT r0
-    u8 g0;                              // SPRT g0
-    u8 b0;                              // SPRT b0
-    u8 unk7; // 0x07
-    s16 x0;                             // SPRT x0
-    s16 y0;                             // SPRT y0
-    u8 u0;                              // SPRT u0
-    u8 v0;                              // SPRT v0
-    s16 clut;                           // SPRT clut
-    s16 w;                              // SPRT w
-    s16 h;                              // SPRT h
-} SubA;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} SubB;
+#include "mini2_sprt.h"
+#include "banana.h"
 
 typedef struct {
     u8 pad0[0xC];
@@ -47,16 +28,16 @@ extern s16 D_80140428_lapFlash[4];
 extern s16 D_8014040E_propTextCount;
 extern s16 D_801403D8_textGlyphCount;
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
-extern SubB D_80144E28_courseMapDrawModes[];
-extern SubA D_80141D58_courseMapSprites[];
-extern SubB D_801420B0_textDrawModesCopy[];
-extern SubB D_8015F228_textDrawModes[];
+extern DR_MODE D_80144E28_courseMapDrawModes[];
+extern Sprt D_80141D58_courseMapSprites[];
+extern DR_MODE D_801420B0_textDrawModesCopy[];
+extern DR_MODE D_8015F228_textDrawModes[];
 extern Line D_80142B28_courseMapDots[][5];
-extern SubA D_801558D0_rankSprites[];
-extern SubA D_80142AC8_fastestLapLabelSprites[];
-extern SubA D_80142AF0_lapTimeLabelSprites[];
-extern SubA D_80145898_totalTimeLabelSprites[];
-extern SubA D_8015D940_rankIconSprites[][2];
+extern Sprt D_801558D0_rankSprites[];
+extern Sprt D_80142AC8_fastestLapLabelSprites[];
+extern Sprt D_80142AF0_lapTimeLabelSprites[];
+extern Sprt D_80145898_totalTimeLabelSprites[];
+extern Sprt D_8015D940_rankIconSprites[][2];
 extern SkiRacer D_80141E30_racers[];
 extern s16 D_8013837C_charIconU[];
 extern u8 D_80139924_fastestLapLabel[];
@@ -67,14 +48,14 @@ extern s16 D_80179C48_timeFlash[];
 extern P2 D_80144E80_prevRacerTimes[];
 extern P2 D_80179BB8_racerTimes[];
 extern s16 D_8015DA08_messageTimers[];
-extern void SetDrawMode(SubB *, s32, s32, s32, s32);
-extern void SetSprt(SubA *);
+extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
+extern void SetSprt(Sprt *);
 extern void SetShadeTex(void *, s32);
-extern void SetSemiTrans(SubA *, s32);
+extern void SetSemiTrans(Sprt *, s32);
 extern void SetTile(Line *);
-extern void Ski_RenderTextToVram_801011A0(SubA *, s32, s32, u8 *);
+extern void Ski_RenderTextToVram_801011A0(Sprt *, s32, s32, u8 *);
 
-static inline void setspr(SubA *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
+static inline void setspr(Sprt *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
     q->r0 = c;
     q->g0 = c;
     q->b0 = c;
@@ -100,7 +81,7 @@ void Ski_InitRaceHud_80102018(void) {
     s32 ii;
 
     for (i = 0; i < 2; i++) {
-        SubA *q1;
+        Sprt *q1;
         SetDrawMode(&D_80144E28_courseMapDrawModes[i], 0, 0, 6, 0);
         q1 = &D_80141D58_courseMapSprites[i];
         D_801420B0_textDrawModesCopy[i] = D_8015F228_textDrawModes[i];
@@ -149,7 +130,7 @@ void Ski_InitRaceHud_80102018(void) {
     }
 
     for (i = 0; i < 4; i++) {
-        SubA *q2 = &D_801558D0_rankSprites[i];
+        Sprt *q2 = &D_801558D0_rankSprites[i];
         SetSprt(q2);
         SetSemiTrans(q2, 0);
         SetShadeTex(q2, 1);
@@ -176,10 +157,10 @@ void Ski_InitRaceHud_80102018(void) {
         // differently -- needed for the byte match
     loop3:
         {
-            SubA *q3;
+            Sprt *q3;
             k = D_80141E30_racers[j].character;
-            q3 = (SubA *)(j * 40 + ii * 20);
-            q3 = (SubA *)((u8 *)q3 + (s32)D_8015D940_rankIconSprites);
+            q3 = (Sprt *)(j * 40 + ii * 20);
+            q3 = (Sprt *)((u8 *)q3 + (s32)D_8015D940_rankIconSprites);
             u = D_8013837C_charIconU[k + 1];
             y = (u16)D_8013837C_charIconU[k];
             u -= y;

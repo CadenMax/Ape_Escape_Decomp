@@ -15,6 +15,8 @@
 #include "pad.h"
 #include "sound.h"
 #include "roommodel.h"
+#include "zako.h"
+#include "scriptctl.h"
 
 typedef struct {
     u8 tag[3];
@@ -64,48 +66,6 @@ typedef struct {
     Ent s[1];
 } Hdr;
 
-typedef struct {
-    u8 pad0[0x18];
-    u32 *animData;                      // animation data (after the anim table)
-    u8 pad1C[0x40];
-    s16 animFrame;                      // current animation frame
-    s16 anim;                           // current animation
-    s16 dirX;                           // facing direction x
-    s16 dirY;                           // facing direction y
-    s16 dirZ;                           // facing direction z
-    u8 pad66[0xA];
-    s16 loopAnim;                       // animation started when the current one passes its end; < 0 holds the last frame in GameOver_DrawCharacter_80136AA0 (the character)
-    s16 unk72;
-    u32 *anims;                         // {start, end} per animation
-    u8 pad78[0x10];
-} Model;
-
-typedef struct {
-    u16 start;                          // first frame of the animation
-    s16 end;                            // last frame of the animation
-} AnimEntry;
-
-typedef struct {
-    s8 pad0[0x14];
-    MATRIX *boneMats;                   // MATRIX * per bone
-    s8 pad18[0xC];
-    s32 posX;                           // position x
-    s32 posY;                           // position y
-    s32 posZ;                           // position z
-    s8 pad30[0x2C];
-    u16 animFrame;                      // current animation frame
-    u16 anim;                           // current animation
-    s8 pad60[0x10];
-    u16 loopAnim;                       // animation started when the current one passes its end
-    s8 pad72[2];
-    AnimEntry *anims;                   // {start, end} per animation
-} Actor;
-
-typedef struct AnimKey {
-    u16 start;                          // first frame of the animation
-    s16 end;                            // last frame of the animation
-} AnimKey;
-
 typedef struct UnkA {
     s32 unk00;
     s32 unk04;
@@ -125,7 +85,7 @@ typedef struct UnkA {
     s32 dir[4];                         // facing direction (dirX/Y/Z as s16 in the other copies)
     s16 loopAnim;                       // animation started when the current one passes its end; < 0 holds the last frame
     s16 unk72;
-    AnimKey *anims;                     // {start, end} per animation
+    AnimRange *anims;                     // {start, end} per animation
 } UnkA;
 
 typedef struct UnkB {
@@ -181,7 +141,7 @@ extern u16 D_80136E30_timer;
 extern u8 D_80136E34_loadList[];
 extern Cam D_80137010_camera;
 extern CdManager D_800E3950_cd;
-extern Actor D_80136F00_models;
+extern ScriptModel D_80136F00_models[];
 extern MATRIX D_800E7DC0_projVerts;
 extern Unk80136F88 D_80136F88_character;
 extern s32 D_80137060_variantCharacterY;
@@ -209,11 +169,11 @@ extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void DebugText_Reset_8008C470(void);
 extern void *Mem_Smalloc_8008C17C(s32);
 extern void RoomModel_Bind_80015C54(void *, u32 *);
-extern void Model_Bind_80015AE0(Model *, u32 *);
+extern void Model_Bind_80015AE0(ScriptModel *, u32 *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void Model_PoseBones_800157A0(Actor *, s32);
-extern void Model_ProjectVerts_80016A80(Actor *);
-extern void Model_Draw_80017CF4(void *, MATRIX *, Actor *);
+extern void Model_PoseBones_800157A0(ScriptModel *, s32);
+extern void Model_ProjectVerts_80016A80(ScriptModel *);
+extern void Model_Draw_80017CF4(void *, MATRIX *, ScriptModel *);
 extern void RoomModel_Project_8001610C(void *, MATRIX *, MATRIX *);
 extern void RoomModel_Draw_80017F1C(void *, MATRIX *, void *, s32);
 extern s32 rsin(s32);
@@ -444,6 +404,11 @@ s32 GameOver_CheckExit_80136724(void) {
     return 0;
 }
 
+// ScriptModel fields as GameOver_LoadModels_80136780 uses them:
+//   dirX: facing direction x
+//   dirY: facing direction y
+//   dirZ: facing direction z
+//   loopAnim: animation started when the current one passes its end; < 0 holds the last frame in GameOver_DrawCharacter_80136AA0 (the character)
 s32 GameOver_LoadModels_80136780(void) {
     Hdr *hdr = (Hdr *)0x80154000;
     u32 *q;
@@ -457,17 +422,17 @@ s32 GameOver_LoadModels_80136780(void) {
     }
 
     for (i = 0; i < 2; i++) {
-        Model_Bind_80015AE0(&((Model *)&D_80136F00_models)[i], (u32 *)hdr + hdr->m[i].off);
+        Model_Bind_80015AE0(&D_80136F00_models[i], (u32 *)hdr + hdr->m[i].off);
         q = (u32 *)(hdr->t[i].off * 4 + (s32)hdr);
-        ((Model *)&D_80136F00_models)[i].animData = q + *q + 1;
-        ((Model *)&D_80136F00_models)[i].anims = (u32 *)hdr + hdr->t[i].off + 1;
-        ((Model *)&D_80136F00_models)[i].animFrame = 0;
-        ((Model *)&D_80136F00_models)[i].anim = 0;
-        ((Model *)&D_80136F00_models)[i].loopAnim = 0;
-        ((Model *)&D_80136F00_models)[i].unk72 = 0;
-        ((Model *)&D_80136F00_models)[i].dirX = 0;
-        ((Model *)&D_80136F00_models)[i].dirY = 0;
-        ((Model *)&D_80136F00_models)[i].dirZ = -0x1000;
+        D_80136F00_models[i].animData = q + *q + 1;
+        D_80136F00_models[i].anims = (AnimRange *)((u32 *)hdr + hdr->t[i].off + 1);
+        D_80136F00_models[i].animFrame = 0;
+        D_80136F00_models[i].anim = 0;
+        D_80136F00_models[i].loopAnim = 0;
+        D_80136F00_models[i].flags = 0;
+        D_80136F00_models[i].dirX = 0;
+        D_80136F00_models[i].dirY = 0;
+        D_80136F00_models[i].dirZ = -0x1000;
     }
 
     return 0;
@@ -482,21 +447,22 @@ void GameOver_DrawSpinModels_801368CC(void) {
     rot.vx = 0;
     rot.vz = 0;
     rot.vy = D_800EC410_game.frame * 12;
-    RotMatrixZYX(&rot, D_80136F00_models.boneMats);
+    RotMatrixZYX(&rot, (MATRIX *)D_80136F00_models[0].boneMats);
 
-    D_80136F00_models.posX = 0;
-    D_80136F00_models.posY = 0;
-    D_80136F00_models.posZ = 0;
-    D_80136F00_models.animFrame = D_80136F00_models.animFrame + 1;
-    if (D_80136F00_models.anims[D_80136F00_models.anim].end < D_80136F00_models.animFrame) {
-        D_80136F00_models.animFrame = D_80136F00_models.anims[(s16)D_80136F00_models.loopAnim].start;
-        D_80136F00_models.anim = D_80136F00_models.loopAnim;
+    D_80136F00_models[0].posX = 0;
+    D_80136F00_models[0].posY = 0;
+    D_80136F00_models[0].posZ = 0;
+    D_80136F00_models[0].animFrame = D_80136F00_models[0].animFrame + 1;
+    // (u16): this function indexes with the unsigned animation number -- needed for the byte match
+    if ((s16)D_80136F00_models[0].anims[(u16)D_80136F00_models[0].anim].end < D_80136F00_models[0].animFrame) {
+        D_80136F00_models[0].animFrame = D_80136F00_models[0].anims[D_80136F00_models[0].loopAnim].start;
+        D_80136F00_models[0].anim = D_80136F00_models[0].loopAnim;
     }
 
-    Model_PoseBones_800157A0(&D_80136F00_models, 1);
-    Model_ProjectVerts_80016A80(&D_80136F00_models);
-    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_80136F00_models);
-    RoomModel_Project_8001610C(D_800B4E24_roomModels, D_80136F00_models.boneMats, &D_800E7DC0_projVerts);
+    Model_PoseBones_800157A0(D_80136F00_models, 1);
+    Model_ProjectVerts_80016A80(&D_80136F00_models[0]);
+    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_80136F00_models[0]);
+    RoomModel_Project_8001610C(D_800B4E24_roomModels, (MATRIX *)D_80136F00_models[0].boneMats, &D_800E7DC0_projVerts);
     RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels, 0);
 
     rot.vx = 0;
@@ -513,7 +479,7 @@ void GameOver_DrawSpinModels_801368CC(void) {
     mtx.t[0] = 0;
     mtx.t[1] = -0x80;
     mtx.t[2] = 0x60;
-    CompMatrix(D_80136F00_models.boneMats, &mtx, &mtx);
+    CompMatrix((MATRIX *)D_80136F00_models[0].boneMats, &mtx, &mtx);
 
     RoomModel_Project_8001610C(&D_800B4E24_roomModels[1], &mtx, &D_800E7DC0_projVerts);
     RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[1], 0);
@@ -529,7 +495,7 @@ void GameOver_DrawCharacter_80136AA0(void) {
 
     if (((UnkB *)&D_80137010_camera)->frame >= ((UnkB *)&D_80137010_camera)->startDelay) {
         p->animFrame = p->animFrame + 1;
-        if (p->anims[p->anim].end < p->animFrame) {
+        if ((s16)p->anims[p->anim].end < p->animFrame) {
             if (p->loopAnim < 0) {
                 p->animFrame = p->animFrame - 1;
                 flag = 1;
@@ -551,9 +517,9 @@ void GameOver_DrawCharacter_80136AA0(void) {
             p->posY = (p->posY + D_80137060_variantCharacterY + 0x30) >> 1;
         }
 
-        Model_PoseBones_800157A0((Actor *)p, 1);
-        Model_ProjectVerts_80016A80((Actor *)p);
-        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (Actor *)p);
+        Model_PoseBones_800157A0((ScriptModel *)p, 1);
+        Model_ProjectVerts_80016A80((ScriptModel *)p);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (ScriptModel *)p);
     }
 }
 

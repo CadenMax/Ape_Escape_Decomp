@@ -7,6 +7,7 @@
 // module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned
 // for each of its functions (tools/compiler_assignments.json).
 #include "ctx.h"
+#include "effect.h"
 #include "zako.h"
 #include "player.h"
 #include "game.h"
@@ -14,10 +15,7 @@
 #include "roomobj.h"
 #include "sound.h"
 #include "camera.h"
-
-typedef struct {
-    s8 b[8];
-} Bytes8;
+#include "zakoshots.h"
 
 typedef struct {
     Bytes8 pos;                         // position (x, y, z, pad)
@@ -28,149 +26,23 @@ typedef struct {
     s8 unk13;
 } Thing;
 
-typedef struct Obj {
-    u8 unk00[0x5C];
-    s16 animFrame;                      // 0x5C object header animFrame
-    s16 unk5E;
-    s16 unk60;
-    s16 dirY;                           // 0x62 object header dir.vy (zako.h:32 SVECTOR dir); zeroed here, Matrix_FromDirXZ_80014824 reads only dir[0]/dir[2]
-    s16 unk64;
-    s16 unk66;
-} Obj;
-
-typedef struct {
-    u8 unk00[0x14];
-    s32 boneMats;                       // 0x14 object header boneMats
-    u8 unk18[0xC];
-    s32 posX;                           // 0x24 position
-    s32 posY;                           // 0x28
-    s32 posZ;                           // 0x2C
-    u8 unk30[0x30];
-    s16 dirX;                           // 0x60 dir.vx
-    s16 unk62;
-    s16 dirZ;                           // 0x64 dir.vz
-} UnkA;
-
-typedef struct {
-    u8 unk00[0x4078];
-} UnkElem;
-
 typedef struct {
     s16 x, y, z, pad6;
     s16 vx, vy, vz, padE;
     s8 timer, pad11, owner, type;       // D_800E6A20_zako slot of the throwing zako
 } Type16UpdateShotsEntry;
 
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
-typedef struct Vec3u {
-    u16 x;
-    u16 y;
-    u16 z;
-} Vec3u;
-
-typedef struct Type14InitObj {
-    char pad0[0x44];
-    s16 radius;                         // 0x44 Zako.radius
-    s16 height;                         // 0x46 Zako.height (body height)
-    s16 attack;                         // 0x48 Zako.attack
-    s16 collFlags;                      // 0x4A Zako.collFlags
-    char pad4C[0x5C - 0x4C];
-    u16 animFrame;                      // 0x5C Zako.animFrame
-    char pad5E[0x7F - 0x5E];
-    u8 anim;                            // 0x7F Zako.anim
-    u8 state;                           // 0x80 Zako.state
-    char pad81[0x88 - 0x81];
-    AnimRange *animTable;                           // 0x88 Zako.animTable
-    char pad8C[0xA0 - 0x8C];
-    s16 shadowSize;                     // 0xA0 Zako.shadowSize
-    char padA2[0xA8 - 0xA2];
-    s16 unkA8;
-    char padAA[0xB0 - 0xAA];
-    s16 turnSpeed;                      // 0xB0 Zako.turnSpeed
-    char padB2[0xC8 - 0xB2];
-    u8 size;                            // 0xC8 Zako.size
-    char padC9[0xCD - 0xC9];
-    u8 hitAnim;                         // 0xCD Zako.hitAnim
-    char padCE[0xDC - 0xCE];
-    u8 drops;                           // 0xDC Zako.drops
-    char padDD[0xE0 - 0xDD];
-    u32 flags;                          // 0xE0 Zako.flags
-} Type14InitObj;
-
-typedef struct Arg {
-    s16 unk00;
-    s16 state;                          // 0x02 Mechanism.state: 0 armed, 1 broken
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-} Arg;
-
-typedef struct Cmd {
-    s16 unk00; // 0x00
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting, 1 sliding, 2 done
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk06; // 0x06
-    s16 watchEntry;                     // spawn entry whose state 1 starts the slide
-    u16 scale;                          // x per unit of the slide counter
-    s16 step;                           // slide counter increase per frame
-    u16 limit;                          // slide counter end value
-} Cmd;
-
-typedef struct EntityA {
-    s16 unk0;
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 starts the slide
-    u16 scale;
-    s16 step;
-    s16 limit;
-} EntityA;
-
-typedef struct Entity {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting, 1 fired
-    s16 unk4;
-    s16 unk6;
-    s16 target;                         // spawn entry set to state 5 when it fires
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;                          // nonzero: starts in state 1 with the target already set to 5 (where the value comes from is unverified)
-} Entity;
-
-typedef struct AndGateUpdateEntry {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4[10];
-} AndGateUpdateEntry;
-
-typedef struct AndGateUpdateObj {
-    s16 unk0;
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting, 1 fired
-    s16 unk4;
-    s16 unk6;
-    s16 target;                         // spawn entry set to state 5 when it fires
-    s16 watchEntry;                     // first spawn entry that must be in state 1
-    s16 watchEntry2;                    // second spawn entry that must be in state 1
-} AndGateUpdateObj;
-
 extern u16 D_800AE9D0_rand1;
 extern s32 D_8013F7F4_type4AChargeSe[];
 extern s16 D_800E78A0_zakoCount;
 extern s32 D_8013F8B0_type16ShotCount;
 extern Thing *D_8013F8B4_type16Shots;
-extern UnkA D_8013F8B8_type16ShotModel;
+extern ShotModel D_8013F8B8_type16ShotModel;
 extern u8 D_800E7DC0_projVerts[];
 extern s32 D_800EC2C8_playerPosY;
 extern u16 D_800AE9D2_rand2;
 extern u8 D_8013F7E8_type2FFlameEffect[];
-extern u8 D_8013F6A0_type2FRingEffect[];
+extern RingEffect D_8013F6A0_type2FRingEffect;
 extern u8 D_800B1FFC_explosionDisc[];
 extern u8 D_800B1D08_ringTemplate1[];
 
@@ -196,13 +68,13 @@ extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
 // takes s16.
 extern void Zako_AddHitSphereNear_80058240(Zako *, s16, s16, s16, s32, s32, s32);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
-extern void Zako_GetAnimTable_800520C8(Obj *, int);
+extern void Zako_GetAnimTable_800520C8(ShotModel *, int);
 extern void Zako_AddFrameHook_800575A8(void *);
 extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void Matrix_FromDirXZ_80014824(s16 *, s32);
-extern void Model_PoseBones_800157A0(UnkA *, s32);
-extern void Model_ProjectVerts_80016A80(UnkA *);
-extern void Model_DrawEnvOrLit_80016EDC(UnkElem *, void *, UnkA *);
+extern void Model_PoseBones_800157A0(ShotModel *, s32);
+extern void Model_ProjectVerts_80016A80(ShotModel *);
+extern void Model_DrawEnvOrLit_80016EDC(void *, void *, ShotModel *);
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
 extern s32 Zako_SeesPlayer_800567D8(Zako *z, s32 fovDeg, s32 minDot, s16 radius);
 extern void Effect_Spawn_80069918(int, void *);
@@ -224,7 +96,7 @@ extern s32 Vec_Length_80046638(s32, s32, s32, s32);
 extern void Zako_OrbitPoint_80056258(Zako *z, s16 cx, s16 cz, s16 radius, s16 step);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_DropItems_8005218C(Zako *);
-extern s32 Pad_Vibrate_8001418C(s32, s32, s32, Arg *);
+extern s32 Pad_Vibrate_8001418C(s32, s32, s32, Mechanism *);
 extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
 
 void ZakoAI_Type16_UpdateShots_8013DAFC(void);
@@ -427,6 +299,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
 // ---- Zako type 0x16 -------------------------------------------------------
 
 // The shot pool reuses the unused tail of the ZAKO array: 20-byte entries from slot D_800E78A0_zakoCount on.
+// D_8013F8B8_type16ShotModel.dir.vy is zeroed here; Matrix_FromDirXZ_80014824 reads only dir.vx / dir.vz.
 void ZakoAI_Type16_InitShots_8013D77C(void) {
     s32 i;
 
@@ -443,10 +316,10 @@ void ZakoAI_Type16_InitShots_8013D77C(void) {
     }
 
     Zako_SetTypeModel_80052058((Zako *)(&D_8013F8B8_type16ShotModel), 0x6D);
-    Zako_GetAnimTable_800520C8(((Obj *)&D_8013F8B8_type16ShotModel), 0x6D);
-    ((Obj *)&D_8013F8B8_type16ShotModel)->animFrame = 0;
-    ((Obj *)&D_8013F8B8_type16ShotModel)->unk66 = 3;
-    D_8013F8B8_type16ShotModel.unk62 = 0;
+    Zako_GetAnimTable_800520C8(&D_8013F8B8_type16ShotModel, 0x6D);
+    D_8013F8B8_type16ShotModel.animFrame = 0;
+    D_8013F8B8_type16ShotModel.dir.pad = 3;
+    D_8013F8B8_type16ShotModel.dir.vy = 0;
     Zako_AddFrameHook_800575A8(ZakoAI_Type16_UpdateShots_8013DAFC);
 }
 
@@ -493,12 +366,12 @@ void ZakoAI_Type16_DrawShot_8013D9C4(s32 owner, SVECTOR *pos, s16 timer) {
 
     spin = timer % 8;
     angle = spin << 9;
-    D_8013F8B8_type16ShotModel.dirX = rcos(angle);
-    D_8013F8B8_type16ShotModel.dirZ = rsin(angle);
-    Matrix_FromDirXZ_80014824(&D_8013F8B8_type16ShotModel.dirX, D_8013F8B8_type16ShotModel.boneMats);
+    D_8013F8B8_type16ShotModel.dir.vx = rcos(angle);
+    D_8013F8B8_type16ShotModel.dir.vz = rsin(angle);
+    Matrix_FromDirXZ_80014824(&D_8013F8B8_type16ShotModel.dir.vx, D_8013F8B8_type16ShotModel.boneMats);
     Model_PoseBones_800157A0(&D_8013F8B8_type16ShotModel, 3);
     Model_ProjectVerts_80016A80(&D_8013F8B8_type16ShotModel);
-    Model_DrawEnvOrLit_80016EDC((UnkElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_8013F8B8_type16ShotModel);
+    Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_8013F8B8_type16ShotModel);
     Zako_AddHitSphereNear_80058240((Zako *)owner, 0x32, pos->vx, pos->vy, pos->vz, 1, 0x202);
 }
 
@@ -934,7 +807,7 @@ void ZakoAI_Type2F_Update_8013EA38(Zako *z) {
             pos.vx = z->posX;
             pos.vy = ground;
             pos.vz = z->posZ;
-            Effect_SpawnRings_800702E4(&pos, D_8013F6A0_type2FRingEffect, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&pos, &D_8013F6A0_type2FRingEffect, 1, 0, 0);
             Effect_SpawnRings_800702E4(&pos, D_800B1FFC_explosionDisc, 1, 0, 0);
 
             for (i = 0; i < 16; i++) {
@@ -982,7 +855,7 @@ s32 ZakoAI_Type14_ExplosionStep_8013ED9C(Zako *actor, s32 frames, s32 frame) {
 }
 
 // Called through a cast where the bytes need it: unprototyped calls (no argument conversions).
-void ZakoAI_Type14_Init_8013EE80(Type14InitObj *obj) {
+void ZakoAI_Type14_Init_8013EE80(Zako *obj) {
     obj->shadowSize = 0x32;
     obj->turnSpeed = 0x88;
     obj->radius = 0x3C;
@@ -995,7 +868,7 @@ void ZakoAI_Type14_Init_8013EE80(Type14InitObj *obj) {
     obj->height = 0;
     obj->unkA8 = 0;
     obj->anim = 0;
-    obj->flags |= 0x200000;
+    obj->flags.w |= 0x200000;
     obj->animFrame = obj->animTable[0].start;
 }
 
@@ -1107,7 +980,9 @@ s32 Mechanism_BreakOnHitInit_8013F1D8(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_BreakOnHitUpdate_8013F264(Arg *g) {
+// Mechanism fields as Mechanism_BreakOnHitUpdate_8013F264 uses them:
+//   state: 0 armed, 1 broken
+s32 Mechanism_BreakOnHitUpdate_8013F264(Mechanism *g) {
     RoomObj *obj;
     s16 idx;
 
@@ -1127,7 +1002,13 @@ s32 Mechanism_BreakOnHitUpdate_8013F264(Arg *g) {
     return 0;
 }
 
-s32 Mechanism_SlideXInit_8013F330(Cmd *g) {
+// Mechanism fields as Mechanism_SlideXInit_8013F330 uses them:
+//   state: 0 waiting, 1 sliding, 2 done
+//   unk8 (watchEntry): spawn entry whose state 1 starts the slide
+//   unkA (scale): x per unit of the slide counter
+//   unkC (step): slide counter increase per frame
+//   unkE (limit): slide counter end value
+s32 Mechanism_SlideXInit_8013F330(Mechanism *g) {
     RoomObj *obj;
     Mechanism *trigger;
     s32 idx;
@@ -1135,15 +1016,15 @@ s32 Mechanism_SlideXInit_8013F330(Cmd *g) {
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     obj->flags = (obj->flags & 0xFFF0) | 1;
-    trigger = &D_800EC410_game.mechanisms[g->watchEntry];
+    trigger = &D_800EC410_game.mechanisms[g->unk8];
     if (trigger->state == 0) {
         g->state = 0;
-        g->unk06 = 0;
+        g->unk6 = 0;
         obj->baseX = obj->x;
     } else {
-        g->unk06 = 0;
+        g->unk6 = 0;
         g->state = 2;
-        x = obj->x + (g->scale * g->limit);
+        x = obj->x + (g->unkA * g->unkE);
         idx = obj->model;
         obj->x = x;
 
@@ -1155,7 +1036,12 @@ s32 Mechanism_SlideXInit_8013F330(Cmd *g) {
     return 0;
 }
 
-s32 Mechanism_SlideXUpdate_8013F400(EntityA *g) {
+// Mechanism fields as Mechanism_SlideXUpdate_8013F400 uses them:
+//   unk8 (watchEntry): spawn entry whose state 1 starts the slide
+//   unkA (scale)
+//   unkC (step)
+//   unkE (limit)
+s32 Mechanism_SlideXUpdate_8013F400(Mechanism *g) {
     RoomObj *obj;
     Mechanism *trigger;
     s16 x;
@@ -1164,24 +1050,24 @@ s32 Mechanism_SlideXUpdate_8013F400(EntityA *g) {
 
     switch (g->state) {
     case 0:
-        trigger = &D_800EC410_game.mechanisms[g->watchEntry];
+        trigger = &D_800EC410_game.mechanisms[g->unk8];
         if (trigger->state == 1) {
             g->state = 1;
             g->unk6 = 0;
         }
         break;
     case 1:
-        if (g->unk6 % (g->limit / 4) == 0) {
+        if (g->unk6 % (g->unkE / 4) == 0) {
             Sound_PlaySE_800878D0(0xAE);
         }
 
-        g->unk6 += g->step;
-        if (g->limit < g->unk6) {
+        g->unk6 += g->unkC;
+        if (g->unkE < g->unk6) {
             g->state = 2;
-            g->unk6 = g->limit;
+            g->unk6 = g->unkE;
         }
 
-        x = obj->baseX + g->scale * (u16)g->unk6;
+        x = obj->baseX + (u16)g->unkA * (u16)g->unk6;
         obj->x = x;
 
         if (obj->model >= 0) {
@@ -1196,8 +1082,12 @@ s32 Mechanism_SlideXUpdate_8013F400(EntityA *g) {
 }
 
 // Unreferenced: no handler table in this module or in main points here.
-s32 Mechanism_AndGateInit_8013F574(Entity *g) {
-    Entity *e = g;
+// Mechanism fields as Mechanism_AndGateInit_8013F574 uses them:
+//   state: 0 waiting, 1 fired
+//   unk8 (target): spawn entry set to state 5 when it fires
+//   unk14: nonzero: starts in state 1 with the target already set to 5 (where the value comes from is unverified)
+s32 Mechanism_AndGateInit_8013F574(Mechanism *g) {
+    Mechanism *e = g;
     Mechanism *p;
 
     if (e->unk14 == 0) {
@@ -1205,7 +1095,7 @@ s32 Mechanism_AndGateInit_8013F574(Entity *g) {
         e->unk14 = 0;
     } else {
         e->state = 1;
-        p = &D_800EC410_game.mechanisms[e->target];
+        p = &D_800EC410_game.mechanisms[e->unk8];
         p->state = 5;
     }
 
@@ -1213,21 +1103,26 @@ s32 Mechanism_AndGateInit_8013F574(Entity *g) {
     return 0;
 }
 
-s32 Mechanism_AndGateUpdate_8013F5D4(AndGateUpdateObj *g) {
+// Mechanism fields as Mechanism_AndGateUpdate_8013F5D4 uses them:
+//   state: 0 waiting, 1 fired
+//   unk8 (target): spawn entry set to state 5 when it fires
+//   unkA (watchEntry): first spawn entry that must be in state 1
+//   unkC (watchEntry2): second spawn entry that must be in state 1
+s32 Mechanism_AndGateUpdate_8013F5D4(Mechanism *g) {
     u8 *entries;
-    AndGateUpdateEntry *p;
+    Mechanism *p;
     s32 t1;
     s32 t2;
 
     if (g->state == 0) {
         entries = (u8 *)D_800EC410_game.mechanisms;
-        p = (AndGateUpdateEntry *)(entries + g->watchEntry * 24);
+        p = (Mechanism *)(entries + g->unkA * 24);
         t1 = p->state;
         if (t1 == 1) {
-            p = (AndGateUpdateEntry *)(entries + g->watchEntry2 * 24);
+            p = (Mechanism *)(entries + g->unkC * 24);
             t2 = p->state;
             if (t2 == t1) {
-                p = (AndGateUpdateEntry *)(entries + g->target * 24);
+                p = (Mechanism *)(entries + g->unk8 * 24);
                 p->state = 5;
                 g->state = t2;
             }

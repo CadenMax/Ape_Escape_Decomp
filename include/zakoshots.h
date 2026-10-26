@@ -147,4 +147,22 @@ typedef struct ZakoType07Collider {
     u8 pad30[8];
 } ZakoType07Collider;
 
+// A ZAKO shot model (0x70 bytes): the D_<addr>_type16ShotModel / type26 / type28 records and the type 0x3F / 0x42
+// shell models (D_<addr>_type42ShellModel ...) of the stage modules (one or an array per module). It is laid out like
+// the head of a Zako (include/zako.h) and the modules pass it to the Zako model functions (Zako_SetTypeModel_80052058,
+// Zako_GetAnimTable_800520C8) as a Zako *; the names are Zako's.
+typedef struct ShotModel {
+    u8 pad00[0x14];
+    s32 boneMats;           // 0x14 MATRIX * per bone (Zako.boneMats)
+    u8 pad18[0xC];
+    s32 posX;               // 0x24 position (Zako.posX)
+    s32 posY;               // 0x28
+    s32 posZ;               // 0x2C
+    u8 pad30[0x2C];
+    u16 animFrame;          // 0x5C (Zako.animFrame)
+    u16 pad5E;
+    SVECTOR dir;            // 0x60 facing (Zako.dir): the shot's velocity, normalised by VectorNormalSS
+    u8 pad68[8];
+} ShotModel;
+
 #endif

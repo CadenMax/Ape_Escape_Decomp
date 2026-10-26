@@ -1,32 +1,14 @@
 #include "ctx.h"
+#include "mini3_libpad.h"
 
-typedef struct {
-    u8 data;
-    u8 pad1[3];
-    u16 stat;
-    u16 pad6;
-    u16 mode;
-    u16 ctrl;
-    u16 padC;
-    u16 baud;
-} Sio;
-
-typedef struct {
-    u8 pad0[0x3C];
-    u8 *rxRaw;                          // raw received bytes (D_8011CB10_rxrawdata[port])
-    u8 *txRaw;                          // raw sent bytes (D_8011CB58_txrawdata[port])
-    u8 rxCount;                         // bytes received this exchange (0xFF = none yet)
-    u8 txCount;                         // bytes sent this exchange
-} Pad;
-
-extern volatile Sio *D_80118C64_sioRegs;
+extern volatile SioRegs *D_80118C64_sioRegs;
 extern volatile u32 *D_80118C60_intrStat;
 extern s32 D_8011CD80_sioTimerStart;
 extern s32 D_8011CD84_sioTimeout;
 extern s32 chkRC2wait(void);
 
 // Psy-Q LIBPAD _padSioRW (0.94 op match to main/mini1/mini2).
-s32 LibPad_padSioRW_8011295C(Pad *p, s32 c) {
+s32 LibPad_padSioRW_8011295C(PadPort *p, s32 c) {
     s32 r;
     s32 mode;
     s32 t;

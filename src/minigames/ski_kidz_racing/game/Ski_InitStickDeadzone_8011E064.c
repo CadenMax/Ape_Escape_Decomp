@@ -1,16 +1,11 @@
 #include "ctx.h"
 #include "mini1_inline.h"
 
-typedef struct {
-    s16 x;
-    s16 y;
-} P;
-
 extern s16 D_801404B4_deadzoneInner;
 extern s16 D_801404B6_deadzoneOuter;
 extern s16 D_8013906C_sinTable[];
 extern s32 D_801781B0_deadzoneScale[];
-extern P D_801783B8_deadzoneEdge[];
+extern Vec2s D_801783B8_deadzoneEdge[];
 
 void Ski_InitStickDeadzone_8011E064(s16 a, s16 b) {
     s16 i;

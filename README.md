@@ -49,7 +49,7 @@ by the code. [How names are verified](docs/verification.md).
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
 | functions | 984 | 1,097 | 3,125 | 3 | 0 | 5 | **99.8%** | – |
-| struct fields | 46 | 361 | 1,909 | 0 | 0 | 79 | **96.7%** | 375 |
+| struct fields | 52 | 388 | 2,098 | 0 | 0 | 100 | **96.2%** | 422 |
 | globals | 208 | 12 | 2,194 | 0 | 0 | 23 | **99.0%** | – |
 <!-- verified:end -->
 

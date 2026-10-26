@@ -11,14 +11,6 @@
 #include "roomobj.h"
 #include "sound.h"
 
-typedef struct Unk80142B40 {
-    s16 type;                           // Mechanism.type
-    s16 state;                          // Mechanism.state
-    s16 roomObj;                        // Mechanism.roomObj
-    s16 unk6;                           // Mechanism.unk6
-    u16 unk8;                           // start state: Init copies it to state
-} Unk80142B40;
-
 extern s32 D_800EC310_playerStateFlags;
 extern u16 D_800E6A7E_zako0Status;
 
@@ -29,7 +21,9 @@ extern s32 Cutscene_IsActive_8009B880(void);
 // ---- Mechanisms -----------------------------------------------------------
 
 // Room 0x57's only mechanism handler pair: D_800AF948_mechanismTables[0x57] points at 0x80142CF0 = {this, Update}.
-s32 Mechanism_BossStartInit_80142B40(Unk80142B40 *self) {
+// Mechanism fields as Mechanism_BossStartInit_80142B40 uses them:
+//   unk8: start state: Init copies it to state
+s32 Mechanism_BossStartInit_80142B40(Mechanism *self) {
     self->unk6 = 0;
     self->state = self->unk8;
     return 0;

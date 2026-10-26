@@ -21,12 +21,6 @@ typedef struct ZakoMenuItem {
     u8 unk0[0x24];
 } ZakoMenuItem;
 
-// An ordering-table entry or a primitive's tag: the next packet's address and the packet length in words.
-typedef struct {
-    u32 addr : 24;
-    u32 len : 8;
-} Tag;
-
 // A LINE_F2 packet.
 typedef struct {
     u32 addr : 24;
@@ -36,15 +30,9 @@ typedef struct {
     s32 xy1;
 } Line;
 
-// A draw buffer seen from its ordering table, (DrawBuf *)D_800EC410_game.db[i].ot.
-typedef struct {
-    Tag ot[0x1000];
-    u8 pad[0x78];
-} DrawBuf;
-
 // A POLY_F4 packet.
 typedef struct {
-    Tag tag;
+    OtTag tag;
     u32 c0;
     u32 xy0;
     u32 xy1;
@@ -150,7 +138,7 @@ void Zako_DebugDrawAreas_80058974(void) {
     ZakoSpawn *ent;
     s32 y;
     Line *p;
-    DrawBuf *b;
+    OtTagBuf *b;
     Zako *m;
     s16 a;
     s16 bb;
@@ -193,7 +181,7 @@ void Zako_DebugDrawAreas_80058974(void) {
     SetRotMatrix(&D_800E7980_viewMatrix);
     SetTransMatrix(&D_800E7980_viewMatrix);
     p = D_800EC410_game.prim;
-    b = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    b = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     for (i = 0; i < D_800E7890_zakoCtl.count; i++) {
         m = &D_800E6A20_zako[i];
@@ -312,7 +300,7 @@ void Zako_DebugDrawBox_800590EC(VECTOR *pos, s32 w, s32 h) {
     MATRIX m;
     s32 otz;
     PolyF4 *p;
-    Tag *ot;
+    OtTag *ot;
     s32 idx;
 
     m = D_800EC3F0_cameraRot;
@@ -351,10 +339,10 @@ void Zako_DebugDrawBox_800590EC(VECTOR *pos, s32 w, s32 h) {
         p->xy1 = sxy[1];
         p->xy2 = sxy[2];
         p->xy3 = sxy[3];
-        ot = (Tag *)D_800EC410_game.db[idx].ot;
+        ot = (OtTag *)D_800EC410_game.db[idx].ot;
         p->tag.addr = ot[otz].addr;
         ot[otz].addr = (u32)p;
         p++;
-        D_800EC410_game.prim = (u8 *)p;
+        D_800EC410_game.prim = p;
     }
 }

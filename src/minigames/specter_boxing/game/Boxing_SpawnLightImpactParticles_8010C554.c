@@ -1,9 +1,5 @@
 #include "ctx.h"
 
-typedef struct Tex16 {
-    u8 pad0[0x10];
-} Tex16;
-
 typedef struct Part {
     s16 x;                              // position x (px >> 8)
     s16 y;                              // position y
@@ -21,13 +17,13 @@ typedef struct Part {
     u8 life;                            // frames left, from D_8012CEC4_particleLife[type]; 0 = free slot; brightness = life * 16 + 0x20, capped at 0x80
     u8 size;                            // base size (spawn arg); drawn size = (scale * size >> 4 << 11) / (screen z / 4), capped at 0x60
     u8 scale;                           // size multiplier: life + 1, or 4 - life for type 3
-    Tex16 *tex;                         // D_80135EA0_textures entry for the type
+    Bytes16 *tex;                         // D_80135EA0_textures entry for the type
 } Part;
 
 extern Part D_80168970_particles[];
 extern s16 D_8012CEC4_particleLife[];
 extern s16 D_8012CED4_particleTex[];
-extern Tex16 D_80135EA0_textures[];
+extern Bytes16 D_80135EA0_textures[];
 extern s16 D_8012E354_sinTable[];
 extern s32 D_8012CEE4_sparkSpreadMatrixA[];
 extern s32 D_8012CF04_sparkSpreadMatrixB[];
@@ -36,7 +32,7 @@ extern void ApplyMatrixSV(void *, SVECTOR *, void *);
 
 static inline Part *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 size) {
     Part *p;
-    Tex16 *tex;
+    Bytes16 *tex;
     u8 c;
     s16 i;
 

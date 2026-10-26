@@ -4,10 +4,6 @@ typedef struct {
     s32 vx, vy, vz, pad;
 } Vec;
 
-typedef struct {
-    s32 vx, vy, vz;
-} Vec3;
-
 extern Vec D_80173DA0_crossVec;
 extern Vec D_80173DB0_crossNormal;
 extern void VectorNormal(Vec *, Vec *);

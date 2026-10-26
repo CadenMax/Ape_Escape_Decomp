@@ -16,6 +16,7 @@
 #include "ottag.h"
 #include "sound.h"
 #include "cd.h"
+#include "scriptctl.h"
 
 #define addPrim24MM(ot, prim) ({ u32 *_o = (u32 *)(ot); u32 _t = getaddr24(_o); setaddr24m(_o, (u32)(prim) << 8); setaddr24m(prim, _t); })
 
@@ -32,12 +33,6 @@ typedef struct { u32 w[4]; } Unk16;
 typedef struct { u8 d[0x20]; } MainModel;
 
 typedef struct {
-    s16 x, y;
-    u16 clut, tpage;
-    u32 *ot;
-} TextState;
-
-typedef struct {
     u8 unk0;                            // index into the era table's roomIds of the level's first room: LevelSelect_Update enters it (game.room = roomIds[firstRoom])
     u8 firstRoom;                       // index into the era table's roomIds of the level's first room: LevelSelect_Update enters it (game.room = roomIds[firstRoom]); index into the era table's roomIds of the level's first room
 } Pair;
@@ -51,22 +46,6 @@ typedef struct {
     s16 pad[150];
     s16 roomIds[24];                    // also read as arr
 } Blob;
-
-typedef struct {
-    u8 pad0[0x14C];
-    s32 bestTime;
-    u8 pad150[0x2C2 - 0x150];
-    u16 debugText;
-    u8 pad2C4[0x2D4 - 0x2C4];
-    s8 selEra;
-    s8 selStage;
-    s8 selAdvance;
-} GameHiView;
-
-typedef struct {
-    u8 pad0[0x168];
-    u32 unk168;
-} PadInfo;
 
 typedef struct {
     u8 pad0[0x1C];
@@ -126,16 +105,6 @@ typedef struct { u8 pad[0xE]; u16 count; } Header;
 typedef struct { Header *header; CVECTOR *colors; void *data; } Model;
 
 typedef struct {
-    u8 unk_00[0x4078];
-} Obj4078;
-
-typedef struct {
-    s16 x, y;
-    u16 clut, tpage;
-    void *ot;
-} UpdateTextState;
-
-typedef struct {
     u8 unk0[0xE];
     // volatile: keeps the load as lhu + sll/sra instead of lh; needed for the byte match
     volatile u16 coinTotal;             // Info.coinTotal of Stage_GetInfo_80097DEC: coins in the level (level table byte 3; levels 0x18-0x1D summed)
@@ -156,14 +125,9 @@ typedef struct {
     s16 x, y;
 } Dot;
 
-typedef struct {
-    OtTag ot[4096];
-    u8 pad[0x78];
-} DrawDotsDrawBuf;
-
 extern RECT D_801389B0_clearRect; // {0, 0, 384, 512}
 extern Unk16 D_801389B8; // 16 bytes (words 0x4000, 0x4000, 0x4000, 0) copied by LevelSelect_Main_8013606C into a local it never reads
-extern TextState D_80139CD0_textCursor;
+extern ScriptCtl D_80139CD0_textCursor;
 extern RoomGridView D_800EC060_roomGrid;
 extern u8 D_80139B80_loadList[];
 extern s32 D_80139BA0; // set 0 by LevelSelect_Main_8013606C; nothing reads it
@@ -175,7 +139,7 @@ extern s32 D_80139BB4_slideX;
 extern s32 D_80139BB8_slidePhase;
 extern s32 D_80139BBC_menuState;
 extern s32 D_80139BC0_statusBlinkTimer;
-extern GameHiView D_800F4410_gameHi;
+extern GameHi D_800F4410_gameHi;
 extern MATRIX D_800E7980_viewMatrix;
 extern MATRIX D_800E7DC0_projVerts;
 extern MainStructA D_801398F4_eraStages[];
@@ -393,9 +357,9 @@ s32 LevelSelect_Main_8013606C(void) {
         ot = D_800EC410_game.db[0].ot + i;
         Pad_Update_80013254(2);
 
-        if (D_800F4410_gameHi.selAdvance != 0) {
+        if ((s8)D_800F4410_gameHi.selAdvance != 0) {
             D_800F4410_gameHi.selAdvance = 0;
-            ((PadInfo *)&D_800E53E0_pad)->unk168 |= 0x2000;
+            (&D_800E53E0_pad)->repeat |= 0x2000;
         }
 
         Gfx_SwapBuffers_8005DF78();
@@ -1376,7 +1340,7 @@ s32 LevelSelect_TextWidth_80138808(u8 *str) {
 void LevelSelect_DrawDots_80138848(void) {
     s32 state = 0, i = 0;
     Dot *p = D_800EC410_game.prim;
-    DrawDotsDrawBuf *buf = (DrawDotsDrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    OtTagBuf *buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     OtTag *ot = &buf->ot[4095];
 
     do {

@@ -13,16 +13,12 @@
 #include "tag24.h"
 #include "game.h"
 #include "libgpu.h"
+#include "roommodel.h"
 
 #define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
 
-typedef struct UnkBA20Sub {
-    s8 pad0[8];
-    u16 colourCount;                    // colours to light
-} UnkBA20Sub;
-
 typedef struct UnkBA20 {
-    UnkBA20Sub *model;                  // model header
+    ModelHdr *model;                  // model header
     CVECTOR *colours;                   // CVECTOR colours lit into the scratchpad
     void *prims;                        // polygon list
 } UnkBA20;
@@ -58,6 +54,8 @@ static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot
 
 static inline void addq(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
+// ModelHdr fields as Cutscene_DrawModel_8013BA20 uses them:
+//   colourCount: colours to light
 void Cutscene_DrawModel_8013BA20(void *ot, void *verts, UnkBA20 *obj, UnkBA20Arg3 *params) {
     ScratchBA20 *s;
     CVECTOR *src;

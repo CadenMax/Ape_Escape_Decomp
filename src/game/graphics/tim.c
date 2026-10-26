@@ -8,17 +8,6 @@
 #include "game.h"
 #include "libgpu.h"                     // RECT (MoveImage, SetDrawMove)
 
-// An ordering table entry.
-typedef struct {
-    u32 addr:24, len:8;
-} OtTag;
-
-// A draw buffer as Vram_AnimateTextures_80069258 reaches its ordering table.
-typedef struct {
-    OtTag ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
-
 // An entry of the room's VRAM move list (D_800B99B0_vramMoveList).
 typedef struct {
     u8 type;                            // entry type (1, 2, 3; 0 ends the list)
@@ -294,14 +283,14 @@ void Vram_AnimateTextures_80069258(void) {
     OtTag *ot;
     s32 frame;
     s32 off;
-    DrawBuf *buf;
+    OtTagBuf *buf;
 
     if (D_800B99B0_vramMoveList.count == 0) {
         return;
     }
 
     e = D_800B99B0_vramMoveList.ptr;
-    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[4095];
     prim.b = D_800EC410_game.prim;
     frame = D_800EC410_game.frame;

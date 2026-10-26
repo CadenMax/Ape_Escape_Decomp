@@ -15,22 +15,11 @@
 #include "player.h"
 #include "tag24.h"
 #include "camera.h"
+#include "collision.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 #define SP ((ScratchPad *)0x1F800000)
-
-typedef struct Eff {
-    s32 x;                              // 0x00 CollisionShape.x
-    s32 y;                              // 0x04 CollisionShape.y
-    s32 z;                              // 0x08 CollisionShape.z
-    u8 padC[0xC];
-    SVECTOR unk18;
-    s16 radius;                         // 0x20 CollisionShape.radius
-    u8 pad22[2];
-    s16 unk24;
-    s16 flags;                          // 0x26 CollisionShape.flags
-} Eff;
 
 // A textured sprite with its own draw-mode word (len 5).
 typedef struct MapSprt {
@@ -49,23 +38,6 @@ typedef struct MapSprt {
     u16 clut;           // 0x12
     u32 wh;             // 0x14
 } MapSprt;
-
-typedef struct Obj {
-    s8 pad0[0xA]; // 0x000
-    s16 eyeX;                           // 0x0A CameraActor.eye.vx
-    s16 unkC; // 0x00C
-    s16 eyeZ;                           // 0x0E CameraActor.eye.vz
-    s16 unk10; // 0x010
-    s8 pad12[2]; // 0x012
-    s32 unk14; // 0x014
-    s32 unk18; // 0x018
-    s32 unk1C; // 0x01C
-    s32 unk20; // 0x020
-    s32 unk24; // 0x024
-    s32 unk28; // 0x028
-    s32 unk2C; // 0x02C
-    s32 unk30; // 0x030
-} Obj;
 
 typedef struct ScratchPad {
     u16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484)
@@ -90,12 +62,12 @@ extern s32 D_800EC2CC_playerPosZ;
 extern Monkey D_800E55C0_monkeys[8];
 extern void *D_800EC414_gamePrim;
 
-extern Eff *Collision_AllocShape_80072280(void);
+extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, void *);
-extern void Camera_GetAimPoint_8004B914(Obj *, s32, SVECTOR *);
-extern void Camera_EaseAt_80047578(Obj *, s32, s32, s32);
+extern void Camera_GetAimPoint_8004B914(CameraActor *, s32, SVECTOR *);
+extern void Camera_EaseAt_80047578(CameraActor *, s32, s32, s32);
 extern void VectorNormalSS(u16 *, u16 *);
-extern void Camera_EaseEye_80047484(Obj *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(CameraActor *, s32, s32, s32);
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -165,7 +137,7 @@ s32 Mechanism_RaceGoalUpdate_8013D010(Mechanism *s) {
 // monkey) once a monkey in state 4 reaches it first.
 s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx) {
     SVECTOR dir;
-    Eff *e;
+    CollisionShape *e;
     Monkey *m;
     s32 i;
 
@@ -179,12 +151,12 @@ s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx) {
             if (m->state == 4) {
                 e = Collision_AllocShape_80072280();
                 if (e != 0) {
-                    e->unk18 = dir;
+                    e->dir = dir;
                     e->x = m->posX;
                     e->y = m->posY;
                     e->z = m->posZ;
                     e->radius = 0x200;
-                    e->unk24 = 0;
+                    e->attack = 0;
                     e->flags = 0;
                     Collision_Set_80071EA4(kind, e, &D_800EC2A0_player);
                 }
@@ -193,12 +165,12 @@ s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx) {
     } else {
         e = Collision_AllocShape_80072280();
         if (e != 0) {
-            e->unk18 = dir;
+            e->dir = dir;
             e->x = D_800E55C0_monkeys[idx].posX;
             e->y = D_800E55C0_monkeys[idx].posY;
             e->z = D_800E55C0_monkeys[idx].posZ;
             e->radius = 0x200;
-            e->unk24 = 0;
+            e->attack = 0;
             e->flags = 0;
             Collision_Set_80071EA4(kind, e, &D_800EC2A0_player);
         }
@@ -271,7 +243,7 @@ void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
 // Camera motion hook D_800AF220_camMotionHooks[7]: the same C as PrimitiveBeach_CameraHook_8013D000.
 // at = Spike with y - 0x100; eye target x = 7/8 of the way from Spike to Camera_GetAimPoint point 2,
 // y = that point's y - the zone box half height, z = Spike z - (unit eye-to-Spike XZ vector).z / 3.
-void BuzzAttack_CameraHook_8013D5C4(Obj *cam) {
+void BuzzAttack_CameraHook_8013D5C4(CameraActor *cam) {
     SVECTOR aim;
 
     SP->focusX = D_800EC2A0_player.posX;
@@ -285,9 +257,9 @@ void BuzzAttack_CameraHook_8013D5C4(Obj *cam) {
     Camera_EaseAt_80047578(cam, 6, 6, 6);
     SP->eyeTargetX = (aim.vx * 7 + (s16) SP->focusX) / 8;
     SP->eyeTargetY = aim.vy - D_800E6980_camZoneBox.half.vy * 2;
-    SP->eyeToFocusX = SP->focusX - cam->eyeX;
+    SP->eyeToFocusX = SP->focusX - cam->eye.vx;
     SP->eyeToFocusY = 0;
-    SP->eyeToFocusZ = SP->focusZ - cam->eyeZ;
+    SP->eyeToFocusZ = SP->focusZ - cam->eye.vz;
     VectorNormalSS(&SP->eyeToFocusX, &SP->eyeToFocusX);
     SP->eyeTargetZ = SP->focusZ - (s16) SP->eyeToFocusZ / 3;
     Camera_EaseEye_80047484(cam, 6, 6, 6);

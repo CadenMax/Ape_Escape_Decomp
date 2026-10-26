@@ -13,17 +13,6 @@
 #include "player.h"
 #include "sound.h"
 
-typedef struct Obj8013D2A0 {
-    s16 unk0;
-    s16 state;                          // Mechanism.state (1 while Spike is in the box)
-    s32 unk4;
-    s32 unk8;
-    s16 model;                          // room model swapped (D_800B4E24_roomModels index)
-    s16 mesh1;                          // mesh bound in state 1 (Spike inside the box)
-    s16 mesh0;                          // mesh bound in state 0 (Spike left the box)
-    s16 unk12;
-} Obj8013D2A0;
-
 extern s32 D_800EC2C4_playerPosX;
 extern u16 D_800E6A7E_zako0Status;
 
@@ -114,7 +103,11 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_ZoneModelSwapUpdate_8013D2A0(Obj8013D2A0 *self) {
+// Mechanism fields as Mechanism_ZoneModelSwapUpdate_8013D2A0 uses them:
+//   unkC (model): room model swapped (D_800B4E24_roomModels index)
+//   unkE (mesh1): mesh bound in state 1 (Spike inside the box)
+//   unk10 (mesh0): mesh bound in state 0 (Spike left the box)
+s32 Mechanism_ZoneModelSwapUpdate_8013D2A0(Mechanism *self) {
     s16 state;
     s32 x;
     s32 y;
@@ -142,7 +135,7 @@ s32 Mechanism_ZoneModelSwapUpdate_8013D2A0(Obj8013D2A0 *self) {
 
                 if (z < 0x1C0) {
                     self->state = 1;
-                    RoomModel_BindFromTable_80015CE8((*(u8 **)&D_800B4E24_roomModels) + (self->model << 5), self->mesh1);
+                    RoomModel_BindFromTable_80015CE8((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5), self->unkE);
                 }
             }
         }
@@ -172,7 +165,7 @@ s32 Mechanism_ZoneModelSwapUpdate_8013D2A0(Obj8013D2A0 *self) {
         }
 
         self->state = 0;
-        RoomModel_BindFromTable_80015CE8((*(u8 **)&D_800B4E24_roomModels) + (self->model << 5), self->mesh0);
+        RoomModel_BindFromTable_80015CE8((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5), self->unk10);
         break;
     }
 

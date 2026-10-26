@@ -1,13 +1,8 @@
 #include "ctx.h"
 
-typedef struct {
-    s16 x;
-    s16 y;
-} P;
-
-extern P D_80179D68_fastestLapTimes[];
-extern P D_80179C18_record2Times[];
-extern P D_80179C38_recordTimes[];
+extern Vec2s D_80179D68_fastestLapTimes[];
+extern Vec2s D_80179C18_record2Times[];
+extern Vec2s D_80179C38_recordTimes[];
 extern s16 D_801404D8_fastestLapHolders[3];
 extern s16 D_801404E8_record2Holders[3];
 extern s16 D_801404FC_recordTimeHolders[3];

@@ -57,7 +57,6 @@ typedef union { DVECTOR d; u32 w; } SxyWord;
 // Four bytes, or the word they make.
 typedef union { u8 b[4]; u32 w; } ByteWord;
 
-
 // An F3 prim record (code 0x20) as Model_EmitF3_80018EC0 reads it.
 typedef struct {
     PrimHead h;
@@ -291,28 +290,19 @@ typedef union {
     FacePktGT4 gt4;
 } FacePkt;
 
-
 // A projected vertex (D_800E7DC0_projVerts): screen xy and depth.
 typedef struct {
     u32 sxy;
     s32 sz;
 } ProjVert;
 
-
-// A rigid model header as Model_ProjectRigid_800161E0 reads it: the vertex count.
-typedef struct {
-    u8 pad0[0x6];
-    u16 count;
-} RigidVertHdr;
-
 // A rigid model's words as Model_ProjectRigid_800161E0 reads them.
 typedef struct {
-    RigidVertHdr *hdr;
+    ModelHdr *hdr;
     s32 pad4;
     s32 pad8;
     ProjVert *verts;
 } RigidVertModel;
-
 
 // The scratchpad work area of RoomModel_ProjectTurned_800162B4 (0x1F8003C8).
 typedef struct {
@@ -322,8 +312,6 @@ typedef struct {
 
 // TurnScratch's address, kept as a pointer or an integer.
 typedef union { TurnScratch *p; u32 i; } TurnScratchPtr;
-
-
 
 // The scratchpad work vector of RoomModel_ProjectMorph_800168E8 (0x1F8003C8).
 typedef struct {
@@ -377,29 +365,14 @@ typedef struct {
     u16 uv;
 } VertWorkUV;
 
-// A rigid model header as Model_EnvMapUVsRigid_80016D80 reads it.
-typedef struct {
-    u16 unk0;                           // RigidModelHdr.normalOfs (include/gadget.h:105): word offset of the vertCount SVECTORs this function rotates into the UVs
-    u16 pad2[2];
-    u16 vertCount;                      // vertex count
-} RigidNormalHdr;
-
 // A rigid model's words as Model_EnvMapUVsRigid_80016D80 reads them.
 typedef struct {
-    RigidNormalHdr *hdr;
+    ModelHdr *hdr;
 } RigidNormalModel;
-
-
-
-// A model header as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 read it: the colour count.
-typedef struct ColourCountHdr {
-    s8 pad0[8];
-    u16 colourCount;                    // colour count
-} ColourCountHdr;
 
 // A model's words as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 read them.
 typedef struct LitModel {
-    ColourCountHdr *model;              // model header
+    ModelHdr *model;              // model header
     CVECTOR *colours;                   // CVECTOR colours lit into the scratchpad
     PrimHead *prims;                    // polygon list
 } LitModel;
@@ -554,6 +527,7 @@ void RoomModel_Project_8001610C(RoomModel *model, MATRIX *m, s32 *out) {
     }
 }
 
+// A rigid model header as Model_ProjectRigid_800161E0 reads it: the vertex count.
 void Model_ProjectRigid_800161E0(RigidVertModel *mdl, MATRIX *m, s32 *out) {
     s32 i;
     s32 n;
@@ -564,7 +538,7 @@ void Model_ProjectRigid_800161E0(RigidVertModel *mdl, MATRIX *m, s32 *out) {
     v = mdl->verts;
     gte_SetRotMatrix(m);
     gte_SetTransMatrix(m);
-    n = mdl->hdr->count;
+    n = mdl->hdr->vertCount;
     xy0 = v[0].sxy;
     xy1 = v[1].sxy;
     xy2 = v[2].sxy;
@@ -848,6 +822,7 @@ void Model_EnvMapUVs_80016BB4(SkinEnvModel *mdl) {
     }
 }
 
+// A rigid model header as Model_EnvMapUVsRigid_80016D80 reads it.
 void Model_EnvMapUVsRigid_80016D80(RigidNormalModel *mdl) {
     SVECTOR *v;
     VertWorkUV *out;
@@ -857,7 +832,7 @@ void Model_EnvMapUVsRigid_80016D80(RigidNormalModel *mdl) {
 
     i = 0;
     out = D_800EA120_vertWork.uv;
-    v = (SVECTOR *)((u32 *)mdl->hdr + mdl->hdr->unk0);
+    v = (SVECTOR *)((u32 *)mdl->hdr + *(u16 *)&mdl->hdr->unk0);
 
     for (; i < mdl->hdr->vertCount; i++) {
         gte_ldv0(&v[i]);
@@ -947,12 +922,6 @@ void Model_DrawEnvOrLit_80016EDC(void *ot, void *verts, ModelWords *mdl) {
 #define gte_ldrgb2_m( r0 ) __asm__ volatile ( "lwc2   $22, %0" : : "m"( *(r0) ) )
 #define gte_stotz_m( r0 ) __asm__ volatile ( "swc2   $7, %0" : "=m"( *(r0) ) )
 
-// The Game fields above +0x8000, read through D_800F4410_gameHi (= D_800EC410_game + 0x8000).
-typedef struct GameHi {
-    u8 pad0[0x262];
-    u16 cameraEyeY;                     // Game.cameraEye.vy (game.h:179)
-} GameHi;
-
 // The scratchpad (0x1F800000) as RoomModels_Draw_80016F54 sets it up for the emitters.
 typedef struct RoomDrawScratch {
     u8 pad0[0x3C0];
@@ -969,8 +938,6 @@ typedef struct RoomDrawScratch {
     VECTOR p;
     MATRIX m;
 } RoomDrawScratch;
-
-
 
 // The scratchpad (0x1F800000) as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 fill it: the lit colours, then the emitters' settings.
 typedef struct EmitScratch {
@@ -1004,8 +971,6 @@ typedef struct {
     u8 pad1[0x2C];
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } Flags0Scratch;
-
-
 
 // The scratchpad (0x1F800000) as RoomModel_Draw_80017F1C fills it.
 typedef struct {
@@ -1148,7 +1113,7 @@ void RoomModels_Draw_80016F54(void) {
                 sc->v.s.vx = 0;
 
                 if ((w & 0xFF) == four) {
-                    sc->v.s.vy = -st->cameraEyeY;
+                    sc->v.s.vy = -(u16)st->cameraEye.vy;
                 } else {
                     sc->v.s.vy = 0;
                 }
@@ -1435,6 +1400,9 @@ void RoomModels_Draw_80016F54(void) {
 
 // Lights the model's vertex colours (GTE colour calc into the scratchpad) and
 // emits its polygons into ordering table `ot` via Model_EmitPrims.
+// A model header as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 read it: the colour count.
+// ModelHdr fields as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 use them:
+//   colourCount: colour count
 void Model_Draw_80017CF4(void *ot, void *verts, LitModel *mdl) {
     EmitScratch *s;
     CVECTOR *src;
@@ -2273,7 +2241,6 @@ typedef struct {
 // EmitTex3Scratch's address, kept as a pointer or an integer.
 typedef union { EmitTex3Scratch *p; u32 i; } EmitTex3ScratchPtr;
 
-
 // The scratchpad (0x1F800000) as Model_DrawFlags7_8001A434 sets it.
 typedef struct {
     CVECTOR cols[0xF0];
@@ -2284,7 +2251,6 @@ typedef struct {
     s8 pad3C8[0x3F4 - 0x3C8];
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } Flags7Scratch;
-
 
 // A projected vertex as the FT4/GT4 emitters read it: its depth as a word or a halfword.
 typedef struct ProjVertZ {
@@ -2384,7 +2350,6 @@ typedef struct {
     s16 pad;
 } ProjVertS16;
 
-
 // The scratchpad as Model_DrawScreenTex_8001C308 and Model_DrawWireframe_8001C938 use it.
 typedef struct {
     u8 pad0[0x3C4];
@@ -2421,14 +2386,9 @@ typedef struct LineF5 {
     u32 term;
 } LineF5;
 
-// A screen position.
-typedef struct {
-    s16 x, y;
-} ScreenXY;
-
 // A projected vertex as Model_DrawEnvMap_8001CE74 reads it.
 typedef struct ProjVertXY {
-    union { ScreenXY p; u32 w; } sxy;
+    union { Vec2s p; u32 w; } sxy;
     s16 sz;
     s16 pad;
 } ProjVertXY;
@@ -2436,7 +2396,7 @@ typedef struct ProjVertXY {
 // The scratchpad as Model_DrawEnvMap_8001CE74 uses it.
 typedef struct {
     u8 pad0[0x3CC];
-    union { ScreenXY p; u32 w; } sxy[4];
+    union { Vec2s p; u32 w; } sxy[4];
     s32 otz;
     s32 opz;
     s32 opz2;
@@ -2494,7 +2454,6 @@ typedef struct {
     s16 unk4;
     s16 unk6;
 } RainbowVert;
-
 
 // A model's words as Model_DrawRainbow_8001D550 reads them: the prim list.
 typedef struct {

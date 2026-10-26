@@ -8,6 +8,7 @@
 #include "game.h"
 #include "player.h"
 #include "gadget.h"
+#include "debris.h"
 
 // A puff of D_800BAE60_puffs as Effect_AddPuff_8006D520 copies it in (Puff with its position as bytes).
 typedef struct PuffBytes {
@@ -15,28 +16,6 @@ typedef struct PuffBytes {
     u8 life;                            // 0x06 frames left (9 at spawn)
     u8 type;                            // 0x07 variant 0/1/2 (1 holds still, 2 smaller)
 } PuffBytes;
-
-// An ordering table entry.
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} OtTag;
-
-// A POLY_FT4 packet.
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
 
 // A puff of D_800BAE60_puffs.
 typedef struct {
@@ -95,13 +74,6 @@ typedef struct {
     s32 rad;
 } HoopGlowScratch;
 
-// A 3 x s16 position.
-typedef struct Vec3s16 {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s16;
-
 // A DR_TPAGE word followed by a POLY_G3.
 typedef struct {
     OtTag tag;
@@ -154,11 +126,6 @@ typedef struct {
     s32 opz;
     s32 sxy[144];
 } SphereScratch;
-
-// 8 bytes copied as one unaligned block.
-typedef struct {
-    u8 b[8];
-} Bytes8;
 
 // A glow of D_800F50D0_glows.
 typedef struct {
@@ -270,7 +237,7 @@ void Effect_SpawnPuffSmall_8006D5E8(PuffBytes *pos) {
 void Effect_UpdatePuffs_8006D608(void) {
     PuffScratch *scr = (PuffScratch *)0x1F800000;
     Puff *e;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     OtTag *ot;
     s32 i, j;
     u32 c;
@@ -382,7 +349,7 @@ void DashHoop_ClearRingGlow_8006DB28(void)
 void DashHoop_UpdateRingGlow_8006DB58(void) {
     HoopGlowScratch *scr = (HoopGlowScratch *)0x1F800000;
     HoopGlow *p;
-    PolyFT4 *prim;
+    PolyFT4Words *prim;
     OtTag *ot;
     s32 i;
     s32 a;
@@ -529,8 +496,8 @@ void Effect_AddStreak_8006E0B4(s16 *pos, s16 *vel) {
 }
 
 // Spawns one D_800BAF60_streaks streak at a scattered point (pattern 0: random height above pos; 1: random x/z, 0x80 above). Callers: Effect_UpdateStreaks_8006E220 (Spike in state 6) and Monkey_UpdateSpeed_8003B9E0 (at the monkey, velocity -dir / 16).
-void Effect_SpawnStreak_8006E13C(Vec3s16 *pos, s16 *vel, s32 pattern) {
-    Vec3s16 pt;
+void Effect_SpawnStreak_8006E13C(Vec3s *pos, s16 *vel, s32 pattern) {
+    Vec3s pt;
 
     switch (pattern) {
     default:
@@ -574,7 +541,7 @@ void Effect_UpdateStreaks_8006E220(void) {
         vel.vx = -D_800EC2A0_player.moveX;
         vel.vz = -D_800EC2A0_player.moveZ;
         v = vel;
-        Effect_SpawnStreak_8006E13C((Vec3s16 *)&pos, (s16 *)&v, 0);
+        Effect_SpawnStreak_8006E13C((Vec3s *)&pos, (s16 *)&v, 0);
     }
 
     SetRotMatrix(&D_800E7980_viewMatrix);
@@ -642,7 +609,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     s32 *sxy;
     s32 i, j, n;
     s32 angle, cosA;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     OtTag *ot;
     u16 clut;
     u16 u0, v0;
@@ -759,7 +726,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
         d->pad = 0;
         d->tag.addr = ot[1].addr;
         ot[1].addr = (u32)d;
-        p = (PolyFT4 *)(d + 1);
+        p = (PolyFT4Words *)(d + 1);
 
         for (i = 0; i < 0x84; r2 += 0x15, i += 12) {
             for (m = 0, j = i; j < i + 12; m += 0x15, j++) {
@@ -796,7 +763,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
         d->pad = 0;
         d->tag.addr = ot[1].addr;
         ot[1].addr = (u32)d;
-        p = (PolyFT4 *)(d + 1);
+        p = (PolyFT4Words *)(d + 1);
     }
 
     D_800EC414_gamePrim = p;
@@ -875,7 +842,7 @@ void Effect_UpdateGlows_8006EE9C(void) {
 // ---- Water glows ---------------------------------------------------------
 
 // Places a water-glow quad (life 12-15) in a free D_800F4F50_waterGlows slot (was SpawnRipple: in game the quad is a soft glow patch, not a ring). Called by the water effects Player_UpdateWaterEffects_8006BA8C, the boat Boat_UpdateSplashes_8006C018 and bns Mechanism_FallingFloorUpdate.
-void Effect_SpawnWaterGlow_8006EF68(Vec3s16 *pos) {
+void Effect_SpawnWaterGlow_8006EF68(Vec3s *pos) {
     s32 i;
 
     for (i = 7; i >= 0; i--) {
@@ -894,7 +861,7 @@ void Effect_SpawnWaterGlow_8006EF68(Vec3s16 *pos) {
 // (under the boat; with this stubbed the patch goes and the ring effects stay; in-game check 2026-10-09). Was DrawRipples; the half-size (t*12 + 0x18) and the colour both shrink as the life t counts down. Called by Player_UpdateEffects_8006B860.
 void Effect_DrawWaterGlows_8006EFE8(void) {
     WaterGlowScratch *scr;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     OtTag *ot;
     s32 i;
     s32 t;
@@ -1018,7 +985,7 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     s32 z;
     s16 a;
     s16 b;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     OtTag *ot;
     u32 u0;
     u8 u;
@@ -1136,7 +1103,7 @@ void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k) {
     *pe++ = *sy + b;
     *pe++ = *sx + a;
     *pe++ = *sy - b;
-    p = (PolyFT4 *)D_800EC410_game.prim;
+    p = D_800EC410_game.prim;
     ot = (OtTag *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     u0 = tex->u0;
     vv = tex->v0;

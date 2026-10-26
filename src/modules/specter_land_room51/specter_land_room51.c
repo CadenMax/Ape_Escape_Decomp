@@ -15,6 +15,8 @@
 #include "roomobj.h"
 #include "ottag.h"
 #include "libgpu.h"
+#include "collision.h"
+#include "debris.h"
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -22,13 +24,6 @@ typedef struct Unk8013FAD0 {
     s8 pad0[0xB];
     s8 life;                            // frames left; 0 = free slot (Mechanism_DebrisUpdate's Debris.life)
 } Unk8013FAD0;
-
-typedef struct {
-    s16 x;                              // spawn position x; burst position x
-    s16 y;                              // spawn position y; burst position y
-    s16 z;                              // spawn position z; burst position z
-    s16 unk6;
-} Struct8013D6B8;
 
 typedef struct {
     s16 x;                              // position x (Debris.x)
@@ -41,47 +36,8 @@ typedef struct {
     u8 life;                            // frames left, 0 = free (Debris.life)
 } Debris;
 
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 c1;
-    u32 xy1;
-    u32 c2;
-    u32 xy2;
-} PolyG3;
-
-typedef struct {
-    SVECTOR v[3];
-    u8 pad[8];
-} Tri;
-
-typedef struct {
-    MATRIX m;
-    MATRIX base;
-    SVECTOR rot;
-    Tri tri[4];
-    u32 sxy[3];
-    s32 otz;
-} Scratch;
-
-typedef struct Obj {
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s16 radius;                         // CollisionShape.radius
-    s16 unk22;
-    s16 unk24;
-    s16 flags;                          // CollisionShape.flags
-} Obj;
-
 typedef struct Emitter {
-    Obj *obj;
+    CollisionShape *obj;
     s16 x;
     s16 y;
     s16 z;
@@ -94,29 +50,17 @@ typedef struct Unk8013FB90 {
 } Unk8013FB90;
 
 typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 pad;
-} Vec;
-
-typedef struct {
     u8 pad0[0x14];
     s32 owner;                          // object that fired it (collision owner, SE source)
     u8 state;                           // beam state, 0 = free
     u8 pad19[0x7];
     s32 src;                            // point the beam starts from
-    Vec vel;                            // per-frame step
+    SVECTOR vel;                            // per-frame step
     s32 se;                             // SE id played when it fires
 } Entry;
 
 typedef struct {
-    u8 pad0[0x2C];
-    u32 contact;                        // CollisionShape.contact: kind << 28 | node; 6 = this beam's own hit sphere touched a body
-} Ent;
-
-typedef struct {
-    Ent *shape;                         // this frame's collision shape (0 = none)
+    CollisionShape *shape;                         // this frame's collision shape (0 = none)
     SVECTOR a;
     SVECTOR b;
     void *owner;                        // object that fired it
@@ -149,34 +93,8 @@ typedef struct {
 } Node;
 
 typedef struct {
-    s16 x, y, z;
-    s16 unk6, bone, vertex;             // vertex index for Zako_GetBonePoint_80051640 (D_8013FC68_bonePoint2 = D_8013FC50_bonePoints[2])
-} Unk12;
-
-typedef struct {
     u8 pad0[0x54];
 } Unk84;
-
-typedef struct Pt8 {
-    u16 x;
-    u16 y;
-    u16 z;
-    u16 pad;
-} Pt8;
-
-typedef struct Type6CPickPathPointEnt {
-    u8 pad0[0x24];
-    u16 x;
-    u16 pad24;
-    u16 y;
-    u16 pad28;
-    u16 z;
-    u8 pad2E[0x8C - 0x2E];
-    u16 pathLen;                        // Zako.pathLen: patrol point count
-    u8 pathIdx;                         // Zako.pathIdx: current patrol point
-    u8 unk8F;
-    Pt8 *path;                          // Zako.path: patrol points
-} Type6CPickPathPointEnt;
 
 typedef struct Point8 {
     u16 x;
@@ -185,36 +103,10 @@ typedef struct Point8 {
     u16 w;
 } Point8;
 
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
-typedef struct {
-    u8 pad0[0x24];
-    s16 unk24;
-} Type6CCheckHitEntry;
-
 typedef struct Unk8013F360 {
     u8 unk00[0x16];
     s16 loopSE;                         // looping SE 0x66 handle, -1 = none
 } Unk8013F360;
-
-typedef struct Ctrl {
-    s16 unk0;
-    s16 unk2;
-    s16 roomObj;                        // Mechanism.roomObj
-    s16 unk6;
-    s16 mode;                           // push direction mode for Mechanism_ShockFenceHit (0-3 fixed, 4 away from the centre, 5/6 by side)
-    s16 sizeX;                          // fence half-width (box sizeX, bolts span x +- this)
-    s16 sizeY;                          // box sizeY: height above the box base (object y + 0x100); the bolts are drawn inside it
-    s16 sizeZ;                          // box half-depth (box sizeZ)
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 loopSE;                         // looping SE 0x66 handle, -1 = none
-} Ctrl;
 
 typedef struct {
     s16 x;                              // box centre x
@@ -225,18 +117,6 @@ typedef struct {
     s16 sizeZ;                          // half-depth; box sizeZ for Mechanism_ShockFenceHit
 } Box;
 
-typedef struct Shape {
-    s32 x;                              // CollisionShape.x
-    s32 y;                              // CollisionShape.y
-    s32 z;                              // CollisionShape.z
-    u8 padC[0xC];
-    SVECTOR unk18;
-    s16 radius;                         // CollisionShape.radius
-    u8 pad22[0x2];
-    s16 unk24;
-    s16 flags;                          // CollisionShape.flags
-} Shape;
-
 extern Debris D_8013FAD0_debris[];
 extern u16 D_800AE9D0_rand1;
 extern u8 *D_800EC414_gamePrim;
@@ -246,7 +126,7 @@ extern Beam D_8013FB90_beams[];
 extern u8 D_800B1D08_ringTemplate1[];
 extern u8 D_8013F990_beamTexture[];
 extern Node D_8013FC50_bonePoints[];
-extern Unk12 D_8013FC68_bonePoint2[];
+extern Node D_8013FC68_bonePoint2[];
 extern Unk84 D_8013F998_footJetEffect[];
 extern s32 D_800EC2C8_playerPosY;
 extern u8 D_800E69C8_camRadarView;
@@ -265,8 +145,8 @@ extern int rsin(int);
 extern void Effect_SpawnZigzag_80070BD0(s32 pos, u8 posIsVector, s32 tmplFlags, s32 scale);
 extern void Obj_PlaySE_80055424(Zako *, s32);
 extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
-extern Shape *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, Shape *, s32);
+extern CollisionShape *Collision_AllocShape_80072280(void);
+extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
 extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, void *);
 extern void Camera_Shake_80048A20(s32);
 extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
@@ -280,8 +160,8 @@ extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 max
 extern s32 Zako_IsNearPathPoint_8005848C(Zako *, void *, s32, s32);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern void Zako_StepOrbitAngle_80055A08(Zako *z, s16 speed);
-extern Type6CCheckHitEntry *Collision_GetShape_800721D0(s32);
-extern void Zako_TakeDamage_800525C0(Zako *, Type6CCheckHitEntry *);
+extern CollisionShape *Collision_GetShape_800721D0(s32);
+extern void Zako_TakeDamage_800525C0(Zako *, CollisionShape *);
 extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_AddFrameHook_800575A8(void *);
 extern void Zako_EmptyStub_80058154(Zako *, s16);
@@ -299,13 +179,6 @@ s32 Mechanism_ShockFenceHit_8013F6BC(s16 kind, Box *box, s16 radius);
 
 // ---- Mechanisms -----------------------------------------------------------
 
-// A packet cursor: one packet after another, of several kinds.
-typedef union {
-    u8 *b;
-    DR_TPAGE *tpage;
-    PolyG3 *polyG3;
-} PacketCursor;
-
 // The room 0x51 handler table has six entries. This pair is the sixth; its group word lies past the end of the file, in BSS.
 s32 Mechanism_DebrisInit_8013D000(void) {
     s32 i;
@@ -317,17 +190,17 @@ s32 Mechanism_DebrisInit_8013D000(void) {
     return 0;
 }
 
-void Mechanism_DebrisSpawn_8013D028(Struct8013D6B8 *pos, s32 count) {
+void Mechanism_DebrisSpawn_8013D028(SVECTOR *pos, s32 count) {
     u16 x;
     u16 y;
     u16 z;
     s16 groundY;
     s32 i;
 
-    x = pos->x;
-    y = pos->y;
-    z = pos->z;
-    groundY = Ground_GetHeight_80043420(pos->x, pos->y, pos->z);
+    x = pos->vx;
+    y = pos->vy;
+    z = pos->vz;
+    groundY = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
 
     for (i = 15; i >= 0; i--) {
         if (D_8013FAD0_debris[i].life == 0) {
@@ -348,9 +221,9 @@ void Mechanism_DebrisSpawn_8013D028(Struct8013D6B8 *pos, s32 count) {
 }
 
 s32 Mechanism_DebrisUpdate_8013D218(void) {
-    Scratch *sp = (Scratch *)0x1F800000;
+    DebrisScratch *sp = (DebrisScratch *)0x1F800000;
     Debris *p;
-    PacketCursor prim;
+    DebrisPacket prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -448,7 +321,7 @@ s32 Mechanism_DebrisUpdate_8013D218(void) {
                 setlen(prim.polyG3, 1);
                 prim.tpage->code[0] = 0xE1000220;
                 addPrim(&ot[sp->otz], prim.polyG3);
-                prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+                prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
             }
         }
     }
@@ -462,15 +335,15 @@ s32 Mechanism_DebrisUpdate_8013D218(void) {
 // Called from main's handler for types 0x3A and 0x43 (ZakoAI_Type3A_43) when the room is 0x51. Same code as bns.0A3000's
 // ZakoAI_Type3A_DefeatBurst_8013D6B8 and bns.0AB000's ZakoAI_Type3A_BreakBurst_80141418.
 void ZakoAI_Type3A_BreakBurst_8013D6B8(s16 x, s32 y, s16 z) {
-    Struct8013D6B8 pos;
+    SVECTOR pos;
 
     memset(&pos, 0, 8);
-    pos.x = x;
-    pos.y = y - 0x60;
-    pos.z = z;
+    pos.vx = x;
+    pos.vy = y - 0x60;
+    pos.vz = z;
     Mechanism_DebrisSpawn_8013D028(&pos, 0x10);
-    Effect_Spawn_80069918(0x112, (SVECTOR *)&pos);
-    Effect_SpawnGlow_8006EDD8((SVECTOR *)&pos, 5, 0x80, 0);
+    Effect_Spawn_80069918(0x112, &pos);
+    Effect_SpawnGlow_8006EDD8(&pos, 5, 0x80, 0);
 }
 
 // ---- Zako type 0x6C -------------------------------------------------------
@@ -538,7 +411,7 @@ void ZakoAI_Type6C_DyingBlasts_8013DAC8(Zako *z, u8 arg1, void *arg2) {
 void ZakoAI_Type6C_BeamHitSphere_8013DB34(Emitter *em, s32 owner, s32 radius, s16 collFlags) {
     s32 dx;
     s32 dz;
-    Obj *obj;
+    CollisionShape *obj;
 
     dx = D_800EC2A0_player.posX - em->x;
     dz = D_800EC2A0_player.posZ - em->z;
@@ -547,16 +420,16 @@ void ZakoAI_Type6C_BeamHitSphere_8013DB34(Emitter *em, s32 owner, s32 radius, s1
         return;
     }
 
-    obj = (Obj *)Collision_AllocShape_80072280();
+    obj = Collision_AllocShape_80072280();
     em->obj = obj;
     if (obj != 0) {
         obj->x = em->x;
         em->obj->y = em->y;
         em->obj->z = em->z;
         em->obj->radius = radius;
-        em->obj->unk24 = 1;
+        em->obj->attack = 1;
         em->obj->flags = collFlags;
-        Collision_Set_80071EA4(7, (Shape *)em->obj, owner);
+        Collision_Set_80071EA4(7, em->obj, owner);
     }
 }
 
@@ -573,7 +446,7 @@ void ZakoAI_Type6C_ClearBeams_8013DC3C(void) {
     } while (i >= 0);
 }
 
-void ZakoAI_Type6C_FireBeam_8013DC60(s32 src, Vec *vel, s32 owner, s32 se) {
+void ZakoAI_Type6C_FireBeam_8013DC60(s32 src, SVECTOR *vel, s32 owner, s32 se) {
     s32 i;
     Entry *entry = ((Entry *)&D_8013FB90_beams);
 
@@ -724,13 +597,15 @@ void ZakoAI_Type6C_StopLoopSE_8013E26C(Zako *z) {
     z->loopSE = -1;
 }
 
+// Node fields as ZakoAI_Type6C_Emitters_8013E2B0 uses them:
+//   vertex: vertex index for Zako_GetBonePoint_80051640 (D_8013FC68_bonePoint2 = D_8013FC50_bonePoints[2])
 void ZakoAI_Type6C_Emitters_8013E2B0(Zako *z, s32 idx) {
     SVECTOR axis;
     SVECTOR pos;
     Unk84 *jet;
-    Unk12 *a;
-    Unk12 *b;
-    Unk12 *c;
+    Node *a;
+    Node *b;
+    Node *c;
     s32 dx, dz;
 
     if (((z->flags.w >> 2) & 1) == 0) {
@@ -757,7 +632,7 @@ void ZakoAI_Type6C_Emitters_8013E2B0(Zako *z, s32 idx) {
 
 // Called through a cast where the bytes need it: calls that pass no arguments; calls that read the return value as
 // u8.
-s32 ZakoAI_Type6C_PickPathPoint_8013E494(Type6CPickPathPointEnt *self, s32 away) {
+s32 ZakoAI_Type6C_PickPathPoint_8013E494(Zako *self, s32 away) {
     SVECTOR toPlayer;
     SVECTOR toNext;
     SVECTOR toPrev;
@@ -765,9 +640,9 @@ s32 ZakoAI_Type6C_PickPathPoint_8013E494(Type6CPickPathPointEnt *self, s32 away)
     s32 d2;
     u16 count;
     s32 idx;
-    Pt8 *pts;
-    Pt8 *next;
-    Pt8 *prev;
+    SVECTOR *pts;
+    SVECTOR *next;
+    SVECTOR *prev;
 
     if (self->pathIdx == 0) {
         return 1;
@@ -780,17 +655,17 @@ s32 ZakoAI_Type6C_PickPathPoint_8013E494(Type6CPickPathPointEnt *self, s32 away)
     }
 
     pts = self->path;
-    toPlayer.vx = D_800EC2A0_player.posX - self->x;
-    toPlayer.vy = D_800EC2A0_player.posY - self->y;
-    toPlayer.vz = D_800EC2A0_player.posZ - self->z;
+    toPlayer.vx = D_800EC2A0_player.posX - *(u16 *)&self->posX;
+    toPlayer.vy = D_800EC2A0_player.posY - *(u16 *)&self->posY;
+    toPlayer.vz = D_800EC2A0_player.posZ - *(u16 *)&self->posZ;
     next = &pts[idx + 1];
-    toNext.vx = next->x - self->x;
-    toNext.vy = next->y - self->y;
-    toNext.vz = next->z - self->z;
+    toNext.vx = (u16)next->vx - *(u16 *)&self->posX;
+    toNext.vy = (u16)next->vy - *(u16 *)&self->posY;
+    toNext.vz = (u16)next->vz - *(u16 *)&self->posZ;
     prev = &pts[idx - 1];
-    toPrev.vx = prev->x - self->x;
-    toPrev.vy = prev->y - self->y;
-    toPrev.vz = prev->z - self->z;
+    toPrev.vx = (u16)prev->vx - *(u16 *)&self->posX;
+    toPrev.vy = (u16)prev->vy - *(u16 *)&self->posY;
+    toPrev.vz = (u16)prev->vz - *(u16 *)&self->posZ;
     VectorNormalSS(&toPlayer, &toPlayer);
     VectorNormalSS(&toNext, &toNext);
     VectorNormalSS(&toPrev, &toPrev);
@@ -917,8 +792,8 @@ void ZakoAI_Type6C_Shoot_8013E994(Zako *e) {
             aim.x = aim.x / 16;
             aim.y = aim.y / 16;
             aim.z = aim.z / 16;
-            ZakoAI_Type6C_FireBeam_8013DC60((s32)&e->unkBC, (Vec *)&aim, (s32)e, 0x8F);
-            ZakoAI_Type6C_FireBeam_8013DC60((s32)&e->scaleX, (Vec *)&aim, (s32)e, 0x8F);
+            ZakoAI_Type6C_FireBeam_8013DC60((s32)&e->unkBC, (SVECTOR *)&aim, (s32)e, 0x8F);
+            ZakoAI_Type6C_FireBeam_8013DC60((s32)&e->scaleX, (SVECTOR *)&aim, (s32)e, 0x8F);
         }
     }
 }
@@ -931,7 +806,7 @@ void ZakoAI_Type6C_StartShoot_8013EB00(Zako *z) {
 }
 
 void ZakoAI_Type6C_CheckHit_8013EB3C(Zako *z) {
-    Type6CCheckHitEntry *entry;
+    CollisionShape *entry;
 
     if (z->unk8F != 0) {
         z->unk8F--;
@@ -944,7 +819,7 @@ void ZakoAI_Type6C_CheckHit_8013EB3C(Zako *z) {
 
     if (z->contact >> 28 == 0xB) {
         entry = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
-        if ((entry->unk24 & 0xFF00) != 0xD00) {
+        if ((entry->attack & 0xFF00) != 0xD00) {
             Zako_TakeDamage_800525C0(z, entry);
             z->hitFlash = 0x14;
             ZakoAI_Type6C_StopLoopSE_8013E26C(z);
@@ -1169,7 +1044,13 @@ s32 Mechanism_ShockFenceInit_8013F360(Unk8013F360 *self) {
 }
 
 // Draws 6 rows of 2 bolts and calls Mechanism_ShockFenceHit with the box (object y + 0x100). Seen in the running game (ledger: 2026-10-08-ingame-tests-round2 L6, fence-walk / fence-in): stacked rows of jagged lightning across a gap; Spike inside the box is pushed out and hurt. Looped SE 0x66 plays while Spike (or the camera, in transition 0x18 or radar view) is within 0x1000 of (x, y - sizeY/2, z), 0x100 above the box middle.
-s32 Mechanism_ShockFenceUpdate_8013F370(Ctrl *p) {
+// Mechanism fields as Mechanism_ShockFenceUpdate_8013F370 uses them:
+//   unk8 (mode): push direction mode for Mechanism_ShockFenceHit (0-3 fixed, 4 away from the centre, 5/6 by side)
+//   unkA (sizeX): fence half-width (box sizeX, bolts span x +- this)
+//   unkC (sizeY): box sizeY: height above the box base (object y + 0x100); the bolts are drawn inside it
+//   unkE (sizeZ): box half-depth (box sizeZ)
+//   unk16 (loopSE): looping SE 0x66 handle, -1 = none
+s32 Mechanism_ShockFenceUpdate_8013F370(Mechanism *p) {
     RoomObj *sp;
     Box st;
     SVECTOR v0;
@@ -1181,17 +1062,17 @@ s32 Mechanism_ShockFenceUpdate_8013F370(Ctrl *p) {
     st.x = sp->x;
     st.y = sp->y + 0x100;
     st.z = sp->z;
-    st.sizeX = p->sizeX;
-    st.sizeY = p->sizeY;
-    st.sizeZ = p->sizeZ;
-    Mechanism_ShockFenceHit_8013F6BC(p->mode, &st, 0x80);
+    st.sizeX = p->unkA;
+    st.sizeY = p->unkC;
+    st.sizeZ = p->unkE;
+    Mechanism_ShockFenceHit_8013F6BC(p->unk8, &st, 0x80);
 
     for (i = 0; i < 6; i++) {
-        v0.vx = sp->x - p->sizeX;
-        v0.vy = sp->y - ((p->sizeY - 0x100) * i) / 6;
+        v0.vx = sp->x - p->unkA;
+        v0.vy = sp->y - ((p->unkC - 0x100) * i) / 6;
         v0.vz = sp->z;
-        v1.vx = sp->x + p->sizeX;
-        v1.vy = sp->y - ((p->sizeY - 0x100) * i) / 6;
+        v1.vx = sp->x + p->unkA;
+        v1.vy = sp->y - ((p->unkC - 0x100) * i) / 6;
         v1.vz = sp->z;
         Effect_DrawBolt_8006F2D4(&v0, &v1, (u8)D_800EC410_game.frame * ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
         Effect_DrawBolt_8006F2D4(&v0, &v1, (u8)D_800EC410_game.frame * ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
@@ -1205,16 +1086,16 @@ s32 Mechanism_ShockFenceUpdate_8013F370(Ctrl *p) {
         v0.vz = D_800EC2A0_player.posZ;
     }
 
-    st.y = sp->y - p->sizeY / 2;
+    st.y = sp->y - p->unkC / 2;
     if (Vec_Length_80046638(v0.vx - st.x, v0.vy - st.y, v0.vz - st.z) < 0x1000) {
-        if (p->loopSE < 0) {
-            p->loopSE = Sound_PlayLooped_800879B8(1, 0x66);
+        if (p->unk16 < 0) {
+            p->unk16 = Sound_PlayLooped_800879B8(1, 0x66);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x66, p->loopSE, 0x1000, &st);
+            Sound_SetSEPosVolume_80087C0C(0x66, p->unk16, 0x1000, &st);
         }
-    } else if (p->loopSE >= 0) {
-        Sound_StopSE_80088144(0x66, p->loopSE);
-        p->loopSE = -1;
+    } else if (p->unk16 >= 0) {
+        Sound_StopSE_80088144(0x66, p->unk16);
+        p->unk16 = -1;
     }
 
     return 0;
@@ -1223,7 +1104,7 @@ s32 Mechanism_ShockFenceUpdate_8013F370(Ctrl *p) {
 s32 Mechanism_ShockFenceHit_8013F6BC(s16 kind, Box *box, s16 radius) {
     SVECTOR dir;
     VECTOR pos;
-    Shape *shape;
+    CollisionShape *shape;
     s16 mode;
     s32 size;
 
@@ -1281,11 +1162,11 @@ s32 Mechanism_ShockFenceHit_8013F6BC(s16 kind, Box *box, s16 radius) {
 
         shape = Collision_AllocShape_80072280();
         if (shape != 0) {
-            shape->unk18 = dir;
+            shape->dir = dir;
             shape->x = pos.vx;
             shape->y = pos.vy;
             shape->z = pos.vz;
-            shape->unk24 = 0x401;
+            shape->attack = 0x401;
             shape->radius = size;
             shape->flags = 0x202;
             Collision_Set_80071EA4(6, shape, 0);

@@ -1,14 +1,6 @@
 #include "ctx.h"
+#include "mini3_libgpu.h"
 
-typedef struct {
-    u8 version;                         // GPU type from LibGpu_reset (ResetGraph GEnv.version)
-    u8 que;                             // queue mode (ResetGraph / SetGraphQueue GEnv.que)
-    u8 debug;
-    u8 pad3[9];
-    void *drawSyncCb;
-} GEnv;
-
-extern GEnv D_80116448_gpuEnv;
 extern void (*D_80116444_gpuPrintf)(void *, s32);
 extern u8 D_80100340_drawSyncCallbackFmt[];
 

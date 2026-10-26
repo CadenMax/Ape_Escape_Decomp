@@ -3,21 +3,6 @@
 extern int abs(int);
 
 typedef struct {
-    s32 tag;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    s16 clut;
-    s16 w, h;
-} Spr;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Mode;
-
-typedef struct {
     u8 len[4];
     u32 rgbc0;
     u32 xy0;
@@ -64,11 +49,11 @@ extern void Ski_LoadTim_8011EC00(s32, s32, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Ski_Free_8011F244(void *ptr);
 extern s16 Ski_Rand_8011EF80(void);
-extern void SetSprt(Spr *);
+extern void SetSprt(SPRT *);
 extern void SetSemiTrans(void *, s32);
-extern void SetShadeTex(Spr *, s32);
+extern void SetShadeTex(SPRT *, s32);
 extern void SetTile(TILE *);
-extern void SetDrawMode(Mode *, s32, s32, s32, s32);
+extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
 extern s32 GetTPage(s32, s32, s32, s32);
 extern void Ski_InitModels_8010F10C(void);
 extern void Ski_InitMenuBackground_80104C60(s16 theme);
@@ -91,34 +76,34 @@ extern void AddPrims(u32 *, void *, void *);
 extern void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut);
 extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 
-static inline void setspr(Spr *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
+static inline void setspr(SPRT *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
     SetSprt(s);
     SetSemiTrans(s, 0);
     SetShadeTex(s, 1);
-    s->r = 0x80;
-    s->g = 0x80;
-    s->b = 0x80;
-    s->x = x;
-    s->y = y;
+    s->r0 = 0x80;
+    s->g0 = 0x80;
+    s->b0 = 0x80;
+    s->x0 = x;
+    s->y0 = y;
     s->w = w;
     s->h = h;
-    s->u = u;
-    s->v = v;
+    s->u0 = u;
+    s->v0 = v;
     s->clut = clut;
 }
 
 s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
     s16 rnd[8];
     SVECTOR rot;
-    Spr sa[2];
+    SPRT sa[2];
     TILE tb[2];
-    Mode mc[2];
-    Spr sd[2];
-    Spr se[2];
-    Mode mf[2];
-    Spr sg[2][5];
-    Spr sh[2][5];
-    Mode mm[2];
+    DR_MODE mc[2];
+    SPRT sd[2];
+    SPRT se[2];
+    DR_MODE mf[2];
+    SPRT sg[2][5];
+    SPRT sh[2][5];
+    DR_MODE mm[2];
     DrEnv pa[2];
     DrEnv pb[2][3];
     PolyG4 pc[2][3];
@@ -246,23 +231,23 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             y0 = 0x74;
             x1 = 0xD9;
             y1 = 0x77;
-            sd[D_801403D0_bufIdx].x = 0xE0;
-            sd[D_801403D0_bufIdx].y = 0x56;
-            se[D_801403D0_bufIdx].x = 0xE5;
-            se[D_801403D0_bufIdx].y = 0x5B;
+            sd[D_801403D0_bufIdx].x0 = 0xE0;
+            sd[D_801403D0_bufIdx].y0 = 0x56;
+            se[D_801403D0_bufIdx].x0 = 0xE5;
+            se[D_801403D0_bufIdx].y0 = 0x5B;
         } else {
             d = v / 3;
             x0 = d + 0xD6;
             y0 = d + 0x74;
             x1 = 0xD9 - d;
             y1 = 0x77 - d;
-            sd[D_801403D0_bufIdx].x = d + 0xE0;
-            sd[D_801403D0_bufIdx].y = d + 0x56;
-            se[D_801403D0_bufIdx].x = 0xE5 - v / 2;
-            se[D_801403D0_bufIdx].y = 0x5B - v / 2;
+            sd[D_801403D0_bufIdx].x0 = d + 0xE0;
+            sd[D_801403D0_bufIdx].y0 = d + 0x56;
+            se[D_801403D0_bufIdx].x0 = 0xE5 - v / 2;
+            se[D_801403D0_bufIdx].y0 = 0x5B - v / 2;
         }
 
-        sd[D_801403D0_bufIdx].v = se[D_801403D0_bufIdx].v = (u8)D_801384D8_charSelectOrder[cur] * 16;
+        sd[D_801403D0_bufIdx].v0 = se[D_801403D0_bufIdx].v0 = (u8)D_801384D8_charSelectOrder[cur] * 16;
         AddPrim(D_801403A4_curOt + 1, &sd[D_801403D0_bufIdx]);
         AddPrim(D_801403A4_curOt + 1, &se[D_801403D0_bufIdx]);
         AddPrim(D_801403A4_curOt + 1, &mf[D_801403D0_bufIdx]);
@@ -274,12 +259,12 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
                 yo = 0x44;
             }
 
-            sg[D_801403D0_bufIdx][i].y = y0 + yo;
-            sg[D_801403D0_bufIdx][i].x = x0;
-            sh[D_801403D0_bufIdx][i].x = x1;
-            sh[D_801403D0_bufIdx][i].y = y1 + yo;
-            sh[D_801403D0_bufIdx][i].u = sg[D_801403D0_bufIdx][i].u = (D_801384D8_charSelectOrder[cur] / 3) * 0x60;
-            sh[D_801403D0_bufIdx][i].v = sg[D_801403D0_bufIdx][i].v = (D_801384D8_charSelectOrder[cur] % 3) * 60 + i * 12;
+            sg[D_801403D0_bufIdx][i].y0 = y0 + yo;
+            sg[D_801403D0_bufIdx][i].x0 = x0;
+            sh[D_801403D0_bufIdx][i].x0 = x1;
+            sh[D_801403D0_bufIdx][i].y0 = y1 + yo;
+            sh[D_801403D0_bufIdx][i].u0 = sg[D_801403D0_bufIdx][i].u0 = (D_801384D8_charSelectOrder[cur] / 3) * 0x60;
+            sh[D_801403D0_bufIdx][i].v0 = sg[D_801403D0_bufIdx][i].v0 = (D_801384D8_charSelectOrder[cur] % 3) * 60 + i * 12;
             AddPrim(D_801403A4_curOt + 1, &sg[D_801403D0_bufIdx][i]);
             AddPrim(D_801403A4_curOt + 1, &sh[D_801403D0_bufIdx][i]);
         }

@@ -1,33 +1,7 @@
 #include "ctx.h"
 #include "ottag.h"
+#include "mini3_libgpu.h"
 
-typedef struct {
-    s32 unk0;
-    s32 addque;                         // LIBGPU sys.o _addque (GPU jump table +0x4)
-    s32 addque2;                        // LIBGPU sys.o _addque2 (GPU jump table +0x8)
-    s32 clr;                            // LIBGPU sys.o _clr (GPU jump table +0xC)
-    s32 ctl;                            // LIBGPU sys.o _ctl (GPU jump table +0x10)
-    void (*cwb)(u32 *, s32);
-    s32 cwc;                            // LIBGPU sys.o _cwc (GPU jump table +0x18)
-    s32 drs;                            // LIBGPU sys.o _drs (GPU jump table +0x1C)
-    s32 dws;                            // LIBGPU sys.o _dws (GPU jump table +0x20)
-    s32 exeque;                         // LIBGPU sys.o _exeque (GPU jump table +0x24)
-    s32 getctl;                         // LIBGPU sys.o _getctl (GPU jump table +0x28)
-    void (*otc)(u32 *, s32);
-    s32 param;                          // LIBGPU sys.o _param (GPU jump table +0x30)
-    s32 reset;                          // LIBGPU sys.o _reset (GPU jump table +0x34)
-    s32 status;                         // LIBGPU sys.o _status (GPU jump table +0x38)
-    void (*sync)(s32);                  // LIBGPU sys.o _sync (GPU jump table +0x3C); NOT _reset, which is +0x34
-} GpuCw;
-
-typedef struct {
-    u8 version;                         // GPU type from LibGpu_reset (ResetGraph GEnv.version)
-    u8 que;                             // queue mode (ResetGraph / SetGraphQueue GEnv.que)
-    u8 debug;
-} GEnv;
-
-extern GEnv D_80116448_gpuEnv;
-extern GpuCw *D_80116440_gpuJtbPtr;
 extern s32 (*D_80116444_gpuPrintf)(char *, ...);
 extern char D_801003E4_clearOTagFmt[];
 extern char D_801003FC_clearOTagRFmt[];

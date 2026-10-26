@@ -22,6 +22,8 @@
 #include "libgpu.h"
 #include "sound.h"
 #include "effect.h"
+#include "debris.h"
+#include "collision.h"
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -40,24 +42,6 @@ typedef struct {
     u8 unk8[0x4070];
 } OtBuf8013;
 
-typedef struct Entity {
-    u8 pad0[0xC];
-    u16 eyeY;                           // 0x0C CameraActor.eye.vy
-    u8 padE[0x32 - 0xE];
-    s8 recenterTimer;                   // 0x32 CameraActor.recenterTimer
-    s8 unk33;
-    s8 swingTimer;                      // 0x34 CameraActor.swingTimer
-    u8 pad35[3];
-    s32 dist;                           // 0x38 CameraActor.dist
-    s32 unk3C;
-    s32 yaw;                            // 0x40 CameraActor.yaw
-    s32 prevYaw;                        // 0x44 CameraActor.prevYaw
-    s32 facing;                         // 0x48 CameraActor.behindYaw
-    s32 yawDiff;                        // 0x4C CameraActor.yawDiff
-    u8 pad50[0x6C - 0x50];
-    u16 inputEyeY;                        // 0x6C CameraActor.inputEyeY
-} Entity;
-
 typedef struct Spad {
     u16 eyeTargetX;                     // eye target x
     u16 eyeTargetY;                     // eye target y
@@ -75,10 +59,6 @@ typedef struct Spad {
     vu16 unk42;
     vu16 focusDirZ;                     // focus direction z (scratchpad +0x44)
 } Spad;
-
-typedef struct Bytes8 {
-    u8 b[8];
-} Bytes8;
 
 typedef struct UnkDst {
     u8 pad00[0x24];
@@ -107,31 +87,6 @@ typedef struct Thing {
     u8 dir[0x10];                       // 0x60 facing (Matrix_FromDir_8001486C source)
 } Thing;
 
-typedef struct Elem {
-    u8 unk00[0x4078];
-} Elem;
-
-typedef struct {
-    s16 x;                              // shot position x
-    s16 y;                              // shot position y
-    s16 z;                              // shot position z
-} Vec3s;
-
-typedef struct {
-    u16 x;                              // shot position x
-    u16 y;                              // shot position y
-    u16 z;                              // shot position z
-} Struct8013D9CC;
-
-typedef struct ShotTarget {
-    u8 pad0[0x24];
-    s32 posX;                           // 0x24 shell model position
-    s32 posY;                           // 0x28
-    s32 posZ;                           // 0x2C
-    u8 pad30[0x30];
-    SVECTOR dir;                        // 0x60 facing: the shot velocity normalized
-} ShotTarget;
-
 typedef struct {
     u8 ring0[0x54];                     // first ring template (0x54 bytes)
     u8 ring1[0x54];                     // second ring template (0x54 bytes)
@@ -142,10 +97,6 @@ typedef struct Unk80141788 {
     u16 animFrame;                      // 0x5C animation frame of part 0 (stepped here as the emerge frame count)
 } Unk80141788;
 
-typedef struct UnkBuf8 {
-    char b[8];
-} UnkBuf8;
-
 typedef struct Type42DrawAnimPartEntity {
     char pad00[0x24];
     s32 posX;                           // 0x24 position
@@ -154,7 +105,7 @@ typedef struct Type42DrawAnimPartEntity {
     char pad30[0x5C - 0x30];
     u16 animFrame;                      // 0x5C animation frame
     u16 unk5E;
-    UnkBuf8 dir;                        // 0x60 facing, copied from the zako's dir
+    Bytes8 dir;                        // 0x60 facing, copied from the zako's dir
     char pad68[0x80 - 0x68];
     u8 unk80;
     char pad81[0xC8 - 0x81];
@@ -162,67 +113,6 @@ typedef struct Type42DrawAnimPartEntity {
     char padC9[0xE0 - 0xC9];
     s32 unkE0;
 } Type42DrawAnimPartEntity;
-
-typedef struct Type42CheckValidHitEntity {
-    u8 pad0[0x24];
-    s32 posX;                           // 0x24 Zako.posX
-    u8 pad28[0x2C - 0x28];
-    s32 posZ;                           // 0x2C Zako.posZ
-    u8 pad30[0x50 - 0x30];
-    u32 contact;                        // 0x50 Zako.contact
-} Type42CheckValidHitEntity;
-
-typedef struct Type42CheckValidHitThing {
-    u8 pad0[0x24];
-    s16 unk24;
-} Type42CheckValidHitThing;
-
-typedef struct Unk8013EB7C_Sub {
-    u16 x;                              // attach point x
-    u16 y;                              // attach point y
-} Unk8013EB7C_Sub;
-
-typedef struct Vec3u {
-    u16 x;
-    u16 y;
-    u16 z;
-} Vec3u;
-
-typedef struct Obj {
-    char pad0[0x44];
-    s16 radius;                         // 0x44 Zako.radius
-    s16 height;                         // 0x46 Zako.height (body height)
-    s16 attack;                         // 0x48 Zako.attack
-    s16 collFlags;                      // 0x4A Zako.collFlags
-    char pad4C[0x5C - 0x4C];
-    u16 animFrame;                      // 0x5C Zako.animFrame
-    char pad5E[0x7F - 0x5E];
-    u8 anim;                            // 0x7F Zako.anim
-    u8 state;                           // 0x80 Zako.state
-    char pad81[0x88 - 0x81];
-    AnimRange *animTable;                         // 0x88 Zako.animTable
-    char pad8C[0xA0 - 0x8C];
-    s16 shadowSize;                     // 0xA0 Zako.shadowSize
-    char padA2[0xA8 - 0xA2];
-    s16 unkA8;
-    char padAA[0xB0 - 0xAA];
-    s16 turnSpeed;                      // 0xB0 Zako.turnSpeed
-    char padB2[0xC8 - 0xB2];
-    u8 size;                            // 0xC8 Zako.size
-    char padC9[0xCD - 0xC9];
-    u8 hitAnim;                         // 0xCD Zako.hitAnim
-    char padCE[0xDC - 0xCE];
-    u8 drops;                           // 0xDC Zako.drops
-    char padDD[0xE0 - 0xDD];
-    u32 flags;                          // 0xE0 Zako.flags
-} Obj;
-
-typedef struct Vec4s {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 pad;
-} Vec4s;
 
 typedef struct Unk8014 {
     u8 unk0[10];
@@ -241,71 +131,9 @@ typedef struct {
     u8 unkB;
 } Particle;
 
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 c1;
-    u32 xy1;
-    u32 c2;
-    u32 xy2;
-} PolyG3;
-
-typedef struct {
-    SVECTOR v[3];
-    u8 pad[8];
-} Tri;
-
-typedef struct {
-    MATRIX m;
-    MATRIX base;
-    SVECTOR rot;
-    Tri tri[4];
-    u32 sxy[3];
-    s32 otz;
-} Scratch;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state; 0x02 Mechanism.state: 0 waiting, 1 count passed while playerMode was 8 (capture), 2 fired (or passed already at Init)
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;            // 0x06
-    s16 watchEntry;                     // spawn entry whose count is compared with threshold; 0x08
-    s16 startState;                     // start state: 0 = state 0 (mesh0 bound); nonzero = state 1 (target triggered, mesh1 bound); it is the restored saved state (Mechanisms_RestoreStates_8005AF6C writes it on re-entry) (seen in PCSX-Redux, in-game tests round 14); the count must exceed this; also read as threshold
-    s16 target;                         // entry triggered by the first touch; event camera number + 1 (0 = none); also read as eventCam
-    s16 mesh0;                          // mesh bound in state 0 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0; first spawn entry triggered; also read as target1
-    s16 mesh1;                          // mesh bound in state 1 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0; second spawn entry triggered; also read as target2
-} Arg0;
-
-typedef struct {
-    u8 pad0[0x2];
-    s16 state;                          // 0x02 Mechanism.state: 0 moves -delta, else +delta
-    u8 pad4[0x4];
-    s16 subType;                        // 0x08 Mechanism sub-type: 0x28 moves z, 0x29 x, 0x33 y
-} Input;
-
-typedef struct CountEventInitEntity {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose count is compared with threshold
-    s16 threshold;                      // the count must exceed this
-} CountEventInitEntity;
-
-typedef struct Actor {
-    u8 pad[0x16];
-    s16 count;                          // 0x16 Mechanism.unk16
-} Actor;
-
 typedef struct ActorList {
-    Actor entries[1];
+    Mechanism entries[1];
 } ActorList;
-
-typedef struct {
-    u8 pad[0x24];
-    u16 unk24;
-} Unk721D0;
 
 typedef struct { u16 a : 1; u16 b : 3; } Bits;
 
@@ -315,7 +143,7 @@ extern u8 D_800EC300_playerDir[];
 extern Thing D_80141788_type42Parts[];
 extern MATRIX D_800E7DC0_projVerts;
 extern ZakoType42Shot D_80141738_type42Shots[];
-extern ShotTarget D_801418D8_type42ShellModel;
+extern ShotModel D_801418D8_type42ShellModel;
 extern u8 D_801413F0_chargeStartRing[];
 extern u8 D_8014139C_chargeTrailCone[];
 extern u16 D_800AE9D0_rand1;
@@ -326,12 +154,8 @@ extern u8 D_800B1D08_ringTemplate1;
 extern Particle D_80141948_shellShards[];
 extern u8 *D_800EC414_gamePrim;
 extern MATRIX D_800E7980_viewMatrix;
-// A ring template (0x54 bytes; Effect_SpawnRings_800702E4).
-typedef struct {
-    u8 pad[0x54];
-} RingTemplate;
 
-extern RingTemplate D_800B1D5C_ringTemplate2[];
+extern RingEffect D_800B1D5C_ringTemplate2[];
 extern SVECTOR D_800F4BF0_boneAngles[];
 extern MATRIX D_800E9D20_boneMats;
 extern MATRIX D_800F47F0_poseMats;
@@ -342,22 +166,22 @@ extern void *D_800EC418_gameOt;
 
 extern void Camera_ExitLook_80048450(void);
 extern void Camera_EndRadarView_80048768(void);
-extern void Camera_TrackFocus_80048DF0(Entity *);
-extern void Camera_ReadDpad_8004925C(Entity *);
+extern void Camera_TrackFocus_80048DF0(CameraActor *);
+extern void Camera_ReadDpad_8004925C(CameraActor *);
 extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern void Camera_EaseAt_80047578(Entity *, s32, s32, s32);
-extern void Camera_EaseEye_80047484(Entity *, s32, s32, s32);
-extern void Camera_KeepEyeAboveGround_80048F8C(Entity *);
+extern void Camera_EaseAt_80047578(CameraActor *, s32, s32, s32);
+extern void Camera_EaseEye_80047484(CameraActor *, s32, s32, s32);
+extern void Camera_KeepEyeAboveGround_80048F8C(CameraActor *);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern void Zako_GetAnimTable_800520C8(UnkDst *, s32);
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void Matrix_FromDir_8001486C(void *, s32);
 extern void Model_PoseBones_800157A0(Thing *, s32);
 extern void Model_ProjectVerts_80016A80(Vehicle *);
-extern void Model_DrawEnvOrLit_80016EDC(Elem *, u8 *, Thing *);
+extern void Model_DrawEnvOrLit_80016EDC(void *, u8 *, Thing *);
 extern s32 Vec_Length_80046638(s32 x, s32 y, s32 z);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Obj_PlaySE_80055424(Zako *arg0, s32 arg1);
@@ -390,7 +214,7 @@ extern void memset(void *, s32, s32);
 extern s32 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, void *arg2);
 extern void Zako_EnableCollision_80051DEC(Zako *);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern Type42CheckValidHitThing *Collision_GetShape_800721D0(s32);
+extern CollisionShape *Collision_GetShape_800721D0(s32);
 extern void Zako_SpawnEffect_80057524(Zako *z, s16 effectId, s32 dx, s32 dy, s32 dz);
 extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
 extern void Effect_SpawnPuff_8006D5A8(SVECTOR *v);
@@ -398,7 +222,7 @@ extern void Effect_SpawnGlow_8006EDD8(Vec3s *, s32, s32, s32);
 extern void Zako_OrbitPoint_80056258(Zako *z, s16 cx, s16 cz, s16 radius, s16 step);
 extern void Zako_Kill_80051EB8(Zako *, s32);
 extern void Zako_DropItems_8005218C(Zako *);
-extern void Effect_StartLightColumn_8006B37C(Vec4s *v);
+extern void Effect_StartLightColumn_8006B37C(SVECTOR *v);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
@@ -419,16 +243,9 @@ extern s32 PlayerShot_Fire_80085700(void *pos, void *dir, s32 kind);
 extern void Camera_StartSlingshotAim_8004B4D8(void);
 
 s32 Mechanism_SwitchSetModel_80140404(s16 model, s16 idx, s16 offModel, s16 onModel);
-s32 Mechanism_SwitchOffsetPos_80140454(Input *e, RoomObj *pos, s32 delta);
+s32 Mechanism_SwitchOffsetPos_80140454(Mechanism *e, RoomObj *pos, s32 delta);
 
 // ---- Specter Factory ------------------------------------------------------
-
-// A packet cursor: one packet after another, of several kinds.
-typedef union {
-    u8 *b;
-    DR_TPAGE *tpage;
-    PolyG3 *polyG3;
-} PacketCursor;
 
 void SpecterFactory_TankCamBoard_8013D000(void)
 {
@@ -467,7 +284,7 @@ void SpecterFactory_TankFirstPersonSprite_8013D058(void) {
     D_800EC410_game.prim = p + 1;
 }
 
-void SpecterFactory_TankCamFollow_8013D148(Entity *a) {
+void SpecterFactory_TankCamFollow_8013D148(CameraActor *a) {
     SVECTOR vec;
     MATRIX mtx;
     Spad *sp = (Spad *)0x1F800000;
@@ -485,7 +302,7 @@ void SpecterFactory_TankCamFollow_8013D148(Entity *a) {
     }
 
     d = a->yawDiff + 0x1000;
-    a->yaw = (a->facing + d) % 0x1000;
+    a->yaw = (a->behindYaw + d) % 0x1000;
     a->swingTimer = 0;
     a->recenterTimer = 0;
     Matrix_FromDirYAxis_80014AA4((SVECTOR *)D_800EC300_playerDir, (SVECTOR *)(D_800EC300_playerDir + sizeof(SVECTOR)), (s32)&mtx, 0);
@@ -504,7 +321,7 @@ void SpecterFactory_TankCamFollow_8013D148(Entity *a) {
     sp->eyeTargetZ = sp->atTargetZ + ((rsin(a->yaw) * a->dist) >> 12);
     Camera_EaseAt_80047578(a, 2, 8, 2);
     Camera_EaseEye_80047484(a, 2, 4, 2);
-    a->eyeY += a->inputEyeY;
+    a->eye.vy += (u16)a->inputEyeY;
     Camera_KeepEyeAboveGround_80048F8C(a);
     a->prevYaw = a->yaw;
 }
@@ -531,7 +348,7 @@ void ZakoAI_Type42_DrawPart_8013D41C(s32 i) {
         Matrix_FromDir_8001486C(thing->dir, thing->boneMats);
         Model_PoseBones_800157A0(thing, 3);
         Model_ProjectVerts_80016A80((Vehicle *)thing);
-        Model_DrawEnvOrLit_80016EDC((Elem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, ((u8 *)&D_800E7DC0_projVerts), thing);
+        Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, ((u8 *)&D_800E7DC0_projVerts), thing);
     }
 }
 
@@ -638,7 +455,7 @@ void ZakoAI_Type42_ShotTrail_8013D98C(ZakoType42Shot *pos) {
 }
 
 void ZakoAI_Type42_ShotBurst_8013D9CC(ZakoType42Shot *pos) {
-    Struct8013D9CC v;
+    Vec3u v;
 
     v.x = pos->x;
     v.y = pos->y;
@@ -653,7 +470,7 @@ void ZakoAI_Type42_UpdateShots_8013DA0C(void) {
     Zako *owner;
     s32 i;
     s32 res;
-    ShotTarget *g = &D_801418D8_type42ShellModel;
+    ShotModel *g = &D_801418D8_type42ShellModel;
 
     for (i = 3; i >= 0; i--) {
         p = &D_80141738_type42Shots[i];
@@ -1008,7 +825,7 @@ void ZakoAI_Type42_DrawAnimPart_8013E77C(Zako *z) {
         p->posX = z->posX;
         p->posY = z->posY;
         p->posZ = z->posZ;
-        p->dir = *(UnkBuf8 *)&z->dir;
+        p->dir = *(Bytes8 *)&z->dir;
         frame = p->animFrame;
         next = frame + 1;
         p->animFrame = next;
@@ -1026,14 +843,14 @@ void ZakoAI_Type42_DrawAnimPart_8013E77C(Zako *z) {
 }
 
 // Called through a cast where the bytes need it: calls that pass no arguments.
-s32 ZakoAI_Type42_CheckValidHit_8013E864(Type42CheckValidHitEntity *self) {
+s32 ZakoAI_Type42_CheckValidHit_8013E864(Zako *self) {
     if ((self->contact >> 0x1C) == 0xB) {
         if (Player_WithinXZ_80057114(self->posX, self->posZ, 0x1200) != 0) {
-            if ((Collision_GetShape_800721D0(((u16) self->contact) & 0xFFF)->unk24 & 0xFF00) == 0x800) {
+            if ((Collision_GetShape_800721D0(((u16) self->contact) & 0xFFF)->attack & 0xFF00) == 0x800) {
                 return 1;
             }
 
-            Obj_PlaySE_80055424((Zako *)self, 0x67);
+            Obj_PlaySE_80055424(self, 0x67);
             return 0;
         }
     }
@@ -1113,9 +930,9 @@ s32 ZakoAI_Type42_TakeHit_8013E970(Zako *e) {
 
 void ZakoAI_Type42_DrawGlow_8013EB7C(Zako *z, s32 flag) {
     u16 pos[3];
-    Unk8013EB7C_Sub *sub;
+    Vec3u *sub;
 
-    sub = (Unk8013EB7C_Sub *)z->attach0;
+    sub = (Vec3u *)z->attach0;
     pos[0] = z->posX;
     pos[1] = sub->y + 0xF0;
     pos[2] = z->posZ;
@@ -1345,7 +1162,7 @@ s32 ZakoAI_Type14_ExplosionStep_8013F4F0(Zako *self, s32 steps, s32 step) {
 }
 
 // Called through a cast where the bytes need it: calls that pass no arguments.
-void ZakoAI_Type14_Init_8013F5D4(Obj *obj) {
+void ZakoAI_Type14_Init_8013F5D4(Zako *obj) {
     obj->shadowSize = 0x32;
     obj->turnSpeed = 0x88;
     obj->radius = 0x3C;
@@ -1358,7 +1175,7 @@ void ZakoAI_Type14_Init_8013F5D4(Obj *obj) {
     obj->height = 0;
     obj->unkA8 = 0;
     obj->anim = 0;
-    obj->flags |= 0x200000;
+    obj->flags.w |= 0x200000;
     obj->animFrame = obj->animTable[0].start;
 }
 
@@ -1462,13 +1279,13 @@ void ZakoAI_Type19_StopLoopSE_8013F96C(Zako *z) {
 }
 
 void ZakoAI_Type19_StartColumnEffect_8013F9B0(Zako *self) {
-    Vec4s b;
-    Vec4s a;
+    SVECTOR b;
+    SVECTOR a;
 
     memset(&a, 0, 8);
-    a.x = self->posX;
-    a.y = self->posY;
-    a.z = self->posZ;
+    a.vx = self->posX;
+    a.vy = self->posY;
+    a.vz = self->posZ;
     b = a;
     Effect_StartLightColumn_8006B37C(&b);
 }
@@ -1591,9 +1408,9 @@ void SpecterFactory_AddShards_8013FC70(u16 *pos, s32 count) {
 
 // Draws the shard pool D_80141948_shellShards (large pale see-through triangles in the running game) that the tank's R3 shells fill on impact (SpecterFactory_TankShellImpact).
 s32 Mechanism_ShellShardsUpdate_8013FDF0(void) {
-    Scratch *sp = (Scratch *)0x1F800000;
+    DebrisScratch *sp = (DebrisScratch *)0x1F800000;
     Particle *p;
-    PacketCursor prim;
+    DebrisPacket prim;
     u32 *ot;
     s32 i;
     s32 v;
@@ -1675,7 +1492,7 @@ s32 Mechanism_ShellShardsUpdate_8013FDF0(void) {
                 setlen(prim.polyG3, 1);
                 prim.tpage->code[0] = 0xE1000220;
                 addPrim(&ot[sp->otz], prim.polyG3);
-                prim.polyG3 = (PolyG3 *)(prim.tpage + 1);
+                prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
             }
         }
     }
@@ -1694,23 +1511,33 @@ void SpecterFactory_TankShellImpact_8014022C(void *pos, void *arg1) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-s32 Mechanism_ShiftSwitchInit_801402A0(Arg0 *e) {
+// Mechanism fields as Mechanism_ShiftSwitchInit_801402A0 and Mechanism_CountEventUpdate_80140590 use them:
+//   state: Mechanism.state: 0 waiting, 1 count passed while playerMode was 8 (capture), 2 fired (or passed already at Init)
+//   unk8 (watchEntry): spawn entry whose count is compared with threshold; 0x08
+//   unkA (startState): start state: 0 = state 0 (mesh0 bound); nonzero = state 1 (target triggered, mesh1 bound); it is the restored saved state (Mechanisms_RestoreStates_8005AF6C writes it on re-entry) (seen in PCSX-Redux, in-game tests round 14); the count must exceed this; also read as threshold
+//   unkC (target): entry triggered by the first touch; event camera number + 1 (0 = none); also read as eventCam
+//   unkE (mesh0): mesh bound in state 0 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0; first spawn entry triggered; also read as target1
+//   unk10 (mesh1): mesh bound in state 1 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0; second spawn entry triggered; also read as target2
+// Mechanism fields as Mechanism_ShiftSwitchInit_801402A0, Mechanism_ShiftSwitchUpdate_80140350 and Mechanism_SwitchOffsetPos_80140454 use them:
+//   state: 0 moves -delta, else +delta
+//   unk8 (subType): Mechanism sub-type: 0x28 moves z, 0x29 x, 0x33 y
+s32 Mechanism_ShiftSwitchInit_801402A0(Mechanism *e) {
     RoomObj *obj;
     s32 idx;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
 
-    if (e->startState == 0) {
-        idx = e->mesh0;
+    if (e->unkA == 0) {
+        idx = e->unkE;
         e->state = 0;
     } else {
-        idx = e->mesh1;
-        Mechanism_Trigger_8008FD10(e->target, (Mechanism *)e);
+        idx = e->unk10;
+        Mechanism_Trigger_8008FD10(e->unkC, e);
         e->state = 1;
     }
 
-    Mechanism_SwitchSetModel_80140404(obj->model, idx, e->mesh0, e->mesh1);
-    Mechanism_SwitchOffsetPos_80140454((Input *)e, obj, 0x80);
+    Mechanism_SwitchSetModel_80140404(obj->model, idx, e->unkE, e->unk10);
+    Mechanism_SwitchOffsetPos_80140454(e, obj, 0x80);
     return 0;
 }
 
@@ -1722,7 +1549,7 @@ s32 Mechanism_ShiftSwitchUpdate_80140350(Mechanism *e) {
     if ((e->state == 0) && (obj->contact >= 0)) {
         Mechanism_Trigger_8008FD10(e->unkC, e);
         e->state = 1;
-        Mechanism_SwitchOffsetPos_80140454((Input *)e, obj, 0x100);
+        Mechanism_SwitchOffsetPos_80140454(e, obj, 0x100);
         Sound_PlaySEAt_80087AF8(0x75, obj);
         model = e->unk10;
         Mechanism_SwitchSetModel_80140404(obj->model, model, e->unkE, model);
@@ -1739,8 +1566,8 @@ s32 Mechanism_SwitchSetModel_80140404(s16 model, s16 idx, s16 offModel, s16 onMo
     return 0;
 }
 
-s32 Mechanism_SwitchOffsetPos_80140454(Input *e, RoomObj *pos, s32 delta) {
-    switch (e->subType) {
+s32 Mechanism_SwitchOffsetPos_80140454(Mechanism *e, RoomObj *pos, s32 delta) {
+    switch (e->unk8) {
     case 0x28:
         if (e->state == 0) {
             pos->z -= delta;
@@ -1765,11 +1592,16 @@ s32 Mechanism_SwitchOffsetPos_80140454(Input *e, RoomObj *pos, s32 delta) {
     return 0;
 }
 
-s32 Mechanism_CountEventInit_80140538(CountEventInitEntity *e) {
+// Mechanism fields as Mechanism_CountEventInit_80140538 uses them:
+//   unk8 (watchEntry): spawn entry whose count is compared with threshold
+//   unkA (threshold): the count must exceed this
+// Mechanism fields as Mechanism_CountEventInit_80140538 uses them:
+//   unk16 (count)
+s32 Mechanism_CountEventInit_80140538(Mechanism *e) {
     ActorList *list;
 
     list = (ActorList *)D_800EC410_game.mechanisms;
-    if (list->entries[e->watchEntry].count > e->threshold) {
+    if (list->entries[e->unk8].unk16 > e->unkA) {
         e->state = 2;
     } else {
         e->state = 0;
@@ -1779,15 +1611,15 @@ s32 Mechanism_CountEventInit_80140538(CountEventInitEntity *e) {
 }
 
 // Like CamOnCount_Update_8009309C, but the count must exceed threshold (CamOnCount: reach it), there is no negative-watchEntry check, it also triggers target1 / target2 (unkE / unk10), eventCam 0 starts no camera, and in gameMode 0x13 it skips the camera and the freeze.
-s32 Mechanism_CountEventUpdate_80140590(Arg0 *e)
+s32 Mechanism_CountEventUpdate_80140590(Mechanism *e)
 {
     Mechanism *counter;
     s16 cam;
 
     switch (e->state) {
     case 0:
-        counter = &D_800EC410_game.mechanisms[e->watchEntry];
-        if (counter->unk16 > e->startState) {
+        counter = &D_800EC410_game.mechanisms[e->unk8];
+        if (counter->unk16 > e->unkA) {
             if (D_800EC410_game.playerMode == 8) {
                 e->state = 1;
             }
@@ -1795,12 +1627,12 @@ s32 Mechanism_CountEventUpdate_80140590(Arg0 *e)
         break;
     case 1:
         if (D_800EC410_game.playerMode == 0) {
-            Mechanism_Trigger_8008FD10(e->mesh0, (Mechanism *)e);
-            Mechanism_Trigger_8008FD10(e->mesh1, (Mechanism *)e);
+            Mechanism_Trigger_8008FD10(e->unkE, e);
+            Mechanism_Trigger_8008FD10(e->unk10, e);
             e->state = 2;
 
             if (D_800EC410_game.gameMode != 0x13) {
-                cam = e->target;
+                cam = e->unkC;
                 if (cam > 0) {
                     EventCam_Start_8004D3BC(cam - 1);
                 }
@@ -2031,7 +1863,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
     }
 
     if ((D_800EC2A0_player.contact >> 28) == 0xB) {
-        { s32 n = Collision_GetShape_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->unk24 & 0xF; tank->hp -= n; }
+        { s32 n = Collision_GetShape_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->attack & 0xF; tank->hp -= n; }
         Sound_PlaySE_800878D0(0x78);
     }
 

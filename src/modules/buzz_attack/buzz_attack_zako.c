@@ -8,12 +8,13 @@
 // way, so it is one file as far as the layout shows. The file name is ours: no string in the module names a source
 // file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 #include "ctx.h"
+#include "effect.h"
 #include "zako.h"
 
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern u8 D_8013DF28_type2FFlameEffect[];
-extern u8 D_8013DDE0_type2FRingEffect[];
+extern RingEffect D_8013DDE0_type2FRingEffect;
 extern u8 D_800B1FFC_explosionDisc[];
 
 extern void Zako_EmptyStub_80058154(Zako *, s32);
@@ -147,7 +148,7 @@ void ZakoAI_Type2F_Update_8013DAEC(Zako *z) {
             pos.vx = z->posX;
             pos.vy = z->homeY;
             pos.vz = z->posZ;
-            Effect_SpawnRings_800702E4(&pos, D_8013DDE0_type2FRingEffect, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&pos, &D_8013DDE0_type2FRingEffect, 1, 0, 0);
             Effect_SpawnRings_800702E4(&pos, D_800B1FFC_explosionDisc, 1, 0, 0);
 
             for (i = 0; i < 16; i++) {

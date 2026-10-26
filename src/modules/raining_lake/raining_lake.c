@@ -7,6 +7,7 @@
 // ours: no string in the module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0
 // -mhard-float with gas, pinned for each of its functions (tools/compiler_assignments.json).
 #include "ctx.h"
+#include "effect.h"
 #include "zako.h"
 #include "game.h"
 #include "roomobj.h"
@@ -14,45 +15,8 @@
 #include "inline_n.h"
 #include "ottag.h"
 #include "libgpu.h"
-
-typedef struct Unk8 {
-    u8 b[8];
-} Unk8;
-
-typedef struct Entry {
-    s32 unk_00[5];
-    s32 boneMats;                       // 0x14 MATRIX * (Zako.boneMats offset)
-    s32 unk_18[3];
-    s32 posX;                           // 0x24 position (Zako.posX offset)
-    s32 posY;                           // 0x28
-    s32 posZ;                           // 0x2C
-    s32 unk_30[11];
-    u16 animFrame;                      // 0x5C Zako.animFrame offset
-    s16 unk_5E;
-    SVECTOR dir;                        // 0x60 facing (Zako.dir offset)
-    s32 unk_68[2];
-} Entry;
-
-typedef struct {
-    s16 x;                              // 0x00 position (ZakoType28Shot.x)
-    s16 y;                              // 0x02 (ZakoType28Shot.y)
-    s16 z;                              // 0x04 (ZakoType28Shot.z)
-    s16 vx;                             // 0x06 velocity (ZakoType28Shot.vx)
-    s16 vy;                             // 0x08 (ZakoType28Shot.vy)
-    s16 vz;                             // 0x0A (ZakoType28Shot.vz)
-    s16 timer;                          // 0x0C frames alive; 0 = free (ZakoType28Shot.timer); 0x0C ZakoType28Shot.timer; 0 = free
-    s16 owner;                          // 0x0E slot of the firing zako (ZakoType28Shot.owner)
-    u8 pad10[0x4];
-} Shot;
-
-typedef struct ShotTarget {
-    u8 pad0[0x24];
-    s32 posX;                           // 0x24 position (Zako.posX offset)
-    s32 posY;                           // 0x28
-    s32 posZ;                           // 0x2C
-    u8 pad30[0x30];
-    SVECTOR dir;                        // 0x60 facing (Zako.dir offset), the shot's normalised velocity
-} ShotTarget;
+#include "zakoshots.h"
+#include "debris.h"
 
 typedef struct {
     s16 x;                              // 0x00 current position (DripsUpdate Puff.x)
@@ -97,21 +61,6 @@ typedef struct {
 } Hdr;
 
 typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
-
-typedef struct {
     s16 x, y, z;
     s16 gy;
     s16 sx, sy, sz;
@@ -132,21 +81,6 @@ typedef struct {
     s32 otz;
     s32 sxy;
 } Scr;
-
-typedef struct {
-    OtTag tag;
-    u32 code;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} RainUpdatePolyFT4;
 
 typedef struct {
     OtTag tag;
@@ -186,11 +120,11 @@ typedef struct {
 } Wind;
 
 extern u16 D_800AE9D0_rand1;
-extern u8 D_8013F1C0_type0BRingEffect[];
+extern RingEffect D_8013F1C0_type0BRingEffect;
 extern s32 D_800EC2C8_playerPosY;
-extern Entry D_8013F340_type28ShotModel[];
+extern ShotModel D_8013F340_type28ShotModel[];
 extern char D_800E7DC0_projVerts[];
-extern Shot D_8013F2A0_type28Shots[];
+extern ZakoType28Shot D_8013F2A0_type28Shots[];
 extern u8 D_8013F7B0_dripCount[1];
 extern Puff D_8013F3B0_dripSources[];
 extern u8 *D_800EC414_gamePrim;
@@ -202,7 +136,7 @@ extern u8 D_800E69C8_camRadarView;
 extern s32 D_800EC310_playerStateFlags;
 extern unsigned char D_8013F248_spikeAccelEffect[];
 
-extern void Effect_SpawnRings_800702E4(SVECTOR *, u8 *, s32, s32, s32);
+extern void Effect_SpawnRings_800702E4(SVECTOR *, RingEffect *, s32, s32, s32);
 extern s32 rsin(s16 arg0);
 extern s32 Player_WithinXZ_80057114(s32, s32, s32);
 extern s32 abs(s32);
@@ -239,7 +173,7 @@ extern void SetTransMatrix(MATRIX *);
 extern u16 Room_AreaAt_80079858(s32, s32, s32);
 extern void Effect_SpawnFrom_8006974C(int, SVECTOR *, void *, int);
 
-static inline void setquad(PolyFT4 *p, s16 x, s16 y, s16 w, s16 h) {
+static inline void setquad(PolyFT4Words *p, s16 x, s16 y, s16 w, s16 h) {
     p->xy0 = (y << 16) | (x & 0xFFFF);
     p->xy1 = (y << 16) | ((x + w) & 0xFFFF);
     p->xy2 = ((y + h) << 16) | (x & 0xFFFF);
@@ -261,7 +195,7 @@ void ZakoAI_Type0B_EmitBehind_8013D000(Zako *z) {
         pos.vx = z->posX - ((z->dir.vx * 25) >> 9);
         pos.vy = z->posY;
         pos.vz = z->posZ - ((z->dir.vz * 25) >> 9);
-        Effect_SpawnRings_800702E4(&pos, D_8013F1C0_type0BRingEffect, 1, 0, 0);
+        Effect_SpawnRings_800702E4(&pos, &D_8013F1C0_type0BRingEffect, 1, 0, 0);
     }
 }
 
@@ -392,12 +326,12 @@ void ZakoAI_Type0B_Update_8013D518(Zako *z) {
 
 // ---- Zako type 0x28 -------------------------------------------------------
 
-void ZakoAI_Type28_LoadShotModel_8013D660(Zako *src, Entry *model, s32 modelId) {
+void ZakoAI_Type28_LoadShotModel_8013D660(Zako *src, ShotModel *model, s32 modelId) {
     Zako_SetTypeModel_80052058((u8 *)model, modelId);
     Zako_GetAnimTable_800520C8((u8 *)model, modelId);
     model->animFrame = 0;
     model->dir.pad = 3;
-    *(Unk8 *)&model->dir = *(Unk8 *)&src->dir;     // a byte-aligned 8-byte copy, not an SVECTOR assignment
+    *(Bytes8 *)&model->dir = *(Bytes8 *)&src->dir;     // a byte-aligned 8-byte copy, not an SVECTOR assignment
     model->posX = src->posX;
     model->posY = src->posY;
     model->posZ = src->posZ;
@@ -405,7 +339,7 @@ void ZakoAI_Type28_LoadShotModel_8013D660(Zako *src, Entry *model, s32 modelId) 
 
 void ZakoAI_Type28_DrawShot_8013D700(s32 idx, s32 scale) {
     s32 scaleVec[3];
-    Entry *e;
+    ShotModel *e;
 
     e = &D_8013F340_type28ShotModel[idx];
     if (Obj_IsOffscreen_80051430(&e->posX, 0, 0) == 0) {
@@ -447,7 +381,7 @@ s32 ZakoAI_Type28_FindFreeShot_8013D81C(void) {
 
 void ZakoAI_Type28_FireShot_8013D858(Zako *z, s32 height, s16 dist) {
     s32 idx;
-    Shot *p;
+    ZakoType28Shot *p;
     s16 sn;
     s16 cs;
 
@@ -471,7 +405,7 @@ s32 ZakoAI_Type28_ShotHitGround_8013D990(SVECTOR *shot) {
     return ((s32 (*)(s32, s32, s32))Ground_GetHeight_80043420)(shot->vx, shot->vy, shot->vz) < shot->vy;
 }
 
-void ZakoAI_Type28_ShotTrail_8013D9CC(Shot *shot) {
+void ZakoAI_Type28_ShotTrail_8013D9CC(ZakoType28Shot *shot) {
     short pos[3];
 
     pos[0] = shot->x;
@@ -480,7 +414,7 @@ void ZakoAI_Type28_ShotTrail_8013D9CC(Shot *shot) {
     Effect_Spawn_80069918(4, pos);
 }
 
-void ZakoAI_Type28_ShotBurst_8013DA0C(Shot *shot) {
+void ZakoAI_Type28_ShotBurst_8013DA0C(ZakoType28Shot *shot) {
     u16 pos[4];
     s32 i;
 
@@ -503,10 +437,10 @@ void ZakoAI_Type28_ShotBurst_8013DA0C(Shot *shot) {
 }
 
 void ZakoAI_Type28_UpdateShots_8013DA94(void) {
-    Shot *p;
+    ZakoType28Shot *p;
     Zako *owner;
     s32 i;
-    ShotTarget *g = ((ShotTarget *)&D_8013F340_type28ShotModel);
+    ShotModel *g = D_8013F340_type28ShotModel;
 
     for (i = 7; i >= 0; i--) {
         p = &D_8013F2A0_type28Shots[i];
@@ -757,7 +691,7 @@ s32 Mechanism_DripsInit_8013E1E0(void) {
 s32 Mechanism_DripsUpdate_8013E33C(void) {
     Scr *scr;
     Puff *e;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     u32 *ot;
     s32 i;
     u16 sx;
@@ -905,7 +839,7 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
 // Raining Lake's rain. It is the table's third entry with no init: Mechanisms_StartRoom stops at the null init, but Mechanisms_UpdateRoom keeps going while the update is non-null, and it calls update(0) because grp is 0.
 s32 Mechanism_RainUpdate_8013E950(void) {
     Scratch *sp = (Scratch *)0x1F800000;
-    RainUpdatePolyFT4 *p;
+    PolyFT4Words *p;
     u32 *ot;
     Drop *d;
     s32 i;
@@ -1015,7 +949,7 @@ s32 Mechanism_RainUpdate_8013E950(void) {
                 l->rgb1 = 0x5A3C28;
                 l->xy1 = sp->sxy2;
                 addPrim(&ot[sp->otz], l);
-                p = (RainUpdatePolyFT4 *)(l + 1);
+                p = (PolyFT4Words *)(l + 1);
             } else if (f >= 5) {
 kill:
                 d->flag = 0;
@@ -1024,7 +958,7 @@ kill:
                 w = 0xA40 / sp->otz;
                 h = 0x7B0 / sp->otz;
                 setlen(p, 9);
-                p->code = 0x2F000000;
+                p->c0 = 0x2F000000;
                 p->xy0 = ((sp->sy - w) << 16) | ((sp->sx - h) & 0xFFFF);
                 p->xy1 = ((sp->sy - w) << 16) | ((sp->sx + h) & 0xFFFF);
                 p->xy2 = (sp->sy << 16) | ((sp->sx - h) & 0xFFFF);

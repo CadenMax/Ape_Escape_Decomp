@@ -19,10 +19,6 @@ typedef struct {
     s16 x3, y3;
 } PolyF4;
 
-typedef struct {
-    s16 x, y;
-} Pt;
-
 extern CutRing D_8013C600_ring;
 extern s32 D_8013C76C_ringInited;
 extern s16 D_800AF1A8_invAspectScaleY;
@@ -76,8 +72,8 @@ void Cutscene_InitRing_8013A4D0(CVECTOR *color, s16 w, s16 h) {
     D_8013C76C_ringInited = 1;
 }
 
-PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Pt *pos, s32 arg3) {
-    Pt tmp;
+PolyF4 *Cutscene_DrawRing_8013A6F4(u32 *ot, PolyF4 *p, Vec2s *pos, s32 arg3) {
+    Vec2s tmp;
     s32 i;
     s32 j;
     CutRing *r;

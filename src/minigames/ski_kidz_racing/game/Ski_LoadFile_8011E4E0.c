@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct Block {
-    struct Block *next;
-    s32 size;
-} Block;
+#include "minigame_heap.h"
 
 typedef struct Str17 {
     char s[17];
@@ -33,13 +29,7 @@ extern s32 CdPosToInt(u8 *);
 extern void CdIntToPos(s32, u8 *);
 extern void bcopy(u8 *, u8 *, s32);
 
-typedef struct {
-    s16 flag;
-    s16 pad[5];
-} Panic;
-
 extern Panic D_801FFFFF_heapPanic;
-#define HEAP_PANIC() (D_801FFFFF_heapPanic.flag = 0)
 
 static inline char *make_path(char *name) {
     D_80178170_pathBuf[0] = D_80100340_cdPrefix[0];

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "banana.h"
 
 typedef struct {
     u8 data[0x28];
@@ -23,14 +24,9 @@ typedef struct {
     u8 glyphCount;                      // glyphs in the text
 } Obj;
 
-typedef struct {
-    u8 pad[0x84];
-    u8 bufIndex;                        // display double-buffer index (Banana_Disp* +0x84)
-} Ctx;
+extern void Banana_DispAddPrim_8010141C(BananaDisp *, void *, s32);
 
-extern void Banana_DispAddPrim_8010141C(Ctx *, void *, s32);
-
-void Banana_CaptionDraw_80106CC8(Obj *self, Ctx *disp) {
+void Banana_CaptionDraw_80106CC8(Obj *self, BananaDisp *disp) {
     s32 i;
     s32 j;
 

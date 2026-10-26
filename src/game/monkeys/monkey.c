@@ -23,6 +23,7 @@
 #include "roomobj.h"
 #include "player.h"
 #include "effect.h"
+#include "collision.h"
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
@@ -109,31 +110,6 @@ typedef struct TargetPosLowSigned {
     s16 posZ;                           // 0x2C target posZ (low 16 bits of Player/RCCar posZ)
 } TargetPosLowSigned;
 
-// A position or direction of three shorts.
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
-// A position of three ints.
-typedef struct Vec3i {
-    s32 x;
-    s32 y;
-    s32 z;
-} Vec3i;
-
-// A VECTOR read by halves: the low 16 bits of each coordinate, then the high 16.
-typedef struct VecHalves {
-    u16 vx;
-    s16 vxh;
-    u16 vy;
-    s16 vyh;
-    u16 vz;
-    s16 vzh;
-    long pad;
-} VecHalves;
-
 // A pose matrix (D_800F47F0_poseMats) read by the low halves of its translation.
 typedef struct PoseMatLow {
     u8 unk00[0x14];
@@ -152,18 +128,6 @@ typedef struct ScreenOut {
     s32 a;
     s32 b;
 } ScreenOut;
-
-// A collision shape (Collision_GetShape_800721D0) read by its attack word.
-typedef struct ShapeAttack {
-    u8 pad00[0x24];
-    u16 unk24;
-} ShapeAttack;
-
-// The Game fields above +0x8000, read through D_800F4410_gameHi (= D_800EC410_game + 0x8000).
-typedef struct GameHi {
-    u8 pad0[0x12E];
-    u16 room;                           // Game.room (+0x812E)
-} GameHi;
 
 extern u32 D_800B4DD0_monkeyRand;
 extern s16 D_800AEC3A_lastCaughtMonkey;
@@ -245,7 +209,7 @@ extern s32 VSync(s32);
 
 extern void Collision_Set_80071EA4(s32, void *, void *);
 extern void Collision_Remove_80072078(void *);
-extern ShapeAttack *Collision_GetShape_800721D0(s32 arg0);
+extern CollisionShape *Collision_GetShape_800721D0(s32 arg0);
 extern s32 Target_Add_8007CDE8(void *target);
 extern void Target_Remove_8007CE24(void *);
 extern void Zako_SignalBySpawn_80052CC0(s16 spawnIdx, s8 signal);
@@ -2575,7 +2539,7 @@ void Monkey_ReverseEdge_800386B4(void) {
 s32 Monkey_CheckTurnBack_800386E8(void) {
     Vec3s toTarget;
     Vec3s toNode;
-    VecHalves nodePos;
+    VECTOR nodePos;
     Monkey *m;
     s32 cone;
     u16 node0;
@@ -2619,9 +2583,9 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
     node1 = D_800B4DC8_curMonkey->nodeHistory[1];
     if (D_800B4DC0_monkeyNodes[node0].goalField[slot] < D_800B4DC0_monkeyNodes[node1].goalField[slot]) {
         Monkey_NodePos_80034F18(node1, (VECTOR *)&nodePos);
-        toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
+        toNode.x = *(u16 *)&nodePos.vx - D_800B4DC8_curMonkey->posX;
         toNode.y = 0;
-        toNode.z = nodePos.vz - D_800B4DC8_curMonkey->posZ;
+        toNode.z = *(u16 *)&nodePos.vz - D_800B4DC8_curMonkey->posZ;
 
         if (Monkey_IgnoreTargetDir_80032F44() != 0) {
             Monkey_ReverseEdge_800386B4();
@@ -2634,9 +2598,9 @@ s32 Monkey_CheckTurnBack_800386E8(void) {
         }
     } else {
         Monkey_NodePos_80034F18(node0, (VECTOR *)&nodePos);
-        toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
+        toNode.x = *(u16 *)&nodePos.vx - D_800B4DC8_curMonkey->posX;
         toNode.y = 0;
-        toNode.z = nodePos.vz - D_800B4DC8_curMonkey->posZ;
+        toNode.z = *(u16 *)&nodePos.vz - D_800B4DC8_curMonkey->posZ;
 
         if (Monkey_IgnoreTargetDir_80032F44() != 0 || Vec_DotXZ_800348EC(&toTarget, &toNode) < rcos(cone)) {
             return 1;
@@ -3717,22 +3681,22 @@ s32 Monkey_SelectNode_8003B094(s16 force, s16 arg1) {
 void Monkey_TargetEdgeDots_8003B554(s16 *dot0, s16 *dot1) {
     Vec3s toNode;
     Vec3s toTarget;
-    VecHalves nodePos;
+    VECTOR nodePos;
 
     toTarget.x = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
     toTarget.y = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     toTarget.z = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
 
     Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[0], (VECTOR *)&nodePos);
-    toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
-    toNode.y = nodePos.vy - D_800B4DC8_curMonkey->posY;
-    toNode.z = nodePos.vz - D_800B4DC8_curMonkey->posZ;
+    toNode.x = *(u16 *)&nodePos.vx - D_800B4DC8_curMonkey->posX;
+    toNode.y = *(u16 *)&nodePos.vy - D_800B4DC8_curMonkey->posY;
+    toNode.z = *(u16 *)&nodePos.vz - D_800B4DC8_curMonkey->posZ;
     *dot0 = Vec_DotXZ_800348EC(&toTarget, &toNode);
 
     Monkey_NodePos_80034F18(D_800B4DC8_curMonkey->nodeHistory[1], (VECTOR *)&nodePos);
-    toNode.x = nodePos.vx - D_800B4DC8_curMonkey->posX;
-    toNode.y = nodePos.vy - D_800B4DC8_curMonkey->posY;
-    toNode.z = nodePos.vz - D_800B4DC8_curMonkey->posZ;
+    toNode.x = *(u16 *)&nodePos.vx - D_800B4DC8_curMonkey->posX;
+    toNode.y = *(u16 *)&nodePos.vy - D_800B4DC8_curMonkey->posY;
+    toNode.z = *(u16 *)&nodePos.vz - D_800B4DC8_curMonkey->posZ;
     *dot1 = Vec_DotXZ_800348EC(&toTarget, &toNode);
 }
 
@@ -5490,7 +5454,7 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
     }
 
     if (D_800B4DC0_monkeyNodes[node].flags & 0x400) {
-        Monkey_NodeAttachment_80034B94(node, &zako, &bone, (u16 *)&vertex);
+        Monkey_NodeAttachment_80034B94((s16)node, &zako, &bone, (u16 *)&vertex);
         Monkey_SetAction_80033240(0x29);
         ret = 1;
     }
@@ -5550,11 +5514,12 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
     return ret;
 }
 
+// A collision shape (Collision_GetShape_800721D0) read by its attack word.
 s16 Monkey_HitPower_800412A0(void) {
-    ShapeAttack *shape;
+    CollisionShape *shape;
 
     shape = Collision_GetShape_800721D0(D_800B4DC8_curMonkey->contact & 0xFFF);
-    return shape->unk24 & 0xF0;
+    return (u16)shape->attack & 0xF0;
 }
 
 // AI step for D_800B4DC8_curMonkey (a near monkey). In state 3 it counts down

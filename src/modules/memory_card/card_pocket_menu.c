@@ -16,13 +16,9 @@
 #include "sound.h"
 #include "pad.h"
 
-typedef struct Unk8 {
-    u8 b[8];
-} Unk8;
-
 extern s32 D_8013FB50_pocketMenuCursor;
 extern s32 D_8013F2B0_pocketScreen;
-extern Unk8 D_8013FB40_pocketMenuClearRect;
+extern Bytes8 D_8013FB40_pocketMenuClearRect;
 extern s16 D_8013AF7E_state;
 extern s16 D_8013AF8E_fadeState;
 extern s16 D_8013AF90_fadeLevel;
@@ -49,7 +45,7 @@ s32 CardMenu_PocketMenuUpdate_8013F838(void);
 s32 CardMenu_PocketDrawCursor_8013FA28(s32 row);
 
 s32 CardMenu_PocketRunMenu_8013F660(void) {
-    Unk8 rect;
+    Bytes8 rect;
     s32 screen;
     s32 temp;
     s32 idx;

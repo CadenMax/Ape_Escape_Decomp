@@ -20,10 +20,6 @@
 #include "ottag.h"
 #include "sound.h"
 
-typedef struct Unk8 {
-    u8 b[8];
-} Unk8;
-
 typedef struct {
     u8 pad[0x110];
     s32 counts[7];                      // PocketStation counts (same layout as D_800E1A50_cardFilePocketCounts = card buffer +0x110): [0] lives, [1] slingAmmoGuided, [2] slingAmmoFlash, [3] slingGuidedMax, [4] slingFlashMax, [5] unknown (copied through), [6] monkeys caught
@@ -118,7 +114,7 @@ extern s16 D_8013F2B4_notPocketStation;
 extern s32 D_8013F2B8_transferRow;
 extern Gadgets D_800F51E0_gadgets;
 extern short D_8013F614_counts[];
-extern Unk8 D_8013EF10_pocketClearRect;
+extern Bytes8 D_8013EF10_pocketClearRect;
 extern s16 D_8013AF8E_fadeState;
 extern s16 D_8013AF90_fadeLevel;
 extern s32 D_8013F2C8_downloadStartTime;
@@ -261,7 +257,7 @@ int CardMenu_PocketGetStats_8013C908(void) {
 }
 
 s32 CardMenu_PocketRunDownload_8013C974(void) {
-    Unk8 rect;
+    Bytes8 rect;
     s32 idx;
     s32 i;
     DrawBuffer *p;
@@ -322,7 +318,7 @@ s32 CardMenu_PocketRunDownload_8013C974(void) {
 }
 
 s32 CardMenu_PocketRunTransfer_8013CB50(void) {
-    Unk8 rect;
+    Bytes8 rect;
     s32 idx;
     s32 i;
     DrawBuffer *p;

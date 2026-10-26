@@ -21,16 +21,6 @@
 #include "game.h"
 #include "collision.h"
 
-// An object (a Zako or any object with the same header) as Obj_PlaySE reads it: the low halves of posX, posY, posZ.
-typedef struct {
-    u8 pad0[0x24];
-    u16 posX;                           // object position (low half)
-    u8 pad26[2];
-    u16 posY;                           // object position (low half)
-    u8 pad2A[2];
-    u16 posZ;                           // object position (low half)
-} ObjPosLow;
-
 extern s8 D_800E78AD_zakoValue3[];
 extern ZakoCtl D_800E7890_zakoCtl;
 extern s8 D_800E78B1_zakoHoming;
@@ -112,7 +102,7 @@ extern void func_8013D51C(void);
 extern void func_8013ECD4(void);
 extern void ZakoAI_SetupOnly_80055348(Zako *z);
 extern s32 Zako_IsOutsideArea_80055390(Zako *z, s16 margin);
-extern void Obj_PlaySE_80055424(ObjPosLow *obj, s32 se);
+extern void Obj_PlaySE_80055424(Zako *obj, s32 se);
 extern void Zako_WalkSnap_80055480(Zako *z);
 extern void Zako_MoveTowardPlayer_800555F8(Zako *z, s32 speed);
 extern void Zako_MoveTowardHome_80055694(Zako *z, s32 speed, s32 flag);
@@ -170,7 +160,7 @@ void ZakoAI_Type03_0E_49_UpdateHitSphere_80052E1C(Zako *z) {
         z->animFrame = z->animTable[0].start;
         z->flags.w &= ~0x10000;
         z->unkA8 = 0x140;
-        Obj_PlaySE_80055424((ObjPosLow *)z, 0x5F);
+        Obj_PlaySE_80055424(z, 0x5F);
         timer = 0x32;
 
         if (D_800E78AD_zakoValue3[0] != 0) {
@@ -216,7 +206,7 @@ void ZakoAI_Type03_0E_49_Footsteps_80052F48(Zako *z) {
     }
 
     if ((frame < 0xD) && ((frame % period) == phase)) {
-        Obj_PlaySE_80055424((ObjPosLow *)z, 0x45);
+        Obj_PlaySE_80055424(z, 0x45);
         Zako_SpawnEffect_80057524(z, 4, 0, 0, 0);
     }
 }
@@ -253,7 +243,7 @@ void ZakoAI_Type03_0E_49_StartLeap_800530F0(Zako *z) {
     z->anim = 4;
     z->animFrame = z->animTable[4].start;
     Zako_LeapAtPlayer_800571E4(z);
-    Obj_PlaySE_80055424((ObjPosLow *)z, 0x68);
+    Obj_PlaySE_80055424(z, 0x68);
     z->flags.w &= ~1;
     Zako_SpawnEffect_80057524(z, 4, 0, 0, 0);
     z->radius = 0x2D;
@@ -293,7 +283,7 @@ void ZakoAI_Type03_0E_49_WatchForPlayer_80053284(Zako *z) {
         if (Zako_IsPlayerOutOfRange_8005656C(z, z->posX, z->posY, z->posZ, (D_800E78AB_zakoSearchLen * 0x19) + 0x271) == 0) {
             z->state = 2;
             Zako_MoveTowardPlayer_800555F8(z, 1);
-            Obj_PlaySE_80055424((ObjPosLow *)z, 0x61);
+            Obj_PlaySE_80055424(z, 0x61);
             Zako_SetVelY_8005327C(z, -0x2A);
         }
     }
@@ -456,7 +446,7 @@ void ZakoAI_Type03_0E_49_80053570(Zako *p) {
 
         if (Zako_FallToGround_800564AC(p) != 0) {
             p->unk8F++;
-            Obj_PlaySE_80055424((ObjPosLow *)p, 0x45);
+            Obj_PlaySE_80055424(p, 0x45);
 
             if (p->unk8F < 2) {
                 Zako_SetVelY_8005327C(p, -0x34);
@@ -490,7 +480,7 @@ void ZakoAI_Type03_0E_49_80053570(Zako *p) {
             p->animFrame = a;
             p->flags.w &= ~0x10000;
             Zako_EnableCollision_80051DEC(p);
-            Obj_PlaySE_80055424((ObjPosLow *)p, 0x45);
+            Obj_PlaySE_80055424(p, 0x45);
             Zako_SpawnEffect_80057524(p, 4, 0, 0, 0);
             p->radius = 0x5A;
             p->height = 0xE4;
@@ -520,7 +510,7 @@ void ZakoAI_Type03_0E_49_80053570(Zako *p) {
 void ZakoAI_Type05_21_31_ChargeSE_800539D4(Zako *z) {
     if (z->unkA8 > 0) {
         if (z->orbitAngle == 0) {
-            Obj_PlaySE_80055424((ObjPosLow *)z, 0xA1);
+            Obj_PlaySE_80055424(z, 0xA1);
             z->orbitAngle = 1;
         }
     } else if (z->orbitAngle != 0) {
@@ -605,7 +595,7 @@ s32 ZakoAI_Type05_21_31_CheckHit_80053C34(Zako *z) {
         }
 
         Zako_SpawnDeflectSparks_8005746C(z, 0, 0x72, 0);
-        Obj_PlaySE_80055424((ObjPosLow *)z, 0x67);
+        Obj_PlaySE_80055424(z, 0x67);
         z->unkA8 = -0x140;
         z->unk8F++;
         return 0;
@@ -645,9 +635,9 @@ s32 ZakoAI_Type05_21_31_SpotPlayer_80053D08(Zako *z, s32 delayCharge) {
     }
 
     if ((z->flags.b[3] & 3) == 2) {
-        Obj_PlaySE_80055424((ObjPosLow *)z, 0x6F);
+        Obj_PlaySE_80055424(z, 0x6F);
     } else {
-        Obj_PlaySE_80055424((ObjPosLow *)z, 0x63);
+        Obj_PlaySE_80055424(z, 0x63);
     }
 
     z->flags.w &= ~0x1000;
@@ -785,9 +775,9 @@ void Zako_PlayCycleSE_80054240(Zako *z) {
                 D_800AE9D0_rand1 = r;
 
                 if ((r >> 8) & 1) {
-                    Obj_PlaySE_80055424((ObjPosLow *)z, 0x70);
+                    Obj_PlaySE_80055424(z, 0x70);
                 } else {
-                    Obj_PlaySE_80055424((ObjPosLow *)z, 0x71);
+                    Obj_PlaySE_80055424(z, 0x71);
                 }
             }
         }

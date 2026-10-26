@@ -10,6 +10,7 @@
 #include "game.h"
 #include "roomobj.h"
 #include "player.h"
+#include "collision.h"
 
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
@@ -17,16 +18,6 @@ typedef struct Zone {
     s32 type;                           // trigger zone type
     u8 pad4[0x24];
 } Zone;
-
-typedef struct Eff {
-    VECTOR pos;
-    u8 pad10[8];
-    SVECTOR rot;
-    s16 radius;                         // CollisionShape.radius
-    u8 pad22[2];
-    s16 unk24;
-    s16 flags;                          // CollisionShape.flags
-} Eff;
 
 extern s32 D_800EC310_playerStateFlags;
 extern u16 D_800AE9D0_rand1;
@@ -40,8 +31,8 @@ extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
 extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
 extern void Effect_DrawBolt_8006F2D4(SVECTOR *from, SVECTOR *to, u16 seed);
 extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
-extern Eff *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, Eff *, s32);
+extern CollisionShape *Collision_AllocShape_80072280(void);
+extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
 extern s32 Room_SetRoom46Files_80010CDC(s32);
 
 s32 Mechanism_ProgressCutsceneInit_8013D000(Mechanism *self) {
@@ -171,7 +162,7 @@ s32 Mechanism_ZapBarrierUpdate_8013D388(Mechanism *self) {
     SVECTOR p1;
     SVECTOR rot;
     VECTOR pos;
-    Eff *e;
+    CollisionShape *e;
     s32 i;
     s32 d;
     s32 c;
@@ -241,12 +232,12 @@ s32 Mechanism_ZapBarrierUpdate_8013D388(Mechanism *self) {
 
                     e = Collision_AllocShape_80072280();
                     if (e != 0) {
-                        e->rot = rot;
-                        e->pos.vx = pos.vx;
-                        e->pos.vy = pos.vy;
-                        e->pos.vz = pos.vz;
+                        e->dir = rot;
+                        e->x = pos.vx;
+                        e->y = pos.vy;
+                        e->z = pos.vz;
                         e->radius = 0x80;
-                        e->unk24 = 0x401;
+                        e->attack = 0x401;
                         e->flags = 0x202;
                         Collision_Set_80071EA4(6, e, 0);
                     }

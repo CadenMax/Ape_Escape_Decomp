@@ -66,4 +66,44 @@ typedef struct {
     long t[3];
 } MATRIX;
 
+// Small coordinate records (layout facts only): three or two consecutive halfwords / words, read as x, y, z.
+// Positions, offsets and directions that the code keeps without SVECTOR's / VECTOR's pad word use these.
+typedef struct Vec3s {
+    s16 x;                  // 0x0
+    s16 y;                  // 0x2
+    s16 z;                  // 0x4
+} Vec3s;
+
+// The same, read unsigned (the code loads these halfwords zero-extended).
+typedef struct Vec3u {
+    u16 x;                  // 0x0
+    u16 y;                  // 0x2
+    u16 z;                  // 0x4
+} Vec3u;
+
+typedef struct Vec3i {
+    s32 x;                  // 0x0
+    s32 y;                  // 0x4
+    s32 z;                  // 0x8
+} Vec3i;
+
+typedef struct Vec2s {
+    s16 x;                  // 0x0
+    s16 y;                  // 0x2
+} Vec2s;
+
+// Opaque byte blocks (layout facts only): copied whole by a struct assignment, never read by member
+// (Bytes4: lwl/lwr, swl/swr when unaligned).
+typedef struct Bytes4 {
+    u8 b[4];
+} Bytes4;
+
+typedef struct Bytes8 {
+    u8 b[8];                // 0x0
+} Bytes8;
+
+typedef struct Bytes16 {
+    u8 b[16];               // 0x0
+} Bytes16;
+
 #endif /* CTX_H */

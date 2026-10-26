@@ -1,34 +1,14 @@
 #include "ctx.h"
+#include "banana.h"
 
 typedef struct {
-    s32 unk0; // 0x00
-    u8 r0;                              // SPRT r0
-    u8 g0;                              // SPRT g0
-    u8 b0;                              // SPRT b0
-    u8 unk7; // 0x07
-    s16 x0;                             // SPRT x0
-    s16 y0;                             // SPRT y0
-    u8 u0;                              // SPRT u0
-    u8 v0;                              // SPRT v0
-    s16 clut;                           // SPRT clut
-    s16 w;                              // SPRT w
-    s16 h;                              // SPRT h
-} SubA;
-
-typedef struct {
-    SubA buf0;                          // sprite for buffer 0
-    SubA buf1;                          // sprite for buffer 1 (copy of buf0)
+    SPRT buf0;                          // sprite for buffer 0
+    SPRT buf1;                          // sprite for buffer 1 (copy of buf0)
 } StructA;
 
 typedef struct {
-    s32 unk0; // 0x00
-    s32 unk4; // 0x04
-    s32 unk8; // 0x08
-} SubB;
-
-typedef struct {
-    SubB buf0;                          // DR_MODE for buffer 0
-    SubB buf1;                          // DR_MODE for buffer 1 (copy of buf0)
+    DR_MODE buf0;                          // DR_MODE for buffer 0
+    DR_MODE buf1;                          // DR_MODE for buffer 1 (copy of buf0)
 } StructB;
 
 typedef struct {

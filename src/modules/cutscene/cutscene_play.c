@@ -43,32 +43,12 @@ typedef struct {
 } Hdr;
 
 typedef struct {
-    RECT clip;
-    s16 ofs[2];
-    RECT tw;
-    u16 tpage;
-    u8 dtd;
-    u8 dfe;
-    u8 isbg;
-    u8 r0, g0, b0;
-    u32 dr_env[16];
-} MYDRAWENV;
-
-typedef struct {
-    RECT disp;
-    RECT screen;
-    u8 isinter;
-    u8 isrgb24;
-    u8 pad0, pad1;
-} MYDISPENV;
-
-typedef struct {
     u32 unk0;
     u32 unk4;
     u32 unk8;
     void *ptr;
-    MYDRAWENV draw;
-    MYDISPENV disp;
+    PsxDrawEnv draw;
+    PsxDispEnv disp;
     u32 buf[0xFFE];
 } DB;
 
@@ -88,10 +68,6 @@ typedef struct {
 } Scratch;
 
 typedef struct { u8 mode; u8 value; u16 pad; } Command;
-
-typedef struct {
-    u8 r, g, b, cd;
-} Col;
 
 typedef struct {
     s32 file;                           // HED file id (Cd_FilePos)
@@ -170,12 +146,12 @@ extern void Cutscene_RestoreTextClut_8013AAE0(void);
 extern void memset(void *, s32, s32);
 extern void SetGeomOffset(s32, s32);
 extern void SetDefDrawEnv(void *, s32, s32, s32, s32);
-extern void SetDefDispEnv(MYDISPENV *, s32, s32, s32, s32);
+extern void SetDefDispEnv(PsxDispEnv *, s32, s32, s32, s32);
 extern void SetBackColor(s32, s32, s32);
 extern void SetColorMatrix(void *);
 extern s32 StGetNext(s32 arg0, s32 arg1);
 extern void Cutscene_DrawBars_8009BAA8(s32, s32, s32);
-extern void Cutscene_CmdFadeTile_801383D4(RECT *, Col *);
+extern void Cutscene_CmdFadeTile_801383D4(RECT *, CVECTOR *);
 extern void Gfx_WaitFlip_8005DEBC(void);
 extern void printf(void *);
 extern void exit(s32);
@@ -541,8 +517,8 @@ void Cutscene_InitDisplay_80136C2C(void) {
     Marg m;
     Q8 q;
     u8 buf[0x20];
-    MYDRAWENV *draw0;
-    MYDRAWENV *draw1;
+    PsxDrawEnv *draw0;
+    PsxDrawEnv *draw1;
     DB *db;
     u32 bg;
     Scratch *sc = (Scratch *)0x1F800000;
@@ -560,15 +536,15 @@ void Cutscene_InitDisplay_80136C2C(void) {
         m.y = 0;
     }
 
-    draw0 = ((MYDRAWENV *)&D_800EC420_gameDb);
+    draw0 = ((PsxDrawEnv *)&D_800EC420_gameDb);
     SetDefDrawEnv(&D_800EC420_gameDb, 0, m.y, 0x180, 0x100 - m.h);
-    SetDefDispEnv((MYDISPENV *)(draw0 + 1), 0, 0x100, 0x180, 0x100);
-    draw1 = (MYDRAWENV *)((u8 *)draw0 + sizeof(DB));
+    SetDefDispEnv((PsxDispEnv *)(draw0 + 1), 0, 0x100, 0x180, 0x100);
+    draw1 = (PsxDrawEnv *)((u8 *)draw0 + sizeof(DB));
     db = (DB *)((u8 *)draw0 - offsetof(DB, draw));
     db[0].draw.ofs[1] = 0;
     db[0].draw.ofs[0] = 0;
     SetDefDrawEnv(draw1, 0, m.y + 0x100, 0x180, 0x100 - m.h);
-    SetDefDispEnv((MYDISPENV *)(draw1 + 1), 0, 0, 0x180, 0x100);
+    SetDefDispEnv((PsxDispEnv *)(draw1 + 1), 0, 0, 0x180, 0x100);
     db[1].disp.screen.y = 0x14;
     db[0].disp.screen.y = 0x14;
     db[1].draw.ofs[0] = 0;
@@ -652,7 +628,7 @@ void Cutscene_FadeInBars_80136F08(void) {
 }
 
 void Cutscene_FadeOut_80137050(s32 arg0) {
-    Col col;
+    CVECTOR col;
     RECT r;
     s32 n;
     s32 i;

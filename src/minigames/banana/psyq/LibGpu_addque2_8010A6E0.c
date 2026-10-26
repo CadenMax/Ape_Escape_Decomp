@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libgpu.h"
 
 typedef struct {
     s32 (*exec)(u32 *, u32);
@@ -7,16 +8,6 @@ typedef struct {
     u32 param[21];
 } Que;
 
-typedef struct {
-    u8 version;                         // GPU type (ResetGraph GEnv.version)
-    u8 intr;
-    u8 debug;
-    u8 pad3[5];
-    s32 unk8;
-    s32 drawSyncCb;                     // DrawSync callback (set by DrawSyncCallback, func_80108774 in GetGraphDebug_80108764.c; cleared by ResetGraph)
-} GEnv;
-
-extern GEnv D_80116448_gpuEnv;
 extern volatile s32 D_80116570_queueIn;
 extern volatile s32 D_80116574_queueOut;
 extern s32 D_80116578_i_mask_save;
@@ -32,7 +23,7 @@ extern void DMACallback(s32, void (*)(void));
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2114: runs a GPU command now or queues it in the 64-entry command queue.
 s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode) {
     s32 i;
-    GEnv *s;
+    GpuEnv *s;
 
     LibGpu_set_alarm_8010AE7C();
 
@@ -48,8 +39,8 @@ s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode
     s = &D_80116448_gpuEnv;
     s->unk8 = 1;
 
-    if (s->intr == 0 ||
-        (D_80116570_queueIn == D_80116574_queueOut && !(*D_8011655C_gpuDmaChcr & 0x1000000) && s->drawSyncCb == 0)) {
+    if (s->que == 0 ||
+        (D_80116570_queueIn == D_80116574_queueOut && !(*D_8011655C_gpuDmaChcr & 0x1000000) && (s32)s->drawSyncCb == 0)) {
         while (!(*D_80116550_gpuStatus & 0x4000000)) {
         }
 

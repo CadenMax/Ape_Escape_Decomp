@@ -1,6 +1,8 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include "ottag.h"
+
 // D_800EC410_game: the main game block (0x82E0 bytes; D_800F46F0_monkeyAttachModels follows).
 //   0x0000-0x80FF  graphics: packet cursor, ordering table, the two draw buffers
 //   0x8100-0x819B  game state: mode, level, room, exit reason, lives, clock, monkey counts
@@ -54,10 +56,12 @@ typedef struct OtBuf {
     u8 pad[0x74];
 } OtBuf;
 
-// 4 bytes copied as a unit (lwl/lwr, swl/swr).
-typedef struct Bytes4 {
-    u8 b[4];
-} Bytes4;
+// The same view with the ordering-table entries as OtTag (include/ottag.h): code that links primitives into
+// db[i].ot through the tag's bitfields (Screen_Darken_800469B0, the debug and HUD draws).
+typedef struct OtTagBuf {
+    OtTag ot[0x1000];               // DrawBuffer.ot
+    u8 pad[0x78];
+} OtTagBuf;
 
 // Level clear status: Game.clearStatus and D_800DFD30_stageStatus[level] (Save_StageStatus_80096660).
 // Stage_UpdateClearStatus_80097CDC sets 1 once monkeysCaught >= monkeysToCatch and 2 once it reaches
@@ -159,13 +163,13 @@ typedef struct Game {
     void *floorNodes;           // 0x8210 floor nodes of the room map (20 bytes: y, height, box, next, shape), chained from floorGrid cells
     struct RoomObj *roomObjs;       // 0x8214 roomObjCount entries
     s16 *floorGrid;             // 0x8218 grid of starting floor-node indices; read only by Ground_FindFloor_8004D8E0 and Ground_FindNode_8004F708 (runtime: experiments/runtime/evidence/audit-runtime-a.tsv)
-    void *pathNodes;                // 0x821C
-    void *links;                    // 0x8220
+    struct PathNode *pathNodes;     // 0x821C
+    struct LinkNode *links;         // 0x8220
     void *mechanismGroups;            // 0x8224 room-file section 4: groups of the room's mechanism table, {count, unk2, first}; read only by
                                     //        the Mechanisms_* functions, written by Room_Enter (runtime evidence/exp-game-spawngroups-readers.json.gz)
     struct Mechanism *mechanisms; // 0x8228 the entries the groups index; each is passed to its mechanism's init and update fn (same evidence)
     void *modelTable;               // 0x822C
-    void *modelPlacements;          // 0x8230 {u16 model, rot, x, y, z, pad} x modelCount
+    struct ModelPlacement *modelPlacements; // 0x8230 {u16 model, rot, x, y, z, pad} x modelCount
     void *soundFile;            // 0x8234 the stage sound file at 0x80146000 (its offsets +0x14-+0x24 are relocated; +0x20/+0x14 and +0x24/+0x18 are opened as banks, +0x1C is bgmSeq)
     s32 bgmSeq;                 // 0x8238 BGM sequence data passed to Snd_OpenSeq; Room_Enter copies the room's sequence into it
     void *stageData;                // 0x823C 0x80154000
@@ -217,6 +221,66 @@ typedef struct Game {
     s32 lastIdleAnim;           // 0x82D8 last idle animation variant (0-7) Spike played; the next pick skips it
     s32 pad82DC;
 } Game;
+
+// D_800F4410_gameHi: the game block seen from its alias symbol at +0x8000 (docs/game-block.md). Only the fields
+// the code reaches through the alias are here, under Game's names and types, at Game's offset - 0x8000.
+typedef struct GameHi {
+    u8 pad0[0x100];
+    s32 freezeFlags;                // 0x100 Game.freezeFlags (0x8100)
+    s32 unk8104;                    // 0x104 Game.unk8104 (0x8104)
+    u8 pad108[0x20];
+    u16 gameMode;                   // 0x128 Game.gameMode (0x8128)
+    u8 pad12A[0x4];
+    u16 room;                       // 0x12E Game.room (0x812E)
+    u8 pad130[0x4];
+    union {
+        u8 b;
+        u16 h;
+    } transitionReq;                // 0x134 Game.transitionReq (0x8134)
+
+    u16 clearStatus;                // 0x136 Game.clearStatus (0x8136)
+    u16 transitionKind;             // 0x138 Game.transitionKind (0x8138)
+    s16 transitionTimer;            // 0x13A Game.transitionTimer (0x813A)
+    u8 pad13C[0x4];
+    u8 vibration;                   // 0x140 Game.vibration (0x8140)
+    u8 remoteVib;                   // 0x141 Game.remoteVib (0x8141)
+    u16 stereo;                     // 0x142 Game.stereo (0x8142)
+    u16 lives;                      // 0x144 Game.lives (0x8144)
+    u8 pad146[0x2];
+    s32 stageClock;                 // 0x148 Game.stageClock (0x8148)
+    s32 bestTime;                   // 0x14C Game.bestTime (0x814C)
+    u8 pad150[0x8];
+    u16 playerMode;                 // 0x158 Game.playerMode (0x8158)
+    u16 inputLock;                  // 0x15A Game.inputLock (0x815A)
+    u16 slingFlashMax;              // 0x15C Game.slingFlashMax (0x815C)
+    u16 slingGuidedMax;             // 0x15E Game.slingGuidedMax (0x815E)
+    u16 gameOvers;                  // 0x160 Game.gameOvers (0x8160)
+    u8 pad162[0x4];
+    u16 arcadeGame;                 // 0x166 Game.arcadeGame (0x8166)
+    u8 pad168[0x2];
+    s16 monkeyBookStageIdx;         // 0x16A Game.monkeyBookStageIdx (0x816A)
+    u8 pad16C[0x2];
+    s16 monkeysCaught;              // 0x16E Game.monkeysCaught (0x816E)
+    s16 energyChips;                // 0x170 Game.energyChips (0x8170)
+    s16 coins;                      // 0x172 Game.coins (0x8172)
+    u8 pad174[0xA0];
+    struct RoomObj *roomObjs;       // 0x214 Game.roomObjs (0x8214)
+    u8 pad218[0x4];
+    struct PathNode *pathNodes;     // 0x21C Game.pathNodes (0x821C)
+    struct LinkNode *links;         // 0x220 Game.links (0x8220)
+    u8 pad224[0x4];
+    struct Mechanism *mechanisms;   // 0x228 Game.mechanisms (0x8228)
+    u8 pad22C[0x34];
+    SVECTOR cameraEye;              // 0x260 Game.cameraEye (0x8260)
+    u8 pad268[0x30];
+    s16 floorIgnoreObj;             // 0x298 Game.floorIgnoreObj (0x8298)
+    u8 pad29A[0x28];
+    u16 debugText;                  // 0x2C2 Game.debugText (0x82C2)
+    u8 pad2C4[0x10];
+    s8 selEra;                      // 0x2D4 Game.selEra (0x82D4)
+    s8 selStage;                    // 0x2D5 Game.selStage (0x82D5)
+    u8 selAdvance;                  // 0x2D6 Game.selAdvance (0x82D6)
+} GameHi;
 
 // A room: D_800A8290_rooms[room], 8 bytes each (107 entries up to D_800A85E8_minigameFiles).
 typedef struct RoomDef {

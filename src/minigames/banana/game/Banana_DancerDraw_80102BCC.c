@@ -1,17 +1,12 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-// The display object as seen here: its buffer index (Banana_DispGetBufIndex_80101444).
-typedef struct {
-    u8 pad0[0x84];
-    u8 bufIndex;                        // 0x84 double-buffer index 0/1
-} DispBuf;
+#include "banana.h"
 
 extern void Banana_DispAddPrim_8010141C(void *, void *, s32);
 
 extern void Banana_DancerUpdatePrims_80102798(void *, u8);
 
-void Banana_DancerDraw_80102BCC(POLY_FT4 (*obj)[6], DispBuf *context) {
+void Banana_DancerDraw_80102BCC(POLY_FT4 (*obj)[6], BananaDisp *context) {
     s32 i = 5;
 
     Banana_DancerUpdatePrims_80102798(obj, context->bufIndex);

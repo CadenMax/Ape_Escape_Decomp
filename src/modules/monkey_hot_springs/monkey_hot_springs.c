@@ -14,140 +14,13 @@
 #include "zakoshots.h"
 #include "roomobj.h"
 #include "roommodel.h"
+#include "collision.h"
+#include "effect.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
-typedef struct Type38UpdatePlayer {
-    char pad0[0x24]; // 0x00
-    u16 unk24; // 0x24
-    u16 unk26; // 0x26
-    u16 unk28; // 0x28
-    u16 unk2A; // 0x2A
-    u16 unk2C; // 0x2C
-} Type38UpdatePlayer;
-
-typedef struct Unk60 {
-    u8 unk0[6];
-    s16 unk6;
-} Unk60;
-
-// dst is the shot target D_80141380_type26ShotModel, not a Zako slot
-typedef struct Unk8013F2EC {
-    u8 unk00[0x24];
-    s32 posX;                           // 0x24 Zako.posX
-    s32 posY;                           // 0x28 Zako.posY
-    s32 posZ;                           // 0x2C Zako.posZ
-    u8 unk30[0x2C];
-    s16 animFrame;                      // 0x5C Zako.animFrame
-    s16 unk5E;
-    Unk60 dir;                          // 0x60 Zako.dir (SVECTOR facing)
-} Unk8013F2EC;
-
-typedef struct Foo {
-    char unk00[0x14];
-    s32 boneMats;                       // 0x14 MATRIX * per bone (Zako.boneMats)
-    char unk18[0xC];
-    s32 posX;                           // 0x24 Zako.posX
-    s32 posY;                           // 0x28
-    s32 posZ;                           // 0x2C
-    char unk30[0x30];
-    SVECTOR dir;                        // 0x60 Zako.dir
-    char unk68[8];
-} Foo;
-
-typedef struct Ent {
-    u8 pad0[0x24];
-    u16 posX;                           // 0x24 Zako.posX (low half)
-    u16 unk26;
-    u16 posY;                           // 0x28 Zako.posY (low half)
-    u16 unk2A;
-    u16 posZ;                           // 0x2C Zako.posZ (low half)
-    u8 pad2E[0xAC - 0x2E];
-    s16 heading;                        // 0xAC Zako.heading
-    u8 padAE[0xCB - 0xAE];
-    u8 slot;                            // 0xCB Zako.slot (own index in D_800E6A20_zako)
-} Ent;
-
-typedef struct ShotTarget {
-    u8 pad0[0x24];
-    s32 posX;                           // 0x24 model position (Zako.posX)
-    s32 posY;  // 0x28
-    s32 posZ;  // 0x2C
-    u8 pad30[0x30];
-    SVECTOR dir;                        // 0x60 facing (Zako.dir): the shot's velocity, normalised by VectorNormalSS
-} ShotTarget;
-
-typedef struct Ctrl {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 unk6;
-    s16 delayFrames;                    // state 1 (stood on) lasts delayFrames + 1 frames before the drop
-    s16 fallAccel;                      // added to the fall speed (unk6) per frame
-    s16 fallEndSpeed;                   // state 2 ends once the per-frame drop unk6 (added to y each frame) passes this: collision off (flags bit 15), y back to baseY, model areaMask 0
-    s16 resetDist;                      // the floor re-arms (state 0) once the player is farther than this from it (SquareRoot0 of the squared 3D distance)
-} Ctrl;
-
-typedef struct Struct80140968 {
-    s16 unk0; // 0x00
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4; // 0x04
-    s16 timer;                          // 0x06 frame counter
-    s16 x;                              // 0x08 base position (Update Ent.x/y/z: effects, SE position, hit test); not read here
-    s16 y;                              // 0x0A (Update Ent.y); not read here
-    s16 z;                              // 0x0C (Update Ent.z); not read here
-    s16 unkE; // 0x0E
-    s16 unk10; // 0x10
-    s16 loopSE;                         // Sound_PlayLooped handle of the SE 0xB2 loop (-1 = none)
-    s16 waitFrames;                     // frames state 0 lasts (state 1 once timer passes it); random 0-7 x 30, re-rolled when state 3 ends
-} Struct80140968;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 unkE;
-    s16 unk10;
-    s16 loopSE;                         // Sound_PlayLooped handle of the SE 0xB2 loop
-    s16 waitFrames;                     // frames state 0 lasts (state 1 once timer passes it); random 0-7 x 30, re-rolled when state 3 ends
-} GeyserUpdateEnt;
-
-typedef struct {
-    s32 x;                              // CollisionShape.x
-    s32 y;                              // CollisionShape.y
-    s32 z;                              // CollisionShape.z
-    s32 unk0C;
-    s32 unk10;
-    s32 unk14;
-    SVECTOR unk18;                      // the unit vector from the geyser base to Spike (:90-96); nothing reads it during the eruption, which pushes Spike without it, so it looks write-only (seen in PCSX-Redux, in-game tests round 14) (CollisionShape.dir)
-    s16 radius;                         // CollisionShape.radius
-    s16 unk22;
-    s16 unk24;
-    s16 flags;                          // CollisionShape.flags
-} Obj;
-
 extern u16 D_800AE9D0_rand1;
 extern u8 D_800B1D08_ringTemplate1[];
-// The chunk parameters Effect_SpawnChunks_80070310 is given.
-typedef struct {
-    u8 count;                           // 0x00 chunks to spawn
-    u8 spread;                          // 0x01 scale of the random offset of each chunk from pos
-    u8 scaleA;                          // 0x02 one end of the random size range
-    u8 scaleB;                          // 0x03 other end of the random size range
-    u16 clut;                           // 0x04
-    u16 tpage;                          // 0x06
-    s32 uv;                             // 0x08 u, v, du, dv
-} ChunkParams;
 
 extern ChunkParams D_80141164_type09CrashChunks[];
 extern u8 D_800B1DB0_ringTemplate3[];
@@ -158,7 +31,7 @@ extern ChunkParams D_80141158_type09HitChunks[];
 extern u8 D_800B1CB4_ringTemplates[];
 extern u8 D_80141150_type09HeadStarEffect[];
 extern u32 D_8014117C_type38LandRings;
-extern u8 D_80141380_type26ShotModel[];
+extern ShotModel D_80141380_type26ShotModel[];
 extern s32 D_800E7DC0_projVerts;
 extern ZakoType26Shot D_801412E0_type26Shots[];
 extern s16 D_800EC2F8_playerFloorObj;
@@ -202,7 +75,7 @@ extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 max
 extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
-extern void Zako_GetAnimTable_800520C8(Unk8013F2EC *, void *);
+extern void Zako_GetAnimTable_800520C8(ShotModel *, void *);
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void Matrix_FromDir_8001486C(void *, s32);
 extern void ScaleMatrix(s32, void *);
@@ -226,8 +99,8 @@ extern u32 SquareRoot0(s32);
 extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
 extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
 extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
-extern Obj *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, Obj *, s32);
+extern CollisionShape *Collision_AllocShape_80072280(void);
+extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
 
 // ---- Zako type 0x09 -------------------------------------------------------
 
@@ -1113,12 +986,12 @@ void ZakoAI_Type59_Update_8013EFBC(Zako *obj) {
 
 // ---- Zako type 0x26 -------------------------------------------------------
 
-void ZakoAI_Type26_BindShotModel_8013F2EC(Zako *src, Unk8013F2EC *dst, void *asset) {
+void ZakoAI_Type26_BindShotModel_8013F2EC(Zako *src, ShotModel *dst, void *asset) {
     Zako_SetTypeModel_80052058((Zako *)dst, (s32)asset);
     Zako_GetAnimTable_800520C8(dst, asset);
     dst->animFrame = 0;
-    dst->dir.unk6 = 3;
-    dst->dir = *(Unk60 *)&src->dir;
+    dst->dir.pad = 3;
+    dst->dir = src->dir;
     dst->posX = src->posX;
     dst->posY = src->posY;
     dst->posZ = src->posZ;
@@ -1126,10 +999,10 @@ void ZakoAI_Type26_BindShotModel_8013F2EC(Zako *src, Unk8013F2EC *dst, void *ass
 
 void ZakoAI_Type26_DrawShot_8013F38C(s32 idx, s32 scale) {
     s32 scaleVec[3];
-    Foo *model;
+    ShotModel *model;
     s32 s;
 
-    model = &((Foo *)&D_80141380_type26ShotModel)[idx];
+    model = &D_80141380_type26ShotModel[idx];
     if (Obj_IsOffscreen_80051430(&model->posX, 0, 0) == 0) {
         s = scale << 8;
         scaleVec[2] = s;
@@ -1146,7 +1019,7 @@ void ZakoAI_Type26_DrawShot_8013F38C(s32 idx, s32 scale) {
 void ZakoAI_Type26_InitShots_8013F454(void *z) {
     s32 i;
 
-    ZakoAI_Type26_BindShotModel_8013F2EC(z, (Unk8013F2EC *)D_80141380_type26ShotModel, (void *)0x83);
+    ZakoAI_Type26_BindShotModel_8013F2EC(z, D_80141380_type26ShotModel, (void *)0x83);
 
     for (i = 7; i >= 0; i--) {
         D_801412E0_type26Shots[i].timer = 0;
@@ -1231,13 +1104,13 @@ void ZakoAI_Type26_UpdateShots_8013F6D4(Zako *self) {
                 ZakoAI_Type26_ShotBurstEffect_8013F694(p);
                 Obj_PlaySE_80055424(self, 0x4D);
             } else {
-                ((ShotTarget *)&D_80141380_type26ShotModel)->posX = p->x;
-                ((ShotTarget *)&D_80141380_type26ShotModel)->posY = p->y;
-                ((ShotTarget *)&D_80141380_type26ShotModel)->posZ = p->z;
-                ((ShotTarget *)&D_80141380_type26ShotModel)->dir.vx = p->vx;
-                ((ShotTarget *)&D_80141380_type26ShotModel)->dir.vy = p->vy;
-                ((ShotTarget *)&D_80141380_type26ShotModel)->dir.vz = p->vz;
-                VectorNormalSS(&((ShotTarget *)&D_80141380_type26ShotModel)->dir, &((ShotTarget *)&D_80141380_type26ShotModel)->dir);
+                D_80141380_type26ShotModel[0].posX = p->x;
+                D_80141380_type26ShotModel[0].posY = p->y;
+                D_80141380_type26ShotModel[0].posZ = p->z;
+                D_80141380_type26ShotModel[0].dir.vx = p->vx;
+                D_80141380_type26ShotModel[0].dir.vy = p->vy;
+                D_80141380_type26ShotModel[0].dir.vz = p->vz;
+                VectorNormalSS(&D_80141380_type26ShotModel[0].dir, &D_80141380_type26ShotModel[0].dir);
                 ZakoAI_Type26_DrawShot_8013F38C(0, 3);
                 self->hit[0] = Zako_AddHitSphere_8005815C(self, 0x1E, p->x, p->y, p->z, 1, 0x203);
             }
@@ -1616,7 +1489,12 @@ s32 Mechanism_FallingFloorInit_801406E0(Mechanism *e) {
 // from a PCSX-Redux save state of room 0x21) sit in the room that has the letter at PAL .bin 0x2B9AF5 / 0x2B9B42 ("a bridge made of
 // ice ahead ... before the ice breaks under your feet"; message 62 = room 0x21's MessageObj entry 24); these entries
 // are that bridge: ice blocks over the water that drop away under Spike (seen in PCSX-Redux, in-game tests round 14).
-s32 Mechanism_FallingFloorUpdate_80140730(Ctrl *ctrl) {
+// Mechanism fields as Mechanism_FallingFloorUpdate_80140730 uses them:
+//   unk8 (delayFrames): state 1 (stood on) lasts delayFrames + 1 frames before the drop
+//   unkA (fallAccel): added to the fall speed (unk6) per frame
+//   unkC (fallEndSpeed): state 2 ends once the per-frame drop unk6 (added to y each frame) passes this: collision off (flags bit 15), y back to baseY, model areaMask 0
+//   unkE (resetDist): the floor re-arms (state 0) once the player is farther than this from it (SquareRoot0 of the squared 3D distance)
+s32 Mechanism_FallingFloorUpdate_80140730(Mechanism *ctrl) {
     RoomObj *o = &D_800EC410_game.roomObjs[ctrl->roomObj];
     s32 dx, dy, dz;
     s32 d;
@@ -1633,15 +1511,15 @@ s32 Mechanism_FallingFloorUpdate_80140730(Ctrl *ctrl) {
         break;
     case 1:
         ctrl->unk6++;
-        if (ctrl->delayFrames < ctrl->unk6) {
+        if (ctrl->unk8 < ctrl->unk6) {
             ctrl->state = 2;
             ctrl->unk6 = 0;
             Sound_PlaySEAt_80087AF8(0xB1, o);
         }
         break;
     case 2:
-        ctrl->unk6 += ctrl->fallAccel;
-        if (ctrl->fallEndSpeed < ctrl->unk6) {
+        ctrl->unk6 += ctrl->unkA;
+        if (ctrl->unkC < ctrl->unk6) {
             ctrl->state = 3;
             ctrl->unk6 = 0;
             o->flags |= 0x8000;
@@ -1665,7 +1543,7 @@ s32 Mechanism_FallingFloorUpdate_80140730(Ctrl *ctrl) {
         dy = D_800EC2A0_player.posY - o->y;
         dz = D_800EC2A0_player.posZ - o->z;
         d = SquareRoot0(dx * dx + dy * dy + dz * dz);
-        if (ctrl->resetDist < d) {
+        if (ctrl->unkE < d) {
             ctrl->state = 0;
             ctrl->unk6 = 0;
             o->flags &= 0x7FFF;
@@ -1680,81 +1558,95 @@ s32 Mechanism_FallingFloorUpdate_80140730(Ctrl *ctrl) {
     return 0;
 }
 
-s32 Mechanism_GeyserInit_80140968(Struct80140968 *ent) {
+// Mechanism fields as Mechanism_GeyserInit_80140968 uses them:
+//   unk6 (timer): frame counter
+//   unk8 (x): base position (Update Ent.x/y/z: effects, SE position, hit test); not read here
+//   unkA (y): (Update Ent.y); not read here
+//   unkC (z): (Update Ent.z); not read here
+//   unk12 (loopSE): Sound_PlayLooped handle of the SE 0xB2 loop (-1 = none)
+//   unk14 (waitFrames): frames state 0 lasts (state 1 once timer passes it); random 0-7 x 30, re-rolled when state 3 ends
+s32 Mechanism_GeyserInit_80140968(Mechanism *ent) {
     u16 rnd;
 
     ent->state = 0;
-    ent->timer = 0;
-    ent->loopSE = -1;
+    ent->unk6 = 0;
+    ent->unk12 = -1;
     rnd = (D_800AE9D0_rand1 * 5) + 1;
     D_800AE9D0_rand1 = rnd;
-    ent->waitFrames = ((rnd >> 8) & 7) * 0x1E;
+    ent->unk14 = ((rnd >> 8) & 7) * 0x1E;
     return 0;
 }
 
-s32 Mechanism_GeyserUpdate_801409B0(GeyserUpdateEnt *ent) {
+// Mechanism fields as Mechanism_GeyserUpdate_801409B0 uses them:
+//   unk6 (timer)
+//   unk8 (x)
+//   unkA (y)
+//   unkC (z)
+//   unk12 (loopSE): Sound_PlayLooped handle of the SE 0xB2 loop
+//   unk14 (waitFrames): frames state 0 lasts (state 1 once timer passes it); random 0-7 x 30, re-rolled when state 3 ends
+s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
     SVECTOR pos;
     SVECTOR dir;
     s32 i;
     s32 dx;
     s32 dz;
     s16 y;
-    Obj *obj;
+    CollisionShape *obj;
 
     switch (ent->state) {
     case 0:
-        ent->timer++;
-        if (ent->waitFrames < ent->timer) {
-            ent->timer = 0;
+        ent->unk6++;
+        if (ent->unk14 < ent->unk6) {
+            ent->unk6 = 0;
             ent->state = 1;
         }
         break;
     case 1:
-        ent->timer++;
-        if (ent->timer >= 0x15) {
-            ent->timer = 0;
+        ent->unk6++;
+        if (ent->unk6 >= 0x15) {
+            ent->unk6 = 0;
             ent->state = 2;
-            ent->loopSE = Sound_PlayLooped_800879B8(1, 0xB2);
+            ent->unk12 = Sound_PlayLooped_800879B8(1, 0xB2);
         }
 
-        pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-        pos.vy = ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20);
-        pos.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+        pos.vx = ent->unk8 + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+        pos.vy = ent->unkA - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20);
+        pos.vz = ent->unkC + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
         Effect_Spawn_80069918(5, &pos);
         break;
     case 2:
-        ent->timer++;
-        if (ent->timer >= 0xD) {
+        ent->unk6++;
+        if (ent->unk6 >= 0xD) {
             ent->state = 3;
             break;
         }
 
-        Sound_SetSEPosVolume_80087C0C(0xB2, ent->loopSE, 0x1000, &ent->x);
+        Sound_SetSEPosVolume_80087C0C(0xB2, ent->unk12, 0x1000, &ent->unk8);
 
-        for (i = 0; i < ent->timer; i++) {
-            pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-            pos.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
-            pos.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+        for (i = 0; i < ent->unk6; i++) {
+            pos.vx = ent->unk8 + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+            pos.vy = (ent->unkA - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
+            pos.vz = ent->unkC + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             Effect_Spawn_80069918(5, &pos);
         }
 
-        dx = D_800EC2A0_player.posX - ent->x;
-        dz = D_800EC2A0_player.posZ - ent->z;
+        dx = D_800EC2A0_player.posX - ent->unk8;
+        dz = D_800EC2A0_player.posZ - ent->unkC;
         if (SquareRoot0(dx * dx + dz * dz) < 0xC0) {
-            y = ent->y;
-            if (D_800EC2A0_player.posY < y + 0x40 && (y - (ent->timer << 7)) < D_800EC2A0_player.posY) {
-                dir.vx = D_800EC2A0_player.posX - ent->x;
-                dir.vy = D_800EC2A0_player.posY - ent->y;
-                dir.vz = D_800EC2A0_player.posZ - ent->z;
+            y = ent->unkA;
+            if (D_800EC2A0_player.posY < y + 0x40 && (y - (ent->unk6 << 7)) < D_800EC2A0_player.posY) {
+                dir.vx = D_800EC2A0_player.posX - ent->unk8;
+                dir.vy = D_800EC2A0_player.posY - ent->unkA;
+                dir.vz = D_800EC2A0_player.posZ - ent->unkC;
                 VectorNormalSS(&dir, &dir);
                 obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
-                    obj->unk18 = dir;
-                    obj->x = ent->x;
-                    obj->y = ent->y;
-                    obj->z = ent->z;
+                    obj->dir = dir;
+                    obj->x = ent->unk8;
+                    obj->y = ent->unkA;
+                    obj->z = ent->unkC;
                     obj->radius = 0x80;
-                    obj->unk24 = 1;
+                    obj->attack = 1;
                     obj->flags = 0x202;
                     Collision_Set_80071EA4(6, obj, 0);
                 }
@@ -1762,41 +1654,41 @@ s32 Mechanism_GeyserUpdate_801409B0(GeyserUpdateEnt *ent) {
         }
         break;
     case 3:
-        ent->timer -= 2;
-        if (ent->timer < 0) {
-            ent->timer = 0;
+        ent->unk6 -= 2;
+        if (ent->unk6 < 0) {
+            ent->unk6 = 0;
             ent->state = 0;
-            ent->waitFrames = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) * 30;
-            Sound_StopSE_80088144(0xB2, ent->loopSE);
+            ent->unk14 = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) * 30;
+            Sound_StopSE_80088144(0xB2, ent->unk12);
             break;
         }
 
-        Sound_SetSEPosVolume_80087C0C(0xB2, ent->loopSE, 0x1000, &ent->x);
+        Sound_SetSEPosVolume_80087C0C(0xB2, ent->unk12, 0x1000, &ent->unk8);
 
-        for (i = 0; i < ent->timer; i++) {
-            pos.vx = ent->x + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-            pos.vy = (ent->y - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
-            pos.vz = ent->z + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+        for (i = 0; i < ent->unk6; i++) {
+            pos.vx = ent->unk8 + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
+            pos.vy = (ent->unkA - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
+            pos.vz = ent->unkC + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             Effect_Spawn_80069918(5, &pos);
         }
 
-        dx = D_800EC2A0_player.posX - ent->x;
-        dz = D_800EC2A0_player.posZ - ent->z;
+        dx = D_800EC2A0_player.posX - ent->unk8;
+        dz = D_800EC2A0_player.posZ - ent->unkC;
         if (SquareRoot0(dx * dx + dz * dz) < 0xC0) {
-            y = ent->y;
-            if (D_800EC2A0_player.posY < y + 0x40 && (y - (ent->timer << 7)) < D_800EC2A0_player.posY) {
-                dir.vx = D_800EC2A0_player.posX - ent->x;
-                dir.vy = D_800EC2A0_player.posY - ent->y;
-                dir.vz = D_800EC2A0_player.posZ - ent->z;
+            y = ent->unkA;
+            if (D_800EC2A0_player.posY < y + 0x40 && (y - (ent->unk6 << 7)) < D_800EC2A0_player.posY) {
+                dir.vx = D_800EC2A0_player.posX - ent->unk8;
+                dir.vy = D_800EC2A0_player.posY - ent->unkA;
+                dir.vz = D_800EC2A0_player.posZ - ent->unkC;
                 VectorNormalSS(&dir, &dir);
                 obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
-                    obj->unk18 = dir;
-                    obj->x = ent->x;
+                    obj->dir = dir;
+                    obj->x = ent->unk8;
                     obj->y = D_800EC2A0_player.posY;
-                    obj->z = ent->z;
+                    obj->z = ent->unkC;
                     obj->radius = 0xC4;
-                    obj->unk24 = 1;
+                    obj->attack = 1;
                     obj->flags = 0x202;
                     Collision_Set_80071EA4(6, obj, 0);
                 }

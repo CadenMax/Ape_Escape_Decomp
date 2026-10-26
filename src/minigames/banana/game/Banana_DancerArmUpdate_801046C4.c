@@ -26,15 +26,10 @@ typedef struct {
 } Blink;
 
 typedef struct {
-    s16 x;
-    s16 y;
-} Pos;
-
-typedef struct {
     POLY_FT4 a[6];
     POLY_FT4 b[6];
     u8 pad1E0[0x1F8 - 0x1E0];
-    Pos pos[6];
+    Vec2s pos[6];
     Swing swing[2];
     Blink blink[2];
 } Obj;

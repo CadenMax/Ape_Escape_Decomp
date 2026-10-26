@@ -15,24 +15,8 @@
 
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
-// A Mechanism (include/roomobj.h) as the push box reads it.
-typedef struct PushBoxMech {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: 0 waiting, 1 pushed
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 timer;                          // set to 0x1E at a push; state 1 counts it below 0 (31 frames) before it can push again
-    s16 axis;                           // push axis: 1 = z, else x (Mechanism_PushDirInBox)
-} PushBoxMech;
-
-// A position as three s32 (the player's posX/posY/posZ).
-typedef struct Pos {
-    s32 x;
-    s32 y;
-    s32 z;
-} Pos;
-
 s32 Mechanism_PushDirInBox_80093928(s16 axis, RoomObj *box, SVECTOR *dir);
-s32 RoomObj_ContainsPointMargin_80094410(RoomObj *b, Pos *p, s16 mx, s16 mz);
+s32 RoomObj_ContainsPointMargin_80094410(RoomObj *b, Vec3i *p, s16 mx, s16 mz);
 extern s32 rsin(s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Player_SetPush_80066F4C(SVECTOR *, s32);
@@ -46,17 +30,21 @@ extern s32 Collision_DiagonalDistance_80077518(s32, s32 *, RoomObj *, void *);
 // Was Bumper_Init. In game (in-game check 2026-10-08) the paired update (func_80093868 below) carries Spike
 // along through its box at about twice walking speed with the stick released (in the stub run he stops), so
 // the object pushes, it does not bounce him back.
-s32 PushBox_Init_80093820(PushBoxMech *o) {
+// Mechanism fields as PushBox_Init_80093820 and func_80093868 use them:
+//   state: 0 waiting, 1 pushed
+//   unk6 (timer): set to 0x1E at a push; state 1 counts it below 0 (31 frames) before it can push again
+//   unk8 (axis): push axis: 1 = z, else x (Mechanism_PushDirInBox)
+s32 PushBox_Init_80093820(Mechanism *o) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[o->roomObj];
     e->flags |= 0x8000;
     o->state = 0;
-    o->timer = 0;
+    o->unk6 = 0;
     return 0;
 }
 
-s32 func_80093868(PushBoxMech *o) {
+s32 func_80093868(Mechanism *o) {
     RoomObj *e;
     SVECTOR v;
 
@@ -64,14 +52,14 @@ s32 func_80093868(PushBoxMech *o) {
 
     switch (o->state) {
     case 0:
-        if (Mechanism_PushDirInBox_80093928(o->axis, e, &v) != 0) {
+        if (Mechanism_PushDirInBox_80093928(o->unk8, e, &v) != 0) {
             o->state = 1;
-            o->timer = 0x1E;
+            o->unk6 = 0x1E;
             Player_SetPush_80066F4C(&v, 0x1E);
         }
         break;
     case 1:
-        if (--o->timer < 0) {
+        if (--o->unk6 < 0) {
             o->state = 0;
         }
         break;
@@ -297,7 +285,7 @@ s32 ReflectWall_Update_80093FE4(Mechanism *ent) {
     // unkC/unkE are the x/z margins around the box (unkC also the largest diagonal distance), unkA the push frames and animation length, unk6 the animation counter, unk10 + 1 the model's frame count
     switch (ent->state) {
     case 0:
-        if (RoomObj_ContainsPointMargin_80094410(item, (Pos *)&D_800EC2A0_player.posX, ent->unkC, ent->unkE) == 0) {
+        if (RoomObj_ContainsPointMargin_80094410(item, (Vec3i *)&D_800EC2A0_player.posX, ent->unkC, ent->unkE) == 0) {
             return 0;
         }
 
@@ -399,7 +387,7 @@ s32 ReflectWall_Update_80093FE4(Mechanism *ent) {
     return 0;
 }
 
-s32 RoomObj_ContainsPointMargin_80094410(RoomObj *b, Pos *p, s16 mx, s16 mz) {
+s32 RoomObj_ContainsPointMargin_80094410(RoomObj *b, Vec3i *p, s16 mx, s16 mz) {
     if (b->x + b->sizeX + mx >= p->x && p->x >= b->x - b->sizeX - mx && b->z + b->sizeZ + mz >= p->z &&
         p->z >= b->z - b->sizeZ - mz && p->y >= b->y - b->sizeY && b->y >= p->y) {
         return 1;

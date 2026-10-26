@@ -9,6 +9,7 @@
 // -O2 -G0 with maspsx.
 #include "ctx.h"
 #include "camera.h"
+#include "collision.h"
 #include "player.h"
 #include "zako.h"
 #include "game.h"
@@ -41,84 +42,7 @@ typedef struct MyActor {
     s8 unkCB;
 } MyActor;
 
-typedef struct UVec {
-    u16 vx;
-    u16 vy;
-    u16 vz;
-    u16 pad;
-} UVec;
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
 typedef struct Sub8013D6F0 Sub8013D6F0;
-
-typedef struct Unk8013EDB8 {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 unk14;
-    s16 loopSE;                         // Sound_PlayLooped handle for SE 0x7D, -1 = none
-} Unk8013EDB8;
-
-typedef struct Obj {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state; // 0x02
-    s16 index; // 0x04
-    s16 unk6; // 0x06
-    s16 unk8; // 0x08
-    s16 steps;                          // flip point: the run reverses when the box's unk32 step counter reaches steps * 2 + 1
-    s16 unkC; // 0x0C
-    s16 unkE; // 0x0E
-    s16 unk10; // 0x10
-    s16 unk12; // 0x12
-    s16 unk14; // 0x14
-    s16 loopSE;                         // Sound_PlayLooped handle for SE 0x7D, -1 = none
-} Obj;
-
-typedef struct UnkStruct8013EFA0 {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 timer;                          // wobble countdown, loaded from unkA on a hit
-} UnkStruct8013EFA0;
-
-typedef struct Unk8013F1C0 {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 unk6;
-    s16 unk8;
-    s16 carrier;                        // room object it follows (index into roomObjs)
-    s16 carrierStartX;                  // the carrier's x copied at init and never updated; every frame Update adds carrier x - this to the object and its model
-    s16 carrierStartY;                  // the carrier's y copied at init and never updated; every frame Update adds carrier y - this to the object and its model
-    s16 carrierStartZ;                  // the carrier's z copied at init and never updated; every frame Update adds carrier z - this to the object and its model
-    s16 unk12;
-    s16 loopSE;                         // Sound_PlayLooped handle for SE 0xB2
-} Unk8013F1C0;
-
-typedef struct CarriedHazardUpdateMyActor {
-    s8 pad0[4];
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 unk6;
-    s16 unk8;
-    s16 carrier;                        // room object it follows (index into roomObjs)
-    s16 carrierStartX;                  // the carrier's x copied at init and never updated; every frame Update adds carrier x - this to the object and its model
-    s16 carrierStartY;                  // the carrier's y copied at init and never updated; every frame Update adds carrier y - this to the object and its model
-    s16 carrierStartZ;                  // the carrier's z copied at init and never updated; every frame Update adds carrier z - this to the object and its model
-    s16 unk12;
-    s16 loopSE;                         // Sound_PlayLooped handle for SE 0xB2
-} CarriedHazardUpdateMyActor;
 
 typedef struct Vec6 {
     s16 x;
@@ -128,192 +52,6 @@ typedef struct Vec6 {
     s16 b;
     s16 c;
 } Vec6;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 inside;                         // 1 while Spike is within radius of the pass entry's object
-    s16 watchEntry;                     // spawn entry whose unk6 != 0 during a capture (playerMode 8) moves state 1 -> 2; already non-zero at init skips to state 3
-    s16 passEntry;                      // spawn entry whose object Spike passes; set to state 2 when passed, 5 at the end
-    s16 target;                         // first spawn entry started at the end (state 1, links running, model shown)
-    s16 target2;                        // second spawn entry started at the end
-    s16 radius;                         // distance from the pass object that counts as near
-} Arg0Struct;
-
-typedef struct Arg0 {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 inside;                         // 1 while Spike is within radius of the pass entry's object
-    s16 watchEntry;                     // spawn entry whose unk6 != 0 during a capture (playerMode 8) moves state 1 -> 2; already non-zero at init skips to state 3
-    s16 passEntry;                      // spawn entry whose object Spike passes; set to state 2 when passed, 5 at the end
-    s16 target;                         // first spawn entry started at the end (state 1, links running, model shown)
-    s16 target2;                        // second spawn entry started at the end
-    s16 radius;                         // distance from the pass object that counts as near
-    s16 unk12;
-} Arg0;
-
-typedef struct Unk8013F8D4 {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 unk6;                           // the target scale while extending (0x2AA pulse, 0x1000 thrust; Update states 1/3 stop at it) and a countdown in states 5/6; GreatWall_ExtendPairHit only acts while it is 0x1000 and the model's scale is not 0x100, i.e. through the whole thrust, out and back
-    s16 unk8; // 0x08
-    s16 unkA; // 0x0A
-    s16 unkC; // 0x0C
-    s16 scaleZ1;                        // z scale of the first model (Update's arr[3]), 0x100 at rest
-    s16 scaleZ2;                        // z scale of the second model (Update's arr[4]), 0x100 at rest
-    s16 step;                           // scale change per frame
-    s16 unk14;                          // which model moves next: case 0 copies it to state (1 = first model, 3 = second); after a pulse it holds k (3 or 4) and case 5 starts the same model's thrust (3 -> state 1, else state 3); after a thrust it is set to the other model's state (3 or 1), so the two models alternate
-} Unk8013F8D4;
-
-typedef struct Ctrl {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 unk6;                           // the target scale while extending (states 1/3 stop at it) and a countdown in states 5/6
-    s16 arr[5];
-    s16 step;                           // scale change per frame
-    s16 unk14;                          // which model moves next (see Mechanism_ExtendPairInit_8013F8D4)
-} Ctrl;
-
-typedef struct PosXYZ {
-    s16 x;
-    s16 y;
-    s16 z;
-} PosXYZ;
-
-typedef struct Actor8013 {
-    s32 x; // 0x00
-    s32 y; // 0x04
-    s32 z; // 0x08
-    s32 moveX;                          // 0x0C CollisionShape.moveX
-    s32 moveY;                          // 0x10 CollisionShape.moveY
-    s32 moveZ;                          // 0x14 CollisionShape.moveZ
-    SVECTOR rot; // 0x18
-    s16 radius;                         // 0x20 CollisionShape.radius
-    s16 height;                         // 0x22 CollisionShape.height
-    s16 unk24;
-    s16 flags;                          // 0x26 CollisionShape.flags
-} Actor8013;
-
-typedef struct Actor {
-    char pad0[0x2];
-    s16 state;                          // 0 until the watched entry reaches state 1, then 2 (the Mechanism.state slot of the twin Mechanism_BreakOnTriggerUpdate)
-    s16 roomObj;                        // index into D_800EC410_game.roomObjs (Mechanism.roomObj slot)
-    char pad6[0x6];
-    s16 watchEntry;                     // spawn entry whose state 1 breaks this object
-} Actor;
-
-typedef struct {
-    short type;                         // 0x00 Mechanism.type
-    short state;
-    short roomObj;                      // 0x04 Mechanism.roomObj
-    short counter;
-    short steps;                        // the run ends when the box's unk32 step counter reaches steps * 2 + 1
-    short watchEntry;                   // spawn entry whose count is compared with threshold
-    short threshold;                    // count that starts the lowering
-    unsigned char padE[4];
-    short field12;
-    short field14;                      // non-zero starts it in state 2 (already lowered); room 0x2C's entry 3 is type 10, so Mechanism_SaveState_8005B150 saves it on exit and Mechanisms_RestoreStates_8005AF6C writes 1 here on re-entry before this init (seen in PCSX-Redux, in-game tests round 14)
-    short field16;
-} Task;
-
-typedef struct Arg {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 unk6;
-    s16 steps;                          // run ends when the box's unk32 step counter reaches steps * 2 + 1
-    s16 watchEntry;                     // spawn entry whose count is compared with threshold
-    s16 threshold;                      // count that starts the lowering (at the end of a capture)
-    s16 eventCam;                       // event camera number + 1 (0 = none)
-} Arg;
-
-typedef struct Unk801400A4 {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 unk4;
-    s16 angle;                          // tilt, 0 .. 0x4AA; the z rotation is angle * angleScale
-} Unk801400A4;
-
-typedef struct Ent {
-    s16 unk0;
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 angle;                          // tilt, 0 .. 0x4AA; z rotation = angle * angleScale (not a position)
-    s16 angleScale;                     // multiplier: rot.z = angle * angleScale
-    s16 velUp;
-    s16 model;                          // room model it rotates (D_800B4E24_roomModels index)
-    s16 velDown;
-} Ent;
-
-typedef struct Unk8014019C_Vec {
-    s16 x;
-    s16 y;
-    s16 z;
-} Unk8014019C_Vec;
-
-typedef struct {
-    short type;                         // 0x00 Mechanism.type
-    short state;
-    short roomObj;                      // 0x04 Mechanism.roomObj
-    short holdTimer;                    // hold countdown (state 1), zeroed at init
-    short watchEntry;                   // spawn entry whose count drives the growth
-    short threshold;                    // count at which the scale stops and holds (the scale is clamped to it); Init also writes it into the watched entry's unk6, the slot Mechanism_TouchTurnerUpdate_80090ADC uses as its turn cap (turnMax); in room 0x2B the watched entries 6/7 are the TouchTurners, and entry 6's turn drives CountGrow 8 (seen in PCSX-Redux, in-game tests round 14)
-    unsigned char padC[6];
-    short scale;                        // current scale value passed to GreatWall_CountGrowApply
-    short loopSE;                       // Sound_PlayLooped handle for SE 0x7F, -1 = none
-    short field16;
-} CountGrowInitTask;
-
-typedef struct Ctl {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 holdTimer;                      // frames left at full size (state 1); state 2 when < 0
-    s16 watchEntry;                     // spawn entry whose count drives the growth (< 0 = none, count 0)
-    s16 threshold;                      // count at which the scale stops (clamped to it) and holds; Init writes it into the watched entry's unk6
-    s16 holdFrames;                     // frames the full size is held
-    s16 decayStep;                      // amount scale drops per frame in state 2
-    s16 axis;                           // 0 = x, 1 = z, else y (GreatWall_CountGrowApply)
-    s16 scale;                          // current scale (follows the count, clamped to threshold), x/0x1000 in GreatWall_CountGrowApply
-    s16 loopSE;                         // Sound_PlayLooped handle for SE 0x7F, -1 = none
-} Ctl;
-
-typedef struct Scale {
-    s16 x;
-    s16 y;
-    s16 z;
-} Scale;
-
-typedef struct RevealSeqInitEnt {
-    s8 pad0[0xE];
-    u16 model;                          // 0x0E RoomObj.model
-    s8 pad10[0x8];
-    u16 flags;                          // 0x18 RoomObj.flags
-    s8 pad1A[0x1E];
-} RevealSeqInitEnt;
-
-typedef struct Global {
-    s8 pad0[0x214];
-    RevealSeqInitEnt *roomObjs;                      // Game.roomObjs (D_800F4410_gameHi + 0x214 = 0x800EC410 + 0x8214)
-} Global;
-
-typedef struct RevealSeqInitArg {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 timer;                          // frame counter of the sequence
-    s16 unk8;
-    s16 duration;                       // length of the sequence in 2-frame units
-    u16 objIds01;                       // room objects 0 (high byte) and 1 (low byte) to reveal, 0xFF = none
-    u16 objIds23;                       // room objects 2 and 3 to reveal, 0xFF = none
-    u16 objIds45;                       // room objects 4 and 5 to reveal, 0xFF = none
-    u16 objIds67;                       // room objects 6 and 7 to reveal, 0xFF = none
-    s16 interval;                       // reveal interval in 2-frame units (duration / object count); the first reveal comes half an interval in
-} RevealSeqInitArg;
 
 typedef struct Thing {
     char pad0[6];
@@ -333,86 +71,6 @@ typedef struct RotateBarInitEntry {
     u8 pad1A[0x1E];
 } RotateBarInitEntry;
 
-typedef struct RotateBarInitArg {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 angle;                          // model rotation, 0 / 0x400 / 0x800, +0x20 per frame while turning
-    s16 dir;                            // direction for RoomModel_RotateByDir (picks the rotation axis/sign)
-    s16 unkA;                           // non-zero starts it already turned (state 2, angle 0x400); Mechanisms_RestoreStates_8005AF6C writes the saved state into it on re-entry (room 0x2B) (seen in PCSX-Redux, in-game tests round 14)
-    u16 boxIds;                         // room objects solid at angle 0 (high byte) and at 0x400 (low byte)
-    u16 touchIds1;                      // pair of room objects (high/low byte) whose attack-shape hit (RoomObj.contact) starts the turn 0 -> 0x400
-    u16 touchIds2;                      // pair of room objects whose attack-shape hit starts the turn 0x400 -> 0x800
-    s16 model;                          // room model it turns
-} RotateBarInitArg;
-
-typedef struct RotateBarUpdateCtrl {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 angle;                          // model rotation, 0 / 0x400 / 0x800, +0x20 per frame while turning
-    s16 dir;                            // direction for RoomModel_RotateByDir (picks the rotation axis/sign)
-    s16 unkA;
-    u16 boxIds;                         // room objects solid at angle 0 (high byte) and at 0x400 (low byte)
-    u16 touchIds1;                      // pair of room objects (high/low byte) whose attack-shape hit (RoomObj.contact) starts the turn 0 -> 0x400
-    u16 touchIds2;                      // pair of room objects whose attack-shape hit starts the turn 0x400 -> 0x800
-    s16 model;                          // room model it turns
-} RotateBarUpdateCtrl;
-
-typedef struct BreakOnTriggerUpdateArg0 {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 unk6;
-    s16 watchEntry;                     // spawn entry whose state 1 breaks this object
-} BreakOnTriggerUpdateArg0;
-
-typedef struct RiseOnSignalInitArg {
-    s16 unk00;
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 raised;                        // how far above baseY it has risen (y grows down: y = baseY - raised)
-    s16 watchEntry;                     // spawn entry whose state 2 raises it (state 3 at init: already raised)
-} RiseOnSignalInitArg;
-
-typedef struct EntityA {
-    s16 unk0;
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 raised;                        // how far above baseY it has risen (y grows down: y = baseY - raised)
-    s16 watchEntry;                     // spawn entry whose state 2 raises it (y grows down)
-} EntityA;
-
-typedef struct SegmentLiftUpdateObj {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state; // 0x02
-    s16 index; // 0x04
-    s16 riderLatch;                     // set 1 when a run starts; a run starts only while 0; cleared when the player floorObj < 0; at the end of a run = whether the player stands on it
-    s16 loopSE;                         // Sound_PlayLooped handle for SE 0xB5
-    s16 unkA; // 0x0A
-    s16 steps;                          // run ends when the box's unk32 step counter reaches steps * 2 + 1
-    s16 unkE; // 0x0E
-    s16 unk10; // 0x10
-    s16 unk12;                          // the box's x when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
-    s16 unk14;                          // the box's y when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
-    s16 unk16;                          // the box's z when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
-} SegmentLiftUpdateObj;
-
-typedef struct {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state
-    s16 roomObj;                        // 0x04 Mechanism.roomObj (index into D_800EC410_game.roomObjs)
-    s16 riderLatch;                     // set 1 when a run starts; a run starts only while 0; cleared when the player floorObj < 0; at the end of a run = whether the player stands on it
-    s16 unk8; // 0x08
-    s16 unkA; // 0x0A
-    s16 steps;                          // run ends when the box's unk32 step counter reaches steps * 2 + 1
-    s16 unkE; // 0x0E
-    s16 unk10; // 0x10
-    s16 unk12;                          // the box's x when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
-    s16 unk14;                          // the box's y when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
-    s16 unk16;                          // the box's z when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
-} StepPlatformUpdateArg;
-
 extern u8 D_80141B54_hitRings[];
 extern u16 D_800AE9D0_rand1;
 extern u8 D_80141B00_type3DLandRings[];
@@ -420,7 +78,7 @@ extern s32 D_80141BA8_type34Se[];
 extern s32 D_800EC2C8_playerPosY;
 extern u8 D_800E69C8_camRadarView;
 extern s32 D_800EC2CC_playerPosZ;
-extern Global D_800F4410_gameHi;
+extern GameHi D_800F4410_gameHi;
 extern s16 D_800EC2F8_playerFloorObj;
 
 extern void Camera_GetAimPoint_8004B914(s32, s32, u16 *);
@@ -472,8 +130,7 @@ extern void Zako_TriggerGenerator_80052D0C(s8 trigger);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void Mechanism_HazardBox_80091E04(s32, Vec6 *, s32);
 extern void Matrix_FromScale_800147F0(SVECTOR *, s32);
-extern Actor8013 *Collision_AllocShape_80072280(s32, s32, s32, s32);
-extern void Collision_Set_80071EA4(s32, Actor8013 *, s32);
+extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
 // Called through a cast where the bytes need it: calls that pass 4 arguments.
 extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
@@ -481,9 +138,9 @@ extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
 extern void Sound_PlaySE_800878D0(s32, RoomObj *);
 extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
-s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, PosXYZ *pos, s32 side, s32 arg3);
-s32 GreatWall_RaiseTiltApply_8014019C(Ent *self);
-s32 GreatWall_CountGrowApply_801404B0(RoomObj *obj, Ctl *ctl);
+s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, Vec3s *pos, s32 side, s32 arg3);
+s32 GreatWall_RaiseTiltApply_8014019C(Mechanism *self);
+s32 GreatWall_CountGrowApply_801404B0(RoomObj *obj, Mechanism *ctl);
 
 // ---- Great Wall -----------------------------------------------------------
 
@@ -524,8 +181,8 @@ void GreatWall_CameraArcHook_8013D000(s32 cam) {
 }
 
 void GreatWall_CameraSideHook_8013D20C(MyActor *cam) {
-    UVec *sp = (UVec *)0x1F800000;
-    UVec pos;
+    SVECTOR *sp = (SVECTOR *)0x1F800000;
+    SVECTOR pos;
     SVECTOR dir;
     MATRIX mtx;
     s32 radius;
@@ -535,19 +192,19 @@ void GreatWall_CameraSideHook_8013D20C(MyActor *cam) {
     sp[2].vz = D_800EC2A0_player.posZ;
     Camera_GetAimPoint_8004B914((s32)cam, 2, (u16 *)&pos);
     dir.vy = 0;
-    dir.vx = sp[2].vz - pos.vz;
-    dir.vz = pos.vx - sp[2].vx;
+    dir.vx = (u16)sp[2].vz - (u16)pos.vz;
+    dir.vz = (u16)pos.vx - (u16)sp[2].vx;
     VectorNormalSS(&dir, &dir);
     Matrix_Identity_8004639C(&mtx);
     RotMatrixY(0x5B, &mtx);
     ApplyMatrixSV(&mtx, &dir, &dir);
     radius = 0x514;
-    sp[1].vy = sp[2].vy + 0x100;
-    sp[0].vy = sp[2].vy - 0x3E8;
-    sp[1].vx = sp[2].vx + ((dir.vx * radius) >> 12);
-    sp[1].vz = sp[2].vz + ((dir.vz * radius) >> 12);
-    sp[0].vx = sp[2].vx - ((dir.vx * radius) >> 12);
-    sp[0].vz = sp[2].vz - ((dir.vz * radius) >> 12);
+    sp[1].vy = (u16)sp[2].vy + 0x100;
+    sp[0].vy = (u16)sp[2].vy - 0x3E8;
+    sp[1].vx = (u16)sp[2].vx + ((dir.vx * radius) >> 12);
+    sp[1].vz = (u16)sp[2].vz + ((dir.vz * radius) >> 12);
+    sp[0].vx = (u16)sp[2].vx - ((dir.vx * radius) >> 12);
+    sp[0].vz = (u16)sp[2].vz - ((dir.vz * radius) >> 12);
     Camera_EaseAt_80047578((s32)cam, 2, 0x10, 2);
     Camera_EaseEye_80047484((s32)cam, 2, 0x10, 2);
 }
@@ -1285,23 +942,28 @@ void ZakoAI_Type19_Update_8013EB9C(Zako *z) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-s32 Mechanism_ShuttleInit_8013EDB8(Unk8013EDB8 *self) {
-    self->loopSE = -1;
+// Mechanism fields as Mechanism_ShuttleInit_8013EDB8 uses them:
+//   unk16 (loopSE): Sound_PlayLooped handle for SE 0x7D, -1 = none
+s32 Mechanism_ShuttleInit_8013EDB8(Mechanism *self) {
+    self->unk16 = -1;
     self->state = 0;
     self->unk6 = 0;
     return 0;
 }
 
-s32 Mechanism_ShuttleUpdate_8013EDD0(Obj *self) {
+// Mechanism fields as Mechanism_ShuttleUpdate_8013EDD0 uses them:
+//   unkA (steps): flip point: the run reverses when the box's unk32 step counter reaches steps * 2 + 1
+//   unk16 (loopSE): Sound_PlayLooped handle for SE 0x7D, -1 = none
+s32 Mechanism_ShuttleUpdate_8013EDD0(Mechanism *self) {
     RoomObj *obj;
     SVECTOR pos;
     s32 t;
 
-    obj = &D_800EC410_game.roomObjs[self->index];
+    obj = &D_800EC410_game.roomObjs[self->roomObj];
 
     switch (self->state) {
     case 0:
-        if (obj->unk32 >= self->steps * 2 + 1) {
+        if (obj->unk32 >= self->unkA * 2 + 1) {
             t = -obj->unk2A;
             obj->unk2A = t;
             self->state = 2;
@@ -1325,22 +987,24 @@ s32 Mechanism_ShuttleUpdate_8013EDD0(Obj *self) {
     }
 
     if (Vec_Length_80046638(pos.vx - obj->x, pos.vy - obj->y, pos.vz - obj->z) < 0x1800) {
-        if (self->loopSE < 0) {
-            self->loopSE = Sound_PlayLooped_800879B8(1, 0x7D);
+        if (self->unk16 < 0) {
+            self->unk16 = Sound_PlayLooped_800879B8(1, 0x7D);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7D, self->loopSE, 0x1800, obj);
+            Sound_SetSEPosVolume_80087C0C(0x7D, self->unk16, 0x1800, obj);
         }
-    } else if (self->loopSE >= 0) {
-        Sound_StopSE_80088144(0x7D, self->loopSE);
-        self->loopSE = -1;
+    } else if (self->unk16 >= 0) {
+        Sound_StopSE_80088144(0x7D, self->unk16);
+        self->unk16 = -1;
     }
 
     return 0;
 }
 
-s32 Mechanism_WobbleOnHitInit_8013EFA0(UnkStruct8013EFA0 *self) {
+// Mechanism fields as Mechanism_WobbleOnHitInit_8013EFA0 uses them:
+//   unk6 (timer): wobble countdown, loaded from unkA on a hit
+s32 Mechanism_WobbleOnHitInit_8013EFA0(Mechanism *self) {
     self->state = 0;
-    self->timer = 0;
+    self->unk6 = 0;
     return 0;
 }
 
@@ -1388,21 +1052,33 @@ s32 Mechanism_WobbleOnHitUpdate_8013EFB0(Mechanism *se) {
     return 0;
 }
 
-s32 Mechanism_CarriedHazardInit_8013F1C0(Unk8013F1C0 *self) {
+// Mechanism fields as Mechanism_CarriedHazardInit_8013F1C0 uses them:
+//   unkA (carrier): room object it follows (index into roomObjs)
+//   unkC (carrierStartX): the carrier's x copied at init and never updated; every frame Update adds carrier x - this to the object and its model
+//   unkE (carrierStartY): the carrier's y copied at init and never updated; every frame Update adds carrier y - this to the object and its model
+//   unk10 (carrierStartZ): the carrier's z copied at init and never updated; every frame Update adds carrier z - this to the object and its model
+//   unk14 (loopSE): Sound_PlayLooped handle for SE 0xB2
+s32 Mechanism_CarriedHazardInit_8013F1C0(Mechanism *self) {
     RoomObj *carrier;
 
     carrier = D_800EC410_game.roomObjs;
     self->state = 0;
     self->unk6 = 0;
-    carrier += self->carrier;
-    self->carrierStartX = carrier->x;
-    self->carrierStartY = carrier->y;
-    self->carrierStartZ = carrier->z;
-    self->loopSE = Sound_PlayLooped_800879B8(1, 0xB2);
+    carrier += self->unkA;
+    self->unkC = carrier->x;
+    self->unkE = carrier->y;
+    self->unk10 = carrier->z;
+    self->unk14 = Sound_PlayLooped_800879B8(1, 0xB2);
     return 0;
 }
 
-s32 Mechanism_CarriedHazardUpdate_8013F240(CarriedHazardUpdateMyActor *self, s32 arg1) {
+// Mechanism fields as Mechanism_CarriedHazardUpdate_8013F240 uses them:
+//   unkA (carrier): room object it follows (index into roomObjs)
+//   unkC (carrierStartX): the carrier's x copied at init and never updated; every frame Update adds carrier x - this to the object and its model
+//   unkE (carrierStartY): the carrier's y copied at init and never updated; every frame Update adds carrier y - this to the object and its model
+//   unk10 (carrierStartZ): the carrier's z copied at init and never updated; every frame Update adds carrier z - this to the object and its model
+//   unk14 (loopSE): Sound_PlayLooped handle for SE 0xB2
+s32 Mechanism_CarriedHazardUpdate_8013F240(Mechanism *self, s32 arg1) {
     Vec6 box;
     RoomObj *objs;
     RoomObj *obj;
@@ -1411,18 +1087,18 @@ s32 Mechanism_CarriedHazardUpdate_8013F240(CarriedHazardUpdateMyActor *self, s32
 
     objs = D_800EC410_game.roomObjs;
     obj = &objs[self->roomObj];
-    carrier = &objs[self->carrier];
-    obj->x += carrier->x - self->carrierStartX;
-    obj->y += carrier->y - self->carrierStartY;
-    obj->z += carrier->z - self->carrierStartZ;
+    carrier = &objs[self->unkA];
+    obj->x += carrier->x - self->unkC;
+    obj->y += carrier->y - self->unkE;
+    obj->z += carrier->z - self->unk10;
 
     if (obj->model >= 0) {
-        D_800B4E24_roomModels[obj->model].posX += carrier->x - self->carrierStartX;
-        D_800B4E24_roomModels[obj->model].posY += carrier->y - self->carrierStartY;
-        D_800B4E24_roomModels[obj->model].posZ += carrier->z - self->carrierStartZ;
+        D_800B4E24_roomModels[obj->model].posX += carrier->x - self->unkC;
+        D_800B4E24_roomModels[obj->model].posY += carrier->y - self->unkE;
+        D_800B4E24_roomModels[obj->model].posZ += carrier->z - self->unk10;
     }
 
-    Sound_SetSEPosVolume_80087C0C(0xB2, self->loopSE, 0x1000, obj);
+    Sound_SetSEPosVolume_80087C0C(0xB2, self->unk14, 0x1000, obj);
     kind = 3;
 
     if (obj->z < D_800EC2CC_playerPosZ) {
@@ -1439,17 +1115,24 @@ s32 Mechanism_CarriedHazardUpdate_8013F240(CarriedHazardUpdateMyActor *self, s32
     return 0;
 }
 
-s32 Mechanism_PassCaptureInit_8013F3F8(Arg0Struct *self) {
+// Mechanism fields as Mechanism_PassCaptureInit_8013F3F8 uses them:
+//   unk6 (inside): 1 while Spike is within radius of the pass entry's object
+//   unk8 (watchEntry): spawn entry whose unk6 != 0 during a capture (playerMode 8) moves state 1 -> 2; already non-zero at init skips to state 3
+//   unkA (passEntry): spawn entry whose object Spike passes; set to state 2 when passed, 5 at the end
+//   unkC (target): first spawn entry started at the end (state 1, links running, model shown)
+//   unkE (target2): second spawn entry started at the end
+//   unk10 (radius): distance from the pass object that counts as near
+s32 Mechanism_PassCaptureInit_8013F3F8(Mechanism *self) {
     s32 sub;
     s32 flag;
     Mechanism *entry;
     s32 idx;
     RoomObj *obj;
 
-    sub = self->watchEntry;
+    sub = self->unk8;
     flag = 0;
     self->state = 0;
-    self->inside = 0;
+    self->unk6 = 0;
 
     if (sub >= 0) {
         entry = &D_800EC410_game.mechanisms[sub];
@@ -1457,7 +1140,7 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Arg0Struct *self) {
     }
 
     if (flag != 0) {
-        idx = self->target;
+        idx = self->unkC;
         if (idx >= 0) {
             entry = &D_800EC410_game.mechanisms[idx];
             entry->state = 1;
@@ -1470,7 +1153,7 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Arg0Struct *self) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
 
-        idx = self->target2;
+        idx = self->unkE;
         if (idx >= 0) {
             entry = &D_800EC410_game.mechanisms[idx];
             entry->state = 1;
@@ -1490,7 +1173,14 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Arg0Struct *self) {
     return 0;
 }
 
-s32 Mechanism_PassCaptureUpdate_8013F584(Arg0 *self) {
+// Mechanism fields as Mechanism_PassCaptureUpdate_8013F584 uses them:
+//   unk6 (inside): 1 while Spike is within radius of the pass entry's object
+//   unk8 (watchEntry): spawn entry whose unk6 != 0 during a capture (playerMode 8) moves state 1 -> 2; already non-zero at init skips to state 3
+//   unkA (passEntry): spawn entry whose object Spike passes; set to state 2 when passed, 5 at the end
+//   unkC (target): first spawn entry started at the end (state 1, links running, model shown)
+//   unkE (target2): second spawn entry started at the end
+//   unk10 (radius): distance from the pass object that counts as near
+s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
     Mechanism *entry;
     RoomObj *obj;
     s16 idx;
@@ -1502,7 +1192,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Arg0 *self) {
 
     switch (self->state) {
     case 0:
-        idx = self->passEntry;
+        idx = self->unkA;
         if (idx < 0) {
             break;
         }
@@ -1514,13 +1204,13 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Arg0 *self) {
         dz = objZ - D_800EC2A0_player.posZ;
         dist = (dx * dx) + (dz * dz);
 
-        if (self->inside == 0) {
-            r = self->radius;
+        if (self->unk6 == 0) {
+            r = self->unk10;
             if (dist < (r * r)) {
-                self->inside = 1;
+                self->unk6 = 1;
             }
         } else {
-            r = self->radius;
+            r = self->unk10;
             if ((r * r) < dist) {
                 if (objZ < D_800EC2A0_player.posZ) {
                     entry->state = 2;
@@ -1532,12 +1222,12 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Arg0 *self) {
                     self->state = 1;
                 }
 
-                self->inside = 0;
+                self->unk6 = 0;
             }
         }
         break;
     case 1:
-        idx = self->watchEntry;
+        idx = self->unk8;
         if (idx < 0) {
             break;
         }
@@ -1552,14 +1242,14 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Arg0 *self) {
         }
 
         self->state = 2;
-        self->inside = 0;
+        self->unk6 = 0;
         break;
     case 2:
         if (D_800EC410_game.playerMode != 0) {
             break;
         }
 
-        idx = self->target;
+        idx = self->unkC;
         if (idx >= 0) {
             entry = &D_800EC410_game.mechanisms[idx];
             entry->state = 1;
@@ -1571,7 +1261,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Arg0 *self) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
 
-        idx = self->target2;
+        idx = self->unkE;
         if (idx >= 0) {
             entry = &D_800EC410_game.mechanisms[idx];
             entry->state = 1;
@@ -1583,7 +1273,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Arg0 *self) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
         }
 
-        idx = self->passEntry;
+        idx = self->unkA;
         if (idx >= 0) {
             entry = &D_800EC410_game.mechanisms[idx];
             entry->state = 5;
@@ -1602,41 +1292,51 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Arg0 *self) {
     return 0;
 }
 
-s32 Mechanism_ExtendPairInit_8013F8D4(Unk8013F8D4 *self) {
-    self->scaleZ1 = 0x100;
-    self->scaleZ2 = 0x100;
+// Mechanism fields as Mechanism_ExtendPairInit_8013F8D4 uses them:
+//   unk6: the target scale while extending (0x2AA pulse, 0x1000 thrust; Update states 1/3 stop at it) and a countdown in states 5/6; GreatWall_ExtendPairHit only acts while it is 0x1000 and the model's scale is not 0x100, i.e. through the whole thrust, out and back
+//   unkE (scaleZ1): z scale of the first model (Update's arr[3]), 0x100 at rest
+//   unk10 (scaleZ2): z scale of the second model (Update's arr[4]), 0x100 at rest
+//   unk12 (step): scale change per frame
+//   unk14: which model moves next: case 0 copies it to state (1 = first model, 3 = second); after a pulse it holds k (3 or 4) and case 5 starts the same model's thrust (3 -> state 1, else state 3); after a thrust it is set to the other model's state (3 or 1), so the two models alternate
+s32 Mechanism_ExtendPairInit_8013F8D4(Mechanism *self) {
+    self->unkE = 0x100;
+    self->unk10 = 0x100;
     self->unk14 = 1;
     self->state = 0;
     self->unk6 = 0;
-    self->step = 0;
+    self->unk12 = 0;
     return 0;
 }
 
-s32 Mechanism_ExtendPairUpdate_8013F8FC(Ctrl *c) {
+// MechanismList fields as Mechanism_ExtendPairUpdate_8013F8FC uses them:
+//   unk6: the target scale while extending (states 1/3 stop at it) and a countdown in states 5/6
+//   list[5] (step): scale change per frame
+//   list[6]: which model moves next (see Mechanism_ExtendPairInit_8013F8D4)
+s32 Mechanism_ExtendPairUpdate_8013F8FC(MechanismList *c) {
     SVECTOR v;
     RoomObj *obj;
     s32 k;
 
     obj = &D_800EC410_game.roomObjs[c->roomObj];
-    D_800B4E24_roomModels[c->arr[1]].posX = obj->x;
-    D_800B4E24_roomModels[c->arr[1]].posY = obj->y - obj->sizeY;
-    D_800B4E24_roomModels[c->arr[1]].posZ = obj->z + obj->sizeX;
-    D_800B4E24_roomModels[c->arr[2]].posX = obj->x;
-    D_800B4E24_roomModels[c->arr[2]].posY = obj->y - obj->sizeY;
-    D_800B4E24_roomModels[c->arr[2]].posZ = obj->z - obj->sizeX;
+    D_800B4E24_roomModels[c->list[1]].posX = obj->x;
+    D_800B4E24_roomModels[c->list[1]].posY = obj->y - obj->sizeY;
+    D_800B4E24_roomModels[c->list[1]].posZ = obj->z + obj->sizeX;
+    D_800B4E24_roomModels[c->list[2]].posX = obj->x;
+    D_800B4E24_roomModels[c->list[2]].posY = obj->y - obj->sizeY;
+    D_800B4E24_roomModels[c->list[2]].posZ = obj->z - obj->sizeX;
 
     switch (c->state) {
     case 0:
         c->unk6 = 0x2AA;
-        c->step = 0x2A;
-        c->state = c->unk14;
+        c->list[5] = 0x2A;
+        c->state = c->list[6];
         break;
     case 1:
     case 3:
         k = (c->state == 1) ? 3 : 4;
-        c->arr[k] += c->step;
-        if (c->arr[k] >= c->unk6) {
-            c->arr[k] = c->unk6;
+        c->list[k] += c->list[5];
+        if (c->list[k] >= c->unk6) {
+            c->list[k] = c->unk6;
 
             if (k == 3) {
                 c->state = 2;
@@ -1648,26 +1348,26 @@ s32 Mechanism_ExtendPairUpdate_8013F8FC(Ctrl *c) {
     case 2:
     case 4:
         k = (c->state == 2) ? 3 : 4;
-        c->arr[k] -= c->step;
-        if (c->arr[k] <= 0x100) {
-            c->arr[k] = 0x100;
+        c->list[k] -= c->list[5];
+        if (c->list[k] <= 0x100) {
+            c->list[k] = 0x100;
 
             if (c->unk6 == 0x2AA) {
                 c->state = 5;
                 c->unk6 = 0x14;
-                c->unk14 = k;
+                c->list[6] = k;
             } else {
                 c->state = 6;
                 c->unk6 = 0x23;
-                c->unk14 = (k == 3) ? 3 : 1;
+                c->list[6] = (k == 3) ? 3 : 1;
             }
         }
         break;
     case 5:
         if (--c->unk6 < 0) {
-            c->state = (c->unk14 == 3) ? 1 : 3;
+            c->state = (c->list[6] == 3) ? 1 : 3;
             c->unk6 = 0x1000;
-            c->step = 0x199;
+            c->list[5] = 0x199;
             Sound_PlaySEAt_80087AF8(0xAD, obj);
         }
         break;
@@ -1679,24 +1379,24 @@ s32 Mechanism_ExtendPairUpdate_8013F8FC(Ctrl *c) {
         break;
     }
 
-    GreatWall_ExtendPairHit_8013FC68(c->unk6, (PosXYZ *)&D_800B4E24_roomModels[c->arr[1]].posX, -1, c->arr[3]);
-    GreatWall_ExtendPairHit_8013FC68(c->unk6, (PosXYZ *)&D_800B4E24_roomModels[c->arr[2]].posX, 1, c->arr[4]);
+    GreatWall_ExtendPairHit_8013FC68(c->unk6, (Vec3s *)&D_800B4E24_roomModels[c->list[1]].posX, -1, c->list[3]);
+    GreatWall_ExtendPairHit_8013FC68(c->unk6, (Vec3s *)&D_800B4E24_roomModels[c->list[2]].posX, 1, c->list[4]);
     v.vy = 0x1000;
     v.vx = 0x1000;
-    v.vz = c->arr[3];
-    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->arr[1]].rotOrMtx);
-    v.vz = c->arr[4];
-    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->arr[2]].rotOrMtx);
+    v.vz = c->list[3];
+    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->list[1]].rotOrMtx);
+    v.vz = c->list[4];
+    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->list[2]].rotOrMtx);
     return 0;
 }
 
 // ---- Great Wall -----------------------------------------------------------
 
-s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, PosXYZ *pos, s32 side, s32 arg3) {
+s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, Vec3s *pos, s32 side, s32 arg3) {
     s32 half;
     s32 zpos;
     s16 ypos;
-    Actor8013 *shape;
+    CollisionShape *shape;
     SVECTOR rot;
 
     if (arg3 != 0x100 && arg0 == 0x1000) {
@@ -1709,14 +1409,15 @@ s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, PosXYZ *pos, s32 side, s32 arg3) 
                 ((zpos - half) - 0x40) < D_800EC2A0_player.posZ && D_800EC2A0_player.posZ < (zpos + half + 0x40)) {
                 rot.vx = rot.vy = 0;
                 rot.vz = side << 12;
-                shape = Collision_AllocShape_80072280(D_800EC2A0_player.posX, ypos, zpos, half);
+                // Called through a cast where the bytes need it: the call leaves four values in a0-a3.
+                shape = ((CollisionShape *(*)(s32, s32, s32, s32))Collision_AllocShape_80072280)(D_800EC2A0_player.posX, ypos, zpos, half);
                 if (shape != 0) {
-                    shape->rot = rot;
+                    shape->dir = rot;
                     shape->x = D_800EC2A0_player.posX;
                     shape->y = D_800EC2A0_player.posY - 0x80;
                     shape->z = D_800EC2A0_player.posZ - (side << 7);
                     shape->radius = 0x80;
-                    shape->unk24 = 1;
+                    shape->attack = 1;
                     shape->flags = 0x202;
                     Collision_Set_80071EA4(6, shape, 0);
                     return 0;
@@ -1731,18 +1432,21 @@ s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, PosXYZ *pos, s32 side, s32 arg3) 
 // ---- Mechanisms -----------------------------------------------------------
 
 // Not in any handler table or call: when the spawn entry in its +0xC field (watchEntry) reaches state 1 it sets its object's flags 0x8000, sets its own state to 2 and calls Pad_Vibrate, and if the object has a model hides it, spawns Effect_Break_8006AAC0(variant 1) debris and calls Camera_Shake(0). Mechanism_BreakOnTriggerUpdate_801412C4 is the same break except that it reads the watched entry from +8, sets state 1 and shakes the camera even without a model.
-s32 Mechanism_BreakOnTriggerAltUpdate_8013FDC8(Actor *a) {
+// Mechanism fields as Mechanism_BreakOnTriggerAltUpdate_8013FDC8 uses them:
+//   state: 0 until the watched entry reaches state 1, then 2 (the Mechanism.state slot of the twin Mechanism_BreakOnTriggerUpdate)
+//   unkC (watchEntry): spawn entry whose state 1 breaks this object
+s32 Mechanism_BreakOnTriggerAltUpdate_8013FDC8(Mechanism *a) {
     RoomObj *obj;
     Mechanism *entry;
     s16 model;
 
     if (a->state == 0) {
-        entry = D_800EC410_game.mechanisms + a->watchEntry;
+        entry = D_800EC410_game.mechanisms + a->unkC;
         if (entry->state == 1) {
             obj = &D_800EC410_game.roomObjs[a->roomObj];
             obj->flags |= 0x8000;
             a->state = 2;
-            ((void (*)(s32, s32, s32, Actor *))Pad_Vibrate_8001418C)(0, 1, 3, a);
+            ((void (*)(s32, s32, s32, Mechanism *))Pad_Vibrate_8001418C)(0, 1, 3, a);
             model = obj->model;
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0;
@@ -1755,17 +1459,23 @@ s32 Mechanism_BreakOnTriggerAltUpdate_8013FDC8(Actor *a) {
     return 0;
 }
 
-int Mechanism_LowerOnCountInit_8013FEA4(Task *task)
+// Mechanism fields as Mechanism_LowerOnCountInit_8013FEA4 uses them:
+//   unk6 (counter)
+//   unk8 (steps): the run ends when the box's unk32 step counter reaches steps * 2 + 1
+//   unkA (watchEntry): spawn entry whose count is compared with threshold
+//   unkC (threshold): count that starts the lowering
+//   unk14: non-zero starts it in state 2 (already lowered); room 0x2C's entry 3 is type 10, so Mechanism_SaveState_8005B150 saves it on exit and Mechanisms_RestoreStates_8005AF6C writes 1 here on re-entry before this init (seen in PCSX-Redux, in-game tests round 14)
+int Mechanism_LowerOnCountInit_8013FEA4(Mechanism *task)
 {
     RoomObj *object = &D_800EC410_game.roomObjs[task->roomObj];
     Mechanism *entry;
 
-    if (task->field14 == 0) {
-        entry = &D_800EC410_game.mechanisms[task->watchEntry];
-        if (entry->unk16 < task->threshold) {
+    if (task->unk14 == 0) {
+        entry = &D_800EC410_game.mechanisms[task->unkA];
+        if (entry->unk16 < task->unkC) {
             object->flags = (object->flags & 0xFFF0) | 1;
             task->state = 0;
-            task->counter = 0;
+            task->unk6 = 0;
         } else {
             task->state = 2;
         }
@@ -1776,7 +1486,12 @@ int Mechanism_LowerOnCountInit_8013FEA4(Task *task)
     return 0;
 }
 
-s32 Mechanism_LowerOnCountUpdate_8013FF40(Arg *self) {
+// Mechanism fields as Mechanism_LowerOnCountUpdate_8013FF40 uses them:
+//   unk8 (steps): run ends when the box's unk32 step counter reaches steps * 2 + 1
+//   unkA (watchEntry): spawn entry whose count is compared with threshold
+//   unkC (threshold): count that starts the lowering (at the end of a capture)
+//   unkE (eventCam): event camera number + 1 (0 = none)
+s32 Mechanism_LowerOnCountUpdate_8013FF40(Mechanism *self) {
     RoomObj *obj;
     Mechanism *counter;
     s16 camId;
@@ -1785,8 +1500,8 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Arg *self) {
 
     switch (self->state) {
     case 0:
-        counter = D_800EC410_game.mechanisms + self->watchEntry;
-        if ((counter->unk16 >= self->threshold) && (D_800EC410_game.playerMode == 8)) {
+        counter = D_800EC410_game.mechanisms + self->unkA;
+        if ((counter->unk16 >= self->unkC) && (D_800EC410_game.playerMode == 8)) {
             self->state = 1;
         }
         break;
@@ -1795,7 +1510,7 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Arg *self) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             self->state = 2;
             Sound_PlaySE_800878D0(0x9C, obj);
-            camId = self->eventCam;
+            camId = self->unkE;
             if (camId > 0) {
                 EventCam_Start_8004D3BC(camId - 1);
                 D_800EC410_game.freezeFlags = 7;
@@ -1803,7 +1518,7 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Arg *self) {
         }
         break;
     case 2:
-        if (obj->unk32 >= ((self->steps * 2) + 1)) {
+        if (obj->unk32 >= ((self->unk8 * 2) + 1)) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 3;
         }
@@ -1813,13 +1528,21 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Arg *self) {
     return 0;
 }
 
-s32 Mechanism_RaiseTiltInit_801400A4(Unk801400A4 *self) {
+// Mechanism fields as Mechanism_RaiseTiltInit_801400A4 uses them:
+//   unk6 (angle): tilt, 0 .. 0x4AA; the z rotation is angle * angleScale
+s32 Mechanism_RaiseTiltInit_801400A4(Mechanism *self) {
     self->state = 4;
-    self->angle = 0;
+    self->unk6 = 0;
     return 0;
 }
 
-s32 Mechanism_RaiseTiltUpdate_801400B8(Ent *self) {
+// Mechanism fields as Mechanism_RaiseTiltUpdate_801400B8 and GreatWall_RaiseTiltApply_8014019C use them:
+//   unk6 (angle): tilt, 0 .. 0x4AA; z rotation = angle * angleScale (not a position)
+//   unk8 (angleScale): multiplier: rot.z = angle * angleScale
+//   unkA (velUp)
+//   unkC (model): room model it rotates (D_800B4E24_roomModels index)
+//   unkE (velDown)
+s32 Mechanism_RaiseTiltUpdate_801400B8(Mechanism *self) {
     u8 *obj;
     s16 st;
 
@@ -1831,16 +1554,16 @@ s32 Mechanism_RaiseTiltUpdate_801400B8(Ent *self) {
             goto end;
         }
 
-        self->angle += self->velUp;
-        if (self->angle >= 0x4AB) {
-            self->angle = 0x4AA;
+        self->unk6 += self->unkA;
+        if (self->unk6 >= 0x4AB) {
+            self->unk6 = 0x4AA;
             self->state = 2;
             ((void (*)(s32, void *, s32))Sound_PlaySEAt_80087AF8)(0xB1, obj, 2);
         }
     } else {
-        self->angle -= self->velDown;
-        if (self->angle < 0) {
-            self->angle = 0;
+        self->unk6 -= self->unkE;
+        if (self->unk6 < 0) {
+            self->unk6 = 0;
             self->state = 4;
         }
     }
@@ -1852,14 +1575,14 @@ end:
 
 // ---- Great Wall -----------------------------------------------------------
 
-s32 GreatWall_RaiseTiltApply_8014019C(Ent *self) {
-    Unk8014019C_Vec rot;
+s32 GreatWall_RaiseTiltApply_8014019C(Mechanism *self) {
+    Vec3s rot;
 
-    if ((D_800B4E24_roomModels[self->model].model->flags & 0xF) == 3) {
+    if ((D_800B4E24_roomModels[self->unkC].model->flags & 0xF) == 3) {
         rot.y = 0;
         rot.x = 0;
-        rot.z = self->angle * self->angleScale;
-        RotMatrixZYX((SVECTOR *)&rot, (MATRIX *)D_800B4E24_roomModels[self->model].rotOrMtx);
+        rot.z = self->unk6 * self->unk8;
+        RotMatrixZYX((SVECTOR *)&rot, (MATRIX *)D_800B4E24_roomModels[self->unkC].rotOrMtx);
         return 0;
     }
 
@@ -1868,7 +1591,13 @@ s32 GreatWall_RaiseTiltApply_8014019C(Ent *self) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-int Mechanism_CountGrowInit_80140224(CountGrowInitTask *task)
+// Mechanism fields as Mechanism_CountGrowInit_80140224 uses them:
+//   unk6 (holdTimer): hold countdown (state 1), zeroed at init
+//   unk8 (watchEntry): spawn entry whose count drives the growth
+//   unkA (threshold): count at which the scale stops and holds (the scale is clamped to it); Init also writes it into the watched entry's unk6, the slot Mechanism_TouchTurnerUpdate_80090ADC uses as its turn cap (turnMax); in room 0x2B the watched entries 6/7 are the TouchTurners, and entry 6's turn drives CountGrow 8 (seen in PCSX-Redux, in-game tests round 14)
+//   unk12 (scale): current scale value passed to GreatWall_CountGrowApply
+//   unk14 (loopSE): Sound_PlayLooped handle for SE 0x7F, -1 = none
+int Mechanism_CountGrowInit_80140224(Mechanism *task)
 {
     RoomObj *object = &D_800EC410_game.roomObjs[task->roomObj];
     short x;
@@ -1878,9 +1607,9 @@ int Mechanism_CountGrowInit_80140224(CountGrowInitTask *task)
 
     object->flags = (object->flags & 0xFFF0) | 1;
     task->state = 0;
-    task->holdTimer = 0;
-    task->scale = 0;
-    task->loopSE = -1;
+    task->unk6 = 0;
+    task->unk12 = 0;
+    task->unk14 = -1;
     x = object->sizeX;
     y = object->sizeY;
     z = object->sizeZ;
@@ -1888,15 +1617,24 @@ int Mechanism_CountGrowInit_80140224(CountGrowInitTask *task)
     object->unk34 = y;
     object->unk36 = z;
 
-    if (task->watchEntry >= 0) {
-        entry = &D_800EC410_game.mechanisms[task->watchEntry];
-        entry->unk6 = task->threshold;
+    if (task->unk8 >= 0) {
+        entry = &D_800EC410_game.mechanisms[task->unk8];
+        entry->unk6 = task->unkA;
     }
 
     return 0;
 }
 
-s32 Mechanism_CountGrowUpdate_801402C0(Ctl *self) {
+// Mechanism fields as Mechanism_CountGrowUpdate_801402C0 and GreatWall_CountGrowApply_801404B0 use them:
+//   unk6 (holdTimer): frames left at full size (state 1); state 2 when < 0
+//   unk8 (watchEntry): spawn entry whose count drives the growth (< 0 = none, count 0)
+//   unkA (threshold): count at which the scale stops (clamped to it) and holds; Init writes it into the watched entry's unk6
+//   unkC (holdFrames): frames the full size is held
+//   unkE (decayStep): amount scale drops per frame in state 2
+//   unk10 (axis): 0 = x, 1 = z, else y (GreatWall_CountGrowApply)
+//   unk12 (scale): current scale (follows the count, clamped to threshold), x/0x1000 in GreatWall_CountGrowApply
+//   unk14 (loopSE): Sound_PlayLooped handle for SE 0x7F, -1 = none
+s32 Mechanism_CountGrowUpdate_801402C0(Mechanism *self) {
     RoomObj *obj;
     Mechanism *counter;
     s32 count;
@@ -1905,63 +1643,63 @@ s32 Mechanism_CountGrowUpdate_801402C0(Ctl *self) {
     count = 0;
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
-    if (self->watchEntry >= 0) {
-        counter = &D_800EC410_game.mechanisms[self->watchEntry];
+    if (self->unk8 >= 0) {
+        counter = &D_800EC410_game.mechanisms[self->unk8];
         count = counter->unk16;
     }
 
     switch (self->state) {
     case 0:
-        prev = self->scale;
+        prev = self->unk12;
 
-        if (count < self->scale) {
+        if (count < self->unk12) {
             self->state = 2;
-            self->scale = prev - self->decayStep;
+            self->unk12 = prev - self->unkE;
         } else {
-            self->scale = count;
+            self->unk12 = count;
 
-            if (count >= self->threshold) {
-                self->scale = self->threshold;
+            if (count >= self->unkA) {
+                self->unk12 = self->unkA;
                 self->state = 1;
-                self->holdTimer = self->holdFrames;
+                self->unk6 = self->unkC;
             }
         }
         break;
     case 1:
-        self->holdTimer = self->holdTimer - 1;
-        if (self->holdTimer < 0) {
+        self->unk6 = self->unk6 - 1;
+        if (self->unk6 < 0) {
             self->state = 2;
         }
         break;
     case 2:
-        self->scale = self->scale - self->decayStep;
-        if (self->scale < count) {
-            self->scale = count;
+        self->unk12 = self->unk12 - self->unkE;
+        if (self->unk12 < count) {
+            self->unk12 = count;
 
-            if (count >= self->threshold) {
-                self->scale = self->threshold;
+            if (count >= self->unkA) {
+                self->unk12 = self->unkA;
                 self->state = 1;
-                self->holdTimer = self->holdFrames;
+                self->unk6 = self->unkC;
             } else {
                 self->state = 0;
             }
-        } else if (self->scale < 0) {
-            self->scale = 0;
+        } else if (self->unk12 < 0) {
+            self->unk12 = 0;
             self->state = 0;
         }
         break;
     }
 
-    if (self->scale != 0) {
-        if (self->loopSE < 0) {
-            self->loopSE = Sound_PlayLooped_800879B8(1, 0x7F);
+    if (self->unk12 != 0) {
+        if (self->unk14 < 0) {
+            self->unk14 = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, self->loopSE, 0x1000, obj);
+            Sound_SetSEPosVolume_80087C0C(0x7F, self->unk14, 0x1000, obj);
         }
     } else {
-        if (self->loopSE >= 0) {
-            Sound_StopSE_80088144(0x7F, self->loopSE);
-            self->loopSE = -1;
+        if (self->unk14 >= 0) {
+            Sound_StopSE_80088144(0x7F, self->unk14);
+            self->unk14 = -1;
         }
     }
 
@@ -1972,29 +1710,29 @@ s32 Mechanism_CountGrowUpdate_801402C0(Ctl *self) {
 // ---- Great Wall -----------------------------------------------------------
 
 // RoomObj (now RoomObj): sizeX = 0x06 RoomObj.sizeX; sizeY = 0x08 RoomObj.sizeY; sizeZ = 0x0A RoomObj.sizeZ; model = 0x0E RoomObj.model
-s32 GreatWall_CountGrowApply_801404B0(RoomObj *obj, Ctl *ctl) {
-    Scale scale;
+s32 GreatWall_CountGrowApply_801404B0(RoomObj *obj, Mechanism *ctl) {
+    Vec3s scale;
     s32 val;
     s16 temp;
 
-    temp = ctl->axis;
+    temp = ctl->unk10;
     if (temp == 0) {
-        val = (obj->unk32 * ctl->scale) / 0x1000;
+        val = (obj->unk32 * ctl->unk12) / 0x1000;
         obj->sizeX = val;
-        scale.x = ctl->scale;
+        scale.x = ctl->unk12;
         scale.z = 0x1000;
         scale.y = 0x1000;
     } else if (temp == 1) {
         scale.y = 0x1000;
         scale.x = 0x1000;
-        scale.z = ctl->scale;
-        val = (obj->unk36 * ctl->scale) / 0x1000;
+        scale.z = ctl->unk12;
+        val = (obj->unk36 * ctl->unk12) / 0x1000;
         obj->sizeZ = val;
     } else {
         scale.z = 0x1000;
         scale.x = 0x1000;
-        scale.y = ctl->scale;
-        val = (obj->unk34 * ctl->scale) / 0x1000;
+        scale.y = ctl->unk12;
+        val = (obj->unk34 * ctl->unk12) / 0x1000;
         obj->sizeY = val;
     }
 
@@ -2098,22 +1836,30 @@ s32 Mechanism_SinkRiseUpdate_8014066C(Mechanism *se) {
     return 0;
 }
 
-s32 Mechanism_RevealSeqInit_8014087C(RevealSeqInitArg *self) {
+// Mechanism fields as Mechanism_RevealSeqInit_8014087C uses them:
+//   unk6 (timer): frame counter of the sequence
+//   unkA (duration): length of the sequence in 2-frame units
+//   unkC (objIds01): room objects 0 (high byte) and 1 (low byte) to reveal, 0xFF = none
+//   unkE (objIds23): room objects 2 and 3 to reveal, 0xFF = none
+//   unk10 (objIds45): room objects 4 and 5 to reveal, 0xFF = none
+//   unk12 (objIds67): room objects 6 and 7 to reveal, 0xFF = none
+//   unk14 (interval): reveal interval in 2-frame units (duration / object count); the first reveal comes half an interval in
+s32 Mechanism_RevealSeqInit_8014087C(Mechanism *self) {
     s16 ids[8];
     s16 i;
     s16 count;
     s16 idx;
     s16 model;
-    RevealSeqInitEnt *e;
+    RoomObj *e;
 
-    ids[0] = self->objIds01 >> 8;
-    ids[1] = self->objIds01 & 0xFF;
-    ids[2] = self->objIds23 >> 8;
-    ids[3] = self->objIds23 & 0xFF;
-    ids[4] = self->objIds45 >> 8;
-    ids[5] = self->objIds45 & 0xFF;
-    ids[6] = self->objIds67 >> 8;
-    ids[7] = self->objIds67 & 0xFF;
+    ids[0] = (u16)self->unkC >> 8;
+    ids[1] = (u16)self->unkC & 0xFF;
+    ids[2] = (u16)self->unkE >> 8;
+    ids[3] = (u16)self->unkE & 0xFF;
+    ids[4] = (u16)self->unk10 >> 8;
+    ids[5] = (u16)self->unk10 & 0xFF;
+    ids[6] = (u16)self->unk12 >> 8;
+    ids[7] = (u16)self->unk12 & 0xFF;
 
     i = 0;
     count = 0;
@@ -2124,15 +1870,15 @@ s32 Mechanism_RevealSeqInit_8014087C(RevealSeqInitArg *self) {
             e = D_800F4410_gameHi.roomObjs + idx;
             count++;
             e->flags = (e->flags & 0xFFF0) | 1;
-            model = e->model + i;
+            model = (u16)e->model + i;
             e->model = model;
             D_800B4E24_roomModels[model].areaMask = 0;
         }
     }
 
     self->state = 0;
-    self->timer = 0;
-    self->interval = self->duration / count;
+    self->unk6 = 0;
+    self->unk14 = self->unkA / count;
     return 0;
 }
 
@@ -2166,15 +1912,23 @@ s32 Mechanism_RevealSeqUpdate_801409C8(Thing *self) {
     return 0;
 }
 
-s32 Mechanism_RotateBarInit_80140B58(RotateBarInitArg *self) {
+// Mechanism fields as Mechanism_RotateBarInit_80140B58 uses them:
+//   unk6 (angle): model rotation, 0 / 0x400 / 0x800, +0x20 per frame while turning
+//   unk8 (dir): direction for RoomModel_RotateByDir (picks the rotation axis/sign)
+//   unkA: non-zero starts it already turned (state 2, angle 0x400); Mechanisms_RestoreStates_8005AF6C writes the saved state into it on re-entry (room 0x2B) (seen in PCSX-Redux, in-game tests round 14)
+//   unkC (boxIds): room objects solid at angle 0 (high byte) and at 0x400 (low byte)
+//   unkE (touchIds1): pair of room objects (high/low byte) whose attack-shape hit (RoomObj.contact) starts the turn 0 -> 0x400
+//   unk10 (touchIds2): pair of room objects whose attack-shape hit starts the turn 0x400 -> 0x800
+//   unk12 (model): room model it turns
+s32 Mechanism_RotateBarInit_80140B58(Mechanism *self) {
     s32 t;
     s32 u;
-    s32 c0 = self->boxIds >> 8;
-    s32 c1 = self->boxIds & 0xFF;
-    s32 e0 = self->touchIds1 >> 8;
-    s32 e1 = self->touchIds1 & 0xFF;
-    s32 g0 = self->touchIds2 >> 8;
-    s32 g1 = self->touchIds2 & 0xFF;
+    s32 c0 = (u16)self->unkC >> 8;
+    s32 c1 = (u16)self->unkC & 0xFF;
+    s32 e0 = (u16)self->unkE >> 8;
+    s32 e1 = (u16)self->unkE & 0xFF;
+    s32 g0 = (u16)self->unk10 >> 8;
+    s32 g1 = (u16)self->unk10 & 0xFF;
     RotateBarInitEntry *e;
 
     if (self->unkA == 0) {
@@ -2215,7 +1969,7 @@ s32 Mechanism_RotateBarInit_80140B58(RotateBarInitArg *self) {
             e->unk18 |= 0x8000;
         }
 
-        self->angle = 0;
+        self->unk6 = 0;
     } else {
         self->state = 2;
         t = c0;
@@ -2254,22 +2008,29 @@ s32 Mechanism_RotateBarInit_80140B58(RotateBarInitArg *self) {
             e->unk18 = (e->unk18 & 0xFFF0) | 1;
         }
 
-        self->angle = 0x400;
-        RoomModel_RotateByDir_80091CE4(self->dir, self->model, 0x400);
+        self->unk6 = 0x400;
+        RoomModel_RotateByDir_80091CE4(self->unk8, self->unk12, 0x400);
     }
 
     return 0;
 }
 
-s32 Mechanism_RotateBarUpdate_80140EB0(RotateBarUpdateCtrl *ctrl) {
+// Mechanism fields as Mechanism_RotateBarUpdate_80140EB0 uses them:
+//   unk6 (angle): model rotation, 0 / 0x400 / 0x800, +0x20 per frame while turning
+//   unk8 (dir): direction for RoomModel_RotateByDir (picks the rotation axis/sign)
+//   unkC (boxIds): room objects solid at angle 0 (high byte) and at 0x400 (low byte)
+//   unkE (touchIds1): pair of room objects (high/low byte) whose attack-shape hit (RoomObj.contact) starts the turn 0 -> 0x400
+//   unk10 (touchIds2): pair of room objects whose attack-shape hit starts the turn 0x400 -> 0x800
+//   unk12 (model): room model it turns
+s32 Mechanism_RotateBarUpdate_80140EB0(Mechanism *ctrl) {
     RoomObj *a;
     RoomObj *b;
-    s32 c0 = ctrl->boxIds >> 8;
-    s32 c1 = ctrl->boxIds & 0xFF;
-    s32 e0 = ctrl->touchIds1 >> 8;
-    s32 e1 = ctrl->touchIds1 & 0xFF;
-    s32 g0 = ctrl->touchIds2 >> 8;
-    s32 g1 = ctrl->touchIds2 & 0xFF;
+    s32 c0 = (u16)ctrl->unkC >> 8;
+    s32 c1 = (u16)ctrl->unkC & 0xFF;
+    s32 e0 = (u16)ctrl->unkE >> 8;
+    s32 e1 = (u16)ctrl->unkE & 0xFF;
+    s32 g0 = (u16)ctrl->unk10 >> 8;
+    s32 g1 = (u16)ctrl->unk10 & 0xFF;
 
     switch (ctrl->state) {
     case 0:
@@ -2281,7 +2042,7 @@ s32 Mechanism_RotateBarUpdate_80140EB0(RotateBarUpdateCtrl *ctrl) {
             b->flags |= 0x8000;
             a = &D_800EC410_game.roomObjs[c0];
             a->flags |= 0x8000;
-            ctrl->angle = 0;
+            ctrl->unk6 = 0;
 
             if (a->contact >= 0) {
                 Sound_PlaySEAt_80087AF8(0xB4, a);
@@ -2291,9 +2052,9 @@ s32 Mechanism_RotateBarUpdate_80140EB0(RotateBarUpdateCtrl *ctrl) {
         }
         break;
     case 1:
-        RoomModel_RotateByDir_80091CE4(ctrl->dir, ctrl->model, ctrl->angle);
-        ctrl->angle += 0x20;
-        if (ctrl->angle > 0x400) {
+        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk12, ctrl->unk6);
+        ctrl->unk6 += 0x20;
+        if (ctrl->unk6 > 0x400) {
             ctrl->state = 2;
             a = &D_800EC410_game.roomObjs[g0];
             a->flags &= 0x7FFF;
@@ -2312,7 +2073,7 @@ s32 Mechanism_RotateBarUpdate_80140EB0(RotateBarUpdateCtrl *ctrl) {
             b->flags |= 0x8000;
             a = &D_800EC410_game.roomObjs[c1];
             a->flags |= 0x8000;
-            ctrl->angle = 0x400;
+            ctrl->unk6 = 0x400;
 
             if (a->contact >= 0) {
                 Sound_PlaySEAt_80087AF8(0xB4, a);
@@ -2322,9 +2083,9 @@ s32 Mechanism_RotateBarUpdate_80140EB0(RotateBarUpdateCtrl *ctrl) {
         }
         break;
     case 3:
-        RoomModel_RotateByDir_80091CE4(ctrl->dir, ctrl->model, ctrl->angle);
-        ctrl->angle += 0x20;
-        if (ctrl->angle > 0x800) {
+        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk12, ctrl->unk6);
+        ctrl->unk6 += 0x20;
+        if (ctrl->unk6 > 0x800) {
             ctrl->state = 0;
             a = &D_800EC410_game.roomObjs[e0];
             a->flags &= 0x7FFF;
@@ -2360,7 +2121,9 @@ s32 Mechanism_BreakOnTriggerInit_80141240(Mechanism *se) {
     return 0;
 }
 
-s32 Mechanism_BreakOnTriggerUpdate_801412C4(BreakOnTriggerUpdateArg0 *self) {
+// Mechanism fields as Mechanism_BreakOnTriggerUpdate_801412C4 uses them:
+//   unk8 (watchEntry): spawn entry whose state 1 breaks this object
+s32 Mechanism_BreakOnTriggerUpdate_801412C4(Mechanism *self) {
     RoomObj *obj;
     Mechanism *trigger;
     s32 trigState;
@@ -2368,7 +2131,7 @@ s32 Mechanism_BreakOnTriggerUpdate_801412C4(BreakOnTriggerUpdateArg0 *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
     if (self->state == 0) {
-        trigger = &D_800EC410_game.mechanisms[self->watchEntry];
+        trigger = &D_800EC410_game.mechanisms[self->unk8];
         trigState = trigger->state;
         if (trigState == 1) {
             Camera_Shake_80048A20(0);
@@ -2407,7 +2170,10 @@ s32 Mechanism_TriggeredMoveUpdate_801413AC(Mechanism *se) {
     return 0;
 }
 
-s32 Mechanism_RiseOnSignalInit_8014146C(RiseOnSignalInitArg *self) {
+// Mechanism fields as Mechanism_RiseOnSignalInit_8014146C uses them:
+//   unk6 (raised): how far above baseY it has risen (y grows down: y = baseY - raised)
+//   unk8 (watchEntry): spawn entry whose state 2 raises it (state 3 at init: already raised)
+s32 Mechanism_RiseOnSignalInit_8014146C(Mechanism *self) {
     RoomObj *obj;
     Mechanism *signal;
 
@@ -2415,7 +2181,7 @@ s32 Mechanism_RiseOnSignalInit_8014146C(RiseOnSignalInitArg *self) {
     obj->baseX = obj->x;
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
-    signal = &D_800EC410_game.mechanisms[self->watchEntry];
+    signal = &D_800EC410_game.mechanisms[self->unk8];
     if (signal->state == 3) {
         self->state = 2;
 
@@ -2426,13 +2192,16 @@ s32 Mechanism_RiseOnSignalInit_8014146C(RiseOnSignalInitArg *self) {
         obj->y -= obj->sizeY;
     } else {
         self->state = 0;
-        self->raised = 0;
+        self->unk6 = 0;
     }
 
     return 0;
 }
 
-s32 Mechanism_RiseOnSignalUpdate_80141538(EntityA *self) {
+// Mechanism fields as Mechanism_RiseOnSignalUpdate_80141538 uses them:
+//   unk6 (raised): how far above baseY it has risen (y grows down: y = baseY - raised)
+//   unk8 (watchEntry): spawn entry whose state 2 raises it (y grows down)
+s32 Mechanism_RiseOnSignalUpdate_80141538(Mechanism *self) {
     RoomObj *obj;
     Mechanism *signal;
     s16 newY;
@@ -2441,21 +2210,21 @@ s32 Mechanism_RiseOnSignalUpdate_80141538(EntityA *self) {
 
     switch (self->state) {
     case 0:
-        signal = &D_800EC410_game.mechanisms[self->watchEntry];
+        signal = &D_800EC410_game.mechanisms[self->unk8];
         if (signal->state == 2) {
             self->state = 1;
-            self->raised = 0;
+            self->unk6 = 0;
         }
         break;
     case 1:
-        self->raised += 0x20;
-        if (obj->sizeY < self->raised) {
-            self->raised = obj->sizeY;
+        self->unk6 += 0x20;
+        if (obj->sizeY < self->unk6) {
+            self->unk6 = obj->sizeY;
             self->state = 2;
             ((void (*)(s32))Sound_PlaySE_800878D0)(0x81);
         }
 
-        newY = obj->baseY - self->raised;
+        newY = obj->baseY - self->unk6;
         obj->y = newY;
 
         if (obj->model >= 0) {
@@ -2469,66 +2238,14 @@ s32 Mechanism_RiseOnSignalUpdate_80141538(EntityA *self) {
     return 0;
 }
 
-s32 Mechanism_SegmentLiftUpdate_8014164C(SegmentLiftUpdateObj *self) {
-    RoomObj *obj;
-    s16 idx;
-
-    idx = self->index;
-    obj = &D_800EC410_game.roomObjs[idx];
-
-    switch (self->state) {
-    case 0:
-        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (self->riderLatch == 0)) {
-            obj->flags = (obj->flags & 0xFFF0) | 2;
-            self->riderLatch = 1;
-            self->state = 1;
-            self->unk12 = obj->x;
-            self->unk14 = obj->y;
-            self->unk16 = obj->z;
-            self->loopSE = Sound_PlayLooped_800879B8(1, 0xB5);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (self->riderLatch != 0)) {
-            self->riderLatch = 0;
-        }
-        break;
-    case 1:
-        if (obj->unk32 >= ((self->steps * 2) + 1)) {
-            obj->flags = (obj->flags & 0xFFF0) | 1;
-            self->state = 2;
-            Sound_StopSE_80088144(0xB5, self->loopSE);
-            self->riderLatch = (D_800EC2F8_playerFloorObj == self->index);
-        } else {
-            Sound_SetSEPosVolume_80087C0C(0xB5, self->loopSE, 0x1000, obj);
-        }
-        break;
-    case 2:
-        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (self->riderLatch == 0)) {
-            obj->flags = (obj->flags & 0xFFF0) | 2;
-            self->state = 3;
-            self->riderLatch = 1;
-            self->unk12 = obj->x;
-            self->unk14 = obj->y;
-            self->unk16 = obj->z;
-            self->loopSE = Sound_PlayLooped_800879B8(1, 0xB5);
-        } else if ((D_800EC2F8_playerFloorObj < 0) && (self->riderLatch != 0)) {
-            self->riderLatch = 0;
-        }
-        break;
-    case 3:
-        if (obj->unk32 == 1) {
-            obj->flags = (obj->flags & 0xFFF0) | 1;
-            self->state = 0;
-            Sound_StopSE_80088144(0xB5, self->loopSE);
-            self->riderLatch = (D_800EC2F8_playerFloorObj == self->index);
-        } else {
-            Sound_SetSEPosVolume_80087C0C(0xB5, self->loopSE, 0x1000, obj);
-        }
-        break;
-    }
-
-    return 0;
-}
-
-s32 Mechanism_StepPlatformUpdate_80141874(StepPlatformUpdateArg *self) {
+// Mechanism fields as Mechanism_SegmentLiftUpdate_8014164C uses them:
+//   unk6 (riderLatch): set 1 when a run starts; a run starts only while 0; cleared when the player floorObj < 0; at the end of a run = whether the player stands on it
+//   unk8 (loopSE): Sound_PlayLooped handle for SE 0xB5
+//   unkC (steps): run ends when the box's unk32 step counter reaches steps * 2 + 1
+//   unk12: the box's x when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
+//   unk14: the box's y when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
+//   unk16: the box's z when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
+s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
     RoomObj *obj;
     s16 idx;
 
@@ -2537,9 +2254,74 @@ s32 Mechanism_StepPlatformUpdate_80141874(StepPlatformUpdateArg *self) {
 
     switch (self->state) {
     case 0:
-        if ((D_800EC2F8_playerFloorObj == idx) && (self->riderLatch == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (self->unk6 == 0)) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            self->riderLatch = 1;
+            self->unk6 = 1;
+            self->state = 1;
+            self->unk12 = obj->x;
+            self->unk14 = obj->y;
+            self->unk16 = obj->z;
+            self->unk8 = Sound_PlayLooped_800879B8(1, 0xB5);
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (self->unk6 != 0)) {
+            self->unk6 = 0;
+        }
+        break;
+    case 1:
+        if (obj->unk32 >= ((self->unkC * 2) + 1)) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            self->state = 2;
+            Sound_StopSE_80088144(0xB5, self->unk8);
+            self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
+        } else {
+            Sound_SetSEPosVolume_80087C0C(0xB5, self->unk8, 0x1000, obj);
+        }
+        break;
+    case 2:
+        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (self->unk6 == 0)) {
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            self->state = 3;
+            self->unk6 = 1;
+            self->unk12 = obj->x;
+            self->unk14 = obj->y;
+            self->unk16 = obj->z;
+            self->unk8 = Sound_PlayLooped_800879B8(1, 0xB5);
+        } else if ((D_800EC2F8_playerFloorObj < 0) && (self->unk6 != 0)) {
+            self->unk6 = 0;
+        }
+        break;
+    case 3:
+        if (obj->unk32 == 1) {
+            obj->flags = (obj->flags & 0xFFF0) | 1;
+            self->state = 0;
+            Sound_StopSE_80088144(0xB5, self->unk8);
+            self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
+        } else {
+            Sound_SetSEPosVolume_80087C0C(0xB5, self->unk8, 0x1000, obj);
+        }
+        break;
+    }
+
+    return 0;
+}
+
+// Mechanism fields as Mechanism_StepPlatformUpdate_80141874 uses them:
+//   unk6 (riderLatch): set 1 when a run starts; a run starts only while 0; cleared when the player floorObj < 0; at the end of a run = whether the player stands on it
+//   unkC (steps): run ends when the box's unk32 step counter reaches steps * 2 + 1
+//   unk12: the box's x when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
+//   unk14: the box's y when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
+//   unk16: the box's z when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
+s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
+    RoomObj *obj;
+    s16 idx;
+
+    idx = self->roomObj;
+    obj = &D_800EC410_game.roomObjs[idx];
+
+    switch (self->state) {
+    case 0:
+        if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
+            obj->flags = (obj->flags & 0xFFF0) | 2;
+            self->unk6 = 1;
             self->state = 1;
             self->unk12 = obj->x;
             self->unk14 = obj->y;
@@ -2548,8 +2330,8 @@ s32 Mechanism_StepPlatformUpdate_80141874(StepPlatformUpdateArg *self) {
             break;
         }
 
-        if ((D_800EC2F8_playerFloorObj < 0) && (self->riderLatch != 0)) {
-            self->riderLatch = 0;
+        if ((D_800EC2F8_playerFloorObj < 0) && (self->unk6 != 0)) {
+            self->unk6 = 0;
         }
         break;
     case 1:
@@ -2557,7 +2339,7 @@ s32 Mechanism_StepPlatformUpdate_80141874(StepPlatformUpdateArg *self) {
             Sound_PlaySEAt_80087AF8(0x9C, obj);
         }
 
-        if (obj->unk32 >= ((self->steps * 2) + 1)) {
+        if (obj->unk32 >= ((self->unkC * 2) + 1)) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 2;
             // shares case 3's latch update; a copy here compiles differently -- needed for the byte match
@@ -2565,18 +2347,18 @@ s32 Mechanism_StepPlatformUpdate_80141874(StepPlatformUpdateArg *self) {
         }
         break;
     case 2:
-        if ((D_800EC2F8_playerFloorObj == idx) && (self->riderLatch == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             self->state = 3;
-            self->riderLatch = 1;
+            self->unk6 = 1;
             self->unk12 = obj->x;
             self->unk14 = obj->y;
             self->unk16 = obj->z;
             break;
         }
 
-        if ((D_800EC2F8_playerFloorObj < 0) && (self->riderLatch != 0)) {
-            self->riderLatch = 0;
+        if ((D_800EC2F8_playerFloorObj < 0) && (self->unk6 != 0)) {
+            self->unk6 = 0;
         }
         break;
     case 3:
@@ -2589,7 +2371,7 @@ s32 Mechanism_StepPlatformUpdate_80141874(StepPlatformUpdateArg *self) {
             self->state = 0;
             Sound_PlaySEAt_80087AF8(0x9C, obj);
 block_24:
-            self->riderLatch = (D_800EC2F8_playerFloorObj == self->roomObj);
+            self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
         }
         break;
     }

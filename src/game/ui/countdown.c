@@ -6,6 +6,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"
+#include "gpuwords.h"
 
 // The banner D_800E0880_countdown.
 typedef struct CountdownBanner {
@@ -22,23 +23,6 @@ typedef struct CountdownBanner {
 
 // An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length;
 // read and written as libgpu.h's P_TAG.
-
-// A POLY_FT4 as words.
-typedef struct Poly {
-    u32 addr : 24;
-    u32 len : 8;
-    u32 rgbc;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad1E;
-    u32 xy3;
-    u16 uv3;
-    u16 pad26;
-} Poly;
 
 extern u8 D_800B2972_coinRiseTimer;
 extern CountdownBanner D_800E0880_countdown;
@@ -75,9 +59,13 @@ void Countdown_SetCoin_80098478(void) {
     D_800E0880_countdown.tpage = 0x1B;
 }
 
+// A POLY_FT4 as words.
+// PolyFT4Words fields as Countdown_Draw_800984C8 uses them:
+//   +0x0 (addr)
+//   +0x3 (len)
 void Countdown_Draw_800984C8(void) {
     CountdownBanner *f;
-    Poly *p;
+    PolyFT4Words *p;
     P_TAG *ot;
     s32 flag;
     s32 n;
@@ -140,8 +128,8 @@ void Countdown_Draw_800984C8(void) {
             col = 0xC4;
         }
 
-        p->len = 9;
-        p->rgbc = (col << 16) | (col << 8) | col | 0x2E000000;
+        p->tag.len = 9;
+        p->c0 = (col << 16) | (col << 8) | col | 0x2E000000;
         x = 0xC0 - w / 2;
         y = 0x80 - h / 2;
         p->xy0 = (y << 16) | (x & 0xFFFF);
@@ -153,7 +141,7 @@ void Countdown_Draw_800984C8(void) {
         p->uv2 = D_800E0880_countdown.u | ((D_800E0880_countdown.v + D_800E0880_countdown.h) << 8);
         p->uv3 = ((D_800E0880_countdown.v + D_800E0880_countdown.h) << 8) | (D_800E0880_countdown.u + D_800E0880_countdown.w);
         sz >>= 1;
-        p->addr = ot->addr;
+        p->tag.addr = ot->addr;
         ot->addr = (u32)p;
         p++;
 

@@ -13,49 +13,9 @@
 #include "ctx.h"
 #include "game.h"
 #include "roommodel.h"
-
-// An ordering table entry.
-typedef struct {
-    u32 addr:24;
-    u32 len:8;
-} OtTag;
-
-// A POLY_FT4 packet.
-typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
-
-// A ring effect as Effect_DrawRing_8006FA70 reads it (RingEffect's draw fields and its matrix).
-typedef struct {
-    s16 x, y, z;
-    s16 pad6;
-    s16 r1Z;                            // 0x08 local z of every r1-radius vertex (r2 vertices get z 0)
-    s16 cx;
-    s16 cy;
-    u8 n;
-    u8 padF;
-    s16 r1;
-    s16 r2;
-    s16 angle;
-    u16 clut;
-    u8 u0;
-    u8 v0;
-    u8 du;
-    u8 dv;
-    u32 color;
-    MATRIX m;
-} RingShape;
+#include "collision.h"
+#include "debris.h"
+#include "effect.h"
 
 // Effect_DrawRing_8006FA70's scratchpad work area.
 typedef struct {
@@ -64,50 +24,6 @@ typedef struct {
     MATRIX m;
     SVECTOR v[2];
 } RingScratch;
-
-// A ring's collision shape (CollisionShape's layout, include/collision.h).
-typedef struct RingCollisionShape {
-    s32 x;                              // 0x00 (CollisionShape.x)
-    s32 y;                              // 0x04 (CollisionShape.y)
-    s32 z;                              // 0x08 (CollisionShape.z)
-    u8 padC[0x20 - 0xC];
-    s16 radius;                         // 0x20 (CollisionShape.radius)
-    s16 height;                         // 0x22 (CollisionShape.height)
-    s16 unk24;
-    s16 flags;                          // 0x26 (CollisionShape.flags)
-    s32 unk28;
-    s32 contact;                        // 0x2C (CollisionShape.contact)
-} RingCollisionShape;
-
-// A ring effect of D_800BAFC0_rings (0x54 bytes).
-typedef struct RingEffect {
-    s16 x;                              // 0x00 ring centre (Effect_DrawRing_8006FA70's x)
-    s16 y;                              // 0x02
-    s16 z;                              // 0x04
-    s16 unk6;
-    s16 r1Z;                            // 0x08 local z of every r1-radius vertex (the r2 vertices get z 0)
-    s16 cx;                             // 0x0A
-    s16 cy;                             // 0x0C
-    u8 n;                               // 0x0E segment count (0x10 from Effect_AllocRing_8006FEDC)
-    u8 padF;
-    s16 r1;                             // 0x10 radius of the cx/cy-offset vertices
-    s16 r2;                             // 0x12 second radius
-    s16 angle;                          // 0x14 rotation passed to RotMatrixZ (* 7 / 8 per frame)
-    s16 unk16;
-    s32 unk18;
-    s32 color;                          // 0x1C FT4 colour word (RingShape.color); colorStep is subtracted from it every frame
-    u8 pad20[0x40 - 0x20];
-    s32 colorStep;                      // 0x40 subtracted from color every frame
-    s16 r1ZStep;                        // 0x44 added to r1Z every frame, * 7 / 8 per frame
-    s16 r1Step;                         // 0x46 added to r1 every frame, * 15 / 16 per frame
-    s16 r2Step;                         // 0x48 added to r2 every frame, * 15 / 16 per frame
-    u8 life;                            // 0x4A frames left, 0 = free slot
-    u8 addShape;                        // 0x4B nonzero: register a type-0x10 collision shape each frame; set 0 once the shape's contact >> 28 is 6 (attack node type)
-    u16 unk4C;
-    u8 delay;                           // 0x4E frames before the ring starts (counts down, ring not updated meanwhile)
-    u8 unk4F;
-    RingCollisionShape *shape;          // 0x50 the type-0x10 collision shape (Collision_AllocShape_80072280)
-} RingEffect;
 
 extern MATRIX D_800E7980_viewMatrix;
 extern u8 D_800B1CB0_ringNext;
@@ -120,18 +36,19 @@ extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern RingCollisionShape *Collision_AllocShape_80072280(void);
+extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, void *, s32);
 
 // Draws a D_800BAFC0_rings ring: n textured quads between a radius-r1 circle centred on (cx, cy) at local z r1Z and a radius-r2 circle centred on the origin at z 0, rotated by angle about Z and by its matrix, at (x, y, z). Called by Effect_UpdateRings_8006FF48 and SpecterLand_Room53Boss_UpdateShockwave_8013D860 (Specter Land room 53).
-void Effect_DrawRing_8006FA70(RingShape *t) {
+// A ring effect as Effect_DrawRing_8006FA70 reads it (RingEffectLocal's draw fields and its matrix).
+void Effect_DrawRing_8006FA70(RingEffect *t) {
     RingScratch *scr = (RingScratch *)0x1F800000;
     s16 cx, cy;
     s32 *oz;
     s32 *sxy;
     s32 a;
     s32 r1, r2;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     OtTag *ot;
     u32 u0, u, nu;
     u32 v;
@@ -143,9 +60,9 @@ void Effect_DrawRing_8006FA70(RingShape *t) {
     Matrix_Identity_8004639C(&scr->m);
     RotMatrixZ(t->angle, &scr->m);
     CompMatrix(&t->m, &scr->m, &scr->m);
-    scr->m.t[0] = t->x;
-    scr->m.t[1] = t->y;
-    scr->m.t[2] = t->z;
+    scr->m.t[0] = t->pos.vx;
+    scr->m.t[1] = t->pos.vy;
+    scr->m.t[2] = t->pos.vz;
     CompMatrix(&D_800E7980_viewMatrix, &scr->m, &scr->m);
     SetRotMatrix(&scr->m);
     SetTransMatrix(&scr->m);
@@ -246,7 +163,7 @@ RingEffect *Effect_AllocRing_8006FEDC(void) {
 void Effect_UpdateRings_8006FF48(void) {
     s32 i;
     RingEffect *p;
-    RingCollisionShape *o;
+    CollisionShape *o;
     s16 d;
     s16 r;
 
@@ -261,7 +178,7 @@ void Effect_UpdateRings_8006FF48(void) {
         }
 
         p->life--;
-        Effect_DrawRing_8006FA70((RingShape *)p);
+        Effect_DrawRing_8006FA70(p);
         p->color -= p->colorStep;
         p->r1Z += p->r1ZStep;
         p->r1 += p->r1Step;
@@ -271,7 +188,7 @@ void Effect_UpdateRings_8006FF48(void) {
         p->r1Step = p->r1Step * 15 / 16;
         p->r2Step = p->r2Step * 15 / 16;
 
-        if (p->shape != 0 && ((u32)p->shape->contact >> 28) == 6) {
+        if (p->shape != 0 && (p->shape->contact >> 28) == 6) {
             p->addShape = 0;
             continue;
         }
@@ -284,43 +201,18 @@ void Effect_UpdateRings_8006FF48(void) {
         d = p->r1 - p->r2;
         r = d < 0 ? -d : d;
         if (r > 0x48) r -= 0x40;
-        o->x = p->x;
-        p->shape->y = p->y;
-        p->shape->z = p->z;
+        o->x = p->pos.vx;
+        p->shape->y = p->pos.vy;
+        p->shape->z = p->pos.vz;
         p->shape->radius = (p->r1 + p->r2) / 2;
         p->shape->height = r;
-        p->shape->unk24 = p->unk4C | 1;
+        p->shape->attack = p->unk4C | 1;
         p->shape->flags = 0x200;
         Collision_Set_80071EA4(0x10, p->shape, 0);
     }
 }
 
 // ---- Spawning rings and chunks -------------------------------------------
-
-// A 3 x s16 vector.
-typedef struct Vec3s16 {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s16;
-
-// A 4 x s16 vector.
-typedef struct Vec4s16 {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 w;
-} Vec4s16;
-
-// A ring effect of D_800BAFC0_rings as Effect_SpawnRingsStep_80070190 copies a template into it (0x54 bytes).
-typedef struct RingCopy {
-    Vec4s16 pos;
-    u8 pad8[0x18];
-    MATRIX m;
-    u8 pad40[0xE];
-    u8 delay;                           // 0x4E start delay base + i*step
-    u8 pad4F[5];
-} RingCopy;
 
 // A chunk of D_800BB500_chunks.
 typedef struct {
@@ -344,30 +236,21 @@ typedef struct {
     s8 drx;                             // 0x1F rot.vx/vy step
 } Chunk;
 
-// The chunk parameters Effect_SpawnChunks_80070310 is given.
-typedef struct {
-    u8 count;                           // 0x00 chunks to spawn
-    u8 spread;                          // 0x01 scale of the random offset of each chunk from pos
-    u8 scaleA;                          // 0x02 one end of the random size range
-    u8 scaleB;                          // 0x03 other end of the random size range
-    u16 clut;                           // 0x04
-    u16 tpage;                          // 0x06
-    s32 uv;                             // 0x08 u, v, du, dv
-} ChunkParams;
-
 extern MATRIX D_800B1C90_rotX90Matrix;
 extern u16 D_800AE9D0_rand1;
 extern Chunk D_800BB500_chunks[32];
 
-extern void Matrix_FromDir_8001486C(Vec4s16 *, MATRIX *);
+extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
 extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 
 // Copies template tmpl n times into the 16-slot D_800BAFC0_rings effect ring (Effect_AllocRing_8006FEDC) at pos, rotated by rot (if 0, by D_800B1C90_rotX90Matrix: rotated 90 deg about X, which lays the ring flat), with start delays base + i*step in +0x4E. Those entries can register type-0x10 collision shapes (Effect_UpdateRings_8006FF48).
-void Effect_SpawnRingsStep_80070190(Vec4s16 *pos, RingCopy *tmpl, s32 n, s32 base, s32 step, Vec4s16 *rot) {
+// SVECTOR fields as Effect_SpawnRingsStep_80070190, Effect_SpawnRings_800702E4 and Effect_SpawnDebris_80071180 use them:
+//   pad (w)
+void Effect_SpawnRingsStep_80070190(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 base, s32 step, SVECTOR *rot) {
     MATRIX local;
     MATRIX *m;
-    RingCopy *p;
+    RingEffect *p;
 
     if (rot != 0) {
         m = &local;
@@ -377,7 +260,7 @@ void Effect_SpawnRingsStep_80070190(Vec4s16 *pos, RingCopy *tmpl, s32 n, s32 bas
     }
     while (n > 0) {
         s32 t;
-        p = (RingCopy *)Effect_AllocRing_8006FEDC();
+        p = Effect_AllocRing_8006FEDC();
         *p = *tmpl;
         t = n - 1;
         p->pos = *pos;
@@ -388,7 +271,7 @@ void Effect_SpawnRingsStep_80070190(Vec4s16 *pos, RingCopy *tmpl, s32 n, s32 bas
 }
 
 // Effect_SpawnRingsStep_80070190 with step 6: spawns n copies of a ring template. Composite effect command 0x32 (Effect_SpawnFrom) and the rest of its 152 call sites in 82 files.
-void Effect_SpawnRings_800702E4(Vec4s16 *a0, RingCopy *a1, s32 a2, s32 a3, Vec4s16 *a4)
+void Effect_SpawnRings_800702E4(SVECTOR *a0, RingEffect *a1, s32 a2, s32 a3, SVECTOR *a4)
 {
     Effect_SpawnRingsStep_80070190(a0, a1, a2, a3, 6, a4);
 }
@@ -678,8 +561,8 @@ void Effect_SpawnZigzag_80070BD0(s32 pos, u8 posIsVector, s32 tmplFlags, s32 sca
 // A debris piece of D_800BB9E0_debris as Effect_SpawnDebris_80071180 fills it.
 typedef struct DebrisInit {
     u8 unk00[0x20];
-    Vec4s16 rot;                        // 0x20
-    Vec4s16 rotVel;                     // 0x28
+    SVECTOR rot;                        // 0x20
+    SVECTOR rotVel;                     // 0x28
     s16 posX;                           // 0x30
     s16 posY;                           // 0x32
     s16 posZ;                           // 0x34
@@ -708,16 +591,13 @@ typedef struct {
     MATRIX mtx;                         // 0x00
     SVECTOR rot;                        // 0x20
     SVECTOR rotVel;                     // 0x28
-    Vec3s16 pos;                        // 0x30
-    Vec3s16 vel;                        // 0x36
+    Vec3s pos;                        // 0x30
+    Vec3s vel;                        // 0x36
     s8 state;                           // 0x3C
     u8 timer;                           // 0x3D
     s16 groundY;                        // 0x3E
     s16 index;                          // 0x40
 } Debris;
-
-// An ordering table's memory, passed to Model_DrawFlags0_80017E7C.
-typedef struct { u8 d[0x4078]; } OtBuffer;
 
 extern u8 D_800B1C58_stripTextures[][8];
 extern u16 D_800AE9D2_rand2;
@@ -731,7 +611,7 @@ extern void Matrix_FromScale_800147F0(void *arg0, void *arg1);
 extern void RotMatrixZYX(SVECTOR *rot, MATRIX *m);
 extern void MulMatrix0(MATRIX *a, MATRIX *b, MATRIX *out);
 extern void RoomModel_Project_8001610C(RoomModel *a, MATRIX *b, MATRIX *c);
-extern void Model_DrawFlags0_80017E7C(OtBuffer *a, MATRIX *b, RoomModel *c);
+extern void Model_DrawFlags0_80017E7C(OtBuf *a, MATRIX *b, RoomModel *c);
 
 void Effect_UpdateZigzags_80070DF4(void) {
     SVECTOR pts[8];
@@ -803,8 +683,8 @@ void Effect_ClearDebris_80071158(void) {
     } while (i >= 0);
 }
 
-void Effect_SpawnDebris_80071180(Vec3s16 *pos, s32 model) {
-    Vec3s16 scale;
+void Effect_SpawnDebris_80071180(Vec3s *pos, s32 model) {
+    Vec3s scale;
     DebrisInit *p;
     s32 groundY;
     s32 i;
@@ -827,11 +707,11 @@ void Effect_SpawnDebris_80071180(Vec3s16 *pos, s32 model) {
         p->groundY = groundY;
         p->index = model;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        p->rotVel.x = (D_800AE9D0_rand1 >> 8) - 0x80;
+        p->rotVel.vx = (D_800AE9D0_rand1 >> 8) - 0x80;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
-        p->rotVel.y = (D_800AE9D2_rand2 >> 8) - 0x80;
+        p->rotVel.vy = (D_800AE9D2_rand2 >> 8) - 0x80;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-        p->rotVel.z = (D_800AE9D0_rand1 >> 8) - 0x80;
+        p->rotVel.vz = (D_800AE9D0_rand1 >> 8) - 0x80;
         p->rot = p->rotVel;
         scale.x = D_800B2140_debrisPieces[i].scaleX;
         scale.y = D_800B2140_debrisPieces[i].scaleY;
@@ -867,7 +747,7 @@ void Effect_UpdateDebris_800713D0(void) {
         MulMatrix0(&m, &d->mtx, &m);
         CompMatrix(&D_800E7980_viewMatrix, &m, &m);
         RoomModel_Project_8001610C(&D_800B4E24_roomModels[d->index], &m, &D_800E7DC0_projVerts);
-        Model_DrawFlags0_80017E7C((OtBuffer *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[d->index]);
+        Model_DrawFlags0_80017E7C((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[d->index]);
 
         d->rot.vx += d->rotVel.vx;
         d->rot.vy += d->rotVel.vy;

@@ -174,6 +174,15 @@ typedef struct ZakoGen {
 // ZakoCtl.spawns. Zako_Spawn_800508D8 fills a slot from it (type, position, radii,
 // room object, path); Zako_RunSpawners_80050B24 treats entries with a spawn count as
 // spawn points. Evidence: docs/zako.md.
+// The header of a room's .ZED enemy file (Game.zakoData).
+typedef struct ZedHeader {
+    s32 magic;              // 0x00 ".ZED"
+    u16 spawnCount;         // 0x04 spawn entry count
+    u16 pathCount;          // 0x06 path table entry count
+    s32 spawnsOfs;          // 0x08 file offset of the spawn entries
+    s32 pathsOfs;           // 0x0C file offset of the path table
+} ZedHeader;
+
 typedef struct ZakoSpawn {
     u16 type;               // 0x00 enemy type (Zako_InitRoom places types below 0xB7 that Zako_IsNotPlacedType_800505A0 allows; Zako_FindEntryByType_80052008)
     s16 x;                  // 0x02 position

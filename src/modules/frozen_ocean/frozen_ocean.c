@@ -16,6 +16,9 @@
 #include "roomobj.h"
 #include "ottag.h"
 #include "libgpu.h"
+#include "collision.h"
+#include "effect.h"
+#include "gpuwords.h"
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -34,13 +37,6 @@ typedef struct MyActor {
     u8 pad7F[0x4C];
     s8 unkCB;
 } MyActor;
-
-typedef struct UVec {
-    u16 vx;
-    u16 vy;
-    u16 vz;
-    u16 pad;
-} UVec;
 
 typedef struct {
     u8 pad0[0x14];   // 0x00
@@ -70,61 +66,10 @@ typedef struct {
     u8 life;                            // frames left: 0x3C at the burst, -1 per frame; 0 = inactive
 } Deb;
 
-typedef struct BigElem {
-    u8 pad[0x4078];
-} BigElem;
-
-typedef struct Thing2 {
-    s16 x;
-    s16 y;
-    s16 z;
-} Thing2;
-
 typedef union HalfWord {
     u32 w;
     u16 h;
 } HalfWord;
-
-typedef struct Actor {
-    s8 unk00[0x28];
-    HalfWord posY;                      // Zako.posY
-    s8 unk2C[0x8E - 0x2C];
-    u8 pathIdx;                         // Zako.pathIdx: no tilt at path points 5 and 6
-    s8 unk8F[0xBE - 0x8F];
-    s16 prevY;                          // posY at the end of the previous call (Init seeds it with posY); diff = posY - prevY drives the tilt
-    s8 unkC0[0xD4 - 0xC0];
-    s16 rotX;                           // Zako.rotX: +-10 per call toward the slope (while |rotX| < 0x71), eased back by 10 per call when diff is 0
-} Actor;
-
-typedef struct Vec3s16 {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s16;
-
-typedef struct Type38UpdatePlayer {
-    char pad0[0x24]; // 0x00
-    u16 unk24; // 0x24
-    u16 unk26; // 0x26
-    u16 unk28; // 0x28
-    u16 unk2A; // 0x2A
-    u16 unk2C; // 0x2C
-} Type38UpdatePlayer;
-
-typedef struct {
-    OtTag tag;
-    u32 code;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
 
 typedef struct {
     u8 pad0[8];
@@ -159,116 +104,20 @@ typedef struct Unk80141B38 {
     s16 dz;                             // z of the push area's per-frame move (AreaPush dz = unk2E * unk1C); -3 = none (see dx)
 } Unk80141B38;
 
-typedef struct Node {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: 0 intact, 1 breaking (90 frames), 2 broken
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 counter;                        // state 0: frames touched (RoomObj.contact >= 0; not reset when contact stops), breaks when it exceeds contactLimit; state 1: frames since breaking, state 2 at 0x5B
-    s16 list[4];                        // [0] nonzero at init = start broken (state 2, model hidden); [1..3] room objects switched to flag mode 1 when broken
-    s16 unk10;
-    s16 unk12;
-    s16 targetEntry;                    // spawn entry whose unkA (Mechanism_SpinBar speed) this drives: each frame of state 1 it is set to targetEntry - targetEntry * counter / 90 (the formula uses this index itself as the start value), then 0 when broken
-} Node;
-
-typedef struct Ctrl {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 counter;                        // state 0: frames touched (RoomObj.contact >= 0; not reset when contact stops), breaks when it exceeds contactLimit; state 1: frames since breaking, state 2 at 0x5B
-    s16 list[6];
-    s16 targetEntry;                    // spawn entry whose unkA (Mechanism_SpinBar speed) this drives: each frame of state 1 it is set to targetEntry - targetEntry * counter / 90 (the formula uses this index itself as the start value), then 0 when broken
-    s16 contactLimit;                   // frames touched needed: it breaks when counter exceeds this
-} Ctrl;
-
 typedef struct { s16 v; } S16w;
-
-typedef struct Arg {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state, zeroed at init
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 holdTimer;                      // frames left holding at threshold (state 1); state 2 when < 0
-    s16 watchEntry;                     // spawn entry whose count the platform's level follows (-1 = none, count 0)
-    u16 threshold;                      // count at which the level stops and holds; Init writes it into the watched entry's unk6
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-    s16 level;                          // current level (follows the watched count, clamped to threshold, 0 = rest)
-    u16 restY;                          // the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
-} Arg;
-
-typedef struct CountMoveUpdateCtrl {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: 0 follow the count, 1 hold at threshold, 2 level decays toward the count / 0
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 holdTimer;                      // frames left holding at threshold (state 1); state 2 when < 0
-    s16 watchEntry;                     // spawn entry whose count the platform's level follows (-1 = none, count 0)
-    s16 threshold;                      // count at which the level stops and holds; Init writes it into the watched entry's unk6
-    s16 holdFrames;                     // frames the platform holds at threshold (loaded into holdTimer)
-    s16 decayStep;                      // amount level drops per frame in state 2 (and on the first frame the count falls below it)
-    s16 levelStepY;                     // y offset per level: y = restY + levelStepY * level (added to y, which grows down; the sign is room data: +1 in room 0x1D, where the platforms go down, seen in the running game)
-    s16 level;                          // current level (follows the watched count, clamped to threshold, 0 = rest)
-    s16 restY;                          // the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
-    s16 carryEntry;                     // spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; Mechanism_SpinBarInit stores its model's posY in unk8 and its model in unkC, the layout read here; in room 0x1D entry 6 (platform object 33, model 73) carries entry 5, the SpinBar (model 74), and entries 7 / 8 carry nothing (seen in PCSX-Redux, in-game tests round 14)
-} CountMoveUpdateCtrl;
-
-typedef struct Thing {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: 0 spinning, 1 broken
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 angle;                          // bar angle (4096 = 360 deg), + speed per frame, wrapped to 0..0x1000
-    s16 initY;                          // the model's posY at init; SpinBar never reads it (Mechanism_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
-    s16 speed;                          // angle step per frame; 0 = stopped (breaks into debris); wound down by the HitBreak entry
-    s16 model;                          // index into D_800B4E24_roomModels (the bar's model); < 0 = no update
-    s16 unkE;
-    s16 unk10;
-    s16 unk12;
-    s16 loopSEB1;                       // Sound_PlayLooped handle of the SE 0xB1 loop (holds 0 when the bar starts stopped: Init copies speed here first)
-    s16 loopSEB2;                       // Sound_PlayLooped handle of the SE 0xB2 loop
-} Thing;
 
 typedef struct XZ {
     s16 x;
     s16 z;
 } XZ;
 
-typedef struct Spawn {
-    s32 x;                              // CollisionShape.x
-    s32 y;                              // CollisionShape.y
-    s32 z;                              // CollisionShape.z
-    u8 padC[0xC];
-    SVECTOR unk18;                      // the unit vector from the bar's closest point (Math_PointToLineXZ's foot point) to Spike (:129-135; CollisionShape.dir)
-    s16 radius;                         // CollisionShape.radius
-    u8 pad22[2];
-    s16 unk24;
-    s16 flags;                          // CollisionShape.flags
-} Spawn;
-
-typedef struct SpinBarUpdateCtrl {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 angle;                          // bar angle (4096 = 360 deg), + speed per frame, wrapped to 0..0x1000
-    s16 initY;                          // the model's posY at init; SpinBar never reads it (Mechanism_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
-    s16 speed;                          // angle step per frame; 0 = stopped (breaks into debris); wound down by the HitBreak entry
-    s16 model;                          // index into D_800B4E24_roomModels (the bar's model); < 0 = no update
-    s16 hitRadius;                      // hit when Spike's perpendicular XZ distance from the bar's line is below this; also the hit shape's radius
-    s16 length;                         // bar length: the two debris points are the centre +- (length/2) along the angle; no hit when Spike's foot point is more than length (not length/2) from the centre
-    s16 unk12;
-    s16 loopSEB1;                       // Sound_PlayLooped handle of the SE 0xB1 loop (holds 0 when the bar starts stopped: Init copies speed here first)
-    s16 loopSEB2;                       // Sound_PlayLooped handle of the SE 0xB2 loop
-} SpinBarUpdateCtrl;
-
 extern ZakoType07Collider D_80140B80_type07BackCollider;
 extern Deb D_80140BC8_type07Debris[16];
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern u8 D_800E7DC0_projVerts;
-// A ring template (0x54 bytes; Effect_SpawnRings_800702E4).
-typedef struct {
-    u8 pad[0x54];
-} RingTemplate;
 
-extern RingTemplate D_801409C0_type07StompRings[];
+extern RingEffect D_801409C0_type07StompRings[];
 extern u8 D_80140A68_type07StompChunks[];
 extern SVECTOR D_80140BB8_type07BackTarget;
 extern s32 D_80140BC0_type07BackTargetOn;
@@ -281,7 +130,7 @@ extern Drop D_80141408_snowFlakes[];
 extern S16w D_800EC2F8_playerFloorObj;
 extern s16 D_80141B3C_countMoveSe;
 
-extern void Camera_GetAimPoint_8004B914(MyActor *, s32, UVec *);
+extern void Camera_GetAimPoint_8004B914(MyActor *, s32, SVECTOR *);
 extern void Camera_EaseAt_80047578(MyActor *, s32, s32, s32);
 // Called through a cast where the bytes need it: calls that pass 3 arguments.
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
@@ -297,7 +146,7 @@ extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void RotMatrixYXZ(void *, void *);
 extern void Model_PoseBones_800157A0(Deb *, s32);
 extern void Model_ProjectVerts_80016A80(Deb *);
-extern void Model_DrawEnvOrLit_80016EDC(BigElem *, u8 *, Deb *);
+extern void Model_DrawEnvOrLit_80016EDC(void *, u8 *, Deb *);
 extern void Effect_SpawnRings_800702E4(s16 *pos, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void Effect_SpawnChunks_80070310(s16 *pos, void *arg1);
 extern void Zako_ShakeCamera_800553EC(Zako *e, s32 arg1);
@@ -315,7 +164,7 @@ extern void Collision_Set_80071EA4(s32, ZakoType07Collider *, Zako *);
 extern s32 Target_Add_8007CDE8(void *target);
 extern Zako *Zako_SpawnType_80056BE4(s16 type, s32 pos, s16 parent);
 extern void Zako_EmptyStub_80058154(Zako *, s16);
-extern void Effect_DrawGlow_8006AC50(Vec3s16 *pos, s32 arg1, s32 arg2);
+extern void Effect_DrawGlow_8006AC50(Vec3s *pos, s32 arg1, s32 arg2);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void EnemyShot_Spawn_80059324(s16 *, Zako *, s32, s16 *);
@@ -353,7 +202,7 @@ extern void Camera_SetAllZonesPersistent_8004BD2C(RoomObj *);
 extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void RotMatrixZYX(SVECTOR *, s32);
 extern u32 Math_PointToLineXZ_800934D8(XZ *, XZ *, s16, VECTOR *);
-extern Spawn *Collision_AllocShape_80072280(void);
+extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Mechanism_CarryLinked_80094C4C(s32 arg0, RoomObj *arg1, s16 *arg2);
 
 void ZakoAI_Type07_UpdateDebris_8013D488(void);
@@ -362,8 +211,8 @@ void ZakoAI_Type07_UpdateDebris_8013D488(void);
 
 // Stage camera motion hook at 0x8013D000 (D_800AF220_camMotionHooks entries 1/4/5/6/10/12, run by Camera_CallMotionHook_8004D8A0 when a camera script sets motionHook): eases the target 0x190 above Spike and the eye 0x400 above him, behind the aim point (Camera_GetAimPoint_8004B914) rotated by 0x111.
 void FrozenOcean_CameraHook_8013D000(MyActor *cam) {
-    UVec *scratch = (UVec *)0x1F800000;
-    UVec aim;
+    SVECTOR *scratch = (SVECTOR *)0x1F800000;
+    SVECTOR aim;
     SVECTOR dir;
     MATRIX mtx;
 
@@ -372,19 +221,19 @@ void FrozenOcean_CameraHook_8013D000(MyActor *cam) {
     scratch[2].vz = D_800EC2A0_player.posZ;
     Camera_GetAimPoint_8004B914(cam, 2, &aim);
     scratch[1].vx = scratch[2].vx;
-    scratch[1].vy = scratch[2].vy - 0x190;
+    scratch[1].vy = (u16)scratch[2].vy - 0x190;
     scratch[1].vz = scratch[2].vz;
     Camera_EaseAt_80047578(cam, 0x10, 8, 0x10);
     dir.vy = 0;
-    dir.vx = aim.vx - scratch[2].vx;
-    dir.vz = aim.vz - scratch[2].vz;
+    dir.vx = (u16)aim.vx - (u16)scratch[2].vx;
+    dir.vz = (u16)aim.vz - (u16)scratch[2].vz;
     VectorNormalSS(&dir, &dir);
     Matrix_Identity_8004639C(&mtx);
     RotMatrixY(0x111, &mtx);
     ApplyMatrixSV(&mtx, &dir, &dir);
-    scratch[0].vx = aim.vx - ((dir.vx * 0x39D) >> 11);
-    scratch[0].vz = aim.vz - ((dir.vz * 0x39D) >> 11);
-    scratch[0].vy = scratch[2].vy - 0x400;
+    scratch[0].vx = (u16)aim.vx - ((dir.vx * 0x39D) >> 11);
+    scratch[0].vz = (u16)aim.vz - ((dir.vz * 0x39D) >> 11);
+    scratch[0].vy = (u16)scratch[2].vy - 0x400;
     Camera_EaseEye_80047484(cam, 0x10, 0x10, 0x10);
 }
 
@@ -469,7 +318,7 @@ void ZakoAI_Type07_UpdateDebris_8013D488(void) {
             RotMatrixYXZ(&p->rotX, p->boneMats);
             Model_PoseBones_800157A0(p, 3);
             Model_ProjectVerts_80016A80(p);
-            Model_DrawEnvOrLit_80016EDC((BigElem *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
+            Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
         }
     }
 }
@@ -593,10 +442,14 @@ void ZakoAI_Type07_Init_8013DA40(Zako *z) {
 }
 
 // Called through a cast where the bytes need it: unprototyped calls (no argument conversions).
-void ZakoAI_Type07_TiltOnSlope_8013DBC4(Actor *a) {
+// Zako fields as ZakoAI_Type07_TiltOnSlope_8013DBC4 and ZakoAI_Type07_Walk_8013DC58 use them:
+//   pathIdx: no tilt at path points 5 and 6
+//   unkBE (prevY): posY at the end of the previous call (Init seeds it with posY); diff = posY - prevY drives the tilt
+//   rotX: +-10 per call toward the slope (while |rotX| < 0x71), eased back by 10 per call when diff is 0
+void ZakoAI_Type07_TiltOnSlope_8013DBC4(Zako *a) {
     int diff;
 
-    diff = a->posY.w - a->prevY;
+    diff = (u32)a->posY - a->unkBE;
 
     if ((a->pathIdx - 5) < 2U) {
         diff = 0;
@@ -625,7 +478,7 @@ void ZakoAI_Type07_TiltOnSlope_8013DBC4(Actor *a) {
         }
     }
 
-    a->prevY = a->posY.h;
+    a->unkBE = *(u16 *)&a->posY;
 }
 
 void ZakoAI_Type07_Walk_8013DC58(Zako *z) {
@@ -721,12 +574,12 @@ void ZakoAI_Type1B_RideHost_8013DED0(Zako *z) {
 }
 
 void ZakoAI_Type1B_DrawLight_8013DEFC(Zako *z, s32 lit) {
-    Vec3s16 glowPos;
+    Vec3s glowPos;
     u32 flags;
-    Vec3s16 *pos;
+    Vec3s *pos;
 
     flags = z->flags.w;
-    pos = (Vec3s16 *)z->attach0;
+    pos = (Vec3s *)z->attach0;
 
     if ((flags >> 2) & 1) {
         z->flags.w = flags & ~0x2000;
@@ -1349,7 +1202,7 @@ void ZakoAI_Type13_Update_8013F2E0(Zako *z) {
 // Runs through the handler table's update-only trailing entry (init word 0), not a mechanism entry.
 s32 FrozenOcean_DrawSnow_8013F678(void) {
     Scratch *sp = (Scratch *)0x1F800000;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     u32 *ot;
     Drop *d;
     s32 i;
@@ -1449,7 +1302,7 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
                 w = 0x11F0 / sp->otz;
                 h = 0xF60 / sp->otz;
                 setlen(p, 9);
-                p->code = 0x2F000000;
+                p->c0 = 0x2F000000;
                 p->xy0 = sp->sxy;
                 p->xy1 = (sp->sy << 16) | ((sp->sx + w) & 0xFFFF);
                 p->xy2 = ((sp->sy + h) << 16) | (sp->sx & 0xFFFF);
@@ -1477,7 +1330,12 @@ void FrozenOcean_SetSnowWind_8013FC18(s16 dx, s16 dz) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-s32 Mechanism_HitBreakInit_8013FC2C(Node *self) {
+// MechanismList fields as Mechanism_HitBreakInit_8013FC2C uses them:
+//   state: 0 intact, 1 breaking (90 frames), 2 broken
+//   unk6 (counter): state 0: frames touched (RoomObj.contact >= 0; not reset when contact stops), breaks when it exceeds contactLimit; state 1: frames since breaking, state 2 at 0x5B
+//   list: [0] nonzero at init = start broken (state 2, model hidden); [1..3] room objects switched to flag mode 1 when broken
+//   list[6] (targetEntry): spawn entry whose unkA (Mechanism_SpinBar speed) this drives: each frame of state 1 it is set to targetEntry - targetEntry * counter / 90 (the formula uses this index itself as the start value), then 0 when broken
+s32 Mechanism_HitBreakInit_8013FC2C(MechanismList *self) {
     RoomObj *obj;
     RoomObj *link;
     Mechanism *e;
@@ -1488,7 +1346,7 @@ s32 Mechanism_HitBreakInit_8013FC2C(Node *self) {
 
     if (self->list[0] == 0) {
         self->state = 0;
-        self->counter = 0;
+        self->unk6 = 0;
     } else {
         self->state = 2;
         tmp = obj->model;
@@ -1506,7 +1364,7 @@ s32 Mechanism_HitBreakInit_8013FC2C(Node *self) {
             }
         }
 
-        tmp = self->targetEntry;
+        tmp = self->list[6];
         if (tmp >= 0) {
             e = &D_800EC410_game.mechanisms[tmp];
             e->unkA = 0;
@@ -1520,7 +1378,11 @@ s32 Mechanism_HitBreakInit_8013FC2C(Node *self) {
 // In room 0x1D this entry (4) has targetEntry = 5, the SpinBar entry; there the machine's panels tumble apart and the
 // bar's speed drops 10 -> 5 -> 4 -> 3 (seen in the running game). A letter's text at PAL .bin 0x2A7508 / 0x2A753D reads
 // "this machine is moving the Propeller", "destroy this hazardous thing"; it is room 0x1D's letter, message 30 (seen in PCSX-Redux, in-game tests round 14).
-s32 Mechanism_HitBreakUpdate_8013FD2C(Ctrl *c) {
+// MechanismList fields as Mechanism_HitBreakUpdate_8013FD2C uses them:
+//   unk6 (counter): state 0: frames touched (RoomObj.contact >= 0; not reset when contact stops), breaks when it exceeds contactLimit; state 1: frames since breaking, state 2 at 0x5B
+//   list[6] (targetEntry): spawn entry whose unkA (Mechanism_SpinBar speed) this drives: each frame of state 1 it is set to targetEntry - targetEntry * counter / 90 (the formula uses this index itself as the start value), then 0 when broken
+//   list[7] (contactLimit): frames touched needed: it breaks when counter exceeds this
+s32 Mechanism_HitBreakUpdate_8013FD2C(MechanismList *c) {
     RoomObj *obj;
     RoomObj *o2;
     s32 i;
@@ -1533,10 +1395,10 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(Ctrl *c) {
         if (obj->contact >= 0) {
             Camera_Shake_80048A20(0);
 
-            if (c->contactLimit < ++c->counter) {
+            if (c->list[7] < ++c->unk6) {
                 obj->flags |= 0x8000;
                 c->state = 1;
-                c->counter = 0;
+                c->unk6 = 0;
                 Pad_Vibrate_8001418C(0, 1, 3);
                 EventCam_Start_8004D3BC(0);
                 D_800EC410_game.freezeFlags = 7;
@@ -1553,7 +1415,7 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(Ctrl *c) {
         }
         break;
     case 1:
-        if (++c->counter >= 0x5B) {
+        if (++c->unk6 >= 0x5B) {
             c->state = 2;
 
             for (i = 1; i < 4; i++) {
@@ -1563,8 +1425,8 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(Ctrl *c) {
                 }
             }
 
-            if (c->targetEntry >= 0) {
-                e = &D_800EC410_game.mechanisms[c->targetEntry];
+            if (c->list[6] >= 0) {
+                e = &D_800EC410_game.mechanisms[c->list[6]];
                 e->unkA = 0;
             }
         } else {
@@ -1583,9 +1445,9 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(Ctrl *c) {
                 }
             }
 
-            if (c->targetEntry >= 0) {
-                e = &D_800EC410_game.mechanisms[c->targetEntry];
-                e->unkA = c->targetEntry - c->targetEntry * c->counter / 90;
+            if (c->list[6] >= 0) {
+                e = &D_800EC410_game.mechanisms[c->list[6]];
+                e->unkA = c->list[6] - c->list[6] * c->unk6 / 90;
             }
         }
         break;
@@ -1596,7 +1458,14 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(Ctrl *c) {
     return 0;
 }
 
-s32 Mechanism_CountMoveInit_80140048(Arg *self) {
+// Mechanism fields as Mechanism_CountMoveInit_80140048 uses them:
+//   state: zeroed at init
+//   unk6 (holdTimer): frames left holding at threshold (state 1); state 2 when < 0
+//   unk8 (watchEntry): spawn entry whose count the platform's level follows (-1 = none, count 0)
+//   unkA (threshold): count at which the level stops and holds; Init writes it into the watched entry's unk6
+//   unk12 (level): current level (follows the watched count, clamped to threshold, 0 = rest)
+//   unk14 (restY): the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
+s32 Mechanism_CountMoveInit_80140048(Mechanism *self) {
     RoomObj *obj;
     Mechanism *e;
     s32 idx;
@@ -1604,20 +1473,31 @@ s32 Mechanism_CountMoveInit_80140048(Arg *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     obj->phase = 0;
     self->state = 0;
-    self->holdTimer = 0;
-    self->level = 0;
+    self->unk6 = 0;
+    self->unk12 = 0;
     D_80141B3C_countMoveSe = -1;
-    self->restY = obj->y;
-    idx = self->watchEntry;
+    self->unk14 = obj->y;
+    idx = self->unk8;
     if (idx >= 0) {
         e = &D_800EC410_game.mechanisms[idx];
-        e->unk6 = self->threshold;
+        e->unk6 = self->unkA;
     }
 
     return 0;
 }
 
-s32 Mechanism_CountMoveUpdate_801400C4(CountMoveUpdateCtrl *p) {
+// Mechanism fields as Mechanism_CountMoveUpdate_801400C4 uses them:
+//   state: 0 follow the count, 1 hold at threshold, 2 level decays toward the count / 0
+//   unk6 (holdTimer): frames left holding at threshold (state 1); state 2 when < 0
+//   unk8 (watchEntry): spawn entry whose count the platform's level follows (-1 = none, count 0)
+//   unkA (threshold): count at which the level stops and holds; Init writes it into the watched entry's unk6
+//   unkC (holdFrames): frames the platform holds at threshold (loaded into holdTimer)
+//   unkE (decayStep): amount level drops per frame in state 2 (and on the first frame the count falls below it)
+//   unk10 (levelStepY): y offset per level: y = restY + levelStepY * level (added to y, which grows down; the sign is room data: +1 in room 0x1D, where the platforms go down, seen in the running game)
+//   unk12 (level): current level (follows the watched count, clamped to threshold, 0 = rest)
+//   unk14 (restY): the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
+//   unk16 (carryEntry): spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; Mechanism_SpinBarInit stores its model's posY in unk8 and its model in unkC, the layout read here; in room 0x1D entry 6 (platform object 33, model 73) carries entry 5, the SpinBar (model 74), and entries 7 / 8 carry nothing (seen in PCSX-Redux, in-game tests round 14)
+s32 Mechanism_CountMoveUpdate_801400C4(Mechanism *p) {
     RoomObj *sp;
     Mechanism *ep;
     s32 val;
@@ -1627,57 +1507,57 @@ s32 Mechanism_CountMoveUpdate_801400C4(CountMoveUpdateCtrl *p) {
     val = 0;
     sp = &D_800EC410_game.roomObjs[p->roomObj];
 
-    if (p->watchEntry >= 0) {
-        ep = &D_800EC410_game.mechanisms[p->watchEntry];
+    if (p->unk8 >= 0) {
+        ep = &D_800EC410_game.mechanisms[p->unk8];
         val = ep->unk16;
     }
 
     switch (p->state) {
     case 0:
-        t = p->level;
+        t = p->unk12;
 
-        if (val < p->level) {
+        if (val < p->unk12) {
             p->state = 2;
-            p->level = t - p->decayStep;
+            p->unk12 = t - p->unkE;
         } else {
-            p->level = val;
+            p->unk12 = val;
 
-            if (val < p->threshold) {
+            if (val < p->unkA) {
                 break;
             }
 
-            p->level = p->threshold;
+            p->unk12 = p->unkA;
             p->state = 1;
-            p->holdTimer = p->holdFrames;
+            p->unk6 = p->unkC;
         }
         break;
     case 1:
-        p->holdTimer--;
-        if (p->holdTimer < 0) {
+        p->unk6--;
+        if (p->unk6 < 0) {
             p->state = 2;
         }
         break;
     case 2:
-        p->level -= p->decayStep;
-        if (p->level < val) {
-            p->level = val;
+        p->unk12 -= p->unkE;
+        if (p->unk12 < val) {
+            p->unk12 = val;
 
-            if (val < p->threshold) {
+            if (val < p->unkA) {
                 p->state = 0;
                 break;
             }
 
-            p->level = p->threshold;
+            p->unk12 = p->unkA;
             p->state = 1;
-            p->holdTimer = p->holdFrames;
-        } else if (p->level < 0) {
-            p->level = 0;
+            p->unk6 = p->unkC;
+        } else if (p->unk12 < 0) {
+            p->unk12 = 0;
             p->state = 0;
         }
         break;
     }
 
-    if (p->level > 0) {
+    if (p->unk12 > 0) {
         if (D_80141B3C_countMoveSe < 0) {
             D_80141B3C_countMoveSe = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
@@ -1688,49 +1568,57 @@ s32 Mechanism_CountMoveUpdate_801400C4(CountMoveUpdateCtrl *p) {
         D_80141B3C_countMoveSe = -1;
     }
 
-    sp->y = p->restY + p->levelStepY * p->level;
+    sp->y = p->unk14 + p->unk10 * p->unk12;
     idx = sp->model;
-    sp->baseY = p->restY + p->levelStepY * p->level;
+    sp->baseY = p->unk14 + p->unk10 * p->unk12;
     sp->phase = 0;
 
     if (idx >= 0) {
-        D_800B4E24_roomModels[idx].posY = p->restY + p->levelStepY * p->level;
+        D_800B4E24_roomModels[idx].posY = p->unk14 + p->unk10 * p->unk12;
     }
 
-    if (p->carryEntry >= 0) {
-        ep = &D_800EC410_game.mechanisms[p->carryEntry];
+    if (p->unk16 >= 0) {
+        ep = &D_800EC410_game.mechanisms[p->unk16];
         idx = ep->unkC;
         if (idx >= 0) {
-            D_800B4E24_roomModels[idx].posY = ep->unk8 + p->levelStepY * p->level;
+            D_800B4E24_roomModels[idx].posY = ep->unk8 + p->unk10 * p->unk12;
         }
     }
 
     return 0;
 }
 
-s32 Mechanism_SpinBarInit_8014039C(Thing *self) {
+// Mechanism fields as Mechanism_SpinBarInit_8014039C uses them:
+//   state: 0 spinning, 1 broken
+//   unk6 (angle): bar angle (4096 = 360 deg), + speed per frame, wrapped to 0..0x1000
+//   unk8 (initY): the model's posY at init; SpinBar never reads it (Mechanism_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
+//   unkA (speed): angle step per frame; 0 = stopped (breaks into debris); wound down by the HitBreak entry
+//   unkC (model): index into D_800B4E24_roomModels (the bar's model); < 0 = no update
+//   unk14 (loopSEB1): Sound_PlayLooped handle of the SE 0xB1 loop (holds 0 when the bar starts stopped: Init copies speed here first)
+//   unk16 (loopSEB2): Sound_PlayLooped handle of the SE 0xB2 loop
+s32 Mechanism_SpinBarInit_8014039C(Mechanism *self) {
     s32 model;
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
-    model = self->model;
+    model = self->unkC;
     self->state = 0;
-    self->angle = 0;
+    self->unk6 = 0;
 
     if (model >= 0) {
-        self->initY = D_800B4E24_roomModels[model].posY;
+        self->unk8 = D_800B4E24_roomModels[model].posY;
     }
 
-    self->loopSEB1 = self->speed;
+    self->unk14 = self->unkA;
 
-    if (self->speed == 0) {
+    if (self->unkA == 0) {
         self->state = 1;
-        D_800B4E24_roomModels[self->model].areaMask = 0;
+        D_800B4E24_roomModels[self->unkC].areaMask = 0;
         obj->flags |= 0x8000;
         Camera_SetAllZonesPersistent_8004BD2C(obj);
     } else {
-        self->loopSEB1 = Sound_PlayLooped_800879B8(1, 0xB1);
-        self->loopSEB2 = Sound_PlayLooped_800879B8(1, 0xB2);
+        self->unk14 = Sound_PlayLooped_800879B8(1, 0xB1);
+        self->unk16 = Sound_PlayLooped_800879B8(1, 0xB2);
     }
 
     return 0;
@@ -1739,18 +1627,27 @@ s32 Mechanism_SpinBarInit_8014039C(Thing *self) {
 // In room 0x1D this is entry 5, which the HitBreak machine (entry 4, targetEntry = 5) winds down when broken
 // (in-game record, verified.tsv 8013FD2C); it is the "Propeller" of the letter text at PAL .bin 0x2A7508, a long
 // blade on a hub around the column that slows and breaks apart once the machine breaks (seen in PCSX-Redux, in-game tests round 14). Its bar hits Spike through Collision_Set(6, ...).
-s32 Mechanism_SpinBarUpdate_80140484(SpinBarUpdateCtrl *c) {
+// Mechanism fields as Mechanism_SpinBarUpdate_80140484 uses them:
+//   unk6 (angle): bar angle (4096 = 360 deg), + speed per frame, wrapped to 0..0x1000
+//   unk8 (initY): the model's posY at init; SpinBar never reads it (Mechanism_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
+//   unkA (speed): angle step per frame; 0 = stopped (breaks into debris); wound down by the HitBreak entry
+//   unkC (model): index into D_800B4E24_roomModels (the bar's model); < 0 = no update
+//   unkE (hitRadius): hit when Spike's perpendicular XZ distance from the bar's line is below this; also the hit shape's radius
+//   unk10 (length): bar length: the two debris points are the centre +- (length/2) along the angle; no hit when Spike's foot point is more than length (not length/2) from the centre
+//   unk14 (loopSEB1): Sound_PlayLooped handle of the SE 0xB1 loop (holds 0 when the bar starts stopped: Init copies speed here first)
+//   unk16 (loopSEB2): Sound_PlayLooped handle of the SE 0xB2 loop
+s32 Mechanism_SpinBarUpdate_80140484(Mechanism *c) {
     SVECTOR v;
     VECTOR w;
     XZ a;
     XZ b;
     RoomObj *obj;
     RoomModel *node;
-    Spawn *sp;
+    CollisionShape *sp;
     s32 dx, dz;
     u32 r;
 
-    if (c->model < 0) {
+    if (c->unkC < 0) {
         return 0;
     }
 
@@ -1760,48 +1657,48 @@ s32 Mechanism_SpinBarUpdate_80140484(SpinBarUpdateCtrl *c) {
 
     obj = &D_800EC410_game.roomObjs[c->roomObj];
 
-    if (c->speed == 0) {
-        Sound_StopSE_80088144(0xB1, c->loopSEB1);
-        Sound_StopSE_80088144(0xB2, c->loopSEB2);
+    if (c->unkA == 0) {
+        Sound_StopSE_80088144(0xB1, c->unk14);
+        Sound_StopSE_80088144(0xB2, c->unk16);
         Sound_PlaySE_800878D0(0xB3);
         Sound_PlaySE_800878D0(0xB4);
         obj->flags |= 0x8000;
         c->state = 1;
-        D_800B4E24_roomModels[c->model].areaMask = 0;
-        dx = c->length / 2 * rsin(c->angle) / 4096;
-        dz = c->length / 2 * rcos(c->angle) / 4096;
-        v.vx = D_800B4E24_roomModels[c->model].posX + dx;
-        v.vz = D_800B4E24_roomModels[c->model].posZ + dz;
-        v.vy = D_800B4E24_roomModels[c->model].posY;
-        Effect_Break_8006AAC0(&v, c->model, 1);
-        v.vx = D_800B4E24_roomModels[c->model].posX - dx;
-        v.vz = D_800B4E24_roomModels[c->model].posZ - dz;
-        Effect_Break_8006AAC0(&v, c->model, 1);
+        D_800B4E24_roomModels[c->unkC].areaMask = 0;
+        dx = c->unk10 / 2 * rsin(c->unk6) / 4096;
+        dz = c->unk10 / 2 * rcos(c->unk6) / 4096;
+        v.vx = D_800B4E24_roomModels[c->unkC].posX + dx;
+        v.vz = D_800B4E24_roomModels[c->unkC].posZ + dz;
+        v.vy = D_800B4E24_roomModels[c->unkC].posY;
+        Effect_Break_8006AAC0(&v, c->unkC, 1);
+        v.vx = D_800B4E24_roomModels[c->unkC].posX - dx;
+        v.vz = D_800B4E24_roomModels[c->unkC].posZ - dz;
+        Effect_Break_8006AAC0(&v, c->unkC, 1);
         ((void (*)(void))Camera_SetAllZonesPersistent_8004BD2C)();
         return 0;
     }
 
-    Sound_SetSEPosVolume_80087C0C(0xB1, c->loopSEB1, 0x1800, obj);
-    Sound_SetSEPosVolume_80087C0C(0xB2, c->loopSEB2, 0x1800, obj);
+    Sound_SetSEPosVolume_80087C0C(0xB1, c->unk14, 0x1800, obj);
+    Sound_SetSEPosVolume_80087C0C(0xB2, c->unk16, 0x1800, obj);
 
-    if (c->speed > 0) {
-        obj->unk2C = -0x1000 / c->speed;
+    if (c->unkA > 0) {
+        obj->unk2C = -0x1000 / c->unkA;
     } else {
         obj->unk2C = 0;
     }
 
-    c->angle += c->speed;
-    if (c->angle > 0x1000) {
-        c->angle -= 0x1000;
-    } else if (c->angle < 0) {
-        c->angle += 0x1000;
+    c->unk6 += c->unkA;
+    if (c->unk6 > 0x1000) {
+        c->unk6 -= 0x1000;
+    } else if (c->unk6 < 0) {
+        c->unk6 += 0x1000;
     }
 
     v.vz = 0;
     v.vx = 0;
-    v.vy = c->angle;
-    RotMatrixZYX(&v, D_800B4E24_roomModels[c->model].rotOrMtx);
-    node = (RoomModel *)((c->model << 5) + (u32)D_800B4E24_roomModels);
+    v.vy = c->unk6;
+    RotMatrixZYX(&v, D_800B4E24_roomModels[c->unkC].rotOrMtx);
+    node = (RoomModel *)((c->unkC << 5) + (u32)D_800B4E24_roomModels);
     if (node->posY < D_800EC2A0_player.posY - D_800EC2A0_player.height) {
         return 0;
     }
@@ -1811,27 +1708,27 @@ s32 Mechanism_SpinBarUpdate_80140484(SpinBarUpdateCtrl *c) {
     }
 
     a.x = node->posX;
-    a.z = D_800B4E24_roomModels[c->model].posZ;
+    a.z = D_800B4E24_roomModels[c->unkC].posZ;
     b.x = D_800EC2A0_player.posX;
     b.z = D_800EC2A0_player.posZ;
-    r = Math_PointToLineXZ_800934D8(&a, &b, -c->angle, &w);
-    if (c->length < r) {
+    r = Math_PointToLineXZ_800934D8(&a, &b, -c->unk6, &w);
+    if (c->unk10 < r) {
         return 0;
     }
 
-    if (w.vz < c->hitRadius) {
+    if (w.vz < c->unkE) {
         v.vy = 0;
         v.vx = D_800EC2A0_player.posX - w.vx;
         v.vz = D_800EC2A0_player.posZ - w.vy;
         VectorNormalSS(&v, &v);
         sp = Collision_AllocShape_80072280();
         if (sp != 0) {
-            sp->unk18 = v;
+            sp->dir = v;
             sp->x = w.vx;
-            sp->y = D_800B4E24_roomModels[c->model].posY;
+            sp->y = D_800B4E24_roomModels[c->unkC].posY;
             sp->z = w.vy;
-            sp->radius = c->hitRadius;
-            sp->unk24 = 1;
+            sp->radius = c->unkE;
+            sp->attack = 1;
             sp->flags = 0x202;
             Collision_Set_80071EA4(6, (ZakoType07Collider *)sp, 0);
         }

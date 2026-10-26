@@ -16,15 +16,6 @@
 #include "sound.h"
 #include "cd.h"
 
-typedef struct Unk8 {
-    u8 b[8];
-} Unk8;
-
-typedef struct {
-    u32 ot[4096];
-    u8 pad[0x78];
-} DrawBuf;
-
 typedef struct {
     s32 room;                           // room id for Room_Enter_80031B80
     s32 scene;                          // in-stage cutscene id for the setter Cutscene_Request_8009B890
@@ -32,7 +23,7 @@ typedef struct {
 } Entry;
 
 extern s32 D_80146770_state;
-extern Unk8 D_80146760_clearRect;
+extern Bytes8 D_80146760_clearRect;
 extern s32 D_80146774_cursor;
 extern u8 D_80146908_title[];
 extern u8 D_80146910_rowNames[][16];
@@ -79,7 +70,7 @@ s32 CutsceneViewer_Main_80146000(void) {
 }
 
 s32 CutsceneViewer_Menu_8014607C(void) {
-    Unk8 rect;
+    Bytes8 rect;
     s32 ret;
     s32 idx;
     s32 i;
@@ -136,7 +127,7 @@ s32 CutsceneViewer_Menu_8014607C(void) {
 s32 CutsceneViewer_MenuUpdate_80146230(void) {
     u32 t;
     s32 i;
-    DrawBuf *buf;
+    OtBuf *buf;
     u32 *ot;
 
     t = D_800E53E0_pad.changed & D_800E53E0_pad.held;
@@ -195,7 +186,7 @@ s32 CutsceneViewer_MenuUpdate_80146230(void) {
     ((POLY_G4 *)D_800EC410_game.prim)->r3 = 0x5F;
     ((POLY_G4 *)D_800EC410_game.prim)->g3 = 0xA;
     ((POLY_G4 *)D_800EC410_game.prim)->b3 = 8;
-    buf = (DrawBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
+    buf = (OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = buf->ot;
     addPrim24(ot, D_800EC410_game.prim);
     D_800EC410_game.prim = (POLY_G4 *)D_800EC410_game.prim + 1;

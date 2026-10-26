@@ -14,6 +14,9 @@
 #include "ottag.h"
 #include "libgpu.h"
 #include "sound.h"
+#include "zakoshots.h"
+#include "collision.h"
+#include "debris.h"
 
 #define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
 
@@ -59,21 +62,6 @@ typedef struct {
 } DripSlot;
 
 typedef struct {
-    OtTag tag;
-    u32 c0;
-    u32 xy0;
-    u32 uv0;
-    u32 xy1;
-    u32 uv1;
-    u32 xy2;
-    u16 uv2;
-    u16 pad2;
-    u32 xy3;
-    u16 uv3;
-    u16 pad3;
-} PolyFT4;
-
-typedef struct {
     s16 x, y, z;
     s16 gy;
     s16 sx, sy, sz;
@@ -95,107 +83,12 @@ typedef struct {
     s32 sxy;
 } Scr;
 
-typedef struct AnimFrame {
-    s16 x;                              // patrol point x
-    s16 y;                              // patrol point y
-    s16 z;                              // patrol point z
-    s16 unk6;
-} AnimFrame;
-
-typedef struct Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
-
-typedef struct SubEntry {
-    s16 x;                              // patrol point x
-    s16 y;                              // patrol point y
-    s16 z;                              // patrol point z
-    s16 unk6;
-} SubEntry;
-
-typedef struct Type0AHitSphereAheadVec3s {
-    s16 vx;
-    s16 vy;
-    s16 vz;
-} Type0AHitSphereAheadVec3s;
-
 // memory order is x, y, z: the field named z is the y slot and the one named y the z slot
 typedef struct {
     s16 x;
     s16 z;                              // also read as y
     s16 y;                              // also read as z
 } Pos3;
-
-typedef struct Type1DUpdatePlayer {
-    char pad0[0x24]; // 0x00
-    u16 unk24; // 0x24
-    u16 unk26; // 0x26
-    u16 unk28; // 0x28
-    u16 unk2A; // 0x2A
-    u16 unk2C; // 0x2C
-} Type1DUpdatePlayer;
-
-typedef struct Blob8 {
-    u8 b[8];
-} Blob8;
-
-typedef struct Entity {
-    u8 unk00[0x24]; // 0x00
-    s32 posX;                           // 0x24 position (Zako.posX offset)
-    s32 posY;  // 0x28
-    s32 posZ;  // 0x2C
-    u8 unk30[0x2C]; // 0x30
-    s16 animFrame;                      // 0x5C Zako.animFrame offset
-    s16 unk5E; // 0x5E
-    SVECTOR dir;                        // 0x60 facing (Zako.dir offset)
-} Entity;
-
-typedef struct {
-    u8 unk00[0x14];
-    s32 boneMats;                       // 0x14 MATRIX * (Zako.boneMats offset)
-    u8 unk18[0x0C];
-    u8 pos[0x3C];                       // 0x24 position (posX/Y/Z; the byte array runs on to 0x5F) passed to Obj_IsOffscreen_80051430 as the VECTOR *pos
-    u8 dir[0x10];                       // 0x60 facing (Zako.dir offset), the shot's normalised velocity
-} Actor;
-
-typedef struct {
-    u8 pad[0x4078];
-} Item;
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 vx;
-    s16 vy;
-    s16 vz;
-    s16 timer;                          // 0x0C ZakoType28Shot.timer; 0 = free
-    s16 owner;
-    u8 pad10[0x4];
-} Shot;
-
-typedef struct Type28SpawnShotEntry {
-    s16 x;                              // 0x00 position (ZakoType28Shot.x)
-    s16 y;                              // 0x02 (ZakoType28Shot.y)
-    s16 z;                              // 0x04 (ZakoType28Shot.z)
-    s16 vx;                             // 0x06 velocity (ZakoType28Shot.vx)
-    s16 vy;                             // 0x08 (ZakoType28Shot.vy)
-    s16 vz;                             // 0x0A (ZakoType28Shot.vz)
-    u16 timer;                          // 0x0C frames alive; 0 = free (ZakoType28Shot.timer)
-    s16 owner;                          // 0x0E slot of the firing zako (ZakoType28Shot.owner)
-    s32 unk10;
-} Type28SpawnShotEntry;
-
-typedef struct ShotTarget {
-    u8 pad0[0x24];
-    s32 posX;                           // 0x24 position (Zako.posX offset)
-    s32 posY;  // 0x28
-    s32 posZ;  // 0x2C
-    u8 pad30[0x30];
-    SVECTOR dir;                        // 0x60 facing (Zako.dir offset), the shot's normalised velocity
-} ShotTarget;
 
 typedef struct SubA {
     char pad0[0x4];
@@ -211,44 +104,6 @@ typedef struct Unk80141200 {
     char unk0[0xC];
 } Unk80141200;
 
-typedef struct Unk800721D0 {
-    u16 x;                              // CollisionShape.x (low half of the s32)
-    u16 unk2;
-    u16 y;                              // CollisionShape.y (low half of the s32)
-    u16 unk6;
-    u16 z;                              // CollisionShape.z (low half of the s32)
-} Unk800721D0;
-
-typedef struct Arg {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;                          // 0x02 Mechanism.state: 0 at angle 0 (waits for touchBox0), 1 turning to 0x400, 2 at 0x400 (waits for touchBox400), 3 turning back to 0
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 angle;                          // rotation of both models (RoomModel_RotateByDir angle): Init sets 0 or 0x400; state 1 applies it then adds 0x20 per frame until it passes 0x400 (left at 0x420), state 3 applies it then subtracts 0x20 until it goes below 0 (left at -0x20); a touch resets it to 0 / 0x400
-    s16 dir;                            // direction for RoomModel_RotateByDir (picks the rotation axis/sign)
-    s16 unkA;                           // start position: 0 = state 0 at angle 0, else state 2 at angle 0x400; it is the saved state that Mechanisms_RestoreStates_8005AF6C writes back on re-entry (seen in PCSX-Redux, in-game tests round 14)
-    s16 box0;                           // room object with collision on only at angle 0 (state 0; Init mode 1); collision off (flags bit 15) from the start of the turn to 0x400 until the turn back ends
-    s16 box400;                         // room object with collision on only at angle 0x400 (state 2); collision off (flags bit 15) at angle 0 and during both turns
-    s16 touchBox0;                      // room object whose contact (RoomObj.contact >= 0) in state 0 starts the turn to 0x400 (SE 0x80); collision on only at angle 0, like box0
-    s16 touchBox400;                    // room object whose contact (RoomObj.contact >= 0) in state 2 starts the turn back to 0 (SE 0x80); collision on only at angle 0x400, like box400
-    s16 model;                          // first room model turned (RoomModel_RotateByDir idx, D_800B4E24_roomModels index)
-    s16 model2;                         // second room model turned with the same dir and angle (the Mechanism.unk16 slot)
-} Arg;
-
-typedef struct Ctrl {
-    s16 type;                           // 0x00 Mechanism.type
-    s16 state;
-    s16 roomObj;                        // 0x04 Mechanism.roomObj
-    s16 angle;                          // rotation of both models (RoomModel_RotateByDir angle): Init sets 0 or 0x400; state 1 applies it then adds 0x20 per frame until it passes 0x400 (left at 0x420), state 3 applies it then subtracts 0x20 until it goes below 0 (left at -0x20); a touch resets it to 0 / 0x400
-    s16 dir;                            // direction for RoomModel_RotateByDir (picks the rotation axis/sign)
-    s16 unkA;
-    s16 box0;                           // room object with collision on only at angle 0 (state 0; Init mode 1); collision off (flags bit 15) from the start of the turn to 0x400 until the turn back ends
-    s16 box400;                         // room object with collision on only at angle 0x400 (state 2); collision off (flags bit 15) at angle 0 and during both turns
-    s16 touchBox0;                      // room object whose contact (RoomObj.contact >= 0) in state 0 starts the turn to 0x400 (SE 0x80); collision on only at angle 0, like box0
-    s16 touchBox400;                    // room object whose contact (RoomObj.contact >= 0) in state 2 starts the turn back to 0 (SE 0x80); collision on only at angle 0x400, like box400
-    s16 model;                          // first room model turned (RoomModel_RotateByDir idx, D_800B4E24_roomModels index)
-    s16 model2;                         // second room model turned with the same dir and angle (the Mechanism.unk16 slot)
-} Ctrl;
-
 extern Puff D_80141350_dripSources[];
 extern u8 D_80141750_dripCount;
 extern u8 *D_800EC414_gamePrim;
@@ -257,9 +112,9 @@ extern s32 D_800EC2C8_playerPosY;
 extern u8 D_800B1E04_waterRing;
 extern u16 D_800AE9D0_rand1;
 extern ZakoCtl D_800E7890_zakoCtl;
-extern u8 D_801417F8_type28ShotModel[];
+extern ShotModel D_801417F8_type28ShotModel[];
 extern u8 D_800E7DC0_projVerts[];
-extern Shot D_80141758_type28Shots[];
+extern ZakoType28Shot D_80141758_type28Shots[];
 extern Unk80141200 D_80141200_type36WreckChunks[];
 extern s32 D_80141868_type36FireSignal;
 extern u16 D_800AE9D2_rand2;
@@ -296,13 +151,13 @@ extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Zako_MoveTowardHome_80055694(Zako *z, s32 speed, s32 flag);
 extern void Zako_OrbitPoint_80056258(Zako *z, s16 cx, s16 cz, s16 radius, s16 step);
 extern void Zako_SetTypeModel_80052058(Zako *, s32);
-extern void Zako_GetAnimTable_800520C8(Entity *, void *);
+extern void Zako_GetAnimTable_800520C8(ShotModel *, void *);
 extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
 extern void Matrix_FromDir_8001486C(void *, s32);
 extern void ScaleMatrix(s32, void *);
-extern void Model_PoseBones_800157A0(Actor *, s32);
-extern void Model_ProjectVerts_80016A80(Actor *);
-extern void Model_DrawEnvOrLit_80016EDC(Item *, u8 *, Actor *);
+extern void Model_PoseBones_800157A0(ShotModel *, s32);
+extern void Model_ProjectVerts_80016A80(ShotModel *);
+extern void Model_DrawEnvOrLit_80016EDC(void *, u8 *, ShotModel *);
 extern void Zako_AddFrameHook_800575A8(void (*)(void));
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Zako_AddHitSphere_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
@@ -315,8 +170,8 @@ extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void EnemyShot_Spawn_80059324(SVECTOR *, Zako *, s32, SVECTOR *);
 extern void Effect_SpawnChunks_80070310(SVECTOR *, Unk80141200 *);
 extern void Zako_ShakeCamera_800553EC(Zako *z, void *shake);
-extern Unk800721D0 *Collision_GetShape_800721D0(s32);
-extern void Zako_TakeDamage_800525C0(Zako *, Unk800721D0 *);
+extern CollisionShape *Collision_GetShape_800721D0(s32);
+extern void Zako_TakeDamage_800525C0(Zako *, CollisionShape *);
 extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern Zako *Zako_SpawnType_80056BE4(s16 type, s32 pos, s16 parent);
 extern void Effect_DrawGlow_8006AC50(Vec3s *arg0, s32 arg1, s32 arg2);
@@ -333,7 +188,7 @@ extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
 extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
 extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
-static inline void setquad(PolyFT4 *p, s16 x, s16 y, s16 w, s16 h) {
+static inline void setquad(PolyFT4Words *p, s16 x, s16 y, s16 w, s16 h) {
     p->xy0 = (y << 16) | (x & 0xFFFF);
     p->xy1 = (y << 16) | ((x + w) & 0xFFFF);
     p->xy2 = ((y + h) << 16) | (x & 0xFFFF);
@@ -396,7 +251,7 @@ s32 PrimitiveOcean_InitDrips_8013D000(void) {
 s32 PrimitiveOcean_UpdateDrips_8013D15C(void) {
     Scr *scr;
     Puff *e;
-    PolyFT4 *p;
+    PolyFT4Words *p;
     u32 *ot;
     s32 i;
     u16 sx;
@@ -544,14 +399,14 @@ s32 PrimitiveOcean_UpdateDrips_8013D15C(void) {
 // ---- Zako type 0x0A -------------------------------------------------------
 
 void ZakoAI_Type0A_NextTarget_8013D770(Zako *e) {
-    AnimFrame *frame;
+    SVECTOR *frame;
     s32 angle;
 
     if (e->pathLen != 0) {
         e->pathIdx ^= 1;
-        frame = ((AnimFrame *)e->path) + e->pathIdx;
-        e->unkBC = frame->x;
-        e->unkC0 = frame->z;
+        frame = ((SVECTOR *)e->path) + e->pathIdx;
+        e->unkBC = frame->vx;
+        e->unkC0 = frame->vz;
         return;
     }
 
@@ -674,13 +529,13 @@ void ZakoAI_Type0A_StartDecelerate_8013DB6C(Zako *z) {
 
 s32 ZakoAI_Type0A_MoveToPathPoint_8013DBAC(Zako *z, s16 speed) {
     s32 dy;
-    SubEntry *pt;
+    SVECTOR *pt;
 
-    pt = (SubEntry *)z->path + z->pathIdx;
-    dy = pt->y - z->posY;
+    pt = (SVECTOR *)z->path + z->pathIdx;
+    dy = pt->vy - z->posY;
     ZakoAI_Type0A_Clamp_8013D968(&dy, 0xA, -0xA);
     z->velY = dy;
-    return Zako_WalkToXZ_80055AC0(z, pt->x, pt->z, speed) != 0;
+    return Zako_WalkToXZ_80055AC0(z, pt->vx, pt->vz, speed) != 0;
 }
 
 s32 ZakoAI_Type0A_Patrol_8013DC34(Zako *z, s16 speed) {
@@ -754,12 +609,12 @@ void ZakoAI_Type0A_Lunge_8013DDA8(Zako *z, s16 speed) {
 }
 
 void ZakoAI_Type0A_HitSphereAhead_8013DE0C(Zako *z, s32 dist, s32 radius) {
-    Type0AHitSphereAheadVec3s pos;
+    Vec3s pos;
 
-    pos.vx = z->posX + ((z->dir.vx * dist) >> 12);
-    pos.vy = z->posY;
-    pos.vz = z->posZ + ((z->dir.vz * dist) >> 12);
-    Zako_AddHitSphereNear_80058240(z, radius, pos.vx, pos.vy, pos.vz, z->attack, z->collFlags);
+    pos.x = z->posX + ((z->dir.vx * dist) >> 12);
+    pos.y = z->posY;
+    pos.z = z->posZ + ((z->dir.vz * dist) >> 12);
+    Zako_AddHitSphereNear_80058240(z, radius, pos.x, pos.y, pos.z, z->attack, z->collFlags);
 }
 
 void ZakoAI_Type0A_AttackSE_8013DEA8(Zako *z) {
@@ -1163,12 +1018,12 @@ void ZakoAI_Type32_Update_8013EAF8(Zako *z) {
 
 // ---- Zako type 0x28 -------------------------------------------------------
 
-void ZakoAI_Type28_SetupShotModel_8013EC38(Zako *src, Entity *dst, void *model) {
+void ZakoAI_Type28_SetupShotModel_8013EC38(Zako *src, ShotModel *dst, void *model) {
     Zako_SetTypeModel_80052058((Zako *)dst, (s32)model);
     Zako_GetAnimTable_800520C8(dst, model);
     dst->animFrame = 0;
     dst->dir.pad = 3;
-    *(Blob8 *)&dst->dir = *(Blob8 *)&src->dir;     // a byte-aligned 8-byte copy, not an SVECTOR assignment
+    *(Bytes8 *)&dst->dir = *(Bytes8 *)&src->dir;     // a byte-aligned 8-byte copy, not an SVECTOR assignment
     dst->posX = src->posX;
     dst->posY = src->posY;
     dst->posZ = src->posZ;
@@ -1176,23 +1031,23 @@ void ZakoAI_Type28_SetupShotModel_8013EC38(Zako *src, Entity *dst, void *model) 
 
 void ZakoAI_Type28_DrawShot_8013ECD8(s32 slot, s32 size) {
     s32 scale[3];
-    Actor *self;
+    ShotModel *self;
 
-    self = &((Actor *)&D_801417F8_type28ShotModel)[slot];
-    if (Obj_IsOffscreen_80051430(self->pos, 0, 0) == 0) {
+    self = &D_801417F8_type28ShotModel[slot];
+    if (Obj_IsOffscreen_80051430(&self->posX, 0, 0) == 0) {
         scale[0] = scale[1] = scale[2] = size << 8;
-        Matrix_FromDir_8001486C(self->dir, self->boneMats);
+        Matrix_FromDir_8001486C(&self->dir, self->boneMats);
         ScaleMatrix(self->boneMats, scale);
         Model_PoseBones_800157A0(self, 3);
         Model_ProjectVerts_80016A80(self);
-        Model_DrawEnvOrLit_80016EDC((Item *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, self);
+        Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, self);
     }
 }
 
 void ZakoAI_Type28_InitShots_8013EDA0(Zako *z) {
     s32 i;
 
-    ZakoAI_Type28_SetupShotModel_8013EC38(z, (Entity *)D_801417F8_type28ShotModel, (void *)0x83);
+    ZakoAI_Type28_SetupShotModel_8013EC38(z, D_801417F8_type28ShotModel, (void *)0x83);
 
     for (i = 7; i >= 0; i--) {
         D_80141758_type28Shots[i].timer = 0;
@@ -1214,14 +1069,14 @@ s32 ZakoAI_Type28_FindFreeShot_8013EDF4(void) {
 }
 
 void ZakoAI_Type28_SpawnShot_8013EE30(Zako *z, s32 height, s16 dist) {
-    Type28SpawnShotEntry *shot;
+    ZakoType28Shot *shot;
     s32 slot;
     s16 sn;
     s16 cs;
 
     slot = ZakoAI_Type28_FindFreeShot_8013EDF4();
     if (slot != -1) {
-        shot = &((Type28SpawnShotEntry *)&D_80141758_type28Shots)[slot];
+        shot = &((ZakoType28Shot *)&D_80141758_type28Shots)[slot];
         sn = rcos(z->heading);
         cs = rsin(z->heading);
         shot->x = z->posX + ((sn * dist) >> 12);
@@ -1230,12 +1085,12 @@ void ZakoAI_Type28_SpawnShot_8013EE30(Zako *z, s32 height, s16 dist) {
         shot->vx = sn / 48;
         shot->vz = cs / 48;
         shot->vy = -0x28;
-        shot->timer = shot->timer + 1;
+        shot->timer = (u16)shot->timer + 1;
         shot->owner = z->slot;
     }
 }
 
-s32 ZakoAI_Type28_ShotBelowGround_8013EF68(Shot *pos) {
+s32 ZakoAI_Type28_ShotBelowGround_8013EF68(ZakoType28Shot *pos) {
     return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
 }
 
@@ -1248,7 +1103,7 @@ void ZakoAI_Type28_ShotTrailEffect_8013EFA4(Pos3 *src) {
     Effect_Spawn_80069918(4, (SVECTOR *)&pos);
 }
 
-void ZakoAI_Type28_ShotBurst_8013EFE4(Shot *pos) {
+void ZakoAI_Type28_ShotBurst_8013EFE4(ZakoType28Shot *pos) {
     u16 fxPos[3];
     s32 i;
 
@@ -1263,10 +1118,10 @@ void ZakoAI_Type28_ShotBurst_8013EFE4(Shot *pos) {
 }
 
 void ZakoAI_Type28_UpdateShots_8013F044(void) {
-    Shot *p;
+    ZakoType28Shot *p;
     Zako *owner;
     s32 i;
-    ShotTarget *g = ((ShotTarget *)&D_801417F8_type28ShotModel);
+    ShotModel *g = D_801417F8_type28ShotModel;
 
     for (i = 7; i >= 0; i--) {
         p = &D_80141758_type28Shots[i];
@@ -1520,7 +1375,7 @@ void ZakoAI_Type36_WreckEffect_8013F9D4(Zako *z) {
 }
 
 s32 ZakoAI_Type36_CheckSpikeHit_8013FA50(Zako *z) {
-    Unk800721D0 *shape;
+    CollisionShape *shape;
 
     if ((z->contact >> 0x1C) != 0xB) {
         return 0;
@@ -1528,7 +1383,7 @@ s32 ZakoAI_Type36_CheckSpikeHit_8013FA50(Zako *z) {
 
     shape = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
     Zako_TakeDamage_800525C0(z, shape);
-    Zako_SpawnHitEffect_800573C0(z, (s16) (shape->x - z->posX), (s16) (z->posY - shape->y), (s16) (shape->z - z->posZ));
+    Zako_SpawnHitEffect_800573C0(z, (s16) (*(u16 *)&shape->x - z->posX), (s16) (z->posY - *(u16 *)&shape->y), (s16) (*(u16 *)&shape->z - z->posZ));
     Obj_PlaySE_80055424(z, 0x60);
 
     if (z->life != 0) {
@@ -1999,118 +1854,138 @@ void ZakoAI_Type10_Update_80140984(Zako *z) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-s32 Mechanism_FlipPoleInit_80140C78(Arg *pole) {
+// Mechanism fields as Mechanism_FlipPoleInit_80140C78 uses them:
+//   state: 0 at angle 0 (waits for touchBox0), 1 turning to 0x400, 2 at 0x400 (waits for touchBox400), 3 turning back to 0
+//   unk6 (angle): rotation of both models (RoomModel_RotateByDir angle): Init sets 0 or 0x400; state 1 applies it then adds 0x20 per frame until it passes 0x400 (left at 0x420), state 3 applies it then subtracts 0x20 until it goes below 0 (left at -0x20); a touch resets it to 0 / 0x400
+//   unk8 (dir): direction for RoomModel_RotateByDir (picks the rotation axis/sign)
+//   unkA: start position: 0 = state 0 at angle 0, else state 2 at angle 0x400; it is the saved state that Mechanisms_RestoreStates_8005AF6C writes back on re-entry (seen in PCSX-Redux, in-game tests round 14)
+//   unkC (box0): room object with collision on only at angle 0 (state 0; Init mode 1); collision off (flags bit 15) from the start of the turn to 0x400 until the turn back ends
+//   unkE (box400): room object with collision on only at angle 0x400 (state 2); collision off (flags bit 15) at angle 0 and during both turns
+//   unk10 (touchBox0): room object whose contact (RoomObj.contact >= 0) in state 0 starts the turn to 0x400 (SE 0x80); collision on only at angle 0, like box0
+//   unk12 (touchBox400): room object whose contact (RoomObj.contact >= 0) in state 2 starts the turn back to 0 (SE 0x80); collision on only at angle 0x400, like box400
+//   unk14 (model): first room model turned (RoomModel_RotateByDir idx, D_800B4E24_roomModels index)
+//   unk16 (model2): second room model turned with the same dir and angle (the Mechanism.unk16 slot)
+s32 Mechanism_FlipPoleInit_80140C78(Mechanism *pole) {
     s16 idx;
     RoomObj *obj;
 
     if (pole->unkA == 0) {
         pole->state = 0;
-        idx = pole->box0;
+        idx = pole->unkC;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
 
-        idx = pole->box400;
+        idx = pole->unkE;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
 
-        idx = pole->touchBox0;
+        idx = pole->unk10;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
 
-        idx = pole->touchBox400;
+        idx = pole->unk12;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
 
-        pole->angle = 0;
+        pole->unk6 = 0;
     } else {
         pole->state = 2;
-        idx = pole->box0;
+        idx = pole->unkC;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
 
-        idx = pole->box400;
+        idx = pole->unkE;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
 
-        idx = pole->touchBox0;
+        idx = pole->unk10;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags |= 0x8000;
         }
 
-        idx = pole->touchBox400;
+        idx = pole->unk12;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
             obj->flags = (obj->flags & 0xFFF0) | 1;
         }
 
-        pole->angle = 0x400;
-        RoomModel_RotateByDir_80091CE4(pole->dir, pole->model, 0x400);
-        RoomModel_RotateByDir_80091CE4(pole->dir, pole->model2, pole->angle);
+        pole->unk6 = 0x400;
+        RoomModel_RotateByDir_80091CE4(pole->unk8, pole->unk14, 0x400);
+        RoomModel_RotateByDir_80091CE4(pole->unk8, pole->unk16, pole->unk6);
     }
 
     return 0;
 }
 
-s32 Mechanism_FlipPoleUpdate_80140EF8(Ctrl *ctrl) {
+// Mechanism fields as Mechanism_FlipPoleUpdate_80140EF8 uses them:
+//   unk6 (angle): rotation of both models (RoomModel_RotateByDir angle): Init sets 0 or 0x400; state 1 applies it then adds 0x20 per frame until it passes 0x400 (left at 0x420), state 3 applies it then subtracts 0x20 until it goes below 0 (left at -0x20); a touch resets it to 0 / 0x400
+//   unk8 (dir): direction for RoomModel_RotateByDir (picks the rotation axis/sign)
+//   unkC (box0): room object with collision on only at angle 0 (state 0; Init mode 1); collision off (flags bit 15) from the start of the turn to 0x400 until the turn back ends
+//   unkE (box400): room object with collision on only at angle 0x400 (state 2); collision off (flags bit 15) at angle 0 and during both turns
+//   unk10 (touchBox0): room object whose contact (RoomObj.contact >= 0) in state 0 starts the turn to 0x400 (SE 0x80); collision on only at angle 0, like box0
+//   unk12 (touchBox400): room object whose contact (RoomObj.contact >= 0) in state 2 starts the turn back to 0 (SE 0x80); collision on only at angle 0x400, like box400
+//   unk14 (model): first room model turned (RoomModel_RotateByDir idx, D_800B4E24_roomModels index)
+//   unk16 (model2): second room model turned with the same dir and angle (the Mechanism.unk16 slot)
+s32 Mechanism_FlipPoleUpdate_80140EF8(Mechanism *ctrl) {
     RoomObj *obj;
 
     switch (ctrl->state) {
     case 0:
-        obj = &D_800EC410_game.roomObjs[ctrl->touchBox0];
+        obj = &D_800EC410_game.roomObjs[ctrl->unk10];
         if (obj->contact >= 0) {
             ctrl->state = 1;
             obj->flags |= 0x8000;
-            obj = &D_800EC410_game.roomObjs[ctrl->box0];
+            obj = &D_800EC410_game.roomObjs[ctrl->unkC];
             obj->flags |= 0x8000;
-            ctrl->angle = 0;
+            ctrl->unk6 = 0;
             Sound_PlaySE_800878D0(0x80);
         }
         break;
     case 1:
-        RoomModel_RotateByDir_80091CE4(ctrl->dir, ctrl->model, ctrl->angle);
-        RoomModel_RotateByDir_80091CE4(ctrl->dir, ctrl->model2, ctrl->angle);
-        ctrl->angle += 0x20;
-        if (ctrl->angle >= 0x401) {
+        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk14, ctrl->unk6);
+        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk16, ctrl->unk6);
+        ctrl->unk6 += 0x20;
+        if (ctrl->unk6 >= 0x401) {
             ctrl->state = 2;
-            obj = &D_800EC410_game.roomObjs[ctrl->box400];
+            obj = &D_800EC410_game.roomObjs[ctrl->unkE];
             obj->flags &= 0x7FFF;
-            obj = &D_800EC410_game.roomObjs[ctrl->touchBox400];
+            obj = &D_800EC410_game.roomObjs[ctrl->unk12];
             obj->flags &= 0x7FFF;
         }
         break;
     case 2:
-        obj = &D_800EC410_game.roomObjs[ctrl->touchBox400];
+        obj = &D_800EC410_game.roomObjs[ctrl->unk12];
         if (obj->contact >= 0) {
             ctrl->state = 3;
             obj->flags |= 0x8000;
-            obj = &D_800EC410_game.roomObjs[ctrl->box400];
+            obj = &D_800EC410_game.roomObjs[ctrl->unkE];
             obj->flags |= 0x8000;
-            ctrl->angle = 0x400;
+            ctrl->unk6 = 0x400;
             Sound_PlaySE_800878D0(0x80);
         }
         break;
     case 3:
-        RoomModel_RotateByDir_80091CE4(ctrl->dir, ctrl->model, ctrl->angle);
-        RoomModel_RotateByDir_80091CE4(ctrl->dir, ctrl->model2, ctrl->angle);
-        ctrl->angle -= 0x20;
-        if (ctrl->angle < 0) {
+        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk14, ctrl->unk6);
+        RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk16, ctrl->unk6);
+        ctrl->unk6 -= 0x20;
+        if (ctrl->unk6 < 0) {
             ctrl->state = 0;
-            obj = &D_800EC410_game.roomObjs[ctrl->box0];
+            obj = &D_800EC410_game.roomObjs[ctrl->unkC];
             obj->flags &= 0x7FFF;
-            obj = &D_800EC410_game.roomObjs[ctrl->touchBox0];
+            obj = &D_800EC410_game.roomObjs[ctrl->unk10];
             obj->flags &= 0x7FFF;
         }
         break;

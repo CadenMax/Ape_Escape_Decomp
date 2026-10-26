@@ -61,7 +61,7 @@ typedef struct CutObjEntry {
 typedef struct CutCmdHead {
     u16 len;                // 0x00 packet length in halfwords; 0 ends the list
     u8 cmd;                 // 0x02 command number, index into D_8013C21C_cmdHandlers
-    u8 unk3;
+    u8 unk3;                // 0x03 per command; the draw commands (Cutscene_CmdDraw*) pass it to Cutscene_GetObject_80139950 as the object index
 } CutCmdHead;
 
 // The last model-drawing command: D_8013C5C0_lastDrawCmd. Each draw command stores a handler (itself,

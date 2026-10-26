@@ -4,21 +4,6 @@
 extern int abs(int);
 
 typedef struct {
-    s32 tag;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    s16 clut;
-    s16 w, h;
-} Spr;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} Mode;
-
-typedef struct {
     u8 pad0[8];
     s16 x;
     s16 y;
@@ -37,16 +22,16 @@ typedef struct {
 } Pic;
 
 typedef struct {
-    Spr a[2];
+    SPRT a[2];
     TILE b[2];
-    Mode c[2];
-    Spr d[2][7];
-    Spr e[2][7];
-    Mode f[2];
-    Spr g[2][3];
+    DR_MODE c[2];
+    SPRT d[2][7];
+    SPRT e[2][7];
+    DR_MODE f[2];
+    SPRT g[2][3];
     TILE h[2][3];
-    Mode m[2][3];
-    Spr n[2][2];
+    DR_MODE m[2][3];
+    SPRT n[2][2];
     s16 ya[4];
     s16 yb[4];
 } Work;
@@ -89,11 +74,11 @@ extern s32 Ski_Decompress_8011E748(s32 *, s32);
 extern void Ski_LoadTim_8011EC00(s32, s32, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Ski_Free_8011F244(void *ptr);
-extern void SetSprt(Spr *);
+extern void SetSprt(SPRT *);
 extern void SetSemiTrans(void *, s32);
-extern void SetShadeTex(Spr *, s32);
+extern void SetShadeTex(SPRT *, s32);
 extern void SetTile(TILE *);
-extern void SetDrawMode(Mode *, s32, s32, s32, s32);
+extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
 extern void Ski_InitMenuBackground_80104C60(s16 theme);
 extern void SetDispMask(s32);
 extern void Ski_ResetOTs_80123760(void);
@@ -153,34 +138,34 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     }
 }
 
-static inline void setspr(Spr *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
+static inline void setspr(SPRT *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
     SetSprt(s);
     SetSemiTrans(s, 0);
     SetShadeTex(s, 1);
-    s->r = 0x80;
-    s->g = 0x80;
-    s->b = 0x80;
-    s->x = x;
-    s->y = y;
+    s->r0 = 0x80;
+    s->g0 = 0x80;
+    s->b0 = 0x80;
+    s->x0 = x;
+    s->y0 = y;
     s->w = w;
     s->h = h;
-    s->u = u;
-    s->v = v;
+    s->u0 = u;
+    s->v0 = v;
     s->clut = clut;
 }
 
 // Returns D_801385C4_hubMenuActions[ofs + cur]: 1P rows 0,1,2,3,4,5,-1 and Match Race rows 0,1,6,5,-1 (ofs 7); the replay row (index 4) is skipped while D_801404DE_hasReplay is 0.
 s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
-    Spr sa[2];
+    SPRT sa[2];
     TILE tb[2];
-    Mode mc[2];
-    Spr sd[2][7];
-    Spr se[2][7];
-    Mode mf[2];
-    Spr sg[2][3];
+    DR_MODE mc[2];
+    SPRT sd[2][7];
+    SPRT se[2][7];
+    DR_MODE mf[2];
+    SPRT sg[2][3];
     TILE th[2][3];
-    Mode mm[2][3];
-    Spr sn[2][2];
+    DR_MODE mm[2][3];
+    SPRT sn[2][2];
     s16 ya[4];
     s16 yb[4];
     s16 scroll;
@@ -204,7 +189,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
     s32 base;
     s16 y;
     s32 *p;
-    Spr *s;
+    SPRT *s;
     TILE *tl;
     Pic *e;
     s16 x;
@@ -334,10 +319,10 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
                 clut++;
             }
 
-            sd[D_801403D0_bufIdx][j].x = d + 0xD0;
-            sd[D_801403D0_bufIdx][j].y = d + (s16)(y + 0x54);
-            se[D_801403D0_bufIdx][j].x = 0xD3 - d;
-            se[D_801403D0_bufIdx][j].y = (s16)(y + 0x57) - d;
+            sd[D_801403D0_bufIdx][j].x0 = d + 0xD0;
+            sd[D_801403D0_bufIdx][j].y0 = d + (s16)(y + 0x54);
+            se[D_801403D0_bufIdx][j].x0 = 0xD3 - d;
+            se[D_801403D0_bufIdx][j].y0 = (s16)(y + 0x57) - d;
             sd[D_801403D0_bufIdx][j].clut = clut;
             AddPrim(D_801403A4_curOt + 1, &sd[D_801403D0_bufIdx][j]);
             AddPrim(D_801403A4_curOt + 1, &se[D_801403D0_bufIdx][j]);
@@ -382,17 +367,17 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         base = cur + idx + n;
         s = &sg[D_801403D0_bufIdx][0];
         tl = &th[D_801403D0_bufIdx][0];
-        s->x = 0x18;
+        s->x0 = 0x18;
         tl->x0 = 0x18;
         tl->y0 = yb[0];
-        s->y = yb[0] + 4;
+        s->y0 = yb[0] + 4;
         s->w = 0xA0;
         tl->w = 0xA0;
         e = &D_801385DC_hubMenuPics[ofs + (base - 1) % n];
         s->h = e->h;
         tl->h = 0x70;
-        s->u = e->u;
-        s->v = e->v;
+        s->u0 = e->u;
+        s->v0 = e->v;
         SetDrawMode(&mm[D_801403D0_bufIdx][0], 0, 0, e->tp + 0xA, 0);
         AddPrim(D_801403A4_curOt + 0x43E, s);
         AddPrim(D_801403A4_curOt + 0x43E, tl);
@@ -400,17 +385,17 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
     
         s = &sg[D_801403D0_bufIdx][1];
         tl = &th[D_801403D0_bufIdx][1];
-        s->x = 0x18;
+        s->x0 = 0x18;
         tl->x0 = 0x18;
         tl->y0 = yb[1];
-        s->y = yb[1] + 4;
+        s->y0 = yb[1] + 4;
         s->w = 0xA0;
         tl->w = 0xA0;
         e = &D_801385DC_hubMenuPics[ofs + base % n];
         s->h = e->h;
         tl->h = 0x70;
-        s->u = e->u;
-        s->v = e->v;
+        s->u0 = e->u;
+        s->v0 = e->v;
         SetDrawMode(&mm[D_801403D0_bufIdx][1], 0, 0, e->tp + 0xA, 0);
         AddPrim(D_801403A4_curOt + 0x43E, s);
         AddPrim(D_801403A4_curOt + 0x43E, tl);
@@ -418,17 +403,17 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
     
         s = &sg[D_801403D0_bufIdx][2];
         tl = &th[D_801403D0_bufIdx][2];
-        s->x = 0x18;
+        s->x0 = 0x18;
         tl->x0 = 0x18;
         tl->y0 = yb[2];
-        s->y = yb[2] + 4;
+        s->y0 = yb[2] + 4;
         s->w = 0xA0;
         tl->w = 0xA0;
         e = &D_801385DC_hubMenuPics[ofs + (base + 1) % n];
         s->h = e->h;
         tl->h = 0x70;
-        s->u = e->u;
-        s->v = e->v;
+        s->u0 = e->u;
+        s->v0 = e->v;
         SetDrawMode(&mm[D_801403D0_bufIdx][2], 0, 0, e->tp + 0xA, 0);
         AddPrim(D_801403A4_curOt + 0x43E, s);
         AddPrim(D_801403A4_curOt + 0x43E, tl);

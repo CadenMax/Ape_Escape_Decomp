@@ -1,14 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
 
-typedef struct Struct80116440 {
-    u8 unk00[0x18];
-    s32 (*cwc)(void *);                 // LIBGPU sys.o _cwc (GPU jump table +0x18)
-    s32 (*drs)(void *, void *);         // LIBGPU sys.o _drs (GPU jump table +0x1C)
-    s32 (*dws)(void *, void *);         // LIBGPU sys.o _dws (GPU jump table +0x20)
-} Struct80116440;
-
-extern Struct80116440 *D_80116440_gpuJtbPtr;
 extern u8 D_8011644A_gpuDebugLevel;
 extern void (*D_80116444_gpuPrintf)(void *, s32);
 extern volatile u32 *D_8011654C_gpuData;

@@ -19,13 +19,6 @@ typedef struct GroundBox {
     s16 sizeZ;                          // half-depth
 } GroundBox;
 
-// A query point (absolute, or relative to the object's centre, per test).
-typedef struct GroundPos {
-    s32 x;
-    s32 y;
-    s32 z;
-} GroundPos;
-
 // An x/z point (a curved ramp's corner).
 typedef struct PointXZ {
     s32 x;
@@ -66,26 +59,8 @@ typedef struct {
     s16 sizeY;                          // 0x10 the area box sizeY
 } AreaResult;
 
-// A RoomObj as the ramp and curved-ramp tests read it: the shape word's low byte (the sub-shape) as a byte.
-typedef struct {
-    s16 x;                              // 0x00 RoomObj.x
-    s16 y;                              // 0x02 RoomObj.y
-    s16 z;                              // 0x04 RoomObj.z
-    s16 sizeX;                          // 0x06 RoomObj.sizeX: the ramp half-length (along x for 0x4A/0x4C, along z otherwise); the curved ramp's radius
-    s16 sizeY;                          // 0x08 RoomObj.sizeY: height at the high end; the curved ramp's end height
-    s16 sizeZ;                          // 0x0A RoomObj.sizeZ: half the height at the low end (sizeZ * 2)
-    s16 unkC;
-    s16 unkE;
-    u8 subShape;                        // 0x10 low byte of RoomObj.shape
-    u8 pad11[0x24 - 0x11];
-    s16 unk24;                          // 0x24 band parameter of the curved ramp: the band test uses sizeX - unk24 as half-width around radius sizeX + unk24 from the corner (so it spans 2*unk24 .. 2*sizeX); RoomObj +0x24 is baseX in roomobj.h, so this is a per-shape reuse
-    s16 unk26;                          // 0x26 ramp height at the start (ang[0]) of the quarter turn: the height is unk26 + (sizeY - unk26) * (angle % 0x400) / 0x400, and min(unk26, sizeY) is the band's thickness; RoomObj +0x26 is baseY in roomobj.h
-    u8 pad28[4];
-    s16 unk2C;                          // 0x2C compared with 0 (sub-shapes 0x4A/0x4C) or 0x5A (0x4B/0x4D) to pick which end of the ramp is high (a facing in degrees: unverified); RoomObj +0x2C is the per-kind unk2C
-} ShapeObj;
-
 // A shape test of D_800AF260_groundShapes: nonzero when the point is on the shape; *height in, the height out.
-typedef s32 (*GroundShapeFn)(s16 shape, GroundBox *box, GroundPos *pos, s32 *height);
+typedef s32 (*GroundShapeFn)(s16 shape, GroundBox *box, Vec3i *pos, s32 *height);
 
 // D_800A4ED0_diagonalOrients: the orientation word of each diagonal sub-shape.
 typedef struct {
@@ -131,19 +106,19 @@ extern s32 ratan2(s32, s32);
 extern s32 SquareRoot0(s32);
 
 s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z);
-s32 Ground_RingObjHeight_8004F458(RoomObj *obj, GroundPos *pos, s32 *height);
-s32 Ground_RampObjTest_8004F534(ShapeObj *obj, GroundPos *pos, s32 *height);
-s32 Ground_CurvedRampHeight_8004F9A4(ShapeObj *o, GroundPos *p, GroundPos *q, s16 *out);
-s32 Ground_HalfPlaneGate_8004FF40(ShapeObj *obj, GroundPos *pos);
-s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, GroundBox *box, GroundPos *pos, s32 *height);
-s32 Ground_LyingTubeHeight_800500F8(s16 shape, GroundBox *box, GroundPos *pos, s32 *height);
-s32 Ground_RampObjHeight_8004F568(ShapeObj *obj, GroundPos *pos);
-s32 Ground_CurvedRampQuadrant_8004FCAC(ShapeObj *o, GroundPos *p, s32 m, s16 *out);
-s32 Ground_CurvedRampCentre_8004FE68(ShapeObj *obj, PointXZ *out);
+s32 Ground_RingObjHeight_8004F458(RoomObj *obj, Vec3i *pos, s32 *height);
+s32 Ground_RampObjTest_8004F534(RoomObj *obj, Vec3i *pos, s32 *height);
+s32 Ground_CurvedRampHeight_8004F9A4(RoomObj *o, Vec3i *p, Vec3i *q, s16 *out);
+s32 Ground_HalfPlaneGate_8004FF40(RoomObj *obj, Vec3i *pos);
+s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, GroundBox *box, Vec3i *pos, s32 *height);
+s32 Ground_LyingTubeHeight_800500F8(s16 shape, GroundBox *box, Vec3i *pos, s32 *height);
+s32 Ground_RampObjHeight_8004F568(RoomObj *obj, Vec3i *pos);
+s32 Ground_CurvedRampQuadrant_8004FCAC(RoomObj *o, Vec3i *p, s32 m, s16 *out);
+s32 Ground_CurvedRampCentre_8004FE68(RoomObj *obj, PointXZ *out);
 
 s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
     s32 out[2];
-    GroundPos pos;
+    Vec3i pos;
     s32 floor;
     s16 bestNode;
     s32 c38;
@@ -344,10 +319,12 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
     return floor;
 }
 
+// RoomObj fields as Ground_RoomObjHeight_8004DF58, Ground_RampObjTest_8004F534, Ground_RampObjHeight_8004F568, Ground_CurvedRampHeight_8004F9A4, Ground_CurvedRampQuadrant_8004FCAC, Ground_CurvedRampCentre_8004FE68 and Ground_HalfPlaneGate_8004FF40 use them:
+//   unk2C: compared with 0 (sub-shapes 0x4A/0x4C) or 0x5A (0x4B/0x4D) to pick which end of the ramp is high (a facing in degrees: unverified); RoomObj +0x2C is the per-kind unk2C
 s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
-    GroundPos v;
+    Vec3i v;
     s32 out[2];
-    GroundPos n;
+    Vec3i n;
     SVECTOR sv;
     s16 k;
     s32 r;
@@ -369,7 +346,7 @@ s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
             v.y = y;
             v.z = z;
 
-            if ((k >= 0x4E && k < 0x52) && Ground_HalfPlaneGate_8004FF40((ShapeObj *)o, &v) == 0) {
+            if ((k >= 0x4E && k < 0x52) && Ground_HalfPlaneGate_8004FF40(o, &v) == 0) {
                 return 0;
             }
 
@@ -389,7 +366,7 @@ s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
             n.x = 0;
             n.y = 0;
             n.z = 0;
-            r = Ground_CurvedRampHeight_8004F9A4((ShapeObj *)o, &v, &n, (s16 *)&sv);
+            r = Ground_CurvedRampHeight_8004F9A4(o, &v, &n, (s16 *)&sv);
             if (r < 0) {
                 return 0;
             }
@@ -440,7 +417,7 @@ s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
             v.y = y;
             v.z = z;
 
-            if (Ground_RampObjTest_8004F534((ShapeObj *)o, &v, out) == 0) {
+            if (Ground_RampObjTest_8004F534(o, &v, out) == 0) {
                 return 0;
             }
 
@@ -483,7 +460,7 @@ s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
     }
 }
 
-s32 Ground_ShapeFlat_8004E35C(s16 shape, GroundBox *box, GroundPos *pos, s32 *height) {
+s32 Ground_ShapeFlat_8004E35C(s16 shape, GroundBox *box, Vec3i *pos, s32 *height) {
     s16 x;
     s16 y;
 
@@ -525,7 +502,7 @@ s32 Ground_ShapeFlat_8004E35C(s16 shape, GroundBox *box, GroundPos *pos, s32 *he
 }
 
 // D_800AF260_groundShapes shapes 3-6, 0x2A-0x2D (0x4A-0x4D fall through): 0x80-wide strips along x or z (or both near the centre) at height size[1]; solid only while Game.queryMode == 1 (probe)
-s32 Ground_ShapeProbeStrip_8004E464(s16 shape, GroundBox *size, GroundPos *pos, s32 *out) {
+s32 Ground_ShapeProbeStrip_8004E464(s16 shape, GroundBox *size, Vec3i *pos, s32 *out) {
     s16 dir;
     s32 x;
     s32 z;
@@ -589,7 +566,7 @@ check:
 }
 
 // D_800AF260_groundShapes shapes 0x2E-0x35: like Ground_ShapeProbeStrip_8004E464 but the strip or corner is offset 0x100 from the centre; solid only while Game.queryMode == 1 (probe)
-s32 Ground_ShapeProbeStripOffset_8004E65C(s16 shape, GroundBox *box, GroundPos *pos, s32 *height) {
+s32 Ground_ShapeProbeStripOffset_8004E65C(s16 shape, GroundBox *box, Vec3i *pos, s32 *height) {
     s16 dir;
     s16 offx;
     s16 offz;
@@ -729,7 +706,7 @@ s32 Ground_ShapeProbeDiagonal_8004E918(s16 shape, GroundBox *box, VECTOR *pos, s
     return 0;
 }
 
-s32 Ground_ShapeSlope45_8004EA3C(s16 shape, GroundBox *size, GroundPos *pos, s32 *out) {
+s32 Ground_ShapeSlope45_8004EA3C(s16 shape, GroundBox *size, Vec3i *pos, s32 *out) {
     s32 old;
     s32 t;
 
@@ -811,7 +788,7 @@ s32 Ground_ShapeSlope45_8004EA3C(s16 shape, GroundBox *size, GroundPos *pos, s32
     return 1;
 }
 
-s32 Ground_ShapeRound_8004EC5C(s16 shape, GroundBox *size, GroundPos *pos, s32 *out) {
+s32 Ground_ShapeRound_8004EC5C(s16 shape, GroundBox *size, Vec3i *pos, s32 *out) {
     s32 height;
 
     *out = 0;
@@ -844,7 +821,7 @@ s32 Ground_ShapeRound_8004EC5C(s16 shape, GroundBox *size, GroundPos *pos, s32 *
     return 0;
 }
 
-s32 Ground_ShapeSlopeHalf_8004ED50(s16 shape, GroundBox *size, GroundPos *pos, s32 *out) {
+s32 Ground_ShapeSlopeHalf_8004ED50(s16 shape, GroundBox *size, Vec3i *pos, s32 *out) {
 
     if (pos->x < -size->sizeX || size->sizeX < pos->x ||
         pos->z < -size->sizeZ || size->sizeZ < pos->z) {
@@ -883,7 +860,7 @@ s32 Ground_ShapeSlopeHalf_8004ED50(s16 shape, GroundBox *size, GroundPos *pos, s
     return 1;
 }
 
-s32 Ground_ShapeSlopeQuarter_8004EEB4(s16 shape, GroundBox *size, GroundPos *pos, s32 *out) {
+s32 Ground_ShapeSlopeQuarter_8004EEB4(s16 shape, GroundBox *size, Vec3i *pos, s32 *out) {
     *out = 0;
 
     if (pos->x < -size->sizeX || size->sizeX < pos->x ||
@@ -929,7 +906,7 @@ s32 Ground_ShapeSlopeQuarter_8004EEB4(s16 shape, GroundBox *size, GroundPos *pos
     return 1;
 }
 
-s32 Ground_ShapeSlopeBox_8004F020(s16 shape, GroundBox *size, GroundPos *pos, s32 *out) {
+s32 Ground_ShapeSlopeBox_8004F020(s16 shape, GroundBox *size, Vec3i *pos, s32 *out) {
     s16 h;
 
     if (pos->x < -size->sizeX || size->sizeX < pos->x ||
@@ -1017,7 +994,7 @@ s32 Ground_ShapeDiagonalHalf_8004F350(s16 shape, GroundBox *box, VECTOR *pos, s3
     return 1;
 }
 
-s32 Ground_RingObjHeight_8004F458(RoomObj *obj, GroundPos *pos, s32 *height) {
+s32 Ground_RingObjHeight_8004F458(RoomObj *obj, Vec3i *pos, s32 *height) {
     s32 range;
     s32 half;
     s32 dist;
@@ -1040,7 +1017,7 @@ s32 Ground_RingObjHeight_8004F458(RoomObj *obj, GroundPos *pos, s32 *height) {
     return 1;
 }
 
-s32 Ground_RampObjTest_8004F534(ShapeObj *obj, GroundPos *pos, s32 *height) {
+s32 Ground_RampObjTest_8004F534(RoomObj *obj, Vec3i *pos, s32 *height) {
     s32 h;
 
     *height = 0;
@@ -1049,7 +1026,7 @@ s32 Ground_RampObjTest_8004F534(ShapeObj *obj, GroundPos *pos, s32 *height) {
     return h != 0;
 }
 
-s32 Ground_RampObjHeight_8004F568(ShapeObj *obj, GroundPos *pos) {
+s32 Ground_RampObjHeight_8004F568(RoomObj *obj, Vec3i *pos) {
     s32 limit = 0x48;
     s32 x = obj->x;
     s32 px = pos->x;
@@ -1061,7 +1038,7 @@ s32 Ground_RampObjHeight_8004F568(ShapeObj *obj, GroundPos *pos) {
     s32 h2;
     s32 d;
 
-    if ((obj->subShape == 0x4A) || (obj->subShape == 0x4C)) {
+    if ((*(u8 *)&obj->shape == 0x4A) || (*(u8 *)&obj->shape == 0x4C)) {
         h = obj->sizeX;
         if ((abs(dx) > h) || (abs(dz) > limit)) {
             return 0;
@@ -1160,7 +1137,7 @@ done:
     return res;
 }
 
-s32 Ground_TestShape_8004F8A4(s32 shape, RoomObj *obj, GroundPos *pos, ShapeSpan *out) {
+s32 Ground_TestShape_8004F8A4(s32 shape, RoomObj *obj, Vec3i *pos, ShapeSpan *out) {
     ShapeQuery work;
     s32 ret;
 
@@ -1171,7 +1148,7 @@ s32 Ground_TestShape_8004F8A4(s32 shape, RoomObj *obj, GroundPos *pos, ShapeSpan
     work.rot[1] = obj->sizeY;
     work.rot[2] = obj->sizeZ;
     work.out[0] = obj->y;
-    ret = D_800AF260_groundShapes[shape](shape, (GroundBox *)work.rot, (GroundPos *)work.pos, work.out);
+    ret = D_800AF260_groundShapes[shape](shape, (GroundBox *)work.rot, (Vec3i *)work.pos, work.out);
 
     if ((shape - 0x40) < 4U) {
         out->y = obj->y - work.out[1];
@@ -1184,7 +1161,7 @@ s32 Ground_TestShape_8004F8A4(s32 shape, RoomObj *obj, GroundPos *pos, ShapeSpan
     return ret;
 }
 
-s32 Ground_CurvedRampHeight_8004F9A4(ShapeObj *o, GroundPos *p, GroundPos *q, s16 *out) {
+s32 Ground_CurvedRampHeight_8004F9A4(RoomObj *o, Vec3i *p, Vec3i *q, s16 *out) {
     VECTOR v;
     SVECTOR sv;
     PointXZ c;
@@ -1202,8 +1179,8 @@ s32 Ground_CurvedRampHeight_8004F9A4(ShapeObj *o, GroundPos *p, GroundPos *q, s1
 
     if (o->y < -q->z + p->y) return -1;
     Ground_CurvedRampCentre_8004FE68(o, &c);
-    s = o->sizeX - o->unk24;
-    r = o->unk24 + o->sizeX;
+    s = o->sizeX - o->baseX;
+    r = o->baseX + o->sizeX;
     if (r == 0) r = 1;
     d = Vec_Length_80046638(c.x - p->x, 0, c.z - p->z);
     if (s + m < ABS(r - d)) {
@@ -1235,25 +1212,25 @@ s32 Ground_CurvedRampHeight_8004F9A4(ShapeObj *o, GroundPos *p, GroundPos *q, s1
         }
     }
 
-    k = o->unk26;
+    k = o->baseY;
     t = (o->sizeY - k) * (a % 0x400);
     res = k + t / 0x400;
     v.vx = p->z - c.z;
     v.vy = 0;
     v.vz = p->x - c.x;
     VectorNormalS(&v, &sv);
-    out[0] = ((((o->sizeY - o->unk26) * sv.vx) / 4096) * 204800) / (r * 628);
-    out[1] = ((((o->unk26 - o->sizeY) * sv.vz) / 4096) * 204800) / (r * 628);
+    out[0] = ((((o->sizeY - o->baseY) * sv.vx) / 4096) * 204800) / (r * 628);
+    out[1] = ((((o->baseY - o->sizeY) * sv.vz) / 4096) * 204800) / (r * 628);
     return res;
 }
 
-s32 Ground_CurvedRampQuadrant_8004FCAC(ShapeObj *o, GroundPos *p, s32 m, s16 *out) {
+s32 Ground_CurvedRampQuadrant_8004FCAC(RoomObj *o, Vec3i *p, s32 m, s16 *out) {
     s32 w = o->sizeX;
     s32 d = o->sizeZ;
     s32 w2 = w + m;
     s32 d2 = d + m;
 
-    switch (o->subShape) {
+    switch (*(u8 *)&o->shape) {
     case 0x46:
         if (o->x + w < p->x || p->x < o->x - w2 || o->z + d < p->z || p->z < o->z - d2) {
             return -1;
@@ -1293,8 +1270,8 @@ s32 Ground_CurvedRampQuadrant_8004FCAC(ShapeObj *o, GroundPos *p, s32 m, s16 *ou
     return 0;
 }
 
-s32 Ground_CurvedRampCentre_8004FE68(ShapeObj *obj, PointXZ *out) {
-    switch (obj->subShape) {
+s32 Ground_CurvedRampCentre_8004FE68(RoomObj *obj, PointXZ *out) {
+    switch (*(u8 *)&obj->shape) {
     case 0x46:
         out->x = obj->x + obj->sizeX;
         out->z = obj->z + obj->sizeZ;
@@ -1317,8 +1294,8 @@ s32 Ground_CurvedRampCentre_8004FE68(ShapeObj *obj, PointXZ *out) {
 }
 
 // room object sub-shapes 0x4E-0x51: true when the point is on one side (z <, x <, z >, x >) of the object's centre line
-s32 Ground_HalfPlaneGate_8004FF40(ShapeObj *obj, GroundPos *pos) {
-    switch (obj->subShape) {
+s32 Ground_HalfPlaneGate_8004FF40(RoomObj *obj, Vec3i *pos) {
+    switch (*(u8 *)&obj->shape) {
     case 0x4E:
         if (pos->z < obj->z) {
             return 1;
@@ -1344,7 +1321,7 @@ s32 Ground_HalfPlaneGate_8004FF40(ShapeObj *obj, GroundPos *pos) {
     return 0;
 }
 
-s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, GroundBox *box, GroundPos *pos, s32 *height) {
+s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, GroundBox *box, Vec3i *pos, s32 *height) {
     s32 dz;
     s32 dx;
     s32 rz;
@@ -1389,7 +1366,7 @@ s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, GroundBox *box, GroundPos *pos,
 }
 
 // Sub-shapes 0x53 (axis x) / 0x54 (axis z): height on a lying tube of radius size[0|2] with a 0x200-thick wall, +-sqrt((r+-0x100)^2 - d^2), and the slope in D_800AF3CC_groundSlopeX/D_800AF3D0_groundSlopeZ
-s32 Ground_LyingTubeHeight_800500F8(s16 shape, GroundBox *box, GroundPos *pos, s32 *height) {
+s32 Ground_LyingTubeHeight_800500F8(s16 shape, GroundBox *box, Vec3i *pos, s32 *height) {
     s32 d;
     s32 r;
 

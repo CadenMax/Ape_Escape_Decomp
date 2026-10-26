@@ -212,6 +212,18 @@ typedef struct {
     u32 code[2];
 } DR_AREA;
 
+// Texture window (SetTexWindow).
+typedef struct {
+    u32 tag;
+    u32 code[2];
+} DR_TWIN;
+
+// Drawing offset (SetDrawOffset).
+typedef struct {
+    u32 tag;
+    u32 code[2];
+} DR_OFFSET;
+
 // Move image (SetDrawMove).
 typedef struct {
     u32 tag;
