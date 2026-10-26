@@ -98,12 +98,11 @@ typedef struct Game {
     DrawBuffer db[2];               // 0x0010
     s32 freezeFlags;            // 0x8100 systems paused: bit 0 Spike/camera/gadgets, bit 1 monkeys, bit 2 ZAKO, bit 3 room objects and mechanisms; 7 while an event camera plays, 1 on stage entry, -1 while exiting
     s32 unk8104;                    // 0x8104 returned by Unused_GetGame8104_8005E00C (no caller); nothing writes it
-    u8 stageName[0x10];             // 0x8108 glyph bytes (ASCII - 0x31)
-    u8 pad8118[0x10];               // 0x8118 the tail of the stage name: Briefing_Main_8013683C (bns.021800) copies the
-                                    //      whole NUL-terminated name from 0x8108 (up to 18 characters plus the NUL,
-                                    //      e.g. "Monkey Hot Springs"), so it runs into these bytes, and
-                                    //      Pause_StatusScreen_8008242C draws it from D_800F4518_stageName. The 1999
-                                    //      prototype has no such gap: its gameMode follows the 16-byte name directly
+    u8 stageName[0x20];             // 0x8108 glyph bytes (ASCII - 0x31): Briefing_Main_8013683C (bns.021800) copies the
+                                    //      whole NUL-terminated name here (up to 18 characters plus the NUL, e.g.
+                                    //      "Monkey Hot Springs"), Pause_StatusScreen_8008242C draws it from
+                                    //      D_800F4518_stageName. The 1999 prototype's buffer was 16 bytes: its gameMode
+                                    //      follows the name directly
     u16 gameMode;                   // 0x8128 docs/game-modes.md
     u16 stageKind;                  // 0x812A Room_Kind_80010CA4(room id) (Room_Enter_80031B80)
     u16 stage;                      // 0x812C
