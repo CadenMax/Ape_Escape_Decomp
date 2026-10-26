@@ -46,12 +46,6 @@ typedef struct AnimTarget {
     u32 *animData;                      // object header animData (player.h 0x18): the data after the anim table
 } AnimTarget;
 
-typedef struct Actor {
-    ModelHdr *model;                       // model header (object header +0x00)
-    s32 unk4;
-    s32 prims;                          // polygon list passed to Model_EmitPrims
-} Actor;
-
 typedef struct Scratch {
     u32 cols[240];                      // colours the prim emitters read (scratchpad 0x1F800000): GTE-lit model colours, plus the tint when nonzero
     s16 fogScale;                       // scratchpad draw block +0x3C0
@@ -72,13 +66,6 @@ typedef struct {
     u8 pad30[0x30];
     SVECTOR dir;                        // facing (Room56BossPart.dir)
 } Room56BossDrawPartActor;
-
-typedef struct Emitter {
-    CollisionShape *obj;
-    s16 x;
-    s16 y;
-    s16 z;
-} Emitter;
 
 typedef struct UnkMtx {
     u8 pad0[0x14]; // 0x00
@@ -204,7 +191,7 @@ extern s8 D_800EC392_heldGadget;
 extern u8 D_800E69D6_camSlingshotAim;
 
 extern void Model_BindAuto_80015BC0(AnimTarget *, void *);
-extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
+extern void Model_EmitPrims_800180D8(s32 *, PrimHead *, s32 *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
@@ -284,9 +271,9 @@ void SpecterLand_Room56Boss_BindPartModel_8013D000(s32 idx, AnimTarget *mdl, u32
 // ModelHdr fields as SpecterLand_Room56Boss_EmitModelTinted_8013D0A0 uses them:
 //   colourCount: colour count (Model_BindAuto Hdr.colourCount)
 //   colours: CVECTOR colour words after the header (+0xC), lit by the GTE
-void SpecterLand_Room56Boss_EmitModelTinted_8013D0A0(s32 *ot, s32 *verts, Actor *self, s32 tint) {
+void SpecterLand_Room56Boss_EmitModelTinted_8013D0A0(s32 *ot, s32 *verts, BoundModel *self, s32 tint) {
     Scratch *sp = (Scratch *)0x1F800000;
-    s32 temp = self->prims;
+    PrimHead *temp = self->prims;
     s32 i;
     u32 *src;
     u32 *dst;
@@ -348,11 +335,11 @@ s32 SpecterLand_Room56Boss_DrawPart_8013D1FC(Room56BossDrawPartActor *self, void
     ScaleMatrix(self->boneMats, scale);
     Model_PoseBones_800157A0(self, 3);
     Model_ProjectVerts_80016A80(self);
-    SpecterLand_Room56Boss_EmitModelTinted_8013D0A0((s32 *)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot), (s32 *)&D_800E7DC0_projVerts, (Actor *)self, color);
+    SpecterLand_Room56Boss_EmitModelTinted_8013D0A0((s32 *)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot), (s32 *)&D_800E7DC0_projVerts, (BoundModel *)self, color);
     return 0;
 }
 
-void SpecterLand_Room56Boss_AddHitSphere_8013D33C(Emitter *em, s32 owner, s32 radius, s16 attack, s16 collFlags) {
+void SpecterLand_Room56Boss_AddHitSphere_8013D33C(HitSphereObj *em, s32 owner, s32 radius, s16 attack, s16 collFlags) {
     s32 dx;
     s32 dz;
     CollisionShape *obj;
@@ -360,25 +347,25 @@ void SpecterLand_Room56Boss_AddHitSphere_8013D33C(Emitter *em, s32 owner, s32 ra
     dx = D_800EC2A0_player.posX - em->x;
     dz = D_800EC2A0_player.posZ - em->z;
     if (((dx * dx) + (dz * dz)) > 0x24000) {
-        em->obj = 0;
+        em->shape = 0;
         return;
     }
 
     obj = Collision_AllocShape_80072280();
-    em->obj = obj;
+    em->shape = obj;
     if (obj != 0) {
         obj->x = em->x;
-        em->obj->y = em->y;
-        em->obj->z = em->z;
-        em->obj->radius = radius;
-        em->obj->attack = attack | 1;
-        em->obj->flags = collFlags;
-        Collision_Set_80071EA4(7, (s32 *)em->obj, (void *)owner);
+        em->shape->y = em->y;
+        em->shape->z = em->z;
+        em->shape->radius = radius;
+        em->shape->attack = attack | 1;
+        em->shape->flags = collFlags;
+        Collision_Set_80071EA4(7, (s32 *)em->shape, (void *)owner);
     }
 }
 
 void SpecterLand_Room56Boss_AddHitSphereNoAttack_8013D450(int a, int b, int c, s16 d) {
-    SpecterLand_Room56Boss_AddHitSphere_8013D33C((Emitter *)a, b, c, 0, d);
+    SpecterLand_Room56Boss_AddHitSphere_8013D33C((HitSphereObj *)a, b, c, 0, d);
 }
 
 // ---- Shards ---------------------------------------------------------------

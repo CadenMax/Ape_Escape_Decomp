@@ -1,35 +1,8 @@
 #include "ctx.h"
 #include "skiracer.h"
-#include "banana.h"
-
-typedef struct {
-    u16 x;                              // screen x
-    u16 y;                              // screen y
-    u16 w;                              // width
-    u16 h;                              // height
-    u16 u;                              // texture u
-    u16 v;                              // texture v
-    s16 tpage;                          // texture page, for SetDrawMode
-    u16 clut;                           // CLUT
-} Entry;
-
-typedef struct {
-    u8 pad0[8];
-    s16 x0;                             // SPRT_8 x0, pen x
-    s16 y0;                             // SPRT_8 y0, pen y
-    u8 u0;                              // SPRT_8 u0, (c & 0xF) << 3
-    u8 v0;                              // SPRT_8 v0, (c & 0x70) >> 1
-    s16 clut;                           // SPRT_8 clut
-} Glyph;
-
-typedef struct {
-    u8 pad0[8];
-    s16 x0;                             // SPRT x0
-    s16 y0;                             // SPRT y0
-    u16 uv;                             // SPRT u0 | v0 << 8, one halfword
-    u16 clut;                           // SPRT clut
-    s32 wh;                             // SPRT w | h << 16, one word
-} Box;
+#include "libgpu.h"
+#include "ski.h"
+#include "gpuwords.h"
 
 extern u32 *D_801403A4_curOt;
 extern s16 D_80140366_textClut;
@@ -38,19 +11,19 @@ extern s16 D_801403D0_bufIdx;
 extern u16 D_80140278_rankSpriteUV2P[4];
 extern u16 D_80140280_rankSpriteClut2P[4];
 extern s16 D_8014034C_speedKmh[4];
-extern Glyph D_80140D30_textGlyphs[][0x80];
+extern SPRT_8 D_80140D30_textGlyphs[][0x80];
 extern s16 D_8015DA08_messageTimers[];
 extern s16 D_80144E60_messageX[];
 extern s16 D_80144E70_messageY[];
 extern u8 *D_80155920_messageText[];
-extern Entry D_8013832C_bannerTable[];
+extern SkiBanner D_8013832C_bannerTable[];
 extern SPRT D_80141D30_bannerSprites[];
 extern DR_MODE D_80140518_bannerDrawMode[];
 extern DR_MODE D_801420B0_textDrawModesCopy[];
 extern DR_MODE D_8015F228_textDrawModes[];
 extern SPRT D_80141D58_courseMapSprites[];
 extern DR_MODE D_80144E28_courseMapDrawModes[];
-extern Box D_801558D0_rankSprites[];
+extern SprtWords D_801558D0_rankSprites[];
 extern s16 D_80179D58_gridOrder[];
 extern s16 D_80179D38_rankOrder[];
 extern SkiRacer D_80141E30_racers[];
@@ -70,7 +43,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
     s16 x0;
     u32 *t;
-    Glyph *g;
+    SPRT_8 *g;
 
     x0 = x;
     t = D_801403A4_curOt + 0x43E;
@@ -120,7 +93,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
     u8 *p;
     u8 *q;
     s16 y2;
-    Entry *e;
+    SkiBanner *e;
     u16 t0;
     u16 t2;
     u16 t4;
@@ -131,7 +104,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
     s16 y;
     s16 f;
     SkiRacer *pl;
-    Box *b;
+    SprtWords *b;
 
     ot = D_801403A4_curOt + 0x43E;
 

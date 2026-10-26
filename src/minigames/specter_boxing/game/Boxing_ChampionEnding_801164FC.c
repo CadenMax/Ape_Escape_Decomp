@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
 typedef struct Mode {
     u32 w[3];
@@ -12,15 +13,13 @@ typedef struct Spr {
     u8 pad10[4];
 } Spr;
 
-
-
 typedef struct Txt {
     s16 unk0;
     s16 var1;                           // first variable slot of the text record: DrawText code FF41 prints start[1]; here the KO-count digit in D_8012F0F0_championRecordText ("5W 0L nKO")
     u8 pad4[0x14];
 } Txt;
 
-extern u16 D_80135EA0_textures[];
+extern Tex D_80135EA0_textures[];
 extern Spr D_8012EFDC_championSprites[];
 extern u32 D_801473D0_hudOts[][0x10];
 extern u32 D_801477A0_ots[][2][0x400];
@@ -76,9 +75,9 @@ void Boxing_ChampionEnding_801164FC(s16 digit) {
     Boxing_InitConfetti_801042F8();
 
     for (i = 0; i < 4; i++) {
-        (&D_8012EFDC_championSprites[0].uv0)[i * 10] = D_80135EA0_textures[172];
-        D_8012EFDC_championSprites[i].clut = D_80135EA0_textures[169];
-        SetDrawMode(&buf[i], 0, 0, (s16)D_80135EA0_textures[168] + (i & 1), 0);
+        (&D_8012EFDC_championSprites[0].uv0)[i * 10] = D_80135EA0_textures[21].uv0;
+        D_8012EFDC_championSprites[i].clut = D_80135EA0_textures[21].clut;
+        SetDrawMode(&buf[i], 0, 0, D_80135EA0_textures[21].tpage + (i & 1), 0);
     }
 
     for (j = 0; j < 2; j++) {

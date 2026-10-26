@@ -1,5 +1,7 @@
 #include "ctx.h"
 
+// A VECTOR (D_80173DA0_crossVec and D_80173DB0_crossNormal are VECTORs, as Ski_UpdateCamera_80117B94 declares them) with int
+// members: the bytes need int, not VECTOR's long, in the products
 typedef struct {
     s32 vx, vy, vz, pad;
 } Vec;

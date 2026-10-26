@@ -1,16 +1,10 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 smallMotor;                      // actuator byte 0 of PadSetAct(port, &smallMotor, 2) (DualShock; PadSetActAlign table 00 01 FF..): 1 while D_80135E38_vibSmallTimer runs; for the PadGetState 2 pad (PadSetAct from &unk1, 3 bytes) a D_8012EE20_vibPatterns 0/1 byte
-    u8 pad3[5];
-} E8;
+#include "minigame_pad.h"
 
 extern u16 D_80135D0A_playerFlags;
 extern s16 D_80135E2C_padState[2];
 extern s32 D_80135C54_padActAlign;
-extern E8 D_8016A468_padAct[];
+extern MinigamePadAct D_8016A468_padAct[];
 extern s16 PadGetState(s32);
 extern void PadSetAct(s32, u8 *, s32);
 extern s32 PadSetActAlign(s32, s32 *);

@@ -1,13 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 b[64];
-} E64;
-
-typedef struct {
-    u8 a[12];
-    u8 b[12];
-} Pair;
+#include "libgpu.h"
 
 extern s16 D_80135D0A_playerFlags;
 extern u16 D_80135D08_gameFlags;
@@ -17,9 +9,9 @@ extern u32 *D_80135D50_hudOt;
 extern s16 D_80135E4A_notPaused;
 extern s16 D_80135D98_bufIdx;
 extern Bytes16 D_8012ED0C_splitDividers[];
-extern E64 D_8016A3E8_drawEnvPrims[];
-extern Pair D_8016A588_splitDrawOffsets[];
-extern Pair D_8016A4A0_splitDrawAreas[];
+extern DR_ENV D_8016A3E8_drawEnvPrims[];
+extern DR_OFFSET D_8016A588_splitDrawOffsets[][2];
+extern DR_AREA D_8016A4A0_splitDrawAreas[][2];
 extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
 extern void ClearOTag(u32 *, s32);
 extern void Boxing_UpdateFight_80114818(void);
@@ -63,11 +55,11 @@ s32 Boxing_FightFrame_8011493C(void) {
         AddPrim(p, &D_8012ED0C_splitDividers[D_80135D98_bufIdx]);
         AddPrim(p, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
         AddPrims(p, D_80135D94_curOt2, D_80135D94_curOt2 + 0x3FF);
-        AddPrim(p, D_8016A588_splitDrawOffsets[D_80135D98_bufIdx].b);
-        AddPrim(p, D_8016A4A0_splitDrawAreas[D_80135D98_bufIdx].b);
+        AddPrim(p, &D_8016A588_splitDrawOffsets[D_80135D98_bufIdx][1]);
+        AddPrim(p, &D_8016A4A0_splitDrawAreas[D_80135D98_bufIdx][1]);
         AddPrims(p, D_80135D90_curOt, D_80135D90_curOt + 0x3FF);
-        AddPrim(p, D_8016A588_splitDrawOffsets[D_80135D98_bufIdx].a);
-        AddPrim(p, D_8016A4A0_splitDrawAreas[D_80135D98_bufIdx].a);
+        AddPrim(p, &D_8016A588_splitDrawOffsets[D_80135D98_bufIdx][0]);
+        AddPrim(p, &D_8016A4A0_splitDrawAreas[D_80135D98_bufIdx][0]);
     }
 
     return 0;

@@ -34,12 +34,6 @@ typedef struct ModelEntry {
     s32 animOfs;                        // .ZED offset of this type's animation block (u16 count, then the {start, end} table)
 } ModelEntry;
 
-typedef struct Actor {
-    ModelHdr *model;                       // 0x00 FinalGetBoss.model (model header)
-    s32 unk4;
-    s32 unk8;
-} Actor;
-
 typedef struct DrawModelTintedScratch {
     u32 cols[240];                      // colours the prim emitters read (scratchpad 0x1F800000): the model colours through the GTE at full intensity, or at half (0x800) plus the tint when tint is nonzero
     s16 fogScale;                       // copy of D_800EC060_roomGrid.fogScale
@@ -49,13 +43,6 @@ typedef struct DrawModelTintedScratch {
     u8 pad3C8[0x2C];
     u8 emitFlags;                       // Model_EmitPrims emit flags (6 here)
 } DrawModelTintedScratch;
-
-typedef struct Emitter {
-    CollisionShape *shape;                         // 0x00 hit sphere from Collision_AllocShape (0 when Spike is far)
-    s16 x;                              // position (FinalGetShockwave / FinalGetOrb pos.vx)
-    s16 y;                              // position (FinalGetShockwave / FinalGetOrb pos.vy)
-    s16 z;                              // position (FinalGetShockwave / FinalGetOrb pos.vz)
-} Emitter;
 
 typedef struct Unk8013E730 {
     u8 unk00[0x1C];
@@ -150,7 +137,7 @@ extern u8 D_80142323_drawDefeated;
 extern SVECTOR D_80142318_bossCenterP2;
 
 extern void Model_BindAuto_80015BC0(FinalGetBoss *, void *);
-extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
+extern void Model_EmitPrims_800180D8(s32 *, PrimHead *, s32 *);
 extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, s32 *, FinalGetBoss *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
@@ -232,9 +219,9 @@ void FinalGet_BindModel_8013D000(s32 idx, FinalGetBoss *self, FinalGetAnim **ani
 // ModelHdr fields as FinalGet_DrawModelTinted_8013D0A0 uses them:
 //   colourCount: colour count (Model_BindAuto Hdr.colourCount): CVECTOR words lit into the scratchpad
 //   colours: CVECTOR colour words after the header (+0xC), lit by the GTE
-void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, Actor *actor, s32 tint) {
+void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, BoundModel *actor, s32 tint) {
     DrawModelTintedScratch *sp = (DrawModelTintedScratch *)0x1F800000;
-    s32 model = actor->unk8;
+    PrimHead *model = actor->prims;
     s32 i;
     u32 *src;
     u32 *dst;
@@ -270,7 +257,7 @@ void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, Actor *actor, s32 tint
     Model_EmitPrims_800180D8(ot, model, out);
 }
 
-void FinalGet_AddHitSphere_8013D1FC(Emitter *em, s32 owner, s32 radius, s16 attack, s16 collFlags) {
+void FinalGet_AddHitSphere_8013D1FC(HitSphereObj *em, s32 owner, s32 radius, s16 attack, s16 collFlags) {
     s32 dx;
     s32 dz;
     CollisionShape *obj;
@@ -297,7 +284,7 @@ void FinalGet_AddHitSphere_8013D1FC(Emitter *em, s32 owner, s32 radius, s16 atta
 }
 
 void FinalGet_OrbHitSphere_8013D310(int a, int b, int c, s16 d) {
-    FinalGet_AddHitSphere_8013D1FC((Emitter *)a, b, c, 0, d);
+    FinalGet_AddHitSphere_8013D1FC((HitSphereObj *)a, b, c, 0, d);
 }
 
 // ---- Chunks ---------------------------------------------------------------
@@ -584,7 +571,7 @@ s32 FinalGet_BossDraw_8013DB94(FinalGetBoss *self, void *scale, s32 color) {
         return 0;
     }
 
-    FinalGet_DrawModelTinted_8013D0A0(D_800EC418_gameOt, (s32 *)&D_800E7DC0_projVerts, (Actor *)self, color);
+    FinalGet_DrawModelTinted_8013D0A0(D_800EC418_gameOt, (s32 *)&D_800E7DC0_projVerts, (BoundModel *)self, color);
     return 0;
 }
 
@@ -763,7 +750,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
 
             Effect_DrawTexturedSphere_8006E614(&e->pos, s + 0x70, 5, 0x808080);
             Effect_DrawTexturedSphere_8006E614(&e->pos, s + ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9), 1, 0x808080);
-            FinalGet_AddHitSphere_8013D1FC((Emitter *)e, (s32)&D_80142338_boss, s, 0x400, 0x200);
+            FinalGet_AddHitSphere_8013D1FC((HitSphereObj *)e, (s32)&D_80142338_boss, s, 0x400, 0x200);
             e->timer--;
             if (e->timer == 0) {
                 e->state = 0;

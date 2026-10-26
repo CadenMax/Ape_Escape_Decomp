@@ -48,12 +48,6 @@ typedef struct AnimObj {
     void *animData;                     // animation data past the {start, end} table
 } AnimObj;
 
-typedef struct Actor {
-    ModelHdr *model;                       // model header
-    s32 unk4;
-    s32 prims;                          // polygon packets for Model_EmitPrims_800180D8
-} Actor;
-
 typedef struct Scratch {
     u32 colours[240];                   // lit colours (scratchpad 0x1F800000)
     s16 fogScale;                       // depth-cue scale (D_800EC060_roomGrid.fogScale)
@@ -147,7 +141,7 @@ extern RingEffect D_80141804_deathRings[];
 extern u8 D_8014175C_hitRing[];
 
 extern void Model_BindAuto_80015BC0(AnimObj *, void *);
-extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
+extern void Model_EmitPrims_800180D8(s32 *, PrimHead *, s32 *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
@@ -218,9 +212,9 @@ void SpecterLand_BindModel_8013D440(s32 idx, AnimObj *obj, Room46BossAnimRange *
 // ModelHdr fields as SpecterLand_EmitModelTinted_8013D4E0 uses them:
 //   colourCount: colours lit by the GTE loop
 //   colours: the model's colours (header + 0xC)
-void SpecterLand_EmitModelTinted_8013D4E0(s32 *ot, s32 *verts, Actor *actor, s32 tint) {
+void SpecterLand_EmitModelTinted_8013D4E0(s32 *ot, s32 *verts, BoundModel *actor, s32 tint) {
     Scratch *sp = (Scratch *)0x1F800000;
-    s32 temp = actor->prims;
+    PrimHead *temp = actor->prims;
     s32 i;
     u32 *src;
     u32 *dst;
@@ -282,7 +276,7 @@ s32 SpecterLand_DrawModel_8013D63C(DrawModelActor *actor, void *scale, s32 tint)
     ScaleMatrix(actor->boneMats, scale);
     Model_PoseBones_800157A0(actor, 3);
     Model_ProjectVerts_80016A80(actor);
-    SpecterLand_EmitModelTinted_8013D4E0((s32 *)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot), (s32 *)&D_800E7DC0_projVerts, (Actor *)actor, tint);
+    SpecterLand_EmitModelTinted_8013D4E0((s32 *)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot), (s32 *)&D_800E7DC0_projVerts, (BoundModel *)actor, tint);
     return 0;
 }
 

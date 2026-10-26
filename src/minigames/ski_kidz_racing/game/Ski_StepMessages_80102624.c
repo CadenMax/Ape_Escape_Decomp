@@ -1,44 +1,24 @@
 #include "ctx.h"
-#include "banana.h"
-
-typedef struct {
-    SPRT buf0;                          // sprite for buffer 0
-    SPRT buf1;                          // sprite for buffer 1 (copy of buf0)
-} StructA;
-
-typedef struct {
-    DR_MODE buf0;                          // DR_MODE for buffer 0
-    DR_MODE buf1;                          // DR_MODE for buffer 1 (copy of buf0)
-} StructB;
-
-typedef struct {
-    u16 x;                              // screen x
-    u16 y;                              // screen y
-    u16 w;                              // width
-    u16 h;                              // height
-    u16 u;                              // texture u
-    u16 v;                              // texture v
-    s16 tpage;                          // texture page, for SetDrawMode
-    u16 clut;                           // CLUT
-} Entry;
+#include "libgpu.h"
+#include "ski.h"
 
 extern s16 D_8015DA08_messageTimers[];
 extern s16 D_80144E60_messageX[];
 extern s16 D_80144E70_messageY[];
 extern u8 *D_80155920_messageText[];
-extern Entry D_8013832C_bannerTable[];
-extern StructA D_80141D30_bannerSprites;
-extern StructB D_80140518_bannerDrawMode;
+extern SkiBanner D_8013832C_bannerTable[];
+extern SPRT D_80141D30_bannerSprites[];
+extern DR_MODE D_80140518_bannerDrawMode[];
 
-extern void SetSprt(StructA *);
-extern void SetSemiTrans(StructA *, s32);
-extern void SetShadeTex(StructA *, s32);
-extern void SetDrawMode(StructB *, s32, s32, s32, s32);
+extern void SetSprt(SPRT *);
+extern void SetSemiTrans(SPRT *, s32);
+extern void SetShadeTex(SPRT *, s32);
+extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
 
 void Ski_StepMessages_80102624(s16 active) {
     s16 i;
     u8 *p;
-    Entry *e;
+    SkiBanner *e;
     u16 t0;
     u16 t2;
     u16 t4;
@@ -96,23 +76,23 @@ void Ski_StepMessages_80102624(s16 active) {
     tA = e->v;
     tE = e->clut;
 
-    SetSprt(&D_80141D30_bannerSprites);
-    SetSemiTrans(&D_80141D30_bannerSprites, 0);
-    SetShadeTex(&D_80141D30_bannerSprites, 1);
+    SetSprt(D_80141D30_bannerSprites);
+    SetSemiTrans(D_80141D30_bannerSprites, 0);
+    SetShadeTex(D_80141D30_bannerSprites, 1);
 
-    D_80141D30_bannerSprites.buf0.r0 = 0x80;
-    D_80141D30_bannerSprites.buf0.g0 = 0x80;
-    D_80141D30_bannerSprites.buf0.b0 = 0x80;
-    D_80141D30_bannerSprites.buf0.x0 = t0;
-    D_80141D30_bannerSprites.buf0.y0 = t2;
-    D_80141D30_bannerSprites.buf0.w = t4;
-    D_80141D30_bannerSprites.buf0.h = t6;
-    D_80141D30_bannerSprites.buf0.u0 = t8;
-    D_80141D30_bannerSprites.buf0.v0 = tA;
-    D_80141D30_bannerSprites.buf0.clut = tE;
+    D_80141D30_bannerSprites[0].r0 = 0x80;
+    D_80141D30_bannerSprites[0].g0 = 0x80;
+    D_80141D30_bannerSprites[0].b0 = 0x80;
+    D_80141D30_bannerSprites[0].x0 = t0;
+    D_80141D30_bannerSprites[0].y0 = t2;
+    D_80141D30_bannerSprites[0].w = t4;
+    D_80141D30_bannerSprites[0].h = t6;
+    D_80141D30_bannerSprites[0].u0 = t8;
+    D_80141D30_bannerSprites[0].v0 = tA;
+    D_80141D30_bannerSprites[0].clut = tE;
 
-    SetDrawMode(&D_80140518_bannerDrawMode, 0, 0, e->tpage, 0);
+    SetDrawMode(D_80140518_bannerDrawMode, 0, 0, e->tpage, 0);
 
-    D_80141D30_bannerSprites.buf1 = D_80141D30_bannerSprites.buf0;
-    D_80140518_bannerDrawMode.buf1 = D_80140518_bannerDrawMode.buf0;
+    D_80141D30_bannerSprites[1] = D_80141D30_bannerSprites[0];
+    D_80140518_bannerDrawMode[1] = D_80140518_bannerDrawMode[0];
 }

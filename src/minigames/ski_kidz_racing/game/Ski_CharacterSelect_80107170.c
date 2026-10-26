@@ -37,7 +37,7 @@ extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40_modelViewTrans;
 extern u32 D_80144E98_modelOts[][2][0x40];
 extern DRAWENV D_80179C80_drawEnvs[];
-extern u8 D_8015F228_textDrawModes[][12];
+extern DR_MODE D_8015F228_textDrawModes[];
 extern u8 D_801402AC_player1Str[];
 extern u8 D_801402B4_player2Str[];
 
@@ -411,7 +411,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
             Ski_DrawPropText_8010147C(0xC, 0x10, D_801402B4_player2Str, 2);
         }
 
-        AddPrim(D_801403A4_curOt + 0x43E, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 0x43E, &D_8015F228_textDrawModes[D_801403D0_bufIdx]);
         pad = 0;
 
         if (players & 1) {

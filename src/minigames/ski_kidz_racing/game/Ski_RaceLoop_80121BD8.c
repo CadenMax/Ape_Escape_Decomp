@@ -1,11 +1,8 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-typedef struct {
-    s32 a;
-    s16 b;
-    s16 pad;
-} Pair8;
+#include "ski.h"
+#include "minigame_pad.h"
+#include "pad.h"
 
 extern s16 Ski_Rand_8011EF80(void);
 extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
@@ -89,7 +86,7 @@ extern s16 D_80140366_textClut;
 
 extern DISPENV D_80179C58_dispEnvs[];
 extern DRAWENV D_80179C80_drawEnvs[];
-extern Pair8 D_80179C28_padAct[];
+extern MinigamePadAct D_80179C28_padAct[];
 extern u32 D_80142C28_otBufs[];
 extern s16 D_80139AB4_rivalTypesUnlocked[];
 extern s16 D_80139A94_rivalTypes[][5];
@@ -97,7 +94,7 @@ extern s16 D_80139AA8_rivalTypesAttract[];
 extern s16 D_80179D48_racerCpuTypes[];
 extern u16 D_80139BF0_menuActions[][6];
 extern s16 D_80139C74_menuStartCursor[];
-extern s16 D_80179BD0_padBufs[][17];
+extern PadRecv D_80179BD0_padBufs[];
 extern s16 D_80139C2C_menuItemCounts[];
 extern u8 *D_80139980_menuItems[][6];
 extern s16 func_80139C38[][6];
@@ -106,11 +103,11 @@ extern u8 D_80140324_banner3[];
 extern u8 D_80140328_banner2[];
 extern u8 D_8014032C_banner1[];
 extern u8 D_80140330_bannerGo[];
-extern s16 D_8016F258_loopSEVoices[][2];
+extern SkiLoopVoices D_8016F258_loopSEVoices[];
 extern u8 D_801402A4_pauseStr[];
 extern u8 *D_80139968_pauseMenuItems[];
 extern u8 D_801402C0_replayStr[];
-extern u8 D_8015F228_textDrawModes[][12];
+extern DR_MODE D_8015F228_textDrawModes[];
 
 // Mode flags (D_801403F8_raceFlags): 0x10 replay (seed D_80140350_raceSeed reused), 0x20 attract/title with the menus, 0x40 race (new seed, 3/2/1/GO over the 200-frame countdown D_8014050A_countdown), 0x80 time trial, 0x400 split screen; in a replay 0x100 toggles the HUD and 0x800 switches Ski_UpdateCamera to camera mode 7.
 s16 Ski_RaceLoop_80121BD8(u16 mode) {
@@ -222,10 +219,10 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         (&tl[i])->b0 = 0;
     }
 
-    D_80179C28_padAct[0].a = 0x4001;
-    D_80179C28_padAct[1].a = 0x4001;
-    D_80179C28_padAct[0].b = 0;
-    D_80179C28_padAct[1].b = 0;
+    *(u32 *)&D_80179C28_padAct[0].unk0 = 0x4001;
+    *(u32 *)&D_80179C28_padAct[1].unk0 = 0x4001;
+    *(u16 *)&D_80179C28_padAct[0].unk4 = 0;
+    *(u16 *)&D_80179C28_padAct[1].unk4 = 0;
     Ski_InitTextSprites_801012E8();
     D_801404F0_rumbleSmall = 0;
     D_801404F4_rumbleLarge = 0;
@@ -380,7 +377,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
 
                         if ((i & 0xFF00) == 0x400) {
                             for (k = 1; k >= 0; k--) {
-                                s16 t = D_80179BD0_padBufs[k][0] & ~0xF00;
+                                s16 t = *(s16 *)&D_80179BD0_padBufs[k].status & ~0xF00;
                                 if (D_801404F8_padState[k] != 2 || t != 0x7000) {
                                     menu = 5;
                                     cursor = 0;
@@ -557,8 +554,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             Ski_UpdateRumble_8011F6B0();
         } else {
             for (i = 0; i < 4; i++) {
-                Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[i][0], 0, 0);
-                Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[i][1], 0, 0);
+                Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[i].voice0, 0, 0);
+                Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[i].voice1, 0, 0);
             }
 
             if (D_80140434_padPressed & 0x1000) {
@@ -610,7 +607,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     Ski_DrawText_80109F68(0x10, 0x10, D_801402C0_replayStr, D_80140366_textClut);
                 }
 
-                AddPrim(D_801403A4_curOt + 0x43E, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+                AddPrim(D_801403A4_curOt + 0x43E, &D_8015F228_textDrawModes[D_801403D0_bufIdx]);
             }
 
             if (D_80140434_padPressed & 2) {
@@ -635,7 +632,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         case 0xA0:
             Ski_UpdateCamera_80117B94(active);
             Ski_DrawRacers_80115D3C(active, 0);
-            AddPrim(D_801403A4_curOt + 0x43E, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+            AddPrim(D_801403A4_curOt + 0x43E, &D_8015F228_textDrawModes[D_801403D0_bufIdx]);
 
             if (menu == 0) {
                 Ski_DrawTitleSprite_8010A2A0();

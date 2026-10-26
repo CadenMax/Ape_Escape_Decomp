@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-typedef struct {
-    POLY_FT4 prims[2][6];
-    Vec2s pos[6];
-    Vec2s off[6];
-} Obj;
+#include "banana.h"
 
 extern u8 D_80118CC9_partsLoaded;
 extern char D_80100078_headTimName[];
@@ -15,10 +10,10 @@ extern char D_8010009C_leftTimName[];
 extern char D_801000A8_rightTimName[];
 
 extern s32 Banana_LoadTimFile_80101B8C(char *name, s16 px, s16 py, s16 cx, s16 cy, RECT *out);
-extern void Banana_DancerReset_801026C0(Obj *);
+extern void Banana_DancerReset_801026C0(BananaDancer *);
 extern void SetSemiTrans(void *, s32);
 extern void SetShadeTex(void *, s32);
-extern void Banana_DancerUpdatePrims_80102798(Obj *, s32);
+extern void Banana_DancerUpdatePrims_80102798(BananaDancer *, s32);
 
 #define SETUV(p, u, v, w, h) \
     (p)->u0 = (u);           \
@@ -34,7 +29,7 @@ static inline void setuv(POLY_FT4 *q, s32 u, s32 v, s32 w, s32 h) {
     SETUV(q, u, v, w, h);
 }
 
-static inline void setup_uv(Obj *o, s32 i) {
+static inline void setup_uv(BananaDancer *o, s32 i) {
     POLY_FT4 *b;
 
     b = o->prims[i];
@@ -61,7 +56,7 @@ static inline void setup_uv(Obj *o, s32 i) {
     Banana_DancerUpdatePrims_80102798(o, i);
 }
 
-void Banana_DancerInit_80102334(Obj *o, s32 x, s32 y) {
+void Banana_DancerInit_80102334(BananaDancer *o, s32 x, s32 y) {
     s32 i;
     s32 j;
     POLY_FT4 *p;

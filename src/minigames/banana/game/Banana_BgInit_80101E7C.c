@@ -1,9 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-typedef struct {
-    POLY_FT4 prims[2][7];
-} Obj;
+#include "banana.h"
 
 extern u8 D_80118CC0_bgTimName[];
 extern u8 D_80100050_bgBackName[];
@@ -43,7 +40,7 @@ static inline void setxy(POLY_FT4 *q, s32 x, s32 y, s32 w, s32 h) {
     SETXY(q, x, y, w, h);
 }
 
-static inline void setup(Obj *o, s32 i) {
+static inline void setup(BananaBg *o, s32 i) {
     POLY_FT4 *b;
 
     b = o->prims[i];
@@ -79,7 +76,7 @@ static inline void setup(Obj *o, s32 i) {
     setxy(&b[6], 0x172, 8, -0x5A, 0x70);
 }
 
-void Banana_BgInit_80101E7C(Obj *o) {
+void Banana_BgInit_80101E7C(BananaBg *o) {
     s32 i;
     s32 j;
     POLY_FT4 *p;

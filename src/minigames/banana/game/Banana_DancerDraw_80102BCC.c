@@ -4,9 +4,9 @@
 
 extern void Banana_DispAddPrim_8010141C(void *, void *, s32);
 
-extern void Banana_DancerUpdatePrims_80102798(void *, u8);
+extern void Banana_DancerUpdatePrims_80102798(BananaDancer *, u8);
 
-void Banana_DancerDraw_80102BCC(POLY_FT4 (*obj)[6], BananaDisp *context) {
+void Banana_DancerDraw_80102BCC(BananaDancer *obj, BananaDisp *context) {
     s32 i = 5;
 
     Banana_DancerUpdatePrims_80102798(obj, context->bufIndex);
@@ -16,7 +16,7 @@ void Banana_DancerDraw_80102BCC(POLY_FT4 (*obj)[6], BananaDisp *context) {
             break;
         }
 
-        Banana_DispAddPrim_8010141C(context, &obj[context->bufIndex][i], 0);
+        Banana_DispAddPrim_8010141C(context, &obj->prims[context->bufIndex][i], 0);
         i--;
     }
 }

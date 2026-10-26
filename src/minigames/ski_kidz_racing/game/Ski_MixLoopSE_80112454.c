@@ -1,14 +1,10 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-typedef struct {
-    s16 a;
-    s16 b;
-} P;
+#include "ski.h"
 
 extern s16 D_801403AC_loopSoundCount;
 extern SkiLoopSound D_80141D80_loopSounds[];
-extern P D_8016F258_loopSEVoices[];
+extern SkiLoopVoices D_8016F258_loopSEVoices[];
 extern void Snd_SetSEVolScale_80134D18(s16 seq, s16 volL, s16 volR);
 extern void Snd_SetSEPitchScale_80134DA4(s16 seq, s32 scale);
 
@@ -57,14 +53,14 @@ void Ski_MixLoopSE_80112454(void) {
         }
 
         e = &D_80141D80_loopSounds[sel[k]];
-        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].a, e->voice0VolL, e->voice0VolR);
-        Snd_SetSEPitchScale_80134DA4(D_8016F258_loopSEVoices[k].a, e->voice0Pitch);
-        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].b, e->voice1VolL, e->voice1VolR);
-        Snd_SetSEPitchScale_80134DA4(D_8016F258_loopSEVoices[k].b, e->voice1Pitch);
+        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].voice0, e->voice0VolL, e->voice0VolR);
+        Snd_SetSEPitchScale_80134DA4(D_8016F258_loopSEVoices[k].voice0, e->voice0Pitch);
+        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].voice1, e->voice1VolL, e->voice1VolR);
+        Snd_SetSEPitchScale_80134DA4(D_8016F258_loopSEVoices[k].voice1, e->voice1Pitch);
     }
 
     for (; k >= 0; k--) {
-        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].a, 0, 0);
-        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].b, 0, 0);
+        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].voice0, 0, 0);
+        Snd_SetSEVolScale_80134D18(D_8016F258_loopSEVoices[k].voice1, 0, 0);
     }
 }

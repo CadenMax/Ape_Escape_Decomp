@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ski.h"
 
 typedef struct Col {
     u8 pad0[0xC];
@@ -53,17 +54,17 @@ extern u8 *D_80140440_courseData;
 extern s32 *D_8014047C_cellIndex;
 extern CellGrid *D_80140494_cellGrid;
 extern s16 *D_80140480_cellShapes;
-extern Hdr *D_801404A8_courseNodes;
+extern SkiCourseNode *D_801404A8_courseNodes;
 extern s16 D_80140478_startLineX;
 extern s16 D_8014047A_startLineZ;
 extern s16 D_80140484_startLineDX;
 extern s16 D_80140486_startLineDZ;
 extern u16 D_801404A4_courseNodeTotal;
-extern s16 *D_801404A0_camPoints;
+extern SkiCamPoint *D_801404A0_camPoints;
 extern u16 D_80140472_courseNodeCount;
 extern u16 D_80140470_gateCount;
 extern u16 D_8014049C; // the course header's +0xE (Hdr.unkE); nothing reads it
-extern s16 *D_80140474_gates;
+extern SkiGate *D_80140474_gates;
 extern s16 D_80173DD0_gridX[];
 extern s16 D_80173DF0_gridZ[];
 extern s16 D_80173DE0_gridY[];
@@ -123,7 +124,7 @@ void Ski_InitCourseData_8011A034(s16 idx) {
     }
 
     q1 = (Hdr *)(D_80140440_courseData + ((CourseFile *)D_80140440_courseData)->hdrOfs);
-    D_801404A8_courseNodes = q1;
+    D_801404A8_courseNodes = (SkiCourseNode *)q1;
     D_80140478_startLineX = q1->startLineX;
     D_8014047A_startLineZ = q1->startLineZ;
     D_80140484_startLineDX = q1->startLineDX;
@@ -136,14 +137,14 @@ void Ski_InitCourseData_8011A034(s16 idx) {
         D_80173DC0_gridAngle[i] = -Ski_Atan2_8011DD7C(D_80140478_startLineX + D_80140484_startLineDX / 2 - D_80173DD0_gridX[i], D_8014047A_startLineZ + D_80140486_startLineDZ / 2 - D_80173DF0_gridZ[i]) + 0x800;
     }
 
-    q2 = D_801404A8_courseNodes;
+    q2 = (Hdr *)D_801404A8_courseNodes;
     D_801404A4_courseNodeTotal = q2->unk6;
     D_80140472_courseNodeCount = q2->nodeCount;
     D_80140470_gateCount = q2->gateCount;
     D_8014049C = q2->unkE;
-    D_801404A0_camPoints = (s16 *)q2 + q2->camPointsOfs;
-    D_80140474_gates = (s16 *)q2 + q2->gatesOfs;
-    D_801404A8_courseNodes = (Hdr *)((s16 *)q2 + q2->nodesOfs);
+    D_801404A0_camPoints = (SkiCamPoint *)((s16 *)q2 + q2->camPointsOfs);
+    D_80140474_gates = (SkiGate *)((s16 *)q2 + q2->gatesOfs);
+    D_801404A8_courseNodes = (SkiCourseNode *)((s16 *)q2 + q2->nodesOfs);
 }
 
 // END

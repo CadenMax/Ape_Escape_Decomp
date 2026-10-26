@@ -1,18 +1,15 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 b[17];
-} S17;
+#include "minigame_heap.h"
 
 extern s16 D_80135DCA_bgmFadeStep;
 extern s16 D_80135DC0_bgmSeq;
 extern s16 D_80135DCC_bgmVolume;
 extern u8 D_80100040_errFmt[];
-extern S17 D_8010004C_cdPrefix;
-extern S17 D_80168FD0_pathBuf;
+extern CdPath D_8010004C_cdPrefix;
+extern CdPath D_80168FD0_pathBuf;
 extern s16 Snd_SetSeqVolume_801280E0(s16 seq, s16 vol);
 extern void printf(u8 *, void *);
-extern void strcat(S17 *, void *);
+extern void strcat(CdPath *, void *);
 
 void Boxing_UpdateBgmFade_80112224(void) {
     s16 old;
@@ -44,7 +41,7 @@ void func_801122BC(void *arg) {
     *(s16 *)0x801FFFFF = 0;
 }
 
-S17 *func_801122EC(void *arg) {
+CdPath *func_801122EC(void *arg) {
     D_80168FD0_pathBuf = D_8010004C_cdPrefix;
     strcat(&D_80168FD0_pathBuf, arg);
     return &D_80168FD0_pathBuf;

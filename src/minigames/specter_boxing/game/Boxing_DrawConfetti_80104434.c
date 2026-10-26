@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxing.h"
 
 //  SZ3 read, biased by -0x800 and quartered, stored as a short -- local, in
 // the style of inline_n.h's gte_stszotz
@@ -13,15 +14,6 @@
         : "$12", "memory" )
 
 typedef struct {
-    s16 x, y, z;
-    u16 w;
-} Part;
-
-typedef struct {
-    SVECTOR v[3];
-} Tri;
-
-typedef struct {
     u32 tag;
     u32 c0;
     u32 xy0;
@@ -29,8 +21,8 @@ typedef struct {
     u32 xy2;
 } PolyF3;
 
-extern Part D_80146100_confetti[];
-extern Tri D_80147470_confettiShapes[];
+extern BoxingConfetti D_80146100_confetti[];
+extern BoxingConfettiShape D_80147470_confettiShapes[];
 extern u32 D_8012CC50_confettiColors[];
 extern u8 *D_80135D28_primCursor;
 
@@ -41,12 +33,12 @@ extern void SetTransMatrix(void *);
 extern void AddPrim(void *, void *);
 
 void Boxing_DrawConfetti_80104434(void *mat, u32 *ot) {
-    Tri t;
+    BoxingConfettiShape t;
     s16 otz;
-    Part *p;
+    BoxingConfetti *p;
     s16 i;
     PolyF3 *prim;
-    Tri *tp;
+    BoxingConfettiShape *tp;
 
     otz = 0;
     SetGeomScreen(0x800);
@@ -55,7 +47,7 @@ void Boxing_DrawConfetti_80104434(void *mat, u32 *ot) {
     SetTransMatrix(mat);
     p = D_80146100_confetti;
     i = 0;
-    tp = &D_80147470_confettiShapes[p->w & 0x1F];
+    tp = &D_80147470_confettiShapes[p->spin & 0x1F];
     t.v[0] = tp->v[0];
     t.v[1] = tp->v[1];
     t.v[2] = tp->v[2];
@@ -73,10 +65,10 @@ void Boxing_DrawConfetti_80104434(void *mat, u32 *ot) {
         gte_rtpt();
         p->x = ((p->x + 0x202 + (i & 1)) & 0x3FF) - 0x200;
         p->y = (p->y + 2) | 0xFE00;
-        p->w = p->w + 1;
+        p->spin = p->spin + 1;
         p->z = ((p->z + 0x201 + (i & 1)) & 0x3FF) - 0x200;
         p++;
-        tp = &D_80147470_confettiShapes[p->w & 0x1F];
+        tp = &D_80147470_confettiShapes[p->spin & 0x1F];
     t.v[0] = tp->v[0];
     t.v[1] = tp->v[1];
     t.v[2] = tp->v[2];

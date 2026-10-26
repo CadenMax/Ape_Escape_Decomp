@@ -5,6 +5,8 @@ extern int abs(int);
 
 
 
+// D_8012CCF0_basePose (an s16 pose, Boxing_UpdateDowned_8010559C) copied whole into the boxer's pose: the bytes copy it as
+// 0x22 words, a struct copy of this block
 typedef struct {
     s32 w[0x22];
 } Blk88;

@@ -46,12 +46,6 @@ typedef struct Elem {
     s32 animOfs;                        // .ZED offset of this entry's animation block (u16 count at +0, the {start, end} table from +4)
 } Elem;
 
-typedef struct Actor {
-    ModelHdr *model;                       // model header (object header +0x00)
-    s32 unk4;
-    s32 prims;                          // polygon list passed to Model_EmitPrims
-} Actor;
-
 typedef struct Scratch {
     u32 cols[240];                      // colours the prim emitters read (scratchpad 0x1F800000): GTE-lit model colours, or the tint itself when tint is nonzero
     s16 fogScale;                       // scratchpad draw block +0x3C0
@@ -202,7 +196,7 @@ extern u8 D_80140458_dormantScale[];
 extern void Items_Drop_80083B78(s32, s32, s32, s32);
 extern void Model_BindAuto_80015BC0(Room53BossPart *, void *);
 extern void Collision_Set_80071EA4(s32, s32 *, Room53BossPart *);
-extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
+extern void Model_EmitPrims_800180D8(s32 *, PrimHead *, s32 *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
@@ -361,9 +355,9 @@ void SpecterLand_Room53Boss_Init_8013D1AC(void) {
 // ModelHdr fields as SpecterLand_Room53Boss_EmitModelTinted_8013D324 uses them:
 //   colourCount: colour count (Model_BindAuto Hdr.colourCount)
 //   colours: CVECTOR colour words after the header (+0xC), lit by the GTE
-void SpecterLand_Room53Boss_EmitModelTinted_8013D324(s32 *ot, s32 *verts, Actor *mdl, s32 tint) {
+void SpecterLand_Room53Boss_EmitModelTinted_8013D324(s32 *ot, s32 *verts, BoundModel *mdl, s32 tint) {
     Scratch *sp = (Scratch *)0x1F800000;
-    s32 temp = mdl->prims;
+    PrimHead *temp = mdl->prims;
     s32 i;
     u32 *src;
     u32 *dst;
@@ -420,7 +414,7 @@ s32 SpecterLand_Room53Boss_DrawPart_8013D43C(Room53BossPart *part, void *scale, 
     ScaleMatrix(part->boneMats, scale);
     Model_PoseBones_800157A0(part, 3);
     Model_ProjectVerts_80016A80(part);
-    SpecterLand_Room53Boss_EmitModelTinted_8013D324((s32 *)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot), (s32 *)&D_800E7DC0_projVerts, (Actor *)part, tint);
+    SpecterLand_Room53Boss_EmitModelTinted_8013D324((s32 *)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot), (s32 *)&D_800E7DC0_projVerts, (BoundModel *)part, tint);
     return 0;
 }
 

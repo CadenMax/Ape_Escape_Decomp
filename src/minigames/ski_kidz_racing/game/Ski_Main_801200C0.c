@@ -1,6 +1,9 @@
 #include "ctx.h"
 #include "skiracer.h"
 #include "libgpu.h"
+#include "ski.h"
+#include "minigame_pad.h"
+#include "pad.h"
 
 typedef struct {
     u32 d[3];
@@ -9,16 +12,6 @@ typedef struct {
 typedef struct {
     u32 d[5];
 } PRIM14;
-
-typedef struct {
-    s32 a;
-    s16 b;
-    s16 pad;
-} Pair8;
-
-typedef struct {
-    u16 x, y;
-} XY;
 
 typedef struct {
     u16 w[8];
@@ -129,8 +122,8 @@ extern s32 D_80140354_hubMenuPack __attribute__((section(".data")));
 extern s32 D_8014038C_courseSelectPack __attribute__((section(".data")));
 extern s32 D_8014037C_charSelectPack __attribute__((section(".data")));
 
-extern Pair8 D_80179C28_padAct[];
-extern u8 D_80179BD0_padBufs[2][0x22];
+extern MinigamePadAct D_80179C28_padAct[];
+extern PadRecv D_80179BD0_padBufs[2];
 extern u8 D_80179C2A_padActMotor0[];
 extern DISPENV D_80179C58_dispEnvs[];
 extern DRAWENV D_80179C80_drawEnvs[];
@@ -142,11 +135,11 @@ extern PRIM14 D_80139B78_loadScreenSprites[];
 extern SkiRacer D_80141E30_racers[];
 extern u8 D_801399F8_saveSignature[];
 // Printed under "FASTEST LAP" (MINI1.EXE D_80139914_fastestLapStr); save words 0/1.
-extern XY D_80179D68_fastestLapTimes[];
+extern SkiTime D_80179D68_fastestLapTimes[];
 // Second lap-time slot (save words 2/3), meaning not settled: see Ski_CourseSelect_8010560C.
-extern XY D_80179C18_record2Times[];
+extern SkiTime D_80179C18_record2Times[];
 // Printed under "RECORD TIME" (MINI1.EXE D_80139904_recordTimeStr): the whole-race record; save words 4/5.
-extern XY D_80179C38_recordTimes[];
+extern SkiTime D_80179C38_recordTimes[];
 extern s16 D_80139BB4_textClutTints[];
 
 s32 Ski_Main_801200C0(void) {
@@ -192,13 +185,13 @@ s32 Ski_Main_801200C0(void) {
     D_801404E0_prevVSyncCallback = VSyncCallback(Ski_VSyncCallback_8011FDFC);
 
     for (i = 0; i < 2; i++) {
-        *(u32 *)&D_80179C28_padAct[i].a = 0x4001;     // plain stores, not member stores: keeps the original order
-        *(u16 *)&D_80179C28_padAct[i].b = 0;
+        *(u32 *)&D_80179C28_padAct[i].unk0 = 0x4001;     // plain stores, not member stores: keeps the original order
+        *(u16 *)&D_80179C28_padAct[i].unk4 = 0;
     }
 
-    PadInitDirect(D_80179BD0_padBufs[0], D_80179BD0_padBufs[1]);
+    PadInitDirect(&D_80179BD0_padBufs[0], &D_80179BD0_padBufs[1]);
     PadSetAct(0, D_80179C2A_padActMotor0, 2);
-    PadSetAct(0x10, D_80179C2A_padActMotor0 + sizeof(Pair8), 2);
+    PadSetAct(0x10, D_80179C2A_padActMotor0 + sizeof(MinigamePadAct), 2);
     PadStartCom();
     ChangeClearPAD(0);
     D_80140506 = 0;
@@ -273,14 +266,14 @@ s32 Ski_Main_801200C0(void) {
         for (i = 0; i < 3; i++) {
             Rec *rc = &s->rec[i];
             D_801404D0_courseRanks[i] = rc->w[0] >> 12;
-            D_80179D68_fastestLapTimes[i].x = rc->w[0] & 0xFFF;
-            D_80179D68_fastestLapTimes[i].y = rc->w[1] & 0xFFF;
+            D_80179D68_fastestLapTimes[i].seconds = rc->w[0] & 0xFFF;
+            D_80179D68_fastestLapTimes[i].ticks = rc->w[1] & 0xFFF;
             D_801404D8_fastestLapHolders[i] = (rc->w[1] >> 12) & 7;
-            D_80179C18_record2Times[i].x = rc->w[2] & 0xFFF;
-            D_80179C18_record2Times[i].y = rc->w[3] & 0xFFF;
+            D_80179C18_record2Times[i].seconds = rc->w[2] & 0xFFF;
+            D_80179C18_record2Times[i].ticks = rc->w[3] & 0xFFF;
             D_801404E8_record2Holders[i] = (rc->w[3] >> 12) & 7;
-            D_80179C38_recordTimes[i].x = rc->w[4] & 0xFFF;
-            D_80179C38_recordTimes[i].y = rc->w[5] & 0xFFF;
+            D_80179C38_recordTimes[i].seconds = rc->w[4] & 0xFFF;
+            D_80179C38_recordTimes[i].ticks = rc->w[5] & 0xFFF;
             D_801404FC_recordTimeHolders[i] = (rc->w[5] >> 12) & 7;
         }
 
@@ -576,12 +569,12 @@ s32 Ski_Main_801200C0(void) {
 
     for (i = 0; i < 3; i++) {
         Rec *rc = &s->rec[i];
-        rc->w[0] = D_80179D68_fastestLapTimes[i].x & 0xFFF;
-        rc->w[1] = (D_80179D68_fastestLapTimes[i].y & 0xFFF) | ((D_801404D8_fastestLapHolders[i] & 7) << 12);
-        rc->w[2] = D_80179C18_record2Times[i].x & 0xFFF;
-        rc->w[3] = (D_80179C18_record2Times[i].y & 0xFFF) | ((D_801404E8_record2Holders[i] & 7) << 12);
-        rc->w[4] = D_80179C38_recordTimes[i].x & 0xFFF;
-        rc->w[5] = (D_80179C38_recordTimes[i].y & 0xFFF) | ((D_801404FC_recordTimeHolders[i] & 7) << 12);
+        rc->w[0] = D_80179D68_fastestLapTimes[i].seconds & 0xFFF;
+        rc->w[1] = (D_80179D68_fastestLapTimes[i].ticks & 0xFFF) | ((D_801404D8_fastestLapHolders[i] & 7) << 12);
+        rc->w[2] = D_80179C18_record2Times[i].seconds & 0xFFF;
+        rc->w[3] = (D_80179C18_record2Times[i].ticks & 0xFFF) | ((D_801404E8_record2Holders[i] & 7) << 12);
+        rc->w[4] = D_80179C38_recordTimes[i].seconds & 0xFFF;
+        rc->w[5] = (D_80179C38_recordTimes[i].ticks & 0xFFF) | ((D_801404FC_recordTimeHolders[i] & 7) << 12);
         rc->w[0] |= (D_801404D0_courseRanks[i] & 0xF) << 12;
         rc->w[6] = 0;
         rc->w[7] = 0;

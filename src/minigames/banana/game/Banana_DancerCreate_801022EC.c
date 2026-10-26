@@ -1,13 +1,9 @@
 #include "ctx.h"
+#include "banana.h"
 
-typedef struct Struct801022EC {
-    char unk0[0x24C];
-    void *vtable;                       // C++ vtable pointer (D_801000B8_dancerVtable)
-} Struct801022EC;
+extern BananaVtableSlot D_801000B8_dancerVtable[];
 
-extern u8 D_801000B8_dancerVtable[];
-
-Struct801022EC *Banana_DancerCreate_801022EC(Struct801022EC *self) {
+BananaDancer *Banana_DancerCreate_801022EC(BananaDancer *self) {
     self->vtable = D_801000B8_dancerVtable;
     return self;
 }

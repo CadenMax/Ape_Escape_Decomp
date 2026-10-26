@@ -1,28 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-typedef struct {
-    s32 x;                              // racer x
-    s32 z;                              // racer z
-    s32 y;                              // racer y << 2
-    s32 unkC;                           // terrain height under the racer (<< 2), bilinear from the height map (Ski_UpdateRacer_80112690)
-    s32 unk10;                          // racer ySpring - y (the spring-follower offset)
-    u16 heading;                        // racer heading >> 8
-    s16 unk16;
-    s16 angleSmooth0;                   // racer angleSmooth0 (wrapped to +-0x200)
-    s16 angleSmooth1;                   // racer angleSmooth1 (wrapped to +-0x200)
-    s16 angleAvg;                       // (angle0 + angle1) / 2
-    u16 push0;                          // racer push0 scaled by 1 + (pushBoost & 0x7FFF) / 512 while pushBoost & 0x8000; in split screen, a racer not in first place adds itself >> 4 (boost) or >> 2 (no boost)
-    u16 push1;                          // racer push1, scaled the same way
-    u8 pad22[2];
-    s16 unk24;
-    s16 unk26;
-    s16 unk28;
-    s16 unk2A;
-    s16 unk2C;
-    s16 unk2E;
-    u16 unk30;
-} Obj;
+#include "ski.h"
 
 typedef struct {
     s16 v[0x2C];
@@ -101,7 +79,7 @@ extern void SetGeomScreen(s32);
 #define COS(a) D_8013906C_sinTable[((s16)(a) + 0x100) & 0x3FF]
 
 // Draws racer idx: poses it from D_80138678_basePose and the racer's motion, draws its character model (Ski_DrawModel), sets its loop-sound panAngle/camDist from the model's view position, then adds the terrain-hugging FT4 quads under it
-void Ski_DrawRacer_8011028C(Obj *obj, s16 idx, SVECTOR (*hist)[4], u32 *work, s16 slot, Pose *pose) {
+void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u32 *work, s16 slot, Pose *pose) {
     SVECTOR v;
     SVECTOR w;
     s32 sz[2];

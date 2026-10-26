@@ -1,11 +1,7 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[2];
-    u8 motor0;                          // 0 / 1 from D_80139B38_rumblePatterns; PadSetAct byte [0] on a PadStateStable pad (options 0x100), [1] on a FindCTP1 pad (0x200)
-    u8 motor1;                          // 0, or a level 0x60..0xC0 from D_801404F4_rumbleLarge on a PadStateStable pad (options 0x100); 0 on a FindCTP1 pad (0x200)
-    u8 pad4[4];
-} Ch;
+#include "ski.h"
+#include "minigame_pad.h"
+#include "pad.h"
 
 extern u16 D_801403F8_raceFlags;
 extern u16 D_80140364_activePad;
@@ -14,7 +10,7 @@ extern s32 D_80140304_vibrationBits[2];
 extern s16 D_801404F4_rumbleLarge[2];
 extern s16 D_801404F0_rumbleSmall[2];
 extern u16 D_801403E2_raceFrame;
-extern Ch D_80179C28_padAct[];
+extern MinigamePadAct D_80179C28_padAct[];
 extern u8 D_80139B38_rumblePatterns[][8];
 
 void Ski_UpdateRumble_8011F6B0(void) {
@@ -84,14 +80,14 @@ void Ski_UpdateRumble_8011F6B0(void) {
 
                 idx = vol >> 4;
                 if (idx != 0) {
-                    D_80179C28_padAct[i].motor0 = D_80139B38_rumblePatterns[idx][D_801403E2_raceFrame & 7];
+                    D_80179C28_padAct[i].smallMotor = D_80139B38_rumblePatterns[idx][D_801403E2_raceFrame & 7];
                 }
 
                 if ((u16)(att - 1) < 0x7F) {
                     att = (att >> 1) + 0x40;
                 }
 
-                D_80179C28_padAct[i].motor1 = att;
+                D_80179C28_padAct[i].largeMotor = att;
                 break;
             case 0x200:
                 vol = vol + ((vol + att) >> 1);
@@ -105,10 +101,10 @@ void Ski_UpdateRumble_8011F6B0(void) {
 
                 idx = vol >> 4;
                 if (idx != 0) {
-                    D_80179C28_padAct[i].motor0 = D_80139B38_rumblePatterns[idx][(D_801403E2_raceFrame >> 1) & 7];
+                    D_80179C28_padAct[i].smallMotor = D_80139B38_rumblePatterns[idx][(D_801403E2_raceFrame >> 1) & 7];
                 }
 
-                D_80179C28_padAct[i].motor1 = 0;
+                D_80179C28_padAct[i].largeMotor = 0;
                 break;
             }
         }

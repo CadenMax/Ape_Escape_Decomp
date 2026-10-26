@@ -1,14 +1,7 @@
 #include "ctx.h"
+#include "mini3_libcd.h"
 
-typedef struct {
-    s32 sectors;                        // sectors to read (CdRead arg, LIBCD.H)
-    u8 pad4[0x14 - 0x4];
-    s32 remain;                         // sectors left; -1 = error (CdReadSync result)
-    s32 lastTime;                       // VSync count at the last sector (retry after 60)
-    s32 startTime;                      // VSync count at the start (fail after 0x4B0)
-} CdState;
-
-extern CdState D_80117A2C_cdReadState;
+extern CdReadState D_80117A2C_cdReadState;
 extern s32 VSync(s32);
 extern s32 LibCd_cd_read_retry_80110B0C(s32 retry);
 extern void CdReady_8010DF94(s32, s32);

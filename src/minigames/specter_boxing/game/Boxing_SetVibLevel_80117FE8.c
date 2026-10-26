@@ -1,24 +1,14 @@
 #include "ctx.h"
 #include "boxer.h"
-
-typedef struct Pad22 {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    u8 pad[0x1E];
-} Pad22;
-
-typedef struct Msg {
-    u8 b0;
-    u8 b1;
-} Msg;
+#include "pad.h"
 
 extern s16 D_80135E3C_vibLevel[2];
 extern s16 D_80135E2C_padState[2];
-extern Pad22 D_8016A3A0_padBufs[];
+extern PadRecv D_8016A3A0_padBufs[];
 extern s16 D_80135E20_loadedModel[2];
-extern Msg D_8012EE60_bxsaruPackEntry[];
+// D_8012EE60_bxsaruPackEntry: "..BXSARU.BIN;1", a Boxing_LoadFile_801112FC name: a leading 0 marks an entry of the pack file named
+// from +2, and [1] is the entry's index
+extern char D_8012EE60_bxsaruPackEntry[];
 extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
 extern s32 D_80135D04_options;
 extern u32 *D_80135D90_curOt;
@@ -56,7 +46,7 @@ s32 func_80118000(s32 i) {
         return 0;
     }
 
-    return ~((D_8016A3A0_padBufs[i].b2 << 8) | D_8016A3A0_padBufs[i].b3);
+    return ~((D_8016A3A0_padBufs[i].btn[0] << 8) | D_8016A3A0_padBufs[i].btn[1]);
 }
 
 void func_80118050(s16 n) {
@@ -68,8 +58,8 @@ void func_80118050(s16 n) {
 void func_80118094(s16 i, s16 v) {
     if (D_80135E20_loadedModel[i] != v) {
         D_80135E20_loadedModel[i] = v;
-        D_8012EE60_bxsaruPackEntry[0].b0 = 0;
-        D_8012EE60_bxsaruPackEntry[0].b1 = v;
+        D_8012EE60_bxsaruPackEntry[0] = 0;
+        D_8012EE60_bxsaruPackEntry[1] = v;
         Boxing_LoadFile_801112FC(D_8012EE60_bxsaruPackEntry, D_8014B7A0_boxerModelBufs[i]);
     }
 }

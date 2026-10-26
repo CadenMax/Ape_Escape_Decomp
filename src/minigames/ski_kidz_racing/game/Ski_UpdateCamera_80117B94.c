@@ -1,20 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-typedef struct {
-    s16 x;
-    s16 z;
-    s16 dx;
-    s16 dz;
-    s16 heights;                        // low byte: eye height above the terrain (<< 12); high byte: look-at height (mode 4, (& 0xFF00) << 4)
-    u16 flags;
-} Pt;
-
-typedef struct {
-    u8 pad0[0xA];
-    u8 idx;
-    u8 padB;
-} Rec;
+#include "ski.h"
 
 extern u16 D_801403F8_raceFlags;
 extern s32 D_80140434_padPressed;
@@ -22,8 +8,8 @@ extern s16 D_80140490_camRacer;
 extern s16 D_8014048C_camMode;
 extern s16 D_8014049E_camCutCount;
 extern s16 D_8014043A_course;
-extern Rec *D_80140474_gates;
-extern Pt *D_801404A0_camPoints;
+extern SkiGate *D_80140474_gates;
+extern SkiCamPoint *D_801404A0_camPoints;
 extern s16 D_80140364_activePad;
 extern u16 D_801403A8_pad1Held;
 extern u16 D_801403B0_pad2Held;
@@ -114,10 +100,10 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     VECTOR v;
     VECTOR xa;
     VECTOR ya;
-    Pt tmp;
+    SkiCamPoint tmp;
     VECTOR v0;
     VECTOR vn;
-    Pt *p;
+    SkiCamPoint *p;
     SkiRacer *obj;
     s16 mode;
     s16 h;
@@ -132,7 +118,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     s16 i;
     s16 hh;
     s16 cmp;
-    Rec *tbl;
+    SkiGate *tbl;
 
     if ((D_801403F8_raceFlags & 0x10) && (D_80140434_padPressed & 1)) {
         D_80140490_camRacer = (D_80140490_camRacer + 1) % 5;
@@ -149,7 +135,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         break;
     case 0x20:
         tbl = D_80140474_gates;
-        p = &D_801404A0_camPoints[tbl[obj->gate].idx];
+        p = &D_801404A0_camPoints[(u8)tbl[obj->gate].camIdx];
         mode = p->flags & 0xF;
         cmp = D_8014048C_camMode;
         if (cmp != mode) {
@@ -160,13 +146,13 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                     s16 lc = cmp;
                     s16 *ln = D_801386D0_camRacerNext;
                     SkiRacer *lb = D_80141E30_racers;
-                    Rec *lt = tbl;
+                    SkiGate *lt = tbl;
 
                 for (; i < 5; i++) {
                     D_80140490_camRacer = ln[D_80140490_camRacer];
                     obj = (SkiRacer *)((D_80140490_camRacer << 7) + (s32)lb);
                     // volatile: forces D_801404A0_camPoints to be reloaded inside the loop (without it 4 insns go); needed for the byte match
-                    p = &(*(Pt * volatile *)&D_801404A0_camPoints)[lt[obj->gate].idx];
+                    p = &(*(SkiCamPoint * volatile *)&D_801404A0_camPoints)[(u8)lt[obj->gate].camIdx];
                     mode = p->flags & 0xF;
                     if (lc != mode) {
                         break;
@@ -181,7 +167,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         }
         break;
     case 0x10:
-        p = &D_801404A0_camPoints[D_80140474_gates[obj->gate].idx];
+        p = &D_801404A0_camPoints[(u8)D_80140474_gates[obj->gate].camIdx];
         mode = p->flags & 0xF;
         break;
     }

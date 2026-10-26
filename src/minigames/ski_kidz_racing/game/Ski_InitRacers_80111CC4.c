@@ -1,16 +1,8 @@
 #include "ctx.h"
 #include "skiracer.h"
+#include "ski.h"
 
-typedef struct {
-    s16 x;
-    s16 z;
-    s16 w;
-    s16 d;
-    s16 next;
-    s16 flags;
-} Node;
-
-extern Node *D_801404A8_courseNodes __attribute__((section(".data")));
+extern SkiCourseNode *D_801404A8_courseNodes __attribute__((section(".data")));
 extern s16 D_80140472_courseNodeCount __attribute__((section(".data")));
 extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
 extern u16 D_801403F8_raceFlags;
@@ -43,7 +35,7 @@ void Ski_InitRacers_80111CC4(void) {
     s16 j;
     s16 nx;
     SkiRacer *p;
-    Node *n;
+    SkiCourseNode *n;
 
     last = 0;
     {

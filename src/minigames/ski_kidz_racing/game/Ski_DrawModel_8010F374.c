@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct E8 {
-    s16 pad;
-    s16 x;
-    s16 y;
-    s16 z;
-} E8;
+#include "ski.h"
 
 typedef struct {
     s32 sxy;
@@ -71,14 +65,7 @@ typedef struct {
 #define SCR ((Scr *)0x1F800000)
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-extern E8 *D_8016F7B0_modelBones[6];
-// A racer model (Ski_InitModels_8010F10C): the vertex and face counts, the vertices, then the faces.
-typedef struct SkiModel {
-    s16 nverts;
-    s16 nfaces;
-    SVECTOR verts[1];
-} SkiModel;
-
+extern SkiModelBone *D_8016F7B0_modelBones[6];
 extern SkiModel *D_8016F798_modelHeaders[6];
 extern s32 D_80173A88_modelBoneOrigins[6][32];
 extern MATRIX D_80142C08_viewMatrix;
@@ -126,7 +113,7 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
     s16 nv;
     s16 nf;
     SkiModel *hdr;
-    E8 *bones;
+    SkiModelBone *bones;
     s32 *tab;
     s16 h;
     s16 cnt;
@@ -255,8 +242,8 @@ s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u3
         SetRotMatrix(&mats[i]);
         SetTransMatrix(&mats[i]);
         gte_rtps_b();
-        end = bones[i + 1].pad;
-        for (v = bones[i].pad; (s16)v < end; ) {
+        end = bones[i + 1].vertStart;
+        for (v = bones[i].vertStart; (s16)v < end; ) {
             p += 4;
             sc++;
             v++;

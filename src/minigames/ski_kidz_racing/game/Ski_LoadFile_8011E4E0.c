@@ -1,10 +1,6 @@
 #include "ctx.h"
 #include "minigame_heap.h"
 
-typedef struct Str17 {
-    char s[17];
-} Str17;
-
 typedef struct CdFile {
     u8 pos[4];
     s32 size;
@@ -15,8 +11,8 @@ extern Block *D_801404B8_heapHead;
 extern u8 *D_801404BC_heapEnd;
 extern u8 *D_801404C0_heapHigh;
 extern s32 D_801404B0_lastFileSize;
-extern Str17 D_80100340_cdPrefix[];
-extern Str17 D_80178170_pathBuf[];
+extern CdPath D_80100340_cdPrefix[];
+extern CdPath D_80178170_pathBuf[];
 extern char D_80100334_errFmt[];
 extern u8 D_801793B8_loadSectorBuf[];
 extern void strcat(char *, char *);

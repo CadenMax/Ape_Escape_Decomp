@@ -3,6 +3,8 @@
 #include "sprt.h"
 
 extern Sprt *D_80135D28_primCursor;
+// D_80135EA0_textures is a Tex array (boxing.h); this drawer reads an entry as eight halfwords (t[0] tpage, t[1] clut,
+// t[2] / t[3] image size, t[4] uv0): Tex member reads schedule differently in the bytes
 extern u16 D_80135EA0_textures[];
 extern u32 *D_80135D50_hudOt;
 extern void AddPrim(u32 *, Sprt *);

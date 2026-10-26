@@ -1,31 +1,18 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "libgpu.h"
-
-typedef struct {
-    u8 a, b, c, d, e, f, g, h;
-} Pad8;
-
-typedef struct {
-    u32 a, b, c;
-} Spr;
+#include "boxing.h"
+#include "minigame_pad.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad[0x14];
 } Blk14;
 
 typedef struct {
-    u8 pad[0x40];
-} Blk40;
-
-typedef struct {
     u16 a;
     u16 b;
 } Pair;
-
-typedef struct {
-    u16 h[8];
-} Tex;
 
 typedef struct {
     u8 magic[0xC];
@@ -37,11 +24,6 @@ typedef struct {
     s16 rosterCount;                    // D_80135D18_rosterCount; scratchpad 0x1F800020
     Pair t[20];
 } Save;
-
-typedef struct {
-    u8 b0;
-    u8 b1;
-} Msg;
 
 extern volatile u16 D_80135E30_vsyncFlags;
 extern void *D_80135E24_prevVSyncCallback;
@@ -79,24 +61,26 @@ extern s16 D_80135E2A_cpuStrength;
 extern s16 D_80135D0C_menuPadPort;
 extern s16 D_80135DC2_bgmIndex;
 
-extern Pad8 D_8016A468_padAct[];
+extern MinigamePadAct D_8016A468_padAct[];
 extern u8 D_8016A46A_padActSmallMotor[];
-extern u8 D_8016A3A0_padBufs[2][0x22];
+extern PadRecv D_8016A3A0_padBufs[2];
 extern DISPENV D_8016A478_dispEnvs[];
 extern DRAWENV D_8016A4D0_drawEnvs[];
 extern u32 D_801473D0_hudOts[][0x10];
 extern u32 D_801477A0_ots[][2][0x400];
 extern Blk14 D_8012EE7C_loadScreenSprites[];
-extern Blk40 D_8016A3E8_drawEnvPrims[];
-extern Spr D_8016A4A0_splitDrawAreas[][2];
-extern Spr D_8016A588_splitDrawOffsets[][2];
+extern DR_ENV D_8016A3E8_drawEnvPrims[];
+extern DR_AREA D_8016A4A0_splitDrawAreas[][2];
+extern DR_OFFSET D_8016A588_splitDrawOffsets[][2];
 extern u8 D_8012ED2C_saveMagic[];
 extern s16 D_80135E78_roster[];
 extern s16 D_80135E50_bestKoTimes[];
 extern u16 D_8012ECA4_texTpageBits[];
 extern Tex D_80135EA0_textures[];
 extern Boxer D_80146380_boxers[];
-extern Msg D_8012EE60_bxsaruPackEntry[];
+// D_8012EE60_bxsaruPackEntry: "..BXSARU.BIN;1", a Boxing_LoadFile_801112FC name: a leading 0 marks an entry of the pack file named
+// from +2, and [1] is the entry's index
+extern char D_8012EE60_bxsaruPackEntry[];
 extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
 extern char D_80100060_bxloadName[];
 extern char D_80100070_bxtimName[];
@@ -174,14 +158,14 @@ extern void StopCallback(void);
 static inline void setbank(s16 i, s16 v) {
     if (D_80135E20_loadedModel[i] != v) {
         D_80135E20_loadedModel[i] = v;
-        D_8012EE60_bxsaruPackEntry[0].b0 = 0;
-        D_8012EE60_bxsaruPackEntry[0].b1 = v;
+        D_8012EE60_bxsaruPackEntry[0] = 0;
+        D_8012EE60_bxsaruPackEntry[1] = v;
         Boxing_LoadFile_801112FC(D_8012EE60_bxsaruPackEntry, D_8014B7A0_boxerModelBufs[i]);
     }
 }
 
 s32 Boxing_Main_80113A6C(void) {
-    Spr s[3];
+    DR_MODE s[3];
     RECT r;
     Vec2s v;
     s16 i;
@@ -214,17 +198,17 @@ s32 Boxing_Main_80113A6C(void) {
     D_80135E24_prevVSyncCallback = VSyncCallback(Boxing_VSyncCallback_80113888);
 
     for (i = 0; i < 2; i++) {
-        D_8016A468_padAct[i].a = 1;
-        D_8016A468_padAct[i].b = 0x40;
-        D_8016A468_padAct[i].c = 0;
-        D_8016A468_padAct[i].d = 0;
-        D_8016A468_padAct[i].e = 0;
-        D_8016A468_padAct[i].f = 0;
+        D_8016A468_padAct[i].unk0 = 1;
+        D_8016A468_padAct[i].unk1 = 0x40;
+        D_8016A468_padAct[i].smallMotor = 0;
+        D_8016A468_padAct[i].largeMotor = 0;
+        D_8016A468_padAct[i].unk4 = 0;
+        D_8016A468_padAct[i].unk5 = 0;
     }
 
-    PadInitDirect(D_8016A3A0_padBufs[0], D_8016A3A0_padBufs[1]);
+    PadInitDirect(&D_8016A3A0_padBufs[0], &D_8016A3A0_padBufs[1]);
     PadSetAct(0, D_8016A46A_padActSmallMotor, 2);
-    PadSetAct(0x10, D_8016A46A_padActSmallMotor + sizeof(Pad8), 2);
+    PadSetAct(0x10, D_8016A46A_padActSmallMotor + sizeof(MinigamePadAct), 2);
     PadStartCom();
     ChangeClearPAD(0);
     D_80135E2E_padStateP2 = 0;
@@ -345,14 +329,14 @@ s32 Boxing_Main_80113A6C(void) {
             Boxing_LoadTim_801107AC((u8 *)p + p[i], -1, -1, -1, -1);
 
             if (i < 0x24) {
-                D_80135EA0_textures[i].h[0] = D_80135D64_timTpage | D_8012ECA4_texTpageBits[i];
-                D_80135EA0_textures[i].h[1] = D_80135D58_timClut;
-                D_80135EA0_textures[i].h[2] = D_80135D66_timImageW;
-                D_80135EA0_textures[i].h[3] = D_80135D5A_timImageH;
-                D_80135EA0_textures[i].h[4] = D_80135D7C_timUv0;
-                D_80135EA0_textures[i].h[5] = D_80135D7E_timUv1;
-                D_80135EA0_textures[i].h[6] = D_80135D80_timUv2;
-                D_80135EA0_textures[i].h[7] = D_80135D82_timUv3;
+                D_80135EA0_textures[i].tpage = D_80135D64_timTpage | D_8012ECA4_texTpageBits[i];
+                D_80135EA0_textures[i].clut = D_80135D58_timClut;
+                D_80135EA0_textures[i].imageW = D_80135D66_timImageW;
+                D_80135EA0_textures[i].imageH = D_80135D5A_timImageH;
+                D_80135EA0_textures[i].uv0 = D_80135D7C_timUv0;
+                D_80135EA0_textures[i].uv1 = D_80135D7E_timUv1;
+                D_80135EA0_textures[i].uv2 = D_80135D80_timUv2;
+                D_80135EA0_textures[i].uv3 = D_80135D82_timUv3;
             }
         }
     }
@@ -468,8 +452,8 @@ s32 Boxing_Main_80113A6C(void) {
 
                     if (t != m) {
                         D_80135E20_loadedModel[0] = m;
-                        D_8012EE60_bxsaruPackEntry[0].b0 = 0;
-                        D_8012EE60_bxsaruPackEntry[0].b1 = m;
+                        D_8012EE60_bxsaruPackEntry[0] = 0;
+                        D_8012EE60_bxsaruPackEntry[1] = m;
                         Boxing_LoadFile_801112FC(D_8012EE60_bxsaruPackEntry, D_8014B7A0_boxerModelBufs[0]);
                     }
 

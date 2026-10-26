@@ -1,32 +1,9 @@
 #include "ctx.h"
 #include "banana.h"
 
-typedef struct {
-    u8 data[0x28];
-} Prim28;
-
-typedef struct {
-    u8 data[0x18];
-} Hdr18;
-
-typedef struct {
-    Prim28 p[17];
-    u8 pad[0x2F8 - 17 * 0x28];
-} Row;
-
-typedef struct {
-    Hdr18 hdr[2];
-    Row rows[2];
-    u8 pad[0x2C5C - 0x30 - 0x2F8 * 2];
-    u8 mode;                            // 0 reveal, 1 highlight (Banana_CaptionSetMode_80106BA0)
-    u8 shown;                           // glyphs revealed so far
-    u8 highlighted;                     // glyphs recoloured so far
-    u8 glyphCount;                      // glyphs in the text
-} Obj;
-
 extern void Banana_DispAddPrim_8010141C(BananaDisp *, void *, s32);
 
-void Banana_CaptionDraw_80106CC8(Obj *self, BananaDisp *disp) {
+void Banana_CaptionDraw_80106CC8(BananaCaption *self, BananaDisp *disp) {
     s32 i;
     s32 j;
 
@@ -36,14 +13,14 @@ void Banana_CaptionDraw_80106CC8(Obj *self, BananaDisp *disp) {
     case 0:
         for (i = 0; ; i++) {
             if (i >= self->shown) goto end;
-            Banana_DispAddPrim_8010141C(disp, &self->rows[disp->bufIndex].p[i], 0);
+            Banana_DispAddPrim_8010141C(disp, &self->glyphs[disp->bufIndex][i], 0);
         }
     case 1:
         for (j = 0; ; j++) {
             if (j >= self->glyphCount) goto end;
-            Banana_DispAddPrim_8010141C(disp, &self->rows[disp->bufIndex].p[j], 0);
+            Banana_DispAddPrim_8010141C(disp, &self->glyphs[disp->bufIndex][j], 0);
         }
     }
 end:
-    Banana_DispAddPrim_8010141C(disp, &self->hdr[disp->bufIndex], 0);
+    Banana_DispAddPrim_8010141C(disp, &self->bg[disp->bufIndex], 0);
 }

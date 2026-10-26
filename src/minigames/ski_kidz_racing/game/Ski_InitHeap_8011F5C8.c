@@ -1,16 +1,12 @@
 #include "ctx.h"
 #include "minigame_heap.h"
 
-typedef struct Str17 {
-    char s[17];
-} Str17;
-
 extern Block *D_801404B8_heapHead;
 extern u8 *D_801404BC_heapEnd;
 extern Block *D_801404C0_heapHigh;
 extern Block **D_801404C4_heapHeadPtr;
-extern Str17 D_80100340_cdPrefix[];
-extern Str17 D_80178170_pathBuf[];
+extern CdPath D_80100340_cdPrefix[];
+extern CdPath D_80178170_pathBuf[];
 extern void strcat(char *, s32);
 
 void Ski_InitHeap_8011F5C8(void) {

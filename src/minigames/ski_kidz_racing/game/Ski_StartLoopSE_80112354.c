@@ -1,14 +1,10 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-typedef struct {
-    s16 voice0;                         // handle of loop SE 0x14
-    s16 voice1;                         // handle of loop SE 0x15
-} Pair;
+#include "ski.h"
 
 extern s16 D_801403AC_loopSoundCount;
 extern SkiLoopSound D_80141D80_loopSounds[];
-extern Pair D_8016F258_loopSEVoices[];
+extern SkiLoopVoices D_8016F258_loopSEVoices[];
 extern s16 Ski_PlaySEPan_8011F358(s16, s16, s16, s16);
 
 void Ski_StartLoopSE_80112354(void) {

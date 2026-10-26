@@ -39,12 +39,6 @@ typedef struct Obj {
     void *animData;                     // object header animData (player.h 0x18): the data after the anim table
 } Obj;
 
-typedef struct Actor {
-    ModelHdr *model;                       // model header (object header +0x00)
-    s32 unk4;
-    s32 prims;                          // polygon list passed to Model_EmitPrims
-} Actor;
-
 typedef struct Scratch {
     u32 cols[240];                      // colours the prim emitters read (scratchpad 0x1F800000): GTE-lit model colours, plus the tint when nonzero
     s16 fogScale;                       // scratchpad draw block +0x3C0
@@ -54,13 +48,6 @@ typedef struct Scratch {
     u8 pad3C8[0x2C];
     u8 emitFlags;                       // scratchpad draw block +0x3F4 (6 here, as Model_DrawWithClut)
 } Scratch;
-
-typedef struct Emitter {
-    CollisionShape *obj;
-    s16 x;
-    s16 y;
-    s16 z;
-} Emitter;
 
 typedef struct SpawnStreaks8Actor {
     char pad[0x74];
@@ -151,7 +138,7 @@ extern u8 D_8014394C_chargeRings[];
 extern u8 D_801438F8_groundWaveRing[];
 
 extern void Model_BindAuto_80015BC0(Obj *, void *);
-extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
+extern void Model_EmitPrims_800180D8(s32 *, PrimHead *, s32 *);
 extern CollisionShape *Collision_AllocShape_80072280(void);
 extern void Collision_Set_80071EA4(s32, VECTOR *, TVBossDrone *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
@@ -228,9 +215,9 @@ void TVTower_BindActorModel_8013D1F0(s32 idx, Obj *obj, void **animOut) {
 // ModelHdr fields as TVTower_EmitModelTinted_8013D290 uses them:
 //   colourCount: colour count (Model_BindAuto Hdr.colourCount)
 //   colours: CVECTOR colour words after the header (+0xC), lit by the GTE
-void TVTower_EmitModelTinted_8013D290(s32 *ot, s32 *verts, Actor *actor, s32 tint) {
+void TVTower_EmitModelTinted_8013D290(s32 *ot, s32 *verts, BoundModel *actor, s32 tint) {
     Scratch *sp = (Scratch *)0x1F800000;
-    s32 temp = actor->prims;
+    PrimHead *temp = actor->prims;
     s32 i;
     u32 *src;
     u32 *dst;
@@ -266,7 +253,7 @@ void TVTower_EmitModelTinted_8013D290(s32 *ot, s32 *verts, Actor *actor, s32 tin
     Model_EmitPrims_800180D8(ot, temp, verts);
 }
 
-void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 owner, s32 radius, s16 hitWord, s16 collFlags) {
+void TVTower_AddAttackShape_8013D3EC(HitSphereObj *em, s32 owner, s32 radius, s16 hitWord, s16 collFlags) {
     s32 dx;
     s32 dz;
     CollisionShape *obj;
@@ -274,25 +261,25 @@ void TVTower_AddAttackShape_8013D3EC(Emitter *em, s32 owner, s32 radius, s16 hit
     dx = D_800EC2A0_player.posX - em->x;
     dz = D_800EC2A0_player.posZ - em->z;
     if (((dx * dx) + (dz * dz)) > 0x24000) {
-        em->obj = 0;
+        em->shape = 0;
         return;
     }
 
     obj = Collision_AllocShape_80072280();
-    em->obj = obj;
+    em->shape = obj;
     if (obj != 0) {
         obj->x = em->x;
-        em->obj->y = em->y;
-        em->obj->z = em->z;
-        em->obj->radius = radius;
-        em->obj->attack = hitWord | 1;
-        em->obj->flags = collFlags;
-        Collision_Set_80071EA4(7, (VECTOR *)em->obj, (TVBossDrone *)owner);
+        em->shape->y = em->y;
+        em->shape->z = em->z;
+        em->shape->radius = radius;
+        em->shape->attack = hitWord | 1;
+        em->shape->flags = collFlags;
+        Collision_Set_80071EA4(7, (VECTOR *)em->shape, (TVBossDrone *)owner);
     }
 }
 
 void TVTower_AddAttackShapeNoAttack_8013D500(int a0, int a1, int a2, s16 a3) {
-    TVTower_AddAttackShape_8013D3EC((Emitter *)a0, a1, a2, 0, a3);
+    TVTower_AddAttackShape_8013D3EC((HitSphereObj *)a0, a1, a2, 0, a3);
 }
 
 // ---- Debris ---------------------------------------------------------------
@@ -842,7 +829,7 @@ s32 TVTower_DrawActorModel_8013E9C8(TVBossActor *actor, void *scale, s32 tint, s
     }
 
     Model_ProjectVerts_80016A80(actor);
-    TVTower_EmitModelTinted_8013D290((s32 *)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot), (s32 *)&D_800E7DC0_projVerts, (Actor *)actor, tint);
+    TVTower_EmitModelTinted_8013D290((s32 *)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot), (s32 *)&D_800E7DC0_projVerts, (BoundModel *)actor, tint);
     return 0;
 }
 
@@ -1005,11 +992,11 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *owner) {
             }
 
             p->x -= 0x280;
-            TVTower_AddAttackShape_8013D3EC((Emitter *)p, (s32)owner, 0x100, 0x200, 0x200);
+            TVTower_AddAttackShape_8013D3EC((HitSphereObj *)p, (s32)owner, 0x100, 0x200, 0x200);
             p->x += 0x280;
-            TVTower_AddAttackShape_8013D3EC((Emitter *)p, (s32)owner, 0x100, 0x200, 0x200);
+            TVTower_AddAttackShape_8013D3EC((HitSphereObj *)p, (s32)owner, 0x100, 0x200, 0x200);
             p->x += 0x280;
-            TVTower_AddAttackShape_8013D3EC((Emitter *)p, (s32)owner, 0x100, 0x200, 0x200);
+            TVTower_AddAttackShape_8013D3EC((HitSphereObj *)p, (s32)owner, 0x100, 0x200, 0x200);
             p->x -= 0x280;
             break;
         }

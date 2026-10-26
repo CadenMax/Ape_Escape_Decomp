@@ -1,14 +1,8 @@
 #include "ctx.h"
-
-typedef struct Slot {
-    s16 id;                             // boxer id at this ladder place
-    s16 win;                            // wins
-    s16 lose;                           // losses
-    s16 kos;                            // KOs (the player's place gets D_80135E32_championKOs)
-} Slot;
+#include "boxing.h"
 
 extern s16 D_8012EDF8_strengthTable[];
-extern Slot D_80147770_ladder[];
+extern BoxingLadderSlot D_80147770_ladder[];
 extern s32 Boxing_Rand_80111D38(void);
 
 void Boxing_BuildLadder_80117648(s16 playerId) {
@@ -19,7 +13,7 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
     s16 r;
     s16 r2;
     s16 x;
-    Slot *p;
+    BoxingLadderSlot *p;
 
     for (i = 0; i < 20; i++) {
         k = 0x100 - (D_8012EDF8_strengthTable[i] << 8) / 6;

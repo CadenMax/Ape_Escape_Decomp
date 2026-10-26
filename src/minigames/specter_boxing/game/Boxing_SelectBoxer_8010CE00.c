@@ -1,10 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
 
-typedef struct {
-    u8 pad[0x40];
-} Blk40;
-
 extern s16 D_80135D18_rosterCount;
 extern u32 *D_80135D50_hudOt;
 extern s16 D_80135D98_bufIdx;
@@ -33,7 +29,7 @@ extern u8 *D_8012F044_boxerNames[];
 extern u8 D_8012F110_player1Text[];
 extern u8 D_8012F128_player2Text[];
 extern DRAWENV D_8016A4D0_drawEnvs[];
-extern Blk40 D_8016A3E8_drawEnvPrims[];
+extern DR_ENV D_8016A3E8_drawEnvPrims[];
 
 extern void Boxing_Decompress_801116E0(void *, void *);
 extern void Boxing_ClearOTs_80117EC4(void);

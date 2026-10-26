@@ -1,15 +1,7 @@
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
-
-typedef struct {
-    TILE t0;
-    TILE t1;
-    Sprt spr;
-    u8 drawMode[0xC];                   // DR_MODE with a texture window
-    u8 texWindow[0xC];                  // DR_TWIN
-    POLY_FT4 ft[2];
-} Panel;
+#include "ski.h"
 
 extern u16 D_801403F8_raceFlags;
 extern s16 D_8014039E_geomScreen;
@@ -25,7 +17,7 @@ extern u8 *D_80140464_modelPrimCursor;
 extern s16 D_80140410_viewWidth;
 extern s16 D_80140412_geomOffsetX;
 extern s16 D_80140414_geomOffsetY;
-extern Panel D_80177F00_skyPanels[];
+extern SkiSkyPanel D_80177F00_skyPanels[];
 extern MATRIX D_80142C08_viewMatrix;
 extern u16 D_80140530_terrainBlockAvg[32][32];
 extern u8 D_80173E00_cellShapePrimBufs[];
@@ -69,7 +61,7 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
     u32 *ot;
     s16 hi;
     s16 lo;
-    Panel *pn;
+    SkiSkyPanel *pn;
     s16 a;
     s16 b;
     s16 c;
@@ -233,9 +225,9 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
             pn->spr.y0 = y1;
             pn->spr.h = 0x80 - y1;
             pn->spr.u0 = ((ang - 0x400) * 0x140) / span;
-            AddPrim(ot, pn->texWindow);
+            AddPrim(ot, &pn->texWindow);
             AddPrim(ot, &pn->spr);
-            AddPrim(ot, pn->drawMode);
+            AddPrim(ot, &pn->drawMode);
             pn->t1.y0 = 0x80;
             pn->t1.h = 0x80;
             AddPrim(ot, &pn->t1);

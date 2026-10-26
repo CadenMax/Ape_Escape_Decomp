@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 val;
-    u8 dig[4];
-} Num;
+#include "boxing.h"
 
 extern s16 D_80135C3C_digitDivisors2[4];
 extern s16 D_80135D54_bestTrainingHits;
@@ -18,10 +14,10 @@ extern s16 D_80135DF6_gaugeNeedleVel;
 extern s16 D_80135DF8_sessionMaxPower;
 extern s16 D_80135DFA_lastPunchPower;
 extern s16 D_80135DFC_lastPowerHoldTimer;
-extern Num D_80168CB0_lastPowerNum[];
-extern Num D_80168AD8_hitsNum[];
+extern BoxingNumber D_80168CB0_lastPowerNum[];
+extern BoxingNumber D_80168AD8_hitsNum[];
 
-static __inline__ void num_split(Num *n, s16 v) {
+static __inline__ void num_split(BoxingNumber *n, s16 v) {
     s16 i;
 
     if (v < 0) {
@@ -31,7 +27,7 @@ static __inline__ void num_split(Num *n, s16 v) {
     n->val = v;
 
     for (i = 0; i < 4; i++) {
-        n->dig[i] = v / D_80135C3C_digitDivisors2[i];
+        n->d[i] = v / D_80135C3C_digitDivisors2[i];
         v = v % D_80135C3C_digitDivisors2[i];
     }
 }

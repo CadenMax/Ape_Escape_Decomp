@@ -12,6 +12,8 @@ extern s32 D_80117704_cdStatus1; // result byte 1 of the last CD interrupt that 
 extern s32 D_80117708_cdShellOpenCount;
 extern s32 D_801176FC_cdDebugLevel;
 extern char *D_80117718_cdComNames[];
+// D_801179D0_cdIntrStatus, declared u8[] where the other libcd functions index it: as a struct here, because the
+// bytes fold the member offset into the store (sb 1(v0)), which an array element folds into the address
 typedef struct { u8 s0; u8 s1; u8 s2; } IntrStat;
 extern volatile IntrStat D_801179D0_cdIntrStatus[];
 extern u8 D_8011A6A8_cdSyncResult[];

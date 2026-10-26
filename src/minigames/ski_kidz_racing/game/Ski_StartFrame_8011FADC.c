@@ -1,24 +1,8 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 motor0;                          // PadSetAct buffer byte: [0] on a PadStateStable (6) pad, [1] on a FindCTP1 (2) pad whose 3-byte buffer starts at +1 (Ski_UpdatePads_8011F930); zeroed each frame
-    u8 motor1;                          // PadSetAct buffer byte: [1] on a PadStateStable pad, [2] on a FindCTP1 pad; zeroed each frame
-    u8 pad4[4];
-} E8;
-
-typedef struct {
-    s16 hdr;
-    u8 b2;
-    u8 b3;
-    u8 b4;
-    u8 b5;
-    u8 b6;
-    u8 b7;
-    u8 pad8[0x1A];
-} Pad;
+#include "ski.h"
+#include "minigame_pad.h"
+#include "pad.h"
 
 extern volatile u16 D_80140502_vsyncFlags;
 extern s16 D_801403D0_bufIdx;
@@ -41,8 +25,8 @@ extern u32 D_80140394_padHeld;
 extern u32 D_80140434_padPressed;
 extern volatile u16 D_801404E4_vsyncCount;
 extern u32 D_80142C28_otBufs[][0x440];
-extern Pad D_80179BD0_padBufs[];
-extern E8 D_80179C28_padAct[];
+extern PadRecv D_80179BD0_padBufs[];
+extern MinigamePadAct D_80179C28_padAct[];
 extern DISPENV D_80179C58_dispEnvs[];
 extern DRAWENV D_80179C80_drawEnvs[];
 extern void VSync(s32);
@@ -75,21 +59,21 @@ void Ski_StartFrame_8011FADC(s16 stick) {
         ClearOTag(D_80140340_curOt2, 0x440);
     }
 
-    D_80179C28_padAct[0].motor0 = 0;
-    D_80179C28_padAct[0].motor1 = 0;
-    D_80179C28_padAct[1].motor0 = 0;
-    D_80179C28_padAct[1].motor1 = 0;
+    D_80179C28_padAct[0].smallMotor = 0;
+    D_80179C28_padAct[0].largeMotor = 0;
+    D_80179C28_padAct[1].smallMotor = 0;
+    D_80179C28_padAct[1].largeMotor = 0;
     D_80140502_vsyncFlags &= 0xFFFA;
 
     for (i = 0; i < 2; i++) {
-        if (D_801404F8_padState[i] != 2 || (D_80179BD0_padBufs[i].hdr & 0xF0FF) != 0x7000) {
-            D_80179BD0_padBufs[i].b2 = D_80179BD0_padBufs[i].b3 = 0xFF;
+        if (D_801404F8_padState[i] != 2 || (*(s16 *)&D_80179BD0_padBufs[i].status & 0xF0FF) != 0x7000) {
+            D_80179BD0_padBufs[i].btn[0] = D_80179BD0_padBufs[i].btn[1] = 0xFF;
             D_801403F0_leftStickX[i] = D_801403F4_leftStickY[i] = D_80140404_rightStickX[i] = D_80140408_rightStickY[i] = 0;
         } else {
-            Ski_ApplyStickDeadzone_8011E304(D_80179BD0_padBufs[i].b6 - 0x80, D_80179BD0_padBufs[i].b7 - 0x80);
+            Ski_ApplyStickDeadzone_8011E304(D_80179BD0_padBufs[i].lx - 0x80, D_80179BD0_padBufs[i].ly - 0x80);
             D_801403F0_leftStickX[i] = D_801403C4_stickX;
             D_801403F4_leftStickY[i] = D_801403C6_stickY;
-            Ski_ApplyStickDeadzone_8011E304(D_80179BD0_padBufs[i].b4 - 0x80, D_80179BD0_padBufs[i].b5 - 0x80);
+            Ski_ApplyStickDeadzone_8011E304(D_80179BD0_padBufs[i].rx - 0x80, D_80179BD0_padBufs[i].ry - 0x80);
             D_80140404_rightStickX[i] = D_801403C4_stickX;
             D_80140408_rightStickY[i] = D_801403C6_stickY;
         }
@@ -98,7 +82,7 @@ void Ski_StartFrame_8011FADC(s16 stick) {
         if (D_801404F8_padState[k] != 2) {
             b = 0;
         } else {
-            b = ~((D_80179BD0_padBufs[k].b2 << 8) | D_80179BD0_padBufs[k].b3);
+            b = ~((D_80179BD0_padBufs[k].btn[0] << 8) | D_80179BD0_padBufs[k].btn[1]);
         }
 
         if (stick != 0) {

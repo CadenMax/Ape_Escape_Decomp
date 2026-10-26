@@ -2,6 +2,8 @@
 #include "libgpu.h"
 #include "mini2_sprt.h"
 
+// D_80135EA0_textures is a Tex array (boxing.h); this drawer reads an entry as eight halfwords (t[0] tpage, t[1] clut,
+// t[2] / t[3] image size, t[4] uv0): Tex member reads schedule differently in the bytes
 extern u16 D_80135EA0_textures[];
 
 void Boxing_DrawSprite_80101F00(s32 ctx, s16 x, s16 y, s16 idx) {

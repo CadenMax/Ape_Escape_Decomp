@@ -36,4 +36,15 @@ typedef struct PolyFT4Words {
     u16 pad3;
 } PolyFT4Words;
 
+// Sony's SPRT (libgpu.h) with u0 / v0 as one halfword and w / h as one word, the way MINI1's HUD stores them.
+typedef struct SprtWords {
+    u32 tag;                // 0x00
+    u32 c0;                 // 0x04 colour and the GPU code
+    s16 x0;                 // 0x08
+    s16 y0;                 // 0x0A
+    u16 uv;                 // 0x0C u0 | v0 << 8
+    u16 clut;               // 0x0E
+    s32 wh;                 // 0x10 w | h << 16
+} SprtWords;
+
 #endif // GPUWORDS_H

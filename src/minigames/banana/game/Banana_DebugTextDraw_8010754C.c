@@ -1,39 +1,21 @@
 #include "ctx.h"
 #include "banana.h"
 
-typedef struct {
-    u8 pad[0x28];
-} E28;
-
-typedef struct {
-    E28 e[2];
-} Row;
-
-typedef struct {
-    u8 pad[0x18];
-} E18;
-
-typedef struct {
-    Row rows[256];
-    E18 bg[2];                          // background box per buffer
-    s32 count;                          // glyph quads used this frame
-} Obj;
-
 extern void Banana_DispAddPrim_8010141C(BananaDisp *, void *, s32);
 
-void Banana_DebugTextDraw_8010754C(Obj *o, BananaDisp *a) {
+void Banana_DebugTextDraw_8010754C(BananaDebugText *o, BananaDisp *a) {
     s32 i;
-    Row *r;
+    POLY_FT4 (*r)[2];
 
     i = 0;
-    r = o->rows;
+    r = o->glyphs;
 
     while (1) {
         if (i >= o->count) {
             break;
         }
 
-        Banana_DispAddPrim_8010141C(a, &r->e[a->bufIndex], 0);
+        Banana_DispAddPrim_8010141C(a, &(*r)[a->bufIndex], 0);
         i++;
         r++;
     }

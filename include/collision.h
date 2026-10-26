@@ -40,6 +40,16 @@ typedef struct CollisionShape {
     u8 pad36[2];            // 0x36
 } CollisionShape;
 
+// The head of an object that keeps one hit sphere near the player (the twin AddHitSphere functions of the boss
+// modules: TVTower_AddAttackShape_8013D3EC, FinalGet_AddHitSphere_8013D1FC, SpecterLand_Room56Boss_AddHitSphere_8013D33C,
+// ZakoAI_Type6C_BeamHitSphere_8013DB34): the shape, 0 while the player is far, and the position it is placed at.
+typedef struct HitSphereObj {
+    CollisionShape *shape;  // 0x0 from Collision_AllocShape_80072280; 0 when the player is out of range
+    s16 x;                  // 0x4 position, copied into the shape each frame
+    s16 y;                  // 0x6
+    s16 z;                  // 0x8
+} HitSphereObj;
+
 // The owner object a node points back to (the player, a monkey, the RC Car...): only the fields the
 // collision code touches.
 typedef struct CollisionOwner {

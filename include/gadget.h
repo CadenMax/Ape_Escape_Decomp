@@ -107,6 +107,7 @@ typedef struct RigidModelHdr {
     u16 vertCount;              // 0x06 vertex count (Model_ProjectRigid_800161E0); verts are 8 bytes, so it also spaces the prim data in Model_BindRigid
     u16 colourCount;            // 0x08 CVECTOR colours lit by Model_Draw_80017CF4; also the words between the header (+0xC) and the vertex array
     u16 projToScratch;                   // 0x0A nonzero: Items_DrawModel / Items_DrawEnvModel project into the scratchpad (0x1F800080), but Model_DrawEnvOrLit picks the env-map path; no single meaning
+    u32 colours[1];             // 0x0C the colour words (colourCount), then the vertices and the prims (Model_BindRigid_80015D30)
 } RigidModelHdr;
 
 // The gadget models: D_800EC120_gadgetModels[D_800EC410_game.gadgetModelCount], 0x10 bytes each,

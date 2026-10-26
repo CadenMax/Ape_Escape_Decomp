@@ -7,10 +7,6 @@ typedef struct {
     u32 a, b, c;
 } Spr;
 
-typedef struct {
-    u8 pad[0x40];
-} Blk40;
-
 extern s32 *D_80135D48_models;
 extern u32 *D_80135D50_hudOt;
 extern s16 D_80135D98_bufIdx;
@@ -34,7 +30,7 @@ extern s8 *D_8012D0E8_adviceDemoScripts[];
 extern u8 *D_8012D034_adviceText[];
 extern u8 D_8012F478_pressToReturnText[];
 extern MATRIX D_801360E0_camMatrix;
-extern Blk40 D_8016A3E8_drawEnvPrims[];
+extern DR_ENV D_8016A3E8_drawEnvPrims[];
 
 extern void memcpy(void *, void *, s32);
 extern void SetDrawOffset(void *, Vec2s *);

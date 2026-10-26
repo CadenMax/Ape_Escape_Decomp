@@ -59,11 +59,6 @@ typedef struct {
     s8 pad78[0x10];
 } Actor;
 
-typedef struct {
-    u8 pad0[4];
-    u16 bone;                           // bone the model hangs on (D_800E9D20_boneMats index)
-} Model;
-
 typedef struct Ent {
     u16 ofs;
     u16 pad;

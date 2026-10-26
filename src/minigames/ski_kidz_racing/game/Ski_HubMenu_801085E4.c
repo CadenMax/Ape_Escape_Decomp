@@ -4,15 +4,6 @@
 extern int abs(int);
 
 typedef struct {
-    u8 pad0[8];
-    s16 x;
-    s16 y;
-    u8 u;
-    u8 v;
-    s16 clut;
-} Glyph;
-
-typedef struct {
     s16 tp;
     u8 u;
     u8 pad3;
@@ -62,8 +53,8 @@ extern s16 D_80179D58_gridOrder[];
 extern u8 *D_80139948_gridLabels[];
 extern u8 *D_8013995C_courseNames[];
 extern u8 D_801402BC_vsStr[];
-extern Glyph D_80140D30_textGlyphs[][0x80];
-extern u8 D_8015F228_textDrawModes[][12];
+extern SPRT_8 D_80140D30_textGlyphs[][0x80];
+extern DR_MODE D_8015F228_textDrawModes[];
 extern s16 D_80138594_hubMenuSE[];
 extern s16 D_801385C4_hubMenuActions[];
 extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
@@ -96,7 +87,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
     s16 x0;
     u32 *t;
-    Glyph *g;
+    SPRT_8 *g;
 
     x0 = x;
     t = D_801403A4_curOt + 0x43E;
@@ -125,11 +116,11 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
                 }
 
                 g = &D_80140D30_textGlyphs[D_801403D0_bufIdx][D_801403D8_textGlyphCount++];
-                g->u = (c & 0xF) << 3;
+                g->u0 = (c & 0xF) << 3;
                 g->clut = clut;
-                g->x = x;
-                g->y = y;
-                g->v = (c & 0x70) >> 1;
+                g->x0 = x;
+                g->y0 = y;
+                g->v0 = (c & 0x70) >> 1;
                 AddPrim(t, g);
             }
 
@@ -439,7 +430,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
             text(0xD4, 0xEC, D_8013995C_courseNames[D_8014043A_course], D_80140366_textClut + 5);
         }
 
-        AddPrim(D_801403A4_curOt + 0x43E, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 0x43E, &D_8015F228_textDrawModes[D_801403D0_bufIdx]);
 
         if (timer == 0) {
             if (D_80140434_padPressed & 0x860) {

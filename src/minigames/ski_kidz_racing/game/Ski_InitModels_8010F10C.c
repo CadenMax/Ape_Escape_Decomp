@@ -1,11 +1,5 @@
 #include "ctx.h"
-
-typedef struct E8 {
-    s16 pad;
-    s16 x;
-    s16 y;
-    s16 z;
-} E8;
+#include "ski.h"
 
 typedef struct V4 {
     s32 pad;
@@ -14,14 +8,7 @@ typedef struct V4 {
     s32 z;
 } V4;
 
-extern E8 *D_8016F7B0_modelBones[6];
-// A racer model (Ski_DrawModel_8010F374): the vertex and face counts, the vertices, then the faces.
-typedef struct SkiModel {
-    s16 nverts;
-    s16 nfaces;
-    SVECTOR verts[1];
-} SkiModel;
-
+extern SkiModelBone *D_8016F7B0_modelBones[6];
 extern SkiModel *D_8016F798_modelHeaders[6];
 extern s32 D_80173A88_modelBoneOrigins[6][32];
 extern s32 *D_801403C0_models;
@@ -37,7 +24,7 @@ void Ski_InitModels_8010F10C(void) {
 
     for (i = 0; i < 6; i++) {
         p = (u16 *)&D_801403C0_models[D_801403C0_models[i] / 4];
-        D_8016F7B0_modelBones[i] = (E8 *)(p + 2);
+        D_8016F7B0_modelBones[i] = (SkiModelBone *)(p + 2);
         D_8016F798_modelHeaders[i] = (SkiModel *)(p + *(s16 *)p);
         D_80173A88_modelBoneOrigins[i][1] = D_8016F7B0_modelBones[i][0].x << 10;
         D_80173A88_modelBoneOrigins[i][2] = D_8016F7B0_modelBones[i][0].y << 10;

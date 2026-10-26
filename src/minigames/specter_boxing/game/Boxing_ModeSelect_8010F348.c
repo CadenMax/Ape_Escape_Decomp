@@ -1,21 +1,11 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-typedef struct {
-    u8 pad[0x40];
-} Blk40;
+#include "pad.h"
 
 typedef struct {
     s16 unk0;
     s16 var1;                           // first variable slot (reserved by FF51): ModeSelect writes "1"/"2" (((cur - 3) & 1) + 0x31), but this record has no FF41 code, so it is not drawn
 } Txt;
-
-typedef struct {
-    s16 w;
-    u8 b2;
-    u8 b3;
-    u8 pad[0x1E];
-} Pad22;
 
 extern s32 *D_80135D48_models;
 extern u32 *D_80135D50_hudOt;
@@ -38,12 +28,12 @@ extern u8 D_80159FA0_boxerModelCopies[];
 extern DRAWENV D_8016A4D0_drawEnvs[];
 extern u32 D_801473D0_hudOts[][0x10];
 extern s16 D_8012CFFC_carouselSpin[];
-extern Blk40 D_8016A3E8_drawEnvPrims[];
+extern DR_ENV D_8016A3E8_drawEnvPrims[];
 extern Txt D_8012F440_noAnalogText[];
 extern u8 *D_8012D020_modeNames[];
 extern s16 D_8012D02C_modeActions[];
 extern s16 D_80135E2C_padState[4] __attribute__((section(".data")));
-extern Pad22 D_8016A3A0_padBufs[];
+extern PadRecv D_8016A3A0_padBufs[];
 
 extern void memcpy(void *, void *, s32);
 extern void Boxing_ClearOTs_80117EC4(void);
@@ -271,7 +261,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
         if ((u16)ret < 3) {
             if (ret == 1) {
             for (k = 1; k >= 0; k--) {
-                t = D_8016A3A0_padBufs[k].w & ~0xF00;
+                t = *(s16 *)&D_8016A3A0_padBufs[k].status & ~0xF00;
                 if (D_80135E2C_padState[k] != 2 || t != 0x7000) {
                     cur = k + 3;
                     ret = -2;

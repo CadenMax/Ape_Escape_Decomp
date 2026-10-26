@@ -1,37 +1,32 @@
 #include "ctx.h"
+#include "boxing.h"
 
-typedef struct {
-    s16 a;
-    s16 b;
-    s16 c;
-    s16 d;
-} Star;
-
-extern Star D_80146100_confetti[];
-extern Star D_80147470_confettiShapes[];
+extern BoxingConfetti D_80146100_confetti[];
+extern BoxingConfettiShape D_80147470_confettiShapes[];
 extern s16 D_8012CC70_confettiTriangle[];
 extern u16 Boxing_Rand_80111D38(void);
 extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, s16 *, Star *);
+extern void ApplyMatrixSV(MATRIX *, s16 *, SVECTOR *);
 
 void Boxing_InitConfetti_801042F8(void) {
     s16 i;
     s16 j;
     MATRIX m;
     SVECTOR v;
-    Star *p;
+    BoxingConfetti *p;
+    SVECTOR *sv;
 
     p = D_80146100_confetti;
 
     for (i = 0; i < 0x50; i++) {
-        p->a = (Boxing_Rand_80111D38() & 0x3FF) - 0x200;
-        p->b = Boxing_Rand_80111D38() | 0xFE00;
-        p->c = (Boxing_Rand_80111D38() & 0x3FF) - 0x200;
-        p->d = Boxing_Rand_80111D38() & 0xFF;
+        p->x = (Boxing_Rand_80111D38() & 0x3FF) - 0x200;
+        p->y = Boxing_Rand_80111D38() | 0xFE00;
+        p->z = (Boxing_Rand_80111D38() & 0x3FF) - 0x200;
+        p->spin = Boxing_Rand_80111D38() & 0xFF;
         p++;
     }
 
-    p = D_80147470_confettiShapes;
+    sv = D_80147470_confettiShapes[0].v;
 
     for (i = 0; i < 0x20; i++) {
         v.vx = i * 0x80;
@@ -40,7 +35,7 @@ void Boxing_InitConfetti_801042F8(void) {
         RotMatrix(&v, &m);
 
         for (j = 0; j < 3; j++) {
-            ApplyMatrixSV(&m, &D_8012CC70_confettiTriangle[j * 4], p++);
+            ApplyMatrixSV(&m, &D_8012CC70_confettiTriangle[j * 4], sv++);
         }
     }
 }

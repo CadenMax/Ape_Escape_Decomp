@@ -3,8 +3,8 @@
 
 extern SVECTOR D_80135D40_camRot;
 extern u16 D_80135D08_gameFlags;
-extern MATRIX D_801360E0_camMatrix[];
-extern MATRIX D_80147450_camMatrix2[];
+extern MATRIX D_801360E0_camMatrix;
+extern MATRIX D_80147450_camMatrix2;
 extern Boxer D_80146380_boxers[];
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
@@ -45,9 +45,9 @@ void Boxing_CameraFight_8010BE34(void) {
 
         for (i = 0; i < cnt; i++, k++) {
             if (i == 0) {
-                m = D_801360E0_camMatrix;
+                m = &D_801360E0_camMatrix;
             } else {
-                m = D_80147450_camMatrix2;
+                m = &D_80147450_camMatrix2;
             }
 
             e = &D_80146380_boxers[k];
@@ -61,7 +61,7 @@ void Boxing_CameraFight_8010BE34(void) {
             m->t[2] = dz - v.vz;
         }
     } else {
-        m0 = D_801360E0_camMatrix;
+        m0 = &D_801360E0_camMatrix;
         D_80135D40_camRot.vx = 0x240;
         D_80135D40_camRot.vy = -e->facing;
         D_80135D40_camRot.vz = 0;
@@ -69,7 +69,7 @@ void Boxing_CameraFight_8010BE34(void) {
         m0->t[0] = 0;
         m0->t[2] = 0xFA0;
         RotMatrix(&D_80135D40_camRot, m0);
-        m2 = D_80147450_camMatrix2;
+        m2 = &D_80147450_camMatrix2;
         *m2 = *m0;
         a.vx = (e[0].x + e[1].x) / 2;
         a.vy = (e[0].y + e[1].y) / 2;

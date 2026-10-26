@@ -1,15 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-typedef struct {
-    s16 x;
-    s16 z;
-    s16 w;
-    s16 d;
-    s16 next;
-    s16 flags;
-} Node;
-
+#include "ski.h"
 
 typedef struct {
     s16 v[10];
@@ -19,7 +10,7 @@ typedef struct {
     s32 v[8];
 } Quad;
 
-extern Node *D_801404A8_courseNodes __attribute__((section(".data")));
+extern SkiCourseNode *D_801404A8_courseNodes __attribute__((section(".data")));
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 extern u16 D_801404A4_courseNodeTotal __attribute__((section(".data")));
 extern u16 D_801403F8_raceFlags;
@@ -48,10 +39,10 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     s16 d;
     s32 v;
     s16 t;
-    Node *n1;
-    Node *n0;
-    Node *m1;
-    Node *m0;
+    SkiCourseNode *n1;
+    SkiCourseNode *n0;
+    SkiCourseNode *m1;
+    SkiCourseNode *m0;
     s16 cx0;
     s16 cz0;
     s16 cx1;

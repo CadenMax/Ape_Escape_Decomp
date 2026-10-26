@@ -25,13 +25,6 @@ typedef struct {
 } Cell;
 
 typedef struct {
-    u16 id;                             // boxer id at this ladder place
-    u16 win;                            // wins
-    u16 lose;                           // losses
-    u16 kos;                            // KOs (the player's place gets D_80135E32_championKOs)
-} Row;
-
-typedef struct {
     u16 unk0;
     s16 var1;                           // first variable slot (FF41): wins digit in D_8012F140_ladderWinLossText, KO digit in D_8012F160_ladderKoText
     s16 var2;                           // second variable slot (FF42): losses digit in D_8012F140_ladderWinLossText
@@ -63,7 +56,7 @@ extern s32 D_80135D8C_padPressed;
 extern u32 D_801473D0_hudOts[][0x10];
 extern Menu D_8012F140_ladderWinLossText[];
 extern Menu D_8012F160_ladderKoText[];
-extern Row D_80147770_ladder[];
+extern BoxingLadderSlot D_80147770_ladder[];
 extern Cell D_8012CF84_ladderPlaceSprites[];
 extern s32 D_8012CFE4_ladderRowColors[];
 extern TexS D_80135FD0_ladderTex;
@@ -83,7 +76,7 @@ extern s16 Boxing_PlaySE_80112038(s16 idx);
 s32 Boxing_LadderScreen_8010EFBC(s16 sel) {
     Menu *m1;
     Menu *m2;
-    Row *r;
+    BoxingLadderSlot *r;
     Cell *c;
     s16 i;
     s16 y;

@@ -1,43 +1,28 @@
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
-
-typedef struct {
-    Sprt spr;
-    u8 pad14[2];
-    s16 tpage;                          // POLY_FT4 tpage
-    u8 pad18[0x10];
-} E40;
-
-typedef struct {
-    TILE t0;
-    TILE t1;
-    Sprt spr;
-    u8 drawMode[0xC];                   // DR_MODE with a texture window
-    u8 texWindow[0xC];                  // DR_TWIN
-    E40 e[2];
-} Panel;
+#include "ski.h"
 
 extern u8 *D_801403FC_terrainPrimBufs;
-extern Panel D_80177F00_skyPanels[];
+extern SkiSkyPanel D_80177F00_skyPanels[];
 extern void *Ski_Alloc_8011F054(s32 size);
 extern void Ski_Fatal_8011F598(void);
 extern void SetTile(TILE *);
 extern void SetSprt(Sprt *);
-extern void SetShadeTex(Sprt *, s32);
-extern void SetDrawMode(u8 *, s32, s32, s32, RECT *);
-extern void SetTexWindow(u8 *, RECT *);
-extern void SetPolyFT4(Sprt *);
-extern void SetSemiTrans(Sprt *, s32);
+extern void SetShadeTex(void *, s32);
+extern void SetDrawMode(DR_MODE *, s32, s32, s32, RECT *);
+extern void SetTexWindow(DR_TWIN *, RECT *);
+extern void SetPolyFT4(POLY_FT4 *);
+extern void SetSemiTrans(void *, s32);
 extern s32 GetTPage(s32, s32, s32, s32);
 
 void Ski_InitSky_80119E10(void) {
     RECT r;
     s16 i;
     s16 j;
-    Panel *p;
+    SkiSkyPanel *p;
     Sprt *s;
-    Sprt *e;
+    POLY_FT4 *e;
 
     if (D_801403FC_terrainPrimBufs == 0) {
         D_801403FC_terrainPrimBufs = Ski_Alloc_8011F054(0xA900);
@@ -70,20 +55,20 @@ void Ski_InitSky_80119E10(void) {
         r.y = 0xC0;
         r.w = 0x40;
         r.h = 0x40;
-        SetDrawMode(p->drawMode, 0, 0, 0x15, &r);
+        SetDrawMode(&p->drawMode, 0, 0, 0x15, &r);
         r.x = 0;
         r.y = 0;
         r.w = 0x100;
         r.h = 0x100;
-        SetTexWindow(p->texWindow, &r);
+        SetTexWindow(&p->texWindow, &r);
 
         for (j = 0; j < 2; j++) {
-            e = &p->e[j].spr;
+            e = &p->ft[j];
             SetPolyFT4(e);
             SetShadeTex(e, 1);
             SetSemiTrans(e, 0);
-            p->e[j].tpage = GetTPage(1, 0, 0x200, 0);
-            p->e[j].spr.clut = 0x7A18;
+            p->ft[j].tpage = GetTPage(1, 0, 0x200, 0);
+            p->ft[j].clut = 0x7A18;
         }
     }
 }

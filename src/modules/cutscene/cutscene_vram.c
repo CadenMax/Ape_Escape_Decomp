@@ -17,12 +17,6 @@
 
 #define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
 
-typedef struct UnkBA20 {
-    ModelHdr *model;                  // model header
-    CVECTOR *colours;                   // CVECTOR colours lit into the scratchpad
-    void *prims;                        // polygon list
-} UnkBA20;
-
 typedef struct UnkBA20Arg3 {
     u16 uvOffset;                       // see CutDrawParams.uvOffset
     u16 clutOffset;                     // see CutDrawParams.clutOffset
@@ -56,12 +50,12 @@ static inline void addq(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot
 
 // ModelHdr fields as Cutscene_DrawModel_8013BA20 uses them:
 //   colourCount: colours to light
-void Cutscene_DrawModel_8013BA20(void *ot, void *verts, UnkBA20 *obj, UnkBA20Arg3 *params) {
+void Cutscene_DrawModel_8013BA20(void *ot, void *verts, BoundModel *obj, UnkBA20Arg3 *params) {
     ScratchBA20 *s;
     CVECTOR *src;
     void *p;
     s32 i;
-    UnkBA20 *a;
+    BoundModel *a;
 
     a = obj;
     s = (ScratchBA20 *)0x1F800000;

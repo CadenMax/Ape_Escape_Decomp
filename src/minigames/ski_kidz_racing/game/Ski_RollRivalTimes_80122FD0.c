@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-typedef struct {
-    s16 a;
-    s16 b;
-} Pair;
+#include "ski.h"
 
 extern u16 D_8014040C_options;
 extern s16 D_8014043A_course;
@@ -11,21 +7,21 @@ extern s16 D_80140380_player1Char;
 extern s16 D_801404D8_fastestLapHolders[4];
 extern s16 D_80139AB4_rivalTypesUnlocked[];
 extern s16 D_80139A94_rivalTypes[][5];
-extern Pair D_80139AC0_rivalTimes[][10];
-extern Pair D_80179BB8_racerTimes[];
-extern Pair D_80179D68_fastestLapTimes[];
+extern SkiTime D_80139AC0_rivalTimes[][10];
+extern SkiTime D_80179BB8_racerTimes[];
+extern SkiTime D_80179D68_fastestLapTimes[];
 extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179C48_timeFlash[];
 extern s16 D_80179D58_gridOrder[];
 extern s32 Ski_Rand_8011EF80(void);
-extern s16 Ski_CompareTime_8011ED9C(Pair *a, Pair *b);
+extern s16 Ski_CompareTime_8011ED9C(SkiTime *a, SkiTime *b);
 
 void Ski_RollRivalTimes_80122FD0(void) {
     s16 i;
     s16 j;
     s16 *tbl;
-    Pair *p;
-    Pair *q;
+    SkiTime *p;
+    SkiTime *q;
     s32 r;
     s32 r2;
     s16 t;
@@ -41,8 +37,8 @@ void Ski_RollRivalTimes_80122FD0(void) {
 
     for (i = 0; i < 5; i++) {
         if (i == D_80140380_player1Char) {
-            D_80179BB8_racerTimes[i].a = 0x3E8;
-            D_80179BB8_racerTimes[i].b = 0;
+            D_80179BB8_racerTimes[i].seconds = 0x3E8;
+            D_80179BB8_racerTimes[i].ticks = 0;
         } else {
             p = &D_80179BB8_racerTimes[i];
             *p = D_80139AC0_rivalTimes[D_8014043A_course][tbl[i]];
@@ -50,19 +46,19 @@ void Ski_RollRivalTimes_80122FD0(void) {
             r2 = Ski_Rand_8011EF80();
             r &= 0xFFF;
             r += r2 & 0xFFF;
-            t = p->b - 0x640;
-            p->b = t + (r * 3200) / 0x2000;
-            if ((u16)p->b >= 0x640) {
+            t = p->ticks - 0x640;
+            p->ticks = t + (r * 3200) / 0x2000;
+            if ((u16)p->ticks >= 0x640) {
                 q = p;
                 do {
-                    if (q->b < 0) {
-                        q->b += 0x640;
-                        q->a -= 1;
+                    if (q->ticks < 0) {
+                        q->ticks += 0x640;
+                        q->seconds -= 1;
                     } else {
-                        q->b -= 0x640;
-                        q->a += 1;
+                        q->ticks -= 0x640;
+                        q->seconds += 1;
                     }
-                } while ((u16)q->b >= 0x640);
+                } while ((u16)q->ticks >= 0x640);
             }
         }
 

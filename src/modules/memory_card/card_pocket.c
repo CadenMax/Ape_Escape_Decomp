@@ -159,11 +159,11 @@ extern s32 CardMenu_ConfirmPressed_8013A418(void);
 s32 CardMenu_PocketDrawDownloadProgress_8013ED44(void);
 extern s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode);
 extern void MemCardSync(s32, s32 *, s32 *);
-extern void func_80144504(s32);
+extern void McxCardType_80144504(s32);
 extern s32 McxSync_8014239C(s32 mode, s32 *cmd, s32 *result);
-extern void func_8014467C(s32, s16 *);
-extern void func_80143F84(s32, s32, s32);
-extern void func_801440B4(s32);
+extern void McxAllInfo_8014467C(s32, s16 *);
+extern void McxShowTrans_80143F84(s32, s32, s32);
+extern void McxHideTrans_801440B4(s32);
 extern s32 CardMenu_PocketDrawButtonLabels_8013FED0(void);
 extern s32 CardMenu_DrawWindow_80136160(s32 x, s32 y, s32 w, s32 h);
 
@@ -1111,7 +1111,7 @@ s32 CardMenu_PocketCheckType_8013E0B8(void) {
     s32 result;
 
     MemCardSync(0, &cmd, &result);
-    func_80144504(0);
+    McxCardType_80144504(0);
     McxSync_8014239C(0, &cmd, &result);
 
     if (result == 0) {
@@ -1131,7 +1131,7 @@ s32 CardMenu_PocketAppRunning_8013E134(void) {
 
     if (D_8013F2B4_notPocketStation == 0) {
         MemCardSync(0, &cmd, &result);
-        func_8014467C(0, status);
+        McxAllInfo_8014467C(0, status);
         McxSync_8014239C(0, &cmd, &result);
         ret = status[0];
     } else {
@@ -1161,7 +1161,7 @@ s32 CardMenu_PocketShowTransfer_8013E1A8(s32 reset) {
     }
 
     MemCardSync(0, &cmd, &result);
-    func_80143F84(0, 1, 0x3C);
+    McxShowTrans_80143F84(0, 1, 0x3C);
     McxSync_8014239C(0, &cmd, &result);
     return 0;
 }
@@ -1176,7 +1176,7 @@ s32 CardMenu_PocketHideTransfer_8013E24C(void) {
     }
 
     MemCardSync(0, &cmd, &result);
-    func_801440B4(0);
+    McxHideTrans_801440B4(0);
     McxSync_8014239C(0, &cmd, &result);
     return 0;
 }

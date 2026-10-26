@@ -1,34 +1,22 @@
 #include "ctx.h"
 #include "sprt.h"
+#include "libgpu.h"
 
-typedef struct {
-    u8 pad0[8];
-    s16 unk8;
-    s16 unkA;
-    u8 unkC;
-    u8 unkD;
-    s16 clut;                           // SPRT_8 clut, D_80140366_textClut at init
-} Glyph;
-
-typedef struct {
-    u8 b[12];
-} E12;
-
-extern Glyph D_80140D30_textGlyphs[][0x80];
+extern SPRT_8 D_80140D30_textGlyphs[][0x80];
 extern Sprt D_801420C8_propTextSprites[][0x40];
-extern E12 D_8015F228_textDrawModes[];
+extern DR_MODE D_8015F228_textDrawModes[];
 extern s16 D_80140366_textClut;
 extern s16 D_80140344_textTpage;
-extern void SetSprt8(Glyph *);
+extern void SetSprt8(SPRT_8 *);
 extern void SetSemiTrans(void *, s32);
 extern void SetShadeTex(void *, s32);
 extern void SetSprt(Sprt *);
-extern void SetDrawMode(E12 *, s32, s32, s32, s32);
+extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
 
 void Ski_InitTextSprites_801012E8(void) {
     s16 i;
     s16 j;
-    Glyph *g;
+    SPRT_8 *g;
     Sprt *s;
 
     for (i = 0; i < 2; i++) {

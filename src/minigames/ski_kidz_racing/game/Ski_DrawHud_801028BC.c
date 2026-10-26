@@ -1,35 +1,8 @@
 #include "ctx.h"
 #include "skiracer.h"
-#include "banana.h"
-
-typedef struct {
-    u16 x;                              // screen x
-    u16 y;                              // screen y
-    u16 w;                              // width
-    u16 h;                              // height
-    u16 u;                              // texture u
-    u16 v;                              // texture v
-    s16 tpage;                          // texture page, for SetDrawMode
-    u16 clut;                           // CLUT
-} Entry;
-
-typedef struct {
-    u8 pad0[8];
-    s16 x0;                             // SPRT_8 x0, pen x
-    s16 y0;                             // SPRT_8 y0, pen y
-    u8 u0;                              // SPRT_8 u0, (c & 0xF) << 3
-    u8 v0;                              // SPRT_8 v0, (c & 0x70) >> 1
-    s16 clut;                           // SPRT_8 clut
-} Glyph;
-
-typedef struct {
-    u8 pad0[8];
-    s16 unk8;
-    s16 unkA;
-    u16 unkC;
-    u16 clut;                           // SPRT clut
-    s32 unk10;
-} Box;
+#include "libgpu.h"
+#include "ski.h"
+#include "gpuwords.h"
 
 extern u32 *D_801403A4_curOt;
 extern s16 D_80140366_textClut;
@@ -42,12 +15,12 @@ extern s16 D_801403B8_lapCount;
 extern s16 D_80140428_lapFlash[4];
 extern s16 D_80140346_curLap;
 extern s16 D_8014034C_speedKmh;
-extern Glyph D_80140D30_textGlyphs[][0x80];
+extern SPRT_8 D_80140D30_textGlyphs[][0x80];
 extern s16 D_8015DA08_messageTimers[];
 extern s16 D_80144E60_messageX[];
 extern s16 D_80144E70_messageY[];
 extern u8 *D_80155920_messageText[];
-extern Entry D_8013832C_bannerTable[];
+extern SkiBanner D_8013832C_bannerTable[];
 extern SPRT D_80141D30_bannerSprites[];
 extern DR_MODE D_80140518_bannerDrawMode[];
 extern DR_MODE D_801420B0_textDrawModesCopy[];
@@ -57,7 +30,7 @@ extern DR_MODE D_80144E28_courseMapDrawModes[];
 extern SPRT D_80142AC8_fastestLapLabelSprites[];
 extern SPRT D_80145898_totalTimeLabelSprites[];
 extern SPRT D_80142AF0_lapTimeLabelSprites[];
-extern Box D_801558D0_rankSprites[];
+extern SprtWords D_801558D0_rankSprites[];
 extern u16 D_801558DC_rankSpritesUv[];
 extern SPRT D_8015D940_rankIconSprites[];
 #define SPR2(i, b) (&((SPRT (*)[2])D_8015D940_rankIconSprites)[i][b])
@@ -65,9 +38,9 @@ extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179C48_timeFlash[];
 extern SkiRacer D_80141E30_racers[];
 extern u8 D_80141E86_racerRaceTimes[][0x80];
-extern u8 D_80179D68_fastestLapTimes[][4];
-extern u8 D_80142B18_lapTimes[][4];
-extern u8 D_80179BB8_racerTimes[][4];
+extern SkiTime D_80179D68_fastestLapTimes[];
+extern SkiTime D_80142B18_lapTimes[];
+extern SkiTime D_80179BB8_racerTimes[];
 extern u8 D_801383B0_rankLabels[][4];
 extern u16 D_8013838C_rankSpriteUV[];
 extern u16 D_80138398_rankSpriteClut[];
@@ -91,7 +64,7 @@ static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
     s16 x0;
     u32 *t;
-    Glyph *g;
+    SPRT_8 *g;
 
     x0 = x;
     t = D_801403A4_curOt + 0x43E;
@@ -139,7 +112,7 @@ void Ski_DrawHud_801028BC(s16 active) {
     s16 k;
     u8 *p;
     u8 *q;
-    Entry *e;
+    SkiBanner *e;
     u16 t0;
     u16 t2;
     u16 t4;
@@ -238,7 +211,7 @@ void Ski_DrawHud_801028BC(s16 active) {
     }
 
     AddPrim(ot, &D_80142AC8_fastestLapLabelSprites[D_801403D0_bufIdx]);
-    text(0x10, 0x48, Ski_FormatTime_8010198C(D_80179D68_fastestLapTimes[D_8014043A_course]), D_80140366_textClut);
+    text(0x10, 0x48, Ski_FormatTime_8010198C(&D_80179D68_fastestLapTimes[D_8014043A_course]), D_80140366_textClut);
 
     if (!(D_801403F8_raceFlags & 0x80)) {
         AddPrim(ot, &D_80145898_totalTimeLabelSprites[D_801403D0_bufIdx]);
@@ -258,7 +231,7 @@ void Ski_DrawHud_801028BC(s16 active) {
         }
 
         if (!(v & 0x10)) {
-            sprintf(buf, D_80140260_strLapTimeRowFmt, k == D_80140346_curLap ? 0x14 : 0x10, Ski_FormatTime_8010198C(D_80142B18_lapTimes[k]));
+            sprintf(buf, D_80140260_strLapTimeRowFmt, k == D_80140346_curLap ? 0x14 : 0x10, Ski_FormatTime_8010198C(&D_80142B18_lapTimes[k]));
             text(0x1C, k * 8 + 0x18, buf, D_80140366_textClut);
         }
     }
@@ -271,7 +244,7 @@ void Ski_DrawHud_801028BC(s16 active) {
         pd = D_801558DC_rankSpritesUv;
 
         if (id == D_80140490_camRacer && (D_80141E30_racers[id].flags & 0x6000)) {
-            Box *pv = D_801558D0_rankSprites;
+            SprtWords *pv = D_801558D0_rankSprites;
             *(u16 *)((u8 *)pd + D_801403D0_bufIdx * 20) = D_8013838C_rankSpriteUV[k];
             pv[D_801403D0_bufIdx].clut = D_80138398_rankSpriteClut[k];
             AddPrim(ot, &pv[D_801403D0_bufIdx]);
@@ -310,7 +283,7 @@ void Ski_DrawHud_801028BC(s16 active) {
             y += 8;
 
             if (D_801403F8_raceFlags & 0x80) {
-                text(x, y, Ski_FormatTime_8010198C(D_80179BB8_racerTimes[id]), col);
+                text(x, y, Ski_FormatTime_8010198C(&D_80179BB8_racerTimes[id]), col);
             } else {
                 if (D_80141E30_racers[id].flags & 0x6000) {
                     if (D_80141E30_racers[id].flags & 0x4000) {

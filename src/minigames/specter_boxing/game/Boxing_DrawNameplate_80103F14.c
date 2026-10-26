@@ -1,34 +1,10 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-typedef struct {
-    s16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
-    u16 clut;                           // clut id of the TIM (D_80135D58_timClut)
-    s16 imageW;                         // TIM image width in VRAM units (D_80135D66_timImageW)
-    u16 imageH;                         // TIM image height (D_80135D5A_timImageH)
-    u16 uv0;                            // u | v << 8 of the image corner (D_80135D7C_timUv0)
-    u8 padA[6];
-} Tex;
-
-typedef struct {
-    u8 x;
-    s8 y;
-    u8 u;
-    u8 v;
-    union {
-        s16 term;
-        struct {
-            u8 w;
-            u8 h;
-        } s;
-    } e;
-
-    s16 pad6;
-} Glyph;
+#include "boxing.h"
 
 extern u8 *D_80135D28_primCursor;
 extern Tex D_80135FB0_nameplateTex;
-extern Glyph D_8012C8F0_nameplateGlyphs[];
+extern BoxingNameplateGlyph D_8012C8F0_nameplateGlyphs[];
 extern void AddPrim(void *, void *);
 extern void SetDrawMode(void *, s32, s32, s32, s32);
 
@@ -37,7 +13,7 @@ extern void SetDrawMode(void *, s32, s32, s32, s32);
 
 void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
     Tex *t = &D_80135FB0_nameplateTex;
-    Glyph *p = D_8012C8F0_nameplateGlyphs;
+    BoxingNameplateGlyph *p = D_8012C8F0_nameplateGlyphs;
     u16 u = t->uv0 & 0xFF;
     u16 v = t->uv0 >> 8;
 
@@ -71,7 +47,7 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
 
 void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
     Tex *t = &D_80135FB0_nameplateTex;
-    Glyph *p = D_8012C8F0_nameplateGlyphs;
+    BoxingNameplateGlyph *p = D_8012C8F0_nameplateGlyphs;
     u16 u = t->uv0 & 0xFF;
     u16 v = t->uv0 >> 8;
     s32 a, b, c, d;

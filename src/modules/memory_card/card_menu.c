@@ -199,7 +199,7 @@ extern s32 SquareRoot0(s32);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *a, MATRIX *b, MATRIX *c);
 extern void PadStopCom(void);
-extern void func_80141BC0(void);
+extern void McxStartCom_80141BC0(void);
 extern void McxStopCom_80141C30(void);
 extern void PadInitDirect(void *, void *);
 extern void PadStartCom(void);
@@ -589,7 +589,7 @@ s32 CardMenu_Main_80136AB8(void) {
 
     rect = D_8013A9EC_clearRect;
     PadStopCom();
-    func_80141BC0();
+    McxStartCom_80141BC0();
     PadInitDirect(&D_800E5390_padBufs[0], &D_800E5390_padBufs[1]);
     PadStartCom();
     ChangeClearPAD(0);

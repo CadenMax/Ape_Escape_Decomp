@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
+#include "boxing.h"
 
 extern Tex D_80135EA0_textures[];
 extern POLY_G4 D_80168C20_gaugeNeedlePoly[];
@@ -13,10 +14,10 @@ extern SPRT D_80168E10_hitsPanel[];
 extern SPRT D_80168AB0_newRecordSprites[];
 extern SPRT D_80168948_bestPowerPanel[];
 extern SPRT D_80168920_bestHitsPanel[];
-extern u8 D_80168CB0_lastPowerNum[];
-extern u8 D_80168AD8_hitsNum[];
-extern u8 D_801687C0_bestPowerNum[];
-extern u8 D_80168E88_bestHitsNum[];
+extern BoxingNumber D_80168CB0_lastPowerNum;
+extern BoxingNumber D_80168AD8_hitsNum;
+extern BoxingNumber D_801687C0_bestPowerNum;
+extern BoxingNumber D_80168E88_bestHitsNum;
 extern void SetDrawMode(void *, s32, s32, s32, s32);
 extern void Boxing_InitNumber_8010DC20(void *, s32);
 extern void Boxing_ResetTrainingStats_8010DD78(void);
@@ -115,9 +116,9 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
         code = 0; tag = 0; xv = 0; yv = 0; zv = 0;
     }
 
-    Boxing_InitNumber_8010DC20(D_80168CB0_lastPowerNum, 0);
-    Boxing_InitNumber_8010DC20(D_80168AD8_hitsNum, 0);
-    Boxing_InitNumber_8010DC20(D_801687C0_bestPowerNum, 0);
-    Boxing_InitNumber_8010DC20(D_80168E88_bestHitsNum, 0);
+    Boxing_InitNumber_8010DC20(&D_80168CB0_lastPowerNum, 0);
+    Boxing_InitNumber_8010DC20(&D_80168AD8_hitsNum, 0);
+    Boxing_InitNumber_8010DC20(&D_801687C0_bestPowerNum, 0);
+    Boxing_InitNumber_8010DC20(&D_80168E88_bestHitsNum, 0);
     Boxing_ResetTrainingStats_8010DD78();
 }

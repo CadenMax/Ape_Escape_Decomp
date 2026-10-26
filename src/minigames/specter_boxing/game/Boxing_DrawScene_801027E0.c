@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "gte_extra.h"
+#include "boxing.h"
 
 // gte_rtps_zst (include/gte_extra.h): rtps, then the previous vertex's SZ3 (+ bias) stored as a u16 if it is in
 // 0..0xFFB, else 0 (the large case loads 0x0FFC0000, low half 0) -- same block as MINI2 Boxing_DrawModel_80104818
@@ -57,7 +58,7 @@ extern s32 D_8012C514_downSpriteLists[];
 extern u8 D_8012C518_fontGlyphs[];
 extern u8 D_8012F174_rotateStickText[];
 extern u8 D_8012C8B4_countDigitGlyphs[];
-extern u16 D_80135EA0_textures[];
+extern Tex D_80135EA0_textures[];
 
 extern void Boxing_DrawBoxer_80101620(Boxer *, s16, MATRIX *, s32, u16, u16);
 extern void SetGeomScreen(s32);
@@ -263,7 +264,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
                 h = (s8)D_8012C8B4_countDigitGlyphs[j + 5];
                 x = (s8)D_8012C8B4_countDigitGlyphs[j];
                 y = (s8)D_8012C8B4_countDigitGlyphs[j + 1];
-                uv = D_80135EA0_textures[0x6C] + *(u16 *)&D_8012C8B4_countDigitGlyphs[j + 2];
+                uv = D_80135EA0_textures[13].uv0 + *(u16 *)&D_8012C8B4_countDigitGlyphs[j + 2];
                 D_80135D28_primCursor->code = 0x2F;
                 D_80135D28_primCursor->len = 9;
                 D_80135D28_primCursor->uv0 = uv;
@@ -276,8 +277,8 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
                 D_80135D28_primCursor->x1 = D_80135D28_primCursor->x3 = (((x + w) * k) >> 4) + 0xA0;
                 D_80135D28_primCursor->y0 = D_80135D28_primCursor->y1 = ((y * k) >> 4) + 0x80;
                 D_80135D28_primCursor->y2 = D_80135D28_primCursor->y3 = (((y + h) * k) >> 4) + 0x80;
-                D_80135D28_primCursor->clut = D_80135EA0_textures[0x69];
-                D_80135D28_primCursor->tpage = D_80135EA0_textures[0x68];
+                D_80135D28_primCursor->clut = D_80135EA0_textures[13].clut;
+                D_80135D28_primCursor->tpage = D_80135EA0_textures[13].tpage;
                 AddPrim(D_80135D50_hudOt + 0xD, D_80135D28_primCursor);
                 D_80135D28_primCursor++;
             }

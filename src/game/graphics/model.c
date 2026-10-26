@@ -14,6 +14,7 @@
 #include "gte_extra.h"
 #include "game.h"
 #include "roommodel.h"
+#include "gadget.h"
 #include "player.h"
 #include "roomgrid.h"
 #include "tag24.h"
@@ -296,14 +297,6 @@ typedef struct {
     s32 sz;
 } ProjVert;
 
-// A rigid model's words as Model_ProjectRigid_800161E0 reads them.
-typedef struct {
-    ModelHdr *hdr;
-    s32 pad4;
-    s32 pad8;
-    ProjVert *verts;
-} RigidVertModel;
-
 // The scratchpad work area of RoomModel_ProjectTurned_800162B4 (0x1F8003C8).
 typedef struct {
     s16 x, y, z, pad;
@@ -319,94 +312,13 @@ typedef struct {
     SVECTOR cur;
 } MorphScratch;
 
-// A skinned model header as Model_ProjectVerts_80016A80 reads it: the bone (vertex group) count.
-typedef struct {
-    u8 pad0[0x4];
-    u16 count;
-} SkinVertHdr;
-
-// A bone's vertex group: count vertices from start.
-typedef struct {
-    u16 count;
-    u16 start;
-    u8 pad4[8];
-} BoneVertGroup;
-
-// A skinned model's words as Model_ProjectVerts_80016A80 reads them.
-typedef struct {
-    SkinVertHdr *hdr;
-    s32 pad4;
-    s32 pad8;
-    BoneVertGroup *groups;
-    ProjVert *verts;
-    MATRIX *mats;
-} SkinVertModel;
-
-// A skinned model header as Model_EnvMapUVs_80016BB4 reads it.
-typedef struct {
-    u8 pad0[4];
-    u16 ngroups;
-    u16 vofs;
-} SkinEnvHdr;
-
-// A skinned model's words as Model_EnvMapUVs_80016BB4 reads them.
-typedef struct {
-    SkinEnvHdr *hdr;
-    s32 pad4;
-    s32 pad8;
-    BoneVertGroup *groups;
-    SVECTOR *verts;
-    MATRIX *mats;
-} SkinEnvModel;
-
 // An entry of D_800EA120_vertWork as the env-map UV functions write it.
 typedef struct {
     u8 pad0[6];
     u16 uv;
 } VertWorkUV;
 
-// A rigid model's words as Model_EnvMapUVsRigid_80016D80 reads them.
-typedef struct {
-    ModelHdr *hdr;
-} RigidNormalModel;
-
-// A model's words as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 read them.
-typedef struct LitModel {
-    ModelHdr *model;              // model header
-    CVECTOR *colours;                   // CVECTOR colours lit into the scratchpad
-    PrimHead *prims;                    // polygon list
-} LitModel;
-
-// A model's words as the screen-space drawers read them: the prim list.
-typedef struct PrimListModel {
-    u8 pad0[8];
-    PrimHead *prims;
-} PrimListModel;
-
-// A model header as Model_DrawEnvOrLit_80016EDC reads it.
-typedef struct EnvFlagHdr {
-    s8 unk0[0xA];
-    u16 unkA;                           // nonzero picks Model_EnvMapUVs + Model_DrawEnvMap, 0 Model_Draw
-} EnvFlagHdr;
-
-// A model's words as Model_DrawEnvOrLit_80016EDC passes them on.
-typedef struct DrawnModel {
-    EnvFlagHdr *model;                  // model header
-    s8 unk4[0xC];
-} DrawnModel;
-
-// A model's words as Model_DrawEnvOrLit_80016EDC passes them on: the env-map path reads them as a skinned
-// model and a prim list, the lit path as a lit model.
-typedef union {
-    DrawnModel drawn;
-    SkinEnvModel skin;
-    PrimListModel primList;
-    LitModel lit;
-} ModelWords;
-
-struct LitModel;
 struct ProjVertXY;
-struct PrimListModel;
 
 extern ProjVert D_800E7DC0_projVerts[];
 // D_800EA120_vertWork: a work buffer with one entry per vertex, written as env-map UVs or as one colour word each.
@@ -418,8 +330,8 @@ typedef union {
 extern VertWork D_800EA120_vertWork;
 
 extern int abs(int);
-void Model_Draw_80017CF4(void *ot, void *verts, struct LitModel *mdl);
-void Model_DrawEnvMap_8001CE74(u32 *ot, struct ProjVertXY *v, struct PrimListModel *m);
+void Model_Draw_80017CF4(void *ot, void *verts, BoundModel *mdl);
+void Model_DrawEnvMap_8001CE74(u32 *ot, struct ProjVertXY *v, BoundModel *m);
 
 static inline s32 clamp(s32 t) {
     s32 r;
@@ -528,17 +440,17 @@ void RoomModel_Project_8001610C(RoomModel *model, MATRIX *m, s32 *out) {
 }
 
 // A rigid model header as Model_ProjectRigid_800161E0 reads it: the vertex count.
-void Model_ProjectRigid_800161E0(RigidVertModel *mdl, MATRIX *m, s32 *out) {
+void Model_ProjectRigid_800161E0(GadgetModel *mdl, MATRIX *m, s32 *out) {
     s32 i;
     s32 n;
     ProjVert *v;
     s32 xy0, xy1, xy2;
 
     i = 0;
-    v = mdl->verts;
+    v = (ProjVert *)mdl->verts;
     gte_SetRotMatrix(m);
     gte_SetTransMatrix(m);
-    n = mdl->hdr->vertCount;
+    n = mdl->model->vertCount;
     xy0 = v[0].sxy;
     xy1 = v[1].sxy;
     xy2 = v[2].sxy;
@@ -737,30 +649,30 @@ void RoomModel_ProjectMorph_800168E8(RoomModel *a, s32 *out) {
 
 // Projects the model's vertices to the screen with the GTE (RTPT), one bone
 // group at a time with that bone's matrix, into D_800E7DC0_projVerts.
-void Model_ProjectVerts_80016A80(SkinVertModel *mdl) {
+void Model_ProjectVerts_80016A80(SkinnedModel *mdl) {
     s32 i;
     s32 j;
     s32 n;
     s32 end;
     ProjVert *v;
     MATRIX *mats;
-    BoneVertGroup *g;
+    ModelBone *g;
     ProjVert *out;
     s32 xy0;
     s32 xy1;
     s32 xy2;
 
     out = D_800E7DC0_projVerts;
-    mats = mdl->mats;
-    v = mdl->verts;
-    n = mdl->hdr->count;
-    g = mdl->groups;
+    mats = mdl->boneMats;
+    v = (ProjVert *)mdl->verts;
+    n = mdl->model->boneCount;
+    g = mdl->bones;
 
     for (j = 0; j < n; j++) {
         gte_SetRotMatrix(&mats[j + 1]);
         gte_SetTransMatrix(&mats[j + 1]);
-        i = g[j].start;
-        end = i + g[j].count;
+        i = g[j].vertStart;
+        end = i + g[j].vertCount;
         xy0 = v[i].sxy;
         xy1 = v[i + 1].sxy;
         xy2 = v[i + 2].sxy;
@@ -781,7 +693,7 @@ void Model_ProjectVerts_80016A80(SkinVertModel *mdl) {
 
 // ---- Env-map UVs ---------------------------------------------------------
 
-void Model_EnvMapUVs_80016BB4(SkinEnvModel *mdl) {
+void Model_EnvMapUVs_80016BB4(SkinnedModel *mdl) {
     VertWorkUV *out;
     SVECTOR *v;
     MATRIX *mats;
@@ -791,14 +703,15 @@ void Model_EnvMapUVs_80016BB4(SkinEnvModel *mdl) {
     s32 q;
 
     out = D_800EA120_vertWork.uv;
-    v = &mdl->verts[mdl->hdr->vofs];
-    mats = mdl->mats;
+    // the normals follow the vertices
+    v = &mdl->verts[mdl->model->vertCount];
+    mats = mdl->boneMats;
 
-    for (j = 0; j < mdl->hdr->ngroups; j++) {
+    for (j = 0; j < mdl->model->boneCount; j++) {
         gte_SetRotMatrix(&mats[j + 1]);
         gte_SetTransMatrix(&mats[j + 1]);
-        k = mdl->groups[j].start;
-        end = k + mdl->groups[j].count;
+        k = mdl->bones[j].vertStart;
+        end = k + mdl->bones[j].vertCount;
         for (i = k; i < end; i++) {
             gte_ldv0(&v[i]);
             gte_rtv0();
@@ -822,8 +735,7 @@ void Model_EnvMapUVs_80016BB4(SkinEnvModel *mdl) {
     }
 }
 
-// A rigid model header as Model_EnvMapUVsRigid_80016D80 reads it.
-void Model_EnvMapUVsRigid_80016D80(RigidNormalModel *mdl) {
+void Model_EnvMapUVsRigid_80016D80(GadgetModel *mdl) {
     SVECTOR *v;
     VertWorkUV *out;
     s32 i;
@@ -832,9 +744,9 @@ void Model_EnvMapUVsRigid_80016D80(RigidNormalModel *mdl) {
 
     i = 0;
     out = D_800EA120_vertWork.uv;
-    v = (SVECTOR *)((u32 *)mdl->hdr + *(u16 *)&mdl->hdr->unk0);
+    v = (SVECTOR *)((u32 *)mdl->model + *(u16 *)&mdl->model->normalOfs);
 
-    for (; i < mdl->hdr->vertCount; i++) {
+    for (; i < mdl->model->vertCount; i++) {
         gte_ldv0(&v[i]);
         gte_rtv0();
         gte_ReadMac3(z);
@@ -878,12 +790,13 @@ void RoomModel_StepFrame_80016E88(RoomModel *rm) {
     }
 }
 
-void Model_DrawEnvOrLit_80016EDC(void *ot, void *verts, ModelWords *mdl) {
-    if (mdl->drawn.model->unkA != 0) {
-        Model_EnvMapUVs_80016BB4(&mdl->skin);
-        Model_DrawEnvMap_8001CE74(ot, verts, &mdl->primList);
+// The draw functions take the model's first three words (BoundModel, the start of SkinnedModel).
+void Model_DrawEnvOrLit_80016EDC(void *ot, void *verts, SkinnedModel *mdl) {
+    if (mdl->model->unkA != 0) {
+        Model_EnvMapUVs_80016BB4(mdl);
+        Model_DrawEnvMap_8001CE74(ot, verts, (BoundModel *)mdl);
     } else {
-        Model_Draw_80017CF4(ot, verts, &mdl->lit);
+        Model_Draw_80017CF4(ot, verts, (BoundModel *)mdl);
     }
 }
 
@@ -949,19 +862,6 @@ typedef struct EmitScratch {
     s8 pad3C8[0x3F4 - 0x3C8];
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } EmitScratch;
-
-// A model header as Model_DrawFlags0_80017E7C reads it.
-typedef struct {
-    u8 pad[0xE];
-    u16 count;
-} Flags0Hdr;
-
-// A model's words as Model_DrawFlags0_80017E7C reads them.
-typedef struct {
-    Flags0Hdr *hdr;
-    u32 *colors;
-    PrimHead *prims;                    // polygon list
-} Flags0Model;
 
 // The scratchpad (0x1F800000) as Model_DrawFlags0_80017E7C sets it.
 typedef struct {
@@ -1403,7 +1303,7 @@ void RoomModels_Draw_80016F54(void) {
 // A model header as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 read it: the colour count.
 // ModelHdr fields as Model_Draw_80017CF4 and Model_DrawWithClut_80017DB4 use them:
 //   colourCount: colour count
-void Model_Draw_80017CF4(void *ot, void *verts, LitModel *mdl) {
+void Model_Draw_80017CF4(void *ot, void *verts, BoundModel *mdl) {
     EmitScratch *s;
     CVECTOR *src;
     ModelPrims p;
@@ -1431,7 +1331,7 @@ void Model_Draw_80017CF4(void *ot, void *verts, LitModel *mdl) {
 }
 
 // Model_Draw_80017CF4 with emit flags 6 (scratch +0x3F4) and clut offset clut (scratch +0x3C4, added into each textured prim's clut word). Callers: Monkey_Draw (lampClut + variant, or 0 at lod 3), Capture_Draw, Title_DrawScene, MessageObj_DrawAll_80071A58.
-void Model_DrawWithClut_80017DB4(void *ot, void *verts, LitModel *mdl, s32 clut) {
+void Model_DrawWithClut_80017DB4(void *ot, void *verts, BoundModel *mdl, s32 clut) {
     EmitScratch *s;
     CVECTOR *src;
     ModelPrims p;
@@ -1459,7 +1359,7 @@ void Model_DrawWithClut_80017DB4(void *ot, void *verts, LitModel *mdl, s32 clut)
 }
 
 // Like RoomModel_Draw's non-animated path: lights header +0xE vertex colours into the scratchpad with emit mode 0, then Model_EmitPrims. Callers: Effect_UpdateDebris, bns.0B0000.
-void Model_DrawFlags0_80017E7C(void *ot, MATRIX *verts, Flags0Model *model) {
+void Model_DrawFlags0_80017E7C(void *ot, MATRIX *verts, RoomModel *model) {
     Flags0Scratch *scr;
     u32 *src;
     u32 *dst;
@@ -1473,7 +1373,7 @@ void Model_DrawFlags0_80017E7C(void *ot, MATRIX *verts, Flags0Model *model) {
     scr->uvOffset = 0;
     scr->clutOffset = 0;
 
-    n = model->hdr->count;
+    n = model->model->count;
     src = model->colors;
     dst = (u32 *)0x1F800000;
 
@@ -4703,7 +4603,7 @@ prim.g3m->xy2 = zz;
 // has sz < 0x1B are skipped) as FT3/FT4 textured from the framebuffer being drawn into (tpage 0x101/0x111 = VRAM y
 // 0/0x100 for bufIdx 0/1, db[bufIdx]'s draw area per Gfx_InitBuffers; u = screen x / 2 + 0x20, v = screen y). Stops at
 // the first prim code outside 0x20-0x3C. No callers.
-void Model_DrawScreenTex_8001C308(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
+void Model_DrawScreenTex_8001C308(u32 *ot, ProjVertS16 *v, BoundModel *m) {
     ScreenTexScratch *s;
     ModelPrims p;
     PacketPtr prim;
@@ -4844,7 +4744,7 @@ void Model_DrawScreenTex_8001C308(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
     D_800EC414_gamePrim = prim.b;
 }
 
-void Model_DrawWireframe_8001C938(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
+void Model_DrawWireframe_8001C938(u32 *ot, ProjVertS16 *v, BoundModel *m) {
     ScreenTexScratch *s;
     ModelPrims p;
     PacketPtr prim;
@@ -4971,7 +4871,7 @@ void Model_DrawWireframe_8001C938(u32 *ot, ProjVertS16 *v, PrimListModel *m) {
     D_800EC414_gamePrim = prim.b;
 }
 
-void Model_DrawEnvMap_8001CE74(u32 *ot, ProjVertXY *v, PrimListModel *m) {
+void Model_DrawEnvMap_8001CE74(u32 *ot, ProjVertXY *v, BoundModel *m) {
     ModelPrims p;
     EnvMapScratch *s;
     PacketPtr prim;

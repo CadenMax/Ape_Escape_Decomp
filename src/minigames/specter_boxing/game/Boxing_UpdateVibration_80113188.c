@@ -1,15 +1,9 @@
 #include "ctx.h"
 #include "boxer.h"
-
-typedef struct Vib {
-    u8 pad0[2];
-    u8 smallMotor;                      // actuator byte 0 of PadSetAct(port, &smallMotor, 2) (DualShock; PadSetActAlign table 00 01 FF..): 1 while D_80135E38_vibSmallTimer runs; for the PadGetState 2 pad (PadSetAct from &unk1, 3 bytes) a D_8012EE20_vibPatterns 0/1 byte
-    u8 largeMotor;                      // actuator byte 1 (DualShock; PadSetActAlign table 00 01 FF..): D_80135E3C_vibLevel, which D_80135E40_vibLargeTimer raises to timer + 0x80 (max 0xFF)
-    u8 pad4[4];
-} Vib;
+#include "minigame_pad.h"
 
 extern Boxer D_80146380_boxers[];
-extern Vib D_8016A468_padAct[];
+extern MinigamePadAct D_8016A468_padAct[];
 extern u8 D_8012EE20_vibPatterns[];
 extern u32 D_80135D04_options;
 extern u32 D_80135C5C_vibrationBits[2];

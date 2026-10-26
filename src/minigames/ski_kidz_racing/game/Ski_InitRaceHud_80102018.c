@@ -2,18 +2,8 @@
 #include "ctx.h"
 #include "skiracer.h"
 #include "mini2_sprt.h"
-#include "banana.h"
-
-typedef struct {
-    u8 pad0[0xC];
-    s16 w;                              // TILE w
-    s16 h;                              // TILE h
-} Line;
-
-typedef struct {
-    s16 a;
-    s16 b;
-} P2;
+#include "libgpu.h"
+#include "ski.h"
 
 extern u16 D_801403F8_raceFlags;
 extern s16 D_8014039C_courseMapW;
@@ -23,7 +13,7 @@ extern s16 D_801403BC_courseMapCenterY;
 extern s16 D_80140366_textClut;
 extern s16 D_801403B8_lapCount;
 extern s16 D_80140346_curLap;
-extern P2 D_80140384_lastLapTime;
+extern SkiTime D_80140384_lastLapTime;
 extern s16 D_80140428_lapFlash[4];
 extern s16 D_8014040E_propTextCount;
 extern s16 D_801403D8_textGlyphCount;
@@ -32,7 +22,7 @@ extern DR_MODE D_80144E28_courseMapDrawModes[];
 extern Sprt D_80141D58_courseMapSprites[];
 extern DR_MODE D_801420B0_textDrawModesCopy[];
 extern DR_MODE D_8015F228_textDrawModes[];
-extern Line D_80142B28_courseMapDots[][5];
+extern TILE D_80142B28_courseMapDots[][5];
 extern Sprt D_801558D0_rankSprites[];
 extern Sprt D_80142AC8_fastestLapLabelSprites[];
 extern Sprt D_80142AF0_lapTimeLabelSprites[];
@@ -43,16 +33,16 @@ extern s16 D_8013837C_charIconU[];
 extern u8 D_80139924_fastestLapLabel[];
 extern u8 D_80139930_lapTimeLabel[];
 extern u8 D_8013993C_totalTimeLabel[];
-extern P2 D_80142B18_lapTimes[];
+extern SkiTime D_80142B18_lapTimes[];
 extern s16 D_80179C48_timeFlash[];
-extern P2 D_80144E80_prevRacerTimes[];
-extern P2 D_80179BB8_racerTimes[];
+extern SkiTime D_80144E80_prevRacerTimes[];
+extern SkiTime D_80179BB8_racerTimes[];
 extern s16 D_8015DA08_messageTimers[];
 extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
 extern void SetSprt(Sprt *);
 extern void SetShadeTex(void *, s32);
 extern void SetSemiTrans(Sprt *, s32);
-extern void SetTile(Line *);
+extern void SetTile(TILE *);
 extern void Ski_RenderTextToVram_801011A0(Sprt *, s32, s32, u8 *);
 
 static inline void setspr(Sprt *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
@@ -197,8 +187,8 @@ void Ski_InitRaceHud_80102018(void) {
     }
 
     D_80140346_curLap = 0;
-    D_80140384_lastLapTime.a = 0x3E8;
-    D_80140384_lastLapTime.b = 0;
+    D_80140384_lastLapTime.seconds = 0x3E8;
+    D_80140384_lastLapTime.ticks = 0;
 
     for (i = 0; i < 4; i++) {
         D_80142B18_lapTimes[i] = D_80140384_lastLapTime;

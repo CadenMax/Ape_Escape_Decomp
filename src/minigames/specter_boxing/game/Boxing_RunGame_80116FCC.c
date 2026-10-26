@@ -2,20 +2,13 @@
 #include "boxer.h"
 #include "mini2_inline.h"
 
-typedef struct {
-    u8 b0;
-    u8 b1;
-} Req;
-
-typedef struct {
-    u8 b[0x7400];
-} Buf;
-
 extern Boxer D_80146380_boxers[];
 extern s16 D_80135E20_loadedModel[2];
-extern Req D_8012EE60_bxsaruPackEntry[];
-extern Buf D_8014B7A0_boxerModelBufs[];
-extern Buf D_80159FA0_boxerModelCopies[];
+// D_8012EE60_bxsaruPackEntry: "..BXSARU.BIN;1", a Boxing_LoadFile_801112FC name: a leading 0 marks an entry of the pack file named
+// from +2, and [1] is the entry's index
+extern char D_8012EE60_bxsaruPackEntry[];
+extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
+extern u8 D_80159FA0_boxerModelCopies[][0x7400];
 extern s16 D_80135D0A_playerFlags;
 extern u16 D_80135D08_gameFlags;
 extern s16 D_80135E38_vibSmallTimer[2];
@@ -31,8 +24,8 @@ extern s16 D_80135D00_frameCount;
 extern void (*D_80135E18_frameFunc)(void);
 extern u16 D_8012ED68_vsRetryMenu[];
 extern u16 D_8012ED5C_trainingRetryMenu[];
-extern void Boxing_LoadFile_801112FC(Req *, Buf *);
-extern void bcopy(Buf *, Buf *, s32);
+extern void Boxing_LoadFile_801112FC(char *, u8 *);
+extern void bcopy(u8 *, u8 *, s32);
 extern void Boxing_ClearScreen_801119F4(void);
 extern void SetDispMask(s32);
 extern void Boxing_SeedRand_80111D28(void);
@@ -75,12 +68,12 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
 
         if (D_80135E20_loadedModel[i] != k) {
             D_80135E20_loadedModel[i] = k;
-            D_8012EE60_bxsaruPackEntry[0].b0 = 0;
-            D_8012EE60_bxsaruPackEntry[0].b1 = k;
-            Boxing_LoadFile_801112FC(D_8012EE60_bxsaruPackEntry, &D_8014B7A0_boxerModelBufs[i]);
+            D_8012EE60_bxsaruPackEntry[0] = 0;
+            D_8012EE60_bxsaruPackEntry[1] = k;
+            Boxing_LoadFile_801112FC(D_8012EE60_bxsaruPackEntry, D_8014B7A0_boxerModelBufs[i]);
         }
 
-        bcopy(&D_8014B7A0_boxerModelBufs[i], &D_80159FA0_boxerModelCopies[i], 0x7400);
+        bcopy(D_8014B7A0_boxerModelBufs[i], D_80159FA0_boxerModelCopies[i], 0x7400);
     }
 
     switch (arg & 0x3800) {

@@ -1,25 +1,19 @@
 #include "ctx.h"
 #include "libgpu.h"
 
-typedef struct {
-    u8 pad0[6];
-    s16 unk6;
-    s16 unk8;
-    u8 padA[2];
-    s16 unkC;
-    s16 unkE;
-} Txt;
-
 extern u32 *D_80135D50_hudOt;
 extern s32 D_80135D8C_padPressed;
 extern s16 D_80135E34_menuCursor;
 extern s16 D_80135E36_menuTimer;
-extern Txt D_8012EEC0_roundClockText;
-extern Txt D_8012EED4_trainingTimeText;
+// Text strings for Boxing_DrawText_80102150: 0xFF00 (position), x, y, then one halfword per character, 0xFFFF ends it.
+// D_8012EEC0_roundClockText is "R" + [4] the round digit + " " + [6] [7] the clock seconds.
+extern u16 D_8012EEC0_roundClockText[];
+// D_8012EED4_trainingTimeText: a Boxing_DrawText_80102150 string (0xFF00, x, y, characters); [3] [4] the clock seconds.
+extern u16 D_8012EED4_trainingTimeText[];
 extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
 extern s16 Boxing_PlaySE_80112038(s16 idx);
 extern void Boxing_DrawMenu_801154EC(u16 *, s32, RECT *);
-extern void Boxing_PrintText_80104BA4(Txt *);
+extern void Boxing_PrintText_80104BA4(u16 *);
 
 // Draws the menu window (Boxing_DrawFrame_80114F98, all borders) around a rect on the HUD OT (D_80135D50_hudOt + 0xE). Boxing_ModeSelect_8010F348 uses it for the 'No analog controller' box. The same file also holds the menu cursor step (up/down, SE 1, confirm SE 2) and the round and timer text setters.
 void Boxing_DrawWindow_80118290(RECT *r) {
@@ -77,14 +71,14 @@ s32 func_801182B8(u16 *tbl, s16 flag) {
 }
 
 void func_801183DC(s32 roundNo, s16 secs) {
-    D_8012EEC0_roundClockText.unk8 = roundNo + 0x31;
-    D_8012EEC0_roundClockText.unkC = secs / 10 + 0x30;
-    D_8012EEC0_roundClockText.unkE = secs % 10 + 0x30;
-    Boxing_PrintText_80104BA4(&D_8012EEC0_roundClockText);
+    D_8012EEC0_roundClockText[4] = roundNo + 0x31;
+    D_8012EEC0_roundClockText[6] = secs / 10 + 0x30;
+    D_8012EEC0_roundClockText[7] = secs % 10 + 0x30;
+    Boxing_PrintText_80104BA4(D_8012EEC0_roundClockText);
 }
 
 void func_80118450(s16 secs) {
-    D_8012EED4_trainingTimeText.unk6 = secs / 10 + 0x30;
-    D_8012EED4_trainingTimeText.unk8 = secs % 10 + 0x30;
-    Boxing_PrintText_80104BA4(&D_8012EED4_trainingTimeText);
+    D_8012EED4_trainingTimeText[3] = secs / 10 + 0x30;
+    D_8012EED4_trainingTimeText[4] = secs % 10 + 0x30;
+    Boxing_PrintText_80104BA4(D_8012EED4_trainingTimeText);
 }

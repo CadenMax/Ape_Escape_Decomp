@@ -1,26 +1,19 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[8];
-    s16 x0;                             // SPRT_8 x0, pen x
-    s16 y0;                             // SPRT_8 y0, pen y
-    u8 u0;                              // SPRT_8 u0, (c & 0xF) << 3
-    u8 v0;                              // SPRT_8 v0, (c & 0x70) >> 1
-    s16 clut;                           // SPRT_8 clut
-} Glyph;
+#include "libgpu.h"
 
 extern u32 *D_801403A4_curOt;
 extern s16 D_80140366_textClut;
 extern s16 D_801403D8_textGlyphCount;
 extern s16 D_801403D0_bufIdx;
-extern Glyph D_80140D30_textGlyphs[][0x80];
-extern void AddPrim(u32 *, Glyph *);
+extern SPRT_8 D_80140D30_textGlyphs[][0x80];
+extern void AddPrim(u32 *, SPRT_8 *);
 
+// Each character is one SPRT_8 of D_80140D30_textGlyphs: x0 / y0 the pen, u0 = (c & 0xF) << 3, v0 = (c & 0x70) >> 1.
 void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
     s16 x0;
     u32 *t;
-    Glyph *g;
+    SPRT_8 *g;
 
     x0 = x;
     t = D_801403A4_curOt + 0x43E;

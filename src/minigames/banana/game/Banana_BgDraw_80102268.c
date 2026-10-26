@@ -4,7 +4,7 @@
 
 extern void Banana_DispAddPrim_8010141C(void *, void *, s32);
 
-void Banana_BgDraw_80102268(POLY_FT4 (*obj)[7], BananaDisp *context) {
+void Banana_BgDraw_80102268(BananaBg *obj, BananaDisp *context) {
     s32 i = 6;
 
     while (1) {
@@ -12,7 +12,7 @@ void Banana_BgDraw_80102268(POLY_FT4 (*obj)[7], BananaDisp *context) {
             break;
         }
 
-        Banana_DispAddPrim_8010141C(context, &obj[context->bufIndex][i], 0);
+        Banana_DispAddPrim_8010141C(context, &obj->prims[context->bufIndex][i], 0);
         i--;
     }
 }

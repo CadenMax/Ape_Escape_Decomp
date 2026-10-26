@@ -1,17 +1,13 @@
 #include "ctx.h"
 #include "mini2_sprt.h"
 
-typedef struct UnkStruct80142BC8 {
-    u8 unk0[0xC];
-} UnkStruct80142BC8;
-
 extern Sprt D_80142BE0_titleSprites[];
-extern UnkStruct80142BC8 D_80142BC8_titleDrawModes[];
+extern DrMode D_80142BC8_titleDrawModes[];
 
 extern void SetSprt(Sprt *);
 extern void SetSemiTrans(Sprt *, s32);
 extern void SetShadeTex(Sprt *, s32);
-extern void SetDrawMode(UnkStruct80142BC8 *, s32, s32, s32, s32);
+extern void SetDrawMode(DrMode *, s32, s32, s32, s32);
 
 void Ski_InitTitleSprite_80104B64(void) {
     s16 i;

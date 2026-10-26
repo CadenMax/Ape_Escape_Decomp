@@ -1,38 +1,27 @@
 #include "ctx.h"
 #include "banana.h"
 
-// The objects, as main sees them: only their sizes (the frame layout) and the pad-1 held bits.
-typedef struct Pad {
-    u8 pad0[0x64];
-    u16 held;                           // pad 1 buttons held (Banana_PadUpdate_801018A8)
-    u8 pad66[0x78 - 0x66];
-} Pad;
-
-typedef struct Game {
-    u8 pad0[0x85F4];
-} Game;
-
 extern void Gcc_main_80107628(void);
 extern void ResetCallback(void);
 extern void InitGeom(void);
 extern s32 CdInit_8010DD20(void);
 extern s32 CdSetDebug_8010DEF8(s32 level);
-extern Pad *Banana_PadCreate_80101450(Pad *);
+extern BananaPad *Banana_PadCreate_80101450(BananaPad *);
 extern BananaDisp *Banana_DispCreate_80100FA4(BananaDisp *);
-extern Game *Banana_GameCreate_80105014(Game *);
-extern void Banana_PadInit_80101514(Pad *, s32, s32);
+extern BananaGame *Banana_GameCreate_80105014(BananaGame *);
+extern void Banana_PadInit_80101514(BananaPad *, s32, s32);
 extern void Banana_DispInit_801010C0(BananaDisp *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void Banana_DispSetClearBg_80101294(BananaDisp *, s32);
-extern void Banana_GameInit_80105184(Game *);
+extern void Banana_GameInit_80105184(BananaGame *);
 extern void Banana_LoadDebugFont_80100F40(void);
-extern void Banana_PadUpdate_801018A8(Pad *);
-extern void Banana_GameUpdate_8010527C(Game *, Pad *, BananaDisp *);
+extern void Banana_PadUpdate_801018A8(BananaPad *);
+extern void Banana_GameUpdate_8010527C(BananaGame *, BananaPad *, BananaDisp *);
 extern void Banana_DispFlip_80101368(BananaDisp *);
 extern s32 VSync(s32);
 extern void srand(u32);
-extern void Banana_GameDestroy_801050A4(Game *, s32);
+extern void Banana_GameDestroy_801050A4(BananaGame *, s32);
 extern void Banana_DispDestroy_80101060(BananaDisp *, s32);
-extern void Banana_PadDestroy_801014C0(Pad *, s32);
+extern void Banana_PadDestroy_801014C0(BananaPad *, s32);
 extern void StopRCnt(u32);
 extern void StopCallback(void);
 
@@ -42,9 +31,9 @@ extern void StopCallback(void);
 // root counters and the callbacks (docs/banana.md). The disassembly carried it as data words until 2026-10-24
 // (docs/hidden-code.md).
 s32 Banana_Main_80100DB8(void) {
-    Pad pad;
+    BananaPad pad;
     BananaDisp disp;
-    Game game;
+    BananaGame game;
 
     Gcc_main_80107628();
     ResetCallback();
@@ -65,7 +54,7 @@ s32 Banana_Main_80100DB8(void) {
         Banana_GameUpdate_8010527C(&game, &pad, &disp);
         Banana_DispFlip_80101368(&disp);
         srand(VSync(-1));
-    } while (!(pad.held & 0x900));
+    } while (!(pad.held[0] & 0x900));
 
     Banana_GameDestroy_801050A4(&game, 2);
     Banana_DispDestroy_80101060(&disp, 2);

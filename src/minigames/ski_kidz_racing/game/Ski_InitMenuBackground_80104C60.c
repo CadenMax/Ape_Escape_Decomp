@@ -2,10 +2,6 @@
 #include "libgpu.h"
 
 typedef struct {
-    SPRT s[24];
-} SprtSet;
-
-typedef struct {
     s16 r0, g0, b0, r1, g1, b1;
 } ColPair;
 
@@ -13,7 +9,7 @@ extern DISPENV D_80179C58_dispEnvs[2];
 extern DRAWENV D_80179C80_drawEnvs[2];
 extern TILE D_8016F268_menuBgPanelTiles[2];
 extern TILE D_80141E10_menuBgEdgeTiles[2];
-extern SprtSet D_8015EE68_menuBgSprites[2];
+extern SPRT D_8015EE68_menuBgSprites[2][24];
 extern DR_MODE D_8016F240_menuBgDrawModes[2];
 extern s32 D_801383C4_menuBgColors[];
 extern u16 D_8014040C_options;
@@ -71,7 +67,7 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         t->b0 = 0x60;
         SetTile(t2);
         SetSemiTrans(t2, 1);
-        s = D_8015EE68_menuBgSprites[i].s;
+        s = D_8015EE68_menuBgSprites[i];
         t2->x0 = 0xC4;
         t2->w = 6;
         t2->g0 = 0x40;

@@ -54,13 +54,6 @@ typedef struct {
     s16 unk1E;
 } PoseMatrix;
 
-// The model part at the head of a Zako.
-typedef struct Actor {
-    ModelHdr *model;                       // model header
-    s32 unk4;
-    s32 prims;                          // polygon packets for Model_EmitPrims_800180D8
-} Actor;
-
 typedef struct Scratch {
     u32 colours[240];                   // lit colours (scratchpad 0x1F800000)
     s16 fogScale;                       // depth-cue scale (from D_800EC060_roomGrid.fogScale)
@@ -127,7 +120,7 @@ extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void RotMatrixYXZ(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void Model_PoseBones_800157A0(Zako *, s32);
-extern void Model_EmitPrims_800180D8(s32 *, s32, s32 *);
+extern void Model_EmitPrims_800180D8(s32 *, PrimHead *, s32 *);
 extern void VectorNormalSS(s32 *, s32 *);
 extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
 extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
@@ -762,9 +755,9 @@ void Zako_UpdateHidden_80051A48(Zako *z) {
 //   vertCount: model header vertex count (rainbow colour count)
 //   colourCount: colours lit by the GTE loop
 //   colours: the model's colours (header + 0xC)
-void Zako_DrawModel_80051AC4(s32 *ot, s32 *verts, Actor *obj, s32 tint) {
+void Zako_DrawModel_80051AC4(s32 *ot, s32 *verts, BoundModel *obj, s32 tint) {
     Scratch *sp = (Scratch *)0x1F800000;
-    s32 temp = obj->prims;
+    PrimHead *temp = obj->prims;
     s32 i;
     u32 *src;
     u32 *dst;
@@ -843,7 +836,7 @@ void Zako_Draw_80051C20(Zako *z) {
         tint = 0;
     }
 
-    Zako_DrawModel_80051AC4((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (Actor *)z, tint);
+    Zako_DrawModel_80051AC4((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)z, tint);
 }
 
 void Zako_EnableCollision_80051DEC(Zako *z) {

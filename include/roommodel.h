@@ -70,6 +70,73 @@ typedef struct ModelHdr {
     u32 colours[1];         // 0xC the colour words (CVECTOR words, colourCount of them)
 } ModelHdr;
 
+// The model words every bound model starts with: SkinnedModel, a rigid model (GadgetModel's layout,
+// Model_BindRigid_80015D30) and the scripted screens' models. The draw functions that read only these take one.
+typedef struct BoundModel {
+    ModelHdr *model;        // 0x00 model header
+    CVECTOR *colours;       // 0x04 the header's colour words, lit by Model_Draw_80017CF4
+    PrimHead *prims;        // 0x08 polygon list, walked by Model_EmitPrims
+} BoundModel;
+
+// A bone record of a skinned model (12 bytes, after the header's colour words; Model_Bind_80015AE0): the bone's
+// vertex group and its offset from the parent bone.
+typedef struct ModelBone {
+    u16 vertCount;          // 0x0 vertices of the bone (Model_ProjectVerts_80016A80 projects vertStart .. + vertCount
+                            //     with the bone's matrix)
+    u16 vertStart;          // 0x2 first vertex of the bone
+    s16 x;                  // 0x4 offset from the parent bone (Model_BuildBoneMats_80015524; bone 0's is the root
+                            //     translation Anim_DecodeFrame_80014D90 writes)
+    s16 y;                  // 0x6
+    s16 z;                  // 0x8
+    u16 parent;             // 0xA parent bone index
+} ModelBone;
+
+// A frame word of an animation (the anim data of a skinned model): three packed angles or a translation.
+typedef struct PackedXYZ {
+    s32 x : 10;
+    s32 y : 12;
+    s32 z : 10;
+} PackedXYZ;
+
+// A key of a pose animation (Model_PoseBones_800157A0): which bone and what it sets.
+typedef struct PoseKey {
+    u8 bone;                // 0x0
+    u8 pad1;
+    u8 type;                // 0x2 1 rotation, 2 translation, 3 scale
+    u8 pad3;
+} PoseKey;
+
+// A pose animation: count keys, then count PackedXYZ words per frame.
+typedef struct PoseKeys {
+    s32 count;              // 0x0
+    PoseKey keys[1];        // 0x4
+} PoseKeys;
+
+// The model words a skinned object starts with (Model_Bind_80015AE0 fills them): Zako, Player, Monkey and the other
+// objects with this header name the same words in their own types. The model and anim functions take any of them
+// as one of these.
+typedef struct SkinnedModel {
+    ModelHdr *model;        // 0x00 model header
+    CVECTOR *colours;       // 0x04 the header's colour words, lit by Model_Draw_80017CF4
+    PrimHead *prims;        // 0x08 polygon list (after the vertices), walked by Model_EmitPrims
+    ModelBone *bones;       // 0x0C bone records
+    SVECTOR *verts;         // 0x10 vertex array (8 bytes per vertex; 16 for Model_BindWide_80015B50); env-mapped
+                            //      models have one normal per vertex after them
+    MATRIX *boneMats;       // 0x14 matrix per bone (D_800E9D20_boneMats)
+    union {
+        PackedXYZ *frames;  // 0x18 animation frames (Anim_DecodeFrame_80014D90 .. Anim_BlendFramePtrs_8001528C)
+        PoseKeys *pose;     // 0x18 pose animation (Model_PoseBones_800157A0)
+    } anim;                 // 0x18 animation data
+    s16 rootTrans[3];       // 0x1C root-bone translation (Model_BuildBoneMats_80015524 copies D_800F47F0_poseMats[1].t)
+    u16 pad22;
+    s32 posX;               // 0x24 position (bone 0's matrix translation)
+    s32 posY;               // 0x28
+    s32 posZ;               // 0x2C
+    u8 pad30[0x2C];
+    u16 animFrame;          // 0x5C current animation frame
+    u16 animId;             // 0x5E animation id (Player.state for the player)
+} SkinnedModel;
+
 // A model placement record of the room file: D_800EC410_game.modelPlacements[i] places D_800B4E24_roomModels[i].
 typedef struct ModelPlacement {
     u16 model;              // 0x0 entry of Game.modelTable (ModelTableEntry) the model is bound from

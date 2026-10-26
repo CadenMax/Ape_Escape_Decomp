@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "gte_extra.h"
+#include "boxing.h"
 
 typedef struct FT4 {
     u8 tag0;
@@ -22,30 +23,11 @@ typedef struct FT4 {
     u16 pad1;
 } FT4;
 
-typedef struct TexR {
-    s16 tpage;
-    u16 clut;
-    u8 pad4[4];
-    u16 uv0;
-    u16 uv1;
-    u16 uv2;
-    u16 uv3;
-} TexR;
-
-typedef struct Bill {
-    SVECTOR pos;
-    u8 pad8[0x19];
-    u8 life;                            // frames left, from D_8012CEC4_particleLife[type]; 0 = free slot; brightness = life * 16 + 0x20, capped at 0x80
-    u8 size;                            // base size (spawn arg); drawn size = (scale * size >> 4 << 11) / (screen z / 4), capped at 0x60
-    u8 scale;                           // size multiplier: life + 1, or 4 - life for type 3
-    TexR *tex;                          // D_80135EA0_textures entry for the type
-} Bill;
-
 extern FT4 *D_80135D28_primCursor;
 extern void AddPrim(u32 *, void *);
 extern void SetDrawMode(void *, s32, s32, s32, s32);
 
-void Boxing_DrawParticle_8010C1C8(Bill *o, u32 *ot, s16 flag) {
+void Boxing_DrawParticle_8010C1C8(BoxingParticle *o, u32 *ot, s16 flag) {
     u8 *dm;
     s16 c;
     s32 t;

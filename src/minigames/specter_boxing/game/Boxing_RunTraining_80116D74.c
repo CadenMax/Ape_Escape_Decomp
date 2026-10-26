@@ -1,13 +1,5 @@
 #include "ctx.h"
 
-typedef struct Txt {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 secTensChar;                    // tens digit character of the training clock
-    s16 secOnesChar;                    // ones digit character
-} Txt;
-
 extern s16 D_80135D00_frameCount;
 extern s32 D_80135D20_padHeld;
 extern s16 D_80135E4A_notPaused;
@@ -17,7 +9,8 @@ extern s16 D_80135D08_gameFlags;
 extern s16 D_80135D1A_sceneTimer;
 extern s16 D_80135E1C_clockSeconds;
 extern s16 D_80135E44_secondFrames;
-extern Txt D_8012EED4_trainingTimeText;
+// D_8012EED4_trainingTimeText: a Boxing_DrawText_80102150 string (0xFF00, x, y, characters); [3] [4] the clock seconds.
+extern u16 D_8012EED4_trainingTimeText[];
 
 extern void Boxing_FadeOutBgm_801121B4(s16 frames);
 extern void DrawSync(s32);
@@ -28,7 +21,7 @@ extern s16 Boxing_FightFrame_8011493C(void);
 extern s16 Boxing_PauseMenu_80115728();
 extern void Boxing_ShowBanner_80104A04(s16 idx, s16 val);
 extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void Boxing_PrintText_80104BA4(Txt *);
+extern void Boxing_PrintText_80104BA4(u16 *);
 extern void Boxing_EmptyStub_8010A22C(void);
 
 s16 Boxing_RunTraining_80116D74(void) {
@@ -81,9 +74,9 @@ s16 Boxing_RunTraining_80116D74(void) {
                 }
 
                 v = D_80135E1C_clockSeconds;
-                D_8012EED4_trainingTimeText.secTensChar = v / 10 + '0';
-                D_8012EED4_trainingTimeText.secOnesChar = v % 10 + '0';
-                Boxing_PrintText_80104BA4(&D_8012EED4_trainingTimeText);
+                D_8012EED4_trainingTimeText[3] = v / 10 + '0';
+                D_8012EED4_trainingTimeText[4] = v % 10 + '0';
+                Boxing_PrintText_80104BA4(D_8012EED4_trainingTimeText);
 
                 if (D_80135E4A_notPaused != 0) {
                     if (D_80135E44_secondFrames != 0) {

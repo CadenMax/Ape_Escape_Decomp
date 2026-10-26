@@ -1,17 +1,13 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 motor0;                          // PadSetAct(port, &motor0, 2) on a PadStateStable pad; a FindCTP1 pad gets PadSetAct(port, &unk1, 3)
-    u8 pad3[5];
-} E8;
+#include "ski.h"
+#include "minigame_pad.h"
+#include "pad.h"
 
 extern u16 D_8014040C_options;
 extern s16 D_80140438_frameCount;
 extern s16 D_801404F8_padState[2];
 extern s32 D_801402FC_padActAlign;
-extern E8 D_80179C28_padAct[];
+extern MinigamePadAct D_80179C28_padAct[];
 extern s16 PadGetState(s32);
 extern void PadSetAct(s32, u8 *, s32);
 extern s32 PadSetActAlign(s32, s32 *);
@@ -43,7 +39,7 @@ void Ski_UpdatePads_8011F930(void) {
                     D_801404F8_padState[i] = 1;
                 }
 
-                PadSetAct(k, &D_80179C28_padAct[i].motor0, 2);
+                PadSetAct(k, &D_80179C28_padAct[i].smallMotor, 2);
                 break;
             case 1:
                 if (PadSetMainMode(k, 1, 3)) {

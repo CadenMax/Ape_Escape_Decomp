@@ -1,23 +1,11 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-typedef struct {
-    u16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
-    u16 clut;                           // clut id of the TIM (D_80135D58_timClut)
-    u8 pad4[0xC];
-} Tex;
-
-typedef struct {
-    s16 val;
-    u8 d[4];
-    u8 pad6[2];
-    SPRT spr[2][8];
-} Num;
+#include "boxing.h"
 
 extern s16 D_80135C34_digitDivisors[4];
 extern Tex D_80135EA0_textures[];
 
-void Boxing_InitNumber_8010DC20(Num *n, s16 v) {
+void Boxing_InitNumber_8010DC20(BoxingNumber *n, s16 v) {
     s16 i;
     s16 j;
 

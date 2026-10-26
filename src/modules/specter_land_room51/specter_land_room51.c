@@ -36,13 +36,6 @@ typedef struct {
     u8 life;                            // frames left, 0 = free (Debris.life)
 } Debris;
 
-typedef struct Emitter {
-    CollisionShape *obj;
-    s16 x;
-    s16 y;
-    s16 z;
-} Emitter;
-
 typedef struct Unk8013FB90 {
     u8 unk00[0x18];
     u8 state;                           // beam state, 0 = free
@@ -408,7 +401,7 @@ void ZakoAI_Type6C_DyingBlasts_8013DAC8(Zako *z, u8 arg1, void *arg2) {
     }
 }
 
-void ZakoAI_Type6C_BeamHitSphere_8013DB34(Emitter *em, s32 owner, s32 radius, s16 collFlags) {
+void ZakoAI_Type6C_BeamHitSphere_8013DB34(HitSphereObj *em, s32 owner, s32 radius, s16 collFlags) {
     s32 dx;
     s32 dz;
     CollisionShape *obj;
@@ -416,20 +409,20 @@ void ZakoAI_Type6C_BeamHitSphere_8013DB34(Emitter *em, s32 owner, s32 radius, s1
     dx = D_800EC2A0_player.posX - em->x;
     dz = D_800EC2A0_player.posZ - em->z;
     if (((dx * dx) + (dz * dz)) > 0x24000) {
-        em->obj = 0;
+        em->shape = 0;
         return;
     }
 
     obj = Collision_AllocShape_80072280();
-    em->obj = obj;
+    em->shape = obj;
     if (obj != 0) {
         obj->x = em->x;
-        em->obj->y = em->y;
-        em->obj->z = em->z;
-        em->obj->radius = radius;
-        em->obj->attack = 1;
-        em->obj->flags = collFlags;
-        Collision_Set_80071EA4(7, em->obj, owner);
+        em->shape->y = em->y;
+        em->shape->z = em->z;
+        em->shape->radius = radius;
+        em->shape->attack = 1;
+        em->shape->flags = collFlags;
+        Collision_Set_80071EA4(7, em->shape, owner);
     }
 }
 
@@ -509,7 +502,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
                 Effect_Spawn_80069918(0x114, &e->a);
                 Effect_SpawnRings_800702E4(&e->a, D_800B1D08_ringTemplate1, 1, 0, 0);
             } else {
-                ZakoAI_Type6C_BeamHitSphere_8013DB34((Emitter *)e, (s32)e->owner, 0x80, 0x200);
+                ZakoAI_Type6C_BeamHitSphere_8013DB34((HitSphereObj *)e, (s32)e->owner, 0x80, 0x200);
             }
             break;
         case 3:

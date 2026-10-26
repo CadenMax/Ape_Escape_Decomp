@@ -1,10 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-typedef struct {
-    s16 a;
-    s16 b;
-} P2;
+#include "ski.h"
 
 extern u16 D_801403F8_raceFlags;
 extern s16 D_80140380_player1Char;
@@ -12,20 +8,20 @@ extern s16 D_80140378_racerCount;
 extern s16 D_801403B4_rankChangeTimer;
 extern s16 D_80140346_curLap;
 extern s16 D_801403B8_lapCount;
-extern P2 D_80140384_lastLapTime;
+extern SkiTime D_80140384_lastLapTime;
 extern s16 D_80140428_lapFlash[4];
 extern s16 D_80179D38_rankOrder[];
 extern SkiRacer D_80141E30_racers[];
-extern P2 D_80179BB8_racerTimes[];
-extern P2 D_80144E80_prevRacerTimes[];
+extern SkiTime D_80179BB8_racerTimes[];
+extern SkiTime D_80144E80_prevRacerTimes[];
 extern s16 D_80179C48_timeFlash[];
-extern P2 D_80142B18_lapTimes[];
+extern SkiTime D_80142B18_lapTimes[];
 extern s16 D_8015DA08_messageTimers[];
 extern u8 D_801398B0_rankUpStr[];
 extern u8 D_801398BC_rankDownStr[];
 extern u8 D_80140284_banner4[];
 extern s16 Ski_CompareRacers_80101F3C(SkiRacer *, SkiRacer *);
-extern s16 Ski_CompareTime_8011ED9C(P2 *, P2 *);
+extern s16 Ski_CompareTime_8011ED9C(SkiTime *, SkiTime *);
 extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 extern void Ski_PlayPlayerSE_8011E8FC(s16 idx, s16 se);
 extern void Ski_ShowMessage_80101A6C(s16, u8 *, s16, s16);
@@ -190,8 +186,8 @@ void Ski_UpdateRanking_80104280(void) {
                     D_80140428_lapFlash[k] = D_80140428_lapFlash[k + 1];
                 }
 
-                D_80142B18_lapTimes[k].b = 0;
-                D_80142B18_lapTimes[k].a = 0;
+                D_80142B18_lapTimes[k].ticks = 0;
+                D_80142B18_lapTimes[k].seconds = 0;
                 D_80140428_lapFlash[k] = 0;
             }
 

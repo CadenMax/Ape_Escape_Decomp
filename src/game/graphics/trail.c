@@ -185,21 +185,6 @@ typedef struct {
     s16 x3, y3;
 } TpagePolyG4XY;
 
-// A model header as Model_DrawScreen_800207D4 reads it.
-typedef struct {
-    u8 pad0[8];
-    u16 count;
-    u16 padA;
-    u32 colors[1];
-} ScreenModelHdr;
-
-// A model's words as Model_DrawScreen_800207D4 reads them.
-typedef struct {
-    ScreenModelHdr *hdr;
-    s32 unk4;
-    s32 prims;                          // polygon list
-} ScreenModel;
-
 // The scratchpad (0x1F800000) as Model_DrawScreen_800207D4 sets it for the emitters.
 typedef struct {
     u32 cols[0xF0];
@@ -244,11 +229,11 @@ extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
 extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void Model_ProjectRigid_800161E0(ScreenModel *, MATRIX *, void *);
+extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, void *);
 extern void MatrixNormal(MATRIX *, MATRIX *);
-extern void Model_EnvMapUVsRigid_80016D80(ScreenModel *);
-extern void Model_DrawEnvMap_8001CE74(void *, void *, ScreenModel *);
-extern void Model_EmitPrims_800180D8(void *, s32, void *);
+extern void Model_EnvMapUVsRigid_80016D80(GadgetModel *);
+extern void Model_DrawEnvMap_8001CE74(void *, void *, GadgetModel *);
+extern void Model_EmitPrims_800180D8(void *, void *, void *);
 
 // Links a packet into an ordering table entry. The four forms differ only in which tag24.h setters they use
 // (the "m" memory-operand forms or the plain ones) and whether they index the table themselves; each
@@ -804,10 +789,10 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
 
 // ---- Screen-space models -------------------------------------------------
 
-void Model_DrawScreen_800207D4(ScreenModel *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale) {
+void Model_DrawScreen_800207D4(GadgetModel *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale) {
     MATRIX mt;
     ScreenDrawScratch *s;
-    s32 p;
+    u8 *p;
     s32 h;
     s32 i;
     u32 *src;
@@ -827,16 +812,16 @@ void Model_DrawScreen_800207D4(ScreenModel *m, SVECTOR *pos, SVECTOR *rot, VECTO
 
     switch (s->drawMode) {
     case 0:
-        src = m->hdr->colors;
+        src = m->model->colours;
 
-        for (i = 0; i < m->hdr->count; i++) {
+        for (i = 0; i < m->model->colourCount; i++) {
             s->cols[i] = src[i];
         }
         break;
     case 1:
-        src = m->hdr->colors;
+        src = m->model->colours;
 
-        for (i = 0; i < m->hdr->count; i++) {
+        for (i = 0; i < m->model->colourCount; i++) {
             s->cols[i] = (src[i] & 0xFCFCFC) >> 2;
         }
         break;

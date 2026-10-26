@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "boxer.h"
-
-typedef struct {
-    u16 id;
-    u16 win;
-    u16 lose;
-    u16 kos;                            // KO count
-} Rec;
+#include "boxing.h"
 
 extern s16 D_80135E20_loadedModel;
 extern s16 D_80135E22_loadedModelP2;
@@ -20,7 +14,7 @@ extern u16 D_80135E1E_round;
 extern u16 D_80135E1C_clockSeconds;
 extern u32 D_80135D04_options;
 extern Boxer D_80146380_boxers[];
-extern Rec D_80147770_ladder[];
+extern BoxingLadderSlot D_80147770_ladder[];
 extern u16 D_8012EDF8_strengthTable[];
 extern s16 D_80135E78_roster[];
 extern s16 D_80135E50_bestKoTimes[];
@@ -35,8 +29,8 @@ extern void Boxing_ClearScreen_801119F4(void);
 extern void Boxing_ChampionEnding_801164FC(s16 digit);
 
 s16 Boxing_Championship_801179EC(void) {
-    Rec *rec;
-    Rec tmp;
+    BoxingLadderSlot *rec;
+    BoxingLadderSlot tmp;
     s16 r;
     s16 n;
     s16 j;

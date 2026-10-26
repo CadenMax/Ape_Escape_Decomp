@@ -1,14 +1,7 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "ski.h"
 extern int abs(int);
-
-typedef struct {
-    s32 tag;
-    u8 r, g, b, code;
-    s16 x, y;
-    u8 u, v;
-    s16 clut;
-} Spr8;
 
 typedef struct {
     u8 len[4];
@@ -45,17 +38,17 @@ extern u16 D_801384B4_menuScrollCurve[];
 extern s16 D_801404D0_courseRanks[];
 extern MATRIX D_80142C08_viewMatrix;
 extern DRAWENV D_80179C80_drawEnvs[];
-extern u8 D_8015F228_textDrawModes[][12];
-extern Spr8 D_80140D30_textGlyphs[][0x80];
+extern DR_MODE D_8015F228_textDrawModes[];
+extern SPRT_8 D_80140D30_textGlyphs[][0x80];
 extern u8 D_80139904_recordTimeStr[];
 extern u8 D_80139914_fastestLapStr[];
 // A second lap-time table: Ski_UpdateRacer_80112690 stores a better lap here instead of in fastestLapTimes when the
 // racer's flags & 0x200 (set when it leaves its gate segment), and shows the "REFERENCE RECORD" banner
 // D_801398F0_strReferenceRecord when that lap also beats fastestLapTimes for player 1's character. The course
 // select prints it under FASTEST LAP (another CLUT) when it beats fastestLapTimes.
-extern u8 D_80179C18_record2Times[][4];
-extern u8 D_80179C38_recordTimes[][4];
-extern u8 D_80179D68_fastestLapTimes[][4];
+extern SkiTime D_80179C18_record2Times[];
+extern SkiTime D_80179C38_recordTimes[];
+extern SkiTime D_80179D68_fastestLapTimes[];
 
 extern void Ski_PlayMenuBGM_8010A094();
 extern void Ski_Free_8011F0D4(s32);
@@ -90,8 +83,8 @@ extern void SetGeomOffset(s32, s32);
 extern void ClearOTag(u32 *, s32);
 extern s32 Ski_DrawCoursePreview_801051E8(u32 *, s32 *, s32, s32, s32);
 extern void AddPrims(u32 *, void *, void *);
-extern u8 *Ski_FormatTime_8010198C(u8 *);
-extern s16 Ski_CompareTime_8011ED9C(u8 *, u8 *);
+extern u8 *Ski_FormatTime_8010198C(SkiTime *);
+extern s16 Ski_CompareTime_8011ED9C(SkiTime *, SkiTime *);
 extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 
 static inline void setspr(SPRT *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
@@ -123,7 +116,7 @@ static inline void puttext(s16 x, s16 y, u8 *s, u16 clut) {
     u32 *ot = D_801403A4_curOt + 0x43E;
     s16 t;
     s16 n;
-    Spr8 *p;
+    SPRT_8 *p;
 
     for (;;) {
         u8 c = *s++;
@@ -154,11 +147,11 @@ static inline void puttext(s16 x, s16 y, u8 *s, u16 clut) {
 
             D_801403D8_textGlyphCount++;
             p = &D_80140D30_textGlyphs[D_801403D0_bufIdx][n];
-            p->u = (t & 0xF) * 8;
+            p->u0 = (t & 0xF) * 8;
             p->clut = clut;
-            p->x = x;
-            p->y = y;
-            p->v = (t & 0x70) >> 1;
+            p->x0 = x;
+            p->y0 = y;
+            p->v0 = (t & 0x70) >> 1;
             AddPrim(ot, p);
         }
 
@@ -493,16 +486,16 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
 
         if (flags & 1) {
             puttext(0xD0, 0xC4, D_80139904_recordTimeStr, D_80140366_textClut);
-            puttext(0xD8, 0xCC, Ski_FormatTime_8010198C(D_80179C38_recordTimes[cur]), D_80140366_textClut);
+            puttext(0xD8, 0xCC, Ski_FormatTime_8010198C(&D_80179C38_recordTimes[cur]), D_80140366_textClut);
             puttext(0xD0, 0xDC, D_80139914_fastestLapStr, D_80140366_textClut);
-            puttext(0xD8, 0xE4, Ski_FormatTime_8010198C(D_80179D68_fastestLapTimes[cur]), D_80140366_textClut);
+            puttext(0xD8, 0xE4, Ski_FormatTime_8010198C(&D_80179D68_fastestLapTimes[cur]), D_80140366_textClut);
 
-            if (Ski_CompareTime_8011ED9C(D_80179D68_fastestLapTimes[cur], D_80179C18_record2Times[cur]) > 0) {
-                puttext(0xD8, 0xEC, Ski_FormatTime_8010198C(D_80179C18_record2Times[cur]), D_80140366_textClut + 5);
+            if (Ski_CompareTime_8011ED9C(&D_80179D68_fastestLapTimes[cur], &D_80179C18_record2Times[cur]) > 0) {
+                puttext(0xD8, 0xEC, Ski_FormatTime_8010198C(&D_80179C18_record2Times[cur]), D_80140366_textClut + 5);
             }
         }
 
-        AddPrim(D_801403A4_curOt + 0x43E, D_8015F228_textDrawModes[D_801403D0_bufIdx]);
+        AddPrim(D_801403A4_curOt + 0x43E, &D_8015F228_textDrawModes[D_801403D0_bufIdx]);
 
         if (timer == 0) {
             if (D_80140434_padPressed & 0x860) {

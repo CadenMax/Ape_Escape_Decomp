@@ -5,6 +5,8 @@
 extern s32 D_8012C504_bannerLists[];
 extern s16 D_80135D0E_bannerTimer;
 extern s32 D_80135D10_bannerSprites;
+// D_80135EA0_textures is a Tex array (boxing.h); this drawer reads an entry as eight halfwords (t[0] tpage, t[1] clut,
+// t[2] / t[3] image size, t[4] uv0): Tex member reads schedule differently in the bytes
 extern u16 D_80135EA0_textures[];
 extern void Boxing_DrawSpriteList_80101D1C(s32);
 

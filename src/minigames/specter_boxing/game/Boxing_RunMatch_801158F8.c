@@ -1,17 +1,6 @@
 #include "ctx.h"
 #include "boxer.h"
 
-typedef struct Txt {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 roundChar;                      // round number character (round + "1")
-    s16 unkA;
-    s16 secTensChar;                    // clock seconds tens character
-    s16 secOnesChar;                    // clock seconds ones character
-} Txt;
-
 extern s16 D_80135D08_gameFlags;
 extern s16 D_80135E4A_notPaused;
 extern s16 D_80135E34_menuCursor;
@@ -33,7 +22,9 @@ extern u16 D_80135DC4_scoreBalance __attribute__((section(".data")));
 extern Boxer D_80146380_boxers[];
 extern u16 D_8012EEE0_introAnimScript[];
 extern u16 func_8012EF08[];
-extern Txt D_8012EEC0_roundClockText;
+// Text strings for Boxing_DrawText_80102150: 0xFF00 (position), x, y, then one halfword per character, 0xFFFF ends it.
+// D_8012EEC0_roundClockText is "R" + [4] the round digit + " " + [6] [7] the clock seconds.
+extern u16 D_8012EEC0_roundClockText[];
 extern u16 D_8012EF4C_decisionLossCloseScript[];
 extern u16 D_8012EF68_decisionLossScriptA[];
 extern u16 D_8012EF84_decisionLossScriptB[];
@@ -42,8 +33,8 @@ extern u16 D_8012EFA0_koWinScript[];
 extern u16 D_8012EFB0_koWinAltHeadScript[]; // koWinScript's moves (anims 11, 12) with altHeadIndex 1 (command 0x8001); the KO winner's script when its gloveGapLevel is 1..0x20
 extern u16 D_8012EFC0_koWinCrouchScript[];
 extern u16 D_8012EFD0_koWinJumpScript[];
-extern Txt D_8012F0B4_winnerText;
-extern Txt func_8012F0C8;
+extern u16 D_8012F0B4_winnerText[];
+extern u16 func_8012F0C8[];
 
 extern void Boxing_FadeOutBgm_801121B4(s16 frames);
 extern void Boxing_ResetBoxerAnims_8010A254(void);
@@ -64,7 +55,7 @@ extern void Boxing_ShowBanner_80104A04(s32, s32);
 extern void Boxing_ResetRound_8010A19C(void);
 extern s16 Boxing_FightFrame_8011493C(void);
 extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void Boxing_PrintText_80104BA4(Txt *);
+extern void Boxing_PrintText_80104BA4(u16 *);
 extern void Boxing_EmptyStub_8010A22C(void);
 extern void Boxing_RefillHealth_8010A234(void);
 extern s32 Boxing_NameplateWidth_80104D10(s16 n);
@@ -80,7 +71,7 @@ s16 Boxing_RunMatch_801158F8(void) {
     u16 r;
     s16 d;
     u16 *p;
-    Txt *t;
+    u16 *t;
     void (*fn)(void);
     s16 f;
     s32 m;
@@ -120,7 +111,7 @@ s16 Boxing_RunMatch_801158F8(void) {
     DrawSync(0);
     VSync(0);
     Boxing_PlayBgm_8011187C(0);
-    t = &D_8012EEC0_roundClockText;
+    t = D_8012EEC0_roundClockText;
     D_80135E1E_round = 0;
     do {
         D_80135E4A_notPaused = 1;
@@ -196,9 +187,9 @@ s16 Boxing_RunMatch_801158F8(void) {
                     break;
                 }
 
-                t->roundChar = D_80135E1E_round + '1';
-                t->secTensChar = D_80135E1C_clockSeconds / 10 + '0';
-                t->secOnesChar = D_80135E1C_clockSeconds % 10 + '0';
+                t[4] = D_80135E1E_round + '1';
+                t[6] = D_80135E1C_clockSeconds / 10 + '0';
+                t[7] = D_80135E1C_clockSeconds % 10 + '0';
                 Boxing_PrintText_80104BA4(t);
 
                 if (D_80135E4A_notPaused != 0) {
@@ -330,10 +321,10 @@ s16 Boxing_RunMatch_801158F8(void) {
 
             if (i >= 0x64) {
                 if (D_80135D88_matchResult < 2) {
-                    Boxing_PrintText_80104BA4(&D_8012F0B4_winnerText);
+                    Boxing_PrintText_80104BA4(D_8012F0B4_winnerText);
                     Boxing_DrawNameplate_80103F14(D_80135D50_hudOt + 0xE, x, 0x68, D_80146380_boxers[D_80135D88_matchResult].id);
                 } else {
-                    Boxing_PrintText_80104BA4(&func_8012F0C8);
+                    Boxing_PrintText_80104BA4(func_8012F0C8);
                 }
             }
 
@@ -346,8 +337,8 @@ s16 Boxing_RunMatch_801158F8(void) {
 
         D_80135E18_frameFunc = Boxing_ScriptedSplitFrame_80114CA4;
     } else {
-        Txt *t2;
-        t2 = &D_8012EEC0_roundClockText;
+        u16 *t2;
+        t2 = D_8012EEC0_roundClockText;
         D_80135E32_championKOs++;
         i = 0;
         D_80135D1A_sceneTimer = 0;
@@ -358,9 +349,9 @@ s16 Boxing_RunMatch_801158F8(void) {
         }
 
         Boxing_FightFrame_8011493C();
-        t2->roundChar = D_80135E1E_round + '1';
-        t2->secTensChar = D_80135E1C_clockSeconds / 10 + '0';
-        t2->secOnesChar = D_80135E1C_clockSeconds % 10 + '0';
+        t2[4] = D_80135E1E_round + '1';
+        t2[6] = D_80135E1C_clockSeconds / 10 + '0';
+        t2[7] = D_80135E1C_clockSeconds % 10 + '0';
         Boxing_PrintText_80104BA4(t2);
 
         if (i > 0x28 && i < 0x64 && ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20)) {
@@ -412,10 +403,10 @@ s16 Boxing_RunMatch_801158F8(void) {
         x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers[D_80135D88_matchResult & 1].id) / 2;
         do {
             if (D_80135D88_matchResult < 2) {
-                Boxing_PrintText_80104BA4(&D_8012F0B4_winnerText);
+                Boxing_PrintText_80104BA4(D_8012F0B4_winnerText);
                 Boxing_DrawNameplate_80103F14(D_80135D50_hudOt + 0xE, x, 0x68, D_80146380_boxers[D_80135D88_matchResult].id);
             } else {
-                Boxing_PrintText_80104BA4(&func_8012F0C8);
+                Boxing_PrintText_80104BA4(func_8012F0C8);
             }
 
             Boxing_ResultFrame_80114E44();

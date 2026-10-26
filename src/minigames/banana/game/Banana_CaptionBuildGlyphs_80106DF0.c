@@ -1,28 +1,14 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-typedef struct {
-    u8 data[0x200];
-} Blk;
-
-typedef struct {
-    u8 pad0[0x624];
-    u16 vramX;                          // glyph area in VRAM: x (RECT)
-    u16 vramY;                          // glyph area in VRAM: y
-    u8 pad628[4];
-    Blk tex[19];                        // 16x16 16-bit glyph images (Banana_CaptionHighlight_80106A50 tex)
-    u16 text[24];                       // Shift-JIS caption text (2 bytes per glyph)
-    u8 pad2C5C[3];
-    u8 glyphCount;                      // glyphs in the text
-} Obj;
+#include "banana.h"
 
 extern void func_80107810(void *, s32, s32);
-extern void Banana_GlyphFromKrom_80106FA4(Obj *, u16 *, Blk *);
+extern void Banana_GlyphFromKrom_80106FA4(BananaCaption *, u16 *, BananaGlyph *);
 extern void LoadImage_80108B18(RECT *, void *);
 extern void DrawSync_8010886C(s32);
 
-void Banana_CaptionBuildGlyphs_80106DF0(Obj *o) {
-    Blk buf;
+void Banana_CaptionBuildGlyphs_80106DF0(BananaCaption *o) {
+    BananaGlyph buf;
     RECT r;
     RECT r0;
     s32 i;

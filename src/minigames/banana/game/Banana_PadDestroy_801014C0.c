@@ -1,15 +1,11 @@
 #include "ctx.h"
-
-typedef struct {
-    u8 pad0[0x70];
-    u8 *vtable;                         // C++ vtable pointer (D_80100010_padVtable)
-} Obj;
+#include "banana.h"
 
 extern u8 D_80100010_padVtable[];
 extern void PadStopCom_80111DD4(void);
-extern void __builtin_delete(Obj *);
+extern void __builtin_delete(BananaPad *);
 
-void Banana_PadDestroy_801014C0(Obj *obj, s32 flags) {
+void Banana_PadDestroy_801014C0(BananaPad *obj, s32 flags) {
     obj->vtable = D_80100010_padVtable;
     PadStopCom_80111DD4();
 

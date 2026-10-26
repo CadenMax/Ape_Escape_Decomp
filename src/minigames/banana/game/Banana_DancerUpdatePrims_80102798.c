@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-typedef struct {
-    POLY_FT4 prims[2][6];
-    Vec2s pos[6];
-    Vec2s off[6];
-} Obj;
+#include "banana.h"
 
 #define SETQ(p, k, w, h)                                  \
     (p)->x0 = o->pos[k].x + o->off[k].x;                  \
@@ -17,7 +12,7 @@ typedef struct {
     (p)->x3 = o->pos[k].x + o->off[k].x + (w);            \
     (p)->y3 = o->pos[k].y + o->off[k].y + (h)
 
-void Banana_DancerUpdatePrims_80102798(Obj *o, s32 idx) {
+void Banana_DancerUpdatePrims_80102798(BananaDancer *o, s32 idx) {
     POLY_FT4 *p;
     POLY_FT4 *b;
 

@@ -20,13 +20,11 @@ This is a fan project. It is not affiliated with or endorsed by Sony Interactive
 | file | what it is | functions | decompiled | Psy-Q SDK | handwritten asm | done |
 |---|---|---|---|---|---|---|
 | [`SCES_015.64`](docs/progress/main.md) | Main game executable | 1,908 | 1,472 | 435 | 1 | **100.0%** |
-| [`KKIIDDZZ.BNS`](docs/progress/bns.md) | Stages, menus and other game modes | 2,204 | 2,174 | 26 (13 built from the dump) | 4 | **100.0%** |
+| [`KKIIDDZZ.BNS`](docs/progress/bns.md) | Stages, menus and other game modes | 2,204 | 2,162 | 38 | 4 | **100.0%** |
 | [`MINI1.EXE`](docs/progress/mini1.md) | Ski Kidz Racing minigame | 395 | 202 | 193 | 0 | **100.0%** |
 | [`MINI2.EXE`](docs/progress/mini2.md) | Specter Boxing minigame | 399 | 216 | 183 | 0 | **100.0%** |
 | [`MINI3.EXE`](docs/progress/mini3.md) | Banana dance minigame (not launched by the PAL game) | 308 | 219 | 88 | 1 | **100.0%** |
-| **whole disc** | | **5,214** | **4,283** | **925** (13 built from the dump) | **6** | **100.0%** |
-
-Psy-Q SDK functions "built from the dump" are Sony code identified by a relink proof whose module also holds functions decompiled to C, so the build assembles them from the disassembly instead of relinking Sony's object.
+| **whole disc** | | **5,214** | **4,271** | **937** | **6** | **100.0%** |
 
 Click a file for a map of every function in it.
 <!-- progress-grid:end -->
@@ -48,9 +46,9 @@ by the code. [How names are verified](docs/verification.md).
 
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
-| functions | 984 | 1,097 | 3,125 | 3 | 0 | 5 | **99.8%** | – |
-| struct fields | 52 | 388 | 2,098 | 0 | 0 | 100 | **96.2%** | 422 |
-| globals | 208 | 12 | 2,194 | 0 | 0 | 23 | **99.0%** | – |
+| functions | 984 | 1,108 | 3,114 | 3 | 0 | 5 | **99.8%** | – |
+| struct fields | 52 | 407 | 2,311 | 0 | 0 | 114 | **96.0%** | 439 |
+| globals | 208 | 12 | 2,183 | 0 | 0 | 23 | **99.0%** | – |
 <!-- verified:end -->
 
 Spotted a wrong name or comment? Please open an issue with what you saw.
