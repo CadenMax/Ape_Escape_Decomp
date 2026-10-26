@@ -1,10 +1,9 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "boxing.h"
 
 extern s16 D_80135E34_menuCursor;
 extern u32 D_80135D04_options;
-extern void Boxing_GetTextRect_80104CB4(s32, RECT *);
-extern void Boxing_PrintText_80104BA4(s16 *);
 
 void Boxing_DrawMenu_801154EC(s32 *m, u16 flags, RECT *r) {
     RECT rc;
@@ -15,7 +14,7 @@ void Boxing_DrawMenu_801154EC(s32 *m, u16 flags, RECT *r) {
 
     n = *m;
     for (i = 0; i < n; i++) {
-        Boxing_GetTextRect_80104CB4(m[i + 1], &rc);
+        Boxing_GetTextRect_80104CB4((u16 *)m[i + 1], &rc);
 
         if (i != 0) {
             if (r->x > rc.x) {

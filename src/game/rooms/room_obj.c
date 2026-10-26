@@ -20,6 +20,8 @@
 #include "player.h"
 #include "rccar.h"
 #include "sound.h"
+#include "matrix.h"
+#include "collision.h"
 
 // The ground hit record at 0x1F8003F0 (Ground_GetHeight_80043420 fills it), as RoomObjKind00_Fall reads it.
 typedef struct GroundHitS {
@@ -59,16 +61,13 @@ s32 RoomObj_RunLinks_8008B8D8(RoomObj *obj, s16 id);
 s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id);
 s32 RoomObj_ResetToBase_8008BE94(RoomObj *obj);
 s32 RoomObj_ProbePoint_8008BF2C(RoomObj *obj, SVECTOR *out);
-extern void Matrix_FromScale_800147F0(SVECTOR *, MATRIX *);
 extern void func_8013FC00(s32);
 extern void (*D_800B3404_roomObjHandlers[])(RoomObj *, s16);
-extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern s32 ratan2(s32 arg0, s32 arg1);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
-extern void Player_SetSegment_80066EEC(RoomObj *, s16 *);
 extern void Player_SetClimb_80066E88(s16 x, s16 y, s16 z, s16 radius, s32 height, s32 toLedge);
 extern void func_8013FC18(s16, s16);
 extern void Camera_MoveCurrent_800476B0(s32 dx, s32 dy, s32 dz);
@@ -142,7 +141,7 @@ s32 RoomObjs_Init_80088750(void) {
                 v.vx = 0;
                 v.vy = 0;
                 v.vz = 0;
-                Matrix_FromScale_800147F0(&v, (MATRIX *)D_800B4E24_roomModels[t[i].model].rotOrMtx); }
+                Matrix_FromScale_800147F0((unsigned short *)&v, (unsigned short *)((MATRIX *)D_800B4E24_roomModels[t[i].model].rotOrMtx)); }
             }
         } else if (k == 13) {
             func_8013FC00(i);
@@ -696,7 +695,7 @@ s32 RoomObjKind08_PathStep_80089E4C(RoomObj *obj, s16 id) {
         obj->baseZ += d.z;
 
         if (D_800EC410_game.playerMode == 6 && D_800EC2F8_playerFloorObj == cid) {
-            Player_SetSegment_80066EEC(obj, &obj->baseX);
+            Player_SetSegment_80066EEC((Vec3u *)obj, (Vec3u *)&obj->baseX);
         }
     }
 
@@ -739,7 +738,7 @@ s32 RoomObjKind08_PathStep_80089E4C(RoomObj *obj, s16 id) {
                 r.vx = (node->unk6 << 12) / obj->unk2A;
                 r.vy = (node->unk8 << 12) / obj->unk2C;
                 r.vz = (node->unkA << 12) / obj->unk2E;
-                Matrix_FromScale_800147F0(&r, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
+                Matrix_FromScale_800147F0((unsigned short *)&r, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
 
                 if (D_800EC2A0_player.floorObj == id) {
                     D_800EC2A0_player.posY += obj->sizeY - node->unk8;
@@ -837,6 +836,7 @@ s32 RoomObjKind09_AreaPush_8008A590(RoomObj *a) {
             Camera_MoveCurrent_800476B0(dx, 0, dz);
             p = &D_800EC2A0_player;
             if ((p->stateFlags & 0xF0) == 0x60) {
+                // Called through a cast where the bytes need it: it reads the s16 return value as s32.
                 if (Ground_GetHeight_80043420(p->posX + p->moveX, p->posY + p->moveY, p->posZ + p->moveZ) > p->posY + p->moveY) {
                     Player_SetState_80064268(8);
                 }

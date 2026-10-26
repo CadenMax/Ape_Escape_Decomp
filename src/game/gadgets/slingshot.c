@@ -9,6 +9,8 @@
 #include "player.h"
 #include "game.h"
 #include "gadget.h"
+#include "roommodel.h"
+#include "sound.h"
 
 // IR1..IR3 read one at a time -- local, gte_extra.h style
 #define gte_ReadIR1( r0 ) __asm__ volatile ( "mfc2   %0, $9" : "=r"( r0 ) )
@@ -45,12 +47,9 @@ extern SVECTOR D_800F51F4_slingPouch;
 extern s32 Gadget_Switch_8007ACC4(s32 a, s32 b);
 extern void Slingshot_UpdateLockOn_8007A38C(void);
 extern void Slingshot_ClearLockOns_8007A364(void);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
-extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
 extern void Propeller_FlightParticles_8006CF50(void);
 
 // ---- Slingshot ---------------------------------------------------------------
@@ -81,7 +80,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     }
 
     Model_ProjectRigid_800161E0(&D_800EC150_slingshotModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC150_slingshotModel);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)&D_800EC150_slingshotModel);
     SetRotMatrix(&D_800F49D0_gadgetPoseMat[0]);
     SetTransMatrix(&D_800F49D0_gadgetPoseMat[0]);
     gte_ldv0(&D_800EC150_slingshotModel.verts[1]);
@@ -229,7 +228,7 @@ void Propeller_Update_8009B2A0(void) {
     }
 
     Model_ProjectRigid_800161E0(p, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, p);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)p);
 
     if (D_800EC2FE_playerState >= 0x83 && D_800EC2FE_playerState < 0x85) {
         Propeller_FlightParticles_8006CF50();

@@ -11,6 +11,9 @@
 #include "rccar.h"
 #include "gadget.h"
 #include "collision.h"
+#include "effect.h"
+#include "matrix.h"
+#include "roommodel.h"
 
 // One record of the room's .ITM file.
 typedef struct {
@@ -82,23 +85,12 @@ extern void printf(char *);
 extern s32 Save_RoomCoinTaken_800849D4(s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *owner);
-extern void Collision_FreeShape_80072334(CollisionShape *);
-extern s32 Collision_Remove_80072078(CollisionShape *shape);
-extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
-extern void Effect_Spawn_80069918(s32, void *);
 extern void Countdown_SetCoin_80098478(void);
-extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern void SetRotMatrix(void *);
 extern void SetTransMatrix(void *);
 extern s32 RotTransPers(void *, s32 *, s32 *, s32 *);
-extern void Matrix_Identity_8004639C(void *m);
 extern void Matrix_RotateY_80014770(s32, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, void *);
-extern void Model_Draw_80017CF4(void *, s32 *, GadgetModel *);
-extern void Model_EnvMapUVsRigid_80016D80(GadgetModel *);
-extern void Model_DrawEnvMap_8001CE74(void *, void *, GadgetModel *);
 
 // Spawns the room's pickups (the developers' "item.c") from its item file
 // D_800EC410_game+0x8250, whose header must read ".I" "TM". Items whose bit is set in
@@ -455,7 +447,7 @@ void Items_Update_80083D88(void) {
                 e->timer = 0;
 
                 if (t == 2 || t == 4) {
-                    Effect_SpawnGlow_8006EDD8(&e->x, 4, 0x200, 0);
+                    Effect_SpawnGlow_8006EDD8((Bytes8 *)&e->x, 4, 0x200, 0);
                     Effect_Spawn_80069918(0x113, &e->x);
                     Effect_Spawn_80069918(0x109, &e->x);
 
@@ -680,7 +672,7 @@ void Items_DrawModel_800846B0(s32 model, Item *item) {
     }
 
     Model_ProjectRigid_800161E0(entry, &mtx, verts);
-    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, verts, entry);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, verts, (BoundModel *)entry);
 }
 
 // Items_Draw's second model path: like Items_DrawModel_800846B0 but draws through Model_EnvMapUVsRigid_80016D80 / Model_DrawEnvMap_8001CE74 (the path Pause_DrawWobbleModel_800829C0 uses); used for item types 3, 4, 5 and the rising coin D_800BF360_risingCoin.
@@ -705,7 +697,7 @@ void Items_DrawEnvModel_800847A8(s32 model, Item *item) {
     Model_ProjectRigid_800161E0(entry, &mtx, verts);
     Model_EnvMapUVsRigid_80016D80(entry);
     *(u8 *)0x1F8003F4 = 2;
-    Model_DrawEnvMap_8001CE74(D_800EC418_gameOt, verts, entry);
+    Model_DrawEnvMap_8001CE74(D_800EC418_gameOt, verts, (BoundModel *)entry);
 }
 
 void Items_ClearCollected_80084894(void) {

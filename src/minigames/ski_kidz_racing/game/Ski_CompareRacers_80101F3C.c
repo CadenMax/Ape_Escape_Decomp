@@ -1,7 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-extern s32 Ski_CompareTime_8011ED9C(u8 *a, u8 *b);
+#include "ski.h"
 
 s16 Ski_CompareRacers_80101F3C(SkiRacer *a, SkiRacer *b) {
     u16 fa;
@@ -11,7 +10,7 @@ s16 Ski_CompareRacers_80101F3C(SkiRacer *a, SkiRacer *b) {
     fb = b->flags;
     if ((fa | fb) & 0x4000) {
         if ((fa & fb) & 0x4000) {
-            return Ski_CompareTime_8011ED9C((u8 *)b->raceTime, (u8 *)a->raceTime);
+            return Ski_CompareTime_8011ED9C((SkiTime *)b->raceTime, (SkiTime *)a->raceTime);
         }
 
         if (fa & 0x4000) {

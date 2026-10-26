@@ -49,12 +49,10 @@ extern s32 D_800E5548_padRepeat;
 extern s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode);
 extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern s32 CardMenu_YesNoInput_80139F20(void);
-extern void CardMenu_DrawMainWindow_80139A54(s32);
 extern s32 CardMenu_DrawBackground_80139A80(void);
 extern u8 *CardMenu_GetDefaultName_8013FD74(void);
 extern u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width);
 extern s32 CardMenu_DrawNameEntryLabels_8013FD80(s16 *shown);
-extern void CardMenu_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY);
 extern s32 CardMenu_DrawIcon_80139484(s32 texture, s32 x, s32 y);
 
 s32 CardMenu_OnRenameWrite_8013B420(void) {

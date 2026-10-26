@@ -15,6 +15,7 @@
 #include "ctx.h"
 #include "zako.h"
 #include "game.h"
+#include "debug.h"
 
 // A ZAKO debug menu item (D_800AF670_zakoMenuItems), 0x24 bytes.
 typedef struct ZakoMenuItem {
@@ -51,12 +52,7 @@ extern char D_800A53E4_strDash[];
 extern char D_800A53E8_strFmtD[];
 extern MATRIX D_800EC3F0_cameraRot;
 
-extern void Zako_Kill_80051EB8(Zako *, s32);
-extern void DebugMenu_BindToggle_8007D29C(void *, void *, s32);
-extern void DebugMenu_BindValue_8007D240(void *, void *, s32);
-extern void DebugMenu_SetCallback_8007D2FC(void *, void *);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
-extern void DebugText_PrintfForced_8008CCDC(void *, ...);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 rcos(s32);
@@ -108,23 +104,23 @@ void Zako_InitDebugMenu_8005880C(void) {
     p = D_800AF670_zakoMenuItems;
     t = D_800E78A4_zakoMask;
     D_800B0184_debugMenuZakoValue = p;
-    DebugMenu_BindToggle_8007D29C(p++, &t[0], 0);
-    DebugMenu_BindValue_8007D240(p++, &t[1], 0);
+    DebugMenu_BindToggle_8007D29C((struct Item *)(p++), &t[0], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[1], 0);
     p++;
-    DebugMenu_BindValue_8007D240(p++, &t[2], 0);
-    DebugMenu_BindValue_8007D240(p++, &t[3], 0);
-    DebugMenu_BindValue_8007D240(p++, &t[7], 0);
-    DebugMenu_BindValue_8007D240(p++, &t[13], 0);
-    DebugMenu_BindValue_8007D240(p, &t[4], 0);
-    DebugMenu_SetCallback_8007D2FC(p++, Zako_DebugSetLife_800587BC);
-    DebugMenu_BindValue_8007D240(p++, &t[10], 0);
-    DebugMenu_BindValue_8007D240(p++, &t[12], 3);
-    DebugMenu_BindValue_8007D240(p++, &t[11], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[2], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[3], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[7], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[13], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)p, &t[4], 0);
+    DebugMenu_SetCallback_8007D2FC((struct Item *)(p++), Zako_DebugSetLife_800587BC);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[10], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[12], 3);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[11], 0);
     p++;
-    DebugMenu_BindValue_8007D240(p++, &t[5], 0);
-    DebugMenu_BindValue_8007D240(p++, &t[6], 0);
-    DebugMenu_BindValue_8007D240(p++, &t[8], 0);
-    DebugMenu_BindValue_8007D240(p, &t[9], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[5], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[6], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[8], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)p, &t[9], 0);
 }
 
 void Zako_DebugDrawAreas_80058974(void) {
@@ -161,19 +157,19 @@ void Zako_DebugDrawAreas_80058974(void) {
         y = i * 10 + 100;
         e = &ent[i];
         DebugText_SetPos_8008C4A0(0x10, y);
-        DebugText_PrintfForced_8008CCDC(D_800A53D8_strFmtBracketD, i);
+        DebugText_PrintfForced_8008CCDC((u8 *)D_800A53D8_strFmtBracketD, i);
         DebugText_SetPos_8008C4A0(0x3C, y);
 
         if (e->spawned == 1) {
-            DebugText_PrintfForced_8008CCDC(D_800A53E0_strO);
+            DebugText_PrintfForced_8008CCDC((u8 *)D_800A53E0_strO);
         } else {
-            DebugText_PrintfForced_8008CCDC(D_800A53E4_strDash);
+            DebugText_PrintfForced_8008CCDC((u8 *)D_800A53E4_strDash);
         }
 
         DebugText_SetPos_8008C4A0(0x4C, y);
-        DebugText_PrintfForced_8008CCDC(D_800A53E8_strFmtD, e->spawnCount);
+        DebugText_PrintfForced_8008CCDC((u8 *)D_800A53E8_strFmtD, e->spawnCount);
         DebugText_SetPos_8008C4A0(0x64, y);
-        DebugText_PrintfForced_8008CCDC(D_800A53E8_strFmtD, e->spawnRadius);
+        DebugText_PrintfForced_8008CCDC((u8 *)D_800A53E8_strFmtD, e->spawnRadius);
         // t and k are overwritten unread; the copies of i are needed for the byte match
         t = i; k = i;
     }

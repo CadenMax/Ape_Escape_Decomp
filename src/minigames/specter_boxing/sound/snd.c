@@ -18,6 +18,7 @@
 // file; no string names it.
 #include "ctx.h"
 #include "sound.h"
+#include "boxing.h"
 
 // A program record (D_80170F40_sndProgram): an 8-byte head, then its tones.
 typedef struct SndProgram {

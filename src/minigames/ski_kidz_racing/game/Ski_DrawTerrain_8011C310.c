@@ -22,7 +22,6 @@ extern MATRIX D_80142C08_viewMatrix;
 extern u16 D_80140530_terrainBlockAvg[32][32];
 extern u8 D_80173E00_cellShapePrimBufs[];
 
-extern s16 Ski_Atan2_8011DD7C(s32, s32);
 extern void AddPrim(u32 *, void *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
@@ -32,7 +31,6 @@ extern void ApplyRotMatrix(SVECTOR *, VECTOR *);
 extern void RotTrans(SVECTOR *, VECTOR *, s32 *);
 extern void Ski_DrawCellShape_8011A454(s32, s32);
 extern void Ski_DrawTerrainLod0_8010A3F8(s16, s16, s16, s16, s16, s16);
-extern void Ski_DrawTerrainLod2_8010AFD4(s32, s32, s32, s32, s32, s32);
 extern void Ski_DrawTerrainLod1_8010BBA8(s16, s16);
 extern void Ski_DrawTerrainLod3_8010BFC0(s16, s16, s16, s16, s16, s16);
 extern void Ski_DrawTerrainLod4_8010C6D0(s16, s16);
@@ -402,7 +400,8 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
                         Ski_DrawTerrainLod1_8010BBA8(x, y);
                         break;
                     case 2:
-                        Ski_DrawTerrainLod2_8010AFD4(x, y, (s16)l - 2, (s16)r - 2, (s16)*up - 2, (s16)*dn - 2);
+                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32, s32, s32, s32, s32))Ski_DrawTerrainLod2_8010AFD4)(x, y, (s16)l - 2, (s16)r - 2, (s16)*up - 2, (s16)*dn - 2);
                         break;
                     case 3:
                         Ski_DrawTerrainLod3_8010BFC0(x, y, l - hh, r - hh, *up - hh, *dn - hh);
@@ -470,7 +469,8 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
                         Ski_DrawTerrainLod1_8010BBA8(x, y);
                         break;
                     case 2:
-                        Ski_DrawTerrainLod2_8010AFD4(x, y, (s16)*up - 2, (s16)*dn - 2, (s16)l - 2, (s16)r - 2);
+                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32, s32, s32, s32, s32))Ski_DrawTerrainLod2_8010AFD4)(x, y, (s16)*up - 2, (s16)*dn - 2, (s16)l - 2, (s16)r - 2);
                         break;
                     case 3:
                         Ski_DrawTerrainLod3_8010BFC0(x, y, *up - hh, *dn - hh, l - hh, r - hh);
@@ -539,7 +539,8 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
                         Ski_DrawTerrainLod1_8010BBA8(x, y);
                         break;
                     case 2:
-                        Ski_DrawTerrainLod2_8010AFD4(x, y, (s16)l - 2, (s16)r - 2, (s16)*up - 2, (s16)*dn - 2);
+                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32, s32, s32, s32, s32))Ski_DrawTerrainLod2_8010AFD4)(x, y, (s16)l - 2, (s16)r - 2, (s16)*up - 2, (s16)*dn - 2);
                         break;
                     case 3:
                         Ski_DrawTerrainLod3_8010BFC0(x, y, l - hh, r - hh, *up - hh, *dn - hh);
@@ -607,7 +608,8 @@ void Ski_DrawTerrain_8011C310(s32 arg0, s16 view) {
                         Ski_DrawTerrainLod1_8010BBA8(x, y);
                         break;
                     case 2:
-                        Ski_DrawTerrainLod2_8010AFD4(x, y, (s16)*up - 2, (s16)*dn - 2, (s16)l - 2, (s16)r - 2);
+                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32, s32, s32, s32, s32))Ski_DrawTerrainLod2_8010AFD4)(x, y, (s16)*up - 2, (s16)*dn - 2, (s16)l - 2, (s16)r - 2);
                         break;
                     case 3:
                         Ski_DrawTerrainLod3_8010BFC0(x, y, *up - hh, *dn - hh, l - hh, r - hh);

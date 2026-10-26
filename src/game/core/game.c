@@ -16,6 +16,7 @@
 #include "player.h"
 #include "sound.h"
 #include "camera.h"
+#include "card.h"
 
 // The queued buffer flip D_800B9880_vsyncFlip that the vsync callback applies.
 typedef struct FlipQueue {
@@ -67,12 +68,8 @@ extern void DrawSyncCallback(void *);
 extern void VSyncCallback(void *);
 extern s32 Cd_LoadFileTable_80011CF8(void);
 extern s32 Sound_ResetVolume_80086500(s32);
-extern s32 Sound_SetStereo_80087D3C(s32);
 extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
 extern s32 Save_NewGame_80095A40(void);
-extern void Pad_ReadSticks_8001300C(void);
-extern void Snd_Tick_8009BB70(void);
-extern s32 Sound_ClearFrameSE_80088650(void);
 extern int VSync(int a0);
 extern void SetGeomOffset(s32, s32);
 extern void SetDefDrawEnv(void *, s32, s32, s32, s32);
@@ -99,11 +96,9 @@ extern s32 Load_StartsAtFirstFile_800115F4(s16, s16);
 extern s32 Load_ReadCurrent_80011208(void);
 extern int Transition_StageClearInit_8009551C(void);
 extern s32 Transition_LeaveStageInit_8009554C(void);
-extern s32 Cd_PlayXA_80011F6C(s32 track);
 extern void Transition_LeaveStageEndInit_80095668(void);
 extern void func_8013EA24(void);
 extern s32 Room_CheckTriggerZones_80010D80(s32);
-extern s32 Load_RoomStartSector_80010D04(s32);
 extern void Transition_SwapAndWipe_8007A1AC(void);
 extern int Transition_ArrivalUpdate_80095020(void);
 extern s32 Transition_StageStartUpdate_80095110(void);
@@ -169,7 +164,8 @@ s32 Game_ResetNewGame_8005CE24(void) {
     ctx->unk8104 = 2;
     ctx->vibration = 1;
     Sound_ResetVolume_80086500(1);
-    Sound_SetStereo_80087D3C(ctx->stereo);
+    // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+    ((s32 (*)(s32))Sound_SetStereo_80087D3C)(ctx->stereo);
     Gadget_SetupOnRoomEnter_8007B1CC();
     Save_NewGame_80095A40();
     return 0;
@@ -551,7 +547,8 @@ s32 Game_UpdateExit_8005D8C0(void) {
                 D_800E3950_cd.exitPending = 0;
                 D_800E3950_cd.exitZone = r;
 
-                if (D_800E3950_cd.seekSector == Load_RoomStartSector_80010D04(r >> 8))
+                // Called through a cast where the bytes need it: it reads an s32 return value.
+                if (D_800E3950_cd.seekSector == ((s32 (*)(s32))Load_RoomStartSector_80010D04)(r >> 8))
                     Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
                 else
                     Game_Transition_8005D130(flags | 4, r >> 8, r & 0xFF);
@@ -580,7 +577,8 @@ s32 Game_UpdateExit_8005D8C0(void) {
 
         if (D_800E3950_cd.pos == D_800E3950_cd.seekPos) {
             D_800E3950_cd.loadPhase = 0;
-            D_800E3950_cd.seekSector = Load_RoomStartSector_80010D04(r >> 8);
+            // Called through a cast where the bytes need it: it reads an s32 return value.
+            D_800E3950_cd.seekSector = ((s32 (*)(s32))Load_RoomStartSector_80010D04)(r >> 8);
             Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
         } else {
             D_800E3950_cd.exitPending = 0;
@@ -747,12 +745,12 @@ void Gfx_WaitFlip_8005DEBC(void) {
     DrawSync(0);
 }
 
-void Gfx_QueueFlip_8005DF10(s32 drawEnv, s32 dispEnv, s32 ot, s32 ot2) {
+void Gfx_QueueFlip_8005DF10(void *drawEnv, void *dispEnv, void *ot, void *ot2) {
     Gfx_WaitFlip_8005DEBC();
-    D_800B9880_vsyncFlip.drawEnv = drawEnv;
-    D_800B9880_vsyncFlip.dispEnv = dispEnv;
-    D_800B9880_vsyncFlip.ot = ot;
-    D_800B9880_vsyncFlip.ot2 = ot2;
+    D_800B9880_vsyncFlip.drawEnv = (s32)drawEnv;
+    D_800B9880_vsyncFlip.dispEnv = (s32)dispEnv;
+    D_800B9880_vsyncFlip.ot = (s32)ot;
+    D_800B9880_vsyncFlip.ot2 = (s32)ot2;
     D_800B9880_vsyncFlip.pending = 1;
 }
 

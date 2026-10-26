@@ -11,6 +11,9 @@
 #include "rccar.h"
 #include "collision.h"
 #include "sound.h"
+#include "effect.h"
+#include "matrix.h"
+#include "roommodel.h"
 
 // A 4 x s16 vector (an effect / shot position on the stack).
 typedef struct Vec8 {
@@ -43,25 +46,12 @@ extern s8 D_800EC392_heldGadget;
 
 extern s32 Gadget_CanUse_8007CAA8(s32);
 void RCCar_Remove_8009954C(void);
-extern void Collision_Set_80071EA4(s32, void *, void *);
-extern void Collision_Remove_80072078(void *);
-extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
-extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern s32 Room_AreaAt_80079858(s32, s32, s32);
-extern void Effect_SpawnZigzag_80070BD0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 PlayerShot_Fire_80085700(void *pos, void *dir, s32 kind);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void memset(void *, s32, s32);
-extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
-extern void Model_RainbowColours_8001D4C8(s32 *, s32);
-extern void Model_DrawRainbow_8001D550(u32 *, s32 *, GadgetModel *);
-extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 extern void RCCar_DrawSignal_8006D0A4(void);
-extern void RCCar_SetSignalOrigin_8006D01C(MATRIX *);
 
 void RCCar_Spawn_80099440(s32 x, s32 y, s32 z) {
     RCCar *p;
@@ -88,7 +78,7 @@ void RCCar_Spawn_80099440(s32 x, s32 y, s32 z) {
         p->radius = 0x40;
         p->height = 0x40;
         p->contact = 0;
-        Collision_Set_80071EA4(2, &p->posX, p);
+        Collision_Set_80071EA4(2, (CollisionShape *)&p->posX, (CollisionOwner *)p);
         p->spawnTimer = 0xA;
     }
 }
@@ -96,7 +86,7 @@ void RCCar_Spawn_80099440(s32 x, s32 y, s32 z) {
 void RCCar_Remove_8009954C(void) {
     if (D_800F5AE0_rcCar.active != 0) {
         D_800F5AE0_rcCar.active = 0;
-        Collision_Remove_80072078(&D_800F5AE0_rcCar.posX);
+        Collision_Remove_80072078((CollisionShape *)&D_800F5AE0_rcCar.posX);
     }
 }
 
@@ -142,6 +132,7 @@ void RCCar_Update_80099588(void) {
         return;
     }
 
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     y = Ground_GetHeight_80043420(D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ);
     if (D_800F5AE0_rcCar.posY >= y) {
         scr = (GroundHitScratch *)0x1F8003F0;
@@ -173,7 +164,7 @@ void RCCar_Update_80099588(void) {
                 vz = 0;
             } else {
                 if (D_800E53E0_pad.rightMag != 0) {
-                    Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.rightWorld, &D_800F5B40_rcCarDir, 0x155);
+                    Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.rightWorld, (SVECTOR *)&D_800F5B40_rcCarDir, 0x155);
                 }
 
                 vx = D_800F5AE0_rcCar.dir.vx * D_800E53E0_pad.rightMag / 12288;
@@ -205,7 +196,7 @@ void RCCar_Update_80099588(void) {
                 p->dir = D_800F5AE0_rcCar.dir;
                 p->attack = 0x22;
                 p->flags = 0x201;
-                Collision_Set_80071EA4(6, p, &D_800F5AE0_rcCar);
+                Collision_Set_80071EA4(6, p, (CollisionOwner *)&D_800F5AE0_rcCar);
             }
         }
     } else {
@@ -289,7 +280,7 @@ void RCCar_Draw_80099BC0(void) {
         return;
     }
 
-    Matrix_FromDirYAxis_80014AA4(&p->dir, &p->yAxis, &m, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&p->dir, (s32 *)&p->yAxis, &m, 0);
     m.t[0] = p->posX;
     m.t[1] = p->posY;
     m.t[2] = p->posZ;
@@ -308,11 +299,11 @@ void RCCar_Draw_80099BC0(void) {
         s32 k = o->model->vertCount;
         // do{}while(0) nests are global-alloc priority dials (w > p > o)
         do {
-            Model_RainbowColours_8001D4C8(w, k);
-            Model_DrawRainbow_8001D550(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, w, o);
+            Model_RainbowColours_8001D4C8((struct RainbowVert *)w, k);
+            Model_DrawRainbow_8001D550(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (struct ProjVertS16 *)w, (struct RainbowModel *)o);
         } while (0);
     } else {
-        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, w, o);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, w, (BoundModel *)o);
     }
 
     if (D_800EC392_heldGadget != 7) {
@@ -328,7 +319,7 @@ void RCCar_DrawRemote_80099D24(void) {
     Model_ProjectRigid_800161E0(&D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget],
                   &D_800E9D20_boneMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].model->bone],
                   D_800E7DC0_projVerts);
-    RCCar_SetSignalOrigin_8006D01C(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].model->bone]);
+    RCCar_SetSignalOrigin_8006D01C((struct TransMatrixHalves *)(&D_800F47F0_poseMats[D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget].model->bone]));
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts,
-                  &D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget]);
+                  (BoundModel *)&D_800EC120_gadgetModels[D_800EC2A0_player.heldGadget]);
 }

@@ -119,7 +119,9 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       version with any camp's flags: 2.95.2
                                       (native) or psyq4.1/4.3/4.4/4.6 (the
                                       original CC1PSX.EXE via win32emu)
-  check-c [--all-images]              reject new explicit asm/register bindings and stale func_ names
+  check-c [--all-images]              reject new explicit asm/register bindings, stale func_
+                                      names, and function declarations that differ from
+                                      the definition in the same image
   units                               build.sh's compile list, `<key> <source>
                                       <dir>`; a file whose functions need
                                       different configs is compiled in parts,
@@ -1758,6 +1760,128 @@ def stale_func_refs(keys):
     return out
 
 
+# Every declaration of a function must match its definition. Addresses and names are unique only per
+# image, so a declaration is compared with the definition in the image of the file it is compiled
+# into (a BNS module also with the main EXE's, which it calls into); a header's declaration is checked
+# in every file that includes it. Types are compared as C sees them (typedefs resolved, so s32 and int
+# are the same), from clang's AST of each file. A call with no prototype in scope is a missing
+# declaration. An unprototyped K&R declaration `T f();` is allowed only with a comment on its line or
+# the line above saying why; a call that needs a different call type casts the function at the call.
+_PROTO_ID = re.compile(r"(?<!struct )(?<!union )(?<!enum )\b[A-Za-z_]\w*")
+_IMPLICIT_RE = re.compile(r"^(.*?):(\d+):\d+: (?:warning|error): (?:implicit declaration of function|"
+                          r"call to undeclared function) '(\w+)'", re.M)
+
+
+def _proto_canon(t, tdefs, depth=0):
+    def sub(m):
+        u = tdefs.get(m.group(0))
+        if u is None or depth > 20 or "unnamed" in u or "anonymous" in u:
+            return m.group(0)
+        u = _proto_canon(u, tdefs, depth + 1)
+        return f"({u})" if "(" in u else u
+    return re.sub(r"\s+", " ", _PROTO_ID.sub(sub, t)).strip()
+
+
+def _proto_decls(f):
+    """(file, [(name, decl file, line, canonical type, written type, has body, storage/inline flag, implicit)])
+    for every function declaration in one C file's translation unit, headers included."""
+    r = subprocess.run(["clang", "-target", "mipsel-unknown-none-elf", "-std=gnu89", "-fsyntax-only",
+                        "-Wno-everything", "-Wimplicit-function-declaration", "-ferror-limit=0", "-nostdinc",
+                        "-I", str(ROOT / "include"), "-I", str(f.parent), "-Xclang", "-ast-dump=json", str(f)],
+                       capture_output=True, text=True)
+    try:
+        ast = json.loads(r.stdout)
+    except ValueError:
+        return f, None
+    # the JSON dump writes a location's file and line only when they change, in document order
+    cur = {"file": str(f), "line": 0}
+    tdefs, out = {}, []
+
+    def note(loc):
+        for k in ("spellingLoc", "expansionLoc"):
+            if k in loc:
+                note(loc[k])
+        cur.update({k: loc[k] for k in ("file", "line") if k in loc})
+
+    def walk(n):
+        if isinstance(n, list):
+            for x in n:
+                walk(x)
+            return
+        if not isinstance(n, dict):
+            return
+        here = None
+        if "loc" in n:
+            note(n["loc"])
+            here = (cur["file"], cur["line"])
+        for k in ("begin", "end"):
+            if k in n.get("range", {}):
+                note(n["range"][k])
+        kind = n.get("kind")
+        ty = n.get("type", {}).get("qualType", "")
+        if kind == "TypedefDecl" and "name" in n:
+            tdefs[n["name"]] = ty
+        elif kind == "FunctionDecl" and here:
+            body = any(isinstance(x, dict) and x.get("kind") == "CompoundStmt" for x in n.get("inner", ()))
+            local = n.get("storageClass") == "static" or bool(n.get("inline"))
+            out.append((n["name"], here[0], here[1], _proto_canon(ty, tdefs), ty, body, local, False))
+        for k, v in n.items():
+            if k not in ("loc", "range", "type", "referencedDecl", "decl") and isinstance(v, (dict, list)):
+                walk(v)
+    walk(ast.get("inner", []))
+    for m in _IMPLICIT_RE.finditer(r.stderr):
+        out.append((m.group(3), str((f.parent / m.group(1)).resolve()), int(m.group(2)), "", "int ()",
+                    False, False, True))
+    return f, out
+
+
+def prototype_mismatches(keys):
+    """(path, line, message) for every declaration of a function, in the images `keys`, whose type differs
+    from the function's definition in the same image, every call with no prototype in scope, and every
+    uncommented K&R `()` declaration. Frozen legacy units (tools/legacy_asm.json) are left alone."""
+    import concurrent.futures
+    legacy = set(json.loads((ROOT / "tools" / "legacy_asm.json").read_text()))
+    dirs = {k: ROOT / image_by_key(k)["src"] for k in dump_keys()}
+    want = set(keys) | ({"main"} if any(k.startswith("bns.") for k in keys) else set())
+    files = [p for k in want for p in sorted(dirs[k].rglob("*.c")) if dirs[k].is_dir()]
+    image_of = {p: next(k for k in want if dirs[k] in p.parents) for p in files}
+    with concurrent.futures.ProcessPoolExecutor() as ex:
+        scans = dict(ex.map(_proto_decls, files, chunksize=8))
+    failed = [p for p, s in scans.items() if s is None]
+    if failed:
+        sys.exit(f"check-c: clang could not parse {len(failed)} files, e.g. {failed[0].relative_to(ROOT)}")
+    defs = {k: {} for k in want}
+    for p, decls in scans.items():
+        for name, df, line, canon, ty, body, local, _ in decls:
+            if body and not local:
+                defs[image_of[p]][name] = (canon, ty, Path(df).relative_to(ROOT), line)
+    out, seen = [], set()
+    text = {}
+    for p, decls in scans.items():
+        k = image_of[p]
+        if k not in keys:
+            continue
+        for name, df, line, canon, ty, body, local, implicit in decls:
+            d = defs[k].get(name) or (defs["main"].get(name) if k.startswith("bns.") else None)
+            if body or d is None or (df, line, name, k) in seen:
+                continue
+            seen.add((df, line, name, k))
+            rel = str(Path(df).relative_to(ROOT))
+            if rel in legacy or str(p.relative_to(ROOT)) in legacy:
+                continue
+            where = f"{d[2]}:{d[3]}"
+            if implicit:
+                out.append((rel, line, f"calls {name} with no prototype in scope (defined at {where})"))
+            elif ty.endswith("()") and not ty.endswith("(void)"):
+                lines = text.setdefault(df, Path(df).read_text(errors="replace").split("\n"))
+                if not any("//" in lines[i] for i in (line - 2, line - 1) if 0 <= i < len(lines)):
+                    out.append((rel, line, f"declares {name} without a prototype ({ty}) and no comment "
+                                           f"saying why; defined as {d[1]} at {where}"))
+            elif canon != d[0]:
+                out.append((rel, line, f"declares {name} as {ty}; defined as {d[1]} at {where}"))
+    return sorted(set(out))
+
+
 def cmd_check_c(args):
     paths = sorted((ROOT / "src").rglob("*.c")) if args.all_images else src_files()
     counts = check_c_sources(paths)
@@ -1769,6 +1893,12 @@ def cmd_check_c(args):
     if stale:
         sys.exit(f"check-c: {len(stale)} references by an old func_ address name (see above)")
     print("check-c: no references by an old func_ address name to a named function")
+    bad = prototype_mismatches(dump_keys() if args.all_images else [IMAGE_KEY])
+    for rel, ln, msg in bad:
+        print(f"check-c: {rel}:{ln}: {msg}", file=sys.stderr)
+    if bad:
+        sys.exit(f"check-c: {len(bad)} function declarations or calls that do not match the definition (see above)")
+    print("check-c: every function declaration matches its definition")
 
 
 def cmd_gen_link(args):

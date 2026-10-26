@@ -9,11 +9,9 @@ extern char D_80100090_ponponTimName[];
 extern char D_8010009C_leftTimName[];
 extern char D_801000A8_rightTimName[];
 
-extern s32 Banana_LoadTimFile_80101B8C(char *name, s16 px, s16 py, s16 cx, s16 cy, RECT *out);
 extern void Banana_DancerReset_801026C0(BananaDancer *);
 extern void SetSemiTrans(void *, s32);
 extern void SetShadeTex(void *, s32);
-extern void Banana_DancerUpdatePrims_80102798(BananaDancer *, s32);
 
 #define SETUV(p, u, v, w, h) \
     (p)->u0 = (u);           \

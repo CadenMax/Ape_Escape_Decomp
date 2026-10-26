@@ -1,7 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
 
-extern s16 Zako_MoveGetGround_800527AC(void);
 extern s32 Zako_KnockbackBounce_800526A8(Zako *, s16);
 extern s16 rcos(s16);
 extern s16 rsin(s16);
@@ -11,7 +10,8 @@ s32 Zako_UpdateLeap_800572EC(Zako *e) {
     s16 angle;
 
     e->velY += 7;
-    ret = Zako_KnockbackBounce_800526A8(e, Zako_MoveGetGround_800527AC());
+    // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
+    ret = Zako_KnockbackBounce_800526A8(e, ((short (*)(void))Zako_MoveGetGround_800527AC)());
 
     if ((e->flags.w >> 5) & 1) {
         e->posX += e->velX;

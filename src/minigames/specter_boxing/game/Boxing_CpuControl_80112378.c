@@ -1,13 +1,12 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
 extern int abs(int);
 
 extern Boxer D_80146380_boxers[];
 extern s16 D_8012E354_sinTable[];
 
-extern s32 Boxing_Atan2_80110B90(s16, s16);
-extern s16 Boxing_Rand_80111D38(void);
 extern s32 Boxing_Hypot_80111B30(s32, s32);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 
@@ -49,7 +48,8 @@ void Boxing_CpuControl_80112378(Boxer *o) {
     ang = (s16 (*)[2])o->stick;
 
     if (o->downTimer != 0) {
-        r = Boxing_Atan2_80110B90(ang[0][0], ang[0][1]);
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+        r = ((s32 (*)(s16, s16))Boxing_Atan2_80110B90)(ang[0][0], ang[0][1]);
         r = (r >> 2) + ((cfg->downSpinBase + (s16)(cfg->downSpinRandMask & Boxing_Rand_80111D38())) * 6) / 5;
         ang[0][0] = D_8012E354_sinTable[r & 0x3FF] >> 4;
         ang[0][1] = D_8012E354_sinTable[(r + 0x100) & 0x3FF] >> 4;

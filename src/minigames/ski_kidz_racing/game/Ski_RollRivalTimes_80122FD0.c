@@ -13,8 +13,6 @@ extern SkiTime D_80179D68_fastestLapTimes[];
 extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179C48_timeFlash[];
 extern s16 D_80179D58_gridOrder[];
-extern s32 Ski_Rand_8011EF80(void);
-extern s16 Ski_CompareTime_8011ED9C(SkiTime *a, SkiTime *b);
 
 void Ski_RollRivalTimes_80122FD0(void) {
     s16 i;
@@ -42,7 +40,8 @@ void Ski_RollRivalTimes_80122FD0(void) {
         } else {
             p = &D_80179BB8_racerTimes[i];
             *p = D_80139AC0_rivalTimes[D_8014043A_course][tbl[i]];
-            r = Ski_Rand_8011EF80();
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+            r = ((s32 (*)(void))Ski_Rand_8011EF80)();
             r2 = Ski_Rand_8011EF80();
             r &= 0xFFF;
             r += r2 & 0xFFF;

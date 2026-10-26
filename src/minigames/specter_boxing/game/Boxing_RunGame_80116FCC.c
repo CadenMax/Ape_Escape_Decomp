@@ -24,12 +24,10 @@ extern s16 D_80135D00_frameCount;
 extern void (*D_80135E18_frameFunc)(void);
 extern u16 D_8012ED68_vsRetryMenu[];
 extern u16 D_8012ED5C_trainingRetryMenu[];
-extern void Boxing_LoadFile_801112FC(char *, u8 *);
 extern void bcopy(u8 *, u8 *, s32);
 extern void Boxing_ClearScreen_801119F4(void);
 extern void SetDispMask(s32);
 extern void Boxing_SeedRand_80111D28(void);
-extern s16 Boxing_Rand_80111D38(void);
 extern void Boxing_ResetCamera_80110324(void);
 extern void Boxing_InitBoxers_801053FC(void);
 extern void Boxing_InitTrainingHud_8010E0B4(void);
@@ -39,10 +37,7 @@ extern void Boxing_EmptyStub_80104D00(void);
 extern void Boxing_HideBanner_801049F8(void);
 extern void Boxing_InitCrowdNoise_80110490(void);
 extern void ClearOTag(u32 *, s32);
-extern s16 Boxing_RunMatch_801158F8(s16);
 extern s16 Boxing_RunTraining_80116D74(void);
-extern s32 Boxing_FightFrame_8011493C(void);
-extern s16 Boxing_RunDemo_80116B00(s16);
 extern void Boxing_StopCrowdNoise_801104EC(void);
 extern void DrawSync(s32);
 extern void VSync(s32);
@@ -140,10 +135,12 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
 
     switch (arg & 0x3800) {
     default:
-        ret = Boxing_RunMatch_801158F8(arg);
+        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
+        ret = ((s16 (*)(s16))Boxing_RunMatch_801158F8)(arg);
         break;
     case 0x1000:
-        if (Boxing_RunMatch_801158F8(arg) != 0) {
+        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
+        if (((s16 (*)(s16))Boxing_RunMatch_801158F8)(arg) != 0) {
             ret = -1;
             break;
         }
@@ -178,7 +175,8 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
         break;
     case 0x2000:
     case 0x3000:
-        ret = Boxing_RunDemo_80116B00(arg);
+        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
+        ret = ((s16 (*)(s16))Boxing_RunDemo_80116B00)(arg);
         break;
     }
 

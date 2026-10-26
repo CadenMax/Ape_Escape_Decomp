@@ -14,6 +14,7 @@
 #include "libgpu.h"
 #include "cd.h"
 #include "sound.h"
+#include "roommodel.h"
 
 typedef struct {
     u32 unk0;
@@ -48,7 +49,6 @@ extern PsxDrawEnv D_800EC420_gameDb;
 extern Bytes8 D_80136B48_boxingClearRect;
 
 extern s32 VSync(s32);
-extern void Load_StartList_80011194(void *);
 extern void SetDispMask(s32);
 extern void ResetGraph(s32);
 extern void SetGraphDebug(s32);
@@ -63,7 +63,6 @@ extern void SetDefDrawEnv(PsxDrawEnv *, s32, s32, s32, s32);
 extern void SetDefDispEnv(PsxDispEnv *, s32, s32, s32, s32);
 extern void DrawOTag(void *);
 extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
-extern void Tim_LoadList_80068D70(void *);
 extern s32 Minigame_Run_80011A2C(s32);
 extern void D_80136B70_checkSectors(void);
 extern void Cd_Flush_80012964(s32);
@@ -88,7 +87,7 @@ s32 Boot_Main_80136000(void) {
     r = D_80136B40_clearRect; // dead: all four fields are overwritten before the first ClearImage
     VSync(0);
     t = VSync(-1);
-    Load_StartList_80011194(D_80136B50_bootLoadList);
+    Load_StartList_80011194((LoadEntry *)D_80136B50_bootLoadList);
 
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();

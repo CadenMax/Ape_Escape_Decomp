@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libpad.h"
 
 extern s32 (*D_80118C14_padFuncPort2Info)(void);
 extern void _padSetMainMode(s32, u8, u8);

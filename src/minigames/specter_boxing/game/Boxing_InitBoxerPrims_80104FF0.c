@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "libgpu.h"
+#include "boxing.h"
 
 typedef struct UV {
     u8 u;
@@ -24,7 +25,7 @@ extern TexUV D_80135F00_lowHealthEffectTexUv;
 extern void SetDrawMode(BoxerDrMode *, s32, s32, s32, s32);
 
 // also sets flags to 0x80 and health/maxHealth to 0x4000, and zeroes hitsTaken, gloveGapLevel/Sum, knockdowns, anim, animFrame and altHeadIndex
-void Boxing_InitBoxerPrims_80104FF0(Boxer *obj) {
+void Boxing_InitBoxerPrims_80104FF0(Boxer *obj, s32 unusedArg) {
     s16 i;
     s16 j;
     TexUV *t;

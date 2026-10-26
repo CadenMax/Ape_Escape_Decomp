@@ -22,6 +22,8 @@
 #include "pad.h"
 #include "monkey.h"
 #include "sound.h"
+#include "mem.h"
+#include "roommodel.h"
 
 // The plain TILE, POLY_F4, SPRT and SPRT_8 primitives and the draw-mode primitive (DR_TPAGE) are libgpu.h's;
 // the packets below keep the game's own views (a draw-mode word in front, colours or coordinates as words).
@@ -176,26 +178,19 @@ void Room_DrawFadeTextures_8005EAE0(s32 n);
 void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
 void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame);
 void Hud_DrawFreezeGauge_8005FFF4(s32 t);
-extern s32 Cutscene_IsActive_8009B880(void);
 extern s32 Stage_IsTimed_80097758(void);
-extern s32 StageClock_GetFreeze_8005DD64(void);
 extern void Hud_DrawGadgets_800816F8(void);
 extern s32 Hud_DrawLivesPanel_80095770(void);
 extern void Hud_DrawButtonHints_80046BE4(void);
 extern s32 Hud_DrawMonkeyPanel_8009537C(void);
 extern s32 Hud_DrawChipCounter_80095A04(void);
 extern void BuzzAttack_DrawMinimap_8013D424(s32);
-extern u16 *Mem_Smalloc_8008C17C(s32 size);
-extern void Mem_Sfree_8008C144(u16 *ptr);
 extern void StoreImage(RECT *rect, u16 *buf);
 extern void LoadImage(RECT *rect, u16 *buf);
 extern void DrawSync(s32 arg0);
 extern void SetDrawMove(void *, RECT *, s32, s32);
 extern void memset(void *, s32, s32);
-extern void Model_DrawScreen_800207D4(void *, SVECTOR *, SVECTOR *, VECTOR *);
 extern void SetUnreadGlobal_80082310(s32);
-extern void Font_DrawString_8008231C(char *, s32, s32, s32);
-extern s32 Font_StringWidth_800822C4(char *);
 
 // Link primitive p in front of OT entry ot (include/tag24.h); the M variants take the OT entry, or both, as a
 // memory operand, which is what the original code of each site reproduces under.
@@ -289,7 +284,8 @@ void Hud_Draw_8005E120(void) {
         if (Stage_IsTimed_80097758() != 0) {
             Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410_game.stageClock);
             Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410_game.stageClock);
-            r = StageClock_GetFreeze_8005DD64();
+            // Called through a cast where the bytes need it: it reads the short return value as s32.
+            r = ((s32 (*)(void))StageClock_GetFreeze_8005DD64)();
             if (r != 0) {
                 Hud_DrawFreezeGauge_8005FFF4(r);
             }
@@ -487,8 +483,8 @@ void Room_BuildFadeTextures_8005E81C(RECT *rect, s32 idx, RoomColour col) {
     s32 cb;
 
     dstRect = D_800A5AE0_fadeTexDstRect;
-    src = Mem_Smalloc_8008C17C(0x1000);
-    dst = Mem_Smalloc_8008C17C(0x1000);
+    src = (u16 *)Mem_Smalloc_8008C17C(0x1000);
+    dst = (u16 *)Mem_Smalloc_8008C17C(0x1000);
     StoreImage(rect, src);
     cr = col.r;
     cg = col.g;
@@ -1065,7 +1061,7 @@ s32 Hud_DrawChipCount_8005FDA0(void) {
     rot.vy = D_800EC410_game.frame << 5;
     sp18 = rot;
     scale = D_800A5AF0_itemCountModelScale;
-    Model_DrawScreen_800207D4(D_800F4DE0_itemModel15, &pos, &sp18, &scale);
+    Model_DrawScreen_800207D4((struct GadgetModel *)D_800F4DE0_itemModel15, &pos, &sp18, &scale);
     D_800F4E70_hudPanels.chipTimer = timer;
     return 0;
 }
@@ -1134,7 +1130,7 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     c.vy = D_800EC410_game.frame << 6;
     b = c;
     d = D_800A5B08_freezeGaugeModelScale;
-    Model_DrawScreen_800207D4(D_800F4DE0_itemModel15, &a, &b, &d);
+    Model_DrawScreen_800207D4((struct GadgetModel *)D_800F4DE0_itemModel15, &a, &b, &d);
 }
 
 // ---- Radar monkey info ---------------------------------------------------
@@ -1237,8 +1233,8 @@ void Radar_DrawMonkeyInfo_80060468(Monkey *a) {
 
     SetUnreadGlobal_80082310(0);
     r = &D_800B4DB0_monParams[a->id];
-    Font_DrawString_8008231C(D_800B02F4_strLive, 0x38, 0x18, 2);
-    Font_DrawString_8008231C(r->radarName, 0x20, 0x30, 2);
+    Font_DrawString_8008231C((u8 *)D_800B02F4_strLive, 0x38, 0x18, 2);
+    Font_DrawString_8008231C((u8 *)r->radarName, 0x20, 0x30, 2);
     n = r->radarStats / 1000;
     d = (s16)(n % 10);
     s = D_800B0314_strMonkeyLevel;
@@ -1252,11 +1248,11 @@ void Radar_DrawMonkeyInfo_80060468(Monkey *a) {
         s[-1] = d + 0x74;
     }
 
-    Font_DrawString_8008231C(D_800B0314_strMonkeyLevel, 0xC4 - Font_StringWidth_800822C4(D_800B0314_strMonkeyLevel), 0x40, 2);
-    Font_DrawString_8008231C(D_800B02FC_strSpeed, 0xE0, 0x20, 2);
-    Font_DrawString_8008231C(D_800B0304_strAttack, 0xE0, 0x30, 2);
-    Font_DrawString_8008231C(D_800B030C_strAlert, 0xE0, 0x40, 2);
-    Font_DrawString_8008231C(r->radarText, (0x180 - Font_StringWidth_800822C4(r->radarText)) / 2, 0xC8, 2);
+    Font_DrawString_8008231C((u8 *)D_800B0314_strMonkeyLevel, 0xC4 - Font_StringWidth_800822C4((u8 *)D_800B0314_strMonkeyLevel), 0x40, 2);
+    Font_DrawString_8008231C((u8 *)D_800B02FC_strSpeed, 0xE0, 0x20, 2);
+    Font_DrawString_8008231C((u8 *)D_800B0304_strAttack, 0xE0, 0x30, 2);
+    Font_DrawString_8008231C((u8 *)D_800B030C_strAlert, 0xE0, 0x40, 2);
+    Font_DrawString_8008231C((u8 *)r->radarText, (0x180 - Font_StringWidth_800822C4((u8 *)r->radarText)) / 2, 0xC8, 2);
 
     p = D_800EC410_game.prim;
     ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[4096];
@@ -1278,7 +1274,7 @@ void Radar_DrawMonkeyInfo_80060468(Monkey *a) {
     t = v / 10;
     Radar_DrawStatPips_80060244(1, t - h * 10);
     Radar_DrawStatPips_80060244(2, v - t * 10);
-    Radar_DrawFrame_80060354(0x1C, 0x14, Font_StringWidth_800822C4(D_800B02F4_strLive) + 0x20, 0x18);
+    Radar_DrawFrame_80060354(0x1C, 0x14, Font_StringWidth_800822C4((u8 *)D_800B02F4_strLive) + 0x20, 0x18);
     Radar_DrawFrame_80060354(0x1C, 0x2C, 0xB0, 0x28);
     Radar_DrawFrame_80060354(0xDC, 0x1C, 0x80, 0x38);
     Radar_DrawFrame_80060354(0x1C, 0xC4, 0x140, 0x18);

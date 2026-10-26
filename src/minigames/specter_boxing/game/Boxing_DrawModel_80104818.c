@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "gte_extra.h"
+#include "boxing.h"
 
 // rtps, then the previous vertex's SZ3 (+ bias)
 // stored as a u16 if it is in 0..0xFFB, else 0 (the large case loads 0x0FFC0000, low half 0) -- hand-written with $t4/$t5 scratch
@@ -24,7 +25,7 @@
         : "r"( r0 ), "r"( r1 )                                \
         : "$12", "$13", "memory" )
 
-typedef struct {
+typedef struct Mdl {
     u16 vertCount;                      // vertex count: the rtps loop runs this many times
     u16 unk2;
     s32 unk4;
@@ -35,9 +36,8 @@ extern void SetGeomScreen(s32);
 extern void SetGeomOffset(s32, s32);
 extern void SetRotMatrix(void *);
 extern void SetTransMatrix(void *);
-extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
 
-void Boxing_DrawModel_80104818(Mdl *m, void *mat, s32 ot, s32 depthBias) {
+void Boxing_DrawModel_80104818(Mdl *m, void *mat, u32 *ot, s32 depthBias) {
     s32 buf[0x200];
     SVECTOR *v;
     s32 *out;
@@ -68,5 +68,5 @@ void Boxing_DrawModel_80104818(Mdl *m, void *mat, s32 ot, s32 depthBias) {
         v++;
     }
 
-    Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot + 0xFFC);
+    Boxing_DrawModelPrims_80100CC0((u8 *)m, (u8 *)buf, (u8 *)0x1F800000, ot + 0x3FF);
 }

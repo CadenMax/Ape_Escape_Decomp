@@ -36,13 +36,12 @@ extern s32 D_800F4E90_hudPanelFlags;
 extern CdManager D_800E3950_cd;
 
 void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c);
-extern CdlFILE *Cd_FilePos_80012C0C(CdlFILE *pos, s32 file);
 extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 extern void func_801372A8(s32 arg0);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
-u8 Cutscene_IsActive_8009B880(void) {
+s32 Cutscene_IsActive_8009B880(void) {
     return D_800F5B60_cutsceneReq.state;
 }
 

@@ -88,4 +88,58 @@ typedef struct BoxingNameplateGlyph {
     s16 pad6;
 } BoxingNameplateGlyph;
 
+// defined elsewhere; declared here for the prototypes below
+struct Boxer;
+struct Glyph;
+struct Mdl;
+struct SndBankHdr;
+struct Vec;
+
+extern void Boxing_DrawModelPrims_80100CC0(u8 *base, u8 *sxy, u8 *zt, u32 *ot);
+extern void Boxing_DrawBoxer_80101620(struct Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, u16 useAltHead);
+extern void Boxing_DrawSpriteList_80101D1C(s16 *rec);
+extern void Boxing_DrawSprite_80101F00(u32 *ot, s16 x, s16 y, s16 idx);
+extern void Boxing_DrawText_80102150(u16 *s, s32 ot, struct Glyph *g, s16 uv, s16 clut, s16 tpage);
+extern void Boxing_TextRect_80102540(u16 *s, RECT *out, struct Glyph *g);
+extern void Boxing_DrawConfetti_80104434(void *mat, u32 *ot);
+extern void Boxing_DrawModel_80104818(struct Mdl *m, void *mat, u32 *ot, s32 depthBias);
+extern void Boxing_ShowBanner_80104A04(s16 idx, s16 val);
+extern void Boxing_PrintText_80104BA4(void *msg);
+extern void Boxing_PrintBoxerName_80104BE4(s16 x, s16 y, s16 id);
+extern void Boxing_GetTextRect_80104CB4(u16 *text, RECT *out);
+extern void Boxing_EmptyStub_80104D08(s32 unused);
+extern void Boxing_ResetBoxerState_80104DC8(struct Boxer *o, s32 unused);
+extern void Boxing_InitBoxerPrims_80104FF0(struct Boxer *obj, s32 unusedArg);
+extern void Boxing_UpdateTrainingTarget_8010806C(struct Boxer *e);
+extern void Boxing_StartAnimScript_8010A3CC(struct Boxer *o, u16 *p);
+extern struct Vec Boxing_CrossNormalize_8010A51C(struct Vec *a, struct Vec *b);
+extern void Boxing_DrawParticles_8010C420(s32 unused);
+extern void Boxing_SpawnLightImpactParticles_8010C554(s16 x, s16 y, s16 z, SVECTOR *unused);
+extern void Boxing_InitNumber_8010DC20(BoxingNumber *n, s16 v);
+extern void Boxing_SetGaugeNeedle_8010E9E8(POLY_FT4 *poly, s16 value);
+extern void Boxing_DrawTrainingHud_8010EAFC(s32 unused);
+extern void Boxing_CountTrainingHit_80110650(s16 arg0);
+extern s32 Boxing_LoadTim_801107AC(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy);
+extern s16 Boxing_Atan2_80110B90(s16 x, s16 y);
+extern u8 *Boxing_LoadFile_801112FC(char *name, u8 *dst);
+extern u8 *Boxing_Decompress_801116E0(u8 *src, u8 *dst);
+extern s16 Boxing_Rand_80111D38(void);
+extern void Boxing_ResetCpuTimer_80113174(struct Boxer *o, s32 unused);
+extern s32 Boxing_FightFrame_8011493C(void);
+extern s32 Boxing_ScriptedSplitFrame_80114CA4(void);
+extern s32 Boxing_ResultFrame_80114E44(void);
+extern void Boxing_DrawArrows_80115334(RECT *o, s32 ot, u16 flags);
+extern void Boxing_DrawMenu_801154EC(s32 *m, u16 flags, RECT *r);
+extern s32 Boxing_PauseMenu_80115728(void);
+extern s16 Boxing_RunMatch_801158F8(void);
+extern s16 Boxing_RunDemo_80116B00(void);
+extern void Boxing_SetVibSmallTimer_80117FB8(s32 idx, s16 val);
+extern void Boxing_SetVibLargeTimer_80117FD0(s32 idx, s16 val);
+
+// src/minigames/specter_boxing/sound/snd.c
+extern s16 Snd_OpenBank_80127710(u32 src, struct SndBankHdr *hdr, u32 spuAddr);
+extern void Snd_SetMono_80127F4C(s16 on);
+extern s16 Snd_PlaySEEx_80128E5C(u8 rawId, u8 prog, u8 key, s16 volL, s16 volR, s16 pitch);
+extern void Sound_StopAllSE_801290C0(s16 immediate);
+
 #endif // BOXING_H

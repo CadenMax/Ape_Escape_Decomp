@@ -16,9 +16,10 @@
 #include "game.h"
 #include "player.h"
 #include "monkey.h"
+#include "card.h"
 
 // The two volumes Sound_GetVolume_8008658C copies out (SoundState.seVol, bgmVol).
-typedef struct {
+typedef struct VolumeOut {
     s32 seVol;                          // SoundState.seVol
     s32 bgmVol;                         // SoundState.bgmVol
 } VolumeOut;
@@ -160,21 +161,13 @@ extern s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol);
 extern void Snd_StopSE_800A337C(s16 seq);
 extern void printf(void *, ...);
 extern void Snd_SetSEVolScale_800A3650(s16, s16, s16);
-extern s16 Snd_OpenBank_800A1B3C(s32, s32, s32);
-extern s16 Snd_IsDmaBusy_800A1D88(void);
 extern void Snd_StopOrPauseSeq_800A2C4C(s16, s16);
 extern s16 Snd_CloseSeq_800A201C(s16);
-extern s16 Snd_CloseBank_800A1DAC(s16);
 extern void Snd_Shutdown_800A17F8(void);
-extern s16 Snd_OpenSeq_800A1E90(s16, s32);
-extern u32 Save_ProgressByte_8009648C(u32 idx);
 extern void Snd_PlaySeq_800A2BAC(s16);
 extern s32 Snd_FadeInSeq_800A2F1C(s16 seq, s16 frames, s16 target);
 extern s16 Snd_FadeSeqTo_800A3034(s16 seq, s16 frames, s16 target);
 extern s16 Snd_GetChannelProgram_800A31B8(s16 seq, s16 ch, s16 arg2);
-extern void Snd_FadeChannel_800A26AC(s16, s16, s16, s16);
-extern s16 Snd_PlaySE_800A3238(s32, s32, s32);
-extern s16 Snd_PlaySEEx_800A3298(s32, s32, s32, s32, s32, s32);
 extern void Snd_SetSEPitchScale_800A36DC(s16 seq, s32 scale);
 extern void Snd_SetMono_800A2374(s16 arg0);
 extern s32 SquareRoot0(s32);
@@ -654,9 +647,10 @@ s32 Sound_LoadBank_80086D84(s32 bank) {
     SoundOverlay *ov;
 
     if (bank == 1) {
-        handle = Snd_OpenBank_800A1B3C(0x80154000, 0x80100000, 0x1010);
+        handle = Snd_OpenBank_800A1B3C(0x80154000, (SndBankHdr *)0x80100000, 0x1010);
 
-        while (Snd_IsDmaBusy_800A1D88() != 0) {
+        // Called through a cast where the bytes need it: it reads the int return value as s16.
+        while (((s16 (*)(void))Snd_IsDmaBusy_800A1D88)() != 0) {
         }
 
         D_800BF730_sound.bank[0] = handle;
@@ -669,9 +663,10 @@ s32 Sound_LoadBank_80086D84(s32 bank) {
     }
 
     if (bank == 3) {
-        handle = Snd_OpenBank_800A1B3C(0x80154000, 0x80146000, 0x41810);
+        handle = Snd_OpenBank_800A1B3C(0x80154000, (SndBankHdr *)0x80146000, 0x41810);
 
-        while (Snd_IsDmaBusy_800A1D88() != 0) {
+        // Called through a cast where the bytes need it: it reads the int return value as s16.
+        while (((s16 (*)(void))Snd_IsDmaBusy_800A1D88)() != 0) {
         }
 
         Snd_SetReverbType_800A2110(4);
@@ -700,17 +695,19 @@ s32 Sound_LoadBank_80086D84(s32 bank) {
         ov->bgmBankSamples += (s32)ov;
         ov->stageBankSamples += (s32)ov;
         D_800EC410_game.bgmSeq = ov->bgmSeq;
-        handle = Snd_OpenBank_800A1B3C(ov->bgmBankSamples, ov->bgmBankHdr, 0x41810);
+        handle = Snd_OpenBank_800A1B3C(ov->bgmBankSamples, (SndBankHdr *)ov->bgmBankHdr, 0x41810);
 
-        while (Snd_IsDmaBusy_800A1D88() != 0) {
+        // Called through a cast where the bytes need it: it reads the int return value as s16.
+        while (((s16 (*)(void))Snd_IsDmaBusy_800A1D88)() != 0) {
         }
 
         D_800BF732_soundBgmBank.handle = handle;
 
         if (((SoundOverlay *)D_800EC410_game.soundFile)->unk4 != 0) {
-            handle = Snd_OpenBank_800A1B3C(((SoundOverlay *)D_800EC410_game.soundFile)->stageBankSamples, ((SoundOverlay *)D_800EC410_game.soundFile)->stageBankHdr, 0x69010);
+            handle = Snd_OpenBank_800A1B3C(((SoundOverlay *)D_800EC410_game.soundFile)->stageBankSamples, (SndBankHdr *)(((SoundOverlay *)D_800EC410_game.soundFile)->stageBankHdr), 0x69010);
 
-            while (Snd_IsDmaBusy_800A1D88() != 0) {
+            // Called through a cast where the bytes need it: it reads the int return value as s16.
+            while (((s16 (*)(void))Snd_IsDmaBusy_800A1D88)() != 0) {
             }
 
             D_800BF734_soundStageBank.handle = handle;
@@ -878,7 +875,7 @@ s32 Sound_OpenBGM_80087460(void) {
         return -1;
     }
 
-    seq = Snd_OpenSeq_800A1E90(D_800BF730_sound.bank[1], bgm);
+    seq = Snd_OpenSeq_800A1E90(D_800BF730_sound.bank[1], (u8 *)bgm);
     D_800BF730_sound.bgmSeq = seq;
 
     if (seq < 0) {
@@ -1054,9 +1051,11 @@ s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound) {
     }
 
     if (quietStart == 0) {
-        handle = Snd_PlaySE_800A3238(id, p->prog, p->key);
+        // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+        handle = ((s16 (*)(s32, s32, s32))Snd_PlaySE_800A3238)(id, p->prog, p->key);
     } else {
-        handle = Snd_PlaySEEx_800A3298(id, p->prog, p->key, 1, 1, 0x1000);
+        // Called through a cast where the bytes need it: it passes s32 where the function takes u8; it passes s32 where the function takes s16.
+        handle = ((s16 (*)(s32, s32, s32, s32, s32, s32))Snd_PlaySEEx_800A3298)(id, p->prog, p->key, 1, 1, 0x1000);
     }
 
     if (handle < 0) {
@@ -1109,7 +1108,8 @@ s32 Sound_PlaySEAt_80087AF8(s32 se, Vec3u *pos) {
             return 0;
         }
 
-        handle = Snd_PlaySEEx_800A3298(tbl[p->bank], p->prog, p->key, vol.volL, vol.volR, 0x1000);
+        // Called through a cast where the bytes need it: it passes s32 where the function takes u8; it passes s32 where the function takes s16.
+        handle = ((s16 (*)(s32, s32, s32, s32, s32, s32))Snd_PlaySEEx_800A3298)(tbl[p->bank], p->prog, p->key, vol.volL, vol.volR, 0x1000);
         p->handle = handle;
         if (handle < 0) {
             printf(D_800A630C_strSndErrorOn, se, p->prog, p->key);
@@ -1426,9 +1426,11 @@ s32 Sound_StartLoop_8008839C(s32 quietStart, s32 sound, s32 rangeOrMonkey) {
         }
 
         if (quietStart == 0) {
-            handle = Snd_PlaySE_800A3238(tbl[p->bank], p->prog, p->key);
+            // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+            handle = ((s16 (*)(s32, s32, s32))Snd_PlaySE_800A3238)(tbl[p->bank], p->prog, p->key);
         } else {
-            handle = Snd_PlaySEEx_800A3298(tbl[p->bank], p->prog, p->key, 1, 1, 0x1000);
+            // Called through a cast where the bytes need it: it passes s32 where the function takes u8; it passes s32 where the function takes s16.
+            handle = ((s16 (*)(s32, s32, s32, s32, s32, s32))Snd_PlaySEEx_800A3298)(tbl[p->bank], p->prog, p->key, 1, 1, 0x1000);
         }
 
         if (handle >= 0) {
@@ -1445,7 +1447,7 @@ s32 Sound_StartLoop_8008839C(s32 quietStart, s32 sound, s32 rangeOrMonkey) {
     return -1;
 }
 
-s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 rangeOrMonkey, s32 posPtr) {
+s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 rangeOrMonkey, void *posPtr) {
     SoundLoop *p;
     s32 id;
 

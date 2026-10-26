@@ -90,4 +90,7 @@ typedef struct Vehicle {
 
 extern Vehicle *D_800B4E84_vehicle;
 
+// src/game/rooms/vehicle.c
+extern void Vehicle_RequestBoard_8009B490(s32 unused);
+
 #endif

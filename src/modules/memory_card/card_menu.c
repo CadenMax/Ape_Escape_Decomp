@@ -21,6 +21,9 @@
 #include "ottag.h"
 #include "sound.h"
 #include "cd.h"
+#include "mem.h"
+#include "roommodel.h"
+#include "matrix.h"
 
 #define P ((POLY_FT4 *)D_800EC410_game.prim)
 
@@ -205,8 +208,6 @@ extern void PadInitDirect(void *, void *);
 extern void PadStartCom(void);
 extern void ChangeClearPAD(s32);
 extern s32 Pad_Setup_80012CA0(s32 mode);
-extern s32 Sound_GetBGMSeq_800864E0(void);
-extern void Load_StartList_80011194(void *);
 extern void VSync(s32);
 extern s32 CardMenu_ThreadReset_80141B20(void);
 extern void *VSyncCallback(void *);
@@ -215,12 +216,8 @@ extern void ClearImage(void *, s32, s32, s32);
 extern void DrawSync(s32);
 extern s32 CardMenu_RunPocketStation_8013C810(void);
 extern void Mem_Init_8008C0FC(void);
-extern u8 *Mem_Smalloc_8008C17C(s32);
-extern void RoomModel_Bind_80015C54(Mdl *, void *);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void Room_ApplyFog_80032418(void);
-extern void Matrix_Identity_8004639C(void *m);
 extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
@@ -229,14 +226,10 @@ extern s32 CardMenu_ThreadRun_80141B30(void);
 extern s32 CardMenu_ThreadStop_80141AE4(void);
 extern s32 Save_StageStatus_80096660(s32);
 extern s32 Save_TotalMonkeysCaught_80096390(u8 *counts);
-extern ColorPair *CardMenu_GetMonkeyBookText_8013FC50(void);
-extern void CardMenu_ThreadStart_80141A40(void (*)(void));
 extern s32 CardMenu_DrawMenuTitle_8013FB60(s32 menu);
-extern s16 Save_CompletionScore_8009824C(s16 *);
 extern s32 CardMenu_NameEntryInit_8013B570(void);
 extern s32 CardMenu_DrawChecking_8013FF2C(s32 fileScreen);
 extern s32 Save_Load_80095F60(void);
-extern void Card_StoreSave_8001078C(s16 *);
 extern s32 CardMenu_DrawNameEntry_8013BC84(void);
 extern s32 CardMenu_NameEntryInput_8013B6E4(void);
 extern s32 CardMenu_ConfirmName_8013B49C(void);
@@ -247,8 +240,6 @@ extern s32 CardMenu_DrawButtonHelp_801400A4(s32 choosingSlot);
 extern void RotMatrixZ(s32, MATRIX *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void RotMatrixX(s32, MATRIX *);
-extern void RoomModel_Project_8001610C(void *a, MATRIX *m, MATRIX *n);
-extern void Model_DrawFlags7_8001A434(OtTag *, u8 *, Mdl *);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -257,7 +248,6 @@ extern void LoadImage2(RECT *rect, u32 *data);
 extern void printf(char *fmt, u32 arg);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void RotMatrix(void *a, MATRIX *m);
-extern void Model_EmitPrims_800180D8(void *a, void *b, MATRIX *c);
 
 static inline void addpDrawText(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -292,8 +282,7 @@ s32 CardMenu_DrawSavedSlot_801391C8(void);
 s32 CardMenu_DrawIcon_80139484(s32 texture,s32 x,s32 y);
 s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y);
 s32 CardMenu_SlotLastStage_801399FC(s32 slot);
-// Called through a cast where the bytes need it: calls that pass 1 argument.
-s32 CardMenu_DrawMainWindow_80139A54(void);
+s32 CardMenu_DrawMainWindow_80139A54(s32 unused);
 s32 CardMenu_DrawBackground_80139A80(void);
 s32 CardMenu_DrawMenuSprite_80139D08(void);
 s32 CardMenu_YesNoInput_80139F20(void);
@@ -596,10 +585,11 @@ s32 CardMenu_Main_80136AB8(void) {
     Pad_Setup_80012CA0(0);
     D_800E55A0_padActionStickMode = 0;
 
-    if (Sound_GetBGMSeq_800864E0() < 0) {
-        Load_StartList_80011194(D_8013AFA4_loadListBgm);
+    // Called through a cast where the bytes need it: it reads the short return value as s32.
+    if (((s32 (*)(void))Sound_GetBGMSeq_800864E0)() < 0) {
+        Load_StartList_80011194((LoadEntry *)D_8013AFA4_loadListBgm);
     } else {
-        Load_StartList_80011194(D_8013AFAC_loadList);
+        Load_StartList_80011194((LoadEntry *)D_8013AFAC_loadList);
     }
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
@@ -671,8 +661,8 @@ s32 CardMenu_Init_80136D90(void) {
 
     for (i = 1; i <= count; i++) {
         if (((SourceEntry *)archive)[i].type == 2) {
-            RoomModel_Bind_80015C54(&D_8013B234_models[i - 1],
-                         (u32 *)archive + ((SourceEntry *)archive)[i].offset);
+            RoomModel_Bind_80015C54((RoomModel *)&D_8013B234_models[i - 1],
+                         (RoomModelHdr *)((u32 *)archive + ((SourceEntry *)archive)[i].offset));
         }
     }
 
@@ -804,7 +794,7 @@ s32 CardMenu_RunSavePrompt_80137104(void) {
 
         CardMenu_DrawStateMessages_8014019C();
         temp = CardMenu_YesNoInput_80139F20();
-        ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
+        CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
 
         if (temp != 0) {
@@ -852,7 +842,7 @@ s32 CardMenu_MenuInit_8013730C(void) {
         totalText.b = 0;
     }
 
-    ptr = CardMenu_GetMonkeyBookText_8013FC50();
+    ptr = (ColorPair *)CardMenu_GetMonkeyBookText_8013FC50();
     ptr->a.r = caughtText.r;
     ptr->a.g = caughtText.g;
     ptr->a.b = caughtText.b;
@@ -866,7 +856,7 @@ s32 CardMenu_MenuInit_8013730C(void) {
     D_8013AF90_fadeLevel = 0x1E;
     D_8013AF94_pocketEnabled = 0;
     CardMenu_StartCheck_80137DC0(1);
-    CardMenu_ThreadStart_80141A40(CardMenu_MenuPollThread_80138388);
+    CardMenu_ThreadStart_80141A40((s32)CardMenu_MenuPollThread_80138388);
     return 0;
 }
 
@@ -966,7 +956,7 @@ s32 CardMenu_RunFileScreen_8013758C(s32 caller) {
     D_800EC410_game.bufIdx = 0;
     D_8013AF8A = 0;
     CardMenu_StartCheck_80137DC0(0);
-    CardMenu_ThreadStart_80141A40(CardMenu_CardThread_801382B4);
+    CardMenu_ThreadStart_80141A40((s32)CardMenu_CardThread_801382B4);
     D_8013AF8E_fadeState = 0;
     D_8013AF90_fadeLevel = 0x1E;
 
@@ -1084,7 +1074,7 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
             }
 
             D_8013B238_slotInfo[i].coins = CardMenu_SlotCoinCount_801377F8(D_800E1940_cardFile.slot[i].coinTable, D_800E1940_cardFile.slot[i].raceFlags);
-            v = Save_CompletionScore_8009824C(&D_800E1940_cardFile.slot[i].room);
+            v = Save_CompletionScore_8009824C((struct CardSlotScore *)&D_800E1940_cardFile.slot[i].room);
             D_8013B238_slotInfo[i].completion = v;
 
             if (v == 1000) {
@@ -1244,7 +1234,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
             CardMenu_DrawChecking_8013FF2C(1);
         }
 
-        ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
+        CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
         break;
     case 1:
@@ -1263,7 +1253,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
             CardMenu_DrawStateMessages_8014019C();
         }
 
-        ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
+        CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
 
         if (D_800E3940_card.op == 4 && CardMenu_ConfirmPressed_8013A418() != 0) {
@@ -1280,7 +1270,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
             r = CardMenu_YesNoInput_80139F20();
         }
 
-        ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
+        CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
 
         if (r == 0) {
@@ -1315,7 +1305,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
             r = CardMenu_ConfirmPressed_8013A418();
         }
 
-        ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
+        CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
 
         if (r == 0) {
@@ -1333,7 +1323,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
     case 5:
         CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
-        ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
+        CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
 
         if (r == 0) {
@@ -1350,7 +1340,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
         break;
     case 11:
         if (D_8013AF92_caller == 0x23) {
-            ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
+            CardMenu_DrawMainWindow_80139A54(4);
             CardMenu_DrawBackground_80139A80();
             return -5;
         }
@@ -1358,7 +1348,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
         CardMenu_DrawStateMessages_8014019C();
         CardMenu_DrawSavedSlot_801391C8();
         r = CardMenu_YesNoInput_80139F20();
-        ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
+        CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
 
         if (r == 0) {
@@ -1373,7 +1363,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
     case 7:
         CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
-        ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
+        CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
 
         if (r == 0) {
@@ -1396,13 +1386,13 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
     case 12:
     case 17:
         CardMenu_DrawStateMessages_8014019C();
-        ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
+        CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
         break;
     case 13:
         CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
-        ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(4);
+        CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
 
         if (r == 0) {
@@ -1411,7 +1401,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
 
         if (r == 1) {
             CardMenu_SetState_8013784C(8, 0);
-            Card_StoreSave_8001078C(&D_800E1940_cardFile.slot[D_800E3940_card.slot].room);
+            Card_StoreSave_8001078C((CardSlot *)&D_800E1940_cardFile.slot[D_800E3940_card.slot].room);
             k = 2;
             goto L2;
         }
@@ -1583,7 +1573,7 @@ s32 CardMenu_OnSaveCheck_8013853C(void) {
     switch ((s16)(D_800E3940_card.status + 8)) {
     case 8:
         CardMenu_SetState_8013784C(8,0);
-        Card_StoreSave_8001078C((s16 *)&D_800E1AC0_cardSaves[D_800E3946_cardSlot]);
+        Card_StoreSave_8001078C((CardSlot *)&D_800E1AC0_cardSaves[D_800E3946_cardSlot]);
         Card_Request_80010000(2,0);
         break;
     case 1: CardMenu_SetState_8013784C(2,0); break;
@@ -1605,7 +1595,7 @@ s32 CardMenu_OnSaveWrite_80138604(void) {
     case 3: Card_Request_80010000(5,0); break;
     case 8:
         if (D_800E3940_card.op == 5) {
-            Card_StoreSave_8001078C((s16 *)&D_800E1AC0_cardSaves[D_800E3940_card.slot]);
+            Card_StoreSave_8001078C((CardSlot *)&D_800E1AC0_cardSaves[D_800E3940_card.slot]);
             Card_Request_80010000(2,0);
             break;
         }
@@ -1781,7 +1771,7 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
         D_800EC410_game.prim += sizeof(POLY_FT4);
     }
 
-    ((void (*)(s32))CardMenu_DrawMainWindow_80139A54)(0);
+    CardMenu_DrawMainWindow_80139A54(0);
     CardMenu_DrawBackground_80139A80();
     return 0;
 }
@@ -2040,8 +2030,8 @@ s32 CardMenu_SlotLastStage_801399FC(s32 slot) {
     return ret;
 }
 
-// Callers pass one argument (0 or 4); it is not read.
-s32 CardMenu_DrawMainWindow_80139A54(void) {
+// Callers pass one argument (0, 3 or 4); it is not read.
+s32 CardMenu_DrawMainWindow_80139A54(s32 unused) {
     CardMenu_DrawWindow_80136160(0xC, 0x14, 0x160, 0xC4);
     return 0;
 }
@@ -2070,10 +2060,10 @@ s32 CardMenu_DrawBackground_80139A80(void) {
     RotMatrixZ(D_8013AF98_spinAngle / 8, &m);
     RotMatrixY(D_8013AF98_spinAngle / 8, &m);
     RotMatrixX(D_8013AF98_spinAngle / 8, &m);
-    RoomModel_Project_8001610C(D_8013B234_models, &m, &D_800E7DC0_projVerts);
+    RoomModel_Project_8001610C((RoomModel *)D_8013B234_models, &m, (s32 *)&D_800E7DC0_projVerts);
     buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     g = &D_800EC410_game;
-    Model_DrawFlags7_8001A434(&buf->ot[0xFFF], ((u8 *)&D_800E7DC0_projVerts), D_8013B234_models);
+    Model_DrawFlags7_8001A434(&buf->ot[0xFFF], ((u8 *)&D_800E7DC0_projVerts), (RoomModel *)D_8013B234_models);
 
     if (g->gameMode == 0x15) { // also the mode-0x15 carousel of models[1..3]; models[1] (the PocketStation, seen in the running game) only while pocketEnabled
         lim = -D_8013AF7A_actionCursor << 9;
@@ -2486,7 +2476,7 @@ void CardMenu_DrawModel_8013A81C(SVECTOR *pos, void *rot, DrawModelModel *model,
     m.t[0] = pos->vx;
     m.t[1] = pos->vy;
     CompMatrix(&D_800E7980_viewMatrix, &m, &m);
-    RoomModel_Project_8001610C(model, &m, &D_800E7DC0_projVerts);
+    RoomModel_Project_8001610C((RoomModel *)model, &m, (s32 *)&D_800E7DC0_projVerts);
     count = model->header->count;
     colors = model->colors;
 
@@ -2497,5 +2487,6 @@ void CardMenu_DrawModel_8013A81C(SVECTOR *pos, void *rot, DrawModelModel *model,
         gte_strgb(&dst[i]);
     }
 
-    Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
+    // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims; it passes MATRIX * where the function takes void *.
+    ((void (*)(void *, void *, MATRIX *))Model_EmitPrims_800180D8)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
 }

@@ -15,6 +15,7 @@
 #include "ottag.h"
 #include "sound.h"
 #include "pad.h"
+#include "card.h"
 
 extern s32 D_8013FB50_pocketMenuCursor;
 extern s32 D_8013F2B0_pocketScreen;
@@ -29,7 +30,6 @@ extern void ResetGraph(s32);
 extern s32 CardMenu_UpdateFade_8013A64C(void);
 extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern s32 CardMenu_YesNoInput_80139F20(void);
-extern void CardMenu_DrawMainWindow_80139A54(s32);
 extern s32 CardMenu_DrawBackground_80139A80(void);
 extern void DrawSync(s32);
 extern void VSync(s32);
@@ -37,7 +37,6 @@ extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
-extern void CardMenu_PocketDrawMenu_8013FE14(s32, u8 *);
 extern s32 CardMenu_DrawIcon_80139484(s32 texture, s32 x, s32 y);
 extern s32 CardMenu_ConfirmPressed_8013A418(void);
 
@@ -111,7 +110,7 @@ s32 CardMenu_PocketRunMenu_8013F660(void) {
 }
 
 s32 CardMenu_PocketMenuUpdate_8013F838(void) {
-    CardMenu_PocketDrawMenu_8013FE14(D_8013FB50_pocketMenuCursor, D_8013FB54_pocketMenuEnabled);
+    CardMenu_PocketDrawMenu_8013FE14(D_8013FB50_pocketMenuCursor, (short *)D_8013FB54_pocketMenuEnabled);
     CardMenu_DrawIcon_80139484(0, 0xFE, 0xD8);
     CardMenu_DrawIcon_80139484(1, 0x112, 0xD8);
     setlen(D_800EC410_game.prim, 1);

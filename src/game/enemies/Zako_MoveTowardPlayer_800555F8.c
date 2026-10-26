@@ -10,7 +10,6 @@ typedef struct Vec8 {
 } Vec8;
 
 extern void *memset(void *, s32, s32);
-extern void Zako_SetMoveDir_80055544(Zako *, Vec8 *, s32, s32);
 
 void Zako_MoveTowardPlayer_800555F8(Zako *z, s32 speed) {
     Vec8 d;
@@ -20,5 +19,5 @@ void Zako_MoveTowardPlayer_800555F8(Zako *z, s32 speed) {
     tmp.vx = D_800EC2A0_player.posX - z->posX;
     tmp.vz = D_800EC2A0_player.posZ - z->posZ;
     d = tmp;
-    Zako_SetMoveDir_80055544(z, &d, speed, 0);
+    Zako_SetMoveDir_80055544(z, (s16 *)&d, speed, 0);
 }

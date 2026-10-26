@@ -19,6 +19,7 @@
 #include "roomgrid.h"
 #include "tag24.h"
 #include "libgpu.h"
+#include "effect.h"
 
 // gte_ldVXY012 / gte_ldVZ012r (include/gte_extra.h): VXY0-VXY2 written from general registers (with the hazard
 // nops between the writes), and VZ0-VZ2 loaded from an SVECTOR[3]
@@ -81,7 +82,7 @@ typedef struct {
 } PrimTex;
 
 // A model's prim list: one record after another, of several kinds, each starting with a PrimHead.
-typedef union {
+typedef union ModelPrims {
     u8 *b;
     PrimHead *h;
     PrimF3 *f3;
@@ -292,7 +293,7 @@ typedef union {
 } FacePkt;
 
 // A projected vertex (D_800E7DC0_projVerts): screen xy and depth.
-typedef struct {
+typedef struct ProjVert {
     u32 sxy;
     s32 sz;
 } ProjVert;
@@ -945,7 +946,6 @@ extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 Room_AreaMaskAt_8004628C(s32, s32, s32, s32);
 void Model_DrawFlags7_8001A434(void *ot, void *verts, RoomModel *model);
-extern void Effect_SpawnPuff_8006D5A8(void *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 PrimF3 *Model_EmitF3_80018EC0(u32 *ot, PrimF3 *p, ProjVert *v);
 PrimTex *Model_EmitFT3_8001980C(u32 *ot, PrimTex *p, ProjVert *v);
@@ -1281,7 +1281,7 @@ void RoomModels_Draw_80016F54(void) {
                 d = zz + ((w >> 28) << 9);
                 if (d >= 0 && far >= zz && d >= sc->p.vx * 2 && d >= -sc->p.vx * 2 &&
                     d >= sc->p.vy * 3 && d >= -sc->p.vy * 3 && (*gp0 & 1)) {
-                    Effect_SpawnPuff_8006D5A8(&D_800B4E24_roomModels[i].posX);
+                    Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&D_800B4E24_roomModels[i].posX);
                 }
                 }
 
@@ -2244,7 +2244,7 @@ typedef struct {
 typedef union { EmitGT4Scratch *p; u32 i; } EmitGT4ScratchPtr;
 
 // A projected vertex with a halfword depth.
-typedef struct {
+typedef struct ProjVertS16 {
     u32 sxy;
     s16 sz;
     s16 pad;
@@ -2348,7 +2348,7 @@ typedef struct PolyFT4Words {
 } PolyFT4Words;
 
 // A projected vertex as Model_RainbowColours_8001D4C8 reads it.
-typedef struct {
+typedef struct RainbowVert {
     s16 unk0;
     s16 sy;                             // projected screen y
     s16 unk4;
@@ -2356,7 +2356,7 @@ typedef struct {
 } RainbowVert;
 
 // A model's words as Model_DrawRainbow_8001D550 reads them: the prim list.
-typedef struct {
+typedef struct RainbowModel {
     u8 pad[8];
     PrimHead *p;
 } RainbowModel;
@@ -2387,7 +2387,7 @@ typedef union {
 } TexUVHalf;
 
 // A GT4 quad as Model_SubdivGT4_8001DB94 splits it.
-typedef struct {
+typedef struct SubdivQuadGT4 {
     QuadVert v[4];
     u32 col[4];
     union { struct { TexUVHalf uv; u16 clut; } f; u32 w; } t0;

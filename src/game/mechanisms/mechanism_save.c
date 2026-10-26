@@ -12,6 +12,8 @@
 #include "roommodel.h"
 #include "player.h"
 #include "camera.h"
+#include "card.h"
+#include "sound.h"
 
 // A saved mechanism: D_800B90F0_mechanismSaves[64], 0x1E bytes each.
 typedef struct MechanismSave {
@@ -37,15 +39,10 @@ extern MechanismHandler *D_800AF948_mechanismTables[];
 extern VECTOR D_800EC2C4_playerPosX;
 
 extern s32 Save_GetFlag_8009640C(s16);
-extern u32 Save_ProgressByte_8009648C(u32 idx);
 extern s32 Save_SetFlag_800963D4(s32 flag);
 extern u32 Save_SetProgressByte_80096440(u32 idx, u32 value);
-extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other);
-extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 extern void func_8013D358(s32, s32, s32);
 extern void Zako_TriggerGenerator_80052D0C(s8 trigger);
-extern void Player_WarpToEntrance_80032D58(s32, s32, s32);
 extern void func_8013FE04(void);
 extern void func_8013D000(void);
 extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
@@ -421,14 +418,14 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         if (o->type == 0x2B) {
             if (o->state == 4) {
                 o->state = 5;
-                Sound_PlaySEAt_80087AF8(0xB0, d);
+                Sound_PlaySEAt_80087AF8(0xB0, (Vec3u *)d);
             }
         } else if (o->state == 0) {
             Mechanism_Trigger_8008FD10(o->unkC, o);
             o->state = 1;
             d->flags |= 0x8000;
             // cmd 1: unk10 is the mesh bound to the room object (RoomModel_BindFromTable_80015CE8), < 0 = no change
-            Sound_PlaySEAt_80087AF8(0x75, d);
+            Sound_PlaySEAt_80087AF8(0x75, (Vec3u *)d);
 
             if (o->unk10 >= 0 && d->model >= 0)
                 RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[d->model], o->unk10);
@@ -440,10 +437,10 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
             o->unk6 = o->unkA;
 
             if (D_800EC410_game.room == 0x29) {
-                Sound_PlaySEAt_80087AF8(0xAC, d);
+                Sound_PlaySEAt_80087AF8(0xAC, (Vec3u *)d);
                 func_8013D358(d->x, d->y, d->z);
             } else {
-                Sound_PlaySEAt_80087AF8(0xAF, d);
+                Sound_PlaySEAt_80087AF8(0xAF, (Vec3u *)d);
             }
 
             Camera_Shake_80048A20(0);
@@ -533,27 +530,32 @@ s32 Cutscene_EndRoomFixup_8005BC30(void) {
     switch (D_800EC410_game.room) {
     case 0x47:
         if (D_800EC410_game.mechanisms->state == 1) {
-            Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 2);
+            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+            ((s32 (*)(s32, s32, s32))Player_WarpToEntrance_80032D58)(1, D_800EC410_game.room, 2);
         } else {
-            Player_WarpToEntrance_80032D58(-1, D_800EC410_game.room, 2);
+            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+            ((s32 (*)(s32, s32, s32))Player_WarpToEntrance_80032D58)(-1, D_800EC410_game.room, 2);
             func_8013FE04();
         }
 
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x4B:
-        Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 2);
+        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+        ((s32 (*)(s32, s32, s32))Player_WarpToEntrance_80032D58)(1, D_800EC410_game.room, 2);
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x56:
-        Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 1);
+        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+        ((s32 (*)(s32, s32, s32))Player_WarpToEntrance_80032D58)(1, D_800EC410_game.room, 1);
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x45:
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x30:
-        Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 2);
+        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+        ((s32 (*)(s32, s32, s32))Player_WarpToEntrance_80032D58)(1, D_800EC410_game.room, 2);
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         func_8013D000();
         break;

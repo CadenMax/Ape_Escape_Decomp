@@ -2,10 +2,6 @@
 #include "libgpu.h"
 #include "banana.h"
 
-extern void Banana_DispAddPrim_8010141C(void *, void *, s32);
-
-extern void Banana_DancerUpdatePrims_80102798(BananaDancer *, u8);
-
 void Banana_DancerDraw_80102BCC(BananaDancer *obj, BananaDisp *context) {
     s32 i = 5;
 

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
 // A boxer model file (a BXSARU.BIN entry): byte offsets of the model and of its skeleton data.
 typedef struct BoxerModelFile {
@@ -18,8 +19,6 @@ extern s16 D_80135D2E_downCount;
 extern s16 D_80135D2C_downTimer;
 extern u16 D_80135D08_gameFlags;
 extern u16 D_80135D0C_menuPadPort;
-extern void Boxing_InitBoxerPrims_80104FF0(Boxer *, s32);
-extern void Boxing_ResetBoxerState_80104DC8(Boxer *, s32);
 extern void Boxing_InitCpuParams_8011311C(Boxer *, s32);
 
 void Boxing_InitBoxers_801053FC(void) {

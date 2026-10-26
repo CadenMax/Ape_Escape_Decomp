@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "mini3_libcd.h"
 
-// libcd CdGetSector(void *madr, int size); both pass through a0/a1 to CD_getsector
-s32 CdGetSector_8010E3B8(void) {
-    return CD_getsector_8010FA50() == 0;
+// libcd CdGetSector(void *madr, int size)
+s32 CdGetSector_8010E3B8(void *madr, s32 size) {
+    return CD_getsector_8010FA50((u32)madr, size) == 0;
 }

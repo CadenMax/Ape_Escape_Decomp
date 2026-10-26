@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
+#include "ski.h"
 
 extern SkiRacer D_80141E30_racers[];
 extern s16 D_80179D58_gridOrder[];
@@ -18,12 +19,10 @@ extern s32 D_8014035C_camY;
 extern s32 D_80140360_camZ;
 extern MATRIX D_80142C08_viewMatrix;
 extern MATRIX D_80144E40_modelViewTrans;
-extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void ApplyMatrix(MATRIX *, SVECTOR *, VECTOR *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern s32 Ski_GetTerrainHeight_80117324(s16, s16);
 
 void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     SVECTOR r;

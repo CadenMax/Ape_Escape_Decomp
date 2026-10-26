@@ -24,7 +24,6 @@ extern BoxingNumber D_801687C0_bestPowerNum[];
 extern BoxingNumber D_80168E88_bestHitsNum[];
 extern BoxingNumber D_80168CB0_lastPowerNum[];
 extern BoxingNumber D_80168AD8_hitsNum[];
-extern void Boxing_SetGaugeNeedle_8010E9E8(void *, s16);
 extern void AddPrim(u32 *, void *);
 
 static inline void draw_num(BoxingNumber *n, s16 x, s16 y, u8 *widths) {
@@ -47,14 +46,14 @@ static inline void draw_num(BoxingNumber *n, s16 x, s16 y, u8 *widths) {
     }
 }
 
-void Boxing_DrawTrainingHud_8010EAFC(void) {
+void Boxing_DrawTrainingHud_8010EAFC(s32 unused) {
     POLY_G4 *e;
 
     e = &D_80168C20_gaugeNeedlePoly[D_80135D98_bufIdx];
-    Boxing_SetGaugeNeedle_8010E9E8(e, D_80135DF0_gaugeNeedle);
+    Boxing_SetGaugeNeedle_8010E9E8((POLY_FT4 *)e, D_80135DF0_gaugeNeedle);
     AddPrim(D_80135D50_hudOt + 0xD, e);
     e = &D_80168C68_bestPowerNeedlePoly[D_80135D98_bufIdx];
-    Boxing_SetGaugeNeedle_8010E9E8(e, D_80135D5C_bestPunchPower);
+    Boxing_SetGaugeNeedle_8010E9E8((POLY_FT4 *)e, D_80135D5C_bestPunchPower);
     AddPrim(D_80135D50_hudOt + 0xD, e);
 
     if (D_80135DF4_newRecordBlink & 8) {

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "boxing.h"
 
 extern u16 D_80135D08_gameFlags;
 extern u32 *D_80135D90_curOt;
@@ -16,7 +17,6 @@ extern void ClearOTag(u32 *, s32);
 extern void Boxing_UpdateFight_80114818(void);
 extern void Boxing_CameraSweep_8010BD58(void);
 extern void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode);
-extern void Boxing_EmptyStub_80104D08(s32);
 extern void Boxing_DrawHud_80103A20(s16 advance);
 extern void AddPrim(u32 *, void *);
 extern void AddPrims(u32 *, u32 *, u32 *);

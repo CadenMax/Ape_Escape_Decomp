@@ -4,7 +4,6 @@
 
 extern char D_801003A8_clearImageStr[];
 extern char D_801003B4_clearImage2Str[];
-extern void LibGpu_checkRECT_801088D4(char *, RECT *);
 
 s32 ClearImage_801089F0(RECT *rect, u8 r, u8 g, u8 b) {
     LibGpu_checkRECT_801088D4(D_801003A8_clearImageStr, rect);

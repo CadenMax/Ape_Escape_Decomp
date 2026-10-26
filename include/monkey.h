@@ -216,4 +216,7 @@ typedef struct MonkeyAttackSlot {
     u32 classes;            // 0x04 bit 0 stand (Monkey_PickAttack_800373AC), bit 1 run (Monkey_PickRunAttack_80037440), bit 2 fly (Monkey_PickFlyAttack_800374D8)
 } MonkeyAttackSlot;
 
+// src/game/monkeys/monkey.c
+extern u16 Monkey_CaughtVariant_80032E78(void);
+
 #endif

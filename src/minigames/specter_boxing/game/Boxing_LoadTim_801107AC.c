@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "boxing.h"
 
 // A TIM CLUT or image block header: the block's byte length, then its VRAM rectangle.
 typedef struct {

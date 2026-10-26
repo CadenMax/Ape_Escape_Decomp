@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libcd.h"
+#include "mini3_libcd.h"
 
 s32 CdPosToInt_8010E540(CdlLOC *pos) {
     u8 min;

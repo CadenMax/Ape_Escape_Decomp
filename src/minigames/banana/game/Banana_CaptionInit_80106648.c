@@ -4,7 +4,6 @@
 #include "libgpu.h"
 #include "banana.h"
 
-extern void Banana_CaptionClearVram_801068EC(BananaCaption *);
 extern void SetSemiTrans(void *, s32);
 extern void SetShadeTex(void *, s32);
 extern void Banana_CaptionLayout_80106920(BananaCaption *);
@@ -21,7 +20,7 @@ void Banana_CaptionInit_80106648(BananaCaption *o, s16 x, s16 y, s16 tx, s16 ty)
     o->vramX = tx;
     o->vramH = 0x10;
     o->vramY = ty;
-    Banana_CaptionClearVram_801068EC(o);
+    Banana_CaptionClearVram_801068EC((s32)o);
     by = ty;
 
     for (i = 0; ; i++) {

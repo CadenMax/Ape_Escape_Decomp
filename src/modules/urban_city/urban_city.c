@@ -18,6 +18,8 @@
 #include "libgpu.h"
 #include "collision.h"
 #include "debris.h"
+#include "effect.h"
+#include "sound.h"
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -197,7 +199,6 @@ extern u8 D_80141224_chargeTrailCone[];
 extern s32 D_800EC2C4_playerPosX;
 extern Anim D_801414C8_boxChunks[];
 
-extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void Zako_StepOrbitAngle_80055A08(Zako *z, s16 speed);
@@ -207,73 +208,23 @@ extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
 extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
 extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
 extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern s32 Zako_SeesPlayer_800567D8(Zako *z, s32 fovDeg, s32 minDot, s16 radius);
 extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-// Called through a cast where the bytes need it: calls that read an s32 return value.
-extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
 extern s32 Math_InSquareXZ_80056E9C(s32 x, s32 y, s32 z);
 extern s32 Math_AngleXZ_80046360(s32, s32);
-extern void Effect_SpawnRings_800702E4(int a, u8 *b, int c, int d, void *e);
-// Called through a cast where the bytes need it: calls that read an s32 return value.
-extern void Zako_SetTypeModel_80052058(Zako *, int);
-extern void Zako_GetAnimTable_800520C8(Deb *, s32);
-extern s32 Effect_Spawn_80069918(s32, SVECTOR *);
-extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void RotMatrixYXZ(s16 *, s32);
-extern void Model_PoseBones_800157A0(Deb *, s32);
-extern void Model_ProjectVerts_80016A80(Deb *);
-extern void Model_DrawEnvOrLit_80016EDC(void *, u8 *, Deb *);
-extern void Effect_SpawnPuff_8006D5A8(SVECTOR *pos);
-extern s32 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, void *arg2);
 extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
-extern void Effect_DrawTexturedSphere_8006E614(Sprite *, s32, s32, s32);
-extern Prim *Zako_AddGrabHitSphere_80058344(Zako *, Sprite *, s16);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Effect_DrawBolt_8006F2D4(SVECTOR *, u8 *, s32);
-extern s32 Sound_PlaySE_800878D0(s32 id);
-extern CollisionShape *Collision_GetShape_800721D0(s32);
 extern s32 Collision_GetType_80072214(s32);
-extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
-// Called through a cast where the bytes need it: calls that pass no arguments.
-extern void Zako_WalkSnap_80055480(Zako *);
-extern s16 Zako_AnimPhaseWave_80056030(Zako *z, s16 a, s16 b, s32 offset);
-extern void Zako_WalkToXZ_80055AC0(Zako *, s16, s16, s16);
 extern s32 rcos(s32 angle);
-extern void Effect_SpawnZigzag_80070BD0(void *, s32, s32, s32);
-extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
-extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void Zako_EmptyStub_80058154(Zako *, s16);
-extern void Zako_DropItems_8005218C(Zako *);
 extern void Effect_Explosion_8006B450(s16, s16, s16);
-extern void Zako_Kill_80051EB8(Zako *, s32);
-// Called through a cast where the bytes need it: calls that pass s32 where it takes s16.
-extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 radius);
-extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern s32 Zako_FallToGround_800564AC(Zako *);
 extern void Zako_SetAnimSet_80052154(Zako *z, s32 type);
-extern void Zako_Respawn_80056B04(void *, void *, s32);
-extern void Zako_SpawnHitEffect_800573C0(Zako *z, s32 arg1, s32 arg2, s32 arg3);
-extern void Zako_SpawnEffect_80057524(Zako *z, s16 effectId, s32 dx, s32 dy, s32 dz);
-extern void Zako_Wander_80055DE0(Zako *, s32, s32);
-extern void Zako_RunFromPlayer_80056148(Zako *z, s16 speed);
-extern void Effect_DrawGlow_8006AC50(Vec3s *, s32, s32);
-extern void Zako_MoveAboveGround_80056400(int z, int arg1);
-extern s32 Zako_MoveToPoint_80055738(Zako *, s16, s16, s16, s32);
 extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
-extern s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s16 maxSpeed, s32 accel, s32 decel);
 extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
 extern void RotMatrixZYX(SVECTOR *g, s32 arg1);
-extern u32 Math_PointToLineXZ_800934D8(PointXZPad *, PointXZPad *, s16, Vec3l *);
 extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, void *, void *);
-extern void Effect_SpawnChunks_80070310(RoomObj *, Anim *);
-extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-// Called through a cast where the bytes need it: calls that pass 4 arguments; calls that read the return value as
-// s32.
-extern s16 TiltPanel_UpdateBox_80092404(Mechanism *, RoomObj *);
 extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
 static inline void setquad(PolyFT4Words *p, s16 x, s16 y, s16 w, s16 h) {
@@ -625,7 +576,7 @@ void ZakoAI_Type6A_LandingRing_8013DCD4(Zako *self) {
     pos.x = self->posX;
     pos.y = self->posY - 0x1E;
     pos.z = self->posZ;
-    Effect_SpawnRings_800702E4((int)&pos, D_801411D0_landingRing, 1, 0, 0);
+    Effect_SpawnRings_800702E4((SVECTOR *)&pos, (RingEffect *)D_801411D0_landingRing, 1, 0, 0);
 }
 
 void ZakoAI_Type6A_ScatterParts_8013DD24(Zako *obj) {
@@ -635,8 +586,9 @@ void ZakoAI_Type6A_ScatterParts_8013DD24(Zako *obj) {
 
     for (i = 0; i < 7; i++) {
         p = &D_80141908_type6AParts[i];
+        // Called through a cast where the bytes need it: calls that read an s32 return value.
         ((s32 (*)(Deb *, s32))Zako_SetTypeModel_80052058)(p, i + 0x8F);
-        Zako_GetAnimTable_800520C8(p, i + 0x8F);
+        Zako_GetAnimTable_800520C8((Zako *)p, i + 0x8F);
         p->unk64 = 0x1000;
         p->animFrame = 0;
         p->unk62 = 0;
@@ -692,13 +644,13 @@ void ZakoAI_Type6A_UpdateParts_8013E010(Zako *self) {
         o->ry = (o->ry + o->rvy) % 0x1000;
         o->rz = (o->rz + o->rvz) % 0x1000;
 
-        if (Obj_IsOffscreen_80051430(&o->x, 0, 0) == 0) {
+        if (Obj_IsOffscreen_80051430((VECTOR *)&o->x, 0, 0) == 0) {
             RotMatrixYXZ(&o->rx, o->boneMats);
-            Model_PoseBones_800157A0(o, 3);
-            Model_ProjectVerts_80016A80(o);
-            Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, o);
+            Model_PoseBones_800157A0((SkinnedModel *)o, 3);
+            Model_ProjectVerts_80016A80((SkinnedModel *)o);
+            Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (SkinnedModel *)o);
             Effect_Spawn_80069918(7, &pos);
-            Effect_SpawnPuff_8006D5A8(&pos);
+            Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&pos);
         }
     }
 }
@@ -735,11 +687,12 @@ void ZakoAI_Type6A_SetAttachPoints_8013E2A4(Zako *z, s32 swing) {
 }
 
 void ZakoAI_Type6A_BeamGlow_8013E310(Zako *z, Sprite *sprite, s32 scale, s32 hitRadius) {
-    Effect_DrawTexturedSphere_8006E614(sprite, scale, 4, 0x645050);
+    Effect_DrawTexturedSphere_8006E614((SVECTOR *)sprite, scale, 4, 0x645050);
 
     if (hitRadius != 0) {
         sprite->y += 0x80;
-        z->hit[0] = (s32) Zako_AddGrabHitSphere_80058344(z, sprite, hitRadius);
+        // Called through a cast where the bytes need it: it reads a Prim * return value.
+        z->hit[0] = (s32) ((Prim *(*)(s32, Vec3s *, s16))Zako_AddGrabHitSphere_80058344)((s32)z, (Vec3s *)sprite, hitRadius);
         ((Prim *)z->hit[0])->unk18 = -z->dir.vx;
         ((Prim *)z->hit[0])->unk1C = -z->dir.vz;
         sprite->y -= 0x80;
@@ -787,7 +740,7 @@ void ZakoAI_Type6A_UpdateBeam_8013E49C(Zako *z, void *from) {
     }
 
     ZakoAI_Type6A_BeamGlow_8013E310(z, ((Sprite *)&D_801418F8_type6ABeam), 0x78, 0x78);
-    Effect_DrawBolt_8006F2D4(from, D_801418F8_type6ABeam, (u16)D_800EC410_game.frame);
+    Effect_DrawBolt_8006F2D4(from, (SVECTOR *)D_801418F8_type6ABeam, (u16)D_800EC410_game.frame);
 }
 
 void ZakoAI_Type6A_Beam_8013E580(Zako *o) {
@@ -813,7 +766,7 @@ void ZakoAI_Type6A_Beam_8013E580(Zako *o) {
         if (o->flags.w & 1) {
             if (Zako_PopHitResult_8005830C(o, 0) == 6 && (s16)ZakoAI_Type6A_IsStickShaken_8013D770() == 0) {
                 ZakoAI_Type6A_BeamGlow_8013E310(o, (Sprite *)D_801418F8_type6ABeam, 0x78, 0x78);
-                Effect_DrawBolt_8006F2D4(&v, D_801418F8_type6ABeam, (u16)D_800EC410_game.frame);
+                Effect_DrawBolt_8006F2D4(&v, (SVECTOR *)D_801418F8_type6ABeam, (u16)D_800EC410_game.frame);
                 break;
             }
 
@@ -841,7 +794,7 @@ void ZakoAI_Type6A_HammerSlam_8013E6F4(Zako *z) {
 
         if (z->animFrame == z->animTable[z->anim].end - 0x16) {
             pos[1] += 0x50;
-            Effect_Spawn_80069918(0x117, (SVECTOR *)pos);
+            Effect_Spawn_80069918(0x117, pos);
             Sound_PlaySE_800878D0(0x67);
         }
     }
@@ -931,6 +884,7 @@ void ZakoAI_Type6A_StepSE_8013EA38(Zako *z) {
     u16 *p;
 
     if (z->turnLeft == 0) {
+        // Called through a cast where the bytes need it: calls that pass no arguments.
         ((void (*)(void))Zako_WalkSnap_80055480)(); // takes z; it arrives through a0
     }
 
@@ -1089,7 +1043,7 @@ void ZakoAI_Type6A_DamagePuffs_8013F084(Zako *z) {
     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
     pos.vy = z->posY - (D_800AE9D2_rand2 >> 9) - 0xC8;
     pos.vz = z->posZ + ((rsin(angle) * 0x100) >> 12);
-    Effect_SpawnPuff_8006D5A8(&pos);
+    Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&pos);
 }
 
 void ZakoAI_Type6A_DamageEffects_8013F184(Zako *z) {
@@ -1137,7 +1091,7 @@ void ZakoAI_Type6A_DyingBlasts_8013F264(Zako *z) {
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
         pos.y = z->posY - ((D_800AE9D0_rand1 >> 9) + 0xFA);
         pos.z = z->posZ + ((rsin(ang) << 8) >> 12);
-        Effect_Spawn_80069918(0x102, (SVECTOR *)&pos);
+        Effect_Spawn_80069918(0x102, &pos);
         Obj_PlaySE_80055424(z, 0x4D);
         Obj_PlaySE_80055424(z, 0x6C);
     }
@@ -1158,11 +1112,11 @@ void ZakoAI_Type6A_Init_8013F3D0(Zako *z) {
     z->flags.w &= ~0x1000;
     z->life = 0x14;
     z->flags.w |= 0x2000;
-    z->attach0 = Zako_AllocAttachPoint_80057160(z, 0x11, 0xD7);
-    z->attach1 = Zako_AllocAttachPoint_80057160(z, 0x11, 0xD9);
+    z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 0x11, 0xD7);
+    z->attach1 = (s32)Zako_AllocAttachPoint_80057160(z, 0x11, 0xD9);
 
     if (z->pathLen != 0) {
-        Zako_WarpToPathPoint_80058658(z, 0);
+        Zako_WarpToPathPoint_80058658((int)z, 0);
         Zako_FacePathPoint_8005868C(z, 1);
     }
 
@@ -1425,7 +1379,7 @@ void ZakoAI_Type67_SplitInto_8013FC30(Zako *z, s32 type) {
     vz = (z->dir.vx * 15) >> 12;
     twin = ZakoAI_Type67_FindTwin_8013FB38(z, type, 0);
     if (twin != 0) {
-        Zako_Respawn_80056B04(twin, &z->posX, z->slot);
+        Zako_Respawn_80056B04(twin, (Vec3i *)&z->posX, z->slot);
         ZakoAI_Type67_Launch_8013FC08(twin, vx, vz);
     }
 
@@ -1515,7 +1469,7 @@ void ZakoAI_Type67_Update_8013FE8C(Zako *z) {
         if (Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->searchRadius) == 0) {
             Zako_ChasePlayer_80055C20(z, 0xE);
         } else {
-            Zako_Wander_80055DE0(z, 0xE, 0);
+            Zako_Wander_80055DE0((Actor *)z, 0xE, 0);
         }
 
         Zako_WalkSnap_80055480(z);
@@ -1561,7 +1515,7 @@ void ZakoAI_Type67_Update_8013FE8C(Zako *z) {
 void ZakoAI_Type10_ChargeBurst_801400D4(Zako *z) {
     int attach;
     attach = z->attach1;
-    Effect_SpawnRings_800702E4(attach, (u8 *)&D_80141278_chargeBurstRing, 1, 0, &z->dir);
+    Effect_SpawnRings_800702E4((SVECTOR *)attach, (RingEffect *)&D_80141278_chargeBurstRing, 1, 0, &z->dir);
 }
 
 void ZakoAI_Type10_ChargeTrail_80140110(Zako *z) {
@@ -1569,7 +1523,7 @@ void ZakoAI_Type10_ChargeTrail_80140110(Zako *z) {
     int attach = p->attach1;
 
     if (D_800EC410_game.frame & 1) {
-        Effect_SpawnRings_800702E4(attach, D_80141224_chargeTrailCone, 1, 0, &p->dir);
+        Effect_SpawnRings_800702E4((SVECTOR *)attach, (RingEffect *)D_80141224_chargeTrailCone, 1, 0, &p->dir);
     }
 }
 
@@ -1596,7 +1550,7 @@ void ZakoAI_Type10_AttachEffect_801401DC(Zako *z) {
     pos.x = attach->x;
     pos.y = attach->y + 0xDC;
     pos.z = attach->z;
-    Effect_DrawGlow_8006AC50(&pos, 2, 1);
+    Effect_DrawGlow_8006AC50((SVECTOR *)&pos, 2, 1);
 }
 
 void ZakoAI_Type10_StartReturn_80140228(Zako *z) {
@@ -1627,7 +1581,7 @@ void ZakoAI_Type10_StartAttack_801402B4(Zako *z) {
 }
 
 void ZakoAI_Type10_KeepAboveGround_80140300(int z) {
-    Zako_MoveAboveGround_80056400(z, 0x14); // also adds the velocity to the position
+    Zako_MoveAboveGround_80056400((Zako *)z, 0x14); // also adds the velocity to the position
 }
 
 void ZakoAI_Type10_ReturnToOrbit_80140320(Zako *self) {
@@ -1636,6 +1590,7 @@ void ZakoAI_Type10_ReturnToOrbit_80140320(Zako *self) {
 
     x = self->homeX + ((rcos(self->orbitAngle) * self->areaRadius) >> 12);
     z = self->homeZ + ((rsin(self->orbitAngle) * self->areaRadius) >> 12);
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Zako_MoveToPoint_80055738(self, x, self->posY, z, 0x14) != 0) {
         self->state = 1;
         Obj_Countdown_800558AC(self, 0x1E);
@@ -1658,6 +1613,7 @@ void ZakoAI_Type10_Charge_801403E4(Zako *z) {
         Zako_StepSpeedRamp_80056DE4(z, 0x53, 0x37, 0);
     }
 
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Zako_MoveToPoint_80055738(z, z->unkBC, z->unkBE, z->unkC0, z->unkA8 >> 3) != 0) {
         ZakoAI_Type10_StartReturn_80140228(z);
     } else {
@@ -1710,8 +1666,8 @@ void ZakoAI_Type10_Update_801405CC(Zako *z) {
         z->drops = 1;
         z->animFrame = z->animTable[0].start;
         z->flags.bits.hasAttach = 1;
-        z->attach0 = Zako_AllocAttachPoint_80057160(z, 0xA, 0x9C);
-        z->attach1 = Zako_AllocAttachPoint_80057160(z, 6, 0x70);
+        z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 0xA, 0x9C);
+        z->attach1 = (s32)Zako_AllocAttachPoint_80057160(z, 6, 0x70);
         Zako_InitOrbit_80055F3C(z, 8);
         z->flags.bits.init = 1;
     }
@@ -1904,7 +1860,8 @@ s32 Mechanism_SpinBarXUpdate_80140B84(Mechanism *bar) {
     for (i = 0; i < 2; i++) {
         ang = bar->unk6 + (i * 0x400);
         if (ang > 0x1000) ang -= 0x1000;
-        if (Math_PointToLineXZ_800934D8(&barPos, &playerPos, -ang, &hit) > bar->unk10) continue;
+        // Called through a cast where the bytes need it: it reads the s32 return value as u32.
+        if (((u32 (*)(Vec2s *, Vec2s *, s16, s32 *))Math_PointToLineXZ_800934D8)((Vec2s *)&barPos, (Vec2s *)&playerPos, -ang, (s32 *)&hit) > bar->unk10) continue;
 
         if (hit.d >= bar->unkE) continue;
         rot.vx = D_800EC2A0_player.posX - D_800B4E24_roomModels[bar->unkC].posX;
@@ -1982,9 +1939,9 @@ s32 Mechanism_DelayedAppearUpdate_80140ED4(Mechanism *self) {
         break;
     case 1:
         if (obj->unk32 == ((msg->unkC * 2) + 1)) {
-            Effect_SpawnChunks_80070310(obj, &D_801414C8_boxChunks[msg->unkA]);
-            Sound_PlaySEAt_80087AF8(0x4D, obj);
-            Sound_PlaySEAt_80087AF8(0x5F, obj);
+            Effect_SpawnChunks_80070310((SVECTOR *)obj, (ChunkParams *)&D_801414C8_boxChunks[msg->unkA]);
+            Sound_PlaySEAt_80087AF8(0x4D, (Vec3u *)obj);
+            Sound_PlaySEAt_80087AF8(0x5F, (Vec3u *)obj);
         }
         break;
     }
@@ -2017,6 +1974,7 @@ s32 Mechanism_TiltOnceInit_80140FF4(Mechanism *g) {
     g->state = 0;
     g->unk6 = 0;
     g->unk16 = 0;
+    // Called through a cast where the bytes need it: calls that pass 4 arguments; calls that read the return value as s32.
     obj->shape = ((s32 (*)(Mechanism *, RoomObj *, s32, s32))TiltPanel_UpdateBox_80092404)(g, obj, sizeX, sizeY);
     return 0;
 }

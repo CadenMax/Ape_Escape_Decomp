@@ -20,6 +20,10 @@
 #include "sound.h"
 #include "cd.h"
 #include "zako.h"
+#include "matrix.h"
+#include "card.h"
+#include "mem.h"
+#include "hud.h"
 
 #define TILE_HEAD(p) \
     (p)->b0 = 0; \
@@ -288,20 +292,13 @@ extern long VectorNormal(VECTOR *, VECTOR *);
 extern long SquareRoot0(long);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(void *m);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
-extern u32 Save_ProgressByte_8009648C(u32 idx);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DrawSync(s32);
-extern s32 Room_Stage_80010CC0(s32);
-extern void Stage_GetInfo_80097DEC(s32, void *);
 extern void VSync(s32);
 extern void ResetGraph(s32);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void Mem_Init_8008C0FC(void);
-extern s32 Room_Kind_80010CA4(s32);
-extern void Load_StartList_80011194(void *);
 extern void DebugText_Reset_8008C470(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
@@ -309,28 +306,13 @@ extern void DrawOTag(void *);
 extern s32 Save_SetEraBriefed_800965BC(s32 index);
 extern void SetDrawMove(void *, RECT *, s32, s32);
 extern s32 Save_StageStatus_80096660(s32);
-extern s32 TimeAttack_RankTimes_80097F40(s32);
 extern void Player_SetEyeTexture_80067C68(s32);
-extern void RoomModel_Bind_80015C54(void *arg0, u32 *arg1);
 extern void Room_SetAreaBoxes_800433A0(s32 *data);
-extern RoomModel *Mem_Smalloc_8008C17C(s32);
-extern void Model_Bind_80015AE0(ScriptModel *, u32 *);
-extern s32 Cd_PlayXA_80011F6C(s32 track);
 extern s32 Save_StageCoins_80098090(s32);
-extern s32 Font_StringWidth_800822C4(u8 *);
 extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
-extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s32);
 extern void SetDrawStp(void *, s32);
 extern s32 rsin(s32);
-extern void Model_DrawWireframe_8001C938(void *, s32 *, ScriptModel *);
-extern void RoomModel_Project_8001610C(void *, s32 *, s32 *);
-extern void RoomModel_Draw_80017F1C(void *, s32 *, void *, s32);
 extern void VectorNormalSS(s16 *, void *);
-extern void Matrix_FromDirXZ_80014824(void *, s32);
-extern void Model_PoseBones_800157A0(ScriptModel *, s32);
-extern void Model_ProjectVerts_80016A80(ScriptModel *);
-extern void Model_Draw_80017CF4(void *, s32 *, ScriptModel *);
-extern s32 Text_Width_8008DEFC(u8 *);
 extern int rcos(int);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
@@ -682,6 +664,7 @@ s32 Briefing_Main_8013683C(void) {
 
     // copy the stage name into D_800EC410_game+0x8108 (the level select writes its
     // chosen level's name there too)
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     id = Room_Stage_80010CC0(D_800EC410_game.room);
     c = D_8013B48C_stageNameIndex[id];
     if (c != -1) {
@@ -725,6 +708,7 @@ s32 Briefing_Intro_80136A1C(void) {
     D_8013B9D8_scriptCtl.unk48 = 0;
     n = 0;
 
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     switch (Room_Kind_80010CA4(D_800EC410_game.room)) {
     case 2:
         n = 2;
@@ -755,7 +739,7 @@ s32 Briefing_Intro_80136A1C(void) {
 
     D_8013AF04_introLoadList.file1 += n;
     D_8013AF04_introLoadList.file2 += n;
-    Load_StartList_80011194(&D_8013AF04_introLoadList);
+    Load_StartList_80011194((LoadEntry *)&D_8013AF04_introLoadList);
     D_8013B9D8_scriptCtl.clut = 0x3FDF;
     D_8013B9D8_scriptCtl.tpage = 6;
     D_8013B9D8_scriptCtl.scale = 0x10;
@@ -979,6 +963,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
 
         D_8013B4B6_introWaitTimer = 0;
 
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         if (Room_Kind_80010CA4(D_800EC410_game.room) == 10) {
             n = 2;
         } else {
@@ -1068,6 +1053,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
     RoomModels_Draw_80016F54();
     Briefing_UpdateModels_801399DC(D_8013B730_models);
 
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Room_Kind_80010CA4(D_800EC410_game.room) == 10) {
         Briefing_AnimateFaceTexture_80136EAC();
     }
@@ -1122,6 +1108,7 @@ s32 Briefing_Screen_801375B4(void) {
     case 0x3F:
     case 0x45:
     case 0x57:
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         if (D_800EC410_game.gameMode == 0x12 || Save_StageStatus_80096660(Room_Stage_80010CC0(D_800EC410_game.room)) > 0) {
             D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B090_script;
         } else {
@@ -1134,7 +1121,7 @@ s32 Briefing_Screen_801375B4(void) {
         break;
     }
 
-    Load_StartList_80011194(&D_8013AEE4_screenLoadList);
+    Load_StartList_80011194((LoadEntry *)&D_8013AEE4_screenLoadList);
     D_800EC410_game.bufIdx = 0;
     D_8013B9D8_scriptCtl.clut = 0x1B;
     D_8013B9D8_scriptCtl.tpage = 0x26;
@@ -1152,6 +1139,7 @@ s32 Briefing_Screen_801375B4(void) {
     D_800EC410_game.ultraTime = -1;
 
     if (D_800EC410_game.gameMode == 0x12) {
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         a = Room_Stage_80010CC0(D_800EC410_game.room);
         r = (Range *)TimeAttack_RankTimes_80097F40(a);
         Stage_GetInfo_80097DEC(a, (void *)0x1F800000);
@@ -1388,7 +1376,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
 void Briefing_BindExtraModel_801380DC(void) {
     Unk80154000 *s = (Unk80154000 *)0x80154000;
 
-    RoomModel_Bind_80015C54(&D_800B4E24_roomModels[4], &s->words[s->extraModelOfs]);
+    RoomModel_Bind_80015C54(&D_800B4E24_roomModels[4], (RoomModelHdr *)&s->words[s->extraModelOfs]);
 }
 
 // Stores the 0x80154000 file's section at word 13 in D_8013BA08_scriptCtlCounterLimits; nothing else in the module reads it.
@@ -1414,14 +1402,14 @@ s32 Briefing_LoadModels_80138138(s32 n) {
     D_800EC410_game.modelCount = *(base + (u16)base[12]);
     Room_SetAreaBoxes_800433A0(0);
     // arr is never read; the extra temp changes register allocation, needed for the byte match
-    D_800B4E24_roomModels = arr = Mem_Smalloc_8008C17C((D_800EC410_game.modelCount + 1) << 5);
+    D_800B4E24_roomModels = arr = (RoomModel *)Mem_Smalloc_8008C17C((D_800EC410_game.modelCount + 1) << 5);
 
     for (i = 0; i < D_800EC410_game.modelCount; i++) {
         D_800B4E24_roomModels[i].posX = D_800EC410_game.modelPlacements[i].x;
         D_800B4E24_roomModels[i].posZ = D_800EC410_game.modelPlacements[i].z;
         D_800B4E24_roomModels[i].posY = D_800EC410_game.modelPlacements[i].y;
         D_800B4E24_roomModels[i].areaMask = 0;
-        RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u32 *)D_800EC410_game.modelTable + (u16)((u32 *)D_800EC410_game.modelTable)[D_800EC410_game.modelPlacements[i].model + 1]);
+        RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (RoomModelHdr *)((u32 *)D_800EC410_game.modelTable + (u16)((u32 *)D_800EC410_game.modelTable)[D_800EC410_game.modelPlacements[i].model + 1]));
         nd = (RoomModel *)((i << 5) + (u32)D_800B4E24_roomModels);
         nd->rotOrMtx = D_800EC410_game.modelPlacements[i].rot;
         nd->model->flags &= 0xFFFF1FFF;
@@ -1429,7 +1417,7 @@ s32 Briefing_LoadModels_80138138(s32 n) {
     }
 
     for (i = 0; i < n; i++) {
-        Model_Bind_80015AE0(&D_8013B730_models[i], base + (u16)base[i + 1]);
+        Model_Bind_80015AE0((SkinnedModel *)&D_8013B730_models[i], (u8 *)(base + (u16)base[i + 1]));
         q = (u32 *)(((u16)base[i + 6] << 2) + (u32)base);
         D_8013B730_models[i].animData = q + *q + 1;
         D_8013B730_models[i].anims = (AnimRange *)(base + (u16)base[i + 6] + 1);
@@ -1653,6 +1641,7 @@ void Briefing_RunScript_801385B0(void) {
             } else {
                 m = 0;
 
+                // Called through a cast where the bytes need it: it reads the s16 return value as s32.
                 switch (Room_Kind_80010CA4(w)) {
                 case 2:
                     m = 1;
@@ -1748,6 +1737,7 @@ void Briefing_DrawCounts_80138E04(void) {
     D_8013B9D8_scriptCtl.x = 0x40;
     D_8013B9D8_scriptCtl.y = 0xC8;
     Briefing_DrawText_80139660(buf);
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     FMT(buf, Save_StageCoins_80098090(Room_Stage_80010CC0(D_800EC410_game.room)), sc->coinTotal);
     D_8013B9D8_scriptCtl.x = 0xB4;
     D_8013B9D8_scriptCtl.y = 0xC8;
@@ -1822,8 +1812,9 @@ void Briefing_DrawStageInfo_80139248(void) {
     }
 
     sc = (DrawStageInfoScratch *)0x1F800000;
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     lvl = Room_Stage_80010CC0(m);
-    Stage_GetInfo_80097DEC(lvl, sc);
+    Stage_GetInfo_80097DEC(lvl, (struct StageInfo *)sc);
 
     switch (D_800EC410_game.gameMode) {
     case 0xA:
@@ -1842,7 +1833,7 @@ void Briefing_DrawStageInfo_80139248(void) {
             }
             break;
         case 1:
-            Stage_GetInfo_80097DEC(0x18, sc->stage18);
+            Stage_GetInfo_80097DEC(0x18, (struct StageInfo *)sc->stage18);
 
             if ((s16)sc->stage18Status > 0) {
                 v = (s16)sc->stageMonkeys - (s16)sc->monkeysCaught;
@@ -1867,7 +1858,7 @@ void Briefing_DrawStageInfo_80139248(void) {
         v = (s16)sc->monkeysToCatchTimeAttack;
         Briefing_DrawLines_8013912C(D_8013B578_linesCapture, 3);
         Briefing_DrawBigNumber_8013982C(0x80, 0x58, v);
-        r = TimeAttack_RankTimes_80097F40(lvl);
+        r = (s32)TimeAttack_RankTimes_80097F40(lvl);
         g = D_800EC410_game.nextRankTime;
         if (g != -1) {
             // the line tables are 3-entry rows back to back from D_8013B578_linesCapture; row 7 (0x8013B5F6) is
@@ -1877,7 +1868,7 @@ void Briefing_DrawStageInfo_80139248(void) {
             Briefing_DrawLines_8013912C(q, 1);
             x = Font_StringWidth_800822C4(Briefing_NthString_801361D8(D_8013B4CC_messages, D_8013B578_linesCapture[7 * 3].message));
             Hud_DrawTime_8005F9A8(q->x + x + 0x18, 0xC0, g);
-            Hud_DrawRankIcon_8005F6BC(q->x + x, 0xB8, g, r);
+            Hud_DrawRankIcon_8005F6BC(q->x + x, 0xB8, g, (s16 *)r);
         }
         break;
     }
@@ -2081,7 +2072,7 @@ void Briefing_UpdateModels_801399DC(ScriptModel *arr) {
         }
 
         VectorNormalSS(&p->dirX, m);
-        Matrix_FromDirXZ_80014824(m, p->boneMats);
+        Matrix_FromDirXZ_80014824((u16 *)m, (u16 *)p->boneMats);
         p->animFrame++;
         tbl = p->anims;
         if ((s16)tbl[(u16)p->anim].end < p->animFrame) {
@@ -2093,8 +2084,8 @@ void Briefing_UpdateModels_801399DC(ScriptModel *arr) {
             }
         }
 
-        Model_PoseBones_800157A0(p, 1);
-        Model_ProjectVerts_80016A80(p);
+        Model_PoseBones_800157A0((SkinnedModel *)p, 1);
+        Model_ProjectVerts_80016A80((SkinnedModel *)p);
 
         if (p->flags & 2) {
             if (D_800EC410_game.gameMode == 0x17) {
@@ -2108,15 +2099,15 @@ void Briefing_UpdateModels_801399DC(ScriptModel *arr) {
             }
 
             Briefing_ClampVertsY_80139F18(1, p->model->vertCount, k);
-            Model_Draw_80017CF4(D_800EC410_game.ot, &D_800EA120_vertWork, p);
+            Model_Draw_80017CF4(D_800EC410_game.ot, &D_800EA120_vertWork, (BoundModel *)p);
             Briefing_ClampVertsY_80139F18(0, p->model->vertCount, k);
-            Model_DrawWireframe_8001C938(D_800EC410_game.ot, &D_800EA120_vertWork, p);
+            Model_DrawWireframe_8001C938(D_800EC410_game.ot, (struct ProjVertS16 *)&D_800EA120_vertWork, (BoundModel *)p);
             Briefing_CopySplitRow_80139E44(k);
         } else {
-            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)p);
 
             if (D_8013B9D8_scriptCtl.unk48 != 0) {
-                RoomModel_Project_8001610C(&D_800B4E24_roomModels[4], &D_800E9D40_boneMat1, &D_800E7DC0_projVerts);
+                RoomModel_Project_8001610C(&D_800B4E24_roomModels[4], (MATRIX *)&D_800E9D40_boneMat1, &D_800E7DC0_projVerts);
                 RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[4], 0);
             }
         }

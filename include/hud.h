@@ -1,5 +1,6 @@
 #ifndef HUD_H
 #define HUD_H
+#include "libgpu.h"
 
 // The HUD panel state: the single object D_800F4E70_hudPanels, 0x24 bytes (the
 // last field used is the s32 at 0x20; the next symbol, D_800F4EA0_playerAnimSets,
@@ -39,5 +40,30 @@ typedef struct HudPanels {
     s16 playerBlink;        // 0x1E Spike's blink frames after a hit (alias D_800F4E8E_playerBlink)
     s32 flags;              // 0x20 HUD_* panel bits; 0x32 on room entry (alias D_800F4E90_hudPanelFlags)
 } HudPanels;
+
+// defined elsewhere; declared here for the prototypes below
+struct RoomColour;
+struct XStep24;
+
+// src/game/ui/hud.c
+extern void Room_BuildFadeTextures_8005E81C(RECT *rect, s32 idx, struct RoomColour col);
+extern void Hud_DrawRankIcon_8005F6BC(s32 x, s32 y, u32 v, s16 *arr);
+extern void Hud_DrawNumber_8005F8AC(struct XStep24 *x, s32 y, s32 value);
+
+// src/game/ui/hud_debug.c
+extern void EmptyStub_8005E030(s32 unused0, s32 unused1);
+
+// src/game/ui/message_window.c
+extern unsigned char MessageWindow_IsOpen_8008E01C(void);
+
+// src/game/ui/pause.c
+extern signed char Pause_GetState_8007F634(void);
+extern s32 Font_StringWidth_800822C4(u8 *str);
+extern void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette);
+
+// src/game/ui/text.c
+extern u8 *Text_NextGlyph_8008DE48(u8 *s, u16 *out);
+extern void Text_Print_8008DEA8(void *s);
+extern s32 Text_Width_8008DEFC(u8 *str);
 
 #endif

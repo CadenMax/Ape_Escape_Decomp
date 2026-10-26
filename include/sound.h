@@ -362,11 +362,39 @@ typedef struct SoundState {
 
 extern s32 Sound_FreeLoopSlot_800881F8(s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern s32 Sound_PlaySE_800878D0(s32);
+extern s32 Sound_PlaySE_800878D0(s32 id);
 extern s32 Sound_SetBGMVolume_80086488(s32, s32);
 extern s32 Sound_StartBGM_80087534(void);
 extern s32 Sound_StopAndUnload_800870A8(s32);
 extern s32 Sound_StopSEResetVolume_80086248(void);
-extern s32 Sound_StopSE_80088144(s32, s32);
+extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
+
+// defined elsewhere; declared here for the prototypes below
+struct VolumeOut;
+
+// src/game/sound/snd.c
+extern void Snd_Tick_8009BB70(void);
+extern s16 Snd_OpenBank_800A1B3C(u32 src, SndBankHdr *hdr, u32 spu);
+extern int Snd_IsDmaBusy_800A1D88(void);
+extern s16 Snd_CloseBank_800A1DAC(s16 bank);
+extern s16 Snd_OpenSeq_800A1E90(s16 bank, u8 *data);
+extern s16 Snd_FadeChannel_800A26AC(s16 seq, s16 ch, s16 target, s16 frames);
+extern s32 Snd_PlaySE_800A3238(s32 bank, s32 prog, s32 key);
+extern s16 Snd_PlaySEEx_800A3298(u8 bank, u8 prog, u8 key, s16 volL, s16 volR, s16 pitch);
+
+// src/game/sound/sound.c
+extern s32 Sound_SetVolume_800863BC(s32 seVol, s32 bgmVol);
+extern short Sound_GetBGMSeq_800864E0(void);
+extern short Sound_GetStartedBGMSeq_800864F0(void);
+extern s32 Sound_GetVolume_8008658C(struct VolumeOut *out);
+extern s32 Sound_Shutdown_80087334(void);
+extern s32 Sound_PlaySEAt_80087AF8(s32 se, Vec3u *pos);
+extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
+extern s32 Sound_ScaleSEVolume_80087C7C(s16 arg0, s16 handle, s16 num, s16 den);
+extern s32 Sound_SetSEPitch_80087D00(s32 arg0, s16 handle, s16 pitch);
+extern s32 Sound_SetStereo_80087D3C(s16 stereo);
+extern s16 Sound_FindLoopHandle_80088358(s16 sound);
+extern s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 rangeOrMonkey, void *posPtr);
+extern s32 Sound_ClearFrameSE_80088650(void);
 
 #endif

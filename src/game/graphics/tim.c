@@ -7,9 +7,12 @@
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"                     // RECT (MoveImage, SetDrawMove)
+#include "roommodel.h"
+#include "debug.h"
+#include "mem.h"
 
 // An entry of the room's VRAM move list (D_800B99B0_vramMoveList).
-typedef struct {
+typedef struct VramMoveEntry {
     u8 type;                            // entry type (1, 2, 3; 0 ends the list)
     u8 unk1;                            // type 1 is copied by Vram_MoveList only when 1, and per frame by Vram_AnimateTextures only when 0
     u8 unk2[2];
@@ -35,13 +38,10 @@ extern VramMoveList D_800B99B0_vramMoveList;
 
 u8 *Tim_UnpackRle4A_80068F6C(u8 *src, u32 size);
 u8 *Tim_UnpackRle4B_8006901C(u8 *src, u32 size);
-extern void DebugText_Log_8008D144(char *, s32);
 extern void LoadImage2(u32 *, void *);
 extern void DrawSync(s32);
 extern void printf(char *, u32);
 extern void exit(s32);
-extern void Mem_Sfree_8008C144(void *);
-extern u8 *Mem_Smalloc_8008C17C(s32 size);
 extern void MoveImage(RECT *, u16, u16);
 extern void SetDrawMove(void *, RECT *, s32, s32);
 
@@ -66,7 +66,7 @@ void Tim_LoadList_80068D70(u32 *p) {
         id = *p;
         switch (id) {
         default:
-            DebugText_Log_8008D144(D_800A5CB0_strTimCount, n);
+            DebugText_Log_8008D144((s32)D_800A5CB0_strTimCount, n);
             return;
         case 0x10:
             p++;

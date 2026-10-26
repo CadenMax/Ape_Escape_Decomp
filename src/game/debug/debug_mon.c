@@ -6,6 +6,7 @@
 // D_800AED6C_monParamMenuItems) starts on a 16-byte boundary (build/tu-map/main.tsv).
 #include "ctx.h"
 #include "monkey.h"
+#include "debug.h"
 
 // The debug menu's main window D_800B00EC_debugMenuMain as these setups fill it.
 typedef struct DebugMenuMain {
@@ -30,10 +31,6 @@ extern void *D_800B4E04_radarTarget;
 extern MonParams *D_800B4DB0_monParams;
 
 int DebugMenu_MonParamsChanged_80043378(s32 v);
-extern void DebugMenu_BindValue_8007D240(void *, void *, s32);
-extern void DebugMenu_SetRange_8007D2F0(void *, s32, s32);
-extern void DebugMenu_SetCallback_8007D2FC(void *, void *);
-extern void DebugMenu_SetStep_8007D304(void *, s32);
 
 void DebugMenu_SetupMonCount_80043080(void) {
     DebugMenuMain *p;
@@ -41,11 +38,11 @@ void DebugMenu_SetupMonCount_80043080(void) {
     p = &D_800B00EC_debugMenuMain;
     p->monCountItems = D_800AED00_monCountMenuItems;
     p->monParamItems = D_800AED6C_monParamMenuItems;
-    DebugMenu_BindValue_8007D240(D_800AED00_monCountMenuItems, D_800F459C_totalMonkeys, 1);
+    DebugMenu_BindValue_8007D240((struct Item *)D_800AED00_monCountMenuItems, D_800F459C_totalMonkeys, 1);
     p = (DebugMenuMain *)&D_800AED00_monCountMenuItems[1]; // the second count row, through the same pointer
-    DebugMenu_SetRange_8007D2F0(D_800AED00_monCountMenuItems, 0, 8);
-    DebugMenu_BindValue_8007D240(p, D_800AEC46_aliveMonkeys, 1);
-    DebugMenu_SetRange_8007D2F0(p, 0, 4);
+    DebugMenu_SetRange_8007D2F0((struct Item *)D_800AED00_monCountMenuItems, 0, 8);
+    DebugMenu_BindValue_8007D240((struct Item *)p, D_800AEC46_aliveMonkeys, 1);
+    DebugMenu_SetRange_8007D2F0((struct Item *)p, 0, 4);
 }
 
 void DebugMenu_SetupMonParams_80043110(s32 idx) {
@@ -58,24 +55,24 @@ void DebugMenu_SetupMonParams_80043110(s32 idx) {
     item = D_800AED6C_monParamMenuItems;
     fn = DebugMenu_MonParamsChanged_80043378;
 
-    DebugMenu_BindValue_8007D240(item, D_800B4E04_radarTarget, 0);
-    DebugMenu_SetRange_8007D2F0(item, 0, 7);
-    DebugMenu_SetCallback_8007D2FC(item++, fn);
+    DebugMenu_BindValue_8007D240((struct Item *)item, D_800B4E04_radarTarget, 0);
+    DebugMenu_SetRange_8007D2F0((struct Item *)item, 0, 7);
+    DebugMenu_SetCallback_8007D2FC((struct Item *)(item++), fn);
     item++;
     for (i = 0; i < 8; item++, i++) {
-        DebugMenu_BindValue_8007D240(item, &D_800B4DB0_monParams[m->id].sight[i], 1);
-        DebugMenu_SetStep_8007D304(item, 0xA);
+        DebugMenu_BindValue_8007D240((struct Item *)item, &D_800B4DB0_monParams[m->id].sight[i], 1);
+        DebugMenu_SetStep_8007D304((struct Item *)item, 0xA);
     }
 
     item++;
-    DebugMenu_BindValue_8007D240(item++, &D_800B4DB0_monParams[m->id].speed1, 1);
-    DebugMenu_BindValue_8007D240(item++, &D_800B4DB0_monParams[m->id].speed2, 1);
-    DebugMenu_BindValue_8007D240(item++, &D_800B4DB0_monParams[m->id].attacks[0].count, 0);
-    DebugMenu_BindValue_8007D240(item++, &D_800B4DB0_monParams[m->id].attacks[1].count, 0);
-    DebugMenu_BindValue_8007D240(item++, &D_800B4DB0_monParams[m->id].attacks[2].count, 0);
-    DebugMenu_BindValue_8007D240(item++, &D_800B4DB0_monParams[m->id].attacks[4].count, 0);
-    DebugMenu_BindValue_8007D240(item++, &D_800B4DB0_monParams[m->id].attacks[3].count, 0);
-    DebugMenu_BindValue_8007D240(item++, &D_800B4DB0_monParams[m->id].attacks[7].count, 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(item++), &D_800B4DB0_monParams[m->id].speed1, 1);
+    DebugMenu_BindValue_8007D240((struct Item *)(item++), &D_800B4DB0_monParams[m->id].speed2, 1);
+    DebugMenu_BindValue_8007D240((struct Item *)(item++), &D_800B4DB0_monParams[m->id].attacks[0].count, 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(item++), &D_800B4DB0_monParams[m->id].attacks[1].count, 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(item++), &D_800B4DB0_monParams[m->id].attacks[2].count, 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(item++), &D_800B4DB0_monParams[m->id].attacks[4].count, 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(item++), &D_800B4DB0_monParams[m->id].attacks[3].count, 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(item++), &D_800B4DB0_monParams[m->id].attacks[7].count, 0);
 }
 
 // DebugMenu_MonParamsChanged_80043378 - verified byte-identical

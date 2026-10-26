@@ -16,6 +16,9 @@
 #include "sound.h"
 #include "cd.h"
 #include "monkey.h"
+#include "mem.h"
+#include "roommodel.h"
+#include "matrix.h"
 
 typedef struct {
     u8 tag[3];
@@ -143,7 +146,6 @@ extern void VectorNormal(VECTOR *, VECTOR *);
 extern int SquareRoot0(int);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Load_StartList_80011194(void *);
 extern void ResetGraph(s32);
 extern void func_8014019C(void);
 extern s32 func_80139F20(void);
@@ -158,20 +160,13 @@ extern void ClearImage(void *, s32, s32, s32);
 extern s32 Save_StageStatus_80096660(s32);
 extern s32 Save_TotalMonkeysCaught_80096390(u8 *counts);
 extern void Mem_Init_8008C0FC(void);
-extern u8 *Mem_Smalloc_8008C17C(s32);
-extern void RoomModel_Bind_80015C54(Model *, void *);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void Room_ApplyFog_80032418(void);
-extern void Matrix_Identity_8004639C(void *);
 extern s32 Stage_FirstRoom_8009772C(s32);
 extern void *Save_GetRoomMonkeyStates_80096384(void);
-extern void Cd_ReadSectors_800113CC(s32, s32, s32, s32);
 extern void RotMatrixZ(s32, MATRIX *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void RotMatrixX(s32, MATRIX *);
-extern void RoomModel_Project_8001610C(s32, MATRIX *, u8 *);
-extern void Model_DrawFlags7_8001A434(OtTag *, u8 *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern void LoadImage2(RECT *rect, u32 *data);
 extern void printf(char *fmt, u32 arg);
@@ -488,7 +483,7 @@ s32 MonkeyBook_Main_80136AB8(void) {
     DrawBuffer *buf;
 
     rect = D_80138EBC_clearRect;
-    Load_StartList_80011194(D_801391C8_loadList);
+    Load_StartList_80011194((LoadEntry *)D_801391C8_loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
@@ -609,8 +604,8 @@ s32 MonkeyBook_Init_80136CC4(void) {
 
     for (i = 1; i <= count; i++) {
         if (((SourceEntry *)archive)[i].type == 2) {
-            RoomModel_Bind_80015C54(&D_8013947C_models[i - 1],
-                         (u32 *)archive + ((SourceEntry *)archive)[i].offset);
+            RoomModel_Bind_80015C54((RoomModel *)&D_8013947C_models[i - 1],
+                         (RoomModelHdr *)((u32 *)archive + ((SourceEntry *)archive)[i].offset));
         }
     }
 
@@ -731,7 +726,7 @@ s32 MonkeyBook_LoadMonkeyData_80137308(s32 monkey)
 
     D_801391B6_fadeState = 4;
     record = MonkeyBook_MonkeyRecordIndex_801371C0(monkey);
-    Cd_ReadSectors_800113CC(0x54, record * 7, 7, (*(s32 *)&D_80139478_monkeyData));
+    Cd_ReadSectors_800113CC(0x54, record * 7, 7, (void *)((*(s32 *)&D_80139478_monkeyData)));
     return 0;
 }
 
@@ -1319,9 +1314,9 @@ s32 MonkeyBook_DrawSpinningModel_80138978(void) {
     RotMatrixZ(D_801391C0_spinAngle / 8, &m);
     RotMatrixY(D_801391C0_spinAngle / 8, &m);
     RotMatrixX(D_801391C0_spinAngle / 8, &m);
-    RoomModel_Project_8001610C((*(s32 *)&D_8013947C_models), &m, D_800E7DC0_projVerts);
+    RoomModel_Project_8001610C((RoomModel *)((*(s32 *)&D_8013947C_models)), &m, (s32 *)D_800E7DC0_projVerts);
     buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    Model_DrawFlags7_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, (*(s32 *)&D_8013947C_models));
+    Model_DrawFlags7_8001A434(&buf->ot[0xFFF], D_800E7DC0_projVerts, (RoomModel *)((*(s32 *)&D_8013947C_models)));
     t = Math_StepToward_800463C4(D_801391C4_spinSpeed, 0x10, 0x20);
     D_801391C4_spinSpeed = t;
     D_801391C0_spinAngle += t;

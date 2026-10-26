@@ -2,7 +2,7 @@
 #include "skiracer.h"
 #include "ski.h"
 
-typedef struct {
+typedef struct Pose {
     s16 v[0x2C];
 } Pose;
 
@@ -62,9 +62,6 @@ extern u8 *D_80140464_modelPrimCursor;
 extern s32 D_80140468_modelViewX;
 extern s32 D_8014046C_modelViewZ;
 
-extern s16 Ski_DrawModel_8010F374(s16, s32, s32, s32, s32, Pose *, u32 *);
-extern s32 Ski_GetTerrainHeight_80117324(s16 px, s16 pz);
-extern s32 Ski_Atan2_8011DD7C(s32, s32);
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 extern void ClearOTag(u32 *, s32);
 extern void AddPrim(u32 *, void *);
@@ -163,13 +160,14 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
     ClearOTag(work, 0x40);
     SetGeomScreen(D_8014039E_geomScreen);
     SetGeomOffset(D_80140412_geomOffsetX, D_80140414_geomOffsetY);
-    res = Ski_DrawModel_8010F374(D_80141E30_racers[idx].character, obj->x, obj->y, obj->z, rel, pose, work);
+    res = Ski_DrawModel_8010F374(D_80141E30_racers[idx].character, obj->x, obj->y, obj->z, rel, (SVECTOR *)pose, work);
     {
         s32 k = -0x1000;
 
         // loading D_8014046C_modelViewZ first gives the target's load order
         t = D_8014046C_modelViewZ;
-        t = Ski_Atan2_8011DD7C(D_80140468_modelViewX, k - abs(t));
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+        t = ((s32 (*)(s32, s32))Ski_Atan2_8011DD7C)(D_80140468_modelViewX, k - abs(t));
         if (t & 0x800) {
             t |= k;
         } else {

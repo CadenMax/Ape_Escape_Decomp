@@ -17,23 +17,21 @@
 #include "player.h"
 #include "hud.h"
 #include "sound.h"
+#include "cd.h"
+#include "card.h"
 
 extern s16 D_800B38A4_stageStartState;
 extern u16 D_800B38A6_stageStartTimer;
 extern s32 Stage_IsTimed_80097758(void);
-extern s32 Cd_PlayXA_80011F6C(s32 track);
 extern void Hud_ShowCookies_8005E45C(s32);
 extern void Countdown_SetDigit_80098410(s32);
 extern void StageClock_Start_8005DD48(void);
-extern s32 Room_EntryShowsHud_80097700(void);
 extern HudPanels D_800F4E70_hudPanels;
 extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
 extern s16 D_800B38A0_leaveStageTimer;
 extern s16 D_800B38A2_leaveStageState;
-extern s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance);
 extern void Camera_StartLeaveStageShot_8004BC7C(void);
 extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
-extern void Hud_DrawNumber_8005F8AC(s32, s32, s32);
 extern void Hud_DrawLivesIcon_8005F62C(s32, s32);
 extern void EventCam_StartSequence_8004D75C(void);
 extern void Camera_StartStageClearShot_8004BC10(void);
@@ -122,7 +120,8 @@ s32 Transition_StageStartUpdate_80095110(void) {
         Game_Transition_8005D130((D_800EC410_game.transitionReq.h & 0x6000) | 3, D_800EC410_game.room, D_800EC410_game.entrance);
         Player_SetMode_8007B3D4(0);
 
-        if (Room_EntryShowsHud_80097700() != 0) {
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+        if (((s32 (*)(void))Room_EntryShowsHud_80097700)() != 0) {
             Hud_ShowLivesPanel_800956E0(0, 0);
             Hud_ShowMonkeyPanel_80095324(0);
             Hud_ShowCookies_8005E45C(0);
@@ -399,7 +398,7 @@ s32 Hud_DrawLivesPanel_80095770(void) {
     }
 
     if (f) {
-        Hud_DrawNumber_8005F8AC(0x4C, numberY, lim);
+        Hud_DrawNumber_8005F8AC((struct XStep24 *)0x4C, numberY, lim);
     }
 
     Hud_DrawLivesIcon_8005F62C(0x14, slideY + 0xD0);

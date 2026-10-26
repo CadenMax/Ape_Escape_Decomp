@@ -15,6 +15,7 @@
 #include "sound.h"
 #include "cd.h"
 #include "pad.h"
+#include "mem.h"
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -147,7 +148,6 @@ extern POLY_G4 *D_800EC414_gamePrim;
 extern void ResetGraph(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DrawSync(s32);
-extern void Load_StartList_80011194(void *);
 extern void VSync(s32);
 extern void DebugText_Reset_8008C470(void);
 extern void PutDispEnv(void *);
@@ -155,7 +155,6 @@ extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void LoadImage(RECT *arg0, void *arg1);
 extern s32 Sound_FadeOutBGM_800876E4(void);
-extern void *Mem_Smalloc_8008C17C(s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 
@@ -179,9 +178,9 @@ s32 Credits_Main_80136000(void) {
     DrawSync(0);
 
     if (D_800EC410_game.gameMode == 0x1D) {
-        Load_StartList_80011194(D_80137840_loadListEnd1);
+        Load_StartList_80011194((LoadEntry *)D_80137840_loadListEnd1);
     } else {
-        Load_StartList_80011194(D_80137860_loadListEnd2);
+        Load_StartList_80011194((LoadEntry *)D_80137860_loadListEnd2);
     }
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();
@@ -712,7 +711,7 @@ void Credits_InitMesh_80137374(void) {
     s32 ang;
     s32 r;
 
-    (* &D_80138568_mesh) = Mem_Smalloc_8008C17C(0x600);
+    (* &D_80138568_mesh) = (Cell *)Mem_Smalloc_8008C17C(0x600);
     p = (*(Foo **)&D_80138568_mesh);
     base = 0;
     i = 0;

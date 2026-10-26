@@ -6,7 +6,6 @@ extern s16 D_80135D4E_stickY;
 extern s16 D_80135D4C_stickX;
 extern s16 D_80169238_deadzoneRing[][2];
 extern s32 D_80169030_deadzoneScale[];
-extern s16 Boxing_Atan2_80110B90(s16 x, s16 y);
 
 // applies the deadzone to the stick bytes the caller passes; it does not read the pad itself
 void Boxing_ReadStick_80111120(s16 x, s16 y) {

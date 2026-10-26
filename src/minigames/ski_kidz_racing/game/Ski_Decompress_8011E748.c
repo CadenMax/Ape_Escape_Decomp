@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "minigame_heap.h"
+#include "ski.h"
 
 extern s16 D_801FFFFF_heapPanic __attribute__((section(".data")));
 

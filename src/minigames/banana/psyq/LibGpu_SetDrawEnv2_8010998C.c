@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "mini3_libgpu.h"
 
 extern s16 D_8011644C_vramWidth;
 extern s16 D_8011644E_vramHeight;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ski.h"
 
 extern u8 *D_801403FC_terrainPrimBufs;
 extern u8 *D_80140440_courseData;
@@ -9,19 +10,13 @@ extern s32 D_801403A8_pad1Held;
 extern s32 D_80140394_padHeld;
 extern s32 D_80140434_padPressed;
 extern s16 D_80179C2C[5]; // [0] and [4] set 0 here; nothing reads the array
-extern void Ski_PlayMenuBGM_8010A094(void);
-extern void Ski_Free_8011F0D4(void *ptr);
-extern void Ski_FreeIfSet_8011F198(void *ptr);
-extern u8 *Ski_LoadFile_8011E4E0(u8 *, s32);
 extern void Ski_ResetOTs_80123760(void);
-extern void Ski_ShowRefPage_80109B60(u8 *, s32);
 extern void Ski_UpdatePads_8011F930(void);
 extern void DrawSync(s32);
 extern void VSync(s32);
 extern s32 Ski_ReadPadButtons_80123710(s32);
 extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 extern void SetDispMask(s32);
-extern void Ski_ClearFrameBuffers_8011EB8C(s32);
 
 void Ski_RefPagesScreen_80109DA0(void) {
     u8 *m;
@@ -42,14 +37,14 @@ void Ski_RefPagesScreen_80109DA0(void) {
         D_80140440_courseData = 0;
     }
 
-    m = Ski_LoadFile_8011E4E0(T_80100000, 0);
+    m = Ski_LoadFile_8011E4E0((char *)T_80100000, 0);
     D_801403F8_raceFlags = 0;
     Ski_ResetOTs_80123760();
     sel = 0;
     D_801403B0_pad2Held = -1;
     D_801403A8_pad1Held = -1;
     D_80140394_padHeld = -1;
-    Ski_ShowRefPage_80109B60(m, 0);
+    Ski_ShowRefPage_80109B60((s32 *)m, 0);
 
     for (;;) {
         Ski_UpdatePads_8011F930();
@@ -83,13 +78,14 @@ void Ski_RefPagesScreen_80109DA0(void) {
 
         if (old != sel) {
             Ski_PlaySE_8011F2E0(1);
-            Ski_ShowRefPage_80109B60(m, sel);
+            Ski_ShowRefPage_80109B60((s32 *)m, sel);
         }
     }
 
     VSync(0);
     SetDispMask(1);
-    Ski_ClearFrameBuffers_8011EB8C(0);
+    // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
+    ((void (*)(s32))Ski_ClearFrameBuffers_8011EB8C)(0);
     Ski_FreeIfSet_8011F198(m);
     Ski_PlaySE_8011F2E0(0);
 }

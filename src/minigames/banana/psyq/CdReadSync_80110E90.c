@@ -4,7 +4,6 @@
 extern CdReadState D_80117A2C_cdReadState;
 extern s32 VSync(s32);
 extern s32 LibCd_cd_read_retry_80110B0C(s32 retry);
-extern void CdReady_8010DF94(s32, s32);
 
 s32 CdReadSync_80110E90(s32 mode, s32 result) {
     s32 r;
@@ -20,6 +19,6 @@ s32 CdReadSync_80110E90(s32 mode, s32 result) {
         }
     } while (mode == 0 && r > 0);
 
-    CdReady_8010DF94(1, result);
+    CdReady_8010DF94(1, (u8 *)result);
     return r;
 }

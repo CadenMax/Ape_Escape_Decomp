@@ -20,6 +20,11 @@
 #include "scanline.h"
 #include "ottag.h"
 #include "zako.h"
+#include "matrix.h"
+#include "cd.h"
+#include "mem.h"
+#include "sound.h"
+#include "hud.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -109,14 +114,11 @@ extern void VectorNormal(VECTOR *, VECTOR *);
 extern s32 SquareRoot0(s32);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(void *m);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void ResetGraph(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void DrawSync(s32);
-extern void Load_StartList_80011194(void *);
 extern void VSync(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
@@ -125,22 +127,12 @@ extern void Cd_Manage_800125B8(void);
 extern s32 Cd_StopXA_8001231C(void);
 extern s32 Sound_StopAndUnload_800870A8(s32 mode);
 extern s32 Load_StartTable_80011104(s32 kind, s32 n);
-extern s32 Load_Poll_800116C0(void);
 extern s32 Sound_StopSEResetVolume_80086248(void);
 extern void Room_SetAreaBoxes_800433A0(s32 *data);
-extern RoomModel *Mem_Smalloc_8008C17C(s32);
-extern void RoomModel_Bind_80015C54(RoomModel *rm, RoomModelHdr *hdr);
-extern void Model_Bind_80015AE0(ScriptModel *, void *);
-extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void Text_SetPos_8008DE90(s16 arg0, s16 arg1);
-extern void Text_Print_8008DEA8(s32 arg0);
 extern void SetDrawMove(void *, RECT *, s32, s32);
 extern void SetDrawStp(u8 *, s32);
 extern void VectorNormalSS(s16 *, void *);
-extern void Matrix_FromDirXZ_80014824(void *, s32);
-extern void Model_PoseBones_800157A0(ScriptModel *, s32);
-extern void Model_ProjectVerts_80016A80(ScriptModel *);
-extern void Model_Draw_80017CF4(void *, s32 *, GadgetModel *);
 extern void RotMatrixZ(s32, MATRIX *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
@@ -149,10 +141,7 @@ extern void memset(void *, s32, s32);
 extern s16 rsin(s32);
 extern s16 rcos(s32);
 extern void Radar_DrawGadgetModel_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
 extern void RotMatrixX(s32, MATRIX *);
-extern s32 Text_Width_8008DEFC(u8 *);
-extern void Cd_PlayXA_80011F6C(void *);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -317,7 +306,7 @@ s32 NewGadget_Main_80136208(void) {
         break;
     }
 
-    Load_StartList_80011194(&D_801389F4_loadList);
+    Load_StartList_80011194((LoadEntry *)&D_801389F4_loadList);
     D_800EC410_game.bufIdx = 0;
     D_80138CE0_scriptCtl.clut = 0x3FDF;
     D_80138CE0_scriptCtl.tpage = 0x26;
@@ -468,7 +457,7 @@ s32 NewGadget_Update_80136954(void) {
         D_800EC410_game.modelTable = ((u8 *)base + base->ent[4].off * 4);
         D_800EC410_game.modelPlacements = (void *)((s32 *)base + base->ent[5].off + 1);
         D_800EC410_game.modelCount = ((s32 *)base)[base->ent[5].off];
-        *pp = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
+        *pp = (RoomModel *)Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
 
         for (i = 0; i < D_800EC410_game.modelCount; i++) {
             D_800B4E24_roomModels[i].posX = D_800EC410_game.modelPlacements[i].x;
@@ -484,7 +473,7 @@ s32 NewGadget_Update_80136954(void) {
 
         for (i = 0; i < 2; i++) {
             t = &D_80138D40_models[i];
-            Model_Bind_80015AE0(t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
+            Model_Bind_80015AE0((SkinnedModel *)t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
             q = (s32 *)(((u16 *)base)[i * 2 + 6] * 4 + (u32)base);
             t->animData = (u32 *)(q + *q + 1);
             t->anims = (AnimRange *)((s32 *)base + ((u16 *)base)[i * 2 + 6] + 1);
@@ -757,9 +746,9 @@ void NewGadget_DrawText_80137210(u8 *text) {
 
 void NewGadget_PrintBold_80137330(s32 str) {
     Text_SetPos_8008DE90(D_80138CE0_scriptCtl.x, D_80138CE0_scriptCtl.y);
-    Text_Print_8008DEA8(str);
+    Text_Print_8008DEA8((void *)str);
     Text_SetPos_8008DE90((D_80138CE0_scriptCtl.x + 1), D_80138CE0_scriptCtl.y);
-    Text_Print_8008DEA8(str);
+    Text_Print_8008DEA8((void *)str);
 }
 
 // ---- Script ---------------------------------------------------------------
@@ -1092,7 +1081,7 @@ void NewGadget_UpdateModels_80137DEC(ScriptModel *arr) {
         }
 
         VectorNormalSS(&p->dirX, m);
-        Matrix_FromDirXZ_80014824(m, p->boneMats);
+        Matrix_FromDirXZ_80014824((u16 *)m, (u16 *)p->boneMats);
         p->animFrame++;
         tbl = p->anims;
         if ((s16)tbl[(u16)p->anim].end < p->animFrame) {
@@ -1100,9 +1089,9 @@ void NewGadget_UpdateModels_80137DEC(ScriptModel *arr) {
             p->anim = p->loopAnim;
         }
 
-        Model_PoseBones_800157A0(p, 1);
-        Model_ProjectVerts_80016A80(p);
-        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (GadgetModel *)p);
+        Model_PoseBones_800157A0((SkinnedModel *)p, 1);
+        Model_ProjectVerts_80016A80((SkinnedModel *)p);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)p);
     }
 }
 
@@ -1140,12 +1129,12 @@ void NewGadget_DrawGadget_801380D4(void) {
     case 7:
         m.t[2] = 0x200;
         Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[0], &m, &D_800E7DC0_projVerts);
-        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, &D_800EC190_rcRemoteModel[0]);
+        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, (BoundModel *)&D_800EC190_rcRemoteModel[0]);
         m.t[0] += 0x40;
         m.t[1] += 0x40;
         RotMatrixX(0x800, &m);
         Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[4], &m, &D_800E7DC0_projVerts);
-        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, &D_800EC190_rcRemoteModel[4]);
+        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, (BoundModel *)&D_800EC190_rcRemoteModel[4]);
         return;
     case 5:
         Matrix_Identity_8004639C(&m2);
@@ -1159,7 +1148,7 @@ void NewGadget_DrawGadget_801380D4(void) {
         return;
     default:
         Model_ProjectRigid_800161E0(&D_800EC120_gadgetModels[state], &m, &D_800E7DC0_projVerts);
-        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, &D_800EC120_gadgetModels[state]);
+        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, (BoundModel *)&D_800EC120_gadgetModels[state]);
         break;
     }
 }
@@ -1190,7 +1179,7 @@ s32 NewGadget_CenterTextX_801383D4(u8 *text) {
 }
 
 void NewGadget_PlayXA_80138464(void) {
-    Cd_PlayXA_80011F6C(D_80138D2C_xaTrack);
+    Cd_PlayXA_80011F6C((s32)D_80138D2C_xaTrack);
 }
 
 void NewGadget_DrawScanlines_8013848C(void) {

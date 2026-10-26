@@ -1,6 +1,8 @@
 #include "ctx.h"
+#include "roomobj.h"
+#include "sound.h"
 
-typedef struct {
+typedef struct Struct80055424 {
     u8 pad0[0x24];
     u16 posX;                           // object position (low half)
     u8 pad26[2];
@@ -9,11 +11,10 @@ typedef struct {
     u16 posZ;                           // object position (low half)
 } Struct80055424;
 
-extern void Sound_PlaySEAt_80087AF8(s32, Vec3u *);
-
 // Plays sound `se` at object `obj`'s position (+0x24/28/2C) with
 // Sound_PlaySEAt. 263 callers.
-void Obj_PlaySE_80055424(Struct80055424 *obj, s32 se) {
+void Obj_PlaySE_80055424(void *object, s32 se) {
+    Struct80055424 *obj = object;
     Vec3u local;
     Vec3u temp;
 

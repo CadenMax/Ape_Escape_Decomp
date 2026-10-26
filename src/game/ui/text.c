@@ -9,6 +9,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"
+#include "hud.h"
 
 // An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length;
 // read and written as libgpu.h's P_TAG.

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ski.h"
 
 extern u16 D_80138828_atanTable[];
 

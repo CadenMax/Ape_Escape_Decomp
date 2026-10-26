@@ -22,7 +22,6 @@ extern u32 D_80144E98_modelOts[][2][0x40];
 extern TILE D_80142B28_courseMapDots[][5];
 extern u16 D_801403BA_courseMapCenterX __attribute__((section(".data")));
 extern u16 D_801403BC_courseMapCenterY __attribute__((section(".data")));
-extern void Ski_DrawRacer_8011028C(SkiRacerRender *, s16, SVECTOR (*)[4], u32 *, s16, void *);
 extern void AddPrim(u32 *, void *);
 
 // Draws every racer for one view (Ski_DrawRacer_8011028C per racer) and, in view 0 when raceFlags & 0x140 (a race, or a replay with the HUD shown),

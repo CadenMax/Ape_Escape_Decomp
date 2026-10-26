@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ski.h"
 
 typedef union {
     struct {
@@ -125,7 +126,6 @@ extern s16 D_8013906C_sinTable[];
 extern MATRIX D_80142C08_viewMatrix;
 extern u8 D_80177E00_cellShadeColors[64][4];
 
-extern s16 Ski_Atan2_8011DD7C(s32, s32);
 extern void AddPrim(u32 *, void *);
 extern SVECTOR *ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern s32 AverageZ3(s32, s32, s32);

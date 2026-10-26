@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "boxing.h"
 
 extern s16 D_80135E4A_notPaused;
 extern s32 D_80135D8C_padPressed;
@@ -12,8 +13,6 @@ extern u16 D_8012ED44_pauseMenuTraining[];
 extern u16 D_8012ED50_pauseMenuVs[];
 extern u8 D_8012F198_pauseText[];
 extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void Boxing_PrintText_80104BA4(u8 *);
-extern void Boxing_DrawMenu_801154EC(u16 *, s32, RECT *);
 extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
 
 s32 Boxing_PauseMenu_80115728(void) {
@@ -84,7 +83,8 @@ s32 Boxing_PauseMenu_80115728(void) {
     }
 
     Boxing_PrintText_80104BA4(D_8012F198_pauseText);
-    Boxing_DrawMenu_801154EC(tbl, D_80135E36_menuTimer, &r);
+    // Called through a cast where the bytes need it: it passes s32 where the function takes u16.
+    ((void (*)(s32 *, s32, RECT *))Boxing_DrawMenu_801154EC)((s32 *)tbl, D_80135E36_menuTimer, &r);
     r.y = 0x58;
     r.h = 0x3E;
     Boxing_DrawFrame_80114F98(&r, D_80135D50_hudOt + 0xE, 0xF);

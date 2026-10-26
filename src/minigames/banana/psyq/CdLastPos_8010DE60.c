@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libcd.h"
 
 extern int D_8011770C_cdLastPos;
 

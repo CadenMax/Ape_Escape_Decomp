@@ -9,6 +9,7 @@
 //
 #include "ctx.h"
 #include "zako.h"
+#include "player.h"
 
 extern s32 D_800EC2C4_playerPosX;
 extern s32 D_800EC2CC_playerPosZ;

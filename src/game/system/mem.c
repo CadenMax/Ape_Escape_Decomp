@@ -8,6 +8,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"
+#include "mem.h"
 
 // The debug view's lines are libgpu.h's LINE_F2, linked into the ordering table with its addPrim; the colour
 // word is written whole.
@@ -49,14 +50,14 @@ void Mem_SetBumpPtr_8008C138(s32 ptr) {
 }
 
 // Frees an allocation from Mem_Smalloc by clearing every pool block it owns.
-void Mem_Sfree_8008C144(s32 ptr) {
+void Mem_Sfree_8008C144(void *ptr) {
     s32 *p;
     s32 i;
 
     i = 0;
     p = D_800BF750_smallocOwners;
     do {
-        if (*p == ptr) {
+        if (*p == (s32)ptr) {
             *p = 0;
         }
 

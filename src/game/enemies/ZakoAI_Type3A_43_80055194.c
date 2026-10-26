@@ -1,17 +1,16 @@
 #include "ctx.h"
 #include "game.h"
 #include "zako.h"
+#include "gadget.h"
+#include "roomobj.h"
 
 // two overlay entry points that share one load address (Game.room 0x51 / 0x52)
 extern void D_8013D6B8_room51BreakBurst(s32, s32, s32);
 extern void D_8013D6B8_room52DefeatBurst(s32, s32, s32);
 extern void D_80141418_type3ABreakBurst(s32, s32, s32);
 
-extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
 extern void memset(void *, s32, s32);
-extern void Items_Drop_80083B78(s32, void *, s32, s32);
-extern void Obj_PlaySE_80055424(Zako *, s32);
 
 // The handler for zako types 0x3A, 0x43: D_800AF430_zakoHandlers[0x3A], [0x43] all point here.
 void ZakoAI_Type3A_43_80055194(Zako *o) {
@@ -32,7 +31,7 @@ void ZakoAI_Type3A_43_80055194(Zako *o) {
         }
 
         if (o->pathLen != 0) {
-            Zako_WarpToPathPoint_80058658(o, 0);
+            Zako_WarpToPathPoint_80058658((int)o, 0);
             Zako_FacePathPoint_8005868C(o, 1);
         }
 

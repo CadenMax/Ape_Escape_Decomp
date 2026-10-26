@@ -9,6 +9,7 @@
 // is one file as far as the layout shows. The file name is ours: no string in the module names a source file. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 #include "ctx.h"
+#include "card.h"
 
 typedef struct Entry {
     u8 pad[0x94];

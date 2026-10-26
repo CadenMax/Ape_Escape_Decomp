@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libcd.h"
 
 extern volatile u8 *D_801179B8_cdReg0;
 extern volatile u8 *D_801179C4_cdReg3;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ski.h"
 typedef struct { s32 unk0[5]; } StructC;
 typedef struct { s32 unk0[23]; } StructD;
 extern volatile u16 D_80140502_vsyncFlags;

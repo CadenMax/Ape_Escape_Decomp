@@ -9,6 +9,8 @@
 #include "roomobj.h"
 #include "vehicle.h"
 #include "gadget.h"
+#include "mem.h"
+#include "roommodel.h"
 
 // The vehicle's data block (Vehicle_Init's `data`): word offsets from its start.
 typedef struct VehicleFileHdr {
@@ -39,13 +41,10 @@ extern u8 D_8014186C_jungleRiverBoatRidden[];
 extern u8 D_8014163C_icicleCaveBoatIdle[];
 extern u8 D_80140AFC_icicleCaveBoatRidden[];
 
-extern Vehicle *Mem_BumpAlloc_8008C298(s32);
-extern void Model_Bind_80015AE0(void *, void *);
-extern void Model_BindRigid_80015D30(void *, void *);
 extern s16 rsin(s32);
 extern s16 rcos(s32);
 
-void Vehicle_RequestBoard_8009B490(void) {
+void Vehicle_RequestBoard_8009B490(s32 unused) {
     D_800EC2A0_player.flags = D_800EC2A0_player.flags | 0x10;
 }
 
@@ -53,9 +52,9 @@ void Vehicle_Init_8009B4AC(void *data, s32 kind) {
     VehicleFileHdr *hdr = data;
     Vehicle *o;
 
-    o = Mem_BumpAlloc_8008C298(0xAC);
+    o = (Vehicle *)Mem_BumpAlloc_8008C298(0xAC);
     D_800B4E84_vehicle = o;
-    Model_Bind_80015AE0(o, (u32 *)hdr + hdr->modelOfs);
+    Model_Bind_80015AE0((SkinnedModel *)o, (u8 *)((u32 *)hdr + hdr->modelOfs));
     o->dir.vy = 0;
     o->dir.vx = 0;
     o->dir.vz = 0x1000;
@@ -89,7 +88,7 @@ void Vehicle_Init_8009B4AC(void *data, s32 kind) {
     }
 
     if (kind == 1) {
-        Model_BindRigid_80015D30(o->extra.subModel, (u32 *)hdr + hdr->subModelOfs);
+        Model_BindRigid_80015D30((GadgetModel *)o->extra.subModel, (RigidModelHdr *)((u32 *)hdr + hdr->subModelOfs));
         o->hp = 6;
     }
 }

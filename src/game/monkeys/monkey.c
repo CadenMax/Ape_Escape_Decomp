@@ -24,6 +24,11 @@
 #include "player.h"
 #include "effect.h"
 #include "collision.h"
+#include "sound.h"
+#include "matrix.h"
+#include "roommodel.h"
+#include "mem.h"
+#include "debug.h"
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
@@ -207,43 +212,13 @@ extern void ScaleMatrix(s32, VECTOR *);
 extern s32 RotTransPers(Vec3s *, ScreenOut *, s32 *, s32 *);
 extern s32 VSync(s32);
 
-extern void Collision_Set_80071EA4(s32, void *, void *);
-extern void Collision_Remove_80072078(void *);
-extern CollisionShape *Collision_GetShape_800721D0(s32 arg0);
-extern s32 Target_Add_8007CDE8(void *target);
-extern void Target_Remove_8007CE24(void *);
 extern void Zako_SignalBySpawn_80052CC0(s16 spawnIdx, s8 signal);
-extern void Zako_GetHomeBySpawn_80052D24(s16, s32 *);
-extern s32 Zako_GetStatusBySpawn_80052C6C(s16);
-extern s32 Mechanism_GetInfo_8005B7DC(s32, MechanismInfo *);
-extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
-extern void Sound_PlaySEAt_80087AF8(s32, void *);
 extern s32 Sound_StartLoop_8008839C(s32, s32, s32);
 extern s32 Sound_StopLoop_800881A8(s16 sound, s32 handle);
-extern s32 EnemyShot_Spawn_80059324(SVECTOR *, Monkey *, s32, void *);
-extern void Effect_Hit_8006B42C(Vec3s *arg0);
-extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern void Effect_DrawGlow_8006AC50(SVECTOR *, s32, s32);
-extern void Effect_SpawnStreak_8006E13C(SVECTOR *, SVECTOR *, s32);
-extern void Matrix_FromDirXZ_80014824(void *, s32);
-extern void Matrix_FromDir_8001486C(void *, s32);
-extern void Anim_SampleTable_80014E54(void);
-extern void Model_GetRootTrans_800154FC(MonkeyTarget *, SVECTOR *);
-extern void Model_BuildBoneMats_80015524(Monkey *, s32);
-extern void Model_PoseBones_800157A0(Zako *, s32);
-extern void Model_Bind_80015AE0(void *, s32);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
-extern void Model_ProjectVerts_80016A80(Monkey *);
-extern void Model_Draw_80017CF4(void *, s32 *, void *);
-extern void Model_DrawWithClut_80017DB4(void *, s32 *, Monkey *, s32);
-extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
-extern void Mem_ZeroWords_80032728(void *, s32);
-extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void DebugMenu_SetupMonCount_80043080(void);
 extern void DebugMenu_SetupMonParams_80043110(s32);
 extern s32 Game_NoQuitPending_8005DD14(void);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
-extern void DebugText_PrintfForced_8008CCDC(void *, s32);
 extern void func_80036B98(void);
 
 void Monkey_RefreshNodeDest_800355FC(void);
@@ -329,7 +304,7 @@ s32 Monkey_CollisionOn_80033028(void) {
         ret = 0;
     } else {
         sp->flags2 = flags | 2;
-        Collision_Set_80071EA4(3, &sp->posX, sp);
+        Collision_Set_80071EA4(3, (CollisionShape *)&sp->posX, (CollisionOwner *)sp);
         Target_Add_8007CDE8(sp->rootTrans);
         ret = 1;
     }
@@ -348,7 +323,7 @@ s32 Monkey_CollisionOff_80033088(void) {
         ret = 0;
     } else {
         sp->flags2 = flags & ~2;
-        Collision_Remove_80072078(&sp->posX);
+        Collision_Remove_80072078((CollisionShape *)&sp->posX);
         Target_Remove_8007CE24(sp->rootTrans);
         ret = 1;
     }
@@ -416,7 +391,7 @@ void Monkeys_RestoreStates_80033318(void) {
             } else if (D_800B4DC8_curMonkey->state == 5) {
                 Zako_SignalBySpawn_80052CC0(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100, 4);
                 D_800B4DC8_curMonkey->state = 0;
-                Zako_GetHomeBySpawn_80052D24(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100, &D_800B4DC8_curMonkey->posX);
+                Zako_GetHomeBySpawn_80052D24(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100, (Vec3i *)&D_800B4DC8_curMonkey->posX);
                 Monkey_SetAction_80033240(0x2B);
             }
         }
@@ -449,7 +424,8 @@ void Monkeys_SaveStates_800334E8(void) {
 s32 Monkey_LinkMechanismOpen_800335F0(s32 id) {
     MechanismInfo info;
 
-    if (Mechanism_GetInfo_8005B7DC(id, &info) != -1) {
+    // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+    if (((s32 (*)(s32, Mechanism *))Mechanism_GetInfo_8005B7DC)(id, (Mechanism *)&info) != -1) {
         switch (info.type) {
         case 1:
             if ((info.value == 0) || (info.value == 5)) {
@@ -538,7 +514,7 @@ void Monkeys_UpdateVoiceQueue_800337E4(void) {
                 pos.vx = D_800E6840_monkeyVoiceQueue[i].x;
                 pos.vy = D_800E6840_monkeyVoiceQueue[i].y;
                 pos.vz = D_800E6840_monkeyVoiceQueue[i].z;
-                Sound_PlaySEAt_80087AF8(D_800E6840_monkeyVoiceQueue[i].sound, &pos);
+                Sound_PlaySEAt_80087AF8(D_800E6840_monkeyVoiceQueue[i].sound, (Vec3u *)&pos);
             }
         }
 
@@ -751,9 +727,9 @@ void Monkey_SpawnEnemyShot_80033CEC(s32 kind) {
     dir.vz = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
 
     if (kind == 6) {
-        EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, kind, (void *) (u8) (D_800AECD4_missileLaunchIdx++ % 5));
+        EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, kind, (s32)((void *) (u8) (D_800AECD4_missileLaunchIdx++ % 5)));
     } else {
-        EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, kind, &dir);
+        EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, kind, (s32)&dir);
     }
 }
 
@@ -848,7 +824,7 @@ void Monkey_FireGun_80033E6C(s16 kind) {
             Monkey_QueueVoice_80033764(100, 3);
         }
 
-        EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, j, &vel);
+        EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, j, (s32)&vel);
         D_800B4DC8_curMonkey->animFrame = D_800B4DC8_curMonkey->animStart + 1;
         D_800B4DC8_curMonkey->shotsLeft--;
     }
@@ -867,13 +843,13 @@ void Monkey_ThrowRunning_800342BC(s16 slot) {
     pos.vz = m->posZ;
 
     if (slot == 6) {
-        EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, 10, (void *)(Monkey_Rand_80032E50() % 3));
+        EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, 10, (s32)((void *)(Monkey_Rand_80032E50() % 3)));
     } else {
         // dir.vx is written three times; vy/vz go to EnemyShot_Spawn unset
         dir.vx = D_800B4DB8_monkeyTarget->posX - m->posX;
         dir.vx = D_800B4DB8_monkeyTarget->posY - m->posY;
         dir.vx = D_800B4DB8_monkeyTarget->posZ - m->posZ;
-        EnemyShot_Spawn_80059324(&pos, m, 5, &dir);
+        EnemyShot_Spawn_80059324(&pos, m, 5, (s32)&dir);
     }
 
     Monkey_QueueVoice_80033764(0x49, 0);
@@ -904,7 +880,7 @@ void Monkey_ThrowCoconut_8003442C(void) {
     dir.vx = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
     dir.vx = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     dir.vx = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
-    EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, 8, &dir);
+    EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, 8, (s32)&dir);
     Monkey_QueueVoice_80033764(0x49, 0);
     D_800B4DC8_curMonkey->shotsLeft = D_800B4DC8_curMonkey->shotsLeft - 1;
 }
@@ -1082,12 +1058,13 @@ s32 Monkey_NodeTriggered_80034A4C(s16 node) {
 
     ret = 0;
 
+    // Called through a cast where the bytes need it: it reads the u16 return value as s32.
     if (((D_800B4DC0_monkeyNodes[node].flags & 4) && D_800B4DC8_curMonkey->nodeWait == 0) ||
         ((D_800B4DC0_monkeyNodes[node].flags & 8) && Monkey_StageKind368OrRoom46_80033A0C() == 0 &&
          D_800B4DC8_curMonkey->targetDist < D_800B4DC0_monkeyNodes[node].param) ||
         ((D_800B4DC0_monkeyNodes[node].flags & 0x8000) && D_800B4DC8_curMonkey->targetDist >= 0x5DD) ||
         ((D_800B4DC0_monkeyNodes[node].flags & 0x10000) &&
-         Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[node].param) == 2)) {
+         ((s32 (*)(s16))Zako_GetStatusBySpawn_80052C6C)(D_800B4DC0_monkeyNodes[node].param) == 2)) {
         ret = 1;
     }
 
@@ -1127,8 +1104,8 @@ s32 Zako_VertexPos_80034D50(s16 slot, u16 mtxIdx, u16 vert, Vec3s *out) {
         return 0;
     }
 
-    Matrix_FromDirXZ_80014824(&z->dir, z->boneMats);
-    Model_PoseBones_800157A0(z, 3);
+    Matrix_FromDirXZ_80014824((u16 *)&z->dir, (u16 *)z->boneMats);
+    Model_PoseBones_800157A0((SkinnedModel *)z, 3);
     ApplyMatrixSV(mtx, (z->verts + (vert << 3)), out);
     out->x += mtx->tx;
     out->y += mtx->ty;
@@ -1487,7 +1464,7 @@ void Monkey_TakeHit_80035BF0(s16 act) {
         pos.x = D_800B4DC8_curMonkey->posX;
         pos.y = D_800B4DC8_curMonkey->posY;
         pos.z = D_800B4DC8_curMonkey->posZ;
-        Sound_PlaySEAt_80087AF8(0x4E, &pos);
+        Sound_PlaySEAt_80087AF8(0x4E, (Vec3u *)&pos);
         D_800B4DC8_curMonkey->unk158 = 0x32;
         D_800B4DC8_curMonkey->flags.w |= 0x200000;
     }
@@ -1495,7 +1472,7 @@ void Monkey_TakeHit_80035BF0(s16 act) {
     hitPos.x = D_800B4DC8_curMonkey->posX;
     hitPos.y = D_800B4DC8_curMonkey->posY - 0x80;
     hitPos.z = D_800B4DC8_curMonkey->posZ;
-    Effect_Hit_8006B42C(&hitPos);
+    Effect_Hit_8006B42C((s32)&hitPos);
 }
 
 void Monkey_StartFall_80035D38(void) {
@@ -1514,7 +1491,7 @@ void Monkey_StartFall_80035D38(void) {
         pos.x = D_800B4DC8_curMonkey->posX;
         pos.y = D_800B4DC8_curMonkey->posY;
         pos.z = D_800B4DC8_curMonkey->posZ;
-        Sound_PlaySEAt_80087AF8(0x4E, &pos);
+        Sound_PlaySEAt_80087AF8(0x4E, (Vec3u *)&pos);
         m->unk158 = 0x32;
         m->flags.w |= 0x200000;
     }
@@ -1531,7 +1508,7 @@ void Monkey_Land_80035DF8(void) {
         pos.x = D_800B4DC8_curMonkey->posX;
         pos.y = D_800B4DC8_curMonkey->posY;
         pos.z = D_800B4DC8_curMonkey->posZ;
-        Sound_PlaySEAt_80087AF8(0x4E, &pos);
+        Sound_PlaySEAt_80087AF8(0x4E, (Vec3u *)&pos);
         m->unk158 = 0x32;
         m->flags.w |= 0x200000;
     }
@@ -2368,7 +2345,8 @@ s32 Monkey_CanTakeLink_80037EAC(s32 from, s32 to) {
         return 0;
     }
 
-    if ((flags & 0x40000) && Zako_GetStatusBySpawn_80052C6C(param) == 1) {
+    // Called through a cast where the bytes need it: it reads the u16 return value as s32.
+    if ((flags & 0x40000) && ((s32 (*)(s16))Zako_GetStatusBySpawn_80052C6C)(param) == 1) {
         return 0;
     }
 
@@ -2961,7 +2939,7 @@ void Monkeys_InitRoom_800395AC(void) {
     D_800B4DB8_monkeyTarget = (MonkeyTarget *)&D_800EC2A0_player;
 
     for (i = 0; i < 8; i++) {
-        Mem_ZeroWords_80032728(&D_800E55C0_monkeys[i], 0x94);
+        Mem_ZeroWords_80032728((int *)&D_800E55C0_monkeys[i], 0x94);
     }
 
     for (i = 0; i < 4; i++) {
@@ -3172,7 +3150,7 @@ void Monkey_UpdateLamp_80039C58(void) {
 
 void Monkey_DrawAttached_80039E70(GadgetModel *mdl) {
     Model_ProjectRigid_800161E0(mdl, &D_800E9D20_boneMats[mdl->model->bone], &D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, mdl);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)mdl);
 }
 
 // Draws D_800B4DC8_curMonkey (state 4, or state 3 when catchFlash % 3 == 0): builds
@@ -3190,9 +3168,9 @@ void Monkey_Draw_80039EF4(void) {
 
     if (D_800B4DC8_curMonkey->state == 4 || (D_800B4DC8_curMonkey->state == 3 && (D_800B4DC8_curMonkey->catchFlash % 3) == 0)) {
         if (Monkey_IsSwimming_80033C20() != 0) {
-            Matrix_FromDir_8001486C(&D_800B4DC8_curMonkey->dir, D_800B4DC8_curMonkey->boneMats);
+            Matrix_FromDir_8001486C(&D_800B4DC8_curMonkey->dir, (MATRIX *)D_800B4DC8_curMonkey->boneMats);
         } else {
-            Matrix_FromDirXZ_80014824(&D_800B4DC8_curMonkey->dir, D_800B4DC8_curMonkey->boneMats);
+            Matrix_FromDirXZ_80014824((u16 *)&D_800B4DC8_curMonkey->dir, (u16 *)D_800B4DC8_curMonkey->boneMats);
         }
 
         if (D_800B4DC8_curMonkey->popStep <= 0) {
@@ -3209,17 +3187,17 @@ void Monkey_Draw_80039EF4(void) {
             }
         }
 
-        Model_BuildBoneMats_80015524(D_800B4DC8_curMonkey, 3);
-        Model_ProjectVerts_80016A80(D_800B4DC8_curMonkey);
+        Model_BuildBoneMats_80015524((SkinnedModel *)D_800B4DC8_curMonkey, 3);
+        Model_ProjectVerts_80016A80((SkinnedModel *)D_800B4DC8_curMonkey);
 
         if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
-            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)D_800B4DC8_curMonkey);
         } else if (D_800B4DC8_curMonkey->lod == 3) {
-            Model_DrawWithClut_80017DB4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey, 0);
+            Model_DrawWithClut_80017DB4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)D_800B4DC8_curMonkey, 0);
         } else {
             Monkey_UpdateLamp_80039C58();
             a = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-            Model_DrawWithClut_80017DB4(a + 4, &D_800E7DC0_projVerts, D_800B4DC8_curMonkey,
+            Model_DrawWithClut_80017DB4(a + 4, &D_800E7DC0_projVerts, (BoundModel *)D_800B4DC8_curMonkey,
                           D_800B4DC8_curMonkey->lampClut + D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant);
         }
 
@@ -3298,7 +3276,7 @@ void Monkey_SelectLOD_8003A35C(void) {
     }
 
     if (old != mode) {
-        Model_Bind_80015AE0(D_800B4DC8_curMonkey, D_800EC410_game.monkeyLods[mode]);
+        Model_Bind_80015AE0((SkinnedModel *)D_800B4DC8_curMonkey, (u8 *)D_800EC410_game.monkeyLods[mode]);
         D_800B4DC8_curMonkey->lod = mode;
     }
 }
@@ -3464,6 +3442,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     Monkey_DecideCalm_80037928();
 
     if (!(D_800B4DC8_curMonkey->edgeFlags & 2) && !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x400)) {
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         D_800B4DC8_curMonkey->posY = Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY - 0xC8, D_800B4DC8_curMonkey->posZ);
     }
 
@@ -3851,7 +3830,7 @@ void Monkey_UpdateSpeed_8003B9E0(void) {
         w.vx = -D_800B4DC8_curMonkey->dir.vx / 16;
         w.vz = -D_800B4DC8_curMonkey->dir.vz / 16;
         a = w;
-        Effect_SpawnStreak_8006E13C(&b, &a, 0);
+        Effect_SpawnStreak_8006E13C((Vec3s *)&b, (s16 *)&a, 0);
     } else if (m1->action == 0x3D) {
         spd = D_800B4DB0_monParams[m1->id].speed2 * 6;
         x = D_800B4DB0_monParams[m1->id].speed2 * 2 + m1->actionTime * 3;
@@ -4298,6 +4277,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
 
                     D_800B4DC8_curMonkey->dest.vx = D_800B4DB8_monkeyTarget->posX +
                         rsin(D_800AECEC_flyOrbitDir[D_800B4DC8_curMonkey->nearSlot] * D_800AEC40_monkeyClock * 30) * 1500 / 4096;
+                    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
                     D_800B4DC8_curMonkey->dest.vy = MIN(D_800B4DB8_monkeyTarget->posY,
                         Ground_GetHeight_80043420(D_800B4DC8_curMonkey->dest.vx, D_800B4DC8_curMonkey->dest.vy, D_800B4DC8_curMonkey->dest.vz)) - 500;
                     D_800B4DC8_curMonkey->dest.vz = D_800B4DB8_monkeyTarget->posZ +
@@ -4306,6 +4286,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
                     sB = D_800B4DC8_curMonkey->flyRadius / 2 +
                         D_800B4DC8_curMonkey->flyRadius * (rsin(D_800AEC40_monkeyClock & 0xFFF) + 0x1000) / 16384;
                     D_800B4DC8_curMonkey->dest.vx = D_800B4DC8_curMonkey->flyCenterX + sB * rsin((D_800AEC40_monkeyClock * 30) & 0xFFE) / 4096;
+                    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
                     D_800B4DC8_curMonkey->dest.vy = MIN(D_800B4DB8_monkeyTarget->posY,
                         Ground_GetHeight_80043420(D_800B4DC8_curMonkey->dest.vx, D_800B4DC8_curMonkey->dest.vy, D_800B4DC8_curMonkey->dest.vz)) - 300;
                     D_800B4DC8_curMonkey->dest.vz = D_800B4DC8_curMonkey->flyCenterZ + sB * rcos((D_800AEC40_monkeyClock * 30) & 0xFFE) / 4096;
@@ -4343,6 +4324,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
             D_800B4DC8_curMonkey->posY += D_800B4DC8_curMonkey->vel.vy + (s * 30 / 4096 + 60) * (c - p) / 4096;
         }
 
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         D_800B4DC8_curMonkey->posY = MIN(D_800B4DC8_curMonkey->posY,
             Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY, D_800B4DC8_curMonkey->posZ));
 
@@ -4478,7 +4460,8 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         Monkey *p2 = D_800B4DC8_curMonkey;
         s32 st2;
         if (p2->action == 0x29 || FLAG3(st2 = p2->action)) {
-            if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[p2->nodeHistory[0]].param / 100) == 1) {
+            // Called through a cast where the bytes need it: it reads the u16 return value as s32.
+            if (((s32 (*)(s16))Zako_GetStatusBySpawn_80052C6C)(D_800B4DC0_monkeyNodes[p2->nodeHistory[0]].param / 100) == 1) {
                 u16 t;
                 Monkey *p3;
                 Monkey_StartHop_80036480();
@@ -4506,6 +4489,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                 p5->posZ = pos1.vz;
 
                 if (!(p5->edgeFlags & 2) && !(D_800B4DC0_monkeyNodes[p5->nodeHistory[0]].flags & 0x400)) {
+                    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
                     D_800B4DC8_curMonkey->posY = Ground_GetHeight_80043420(p5->posY, p5->posY - 0x32, p5->posZ);
                 }
             }
@@ -4556,6 +4540,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
             p->posX = D_800EC410_game.roomObjs[objIdx].x;
             p->posY = D_800EC410_game.roomObjs[objIdx].y;
             p->posZ = D_800EC410_game.roomObjs[objIdx].z;
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
             D_800B4DC8_curMonkey->posY = Ground_GetHeight_80043420(p->posX, p->posY - 0x40, p->posZ);
         }
     }
@@ -4627,7 +4612,8 @@ void MonkeyAct_InPlace_8003DC9C(void) {
 
         fl5 = D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags;
         if (fl5 & 0x10000) {
-            if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param) == 2 || Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param) == 1) {
+            // Called through a cast where the bytes need it: it reads the u16 return value as s32.
+            if (((s32 (*)(s16))Zako_GetStatusBySpawn_80052C6C)(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param) == 2 || ((s32 (*)(s16))Zako_GetStatusBySpawn_80052C6C)(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param) == 1) {
                 Monkey_DecideAlert_80037570();
             } else if ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && (Monkey_Rand_80032E50() % 20) == 0) {
                 Zako_SignalBySpawn_80052CC0(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param, 3);
@@ -4688,7 +4674,8 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                 pq = *pp;
                 fl8 = (*ps)[pq->nodeHistory[1]].flags;
                 if (fl8 & 0x10000) {
-                    if (Zako_GetStatusBySpawn_80052C6C((*ps)[pq->nodeHistory[1]].param) == 2) {
+                    // Called through a cast where the bytes need it: it reads the u16 return value as s32.
+                    if (((s32 (*)(s16))Zako_GetStatusBySpawn_80052C6C)((*ps)[pq->nodeHistory[1]].param) == 2) {
                         Monkey_DecideAlert_80037570();
                     }
                 } else {
@@ -4704,6 +4691,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                     }
 
                     st3 = pq->action;
+                    // Called through a cast where the bytes need it: it reads the u16 return value as s32.
                     if (FLAG3(st3) ||
                         (pq->action == 0x1C && pq->shotsLeft <= 0) ||
                         (pq->action == 0x37 && pq->shotsLeft <= 0) ||
@@ -4714,7 +4702,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                         (((*ps)[(*pp)->nodeHistory[1]].flags & 8) && Monkey_StageKind368OrRoom46_80033A0C() == 0 &&
                          (*pp)->targetDist < (*ps)[(*pp)->nodeHistory[1]].param) ||
                         ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x8000) && D_800B4DC8_curMonkey->targetDist >= 0x5DD) ||
-                        ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param) == 2) ||
+                        ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && ((s32 (*)(s16))Zako_GetStatusBySpawn_80052C6C)(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param) == 2) ||
                         (D_800B4DC8_curMonkey->alerted == 1 && !FLAG3(D_800B4DC8_curMonkey->action) && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0) ||
                         (D_800B4DC8_curMonkey->action != 0x37 &&
                          ((!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0 &&
@@ -5015,6 +5003,7 @@ void MonkeyAct_Fall_8003FCF8(void) {
     m = D_800B4DC8_curMonkey;
     y = m->hopBaseY + (m->actionTimer * 6) * m->actionTimer;
     m->posY = y;
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     ground = Ground_GetHeight_80043420(m->posX, y + 0x32, m->posZ);
     if (ground < m->posY) {
         Monkey_Land_80035DF8();
@@ -5047,6 +5036,7 @@ void MonkeyAct_JumpUp_8003FD9C(void) {
             D_800B4DC8_curMonkey->animFrame = (D_800B4DC8_curMonkey->animFrame < D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].end)
                 ? D_800B4DC8_curMonkey->animFrame
                 : D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].end;
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
             D_800B4DC8_curMonkey->posY =
                 (Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY, D_800B4DC8_curMonkey->posZ) <
                  D_800B4DC8_curMonkey->jumpStart.vy - D_800B4DC8_curMonkey->jumpVel.vy * (s16) x + ((s16) x * 400) * (s16) x / 100)
@@ -5147,7 +5137,7 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
     }
 
     if (D_800B4DC4_monkeyTargetIsRcCar == 0) {
-        Model_GetRootTrans_800154FC(D_800B4DB8_monkeyTarget, &tp);
+        Model_GetRootTrans_800154FC((SkinnedModel *)D_800B4DB8_monkeyTarget, (Bytes8 *)&tp);
     } else {
         tp.vx = D_800B4DB8_monkeyTarget->posX;
         tp.vy = D_800B4DB8_monkeyTarget->posY;
@@ -5188,6 +5178,7 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
         pz = tz + SquareRoot0(0x20000) * i16 * stepz / 4096;
 
         if (flagY) {
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
             if (Ground_GetHeight_80043420(px, my, pz) - ty < -200) {
                 return 0;
             }
@@ -5198,6 +5189,7 @@ s32 Monkey_LineOfSight_80040214(s32 mode) {
                 h = ty + dy * (pz - tz) / (mz - tz);
             }
 
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
             if (Ground_GetHeight_80043420(px, h, pz) - h < -50) {
                 return 0;
             }
@@ -5499,7 +5491,8 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
         ret = 1;
         D_800B4DC8_curMonkey->alerted = 0;
     } else if (D_800B4DC0_monkeyNodes[node].flags & 0x10000) {
-        if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100) != 2) {
+        // Called through a cast where the bytes need it: it reads the u16 return value as s32.
+        if (((s32 (*)(s16))Zako_GetStatusBySpawn_80052C6C)(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100) != 2) {
             D_800B4DC8_curMonkey->flags.w |= 0x400000;
             Monkey_SetAction_80033240(0);
             ret = 1;
@@ -5518,7 +5511,8 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
 s16 Monkey_HitPower_800412A0(void) {
     CollisionShape *shape;
 
-    shape = Collision_GetShape_800721D0(D_800B4DC8_curMonkey->contact & 0xFFF);
+    // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+    shape = ((CollisionShape *(*)(s32))Collision_GetShape_800721D0)(D_800B4DC8_curMonkey->contact & 0xFFF);
     return (u16)shape->attack & 0xF0;
 }
 
@@ -5822,6 +5816,7 @@ void Monkey_Think_800412D0(void) {
                 D_800B4DC8_curMonkey->posY = Monkey_EdgeY_80040D1C(0);
             }
         } else if (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x400)) {
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
             D_800B4DC8_curMonkey->posY = Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY, D_800B4DC8_curMonkey->posZ);
         }
     }
@@ -6133,10 +6128,12 @@ void Monkeys_UpdateNear_80042B88(void) {
                 D_800F4BF0_boneAngles[1].vy = -D_800AEC40_monkeyClock * 80;
                 D_800F4BF0_boneAngles[2].vy = D_800AEC40_monkeyClock * 400;
             } else {
-                Anim_SampleTable_80014E54();
+                // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
+                ((void (*)(void))Anim_SampleTable_80014E54)();
             }
 
             if ((u16)D_800B4DC8_curMonkey->shadowSize != 0) {
+                // Called through a cast where the bytes need it: it reads the s16 return value as s32.
                 Shadow_Draw_8001F624(&D_800B4DC8_curMonkey->posX,
                               Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY, D_800B4DC8_curMonkey->posZ),
                               (u16)D_800B4DC8_curMonkey->shadowSize, *(s32 *)0x1F8003FC);

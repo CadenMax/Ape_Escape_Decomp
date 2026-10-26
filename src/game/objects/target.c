@@ -6,6 +6,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"
+#include "roomobj.h"
 
 // The marker drawn over each target is libgpu.h's POLY_F3 (a flat triangle), linked with its P_TAG macros.
 
@@ -50,7 +51,7 @@ s32 Target_Add_8007CDE8(void *target) {
     return -1;
 }
 
-void Target_Remove_8007CE24(s32 target) {
+void Target_Remove_8007CE24(void *target) {
     SVECTOR **p;
     s32 i;
 

@@ -23,6 +23,11 @@
 #include "debris.h"
 #include "effect.h"
 #include "roommodel.h"
+#include "gadget.h"
+#include "sound.h"
+#include "card.h"
+#include "matrix.h"
+#include "pad.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -136,54 +141,24 @@ extern s8 D_80142322_orbLaunchSE;
 extern u8 D_80142323_drawDefeated;
 extern SVECTOR D_80142318_bossCenterP2;
 
-extern void Model_BindAuto_80015BC0(FinalGetBoss *, void *);
-extern void Model_EmitPrims_800180D8(s32 *, PrimHead *, s32 *);
 extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, s32 *, FinalGetBoss *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
-extern void Items_Drop_80083B78(s32, s32, s32, s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
-extern u32 Save_ProgressByte_8009648C(u32 idx);
 extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
-extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, void *);
-extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixY(s32, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void memset(void *, s32, s32);
-extern void Model_PoseBones_800157A0(FinalGetBoss *, s32);
-extern void Model_ProjectVerts_80016A80(FinalGetBoss *);
-extern void Model_RainbowColours_8001D4C8(MATRIX *, s32);
-extern void Model_DrawRainbow_8001D550(u32 *, MATRIX *, FinalGetBoss *);
 extern s32 rsin(s32);
-extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
-extern void Camera_Shake_80048A20(s32);
-extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, SVECTOR *);
-extern s32 Sound_PlaySE_800878D0(s32 id);
-extern void Effect_DrawTexturedSphere_8006E614(FinalGetXYZ *, s32, s32, s32);
-extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern void Effect_SpawnZigzag_80070BD0(SVECTOR *, s32, s32, s32);
 extern s32 rcos(s32);
-extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
-extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 extern void Camera_StartZoomBlur_8004CEC8(u8 count);
-extern void Slingshot_AimMarker_8004AF98(s32);
-extern void Collision_Remove_80072078(s32 *);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Camera_StartCaptureShot_8004BCBC(void);
-extern void Capture_StartEffects_8006C704(VECTOR *);
-extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
-extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
-extern s16 Ground_GetHeight_80043420(s16, s16, s16);
 extern s32 SquareRoot0(s32);
-extern void Collision_GetShape_800721D0(s32);
 extern s32 Collision_GetType_80072214(s32 id);
 
 void FinalGet_ShockwaveClear_8013E020(void);
@@ -213,7 +188,7 @@ void FinalGet_BindModel_8013D000(s32 idx, FinalGetBoss *self, FinalGetAnim **ani
     next = ptr->ranges;
     *animOut = (FinalGetAnim *)next;
     self->animData = (u16 *)(next + ptr->count);
-    Model_BindAuto_80015BC0(self, D_80142330_bossModels[idx]);
+    Model_BindAuto_80015BC0((SkinnedModel *)self, D_80142330_bossModels[idx]);
 }
 
 // ModelHdr fields as FinalGet_DrawModelTinted_8013D0A0 uses them:
@@ -254,7 +229,8 @@ void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, BoundModel *actor, s32
     sp->emitFlags = 6;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
-    Model_EmitPrims_800180D8(ot, model, out);
+    // Called through a cast where the bytes need it: it passes s32 * where the function takes void *; it passes PrimHead * where the function takes ModelPrims; it passes s32 * where the function takes void *.
+    ((void (*)(s32 *, PrimHead *, s32 *))Model_EmitPrims_800180D8)(ot, model, out);
 }
 
 void FinalGet_AddHitSphere_8013D1FC(HitSphereObj *em, s32 owner, s32 radius, s16 attack, s16 collFlags) {
@@ -279,7 +255,7 @@ void FinalGet_AddHitSphere_8013D1FC(HitSphereObj *em, s32 owner, s32 radius, s16
         em->shape->radius = radius;
         em->shape->attack = attack | 1;
         em->shape->flags = collFlags;
-        Collision_Set_80071EA4(7, (s32 *)em->shape, (FinalGetBoss *)owner);
+        Collision_Set_80071EA4(7, em->shape, (CollisionOwner *)owner);
     }
 }
 
@@ -446,7 +422,7 @@ void FinalGet_OrbDropItem_8013D914(s32 pos) {
         }
     }
 
-    Items_Drop_80083B78(item, pos, 3, 0);
+    Items_Drop_80083B78(item, (void *)pos, 3, 0);
 }
 
 // ---- Looping sound --------------------------------------------------------
@@ -499,7 +475,7 @@ void FinalGet_BossInit_8013DA10(void) {
         p->dir.vy = 0;
         p->dir.vz = 0x1000;
         FinalGet_SetBossAnim_8013F3A4(p, 0);
-        Collision_Set_80071EA4(5, &p->posX, p);
+        Collision_Set_80071EA4(5, (CollisionShape *)&p->posX, (CollisionOwner *)p);
         p->hitWord = 1;
         p->collFlags = -0x3E00;
         p->radius = 0xB4;
@@ -562,12 +538,12 @@ s32 FinalGet_BossDraw_8013DB94(FinalGetBoss *self, void *scale, s32 color) {
         }
     }
 
-    Model_PoseBones_800157A0(self, 3);
-    Model_ProjectVerts_80016A80(self);
+    Model_PoseBones_800157A0((SkinnedModel *)self, 3);
+    Model_ProjectVerts_80016A80((SkinnedModel *)self);
 
     if ((u8)(D_80142320_bossCtl.state - 2) < 3 || D_80142320_bossCtl.capture != 0) {
-        Model_RainbowColours_8001D4C8(&D_800E7DC0_projVerts, ((CamInfo *)D_800EC2A0_player.model)->vertCount);
-        Model_DrawRainbow_8001D550(D_800EC418_gameOt, &D_800E7DC0_projVerts, self);
+        Model_RainbowColours_8001D4C8((struct RainbowVert *)&D_800E7DC0_projVerts, ((CamInfo *)D_800EC2A0_player.model)->vertCount);
+        Model_DrawRainbow_8001D550(D_800EC418_gameOt, (struct ProjVertS16 *)&D_800E7DC0_projVerts, (struct RainbowModel *)self);
         return 0;
     }
 
@@ -652,8 +628,8 @@ void FinalGet_EffectBurst_8013DFB0(s32 pos) {
 
     n = 0x10;
     do {
-        Effect_SpawnFrom_8006974C(0xC9, (SVECTOR *)pos, D_80141F88_effectScripts, 0);
-        Effect_SpawnFrom_8006974C(0xCA, (SVECTOR *)pos, D_80141F88_effectScripts, 0);
+        Effect_SpawnFrom_8006974C(0xC9, (Vec3s *)pos, D_80141F88_effectScripts, 0);
+        Effect_SpawnFrom_8006974C(0xCA, (Vec3s *)pos, D_80141F88_effectScripts, 0);
         n -= 1;
     } while (n > 0);
 }
@@ -723,7 +699,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
             v.vz = e->pos.vz + e->vz / 16;
 
             for (k = 3; k >= 0; k--) {
-                Effect_SpawnFrom_8006974C(0xC8, &v, D_80141F88_effectScripts, 0);
+                Effect_SpawnFrom_8006974C(0xC8, (Vec3s *)&v, D_80141F88_effectScripts, 0);
             }
 
             e->timer++;
@@ -732,9 +708,9 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                 e->pos.vy = -0xA80;
                 e->state = 2;
                 e->timer = 0x41;
-                Effect_SpawnGlow_8006EDD8((SVECTOR *)&e->pos, 1, 0x400, 0);
+                Effect_SpawnGlow_8006EDD8((Bytes8 *)&e->pos, 1, 0x400, 0);
                 Camera_Shake_80048A20(2);
-                Effect_SpawnRings_800702E4((SVECTOR *)&e->pos, D_80141FB0_shockwaveLandRing, 1, 0, 0);
+                Effect_SpawnRings_800702E4((SVECTOR *)&e->pos, (RingEffect *)D_80141FB0_shockwaveLandRing, 1, 0, 0);
                 FinalGet_ChunksBurst_8013D364((Vec3u *)&e->pos);
                 FinalGet_EffectBurst_8013DFB0((s32)&e->pos);
                 Sound_PlaySE_800878D0(0xB1);
@@ -748,25 +724,25 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                 s = e->timer * 20;
             }
 
-            Effect_DrawTexturedSphere_8006E614(&e->pos, s + 0x70, 5, 0x808080);
-            Effect_DrawTexturedSphere_8006E614(&e->pos, s + ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9), 1, 0x808080);
+            Effect_DrawTexturedSphere_8006E614((SVECTOR *)&e->pos, s + 0x70, 5, 0x808080);
+            Effect_DrawTexturedSphere_8006E614((SVECTOR *)&e->pos, s + ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9), 1, 0x808080);
             FinalGet_AddHitSphere_8013D1FC((HitSphereObj *)e, (s32)&D_80142338_boss, s, 0x400, 0x200);
             e->timer--;
             if (e->timer == 0) {
                 e->state = 0;
-                Effect_Spawn_80069918(0x112, (SVECTOR *)&e->pos);
+                Effect_Spawn_80069918(0x112, &e->pos);
             } else if ((e->timer % 16) == 0) {
                 for (k = 16; k > 0; k--) {
-                    Effect_SpawnFrom_8006974C(0xCA, (SVECTOR *)&e->pos, D_80141F88_effectScripts, 0);
+                    Effect_SpawnFrom_8006974C(0xCA, (Vec3s *)&e->pos, D_80141F88_effectScripts, 0);
                 }
 
-                Effect_SpawnRings_800702E4((SVECTOR *)&e->pos, &D_80142004_shockwaveRings[e->ring * 84], 1, 0, 0);
+                Effect_SpawnRings_800702E4((SVECTOR *)&e->pos, (RingEffect *)&D_80142004_shockwaveRings[e->ring * 84], 1, 0, 0);
                 e->ring = 1;
                 Sound_PlaySE_800878D0(0xB1);
             }
 
             if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 3) == 0) {
-                Effect_SpawnZigzag_80070BD0((SVECTOR *)&e->pos, 0, 0x101, 0x1000);
+                Effect_SpawnZigzag_80070BD0(&e->pos, 0, 0x101, 0x1000);
             }
 
             FinalGet_RumbleFaint_8013D8C4();
@@ -799,8 +775,8 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
         sp->x = sp->tx + ((rcos(ang) * r) >> 12);
         sp->y = sp->ty - (s16)((t << 5) + 0x1F4);
         sp->z = sp->tz + ((rsin(ang) * r) >> 12);
-        Camera_EaseAt_80047578(cam, 2, 2, 2);
-        Camera_EaseEye_80047484(cam, 2, 2, 2);
+        Camera_EaseAt_80047578((CameraActor *)cam, 2, 2, 2);
+        Camera_EaseEye_80047484((CameraActor *)cam, 2, 2, 2);
 
         if (st->introTimer != 0) {
             st->introTimer--;
@@ -844,11 +820,11 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
     }
 
     if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
-        Slingshot_AimMarker_8004AF98(cam);
+        Slingshot_AimMarker_8004AF98((CameraActor *)cam);
     }
 
-    Camera_EaseAt_80047578(cam, 8, 0x10, 8);
-    Camera_EaseEye_80047484(cam, 8, 0x10, 8);
+    Camera_EaseAt_80047578((CameraActor *)cam, 8, 0x10, 8);
+    Camera_EaseEye_80047484((CameraActor *)cam, 8, 0x10, 8);
     return 1;
 }
 
@@ -887,8 +863,8 @@ s32 FinalGet_CameraPhase2_8013E8A8(s32 cam) {
         sp->z = D_800EC2A0_player.posZ - (sp->z >> 3);
     }
 
-    Camera_EaseAt_80047578(a, 0xC, 0x10, 0xC);
-    Camera_EaseEye_80047484(a, 0xC, 0x10, 0xC);
+    Camera_EaseAt_80047578((CameraActor *)a, 0xC, 0x10, 0xC);
+    Camera_EaseEye_80047484((CameraActor *)a, 0xC, 0x10, 0xC);
     return 1;
 }
 
@@ -899,7 +875,7 @@ void FinalGet_CaptureStart_8013EA24(void) {
     FinalGetCtl *a = &D_80142320_bossCtl;
 
     if (a->capture == 0) {
-        Collision_Remove_80072078(&b->posX);
+        Collision_Remove_80072078((CollisionShape *)&b->posX);
         a->capture = 1;
         a->captureRounds = 2;
         a->captureFrames = 0x10;
@@ -958,7 +934,7 @@ void FinalGet_CaptureSequence_8013EA9C(CameraActor *c) {
             va.vz = D_800EC2A0_player.posZ + D_800EC2A0_player.dir.vz / 16;
             vb = va;
             Camera_StartCaptureShot_8004BCBC();
-            Capture_StartEffects_8006C704(&vb);
+            Capture_StartEffects_8006C704((struct CapturePosArg *)&vb);
             Sound_PlaySE_800878D0(0x6C);
             Camera_Shake_80048A20(1);
             D_80142320_bossCtl.captureFrames = 0xFFFF;
@@ -1089,7 +1065,7 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
             } else {
                 // t3 is never read here; setting it on both paths keeps 0xE1000220 from being hoisted out of the loop, needed for the byte match
                 t3 = 0xE1000220;
-                Effect_SpawnFrom_8006974C(0xCF, (SVECTOR *)p, D_80141F88_effectScripts, 0);
+                Effect_SpawnFrom_8006974C(0xCF, (Vec3s *)p, D_80141F88_effectScripts, 0);
             }
         }
     }
@@ -1187,14 +1163,14 @@ void FinalGet_BossUpdate_8013F464(void) {
                 FinalGet_SetBossAnim_8013F3A4(o, 7);
                 o->animHold = 1;
                 D_80142320_bossCtl.timer = 0;
-                Effect_SpawnGlow_8006EDD8(&D_80142310_bossCenter, 1, -0x44C, 8);
-                Effect_SpawnGlow_8006EDD8(&D_80142310_bossCenter, 1, -0x1C2, 0);
+                Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142310_bossCenter, 1, -0x44C, 8);
+                Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142310_bossCenter, 1, -0x1C2, 0);
 
                 for (i = 3; i > 0; i--) {
                     v20.vx = (RND() >> 4) & 0xFF0;
                     v20.vy = (RND() >> 4) & 0xFF0;
                     v20.vz = (RND() >> 4) & 0xFF0;
-                    Effect_SpawnRings_800702E4(&D_80142310_bossCenter, D_80142100_teleportOutRings, 1, i * 2, &v20);
+                    Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_80142100_teleportOutRings, 1, i * 2, &v20);
                 }
 
                 Sound_PlaySE_800878D0(0xAD);
@@ -1208,7 +1184,7 @@ void FinalGet_BossUpdate_8013F464(void) {
             FinalGet_SetBossState_8013F398(3);
             Effect_Spawn_80069918(0x112, &D_80142310_bossCenter);
             D_80142320_bossCtl.timer = 0;
-            Effect_SpawnRings_800702E4(&D_80142310_bossCenter, D_801420AC_burstRing, 2, 6, 0);
+            Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_801420AC_burstRing, 2, 6, 0);
         }
         break;
     case 3:
@@ -1231,9 +1207,9 @@ void FinalGet_BossUpdate_8013F464(void) {
         break;
     case 4:
         if (++D_80142320_bossCtl.timer == 1) {
-            Effect_SpawnGlow_8006EDD8(&D_80142310_bossCenter, 1, 0x400, 8);
-            Effect_SpawnGlow_8006EDD8(&D_80142310_bossCenter, 1, 0x258, 0);
-            Effect_SpawnRings_800702E4(&D_80142310_bossCenter, D_80142154_teleportInRing, 2, 6, 0);
+            Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142310_bossCenter, 1, 0x400, 8);
+            Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142310_bossCenter, 1, 0x258, 0);
+            Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_80142154_teleportInRing, 2, 6, 0);
         }
 
         if (D_80142320_bossCtl.timer >= 0x10) {
@@ -1267,10 +1243,10 @@ void FinalGet_BossUpdate_8013F464(void) {
             FinalGet_SetBossState_8013F398(0xD);
             FinalGet_SetBossAnim_8013F3A4(o, 5);
             D_80142320_bossCtl.timer = 0x78;
-            Effect_SpawnGlow_8006EDD8(&D_80142310_bossCenter, 1, 0x136, 0);
+            Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142310_bossCenter, 1, 0x136, 0);
             FinalGet_ShockwaveFire_8013E044((UnkVec *)&D_80142310_bossCenter);
             Effect_Spawn_80069918(0x112, &D_80142310_bossCenter);
-            Effect_SpawnRings_800702E4(&D_80142310_bossCenter, D_801420AC_burstRing, 1, 0, &o->dir);
+            Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_801420AC_burstRing, 1, 0, &o->dir);
             ((void (*)(s32))FinalGet_LoopSEStop_8013D9E0)(0xAF);
             FinalGet_LoopSEStart_8013D9B8(0xB0);
         }
@@ -1302,7 +1278,7 @@ void FinalGet_BossUpdate_8013F464(void) {
         v20.vx = D_80142310_bossCenter.vx + ((RND() >> 8) - 0x80);
         v20.vy = D_80142310_bossCenter.vy + (((RND() >> 8) - 0x80) << 1);
         v20.vz = D_80142310_bossCenter.vz + ((RND() >> 8) - 0x80);
-        Effect_SpawnPuff_8006D5A8(&v20);
+        Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&v20);
         Effect_Spawn_80069918(7, &v20);
 
         if (((RND() >> 8) & 7) == 0) {
@@ -1349,14 +1325,14 @@ void FinalGet_BossUpdate_8013F464(void) {
                 v20.vx = (RND() >> 4) & 0xFF0;
                 v20.vy = (RND() >> 4) & 0xFF0;
                 v20.vz = (RND() >> 4) & 0xFF0;
-                Effect_SpawnRings_800702E4(&D_80142310_bossCenter, D_801421A8_chargeRing, 1, 0, &v20);
+                Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_801421A8_chargeRing, 1, 0, &v20);
             }
 
             if ((D_80142320_bossCtl.timer & 3) == 0) { // the teleport-in template also serves the charge state
                 v20.vx = (RND() >> 4) & 0xFF0;
                 v20.vy = (RND() >> 4) & 0xFF0;
                 v20.vz = (RND() >> 4) & 0xFF0;
-                Effect_SpawnRings_800702E4(&D_80142310_bossCenter, D_80142154_teleportInRing, 1, 0, &v20);
+                Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_80142154_teleportInRing, 1, 0, &v20);
             }
         }
 
@@ -1482,7 +1458,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             t = ((rsin(p->angA) * r) >> 13) + 0x100;
             p->pos.vy = o->posY - t;
             p->pos.vz = o->posZ + ((rsin(p->angB) * r) >> 12);
-            Effect_SpawnFrom_8006974C(0xCB, (SVECTOR *)&p->pos, D_80141F88_effectScripts, 0);
+            Effect_SpawnFrom_8006974C(0xCB, (Vec3s *)&p->pos, D_80141F88_effectScripts, 0);
 
             if (p->timer > 0x80) {
                 p->state = 2;
@@ -1534,15 +1510,15 @@ void FinalGet_OrbsUpdate_801400F4(void) {
 
             p->vx = p->vx < -0x30 ? -0x30 : (p->vx > 0x30 ? 0x30 : p->vx);
             p->vz = p->vz < -0x30 ? -0x30 : (p->vz > 0x30 ? 0x30 : p->vz);
-            Effect_SpawnFrom_8006974C(0xCC, (SVECTOR *)&p->pos, D_80141F88_effectScripts, 0);
+            Effect_SpawnFrom_8006974C(0xCC, (Vec3s *)&p->pos, D_80141F88_effectScripts, 0);
 
             if (p->pos.vy >= -0xA20 || (p->shape != 0 && (p->shape->contact >> 28) == 6)) {
                 p->state = 0;
                 p->pos.vy = -0xA20;
                 Camera_Shake_80048A20(0);
-                Effect_Spawn_80069918(0x112, (SVECTOR *)&p->pos);
-                Effect_SpawnGlow_8006EDD8((SVECTOR *)&p->pos, 5, 0x12C, 0);
-                Effect_SpawnRings_800702E4((SVECTOR *)&p->pos, D_801421FC_orbBurstRing, 1, 0, 0);
+                Effect_Spawn_80069918(0x112, &p->pos);
+                Effect_SpawnGlow_8006EDD8((Bytes8 *)&p->pos, 5, 0x12C, 0);
+                Effect_SpawnRings_800702E4((SVECTOR *)&p->pos, (RingEffect *)D_801421FC_orbBurstRing, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x93);
 
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) == 0) {
@@ -1567,8 +1543,8 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             n = 5;
         }
 
-        Effect_DrawTexturedSphere_8006E614(&p->pos, p->size, n, r);
-        Effect_DrawTexturedSphere_8006E614(&p->pos, p->size / 2, 1, r);
+        Effect_DrawTexturedSphere_8006E614((SVECTOR *)&p->pos, p->size, n, r);
+        Effect_DrawTexturedSphere_8006E614((SVECTOR *)&p->pos, p->size / 2, 1, r);
         memset(&va, 0, 16);
         va.vx = p->pos.vx;
         va.vy = p->pos.vy;
@@ -1602,7 +1578,8 @@ void FinalGet_FloorDebrisSpawn_801407E4(Vec3u *pos, s32 count) {
     x = pos->x;
     y = pos->y;
     z = pos->z;
-    groundY = Ground_GetHeight_80043420(pos->x, pos->y, pos->z);
+    // Called through a cast where the bytes need it: it passes s16 where the function takes s32.
+    groundY = ((s16 (*)(s16, s16, s16))Ground_GetHeight_80043420)(pos->x, pos->y, pos->z);
 
     for (i = 0x1F; i >= 0; i--) {
         if (D_801429C0_floorDebris[i].life == 0) {
@@ -1816,9 +1793,9 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
 
     if ((D_80142320_bossCtl.state >= 0x16 && D_80142320_bossCtl.state < 0x19) || (o->undefeated == 0 && D_80142320_bossCtl.capture == 0)) {
         if ((D_800EC410_game.frame & 3) == 0) {
-            Effect_SpawnFrom_8006974C(0xD0, &D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
+            Effect_SpawnFrom_8006974C(0xD0, (Vec3s *)&D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
         } else if ((D_800EC410_game.frame & 3) == 2) {
-            Effect_SpawnFrom_8006974C(0xD1, &D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
+            Effect_SpawnFrom_8006974C(0xD1, (Vec3s *)&D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
         }
     }
 
@@ -1939,15 +1916,15 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
 
             if (!(o->invuln & 1)) {
                 a = k * 4;
-                Effect_DrawTexturedSphere_8006E614((FinalGetXYZ *)&D_80142318_bossCenterP2, w + a, 1, ((a + 0x18) << 16) | ((c = (b = k * 2) + 0x18) << 8) | 0x18);
-                Effect_DrawTexturedSphere_8006E614((FinalGetXYZ *)&D_80142318_bossCenterP2, w + c, 5, ((b + 0x30) << 16) | ((a + 0x30) << 8) | 0x30);
+                Effect_DrawTexturedSphere_8006E614(&D_80142318_bossCenterP2, w + a, 1, ((a + 0x18) << 16) | ((c = (b = k * 2) + 0x18) << 8) | 0x18);
+                Effect_DrawTexturedSphere_8006E614(&D_80142318_bossCenterP2, w + c, 5, ((b + 0x30) << 16) | ((a + 0x30) << 8) | 0x30);
             }
 
             if (!(o->pulse & 2)) {
                 Effect_SpawnZigzag_80070BD0(&D_80142318_bossCenterP2, 0, 0, (w >> 1) + k * 4);
             }
 
-            Effect_SpawnFrom_8006974C(0xCE, &D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
+            Effect_SpawnFrom_8006974C(0xCE, (Vec3s *)&D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
             o->radius = w;
         }
         break;
@@ -1967,7 +1944,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             D_80142322_orbLaunchSE = 1;
         } else {
             for (i = 0x10; i > 0; i--) {
-                Effect_SpawnFrom_8006974C(0xCD, &D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
+                Effect_SpawnFrom_8006974C(0xCD, (Vec3s *)&D_80142318_bossCenterP2, D_80141F88_effectScripts, 0);
                 Effect_Spawn_80069918(0x2E, &D_80142318_bossCenterP2);
             }
         }
@@ -2021,10 +1998,10 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
 
             if (--o->hp == 0) {
                 o->undefeated = 0;
-                Collision_Remove_80072078(&o->posX);
+                Collision_Remove_80072078((CollisionShape *)&o->posX);
                 FinalGet_SetBossAnim_8013F3A4(o, 5);
                 FinalGet_SetBossState_8013F398(0x1A);
-                Collision_Set_80071EA4(3, &o->posX, o);
+                Collision_Set_80071EA4(3, (CollisionShape *)&o->posX, (CollisionOwner *)o);
                 o->collFlags = -0x8000;
                 o->radius = 0x80;
                 o->hitWord = 0;
@@ -2035,7 +2012,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         } else {
             Effect_Spawn_80069918(0x112, &D_80142318_bossCenterP2);
             Effect_Spawn_80069918(0x109, &D_80142318_bossCenterP2);
-            Effect_SpawnGlow_8006EDD8(&D_80142318_bossCenterP2, 1, 0x200, 0);
+            Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142318_bossCenterP2, 1, 0x200, 0);
             o->invuln = 0x18;
             o->knockX = -v10.vx / 32;
             o->knockZ = -v10.vz / 32;

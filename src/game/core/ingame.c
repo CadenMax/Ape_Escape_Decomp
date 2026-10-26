@@ -17,6 +17,9 @@
 #include "sound.h"
 #include "cd.h"
 #include "roommodel.h"
+#include "matrix.h"
+#include "hud.h"
+#include "debug.h"
 
 // A developer-menu window as DebugMenu_AddWindow_8007D338 takes it.
 typedef struct {
@@ -68,7 +71,6 @@ extern u8 D_800F46DC_colTest[];
 
 extern s32 ClearImage(RECT *, s32, s32, s32);
 extern s32 DrawSync(s32);
-extern void Matrix_Identity_8004639C(void *);
 extern void Gfx_ResetFlip_8005DE10(void);
 extern s32 Game_UpdateExit_8005D8C0(void);
 extern s32 Pause_Update_80082268(void);
@@ -77,9 +79,7 @@ extern void MessageWindow_Update_8008E02C(void);
 extern void Cutscene_UpdateInGame_8009B8DC(void);
 extern void DebugText_Reset_8008C470(void);
 extern s32 Transition_Update_80079B70(void);
-extern void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette);
 extern void Camera_Update_80047BF0(void);
-extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void Player_Draw_80063688(void);
 extern void Player_Update_800607E0(void);
 extern void Vehicle_UpdateRemount_8009B7A8(void);
@@ -103,15 +103,12 @@ extern s32 Sound_UpdateLoops_80086944(void);
 extern void Hud_Draw_8005E120(void);
 extern void Vram_AnimateTextures_80069258(void);
 extern s32 VSync(s32);
-extern s32 Game_PlayerInControl_8005DCA8(void);
 extern int EventCam_IsPlaying_8004D124(void);
 extern s32 Pause_StopSounds_8007298C(void);
 extern void Pause_Open_8007F5CC(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(u32 *);
-extern s32 Pause_GetState_8007F634(void);
-extern void Gfx_QueueFlip_8005DF10(void *, void *, u32 *, s32);
 extern void Gfx_WaitFlip_8005DEBC(void);
 extern void Gadget_RestoreLoadout_8007CA70(void);
 extern s32 Save_SetRaceResult_800964BC(s32 room, s32 result);
@@ -127,8 +124,6 @@ extern s32 Stage_FirstRoom_8009772C(s32 idx);
 extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
 extern s32 Sound_LoadBank_80086D84(s32 bank);
 extern s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def);
-extern void DebugMenu_BindValue_8007D240(void *, void *, s32);
-extern void DebugMenu_SetCallback_8007D2FC(void *, void *);
 
 // ---- In-game loop --------------------------------------------------------
 
@@ -285,11 +280,12 @@ s32 Game_InGame_8005BF90(void) {
 
             DrawOTag(D_800EC410_game.ot + 0xFFF);
         } else {
-            if (Pause_GetState_8007F634() != 0) {
+            // Called through a cast where the bytes need it: it reads the signed char return value as s32.
+            if (((s32 (*)(void))Pause_GetState_8007F634)() != 0) {
                 *D_800EC410_game.ot |= 0xFFFFFF;
             }
 
-            Gfx_QueueFlip_8005DF10(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw, &D_800EC410_game.db[D_800EC410_game.bufIdx].disp, D_800EC410_game.ot + 0xFFF, 0);
+            Gfx_QueueFlip_8005DF10(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw, &D_800EC410_game.db[D_800EC410_game.bufIdx].disp, (void *)(D_800EC410_game.ot + 0xFFF), 0);
         }
     }
 
@@ -535,13 +531,13 @@ void DebugMenu_SetupKakeru_8005CB3C(void) {
     q = (u32 *)&D_800EC0D0_kakeruParams.vrsn;
     p = &D_800AFCFC_kakeruMenuItems[0];
     do {
-        DebugMenu_BindValue_8007D240(p, q, 2);
+        DebugMenu_BindValue_8007D240((struct Item *)p, q, 2);
         q++;
         i++;
         p++;
     } while (i < 18U);
 
-    DebugMenu_SetCallback_8007D2FC(&D_800AFCFC_kakeruMenuItems[0], &Kakeru_DefaultParams_8005CAA4);
+    DebugMenu_SetCallback_8007D2FC((struct Item *)&D_800AFCFC_kakeruMenuItems[0], (s32 (*)(s32))&Kakeru_DefaultParams_8005CAA4);
     DebugMenu_SetupSound_8005CA54();
 }
 
@@ -573,8 +569,8 @@ void DebugMenu_SetupMonColor_8005CC78(void) {
     D_800B0160_debugMenuMonColValue = &D_800AFC48_monColorItems[0];
 
     for (i = 0; i < 5; i++) {
-        DebugMenu_BindValue_8007D240(&D_800AFC48_monColorItems[i], &((u8 *)&D_800F46D8_monColor)[i], 3);
-        DebugMenu_SetCallback_8007D2FC(&D_800AFC48_monColorItems[i], DebugMenu_DrawColorSwatch_8005CBBC);
+        DebugMenu_BindValue_8007D240((struct Item *)&D_800AFC48_monColorItems[i], &((u8 *)&D_800F46D8_monColor)[i], 3);
+        DebugMenu_SetCallback_8007D2FC((struct Item *)&D_800AFC48_monColorItems[i], (s32 (*)(s32))DebugMenu_DrawColorSwatch_8005CBBC);
     }
 }
 
@@ -584,6 +580,6 @@ void DebugMenu_SetupColTest_8005CCFC(void) {
     D_800B01CC_debugMenuColTestValue = &D_800AFFF0_colTestMenuItems[0];
 
     for (i = 0; i < 6; i++) {
-        DebugMenu_BindValue_8007D240(&D_800AFFF0_colTestMenuItems[i], &D_800F46DC_colTest[i], 3);
+        DebugMenu_BindValue_8007D240((struct Item *)&D_800AFFF0_colTestMenuItems[i], &D_800F46DC_colTest[i], 3);
     }
 }

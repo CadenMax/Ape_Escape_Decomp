@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxing.h"
 
 extern u16 D_80135E00_randSeed;
 

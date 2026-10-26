@@ -1,10 +1,11 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
 extern MATRIX D_8012CC88_identityMatrix;
 
 // Boxing_ResetRound (0 / 1) and Boxing_InitBoxers (0) pass a second argument that this ignores
-void Boxing_ResetBoxerState_80104DC8(Boxer *o) {
+void Boxing_ResetBoxerState_80104DC8(Boxer *o, s32 unused) {
     s16 i;
 
     o->stickOutLX = o->stickOutLY = 0;

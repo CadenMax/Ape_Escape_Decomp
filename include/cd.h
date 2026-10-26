@@ -1,5 +1,6 @@
 #ifndef CD_H
 #define CD_H
+#include "libcd.h"
 
 // The CD manager and loader: the single block D_800E3950_cd (0x238 bytes).
 // Cd_InitManager_800110B0 resets it, Cd_Queue_80012360 adds commands to the
@@ -73,5 +74,20 @@ extern void Cd_Manage_800125B8(void);
 extern s32 Cd_StopXA_8001231C(void);
 extern s32 Load_Poll_800116C0(void);
 extern s32 Load_StartTable_80011104(s32, s32);
+
+// defined elsewhere; declared here for the prototypes below
+struct RoomEntrance;
+
+// src/game/core/cdload.c
+extern s32 Game_ResetActors_80010B50(s32 room);
+extern s32 Room_GetEntrance_80010C3C(s32 room, s32 idx, struct RoomEntrance *dst);
+extern s32 Room_Kind_80010CA4(s32 room);
+extern s32 Room_Stage_80010CC0(s32 room);
+extern void Load_RoomStartSector_80010D04(s32 room);
+extern s32 Load_StartList_80011194(LoadEntry *list);
+extern s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst);
+extern u16 *Save_MinigameData_800119F4(s32 idx);
+extern s32 Cd_PlayXA_80011F6C(s32 track);
+extern CdlFILE *Cd_FilePos_80012C0C(CdlFILE *pos, s32 file);
 
 #endif

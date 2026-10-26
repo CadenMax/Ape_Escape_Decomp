@@ -106,8 +106,6 @@ extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
 extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
 extern void ClearOTag(void *, s32);
 extern void Boxing_ClearVram_80111970(void);
-extern u8 *Boxing_LoadFile_801112FC(void *, void *);
-extern void Boxing_LoadTim_801107AC(void *, s32, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Boxing_Free_80111EF0(void *);
 extern void SetDrawMode(void *, s32, s32, s32, s32);
@@ -124,14 +122,12 @@ extern void strncpy(void *, void *, s32);
 extern void Boxing_ApplySoundMode_8011218C(void);
 extern void Snd_Init_80127078(void);
 extern void Snd_SetTickRate_80127F58(s16 mode);
-extern void Snd_SetMono_80127F4C(s16 on);
 extern void Snd_SetMasterVolume_80128098(s32, s32);
 extern s16 Snd_SetBankSEVolume_80128300(s16 id, s16 vol);
 extern void Snd_SetReverbType_80127CE8(s16 type);
 extern void Snd_SetReverbDepth_80127DAC(s16 left, s16 right);
 extern void Snd_SetReverbDelay_80127E3C(short value);
 extern void Snd_SetReverbFeedback_80127EE4(short value);
-extern s16 Snd_OpenBank_80127710(void *, void *, s32);
 extern s16 Snd_IsDmaBusy_801278B8(void);
 extern s16 Snd_SetSEVoiceLimit_80127C44(s16 limit);
 extern void Boxing_ResetBgm_80112208(void);
@@ -139,7 +135,6 @@ extern void Boxing_InitStickTables_80110E80(s16 a, s16 b);
 extern void Boxing_PlayBgm_8011187C(s16 idx);
 extern s16 Boxing_RunGame_80116FCC(s16 arg);
 extern void Boxing_ClearScreen_801119F4(void);
-extern s16 Boxing_Rand_80111D38(void);
 extern s16 Boxing_PlaySE_80112038(s16 idx);
 extern void Boxing_StopCrowdNoise_801104EC(void);
 extern void Boxing_ResetModeSelect_801107A0(void);
@@ -148,7 +143,6 @@ extern s16 Boxing_Championship_801179EC(void);
 extern void Boxing_VsMode_80117D7C(void);
 extern void Boxing_Training_80117E3C(void);
 extern void Boxing_AdviceScreen_8010FAD8(void);
-extern void Sound_StopAllSE_801290C0(s16 immediate);
 extern s32 Snd_CloseBank_801278DC(s16 bank);
 extern void Snd_Shutdown_801273A4(void);
 extern void StopRCnt(s32);
@@ -233,8 +227,8 @@ s32 Boxing_Main_80113A6C(void) {
 
     Boxing_ClearVram_80111970();
     p1 = (s32 *)Boxing_LoadFile_801112FC(D_80100060_bxloadName, 0);
-    Boxing_LoadTim_801107AC((u8 *)p1 + p1[0], 0x200, 0, 0x200, 0x1FE);
-    Boxing_LoadTim_801107AC((u8 *)p1 + p1[1], 0x200, 0x100, 0x200, 0x1FF);
+    Boxing_LoadTim_801107AC((u32 *)((u8 *)p1 + p1[0]), 0x200, 0, 0x200, 0x1FE);
+    Boxing_LoadTim_801107AC((u32 *)((u8 *)p1 + p1[1]), 0x200, 0x100, 0x200, 0x1FF);
     DrawSync(0);
     Boxing_Free_80111EF0(p1);
     SetDrawMode(&s[0], 0, 0, 0x108, 0);
@@ -326,7 +320,7 @@ s32 Boxing_Main_80113A6C(void) {
     p = (s32 *)Boxing_LoadFile_801112FC(D_80100070_bxtimName, 0);
     for (i = 0; i < p[0] / 4; i++) {
         if (p[i] != p[i + 1]) {
-            Boxing_LoadTim_801107AC((u8 *)p + p[i], -1, -1, -1, -1);
+            Boxing_LoadTim_801107AC((u32 *)((u8 *)p + p[i]), -1, -1, -1, -1);
 
             if (i < 0x24) {
                 D_80135EA0_textures[i].tpage = D_80135D64_timTpage | D_8012ECA4_texTpageBits[i];
@@ -346,12 +340,12 @@ s32 Boxing_Main_80113A6C(void) {
     x = 0x1010;
     p = (s32 *)Boxing_LoadFile_801112FC(D_8010008C_bxsndName, 0);
     do {
-        D_80135DC6_seBank = Snd_OpenBank_80127710((u8 *)p + p[0], (u8 *)D_80135DBC_bxsndf + D_80135DBC_bxsndf[0], x);
+        D_80135DC6_seBank = Snd_OpenBank_80127710((u32)((u8 *)p + p[0]), (struct SndBankHdr *)((u8 *)D_80135DBC_bxsndf + D_80135DBC_bxsndf[0]), x);
     } while (D_80135DC6_seBank < 0);
     while (Snd_IsDmaBusy_801278B8() != 0);
     x += p[1] - p[0];
     do {
-        D_80135DC8_bgmBank = Snd_OpenBank_80127710((u8 *)p + p[1], (u8 *)D_80135DBC_bxsndf + D_80135DBC_bxsndf[1], x);
+        D_80135DC8_bgmBank = Snd_OpenBank_80127710((u32)((u8 *)p + p[1]), (struct SndBankHdr *)((u8 *)D_80135DBC_bxsndf + D_80135DBC_bxsndf[1]), x);
     } while (D_80135DC8_bgmBank < 0);
     while (Snd_IsDmaBusy_801278B8() != 0);
     Boxing_Free_80111EF0(p);

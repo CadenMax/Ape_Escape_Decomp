@@ -13,6 +13,9 @@
 #include "collision.h"
 #include "sound.h"
 #include "pad.h"
+#include "effect.h"
+#include "matrix.h"
+#include "roommodel.h"
 
 // The lock-on ring's textured quad.
 typedef struct {
@@ -74,26 +77,13 @@ extern s32 D_800E7DC0_projVerts[];
 extern u16 D_800AE9D0_rand1;
 extern MATRIX D_800E7980_viewMatrix;
 
-extern ShotProjectile *Projectile_Alloc_80084B98(void);
-extern void Projectile_SetLife_80084C88(ShotProjectile *, s32);
-extern void Projectile_Set_80084C18(ShotProjectile *, void *, SVECTOR *, s32);
-extern void Projectile_SetHitEffect_80084D48(ShotProjectile *, s32, s32, s32);
-extern void Projectile_SetTrail_80084C44(ShotProjectile *, s32);
 extern void VectorNormalSS(void *, SVECTOR *);
-extern void Effect_Spawn_80069918(s32, void *);
-extern void Effect_SpawnGlow_8006EDD8(void *, s32, s32, s32);
-extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixY(s32, MATRIX *);
 extern void RotMatrixZ(s32, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, void *, SVECTOR *);
 extern void func_8014263C(s16 *, SVECTOR *);
 extern void func_8014022C(s16 *, SVECTOR *);
-extern s32 Ground_GetHeight_80043420(s32, s32, s32);
-extern void Collision_Set_80071EA4(s32, CollisionShape *, Player *);
-extern void Matrix_FromDir_8001486C(s16 *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
-extern void Model_Draw_80017CF4(void *, s32 *, GadgetModel *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 
@@ -140,7 +130,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
             continue;
         }
 
-        o = Projectile_Alloc_80084B98();
+        o = (ShotProjectile *)Projectile_Alloc_80084B98();
         if (o == 0) {
             break;
         }
@@ -148,7 +138,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
         e->proj = o;
         e->target = (Vec3s *)lockOn;
         e->kind = kind;
-        Projectile_SetLife_80084C88(o, 0x1E);
+        Projectile_SetLife_80084C88((char *)o, 0x1E);
         e->posX = pos->vx;
         e->posY = pos->vy;
         e->posZ = pos->vz;
@@ -167,7 +157,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
         v.vx = v.vx / 20;
         v.vy = v.vy / 20;
         v.vz = v.vz / 20;
-        Projectile_Set_80084C18(o, &e->posX, &v, 0);
+        Projectile_Set_80084C18((struct Projectile *)o, (SVECTOR *)&e->posX, (s16 *)&v, 0);
 
         switch (kind) {
         case 4:
@@ -179,14 +169,14 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
 
             o->unk2A = 0xD04;
             o->collFlags = 0x201;
-            Projectile_SetHitEffect_80084D48(o, 0x111, 0x5F, 0x22);
+            Projectile_SetHitEffect_80084D48((struct Projectile *)o, 0x111, 0x5F, 0x22);
             Pad_Vibrate_8001418C(1, 0x6E, 4);
             break;
         default:
         case 1:
             o->unk2A = 0xD02;
             o->collFlags = 0x201;
-            Projectile_SetHitEffect_80084D48(o, 0x111, 0x5F, 0x22);
+            Projectile_SetHitEffect_80084D48((struct Projectile *)o, 0x111, 0x5F, 0x22);
             Pad_Vibrate_8001418C(1, 0x6E, 4);
             break;
         case 5:
@@ -195,24 +185,24 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
             Sound_PlaySE_800878D0(0x77);
             Camera_Shake_80048A20(0);
             Pad_Vibrate_8001418C(1, 0xF0, 5);
-            Projectile_SetHitEffect_80084D48(o, 4, 0x79, 0x79);
-            Projectile_SetLife_80084C88(o, 0x1E);
+            Projectile_SetHitEffect_80084D48((struct Projectile *)o, 4, 0x79, 0x79);
+            Projectile_SetLife_80084C88((char *)o, 0x1E);
             o->velY -= 0x20;
             break;
         case 2:
             o->unk2A = 0xE36;
             o->collFlags = 0x203;
-            Projectile_SetHitEffect_80084D48(o, 4, 0x79, 0x79);
+            Projectile_SetHitEffect_80084D48((struct Projectile *)o, 4, 0x79, 0x79);
             Pad_Vibrate_8001418C(1, 0x6E, 4);
             break;
         case 3:
             o->unk2A = 0xF24;
             o->collFlags = 0x202;
-            Projectile_SetHitEffect_80084D48(o, 0x112, 0x4F, 0x4F);
+            Projectile_SetHitEffect_80084D48((struct Projectile *)o, 0x112, 0x4F, 0x4F);
 
             if (lockOn != 0) {
                 o->velY = -0x3C;
-                Projectile_SetLife_80084C88(o, 0x5A);
+                Projectile_SetLife_80084C88((char *)o, 0x5A);
             }
 
             Pad_Vibrate_8001418C(1, 0x6E, 4);
@@ -220,14 +210,14 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
         case 6:
             o->unk2A = 0xE36;
             o->collFlags = 0x203;
-            Projectile_SetHitEffect_80084D48(o, 0, 0xFF, 0xFF);
+            Projectile_SetHitEffect_80084D48((struct Projectile *)o, 0, 0xFF, 0xFF);
             e->timer = 0;
-            Effect_SpawnGlow_8006EDD8(pos, 0, 0x1D6, 0);
+            Effect_SpawnGlow_8006EDD8((Bytes8 *)pos, 0, 0x1D6, 0);
             break;
         }
 
         if (D_800E6990_cameraCtl.slingshotAim != 1) {
-            Projectile_SetTrail_80084C44(o, 0);
+            Projectile_SetTrail_80084C44((struct Projectile *)o, 0);
         }
 
         o->owner = &D_800EC2A0_player;
@@ -340,6 +330,7 @@ void PlayerShots_Update_800857CC(void) {
             e->posZ += e->velZ;
             e->timer++;
             e->velY += 0xC;
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
             y = Ground_GetHeight_80043420(e->posX, e->posY, e->posZ) - 0x20;
             if (e->posY >= (s16)y) {
                 e->posY = y;
@@ -394,20 +385,20 @@ void PlayerShots_Update_800857CC(void) {
                 e->shape->radius = e->timer * 48;
                 e->shape->attack = 0xE36;
                 e->shape->flags = 0x203;
-                Collision_Set_80071EA4(0x11, e->shape, &D_800EC2A0_player);
+                Collision_Set_80071EA4(0x11, e->shape, (CollisionOwner *)&D_800EC2A0_player);
             }
             break;
         }
 
         if (e->kind != 6) {
-            Matrix_FromDir_8001486C(&e->proj->velX, &m);
+            Matrix_FromDir_8001486C((SVECTOR *)&e->proj->velX, &m);
             m.t[0] = e->posX;
             m.t[1] = e->posY;
             m.t[2] = e->posZ;
             CompMatrix(&m, &m2, &m);
             CompMatrix(&D_800E7980_viewMatrix, &m, &m);
             { GadgetModel *mp; s32 k; k = D_800B2A2C_playerShotModels[e->kind]; mp = D_800F4CF0_itemModels; Model_ProjectRigid_800161E0(&mp[k], &m, D_800E7DC0_projVerts); }
-            { Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800F4CF0_itemModels[D_800B2A2C_playerShotModels[e->kind]]); }
+            { Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)(&D_800F4CF0_itemModels[D_800B2A2C_playerShotModels[e->kind]])); }
         }
     }
 }

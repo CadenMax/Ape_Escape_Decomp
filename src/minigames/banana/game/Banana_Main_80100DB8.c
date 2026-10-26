@@ -9,13 +9,8 @@ extern s32 CdSetDebug_8010DEF8(s32 level);
 extern BananaPad *Banana_PadCreate_80101450(BananaPad *);
 extern BananaDisp *Banana_DispCreate_80100FA4(BananaDisp *);
 extern BananaGame *Banana_GameCreate_80105014(BananaGame *);
-extern void Banana_PadInit_80101514(BananaPad *, s32, s32);
-extern void Banana_DispInit_801010C0(BananaDisp *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Banana_DispSetClearBg_80101294(BananaDisp *, s32);
 extern void Banana_GameInit_80105184(BananaGame *);
-extern void Banana_LoadDebugFont_80100F40(void);
 extern void Banana_PadUpdate_801018A8(BananaPad *);
-extern void Banana_GameUpdate_8010527C(BananaGame *, BananaPad *, BananaDisp *);
 extern void Banana_DispFlip_80101368(BananaDisp *);
 extern s32 VSync(s32);
 extern void srand(u32);
@@ -51,7 +46,7 @@ s32 Banana_Main_80100DB8(void) {
 
     do {
         Banana_PadUpdate_801018A8(&pad);
-        Banana_GameUpdate_8010527C(&game, &pad, &disp);
+        Banana_GameUpdate_8010527C(&game, &pad, (s32)&disp);
         Banana_DispFlip_80101368(&disp);
         srand(VSync(-1));
     } while (!(pad.held[0] & 0x900));

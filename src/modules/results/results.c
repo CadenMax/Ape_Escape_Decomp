@@ -20,6 +20,10 @@
 #include "sound.h"
 #include "cd.h"
 #include "zako.h"
+#include "matrix.h"
+#include "mem.h"
+#include "hud.h"
+#include "card.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -160,15 +164,12 @@ extern void VectorNormal(VECTOR *, VECTOR *);
 extern s32 SquareRoot0(s32);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(void *m);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void ResetGraph(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void Mem_Init_8008C0FC(void);
 extern void DrawSync(s32);
-extern void Load_StartList_80011194(void *);
 extern void VSync(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
@@ -176,33 +177,15 @@ extern void DrawOTag(void *);
 extern s32 Save_RaceFlags_80096590(s32);
 extern s32 Save_CutsceneSeen_80096648(s32);
 extern void Room_SetAreaBoxes_800433A0(s32 *data);
-extern RoomModel *Mem_Smalloc_8008C17C(s32);
-extern void RoomModel_Bind_80015C54(RoomModel *rm, RoomModelHdr *hdr);
-extern void Model_Bind_80015AE0(ScriptModel *, void *);
 extern s32 Save_StageStatus_80096660(s32);
 extern void Text_SetPos_8008DE90(s16 x, s16 y);
-extern void Text_Print_8008DEA8(int a);
-extern s32 Text_Width_8008DEFC(u8 *);
 extern void SetDrawStp(u8 *, s32);
 extern void SetDrawMove(void *, RECT *, s32, s32);
 extern void VectorNormalSS(s16 *, void *);
-extern void Matrix_FromDirXZ_80014824(void *, s32);
-extern void Model_PoseBones_800157A0(ScriptModel *, s32);
-extern void Model_ProjectVerts_80016A80(ScriptModel *);
-extern void Model_Draw_80017CF4(void *, s32 *, ScriptModel *);
-// Called through a cast where the bytes need it: calls that pass s32 where it takes u16.
-extern void *TimeAttack_RankTimes_80097F40(unsigned int index);
 extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
-extern void Hud_DrawRankIcon_8005F6BC(s32 x, s32 y, u32 v, s16 *arr);
-extern s32 Cd_PlayXA_80011F6C(s32 track);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern u32 Save_ProgressByte_8009648C(u32 idx);
-extern s32 Room_Stage_80010CC0(s32);
 extern void Matrix_RotateY_80014770(s32, MATRIX *);
-extern void Model_ProjectRigid_800161E0(UnkF4 *, MATRIX *, u8 *);
-extern void Model_EnvMapUVsRigid_80016D80(UnkF4 *);
-extern void Model_DrawEnvMap_8001CE74(void *, u8 *, UnkF4 *);
 
 static inline void addpUpdate(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -342,14 +325,14 @@ s32 Results_Main_80136208(void) {
     switch (D_800EC410_game.room) {
     case 0x13:
     case 0x24:
-        Load_StartList_80011194(D_801395D4_loadListRace);
+        Load_StartList_80011194((LoadEntry *)D_801395D4_loadListRace);
         D_80139B74_scriptCtlClut = 0x1B;
         break;
     case 0xFF:
-        Load_StartList_80011194(D_801395B4_loadListAllCleared);
+        Load_StartList_80011194((LoadEntry *)D_801395B4_loadListAllCleared);
         break;
     default:
-        Load_StartList_80011194(D_80139594_loadList);
+        Load_StartList_80011194((LoadEntry *)D_80139594_loadList);
         break;
     }
 
@@ -556,7 +539,7 @@ s32 Results_Update_801368FC(void) {
         D_800EC410_game.modelTable = (u8 *)base + base->ent[10].off * 4;
         D_800EC410_game.modelPlacements = (void *)((s32 *)base + base->ent[11].off + 1);
         D_800EC410_game.modelCount = ((s32 *)base)[base->ent[11].off];
-        *pp = Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
+        *pp = (RoomModel *)Mem_Smalloc_8008C17C(D_800EC410_game.modelCount << 5);
 
         for (i = 0; i < D_800EC410_game.modelCount; i++) {
             D_800B4E24_roomModels[i].posX = D_800EC410_game.modelPlacements[i].x;
@@ -572,7 +555,7 @@ s32 Results_Update_801368FC(void) {
 
         for (i = 0; i < 2; i++) {
             t = &D_80139BD0_models[i];
-            Model_Bind_80015AE0(t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
+            Model_Bind_80015AE0((SkinnedModel *)t, (u8 *)base + ((u16 *)base)[i * 2 + 2] * 4);
             q = (s32 *)(((u16 *)base)[i * 2 + 12] * 4 + (u32)base);
             t->animData = (u32 *)(q + *q + 1);
             t->anims = (AnimRange *)((s32 *)base + ((u16 *)base)[i * 2 + 12] + 1);
@@ -872,7 +855,7 @@ void Results_DrawText_801372CC(u8 *text) {
 
 void Results_PrintAtCursor_801373F4(int str) {
     Text_SetPos_8008DE90(D_80139B70_scriptCtl.x, D_80139B70_scriptCtl.y);
-    Text_Print_8008DEA8(str);
+    Text_Print_8008DEA8((void *)str);
 }
 
 s32 Results_CenterTextX_80137434(u8 *text) {
@@ -1213,7 +1196,7 @@ void Results_UpdateModels_80137F48(ScriptModel *arr) {
         }
 
         VectorNormalSS(&p->dirX, m);
-        Matrix_FromDirXZ_80014824(m, p->boneMats);
+        Matrix_FromDirXZ_80014824((u16 *)m, (u16 *)p->boneMats);
         p->animFrame++;
         tbl = p->anims;
         if ((s16)tbl[(u16)p->anim].end < p->animFrame) {
@@ -1221,9 +1204,9 @@ void Results_UpdateModels_80137F48(ScriptModel *arr) {
             p->anim = p->loopAnim;
         }
 
-        Model_PoseBones_800157A0(p, 1);
-        Model_ProjectVerts_80016A80(p);
-        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, ((s32 *)&D_800E7DC0_projVerts), p);
+        Model_PoseBones_800157A0((SkinnedModel *)p, 1);
+        Model_ProjectVerts_80016A80((SkinnedModel *)p);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, ((s32 *)&D_800E7DC0_projVerts), (BoundModel *)p);
     }
 }
 
@@ -1659,6 +1642,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         }
         break;
     case 0x14:
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         p = TimeAttack_RankTimes_80097F40(Room_Stage_80010CC0(D_800EC410_game.room));
         a3 = 0;
         a1 = 0;
@@ -1755,10 +1739,10 @@ void Results_DrawEnvMapModel_80139304(s32 modelId, UnkArg *obj) {
         verts = D_800E7DC0_projVerts;
     }
 
-    Model_ProjectRigid_800161E0(ptr, &mtx, verts);
-    Model_EnvMapUVsRigid_80016D80(ptr);
+    Model_ProjectRigid_800161E0((struct GadgetModel *)ptr, &mtx, (s32 *)verts);
+    Model_EnvMapUVsRigid_80016D80((struct GadgetModel *)ptr);
     *(u8 *)0x1F8003F4 = 2;
-    Model_DrawEnvMap_8001CE74(D_800EC418_gameOt, verts, ptr);
+    Model_DrawEnvMap_8001CE74(D_800EC418_gameOt, (struct ProjVertXY *)verts, (BoundModel *)ptr);
 }
 
 // Five copies of shared model 0xD spin in a row. In rooms 0x13 and 0x24 only once

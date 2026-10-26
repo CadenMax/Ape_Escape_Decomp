@@ -22,6 +22,10 @@
 #include "rccar.h"
 #include "hud.h"
 #include "gadget.h"
+#include "effect.h"
+#include "sound.h"
+#include "pad.h"
+#include "cd.h"
 
 // An entry of D_800BEF60_collisionMemo: something hit recently.
 typedef struct CollisionMemo {
@@ -194,34 +198,19 @@ s32 Collision_FindObjUnder_80079328(struct FindPos *pos, s16 mode);
 extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
 extern s32 Collision_OverlapsHeight_800504B0(s32 y, s32 height, s32 objY, s32 objSizeY);
 extern s32 SquareRoot0(s32);
-extern void Effect_Spawn_80069918(s32, void *);
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern s32 printf(char *, ...);
-extern void Sound_PlaySEAt_80087AF8(s32, void *);
-extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
 extern void Player_TryLedgeGrab_80063F24(void);
 extern void func_8013FB20(s32);
 extern s32 Sound_SetLoopsAudible_80086860(s32 audible);
-extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
-extern s32 Sound_SetSEPitch_80087D00(s32 arg0, s16 handle, s16 pitch);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern void Player_SetState_80064268(s32 arg0);
-extern s32 Sound_PlaySE_800878D0(s32 id);
-extern s32 Cd_PlayXA_80011F6C(s32 track);
 extern void RCCar_Remove_8009954C(void);
 extern void Player_Damage_8005E720(s32);
-extern GroundNode *Ground_FindNode_8004F708(CollisionProbe *);
 extern s32 (*D_800B21C0_gridShapeFns[])(CollisionProbe *, s32 *, s32 *);
 extern s32 (*D_800B21E8_objShapeFns[])(RoomObj *, s32 *, s32 *);
 extern int abs(int);
-extern s32 Ground_TestShape_8004F8A4(s32 arg0, RoomObj *arg1, s32 *arg2, s32 *arg3);
 extern s32 Ground_HalfPlaneGate_8004FF40(RoomObj *, Vec3i *);
 extern void Player_SetClimb_80066E88(s16 x, s16 y, s16 z, s16 radius, s32 height, s32 toLedge);
-extern s32 Ground_LyingTubeHeight_800500F8(s16 arg0, s16 *arg1, s32 *arg2, s32 *arg3);
-extern s32 Ground_CurvedRampHeight_8004F9A4(RoomObj *, Vec3i *, ShapeQuery *, PointXZ *);
-extern void Ground_CurvedRampCentre_8004FE68(RoomObj *, PointXZ *);
-extern void Player_SetSegment_80066EEC(SegmentEnds *arg0, s16 *arg1);
 extern s32 Ground_RampObjHeight_8004F568(RoomObj *arg0, Vec3i *arg1);
 extern void VectorNormalS(s32 *, s16 *);
 extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
@@ -850,6 +839,7 @@ s32 Collision_ClampFallToGround_80072D88(CollisionShape *shape) {
             return 0;
         }
 
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         if (Ground_GetHeight_80043420(shape->x + shape->moveX, shape->y + dy, shape->z + shape->moveZ) < (shape->y + dy)) {
             shape->moveY = dy;
             return 0;
@@ -873,6 +863,7 @@ s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 ar
     u16 surface;
 
     D_800EC410_game.skipAreaFloor = 1;
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     ground = Ground_GetHeight_80043420(shape->x, (shape->y + shape->moveY) - (shape->height / 2), shape->z);
     spA->unkC = ground;
     y = shape->y;
@@ -981,7 +972,7 @@ s32 Collision_GatherNearby_800730AC(s16 ownerType, CollisionShape *pos) {
     }
 
     for (i = 7; i >= 0; i--) {
-        node = Ground_FindNode_8004F708(&D_800B2190_collisionProbes[i]);
+        node = Ground_FindNode_8004F708((s16 *)&D_800B2190_collisionProbes[i]);
         D_800B2190_collisionProbes[i].node = node;
         if (node != 0) {
             D_800B2190_collisionProbes[i].sizeX = node->sizeX;
@@ -1320,7 +1311,7 @@ s32 Collision_ShapeProfiledBox_80074034(RoomObj *box, ShapeQuery *query, s32 *ou
         pos[2] = box->z - box->sizeZ + 1;
     }
 
-    if (Ground_TestShape_8004F8A4(flags & 0xFF, box, pos, top) != 0) {
+    if (Ground_TestShape_8004F8A4(flags & 0xFF, box, (Vec3i *)pos, (struct ShapeSpan *)top) != 0) {
         if (Collision_OverlapsHeight_800504B0(D_800B2194_collisionPos->y, query->height, top[0], top[1]) == 0) {
             return 0;
         }
@@ -1761,11 +1752,11 @@ s32 Collision_ShapeLyingTube_80075AA0(RoomObj *cyl, ShapeQueryHalves *shape, s32
     d[0] = D_800B2194_collisionPos->x - cyl->x;
     d[1] = D_800B2194_collisionPos->y - shape->height - cyl->y;
     d[2] = D_800B2194_collisionPos->z - cyl->z;
-    Ground_LyingTubeHeight_800500F8(type, &cyl->sizeX, d, r1);
+    Ground_LyingTubeHeight_800500F8(type, (struct GroundBox *)&cyl->sizeX, (Vec3i *)d, r1);
     d[0] = D_800B2194_collisionPos->x - cyl->x;
     d[1] = D_800B2194_collisionPos->y - cyl->y;
     d[2] = D_800B2194_collisionPos->z - cyl->z;
-    Ground_LyingTubeHeight_800500F8(type, &cyl->sizeX, d, r0);
+    Ground_LyingTubeHeight_800500F8(type, (struct GroundBox *)&cyl->sizeX, (Vec3i *)d, r0);
 
     if (type == 0x53) {
         d[0] = D_800B2194_collisionPos->x - cyl->x;
@@ -2121,7 +2112,7 @@ s32 Collision_ShapeCurvedRamp_80076B28(RoomObj *ramp, ShapeQuery *query, ShapePu
     s32 nx;
     s32 nz;
 
-    h = Ground_CurvedRampHeight_8004F9A4(ramp, D_800B2194_collisionPos, query, &q);
+    h = Ground_CurvedRampHeight_8004F9A4(ramp, D_800B2194_collisionPos, (Vec3i *)query, (s16 *)&q);
     if (h < 0) {
         return 0;
     }
@@ -2131,7 +2122,7 @@ s32 Collision_ShapeCurvedRamp_80076B28(RoomObj *ramp, ShapeQuery *query, ShapePu
         return 0;
     }
 
-    Ground_CurvedRampCentre_8004FE68(ramp, &centre);
+    Ground_CurvedRampCentre_8004FE68(ramp, (struct PointXZ *)&centre);
     r1 = ramp->sizeX - ramp->baseX;
     dx = ramp->baseX;
     r2 = dx + ramp->sizeX;
@@ -2229,7 +2220,7 @@ s32 Collision_ShapeSegment_80076EE0(SegmentEnds *seg, ShapeQuery *body, s32 *unu
 
     if (D_800EC410_game.playerMode == 6 && D_800B21A8_segmentObj == D_800B21A6_collisionCurObj) {
         D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
-        Player_SetSegment_80066EEC(seg, &seg->x1);
+        Player_SetSegment_80066EEC((Vec3u *)seg, (Vec3u *)&seg->x1);
         return 0;
     }
 
@@ -2250,7 +2241,7 @@ s32 Collision_ShapeSegment_80076EE0(SegmentEnds *seg, ShapeQuery *body, s32 *unu
         ax = (D_800B2194_collisionPos->x - cx >= 0) ? D_800B2194_collisionPos->x - cx : cx - D_800B2194_collisionPos->x;
         az = (D_800B2194_collisionPos->z - cz >= 0) ? D_800B2194_collisionPos->z - cz : cz - D_800B2194_collisionPos->z;
         if (ax <= limA && az <= limB) {
-            Player_SetSegment_80066EEC(seg, &seg->x1);
+            Player_SetSegment_80066EEC((Vec3u *)seg, (Vec3u *)&seg->x1);
             D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
             return 0;
         }
@@ -2261,7 +2252,7 @@ s32 Collision_ShapeSegment_80076EE0(SegmentEnds *seg, ShapeQuery *body, s32 *unu
         ax = (D_800B2194_collisionPos->x - cx >= 0) ? D_800B2194_collisionPos->x - cx : cx - D_800B2194_collisionPos->x;
         az = (D_800B2194_collisionPos->z - cz >= 0) ? D_800B2194_collisionPos->z - cz : cz - D_800B2194_collisionPos->z;
         if (ax <= limA && az <= limB) {
-            Player_SetSegment_80066EEC(seg, &seg->x1);
+            Player_SetSegment_80066EEC((Vec3u *)seg, (Vec3u *)&seg->x1);
             D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
             return 0;
         }
@@ -2293,7 +2284,7 @@ s32 Collision_ShapeSegment_80076EE0(SegmentEnds *seg, ShapeQuery *body, s32 *unu
             return 0;
         }
 
-        Player_SetSegment_80066EEC(seg, &seg->x1);
+        Player_SetSegment_80066EEC((Vec3u *)seg, (Vec3u *)&seg->x1);
         D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
     }
 
@@ -2806,7 +2797,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
             if (hit != 0) {
                 k = Collision_HitSurfaceSE_80078868(kind, r);
                 if (k != 0x29) {
-                    Sound_PlaySEAt_80087AF8(k, &sv);
+                    Sound_PlaySEAt_80087AF8(k, (Vec3u *)&sv);
                 }
             }
         }
@@ -3116,6 +3107,7 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
         return res;
     }
 
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Ground_GetHeight_80043420(pos[0], pos[1] - pos[3], pos[2]) < pos[1] - pos[3]) {
         if (q[0] < 0) {
             res = q[5];
@@ -3162,8 +3154,6 @@ typedef struct AreaHit {
     s16 unk16;
     s16 unk18;
 } AreaHit;
-
-extern s32 Ground_ShapeHalfCylinder_8004FFE8(s16, s16 *, s32 *, s32 *);
 
 s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
     s32 *out = (s32 *)0x1F8000F0;
@@ -3215,7 +3205,7 @@ s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
                 d[0] = pos->x - e->x;
                 d[1] = pos->y - e->y;
                 d[2] = pos->z - e->z;
-                if (Ground_ShapeHalfCylinder_8004FFE8(k, &e->sizeX, d, r) == 0) {
+                if (Ground_ShapeHalfCylinder_8004FFE8(k, (struct GroundBox *)&e->sizeX, (Vec3i *)d, r) == 0) {
                     continue;
                 }
 
@@ -3232,7 +3222,7 @@ s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
                 d[0] = pos->x - e->x;
                 d[1] = pos->y - e->y;
                 d[2] = pos->z - e->z;
-                if (Ground_LyingTubeHeight_800500F8(k, &e->sizeX, d, r) == 0) {
+                if (Ground_LyingTubeHeight_800500F8(k, (struct GroundBox *)&e->sizeX, (Vec3i *)d, r) == 0) {
                     continue;
                 }
 
@@ -3299,7 +3289,7 @@ s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
             D_800B2194_collisionPos->y = pos->y;
             D_800B2194_collisionPos->z = pos->z;
 
-            if (Ground_TestShape_8004F8A4(e->shape & 0xFF, (RoomObj *)e, (s32 *)D_800B2194_collisionPos, r) == 0) {
+            if (Ground_TestShape_8004F8A4(e->shape & 0xFF, e, D_800B2194_collisionPos, (struct ShapeSpan *)r) == 0) {
                 continue;
             }
 

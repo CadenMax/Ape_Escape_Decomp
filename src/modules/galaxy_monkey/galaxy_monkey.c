@@ -19,6 +19,10 @@
 #include "gte_extra.h"
 #include "sound.h"
 #include "cd.h"
+#include "effect.h"
+#include "matrix.h"
+#include "mem.h"
+#include "camera.h"
 
 #define TPS(tp, px, py, puv, pclut, pwh)                       \
     ((TSprt *)p)->len = 5;                                     \
@@ -390,7 +394,6 @@ extern GalaxyGameOver D_8013FD98_gameOverState;
 extern char D_8013EFFC_strGameOver[];
 extern const char D_8013F008_strHighScores[];
 
-extern void Effect_Spawn_80069918(s32, void *);
 extern s32 PadSetAct(s32, u8 *, s32);
 extern s32 PadInfoMode(s32, s32, s32);
 extern s32 PadSetMainMode(s32, s32, s32);
@@ -405,43 +408,27 @@ extern void VSync(s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern void Matrix_Identity_8004639C(MATRIX *m);
 extern void CompMatrix(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-extern void Matrix_FromDirXZ_80014824(void *, s32);
-extern void Model_BuildBoneMats_80015524(GalaxyBody *, s32);
-extern void Model_ProjectVerts_80016A80(GalaxyBody *);
-extern void Model_Draw_80017CF4(u32 *, MATRIX *, GalaxyBody *);
-extern void Sound_SetStereo_80087D3C(u16);
 extern s32 rsin(s32);
 extern void Game_VSyncCallback_8005CF54(void);
 extern void VSyncCallback(void *);
 extern void Mem_Init_8008C0FC(void);
 extern void Effects_Init_80069560(void);
 extern void Effects_ClearPools_8006AA10(void);
-extern void Load_StartList_80011194(void *);
 extern void SetGeomScreen(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern s32 Pad_Setup_80012CA0(s32 mode);
 extern s32 Load_NowLoading_80011754(void);
-extern void *Mem_Smalloc_8008C17C(int size);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
-extern void Model_Bind_80015AE0(GalaxyBody *, u32 *);
-extern void RoomModel_Bind_80015C54(Obj20 *, u32 *);
-extern s32 *Save_MinigameData_800119F4(s32);
 extern void printf(u8 *);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Camera_LookAt_80046690(void *, void *, void *, void *, s32);
 extern void SetDrawMove(u8 *, RECT *, s32, s32);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void VectorNormal(VECTOR *, VECTOR *);
-extern void RoomModel_Draw_80017F1C(u32 *ot, void *verts, void *m, s32 emitFlags);
-extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
-extern void Model_PoseBones_800157A0(GalaxyBody *, s32);
 extern void RotMatrixX(s32, UpdateEnemy4Scratch *);
 extern void MulMatrix(MATRIX *, UpdateEnemy4Scratch *);
-extern void RoomModel_Project_8001610C(void *a, MATRIX *m, void *c);
 extern s32 rcos(s32);
 extern void RotMatrixZ(s32, void *);
 extern void ApplyMatrixSV(void *, SVECTOR *, SVECTOR *);
@@ -779,7 +766,7 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
             p->dir.vx = 0;
             p->dir.vy = 0;
             p->dir.vz = -0x1000;
-            Matrix_FromDirXZ_80014824(q, (s32)p->boneMats);
+            Matrix_FromDirXZ_80014824((u16 *)q, (u16 *)p->boneMats);
             D_800F4BF0_boneAngles[0].vx = 0;
             f = D_800EC410_game.frame;
             D_800F4BF0_boneAngles[0].vy = f << 3;
@@ -790,9 +777,9 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
             D_800F4BF0_boneAngles[2].vx = 0;
             D_800F4BF0_boneAngles[2].vy = -f << 6;
             D_800F4BF0_boneAngles[2].vz = 0;
-            Model_BuildBoneMats_80015524(p, 1);
-            Model_ProjectVerts_80016A80(p);
-            Model_Draw_80017CF4(D_800EC410_game.ot, (MATRIX *)D_800E7DC0_projVerts, p);
+            Model_BuildBoneMats_80015524((SkinnedModel *)p, 1);
+            Model_ProjectVerts_80016A80((SkinnedModel *)p);
+            Model_Draw_80017CF4(D_800EC410_game.ot, D_800E7DC0_projVerts, (BoundModel *)p);
         }
 
         D_8013F020_bgScroll = 0;
@@ -948,7 +935,8 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         case 2:
             if (pad & 0xA860) {
                 D_800F4410_gameHi.stereo ^= 1;
-                Sound_SetStereo_80087D3C(D_800F4410_gameHi.stereo);
+                // Called through a cast where the bytes need it: it passes u16 where the function takes s16.
+                ((s32 (*)(u16))Sound_SetStereo_80087D3C)(D_800F4410_gameHi.stereo);
                 Sound_PlaySE_800878D0(0);
             }
             break;
@@ -1034,7 +1022,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             D_8013FDB0_ships[i].dir.vx = 0;
             D_8013FDB0_ships[i].dir.vy = 0;
             D_8013FDB0_ships[i].dir.vz = -0x1000;
-            Matrix_FromDirXZ_80014824(&D_8013FE10_shipDir[i], (s32)D_8013FDB0_ships[i].boneMats);
+            Matrix_FromDirXZ_80014824((u16 *)&D_8013FE10_shipDir[i], (u16 *)D_8013FDB0_ships[i].boneMats);
             D_800F4BF0_boneAngles[0].vx = 0;
             D_800F4BF0_boneAngles[0].vy = D_800EC410_game.frame * 8;
             D_800F4BF0_boneAngles[0].vz = 0;
@@ -1044,9 +1032,9 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
             D_800F4BF0_boneAngles[2].vx = 0;
             D_800F4BF0_boneAngles[2].vy = -D_800EC410_game.frame * 64;
             D_800F4BF0_boneAngles[2].vz = 0;
-            Model_BuildBoneMats_80015524(&D_8013FDB0_ships[i], 1);
-            Model_ProjectVerts_80016A80(&D_8013FDB0_ships[i]);
-            Model_Draw_80017CF4(D_800EC410_game.ot, (MATRIX *)(&D_800E7DC0_projVerts), &D_8013FDB0_ships[i]);
+            Model_BuildBoneMats_80015524((SkinnedModel *)&D_8013FDB0_ships[i], 1);
+            Model_ProjectVerts_80016A80((SkinnedModel *)&D_8013FDB0_ships[i]);
+            Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)&D_8013FDB0_ships[i]);
         }
 
         if (pad & 0x4000) {
@@ -1185,7 +1173,7 @@ void GalaxyMonkey_Main_80137694(void) {
     D_800EC060_roomGrid.fogScale = 0;
     D_800EC060_roomGrid.fogStart = 0x1000;
     VSync(0);
-    Load_StartList_80011194(D_8013F024_loadList);
+    Load_StartList_80011194((LoadEntry *)D_8013F024_loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
@@ -1233,7 +1221,7 @@ void GalaxyMonkey_Main_80137694(void) {
 void GalaxyMonkey_InitStars_801378B4(void)
 {
     int i;
-    D_8013FCB8_stars = Mem_Smalloc_8008C17C(0x300);
+    D_8013FCB8_stars = (GalaxyStar *)Mem_Smalloc_8008C17C(0x300);
 
     for (i = 0; i < 64; i++) {
         unsigned int base = (unsigned int)D_8013FCB8_stars;
@@ -1632,13 +1620,13 @@ void GalaxyMonkey_InitAssets_80138634(void) {
     s32 t;
 
     for (i = 0; i < 2; i++) {
-        Model_Bind_80015AE0(&D_8013FDB0_ships[i], base + (u16)base[i + 1]);
+        Model_Bind_80015AE0((SkinnedModel *)&D_8013FDB0_ships[i], (u8 *)(base + (u16)base[i + 1]));
         D_8013FDB0_ships[i].animFrame = 0;
         D_8013FDB0_ships[i].anim = 0;
     }
 
     for (i = 0; i < 3; i++) {
-        Model_Bind_80015AE0(&D_8013FEA0_enemyTemplates[i], base + (u16)base[i * 2 + 3]);
+        Model_Bind_80015AE0((SkinnedModel *)&D_8013FEA0_enemyTemplates[i], (u8 *)(base + (u16)base[i * 2 + 3]));
         q = (u32 *)(((u16)base[i * 2 + 4] << 2) + (u32)base);
         D_8013FEA0_enemyTemplates[i].animData = q + *q + 1;
         D_8013FEA0_enemyTemplates[i].ranges = (GalaxyAnimRange *)(base + (u16)base[i * 2 + 4] + 1);
@@ -1657,10 +1645,10 @@ void GalaxyMonkey_InitAssets_80138634(void) {
     }
 
     for (i = 0; i < 2; i++) {
-        RoomModel_Bind_80015C54(&D_80140240_stickModels[i], base + (u16)base[i + 11]);
+        RoomModel_Bind_80015C54((RoomModel *)&D_80140240_stickModels[i], (RoomModelHdr *)(base + (u16)base[i + 11]));
     }
 
-    r = Save_MinigameData_800119F4(2);
+    r = (s32 *)Save_MinigameData_800119F4(2);
     t = *r;
     D_8013FDA0_highScores = r;
 
@@ -1805,7 +1793,7 @@ void GalaxyMonkey_Play_80138C70(void) {
     D_800EC410_game.cameraAt.vx = 0;
     D_800EC410_game.cameraAt.vy = 0;
     D_800EC410_game.cameraAt.vz = 0x1000;
-    Camera_LookAt_80046690(D_800F4670_cameraEye, D_800F4678_cameraAt, &D_800E7980_viewMatrix, D_800EC3F0_cameraRot, 0);
+    Camera_LookAt_80046690((SVECTOR *)D_800F4670_cameraEye, (SVECTOR *)D_800F4678_cameraAt, &D_800E7980_viewMatrix, (MATRIX *)D_800EC3F0_cameraRot, 0);
     GalaxyMonkey_ResetWaveScript_8013B4F4();
 
     while (1) {
@@ -1997,8 +1985,8 @@ s32 GalaxyMonkey_PauseMenu_801390D8(void) {
 // ---- Shots ----------------------------------------------------------------
 
 void GalaxyMonkey_AllocShots_80139484(void) {
-    D_8013FD20_playerShots[0] = Mem_Smalloc_8008C17C(0x120);
-    D_8013FD20_playerShots[1] = Mem_Smalloc_8008C17C(0x180);
+    D_8013FD20_playerShots[0] = (GalaxyShot *)Mem_Smalloc_8008C17C(0x120);
+    D_8013FD20_playerShots[1] = (GalaxyShot *)Mem_Smalloc_8008C17C(0x180);
 }
 
 void GalaxyMonkey_ClearPlayerShots_801394C0(void) {
@@ -2590,10 +2578,10 @@ void GalaxyMonkey_UpdateEnemies_8013A588(void) {
 
                 switch (item->drawKind) {
                 case 0:
-                    Model_Draw_80017CF4(D_800EC410_game.ot, ((MATRIX *)&D_800E7DC0_projVerts), item);
+                    Model_Draw_80017CF4(D_800EC410_game.ot, (&D_800E7DC0_projVerts), (BoundModel *)item);
                     break;
                 case 1:
-                    RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, item, 6);
+                    RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, (RoomModel *)item, 6);
                     break;
                 }
             }
@@ -2870,7 +2858,7 @@ void GalaxyMonkey_RespawnShip_8013AEA4(s32 player) {
 void GalaxyMonkey_DrawShip_8013AF54(GalaxyBody *ship) {
     s32 frame;
 
-    Matrix_FromDirYAxis_80014AA4(&ship->dir, &ship->up, ship->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&ship->dir, (s32 *)&ship->up, ship->boneMats, 0);
     frame = D_800EC410_game.frame;
     D_800F4BF0_boneAngles[0].vx = 0;
     D_800F4BF0_boneAngles[0].vy = frame * 8;
@@ -2881,9 +2869,9 @@ void GalaxyMonkey_DrawShip_8013AF54(GalaxyBody *ship) {
     D_800F4BF0_boneAngles[2].vx = 0;
     D_800F4BF0_boneAngles[2].vy = -frame * 64;
     D_800F4BF0_boneAngles[2].vz = 0;
-    Model_BuildBoneMats_80015524(ship, 1);
-    Model_ProjectVerts_80016A80(ship);
-    Model_Draw_80017CF4(D_800EC410_game.ot, (MATRIX *)D_800E7DC0_projVerts, ship);
+    Model_BuildBoneMats_80015524((SkinnedModel *)ship, 1);
+    Model_ProjectVerts_80016A80((SkinnedModel *)ship);
+    Model_Draw_80017CF4(D_800EC410_game.ot, D_800E7DC0_projVerts, (BoundModel *)ship);
 }
 
 void GalaxyMonkey_ShipFlyIn_8013B000(s32 player) {
@@ -3301,7 +3289,7 @@ void GalaxyMonkey_UpdateEnemy1_8013BC68(GalaxyBody *it) {
     }
 
     it->posZ = 0xA40;
-    Matrix_FromDirYAxis_80014AA4(&it->dir, &it->up, it->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&it->dir, (s32 *)&it->up, it->boneMats, 0);
 
     if (((State *)&D_8013F442_playMode)->mode != 1) {
         s = ((0x10 - it->hits) << 12) / 3 + 0x1000;
@@ -3314,8 +3302,8 @@ void GalaxyMonkey_UpdateEnemy1_8013BC68(GalaxyBody *it) {
     scale.vz = s;
     ScaleMatrixL(it->boneMats, &scale);
     it->radius = (s * 3) >> 7;
-    Model_PoseBones_800157A0(it, 1);
-    Model_ProjectVerts_80016A80(it);
+    Model_PoseBones_800157A0((SkinnedModel *)it, 1);
+    Model_ProjectVerts_80016A80((SkinnedModel *)it);
 }
 
 void GalaxyMonkey_UpdateEnemy2_8013BE9C(GalaxyBody *it) {
@@ -3371,7 +3359,7 @@ void GalaxyMonkey_UpdateEnemy2_8013BE9C(GalaxyBody *it) {
     }
 
     it->posZ = 0xA40;
-    Matrix_FromDirYAxis_80014AA4(&it->dir, &it->up, it->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&it->dir, (s32 *)&it->up, it->boneMats, 0);
 
     if (((State *)&D_8013F442_playMode)->mode != 1) {
         s = 0x2000;
@@ -3384,8 +3372,8 @@ void GalaxyMonkey_UpdateEnemy2_8013BE9C(GalaxyBody *it) {
     scale.vz = s;
     ScaleMatrixL(it->boneMats, &scale);
     it->radius = (s * 3) >> 7;
-    Model_PoseBones_800157A0(it, 1);
-    Model_ProjectVerts_80016A80(it);
+    Model_PoseBones_800157A0((SkinnedModel *)it, 1);
+    Model_ProjectVerts_80016A80((SkinnedModel *)it);
 }
 
 void GalaxyMonkey_UpdateEnemy3_8013C124(GalaxyBody *it) {
@@ -3441,7 +3429,7 @@ void GalaxyMonkey_UpdateEnemy3_8013C124(GalaxyBody *it) {
     }
 
     it->posZ = 0xA40;
-    Matrix_FromDirYAxis_80014AA4(&it->dir, &it->up, it->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&it->dir, (s32 *)&it->up, it->boneMats, 0);
 
     if (((State *)&D_8013F442_playMode)->mode != 1) {
         s = 0x3000;
@@ -3454,8 +3442,8 @@ void GalaxyMonkey_UpdateEnemy3_8013C124(GalaxyBody *it) {
     scale.vz = s;
     ScaleMatrixL(it->boneMats, &scale);
     it->radius = (s * 3) >> 7;
-    Model_PoseBones_800157A0(it, 1);
-    Model_ProjectVerts_80016A80(it);
+    Model_PoseBones_800157A0((SkinnedModel *)it, 1);
+    Model_ProjectVerts_80016A80((SkinnedModel *)it);
 }
 
 void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
@@ -3478,7 +3466,7 @@ void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
     sc->scale.vx = 0;
     sc->scale.vy = 0;
     sc->scale.vz = 0x1000;
-    Matrix_FromDirYAxis_80014AA4(&sc->rot, &sc->scale, &D_800E9D20_boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&sc->rot, (s32 *)&sc->scale, &D_800E9D20_boneMats, 0);
     Matrix_Identity_8004639C((MATRIX *)sc);
     RotMatrixX(D_800EC410_game.frame * 32, sc);
     MulMatrix(&D_800E9D20_boneMats, sc);
@@ -3494,7 +3482,7 @@ void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
     }
 
     CompMatrix(&D_800E7980_viewMatrix, &D_800E9D20_boneMats, &D_800E9D20_boneMats);
-    RoomModel_Project_8001610C(e, &D_800E9D20_boneMats, &D_800E7DC0_projVerts);
+    RoomModel_Project_8001610C((RoomModel *)e, &D_800E9D20_boneMats, (s32 *)&D_800E7DC0_projVerts);
 }
 
 void GalaxyMonkey_TurnToward_8013C514(SVECTOR *a, SVECTOR *b, s32 c) {
@@ -3558,12 +3546,12 @@ void GalaxyMonkey_UpdateEnemy5_8013C630(GalaxyBody *actor) {
         sp->scl.vz = 0x1000;
     }
 
-    Matrix_FromDirYAxis_80014AA4(&sp->rot, &sp->scl, &D_800E9D20_boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&sp->rot, (s32 *)&sp->scl, &D_800E9D20_boneMats, 0);
     D_800E9D20_boneMats.t[0] = actor->posX;
     D_800E9D20_boneMats.t[1] = actor->posY;
     D_800E9D20_boneMats.t[2] = 0xA40;
     CompMatrix(&D_800E7980_viewMatrix, &D_800E9D20_boneMats, &D_800E9D20_boneMats);
-    RoomModel_Project_8001610C(actor, &D_800E9D20_boneMats, D_800E7DC0_projVerts);
+    RoomModel_Project_8001610C((RoomModel *)actor, &D_800E9D20_boneMats, (s32 *)D_800E7DC0_projVerts);
 }
 
 // ---- Edge warnings --------------------------------------------------------
@@ -3760,7 +3748,7 @@ void GalaxyMonkey_HowToDrawSticks_8013CDE8(void) {
         scale.vz = 0x400;
         ScaleMatrix(&mat, &scale);
         CompMatrix(&mat, &D_800E7980_viewMatrix, &mat);
-        RoomModel_Project_8001610C(D_80140260_stickBaseModel, &mat, D_800E7DC0_projVerts);
+        RoomModel_Project_8001610C(D_80140260_stickBaseModel, &mat, (s32 *)D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C(D_800EC410_game.ot + 0x40, D_800E7DC0_projVerts, D_80140260_stickBaseModel, 0);
 
         Matrix_Identity_8004639C(&stickMat);
@@ -3770,7 +3758,7 @@ void GalaxyMonkey_HowToDrawSticks_8013CDE8(void) {
         mat.t[2] -= 0x10;
         RotMatrixZYX(&rot, &stickMat);
         CompMatrix(&mat, &stickMat, &stickMat);
-        RoomModel_Project_8001610C(D_80140260_stickBaseModel - 1, &stickMat, D_800E7DC0_projVerts);
+        RoomModel_Project_8001610C(D_80140260_stickBaseModel - 1, &stickMat, (s32 *)D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C(D_800EC410_game.ot, D_800E7DC0_projVerts, D_80140260_stickBaseModel - 1, 0);
 
         Matrix_Identity_8004639C(&mat);
@@ -3788,7 +3776,7 @@ void GalaxyMonkey_HowToDrawSticks_8013CDE8(void) {
         scale.vz = 0x400;
         ScaleMatrix(&mat, &scale);
         CompMatrix(&mat, &D_800E7980_viewMatrix, &mat);
-        RoomModel_Project_8001610C(D_80140260_stickBaseModel, &mat, D_800E7DC0_projVerts);
+        RoomModel_Project_8001610C(D_80140260_stickBaseModel, &mat, (s32 *)D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C(D_800EC410_game.ot + 0x40, D_800E7DC0_projVerts, D_80140260_stickBaseModel, 0);
 
         Matrix_Identity_8004639C(&stickMat);
@@ -3798,7 +3786,7 @@ void GalaxyMonkey_HowToDrawSticks_8013CDE8(void) {
         mat.t[2] -= 0x10;
         RotMatrixZYX(&rot, &stickMat);
         CompMatrix(&mat, &stickMat, &stickMat);
-        RoomModel_Project_8001610C(D_80140260_stickBaseModel - 1, &stickMat, D_800E7DC0_projVerts);
+        RoomModel_Project_8001610C(D_80140260_stickBaseModel - 1, &stickMat, (s32 *)D_800E7DC0_projVerts);
         RoomModel_Draw_80017F1C(D_800EC410_game.ot, D_800E7DC0_projVerts, D_80140260_stickBaseModel - 1, 0);
     }
 }
@@ -4110,10 +4098,10 @@ void GalaxyMonkey_HowToShowEnemies_8013D948(void) {
 
         switch (it->drawKind) {
         case 0:
-            Model_Draw_80017CF4(D_800EC410_game.ot, ((MATRIX *)&D_800E7DC0_projVerts), it);
+            Model_Draw_80017CF4(D_800EC410_game.ot, (&D_800E7DC0_projVerts), (BoundModel *)it);
             break;
         case 1:
-            RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, it, 6);
+            RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, (RoomModel *)it, 6);
             break;
         }
     }
@@ -4142,7 +4130,7 @@ void GalaxyMonkey_HowTo_8013DBB4(void) {
     D_800EC410_game.cameraAt.vx = 0;
     D_800EC410_game.cameraAt.vy = 0;
     D_800EC410_game.cameraAt.vz = 0x1000;
-    Camera_LookAt_80046690(D_800F4670_cameraEye, D_800F4678_cameraAt, &D_800E7980_viewMatrix, D_800EC3F0_cameraRot, 0);
+    Camera_LookAt_80046690((SVECTOR *)D_800F4670_cameraEye, (SVECTOR *)D_800F4678_cameraAt, &D_800E7980_viewMatrix, (MATRIX *)D_800EC3F0_cameraRot, 0);
     GalaxyMonkey_ResetWaveScript_8013B4F4();
     D_800EC410_game.frame = 0;
 

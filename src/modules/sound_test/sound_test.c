@@ -13,6 +13,7 @@
 #include "libgpu.h"
 #include "sound.h"
 #include "cd.h"
+#include "debug.h"
 
 typedef struct {
     u8 name[0x10]; // row name, e.g. "AWORLD", "SELECT", "END1", "LABDEMO" (not all stages)
@@ -53,13 +54,9 @@ extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DebugText_SetPosThunk_8008CD40(s32, s32);
-extern void DebugText_PrintfForced_8008CCDC(u8 *, ...);
-extern void Load_StartList_80011194(u16 *);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
-extern void DebugText_Printf_8008C7D0(char *, ...);
 extern void Sound_StopAllSE_800A350C(s16 clear);
 extern s32 Sound_GetSEInfo_80088620(s32 id, s32 *prog, s32 *key);
-extern s32 Sound_SetVolume_800863BC(s32 seVol, s32 bgmVol);
 
 s32 SoundTest_Update_801361BC(void);
 s32 SoundTest_MainMenu_80136244(void);
@@ -192,7 +189,7 @@ s32 SoundTest_MainMenu_80136244(void) {
             D_80136B44_seId = 0xAC;
             D_80136FB4_sightLoadList = D_80136B54_sightSets[D_80136B40_sightSet].val;
             D_80136B48_bgmMuted = 0;
-            Load_StartList_80011194(&D_80136FB4_sightLoadList);
+            Load_StartList_80011194((LoadEntry *)&D_80136FB4_sightLoadList);
 
             while (Load_Poll_800116C0() >= 0) {
                 Cd_Manage_800125B8();
@@ -240,11 +237,11 @@ s32 SoundTest_CommonTest_80136698(void) {
     s32 temp;
 
     DebugText_SetPos_8008C4A0(0x82, 0x46);
-    DebugText_Printf_8008C7D0(D_80136ABC_strCommonTest);
+    DebugText_Printf_8008C7D0((s8 *)D_80136ABC_strCommonTest);
     DebugText_SetPos_8008C4A0(0x82, 0xC4);
-    DebugText_Printf_8008C7D0(D_80136ACC_strAllSeStop);
+    DebugText_Printf_8008C7D0((s8 *)D_80136ACC_strAllSeStop);
     DebugText_SetPos_8008C4A0(0x82, 0xD2);
-    DebugText_Printf_8008C7D0(D_80136AE4_strExit);
+    DebugText_Printf_8008C7D0((s8 *)D_80136AE4_strExit);
 
     if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
         Sound_PlaySE_800878D0(2);
@@ -278,7 +275,7 @@ s32 SoundTest_CommonTest_80136698(void) {
 
     Sound_GetSEInfo_80088620(D_80136B44_seId, &D_80136FD0_commonSeB, &D_80136FD4_commonSeNo);
     DebugText_SetPos_8008C4A0(0x82, 0x82);
-    DebugText_Printf_8008C7D0(D_80136AF8_strSeStatus, D_80136B44_seId, D_80136FD0_commonSeB, D_80136FD4_commonSeNo, D_80136FD8_commonSeV);
+    DebugText_Printf_8008C7D0((s8 *)D_80136AF8_strSeStatus, D_80136B44_seId, D_80136FD0_commonSeB, D_80136FD4_commonSeNo, D_80136FD8_commonSeV);
     return 0;
 }
 
@@ -289,13 +286,13 @@ s32 SoundTest_SightTest_8013684C(void) {
     s32 temp;
 
     DebugText_SetPos_8008C4A0(0x82, 0x46);
-    DebugText_Printf_8008C7D0(D_80136B18_strSightTest);
+    DebugText_Printf_8008C7D0((s8 *)D_80136B18_strSightTest);
     DebugText_SetPos_8008C4A0(0x82, 0xB4);
-    DebugText_Printf_8008C7D0(D_80136B28_strBgmMute);
+    DebugText_Printf_8008C7D0((s8 *)D_80136B28_strBgmMute);
     DebugText_SetPos_8008C4A0(0x82, 0xC4);
-    DebugText_Printf_8008C7D0(D_80136ACC_strAllSeStop);
+    DebugText_Printf_8008C7D0((s8 *)D_80136ACC_strAllSeStop);
     DebugText_SetPos_8008C4A0(0x82, 0xD2);
-    DebugText_Printf_8008C7D0(D_80136AE4_strExit);
+    DebugText_Printf_8008C7D0((s8 *)D_80136AE4_strExit);
 
     if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
         Sound_PlaySE_800878D0(2);
@@ -338,6 +335,6 @@ s32 SoundTest_SightTest_8013684C(void) {
 
     Sound_GetSEInfo_80088620(D_80136B44_seId, &D_80136FDC_sightSeB, &D_80136FE0_sightSeNo);
     DebugText_SetPos_8008C4A0(0x82, 0x82);
-    DebugText_Printf_8008C7D0(D_80136AF8_strSeStatus, D_80136B44_seId, D_80136FDC_sightSeB, D_80136FE0_sightSeNo, D_80136FE4_sightSeV);
+    DebugText_Printf_8008C7D0((s8 *)D_80136AF8_strSeStatus, D_80136B44_seId, D_80136FDC_sightSeB, D_80136FE0_sightSeNo, D_80136FE4_sightSeV);
     return 0;
 }

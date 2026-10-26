@@ -99,4 +99,35 @@ typedef struct CardState {
 extern CardState D_800E3940_card;
 extern s32 Card_Request_80010000(s32, s32);
 
+// defined elsewhere; declared here for the prototypes below
+struct CardSlotScore;
+struct StageInfo;
+struct StageMonkeyStates;
+
+// src/game/save/card.c
+extern s32 Card_StoreSave_8001078C(CardSlot *slot);
+extern void Card_Shutdown_80010B1C(void);
+
+// src/game/save/save.c
+extern void **Save_GetCoinTable_800963C8(void);
+extern u32 Save_ProgressByte_8009648C(u32 idx);
+extern s16 Room_EntryShowsHud_80097700(void);
+extern s32 Stage_GetInfo_80097DEC(u32 idx, struct StageInfo *out);
+extern void *TimeAttack_RankTimes_80097F40(unsigned int index);
+extern struct StageMonkeyStates *Room_MonkeyStates_80097F68(s32 room, s32 *out);
+extern void Save_CurrentScore_80098168(void);
+extern s32 Save_CompletionScore_8009824C(struct CardSlotScore *save);
+
+// src/modules/memory_card/card_draw.c
+extern u8 *CardMenu_GetMonkeyBookText_8013FC50(void);
+extern int CardMenu_PocketDrawMenu_8013FE14(int selected, short *enabled);
+
+// src/modules/memory_card/card_menu.c
+extern void CardMenu_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY);
+extern s32 CardMenu_DrawMainWindow_80139A54(s32 unused);
+
+// src/modules/memory_card/card_thread.c
+extern s32 CardMenu_ThreadStart_80141A40(s32 entry);
+extern s32 CardMenu_ThreadVSync_80141B64(void);
+
 #endif

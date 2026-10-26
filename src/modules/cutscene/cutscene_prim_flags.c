@@ -4,6 +4,7 @@
 // ending the object (build/tu-map/bns.tsv). The file name is ours: no string in the module names a source file. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 #include "ctx.h"
+#include "cutscene.h"
 
 typedef struct Prim {
     u8 unk0;

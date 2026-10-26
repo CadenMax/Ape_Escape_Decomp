@@ -20,6 +20,7 @@
 #include "player.h"
 #include "game.h"
 #include "collision.h"
+#include "roomobj.h"
 
 extern s8 D_800E78AD_zakoValue3[];
 extern ZakoCtl D_800E7890_zakoCtl;
@@ -30,11 +31,7 @@ extern u16 D_800AE9D0_rand1;
 extern s16 D_800E78A0_zakoCount;
 
 extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
-extern void Zako_EmptyStub_80058154(Zako *, s16);
-extern void Zako_EnableCollision_80051DEC(Zako *);
 extern void VectorNormalSS(s16 *, s16 *);
-extern CollisionShape *Collision_GetShape_800721D0(s16 id);
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
@@ -100,34 +97,18 @@ extern void func_8013EF7C(void);
 extern void func_8013EA18(void);
 extern void func_8013D51C(void);
 extern void func_8013ECD4(void);
-extern void ZakoAI_SetupOnly_80055348(Zako *z);
-extern s32 Zako_IsOutsideArea_80055390(Zako *z, s16 margin);
-extern void Obj_PlaySE_80055424(Zako *obj, s32 se);
-extern void Zako_WalkSnap_80055480(Zako *z);
 extern void Zako_MoveTowardPlayer_800555F8(Zako *z, s32 speed);
-extern void Zako_MoveTowardHome_80055694(Zako *z, s32 speed, s32 flag);
-extern s16 Zako_MoveToPoint_80055738(Zako *z, s16 x, s16 y, s16 zPos, s32 speed);
-extern s32 Zako_WalkToXZ_80055AC0(Zako *z, s32 targetX, s32 targetZ, s32 step);
 extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
 extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
-extern s32 Zako_Wander_80055DE0(Zako *actor, s32 arg1, s32 arg2);
 extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern void Zako_RunFromPlayer_80056148(Zako *z, s16 speed);
 extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
 extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
-extern s32 Zako_MoveAboveGround_80056400(Zako *z, s16 height);
 extern s32 Zako_FallToGround_800564AC(Zako *z);
-extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
-extern s32 Zako_SeesPlayer_800567D8(Zako *z, s32 fovDeg, s32 minDot, s16 radius);
 extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
 extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s16 maxSpeed, s32 accel, s32 decel);
 extern s32 Player_IsWithinBoxXYZ_80056ECC(Zako *z, s32 range);
 extern void Zako_ClampAnimFrame_800570F4(Zako *z, s32 n);
-extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 radius);
 extern void Zako_LeapAtPlayer_800571E4(Zako *z);
-extern void Zako_SpawnDeflectSparks_8005746C(Zako *z, s32 dx, s32 dy, s32 dz);
-extern void Zako_SpawnEffect_80057524(Zako *z, s16 effectId, s32 dx, s32 dy, s32 dz);
 
 // ---- Types 0x03, 0x0E, 0x49 ----------------------------------------------
 
@@ -293,7 +274,7 @@ void ZakoAI_Type03_0E_49_WatchForPlayer_80053284(Zako *z) {
 void ZakoAI_Type03_0E_49_Wander_80053324(Zako *z) {
     s32 vx, vz;
 
-    Zako_Wander_80055DE0(z, 8, 0);
+    Zako_Wander_80055DE0((struct Actor *)z, 8, 0);
 
     if (Zako_WalkOnGround_80056364(z, 0x40) == 0) {
         vx = z->velX;

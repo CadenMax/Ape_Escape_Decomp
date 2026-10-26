@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libpad.h"
 
 extern volatile s32 D_80118C38_padIntExec;
 extern u8 D_8011CAE0_vsyncParam[];

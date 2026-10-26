@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libgpu.h"
 
 extern volatile s32 D_80116570_queueIn;
 extern volatile s32 D_80116574_queueOut;
@@ -9,7 +10,6 @@ extern volatile u32 *D_80116550_gpuStatus;
 extern u8 D_80118D50_gpuCtlCache[];
 extern u8 D_80118E58_gpuQueue[];
 extern s32 SetIntrMask(s32);
-extern void LibGpu_memset_8010B4D4(void *, s32, s32);
 extern s32 LibGpu_version_8010AFF4(s32);
 extern void LibGpu_set_alarm_8010AE7C(void);
 extern s32 LibGpu_get_alarm_8010AEB0(void);
@@ -26,8 +26,8 @@ s32 LibGpu_reset_8010ABF0(s32 mode) {
         *D_8011655C_gpuDmaChcr = 0x401;
         *D_8011656C_dmaDpcr |= 0x800;
         *D_80116550_gpuStatus = 0;
-        LibGpu_memset_8010B4D4(D_80118D50_gpuCtlCache, 0, 0x100);
-        LibGpu_memset_8010B4D4(D_80118E58_gpuQueue, 0, 0x1800);
+        LibGpu_memset_8010B4D4((s8 *)D_80118D50_gpuCtlCache, 0, 0x100);
+        LibGpu_memset_8010B4D4((s8 *)D_80118E58_gpuQueue, 0, 0x1800);
         break;
     case 1:
     case 3:

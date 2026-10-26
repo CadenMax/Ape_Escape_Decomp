@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxing.h"
 
 extern u16 D_8012DB10_atanTable[];
 

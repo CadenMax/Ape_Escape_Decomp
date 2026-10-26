@@ -10,6 +10,9 @@
 #include "gadget.h"
 #include "collision.h"
 #include "sound.h"
+#include "matrix.h"
+#include "effect.h"
+#include "roommodel.h"
 
 // The scratchpad as DashHoop_Update uses it (0x1F800000).
 typedef struct HoopScratch {
@@ -41,20 +44,14 @@ extern s32 D_800E7DC0_projVerts[];
 extern u16 D_800EC2FE_playerState;
 
 void DashHoop_Draw_80098EAC(void);
-extern void Matrix_Identity_8004639C(void *m);
 extern s32 Gadget_CanUse_8007CAA8(s32);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void Gadget_SetShown_8007CD6C(s32);
-extern void Effect_Spawn_80069918(s32, SVECTOR *);
 extern void Player_SetState_80064268(s32);
-extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
-extern void Collision_Set_80071EA4(s32, CollisionShape *, Player *);
 extern void Matrix_RotateY_80014770(s32, MATRIX *);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
-extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 
 static inline CollisionShape *spawn(s32 ang) {
     CollisionShape *o;
@@ -76,7 +73,7 @@ static inline CollisionShape *spawn(s32 ang) {
         o->radius = 0x80;
         o->attack = 0x12;
         o->flags = 0x201;
-        Collision_Set_80071EA4(6, o, &D_800EC2A0_player);
+        Collision_Set_80071EA4(6, o, (CollisionOwner *)&D_800EC2A0_player);
     }
 
     return o;
@@ -232,7 +229,8 @@ void DashHoop_Update_800987C0(void) {
             D_800F51E0_gadgets.u.dashHoop.dashing = 0;
         } else {
             if (D_800F51E0_gadgets.u.dashHoop.voiceSpin != -1) {
-                Sound_ScaleSEVolume_80087C7C(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceSpin, e * 8 + 0x200, 0x1000);
+                // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                ((s32 (*)(s32, s32, s32, s32))Sound_ScaleSEVolume_80087C7C)(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceSpin, e * 8 + 0x200, 0x1000);
             }
 
             cs = (e << 8) / 320;
@@ -287,5 +285,5 @@ void DashHoop_Draw_80098EAC(void) {
     }
 
     Model_ProjectRigid_800161E0(m, &sc->m, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, m);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)m);
 }

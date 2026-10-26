@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "boxing.h"
 
-typedef struct {
+typedef struct Vec {
     s32 vx, vy, vz, pad;
 } Vec;
 

@@ -66,8 +66,6 @@ extern MATRIX D_800E7980_viewMatrix;
 
 extern void Effects_ClearPools_8006AA10(void);
 extern void Player_ResetEffects_8006B83C(void);
-extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
-extern void Effect_SpawnGlow_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 
@@ -187,13 +185,13 @@ void Effect_SpawnFrom_8006974C(s32 id, Vec3s *pos, void *scripts, s16 **table) {
             idx = *p++;
             b = *p++;
             c = *p++;
-            Effect_SpawnRings_800702E4(&pt, &D_800B1CB4_ringTemplates[idx], b, c, 0);
+            Effect_SpawnRings_800702E4((SVECTOR *)&pt, &D_800B1CB4_ringTemplates[idx], b, c, 0);
             break;
         case 0x33:
             a = *p++;
             b = *p++;
             c = *p++;
-            Effect_SpawnGlow_8006EDD8(&pt, a, b, c);
+            Effect_SpawnGlow_8006EDD8((Bytes8 *)&pt, a, b, c);
             break;
         }
 
@@ -202,8 +200,8 @@ void Effect_SpawnFrom_8006974C(s32 id, Vec3s *pos, void *scripts, s16 **table) {
 }
 
 // Spawns effect `a` at position `b` with the default script tables D_800B183C_effectScripts / D_800B1908_effectComposites (311 call sites in 172 files).
-void Effect_Spawn_80069918(int a, int b) {
-    Effect_SpawnFrom_8006974C(a, (Vec3s *)b, &D_800B183C_effectScripts, (s16 **)&D_800B1908_effectComposites);
+void Effect_Spawn_80069918(s32 id, void *pos) {
+    Effect_SpawnFrom_8006974C(id, pos, &D_800B183C_effectScripts, (s16 **)&D_800B1908_effectComposites);
 }
 
 void Effect_SpawnXYZ_80069944(int a0, s16 a1, s16 a2, s16 a3) {
@@ -310,7 +308,6 @@ extern u8 D_800B1C58_stripTextures[];
 
 extern void printf();
 extern void memset(void *, s32, s32);
-extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
 extern void Effect_SpawnDebris_80071180(Vec3s *pos, s32 model);
 
 #define RAND(n) ((u16)((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8))
@@ -610,7 +607,7 @@ void Effects_Update_80069C4C(void) {
                     s20.vy = D_800EC2A0_player.groundY;
                     s20.vz = p->pos.vz;
                     s18 = s20;
-                    Effect_Spawn_80069918(0x107, (int)&s18);
+                    Effect_Spawn_80069918(0x107, &s18);
                     run = 0;
                     p->type = 0;
                 } else if (D_800B4E50_waterSurfaceY < p->pos.vy) {
@@ -621,7 +618,7 @@ void Effects_Update_80069C4C(void) {
                     s28.vy = D_800B4E50_waterSurfaceY;
                     s28.vz = p->pos.vz;
                     s20 = s28;
-                    Effect_SpawnRings_800702E4(&s20, D_800B1F00_waterSurfaceRing, 1, 0, 0);
+                    Effect_SpawnRings_800702E4(&s20, (RingEffect *)D_800B1F00_waterSurfaceRing, 1, 0, 0);
                     p->type = 0;
                 }
                 break;
@@ -630,7 +627,7 @@ void Effects_Update_80069C4C(void) {
                 s38.vx = p->pos.vx + p->vx * 3;
                 s38.vy = p->pos.vy + p->vy * 3;
                 s38.vz = p->pos.vz + p->vz * 3;
-                Effect_DrawStrip_8006F430(&s30, 2, D_800B1C58_stripTextures + *pc++ * 8, p->w);
+                Effect_DrawStrip_8006F430(&s30, 2, (struct TexInfo *)(D_800B1C58_stripTextures + *pc++ * 8), p->w);
                 break;
             case 4:
                 p->type = 0;
@@ -703,14 +700,14 @@ void Effects_UpdatePools_8006AA58(void) {
 
 // Break effect: 0x109 plus Effect_SpawnDebris_80071180, then by variant 0 effects 0x105/0x103 with SE 0x4B/0x5F, 1 SE 0x4D/0x5F, 2 SE 0xB9. Callers: Breakable_Update_800914CC (variants 1/2) and stage-module break mechanisms (Great Wall, Tranquil Temple, Dark Ruins, Frozen Ocean incl. its SpinBar, Specter Land room 47; all variant 1); no caller passes variant 0.
 void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant) {
-    Effect_Spawn_80069918(0x109, (int)pos);
+    Effect_Spawn_80069918(0x109, pos);
     Effect_SpawnDebris_80071180(pos, model);
 
     switch (variant) {
     case 0:
     default:
-        Effect_Spawn_80069918(0x105, (int)pos);
-        Effect_Spawn_80069918(0x103, (int)pos);
+        Effect_Spawn_80069918(0x105, pos);
+        Effect_Spawn_80069918(0x103, pos);
         Sound_PlaySE_800878D0(0x4B);
         Sound_PlaySE_800878D0(0x5F);
         break;
@@ -734,6 +731,6 @@ void Effect_SpawnAtPlayer_8006AB70(void) {
     v.vy = D_800EC2A0_player.posY - 0x80;
     v.vz = D_800EC2A0_player.posZ + (D_800EC2A0_player.dir.vz / 12);
     pos = v;
-    Effect_Spawn_80069918(0x105, (int)&pos);
-    Effect_Spawn_80069918(0x108, (int)&pos);
+    Effect_Spawn_80069918(0x105, &pos);
+    Effect_Spawn_80069918(0x108, &pos);
 }

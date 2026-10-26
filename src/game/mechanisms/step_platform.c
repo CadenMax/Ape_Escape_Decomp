@@ -12,6 +12,7 @@
 #include "player.h"
 #include "rccar.h"
 #include "monkey.h"
+#include "sound.h"
 
 extern RCCar D_800F5AE0_rcCar;
 extern Monkey D_800E55C0_monkeys[8];
@@ -21,7 +22,6 @@ s32 Mechanism_ChainRidden_80094B28(s32 idx);
 s32 Mechanism_CarryLinked_80094C4C(s16 idx, Vec3s *pos, Vec3s *prevPos);
 s32 Mechanism_MoveWithRiders_80094CF0(s32 idx, s16 deltaX, s16 deltaY, s16 deltaZ);
 s32 Mechanism_MonkeyOnBox_80094F3C(RoomObj *box);
-extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
 extern void Camera_MoveCurrent_800476B0(s32 dx, s32 dy, s32 dz);
 
@@ -47,7 +47,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
                 a->unk12 = e->x;
                 a->unk14 = e->y;
                 a->unk16 = e->z;
-                Sound_PlaySEAt_80087AF8(0x9C, e);
+                Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
 
                 if (a->unkA >= 0) {
                     Mechanism_StartMove_80094A9C(a->unkA, 1);
@@ -71,7 +71,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
 
         e->flags = (e->flags & 0xFFF0) | 1;
         a->state = 2;
-        Sound_PlaySEAt_80087AF8(0x9C, e);
+        Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
         a->unk6 = D_800EC2A0_player.floorObj == a->roomObj;
         break;
     case 2:
@@ -83,7 +83,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
                 a->unk12 = e->x;
                 a->unk14 = e->y;
                 a->unk16 = e->z;
-                Sound_PlaySEAt_80087AF8(0x9C, e);
+                Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
 
                 if (a->unkA >= 0) {
                     Mechanism_StartMove_80094A9C(a->unkA, 3);
@@ -107,7 +107,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
 
         e->flags = (e->flags & 0xFFF0) | 1;
         a->state = 0;
-        Sound_PlaySEAt_80087AF8(0x9C, e);
+        Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
         a->unk6 = D_800EC2A0_player.floorObj == a->roomObj;
         break;
     }
@@ -136,7 +136,7 @@ s32 Mechanism_RiddenLinkRunUpdate_8009476C(Mechanism *a) {
                 a->unkE = e->x;
                 a->unk10 = e->y;
                 a->unk12 = e->z;
-                Sound_PlaySEAt_80087AF8(0x9C, e);
+                Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
                 break;
             }
         }
@@ -154,7 +154,7 @@ s32 Mechanism_RiddenLinkRunUpdate_8009476C(Mechanism *a) {
 
         e->flags = (e->flags & 0xFFF0) | 1;
         a->state = 0;
-        Sound_PlaySEAt_80087AF8(0x9C, e);
+        Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
 
         if (a->unkA >= 0) {
             r = Mechanism_ChainRidden_80094B28(a->unkA);

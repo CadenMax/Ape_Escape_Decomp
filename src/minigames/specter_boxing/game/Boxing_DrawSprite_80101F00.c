@@ -6,7 +6,7 @@
 // t[2] / t[3] image size, t[4] uv0): Tex member reads schedule differently in the bytes
 extern u16 D_80135EA0_textures[];
 
-void Boxing_DrawSprite_80101F00(s32 ctx, s16 x, s16 y, s16 idx) {
+void Boxing_DrawSprite_80101F00(u32 *ot, s16 x, s16 y, s16 idx) {
     u16 *t = &D_80135EA0_textures[idx * 8];
     s32 w;
     s16 h;
@@ -35,9 +35,9 @@ void Boxing_DrawSprite_80101F00(s32 ctx, s16 x, s16 y, s16 idx) {
     D_80135D28_primCursor->w = w;
     D_80135D28_primCursor->h = h;
     D_80135D28_primCursor->clut = t[1];
-    AddPrim(ctx, D_80135D28_primCursor);
+    AddPrim(ot, D_80135D28_primCursor);
     D_80135D28_primCursor++;
     SetDrawMode(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
-    AddPrim(ctx, D_80135D28_primCursor);
+    AddPrim(ot, D_80135D28_primCursor);
     D_80135D28_primCursor = (Sprt *)((DR_MODE *)D_80135D28_primCursor + 1);
 }

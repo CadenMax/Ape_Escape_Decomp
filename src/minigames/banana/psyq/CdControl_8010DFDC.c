@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libcd.h"
+#include "mini3_libcd.h"
 
 extern CdlCB D_801176F0_cdSyncCallback;
 extern s32 D_80117668_cdComNeedsSetloc[];

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "boxing.h"
+#include "boxing.h"
 
 extern u16 D_80135D08_gameFlags;
 extern u32 *D_80135D90_curOt;
@@ -13,7 +14,7 @@ extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void Boxing_DrawParticle_8010C1C8(BoxingParticle *, u32 *, s16);
 
-void Boxing_DrawParticles_8010C420(void) {
+void Boxing_DrawParticles_8010C420(s32 unused) {
     s16 f;
     s16 i;
     u32 *p;

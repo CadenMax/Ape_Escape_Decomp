@@ -6,6 +6,7 @@
 // 0x80046638, stays its own file: a frozen legacy source, tools/legacy_asm.json. The file name is ours, from the
 // Math_ prefix; no string names it.
 #include "ctx.h"
+#include "matrix.h"
 
 #define gte_ReadLzcr( r0 ) __asm__ volatile ( \
         "mfc2   %0, $31"                      \

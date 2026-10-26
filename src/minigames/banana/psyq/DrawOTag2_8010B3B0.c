@@ -14,7 +14,6 @@ extern char D_801004A8_loadImage2Str[];
 extern char D_801003CC_storeImageStr[];
 extern char D_801003D8_moveImageStr[];
 extern char D_80100414_drawOTagFmt[];
-extern void LibGpu_checkRECT_801088D4(char *s, RECT *r);
 extern s32 VSync(s32);
 extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern void DMACallback(s32, void (*)(void));

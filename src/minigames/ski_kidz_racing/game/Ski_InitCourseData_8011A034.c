@@ -69,8 +69,6 @@ extern s16 D_80173DD0_gridX[];
 extern s16 D_80173DF0_gridZ[];
 extern s16 D_80173DE0_gridY[];
 extern s16 D_80173DC0_gridAngle[];
-extern s32 Ski_GetTerrainHeight_80117324(s16 px, s16 pz);
-extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
 
 void Ski_InitCourseData_8011A034(s16 idx) {
     s16 i;

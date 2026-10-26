@@ -13,6 +13,7 @@
 #include "game.h"
 #include "libgpu.h"
 #include "scanline.h"
+#include "hud.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -35,7 +36,6 @@ extern void DrawSync(s32 arg0);
 extern s32 Text_WidthUntil_8008DF48(void *s, u16 stop);
 extern void Text_SetPos_8008DE90(s16 x, s16 y);
 extern void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused);
-extern s32 Text_NextGlyph_8008DE48(s32 arg0, u16 *arg1);
 extern s32 CdControl(s32 arg0, void *arg1, s32 arg2);
 extern void VSync(s32 arg0);
 extern s32 CdReadyCallback(void *arg0);
@@ -226,7 +226,8 @@ void Cutscene_DrawString_8013ADB0(s32 str, s32 color) {
     u16 glyph;
 
     while (1) {
-        str = Text_NextGlyph_8008DE48(str, &glyph);
+        // Called through a cast where the bytes need it: it passes s32 where the function takes u8 *; it reads the u8 * return value as s32.
+        str = ((s32 (*)(s32, u16 *))Text_NextGlyph_8008DE48)(str, &glyph);
 
         if (glyph == 0) {
             break;

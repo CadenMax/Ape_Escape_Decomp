@@ -10,7 +10,6 @@ extern char D_801002EC_resetGraphFmt[];
 extern char D_80100300_setGraphDebugFmt[];
 extern char D_8010032C_setGraphQueFmt[];
 extern void printf(char *, ...);
-extern void LibGpu_memset_8010B4D4(s8 *dst, s8 val, s32 n);
 extern void ResetCallback(void);
 extern void GPU_cw(u32);
 extern s32 LibGpu_reset_8010ABF0(s32);

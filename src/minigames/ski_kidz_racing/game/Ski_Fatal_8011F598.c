@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ski.h"
 
 extern u8 D_80100334_errFmt[];
 extern void printf(u8 *, s32);

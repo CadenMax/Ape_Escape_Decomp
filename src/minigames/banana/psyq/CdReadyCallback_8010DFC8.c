@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libcd.h"
 
 extern s32 D_801176F4_cdReadyCallback;
 

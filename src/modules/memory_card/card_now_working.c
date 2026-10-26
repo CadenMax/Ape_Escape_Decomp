@@ -10,6 +10,7 @@
 #include "game.h"
 #include "pad.h"
 #include "sound.h"
+#include "debug.h"
 
 extern Bytes8 D_8013C7E0_clearRect;
 extern u8 D_8013C7E8_nowWorking[];         // "Now working.\n"
@@ -21,7 +22,6 @@ extern void DrawSync(s32);
 extern void VSync(s32);
 extern void DebugText_Reset_8008C470(void);
 extern void DebugText_SetPosThunk_8008CD40(s32, s32);
-extern void DebugText_PrintfForced_8008CCDC(u8 *, ...);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);

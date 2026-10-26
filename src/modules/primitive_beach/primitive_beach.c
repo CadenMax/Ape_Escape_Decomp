@@ -14,6 +14,7 @@
 #include "roommodel.h"
 #include "sound.h"
 #include "pad.h"
+#include "effect.h"
 
 typedef struct Scratch {
     s16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484)
@@ -47,36 +48,14 @@ extern s16 D_800EC2C4_playerPosX;
 extern s16 D_8013E9A4_ambientSePhase;
 extern s16 D_8013E9A6_ambientSeTimer;
 
-extern void Camera_GetAimPoint_8004B914(CameraActor *, s32, DVECTOR *);
-extern void Camera_EaseAt_80047578(CameraActor *, s32, s32, s32);
 extern void VectorNormalSS(void *, void *);
-extern void Camera_EaseEye_80047484(CameraActor *, s32, s32, s32);
 extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-// Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
-extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
-extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s32, s32, s32);
-extern s16 Zako_Wander_80055DE0(Zako *, s16, s32);
-extern void Zako_WalkSnap_80055480(Zako *);
 extern s32 Player_IsWithinBoxXYZ_80056ECC(Zako *arg0, s32 arg1);
-extern s32 Zako_IsOutsideArea_80055390(Zako *z, s16 margin);
 extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void Zako_EmptyStub_80058154(Zako *, s32);
-extern void Zako_MoveTowardHome_80055694(Zako *z, s32 speed, s32 flag);
-extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 r);
 extern s32 rcos(s16);
 extern s32 rsin(s16);
-extern void Zako_SetMoveDir_80055544(Zako *z, s16 *dir, s32 speed, s16 turnFlag);
 extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
-extern s16 Zako_MoveAboveGround_80056400(Zako *, s32);
-extern s32 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, void *arg2);
 extern void *memset(void *dst, s32 val, s32 len);
-extern void Effect_StartLightColumn_8006B37C(SVECTOR *arg0);
-extern void Zako_EnableCollision_80051DEC(Zako *);
-extern void Zako_SetTypeModel_80052058(Zako *, s32);
-// Called through a cast where the bytes need it: calls that read an s32 return value.
-extern void Sound_PlaySEAt_80087AF8(s32 arg0, RoomObj *arg1);
-extern s16 TiltPanel_UpdateBox_80092404(Mechanism *, RoomObj *);
 extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
 // ---- Primitive Beach ------------------------------------------------------
@@ -89,7 +68,7 @@ void PrimitiveBeach_CameraHook_8013D000(CameraActor *actor) {
     sc->focusX = D_800EC2A0_player.posX;
     sc->focusY = D_800EC2A0_player.posY;
     sc->focusZ = D_800EC2A0_player.posZ;
-    Camera_GetAimPoint_8004B914(actor, 2, &aim);
+    Camera_GetAimPoint_8004B914(actor, 2, (SVECTOR *)&aim);
     aim.vy += D_800E6980_camZoneBox.half.vy;
     sc->atTargetX = sc->focusX;
     sc->atTargetY = D_800EC2A0_player.posY - 0x100;
@@ -158,7 +137,8 @@ void ZakoAI_Type1D_Wander_8013D2E0(Zako *z) {
     s32 nx;
     s32 nz;
 
-    if (Zako_Wander_80055DE0(z, z->unkA8, 0x400) != 0) {
+    // Called through a cast where the bytes need it: it passes s16 where the function takes int; it reads the int return value as s16.
+    if (((s16 (*)(struct Actor *, s16, int))Zako_Wander_80055DE0)((struct Actor *)z, z->unkA8, 0x400) != 0) {
         z->state = 2;
     }
 
@@ -427,6 +407,7 @@ void ZakoAI_Type0F_Update_8013DB38(Zako *obj) {
         }
         break;
     case 2:
+        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the s32 return value as s16.
         if (Zako_MoveAboveGround_80056400(obj, 0) == 0) {
             obj->state = 3;
             obj->anim = 2;
@@ -484,7 +465,7 @@ void ZakoAI_Type19_StartLightColumn_8013DDF8(Zako *z) {
     tmp.vy = z->posY;
     tmp.vz = z->posZ;
     pos = tmp;
-    Effect_StartLightColumn_8006B37C(&pos);
+    Effect_StartLightColumn_8006B37C((Bytes8 *)&pos);
 }
 
 void ZakoAI_Type19_Update_8013DE74(Zako *z) {
@@ -588,12 +569,14 @@ s32 PrimitiveBeach_AmbientSE_8013E0F4(void) {
 
     if (D_8013E9A4_ambientSePhase == 0) {
         if (D_8013E9A6_ambientSeTimer == 120) {
+            // Called through a cast where the bytes need it: calls that read an s32 return value.
             ((s32 (*)(s32, SVECTOR *))Sound_PlaySEAt_80087AF8)(172, &pos);
             D_8013E9A4_ambientSePhase = 1;
             D_8013E9A6_ambientSeTimer = 0;
         }
     } else {
         if (D_8013E9A6_ambientSeTimer == 70) {
+            // Called through a cast where the bytes need it: calls that read an s32 return value.
             ((s32 (*)(s32, SVECTOR *))Sound_PlaySEAt_80087AF8)(173, &pos);
             D_8013E9A4_ambientSePhase = 0;
             D_8013E9A6_ambientSeTimer = 0;
@@ -657,7 +640,7 @@ s32 Mechanism_AutoTiltUpdate_8013E278(Mechanism *e) {
             e->state = 2;
 
             if (D_800EC2A0_player.posX >= 0 || D_800EC2A0_player.posZ < -0x7FF) {
-                Sound_PlaySEAt_80087AF8(0xB2, obj);
+                Sound_PlaySEAt_80087AF8(0xB2, (Vec3u *)obj);
             }
         }
         break;
@@ -790,6 +773,6 @@ s32 Mechanism_TimedSEUpdate_8013E76C(Mechanism *spawn) {
         return 0;
     }
 
-    Sound_PlaySEAt_80087AF8(0x9C, obj);
+    Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
     return 0;
 }

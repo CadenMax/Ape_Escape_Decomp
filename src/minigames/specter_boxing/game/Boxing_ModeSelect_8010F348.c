@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "pad.h"
+#include "boxing.h"
 
 typedef struct {
     s16 unk0;
@@ -44,16 +45,11 @@ extern void Boxing_PlayBgm_8011187C(s16 idx);
 extern void Boxing_FadeOutBgm_801121B4(s16 frames);
 extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
 extern void ClearOTag(void *, s32);
-extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
 extern void Boxing_DrawBackdrop_8010CCCC(void);
-extern void Boxing_PrintText_80104BA4(void *);
-extern void Boxing_GetTextRect_80104CB4(void *, RECT *);
 extern void Boxing_DrawWindow_80118290(RECT *);
 extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
-extern void Boxing_DrawArrows_80115334(RECT *, u32 *, s32);
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void Boxing_DrawModel_80104818(u8 *, MATRIX *, u32 *, s32);
 extern void AddPrim(u32 *, void *);
 extern void AddPrims(u32 *, u32 *, u32 *);
 extern void SetDrawArea(u8 *, RECT *);
@@ -159,7 +155,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                 sc.vx = sc.vy = sc.vz = (v << 2) + 0xC00;
                 ScaleMatrix(&m, &sc);
                 ang += 0x80;
-                Boxing_DrawModel_80104818(bufs[k], &m, D_80135D90_curOt, -0x7D0);
+                Boxing_DrawModel_80104818((struct Mdl *)bufs[k], &m, D_80135D90_curOt, -0x7D0);
             }
 
             AddPrims(D_80135D50_hudOt + 4, D_80135D90_curOt, D_80135D90_curOt + 0x3FF);
@@ -174,7 +170,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
             if (cur >= 3) {
                 D_8012F440_noAnalogText[0].var1 = ((cur - 3) & 1) + 0x31;
                 Boxing_PrintText_80104BA4(D_8012F440_noAnalogText);
-                Boxing_GetTextRect_80104CB4(D_8012F440_noAnalogText, &b1);
+                Boxing_GetTextRect_80104CB4((u16 *)D_8012F440_noAnalogText, &b1);
                 Boxing_DrawWindow_80118290(&b1);
             }
 
@@ -188,11 +184,11 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                 Boxing_PrintText_80104BA4(txt);
 
                 if (i == cur) {
-                    Boxing_GetTextRect_80104CB4(txt, &b2);
+                    Boxing_GetTextRect_80104CB4((u16 *)txt, &b2);
                     Boxing_DrawFrame_80114F98(&b2, D_80135D50_hudOt + 0xD, 0xF);
 
                     if (i == 0 && (D_80135D00_frameCount & 8)) {
-                        Boxing_DrawArrows_80115334(&b2, D_80135D50_hudOt + 0xD, 3);
+                        Boxing_DrawArrows_80115334(&b2, (s32)(D_80135D50_hudOt + 0xD), 3);
                     }
                 }
             }

@@ -17,11 +17,14 @@
 #include "gadget.h"
 #include "zako.h"
 #include "libgpu.h"                     // RECT (ClearImage)
+#include "mem.h"
+#include "roommodel.h"
+#include "hud.h"
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
 
 // An entrance record of the loaded stage data (Game.stageData), 0x24 bytes, copied whole.
-typedef struct {
+typedef struct RoomEntrance {
     s32 unk0[9];
 } RoomEntrance;
 
@@ -121,12 +124,8 @@ void Cd_ReadyCallback_800128C8(s32 status);
 void Cd_Flush_80012964(s32 mode);
 s32 Cd_Issue_80012A0C(CdCommand *c);
 CdlFILE *Cd_FilePos_80012C0C(CdlFILE *pos, s32 file);
-extern void *Mem_GetBufBelowBumpPtrVar_8008C0E0(s32);
-extern void Mem_ZeroWords_80032728(void *, s32);
 extern u32 Vec_Length_80046638(s32, s32, s32);
-extern void Tim_LoadList_80068D70(s32);
 extern void Text_SetPos_8008DE90(s16 x, s16 y);
-extern void Text_Print_8008DEA8(void *s);
 extern s32 Sound_LoadBank_80086D84(s32 bank);
 extern CardSlot *Save_GetBlock_8009636C(void);
 extern s32 Sound_SaveVolume_800865B4(void);
@@ -166,31 +165,31 @@ s32 Game_ResetActors_80010B50(s32 room) {
     Monkey *m;
     Zako *zako;
 
-    buf = Mem_GetBufBelowBumpPtrVar_8008C0E0(0x7800);
+    buf = (void *)Mem_GetBufBelowBumpPtrVar_8008C0E0(0x7800);
     D_800A8B30_demoInput = buf;
     D_800A8290_rooms[room].files[3].dest = (s32)buf;
     i = 0;
     m = D_800E55C0_monkeys;
 
     while (i < 8) {
-        Mem_ZeroWords_80032728(m, 0x94);
+        Mem_ZeroWords_80032728((int *)m, 0x94);
         i++;
         m++;
     }
 
-    Mem_ZeroWords_80032728(&D_800EC2A0_player, 0x53);
+    Mem_ZeroWords_80032728((int *)&D_800EC2A0_player, 0x53);
     i = 0;
     zako = D_800E6A20_zako;
 
     while (i < 0x10) {
-        Mem_ZeroWords_80032728(zako, 0x39);
+        Mem_ZeroWords_80032728((int *)zako, 0x39);
         i++;
         zako++;
     }
 
-    Mem_ZeroWords_80032728(&D_800E6990_cameraCtl, 0x1F);
-    Mem_ZeroWords_80032728(&D_800E6980_camZoneBox, 4);
-    Mem_ZeroWords_80032728(&D_800F51E0_gadgets, 0x2A);
+    Mem_ZeroWords_80032728((int *)&D_800E6990_cameraCtl, 0x1F);
+    Mem_ZeroWords_80032728((int *)&D_800E6980_camZoneBox, 4);
+    Mem_ZeroWords_80032728((int *)&D_800F51E0_gadgets, 0x2A);
     return 0;
 }
 
@@ -202,13 +201,13 @@ s32 Room_GetEntrance_80010C3C(s32 room, s32 idx, RoomEntrance *dst) {
 
 // Kind of `room` (D_800A8290_rooms[room] +6), stored at D_800EC410_game+0x812A:
 // 3 makes the stage timed (Stage_IsTimed); 0xD makes the pause STATUS page use Pause_HubStatusScreen_80082ACC.
-s16 Room_Kind_80010CA4(s32 room) {
+s32 Room_Kind_80010CA4(s32 room) {
     return D_800A8290_rooms[room].kind;
 }
 
 // Level number of `room` (D_800A8290_rooms[room] +4): room 1 -> 1 (Ancient
 // Plain), 6 -> 4 (Jungle River), 19 -> 7 and 36 -> 14 (the Buzz Attack races).
-s16 Room_Stage_80010CC0(s32 room) {
+s32 Room_Stage_80010CC0(s32 room) {
     return D_800A8290_rooms[room].stage;
 }
 
@@ -535,7 +534,7 @@ s32 Load_NowLoading_80011754(void) {
     DrawSync(0);
     Cd_ReadFile_800112E4(6, 0x80154000);
     Cd_Sync_8001256C(0);
-    Tim_LoadList_80068D70(0x80154000);
+    Tim_LoadList_80068D70((u32 *)0x80154000);
     DrawSync(0);
     Gfx_InitBuffers_8005D00C();
     ResetGraph(1);
@@ -577,7 +576,7 @@ s32 Load_NowLoading_80011754(void) {
 s32 Load_HandleFile_80011970(s32 kind, s32 dest) {
     switch (kind) {
     case 1:
-        Tim_LoadList_80068D70(dest);
+        Tim_LoadList_80068D70((u32 *)dest);
         DrawSync(0);
         break;
     case 2:

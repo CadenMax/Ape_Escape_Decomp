@@ -5,6 +5,7 @@
 // no data of its own (build/tu-map/main.tsv).
 #include "ctx.h"
 #include "game.h"
+#include "card.h"
 
 // One entry of the coin list.
 typedef struct CoinEntry {
@@ -12,13 +13,11 @@ typedef struct CoinEntry {
     u8 unk1;                            // set 1 when a room is added, 0 by Save_ClearCoins; no reader found
 } CoinEntry;
 
-extern CoinEntry *Save_GetCoinTable_800963C8(void);
-
 void Save_ClearCoins_80084990(void) {
     s32 i;
     CoinEntry *p;
 
-    p = Save_GetCoinTable_800963C8();
+    p = (CoinEntry *)Save_GetCoinTable_800963C8();
 
     for (i = 0; i < 0x80; i++) {
         p[i].room = 0xFF;
@@ -33,7 +32,7 @@ s32 Save_RoomCoinTaken_800849D4(s32 room) {
     CoinEntry *p;
     s32 i;
 
-    p = Save_GetCoinTable_800963C8();
+    p = (CoinEntry *)Save_GetCoinTable_800963C8();
 
     for (i = 0; i < 0x80; i++) {
         if (p[i].room == 0xFF) {
@@ -52,7 +51,7 @@ void Save_AddRoomCoin_80084A34(u16 room) {
     CoinEntry *base;
     s32 i;
 
-    base = Save_GetCoinTable_800963C8();
+    base = (CoinEntry *)Save_GetCoinTable_800963C8();
 
     if ((D_800EC410_game.coins < 0x7F) && (Save_RoomCoinTaken_800849D4(room & 0xFFFF) == 0)) {
         for (i = 0; i < 0x7F; i++) {
@@ -67,7 +66,7 @@ void Save_AddRoomCoin_80084A34(u16 room) {
 }
 
 int Save_CountCoins_80084AD4(void) {
-    CoinEntry *result = Save_GetCoinTable_800963C8();
+    CoinEntry *result = (CoinEntry *)Save_GetCoinTable_800963C8();
     int count = 0;
     int i = count;
     int terminator = 0xFF;

@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
+#include "ski.h"
 
 extern s16 D_80140376_bgmIndex;
 extern void Ski_StopAllSE_8011F424(void);

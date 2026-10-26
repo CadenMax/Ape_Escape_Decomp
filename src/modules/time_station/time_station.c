@@ -12,6 +12,7 @@
 #include "game.h"
 #include "player.h"
 #include "roommodel.h"
+#include "sound.h"
 
 // D_800EC410_game from 0x8000 on: the handler addresses these fields off one base+0x8000 register
 typedef struct {
@@ -28,12 +29,9 @@ typedef struct {
 extern s16 D_800EC2F8_playerFloorObj;
 
 extern s32 func_8009800C(void);
-extern s32 Cutscene_IsActive_8009B880(void);
 extern int Training_IsDone_800979C0(int a0);
-extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
 extern int Save_CountCoins_80084AD4(void);
 extern s32 Save_RaceFlags_80096590(s32);
-extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 s32 TimeStation_CoinCount_8013E2DC(void);
 
@@ -265,7 +263,7 @@ s32 TimeStation_RunOnStandUpdate_8013E334(Mechanism *spawn) {
             spawn->state = 2;
 
             if (spawn->unk8 >= 0) {
-                Sound_PlaySEAt_80087AF8(spawn->unk8, obj);
+                Sound_PlaySEAt_80087AF8(spawn->unk8, (Vec3u *)obj);
             }
         }
         break;

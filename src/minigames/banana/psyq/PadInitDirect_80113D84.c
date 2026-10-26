@@ -18,12 +18,8 @@ extern void LibPad_padInitDirSeq_801143E4(void);
 extern void bzero(void *, s32);
 extern void LibPad_padSetVsyncParam_8011235C(void);
 extern s32 func_80113F4C();
-extern s32 LibPad_clrInfo_80113EE4();
-extern s32 LibPad_getTxByte_80114050();
 extern s32 func_8011410C();
-extern s32 LibPad_ptr2Port_80114388();
 extern u8 *LibPad_port2PadInfo_801143C0(s32 port);
-extern s32 LibPad_dirClrCmdNo_80114040();
 
 void PadInitDirect_80113D84(u8 *buf0, u8 *buf1) {
     PadPort *p;

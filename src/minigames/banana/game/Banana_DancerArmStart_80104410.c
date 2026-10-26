@@ -7,7 +7,6 @@ typedef struct {
 
 extern Pos D_80115E40_armPoses[];
 extern s16 D_80115E54_armAngles[];
-extern s16 Banana_DancerArmRotStep_801045F0(BananaDancer *, s32, s32);
 
 void Banana_DancerArmStart_80104410(BananaDancer *o, s32 i, u8 dst, u8 mode, u8 dur) {
     switch (mode) {

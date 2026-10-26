@@ -1,9 +1,8 @@
 #include "ctx.h"
 #include "zako.h"
+#include "effect.h"
 
 extern void *memset(void *dst, s32 val, s32 len);
-extern void Zako_SpawnDeflectRing_8005740C(SVECTOR *arg0);
-extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
 
 // Deflected-hit sparks: the Zako_SpawnDeflectRing_8005740C ring burst, then effect 0x117, at pos + (dx, -dy, dz); every caller pairs it with SE 0x67 on an attack hit (contact kind 0xB) that does no damage
 void Zako_SpawnDeflectSparks_8005746C(Zako *z, s32 dx, s32 dy, s32 dz) {
@@ -15,6 +14,6 @@ void Zako_SpawnDeflectSparks_8005746C(Zako *z, s32 dx, s32 dy, s32 dz) {
     pos.vy = z->posY - dy;
     pos.vz = z->posZ + dz;
     burstPos = pos;
-    Zako_SpawnDeflectRing_8005740C(&burstPos);
+    Zako_SpawnDeflectRing_8005740C((Vec3u *)&burstPos);
     Effect_Spawn_80069918(0x117, &burstPos);
 }

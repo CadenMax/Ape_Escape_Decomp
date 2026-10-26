@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
 typedef struct {
     s16 posCmd;                         // 0xFF03 (-0xFD): text code FF0n = set position from the next two halfwords, then clut + n
@@ -18,10 +19,7 @@ extern s32 D_80135D10_bannerSprites;
 extern s16 D_80135D98_bufIdx;
 extern u8 *D_8012F044_boxerNames[];
 extern Boxer D_80146380_boxers[];
-extern void Boxing_DrawText_80102150(Msg *, u32 *, u8 *, s32, s32, s32);
 extern void AddPrim(u32 *, void *);
-extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
-extern void Boxing_DrawSpriteList_80101D1C(s32);
 
 static inline void text(s16 x, s16 y, s16 id) {
     Msg m;
@@ -44,7 +42,7 @@ static inline void text(s16 x, s16 y, s16 id) {
     m.posCmd = -0xFD;
     m.x = x;
     m.y = y;
-    Boxing_DrawText_80102150(&m, D_80135D50_hudOt + 0xE, D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
+    Boxing_DrawText_80102150((u16 *)&m, (s32)(D_80135D50_hudOt + 0xE), (struct Glyph *)D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
 }
 
 void Boxing_DrawHud_80103A20(s16 advance) {
@@ -119,7 +117,7 @@ void Boxing_DrawHud_80103A20(s16 advance) {
             AddPrim(D_80135D50_hudOt + 0xE, &o->healthBar[2][D_80135D98_bufIdx]);
         }
 
-        Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0xE, -0x7F60, 0xE0, 0x1E);
+        Boxing_DrawSprite_80101F00((u32 *)(D_80135D50_hudOt + 0xE), -0x7F60, 0xE0, 0x1E);
     }
 
     if (D_80135D0E_bannerTimer != 0) {
@@ -127,6 +125,6 @@ void Boxing_DrawHud_80103A20(s16 advance) {
             D_80135D0E_bannerTimer--;
         }
 
-        Boxing_DrawSpriteList_80101D1C(D_80135D10_bannerSprites);
+        Boxing_DrawSpriteList_80101D1C((s16 *)D_80135D10_bannerSprites);
     }
 }

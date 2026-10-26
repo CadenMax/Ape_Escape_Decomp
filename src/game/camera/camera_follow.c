@@ -18,6 +18,8 @@
 #include "rccar.h"
 #include "libgpu.h"
 #include "sound.h"
+#include "collision.h"
+#include "matrix.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -104,7 +106,7 @@ typedef struct {
 
 // CameraActor as Camera_InitFollow_800493F4 writes it, with the halfwords CameraActor leaves as padding
 // (0x50, 0x54, 0x58, 0x5C).
-typedef struct {
+typedef struct FollowInitView {
     u8 pad0[0xA];
     s16 eyeX;                           // CameraActor.eye.vx
     s16 eyeY;                           // CameraActor.eye.vy
@@ -146,9 +148,6 @@ typedef struct {
     s8 rcAim;                           // CameraActor.rcAim (1 here)
 } FollowInitView;
 
-// A vehicle camera hook of the stage modules (D_80141390_specterFactoryTankCams, D_8014440C_tvTowerTankCams).
-typedef void (*VehicleCamFn)(int);
-
 extern u32 D_800E5560_padLeftMag;
 extern u8 D_800E69C8_camRadarView;
 extern Pad D_800E5538_padHeld;
@@ -168,9 +167,7 @@ extern u8 D_800B8D70_aimMarkerTimer; // marker size counter: & 0x1F triangle wav
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 Camera_FocusFacing_80047380(CameraActor *);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern s32 SquareRoot0(s32);
-extern s32 Game_PlayerInControl_8005DCA8(void);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 RotTransPers(SVECTOR *, void *, s32 *, s32 *);
@@ -180,10 +177,7 @@ extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern int abs(int);
 extern s32 Boss_RoomId_8005AB20(void);
-extern void Matrix_Identity_8004639C(void *m);
 extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, SVECTOR *, s32);
-extern void Camera_EaseAt_80047578(CameraActor *, s32, s32, s32);
-extern void Camera_EaseEye_80047484(CameraActor *, s32, s32, s32);
 extern void RotMatrixY(s32, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern int EventCam_IsPlaying_8004D124(void);
@@ -234,7 +228,8 @@ void Camera_KeepEyeAboveGround_80048F8C(CameraActor *cam) {
     dir.y = cam->eye.vy;
     dir.z = sc->posZ - cam->eye.vz;
     VectorNormalSS((SVECTOR *)&dir, (SVECTOR *)&dir);
-    ground = Ground_GetHeight_80043420(cam->eye.vx + ((s16) dir.x >> 5), cam->eye.vy, cam->eye.vz + ((s16) dir.z >> 5));
+    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+    ground = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(cam->eye.vx + ((s16) dir.x >> 5), cam->eye.vy, cam->eye.vz + ((s16) dir.z >> 5));
     top = ground - 0x80;
     if (top < cam->eye.vy && cam->eye.vy < ground + 0x110) {
         if ((s16) sc->posY < ground + 0x100) {
@@ -595,7 +590,8 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         sz = (cam->eye.vz - (s16)sc->focusZ) / 4;
 
         for (i = 0; i < 3; i++) {
-            if (Ground_GetHeight_80043420(px, py, pz) < py - 0xC0) {
+            // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+            if (((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(px, py, pz) < py - 0xC0) {
                 flg = 1;
                 break;
             }
@@ -614,7 +610,8 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         s = t;
         VectorNormalSS(&s, &s);
 
-        if (Ground_GetHeight_80043420(cam->eye.vx - s.vx / 32, cam->eye.vy, cam->eye.vz - s.vz / 32) < cam->eye.vy) {
+        // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+        if (((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(cam->eye.vx - s.vx / 32, cam->eye.vy, cam->eye.vz - s.vz / 32) < cam->eye.vy) {
             cam->swingTimer = 5;
             cam->blockFrames = 0;
             cam->blockHold = 0;
@@ -1207,7 +1204,7 @@ void Camera_EndSlingshotAim_8004B530(void) {
 
 // ---- Look-at, vehicle hooks and the boat camera --------------------------
 // CameraActor.at as Camera_GetCurrentAt_8004B56C copies it: two unaligned words.
-typedef struct {
+typedef struct AtWords {
     s32 x;
     s32 y;
 } __attribute__((packed)) AtWords;

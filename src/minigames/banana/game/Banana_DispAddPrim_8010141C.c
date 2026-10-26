@@ -3,7 +3,7 @@
 
 extern void AddPrim(u32 *);
 
-void Banana_DispAddPrim_8010141C(BananaDisp *obj, s32 prim, s32 idx) {
+void Banana_DispAddPrim_8010141C(BananaDisp *obj, void *prim, s32 idx) {
     AddPrim(&obj->curOt[idx]);
 }
 

@@ -1,10 +1,9 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "banana.h"
+#include "mini3_libgpu.h"
 
 extern void *memset(void *, s32, s32);
-extern void Banana_GlyphFromKrom_80106FA4(BananaCaption *, u16 *, BananaGlyph *);
-extern void LoadImage_80108B18(RECT *, void *);
 extern void DrawSync_8010886C(s32);
 
 void Banana_CaptionBuildGlyphs_80106DF0(BananaCaption *o) {
@@ -23,8 +22,8 @@ void Banana_CaptionBuildGlyphs_80106DF0(BananaCaption *o) {
     for (i = 0; i < o->glyphCount; i++) {
         r.x = o->vramX + (i % 4) * 16;
         r.y = o->vramY + (i / 4) * 16;
-        Banana_GlyphFromKrom_80106FA4(o, &o->text[i], &buf);
-        LoadImage_80108B18(&r, &buf);
+        Banana_GlyphFromKrom_80106FA4(o, (u8 *)&o->text[i], (u16 *)&buf);
+        LoadImage_80108B18(&r, (u32 *)&buf);
         o->tex[i] = buf;
         DrawSync_8010886C(0);
     }

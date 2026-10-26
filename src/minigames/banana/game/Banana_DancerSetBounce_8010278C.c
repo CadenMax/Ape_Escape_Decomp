@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "banana.h"
 
 extern u8 D_80118CC8_bobFrame;
 

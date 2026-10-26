@@ -1,9 +1,7 @@
 #include "ctx.h"
+#include "mini3_libcd.h"
 
 extern s32 CdReset_8010DE6C(s32);
-extern void CdSyncCallback_8010DFB4(void *);
-extern void CdReadyCallback_8010DFC8(void *);
-extern void CdReadCallback_80110F58(void *);
 extern s32 CdReadMode_80110F6C(s32 mode);
 extern void printf(char *);
 extern void DeliverEvent(u32, s32);
@@ -25,9 +23,9 @@ s32 CdInit_8010DD20(void) {
         }
     }
 
-    CdSyncCallback_8010DFB4(LibCd_def_cbsync_8010DDA4);
-    CdReadyCallback_8010DFC8(LibCd_def_cbready_8010DDCC);
-    CdReadCallback_80110F58(LibCd_def_cbread_8010DDF4);
+    CdSyncCallback_8010DFB4((s32)LibCd_def_cbsync_8010DDA4);
+    CdReadyCallback_8010DFC8((s32)LibCd_def_cbready_8010DDCC);
+    CdReadCallback_80110F58((s32)LibCd_def_cbread_8010DDF4);
     CdReadMode_80110F6C(0);
     return 1;
 }

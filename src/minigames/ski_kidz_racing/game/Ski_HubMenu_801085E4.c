@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "skiracer.h"
 #include "libgpu.h"
+#include "ski.h"
 extern int abs(int);
 
 typedef struct {
@@ -59,10 +60,6 @@ extern s16 D_80138594_hubMenuSE[];
 extern s16 D_801385C4_hubMenuActions[];
 extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
 
-extern void Ski_Free_8011F0D4(s32);
-extern void Ski_Fatal_8011F598(void);
-extern s32 Ski_Decompress_8011E748(s32 *, s32);
-extern void Ski_LoadTim_8011EC00(s32, s32, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Ski_Free_8011F244(void *ptr);
 extern void SetSprt(SPRT *);
@@ -194,18 +191,19 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
     }
 
     if (D_801403FC_terrainPrimBufs != 0) {
-        Ski_Free_8011F0D4(D_801403FC_terrainPrimBufs);
+        Ski_Free_8011F0D4((void *)D_801403FC_terrainPrimBufs);
         D_801403FC_terrainPrimBufs = 0;
     }
 
     for (i = (*D_80140354_hubMenuPack >> 2) - 2; i >= 0; i--) {
         p = (s32 *)((u8 *)D_80140354_hubMenuPack + D_80140354_hubMenuPack[i]);
         if (*p > 0x5480) {
-            Ski_Fatal_8011F598();
+            // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
+            ((void (*)(void))Ski_Fatal_8011F598)();
         }
 
-        p = (s32 *)Ski_Decompress_8011E748(p, 0);
-        Ski_LoadTim_8011EC00((s32)p, -1, -1, -1, -1);
+        p = (s32 *)Ski_Decompress_8011E748((u8 *)p, 0);
+        Ski_LoadTim_8011EC00((u32 *)p, -1, -1, -1, -1);
         DrawSync(0);
         Ski_Free_8011F244(p);
     }

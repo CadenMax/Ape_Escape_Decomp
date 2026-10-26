@@ -16,6 +16,10 @@
 #include "game.h"
 #include "sound.h"
 #include "player.h"
+#include "mem.h"
+#include "roommodel.h"
+#include "gadget.h"
+#include "matrix.h"
 
 // DQA = 0x40, DQB = 0 through $t0 (hand-written, gte_extra.h style)
 #define gte_SetDQ40( ) __asm__ volatile (  \
@@ -32,7 +36,7 @@
         : "=r"( r0 ), "=r"( r1 ), "=r"( r2 ) )
 
 // The header of a model section of the room file (sections 16 and 17).
-typedef struct {
+typedef struct ModelSection {
     u8 pad0[4];
     u16 modelOfs;                       // word offset of the model data in the section
     u16 unk6;
@@ -82,15 +86,9 @@ extern MessageObjModel D_800BBD84_messageModel2;
 extern MATRIX D_800E7980_viewMatrix;
 extern s32 D_800E7DC0_projVerts[];
 
-extern void Mem_Sfree_8008C144(s32 a0);
-extern s32 MessageWindow_IsOpen_8008E01C(void);
-extern void Model_Bind_80015AE0(void *, void *);
 extern void exit(s32) __attribute__((noreturn));
 extern s16 rsin(s32);
 extern s16 rcos(s32);
-extern CdlFILE *Cd_FilePos_80012C0C(CdlFILE *pos, s32 file);
-extern void Items_Drop_80083B78(s32, void *, s32, s32);
-extern u8 *Mem_Smalloc_8008C17C(s32 size);
 extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 extern void Camera_EndRadarView_80048768(void);
 extern void MessageWindow_Open_8008DFCC(void);
@@ -99,11 +97,6 @@ extern void CdIntToPos(s32, CdlLOC *);
 extern void Camera_ExitLook_80048450(void);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
-extern void Matrix_FromDirXZ_80014824(void *, s32);
-extern void Model_PoseBones_800157A0(MessageObjModel *, s32);
-extern void Model_ProjectVerts_80016A80(MessageObjModel *);
-extern void Model_DrawWithClut_80017DB4(void *, s32 *, MessageObjModel *, s32);
-extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern void Player_EndFreeze_8007BCFC(void);
 extern void MessageWindow_SetText_8008E000(s32);
 
@@ -115,7 +108,7 @@ void MessageObj_ClearAll_80071600(void) {
 
 // Frees the 0x800 message text buffer D_800BBD10_messageObjs.text (Mem_Sfree), clears readState and sets D_800F4E70_hudPanels.flags bit 0x10 again; MessageObj_DrawAll_80071A58 runs it when the message window closes.
 void MessageObj_FreeText_80071614(void) {
-    Mem_Sfree_8008C144(D_800BBD10_messageObjs.text);
+    Mem_Sfree_8008C144((void *)D_800BBD10_messageObjs.text);
     D_800BBD10_messageObjs.readState = 0;
     D_800F4E70_hudPanels.flags = D_800F4E70_hudPanels.flags | 0x10;
 }
@@ -125,7 +118,8 @@ s32 MessageObj_IsReadDone_8007165C(void) {
     s32 temp;
 
     if (D_800BBE59_messageReadState == 2) {
-        temp = MessageWindow_IsOpen_8008E01C();
+        // Called through a cast where the bytes need it: it reads the unsigned char return value as s32.
+        temp = ((s32 (*)(void))MessageWindow_IsOpen_8008E01C)();
         if (temp == 0) {
             return 1;
         }
@@ -136,13 +130,13 @@ s32 MessageObj_IsReadDone_8007165C(void) {
 
 // Room_Enter room-file section 16: builds model D_800BBD14_messageModel (Model_Bind_80015AE0) and its animation pointer; used by MessageObj_DrawAll_80071A58 for entry types 0/1.
 void MessageObj_BindModel_8007169C(ModelSection *sec) {
-    Model_Bind_80015AE0(&D_800BBD14_messageModel, (void *)((s32)sec + sec->modelOfs * 4));
+    Model_Bind_80015AE0((SkinnedModel *)&D_800BBD14_messageModel, (u8 *)((s32)sec + sec->modelOfs * 4));
     D_800BBD14_messageModel.animData = ((s32)sec + sec->animOfs * 4);
 }
 
 // Room_Enter room-file section 17: builds model D_800BBD84_messageModel2; used by MessageObj_DrawAll_80071A58 for every entry type except 0 and 1.
 void MessageObj_BindType2Model_800716F4(ModelSection *sec) {
-    Model_Bind_80015AE0(&D_800BBD84_messageModel2, ((char *)sec + sec->modelOfs * 4));
+    Model_Bind_80015AE0((SkinnedModel *)&D_800BBD84_messageModel2, (u8 *)((char *)sec + sec->modelOfs * 4));
     D_800BBD84_messageModel2.animData = (s32)((char *)sec + sec->animOfs * 4);
 }
 
@@ -188,7 +182,8 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
             return;
         }
 
-        if (MessageWindow_IsOpen_8008E01C() != 0) {
+        // Called through a cast where the bytes need it: it reads the unsigned char return value as s32.
+        if (((s32 (*)(void))MessageWindow_IsOpen_8008E01C)() != 0) {
             return;
         }
 
@@ -336,10 +331,10 @@ void MessageObj_DrawAll_80071A58(void) {
                 o->posX = e->pos.vx;
                 o->posY = e->pos.vy;
                 o->posZ = e->pos.vz;
-                Matrix_FromDirXZ_80014824(&e->dir, o->boneMats);
-                Model_PoseBones_800157A0(o, 1);
-                Model_ProjectVerts_80016A80(o);
-                Model_DrawWithClut_80017DB4(D_800EC410_game.ot, D_800E7DC0_projVerts, o, flag);
+                Matrix_FromDirXZ_80014824((u16 *)&e->dir, (u16 *)o->boneMats);
+                Model_PoseBones_800157A0((SkinnedModel *)o, 1);
+                Model_ProjectVerts_80016A80((SkinnedModel *)o);
+                Model_DrawWithClut_80017DB4(D_800EC410_game.ot, D_800E7DC0_projVerts, (BoundModel *)o, flag);
                 Shadow_Draw_8001F624(&o->posX, e->pos.vy, 0x40, 0);
             }
         }

@@ -5,8 +5,6 @@
 
 extern u8 *D_801403FC_terrainPrimBufs;
 extern SkiSkyPanel D_80177F00_skyPanels[];
-extern void *Ski_Alloc_8011F054(s32 size);
-extern void Ski_Fatal_8011F598(void);
 extern void SetTile(TILE *);
 extern void SetSprt(Sprt *);
 extern void SetShadeTex(void *, s32);
@@ -16,7 +14,7 @@ extern void SetPolyFT4(POLY_FT4 *);
 extern void SetSemiTrans(void *, s32);
 extern s32 GetTPage(s32, s32, s32, s32);
 
-void Ski_InitSky_80119E10(void) {
+void Ski_InitSky_80119E10(s32 unused) {
     RECT r;
     s16 i;
     s16 j;
@@ -27,7 +25,8 @@ void Ski_InitSky_80119E10(void) {
     if (D_801403FC_terrainPrimBufs == 0) {
         D_801403FC_terrainPrimBufs = Ski_Alloc_8011F054(0xA900);
         if (D_801403FC_terrainPrimBufs == 0) {
-            Ski_Fatal_8011F598();
+            // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
+            ((void (*)(void))Ski_Fatal_8011F598)();
         }
     }
 

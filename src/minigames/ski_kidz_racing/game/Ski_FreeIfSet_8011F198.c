@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "minigame_heap.h"
+#include "ski.h"
 
 extern Block *D_801404B8_heapHead;
 extern u8 *D_801404BC_heapEnd;

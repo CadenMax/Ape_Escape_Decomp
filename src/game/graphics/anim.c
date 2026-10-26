@@ -13,6 +13,7 @@
 #include "roommodel.h"
 #include "gadget.h"
 #include "monkey.h"
+#include "matrix.h"
 
 // A monkey as Anim_SampleTable_80014E54 reads it (its one caller, monkey.c, passes the current monkey): the model
 // words, then Monkey.animTable at 0x16C.
@@ -331,7 +332,6 @@ extern MATRIX D_800E79A0_lightColorSaved;
 void Matrix_Copy_80015F44(void *a0, void *a1);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(void *m);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void SetBackColor(s32 arg0, s32 arg1, s32 arg2);
 extern void SetColorMatrix(MATRIX *m);

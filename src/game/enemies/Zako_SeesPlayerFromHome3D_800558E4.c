@@ -2,7 +2,6 @@
 #include "player.h"
 #include "zako.h"
 
-extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *, s32, s32, s32, s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 
 // No callers: 3D twin of Zako_SeesPlayerFromHome_80056694 - player within searchRadius of home and normalised (player - pos) . dir > minDot (viewAngle = fovDeg degrees)

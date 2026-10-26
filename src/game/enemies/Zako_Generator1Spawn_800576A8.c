@@ -5,7 +5,6 @@
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 
-extern s32 Zako_SpawnType_80056BE4(s32 arg0, s32 *arg1, s32 arg2);
 extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
@@ -36,7 +35,7 @@ void Zako_Generator1Spawn_800576A8(s32 type, s32 genX, s32 genZ) {
         pos[1] = D_800EC2A0_player.posY - 0xFA0;
     }
 
-    if (Zako_SpawnType_80056BE4((s16) type, pos, D_800E7860_zakoGen.slot) != 0) {
+    if (Zako_SpawnType_80056BE4((s16) type, (s32)pos, D_800E7860_zakoGen.slot) != 0) {
         D_800E7860_zakoGen.live++;
     }
 }

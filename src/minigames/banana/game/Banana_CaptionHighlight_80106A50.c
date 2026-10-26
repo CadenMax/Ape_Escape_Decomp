@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "banana.h"
+#include "mini3_libgpu.h"
 
-extern void LoadImage_80108B18(RECT *, void *);
 extern void DrawSync_8010886C(s32);
 
 void Banana_CaptionHighlight_80106A50(BananaCaption *self, u16 color) {
@@ -39,7 +39,7 @@ void Banana_CaptionHighlight_80106A50(BananaCaption *self, u16 color) {
         r.y = self->vramY + (n / 4) * 16;
         r.w = 16;
         r.h = 16;
-        LoadImage_80108B18(&r, &self->tex[n]);
+        LoadImage_80108B18(&r, (u32 *)&self->tex[n]);
         DrawSync_8010886C(0);
     }
 done:

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
 extern s16 D_80135D08_gameFlags;
 extern s16 D_80135D00_frameCount;
@@ -18,7 +19,6 @@ extern void Boxing_UpdateVibration_80113188(void);
 extern void Boxing_UpdateCrowdNoise_8010D8FC(void);
 extern void Boxing_CameraOrbit_8010BC14(void);
 extern void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode);
-extern void Boxing_EmptyStub_80104D08(s32);
 extern void Boxing_DrawHud_80103A20(s16 advance);
 extern void AddPrims(u32 *, u32 *, u32 *);
 

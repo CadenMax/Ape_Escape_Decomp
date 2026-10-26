@@ -51,14 +51,12 @@ extern u8 D_80140260_strLapTimeRowFmt[];
 extern s16 D_80140490_camRacer __attribute__((section(".data")));
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 
-extern void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut);
 extern void AddPrim(void *, void *);
 extern void SetSprt(SPRT *);
 extern void SetSemiTrans(SPRT *, s32);
 extern void SetShadeTex(SPRT *, s32);
 extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
 extern void sprintf(u8 *, u8 *, ...);
-extern u8 *Ski_FormatTime_8010198C(void *);
 
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;
@@ -215,7 +213,7 @@ void Ski_DrawHud_801028BC(s16 active) {
 
     if (!(D_801403F8_raceFlags & 0x80)) {
         AddPrim(ot, &D_80145898_totalTimeLabelSprites[D_801403D0_bufIdx]);
-        text(0x10, 0x60, Ski_FormatTime_8010198C(D_80141E86_racerRaceTimes[D_80140380_player1Char]), D_80140366_textClut);
+        text(0x10, 0x60, Ski_FormatTime_8010198C((SkiTime *)D_80141E86_racerRaceTimes[D_80140380_player1Char]), D_80140366_textClut);
     }
 
     AddPrim(ot, &D_80142AF0_lapTimeLabelSprites[D_801403D0_bufIdx]);
@@ -287,7 +285,7 @@ void Ski_DrawHud_801028BC(s16 active) {
             } else {
                 if (D_80141E30_racers[id].flags & 0x6000) {
                     if (D_80141E30_racers[id].flags & 0x4000) {
-                        text(x, y, Ski_FormatTime_8010198C((u8 *)((id << 7) + (u32)pn)), col);
+                        text(x, y, Ski_FormatTime_8010198C((SkiTime *)((u8 *)((id << 7) + (u32)pn))), col);
                     } else {
                         text(x + 8, y, D_801383B0_rankLabels[k], col);
                     }

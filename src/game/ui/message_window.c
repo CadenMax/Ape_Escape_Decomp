@@ -10,6 +10,7 @@
 #include "game.h"
 #include "libgpu.h"
 #include "sound.h"
+#include "hud.h"
 
 // An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length;
 // read and written as libgpu.h's P_TAG, and linked with its addPrim.
@@ -41,7 +42,6 @@ void MessageWindow_Step_8008E0DC(void);
 void MessageWindow_DrawFrame_8008E31C(void);
 extern void Text_SetPos_8008DE90(s16 x, s16 y);
 extern void Text_DrawGlyph_8008DAB0(u16 arg0, s32 arg1, s32 arg2);
-extern u8 *Text_NextGlyph_8008DE48(u8 *arg0, u16 *arg1);
 
 void MessageWindow_Reset_8008DFC0(void) {
     D_800F5AC0_messageWindow.state = 0;

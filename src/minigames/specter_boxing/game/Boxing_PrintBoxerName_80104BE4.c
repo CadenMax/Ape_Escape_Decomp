@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxing.h"
 
 typedef struct {
     s16 posCmd;                         // 0xFF03 (-0xFD): text code FF0n = set position from the next two halfwords, then clut + n
@@ -12,7 +13,6 @@ extern u8 D_8012C518_fontGlyphs[];
 extern s16 D_80135D30_textClut;
 extern s16 D_80135D1C_textTpage;
 extern u8 *D_8012F044_boxerNames[];
-extern void Boxing_DrawText_80102150(Msg *, u32 *, u8 *, s32, s32, s32);
 
 void Boxing_PrintBoxerName_80104BE4(s16 x, s16 y, s16 id) {
     Msg m;
@@ -35,6 +35,6 @@ void Boxing_PrintBoxerName_80104BE4(s16 x, s16 y, s16 id) {
     m.posCmd = -0xFD;
     m.x = x;
     m.y = y;
-    Boxing_DrawText_80102150(&m, D_80135D50_hudOt + 0xE, D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
+    Boxing_DrawText_80102150((u16 *)&m, (s32)(D_80135D50_hudOt + 0xE), (struct Glyph *)D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
 }
 

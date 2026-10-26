@@ -1,8 +1,7 @@
 #include "ctx.h"
+#include "ski.h"
 
 extern s16 D_8013906C_sinTable[];
-extern long long Ski_Sqrt_8011EECC(s32);
-extern s32 Ski_Atan2_8011DD7C(s32, s32);
 int abs(int);
 
 //  returned as float bits: an SFmode return copy is a SUBREG, so local-alloc does not
@@ -50,9 +49,12 @@ float Ski_CalcTurnPath_8010CA04(x0, z0, r0, x1, z1, r1, ang0, ang1, out)
             a = b = ang0 + (s16)t / 2;
             len = 0;
         } else {
-            len = Ski_Sqrt_8011EECC(d2);
-            t = Ski_Atan2_8011DD7C(t, -len);
-            v = -Ski_Atan2_8011DD7C(dx, dz);
+            // Called through a cast where the bytes need it: it reads the s32 return value as long long.
+            len = ((long long (*)(s32))Ski_Sqrt_8011EECC)(d2);
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+            t = ((s32 (*)(s32, s32))Ski_Atan2_8011DD7C)(t, -len);
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+            v = -((s32 (*)(s32, s32))Ski_Atan2_8011DD7C)(dx, dz);
 
             if (ang0 < 0) {
                 a = b = v + t - 0x400;
@@ -66,7 +68,8 @@ float Ski_CalcTurnPath_8010CA04(x0, z0, r0, x1, z1, r1, ang0, ang1, out)
         if (d2 <= 0) {
             tbl = D_8013906C_sinTable;
             k = ang1 >> 2;
-            v = -Ski_Atan2_8011DD7C(x1 + tbl[k & 0x3FF] * r1 / 1024 - x0,
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+            v = -((s32 (*)(s32, s32))Ski_Atan2_8011DD7C)(x1 + tbl[k & 0x3FF] * r1 / 1024 - x0,
                                z1 + tbl[(k + 0x100) & 0x3FF] * r1 / 1024 - z0) + 0x800;
 
             if (ang0 >= 0) {
@@ -80,8 +83,10 @@ float Ski_CalcTurnPath_8010CA04(x0, z0, r0, x1, z1, r1, ang0, ang1, out)
             len = 0;
         } else {
             len = Ski_Sqrt_8011EECC(d2);
-            t = Ski_Atan2_8011DD7C(t, -len);
-            v = -Ski_Atan2_8011DD7C(dx, dz);
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+            t = ((s32 (*)(s32, s32))Ski_Atan2_8011DD7C)(t, -len);
+            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+            v = -((s32 (*)(s32, s32))Ski_Atan2_8011DD7C)(dx, dz);
 
             if (ang0 < 0) {
                 a = v - t - 0x400;

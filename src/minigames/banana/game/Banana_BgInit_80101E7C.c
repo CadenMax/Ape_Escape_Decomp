@@ -5,7 +5,6 @@
 extern u8 D_80118CC0_bgTimName[];
 extern u8 D_80100050_bgBackName[];
 extern u8 D_8010005C_bgSideName[];
-extern void Banana_LoadTimFile_80101B8C(void *, s32, s32, s32, s32, s32);
 extern void SetSemiTrans(void *, s32);
 extern void SetShadeTex(void *, s32);
 
@@ -81,9 +80,9 @@ void Banana_BgInit_80101E7C(BananaBg *o) {
     s32 j;
     POLY_FT4 *p;
 
-    Banana_LoadTimFile_80101B8C(D_80118CC0_bgTimName, 0, 0x100, 0x300, 0x1F6, 0);
-    Banana_LoadTimFile_80101B8C(D_80100050_bgBackName, 0xC0, 0x100, 0x300, 0x1F7, 0);
-    Banana_LoadTimFile_80101B8C(D_8010005C_bgSideName, 0xC0, 0x140, 0x300, 0x1F8, 0);
+    Banana_LoadTimFile_80101B8C((char *)D_80118CC0_bgTimName, 0, 0x100, 0x300, 0x1F6, 0);
+    Banana_LoadTimFile_80101B8C((char *)D_80100050_bgBackName, 0xC0, 0x100, 0x300, 0x1F7, 0);
+    Banana_LoadTimFile_80101B8C((char *)D_8010005C_bgSideName, 0xC0, 0x140, 0x300, 0x1F8, 0);
 
     for (i = 0; ({ s32 t = i; t < 2; }); i++) {
         for (j = 0; j < 7; j++) {

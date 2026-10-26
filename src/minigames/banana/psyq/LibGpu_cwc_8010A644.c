@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libgpu.h"
 
 extern u32 *D_80116550_gpuStatus;
 extern u32 *D_80116554_gpuDmaMadr;

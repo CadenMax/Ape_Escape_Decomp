@@ -37,13 +37,9 @@ extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
-extern void Load_StartList_80011194(s32);
 extern s32 Gfx_ResetScreen_8005BF10(void);
 extern s32 Room_Enter_80031B80(s32 room, s32 entrance);
-extern void Cutscene_Request_8009B890(s32);
 extern void Cutscene_UpdateInGame_8009B8DC(void);
-extern s32 Cutscene_IsActive_8009B880(void);
-extern void Gfx_QueueFlip_8005DF10(void *, void *, s32, void *);
 extern void SetDrawTPage(u8 *, s32, s32, s32);
 
 s32 CutsceneViewer_Menu_8014607C(void);
@@ -199,7 +195,7 @@ s32 CutsceneViewer_Play_80146500(void) {
     u8 *p2;
     u8 *p3;
 
-    Load_StartList_80011194(D_80146878_entries[D_80146774_cursor].loadList);
+    Load_StartList_80011194((LoadEntry *)D_80146878_entries[D_80146774_cursor].loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
@@ -207,7 +203,8 @@ s32 CutsceneViewer_Play_80146500(void) {
 
     Gfx_ResetScreen_8005BF10();
     Room_Enter_80031B80(D_80146878_entries[D_80146774_cursor].room, 0);
-    Cutscene_Request_8009B890(D_80146878_entries[D_80146774_cursor].scene);
+    // Called through a cast where the bytes need it: it passes s32 where the function takes u8.
+    ((void (*)(s32))Cutscene_Request_8009B890)(D_80146878_entries[D_80146774_cursor].scene);
 
     while (1) {
         Pad_Update_80013254(1);
@@ -225,7 +222,7 @@ s32 CutsceneViewer_Play_80146500(void) {
         p1 = (u8 *)&D_800EC410_game + offsetof(Game, db);
         p2 = (u8 *)&D_800EC410_game + offsetof(Game, db[0].disp);
         p3 = (u8 *)&D_800EC410_game + offsetof(Game, db[0].otTerm);
-        Gfx_QueueFlip_8005DF10(t + p1, t + p2, (s32)&D_800EC410_game.ot[0xFFF], t + p3);
+        Gfx_QueueFlip_8005DF10((void *)(t + p1), (void *)(t + p2), &D_800EC410_game.ot[0xFFF], (void *)(t + p3));
     }
 
     D_80146770_state = 0;

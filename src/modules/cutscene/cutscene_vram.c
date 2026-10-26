@@ -38,7 +38,6 @@ extern RECT D_8013C820_savedVramRects[];
 extern RECT D_8013C810_vramStripRect;
 extern u8 *D_800EC414_gamePrim;
 
-extern void Model_EmitPrims_800180D8(void *, void *, void *);
 extern void StoreImage(RECT *, u32 *);
 extern void LoadImage(RECT *, u32 *);
 extern void SetDrawMove(u8 *, RECT *, s32, s32);
@@ -74,7 +73,8 @@ void Cutscene_DrawModel_8013BA20(void *ot, void *verts, BoundModel *obj, UnkBA20
     s->uvOffset = params->uvOffset;
     s->clutOffset = params->clutOffset;
     s->emitFlags = params->emitFlags;
-    Model_EmitPrims_800180D8(ot, p, verts);
+    // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims.
+    ((void (*)(void *, void *, void *))Model_EmitPrims_800180D8)(ot, p, verts);
 }
 
 void Cutscene_SaveRestoreVram_8013BAF0(s32 restore) {

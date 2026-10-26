@@ -16,6 +16,7 @@
 #include "collision.h"
 #include "debris.h"
 #include "effect.h"
+#include "matrix.h"
 
 // Effect_DrawRing_8006FA70's scratchpad work area.
 typedef struct {
@@ -29,7 +30,6 @@ extern MATRIX D_800E7980_viewMatrix;
 extern u8 D_800B1CB0_ringNext;
 extern RingEffect D_800BAFC0_rings[16];
 
-extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixZ(s32, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
@@ -37,7 +37,6 @@ extern void SetTransMatrix(MATRIX *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, void *, s32);
 
 // Draws a D_800BAFC0_rings ring: n textured quads between a radius-r1 circle centred on (cx, cy) at local z r1Z and a radius-r2 circle centred on the origin at z 0, rotated by angle about Z and by its matrix, at (x, y, z). Called by Effect_UpdateRings_8006FF48 and SpecterLand_Room53Boss_UpdateShockwave_8013D860 (Specter Land room 53).
 // A ring effect as Effect_DrawRing_8006FA70 reads it (RingEffectLocal's draw fields and its matrix).
@@ -240,8 +239,6 @@ extern MATRIX D_800B1C90_rotX90Matrix;
 extern u16 D_800AE9D0_rand1;
 extern Chunk D_800BB500_chunks[32];
 
-extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
-extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 
 // Copies template tmpl n times into the 16-slot D_800BAFC0_rings effect ring (Effect_AllocRing_8006FEDC) at pos, rotated by rot (if 0, by D_800B1C90_rotX90Matrix: rotated 90 deg about X, which lays the ring flat), with start delays base + i*step in +0x4E. Those entries can register type-0x10 collision shapes (Effect_UpdateRings_8006FF48).
@@ -287,6 +284,7 @@ void Effect_SpawnChunks_80070310(SVECTOR *pos, ChunkParams *prm) {
     s32 t;
 
     i = 31;
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     ground = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
     p = D_800BB500_chunks;
     n = prm->count;
@@ -395,7 +393,6 @@ extern ZigzagTemplate D_800B2134_zigzagTemplates[];
 
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void Effect_Spawn_80069918(s32, void *);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 
@@ -521,7 +518,7 @@ void Effect_ClearZigzags_80070BA8(void) {
     D_800B213C_zigzagNext = 0;
 }
 
-void Effect_SpawnZigzag_80070BD0(s32 pos, u8 posIsVector, s32 tmplFlags, s32 scale) {
+void Effect_SpawnZigzag_80070BD0(void *pos, u8 posIsVector, s32 tmplFlags, s32 scale) {
     Zigzag *p;
 
     p = &D_800BB900_zigzags[D_800B213C_zigzagNext];
@@ -534,7 +531,7 @@ void Effect_SpawnZigzag_80070BD0(s32 pos, u8 posIsVector, s32 tmplFlags, s32 sca
     p->offX = (((D_800AE9D0_rand1 >> 8) - 0x80) * scale) >> 8;
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     p->offY = (-(D_800AE9D0_rand1 >> 8) * scale) >> 8;
-    p->pos = (void *)pos;
+    p->pos = pos;
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     p->offZ = (((D_800AE9D0_rand1 >> 8) - 0x80) * scale) >> 8;
 
@@ -606,12 +603,8 @@ extern DebrisPiece D_800B2140_debrisPieces[];
 extern Debris D_800BB9E0_debris[12];
 extern MATRIX D_800E7DC0_projVerts;
 
-extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, void *, s32);
-extern void Matrix_FromScale_800147F0(void *arg0, void *arg1);
 extern void RotMatrixZYX(SVECTOR *rot, MATRIX *m);
 extern void MulMatrix0(MATRIX *a, MATRIX *b, MATRIX *out);
-extern void RoomModel_Project_8001610C(RoomModel *a, MATRIX *b, MATRIX *c);
-extern void Model_DrawFlags0_80017E7C(OtBuf *a, MATRIX *b, RoomModel *c);
 
 void Effect_UpdateZigzags_80070DF4(void) {
     SVECTOR pts[8];
@@ -661,7 +654,7 @@ void Effect_UpdateZigzags_80070DF4(void) {
         }
 
         if (p->life & 1) {
-            Effect_DrawStrip_8006F430(pts, p->life + 1, D_800B1C58_stripTextures[p->tmpl->texture], p->tmpl->width);
+            Effect_DrawStrip_8006F430(pts, p->life + 1, (struct TexInfo *)D_800B1C58_stripTextures[p->tmpl->texture], p->tmpl->width);
         }
 
         p->life--;
@@ -689,6 +682,7 @@ void Effect_SpawnDebris_80071180(Vec3s *pos, s32 model) {
     s32 groundY;
     s32 i;
 
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     groundY = Ground_GetHeight_80043420(pos->x, pos->y, pos->z);
     i = 0;
     p = (DebrisInit *)D_800BB9E0_debris;
@@ -716,7 +710,7 @@ void Effect_SpawnDebris_80071180(Vec3s *pos, s32 model) {
         scale.x = D_800B2140_debrisPieces[i].scaleX;
         scale.y = D_800B2140_debrisPieces[i].scaleY;
         scale.z = D_800B2140_debrisPieces[i].scaleZ;
-        Matrix_FromScale_800147F0(&scale, p);
+        Matrix_FromScale_800147F0((unsigned short *)&scale, (unsigned short *)p);
         // advanced but never used to pick the slot: slots 0-5 are always the ones filled
         D_800B213D_debrisNext = (D_800B213D_debrisNext + 1) % 12;
         i++;
@@ -746,7 +740,7 @@ void Effect_UpdateDebris_800713D0(void) {
         m.t[2] = d->pos.z;
         MulMatrix0(&m, &d->mtx, &m);
         CompMatrix(&D_800E7980_viewMatrix, &m, &m);
-        RoomModel_Project_8001610C(&D_800B4E24_roomModels[d->index], &m, &D_800E7DC0_projVerts);
+        RoomModel_Project_8001610C(&D_800B4E24_roomModels[d->index], &m, (s32 *)&D_800E7DC0_projVerts);
         Model_DrawFlags0_80017E7C((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[d->index]);
 
         d->rot.vx += d->rotVel.vx;

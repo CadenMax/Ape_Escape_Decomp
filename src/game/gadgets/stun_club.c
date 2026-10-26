@@ -6,6 +6,8 @@
 #include "ctx.h"
 #include "game.h"
 #include "gadget.h"
+#include "sound.h"
+#include "roommodel.h"
 
 extern Gadgets D_800F51E0_gadgets;
 extern u16 D_800EC2FE_playerState;
@@ -19,14 +21,10 @@ void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s32 stretch);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void RotTransSV(void *, SVECTOR *, SVECTOR *);
-extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
 extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
 extern void Trail_Push_8001F8D0(void);
 extern void Trail_Draw_8001F974(void);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
-extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
 
 void StunClub_Update_8009A8E0(void) {
     SVECTOR sv;
@@ -174,7 +172,7 @@ void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s32 stretch) {
     clubMtx.t[1] = 0x4A;
     clubMtx.t[2] = -8;
     Model_ProjectRigid_800161E0(p, mtx, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, p);
+    Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, (BoundModel *)p);
 
     if (poseMat != 0) {
         CompMatrix(poseMat, &clubMtx, &D_800F51E0_gadgets.u.stunClub.mat);
@@ -183,11 +181,11 @@ void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s32 stretch) {
     CompMatrix(mtx, &clubMtx, &clubMtx);
     p += 9;
     Model_ProjectRigid_800161E0(p, &clubMtx, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, p);
+    Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, (BoundModel *)p);
     glow = D_800EC410_game.frame & 0x1F;
     if (glow > 0x10) {
         glow = 0x20 - glow;
     }
 
-    Effect_DrawGlowLine_8002022C(&D_800E7DC0_projVerts[0x10], &D_800E7DC0_projVerts[0x12], glow + 0x18, 0xFF8080);
+    Effect_DrawGlowLine_8002022C((SVECTOR *)&D_800E7DC0_projVerts[0x10], (SVECTOR *)&D_800E7DC0_projVerts[0x12], glow + 0x18, 0xFF8080);
 }

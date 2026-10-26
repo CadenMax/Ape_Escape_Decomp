@@ -16,6 +16,7 @@
 // function; both parts use GCC 2.8.1 -O2 -G0. The file name is ours, from the main EXE's file; no string names it.
 #include "ctx.h"
 #include "sound.h"
+#include "ski.h"
 
 // A program record (D_80180700_sndProgram): an 8-byte head, then its tones.
 typedef struct SndProgram {

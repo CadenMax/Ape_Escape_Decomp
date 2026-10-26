@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ski.h"
 
 extern s32 D_8013902C_sqrtTable[];
 

@@ -222,4 +222,41 @@ typedef struct BananaGame {
     BananaGameHi hi;        // 0x8000
 } BananaGame;
 
+extern void Banana_LoadDebugFont_80100F40(void);
+extern void Banana_DispInit_801010C0(BananaDisp *obj,s16 x,s16 y,s16 x2,s16 y2,s16 w,s16 h,u8 flag,u8 r,u8 g,u8 b);
+extern void Banana_DispSetClearBg_80101294(BananaDisp *o, u8 f);
+extern void Banana_DispSetBgColor_801012B0(BananaDisp *o, s32 r, s32 g, s32 b);
+extern void Banana_DispAddPrim_8010141C(BananaDisp *obj, void *prim, s32 idx);
+extern void Banana_PadInit_80101514(BananaPad *obj,u8 connected0,u8 connected1);
+extern void Banana_PadSetConnected_8010180C(BananaPad *pad, s32 port, s8 value);
+extern void Banana_PadMotorPulse_80101818(BananaPad *a, s32 b, s32 c, u8 d);
+extern void Banana_PadSetMotor_80101844(BananaPad *pad, s32 port, s32 motor, u8 val, s32 frames, u8 force);
+extern s32 Banana_LoadTim_801019F8(u32 *, int, int, int, int, RECT *);
+extern s32 Banana_LoadTimFile_80101B8C(char *, int, int, int, int, RECT *);
+extern BananaBg *Banana_BgCreate_80101E34(BananaBg *self);
+extern void Banana_BgDraw_80102268(BananaBg *obj, BananaDisp *context);
+extern BananaDancer *Banana_DancerCreate_801022EC(BananaDancer *self);
+extern void Banana_DancerStepBounce_80102750(void);
+extern void Banana_DancerSetBounce_8010278C(s32 obj, u8 frame);
+extern void Banana_DancerUpdatePrims_80102798(BananaDancer *o, s32 idx);
+extern void Banana_DancerDraw_80102BCC(BananaDancer *obj, BananaDisp *context);
+extern s32 Banana_DancerArmRotStep_801045F0(BananaDancer *self, s32 arm, s16 step);
+extern void Banana_CaptionInit_80106648(BananaCaption *o, s16 x, s16 y, s16 tx, s16 ty);
+extern void Banana_CaptionClearVram_801068EC(s32 self);
+extern void Banana_CaptionSetText_801069D8(BananaCaption *self, s8 *text);
+extern void Banana_CaptionSetMode_80106BA0(BananaCaption *self, u8 mode);
+extern s32 Banana_CaptionUpdate_80106BC8(BananaCaption *o);
+extern void Banana_CaptionDraw_80106CC8(BananaCaption *self, BananaDisp *disp);
+extern void Banana_GlyphFromKrom_80106FA4(void *unused, u8 *name, u16 *dst);
+extern BananaDebugText *Banana_DebugTextCreate_8010709C(BananaDebugText *self);
+extern void Banana_DebugTextPrint_80107338(BananaDebugText *o, BananaDisp *a, s32 x, s32 y, u8 *str, s32 unused);
+extern void Banana_DebugTextDraw_8010754C(BananaDebugText *o, BananaDisp *a);
+
+// src/minigames/banana/game/caption.c
+extern BananaCaption *Banana_CaptionCreate_801065F4(BananaCaption *self);
+extern void Banana_CaptionDestroy_80106610(BananaCaption *obj, s32 flags);
+
+// src/minigames/banana/game/game.c
+extern void Banana_GameUpdate_8010527C(BananaGame *o, BananaPad *pad, s32 disp);
+
 #endif // BANANA_H

@@ -8,7 +8,6 @@ extern Tex D_80135EA0_textures[];
 extern s16 D_8012E354_sinTable[];
 extern s32 D_8012CEE4_sparkSpreadMatrixA[];
 extern s32 D_8012CF04_sparkSpreadMatrixB[];
-extern s16 Boxing_Rand_80111D38(void);
 extern void ApplyMatrixSV(void *, SVECTOR *, void *);
 
 static inline BoxingParticle *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 size) {
@@ -47,7 +46,7 @@ static inline BoxingParticle *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 size
     return p;
 }
 
-void Boxing_SpawnLightImpactParticles_8010C554(s16 x, s16 y, s16 z) {
+void Boxing_SpawnLightImpactParticles_8010C554(s16 x, s16 y, s16 z, SVECTOR *unused) {
     SVECTOR v;
     s16 r;
     BoxingParticle *p;

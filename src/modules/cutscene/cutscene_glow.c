@@ -10,6 +10,7 @@
 #include "ottag.h"
 #include "libgpu.h"
 #include "gpuwords.h"
+#include "cutscene.h"
 
 typedef struct {
     SVECTOR v;
@@ -32,7 +33,6 @@ extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
 extern u16 D_8013C800_glowCluts[];
 
-extern void Cutscene_BuildMatrix_801396E4(MATRIX *, s16 *, s32);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
@@ -69,7 +69,7 @@ void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
     s32 xy2;
     s32 xy3;
 
-    Cutscene_BuildMatrix_801396E4(&m, args, 1);
+    Cutscene_BuildMatrix_801396E4((struct Unk801396E4 *)&m, args, 1);
     CompMatrix(&D_800E7980_viewMatrix, &m, &m);
     SetRotMatrix(&m);
     SetTransMatrix(&m);

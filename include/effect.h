@@ -111,4 +111,56 @@ typedef struct ChunkParams {
     s32 uv;                 // 0x08 u, v, du, dv
 } ChunkParams;
 
+// defined elsewhere; declared here for the prototypes below
+struct CapturePosArg;
+struct PuffBytes;
+struct TexInfo;
+struct TransMatrixHalves;
+
+// src/game/effects/effect.c
+extern void Effect_SpawnFrom_8006974C(s32 id, Vec3s *pos, void *scripts, s16 **table);
+extern void Effect_Spawn_80069918(s32 id, void *pos);
+
+// src/game/effects/effect_particle.c
+extern void Effect_SpawnPuff_8006D5A8(struct PuffBytes *pos);
+extern void Effect_SpawnPuffStill_8006D5C8(struct PuffBytes *pos);
+extern void Effect_SpawnPuffSmall_8006D5E8(struct PuffBytes *pos);
+extern void Effect_UpdatePuffs_8006D608(void);
+extern void DashHoop_ClearRingGlow_8006DB28(void);
+extern void DashHoop_UpdateRingGlow_8006DB58(void);
+extern void Effect_ClearStreaks_8006E08C(void);
+extern void Effect_SpawnStreak_8006E13C(Vec3s *pos, s16 *vel, s32 pattern);
+extern void Effect_UpdateStreaks_8006E220(void);
+extern void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 color);
+extern void Effect_ClearGlows_8006EDAC(void);
+extern void Effect_SpawnGlow_8006EDD8(Bytes8 *pos, s32 shape, s32 radius, s32 delay);
+extern void Effect_UpdateGlows_8006EE9C(void);
+extern void Effect_SpawnWaterGlow_8006EF68(Vec3s *pos);
+extern void Effect_DrawWaterGlows_8006EFE8(void);
+extern void Effect_DrawBolt_8006F2D4(SVECTOR *from, SVECTOR *to, u16 seed);
+extern void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, struct TexInfo *tex, s32 k);
+
+// src/game/effects/effect_ring.c
+extern void Effect_DrawRing_8006FA70(RingEffect *t);
+extern void Effect_ClearRings_8006FEB4(void);
+extern void Effect_UpdateRings_8006FF48(void);
+extern void Effect_SpawnRingsStep_80070190(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 base, s32 step, SVECTOR *rot);
+extern void Effect_SpawnRings_800702E4(SVECTOR *a0, RingEffect *a1, s32 a2, s32 a3, SVECTOR *a4);
+extern void Effect_SpawnChunks_80070310(SVECTOR *pos, ChunkParams *prm);
+extern void Effect_UpdateChunks_800705C0(void);
+extern void Effect_ClearZigzags_80070BA8(void);
+extern void Effect_SpawnZigzag_80070BD0(void *pos, u8 posIsVector, s32 tmplFlags, s32 scale);
+extern void Effect_UpdateZigzags_80070DF4(void);
+extern void Effect_ClearDebris_80071158(void);
+extern void Effect_UpdateDebris_800713D0(void);
+
+// src/game/effects/player_effect.c
+extern void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag);
+extern void Effect_StartLightColumn_8006B37C(Bytes8 *pos);
+extern void Effect_Hit_8006B42C(s32 pos);
+extern void Player_UpdateEffects_8006B860(void);
+extern void Capture_StartEffects_8006C704(struct CapturePosArg *pos);
+extern void Capture_UpdateEffects_8006C734(void);
+extern void RCCar_SetSignalOrigin_8006D01C(struct TransMatrixHalves *mat);
+
 #endif

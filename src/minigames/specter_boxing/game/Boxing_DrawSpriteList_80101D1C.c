@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "sprt.h"
+#include "boxing.h"
 
 extern Sprt *D_80135D28_primCursor;
 // D_80135EA0_textures is a Tex array (boxing.h); this drawer reads an entry as eight halfwords (t[0] tpage, t[1] clut,

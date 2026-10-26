@@ -14,6 +14,8 @@
 #include "pad.h"
 #include "libgpu.h"                     // POLY_G4 / POLY_FT4 / SPRT, setaddr / getaddr / addPrim / setlen
 #include "sound.h"
+#include "debug.h"
+#include "roommodel.h"
 
 #define ADDP(K) addPrim(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[K], D_800EC410_game.prim)
 #define G4 ((POLY_G4 *) D_800EC410_game.prim)
@@ -25,7 +27,7 @@
 // 24 bits and a length, written through libgpu.h's P_TAG macros (setaddr / getaddr / addPrim / setlen).
 
 // A developer-menu item row (0x24 bytes): {flags, name, value, callback, min, max, initValue, step, type}.
-typedef struct {
+typedef struct Item {
     u16 flags;
     s16 unk2;
     u8 *name;
@@ -83,9 +85,6 @@ extern Item D_800B22B0_linkedWindowItems[];
 extern s32 D_800F4D10_itemModel2[];
 extern s32 D_800E7DC0_projVerts[];
 
-extern void Model_ProjectRigid_800161E0(void *, MATRIX *, s32 *);
-extern void Model_Draw_80017CF4(u32 *, s32 *, void *);
-extern void Ot_SkipEmptyRuns_8001F3C0(u32 *);
 extern void DrawSync(s32);
 extern void DrawPrim(void *);
 extern void DrawOTag(void *);
@@ -100,7 +99,6 @@ extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern s32 Game_UpdateExit_8005D8C0(void);
 extern void DebugText_Reset_8008C470(void);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
-extern void DebugText_Printf_8008C7D0(s8 *fmt, ...);
 
 // ---- Values and items ----------------------------------------------------
 
@@ -747,8 +745,8 @@ void DebugMenu_Run_8007D590(void) {
                 m.t[2] = 0x180;
                 vv.vx = vv.vy = vv.vz = win->cursorScale;
                 ScaleMatrix(&m, &vv);
-                Model_ProjectRigid_800161E0(D_800F4D10_itemModel2, &m, D_800E7DC0_projVerts);
-                Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, D_800F4D10_itemModel2);
+                Model_ProjectRigid_800161E0((struct GadgetModel *)D_800F4D10_itemModel2, &m, D_800E7DC0_projVerts);
+                Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)D_800F4D10_itemModel2);
             }
 
             setlen(G4, 8);
@@ -777,7 +775,7 @@ void DebugMenu_Run_8007D590(void) {
             }
         }
 
-        Ot_SkipEmptyRuns_8001F3C0(D_800EC410_game.db[D_800EC410_game.bufIdx].ot);
+        Ot_SkipEmptyRuns_8001F3C0((u32)D_800EC410_game.db[D_800EC410_game.bufIdx].ot);
         DrawSync(0);
         VSync(0);
         PutDrawEnv(&D_800EC410_game.db[idx ^ 1].draw);

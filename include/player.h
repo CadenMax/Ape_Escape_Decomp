@@ -177,4 +177,26 @@ extern Player D_800EC2A0_player;
 extern void Player_SetMode_8007B3D4(s32);
 extern s32 Player_LimitVelChangeXZ_800669FC(s32);
 
+// defined elsewhere; declared here for the prototypes below
+struct MatrixRot;
+struct ObjFileHdr;
+struct PushDir;
+struct Zako;
+
+extern s32 Player_IsWithinBoxXZ_80056F8C(struct Zako *z, s32 range);
+extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 radius);
+
+// src/game/player/player.c
+extern void Vec_TurnTowardXZ_80066CF0(SVECTOR *target, SVECTOR *dir, s32 step);
+extern void Player_SetRootMatrix_80066E0C(struct MatrixRot *m, s32 tx, s32 ty, s32 tz);
+extern void Player_SetSegment_80066EEC(Vec3u *a, Vec3u *b);
+extern void Player_SetPush_80066F4C(struct PushDir *dir, s32 timer);
+
+// src/game/player/player_shot.c
+extern void Slingshot_DrawLockOnRing_80085ED8(s16 x, s16 y, s32 n);
+
+// src/game/rooms/room_enter.c
+extern void Player_SetIdleAnim_80032AFC(struct ObjFileHdr *file);
+extern s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance);
+
 #endif

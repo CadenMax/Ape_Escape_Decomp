@@ -14,6 +14,7 @@
 #include "ottag.h"
 #include "sound.h"
 #include "cd.h"
+#include "hud.h"
 
 extern u8 D_80136CF8_noticeLoadList[];
 extern s16 D_80136CF0_page;
@@ -25,7 +26,6 @@ extern char D_80136D18_noticeWords[][0x20];
 extern u8 D_80136D08_pictureLoadList[];
 extern u8 D_80136E98_glyphWidths[];
 
-extern void Load_StartList_80011194(void *);
 extern void func_80136CC4(void);
 extern s32 func_80137470(void);
 extern void ResetGraph(s32);
@@ -40,8 +40,6 @@ extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 extern void Text_SetPos_8008DE90(s16, s16);
-extern void Text_Print_8008DEA8(void *s);
-extern s32 Text_Width_8008DEFC(char *);
 extern void SetDrawTPage(u8 *, s32, s32, s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
@@ -66,7 +64,7 @@ s32 NoticeScreen_MainNotice_80136000(void) {
     DrawBuffer *p;
 
     rect = D_80136CE0_clearRect;
-    Load_StartList_80011194(D_80136CF8_noticeLoadList);
+    Load_StartList_80011194((LoadEntry *)D_80136CF8_noticeLoadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
@@ -144,37 +142,37 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
         x = 0x28;
         Text_SetPos_8008DE90(x, 0x46);
         Text_Print_8008DEA8(D_80136D18_noticeWords[0]);
-        x += Text_Width_8008DEFC(D_80136D18_noticeWords[0]) + 8;
+        x += Text_Width_8008DEFC((u8 *)D_80136D18_noticeWords[0]) + 8;
         Text_SetPos_8008DE90(x, 0x46);
         Text_Print_8008DEA8(D_80136D18_noticeWords[1]);
-        x += Text_Width_8008DEFC(D_80136D18_noticeWords[1]) + 8;
+        x += Text_Width_8008DEFC((u8 *)D_80136D18_noticeWords[1]) + 8;
         Text_SetPos_8008DE90(x, 0x46);
         Text_Print_8008DEA8(D_80136D18_noticeWords[2]);
-        x += Text_Width_8008DEFC(D_80136D18_noticeWords[2]) + 8;
+        x += Text_Width_8008DEFC((u8 *)D_80136D18_noticeWords[2]) + 8;
         Text_SetPos_8008DE90(x, 0x46);
         Text_Print_8008DEA8(D_80136D18_noticeWords[3]);
         x = 0x28;
         Text_SetPos_8008DE90(x, 0x5A);
         Text_Print_8008DEA8(D_80136D18_noticeWords[4]);
-        x += Text_Width_8008DEFC(D_80136D18_noticeWords[4]) + 8;
+        x += Text_Width_8008DEFC((u8 *)D_80136D18_noticeWords[4]) + 8;
         Text_SetPos_8008DE90(x, 0x5A);
         Text_Print_8008DEA8(D_80136D18_noticeWords[5]);
-        x += Text_Width_8008DEFC(D_80136D18_noticeWords[5]) + 8;
+        x += Text_Width_8008DEFC((u8 *)D_80136D18_noticeWords[5]) + 8;
         Text_SetPos_8008DE90(x, 0x5A);
         Text_Print_8008DEA8(D_80136D18_noticeWords[6]);
-        x += Text_Width_8008DEFC(D_80136D18_noticeWords[6]) + 8;
+        x += Text_Width_8008DEFC((u8 *)D_80136D18_noticeWords[6]) + 8;
         Text_SetPos_8008DE90(x, 0x5A);
         Text_Print_8008DEA8(D_80136D18_noticeWords[7]);
         x = 0x28;
         Text_SetPos_8008DE90(x, 0x6E);
         Text_Print_8008DEA8(D_80136D18_noticeWords[8]);
-        x += Text_Width_8008DEFC(D_80136D18_noticeWords[8]) + 8;
+        x += Text_Width_8008DEFC((u8 *)D_80136D18_noticeWords[8]) + 8;
         Text_SetPos_8008DE90(x, 0x6E);
         Text_Print_8008DEA8(D_80136D18_noticeWords[9]);
-        x += Text_Width_8008DEFC(D_80136D18_noticeWords[9]) + 8;
+        x += Text_Width_8008DEFC((u8 *)D_80136D18_noticeWords[9]) + 8;
         Text_SetPos_8008DE90(x, 0x6E);
         Text_Print_8008DEA8(D_80136D18_noticeWords[10]);
-        x += Text_Width_8008DEFC(D_80136D18_noticeWords[10]) + 12;
+        x += Text_Width_8008DEFC((u8 *)D_80136D18_noticeWords[10]) + 12;
         Text_SetPos_8008DE90(x, 0x6E);
         Text_Print_8008DEA8(D_80136D18_noticeWords[11]);
         t = D_800EC410_game.prim;
@@ -240,7 +238,7 @@ s32 NoticeScreen_MainPicture_8013668C(void) {
     DrawBuffer *p;
 
     rect = D_80136CE0_clearRect;
-    Load_StartList_80011194(D_80136D08_pictureLoadList);
+    Load_StartList_80011194((LoadEntry *)D_80136D08_pictureLoadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();

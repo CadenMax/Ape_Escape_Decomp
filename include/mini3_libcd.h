@@ -3,6 +3,7 @@
 // Keep this header C89 and GCC 2.7.2-clean, like ctx.h.
 #ifndef MINI3_LIBCD_H
 #define MINI3_LIBCD_H
+#include "libcd.h"
 
 // The state of one CdRead (D_80117A2C_cdReadState): CdRead_80110D90 fills it, LibCd_cd_read_retry_80110B0C (re)starts
 // the read, the sector callbacks count it down, CdReadSync_80110E90 / CdReadBreak_80110CFC end it.
@@ -21,5 +22,21 @@ typedef struct CdReadState {
     s32 oldDataCb;          // 0x2C CdDataCallback saved / restored when readMode & 1
     s32 readMode;           // 0x30 CdReadMode value; & 1 = data callback used
 } CdReadState;
+
+extern u8 CdMode_8010DE40(void);
+extern void *CdLastPos_8010DE60(void);
+extern s32 CdReady_8010DF94(s32 mode, u8 *result);
+extern s32 CdSyncCallback_8010DFB4(s32 cb);
+extern s32 CdReadyCallback_8010DFC8(s32 cb);
+extern s32 CdControl_8010DFDC(u8 com, u8 *param, u8 *result);
+extern void CdDataCallback_8010E3F8(s32 cb);
+extern s32 CdDataSync_8010E41C(s32 mode);
+extern s32 CdPosToInt_8010E540(CdlLOC *pos);
+extern s32 CD_vol_8010F470(u8 *vol);
+extern void CD_flush_8010F4F8(void);
+extern s32 CD_getsector_8010FA50(u32 madr, u32 size);
+extern s32 CD_getsector2_8010FB50(s32 addr, s32 size);
+extern s32 CdRead_80110D90(s32 sectors, s32 buf, s32 mode);
+extern s32 CdReadCallback_80110F58(s32 cb);
 
 #endif // MINI3_LIBCD_H

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxing.h"
 
 extern s16 D_80135E40_vibLargeTimer[2];
 

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libcd.h"
 
 extern u8 *D_801179B8_cdReg0;
 extern u8 *D_801179BC_cdReg1;

@@ -4,6 +4,7 @@
 #define MINI2_INLINE_H
 
 #include "libgpu.h"
+#include "boxing.h"
 
 extern s16 D_8012D108_hypotTable[];
 
@@ -40,7 +41,6 @@ extern s16 D_80135E34_menuCursor;
 extern s16 D_80135E36_menuTimer;
 extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
 extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void Boxing_DrawMenu_801154EC(s32 *m, u16 flags, RECT *r);
 
 static __inline__ s16 menu_step(u16 *tbl, s16 flag) {
     RECT r;
@@ -106,12 +106,11 @@ typedef struct {
 } MenuTxt;
 
 extern MenuTxt D_8012EED4_trainingTimeText;
-extern void Boxing_PrintText_80104BA4(s32 msg);
 
 static __inline__ void draw_number2(s16 n) {
     D_8012EED4_trainingTimeText.secTensChar = n / 10 + 0x30;
     D_8012EED4_trainingTimeText.secOnesChar = n % 10 + 0x30;
-    Boxing_PrintText_80104BA4((s32)&D_8012EED4_trainingTimeText);
+    Boxing_PrintText_80104BA4(&D_8012EED4_trainingTimeText);
 }
 
 //  One frame of the menu screens: shipped standalone as func_80118140 and
@@ -127,8 +126,6 @@ extern void ClearOTag(u32 *, s32);
 extern void Boxing_UpdateFight_80114818(void);
 extern void Boxing_CameraOrbit_8010BC14(void);
 extern void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode);
-extern void Boxing_DrawParticles_8010C420(void);
-extern void Boxing_EmptyStub_80104D08(void);
 extern void AddPrims(u32 *, u32 *, u32 *);
 
 static __inline__ s32 frame_step_a(void) {

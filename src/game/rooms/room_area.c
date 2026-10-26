@@ -13,6 +13,9 @@
 #include "game.h"
 #include "tag24.h"
 #include "libgpu.h"
+#include "collision.h"
+#include "mem.h"
+#include "roommodel.h"
 
 // gte_stsxy3_s8 / gte_stsz3_s8 / gte_ldsxy3_s8 (include/gte_extra.h): SXY0-2 / SZ1-3 stored to (or SXY0-2 loaded from) three 8-byte SVECTOR slots through one pointer
 // gte_ldfc1 (include/gte_extra.h): the same register written to all three far-colour components
@@ -207,14 +210,12 @@ extern u32 D_800AF100_gridNearUVs1[];
 extern u32 D_800AF140_gridFarUVs[];
 extern u8 *D_800EC414_gamePrim;
 
-s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+s32 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 void Gfx_EmitDepthCuedGT4_80044F14(s32 mask);
 extern s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z);
-extern u8 *Mem_BumpAlloc_8008C298(s32);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void Gfx_EmitDepthCuedG4_80045C04(void);
-extern u8 *Model_SubdivGT4_8001DB94(u32 *ot, u8 *prim, QuadGT4 *q, s32 depth);
 
 // ---- Area boxes and ground height ----------------------------------------
 
@@ -248,7 +249,7 @@ s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, GroundSlope *out) {
     return height;
 }
 
-s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
+s32 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
     GroundHit *p = (GroundHit *)0x1F8003F0;
     s16 nrm[2];
     s32 h[5];
@@ -1181,7 +1182,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
             {
                 u32 *o = s->ot + idx;
                 q->t23 = s->uv[2] | (s->uv[3] << 16);
-                D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, q, lvl);
+                D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, (struct SubdivQuadGT4 *)q, lvl);
             }
 
             return;
@@ -1337,7 +1338,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                     q->t23 = (s->uv[1] << 16) | s->uv[2];
                     q->v[1].sxy.d.x = qx;
                     q->v[1].sxy.d.y = qy;
-                    D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, q, lvl);
+                    D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, (struct SubdivQuadGT4 *)q, lvl);
                 }
             }
 
@@ -1494,7 +1495,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                     q->t23 = (s->uv[3] << 16) | s->uv[2];
                     q->v[1].sxy.d.x = qx;
                     q->v[1].sxy.d.y = qy;
-                    D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, q, lvl);
+                    D_800EC414_gamePrim = Model_SubdivGT4_8001DB94(o, p, (struct SubdivQuadGT4 *)q, lvl);
                 }
             }
 

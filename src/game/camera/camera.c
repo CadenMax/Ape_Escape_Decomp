@@ -15,6 +15,9 @@
 #include "pad.h"
 #include "monkey.h"
 #include "sound.h"
+#include "collision.h"
+#include "mem.h"
+#include "roommodel.h"
 
 #define SCRATCH ((FacingScratch *)0x1F800000)
 
@@ -148,17 +151,11 @@ extern void memset(void *, s32, s32);
 extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern s32 Player_IsSwimming_80068BDC(void);
-extern s32 Game_PlayerInControl_8005DCA8(void);
 extern s32 SetGeomScreen(u16 arg0);
 extern s32 Camera_IsSpecterLandRide_8004A960(void);
-extern void Camera_ResetFollowToEye_80049534(void);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Camera_InitFollow_800493F4(void);
-extern void Camera_InitScripted_8004C304(void);
 extern void printf(s32 *, s32 *);
-extern u8 *Mem_BumpAlloc_8008C298(s32);
 extern void Camera_SetScript_8004BAF8(s32 idx, s32 id, s8 mode, s32 fromData);
 extern void EventCam_Clear_8004D110(void);
 extern void Camera_UpdateZone_8004BF40(void);
@@ -167,19 +164,13 @@ extern void Camera_MoveScripted_8004CA90(CameraActor *);
 extern void EventCam_UpdateSequence_8004D7C0(void);
 extern void EventCam_Update_8004D42C(void);
 extern void Camera_DrawZoomBlur_8004CED4(void);
-extern void Model_GetRootTrans_800154FC(Player *, SVECTOR *);
-extern void Camera_FollowBoat_8004B61C(void);
-extern void Camera_CallVehicleHook_8004B5B0(s32, CameraActor *);
 extern s32 RCCar_UseAimCamera_8004A998(void);
 extern void Camera_FollowAimRCCar_8004AA78(CameraActor *);
 extern void func_8013D000(CameraActor *);
 extern s32 Boss_CameraFollow_8005AC48(s32);
-extern void Camera_FollowStep_80049614(CameraActor *, s32);
 extern s32 Boss_RoomId_8005AB20(void);
 extern int EventCam_IsPlaying_8004D124(void);
-extern void Camera_StartSlingshotAim_8004B4D8(void);
 extern void Camera_FirstPerson_8004ACA4(CameraActor *);
-extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
 extern s32 Radar_CanTrackMonkey_8009A25C(Monkey *);
 extern void Radar_DrawMonkeyInfo_80060468(Monkey *);
@@ -541,11 +532,13 @@ void Camera_InitActor_80047124(CameraActor *cam, s32 kind) {
     switch (kind) {
     case 1:
     case 3:
-        Camera_InitFollow_800493F4();
+        // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
+        ((void (*)(void))Camera_InitFollow_800493F4)();
         break;
     case 4:
     case 5:
-        Camera_InitScripted_8004C304();
+        // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
+        ((void (*)(void))Camera_InitScripted_8004C304)();
         break;
     }
 }
@@ -897,7 +890,7 @@ void Camera_Update_80047BF0(void) {
 void Camera_FocusSpike_80047DC4(void) {
     FocusScratch *sp;
 
-    Model_GetRootTrans_800154FC(&D_800EC2A0_player, (SVECTOR *)0x1F800010);
+    Model_GetRootTrans_800154FC((SkinnedModel *)&D_800EC2A0_player, (Bytes8 *)0x1F800010);
     *(SVECTOR *)0x1F800040 = D_800EC2A0_player.dir;
     sp = (FocusScratch *)0x1F800000;
     sp->target.vx = D_800EC2A0_player.posX;
@@ -1003,12 +996,14 @@ void Camera_Blend_80048010(void) {
 
 void Camera_UpdateFollow_800482E0(CameraActor *cam) {
     if (D_800EC410_game.playerMode == 3) {
-        Camera_FollowBoat_8004B61C();
+        // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
+        ((void (*)(void))Camera_FollowBoat_8004B61C)();
         return;
     }
 
     if (D_800EC410_game.playerMode == 1) {
-        Camera_CallVehicleHook_8004B5B0(1, cam);
+        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 3.
+        ((void (*)(int, int))Camera_CallVehicleHook_8004B5B0)(1, (int)cam);
         return;
     }
 
@@ -1176,7 +1171,8 @@ void Camera_UpdateRadar_8004877C(CameraActor *cam) {
 
     if (D_800E69C8_camRadarView == 1) {
         Camera_FocusRadarTarget_80047F00();
-        sp->groundY = Ground_GetHeight_80043420(sp->focus.vx, sp->focus.vy, sp->focus.vz);
+        // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+        sp->groundY = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(sp->focus.vx, sp->focus.vy, sp->focus.vz);
         Camera_FollowStep_80049614(cam, 1);
         Radar_DrawMonkeyInfo_80060468(D_800B4E04_radarTarget);
     }

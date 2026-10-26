@@ -15,6 +15,7 @@
 #include "monkey.h"
 #include "rccar.h"
 #include "roommodel.h"
+#include "sound.h"
 
 extern VECTOR D_800EC2C4_playerPosX;
 extern RCCar D_800F5AE0_rcCar;
@@ -27,13 +28,9 @@ s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode);
 s32 SwingDoor_SetModelAngle_8008F3E8(Mechanism *e, s32 modelIdx);
 s32 SlideDoor_Move_8008FBB0(RoomObj *obj, s16 dir, s16 step);
 extern s32 RoomObj_SurfaceSoundId_8005BBB8(s32);
-extern s32 Sound_PlaySE_800878D0(s32 id);
-extern void Sound_PlaySEAt_80087AF8(s32, Vec3u *);
 extern int abs(int);
 extern void RotMatrixZYX(Vec3s *, s32);
 extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
-extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
 
 // ---- Swing door ----------------------------------------------------------
 

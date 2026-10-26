@@ -17,6 +17,12 @@
 #include "sound.h"
 #include "cd.h"
 #include "scriptctl.h"
+#include "roommodel.h"
+#include "mem.h"
+#include "matrix.h"
+#include "card.h"
+#include "hud.h"
+#include "debug.h"
 
 #define addPrim24MM(ot, prim) ({ u32 *_o = (u32 *)(ot); u32 _t = getaddr24(_o); setaddr24m(_o, (u32)(prim) << 8); setaddr24m(prim, _t); })
 
@@ -165,31 +171,18 @@ extern void ClearImage(RECT *, int, int, int);
 extern void DrawSync(int);
 extern void Mem_Init_8008C0FC(void);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void Room_ApplyFog_80032418(void);
-extern void Load_StartList_80011194(void *);
 extern void VSync(s32);
-extern void Vram_MoveList_80069148(void *);
-extern MainModel *Mem_Smalloc_8008C17C(s32);
-extern void RoomModel_Bind_80015C54(void *, void *);
-extern void Model_BindRigid_80015D30(void *, void *);
 extern s32 Player_Init_8003274C(void);
-extern void Matrix_Identity_8004639C(void *m);
 extern void DebugText_Reset_8008C470(void);
 extern void Vram_AnimateTextures_80069258(void);
 extern void RotMatrixZ(s32, MATRIX *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void RotMatrixX(s32, MATRIX *);
-extern void RoomModel_Project_8001610C(void *a, MATRIX *m, MATRIX *n);
-extern void Model_DrawFlags7_8001A434(u32 *, MATRIX *, void *);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
 extern s32 rcos(s32 arg0);
 extern s32 rsin(s32 arg0);
-extern s32 Room_Stage_80010CC0(s32);
-extern void Stage_GetInfo_80097DEC(s32, void *);
 extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
-extern s32 TimeAttack_RankTimes_80097F40(s32);
-extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s32);
 extern void SetDrawTPage(void *, s32, s32, s32);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
@@ -197,12 +190,7 @@ extern void DrawOTag(void *);
 extern s32 Save_StoreStageCursor_80095F2C(void);
 extern void RotMatrix(void *a, MATRIX *m);
 extern void CompMatrix(MATRIX *a, MATRIX *b, MATRIX *c);
-extern void Model_EmitPrims_800180D8(void *a, void *b, MATRIX *c);
-extern void Model_ProjectRigid_800161E0(void *a, MATRIX *m, MATRIX *n);
-extern void Model_EnvMapUVsRigid_80016D80(void *a);
-extern void Model_DrawEnvMap_8001CE74(void *a, MATRIX *m, void *c);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
-extern void DebugText_Printf_8008C7D0();
 extern s32 LevelSelect_EntryKind_80097798(s32, s32);
 // Called through a cast where the bytes need it: calls that pass s32 where it takes s8.
 extern s32 Save_StageStatus_80096660(s32 level);
@@ -304,7 +292,7 @@ s32 LevelSelect_Main_8013606C(void) {
     D_800EC060_roomGrid.unk2C = 0x1000;
     D_800EC060_roomGrid.fogColour = 0;
     Room_ApplyFog_80032418();
-    Load_StartList_80011194(D_80139B80_loadList);
+    Load_StartList_80011194((LoadEntry *)D_80139B80_loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
@@ -314,19 +302,19 @@ s32 LevelSelect_Main_8013606C(void) {
     Vram_MoveList_80069148(0);
     base = (u8 *)0x80154000;
     n = *base;
-    models = Mem_Smalloc_8008C17C(n << 5);
+    models = (MainModel *)Mem_Smalloc_8008C17C(n << 5);
 
     for (i = 1; i <= n; i++) {
         e = &((Entry *)base)[i];
         switch (e->type) {
         case 2:
-            RoomModel_Bind_80015C54(&models[i - 1], base + e->off * 4);
+            RoomModel_Bind_80015C54((RoomModel *)&models[i - 1], (RoomModelHdr *)(base + e->off * 4));
             break;
         case 1:
-            Model_BindRigid_80015D30(&models[i - 1], base + e->off * 4);
+            Model_BindRigid_80015D30((struct GadgetModel *)&models[i - 1], (struct RigidModelHdr *)(base + e->off * 4));
             break;
         case 0xE:
-            Vram_MoveList_80069148(base + e->off * 4);
+            Vram_MoveList_80069148((struct VramMoveEntry *)(base + e->off * 4));
             break;
         }
     }
@@ -379,8 +367,8 @@ s32 LevelSelect_Main_8013606C(void) {
             RotMatrixZ(ang / 8, &m);
             RotMatrixY(ang / 8, &m);
             RotMatrixX(ang / 8, &m);
-            RoomModel_Project_8001610C(models, &m, &D_800E7DC0_projVerts);
-            Model_DrawFlags7_8001A434(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF], &D_800E7DC0_projVerts, models);
+            RoomModel_Project_8001610C((RoomModel *)models, &m, (s32 *)&D_800E7DC0_projVerts);
+            Model_DrawFlags7_8001A434(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF], &D_800E7DC0_projVerts, (RoomModel *)models);
             SetGeomScreen(0x520);
             sp38.vx = -0x2EE;
             sp38.vy = -0x1CC;
@@ -814,7 +802,7 @@ void LevelSelect_DrawStageModel_8013759C(SVECTOR *pos, void *rot, Model *model, 
     m.t[1] = pos->vy;
     RotMatrix(rot, &m);
     CompMatrix(&D_800E7980_viewMatrix, &m, &m);
-    RoomModel_Project_8001610C(model, &m, &D_800E7DC0_projVerts);
+    RoomModel_Project_8001610C((RoomModel *)model, &m, (s32 *)&D_800E7DC0_projVerts);
     count = model->header->count;
     colors = model->colors;
 
@@ -825,7 +813,8 @@ void LevelSelect_DrawStageModel_8013759C(SVECTOR *pos, void *rot, Model *model, 
         gte_strgb(&dst[i]);
     }
 
-    Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
+    // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims; it passes MATRIX * where the function takes void *.
+    ((void (*)(void *, void *, MATRIX *))Model_EmitPrims_800180D8)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
 }
 
 // Draws a lit model at `pos` with rotation `rot`; shade scales its vertex
@@ -851,7 +840,7 @@ void LevelSelect_DrawModel_801376F0(SVECTOR *pos, void *rot, Model *model, s32 s
     m.t[1] = pos->vy;
     RotMatrix(rot, &m);
     CompMatrix(&D_800E7980_viewMatrix, &m, &m);
-    RoomModel_Project_8001610C(model, &m, &D_800E7DC0_projVerts);
+    RoomModel_Project_8001610C((RoomModel *)model, &m, (s32 *)&D_800E7DC0_projVerts);
     count = model->header->count;
     colors = model->colors;
 
@@ -862,7 +851,8 @@ void LevelSelect_DrawModel_801376F0(SVECTOR *pos, void *rot, Model *model, s32 s
         gte_strgb(&dst[i]);
     }
 
-    Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
+    // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims; it passes MATRIX * where the function takes void *.
+    ((void (*)(void *, void *, MATRIX *))Model_EmitPrims_800180D8)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
 }
 
 // Like LevelSelect_DrawModel_801376F0 but draws through a different main-EXE path
@@ -880,9 +870,9 @@ void LevelSelect_DrawEnvMapModel_80137848(SVECTOR *pos, void *rot, void *model) 
     m.t[1] = pos->vy;
     RotMatrix(rot, &m);
     CompMatrix(&D_800E7980_viewMatrix, &m, &m);
-    Model_ProjectRigid_800161E0(model, &m, &D_800E7DC0_projVerts);
+    Model_ProjectRigid_800161E0(model, &m, (s32 *)&D_800E7DC0_projVerts);
     Model_EnvMapUVsRigid_80016D80(model);
-    Model_DrawEnvMap_8001CE74(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, model);
+    Model_DrawEnvMap_8001CE74(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (struct ProjVertXY *)&D_800E7DC0_projVerts, model);
 }
 
 // D_80138A00_eraTable: 11 records of 0x15C bytes. From the data: char name[12]
@@ -979,7 +969,7 @@ s32 LevelSelect_Update_8013792C(void) {
         }
 draw:
         DebugText_SetPos_8008C4A0(0x82, 0xA);
-        DebugText_Printf_8008C7D0(D_801389E8_debugTitle);
+        DebugText_Printf_8008C7D0((s8 *)D_801389E8_debugTitle);
 
         for (i = 0; i < 0xB; i++) {
             if (i == D_80139BA4_selEra) {
@@ -990,7 +980,7 @@ draw:
 
             // u is never read; the assignment in the argument is needed for the byte match
             DebugText_SetPos_8008C4A0((i % 3) * 80 + (u = t / 2 + 0x82), (i / 3) * 15 + 0x1C);
-            DebugText_Printf_8008C7D0(D_801389F8_strFmtS, &D_80138A00_eraTable[i]);
+            DebugText_Printf_8008C7D0((s8 *)D_801389F8_strFmtS, &D_80138A00_eraTable[i]);
         }
 
         setlen(D_800EC410_game.prim, 8);
@@ -1204,7 +1194,7 @@ s32 LevelSelect_AllCoins_80138444(s32 era, s32 level) {
     s32 id;
 
     id = Room_Stage_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraStages[era].pairs[level].firstRoom]);
-    Stage_GetInfo_80097DEC(id, (AllCoinsPad *)0x1F800000);
+    Stage_GetInfo_80097DEC(id, (struct StageInfo *)0x1F800000);
 
     switch (id) {
     case 7:

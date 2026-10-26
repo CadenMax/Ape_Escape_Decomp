@@ -3,6 +3,7 @@
 extern s16 D_80135D08_gameFlags;
 #define MINI2_FRAME_STEP_A
 #include "mini2_inline.h"
+#include "boxing.h"
 
 extern s16 D_80135E2A_cpuStrength;
 extern s16 D_80135D00_frameCount;

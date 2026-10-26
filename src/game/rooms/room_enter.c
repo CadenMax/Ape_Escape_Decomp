@@ -12,6 +12,12 @@
 #include "roommodel.h"
 #include "player.h"
 #include "sound.h"
+#include "mem.h"
+#include "cd.h"
+#include "matrix.h"
+#include "roomobj.h"
+#include "hud.h"
+#include "collision.h"
 
 // The model emitters' settings in the scratchpad (0x1F8003C0).
 typedef struct {
@@ -102,22 +108,12 @@ void Player_SetIdleAnim_80032AFC(ObjFileHdr *file);
 s32 Player_PlaceAtEntrance_80032BDC(void);
 extern void Mem_Init_8008C0FC(void);
 extern void Mem_SetBumpPtr_8008C138(s32);
-extern s16 Room_Kind_80010CA4(s32 room);
-extern s16 Room_Stage_80010CC0(s32 room);
-extern void Matrix_Identity_8004639C(void *m);
 extern void Vehicle_ClearFlags_8007B018(void);
-extern void Vram_MoveList_80069148(void *);
 extern void Room_SetAreaBoxes_800433A0(s32 *data);
 extern void MessageObj_ClearAll_80071600(void);
-extern void Cutscene_SetRoomData_8009B8A8(void *);
 extern void Vehicle_Init_8009B4AC(void *, s32);
-extern void MessageObj_BindModel_8007169C(void *);
-extern void MessageObj_BindType2Model_800716F4(void *);
-extern void Cutscene_SetRoomData49_8009B8C4(void *);
-extern void Cutscene_SetRoomData50_8009B8D0(void *);
 extern s32 Sound_RoomSwapsBGM_80086FD8(s32, s32);
 extern s32 Sound_OpenBGM_80087460(void);
-extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern s32 Sound_StartRoomLoops_80086618(void);
 extern u8 *Room_BuildHalfMap_80043918(void);
 extern void DebugMenu_Reset_8007D150(void);
@@ -138,22 +134,12 @@ extern s32 Mechanisms_StartRoom_8005B558(void);
 extern void Boss_Init_8005ABB0(void);
 extern void Items_SpawnRoom_80083540(void);
 extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
-extern void Room_BuildFadeTextures_8005E81C(Bytes8 *, s32, u32);
 extern void RCCar_Remove_8009954C(void);
 extern void SetFarColor(u8 arg0, u8 arg1, u8 arg2);
-extern RoomModel *Mem_BumpAlloc_8008C298(s32);
-extern void RoomModel_Bind_80015C54(RoomModel *, void *);
 extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 arg3);
 extern void RotMatrixY(s32, MATRIX *);
 extern void printf(u8 *);
 extern void exit(s32);
-extern void Model_BindWide_80015B50(Player *, void *);
-extern void Model_BindRigid_80015D30(void *, void *);
-extern void TimeNet_InitModel_80099090(void *);
-extern void Model_Bind_80015AE0(void *, void *);
-extern s16 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
-extern void Collision_Set_80071EA4(s32, void *, void *);
-extern s32 Room_GetEntrance_80010C3C(s32 room, s32 idx, EntranceInfo *dst);
 extern void VectorNormalSS(void *, void *);
 extern void Camera_InitRoom_80047774(void);
 
@@ -282,13 +268,13 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
             Room_SetAreaBoxes_800433A0(a);
             break;
         case 48:
-            Cutscene_SetRoomData_8009B8A8(a);
+            Cutscene_SetRoomData_8009B8A8((s32)a);
             break;
         case 49:
-            Cutscene_SetRoomData49_8009B8C4(a);
+            Cutscene_SetRoomData49_8009B8C4((s32)a);
             break;
         case 50:
-            Cutscene_SetRoomData50_8009B8D0(a);
+            Cutscene_SetRoomData50_8009B8D0((s32)a);
             break;
         }
     }
@@ -402,7 +388,8 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
         d = p->fadeR | (p->fadeG << 8);
         d |= p->fadeB << 16;
         d |= p->unk27 << 24;
-        Room_BuildFadeTextures_8005E81C(&buf, 0, d);
+        // Called through a cast where the bytes need it: it passes u32 where the function takes struct RoomColour.
+        ((void (*)(RECT *, s32, u32))Room_BuildFadeTextures_8005E81C)((RECT *)&buf, 0, d);
     }
 
     RCCar_Remove_8009954C();
@@ -445,10 +432,10 @@ s32 Room_SetupModels_8003246C(void) {
     }
 
     // o is never read; the extra temp swaps s0/s1 in the prologue, needed for the byte match
-    D_800B4E24_roomModels = (o = Mem_BumpAlloc_8008C298(D_800EC410_game.modelCount << 5));
+    D_800B4E24_roomModels = (o = (RoomModel *)Mem_BumpAlloc_8008C298(D_800EC410_game.modelCount << 5));
 
     for (i = cnt = 0; i < D_800EC410_game.modelCount; i++) {
-        RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u8 *)D_800EC410_game.modelTable + ((ModelTableEntry *)((u8 *)D_800EC410_game.modelTable + D_800EC410_game.modelPlacements[i].model * 4))->hdrOfs * 4);
+        RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (RoomModelHdr *)((u8 *)D_800EC410_game.modelTable + ((ModelTableEntry *)((u8 *)D_800EC410_game.modelTable + D_800EC410_game.modelPlacements[i].model * 4))->hdrOfs * 4));
         x = D_800B4E24_roomModels[i].posX = D_800EC410_game.modelPlacements[i].x;
         y = D_800B4E24_roomModels[i].posY = D_800EC410_game.modelPlacements[i].y;
         z = D_800B4E24_roomModels[i].posZ = D_800EC410_game.modelPlacements[i].z;
@@ -524,7 +511,7 @@ s32 Player_Init_8003274C(void) {
 
     D_800EC410_game.unk8246 = 6;
     D_800EC2A0_player.animData = D_800EC410_game.playerAnim;
-    Model_BindWide_80015B50(&D_800EC2A0_player, D_800EC410_game.playerModel);
+    Model_BindWide_80015B50((SkinnedModel *)&D_800EC2A0_player, D_800EC410_game.playerModel);
 
     D_800EC2A0_player.dir.pad = 1;
     D_800EC2A0_player.height = 0x100;
@@ -573,22 +560,22 @@ s32 Player_Init_8003274C(void) {
     D_800EC410_game.gadgetModelCount = D_800EC410_game.gadgetModels[0] - 1;
     for (i = 0; i < D_800EC410_game.gadgetModelCount; i++) {
         tbl = D_800EC410_game.gadgetModels;
-        Model_BindRigid_80015D30(&D_800EC120_gadgetModels[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
+        Model_BindRigid_80015D30(&D_800EC120_gadgetModels[i], (RigidModelHdr *)((u8 *)tbl + tbl[i * 2 + 2] * 4));
     }
 
     tbl = D_800EC410_game.gadgetModels;
-    TimeNet_InitModel_80099090((u8 *)tbl + tbl[i * 2 + 2] * 4);
+    TimeNet_InitModel_80099090((s32)((u8 *)tbl + tbl[i * 2 + 2] * 4));
 
     n = D_800EC410_game.itemModelTable[0];
     for (i = 0; i < n; i++) {
         tbl = (u16 *)D_800EC410_game.itemModelTable;
-        Model_BindRigid_80015D30(&D_800F4CF0_itemModels[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
+        Model_BindRigid_80015D30((GadgetModel *)&D_800F4CF0_itemModels[i], (RigidModelHdr *)((u8 *)tbl + tbl[i * 2 + 2] * 4));
     }
 
     n = D_800EC410_game.monkeyAttachModelTable[0];
     for (i = 0; i < n; i++) {
         tbl = (u16 *)D_800EC410_game.monkeyAttachModelTable;
-        Model_BindRigid_80015D30(&D_800F46F0_monkeyAttachModels[i], (u8 *)tbl + tbl[i * 2 + 2] * 4);
+        Model_BindRigid_80015D30((GadgetModel *)&D_800F46F0_monkeyAttachModels[i], (RigidModelHdr *)((u8 *)tbl + tbl[i * 2 + 2] * 4));
     }
 
     return 0;
@@ -618,7 +605,7 @@ void Player_SetIdleAnim_80032AFC(ObjFileHdr *file) {
     temp = (u32 *)file + file->scriptOfs;
     D_800B4E30_idleAnim->script = temp;
     D_800F4EA0_playerAnimSets[10].script = (s32)temp;
-    Model_Bind_80015AE0(D_800B4E30_idleAnim->obj, (u32 *)file + file->modelOfs);
+    Model_Bind_80015AE0((SkinnedModel *)D_800B4E30_idleAnim->obj, (u8 *)((u32 *)file + file->modelOfs));
     D_800B4E30_idleAnim->animData = (u32 *)file + file->animDataOfs;
 }
 
@@ -627,7 +614,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     Vec3s dir;
     s16 temp;
 
-    Room_GetEntrance_80010C3C(D_800EC410_game.room, D_800EC410_game.entrance, &entrance);
+    Room_GetEntrance_80010C3C(D_800EC410_game.room, D_800EC410_game.entrance, (struct RoomEntrance *)&entrance);
     D_800EC410_game.cameraEye.vx = entrance.eyeX;
     D_800EC410_game.cameraEye.vy = entrance.eyeY;
     D_800EC410_game.cameraEye.vz = entrance.eyeZ;
@@ -668,7 +655,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     D_800EC2A0_player.dir.vx = dir.x;
     D_800EC2A0_player.dir.vy = dir.y;
     D_800EC2A0_player.dir.vz = dir.z;
-    Collision_Set_80071EA4(1, &D_800EC2A0_player.posX, &D_800EC2A0_player);
+    Collision_Set_80071EA4(1, (CollisionShape *)&D_800EC2A0_player.posX, (CollisionOwner *)&D_800EC2A0_player);
     Camera_InitRoom_80047774();
     return 0;
 }
@@ -685,14 +672,15 @@ s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance) {
         entrance = 0;
     }
 
-    Room_GetEntrance_80010C3C(room, entrance, &info);
+    Room_GetEntrance_80010C3C(room, entrance, (struct RoomEntrance *)&info);
     x = info.x;
     z = info.z;
     D_800EC2A0_player.posX = x;
     D_800EC2A0_player.rootTrans[0] = x;
     D_800EC2A0_player.posZ = z;
     D_800EC2A0_player.rootTrans[2] = z;
-    temp = Ground_GetHeight_80043420(x, info.y, z);
+    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+    temp = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(x, info.y, z);
     D_800EC2A0_player.posY = temp;
     D_800EC2A0_player.rootTrans[1] = temp;
     D_800EC2A0_player.groundY = temp;

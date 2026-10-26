@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ski.h"
 
 // The height map's side: 256 x 256 cells, so a cell's pointer + HEIGHTMAP_W is the cell one row down.
 #define HEIGHTMAP_W 256

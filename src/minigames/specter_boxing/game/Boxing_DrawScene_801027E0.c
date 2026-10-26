@@ -60,20 +60,14 @@ extern u8 D_8012F174_rotateStickText[];
 extern u8 D_8012C8B4_countDigitGlyphs[];
 extern Tex D_80135EA0_textures[];
 
-extern void Boxing_DrawBoxer_80101620(Boxer *, s16, MATRIX *, s32, u16, u16);
 extern void SetGeomScreen(s32);
 extern void SetGeomOffset(s32, s32);
 extern void SetRotMatrix(void *);
 extern void SetTransMatrix(void *);
-extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
 extern void AddPrim(u32 *, void *);
 extern void MatrixNormal(MATRIX *, MATRIX *);
 extern void MulMatrix(MATRIX *, MATRIX *);
 extern void ApplyMatrixLV(MATRIX *, SVECTOR *, VECTOR *);
-extern void Boxing_DrawConfetti_80104434(MATRIX *, s32);
-extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
-extern void Boxing_DrawSpriteList_80101D1C(s32);
-extern void Boxing_DrawText_80102150(u8 *, u32 *, u8 *, s32, s32, s32);
 
 // model i of the scene's model file: its offset table gives each model's byte offset
 #define MDL(i) ((Mdl *)(D_80135D48_models + ((s32 *)D_80135D48_models)[i]))
@@ -106,7 +100,7 @@ static inline void draw0(Mdl *m, void *mat, s32 ot) {
         *z = 0;
     }
 
-    Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot);
+    Boxing_DrawModelPrims_80100CC0((u8 *)m, (u8 *)buf, (u8 *)0x1F800000, (u32 *)ot);
 }
 
 static inline void drawz(Mdl *m, void *mat, s32 ot, s32 depthBias) {
@@ -140,7 +134,7 @@ static inline void drawz(Mdl *m, void *mat, s32 ot, s32 depthBias) {
         v++;
     }
 
-    Boxing_DrawModelPrims_80100CC0(m, buf, (s16 *)0x1F800000, ot + 0xFFC);
+    Boxing_DrawModelPrims_80100CC0((u8 *)m, (u8 *)buf, (u8 *)0x1F800000, (u32 *)(ot + 0xFFC));
 }
 
 void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
@@ -236,7 +230,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             drawz(MDL(10), &m, D_80135D90_curOt, -8);
         }
 
-        Boxing_DrawConfetti_80104434(&D_801360E0_camMatrix, D_80135D90_curOt + 0xFFC);
+        Boxing_DrawConfetti_80104434(&D_801360E0_camMatrix, (u32 *)(D_80135D90_curOt + 0xFFC));
         drawz(body, &D_801360E0_camMatrix, D_80135D90_curOt, 0xE0);
         drawz(MDL(5), &D_801360E0_camMatrix, D_80135D90_curOt, -0x40);
         return;
@@ -245,13 +239,13 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
     if (D_80135D08_gameFlags & 0x20) {
         if (D_80135D08_gameFlags & 0x800) {
             if ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20) {
-                Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0xD, -0x7F60, 0x70, 0xE);
+                Boxing_DrawSprite_80101F00((u32 *)(D_80135D50_hudOt + 0xD), -0x7F60, 0x70, 0xE);
             }
         } else if ((D_80135D08_gameFlags & 0xD20) == 0x20 && D_80135D2C_downTimer > 0) {
-            Boxing_DrawSpriteList_80101D1C(D_8012C514_downSpriteLists[0]);
+            Boxing_DrawSpriteList_80101D1C((s16 *)D_8012C514_downSpriteLists[0]);
 
             if ((((s16)D_80135D08_gameFlags << 8) & D_80135D0A_playerFlags & 0xC000) && (D_80135D00_frameCount & 0x18)) {
-                Boxing_DrawText_80102150(D_8012F174_rotateStickText, D_80135D50_hudOt + 0xE, D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
+                Boxing_DrawText_80102150((u16 *)D_8012F174_rotateStickText, (s32)(D_80135D50_hudOt + 0xE), (struct Glyph *)D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
             }
         }
 

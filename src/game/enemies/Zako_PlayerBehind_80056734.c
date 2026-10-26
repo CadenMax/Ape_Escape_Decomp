@@ -2,7 +2,6 @@
 #include "player.h"
 #include "zako.h"
 
-extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
 extern s32 Zako_IsInViewCone_800565E4(Zako *, s32, s32, s32, s32);
 
 s32 Zako_PlayerBehind_80056734(Zako *z, s32 fovDeg, s32 minDot, s16 radius) {

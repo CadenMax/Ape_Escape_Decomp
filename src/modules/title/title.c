@@ -17,6 +17,12 @@
 #include "gadget.h"
 #include "roommodel.h"
 #include "zako.h"
+#include "cd.h"
+#include "camera.h"
+#include "matrix.h"
+#include "effect.h"
+#include "sound.h"
+#include "debug.h"
 
 #define PRESSED(m) ((D_800E53E0_pad.changed & D_800E53E0_pad.held) & (m))
 
@@ -136,48 +142,26 @@ extern s32 Game_ResetNewGame_8005CE24(void);
 extern void SetGeomScreen(s32);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DrawSync(s32);
-extern void Load_StartList_80011194(void *);
-extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void VSync(s32);
 extern void Effects_Init_80069560(void);
 extern void Room_ApplyFog_80032418(void);
-extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void DebugText_Reset_8008C470(void);
 extern s32 Sound_FadeOutBGM_800876E4(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern s32 Sound_StopAndUnload_800870A8(s32 mode);
-extern s32 Game_ResetActors_80010B50(s32 room);
 extern s32 Load_StartTable_80011104(s32 kind, s32 n);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
-extern void RoomModel_ProjectTurned_800162B4(u8 *, u8 *);
-extern void RoomModel_Draw_80017F1C(u32 *, u8 *, u8 *, s32);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
-extern void Camera_LookAt_80046690(void *, void *, void *, void *, s32);
-extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
-extern void Model_PoseBones_800157A0(Actor *, s32);
-extern void Model_ProjectVerts_80016A80(Actor *);
-extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
-extern void Model_DrawWithClut_80017DB4(void *, MATRIX *, void *, s32);
-extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void Effect_DrawGlow_8006AC50(SVECTOR *, s32, s32);
 extern void Mem_Init_8008C0FC(void);
-extern void Model_BindWide_80015B50(ObjA *, u32 *);
-extern void Model_Bind_80015AE0(ObjA *, u32 *);
-extern void Model_BindRigid_80015D30(Bytes16 *, u32 *);
-extern void RoomModel_Bind_80015C54(RoomModel *, u32 *);
-extern s32 Sound_PlaySE_800878D0(s32 id);
-extern void Sound_SetStereo_80087D3C(s32);
 extern void DebugText_SetPosThunk_8008CD40(s32, s32);
-extern void DebugText_PrintfForced_8008CCDC(char *, ...);
 extern void Pad_DebugSticks_8005EF58(void);
 extern void Pad_DebugGraph_8005ECCC(void);
 
@@ -223,7 +207,7 @@ s32 Title_Main_80136000(void) {
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
     D_800EC410_game.bufIdx = 0;
-    Load_StartList_80011194(D_80137848_titleLoadList);
+    Load_StartList_80011194((LoadEntry *)D_80137848_titleLoadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
@@ -383,8 +367,8 @@ void Title_DrawBackground_8013654C(void) {
             v->vx = (i - 8) * 0x400;
             v->vy = 0;
             v->vz = D_80137868_groundScroll + (j + 0x38) * 0x400;
-            RoomModel_ProjectTurned_800162B4(D_80137980_groundModel, ((u8 *)&D_800E7DC0_projVerts));
-            RoomModel_Draw_80017F1C(D_800EC410_game.ot + 0x40, ((u8 *)&D_800E7DC0_projVerts), D_80137980_groundModel, 0);
+            RoomModel_ProjectTurned_800162B4((RoomModel *)D_80137980_groundModel, (struct ProjVert *)(((u8 *)&D_800E7DC0_projVerts)));
+            RoomModel_Draw_80017F1C(D_800EC410_game.ot + 0x40, ((u8 *)&D_800E7DC0_projVerts), (RoomModel *)D_80137980_groundModel, 0);
         }
     }
 
@@ -431,21 +415,21 @@ void Title_DrawScene_8013674C(void) {
     D_800EC410_game.cameraEye.vx = rsin(D_800EC410_game.frame << 3) / 5;
     D_800EC410_game.cameraEye.vy = (rsin(D_800EC410_game.frame << 2) >> 2) - 0x500;
     D_800EC410_game.cameraEye.vz = rcos(D_800EC410_game.frame << 3) / 5;
-    Camera_LookAt_80046690(&D_800F4670_cameraEye, &D_800F4678_cameraAt, &D_800E7980_viewMatrix, &D_800EC3F0_cameraRot, 0);
+    Camera_LookAt_80046690((SVECTOR *)&D_800F4670_cameraEye, (SVECTOR *)&D_800F4678_cameraAt, &D_800E7980_viewMatrix, (MATRIX *)&D_800EC3F0_cameraRot, 0);
 
     a->posX = 0;
     a->posY = 0;
     a->posZ = 0x200;
-    Matrix_FromDirXZ_80014824(&a->dir, a->boneMats);
+    Matrix_FromDirXZ_80014824((u16 *)&a->dir, (u16 *)a->boneMats);
     a->animFrame++;
     if ((s16)a->animTable[a->anim].end < a->animFrame) {
         a->animFrame = a->animTable[(s16)a->nextAnim].start;
         a->anim = a->nextAnim;
     }
 
-    Model_PoseBones_800157A0(a, 1);
-    Model_ProjectVerts_80016A80(a);
-    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, a);
+    Model_PoseBones_800157A0((SkinnedModel *)a, 1);
+    Model_ProjectVerts_80016A80((SkinnedModel *)a);
+    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)a);
     Shadow_Draw_8001F624(&a->posX, a->posY, 0x60, 0);
     a++;
 
@@ -457,24 +441,24 @@ void Title_DrawScene_8013674C(void) {
     m.t[1] = 0;
     m.t[2] = 0;
     CompMatrix(&D_800E9D20_boneMats[D_801379C0_attachModels[0].model->bone], &m, &m);
-    Model_ProjectRigid_800161E0(&D_801379C0_attachModels[0], &m, &D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_801379C0_attachModels[0]);
+    Model_ProjectRigid_800161E0(&D_801379C0_attachModels[0], &m, (s32 *)&D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)&D_801379C0_attachModels[0]);
 
     a->posX = 0;
     a->posY = 0;
     a->posZ = -0x200;
-    Matrix_FromDirXZ_80014824(&a->dir, a->boneMats);
+    Matrix_FromDirXZ_80014824((u16 *)&a->dir, (u16 *)a->boneMats);
     a->animFrame++;
     if ((s16)a->animTable[a->anim].end < a->animFrame) {
         a->animFrame = a->animTable[(s16)a->nextAnim].start;
         a->anim = a->nextAnim;
     }
 
-    Model_PoseBones_800157A0(a, 3);
-    Model_ProjectVerts_80016A80(a);
-    Model_DrawWithClut_80017DB4(D_800EC410_game.ot, &D_800E7DC0_projVerts, a, 0x400);
-    Model_ProjectRigid_800161E0(&D_801379C0_attachModels[1], &D_800E9D20_boneMats[D_801379C0_attachModels[1].model->bone], &D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_801379C0_attachModels[1]);
+    Model_PoseBones_800157A0((SkinnedModel *)a, 3);
+    Model_ProjectVerts_80016A80((SkinnedModel *)a);
+    Model_DrawWithClut_80017DB4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)a, 0x400);
+    Model_ProjectRigid_800161E0(&D_801379C0_attachModels[1], &D_800E9D20_boneMats[D_801379C0_attachModels[1].model->bone], (s32 *)&D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)&D_801379C0_attachModels[1]);
     Shadow_Draw_8001F624(&a->posX, a->posY, 0x40, 0);
 
     v.vx = 0;
@@ -502,9 +486,9 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
         o = &((ObjA *)&D_80137870_actors)[i >> 1];
 
         if (i == 0) {
-            Model_BindWide_80015B50(o, (u32 *)h + h->e[0].ofs);
+            Model_BindWide_80015B50((SkinnedModel *)o, (u8 *)((u32 *)h + h->e[0].ofs));
         } else {
-            Model_Bind_80015AE0(o, (u32 *)h + h->e[i].ofs);
+            Model_Bind_80015AE0((SkinnedModel *)o, (u8 *)((u32 *)h + h->e[i].ofs));
         }
 
         p = (u32 *)((&h->e[i])[1].ofs * 4 + (s32)h);
@@ -520,11 +504,11 @@ void Title_LoadModels_80136AC0(Hdr *h0) {
     }
 
     for (i = 4; i < 6; i++) { // groundModel[4..5] (0x10 each) are D_801379C0_attachModels[0..1]
-        Model_BindRigid_80015D30(&((Bytes16 *)&D_80137980_groundModel)[i], (u32 *)h + h->e[i].ofs);
+        Model_BindRigid_80015D30((GadgetModel *)(&((Bytes16 *)&D_80137980_groundModel)[i]), (RigidModelHdr *)((u32 *)h + h->e[i].ofs));
     }
 
     for (i = 6; i < 7; i++) {
-        RoomModel_Bind_80015C54(&D_801378C0[i], (u32 *)h + h->e[i].ofs);
+        RoomModel_Bind_80015C54(&D_801378C0[i], (RoomModelHdr *)((u32 *)h + h->e[i].ofs));
         ((RoomModel *)(((i - 6) << 5) + (u32)&D_801378C0[6]))->rotOrMtx = 0;
     }
 }
@@ -692,7 +676,8 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
         if (PRESSED(0xA000)) {
             Sound_PlaySE_800878D0(1);
             D_800EC410_game.stereo ^= 1;
-            Sound_SetStereo_80087D3C(D_800EC410_game.stereo);
+            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+            ((s32 (*)(s32))Sound_SetStereo_80087D3C)(D_800EC410_game.stereo);
         }
         break;
     case 2:
@@ -716,7 +701,7 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
             if (s >= 11) {
                 Pad_Vibrate_8001418C(1, s * 2, 2);
                 DebugText_SetPosThunk_8008CD40(200, 200);
-                DebugText_PrintfForced_8008CCDC(D_80137778_strVibPow, s * 2);
+                DebugText_PrintfForced_8008CCDC((u8 *)D_80137778_strVibPow, s * 2);
             }
         }
         break;
@@ -729,42 +714,42 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
     }
 
     DebugText_SetPosThunk_8008CD40(100, 0x3C);
-    DebugText_PrintfForced_8008CCDC(D_80137788_strOptionMenu);
+    DebugText_PrintfForced_8008CCDC((u8 *)D_80137788_strOptionMenu);
     DebugText_SetPosThunk_8008CD40(100, 0x5A);
-    DebugText_PrintfForced_8008CCDC(D_801377A0_strActionStick, D_80137834_optionRow == 0 ? 0x3E : 0x20);
+    DebugText_PrintfForced_8008CCDC((u8 *)D_801377A0_strActionStick, D_80137834_optionRow == 0 ? 0x3E : 0x20);
     DebugText_SetPosThunk_8008CD40(0xFA, 0x5A);
-    DebugText_PrintfForced_8008CCDC(D_801377B0_strFmtS, D_800E55A0_padActionStickMode ? D_801377B4_strSubjective : D_801377C0_strObjective);
+    DebugText_PrintfForced_8008CCDC((u8 *)D_801377B0_strFmtS, D_800E55A0_padActionStickMode ? D_801377B4_strSubjective : D_801377C0_strObjective);
     DebugText_SetPosThunk_8008CD40(100, 0x69);
-    DebugText_PrintfForced_8008CCDC(D_801377CC_strStereoType, D_80137834_optionRow == 1 ? 0x3E : 0x20);
+    DebugText_PrintfForced_8008CCDC((u8 *)D_801377CC_strStereoType, D_80137834_optionRow == 1 ? 0x3E : 0x20);
     DebugText_SetPosThunk_8008CD40(0xFA, 0x69);
 
     if (D_800EC410_game.stereo == 0) {
-        DebugText_PrintfForced_8008CCDC(D_801377DC_strOff);
+        DebugText_PrintfForced_8008CCDC((u8 *)D_801377DC_strOff);
     } else {
-        DebugText_PrintfForced_8008CCDC(D_801377E0_strOn);
+        DebugText_PrintfForced_8008CCDC((u8 *)D_801377E0_strOn);
     }
 
     DebugText_SetPosThunk_8008CD40(100, 0x78);
-    DebugText_PrintfForced_8008CCDC(D_801377E4_strVibration, D_80137834_optionRow == 2 ? 0x3E : 0x20);
+    DebugText_PrintfForced_8008CCDC((u8 *)D_801377E4_strVibration, D_80137834_optionRow == 2 ? 0x3E : 0x20);
     DebugText_SetPosThunk_8008CD40(0xFA, 0x78);
 
     if (D_800EC410_game.vibration) {
-        DebugText_PrintfForced_8008CCDC(D_801377E0_strOn);
+        DebugText_PrintfForced_8008CCDC((u8 *)D_801377E0_strOn);
     } else {
-        DebugText_PrintfForced_8008CCDC(D_801377DC_strOff);
+        DebugText_PrintfForced_8008CCDC((u8 *)D_801377DC_strOff);
     }
 
     DebugText_SetPosThunk_8008CD40(100, 0x87);
-    DebugText_PrintfForced_8008CCDC(D_801377F4_strVibrationTest, D_80137834_optionRow == 3 ? 0x3E : 0x20);
+    DebugText_PrintfForced_8008CCDC((u8 *)D_801377F4_strVibrationTest, D_80137834_optionRow == 3 ? 0x3E : 0x20);
     DebugText_SetPosThunk_8008CD40(0xFA, 0x87);
     DebugText_SetPosThunk_8008CD40(100, 0x96);
-    DebugText_PrintfForced_8008CCDC(D_80137808_strRemoteVib, D_80137834_optionRow == 4 ? 0x3E : 0x20);
+    DebugText_PrintfForced_8008CCDC((u8 *)D_80137808_strRemoteVib, D_80137834_optionRow == 4 ? 0x3E : 0x20);
     DebugText_SetPosThunk_8008CD40(0xFA, 0x96);
 
     if (D_800EC410_game.remoteVib) {
-        DebugText_PrintfForced_8008CCDC(D_801377E0_strOn);
+        DebugText_PrintfForced_8008CCDC((u8 *)D_801377E0_strOn);
     } else {
-        DebugText_PrintfForced_8008CCDC(D_801377DC_strOff);
+        DebugText_PrintfForced_8008CCDC((u8 *)D_801377DC_strOff);
     }
 
     Pad_DebugSticks_8005EF58();

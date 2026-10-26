@@ -9,7 +9,6 @@ typedef struct Vec8 {
 } Vec8;
 
 extern void memset(void *, s32, s32);
-extern void Zako_SetMoveDir_80055544(Zako *, s16 *, s32, s16);
 
 void Zako_MoveTowardHome_80055694(Zako *z, s32 speed, s32 flag) {
     Vec8 d;

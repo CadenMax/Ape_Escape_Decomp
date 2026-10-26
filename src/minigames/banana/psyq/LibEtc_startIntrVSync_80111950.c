@@ -1,9 +1,9 @@
 #include "ctx.h"
+#include "mini3_libgpu.h"
 
 extern void (*D_80118B88_vsyncCallbacks[8])(void);
 extern s32 D_80118BA8_vsyncCount;
 extern volatile u32 *D_80118BAC_rcnt1Mode;
-extern void LibEtc_memclr_80111A40(void *, s32);
 extern void InterruptCallback(s32, void (*)(void));
 
 void LibEtc_trapIntrVSync_801119A8(void);
@@ -13,7 +13,7 @@ void LibEtc_setIntrVSync_80111A14(s32, void (*)(void));
 void *LibEtc_startIntrVSync_80111950(void) {
     *D_80118BAC_rcnt1Mode = 0x107;
     D_80118BA8_vsyncCount = 0;
-    LibEtc_memclr_80111A40(D_80118B88_vsyncCallbacks, 8);
+    LibEtc_memclr_80111A40((s32 *)D_80118B88_vsyncCallbacks, 8);
     InterruptCallback(0, LibEtc_trapIntrVSync_801119A8);
     return LibEtc_setIntrVSync_80111A14;
 }

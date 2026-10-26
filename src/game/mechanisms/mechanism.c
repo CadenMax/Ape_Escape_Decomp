@@ -17,6 +17,9 @@
 #include "collision.h"
 #include "camera.h"
 #include "pad.h"
+#include "vehicle.h"
+#include "sound.h"
+#include "matrix.h"
 
 // A Mechanism (include/roomobj.h) as HazardBox_Update reads it: the push mode and the box kept in the entry.
 typedef struct {
@@ -70,23 +73,14 @@ s32 Mechanism_HazardBox_80091E04(s16 dirMode, HazardArea *box, s16 radius);
 s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t);
 s32 Math_PointToLineXZ_800934D8(Vec2s *a, Vec2s *b, s16 ang, s32 *out);
 extern void Vehicle_Place_8009B658(s32, s32, s32, Mechanism *);
-extern void Vehicle_RequestBoard_8009B490(s32);
 extern s32 Stage_IsTimed_80097758(void);
-extern s16 MessageObj_Add_8007174C(s16, Vec3s *, s16);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 extern void MessageObj_Activate_80071814(s32 arg0, s32 arg1);
 extern void Effect_SpawnXYZ_80069944(int a0, s16 a1, s16 a2, s16 a3);
-extern void RoomModel_BindFromTable_80015CE8(RoomModel *rm, s32 idx);
 extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
-extern s32 Ground_GetHeight_80043420(s32 arg0, s32 arg1, s32 arg2);
-extern void Sound_PlaySEAt_80087AF8(s32, Vec3u *);
-extern void Matrix_FromScale_800147F0(void *arg0, void *arg1);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *owner);
 extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
-extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
@@ -183,7 +177,7 @@ s32 MessageObj_Init_80091140(Mechanism *e) {
         pos.y = ent->y;
         pos.z = ent->z;
         // unkA is the message object's type (MessageObj_DrawAll: 0/1 use messageModel, others messageModel2) and unkC its angle; unk14 keeps the index MessageObj_Add returns
-        e->unk14 = MessageObj_Add_8007174C(e->unkA, &pos, e->unkC);
+        e->unk14 = MessageObj_Add_8007174C(e->unkA, (SVECTOR *)&pos, e->unkC);
         e->unk6 = 0;
 
         if (((D_800EC410_game.room - 0x5C) < 7U) || (e->unk8 == 0)) {
@@ -338,6 +332,7 @@ s32 Mechanism_FallToGround_80091678(RoomObj *obj, Mechanism *entry) {
     s32 model;
 
     D_800EC410_game.floorIgnoreObj = entry->roomObj;
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     groundY = Ground_GetHeight_80043420(obj->x, obj->y + entry->unk16 + 8, obj->z);
     if (groundY < obj->y + entry->unk16 + 8) {
         entry->unk16 = 0;
@@ -554,7 +549,7 @@ s32 GrowBox_Apply_80091BD0(RoomObj *obj, Mechanism *e) {
     }
 
     if (obj->model >= 0) {
-        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
+        Matrix_FromScale_800147F0((unsigned short *)&scale, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
     }
 
     return 0;
@@ -1003,6 +998,7 @@ s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t) {
     if ((D_800EC2A0_player.posX - t->x >= 0 ? D_800EC2A0_player.posX - t->x : t->x - D_800EC2A0_player.posX) < t->sizeX &&
         (D_800EC2A0_player.posZ - t->z >= 0 ? D_800EC2A0_player.posZ - t->z : t->z - D_800EC2A0_player.posZ) < t->sizeZ) {
         c2 = &D_800EC2A0_player;
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         v = Ground_GetHeight_80043420(c2->posX, c2->posY + c2->moveY, c2->posZ);
         if (v < c2->posY + c2->moveY) {
             c2->posY = v;

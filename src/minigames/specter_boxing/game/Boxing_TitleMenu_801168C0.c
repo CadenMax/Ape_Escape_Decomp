@@ -6,7 +6,6 @@ extern s32 D_80135D04_options;
 extern s16 D_80135D00_frameCount;
 extern MenuTxt D_8012F094_pressStartText;
 extern void Boxing_ApplySoundMode_8011218C(void);
-extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
 
 s16 Boxing_TitleMenu_801168C0(s16 arg) {
     u16 *tbl;
@@ -35,7 +34,7 @@ s16 Boxing_TitleMenu_801168C0(s16 arg) {
         }
     } else {
         if (D_80135D00_frameCount & 0x10) {
-            Boxing_PrintText_80104BA4((s32)&D_8012F094_pressStartText);
+            Boxing_PrintText_80104BA4(&D_8012F094_pressStartText);
         }
 
         if (D_80135D8C_padPressed & 0x860) {
@@ -45,7 +44,7 @@ s16 Boxing_TitleMenu_801168C0(s16 arg) {
             Boxing_PlaySE_80112038(3);
         }
 
-        Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0xE, 8, 0xA0, 0x1A);
+        Boxing_DrawSprite_80101F00((u32 *)(D_80135D50_hudOt + 0xE), 8, 0xA0, 0x1A);
     }
 
     return arg;

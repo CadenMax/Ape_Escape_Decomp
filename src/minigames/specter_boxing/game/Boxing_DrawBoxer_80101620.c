@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "gte_extra.h"
+#include "boxing.h"
 
 // gte_rtps_zst (include/gte_extra.h): rtps, then the previous vertex's SZ3 (+ bias)
 // stored as a u16 if it is in 0..0xFFB, else 0 (the large case loads 0x0FFC0000, low half 0) -- hand-written with $t4/$t5 scratch
@@ -49,7 +50,6 @@ extern void MulMatrix(MATRIX *, void *);
 extern void ApplyMatrixLV(MATRIX *, SVECTOR *, VECTOR *);
 extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
 extern void AddPrim(s32, void *);
-extern void Boxing_DrawModelPrims_80100CC0(Mdl *, s32 *, s16 *, s32);
 
 void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4, u16 useAltHead) {
     s32 buf[0x200];
@@ -136,7 +136,7 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 arg4
         }
     }
 
-    Boxing_DrawModelPrims_80100CC0(mdl, buf, (s16 *)0x1F800000, otz + 0xFFC);
+    Boxing_DrawModelPrims_80100CC0((u8 *)mdl, (u8 *)buf, (u8 *)0x1F800000, (u32 *)(otz + 0xFFC));
 
     if (o->id < 0x14 && (o->downTimer != 0 || o->health < 0x1800)) {
         c = ((s16)D_8012E354_sinTable[(o->phase >> 2) & 0x3FF] >> 4) + 0x40;

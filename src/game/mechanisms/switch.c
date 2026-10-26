@@ -26,9 +26,7 @@ int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
 s32 CaughtTrigger_Update_80090E74(Mechanism *trig);
 s32 Mechanism_SwapModel_80090F34(s16 model, s16 mesh, s16 arg2, s16 arg3);
 extern s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode);
-extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void func_801414A0(Mechanism *);
-extern void RoomModel_BindFromTable_80015CE8(RoomModel *rm, s32 idx);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern s32 Monkey_RoomCaughtCheck_80097534(s32 *);
 extern s32 Stage_CountCaughtMonkeys_800975E4(void);
@@ -108,7 +106,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         // both branches share the model-swap call at the end of the switch; calling it here
         // instead duplicates the code, so the gotos are needed for the byte match
         if ((u32)(((u16)s->unk8) - 0x2E) < 4) {
-            Sound_PlaySEAt_80087AF8(0x75, e);
+            Sound_PlaySEAt_80087AF8(0x75, (Vec3u *)e);
 
             if (s->state == 2) {
                 y = 0;
@@ -144,7 +142,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         break;
     case 22:
         if (D_800EC410_game.stage == 6 || D_800EC410_game.room == 0x65) {
-            Sound_PlaySEAt_80087AF8(0xB0, e);
+            Sound_PlaySEAt_80087AF8(0xB0, (Vec3u *)e);
         }
     case 6:
         s->state = 1;
@@ -197,7 +195,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         }
 
         if (D_800EC410_game.room == 0x15) {
-            Sound_PlaySEAt_80087AF8(0x9B, e);
+            Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *)e);
         }
         break;
     case 36:
@@ -395,7 +393,7 @@ s32 FloorSwitch_Update_80090740(Mechanism *e) {
         if (Mechanism_BoxOccupied_80090834(1, obj) != 0) {
             Mechanism_Trigger_8008FD10(e->unkC, e);
             e->state = 1;
-            Sound_PlaySEAt_80087AF8(0x75, obj);
+            Sound_PlaySEAt_80087AF8(0x75, (Vec3u *)obj);
             Mechanism_SwapModel_80090F34(obj->model, e->unk10, e->unkE, e->unk10);
         }
         break;

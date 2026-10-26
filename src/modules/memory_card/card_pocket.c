@@ -138,11 +138,9 @@ extern AnimEntry D_8013F58C_iconAnims[];
 extern void ResetGraph(int);
 extern s32 CardMenu_PocketRunMenu_8013F660(void);
 extern s32 Save_TotalMonkeysCaught_80096390(u8 *counts);
-extern void CardMenu_ThreadStart_80141A40(void *);
 extern s32 CardMenu_UpdateFade_8013A64C(void);
 extern s32 CardMenu_DrawStateMessages_8014019C(void);
 extern s32 CardMenu_YesNoInput_80139F20(void);
-extern void CardMenu_DrawMainWindow_80139A54(s32);
 extern s32 CardMenu_DrawBackground_80139A80(void);
 extern void DrawSync(s32);
 extern s32 VSync(s32);
@@ -280,7 +278,7 @@ s32 CardMenu_PocketRunDownload_8013C974(void) {
 
     D_800EC410_game.bufIdx = 0;
     CardMenu_PocketStartCheck_8013D1BC();
-    CardMenu_ThreadStart_80141A40(CardMenu_PocketDownloadThread_8013D6A8);
+    CardMenu_ThreadStart_80141A40((s32)CardMenu_PocketDownloadThread_8013D6A8);
     D_8013AF8E_fadeState = 0;
     D_8013AF90_fadeLevel = 0x1E;
 
@@ -341,7 +339,7 @@ s32 CardMenu_PocketRunTransfer_8013CB50(void) {
 
     D_800EC410_game.bufIdx = 0;
     CardMenu_PocketStartCheck_8013D1BC();
-    CardMenu_ThreadStart_80141A40(CardMenu_PocketTransferThread_8013D784);
+    CardMenu_ThreadStart_80141A40((s32)CardMenu_PocketTransferThread_8013D784);
     D_8013AF90_fadeLevel = 0x1E;
     D_8013AF8E_fadeState = 0;
     D_8013F2B8_transferRow = 0;

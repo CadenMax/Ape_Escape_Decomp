@@ -63,11 +63,7 @@ extern Monkey D_800E55C0_monkeys[8];
 extern void *D_800EC414_gamePrim;
 
 extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, void *, void *);
-extern void Camera_GetAimPoint_8004B914(CameraActor *, s32, SVECTOR *);
-extern void Camera_EaseAt_80047578(CameraActor *, s32, s32, s32);
 extern void VectorNormalSS(u16 *, u16 *);
-extern void Camera_EaseEye_80047484(CameraActor *, s32, s32, s32);
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -158,7 +154,7 @@ s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx) {
                     e->radius = 0x200;
                     e->attack = 0;
                     e->flags = 0;
-                    Collision_Set_80071EA4(kind, e, &D_800EC2A0_player);
+                    Collision_Set_80071EA4(kind, e, (CollisionOwner *)&D_800EC2A0_player);
                 }
             }
         }
@@ -172,7 +168,7 @@ s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx) {
             e->radius = 0x200;
             e->attack = 0;
             e->flags = 0;
-            Collision_Set_80071EA4(kind, e, &D_800EC2A0_player);
+            Collision_Set_80071EA4(kind, e, (CollisionOwner *)&D_800EC2A0_player);
         }
     }
 

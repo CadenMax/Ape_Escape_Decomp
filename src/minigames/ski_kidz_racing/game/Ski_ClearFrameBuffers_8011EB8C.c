@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "ski.h"
 
 extern void ClearImage(RECT *rect, s32 r, s32 g, s32 b);
 

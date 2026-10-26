@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "ski.h"
 
-typedef struct {
+typedef struct PGT4 {
     u32 tag;
     u8 r0, g0, b0, code;
     s32 xy0;

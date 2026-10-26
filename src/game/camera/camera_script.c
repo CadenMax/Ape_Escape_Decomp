@@ -13,6 +13,7 @@
 #include "libgpu.h"                     // setaddr / getaddr / addPrim / setlen / getTPage: Sony's P_TAG macros
 #include "sound.h"
 #include "pad.h"
+#include "effect.h"
 
 // Game.cameraEye as Camera_GetEye_800470EC copies it: two words.
 typedef struct EyeWords {
@@ -32,9 +33,7 @@ extern GameHi D_800F4410_gameHi;
 extern Vec3s D_800F4670_cameraEye;
 extern char D_800A4DE4_strCameraScriptError[];
 
-extern void Effect_Spawn_80069918(s32 arg0, Vec3s *arg1);
 extern void Camera_GetEye_800470EC(EyeWords *);
-extern s32 Camera_Create_80047204(s32, EyeWords *);
 extern void Camera_SetCurrent_80046DCC(s32);
 extern void Camera_EndRadarView_80048768(void);
 extern void memset(void *, s32, s32);
@@ -45,8 +44,6 @@ extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Math_AngleXZ_80046360(s32, s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern void Camera_ResetFollowToEye_80049534(void);
-extern void Camera_CallMotionHook_8004D8A0(CameraActor *, s32);
 
 s32 Camera_StartScript_8004BB88(s32 id, s32 keepCur, s32 fromData);
 
@@ -135,7 +132,7 @@ s32 Camera_StartScript_8004BB88(s32 id, s32 keepCur, s32 fromData) {
     s32 idx;
 
     Camera_GetEye_800470EC(&eye);
-    idx = Camera_Create_80047204(4, &eye);
+    idx = Camera_Create_80047204(4, (SVECTOR *)&eye);
     Camera_SetScript_8004BAF8(idx, id, 0, fromData);
 
     if (keepCur == 0) {
@@ -648,7 +645,7 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
     }
 
     if (o->motionHook != 0) {
-        Camera_CallMotionHook_8004D8A0(o, o->motionHook);
+        Camera_CallMotionHook_8004D8A0((s32)o, o->motionHook);
         return;
     }
 

@@ -15,6 +15,9 @@
 #include "game.h"
 #include "pad.h"
 #include "libgpu.h"
+#include "debug.h"
+#include "cd.h"
+#include "sound.h"
 
 // The debug print state D_800DF898_debugText.
 typedef struct {
@@ -164,11 +167,8 @@ extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
 extern void Cd_Sync_8001256C(s32);
 extern void func_80136074(s32);
 extern void GalaxyMonkey_Main_80137694(void);
-extern void Game_ResetActors_80010B50(u16, u16);
 extern s32 Load_StartTable_80011104(s32 kind, s32 n);
-extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
-extern s32 Sound_PlaySE_800878D0(s32 id);
 
 // ---- Debug print ---------------------------------------------------------
 
@@ -662,7 +662,8 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
             // do/while(0): keeps the gameMode store after the room store (sched1 barrier); needed for the byte match
             do { D_800EC410_game.gameMode = 0x24; } while (0);
             D_800EC410_game.demoIdx = v;
-            Game_ResetActors_80010B50(a, v); }
+            // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 1; it passes u16 where the function takes s32.
+            ((s32 (*)(u16, u16))Game_ResetActors_80010B50)(a, v); }
             Load_StartTable_80011104(1, D_800EC410_game.room);
 
             for (;;) {

@@ -2,9 +2,6 @@
 #include "mini3_libcd.h"
 
 extern volatile CdReadState D_80117A2C_cdReadState;
-extern s32 CdSyncCallback_8010DFB4(s32);
-extern s32 CdReadyCallback_8010DFC8(s32);
-extern s32 CdDataCallback_8010E3F8(s32);
 extern s32 VSync(s32);
 extern u8 CdStatus_8010DE30(void);
 // Called through a cast where the bytes need it: calls that pass a pointer as an integer (or the reverse).
@@ -35,7 +32,8 @@ s32 CdRead_80110D90(s32 sectors, s32 buf, s32 mode) {
     p->oldReadyCb = CdReadyCallback_8010DFC8(0);
 
     if (p->readMode & 1) {
-        p->oldDataCb = CdDataCallback_8010E3F8(0);
+        // Called through a cast where the bytes need it: it reads an s32 return value.
+        p->oldDataCb = ((s32 (*)(s32))CdDataCallback_8010E3F8)(0);
     }
 
     p->startTime = VSync(-1);

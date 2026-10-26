@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
 extern Boxer D_80146380_boxers[];
 extern Boxer D_80146BA8_boxer2;
@@ -24,16 +25,10 @@ extern void Boxing_UpdateBoxer_80108468(Boxer *);
 extern s32 Boxing_Length3_801109D0(s32, s32, s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void Boxing_SetVibSmallTimer_80117FB8(s32, s32);
-extern void Boxing_SetVibLargeTimer_80117FD0(s32, s32);
-extern void Boxing_SpawnLightImpactParticles_8010C554(s16, s16, s16, SVECTOR *);
 extern void Boxing_SpawnHitSparks_8010C88C(s16, s16, s16, s16, SVECTOR *);
-extern s16 Boxing_Rand_80111D38(void);
 extern s16 Boxing_PlaySEPan_801120A0(s16, s16, s16, s16);
 extern s32 Boxing_Hypot_80111B30(s32, s32);
 extern SVECTOR *Boxing_ApplyHeadHit_80108280(Boxer *, MATRIX *, SVECTOR *, s16);
-extern void Boxing_CountTrainingHit_80110650(s32);
-extern s32 Boxing_Atan2_80110B90(s32, s32);
 
 #define abs(x) ((x) < 0 ? -(x) : (x))
 
@@ -366,7 +361,8 @@ void Boxing_UpdateBoxers_80108668(void) {
                         }
 
                         if (D_80135D08_gameFlags & 0x10) {
-                            Boxing_CountTrainingHit_80110650(g);
+                            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                            ((void (*)(s32))Boxing_CountTrainingHit_80110650)(g);
                         }
 
                         q->hitsTaken++;
@@ -436,7 +432,8 @@ void Boxing_UpdateBoxers_80108668(void) {
                             }
 
                             q->fallVelY = -(c * 1800) / 256;
-                            m = Boxing_Atan2_80110B90(s->vx, (s16)abs(s->vz));
+                            // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the s16 return value as s32.
+                            m = ((s32 (*)(s32, s32))Boxing_Atan2_80110B90)(s->vx, (s16)abs(s->vz));
                             q->fallAngle = m;
 
                             if (m & 0x800) {
@@ -491,9 +488,12 @@ void Boxing_UpdateBoxers_80108668(void) {
                             }
                         }
 
-                        Boxing_SetVibSmallTimer_80117FB8(p->padPort, h / 64 + 4);
-                        Boxing_SetVibSmallTimer_80117FB8(q->padPort, h / 32 + 4);
-                        Boxing_SetVibLargeTimer_80117FD0(q->padPort, h / 32 + 8);
+                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32))Boxing_SetVibSmallTimer_80117FB8)(p->padPort, h / 64 + 4);
+                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32))Boxing_SetVibSmallTimer_80117FB8)(q->padPort, h / 32 + 4);
+                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32))Boxing_SetVibLargeTimer_80117FD0)(q->padPort, h / 32 + 8);
                         n = (u8)(g >> 4);
                         if (n < 4) {
                             Boxing_SpawnLightImpactParticles_8010C554((q->head[0].vx + sg[0].vx) / 2, (q->head[0].vy + sg[0].vy) / 2, (q->head[0].vz + sg[0].vz) / 2, &u);

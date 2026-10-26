@@ -196,4 +196,40 @@ typedef struct MessageObjs {
     u8 unk14B;              // 0x14B
 } MessageObjs;
 
+// defined elsewhere; declared here for the prototypes below
+struct HazardArea;
+struct ModelSection;
+
+extern void Obj_PlaySE_80055424(void *object, s32 se);
+
+// src/game/mechanisms/mechanism.c
+extern s32 Mechanism_FallToGround_80091678(RoomObj *obj, Mechanism *entry);
+extern s32 Mechanism_HazardBox_80091E04(s16 dirMode, struct HazardArea *box, s16 radius);
+extern s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t);
+extern s32 Math_PointToLineXZ_800934D8(Vec2s *a, Vec2s *b, s16 ang, s32 *out);
+
+// src/game/mechanisms/mechanism_save.c
+extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
+extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
+extern s16 Mechanism_GetState_8005BB7C(s32 idx);
+
+// src/game/mechanisms/message_obj.c
+extern void MessageObj_BindModel_8007169C(struct ModelSection *sec);
+extern void MessageObj_BindType2Model_800716F4(struct ModelSection *sec);
+extern s32 MessageObj_Add_8007174C(s32 type, SVECTOR *pos, s32 angle);
+
+// src/game/mechanisms/step_platform.c
+extern s32 Mechanism_CarryLinked_80094C4C(s16 idx, Vec3s *pos, Vec3s *prevPos);
+
+// src/game/mechanisms/switch.c
+extern s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other);
+
+// src/game/objects/target.c
+extern s32 Target_Add_8007CDE8(void *target);
+extern void Target_Remove_8007CE24(void *target);
+extern SVECTOR *Target_FindAlongDir_8007CE5C(VECTOR *pos, SVECTOR *ref, s32 limit);
+
+// src/game/rooms/room_obj.c
+extern s16 RoomObj_AreaMask_80088ACC(RoomObj *obj);
+
 #endif

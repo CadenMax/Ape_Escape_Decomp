@@ -1,8 +1,8 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "banana.h"
+#include "mini3_libgpu.h"
 
-extern s32 ClearImage_801089F0(RECT *rect, u8 r, u8 g, u8 b);
 extern void DrawSync_8010886C(s32);
 
 void Banana_DispSetBgColor_801012B0(BananaDisp *o, s32 r, s32 g, s32 b) {

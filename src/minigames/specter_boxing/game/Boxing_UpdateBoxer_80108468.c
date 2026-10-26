@@ -1,9 +1,9 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
 extern u16 D_80135D08_gameFlags;
 extern s16 D_80135D2C_downTimer;
-extern void Boxing_UpdateTrainingTarget_8010806C(void);
 extern void Boxing_UpdateBoxerControl_801067FC(Boxer *);
 extern void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 a4, s32 a5);
 extern void Boxing_UpdateBodyPoints_8010B960(Boxer *);
@@ -17,7 +17,8 @@ void Boxing_UpdateBoxer_80108468(Boxer *o) {
     s16 s;
 
     if (o->id >= 0x14) {
-        Boxing_UpdateTrainingTarget_8010806C(); // no argument: a0 still holds o
+        // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
+        ((void (*)(void))Boxing_UpdateTrainingTarget_8010806C)(); // no argument: a0 still holds o
     } else {
         Boxing_UpdateBoxerControl_801067FC(o);
     }

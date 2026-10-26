@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "banana.h"
 
-extern void Banana_DispAddPrim_8010141C(BananaDisp *, void *, s32);
-
 void Banana_CaptionDraw_80106CC8(BananaCaption *self, BananaDisp *disp) {
     s32 i;
     s32 j;

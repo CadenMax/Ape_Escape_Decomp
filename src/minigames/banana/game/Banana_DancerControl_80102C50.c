@@ -16,7 +16,6 @@ extern void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 
 extern s32 Banana_DancerLiftFoot_8010415C(BananaDancer *o, s32 i, u8 *out);
 extern void Banana_DancerBounce_80103E5C(BananaDancer *);
 extern u8 Banana_DancerJump_80103F58(BananaDancer *o, u8 flag, u8 *pkt);
-extern void Banana_PadSetMotor_80101844(BananaPad *, s32, s32, u8, s32, s32);
 
 void Banana_DancerControl_80102C50(BananaDancer *o, BananaPad *pad) {
     u8 buf[4];

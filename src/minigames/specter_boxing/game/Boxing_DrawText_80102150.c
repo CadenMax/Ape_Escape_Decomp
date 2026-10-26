@@ -2,7 +2,7 @@
 #include "libgpu.h"
 #include "mini2_sprt.h"
 
-typedef struct {
+typedef struct Glyph {
     u8 x;                               // s8 x offset from the pen
     u8 y;                               // s8 y offset
     u16 uv;                             // u | v << 8 added to the font uv

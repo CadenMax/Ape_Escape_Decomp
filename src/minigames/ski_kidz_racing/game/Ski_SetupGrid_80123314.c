@@ -1,10 +1,10 @@
 #include "ctx.h"
+#include "ski.h"
 
 extern u16 D_801403F8_raceFlags;
 extern s16 D_8014050A_countdown;
 extern s16 D_80179D58_gridOrder[];
 extern s16 D_80179D38_rankOrder[];
-extern s16 Ski_Rand_8011EF80(void);
 
 void Ski_SetupGrid_80123314(void) {
     s16 i;

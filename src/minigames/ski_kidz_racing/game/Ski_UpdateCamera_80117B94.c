@@ -30,8 +30,6 @@ extern s16 D_8013906C_sinTable[];
 extern VECTOR D_80173DA0_crossVec;
 extern VECTOR D_80173DB0_crossNormal;
 
-extern s32 Ski_GetTerrainHeight_80117324(s16 px, s16 pz);
-extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 extern void VectorNormal(VECTOR *, VECTOR *);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);

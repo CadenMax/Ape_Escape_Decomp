@@ -20,6 +20,12 @@
 #include "collision.h"
 #include "roommodel.h"
 #include "gpuwords.h"
+#include "gadget.h"
+#include "matrix.h"
+#include "camera.h"
+#include "sound.h"
+#include "effect.h"
+#include "pad.h"
 
 #define ADDP(q) (((OtTag *)(q))->addr = ot[1].addr, ot[1].addr = (u32)(q))
 
@@ -193,36 +199,15 @@ extern u8 *D_800EC414_gamePrim;
 extern Room53BossPart D_801407F0_bossPart7[];
 extern u8 D_80140458_dormantScale[];
 
-extern void Items_Drop_80083B78(s32, s32, s32, s32);
-extern void Model_BindAuto_80015BC0(Room53BossPart *, void *);
-extern void Collision_Set_80071EA4(s32, s32 *, Room53BossPart *);
-extern void Model_EmitPrims_800180D8(s32 *, PrimHead *, s32 *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
-extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, void *);
-extern void Model_PoseBones_800157A0(Room53BossPart *, s32);
-extern void Model_ProjectVerts_80016A80(Room53BossPart *);
 extern s32 SquareRoot0(s32);
-extern void Camera_EaseAt_80047578(Room53BossCameraHookActor *, s32, s32, s32);
-extern void Camera_EaseEye_80047484(Room53BossCameraHookActor *, s32, s32, s32);
 extern CollisionShape *Collision_AllocShape_80072280(void);
-// Called through a cast where the bytes need it: calls that pass 4 arguments.
-extern s32 Sound_PlaySE_800878D0(s32 id);
-extern void Camera_Shake_80048A20(s32);
-extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
-extern void Effect_DrawRing_8006FA70(Room53BossShockwave *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 color);
-extern void Effect_SpawnRings_800702E4(void *, void *, s32, s32, void *);
-// Called through a cast where the bytes need it: calls that pass 4 arguments.
-extern void Effect_Spawn_80069918(s32, void *);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Shadow_Draw_8001F624(Vec3i *, s32, s32, s32);
-extern void Effect_DrawStrip_8006F430(void *, s32, void *, s32);
-extern CollisionShape *Collision_GetShape_800721D0(s32);
 extern s32 Collision_GetType_80072214(s32);
 
 void SpecterLand_Room53Boss_ResetShockwave_8013D804(void);
@@ -280,7 +265,7 @@ void SpecterLand_Room53Boss_DropItem_8013D078(s32 pos) {
         }
     }
 
-    Items_Drop_80083B78(item, pos, 3, 0);
+    Items_Drop_80083B78(item, (void *)pos, 3, 0);
 }
 
 // ---- Init, models and the camera ------------------------------------------
@@ -300,7 +285,7 @@ void SpecterLand_Room53Boss_BindPartModel_8013D10C(s32 idx, Room53BossPart *mdl,
     q = p->ranges;
     *outAnim = q;
     mdl->animData = q + p->count;
-    Model_BindAuto_80015BC0(mdl, D_80140870_partModels[idx]);
+    Model_BindAuto_80015BC0((SkinnedModel *)mdl, D_80140870_partModels[idx]);
 }
 
 // Room 0x53 (AMUSEF6) boss. The boss starts dormant (D_801408C0_bossCtl.dormant = 1) with 6 hits (hp); Mechanism_BossTriggerUpdate wakes it through SpecterLand_Room53Boss_Activate.
@@ -327,7 +312,7 @@ void SpecterLand_Room53Boss_Init_8013D1AC(void) {
         a->dir.vz = -0x1000;
 
         if (e[i].type == 0xD4) {
-            Collision_Set_80071EA4(5, &a->posX, a);
+            Collision_Set_80071EA4(5, (CollisionShape *)&a->posX, (CollisionOwner *)a);
             a->hitWord = 0;
             a->collFlags = -0x4000;
             a->radius = 0x230;
@@ -385,7 +370,8 @@ void SpecterLand_Room53Boss_EmitModelTinted_8013D324(s32 *ot, s32 *verts, BoundM
     sp->emitFlags = 6;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
-    Model_EmitPrims_800180D8(ot, temp, verts);
+    // Called through a cast where the bytes need it: it passes s32 * where the function takes void *; it passes PrimHead * where the function takes ModelPrims; it passes s32 * where the function takes void *.
+    ((void (*)(s32 *, PrimHead *, s32 *))Model_EmitPrims_800180D8)(ot, temp, verts);
 }
 
 s32 SpecterLand_Room53Boss_DrawPart_8013D43C(Room53BossPart *part, void *scale, s32 tint) {
@@ -412,8 +398,8 @@ s32 SpecterLand_Room53Boss_DrawPart_8013D43C(Room53BossPart *part, void *scale, 
 
     Matrix_FromDir_8001486C(&part->dir, part->boneMats);
     ScaleMatrix(part->boneMats, scale);
-    Model_PoseBones_800157A0(part, 3);
-    Model_ProjectVerts_80016A80(part);
+    Model_PoseBones_800157A0((SkinnedModel *)part, 3);
+    Model_ProjectVerts_80016A80((SkinnedModel *)part);
     SpecterLand_Room53Boss_EmitModelTinted_8013D324((s32 *)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot), (s32 *)&D_800E7DC0_projVerts, (BoundModel *)part, tint);
     return 0;
 }
@@ -454,8 +440,8 @@ s32 SpecterLand_Room53Boss_CameraHook_8013D57C(Room53BossCameraHookActor *cam) {
 
     p[0].vz = obj->posZ;
 
-    Camera_EaseAt_80047578(cam, 0x10, 0x10, 0x10);
-    Camera_EaseEye_80047484(cam, 8, 0x10, 8);
+    Camera_EaseAt_80047578((CameraActor *)cam, 0x10, 0x10, 0x10);
+    Camera_EaseEye_80047484((CameraActor *)cam, 8, 0x10, 8);
     D_801408C0_bossCtl.eyeOfs = cam->eyeY + 0x3690;
     return 1;
 }
@@ -481,7 +467,7 @@ void SpecterLand_Room53Boss_AddHitSphere_8013D708(Thing *part, s32 owner, s16 ra
         part->obj->radius = radius;
         part->obj->attack = 1;
         part->obj->flags = 0x200;
-        Collision_Set_80071EA4(7, (s32 *)part->obj, (Room53BossPart *)owner);
+        Collision_Set_80071EA4(7, part->obj, (CollisionOwner *)owner);
     }
 }
 
@@ -544,7 +530,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
                 v.vx = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 4;
                 v.vy = -0x3800;
                 v.vz = 0x10B8;
-                Effect_SpawnFrom_8006974C(j / 2 + 0xC9, &v, D_80140394_effectScripts, 0);
+                Effect_SpawnFrom_8006974C(j / 2 + 0xC9, (Vec3s *)&v, D_80140394_effectScripts, 0);
             }
 
             Camera_Shake_80048A20(0);
@@ -572,18 +558,18 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
                 ((CollisionShape *)b->shape)->height = abs(d);  // the ring half width (|r1 - r2|)
                 ((CollisionShape *)b->shape)->attack = 0x201;
                 ((CollisionShape *)b->shape)->flags = 0x200;
-                Collision_Set_80071EA4(0x10, (s32 *)(b->shape), 0);
+                Collision_Set_80071EA4(0x10, (CollisionShape *)b->shape, 0);
             }
         }
 
-        Effect_DrawRing_8006FA70(p);
+        Effect_DrawRing_8006FA70((RingEffect *)p);
         sw = p->r1;
         sh = p->r2;
         sc = p->color;
         p->r1 += (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
         p->color = (p->color & 0xFEFEFE) >> 1;
         p->r2 += (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2 - 0x100;
-        Effect_DrawRing_8006FA70(p);
+        Effect_DrawRing_8006FA70((RingEffect *)p);
         p->r1 = sw;
         p->r2 = sh;
         p->color = sc;
@@ -593,7 +579,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
             v.vx = (rcos(ang) * p->r1) >> 12;
             v.vy = -0x3680;
             v.vz = ((rsin(ang) * p->r1) >> 12) + 0x12B8;
-            Effect_SpawnFrom_8006974C(i / 4 + 0xC9, &v, D_80140394_effectScripts, 0);
+            Effect_SpawnFrom_8006974C(i / 4 + 0xC9, (Vec3s *)&v, D_80140394_effectScripts, 0);
         }
 
         if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F) == 0) {
@@ -680,12 +666,12 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
                 q->vz = -((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) / 4;
                 q->state = 2;
                 q->count = 0;
-                Effect_SpawnRings_800702E4(&q->trail[0], D_801403A0_missileTrailRing, 1, 0, &q->vx);
+                Effect_SpawnRings_800702E4(&q->trail[0], (RingEffect *)D_801403A0_missileTrailRing, 1, 0, (SVECTOR *)&q->vx);
                 Camera_Shake_80048A20(0);
                 Effect_Spawn_80069918(4, &q->trail[0]);
 
                 for (k = 0; k < 5; k++) {
-                    Effect_SpawnFrom_8006974C(0xC8, &q->trail[0], D_80140394_effectScripts, 0);
+                    Effect_SpawnFrom_8006974C(0xC8, (Vec3s *)&q->trail[0], D_80140394_effectScripts, 0);
                 }
 
                 Sound_PlaySE_800878D0(0x8F);
@@ -709,7 +695,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
                 q->state = 3;
                 q->timer = q->count;
                 Effect_Spawn_80069918(0x113, &q->trail[0]);
-                Effect_SpawnRings_800702E4(&q->trail[0], D_801403A0_missileTrailRing, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&q->trail[0], (RingEffect *)D_801403A0_missileTrailRing, 1, 0, 0);
             } else {
                 SpecterLand_Room53Boss_AddHitSphere_8013D708((Thing *)q, (s32)D_80140470_bossParts, 0x80);
             }
@@ -735,7 +721,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
             v.y = q->trail[0].vy;
             v.z = q->trail[0].vz;
             v2 = v;
-            Shadow_Draw_8001F624(&v2, -0x3610, 0x40, 0);
+            Shadow_Draw_8001F624((s32 *)&v2, -0x3610, 0x40, 0);
             break;
         case 3:
             if (--q->timer == 0) {
@@ -751,7 +737,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
 
     for (i = 3, q = D_80140948_missiles; i >= 0; i--, q++) {
         if (q->state != 0) {
-            Effect_DrawStrip_8006F430(&q->trail[0], 7, D_80140448_missileTrailTexture, q->size);
+            Effect_DrawStrip_8006F430(&q->trail[0], 7, (struct TexInfo *)D_80140448_missileTrailTexture, q->size);
         }
     }
 }
@@ -854,7 +840,7 @@ void SpecterLand_Room53Boss_DrawZaps_8013E650(void) {
                 }
             }
 
-            Effect_DrawStrip_8006F430(buf, e->count, D_800B1C70_boltStripTex, 8);
+            Effect_DrawStrip_8006F430(buf, e->count, (struct TexInfo *)D_800B1C70_boltStripTex, 8);
             e->count = e->count - 1;
         }
     }
@@ -893,6 +879,7 @@ void SpecterLand_Room53Boss_StartLockOn_8013E8E4(void) {
             p->y = src->posY - 0x40;
             p->z = src->posZ;
             p->size = alpha;
+            // Called through a cast where the bytes need it: calls that pass 4 arguments.
             ((void (*)(s32, s32, Player *, s32))Sound_PlaySE_800878D0)(0x18, i, src, flag);
             return;
         }
@@ -1219,11 +1206,12 @@ void SpecterLand_Room53Boss_KnockbackPlayer_8013F694(Room53BossPart *self, s32 d
         D_801408C0_bossCtl.knockX = x;
         D_801408C0_bossCtl.knockY = y;
         D_801408C0_bossCtl.knockZ = z;
+        // Called through a cast where the bytes need it: calls that pass 4 arguments.
         ((void (*)(s32, Vec3s *, s32, s32))Effect_Spawn_80069918)(0x112, &v, tmp, y);
         v.x = self->posX;
         v.y = D_800EC2A0_player.posY;
         v.z = self->posZ;
-        Effect_SpawnRings_800702E4(&v, &D_801403F4_knockbackRing, 1, 0, 0);
+        Effect_SpawnRings_800702E4((SVECTOR *)&v, (RingEffect *)&D_801403F4_knockbackRing, 1, 0, 0);
         Camera_Shake_80048A20(0);
         Sound_PlaySE_800878D0(0x82);
         Sound_PlaySE_800878D0(0x4B);

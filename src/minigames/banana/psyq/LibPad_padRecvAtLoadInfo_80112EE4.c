@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libpad.h"
 
 // Kept view of PadPort (include/mini3_libpad.h): here rxRaw is volatile, which the bytes need (it is loaded again
 // after every store); PadPort's is not.
@@ -23,7 +24,6 @@ typedef struct Pad {
     s32 combSize;                       // bytes the combination lists need
 } Pad;
 
-extern s32 LibPad_padGetActSize_80113030(Pad *);
 extern void _padLoadActInfo(Pad *, u8 *);
 
 // Psy-Q LIBPAD _padRecvAtLoadInfo (main 0x8002CE30 slot, between _padSendAtLoadInfo and _padGetActSize): stores the counts (ids, actuators, combinations), the current ExID and the combination sizes from the pad's answers (steps 2-4); after the last combination entry calls _padLoadActInfo when the size is at most 0x80.
@@ -51,7 +51,8 @@ s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *p) {
             return 0;
         }
 
-        if (LibPad_padGetActSize_80113030(p) > 0x80) {
+        // Called through a cast where the bytes need it: it passes Pad * where the function takes PadPort *; it reads the u8 * return value as s32.
+        if (((s32 (*)(Pad *))LibPad_padGetActSize_80113030)(p) > 0x80) {
             p->step = 0xFE;
             p->state = 2;
         } else {

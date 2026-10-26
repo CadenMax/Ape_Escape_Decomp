@@ -1,6 +1,5 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
-extern void LibPad_padCmdParaMode_801136F0(PadPort *, s32);
 extern void LibPad_padSendAtLoadInfo_80112E60(PadPort *);
 // Psy-Q LIBPAD padseqd.obj, main's LIBPAD_PADSEQD_34 slot (after _padInitDirSeq): direct-mode sequence step. Name from the v4.3 LIBPAD symbols by slot: the offset matches but this build's code is 0xD4 bytes against 0x110 with a 0.66 op match, so this library version differs.
 s32 LibPad_dirSendAuto_80114418(PadPort *p) {

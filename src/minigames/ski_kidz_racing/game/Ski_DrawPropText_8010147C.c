@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "sprt.h"
+#include "ski.h"
 
 extern u32 *D_801403A4_curOt;
 extern s16 D_8014040E_propTextCount;

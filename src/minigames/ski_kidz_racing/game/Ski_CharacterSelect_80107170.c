@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "ski.h"
 extern int abs(int);
 
 typedef struct {
@@ -41,14 +42,8 @@ extern DR_MODE D_8015F228_textDrawModes[];
 extern u8 D_801402AC_player1Str[];
 extern u8 D_801402B4_player2Str[];
 
-extern void Ski_PlayMenuBGM_8010A094(s16);
-extern void Ski_Free_8011F0D4(s32);
-extern void Ski_Fatal_8011F598(void);
-extern s32 Ski_Decompress_8011E748(s32 *, s32);
-extern void Ski_LoadTim_8011EC00(s32, s32, s32, s32, s32);
 extern void DrawSync(s32);
 extern void Ski_Free_8011F244(void *ptr);
-extern s16 Ski_Rand_8011EF80(void);
 extern void SetSprt(SPRT *);
 extern void SetSemiTrans(void *, s32);
 extern void SetShadeTex(SPRT *, s32);
@@ -65,15 +60,12 @@ extern void Ski_DrawMenuBackground_80105118(void);
 extern void AddPrim(u32 *, void *);
 extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
 extern void SetDrawEnv(void *, DRAWENV *);
-extern void Ski_ResetModelPrims_80117240();
 extern void RotMatrix(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void SetGeomScreen(s32);
 extern void SetGeomOffset(s32, s32);
 extern void ClearOTag(u32 *, s32);
-extern s16 Ski_DrawModel_8010F374(s16, s32, s32, s32, s32, SVECTOR *, u32 *);
 extern void AddPrims(u32 *, void *, void *);
-extern void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut);
 extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 
 static inline void setspr(SPRT *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
@@ -156,21 +148,23 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         cur = 4;
     }
 
-    Ski_PlayMenuBGM_8010A094(chr);
+    // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
+    ((void (*)(s16))Ski_PlayMenuBGM_8010A094)(chr);
 
     if (D_801403FC_terrainPrimBufs != 0) {
-        Ski_Free_8011F0D4(D_801403FC_terrainPrimBufs);
+        Ski_Free_8011F0D4((void *)D_801403FC_terrainPrimBufs);
         D_801403FC_terrainPrimBufs = 0;
     }
 
     for (i = (*D_8014037C_charSelectPack >> 2) - 2; i >= 0; i--) {
         p = (s32 *)((u8 *)D_8014037C_charSelectPack + D_8014037C_charSelectPack[i]);
         if (*p > 0x5480) {
-            Ski_Fatal_8011F598();
+            // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
+            ((void (*)(void))Ski_Fatal_8011F598)();
         }
 
-        p = (s32 *)Ski_Decompress_8011E748(p, 0);
-        Ski_LoadTim_8011EC00((s32)p, -1, -1, -1, -1);
+        p = (s32 *)Ski_Decompress_8011E748((u8 *)p, 0);
+        Ski_LoadTim_8011EC00((u32 *)p, -1, -1, -1, -1);
         DrawSync(0);
         Ski_Free_8011F244(p);
     }
@@ -356,7 +350,8 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         D_80144E40_modelViewTrans.t[1] = 0xB0;
         D_80142C08_viewMatrix.t[2] = 0x190;
         D_80144E40_modelViewTrans.t[2] = 0x640;
-        Ski_ResetModelPrims_80117240();
+        // Called through a cast where the bytes need it: an unprototyped call (no argument conversions).
+        ((void (*)())Ski_ResetModelPrims_80117240)();
         base = cur + idx;
         m = D_801384D8_charSelectOrder[(base + 4) % 5];
         D_8014039E_geomScreen[0] = 0x1A0;

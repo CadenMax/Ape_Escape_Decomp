@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "boxing.h"
 
 extern s16 D_80135D18_rosterCount;
 extern u32 *D_80135D50_hudOt;
@@ -31,7 +32,6 @@ extern u8 D_8012F128_player2Text[];
 extern DRAWENV D_8016A4D0_drawEnvs[];
 extern DR_ENV D_8016A3E8_drawEnvPrims[];
 
-extern void Boxing_Decompress_801116E0(void *, void *);
 extern void Boxing_ClearOTs_80117EC4(void);
 extern void Boxing_ClearScreen_801119F4(void);
 extern void SetDispMask(s32);
@@ -41,15 +41,10 @@ extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
 extern void ClearOTag(void *, s32);
 extern void Boxing_PlayBgm_8011187C(s16 idx);
 extern void Boxing_FadeOutBgm_801121B4(s16 frames);
-extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
 extern void Boxing_DrawBackdrop_8010CCCC(void);
 extern s16 Boxing_PlaySE_80112038(s16 idx);
 extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void Boxing_DrawModel_80104818(u8 *, MATRIX *, u32 *, s32);
-extern void Boxing_PrintText_80104BA4(void *);
-extern void Boxing_GetTextRect_80104CB4(void *, RECT *);
 extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
-extern void Boxing_DrawArrows_80115334(RECT *, u32 *, s32);
 extern void AddPrims(u32 *, u32 *, u32 *);
 extern void SetDrawArea(u8 *, RECT *);
 extern void AddPrim(u32 *, void *);
@@ -90,7 +85,7 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
         bufs[i] = D_8015DBA0_headModelBufs[i];
         // m is never read; the assignment orders the i - 1 add; needed for the byte match
         d = D_80135E78_roster[(sel + D_80135D18_rosterCount + (m = i - 1)) % D_80135D18_rosterCount];
-        Boxing_Decompress_801116E0(D_8014B7A0_boxerModelBufs + D_8014B7A0_boxerModelBufs[d] / 4, bufs[(base + i) & 3]);
+        Boxing_Decompress_801116E0((u8 *)(D_8014B7A0_boxerModelBufs + D_8014B7A0_boxerModelBufs[d] / 4), bufs[(base + i) & 3]);
     }
 
     Boxing_ClearOTs_80117EC4();
@@ -118,7 +113,7 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
             }
         }
 
-        Boxing_DrawSprite_80101F00(D_80135D50_hudOt + 0xD, 8, 0xC, 0x17);
+        Boxing_DrawSprite_80101F00((u32 *)(D_80135D50_hudOt + 0xD), 8, 0xC, 0x17);
         pad = 0;
         Boxing_DrawBackdrop_8010CCCC();
         D_80135D00_frameCount++;
@@ -194,15 +189,15 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
         D_801360E0_camMatrix.t[0] = ofs - 0x80;
         rot.vy = 0x180 - D_801360E0_camMatrix.t[0] * 16;
         RotMatrix(&rot, &D_801360E0_camMatrix);
-        Boxing_DrawModel_80104818(bufs[base & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
+        Boxing_DrawModel_80104818((struct Mdl *)bufs[base & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
         D_801360E0_camMatrix.t[0] = ofs;
         rot.vy = 0x180 - ofs * 16;
         RotMatrix(&rot, &D_801360E0_camMatrix);
-        Boxing_DrawModel_80104818(bufs[(base + 1) & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
+        Boxing_DrawModel_80104818((struct Mdl *)bufs[(base + 1) & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
         D_801360E0_camMatrix.t[0] = ofs + 0x80;
         rot.vy = 0x180 - D_801360E0_camMatrix.t[0] * 16;
         RotMatrix(&rot, &D_801360E0_camMatrix);
-        Boxing_DrawModel_80104818(bufs[(base + 2) & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
+        Boxing_DrawModel_80104818((struct Mdl *)bufs[(base + 2) & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
 
         if (abs(dir) >= 4) {
             if (dir >= 0) {
@@ -213,7 +208,7 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
 
             rot.vy = 0x180 - D_801360E0_camMatrix.t[0] * 16;
             RotMatrix(&rot, &D_801360E0_camMatrix);
-            Boxing_DrawModel_80104818(bufs[(base + 3) & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
+            Boxing_DrawModel_80104818((struct Mdl *)bufs[(base + 3) & 3], &D_801360E0_camMatrix, D_80135D90_curOt, 0);
         } else if (abs(dir) == 2) {
             if (dir >= 0) {
                 d = D_80135E78_roster[(sel + D_80135D18_rosterCount - 2) % D_80135D18_rosterCount];
@@ -222,7 +217,7 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
             }
 
             j = d;
-            Boxing_Decompress_801116E0(D_8014B7A0_boxerModelBufs + D_8014B7A0_boxerModelBufs[j] / 4, bufs[(base + 3) & 3]);
+            Boxing_Decompress_801116E0((u8 *)(D_8014B7A0_boxerModelBufs + D_8014B7A0_boxerModelBufs[j] / 4), bufs[(base + 3) & 3]);
         }
 
         d = sel;
@@ -251,11 +246,11 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
         }
 
         Boxing_PrintText_80104BA4(D_8012CF48_selectNameText);
-        Boxing_GetTextRect_80104CB4(D_8012CF48_selectNameText, &r);
+        Boxing_GetTextRect_80104CB4((u16 *)D_8012CF48_selectNameText, &r);
         Boxing_DrawFrame_80114F98(&r, D_80135D50_hudOt + 0xD, 0xF);
 
         if (D_80135D00_frameCount & 8) {
-            Boxing_DrawArrows_80115334(&r, D_80135D50_hudOt + 0xD, 3);
+            Boxing_DrawArrows_80115334(&r, (s32)(D_80135D50_hudOt + 0xD), 3);
         }
 
         if ((D_80135D34_pad1Held & 0xC) && (flags & 4)) {

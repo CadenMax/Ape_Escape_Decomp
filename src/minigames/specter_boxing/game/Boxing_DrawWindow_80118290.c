@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "boxing.h"
 
 extern u32 *D_80135D50_hudOt;
 extern s32 D_80135D8C_padPressed;
@@ -12,8 +13,6 @@ extern u16 D_8012EEC0_roundClockText[];
 extern u16 D_8012EED4_trainingTimeText[];
 extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
 extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void Boxing_DrawMenu_801154EC(u16 *, s32, RECT *);
-extern void Boxing_PrintText_80104BA4(u16 *);
 
 // Draws the menu window (Boxing_DrawFrame_80114F98, all borders) around a rect on the HUD OT (D_80135D50_hudOt + 0xE). Boxing_ModeSelect_8010F348 uses it for the 'No analog controller' box. The same file also holds the menu cursor step (up/down, SE 1, confirm SE 2) and the round and timer text setters.
 void Boxing_DrawWindow_80118290(RECT *r) {
@@ -56,7 +55,8 @@ s32 Boxing_MenuStep_801182B8(u16 *tbl, s16 flag) {
         k = D_80135E36_menuTimer;
     }
 
-    Boxing_DrawMenu_801154EC(tbl, k, &r);
+    // Called through a cast where the bytes need it: it passes s32 where the function takes u16.
+    ((void (*)(s32 *, s32, RECT *))Boxing_DrawMenu_801154EC)((s32 *)tbl, k, &r);
 
     if (flag) {
         Boxing_DrawFrame_80114F98(&r, D_80135D50_hudOt + 0xE, 0xF);

@@ -10,6 +10,10 @@
 #include "ctx.h"
 #include "effect.h"
 #include "zako.h"
+#include "player.h"
+#include "roomobj.h"
+#include "collision.h"
+#include "roommodel.h"
 
 extern u16 D_800AE9D0_rand1;
 extern u16 D_800AE9D2_rand2;
@@ -17,17 +21,9 @@ extern u8 D_8013DF28_type2FFlameEffect[];
 extern RingEffect D_8013DDE0_type2FRingEffect;
 extern u8 D_800B1FFC_explosionDisc[];
 
-extern void Zako_EmptyStub_80058154(Zako *, s32);
-extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern void Obj_PlaySE_80055424(Zako *, s32);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
-extern s32 Ground_GetHeight_80043420(s32, s32, s32);
-extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
 extern void Zako_PlaceRandomAroundHome_80056D00(Zako *z, s16 radius);
-extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
-extern void Effect_SpawnRings_800702E4(SVECTOR *, void *, s32, s32, s32);
 
 // ---- Zako type 0x59 -------------------------------------------------------
 
@@ -96,7 +92,8 @@ void ZakoAI_Type59_Update_8013D770(Zako *obj) {
         v.vx = obj->posX + s;
         v.vy = obj->posY;
         v.vz = obj->posZ + c;
-        Shadow_Draw_8001F624(&v, Ground_GetHeight_80043420(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+        Shadow_Draw_8001F624((s32 *)&v, Ground_GetHeight_80043420(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
     }
 }
 
@@ -135,11 +132,11 @@ void ZakoAI_Type2F_Update_8013DAEC(Zako *z) {
         pos.vy = z->posY;
         pos.vz = z->posZ;
         Zako_AddHitSphereNear_80058240(z, 100, z->posX, z->posY, z->posZ, z->attack, z->collFlags);
-        Effect_SpawnFrom_8006974C(0xC8, &pos, D_8013DF28_type2FFlameEffect, 0);
-        Effect_SpawnFrom_8006974C(0xC8, &pos, D_8013DF28_type2FFlameEffect, 0);
+        Effect_SpawnFrom_8006974C(0xC8, (Vec3s *)&pos, D_8013DF28_type2FFlameEffect, 0);
+        Effect_SpawnFrom_8006974C(0xC8, (Vec3s *)&pos, D_8013DF28_type2FFlameEffect, 0);
 
         if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) == 0) {
-            Effect_SpawnFrom_8006974C(0xC9, &pos, D_8013DF28_type2FFlameEffect, 0);
+            Effect_SpawnFrom_8006974C(0xC9, (Vec3s *)&pos, D_8013DF28_type2FFlameEffect, 0);
         }
     }
 
@@ -149,10 +146,10 @@ void ZakoAI_Type2F_Update_8013DAEC(Zako *z) {
             pos.vy = z->homeY;
             pos.vz = z->posZ;
             Effect_SpawnRings_800702E4(&pos, &D_8013DDE0_type2FRingEffect, 1, 0, 0);
-            Effect_SpawnRings_800702E4(&pos, D_800B1FFC_explosionDisc, 1, 0, 0);
+            Effect_SpawnRings_800702E4(&pos, (RingEffect *)D_800B1FFC_explosionDisc, 1, 0, 0);
 
             for (i = 0; i < 16; i++) {
-                Effect_SpawnFrom_8006974C(0xCA, &pos, D_8013DF28_type2FFlameEffect, 0);
+                Effect_SpawnFrom_8006974C(0xCA, (Vec3s *)&pos, D_8013DF28_type2FFlameEffect, 0);
             }
 
             Zako_PlaceRandomAroundHome_80056D00(z, 300);

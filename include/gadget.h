@@ -147,4 +147,23 @@ typedef struct SlingLockOn {
     s16 pad6;               // 0x06
 } SlingLockOn;
 
+// defined elsewhere; declared here for the prototypes below
+struct Projectile;
+
+// src/game/gadgets/gadget.c
+extern void Gadget_SpawnHitSpheres_8007C4C8(s32 arg0, s16 radius, s16 arg2, s16 collFlags);
+
+// src/game/gadgets/projectile.c
+extern struct Projectile *Projectile_Alloc_80084B98(void);
+extern void Projectile_Set_80084C18(struct Projectile *p, SVECTOR *pos, s16 *vel, u8 flags);
+extern void Projectile_SetTrail_80084C44(struct Projectile *p, s32 trail);
+extern void Projectile_SetLife_80084C88(char *a0, char a1);
+extern void Projectile_SetHitEffect_80084D48(struct Projectile *p, s16 effect, u8 hitSE, u8 surfaceSE);
+
+// src/game/gadgets/time_net.c
+extern void TimeNet_InitModel_80099090(s32 model);
+
+// src/game/items/item.c
+extern void Items_Drop_80083B78(s32 type, void *pos, s32 spawnMode, s32 mode);
+
 #endif

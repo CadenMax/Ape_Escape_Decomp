@@ -4,7 +4,6 @@
 #include "minigame_pad.h"
 #include "pad.h"
 
-extern s16 Ski_Rand_8011EF80(void);
 extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
 extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
 extern void SetDrawArea(DR_AREA *, RECT *);
@@ -13,7 +12,6 @@ extern void SetTile(TILE *);
 extern void Ski_InitTextSprites_801012E8(void);
 extern void ClearOTag(void *, s32);
 extern void Ski_LoadCourse_8011FF38(s16, s16);
-extern void Ski_InitSky_80119E10(s32);
 extern void Ski_SkipCountdown_80123660(void);
 extern void Ski_SetupGrid_80123314(void);
 extern void Ski_InitRacers_80111CC4(void);
@@ -29,17 +27,12 @@ extern void SetDispMask(s32);
 extern void Ski_UpdatePads_8011F930(void);
 extern void Ski_StartFrame_8011FADC(s16 stick);
 extern void Ski_FadeOutBGM_8011F490(s16 frames);
-extern void Ski_DrawWipe_80121A58(u32 *, u8 *, s32);
 extern s16 Ski_PlaySE_8011F2E0(s16 idx);
-extern void Ski_ResetRecords_8012353C(s32);
 extern void Ski_ApplySoundMode_8011F464(void);
-extern void Ski_DrawPropText_8010147C(s32, s32, u8 *, s32);
 extern void Ski_ResetTextCounts_80109F58(void);
-extern void Ski_ShowBanner_8010A25C(void *, s32);
 extern void Ski_UpdateRacers_80115C48(void);
 extern void Ski_UpdateRumble_8011F6B0(void);
 extern void Snd_SetSEVolScale_80134D18(s16 seq, s16 volL, s16 volR);
-extern void Ski_UpdateRanking_80104280(s32);
 extern void Ski_UpdateCamera_80117B94(s32);
 extern void Ski_DrawRacers_80115D3C(s32 arg0, s16 view);
 extern void Ski_DrawHud_801028BC(s16 active);
@@ -336,7 +329,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             }
 
             if (timer < 0x40) {
-                Ski_DrawWipe_80121A58(D_801403A4_curOt + 0x43F, buf[D_801403D0_bufIdx], timer);
+                Ski_DrawWipe_80121A58((s32)(D_801403A4_curOt + 0x43F), (struct Prim *)buf[D_801403D0_bufIdx], timer);
             }
         }
 
@@ -368,7 +361,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                         }
                         break;
                     case 0x300:
-                        Ski_ResetRecords_8012353C(i);
+                        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
+                        ((void (*)(s32))Ski_ResetRecords_8012353C)(i);
                         menu = 0;
                         break;
                     case 0x400:
@@ -444,7 +438,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                         }
 
                         if (hl >= 0) {
-                            Ski_DrawPropText_8010147C(0x80A0, func_80139C38[menu - 1][i] + 0x10, s, hl);
+                            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                            ((void (*)(s32, s32, u8 *, s32))Ski_DrawPropText_8010147C)(0x80A0, func_80139C38[menu - 1][i] + 0x10, s, hl);
                         }
                     }
                 } else {
@@ -453,7 +448,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     y = 0x7E - cnt * 10;
 
                     for (i = 0; i < cnt; i++) {
-                        Ski_DrawPropText_8010147C(0x80A0, y, str, 1);
+                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32, u8 *, s32))Ski_DrawPropText_8010147C)(0x80A0, y, str, 1);
 
                         while (*str++ != 0) {
                         }
@@ -462,7 +458,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     }
                 }
             } else if (D_801403E2_raceFrame & 0x10) {
-                Ski_DrawPropText_8010147C(0x80A0, 0x6C, D_8013989C_pressStartStr, 1);
+                // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                ((void (*)(s32, s32, u8 *, s32))Ski_DrawPropText_8010147C)(0x80A0, 0x6C, D_8013989C_pressStartStr, 1);
             }
             break;
         case 0x40:
@@ -529,22 +526,26 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
 
                 if ((D_801403F8_raceFlags & 0xC0) == 0x40) {
                     if (D_8014050A_countdown == 0x96) {
-                        Ski_ShowBanner_8010A25C(D_80140324_banner3, 0x8014);
+                        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 3; it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32))Ski_ShowBanner_8010A25C)((s32)D_80140324_banner3, 0x8014);
                         Ski_PlaySE_8011F2E0(0xA);
                     }
 
                     if (D_8014050A_countdown == 0x64) {
-                        Ski_ShowBanner_8010A25C(D_80140328_banner2, 0x8014);
+                        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 3; it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32))Ski_ShowBanner_8010A25C)((s32)D_80140328_banner2, 0x8014);
                         Ski_PlaySE_8011F2E0(0xA);
                     }
 
                     if (D_8014050A_countdown == 0x32) {
-                        Ski_ShowBanner_8010A25C(D_8014032C_banner1, 0x8014);
+                        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 3; it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32))Ski_ShowBanner_8010A25C)((s32)D_8014032C_banner1, 0x8014);
                         Ski_PlaySE_8011F2E0(0xA);
                     }
 
                     if (D_8014050A_countdown == 0) {
-                        Ski_ShowBanner_8010A25C(D_80140330_bannerGo, 0x8014);
+                        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 3; it passes s32 where the function takes s16.
+                        ((void (*)(s32, s32))Ski_ShowBanner_8010A25C)((s32)D_80140330_bannerGo, 0x8014);
                         Ski_PlaySE_8011F2E0(0xB);
                     }
                 }
@@ -574,7 +575,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                 }
             }
 
-            Ski_DrawPropText_8010147C(0x80A0, 0x68, D_801402A4_pauseStr, 2);
+            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+            ((void (*)(s32, s32, u8 *, s32))Ski_DrawPropText_8010147C)(0x80A0, 0x68, D_801402A4_pauseStr, 2);
             base = 4;
 
             if (!(D_801403F8_raceFlags & 0x400)) {
@@ -584,7 +586,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             for (i = 0; i < 2; i++) {
                 hl = (i == cursor);
                 if (!hl || (frame & 8)) {
-                    Ski_DrawPropText_8010147C(0x80A0, i * 20 + 0x7C, D_80139968_pauseMenuItems[base + i], hl);
+                    // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                    ((void (*)(s32, s32, u8 *, s32))Ski_DrawPropText_8010147C)(0x80A0, i * 20 + 0x7C, D_80139968_pauseMenuItems[base + i], hl);
                 }
             }
 

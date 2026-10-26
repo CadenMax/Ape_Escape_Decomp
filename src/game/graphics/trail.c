@@ -15,6 +15,7 @@
 #undef addPrim                          // this file links with its own tag24.h addPrim below, not the SDK macro
 #include "roomgrid.h"
 #include "roommodel.h"
+#include "matrix.h"
 
 // Memory-operand forms (offsets folded into the lwc2/swc2), gte_extra.h style
 #define gte_ldv2_m( r0 ) __asm__ volatile (                     \
@@ -221,19 +222,13 @@ extern ProjSlot D_800AE990_heldGadgetProjSlots[];
 extern ProjVert D_800E7DC0_projVerts[];
 
 extern s32 VectorNormalSS(void *, void *);
-extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, MATRIX *, s32);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
-extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, void *);
 extern void MatrixNormal(MATRIX *, MATRIX *);
-extern void Model_EnvMapUVsRigid_80016D80(GadgetModel *);
-extern void Model_DrawEnvMap_8001CE74(void *, void *, GadgetModel *);
-extern void Model_EmitPrims_800180D8(void *, void *, void *);
 
 // Links a packet into an ordering table entry. The four forms differ only in which tag24.h setters they use
 // (the "m" memory-operand forms or the plain ones) and whether they index the table themselves; each
@@ -358,7 +353,7 @@ void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot) {
     w->b.vx = -(rot << 16 >> 16);
     w->b.vy = 0x200;
     w->b.vz = -(rot >> 16);
-    Matrix_FromDirYAxis_80014AA4(&w->a, &w->b, &w->m, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&w->a, (s32 *)&w->b, &w->m, 0);
     w->m.t[0] = pos[0];
     w->m.t[1] = floorY;
     w->m.t[2] = pos[2];
@@ -807,7 +802,7 @@ void Model_DrawScreen_800207D4(GadgetModel *m, SVECTOR *pos, SVECTOR *rot, VECTO
     s = (ScreenDrawScratch *)0x1F800000;
     gte_ReadGeomScreen_r(h);
     gte_SetGeomScreen(0x148);
-    Model_ProjectRigid_800161E0(m, &mt, &D_800E7DC0_projVerts);
+    Model_ProjectRigid_800161E0(m, &mt, (s32 *)&D_800E7DC0_projVerts);
     gte_SetGeomScreen(h);
 
     switch (s->drawMode) {
@@ -830,7 +825,7 @@ void Model_DrawScreen_800207D4(GadgetModel *m, SVECTOR *pos, SVECTOR *rot, VECTO
         SetRotMatrix(&mt);
         Model_EnvMapUVsRigid_80016D80(m);
         s->emitFlags = 1;
-        Model_DrawEnvMap_8001CE74(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, &D_800E7DC0_projVerts, m);
+        Model_DrawEnvMap_8001CE74(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, (struct ProjVertXY *)&D_800E7DC0_projVerts, (BoundModel *)m);
         return;
     }
 
@@ -839,7 +834,8 @@ void Model_DrawScreen_800207D4(GadgetModel *m, SVECTOR *pos, SVECTOR *rot, VECTO
     s->emitFlags = 7;
     s->fogScale = D_800EC060_roomGrid.fogScale;
     s->fogStart = D_800EC060_roomGrid.fogStart;
-    Model_EmitPrims_800180D8(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, p, &D_800E7DC0_projVerts);
+    // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims.
+    ((void (*)(void *, void *, void *))Model_EmitPrims_800180D8)(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, p, &D_800E7DC0_projVerts);
 }
 
 // Fills the scratchpad colour table with one colour (colour) for the model's colour count and sets uv offset +0x3C6 = uvOffset, clut offset +0x3C4 = clut, emit flags +0x3F4 = flags and the fog pair. Only caller Radar_UpdateGadget_80099E50 (flags 6).

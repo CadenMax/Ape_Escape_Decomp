@@ -43,7 +43,6 @@ extern void SetSprt(Sprt *);
 extern void SetShadeTex(void *, s32);
 extern void SetSemiTrans(Sprt *, s32);
 extern void SetTile(TILE *);
-extern void Ski_RenderTextToVram_801011A0(Sprt *, s32, s32, u8 *);
 
 static inline void setspr(Sprt *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
     q->r0 = c;

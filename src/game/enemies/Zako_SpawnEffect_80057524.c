@@ -1,7 +1,6 @@
 #include "ctx.h"
 #include "zako.h"
-
-extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
+#include "effect.h"
 
 void Zako_SpawnEffect_80057524(Zako *z, s16 effectId, s32 dx, s32 dy, s32 dz) {
     Vec3s pos;

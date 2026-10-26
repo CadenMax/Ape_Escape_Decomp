@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libgpu.h"
 
 typedef struct S_801084B4 {
     s16 dispX;                          // DISPENV.disp.x

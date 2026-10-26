@@ -31,7 +31,6 @@ extern u8 D_80140270_strLapCountFmt[];
 extern u8 D_80140268_strSpeedFmt[];
 extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 
-extern void Ski_DrawPropText_8010147C(s16, s16, u8 *, s16);
 extern void AddPrim(void *, void *);
 extern void SetSprt(SPRT *);
 extern void SetSemiTrans(SPRT *, s32);

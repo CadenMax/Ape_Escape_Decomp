@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
 extern int abs(int);
 
@@ -16,7 +17,6 @@ extern u16 D_80135D08_gameFlags;
 extern u16 D_80135D00_frameCount;
 extern s16 D_80100020_stickHistoryWeights[];
 extern Blk88 D_8012CCF0_basePose;
-extern s16 Boxing_Atan2_80110B90(s16, s16);
 extern s32 Boxing_Hypot_80111B30(s32, s32);
 extern void Boxing_SetVibLevel_80117FE8(s16, s16);
 extern void Boxing_UpdateDowned_8010559C(Boxer *);

@@ -1,6 +1,7 @@
 #include "ctx.h"
+#include "ski.h"
 
-typedef struct {
+typedef struct Prim {
     u8 pad0;
     u8 pad1;
     u8 pad2;

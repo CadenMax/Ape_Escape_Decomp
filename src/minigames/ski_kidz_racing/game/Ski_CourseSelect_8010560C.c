@@ -50,13 +50,6 @@ extern SkiTime D_80179C18_record2Times[];
 extern SkiTime D_80179C38_recordTimes[];
 extern SkiTime D_80179D68_fastestLapTimes[];
 
-extern void Ski_PlayMenuBGM_8010A094();
-extern void Ski_Free_8011F0D4(s32);
-extern void Ski_FreeIfSet_8011F198(s32);
-extern void Ski_Fatal_8011F598();
-extern s32 Ski_Decompress_8011E748(s32 *, s32);
-extern void Ski_LoadTim_8011EC00(s32, s32, s32, s32, s32);
-extern s32 Ski_Alloc_8011F054(s32);
 extern void DrawSync(s32);
 extern void Ski_Free_8011F244(void *ptr);
 extern void SetSprt(SPRT *);
@@ -81,10 +74,7 @@ extern void SetTransMatrix(MATRIX *);
 extern void SetGeomScreen(s32);
 extern void SetGeomOffset(s32, s32);
 extern void ClearOTag(u32 *, s32);
-extern s32 Ski_DrawCoursePreview_801051E8(u32 *, s32 *, s32, s32, s32);
 extern void AddPrims(u32 *, void *, void *);
-extern u8 *Ski_FormatTime_8010198C(SkiTime *);
-extern s16 Ski_CompareTime_8011ED9C(SkiTime *, SkiTime *);
 extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 
 static inline void setspr(SPRT *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
@@ -210,23 +200,24 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
     Ski_PlayMenuBGM_8010A094();
 
     if (D_801403FC_terrainPrimBufs != 0) {
-        Ski_Free_8011F0D4(D_801403FC_terrainPrimBufs);
+        Ski_Free_8011F0D4((void *)D_801403FC_terrainPrimBufs);
         D_801403FC_terrainPrimBufs = 0;
     }
 
     if (D_80140440_courseData != 0) {
-        Ski_FreeIfSet_8011F198(D_80140440_courseData);
+        Ski_FreeIfSet_8011F198((void *)D_80140440_courseData);
         D_80140440_courseData = 0;
     }
 
     for (i = (*D_8014038C_courseSelectPack >> 2) - 2; i > 0; i--) {
         p = (s32 *)((u8 *)D_8014038C_courseSelectPack + D_8014038C_courseSelectPack[i]);
         if (*p > 0x5480) {
-            Ski_Fatal_8011F598();
+            // Called through a cast where the bytes need it: an unprototyped call (no argument conversions).
+            ((void (*)())Ski_Fatal_8011F598)();
         }
 
-        p = (s32 *)Ski_Decompress_8011E748(p, 0);
-        Ski_LoadTim_8011EC00((s32)p, -1, -1, -1, -1);
+        p = (s32 *)Ski_Decompress_8011E748((u8 *)p, 0);
+        Ski_LoadTim_8011EC00((u32 *)p, -1, -1, -1, -1);
 
         if (i - 1 < 3) {
             ma[i - 1] = D_801403E6_timTpage;
@@ -237,10 +228,11 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         Ski_Free_8011F244(p);
     }
 
-    model = (s32 *)Ski_Decompress_8011E748((s32 *)((u8 *)D_8014038C_courseSelectPack + *D_8014038C_courseSelectPack), 0);
-    buf0 = Ski_Alloc_8011F054(0x9C04);
+    model = (s32 *)Ski_Decompress_8011E748((u8 *)((s32 *)((u8 *)D_8014038C_courseSelectPack + *D_8014038C_courseSelectPack)), 0);
+    buf0 = (s32)Ski_Alloc_8011F054(0x9C04);
     if (buf0 == 0) {
-        Ski_Fatal_8011F598();
+        // Called through a cast where the bytes need it: an unprototyped call (no argument conversions).
+        ((void (*)())Ski_Fatal_8011F598)();
     }
 
     if (cur < 0) {
@@ -418,7 +410,8 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         w = wb[D_801403D0_bufIdx][0];
         m = (cur + idx + 2) % 3;
         ClearOTag(w, 0x100);
-        r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), buf, ma[m], mb[m]);
+        // Called through a cast where the bytes need it: it passes s32 * where the function takes SVECTOR *; it passes s32 where the function takes PGT4 *; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it reads the PGT4 * return value as s32.
+        r = ((s32 (*)(u32 *, s32 *, s32, s32, s32))Ski_DrawCoursePreview_801051E8)(w, model + (model[m] >> 2), buf, ma[m], mb[m]);
         AddPrims(D_801403A4_curOt + 0x41C, w, w + 0xFF);
         AddPrim(D_801403A4_curOt + 0x41C, &pc[D_801403D0_bufIdx][0]);
         AddPrim(D_801403A4_curOt + 0x41C, &pb[D_801403D0_bufIdx][0]);
@@ -446,7 +439,8 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         w = wb[D_801403D0_bufIdx][1];
         m = (cur + idx + 3) % 3;
         ClearOTag(w, 0x100);
-        r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), r, ma[m], mb[m]);
+        // Called through a cast where the bytes need it: it passes s32 * where the function takes SVECTOR *; it passes s32 where the function takes PGT4 *; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it reads the PGT4 * return value as s32.
+        r = ((s32 (*)(u32 *, s32 *, s32, s32, s32))Ski_DrawCoursePreview_801051E8)(w, model + (model[m] >> 2), r, ma[m], mb[m]);
         AddPrims(D_801403A4_curOt + 0x41B, w, w + 0xFF);
         AddPrim(D_801403A4_curOt + 0x41B, &pc[D_801403D0_bufIdx][1]);
         AddPrim(D_801403A4_curOt + 0x41B, &pb[D_801403D0_bufIdx][1]);
@@ -464,7 +458,8 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         w = wb[D_801403D0_bufIdx][2];
         m = (cur + idx + 4) % 3;
         ClearOTag(w, 0x100);
-        r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), r, ma[m], mb[m]);
+        // Called through a cast where the bytes need it: it passes s32 * where the function takes SVECTOR *; it passes s32 where the function takes PGT4 *; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it reads the PGT4 * return value as s32.
+        r = ((s32 (*)(u32 *, s32 *, s32, s32, s32))Ski_DrawCoursePreview_801051E8)(w, model + (model[m] >> 2), r, ma[m], mb[m]);
         AddPrims(D_801403A4_curOt + 0x41A, w, w + 0xFF);
         AddPrim(D_801403A4_curOt + 0x41A, &pc[D_801403D0_bufIdx][2]);
         AddPrim(D_801403A4_curOt + 0x41A, &pb[D_801403D0_bufIdx][2]);
@@ -478,7 +473,8 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         AddPrim(D_801403A4_curOt + 0x43E, &mn[D_801403D0_bufIdx]);
 
         if (r - buf >= 0x4E00) {
-            Ski_Fatal_8011F598();
+            // Called through a cast where the bytes need it: an unprototyped call (no argument conversions).
+            ((void (*)())Ski_Fatal_8011F598)();
         }
 
         D_8014040E_propTextCount = 0;
@@ -539,7 +535,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
 
     Ski_StartFrame_8011FADC(0);
     DrawSync(0);
-    Ski_Free_8011F0D4(buf0);
+    Ski_Free_8011F0D4((void *)buf0);
     Ski_Free_8011F244(model);
 
     if (cur >= 0) {

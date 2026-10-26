@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "gte_extra.h"
+#include "ski.h"
 
 typedef struct {
     s16 sx;

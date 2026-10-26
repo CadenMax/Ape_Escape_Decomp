@@ -55,17 +55,11 @@ extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179D58_gridOrder[];
 extern SkiTime D_80179D68_fastestLapTimes[];
 
-extern void Ski_ShowMessage_80101A6C(s16, u8 *, s16, s16);
-extern void Ski_ShowBanner_8010A25C(u8 *, s32, s16);
 extern void Ski_CpuSteer_8010EA44(SkiRacer *, s16);
 extern void Ski_PlayRacerSE_8010EE00(SkiRacer *, s16);
-extern s32 Ski_CollideObstacles_80116070(s32, s32, s32, s32, s32, s16 *, SkiRacer *);
-extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
 extern void Ski_PlayPlayerSE_8011E8FC(s16, s16);
-extern s16 Ski_CompareTime_8011ED9C(SkiTime *, SkiTime *);
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 extern int abs(int);
-extern s16 Ski_Rand_8011EF80(void);
 extern void Ski_AddRumbleLarge_80123688(s32 idx, s16 val);
 extern void Ski_AddRumbleSmall_801236C8(s32 idx, s16 val);
 
@@ -920,10 +914,12 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         hit = 0;
 
         if (Ski_Dist2D_8011EDE0(o->velX, o->velZ) > 0x7FFF) {
-            hit = Ski_CollideObstacles_80116070((o->x >> 10) - (o->velX >> 11), (o->z >> 10) - (o->velZ >> 11), o->velX, o->velZ, ground - o->y, out, o);
+            // Called through a cast where the bytes need it: it passes 7 arguments to a function that takes 6; it reads the s16 return value as s32.
+            hit = ((s32 (*)(s32, s32, s32, s32, s32, s16 *, SkiRacer *))Ski_CollideObstacles_80116070)((o->x >> 10) - (o->velX >> 11), (o->z >> 10) - (o->velZ >> 11), o->velX, o->velZ, ground - o->y, out, o);
         }
 
-        if (hit != 0 || (s16)Ski_CollideObstacles_80116070(o->x >> 10, o->z >> 10, o->velX, o->velZ, ground - o->y, out, o) != 0) {
+        // Called through a cast where the bytes need it: it passes 7 arguments to a function that takes 6; it reads the s16 return value as s32.
+        if (hit != 0 || (s16)((s32 (*)(s32, s32, s32, s32, s32, s16 *, SkiRacer *))Ski_CollideObstacles_80116070)(o->x >> 10, o->z >> 10, o->velX, o->velZ, ground - o->y, out, o) != 0) {
             s32 n_1 = (o->velX * out[1] - o->velZ * out[0]) >> 12;
             s32 nx = (out[1] * n_1) >> 12;
             s32 nz = (-out[0] * n_1) >> 12;
@@ -1205,7 +1201,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                                 if (Ski_CompareTime_8011ED9C(&D_80179D68_fastestLapTimes[D_8014043A_course], pp) > 0) {
                                     if (id == D_80140380_player1Char) {
                                         D_801404E8_record2Holders[D_8014043A_course] |= D_801403B6_sameCharMode * 8;
-                                        Ski_ShowBanner_8010A25C(D_801398F0_strReferenceRecord, 0x100, 3);
+                                        Ski_ShowBanner_8010A25C((s32)D_801398F0_strReferenceRecord, 0x100, 3);
                                     } else {
                                         Ski_ShowBanner_8010A25C(0, 0, 3);
                                     }
@@ -1225,7 +1221,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
 
                             if (f) {
                                 *q8 = id | (D_801403B6_sameCharMode * 8);
-                                Ski_ShowBanner_8010A25C(D_801398E0_strNewRecord, 0x100, 3);
+                                Ski_ShowBanner_8010A25C((s32)D_801398E0_strNewRecord, 0x100, 3);
                             } else {
                                 Ski_ShowBanner_8010A25C(0, 0, 3);
                             }

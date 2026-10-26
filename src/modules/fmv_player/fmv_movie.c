@@ -57,7 +57,6 @@ extern s32 VSync(s32);
 extern void InitGeom(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
-extern void Load_StartList_80011194(void *);
 extern s32 CdSearchFile(CdlFILE *, char *);
 extern s32 printf(const char *, ...);
 extern void DecDCTvlcBuild_80136820(u32 *);
@@ -127,7 +126,7 @@ s32 FmvPlayer_Main_801385B0(void) {
     PutDispEnv(&D_800EC410_game.db[0].disp);
     PutDrawEnv(&D_800EC410_game.db[0]);
     D_800EC410_game.gameMode = 3;
-    Load_StartList_80011194(D_80138F20_loadList);
+    Load_StartList_80011194((LoadEntry *)D_80138F20_loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();

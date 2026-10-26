@@ -4,6 +4,7 @@
 // after EventCam_UpdateSequence, 2 before Ground_FindFloor at 0x8004D8E0); its data (the hook table
 // D_800AF220_camMotionHooks) is its own (build/tu-map/main.tsv).
 #include "ctx.h"
+#include "camera.h"
 
 typedef void (*FuncPtr)(s32);
 extern FuncPtr D_800AF220_camMotionHooks[];

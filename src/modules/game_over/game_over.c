@@ -17,6 +17,9 @@
 #include "roommodel.h"
 #include "zako.h"
 #include "scriptctl.h"
+#include "matrix.h"
+#include "mem.h"
+#include "card.h"
 
 typedef struct {
     u8 tag[3];
@@ -154,7 +157,6 @@ extern void VectorNormal(VECTOR *, VECTOR *);
 extern s32 SquareRoot0(s32);
 extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(void *m);
 extern void ScaleMatrixL(MATRIX *, VECTOR *);
 extern void Mem_Init_8008C0FC(void);
 extern void ClearImage(void *, s32, s32, s32);
@@ -163,27 +165,14 @@ extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void VSync(s32);
-extern void Load_StartList_80011194(void *);
 extern void SetGeomScreen(s32);
-extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern void DebugText_Reset_8008C470(void);
-extern void *Mem_Smalloc_8008C17C(s32);
-extern void RoomModel_Bind_80015C54(void *, u32 *);
-extern void Model_Bind_80015AE0(ScriptModel *, u32 *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void Model_PoseBones_800157A0(ScriptModel *, s32);
-extern void Model_ProjectVerts_80016A80(ScriptModel *);
-extern void Model_Draw_80017CF4(void *, MATRIX *, ScriptModel *);
-extern void RoomModel_Project_8001610C(void *, MATRIX *, MATRIX *);
-extern void RoomModel_Draw_80017F1C(void *, MATRIX *, void *, s32);
 extern s32 rsin(s32);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 extern void VectorNormalSS(s32 *, UnkD *);
-extern void Matrix_FromDirXZ_80014824(UnkD *, s32);
 extern s32 Math_StepToward_800463C4(s32, s32, s32);
-extern void Cd_PlayXA_80011F6C(void *arg0);
 extern s32 Save_StageStatus_80096660(s32);
-extern u32 Save_ProgressByte_8009648C(u32 idx);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 
@@ -287,7 +276,7 @@ s32 GameOver_Main_80136208(void) {
     VSync(0);
     D_80136E30_timer = 0;
     GameOver_PickVariant_80136C94();
-    Load_StartList_80011194(D_80136E34_loadList);
+    Load_StartList_80011194((LoadEntry *)D_80136E34_loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         VSync(2);
@@ -415,14 +404,14 @@ s32 GameOver_LoadModels_80136780(void) {
     s32 i;
 
     D_800EC410_game.modelCount = 2;
-    D_800B4E24_roomModels = Mem_Smalloc_8008C17C(0x40);
+    D_800B4E24_roomModels = (RoomModel *)Mem_Smalloc_8008C17C(0x40);
 
     for (i = 0; i < D_800EC410_game.modelCount; i++) {
-        RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (u32 *)hdr + hdr->s[i].off);
+        RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (RoomModelHdr *)((u32 *)hdr + hdr->s[i].off));
     }
 
     for (i = 0; i < 2; i++) {
-        Model_Bind_80015AE0(&D_80136F00_models[i], (u32 *)hdr + hdr->m[i].off);
+        Model_Bind_80015AE0((SkinnedModel *)&D_80136F00_models[i], (u8 *)((u32 *)hdr + hdr->m[i].off));
         q = (u32 *)(hdr->t[i].off * 4 + (s32)hdr);
         D_80136F00_models[i].animData = q + *q + 1;
         D_80136F00_models[i].anims = (AnimRange *)((u32 *)hdr + hdr->t[i].off + 1);
@@ -459,10 +448,10 @@ void GameOver_DrawSpinModels_801368CC(void) {
         D_80136F00_models[0].anim = D_80136F00_models[0].loopAnim;
     }
 
-    Model_PoseBones_800157A0(D_80136F00_models, 1);
-    Model_ProjectVerts_80016A80(&D_80136F00_models[0]);
-    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_80136F00_models[0]);
-    RoomModel_Project_8001610C(D_800B4E24_roomModels, (MATRIX *)D_80136F00_models[0].boneMats, &D_800E7DC0_projVerts);
+    Model_PoseBones_800157A0((SkinnedModel *)D_80136F00_models, 1);
+    Model_ProjectVerts_80016A80((SkinnedModel *)&D_80136F00_models[0]);
+    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)&D_80136F00_models[0]);
+    RoomModel_Project_8001610C(D_800B4E24_roomModels, (MATRIX *)D_80136F00_models[0].boneMats, (s32 *)&D_800E7DC0_projVerts);
     RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels, 0);
 
     rot.vx = 0;
@@ -481,7 +470,7 @@ void GameOver_DrawSpinModels_801368CC(void) {
     mtx.t[2] = 0x60;
     CompMatrix((MATRIX *)D_80136F00_models[0].boneMats, &mtx, &mtx);
 
-    RoomModel_Project_8001610C(&D_800B4E24_roomModels[1], &mtx, &D_800E7DC0_projVerts);
+    RoomModel_Project_8001610C(&D_800B4E24_roomModels[1], &mtx, (s32 *)&D_800E7DC0_projVerts);
     RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[1], 0);
 }
 
@@ -506,7 +495,7 @@ void GameOver_DrawCharacter_80136AA0(void) {
         }
 
         VectorNormalSS(p->dir, &dir);
-        Matrix_FromDirXZ_80014824(&dir, p->boneMats);
+        Matrix_FromDirXZ_80014824((u16 *)&dir, (u16 *)p->boneMats);
 
         if (flag != 0) {
             p->posX = Math_StepToward_800463C4(p->posX, 0x13C, 0x10);
@@ -517,9 +506,9 @@ void GameOver_DrawCharacter_80136AA0(void) {
             p->posY = (p->posY + D_80137060_variantCharacterY + 0x30) >> 1;
         }
 
-        Model_PoseBones_800157A0((ScriptModel *)p, 1);
-        Model_ProjectVerts_80016A80((ScriptModel *)p);
-        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (ScriptModel *)p);
+        Model_PoseBones_800157A0((SkinnedModel *)p, 1);
+        Model_ProjectVerts_80016A80((SkinnedModel *)p);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)p);
     }
 }
 
@@ -540,7 +529,7 @@ void GameOver_StartCharacterAnim_80136C04(void) {
 }
 
 void GameOver_PlayVoice_80136C6C(void) {
-    Cd_PlayXA_80011F6C(D_8013705C_xaTrack);
+    Cd_PlayXA_80011F6C((s32)D_8013705C_xaTrack);
 }
 
 // Chooses one of 14 game-over variants (XA line, delay, animation, model file), adjusted by story progress.

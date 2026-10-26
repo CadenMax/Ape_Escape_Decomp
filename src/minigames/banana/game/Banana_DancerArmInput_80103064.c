@@ -19,8 +19,6 @@ extern s8 D_80118CD8_armShakeTimer[4];
 // goes through a pointer of the same type to keep the jal the shipped code has
 extern s32 abs(s32);
 extern s32 rand(void);
-extern void Banana_PadMotorPulse_80101818(BananaPad *, s32, s32, s32);
-extern void Banana_PadSetMotor_80101844(BananaPad *pad, s32 port, s32 motor, u8 val, s32 frames, u8 force);
 
 #define SETUV(p, u, v, w, h) \
     (p)->u0 = (u);           \

@@ -54,37 +54,21 @@ extern u8 D_80116358_captionText[];
 extern s8 D_801163B0_posePenalty[];
 extern s8 D_801163BC_turnPenalty[];
 
-extern void Banana_BgCreate_80101E34(BananaBg *);
-extern void Banana_DancerCreate_801022EC(BananaDancer *);
-extern void Banana_DebugTextCreate_8010709C(BananaDebugText *);
-extern void Banana_CaptionCreate_801065F4(void *);
 extern void Banana_DancerSetArms_80104390(BananaDancer *, u8, u8, u8, u8, u8, u8);
 extern void Banana_DancerReset_801026C0(BananaDancer *);
 extern s32 rand(void);
 extern void Banana_DancerSetMove_80104234(BananaDancer *, u8);
-extern void Banana_DancerStepBounce_80102750(BananaDancer *);
 extern void Banana_DancerAnimate_801042A8(BananaDancer *);
-extern void Banana_DancerDraw_80102BCC(BananaDancer *, s32);
-extern void Banana_BgDraw_80102268(BananaBg *, s32);
-extern void Banana_CaptionDestroy_80106610(void *, s32);
 extern void Banana_DebugTextDestroy_801070B0(BananaDebugText *, s32);
 extern void Banana_DancerDestroy_80102300(BananaDancer *, s32);
 extern void Banana_BgDestroy_80101E48(BananaBg *, s32);
 extern void __builtin_delete(BananaGame *);
 extern void sprintf(char *, char *, ...);
-extern void Banana_DebugTextPrint_80107338(BananaDebugText *, s32, s32, s32, char *, s32);
 extern void Banana_BgInit_80101E7C(BananaBg *);
 extern void Banana_DancerInit_80102334(BananaDancer *, s32, s32);
 extern void Banana_DebugTextInit_801070E4(BananaDebugText *, s32, s32, s32, s32);
-extern void Banana_CaptionInit_80106648(void *, s32, s32, s32, s32);
-extern void Banana_CaptionSetText_801069D8(void *, u8 *);
 extern void Banana_DancerControl_80102C50(BananaDancer *, BananaPad *);
 extern void Banana_DancerClearArmStates_8010269C(BananaDancer *);
-extern void Banana_DancerSetBounce_8010278C(BananaDancer *, u8);
-extern void Banana_CaptionUpdate_80106BC8(void *);
-extern void Banana_CaptionSetMode_80106BA0(void *, s32);
-extern void Banana_DebugTextDraw_8010754C(BananaDebugText *, s32);
-extern void Banana_CaptionDraw_80106CC8(void *, s32);
 
 void Banana_GameResetPhase_80105268(BananaGame *o);
 void Banana_GameDemo_80105378(BananaGame *o, BananaPad *pad, s32 disp);
@@ -111,7 +95,7 @@ BananaGame *Banana_GameCreate_80105014(BananaGame *obj) {
 
     Banana_DancerCreate_801022EC(&obj->dancers[2]);
     Banana_DebugTextCreate_8010709C(&obj->debugText);
-    Banana_CaptionCreate_801065F4(obj->caption);
+    Banana_CaptionCreate_801065F4((BananaCaption *)obj->caption);
     return obj;
 }
 
@@ -120,7 +104,7 @@ void Banana_GameDestroy_801050A4(BananaGame *obj, s32 flags) {
     BananaDancer *base;
 
     obj->hi.vtable = D_80100174_gameVtable;
-    Banana_CaptionDestroy_80106610(obj->caption, 2);
+    Banana_CaptionDestroy_80106610((BananaCaption *)obj->caption, 2);
     Banana_DebugTextDestroy_801070B0(&obj->debugText, 2);
     Banana_DancerDestroy_80102300(&obj->dancers[2], 2);
     base = obj->dancers;
@@ -161,7 +145,7 @@ void Banana_GameInit_80105184(BananaGame *obj) {
     Banana_DancerInit_80102334(&obj->dancers[1], 0xF0, 0x54);
     Banana_DancerInit_80102334(&obj->dancers[2], 0x84, 0x5E);
     Banana_DebugTextInit_801070E4(&obj->debugText, 0x280, 0, 0x300, 0x1F0);
-    Banana_CaptionInit_80106648(obj->caption, 0xA, 0xD2, 0x2C0, 0);
+    Banana_CaptionInit_80106648((BananaCaption *)obj->caption, 0xA, 0xD2, 0x2C0, 0);
     h->state = 1;
     h->subState = 0;
 }
@@ -207,14 +191,15 @@ void Banana_GameDemo_80105378(BananaGame *o, BananaPad *pad, s32 disp) {
         Banana_DancerSetMove_80104234(&o->dancers[2], rand() % 4);
     }
 
-    Banana_DancerStepBounce_80102750(&o->dancers[0]);
+    // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
+    ((void (*)(BananaDancer *))Banana_DancerStepBounce_80102750)(&o->dancers[0]);
     Banana_DancerAnimate_801042A8(&o->dancers[0]);
     Banana_DancerAnimate_801042A8(&o->dancers[1]);
     Banana_DancerAnimate_801042A8(&o->dancers[2]);
-    Banana_DancerDraw_80102BCC(&o->dancers[0], disp);
-    Banana_DancerDraw_80102BCC(&o->dancers[1], disp);
-    Banana_DancerDraw_80102BCC(&o->dancers[2], disp);
-    Banana_BgDraw_80102268(&o->bg, disp);
+    Banana_DancerDraw_80102BCC(&o->dancers[0], (BananaDisp *)disp);
+    Banana_DancerDraw_80102BCC(&o->dancers[1], (BananaDisp *)disp);
+    Banana_DancerDraw_80102BCC(&o->dancers[2], (BananaDisp *)disp);
+    Banana_BgDraw_80102268(&o->bg, (BananaDisp *)disp);
 }
 
 void Banana_GameCheckLevelUp_80105504(BananaGame *o) {
@@ -295,7 +280,7 @@ void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp) {
         }
 
         Banana_GamePickPattern_80105590(obj);
-        Banana_CaptionSetText_801069D8(obj->caption, D_80116358_captionText);
+        Banana_CaptionSetText_801069D8((BananaCaption *)obj->caption, (s8 *)D_80116358_captionText);
         H->stepIndex = 0;
         H->span = 0;
         H->beatTimer = 0x30;
@@ -335,14 +320,14 @@ void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp) {
             }
         }
 
-        Banana_DancerSetBounce_8010278C(&obj->dancers[0], 0x30 - H->beatTimer);
+        Banana_DancerSetBounce_8010278C((s32)&obj->dancers[0], 0x30 - H->beatTimer);
         Banana_DancerAnimate_801042A8(&obj->dancers[0]);
         Banana_DancerAnimate_801042A8(&obj->dancers[1]);
         Banana_DancerControl_80102C50(&obj->dancers[2], pad);
-        Banana_CaptionUpdate_80106BC8(obj->caption);
+        Banana_CaptionUpdate_80106BC8((BananaCaption *)obj->caption);
         break;
     case 3:
-        Banana_CaptionSetMode_80106BA0(obj->caption, 1);
+        Banana_CaptionSetMode_80106BA0((BananaCaption *)obj->caption, 1);
         H->stepIndex = 0;
         H->beatTimer = 0x30;
         H->match[1] = 0;
@@ -380,11 +365,11 @@ void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp) {
             }
         }
 
-        Banana_DancerSetBounce_8010278C(&obj->dancers[0], 0x30 - H->beatTimer);
+        Banana_DancerSetBounce_8010278C((s32)&obj->dancers[0], 0x30 - H->beatTimer);
         Banana_DancerAnimate_801042A8(&obj->dancers[0]);
         Banana_DancerAnimate_801042A8(&obj->dancers[1]);
         Banana_DancerControl_80102C50(&obj->dancers[2], pad);
-        Banana_CaptionUpdate_80106BC8(obj->caption);
+        Banana_CaptionUpdate_80106BC8((BananaCaption *)obj->caption);
         Banana_GameCheckStep_80106090(obj);
         break;
     }
@@ -393,16 +378,16 @@ void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp) {
         Banana_GameDrawDebug_80106298(obj, disp);
     }
 
-    Banana_DancerDraw_80102BCC(&obj->dancers[0], disp);
-    Banana_DancerDraw_80102BCC(&obj->dancers[1], disp);
-    Banana_DancerDraw_80102BCC(&obj->dancers[2], disp);
+    Banana_DancerDraw_80102BCC(&obj->dancers[0], (BananaDisp *)disp);
+    Banana_DancerDraw_80102BCC(&obj->dancers[1], (BananaDisp *)disp);
+    Banana_DancerDraw_80102BCC(&obj->dancers[2], (BananaDisp *)disp);
 
     if (H->debugOn) {
-        Banana_DebugTextDraw_8010754C(&obj->debugText, disp);
+        Banana_DebugTextDraw_8010754C(&obj->debugText, (BananaDisp *)disp);
     }
 
-    Banana_CaptionDraw_80106CC8(obj->caption, disp);
-    Banana_BgDraw_80102268(&obj->bg, disp);
+    Banana_CaptionDraw_80106CC8((BananaCaption *)obj->caption, (BananaDisp *)disp);
+    Banana_BgDraw_80102268(&obj->bg, (BananaDisp *)disp);
 }
 
 // ---- Steps: cue, score and check -----------------------------------------
@@ -572,27 +557,27 @@ void Banana_GameDrawDebug_80106298(BananaGame *o, s32 disp) {
     char buf[32];
 
     sprintf(buf, D_801000DC_elapsedFmt, o->hi.elapsed);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 8, 2, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 8, 2, (u8 *)buf, 0);
     sprintf(buf, D_801000E8_loopFmt, o->hi.loop.s + 1);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 11, 3, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 11, 3, (u8 *)buf, 0);
     sprintf(buf, D_801000F4_levelFmt, o->hi.level + 1);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 10, 4, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 10, 4, (u8 *)buf, 0);
     sprintf(buf, D_80100100_phaseFmt, 5 - o->hi.phase);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 10, 5, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 10, 5, (u8 *)buf, 0);
     sprintf(buf, D_8010010C_spanFmt, o->hi.span);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 11, 6, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 11, 6, (u8 *)buf, 0);
     sprintf(buf, D_80100118_timingFmt, o->hi.timing);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 9, 7, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 9, 7, (u8 *)buf, 0);
     sprintf(buf, D_80100124_leftMoveFmt, (o->hi.match[0] & 4) ? D_80118CE4_okStr : D_80118CE8_ngStr);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 22, 2, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 22, 2, (u8 *)buf, 0);
     sprintf(buf, D_80100134_posFmt, (o->hi.match[0] & 1) ? D_80118CE4_okStr : D_80118CE8_ngStr);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 29, 3, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 29, 3, (u8 *)buf, 0);
     sprintf(buf, D_80100140_rightMoveFmt, (o->hi.match[1] & 4) ? D_80118CE4_okStr : D_80118CE8_ngStr);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 22, 4, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 22, 4, (u8 *)buf, 0);
     sprintf(buf, D_80100134_posFmt, (o->hi.match[1] & 1) ? D_80118CE4_okStr : D_80118CE8_ngStr);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 29, 5, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 29, 5, (u8 *)buf, 0);
     sprintf(buf, D_80100150_pointLastFmt, o->hi.pointLast);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 22, 7, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 22, 7, (u8 *)buf, 0);
     sprintf(buf, D_80100164_sumFmt, o->hi.sum);
-    Banana_DebugTextPrint_80107338(&o->debugText, disp, 29, 8, buf, 0);
+    Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 29, 8, (u8 *)buf, 0);
 }

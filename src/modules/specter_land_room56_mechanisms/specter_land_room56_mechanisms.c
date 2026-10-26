@@ -12,11 +12,8 @@
 #include "sound.h"
 
 extern u16 D_800E6A7E_zako0Status;
-extern s32 Cutscene_IsActive_8009B880(void);
 
-extern void Cutscene_Request_8009B890(u8 scene);
 extern void SpecterLand_Room56Boss_StartFight_80140A20(void);
-extern void RoomModel_BindFromTable_80015CE8(RoomModel *arg0, s32 arg1);
 
 s32 Mechanism_Room56BossEventInit_80145670(Mechanism *e) {
     e->unk6 = 0;

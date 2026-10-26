@@ -2694,7 +2694,7 @@ int Snd_IsDmaBusy_800A1D88(void)
     return ret;
 }
 
-s32 Snd_CloseBank_800A1DAC(s16 bank) {
+s16 Snd_CloseBank_800A1DAC(s16 bank) {
     s16 i;
 
     if ((bank & 0xFF80) == 0) {
@@ -3020,7 +3020,7 @@ s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol) {
     return ret;
 }
 
-s16 Snd_FadeChannel_800A26AC(s16 seq, u16 ch, s16 target, s16 frames) {
+s16 Snd_FadeChannel_800A26AC(s16 seq, s16 ch, s16 target, s16 frames) {
     SndSeq *p;
 
     p = D_800F5B80_sndSeqs;

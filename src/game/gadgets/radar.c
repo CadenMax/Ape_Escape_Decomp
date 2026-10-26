@@ -11,6 +11,10 @@
 #include "monkey.h"
 #include "game.h"
 #include "gadget.h"
+#include "roommodel.h"
+#include "sound.h"
+#include "card.h"
+#include "matrix.h"
 
 typedef struct {
     s32 a;
@@ -78,25 +82,15 @@ s32 Radar_SignalStrength_8009A284(void);
 s32 Radar_CanTrackMonkey_8009A25C(Monkey *m);
 extern s32 Gadget_CanUse_8007CAA8(s32);
 extern void Gadget_SetShown_8007CD6C(s32);
-extern void Vec_TurnTowardXZ_80066CF0(void *, void *, s32);
-extern void Model_SetFlatColour_80020A40(void *, s32, s32, s32, s32);
-extern void Model_EmitPrims_800180D8(void *, void *, void *);
-extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
 extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern void Sound_SetSEPitch_80087D00(s32, s16, s32);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern s32 Math_Sqrt_800465A4(s32);
-extern u8 *Room_MonkeyStates_80097F68(s32, s32 *);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
-extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
-extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixX(s32, MATRIX *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Matrix_FromDirXZ_80014824(void *, MATRIX *);
 extern void memset(void *, s32, s32);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
 
@@ -140,8 +134,10 @@ void Radar_UpdateGadget_80099E50(void) {
             }
 
             c = c | (((c >> 1) << 16) | ((c >> 1) << 8));
-            Model_SetFlatColour_80020A40(&D_800EC230_radarSignalModel, (D_800EC410_game.frame & 0x1F) << 8, 0, 6, c);
-            Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.prims, D_800E7DC0_projVerts);
+            // Called through a cast where the bytes need it: it passes s32 where the function takes u16; it passes s32 where the function takes u16; it passes s32 where the function takes u8.
+            ((void (*)(ModelHdr **, s32, s32, s32, u32))Model_SetFlatColour_80020A40)((ModelHdr **)&D_800EC230_radarSignalModel, (D_800EC410_game.frame & 0x1F) << 8, 0, 6, c);
+            // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims.
+            ((void (*)(void *, void *, void *))Model_EmitPrims_800180D8)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.prims, D_800E7DC0_projVerts);
             p = D_800EC410_game.prim;
 
             if (D_800EC410_game.frame % (0x28 - n) < 10) {
@@ -166,12 +162,15 @@ void Radar_UpdateGadget_80099E50(void) {
             if (D_800F51E0_gadgets.u.radar.voiceSignal == -1) {
                 D_800F51E0_gadgets.u.radar.voiceSignal = Sound_PlayLooped_800879B8(0, 0x26);
             } else {
-                Sound_SetSEPitch_80087D00(0x26, D_800F51E0_gadgets.u.radar.voiceSignal, n * 80 + 0x1000);
+                // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                ((s32 (*)(s32, s16, s32))Sound_SetSEPitch_80087D00)(0x26, D_800F51E0_gadgets.u.radar.voiceSignal, n * 80 + 0x1000);
                 Pad_Vibrate_8001418C(1, n * 4 + 0x28, 2);
             }
         } else {
-            Model_SetFlatColour_80020A40(&D_800EC230_radarSignalModel, ((D_800EC410_game.frame & 0x1F) << 8) | 0x20, 0, 6, 0x202020);
-            Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.prims, D_800E7DC0_projVerts);
+            // Called through a cast where the bytes need it: it passes s32 where the function takes u16; it passes s32 where the function takes u16; it passes s32 where the function takes u8.
+            ((void (*)(ModelHdr **, s32, s32, s32, u32))Model_SetFlatColour_80020A40)((ModelHdr **)&D_800EC230_radarSignalModel, ((D_800EC410_game.frame & 0x1F) << 8) | 0x20, 0, 6, 0x202020);
+            // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims.
+            ((void (*)(void *, void *, void *))Model_EmitPrims_800180D8)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.prims, D_800E7DC0_projVerts);
 
             if (D_800F51E0_gadgets.u.radar.voiceSignal != -1) {
                 Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.u.radar.voiceSignal);
@@ -183,7 +182,7 @@ void Radar_UpdateGadget_80099E50(void) {
             }
         }
     } else {
-        Vec_TurnTowardXZ_80066CF0(D_800EC300_playerDir, &D_800F51E0_gadgets.u.radar.dir, 0x155);
+        Vec_TurnTowardXZ_80066CF0((SVECTOR *)D_800EC300_playerDir, &D_800F51E0_gadgets.u.radar.dir, 0x155);
         Radar_DrawGadget_8009A5C8(D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, 0);
 
         if (D_800F51E0_gadgets.u.radar.voiceSearch != -1) {
@@ -273,7 +272,7 @@ s32 Radar_SignalStrength_8009A284(void) {
 
         for (i = 0; i < D_800EC410_game.triggerZoneCount; i++) {
             o = &list[i];
-            p = Room_MonkeyStates_80097F68(o->room, &n);
+            p = (u8 *)Room_MonkeyStates_80097F68(o->room, &n);
             if (p == 0) {
                 break;
             }
@@ -335,7 +334,7 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *mat, MATRIX *poseMat, SVECTOR *dir, 
 
     entry = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     Model_ProjectRigid_800161E0(&D_800EC140_radarModel[0], mat, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, &D_800EC140_radarModel[0]);
+    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, (BoundModel *)&D_800EC140_radarModel[0]);
     SetRotMatrix(poseMat);
     SetTransMatrix(poseMat);
     RotTransSV(&D_800EC140_radarModel[0].verts[0x28], &pos, &flag);
@@ -347,7 +346,7 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *mat, MATRIX *poseMat, SVECTOR *dir, 
     RotMatrixY(0x400, &m);
     CompMatrix(mat, &m, &m);
     Model_ProjectRigid_800161E0(&D_800EC140_radarModel[14], &m, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, &D_800EC140_radarModel[14]);
+    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, (BoundModel *)&D_800EC140_radarModel[14]);
     Matrix_Identity_8004639C(&m);
     m.t[0] = 4;
     m.t[1] = 0x80;
@@ -356,11 +355,11 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *mat, MATRIX *poseMat, SVECTOR *dir, 
     RotMatrixY(-0x400, &m);
     CompMatrix(mat, &m, &m);
     Model_ProjectRigid_800161E0(&D_800EC140_radarModel[14], &m, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, &D_800EC140_radarModel[14]);
+    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, (BoundModel *)&D_800EC140_radarModel[14]);
     x = pos.vx;
     y = pos.vy;
     z = pos.vz;
-    Matrix_FromDirXZ_80014824(dir, &m);
+    Matrix_FromDirXZ_80014824((u16 *)dir, (u16 *)&m);
     // dir->vy: u.radar.dir's vy from Radar_UpdateGadget via Radar_DrawGadget (Pause_Run passes 0 or 0x800;
     // bns.02D000 NewGadget_DrawGadget also calls it); > 0 scales the model at radarModel + 12 by it
 
@@ -378,7 +377,7 @@ void Radar_DrawGadgetModel_8009A654(MATRIX *mat, MATRIX *poseMat, SVECTOR *dir, 
     m.t[2] = z;
     CompMatrix(&D_800E7980_viewMatrix, &m, &m);
     Model_ProjectRigid_800161E0(&D_800EC140_radarModel[13], &m, D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, &D_800EC140_radarModel[13]);
+    Model_Draw_80017CF4(entry, D_800E7DC0_projVerts, (BoundModel *)&D_800EC140_radarModel[13]);
     // part 14 is projected but never drawn
     Model_ProjectRigid_800161E0(&D_800EC140_radarModel[15], &m, D_800E7DC0_projVerts);
 }

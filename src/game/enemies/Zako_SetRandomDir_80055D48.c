@@ -2,7 +2,6 @@
 #include "zako.h"
 
 extern u16 D_800AE9D2_rand2;
-extern void Zako_SetMoveDir_80055544(Zako *z, s16 *dir, s32 speed, s16 turnFlag);
 
 void Zako_SetRandomDir_80055D48(Zako *z, s16 speed, s16 turnFlag) {
     z->velY = 0;

@@ -13,6 +13,7 @@
 #include "game.h"
 #include "pad.h"
 #include "sound.h"
+#include "hud.h"
 
 // A SPRT primitive.
 typedef struct {
@@ -63,14 +64,9 @@ extern u32 D_800B291C_volumeBarUVs[];
 unsigned char *Str_Nth_800833CC(unsigned char *s, int n);
 void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n);
 extern void Pause_DrawWindow_80081FAC(s32, s32, s32, s32);
-extern void Font_DrawString_8008231C(u8 *, s32, s32, s32);
 extern u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width);
 extern void Text_SetPos_8008DE90(s16 x, s16 y);
-extern void Text_Print_8008DEA8(void *s);
-extern s32 Sound_SetStereo_80087D3C(s32);
-extern s32 Sound_SetVolume_800863BC(s32, s32);
 extern s32 Sound_ResetVolume_80086500(s32 apply);
-extern void Sound_GetVolume_8008658C(void *);
 extern void Pause_DrawLabels_80081DE8(void);
 
 static inline void addp5(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
@@ -86,7 +82,7 @@ typedef union {
 
 void Pause_OptionsInit_80082E10(void) {
     D_800BF050_pauseOptions.sel = 0;
-    Sound_GetVolume_8008658C(&D_800BF050_pauseOptions.seVol);
+    Sound_GetVolume_8008658C((struct VolumeOut *)&D_800BF050_pauseOptions.seVol);
 }
 
 // Pause OPTIONS page (Vibration, Sound Stereo/Mono, Music, SFX, Default
@@ -168,7 +164,8 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     case 1:
         if (btn & 0xA0F0) {
             D_800EC410_game.stereo ^= 1;
-            Sound_SetStereo_80087D3C(D_800EC410_game.stereo);
+            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+            ((s32 (*)(s32))Sound_SetStereo_80087D3C)(D_800EC410_game.stereo);
             Sound_PlaySE_800878D0(3);
         }
         break;
@@ -233,7 +230,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     case 4:
         if (btn & 0xF0) {
             Sound_ResetVolume_80086500(1);
-            Sound_GetVolume_8008658C(&D_800BF050_pauseOptions.seVol);
+            Sound_GetVolume_8008658C((struct VolumeOut *)&D_800BF050_pauseOptions.seVol);
             D_800EC410_game.vibration = 1;
             D_800EC410_game.stereo = 1;
             Sound_SetStereo_80087D3C(1);

@@ -67,10 +67,7 @@ extern void VSync(s32);
 extern void Boxing_PlayBgm_8011187C(s16 idx);
 extern void Boxing_FadeOutBgm_801121B4(s16 frames);
 extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
-extern void Boxing_DrawSprite_80101F00(u32 *, s32, s32, s32);
 extern void Boxing_DrawBackdrop_8010CCCC(void);
-extern void Boxing_PrintText_80104BA4(Menu *);
-extern void Boxing_PrintBoxerName_80104BE4(s32, s32, s32);
 extern s16 Boxing_PlaySE_80112038(s16 idx);
 
 s32 Boxing_LadderScreen_8010EFBC(s16 sel) {
@@ -142,7 +139,8 @@ loop:
                 y2 = y;
 
                 if (sel != i || !(D_80135D00_frameCount & 8)) {
-                    Boxing_PrintBoxerName_80104BE4(0x3C, y + 7, (s16)n);
+                    // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                    ((void (*)(s32, s32, s32))Boxing_PrintBoxerName_80104BE4)(0x3C, y + 7, (s16)n);
                 }
 
                 { s32 *cr; t = (Tile *)D_8012CFE4_ladderRowColors; cr = i + (s32 *)t; ((Tile *)D_80135D28_primCursor)->rgbc = *cr; t = 0; }

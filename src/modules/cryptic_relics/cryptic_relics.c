@@ -11,38 +11,23 @@
 #include "game.h"
 #include "roomobj.h"
 #include "roommodel.h"
+#include "effect.h"
+#include "camera.h"
+#include "sound.h"
+#include "pad.h"
 
 extern s32 D_800EC2C8_playerPosY;
 extern u8 D_8013E980_breakableChunks[];
 
-extern void Effect_SpawnPuffStill_8006D5C8(SVECTOR *);
-// Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
-extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
-extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
 extern void VectorNormalSS(s16 *a, s16 *b);
-extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 r);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern void Zako_SetMoveDir_80055544(Zako *z, s16 *dir, s32 speed, s16 turnFlag);
 extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
 extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern s16 Zako_MoveAboveGround_80056400(Zako *, s32);
-extern void EventCam_Start_8004D3BC(s32, Mechanism *);
-extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern void Mechanism_Trigger_8008FD10(s16, Mechanism *);
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
-extern void Camera_Shake_80048A20(s32 arg0);
-extern void RoomModel_BindFromTable_80015CE8(RoomModel *rm, s32 idx);
 extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
 extern void Effect_SpawnAtPlayer_8006AB70(void);
-extern void Effect_SpawnChunks_80070310(RoomObj *, void *);
 extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
-extern void Mechanism_FallToGround_80091678(RoomObj *arg0, Mechanism *arg1);
-extern void Sound_PlaySE_800878D0(s32 arg0, Mechanism *arg1);
-extern s16 RoomObj_AreaMask_80088ACC(RoomObj *);
 
 s32 Mechanism_PathChainStart_8013DC70(s32 entryIdx, s16 state);
 s32 CrypticRelics_PathLerp_8013E54C(RoomObj *obj);
@@ -62,7 +47,7 @@ void ZakoAI_Type0D_MoveShot_8013D000(Zako *z) {
         pos.vx = z->unkBC;
         pos.vy = z->unkBE;
         pos.vz = z->unkC0;
-        Effect_SpawnPuffStill_8006D5C8(&pos);
+        Effect_SpawnPuffStill_8006D5C8((struct PuffBytes *)&pos);
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x50, pos.vx, pos.vy, pos.vz, z->attack, z->collFlags);
 
         if (z->unk8F >= 0x33) {
@@ -266,6 +251,7 @@ void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
         }
         break;
     case 2:
+        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the s32 return value as s16.
         if (Zako_MoveAboveGround_80056400(obj, 0) == 0) {
             obj->state = 3;
             obj->anim = 2;
@@ -339,7 +325,8 @@ s32 Mechanism_CamOnTriggerUpdate_8013D9A4(Mechanism *e) {
     state = trigger->state;
     if (state == 1) {
         e->state = state;
-        EventCam_Start_8004D3BC(e->unkA - 1, e);
+        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 1.
+        ((void (*)(s32, Mechanism *))EventCam_Start_8004D3BC)(e->unkA - 1, e);
         D_800EC410_game.freezeFlags = 3;
     }
 
@@ -416,7 +403,7 @@ s32 Mechanism_PathChainUpdate_8013DAFC(Mechanism *e) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
 
             if (e->unk12 >= 0) {
-                Sound_PlaySEAt_80087AF8(e->unk12, obj);
+                Sound_PlaySEAt_80087AF8(e->unk12, (Vec3u *)obj);
             }
 
             e->state = 3;
@@ -652,9 +639,9 @@ s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
                     if (obj->model >= 0) {
                         D_800B4E24_roomModels[obj->model].areaMask = 0;
                         Camera_Shake_80048A20(2);
-                        Effect_SpawnChunks_80070310(obj, D_8013E980_breakableChunks);
+                        Effect_SpawnChunks_80070310((SVECTOR *)obj, (ChunkParams *)D_8013E980_breakableChunks);
                         Effect_Explosion_8006B450(obj->x, obj->y, obj->z);
-                        Sound_PlaySEAt_80087AF8(0x6C, obj);
+                        Sound_PlaySEAt_80087AF8(0x6C, (Vec3u *)obj);
                         Pad_Vibrate_8001418C(1, 0xA0, 7);
                     } else {
                         Pad_Vibrate_8001418C(0, 1, 3);
@@ -725,7 +712,8 @@ s32 Mechanism_PathMoverUpdate_8013E4A8(Mechanism *e) {
         }
 
         if (obj->unk32 == (e->unk16 * 2)) {
-            Sound_PlaySE_800878D0(0x2A, e);
+            // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 1.
+            ((s32 (*)(s32, Mechanism *))Sound_PlaySE_800878D0)(0x2A, e);
         }
     }
 

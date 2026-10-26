@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libcd.h"
+#include "mini3_libcd.h"
 
 extern CdlCB D_801176F0_cdSyncCallback;
 extern s32 D_80117668_cdComNeedsSetloc[];
@@ -31,7 +32,6 @@ static inline s32 cd_ctrl(u8 com, u8 *param, u8 *result) {
 }
 
 extern s32 CD_sync(s32, u8 *);
-extern void CD_vol_8010F470(void);
 
 s32 CdControlB_8010E24C(u8 com, u8 *param, u8 *result) {
     if (cd_ctrl(com, param, result)) {
@@ -43,6 +43,7 @@ s32 CdControlB_8010E24C(u8 com, u8 *param, u8 *result) {
 
 // libcd CdMix(CdlATV *vol); the vol pointer passes through a0 (CD_vol is declared without it)
 s32 CdMix_8010E398(void) {
-    CD_vol_8010F470();
+    // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
+    ((s32 (*)(void))CD_vol_8010F470)();
     return 1;
 }

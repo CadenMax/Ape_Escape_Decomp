@@ -14,6 +14,8 @@
 #include "roomgrid.h"
 #include "libgpu.h"
 #include "roommodel.h"
+#include "mem.h"
+#include "cd.h"
 
 typedef struct {
     u8 draw[0x5C];
@@ -93,7 +95,6 @@ extern s32 D_8013C514_inGameSavedDepthCue28;
 extern u32 D_8013C2C0_frameLimit;
 extern void *D_8013C228_cmdSetCameraHandler;
 
-extern u8 *Mem_Smalloc_8008C17C(s32 size);
 extern void StSetRing(void *, int);
 extern void StSetStream(int, int, int, int, int);
 extern s32 CdPosToInt(CdlLOC *);
@@ -118,21 +119,15 @@ extern s32 CdControlB(s32, s32, s32);
 extern s32 VSyncCallback(s32);
 extern s32 ReadGeomScreen(void);
 extern void Cutscene_SaveRestoreVram_8013BAF0(s32);
-extern void Cutscene_ClearWords_8013AB38(void *, s32);
 extern void Mem_Init_8008C0FC(void);
 extern void func_800A3830(s32);
-extern void Cutscene_BindObjects_8013998C(void *);
 extern void Cutscene_AllocWork_80137DA0(void);
 extern s32 Sound_SetCDVolume_80086320(s32 mode);
-extern void Cutscene_LoadText_8013A910(void *);
 extern void MoveImage(RECT *arg0, s32 arg1, s32 arg2);
 extern s32 CdSearchFile(CdlFILE *, char *);
-extern void Cutscene_CdReadStart_8013AE10(void *, CdlFILE *);
 extern s32 Cutscene_CdReadBusy_8013AEF0(void);
-extern void Tim_LoadList_80068D70(u32 *p);
 extern void StUnSetRing(void);
 extern void Cutscene_FreeObjects_80139E2C(void);
-extern void Mem_Sfree_8008C144(void *);
 extern void SetGeomScreen(s32);
 extern void Cutscene_RestoreTextClut_8013AAE0(void);
 extern void memset(void *, s32, s32);
@@ -143,12 +138,9 @@ extern void SetBackColor(s32, s32, s32);
 extern void SetColorMatrix(void *);
 extern s32 StGetNext(s32 arg0, s32 arg1);
 extern void Cutscene_DrawBars_8009BAA8(s32, s32, s32);
-extern void Cutscene_CmdFadeTile_801383D4(RECT *, CVECTOR *);
 extern void Gfx_WaitFlip_8005DEBC(void);
 extern void printf(void *);
 extern void exit(s32);
-extern void Cd_FilePos_80012C0C(CdlFILE *, s32);
-extern void Cutscene_CmdSetCameraScaled_80138114(void);
 extern void Hud_Draw_8005E120(void);
 extern void Boss_Update_8005AD08(void);
 extern void Vram_AnimateTextures_80069258(void);
@@ -412,7 +404,7 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 sceneId) {
     }
 
     file.size = 0x800;
-    Cutscene_CdReadStart_8013AE10(hdr, &file);
+    Cutscene_CdReadStart_8013AE10((s32)hdr, &file);
 
     while (Cutscene_CdReadBusy_8013AEF0() != 0) {
     }
@@ -423,7 +415,7 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 sceneId) {
     if (hdr->timSize != 0) {
         CdIntToPos(base + hdr->timOfs, &file.pos);
         file.size = hdr->timSize;
-        Cutscene_CdReadStart_8013AE10(p2, &file);
+        Cutscene_CdReadStart_8013AE10((s32)p2, &file);
 
         while (Cutscene_CdReadBusy_8013AEF0() != 0) {
         }
@@ -434,7 +426,7 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 sceneId) {
     if (hdr->textSize != 0) {
         CdIntToPos(base + hdr->textOfs, &file.pos);
         file.size = hdr->textSize;
-        Cutscene_CdReadStart_8013AE10((void *)0x80193000, &file);
+        Cutscene_CdReadStart_8013AE10((s32)0x80193000, &file);
 
         while (Cutscene_CdReadBusy_8013AEF0() != 0) {
         }
@@ -442,7 +434,7 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 sceneId) {
 
     CdIntToPos(base + hdr->objectsOfs, &file.pos);
     file.size = hdr->objectsSize;
-    Cutscene_CdReadStart_8013AE10((void *)0x80148000, &file);
+    Cutscene_CdReadStart_8013AE10((s32)0x80148000, &file);
 
     while (Cutscene_CdReadBusy_8013AEF0() != 0) {
     }
@@ -667,7 +659,7 @@ void Cutscene_FadeOut_80137050(s32 arg0) {
         col.b = i;
         col.g = i;
         col.r = i;
-        Cutscene_CmdFadeTile_801383D4(&r, &col);
+        Cutscene_CmdFadeTile_801383D4((s32)&r, (u8 *)&col);
         DrawSync(0);
         VSync(D_8013C524_vsyncRate);
         PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);

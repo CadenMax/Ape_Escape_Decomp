@@ -16,10 +16,7 @@
 extern s32 D_800EC2C4_playerPosX;
 extern u16 D_800E6A7E_zako0Status;
 
-extern void Cutscene_Request_8009B890(u8 scene);
-extern s32 Cutscene_IsActive_8009B880(void);
 extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
-extern void RoomModel_BindFromTable_80015CE8(void *, s16);
 
 s32 Mechanism_BossGateInit_8013D000(Mechanism *e) {
     RoomObj *obj;
@@ -135,7 +132,7 @@ s32 Mechanism_ZoneModelSwapUpdate_8013D2A0(Mechanism *self) {
 
                 if (z < 0x1C0) {
                     self->state = 1;
-                    RoomModel_BindFromTable_80015CE8((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5), self->unkE);
+                    RoomModel_BindFromTable_80015CE8((RoomModel *)((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5)), self->unkE);
                 }
             }
         }
@@ -165,7 +162,7 @@ s32 Mechanism_ZoneModelSwapUpdate_8013D2A0(Mechanism *self) {
         }
 
         self->state = 0;
-        RoomModel_BindFromTable_80015CE8((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5), self->unk10);
+        RoomModel_BindFromTable_80015CE8((RoomModel *)((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5)), self->unk10);
         break;
     }
 

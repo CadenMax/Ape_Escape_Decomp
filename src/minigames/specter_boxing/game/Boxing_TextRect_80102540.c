@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "boxing.h"
 
-typedef struct {
+typedef struct Glyph {
     u8 x;                               // s8 x offset from the pen
     u8 y;                               // s8 y offset
     u8 u;                               // u within the font

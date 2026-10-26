@@ -68,7 +68,6 @@ extern u8 D_80141464_yesNoLabels[];
 extern Buf D_80141680_buttonHelp[];
 extern Elem D_801416E8_emptySlotLabels[2];
 
-extern void CardMenu_DrawText_80136000(void *str, s32 x, s32 y, s32 clutY);
 extern s32 CardMenu_TextWidth_80136120(u8 *str);
 extern u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width);
 
@@ -152,7 +151,7 @@ s32 CardMenu_DrawNameEntryLabels_8013FD80(s16 *shown) {
         if (shown[i] == 1) {
             sb = &D_80141734_nameEntryLabels[i];
             pr = (Elem *)((u8 *)&D_80141734_nameEntryLabels[i] - offsetof(Elem, text));
-            CardMenu_DrawText_80136000(sb, pr->x, pr->y, 0);
+            CardMenu_DrawText_80136000((u8 *)sb, pr->x, pr->y, 0);
         }
     }
 
@@ -169,9 +168,9 @@ int CardMenu_PocketDrawMenu_8013FE14(int selected, short *enabled)
     for (i = 0; i < 7; i++) {
         if (enabled[i] == active) {
             if (selected == i) {
-                CardMenu_DrawText_80136000(text[i], coords[i].x, coords[i].y, 1);
+                CardMenu_DrawText_80136000((u8 *)text[i], coords[i].x, coords[i].y, 1);
             } else {
-                CardMenu_DrawText_80136000(text[i], coords[i].x, coords[i].y, 0);
+                CardMenu_DrawText_80136000((u8 *)text[i], coords[i].x, coords[i].y, 0);
             }
         }
     }
@@ -185,8 +184,8 @@ s32 CardMenu_PocketDrawButtonLabels_8013FED0(void) {
 
     d = D_8014192C_pocketButtonLabels;
     p = (Elem *)((u8 *)d - offsetof(Elem, text));
-    CardMenu_DrawText_80136000(&d[0], p[0].x, p[0].y, 0);
-    CardMenu_DrawText_80136000(&d[1], p[1].x, p[1].y, 0);
+    CardMenu_DrawText_80136000((u8 *)&d[0], p[0].x, p[0].y, 0);
+    CardMenu_DrawText_80136000((u8 *)&d[1], p[1].x, p[1].y, 0);
     return 0;
 }
 
@@ -227,12 +226,12 @@ s32 CardMenu_DrawButtonHelp_801400A4(s32 choosingSlot) {
 
     b = D_80141680_buttonHelp;
     e = (Entry *)((u8 *)b - offsetof(Entry, data));
-    CardMenu_DrawText_80136000(&b[0], e[0].x, e[0].y, 0);
+    CardMenu_DrawText_80136000((u8 *)&b[0], e[0].x, e[0].y, 0);
 
     if (choosingSlot == 1) {
-        CardMenu_DrawText_80136000(&b[2], e[2].x, e[2].y, 0);
+        CardMenu_DrawText_80136000((u8 *)&b[2], e[2].x, e[2].y, 0);
     } else {
-        CardMenu_DrawText_80136000(&b[1], e[1].x, e[1].y, 0);
+        CardMenu_DrawText_80136000((u8 *)&b[1], e[1].x, e[1].y, 0);
     }
 
     return 0;

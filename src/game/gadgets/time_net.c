@@ -5,6 +5,8 @@
 // (D_800E0890) are its own (build/tu-map/main.tsv).
 #include "ctx.h"
 #include "gadget.h"
+#include "roommodel.h"
+#include "matrix.h"
 
 // The Time Net's model (D_800E0890_timeNetModel, 0x100 bytes; Model_Bind_80015AE0).
 typedef struct TimeNetModel {
@@ -24,19 +26,15 @@ extern Gadgets D_800F51E0_gadgets;
 extern s32 D_800E7DC0_projVerts;
 extern u32 *D_800EC418_gameOt;
 
-extern void Model_Bind_80015AE0(void *, s32);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void MatrixNormal(MATRIX *, MATRIX *);
-extern void Matrix_Identity_8004639C(void *m);
-extern void Model_Draw_80017CF4(void *, s32 *, TimeNetModel *);
-extern void Model_ProjectVerts_80016A80(TimeNetModel *);
 
 void TimeNet_InitModel_80099090(s32 model) {
-    Model_Bind_80015AE0(&D_800E0890_timeNetModel, model);
+    Model_Bind_80015AE0((SkinnedModel *)&D_800E0890_timeNetModel, (u8 *)model);
     D_800E0890_timeNetModel.boneMats = D_800E9D20_boneMats;
 }
 
@@ -118,6 +116,6 @@ void TimeNet_Draw_800990CC(void) {
     CompMatrix(&D_800E7980_viewMatrix, &D_800E0890_timeNetModel.boneMats[2], &D_800E0890_timeNetModel.boneMats[2]);
     CompMatrix(&D_800E7980_viewMatrix, &D_800E0890_timeNetModel.boneMats[3], &D_800E0890_timeNetModel.boneMats[3]);
 
-    Model_ProjectVerts_80016A80(&D_800E0890_timeNetModel);
-    Model_Draw_80017CF4(D_800EC418_gameOt, &D_800E7DC0_projVerts, &D_800E0890_timeNetModel);
+    Model_ProjectVerts_80016A80((SkinnedModel *)&D_800E0890_timeNetModel);
+    Model_Draw_80017CF4(D_800EC418_gameOt, &D_800E7DC0_projVerts, (BoundModel *)&D_800E0890_timeNetModel);
 }

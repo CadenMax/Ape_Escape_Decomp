@@ -11,6 +11,9 @@
 #include "roomobj.h"
 #include "player.h"
 #include "collision.h"
+#include "card.h"
+#include "sound.h"
+#include "effect.h"
 
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
@@ -22,17 +25,9 @@ typedef struct Zone {
 extern s32 D_800EC310_playerStateFlags;
 extern u16 D_800AE9D0_rand1;
 
-extern u32 Save_ProgressByte_8009648C(u32 idx);
-extern s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other);
 extern s32 Sound_SetBGMVolume_80086488(s32 mode, s32 vol);
-extern s32 Cutscene_IsActive_8009B880(void);
-extern void Cutscene_Request_8009B890(u8 scene);
 extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
-extern void Effect_DrawBolt_8006F2D4(SVECTOR *from, SVECTOR *to, u16 seed);
-extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
 extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
 extern s32 Room_SetRoom46Files_80010CDC(s32);
 
 s32 Mechanism_ProgressCutsceneInit_8013D000(Mechanism *self) {

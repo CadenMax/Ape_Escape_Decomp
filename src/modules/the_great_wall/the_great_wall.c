@@ -15,6 +15,10 @@
 #include "game.h"
 #include "roomobj.h"
 #include "roommodel.h"
+#include "matrix.h"
+#include "effect.h"
+#include "sound.h"
+#include "pad.h"
 
 typedef struct SPad {
     u16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484 reads scratchpad +0)
@@ -81,61 +85,28 @@ extern s32 D_800EC2CC_playerPosZ;
 extern GameHi D_800F4410_gameHi;
 extern s16 D_800EC2F8_playerFloorObj;
 
-extern void Camera_GetAimPoint_8004B914(s32, s32, u16 *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
-extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 extern void VectorNormalSS(SVECTOR *dst, SVECTOR *src);
-extern void Matrix_Identity_8004639C(void *m);
 extern void RotMatrixY(s32, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void Effect_SpawnRings_800702E4(s16 *, u8 *, s32, s32, s16 *);
-extern void Effect_Spawn_80069918(s32, SVECTOR *);
-extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
-extern void Effect_SpawnPuffStill_8006D5C8(SVECTOR *);
-// Called through a cast where the bytes need it: calls that read an s32 return value.
-extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
-extern void Obj_PlaySE_80055424(Zako *, s32);
-extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
-extern void Zako_EmptyStub_80058154(Zako *, s16);
-extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern s32 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, void *arg2);
-extern s32 Zako_FollowPath_800585F0(Zako *z, s16 speed, s8 pingPong, s8 use3D);
 extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
-extern void Zako_Kill_80051EB8(Zako *, s32);
 extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void Zako_EnableCollision_80051DEC(Zako *);
-extern s32 Player_WithinXZ_80057114(s32 x, s32 z, s32 radius);
 extern s16 Zako_MoveToPathPoint_80058420(Zako *z, u8 point, s8 use3D, s16 speed);
 extern s32 Zako_IsInViewCone_800565E4(Zako *, s32, s32, s32, s32);
 extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern void EnemyShot_Spawn_80059324(SVECTOR *, Zako *, s32, s32);
 extern int abs(int);
 extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
 extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
 extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
 extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
 extern void memset(void *, int, int);
-extern void Effect_StartLightColumn_8006B37C(SVECTOR *);
-extern void Zako_SetTypeModel_80052058(Zako *, s32);
 extern s32 Vec_Length_80046638(s32, s32, s32);
 extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
-extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
-// Called through a cast where the bytes need it: calls that pass 3 arguments.
-extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void Zako_TriggerGenerator_80052D0C(s8 trigger);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void Mechanism_HazardBox_80091E04(s32, Vec6 *, s32);
-extern void Matrix_FromScale_800147F0(SVECTOR *, s32);
-extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
-// Called through a cast where the bytes need it: calls that pass 4 arguments.
-extern void Pad_Vibrate_8001418C(s32, s32, s32);
 extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
-// Called through a cast where the bytes need it: calls that pass 1 argument.
-extern void Sound_PlaySE_800878D0(s32, RoomObj *);
 extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
 s32 GreatWall_ExtendPairHit_8013FC68(s16 arg0, Vec3s *pos, s32 side, s32 arg3);
@@ -155,7 +126,7 @@ void GreatWall_CameraArcHook_8013D000(s32 cam) {
     sp->focusX = D_800EC2A0_player.posX;
     sp->focusY = D_800EC2A0_player.posY;
     sp->focusZ = D_800EC2A0_player.posZ;
-    Camera_GetAimPoint_8004B914(cam, 2, aim);
+    Camera_GetAimPoint_8004B914((CameraActor *)cam, 2, (SVECTOR *)aim);
     ofs = (D_800E6980_camZoneBox.centre.vx - (s16)sp->focusX) + D_800E6980_camZoneBox.half.vx;
     max = D_800E6980_camZoneBox.half.vx * 2;
     aim[1] += D_800E6980_camZoneBox.half.vy;
@@ -173,11 +144,11 @@ void GreatWall_CameraArcHook_8013D000(s32 cam) {
     sp->atTargetX = D_800EC2A0_player.posX;
     sp->atTargetZ = D_800EC2A0_player.posZ;
     sp->atTargetY = aim[1] - 0x1EA;
-    Camera_EaseAt_80047578(cam, 4, 4, 4);
+    Camera_EaseAt_80047578((CameraActor *)cam, 4, 4, 4);
     sp->eyeTargetX = aim[0] + ((rcos(angle) * D_800E6980_camZoneBox.half.vx) >> 12);
     sp->eyeTargetZ = aim[2] - ((rsin(angle) * D_800E6980_camZoneBox.half.vz) >> 12);
     sp->eyeTargetY = aim[1] - 0x400;
-    Camera_EaseEye_80047484(cam, 4, 4, 4);
+    Camera_EaseEye_80047484((CameraActor *)cam, 4, 4, 4);
 }
 
 void GreatWall_CameraSideHook_8013D20C(MyActor *cam) {
@@ -190,7 +161,7 @@ void GreatWall_CameraSideHook_8013D20C(MyActor *cam) {
     sp[2].vx = D_800EC2A0_player.posX;
     sp[2].vy = D_800EC2A0_player.posY;
     sp[2].vz = D_800EC2A0_player.posZ;
-    Camera_GetAimPoint_8004B914((s32)cam, 2, (u16 *)&pos);
+    Camera_GetAimPoint_8004B914((CameraActor *)cam, 2, &pos);
     dir.vy = 0;
     dir.vx = (u16)sp[2].vz - (u16)pos.vz;
     dir.vz = (u16)pos.vx - (u16)sp[2].vx;
@@ -205,8 +176,8 @@ void GreatWall_CameraSideHook_8013D20C(MyActor *cam) {
     sp[1].vz = (u16)sp[2].vz + ((dir.vz * radius) >> 12);
     sp[0].vx = (u16)sp[2].vx - ((dir.vx * radius) >> 12);
     sp[0].vz = (u16)sp[2].vz - ((dir.vz * radius) >> 12);
-    Camera_EaseAt_80047578((s32)cam, 2, 0x10, 2);
-    Camera_EaseEye_80047484((s32)cam, 2, 0x10, 2);
+    Camera_EaseAt_80047578((CameraActor *)cam, 2, 0x10, 2);
+    Camera_EaseEye_80047484((CameraActor *)cam, 2, 0x10, 2);
 }
 
 // Also called by main Mechanism_Signal_8005B8A0 (cmd 2) when the room is 0x29.
@@ -220,8 +191,8 @@ void GreatWall_HitEffect_8013D358(s16 x, s32 y, s16 z) {
     pos[2] = z;
     dir[0] = 0;
     dir[1] = 0;
-    Effect_SpawnRings_800702E4(pos, D_80141B54_hitRings, 1, 4, dir);
-    Effect_Spawn_80069918(0x112, (SVECTOR *)pos);
+    Effect_SpawnRings_800702E4((SVECTOR *)pos, (RingEffect *)D_80141B54_hitRings, 1, 4, (SVECTOR *)dir);
+    Effect_Spawn_80069918(0x112, pos);
 }
 
 // ---- Zako type 0x3D -------------------------------------------------------
@@ -235,7 +206,7 @@ void ZakoAI_Type3D_LandDust_8013D3BC(s16 x, s16 y, s16 z) {
     pos.x = x;
     pos.y = by;
     pos.z = z;
-    Effect_SpawnRings_800702E4((s16 *)&pos, D_80141B00_type3DLandRings, 1, 4, 0);
+    Effect_SpawnRings_800702E4((SVECTOR *)&pos, (RingEffect *)D_80141B00_type3DLandRings, 1, 4, 0);
 
     for (i = 0x18; i >= 0; i--) {
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
@@ -244,7 +215,7 @@ void ZakoAI_Type3D_LandDust_8013D3BC(s16 x, s16 y, s16 z) {
         pos.y = by + (D_800AE9D0_rand1 >> 0xB);
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
         pos.z = z + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
-        Effect_Spawn_80069918(0x16, (SVECTOR *)&pos);
+        Effect_Spawn_80069918(0x16, &pos);
     }
 }
 
@@ -261,7 +232,7 @@ void ZakoAI_Type0D_MoveShot_8013D4F0(Zako *z) {
         pos.vx = z->unkBC;
         pos.vy = z->unkBE;
         pos.vz = z->unkC0;
-        Effect_SpawnPuffStill_8006D5C8(&pos);
+        Effect_SpawnPuffStill_8006D5C8((struct PuffBytes *)&pos);
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x50, pos.vx, pos.vy, pos.vz, z->attack, z->collFlags);
 
         if (z->unk8F >= 0x33) {
@@ -393,7 +364,7 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
         obj->flags.w &= ~0x1000;
         obj->pathIdx = 1;
         obj->flags.w &= ~0x40;
-        Zako_WarpToPathPoint_80058658(obj, 0);
+        Zako_WarpToPathPoint_80058658((int)obj, 0);
         Zako_FacePathPoint_8005868C(obj, 1);
         obj->velY = 0x64;
         obj->homeY = obj->posY;
@@ -871,7 +842,7 @@ void ZakoAI_Type19_StartColumnEffect_8013EB20(Zako *z) {
     pos.vy = z->posY;
     pos.vz = z->posZ;
     fxPos = pos;
-    Effect_StartLightColumn_8006B37C(&fxPos);
+    Effect_StartLightColumn_8006B37C((Bytes8 *)&fxPos);
 }
 
 void ZakoAI_Type19_Update_8013EB9C(Zako *z) {
@@ -1023,7 +994,7 @@ s32 Mechanism_WobbleOnHitUpdate_8013EFB0(Mechanism *se) {
         if (obj->contact >= 0) {
             se->state = 1;
             se->unk6 = se->unkA;
-            Sound_PlaySEAt_80087AF8(0xAC, obj);
+            Sound_PlaySEAt_80087AF8(0xAC, (Vec3u *)obj);
             Camera_Shake_80048A20(0);
             GreatWall_HitEffect_8013D358(obj->x, obj->y, obj->z);
             Zako_TriggerGenerator_80052D0C(1);
@@ -1111,7 +1082,7 @@ s32 Mechanism_CarriedHazardUpdate_8013F240(Mechanism *self, s32 arg1) {
     box.a = obj->sizeX + 0x60;
     box.b = obj->sizeY * 2;
     box.c = obj->sizeZ + 0x60;
-    Mechanism_HazardBox_80091E04(kind, &box, 0x80);
+    Mechanism_HazardBox_80091E04(kind, (struct HazardArea *)&box, 0x80);
     return 0;
 }
 
@@ -1368,7 +1339,7 @@ s32 Mechanism_ExtendPairUpdate_8013F8FC(MechanismList *c) {
             c->state = (c->list[6] == 3) ? 1 : 3;
             c->unk6 = 0x1000;
             c->list[5] = 0x199;
-            Sound_PlaySEAt_80087AF8(0xAD, obj);
+            Sound_PlaySEAt_80087AF8(0xAD, (Vec3u *)obj);
         }
         break;
     case 6:
@@ -1384,9 +1355,9 @@ s32 Mechanism_ExtendPairUpdate_8013F8FC(MechanismList *c) {
     v.vy = 0x1000;
     v.vx = 0x1000;
     v.vz = c->list[3];
-    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->list[1]].rotOrMtx);
+    Matrix_FromScale_800147F0((unsigned short *)&v, (unsigned short *)(D_800B4E24_roomModels[c->list[1]].rotOrMtx));
     v.vz = c->list[4];
-    Matrix_FromScale_800147F0(&v, D_800B4E24_roomModels[c->list[2]].rotOrMtx);
+    Matrix_FromScale_800147F0((unsigned short *)&v, (unsigned short *)(D_800B4E24_roomModels[c->list[2]].rotOrMtx));
     return 0;
 }
 
@@ -1446,6 +1417,7 @@ s32 Mechanism_BreakOnTriggerAltUpdate_8013FDC8(Mechanism *a) {
             obj = &D_800EC410_game.roomObjs[a->roomObj];
             obj->flags |= 0x8000;
             a->state = 2;
+            // Called through a cast where the bytes need it: calls that pass 4 arguments.
             ((void (*)(s32, s32, s32, Mechanism *))Pad_Vibrate_8001418C)(0, 1, 3, a);
             model = obj->model;
             if (model >= 0) {
@@ -1509,7 +1481,8 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Mechanism *self) {
         if (D_800EC410_game.playerMode == 0) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             self->state = 2;
-            Sound_PlaySE_800878D0(0x9C, obj);
+            // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 1.
+            ((s32 (*)(s32, RoomObj *))Sound_PlaySE_800878D0)(0x9C, obj);
             camId = self->unkE;
             if (camId > 0) {
                 EventCam_Start_8004D3BC(camId - 1);
@@ -1558,6 +1531,7 @@ s32 Mechanism_RaiseTiltUpdate_801400B8(Mechanism *self) {
         if (self->unk6 >= 0x4AB) {
             self->unk6 = 0x4AA;
             self->state = 2;
+            // Called through a cast where the bytes need it: calls that pass 3 arguments.
             ((void (*)(s32, void *, s32))Sound_PlaySEAt_80087AF8)(0xB1, obj, 2);
         }
     } else {
@@ -1738,7 +1712,7 @@ s32 GreatWall_CountGrowApply_801404B0(RoomObj *obj, Mechanism *ctl) {
 
     temp = obj->model;
     if (temp >= 0) {
-        Matrix_FromScale_800147F0((SVECTOR *)&scale, D_800B4E24_roomModels[temp].rotOrMtx);
+        Matrix_FromScale_800147F0((unsigned short *)&scale, (unsigned short *)D_800B4E24_roomModels[temp].rotOrMtx);
     }
 
     return 0;
@@ -1795,7 +1769,7 @@ s32 Mechanism_SinkRiseUpdate_8014066C(Mechanism *se) {
         if (se->unkC < se->unk6) {
             se->unk6 = 0x1000;
             se->state = 2;
-            Sound_PlaySEAt_80087AF8(0xAE, obj);
+            Sound_PlaySEAt_80087AF8(0xAE, (Vec3u *)obj);
         }
 
         obj->sizeY = 0;
@@ -1822,7 +1796,7 @@ s32 Mechanism_SinkRiseUpdate_8014066C(Mechanism *se) {
         if (se->unk10 < se->unk6) {
             se->unk6 = 0;
             se->state = 0;
-            Sound_PlaySEAt_80087AF8(0xAF, obj);
+            Sound_PlaySEAt_80087AF8(0xAF, (Vec3u *)obj);
         }
 
         obj->sizeY = obj->unk34;
@@ -2045,9 +2019,9 @@ s32 Mechanism_RotateBarUpdate_80140EB0(Mechanism *ctrl) {
             ctrl->unk6 = 0;
 
             if (a->contact >= 0) {
-                Sound_PlaySEAt_80087AF8(0xB4, a);
+                Sound_PlaySEAt_80087AF8(0xB4, (Vec3u *)a);
             } else {
-                Sound_PlaySEAt_80087AF8(0xB4, b);
+                Sound_PlaySEAt_80087AF8(0xB4, (Vec3u *)b);
             }
         }
         break;
@@ -2076,9 +2050,9 @@ s32 Mechanism_RotateBarUpdate_80140EB0(Mechanism *ctrl) {
             ctrl->unk6 = 0x400;
 
             if (a->contact >= 0) {
-                Sound_PlaySEAt_80087AF8(0xB4, a);
+                Sound_PlaySEAt_80087AF8(0xB4, (Vec3u *)a);
             } else {
-                Sound_PlaySEAt_80087AF8(0xB4, b);
+                Sound_PlaySEAt_80087AF8(0xB4, (Vec3u *)b);
             }
         }
         break;
@@ -2221,6 +2195,7 @@ s32 Mechanism_RiseOnSignalUpdate_80141538(Mechanism *self) {
         if (obj->sizeY < self->unk6) {
             self->unk6 = obj->sizeY;
             self->state = 2;
+            // Called through a cast where the bytes need it: calls that pass 1 argument.
             ((void (*)(s32))Sound_PlaySE_800878D0)(0x81);
         }
 
@@ -2326,7 +2301,7 @@ s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
             self->unk12 = obj->x;
             self->unk14 = obj->y;
             self->unk16 = obj->z;
-            Sound_PlaySEAt_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
             break;
         }
 
@@ -2336,7 +2311,7 @@ s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
         break;
     case 1:
         if (obj->unk32 == 0xB5) {
-            Sound_PlaySEAt_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
         }
 
         if (obj->unk32 >= ((self->unkC * 2) + 1)) {
@@ -2363,13 +2338,13 @@ s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
         break;
     case 3:
         if (obj->unk32 == 0xDD) {
-            Sound_PlaySEAt_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
         }
 
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 0;
-            Sound_PlaySEAt_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
 block_24:
             self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
         }

@@ -44,4 +44,21 @@ typedef struct GpuEnv {
 extern GpuJtb *D_80116440_gpuJtbPtr;
 extern GpuEnv D_80116448_gpuEnv;
 
+// defined elsewhere; declared here for the prototypes below
+struct S_801084B4;
+
+extern DRAWENV *SetDefDrawEnv_80108400(DRAWENV *env, s32 x, s32 y, s32 w, s32 h);
+extern struct S_801084B4 *SetDefDispEnv_801084B4(struct S_801084B4 *env, s16 x, s16 y, s16 w, s32 h);
+extern void LibGpu_checkRECT_801088D4(char *s, RECT *r);
+extern s32 ClearImage_801089F0(RECT *rect, u8 r, u8 g, u8 b);
+extern void LoadImage_80108B18(RECT *rect, u32 *p);
+extern u32 *ClearOTag_80108C90(u32 *ot, s32 n);
+extern void DrawOTag_80108E60(s32 ot);
+extern DRAWENV *PutDrawEnv_80108ED0(DRAWENV *env);
+extern void LibGpu_SetDrawEnv2_8010998C(u8 *d, DRAWENV *env);
+extern void LibGpu_cwc_8010A644(u32 addr);
+extern s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode);
+extern void LibGpu_memset_8010B4D4(s8 *dst, s8 val, s32 n);
+extern void LibEtc_memclr_80111A40(s32 *dst, s32 n);
+
 #endif // MINI3_LIBGPU_H

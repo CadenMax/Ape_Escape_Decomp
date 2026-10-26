@@ -16,6 +16,10 @@
 #include "roomobj.h"
 #include "collision.h"
 #include "roommodel.h"
+#include "hud.h"
+#include "matrix.h"
+#include "effect.h"
+#include "gadget.h"
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
 
@@ -34,7 +38,7 @@ typedef struct {
 } ScreenPos;
 
 // An attach point (D_800E78C0_zakoAttachPoints record, Zako.attach0/attach1): a bone point refreshed each frame.
-typedef struct {
+typedef struct AttachPoint {
     s16 x;                              // the bone point (Zako_GetBonePoint_80051640)
     s16 y;
     s16 z;
@@ -102,9 +106,6 @@ extern void Zako_SetPath_800583DC(Zako *, s32);
 extern void Zako_InitGenerator_80057FF0(Zako *, s32, s32);
 extern void Zako_UnmarkParentKills_80054A28(s32 *);
 extern void EnemyShots_UpdateAndDraw_80059B28(void);
-extern void EmptyStub_8005E030(s32, s32);
-extern s32 Collision_Set_80071EA4(s32, void *, void *);
-extern s32 Target_Add_8007CDE8(void *target);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void func_8013F660(Zako *);
@@ -115,28 +116,12 @@ extern void SetTransMatrix(void *);
 extern s32 RotTransPers(SVECTOR *, ScreenPos *, s32 *, s32 *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
-extern void Matrix_FromDir_8001486C(SVECTOR *, MATRIX *);
-extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void RotMatrixYXZ(SVECTOR *, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void Model_PoseBones_800157A0(Zako *, s32);
-extern void Model_EmitPrims_800180D8(s32 *, PrimHead *, s32 *);
 extern void VectorNormalSS(s32 *, s32 *);
 extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void Shadow_Draw_8001F624(s32 *, s32, s32, s32);
-extern void Model_ProjectVerts_80016A80(Zako *);
-extern void Model_RainbowColours_8001D4C8(s32 *, u16);
-extern void Model_DrawRainbow_8001D550(s32 *, s32 *, Zako *);
-extern void Collision_Remove_80072078(void *);
-extern void Target_Remove_8007CE24(void *);
 extern void *memset(void *, s32, s32);
-extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern void Obj_PlaySE_80055424(Zako *, s32);
-extern void Model_BindAuto_80015BC0(s32, s32);
-extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern CollisionShape *Collision_GetShape_800721D0(s16 id);
-extern void Zako_SpawnHitEffect_800573C0(Zako *, s32, s32, s32);
 
 void Zako_Spawn_800508D8(Zako *z, ZakoSpawn *spawn, s32 spawnIdx);
 void Zako_ClearRoomKills_800509C4(void);
@@ -145,7 +130,7 @@ void Zako_InitSlot_80050D24(Zako *z, s32 type);
 Zako *Zako_FindFreeSlot_80050CD0(void);
 void Zako_UpdateAll_800511C4(void);
 void Zako_DrawAll_80051554(void);
-void Zako_SetTypeModel_80052058(s32 model, s32 type);
+void Zako_SetTypeModel_80052058(Zako *z, s32 type);
 void Zako_SetAnimSet_80052154(Zako *z, s32 type);
 void Zako_EndKnockback_80052900(Zako *z);
 s16 Zako_UpdateKnockback_80052A44(Zako *obj);
@@ -412,7 +397,7 @@ void Zako_InitSlot_80050D24(Zako *z, s32 type) {
     z->homeZ = z->posZ;
     z->homeY = z->posY;
     Zako_SetAnimSet_80052154(z, type);
-    Zako_SetTypeModel_80052058((s32)z, type);
+    Zako_SetTypeModel_80052058(z, type);
     z->dir.pad = 3;
     t = z->type;
     if (t != 0xAD && t != 0x18 && t != 0x30 && t != 0x3B && t != 0x70 && t != 0x8E && t != 0x69 &&
@@ -448,7 +433,7 @@ void Zako_InitSlot_80050D24(Zako *z, s32 type) {
             k = 4;
         }
 
-        Collision_Set_80071EA4(k, &z->posX, z);
+        Collision_Set_80071EA4(k, (CollisionShape *)&z->posX, (CollisionOwner *)z);
 
         if ((z->flags.w >> 27) & 1) {
             Target_Add_8007CDE8(z->rootTrans);
@@ -701,7 +686,7 @@ void Zako_CalcMatrix_800518CC(Zako *z) {
 
     mode = (z->flags.w >> 22) & 3;
     if (mode == 0) {
-        Matrix_FromDirXZ_80014824(&z->dir, (MATRIX *)z->boneMats);
+        Matrix_FromDirXZ_80014824((u16 *)&z->dir, (u16 *)z->boneMats);
     } else if (mode == 1) {
         rot.vx = z->rotX;
         rot.vy = (0x1C00 - z->heading) % 4096;
@@ -742,7 +727,7 @@ void Zako_CalcMatrix_800518CC(Zako *z) {
 void Zako_UpdateHidden_80051A48(Zako *z) {
     if (((z->flags.w >> 13) & 1) && (z->size != 0)) {
         Zako_CalcMatrix_800518CC(z);
-        Model_PoseBones_800157A0(z, 3);
+        Model_PoseBones_800157A0((SkinnedModel *)z, 3);
         Zako_UpdateAttachPoints_800516F8(z);
     }
 
@@ -790,7 +775,8 @@ void Zako_DrawModel_80051AC4(s32 *ot, s32 *verts, BoundModel *obj, s32 tint) {
     sp->emitFlags = 2;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
-    Model_EmitPrims_800180D8(ot, temp, verts);
+    // Called through a cast where the bytes need it: it passes s32 * where the function takes void *; it passes PrimHead * where the function takes ModelPrims; it passes s32 * where the function takes void *.
+    ((void (*)(s32 *, PrimHead *, s32 *))Model_EmitPrims_800180D8)(ot, temp, verts);
 }
 
 void Zako_Draw_80051C20(Zako *z) {
@@ -805,7 +791,7 @@ void Zako_Draw_80051C20(Zako *z) {
     }
 
     Zako_CalcMatrix_800518CC(z);
-    Model_PoseBones_800157A0(z, 3);
+    Model_PoseBones_800157A0((SkinnedModel *)z, 3);
 
     if ((z->flags.w >> 0xD) & 1) {
         Zako_UpdateAttachPoints_800516F8(z);
@@ -815,11 +801,11 @@ void Zako_Draw_80051C20(Zako *z) {
         Zako_PlaceRoomObjAtRidePoint_80051760(z);
     }
 
-    Model_ProjectVerts_80016A80(z);
+    Model_ProjectVerts_80016A80((SkinnedModel *)z);
 
     if ((z->flags.w >> 0x1A) & 1) {
-        Model_RainbowColours_8001D4C8(D_800E7DC0_projVerts, ((ModelHdr *)z->model)->vertCount);
-        Model_DrawRainbow_8001D550((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, z);
+        Model_RainbowColours_8001D4C8((struct RainbowVert *)D_800E7DC0_projVerts, ((ModelHdr *)z->model)->vertCount);
+        Model_DrawRainbow_8001D550(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (struct ProjVertS16 *)D_800E7DC0_projVerts, (struct RainbowModel *)z);
         return;
     }
 
@@ -843,7 +829,7 @@ void Zako_EnableCollision_80051DEC(Zako *z) {
     u32 flags;
 
     if ((z->flags.w & 0x4002) == 0x4002) {
-        Collision_Set_80071EA4(4, &z->posX, z);
+        Collision_Set_80071EA4(4, (CollisionShape *)&z->posX, (CollisionOwner *)z);
         flags = z->flags.w & ~2;
         z->flags.w = flags;
 
@@ -857,7 +843,7 @@ void Zako_DisableCollision_80051E54(Zako *z) {
     u32 flags;
 
     if ((z->flags.w & 0x4002) == 0x4000) {
-        Collision_Remove_80072078(&z->posX);
+        Collision_Remove_80072078((CollisionShape *)&z->posX);
         flags = z->flags.w | 2;
         z->flags.w = flags;
 
@@ -917,14 +903,14 @@ s32 Zako_FindEntryByType_80052008(s32 type) {
     return -1;
 }
 
-void Zako_SetTypeModel_80052058(s32 model, s32 type) {
+void Zako_SetTypeModel_80052058(Zako *z, s32 type) {
     ZakoTypeData *table;
     s32 idx;
 
     table = (ZakoTypeData *)D_800E7894_zakoSpawnPoints;
     idx = Zako_FindEntryByType_80052008(type);
     if (idx != -1) {
-        Model_BindAuto_80015BC0(model, (s32)D_800EC410_game.zakoData + table[idx].modelOfs);
+        Model_BindAuto_80015BC0((SkinnedModel *)z, (u8 *)((s32)D_800EC410_game.zakoData + table[idx].modelOfs));
     }
 }
 
@@ -1014,7 +1000,7 @@ void Zako_StartKnockback_800522C8(Zako *z, SVECTOR *dir, s32 speed, s16 arg3) {
         break;
     }
 
-    Matrix_FromDirXZ_80014824(dir, &mtx);
+    Matrix_FromDirXZ_80014824((u16 *)dir, (u16 *)&mtx);
     ApplyMatrixSV(&mtx, (SVECTOR *)&z->velX, (SVECTOR *)&z->velX);
     Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
     z->hitFlash = 0x14;

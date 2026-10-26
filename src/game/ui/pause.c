@@ -20,6 +20,10 @@
 #include "libgpu.h"
 #include "sound.h"
 #include "cd.h"
+#include "roommodel.h"
+#include "matrix.h"
+#include "mem.h"
+#include "card.h"
 
 //  OFX/OFY (control regs 24/25) written from general registers already shifted
 // by the caller -- local, gte_extra.h style
@@ -194,12 +198,8 @@ void Pause_HubStatusScreen_80082ACC(void);
 extern void StageClock_Stop_8005DD58(void);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern void Model_DrawScreen_800207D4(void *, void *, void *, void *);
 extern void LoadImage(RECT *rect, void *addr);
 extern void SetPriority(u8 *, s32, s32);
-extern void Model_ProjectRigid_800161E0(GadgetModel *, MATRIX *, s32 *);
-extern void Model_Draw_80017CF4(u32 *, s32 *, GadgetModel *);
-extern void Model_DrawWireframe_8001C938(u32 *, s32 *, GadgetModel *);
 extern void DrawSync(s32);
 extern void StoreImage(RECT *, void *);
 extern void ClearOTagR(u32 *, s32);
@@ -213,15 +213,12 @@ extern void RotMatrixZ(s32, MATRIX *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void RotMatrixX(s32, MATRIX *);
 extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void Matrix_Identity_8004639C(void *m);
 extern void Hud_DrawButtonHints_80046BE4(void);
 extern void StageClock_Start_8005DD48(void);
-extern s32 StageClock_GetFreeze_8005DD64(void);
 extern void Hud_DrawCookies_8005E4D8(void);
 extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
 extern void Hud_DrawLivesIcon_8005F62C(s32, s32);
 extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
-extern void Hud_DrawNumber_8005F8AC(s32, s32, s32);
 extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
 extern void Hud_DrawClockIcon_8005FCC4(s32, s32, s32);
 extern s32 Hud_DrawChipCount_8005FDA0(void);
@@ -232,11 +229,8 @@ extern s32 Gadget_Switch_8007ACC4(s32 a, s32 b);
 extern void MagicPunch_Draw_8007CB40(MATRIX *, s32, s32);
 extern void Pause_OptionsInit_80082E10(void);
 extern s32 Pause_OptionsScreen_80082E3C(void);
-extern void Mem_Sfree_8008C144(u8 *);
-extern u8 *Mem_Smalloc_8008C17C(s32);
 extern void DebugText_Reset_8008C470(void);
 extern void Text_SetPos_8008DE90(s16 x, s16 y);
-extern void Text_Print_8008DEA8(u8 *);
 extern s32 Text_WidthUntil_8008DF48(void *s, u16 stop);
 extern s32 Hud_ShowMonkeyPanel_80095324(s32 hold);
 extern s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
@@ -252,11 +246,6 @@ extern void SetDrawTPage(void *, s32, s32, s32);
 extern s32 Save_StageStatus_80096660(s32);
 extern s32 Save_RaceFlags_80096590(s32);
 extern s32 Save_StageCoins_80098090(s32);
-extern s32 TimeAttack_RankTimes_80097F40(s32);
-extern void Hud_DrawRankIcon_8005F6BC(s32, s32, s32, s32);
-extern void Model_EnvMapUVsRigid_80016D80(void *);
-extern void Model_DrawEnvMap_8001CE74(s32, void *, void *);
-extern s32 Save_CurrentScore_80098168(void);
 
 // Link primitive p in front of OT entry ot (include/tag24.h), the OT entry (and in addpBothM the primitive)
 // as a memory operand.
@@ -480,7 +469,7 @@ u8 *Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 arg3, u8 *prim, 
         rot.z = 0;
     }
 
-    Model_DrawScreen_800207D4(&D_800F4D60_itemModel7[button * 16], &pos, &rot, scale);
+    Model_DrawScreen_800207D4((GadgetModel *)&D_800F4D60_itemModel7[button * 16], (SVECTOR *)&pos, (SVECTOR *)&rot, (VECTOR *)scale);
     return D_800EC414_gamePrim;
 }
 
@@ -967,11 +956,11 @@ s32 Pause_Run_8007FAB0(void) {
                         break;
                     case 7:
                         Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[0], &m, D_800E7DC0_projVerts);
-                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, &D_800EC190_rcRemoteModel[0]);
+                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, (BoundModel *)&D_800EC190_rcRemoteModel[0]);
                         m.t[0] += 0x40;
                         RotMatrixX(0x800, &m);
                         Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[4], &m, D_800E7DC0_projVerts);
-                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, &D_800EC190_rcRemoteModel[4]);
+                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, (BoundModel *)&D_800EC190_rcRemoteModel[4]);
                         break;
                     case 5:
                         Matrix_Identity_8004639C(&m3);
@@ -985,12 +974,12 @@ s32 Pause_Run_8007FAB0(void) {
                         break;
                     default:
                         Model_ProjectRigid_800161E0(&D_800EC120_gadgetModels[i], &m, D_800E7DC0_projVerts);
-                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, &D_800EC120_gadgetModels[i]);
+                        Model_Draw_80017CF4(ot, D_800E7DC0_projVerts, (BoundModel *)&D_800EC120_gadgetModels[i]);
                         break;
                     }
                 } else {
                     Model_ProjectRigid_800161E0(&D_800EC120_gadgetModels[0], &m, D_800E7DC0_projVerts);
-                    Model_DrawWireframe_8001C938(ot, D_800E7DC0_projVerts, &D_800EC120_gadgetModels[0]);
+                    Model_DrawWireframe_8001C938(ot, (struct ProjVertS16 *)D_800E7DC0_projVerts, (BoundModel *)&D_800EC120_gadgetModels[0]);
                 }
             }
 
@@ -1150,7 +1139,8 @@ s32 Pause_Run_8007FAB0(void) {
             s32 k;
             Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410_game.stageClock);
             Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410_game.stageClock);
-            k = StageClock_GetFreeze_8005DD64();
+            // Called through a cast where the bytes need it: it reads the short return value as s32.
+            k = ((s32 (*)(void))StageClock_GetFreeze_8005DD64)();
             if (k != 0) {
                 Hud_DrawFreezeGauge_8005FFF4(k);
             }
@@ -1168,7 +1158,7 @@ s32 Pause_Run_8007FAB0(void) {
             Hud_DrawCookies_8005E4D8();
             Hud_DrawLivesIcon_8005F62C(0x14, 0xD0);
             Hud_DrawDigit_8005F7A0(0x34, 0xD8, -1);
-            Hud_DrawNumber_8005F8AC(0x4C, 0xD8, D_800EC410_game.lives - 1);
+            Hud_DrawNumber_8005F8AC((struct XStep24 *)0x4C, 0xD8, D_800EC410_game.lives - 1);
 
             if (Stage_IsTimed_80097758() == 0) {
                 D_800F4E70_hudPanels.chipTimer = 0x51;
@@ -1968,9 +1958,9 @@ void Pause_DrawWobbleModel_800829C0(s32 x, s32 y) {
     RotMatrixZYX(r, &m);
     CompMatrix(&D_800AF180_aspectMatrix, &m, &m);
     Model_ProjectRigid_800161E0((GadgetModel *)mdl, &m, (s32 *)r);
-    Model_EnvMapUVsRigid_80016D80(mdl);
+    Model_EnvMapUVsRigid_80016D80((GadgetModel *)mdl);
     *(u8 *)0x1F8003F4 = 2;
-    Model_DrawEnvMap_8001CE74((s32)D_800EC410_game.ot, r, mdl);
+    Model_DrawEnvMap_8001CE74(D_800EC410_game.ot, (struct ProjVertXY *)r, (BoundModel *)mdl);
     { s32 a = 0xC00000; s32 b = 0x800000; gte_ldOFX(a); gte_ldOFY(b); }
 }
 
@@ -2010,7 +2000,8 @@ void Pause_HubStatusScreen_80082ACC(void) {
     Font_DrawString_8008231C(buf, 0x115 - len * 8, 0x84, 1);
     Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x130, 0xB0);
     Font_DrawString_8008231C(D_800B27A8_successRateLabel, 0x50, 0x50, 2);
-    t = Save_CurrentScore_80098168();
+    // Called through a cast where the bytes need it: it reads an s32 return value.
+    t = ((s32 (*)(void))Save_CurrentScore_80098168)();
     buf = (u8 *)0x1F800000;
     d = t % 10;
     t /= 10;

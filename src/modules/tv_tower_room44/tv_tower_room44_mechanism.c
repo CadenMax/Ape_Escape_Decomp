@@ -12,9 +12,7 @@
 
 extern s32 D_800EC2CC_playerPosZ;
 extern u16 D_800E6A7E_zako0Status;
-extern s32 Cutscene_IsActive_8009B880(void);
 
-extern void Cutscene_Request_8009B890(u8 scene);
 extern void TVTower_Boss_Start_80140760(void);
 
 s32 Mechanism_BossEventInit_8013D000(Mechanism *ev) {

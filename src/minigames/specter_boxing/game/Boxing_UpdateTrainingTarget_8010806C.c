@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
 extern s32 Boxing_Hypot_80111B30(s32, s32);
 

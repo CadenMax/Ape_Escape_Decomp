@@ -1,4 +1,7 @@
 // Zako_WarpToPathPoint_80058658 - verified byte-identical
+#include "ctx.h"
+#include "zako.h"
+
 void Zako_WarpToPathPoint_80058658(int z, int point)
 {
     int p;

@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "libcd.h"
 #include "minigame_heap.h"
+#include "boxing.h"
 
 typedef struct Arc {
     CdlFILE file;

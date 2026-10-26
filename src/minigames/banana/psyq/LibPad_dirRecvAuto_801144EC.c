@@ -2,8 +2,6 @@
 #include "mini3_libpad.h"
 
 extern void (*D_80118C04_padFuncClrInfo)(PadPort *);
-extern s32 LibPad_dirChkEngCmd_8011482C(PadPort *);
-extern s32 LibPad_padRecvAtLoadInfo_80112EE4(PadPort *);
 
 // Psy-Q LIBPAD padseqd.obj internal, a variant of main's LIBPAD_PADSEQD_144 (0.78 op match, not the same code): direct-mode sequence step.
 void LibPad_dirRecvAuto_801144EC(PadPort *p) {
@@ -55,7 +53,7 @@ void LibPad_dirRecvAuto_801144EC(PadPort *p) {
         case 0xFF:
             break;
         default:
-            if (p->recvFunc != 0) { p->step += p->recvFunc(p); } else { p->step += LibPad_padRecvAtLoadInfo_80112EE4(p); }
+            if (p->recvFunc != 0) { p->step += p->recvFunc(p); } else { p->step += LibPad_padRecvAtLoadInfo_80112EE4((struct Pad *)p); }
 
             break;
         }

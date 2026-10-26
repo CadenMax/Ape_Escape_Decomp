@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ski.h"
 
 extern u16 D_801403F8_raceFlags;
 extern s16 D_80140460_modelPrimWords;

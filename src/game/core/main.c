@@ -6,6 +6,7 @@
 // padding (build/tu-map/main.tsv). The file name is ours, from Game_Main; no string names it.
 #include "ctx.h"
 #include "game.h"
+#include "cd.h"
 
 // An entry of the game mode table D_800AFB10_modeTable, indexed by Game.gameMode.
 typedef struct GameModeEntry {
@@ -21,7 +22,6 @@ extern void Game_InitSystem_8005CD70(void);
 extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
 extern void Cd_Sync_8001256C(s32);
 extern s32 Load_StartTable_80011104(s32 kind, s32 n);
-extern s32 Load_Poll_800116C0(void);
 extern void Cd_Manage_800125B8(void);
 extern void VSync(s32);
 

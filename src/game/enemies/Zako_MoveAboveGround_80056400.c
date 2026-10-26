@@ -3,7 +3,7 @@
 
 extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
 
-s32 Zako_MoveAboveGround_80056400(Zako *z, s16 height) {
+s16 Zako_MoveAboveGround_80056400(Zako *z, s16 height) {
     s16 y;
 
     z->posX += z->velX;

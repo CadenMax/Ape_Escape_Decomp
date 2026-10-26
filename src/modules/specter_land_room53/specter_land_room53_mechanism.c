@@ -18,6 +18,9 @@
 #include "libgpu.h"
 #include "sound.h"
 #include "debris.h"
+#include "collision.h"
+#include "effect.h"
+#include "card.h"
 
 #define RND ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8)
 
@@ -48,19 +51,12 @@ extern MATRIX D_800E7980_viewMatrix;
 extern s16 D_800EC2F8_playerFloorObj;
 extern u16 D_800E6A7E_zako0Status;
 
-extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
-extern void Effect_Spawn_80069918(s32, void *);
 extern void memset(void *dst, s32 val, s32 len);
-extern void Effect_SpawnGlow_8006EDD8(Vec4s *p, s32 a, s32 b, s32 c);
-extern u32 Save_ProgressByte_8009648C(u32 idx);
-extern void Cutscene_Request_8009B890(u8 scene);
-extern s32 Cutscene_IsActive_8009B880(void);
 extern void SpecterLand_Room53Boss_Activate_8013FC74(void);
-extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 
 // ---- Mechanisms -----------------------------------------------------------
 
@@ -230,7 +226,7 @@ void ZakoAI_Type3A_BreakBurst_80141418(s16 x, s16 y, s16 z) {
     pos.z = z;
     Mechanism_DebrisSpawn_80140D88(&pos, 0x10);
     Effect_Spawn_80069918(0x112, &pos);
-    Effect_SpawnGlow_8006EDD8(&pos, 5, 0x80, 0);
+    Effect_SpawnGlow_8006EDD8((Bytes8 *)&pos, 5, 0x80, 0);
 }
 
 // ---- Mechanisms -----------------------------------------------------------
@@ -341,7 +337,7 @@ s32 Mechanism_StepLiftUpdate_801416D8(Mechanism *self) {
                 obj->flags = (obj->flags & 0xFFF0) | 2;
                 self->unk6 = 1;
                 self->state = 3;
-                Sound_PlaySEAt_80087AF8(0x9C, obj);
+                Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
             }
         } else {
             self->unk6 = 0;
@@ -350,13 +346,13 @@ s32 Mechanism_StepLiftUpdate_801416D8(Mechanism *self) {
     case 3:
         frame = obj->unk32;
         if ((frame == (self->unk10 * 2) + 1) || (frame == (self->unk12 * 2) + 1)) {
-            Sound_PlaySEAt_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
         }
 
         if (obj->unk32 >= (self->unkE * 2) + 1) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             self->state = 0;
-            Sound_PlaySEAt_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
             self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
         }
         break;

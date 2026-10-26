@@ -1,9 +1,9 @@
 #include "ctx.h"
+#include "ski.h"
 
 extern s16 D_80140420_bgmFadeStep;
 extern s16 D_80140372_bgmSeq;
 extern u16 D_80140430_bgmVolume;
-extern s16 Snd_SetSeqVolume_80133C00(s16 seq, s16 vol);
 
 void Ski_StepBGMFade_8011F500(void) {
     u16 old;

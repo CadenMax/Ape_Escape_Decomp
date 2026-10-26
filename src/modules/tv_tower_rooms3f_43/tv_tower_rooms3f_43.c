@@ -24,6 +24,7 @@
 #include "effect.h"
 #include "collision.h"
 #include "debris.h"
+#include "matrix.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -226,88 +227,30 @@ extern s32 D_800E5588_padLeftTurn;
 extern s32 D_800EC0D4_gravt;
 extern u8 D_800E69C2_camLookMode;
 
-extern void Mechanism_Trigger_8008FD10(s32, Mechanism *);
-extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s32);
-extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
-extern s16 RoomObj_AreaMask_80088ACC(RoomObj *);
-extern void Sound_ScaleSEVolume_80087C7C(s32, s32, s32, s32);
 extern s32 Mechanism_ChainRidden_80094B28(s32);
-extern void Mechanism_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
-extern void Matrix_FromScale_800147F0(SVECTOR *, void *);
 extern void Camera_ExitLook_80048450(void);
 extern void Camera_EndRadarView_80048768(void);
 extern void Camera_TrackFocus_80048DF0(CameraActor *);
 extern void Camera_ReadDpad_8004925C(CameraActor *);
-extern void Matrix_FromDirYAxis_80014AA4(SVECTOR *, SVECTOR *, s32, s32);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern void Camera_EaseAt_80047578(s32, s32, s32, s32);
-extern void Camera_EaseEye_80047484(s32, s32, s32, s32);
 extern void Camera_KeepEyeAboveGround_80048F8C(CameraActor *);
-extern void Camera_GetAimPoint_8004B914(s32, s32, LocalVec *);
-extern void Zako_SetTypeModel_80052058(Zako *arg0, s32 arg1);
-extern void Zako_GetAnimTable_800520C8(UnkD80144690 *, s32);
-extern s32 Obj_IsOffscreen_80051430(void *, s32, s32);
-extern void Matrix_FromDir_8001486C(void *, s32);
-extern void Model_PoseBones_800157A0(Obj70 *, s32);
-extern void Model_ProjectVerts_80016A80(Vehicle *);
-extern void Model_DrawEnvOrLit_80016EDC(OtBuf *, s32 *, Obj70 *);
 extern s32 Vec_Length_80046638(s32 x, s32 y, s32 z);
 extern void VectorNormalSS(SVECTOR *a, SVECTOR *b);
-extern void Obj_PlaySE_80055424(Zako *, s32);
-// Called through a cast where the bytes need it: calls that pass s32 where it takes s16; calls that read the return
-// value as s32.
-extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
-extern void Effect_Spawn_80069918(int, short *);
 extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern s32 Zako_AddHitSphere_8005815C(Zako *, s32, s16, s16, s16, s32, s32);
-extern void Zako_AddFrameHook_800575A8(void (*arg0)(void));
 extern void memset(void *dst, s32 val, s32 len);
-extern void Effect_SpawnRings_800702E4(SVECTOR *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
-extern s32 Sound_AddLoopEntry_8008850C(s32, s32, void *);
-extern void Zako_EnableCollision_80051DEC(Zako *);
-extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern EntityInfo *Collision_GetShape_800721D0(s32);
-extern void Zako_SpawnEffect_80057524(Zako *z, s16 effectId, s32 dx, s32 dy, s32 dz);
 extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern void Effect_DrawGlow_8006AC50(void *, s32, s32);
-extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
-extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void Zako_EmptyStub_80058154(Zako *, s16);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern void Effect_SpawnZigzag_80070BD0(void *, s32, s32, s32);
-extern s32 Zako_SeesPlayer_800567D8(Zako *z, s32 fovDeg, s32 minDot, s16 radius);
-extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s16, s16, s16);
-extern s16 Zako_AnimPhaseWave_80056030(Zako *z, s16 a, s16 b, s32 offset);
-extern s32 Zako_FollowPath_800585F0(Zako *z, s16 speed, s8 pingPong, s8 use3D);
-extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
-extern void EnemyShot_Spawn_80059324(SVECTOR *a, Zako *b, s32 c, SVECTOR *d);
-extern void Zako_WarpToPathPoint_80058658(Zako *, s32);
 extern s32 Zako_SeesPlayerFromHome_80056694(Zako *, s32, s32);
-extern s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s16 maxSpeed, s32 accel, s32 decel);
-// Called through a cast where the bytes need it: calls that read an s32 return value.
-extern s16 Zako_MoveToPoint_80055738(Zako *z, s16 x, s16 y, s16 zPos, s32 speed);
-extern s32 Zako_IsOutsideArea_80055390(Zako *z, s16 margin);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
-extern void Effect_SpawnFrom_8006974C(s32, SVECTOR *, void *, s32);
-extern s32 Ground_HeightAt_800433D0(s32, s32, s32, s16 *);
-extern s32 Room_AreaAt_80079858(s32, s32, s32);
-extern void Matrix_FromDirXZ_80014824(SVECTOR *, s32);
 extern s32 Math_StepToward_800463C4(s32 cur, s32 target, s32 step);
-extern void Model_BuildBoneMats_80015524(Vehicle *, s32);
-extern void Model_Draw_80017CF4(void *, MATRIX *, void *);
-extern void Matrix_Identity_8004639C(void *m);
-extern void Model_ProjectRigid_800161E0(void *, MATRIX *, MATRIX *);
-extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
 extern void RotTransSV(void *, void *, void *);
 extern s32 PlayerShot_Fire_80085700(void *pos, void *dir, s32 kind);
-extern void Camera_StartSlingshotAim_8004B4D8(void);
-extern void Anim_DecodeFrame_80014D90(void *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void Boat_UpdateSplashes_8006C018(void);
 
@@ -587,14 +530,14 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
 
-            Sound_PlaySEAt_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
         } else if (D_800EC2F8_playerFloorObj < 0 && c->unk6 != 0) {
             c->unk6 = 0;
         }
         break;
     case 2:
         if (obj->unk32 == ((c->unkC / 2) * 2 | 1)) {
-            Sound_PlaySEAt_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
         }
 
         if (obj->unk32 >= c->unkC * 2 + 1) {
@@ -602,7 +545,7 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
             e = &D_800EC410_game.mechanisms[c->unkE];
             e->state = 5;
             c->state = 1;
-            Sound_PlaySEAt_80087AF8(0x9C, obj);
+            Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
             c->unk6 = (D_800EC2F8_playerFloorObj == c->roomObj);
         }
         break;
@@ -1010,7 +953,8 @@ s32 Mechanism_SpinEaseUpdate_8013E3A4(Mechanism *g) {
             obj = &D_800EC410_game.roomObjs[g->roomObj + 1];
             obj->unk2A = g->unkA;
         } else {
-            Sound_ScaleSEVolume_80087C7C(0xB4, g->unk12, 30 - g->unk6, 30);
+            // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it passes s32 where the function takes s16.
+            ((s32 (*)(s32, s32, s32, s32))Sound_ScaleSEVolume_80087C7C)(0xB4, g->unk12, 30 - g->unk6, 30);
             obj = D_800EC410_game.roomObjs + g->roomObj;
             obj->unk2A = g->unk14 + (g->unkA - g->unk14) * g->unk6 / 30;
             obj = &D_800EC410_game.roomObjs[g->roomObj + 1];
@@ -1196,7 +1140,7 @@ s32 Mechanism_RideSinkUpdate_8013E774(Mechanism *g) {
     }
 
     if (g->unk8 >= 0) {
-        Mechanism_CarryLinked_80094C4C(g->unk8, obj, &g->unk10);
+        Mechanism_CarryLinked_80094C4C(g->unk8, (Vec3s *)obj, (Vec3s *)&g->unk10);
     }
 
     return 0;
@@ -1253,7 +1197,7 @@ s32 Mechanism_PathAppearInit_8013EA44(Mechanism *g) {
         scale.vx = 0x1000;
         scale.vy = 0x1000;
         scale.vz = 0x1000;
-        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
+        Matrix_FromScale_800147F0((unsigned short *)&scale, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
     }
 
     return 0;
@@ -1481,7 +1425,7 @@ void TVTower_TankCamFollow_8013F148(CameraActor *a) {
     a->yaw = (a->behindYaw + d) % 0x1000;
     a->swingTimer = 0;
     a->recenterTimer = 0;
-    Matrix_FromDirYAxis_80014AA4((SVECTOR *)D_800EC300_playerDir, (SVECTOR *)(D_800EC300_playerDir + sizeof(SVECTOR)), (s32)&mtx, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)D_800EC300_playerDir, (s32 *)((SVECTOR *)(D_800EC300_playerDir + sizeof(SVECTOR))), &mtx, 0);
     vec.vx = 0;
     vec.vy = 0;
     vec.vz = -a->dist;
@@ -1495,8 +1439,8 @@ void TVTower_TankCamFollow_8013F148(CameraActor *a) {
     sp->eyeTargetY = sp->focusY - (vec.vy + 0x140);
     sp->eyeTargetX = sp->atTargetX + (t >> 12);
     sp->eyeTargetZ = sp->atTargetZ + ((rsin(a->yaw) * a->dist) >> 12);
-    Camera_EaseAt_80047578((s32)a, 2, 8, 2);
-    Camera_EaseEye_80047484((s32)a, 2, 4, 2);
+    Camera_EaseAt_80047578(a, 2, 8, 2);
+    Camera_EaseEye_80047484(a, 2, 4, 2);
     a->eye.vy += (u16)a->inputEyeY;
     Camera_KeepEyeAboveGround_80048F8C(a);
     a->prevYaw = a->yaw;
@@ -1511,23 +1455,23 @@ void TVTower_CameraHook_8013F37C(s32 cam) {
     sp->focusX = D_800EC2A0_player.posX;
     sp->focusY = D_800EC2A0_player.posY;
     sp->focusZ = D_800EC2A0_player.posZ;
-    Camera_GetAimPoint_8004B914(cam, 2, &vec);
+    Camera_GetAimPoint_8004B914((CameraActor *)cam, 2, (SVECTOR *)&vec);
     vec.y += D_800E698A_camZoneHalfY;
     sp->atTargetX = (vec.x + (s16)sp->focusX) / 2;
     sp->atTargetY = D_800EC2A0_player.posY - 0x190;
     sp->atTargetZ = (vec.z + (s16)sp->focusZ) / 2;
-    Camera_EaseAt_80047578(cam, 6, 6, 6);
+    Camera_EaseAt_80047578((CameraActor *)cam, 6, 6, 6);
     sp->eyeTargetX = sp->focusX + 0x800;
     sp->eyeTargetZ = (vec.z * 3 + (s16)sp->focusZ) / 4;
     sp->eyeTargetY = sp->atTargetY - 0x190;
-    Camera_EaseEye_80047484(cam, 6, 2, 6);
+    Camera_EaseEye_80047484((CameraActor *)cam, 6, 2, 6);
 }
 
 // ---- Zako type 0x42 -------------------------------------------------------
 
 void ZakoAI_Type42_InitPart_8013F4B0(Zako *z, UnkD80144690 *part, s32 model) {
     Zako_SetTypeModel_80052058((Zako *)part, model);
-    Zako_GetAnimTable_800520C8(part, model);
+    Zako_GetAnimTable_800520C8((Zako *)part, model);
     part->animFrame = 0;
     *(s16 *)&part->dir.b[6] = 3;
     part->dir = *(Bytes8 *)&z->dir;
@@ -1540,11 +1484,11 @@ void ZakoAI_Type42_DrawPart_8013F550(s32 idx) {
     Obj70 *obj;
 
     obj = &((Obj70 *)&D_80144690_type42Parts)[idx];
-    if (Obj_IsOffscreen_80051430(obj->pos, 0, 0) == 0) {
-        Matrix_FromDir_8001486C(obj->dir, obj->boneMats);
-        Model_PoseBones_800157A0(obj, 3);
-        Model_ProjectVerts_80016A80((Vehicle *)obj);
-        Model_DrawEnvOrLit_80016EDC((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, obj);
+    if (Obj_IsOffscreen_80051430((VECTOR *)obj->pos, 0, 0) == 0) {
+        Matrix_FromDir_8001486C((SVECTOR *)obj->dir, (MATRIX *)obj->boneMats);
+        Model_PoseBones_800157A0((SkinnedModel *)obj, 3);
+        Model_ProjectVerts_80016A80((SkinnedModel *)obj);
+        Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (SkinnedModel *)obj);
     }
 }
 
@@ -1638,7 +1582,8 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
 }
 
 s32 ZakoAI_Type42_ShotHitGround_8013FA7C(ZakoType42Shot *pos) {
-    return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
+    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+    return ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(pos->x, pos->y, pos->z) < pos->y;
 }
 
 void ZakoAI_Type42_ShotTrail_8013FAC0(short *shot) {
@@ -1684,7 +1629,7 @@ void ZakoAI_Type42_UpdateShots_8013FB40(void) {
                 tmp.y = p->y;
                 tmp.z = p->z;
                 pos = tmp;
-                Sound_PlaySEAt_80087AF8(0x4D, (RoomObj *)&pos);
+                Sound_PlaySEAt_80087AF8(0x4D, (Vec3u *)&pos);
                 p->timer = 0;
                 ZakoAI_Type42_ShotBurst_8013FB00(p);
             } else {
@@ -1696,7 +1641,7 @@ void ZakoAI_Type42_UpdateShots_8013FB40(void) {
                 g->dir.vz = p->vz;
                 VectorNormalSS(&g->dir, &g->dir);
                 ZakoAI_Type42_DrawPart_8013F550(3);
-                owner->hit[0] = Zako_AddHitSphere_8005815C(owner, 0x64, p->x, p->y, p->z, 0x201, 0x203);
+                owner->hit[0] = (s32)Zako_AddHitSphere_8005815C(owner, 0x64, p->x, p->y, p->z, 0x201, 0x203);
             }
         }
     }
@@ -1731,8 +1676,8 @@ void ZakoAI_Type42_EmergeEffect_8013FE00(Zako *z, s32 phase) {
         pos.vy = z->homeY;
         pos.vz = z->homeZ;
         sp18 = pos;
-        Effect_SpawnRings_800702E4(&sp18, &D_80144418_emergeRings[phase * 0xA8], 1, 0, 0);
-        Effect_SpawnRings_800702E4(&sp18, &D_80144418_emergeRings[phase * 0xA8 + 0x54], 1, 0, 0);
+        Effect_SpawnRings_800702E4(&sp18, (RingEffect *)&D_80144418_emergeRings[phase * 0xA8], 1, 0, 0);
+        Effect_SpawnRings_800702E4(&sp18, (RingEffect *)&D_80144418_emergeRings[phase * 0xA8 + 0x54], 1, 0, 0);
     }
 }
 
@@ -1820,7 +1765,8 @@ void ZakoAI_Type42_DrawAnimPart_801400A4(Zako *z) {
 // Called through a cast where the bytes need it: calls that pass no arguments.
 s32 ZakoAI_Type42_CheckValidHit_8014018C(Zako *z) {
     if (((z->contact >> 0x1C) == 0xB) && (Player_WithinXZ_80057114(z->posX, z->posZ, 0x1200) != 0)) {
-        if ((Collision_GetShape_800721D0((u16)z->contact & 0xFFF)->unk24 & 0xFF00) == 0x800) {
+        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the CollisionShape * return value as EntityInfo *.
+        if ((((EntityInfo *(*)(s32))Collision_GetShape_800721D0)((u16)z->contact & 0xFFF)->unk24 & 0xFF00) == 0x800) {
             return 1;
         }
 
@@ -1866,8 +1812,8 @@ s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
         pos.vy = self->posY;
         pos.vz = self->posZ;
         sp18 = pos;
-        Effect_Spawn_80069918(5, (short *)&sp18);
-        Effect_Spawn_80069918(0x108, (short *)&sp18);
+        Effect_Spawn_80069918(5, &sp18);
+        Effect_Spawn_80069918(0x108, &sp18);
         life = self->life;
         self->status = 0;
 
@@ -1915,7 +1861,7 @@ void ZakoAI_Type42_DrawGlow_801404A4(Zako *z, s32 flag) {
     pos[0] = z->posX;
     pos[1] = p->y + 0xF0;
     pos[2] = z->posZ;
-    Effect_DrawGlow_8006AC50(pos, 2, flag != 0);
+    Effect_DrawGlow_8006AC50((SVECTOR *)pos, 2, flag != 0);
 }
 
 s32 ZakoAI_Type42_ReloadTime_801404EC(Zako *self) {
@@ -1968,7 +1914,7 @@ void ZakoAI_Type42_DeathBursts_80140670(Zako *self) {
         pos.x = self->posX + ((rcos(angle) << 8) >> 12);
         pos.y = self->posY - (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9) + 0xFA);
         pos.z = self->posZ + ((rsin(angle) << 8) >> 12);
-        Effect_Spawn_80069918(0x102, (short *)&pos);
+        Effect_Spawn_80069918(0x102, &pos);
         Obj_PlaySE_80055424(self, 0x4D);
         Obj_PlaySE_80055424(self, 0x6C);
     }
@@ -1990,7 +1936,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
         a->attack = 0;
         a->size = 0;
         a->flags.bits.hasAttach = 1;
-        a->attach0 = Zako_AllocAttachPoint_80057160(a, 7, 0xD9);
+        a->attach0 = (s32)Zako_AllocAttachPoint_80057160(a, 7, 0xD9);
         Zako_DisableCollision_80051E54(a);
         a->unkDE = 0;
 
@@ -2045,7 +1991,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
                 v.x = a->posX + ((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1)) >> 8) - 0x80) * 2;
                 v.y = a->posY - (((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1)) >> 8) - 0x12C;
                 v.z = a->posZ + ((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1)) >> 8) - 0x80) * 2;
-                Effect_Spawn_80069918(7, (short *)&v);
+                Effect_Spawn_80069918(7, &v);
                 Effect_SpawnZigzag_80070BD0(&a->posX, 1, 0, 0x100);
 
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0xF) == 0) {
@@ -2128,7 +2074,8 @@ void ZakoAI_Type48_CheckHit_80140DAC(Zako *z) {
         }
 
         Obj_PlaySE_80055424(z, 0x67);
-        Zako_SpawnDeflectSparks_8005746C(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
+        // Called through a cast where the bytes need it: it passes s16 where the function takes s32.
+        ((void (*)(Zako *, s16, s16, s16))Zako_SpawnDeflectSparks_8005746C)(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
     }
 }
 
@@ -2219,7 +2166,7 @@ void ZakoAI_Type06_ShootAtPlayer_8014105C(Zako *z, s32 yOfs, s32 fwd) {
     pos.vx = *(u16 *)&z->posX + (dx >> 12);
     pos.vy = *(u16 *)&z->posY - yOfs;
     pos.vz = *(u16 *)&z->posZ + (dz >> 12);
-    EnemyShot_Spawn_80059324(&pos, z, 2, p);
+    EnemyShot_Spawn_80059324(&pos, z, 2, (s32)p);
 }
 
 void ZakoAI_Type06_Fire_80141214(Zako *z) {
@@ -2270,7 +2217,7 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
         self->flags.w &= ~0x1000;
         self->flags.w &= ~0x3000000;
         self->flags.w |= 0x2000000;
-        Zako_WarpToPathPoint_80058658(self, 0);
+        Zako_WarpToPathPoint_80058658((int)self, 0);
         self->anim = 0;
         self->posY = self->homeY - 0x1A4;
         self->animFrame = self->animTable[0].start;
@@ -2507,6 +2454,7 @@ void ZakoAI_Type12_TurnStep_80141BB0(Zako *z) {
 }
 
 void ZakoAI_Type12_ReturnHome_80141C1C(Zako *z) {
+    // Called through a cast where the bytes need it: calls that read an s32 return value.
     if (((int (*)(Zako *, s16, s16, s16, int))Zako_MoveToPoint_80055738)(z, z->homeX, z->homeY, z->homeZ, 0xA) == 0) {
         Obj_ApplyVelocity_80055510(z);
         return;
@@ -2760,8 +2708,8 @@ s32 Mechanism_ShellShardsUpdate_80142200(void) {
 
 void TVTower_TankShellImpact_8014263C(s32 pos, s32 arg1) {
     TVTower_AddShards_80142080((u16 *)pos, 0x20);
-    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[0], 1, 0, arg1);
-    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[8], 1, 0, arg1);
+    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[0], 1, 0, (SVECTOR *)arg1);
+    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[8], 1, 0, (SVECTOR *)arg1);
 }
 
 // ---- Mechanisms -----------------------------------------------------------
@@ -2776,14 +2724,14 @@ void Mechanism_SpinEaseEffects_801426B0(void) {
             v.vx = -0x1000;
             v.vy = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 6 - 0xD5B;
             v.vz = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 6 + 0x12C;
-            Effect_SpawnFrom_8006974C(0xC8, &v, D_80144608_effectScripts, 0);
+            Effect_SpawnFrom_8006974C(0xC8, (Vec3s *)&v, D_80144608_effectScripts, 0);
         }
     } else {
         for (i = 0; i < 3; i++) {
             v.vx = -0x1000;
             v.vy = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 6 - 0x17F;
             v.vz = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 6 + 0x12C;
-            Effect_SpawnFrom_8006974C(0xC8, &v, D_80144608_effectScripts, 0);
+            Effect_SpawnFrom_8006974C(0xC8, (Vec3s *)&v, D_80144608_effectScripts, 0);
         }
     }
 }
@@ -2817,7 +2765,7 @@ void TVTower_TankRidden_801428E4(void) {
     s32 pressed;
 
     tank = D_800B4E84_vehicle;
-    D_800EC2A0_player.groundY = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
+    D_800EC2A0_player.groundY = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (struct GroundSlope *)&D_800EC2A0_player.slopeX);
     D_800EC2A0_player.prevVelX = (D_800EC2A0_player.moveX << 12) + D_800EC2A0_player.accelX;
     D_800EC2A0_player.prevVelZ = (D_800EC2A0_player.moveZ << 12) + D_800EC2A0_player.accelZ;
     D_800EC2A0_player.prevArea = D_800EC2A0_player.area;
@@ -2847,7 +2795,7 @@ void TVTower_TankRidden_801428E4(void) {
             ApplyMatrixSV(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
         }
 
-        Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, (s32)&m);
+        Matrix_FromDirXZ_80014824((u16 *)&D_800EC2A0_player.dir, (u16 *)&m);
         v.vy = 0;
         v.vx = 0;
         v.vz = -(D_800E53E0_pad.stick.b[3] + D_800E53E0_pad.stick.b[1]) / 2;
@@ -2881,7 +2829,7 @@ void TVTower_TankRidden_801428E4(void) {
     VectorNormalSS(&v, &D_800EC2A0_player.yAxis);
 
     if (D_800E6990_cameraCtl.slingshotAim != 1) {
-        Matrix_FromDirYAxis_80014AA4(&D_800EC2A0_player.dir, &D_800EC2A0_player.yAxis, tank->boneMats, 0);
+        Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, (MATRIX *)tank->boneMats, 0);
         tank->posX = D_800EC2A0_player.posX;
         tank->posY = D_800EC2A0_player.posY;
         tank->posZ = D_800EC2A0_player.posZ;
@@ -2894,23 +2842,23 @@ void TVTower_TankRidden_801428E4(void) {
         D_800F4BF0_boneAngles[1].vx = 0;
         D_800F4BF0_boneAngles[1].vy = 0;
         D_800F4BF0_boneAngles[1].vz = 0;
-        Model_BuildBoneMats_80015524(tank, 3);
-        Model_ProjectVerts_80016A80(tank);
-        Model_Draw_80017CF4(&D_800EC410_game.ot[0x20], ((MATRIX *)&D_800E7DC0_projVerts), tank);
+        Model_BuildBoneMats_80015524((SkinnedModel *)tank, 3);
+        Model_ProjectVerts_80016A80((SkinnedModel *)tank);
+        Model_Draw_80017CF4(&D_800EC410_game.ot[0x20], (&D_800E7DC0_projVerts), (BoundModel *)tank);
         Matrix_Identity_8004639C(&m);
         m.t[2] = 0x20;
         m.t[1] = -0xC8;
         CompMatrix(&D_800E9D20_boneMats, &m, &m);
-        Model_ProjectRigid_800161E0(tank->extra.subModel, &m, ((MATRIX *)&D_800E7DC0_projVerts));
-        Model_Draw_80017CF4(D_800EC410_game.ot, ((MATRIX *)&D_800E7DC0_projVerts), tank->extra.subModel);
+        Model_ProjectRigid_800161E0((struct GadgetModel *)tank->extra.subModel, &m, (s32 *)((&D_800E7DC0_projVerts)));
+        Model_Draw_80017CF4(D_800EC410_game.ot, (&D_800E7DC0_projVerts), (BoundModel *)tank->extra.subModel);
     }
 
     if (tank->hp < 5 && D_800E6990_cameraCtl.slingshotAim != 1) {
         r.vx = tank->rootTrans[0] + ((RAND() >> 8) + 0xFF80); r.vy = tank->rootTrans[1] - (RAND() >> 9); r.vz = tank->rootTrans[2] + ((RAND() >> 8) + 0xFF80);
-        Effect_Spawn_80069918(7, (short *)&r);
+        Effect_Spawn_80069918(7, &r);
 
         if (tank->hp < 3) {
-            Effect_SpawnPuff_8006D5A8(&r);
+            Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&r);
         }
     }
 
@@ -2967,7 +2915,8 @@ void TVTower_TankRidden_801428E4(void) {
     }
 
     if ((D_800EC2A0_player.contact >> 28) == 0xB) {
-        { s32 n = Collision_GetShape_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->unk24 & 0xF; tank->hp -= n; }
+        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the CollisionShape * return value as EntityInfo *.
+        { s32 n = ((EntityInfo *(*)(s32))Collision_GetShape_800721D0)(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->unk24 & 0xF; tank->hp -= n; }
         Sound_PlaySE_800878D0(0x78);
     }
 
@@ -3005,7 +2954,8 @@ void TVTower_TankIdle_801431B0(s32 mode) {
     }
 
     D_800EC410_game.floorIgnoreObj = e->roomObjIdx;
-    tgt = Ground_GetHeight_80043420(e->posX, e->posY, e->posZ);
+    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+    tgt = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(e->posX, e->posY, e->posZ);
     cur = e->posY;
     if (cur < tgt) {
         if ((tgt - cur) > 0x20) {
@@ -3033,13 +2983,13 @@ void TVTower_TankIdle_801431B0(s32 mode) {
     e->rootTrans[0] = e->posX;
     e->rootTrans[1] = e->posY - 0x80;
     e->rootTrans[2] = e->posZ;
-    Matrix_FromDirYAxis_80014AA4(&e->dir, &e->yAxis, e->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&e->dir, (s32 *)&e->yAxis, (MATRIX *)e->boneMats, 0);
     D_800F4BF0_boneAngles[0].vx = 0;
     D_800F4BF0_boneAngles[0].vy = 0;
     D_800F4BF0_boneAngles[0].vz = 0;
-    Model_BuildBoneMats_80015524(e, 1);
-    Model_ProjectVerts_80016A80(e);
-    Model_Draw_80017CF4(D_800EC418_gameOt, (MATRIX *)(&D_800E7DC0_projVerts), e);
+    Model_BuildBoneMats_80015524((SkinnedModel *)e, 1);
+    Model_ProjectVerts_80016A80((SkinnedModel *)e);
+    Model_Draw_80017CF4(D_800EC418_gameOt, &D_800E7DC0_projVerts, (BoundModel *)e);
 
     if (e->hp <= 0) {
         Sound_PlaySE_800878D0(0x79);
@@ -3055,7 +3005,7 @@ void TVTower_TankIdle_801431B0(s32 mode) {
         Effect_Spawn_80069918(7, pos);
 
         if (e->hp < 3) {
-            Effect_SpawnPuff_8006D5A8((SVECTOR *)pos);
+            Effect_SpawnPuff_8006D5A8((struct PuffBytes *)pos);
         }
     }
 }
@@ -3073,7 +3023,7 @@ void TVTower_BoatRidden_801433F0(void) {
     s32 t;
 
     a = D_800B4E84_vehicle;
-    D_800EC2A0_player.groundY = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
+    D_800EC2A0_player.groundY = (s16)Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (struct GroundSlope *)&D_800EC2A0_player.slopeX);
     pad = &D_800E5480_padStick;
     a->extra.oar.sticks = *pad;
     D_800EC2A0_player.prevArea = D_800EC2A0_player.area;
@@ -3262,7 +3212,7 @@ void TVTower_BoatRidden_801433F0(void) {
     D_800EC2A0_player.prevVelX = D_800EC2A0_player.moveX;
     D_800EC2A0_player.prevVelZ = D_800EC2A0_player.moveZ;
     D_800EC2A0_player.prevVelY = D_800EC2A0_player.moveY;
-    Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, a->boneMats);
+    Matrix_FromDirXZ_80014824((u16 *)&D_800EC2A0_player.dir, (u16 *)a->boneMats);
     a->posX = D_800EC2A0_player.posX;
     a->posY = D_800EC2A0_player.posY + (rsin(D_800EC410_game.frame << 6) >> 9);
     a->posZ = D_800EC2A0_player.posZ;
@@ -3275,19 +3225,19 @@ void TVTower_BoatRidden_801433F0(void) {
     D_800F4BF0_boneAngles[2].vx = (a->extra.oar.sticks.rightY << 2) + 0x400;
     D_800F4BF0_boneAngles[2].vy = 0;
     D_800F4BF0_boneAngles[2].vz = (a->extra.oar.sticks.rightX << 2) - 0x380;
-    Model_BuildBoneMats_80015524(a, 3);
-    Model_ProjectVerts_80016A80(a);
-    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (MATRIX *)&D_800E7DC0_projVerts, a);
+    Model_BuildBoneMats_80015524((SkinnedModel *)a, 3);
+    Model_ProjectVerts_80016A80((SkinnedModel *)a);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)a);
 
     if (++D_800EC2A0_player.animFrame >= 0x1E) {
         D_800EC2A0_player.animFrame = 0;
     }
 
-    Matrix_FromDirXZ_80014824(&D_800EC2A0_player.dir, D_800EC2A0_player.boneMats);
+    Matrix_FromDirXZ_80014824((u16 *)&D_800EC2A0_player.dir, (u16 *)D_800EC2A0_player.boneMats);
     RotMatrixY(0x800, (MATRIX *)D_800EC2A0_player.boneMats);
     saved = D_800EC2A0_player.animData;
     D_800EC2A0_player.animData = a->animData;
-    Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
+    Anim_DecodeFrame_80014D90((SkinnedModel *)&D_800EC2A0_player);
     D_800EC2A0_player.animData = saved;
     D_800F4BF0_boneAngles[4].vz -= a->extra.oar.sticks.leftX << 2;
     D_800F4BF0_boneAngles[5].vz += a->extra.oar.sticks.rightX << 2;
@@ -3295,9 +3245,9 @@ void TVTower_BoatRidden_801433F0(void) {
     D_800F4BF0_boneAngles[9].vz += a->extra.oar.sticks.rightX << 1;
     D_800F4BF0_boneAngles[8].vy += a->extra.oar.sticks.leftY << 2;
     D_800F4BF0_boneAngles[9].vy -= a->extra.oar.sticks.rightY << 2;
-    Model_BuildBoneMats_80015524((Vehicle *)&D_800EC2A0_player, 1);
-    Model_ProjectVerts_80016A80((Vehicle *)&D_800EC2A0_player);
-    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (MATRIX *)&D_800E7DC0_projVerts, &D_800EC2A0_player);
+    Model_BuildBoneMats_80015524((SkinnedModel *)&D_800EC2A0_player, 1);
+    Model_ProjectVerts_80016A80((SkinnedModel *)&D_800EC2A0_player);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)&D_800EC2A0_player);
 
     if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xA) {
         Player_SetMode_8007B3D4(0);
@@ -3316,7 +3266,8 @@ void TVTower_BoatIdle_80143F38(void) {
     HwStruct *hw;
 
     actor = D_800B4E84_vehicle;
-    ground = Ground_GetHeight_80043420(actor->posX, actor->posY, actor->posZ);
+    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+    ground = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(actor->posX, actor->posY, actor->posZ);
 
     if (((Room_AreaAt_80079858(actor->posX, actor->posY, actor->posZ) & 0xFFFF) >> 12) == 1) {
         hw = (HwStruct *) 0x1F8003D4;
@@ -3337,7 +3288,7 @@ void TVTower_BoatIdle_80143F38(void) {
         actor->posZ = actor->savedZ;
     }
 
-    Matrix_FromDirXZ_80014824(&actor->dir, actor->boneMats);
+    Matrix_FromDirXZ_80014824((u16 *)&actor->dir, (u16 *)actor->boneMats);
     savedY = actor->posY;
     actor->posY += rsin(D_800EC410_game.frame << 6) >> 9;
     D_800F4BF0_boneAngles[0].vx = 0;
@@ -3349,8 +3300,8 @@ void TVTower_BoatIdle_80143F38(void) {
     D_800F4BF0_boneAngles[2].vx = 0x400;
     D_800F4BF0_boneAngles[2].vy = 0;
     D_800F4BF0_boneAngles[2].vz = -0x380;
-    Model_BuildBoneMats_80015524(actor, 1);
-    Model_ProjectVerts_80016A80(actor);
-    Model_Draw_80017CF4((void *)((s32)D_800EC410_game.ot), (MATRIX *)&D_800E7DC0_projVerts, actor);
+    Model_BuildBoneMats_80015524((SkinnedModel *)actor, 1);
+    Model_ProjectVerts_80016A80((SkinnedModel *)actor);
+    Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)actor);
     actor->posY = savedY;
 }

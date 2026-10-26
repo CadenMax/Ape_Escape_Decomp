@@ -26,6 +26,10 @@
 #include "gadget.h"
 #include "collision.h"
 #include "sound.h"
+#include "mem.h"
+#include "matrix.h"
+#include "effect.h"
+#include "roommodel.h"
 
 // An entry of a state table (PlayerAnimState) with its behaviour word readable by byte.
 typedef struct Anim {
@@ -166,7 +170,7 @@ typedef struct MatrixRot {
 } MatrixRot;
 
 // A push direction: vx and vy as one word, then vz.
-typedef struct {
+typedef struct PushDir {
     s32 xy;                             // 0x00 direction vx and vy as one word
     u16 z;                              // 0x04 direction vz
 } PushDir;
@@ -270,25 +274,17 @@ extern s16 D_800EC3A0_playerFlyTimer;
 extern s32 D_800E5538_padHeld;
 
 extern int abs(int);
-extern u8 *Mem_Smalloc_8008C17C(s32 size);
-extern void Cd_FilePos_80012C0C(CdlFILE *arg0, u16 arg1);
 extern s32 CdPosToInt(CdlLOC *pos);
 extern void CdIntToPos(s32, u8 *);
 extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
-extern void Mem_Sfree_8008C144(void *);
-extern void Player_SetIdleAnim_80032AFC(s32);
-extern s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, void *p);
-extern CollisionShape *Collision_GetShape_800721D0(s16 id);
 extern s32 Game_NoQuitPending_8005DD14(void);
 extern void func_80142808(void);
 extern void Capture_Update_8007C300(void);
 extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
 extern void Player_GroundImpact_8006BFE4(void);
-extern s32 Room_AreaAt_80079858(s32, s32, s32);
 extern void Player_Damage_8005E720(s32);
 extern s32 rsin(s32);
 extern s32 rcos(s32);
-extern void Matrix_FromDirXZ_80014824(void *, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void Player_SwimBoostWake_8006BF70(void);
 extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
@@ -297,29 +293,11 @@ extern void Camera_ExitLook_80048450(void);
 extern s32 Gadget_Switch_8007ACC4(s32, s32);
 extern void Player_SpawnPuff_8006B76C(void);
 extern void memset(void *, s32, s32);
-extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern s32 Cd_PlayXA_80011F6C(s32 track);
-extern void Collision_Set_80071EA4(s32, void *, void *);
-extern void Anim_BlendFrames_80014FC0(Player *, s32, s32, s32);
-extern s32 Anim_FramePtr_80015260(Player *, s32);
-extern void Anim_BlendFramePtrs_8001528C(Player *, s32, s32, s32);
-extern void Anim_DecodeFrame_80014D90(Player *);
-extern void Matrix_Copy_80015F44(s32, void *);
-extern void Matrix_FromDirYAxis_80014AA4(s32 *, s32 *, MATRIX *, s32);
 extern void ScaleMatrix(s32, VECTOR *);
-extern void Model_BuildBoneMats_80015524(Player *, s32);
-extern void Model_ProjectVerts_80016A80(void *);
 extern void SetRotMatrix(s32 *);
 extern void SetTransMatrix(s32 *);
-extern void Model_WobbleBelowWater_8001F454(s32 *, s32, s32);
-extern void Model_EnvMapUVs_80016BB4(Player *);
-extern void Model_DrawEnvMap_8001CE74(OtBuf *, s32 *, Player *);
-extern void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 color);
-extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 extern s32 Math_StepToward_800463C4(s32 cur, s32 target, s32 step);
-extern void Model_Draw_80017CF4(void *, void *, void *);
 extern void Gadget_StopSounds_8007A1E0(s32);
-extern void Model_ProjectRigid_800161E0(void *, void *, s32 *);
 extern void WaterNet_ShotStart_8007C678(void);
 extern void WaterNet_ShotUpdate_8007C72C(void);
 extern void DashHoop_Update_800987C0(void);
@@ -330,30 +308,19 @@ extern void RCCar_DrawRemote_80099D24(void);
 extern void MagicPunch_Update_8007A574(void);
 extern void Propeller_Update_8009B2A0(void);
 extern void Radar_UpdateGadget_80099E50(void);
-extern void EmptyStub_8005E030(s32, s32);
-extern void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot);
-extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
-extern s32 Collision_QuerySurface_80078CFC(s32 a, Box *b, SVECTOR *c);
-extern void Gadget_SpawnHitSpheres_8007C4C8(void *, s32, s32, s32);
 extern void Player_TwoStepJumpBurst_8006C5EC(void);
 extern void Player_SplashIn_8006B8A8(void);
 extern void Radar_ResetGadget_80099E00(void);
 extern void Player_SplashOut_8006B9B0(void);
 extern void Slingshot_Fire_8007AAF8(void);
-extern void Matrix_Identity_8004639C(MATRIX *);
 extern void RotMatrixY(s32, MATRIX *);
 extern void Player_PushEffect_8006CEFC(s32 a0, s32 a1, s32 a2);
 extern void VectorNormalS(VECTOR *, SVECTOR *);
 extern void Camera_EndRadarView_80048768(void);
 extern void Player_HitFlash_8006C320(void);
 extern void Player_SpawnSwimKnockbackEffect_8006C264(void);
-extern s32 Cutscene_IsActive_8009B880(void);
 extern void SetDrawMove(void *, RECT *, s32, s32);
-extern void Effect_DrawGlowLine_8002022C(s32 *, s32 *, s32, s32);
-extern void Model_PoseBones_800157A0(void *, s32);
 extern void ScaleMatrixL(MATRIX *, Vec3i *);
-extern void Model_RainbowColours_8001D4C8(s32 *, u16);
-extern void Model_DrawRainbow_8001D550(s32 *, s32 *, Player *);
 extern void Player_WarpInEffects_8006C98C(void);
 extern void Player_WarpOutEffects_8006CC88(void);
 
@@ -520,7 +487,7 @@ void Player_Update_800607E0(void) {
     sc->states = (Anim *)(D_800EC2A0_player.state < 0x80 ? D_800F4EA0_playerAnimSets[0].states : D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].states);
     sc->transitions = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].transitions;
     sc->script = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
-    D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, &D_800EC2A0_player.slopeX);
+    D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (struct GroundSlope *)&D_800EC2A0_player.slopeX);
 
     if ((*(u16 *)0x1F8003F8 & 0xF) == 1) {
         D_800EC2A0_player.notInPit = 0;
@@ -834,7 +801,7 @@ void Player_Update_800607E0(void) {
             sc->unk10.vx = 0;
             sc->unk10.vy = rsin(D_800EC2A0_player.swimPitch);
             sc->unk10.vz = -rcos(D_800EC2A0_player.swimPitch);
-            Matrix_FromDirXZ_80014824(&sc->newDir, &sc->unk28);
+            Matrix_FromDirXZ_80014824((u16 *)&sc->newDir, (u16 *)&sc->unk28);
             ApplyMatrixSV(&sc->unk28, &sc->unk10, &D_800EC2A0_player.swimDir);
             break;
         case 5:
@@ -1357,7 +1324,7 @@ L62CC8:
                     f->y = D_800F51E0_gadgets.netPos.vy;
                     f->z = D_800F51E0_gadgets.netPos.vz;
                     f->radius = 0x80;
-                    Collision_Set_80071EA4(8, f, &D_800EC2A0_player);
+                    Collision_Set_80071EA4(8, f, (CollisionOwner *)&D_800EC2A0_player);
                     f->attack = 0x100;
                     f->flags = 0;
                 }
@@ -1389,7 +1356,7 @@ L62CC8:
                 f->y = D_800EC2A0_player.posY - 0x100;
                 f->z = D_800EC2A0_player.posZ;
                 f->radius = 0x80;
-                Collision_Set_80071EA4(6, f, &D_800EC2A0_player);
+                Collision_Set_80071EA4(6, f, (CollisionOwner *)&D_800EC2A0_player);
                 f->attack = 0x12;
                 f->flags = 0x201;
             }
@@ -1486,9 +1453,9 @@ static inline void shadow(Player *p, PlayerDrawScratch *sc) {
     VECTOR pad; // unused: places tmp/s1 at sp+0x20/0x28
     SVECTOR tmp;
     SVECTOR s1;
-    Model_EnvMapUVs_80016BB4(p);
+    Model_EnvMapUVs_80016BB4((SkinnedModel *)p);
     sc->unk3F4 = 2;
-    Model_DrawEnvMap_8001CE74((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, p);
+    Model_DrawEnvMap_8001CE74(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (struct ProjVertXY *)D_800E7DC0_projVerts, (BoundModel *)p);
     memset(&s1, 0, 8);
     s1.vx = p->posX;
     s1.vy = p->posY - 0xC0;
@@ -1515,17 +1482,17 @@ void Player_Draw_80063688(void) {
     p = &D_800EC2A0_player;
     if ((p->stateFlags & 0xF0) == 0x20 || p->blendTimer == 0xFFFF) {
         p->blendFrame = p->animFrame + 1;
-        Anim_BlendFrames_80014FC0(p, p->animFrame, p->blendFrame, p->animFrac);
+        Anim_BlendFrames_80014FC0((SkinnedModel *)p, p->animFrame, p->blendFrame, p->animFrac);
     } else if (p->blendTimer == 0xFFFE) {
-        Anim_BlendFrames_80014FC0(p, p->animFrame, p->blendFrame, p->animFrac);
+        Anim_BlendFrames_80014FC0((SkinnedModel *)p, p->animFrame, p->blendFrame, p->animFrac);
     } else if (p->blendTimer != 0) {
-        Anim_BlendFramePtrs_8001528C(p, Anim_FramePtr_80015260(p, p->animFrame), p->blendPose, p->blendTimer * 819);
+        Anim_BlendFramePtrs_8001528C((SkinnedModel *)p, (PackedXYZ *)(Anim_FramePtr_80015260((void **)p, p->animFrame)), (PackedXYZ *)p->blendPose, p->blendTimer * 819);
     } else {
-        Anim_DecodeFrame_80014D90(p);
+        Anim_DecodeFrame_80014D90((SkinnedModel *)p);
     }
 
     if (D_800EC2A0_player.flags & 1) {
-        Matrix_Copy_80015F44(D_800EC2A0_player.boneMats, &D_800EC2A0_player.rootMat);
+        Matrix_Copy_80015F44((void *)D_800EC2A0_player.boneMats, &D_800EC2A0_player.rootMat);
     } else {
         switch (D_800EC2A0_player.state) {
         case 0x46:
@@ -1549,8 +1516,8 @@ void Player_Draw_80063688(void) {
         D_800F4BF0_boneAngles[3].vz -= D_800E53E0_pad.stick.b[3] * 4;
     }
 
-    Model_BuildBoneMats_80015524(q, D_800EC410_game.playerMode == 6 ? 7 : 3);
-    Model_ProjectVerts_80016A80(q);
+    Model_BuildBoneMats_80015524((SkinnedModel *)q, D_800EC410_game.playerMode == 6 ? 7 : 3);
+    Model_ProjectVerts_80016A80((SkinnedModel *)q);
 
     if ((q->area >> 12) == 1 && (D_800EC410_game.cameraArea >> 12) != 1) {
         x = (u16)q->posX;
@@ -1564,7 +1531,7 @@ void Player_Draw_80063688(void) {
         gte_ldv0(&sc->waterPointX);
         gte_rtps();
         gte_ReadSXY2(sxy);
-        Model_WobbleBelowWater_8001F454(D_800E7DC0_projVerts, ((ModelHead *)D_800EC2A0_player.model)->vertCount, sxy >> 16);
+        Model_WobbleBelowWater_8001F454((struct ScreenVert *)D_800E7DC0_projVerts, ((ModelHead *)D_800EC2A0_player.model)->vertCount, sxy >> 16);
     }
 
     w = &D_800EC2A0_player;
@@ -1580,7 +1547,7 @@ void Player_Draw_80063688(void) {
                 w->colour[2] = Math_StepToward_800463C4(w->colour[2], w->colourTarget[2], 4);
             }
 
-            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, w);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)w);
             Light_SetMode_80015D78(3, 0, 0, 0);
         }
     }
@@ -1593,7 +1560,7 @@ void Player_Draw_80063688(void) {
         }
     } else if (Player_IsSwimming_80068BDC() != 0) {
         Model_ProjectRigid_800161E0(&D_800EC1A0_waterNetModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
-        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, &D_800EC1A0_waterNetModel);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)&D_800EC1A0_waterNetModel);
 
         if (D_800E6990_cameraCtl.lookMode != 1 && (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400) &&
             D_800EC388_playerCookies > 0 && D_800F52A0_swimShotTimer == 0) {
@@ -1617,7 +1584,7 @@ void Player_Draw_80063688(void) {
         default:
             e = &D_800EC120_gadgetModels[D_800EC392_heldGadget];
             Model_ProjectRigid_800161E0(e, &D_800E9D20_boneMats[e->model->bone], D_800E7DC0_projVerts);
-            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, e);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)e);
             break;
         case 4:
             DashHoop_Update_800987C0();
@@ -1713,7 +1680,8 @@ void Player_TryLedgeGrab_80063F24(void) {
         return;
     }
 
-    if (D_800EC2A0_player.posY >= Ground_GetHeight_80043420(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ)) {
+    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+    if (D_800EC2A0_player.posY >= ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ)) {
         return;
     }
 
@@ -1723,7 +1691,7 @@ void Player_TryLedgeGrab_80063F24(void) {
 
     D_800EC410_game.queryMode = 1;
     h = Ground_HeightAt_800433D0(D_800EC2A0_player.posX + dir.vx / 32, D_800EC2A0_player.posY - 0x100,
-                      D_800EC2A0_player.posZ + dir.vz / 32, &D_800EC2A0_player.slopeX);
+                      D_800EC2A0_player.posZ + dir.vz / 32, (struct GroundSlope *)&D_800EC2A0_player.slopeX);
     box.x = D_800EC2A0_player.posX + dir.vx / 32;
     box.y = D_800EC2A0_player.posY - 0x100;
     box.z = D_800EC2A0_player.posZ + dir.vz / 32;
@@ -1766,7 +1734,7 @@ void Player_TryLedgeGrab_80063F24(void) {
         return;
     }
 
-    if (Collision_QuerySurface_80078CFC(0, &box, &hit) >= 0) {
+    if (Collision_QuerySurface_80078CFC(0, (s32 *)&box, (s16 *)&hit) >= 0) {
         return;
     }
 
@@ -1811,7 +1779,8 @@ void Player_SetState_80064268(s32 newState) {
         (D_800EC2FE_playerState == 0x46 && newState == 0x47) ||
         (D_800EC2FE_playerState == 0x47 && newState == 0x46)) {
         D_800EC2A0_player.blendTimer = 5;
-        D_800EC2A0_player.blendPose = Anim_FramePtr_80015260(&D_800EC2A0_player, D_800EC2A0_player.animFrame);
+        // Called through a cast where the bytes need it: it passes Player * where the function takes void **; it passes s32 where the function takes int; it reads the int * return value as s32.
+        D_800EC2A0_player.blendPose = ((s32 (*)(Player *, s32))Anim_FramePtr_80015260)(&D_800EC2A0_player, D_800EC2A0_player.animFrame);
     } else if (newState != 0x24 || D_800EC2FE_playerState != newState) {
         D_800EC32C_playerBlendTimer = 0;
     }
@@ -1899,7 +1868,7 @@ loop:
                     ApplyMatrixSV(m, &sv, &o->dir);
                     o->attack = q->unk8;
                     o->flags = q->flags;
-                    Collision_Set_80071EA4(6, o, pl);
+                    Collision_Set_80071EA4(6, o, (CollisionOwner *)pl);
                 }
                 break;
             case 3:
@@ -1917,7 +1886,7 @@ loop:
                         o3->y = pl->posY + sv.vy;
                         o3->z = pl->posZ + sv.vz;
                         o3->radius = q3->radius * 8;
-                        Collision_Set_80071EA4(8, o3, pl);
+                        Collision_Set_80071EA4(8, o3, (CollisionOwner *)pl);
                         o3->attack = 0x100;
                         o3->flags = 0;
                     }
@@ -1932,7 +1901,7 @@ loop:
                         o7->y = cam->netPos.vy;
                         o7->z = cam->netPos.vz;
                         o7->radius = ((ScriptHitSphere *)(script + off))->radius * 8;
-                        Collision_Set_80071EA4(8, o7, pl);
+                        Collision_Set_80071EA4(8, o7, (CollisionOwner *)pl);
                         o7->attack = 0x100;
                         o7->flags = 0;
                     }
@@ -1950,7 +1919,8 @@ loop:
                 sv.vx = s * rcos(q6->pitch << 4) / 4096;
                 sv.vy = rsin(q6->pitch << 4);
                 sv.vz = -rcos(q6->yaw << 4) * rcos(q6->pitch << 4) / 4096;
-                Gadget_SpawnHitSpheres_8007C4C8(&sv, q6->radius * 8, q6->unk8, q6->flags);
+                // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
+                ((void (*)(s32, s32, s32, s32))Gadget_SpawnHitSpheres_8007C4C8)((s32)&sv, q6->radius * 8, q6->unk8, q6->flags);
                 break;
             }
         }
@@ -4181,10 +4151,10 @@ void Player_UpdateIdleAnim_80068838(void) {
     D_800B4E30_idleAnim->obj.posZ = D_800EC2A0_player.posZ;
     D_800B4E30_idleAnim->obj.animFrame = D_800EC2A0_player.animFrame;
     Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, D_800B4E30_idleAnim->obj.boneMats, 1);
-    Model_PoseBones_800157A0(&D_800B4E30_idleAnim->obj, 1);
-    Model_ProjectVerts_80016A80(&D_800B4E30_idleAnim->obj);
+    Model_PoseBones_800157A0((SkinnedModel *)&D_800B4E30_idleAnim->obj, 1);
+    Model_ProjectVerts_80016A80((SkinnedModel *)&D_800B4E30_idleAnim->obj);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts,
-                  &D_800B4E30_idleAnim->obj);
+                  (BoundModel *)&D_800B4E30_idleAnim->obj);
 
     if (D_800B4E30_idleAnim->variant == 5) {
         temp = D_800EC410_game.frame & 0x1F;
@@ -4192,7 +4162,7 @@ void Player_UpdateIdleAnim_80068838(void) {
             temp = 0x20 - temp;
         }
 
-        Effect_DrawGlowLine_8002022C(&D_800E7DC0_projVerts[0x268 / 4], &D_800E7DC0_projVerts[0x270 / 4], temp + 0x18, 0xFF8080);
+        Effect_DrawGlowLine_8002022C((SVECTOR *)&D_800E7DC0_projVerts[0x268 / 4], (SVECTOR *)&D_800E7DC0_projVerts[0x270 / 4], temp + 0x18, 0xFF8080);
     }
 
     scr->states = (Anim *)D_800B4E30_idleAnim->states;
@@ -4248,7 +4218,7 @@ void Player_DrawWarp_80068A50(void) {
 
     timer = D_800EC2A0_player.flyWarpTimer;
     if (timer < 8) {
-        Anim_DecodeFrame_80014D90(&D_800EC2A0_player);
+        Anim_DecodeFrame_80014D90((SkinnedModel *)&D_800EC2A0_player);
         Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, (MATRIX *)(D_800EC2A0_player.boneMats), 0);
         t = 0x1000 - (timer << 9);
         scale.x = t;
@@ -4258,10 +4228,10 @@ void Player_DrawWarp_80068A50(void) {
         ((MATRIX *)D_800EC2A0_player.boneMats)->t[0] = 0;
         ((MATRIX *)D_800EC2A0_player.boneMats)->t[1] = timer << 5;
         ((MATRIX *)D_800EC2A0_player.boneMats)->t[2] = 0;
-        Model_BuildBoneMats_80015524(&D_800EC2A0_player, 7);
-        Model_ProjectVerts_80016A80(&D_800EC2A0_player);
-        Model_RainbowColours_8001D4C8(D_800E7DC0_projVerts, ((ModelHead *)D_800EC2A0_player.model)->vertCount);
-        Model_DrawRainbow_8001D550(D_800EC418_gameOt, D_800E7DC0_projVerts, &D_800EC2A0_player);
+        Model_BuildBoneMats_80015524((SkinnedModel *)&D_800EC2A0_player, 7);
+        Model_ProjectVerts_80016A80((SkinnedModel *)&D_800EC2A0_player);
+        Model_RainbowColours_8001D4C8((struct RainbowVert *)D_800E7DC0_projVerts, ((ModelHead *)D_800EC2A0_player.model)->vertCount);
+        Model_DrawRainbow_8001D550((u32 *)D_800EC418_gameOt, (struct ProjVertS16 *)D_800E7DC0_projVerts, (struct RainbowModel *)&D_800EC2A0_player);
     }
 }
 

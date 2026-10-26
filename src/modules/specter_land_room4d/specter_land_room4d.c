@@ -10,11 +10,10 @@
 #include "roomobj.h"
 #include "roommodel.h"
 #include "collision.h"
+#include "sound.h"
 
-extern void Sound_PlaySEAt_80087AF8(s32, RoomObj *);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
 
 s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self);
 
@@ -36,7 +35,7 @@ s32 Mechanism_SwingPairUpdate_8013D020(Mechanism *self) {
     switch (self->state) {
     case 5:
         if (self->unk10 > 0x200 && self->unk6 == 0) {
-            Sound_PlaySEAt_80087AF8(0x77, obj);
+            Sound_PlaySEAt_80087AF8(0x77, (Vec3u *)obj);
         }
 
         self->unk6 += self->unk8;

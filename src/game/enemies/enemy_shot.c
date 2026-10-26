@@ -12,6 +12,11 @@
 #include "sound.h"
 #include "camera.h"
 #include "gpuwords.h"
+#include "zako.h"
+#include "matrix.h"
+#include "gadget.h"
+#include "effect.h"
+#include "roommodel.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -84,23 +89,10 @@ extern s32 D_800E7DC0_projVerts;
 extern MATRIX D_800E7980_viewMatrix;
 extern u16 D_800AE9D0_rand1;
 
-extern s32 Ground_GetHeight_80043420(s32, s32, s32);
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Matrix_FromDirXZ_80014824(SVECTOR *, MATRIX *);
 extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 extern void *memset(void *, s32, s32);
-extern Projectile *Projectile_Alloc_80084B98(void);
-extern void Projectile_SetLife_80084C88(Projectile *, s32);
-extern void Projectile_Set_80084C18(Projectile *, s16 *, SVECTOR *, s32);
-extern void Projectile_SetTrail_80084C44(Projectile *, s32);
-extern void Projectile_SetHitEffect_80084D48(Projectile *p, s16 effect, u8 hitSE, u8 surfaceSE);
-extern void Effect_Spawn_80069918(s32, s16 *);
-extern void Collision_Set_80071EA4(s32, void *, void *);
-extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
-extern void Matrix_FromDir_8001486C(s16 *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Model_ProjectRigid_800161E0(Model *, MATRIX *, s32 *);
-extern void Model_Draw_80017CF4(OtTagBuf *, s32 *, Model *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 RotTransPers(SVECTOR *, ScreenPos *, s32 *, s32 *);
@@ -122,7 +114,7 @@ void EnemyShots_Init_80059300(void) {
     } while (i >= 0);
 }
 
-s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
+s32 EnemyShot_Spawn_80059324(SVECTOR *pos, void *owner, s32 type, s32 param) {
     SVECTOR v;
     MATRIX m;
     SVECTOR t;
@@ -152,6 +144,7 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
         }
     }
 
+    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     floor = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
     i = 15;
     e = D_800B8DF0_enemyShots;
@@ -162,7 +155,7 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
 
         e->timer = 0;
         e->shape = 0;
-        e->owner = owner;
+        e->owner = (s32)owner;
         e->x = pos->vx;
         e->y = pos->vy;
         e->z = pos->vz;
@@ -187,7 +180,7 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             v.vz = D_800EC2A0_player.posZ - pos->vz;
             tb = &D_800AF8E0_missileLaunchProfiles[k8];
             VectorNormalSS(&v, &v);
-            Matrix_FromDirXZ_80014824(&v, &m);
+            Matrix_FromDirXZ_80014824((u16 *)&v, (u16 *)&m);
             ApplyMatrixSV(&m, &tb->dir, &v);
             e->vx = v.vx;
             e->vy = v.vy;
@@ -252,14 +245,14 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             t.vy = ((SVECTOR *)param)->vy;
             t.vz = ((SVECTOR *)param)->vz;
 
-            if ((e->projectile = Projectile_Alloc_80084B98()) == 0) {
+            if ((e->projectile = (Projectile *)Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
 
-            Projectile_SetLife_80084C88(e->projectile, 0x38);
-            Projectile_Set_80084C18(e->projectile, &e->x, &t, 0);
-            Projectile_SetTrail_80084C44(e->projectile, 1);
-            Projectile_SetHitEffect_80084D48(e->projectile, 0x10A, 0x6B, 0x59);
+            Projectile_SetLife_80084C88((char *)e->projectile, 0x38);
+            Projectile_Set_80084C18((struct Projectile *)e->projectile, (SVECTOR *)&e->x, (s16 *)&t, 0);
+            Projectile_SetTrail_80084C44((struct Projectile *)e->projectile, 1);
+            Projectile_SetHitEffect_80084D48((struct Projectile *)e->projectile, 0x10A, 0x6B, 0x59);
             e->projectile->owner = e->owner;
             Effect_Spawn_80069918(0x10B, &e->x);
             break;
@@ -291,11 +284,11 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             e->vy = t.vy;
             e->vz = t.vz;
 
-            if ((e->projectile = Projectile_Alloc_80084B98()) == 0) {
+            if ((e->projectile = (Projectile *)Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
 
-            Projectile_Set_80084C18(e->projectile, &e->x, &t, k);
+            Projectile_Set_80084C18((struct Projectile *)e->projectile, (SVECTOR *)&e->x, (s16 *)&t, k);
             e->projectile->owner = e->owner;
             e->projectile->gravity = 8;
             e->projectile->unk2A = 0xC01;
@@ -305,13 +298,13 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, s32 owner, s32 type, s32 param) {
             u.vy = ((SVECTOR *)param)->vy;
             u.vz = ((SVECTOR *)param)->vz;
 
-            if ((e->projectile = Projectile_Alloc_80084B98()) == 0) {
+            if ((e->projectile = (Projectile *)Projectile_Alloc_80084B98()) == 0) {
                 return 1;
             }
 
-            Projectile_Set_80084C18(e->projectile, &e->x, &u, 0);
-            Projectile_SetTrail_80084C44(e->projectile, 2);
-            Projectile_SetHitEffect_80084D48(e->projectile, 0x112, 0x5A, 0xFF);
+            Projectile_Set_80084C18((struct Projectile *)e->projectile, (SVECTOR *)&e->x, (s16 *)&u, 0);
+            Projectile_SetTrail_80084C44((struct Projectile *)e->projectile, 2);
+            Projectile_SetHitEffect_80084D48((struct Projectile *)e->projectile, 0x112, 0x5A, 0xFF);
             e->projectile->owner = e->owner;
             Effect_Spawn_80069918(0x118, &e->x);
             break;
@@ -392,14 +385,14 @@ void EnemyShots_Draw_80059B74(void) {
             u.v.vy = e->y;
             u.v.vz = e->z;
             v2 = u.v;
-            Shadow_Draw_8001F624(&v2, e->ground, 0x20, 0);
-            Matrix_FromDir_8001486C(&e->vx, &m);
+            Shadow_Draw_8001F624((s32 *)&v2, e->ground, 0x20, 0);
+            Matrix_FromDir_8001486C((SVECTOR *)&e->vx, &m);
             m.t[0] = e->x;
             m.t[1] = e->y;
             m.t[2] = e->z;
             CompMatrix(&D_800E7980_viewMatrix, &m, &m);
-            Model_ProjectRigid_800161E0(&D_800F4CF0_itemModels[e->model], &m, &D_800E7DC0_projVerts);
-            Model_Draw_80017CF4((OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, &D_800F4CF0_itemModels[e->model]);
+            Model_ProjectRigid_800161E0((GadgetModel *)&D_800F4CF0_itemModels[e->model], &m, &D_800E7DC0_projVerts);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)&D_800F4CF0_itemModels[e->model]);
             continue;
         }
 

@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
+#include "ski.h"
 
 extern u16 D_80140366_textClut;
 extern void MoveImage(RECT *, s32, s32);

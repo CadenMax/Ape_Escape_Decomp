@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "boxing.h"
 
 extern s16 D_80135D98_bufIdx;
 extern s32 NormalClip(s32, s32, s32);

@@ -155,4 +155,69 @@ typedef struct ModelTableEntry {
     u16 hdrOfs;             // 0x4 word offset of the model header in Game.modelTable
 } ModelTableEntry;
 
+// defined elsewhere; declared here for the prototypes below
+struct AnimModel;
+struct GadgetModel;
+struct MonkeyAnim;
+struct ProjVert;
+struct ProjVertS16;
+struct ProjVertXY;
+struct RainbowModel;
+struct RainbowVert;
+struct RigidModelHdr;
+struct ScreenVert;
+struct SubdivQuadGT4;
+struct VramMoveEntry;
+union ModelPrims;
+
+// src/game/graphics/anim.c
+extern void Anim_DecodeFrame_80014D90(SkinnedModel *anim);
+extern void Anim_SampleTable_80014E54(struct AnimModel *anim);
+extern void Anim_SampleEntry_80014F10(SkinnedModel *anim, struct MonkeyAnim *e);
+extern void Anim_BlendFrames_80014FC0(SkinnedModel *anim, s32 frameA, s32 frameB, s32 t);
+extern int *Anim_FramePtr_80015260(void **a0, int i);
+extern void Anim_BlendFramePtrs_8001528C(SkinnedModel *anim, PackedXYZ *p1, PackedXYZ *p2, s32 t);
+extern void Model_GetRootTrans_800154FC(SkinnedModel *mdl, Bytes8 *out);
+extern void Model_BuildBoneMats_80015524(SkinnedModel *mdl, s32 flags);
+extern void Model_PoseBones_800157A0(SkinnedModel *mdl, s32 flags);
+extern void Model_Bind_80015AE0(SkinnedModel *o, u8 *p);
+extern void Model_BindWide_80015B50(SkinnedModel *o, u8 *p);
+extern void Model_BindAuto_80015BC0(SkinnedModel *o, u8 *p);
+extern void RoomModel_Bind_80015C54(RoomModel *rm, RoomModelHdr *hdr);
+extern void RoomModel_BindFromTable_80015CE8(RoomModel *rm, s32 idx);
+extern void Model_BindRigid_80015D30(struct GadgetModel *out, struct RigidModelHdr *hdr);
+extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
+
+// src/game/graphics/model.c
+extern void RoomModel_Project_8001610C(RoomModel *model, MATRIX *m, s32 *out);
+extern void Model_ProjectRigid_800161E0(struct GadgetModel *mdl, MATRIX *m, s32 *out);
+extern void RoomModel_ProjectTurned_800162B4(RoomModel *o, struct ProjVert *out);
+extern void Model_ProjectVerts_80016A80(SkinnedModel *mdl);
+extern void Model_EnvMapUVs_80016BB4(SkinnedModel *mdl);
+extern void Model_EnvMapUVsRigid_80016D80(struct GadgetModel *mdl);
+extern void Model_DrawEnvOrLit_80016EDC(void *ot, void *verts, SkinnedModel *mdl);
+extern void Model_Draw_80017CF4(void *ot, void *verts, BoundModel *mdl);
+extern void Model_DrawWithClut_80017DB4(void *ot, void *verts, BoundModel *mdl, s32 clut);
+extern void Model_DrawFlags0_80017E7C(void *ot, MATRIX *verts, RoomModel *model);
+extern void RoomModel_Draw_80017F1C(void *ot, void *verts, RoomModel *m, s32 emitFlags);
+extern void Model_EmitPrims_800180D8(void *ot, union ModelPrims p, void *verts);
+extern void Model_DrawFlags7_8001A434(void *ot, void *verts, RoomModel *model);
+extern void Model_DrawWireframe_8001C938(u32 *ot, struct ProjVertS16 *v, BoundModel *m);
+extern void Model_DrawEnvMap_8001CE74(u32 *ot, struct ProjVertXY *v, BoundModel *m);
+extern void Model_RainbowColours_8001D4C8(struct RainbowVert *vtx, s32 count);
+extern void Model_DrawRainbow_8001D550(u32 *ot, struct ProjVertS16 *v, struct RainbowModel *obj);
+extern void *Model_SubdivGT4_8001DB94(u32 *ot, void *prim, struct SubdivQuadGT4 *p, s32 depth);
+
+// src/game/graphics/tim.c
+extern void Tim_LoadList_80068D70(u32 *p);
+extern void Vram_MoveList_80069148(struct VramMoveEntry *p);
+
+// src/game/graphics/trail.c
+extern void Ot_SkipEmptyRuns_8001F3C0(u32 ot);
+extern void Model_WobbleBelowWater_8001F454(struct ScreenVert *verts, s32 count, s32 waterY);
+extern void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot);
+extern void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color);
+extern void Model_DrawScreen_800207D4(struct GadgetModel *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale);
+extern void Model_SetFlatColour_80020A40(ModelHdr **mdl, u16 uvOffset, u16 clut, u8 flags, u32 colour);
+
 #endif

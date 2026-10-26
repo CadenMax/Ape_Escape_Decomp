@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
+#include "mini3_libgpu.h"
 
 extern s32 GetVideoMode(void);
 

@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "pad.h"
+#include "boxing.h"
 
 extern s16 D_80135E3C_vibLevel[2];
 extern s16 D_80135E2C_padState[2];
@@ -22,10 +23,7 @@ extern Boxer D_80146380_boxers[];
 
 extern void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode);
 extern void Boxing_DrawHud_80103A20(s16 advance);
-extern void Boxing_EmptyStub_80104D08(s32);
 extern void Boxing_StepAnimScript_8010A02C(Boxer *);
-extern void Boxing_DrawParticles_8010C420(s32);
-extern void Boxing_LoadFile_801112FC(void *, void *);
 extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
 extern void ClearOTag(u32 *, s32);
 extern void AddPrims(u32 *, u32 *, u32 *);

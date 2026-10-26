@@ -3,7 +3,6 @@
 
 extern s16 D_8012EDF8_strengthTable[];
 extern BoxingLadderSlot D_80147770_ladder[];
-extern s32 Boxing_Rand_80111D38(void);
 
 void Boxing_BuildLadder_80117648(s16 playerId) {
     s16 ids[20];
@@ -18,7 +17,8 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
     for (i = 0; i < 20; i++) {
         k = 0x100 - (D_8012EDF8_strengthTable[i] << 8) / 6;
         ids[i] = i;
-        r = Boxing_Rand_80111D38();
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+        r = ((s32 (*)(void))Boxing_Rand_80111D38)();
         r2 = Boxing_Rand_80111D38();
         keys[i] = k + (s16)((r & 0x3F) + (r2 & 0x3F) + 0x400) - 0x3F;
     }
@@ -46,7 +46,8 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
     }
 
     for (i = 0; i < 5; i++) {
-        r = Boxing_Rand_80111D38();
+        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
+        r = ((s32 (*)(void))Boxing_Rand_80111D38)();
         r2 = Boxing_Rand_80111D38();
         r &= 3;
         k = ((5 - i) * 5 + r + (r2 & 3) - 3) / 4;

@@ -9,6 +9,9 @@
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
+#include "debug.h"
+#include "cd.h"
+#include "sound.h"
 
 extern Bytes8 D_801363E0_clearRect;
 extern char D_801363E8_strStage0Demo[];
@@ -17,10 +20,6 @@ extern char D_801363FC_strPushStart[];
 extern void ResetGraph(s32);
 extern void DebugText_Reset_8008C470(void);
 extern s32 Load_StartTable_80011104(s32 kind, s32 n);
-extern void DebugText_Log_8008D144(s32 text, s32 value);
-
-// called with an argument here; every other caller passes none
-extern s32 Load_Poll_800116C0();
 
 extern void DrawSync(s32);
 extern void VSync(s32);
@@ -29,8 +28,6 @@ extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
 extern void ClearImage(void *, s32, s32, s32);
 extern void DebugText_SetPos_8008C4A0(s32, s32);
-extern void DebugText_Printf_8008C7D0(char *, ...);
-extern s32 Sound_PlaySE_800878D0(s32);
 
 s32 Stage0Demo_Run_801361D0(s32 arg0);
 s32 Stage0Demo_Update_80136350(s32 arg0);
@@ -65,7 +62,8 @@ s32 Stage0Demo_LoadRoom0_80136038(void) {
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
 
-        if (Load_Poll_800116C0(0) < 0) {
+        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0 (every other caller passes none).
+        if (((s32 (*)(s32))Load_Poll_800116C0)(0) < 0) {
             break;
         }
 
@@ -121,9 +119,9 @@ s32 Stage0Demo_Run_801361D0(s32 arg0) {
 // and returns -1 (exit); otherwise 0.
 s32 Stage0Demo_Update_80136350(s32 arg0) {
     DebugText_SetPos_8008C4A0(0x82, 0x46);
-    DebugText_Printf_8008C7D0(D_801363E8_strStage0Demo, arg0);
+    DebugText_Printf_8008C7D0((s8 *)D_801363E8_strStage0Demo, arg0);
     DebugText_SetPos_8008C4A0(0x82, 0xD2);
-    DebugText_Printf_8008C7D0(D_801363FC_strPushStart);
+    DebugText_Printf_8008C7D0((s8 *)D_801363FC_strPushStart);
 
     if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
         Sound_PlaySE_800878D0(2);

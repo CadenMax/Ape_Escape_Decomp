@@ -166,6 +166,9 @@ typedef struct CameraActor {
     SVECTOR anchor;         // 0xA8 fixed point for modes 8/9
 } CameraActor;
 
+// A vehicle camera hook of the stage modules (D_80141390_specterFactoryTankCams, D_8014440C_tvTowerTankCams).
+typedef void (*VehicleCamFn)(int);
+
 // One event camera (0x20 bytes): an entry of CameraCtl.eventCams (EventCam_Start_8004D3BC)
 // or CameraCtl.seqCams (EventCam_UpdateSequence_8004D7C0). EventCam_Load_8004D154 turns it
 // into the per-frame steps of D_800B8D80_eventCam. Evidence: docs/camera.md.
@@ -221,7 +224,34 @@ extern CameraCtl D_800E6990_cameraCtl;
 extern void Camera_EndSlingshotAim_8004B530(void);
 extern void Camera_ClearFollowTimers_8004B85C(void);
 extern void Camera_SetAllZonesPersistent_8004BD2C(void);
-extern void Camera_Shake_80048A20(s32);
-extern void EventCam_Start_8004D3BC(s32);
+extern void Camera_Shake_80048A20(s32 level);
+extern void EventCam_Start_8004D3BC(s32 id);
+
+// defined elsewhere; declared here for the prototypes below
+struct AtWords;
+struct FollowInitView;
+
+// src/game/camera/camera.c
+extern void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX *m2, s16 roll);
+extern s32 Camera_Create_80047204(s32 kind, SVECTOR *pos);
+extern void Camera_EaseEye_80047484(CameraActor *cam, s32 nx, s32 ny, s32 nz);
+extern void Camera_EaseAt_80047578(CameraActor *cam, s32 nx, s32 ny, s32 nz);
+
+// src/game/camera/camera_follow.c
+extern void Camera_InitFollow_800493F4(struct FollowInitView *cam);
+extern void Camera_ResetFollowToEye_80049534(void);
+extern void Camera_FollowStep_80049614(CameraActor *cam, s32 mode);
+extern void Slingshot_AimMarker_8004AF98(CameraActor *o);
+extern void Camera_StartSlingshotAim_8004B4D8(void);
+extern void Camera_GetCurrentAt_8004B56C(struct AtWords *out);
+extern void Camera_CallVehicleHook_8004B5B0(int idx, int arg, VehicleCamFn *tbl);
+extern void Camera_FollowBoat_8004B61C(CameraActor *cam);
+
+// src/game/camera/camera_hook.c
+extern void Camera_CallMotionHook_8004D8A0(s32 a0, s32 index);
+
+// src/game/camera/camera_script.c
+extern void Camera_GetAimPoint_8004B914(CameraActor *cam, s32 mode, SVECTOR *out);
+extern void Camera_InitScripted_8004C304(CameraActor *cam);
 
 #endif

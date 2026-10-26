@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "banana.h"
 
 extern u16 *Krom2RawAdd(s32);
 

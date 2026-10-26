@@ -5,6 +5,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"
+#include "hud.h"
 
 // A TILE primitive (Hud_DebugBar fills it at the game's primitive pointer): libgpu.h's TILE.
 
@@ -12,7 +13,7 @@ extern TILE *D_800EC414_gamePrim;
 
 // EmptyStub_8005E030 - verified byte-identical
 // Empty. Player_Draw calls it with (1, 0xFFFFFF), Zako_Update and Unused_CallEmptyStub_8005C9AC also call it.
-void EmptyStub_8005E030(void) {
+void EmptyStub_8005E030(s32 unused0, s32 unused1) {
 }
 
 // Debug bar at y 0xE6, 4 px tall, width = the argument; blue under 200, yellow under 400, red above. Nothing in the game calls it (no call or pointer in any image); redirecting Countdown_Draw's call to it drew the bar in the running game.

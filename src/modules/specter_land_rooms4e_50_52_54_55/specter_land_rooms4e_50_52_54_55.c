@@ -20,6 +20,11 @@
 #include "libgpu.h"
 #include "collision.h"
 #include "debris.h"
+#include "effect.h"
+#include "sound.h"
+#include "matrix.h"
+#include "camera.h"
+#include "card.h"
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -219,92 +224,33 @@ extern s32 D_800EC2C4_playerPosX;
 extern s32 D_800EC2CC_playerPosZ;
 extern s16 D_800AFB04_poweredRideFlag;
 
-// Called through a cast where the bytes need it: calls that pass s32 where it takes s16.
-extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern void RotMatrixZYX(SVECTOR *, MATRIX *);
 extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
-extern void Effect_Spawn_80069918(int, SVECTOR *);
-extern s32 Sound_PlaySE_800878D0(s32 id);
 extern void *memset(void *dst, s32 c, s32 n);
-extern void Effect_SpawnGlow_8006EDD8(SVECTOR *, s32, s32, s32);
 extern int rcos(int);
 extern int rsin(int);
-extern void Effect_SpawnZigzag_80070BD0(void *, int, int, int);
-extern void Obj_PlaySE_80055424(Zako *arg0, s32 arg1);
-extern void Effect_SpawnPuff_8006D5A8(SVECTOR *);
-extern void Effect_SpawnRings_800702E4(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, SVECTOR *arg4);
-extern void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag);
 extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
-extern void Zako_MoveAboveGround_80056400(int a, int b);
-extern s32 Zako_MoveToPoint_80055738(Zako *, s16, s16, s16, s32);
 extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
 extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s16 maxSpeed, s32 accel, s32 decel);
 extern void VectorNormalSS(SVECTOR *a, SVECTOR *b);
-// Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
-extern s32 Zako_AddHitSphereNear_80058240(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
 extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void Zako_EmptyStub_80058154(Zako *, s32);
-extern s32 Zako_AllocAttachPoint_80057160(Zako *, s32, s32);
 extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern s32 Zako_SeesPlayer_800567D8(Zako *z, s32 fovDeg, s32 minDot, s16 radius);
 extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
 extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern s32 Player_WithinXZ_80057114(s32, s32, s32);
-extern void Shadow_Draw_8001F624(VECTOR *, s32, s32, s32);
-extern s32 Sound_AddLoopEntry_8008850C(s32 arg0, s32 arg1, void *arg2);
 extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
-extern void Effect_StartLightColumn_8006B37C(SVECTOR *v);
-extern void Zako_EnableCollision_80051DEC(Zako *);
-// Called through a cast where the bytes need it: calls that read an s32 return value.
-extern void Zako_SetTypeModel_80052058(Zako *, s32);
-extern void Zako_GetAnimTable_800520C8(Deb *, s32);
-extern s32 Obj_IsOffscreen_80051430(s32 *, s32, s32);
 extern void RotMatrixYXZ(s16 *, s32);
-extern void Model_PoseBones_800157A0(Deb *, s32);
-extern void Model_ProjectVerts_80016A80(Deb *);
-extern void Model_DrawEnvOrLit_80016EDC(void *, void *, Deb *);
-extern void Zako_AddFrameHook_800575A8(void (*arg0)(void));
-extern void Zako_AddHitSphere_8005815C(Zako *, s32, s32, s32, s32, s32, s32);
-extern void Effect_SpawnPuffStill_8006D5C8(ZakoType6BPuff *);
 extern s32 Zako_IsPlayerOutOfRangeY_8005650C(Zako *, s32);
 extern s32 Vec_Length_80046638(s32, s32, s32);
-// Called through a cast where the bytes need it: calls that pass a pointer as an integer (or the reverse); calls that
-// read an s32 return value.
-extern void EnemyShot_Spawn_80059324(void *a, Zako *b, int c, SVECTOR *d);
-extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
-extern void Zako_Kill_80051EB8(s32, s32);
-extern void Zako_DropItems_8005218C(Zako *);
 extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
-extern CollisionShape *Collision_GetShape_800721D0(s32);
 extern s32 Collision_GetType_80072214(s32);
 extern s32 Zako_FallToGround_800564AC(Zako *);
-extern void Effect_DrawBolt_8006F2D4(SVECTOR *from, SVECTOR *to, u16 seed);
-extern void Effect_DrawTexturedSphere_8006E614(void *, s32, s32, s32);
-extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
-extern void Zako_SpawnDeflectSparks_8005746C(Zako *, s16, s16, s16);
-extern void Mechanism_Trigger_8008FD10(s32, Mechanism *);
 extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern int Sound_SetSEPosVolume_80087C0C(int unused, short handle, short range, void *position);
-extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
-// Called through a cast where the bytes need it: calls that pass 1 argument.
-extern void Sound_PlaySEAt_80087AF8(s32, void *);
-extern void Matrix_FromScale_800147F0(SVECTOR *, void *);
 extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
-// Called through a cast where the bytes need it: calls that pass 2 arguments; calls that pass 3 arguments.
-extern void EventCam_Start_8004D3BC(s32);
 extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void Collision_Set_80071EA4(s32, CollisionShape *, s32);
-extern u32 Save_ProgressByte_8009648C(u32 idx);
-// Called through a cast where the bytes need it: calls that pass 2 arguments.
-extern void RoomModel_BindFromTable_80015CE8(RoomModel *, s16, RoomObj *);
 extern s32 Sound_StartBGM_80087534(void);
-extern s32 Sound_ScaleSEVolume_80087C7C(s16 arg0, s16 handle, s16 num, s16 den);
-extern s32 Sound_GetStartedBGMSeq_800864F0(void);
 extern void Snd_SetSEVolScale_800A3650(s16 seq, s16 volL, s16 volR);
-extern void Mechanism_CarryLinked_80094C4C(s32, RoomObj *, s16 *);
 
 void ZakoAI_Type6B_UpdatePuffs_8013F0CC(void);
 void ZakoAI_Type08_DrawBolts_80140310(void);
@@ -419,7 +365,7 @@ s32 Mechanism_DebrisUpdate_8013D218(void) {
             if (p->y > p->floor) {
                 p->y = p->floor;
                 p->vy = -p->vy / 3;
-                Effect_Spawn_80069918(4, (SVECTOR *)p);
+                Effect_Spawn_80069918(4, p);
 
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 3) == 0) {
                     Sound_PlaySE_800878D0(0x67);
@@ -480,7 +426,7 @@ void ZakoAI_Type3A_DefeatBurst_8013D6B8(s16 x, s32 y, s16 z) {
     pos.vz = z;
     SpecterLand_AddDebris_8013D028(&pos, 0x10);
     Effect_Spawn_80069918(0x112, &pos);
-    Effect_SpawnGlow_8006EDD8(&pos, 5, 0x80, 0);
+    Effect_SpawnGlow_8006EDD8((Bytes8 *)&pos, 5, 0x80, 0);
 }
 
 // ---- Zako type 0x6B -------------------------------------------------------
@@ -517,7 +463,7 @@ void ZakoAI_Type6B_DamagePuffs_8013D8A8(Zako *actor)
     position.vx = actor->posX + ((rcos(angle) * 256) >> 12);
     position.vy = actor->posY - ((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 9) - 200;
     position.vz = actor->posZ + ((rsin(angle) * 256) >> 12);
-    Effect_SpawnPuff_8006D5A8(&position);
+    Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&position);
 }
 
 void ZakoAI_Type6B_DyingBlast_8013D9A8(Zako *z) {
@@ -530,7 +476,7 @@ void ZakoAI_Type6B_DyingBlast_8013D9A8(Zako *z) {
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     pos[1] = z->posY - (((D_800AE9D0_rand1 & 0xFFFF) >> 9) + 0xFA);
     pos[2] = z->posZ + ((rsin(angle) << 8) >> 12);
-    Effect_Spawn_80069918(0x102, (SVECTOR *)pos);
+    Effect_Spawn_80069918(0x102, pos);
     Obj_PlaySE_80055424(z, 0x6C);
     Obj_PlaySE_80055424(z, 0x4D);
 }
@@ -546,7 +492,7 @@ void ZakoAI_Type6B_DyingBlasts_8013DAC8(Zako *z, u8 unused1, void *unused2) {
 
 void ZakoAI_Type10_ChargeStartEffect_8013DB34(Zako *z) {
     void *attach = (void *)z->attach1;
-    Effect_SpawnRings_800702E4((s32)attach, (s32 *)&D_801440C4_chargeStartRing, 1, 0, &z->dir);
+    Effect_SpawnRings_800702E4(attach, (RingEffect *)&D_801440C4_chargeStartRing, 1, 0, &z->dir);
 }
 
 void ZakoAI_Type10_ChargeTrailEffect_8013DB70(Zako *self) {
@@ -554,7 +500,7 @@ void ZakoAI_Type10_ChargeTrailEffect_8013DB70(Zako *self) {
     s32 attach = z->attach1;
 
     if (D_800EC410_game.frame & 1) {
-        Effect_SpawnRings_800702E4(attach, &D_80144070_chargeTrailRing, 1, 0, &z->dir);
+        Effect_SpawnRings_800702E4((SVECTOR *)attach, (RingEffect *)&D_80144070_chargeTrailRing, 1, 0, &z->dir);
     }
 }
 
@@ -606,7 +552,7 @@ void ZakoAI_Type10_StartWindup_8013DD14(Zako *z) {
 // Called through a cast where the bytes need it: calls that pass 1 argument.
 void ZakoAI_Type10_KeepAboveGround_8013DD60(void) {
     int a;
-    Zako_MoveAboveGround_80056400(a, 0x14);
+    Zako_MoveAboveGround_80056400((Zako *)a, 0x14);
 }
 
 void ZakoAI_Type10_Return_8013DD80(Zako *z) {
@@ -690,8 +636,8 @@ void ZakoAI_Type10_Update_8013E02C(Zako *z) {
         z->drops = 1;
         z->animFrame = z->animTable[0].start;
         z->flags.bits.hasAttach = 1;
-        z->attach0 = Zako_AllocAttachPoint_80057160(z, 0xA, 0x9C);
-        z->attach1 = Zako_AllocAttachPoint_80057160(z, 6, 0x70);
+        z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 0xA, 0x9C);
+        z->attach1 = (s32)Zako_AllocAttachPoint_80057160(z, 6, 0x70);
         Zako_InitOrbit_80055F3C(z, 8);
         z->flags.bits.init = 1;
     }
@@ -818,7 +764,8 @@ void ZakoAI_Type59_Update_8013E340(Zako *obj) {
         v.vx = obj->posX + s;
         v.vy = obj->posY;
         v.vz = obj->posZ + c;
-        Shadow_Draw_8001F624(&v, (Ground_GetHeight_80043420)(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
+        // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+        Shadow_Draw_8001F624((s32 *)&v, ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
     }
 }
 
@@ -850,7 +797,7 @@ void ZakoAI_Type19_StartColumnEffect_8013E6F8(Zako *z) {
     base.vy = z->posY;
     base.vz = z->posZ;
     pos = base;
-    Effect_StartLightColumn_8006B37C(&pos);
+    Effect_StartLightColumn_8006B37C((Bytes8 *)&pos);
 }
 
 void ZakoAI_Type19_Update_8013E774(Zako *z) {
@@ -927,7 +874,7 @@ void ZakoAI_Type6B_LandingRing_8013E990(Zako *z) {
     pos.x = z->posX;
     pos.y = z->posY - 0x1E;
     pos.z = z->posZ;
-    Effect_SpawnRings_800702E4((s32)&pos, (s32 *)D_80144118_landingRing, 1, 0, 0);
+    Effect_SpawnRings_800702E4((SVECTOR *)&pos, (RingEffect *)D_80144118_landingRing, 1, 0, 0);
 }
 
 // Called through a cast where the bytes need it: calls that pass no arguments.
@@ -939,8 +886,9 @@ void ZakoAI_Type6B_ScatterParts_8013E9E0(Type6BScatterPartsObj *obj) {
 
     for (i = 0; i < 7; i++) {
         p = &D_80144688_type6BParts[i];
+        // Called through a cast where the bytes need it: calls that read an s32 return value.
         ((s32 (*)(Deb *, s32))Zako_SetTypeModel_80052058)(p, i + 0x96);
-        Zako_GetAnimTable_800520C8(p, i + 0x96);
+        Zako_GetAnimTable_800520C8((Zako *)p, i + 0x96);
         p->unk64 = 0x1000;
         p->animFrame = 0;
         p->unk62 = 0;
@@ -997,13 +945,13 @@ void ZakoAI_Type6B_UpdateParts_8013ECCC(Zako *z) {
         p->ry = (p->ry + p->spinY) % 4096;
         p->rz = (p->rz + p->spinZ) % 4096;
 
-        if (Obj_IsOffscreen_80051430(&p->x, 0, 0) == 0) {
+        if (Obj_IsOffscreen_80051430((VECTOR *)&p->x, 0, 0) == 0) {
             RotMatrixYXZ(&p->rx, p->boneMats);
-            Model_PoseBones_800157A0(p, 3);
-            Model_ProjectVerts_80016A80(p);
-            Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, p);
+            Model_PoseBones_800157A0((SkinnedModel *)p, 3);
+            Model_ProjectVerts_80016A80((SkinnedModel *)p);
+            Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (SkinnedModel *)p);
             Effect_Spawn_80069918(7, &pos);
-            Effect_SpawnPuff_8006D5A8(&pos);
+            Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&pos);
         }
     }
 }
@@ -1081,7 +1029,7 @@ void ZakoAI_Type6B_UpdatePuffs_8013F0CC(void) {
             p->x = p->x + p->vx;
             p->y = p->y + p->vy;
             p->z = p->z + p->vz;
-            Effect_SpawnPuffStill_8006D5C8(p);
+            Effect_SpawnPuffStill_8006D5C8((struct PuffBytes *)p);
 
             if (p->hurts != 0) {
                 ZakoAI_Type6B_PuffHitTest_8013F018(p);
@@ -1189,6 +1137,7 @@ void ZakoAI_Type6B_FireMissile_8013F390(Zako *obj, s32 k, s32 frame) {
         v.vz = (a[2] * w + b[2] * (16 - w)) / 16;
         t = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = t;
+        // Called through a cast where the bytes need it: calls that pass a pointer as an integer (or the reverse); calls that read an s32 return value.
         ((s32 (*)(SVECTOR *, Zako *, s32, s32))EnemyShot_Spawn_80059324)(&v, obj, 6, (u16)((t >> 8) % 5));
     }
 }
@@ -1213,7 +1162,7 @@ void ZakoAI_Type6B_FireShots_8013F4C8(Zako *obj) {
             v.vy /= 48;
             v.vz /= 48;
             Obj_PlaySE_80055424(obj, 0x58);
-            EnemyShot_Spawn_80059324(a, obj, 1, &v);
+            EnemyShot_Spawn_80059324((SVECTOR *)a, obj, 1, (s32)&v);
         } else if (t == 2) {
             Obj_PlaySE_80055424(obj, 0x58);
         }
@@ -1286,7 +1235,7 @@ void ZakoAI_Type6B_Remove_8013F800(s32 z) {
         Mechanism_Signal_8005B8A0(0xF, 0x1E, 0);
     }
 
-    Zako_Kill_80051EB8(z, 1);
+    Zako_Kill_80051EB8((Zako *)z, 1);
 }
 
 void ZakoAI_Type6B_Explode_8013F850(Zako *z) {
@@ -1685,7 +1634,7 @@ void ZakoAI_Type08_ChargeEffect_801403E8(Zako *z) {
             Obj_PlaySE_80055424(z, 0x8E);
         }
 
-        Effect_DrawTexturedSphere_8006E614(&z->velX, z->countdown * 24, 4, (d << 16) | (d << 8) | d);
+        Effect_DrawTexturedSphere_8006E614((SVECTOR *)&z->velX, z->countdown * 24, 4, (d << 16) | (d << 8) | d);
         z->countdown = z->countdown * 3 / 4;
     }
 }
@@ -1724,8 +1673,8 @@ void ZakoAI_Type08_Fire_80140598(Zako *self) {
 
     vel = &self->velX;
     dir.vz = z >> 4;
-    EnemyShot_Spawn_80059324(vel, self, 2, &dir);
-    Effect_SpawnRings_800702E4((s32)vel, (s32 *)D_8014416C_fireRing, 1, 0, &self->dir);
+    EnemyShot_Spawn_80059324(vel, self, 2, (s32)&dir);
+    Effect_SpawnRings_800702E4(vel, (RingEffect *)D_8014416C_fireRing, 1, 0, &self->dir);
     Obj_PlaySE_80055424(self, 0xA0);
 }
 
@@ -1754,7 +1703,8 @@ s32 ZakoAI_Type08_CheckHit_80140730(Zako *z) {
             return 1;
         }
 
-        Zako_SpawnDeflectSparks_8005746C(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
+        // Called through a cast where the bytes need it: it passes s16 where the function takes s32.
+        ((void (*)(Zako *, s16, s16, s16))Zako_SpawnDeflectSparks_8005746C)(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
         Obj_PlaySE_80055424(z, 0x67);
         return 0;
     }
@@ -2071,7 +2021,7 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Mechanism *p) {
                     p->state = 2;
                 }
 
-                Sound_PlaySEAt_80087AF8(0xB6, e);
+                Sound_PlaySEAt_80087AF8(0xB6, (Vec3u *)e);
                 p->unk6 = 0;
                 break;
             }
@@ -2089,7 +2039,7 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Mechanism *p) {
             }
 
             p->unk14 += 0x80;
-            Sound_PlaySEAt_80087AF8(0xB5, &e->baseX);
+            Sound_PlaySEAt_80087AF8(0xB5, (Vec3u *)&e->baseX);
         }
         break;
     case 1:
@@ -2132,7 +2082,7 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Mechanism *p) {
 
             p->state = 0;
             p->unk14 += 0x80;
-            Sound_PlaySEAt_80087AF8(0xB5, &e->baseX);
+            Sound_PlaySEAt_80087AF8(0xB5, (Vec3u *)&e->baseX);
         }
         break;
     }
@@ -2171,7 +2121,7 @@ s32 Mechanism_CountStretchInit_8014143C(Mechanism *self) {
         scale.vy = 0x1000;
         scale.vx = 0x1000;
         scale.vz = self->unk12;
-        Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
+        Matrix_FromScale_800147F0((unsigned short *)&scale, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
         size = self->unk14 * self->unk12;
         if (size < 0) {
             size += 0xFFF;
@@ -2263,7 +2213,7 @@ s32 Mechanism_CountStretchUpdate_8014153C(Mechanism *self) {
     if (obj->model > 0) {
         scale.x = scale.y = 0x1000;
         scale.z = self->unk12;
-        Matrix_FromScale_800147F0((SVECTOR *)&scale, (void *)D_800B4E24_roomModels[obj->model].rotOrMtx);
+        Matrix_FromScale_800147F0((unsigned short *)&scale, (void *)D_800B4E24_roomModels[obj->model].rotOrMtx);
         prod = self->unk14 * self->unk12;
         if (prod < 0) {
             prod += 0xFFF;
@@ -2423,6 +2373,7 @@ s32 Mechanism_AppearOnTriggerUpdate_80141B4C(Mechanism *self) {
         break;
     case 1:
         if (obj->unk32 == self->unkE) {
+            // Called through a cast where the bytes need it: calls that pass 1 argument.
             ((void (*)(s32))Sound_PlaySEAt_80087AF8)(0x9B);
         }
         break;
@@ -2525,7 +2476,7 @@ s32 Mechanism_GrowOnStepUpdate_80141CB4(Anim *self) {
     scale.y = (self->growFrame << 12) / self->growFrames;
 
     if (obj->model >= 0) {
-        Matrix_FromScale_800147F0((SVECTOR *)&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
+        Matrix_FromScale_800147F0((unsigned short *)&scale, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
     }
 
     return 0;
@@ -2574,6 +2525,7 @@ s32 Mechanism_RunOnTriggerUpdate_8014205C(Mechanism *self) {
         if (state == 1) {
             self->state = state;
             obj->flags = (obj->flags & 0xFFF0) | 2;
+            // Called through a cast where the bytes need it: calls that pass 2 arguments; calls that pass 3 arguments.
             ((void (*)(s32, Mechanism *, s32))EventCam_Start_8004D3BC)(0, self, 1);
             D_800EC410_game.freezeFlags = 7;
         }
@@ -2654,7 +2606,7 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Mechanism *self) {
             obj->sizeY = (obj->unk34 * (self->unkC - self->unk6)) / self->unkC;
 
             if (obj->model >= 0) {
-                Matrix_FromScale_800147F0(&scale, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
+                Matrix_FromScale_800147F0((unsigned short *)&scale, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
             }
         }
         break;
@@ -3199,6 +3151,7 @@ s32 Mechanism_SwapModelInit_80143600(Mechanism *self) {
     e = &D_800EC410_game.mechanisms[self->unk8];
     if (e->state == 1 || Save_ProgressByte_8009648C(0xD) == 5) {
         self->state = 2;
+        // Called through a cast where the bytes need it: calls that pass 2 arguments.
         ((void (*)(void *, s32))RoomModel_BindFromTable_80015CE8)((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5), self->unkE);
     } else {
         self->state = 0;
@@ -3227,6 +3180,7 @@ s32 Mechanism_SwapModelUpdate_8014369C(Mechanism *self) {
         if (trig == 1) {
             self->state = trig;
             self->unk6 = 0x12C;
+            // Called through a cast where the bytes need it: calls that pass 2 arguments.
             ((void (*)(RoomModel *, s32))RoomModel_BindFromTable_80015CE8)(&D_800B4E24_roomModels[self->unkC], self->unkE);
             self->unk14 = Sound_PlayLooped_800879B8(0, 0xB9);
         }
@@ -3275,7 +3229,8 @@ s32 Mechanism_ModelOnTriggerInit_801437B4(Mechanism *self, s32 arg1, RoomObj *ar
                 obj->flags |= 0x8000;
             }
         } else if (mode == 2) {
-            RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[self->unkC], self->unkE, obj);
+            // Called through a cast where the bytes need it: it passes 3 arguments to a function that takes 2; it passes s16 where the function takes s32.
+            ((void (*)(RoomModel *, s16, RoomObj *))RoomModel_BindFromTable_80015CE8)(&D_800B4E24_roomModels[self->unkC], self->unkE, obj);
         }
     } else {
         self->state = 0;
@@ -3315,6 +3270,7 @@ s32 Mechanism_ModelOnTriggerUpdate_801438E8(Mechanism *self, s32 arg1, RoomObj *
                     obj->flags |= 0x8000;
                 }
             } else if (mode == 2) {
+                // Called through a cast where the bytes need it: calls that pass 2 arguments.
                 ((void (*)(RoomModel *, s16))RoomModel_BindFromTable_80015CE8)(&D_800B4E24_roomModels[self->unkC], self->unkE);
             } else {
                 D_800B4E24_roomModels[self->unkC].areaMask = 0xFFFF;
@@ -3336,7 +3292,8 @@ s32 Mechanism_AmbientSEInit_80143A1C(AmbientSEInitActor *self) {
     }
 
     if (Save_ProgressByte_8009648C(0xD) == 5) {
-        if (Sound_GetStartedBGMSeq_800864F0() < 0) {
+        // Called through a cast where the bytes need it: it reads the short return value as s32.
+        if (((s32 (*)(void))Sound_GetStartedBGMSeq_800864F0)() < 0) {
             Sound_StartBGM_80087534();
         }
     } else {
@@ -3436,6 +3393,7 @@ s32 Mechanism_EventCamOnTriggerUpdate_80143D08(Mechanism *self) {
         e += self->unk8;
         if (e->state == 1) {
             self->state = 1;
+            // Called through a cast where the bytes need it: calls that pass 2 arguments; calls that pass 3 arguments.
             ((void (*)(s32, Mechanism *))EventCam_Start_8004D3BC)(0, self);
             D_800EC410_game.freezeFlags = 7;
         }
@@ -3499,7 +3457,7 @@ s32 Mechanism_TriggerLiftUpdate_80143E54(Mechanism *e) {
             obj->y = obj->baseY + e->unkA;
 
             if (e->unk16 >= 0) {
-                Sound_PlaySEAt_80087AF8(0xC1, obj);
+                Sound_PlaySEAt_80087AF8(0xC1, (Vec3u *)obj);
                 Sound_StopSE_80088144(0xBF, e->unk16);
                 e->unk16 = -1;
             }
@@ -3512,7 +3470,7 @@ s32 Mechanism_TriggerLiftUpdate_80143E54(Mechanism *e) {
         }
 
         if (e->unk8 >= 0) {
-            Mechanism_CarryLinked_80094C4C(e->unk8, obj, &e->unk10);
+            Mechanism_CarryLinked_80094C4C(e->unk8, (Vec3s *)obj, (Vec3s *)&e->unk10);
         }
         break;
     case 2:
@@ -3521,7 +3479,7 @@ s32 Mechanism_TriggerLiftUpdate_80143E54(Mechanism *e) {
             obj->y = obj->baseY;
 
             if (e->unk16 >= 0) {
-                Sound_PlaySEAt_80087AF8(0xC1, obj);
+                Sound_PlaySEAt_80087AF8(0xC1, (Vec3u *)obj);
                 Sound_StopSE_80088144(0xBF, e->unk16);
                 e->unk16 = -1;
             }
@@ -3534,7 +3492,7 @@ s32 Mechanism_TriggerLiftUpdate_80143E54(Mechanism *e) {
         }
 
         if (e->unk8 >= 0) {
-            Mechanism_CarryLinked_80094C4C(e->unk8, obj, &e->unk10);
+            Mechanism_CarryLinked_80094C4C(e->unk8, (Vec3s *)obj, (Vec3s *)&e->unk10);
         }
         break;
     }

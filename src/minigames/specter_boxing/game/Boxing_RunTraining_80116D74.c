@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "boxing.h"
 
 extern s16 D_80135D00_frameCount;
 extern s32 D_80135D20_padHeld;
@@ -17,11 +18,7 @@ extern void DrawSync(s32);
 extern void VSync(s32);
 extern void Boxing_PlayBgm_8011187C(s16 idx);
 extern void Boxing_ResetRound_8010A19C(void);
-extern s16 Boxing_FightFrame_8011493C(void);
-extern s16 Boxing_PauseMenu_80115728();
-extern void Boxing_ShowBanner_80104A04(s16 idx, s16 val);
 extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void Boxing_PrintText_80104BA4(u16 *);
 extern void Boxing_EmptyStub_8010A22C(void);
 
 s16 Boxing_RunTraining_80116D74(void) {
@@ -45,7 +42,8 @@ s16 Boxing_RunTraining_80116D74(void) {
 
     while (i < 100) {
         Boxing_FightFrame_8011493C();
-        ret = Boxing_PauseMenu_80115728();
+        // Called through a cast where the bytes need it: an unprototyped call (no argument conversions); it reads the s32 return value as s16.
+        ret = ((s16 (*)())Boxing_PauseMenu_80115728)();
         if (ret != 0) {
             break;
         }
@@ -67,8 +65,10 @@ s16 Boxing_RunTraining_80116D74(void) {
         D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xFF) | 0x200;
 
         for (;;) {
-            if (Boxing_FightFrame_8011493C() == 0) {
-                ret = Boxing_PauseMenu_80115728(D_80135E4A_notPaused);
+            // Called through a cast where the bytes need it: it reads the s32 return value as s16.
+            if (((s16 (*)(void))Boxing_FightFrame_8011493C)() == 0) {
+                // Called through a cast where the bytes need it: an unprototyped call (no argument conversions); it reads the s32 return value as s16.
+                ret = ((s16 (*)())Boxing_PauseMenu_80115728)(D_80135E4A_notPaused);
                 if (ret != 0) {
                     break;
                 }

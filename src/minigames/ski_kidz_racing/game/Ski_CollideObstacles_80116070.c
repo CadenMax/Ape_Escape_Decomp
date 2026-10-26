@@ -1,9 +1,9 @@
 #include "ctx.h"
+#include "ski.h"
 
 extern s32 *D_80140440_courseData;
 extern s16 D_8013906C_sinTable[];
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
-extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
 
 s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out) {
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match

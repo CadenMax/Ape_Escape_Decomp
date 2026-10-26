@@ -4,7 +4,6 @@
 
 extern u32 D_801164E0_com[];
 extern char D_801003D8_moveImageStr[];
-extern void LibGpu_checkRECT_801088D4(char *, RECT *);
 
 s32 MoveImage_80108BD8(RECT *rect, s32 x, s32 y) {
     LibGpu_checkRECT_801088D4(D_801003D8_moveImageStr, rect);

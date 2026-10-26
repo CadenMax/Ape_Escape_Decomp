@@ -19,6 +19,7 @@
 #include "rccar.h"
 #include "sound.h"
 #include "debris.h"
+#include "collision.h"
 
 // Effect_DrawGlow_8006AC50's scratchpad work area.
 typedef struct {
@@ -50,7 +51,7 @@ typedef struct {
 } AreaBoxScratch;
 
 // The position Capture_StartEffects_8006C704 is given: three words, of which the low halves are read.
-typedef struct {
+typedef struct CapturePosArg {
     s16 x;                              // 0x00 position x (low half of an s32)
     s16 unk2;
     s16 y;                              // 0x04 position y (low half of an s32)
@@ -127,17 +128,9 @@ extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
-extern void Effect_Spawn_80069918(s32 arg0, void *arg1);
-extern void Effect_SpawnRings_800702E4(void *a0, void *a1, s32 a2, s32 a3, void *a4);
-extern void Effect_SpawnGlow_8006EDD8(void *a0, s32 a1, s32 a2, s32 a3);
-extern s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 extern void func_8013F0C0(void);
 extern void memset(void *arg0, s32 arg1, s32 arg2);
-extern s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z);
 extern int abs(int);
-extern void Effect_SpawnWaterGlow_8006EF68(void *);
-extern void Effect_SpawnPuffSmall_8006D5E8(void *arg0);
-extern void Effect_SpawnZigzag_80070BD0(void *pos, u8 posIsVector, s32 tmplFlags, s32 scale);
 extern void ApplyMatrixSV(void *, void *, void *);
 
 // ---- Glows, light column and impacts -------------------------------------
@@ -291,7 +284,7 @@ void Effect_StartLightColumn_8006B37C(Bytes8 *pos) {
     } while (i < 0x28);
 
     Effect_Spawn_80069918(0x112, pos);
-    Effect_SpawnRings_800702E4(pos, &D_800B1D08_ringTemplate1, 2, 0, 0);
+    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D08_ringTemplate1, 2, 0, 0);
     ((LightColumnBytes *)&D_800BAE28_lightColumn)->pos = *pos;
     D_800BAE28_lightColumn.timer = 0x10F;
     Camera_Shake_80048A20(1);
@@ -312,10 +305,10 @@ void Effect_Explosion_8006B450(s16 x, s16 y, s16 z) {
     pos.vy = y;
     pos.vz = z;
     Effect_Spawn_80069918(0x10D, &pos);
-    Effect_SpawnGlow_8006EDD8(&pos, 0, 0x320, 0);
-    Effect_SpawnRings_800702E4(&pos, &D_800B1FFC_explosionDisc[0], 1, 0, 0);
+    Effect_SpawnGlow_8006EDD8((Bytes8 *)&pos, 0, 0x320, 0);
+    Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1FFC_explosionDisc[0], 1, 0, 0);
     pos.vy -= 0x20;
-    Effect_SpawnRings_800702E4(&pos, &D_800B1FFC_explosionDisc[-0x24C], 1, 0, 0);
+    Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1FFC_explosionDisc[-0x24C], 1, 0, 0);
     i = 0;
     do {
         Effect_Spawn_80069918(0x17, &pos);
@@ -345,7 +338,7 @@ void Effect_GroundImpact_8006B5D0(s16 x, s16 y, s16 z) {
     pos.vx = x;
     pos.vy = gy;
     pos.vz = z;
-    Effect_SpawnRings_800702E4(&pos, &D_800B1CB4_ringTemplates, 1, 4, 0);
+    Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1CB4_ringTemplates, 1, 4, 0);
     Camera_Shake_80048A20(1);
     i = 0x18;
     do {
@@ -567,12 +560,12 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
                 ringTmp.vy = D_800EC2A0_player.waterY;
                 ringTmp.vz = D_800EC2A0_player.posZ;
                 ringPos = ringTmp;
-                Effect_SpawnWaterGlow_8006EF68(&ringPos);
+                Effect_SpawnWaterGlow_8006EF68((Vec3s *)&ringPos);
                 rnd = D_800AE9D0_rand1 * 5 + 1;
                 D_800AE9D0_rand1 = rnd;
 
                 if (((rnd >> 8) & 3) == 0) {
-                    Effect_SpawnRings_800702E4(&ringPos, D_800B1E04_waterRing, 1, 0, 0);
+                    Effect_SpawnRings_800702E4(&ringPos, (RingEffect *)D_800B1E04_waterRing, 1, 0, 0);
                 }
 
                 if (flag2 || D_800BAE38_playerEffect.splashTimer) {
@@ -589,7 +582,7 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
                 ringPos.vx = D_800EC2A0_player.posX;
                 ringPos.vy = D_800BAE3C_waterEffectSurfaceY;
                 ringPos.vz = D_800EC2A0_player.posZ;
-                Effect_SpawnRings_800702E4(&ringPos, D_800B1E04_waterRing, 1, 0, 0);
+                Effect_SpawnRings_800702E4(&ringPos, (RingEffect *)D_800B1E04_waterRing, 1, 0, 0);
             }
         }
 
@@ -637,7 +630,7 @@ void Boat_UpdateSplashes_8006C018(void) {
         if (!(D_800EC410_game.frame & (mask + 7))) {
             pos.x = boat->posX;
             pos.z = boat->posZ;
-            Effect_SpawnRings_800702E4(&pos, D_800B1E04_waterRing, 1, 0, 0);
+            Effect_SpawnRings_800702E4((SVECTOR *)&pos, (RingEffect *)D_800B1E04_waterRing, 1, 0, 0);
         }
     }
 
@@ -646,14 +639,14 @@ void Boat_UpdateSplashes_8006C018(void) {
     if (D_800B4E84_vehicle->unk8D & 0x10) {
         pos.x = boat->posX - (D_800EC2A0_player.dir.vz / 20);
         pos.z = boat->posZ + (D_800EC2A0_player.dir.vx / 20);
-        Effect_SpawnRings_800702E4(&pos, D_800B1E04_waterRing, 1, 0, 0);
+        Effect_SpawnRings_800702E4((SVECTOR *)&pos, (RingEffect *)D_800B1E04_waterRing, 1, 0, 0);
         Effect_Spawn_80069918(0x10F, &pos);
     }
 
     if (D_800B4E84_vehicle->unk8C & 0x10) {
         pos.x = boat->posX + (D_800EC2A0_player.dir.vz / 20);
         pos.z = boat->posZ - (D_800EC2A0_player.dir.vx / 20);
-        Effect_SpawnRings_800702E4(&pos, D_800B1E04_waterRing, 1, 0, 0);
+        Effect_SpawnRings_800702E4((SVECTOR *)&pos, (RingEffect *)D_800B1E04_waterRing, 1, 0, 0);
         Effect_Spawn_80069918(0x10F, &pos);
     }
 }
@@ -754,7 +747,7 @@ void Player_UpdateHurtEffect_8006C394(void) {
         Effect_Spawn_80069918(id, &pos);
 
         if ((D_800BAE3E_hurtEffectTimer & 3) == 0) {
-            Effect_SpawnPuffSmall_8006D5E8(&pos);
+            Effect_SpawnPuffSmall_8006D5E8((struct PuffBytes *)&pos);
         }
         break;
     case 3:
@@ -782,7 +775,7 @@ void Player_TwoStepJumpBurst_8006C5EC(void) {
     move.vy = D_800EC2A0_player.moveY;
     move.vz = D_800EC2A0_player.moveZ;
     sp20 = move;
-    Effect_SpawnRings_800702E4(&pos, D_800B1F54_twoStepJumpRing, 1, 0, &sp20);
+    Effect_SpawnRings_800702E4(&pos, (RingEffect *)D_800B1F54_twoStepJumpRing, 1, 0, &sp20);
     i = 0;
     do {
         Effect_Spawn_80069918(4, &pos);
@@ -821,13 +814,13 @@ void Capture_UpdateEffects_8006C734(void) {
             v.vy = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             v.vz = (D_800AE9D0_rand1 >> 4) & 0xFF0;
-            Effect_SpawnRings_800702E4(&pos, &D_800B1B6C_tiltedRingsTemplate, 1, i, &v);
+            Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1B6C_tiltedRingsTemplate, 1, i, &v);
         }
 
-        Effect_SpawnRings_800702E4(&pos, &D_800B1BC0_captureStartRing, 1, 0, 0);
+        Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1BC0_captureStartRing, 1, 0, 0);
         Effect_Spawn_80069918(0x112, &pos);
         Effect_Spawn_80069918(0x108, &pos);
-        Effect_SpawnGlow_8006EDD8(&pos, 1, -600, 0);
+        Effect_SpawnGlow_8006EDD8((Bytes8 *)&pos, 1, -600, 0);
         Sound_PlaySE_800878D0(0x36);
         Sound_PlaySE_800878D0(0x37);
     }
@@ -841,7 +834,7 @@ void Capture_UpdateEffects_8006C734(void) {
     }
 
     if (timer == 5) {
-        Effect_SpawnRings_800702E4(&pos, &D_800B1B18_lateRingsTemplate, 2, 3, 0);
+        Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1B18_lateRingsTemplate, 2, 3, 0);
     }
 
     if (timer == 1) {
@@ -903,18 +896,18 @@ void Player_WarpInEffects_8006C98C(void) {
             v.vy = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             v.vz = (D_800AE9D0_rand1 >> 4) & 0xFF0;
-            Effect_SpawnRings_800702E4(p, &D_800B1B6C_tiltedRingsTemplate, 1, i * 2, &v);
+            Effect_SpawnRings_800702E4(p, (RingEffect *)&D_800B1B6C_tiltedRingsTemplate, 1, i * 2, &v);
         }
     }
 
     if (t == 18) {
-        Effect_SpawnGlow_8006EDD8(p, 1, -230, 0);
-        Effect_SpawnRings_800702E4(p, &D_800B1D08_ringTemplate1, 1, 0, &D_800EC300_playerDir);
+        Effect_SpawnGlow_8006EDD8((Bytes8 *)p, 1, -230, 0);
+        Effect_SpawnRings_800702E4(p, &D_800B1D08_ringTemplate1, 1, 0, (SVECTOR *)&D_800EC300_playerDir);
     }
 
     if (t == 10) {
-        Effect_SpawnGlow_8006EDD8(p, 1, 0xF0, 0);
-        Effect_SpawnRings_800702E4(p, &D_800B1B18_lateRingsTemplate, 1, 4, 0);
+        Effect_SpawnGlow_8006EDD8((Bytes8 *)p, 1, 0xF0, 0);
+        Effect_SpawnRings_800702E4(p, (RingEffect *)&D_800B1B18_lateRingsTemplate, 1, 4, 0);
         Sound_PlaySE_800878D0(0xC);
     }
 
@@ -953,12 +946,12 @@ void Player_WarpOutEffects_8006CC88(void) {
             v.vy = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             v.vz = (D_800AE9D0_rand1 >> 4) & 0xFF0;
-            Effect_SpawnRings_800702E4(p, &D_800B1B6C_tiltedRingsTemplate, 1, i * 2, &v);
+            Effect_SpawnRings_800702E4(p, (RingEffect *)&D_800B1B6C_tiltedRingsTemplate, 1, i * 2, &v);
         }
 
-        Effect_SpawnGlow_8006EDD8(p, 1, 0xE0, 0);
-        Effect_SpawnRings_800702E4(p, &D_800B1B18_lateRingsTemplate, 2, 4, 0);
-        Effect_SpawnRings_800702E4(p, &D_800B1D08_ringTemplate1, 1, 0, &D_800EC300_playerDir);
+        Effect_SpawnGlow_8006EDD8((Bytes8 *)p, 1, 0xE0, 0);
+        Effect_SpawnRings_800702E4(p, (RingEffect *)&D_800B1B18_lateRingsTemplate, 2, 4, 0);
+        Effect_SpawnRings_800702E4(p, &D_800B1D08_ringTemplate1, 1, 0, (SVECTOR *)&D_800EC300_playerDir);
         Sound_PlaySE_800878D0(0xC);
     }
 
@@ -967,7 +960,7 @@ void Player_WarpOutEffects_8006CC88(void) {
             Effect_Spawn_80069918(0x29, p);
         }
 
-        Effect_SpawnRings_800702E4(p, &D_800B1A70_warpOutColumn, 1, 0, 0);
+        Effect_SpawnRings_800702E4(p, (RingEffect *)&D_800B1A70_warpOutColumn, 1, 0, 0);
         Sound_PlaySE_800878D0(10);
     }
 }
@@ -990,7 +983,7 @@ void Player_GadgetSwitchGlow_8006CE40(void) {
 
 // Ring D_800B1D08_ringTemplate1 and effect 0x116 at Spike's body point D_800B4E48_playerBodyPoint. Only caller Player_SetPush (state 6, pushed).
 void Player_PushEffect_8006CEFC(s32 a0, s32 a1, s32 a2) {
-    Effect_SpawnRings_800702E4(&D_800B4E48_playerBodyPoint, &D_800B1D08_ringTemplate1, 1, 0, &D_800EC300_playerDir);
+    Effect_SpawnRings_800702E4(&D_800B4E48_playerBodyPoint, &D_800B1D08_ringTemplate1, 1, 0, (SVECTOR *)&D_800EC300_playerDir);
     Effect_Spawn_80069918(0x116, &D_800B4E48_playerBodyPoint);
 }
 
@@ -1036,9 +1029,7 @@ extern s8 D_800EC392_heldGadget;
 extern RCCar D_800F5AE0_rcCar;
 extern u8 D_800B1C80_signalStripTex[];
 
-extern s32 Game_PlayerInControl_8005DCA8(void);
 extern s32 Player_IsSwimming_80068BDC(void);
-extern void Effect_DrawStrip_8006F430(SVECTOR *, s32, u8 *, s32);
 
 // RC car signal: with the RC car held (and not in playerMode 0xA, look mode, swimming or out of control), on odd frames draws two short strips (Effect_DrawStrip_8006F430) stepping along the line from the remote's antenna D_800BAE50_rcSignalEmitter to the car, and on even frames a small sparkle sprite at the antenna (both seen in the running game). Called by RCCar_Draw.
 void RCCar_DrawSignal_8006D0A4(void) {
@@ -1098,7 +1089,7 @@ void RCCar_DrawSignal_8006D0A4(void) {
             }
 
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
-            Effect_DrawStrip_8006F430(v, 2, D_800B1C80_signalStripTex, ((D_800AE9D0_rand1 >> 8) & 3) + 2);
+            Effect_DrawStrip_8006F430(v, 2, (struct TexInfo *)D_800B1C80_signalStripTex, ((D_800AE9D0_rand1 >> 8) & 3) + 2);
             k = (k + 5) % 14;
         }
     }

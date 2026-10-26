@@ -9,6 +9,8 @@
 // (tools/compiler_assignments.json).
 #include "ctx.h"
 #include "cutscene.h"
+#include "mem.h"
+#include "roommodel.h"
 
 typedef struct {
     s16 unk0;
@@ -92,13 +94,7 @@ extern CutObjEntry *D_8013C5D0_objectEntries;
 extern u32 D_8013C5D8_objectCount;
 extern u8 *D_8013C5E4_objectFlags;
 
-// Called through a cast where the bytes need it: unprototyped calls (no argument conversions).
-extern Obj **Mem_Smalloc_8008C17C(s32);
 extern void memcpy(void *, void *, s32);
-extern s32 Cutscene_SetPrimFlags_8013B940(void *, s32, PrimSet *);
-extern void Mem_Sfree_8008C144(void *ptr);
-extern void RoomModel_Bind_80015C54(BindRoomModelObj *);
-extern void Model_Bind_80015AE0(void);
 
 // Called through a cast where the bytes need it: calls that pass 2 arguments.
 void Cutscene_BindRoomModel_80139EC4(BindRoomModelObj *obj);
@@ -154,7 +150,7 @@ void Cutscene_BindObjects_8013998C(u32 *data) {
     }
 
     pp = ((Obj ***)&D_8013C5D4_objects);
-    *pp = Mem_Smalloc_8008C17C(D_8013C5D8_objectCount * 4 + size);
+    *pp = (Obj **)Mem_Smalloc_8008C17C(D_8013C5D8_objectCount * 4 + size);
     o = (Obj *)((*(Obj ***)&D_8013C5D4_objects) + D_8013C5D8_objectCount);
 
     for (i = 0; i < D_8013C5D8_objectCount; i++, e++) {
@@ -229,13 +225,13 @@ void Cutscene_BindObjects_8013998C(u32 *data) {
                 ps.mask = 3;
                 ps.semiTrans = 1;
                 ps.abr = (f->flags >> 1) & 3;
-                Cutscene_SetPrimFlags_8013B940(d, m, &ps);
+                Cutscene_SetPrimFlags_8013B940((struct Prim *)d, m, (struct PrimSet *)&ps);
             }
 
             if (f->flags & 8) {
                 ps.mask = 4;
                 ps.shadeTex = 0;
-                Cutscene_SetPrimFlags_8013B940(d, m, &ps);
+                Cutscene_SetPrimFlags_8013B940((struct Prim *)d, m, (struct PrimSet *)&ps);
             }
 
             if (f->flags & 0x10) {
@@ -275,7 +271,8 @@ void Cutscene_ClearObjectFlags_80139E80(void) {
 void Cutscene_BindRoomModel_80139EC4(BindRoomModelObj *obj) {
     BindRoomModelSub *sub;
 
-    RoomModel_Bind_80015C54(obj);
+    // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 2.
+    ((void (*)(RoomModel *))RoomModel_Bind_80015C54)((RoomModel *)obj);
     sub = obj->model;
     sub->colourCount = sub->roomColourCount;
     obj->srcColours = obj->colours;
@@ -284,7 +281,8 @@ void Cutscene_BindRoomModel_80139EC4(BindRoomModelObj *obj) {
 void Cutscene_BindModel_80139F08(Unk80139F08 *obj, s32 model) {
     s32 data;
 
-    Model_Bind_80015AE0();
+    // Called through a cast where the bytes need it: it passes no arguments to a function that takes 2.
+    ((void (*)(void))Model_Bind_80015AE0)();
     data = model + 0xC;
     obj->colours = data;
     obj->srcColours = data;
@@ -301,6 +299,7 @@ void Cutscene_CmdSetObjectFlags_80139F44(u16 *cmd, Unk80139F44 *args) {
 }
 
 void Cutscene_AllocObjectFlags_80139F8C(void) {
+    // Called through a cast where the bytes need it: unprototyped calls (no argument conversions).
     u8 **p = &D_8013C5E4_objectFlags;
     *p = ((u8 * (*)())Mem_Smalloc_8008C17C)(); // size = Cutscene_BindObjects' object count, passed in a0 and never touched here
     Cutscene_ClearObjectFlags_80139E80();

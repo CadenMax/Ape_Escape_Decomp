@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
+#include "ski.h"
 
 extern u16 D_801403F8_raceFlags;
 extern s32 D_8014036C_camPitchP2;
@@ -13,7 +14,6 @@ extern s16 D_80140490_camRacer;
 extern s16 D_8014048E; // set -1 here; nothing reads it
 extern s16 D_8014048C_camMode;
 extern s16 D_8014049E_camCutCount;
-extern s16 Ski_Rand_8011EF80(void);
 
 void Ski_InitCameras_80117480(void) {
     s16 i;

@@ -19,8 +19,6 @@ extern s16 D_8013906C_sinTable[];
 extern Tbl10 D_8010000C_cpuLookahead;
 
 extern s32 Ski_Dist2D_8011EDE0(s32, s32);
-extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
-extern float Ski_CalcTurnPath_8010CA04();
 
 void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     Quad q[4];
@@ -254,10 +252,10 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     r2 = (r >> 1) + 200;
     f0 = ((ang + 0x400) & 0xFFF) + 0x8000;
     f1 = ((an + 0xC00) & 0xFFF) + 0x8000;
-    Ski_CalcTurnPath_8010CA04(px + sx, pz + sz, r, ex - nx, ez + ex0, r2, f0, f1, &q[0]);
-    Ski_CalcTurnPath_8010CA04(px + sx, pz - sz, r, ex - nx, ez + ex0, r2, (s16)((ang - 0x400) & 0xFFF), f1, &q[1]);
-    Ski_CalcTurnPath_8010CA04(px - sx, pz + sz, r, ex + nx, ez - ex0, r2, f0, (s16)((an + 0x400) & 0xFFF), &q[2]);
-    Ski_CalcTurnPath_8010CA04(px + sx, pz - sz, r, ex + nx, ez - ex0, r2, (s16)((ang - 0x400) & 0xFFF), (s16)((an + 0x400) & 0xFFF), &q[3]);
+    Ski_CalcTurnPath_8010CA04(px + sx, pz + sz, r, ex - nx, ez + ex0, r2, f0, f1, (s32 *)&q[0]);
+    Ski_CalcTurnPath_8010CA04(px + sx, pz - sz, r, ex - nx, ez + ex0, r2, (s16)((ang - 0x400) & 0xFFF), f1, (s32 *)&q[1]);
+    Ski_CalcTurnPath_8010CA04(px - sx, pz + sz, r, ex + nx, ez - ex0, r2, f0, (s16)((an + 0x400) & 0xFFF), (s32 *)&q[2]);
+    Ski_CalcTurnPath_8010CA04(px + sx, pz - sz, r, ex + nx, ez - ex0, r2, (s16)((ang - 0x400) & 0xFFF), (s16)((an + 0x400) & 0xFFF), (s32 *)&q[3]);
     best = 0;
     // turn reused as the running minimum (shares $v1 with it)
     turn = q[0].v[0];

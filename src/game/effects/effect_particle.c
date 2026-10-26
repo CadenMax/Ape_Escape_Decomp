@@ -9,6 +9,7 @@
 #include "player.h"
 #include "gadget.h"
 #include "debris.h"
+#include "effect.h"
 
 // A puff of D_800BAE60_puffs as Effect_AddPuff_8006D520 copies it in (Puff with its position as bytes).
 typedef struct PuffBytes {
@@ -155,7 +156,7 @@ typedef struct {
 } WaterGlowScratch;
 
 // A strip texture (Effect_DrawStrip_8006F430).
-typedef struct {
+typedef struct TexInfo {
     u16 clut;
     u16 tpage;
     u8 u0;
@@ -200,7 +201,6 @@ extern TexInfo D_800B1C70_boltStripTex;
 void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
-extern s32 Game_PlayerInControl_8005DCA8(void);
 extern s32 rcos(s32);
 extern s32 rsin(s32);
 extern void memset(void *, s32, s32);

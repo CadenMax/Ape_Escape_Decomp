@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "ski.h"
 
 typedef struct {
     s32 unk0;
@@ -43,9 +44,6 @@ typedef struct {
 extern void DrawSync(s32);
 extern void VSync(s32);
 extern void SetDispMask(s32);
-extern void Ski_ClearFrameBuffers_8011EB8C(void);
-extern void *Ski_Decompress_8011E748(void *, s32);
-extern s32 Ski_LoadTim_8011EC00(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy);
 extern void Ski_Free_8011F244(void *);
 extern void SetSprt(StructA *);
 extern void SetSemiTrans(StructA *, s32);
@@ -76,7 +74,7 @@ void Ski_ShowRefPage_80109B60(s32 *pack, s16 page) {
     VSync(0);
     SetDispMask(0);
     Ski_ClearFrameBuffers_8011EB8C();
-    tim = Ski_Decompress_8011E748(&pack[pack[page] / 4], 0);
+    tim = Ski_Decompress_8011E748((u8 *)(&pack[pack[page] / 4]), 0);
     Ski_LoadTim_8011EC00(tim, 0, 0, 0, 0x100);
     DrawSync(0);
     Ski_Free_8011F244(tim);

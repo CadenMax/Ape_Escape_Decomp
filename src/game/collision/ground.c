@@ -9,6 +9,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "roomobj.h"
+#include "collision.h"
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -27,7 +28,7 @@ typedef struct PointXZ {
 
 // A node of the floor grid (D_800B8DB4_groundNodes = Game.floorNodes, 20 bytes each); a grid cell
 // (D_800B8DB0_groundGrid) holds the index of its lowest node, and nodes chain upward through next.
-typedef struct {
+typedef struct GroundNode {
     s16 x;                              // 0x00 x in 512-unit cells
     s16 y;                              // 0x02 y in 512-unit cells (the node's level)
     s16 z;                              // 0x04 z in 512-unit cells
@@ -71,7 +72,7 @@ typedef struct {
 } DiagonalOrients;
 
 // Ground_TestShape_8004F8A4's result: the shape's vertical span.
-typedef struct {
+typedef struct ShapeSpan {
     s32 y;                              // the shape's base y (obj y, minus out[1] for shapes 0x40-0x43)
     s32 height;                         // height of the shape
 } ShapeSpan;
@@ -96,10 +97,7 @@ extern DiagonalOrients D_800A4ED0_diagonalOrients;
 
 extern s32 Ground_CountQuery_80071D80(void);
 extern s32 RoomObj_QuadrantBit_80088A94(s16, s16);
-extern s32 Room_AreaAt_80079858(s32, s32, s32);
-extern s32 Collision_ShapeFilter_80079A88(s16, s16);
 extern s32 Vec_Length_80046638(s32, s32, s32);
-extern s32 Collision_DiagonalDistance_80077518(s32, VECTOR *, SVECTOR *, void *);
 extern int abs(int);
 extern void VectorNormalS(VECTOR *, SVECTOR *);
 extern s32 ratan2(s32, s32);
@@ -336,7 +334,8 @@ s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
     s16 k;
     s32 r;
 
-    if (Collision_ShapeFilter_80079A88(o->shape, o->colFlags & 0x8000) == 0) {
+    // Called through a cast where the bytes need it: it passes s16 where the function takes s32.
+    if (((s32 (*)(s16, s16))Collision_ShapeFilter_80079A88)(o->shape, o->colFlags & 0x8000) == 0) {
         return 0;
     }
 
@@ -697,7 +696,7 @@ s32 Ground_ShapeProbeDiagonal_8004E918(s16 shape, GroundBox *box, VECTOR *pos, s
             origin.vz = 0;
             origin.vy = 0;
             origin.vx = 0;
-            dist = Collision_DiagonalDistance_80077518(a | *q, pos, &origin, foot);
+            dist = Collision_DiagonalDistance_80077518(a | *q, pos, &origin, (VECTOR *)foot);
         }
 
         if (dist < 0) {
@@ -991,7 +990,7 @@ s32 Ground_ShapeDiagonalHalf_8004F350(s16 shape, GroundBox *box, VECTOR *pos, s3
     origin.vy = 0;
     origin.vx = 0;
 
-    if (Collision_DiagonalDistance_80077518(shape | *(s32 *)(p + ((shape - 0x26) << 2)), pos, &origin, foot) > 0) {
+    if (Collision_DiagonalDistance_80077518(shape | *(s32 *)(p + ((shape - 0x26) << 2)), pos, &origin, (VECTOR *)foot) > 0) {
         return 0;
     }
 
