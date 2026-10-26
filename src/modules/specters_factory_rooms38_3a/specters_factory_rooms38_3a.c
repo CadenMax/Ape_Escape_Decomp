@@ -1763,26 +1763,26 @@ void SpecterFactory_TankRidden_8014085C(void) {
 
     if (D_800EC410_game.inputLock != 0xB) {
         if (D_800E6990_cameraCtl.slingshotAim != 1) {
-            if ((D_800E5538_padHeld & 0x400) && tank->unk8C >= 0x1F) {
+            if ((D_800E5538_padHeld & 0x400) && tank->u.tank.cannonReload >= 0x1F) {
                 SetRotMatrix(&D_800F47F0_poseMats);
                 SetTransMatrix(&D_800F47F0_poseMats);
                 RotTransSV(D_80141718_shellMuzzle, &v, sp50);
                 ApplyMatrixSV(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 5);
-                tank->unk8C = 0;
+                tank->u.tank.cannonReload = 0;
             } else {
-                tank->unk8C++;
+                tank->u.tank.cannonReload++;
             }
 
-            if ((D_800E5538_padHeld & 0x200) && tank->unk8D >= 6) {
+            if ((D_800E5538_padHeld & 0x200) && tank->u.tank.machineGunReload >= 6) {
                 SetRotMatrix(&D_800F47F0_poseMats);
                 SetTransMatrix(&D_800F47F0_poseMats);
                 RotTransSV(D_80141720_gunMuzzle, &v, sp50);
                 ApplyMatrixSV(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 4);
-                tank->unk8D = 0;
+                tank->u.tank.machineGunReload = 0;
             } else {
-                tank->unk8D++;
+                tank->u.tank.machineGunReload++;
             }
         } else {
             d.vx = D_800EC410_game.cameraAt.vx - D_800EC410_game.cameraEye.vx;
@@ -1790,18 +1790,18 @@ void SpecterFactory_TankRidden_8014085C(void) {
             d.vz = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
             VectorNormalSS(&d, &d);
 
-            if ((D_800E5538_padHeld & 0x400) && tank->unk8C >= 0x1F) {
+            if ((D_800E5538_padHeld & 0x400) && tank->u.tank.cannonReload >= 0x1F) {
                 PlayerShot_Fire_80085700(&tank->rootTrans[0], &d, 5);
-                tank->unk8C = 0;
+                tank->u.tank.cannonReload = 0;
             } else {
-                tank->unk8C++;
+                tank->u.tank.cannonReload++;
             }
 
-            if ((D_800E5538_padHeld & 0x200) && tank->unk8D >= 6) {
+            if ((D_800E5538_padHeld & 0x200) && tank->u.tank.machineGunReload >= 6) {
                 PlayerShot_Fire_80085700(&tank->rootTrans[0], &d, 4);
-                tank->unk8D = 0;
+                tank->u.tank.machineGunReload = 0;
             } else {
-                tank->unk8D++;
+                tank->u.tank.machineGunReload++;
             }
         }
     }

@@ -81,8 +81,20 @@ typedef struct Vehicle {
     s16 pad7E;
     SVECTOR savedDir;       // 0x80 spawn facing, restored into dir by the tank's reset callback
     s32 kind;               // 0x88 1 or 2 (Vehicle_Place_8009B658 arg0; sets D_800F51E0_gadgets.vehicleFlags bit 4 / 8)
-    u8 unk8C;               // 0x8C kind 1: cannon cooldown (R3 fires SHOT_CANNON at >= 0x1F); kind 2: right-oar stroke (bit 0, 0x10 = splash)
-    u8 unk8D;               // 0x8D kind 1: machine-gun cooldown (L3 fires SHOT_MACHINE_GUN at >= 6); kind 2: left-oar stroke
+    union {                 // per kind (runtime: experiments/runtime/evidence/exp-r15-V0-*.json.gz)
+        struct {            // kind 1, the tank
+            u8 cannonReload;        // 0x8C game frames since the last shell, +1 a frame (u8, wraps at 256); R3 fires
+                                    //      SHOT_CANNON once it is >= 0x1F and zeroes it: one shell every 32 frames
+            u8 machineGunReload;    // 0x8D the same for the machine gun: L3 fires SHOT_MACHINE_GUN at >= 6, one shot
+                                    //      every 7 frames
+        } tank;
+        struct {            // kind 2, the boat
+            u8 rightStroke;         // 0x8C right oar (right stick X past 0x50): bit 0 while stroking; 0x11 on the
+                                    //      frame a stroke starts (SE 0xB0), 0x10 on the frame it ends; bit 4 makes
+                                    //      Boat_UpdateSplashes_8006C018 splash on Spike's right
+            u8 leftStroke;          // 0x8D left oar (left stick X below -0x50), same bits; splashes on his left
+        } boat;
+    } u;                    // 0x8C
     s8 hp;                  // 0x8E 6 at spawn / reset; minus the hitter's damage; <= 0 blows up
     s8 remountDelay;        // 0x8F 10 when Spike gets off; must count down before he can board again
     VehicleExtra extra;    // 0x90

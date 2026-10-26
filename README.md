@@ -50,8 +50,8 @@ by the code. [How names are verified](docs/verification.md).
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
 | functions | 988 | 1,133 | 3,190 | 3 | 0 | 8 | **99.7%** | – |
-| struct fields | 52 | 428 | 2,307 | 0 | 0 | 114 | **96.0%** | 440 |
-| globals | 208 | 12 | 2,183 | 0 | 0 | 23 | **99.0%** | – |
+| struct fields | 61 | 428 | 2,308 | 0 | 0 | 103 | **96.4%** | 440 |
+| globals | 210 | 12 | 2,181 | 0 | 0 | 23 | **99.0%** | – |
 <!-- verified:end -->
 
 Spotted a wrong name or comment? Please open an issue with what you saw.

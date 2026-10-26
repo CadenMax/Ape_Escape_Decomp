@@ -1174,7 +1174,7 @@ void Results_UpdateModels_80137F48(ScriptModel *arr) {
         }
 
         bit = 1 << i;
-        if (D_80139B70_scriptCtl.unk48 & bit) {
+        if (D_80139B70_scriptCtl.u.results.hideModels & bit) {
             continue;
         }
 
@@ -1613,27 +1613,27 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
     s32 a3;
     s32 a1;
 
-    D_80139B70_scriptCtl.unk48 = 0;
+    D_80139B70_scriptCtl.u.results.hideModels = 0;
     D_80139B70_scriptCtl.xaTrack = 0;
     D_80139B70_scriptCtl.resultLoopAnim = 0;
 
     if (D_800EC410_game.gameMode == 0xC || D_800EC410_game.gameMode == 0x14) {
         if (Save_StageStatus_80096660(0x11) > 0) {
             if (Save_ProgressByte_8009648C(4) != 5) {
-                D_80139B70_scriptCtl.unk48 |= 1;
+                D_80139B70_scriptCtl.u.results.hideModels |= 1;
             }
         }
 
         if (Save_StageStatus_80096660(0x11) > 0) {
             if (Save_ProgressByte_8009648C(5) != 5) {
-                D_80139B70_scriptCtl.unk48 |= 2;
+                D_80139B70_scriptCtl.u.results.hideModels |= 2;
             }
         }
     }
 
     switch (D_800EC410_game.gameMode) {
     case 0xC:
-        if (!(D_80139B70_scriptCtl.unk48 & 2)) {
+        if (!(D_80139B70_scriptCtl.u.results.hideModels & 2)) {
             if (Save_StageStatus_80096660(D_800EC410_game.stage) >= 2) {
                 D_80139B70_scriptCtl.xaTrack = 0x20;
             } else {
@@ -1650,7 +1650,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         if (p[0] < (u32)D_800EC410_game.stageClock) {
             D_80139B70_scriptCtl.resultLoopAnim = 4;
 
-            if (!(D_80139B70_scriptCtl.unk48 & 2)) {
+            if (!(D_80139B70_scriptCtl.u.results.hideModels & 2)) {
                 D_80139B70_scriptCtl.xaTrack = 0x25;
             }
         } else {
@@ -1680,7 +1680,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
 
             if (a3 >= a1) {
                 if ((u32)D_800EC410_game.stageClock < D_800EC410_game.bestTime) {
-                    if (!(D_80139B70_scriptCtl.unk48 & 2)) {
+                    if (!(D_80139B70_scriptCtl.u.results.hideModels & 2)) {
                         D_80139B70_scriptCtl.xaTrack = 0x24;
                     }
 
@@ -1705,7 +1705,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
                     break;
                 }
 
-                if (D_80139B70_scriptCtl.unk48 & 2) {
+                if (D_80139B70_scriptCtl.u.results.hideModels & 2) {
                     D_80139B70_scriptCtl.xaTrack = 0;
                 }
             }

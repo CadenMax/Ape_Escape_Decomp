@@ -59,21 +59,22 @@ typedef struct SkiRacerRender {
     s32 x;                  // 0x00 racer x
     s32 z;                  // 0x04 racer z
     s32 y;                  // 0x08 racer y << 2
-    s32 unkC;               // 0x0C terrain height under the racer (<< 2), bilinear from the height map
-    s32 unk10;              // 0x10 racer ySpring - y (the spring-follower offset)
+    s32 groundY;            // 0x0C terrain height under the racer (<< 2), bilinear from the height map; equal to y while
+                            //      on the snow (runtime: evidence/exp-r15-K0-ski-render-copies.json.gz, 1,100 frames)
+    s32 ySpringOffset;      // 0x10 racer ySpring - y (the spring-follower offset; same evidence, every frame)
     u16 heading;            // 0x14 racer heading >> 8
-    s16 unk16;
+    s16 skiSpread;          // 0x16 racer skiSpread + 0x60 (same evidence)
     s16 angleSmooth0;       // 0x18 racer angleSmooth0 (wrapped to +-0x200)
     s16 angleSmooth1;       // 0x1A racer angleSmooth1 (wrapped to +-0x200)
     s16 angleAvg;           // 0x1C (angle0 + angle1) / 2
     u16 push0;              // 0x1E racer push0 scaled by 1 + (pushBoost & 0x7FFF) / 512 while pushBoost & 0x8000; in
                             //      split screen, a racer not in first place adds itself >> 4 (boost) or >> 2 (no boost)
     u16 push1;              // 0x20 racer push1, scaled the same way
-    s16 unk22;
-    s16 unk24;
-    s16 unk26;
-    s16 unk28;
-    s16 unk2A;
+    s16 flags;              // 0x22 copy of the racer's flags (same evidence)
+    s16 groundSlope0;       // 0x24 copy of the racer's groundSlope0 (same evidence)
+    s16 groundSlope1;       // 0x26 copy of the racer's groundSlope1
+    s16 groundSlopeAcross;  // 0x28 copy of the racer's groundSlopeAcross
+    s16 lateralVel;         // 0x2A copy of the racer's lateralVel
     s16 unk2C;
     s16 unk2E;
     u16 unk30;

@@ -37,7 +37,22 @@ typedef struct ScriptCtl {
     s16 targetToZ;          // 0x40
     s16 targetSteps;        // 0x42 ... and the frames left
     s32 wait;               // 0x44 script wait count (op 0x1C0 sets it, op 0x200 counts it down)
-    s32 unk48;              // 0x48 results: bits hiding models 0/1; briefing: amusement-park intro; new gadget: gadget id
+    union {                 // per screen (runtime: experiments/runtime/evidence/exp-r15-S*.json.gz)
+        struct {
+            s32 hideModels;     // 0x48 bit i: Results_UpdateModels skips model i (Results_SelectVoiceAndRank sets bits 0/1 in
+                                //      modes 0xC / 0x14 from progress bytes 4 / 5; with both set the girl and the professor
+                                //      are missing from the results room, and bit 1 also drops the XA line)
+        } results;
+        struct {
+            s32 extraModel;     // 0x48 1 in the amusement-park (Room_Kind 11, Specter Land) era intro: binds room model 4 and
+                                //      draws it on the presenter's bone 1 (in game: a wooden frame behind him and a striped
+                                //      spring with a green ball in front, gone when this is held at 0)
+        } briefing;
+        struct {
+            s32 gadgetId;       // 0x48 the gadget the screen hands over (include/gadget.h ids; room 6 -> 2, the Monkey Radar,
+                                //      room 0xF -> 3, the Slingshot, as NewGadget_DrawGadget spins it); alias D_80138D28_gadgetId
+        } newGadget;
+    } u;                    // 0x48
     s32 xaTrack;            // 0x4C XA voice line played by op 0x3C0 (results, new gadget)
     s32 resultLoopAnim;              // 0x50 results only (Results_SelectVoiceAndRank_80138F8C): 0, or for time attack 4 = slower than
                             //      the rank-time table's first entry, 5-7 = this run's rank 1-3 when it beats the best time's

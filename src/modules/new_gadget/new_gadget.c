@@ -262,18 +262,18 @@ s32 NewGadget_Main_80136208(void) {
     switch (D_800EC410_game.room) {
     case 2:
         D_800EC410_game.room = 0x62;
-        D_80138CE0_scriptCtl.unk48 = 8;
+        D_80138CE0_scriptCtl.u.newGadget.gadgetId = 8;
         D_80138CE0_scriptCtl.xaTrack = 0x18;
         break;
     case 6:
         D_800EC410_game.room = 0x5C;
-        D_80138CE0_scriptCtl.unk48 = 2;
+        D_80138CE0_scriptCtl.u.newGadget.gadgetId = 2;
         D_80138A04_gadgetFile = 0x30;
         D_80138CE0_scriptCtl.xaTrack = 0x19;
         break;
     case 15:
         D_800EC410_game.room = 0x5D;
-        D_80138CE0_scriptCtl.unk48 = 3;
+        D_80138CE0_scriptCtl.u.newGadget.gadgetId = 3;
         D_800F51E0_gadgets.slingAmmoFlash = 7;
         D_800F51E0_gadgets.slingAmmoGuided = 3;
         D_80138A04_gadgetFile = 0x31;
@@ -281,26 +281,26 @@ s32 NewGadget_Main_80136208(void) {
         break;
     case 20:
         D_800EC410_game.room = 0x5E;
-        D_80138CE0_scriptCtl.unk48 = 4;
+        D_80138CE0_scriptCtl.u.newGadget.gadgetId = 4;
         D_80138A04_gadgetFile = 0x32;
         D_80138CE0_scriptCtl.xaTrack = 0x1B;
         break;
     case 30:
         D_800EC410_game.room = 0x60;
-        D_80138CE0_scriptCtl.unk48 = 6;
+        D_80138CE0_scriptCtl.u.newGadget.gadgetId = 6;
         D_80138A04_gadgetFile = 0x33;
         D_80138CE0_scriptCtl.xaTrack = 0x1C;
         break;
     case 53:
         D_800EC410_game.room = 0x61;
-        D_80138CE0_scriptCtl.unk48 = 7;
+        D_80138CE0_scriptCtl.u.newGadget.gadgetId = 7;
         D_801389F4_loadList.file1 = 0x24;
         D_801389F4_loadList.file2 = 0x34;
         D_80138CE0_scriptCtl.xaTrack = 0x1D;
         break;
     default:
         D_800EC410_game.room = 0x5F;
-        D_80138CE0_scriptCtl.unk48 = 5;
+        D_80138CE0_scriptCtl.u.newGadget.gadgetId = 5;
         D_80138A04_gadgetFile = 0x35;
         D_80138CE0_scriptCtl.xaTrack = 0x1E;
         break;
@@ -485,7 +485,7 @@ s32 NewGadget_Update_80136954(void) {
 
         NewGadget_SetCounterLimits_801383B4();
 
-        if (D_80138CE0_scriptCtl.unk48 == 7) {
+        if (D_80138CE0_scriptCtl.u.newGadget.gadgetId == 7) {
             D_80138CE0_scriptCtl.pc = D_80138AA4_scriptGadget7;
         } else {
             D_80138CE0_scriptCtl.pc = D_80138A14_script;
@@ -962,7 +962,7 @@ void NewGadget_RunScript_801374CC(void) {
 done:
     D_80138CE0_scriptCtl.pc = pc;
 
-    if (D_80138CE0_scriptCtl.unk48 != 7) {
+    if (D_80138CE0_scriptCtl.u.newGadget.gadgetId != 7) {
         NewGadget_AnimateTexture_801373A0();
     }
 
@@ -1095,7 +1095,7 @@ void NewGadget_UpdateModels_80137DEC(ScriptModel *arr) {
     }
 }
 
-// Draws the gadget being handed over (id = D_80138D28_gadgetId, i.e. D_80138CE0_scriptCtl.unk48 at 0x80138CE0 + 0x48, set from the room in NewGadget_Main).
+// Draws the gadget being handed over (id = D_80138D28_gadgetId, i.e. D_80138CE0_scriptCtl.u.newGadget.gadgetId at 0x80138CE0 + 0x48, set from the room in NewGadget_Main).
 void NewGadget_DrawGadget_801380D4(void) {
     MATRIX m;
     SVECTOR v2;

@@ -1902,17 +1902,17 @@ void IcicleCave_BoatRidden_80140AFC(void) {
                 dz += D_800E5584_padRightTurn >> 4;
             }
 
-            if (!(a->unk8C & 1)) {
-                a->unk8C = 0x11;
+            if (!(a->u.boat.rightStroke & 1)) {
+                a->u.boat.rightStroke = 0x11;
                 Sound_PlaySE_800878D0(0xB0);
             } else {
-                a->unk8C = 1;
+                a->u.boat.rightStroke = 1;
             }
         } else {
-            if (a->unk8C & 1) {
-                a->unk8C = 0x10;
+            if (a->u.boat.rightStroke & 1) {
+                a->u.boat.rightStroke = 0x10;
             } else {
-                a->unk8C = 0;
+                a->u.boat.rightStroke = 0;
             }
         }
 
@@ -1950,17 +1950,17 @@ void IcicleCave_BoatRidden_80140AFC(void) {
                 dz -= D_800E5588_padLeftTurn >> 4;
             }
 
-            if (!(a->unk8D & 1)) {
-                a->unk8D = 0x11;
+            if (!(a->u.boat.leftStroke & 1)) {
+                a->u.boat.leftStroke = 0x11;
                 Sound_PlaySE_800878D0(0xB0);
             } else {
-                a->unk8D = 1;
+                a->u.boat.leftStroke = 1;
             }
         } else {
-            if (a->unk8D & 1) {
-                a->unk8D = 0x10;
+            if (a->u.boat.leftStroke & 1) {
+                a->u.boat.leftStroke = 0x10;
             } else {
-                a->unk8D = 0;
+                a->u.boat.leftStroke = 0;
             }
         }
 

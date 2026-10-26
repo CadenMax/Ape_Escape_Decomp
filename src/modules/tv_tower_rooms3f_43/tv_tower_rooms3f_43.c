@@ -2864,26 +2864,26 @@ void TVTower_TankRidden_801428E4(void) {
 
     if (D_800EC410_game.inputLock != 0xB) {
         if (D_800E6990_cameraCtl.slingshotAim != 1) {
-            if ((D_800E5538_padHeld & 0x400) && tank->unk8C >= 0x1F) {
+            if ((D_800E5538_padHeld & 0x400) && tank->u.tank.cannonReload >= 0x1F) {
                 SetRotMatrix(&D_800F47F0_poseMats);
                 SetTransMatrix(&D_800F47F0_poseMats);
                 RotTransSV(D_80144610_shellMuzzle, &v, flag);
                 ApplyMatrixSV(&D_800F47F0_poseMats, &D_80144620_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 5);
-                tank->unk8C = 0;
+                tank->u.tank.cannonReload = 0;
             } else {
-                tank->unk8C++;
+                tank->u.tank.cannonReload++;
             }
 
-            if ((D_800E5538_padHeld & 0x200) && tank->unk8D >= 6) {
+            if ((D_800E5538_padHeld & 0x200) && tank->u.tank.machineGunReload >= 6) {
                 SetRotMatrix(&D_800F47F0_poseMats);
                 SetTransMatrix(&D_800F47F0_poseMats);
                 RotTransSV(D_80144618_gunMuzzle, &v, flag);
                 ApplyMatrixSV(&D_800F47F0_poseMats, &D_80144620_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 4);
-                tank->unk8D = 0;
+                tank->u.tank.machineGunReload = 0;
             } else {
-                tank->unk8D++;
+                tank->u.tank.machineGunReload++;
             }
         } else {
             d.vx = D_800EC410_game.cameraAt.vx - D_800EC410_game.cameraEye.vx;
@@ -2891,18 +2891,18 @@ void TVTower_TankRidden_801428E4(void) {
             d.vz = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
             VectorNormalSS(&d, &d);
 
-            if ((D_800E5538_padHeld & 0x400) && tank->unk8C >= 0x1F) {
+            if ((D_800E5538_padHeld & 0x400) && tank->u.tank.cannonReload >= 0x1F) {
                 PlayerShot_Fire_80085700(&tank->rootTrans[0], &d, 5);
-                tank->unk8C = 0;
+                tank->u.tank.cannonReload = 0;
             } else {
-                tank->unk8C++;
+                tank->u.tank.cannonReload++;
             }
 
-            if ((D_800E5538_padHeld & 0x200) && tank->unk8D >= 6) {
+            if ((D_800E5538_padHeld & 0x200) && tank->u.tank.machineGunReload >= 6) {
                 PlayerShot_Fire_80085700(&tank->rootTrans[0], &d, 4);
-                tank->unk8D = 0;
+                tank->u.tank.machineGunReload = 0;
             } else {
-                tank->unk8D++;
+                tank->u.tank.machineGunReload++;
             }
         }
     }
@@ -3128,17 +3128,17 @@ void TVTower_BoatRidden_801433F0(void) {
                 dz += D_800E5584_padRightTurn >> 4;
             }
 
-            if (!(a->unk8C & 1)) {
-                a->unk8C = 0x11;
+            if (!(a->u.boat.rightStroke & 1)) {
+                a->u.boat.rightStroke = 0x11;
                 Sound_PlaySE_800878D0(0xB0);
             } else {
-                a->unk8C = 1;
+                a->u.boat.rightStroke = 1;
             }
         } else {
-            if (a->unk8C & 1) {
-                a->unk8C = 0x10;
+            if (a->u.boat.rightStroke & 1) {
+                a->u.boat.rightStroke = 0x10;
             } else {
-                a->unk8C = 0;
+                a->u.boat.rightStroke = 0;
             }
         }
 
@@ -3176,17 +3176,17 @@ void TVTower_BoatRidden_801433F0(void) {
                 dz -= D_800E5588_padLeftTurn >> 4;
             }
 
-            if (!(a->unk8D & 1)) {
-                a->unk8D = 0x11;
+            if (!(a->u.boat.leftStroke & 1)) {
+                a->u.boat.leftStroke = 0x11;
                 Sound_PlaySE_800878D0(0xB0);
             } else {
-                a->unk8D = 1;
+                a->u.boat.leftStroke = 1;
             }
         } else {
-            if (a->unk8D & 1) {
-                a->unk8D = 0x10;
+            if (a->u.boat.leftStroke & 1) {
+                a->u.boat.leftStroke = 0x10;
             } else {
-                a->unk8D = 0;
+                a->u.boat.leftStroke = 0;
             }
         }
 

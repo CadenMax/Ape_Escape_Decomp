@@ -705,7 +705,7 @@ s32 Briefing_Intro_80136A1C(void) {
     DrawSync(0);
     Mem_Init_8008C0FC();
     D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B2B0_introScriptDefault;
-    D_8013B9D8_scriptCtl.unk48 = 0;
+    D_8013B9D8_scriptCtl.u.briefing.extraModel = 0;
     n = 0;
 
     // Called through a cast where the bytes need it: it reads the s16 return value as s32.
@@ -733,7 +733,7 @@ s32 Briefing_Intro_80136A1C(void) {
     case 11:
         n = 0xC;
         D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B450_introScriptPark;
-        D_8013B9D8_scriptCtl.unk48 = 1;
+        D_8013B9D8_scriptCtl.u.briefing.extraModel = 1;
         break;
     }
 
@@ -972,7 +972,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
 
         Briefing_LoadModels_80138138(n);
 
-        if (D_8013B9D8_scriptCtl.unk48 != 0) {
+        if (D_8013B9D8_scriptCtl.u.briefing.extraModel != 0) {
             Briefing_BindExtraModel_801380DC();
         }
 
@@ -2106,7 +2106,7 @@ void Briefing_UpdateModels_801399DC(ScriptModel *arr) {
         } else {
             Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)p);
 
-            if (D_8013B9D8_scriptCtl.unk48 != 0) {
+            if (D_8013B9D8_scriptCtl.u.briefing.extraModel != 0) {
                 RoomModel_Project_8001610C(&D_800B4E24_roomModels[4], (MATRIX *)&D_800E9D40_boneMat1, &D_800E7DC0_projVerts);
                 RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[4], 0);
             }

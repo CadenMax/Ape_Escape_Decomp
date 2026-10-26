@@ -612,7 +612,7 @@ void Player_GroundImpact_8006BFE4(void) {
 
 // ---- Boat splashes -------------------------------------------------------
 
-// Boat splashes (the three BoatRidden callbacks): every other frame a water glow (Effect_SpawnWaterGlow) behind the ridden object D_800B4E84_vehicle, plus a water ring D_800B1E04_waterRing at it every 8th frame (every 16th while a stick is pushed); and splash 0x10F + water ring at an offset to either side (perpendicular to the player's dir) for each of unk8D/unk8C with bit 0x10 set.
+// Boat splashes (the three BoatRidden callbacks): every other frame a water glow (Effect_SpawnWaterGlow) behind the ridden object D_800B4E84_vehicle, plus a water ring D_800B1E04_waterRing at it every 8th frame (every 16th while a stick is pushed); and splash 0x10F + water ring at an offset to either side (perpendicular to the player's dir) for each of u.boat.leftStroke/rightStroke with bit 0x10 set (a stroke starting or ending).
 void Boat_UpdateSplashes_8006C018(void) {
     Vec3s pos;
     Vehicle *boat;
@@ -636,14 +636,14 @@ void Boat_UpdateSplashes_8006C018(void) {
 
     pos.y = boat->posY;
 
-    if (D_800B4E84_vehicle->unk8D & 0x10) {
+    if (D_800B4E84_vehicle->u.boat.leftStroke & 0x10) {
         pos.x = boat->posX - (D_800EC2A0_player.dir.vz / 20);
         pos.z = boat->posZ + (D_800EC2A0_player.dir.vx / 20);
         Effect_SpawnRings_800702E4((SVECTOR *)&pos, (RingEffect *)D_800B1E04_waterRing, 1, 0, 0);
         Effect_Spawn_80069918(0x10F, &pos);
     }
 
-    if (D_800B4E84_vehicle->unk8C & 0x10) {
+    if (D_800B4E84_vehicle->u.boat.rightStroke & 0x10) {
         pos.x = boat->posX + (D_800EC2A0_player.dir.vz / 20);
         pos.z = boat->posZ - (D_800EC2A0_player.dir.vx / 20);
         Effect_SpawnRings_800702E4((SVECTOR *)&pos, (RingEffect *)D_800B1E04_waterRing, 1, 0, 0);

@@ -4,13 +4,16 @@
 # Usage:  APE_DEBUG=1 bash build.sh     # once -- produces build/debug/
 #         bash tools/debug.sh [disc.cue]
 #         bash tools/debug.sh --server [disc.cue]  # start Redux for VS Code
+#         bash tools/debug.sh --commands FILE [disc.cue]  # run gdb commands, no prompt
 #
 # Boots the disc in PCSX-Redux and attaches gdb to it with build/debug's symbols,
 # leaving you at a gdb prompt inside the running game. `break func_8004AA44`,
 # `bt`, `next`, `info locals`, `ptype p` all work in matched functions -- see the
-# Source-level debugging section of README.md. Quit gdb with `quit`; the
-# emulator keeps running, so you can re-attach without rebooting the game.
+# Source-level debugging section of docs/debugging.md. Quit gdb with `quit`;
+# Redux stays up (and is resumed through its web API when that is enabled), so
+# you can re-attach without rebooting the game.
 # `--server` stops after starting Redux, letting VS Code's cppdbg attach instead.
+# `--commands FILE` runs a gdb command file in batch mode (scripted sessions).
 #
 # The debug ELF describes the *retail* executable byte for byte, so it is just
 # as valid against an original disc as against build/Recomp Ape Escape (Europe).
@@ -18,10 +21,12 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 SERVER_ONLY=0
+COMMANDS=""
 case "${1:-}" in
     --server) SERVER_ONLY=1; shift ;;
+    --commands) COMMANDS="${2:?--commands needs a gdb command file}"; shift 2 ;;
     --help|-h)
-        sed -n '1,13p' "$0"
+        sed -n '1,16p' "$0"
         exit 0
         ;;
 esac
@@ -30,6 +35,7 @@ APE_TOOLS="${APE_TOOLS:-$HOME/ape-tools}"
 GDB="${GDB:-$APE_TOOLS/gdb-mips/bin/mipsel-none-elf-gdb}"
 REDUX="${REDUX:-/Applications/PCSX-Redux.app}"
 PORT="${PORT:-3333}"
+WEB_PORT="${WEB_PORT:-8080}"   # Redux web server, used only to resume after gdb
 ELF="build/debug/ape-debug.elf"
 DISC="${1:-Ape Escape (Europe)/Ape Escape (Europe).cue}"
 
@@ -66,10 +72,30 @@ fi
 
 [ "$SERVER_ONLY" = "1" ] && exit 0
 
-# mips:3000 explicitly: the ELF says mips:4000 and gdb warns about the mismatch
-exec "$GDB" -q "$ELF" \
-    -ex "set confirm off" \
-    -ex "set pagination off" \
-    -ex "set architecture mips:3000" \
-    -ex "set directories $PWD" \
-    -ex "target remote localhost:$PORT"
+GDB_ARGS=(-q "$ELF"
+    -ex "set confirm off"
+    -ex "set pagination off"
+    -ex "set architecture mips:3000"   # the ELF says mips:4000 and gdb warns
+    -ex "set directories $PWD")
+if [ -n "$COMMANDS" ]; then
+    # Commands that do not come from a terminal make gdb 12 run `continue` in
+    # the background, so the next command fails with "Cannot execute this
+    # command while the target is running"; target-async off makes it wait.
+    GDB_ARGS+=(-batch -ex "maint set target-async off"
+               -ex "target remote localhost:$PORT" -x "$COMMANDS")
+else
+    GDB_ARGS+=(-ex "target remote localhost:$PORT")
+fi
+status=0
+"$GDB" "${GDB_ARGS[@]}" || status=$?
+
+# Attaching stops the CPU, and Redux's stub does not implement detach ("Remote
+# doesn't know how to detach"), so the game would stay paused after gdb exits.
+# Resume it through the web API when Redux has its web server on (port 8080).
+if curl -s -m 2 -o /dev/null -X POST \
+        "http://127.0.0.1:${WEB_PORT}/api/v1/execution-flow?function=resume"; then
+    echo "== game resumed =="
+else
+    echo "== Redux is paused where gdb left it; re-attach and 'continue' =="
+fi
+exit $status

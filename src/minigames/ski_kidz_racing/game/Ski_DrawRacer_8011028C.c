@@ -111,7 +111,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
         pose->v[0x1D] = dx;
         pose->v[0x11] = dz >> 4;
         pose->v[0x15] = dx >> 4;
-        a = obj->unk16 - 0x100;
+        a = obj->skiSpread - 0x100;
         pose->v[0x12] = -a;
         pose->v[0x20] = (a >> 2) + 0x10;
         pose->v[0x24] = -0x10 - (a >> 2);
@@ -124,9 +124,9 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
         pose->v[0xD] += a * 2;
         pose->v[0xA] -= a;
         pose->v[0xE] += a;
-        pose->v[0x21] -= obj->unk10 >> 8;
-        pose->v[0x25] -= obj->unk10 >> 8;
-        b = obj->unk2A >> 5;
+        pose->v[0x21] -= obj->ySpringOffset >> 8;
+        pose->v[0x25] -= obj->ySpringOffset >> 8;
+        b = obj->lateralVel >> 5;
         pose->v[2] += b;
         pose->v[1] -= b;
         pose->v[5] += b;
@@ -141,15 +141,15 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
         pose->v[0xC] += b + b;
         pose->v[0xA] += b + b;
         pose->v[0xE] += b + b;
-        b = abs(obj->unk2A >> 8);
+        b = abs(obj->lateralVel >> 8);
         pose->v[0x21] -= b;
         pose->v[0x25] -= b;
-        pose->v[0x18] -= obj->unk24;
-        pose->v[0x1C] -= obj->unk26;
-        pose->v[0x1A] += obj->unk28;
-        pose->v[0x1E] += obj->unk28;
-        pose->v[0x21] += obj->unk28 >> 4;
-        pose->v[0x25] -= obj->unk28 >> 4;
+        pose->v[0x18] -= obj->groundSlope0;
+        pose->v[0x1C] -= obj->groundSlope1;
+        pose->v[0x1A] += obj->groundSlopeAcross;
+        pose->v[0x1E] += obj->groundSlopeAcross;
+        pose->v[0x21] += obj->groundSlopeAcross >> 4;
+        pose->v[0x25] -= obj->groundSlopeAcross >> 4;
         pose->v[0x10] += pose->v[0x21] * 8;
         pose->v[0x14] += pose->v[0x25] * 8;
         pose->v[0x28] = obj->push0 * ((D_801403E2_raceFrame & 3) + 1);
@@ -236,10 +236,10 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
                 break;
             }
 
-            hw = (obj->unkC - obj->y) / 1024;
+            hw = (obj->groundY - obj->y) / 1024;
             cx = obj->x / 1024 + hw / 2;
             cz = hw + obj->z / 1024;
-            r = (s16)(obj->unk16 - 0x40);
+            r = (s16)(obj->skiSpread - 0x40);
             {
                 s16 a = -(rel >> 2);
                 c = D_8013906C_sinTable[(a + 0x100) & 0x3FF];
@@ -297,7 +297,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
             AddPrim(D_801403A4_curOt + (0x41D - sz[0]), D_80140464_modelPrimCursor);
             D_80140464_modelPrimCursor += sizeof(FT4);
 
-            if (obj->y == obj->unkC) {
+            if (obj->y == obj->groundY) {
                 break;
             }
 
@@ -307,7 +307,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
             }
 
             c2 = SIN((rel >> 2) + 0x100);
-            r2 = (s16)(obj->unk16 + 0x80);
+            r2 = (s16)(obj->skiSpread + 0x80);
             ax = (c2 * r2) >> 14;
             c2 >>= 6;
             s2 = COS((rel >> 2) + 0x100);
@@ -430,7 +430,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
         bx0 = wx;
         wz = obj->z / 1024;
         bz0 = wz;
-        hh = obj->unk16 >> 1;
+        hh = obj->skiSpread >> 1;
         ox0 = (D_8013906C_sinTable[((-rel >> 2) + 0x100) & 0x3FF] * hh) >> 13;
         oz0 = (D_8013906C_sinTable[(-rel >> 2) & 0x3FF] * hh) >> 13;
         len = obj->unk2C;
