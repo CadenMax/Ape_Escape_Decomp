@@ -29,9 +29,10 @@ This is a fan project. It is not affiliated with or endorsed by Sony Interactive
 Click a file for a map of every function in it.
 <!-- progress-grid:end -->
 
-- **Decompiled**: the game's own code, written as C in [`src/`](src).
-- **Psy-Q SDK**: Sony's library code, linked from Sony's SDK objects ([why](docs/psyq.md)); where a module also
-  holds functions decompiled to C, the rest of it is identified by a relink proof but assembled from the disassembly.
+- **Decompiled**: the game's own code, written as C in [`src/`](src). MINI3 also has Sony library code written as C
+  ([`src/minigames/banana/psyq/`](src/minigames/banana/psyq)), where no SDK object on hand matches its bytes.
+- **Psy-Q SDK**: Sony's library code, linked from Sony's SDK objects ([why](docs/psyq.md)), or assembled from the
+  disassembly when the SDK is not installed.
 - **Handwritten asm**: six functions the developers wrote in assembly (or with instructions no compiler emits).
 
 ## Names
@@ -47,7 +48,7 @@ by the code. [How names are verified](docs/verification.md).
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
 | functions | 984 | 1,108 | 3,114 | 3 | 0 | 5 | **99.8%** | – |
-| struct fields | 52 | 407 | 2,311 | 0 | 0 | 114 | **96.0%** | 439 |
+| struct fields | 52 | 432 | 2,311 | 0 | 0 | 114 | **96.0%** | 440 |
 | globals | 208 | 12 | 2,183 | 0 | 0 | 23 | **99.0%** | – |
 <!-- verified:end -->
 
