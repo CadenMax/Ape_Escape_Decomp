@@ -1,20 +1,21 @@
-// save.c: the save state and the stage bookkeeping around it: new game, committing to and loading the card slot,
-// best times, flags, progress bytes, race results, briefed eras and seen cutscenes, stage status, the room monkey
-// states kept when entering and leaving rooms, the stage tables, the level-select entry kinds and the training rooms,
-// the clear status, time-attack ranks, stage info, coins and the completion score, 0x80095A40-0x80098408,
-// Save_NewGame .. Collision_ReturnZero in address order. One of the developers' original files, recovered from the
-// link layout: nop padding closes its text (2 words before countdown.c's Countdown_SetDigit_80098410); its data starts
-// on a 16-byte boundary with D_800B38B0_briefingStageByKind, after the 8 zero bytes that end stage_transition.c's
-// data, and ends in 8 zero bytes before snd.c's D_800B3990_sndPitchTable; its rodata (jtbl_800A6890 ..
-// jtbl_800A68D0) starts on a 16-byte boundary and ends in 8 zero bytes before the 16-byte-aligned D_800A6910 of
-// time_net.c. Where it starts is not proven: the cut is at 0x80095A40 or 0x800959A0 (see stage_transition.c), and
-// Hud_ShowChipCounter_800959A0 and Hud_DrawChipCounter_80095A04 keep their own files. Inside, the data and the bss
-// (the save state D_800DF8E0_roomMonkeyStates .. D_800E00D8_save) the functions use interleave across every
-// 16-byte-aligned start from Save_Load to Training_Pending; the aligned starts after it (0x80097900, 0x800979C0,
-// 0x80097B40, 0x80097F40, 0x80098090, 0x80098400) have no data of their own to test, and nothing marks a boundary at
-// any of them. func_8009640C at 0x8009640C stays its own file: a frozen legacy source, tools/legacy_asm.json. It
-// builds with one setting for the whole file, GCC 2.8.1 -O2 -G0 -mhard-float and GNU as. The file name is ours, from
-// the Save_ prefix; no string names it.
+// save.c: the save state and the stage bookkeeping around it: new game, committing to and loading the card slot, best
+// times, flags, progress bytes, race results, briefed eras and seen cutscenes, stage status, the room monkey states
+// kept when entering and leaving rooms, the stage tables, the level-select entry kinds and the training rooms, the
+// clear status, time-attack ranks, stage info, coins and the completion score, 0x80095A40-0x80098408, Save_NewGame ..
+// Collision_ReturnZero in address order. One of the developers' original files, recovered from the link layout: nop
+// padding closes its text (2 words before countdown.c's Countdown_SetDigit_80098410); its data starts on a 16-byte
+// boundary with D_800B38B0_briefingStageByKind, after the 8 zero bytes that end stage_transition.c's data, and ends in
+// 8 zero bytes before snd.c's D_800B3990_sndPitchTable; its rodata (jtbl_800A6890 .. jtbl_800A68D0) starts on a 16-byte
+// boundary and ends in 8 zero bytes before the 16-byte-aligned D_800A6910 of time_net.c. Retail pads no start (the cut
+// could be at 0x800959A0 or 0x80095A40); the Feb 1999 prototype (STAGE0.EXE) places it at Save_NewGame: 3 nop words pad
+// its copy (0x8009EBB0) after its copy of stage_transition.c's Hud_DrawChipCounter_80095A04, the padding to a 16-byte
+// object start that marks every padded edge in retail, and no object starts at its copy of Hud_ShowChipCounter_800959A0
+// (see stage_transition.c). Inside, the data and the bss (the save state D_800DF8E0_roomMonkeyStates ..
+// D_800E00D8_save) the functions use interleave across every 16-byte-aligned start from Save_Load to Training_Pending;
+// the aligned starts after it (0x80097900, 0x800979C0, 0x80097B40, 0x80097F40, 0x80098090, 0x80098400) have no data of
+// their own to test, and nothing marks a boundary at any of them. func_8009640C at 0x8009640C stays its own file: a
+// frozen legacy source, tools/legacy_asm.json. It builds with one setting for the whole file, GCC 2.8.1 -O2 -G0
+// -mhard-float and GNU as. The file name is ours, from the Save_ prefix; no string names it.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Sound_SetVolume_800863BC
 #include "ctx.h"

@@ -1,17 +1,19 @@
-// stage_transition.c: the stage-level transitions (arrival, the stage start, stage clear and leaving the stage) and
-// the two HUD panels they show (the monkey panel and the lives panel), 0x80095000-0x800959A0,
-// Transition_ArrivalInit .. Hud_DrawLivesPanel in address order. One of the developers' original files, recovered
-// from the link layout: nop padding opens its text (1 word after step_platform.c's Mechanism_MonkeyOnBox_80094F3C),
-// its rodata starts on a 16-byte boundary with jtbl_800A6860 (Hud_DrawMonkeyPanel) and its data on a 16-byte boundary
-// with D_800B38A0_leaveStageTimer. Its data ends in 8 zero bytes before the 16-byte-aligned D_800B38B0, read only by
-// save.c, so an object ends there. Hud_DrawLivesPanel's jump table follows Hud_DrawMonkeyPanel's with only a 4-byte
-// .align between them, so the file runs at least to Hud_DrawLivesPanel; where it ends is not proven: the cut is at
-// 0x800959A0 or 0x80095A40, and Hud_ShowChipCounter_800959A0 and Hud_DrawChipCounter_80095A04, which use no data,
-// keep their own files. Inside, the leave-stage timer and state lie below the stage-start state and timer, so
-// Transition_StageStartInit .. Transition_LeaveStageUpdate are one object; the aligned starts 0x80095020 and
-// 0x80095110 have no data of their own to test, and nothing marks a boundary at either. func_80095668 at 0x80095668
-// stays its own file: a frozen legacy source, tools/legacy_asm.json. The file name is ours, from the Transition_
-// prefix; no string names it.
+// stage_transition.c: the stage-level transitions (arrival, the stage start, stage clear and leaving the stage) and the
+// HUD panels they show (the monkey panel, the lives panel and the Energy Chip counter), 0x80095000-0x80095A3C,
+// Transition_ArrivalInit .. Hud_DrawChipCounter in address order. One of the developers' original files, recovered from
+// the link layout: nop padding opens its text (1 word after step_platform.c's Mechanism_MonkeyOnBox_80094F3C), its
+// rodata starts on a 16-byte boundary with jtbl_800A6860 (Hud_DrawMonkeyPanel) and its data on a 16-byte boundary with
+// D_800B38A0_leaveStageTimer. Its data ends in 8 zero bytes before the 16-byte-aligned D_800B38B0, read only by save.c,
+// so an object ends there; Hud_DrawLivesPanel's jump table follows Hud_DrawMonkeyPanel's with only a 4-byte .align
+// between them, so the file runs at least to Hud_DrawLivesPanel. Retail pads no end (the cut could be at 0x800959A0 or
+// 0x80095A40); the Feb 1999 prototype (STAGE0.EXE) places it: its copy of Hud_DrawChipCounter ends at 0x8009EBA4 and 3
+// nop words pad to its copy of Save_NewGame_80095A40 at 0x8009EBB0, the padding to a 16-byte object start that marks
+// every padded edge in retail, while its copy of Hud_ShowChipCounter starts at 0x8009EB04, right after its copy of
+// Hud_DrawLivesPanel and off a 16-byte boundary, so no object starts there. Inside, the leave-stage timer and state lie
+// below the stage-start state and timer, so Transition_StageStartInit .. Transition_LeaveStageUpdate are one object;
+// the aligned starts 0x80095020 and 0x80095110 have no data of their own to test, and nothing marks a boundary at
+// either. func_80095668 at 0x80095668 stays its own file: a frozen legacy source, tools/legacy_asm.json. The file name
+// is ours, from the Transition_ prefix; no string names it.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Room_EntryShowsHud_80097700
 #include "ctx.h"
@@ -41,6 +43,7 @@ extern void Hud_DrawLivesIcon_8005F62C(s32, s32);
 extern void EventCam_StartSequence_8004D75C(void);
 extern void Camera_StartStageClearShot_8004BC10(void);
 extern s32 Sound_FadeOutBGM_800876E4(void);
+extern s32 Hud_DrawChipCount_8005FDA0(void);
 
 s32 Hud_ShowMonkeyPanel_80095324(s32 hold);
 s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
@@ -412,6 +415,45 @@ s32 Hud_DrawLivesPanel_80095770(void) {
         p->hintsOffsetY = slideY - 0x1C;
     } else {
         p->hintsOffsetY = 0;
+    }
+
+    return 0;
+}
+
+// ---- The Energy Chip counter ---------------------------------------------
+
+// skipDropIn != 0 (the pause screen) sets chipTimer straight to 0x4B, in the hold after the drop-in (Hud_DrawChipCount_8005FDA0:
+// 0-0xE drop in, to 0x50 hold, slide out, done at 0x5B); 0 (collision.c, after it changes energyChips) restarts a finished counter (timer 0) and sets a shown one back to 8, inside the drop-in.
+s32 Hud_ShowChipCounter_800959A0(s32 skipDropIn) {
+    s32 timer;
+
+    D_800F4E70_hudPanels.flags |= 1;
+    timer = D_800F4E70_hudPanels.chipTimer;
+
+    if (skipDropIn != 0) {
+        D_800F4E70_hudPanels.chipTimer = 0x4B;
+        return 0;
+    }
+
+    if (timer < 0xE) {
+        return 0;
+    }
+
+    if (timer >= 0x50) {
+        D_800F4E70_hudPanels.chipTimer = 0;
+        return 0;
+    }
+
+    if (timer < 0x50) {
+        D_800F4E70_hudPanels.chipTimer = 8;
+    }
+
+    return 0;
+}
+
+s32 Hud_DrawChipCounter_80095A04(void) {
+    if (Hud_DrawChipCount_8005FDA0() != 0) {
+        D_800F4E70_hudPanels.flags &= ~1;
     }
 
     return 0;

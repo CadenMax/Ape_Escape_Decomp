@@ -1,20 +1,18 @@
-// zako_ai.c: the minor enemies' AI handlers in the boot EXE (entries of D_800AF430_zakoHandlers): types
-// 0x03/0x0E/0x49 (wander, watch, chase, hop, go home), types 0x05/0x21/0x31 (spot, spin up, charge, return home),
-// then the smaller handlers from type 0x4D to 0x38, many of which hand over to the stage overlay's own handler,
-// 0x80052D90-0x80054F3C, ZakoAI_Type03_0E_49_WalkHome .. ZakoAI_Type38 in address order. The start of one of the
-// developers' original files, recovered from the link layout: nop padding opens its text (1 word after zako.c's
-// Zako_GetHomeBySpawn_80052D24) and its rodata starts on a 16-byte boundary with jtbl_800A5060, 4 bytes after
-// zako.c's string. Where it ends is not proven. Another object starts before Zako_KillAllWithCollider_80058720
-// (zako_debug.c): its rodata and data begin after 8 zero bytes on 16-byte boundaries, past this file's last jump
-// table (jtbl_800A5280 of ZakoAI_Type19_80054D00), and ZakoAI_Type3C .. ZakoAI_Type38 follow Type19 with no
-// 16-byte-aligned start between them, so they are this file's too. The 88 functions from ZakoAI_Type50_80054F40 to
-// Zako_FacePathPoint_8005868C use no rodata, so the cut is at one of the 23 aligned starts in that run, and they keep
-// their own files. (Their data does not settle it: D_800AF600_deflectRingEffect, read only by
-// Zako_SpawnDeflectRing_8005740C, lies before the data boundary, which would keep everything to Zako_RunFrameHooks
-// here, but D_800AF654_zakoGenHandlers right after it is read only by zako.c, so one of the two is defined in a file
-// that does not read it.) Inside the file, 8 aligned starts have no data on one side to test (0x800530F0,
-// 0x80053460, 0x80053570, 0x80053AE0, 0x800547A0, 0x80054810, 0x80054870, 0x80054D00); nothing marks a boundary
-// at any of them.
+// zako_ai.c: the minor enemies' AI handlers in the boot EXE (entries of D_800AF430_zakoHandlers): types 0x03/0x0E/0x49
+// (wander, watch, chase, hop, go home), types 0x05/0x21/0x31 (spot, spin up, charge, return home), then the smaller
+// handlers from type 0x4D to 0x06, many of which hand over to the stage overlay's own handler, the breakable type
+// 0x3A/0x43 and the setup-only handler, 0x80052D90-0x8005538C, ZakoAI_Type03_0E_49_WalkHome .. ZakoAI_SetupOnly in
+// address order. One of the developers' original files, recovered from the link layout: nop padding opens its text (1
+// word after zako.c's Zako_GetHomeBySpawn_80052D24) and its rodata starts on a 16-byte boundary with jtbl_800A5060, 4
+// bytes after zako.c's string. Retail pads no end: Zako_IsOutsideArea_80055390, the next file's first function
+// (zako_util.c), starts on a 16-byte boundary. The Feb 1999 prototype (STAGE0.EXE) shows the edge: its copy of
+// ZakoAI_SetupOnly ends at 0x80060348 and 2 nop words pad to its copy of Zako_IsOutsideArea at 0x80060350, the padding
+// to a 16-byte object start that marks every padded edge in retail; the two functions are next to each other in both
+// builds. Its last jump table is jtbl_800A5280 (ZakoAI_Type19_80054D00); its data, D_800AF430_zakoHandlers (whose
+// entries are this file's handlers and the overlays'), is followed by zako_util.c's D_800AF600_deflectRingEffect.
+// Inside the file, 11 aligned starts have no data on one side to test (0x800530F0, 0x80053460, 0x80053570, 0x80053AE0,
+// 0x800547A0, 0x80054810, 0x80054870, 0x80054D00, 0x80054F40, 0x80054F80, 0x80055020); the prototype has no padding
+// between its copies of these functions either, and nothing marks a boundary at any of them.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Zako_MoveToPoint_80055738
 #include "ctx.h"
@@ -23,6 +21,7 @@
 #include "game.h"
 #include "collision.h"
 #include "roomobj.h"
+#include "gadget.h"
 
 // Declared as taking x, y and zPos as s32 (the definition takes them as s16): the shipped code in this file needs it.
 s32 Zako_MoveToPoint_80055738(Zako *z, s32 x, s32 y, s32 zPos, s32 speed);
@@ -114,6 +113,23 @@ extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
 extern s32 Player_IsWithinBoxXYZ_80056ECC(Zako *z, s32 range);
 extern void Zako_ClampAnimFrame_800570F4(Zako *z, s32 n);
 extern void Zako_LeapAtPlayer_800571E4(Zako *z);
+extern void func_8013F71C(void);
+extern void func_801402E8(void);
+extern void func_8013F740(void);
+extern void func_8013E200(void);
+extern void func_801411B8(void);
+extern void func_8013EAF8(void);
+extern void func_8013FF2C(void);
+extern void func_8013E6BC(void);
+extern void func_801407DC(void);
+extern void func_8013EEB4(void);
+extern void func_801412FC(void);
+// two overlay entry points that share one load address (Game.room 0x51 / 0x52)
+extern void D_8013D6B8_room51BreakBurst(s32, s32, s32);
+extern void D_8013D6B8_room52DefeatBurst(s32, s32, s32);
+extern void D_80141418_type3ABreakBurst(s32, s32, s32);
+extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
+extern void memset(void *, s32, s32);
 
 // ---- Types 0x03, 0x0E, 0x49 ----------------------------------------------
 
@@ -1127,5 +1143,132 @@ void ZakoAI_Type38_80054EB4(void) {
     case 13:
         func_8013ECD4();
         break;
+    }
+}
+
+void ZakoAI_Type50_80054F40(void) {
+    if (D_800EC410_game.stage == 4) {
+        func_8013F71C();
+    }
+}
+
+void ZakoAI_Type52_80054F80(void) {
+    if ((D_800EC410_game.stage == 4) || (D_800EC410_game.stage == 0x21)) {
+        func_801402E8();
+    }
+}
+
+void ZakoAI_Type57_80054FC8(void) {
+    if (D_800EC410_game.stage != 0xA) {
+        if (D_800EC410_game.stage == 0x11) {
+            func_8013F740();
+        }
+    } else {
+        func_8013E200();
+    }
+}
+
+void ZakoAI_Type32_80055020(void) {
+    switch (D_800EC410_game.stage) {
+    case 4:
+    case 33:
+        func_801411B8();
+        break;
+    case 9:
+        func_8013EAF8();
+        break;
+    case 17:
+        func_8013FF2C();
+        break;
+    }
+}
+
+void ZakoAI_Type27_800550AC(void) {
+    if (D_800EC410_game.stage == 0xA) {
+        func_8013E6BC();
+    }
+}
+
+// The handler for zako types 0x42, 0x4C: D_800AF430_zakoHandlers[0x42], [0x4C] all point here.
+void ZakoAI_Type42_4C_800550EC(void) {
+    if (D_800EC410_game.stage != 0x15) {
+        if (D_800EC410_game.stage == 0x16) {
+            func_801407DC();
+        }
+    } else {
+        func_8013EEB4();
+    }
+}
+
+void ZakoAI_Type06_80055144(void) {
+    if (D_800EC410_game.stage == 0x16) {
+        func_801412FC();
+    } else {
+        // Called with no argument (the definition takes the enemy): the shipped code passes none.
+        ((void (*)(void))ZakoAI_SetupOnly_80055348)();
+    }
+}
+
+// The handler for zako types 0x3A, 0x43: D_800AF430_zakoHandlers[0x3A], [0x43] all point here.
+void ZakoAI_Type3A_43_80055194(Zako *o) {
+    SVECTOR pos;
+    SVECTOR v;
+    void (*fn)(s32, s32, s32);
+
+    if (!((o->flags.w >> 3) & 1)) {
+        if (o->type == 0x43) {
+            o->hitAnim = 1;
+            o->shadowSize = 100;
+            o->height = 0x104;
+            o->flags.w &= ~0x1000;
+            o->radius = 100;
+        } else {
+            o->shadowSize = 0;
+            o->flags.w = (o->flags.w & ~0x1000) | 0x200;
+        }
+
+        if (o->pathLen != 0) {
+            Zako_WarpToPathPoint_80058658((int)o, 0);
+            Zako_FacePathPoint_8005868C(o, 1);
+        }
+
+        o->anim = 0;
+        o->animFrame = o->animTable[0].start;
+        o->flags.w |= 8;
+    }
+
+    if ((o->contact >> 28) == 0xB) {
+        if (D_800EC410_game.room == 0x51) {
+            fn = D_8013D6B8_room51BreakBurst;
+        } else if (D_800EC410_game.room == 0x52) {
+            fn = D_8013D6B8_room52DefeatBurst;
+        } else {
+            fn = D_80141418_type3ABreakBurst;
+        }
+
+        fn((s16)o->posX, (s16)o->posY, (s16)o->posZ);
+        Zako_Defeat_80051F3C(o);
+        memset(&v, 0, 8);
+        v.vx = o->posX;
+        v.vy = o->posY - 0x40;
+        v.vz = o->posZ;
+        pos = v;
+        Items_Drop_80083B78(2, &pos, 2, 0);
+        Obj_PlaySE_80055424(o, 0x69);
+        Obj_PlaySE_80055424(o, 0x7A);
+    }
+}
+
+// The handler for zako types 0x0C, 0x2A, 0x33, 0x53, 0x66, 0x6D, 0x6E, 0x72: D_800AF430_zakoHandlers[0x0C], [0x2A], [0x33], [0x53], [0x66], [0x6D], [0x6E], [0x72] all point here. It only sets the enemy up once (shadow size, turn speed, first animation frame) and does nothing else.
+void ZakoAI_SetupOnly_80055348(Zako *z) {
+    u16 frame;
+
+    if (!((z->flags.w >> 3) & 1)) {
+        z->shadowSize = 0x32;
+        z->turnSpeed = 0x5B;
+        z->anim = 0;
+        frame = z->animTable[0].start;
+        z->flags.w |= 8;
+        z->animFrame = frame;
     }
 }
