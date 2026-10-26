@@ -31,7 +31,7 @@ void Boxing_CountTrainingHit_80110650(s16 arg0) {
     }
 }
 
-void func_801106A4(Num *n, s16 x, s16 y, u8 *widths) {
+void Boxing_DrawNumber_801106A4(Num *n, s16 x, s16 y, u8 *widths) {
     s16 i;
     Sprt *p;
     u16 *uv;

@@ -2,10 +2,10 @@
 // (src/minigames/ski_kidz_racing/sound/snd.c): the per-tick sequencer and its note events, voice allocation, pitch,
 // volume and pan, sound-effect lookup, the sequence events and controllers, the SPU transfer queue and fades, init
 // and shutdown, banks and sequences, the settings, and the sequence and sound-effect playback calls,
-// 0x80121778-0x801292E4, Snd_Tick .. func_80129284 (MINI1's Snd_SetSEPitchScale) in address order. One of the
+// 0x80121778-0x801292E4, Snd_Tick .. Snd_SetSEPitchScale_80129284 (MINI1's Snd_SetSEPitchScale) in address order. One of the
 // developers' original files, recovered from the link layout. MINI2's linker leaves no padding between objects (its
 // Sony objects start at any 4-byte phase), so no padding marks an edge here; Sony's objects do: LIBETC's VMODE ends
-// right before Snd_Tick and LIBAPI's A08 (OpenEvent) starts right after func_80129284, so game objects fill exactly
+// right before Snd_Tick and LIBAPI's A08 (OpenEvent) starts right after Snd_SetSEPitchScale_80129284, so game objects fill exactly
 // this range. They are one object because they are the main EXE's snd.c, which is one object there (nop padding on
 // both sides; build/tu-map/main.tsv): 83 of these 95 functions carry the names of that file's functions in the same
 // order (Snd_LerpU8 is its func_800A0BEC), and the 12 unnamed ones sit between the same neighbours as its unnamed
@@ -2070,7 +2070,7 @@ void Snd_SetDmaCallback_8012637C(void *callback) {
 // The SPU DMA-complete callback, its own function right after Snd_SetDmaCallback_8012637C, which Snd_Init_80127078 registers it
 // with (DMACallback channel 4, the SPU). Clears SPUCNT's transfer bits and dmaBusy, starts the next queued transfer,
 // and calls the driver's DMA callback once the queue is empty.
-void func_801263A0(void) {
+void Snd_DmaDoneCallback_801263A0(void) {
     SndCtl *ctrl;
     u8 i;
     u8 j;
@@ -2412,7 +2412,7 @@ s32 Snd_TickLock_80127004(s32 lock) {
 }
 
 // Unprototyped: Snd_PlaySE, Snd_PlaySEEx, Snd_StopSE and Sound_StopAllSE call it with no argument,
-// Snd_SetSEVolScale and func_80129284 pass one it ignores.
+// Snd_SetSEVolScale and Snd_SetSEPitchScale_80129284 pass one it ignores.
 s32 Snd_WaitTickIdle_80127024() {
     u32 i;
 
@@ -2450,7 +2450,7 @@ void Snd_Init_80127078(void) {
     D_8016F3D0_spuDelayReg = (u32 *)0x1F801014;
     D_8016F3F4_spuRegs->xferCtrl = 4;
     EnterCriticalSection();
-    Snd_SetDmaCallback_8012637C(func_801263A0);
+    Snd_SetDmaCallback_8012637C(Snd_DmaDoneCallback_801263A0);
     ctrl->spuEvent = (s32)OpenEvent(0xF0000009, 0x20, 0x2000, 0);
     EnableEvent((void *)ctrl->spuEvent);
     ExitCriticalSection();
@@ -2557,7 +2557,7 @@ end:
     return ret;
 }
 
-s16 func_801275E0(u32 spu, u32 dst, u32 size) {
+s16 Snd_QueueSpuRead_801275E0(u32 spu, u32 dst, u32 size) {
     SndCtl *ctrl = &D_80170F00_sndCtl;
     s16 ret;
 
@@ -2593,7 +2593,7 @@ s16 Snd_GetDmaBusy_801276D8(void) {
     return D_80170F1C_sndDmaBusy;
 }
 
-void func_801276E8(s32 callback) {
+void Snd_SetDmaQueueCallback_801276E8(s32 callback) {
     SndCtl *p = &D_80170F00_sndCtl;
 
     if (callback == 0) {
@@ -2902,7 +2902,7 @@ void Snd_SetTickRate_80127F58(s16 mode) {
     }
 }
 
-s32 func_80127F94(s16 mode) {
+s32 Snd_GetActiveMask_80127F94(s16 mode) {
     s32 mask = 0;
     u8 i;
     s32 bit;
@@ -2994,7 +2994,7 @@ s16 Snd_SetSeqVolume_801280E0(s16 seq, s16 vol) {
     return ret;
 }
 
-s16 func_8012828C(s16 seq, s16 ch, s16 target, s16 len) {
+s16 Snd_FadeChannel_8012828C(s16 seq, s16 ch, s16 target, s16 len) {
     SndSeq *p = D_8016F3F8_sndSeqs;
     s16 ret;
 
@@ -3064,12 +3064,12 @@ end:
     return ret;
 }
 
-s16 func_801284A4(s16 len, s16 vol) {
+s16 Snd_StartMasterFadeIn_801284A4(s16 len, s16 vol) {
     SndCtl *ctrl = &D_80170F00_sndCtl;
     s16 ret;
 
     if (len >= 0x100) {
-        // goto fail / end: a shared failure exit; folding the len test into the if (as func_80128544 does) changes the code; needed for the byte match
+        // goto fail / end: a shared failure exit; folding the len test into the if (as Snd_StartMasterFadeOut_80128544 does) changes the code; needed for the byte match
         goto fail;
     }
 
@@ -3090,7 +3090,7 @@ end:
     return ret;
 }
 
-s16 func_80128544(s16 len) {
+s16 Snd_StartMasterFadeOut_80128544(s16 len) {
     SndCtl *ctrl = &D_80170F00_sndCtl;
     s16 ret;
 
@@ -3107,7 +3107,7 @@ s16 func_80128544(s16 len) {
     return ret;
 }
 
-void func_801285B0(s16 on, s16 cd) {
+void Snd_SetInputEnable_801285B0(s16 on, s16 cd) {
     if (on != 0) {
         if (cd != 0) {
             D_8016F3F4_spuRegs->ctrl |= 1;
@@ -3123,7 +3123,7 @@ void func_801285B0(s16 on, s16 cd) {
     }
 }
 
-void func_8012863C(s16 on, s16 cd) {
+void Snd_SetInputReverb_8012863C(s16 on, s16 cd) {
     if (on != 0) {
         if (cd != 0) {
             D_8016F3F4_spuRegs->ctrl |= 4;
@@ -3139,7 +3139,7 @@ void func_8012863C(s16 on, s16 cd) {
     }
 }
 
-void func_801286C8(s16 l, s16 r) {
+void Snd_SetCDVolume_801286C8(s16 l, s16 r) {
     s16 volL;
     s16 volR;
 
@@ -3155,7 +3155,7 @@ void func_801286C8(s16 l, s16 r) {
     D_8016F3F4_spuRegs->cdVolR = volR;
 }
 
-void func_80128724(s16 l, s16 r) {
+void Snd_SetExtVolume_80128724(s16 l, s16 r) {
     s16 volL;
     s16 volR;
 
@@ -3548,7 +3548,7 @@ void Snd_SetSEVolScale_801291F8(s16 seq, s16 volL, s16 volR) {
     }
 }
 
-void func_80129284(s16 seq, s32 pitch) {
+void Snd_SetSEPitchScale_80129284(s16 seq, s32 pitch) {
     SndSeq *p;
 
     p = D_8016F3F8_sndSeqs;

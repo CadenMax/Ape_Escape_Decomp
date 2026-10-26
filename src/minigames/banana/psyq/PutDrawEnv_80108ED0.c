@@ -21,7 +21,7 @@ DRAWENV *PutDrawEnv_80108ED0(DRAWENV *env) {
 }
 
 // libgpu DrawOTagEnv
-void func_80108F90(u32 *ot, DRAWENV *env) {
+void DrawOTagEnv_80108F90(u32 *ot, DRAWENV *env) {
     if (D_80116448_gpuEnv.debug >= 2) {
         D_80116444_gpuPrintf(D_80100440_drawOTagEnvFmt, ot, env);
     }
@@ -33,7 +33,7 @@ void func_80108F90(u32 *ot, DRAWENV *env) {
 }
 
 // libgpu GetDrawEnv
-DRAWENV *func_80109068(DRAWENV *env) {
+DRAWENV *GetDrawEnv_80109068(DRAWENV *env) {
     func_8010B510(env, &D_80116448_gpuEnv.draw, 0x5C);
     return env;
 }

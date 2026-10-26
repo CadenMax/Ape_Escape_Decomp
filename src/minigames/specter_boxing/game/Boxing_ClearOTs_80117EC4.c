@@ -19,7 +19,7 @@ void Boxing_ClearOTs_80117EC4(void) {
     }
 }
 
-void func_80117F68(void) {
+void Boxing_ClearVibration_80117F68(void) {
     s16 i;
 
     for (i = 0; i < 2; i++) {

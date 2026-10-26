@@ -22,7 +22,7 @@ void Ski_PlayMenuBGM_8010A094(void) {
     }
 }
 
-void func_8010A0D4(Sprt *o, s16 x, s16 y, s16 w, s32 h, u16 u, u16 v, s32 clut) {
+void Ski_InitSprt_8010A0D4(Sprt *o, s16 x, s16 y, s16 w, s32 h, u16 u, u16 v, s32 clut) {
     SetSprt(o);
     SetSemiTrans(o, 0);
     SetShadeTex(o, 1);
@@ -38,7 +38,7 @@ void func_8010A0D4(Sprt *o, s16 x, s16 y, s16 w, s32 h, u16 u, u16 v, s32 clut) 
     o->clut = clut;
 }
 
-s16 func_8010A190(s16 x, s16 y, u8 *str) {
+s16 Ski_CopyTextToVram_8010A190(s16 x, s16 y, u8 *str) {
     RECT r;
     s16 count;
     s32 d;

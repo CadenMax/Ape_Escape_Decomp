@@ -27,9 +27,9 @@ extern void Camera_MoveCurrent_800476B0(s32 dx, s32 dy, s32 dz);
 
 // ---- Step platforms ------------------------------------------------------
 
-// StepLift: unk10 is the carried entry and unk12/14/16 the box's last x/y/z; func_8009476C keeps the last x/y/z in unkE/10/12; func_80094930 starts in state unk14 and hides the model when unk8 is 0
-// Mechanism fields as StepPlatform_Update_800944C0, func_8009476C, func_80094930 and func_800949F8 use them:
-//   unk6 (riderLatch): set 1 when a run starts and a run starts only while it is 0; StepLift_Update clears it when the player floorObj < 0, func_8009476C when nothing rides the box or chain; set at the end of a run to whether the player stands on it
+// StepLift: unk10 is the carried entry and unk12/14/16 the box's last x/y/z; Mechanism_RiddenLinkRunUpdate_8009476C keeps the last x/y/z in unkE/10/12; Mechanism_LinkRunInit_80094930 starts in state unk14 and hides the model when unk8 is 0
+// Mechanism fields as StepPlatform_Update_800944C0, Mechanism_RiddenLinkRunUpdate_8009476C, Mechanism_LinkRunInit_80094930 and Mechanism_LinkRunUpdate_800949F8 use them:
+//   unk6 (riderLatch): set 1 when a run starts and a run starts only while it is 0; StepLift_Update clears it when the player floorObj < 0, Mechanism_RiddenLinkRunUpdate_8009476C when nothing rides the box or chain; set at the end of a run to whether the player stands on it
 //   unkA (linked): linked spawn entry (-1 = none): moved with StepLift, ridden chain / carried entry in the others
 //   unkC (steps): run ends when the box's unk32 step counter reaches steps * 2 (+1)
 s32 StepPlatform_Update_800944C0(Mechanism *a) {
@@ -115,7 +115,10 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
     return 0;
 }
 
-s32 func_8009476C(Mechanism *a) {
+// Mechanism update (with Mechanism_DefaultInit_80090FA0 in bns 03E000/073000/0A3000): when Spike stands on the box, a
+// monkey is on it or anything rides its type-0xB chain (Mechanism_ChainRidden), runs the room object's links once
+// (mode 2 until unk32 reaches steps * 2 + 1), carrying the linked entry, then waits for the next ride.
+s32 Mechanism_RiddenLinkRunUpdate_8009476C(Mechanism *a) {
     RoomObj *e;
     s32 r;
 
@@ -168,7 +171,10 @@ s32 func_8009476C(Mechanism *a) {
     return 0;
 }
 
-s32 func_80094930(Mechanism *a) {
+// Mechanism init (with Mechanism_LinkRunUpdate_800949F8 in bns 082800): links mode 1, state = unk14, the model hidden
+// when unk8 is 0; starting in state 1 shows it and runs the links (mode 2). bns 09C000's Mechanism_LinkRunInit is
+// the same plus showing the linked chain.
+s32 Mechanism_LinkRunInit_80094930(Mechanism *a) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[a->roomObj];
@@ -191,7 +197,9 @@ s32 func_80094930(Mechanism *a) {
     return 0;
 }
 
-s32 func_800949F8(Mechanism *a) {
+// Mechanism update (bns 082800 and 09C000): in state 1 carries the linked entry along until unk32 reaches steps * 2,
+// then stops the links (mode 1) in state 2. Something else (a trigger) puts it in state 1.
+s32 Mechanism_LinkRunUpdate_800949F8(Mechanism *a) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[a->roomObj];

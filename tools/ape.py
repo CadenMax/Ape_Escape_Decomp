@@ -186,6 +186,8 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       coverage experiments/runtime/coverage/*.tsv; an unnamed
                                       field no code references is counted apart (never referenced)
                                       ; an overlay global in a shared header counts under its users' images
+                                      ; functions: every C function by image + address, including one
+                                      inside a span the disassembler merged with the one before it
   field-uses                          experiments/runtime/field-uses.tsv: every (struct, field)
                                       some C file reads or writes by name, from clang's AST
                                       (build.sh runs it before verified when clang is installed)
@@ -5501,6 +5503,8 @@ def cmd_progress(args):
 #   seen    (functions only) executed in a recorded game scene, behaviour not yet checked
 #   code    inferred from reading the code only -- unverified
 #   unnamed func_ADDR / D_ADDR / unkXX
+# Functions are every C function per image and address: the grid cells plus any function the
+# disassembler merged into the span of the one before it (it has no cell of its own).
 # The ledger is experiments/runtime/verified.tsv (kind, image, key, level,
 # evidence, note). Keys survive renames: a function or global is keyed by
 # address, a struct field by Struct+0xOFFSET (or Struct.name when the header

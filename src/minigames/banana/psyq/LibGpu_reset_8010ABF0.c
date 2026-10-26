@@ -47,7 +47,7 @@ s32 LibGpu_reset_8010ABF0(s32 mode) {
     return 0;
 }
 
-s32 func_8010AD40(s32 mode) {
+s32 LibGpu_sync_8010AD40(s32 mode) {
     s32 n;
 
     if (mode == 0) {

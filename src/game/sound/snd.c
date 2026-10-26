@@ -11,7 +11,7 @@
 // their own to test, and nothing marks a boundary at any of them. func_800A0BEC (Snd_LerpU8) at 0x800A0BEC stays its
 // own file: a frozen legacy source, tools/legacy_asm.json. It builds in two parts, because no single setting of this build reproduces the whole file:
 // Snd_EvNoteOn, Snd_AllocSEVoice, Snd_CtlVibratoRate, Snd_CtlPortamento, Snd_CtlVolume, Snd_CtlPan, Snd_CtlDamper,
-// Snd_CtlDataEntry, Snd_OpenSeq, Snd_SetTickRate (with func_800A23BC), Snd_SetBankSEVolume, Snd_StopOrPauseSeq and
+// Snd_CtlDataEntry, Snd_OpenSeq, Snd_SetTickRate (with Snd_GetActiveMask_800A23BC), Snd_SetBankSEVolume, Snd_StopOrPauseSeq and
 // Sound_StopAllSE need -mhard-float, and with it for the whole file Snd_UpdateVoices and Snd_StopSE change; both
 // parts use GCC 2.8.1 -O2 -G0 and GNU as. The file name is ours, from the Snd_ prefix; no string names it.
 #include "ctx.h"
@@ -2064,7 +2064,7 @@ void Snd_SetDmaCallback_800A07BC(void *callback) {
 // The SPU DMA-complete callback, its own function right after Snd_SetDmaCallback_800A07BC, which Snd_Init_800A14CC registers it
 // with (DMACallback channel 4, the SPU). Clears SPUCNT's transfer bits and dmaBusy, starts the next queued transfer,
 // and calls the driver's DMA callback once the queue is empty.
-void func_800A07E0(void) {
+void Snd_DmaDoneCallback_800A07E0(void) {
     SndCtl *ctrl;
     u16 i;
     u16 j;
@@ -2441,7 +2441,7 @@ void Snd_Init_800A14CC(void) {
     D_800E1910_spuDelayReg = (u32 *)0x1F801014;
     D_800E1934_spuRegs->xferCtrl = 4;
     EnterCriticalSection();
-    Snd_SetDmaCallback_800A07BC(func_800A07E0);
+    Snd_SetDmaCallback_800A07BC(Snd_DmaDoneCallback_800A07E0);
     ctrl->spuEvent = (s32)OpenEvent(0xF0000009, 0x20, 0x2000, 0);
     EnableEvent((void *)ctrl->spuEvent);
     ExitCriticalSection();
@@ -2548,7 +2548,7 @@ end:
     return ret;
 }
 
-s16 func_800A1A0C(u32 spu, u32 dst, u32 size) {
+s16 Snd_QueueSpuRead_800A1A0C(u32 spu, u32 dst, u32 size) {
     SndCtl *ctrl = &D_800F7680_sndCtl;
     s16 ret;
 
@@ -2583,7 +2583,7 @@ s16 Snd_GetDmaBusy_800A1B04(void) {
     return D_800F769C_sndDmaBusy;
 }
 
-void func_800A1B14(s32 callback) {
+void Snd_SetDmaQueueCallback_800A1B14(s32 callback) {
     SndCtl *p = &D_800F7680_sndCtl;
 
     if (callback == 0) {
@@ -2656,7 +2656,7 @@ end:
     return ret;
 }
 
-s16 func_800A1CE4(SndBankHdr *hdr, u32 spu) {
+s16 Snd_OpenBankNoDma_800A1CE4(SndBankHdr *hdr, u32 spu) {
     SndBank *e;
     s16 i;
 
@@ -2913,7 +2913,7 @@ void Snd_SetTickRate_800A2380(s16 mode) {
     }
 }
 
-s32 func_800A23BC(s16 mode) {
+s32 Snd_GetActiveMask_800A23BC(s16 mode) {
     s32 mask = 0;
     u16 i;
     s32 bit;
@@ -3070,7 +3070,7 @@ s16 Snd_SetBankSEVolume_800A2720(s16 id, s16 vol) {
     return ret;
 }
 
-s16 func_800A28D0(s16 a, s16 b) {
+s16 Snd_StartMasterFadeIn_800A28D0(s16 a, s16 b) {
     SndCtl *ctrl = &D_800F7680_sndCtl;
     s16 ret;
 
@@ -3091,7 +3091,7 @@ s16 func_800A28D0(s16 a, s16 b) {
     return ret;
 }
 
-s16 func_800A2970(s16 a) {
+s16 Snd_StartMasterFadeOut_800A2970(s16 a) {
     SndCtl *ctrl = &D_800F7680_sndCtl;
     s16 ret;
 
@@ -3124,7 +3124,7 @@ void Snd_SetInputEnable_800A29DC(s16 on, s16 cd) {
     }
 }
 
-void func_800A2A68(s16 on, s16 cd) {
+void Snd_SetInputReverb_800A2A68(s16 on, s16 cd) {
     if (on != 0) {
         if (cd != 0) {
             D_800E1934_spuRegs->ctrl |= 4;

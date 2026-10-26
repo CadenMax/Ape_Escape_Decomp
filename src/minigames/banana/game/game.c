@@ -185,7 +185,7 @@ void Banana_GameUpdate_8010527C(BananaGame *o, BananaPad *pad, s32 disp) {
     }
 }
 
-void func_801052D4(BananaGame *o) {
+void Banana_DancersSetRandomMove_801052D4(BananaGame *o) {
     Banana_DancerSetMove_80104234(&o->dancers[0], rand() % 4);
     Banana_DancerSetMove_80104234(&o->dancers[1], rand() % 4);
     Banana_DancerSetMove_80104234(&o->dancers[2], rand() % 4);

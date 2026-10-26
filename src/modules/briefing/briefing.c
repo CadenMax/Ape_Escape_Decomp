@@ -306,7 +306,7 @@ extern void DebugText_Reset_8008C470(void);
 extern void PutDispEnv(void *);
 extern void PutDrawEnv(void *);
 extern void DrawOTag(void *);
-extern s32 func_800965BC(s32 index);
+extern s32 Save_SetEraBriefed_800965BC(s32 index);
 extern void SetDrawMove(void *, RECT *, s32, s32);
 extern s32 Save_StageStatus_80096660(s32);
 extern s32 TimeAttack_RankTimes_80097F40(s32);
@@ -703,7 +703,7 @@ s32 Briefing_Main_8013683C(void) {
 }
 
 // The mode-8 intro screen Briefing_Main runs before the briefing. On exit it sets this room's Room_Kind bit in
-// D_800DFEB8_briefedEras (func_800965BC); LevelSelect_EntryKind_80097798 returns 0 only while that bit is clear and the
+// D_800DFEB8_briefedEras (Save_SetEraBriefed_800965BC); LevelSelect_EntryKind_80097798 returns 0 only while that bit is clear and the
 // room's level is D_800B38B0_briefingStageByKind[kind].
 s32 Briefing_Intro_80136A1C(void) {
     Bytes8 rect;
@@ -827,7 +827,7 @@ s32 Briefing_Intro_80136A1C(void) {
         Cd_Manage_800125B8();
     }
 
-    func_800965BC(D_800EC410_game.room);
+    Save_SetEraBriefed_800965BC(D_800EC410_game.room);
     return 0;
 }
 

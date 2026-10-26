@@ -48,6 +48,6 @@ merge:
     }
 }
 
-s32 func_8011F238(void) {
+s32 Ski_GetLastFileSize_8011F238(void) {
     return D_801404B0_lastFileSize;
 }

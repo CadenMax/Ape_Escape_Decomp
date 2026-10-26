@@ -531,7 +531,9 @@ s32 Save_RaceFlags_80096590(s32 room) {
  return (D_800DFE90_raceFlags&0xFF00)>>8;
 }
 
-s32 func_800965BC(s32 index) {
+// Sets the briefedEras bit that Save_EraBriefed_800965F4 reads, for room `index`'s kind (the era); bns 021800's
+// briefing calls it when it ends.
+s32 Save_SetEraBriefed_800965BC(s32 index) {
  D_800DFEB8_briefedEras |= 1<<Room_Kind_80010CA4(index);
  return 0;
 }
@@ -1248,6 +1250,9 @@ StageMonkeyStates *Room_MonkeyStates_80097F68(s32 room, s32 *out) {
     return &D_800DFEC0_stageMonkeyStates.room[idx];
 }
 
+// 1 when stageStatus is 2 (COMPLETED) for every level slot 0-24 except 0, 7, 14, 18, 19 and 23 (7 and 14 are the two
+// Buzz Attack races; why the others are skipped is not known), else 0. Only bns 0C3000's
+// Unused_WaitThenCutscene_8013DD64 calls it, so its use in the game is unseen.
 s32 func_8009800C(void) {
     s32 i;
 

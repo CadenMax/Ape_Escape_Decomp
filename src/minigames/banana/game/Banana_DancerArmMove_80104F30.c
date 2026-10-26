@@ -24,6 +24,6 @@ s32 Banana_DancerGetMove_80104FEC(BananaDancer *o) {
     return o->move;
 }
 
-BananaArmInput *func_80104FF8(BananaDancer *o, s32 i) {
+BananaArmInput *Banana_DancerGetInput_80104FF8(BananaDancer *o, s32 i) {
     return &o->input[i];
 }

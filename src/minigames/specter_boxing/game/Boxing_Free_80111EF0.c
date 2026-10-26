@@ -48,11 +48,11 @@ merge:
     }
 }
 
-s32 func_80111F90(void) {
+s32 Boxing_GetLastFileSize_80111F90(void) {
     return D_80135E04_lastFileSize;
 }
 
-void func_80111F9C(void *ptr) {
+void Boxing_Free_80111F9C(void *ptr) {
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     Block save[2];
     Block *blk;

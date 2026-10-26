@@ -36,11 +36,11 @@ s32 CD_getsector2_8010FB50(s32 addr, s32 size) {
     return 0;
 }
 
-void func_8010FC3C(s32 arg0) {
+void CD_set_test_parmnum_8010FC3C(s32 arg0) {
     D_8011799C_testParmNum = arg0;
 }
 
-void func_8010FC48(void) {
+void LibCd_callback_8010FC48(void) {
     u8 *p1;
     u8 *p0;
     u8 old;

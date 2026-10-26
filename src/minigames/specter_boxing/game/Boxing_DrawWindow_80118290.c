@@ -20,7 +20,7 @@ void Boxing_DrawWindow_80118290(RECT *r) {
     Boxing_DrawFrame_80114F98(r, D_80135D50_hudOt + 0xE, 0xF);
 }
 
-s32 func_801182B8(u16 *tbl, s16 flag) {
+s32 Boxing_MenuStep_801182B8(u16 *tbl, s16 flag) {
     RECT r;
     s16 old;
     s16 n;
@@ -70,14 +70,14 @@ s32 func_801182B8(u16 *tbl, s16 flag) {
     return 0;
 }
 
-void func_801183DC(s32 roundNo, s16 secs) {
+void Boxing_PrintRoundClock_801183DC(s32 roundNo, s16 secs) {
     D_8012EEC0_roundClockText[4] = roundNo + 0x31;
     D_8012EEC0_roundClockText[6] = secs / 10 + 0x30;
     D_8012EEC0_roundClockText[7] = secs % 10 + 0x30;
     Boxing_PrintText_80104BA4(D_8012EEC0_roundClockText);
 }
 
-void func_80118450(s16 secs) {
+void Boxing_PrintTrainingTime_80118450(s16 secs) {
     D_8012EED4_trainingTimeText[3] = secs / 10 + 0x30;
     D_8012EED4_trainingTimeText[4] = secs % 10 + 0x30;
     Boxing_PrintText_80104BA4(D_8012EED4_trainingTimeText);

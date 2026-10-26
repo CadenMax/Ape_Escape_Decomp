@@ -20,7 +20,7 @@ void Ski_InitHeap_8011F5C8(void) {
     D_801404C4_heapHeadPtr = &D_801404B8_heapHead;
 }
 
-char *func_8011F5FC(s32 name) {
+char *Ski_MakeCdPath_8011F5FC(s32 name) {
     D_80178170_pathBuf[0] = D_80100340_cdPrefix[0];
     strcat(D_80178170_pathBuf[0].s, name);
     return D_80178170_pathBuf[0].s;

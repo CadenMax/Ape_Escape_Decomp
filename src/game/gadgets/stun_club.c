@@ -1,5 +1,5 @@
 // stun_club.c: the Stun Club gadget (the right-stick spin stretches the club; its two tip points
-// feed the trail), 0x8009A8E0-0x8009AE38, StunClub_Update, func_8009AB08 and StunClub_DrawModel. One
+// feed the trail), 0x8009A8E0-0x8009AE38, StunClub_Update, Unused_StunClubUpdate_8009AB08 and StunClub_DrawModel. One
 // of the developers' original files, recovered from the link layout: nop padding closes the text on
 // both sides (1 word after Radar_DrawGadgetModel, 2 before Slingshot_UpdateGadget at 0x8009AE40); no
 // data of its own (build/tu-map/main.tsv).
@@ -100,7 +100,10 @@ end:
     Trail_Draw_8001F974();
 }
 
-void func_8009AB08(void) {
+// Nothing calls it (no jal and no pointer to it in any image): StunClub_Update's stretch integration and model draw
+// with stretch clamped to 0x960 and passed unclamped to the draw, the tip points, and none of the loop SE or trail
+// pushes.
+void Unused_StunClubUpdate_8009AB08(void) {
     SVECTOR sv;
     SVECTOR *pv;
     Gadgets *f;

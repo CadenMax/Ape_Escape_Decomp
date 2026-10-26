@@ -27,10 +27,10 @@ extern s32 Collision_DiagonalDistance_80077518(s32, s32 *, RoomObj *, void *);
 
 // ---- Push box ------------------------------------------------------------
 
-// Was Bumper_Init. In game (in-game check 2026-10-08) the paired update (func_80093868 below) carries Spike
+// Was Bumper_Init. In game (in-game check 2026-10-08) the paired update (PushBox_Update_80093868 below) carries Spike
 // along through its box at about twice walking speed with the stick released (in the stub run he stops), so
 // the object pushes, it does not bounce him back.
-// Mechanism fields as PushBox_Init_80093820 and func_80093868 use them:
+// Mechanism fields as PushBox_Init_80093820 and PushBox_Update_80093868 use them:
 //   state: 0 waiting, 1 pushed
 //   unk6 (timer): set to 0x1E at a push; state 1 counts it below 0 (31 frames) before it can push again
 //   unk8 (axis): push axis: 1 = z, else x (Mechanism_PushDirInBox)
@@ -44,7 +44,7 @@ s32 PushBox_Init_80093820(Mechanism *o) {
     return 0;
 }
 
-s32 func_80093868(Mechanism *o) {
+s32 PushBox_Update_80093868(Mechanism *o) {
     RoomObj *e;
     SVECTOR v;
 

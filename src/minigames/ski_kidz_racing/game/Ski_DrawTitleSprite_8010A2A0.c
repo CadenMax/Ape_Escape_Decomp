@@ -20,7 +20,7 @@ void Ski_DrawTitleSprite_8010A2A0(void) {
 }
 
 // draws one of three rank sprites when D_801404D0_courseRanks[idx] & 7 is below 3
-void func_8010A30C(Sprt *o, s16 x, s16 y, s16 idx) {
+void Ski_DrawCourseRank_8010A30C(Sprt *o, s16 x, s16 y, s16 idx) {
     u16 *p;
     s16 k;
     s32 u;

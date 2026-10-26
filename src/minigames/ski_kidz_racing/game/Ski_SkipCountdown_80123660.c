@@ -10,7 +10,7 @@ void Ski_SkipCountdown_80123660(void) {
     D_8014050A_countdown = 4;
 }
 
-void func_80123670(void) {
+void Ski_ClearRumble_80123670(void) {
     D_801404F0_rumbleSmall = 0;
     D_801404F4_rumbleLarge = 0;
     D_801404F2_rumbleSmallP2 = 0;

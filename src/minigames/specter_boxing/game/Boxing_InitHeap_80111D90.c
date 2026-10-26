@@ -17,7 +17,7 @@ void Boxing_InitHeap_80111D90(void) {
     D_80135E14_heapHeadPtr = &D_80135E0C_heapHead;
 }
 
-void *func_80111DC0(s32 size) {
+void *Boxing_Alloc_80111DC0(s32 size) {
     Block *cur;
     Block *next;
     Block *blk;
@@ -51,7 +51,7 @@ void *func_80111DC0(s32 size) {
     return 0;
 }
 
-void func_80111E28(void *ptr) {
+void Boxing_Free_80111E28(void *ptr) {
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     Block save[2];
     Block *blk;

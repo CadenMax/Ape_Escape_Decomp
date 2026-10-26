@@ -12,7 +12,7 @@ void Boxing_SetCrowdFade_8011057C(s16 rate) {
     D_80135DD6_crowdFadeRate = rate;
 }
 
-void func_80110588(Digits *out, s16 v) {
+void Boxing_SetNumber_80110588(Digits *out, s16 v) {
     s16 i;
     s16 r;
 

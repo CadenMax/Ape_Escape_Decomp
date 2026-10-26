@@ -25,7 +25,7 @@ void Boxing_ClearScreen_801119F4(void) {
     VSync(0);
 }
 
-void func_80111A88(p, x, y, w, h, u, v, flags)
+void Boxing_SetPolyFT4Rect_80111A88(p, x, y, w, h, u, v, flags)
 POLY_FT4 *p;
 s16 x, y;
 u16 w, h, u, v;

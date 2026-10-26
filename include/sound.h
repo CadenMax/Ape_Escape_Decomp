@@ -192,8 +192,8 @@ typedef struct SndCtl {
     u16 sePitch;            // 0x20
     u16 seVolL;             // 0x22
     u16 seVolR;             // 0x24
-    u8 fadeIn;              // 0x26 master volume fade in (func_800A28D0)
-    u8 fadeOut;             // 0x27 master volume fade out (func_800A2970)
+    u8 fadeIn;              // 0x26 master volume fade in (Snd_StartMasterFadeIn_800A28D0)
+    u8 fadeOut;             // 0x27 master volume fade out (Snd_StartMasterFadeOut_800A2970)
     u16 fadeLen;            // 0x28 frames
     u16 fadeInVol;          // 0x2A volume to reach
     u16 fadeOutL;           // 0x2C volume at the start of a fade out
@@ -297,7 +297,7 @@ typedef struct SpuRegs {
     s16 cdVolR;             // 0x1B2
     s16 extVolL;            // 0x1B4 external input volume (Snd_SetExtVolume_800A2B50)
     s16 extVolR;            // 0x1B6
-    u16 curVolL;            // 0x1B8 current main volume; the fade out starts from it (func_800A2970 in snd.c; func_80134064 in ski)
+    u16 curVolL;            // 0x1B8 current main volume; the fade out starts from it (Snd_StartMasterFadeOut_800A2970 in snd.c; Snd_StartMasterFadeOut_80134064 in ski)
     u16 curVolR;            // 0x1BA
 } SpuRegs;
 

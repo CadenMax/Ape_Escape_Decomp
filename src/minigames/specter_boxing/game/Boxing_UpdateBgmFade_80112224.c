@@ -33,7 +33,7 @@ void Boxing_UpdateBgmFade_80112224(void) {
     }
 }
 
-void func_801122BC(void *arg) {
+void Boxing_Fatal_801122BC(void *arg) {
     if (arg != 0) {
         printf(D_80100040_errFmt, arg);
     }
@@ -41,7 +41,7 @@ void func_801122BC(void *arg) {
     *(s16 *)0x801FFFFF = 0;
 }
 
-CdPath *func_801122EC(void *arg) {
+CdPath *Boxing_MakeCdPath_801122EC(void *arg) {
     D_80168FD0_pathBuf = D_8010004C_cdPrefix;
     strcat(&D_80168FD0_pathBuf, arg);
     return &D_80168FD0_pathBuf;

@@ -40,7 +40,7 @@ void Boxing_SetVibLevel_80117FE8(s16 i, s16 v) {
     D_80135E3C_vibLevel[i] = v;
 }
 
-s32 func_80118000(s32 i) {
+s32 Boxing_GetPadButtons_80118000(s32 i) {
     i &= 1;
     if (D_80135E2C_padState[i] != 2) {
         return 0;
@@ -49,13 +49,13 @@ s32 func_80118000(s32 i) {
     return ~((D_8016A3A0_padBufs[i].btn[0] << 8) | D_8016A3A0_padBufs[i].btn[1]);
 }
 
-void func_80118050(s16 n) {
+void Boxing_WaitFrames_80118050(s16 n) {
     for (; n != 0; n--) {
         Boxing_BeginFrame_801135E8(0);
     }
 }
 
-void func_80118094(s16 i, s16 v) {
+void Boxing_LoadBoxerModel_80118094(s16 i, s16 v) {
     if (D_80135E20_loadedModel[i] != v) {
         D_80135E20_loadedModel[i] = v;
         D_8012EE60_bxsaruPackEntry[0] = 0;
@@ -64,14 +64,18 @@ void func_80118094(s16 i, s16 v) {
     }
 }
 
-void func_8011810C(void) {
+// No caller in MINI2.
+void Unused_CallApplySoundMode_8011810C(void) {
     Boxing_ApplySoundMode_8011218C();
 }
 
-void func_8011812C(void) {
+// No caller in MINI2; 0x10003 is also the value Boxing_Main_80113A6C stores before it reads the save.
+void Unused_SetOptions10003_8011812C(void) {
     D_80135D04_options = 0x10003;
 }
 
+// No caller in MINI2: one frame of BeginFrame(1), clear both OTs, Boxing_UpdateFight, the camera orbit, the scene in
+// DrawScene mode 2 and the particles, then the scene OT into the HUD OT. What it was for is not known.
 s32 func_80118140(void) {
     Boxing_BeginFrame_801135E8(1);
     ClearOTag(D_80135D90_curOt, 0x400);
@@ -86,6 +90,8 @@ s32 func_80118140(void) {
     return 0;
 }
 
+// No caller in MINI2: one frame that steps the boxers' anim scripts, particles, vibration and crowd noise and draws
+// DrawScene mode 4 and the HUD, without Boxing_UpdateFight. What it was for is not known.
 s32 func_801181D0(void) {
     Boxing_BeginFrame_801135E8(1);
     ClearOTag(D_80135D90_curOt, 0x400);

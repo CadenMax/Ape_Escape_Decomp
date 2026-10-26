@@ -7,7 +7,7 @@ s32 Boxing_TriangleLeg_80111C1C(s32 a, s32 b) {
     return (D_8012D90C_sqrtOneMinusSqTable[(b << 8) / a] * a) >> 8;
 }
 
-s32 func_80111C74(s32 x) {
+s32 Boxing_Sqrt_80111C74(s32 x) {
     s32 r;
     s32 s;
     s32 sq;

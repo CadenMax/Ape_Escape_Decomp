@@ -15,7 +15,7 @@ void Boxing_ShowBanner_80104A04(s16 idx, s16 val) {
     D_80135D10_bannerSprites = D_8012C504_bannerLists[idx];
 }
 
-void func_80104A2C(s16 flag) {
+void Boxing_DrawBanner_80104A2C(s16 flag) {
     if (D_80135D0E_bannerTimer != 0) {
         if (flag != 0) {
             D_80135D0E_bannerTimer--;
@@ -25,7 +25,7 @@ void func_80104A2C(s16 flag) {
     }
 }
 
-void func_80104A6C(s32 ot, s16 x, s16 y, s16 idx, u16 code) {
+void Boxing_DrawSpriteFlags_80104A6C(s32 ot, s16 x, s16 y, s16 idx, u16 code) {
     u16 *t = &D_80135EA0_textures[idx * 8];
     s16 w;
     s16 h;

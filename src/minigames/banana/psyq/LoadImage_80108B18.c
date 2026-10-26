@@ -11,7 +11,7 @@ void LoadImage_80108B18(s32 rect, s32 p) {
 }
 
 // libgpu StoreImage
-void func_80108B78(s32 rect, s32 p) {
+void StoreImage_80108B78(s32 rect, s32 p) {
     LibGpu_checkRECT_801088D4(D_801003CC_storeImageStr, rect);
     D_80116440_gpuJtbPtr->addque2(D_80116440_gpuJtbPtr->drs, rect, 8, p);
 }

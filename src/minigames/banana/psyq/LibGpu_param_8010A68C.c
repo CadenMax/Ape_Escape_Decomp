@@ -10,6 +10,6 @@ u32 LibGpu_param_8010A68C(u32 cmd) {
     return *D_8011654C_gpuData & 0xFFFFFF;
 }
 
-void func_8010A6BC(s32 exec, s32 param, s32 mode) {
+void LibGpu_addque_8010A6BC(s32 exec, s32 param, s32 mode) {
     LibGpu_addque2_8010A6E0(exec, param, 0, mode);
 }

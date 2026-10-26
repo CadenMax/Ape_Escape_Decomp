@@ -45,7 +45,7 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
     D_80135D28_primCursor += sizeof(DR_MODE);
 }
 
-void func_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
+void Boxing_DrawNameplateScaled_801040CC(void *ot, s16 x, s16 y, s16 line, s16 scale) {
     Tex *t = &D_80135FB0_nameplateTex;
     BoxingNameplateGlyph *p = D_8012C8F0_nameplateGlyphs;
     u16 u = t->uv0 & 0xFF;

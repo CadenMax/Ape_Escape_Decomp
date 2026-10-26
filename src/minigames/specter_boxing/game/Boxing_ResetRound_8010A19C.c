@@ -24,10 +24,11 @@ void Boxing_ResetRound_8010A19C(void) {
     D_80135DC4_scoreBalance = 0;
 }
 
-void func_8010A204(void) {
+// Empty; no caller in MINI2.
+void Unused_EmptyStub_8010A204(void) {
 }
 
-void func_8010A20C(Boxer *e) {
+void Boxing_ResetBoxerAnim_8010A20C(Boxer *e) {
     e->downTimer = 0;
     e->anim = (u8 *)D_80135D84_anims + *D_80135D84_anims;
     e->animFrame = 0;

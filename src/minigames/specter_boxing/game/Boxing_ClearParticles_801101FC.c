@@ -14,7 +14,7 @@ void Boxing_ClearParticles_801101FC(void) {
     }
 }
 
-BoxingParticle *func_80110244(s16 x, s16 y, s16 z, s16 type, u16 size) {
+BoxingParticle *Boxing_SpawnParticle_80110244(s16 x, s16 y, s16 z, s16 type, u16 size) {
     BoxingParticle *p;
     Tex *tex;
     u8 c;

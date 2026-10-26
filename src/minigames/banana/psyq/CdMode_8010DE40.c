@@ -8,6 +8,6 @@ u8 CdMode_8010DE40(void) {
 }
 
 // libcd CdLastCom
-u8 func_8010DE50(void) {
+u8 CdLastCom_8010DE50(void) {
     return D_80117711_cdLastCom;
 }

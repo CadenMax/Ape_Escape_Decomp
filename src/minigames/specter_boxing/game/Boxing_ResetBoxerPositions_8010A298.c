@@ -24,7 +24,7 @@ void Boxing_ResetBoxerPositions_8010A298(void) {
     D_80146BB0_boxer2Facing[0] = 0x800;
 }
 
-s16 func_8010A2F4(s32 a, s32 b) {
+s16 Boxing_AngleDiff_8010A2F4(s32 a, s32 b) {
     s32 r;
 
     b -= a;
@@ -37,7 +37,7 @@ s16 func_8010A2F4(s32 a, s32 b) {
     return r;
 }
 
-s32 func_8010A31C(Boxer *o) {
+s32 Boxing_NextScriptAnim_8010A31C(Boxer *o) {
     s16 v;
 
     v = *o->animScript++;

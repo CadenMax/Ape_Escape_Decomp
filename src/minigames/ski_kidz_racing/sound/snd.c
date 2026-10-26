@@ -2061,7 +2061,7 @@ void Snd_SetDmaCallback_80131E9C(void *callback) {
 // The SPU DMA-complete callback, its own function right after Snd_SetDmaCallback_80131E9C, which Snd_Init_80132B98 registers it
 // with (DMACallback channel 4, the SPU). Clears SPUCNT's transfer bits and dmaBusy, starts the next queued transfer,
 // and calls the driver's DMA callback once the queue is empty.
-void func_80131EC0(void) {
+void Snd_DmaDoneCallback_80131EC0(void) {
     SndCtl *ctrl;
     u8 i;
     u8 j;
@@ -2443,7 +2443,7 @@ void Snd_Init_80132B98(void) {
     D_8017EBB4_spuRegs->xferCtrl = 4;
 
     EnterCriticalSection();
-    Snd_SetDmaCallback_80131E9C(func_80131EC0);
+    Snd_SetDmaCallback_80131E9C(Snd_DmaDoneCallback_80131EC0);
     tmp = OpenEvent(0xF0000009, 0x20, 0x2000, 0);
     ctl->spuEvent = (s32)tmp;
     EnableEvent(tmp);
@@ -2556,7 +2556,7 @@ end:
     return ret;
 }
 
-s16 func_80133100(u32 spu, u32 dst, u32 size) {
+s16 Snd_QueueSpuRead_80133100(u32 spu, u32 dst, u32 size) {
     SndCtl *ctrl = &D_801806C0_sndCtl;
     s16 ret;
 
@@ -2591,7 +2591,7 @@ s16 Snd_GetDmaBusy_801331F8(void) {
     return D_801806DC_sndDmaBusy;
 }
 
-void func_80133208(s32 callback) {
+void Snd_SetDmaQueueCallback_80133208(s32 callback) {
     SndCtl *p = &D_801806C0_sndCtl;
 
     if (callback == 0) {
@@ -2904,7 +2904,7 @@ void Snd_SetTickRate_80133A78(s16 mode) {
     }
 }
 
-s32 func_80133AB4(s16 mode) {
+s32 Snd_GetActiveMask_80133AB4(s16 mode) {
     s32 mask = 0;
     u8 i;
     s32 bit;
@@ -2999,7 +2999,7 @@ s16 Snd_SetSeqVolume_80133C00(s16 seq, s16 vol) {
     return ret;
 }
 
-s16 func_80133DAC(s16 seq, u16 ch, s16 target, s16 frames) {
+s16 Snd_FadeChannel_80133DAC(s16 seq, u16 ch, s16 target, s16 frames) {
     SndSeq *a;
     s16 ret;
 
@@ -3052,7 +3052,7 @@ s16 Snd_SetBankSEVolume_80133E20(s16 id, s16 vol) {
     return ret;
 }
 
-s16 func_80133FC4(s16 a, s16 b) {
+s16 Snd_StartMasterFadeIn_80133FC4(s16 a, s16 b) {
     SndCtl *ctrl = &D_801806C0_sndCtl;
     s16 ret;
 
@@ -3073,7 +3073,7 @@ s16 func_80133FC4(s16 a, s16 b) {
     return ret;
 }
 
-s16 func_80134064(s16 a) {
+s16 Snd_StartMasterFadeOut_80134064(s16 a) {
     SndCtl *ctrl = &D_801806C0_sndCtl;
     s16 ret;
 
@@ -3090,7 +3090,7 @@ s16 func_80134064(s16 a) {
     return ret;
 }
 
-void func_801340D0(s16 on, s16 cd) {
+void Snd_SetInputEnable_801340D0(s16 on, s16 cd) {
     if (on != 0) {
         if (cd != 0) {
             D_8017EBB4_spuRegs->ctrl |= 1;
@@ -3106,7 +3106,7 @@ void func_801340D0(s16 on, s16 cd) {
     }
 }
 
-void func_8013415C(s16 on, s16 cd) {
+void Snd_SetInputReverb_8013415C(s16 on, s16 cd) {
     if (on != 0) {
         if (cd != 0) {
             D_8017EBB4_spuRegs->ctrl |= 4;
@@ -3122,7 +3122,7 @@ void func_8013415C(s16 on, s16 cd) {
     }
 }
 
-void func_801341E8(s16 left, s16 right) {
+void Snd_SetCDVolume_801341E8(s16 left, s16 right) {
     s16 l;
     s16 r;
 
@@ -3138,7 +3138,7 @@ void func_801341E8(s16 left, s16 right) {
     D_8017EBB4_spuRegs->cdVolR = r;
 }
 
-void func_80134244(s16 left, s16 right) {
+void Snd_SetExtVolume_80134244(s16 left, s16 right) {
     s16 l;
     s16 r;
 
