@@ -1641,6 +1641,8 @@ s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
                 VectorNormalSS(&dir, &dir);
                 obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
+                    // the unit vector from the geyser base to Spike; nothing reads it during the eruption, which pushes
+                    // Spike without it, so it looks write-only (seen in PCSX-Redux, in-game tests round 14)
                     obj->dir = dir;
                     obj->x = ent->unk8;
                     obj->y = ent->unkA;

@@ -66,7 +66,8 @@ typedef struct ModelHdr {
     u16 boneCount;          // 0x4 bone count (bone records, boneAngles, matrices); Model_BindRigid_80015D30: the bone the model hangs on
     u16 vertCount;          // 0x6 vertex count (8-byte verts; 16-byte in Model_BindWide / BindAuto with +0xA set)
     u16 colourCount;        // 0x8 CVECTOR colour words after the header (+0xC)
-    u16 unkA;               // 0xA
+    u16 unkA;               // 0xA nonzero: Model_DrawEnvOrLit_80016EDC picks Model_EnvMapUVs + Model_DrawEnvMap, 0 Model_Draw;
+                            //     Model_BindAuto: 16-byte verts when set (see vertCount)
     u32 colours[1];         // 0xC the colour words (CVECTOR words, colourCount of them)
 } ModelHdr;
 

@@ -15,6 +15,7 @@
 // change size). Both parts use GCC 2.8.1 -O2 -G0.
 #include "ctx.h"
 #include "cd.h"
+#include "libcd.h"
 #include "hud.h"
 #include "pad.h"
 #include "player.h"
@@ -36,22 +37,9 @@ typedef struct Anim {
     } flags;                            // 0x04 behaviour word (PlayerAnimState.flags), read as bytes
 } Anim;
 
-// A CD position (CdlLOC: minute, second, sector, mode), 4 bytes.
-typedef struct CdLoc {
-    u16 unk0;
-    u16 unk2;
-} CdLoc;
-
-// A file found on the CD (CdlFILE): its position, size and name.
-typedef struct CdFile {
-    CdLoc unk0;
-    u32 unk4;
-    u8 unk8[0x10];
-} CdFile;
-
 // A read queued with Cd_Queue_80012360: position, destination, sector count.
 typedef struct CdReadRequest {
-    CdLoc unk0;
+    CdlLOC pos;                         // 0x00 the CdlSetloc parameter
     s32 dest;                           // 0x04 read destination (the idle animation buffer)
     u32 count;                          // 0x08 sectors to read (0x14 = 0xA000 bytes, the buffer size)
 } CdReadRequest;
@@ -283,8 +271,8 @@ extern s32 D_800E5538_padHeld;
 
 extern int abs(int);
 extern u8 *Mem_Smalloc_8008C17C(s32 size);
-extern void Cd_FilePos_80012C0C(CdFile *arg0, u16 arg1);
-extern s32 CdPosToInt(CdFile *arg0);
+extern void Cd_FilePos_80012C0C(CdlFILE *arg0, u16 arg1);
+extern s32 CdPosToInt(CdlLOC *pos);
 extern void CdIntToPos(s32, u8 *);
 extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 extern void Mem_Sfree_8008C144(void *);
@@ -423,7 +411,7 @@ void Player_Update_800607E0(void) {
                     Player_SetMode_8007B3D4(10);
                 } else if (!D_800EC2A0_player.idleAnimQueued) {
                     CdReadRequest s28;
-                    CdFile s38;
+                    CdlFILE s38;
                     u8 s50[8];
                     u8 *h;
                     s32 base;
@@ -432,7 +420,7 @@ void Player_Update_800607E0(void) {
                     D_800B4E30_idleAnim = (IdleAnim *)Mem_Smalloc_8008C17C(0x88);
                     D_800B4E30_idleAnim->file = (s32)h;
                     Cd_FilePos_80012C0C(&s38, 0x13);
-                    base = CdPosToInt(&s38);
+                    base = CdPosToInt(&s38.pos);
                     // do/while(0): sched1 barrier, keeps the k * 20 offset computed ahead of the lastIdleAnim test; needed for the byte match
                     do {} while (0);
                     k = D_800EC410_game.frame & 7;

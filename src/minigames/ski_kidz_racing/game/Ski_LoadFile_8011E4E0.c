@@ -1,11 +1,6 @@
 #include "ctx.h"
+#include "libcd.h"
 #include "minigame_heap.h"
-
-typedef struct CdFile {
-    u8 pos[4];
-    s32 size;
-    char name[16];
-} CdFile;
 
 extern Block *D_801404B8_heapHead;
 extern u8 *D_801404BC_heapEnd;
@@ -16,13 +11,13 @@ extern CdPath D_80178170_pathBuf[];
 extern char D_80100334_errFmt[];
 extern u8 D_801793B8_loadSectorBuf[];
 extern void strcat(char *, char *);
-extern s32 CdSearchFile(CdFile *, char *);
+extern s32 CdSearchFile(CdlFILE *, char *);
 extern s32 CdControl(s32, u8 *, u8 *);
 extern void printf(char *, char *);
 extern s32 CdRead(s32, u8 *, s32);
 extern s32 CdReadSync(s32, u8 *);
-extern s32 CdPosToInt(u8 *);
-extern void CdIntToPos(s32, u8 *);
+extern s32 CdPosToInt(CdlLOC *);
+extern void CdIntToPos(s32, CdlLOC *);
 extern void bcopy(u8 *, u8 *, s32);
 
 extern Panic D_801FFFFF_heapPanic;
@@ -72,7 +67,7 @@ static inline void *heap_alloc(s32 size) {
 }
 
 u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
-    CdFile file;
+    CdlFILE file;
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     u8 unused[8];
     u8 result[8];
@@ -83,7 +78,7 @@ u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
 
     while (CdSearchFile(&file, make_path(name)) == 0) {
     }
-    while (CdControl(2, file.pos, 0) == 0) {
+    while (CdControl(CdlSetloc, (u8 *)&file.pos, 0) == 0) {
     }
 
     size = file.size;
@@ -106,7 +101,7 @@ u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
     rem = size & 0x7FF;
 
     if (size >= 0x800) {
-        while (CdRead(size / 0x800, buf, 0x80) == 0) {
+        while (CdRead(size / 0x800, buf, CdlModeSpeed) == 0) {
         }
         while (CdReadSync(0, result) > 0) {
         }
@@ -114,12 +109,12 @@ u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst) {
 
     if (rem > 0) {
         if (size >= 0x800) {
-            CdIntToPos(CdPosToInt(file.pos) + size / 0x800, file.pos);
+            CdIntToPos(CdPosToInt(&file.pos) + size / 0x800, &file.pos);
 
-            while (CdControl(2, file.pos, 0) == 0) {
+            while (CdControl(CdlSetloc, (u8 *)&file.pos, 0) == 0) {
             }
         }
-        while (CdRead(1, D_801793B8_loadSectorBuf, 0x80) == 0) {
+        while (CdRead(1, D_801793B8_loadSectorBuf, CdlModeSpeed) == 0) {
         }
         while (CdReadSync(1, result) > 0) {
         }

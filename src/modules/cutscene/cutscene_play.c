@@ -24,14 +24,6 @@ typedef struct {
 
 typedef struct Pos {u8 m,s,f,pad[5];} Pos;
 
-typedef struct Params {u8 a,b;u16 c;} Params;
-
-typedef struct {
-    CdlLOC pos;
-    u32 size;
-    char name[16];
-} CdlFILE;
-
 typedef struct {
     s32 timOfs;                         // sector offset of the TIM list from the .ALL start
     s32 timSize;                        // TIM list byte size; 0 = none
@@ -74,7 +66,7 @@ typedef struct {
     s32 unk4;
     u32 flags;                          // scene flags; bit 1 = XA audio
     s32 endFrame;                       // end frame; 0 = none. Only entry 0 is read (alias D_8013C2C0_frameLimit), and every entry holds 0
-    u8 cdFile[0x18];                    // CdlFILE (pos + size) filled by Cd_FilePos
+    CdlFILE cdFile;                     // pos and size filled by Cd_FilePos
 } Movie;
 
 extern void *D_8013C218_ringBuf;
@@ -155,7 +147,7 @@ extern void Cutscene_CmdFadeTile_801383D4(RECT *, CVECTOR *);
 extern void Gfx_WaitFlip_8005DEBC(void);
 extern void printf(void *);
 extern void exit(s32);
-extern void Cd_FilePos_80012C0C(void *, s32);
+extern void Cd_FilePos_80012C0C(CdlFILE *, s32);
 extern void Cutscene_CmdSetCameraScaled_80138114(void);
 extern void Hud_Draw_8005E120(void);
 extern void Boss_Update_8005AD08(void);
@@ -320,7 +312,7 @@ void Cutscene_StreamStart_8013644C(s32 pos, s32 mode) {
 }
 
 void Cutscene_PlayXAUntilButton_801364A8(CdlLOC *start,CdlLOC *end,s32 channel,s32 restart){
- u8 result[8];Pos pos;Params params={1,channel,0};u32 limit,i;
+ u8 result[8];Pos pos;CdlFILTER params={1,channel,0};u32 limit,i;
  
  CdPosToInt(start);limit=CdPosToInt(end);
 
@@ -426,10 +418,10 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 sceneId) {
     }
 
     D_8013C4F4_scene->hdr = hdr->sceneHdr;
-    base = CdPosToInt((CdlLOC *)&file);
+    base = CdPosToInt(&file.pos);
 
     if (hdr->timSize != 0) {
-        CdIntToPos(base + hdr->timOfs, (CdlLOC *)&file);
+        CdIntToPos(base + hdr->timOfs, &file.pos);
         file.size = hdr->timSize;
         Cutscene_CdReadStart_8013AE10(p2, &file);
 
@@ -440,7 +432,7 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 sceneId) {
     }
 
     if (hdr->textSize != 0) {
-        CdIntToPos(base + hdr->textOfs, (CdlLOC *)&file);
+        CdIntToPos(base + hdr->textOfs, &file.pos);
         file.size = hdr->textSize;
         Cutscene_CdReadStart_8013AE10((void *)0x80193000, &file);
 
@@ -448,7 +440,7 @@ s32 Cutscene_LoadSceneFiles_80136898(s32 sceneId) {
         }
     }
 
-    CdIntToPos(base + hdr->objectsOfs, (CdlLOC *)&file);
+    CdIntToPos(base + hdr->objectsOfs, &file.pos);
     file.size = hdr->objectsSize;
     Cutscene_CdReadStart_8013AE10((void *)0x80148000, &file);
 
@@ -726,7 +718,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         exit(1);
     }
 
-    Cd_FilePos_80012C0C(D_8013C2B4_inGameScenes[scene].cdFile, D_8013C2B4_inGameScenes[scene].file);
+    Cd_FilePos_80012C0C(&D_8013C2B4_inGameScenes[scene].cdFile, D_8013C2B4_inGameScenes[scene].file);
     mode = 0x120;
     Cutscene_SetLetterboxClip_801378D8();
     Cutscene_StreamInit_80136000(0, 0);
@@ -766,7 +758,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
     while (CdControlB(0xC, 0, 0) == 0) {
     }
 
-    Cutscene_StreamStart_8013644C(((s32 (*)(s32, void *))CdIntToPos)(CdPosToInt((CdlLOC *)D_8013C2B4_inGameScenes[scene].cdFile) + 5, D_8013C2B4_inGameScenes[scene].cdFile), mode);
+    Cutscene_StreamStart_8013644C(((s32 (*)(s32, void *))CdIntToPos)(CdPosToInt(&D_8013C2B4_inGameScenes[scene].cdFile.pos) + 5, &D_8013C2B4_inGameScenes[scene].cdFile), mode);
 
     if (Cutscene_StreamNext_80136E68((s32)&cmds, (s32)&header) != 0) {
         // do/while(0): the loop depth weights x and buf for register allocation; needed for the byte match

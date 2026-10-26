@@ -10,6 +10,7 @@
 #include "ctx.h"
 #include "roomobj.h"
 #include "cd.h"
+#include "libcd.h"
 #include "hud.h"
 #include "gte_extra.h"
 #include "game.h"
@@ -38,13 +39,6 @@ typedef struct {
     u16 animOfs;                        // word offset of the animation data
 } ModelSection;
 
-// A file's position and size as Cd_FilePos_80012C0C fills it in.
-typedef struct {
-    u32 loc;                            // CdlLOC of the file (CdIntToPos via Cd_FilePos_80012C0C)
-    u32 size;                           // file size in bytes
-    u8 unk8[0x10];
-} CdFileLoc;
-
 // A MessageObjEntry (include/roomobj.h) as MessageObj_Activate reads it (D_800BBDF4_messageEntries).
 typedef struct {
     s16 type;                           // MessageObjEntry.type
@@ -72,7 +66,7 @@ typedef struct {
 
 // The parameter of a queued data read (command 0x20).
 typedef struct {
-    s32 loc;                            // CdlLOC of the message sector
+    CdlLOC loc;                         // the message sector
     s32 dest;                           // read destination
     s32 count;                          // sectors to read
     s32 unkC;
@@ -94,14 +88,14 @@ extern void Model_Bind_80015AE0(void *, void *);
 extern void exit(s32) __attribute__((noreturn));
 extern s16 rsin(s32);
 extern s16 rcos(s32);
-extern CdFileLoc *Cd_FilePos_80012C0C(CdFileLoc *pos, s32 file);
+extern CdlFILE *Cd_FilePos_80012C0C(CdlFILE *pos, s32 file);
 extern void Items_Drop_80083B78(s32, void *, s32, s32);
 extern u8 *Mem_Smalloc_8008C17C(s32 size);
 extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 extern void Camera_EndRadarView_80048768(void);
 extern void MessageWindow_Open_8008DFCC(void);
-extern s32 CdPosToInt(CdFileLoc *);
-extern void CdIntToPos(s32, CdReadParam *);
+extern s32 CdPosToInt(CdlLOC *);
+extern void CdIntToPos(s32, CdlLOC *);
 extern void Camera_ExitLook_80048450(void);
 extern void SetRotMatrix(MATRIX *);
 extern void SetTransMatrix(MATRIX *);
@@ -180,7 +174,7 @@ s32 MessageObj_Add_8007174C(s32 type, SVECTOR *pos, s32 angle) {
 void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
     CdModeParam cdMode;
     CdReadParam readReq;
-    CdFileLoc file;
+    CdlFILE file;
     Vec3s dropPos;
     MessageEntryFields *e;
     MessageObjs *g;
@@ -205,7 +199,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         g->text = (s32)Mem_Smalloc_8008C17C(0x800);
         g->textLoaded = 0;
         Cd_FilePos_80012C0C(&file, 0x14);
-        CdIntToPos(CdPosToInt(&file) + msgNo, &readReq);
+        CdIntToPos(CdPosToInt(&file.pos) + msgNo, &readReq.loc);
         cdMode.mode = 0x80;
         Cd_Queue_80012360(0xE, &cdMode, D_800E3994_cdResult, 0);
         readReq.dest = g->text;

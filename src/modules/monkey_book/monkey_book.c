@@ -666,7 +666,7 @@ s32 MonkeyBook_BuildMonkeyList_80136FF0(void) {
     for (i = 0; i < n; i++) {
         for (j = 0; j < 8; j++) {
             k = (first + i) * 8 + j;
-            if (base[k].variant == 0x7B) {
+            if (base[k].variant == 0x7B) { // 0x7B ends a room's list
                 break;
             }
 

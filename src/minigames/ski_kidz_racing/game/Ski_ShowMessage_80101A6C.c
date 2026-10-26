@@ -7,8 +7,8 @@ extern s16 D_80144E60_messageX[];
 extern s16 D_80144E70_messageY[];
 extern u8 *D_80155920_messageText[];
 extern SkiBanner D_8013832C_bannerTable[];
-extern SPRT D_80141D30_bannerSprites[];
-extern DR_MODE D_80140518_bannerDrawMode[];
+extern SPRT D_80141D30_bannerSprites[];     // one per draw buffer; [1] is a copy of [0]
+extern DR_MODE D_80140518_bannerDrawMode[];  // one per draw buffer; [1] is a copy of [0]
 
 extern s16 D_801558C0_messageKey[];
 extern u8 D_80137F24_propGlyphs[];

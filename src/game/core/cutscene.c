@@ -7,28 +7,14 @@
 #include "ctx.h"
 #include "game.h"
 #include "cd.h"
+#include "libcd.h"
 #include "tag24.h"
 #include "libgpu.h"
 #include "player.h"
 
-// A CD position (the libcd CdlLOC bytes).
-typedef struct {
-    u8 a;
-    u8 b;
-    u8 c;
-    u8 d;
-} CdLoc;
-
-// A file's position and size as Cd_FilePos_80012C0C fills it in.
-typedef struct {
-    CdLoc pos;                          // CdlLOC
-    u32 size;                           // file size in bytes
-    u8 unk8[0x10];
-} CdFileLoc;
-
 // The parameter of a queued data read (command 0x20).
 typedef struct {
-    CdLoc pos;                          // CdlLOC, the CdlSetloc parameter
+    CdlLOC pos;                         // the CdlSetloc parameter
     u32 dest;                           // read destination
     u32 sectors;                        // sectors to read
 } CdReadRequest;
@@ -50,7 +36,7 @@ extern s32 D_800F4E90_hudPanelFlags;
 extern CdManager D_800E3950_cd;
 
 void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c);
-extern CdFileLoc *Cd_FilePos_80012C0C(CdFileLoc *pos, s32 file);
+extern CdlFILE *Cd_FilePos_80012C0C(CdlFILE *pos, s32 file);
 extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 extern void func_801372A8(s32 arg0);
 
@@ -86,7 +72,7 @@ void Cutscene_SetRoomData50_8009B8D0(s32 data) {
 
 void Cutscene_UpdateInGame_8009B8DC(void) {
     CdReadRequest req;
-    CdFileLoc pos;
+    CdlFILE pos;
     s32 state;
     s32 h;
     s32 h2;

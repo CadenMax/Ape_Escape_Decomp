@@ -132,7 +132,7 @@ struct FindPos;
 extern CollisionNode *D_800B21B8_collisionHead;
 extern CollisionNode *D_800B21BC_collisionTail;
 extern CollisionNode D_800BBE60_collisionNodes[256];
-extern CollisionShape D_800BD260_hitShapes[];
+extern CollisionShape D_800BD260_hitShapes[]; // the hit-shape pool (0x38 bytes a slot): callers register a slot with Collision_Set_80071EA4, Collision_Update_800724DC frees n->shape through Collision_FreeShape_80072334
 extern s16 D_800BEE60_hitShapeUsed[];
 extern CollisionMemo D_800BEF60_collisionMemo[16];
 extern EngineLoop D_800B21B0_rcCarEngineSe;
@@ -2105,7 +2105,7 @@ s32 Collision_ShapeDiagonalWall_800764E8(RoomObj *wall, s32 *query, s32 *out) {
 
 #undef ABS
 
-// Cylinder sub-shapes 0x46-0x49 (curved ramps): height from Ground_CurvedRampHeight_8004F9A4 around the corner Ground_CurvedRampCentre_8004FE68 gives; inside the curved band (2*unk24 .. 2*sizeX from the corner) it reports the vertical overlap in out->unkC, outside it pushes the point to the band's nearer edge (out x/z).
+// Cylinder sub-shapes 0x46-0x49 (curved ramps): height from Ground_CurvedRampHeight_8004F9A4 around the corner Ground_CurvedRampCentre_8004FE68 gives; inside the curved band (2*baseX .. 2*sizeX from the corner; baseX is the band parameter and baseY the height at the quarter turn's start, see Ground_RoomObjHeight_8004DF58) it reports the vertical overlap in out->unkC, outside it pushes the point to the band's nearer edge (out x/z).
 s32 Collision_ShapeCurvedRamp_80076B28(RoomObj *ramp, ShapeQuery *query, ShapePush *out) {
     PointXZ centre;
     PointXZ q;

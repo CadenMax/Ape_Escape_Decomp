@@ -31,8 +31,6 @@ typedef struct {
     s32 unk04;
 } Struct8013F300;
 
-// size 0x70
-
 extern u16 D_800AE9D0_rand1;
 extern u8 D_80141064_type04SmashChunks[];
 extern u8 D_800B1DB0_ringTemplate3[];

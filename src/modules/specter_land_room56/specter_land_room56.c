@@ -353,6 +353,7 @@ void SpecterLand_Room56Boss_AddHitSphere_8013D33C(HitSphereObj *em, s32 owner, s
 
     obj = Collision_AllocShape_80072280();
     em->shape = obj;
+
     if (obj != 0) {
         obj->x = em->x;
         em->shape->y = em->y;
@@ -1014,6 +1015,7 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
         s->pos.vz += s->vel.vz;
         Effect_SpawnFrom_8006974C(s->kind + 0xC8, &s->pos, D_80143F00_effectScripts, 0);
 
+        // contact kind 6: this beam's own hit sphere touched a body (ends the beam)
         if (((s->pos.vy >= (-0x3000)) || (s->flight >= 0x20)) || ((s->shape != 0) && ((((CollisionShape *)s->shape)->contact >> 28) == 6)))
       {
         if ((((s->pos.vy - (-0x3020)) < 0) ? (-(s->pos.vy - (-0x3020))) : (s->pos.vy - (-0x3020))) < 0x100)
@@ -3020,7 +3022,7 @@ s32 SpecterLand_Room56Boss_CameraHook_80143854(CameraActor *a) {
         Slingshot_AimMarker_8004AF98(a);
     }
 
-    a->dist = (a->dist + (d - 0x12C)) / 2;
+    a->dist = (a->dist + (d - 0x12C)) / 2; // eased toward the wanted distance - 0x12C
     Camera_EaseAt_80047578(a, 0x10, 0x18, 0x10);
     Camera_EaseEye_80047484(a, 8, 0x18, 8);
     return 1;

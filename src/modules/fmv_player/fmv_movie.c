@@ -15,6 +15,7 @@
 #include "pad.h"
 #include "libgpu.h"
 #include "cd.h"
+#include "libcd.h"
 
 // Sony's DECENV (sample cd/MOVIE/TUTO0.C)
 typedef struct {
@@ -27,30 +28,6 @@ typedef struct {
     RECT slice;
     s32 isdone;
 } DECENV;
-
-typedef struct {
-    u8 minute, second, sector, track;
-} CdlLOC;
-
-typedef struct {
-    CdlLOC pos;
-    u32 size;
-    char name[16];
-} CdlFILE;
-
-typedef struct {
-    u16 id;
-    u16 type;
-    u16 secCount;
-    u16 nSectors;
-    u32 frameCount;
-    u32 frameSize;
-    u16 width;
-    u16 height;
-    u32 dummy1;
-    u32 dummy2;
-    u32 loc;
-} StHEADER;
 
 extern RECT D_80138EA0_clearRect;
 extern char D_80138EA8_fileName[];         // "\\STR\\SAMPLE.IKI;1"

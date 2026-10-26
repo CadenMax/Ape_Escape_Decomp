@@ -38,8 +38,6 @@
 
 #define CLAMP(v) ((v) < -0x7F ? -0x7F : ((v) > 0x7F ? 0x7F : (v)))
 
-// size = 0x22
-
 typedef struct {
     u8 pad0[0x74];
 } Model;

@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libcd.h"
 
 extern volatile u8 *D_801179B8_cdReg0;
 extern volatile u8 *D_801179C4_cdReg3;
@@ -10,8 +11,8 @@ extern volatile s32 *D_801179F8_cdDmaBcr;
 extern volatile s32 *D_801179FC_cdDmaChcr;
 extern s32 D_8011799C_testParmNum;
 extern u8 D_801179D0_cdIntrStatus[];
-extern void (*D_801176F4_cdReadyCallback)(u8, u8 *);
-extern void (*D_801176F0_cdSyncCallback)(u8, u8 *);
+extern CdlCB D_801176F4_cdReadyCallback;
+extern CdlCB D_801176F0_cdSyncCallback;
 extern u8 D_8011A6B0_cdReadyResult[];
 extern u8 D_8011A6A8_cdSyncResult[];
 extern s32 LibCd_getintr_8010E5C0(void);

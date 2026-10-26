@@ -242,6 +242,15 @@ typedef struct {
     u32 code[2];
 } DR_STP;
 
+// A multi-purpose TIM image (ReadTIM's result).
+typedef struct {
+    u32 mode;                           // pixel mode
+    RECT *crect;                        // CLUT rectangle on frame buffer
+    u32 *caddr;                         // CLUT address on main memory
+    RECT *prect;                        // texture image rectangle on frame buffer
+    u32 *paddr;                         // texture image address on main memory
+} TIM_IMAGE;
+
 // Primitive handling macros.
 #define setlen(p, _len) (((P_TAG *) (p))->len = (u8) (_len))
 #define setaddr(p, _addr) (((P_TAG *) (p))->addr = (u32) (_addr))

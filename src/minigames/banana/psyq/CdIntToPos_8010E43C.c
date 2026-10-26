@@ -1,5 +1,5 @@
 #include "ctx.h"
-#include "cutscene.h"
+#include "libcd.h"
 
 CdlLOC *CdIntToPos_8010E43C(s32 sector, CdlLOC *pos) {
     s32 total;

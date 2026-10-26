@@ -57,7 +57,7 @@ typedef struct BananaPad {
 // steps it each frame, as a linear move (state 1, Banana_DancerArmMove_80104F30) or a turn (state 2,
 // Banana_DancerArmRotate_80104DD4).
 typedef struct BananaArmMove {
-    u8 state;               // 0x0 0 idle, 1 linear move, 2 turn
+    u8 state;               // 0x0 0 idle, 1 linear move, 2 turn (ArmUpdate also sends 3 to ArmRotate, but nothing sets it)
     u8 cur;                 // 0x1 current pose index (D_80115E40_armPoses / D_80115E54_armAngles)
     u8 dst;                 // 0x2 target pose index
     s8 posX;                // 0x3 pom-pom offset X x4, the output of the move
@@ -75,7 +75,7 @@ typedef struct BananaArmMove {
             s16 step;       // 0xA angle step per frame
         } turn;             // 0x6 turn
     } u;                    // 0x6 the move's own state, by state
-    s8 count;               // 0xC frames left
+    s8 count;               // 0xC frames left (ArmStart's dur argument)
     u8 padD;
 } BananaArmMove;
 

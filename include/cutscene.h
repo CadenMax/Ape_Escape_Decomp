@@ -4,14 +4,7 @@
 // The story-cutscene module (bns 000000) and its module-local globals.
 // Evidence: docs/cutscenes.md.
 
-// CD position (the libcd CdlLOC layout: BCD minute, second, sector, then track).
-// Defined here because no shared header has it; files that include cutscene.h use this one.
-typedef struct CdlLOC {
-    u8 minute;              // 0x00
-    u8 second;              // 0x01
-    u8 sector;              // 0x02
-    u8 track;               // 0x03
-} CdlLOC;
+#include "libcd.h" // CdlLOC (strPos)
 
 // A scene's flag word, read both whole and as bits (Cutscene_InitDisplay_80136C2C only matches with
 // the bitfields: it compares the letterbox bit with 1).

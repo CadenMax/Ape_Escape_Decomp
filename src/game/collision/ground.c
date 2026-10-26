@@ -320,6 +320,13 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
 }
 
 // RoomObj fields as Ground_RoomObjHeight_8004DF58, Ground_RampObjTest_8004F534, Ground_RampObjHeight_8004F568, Ground_CurvedRampHeight_8004F9A4, Ground_CurvedRampQuadrant_8004FCAC, Ground_CurvedRampCentre_8004FE68 and Ground_HalfPlaneGate_8004FF40 use them:
+//   sizeX: the ramp half-length (along x for 0x4A/0x4C, along z otherwise); the curved ramp's radius
+//   sizeY: height at the high end; the curved ramp's end height
+//   sizeZ: half the height at the low end (sizeZ * 2)
+//   shape: its low byte is the sub-shape
+//   baseX (+0x24): band parameter of the curved ramp: the band test uses sizeX - baseX as half-width around radius sizeX + baseX from the corner (so it spans 2*baseX .. 2*sizeX); a per-shape use of the slot
+//   baseY (+0x26): ramp height at the start (ang[0]) of the quarter turn: the height is baseY + (sizeY - baseY) * (angle % 0x400) / 0x400, and min(baseY, sizeY) is the band's thickness
+//   The Vec3i query point the tests take is absolute, or relative to the object's centre, per test.
 //   unk2C: compared with 0 (sub-shapes 0x4A/0x4C) or 0x5A (0x4B/0x4D) to pick which end of the ramp is high (a facing in degrees: unverified); RoomObj +0x2C is the per-kind unk2C
 s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
     Vec3i v;

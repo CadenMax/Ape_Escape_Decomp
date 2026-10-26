@@ -163,7 +163,7 @@ extern MATRIX D_800E7980_viewMatrix;
 extern s16 D_800F4E88_hudOxygen;
 extern u32 D_800B27F4_slingAmmoIconUVs[];
 extern s16 D_800F527C_ammoPanelIn;
-extern Vec2s D_800B2314_hudGadgetPos[];
+extern Vec2s D_800B2314_hudGadgetPos[]; // centre of each gadget button slot (the 32x32 button sprites are drawn at x - 0x10, y - 0x10)
 extern GadgetIcon D_800B2334_gadgetIcons[];
 extern PauseLabel D_800B2724_pauseLabels[];
 extern u8 D_800B2800_fontWidths[];

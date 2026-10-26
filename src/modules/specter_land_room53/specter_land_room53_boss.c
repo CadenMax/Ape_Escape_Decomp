@@ -568,8 +568,8 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
                 ((CollisionShape *)b->shape)->x = p->pos.vx;
                 ((CollisionShape *)b->shape)->y = p->pos.vy - 0x80;
                 ((CollisionShape *)b->shape)->z = p->pos.vz;
-                ((CollisionShape *)b->shape)->radius = p->r1;
-                ((CollisionShape *)b->shape)->height = abs(d);
+                ((CollisionShape *)b->shape)->radius = p->r1;   // the ring radius
+                ((CollisionShape *)b->shape)->height = abs(d);  // the ring half width (|r1 - r2|)
                 ((CollisionShape *)b->shape)->attack = 0x201;
                 ((CollisionShape *)b->shape)->flags = 0x200;
                 Collision_Set_80071EA4(0x10, (s32 *)(b->shape), 0);

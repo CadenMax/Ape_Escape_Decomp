@@ -16,11 +16,6 @@
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-typedef struct Unk8013AE10 {
-    s32 pos;                            // CdlFILE.pos (CdlLOC)
-    s32 size;                           // CdlFILE.size, bytes to read
-} Unk8013AE10;
-
 extern s32 D_8013C780_textIdx;
 extern s32 D_8013C784_textCount;
 extern CutTextEntry *D_8013C7C8_textEntries;
@@ -241,7 +236,8 @@ void Cutscene_DrawString_8013ADB0(s32 str, s32 color) {
     }
 }
 
-void Cutscene_CdReadStart_8013AE10(s32 dst, Unk8013AE10 *file) {
+// Starts reading file (its pos; size = bytes to read) to dst.
+void Cutscene_CdReadStart_8013AE10(s32 dst, CdlFILE *file) {
     s32 mode;
 
     while ((*(volatile s32 *)&D_8013C7D0_cdReadBusy) != 0) {

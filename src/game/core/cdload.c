@@ -9,6 +9,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "cd.h"
+#include "libcd.h"
 #include "card.h"
 #include "monkey.h"
 #include "player.h"
@@ -38,24 +39,9 @@ typedef struct {
     s32 entrance;                       // entrance in the destination room
 } TriggerZone;
 
-// A CD position (the libcd CdlLOC bytes: minute, second, sector, track).
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-} CdLoc;
-
-// A file's position and size as Cd_FilePos_80012C0C fills it in (its callers' 0x18-byte buffer).
-typedef struct {
-    CdLoc pos;                          // CdlLOC
-    u32 size;                           // file size in bytes
-    u8 unk8[0x10];
-} CdFileLoc;
-
 // The parameter of a queued data read (command 0x20, CdCommand.data).
 typedef struct {
-    CdLoc pos;                          // CdlLOC, the CdlSetloc parameter
+    CdlLOC pos;                         // the CdlSetloc parameter
     s32 dest;                           // read destination
     u32 sectors;                        // sectors to read
 } CdReadRequest;
@@ -134,7 +120,7 @@ s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 void Cd_ReadyCallback_800128C8(s32 status);
 void Cd_Flush_80012964(s32 mode);
 s32 Cd_Issue_80012A0C(CdCommand *c);
-CdFileLoc *Cd_FilePos_80012C0C(CdFileLoc *pos, s32 file);
+CdlFILE *Cd_FilePos_80012C0C(CdlFILE *pos, s32 file);
 extern void *Mem_GetBufBelowBumpPtrVar_8008C0E0(s32);
 extern void Mem_ZeroWords_80032728(void *, s32);
 extern u32 Vec_Length_80046638(s32, s32, s32);
@@ -239,7 +225,7 @@ s32 Room_SetRoom46Files_80010CDC(s32 which) {
 
 // CdPosToInt of the first file Load_SeekRoom would read for the given room (entry +0 when Load_StartsAtFirstFile_800115F4, else +8); the value is returned in v0 and Game_UpdateExit compares it with D_800E3950_cd.seekSector.
 void Load_RoomStartSector_80010D04(s32 room) {
-    CdFileLoc filePos;
+    CdlFILE filePos;
     u16 file;
     LoadEntry *files;
 
@@ -383,7 +369,7 @@ s32 Load_StartList_80011194(LoadEntry *list) {
 }
 
 s32 Load_ReadCurrent_80011208(void) {
-    CdFileLoc filePos;
+    CdlFILE filePos;
     CdReadRequest req;
 
     Cd_FilePos_80012C0C(&filePos, D_800E3950_cd.list[D_800E3950_cd.listIdx].file);
@@ -401,7 +387,7 @@ s32 Load_ReadCurrent_80011208(void) {
 // table built by Cd_LoadFileTable_80011CF8) to address `dst`. Returns immediately;
 // callers wait with Cd_Sync_8001256C(0) or poll for the idle state (Load_Poll_800116C0).
 s32 Cd_ReadFile_800112E4(s32 file, s32 dst) {
-    CdFileLoc pos;
+    CdlFILE pos;
     CdReadRequest req;
 
     if (D_800E3950_cd.state & 0x10000) {
@@ -421,7 +407,7 @@ s32 Cd_ReadFile_800112E4(s32 file, s32 dst) {
 }
 
 s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst) {
-    CdFileLoc pos;
+    CdlFILE pos;
     CdReadRequest req;
 
     if (D_800E3950_cd.state & 0x10000) {
@@ -442,7 +428,7 @@ s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst) {
 }
 
 s32 Load_SeekRoom_800114D8(s32 room) {
-    CdFileLoc filePos;
+    CdlFILE filePos;
     u8 mode;
     LoadEntry *files;
     Game *c;
@@ -720,42 +706,42 @@ s32 Cd_LoadFileTable_80011CF8(void) {
         D_800B7F10_fileTable[i].sector = next + base;
     }
 
-    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C5);
+    Cd_FilePos_80012C0C((CdlFILE *)pos, 0x1C5);
     base = CdPosToInt(pos);
 
     for (i = 4; i < 0x10; i++) {
         D_800A8610_xaTracks[i].start = base;
     }
 
-    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C4);
+    Cd_FilePos_80012C0C((CdlFILE *)pos, 0x1C4);
     base = CdPosToInt(pos);
 
     for (i = 0x10; i < 0x18; i++) {
         D_800A8610_xaTracks[i].start = base;
     }
 
-    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C1);
+    Cd_FilePos_80012C0C((CdlFILE *)pos, 0x1C1);
     base = CdPosToInt(pos);
 
     for (i = 0x18; i < 0x1F; i++) {
         D_800A8610_xaTracks[i].start = base;
     }
 
-    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C0);
+    Cd_FilePos_80012C0C((CdlFILE *)pos, 0x1C0);
     base = CdPosToInt(pos);
 
     for (i = 0x1F; i < 0x2B; i++) {
         D_800A8610_xaTracks[i].start = base;
     }
 
-    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C2);
+    Cd_FilePos_80012C0C((CdlFILE *)pos, 0x1C2);
     base = CdPosToInt(pos);
 
     for (i = 0x2B; i < 0x33; i++) {
         D_800A8610_xaTracks[i].start = base;
     }
 
-    Cd_FilePos_80012C0C((CdFileLoc *)pos, 0x1C3);
+    Cd_FilePos_80012C0C((CdlFILE *)pos, 0x1C3);
     base = CdPosToInt(pos);
 
     for (i = 0x33; i < 0x3A; i++) {
@@ -1132,7 +1118,9 @@ s32 Cd_Issue_80012A0C(CdCommand *c) {
     return 0;
 }
 
-CdFileLoc *Cd_FilePos_80012C0C(CdFileLoc *pos, s32 file) {
+// Fills the pos and size of a CdlFILE (its callers' 0x18-byte buffer; the name is left alone) from HED file table
+// entry `file`, the game's stand-in for CdSearchFile.
+CdlFILE *Cd_FilePos_80012C0C(CdlFILE *pos, s32 file) {
     CdIntToPos(D_800B7F10_fileTable[file].sector, pos);
     pos->size = D_800B7F10_fileTable[file].sectors << 11;
     return pos;

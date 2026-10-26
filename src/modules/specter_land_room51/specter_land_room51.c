@@ -415,6 +415,7 @@ void ZakoAI_Type6C_BeamHitSphere_8013DB34(HitSphereObj *em, s32 owner, s32 radiu
 
     obj = Collision_AllocShape_80072280();
     em->shape = obj;
+
     if (obj != 0) {
         obj->x = em->x;
         em->shape->y = em->y;
@@ -492,6 +493,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             e->a.vy += e->vel[1];
             e->a.vz += e->vel[2];
             r = Ground_GetHeight_80043420(e->a.vx, e->a.vy, e->a.vz);
+            // contact kind 6: this beam's own hit sphere touched a body
             if (e->elapsed >= 16 || e->a.vy > r || (e->shape != 0 && (e->shape->contact >> 28) == 6)) {
                 if (((e->a.vy - r) < 0 ? -(e->a.vy - r) : (e->a.vy - r)) < 0x100) {
                     e->a.vy = r - 0x20;

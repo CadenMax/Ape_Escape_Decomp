@@ -68,7 +68,7 @@ void Ski_UpdateRumble_8011F6B0(void) {
 
             mode = (D_8014040C_options >> (i * 2)) & 0x300;
             switch (mode) {
-            case 0x100:
+            case 0x100: // a PadStateStable (DualShock) pad: both motors
                 vol = vol + (vol >> 2);
                 if (vol < 0) {
                     vol = 0;
@@ -89,7 +89,7 @@ void Ski_UpdateRumble_8011F6B0(void) {
 
                 D_80179C28_padAct[i].largeMotor = att;
                 break;
-            case 0x200:
+            case 0x200: // a FindCTP1 pad (PadSetAct from unk1, 3 bytes): small motor only
                 vol = vol + ((vol + att) >> 1);
                 if (vol < 0) {
                     vol = 0;
