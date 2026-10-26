@@ -1,5 +1,10 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_ClearFrameBuffers_8011EB8C
 #include "ctx.h"
 #include "ski.h"
+
+// Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
+void Ski_ClearFrameBuffers_8011EB8C(s32);
 
 extern u8 *D_801403FC_terrainPrimBufs;
 extern u8 *D_80140440_courseData;
@@ -84,8 +89,7 @@ void Ski_RefPagesScreen_80109DA0(void) {
 
     VSync(0);
     SetDispMask(1);
-    // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
-    ((void (*)(s32))Ski_ClearFrameBuffers_8011EB8C)(0);
+    Ski_ClearFrameBuffers_8011EB8C(0);
     Ski_FreeIfSet_8011F198(m);
     Ski_PlaySE_8011F2E0(0);
 }

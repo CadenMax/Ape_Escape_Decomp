@@ -72,18 +72,24 @@ typedef struct CdManager {
 extern void Cd_Sync_8001256C(s32);
 extern void Cd_Manage_800125B8(void);
 extern s32 Cd_StopXA_8001231C(void);
+#ifndef DECLARES_Load_Poll_800116C0
 extern s32 Load_Poll_800116C0(void);
+#endif
 extern s32 Load_StartTable_80011104(s32, s32);
 
 // defined elsewhere; declared here for the prototypes below
 struct RoomEntrance;
 
 // src/game/core/cdload.c
+#ifndef DECLARES_Game_ResetActors_80010B50
 extern s32 Game_ResetActors_80010B50(s32 room);
+#endif
 extern s32 Room_GetEntrance_80010C3C(s32 room, s32 idx, struct RoomEntrance *dst);
 extern s32 Room_Kind_80010CA4(s32 room);
 extern s32 Room_Stage_80010CC0(s32 room);
+#ifndef DECLARES_Load_RoomStartSector_80010D04
 extern void Load_RoomStartSector_80010D04(s32 room);
+#endif
 extern s32 Load_StartList_80011194(LoadEntry *list);
 extern s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst);
 extern u16 *Save_MinigameData_800119F4(s32 idx);

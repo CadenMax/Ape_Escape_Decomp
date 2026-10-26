@@ -313,14 +313,20 @@ extern s32 Gfx_InitBuffers_8005D00C(void);
 
 // src/game/core/cutscene.c
 extern s32 Cutscene_IsActive_8009B880(void);
+#ifndef DECLARES_Cutscene_Request_8009B890
 extern void Cutscene_Request_8009B890(u8 scene);
+#endif
 extern void Cutscene_SetRoomData_8009B8A8(s32 data);
 extern void Cutscene_SetRoomData49_8009B8C4(s32 data);
 extern void Cutscene_SetRoomData50_8009B8D0(s32 data);
 
 // src/game/core/game.c
+#ifndef DECLARES_Game_PlayerInControl_8005DCA8
 extern s32 Game_PlayerInControl_8005DCA8(void);
+#endif
+#ifndef DECLARES_StageClock_GetFreeze_8005DD64
 extern short StageClock_GetFreeze_8005DD64(void);
+#endif
 extern void Gfx_QueueFlip_8005DF10(void *drawEnv, void *dispEnv, void *ot, void *ot2);
 
 #endif

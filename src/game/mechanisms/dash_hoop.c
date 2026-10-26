@@ -3,6 +3,8 @@
 // developers' original files, recovered from the link layout: nop padding closes the text on both sides
 // (1 word after Countdown_Draw, 2 before TimeNet_InitModel at 0x80099090); no data of its own
 // (build/tu-map/main.tsv).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Sound_ScaleSEVolume_80087C7C
 #include "ctx.h"
 #include "pad.h"
 #include "player.h"
@@ -13,6 +15,10 @@
 #include "matrix.h"
 #include "effect.h"
 #include "roommodel.h"
+
+// Declared as taking unused, handle, num and den as s32 (the definition takes them as s16): the shipped code in this
+// file needs it.
+s32 Sound_ScaleSEVolume_80087C7C(s32 unused, s32 handle, s32 num, s32 den);
 
 // The scratchpad as DashHoop_Update uses it (0x1F800000).
 typedef struct HoopScratch {
@@ -229,8 +235,7 @@ void DashHoop_Update_800987C0(void) {
             D_800F51E0_gadgets.u.dashHoop.dashing = 0;
         } else {
             if (D_800F51E0_gadgets.u.dashHoop.voiceSpin != -1) {
-                // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                ((s32 (*)(s32, s32, s32, s32))Sound_ScaleSEVolume_80087C7C)(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceSpin, e * 8 + 0x200, 0x1000);
+                Sound_ScaleSEVolume_80087C7C(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceSpin, e * 8 + 0x200, 0x1000);
             }
 
             cs = (e << 8) / 320;

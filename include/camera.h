@@ -223,9 +223,13 @@ extern CamZoneBox D_800E6980_camZoneBox;
 extern CameraCtl D_800E6990_cameraCtl;
 extern void Camera_EndSlingshotAim_8004B530(void);
 extern void Camera_ClearFollowTimers_8004B85C(void);
+#ifndef DECLARES_Camera_SetAllZonesPersistent_8004BD2C
 extern void Camera_SetAllZonesPersistent_8004BD2C(void);
+#endif
 extern void Camera_Shake_80048A20(s32 level);
+#ifndef DECLARES_EventCam_Start_8004D3BC
 extern void EventCam_Start_8004D3BC(s32 id);
+#endif
 
 // defined elsewhere; declared here for the prototypes below
 struct AtWords;
@@ -238,20 +242,30 @@ extern void Camera_EaseEye_80047484(CameraActor *cam, s32 nx, s32 ny, s32 nz);
 extern void Camera_EaseAt_80047578(CameraActor *cam, s32 nx, s32 ny, s32 nz);
 
 // src/game/camera/camera_follow.c
+#ifndef DECLARES_Camera_InitFollow_800493F4
 extern void Camera_InitFollow_800493F4(struct FollowInitView *cam);
+#endif
+#ifndef DECLARES_Camera_ResetFollowToEye_80049534
 extern void Camera_ResetFollowToEye_80049534(void);
+#endif
 extern void Camera_FollowStep_80049614(CameraActor *cam, s32 mode);
 extern void Slingshot_AimMarker_8004AF98(CameraActor *o);
 extern void Camera_StartSlingshotAim_8004B4D8(void);
 extern void Camera_GetCurrentAt_8004B56C(struct AtWords *out);
+#ifndef DECLARES_Camera_CallVehicleHook_8004B5B0
 extern void Camera_CallVehicleHook_8004B5B0(int idx, int arg, VehicleCamFn *tbl);
+#endif
+#ifndef DECLARES_Camera_FollowBoat_8004B61C
 extern void Camera_FollowBoat_8004B61C(CameraActor *cam);
+#endif
 
 // src/game/camera/camera_hook.c
 extern void Camera_CallMotionHook_8004D8A0(s32 cam, s32 index);
 
 // src/game/camera/camera_script.c
 extern void Camera_GetAimPoint_8004B914(CameraActor *cam, s32 mode, SVECTOR *out);
+#ifndef DECLARES_Camera_InitScripted_8004C304
 extern void Camera_InitScripted_8004C304(CameraActor *cam);
+#endif
 
 #endif

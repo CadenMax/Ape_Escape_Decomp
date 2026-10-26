@@ -6,10 +6,15 @@
 // Zako_IsNotPlacedType at 0x800505A0), its data starts on a 16-byte boundary after 8 bytes of pad
 // (D_800AF260_groundShapes) and its rodata (from 0x800A4EB0), data and bss (D_800B8DB0_groundGrid,
 // D_800B8DB4_groundNodes) are its own (build/tu-map/main.tsv).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Collision_ShapeFilter_80079A88
 #include "ctx.h"
 #include "game.h"
 #include "roomobj.h"
 #include "collision.h"
+
+// Declared as taking shape as s16 (the definition takes s32): the shipped code in this file needs it.
+s32 Collision_ShapeFilter_80079A88(s16 shape, s16 flagged);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -334,8 +339,7 @@ s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
     s16 k;
     s32 r;
 
-    // Called through a cast where the bytes need it: it passes s16 where the function takes s32.
-    if (((s32 (*)(s16, s16))Collision_ShapeFilter_80079A88)(o->shape, o->colFlags & 0x8000) == 0) {
+    if (Collision_ShapeFilter_80079A88(o->shape, o->colFlags & 0x8000) == 0) {
         return 0;
     }
 

@@ -6,6 +6,12 @@
 // text on both sides (2 words after func_80046638, 3 before Camera_TrackFocus at 0x80048DF0); its rodata
 // (from D_800A4DA0_strCameraNameError) and data (D_800AF1C0_hudIconSprites, D_800AF200_defaultCameraData)
 // are its own (build/tu-map/main.tsv).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Camera_CallVehicleHook_8004B5B0
+#define DECLARES_Camera_FollowBoat_8004B61C
+#define DECLARES_Camera_InitFollow_800493F4
+#define DECLARES_Camera_InitScripted_8004C304
+#define DECLARES_Ground_GetHeight_80043420
 #include "ctx.h"
 #include "game.h"
 #include "camera.h"
@@ -18,6 +24,21 @@
 #include "collision.h"
 #include "mem.h"
 #include "roommodel.h"
+
+// Declared as taking 2 arguments (the definition takes 3): the shipped code in this file needs it.
+void Camera_CallVehicleHook_8004B5B0(int idx, int arg);
+
+// Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
+void Camera_FollowBoat_8004B61C(void);
+
+// Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
+void Camera_InitFollow_800493F4(void);
+
+// Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
+void Camera_InitScripted_8004C304(void);
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 
 #define SCRATCH ((FacingScratch *)0x1F800000)
 
@@ -532,13 +553,11 @@ void Camera_InitActor_80047124(CameraActor *cam, s32 kind) {
     switch (kind) {
     case 1:
     case 3:
-        // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
-        ((void (*)(void))Camera_InitFollow_800493F4)();
+        Camera_InitFollow_800493F4();
         break;
     case 4:
     case 5:
-        // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
-        ((void (*)(void))Camera_InitScripted_8004C304)();
+        Camera_InitScripted_8004C304();
         break;
     }
 }
@@ -996,14 +1015,12 @@ void Camera_Blend_80048010(void) {
 
 void Camera_UpdateFollow_800482E0(CameraActor *cam) {
     if (D_800EC410_game.playerMode == 3) {
-        // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
-        ((void (*)(void))Camera_FollowBoat_8004B61C)();
+        Camera_FollowBoat_8004B61C();
         return;
     }
 
     if (D_800EC410_game.playerMode == 1) {
-        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 3.
-        ((void (*)(int, int))Camera_CallVehicleHook_8004B5B0)(1, (int)cam);
+        Camera_CallVehicleHook_8004B5B0(1, (int)cam);
         return;
     }
 
@@ -1171,8 +1188,7 @@ void Camera_UpdateRadar_8004877C(CameraActor *cam) {
 
     if (D_800E69C8_camRadarView == 1) {
         Camera_FocusRadarTarget_80047F00();
-        // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-        sp->groundY = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(sp->focus.vx, sp->focus.vy, sp->focus.vz);
+        sp->groundY = Ground_GetHeight_80043420(sp->focus.vx, sp->focus.vy, sp->focus.vz);
         Camera_FollowStep_80049614(cam, 1);
         Radar_DrawMonkeyInfo_80060468(D_800B4E04_radarTarget);
     }

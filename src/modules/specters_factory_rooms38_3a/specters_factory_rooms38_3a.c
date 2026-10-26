@@ -7,6 +7,8 @@
 // file name is ours: no string in the module names a source file. It builds in 2 parts (docs/build.md), because no
 // single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas;
 // SpecterFactory_TankCamBoard_8013D000: GCC 2.8.1 -O2 -G0 with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ground_GetHeight_80043420
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
@@ -25,6 +27,9 @@
 #include "debris.h"
 #include "collision.h"
 #include "matrix.h"
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -392,8 +397,7 @@ void ZakoAI_Type42_FireShot_8013D4FC(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
 }
 
 s32 ZakoAI_Type42_ShotHitGround_8013D948(s16 *pos) {
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    return ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(pos[0], pos[1], pos[2]) < pos[1];
+    return Ground_GetHeight_80043420(pos[0], pos[1], pos[2]) < pos[1];
 }
 
 void ZakoAI_Type42_ShotTrail_8013D98C(ZakoType42Shot *pos) {
@@ -1852,8 +1856,7 @@ void SpecterFactory_TankIdle_80141128(s32 mode) {
     }
 
     D_800EC410_game.floorIgnoreObj = tank->roomObjIdx;
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    ground = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(tank->posX, tank->posY, tank->posZ);
+    ground = Ground_GetHeight_80043420(tank->posX, tank->posY, tank->posZ);
     cur = tank->posY;
     if (cur < ground) {
         if ((ground - cur) > 0x20) {

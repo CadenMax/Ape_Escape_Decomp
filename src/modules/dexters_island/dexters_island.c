@@ -7,6 +7,9 @@
 // far as the layout shows. The file name is ours: no string in the module names a source file. One setting builds
 // the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_Zako_AddHitSphere_8005815C
 #include "ctx.h"
 #include "player.h"
 #include "zako.h"
@@ -19,6 +22,13 @@
 #include "collision.h"
 #include "effect.h"
 #include "matrix.h"
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+
+// Declared as returning s32 and taking radius, attack and collFlags as s32 (the definition returns struct
+// CollisionShape * and takes them as s16): the shipped code in this file needs it.
+s32 Zako_AddHitSphere_8005815C(Zako *z, s32 radius, s16 px, s16 py, s16 pz, s32 attack, s32 collFlags);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -454,8 +464,7 @@ void ZakoAI_Type57_InitDebris_8013DA9C(void) {
     s32 scale;
     s32 mode;
 
-    // Called through a cast where the bytes need it: calls that read the return value as s32.
-    if (((s32 (*)(void *))Zako_AddFrameHook_800575A8)(ZakoAI_Type57_UpdateDebris_8013DE2C) == 1) {
+    if (Zako_AddFrameHook_800575A8(ZakoAI_Type57_UpdateDebris_8013DE2C) == 1) {
         i = 0;
         scale = 0x1000;
         mode = 3;
@@ -1649,8 +1658,7 @@ void ZakoAI_Type28_FireShot_80140A90(Zako *ent, s32 height, s16 dist) {
 }
 
 s32 ZakoAI_Type28_ShotHitGround_80140BC8(ZakoType28Shot *pos) {
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    return ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(pos->x, pos->y, pos->z) < pos->y;
+    return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
 }
 
 void ZakoAI_Type28_ShotTrail_80140C0C(ZakoType28Shot *shot) {
@@ -1714,8 +1722,7 @@ void ZakoAI_Type28_UpdateShots_80140CAC(void) {
             g->dir.vz = p->vz;
             VectorNormalSS(&g->dir, &g->dir);
             ZakoAI_Type28_DrawShot_80140938(0, 3);
-            // Called through a cast where the bytes need it: calls that pass s16 where it takes s32; calls that read an s32 return value.
-            owner->hit[0] = ((s32 (*)(Zako *, s32, s16, s16, s16, s32, s32))Zako_AddHitSphere_8005815C)(owner, 0x1E, p->x, p->y, p->z, 1, 0x203);
+            owner->hit[0] = Zako_AddHitSphere_8005815C(owner, 0x1E, p->x, p->y, p->z, 1, 0x203);
         }
     }
 }

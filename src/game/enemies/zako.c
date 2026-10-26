@@ -8,6 +8,8 @@
 // boundary (D_800A5040_strZakoSightOverflow, 8 bytes after ground.c's last table), its data
 // (D_800AF3E0_zakoDropTables ..) starts on a padded 16-byte boundary, and its small data
 // (D_800B4E10_offscreenFarZ) and bss (D_800B8DC0_zakoRoomKills) are its own (build/tu-map/main.tsv).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Model_EmitPrims_800180D8
 #include "ctx.h"
 #include "game.h"
 #include "zako.h"
@@ -20,6 +22,10 @@
 #include "matrix.h"
 #include "effect.h"
 #include "gadget.h"
+
+// Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
+// void *): the shipped code in this file needs it.
+void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
 
@@ -775,8 +781,7 @@ void Zako_DrawModel_80051AC4(s32 *ot, s32 *verts, BoundModel *obj, s32 tint) {
     sp->emitFlags = 2;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
-    // Called through a cast where the bytes need it: it passes s32 * where the function takes void *; it passes PrimHead * where the function takes ModelPrims; it passes s32 * where the function takes void *.
-    ((void (*)(s32 *, PrimHead *, s32 *))Model_EmitPrims_800180D8)(ot, temp, verts);
+    Model_EmitPrims_800180D8(ot, temp, verts);
 }
 
 void Zako_Draw_80051C20(Zako *z) {

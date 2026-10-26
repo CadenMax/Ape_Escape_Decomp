@@ -1,5 +1,10 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_CdMode_8010DE40
 #include "ctx.h"
 #include "mini3_libcd.h"
+
+// Declared as returning s32 (the definition returns u8): the shipped code in this file needs it.
+s32 CdMode_8010DE40(void);
 
 extern volatile CdReadState D_80117A2C_cdReadState;
 extern char D_80100CB0_cdShellOpenStr[];
@@ -49,8 +54,7 @@ s32 LibCd_cd_read_retry_80110B0C(s32 retry) {
     m = D_80117A2C_cdReadState.mode;
     buf[0] = m;
 
-    // Called through a cast where the bytes need it: it reads the u8 return value as s32.
-    if (m != ((s32 (*)(void))CdMode_8010DE40)() || retry) {
+    if (m != CdMode_8010DE40() || retry) {
         if (CdControl_8010DFDC(0xE, buf, 0) == 0) {
             return D_80117A2C_cdReadState.remain = -1;
         }

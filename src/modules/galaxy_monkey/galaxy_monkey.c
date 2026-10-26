@@ -8,6 +8,8 @@
 // builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole file: most of it
 // with GCC 2.8.1 -O2 -G0 -mhard-float and gas; GalaxyMonkey_TitleMenu_80136F70, GalaxyMonkey_UpdateShips_80139C38:
 // GCC 2.8.1 -O2 -G0 -mhard-float with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Sound_SetStereo_80087D3C
 #include "ctx.h"
 #include "galaxymonkey.h"
 #include "game.h"
@@ -23,6 +25,9 @@
 #include "matrix.h"
 #include "mem.h"
 #include "camera.h"
+
+// Declared as taking stereo as u16 (the definition takes s16): the shipped code in this file needs it.
+s32 Sound_SetStereo_80087D3C(u16 stereo);
 
 #define TPS(tp, px, py, puv, pclut, pwh)                       \
     ((TSprt *)p)->len = 5;                                     \
@@ -935,8 +940,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         case 2:
             if (pad & 0xA860) {
                 D_800F4410_gameHi.stereo ^= 1;
-                // Called through a cast where the bytes need it: it passes u16 where the function takes s16.
-                ((s32 (*)(u16))Sound_SetStereo_80087D3C)(D_800F4410_gameHi.stereo);
+                Sound_SetStereo_80087D3C(D_800F4410_gameHi.stereo);
                 Sound_PlaySE_800878D0(0);
             }
             break;

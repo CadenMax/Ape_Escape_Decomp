@@ -1,6 +1,11 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Boxing_Atan2_80110B90
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+
+// Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
+s32 Boxing_Atan2_80110B90(s16 x, s16 y);
 
 extern int abs(int);
 
@@ -48,8 +53,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
     ang = (s16 (*)[2])o->stick;
 
     if (o->downTimer != 0) {
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-        r = ((s32 (*)(s16, s16))Boxing_Atan2_80110B90)(ang[0][0], ang[0][1]);
+        r = Boxing_Atan2_80110B90(ang[0][0], ang[0][1]);
         r = (r >> 2) + ((cfg->downSpinBase + (s16)(cfg->downSpinRandMask & Boxing_Rand_80111D38())) * 6) / 5;
         ang[0][0] = D_8012E354_sinTable[r & 0x3FF] >> 4;
         ang[0][1] = D_8012E354_sinTable[(r + 0x100) & 0x3FF] >> 4;

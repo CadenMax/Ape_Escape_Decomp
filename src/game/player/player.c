@@ -13,6 +13,9 @@
 // Player_UpdateGrabbed need MASPSX (the ASPSX 2.79 assembler) where GNU as fills a delay slot, and every other
 // function needs GNU as (with MASPSX for the whole file, Player_Update, the velocity limits and Player_UpdateSegment
 // change size). Both parts use GCC 2.8.1 -O2 -G0.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Gadget_SpawnHitSpheres_8007C4C8
+#define DECLARES_Ground_GetHeight_80043420
 #include "ctx.h"
 #include "cd.h"
 #include "libcd.h"
@@ -30,6 +33,13 @@
 #include "matrix.h"
 #include "effect.h"
 #include "roommodel.h"
+
+// Declared as taking radius, attack and collFlags as s32 (the definition takes them as s16): the shipped code in this
+// file needs it.
+void Gadget_SpawnHitSpheres_8007C4C8(s32 unused, s32 radius, s32 attack, s32 collFlags);
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 
 // An entry of a state table (PlayerAnimState) with its behaviour word readable by byte.
 typedef struct Anim {
@@ -1680,8 +1690,7 @@ void Player_TryLedgeGrab_80063F24(void) {
         return;
     }
 
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    if (D_800EC2A0_player.posY >= ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ)) {
+    if (D_800EC2A0_player.posY >= Ground_GetHeight_80043420(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ)) {
         return;
     }
 
@@ -1919,8 +1928,7 @@ loop:
                 sv.vx = s * rcos(q6->pitch << 4) / 4096;
                 sv.vy = rsin(q6->pitch << 4);
                 sv.vz = -rcos(q6->yaw << 4) * rcos(q6->pitch << 4) / 4096;
-                // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                ((void (*)(s32, s32, s32, s32))Gadget_SpawnHitSpheres_8007C4C8)((s32)&sv, q6->radius * 8, q6->unk8, q6->flags);
+                Gadget_SpawnHitSpheres_8007C4C8((s32)&sv, q6->radius * 8, q6->unk8, q6->flags);
                 break;
             }
         }

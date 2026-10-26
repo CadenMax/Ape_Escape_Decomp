@@ -7,6 +7,8 @@
 // layout shows. The file name is ours: no string in the module names a source file. It builds in 2 parts
 // (docs/build.md), because no single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2
 // -G0 and gas; Title_Main_80136000, Title_LoadModels_80136AC0: GCC 2.8.1 -O2 -G0 -mhard-float with gas.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Sound_SetStereo_80087D3C
 #include "ctx.h"
 #include "roomgrid.h"
 #include "tag24.h"
@@ -23,6 +25,9 @@
 #include "effect.h"
 #include "sound.h"
 #include "debug.h"
+
+// Declared as taking stereo as s32 (the definition takes s16): the shipped code in this file needs it.
+s32 Sound_SetStereo_80087D3C(s32 stereo);
 
 #define PRESSED(m) ((D_800E53E0_pad.changed & D_800E53E0_pad.held) & (m))
 
@@ -676,8 +681,7 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
         if (PRESSED(0xA000)) {
             Sound_PlaySE_800878D0(1);
             D_800EC410_game.stereo ^= 1;
-            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-            ((s32 (*)(s32))Sound_SetStereo_80087D3C)(D_800EC410_game.stereo);
+            Sound_SetStereo_80087D3C(D_800EC410_game.stereo);
         }
         break;
     case 2:

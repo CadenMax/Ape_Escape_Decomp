@@ -1,6 +1,24 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Boxing_Atan2_80110B90
+#define DECLARES_Boxing_CountTrainingHit_80110650
+#define DECLARES_Boxing_SetVibLargeTimer_80117FD0
+#define DECLARES_Boxing_SetVibSmallTimer_80117FB8
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+
+// Declared as returning s32 and taking x and y as s32 (the definition returns s16 and takes them as s16): the shipped
+// code in this file needs it.
+s32 Boxing_Atan2_80110B90(s32 x, s32 y);
+
+// Declared as taking gauge as s32 (the definition takes s16): the shipped code in this file needs it.
+void Boxing_CountTrainingHit_80110650(s32 gauge);
+
+// Declared as taking val as s32 (the definition takes s16): the shipped code in this file needs it.
+void Boxing_SetVibLargeTimer_80117FD0(s32 idx, s32 val);
+
+// Declared as taking val as s32 (the definition takes s16): the shipped code in this file needs it.
+void Boxing_SetVibSmallTimer_80117FB8(s32 idx, s32 val);
 
 extern Boxer D_80146380_boxers[];
 extern Boxer D_80146BA8_boxer2;
@@ -361,8 +379,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                         }
 
                         if (D_80135D08_gameFlags & 0x10) {
-                            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                            ((void (*)(s32))Boxing_CountTrainingHit_80110650)(g);
+                            Boxing_CountTrainingHit_80110650(g);
                         }
 
                         q->hitsTaken++;
@@ -432,8 +449,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                             }
 
                             q->fallVelY = -(c * 1800) / 256;
-                            // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the s16 return value as s32.
-                            m = ((s32 (*)(s32, s32))Boxing_Atan2_80110B90)(s->vx, (s16)abs(s->vz));
+                            m = Boxing_Atan2_80110B90(s->vx, (s16)abs(s->vz));
                             q->fallAngle = m;
 
                             if (m & 0x800) {
@@ -488,12 +504,9 @@ void Boxing_UpdateBoxers_80108668(void) {
                             }
                         }
 
-                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32))Boxing_SetVibSmallTimer_80117FB8)(p->padPort, h / 64 + 4);
-                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32))Boxing_SetVibSmallTimer_80117FB8)(q->padPort, h / 32 + 4);
-                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32))Boxing_SetVibLargeTimer_80117FD0)(q->padPort, h / 32 + 8);
+                        Boxing_SetVibSmallTimer_80117FB8(p->padPort, h / 64 + 4);
+                        Boxing_SetVibSmallTimer_80117FB8(q->padPort, h / 32 + 4);
+                        Boxing_SetVibLargeTimer_80117FD0(q->padPort, h / 32 + 8);
                         n = (u8)(g >> 4);
                         if (n < 4) {
                             Boxing_SpawnLightImpactParticles_8010C554((q->head[0].vx + sg[0].vx) / 2, (q->head[0].vy + sg[0].vy) / 2, (q->head[0].vz + sg[0].vz) / 2, &u);

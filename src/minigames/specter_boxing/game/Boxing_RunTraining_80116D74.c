@@ -1,5 +1,15 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Boxing_FightFrame_8011493C
+#define DECLARES_Boxing_PauseMenu_80115728
 #include "ctx.h"
 #include "boxing.h"
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Boxing_FightFrame_8011493C(void);
+
+// Declared as returning s16 and unprototyped (no argument conversions) (the definition returns s32 and takes no
+// arguments): the shipped code in this file needs it.
+s16 Boxing_PauseMenu_80115728();
 
 extern s16 D_80135D00_frameCount;
 extern s32 D_80135D20_padHeld;
@@ -42,8 +52,7 @@ s16 Boxing_RunTraining_80116D74(void) {
 
     while (i < 100) {
         Boxing_FightFrame_8011493C();
-        // Called through a cast where the bytes need it: an unprototyped call (no argument conversions); it reads the s32 return value as s16.
-        ret = ((s16 (*)())Boxing_PauseMenu_80115728)();
+        ret = Boxing_PauseMenu_80115728();
         if (ret != 0) {
             break;
         }
@@ -65,10 +74,8 @@ s16 Boxing_RunTraining_80116D74(void) {
         D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xFF) | 0x200;
 
         for (;;) {
-            // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-            if (((s16 (*)(void))Boxing_FightFrame_8011493C)() == 0) {
-                // Called through a cast where the bytes need it: an unprototyped call (no argument conversions); it reads the s32 return value as s16.
-                ret = ((s16 (*)())Boxing_PauseMenu_80115728)(D_80135E4A_notPaused);
+            if (Boxing_FightFrame_8011493C() == 0) {
+                ret = Boxing_PauseMenu_80115728(D_80135E4A_notPaused);
                 if (ret != 0) {
                     break;
                 }

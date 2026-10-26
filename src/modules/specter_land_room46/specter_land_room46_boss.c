@@ -8,6 +8,9 @@
 // anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the module
 // names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each
 // of its functions (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Camera_ResetFollowToEye_80049534
+#define DECLARES_Model_EmitPrims_800180D8
 #include "ctx.h"
 #include "game.h"
 #include "roomgrid.h"
@@ -28,6 +31,13 @@
 #include "roomobj.h"
 #include "camera.h"
 #include "pad.h"
+
+// Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
+void Camera_ResetFollowToEye_80049534(Room46BossCtl *);
+
+// Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
+// void *): the shipped code in this file needs it.
+void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -227,8 +237,7 @@ void SpecterLand_EmitModelTinted_8013D4E0(s32 *ot, s32 *verts, BoundModel *actor
     sp->emitFlags = 6;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
-    // Called through a cast where the bytes need it: it passes s32 * where the function takes void *; it passes PrimHead * where the function takes ModelPrims; it passes s32 * where the function takes void *.
-    ((void (*)(s32 *, PrimHead *, s32 *))Model_EmitPrims_800180D8)(ot, temp, verts);
+    Model_EmitPrims_800180D8(ot, temp, verts);
 }
 
 s32 SpecterLand_DrawModel_8013D63C(DrawModelActor *actor, void *scale, s32 tint) {
@@ -981,8 +990,7 @@ s32 SpecterLand_Room46Boss_Camera_8013F1AC(s32 cam) {
 
         if (D_800EC2C4_playerPosX < -0x180) {
             D_80141880_bossCtl.camReleased = 1;
-            // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
-            ((void (*)(Room46BossCtl *))Camera_ResetFollowToEye_80049534)(&D_80141880_bossCtl);
+            Camera_ResetFollowToEye_80049534(&D_80141880_bossCtl);
             Sound_PlaySE_800878D0(4);
         }
     }

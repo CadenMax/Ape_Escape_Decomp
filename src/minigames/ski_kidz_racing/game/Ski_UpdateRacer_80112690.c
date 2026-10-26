@@ -4,9 +4,15 @@
 // Non-empty do { } while (0) blocks raise reference counts: flow counts every ref inside a loop
 // at loop depth 2, which reorders local/global register allocation priorities.
 // Every do/while(0) below is needed for the byte match; unwrapping any one changes the output.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_CollideObstacles_80116070
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
+
+// Declared as returning s32 and taking 7 arguments (the definition returns s16 and takes 6): the shipped code in this
+// file needs it.
+s32 Ski_CollideObstacles_80116070(s32, s32, s32, s32, s32, s16 *, SkiRacer *);
 
 extern u8 *D_80140348_replayOt2Buf;
 extern s16 D_80140364_activePad;
@@ -914,12 +920,10 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         hit = 0;
 
         if (Ski_Dist2D_8011EDE0(o->velX, o->velZ) > 0x7FFF) {
-            // Called through a cast where the bytes need it: it passes 7 arguments to a function that takes 6; it reads the s16 return value as s32.
-            hit = ((s32 (*)(s32, s32, s32, s32, s32, s16 *, SkiRacer *))Ski_CollideObstacles_80116070)((o->x >> 10) - (o->velX >> 11), (o->z >> 10) - (o->velZ >> 11), o->velX, o->velZ, ground - o->y, out, o);
+            hit = Ski_CollideObstacles_80116070((o->x >> 10) - (o->velX >> 11), (o->z >> 10) - (o->velZ >> 11), o->velX, o->velZ, ground - o->y, out, o);
         }
 
-        // Called through a cast where the bytes need it: it passes 7 arguments to a function that takes 6; it reads the s16 return value as s32.
-        if (hit != 0 || (s16)((s32 (*)(s32, s32, s32, s32, s32, s16 *, SkiRacer *))Ski_CollideObstacles_80116070)(o->x >> 10, o->z >> 10, o->velX, o->velZ, ground - o->y, out, o) != 0) {
+        if (hit != 0 || (s16)Ski_CollideObstacles_80116070(o->x >> 10, o->z >> 10, o->velX, o->velZ, ground - o->y, out, o) != 0) {
             s32 n_1 = (o->velX * out[1] - o->velZ * out[0]) >> 12;
             s32 nx = (out[1] * n_1) >> 12;
             s32 nz = (-out[0] * n_1) >> 12;

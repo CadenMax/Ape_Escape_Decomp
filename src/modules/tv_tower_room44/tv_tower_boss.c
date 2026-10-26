@@ -8,6 +8,8 @@
 // far as the layout shows. The file name is ours: no string in the module names a source file. It builds in 2 parts
 // (docs/build.md), because no single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2
 // -G0 -mhard-float and gas; TVTower_Boss_Update_80140D60: GCC 2.8.1 -O2 -G0 -mhard-float with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Model_EmitPrims_800180D8
 #include "ctx.h"
 #include "game.h"
 #include "roomgrid.h"
@@ -28,6 +30,10 @@
 #include "matrix.h"
 #include "roomobj.h"
 #include "pad.h"
+
+// Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
+// void *): the shipped code in this file needs it.
+void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -229,8 +235,7 @@ void TVTower_EmitModelTinted_8013D290(s32 *ot, s32 *verts, BoundModel *actor, s3
     sp->emitFlags = 6;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
-    // Called through a cast where the bytes need it: it passes s32 * where the function takes void *; it passes PrimHead * where the function takes ModelPrims; it passes s32 * where the function takes void *.
-    ((void (*)(s32 *, PrimHead *, s32 *))Model_EmitPrims_800180D8)(ot, temp, verts);
+    Model_EmitPrims_800180D8(ot, temp, verts);
 }
 
 void TVTower_AddAttackShape_8013D3EC(HitSphereObj *em, s32 owner, s32 radius, s16 hitWord, s16 collFlags) {

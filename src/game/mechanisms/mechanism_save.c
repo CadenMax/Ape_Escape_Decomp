@@ -6,6 +6,8 @@
 // Boss_Update, 1 before 0x8005BDE0), its rodata starts on a padded 16-byte boundary (12 bytes after boss.c's
 // last jump table, then jtbl_800A5490) and its data (D_800AF948_mechanismTables ..) and bss
 // (D_800B90F0_mechanismSaves) are its own (build/tu-map/main.tsv).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Player_WarpToEntrance_80032D58
 #include "ctx.h"
 #include "game.h"
 #include "roomobj.h"
@@ -14,6 +16,10 @@
 #include "camera.h"
 #include "card.h"
 #include "sound.h"
+
+// Declared as taking dirSign, room and entrance as s32 (the definition takes them as s16): the shipped code in this
+// file needs it.
+s32 Player_WarpToEntrance_80032D58(s32 dirSign, s32 room, s32 entrance);
 
 // A saved mechanism: D_800B90F0_mechanismSaves[64], 0x1E bytes each.
 typedef struct MechanismSave {
@@ -530,32 +536,27 @@ s32 Cutscene_EndRoomFixup_8005BC30(void) {
     switch (D_800EC410_game.room) {
     case 0x47:
         if (D_800EC410_game.mechanisms->state == 1) {
-            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-            ((s32 (*)(s32, s32, s32))Player_WarpToEntrance_80032D58)(1, D_800EC410_game.room, 2);
+            Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 2);
         } else {
-            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-            ((s32 (*)(s32, s32, s32))Player_WarpToEntrance_80032D58)(-1, D_800EC410_game.room, 2);
+            Player_WarpToEntrance_80032D58(-1, D_800EC410_game.room, 2);
             func_8013FE04();
         }
 
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x4B:
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-        ((s32 (*)(s32, s32, s32))Player_WarpToEntrance_80032D58)(1, D_800EC410_game.room, 2);
+        Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 2);
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x56:
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-        ((s32 (*)(s32, s32, s32))Player_WarpToEntrance_80032D58)(1, D_800EC410_game.room, 1);
+        Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 1);
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x45:
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
     case 0x30:
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-        ((s32 (*)(s32, s32, s32))Player_WarpToEntrance_80032D58)(1, D_800EC410_game.room, 2);
+        Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 2);
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         func_8013D000();
         break;

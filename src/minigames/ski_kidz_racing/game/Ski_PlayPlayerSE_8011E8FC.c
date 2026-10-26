@@ -1,5 +1,11 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Snd_PlaySEEx_8013497C
 #include "ctx.h"
 #include "ski.h"
+
+// Declared as taking bank, prog, key, volL, volR and pitch as s32 (the definition takes u8, u8, u8, s16, s16 and
+// s16): the shipped code in this file needs it.
+s16 Snd_PlaySEEx_8013497C(s32 bank, s32 prog, s32 key, s32 volL, s32 volR, s32 pitch);
 
 extern u16 D_801403F8_raceFlags;
 extern u16 D_8014040C_options;
@@ -17,8 +23,7 @@ void Ski_PlayPlayerSE_8011E8FC(s16 idx, s16 se) {
         if ((u16)se < 0x18) {
             v = D_8013986C_seTable[se];
             if ((s16)v >= 0) {
-                // Called through a cast where the bytes need it: it passes s32 where the function takes u8; it passes s32 where the function takes s16.
-                ((s16 (*)(s32, s32, s32, s32, s32, s32))Snd_PlaySEEx_8013497C)(D_80140370_seBank, (s16)v >> 8, v & 0xFF, 0x1000, 0x1000, 0x1000);
+                Snd_PlaySEEx_8013497C(D_80140370_seBank, (s16)v >> 8, v & 0xFF, 0x1000, 0x1000, 0x1000);
             }
         }
     } else {
@@ -28,8 +33,7 @@ void Ski_PlayPlayerSE_8011E8FC(s16 idx, s16 se) {
         if ((u16)se < 0x18) {
             v = D_8013986C_seTable[se];
             if ((s16)v >= 0) {
-                // Called through a cast where the bytes need it: it passes s32 where the function takes u8; it passes s32 where the function takes s16.
-                ((s16 (*)(s32, s32, s32, s32, s32, s32))Snd_PlaySEEx_8013497C)(D_80140370_seBank, (s16)v >> 8, v & 0xFF, x, y, 0x1000);
+                Snd_PlaySEEx_8013497C(D_80140370_seBank, (s16)v >> 8, v & 0xFF, x, y, 0x1000);
             }
         }
     }

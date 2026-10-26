@@ -7,6 +7,8 @@
 // module names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 and gas; CutsceneViewer_Menu_8014607C: GCC 2.8.1 -O2
 // -G0 -mhard-float with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Cutscene_Request_8009B890
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -15,6 +17,9 @@
 #include "ottag.h"
 #include "sound.h"
 #include "cd.h"
+
+// Declared as taking scene as s32 (the definition takes u8): the shipped code in this file needs it.
+void Cutscene_Request_8009B890(s32 scene);
 
 typedef struct {
     s32 room;                           // room id for Room_Enter_80031B80
@@ -203,8 +208,7 @@ s32 CutsceneViewer_Play_80146500(void) {
 
     Gfx_ResetScreen_8005BF10();
     Room_Enter_80031B80(D_80146878_entries[D_80146774_cursor].room, 0);
-    // Called through a cast where the bytes need it: it passes s32 where the function takes u8.
-    ((void (*)(s32))Cutscene_Request_8009B890)(D_80146878_entries[D_80146774_cursor].scene);
+    Cutscene_Request_8009B890(D_80146878_entries[D_80146774_cursor].scene);
 
     while (1) {
         Pad_Update_80013254(1);

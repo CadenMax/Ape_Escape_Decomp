@@ -1,7 +1,13 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_DrawTerrainLod2_8010AFD4
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
 #include "ski.h"
+
+// Declared as taking x, y, left, right, top and bottom as s32 (the definition takes them as s16): the shipped code in
+// this file needs it.
+void Ski_DrawTerrainLod2_8010AFD4(s32 x, s32 y, s32 left, s32 right, s32 top, s32 bottom);
 
 extern u16 D_801403F8_raceFlags;
 extern s16 D_8014039E_geomScreen;
@@ -400,8 +406,7 @@ void Ski_DrawTerrain_8011C310(s32 unused, s16 view) {
                         Ski_DrawTerrainLod1_8010BBA8(x, y);
                         break;
                     case 2:
-                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32, s32, s32, s32, s32))Ski_DrawTerrainLod2_8010AFD4)(x, y, (s16)l - 2, (s16)r - 2, (s16)*up - 2, (s16)*dn - 2);
+                        Ski_DrawTerrainLod2_8010AFD4(x, y, (s16)l - 2, (s16)r - 2, (s16)*up - 2, (s16)*dn - 2);
                         break;
                     case 3:
                         Ski_DrawTerrainLod3_8010BFC0(x, y, l - hh, r - hh, *up - hh, *dn - hh);
@@ -469,8 +474,7 @@ void Ski_DrawTerrain_8011C310(s32 unused, s16 view) {
                         Ski_DrawTerrainLod1_8010BBA8(x, y);
                         break;
                     case 2:
-                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32, s32, s32, s32, s32))Ski_DrawTerrainLod2_8010AFD4)(x, y, (s16)*up - 2, (s16)*dn - 2, (s16)l - 2, (s16)r - 2);
+                        Ski_DrawTerrainLod2_8010AFD4(x, y, (s16)*up - 2, (s16)*dn - 2, (s16)l - 2, (s16)r - 2);
                         break;
                     case 3:
                         Ski_DrawTerrainLod3_8010BFC0(x, y, *up - hh, *dn - hh, l - hh, r - hh);
@@ -539,8 +543,7 @@ void Ski_DrawTerrain_8011C310(s32 unused, s16 view) {
                         Ski_DrawTerrainLod1_8010BBA8(x, y);
                         break;
                     case 2:
-                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32, s32, s32, s32, s32))Ski_DrawTerrainLod2_8010AFD4)(x, y, (s16)l - 2, (s16)r - 2, (s16)*up - 2, (s16)*dn - 2);
+                        Ski_DrawTerrainLod2_8010AFD4(x, y, (s16)l - 2, (s16)r - 2, (s16)*up - 2, (s16)*dn - 2);
                         break;
                     case 3:
                         Ski_DrawTerrainLod3_8010BFC0(x, y, l - hh, r - hh, *up - hh, *dn - hh);
@@ -608,8 +611,7 @@ void Ski_DrawTerrain_8011C310(s32 unused, s16 view) {
                         Ski_DrawTerrainLod1_8010BBA8(x, y);
                         break;
                     case 2:
-                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32, s32, s32, s32, s32))Ski_DrawTerrainLod2_8010AFD4)(x, y, (s16)*up - 2, (s16)*dn - 2, (s16)l - 2, (s16)r - 2);
+                        Ski_DrawTerrainLod2_8010AFD4(x, y, (s16)*up - 2, (s16)*dn - 2, (s16)l - 2, (s16)r - 2);
                         break;
                     case 3:
                         Ski_DrawTerrainLod3_8010BFC0(x, y, *up - hh, *dn - hh, l - hh, r - hh);

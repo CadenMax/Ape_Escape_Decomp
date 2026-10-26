@@ -1,6 +1,25 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Boxing_DrawSprite_80101F00
+#define DECLARES_Boxing_FightFrame_8011493C
+#define DECLARES_Boxing_PauseMenu_80115728
+#define DECLARES_Boxing_ShowBanner_80104A04
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+
+// Declared as taking ot, x, y and idx as s32 (the definition takes u32 *, s16, s16 and s16): the shipped code in this
+// file needs it.
+void Boxing_DrawSprite_80101F00(s32 ot, s32 x, s32 y, s32 idx);
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Boxing_FightFrame_8011493C(void);
+
+// Declared as returning s16 and unprototyped (no argument conversions) (the definition returns s32 and takes no
+// arguments): the shipped code in this file needs it.
+s16 Boxing_PauseMenu_80115728();
+
+// Declared as taking idx and val as s32 (the definition takes them as s16): the shipped code in this file needs it.
+void Boxing_ShowBanner_80104A04(s32 idx, s32 val);
 
 extern s16 D_80135D08_gameFlags;
 extern s16 D_80135E4A_notPaused;
@@ -119,14 +138,12 @@ s16 Boxing_RunMatch_801158F8(void) {
 
             do {
                 if (i < 0xC8) {
-                    // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                    ((void (*)(s32, s32, s32, s32))Boxing_DrawSprite_80101F00)((s32)(D_80135D50_hudOt + 0xD), 0x80A0, 0x8080, 0xB);
+                    Boxing_DrawSprite_80101F00((s32)(D_80135D50_hudOt + 0xD), 0x80A0, 0x8080, 0xB);
                 }
 
                 Boxing_SplitViewFrame_80114B30();
 
-                // Called through a cast where the bytes need it: an unprototyped call (no argument conversions); it reads the s32 return value as s16.
-                if ((ret = ((s16 (*)())Boxing_PauseMenu_80115728)()) != 0) {
+                if ((ret = Boxing_PauseMenu_80115728()) != 0) {
                     break;
                 }
 
@@ -141,16 +158,14 @@ s16 Boxing_RunMatch_801158F8(void) {
         }
 
         D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | 0x600;
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-        ((void (*)(s32, s32))Boxing_ShowBanner_80104A04)(D_80135E1E_round + 1, 0x5A);
+        Boxing_ShowBanner_80104A04(D_80135E1E_round + 1, 0x5A);
         i = 0;
         Boxing_ResetRound_8010A19C();
         D_80135D1A_sceneTimer = 0;
 
         do {
             Boxing_FightFrame_8011493C();
-            // Called through a cast where the bytes need it: an unprototyped call (no argument conversions); it reads the s32 return value as s16.
-            ret = ((s16 (*)())Boxing_PauseMenu_80115728)();
+            ret = Boxing_PauseMenu_80115728();
             if (ret != 0) {
                 break;
             }
@@ -177,10 +192,8 @@ s16 Boxing_RunMatch_801158F8(void) {
         D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | 0x200;
 
         for (;;) {
-            // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-            if (((s16 (*)(void))Boxing_FightFrame_8011493C)() == 0) {
-                // Called through a cast where the bytes need it: an unprototyped call (no argument conversions); it reads the s32 return value as s16.
-                ret = ((s16 (*)())Boxing_PauseMenu_80115728)(D_80135E4A_notPaused);
+            if (Boxing_FightFrame_8011493C() == 0) {
+                ret = Boxing_PauseMenu_80115728(D_80135E4A_notPaused);
                 if (ret != 0) {
                     break;
                 }
@@ -223,8 +236,7 @@ s16 Boxing_RunMatch_801158F8(void) {
 
         do {
             Boxing_FightFrame_8011493C();
-            // Called through a cast where the bytes need it: an unprototyped call (no argument conversions); it reads the s32 return value as s16.
-            ret = ((s16 (*)())Boxing_PauseMenu_80115728)();
+            ret = Boxing_PauseMenu_80115728();
             if (ret != 0) {
                 break;
             }
@@ -315,8 +327,7 @@ s16 Boxing_RunMatch_801158F8(void) {
 
         do {
             if (i < 0x57) {
-                // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                ((void (*)(s32, s32, s32, s32))Boxing_DrawSprite_80101F00)((s32)(D_80135D50_hudOt + 0xE), 0x80A0, 0x8080, 0x1B);
+                Boxing_DrawSprite_80101F00((s32)(D_80135D50_hudOt + 0xE), 0x80A0, 0x8080, 0x1B);
             }
 
             if (i >= 0x64) {
@@ -422,8 +433,7 @@ s16 Boxing_RunMatch_801158F8(void) {
     if (!(D_80135D08_gameFlags & 0x1000) && D_80135D88_matchResult > 0) {
         for (i = 0; i < 0x1F4; i++) {
             if (i >= 0x64) {
-                // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                ((void (*)(s32, s32, s32, s32))Boxing_DrawSprite_80101F00)((s32)(D_80135D50_hudOt + 0xD), 0x80A0, 0x8080, 0x12);
+                Boxing_DrawSprite_80101F00((s32)(D_80135D50_hudOt + 0xD), 0x80A0, 0x8080, 0x12);
             }
 
             D_80135E18_frameFunc();

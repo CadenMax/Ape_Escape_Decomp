@@ -15,6 +15,8 @@
 // any of them. func_8009640C at 0x8009640C stays its own file: a frozen legacy source, tools/legacy_asm.json. It
 // builds with one setting for the whole file, GCC 2.8.1 -O2 -G0 -mhard-float and GNU as. The file name is ours, from
 // the Save_ prefix; no string names it.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Sound_SetVolume_800863BC
 #include "ctx.h"
 #include "card.h"
 #include "game.h"
@@ -28,6 +30,10 @@ typedef struct SoundVolumes {
     s32 a;
     s32 b;
 } SoundVolumes;
+
+// Declared as taking 1 argument, seVol as SoundVolumes (the definition takes 2, s32): the shipped code in this file
+// needs it.
+s32 Sound_SetVolume_800863BC(SoundVolumes seVol);
 
 // SoundVolumes read by the low byte of each volume.
 typedef struct SoundVolumeBytes {
@@ -351,8 +357,7 @@ s32 Save_Load_80095F60(void) {
 
     t.a = (D_800E00D8_save.options >> 16) & 0xFF;
     t.b = D_800E00D8_save.options >> 24;
-    // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 2; it passes SoundVolumes where the function takes s32.
-    ((s32 (*)(SoundVolumes))Sound_SetVolume_800863BC)(t);
+    Sound_SetVolume_800863BC(t);
     D_800EC410_game.gameOvers = D_800E00D8_save.gameOvers;
     D_800EC410_game.selEra = D_800E00D8_save.stageCursor >> 16;
     D_800EC410_game.selStage = D_800E00D8_save.stageCursor;
@@ -533,7 +538,6 @@ s32 Save_RaceFlags_80096590(s32 room) {
 // Sets the briefedEras bit that Save_EraBriefed_800965F4 reads, for room `index`'s kind (the era); bns 021800's
 // briefing calls it when it ends.
 s32 Save_SetEraBriefed_800965BC(s32 index) {
- // Called through a cast where the bytes need it: it reads the s16 return value as s32.
  D_800DFEB8_briefedEras |= 1<<Room_Kind_80010CA4(index);
  return 0;
 }
@@ -826,7 +830,6 @@ s32 Room_RestoreStateOnEnter_800973C0(s32 room) {
         }
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (D_800EC410_game.room == 0x45 && Stage_FirstRoom_8009772C(Room_Stage_80010CC0(room)) == room) {
         if (D_800EC410_game.transitionReq.b == 2) {
             Stage_EnterRoom_80096794(room);
@@ -840,7 +843,6 @@ s32 Room_RestoreStateOnEnter_800973C0(s32 room) {
         D_800B3978_entryShowsHud = 1;
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     roomIdx = room - Stage_FirstRoom_8009772C(Room_Stage_80010CC0(room));
 
     for (i = 0; i < 8; i++) {
@@ -870,7 +872,6 @@ s32 Monkey_RoomCaughtCheck_80097534(s32 *outCount) {
     }
 
     *outCount = count;
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     idx = D_800EC410_game.room - Stage_FirstRoom_8009772C(Room_Stage_80010CC0(D_800EC410_game.room));
     return count >= D_800E00A0_roomMonkeyCounts[idx];
 }
@@ -892,7 +893,6 @@ s32 Stage_CountCaughtMonkeys_800975E4(void) {
     u8 *states;
 
     count = 0;
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     base = Stage_FirstRoom_8009772C(Room_Stage_80010CC0(D_800EC410_game.room));
 
     for (i = 0; i < D_800EC410_game.roomCount; i++) {
@@ -954,7 +954,6 @@ s32 Stage_IsTimed_80097758(void) {
 s32 LevelSelect_EntryKind_80097798(s32 room, s32 padRepeat) {
     s16 level;
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if ((Training_IsDone_800979C0(6) == 0) && (Save_StageStatus_80096660(0x18) > 0) && (Room_Kind_80010CA4(room) != 3)) {
         D_800EC410_game.room = 0xFFFF;
         D_800B397A_trainingReturnPadRepeat = padRepeat;
@@ -962,7 +961,6 @@ s32 LevelSelect_EntryKind_80097798(s32 room, s32 padRepeat) {
         return 2;
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if ((Save_StageStatus_80096660(Room_Stage_80010CC0(room)) == 2) && (padRepeat == 0x800)) {
         return 3;
     }
@@ -971,9 +969,7 @@ s32 LevelSelect_EntryKind_80097798(s32 room, s32 padRepeat) {
         return 2;
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     level = D_800B38B0_briefingStageByKind[Room_Kind_80010CA4(room)];
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (level == Room_Stage_80010CC0(room)) {
         if (Save_EraBriefed_800965F4(room) == 0) {
             return 0;
@@ -1241,22 +1237,18 @@ void *TimeAttack_RankTimes_80097F40(unsigned int index)
 StageMonkeyStates *Room_MonkeyStates_80097F68(s32 room, s32 *out) {
     s32 idx;
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Room_Stage_80010CC0(room) == 0x20) {
         return 0;
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Room_Stage_80010CC0(room) == 0x1F) {
         return 0;
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Room_Stage_80010CC0(room) == 0x18) {
         return 0;
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     idx = room - Stage_FirstRoom_8009772C(Room_Stage_80010CC0(room));
     *out = D_800E00A0_roomMonkeyCounts[idx];
     return &D_800DFEC0_stageMonkeyStates.room[idx];

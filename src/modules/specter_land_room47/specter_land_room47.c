@@ -7,6 +7,12 @@
 // file as far as the layout shows. The file name is ours: no string in the module names a source file. It builds in
 // 2 parts (docs/build.md), because no single setting of this build reproduces the whole file: most of it with GCC
 // 2.8.1 -O2 -G0 and gas; SpecterLand_BurstFlashRings_8013D180: GCC 2.8.1 -O2 -G0 -mhard-float with gas.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_Mechanism_GetState_8005BB7C
+#define DECLARES_Save_ProgressByte_8009648C
+#define DECLARES_Zako_AddHitSphere_8005815C
+#define DECLARES_Zako_EnableCollision_80051DEC
 #include "ctx.h"
 #include "camera.h"
 #include "zako.h"
@@ -22,6 +28,22 @@
 #include "effect.h"
 #include "card.h"
 #include "gadget.h"
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+
+// Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
+s32 Mechanism_GetState_8005BB7C(s32 idx);
+
+// Declared as returning s32 (the definition returns u32): the shipped code in this file needs it.
+s32 Save_ProgressByte_8009648C(u32 idx);
+
+// Declared as returning void and taking radius as int and pz, attack and collFlags as s32 (the definition returns
+// struct CollisionShape * and takes them as s16): the shipped code in this file needs it.
+void Zako_AddHitSphere_8005815C(Zako *z, int radius, s16 px, s16 py, s32 pz, s32 attack, s32 collFlags);
+
+// Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
+void Zako_EnableCollision_80051DEC(void);
 
 #define RAND8() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -176,8 +198,7 @@ void SpecterLand_BurstFlashRings_8013D180(Zako *e, s32 dx, s32 dy, s32 dz) {
 s32 SpecterLand_FightOver_8013D280(void) {
     s32 over = 0;
 
-    // Called through a cast where the bytes need it: it reads the u32 return value as s32.
-    if ((((s32 (*)(u32))Save_ProgressByte_8009648C)(4) >= 4) || ((((s32 (*)(s32))Mechanism_GetState_8005BB7C)(over) < 4) == 0)) {
+    if ((Save_ProgressByte_8009648C(4) >= 4) || ((Mechanism_GetState_8005BB7C(over) < 4) == 0)) {
         over = 1;
     }
 
@@ -230,8 +251,7 @@ void ZakoAI_Type5F_Explode_8013D43C(Zako *z) {
     pos[2] = z->posZ;
     Effect_Spawn_80069918(0x102, pos);
     Obj_PlaySE_80055424(z, 0x6E);
-    // Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
-    ((void (*)(Zako *, int, s16, s16, s32, s32, s32))Zako_AddHitSphere_8005815C)(z, 0x12C, z->rootTrans[0], z->rootTrans[1] - 0x64, z->rootTrans[2], 0x201, 0x201);
+    Zako_AddHitSphere_8005815C(z, 0x12C, z->rootTrans[0], z->rootTrans[1] - 0x64, z->rootTrans[2], 0x201, 0x201);
     Zako_Kill_80051EB8(z, 1);
     ZakoAI_Type5F_StopLoopSE_8013D3B4(z);
 }
@@ -411,8 +431,7 @@ void ZakoAI_Type56_SatelliteDraw_8013DAC8(Type56Satellite *obj, s32 size, s8 *un
     s32 temp2;
     s8 t;
 
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    Shadow_Draw_8001F624(&obj->posX, ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(obj->posX, obj->posY, obj->posZ), 100, *(s32 *)0x1F8003FC);
+    Shadow_Draw_8001F624(&obj->posX, Ground_GetHeight_80043420(obj->posX, obj->posY, obj->posZ), 100, *(s32 *)0x1F8003FC);
     Matrix_FromDirXZ_80014824((u16 *)&obj->dir, (u16 *)obj->boneMats);
 
     if (*unk7C != 0) {
@@ -868,8 +887,7 @@ void ZakoAI_Type56_BodyHitSphere_8013EAD4(Zako *z) {
     if (temp != 0) {
         z->unk8F = temp - 1;
         if (z->unk8F == 0) {
-            // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
-            ((void (*)(void))Zako_EnableCollision_80051DEC)();
+            Zako_EnableCollision_80051DEC();
         }
 
         return;
@@ -1126,8 +1144,7 @@ void ZakoAI_Type39_BodyHitSphere_8013F37C(Zako *z) {
     if (z->unk8F != 0) {
         z->unk8F--;
         if (z->unk8F == 0) {
-            // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
-            ((void (*)(void))Zako_EnableCollision_80051DEC)();
+            Zako_EnableCollision_80051DEC();
         }
 
         return;

@@ -7,6 +7,10 @@
 // is one file as far as the layout shows. The file name is ours: no string in the module names a source file. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Mechanism_GetState_8005BB7C
+#define DECLARES_Save_ProgressByte_8009648C
+#define DECLARES_Zako_StepSpeedRamp_80056DE4
 #include "ctx.h"
 #include "zako.h"
 #include "game.h"
@@ -23,6 +27,16 @@
 #include "sound.h"
 #include "gadget.h"
 #include "camera.h"
+
+// Declared as returning int (the definition returns s16): the shipped code in this file needs it.
+int Mechanism_GetState_8005BB7C(s32 idx);
+
+// Declared as returning int (the definition returns u32): the shipped code in this file needs it.
+int Save_ProgressByte_8009648C(u32 idx);
+
+// Declared as taking maxSpeed as s32 and accel and decel as s16 (the definition takes s16, s32 and s32): the shipped
+// code in this file needs it.
+s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s32 maxSpeed, s16 accel, s16 decel);
 
 #define RND() ((((s32)((u32)(u16)(D_800AE9D0_rand1 = (u16)(D_800AE9D0_rand1 * 5 + 1)) >> 8)) - 0x80) / 4)
 
@@ -326,8 +340,7 @@ void TrickCastle_RemoveCutsceneActors_8013D000(s32 unused) {
 s32 TrickCastle_BossIntroDone_8013D0C8(void) {
     s32 ret = 0;
 
-    // Called through a cast where the bytes need it: it reads the u32 return value as int.
-    if ((((int (*)(u32))Save_ProgressByte_8009648C)(1) >= 2) || (((int (*)(s32))Mechanism_GetState_8005BB7C)(1) >= 2)) {
+    if ((Save_ProgressByte_8009648C(1) >= 2) || (Mechanism_GetState_8005BB7C(1) >= 2)) {
         ret = 1;
     }
 
@@ -1095,8 +1108,7 @@ void ZakoAI_Type57_InitDebris_8013F124(void) {
     s16 scale;
     s16 flag;
 
-    // Called through a cast where the bytes need it: calls that read the return value as s32.
-    if (((s32 (*)(void *))Zako_AddFrameHook_800575A8)(ZakoAI_Type57_UpdateDebris_8013F4B4) == 1) {
+    if (Zako_AddFrameHook_800575A8(ZakoAI_Type57_UpdateDebris_8013F4B4) == 1) {
         i = 0;
         scale = 0x1000;
         flag = 3;
@@ -1434,8 +1446,7 @@ void ZakoAI_Type32_Update_8013FF2C(Zako *z) {
         }
         break;
     case 2:
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it passes s16 where the function takes s32.
-        if (((s32 (*)(Zako *, s32, s16, s16))Zako_StepSpeedRamp_80056DE4)(z, 0x14, (D_800E7890_zakoCtl.value1 + 0x50), (-6 - D_800E7890_zakoCtl.value2)) != 0) {
+        if (Zako_StepSpeedRamp_80056DE4(z, 0x14, (D_800E7890_zakoCtl.value1 + 0x50), (-6 - D_800E7890_zakoCtl.value2)) != 0) {
             z->unkA8 = 0;
             z->state = 1;
         }
@@ -2281,7 +2292,6 @@ void ZakoAI_Type0F_Update_80141FDC(Zako *obj) {
         }
         break;
     case 2:
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the s32 return value as s16.
         if (Zako_MoveAboveGround_80056400(obj, 0) == 0) {
             obj->state = 3;
             obj->anim = 2;

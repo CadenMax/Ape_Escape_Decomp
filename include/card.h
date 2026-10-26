@@ -97,7 +97,9 @@ typedef struct CardState {
 } CardState;
 
 extern CardState D_800E3940_card;
+#ifndef DECLARES_Card_Request_80010000
 extern s32 Card_Request_80010000(s32, s32);
+#endif
 
 // defined elsewhere; declared here for the prototypes below
 struct CardSlotScore;
@@ -110,12 +112,18 @@ extern void Card_Shutdown_80010B1C(void);
 
 // src/game/save/save.c
 extern void **Save_GetCoinTable_800963C8(void);
+#ifndef DECLARES_Save_ProgressByte_8009648C
 extern u32 Save_ProgressByte_8009648C(u32 idx);
+#endif
+#ifndef DECLARES_Room_EntryShowsHud_80097700
 extern s16 Room_EntryShowsHud_80097700(void);
+#endif
 extern s32 Stage_GetInfo_80097DEC(u32 idx, struct StageInfo *out);
 extern void *TimeAttack_RankTimes_80097F40(unsigned int index);
 extern struct StageMonkeyStates *Room_MonkeyStates_80097F68(s32 room, s32 *out);
+#ifndef DECLARES_Save_CurrentScore_80098168
 extern void Save_CurrentScore_80098168(void);
+#endif
 extern s32 Save_CompletionScore_8009824C(struct CardSlotScore *save);
 
 // src/modules/memory_card/card_draw.c

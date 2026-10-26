@@ -1,9 +1,19 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_Fatal_8011F598
+#define DECLARES_Ski_LoadFile_8011E4E0
 #include "ctx.h"
 #include "skiracer.h"
 #include "libgpu.h"
 #include "ski.h"
 #include "minigame_pad.h"
 #include "pad.h"
+
+// Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
+void Ski_Fatal_8011F598(void);
+
+// Declared as returning s32 * and taking name as void * and dst as s32 (the definition returns u8 * and takes char *
+// and u8 *): the shipped code in this file needs it.
+s32 *Ski_LoadFile_8011E4E0(void *name, s32 dst);
 
 typedef struct {
     u32 d[3];
@@ -193,8 +203,7 @@ s32 Ski_Main_801200C0(void) {
     SetDefDrawEnv(&D_80179C80_drawEnvs[1], 0, 0, 0x140, 0x100);
     D_80179C58_dispEnvs[0].screen.y = D_80179C58_dispEnvs[1].screen.y = 0x10;
     D_80179C58_dispEnvs[0].screen.h = D_80179C58_dispEnvs[1].screen.h = 0x100;
-    // Called through a cast where the bytes need it: it passes void * where the function takes char *; it passes s32 where the function takes u8 *; it reads the u8 * return value as s32 *.
-    p0 = ((s32 *(*)(void *, s32))Ski_LoadFile_8011E4E0)(D_8010044C_skloadName, 0);
+    p0 = Ski_LoadFile_8011E4E0(D_8010044C_skloadName, 0);
     Ski_LoadTim_8011EC00((u32 *)((u8 *)p0 + p0[0]), 0x200, 0, 0x200, 0x1FE);
     Ski_LoadTim_8011EC00((u32 *)((u8 *)p0 + p0[1]), 0x200, 0x100, 0x200, 0x1FF);
     DrawSync(0);
@@ -312,8 +321,7 @@ s32 Ski_Main_801200C0(void) {
     Snd_SetReverbDelay_8013395C(0);
     Snd_SetReverbFeedback_80133A04(0);
     D_80140502_vsyncFlags |= 2;
-    // Called through a cast where the bytes need it: it passes void * where the function takes char *; it passes s32 where the function takes u8 *; it reads the u8 * return value as s32 *.
-    p = ((s32 *(*)(void *, s32))Ski_LoadFile_8011E4E0)(D_8010045C_sktimName, 0);
+    p = Ski_LoadFile_8011E4E0(D_8010045C_sktimName, 0);
     for (i = 0; i < (p[0] >> 2) - 1; i++) {
         void *t = Ski_Decompress_8011E748((u8 *)p + p[i], 0);
         Ski_LoadTim_8011EC00(t, -1, -1, -1, -1);
@@ -322,16 +330,14 @@ s32 Ski_Main_801200C0(void) {
     }
 
     Ski_FreeIfSet_8011F198(p);
-    // Called through a cast where the bytes need it: it passes void * where the function takes char *; it passes s32 where the function takes u8 *; it reads the u8 * return value as s32 *.
-    q = ((s32 *(*)(void *, s32))Ski_LoadFile_8011E4E0)(D_80100468_skfixName, 0);
+    q = Ski_LoadFile_8011E4E0(D_80100468_skfixName, 0);
     D_80140510_skfix = q;
     D_801403C0_models = (s32)q + q[0];
     D_8014037C_charSelectPack = (s32)q + q[1];
     D_8014038C_courseSelectPack = (s32)q + q[2];
     D_80140354_hubMenuPack = (s32)q + q[3];
     D_8014043C_sndTables = (s32 *)((s32)q + q[4]);
-    // Called through a cast where the bytes need it: it passes void * where the function takes char *; it passes s32 where the function takes u8 *; it reads the u8 * return value as s32 *.
-    p = ((s32 *(*)(void *, s32))Ski_LoadFile_8011E4E0)(D_80100474_sksndName, 0);
+    p = Ski_LoadFile_8011E4E0(D_80100474_sksndName, 0);
     size = 0x1010;
     while ((D_8014037A_bgmBank = Snd_OpenBank_80133230((s32)((u8 *)p + p[1]), (struct SndBankHdr *)((u8 *)D_8014043C_sndTables + D_8014043C_sndTables[1]), size)) < 0) {
     }
@@ -351,8 +357,7 @@ s32 Ski_Main_801200C0(void) {
     Ski_ResetBGM_8011F4E4();
 
     if ((D_80140348_replayOt2Buf = (s32)Ski_Alloc_8011F054(0xB000)) == 0) {
-        // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
-        ((void (*)(void))Ski_Fatal_8011F598)();
+        Ski_Fatal_8011F598();
     }
 
     D_80140344_textTpage = GetTPage(0, 0, 0x140, 0);

@@ -8,6 +8,8 @@
 // module names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas;
 // SpecterLand_Room53Boss_UpdateShockwave_8013D860: GCC 2.8.1 -O2 -G0 -mhard-float with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Model_EmitPrims_800180D8
 #include "ctx.h"
 #include "zako.h"
 #include "game.h"
@@ -106,6 +108,10 @@ typedef struct {
 } Scr;
 
 typedef union { Scr *p; u32 i; } SP;
+
+// Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
+// void *): the shipped code in this file needs it.
+void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
 
 typedef struct {
     OtTag tag;
@@ -370,8 +376,7 @@ void SpecterLand_Room53Boss_EmitModelTinted_8013D324(s32 *ot, s32 *verts, BoundM
     sp->emitFlags = 6;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
-    // Called through a cast where the bytes need it: it passes s32 * where the function takes void *; it passes PrimHead * where the function takes ModelPrims; it passes s32 * where the function takes void *.
-    ((void (*)(s32 *, PrimHead *, s32 *))Model_EmitPrims_800180D8)(ot, temp, verts);
+    Model_EmitPrims_800180D8(ot, temp, verts);
 }
 
 s32 SpecterLand_Room53Boss_DrawPart_8013D43C(Room53BossPart *part, void *scale, s32 tint) {

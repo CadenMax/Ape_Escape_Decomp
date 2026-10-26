@@ -7,6 +7,9 @@
 // ours: no string in the module names a source file. It builds in 2 parts (docs/build.md), because no single
 // setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas;
 // ZakoAI_Type3E_Init_80140760: GCC 2.8.1 -O2 -G0 -fno-schedule-insns with gas.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ground_HeightAt_800433D0
+#define DECLARES_Zako_SetStateAnim_80056E70
 #include "ctx.h"
 #include "pad.h"
 #include "zako.h"
@@ -22,6 +25,12 @@
 #include "effect.h"
 #include "roommodel.h"
 #include "matrix.h"
+
+// Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
+s32 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, struct GroundSlope *out);
+
+// Declared as taking state and anim as s32 (the definition takes them as u8): the shipped code in this file needs it.
+void Zako_SetStateAnim_80056E70(Zako *z, s32 state, s32 anim);
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
@@ -238,8 +247,7 @@ s32 ZakoAI_Type11_SticksShakenHard_8013D040(void) {
 // ---- Zako type 0x37 -------------------------------------------------------
 
 void ZakoAI_Type37_SetAnim_8013D080(Zako *z, s16 animId) {
-    // Called through a cast where the bytes need it: it passes s32 where the function takes u8.
-    ((void (*)(Zako *, s32, s32))Zako_SetStateAnim_80056E70)(z, 2, animId);
+    Zako_SetStateAnim_80056E70(z, 2, animId);
 
     if (animId == 5) {
         z->height = -0xA0;
@@ -2207,8 +2215,7 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
     s32 t;
 
     a = D_800B4E84_vehicle;
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-    D_800EC2A0_player.groundY = ((s32 (*)(s32, s32, s32, struct GroundSlope *))Ground_HeightAt_800433D0)(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (struct GroundSlope *)&D_800EC2A0_player.slopeX);
+    D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (struct GroundSlope *)&D_800EC2A0_player.slopeX);
     pad = &D_800E5480_padStick;
     a->extra.oar.sticks = *pad;
     D_800EC2A0_player.prevArea = D_800EC2A0_player.area;
@@ -2451,7 +2458,6 @@ void JungleRiver_BoatIdleUpdate_801423AC(void) {
     s32 lim;
 
     p = D_800B4E84_vehicle;
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     ground = Ground_GetHeight_80043420(p->posX, p->posY, p->posZ);
 
     if (((Room_AreaAt_80079858(p->posX, p->posY, p->posZ) & 0xFFFF) >> 12) == 1) {

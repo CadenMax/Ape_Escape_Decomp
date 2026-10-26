@@ -12,6 +12,8 @@
 // SpecterLand_Room56Boss_UpdateDrones_8013FAA4, SpecterLand_Room56Boss_Update_80140A60,
 // SpecterLand_Room56Boss_UpdateFloorSections_801425EC: GCC 2.8.1 -O2 -G0 -mhard-float with gas;
 // SpecterLand_Room56Boss_UpdatePart_8013DD44: GCC 2.8.1 -O2 -G0 with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Model_EmitPrims_800180D8
 #include "ctx.h"
 #include "game.h"
 #include "roomgrid.h"
@@ -32,6 +34,10 @@
 #include "sound.h"
 #include "roomobj.h"
 #include "pad.h"
+
+// Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
+// void *): the shipped code in this file needs it.
+void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -283,8 +289,7 @@ void SpecterLand_Room56Boss_EmitModelTinted_8013D0A0(s32 *ot, s32 *verts, BoundM
     sp->emitFlags = 6;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
-    // Called through a cast where the bytes need it: it passes s32 * where the function takes void *; it passes PrimHead * where the function takes ModelPrims; it passes s32 * where the function takes void *.
-    ((void (*)(s32 *, PrimHead *, s32 *))Model_EmitPrims_800180D8)(ot, temp, verts);
+    Model_EmitPrims_800180D8(ot, temp, verts);
 }
 
 s32 SpecterLand_Room56Boss_DrawPart_8013D1FC(Room56BossDrawPartActor *self, void *scale, s32 color) {

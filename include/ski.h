@@ -128,46 +128,86 @@ struct Prim;
 struct SndBankHdr;
 
 extern void Ski_RenderTextToVram_801011A0(Sprt *spr, s16 x, s16 y, u8 *str);
+#ifndef DECLARES_Ski_DrawPropText_8010147C
 extern void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut);
+#endif
 extern u8 *Ski_FormatTime_8010198C(SkiTime *time);
 extern void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key);
 extern void Ski_UpdateRanking_80104280(s32 unused);
+#ifndef DECLARES_Ski_DrawCoursePreview_801051E8
 extern struct PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, struct PGT4 *p, s16 tpage, s16 clut);
+#endif
+#ifndef DECLARES_Ski_CourseSelect_8010560C
 extern s16 Ski_CourseSelect_8010560C(u16 flags);
+#endif
+#ifndef DECLARES_Ski_CharacterSelect_80107170
 extern s16 Ski_CharacterSelect_80107170(s16 chr, u16 players);
+#endif
 extern void Ski_ShowRefPage_80109B60(s32 *pack, s16 page);
+#ifndef DECLARES_Ski_PlayMenuBGM_8010A094
 extern void Ski_PlayMenuBGM_8010A094(void);
+#endif
+#ifndef DECLARES_Ski_ShowBanner_8010A25C
 extern void Ski_ShowBanner_8010A25C(s32 msg, s16 time, s16 prio);
+#endif
+#ifndef DECLARES_Ski_DrawTerrainLod2_8010AFD4
 extern void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s16 bottom);
+#endif
 extern float Ski_CalcTurnPath_8010CA04(s32, s32, s32, s32, s32, s32, int, int, s32 *);
 extern s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u32 *ot);
 extern void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u32 *work, s16 slot, struct Pose *pose);
+#ifndef DECLARES_Ski_CollideObstacles_80116070
 extern s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out);
+#endif
+#ifndef DECLARES_Ski_ResetModelPrims_80117240
 extern void Ski_ResetModelPrims_80117240(s16 view);
+#endif
 extern void Ski_StopLoopVoices_801172AC(void);
+#ifndef DECLARES_Ski_GetTerrainHeight_80117324
 extern s32 Ski_GetTerrainHeight_80117324(s16 px, s16 pz);
+#endif
 extern void Ski_InitSky_80119E10(s32 unused);
+#ifndef DECLARES_Ski_Atan2_8011DD7C
 extern s16 Ski_Atan2_8011DD7C(s32 x, s32 y);
+#endif
+#ifndef DECLARES_Ski_LoadFile_8011E4E0
 extern u8 *Ski_LoadFile_8011E4E0(char *name, u8 *dst);
+#endif
 extern u8 *Ski_Decompress_8011E748(u8 *src, u8 *dst);
+#ifndef DECLARES_Ski_ClearFrameBuffers_8011EB8C
 extern void Ski_ClearFrameBuffers_8011EB8C(void);
+#endif
 extern s32 Ski_LoadTim_8011EC00(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy);
 extern s16 Ski_CompareTime_8011ED9C(SkiTime *a, SkiTime *b);
+#ifndef DECLARES_Ski_Sqrt_8011EECC
 extern s32 Ski_Sqrt_8011EECC(s32 n);
+#endif
+#ifndef DECLARES_Ski_Rand_8011EF80
 extern s16 Ski_Rand_8011EF80(void);
+#endif
 extern void *Ski_Alloc_8011F054(s32 size);
 extern void Ski_Free_8011F0D4(void *ptr);
 extern void Ski_FreeIfSet_8011F198(void *ptr);
+#ifndef DECLARES_Ski_Fatal_8011F598
 extern void Ski_Fatal_8011F598(s32 name);
+#endif
 extern void Ski_VSyncCallback_8011FDFC(void);
 extern void Ski_DrawWipe_80121A58(s32 ot, struct Prim *p, s16 step);
+#ifndef DECLARES_Ski_ResetRecords_8012353C
 extern void Ski_ResetRecords_8012353C(void);
+#endif
 
 // src/minigames/ski_kidz_racing/sound/snd.c
 extern s16 Snd_OpenBank_80133230(s32 src, struct SndBankHdr *hdr, u32 spu);
+#ifndef DECLARES_Snd_CloseSeq_80133714
 extern s16 Snd_CloseSeq_80133714(s16 seq);
+#endif
+#ifndef DECLARES_Snd_SetSeqVolume_80133C00
 extern s16 Snd_SetSeqVolume_80133C00(s16 seq, s16 vol);
+#endif
+#ifndef DECLARES_Snd_PlaySEEx_8013497C
 extern s16 Snd_PlaySEEx_8013497C(u8 bank, u8 prog, u8 key, s16 volL, s16 volR, s16 pitch);
+#endif
 extern void Sound_StopAllSE_80134BE0(s32 clear);
 
 #endif // SKI_H

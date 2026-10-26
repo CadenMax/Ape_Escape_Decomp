@@ -10,6 +10,8 @@
 // reproduces the whole file: Camera_FollowStep and Camera_FollowAimRCCar need GNU as (its divide trap
 // without a nop after mflo), and from Camera_GetCurrentAt on the functions need MASPSX (no store moved
 // into the return's delay slot). Both parts use the same compiler flags (2.8.1 -O2 -G0 -mhard-float).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ground_GetHeight_80043420
 #include "ctx.h"
 #include "camera.h"
 #include "pad.h"
@@ -20,6 +22,9 @@
 #include "sound.h"
 #include "collision.h"
 #include "matrix.h"
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -228,8 +233,7 @@ void Camera_KeepEyeAboveGround_80048F8C(CameraActor *cam) {
     dir.y = cam->eye.vy;
     dir.z = sc->posZ - cam->eye.vz;
     VectorNormalSS((SVECTOR *)&dir, (SVECTOR *)&dir);
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    ground = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(cam->eye.vx + ((s16) dir.x >> 5), cam->eye.vy, cam->eye.vz + ((s16) dir.z >> 5));
+    ground = Ground_GetHeight_80043420(cam->eye.vx + ((s16) dir.x >> 5), cam->eye.vy, cam->eye.vz + ((s16) dir.z >> 5));
     top = ground - 0x80;
     if (top < cam->eye.vy && cam->eye.vy < ground + 0x110) {
         if ((s16) sc->posY < ground + 0x100) {
@@ -590,8 +594,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         sz = (cam->eye.vz - (s16)sc->focusZ) / 4;
 
         for (i = 0; i < 3; i++) {
-            // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-            if (((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(px, py, pz) < py - 0xC0) {
+            if (Ground_GetHeight_80043420(px, py, pz) < py - 0xC0) {
                 flg = 1;
                 break;
             }
@@ -610,8 +613,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         s = t;
         VectorNormalSS(&s, &s);
 
-        // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-        if (((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(cam->eye.vx - s.vx / 32, cam->eye.vy, cam->eye.vz - s.vz / 32) < cam->eye.vy) {
+        if (Ground_GetHeight_80043420(cam->eye.vx - s.vx / 32, cam->eye.vy, cam->eye.vz - s.vz / 32) < cam->eye.vy) {
             cam->swingTimer = 5;
             cam->blockFrames = 0;
             cam->blockHold = 0;

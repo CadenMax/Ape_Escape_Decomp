@@ -193,10 +193,14 @@ extern void Player_SetSegment_80066EEC(Vec3u *a, Vec3u *b);
 extern void Player_SetPush_80066F4C(struct PushDir *dir, s32 timer);
 
 // src/game/player/player_shot.c
+#ifndef DECLARES_Slingshot_DrawLockOnRing_80085ED8
 extern void Slingshot_DrawLockOnRing_80085ED8(s16 x, s16 y, s32 n);
+#endif
 
 // src/game/rooms/room_enter.c
 extern void Player_SetIdleAnim_80032AFC(struct ObjFileHdr *file);
+#ifndef DECLARES_Player_WarpToEntrance_80032D58
 extern s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance);
+#endif
 
 #endif

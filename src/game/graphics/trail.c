@@ -6,12 +6,17 @@
 // Model_SubdivFT4, 2 before Sony's MemCardStart at 0x80020AD0) and its data (D_800AE990_heldGadgetProjSlots
 // ..) and bss (D_800B8B70_trail ..) start on 16-byte boundaries (build/tu-map/main.tsv); nothing in the data
 // decides whether the change of subject at Player_DebugDrawVectors (0x80020030) is a second file.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Model_EmitPrims_800180D8
 #include "ctx.h"
 #include "game.h"
 #include "gadget.h"
 #include "player.h"
 #include "tag24.h"
 #include "libgpu.h"
+
+// Declared as taking p as void * (the definition takes union ModelPrims): the shipped code in this file needs it.
+void Model_EmitPrims_800180D8(void *ot, void *p, void *verts);
 #undef addPrim                          // this file links with its own tag24.h addPrim below, not the SDK macro
 #include "roomgrid.h"
 #include "roommodel.h"
@@ -834,8 +839,7 @@ void Model_DrawScreen_800207D4(GadgetModel *m, SVECTOR *pos, SVECTOR *rot, VECTO
     s->emitFlags = 7;
     s->fogScale = D_800EC060_roomGrid.fogScale;
     s->fogStart = D_800EC060_roomGrid.fogStart;
-    // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims.
-    ((void (*)(void *, void *, void *))Model_EmitPrims_800180D8)(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, p, &D_800E7DC0_projVerts);
+    Model_EmitPrims_800180D8(&D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm, p, &D_800E7DC0_projVerts);
 }
 
 // Fills the scratchpad colour table with one colour (colour) for the model's colour count and sets uv offset +0x3C6 = uvOffset, clut offset +0x3C4 = clut, emit flags +0x3F4 = flags and the fog pair. Only caller Radar_UpdateGadget_80099E50 (flags 6).

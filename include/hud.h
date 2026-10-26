@@ -46,7 +46,9 @@ struct RoomColour;
 struct XStep24;
 
 // src/game/ui/hud.c
+#ifndef DECLARES_Room_BuildFadeTextures_8005E81C
 extern void Room_BuildFadeTextures_8005E81C(RECT *rect, s32 idx, struct RoomColour col);
+#endif
 extern void Hud_DrawRankIcon_8005F6BC(s32 x, s32 y, u32 v, s16 *arr);
 extern void Hud_DrawNumber_8005F8AC(struct XStep24 *x, s32 y, s32 value);
 
@@ -54,15 +56,21 @@ extern void Hud_DrawNumber_8005F8AC(struct XStep24 *x, s32 y, s32 value);
 extern void EmptyStub_8005E030(s32 unused0, s32 unused1);
 
 // src/game/ui/message_window.c
+#ifndef DECLARES_MessageWindow_IsOpen_8008E01C
 extern unsigned char MessageWindow_IsOpen_8008E01C(void);
+#endif
 
 // src/game/ui/pause.c
+#ifndef DECLARES_Pause_GetState_8007F634
 extern signed char Pause_GetState_8007F634(void);
+#endif
 extern s32 Font_StringWidth_800822C4(u8 *str);
 extern void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette);
 
 // src/game/ui/text.c
+#ifndef DECLARES_Text_NextGlyph_8008DE48
 extern u8 *Text_NextGlyph_8008DE48(u8 *s, u16 *out);
+#endif
 extern void Text_Print_8008DEA8(void *s);
 extern s32 Text_Width_8008DEFC(u8 *str);
 

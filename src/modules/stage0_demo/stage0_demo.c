@@ -6,12 +6,17 @@
 // file as far as the layout shows. The file name is ours: no string in the module names a source file. One setting
 // builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Load_Poll_800116C0
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
 #include "debug.h"
 #include "cd.h"
 #include "sound.h"
+
+// Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
+s32 Load_Poll_800116C0(s32);
 
 extern Bytes8 D_801363E0_clearRect;
 extern char D_801363E8_strStage0Demo[];
@@ -62,8 +67,7 @@ s32 Stage0Demo_LoadRoom0_80136038(void) {
         Gfx_SwapBuffers_8005DF78();
         DebugText_Reset_8008C470();
 
-        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0 (every other caller passes none).
-        if (((s32 (*)(s32))Load_Poll_800116C0)(0) < 0) {
+        if (Load_Poll_800116C0(0) < 0) {
             break;
         }
 

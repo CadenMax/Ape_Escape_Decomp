@@ -121,7 +121,8 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       original CC1PSX.EXE via win32emu)
   check-c [--all-images]              reject new explicit asm/register bindings, stale func_
                                       names, and function declarations that differ from
-                                      the definition in the same image
+                                      the definition in the same image (unless a comment
+                                      starting "// Declared as " sits directly above)
   units                               build.sh's compile list, `<key> <source>
                                       <dir>`; a file whose functions need
                                       different configs is compiled in parts,
@@ -1766,7 +1767,12 @@ def stale_func_refs(keys):
 # in every file that includes it. Types are compared as C sees them (typedefs resolved, so s32 and int
 # are the same), from clang's AST of each file. A call with no prototype in scope is a missing
 # declaration. An unprototyped K&R declaration `T f();` is allowed only with a comment on its line or
-# the line above saying why; a call that needs a different call type casts the function at the call.
+# the line above saying why. A file whose shipped code needs a different call type declares the function
+# itself, once, below its includes, with a `//` comment block directly above that starts with DECLARED_AS
+# and says how it differs; that file defines DECLARES_<name> before its includes, so the header's
+# prototype (wrapped in #ifndef DECLARES_<name>) stays out of it. A file needing two call types for one
+# function casts the function at its minority calls.
+DECLARED_AS = "// Declared as "
 _PROTO_ID = re.compile(r"(?<!struct )(?<!union )(?<!enum )\b[A-Za-z_]\w*")
 _IMPLICIT_RE = re.compile(r"^(.*?):(\d+):\d+: (?:warning|error): (?:implicit declaration of function|"
                           r"call to undeclared function) '(\w+)'", re.M)
@@ -1878,8 +1884,21 @@ def prototype_mismatches(keys):
                     out.append((rel, line, f"declares {name} without a prototype ({ty}) and no comment "
                                            f"saying why; defined as {d[1]} at {where}"))
             elif canon != d[0]:
-                out.append((rel, line, f"declares {name} as {ty}; defined as {d[1]} at {where}"))
+                lines = text.setdefault(df, Path(df).read_text(errors="replace").split("\n"))
+                if not _declared_as_comment(lines, line):
+                    out.append((rel, line, f"declares {name} as {ty}; defined as {d[1]} at {where} (a declaration "
+                                           f"that differs needs a `// Declared as ...` comment directly above it)"))
     return sorted(set(out))
+
+
+def _declared_as_comment(lines, line):
+    """True when the `//` comment block directly above 1-based `line` starts with `// Declared as `."""
+    i = line - 2
+    if i < 0 or not lines[i].lstrip().startswith("//"):
+        return False
+    while i > 0 and lines[i - 1].lstrip().startswith("//"):
+        i -= 1
+    return lines[i].lstrip().startswith(DECLARED_AS)
 
 
 def cmd_check_c(args):
@@ -1898,7 +1917,7 @@ def cmd_check_c(args):
         print(f"check-c: {rel}:{ln}: {msg}", file=sys.stderr)
     if bad:
         sys.exit(f"check-c: {len(bad)} function declarations or calls that do not match the definition (see above)")
-    print("check-c: every function declaration matches its definition")
+    print("check-c: every function declaration matches its definition or says how it differs (// Declared as)")
 
 
 def cmd_gen_link(args):

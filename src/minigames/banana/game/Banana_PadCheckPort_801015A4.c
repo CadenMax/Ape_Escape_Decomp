@@ -1,6 +1,11 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_PadSetActAlign_80112174
 #include "ctx.h"
 #include "banana.h"
 #include "mini3_libpad.h"
+
+// Declared as returning s32 (the definition returns void): the shipped code in this file needs it.
+s32 PadSetActAlign_80112174(int port, int data);
 
 extern s32 D_80118CA8_padPortIds[2];
 extern u8 D_80118CB0_padActAlign[8];
@@ -29,8 +34,7 @@ void Banana_PadCheckPort_801015A4(BananaPad *o, s32 i) {
             *(i + o->state) = 2;
         }
 
-        // Called through a cast where the bytes need it: it reads an s32 return value.
-        if (o->actAlignPending[i] != 0 && ((s32 (*)(int, int))PadSetActAlign_80112174)(D_80118CA8_padPortIds[i], (int)D_80118CB0_padActAlign) != 0) {
+        if (o->actAlignPending[i] != 0 && PadSetActAlign_80112174(D_80118CA8_padPortIds[i], (int)D_80118CB0_padActAlign) != 0) {
             o->actAlignPending[i] = 0;
         }
         break;

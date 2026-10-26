@@ -6,6 +6,10 @@
 // of them shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string
 // in the module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas,
 // pinned for each of its functions (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Zako_MoveAboveGround_80056400
+#define DECLARES_Zako_StepSpeedRamp_80056DE4
+#define DECLARES_Zako_Wander_80055DE0
 #include "ctx.h"
 #include "game.h"
 #include "zako.h"
@@ -20,6 +24,17 @@
 #include "effect.h"
 #include "matrix.h"
 #include "roommodel.h"
+
+// Declared as taking height as s32 (the definition takes s16): the shipped code in this file needs it.
+s16 Zako_MoveAboveGround_80056400(Zako *z, s32 height);
+
+// Declared as taking maxSpeed as s32 and accel and decel as s16 (the definition takes s16, s32 and s32): the shipped
+// code in this file needs it.
+s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s32 maxSpeed, s16 accel, s16 decel);
+
+// Declared as returning s16 and taking headingOffset as int (the definition returns int and takes s16): the shipped
+// code in this file needs it.
+s16 Zako_Wander_80055DE0(struct Actor *actor, s16 speed, int headingOffset);
 
 #define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
 
@@ -769,8 +784,7 @@ void ZakoAI_Type1D_Wander_8013E518(Zako *z) {
     s32 nz;
     s16 vx;
 
-    // Called through a cast where the bytes need it: it passes s16 where the function takes int; it reads the int return value as s16.
-    if (((s16 (*)(struct Actor *, s16, int))Zako_Wander_80055DE0)((struct Actor *)z, z->unkA8, 0x400) != 0) {
+    if (Zako_Wander_80055DE0((struct Actor *)z, z->unkA8, 0x400) != 0) {
         z->state = 2;
     }
 
@@ -962,8 +976,7 @@ void ZakoAI_Type32_Update_8013EAF8(Zako *z) {
         }
         break;
     case 2:
-        // Called through a cast where the bytes need it: calls that pass s16 where it takes s32; calls that read an s32 return value.
-        if (((s32 (*)(Zako *, s32, s16, s16))Zako_StepSpeedRamp_80056DE4)(z, 0x14, D_800E7890_zakoCtl.value1 + 0x50, -6 - D_800E7890_zakoCtl.value2) != 0) {
+        if (Zako_StepSpeedRamp_80056DE4(z, 0x14, D_800E7890_zakoCtl.value1 + 0x50, -6 - D_800E7890_zakoCtl.value2) != 0) {
             z->unkA8 = 0;
             z->state = 1;
         }
@@ -1046,7 +1059,6 @@ void ZakoAI_Type28_SpawnShot_8013EE30(Zako *z, s32 height, s16 dist) {
 }
 
 s32 ZakoAI_Type28_ShotBelowGround_8013EF68(ZakoType28Shot *pos) {
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
 }
 
@@ -1607,8 +1619,7 @@ void ZakoAI_Type0F_Update_801403E0(Zako *obj) {
         }
         break;
     case 2:
-        // Called through a cast where the bytes need it: calls that pass a pointer as an integer (or the reverse); calls that read an s16 return value.
-        if (((s16 (*)(Zako *, s32))Zako_MoveAboveGround_80056400)(obj, 0) == 0) {
+        if (Zako_MoveAboveGround_80056400(obj, 0) == 0) {
             obj->state = 3;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;

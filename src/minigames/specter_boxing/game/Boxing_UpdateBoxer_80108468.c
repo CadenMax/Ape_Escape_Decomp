@@ -1,6 +1,11 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Boxing_UpdateTrainingTarget_8010806C
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+
+// Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
+void Boxing_UpdateTrainingTarget_8010806C(void);
 
 extern u16 D_80135D08_gameFlags;
 extern s16 D_80135D2C_downTimer;
@@ -17,8 +22,7 @@ void Boxing_UpdateBoxer_80108468(Boxer *o) {
     s16 s;
 
     if (o->id >= 0x14) {
-        // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
-        ((void (*)(void))Boxing_UpdateTrainingTarget_8010806C)(); // no argument: a0 still holds o
+        Boxing_UpdateTrainingTarget_8010806C(); // no argument: a0 still holds o
     } else {
         Boxing_UpdateBoxerControl_801067FC(o);
     }

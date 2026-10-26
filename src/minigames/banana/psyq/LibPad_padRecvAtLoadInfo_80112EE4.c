@@ -1,3 +1,5 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_LibPad_padGetActSize_80113030
 #include "ctx.h"
 #include "mini3_libpad.h"
 
@@ -23,6 +25,10 @@ typedef struct Pad {
     u8 padEB;
     s32 combSize;                       // bytes the combination lists need
 } Pad;
+
+// Declared as returning s32 and taking p as Pad * (the definition returns u8 * and takes PadPort *): the shipped code
+// in this file needs it.
+s32 LibPad_padGetActSize_80113030(Pad *p);
 
 extern void _padLoadActInfo(Pad *, u8 *);
 
@@ -51,8 +57,7 @@ s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *p) {
             return 0;
         }
 
-        // Called through a cast where the bytes need it: it passes Pad * where the function takes PadPort *; it reads the u8 * return value as s32.
-        if (((s32 (*)(Pad *))LibPad_padGetActSize_80113030)(p) > 0x80) {
+        if (LibPad_padGetActSize_80113030(p) > 0x80) {
             p->step = 0xFE;
             p->state = 2;
         } else {

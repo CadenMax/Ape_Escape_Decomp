@@ -7,6 +7,8 @@
 // (build/tu-map/main.tsv). The file name is ours, from the MessageObj_ prefix; no string names it. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with GNU as
 // (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_MessageWindow_IsOpen_8008E01C
 #include "ctx.h"
 #include "roomobj.h"
 #include "cd.h"
@@ -20,6 +22,9 @@
 #include "roommodel.h"
 #include "gadget.h"
 #include "matrix.h"
+
+// Declared as returning s32 (the definition returns unsigned char): the shipped code in this file needs it.
+s32 MessageWindow_IsOpen_8008E01C(void);
 
 // DQA = 0x40, DQB = 0 through $t0 (hand-written, gte_extra.h style)
 #define gte_SetDQ40( ) __asm__ volatile (  \
@@ -118,8 +123,7 @@ s32 MessageObj_IsReadDone_8007165C(void) {
     s32 temp;
 
     if (D_800BBE59_messageReadState == 2) {
-        // Called through a cast where the bytes need it: it reads the unsigned char return value as s32.
-        temp = ((s32 (*)(void))MessageWindow_IsOpen_8008E01C)();
+        temp = MessageWindow_IsOpen_8008E01C();
         if (temp == 0) {
             return 1;
         }
@@ -182,8 +186,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
             return;
         }
 
-        // Called through a cast where the bytes need it: it reads the unsigned char return value as s32.
-        if (((s32 (*)(void))MessageWindow_IsOpen_8008E01C)() != 0) {
+        if (MessageWindow_IsOpen_8008E01C() != 0) {
             return;
         }
 

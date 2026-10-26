@@ -1,6 +1,17 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_DrawCoursePreview_801051E8
+#define DECLARES_Ski_Fatal_8011F598
 #include "ctx.h"
 #include "libgpu.h"
 #include "ski.h"
+
+// Declared as returning s32 and taking v as s32 * and p, tpage and clut as s32 (the definition returns struct PGT4 *
+// and takes SVECTOR *, struct PGT4 *, s16 and s16): the shipped code in this file needs it.
+s32 Ski_DrawCoursePreview_801051E8(u32 *ot, s32 *v, s32 p, s32 tpage, s32 clut);
+
+// Declared as unprototyped (no argument conversions) (the definition takes s32): the shipped code in this file needs
+// it.
+void Ski_Fatal_8011F598();
 extern int abs(int);
 
 typedef struct {
@@ -212,8 +223,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
     for (i = (*D_8014038C_courseSelectPack >> 2) - 2; i > 0; i--) {
         p = (s32 *)((u8 *)D_8014038C_courseSelectPack + D_8014038C_courseSelectPack[i]);
         if (*p > 0x5480) {
-            // Called through a cast where the bytes need it: an unprototyped call (no argument conversions).
-            ((void (*)())Ski_Fatal_8011F598)();
+            Ski_Fatal_8011F598();
         }
 
         p = (s32 *)Ski_Decompress_8011E748((u8 *)p, 0);
@@ -231,8 +241,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
     model = (s32 *)Ski_Decompress_8011E748((u8 *)((s32 *)((u8 *)D_8014038C_courseSelectPack + *D_8014038C_courseSelectPack)), 0);
     buf0 = (s32)Ski_Alloc_8011F054(0x9C04);
     if (buf0 == 0) {
-        // Called through a cast where the bytes need it: an unprototyped call (no argument conversions).
-        ((void (*)())Ski_Fatal_8011F598)();
+        Ski_Fatal_8011F598();
     }
 
     if (cur < 0) {
@@ -410,8 +419,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         w = wb[D_801403D0_bufIdx][0];
         m = (cur + idx + 2) % 3;
         ClearOTag(w, 0x100);
-        // Called through a cast where the bytes need it: it passes s32 * where the function takes SVECTOR *; it passes s32 where the function takes PGT4 *; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it reads the PGT4 * return value as s32.
-        r = ((s32 (*)(u32 *, s32 *, s32, s32, s32))Ski_DrawCoursePreview_801051E8)(w, model + (model[m] >> 2), buf, ma[m], mb[m]);
+        r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), buf, ma[m], mb[m]);
         AddPrims(D_801403A4_curOt + 0x41C, w, w + 0xFF);
         AddPrim(D_801403A4_curOt + 0x41C, &pc[D_801403D0_bufIdx][0]);
         AddPrim(D_801403A4_curOt + 0x41C, &pb[D_801403D0_bufIdx][0]);
@@ -439,8 +447,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         w = wb[D_801403D0_bufIdx][1];
         m = (cur + idx + 3) % 3;
         ClearOTag(w, 0x100);
-        // Called through a cast where the bytes need it: it passes s32 * where the function takes SVECTOR *; it passes s32 where the function takes PGT4 *; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it reads the PGT4 * return value as s32.
-        r = ((s32 (*)(u32 *, s32 *, s32, s32, s32))Ski_DrawCoursePreview_801051E8)(w, model + (model[m] >> 2), r, ma[m], mb[m]);
+        r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), r, ma[m], mb[m]);
         AddPrims(D_801403A4_curOt + 0x41B, w, w + 0xFF);
         AddPrim(D_801403A4_curOt + 0x41B, &pc[D_801403D0_bufIdx][1]);
         AddPrim(D_801403A4_curOt + 0x41B, &pb[D_801403D0_bufIdx][1]);
@@ -458,8 +465,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         w = wb[D_801403D0_bufIdx][2];
         m = (cur + idx + 4) % 3;
         ClearOTag(w, 0x100);
-        // Called through a cast where the bytes need it: it passes s32 * where the function takes SVECTOR *; it passes s32 where the function takes PGT4 *; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it reads the PGT4 * return value as s32.
-        r = ((s32 (*)(u32 *, s32 *, s32, s32, s32))Ski_DrawCoursePreview_801051E8)(w, model + (model[m] >> 2), r, ma[m], mb[m]);
+        r = Ski_DrawCoursePreview_801051E8(w, model + (model[m] >> 2), r, ma[m], mb[m]);
         AddPrims(D_801403A4_curOt + 0x41A, w, w + 0xFF);
         AddPrim(D_801403A4_curOt + 0x41A, &pc[D_801403D0_bufIdx][2]);
         AddPrim(D_801403A4_curOt + 0x41A, &pb[D_801403D0_bufIdx][2]);
@@ -473,8 +479,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         AddPrim(D_801403A4_curOt + 0x43E, &mn[D_801403D0_bufIdx]);
 
         if (r - buf >= 0x4E00) {
-            // Called through a cast where the bytes need it: an unprototyped call (no argument conversions).
-            ((void (*)())Ski_Fatal_8011F598)();
+            Ski_Fatal_8011F598();
         }
 
         D_8014040E_propTextCount = 0;

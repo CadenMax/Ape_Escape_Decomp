@@ -206,12 +206,18 @@ extern void Obj_PlaySE_80055424(void *object, s32 se);
 extern s32 Mechanism_FallToGround_80091678(RoomObj *obj, Mechanism *entry);
 extern s32 Mechanism_HazardBox_80091E04(s16 dirMode, struct HazardArea *box, s16 radius);
 extern s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t);
+#ifndef DECLARES_Math_PointToLineXZ_800934D8
 extern s32 Math_PointToLineXZ_800934D8(Vec2s *a, Vec2s *b, s16 ang, s32 *out);
+#endif
 
 // src/game/mechanisms/mechanism_save.c
+#ifndef DECLARES_Mechanism_GetInfo_8005B7DC
 extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
+#endif
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
+#ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);
+#endif
 
 // src/game/mechanisms/message_obj.c
 extern void MessageObj_BindModel_8007169C(struct ModelSection *sec);
@@ -227,7 +233,9 @@ extern s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other);
 // src/game/objects/target.c
 extern s32 Target_Add_8007CDE8(void *target);
 extern void Target_Remove_8007CE24(void *target);
+#ifndef DECLARES_Target_FindAlongDir_8007CE5C
 extern SVECTOR *Target_FindAlongDir_8007CE5C(VECTOR *pos, SVECTOR *ref, s32 limit);
+#endif
 
 // src/game/rooms/room_obj.c
 extern s16 RoomObj_AreaMask_80088ACC(RoomObj *obj);

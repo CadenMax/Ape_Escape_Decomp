@@ -228,7 +228,9 @@ extern void Banana_DispSetClearBg_80101294(BananaDisp *o, u8 f);
 extern void Banana_DispSetBgColor_801012B0(BananaDisp *o, s32 r, s32 g, s32 b);
 extern void Banana_DispAddPrim_8010141C(BananaDisp *obj, void *prim, s32 idx);
 extern void Banana_PadInit_80101514(BananaPad *obj,u8 connected0,u8 connected1);
+#ifndef DECLARES_Banana_PadSetConnected_8010180C
 extern void Banana_PadSetConnected_8010180C(BananaPad *pad, s32 port, s8 value);
+#endif
 extern void Banana_PadMotorPulse_80101818(BananaPad *a, s32 b, s32 c, u8 d);
 extern void Banana_PadSetMotor_80101844(BananaPad *pad, s32 port, s32 motor, u8 val, s32 frames, u8 force);
 extern s32 Banana_LoadTim_801019F8(u32 *, int, int, int, int, RECT *);
@@ -236,7 +238,9 @@ extern s32 Banana_LoadTimFile_80101B8C(char *, int, int, int, int, RECT *);
 extern BananaBg *Banana_BgCreate_80101E34(BananaBg *self);
 extern void Banana_BgDraw_80102268(BananaBg *obj, BananaDisp *context);
 extern BananaDancer *Banana_DancerCreate_801022EC(BananaDancer *self);
+#ifndef DECLARES_Banana_DancerStepBounce_80102750
 extern void Banana_DancerStepBounce_80102750(void);
+#endif
 extern void Banana_DancerSetBounce_8010278C(s32 obj, u8 frame);
 extern void Banana_DancerUpdatePrims_80102798(BananaDancer *o, s32 idx);
 extern void Banana_DancerDraw_80102BCC(BananaDancer *obj, BananaDisp *context);

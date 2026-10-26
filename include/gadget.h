@@ -151,7 +151,9 @@ typedef struct SlingLockOn {
 struct Projectile;
 
 // src/game/gadgets/gadget.c
+#ifndef DECLARES_Gadget_SpawnHitSpheres_8007C4C8
 extern void Gadget_SpawnHitSpheres_8007C4C8(s32 unused, s16 radius, s16 attack, s16 collFlags);
+#endif
 
 // src/game/gadgets/projectile.c
 extern struct Projectile *Projectile_Alloc_80084B98(void);

@@ -1,11 +1,17 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_CdDataCallback_8010E3F8
 #include "ctx.h"
 #include "mini3_libcd.h"
+
+// Declared as returning s32 (the definition returns void): the shipped code in this file needs it.
+s32 CdDataCallback_8010E3F8(s32 cb);
 
 extern volatile CdReadState D_80117A2C_cdReadState;
 extern s32 VSync(s32);
 extern u8 CdStatus_8010DE30(void);
-// Called through a cast where the bytes need it: calls that pass a pointer as an integer (or the reverse).
-extern s32 CdControlB_8010E24C(u8 com, u8 *param, u8 *result);
+// Declared as taking com and param as s32 and result as float (the definition takes u8, u8 * and u8 *): the shipped
+// code in this file needs it.
+s32 CdControlB_8010E24C(s32 com, s32 param, float result);
 extern s32 LibCd_cd_read_retry_80110B0C(s32);
 
 s32 CdRead_80110D90(s32 sectors, s32 buf, s32 mode) {
@@ -32,14 +38,13 @@ s32 CdRead_80110D90(s32 sectors, s32 buf, s32 mode) {
     p->oldReadyCb = CdReadyCallback_8010DFC8(0);
 
     if (p->readMode & 1) {
-        // Called through a cast where the bytes need it: it reads an s32 return value.
-        p->oldDataCb = ((s32 (*)(s32))CdDataCallback_8010E3F8)(0);
+        p->oldDataCb = CdDataCallback_8010E3F8(0);
     }
 
     p->startTime = VSync(-1);
 
     if (CdStatus_8010DE30() & 0xE0) {
-        ((s32 (*)(s32, s32, float))CdControlB_8010E24C)(9, 0, 0);
+        CdControlB_8010E24C(9, 0, 0);
     }
 
     return LibCd_cd_read_retry_80110B0C(0) > 0;

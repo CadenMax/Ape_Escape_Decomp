@@ -8,6 +8,9 @@
 // this row "medium": seven 16-aligned function starts inside it (Gfx_ResetFlip among them, where the name
 // family changes) have no data on either side to rule a hidden boundary in or out, so the flip queue may
 // be a file of its own. The file name is ours, from the Game_ prefix; no string names it.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Load_RoomStartSector_80010D04
+#define DECLARES_Sound_SetStereo_80087D3C
 #include "ctx.h"
 #include "pad.h"
 #include "game.h"
@@ -17,6 +20,12 @@
 #include "sound.h"
 #include "camera.h"
 #include "card.h"
+
+// Declared as returning s32 (the definition returns void): the shipped code in this file needs it.
+s32 Load_RoomStartSector_80010D04(s32 room);
+
+// Declared as taking stereo as s32 (the definition takes s16): the shipped code in this file needs it.
+s32 Sound_SetStereo_80087D3C(s32 stereo);
 
 // The queued buffer flip D_800B9880_vsyncFlip that the vsync callback applies.
 typedef struct FlipQueue {
@@ -164,8 +173,7 @@ s32 Game_ResetNewGame_8005CE24(void) {
     ctx->unk8104 = 2;
     ctx->vibration = 1;
     Sound_ResetVolume_80086500(1);
-    // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-    ((s32 (*)(s32))Sound_SetStereo_80087D3C)(ctx->stereo);
+    Sound_SetStereo_80087D3C(ctx->stereo);
     Gadget_SetupOnRoomEnter_8007B1CC();
     Save_NewGame_80095A40();
     return 0;
@@ -547,8 +555,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
                 D_800E3950_cd.exitPending = 0;
                 D_800E3950_cd.exitZone = r;
 
-                // Called through a cast where the bytes need it: it reads an s32 return value.
-                if (D_800E3950_cd.seekSector == ((s32 (*)(s32))Load_RoomStartSector_80010D04)(r >> 8))
+                if (D_800E3950_cd.seekSector == Load_RoomStartSector_80010D04(r >> 8))
                     Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
                 else
                     Game_Transition_8005D130(flags | 4, r >> 8, r & 0xFF);
@@ -577,8 +584,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
 
         if (D_800E3950_cd.pos == D_800E3950_cd.seekPos) {
             D_800E3950_cd.loadPhase = 0;
-            // Called through a cast where the bytes need it: it reads an s32 return value.
-            D_800E3950_cd.seekSector = ((s32 (*)(s32))Load_RoomStartSector_80010D04)(r >> 8);
+            D_800E3950_cd.seekSector = Load_RoomStartSector_80010D04(r >> 8);
             Game_Transition_8005D130(flags | 5, r >> 8, r & 0xFF);
         } else {
             D_800E3950_cd.exitPending = 0;

@@ -1,5 +1,11 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Snd_PlaySEEx_8013497C
 #include "ctx.h"
 #include "ski.h"
+
+// Declared as returning s32 and taking bank, prog, key, volL, volR and pitch as s32 (the definition returns s16 and
+// takes u8, u8, u8, s16, s16 and s16): the shipped code in this file needs it.
+s32 Snd_PlaySEEx_8013497C(s32 bank, s32 prog, s32 key, s32 volL, s32 volR, s32 pitch);
 
 extern u16 D_8013986C_seTable[];
 extern s16 D_80140370_seBank;
@@ -20,6 +26,5 @@ s16 Ski_PlaySEPan_8011F358(s16 idx, s16 x, s16 y, s16 z) {
         x = m;
     }
 
-    // Called through a cast where the bytes need it: it passes s32 where the function takes u8; it passes s32 where the function takes s16; it reads the s16 return value as s32.
-    return ((s32 (*)(s32, s32, s32, s32, s32, s32))Snd_PlaySEEx_8013497C)(D_80140370_seBank, sv >> 8, v & 0xFF, x, y, z);
+    return Snd_PlaySEEx_8013497C(D_80140370_seBank, sv >> 8, v & 0xFF, x, y, z);
 }

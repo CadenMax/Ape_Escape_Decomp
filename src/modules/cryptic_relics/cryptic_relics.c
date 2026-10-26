@@ -5,6 +5,9 @@
 // so only 8 of its function starts could begin an object unseen (16-aligned, no padding before them); none of them
 // shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the
 // module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_EventCam_Start_8004D3BC
+#define DECLARES_Sound_PlaySE_800878D0
 #include "ctx.h"
 #include "zako.h"
 #include "player.h"
@@ -15,6 +18,12 @@
 #include "camera.h"
 #include "sound.h"
 #include "pad.h"
+
+// Declared as taking 2 arguments (the definition takes 1): the shipped code in this file needs it.
+void EventCam_Start_8004D3BC(s32, Mechanism *);
+
+// Declared as taking 2 arguments (the definition takes 1): the shipped code in this file needs it.
+s32 Sound_PlaySE_800878D0(s32, Mechanism *);
 
 extern s32 D_800EC2C8_playerPosY;
 extern u8 D_8013E980_breakableChunks[];
@@ -251,7 +260,6 @@ void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
         }
         break;
     case 2:
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the s32 return value as s16.
         if (Zako_MoveAboveGround_80056400(obj, 0) == 0) {
             obj->state = 3;
             obj->anim = 2;
@@ -325,8 +333,7 @@ s32 Mechanism_CamOnTriggerUpdate_8013D9A4(Mechanism *e) {
     state = trigger->state;
     if (state == 1) {
         e->state = state;
-        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 1.
-        ((void (*)(s32, Mechanism *))EventCam_Start_8004D3BC)(e->unkA - 1, e);
+        EventCam_Start_8004D3BC(e->unkA - 1, e);
         D_800EC410_game.freezeFlags = 3;
     }
 
@@ -712,8 +719,7 @@ s32 Mechanism_PathMoverUpdate_8013E4A8(Mechanism *e) {
         }
 
         if (obj->unk32 == (e->unk16 * 2)) {
-            // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 1.
-            ((s32 (*)(s32, Mechanism *))Sound_PlaySE_800878D0)(0x2A, e);
+            Sound_PlaySE_800878D0(0x2A, e);
         }
     }
 

@@ -9,6 +9,9 @@
 // with GCC 2.8.1 -O2 -G0 and gas; FinalGet_BossInit_8013DA10, FinalGet_ShockwaveUpdate_8013E120,
 // FinalGet_BossUpdate_8013F464, FinalGet_OrbsUpdate_801400F4, FinalGet_FloorDebrisUpdate_801409D4: GCC 2.8.1 -O2
 // -G0 -mhard-float with gas; FinalGet_CaptureSequence_8013EA9C: GCC 2.8.1 -O2 -G0 with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_Model_EmitPrims_800180D8
 #include "ctx.h"
 #include "game.h"
 #include "finalget.h"
@@ -28,6 +31,14 @@
 #include "card.h"
 #include "matrix.h"
 #include "pad.h"
+
+// Declared as returning s16 and taking x, y and z as s16 (the definition returns s32 and takes them as s32): the
+// shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s16 x, s16 y, s16 z);
+
+// Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
+// void *): the shipped code in this file needs it.
+void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -229,8 +240,7 @@ void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, BoundModel *actor, s32
     sp->emitFlags = 6;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
-    // Called through a cast where the bytes need it: it passes s32 * where the function takes void *; it passes PrimHead * where the function takes ModelPrims; it passes s32 * where the function takes void *.
-    ((void (*)(s32 *, PrimHead *, s32 *))Model_EmitPrims_800180D8)(ot, model, out);
+    Model_EmitPrims_800180D8(ot, model, out);
 }
 
 void FinalGet_AddHitSphere_8013D1FC(HitSphereObj *em, s32 owner, s32 radius, s16 attack, s16 collFlags) {
@@ -1578,8 +1588,7 @@ void FinalGet_FloorDebrisSpawn_801407E4(Vec3u *pos, s32 count) {
     x = pos->x;
     y = pos->y;
     z = pos->z;
-    // Called through a cast where the bytes need it: it passes s16 where the function takes s32.
-    groundY = ((s16 (*)(s16, s16, s16))Ground_GetHeight_80043420)(pos->x, pos->y, pos->z);
+    groundY = Ground_GetHeight_80043420(pos->x, pos->y, pos->z);
 
     for (i = 0x1F; i >= 0; i--) {
         if (D_801429C0_floorDebris[i].life == 0) {

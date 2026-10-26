@@ -22,8 +22,13 @@
 // use PsyQ 4.1 -O2 -G8, Banana_GameCheckLevelUp and Banana_GamePlay PsyQ 4.1 -O2 -G0, all with maspsx; the others GCC
 // 2.8.1 -O2 -G0 with maspsx (the noreorder-epilogue variant; Banana_GameCueStep with sink-restores too), except
 // Banana_GameResetPhase with GNU as (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Banana_DancerStepBounce_80102750
 #include "ctx.h"
 #include "banana.h"
+
+// Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
+void Banana_DancerStepBounce_80102750(BananaDancer *);
 
 // The three level thresholds (D_80118CDC_levelThresholds).
 typedef struct LevelThresholds {
@@ -191,8 +196,7 @@ void Banana_GameDemo_80105378(BananaGame *o, BananaPad *pad, s32 disp) {
         Banana_DancerSetMove_80104234(&o->dancers[2], rand() % 4);
     }
 
-    // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
-    ((void (*)(BananaDancer *))Banana_DancerStepBounce_80102750)(&o->dancers[0]);
+    Banana_DancerStepBounce_80102750(&o->dancers[0]);
     Banana_DancerAnimate_801042A8(&o->dancers[0]);
     Banana_DancerAnimate_801042A8(&o->dancers[1]);
     Banana_DancerAnimate_801042A8(&o->dancers[2]);

@@ -217,6 +217,8 @@ typedef struct MonkeyAttackSlot {
 } MonkeyAttackSlot;
 
 // src/game/monkeys/monkey.c
+#ifndef DECLARES_Monkey_CaughtVariant_80032E78
 extern u16 Monkey_CaughtVariant_80032E78(void);
+#endif
 
 #endif

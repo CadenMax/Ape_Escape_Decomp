@@ -6,6 +6,8 @@
 // shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the
 // module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned
 // for each of its functions (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Camera_SetAllZonesPersistent_8004BD2C
 #include "ctx.h"
 #include "player.h"
 #include "zakoshots.h"
@@ -23,6 +25,9 @@
 #include "matrix.h"
 #include "pad.h"
 #include "sound.h"
+
+// Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
+void Camera_SetAllZonesPersistent_8004BD2C(RoomObj *);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -1000,7 +1005,6 @@ void ZakoAI_Type13_ReturnHome_8013F030(Zako *z) {
     s16 x;
 
     x = z->homeX + ((rcos(z->orbitAngle) * z->areaRadius) >> 12);
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Zako_MoveToPoint_80055738(z, x, z->posY,
                       (z->homeZ + ((rsin(z->orbitAngle) * z->areaRadius) >> 12)),
                       0x14) != 0) {
@@ -1025,7 +1029,6 @@ void ZakoAI_Type13_Charge_8013F0F8(Zako *e) {
         Zako_StepSpeedRamp_80056DE4(e, 0x53, 0x37, 0);
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Zako_MoveToPoint_80055738(e, e->unkBC, e->unkBE, e->unkC0, e->unkA8 >> 3) != 0) {
         ZakoAI_Type13_StartReturn_8013EF6C(e);
         return;
@@ -1572,8 +1575,7 @@ s32 Mechanism_SpinBarInit_8014039C(Mechanism *self) {
         self->state = 1;
         D_800B4E24_roomModels[self->unkC].areaMask = 0;
         obj->flags |= 0x8000;
-        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
-        ((void (*)(RoomObj *))Camera_SetAllZonesPersistent_8004BD2C)(obj);
+        Camera_SetAllZonesPersistent_8004BD2C(obj);
     } else {
         self->unk14 = Sound_PlayLooped_800879B8(1, 0xB1);
         self->unk16 = Sound_PlayLooped_800879B8(1, 0xB2);

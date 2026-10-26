@@ -1,6 +1,11 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Boxing_PrintBoxerName_80104BE4
 #include "ctx.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
+
+// Declared as taking x, y and id as s32 (the definition takes them as s16): the shipped code in this file needs it.
+void Boxing_PrintBoxerName_80104BE4(s32 x, s32 y, s32 id);
 
 typedef struct {
     s16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
@@ -139,8 +144,7 @@ loop:
                 y2 = y;
 
                 if (sel != i || !(D_80135D00_frameCount & 8)) {
-                    // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                    ((void (*)(s32, s32, s32))Boxing_PrintBoxerName_80104BE4)(0x3C, y + 7, (s16)n);
+                    Boxing_PrintBoxerName_80104BE4(0x3C, y + 7, (s16)n);
                 }
 
                 { s32 *cr; t = (Tile *)D_8012CFE4_ladderRowColors; cr = i + (s32 *)t; ((Tile *)D_80135D28_primCursor)->rgbc = *cr; t = 0; }

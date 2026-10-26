@@ -12,6 +12,8 @@
 // 0x80095110 have no data of their own to test, and nothing marks a boundary at either. func_80095668 at 0x80095668
 // stays its own file: a frozen legacy source, tools/legacy_asm.json. The file name is ours, from the Transition_
 // prefix; no string names it.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Room_EntryShowsHud_80097700
 #include "ctx.h"
 #include "game.h"
 #include "player.h"
@@ -19,6 +21,9 @@
 #include "sound.h"
 #include "cd.h"
 #include "card.h"
+
+// Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
+s32 Room_EntryShowsHud_80097700(void);
 
 extern s16 D_800B38A4_stageStartState;
 extern u16 D_800B38A6_stageStartTimer;
@@ -120,8 +125,7 @@ s32 Transition_StageStartUpdate_80095110(void) {
         Game_Transition_8005D130((D_800EC410_game.transitionReq.h & 0x6000) | 3, D_800EC410_game.room, D_800EC410_game.entrance);
         Player_SetMode_8007B3D4(0);
 
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-        if (((s32 (*)(void))Room_EntryShowsHud_80097700)() != 0) {
+        if (Room_EntryShowsHud_80097700() != 0) {
             Hud_ShowLivesPanel_800956E0(0, 0);
             Hud_ShowMonkeyPanel_80095324(0);
             Hud_ShowCookies_8005E45C(0);

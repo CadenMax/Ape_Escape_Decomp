@@ -6,6 +6,13 @@
 // padding before them); none of them shows anything either way, so it is one file as far as the layout shows. The
 // file name is ours: no string in the module names a source file. One setting builds the whole file: GCC 2.8.1 -O2
 // -G0 -mhard-float with gas, pinned for each of its functions (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_Sound_ScaleSEVolume_80087C7C
+#define DECLARES_Sound_SetSEPosVolume_80087C0C
+#define DECLARES_Zako_AddHitSphereAttack800_8005838C
+#define DECLARES_Zako_AddHitSphere_8005815C
+#define DECLARES_Zako_SpawnDeflectSparks_8005746C
 #include "ctx.h"
 #include "camera.h"
 #include "player.h"
@@ -19,6 +26,18 @@
 #include "matrix.h"
 #include "sound.h"
 #include "gadget.h"
+
+// Declared as taking unused, handle, num and den as s32 (the definition takes them as s16): the shipped code in this
+// file needs it.
+s32 Sound_ScaleSEVolume_80087C7C(s32 unused, s32 handle, s32 num, s32 den);
+
+// Declared as returning void and taking handle as void *, range as s32 and position as RoomObj * (the definition
+// returns int and takes short, short and void *): the shipped code in this file needs it.
+void Sound_SetSEPosVolume_80087C0C(s32 unused, void *handle, s32 range, RoomObj *position);
+
+// Declared as returning s32 and taking radius and collFlags as s32 (the definition returns void and takes them as
+// s16): the shipped code in this file needs it.
+s32 Zako_AddHitSphereAttack800_8005838C(s32 obj, Vec3s *point, s32 radius, s32 collFlags);
 
 #define SP ((ScratchPad *)0x1F800000)
 
@@ -101,6 +120,16 @@ typedef struct Shot {
 } Shot;
 
 typedef struct { s16 x,y,z; char pad[6]; s16 timer; char pE[4]; s16 mayDropItem; } Type3FEndShotActor; // 0x12 nonzero: a ground hit may drop item 1 (FireShot's last argument)
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+
+// Declared as returning s32 and taking radius, attack and collFlags as s32 (the definition returns struct
+// CollisionShape * and takes them as s16): the shipped code in this file needs it.
+s32 Zako_AddHitSphere_8005815C(Zako *z, s32 radius, s16 px, s16 py, s16 pz, s32 attack, s32 collFlags);
+
+// Declared as taking dx, dy and dz as s16 (the definition takes them as s32): the shipped code in this file needs it.
+void Zako_SpawnDeflectSparks_8005746C(Zako *z, s16 dx, s16 dy, s16 dz);
 
 typedef struct Unk80141DF0 {
     s32 unk0;
@@ -368,8 +397,7 @@ void ZakoAI_Type3F_FireShot_8013D2E8(Zako *z, s16 side, s16 height, s16 fwd, s32
 }
 
 s32 ZakoAI_Type3F_ShotHitGround_8013D7CC(Type3FUpdateShotsShot *pos) {
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    return ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(pos->x, pos->y, pos->z) < pos->y;
+    return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
 }
 
 void ZakoAI_Type3F_ShotTrail_8013D810(Type3FUpdateShotsShot *pos) {
@@ -442,8 +470,7 @@ void ZakoAI_Type3F_UpdateShots_8013D974(void) {
             g->dir.vz = p->vz;
             VectorNormalSS(&g->dir, &g->dir);
             ZakoAI_Type3F_DrawPart_8013D208(3);
-            // Called through a cast where the bytes need it: calls that pass s32 where it takes s16; calls that read an s32 return value.
-            owner->hit[0] = ((s32 (*)(Zako *, s32, s16, s16, s16, s32, s32))Zako_AddHitSphere_8005815C)(owner, 0x64, p->x, p->y, p->z, 0x201, 0x203);
+            owner->hit[0] = Zako_AddHitSphere_8005815C(owner, 0x64, p->x, p->y, p->z, 0x201, 0x203);
         }
     }
 }
@@ -903,8 +930,7 @@ void ZakoAI_Type3F_DashHitSphere_8013EEA8(Zako *z) {
         pos[0] = z->posX;
         pos[1] = z->posY - 0x190;
         pos[2] = z->posZ;
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it passes s32 where the function takes s16; it reads an s32 return value.
-        z->hit[0] = ((s32 (*)(s32, Vec3s *, s32, s32))Zako_AddHitSphereAttack800_8005838C)((s32)z, (Vec3s *)pos, 0x104, 0x201);
+        z->hit[0] = Zako_AddHitSphereAttack800_8005838C((s32)z, (Vec3s *)pos, 0x104, 0x201);
     }
 }
 
@@ -1094,8 +1120,7 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
     }
 
     Sound_PlaySE_800878D0(0x67);
-    // Called through a cast where the bytes need it: it passes s16 where the function takes s32; it passes s16 where the function takes s32; it passes s16 where the function takes s32.
-    ((void (*)(Zako *, s16, s16, s16))Zako_SpawnDeflectSparks_8005746C)(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
+    Zako_SpawnDeflectSparks_8005746C(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
 }
 
 void ZakoAI_Type3F_FellOff_8013F660(Zako *z) {
@@ -1771,8 +1796,7 @@ s32 Mechanism_CountMoveUpdate_80140D60(Mechanism *e) {
         }
     } else {
         if (e->unk16 >= 0) {
-            // Called through a cast where the bytes need it: calls that pass a pointer as an integer (or the reverse); calls that read an s32 return value.
-            ((s32 (*)(s32, s32))Sound_StopSE_80088144)(0x7F, e->unk16);
+            Sound_StopSE_80088144(0x7F, e->unk16);
             e->unk16 = -1;
         }
     }
@@ -1983,8 +2007,7 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
             e->unk6 = (D_800EC2F8_playerFloorObj == e->roomObj);
             Sound_StopSE_80088144(0xB3, (s32)D_80142320_platformLoopSE);
         } else {
-            // Called through a cast where the bytes need it: it passes s32 where the function takes int; it passes void * where the function takes short; it passes s32 where the function takes short; it passes RoomObj * where the function takes void *.
-            ((void (*)(s32, void *, s32, RoomObj *))Sound_SetSEPosVolume_80087C0C)(0xB3, D_80142320_platformLoopSE, 0x1000, obj);
+            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_platformLoopSE, 0x1000, obj);
         }
         break;
     case 2:
@@ -2021,8 +2044,7 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
             e->unk6 = (D_800EC2F8_playerFloorObj == e->roomObj);
             Sound_StopSE_80088144(0xB3, (s32)D_80142320_platformLoopSE);
         } else {
-            // Called through a cast where the bytes need it: it passes s32 where the function takes int; it passes void * where the function takes short; it passes s32 where the function takes short; it passes RoomObj * where the function takes void *.
-            ((void (*)(s32, void *, s32, RoomObj *))Sound_SetSEPosVolume_80087C0C)(0xB3, D_80142320_platformLoopSE, 0x1000, obj);
+            Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_platformLoopSE, 0x1000, obj);
         }
         break;
     }
@@ -2062,8 +2084,7 @@ s32 Mechanism_AmbientLoopsUpdate_801417DC(Actor801417DC *e) {
         } else if (D_800EC2A0_player.posZ < 0x600) {
             Sound_ScaleSEVolume_80087C7C(0xB0, slot, 0x800, 0x800);
         } else {
-            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-            ((s32 (*)(s32, s32, s32, s32))Sound_ScaleSEVolume_80087C7C)(0xB0, slot, 0xE00 - D_800EC2A0_player.posZ, 0x800);
+            Sound_ScaleSEVolume_80087C7C(0xB0, slot, 0xE00 - D_800EC2A0_player.posZ, 0x800);
         }
     } else if ((D_800EC2A0_player.posY < e->limitY) && (D_800EC2A0_player.posZ < 0xE00)) {
         e->loopSEB0 = Sound_PlayLooped_800879B8(1, 0xB0);
@@ -2077,8 +2098,7 @@ s32 Mechanism_AmbientLoopsUpdate_801417DC(Actor801417DC *e) {
         } else if (D_800EC2A0_player.posZ < 0x600) {
             Sound_ScaleSEVolume_80087C7C(0x7C, slot2, 0x800, 0x800);
         } else {
-            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-            ((s32 (*)(s32, s32, s32, s32))Sound_ScaleSEVolume_80087C7C)(0x7C, slot2, 0xE00 - D_800EC2A0_player.posZ, 0x800);
+            Sound_ScaleSEVolume_80087C7C(0x7C, slot2, 0xE00 - D_800EC2A0_player.posZ, 0x800);
         }
     } else if ((D_800EC2A0_player.posY >= -0xAFF) || (D_800EC2A0_player.posZ < 0xE00)) {
         e->loopSE7C = Sound_PlayLooped_800879B8(1, 0x7C);

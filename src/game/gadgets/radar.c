@@ -4,6 +4,10 @@
 // developers' original files, recovered from the link layout: nop padding closes the text on both
 // sides (1 word after RCCar_DrawRemote, 1 before StunClub_Update at 0x8009A8E0); no data of its own
 // (build/tu-map/main.tsv).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Model_EmitPrims_800180D8
+#define DECLARES_Model_SetFlatColour_80020A40
+#define DECLARES_Sound_SetSEPitch_80087D00
 #include "ctx.h"
 #include "pad.h"
 #include "tag24.h"
@@ -15,6 +19,16 @@
 #include "sound.h"
 #include "card.h"
 #include "matrix.h"
+
+// Declared as taking p as void * (the definition takes union ModelPrims): the shipped code in this file needs it.
+void Model_EmitPrims_800180D8(void *ot, void *p, void *verts);
+
+// Declared as taking uvOffset, clut and flags as s32 (the definition takes u16, u16 and u8): the shipped code in this
+// file needs it.
+void Model_SetFlatColour_80020A40(ModelHdr **mdl, s32 uvOffset, s32 clut, s32 flags, u32 colour);
+
+// Declared as taking pitch as s32 (the definition takes s16): the shipped code in this file needs it.
+s32 Sound_SetSEPitch_80087D00(s32 unused, s16 handle, s32 pitch);
 
 typedef struct {
     s32 a;
@@ -134,10 +148,8 @@ void Radar_UpdateGadget_80099E50(void) {
             }
 
             c = c | (((c >> 1) << 16) | ((c >> 1) << 8));
-            // Called through a cast where the bytes need it: it passes s32 where the function takes u16; it passes s32 where the function takes u16; it passes s32 where the function takes u8.
-            ((void (*)(ModelHdr **, s32, s32, s32, u32))Model_SetFlatColour_80020A40)((ModelHdr **)&D_800EC230_radarSignalModel, (D_800EC410_game.frame & 0x1F) << 8, 0, 6, c);
-            // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims.
-            ((void (*)(void *, void *, void *))Model_EmitPrims_800180D8)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.prims, D_800E7DC0_projVerts);
+            Model_SetFlatColour_80020A40((ModelHdr **)&D_800EC230_radarSignalModel, (D_800EC410_game.frame & 0x1F) << 8, 0, 6, c);
+            Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.prims, D_800E7DC0_projVerts);
             p = D_800EC410_game.prim;
 
             if (D_800EC410_game.frame % (0x28 - n) < 10) {
@@ -162,15 +174,12 @@ void Radar_UpdateGadget_80099E50(void) {
             if (D_800F51E0_gadgets.u.radar.voiceSignal == -1) {
                 D_800F51E0_gadgets.u.radar.voiceSignal = Sound_PlayLooped_800879B8(0, 0x26);
             } else {
-                // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                ((s32 (*)(s32, s16, s32))Sound_SetSEPitch_80087D00)(0x26, D_800F51E0_gadgets.u.radar.voiceSignal, n * 80 + 0x1000);
+                Sound_SetSEPitch_80087D00(0x26, D_800F51E0_gadgets.u.radar.voiceSignal, n * 80 + 0x1000);
                 Pad_Vibrate_8001418C(1, n * 4 + 0x28, 2);
             }
         } else {
-            // Called through a cast where the bytes need it: it passes s32 where the function takes u16; it passes s32 where the function takes u16; it passes s32 where the function takes u8.
-            ((void (*)(ModelHdr **, s32, s32, s32, u32))Model_SetFlatColour_80020A40)((ModelHdr **)&D_800EC230_radarSignalModel, ((D_800EC410_game.frame & 0x1F) << 8) | 0x20, 0, 6, 0x202020);
-            // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims.
-            ((void (*)(void *, void *, void *))Model_EmitPrims_800180D8)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.prims, D_800E7DC0_projVerts);
+            Model_SetFlatColour_80020A40((ModelHdr **)&D_800EC230_radarSignalModel, ((D_800EC410_game.frame & 0x1F) << 8) | 0x20, 0, 6, 0x202020);
+            Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.prims, D_800E7DC0_projVerts);
 
             if (D_800F51E0_gadgets.u.radar.voiceSignal != -1) {
                 Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.u.radar.voiceSignal);

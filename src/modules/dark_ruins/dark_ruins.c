@@ -5,6 +5,9 @@
 // so only 13 of its function starts could begin an object unseen (16-aligned, no padding before them); none of them
 // shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the
 // module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Obj_ApplyVelocity_80055510
+#define DECLARES_Sound_SetSEPosVolume_80087C0C
 #include "ctx.h"
 #include "zako.h"
 #include "zakoshots.h"
@@ -18,6 +21,14 @@
 #include "pad.h"
 #include "collision.h"
 #include "effect.h"
+
+// Declared as returning int and unprototyped (no argument conversions) (the definition returns void and takes Zako
+// *): the shipped code in this file needs it.
+int Obj_ApplyVelocity_80055510();
+
+// Declared as taking handle and range as s32 (the definition takes them as short): the shipped code in this file
+// needs it.
+int Sound_SetSEPosVolume_80087C0C(int unused, s32 handle, s32 range, void *position);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -352,7 +363,7 @@ void ZakoAI_Type1F_RandomSE_8013D6EC(s32 self) {
 }
 
 void ZakoAI_Type1F_Move_8013D738(s32 self) {
-    ((int (*)())Obj_ApplyVelocity_80055510)();
+    Obj_ApplyVelocity_80055510();
     ZakoAI_Type1F_RandomSE_8013D6EC(self);
 }
 
@@ -1501,8 +1512,7 @@ s32 Mechanism_FanUpdate_8013FC64(Mechanism *c) {
         }
 
         spd = c->unkE * c->unk6 / c->unk10;
-        // Called through a cast where the bytes need it: it passes s32 where the function takes short.
-        ((int (*)(int, s32, s32, void *))Sound_SetSEPosVolume_80087C0C)(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
+        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
         Effect_SpawnFrom_8006974C(0xC9, (Vec3s *)&pos, D_80141240_fanPuffEffect, 0);
         break;
     case 2:
@@ -1526,8 +1536,7 @@ s32 Mechanism_FanUpdate_8013FC64(Mechanism *c) {
         }
 
         spd = c->unkE * c->unk6 / c->unk10;
-        // Called through a cast where the bytes need it: it passes s32 where the function takes short.
-        ((int (*)(int, s32, s32, void *))Sound_SetSEPosVolume_80087C0C)(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
+        Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
         Effect_SpawnFrom_8006974C(0xC8, (Vec3s *)&pos, D_80141240_fanPuffEffect, 0);
         break;
     }

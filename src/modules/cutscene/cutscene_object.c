@@ -7,10 +7,24 @@
 // is one file as far as the layout shows. The file name is ours: no string in the module names a source file. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Mem_Smalloc_8008C17C
+#define DECLARES_Model_Bind_80015AE0
+#define DECLARES_RoomModel_Bind_80015C54
 #include "ctx.h"
 #include "cutscene.h"
 #include "mem.h"
 #include "roommodel.h"
+
+// Declared as unprototyped (no argument conversions) (the definition takes s32): the shipped code in this file needs
+// it.
+u8 *Mem_Smalloc_8008C17C();
+
+// Declared as taking no arguments (the definition takes 2): the shipped code in this file needs it.
+void Model_Bind_80015AE0(void);
+
+// Declared as taking 1 argument (the definition takes 2): the shipped code in this file needs it.
+void RoomModel_Bind_80015C54(RoomModel *rm);
 
 typedef struct {
     s16 unk0;
@@ -271,8 +285,7 @@ void Cutscene_ClearObjectFlags_80139E80(void) {
 void Cutscene_BindRoomModel_80139EC4(BindRoomModelObj *obj) {
     BindRoomModelSub *sub;
 
-    // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 2.
-    ((void (*)(RoomModel *))RoomModel_Bind_80015C54)((RoomModel *)obj);
+    RoomModel_Bind_80015C54((RoomModel *)obj);
     sub = obj->model;
     sub->colourCount = sub->roomColourCount;
     obj->srcColours = obj->colours;
@@ -281,8 +294,7 @@ void Cutscene_BindRoomModel_80139EC4(BindRoomModelObj *obj) {
 void Cutscene_BindModel_80139F08(Unk80139F08 *obj, s32 model) {
     s32 data;
 
-    // Called through a cast where the bytes need it: it passes no arguments to a function that takes 2.
-    ((void (*)(void))Model_Bind_80015AE0)();
+    Model_Bind_80015AE0();
     data = model + 0xC;
     obj->colours = data;
     obj->srcColours = data;
@@ -299,9 +311,8 @@ void Cutscene_CmdSetObjectFlags_80139F44(u16 *cmd, Unk80139F44 *args) {
 }
 
 void Cutscene_AllocObjectFlags_80139F8C(void) {
-    // Called through a cast where the bytes need it: unprototyped calls (no argument conversions).
     u8 **p = &D_8013C5E4_objectFlags;
-    *p = ((u8 * (*)())Mem_Smalloc_8008C17C)(); // size = Cutscene_BindObjects' object count, passed in a0 and never touched here
+    *p = Mem_Smalloc_8008C17C(); // size = Cutscene_BindObjects' object count, passed in a0 and never touched here
     Cutscene_ClearObjectFlags_80139E80();
 }
 

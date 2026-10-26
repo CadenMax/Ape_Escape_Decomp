@@ -1,6 +1,17 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_CharacterSelect_80107170
+#define DECLARES_Ski_CourseSelect_8010560C
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
+
+// Declared as returning s32 and taking chr and players as s32 (the definition returns s16 and takes s16 and u16): the
+// shipped code in this file needs it.
+s32 Ski_CharacterSelect_80107170(s32 chr, s32 players);
+
+// Declared as returning s32 and taking flags as s32 (the definition returns s16 and takes u16): the shipped code in
+// this file needs it.
+s32 Ski_CourseSelect_8010560C(s32 flags);
 
 extern u16 D_80140380_player1Char;
 extern u16 D_801403A0_player2Char;
@@ -107,8 +118,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
                 if (mode == 1) {
                     old = 8;
                     old = D_80140380_player1Char + (D_801403B6_sameCharMode << old);
-                    // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it passes s32 where the function takes u16; it reads the s16 return value as s32.
-                    t = ((s32 (*)(s32, s32))Ski_CharacterSelect_80107170)((s16)D_80140380_player1Char, 3);
+                    t = Ski_CharacterSelect_80107170((s16)D_80140380_player1Char, 3);
                     ret = t;
 
                     if (t >= 0) {
@@ -137,14 +147,12 @@ s16 Ski_RunMode_80121244(s16 mode) {
                     state = 0;
                     sel = (u32)~ret >> 31;
                 } else {
-                    // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it passes s32 where the function takes u16; it reads the s16 return value as s32.
-                    t = ((s32 (*)(s32, s32))Ski_CharacterSelect_80107170)((s16)D_80140380_player1Char, 5);
+                    t = Ski_CharacterSelect_80107170((s16)D_80140380_player1Char, 5);
                     if (t >= 0) {
                         D_80140380_player1Char = t;
                     }
 
-                    // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it passes s32 where the function takes u16; it reads the s16 return value as s32.
-                    t = ((s32 (*)(s32, s32))Ski_CharacterSelect_80107170)((s16)D_801403A0_player2Char, 10);
+                    t = Ski_CharacterSelect_80107170((s16)D_801403A0_player2Char, 10);
                     if (t >= 0) {
                         D_801403A0_player2Char = t;
                     }
@@ -159,8 +167,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
                 break;
             case 2:
                 t = D_8014043A_course;
-                // Called through a cast where the bytes need it: it passes s32 where the function takes u16; it reads the s16 return value as s32.
-                old = ((s32 (*)(s32))Ski_CourseSelect_8010560C)(mode == 1);
+                old = Ski_CourseSelect_8010560C(mode == 1);
                 ret = old;
                 VSync(0);
                 SetDispMask(0);

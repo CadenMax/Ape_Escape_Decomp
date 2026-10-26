@@ -23,16 +23,22 @@ typedef struct CdReadState {
     s32 readMode;           // 0x30 CdReadMode value; & 1 = data callback used
 } CdReadState;
 
+#ifndef DECLARES_CdMode_8010DE40
 extern u8 CdMode_8010DE40(void);
+#endif
 extern void *CdLastPos_8010DE60(void);
 extern s32 CdReady_8010DF94(s32 mode, u8 *result);
 extern s32 CdSyncCallback_8010DFB4(s32 cb);
 extern s32 CdReadyCallback_8010DFC8(s32 cb);
 extern s32 CdControl_8010DFDC(u8 com, u8 *param, u8 *result);
+#ifndef DECLARES_CdDataCallback_8010E3F8
 extern void CdDataCallback_8010E3F8(s32 cb);
+#endif
 extern s32 CdDataSync_8010E41C(s32 mode);
 extern s32 CdPosToInt_8010E540(CdlLOC *pos);
+#ifndef DECLARES_CD_vol_8010F470
 extern s32 CD_vol_8010F470(u8 *vol);
+#endif
 extern void CD_flush_8010F4F8(void);
 extern s32 CD_getsector_8010FA50(u32 madr, u32 size);
 extern s32 CD_getsector2_8010FB50(s32 addr, s32 size);

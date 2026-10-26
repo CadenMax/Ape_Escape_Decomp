@@ -7,6 +7,11 @@
 // module names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; TVTower_TankCamBoard_8013F000:
 // GCC 2.8.1 -O2 -G0 with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Collision_GetShape_800721D0
+#define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_Sound_ScaleSEVolume_80087C7C
+#define DECLARES_Zako_SpawnDeflectSparks_8005746C
 #include "ctx.h"
 #include "game.h"
 #include "roomobj.h"
@@ -25,6 +30,16 @@
 #include "collision.h"
 #include "debris.h"
 #include "matrix.h"
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+
+// Declared as taking unused, handle, num and den as s32 (the definition takes them as s16): the shipped code in this
+// file needs it.
+s32 Sound_ScaleSEVolume_80087C7C(s32 unused, s32 handle, s32 num, s32 den);
+
+// Declared as taking dx, dy and dz as s16 (the definition takes them as s32): the shipped code in this file needs it.
+void Zako_SpawnDeflectSparks_8005746C(Zako *z, s16 dx, s16 dy, s16 dz);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -150,6 +165,10 @@ typedef struct EntityInfo {
     char unk00[0x24];
     s16 unk24;
 } EntityInfo;
+
+// Declared as returning EntityInfo * and taking id as s32 (the definition returns CollisionShape * and takes s16):
+// the shipped code in this file needs it.
+EntityInfo *Collision_GetShape_800721D0(s32 id);
 
 typedef struct SubA {
     s16 unk0;
@@ -953,8 +972,7 @@ s32 Mechanism_SpinEaseUpdate_8013E3A4(Mechanism *g) {
             obj = &D_800EC410_game.roomObjs[g->roomObj + 1];
             obj->unk2A = g->unkA;
         } else {
-            // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it passes s32 where the function takes s16.
-            ((s32 (*)(s32, s32, s32, s32))Sound_ScaleSEVolume_80087C7C)(0xB4, g->unk12, 30 - g->unk6, 30);
+            Sound_ScaleSEVolume_80087C7C(0xB4, g->unk12, 30 - g->unk6, 30);
             obj = D_800EC410_game.roomObjs + g->roomObj;
             obj->unk2A = g->unk14 + (g->unkA - g->unk14) * g->unk6 / 30;
             obj = &D_800EC410_game.roomObjs[g->roomObj + 1];
@@ -1582,8 +1600,7 @@ void ZakoAI_Type42_FireShot_8013F630(Zako *o, s16 ox, s16 oy, s16 oz, s32 mode) 
 }
 
 s32 ZakoAI_Type42_ShotHitGround_8013FA7C(ZakoType42Shot *pos) {
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    return ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(pos->x, pos->y, pos->z) < pos->y;
+    return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
 }
 
 void ZakoAI_Type42_ShotTrail_8013FAC0(short *shot) {
@@ -1765,8 +1782,7 @@ void ZakoAI_Type42_DrawAnimPart_801400A4(Zako *z) {
 // Called through a cast where the bytes need it: calls that pass no arguments.
 s32 ZakoAI_Type42_CheckValidHit_8014018C(Zako *z) {
     if (((z->contact >> 0x1C) == 0xB) && (Player_WithinXZ_80057114(z->posX, z->posZ, 0x1200) != 0)) {
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the CollisionShape * return value as EntityInfo *.
-        if ((((EntityInfo *(*)(s32))Collision_GetShape_800721D0)((u16)z->contact & 0xFFF)->unk24 & 0xFF00) == 0x800) {
+        if ((Collision_GetShape_800721D0((u16)z->contact & 0xFFF)->unk24 & 0xFF00) == 0x800) {
             return 1;
         }
 
@@ -2074,8 +2090,7 @@ void ZakoAI_Type48_CheckHit_80140DAC(Zako *z) {
         }
 
         Obj_PlaySE_80055424(z, 0x67);
-        // Called through a cast where the bytes need it: it passes s16 where the function takes s32.
-        ((void (*)(Zako *, s16, s16, s16))Zako_SpawnDeflectSparks_8005746C)(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
+        Zako_SpawnDeflectSparks_8005746C(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
     }
 }
 
@@ -2454,8 +2469,7 @@ void ZakoAI_Type12_TurnStep_80141BB0(Zako *z) {
 }
 
 void ZakoAI_Type12_ReturnHome_80141C1C(Zako *z) {
-    // Called through a cast where the bytes need it: calls that read an s32 return value.
-    if (((int (*)(Zako *, s16, s16, s16, int))Zako_MoveToPoint_80055738)(z, z->homeX, z->homeY, z->homeZ, 0xA) == 0) {
+    if (Zako_MoveToPoint_80055738(z, z->homeX, z->homeY, z->homeZ, 0xA) == 0) {
         Obj_ApplyVelocity_80055510(z);
         return;
     }
@@ -2915,8 +2929,7 @@ void TVTower_TankRidden_801428E4(void) {
     }
 
     if ((D_800EC2A0_player.contact >> 28) == 0xB) {
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the CollisionShape * return value as EntityInfo *.
-        { s32 n = ((EntityInfo *(*)(s32))Collision_GetShape_800721D0)(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->unk24 & 0xF; tank->hp -= n; }
+        { s32 n = Collision_GetShape_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->unk24 & 0xF; tank->hp -= n; }
         Sound_PlaySE_800878D0(0x78);
     }
 
@@ -2954,8 +2967,7 @@ void TVTower_TankIdle_801431B0(s32 mode) {
     }
 
     D_800EC410_game.floorIgnoreObj = e->roomObjIdx;
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    tgt = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(e->posX, e->posY, e->posZ);
+    tgt = Ground_GetHeight_80043420(e->posX, e->posY, e->posZ);
     cur = e->posY;
     if (cur < tgt) {
         if ((tgt - cur) > 0x20) {
@@ -3266,8 +3278,7 @@ void TVTower_BoatIdle_80143F38(void) {
     HwStruct *hw;
 
     actor = D_800B4E84_vehicle;
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    ground = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(actor->posX, actor->posY, actor->posZ);
+    ground = Ground_GetHeight_80043420(actor->posX, actor->posY, actor->posZ);
 
     if (((Room_AreaAt_80079858(actor->posX, actor->posY, actor->posZ) & 0xFFFF) >> 12) == 1) {
         hw = (HwStruct *) 0x1F8003D4;

@@ -1,6 +1,12 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Boxing_CrossNormalize_8010A51C
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+
+// Declared as returning void and taking 3 arguments, argument 1 and argument 2 as VECTOR * (the definition returns
+// struct Vec and takes 2, struct Vec * and struct Vec *): the shipped code in this file needs it.
+void Boxing_CrossNormalize_8010A51C(VECTOR *, VECTOR *, VECTOR *);
 
 // The skeleton data (Boxer.skeleton): a bone count, then one 10-byte record per bone. Boxing_DrawBoxer_80101620
 // projects nverts vertices per bone; here ofs is the bone's offset from its parent (x and z negated).
@@ -166,8 +172,7 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
 
             VectorNormal(&c, &c);
             ApplyMatrixLV(cur, &c, &c);
-            // Called through a cast where the bytes need it: it passes 3 arguments to a function that takes 2.
-            ((void (*)(VECTOR *, VECTOR *, VECTOR *))Boxing_CrossNormalize_8010A51C)(&a, &c, &b);
+            Boxing_CrossNormalize_8010A51C(&a, &c, &b);
             dst->m[0][0] = c.vx;
             dst->m[1][0] = c.vy;
             dst->m[2][0] = c.vz;
@@ -207,15 +212,12 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
             ApplyMatrix(&m2, sp, &b);
 
             if (code & 0x100) {
-                // Called through a cast where the bytes need it: it passes 3 arguments to a function that takes 2.
-                ((void (*)(VECTOR *, VECTOR *, VECTOR *))Boxing_CrossNormalize_8010A51C)(&c, &b, &a);
+                Boxing_CrossNormalize_8010A51C(&c, &b, &a);
             } else {
-                // Called through a cast where the bytes need it: it passes 3 arguments to a function that takes 2.
-                ((void (*)(VECTOR *, VECTOR *, VECTOR *))Boxing_CrossNormalize_8010A51C)(&c, &a, &b);
+                Boxing_CrossNormalize_8010A51C(&c, &a, &b);
             }
 
-            // Called through a cast where the bytes need it: it passes 3 arguments to a function that takes 2.
-            ((void (*)(VECTOR *, VECTOR *, VECTOR *))Boxing_CrossNormalize_8010A51C)(&b, &c, &a);
+            Boxing_CrossNormalize_8010A51C(&b, &c, &a);
             len = Boxing_Length3_801109D0(a.vx, a.vy, a.vz) >> 1;
             q = k < len ? k : len;
             q = Boxing_TriangleLeg_80111C1C(k, q);
@@ -251,8 +253,7 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
                 dst[2].t[2] += (a.vz * len) >> 12;
             }
 
-            // Called through a cast where the bytes need it: it passes 3 arguments to a function that takes 2.
-            ((void (*)(VECTOR *, VECTOR *, VECTOR *))Boxing_CrossNormalize_8010A51C)(&b, &c, &d);
+            Boxing_CrossNormalize_8010A51C(&b, &c, &d);
             dst->m[0][0] = c.vx;
             dst->m[1][0] = c.vy;
             dst->m[2][0] = c.vz;
@@ -262,8 +263,7 @@ void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
             dst->m[0][2] = d.vx;
             dst->m[1][2] = d.vy;
             dst->m[2][2] = d.vz;
-            // Called through a cast where the bytes need it: it passes 3 arguments to a function that takes 2.
-            ((void (*)(VECTOR *, VECTOR *, VECTOR *))Boxing_CrossNormalize_8010A51C)(&b, &c, &a);
+            Boxing_CrossNormalize_8010A51C(&b, &c, &a);
             dst[2].m[0][0] = c.vx;
             dst[2].m[1][0] = c.vy;
             dst[2].m[2][0] = c.vz;

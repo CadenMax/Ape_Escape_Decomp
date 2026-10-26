@@ -1,6 +1,20 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_Fatal_8011F598
+#define DECLARES_Ski_PlayMenuBGM_8010A094
+#define DECLARES_Ski_ResetModelPrims_80117240
 #include "ctx.h"
 #include "libgpu.h"
 #include "ski.h"
+
+// Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
+void Ski_Fatal_8011F598(void);
+
+// Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
+void Ski_PlayMenuBGM_8010A094(s16);
+
+// Declared as unprototyped (no argument conversions) (the definition takes s16): the shipped code in this file needs
+// it.
+void Ski_ResetModelPrims_80117240();
 extern int abs(int);
 
 typedef struct {
@@ -148,8 +162,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         cur = 4;
     }
 
-    // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
-    ((void (*)(s16))Ski_PlayMenuBGM_8010A094)(chr);
+    Ski_PlayMenuBGM_8010A094(chr);
 
     if (D_801403FC_terrainPrimBufs != 0) {
         Ski_Free_8011F0D4((void *)D_801403FC_terrainPrimBufs);
@@ -159,8 +172,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
     for (i = (*D_8014037C_charSelectPack >> 2) - 2; i >= 0; i--) {
         p = (s32 *)((u8 *)D_8014037C_charSelectPack + D_8014037C_charSelectPack[i]);
         if (*p > 0x5480) {
-            // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
-            ((void (*)(void))Ski_Fatal_8011F598)();
+            Ski_Fatal_8011F598();
         }
 
         p = (s32 *)Ski_Decompress_8011E748((u8 *)p, 0);
@@ -350,8 +362,7 @@ s16 Ski_CharacterSelect_80107170(s16 chr, u16 players) {
         D_80144E40_modelViewTrans.t[1] = 0xB0;
         D_80142C08_viewMatrix.t[2] = 0x190;
         D_80144E40_modelViewTrans.t[2] = 0x640;
-        // Called through a cast where the bytes need it: an unprototyped call (no argument conversions).
-        ((void (*)())Ski_ResetModelPrims_80117240)();
+        Ski_ResetModelPrims_80117240();
         base = cur + idx;
         m = D_801384D8_charSelectOrder[(base + 4) % 5];
         D_8014039E_geomScreen[0] = 0x1A0;

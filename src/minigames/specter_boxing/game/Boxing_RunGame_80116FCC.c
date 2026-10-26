@@ -1,6 +1,15 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Boxing_RunDemo_80116B00
+#define DECLARES_Boxing_RunMatch_801158F8
 #include "ctx.h"
 #include "boxer.h"
 #include "mini2_inline.h"
+
+// Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
+s16 Boxing_RunDemo_80116B00(s16);
+
+// Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
+s16 Boxing_RunMatch_801158F8(s16);
 
 extern Boxer D_80146380_boxers[];
 extern s16 D_80135E20_loadedModel[2];
@@ -135,12 +144,10 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
 
     switch (arg & 0x3800) {
     default:
-        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
-        ret = ((s16 (*)(s16))Boxing_RunMatch_801158F8)(arg);
+        ret = Boxing_RunMatch_801158F8(arg);
         break;
     case 0x1000:
-        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
-        if (((s16 (*)(s16))Boxing_RunMatch_801158F8)(arg) != 0) {
+        if (Boxing_RunMatch_801158F8(arg) != 0) {
             ret = -1;
             break;
         }
@@ -175,8 +182,7 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
         break;
     case 0x2000:
     case 0x3000:
-        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
-        ret = ((s16 (*)(s16))Boxing_RunDemo_80116B00)(arg);
+        ret = Boxing_RunDemo_80116B00(arg);
         break;
     }
 

@@ -1,5 +1,10 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Boxing_Rand_80111D38
 #include "ctx.h"
 #include "boxing.h"
+
+// Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
+s32 Boxing_Rand_80111D38(void);
 
 extern s16 D_8012EDF8_strengthTable[];
 extern BoxingLadderSlot D_80147770_ladder[];
@@ -17,8 +22,7 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
     for (i = 0; i < 20; i++) {
         k = 0x100 - (D_8012EDF8_strengthTable[i] << 8) / 6;
         ids[i] = i;
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-        r = ((s32 (*)(void))Boxing_Rand_80111D38)();
+        r = Boxing_Rand_80111D38();
         r2 = Boxing_Rand_80111D38();
         keys[i] = k + (s16)((r & 0x3F) + (r2 & 0x3F) + 0x400) - 0x3F;
     }
@@ -46,8 +50,7 @@ void Boxing_BuildLadder_80117648(s16 playerId) {
     }
 
     for (i = 0; i < 5; i++) {
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-        r = ((s32 (*)(void))Boxing_Rand_80111D38)();
+        r = Boxing_Rand_80111D38();
         r2 = Boxing_Rand_80111D38();
         r &= 3;
         k = ((5 - i) * 5 + r + (r2 & 3) - 3) / 4;

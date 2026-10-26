@@ -72,7 +72,9 @@ typedef struct CollisionNode {
     struct CollisionNode *prev; // 0x10 previous active node
 } CollisionNode;
 
+#ifndef DECLARES_Collision_AllocShape_80072280
 extern CollisionShape *Collision_AllocShape_80072280(void);
+#endif
 extern s32 Collision_GetType_80072214(s32);
 
 // defined elsewhere; declared here for the prototypes below
@@ -86,12 +88,18 @@ struct ShapeSpan;
 // src/game/collision/collision.c
 extern s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *owner);
 extern s32 Collision_Remove_80072078(CollisionShape *shape);
+#ifndef DECLARES_Collision_GetShape_800721D0
 extern CollisionShape *Collision_GetShape_800721D0(s16 id);
+#endif
 extern s32 Collision_FreeShape_80072334(CollisionShape *shape);
 extern s32 Collision_DiagonalDistance_80077518(s32 flags, VECTOR *pos, SVECTOR *origin, VECTOR *foot);
 extern s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit);
+#ifndef DECLARES_Room_AreaAt_80079858
 extern s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z);
+#endif
+#ifndef DECLARES_Collision_ShapeFilter_80079A88
 extern s32 Collision_ShapeFilter_80079A88(s32 shape, s16 flagged);
+#endif
 
 // src/game/collision/ground.c
 extern struct GroundNode *Ground_FindNode_8004F708(s16 *p);
@@ -102,7 +110,11 @@ extern s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, struct GroundBox *box, V
 extern s32 Ground_LyingTubeHeight_800500F8(s16 shape, struct GroundBox *box, Vec3i *pos, s32 *height);
 
 // src/game/rooms/room_area.c
+#ifndef DECLARES_Ground_HeightAt_800433D0
 extern s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, struct GroundSlope *out);
+#endif
+#ifndef DECLARES_Ground_GetHeight_80043420
 extern s32 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+#endif
 
 #endif

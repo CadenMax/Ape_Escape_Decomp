@@ -9,7 +9,9 @@ extern void Mem_ZeroWords_80032728(int *arr, int count);
 // src/game/system/mem.c
 extern int Mem_GetBufBelowBumpPtrVar_8008C0E0(int size);
 extern void Mem_Sfree_8008C144(void *ptr);
+#ifndef DECLARES_Mem_Smalloc_8008C17C
 extern u8 *Mem_Smalloc_8008C17C(s32 size);
+#endif
 extern u8 *Mem_BumpAlloc_8008C298(s32 size);
 
 #endif // MEM_H

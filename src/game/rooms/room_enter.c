@@ -5,6 +5,9 @@
 // (1 word after Sony's LIBGTE patch code, 2 before Monkey_Rand at 0x80032E50), and its rodata and data both
 // end in padding to a 16-byte boundary (12 bytes after D_800A49C0_strRtModelOver, 8 after
 // D_800AE9F4_monColorByRoom; build/tu-map/main.tsv).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_Room_BuildFadeTextures_8005E81C
 #include "ctx.h"
 #include "roomgrid.h"
 #include "game.h"
@@ -18,6 +21,12 @@
 #include "roomobj.h"
 #include "hud.h"
 #include "collision.h"
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+
+// Declared as taking col as u32 (the definition takes struct RoomColour): the shipped code in this file needs it.
+void Room_BuildFadeTextures_8005E81C(RECT *rect, s32 idx, u32 col);
 
 // The model emitters' settings in the scratchpad (0x1F8003C0).
 typedef struct {
@@ -388,8 +397,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
         d = p->fadeR | (p->fadeG << 8);
         d |= p->fadeB << 16;
         d |= p->unk27 << 24;
-        // Called through a cast where the bytes need it: it passes u32 where the function takes struct RoomColour.
-        ((void (*)(RECT *, s32, u32))Room_BuildFadeTextures_8005E81C)((RECT *)&buf, 0, d);
+        Room_BuildFadeTextures_8005E81C((RECT *)&buf, 0, d);
     }
 
     RCCar_Remove_8009954C();
@@ -679,8 +687,7 @@ s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance) {
     D_800EC2A0_player.rootTrans[0] = x;
     D_800EC2A0_player.posZ = z;
     D_800EC2A0_player.rootTrans[2] = z;
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    temp = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(x, info.y, z);
+    temp = Ground_GetHeight_80043420(x, info.y, z);
     D_800EC2A0_player.posY = temp;
     D_800EC2A0_player.rootTrans[1] = temp;
     D_800EC2A0_player.groundY = temp;

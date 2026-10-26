@@ -8,6 +8,13 @@
 // source file. It builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole
 // file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; SpecterLand_RideUpdate_8013FE4C: GCC 2.8.1 -O2 -G0
 // with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Game_PlayerInControl_8005DCA8
+#define DECLARES_Mechanism_GetState_8005BB7C
+#define DECLARES_Save_ProgressByte_8009648C
+#define DECLARES_Sound_FindLoopHandle_80088358
+#define DECLARES_Zako_AddHitSphere_8005815C
+#define DECLARES_Zako_WalkToXZ_80055AC0
 #include "ctx.h"
 #include "zako.h"
 #include "player.h"
@@ -23,6 +30,27 @@
 #include "card.h"
 #include "sound.h"
 #include "cd.h"
+
+// Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
+s32 Game_PlayerInControl_8005DCA8(Game *);
+
+// Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
+s32 Mechanism_GetState_8005BB7C(s32 idx);
+
+// Declared as returning s32 (the definition returns u32): the shipped code in this file needs it.
+s32 Save_ProgressByte_8009648C(u32 idx);
+
+// Declared as returning s32 and taking sound as s32 (the definition returns s16 and takes s16): the shipped code in
+// this file needs it.
+s32 Sound_FindLoopHandle_80088358(s32 sound);
+
+// Declared as returning s32 and taking z, radius, pz, attack and collFlags as s32 (the definition returns struct
+// CollisionShape * and takes Zako *, s16, s16, s16 and s16): the shipped code in this file needs it.
+s32 Zako_AddHitSphere_8005815C(s32 z, s32 radius, s16 px, s16 py, s32 pz, s32 attack, s32 collFlags);
+
+// Declared as returning void and taking targetX, targetZ and step as s16 (the definition returns s32 and takes them
+// as s32): the shipped code in this file needs it.
+void Zako_WalkToXZ_80055AC0(Zako *z, s16 targetX, s16 targetZ, s16 step);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -417,10 +445,8 @@ void ZakoAI_Type35_Update_8013DC1C(Zako *self) {
         self->flags.w |= 8;
     }
 
-    // Called through a cast where the bytes need it: it reads the u32 return value as s32.
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-    if ((((s32 (*)(u32))Save_ProgressByte_8009648C)(5) >= 5) ||
-        ((((s32 (*)(s32))Mechanism_GetState_8005BB7C)(6) >= 5) && (D_800EC410_game.room == 0x4C))) {
+    if ((Save_ProgressByte_8009648C(5) >= 5) ||
+        ((Mechanism_GetState_8005BB7C(6) >= 5) && (D_800EC410_game.room == 0x4C))) {
         Zako_Kill_80051EB8(self, 0);
     } else {
         Zako_TurnToPlayer_8005698C(self);
@@ -545,8 +571,7 @@ void ZakoAI_Type6F_CirclePlayer_8013E05C(Zako *z) {
 
     rad = (dist + 0x200) % 4096;
     scale = ang + 0x12C;
-    // Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
-    ((void (*)(Zako *, s16, s16, s16))Zako_WalkToXZ_80055AC0)(z,
+    Zako_WalkToXZ_80055AC0(z,
                   D_800EC2A0_player.posX + ((rcos(rad) * scale) >> 12),
                   D_800EC2A0_player.posZ + ((rsin(rad) * scale) >> 12),
                   z->unkA8 >> 3);
@@ -870,8 +895,7 @@ void ZakoAI_Type18_AttackHit_8013ED00(Zako *z, s32 parent) {
             return;
         }
 
-        // Called through a cast where the bytes need it: it passes s32 where the function takes Zako *; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it reads the CollisionShape * return value as s32.
-        z->hit[0] = ((s32 (*)(s32, s32, s16, s16, s32, s32, s32))Zako_AddHitSphere_8005815C)(parent, 0x12C,
+        z->hit[0] = Zako_AddHitSphere_8005815C(parent, 0x12C,
             (z->posX + ((z->dir.vx * 25) >> 9)),
             (z->posY - 0xC8),
             (s16) (z->posZ + ((z->dir.vz * 25) >> 9)), 1, 0x203);
@@ -1257,8 +1281,7 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
         D_800E7940_rideCar.prevDist = 0;
         D_800E7940_rideCar.dist = 0;
     } else {
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the s16 return value as s32.
-        handle = ((s32 (*)(s32))Sound_FindLoopHandle_80088358)(0x50AD);
+        handle = Sound_FindLoopHandle_80088358(0x50AD);
         D_801434C0_rideLoopSE_50AD.handle = handle;
         if (handle >= 0) {
             D_801434C0_rideLoopSE_50AD.active = 1;
@@ -2010,8 +2033,7 @@ s32 Mechanism_RideObstacleUpdate_801415E0(Mechanism *self) {
 
     switch (self->state) {
     case 0:
-        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
-        if ((obj->unk32 == self->unk8) && (D_800E7948_rideCarOffY >= -0xFF) && (((s32 (*)(Game *))Game_PlayerInControl_8005DCA8)(&D_800EC410_game) != 0)) {
+        if ((obj->unk32 == self->unk8) && (D_800E7948_rideCarOffY >= -0xFF) && (Game_PlayerInControl_8005DCA8(&D_800EC410_game) != 0)) {
             Pad_Vibrate_8001418C(0, 1, 3);
             Camera_Shake_80048A20(1);
             Player_Damage_8005E720(1);

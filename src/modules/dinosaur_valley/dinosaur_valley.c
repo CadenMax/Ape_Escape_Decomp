@@ -7,6 +7,13 @@
 // is one file as far as the layout shows. The file name is ours: no string in the module names a source file. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_Zako_AddGrabHitSphere_80058344
+#define DECLARES_Zako_NextPathPoint_800584E8
+#define DECLARES_Zako_OrbitPoint_80056258
+#define DECLARES_Zako_ShakeCamera_800553EC
+#define DECLARES_Zako_SpawnType_80056BE4
 #include "ctx.h"
 #include "effect.h"
 #include "pad.h"
@@ -20,6 +27,27 @@
 #include "collision.h"
 #include "matrix.h"
 #include "roommodel.h"
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+
+// Declared as returning s32 (the definition returns void): the shipped code in this file needs it.
+s32 Zako_AddGrabHitSphere_80058344(s32 obj, Vec3s *point, s16 radius);
+
+// Declared as taking 3 arguments, argument 2 as s32 (the definition takes 2, s8): the shipped code in this file needs
+// it.
+void Zako_NextPathPoint_800584E8(Zako *, s32, s32);
+
+// Declared as taking cx, cz, radius and step as s32 (the definition takes them as s16): the shipped code in this file
+// needs it.
+void Zako_OrbitPoint_80056258(Zako *z, s32 cx, s32 cz, s32 radius, s32 step);
+
+// Declared as taking shake as s32 (the definition takes void *): the shipped code in this file needs it.
+void Zako_ShakeCamera_800553EC(Zako *z, s32 shake);
+
+// Declared as returning s32 and taking type and parent as s32 (the definition returns Zako * and takes them as s16):
+// the shipped code in this file needs it.
+s32 Zako_SpawnType_80056BE4(s32 type, s32 pos, s32 parent);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -126,8 +154,7 @@ void ZakoAI_Type04_AddHitSphereLowered_8013D208(Zako *z, s16 radius) {
     pos.vx = att->vx;
     pos.vy = att->vy + 0x64;
     pos.vz = att->vz;
-    // Called through a cast where the bytes need it: it reads an s32 return value.
-    z->hit[0] = ((s32 (*)(s32, Vec3s *, s16))Zako_AddGrabHitSphere_80058344)((s32)z, (Vec3s *)&pos, radius);
+    z->hit[0] = Zako_AddGrabHitSphere_80058344((s32)z, (Vec3s *)&pos, radius);
 }
 
 void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
@@ -215,8 +242,7 @@ void ZakoAI_Type04_StepSounds_8013D5A4(Zako *z) {
     s32 diff;
 
     if (z->anim < 2) {
-        // Called through a cast where the bytes need it: calls that pass 2 arguments.
-        ((void (*)(Zako *, s32))Zako_ShakeCamera_800553EC)(z, 0);
+        Zako_ShakeCamera_800553EC(z, 0);
         entry = (u16 *)(z->anim * 4 + (s32)z->animTable);
         diff = z->animFrame - entry[0];
         if (diff == 5) {
@@ -310,8 +336,7 @@ void ZakoAI_Type04_LookForSpike_8013D8AC(Zako *z) {
         frame = z->animTable[4].start;
         z->flags.w = (flags & ~0x40) | ((((flags >> 6) & 1) ^ 1) << 6);
         z->animFrame = frame;
-        // Called through a cast where the bytes need it: it passes 3 arguments to a function that takes 2; it passes s32 where the function takes s8.
-        ((void (*)(Zako *, s32, s32))Zako_NextPathPoint_800584E8)(z, 0, frame);
+        Zako_NextPathPoint_800584E8(z, 0, frame);
         ((void (*)(Zako *, s32))ZakoAI_Type04_FacePathPoint_8013D7B4)(z, 1);
     }
 }
@@ -592,8 +617,7 @@ void ZakoAI_Type01_AddBodyHitSphere_8013E214(Zako *z) {
 void ZakoAI_Type01_Orbit_8013E284(Zako *z) {
     s32 phase;
     phase = Zako_AnimPhaseWave_80056030(z, 5, 2, 6);
-    // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-    ((void (*)(Zako *, s32, s32, s32, s32))Zako_OrbitPoint_80056258)(z, z->homeX, z->homeZ, D_8014115C_type01OrbitRadius, phase);
+    Zako_OrbitPoint_80056258(z, z->homeX, z->homeZ, D_8014115C_type01OrbitRadius, phase);
 }
 
 void ZakoAI_Type01_CheckRiderCaught_8013E2D8(Zako *z) {
@@ -677,8 +701,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
         }
         break;
     case 3:
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-        ((void (*)(Zako *, s32, s32, s32, s32))Zako_OrbitPoint_80056258)(obj, obj->homeX, obj->homeZ, D_8014115C_type01OrbitRadius, 7);
+        Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C_type01OrbitRadius, 7);
         ZakoAI_Type01_AddBodyHitSphere_8013E214(obj);
 
         if (Obj_Countdown_800558AC(obj, -1) == 0 && obj->animFrame >= obj->animTable[obj->anim].end) {
@@ -693,8 +716,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
             obj->unkA8--;
         }
 
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-        ((void (*)(Zako *, s32, s32, s32, s32))Zako_OrbitPoint_80056258)(obj, obj->homeX, obj->homeZ, D_8014115C_type01OrbitRadius, obj->unkA8 >> 3);
+        Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C_type01OrbitRadius, obj->unkA8 >> 3);
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
             obj->state = 1;
@@ -986,8 +1008,7 @@ void ZakoAI_Type30_Update_8013EED0(Zako *e) {
 
         if (other->animFrame == 0) {
             if (Zako_SeesPlayer_800567D8(e, 0x5A, 0xB50, 0x600) != 0) {
-                // Called through a cast where the bytes need it: calls that pass a pointer as an integer (or the reverse); calls that read an s32 return value.
-                ZakoAI_Type4F_PlaceAtThrower_8013E934((Zako *)(((s32 (*)(s32, s32, s32))Zako_SpawnType_80056BE4)(0x4F, 0, e->slot)), e);
+                ZakoAI_Type4F_PlaceAtThrower_8013E934((Zako *)(Zako_SpawnType_80056BE4(0x4F, 0, e->slot)), e);
                 e->state = 2;
                 e->anim = 9;
                 e->animFrame = e->animTable[e->anim].start;
@@ -1064,8 +1085,7 @@ void ZakoAI_Type00_AddGrabHitSphere_8013F368(Zako *z) {
     Struct8013F300 pt;
 
     ZakoAI_Type00_GrabPoint_8013F300(z, (Vec3s *)&pt);
-    // Called through a cast where the bytes need it: it reads an s32 return value.
-    z->hit[0] = ((s32 (*)(s32, Vec3s *, s16))Zako_AddGrabHitSphere_80058344)((s32)z, (Vec3s *)&pt, 0xC8);
+    z->hit[0] = Zako_AddGrabHitSphere_80058344((s32)z, (Vec3s *)&pt, 0xC8);
 }
 
 s32 ZakoAI_Type00_IsSpikeInGrab_8013F3A4(Zako *z) {
@@ -1468,8 +1488,7 @@ void ZakoAI_Type28_FireShot_8014017C(Zako *z, s32 height, s16 reach) {
 }
 
 s32 ZakoAI_Type28_ShotHitGround_801402B4(ZakoType28Shot *shot) {
-    // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-    return ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(shot->x, shot->y, shot->z) < shot->y;
+    return Ground_GetHeight_80043420(shot->x, shot->y, shot->z) < shot->y;
 }
 
 void ZakoAI_Type28_ShotTrail_801402F8(ZakoType28Shot *shot) {

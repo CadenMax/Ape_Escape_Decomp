@@ -1,7 +1,12 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_Fatal_8011F598
 #include "ctx.h"
 #include "skiracer.h"
 #include "libgpu.h"
 #include "ski.h"
+
+// Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
+void Ski_Fatal_8011F598(void);
 extern int abs(int);
 
 typedef struct {
@@ -198,8 +203,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
     for (i = (*D_80140354_hubMenuPack >> 2) - 2; i >= 0; i--) {
         p = (s32 *)((u8 *)D_80140354_hubMenuPack + D_80140354_hubMenuPack[i]);
         if (*p > 0x5480) {
-            // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
-            ((void (*)(void))Ski_Fatal_8011F598)();
+            Ski_Fatal_8011F598();
         }
 
         p = (s32 *)Ski_Decompress_8011E748((u8 *)p, 0);

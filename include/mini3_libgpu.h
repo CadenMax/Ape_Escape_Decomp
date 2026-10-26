@@ -50,7 +50,9 @@ struct S_801084B4;
 extern DRAWENV *SetDefDrawEnv_80108400(DRAWENV *env, s32 x, s32 y, s32 w, s32 h);
 extern struct S_801084B4 *SetDefDispEnv_801084B4(struct S_801084B4 *env, s16 x, s16 y, s16 w, s32 h);
 extern void LibGpu_checkRECT_801088D4(char *s, RECT *r);
+#ifndef DECLARES_ClearImage_801089F0
 extern s32 ClearImage_801089F0(RECT *rect, u8 r, u8 g, u8 b);
+#endif
 extern void LoadImage_80108B18(RECT *rect, u32 *p);
 extern u32 *ClearOTag_80108C90(u32 *ot, s32 n);
 extern void DrawOTag_80108E60(s32 ot);

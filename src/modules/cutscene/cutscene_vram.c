@@ -7,6 +7,8 @@
 // layout shows. The file name is ours: no string in the module names a source file. One setting builds the whole
 // file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Model_EmitPrims_800180D8
 #include "ctx.h"
 #include "roomgrid.h"
 #include "cutscene.h"
@@ -14,6 +16,9 @@
 #include "game.h"
 #include "libgpu.h"
 #include "roommodel.h"
+
+// Declared as taking p as void * (the definition takes union ModelPrims): the shipped code in this file needs it.
+void Model_EmitPrims_800180D8(void *ot, void *p, void *verts);
 
 #define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
 
@@ -73,8 +78,7 @@ void Cutscene_DrawModel_8013BA20(void *ot, void *verts, BoundModel *obj, UnkBA20
     s->uvOffset = params->uvOffset;
     s->clutOffset = params->clutOffset;
     s->emitFlags = params->emitFlags;
-    // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims.
-    ((void (*)(void *, void *, void *))Model_EmitPrims_800180D8)(ot, p, verts);
+    Model_EmitPrims_800180D8(ot, p, verts);
 }
 
 void Cutscene_SaveRestoreVram_8013BAF0(s32 restore) {

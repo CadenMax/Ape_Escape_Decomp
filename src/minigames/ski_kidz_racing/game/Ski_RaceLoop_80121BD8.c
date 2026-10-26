@@ -1,8 +1,21 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_DrawPropText_8010147C
+#define DECLARES_Ski_ResetRecords_8012353C
+#define DECLARES_Ski_ShowBanner_8010A25C
 #include "ctx.h"
 #include "libgpu.h"
 #include "ski.h"
 #include "minigame_pad.h"
 #include "pad.h"
+
+// Declared as taking x, y and clut as s32 (the definition takes them as s16): the shipped code in this file needs it.
+void Ski_DrawPropText_8010147C(s32 x, s32 y, u8 *str, s32 clut);
+
+// Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
+void Ski_ResetRecords_8012353C(s32);
+
+// Declared as taking 2 arguments, time as s32 (the definition takes 3, s16): the shipped code in this file needs it.
+void Ski_ShowBanner_8010A25C(s32 msg, s32 time);
 
 extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
 extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
@@ -361,8 +374,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                         }
                         break;
                     case 0x300:
-                        // Called through a cast where the bytes need it: it passes 1 argument to a function that takes 0.
-                        ((void (*)(s32))Ski_ResetRecords_8012353C)(i);
+                        Ski_ResetRecords_8012353C(i);
                         menu = 0;
                         break;
                     case 0x400:
@@ -438,8 +450,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                         }
 
                         if (hl >= 0) {
-                            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                            ((void (*)(s32, s32, u8 *, s32))Ski_DrawPropText_8010147C)(0x80A0, func_80139C38[menu - 1][i] + 0x10, s, hl);
+                            Ski_DrawPropText_8010147C(0x80A0, func_80139C38[menu - 1][i] + 0x10, s, hl);
                         }
                     }
                 } else {
@@ -448,8 +459,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     y = 0x7E - cnt * 10;
 
                     for (i = 0; i < cnt; i++) {
-                        // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32, u8 *, s32))Ski_DrawPropText_8010147C)(0x80A0, y, str, 1);
+                        Ski_DrawPropText_8010147C(0x80A0, y, str, 1);
 
                         while (*str++ != 0) {
                         }
@@ -458,8 +468,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                     }
                 }
             } else if (D_801403E2_raceFrame & 0x10) {
-                // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                ((void (*)(s32, s32, u8 *, s32))Ski_DrawPropText_8010147C)(0x80A0, 0x6C, D_8013989C_pressStartStr, 1);
+                Ski_DrawPropText_8010147C(0x80A0, 0x6C, D_8013989C_pressStartStr, 1);
             }
             break;
         case 0x40:
@@ -526,26 +535,22 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
 
                 if ((D_801403F8_raceFlags & 0xC0) == 0x40) {
                     if (D_8014050A_countdown == 0x96) {
-                        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 3; it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32))Ski_ShowBanner_8010A25C)((s32)D_80140324_banner3, 0x8014);
+                        Ski_ShowBanner_8010A25C((s32)D_80140324_banner3, 0x8014);
                         Ski_PlaySE_8011F2E0(0xA);
                     }
 
                     if (D_8014050A_countdown == 0x64) {
-                        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 3; it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32))Ski_ShowBanner_8010A25C)((s32)D_80140328_banner2, 0x8014);
+                        Ski_ShowBanner_8010A25C((s32)D_80140328_banner2, 0x8014);
                         Ski_PlaySE_8011F2E0(0xA);
                     }
 
                     if (D_8014050A_countdown == 0x32) {
-                        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 3; it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32))Ski_ShowBanner_8010A25C)((s32)D_8014032C_banner1, 0x8014);
+                        Ski_ShowBanner_8010A25C((s32)D_8014032C_banner1, 0x8014);
                         Ski_PlaySE_8011F2E0(0xA);
                     }
 
                     if (D_8014050A_countdown == 0) {
-                        // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 3; it passes s32 where the function takes s16.
-                        ((void (*)(s32, s32))Ski_ShowBanner_8010A25C)((s32)D_80140330_bannerGo, 0x8014);
+                        Ski_ShowBanner_8010A25C((s32)D_80140330_bannerGo, 0x8014);
                         Ski_PlaySE_8011F2E0(0xB);
                     }
                 }
@@ -575,8 +580,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                 }
             }
 
-            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-            ((void (*)(s32, s32, u8 *, s32))Ski_DrawPropText_8010147C)(0x80A0, 0x68, D_801402A4_pauseStr, 2);
+            Ski_DrawPropText_8010147C(0x80A0, 0x68, D_801402A4_pauseStr, 2);
             base = 4;
 
             if (!(D_801403F8_raceFlags & 0x400)) {
@@ -586,8 +590,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             for (i = 0; i < 2; i++) {
                 hl = (i == cursor);
                 if (!hl || (frame & 8)) {
-                    // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-                    ((void (*)(s32, s32, u8 *, s32))Ski_DrawPropText_8010147C)(0x80A0, i * 20 + 0x7C, D_80139968_pauseMenuItems[base + i], hl);
+                    Ski_DrawPropText_8010147C(0x80A0, i * 20 + 0x7C, D_80139968_pauseMenuItems[base + i], hl);
                 }
             }
 

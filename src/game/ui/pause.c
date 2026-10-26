@@ -10,6 +10,9 @@
 // reason, and one 16-aligned function start inside it has no data on either side). The file name is ours,
 // from the Pause_ prefix; no string names it. One setting builds the whole file: GCC 2.8.1 -O2 -G0
 // -mhard-float (the loop-invariant hoisting pin) with GNU as (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Save_CurrentScore_80098168
+#define DECLARES_StageClock_GetFreeze_8005DD64
 #include "ctx.h"
 #include "pad.h"
 #include "player.h"
@@ -24,6 +27,12 @@
 #include "matrix.h"
 #include "mem.h"
 #include "card.h"
+
+// Declared as returning s32 (the definition returns void): the shipped code in this file needs it.
+s32 Save_CurrentScore_80098168(void);
+
+// Declared as returning s32 (the definition returns short): the shipped code in this file needs it.
+s32 StageClock_GetFreeze_8005DD64(void);
 
 //  OFX/OFY (control regs 24/25) written from general registers already shifted
 // by the caller -- local, gte_extra.h style
@@ -1139,8 +1148,7 @@ s32 Pause_Run_8007FAB0(void) {
             s32 k;
             Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410_game.stageClock);
             Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410_game.stageClock);
-            // Called through a cast where the bytes need it: it reads the short return value as s32.
-            k = ((s32 (*)(void))StageClock_GetFreeze_8005DD64)();
+            k = StageClock_GetFreeze_8005DD64();
             if (k != 0) {
                 Hud_DrawFreezeGauge_8005FFF4(k);
             }
@@ -2000,8 +2008,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
     Font_DrawString_8008231C(buf, 0x115 - len * 8, 0x84, 1);
     Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x130, 0xB0);
     Font_DrawString_8008231C(D_800B27A8_successRateLabel, 0x50, 0x50, 2);
-    // Called through a cast where the bytes need it: it reads an s32 return value.
-    t = ((s32 (*)(void))Save_CurrentScore_80098168)();
+    t = Save_CurrentScore_80098168();
     buf = (u8 *)0x1F800000;
     d = t % 10;
     t /= 10;

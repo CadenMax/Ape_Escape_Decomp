@@ -1,6 +1,11 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_GetTerrainHeight_80117324
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
+
+// Declared as taking px and pz as s32 (the definition takes them as s16): the shipped code in this file needs it.
+s32 Ski_GetTerrainHeight_80117324(s32 px, s32 pz);
 
 extern SkiCourseNode *D_801404A8_courseNodes __attribute__((section(".data")));
 extern s16 D_80140472_courseNodeCount __attribute__((section(".data")));
@@ -109,8 +114,7 @@ void Ski_InitRacers_80111CC4(void) {
             nx = n->next;
             p->x = (n->x + n->w / 2) << 10;
             p->z = (n->z + n->d / 2) << 10;
-            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-            p->y = ((s32 (*)(s32, s32))Ski_GetTerrainHeight_80117324)(p->x >> 10, p->z >> 10) >> 2;
+            p->y = Ski_GetTerrainHeight_80117324(p->x >> 10, p->z >> 10) >> 2;
             p->ySpring = p->y;
             p->heading = (0x800 - Ski_Atan2_8011DD7C((D_801404A8_courseNodes[nx].x + D_801404A8_courseNodes[nx].w / 2) - (D_801404A8_courseNodes[r].x + D_801404A8_courseNodes[r].w / 2), (D_801404A8_courseNodes[nx].z + D_801404A8_courseNodes[nx].d / 2) - (D_801404A8_courseNodes[r].z + D_801404A8_courseNodes[r].d / 2))) << 6;
             p->cpuNode = nx;

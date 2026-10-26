@@ -86,20 +86,36 @@ typedef struct PadPort {
 // defined elsewhere; declared here for the prototypes below
 struct Pad;
 
+#ifndef DECLARES_PadSetActAlign_80112174
 extern void PadSetActAlign_80112174(int port, int data);
+#endif
+#ifndef DECLARES_PadSetMainMode_801121AC
 extern void PadSetMainMode_801121AC(s32 socket, s32 offs, s32 lock);
+#endif
 extern void PadSetAct_801121F4(s32 port, s32 data, s32 len);
 extern void LibPad_padStartCom_80112570(void);
 extern s32 LibPad_padInitSioMode_80112680(PadPort *p);
+#ifndef DECLARES_LibPad_padSetAct_80112E44
 extern void LibPad_padSetAct_80112E44(PadPort *obj, u8 *data, u8 len);
+#endif
 extern s32 LibPad_padRecvAtLoadInfo_80112EE4(struct Pad *p);
+#ifndef DECLARES_LibPad_padGetActSize_80113030
 extern u8 *LibPad_padGetActSize_80113030(PadPort *p);
+#endif
 extern s32 LibPad_padSetActAlign_80113458(PadPort *p, u8 *data);
 extern void LibPad_padCmdParaMode_801136F0(PadPort *p, s8 mode);
+#ifndef DECLARES_LibPad_cmdPadInfo_80113710
 extern void LibPad_cmdPadInfo_80113710(PadPort *p);
+#endif
+#ifndef DECLARES_LibPad_cmdGetType_80113724
 extern void LibPad_cmdGetType_80113724(PadPort *p, s8 val);
+#endif
+#ifndef DECLARES_LibPad_cmdActInfo_80113744
 extern void LibPad_cmdActInfo_80113744(PadPort *port, s8 data);
+#endif
+#ifndef DECLARES_LibPad_cmdCombList_80113764
 extern void LibPad_cmdCombList_80113764(PadPort *port, s8 data);
+#endif
 extern void LibPad_clrInfo_80113EE4(PadPort *p);
 extern void LibPad_dirClrCmdNo_80114040(PadPort *p);
 extern s32 LibPad_getTxByte_80114050(PadPort *p);

@@ -11,6 +11,9 @@
 // CardMenu_CardThread_801382B4, CardMenu_DrawFileScreen_801388A4, CardMenu_DrawSlotCursor_80139588,
 // CardMenu_DrawBackground_80139A80: GCC 2.8.1 -O2 -G0 -mhard-float with gas; CardMenu_Main_80136AB8: GCC 2.8.1 -O2
 // -G0 -mhard-float with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Model_EmitPrims_800180D8
+#define DECLARES_Sound_GetBGMSeq_800864E0
 #include "ctx.h"
 #include "game.h"
 #include "tag24.h"
@@ -24,6 +27,13 @@
 #include "mem.h"
 #include "roommodel.h"
 #include "matrix.h"
+
+// Declared as taking p as void * and verts as MATRIX * (the definition takes union ModelPrims and void *): the
+// shipped code in this file needs it.
+void Model_EmitPrims_800180D8(void *ot, void *p, MATRIX *verts);
+
+// Declared as returning s32 (the definition returns short): the shipped code in this file needs it.
+s32 Sound_GetBGMSeq_800864E0(void);
 
 #define P ((POLY_FT4 *)D_800EC410_game.prim)
 
@@ -585,8 +595,7 @@ s32 CardMenu_Main_80136AB8(void) {
     Pad_Setup_80012CA0(0);
     D_800E55A0_padActionStickMode = 0;
 
-    // Called through a cast where the bytes need it: it reads the short return value as s32.
-    if (((s32 (*)(void))Sound_GetBGMSeq_800864E0)() < 0) {
+    if (Sound_GetBGMSeq_800864E0() < 0) {
         Load_StartList_80011194((LoadEntry *)D_8013AFA4_loadListBgm);
     } else {
         Load_StartList_80011194((LoadEntry *)D_8013AFAC_loadList);
@@ -2487,6 +2496,5 @@ void CardMenu_DrawModel_8013A81C(SVECTOR *pos, void *rot, DrawModelModel *model,
         gte_strgb(&dst[i]);
     }
 
-    // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims; it passes MATRIX * where the function takes void *.
-    ((void (*)(void *, void *, MATRIX *))Model_EmitPrims_800180D8)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
+    Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
 }

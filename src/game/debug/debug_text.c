@@ -11,6 +11,8 @@
 // but no padding or data proves a boundary there. The file name is ours, from the DebugText_ prefix; no
 // string names it. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant
 // hoisting pin) with MASPSX (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Game_ResetActors_80010B50
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -18,6 +20,10 @@
 #include "debug.h"
 #include "cd.h"
 #include "sound.h"
+
+// Declared as taking 2 arguments, argument 1 as u16 (the definition takes 1, s32): the shipped code in this file
+// needs it.
+s32 Game_ResetActors_80010B50(u16, u16);
 
 // The debug print state D_800DF898_debugText.
 typedef struct {
@@ -662,8 +668,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
             // do/while(0): keeps the gameMode store after the room store (sched1 barrier); needed for the byte match
             do { D_800EC410_game.gameMode = 0x24; } while (0);
             D_800EC410_game.demoIdx = v;
-            // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 1; it passes u16 where the function takes s32.
-            ((s32 (*)(u16, u16))Game_ResetActors_80010B50)(a, v); }
+            Game_ResetActors_80010B50(a, v); }
             Load_StartTable_80011104(1, D_800EC410_game.room);
 
             for (;;) {

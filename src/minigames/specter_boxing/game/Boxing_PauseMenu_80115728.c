@@ -1,6 +1,11 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Boxing_DrawMenu_801154EC
 #include "ctx.h"
 #include "libgpu.h"
 #include "boxing.h"
+
+// Declared as taking flags as s32 (the definition takes u16): the shipped code in this file needs it.
+void Boxing_DrawMenu_801154EC(s32 *m, s32 flags, RECT *r);
 
 extern s16 D_80135E4A_notPaused;
 extern s32 D_80135D8C_padPressed;
@@ -83,8 +88,7 @@ s32 Boxing_PauseMenu_80115728(void) {
     }
 
     Boxing_PrintText_80104BA4(D_8012F198_pauseText);
-    // Called through a cast where the bytes need it: it passes s32 where the function takes u16.
-    ((void (*)(s32 *, s32, RECT *))Boxing_DrawMenu_801154EC)((s32 *)tbl, D_80135E36_menuTimer, &r);
+    Boxing_DrawMenu_801154EC((s32 *)tbl, D_80135E36_menuTimer, &r);
     r.y = 0x58;
     r.h = 0x3E;
     Boxing_DrawFrame_80114F98(&r, D_80135D50_hudOt + 0xE, 0xF);

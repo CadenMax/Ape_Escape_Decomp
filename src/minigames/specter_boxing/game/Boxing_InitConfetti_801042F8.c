@@ -1,5 +1,10 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Boxing_Rand_80111D38
 #include "ctx.h"
 #include "boxing.h"
+
+// Declared as returning u16 (the definition returns s16): the shipped code in this file needs it.
+u16 Boxing_Rand_80111D38(void);
 
 extern BoxingConfetti D_80146100_confetti[];
 extern BoxingConfettiShape D_80147470_confettiShapes[];
@@ -19,8 +24,7 @@ void Boxing_InitConfetti_801042F8(void) {
 
     for (i = 0; i < 0x50; i++) {
         p->x = (Boxing_Rand_80111D38() & 0x3FF) - 0x200;
-        // Called through a cast where the bytes need it: it reads the s16 return value as u16.
-        p->y = ((u16 (*)(void))Boxing_Rand_80111D38)() | 0xFE00;
+        p->y = Boxing_Rand_80111D38() | 0xFE00;
         p->z = (Boxing_Rand_80111D38() & 0x3FF) - 0x200;
         p->spin = Boxing_Rand_80111D38() & 0xFF;
         p++;

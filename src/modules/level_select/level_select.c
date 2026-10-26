@@ -7,6 +7,8 @@
 // source file. It builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole
 // file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; LevelSelect_ClearScreen_80136000: GCC 2.8.1 -O2 -G0
 // with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Model_EmitPrims_800180D8
 #include "ctx.h"
 #include "inline_n.h"
 #include "tag24.h"
@@ -23,6 +25,10 @@
 #include "card.h"
 #include "hud.h"
 #include "debug.h"
+
+// Declared as taking p as void * and verts as MATRIX * (the definition takes union ModelPrims and void *): the
+// shipped code in this file needs it.
+void Model_EmitPrims_800180D8(void *ot, void *p, MATRIX *verts);
 
 #define addPrim24MM(ot, prim) ({ u32 *_o = (u32 *)(ot); u32 _t = getaddr24(_o); setaddr24m(_o, (u32)(prim) << 8); setaddr24m(prim, _t); })
 
@@ -813,8 +819,7 @@ void LevelSelect_DrawStageModel_8013759C(SVECTOR *pos, void *rot, Model *model, 
         gte_strgb(&dst[i]);
     }
 
-    // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims; it passes MATRIX * where the function takes void *.
-    ((void (*)(void *, void *, MATRIX *))Model_EmitPrims_800180D8)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
+    Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
 }
 
 // Draws a lit model at `pos` with rotation `rot`; shade scales its vertex
@@ -851,8 +856,7 @@ void LevelSelect_DrawModel_801376F0(SVECTOR *pos, void *rot, Model *model, s32 s
         gte_strgb(&dst[i]);
     }
 
-    // Called through a cast where the bytes need it: it passes void * where the function takes ModelPrims; it passes MATRIX * where the function takes void *.
-    ((void (*)(void *, void *, MATRIX *))Model_EmitPrims_800180D8)(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
+    Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, data, &D_800E7DC0_projVerts);
 }
 
 // Like LevelSelect_DrawModel_801376F0 but draws through a different main-EXE path

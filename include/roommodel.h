@@ -172,7 +172,9 @@ union ModelPrims;
 
 // src/game/graphics/anim.c
 extern void Anim_DecodeFrame_80014D90(SkinnedModel *anim);
+#ifndef DECLARES_Anim_SampleTable_80014E54
 extern void Anim_SampleTable_80014E54(struct AnimModel *anim);
+#endif
 extern void Anim_SampleEntry_80014F10(SkinnedModel *anim, struct MonkeyAnim *e);
 extern void Anim_BlendFrames_80014FC0(SkinnedModel *anim, s32 frameA, s32 frameB, s32 t);
 extern int *Anim_FramePtr_80015260(void **obj, int i);
@@ -180,13 +182,21 @@ extern void Anim_BlendFramePtrs_8001528C(SkinnedModel *anim, PackedXYZ *p1, Pack
 extern void Model_GetRootTrans_800154FC(SkinnedModel *mdl, Bytes8 *out);
 extern void Model_BuildBoneMats_80015524(SkinnedModel *mdl, s32 flags);
 extern void Model_PoseBones_800157A0(SkinnedModel *mdl, s32 flags);
+#ifndef DECLARES_Model_Bind_80015AE0
 extern void Model_Bind_80015AE0(SkinnedModel *o, u8 *p);
+#endif
 extern void Model_BindWide_80015B50(SkinnedModel *o, u8 *p);
 extern void Model_BindAuto_80015BC0(SkinnedModel *o, u8 *p);
+#ifndef DECLARES_RoomModel_Bind_80015C54
 extern void RoomModel_Bind_80015C54(RoomModel *rm, RoomModelHdr *hdr);
+#endif
+#ifndef DECLARES_RoomModel_BindFromTable_80015CE8
 extern void RoomModel_BindFromTable_80015CE8(RoomModel *rm, s32 idx);
+#endif
 extern void Model_BindRigid_80015D30(struct GadgetModel *out, struct RigidModelHdr *hdr);
+#ifndef DECLARES_Light_SetMode_80015D78
 extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
+#endif
 
 // src/game/graphics/model.c
 extern void RoomModel_Project_8001610C(RoomModel *model, MATRIX *m, s32 *out);
@@ -200,7 +210,9 @@ extern void Model_Draw_80017CF4(void *ot, void *verts, BoundModel *mdl);
 extern void Model_DrawWithClut_80017DB4(void *ot, void *verts, BoundModel *mdl, s32 clut);
 extern void Model_DrawFlags0_80017E7C(void *ot, MATRIX *verts, RoomModel *model);
 extern void RoomModel_Draw_80017F1C(void *ot, void *verts, RoomModel *m, s32 emitFlags);
+#ifndef DECLARES_Model_EmitPrims_800180D8
 extern void Model_EmitPrims_800180D8(void *ot, union ModelPrims p, void *verts);
+#endif
 extern void Model_DrawFlags7_8001A434(void *ot, void *verts, RoomModel *model);
 extern void Model_DrawWireframe_8001C938(u32 *ot, struct ProjVertS16 *v, BoundModel *m);
 extern void Model_DrawEnvMap_8001CE74(u32 *ot, struct ProjVertXY *v, BoundModel *m);
@@ -218,6 +230,8 @@ extern void Model_WobbleBelowWater_8001F454(struct ScreenVert *verts, s32 count,
 extern void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot);
 extern void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color);
 extern void Model_DrawScreen_800207D4(struct GadgetModel *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale);
+#ifndef DECLARES_Model_SetFlatColour_80020A40
 extern void Model_SetFlatColour_80020A40(ModelHdr **mdl, u16 uvOffset, u16 clut, u8 flags, u32 colour);
+#endif
 
 #endif

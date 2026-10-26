@@ -11,6 +11,8 @@
 // side to rule a hidden boundary in or out. The file name is ours, from the Hud_ prefix; no string names it.
 // One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with
 // GNU as (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_StageClock_GetFreeze_8005DD64
 #include "ctx.h"
 #include "hud.h"
 #include "game.h"
@@ -24,6 +26,9 @@
 #include "sound.h"
 #include "mem.h"
 #include "roommodel.h"
+
+// Declared as returning s32 (the definition returns short): the shipped code in this file needs it.
+s32 StageClock_GetFreeze_8005DD64(void);
 
 // The plain TILE, POLY_F4, SPRT and SPRT_8 primitives and the draw-mode primitive (DR_TPAGE) are libgpu.h's;
 // the packets below keep the game's own views (a draw-mode word in front, colours or coordinates as words).
@@ -284,8 +289,7 @@ void Hud_Draw_8005E120(void) {
         if (Stage_IsTimed_80097758() != 0) {
             Hud_DrawClockIcon_8005FCC4(0x90, 0x20, D_800EC410_game.stageClock);
             Hud_DrawTime_8005F9A8(0xA0, 0x20, D_800EC410_game.stageClock);
-            // Called through a cast where the bytes need it: it reads the short return value as s32.
-            r = ((s32 (*)(void))StageClock_GetFreeze_8005DD64)();
+            r = StageClock_GetFreeze_8005DD64();
             if (r != 0) {
                 Hud_DrawFreezeGauge_8005FFF4(r);
             }

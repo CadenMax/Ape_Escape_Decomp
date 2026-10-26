@@ -7,6 +7,8 @@
 // file name is ours, from the Pause_Options functions; no string names it. It builds in two parts: Str_Nth
 // only reproduces under GCC 2.7.2 -G8 with MASPSX, the rest under the 2.8.1 default
 // (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Sound_SetStereo_80087D3C
 #include "ctx.h"
 #include "tag24.h"
 #include "libgpu.h"
@@ -14,6 +16,9 @@
 #include "pad.h"
 #include "sound.h"
 #include "hud.h"
+
+// Declared as taking stereo as s32 (the definition takes s16): the shipped code in this file needs it.
+s32 Sound_SetStereo_80087D3C(s32 stereo);
 
 // A SPRT primitive.
 typedef struct {
@@ -164,8 +169,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     case 1:
         if (btn & 0xA0F0) {
             D_800EC410_game.stereo ^= 1;
-            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-            ((s32 (*)(s32))Sound_SetStereo_80087D3C)(D_800EC410_game.stereo);
+            Sound_SetStereo_80087D3C(D_800EC410_game.stereo);
             Sound_PlaySE_800878D0(3);
         }
         break;

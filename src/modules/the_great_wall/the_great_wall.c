@@ -7,6 +7,9 @@
 // in the module names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 and gas; Mechanism_ShuttleUpdate_8013EDD0: GCC 2.8.1
 // -O2 -G0 with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Collision_AllocShape_80072280
+#define DECLARES_Sound_PlaySE_800878D0
 #include "ctx.h"
 #include "camera.h"
 #include "collision.h"
@@ -19,6 +22,12 @@
 #include "effect.h"
 #include "sound.h"
 #include "pad.h"
+
+// Declared as taking 4 arguments (the definition takes none): the shipped code in this file needs it.
+CollisionShape *Collision_AllocShape_80072280(s32, s32, s32, s32);
+
+// Declared as taking 2 arguments (the definition takes 1): the shipped code in this file needs it.
+s32 Sound_PlaySE_800878D0(s32, RoomObj *);
 
 typedef struct SPad {
     u16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484 reads scratchpad +0)
@@ -1380,8 +1389,7 @@ s32 GreatWall_ExtendPairHit_8013FC68(s16 targetScale, Vec3s *pos, s32 side, s32 
                 ((zpos - half) - 0x40) < D_800EC2A0_player.posZ && D_800EC2A0_player.posZ < (zpos + half + 0x40)) {
                 rot.vx = rot.vy = 0;
                 rot.vz = side << 12;
-                // Called through a cast where the bytes need it: the call leaves four values in a0-a3.
-                shape = ((CollisionShape *(*)(s32, s32, s32, s32))Collision_AllocShape_80072280)(D_800EC2A0_player.posX, ypos, zpos, half);
+                shape = Collision_AllocShape_80072280(D_800EC2A0_player.posX, ypos, zpos, half);
                 if (shape != 0) {
                     shape->dir = rot;
                     shape->x = D_800EC2A0_player.posX;
@@ -1481,8 +1489,7 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Mechanism *self) {
         if (D_800EC410_game.playerMode == 0) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             self->state = 2;
-            // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 1.
-            ((s32 (*)(s32, RoomObj *))Sound_PlaySE_800878D0)(0x9C, obj);
+            Sound_PlaySE_800878D0(0x9C, obj);
             camId = self->unkE;
             if (camId > 0) {
                 EventCam_Start_8004D3BC(camId - 1);

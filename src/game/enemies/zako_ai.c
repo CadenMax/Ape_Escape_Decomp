@@ -15,12 +15,17 @@
 // that does not read it.) Inside the file, 8 aligned starts have no data on one side to test (0x800530F0,
 // 0x80053460, 0x80053570, 0x80053AE0, 0x800547A0, 0x80054810, 0x80054870, 0x80054D00); nothing marks a boundary
 // at any of them.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Zako_MoveToPoint_80055738
 #include "ctx.h"
 #include "zako.h"
 #include "player.h"
 #include "game.h"
 #include "collision.h"
 #include "roomobj.h"
+
+// Declared as taking x, y and zPos as s32 (the definition takes them as s16): the shipped code in this file needs it.
+s32 Zako_MoveToPoint_80055738(Zako *z, s32 x, s32 y, s32 zPos, s32 speed);
 
 extern s8 D_800E78AD_zakoValue3[];
 extern ZakoCtl D_800E7890_zakoCtl;
@@ -670,7 +675,7 @@ void ZakoAI_Type05_21_31_80053EB8(Zako *o) {
 
     switch (o->state) {
     case 1:
-        if (((s32 (*)(Zako *, s32, s32, s32, s32))Zako_MoveToPoint_80055738)(o, o->homeX, (s16)o->posY, o->homeZ, 8) != 0) {
+        if (Zako_MoveToPoint_80055738(o, o->homeX, (s16)o->posY, o->homeZ, 8) != 0) {
             o->state = 9;
             o->anim = 3;
             o->animFrame = o->animTable[o->anim].start;

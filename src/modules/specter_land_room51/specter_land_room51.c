@@ -7,6 +7,8 @@
 // module names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas;
 // Mechanism_ShockFenceUpdate_8013F370: GCC 2.8.1 -O2 -G0 with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ground_GetHeight_80043420
 #include "ctx.h"
 #include "inline_n.h"
 #include "game.h"
@@ -22,6 +24,9 @@
 #include "camera.h"
 #include "matrix.h"
 #include "roommodel.h"
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -469,8 +474,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             e->a.vx += e->vel[0];
             e->a.vy += e->vel[1];
             e->a.vz += e->vel[2];
-            // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-            r = ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(e->a.vx, e->a.vy, e->a.vz);
+            r = Ground_GetHeight_80043420(e->a.vx, e->a.vy, e->a.vz);
             // contact kind 6: this beam's own hit sphere touched a body
             if (e->elapsed >= 16 || e->a.vy > r || (e->shape != 0 && (e->shape->contact >> 28) == 6)) {
                 if (((e->a.vy - r) < 0 ? -(e->a.vy - r) : (e->a.vy - r)) < 0x100) {

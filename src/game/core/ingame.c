@@ -8,6 +8,8 @@
 // (build/tu-map/main.tsv). The file name is ours, from Game_InGame; no string names it. One setting builds
 // the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with MASPSX
 // (Gfx_ResetScreen needs MASPSX; tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Pause_GetState_8007F634
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -20,6 +22,9 @@
 #include "matrix.h"
 #include "hud.h"
 #include "debug.h"
+
+// Declared as returning s32 (the definition returns signed char): the shipped code in this file needs it.
+s32 Pause_GetState_8007F634(void);
 
 // A developer-menu window as DebugMenu_AddWindow_8007D338 takes it.
 typedef struct {
@@ -280,8 +285,7 @@ s32 Game_InGame_8005BF90(void) {
 
             DrawOTag(D_800EC410_game.ot + 0xFFF);
         } else {
-            // Called through a cast where the bytes need it: it reads the signed char return value as s32.
-            if (((s32 (*)(void))Pause_GetState_8007F634)() != 0) {
+            if (Pause_GetState_8007F634() != 0) {
                 *D_800EC410_game.ot |= 0xFFFFFF;
             }
 

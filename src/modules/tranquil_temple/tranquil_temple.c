@@ -6,6 +6,8 @@
 // shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the
 // module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned
 // for each of its functions (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Pad_Vibrate_8001418C
 #include "ctx.h"
 #include "effect.h"
 #include "zako.h"
@@ -19,6 +21,10 @@
 #include "matrix.h"
 #include "collision.h"
 #include "pad.h"
+
+// Declared as returning s32 and taking 4 arguments (the definition returns void and takes 3): the shipped code in
+// this file needs it.
+s32 Pad_Vibrate_8001418C(s32, s32, s32, Mechanism *);
 
 typedef struct {
     Bytes8 pos;                         // position (x, y, z, pad)
@@ -959,8 +965,7 @@ s32 Mechanism_BreakOnHitUpdate_8013F264(Mechanism *g) {
     if (g->state == 0 && obj->contact >= 0 && (obj->contact & 0x700) == 0x700) {
         obj->flags |= 0x8000;
         g->state = 1;
-        // Called through a cast where the bytes need it: it passes 4 arguments to a function that takes 3; it reads an s32 return value.
-        ((s32 (*)(s32, s32, s32, Mechanism *))Pad_Vibrate_8001418C)(0, 1, 3, g);
+        Pad_Vibrate_8001418C(0, 1, 3, g);
         idx = obj->model;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;

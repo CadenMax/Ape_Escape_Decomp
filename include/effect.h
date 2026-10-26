@@ -157,7 +157,9 @@ extern void Effect_UpdateDebris_800713D0(void);
 // src/game/effects/player_effect.c
 extern void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag);
 extern void Effect_StartLightColumn_8006B37C(Bytes8 *pos);
+#ifndef DECLARES_Effect_Hit_8006B42C
 extern void Effect_Hit_8006B42C(s32 pos);
+#endif
 extern void Player_UpdateEffects_8006B860(void);
 extern void Capture_StartEffects_8006C704(struct CapturePosArg *pos);
 extern void Capture_UpdateEffects_8006C734(void);

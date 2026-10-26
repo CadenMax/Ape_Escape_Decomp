@@ -5,6 +5,8 @@
 // here, so only 3 of its function starts could begin an object unseen (16-aligned, no padding before them); none of
 // them shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string in
 // the module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Zako_Wander_80055DE0
 #include "ctx.h"
 #include "camera.h"
 #include "player.h"
@@ -15,6 +17,10 @@
 #include "sound.h"
 #include "pad.h"
 #include "effect.h"
+
+// Declared as returning s16 and taking headingOffset as int (the definition returns int and takes s16): the shipped
+// code in this file needs it.
+s16 Zako_Wander_80055DE0(struct Actor *actor, s16 speed, int headingOffset);
 
 typedef struct Scratch {
     s16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484)
@@ -137,8 +143,7 @@ void ZakoAI_Type1D_Wander_8013D2E0(Zako *z) {
     s32 nx;
     s32 nz;
 
-    // Called through a cast where the bytes need it: it passes s16 where the function takes int; it reads the int return value as s16.
-    if (((s16 (*)(struct Actor *, s16, int))Zako_Wander_80055DE0)((struct Actor *)z, z->unkA8, 0x400) != 0) {
+    if (Zako_Wander_80055DE0((struct Actor *)z, z->unkA8, 0x400) != 0) {
         z->state = 2;
     }
 
@@ -407,7 +412,6 @@ void ZakoAI_Type0F_Update_8013DB38(Zako *obj) {
         }
         break;
     case 2:
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the s32 return value as s16.
         if (Zako_MoveAboveGround_80056400(obj, 0) == 0) {
             obj->state = 3;
             obj->anim = 2;

@@ -6,6 +6,9 @@
 // them); none of them shows anything either way, so it is one file as far as the layout shows. The file name is
 // ours: no string in the module names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0
 // -mhard-float with gas, pinned for each of its functions (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Room_AreaAt_80079858
+#define DECLARES_Zako_AddHitSphere_8005815C
 #include "ctx.h"
 #include "effect.h"
 #include "zako.h"
@@ -20,6 +23,13 @@
 #include "matrix.h"
 #include "roommodel.h"
 #include "collision.h"
+
+// Declared as returning u16 (the definition returns s32): the shipped code in this file needs it.
+u16 Room_AreaAt_80079858(s32 x, s32 y, s32 z);
+
+// Declared as returning s32 and taking radius, attack and collFlags as s32 (the definition returns struct
+// CollisionShape * and takes them as s16): the shipped code in this file needs it.
+s32 Zako_AddHitSphere_8005815C(Zako *z, s32 radius, s16 px, s16 py, s16 pz, s32 attack, s32 collFlags);
 
 typedef struct {
     s16 x;                              // 0x00 current position (DripsUpdate Puff.x)
@@ -264,8 +274,7 @@ void ZakoAI_Type0B_AddFrontHitSphere_8013D430(Zako *obj) {
         return;
     }
 
-    // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it passes s32 where the function takes s16; it passes s32 where the function takes s16; it reads the CollisionShape * return value as s32.
-    obj->hit[0] = ((s32 (*)(Zako *, s32, s16, s16, s16, s32, s32))Zako_AddHitSphere_8005815C)(obj, 0xC8,
+    obj->hit[0] = Zako_AddHitSphere_8005815C(obj, 0xC8,
                                obj->posX + ((obj->dir.vx * 175) >> 11),
                                obj->posY - 0xFA,
                                obj->posZ + ((obj->dir.vz * 175) >> 11),
@@ -381,8 +390,7 @@ void ZakoAI_Type28_FireShot_8013D858(Zako *z, s32 height, s16 dist) {
 }
 
 s32 ZakoAI_Type28_ShotHitGround_8013D990(SVECTOR *shot) {
-    // Called through a cast where the bytes need it: calls that read the return value as s32.
-    return ((s32 (*)(s32, s32, s32))Ground_GetHeight_80043420)(shot->vx, shot->vy, shot->vz) < shot->vy;
+    return Ground_GetHeight_80043420(shot->vx, shot->vy, shot->vz) < shot->vy;
 }
 
 void ZakoAI_Type28_ShotTrail_8013D9CC(ZakoType28Shot *shot) {
@@ -845,8 +853,7 @@ s32 Mechanism_RainUpdate_8013E950(void) {
     sp->cam.vx += sp->pos.vx >> 2;
     sp->cam.vy += sp->pos.vy >> 2;
     sp->cam.vz += sp->pos.vz >> 2;
-    // Called through a cast where the bytes need it: it reads the s32 return value as u16.
-    k = ((u16 (*)(s32, s32, s32))Room_AreaAt_80079858)(sp->cam.vx, sp->cam.vy + 0x1F4, sp->cam.vz) >> 12;
+    k = Room_AreaAt_80079858(sp->cam.vx, sp->cam.vy + 0x1F4, sp->cam.vz) >> 12;
     if ((D_800E69C8_camRadarView == 1 && k != 0) || (D_800EC310_playerStateFlags & 0xF0) == 0xC0 || ((D_800EC310_playerStateFlags & 0xF0) == 0x40 && k != 0)) {
         lim = -0x80D;
     } else {

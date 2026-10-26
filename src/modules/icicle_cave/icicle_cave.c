@@ -6,6 +6,8 @@
 // order ties 5 of them to the functions before it and the other 15 show nothing either way, so it is one file as
 // far as the layout shows. The file name is ours: no string in the module names a source file. One setting builds
 // the whole file: GCC 2.8.1 -O2 -G0 with gas.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ground_HeightAt_800433D0
 #include "ctx.h"
 #include "player.h"
 #include "zako.h"
@@ -23,6 +25,9 @@
 #include "effect.h"
 #include "matrix.h"
 #include "collision.h"
+
+// Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
+s32 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, struct GroundSlope *out);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -662,7 +667,6 @@ void ZakoAI_Type26_SpawnShot_8013E164(Zako *actor, s32 height, s16 dist) {
 }
 
 s32 ZakoAI_Type26_ShotInGround_8013E2A4(ZakoType26Shot *pos) {
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
 }
 
@@ -1796,8 +1800,7 @@ void IcicleCave_BoatRidden_80140AFC(void) {
     s32 t;
 
     a = D_800B4E84_vehicle;
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-    D_800EC2A0_player.groundY = ((s32 (*)(s32, s32, s32, struct GroundSlope *))Ground_HeightAt_800433D0)(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (struct GroundSlope *)&D_800EC2A0_player.slopeX);
+    D_800EC2A0_player.groundY = Ground_HeightAt_800433D0(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, (struct GroundSlope *)&D_800EC2A0_player.slopeX);
     pad = &D_800E5480_padStick;
     a->extra.oar.sticks = *pad;
     D_800EC2A0_player.prevArea = D_800EC2A0_player.area;
@@ -2039,7 +2042,6 @@ void IcicleCave_BoatIdle_8014163C(void) {
     s32 y;
 
     obj = D_800B4E84_vehicle;
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     lim = Ground_GetHeight_80043420(obj->posX, obj->posY, obj->posZ);
 
     if (((Room_AreaAt_80079858(obj->posX, obj->posY, obj->posZ) & 0xFFFF) >> 12) == 1) {

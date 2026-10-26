@@ -1,6 +1,11 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_Atan2_8011DD7C
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
+
+// Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
+s32 Ski_Atan2_8011DD7C(s32 x, s32 y);
 
 typedef struct Pose {
     s16 v[0x2C];
@@ -166,8 +171,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
 
         // loading D_8014046C_modelViewZ first gives the target's load order
         t = D_8014046C_modelViewZ;
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-        t = ((s32 (*)(s32, s32))Ski_Atan2_8011DD7C)(D_80140468_modelViewX, k - abs(t));
+        t = Ski_Atan2_8011DD7C(D_80140468_modelViewX, k - abs(t));
         if (t & 0x800) {
             t |= k;
         } else {

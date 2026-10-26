@@ -7,6 +7,8 @@
 // as far as the layout shows. The file name is ours: no string in the module names a source file. One setting
 // builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Text_NextGlyph_8008DE48
 #include "ctx.h"
 #include "cutscene.h"
 #include "tag24.h"
@@ -14,6 +16,10 @@
 #include "libgpu.h"
 #include "scanline.h"
 #include "hud.h"
+
+// Declared as returning s32 and taking s as s32 (the definition returns u8 * and takes u8 *): the shipped code in
+// this file needs it.
+s32 Text_NextGlyph_8008DE48(s32 s, u16 *out);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -226,8 +232,7 @@ void Cutscene_DrawString_8013ADB0(s32 str, s32 color) {
     u16 glyph;
 
     while (1) {
-        // Called through a cast where the bytes need it: it passes s32 where the function takes u8 *; it reads the u8 * return value as s32.
-        str = ((s32 (*)(s32, u16 *))Text_NextGlyph_8008DE48)(str, &glyph);
+        str = Text_NextGlyph_8008DE48(str, &glyph);
 
         if (glyph == 0) {
             break;

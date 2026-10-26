@@ -4,6 +4,13 @@
 // recovered from the link layout: nop padding closes the text on both sides (3 words after
 // Transition_SwapAndWipe, 3 before Target_Clear at 0x8007CDC0) and its rodata starts on a padded
 // 16-byte boundary at D_800A5FD0 (build/tu-map/main.tsv).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Camera_CallVehicleHook_8004B5B0
+#define DECLARES_Light_SetMode_80015D78
+#define DECLARES_Monkey_CaughtVariant_80032E78
+#define DECLARES_Pause_GetState_8007F634
+#define DECLARES_Slingshot_DrawLockOnRing_80085ED8
+#define DECLARES_Target_FindAlongDir_8007CE5C
 #include "ctx.h"
 #include "pad.h"
 #include "hud.h"
@@ -19,6 +26,25 @@
 #include "mem.h"
 #include "roommodel.h"
 #include "monkey.h"
+
+// Declared as taking 2 arguments (the definition takes 3): the shipped code in this file needs it.
+void Camera_CallVehicleHook_8004B5B0(int idx, int arg);
+
+// Declared as taking r, g and b as s32 (the definition takes them as s16): the shipped code in this file needs it.
+void Light_SetMode_80015D78(s32 mode, s32 r, s32 g, s32 b);
+
+// Declared as returning s32 (the definition returns u16): the shipped code in this file needs it.
+s32 Monkey_CaughtVariant_80032E78(void);
+
+// Declared as returning s32 (the definition returns signed char): the shipped code in this file needs it.
+s32 Pause_GetState_8007F634(void);
+
+// Declared as taking x and y as s32 (the definition takes them as s16): the shipped code in this file needs it.
+void Slingshot_DrawLockOnRing_80085ED8(s32 x, s32 y, s32 n);
+
+// Declared as returning Vec3s * and taking pos and ref as void * (the definition returns SVECTOR * and takes VECTOR *
+// and SVECTOR *): the shipped code in this file needs it.
+Vec3s *Target_FindAlongDir_8007CE5C(void *pos, void *ref, s32 limit);
 
 // The scratchpad as MagicPunch_Update uses it (0x1F800000).
 typedef struct PunchScratch {
@@ -305,8 +331,7 @@ void Slingshot_UpdateLockOn_8007A38C(void) {
             }
 
             RotTransPers((void *)D_800F5150_slingLockOns[i].target, &sxy, &depth, &depth);
-            // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-            ((void (*)(s32, s32, s32))Slingshot_DrawLockOnRing_80085ED8)(sxy & 0xFFFF, sxy >> 16, D_800F5150_slingLockOns[i].ring);
+            Slingshot_DrawLockOnRing_80085ED8(sxy & 0xFFFF, sxy >> 16, D_800F5150_slingLockOns[i].ring);
         }
     }
 }
@@ -595,8 +620,7 @@ void Slingshot_Fire_8007AAF8(void) {
         VectorNormalSS(&aimDir, &aimDir);
         PlayerShot_Fire_80085700(&D_800EC2BC_playerRootTrans, &aimDir, mode);
     } else {
-        // Called through a cast where the bytes need it: it passes void * where the function takes VECTOR *; it passes void * where the function takes SVECTOR *; it reads the SVECTOR * return value as Vec3s *.
-        target = ((Vec3s *(*)(void *, void *, s32))Target_FindAlongDir_8007CE5C)(&D_800EC2C4_playerPosX, &D_800EC2C4_playerPosX.dir, 0x190);
+        target = Target_FindAlongDir_8007CE5C(&D_800EC2C4_playerPosX, &D_800EC2C4_playerPosX.dir, 0x190);
         if (target != 0) {
             p = (Player *)((u8 *)&D_800EC2C4_playerPosX - offsetof(Player, posX));
             toTarget.x = target->x - p->posX;
@@ -719,8 +743,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
 
         Player_SwapStateForGadget_80067A7C();
 
-        // Called through a cast where the bytes need it: it reads the signed char return value as s32.
-        if (((s32 (*)(void))Pause_GetState_8007F634)() == 0) {
+        if (Pause_GetState_8007F634() == 0) {
             Player_GadgetSwitchGlow_8006CE40();
         }
 
@@ -940,8 +963,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c4->moveZ = 0;
 
             D_800EC410_game.playerMode = 1;
-            // Called through a cast where the bytes need it: it passes 2 arguments to a function that takes 3.
-            ((void (*)(int, int))Camera_CallVehicleHook_8004B5B0)(0, 0);
+            Camera_CallVehicleHook_8004B5B0(0, 0);
 
             if (D_800EC410_game.room != 0x52) {
                 Sound_PlaySE_800878D0(0xAC);
@@ -1259,8 +1281,7 @@ void Capture_Draw_8007BD98(void) {
         Anim_SampleEntry_80014F10((SkinnedModel *)&D_800F5170_captureModel, (MonkeyAnim *)&D_800B4E60_captureAnims[D_800F5170_captureModel.animId]);
         Model_BuildBoneMats_80015524((SkinnedModel *)&D_800F5170_captureModel, 1);
         Model_ProjectVerts_80016A80((SkinnedModel *)&D_800F5170_captureModel);
-        // Called through a cast where the bytes need it: it reads the u16 return value as s32.
-        t = ((s32 (*)(void))Monkey_CaughtVariant_80032E78)();
+        t = Monkey_CaughtVariant_80032E78();
         Model_DrawWithClut_80017DB4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)&D_800F5170_captureModel, t);
         mdl2 = &D_800F46F0_monkeyAttachModels[D_800AECD8_variantAttachModel[t >> 6]];
         Model_ProjectRigid_800161E0(mdl2, &D_800E9D20_boneMats[mdl2->model->bone], D_800E7DC0_projVerts);
@@ -1429,8 +1450,7 @@ void WaterNet_ShotUpdate_8007C72C(void) {
     }
 
     col <<= 4;
-    // Called through a cast where the bytes need it: it passes s32 where the function takes s16.
-    ((void (*)(s32, s32, s32, s32))Light_SetMode_80015D78)(2, col, col, col);
+    Light_SetMode_80015D78(2, col, col, col);
 
     if (timer < 0x10 || (timer & 1)) {
         Model_Draw_80017CF4(D_800EC418_gameOt, D_800E7DC0_projVerts, (BoundModel *)D_800EC1F0_waterNetShotModel);

@@ -1,7 +1,12 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_Fatal_8011F598
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
 #include "ski.h"
+
+// Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
+void Ski_Fatal_8011F598(void);
 
 extern u8 *D_801403FC_terrainPrimBufs;
 extern SkiSkyPanel D_80177F00_skyPanels[];
@@ -25,8 +30,7 @@ void Ski_InitSky_80119E10(s32 unused) {
     if (D_801403FC_terrainPrimBufs == 0) {
         D_801403FC_terrainPrimBufs = Ski_Alloc_8011F054(0xA900);
         if (D_801403FC_terrainPrimBufs == 0) {
-            // Called through a cast where the bytes need it: it passes no arguments to a function that takes 1.
-            ((void (*)(void))Ski_Fatal_8011F598)();
+            Ski_Fatal_8011F598();
         }
     }
 

@@ -7,6 +7,9 @@
 // module names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; ZakoAI_Type3E_Init_8013D9C4:
 // GCC 2.8.1 -O2 -G0 -fno-schedule-insns with gas.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Math_PointToLineXZ_800934D8
+#define DECLARES_Zako_AddGrabHitSphere_80058344
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -20,6 +23,9 @@
 #include "debris.h"
 #include "effect.h"
 #include "sound.h"
+
+// Declared as returning u32 (the definition returns s32): the shipped code in this file needs it.
+u32 Math_PointToLineXZ_800934D8(Vec2s *a, Vec2s *b, s16 ang, s32 *out);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -143,6 +149,9 @@ typedef struct Prim {
     u8 pad1A[0x1C - 0x1A];
     s16 unk1C;
 } Prim;
+
+// Declared as returning Prim * (the definition returns void): the shipped code in this file needs it.
+Prim *Zako_AddGrabHitSphere_80058344(s32 obj, Vec3s *point, s16 radius);
 
 typedef struct {
     short x, y, z;
@@ -691,8 +700,7 @@ void ZakoAI_Type6A_BeamGlow_8013E310(Zako *z, Sprite *sprite, s32 scale, s32 hit
 
     if (hitRadius != 0) {
         sprite->y += 0x80;
-        // Called through a cast where the bytes need it: it reads a Prim * return value.
-        z->hit[0] = (s32) ((Prim *(*)(s32, Vec3s *, s16))Zako_AddGrabHitSphere_80058344)((s32)z, (Vec3s *)sprite, hitRadius);
+        z->hit[0] = (s32) Zako_AddGrabHitSphere_80058344((s32)z, (Vec3s *)sprite, hitRadius);
         ((Prim *)z->hit[0])->unk18 = -z->dir.vx;
         ((Prim *)z->hit[0])->unk1C = -z->dir.vz;
         sprite->y -= 0x80;
@@ -1590,7 +1598,6 @@ void ZakoAI_Type10_ReturnToOrbit_80140320(Zako *self) {
 
     x = self->homeX + ((rcos(self->orbitAngle) * self->areaRadius) >> 12);
     z = self->homeZ + ((rsin(self->orbitAngle) * self->areaRadius) >> 12);
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Zako_MoveToPoint_80055738(self, x, self->posY, z, 0x14) != 0) {
         self->state = 1;
         Obj_Countdown_800558AC(self, 0x1E);
@@ -1613,7 +1620,6 @@ void ZakoAI_Type10_Charge_801403E4(Zako *z) {
         Zako_StepSpeedRamp_80056DE4(z, 0x53, 0x37, 0);
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Zako_MoveToPoint_80055738(z, z->unkBC, z->unkBE, z->unkC0, z->unkA8 >> 3) != 0) {
         ZakoAI_Type10_StartReturn_80140228(z);
     } else {
@@ -1860,8 +1866,7 @@ s32 Mechanism_SpinBarXUpdate_80140B84(Mechanism *bar) {
     for (i = 0; i < 2; i++) {
         ang = bar->unk6 + (i * 0x400);
         if (ang > 0x1000) ang -= 0x1000;
-        // Called through a cast where the bytes need it: it reads the s32 return value as u32.
-        if (((u32 (*)(Vec2s *, Vec2s *, s16, s32 *))Math_PointToLineXZ_800934D8)((Vec2s *)&barPos, (Vec2s *)&playerPos, -ang, (s32 *)&hit) > bar->unk10) continue;
+        if (Math_PointToLineXZ_800934D8((Vec2s *)&barPos, (Vec2s *)&playerPos, -ang, (s32 *)&hit) > bar->unk10) continue;
 
         if (hit.d >= bar->unkE) continue;
         rot.vx = D_800EC2A0_player.posX - D_800B4E24_roomModels[bar->unkC].posX;

@@ -7,6 +7,12 @@
 // file name is ours: no string in the module names a source file. It builds in 2 parts (docs/build.md), because no
 // single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas;
 // ZakoAI_Type6B_SetAnim_8013F1F4: GCC 2.8.1 -O2 -G0 with maspsx.
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_EnemyShot_Spawn_80059324
+#define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_RoomModel_BindFromTable_80015CE8
+#define DECLARES_Sound_GetStartedBGMSeq_800864F0
+#define DECLARES_Zako_SpawnDeflectSparks_8005746C
 #include "ctx.h"
 #include "inline_n.h"
 #include "game.h"
@@ -25,6 +31,21 @@
 #include "matrix.h"
 #include "camera.h"
 #include "card.h"
+
+// Declared as taking owner as Zako * (the definition takes void *): the shipped code in this file needs it.
+s32 EnemyShot_Spawn_80059324(SVECTOR *pos, Zako *owner, s32 type, s32 param);
+
+// Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
+s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+
+// Declared as taking rm as void * (the definition takes RoomModel *): the shipped code in this file needs it.
+void RoomModel_BindFromTable_80015CE8(void *rm, s32 idx);
+
+// Declared as returning s32 (the definition returns short): the shipped code in this file needs it.
+s32 Sound_GetStartedBGMSeq_800864F0(void);
+
+// Declared as taking dx, dy and dz as s16 (the definition takes them as s32): the shipped code in this file needs it.
+void Zako_SpawnDeflectSparks_8005746C(Zako *z, s16 dx, s16 dy, s16 dz);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -764,8 +785,7 @@ void ZakoAI_Type59_Update_8013E340(Zako *obj) {
         v.vx = obj->posX + s;
         v.vy = obj->posY;
         v.vz = obj->posZ + c;
-        // Called through a cast where the bytes need it: it reads the s32 return value as s16.
-        Shadow_Draw_8001F624((s32 *)&v, ((s16 (*)(s32, s32, s32))Ground_GetHeight_80043420)(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
+        Shadow_Draw_8001F624((s32 *)&v, Ground_GetHeight_80043420(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
     }
 }
 
@@ -1137,8 +1157,7 @@ void ZakoAI_Type6B_FireMissile_8013F390(Zako *obj, s32 k, s32 frame) {
         v.vz = (a[2] * w + b[2] * (16 - w)) / 16;
         t = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = t;
-        // Called through a cast where the bytes need it: calls that pass a pointer as an integer (or the reverse); calls that read an s32 return value.
-        ((s32 (*)(SVECTOR *, Zako *, s32, s32))EnemyShot_Spawn_80059324)(&v, obj, 6, (u16)((t >> 8) % 5));
+        EnemyShot_Spawn_80059324(&v, obj, 6, (u16)((t >> 8) % 5));
     }
 }
 
@@ -1703,8 +1722,7 @@ s32 ZakoAI_Type08_CheckHit_80140730(Zako *z) {
             return 1;
         }
 
-        // Called through a cast where the bytes need it: it passes s16 where the function takes s32.
-        ((void (*)(Zako *, s16, s16, s16))Zako_SpawnDeflectSparks_8005746C)(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
+        Zako_SpawnDeflectSparks_8005746C(z, (*(u16 *)&shape->x - z->posX), (z->posY - *(u16 *)&shape->y), (*(u16 *)&shape->z - z->posZ));
         Obj_PlaySE_80055424(z, 0x67);
         return 0;
     }
@@ -3151,8 +3169,7 @@ s32 Mechanism_SwapModelInit_80143600(Mechanism *self) {
     e = &D_800EC410_game.mechanisms[self->unk8];
     if (e->state == 1 || Save_ProgressByte_8009648C(0xD) == 5) {
         self->state = 2;
-        // Called through a cast where the bytes need it: calls that pass 2 arguments.
-        ((void (*)(void *, s32))RoomModel_BindFromTable_80015CE8)((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5), self->unkE);
+        RoomModel_BindFromTable_80015CE8((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5), self->unkE);
     } else {
         self->state = 0;
     }
@@ -3292,8 +3309,7 @@ s32 Mechanism_AmbientSEInit_80143A1C(AmbientSEInitActor *self) {
     }
 
     if (Save_ProgressByte_8009648C(0xD) == 5) {
-        // Called through a cast where the bytes need it: it reads the short return value as s32.
-        if (((s32 (*)(void))Sound_GetStartedBGMSeq_800864F0)() < 0) {
+        if (Sound_GetStartedBGMSeq_800864F0() < 0) {
             Sound_StartBGM_80087534();
         }
     } else {

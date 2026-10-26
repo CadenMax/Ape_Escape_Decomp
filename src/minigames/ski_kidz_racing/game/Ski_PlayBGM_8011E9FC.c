@@ -1,5 +1,16 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Snd_CloseSeq_80133714
+#define DECLARES_Snd_SetSeqVolume_80133C00
 #include "ctx.h"
 #include "ski.h"
+
+// Declared as returning s32 and taking seq as s32 (the definition returns s16 and takes s16): the shipped code in
+// this file needs it.
+s32 Snd_CloseSeq_80133714(s32 seq);
+
+// Declared as returning s32 and taking seq and vol as s32 (the definition returns s16 and takes them as s16): the
+// shipped code in this file needs it.
+s32 Snd_SetSeqVolume_80133C00(s32 seq, s32 vol);
 
 // The course data's head: byte offsets of its sections (cell grid, -, course header, BGM sequence).
 typedef struct CourseFile {
@@ -28,8 +39,7 @@ void Ski_PlayBGM_8011E9FC(s16 bgm) {
     if (D_80140372_bgmSeq >= 0) {
         Snd_StopOrPauseSeq_80134340(D_80140372_bgmSeq, 0);
 
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the s16 return value as s32.
-        while (((s32 (*)(s32))Snd_CloseSeq_80133714)(D_80140372_bgmSeq) < 0) {
+        while (Snd_CloseSeq_80133714(D_80140372_bgmSeq) < 0) {
             VSync(0);
         }
     }
@@ -53,8 +63,7 @@ void Ski_PlayBGM_8011E9FC(s16 bgm) {
 
         Snd_PlaySeq_801342A0(r);
 
-        // Called through a cast where the bytes need it: it passes s32 where the function takes s16; it reads the s16 return value as s32.
-        while (((s32 (*)(s32, s32))Snd_SetSeqVolume_80133C00)(D_80140372_bgmSeq, (s16)D_80140430_bgmVolume >> 7) < 0) {
+        while (Snd_SetSeqVolume_80133C00(D_80140372_bgmSeq, (s16)D_80140430_bgmVolume >> 7) < 0) {
             VSync(0);
         }
     } else {

@@ -1,5 +1,10 @@
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Ski_Rand_8011EF80
 #include "ctx.h"
 #include "ski.h"
+
+// Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
+s32 Ski_Rand_8011EF80(void);
 
 extern u16 D_8014040C_options;
 extern s16 D_8014043A_course;
@@ -40,8 +45,7 @@ void Ski_RollRivalTimes_80122FD0(void) {
         } else {
             p = &D_80179BB8_racerTimes[i];
             *p = D_80139AC0_rivalTimes[D_8014043A_course][tbl[i]];
-            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-            r = ((s32 (*)(void))Ski_Rand_8011EF80)();
+            r = Ski_Rand_8011EF80();
             r2 = Ski_Rand_8011EF80();
             r &= 0xFFF;
             r += r2 & 0xFFF;

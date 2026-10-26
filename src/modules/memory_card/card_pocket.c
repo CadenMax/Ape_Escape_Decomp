@@ -10,6 +10,8 @@
 // the disassembly until 2026-10-24 (docs/hidden-code.md). The file name is ours: no string in the module names a
 // source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its
 // functions (tools/compiler_assignments.json).
+// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+#define DECLARES_Card_Request_80010000
 #include "ctx.h"
 #include "game.h"
 #include "gadget.h"
@@ -19,6 +21,10 @@
 #include "libgpu.h"
 #include "ottag.h"
 #include "sound.h"
+
+// Declared as unprototyped (no argument conversions) (the definition takes s32 and s32): the shipped code in this
+// file needs it.
+s32 Card_Request_80010000();
 
 typedef struct {
     u8 pad[0x110];
@@ -517,7 +523,7 @@ s32 CardMenu_PocketStartCheck_8013D1BC(void) {
     D_800E3940_card.pktData = (void *)0x80158000;
     D_800E3940_card.status = 1;
     D_800E3940_card.retries = 0;
-    ((s32 (*)())Card_Request_80010000)(0xA, 0, &D_800E3940_card);
+    Card_Request_80010000(0xA, 0, &D_800E3940_card);
     return 0;
 }
 
