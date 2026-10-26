@@ -337,8 +337,8 @@ s16 Boxing_RunMatch_801158F8(void) {
 
         D_80135E18_frameFunc = (void (*)(void))Boxing_ScriptedSplitFrame_80114CA4;
     } else {
-        u16 *t2;
-        t2 = D_8012EEC0_roundClockText;
+        u16 *text;
+        text = D_8012EEC0_roundClockText;
         D_80135E32_championKOs++;
         i = 0;
         D_80135D1A_sceneTimer = 0;
@@ -349,10 +349,10 @@ s16 Boxing_RunMatch_801158F8(void) {
         }
 
         Boxing_FightFrame_8011493C();
-        t2[4] = D_80135E1E_round + '1';
-        t2[6] = D_80135E1C_clockSeconds / 10 + '0';
-        t2[7] = D_80135E1C_clockSeconds % 10 + '0';
-        Boxing_PrintText_80104BA4(t2);
+        text[4] = D_80135E1E_round + '1';
+        text[6] = D_80135E1C_clockSeconds / 10 + '0';
+        text[7] = D_80135E1C_clockSeconds % 10 + '0';
+        Boxing_PrintText_80104BA4(text);
 
         if (i > 0x28 && i < 0x64 && ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20)) {
             i = 0x64;

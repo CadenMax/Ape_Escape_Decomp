@@ -1026,8 +1026,8 @@ s32 Mechanism_ShockFenceInit_8013F360(Unk8013F360 *self) {
 s32 Mechanism_ShockFenceUpdate_8013F370(Mechanism *p) {
     RoomObj *sp;
     Box st;
-    SVECTOR v0;
-    SVECTOR v1;
+    SVECTOR boltFrom; // later the camera eye or player position the distance test uses
+    SVECTOR boltTo;
     s16 i;
 
     sp = &D_800EC410_game.roomObjs[p->roomObj];
@@ -1041,26 +1041,26 @@ s32 Mechanism_ShockFenceUpdate_8013F370(Mechanism *p) {
     Mechanism_ShockFenceHit_8013F6BC(p->unk8, &st, 0x80);
 
     for (i = 0; i < 6; i++) {
-        v0.vx = sp->x - p->unkA;
-        v0.vy = sp->y - ((p->unkC - 0x100) * i) / 6;
-        v0.vz = sp->z;
-        v1.vx = sp->x + p->unkA;
-        v1.vy = sp->y - ((p->unkC - 0x100) * i) / 6;
-        v1.vz = sp->z;
-        Effect_DrawBolt_8006F2D4(&v0, &v1, (u8)D_800EC410_game.frame * ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
-        Effect_DrawBolt_8006F2D4(&v0, &v1, (u8)D_800EC410_game.frame * ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
+        boltFrom.vx = sp->x - p->unkA;
+        boltFrom.vy = sp->y - ((p->unkC - 0x100) * i) / 6;
+        boltFrom.vz = sp->z;
+        boltTo.vx = sp->x + p->unkA;
+        boltTo.vy = sp->y - ((p->unkC - 0x100) * i) / 6;
+        boltTo.vz = sp->z;
+        Effect_DrawBolt_8006F2D4(&boltFrom, &boltTo, (u8)D_800EC410_game.frame * ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
+        Effect_DrawBolt_8006F2D4(&boltFrom, &boltTo, (u8)D_800EC410_game.frame * ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
     }
 
     if (D_800EC410_game.transitionReq.b == 0x18 || D_800E69C8_camRadarView == 1) {
-        v0 = D_800EC410_game.cameraEye;
+        boltFrom = D_800EC410_game.cameraEye;
     } else {
-        v0.vx = D_800EC2A0_player.posX;
-        v0.vy = D_800EC2A0_player.posY;
-        v0.vz = D_800EC2A0_player.posZ;
+        boltFrom.vx = D_800EC2A0_player.posX;
+        boltFrom.vy = D_800EC2A0_player.posY;
+        boltFrom.vz = D_800EC2A0_player.posZ;
     }
 
     st.y = sp->y - p->unkC / 2;
-    if (Vec_Length_80046638(v0.vx - st.x, v0.vy - st.y, v0.vz - st.z) < 0x1000) {
+    if (Vec_Length_80046638(boltFrom.vx - st.x, boltFrom.vy - st.y, boltFrom.vz - st.z) < 0x1000) {
         if (p->unk16 < 0) {
             p->unk16 = Sound_PlayLooped_800879B8(1, 0x66);
         } else {

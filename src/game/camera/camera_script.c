@@ -396,7 +396,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
     s32 n;
     s32 a;
     s32 r;
-    s16 v1, v2, v3, v4, v5, v6, v7, v8, v9;
+    s16 eyeY, dist, orbitDur, moveDur, hookDur, mode2Dur, mode3Dur, mode1Dur, mode8Dur;
     s32 n2;
     s32 k;
 
@@ -453,14 +453,14 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             pc = o->script;
             break;
         case 3:
-            v1 = *pc++;
+            eyeY = *pc++;
             D_800E6990_cameraCtl.useEyeY = 1;
-            D_800E6990_cameraCtl.eyeYOverride = v1;
+            D_800E6990_cameraCtl.eyeYOverride = eyeY;
             break;
         case 4:
-            v2 = *pc++;
+            dist = *pc++;
             D_800E6990_cameraCtl.useDist = 1;
-            D_800E6990_cameraCtl.distOverride = v2;
+            D_800E6990_cameraCtl.distOverride = dist;
             break;
         case 21:
             scr[0] += *pc++;
@@ -536,20 +536,20 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             Camera_Free_800472B0(o->slot);
             break;
         case 19:
-            v3 = *pc++;
+            orbitDur = *pc++;
             o->mode = 5;
-            o->duration = v3;
-            o->timer = v3;
+            o->duration = orbitDur;
+            o->timer = orbitDur;
             done = 1;
             o->orbitSpeed = (*pc++ << 12) / 360;
             o->vel.vx = *pc++;
             o->vel.vy = *pc++;
             break;
         case 18:
-            v4 = *pc;
+            moveDur = *pc;
             o->mode = 7;
-            o->duration = v4;
-            o->timer = v4;
+            o->duration = moveDur;
+            o->timer = moveDur;
             Camera_GetAimPoint_8004B914(o, o->aim, &p38);
             pc++;
             p38.vx -= o->eye.vx;
@@ -565,41 +565,41 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             o->vel.vz = p38.vz * a >> 12;
             break;
         case 23:
-            v5 = *pc++;
+            hookDur = *pc++;
             done = 1;
-            o->duration = v5;
-            o->timer = v5;
+            o->duration = hookDur;
+            o->timer = hookDur;
             o->motionHook = *pc;
             pc++;
             break;
         case 6:
             o->mode = 2;
-            v6 = *pc++;
+            mode2Dur = *pc++;
             done = 1;
-            o->duration = v6;
-            o->timer = v6;
+            o->duration = mode2Dur;
+            o->timer = mode2Dur;
             break;
         case 7:
         case 8:
-            v7 = *pc++;
+            mode3Dur = *pc++;
             done = 1;
             o->mode = 3;
-            o->duration = v7;
-            o->timer = v7;
+            o->duration = mode3Dur;
+            o->timer = mode3Dur;
             break;
         case 9:
-            v8 = *pc++;
+            mode1Dur = *pc++;
             o->mode = 1;
             done = 1;
-            o->duration = v8;
-            o->timer = v8;
+            o->duration = mode1Dur;
+            o->timer = mode1Dur;
             break;
         case 20:
         case 25:
-            v9 = *pc;
+            mode8Dur = *pc;
             o->mode = 8;
-            o->duration = v9;
-            o->timer = v9;
+            o->duration = mode8Dur;
+            o->timer = mode8Dur;
             pc++;
 
             if (op != 20) {

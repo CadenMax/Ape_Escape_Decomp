@@ -365,8 +365,8 @@ s32 Ski_Main_801200C0(void) {
     DrawSync(0);
     {
         s16 j, k;
-        s16 *t0 = D_80139BB4_textClutTints;
-        s16 *t1 = D_80139BB4_textClutTints + 15;
+        s16 *tintFrom = D_80139BB4_textClutTints;
+        s16 *tintTo = D_80139BB4_textClutTints + 15;
 
         for (j = 1; j < 6; j++) {
             for (k = 0; k < 16; k++) {
@@ -374,9 +374,9 @@ s32 Ski_Main_801200C0(void) {
                 if (c != 0) {
                     s32 g = c & 0x3E0, b = c & 0x7C00, r = c & 0x1F;
                     s16 l = ((r + (g >> 5) + (b >> 10)) << 5) / 94;
-                    s32 rr = (t0[0] * 31 + (t1[0] - t0[0]) * l + 0xFF) >> 8;
-                    s32 gg = (t0[1] * 31 + (t1[1] - t0[1]) * l + 0xFF) >> 8;
-                    s32 bb = (t0[2] * 31 + (t1[2] - t0[2]) * l + 0xFF) >> 8;
+                    s32 rr = (tintFrom[0] * 31 + (tintTo[0] - tintFrom[0]) * l + 0xFF) >> 8;
+                    s32 gg = (tintFrom[1] * 31 + (tintTo[1] - tintFrom[1]) * l + 0xFF) >> 8;
+                    s32 bb = (tintFrom[2] * 31 + (tintTo[2] - tintFrom[2]) * l + 0xFF) >> 8;
                     c = rr | ((c & ~0x7FFF) | (bb << 10) | (gg << 5));
                     if (c == 0) {
                         c = 0x8000;
@@ -389,8 +389,8 @@ s32 Ski_Main_801200C0(void) {
             w.rc0.x += 0x10;
             LoadImage(&w.rc0, w.pal1);
             DrawSync(0);
-            t0 += 3;
-            t1 += 3;
+            tintFrom += 3;
+            tintTo += 3;
         }
     }
 

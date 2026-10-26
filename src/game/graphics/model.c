@@ -2481,7 +2481,7 @@ PrimF3 *Model_EmitF3_80018EC0(u32 *ot, PrimF3 *p, ProjVert *v) {
     u32 a, b, c;
     s32 x0, x1; s16 x2;
     s32 mn, mx;
-    s32 t, t2;
+    s32 t, fogDepth;
     s32 i0, i1, i2;
     s32 my; s16 y2;
 
@@ -2587,16 +2587,16 @@ PrimF3 *Model_EmitF3_80018EC0(u32 *ot, PrimF3 *p, ProjVert *v) {
         w1 = x0 >= 0;
         if (w1) {
             if (x0 < 0x1001) {
-                t2 = x0;
+                fogDepth = x0;
             } else {
-                t2 = 0x1000;
+                fogDepth = 0x1000;
             }
         } else {
-            t2 = 0;
+            fogDepth = 0;
         }
 
-        s->otz = t2;
-        gte_lddp(t2);
+        s->otz = fogDepth;
+        gte_lddp(fogDepth);
         gte_dpcs();
 
         if (p->h.w0.b.code & 2) {
@@ -3464,7 +3464,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
     s32 i0, i1;
     s32 depth;
     u32 *o0, *o1, *o2;
-    u32 t, t0, t1, t3;
+    u32 t, gt4Uv3, ft4Uv3, ft3Uv2;
 
     prim.b = D_800EC414_gamePrim;
 
@@ -3635,9 +3635,9 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
                     prim.gt4w->uvc0 = p->unkC.w + (s->clutOffset << 16);
                     prim.gt4w->uvt1 = p->unk10.h[0] | (s->tpage << 16);
                     prim.gt4w->uv2 = p->unk14.h[0];
-                    t0 = p->unk14.h[1];
+                    gt4Uv3 = p->unk14.h[1];
                     prim.gt4w->len = 0xC;
-                    prim.gt4w->uv3 = t0;
+                    prim.gt4w->uv3 = gt4Uv3;
                     prim.gt4w->rc0.b.code = s->w0.b[3] | 0x10;
                     addp(ot + s->otz, prim.b);
                     prim.gt4w++;
@@ -3689,9 +3689,9 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
                     prim.ft4h->uvc0_ = p->unkC.w + (s->clutOffset << 16);
                     prim.ft4h->uvt1_ = p->unk10.h[0] | (s->tpage << 16);
                     prim.ft4h->uv2_ = p->unk14.h[0];
-                    t1 = p->unk14.h[1];
+                    ft4Uv3 = p->unk14.h[1];
                     prim.ft4h->len = 9;
-                    prim.ft4h->uv3_ = t1;
+                    prim.ft4h->uv3_ = ft4Uv3;
                     prim.ft4h->rc.b.code = s->w0.b[3];
                     o0 = ot;
                     if (!(s->emitFlags & 1)) o0 = ot + s->otz;
@@ -3824,9 +3824,9 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
             gte_stsxy_mm(14, &prim.ft3w->xy2);
             prim.ft3w->uvc0 = p->unkC.w + (s->clutOffset << 16);
             prim.ft3w->uvt1 = p->unk10.h[0] | (s->tpage << 16);
-            t3 = p->unk14.h[0];
+            ft3Uv2 = p->unk14.h[0];
             prim.ft3w->len = 7;
-            prim.ft3w->uv2 = t3;
+            prim.ft3w->uv2 = ft3Uv2;
             prim.ft3w->rgbc.c.code = s->w0.b[3] ^ 8;
             o1 = ot;
             if (!(s->emitFlags & 1)) o1 = ot + s->otz;

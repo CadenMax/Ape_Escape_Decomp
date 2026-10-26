@@ -36,15 +36,15 @@ void Ski_InitRacers_80111CC4(void) {
 
     last = 0;
     {
-        s32 t0;
-        t0 = D_801404A8_courseNodes[0].next;
-        i = t0;
+        s32 next;
+        next = D_801404A8_courseNodes[0].next;
+        i = next;
 
-        while (t0 != 0) {
+        while (next != 0) {
             s32 t = D_801404A8_courseNodes[i].next;
             last = i;
             i = t;
-            t0 = t;
+            next = t;
         }
     }
 

@@ -547,8 +547,8 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
     s32 val1;
     s32 old0;
     s32 old1;
-    s32 t0;
-    s32 t1;
+    s32 stick0;
+    s32 stick1;
 
     for (i = 0; i < 2; i++) {
         D_8013FC38_players.pl[i].recv = &D_800E5390_padBufs[i];
@@ -564,17 +564,17 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
     val0 = ~((p0->btn[0] << 8) | p0->btn[1]);
 
     if (p0->status != 0xFF) {
-        t0 = p0->lx - 0x80;
-        if (t0 >= 0x79) {
+        stick0 = p0->lx - 0x80;
+        if (stick0 >= 0x79) {
             val0 |= 0x2000;
-        } else if (t0 < -0x78) {
+        } else if (stick0 < -0x78) {
             val0 |= 0x8000;
         }
 
-        t0 = p0->ly - 0x80;
-        if (t0 >= 0x79) {
+        stick0 = p0->ly - 0x80;
+        if (stick0 >= 0x79) {
             val0 |= 0x4000;
-        } else if (t0 < -0x78) {
+        } else if (stick0 < -0x78) {
             val0 |= 0x1000;
         }
     }
@@ -587,17 +587,17 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
     val1 = ~((p1->btn[0] << 8) | p1->btn[1]);
 
     if (p1->status != 0xFF) {
-        t1 = p1->lx - 0x80;
-        if (t1 >= 0x79) {
+        stick1 = p1->lx - 0x80;
+        if (stick1 >= 0x79) {
             val1 |= 0x2000;
-        } else if (t1 < -0x78) {
+        } else if (stick1 < -0x78) {
             val1 |= 0x8000;
         }
 
-        t1 = p1->ly - 0x80;
-        if (t1 >= 0x79) {
+        stick1 = p1->ly - 0x80;
+        if (stick1 >= 0x79) {
             val1 |= 0x4000;
-        } else if (t1 < -0x78) {
+        } else if (stick1 < -0x78) {
             val1 |= 0x1000;
         }
     }
@@ -831,7 +831,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
     s32 pad;
     s32 col;
     SprtT *p;
-    u8 *s18;
+    u8 *vibText;
 
     sel = 0;
 
@@ -855,7 +855,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         p++;
         D_800EC410_game.prim = p;
         GalaxyMonkey_DrawBackground_80137974();
-        s18 = D_8013EB18_str1PVibration;
+        vibText = D_8013EB18_str1PVibration;
 
         if (pad & 0x4000) {
             sel++;
@@ -883,7 +883,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
                 col = 0x808080;
             }
 
-            GalaxyMonkey_DrawText_801383A8(0x66, 0x94, s18, col);
+            GalaxyMonkey_DrawText_801383A8(0x66, 0x94, vibText, col);
             GalaxyMonkey_DrawText_801383A8(0x10E, 0x94, D_8013FC38_players.pl[0].vibration ? D_8013EB28_strOn : D_8013EB2C_strOff, col);
             col = 0x202020;
 

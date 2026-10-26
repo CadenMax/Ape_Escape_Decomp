@@ -665,7 +665,7 @@ s32 RoomObjKind08_PathStep_80089E4C(RoomObj *obj, s16 id) {
     Vec3s d;
     SVECTOR r;
     u16 type;
-    s32 t0;
+    s32 objKind;
     PathNode *node;
     Player *c;
     RCCar *c2;
@@ -679,7 +679,7 @@ s32 RoomObjKind08_PathStep_80089E4C(RoomObj *obj, s16 id) {
     }
 
     node = &(D_800EC410_game.pathNodes)[obj->unk22];
-    t0 = *(u8 *)&obj->kind;
+    objKind = *(u8 *)&obj->kind;
     x = node->x;
     y = node->y;
     z = node->z;
@@ -688,7 +688,7 @@ s32 RoomObjKind08_PathStep_80089E4C(RoomObj *obj, s16 id) {
     d.z = z - obj->z;
     cid = id;
     RoomObj_MoveRiders_8008AB4C(obj, &d, cid);
-    type = t0;
+    type = objKind;
     if (type == 0xE) {
         obj->baseX += d.x;
         obj->baseY += d.y;

@@ -38,7 +38,7 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
     s16 j;
     SPRT *s;
     TILE *t;
-    TILE *t2;
+    TILE *tile;
     ColPair *c;
     s32 dr;
     s32 dg;
@@ -57,7 +57,7 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
     for (i = 0; i < 2; i++) {
         t = &D_8016F268_menuBgPanelTiles[i];
         SetTile(t);
-        t2 = &D_80141E10_menuBgEdgeTiles[i];
+        tile = &D_80141E10_menuBgEdgeTiles[i];
         t->x0 = 0xC;
         t->w = 0xB8;
         t->y0 = 0;
@@ -65,16 +65,16 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         t->r0 = 0;
         t->g0 = 0;
         t->b0 = 0x60;
-        SetTile(t2);
-        SetSemiTrans(t2, 1);
+        SetTile(tile);
+        SetSemiTrans(tile, 1);
         s = D_8015EE68_menuBgSprites[i];
-        t2->x0 = 0xC4;
-        t2->w = 6;
-        t2->g0 = 0x40;
-        t2->y0 = 0;
-        t2->h = 0x100;
-        t2->r0 = 0;
-        t2->b0 = 0x20;
+        tile->x0 = 0xC4;
+        tile->w = 6;
+        tile->g0 = 0x40;
+        tile->y0 = 0;
+        tile->h = 0x100;
+        tile->r0 = 0;
+        tile->b0 = 0x20;
 
         for (y = 0; y < 0x100; y += 0x20) {
             for (x = -0x34; x < 0x140; x += 0x40) {

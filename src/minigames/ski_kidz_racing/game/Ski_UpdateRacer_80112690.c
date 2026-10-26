@@ -118,10 +118,10 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     s16 lap;
     s16 mid;
     s16 th;
-    s16 v40;
-    s16 v48;
-    s32 s50;
-    s32 s54;
+    s16 push0;
+    s16 push1;
+    s32 lat0;
+    s32 lat1;
     s32 half;
     s32 ground;
     s32 fx;
@@ -306,12 +306,12 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             }
         } else {
             if (d >= -0x40) {
-                s32 t_2;
+                s32 negD;
 
                 m = 0x80 - d * 2;
-                t_2 = -d;
-                ang0 -= t_2 / 4;
-                ang1 += t_2 / 4;
+                negD = -d;
+                ang0 -= negD / 4;
+                ang1 += negD / 4;
             } else {
                 ang0 -= 0x10;
                 ang1 += 0x10;
@@ -335,20 +335,20 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         }
 
         {
-            s32 t_4 = (ang0 - o->angle0) / 4;
+            s32 step0 = (ang0 - o->angle0) / 4;
 
-            if (t_4 != 0) {
-                o->angle0 += t_4;
+            if (step0 != 0) {
+                o->angle0 += step0;
             } else {
                 o->angle0 = ang0;
             }
         }
 
         {
-            s32 t_5 = (ang1 - o->angle1) / 4;
+            s32 step1 = (ang1 - o->angle1) / 4;
 
-            if (t_5 != 0) {
-                o->angle1 += t_5;
+            if (step1 != 0) {
+                o->angle1 += step1;
             } else {
                 o->angle1 = ang1;
             }
@@ -377,20 +377,20 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         o->push1 = (o->push1 * f_3) >> 5;
     }
 
-    v40 = o->push0;
-    v48 = o->push1;
+    push0 = o->push0;
+    push1 = o->push1;
 
     if (o->pushBoost & 0x8000) {
-        v40 += v40 * (o->pushBoost & 0x7FFF) / 512;
-        v48 += v48 * (o->pushBoost & 0x7FFF) / 512;
+        push0 += push0 * (o->pushBoost & 0x7FFF) / 512;
+        push1 += push1 * (o->pushBoost & 0x7FFF) / 512;
 
         if (two) {
-            v40 += v40 >> 4;
-            v48 += v48 >> 4;
+            push0 += push0 >> 4;
+            push1 += push1 >> 4;
         }
     } else if (two) {
-        v40 += v40 >> 2;
-        v48 += v48 >> 2;
+        push0 += push0 >> 2;
+        push1 += push1 >> 2;
     }
 
     o->angleSmooth0 += (o->angle0 - o->angleSmooth0) >> 2;
@@ -474,13 +474,13 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         m = 0x38;
     }
 
-    if (v40 != 0) {
+    if (push0 != 0) {
         if (fwd >= 0x100) {
-            s32 t_6 = v40 * 0x1C;
+            s32 scaled0 = push0 * 0x1C;
 
-            a = t_6 * m / 512;
+            a = scaled0 * m / 512;
         } else {
-            a = v40 * ((0x5C - fwd / 4) * m) / 512;
+            a = push0 * ((0x5C - fwd / 4) * m) / 512;
         }
 
         if (fwd < a) {
@@ -502,13 +502,13 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         sn = SIN(th - ang1);
         cs = COS(th - ang1);
 
-        if (v48 != 0) {
+        if (push1 != 0) {
             if (fwd >= 0x100) {
-                s32 t_3 = v48 * 0x1C;
+                s32 scaled1 = push1 * 0x1C;
 
-            a = t_3 * m / 512;
+            a = scaled1 * m / 512;
             } else {
-                a = v48 * ((0x5C - fwd / 4) * m) / 512;
+                a = push1 * ((0x5C - fwd / 4) * m) / 512;
             }
 
             if (fwd < a) {
@@ -550,7 +550,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
 
         o->flags &= ~0x100;
 
-        if (v40 + v48 < 0x10) {
+        if (push0 + push1 < 0x10) {
             if (o->rumbleCounter & 0x8000) {
                 o->rumbleCounter = 0;
             }
@@ -577,13 +577,13 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         sn = SIN(th - ang0);
         cs = COS(th - ang0);
         fwd = (sn * vx_2 + cs * vz) / 1024;
-        s50 = (cs * vx_2 - sn * vz) / 1024;
+        lat0 = (cs * vx_2 - sn * vz) / 1024;
         q0x = sn * fwd / 1024;
         q0z = cs * fwd / 1024;
         sn = SIN(th - ang1);
         cs = COS(th - ang1);
         fwd = (sn * vx_2 + cs * vz) / 1024;
-        s54 = (cs * vx_2 - sn * vz) / 1024;
+        lat1 = (cs * vx_2 - sn * vz) / 1024;
         e1 = sn * fwd / 1024;
         e0 = cs * fwd / 1024;
         sn = q0x + e1;
@@ -632,8 +632,8 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                 o->velZ = o->velZ * lv / 256;
             }
         } else {
-            s54 = 0;
-            s50 = 0;
+            lat1 = 0;
+            lat0 = 0;
         }
     }
 
@@ -661,31 +661,31 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         }
     }
 
-    if (s50 >= 0) {
-        s50 -= 0x1000;
-        if (s50 < 0) {
-            s50 = 0;
+    if (lat0 >= 0) {
+        lat0 -= 0x1000;
+        if (lat0 < 0) {
+            lat0 = 0;
         }
     } else {
-        s50 += 0x1000;
-        if (s50 > 0) {
-            s50 = 0;
+        lat0 += 0x1000;
+        if (lat0 > 0) {
+            lat0 = 0;
         }
     }
 
-    if (s54 >= 0) {
-        s54 -= 0x1000;
-        if (s54 < 0) {
-            s54 = 0;
+    if (lat1 >= 0) {
+        lat1 -= 0x1000;
+        if (lat1 < 0) {
+            lat1 = 0;
         }
     } else {
-        s54 += 0x1000;
-        if (s54 > 0) {
-            s54 = 0;
+        lat1 += 0x1000;
+        if (lat1 > 0) {
+            lat1 = 0;
         }
     }
 
-    o->lateralVel += ((s50 + s54) >> 4) - (o->lateralVel >> 3);
+    o->lateralVel += ((lat0 + lat1) >> 4) - (o->lateralVel >> 3);
     if (o->lateralVel < -0x2000) {
         o->lateralVel = -0x2000;
     }
@@ -707,7 +707,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     }
 
     {
-        a = (s50 + s54) / 32;
+        a = (lat0 + lat1) / 32;
         if (a < 0) {
             a = -a;
         }
@@ -826,16 +826,16 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     }
 
     if ((D_801403F8_raceFlags & 0x40) && pad >= 0) {
-        s16 t_9;
+        s16 jolt;
 
         k1 = o->ySpringVel - oldv;
         if (k1 < 0) {
             k1 = -k1;
         }
 
-        t_9 = k1;
-        if (t_9 >= 0x20) {
-            rumble_large(o, pad, (t_9 - 0x10) >> 1);
+        jolt = k1;
+        if (jolt >= 0x20) {
+            rumble_large(o, pad, (jolt - 0x10) >> 1);
         }
     }
 
@@ -843,31 +843,31 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         s32 dv;
 
         if (o->flags & 1) {
-            s16 t_7;
+            s16 rel;
             s32 v;
 
-            t_7 = (o->heading >> 8) - ang0;
-            k = (SIN(t_7) >> 4) + 0x80;
+            rel = (o->heading >> 8) - ang0;
+            k = (SIN(rel) >> 4) + 0x80;
             q_1 = h00 * 0x100 + (h01 - h00) * k;
-            v = (COS(t_7) >> 4) + 0x80;
+            v = (COS(rel) >> 4) + 0x80;
             r1 = h10 * 0x100 + (h11 - h10) * k;
             o->groundSlope0 += (s16)((h00 + h01 + h10 + h11) * 4 - (((q_1 << 8) + (r1 - q_1) * v) >> 12)) - o->groundSlope0 >> 3;
-            t_7 = (o->heading >> 8) - ang1;
-            k = (SIN(t_7) >> 4) + 0x80;
+            rel = (o->heading >> 8) - ang1;
+            k = (SIN(rel) >> 4) + 0x80;
             q_1 = h00 * 0x100 + (h01 - h00) * k;
-            v = (COS(t_7) >> 4) + 0x80;
+            v = (COS(rel) >> 4) + 0x80;
             r1 = h10 * 0x100 + (h11 - h10) * k;
             o->groundSlope1 += (s16)((h00 + h01 + h10 + h11) * 4 - (((q_1 << 8) + (r1 - q_1) * v) >> 12)) - o->groundSlope1 >> 3;
-            t_7 = (o->heading >> 8) + 0x100;
-            k = (SIN(t_7) >> 4) + 0x80;
+            rel = (o->heading >> 8) + 0x100;
+            k = (SIN(rel) >> 4) + 0x80;
             q_1 = h00 * 0x100 + (h01 - h00) * k;
-            v = (COS(t_7) >> 4) + 0x80;
+            v = (COS(rel) >> 4) + 0x80;
             r1 = h10 * 0x100 + (h11 - h10) * k;
             o->groundSlopeAcross += (s16)((h00 + h01 + h10 + h11) * 4 - (((q_1 << 8) + (r1 - q_1) * v) >> 12)) - o->groundSlopeAcross >> 3;
-            t_7 = o->heading >> 8;
-            k = (SIN(t_7) >> 4) + 0x80;
+            rel = o->heading >> 8;
+            k = (SIN(rel) >> 4) + 0x80;
             q_1 = h00 * 0x100 + (h01 - h00) * k;
-            v = (COS(t_7) >> 4) + 0x80;
+            v = (COS(rel) >> 4) + 0x80;
             r1 = h10 * 0x100 + (h11 - h10) * k;
             dv = Ski_Dist2D_8011EDE0((s16)((h00 + h01 + h10 + h11) * 4 - (((q_1 << 8) + (r1 - q_1) * v) >> 12)) >> 1, 0x100);
         } else {
@@ -970,15 +970,15 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     r->angleSmooth0 = ang0;
     r->angleSmooth1 = ang1;
     r->angleAvg = (o->angle0 + o->angle1) / 2;
-    r->push0 = v40;
-    r->push1 = v48;
+    r->push0 = push0;
+    r->push1 = push1;
     r->flags = o->flags;
     r->groundSlope0 = o->groundSlope0;
     r->groundSlope1 = o->groundSlope1;
     r->groundSlopeAcross = o->groundSlopeAcross;
     r->lateralVel = o->lateralVel;
-    r->unk2C = s50;
-    r->unk2E = s54;
+    r->unk2C = lat0;
+    r->unk2E = lat1;
     {
         if (o->pushBoost < 0) {
             m = ((o->pushBoost & 0x7FFF) / 2) - o->pushBoostPulse + 0x80;
@@ -1353,7 +1353,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                     s16 f_1;
 
                     s->mixDist = n_3;
-                    f_1 = (abs(s50) + abs(s54) - 0x3000) >> 5;
+                    f_1 = (abs(lat0) + abs(lat1) - 0x3000) >> 5;
                     if (f_1 >= 0x101) {
                         f_1 = 0x100;
                     }
@@ -1376,8 +1376,8 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                     }
 
                     s->voice0Pitch = 0x3E00 - (f_1 << 5);
-                    s->voice1VolL = (ka * (s16)(v40 + v48)) >> 7;
-                    s->voice1VolR = (m2 * (s16)(v40 + v48)) >> 7;
+                    s->voice1VolL = (ka * (s16)(push0 + push1)) >> 7;
+                    s->voice1VolR = (m2 * (s16)(push0 + push1)) >> 7;
                     f_1 = 0;
 
                     if (o->pushBoost < 0) {

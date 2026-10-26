@@ -294,7 +294,7 @@ void Pad_Update_80013254(s32 mode) {
     s32 fa;
     s32 fb;
     s32 r2;
-    s32 t2;
+    s32 pressed2;
     s32 prev8;
     s32 n8;
     s32 k8;
@@ -371,7 +371,7 @@ void Pad_Update_80013254(s32 mode) {
         D_800E53E0_pad.repeat = t;
     }
 
-    if ((t2 = D_800E53E0_pad.held2 & D_800E53E0_pad.changed2) == 0) {
+    if ((pressed2 = D_800E53E0_pad.held2 & D_800E53E0_pad.changed2) == 0) {
         if (D_800E53E0_pad.repeatTimer2 > 16) {
             D_800E53E0_pad.repeat2 = D_800E53E0_pad.held2 & 0xF000;
             D_800E53E0_pad.repeatTimer2 -= 4;
@@ -381,7 +381,7 @@ void Pad_Update_80013254(s32 mode) {
         }
     } else {
         D_800E53E0_pad.repeatTimer2 = 0;
-        D_800E53E0_pad.repeat2 = t2;
+        D_800E53E0_pad.repeat2 = pressed2;
     }
 
     j = D_800E53E0_pad.head;
@@ -702,9 +702,9 @@ s32 Pad_StickToDpad_800140D8(s32 buttons) {
 // Unused_CompareToPlusMinus_80014140 - verified byte-identical
 // Returns (value < -limit) + 2 * (value < limit); no callers.
 int Unused_CompareToPlusMinus_80014140(int limit, int value) {
-    int v0 = (value < -limit);
-    if (value < limit) v0 += 2;
-    return v0;
+    int result = (value < -limit);
+    if (value < limit) result += 2;
+    return result;
 }
 
 int Math_Quadrant_80014160(int x, int y)

@@ -439,8 +439,8 @@ void EnemyShots_Update_80059FC4(void) {
     s32 i;
     s32 d;
     s32 g;
-    SVECTOR v10;
-    SVECTOR v18;
+    SVECTOR dir;
+    SVECTOR toPlayer;
 
     for (i = 15, p = D_800B8DF0_enemyShots; i >= 0; i--, p++) {
         if (p->type == 0) {
@@ -546,18 +546,18 @@ void EnemyShots_Update_80059FC4(void) {
 
             if (p->nearSpike == 0) {
                 if (p->steerDelay == 0) {
-                memset(&v18, 0, 8);
-                v18.vx = D_800EC2A0_player.moveX * 4 + D_800EC2A0_player.posX - p->x;
-                v18.vy = (D_800EC2A0_player.moveY * 2 - 0x80) + D_800EC2A0_player.posY - p->y;
-                v18.vz = D_800EC2A0_player.moveZ * 4 + D_800EC2A0_player.posZ - p->z;
-                v10 = v18;
-                VectorNormalSS(&v10, &v10);
+                memset(&toPlayer, 0, 8);
+                toPlayer.vx = D_800EC2A0_player.moveX * 4 + D_800EC2A0_player.posX - p->x;
+                toPlayer.vy = (D_800EC2A0_player.moveY * 2 - 0x80) + D_800EC2A0_player.posY - p->y;
+                toPlayer.vz = D_800EC2A0_player.moveZ * 4 + D_800EC2A0_player.posZ - p->z;
+                dir = toPlayer;
+                VectorNormalSS(&dir, &dir);
                 p->vx = (p->vx * 475) >> 9;
                 p->vy = (p->vy * 475) >> 9;
                 p->vz = (p->vz * 475) >> 9;
-                p->vx += v10.vx >> 8;
-                p->vy += v10.vy >> 8;
-                p->vz += v10.vz >> 8;
+                p->vx += dir.vx >> 8;
+                p->vy += dir.vy >> 8;
+                p->vz += dir.vz >> 8;
                 p->vx = (p->vx < -0x1C) ? -0x1C : (p->vx > 0x1C) ? 0x1C : p->vx;
                 p->vy = (p->vy < -0x1A) ? -0x1A : (p->vy > 0x1A) ? 0x1A : p->vy;
                 p->vz = (p->vz < -0x1C) ? -0x1C : (p->vz > 0x1C) ? 0x1C : p->vz;

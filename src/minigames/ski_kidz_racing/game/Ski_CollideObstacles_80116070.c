@@ -95,11 +95,11 @@ s16 Ski_CollideObstacles_80116070(s32 x, s32 z, s32 vx, s32 vz, s32 h, s16 *out)
                 if (d < -24 || d > 24) continue;
 
                 if (++n >= 2) {
-                    s32 t2;
+                    s32 proj;
                     s32 ax = nx - x0;
                     s32 az = nz - z0;
-                    t2 = (ux * ax + uz * az) >> 12;
-                    if (t2 < 0 || len < t2) {
+                    proj = (ux * ax + uz * az) >> 12;
+                    if (proj < 0 || len < proj) {
                         s32 e = (ux * az - uz * ax) >> 12;
                         if (e < -24 || e > 24) continue;
                     }

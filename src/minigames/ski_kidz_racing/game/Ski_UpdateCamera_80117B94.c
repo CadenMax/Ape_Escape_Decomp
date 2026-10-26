@@ -99,7 +99,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     VECTOR xa;
     VECTOR ya;
     SkiCamPoint tmp;
-    VECTOR v0;
+    VECTOR fullDelta; // later the unit direction scaled by 512
     VECTOR vn;
     SkiCamPoint *p;
     SkiRacer *obj;
@@ -346,7 +346,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         v.vx = x - ex;
         v.vy = y - ey;
         v.vz = z - ez;
-        v0 = v;
+        fullDelta = v;
 
         while (ABS(v.vx) > 0x4000 || ABS(v.vy) > 0x4000 || ABS(v.vz) > 0x4000) {
             v.vx >>= 1;
@@ -377,22 +377,22 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         case 0:
         case 1:
         case 2:
-            ApplyMatrixLV(&D_80142C08_viewMatrix, &v0, &v);
+            ApplyMatrixLV(&D_80142C08_viewMatrix, &fullDelta, &v);
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
             D_8014039E_geomScreen = 0x1C0;
             break;
         case 6:
-            v0.vx = vn.vx << 9;
-            v0.vy = vn.vy << 9;
-            v0.vz = vn.vz << 9;
-            ApplyMatrixLV(&D_80142C08_viewMatrix, &v0, &v);
+            fullDelta.vx = vn.vx << 9;
+            fullDelta.vy = vn.vy << 9;
+            fullDelta.vz = vn.vz << 9;
+            ApplyMatrixLV(&D_80142C08_viewMatrix, &fullDelta, &v);
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
             D_8014039E_geomScreen = 0x800;
             break;
         case 3:
-            ApplyMatrixLV(&D_80142C08_viewMatrix, &v0, &v);
+            ApplyMatrixLV(&D_80142C08_viewMatrix, &fullDelta, &v);
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
             hh = v.vz / 1024 - 0x340;
@@ -416,7 +416,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             }
 
             k = ((obj->x - ex) >> 10) * (s16)((p->dx << 10) / t) + ((obj->z - ez) >> 10) * (s16)((p->dz << 10) / t);
-            ApplyMatrixLV(&D_80142C08_viewMatrix, &v0, &v);
+            ApplyMatrixLV(&D_80142C08_viewMatrix, &fullDelta, &v);
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
             hh = (k >> 11) - 0x40;

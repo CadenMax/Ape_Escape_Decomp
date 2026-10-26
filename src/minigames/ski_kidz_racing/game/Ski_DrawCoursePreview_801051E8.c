@@ -36,8 +36,8 @@ PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s1
     s16 j;
     s16 w;
     s16 h;
-    s16 v0;
-    s16 v1;
+    s16 vTop;
+    s16 vBottom;
     s32 *scr;
     s16 *zp;
     s16 d;
@@ -67,8 +67,8 @@ PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s1
     vp = v + 1;
 
     for (j = 0; j < 15; j++) {
-        v0 = (j * (h - 1)) / 15;
-        v1 = ((j + 1) * (h - 1)) / 15;
+        vTop = (j * (h - 1)) / 15;
+        vBottom = ((j + 1) * (h - 1)) / 15;
 
         for (i = 0; i < 15; i++) {
             if (!(vp[0].pad & 0x8000)) {
@@ -94,8 +94,8 @@ PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s1
                 pk->clut = clut;
                 pk->u0 = pk->u2 = (i * (w - 1)) / 15;
                 pk->u1 = pk->u3 = ((i + 1) * (w - 1)) / 15;
-                pk->v0 = pk->v1 = v0;
-                pk->v2 = pk->v3 = v1;
+                pk->v0 = pk->v1 = vTop;
+                pk->v2 = pk->v3 = vBottom;
                 AddPrim(ot + (0xFE - *zp), pk);
                 pk++;
             }

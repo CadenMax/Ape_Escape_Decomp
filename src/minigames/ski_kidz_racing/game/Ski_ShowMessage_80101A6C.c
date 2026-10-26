@@ -20,11 +20,11 @@ extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
 
 void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {
     SkiBanner *e;
-    u16 t0;
-    u16 t2;
-    u16 t4;
-    u16 t6;
-    u16 t8;
+    u16 spriteX;
+    u16 spriteY;
+    u16 spriteW;
+    u16 spriteH;
+    u16 spriteU;
     u16 tA;
     u16 tE;
     s16 i;
@@ -68,11 +68,11 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {
         D_80144E70_messageY[slot] = e->y;
 
         if (slot == 0) {
-            t0 = e->x;
-            t2 = e->y;
-            t4 = e->w;
-            t6 = e->h;
-            t8 = e->u;
+            spriteX = e->x;
+            spriteY = e->y;
+            spriteW = e->w;
+            spriteH = e->h;
+            spriteU = e->u;
             tA = e->v;
             tE = e->clut;
 
@@ -83,11 +83,11 @@ void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {
             D_80141D30_bannerSprites[0].r0 = 0x80;
             D_80141D30_bannerSprites[0].g0 = 0x80;
             D_80141D30_bannerSprites[0].b0 = 0x80;
-            D_80141D30_bannerSprites[0].x0 = t0;
-            D_80141D30_bannerSprites[0].y0 = t2;
-            D_80141D30_bannerSprites[0].w = t4;
-            D_80141D30_bannerSprites[0].h = t6;
-            D_80141D30_bannerSprites[0].u0 = t8;
+            D_80141D30_bannerSprites[0].x0 = spriteX;
+            D_80141D30_bannerSprites[0].y0 = spriteY;
+            D_80141D30_bannerSprites[0].w = spriteW;
+            D_80141D30_bannerSprites[0].h = spriteH;
+            D_80141D30_bannerSprites[0].u0 = spriteU;
             D_80141D30_bannerSprites[0].v0 = tA;
             D_80141D30_bannerSprites[0].clut = tE;
 

@@ -1081,20 +1081,20 @@ s32 Mechanism_AndGateInit_8013F574(Mechanism *g) {
 s32 Mechanism_AndGateUpdate_8013F5D4(Mechanism *g) {
     u8 *entries;
     Mechanism *p;
-    s32 t1;
-    s32 t2;
+    s32 stateA;
+    s32 stateB;
 
     if (g->state == 0) {
         entries = (u8 *)D_800EC410_game.mechanisms;
         p = (Mechanism *)(entries + g->unkA * 24);
-        t1 = p->state;
-        if (t1 == 1) {
+        stateA = p->state;
+        if (stateA == 1) {
             p = (Mechanism *)(entries + g->unkC * 24);
-            t2 = p->state;
-            if (t2 == t1) {
+            stateB = p->state;
+            if (stateB == stateA) {
                 p = (Mechanism *)(entries + g->unk8 * 24);
                 p->state = 5;
-                g->state = t2;
+                g->state = stateB;
             }
         }
     }

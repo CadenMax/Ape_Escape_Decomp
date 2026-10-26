@@ -2251,7 +2251,7 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(Mechanism *self) {
     s32 state;
     s32 link;
     s32 model;
-    s32 t3;
+    s32 modelIdx;
     Mechanism *e;
     RoomObj *obj;
 
@@ -2280,9 +2280,9 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(Mechanism *self) {
                         }
                     }
 
-                    t3 = self->unkC;
-                    if (t3 >= 0) {
-                        D_800B4E24_roomModels[t3].areaMask = 0;
+                    modelIdx = self->unkC;
+                    if (modelIdx >= 0) {
+                        D_800B4E24_roomModels[modelIdx].areaMask = 0;
                     }
 
                     Sound_SetBGMVolume_80086488(2, 0x28);

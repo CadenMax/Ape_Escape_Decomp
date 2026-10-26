@@ -320,11 +320,11 @@ extern void Effect_SpawnDebris_80071180(Vec3s *pos, s32 model);
 // bad opcode prints "Type[%d] Illegal command...", too-deep loops "*** type[%d]
 // LoopDepth error!! (cmd: %d)".
 void Effects_Update_80069C4C(void) {
-    SVECTOR s18;
-    SVECTOR s20;
-    SVECTOR s28;
-    SVECTOR s30;
-    SVECTOR s38;
+    SVECTOR spawnPos;
+    SVECTOR groundPos; // built and copied into spawnPos; later the copy of surfacePos the ring is spawned at
+    SVECTOR surfacePos;
+    SVECTOR stripPt0;
+    SVECTOR stripPt1;
     u16 seed;
     s32 i;
     s32 run;
@@ -602,32 +602,32 @@ void Effects_Update_80069C4C(void) {
                 break;
             case 51:
                 if (D_800EC2A0_player.groundY < p->pos.vy) {
-                    memset(&s20, 0, 8);
-                    s20.vx = p->pos.vx;
-                    s20.vy = D_800EC2A0_player.groundY;
-                    s20.vz = p->pos.vz;
-                    s18 = s20;
-                    Effect_Spawn_80069918(0x107, &s18);
+                    memset(&groundPos, 0, 8);
+                    groundPos.vx = p->pos.vx;
+                    groundPos.vy = D_800EC2A0_player.groundY;
+                    groundPos.vz = p->pos.vz;
+                    spawnPos = groundPos;
+                    Effect_Spawn_80069918(0x107, &spawnPos);
                     run = 0;
                     p->type = 0;
                 } else if (D_800B4E50_waterSurfaceY < p->pos.vy) {
                     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
-                    memset(&s28, 0, 8);
+                    memset(&surfacePos, 0, 8);
                     run = 0;
-                    s28.vx = p->pos.vx;
-                    s28.vy = D_800B4E50_waterSurfaceY;
-                    s28.vz = p->pos.vz;
-                    s20 = s28;
-                    Effect_SpawnRings_800702E4(&s20, (RingEffect *)D_800B1F00_waterSurfaceRing, 1, 0, 0);
+                    surfacePos.vx = p->pos.vx;
+                    surfacePos.vy = D_800B4E50_waterSurfaceY;
+                    surfacePos.vz = p->pos.vz;
+                    groundPos = surfacePos;
+                    Effect_SpawnRings_800702E4(&groundPos, (RingEffect *)D_800B1F00_waterSurfaceRing, 1, 0, 0);
                     p->type = 0;
                 }
                 break;
             case 52:
-                s30 = *(SVECTOR *)&p->pos;
-                s38.vx = p->pos.vx + p->vx * 3;
-                s38.vy = p->pos.vy + p->vy * 3;
-                s38.vz = p->pos.vz + p->vz * 3;
-                Effect_DrawStrip_8006F430(&s30, 2, (struct TexInfo *)(D_800B1C58_stripTextures + *pc++ * 8), p->w);
+                stripPt0 = *(SVECTOR *)&p->pos;
+                stripPt1.vx = p->pos.vx + p->vx * 3;
+                stripPt1.vy = p->pos.vy + p->vy * 3;
+                stripPt1.vz = p->pos.vz + p->vz * 3;
+                Effect_DrawStrip_8006F430(&stripPt0, 2, (struct TexInfo *)(D_800B1C58_stripTextures + *pc++ * 8), p->w);
                 break;
             case 4:
                 p->type = 0;

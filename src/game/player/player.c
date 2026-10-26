@@ -363,7 +363,7 @@ void Player_Update_800607E0(void) {
     SVECTOR sv10;
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     VECTOR pad18;
-    u32 s2;
+    u32 surface;
     s32 v;
     s32 a;
     s32 lim;
@@ -377,17 +377,17 @@ void Player_Update_800607E0(void) {
                 if (D_800EC2A0_player.idleAnimReady) {
                     Player_SetMode_8007B3D4(10);
                 } else if (!D_800EC2A0_player.idleAnimQueued) {
-                    CdReadRequest s28;
-                    CdlFILE s38;
-                    u8 s50[8];
+                    CdReadRequest req;
+                    CdlFILE file;
+                    u8 modeParam[8];
                     u8 *h;
                     s32 base;
                     s32 k;
                     h = Mem_Smalloc_8008C17C(0xA000);
                     D_800B4E30_idleAnim = (IdleAnim *)Mem_Smalloc_8008C17C(0x88);
                     D_800B4E30_idleAnim->file = (s32)h;
-                    Cd_FilePos_80012C0C(&s38, 0x13);
-                    base = CdPosToInt(&s38.pos);
+                    Cd_FilePos_80012C0C(&file, 0x13);
+                    base = CdPosToInt(&file.pos);
                     // do/while(0): sched1 barrier, keeps the k * 20 offset computed ahead of the lastIdleAnim test; needed for the byte match
                     do {} while (0);
                     k = D_800EC410_game.frame & 7;
@@ -397,13 +397,13 @@ void Player_Update_800607E0(void) {
 
                     D_800EC410_game.lastIdleAnim = k;
                     D_800B4E30_idleAnim->variant = k;
-                    CdIntToPos(base + k * 20, (u8 *)&s28);
-                    s50[0] = 0x80;
-                    Cd_Queue_80012360(0xE, s50, D_800E3950_cd.result, 0);
-                    s28.dest = D_800B4E30_idleAnim->file;
-                    s28.count = 0x14;
-                    Cd_Queue_80012360(2, &s28, D_800E3950_cd.result, 0);
-                    Cd_Queue_80012360(0x20, &s28, D_800E3950_cd.result, &D_800EC2A0_player.idleAnimReady);
+                    CdIntToPos(base + k * 20, (u8 *)&req);
+                    modeParam[0] = 0x80;
+                    Cd_Queue_80012360(0xE, modeParam, D_800E3950_cd.result, 0);
+                    req.dest = D_800B4E30_idleAnim->file;
+                    req.count = 0x14;
+                    Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
+                    Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, &D_800EC2A0_player.idleAnimReady);
                     D_800EC2A0_player.idleAnimQueued = 1;
                     Game_Transition_8005D130(3, 0, 0);
                     D_800E3950_cd.loadPhase = 0;
@@ -496,11 +496,11 @@ void Player_Update_800607E0(void) {
     }
 
     if ((D_800EC2A0_player.contact >> 28) == 8) {
-        SVECTOR s28;
+        SVECTOR shapePos; // written, never read
         CollisionShape *t = Collision_GetShape_800721D0(D_800EC2A0_player.contact);
-        s28.vx = *(u16 *)&t->x;
-        s28.vy = *(u16 *)&t->y - 0x80;
-        s28.vz = *(u16 *)&t->z;
+        shapePos.vx = *(u16 *)&t->x;
+        shapePos.vy = *(u16 *)&t->y - 0x80;
+        shapePos.vz = *(u16 *)&t->z;
 
         if (Game_NoQuitPending_8005DD14()) {
             if (D_800EC410_game.room == 0x57) {
@@ -1032,7 +1032,7 @@ void Player_Update_800607E0(void) {
             // volatile scratchpad view: a plain pointer changes the code; needed for the byte match
             volatile ScratchSurface *q = (volatile ScratchSurface *)0x1F8003F0;
             SVECTOR b;
-            s2 = (q->colFlags >> 1) & 7;
+            surface = (q->colFlags >> 1) & 7;
             v = Vec_Length_80046638(D_800EC2A0_player.slopeX, 0x200, 0);
             if (v) {
                 D_800EC2A0_player.velX = (D_800EC2A0_player.velX << 9) / v;
@@ -1044,10 +1044,10 @@ void Player_Update_800607E0(void) {
             }
 
             if (q->colFlags & 1) {
-                if (s2 != 0) {
-                    if (s2 < 4 && D_800EC2A0_player.state != 0x4D) {
+                if (surface != 0) {
+                    if (surface < 4 && D_800EC2A0_player.state != 0x4D) {
                         Player_SetState_80064268(0x4D);
-                        Player_StartHurtEffect_8006C348(s2);
+                        Player_StartHurtEffect_8006C348(surface);
                         Pad_Vibrate_8001418C(1, 0x96, 0xC);
                         D_800EC2A0_player.hazardTimer = 0xF;
                         Player_Damage_8005E720(1);
@@ -1060,7 +1060,7 @@ void Player_Update_800607E0(void) {
                             Camera_EndSlingshotAim_8004B530();
                         }
 
-                        switch (s2) {
+                        switch (surface) {
                         case 1:
                             Sound_PlaySE_800878D0(0x34);
                             break;
@@ -1083,8 +1083,8 @@ void Player_Update_800607E0(void) {
 
                     goto L62CC8;
                 }
-            } else if (s2 < 8) {
-                if (s2 >= 6) {
+            } else if (surface < 8) {
+                if (surface >= 6) {
                     Player_LimitVelChangeXZ_800669FC(0);
 
                     if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xA0) {
@@ -1100,14 +1100,14 @@ void Player_Update_800607E0(void) {
                     D_800EC2A0_player.velZ += D_800EC2A0_player.slopeZ * 56;
                     Player_LimitVelChangeXZ_800669FC(0x4000);
                 } else {
-                    goto lim_block; // an "s2 >= 6 && s2 < 8" else-if folds into a range test; needed for the byte match
+                    goto lim_block; // a "surface >= 6 && surface < 8" else-if folds into a range test; needed for the byte match
                 }
             } else {
             lim_block:
-                lim = D_800AF040_surfaceGrip[s2].settleSlope;
+                lim = D_800AF040_surfaceGrip[surface].settleSlope;
                 if (!D_800EC2A0_player.velSettled || D_800EC2A0_player.slopeX > lim || D_800EC2A0_player.slopeX < -lim ||
                     D_800EC2A0_player.slopeZ > lim || D_800EC2A0_player.slopeZ < -lim) {
-                    Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].maxDeltaUnsettled);
+                    Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[surface].maxDeltaUnsettled);
                     D_800EC2A0_player.velSettled = 0;
                     D_800EC2A0_player.velX += D_800EC2A0_player.slopeX * 56;
                     D_800EC2A0_player.velZ += D_800EC2A0_player.slopeZ * 56;
@@ -1116,7 +1116,7 @@ void Player_Update_800607E0(void) {
                 if ((D_800EC2A0_player.flags & 0x4000000) || D_800EC2A0_player.surface == -1) {
                     s32 t = D_800EC2A0_player.stateFlags & 0xF0;
                     if (t != 0xA0 && t != 0xC0) {
-                        lim = D_800AF040_surfaceGrip[s2].slideSlope;
+                        lim = D_800AF040_surfaceGrip[surface].slideSlope;
                         if (lim < abs(D_800EC2A0_player.slopeX) || lim < abs(D_800EC2A0_player.slopeZ)) {
                             Player_StartSlide_80066900(&sv10);
                         }
@@ -1124,10 +1124,10 @@ void Player_Update_800607E0(void) {
                 }
 
                 if (D_800EC2A0_player.velSettled) {
-                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].maxDeltaSettled)) {
+                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[surface].maxDeltaSettled)) {
                         D_800EC2A0_player.velSettled = 0;
 
-                        if (s2 == 5 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 && (D_800EC410_game.frame & 0x20)) {
+                        if (surface == 5 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 && (D_800EC410_game.frame & 0x20)) {
                             Sound_PlaySE_800878D0(0x83);
                         }
                     }
@@ -1139,7 +1139,7 @@ void Player_Update_800607E0(void) {
                         D_800EC2A0_player.prevVelZ = D_800EC2A0_player.velZ >> 1;
                     }
 
-                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[s2].maxDeltaUnsettled) == 0) {
+                    if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[surface].maxDeltaUnsettled) == 0) {
                         D_800EC2A0_player.velSettled = 1;
                     }
                 }
@@ -1170,7 +1170,7 @@ void Player_Update_800607E0(void) {
                 Effect_Spawn_80069918(0x103, &b2);
             }
 
-            D_800EC2A0_player.surface = s2;
+            D_800EC2A0_player.surface = surface;
         } else {
             D_800EC2A0_player.surface = -1;
             Player_LimitVelChangeXZ_800669FC(D_800EC2A0_player.state == 0x2B ? 0x3000 : 0x1000);
@@ -1450,17 +1450,17 @@ static inline void squash(Player *p) {
 // Not the shadow (that is Shadow_Draw below): draws the player env-mapped plus a grey textured sphere,
 // 0xC0 above his position, used instead of the normal draw while envMapDraw != 0.
 static inline void shadow(Player *p, PlayerDrawScratch *sc) {
-    VECTOR pad; // unused: places tmp/s1 at sp+0x20/0x28
+    VECTOR pad; // unused: places tmp/spherePos at sp+0x20/0x28
     SVECTOR tmp;
-    SVECTOR s1;
+    SVECTOR spherePos;
     Model_EnvMapUVs_80016BB4((SkinnedModel *)p);
     sc->unk3F4 = 2;
     Model_DrawEnvMap_8001CE74(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (struct ProjVertXY *)D_800E7DC0_projVerts, (BoundModel *)p);
-    memset(&s1, 0, 8);
-    s1.vx = p->posX;
-    s1.vy = p->posY - 0xC0;
-    s1.vz = p->posZ;
-    tmp = s1;
+    memset(&spherePos, 0, 8);
+    spherePos.vx = p->posX;
+    spherePos.vy = p->posY - 0xC0;
+    spherePos.vz = p->posZ;
+    tmp = spherePos;
     Effect_DrawTexturedSphere_8006E614(&tmp, 0x180, 1, 0x404040);
 }
 
@@ -2322,8 +2322,8 @@ s32 PlayerCond_SlingshotPullBack_800651D8(void) {
 
 // PlayerCond_RightSpinPos_80065224 - verified byte-identical
 int PlayerCond_RightSpinPos_80065224(void) {
-    int v0 = (*(unsigned short*)0x1F80005E) & 0x10;
-    return v0;
+    int bit = (*(unsigned short*)0x1F80005E) & 0x10;
+    return bit;
 }
 
 // PlayerCond_RightSpinNeg_80065234 - verified byte-identical
@@ -3335,21 +3335,21 @@ void Player_SetSegment_80066EEC(Vec3u *a, Vec3u *b) {
 }
 
 void Player_SetPush_80066F4C(PushDir *dir, s32 timer) {
-    u8 *v1;
-    Player *s1;
+    u8 *bytes;
+    Player *player;
     s32 dirXY;
     s32 dirZ;
 
-    v1 = (u8 *) &D_800EC378_playerPushDir;
-    v1 = v1 - offsetof(Player, pushDir);
-    s1 = (Player *)v1;
+    bytes = (u8 *) &D_800EC378_playerPushDir;
+    bytes = bytes - offsetof(Player, pushDir);
+    player = (Player *)bytes;
 
     dirXY = dir->xy;
     dirZ = dir->z;
-    s1->pushDir.pad = timer;
+    player->pushDir.pad = timer;
     D_800EC378_playerPushDir = dirXY;
-    s1->pushDir.vz = dirZ;
-    s1->flags |= 8;
+    player->pushDir.vz = dirZ;
+    player->flags |= 8;
     Player_PushEffect_8006CEFC(dirZ, timer, dirXY);
 }
 
@@ -3380,11 +3380,11 @@ s32 Player_HandleContact_80067028(void) {
     CameraCtl *m;
     s32 n;
     s32 t;
-    u16 s5;
-    u16 s6;
+    u16 flags;
+    u16 attack;
     s32 k;
-    s32 s1;
-    s32 s2; s32 s3;
+    s32 angle;
+    s32 speed; s32 velScale;
     s32 a; s32 a_g6;
     s32 a_g2, b_g2;
     s32 a_g3, b_g3;
@@ -3474,8 +3474,8 @@ s32 Player_HandleContact_80067028(void) {
 
     o = Collision_GetShape_800721D0(c->contact & 0xFFF);
     m = &D_800E6990_cameraCtl;
-    s5 = o->flags;
-    s6 = o->attack;
+    flags = o->flags;
+    attack = o->attack;
 
     if (m->radarView == 1) {
         Camera_EndRadarView_80048768();
@@ -3489,7 +3489,7 @@ s32 Player_HandleContact_80067028(void) {
         Camera_ExitLook_80048450();
     }
 
-    switch (s6 & 0xFF00) {
+    switch (attack & 0xFF00) {
     case 0x600:
         Player_SetState_80064268(0x2F);
         Sound_PlaySE_800878D0(0x4A);
@@ -3534,19 +3534,19 @@ s32 Player_HandleContact_80067028(void) {
         return 1;
     }
 
-    if ((s5 & 0x3FFF) != 0x100) {
+    if ((flags & 0x3FFF) != 0x100) {
         Player_HitFlash_8006C320();
     }
 
     c = &D_800EC2A0_player;
     if (c->hurtLatch == 0) {
-        Player_Damage_8005E720(s6 & 0xF);
+        Player_Damage_8005E720(attack & 0xF);
     }
 
     if ((k = c->state) < 0x1D) {
         if (k >= 0x1B) {
             if (c->knockbackHits++ >= 6) {
-                s5 = 0x202;
+                flags = 0x202;
             }
         } else {
             D_800EC38F_playerKnockbackHits = 0;
@@ -3555,7 +3555,7 @@ s32 Player_HandleContact_80067028(void) {
         D_800EC38F_playerKnockbackHits = 0;
     }
 
-    switch (s6 & 0xFF00) {
+    switch (attack & 0xFF00) {
     case 0x300:
         Player_StartHurtEffect_8006C348(1);
         Player_PlaySE_800689CC(0xB);
@@ -3601,12 +3601,12 @@ s32 Player_HandleContact_80067028(void) {
         Player_PlaySE_800689CC(8);
         break;
     default:
-        switch (s5 & 0x3F00) {
+        switch (flags & 0x3F00) {
         case 0x100: {
             Player *cc;
             { s32 *t = D_800B0344_contactVelScale;
-            k2 = s5 & 0xFF;
-            s3 = t[k2]; }
+            k2 = flags & 0xFF;
+            velScale = t[k2]; }
             cc = &D_800EC2A0_player;
             if ((cc->stateFlags & 0xF0) == 0xC0) {
                 Player_SetState_80064268(0x4C);
@@ -3619,7 +3619,7 @@ s32 Player_HandleContact_80067028(void) {
                 cc->velZ = b_g2;
                 PlayerAct_StartBlink_80066078();
 
-                if (s6 & 0xF) {
+                if (attack & 0xF) {
                     Player_PlaySE_800689CC(8);
                 }
             } else {
@@ -3630,8 +3630,8 @@ s32 Player_HandleContact_80067028(void) {
                     Player_PlaySE_800689CC(8);
                 }
 
-                a_g3 = -scr->unk10.vx * s3;
-                b_g3 = -scr->unk10.vz * s3;
+                a_g3 = -scr->unk10.vx * velScale;
+                b_g3 = -scr->unk10.vz * velScale;
                 D_800EC2A0_player.prevVelX = a_g3;
                 D_800EC2A0_player.velX = a_g3;
                 D_800EC2A0_player.prevVelZ = b_g3;
@@ -3641,19 +3641,19 @@ s32 Player_HandleContact_80067028(void) {
             D_800EC2A0_player.dir.vx = scr->unk10.vx;
             D_800EC2A0_player.dir.vz = scr->unk10.vz;
 
-            if (s3 == 0) {
+            if (velScale == 0) {
                 Sound_PlaySE_800878D0(0x5B);
             }
             break;
         }
         case 0x400:
-            s1 = D_800B0330_contactKnockback[s5 & 0xFF].angle;
-            s2 = D_800B0330_contactKnockback[s5 & 0xFF].speed;
-            a = scr->unk10.vx * rcos(s1);
+            angle = D_800B0330_contactKnockback[flags & 0xFF].angle;
+            speed = D_800B0330_contactKnockback[flags & 0xFF].speed;
+            a = scr->unk10.vx * rcos(angle);
             c = &D_800EC2A0_player;
-            c->prevVelX = -(a / 4096) * s2;
-            c->prevVelZ = -(scr->unk10.vz * rcos(s1) / 4096) * s2;
-            a_g4 = -s2 * rsin(s1);
+            c->prevVelX = -(a / 4096) * speed;
+            c->prevVelZ = -(scr->unk10.vz * rcos(angle) / 4096) * speed;
+            a_g4 = -speed * rsin(angle);
             c->velX = c->prevVelX;
             c->velZ = c->prevVelZ;
             {
@@ -3681,18 +3681,18 @@ s32 Player_HandleContact_80067028(void) {
                 c->velZ = b_g5;
                 PlayerAct_StartBlink_80066078();
             } else {
-                s1 = D_800B0330_contactKnockback[s5 & 0xFF].angle;
-                s2 = D_800B0330_contactKnockback[s5 & 0xFF].speed;
-                c->prevVelX = -(scr->unk10.vx * rcos(s1) / 4096) * s2;
-                c->prevVelZ = -(scr->unk10.vz * rcos(s1) / 4096) * s2;
-                a_g6 = -s2 * rsin(s1);
+                angle = D_800B0330_contactKnockback[flags & 0xFF].angle;
+                speed = D_800B0330_contactKnockback[flags & 0xFF].speed;
+                c->prevVelX = -(scr->unk10.vx * rcos(angle) / 4096) * speed;
+                c->prevVelZ = -(scr->unk10.vz * rcos(angle) / 4096) * speed;
+                a_g6 = -speed * rsin(angle);
                 {
-                s32 t1 = c->prevVelX;
-                s32 t2 = c->prevVelZ;
+                s32 velX = c->prevVelX;
+                s32 velZ = c->prevVelZ;
                 s16 x = scr->unk10.vx;
                 s16 z = scr->unk10.vz;
-                c->velX = t1;
-                c->velZ = t2;
+                c->velX = velX;
+                c->velZ = velZ;
                 c->dir.vx = x;
                 c->dir.vz = z;
                 }

@@ -21,9 +21,9 @@ void Boxing_CpuControl_80112378(Boxer *o) {
     Boxer *other;
     BoxerCpuParams *cfg;
     s16 (*ang)[2];
-    s16 s0;
+    s16 weightSum;
     s16 r;
-    s16 s1;
+    s16 aim; // first the signed sum of the other boxer's incoming gloves, then the punch angle
     s16 i;
     s32 *p5;
     s32 *p6;
@@ -38,7 +38,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
     s16 x0, x1;
     s32 dv;
     s32 q;
-    s32 t2;
+    s32 sideOfs;
     s16 h;
     s16 sh;
     s32 tt;
@@ -61,8 +61,8 @@ void Boxing_CpuControl_80112378(Boxer *o) {
         return;
     }
 
-    s0 = 0;
-    s1 = 0;
+    weightSum = 0;
+    aim = 0;
 
     for (i = 0; i < 2; i++) {
         SVECTOR *p0 = other->glove[i];
@@ -82,31 +82,31 @@ void Boxing_CpuControl_80112378(Boxer *o) {
             if (w < 0x100) {
                 w = 0x100 - (w >> 2);
                 t = w;
-                s0 += w;
+                weightSum += w;
 
                 if (e >= 0) {
                     t = -w;
                 }
 
-                s1 += (t * s0) / 32;
+                aim += (t * weightSum) / 32;
             }
         }
     }
 
-    if (s0 > 0x40) {
-        t = (s0 >> 1) + 0x20;
+    if (weightSum > 0x40) {
+        t = (weightSum >> 1) + 0x20;
         if (t > 0x40) {
             t = 0x40;
         }
 
-        if (s1 < 0) {
+        if (aim < 0) {
             t = -t;
         }
 
         tgt[0] = tgt[1] = t;
 
         if (!(o->cpuTimer & 0x2000)) {
-            t = (s0 - 0xD0) >> 1;
+            t = (weightSum - 0xD0) >> 1;
             if (t < 0) {
                 t = 0;
             }
@@ -169,25 +169,25 @@ void Boxing_CpuControl_80112378(Boxer *o) {
         }
 
         if (o->cpuPunchTimer[i] != 0) {
-            t2 = 0x1C - (i << 6);
-            t = t2;
+            sideOfs = 0x1C - (i << 6);
+            t = sideOfs;
             o->cpuPunchTimer[i] -= 0x10;
             sh = 0xA;
 
             if (o->slot != 0) {
-                t = -t2;
+                t = -sideOfs;
                 sh = -0xA;
             }
 
-            // The zero term preserves t2's reference for register allocation.
-            s1 = o->facing + Boxing_Atan2_80110B90(
-                t + ((u16)t2 >> 16) + (other->head[0].vx - o->head[0].vx),
+            // The zero term preserves sideOfs's reference for register allocation.
+            aim = o->facing + Boxing_Atan2_80110B90(
+                t + ((u16)sideOfs >> 16) + (other->head[0].vx - o->head[0].vx),
                 sh + (other->head[0].vz - o->head[0].vz));
 
-            if (s1 & 0x800) {
-                s1 |= 0xF000;
+            if (aim & 0x800) {
+                aim |= 0xF000;
             } else {
-                s1 &= 0xFFF;
+                aim &= 0xFFF;
             }
 
             if (o->cpuPunchTimer[i] < 0x140) {
@@ -215,9 +215,9 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                 }
 
                 q = (other->leftGloveVelX + other->rightGloveVelX + t * dv) * t / 512;
-                s1 = (s1 * 6 - (s16)q * 8) >> 5;
-                x0 = D_8012E354_sinTable[s1 & 0x3FF] >> 4;
-                x1 = D_8012E354_sinTable[(s1 + 0x100) & 0x3FF] >> 4;
+                aim = (aim * 6 - (s16)q * 8) >> 5;
+                x0 = D_8012E354_sinTable[aim & 0x3FF] >> 4;
+                x1 = D_8012E354_sinTable[(aim + 0x100) & 0x3FF] >> 4;
             } else {
                 if ((s16)(*p5 + *p6 * 4) < -0x2000 || *p5 < -0x3000) {
                     a.vx = other->head[0].vx - other->x;
@@ -287,28 +287,28 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                 }
 
                 q = (other->leftGloveVelX + other->rightGloveVelX + t * dv) * t / 512;
-                s1 = (s1 * 6 - (s16)q * 8) >> 5;
+                aim = (aim * 6 - (s16)q * 8) >> 5;
 
                 if (i == 0) {
-                    if (s1 < 0) {
-                        s1 >>= 1;
+                    if (aim < 0) {
+                        aim >>= 1;
                     }
 
-                    if (s1 > 0x80) {
-                        s1 = (s1 + 0x80) >> 1;
+                    if (aim > 0x80) {
+                        aim = (aim + 0x80) >> 1;
                     }
                 } else {
-                    if (s1 > 0) {
-                        s1 >>= 1;
+                    if (aim > 0) {
+                        aim >>= 1;
                     }
 
-                    if (s1 < -0x80) {
-                        s1 = (s1 - 0x80) >> 1;
+                    if (aim < -0x80) {
+                        aim = (aim - 0x80) >> 1;
                     }
                 }
 
-                x0 = -D_8012E354_sinTable[s1 & 0x3FF] >> 4;
-                x1 = -D_8012E354_sinTable[(s1 + 0x100) & 0x3FF] >> 4;
+                x0 = -D_8012E354_sinTable[aim & 0x3FF] >> 4;
+                x1 = -D_8012E354_sinTable[(aim + 0x100) & 0x3FF] >> 4;
             }
 
             sh = cfg->punchEaseShift;

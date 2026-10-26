@@ -124,8 +124,8 @@ void Zako_InitDebugMenu_8005880C(void) {
 }
 
 void Zako_DebugDrawAreas_80058974(void) {
-    SVECTOR v0;
-    SVECTOR v1;
+    SVECTOR pt0;
+    SVECTOR pt1;
     s32 xy0[1];
     s32 flag;
     s32 xy1[1];
@@ -198,16 +198,16 @@ void Zako_DebugDrawAreas_80058974(void) {
         }
 
         ang = 0;
-        v0.vx = a + r;
-        v0.vy = bb;
-        v0.vz = c;
+        pt0.vx = a + r;
+        pt0.vy = bb;
+        pt0.vz = c;
 
         for (k = 0; k < 19; k++) {
             ang = (ang + 0xE3) % 0x1000;
-            v1.vx = a + rcos(ang) * r / 4096;
-            v1.vy = bb;
-            v1.vz = c + rsin(ang) * r / 4096;
-            z = (RotTransPers(&v0, xy0, &flag, &flag) + RotTransPers(&v1, xy1, &flag, &flag)) / 2;
+            pt1.vx = a + rcos(ang) * r / 4096;
+            pt1.vy = bb;
+            pt1.vz = c + rsin(ang) * r / 4096;
+            z = (RotTransPers(&pt0, xy0, &flag, &flag) + RotTransPers(&pt1, xy1, &flag, &flag)) / 2;
             if (z > 0 && z < 0x1000) {
                 p->len = 3;
                 p->code = col | 0x41000000;
@@ -216,23 +216,23 @@ void Zako_DebugDrawAreas_80058974(void) {
                 p->addr = b->ot[1].addr;
                 b->ot[1].addr = (u32)p;
                 p++;
-                v0.vx = v1.vx;
-                v0.vy = v1.vy;
-                v0.vz = v1.vz;
+                pt0.vx = pt1.vx;
+                pt0.vy = pt1.vy;
+                pt0.vz = pt1.vz;
             }
         }
 
-        v0.vx = m->posX;
-        v0.vy = m->posY;
-        v0.vz = m->posZ;
+        pt0.vx = m->posX;
+        pt0.vy = m->posY;
+        pt0.vz = m->posZ;
         t = m->viewAngle / 2 - 0x1000;
         ang = (m->heading - t) % 0x1000;
 
         for (k = 0; k < 2; k++) {
-            v1.vx = v0.vx + rcos(ang) * r / 8192;
-            v1.vy = v0.vy;
-            v1.vz = v0.vz + rsin(ang) * r / 8192;
-            z = (RotTransPers(&v0, xy0, &flag, &flag) + RotTransPers(&v1, xy1, &flag, &flag)) / 2;
+            pt1.vx = pt0.vx + rcos(ang) * r / 8192;
+            pt1.vy = pt0.vy;
+            pt1.vz = pt0.vz + rsin(ang) * r / 8192;
+            z = (RotTransPers(&pt0, xy0, &flag, &flag) + RotTransPers(&pt1, xy1, &flag, &flag)) / 2;
             if (z > 0 && z < 0x1000) {
                 p->len = 3;
                 p->code = 0x4150E6F0;
@@ -252,17 +252,17 @@ void Zako_DebugDrawAreas_80058974(void) {
         {
         s32 first;
         pts = m->path;
-        v0.vx = pts[0].vx;
-        v0.vy = pts[0].vy;
-        v0.vz = pts[0].vz;
-        RotTransPers(&v0, xy0, &flag, &flag);
+        pt0.vx = pts[0].vx;
+        pt0.vy = pts[0].vy;
+        pt0.vz = pts[0].vz;
+        RotTransPers(&pt0, xy0, &flag, &flag);
         first = xy0[0];
 
         for (k = 1; k < D_800E6A20_zako[i].pathLen; k++) {
-            v1.vx = pts[k].vx;
-            v1.vy = pts[k].vy;
-            v1.vz = pts[k].vz;
-            z = RotTransPers(&v1, xy1, &flag, &flag);
+            pt1.vx = pts[k].vx;
+            pt1.vy = pts[k].vy;
+            pt1.vz = pts[k].vz;
+            z = RotTransPers(&pt1, xy1, &flag, &flag);
             if (z > 0 && z < 0x1000) {
                 p->len = 3;
                 p->code = 0x41F09E5A;
@@ -272,7 +272,7 @@ void Zako_DebugDrawAreas_80058974(void) {
                 *(s32 *)(s32)xy0 = xy1[0];
                 b->ot[1].addr = (u32)p;
                 p++;
-                v0 = v1;
+                pt0 = pt1;
             }
         }
 

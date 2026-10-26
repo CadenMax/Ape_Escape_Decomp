@@ -274,18 +274,18 @@ void ZakoAI_Type04_StartAlert_8013D7D4(Zako *z) {
 void ZakoAI_Type04_StartBrake_8013D80C(Zako *p) {
     s32 n;
     s32 temp;
-    s32 v94;
+    s32 halfVelX;
 
     n = 1;
     p->state = 4;
     p->anim = 8;
     temp = p->animTable[8].start;
-    v94 = p->velX / 2;
-    p->velX = v94;
+    halfVelX = p->velX / 2;
+    p->velX = halfVelX;
     p->velZ = p->velZ / 2;
     p->animFrame = temp;
     // Called through a cast where the bytes need it: it passes 4 arguments to a function that takes 2.
-    ((void (*)(Zako *, void *, s32, s32))Zako_ShakeCamera_800553EC)(p, (void *)n, v94, temp);
+    ((void (*)(Zako *, void *, s32, s32))Zako_ShakeCamera_800553EC)(p, (void *)n, halfVelX, temp);
     Obj_PlaySE_80055424(p, 0x98);
     Obj_PlaySE_80055424(p, 0xB4);
     Obj_Countdown_800558AC(p, 0x1F);
@@ -348,7 +348,7 @@ void ZakoAI_Type04_Init_8013D95C(Zako *obj) {
 // At life 0 it sets status 1.
 void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
     s32 t;
-    s32 t2;
+    s32 negVz;
 
     if (!((obj->flags.w >> 3) & 1)) {
         ZakoAI_Type04_Init_8013D95C(obj);
@@ -378,9 +378,9 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
     case 6:
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
             t = -obj->dir.vx;
-            t2 = -obj->dir.vz;
+            negVz = -obj->dir.vz;
             obj->dir.vx = t;
-            obj->dir.vz = t2;
+            obj->dir.vz = negVz;
             obj->heading = (obj->heading + 0x800) % 0x1000;
             ZakoAI_Type04_StartAlert_8013D7D4(obj);
         }

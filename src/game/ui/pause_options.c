@@ -96,7 +96,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     u32 btn;
     s32 v;
     u8 *tbl;
-    s32 t2;
+    s32 clamped;
 
     Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x130, 0xB0);
     p.b = D_800EC410_game.prim;
@@ -186,15 +186,15 @@ s32 Pause_OptionsScreen_80082E3C(void) {
 
         if (v >= 0) {
             if (v < 0x80) {
-                t2 = v;
+                clamped = v;
             } else {
-                t2 = 0x7F;
+                clamped = 0x7F;
             }
         } else {
-            t2 = 0;
+            clamped = 0;
         }
 
-        v = t2;
+        v = clamped;
         D_800BF050_pauseOptions.bgmVol = v;
         Sound_SetVolume_800863BC(D_800BF050_pauseOptions.seVol, v);
         break;
@@ -215,15 +215,15 @@ s32 Pause_OptionsScreen_80082E3C(void) {
 
         if (v >= 0) {
             if (v < 0x80) {
-                t2 = v;
+                clamped = v;
             } else {
-                t2 = 0x7F;
+                clamped = 0x7F;
             }
         } else {
-            t2 = 0;
+            clamped = 0;
         }
 
-        v = t2;
+        v = clamped;
         D_800BF050_pauseOptions.seVol = v;
         Sound_SetVolume_800863BC(v, D_800BF050_pauseOptions.bgmVol);
         break;

@@ -224,7 +224,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
             s16 az;
             s16 k;
             s16 c2;
-            s16 s2;
+            s16 cosRel;
             s32 r2;
             s16 bx;
             s16 bz;
@@ -310,9 +310,9 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
             r2 = (s16)(obj->skiSpread + 0x80);
             ax = (c2 * r2) >> 14;
             c2 >>= 6;
-            s2 = COS((rel >> 2) + 0x100);
-            az = (s2 * r2) >> 14;
-            s2 >>= 6;
+            cosRel = COS((rel >> 2) + 0x100);
+            az = (cosRel * r2) >> 14;
+            cosRel >>= 6;
             k = (rel + dz) >> 2;
             bx = D_8013906C_sinTable[k & 0x3FF] >> 5;
             bz = D_8013906C_sinTable[(k + 0x100) & 0x3FF] >> 5;
@@ -324,7 +324,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
             gte_ldv0(&v);
             gte_rtps();
             v.vx -= c2;
-            v.vz -= s2;
+            v.vz -= cosRel;
             gte_stsxy(&((FT4 *)D_80140464_modelPrimCursor)->xy0);
             gte_stsz(&sz[0]);
             gte_ldv0(&v);
@@ -338,7 +338,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
             gte_ldv0(&v);
             gte_rtps();
             v.vx -= c2;
-            v.vz -= s2;
+            v.vz -= cosRel;
             gte_stsxy(&((FT4 *)D_80140464_modelPrimCursor)->xy2);
             gte_stsz(&sz[0]);
             gte_ldv0(&v);
@@ -372,7 +372,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
             gte_ldv0(&v);
             gte_rtps();
             v.vx += c2;
-            v.vz += s2;
+            v.vz += cosRel;
             gte_stsxy(&((FT4 *)D_80140464_modelPrimCursor)->xy0);
             gte_stsz(&sz[0]);
             gte_ldv0(&v);
@@ -386,7 +386,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
             gte_ldv0(&v);
             gte_rtps();
             v.vx += c2;
-            v.vz += s2;
+            v.vz += cosRel;
             gte_stsxy(&((FT4 *)D_80140464_modelPrimCursor)->xy2);
             gte_stsz(&sz[0]);
             gte_ldv0(&v);
@@ -500,17 +500,17 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
 
                 gte_stsxy(&((FT4 *)D_80140464_modelPrimCursor)->xy2);
                 {
-                    s32 t0 = -(D_801403E2_raceFrame * 4) & 0x3F;
-                    s32 t1 = (t0 + 0x20) & 0x3F;
+                    s32 scrollA = -(D_801403E2_raceFrame * 4) & 0x3F;
+                    s32 scrollB = (scrollA + 0x20) & 0x3F;
                     FT4 *p0 = (FT4 *)D_80140464_modelPrimCursor;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv0 = p0->uv0 = t0 - 0x7800;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv1 = p0->uv1 = t0 - 0x5100;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv2 = p0->uv2 = t0 - 0x77E0;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv3 = p0->uv3 = t0 - 0x50E0;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv0 = t1 - 0x7800;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv1 = t1 - 0x5100;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv2 = t1 - 0x77E0;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv3 = t1 - 0x50E0;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv0 = p0->uv0 = scrollA - 0x7800;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv1 = p0->uv1 = scrollA - 0x5100;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv2 = p0->uv2 = scrollA - 0x77E0;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv3 = p0->uv3 = scrollA - 0x50E0;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv0 = scrollB - 0x7800;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv1 = scrollB - 0x5100;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv2 = scrollB - 0x77E0;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv3 = scrollB - 0x50E0;
                     ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->tpage = ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->tpage = p0->tpage = 0x35;
                     ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->clut = ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->clut = p0->clut = 0x7826;
                     p0->code = 0x2F;
@@ -606,17 +606,17 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
 
                 gte_stsxy(&((FT4 *)D_80140464_modelPrimCursor)->xy2);
                 {
-                    s32 t0 = -(D_801403E2_raceFrame * 4) & 0x3F;
-                    s32 t1 = (t0 + 0x20) & 0x3F;
+                    s32 scrollA = -(D_801403E2_raceFrame * 4) & 0x3F;
+                    s32 scrollB = (scrollA + 0x20) & 0x3F;
                     FT4 *p0 = (FT4 *)D_80140464_modelPrimCursor;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv0 = p0->uv0 = t0 - 0x7800;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv1 = p0->uv1 = t0 - 0x5100;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv2 = p0->uv2 = t0 - 0x77E0;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv3 = p0->uv3 = t0 - 0x50E0;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv0 = t1 - 0x7800;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv1 = t1 - 0x5100;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv2 = t1 - 0x77E0;
-                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv3 = t1 - 0x50E0;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv0 = p0->uv0 = scrollA - 0x7800;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv1 = p0->uv1 = scrollA - 0x5100;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv2 = p0->uv2 = scrollA - 0x77E0;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->uv3 = p0->uv3 = scrollA - 0x50E0;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv0 = scrollB - 0x7800;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv1 = scrollB - 0x5100;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv2 = scrollB - 0x77E0;
+                    ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv3 = scrollB - 0x50E0;
                     ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->tpage = ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->tpage = p0->tpage = 0x35;
                     ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->clut = ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->clut = p0->clut = 0x7826;
                     p0->code = 0x2F;

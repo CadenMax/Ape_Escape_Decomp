@@ -2849,12 +2849,12 @@ s32 Item_CheckPickup_80078918(s32 unused, CollisionNode *item) {
     CollisionShape *obj;
     s16 *pos;
     s16 type;
-    s16 t8;
-    s16 t13;
+    s16 type8;
+    s16 type13;
 
     pos = (s16 *)0x1F8000F0;
-    t8 = 8;
-    t13 = 13;
+    type8 = 8;
+    type13 = 13;
 
     if (item->shape->contact != 0) {
         return 0;
@@ -2864,7 +2864,7 @@ s32 Item_CheckPickup_80078918(s32 unused, CollisionNode *item) {
     if (node != 0) {
         do {
             type = node->type;
-            if (type == 1 || type == 2 || type == t8 || type == t13) {
+            if (type == 1 || type == 2 || type == type8 || type == type13) {
                 obj = node->shape;
                 Collision_GetCenter_80077C88(node->type, (u16 *)obj, (u16 *)pos);
 

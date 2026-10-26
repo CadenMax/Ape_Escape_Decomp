@@ -322,7 +322,7 @@ s32 Hud_DrawLivesPanel_80095770(void) {
     s16 slideY;
     s16 t;
     s32 w;
-    s32 t2;
+    s32 timer;
     s32 f;
     s16 numberY;
     s32 lim;
@@ -358,14 +358,14 @@ s32 Hud_DrawLivesPanel_80095770(void) {
         }
         break;
     case 3:
-        t2 = (u16)D_800F4E70_hudPanels.livesTimer - 2;
-        D_800F4E70_hudPanels.livesTimer = t2;
+        timer = (u16)D_800F4E70_hudPanels.livesTimer - 2;
+        D_800F4E70_hudPanels.livesTimer = timer;
 
-        if ((s16)t2 < 0) {
+        if ((s16)timer < 0) {
             D_800F4E70_hudPanels.livesPhase = 4;
         }
 
-        w = 0x28 - t2;
+        w = 0x28 - timer;
         slideY = w;
 
         if ((s16)w < 0) {

@@ -14,13 +14,13 @@ extern void AddPrim(u32 *, void *);
         i0 = ((s32 *)(p + 2 * sizeof(T)))[0];                                       \
         i1 = ((s32 *)(p + 2 * sizeof(T)))[1];                                       \
         i2 = ((s32 *)(p + 2 * sizeof(T)))[2];                                       \
-        v0 = *(s32 *)(sxy + i0);                                                    \
-        v1 = *(s32 *)(sxy + i1);                                                    \
-        v2 = *(s32 *)(sxy + i2);                                                    \
-        if (NormalClip(v0, v1, v2) >= 0) {                                          \
-            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x0)) = v0;     \
-            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x1)) = v1;     \
-            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x2)) = v2;     \
+        xy0 = *(s32 *)(sxy + i0);                                                   \
+        xy1 = *(s32 *)(sxy + i1);                                                   \
+        xy2 = *(s32 *)(sxy + i2);                                                   \
+        if (NormalClip(xy0, xy1, xy2) >= 0) {                                       \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x0)) = xy0;    \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x1)) = xy1;    \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x2)) = xy2;    \
             AddPrim(ot - AverageZ3(*(u16 *)(zt + (i0 >> 1)), *(u16 *)(zt + (i1 >> 1)), *(u16 *)(zt + (i2 >> 1))), p + D_80135D98_bufIdx * sizeof(T)); \
         }                                                                           \
         p += 2 * sizeof(T) + 3 * sizeof(s32);                                       \
@@ -33,15 +33,15 @@ extern void AddPrim(u32 *, void *);
         i1 = ((s32 *)(p + 2 * sizeof(T)))[1];                                       \
         i2 = ((s32 *)(p + 2 * sizeof(T)))[2];                                       \
         i3 = ((s32 *)(p + 2 * sizeof(T)))[3];                                       \
-        v0 = *(s32 *)(sxy + i0);                                                    \
-        v1 = *(s32 *)(sxy + i1);                                                    \
-        v2 = *(s32 *)(sxy + i2);                                                    \
-        v3 = *(s32 *)(sxy + i3);                                                    \
-        if (NormalClip(v0, v1, v2) >= 0 || NormalClip(v1, v3, v2) >= 0) {           \
-            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x0)) = v0;     \
-            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x1)) = v1;     \
-            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x2)) = v2;     \
-            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x3)) = v3;     \
+        xy0 = *(s32 *)(sxy + i0);                                                   \
+        xy1 = *(s32 *)(sxy + i1);                                                   \
+        xy2 = *(s32 *)(sxy + i2);                                                   \
+        xy3 = *(s32 *)(sxy + i3);                                                   \
+        if (NormalClip(xy0, xy1, xy2) >= 0 || NormalClip(xy1, xy3, xy2) >= 0) {     \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x0)) = xy0;    \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x1)) = xy1;    \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x2)) = xy2;    \
+            *(s32 *)(D_80135D98_bufIdx * sizeof(T) + p + offsetof(T, x3)) = xy3;    \
             AddPrim(ot - ((*(u16 *)(zt + (i0 >> 1)) + *(u16 *)(zt + (i1 >> 1)) + *(u16 *)(zt + (i2 >> 1)) + *(u16 *)(zt + (i3 >> 1))) >> 4), D_80135D98_bufIdx * sizeof(T) + p); \
         }                                                                           \
         p += 2 * sizeof(T) + 4 * sizeof(s32);                                       \
@@ -62,7 +62,7 @@ void Boxing_DrawModelPrims_80100CC0(u8 *base, u8 *sxy, u8 *zt, u32 *ot) {
     s16 type;
     s32 i0, i1, i2, i3;
     u8 *p;
-    s32 v0, v1, v2, v3;
+    s32 xy0, xy1, xy2, xy3;
 
     n = ((ModelFileHdr *)base)->unk10;
     q = ((ModelFileHdr *)base)->unk14;

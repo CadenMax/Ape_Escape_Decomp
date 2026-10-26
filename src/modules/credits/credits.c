@@ -410,8 +410,8 @@ s32 Credits_Update_80136730(void) {
     s32 n;
     TextPrim *p;
     u32 *ot;
-    s32 t4;
-    s32 t6;
+    s32 fade;
+    s32 slot;
     s32 c;
     s32 x;
     s32 m;
@@ -499,39 +499,39 @@ s32 Credits_Update_80136730(void) {
 
     p = D_800EC410_game.prim;
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-    t6 = D_801380C0_creditsState.pictureSlot;
-    t4 = D_801380C0_creditsState.pictureFade;
-    if (t4 != 0 && D_801380C0_creditsState.nextPicture == 7) {
-        c = t4 << 2;
+    slot = D_801380C0_creditsState.pictureSlot;
+    fade = D_801380C0_creditsState.pictureFade;
+    if (fade != 0 && D_801380C0_creditsState.nextPicture == 7) {
+        c = fade << 2;
         setlen(p, 5);
-        p->mode = (D_80137988_pictureTpages[t6] & 0x9FF) | 0xE1000200;
+        p->mode = (D_80137988_pictureTpages[slot] & 0x9FF) | 0xE1000200;
         p->code = (c << 16) | (c << 8) | c | 0x66000000;
         p->xy = 0x7000B0;
         p->wh = 0x8000C0;
-        p->uv = D_8013798C_pictureCluts[t6] << 16;
+        p->uv = D_8013798C_pictureCluts[slot] << 16;
         addPrim(&ot[2], p);
         p++;
-    } else if (t4 == 0) {
+    } else if (fade == 0) {
         if ((u32)(D_801380C0_creditsState.nextPicture - 1) < 6) {
             setlen(p, 5);
-            p->mode = (D_80137988_pictureTpages[t6] & 0x9FF) | 0xE1000200;
+            p->mode = (D_80137988_pictureTpages[slot] & 0x9FF) | 0xE1000200;
             p->code = 0x65000000;
             p->xy = 0x7000B0;
             p->wh = 0x8000C0;
-            p->uv = D_8013798C_pictureCluts[t6] << 16;
+            p->uv = D_8013798C_pictureCluts[slot] << 16;
             addPrim(&ot[2], p);
             p++;
         }
     } else {
-        shade = (t4 << 3) ^ 0x7F;
+        shade = (fade << 3) ^ 0x7F;
         m = 2;
 
         if (D_801380C0_creditsState.nextPicture == 1) {
             m = 1;
         }
         while (m > 0) {
-            s32 k = t6 << 1;
-            t6 ^= 1;
+            s32 k = slot << 1;
+            slot ^= 1;
             setlen(p, 5);
             p->mode = (*(u16 *)((u8 *)D_80137988_pictureTpages + k) & 0x9FF) | 0xE1000200;
             p->code = (shade << 16) | (shade << 8) | shade | 0x66000000;

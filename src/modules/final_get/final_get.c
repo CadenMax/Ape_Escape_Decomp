@@ -1004,8 +1004,8 @@ void FinalGet_ChargeLinesSpawn_8013EEC0(FinalGetBoss *src, s32 big) {
 
 void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
     u32 t;
-    u32 t2;
-    u32 t3;
+    u32 xy1;
+    u32 tpage;
     SVECTOR v;
     u32 sxy0[1];
     s32 otz;
@@ -1051,20 +1051,20 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
                 gte_ldv0(&v);
                 gte_rtps();
                 gte_stsxy(sxy1);
-                t3 = 0xE1000220;
+                tpage = 0xE1000220;
                 setlen(prim, 5);
                 prim->c0 = 0x52A05A28;
                 t = sxy0[0];
                 prim->c1 = 0x1E140A;
                 prim->xy0 = t;
-                t2 = sxy1[0];
-                prim->tpage = t3;
-                prim->xy1 = t2;
+                xy1 = sxy1[0];
+                prim->tpage = tpage;
+                prim->xy1 = xy1;
                 addPrim(&ot[otz], prim);
                 prim++;
             } else {
-                // t3 is never read here; setting it on both paths keeps 0xE1000220 from being hoisted out of the loop, needed for the byte match
-                t3 = 0xE1000220;
+                // tpage is never read here; setting it on both paths keeps 0xE1000220 from being hoisted out of the loop, needed for the byte match
+                tpage = 0xE1000220;
                 Effect_SpawnFrom_8006974C(0xCF, (Vec3s *)p, D_80141F88_effectScripts, 0);
             }
         }
@@ -1116,9 +1116,9 @@ void FinalGet_StepBossAnim_8013F3DC(FinalGetBoss *obj) {
 
 void FinalGet_BossUpdate_8013F464(void) {
     FinalGetBoss *o;
-    SVECTOR v18;
-    SVECTOR v20;
-    SVECTOR v28;
+    SVECTOR toPlayer;
+    SVECTOR vec; // ring offset, puff point, then the direction to (-0x100, -0x100)
+    SVECTOR burstPos;
     s32 i;
     u8 prev;
     s32 r;
@@ -1140,10 +1140,10 @@ void FinalGet_BossUpdate_8013F464(void) {
     D_80142310_bossCenter.vz = o->posZ;
 
     if (D_80142320_bossCtl.state != 0x13) {
-        v18.vx = D_800EC2A0_player.posX - D_80142310_bossCenter.vx;
-        v18.vy = 0;
-        v18.vz = D_800EC2A0_player.posZ - D_80142310_bossCenter.vz;
-        VectorNormalSS(&v18, &o->dir);
+        toPlayer.vx = D_800EC2A0_player.posX - D_80142310_bossCenter.vx;
+        toPlayer.vy = 0;
+        toPlayer.vz = D_800EC2A0_player.posZ - D_80142310_bossCenter.vz;
+        VectorNormalSS(&toPlayer, &o->dir);
     }
 
     switch (D_80142320_bossCtl.state) {
@@ -1167,10 +1167,10 @@ void FinalGet_BossUpdate_8013F464(void) {
                 Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142310_bossCenter, 1, -0x1C2, 0);
 
                 for (i = 3; i > 0; i--) {
-                    v20.vx = (RND() >> 4) & 0xFF0;
-                    v20.vy = (RND() >> 4) & 0xFF0;
-                    v20.vz = (RND() >> 4) & 0xFF0;
-                    Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_80142100_teleportOutRings, 1, i * 2, &v20);
+                    vec.vx = (RND() >> 4) & 0xFF0;
+                    vec.vy = (RND() >> 4) & 0xFF0;
+                    vec.vz = (RND() >> 4) & 0xFF0;
+                    Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_80142100_teleportOutRings, 1, i * 2, &vec);
                 }
 
                 Sound_PlaySE_800878D0(0xAD);
@@ -1275,24 +1275,24 @@ void FinalGet_BossUpdate_8013F464(void) {
     case 19:
         o->radius = 1;
         o->height = 1;
-        v20.vx = D_80142310_bossCenter.vx + ((RND() >> 8) - 0x80);
-        v20.vy = D_80142310_bossCenter.vy + (((RND() >> 8) - 0x80) << 1);
-        v20.vz = D_80142310_bossCenter.vz + ((RND() >> 8) - 0x80);
-        Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&v20);
-        Effect_Spawn_80069918(7, &v20);
+        vec.vx = D_80142310_bossCenter.vx + ((RND() >> 8) - 0x80);
+        vec.vy = D_80142310_bossCenter.vy + (((RND() >> 8) - 0x80) << 1);
+        vec.vz = D_80142310_bossCenter.vz + ((RND() >> 8) - 0x80);
+        Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&vec);
+        Effect_Spawn_80069918(7, &vec);
 
         if (((RND() >> 8) & 7) == 0) {
-            Effect_Spawn_80069918(0x102, &v20);
+            Effect_Spawn_80069918(0x102, &vec);
             Sound_PlaySE_800878D0(0x6C);
         }
 
-        v20.vy = 0;
-        v20.vx = -0x100 - o->posX;
-        v20.vz = -0x100 - o->posZ;
-        VectorNormalSS(&v20, &v20);
+        vec.vy = 0;
+        vec.vx = -0x100 - o->posX;
+        vec.vz = -0x100 - o->posZ;
+        VectorNormalSS(&vec, &vec);
         o->posY += o->velY;
-        o->posX += (v20.vx / 96);
-        o->posZ += (v20.vz / 96);
+        o->posX += (vec.vx / 96);
+        o->posZ += (vec.vz / 96);
 
         if (o->velY < 0x20) {
             o->velY += 2;
@@ -1301,19 +1301,19 @@ void FinalGet_BossUpdate_8013F464(void) {
         o->bob = 0;
 
         if (o->posY >= -0x980) {
-            v28.vx = o->posX;
-            v28.vy = -0xA40;
-            v28.vz = o->posZ;
-            Effect_Explosion_8006B450(v28.vx, -0xA40, v28.vz);
-            FinalGet_ChunksBurst_8013D364((Vec3u *)&v28);
+            burstPos.vx = o->posX;
+            burstPos.vy = -0xA40;
+            burstPos.vz = o->posZ;
+            Effect_Explosion_8006B450(burstPos.vx, -0xA40, burstPos.vz);
+            FinalGet_ChunksBurst_8013D364((Vec3u *)&burstPos);
             Camera_Shake_80048A20(2);
             Sound_PlaySE_800878D0(0x6C);
             FinalGet_RumbleStrong_8013D89C();
             FinalGet_BossPhase2Init_80140E70();
             FinalGet_SetBossState_8013F398(0x14);
-            o->velX = v20.vx / 128;
+            o->velX = vec.vx / 128;
             o->velY = -0x30;
-            o->velZ = v20.vz / 128;
+            o->velZ = vec.vz / 128;
             o->invuln = 0;
         }
         break;
@@ -1322,17 +1322,17 @@ void FinalGet_BossUpdate_8013F464(void) {
     if (D_80142320_bossCtl.state == 0xB || D_80142320_bossCtl.state == 0xC) {
         if (D_80142320_bossCtl.state == 0xB) {
             if (D_80142320_bossCtl.timer & 1) {
-                v20.vx = (RND() >> 4) & 0xFF0;
-                v20.vy = (RND() >> 4) & 0xFF0;
-                v20.vz = (RND() >> 4) & 0xFF0;
-                Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_801421A8_chargeRing, 1, 0, &v20);
+                vec.vx = (RND() >> 4) & 0xFF0;
+                vec.vy = (RND() >> 4) & 0xFF0;
+                vec.vz = (RND() >> 4) & 0xFF0;
+                Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_801421A8_chargeRing, 1, 0, &vec);
             }
 
             if ((D_80142320_bossCtl.timer & 3) == 0) { // the teleport-in template also serves the charge state
-                v20.vx = (RND() >> 4) & 0xFF0;
-                v20.vy = (RND() >> 4) & 0xFF0;
-                v20.vz = (RND() >> 4) & 0xFF0;
-                Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_80142154_teleportInRing, 1, 0, &v20);
+                vec.vx = (RND() >> 4) & 0xFF0;
+                vec.vy = (RND() >> 4) & 0xFF0;
+                vec.vz = (RND() >> 4) & 0xFF0;
+                Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_80142154_teleportInRing, 1, 0, &vec);
             }
         }
 
@@ -1762,10 +1762,10 @@ void FinalGet_ShieldRestore_80140F68(FinalGetBoss *boss, void *pos) {
 // At hp 0 the boss is re-registered as collision type 3 (monkey). The net's capture contact then reaches Game_Transition(0x21), which runs FinalGet_CaptureStart.
 void FinalGet_BossPhase2Update_80140FFC(void) {
     FinalGetBoss *o;
-    SVECTOR v10;
-    SVECTOR v18;
-    SVECTOR v20;
-    SVECTOR v28;
+    SVECTOR toPlayer;
+    SVECTOR toTarget;
+    SVECTOR vec; // offset from (-0x100, -0x100), then the rotated facing
+    SVECTOR velDir;
     MATRIX m;
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     SVECTOR pad;
@@ -1783,13 +1783,13 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
     s32 c;
 
     o = &D_80142338_boss;
-    v10.vy = 0;
+    toPlayer.vy = 0;
     D_80142318_bossCenterP2.vx = o->posX;
     D_80142318_bossCenterP2.vy = o->posY - 0x80;
     D_80142318_bossCenterP2.vz = o->posZ;
-    v10.vx = D_800EC2A0_player.posX - D_80142318_bossCenterP2.vx;
-    v10.vz = D_800EC2A0_player.posZ - D_80142318_bossCenterP2.vz;
-    dist = SquareRoot0(VectorNormalSS(&v10, &v10));
+    toPlayer.vx = D_800EC2A0_player.posX - D_80142318_bossCenterP2.vx;
+    toPlayer.vz = D_800EC2A0_player.posZ - D_80142318_bossCenterP2.vz;
+    dist = SquareRoot0(VectorNormalSS(&toPlayer, &toPlayer));
 
     if ((D_80142320_bossCtl.state >= 0x16 && D_80142320_bossCtl.state < 0x19) || (o->undefeated == 0 && D_80142320_bossCtl.capture == 0)) {
         if ((D_800EC410_game.frame & 3) == 0) {
@@ -1878,15 +1878,15 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
                 d = 0x190;
             }
 
-            o->velX -= v10.vx / d;
-            o->velZ -= v10.vz / d;
+            o->velX -= toPlayer.vx / d;
+            o->velZ -= toPlayer.vz / d;
         } else {
-            v18.vy = 0;
-            v18.vx = o->targetX - o->posX;
-            v18.vz = o->targetZ - o->posZ;
-            VectorNormalSS(&v18, &v18);
-            o->velX += v18.vx / 800;
-            o->velZ += v18.vz / 800;
+            toTarget.vy = 0;
+            toTarget.vx = o->targetX - o->posX;
+            toTarget.vz = o->targetZ - o->posZ;
+            VectorNormalSS(&toTarget, &toTarget);
+            o->velX += toTarget.vx / 800;
+            o->velZ += toTarget.vz / 800;
         }
 
         o->velX = (o->velX < -0x50) ? -0x50 : (o->velX > 0x50) ? 0x50 : o->velX;
@@ -1895,13 +1895,13 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         o->posZ += o->velZ;
         o->velX = o->velX * 7 / 8;
         o->velZ = o->velZ * 7 / 8;
-        v20.vy = 0;
-        v20.vx = o->posX + 0x100;
-        v20.vz = o->posZ + 0x100;
+        vec.vy = 0;
+        vec.vx = o->posX + 0x100;
+        vec.vz = o->posZ + 0x100;
 
-        if (VectorNormalSS(&v20, &v20) > 0x240000) {
-            o->posX = ((v20.vx * 3) >> 3) - 0x100;
-            o->posZ = ((v20.vz * 3) >> 3) - 0x100;
+        if (VectorNormalSS(&vec, &vec) > 0x240000) {
+            o->posX = ((vec.vx * 3) >> 3) - 0x100;
+            o->posZ = ((vec.vz * 3) >> 3) - 0x100;
         }
 
         o->pulse++;
@@ -1955,14 +1955,14 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         }
     }
 
-    v20 = o->dir;
-    v28.vy = 0;
-    v28.vx = o->velX;
-    v28.vz = o->velZ;
-    VectorNormalSS(&v28, &v28);
+    vec = o->dir;
+    velDir.vy = 0;
+    velDir.vx = o->velX;
+    velDir.vz = o->velZ;
+    VectorNormalSS(&velDir, &velDir);
 
-    if (((v20.vx * v28.vx + v20.vz * v28.vz) >> 12) < 0xFC2) {
-        if (v20.vz * v28.vx - v20.vx * v28.vz < 0) {
+    if (((vec.vx * velDir.vx + vec.vz * velDir.vz) >> 12) < 0xFC2) {
+        if (vec.vz * velDir.vx - vec.vx * velDir.vz < 0) {
             ang = -0x71;
         } else {
             ang = 0x71;
@@ -1970,7 +1970,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
 
         Matrix_Identity_8004639C(&m);
         RotMatrixY(ang, &m);
-        ApplyMatrixSV(&m, &v20, &o->dir);
+        ApplyMatrixSV(&m, &vec, &o->dir);
         VectorNormalSS(&o->dir, &o->dir);
     }
 
@@ -1991,8 +1991,8 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             o->animHold = 1;
             D_80142320_bossCtl.timer = 0x1E;
             o->invuln = 0x78;
-            o->knockX = -v10.vx / 48;
-            o->knockZ = -v10.vz / 48;
+            o->knockX = -toPlayer.vx / 48;
+            o->knockZ = -toPlayer.vz / 48;
             Sound_PlaySE_800878D0(0xB3);
             Sound_PlaySE_800878D0(0x6C);
 
@@ -2014,8 +2014,8 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             Effect_Spawn_80069918(0x109, &D_80142318_bossCenterP2);
             Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142318_bossCenterP2, 1, 0x200, 0);
             o->invuln = 0x18;
-            o->knockX = -v10.vx / 32;
-            o->knockZ = -v10.vz / 32;
+            o->knockX = -toPlayer.vx / 32;
+            o->knockZ = -toPlayer.vz / 32;
             Sound_PlaySE_800878D0(0x60);
             Sound_PlaySE_800878D0(0x69);
             FinalGet_FloorDebrisSpawn_801407E4((Vec3u *)&D_80142318_bossCenterP2, 0x20);

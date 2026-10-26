@@ -612,7 +612,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     PolyFT4Words *p;
     OtTag *ot;
     u16 clut;
-    u16 u0, v0;
+    u16 baseU, baseV;
     u8 du;
     u8 dv;
     u8 v, nv;
@@ -660,8 +660,8 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
     }
 
     clut = D_800B1C24_sphereTextures[kind & 0xFF].clut;
-    u0 = D_800B1C24_sphereTextures[kind & 0xFF].u0;
-    v0 = D_800B1C24_sphereTextures[kind & 0xFF].v0;
+    baseU = D_800B1C24_sphereTextures[kind & 0xFF].u0;
+    baseV = D_800B1C24_sphereTextures[kind & 0xFF].v0;
     du = D_800B1C24_sphereTextures[kind & 0xFF].du;
     dv = D_800B1C24_sphereTextures[kind & 0xFF].dv;
     p = D_800EC410_game.prim;
@@ -669,12 +669,12 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
 
     if (!(kind & 0x100)) {
         k = 0;
-        v = v0;
+        v = baseV;
 
         for (i = 0; i < 0x84; i += 12) {
             k++;
-            nv = v0 + dv * k / 11;
-            u = u0;
+            nv = baseV + dv * k / 11;
+            u = baseU;
             m = 0;
 
             for (j = i; j < i + 12; j++) {
@@ -687,7 +687,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
                 gte_nclip();
                 gte_stopz(&scr->opz);
                 m++;
-                nu = u0 + du * m / 11;
+                nu = baseU + du * m / 11;
                 p->tag.len = 9;
                 p->c0 = color | 0x2E000000;
                 p->xy0 = scr->sxy[j];
