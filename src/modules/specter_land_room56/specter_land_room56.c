@@ -1266,7 +1266,7 @@ void SpecterLand_Room56Boss_SetDroneAnim_8013F75C(Room56BossDrone *obj, s32 idx)
 }
 
 void SpecterLand_Room56Boss_DetachPart_8013F78C(Room56BossPart *part, s16 velX, s16 velY, s16 velZ) {
-    s16 rot[3];
+    s16 dir[3];
     void *pos;
 
     pos = &part->base;
@@ -1276,10 +1276,10 @@ void SpecterLand_Room56Boss_DetachPart_8013F78C(Room56BossPart *part, s16 velX, 
     part->attach = 2;
     part->fallFrames = 0;
     Effect_SpawnGlow_8006EDD8(pos, 0, 0x300, 0);
-    rot[0] = ((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 4) & 0xFF0;
-    rot[1] = ((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 4) & 0xFF0;
-    rot[2] = ((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 4) & 0xFF0;
-    Effect_SpawnRings_800702E4(pos, (RingEffect *)D_80144068_impactRing, 1, 0, (SVECTOR *)rot);
+    dir[0] = ((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 4) & 0xFF0;
+    dir[1] = ((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 4) & 0xFF0;
+    dir[2] = ((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 4) & 0xFF0;
+    Effect_SpawnRings_800702E4(pos, (RingEffect *)D_80144068_impactRing, 1, 0, (SVECTOR *)dir);
     Effect_Spawn_80069918(0x109, pos);
 }
 
