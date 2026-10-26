@@ -1,9 +1,9 @@
 #ifndef TVTOWERBOSS_H
 #define TVTOWERBOSS_H
 
-// TV Tower room 0x44 (BUILDC2): the flying boss, stage module bns.08A800
+// TV Tower room 0x44 (BUILDC2): the flying boss, stage overlay bns.08A800
 // (boss hook 1, TVTower_Boss_Init / _Camera / _Update). These types are
-// only valid inside that module: every global here is module-local BSS.
+// only valid inside that overlay: every global here is overlay-local BSS.
 // Evidence: docs/tv-tower.md ("The boss").
 
 // {first, last} frame of one animation; TVTower_BindActorModel_8013D1F0

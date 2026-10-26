@@ -1,7 +1,7 @@
 #ifndef CUTSCENE_H
 #define CUTSCENE_H
 
-// The story-cutscene module (bns 000000) and its module-local globals.
+// The story-cutscene overlay (bns 000000) and its overlay-local globals.
 // Evidence: docs/cutscenes.md.
 
 #include "libcd.h" // CdlLOC (strPos)
@@ -113,23 +113,23 @@ struct Unk801396E4;
 struct UnkArg8013808C;
 struct UnkBA20Arg3;
 
-// src/modules/cutscene/cutscene_cmd.c
+// src/overlays/cutscene/cutscene_cmd.c
 extern void Cutscene_CmdSetCameraScaled_80138114(s32 cmd, struct UnkArg8013808C *args);
 extern void Cutscene_CmdFadeTile_801383D4(s32 cmd, u8 *args);
 extern void Cutscene_BuildMatrix_801396E4(struct Unk801396E4 *mtx, s16 *key, s32 mode);
 
-// src/modules/cutscene/cutscene_object.c
+// src/overlays/cutscene/cutscene_object.c
 extern void Cutscene_BindObjects_8013998C(u32 *data);
 
-// src/modules/cutscene/cutscene_prim_flags.c
+// src/overlays/cutscene/cutscene_prim_flags.c
 extern s32 Cutscene_SetPrimFlags_8013B940(struct Prim *prims, s32 n, struct PrimSet *flags);
 
-// src/modules/cutscene/cutscene_text.c
+// src/overlays/cutscene/cutscene_text.c
 extern void Cutscene_LoadText_8013A910(s32 *data);
 extern void Cutscene_ClearWords_8013AB38(s32 *dst, s32 size);
 extern void Cutscene_CdReadStart_8013AE10(s32 dst, CdlFILE *file);
 
-// src/modules/cutscene/cutscene_vram.c
+// src/overlays/cutscene/cutscene_vram.c
 extern void Cutscene_DrawModel_8013BA20(void *ot, void *verts, struct BoundModel *obj, struct UnkBA20Arg3 *params);
 
 #endif

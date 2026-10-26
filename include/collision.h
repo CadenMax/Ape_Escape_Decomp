@@ -27,7 +27,7 @@ typedef struct CollisionShape {
     s16 attack;              // 0x24 read in a different role per type: the item id for Item_Collect_80078A78 (type 9,
                             //      Item_CheckPickup_80078918); otherwise shifted << 12 into the contact word of the shape it
                             //      touches (Collision_SphereVsBodies_80077F48, Collision_UpdateAttack_800780E8,
-                            //      Collision_RingVsPlayer_80077D78); stage modules
+                            //      Collision_RingVsPlayer_80077D78); stage overlays
                             //      read it through Collision_GetShape_800721D0
     s16 flags;              // 0x26 bit 14 = type-8 attacks ignore this type-3 body (Collision_UpdateAttack_800780E8); bit 15 = moves the player /
                             //      RC Car it pushes (set by Collision_Set_80071EA4 for type 3, read by Collision_PushBodies_8007780C)
@@ -41,7 +41,7 @@ typedef struct CollisionShape {
 } CollisionShape;
 
 // The head of an object that keeps one hit sphere near the player (the twin AddHitSphere functions of the boss
-// modules: TVTower_AddAttackShape_8013D3EC, FinalGet_AddHitSphere_8013D1FC, SpecterLand_Room56Boss_AddHitSphere_8013D33C,
+// overlays: TVTower_AddAttackShape_8013D3EC, FinalGet_AddHitSphere_8013D1FC, SpecterLand_Room56Boss_AddHitSphere_8013D33C,
 // ZakoAI_Type6C_BeamHitSphere_8013DB34): the shape, 0 while the player is far, and the position it is placed at.
 typedef struct HitSphereObj {
     CollisionShape *shape;  // 0x0 from Collision_AllocShape_80072280; 0 when the player is out of range

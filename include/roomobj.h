@@ -6,7 +6,7 @@
 
 // A room object: one collision box (lift, door, platform, switch, camera area...)
 // in D_800EC410_game.roomObjs[roomObjCount], 0x38 bytes each (Collision_PushOut_800734B0 steps
-// `i * 56`, several stage modules `idx * 0x38`). RoomObjs_Update_80088B98 runs
+// `i * 56`, several stage overlays `idx * 0x38`). RoomObjs_Update_80088B98 runs
 // D_800B3404_roomObjHandlers[kind & 0xFF](obj, i) on each one every frame, and the collision
 // queries (Collision_QuerySurface_80078CFC, Collision_FindObjUnder_80079328, Collision_PushOut_800734B0) test them by `shape`.
 // Fields 0x0C, 0x1C, 0x22 and 0x2A-0x36 are per-kind scratch; the kind x offset table is in docs/room-objects.md.
@@ -26,7 +26,7 @@ typedef struct RoomObj {
                             //   bns/062800 spin mechanisms redo the Init conversion as phase * 2 / 360
     s16 model;              // 0x0E index into D_800B4E24_roomModels (RoomModel), -1 = none
     u16 shape;              // 0x10 collision shape: bits 12-15 pick the D_800B21E8_objShapeFns test, low byte the sub-shape
-    u16 kind;               // 0x12 low byte indexes D_800B3404_roomObjHandlers: 0 fall, 1 push block, 2 path lerp, 3-5 orbit, 6 turntable, 7/11 none, 8/12/14 path step, 9 area box (pushes by unk2A..2E*unk1C and feeds Room_AreaAt), 10 externally moved, 13 stage-module handler (0x8013FE4C, an overlay-slot address modules share; in bns.09C000 it is SpecterLand_RideUpdate_8013FE4C, the Specter Land ride; other users unverified); bits 8-11 motion axis/mode, bits 12-15 direction
+    u16 kind;               // 0x12 low byte indexes D_800B3404_roomObjHandlers: 0 fall, 1 push block, 2 path lerp, 3-5 orbit, 6 turntable, 7/11 none, 8/12/14 path step, 9 area box (pushes by unk2A..2E*unk1C and feeds Room_AreaAt), 10 externally moved, 13 stage-overlay handler (0x8013FE4C, an overlay-slot address overlays share; in bns.09C000 it is SpecterLand_RideUpdate_8013FE4C, the Specter Land ride; other users unverified); bits 8-11 motion axis/mode, bits 12-15 direction
     u16 colFlags;           // 0x14 collision flags (0x8000 to Collision_ShapeFilter_80079A88, 0x2000 = not for query mode 2)
     u16 surface;            // 0x16 surface code the collision query returns (Collision_QuerySurface_80078CFC); RoomObj_SurfaceSoundId_8005BBB8 maps it to a sound
     u16 flags;                  // 0x18 low nibble mode (1 = links only, 2 = running, 3 = off), bit 8 link latch, bit 15 collision off (skipped by the collision/floor queries, areaMask 0 at room start; doors set it while they move, hidden boxes keep it)
@@ -110,7 +110,7 @@ typedef struct LinkNode {
 // one as a 12-halfword struct). The entries come in groups (MechanismGroup); group i
 // belongs to handler i of the room's table D_800AF948_mechanismTables[room], and Mechanisms_StartRoom_8005B558
 // (room start) / Mechanisms_UpdateRoom_8005B6AC (each non-exit frame of Game_InGame) call that handler with each entry of
-// the group. So the mechanism handlers in main and in the stage modules take a
+// the group. So the mechanism handlers in main and in the stage overlays take a
 // Mechanism *. Mechanism_Trigger_8008FD10(idx, from) triggers entry idx. Fields 0x06-0x14 are per type.
 typedef struct Mechanism {
     s16 type;               // 0x00 mechanism type (the switch in Mechanism_Trigger_8008FD10)

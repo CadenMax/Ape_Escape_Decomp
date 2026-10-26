@@ -1,4 +1,4 @@
-// debris.h: the shard / debris effect that nine stage modules each carry a copy of (FinalGet_ChunksUpdate_8013D4CC and
+// debris.h: the shard / debris effect that nine stage overlays each carry a copy of (FinalGet_ChunksUpdate_8013D4CC and
 // FinalGet_FloorDebrisUpdate_801409D4 in final_get, Mechanism_DebrisUpdate_* in rooms 0x51, 0x53 and 0x4E-0x55,
 // Mechanism_ShellShardsUpdate_* in rooms 0x38-0x3A and 0x3F-0x43, SpecterLand_Room46Boss_DebrisUpdate_8013DA4C,
 // SpecterLand_Room56Boss_UpdateShards_8013D60C, TVTower_UpdateDebris_8013D6BC): each piece is up to four triangles

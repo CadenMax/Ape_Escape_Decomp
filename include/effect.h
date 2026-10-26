@@ -70,7 +70,7 @@ extern void Effect_Explosion_8006B450(s16, s16, s16);
 
 // A ring effect (0x54 bytes): an entry of D_800BAFC0_rings[16] (Effect_AllocRing_8006FEDC), or a template that
 // Effect_SpawnRingsStep_80070190 copies into one (D_800B1D08_ringTemplate1, D_800B1974_lightColumnRings[], the
-// stage modules' own tables). Effect_UpdateRings_8006FF48 runs it and Effect_DrawRing_8006FA70 draws it.
+// stage overlays' own tables). Effect_UpdateRings_8006FF48 runs it and Effect_DrawRing_8006FA70 draws it.
 typedef struct RingEffect {
     SVECTOR pos;            // 0x00 ring centre (Effect_DrawRing_8006FA70's translation); Effect_SpawnRingsStep_80070190 copies the spawn position in
     s16 r1Z;                // 0x08 local z of every r1-radius vertex (the r2 vertices get z 0)

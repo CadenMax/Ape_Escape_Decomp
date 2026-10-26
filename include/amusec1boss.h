@@ -1,9 +1,9 @@
 #ifndef AMUSEC1BOSS_H
 #define AMUSEC1BOSS_H
 
-// Specter Land room 0x47 (AMUSEC1): the type 0x56 -> 0x39 fight, stage module bns.098000
+// Specter Land room 0x47 (AMUSEC1): the type 0x56 -> 0x39 fight, stage overlay bns.098000
 // (ZAKO handlers only: ZakoAI_Type56_Update_8013EE4C, ZakoAI_Type39_Update_8013F7A8).
-// These types are only valid inside that module: every global here is module-local BSS.
+// These types are only valid inside that overlay: every global here is overlay-local BSS.
 // Evidence: docs/specter-land.md ("Room 0x47: types 0x56 -> 0x39").
 
 // {first, last} frame of one animation; a satellite's anims points at an array
@@ -49,7 +49,7 @@ typedef struct Type56Satellite {
     u8 pad78[2];
     s8 hasColl;             // 0x7A collision shape and target registered (SatelliteAddCollision)
     u8 pad7B;
-    s8 unk7C;               // 0x7C SatelliteDraw: while nonzero, counts down with a pulsing tint and a scale; never set in this module
+    s8 unk7C;               // 0x7C SatelliteDraw: while nonzero, counts down with a pulsing tint and a scale; never set in this overlay
     u8 timer;               // 0x7D orbiting: launch delay (id * 0x33); launched: frames until it explodes (0x46)
     s8 loopSE;              // 0x7E looping sound slot (SE 0x70AF; -1 = none)
     u8 pad7F[5];

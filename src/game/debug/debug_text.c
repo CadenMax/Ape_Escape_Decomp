@@ -604,7 +604,7 @@ void DebugText_Log_8008D144(s32 text, s32 value) {
 // Game mode 6, a debug "MINI GAME" menu (only reachable from the title's dead
 // debug exit -4). Rows SKI / BOXING run Minigame_Run; Start confirms, Select leaves (999).
 // Result 2 (row "?????") runs GalaxyMonkey_Main from file 0x1AB, result 3 passes
-// D_800B36D8_debugSceneIdx to func_80136074 of file 0x180 (the cutscene module) and result 4
+// D_800B36D8_debugSceneIdx to func_80136074 of file 0x180 (the cutscene overlay) and result 4
 // starts attract demo D_800B36DC_debugDemoIdx (room 0x63 + idx, mode 0x24), but those are
 // unreachable: the cursor wraps at 2 and only rows below 2 are returned.
 s32 DebugMinigameMenu_Main_8008D2D0(void) {

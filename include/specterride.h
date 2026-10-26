@@ -1,7 +1,7 @@
 #ifndef SPECTERRIDE_H
 #define SPECTERRIDE_H
 
-// Module-local types of the Specter Land ride module (bns 09C000, rooms 0x48-0x4C).
+// Overlay-local types of the Specter Land ride overlay (bns 09C000, rooms 0x48-0x4C).
 // The ride car itself is in include/ridecar.h. Evidence: docs/specter-land.md.
 
 // A looping sound effect the ride keeps: D_801434C0_rideLoopSE_50AD (SE 0x50AD), D_801434C4_rideLoopSE_50AE

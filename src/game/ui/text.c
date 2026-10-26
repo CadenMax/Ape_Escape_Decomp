@@ -49,7 +49,7 @@ extern u8 D_800B3700_textWidths[];
 // Draws one glyph at the text pen D_800DF8D0_textPos and advances the pen. Plain chars: the font glyph twice as SPRT
 // code 0x67, at x and x+1, advancing by D_800B3700_textWidths + 1 (no +1 for 0xCC / 0xCE); other bytes below 0x10 draw
 // nothing. 0x100 / 0x200 codes: one SPRT code 0x65 from the glyph tables D_800B37F8_esc0AGlyphs / D_800B3860_esc0BGlyph1to10-D_800B3880_esc0BGlyphOther. 0x0D returns
-// the pen to lineStartX and moves down 0x12. Text_Print_8008DEA8, the message window, the cutscene module (bns.000000)
+// the pen to lineStartX and moves down 0x12. Text_Print_8008DEA8, the message window, the cutscene overlay (bns.000000)
 // and Galaxy Monkey (bns.0C4800) call it once per glyph.
 // Every caller passes a third argument (0, or 1 from the message window); the body never reads it.
 void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused) {

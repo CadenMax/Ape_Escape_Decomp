@@ -1,9 +1,9 @@
 #ifndef ROOM56BOSS_H
 #define ROOM56BOSS_H
 
-// Specter Land room 0x56 (AMUSEF9): the two-phase boss, stage module bns.0B0000
+// Specter Land room 0x56 (AMUSEF9): the two-phase boss, stage overlay bns.0B0000
 // (boss hook 3, SpecterLand_Room56Boss_Init / _CameraHook / _Update). These types
-// are only valid inside that module: every global here is module-local BSS.
+// are only valid inside that overlay: every global here is overlay-local BSS.
 // Evidence: docs/specter-land.md ("Room 0x56: the two-phase boss").
 
 // {first, last} frame of one animation; the anim tables that
@@ -32,7 +32,7 @@ typedef struct Room56BossPart {
     u8 pad30[0x14];
     s16 radius;             // 0x44 collision radius (0x258 body parts, 0x200 core)
     s16 height;             // 0x46 collision height (0x384)
-    s16 hitWord;             // 0x48 set to 0 at Init / StartPhase2; not read in this module
+    s16 hitWord;             // 0x48 set to 0 at Init / StartPhase2; not read in this overlay
     s16 collFlags;          // 0x4A collision flags (-0x4000)
     u8 pad4C[4];
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack, see collision.h), low 12 bits collider index
@@ -114,7 +114,7 @@ typedef struct Room56BossCtl {
     Room56BossAnimRange *animTable; // 0x08 the body's, then the phase-2 body's
     u8 state;               // 0x0C phase 1: 0 idle (picks the attack), 1 intro, 2 drone attack, 3 slam, 4 beams, 6 mortar charge, 7 launch, 8 recover, 10/11 arm exposed, 12 arm hit, 13/14 body explodes; phase 2 has its own (5 core open, 7 core hit, 8-10 death)
     u8 hitTimer;            // 0x0D no hits count while > 0 (phase 1: 0xC blocked / 0x1E real; phase 2: 0x1E blocked / 0x3C real)
-    u8 dormant;             // 0x0E 1 from Init until SpecterLand_Room56Boss_StartFight clears it (caller: Mechanism_Room56BossEventUpdate_80145684 in bns.0B7000, room 0x56's mechanism module); the camera hook is off meanwhile
+    u8 dormant;             // 0x0E 1 from Init until SpecterLand_Room56Boss_StartFight clears it (caller: Mechanism_Room56BossEventUpdate_80145684 in bns.0B7000, room 0x56's mechanism overlay); the camera hook is off meanwhile
     u8 phase;               // 0x0F 0 = seven-part body, 1 = phase-2 body (StartPhase2)
     s16 timer;              // 0x10 state timer
     u16 frameCount;         // 0x12 +1 per frame, drives the blinks

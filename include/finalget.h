@@ -1,9 +1,9 @@
 #ifndef FINALGET_H
 #define FINALGET_H
 
-// Final Get, room 0x57 (EXSTG1): the two-phase boss, stage module bns.0BC000
+// Final Get, room 0x57 (EXSTG1): the two-phase boss, stage overlay bns.0BC000
 // (boss hook 5, FinalGet_BossInit / _CameraFollow / _BossUpdate). These types
-// are only valid inside that module: every global here is module-local BSS.
+// are only valid inside that overlay: every global here is overlay-local BSS.
 // Evidence: docs/final-get.md.
 
 // {first, last} frame of one animation; FinalGet_BindModel_8013D000 writes a
@@ -42,7 +42,7 @@ typedef struct FinalGetBoss {
     u8 pad30[0x14];
     s16 radius;             // 0x44 collision radius (0xB4; phase 2 0x80, the shield's size while it is up)
     s16 height;             // 0x46 collision height (0x320; phase 2 0x100)
-    s16 hitWord;             // 0x48 1 at Init, 0 once caught-able; not read in this module
+    s16 hitWord;             // 0x48 1 at Init, 0 once caught-able; not read in this overlay
     s16 collFlags;          // 0x4A collision flags (-0x3E00; -0x8000 as a monkey)
     u8 pad4C[4];
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack), low 12 bits collider index

@@ -83,7 +83,7 @@ typedef struct CardFile {
 
 // The card request state D_800E3940_card (0x10 bytes; D_800E3950_cd follows). Card_Request_80010000
 // sets `op` and `status` = 1, Card_Callback_800104E0 turns the libmcrd result into `status`, and
-// Card_Retry_800106C4 counts `retries`. The memory card module (bns.00E000) polls `status` every frame.
+// Card_Retry_800106C4 counts `retries`. The memory card overlay (bns.00E000) polls `status` every frame.
 // Absolute aliases stay as they are: D_800E3944_cardOp = op, D_800E3946_cardSlot = slot,
 // D_800E3948_cardRetries = retries, D_800E394C_cardPocketImage = pktData. Evidence: docs/memory-card.md.
 typedef struct CardState {
@@ -126,15 +126,15 @@ extern void Save_CurrentScore_80098168(void);
 #endif
 extern s32 Save_CompletionScore_8009824C(struct CardSlotScore *save);
 
-// src/modules/memory_card/card_draw.c
+// src/overlays/memory_card/card_draw.c
 extern u8 *CardMenu_GetMonkeyBookText_8013FC50(void);
 extern int CardMenu_PocketDrawMenu_8013FE14(int selected, short *enabled);
 
-// src/modules/memory_card/card_menu.c
+// src/overlays/memory_card/card_menu.c
 extern void CardMenu_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY);
 extern s32 CardMenu_DrawMainWindow_80139A54(s32 unused);
 
-// src/modules/memory_card/card_thread.c
+// src/overlays/memory_card/card_thread.c
 extern s32 CardMenu_ThreadStart_80141A40(s32 entry);
 extern s32 CardMenu_ThreadVSync_80141B64(void);
 

@@ -159,7 +159,7 @@ s32 RoomObjs_Init_80088750(void) {
     return 0;
 }
 
-// Returns D_800B3444_kind13Obj, the index of the kind-13 room object RoomObjs_Init handed to the stage module.
+// Returns D_800B3444_kind13Obj, the index of the kind-13 room object RoomObjs_Init handed to the stage overlay.
 // RoomObj_Kind13Index_80088A84 - verified byte-identical
 int RoomObj_Kind13Index_80088A84(void) {
     return D_800B3444_kind13Obj;
@@ -779,7 +779,7 @@ s32 RoomObjKind08_PathStep_80089E4C(RoomObj *obj, s16 id) {
     return 0;
 }
 
-// D_800B3404_roomObjHandlers[9], the kind-9 area box: while Spike (or the RC car) is inside, moves him by (unk2A, unk2C, unk2E) * unk1C per frame; sub-kind 0x300 adds to his move vector instead (halved in stateFlags class 0x80; in room 0x1D it also calls func_8013FC18), 0x800 only calls the stage module's func_8013FC18, 0x100 moves him only in class 0xC0. The RC car is moved for every sub-kind except 0x300 and 0x800.
+// D_800B3404_roomObjHandlers[9], the kind-9 area box: while Spike (or the RC car) is inside, moves him by (unk2A, unk2C, unk2E) * unk1C per frame; sub-kind 0x300 adds to his move vector instead (halved in stateFlags class 0x80; in room 0x1D it also calls func_8013FC18), 0x800 only calls the stage overlay's func_8013FC18, 0x100 moves him only in class 0xC0. The RC car is moved for every sub-kind except 0x300 and 0x800.
 s32 RoomObjKind09_AreaPush_8008A590(RoomObj *a) {
     Player *p;
     RCCar *q;

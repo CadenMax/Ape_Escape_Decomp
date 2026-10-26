@@ -3,8 +3,8 @@
 
 #include "pad.h"
 
-// Galaxy Monkey, the Time Station arcade shooter (KKIIDDZZ module bns.0C4800,
-// loaded at 0x80136000). Only this module uses these globals; other modules
+// Galaxy Monkey, the Time Station arcade shooter (KKIIDDZZ overlay bns.0C4800,
+// loaded at 0x80136000). Only this overlay uses these globals; other overlays
 // load their own code and data at the same addresses. Several fields are also
 // reached through absolute aliases, which stay as they are:
 // D_8013F424 = playState.spawnDirX/Y as one word, D_8013F430_level = playState.level,
@@ -37,7 +37,7 @@ typedef struct GalaxyBody {
     s32 posZ;               // 0x2C depth: 0xA40 for enemies, 0x3D8 for a respawned ship
     s32 moveX;              // 0x30 enemy velocity, clamped to +-0x10 by types 1-3
     s32 moveY;              // 0x34
-    s32 unk38;              // 0x38 player.h's moveZ slot; never read or written in this module
+    s32 unk38;              // 0x38 player.h's moveZ slot; never read or written in this overlay
     u8 pad3C[8];
     s16 radius;             // 0x44 hit radius: GalaxyMonkey_CheckEnemyHits_8013A308; types 1-3 set it from their scale
     s16 pad46;

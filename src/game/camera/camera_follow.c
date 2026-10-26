@@ -1021,7 +1021,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
 }
 
 // Slingshot aim marker. Camera_FirstPerson calls it in the target view (camSlingshotAim); Camera_FollowStep and
-// four stage-module cameras call it outside it with the Slingshot held. In the target view it draws a textured
+// four stage-overlay cameras call it outside it with the Slingshot held. In the target view it draws a textured
 // sprite (the same quad twice) at the screen centre (0xC0, 0x80), pulsing in player states 0x82-0x84 / 0x86.
 // Otherwise, only in those states, the left stick turns the camera actor's yaw (o->yaw) and its Y moves
 // scratchpad[1], and the sprite is drawn at half size at a point ahead of Spike and 0x80 above his feet, with
@@ -1243,7 +1243,7 @@ void Camera_ForceFollow_8004B5A0(void) {
     D_800E69D2_camForceFollow = 1;
 }
 
-// playerMode 1 (riding the kind-1 vehicle) camera: calls D_80141390_specterFactoryTankCams[idx] (room 0x38) or D_8014440C_tvTowerTankCams[idx] (room 0x42), the bns 078000 / 082800 modules' tables, with arg.
+// playerMode 1 (riding the kind-1 vehicle) camera: calls D_80141390_specterFactoryTankCams[idx] (room 0x38) or D_8014440C_tvTowerTankCams[idx] (room 0x42), the bns 078000 / 082800 overlays' tables, with arg.
 // Callers pass only idx and arg: tbl is never passed, so in any other room the call goes through whatever a2 holds.
 void Camera_CallVehicleHook_8004B5B0(int idx, int arg, VehicleCamFn *tbl) {
     if (D_800EC410_game.room == 0x38) {

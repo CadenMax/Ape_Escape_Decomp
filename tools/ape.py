@@ -13,13 +13,13 @@ $APE_IMAGE selects which code image every geometry-reading subcommand works on
 (main by default; build.sh takes it from its `image` argument, falling back to an
 inherited $APE_IMAGE -- it used to export `main` over the caller's). Overlay output
 is kept separate from the main EXE's: every image builds into its own $APE_BUILD.
-  bns-segments                        split KKIIDDZZ.BNS into its ~50 modules
+  bns-segments                        split KKIIDDZZ.BNS into its ~50 overlays
                                       and recover each one's load address from
                                       its own jal targets -> tools/bns_segments.json
-                                      (modules too small for that test take an
+                                      (overlays too small for that test take an
                                       address measured in PCSX-Redux, listed in
                                       BNS_RUNTIME_LOADS: confidence 'runtime')
-  bns-carve --image bns.<OFFSET>      carve one of those modules out of the
+  bns-carve --image bns.<OFFSET>      carve one of those overlays out of the
                                       container into orig/, where it is an
                                       ordinary header-less image the rest of
                                       the build treats like any other
@@ -48,7 +48,7 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
   src-layout [--dry-run]              move every src/ file to the folder
                                       tools/images.json + tools/src_layout.json
                                       give it (subsystem folders by name prefix,
-                                      named BNS module folders) and rewrite every
+                                      named BNS overlay folders) and rewrite every
                                       path and Markdown link that names one
   expand-macros                       stdin->stdout asm filter (period-correct gas
                                       div traps + `move`, the two nops between an
@@ -162,7 +162,7 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       writes psyq_names.json (grid tooltips)
                                       + psyq_link.json (gen-link relinks
                                       those modules from the SDK objects at
-                                      build time, a BNS module its rows of
+                                      build time, a BNS overlay its rows of
                                       psyq_link.bns.json; one that also holds
                                       decompiled C stays asm, shown as Psy-Q
                                       asm); a placement must start a
@@ -325,7 +325,7 @@ def cmd_extract_disc(args):
     # The overlays are not reachable through SYSTEM.CNF -- they are loaded by
     # the game at runtime -- so they are carved by the LBA/size recorded in
     # tools/images.json. KKIIDDZZ.BNS has no PS-EXE header (it is a container
-    # of separately-loaded modules), so it is written without the magic check.
+    # of separately-loaded overlays), so it is written without the magic check.
     for img in images():
         if img["key"] == "main":
             continue
@@ -499,7 +499,7 @@ def _add_div_mflo_nops(out, div_mf):
     when the next instruction reads the quotient it inserts a nop. MINI1 and
     MINI2 show the shape in 22 open functions and NO function in either image
     reads a div result directly (2026-09-16), while main, mini3 and the BNS
-    modules do (9 matched main units), so it is per image: images.json
+    overlays do (9 matched main units), so it is per image: images.json
     "div_mflo_nop". GNU as never inserts it, so it is added here, scanning
     past labels and directives the way an assembler's hazard check does."""
     for idx, rd in reversed(div_mf):
@@ -1183,7 +1183,7 @@ def src_files():
     order.
 
     src/ has one directory per code image on the disc (src/game for the boot
-    EXE, src/modules and src/minigames/ski_kidz_racing..3 for the overlays -- see tools/images.json).
+    EXE, src/overlays and src/minigames/ski_kidz_racing..3 for the overlays -- see tools/images.json).
     Scoping to one image is what keeps a MINI3 unit out of the main EXE's build
     once overlay work starts: every unit's address decides where it links, and
     the overlays load at 0x80100000, inside no main-EXE span.
@@ -1558,15 +1558,15 @@ def _psyq_func_solve(relocs, body, hit, values, word, half, raw, gp0):
 
 
 def _bns_link_map(key):
-    """A BNS module's rows of tools/psyq_link.bns.json (one file for the whole
+    """A BNS overlay's rows of tools/psyq_link.bns.json (one file for the whole
     container, keyed by container offset), re-keyed by load address like an
-    image's own psyq_link file; None when the image is not a BNS module."""
+    image's own psyq_link file; None when the image is not a BNS overlay."""
     return _psyq_json(key, "link") if key.startswith("bns.") else None
 
 
 def _psyq_link_map():
     """The relink map gen-link uses for the selected image: its psyq_link file,
-    or for a BNS module its rows of psyq_link.bns.json; None when there is none."""
+    or for a BNS overlay its rows of psyq_link.bns.json; None when there is none."""
     if PSYQ_LINK.exists():
         return json.loads(PSYQ_LINK.read_text())
     return _bns_link_map(IMAGE_KEY)
@@ -1642,7 +1642,7 @@ def _emit_exe_header(gen_dir):
     would only show up as a link-time ASSERT much later)."""
     img = image_by_key(IMAGE_KEY)
     head = (ROOT / "orig" / img["file"]).read_bytes()[:FILE_BASE]
-    # a carved BNS module is header-less (FILE_BASE 0): the file starts at the
+    # a carved BNS overlay is header-less (FILE_BASE 0): the file starts at the
     # load address, so there is nothing to copy and the unit is empty
 
     out = [f"/* {img['file']} PS-EXE header, copied verbatim from the original",
@@ -1678,10 +1678,10 @@ def check_c_sources(paths):
 
 # A reference by the old address name (func_80114F98) to a function that now has a real name
 # (Boxing_DrawFrame_80114F98) still links: gen-undefined defines every func_ADDR symbol from its
-# address, so the build cannot catch it. Addresses are unique only per image (the BNS modules share
+# address, so the build cannot catch it. Addresses are unique only per image (the BNS overlays share
 # load addresses, the minigames overlap), so a reference is stale only when the address is named in
 # the image the file belongs to: its src/ directory, or for an include/ header every image whose
-# sources include it. A BNS module also sees the main EXE's names (it calls into the resident EXE).
+# sources include it. A BNS overlay also sees the main EXE's names (it calls into the resident EXE).
 _FUNC_REF_RE = re.compile(r"\bfunc_([0-9A-Fa-f]{8})\b")
 _INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
 
@@ -1763,7 +1763,7 @@ def stale_func_refs(keys):
 
 # Every declaration of a function must match its definition. Addresses and names are unique only per
 # image, so a declaration is compared with the definition in the image of the file it is compiled
-# into (a BNS module also with the main EXE's, which it calls into); a header's declaration is checked
+# into (a BNS overlay also with the main EXE's, which it calls into); a header's declaration is checked
 # in every file that includes it. Types are compared as C sees them (typedefs resolved, so s32 and int
 # are the same), from clang's AST of each file. A call with no prototype in scope is a missing
 # declaration. An unprototyped K&R declaration `T f();` is allowed only with a comment on its line or
@@ -2370,7 +2370,7 @@ _SDK_SYNTHETIC = re.compile(r"^LIB[A-Z0-9]+_[A-Z0-9]+_[0-9A-F]+$")
 
 def _sdk_symbol_addrs():
     """Real Psy-Q symbol name -> address for the SDK functions linked into the selected image (its
-    psyq_names file; main's for a BNS module, which calls into the main EXE). Synthetic labels and names
+    psyq_names file; main's for a BNS overlay, which calls into the main EXE). Synthetic labels and names
     found at more than one address are left out. Lets C call SDK functions by their own names
     while undefined symbols stay resolvable."""
     files = [ROOT / "tools" / "psyq_names.json"] if IMAGE_KEY.startswith("bns") else [PSYQ_NAMES]
@@ -2947,7 +2947,7 @@ def image_gp():
 
 
 def image_by_key(key):
-    # `bns.<OFFSET>` is one module carved out of the KKIIDDZZ.BNS container.
+    # `bns.<OFFSET>` is one overlay carved out of the KKIIDDZZ.BNS container.
     # There are 50 and their load addresses are recovered rather than recorded,
     # so they are resolved from tools/bns_segments.json instead of declared in
     # tools/images.json -- see bns_segment_image.
@@ -2983,7 +2983,7 @@ def select_image(key):
     img = image_by_key(key)
     orig = ROOT / "orig" / img["file"]
     if "bns_offset" in img:
-        # A carved BNS module is a header-less image: nothing precedes its
+        # A carved BNS overlay is a header-less image: nothing precedes its
         # code, so FILE_BASE is 0 and the whole file is the loaded image. The
         # rest of the build reads only these three globals, which is why a
         # segment needs no special case anywhere downstream.
@@ -3092,13 +3092,13 @@ def cmd_disasm(args):
                  f"`ape.py extract-disc <image.bin> orig --all`")
     data = src.read_bytes()
     if "bns_offset" in img:
-        # a carved BNS module: no header, and its load address was recovered
+        # a carved BNS overlay: no header, and its load address was recovered
         # by `ape.py bns-segments` rather than read off the disc
         t_off, t_addr, t_size = 0, int(img["load"], 16), len(data)
     elif data[:8] != b"PS-X EXE":
         sys.exit(f"disasm: {img['file']} has no PS-EXE header, so its load "
                  f"address is unknown — nothing to disassemble against "
-                 f"(KKIIDDZZ.BNS is a container of separately-loaded modules; "
+                 f"(KKIIDDZZ.BNS is a container of separately-loaded overlays; "
                  f"disassemble one with --image bns.<OFFSET>)")
     else:
         _pc, _gp, t_addr, t_size = psx_exe_geometry(data)
@@ -3902,11 +3902,11 @@ def _psyq_try_relink(mod_parts, text_sid, body, mask, hit, known_syms,
 
 
 # ---- header-less images: KKIIDDZZ.BNS --------------------------------------
-# The BNS is a container of sector-aligned overlay modules with no PS-EXE
-# header, and the game loads different modules into the SAME address slot, so
+# The BNS is a container of sector-aligned overlays with no PS-EXE
+# header, and the game loads different overlays into the SAME address slot, so
 # there is no single file->vaddr mapping to hand the matcher. The way in is
 # that a placement's own bytes carry its address: a jal relocated against
-# `sectbase + const` encodes the finished absolute target, so the module's
+# `sectbase + const` encodes the finished absolute target, so the overlay's
 # base is `target - const`, and the relink proof then either confirms that
 # address byte-for-byte or throws the placement away. Matching the BNS
 # therefore *recovers* load addresses instead of requiring them -- which is
@@ -3998,7 +3998,7 @@ def _psyq_self_base(parts, sid, data, off):
 
 
 def _bns_segments(data):
-    """The container's module boundaries: a module is padded with zeros out to
+    """The container's overlay boundaries: an overlay is padded with zeros out to
     the next 2 KB sector, so every sector-aligned offset that ends a run of
     zeros starts one. Used only to report which segment a proven placement
     pins -- the matcher itself never needs the segmentation."""
@@ -4032,11 +4032,11 @@ def _psyq_func_starts(data, lo, hi):
 
 
 # ==============================================================================
-# bns-segments: recover where each KKIIDDZZ.BNS module loads
+# bns-segments: recover where each KKIIDDZZ.BNS overlay loads
 # ==============================================================================
 # Nothing on the disc records it -- the container has no header and the loader
-# assigns each module a base at runtime. psyq-match proves an address whenever
-# a module happens to carry SDK code, but only 2 of the 50 segments do. The
+# assigns each overlay a base at runtime. psyq-match proves an address whenever
+# an overlay happens to carry SDK code, but only 2 of the 50 segments do. The
 # other 48 come out of the game code itself, on the same principle: a `jal` is
 # assembled with its FINISHED absolute target, so under the correct base every
 # call that stays inside the segment lands exactly on a function start.
@@ -4045,9 +4045,9 @@ def _psyq_func_starts(data, lo, hi):
 # segment's words, so a base satisfying 70 calls at once is not a coincidence,
 # and a wrong base is refuted immediately by the calls that miss. The earlier
 # whole-file base search failed (6% against a 1.2% control) because it asked
-# one base to explain all 50 modules; asked per segment, the same test answers.
+# one base to explain all 50 overlays; asked per segment, the same test answers.
 #
-# The loader reuses two slots -- a module at 0x80136000 and one at 0x8013D000
+# The loader reuses two slots -- an overlay at 0x80136000 and one at 0x8013D000
 # are resident together, which is why they call into each other. Candidates are
 # those two plus whatever the calls themselves vote for, so a third slot would
 # be found rather than forced into one of the known two.
@@ -4058,7 +4058,7 @@ BNS_SEGMENTS = ROOT / "tools" / "bns_segments.json"
 
 
 def _bns_used_end(data, start, end):
-    """A module is zero-padded out to its next 2 KB sector; the padding is not
+    """An overlay is zero-padded out to its next 2 KB sector; the padding is not
     part of what gets loaded."""
     while end > start and data[end - 4:end] == b"\x00\x00\x00\x00":
         end -= 4
@@ -4081,7 +4081,7 @@ def _bns_score_base(base, start, end, starts, targets, main_lo, main_hi):
     """(hit, miss, stray) for one candidate base, counting only targets in
     overlay RAM -- the ones this base is answerable for.
 
-    Measured across all 50 modules, no segment ever calls a *different*
+    Measured across all 50 overlays, no segment ever calls a *different*
     resident overlay, so every overlay-RAM target should be its own: hit if it
     lands on a function start under this base, miss if it lands anywhere else.
     Misses are the falsifier, and for a correct base there are almost none.
@@ -4089,8 +4089,8 @@ def _bns_score_base(base, start, end, starts, targets, main_lo, main_hi):
     `stray` is separate and belongs to no base: targets like 0x8C3C3C3C that
     are not plausible code addresses at all. Those are the segment's DATA being
     read as instructions -- 0x8C3C3C3C alone accounts for 312 of them -- so a
-    high stray count measures how much data a module carries, not how wrong the
-    base is. Scoring against it would reject data-heavy modules for no reason."""
+    high stray count measures how much data an overlay carries, not how wrong the
+    base is. Scoring against it would reject data-heavy overlays for no reason."""
     hit = miss = stray = 0
     size = end - start
     for t in targets:
@@ -4141,7 +4141,7 @@ def _bns_recover(data, segs, main_lo, main_hi):
 
         # a base has to explain nearly every overlay-RAM call, not merely
         # collect a few: 12 of them at 90% is already odds of millions to one
-        # against, since function starts are ~1.5% of a module's words
+        # against, since function starts are ~1.5% of an overlay's words
         ram = hit + miss
         if ram >= 12 and hit >= ram * 0.90:
             verdict = "proven"
@@ -4160,7 +4160,7 @@ def _bns_recover(data, segs, main_lo, main_hi):
                "relink": pinned.get(start)}
 
 
-# Load addresses observed in the running game for modules too small for the
+# Load addresses observed in the running game for overlays too small for the
 # call test to place: with the room loaded in PCSX-Redux, the segment's bytes
 # sit in RAM at this address (docs/backlog.md, "Unplaced BNS segments").
 # Applied only where the call test returns 'unresolved'; a call-test verdict
@@ -4172,14 +4172,14 @@ BNS_RUNTIME_LOADS = {
     0x0A2800: 0x8013D000,  # room 0x4D: all 968 bytes
     0x0C2000: 0x8013D000,  # room 0x13, Buzz Attack race (game mode 0xB): 3,884 / 3,892 bytes
     # Never loaded by the retail game: seen after pointing D_800AFB10_modeTable entries at their
-    # KKIIDDZZ file in RAM, so Game_Main read the file to its mode-module address
+    # KKIIDDZZ file in RAM, so Game_Main read the file to its mode's overlay address
     0x00C800: 0x80136000,  # file 0x184, mode 7's own entry: all 1,032 bytes ("STAGE0 Demo")
     0x0D9000: 0x80136000,  # file 0x1B0, in no table: 809 / 812 bytes (one run-time pointer word)
 }
 
 
 def cmd_bns_segments(args):
-    """Split KKIIDDZZ.BNS into its modules and recover each one's load address,
+    """Split KKIIDDZZ.BNS into its overlays and recover each one's load address,
     writing tools/bns_segments.json. That file is what makes a segment
     buildable: `build.sh bns.<OFFSET>` reads its base from there."""
     img = image_by_key("bns")
@@ -4198,8 +4198,8 @@ def cmd_bns_segments(args):
         names = {int(k, 16) for k in json.loads(npath.read_text())}
 
     rows = list(_bns_recover(data, segs, main_lo, main_hi))
-    print(f"bns-segments: {len(segs)} modules in {len(data):,} bytes; every "
-          f"call that stays inside a module must land on a function start")
+    print(f"bns-segments: {len(segs)} overlays in {len(data):,} bytes; every "
+          f"call that stays inside an overlay must land on a function start")
     print(f"{'segment':>9} {'size':>7} {'funcs':>5} {'calls':>5} {'hit':>5} "
           f"{'miss':>4} {'base':>10} {'verdict':>10}  {'todo<=25':>8}")
     out, conflicts = {}, []
@@ -4244,24 +4244,24 @@ def cmd_bns_segments(args):
                  "the proof wins, but the disagreement must be understood first")
     tally = collections.Counter(v["confidence"] for v in out.values())
     BNS_SEGMENTS.write_text(json.dumps({"_note": [
-        "Where each KKIIDDZZ.BNS module loads, and how we know. Generated by",
+        "Where each KKIIDDZZ.BNS overlay loads, and how we know. Generated by",
         "`ape.py bns-segments` -- do not edit by hand.",
         "",
         "confidence: 'relink' = a Psy-Q module inside it relinked byte-exact at",
         "that address (psyq-match, the strongest proof available); 'proven' =",
-        "every call staying inside the module lands on a function start, with",
+        "every call staying inside the overlay lands on a function start, with",
         "hit/miss below; 'likely' = the same test on too few calls to be sure;",
-        "'unresolved' = the module makes too few internal calls to place;",
-        "'runtime' = too few calls, but the module's bytes were found at that",
-        "address in RAM with its room (or, for two unused modules, a mode table",
+        "'unresolved' = the overlay makes too few internal calls to place;",
+        "'runtime' = too few calls, but the overlay's bytes were found at that",
+        "address in RAM with its room (or, for two unused overlays, a mode table",
         "entry pointed at its file) loaded in PCSX-Redux (BNS_RUNTIME_LOADS).",
         "",
         "calls_in_ram = hit + miss: calls whose target is an overlay address, so",
-        "this module's own (no module ever calls a different resident overlay).",
+        "this overlay's own (no overlay ever calls a different resident overlay).",
         "calls_stray are targets that are not plausible code addresses at all --",
-        "0x8C3C3C3C and friends -- i.e. the module's DATA read as instructions.",
+        "0x8C3C3C3C and friends -- i.e. the overlay's DATA read as instructions.",
         "They belong to no base and are not scored; a high count just means the",
-        "module carries a lot of data.",
+        "overlay carries a lot of data.",
         "",
         "Build one with `bash build.sh bns.<OFFSET>`, e.g. bns.000000.",
     ], "segments": out}, indent=1) + "\n")
@@ -4285,27 +4285,27 @@ def bns_segment_image(key):
     Segments are not listed in images.json: there are 50 of them, they are
     discovered rather than declared, and the container itself already has an
     entry there. `bns.<OFFSET>` resolves through tools/bns_segments.json
-    instead, and every segment's work lives under src/modules/<name>/ (the
+    instead, and every segment's work lives under src/overlays/<name>/ (the
     name from tools/src_layout.json's bns_dirs, which lists every segment)."""
     off = key.split(".", 1)[1]
     if not BNS_SEGMENTS.exists():
         sys.exit(f"unknown image '{key}' — run `ape.py bns-segments` first, "
-                 f"which recovers each KKIIDDZZ.BNS module's load address")
+                 f"which recovers each KKIIDDZZ.BNS overlay's load address")
     segs = json.loads(BNS_SEGMENTS.read_text())["segments"]
     seg = segs.get(f"0x{off}")
     if seg is None:
         known = ", ".join(f"bns.{k[2:]}" for k in sorted(segs))
         sys.exit(f"unknown BNS segment '{key}' (known: {known})")
     if seg["load"] is None:
-        sys.exit(f"{key}: load address unresolved — the module makes too few "
+        sys.exit(f"{key}: load address unresolved — the overlay makes too few "
                  f"internal calls to place it (see tools/bns_segments.json)")
     name = _src_layout()["bns_dirs"].get(off)
     if name is None:
         sys.exit(f"{key}: no folder in tools/src_layout.json bns_dirs — add one")
     return {"key": key, "src": f"{image_by_key('bns')['src']}/{name}",
-            "title": "Overlay module",
+            "title": "Overlay",
             "file": f"bns.{off}.bin", "disc_path": "KKIIDDZZ.BNS",
-            "blurb": f"KKIIDDZZ.BNS module at file offset 0x{off}.",
+            "blurb": f"KKIIDDZZ.BNS overlay at file offset 0x{off}.",
             "load": seg["load"], "entry": seg["load"], "size": seg["size"],
             "bns_offset": int(off, 16), "words": seg["size"] // 4,
             "funcs": seg["funcs"], "funcs_exact": False, "grid": False,
@@ -4314,7 +4314,7 @@ def bns_segment_image(key):
 
 
 def cmd_bns_carve(args):
-    """Write orig/bns.<OFFSET>.bin: one module's bytes, trailing sector padding
+    """Write orig/bns.<OFFSET>.bin: one overlay's bytes, trailing sector padding
     removed. A segment is header-less and loads at a known address, so on its
     own it is an ordinary image -- which is what lets the whole build path
     treat it as one."""
@@ -5094,7 +5094,7 @@ def _src_roots():
 
 def src_image_of(rel):
     """Image key of a repo-relative path under src/ (a file or a directory), or None. A path inside
-    a BNS module's folder is that segment's image (bns.<OFFSET>), found through bns_dirs rather
+    a BNS overlay's folder is that segment's image (bns.<OFFSET>), found through bns_dirs rather
     than parsed out of the folder name."""
     roots = _src_roots()
     parts = rel.split("/")
@@ -5108,7 +5108,7 @@ def src_image_of(rel):
 # Where a src/ file belongs, for `src-layout`. Paths an image used before a move
 # are still recognised, so a renamed directory is found and moved too: the
 # minigames' earlier folders, and the layout before 2026-10-16 (src/main, and
-# src/bns/<OFFSET>[_name] with the offset leading every module folder).
+# src/bns/<OFFSET>[_name] with the offset leading every overlay folder).
 _LEGACY_SRC_DIRS = {"src/minigames/ski_kidz_racing": "mini1", "src/minigames/specter_boxing": "mini2",
                     "src/minigames/banana": "mini3", "src/main": "main", "src/bns": "bns"}
 _LEGACY_BNS_DIR_RE = re.compile(r"^src/bns/([0-9A-F]{6})(?:_[a-z0-9_]+)?$")
@@ -5335,7 +5335,7 @@ def _psyq_json(key, which):
 
     The four PS-EXE images key these files by VRAM directly. The BNS files are
     the exception: there is ONE pair for the whole container, keyed by container
-    offset, because the 43 modules share address slots -- so a segment's rows
+    offset, because the 43 overlays share address slots -- so a segment's rows
     are the ones tagged with its own `segment`, re-keyed on their `vaddr`."""
     names, link = psyq_paths("bns" if key.startswith("bns.") else key)
     path = names if which == "names" else link
@@ -5360,7 +5360,7 @@ def _sdk_extents(key):
 
 def _segment_keys(img):
     """The concrete image keys behind one images.json row. KKIIDDZZ.BNS is a
-    container: its carved modules are separate images with their own asm dumps,
+    container: its carved overlays are separate images with their own asm dumps,
     and the row covers all of them end to end."""
     if img["key"] != "bns":
         return [img["key"]]
@@ -5918,7 +5918,7 @@ def _coverage_seen():
 
 def _global_symbols():
     """{(image, ADDR): {names}} for every D_ADDR global the source mentions. An address in the overlay range
-    belongs to the image whose files use it: BNS modules (and the minigames) reuse load addresses, so the
+    belongs to the image whose files use it: BNS overlays (and the minigames) reuse load addresses, so the
     same address is a different global in each of them."""
     def img_of(rel):
         return src_image_of(rel) or "main"       # include/ and loose files count as main's

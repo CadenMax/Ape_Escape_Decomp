@@ -166,7 +166,7 @@ typedef struct CameraActor {
     SVECTOR anchor;         // 0xA8 fixed point for modes 8/9
 } CameraActor;
 
-// A vehicle camera hook of the stage modules (D_80141390_specterFactoryTankCams, D_8014440C_tvTowerTankCams).
+// A vehicle camera hook of the stage overlays (D_80141390_specterFactoryTankCams, D_8014440C_tvTowerTankCams).
 typedef void (*VehicleCamFn)(int);
 
 // One event camera (0x20 bytes): an entry of CameraCtl.eventCams (EventCam_Start_8004D3BC)

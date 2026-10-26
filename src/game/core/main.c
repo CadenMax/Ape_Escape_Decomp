@@ -1,4 +1,4 @@
-// main.c: the game's top-level loop (Game_Main: the mode table, loading each mode's KKIIDDZZ module into the
+// main.c: the game's top-level loop (Game_Main: the mode table, loading each mode's KKIIDDZZ overlay into the
 // overlay slot and calling its handler) and an empty mode handler, 0x8005BDE0-0x8005BF0C, Game_Main ..
 // Game_ModeStub04 in address order. One of the developers' original files, recovered from the link layout:
 // nop padding closes the text on both sides (1 word after Cutscene_EndRoomFixup, 1 before Gfx_ResetScreen at
@@ -11,7 +11,7 @@
 // An entry of the game mode table D_800AFB10_modeTable, indexed by Game.gameMode.
 typedef struct GameModeEntry {
     s32 (*handler)(void);               // mode handler
-    s32 fileId;                         // KKIIDDZZ module read to 0x80136000; < 0 none
+    s32 fileId;                         // KKIIDDZZ overlay read to 0x80136000; < 0 none
 } GameModeEntry;
 
 extern GameModeEntry D_800AFB10_modeTable[];
@@ -27,7 +27,7 @@ extern void VSync(s32);
 
 // The game's top-level loop, jumped to from the crt0 entry. The current game
 // mode is D_800EC410_game+0x8128 (starts at 0). For each mode, D_800AFB10_modeTable
-// gives { handler, file id }: a file id >= 0 is a KKIIDDZZ module, read to the
+// gives { handler, file id }: a file id >= 0 is a KKIIDDZZ overlay, read to the
 // overlay slot 0x80136000 before the handler runs. Handlers set the next mode
 // and return. Full mode list: docs/game-modes.md.
 s32 Game_Main_8005BDE0(void) {

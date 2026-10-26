@@ -1,13 +1,13 @@
 #ifndef SCRIPTCTL_H
 #define SCRIPTCTL_H
 
-// The control block of the scripted screens (docs/script-screens.md): one per module,
+// The control block of the scripted screens (docs/script-screens.md): one per overlay,
 // D_80139B70_scriptCtl (results, bns.01D800), D_8013B9D8_scriptCtl (briefing,
 // bns.021800) and D_80138CE0_scriptCtl (new gadget, bns.02D000). 0x60 bytes: the
 // next symbol (the five animated models, e.g. D_80139BD0_models / D_80138D40_models)
 // starts at +0x60. The first 0x10 bytes are the glyph cursor read by *_DrawText
 // (x, y, clut, tpage, ot, scale); the rest is the script, camera and wipe state
-// of *_RunScript, *_Update and *_Main. The results module also reaches `clut`
+// of *_RunScript, *_Update and *_Main. The results overlay also reaches `clut`
 // through the absolute alias D_80139B74_scriptCtlClut, which stays as it is.
 typedef struct ScriptCtl {
     s16 x;                  // 0x00 text position; *_DrawText advances it; *_RunScript sets it from each text event

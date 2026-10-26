@@ -1,12 +1,12 @@
 #ifndef ZAKOSHOTS_H
 #define ZAKOSHOTS_H
 
-// Per-type projectile and effect pools of the BNS stage modules. A zako type
-// that fires shots or scatters pieces keeps a small module-local pool, with a
+// Per-type projectile and effect pools of the BNS stage overlays. A zako type
+// that fires shots or scatters pieces keeps a small overlay-local pool, with a
 // FindFree function that scans it from the top down for a slot whose "live"
 // field is 0, and (usually) a frame hook (Zako_AddFrameHook_800575A8) that
 // moves every live slot. The same zako type has the same pool layout in every
-// module that carries it. Evidence: docs/zako.md, "Per-type pools".
+// overlay that carries it. Evidence: docs/zako.md, "Per-type pools".
 
 // One shot of zako type 0x42 (Specter's Factory 078000 D_80141738_type42Shots,
 // TV Tower 082800 D_80144640_type42Shots), 4 slots of 0x14 bytes.
@@ -148,8 +148,8 @@ typedef struct ZakoType07Collider {
 } ZakoType07Collider;
 
 // A ZAKO shot model (0x70 bytes): the D_<addr>_type16ShotModel / type26 / type28 records and the type 0x3F / 0x42
-// shell models (D_<addr>_type42ShellModel ...) of the stage modules (one or an array per module). It is laid out like
-// the head of a Zako (include/zako.h) and the modules pass it to the Zako model functions (Zako_SetTypeModel_80052058,
+// shell models (D_<addr>_type42ShellModel ...) of the stage overlays (one or an array per overlay). It is laid out like
+// the head of a Zako (include/zako.h) and the overlays pass it to the Zako model functions (Zako_SetTypeModel_80052058,
 // Zako_GetAnimTable_800520C8) as a Zako *; the names are Zako's.
 typedef struct ShotModel {
     u8 pad00[0x14];

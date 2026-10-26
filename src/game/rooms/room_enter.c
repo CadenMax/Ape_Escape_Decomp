@@ -171,7 +171,7 @@ typedef struct RoomSection {
 // (D_800EC410_game+0x812A) and level number (+0x812C), walks the room file's sections,
 // restarts music when needed and runs the room initialisers (Monkeys_InitRoom,
 // Projectiles_Init_80084B30, Items_SpawnRoom, ...). Game_Transition calls it for
-// reasons 1, 2 and 0xD; the cutscene viewer module (bns 00D000) calls it too.
+// reasons 1, 2 and 0xD; the cutscene viewer overlay (bns 00D000) calls it too.
 s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     Bytes8 buf;
     s32 *tbl;

@@ -218,12 +218,12 @@ void Effect_AddPuff_8006D520(PuffBytes *pos, s32 variant) {
     D_800B1C20_puffNext = (D_800B1C20_puffNext + 1) % 32;
 }
 
-// Effect_AddPuff_8006D520(pos, 0). Callers: RoomModels_Draw_80016F54 and 21 call sites in stage modules (bosses, tanks, zako types).
+// Effect_AddPuff_8006D520(pos, 0). Callers: RoomModels_Draw_80016F54 and 21 call sites in stage overlays (bosses, tanks, zako types).
 void Effect_SpawnPuff_8006D5A8(PuffBytes *pos) {
     Effect_AddPuff_8006D520(pos, 0);
 }
 
-// Effect_AddPuff_8006D520(arg, 1). Callers: the zako type 0x0D shot in four stage modules and zako type 0x6B's puffs (Specter Land rooms 4E-55).
+// Effect_AddPuff_8006D520(arg, 1). Callers: the zako type 0x0D shot in four stage overlays and zako type 0x6B's puffs (Specter Land rooms 4E-55).
 void Effect_SpawnPuffStill_8006D5C8(PuffBytes *pos) {
     Effect_AddPuff_8006D520(pos, 1);
 }
@@ -601,7 +601,7 @@ void Effect_UpdateStreaks_8006E220(void) {
 
 // ---- Textured sphere and glows -------------------------------------------
 
-// Draws a textured sphere (the D_800F50D0_glows glows, Player_Draw and stage-module bosses / zakos): a 12x12 lat/long sphere of scale around pos, spun about Y with the frame counter and projected through the GTE,
+// Draws a textured sphere (the D_800F50D0_glows glows, Player_Draw and stage-overlay bosses / zakos): a 12x12 lat/long sphere of scale around pos, spun about Y with the frame counter and projected through the GTE,
 // then (kind & 0x100 clear) a textured shell of FT4s at its depth and (kind & 0x200) a back-facing
 // shell between two GPU 0xE6 (mask-bit) command packets. kind & 0xFF indexes D_800B1C24_sphereTextures for the texture.
 void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 color) {

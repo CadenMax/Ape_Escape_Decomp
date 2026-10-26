@@ -2,7 +2,7 @@
 # Build a code image from asm/ + src/ and verify it is byte-identical to the original.
 #
 # Usage:  bash build.sh [image]      image = main (default) | mini1 | mini2 | mini3
-#                                   | bns.<OFFSET> (one KKIIDDZZ.BNS module,
+#                                   | bns.<OFFSET> (one KKIIDDZZ.BNS overlay,
 #                                     e.g. bns.000000 -- tools/bns_segments.json)
 #                                   | all (every image, one ok/FAIL line each,
 #                                     logs in build/logs/)
@@ -120,7 +120,7 @@ if [ ! -f "orig/KKIIDDZZ.BNS" ] || [ ! -f "orig/SCES_015.64" ]; then
 fi
 if [ ! -f "$ORIG" ]; then
     case "$IMAGE" in
-        # a KKIIDDZZ.BNS module is not a file on the disc: it is one of ~50
+        # a KKIIDDZZ.BNS overlay is not a file on the disc: it is one of ~50
         # sector-aligned blobs inside the container, carved out at the load
         # address `ape.py bns-segments` recovered for it
         bns.*) echo "== carving $IMAGE out of KKIIDDZZ.BNS =="

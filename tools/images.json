@@ -12,7 +12,7 @@
     "",
     "Only `main` is built. An overlay becomes buildable once ape.py stops assuming a",
     "single image (one orig/, one asm/800.s, one address range) and -- for the BNS --",
-    "once its per-module load addresses are recovered.",
+    "once its per-overlay load addresses are recovered.",
     "`gp` is the $gp register value the image's code runs with, for the gp-relative",
     "(%gp_rel) accesses of C units: main's is its header's gp0. MINI1/MINI2 carry gp0 = 0, but",
     "they do not run with main's: measured in PCSX-Redux (2026-10-06, $gp at function entry",
@@ -22,7 +22,7 @@
     "value is what makes the D_ADDR names true. MINI3's crt0 sets its own.",
     "`div_mflo_nop`: the image's assembler put a nop between a div expansion's final",
     "mflo/mfhi and an instruction reading it (MINI1/MINI2: 22 open functions show it and",
-    "none reads a quotient directly; main, MINI3 and the BNS modules do). expand-macros",
+    "none reads a quotient directly; main, MINI3 and the BNS overlays do). expand-macros",
     "reproduces it for the images that set it."
   ],
   "images": [
@@ -49,11 +49,11 @@
     {
       "key": "bns",
       "short": "Stages, menus and other game modes",
-      "src": "src/modules",
+      "src": "src/overlays",
       "title": "Overlay container",
       "file": "KKIIDDZZ.BNS",
       "disc_path": "KKIIDDZZ.BNS",
-      "blurb": "50 sector-aligned modules loaded per room or game mode: every stage's own code, the title, menus, memory card, level select, Galaxy Monkey, credits and the FMV player.",
+      "blurb": "50 sector-aligned overlays loaded per room or game mode: every stage's own code, the title, menus, memory card, level select, Galaxy Monkey, credits and the FMV player.",
       "lba": 28854,
       "size": 890880,
       "load": null,
@@ -61,9 +61,9 @@
       "words": 222720,
       "funcs": 2349,
       "funcs_exact": false,
-      "status": "all 50 module load addresses recovered by `ape.py bns-segments`",
+      "status": "all 50 overlay load addresses recovered by `ape.py bns-segments`",
       "grid": false,
-      "notes": "No PS-EXE header, and the loader assigns each of the 50 sector-aligned modules a base at runtime, so nothing on the disc says where any of them loads. `ape.py bns-segments` recovers them from the code: a jal is assembled with its finished absolute target, so under the correct base every call staying inside a module lands exactly on a function start — starts are ~1.5% of a module's words, so a base satisfying 100 calls at once is not luck, and a wrong one is refuted by the misses. That places 43 of 50 modules (2 of them independently confirmed by psyq-match's byte-exact relink, which agrees), across slots 0x80136000 and 0x8013D000. Build one with `bash build.sh bns.<OFFSET>`. The container carries almost no SDK code (LIBMCX, LIBPRESS, LIBPAD: 87 functions, 1.9% of its bytes); everything else calls back into the main EXE's copy. KKIIDDZZ.HED indexes the .DAT only."
+      "notes": "No PS-EXE header, and the loader assigns each of the 50 sector-aligned overlays a base at runtime, so nothing on the disc says where any of them loads. `ape.py bns-segments` recovers them from the code: a jal is assembled with its finished absolute target, so under the correct base every call staying inside an overlay lands exactly on a function start — starts are ~1.5% of an overlay's words, so a base satisfying 100 calls at once is not luck, and a wrong one is refuted by the misses. That places 43 of 50 overlays (2 of them independently confirmed by psyq-match's byte-exact relink, which agrees), across slots 0x80136000 and 0x8013D000. Build one with `bash build.sh bns.<OFFSET>`. The container carries almost no SDK code (LIBMCX, LIBPRESS, LIBPAD: 87 functions, 1.9% of its bytes); everything else calls back into the main EXE's copy. KKIIDDZZ.HED indexes the .DAT only."
     },
     {
       "key": "mini1",

@@ -5,7 +5,7 @@
 
 // The vehicle: one rideable object per stage, pointed to by D_800B4E84_vehicle.
 // Vehicle_Init_8009B4AC allocates it with Mem_BumpAlloc_8008C298(0xAC), sets up its model and
-// installs the stage module's callbacks (D_800B4E80_boatRiddenCb / 88 / 8C / 90) for levels
+// installs the stage overlay's callbacks (D_800B4E80_boatRiddenCb / 88 / 8C / 90) for levels
 // 4, 12, 21, 22 and 33; Vehicle_Place_8009B658 places it on a room object. `kind` 1 is
 // boarded as player mode 1 (D_800EC410_game.playerMode) and has hit points and two
 // guns (bns 078000 / 082800, the tank; the game's help text calls the right stick the cannon and
@@ -14,12 +14,12 @@
 // The first 0x60 bytes are the object header shared with the player
 // (include/player.h); the names there match where the object uses the slot. 0x30-0x5E are
 // unkXX: watched in PCSX-Redux with the tank and the boat idle and ridden, nothing read or wrote them
-// (experiments/runtime/evidence/exp-stageobj-slots-*.json). Local types in the stage modules
+// (experiments/runtime/evidence/exp-stageobj-slots-*.json). Local types in the stage overlays
 // ran to 0x140 bytes, but no code touches anything past 0xAB: the extra fields
 // were copied from the player's layout and are really D_800EC2A0_player's.
 // Evidence: docs/vehicle.md.
 
-// One stick sample (PadSample, include/pad.h) as four bytes. The boat module
+// One stick sample (PadSample, include/pad.h) as four bytes. The boat overlay
 // copies D_800E5480_padStick into Vehicle.extra.oar.sticks as a byte-aligned struct (lwl/lwr).
 typedef struct PadSampleBytes {
     s8 rightX;              // 0x0

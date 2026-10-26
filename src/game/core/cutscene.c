@@ -1,4 +1,4 @@
-// cutscene.c: the in-stage cutscene request (its state, the room data pointers, loading the cutscene module
+// cutscene.c: the in-stage cutscene request (its state, the room data pointers, loading the cutscene overlay
 // into the overlay slot behind the letterbox bars, then handing control back), 0x8009B880-0x8009BB6C,
 // Cutscene_IsActive .. Cutscene_DrawBars in address order. One of the developers' original files, recovered
 // from the link layout: nop padding closes the text on both sides (3 words after Vehicle_UpdateRemount, 1
@@ -59,12 +59,12 @@ void Cutscene_SetRoomData_8009B8A8(s32 data) {
     D_800F5B60_cutsceneReq.text50 = 0;
 }
 
-// Room_Enter: stores the room file's chunk-49 pointer in D_800F5B6C_cutsceneRoomData49 (D_800F5B60_cutsceneReq +0xC), which the cutscene module (bns.000000) passes to Cutscene_LoadText_8013A910.
+// Room_Enter: stores the room file's chunk-49 pointer in D_800F5B6C_cutsceneRoomData49 (D_800F5B60_cutsceneReq +0xC), which the cutscene overlay (bns.000000) passes to Cutscene_LoadText_8013A910.
 void Cutscene_SetRoomData49_8009B8C4(s32 data) {
     D_800F5B6C_cutsceneRoomData49 = data;
 }
 
-// Room_Enter: stores the room file's chunk-50 pointer in D_800F5B70_cutsceneRoomData50 (D_800F5B60_cutsceneReq +0x10); the cutscene module copies it to +0xC for scenes 1, 3 and 8.
+// Room_Enter: stores the room file's chunk-50 pointer in D_800F5B70_cutsceneRoomData50 (D_800F5B60_cutsceneReq +0x10); the cutscene overlay copies it to +0xC for scenes 1, 3 and 8.
 void Cutscene_SetRoomData50_8009B8D0(s32 data) {
     D_800F5B70_cutsceneRoomData50 = data;
 }

@@ -910,7 +910,7 @@ s32 Game_IsPlayMode_800874E4(void) {
 // 0x5A frames to bgmVol (a third of it when the load room is 0x46 and progress byte 8 is 5); otherwise by
 // game mode: 3 (title) fades in to 0x6E, 8/0x10/0x1D/0x1E start at 0x4B, 9/0xA/0xC/0x12/0x14/0x17/0x19 start at
 // bgmVol, any other mode fades in to 0x4B. Callers include Game_Transition, Room_Enter, Game_InGame,
-// Sound_LoadBank(2) and stage-module boss events.
+// Sound_LoadBank(2) and stage-overlay boss events.
 s32 Sound_StartBGM_80087534(void) {
     SoundState *p;
     u16 mode;

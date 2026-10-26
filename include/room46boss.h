@@ -1,11 +1,11 @@
 #ifndef ROOM46BOSS_H
 #define ROOM46BOSS_H
 
-// Specter Land room 0x46 (AMUSEB1): the boss, stage module
+// Specter Land room 0x46 (AMUSEB1): the boss, stage overlay
 // bns.092800 (boss hook 4, SpecterLand_Room46Boss_Init / _Camera / _Update).
 // It fires missile volleys and homing seekers and charges into the wall.
-// These types are only valid inside that module: every global here is
-// module-local BSS. Evidence: docs/specter-land.md ("Room 0x46").
+// These types are only valid inside that overlay: every global here is
+// overlay-local BSS. Evidence: docs/specter-land.md ("Room 0x46").
 
 // {first, last} frame of one animation; SpecterLand_BindModel_8013D440 points
 // an object's anim table at an array of these.

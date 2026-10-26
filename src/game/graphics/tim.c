@@ -53,8 +53,8 @@ typedef union {
 
 // Uploads a list of TIM images (id 0x10; ids 0x10010 / 0x20010 have 4-bit RLE pixel data unpacked by
 // Tim_UnpackRle4A / Tim_UnpackRle4B) to VRAM with LoadImage2 according to their pixel mode; an unknown mode
-// prints "Tim Pmode" and exits. Callers: Load_HandleFile_80011970, Load_NowLoading_80011754, the boot module
-// (Boot_ShowPadNotice) and the cutscene module (Cutscene_LoadSceneFiles).
+// prints "Tim Pmode" and exits. Callers: Load_HandleFile_80011970, Load_NowLoading_80011754, the boot overlay
+// (Boot_ShowPadNotice) and the cutscene overlay (Cutscene_LoadSceneFiles).
 void Tim_LoadList_80068D70(u32 *p) {
     s32 n = 0;
     u32 id;
@@ -238,7 +238,7 @@ u8 *Tim_UnpackRle4B_8006901C(u8 *src, u32 size) {
 
 // Runs a list of VRAM rectangle copies (MoveImage: type 2 always, type 1 only when unk1 is 1) and keeps the list
 // and its entry count in D_800B99B0_vramMoveList for Vram_AnimateTextures; room-file section type 32 via Room_Enter
-// (also the level select module). NULL clears the list.
+// (also the level select overlay). NULL clears the list.
 void Vram_MoveList_80069148(VramMoveEntry *p) {
     RECT rect;
     s32 type;
@@ -275,7 +275,7 @@ void Vram_MoveList_80069148(VramMoveEntry *p) {
 
 // Walks the texture-animation list D_800B99B0_vramMoveList and links DrawMove (SetDrawMove) packets at ot[4095]: type 2
 // scrolls a rect by frame * speed / 4, type 1 copies every unkF frames, type 3 copies from the current draw buffer's
-// half (y + 0x100 for bufIdx 1). Callers: Game_InGame, the level select module (bns 027800) and Cutscene_PlayInGame (bns 000000).
+// half (y + 0x100 for bufIdx 1). Callers: Game_InGame, the level select overlay (bns 027800) and Cutscene_PlayInGame (bns 000000).
 void Vram_AnimateTextures_80069258(void) {
     RECT r;
     VramMoveEntry *e;

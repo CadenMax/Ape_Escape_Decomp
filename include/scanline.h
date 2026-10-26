@@ -2,7 +2,7 @@
 #define SCANLINE_H
 
 // The scanline overlay of the scripted screens (*_DrawScanlines in the briefing, cutscene,
-// new gadget and results modules): every other screen line gets a two-colour line packet
+// new gadget and results overlays): every other screen line gets a two-colour line packet
 // (GPU code 0x52, LINE_G2 semi-transparent) and then a draw-mode word. Each packet gets a
 // fixed slot in the packet buffer, 0x78 and 0x30 bytes, more than the packet itself uses.
 typedef struct ScanlineG2 {

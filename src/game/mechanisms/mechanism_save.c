@@ -529,7 +529,7 @@ s32 RoomObj_SurfaceSoundId_8005BBB8(s32 surface) {
     }
 }
 
-// Called by the cutscene module (bns.000000 Cutscene_EndInGame_80137950) when it ends: in rooms 0x30, 0x47, 0x4B and 0x56 it re-places Spike with Player_WarpToEntrance_80032D58 (room 0x47 picks the warp's first argument from mechanisms[0].state), and in those rooms and 0x45 it shifts the camera by how far he moved. Room 0x30, and room 0x47 when that state is not 1, also call a stage-module function.
+// Called by the cutscene overlay (bns.000000 Cutscene_EndInGame_80137950) when it ends: in rooms 0x30, 0x47, 0x4B and 0x56 it re-places Spike with Player_WarpToEntrance_80032D58 (room 0x47 picks the warp's first argument from mechanisms[0].state), and in those rooms and 0x45 it shifts the camera by how far he moved. Room 0x30, and room 0x47 when that state is not 1, also call a stage-overlay function.
 s32 Cutscene_EndRoomFixup_8005BC30(void) {
     VECTOR old = D_800EC2C4_playerPosX;
 

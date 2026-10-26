@@ -132,7 +132,7 @@ typedef struct Game {
     u16 gameOvers;              // 0x8160 game-over count, saturating at 0xFF, kept in the save
     u16 cutscene;                   // 0x8162 scene for mode 0x1A
     u16 demoIdx;                    // 0x8164 attract demo
-    u16 arcadeGame;                 // 0x8166 arcade game (ARCADE_*): set by the room 0x5B pads in the Time Station module (bns.0C3000), which also start exit reason 21 (0 / 1) or 30 (2). Verified in PCSX-Redux 2026-10-01 from the title screens each pad opens
+    u16 arcadeGame;                 // 0x8166 arcade game (ARCADE_*): set by the room 0x5B pads in the Time Station overlay (bns.0C3000), which also start exit reason 21 (0 / 1) or 30 (2). Verified in PCSX-Redux 2026-10-01 from the title screens each pad opens
     u16 zakoKills;              // 0x8168 ZAKO kills in the level (read by Mechanism_ZakoKillTriggerUpdate_8013D8A8)
     s16 monkeyBookStageIdx;     // 0x816A the Monkey Book's level index (D_801391BA_stageIdx, into its D_80139200_stageOrder) stored when the book closes; 0 on a new game; no reader found
     s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
@@ -207,7 +207,7 @@ typedef struct Game {
     s32 unk82B8;                // 0x82B8 Game_InGame subtracts it from VSync(1) for D_800B9870_frameTime (never read); nothing writes it (reads 0 in play)
     s32 pad82BC;
     u16 unk82C0;                    // 0x82C0 set 0 by Room_Enter_80031B80; nothing reads it
-    u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some modules OR in 2
+    u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some overlays OR in 2
     s32 pad82C4;
     Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4_monColorByRoom[room % 9] (room id) into it; no gameplay reader (backlog #22)
     u8 colTest[6];                  // 0x82CC debug "COLTEST" window bytes TYPE/LEVEL/SPEC/DOWN/HBAK/RAD (DebugMenu_SetupColTest, alias D_800F46DC_colTest); no gameplay reader (backlog #22)
@@ -291,12 +291,12 @@ typedef struct RoomDef {
 } RoomDef;
 
 // D_800F5B60_cutsceneReq: a story-cutscene request during play (0x14 bytes; D_800F5B80_sndSeqs follows at +0x20).
-// Cutscene_Request_8009B890 starts one, Cutscene_UpdateInGame_8009B8DC loads the module and runs
+// Cutscene_Request_8009B890 starts one, Cutscene_UpdateInGame_8009B8DC loads the overlay and runs
 // Cutscene_PlayInGame_801372A8(scene). Evidence: docs/game-modes.md. Aliases kept as they are:
 // D_800F5B63_cutsceneScene = scene, D_800F5B6C_cutsceneRoomData49 = text, D_800F5B70_cutsceneRoomData50 = text50.
 typedef struct CutsceneReq {
     u8 state;               // 0x00 0 none, 1 loading / fading in, 2 fading out (Cutscene_IsActive_8009B880 returns it)
-    u8 loading;             // 0x01 the module read is queued
+    u8 loading;             // 0x01 the overlay read is queued
     u8 loaded;              // 0x02 the read's done flag (Cd_Queue_80012360's last argument)
     u8 scene;               // 0x03 scene id for Cutscene_PlayInGame_801372A8 (alias D_800F5B63_cutsceneScene)
     s16 barShade;           // 0x04 subtractive shade of the fixed 0x1E-pixel letterbox bars, 0..0xF0 in steps of 0x10 (Cutscene_DrawBars_8009BAA8 colour)

@@ -1,6 +1,6 @@
 // zako_ai.c: the minor enemies' AI handlers in the boot EXE (entries of D_800AF430_zakoHandlers): types
 // 0x03/0x0E/0x49 (wander, watch, chase, hop, go home), types 0x05/0x21/0x31 (spot, spin up, charge, return home),
-// then the smaller handlers from type 0x4D to 0x38, many of which hand over to the stage module's own handler,
+// then the smaller handlers from type 0x4D to 0x38, many of which hand over to the stage overlay's own handler,
 // 0x80052D90-0x80054F3C, ZakoAI_Type03_0E_49_WalkHome .. ZakoAI_Type38 in address order. The start of one of the
 // developers' original files, recovered from the link layout: nop padding opens its text (1 word after zako.c's
 // Zako_GetHomeBySpawn_80052D24) and its rodata starts on a 16-byte boundary with jtbl_800A5060, 4 bytes after

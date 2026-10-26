@@ -19,7 +19,7 @@ typedef struct ZakoAnimBlock {
 // A ZAKO (regular enemy) slot: D_800E6A20_zako[16], 0xE4 bytes each
 // (Game_ResetActors_80010B50 clears 0x39 words per slot; Zako_UpdateAll_800511C4 steps 0xE4).
 // Each frame Zako_UpdateAll calls D_800AF430_zakoHandlers[type](slot); the handlers live in
-// main (0x80053570..0x80055348) and in every BNS stage module. The first 0x60
+// main (0x80053570..0x80055348) and in every BNS stage overlay. The first 0x60
 // bytes are the object header shared with the player and the monkeys
 // (include/player.h, include/monkey.h). Evidence: docs/zako.md.
 typedef struct Zako {
@@ -154,7 +154,7 @@ typedef struct Zako {
 // The ZAKO generator and frame-hook state: D_800E7860_zakoGen, 0x10 bytes, directly after
 // D_800E6A20_zako[16] and ending at D_800E7870_zakoSpawnSlots. Zako_InitGenerator_80057FF0 picks the
 // mode from the generator zako's type; Zako_UpdateAll_800511C4 then calls
-// D_800AF654_zakoGenHandlers[mode]() every frame. Stage modules also write a "ride point" here
+// D_800AF654_zakoGenHandlers[mode]() every frame. Stage overlays also write a "ride point" here
 // (types 0x0B and 0x29). Evidence: docs/zako.md.
 typedef struct ZakoGen {
     u8 mode;                // 0x00 generator mode, indexes D_800AF654_zakoGenHandlers (0 none, 1-4 = Zako_Generator1..4; set by Zako_InitGenerator)
