@@ -2888,7 +2888,7 @@ extern HudPanels D_800F4E70_hudPanels;
 extern void Player_AddCookies_8005E7C4(s32);
 extern s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
 extern void StageClock_AddFreeze_8005DDA8(s16 units);
-extern s32 Hud_ShowChipCounter_800959A0(s32 restart);
+extern s32 Hud_ShowChipCounter_800959A0(s32 skipDropIn);
 extern void Save_AddRoomCoin_80084A34(u16 room);
 
 void Item_Collect_80078A78(s16 type) {

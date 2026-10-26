@@ -2385,7 +2385,7 @@ void Monkey_MarkBlockedLinks_80038074(s16 node) {
 s32 Monkey_StepTowardGoal_80038140(s32 force) {
     s16 list[52];
     SVECTOR toTarget;
-    s32 speed;
+    s32 dotLimit;
     s32 i;
     s16 cnt;
     s16 best;
@@ -2400,17 +2400,17 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
     }
 
     if (Monkey_IgnoreTargetDir_80032F44() != 0) {
-        speed = rcos(0);
+        dotLimit = rcos(0);
     } else if (Monkey_InRoom29_35_43_800339AC()) {
-        speed = rcos(Monkey_RoomConeAngle_80037D8C());
+        dotLimit = rcos(Monkey_RoomConeAngle_80037D8C());
     } else if ((D_800B4DC8_curMonkey->flags.w >> 26) & 1) {
-        speed = rcos(0x38);
+        dotLimit = rcos(0x38);
     } else {
-        speed = rcos(Monkey_AvoidConeAngle_80037E0C());
+        dotLimit = rcos(Monkey_AvoidConeAngle_80037E0C());
     }
 
     if (Monkey_IsSwimming_80033C20()) {
-        speed <<= 1;
+        dotLimit <<= 1;
     }
 
     toTarget.vx = D_800B4DB8_monkeyTarget->posX - D_800B4DC8_curMonkey->posX;
@@ -2446,7 +2446,7 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
     if (own < best || (s16)force != 0) {
         if (bestIdx >= 0) {
             if (D_800B4DC8_curMonkey->alerted == 0 || Monkey_StageKind368OrRoom46_80033A0C() != 0 || D_800B4DC8_curMonkey->action == 0x3D ||
-                D_800B4DC8_curMonkey->linkTargetDot[bestIdx] < speed) {
+                D_800B4DC8_curMonkey->linkTargetDot[bestIdx] < dotLimit) {
                 return bestId;
             }
         }
@@ -2456,7 +2456,7 @@ s32 Monkey_StepTowardGoal_80038140(s32 force) {
             if (link != D_800B4DC8_curMonkey->avoidNode && D_800B4DC8_curMonkey->linkBlocked[i] == 0) {
                 val = D_800B4DC0_monkeyNodes[link].goalField[D_800B4DC8_curMonkey->nearSlot];
                 if (own < val || (best == 0 && own == 0 && val == 0)) {
-                    if (D_800B4DC8_curMonkey->alerted == 0 || D_800B4DC8_curMonkey->linkTargetDot[i] < speed) {
+                    if (D_800B4DC8_curMonkey->alerted == 0 || D_800B4DC8_curMonkey->linkTargetDot[i] < dotLimit) {
                         return link;
                     }
                 }
