@@ -10,7 +10,7 @@ typedef struct Vec8 {
 
 extern void memset(void *, s32, s32);
 
-void Zako_MoveTowardHome_80055694(Zako *z, s32 speed, s32 flag) {
+void Zako_MoveTowardHome_80055694(Zako *z, s32 speed, s32 headingOffset) {
     Vec8 d;
     Vec8 tmp;
 
@@ -18,5 +18,5 @@ void Zako_MoveTowardHome_80055694(Zako *z, s32 speed, s32 flag) {
     tmp.vx = z->homeX - z->posX;
     tmp.vz = z->homeZ - z->posZ;
     d = tmp;
-    Zako_SetMoveDir_80055544(z, (s16 *)&d, speed, flag);
+    Zako_SetMoveDir_80055544(z, (s16 *)&d, speed, headingOffset);
 }

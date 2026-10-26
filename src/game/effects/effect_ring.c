@@ -241,17 +241,17 @@ extern Chunk D_800BB500_chunks[32];
 
 extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 
-// Copies template tmpl n times into the 16-slot D_800BAFC0_rings effect ring (Effect_AllocRing_8006FEDC) at pos, rotated by rot (if 0, by D_800B1C90_rotX90Matrix: rotated 90 deg about X, which lays the ring flat), with start delays base + i*step in +0x4E. Those entries can register type-0x10 collision shapes (Effect_UpdateRings_8006FF48).
+// Copies template tmpl n times into the 16-slot D_800BAFC0_rings effect ring (Effect_AllocRing_8006FEDC) at pos, oriented by the matrix Matrix_FromDir_8001486C builds from the direction vector dir (if 0, by D_800B1C90_rotX90Matrix: rotated 90 deg about X, which lays the ring flat), with start delays base + i*step in +0x4E. Those entries can register type-0x10 collision shapes (Effect_UpdateRings_8006FF48).
 // SVECTOR fields as Effect_SpawnRingsStep_80070190, Effect_SpawnRings_800702E4 and Effect_SpawnDebris_80071180 use them:
 //   pad (w)
-void Effect_SpawnRingsStep_80070190(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 base, s32 step, SVECTOR *rot) {
+void Effect_SpawnRingsStep_80070190(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 base, s32 step, SVECTOR *dir) {
     MATRIX local;
     MATRIX *m;
     RingEffect *p;
 
-    if (rot != 0) {
+    if (dir != 0) {
         m = &local;
-        Matrix_FromDir_8001486C(rot, m);
+        Matrix_FromDir_8001486C(dir, m);
     } else {
         m = &D_800B1C90_rotX90Matrix;
     }
@@ -268,9 +268,9 @@ void Effect_SpawnRingsStep_80070190(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 b
 }
 
 // Effect_SpawnRingsStep_80070190 with step 6: spawns n copies of a ring template. Composite effect command 0x32 (Effect_SpawnFrom) and the rest of its 152 call sites in 82 files.
-void Effect_SpawnRings_800702E4(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 base, SVECTOR *rot)
+void Effect_SpawnRings_800702E4(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 base, SVECTOR *dir)
 {
-    Effect_SpawnRingsStep_80070190(pos, tmpl, n, base, 6, rot);
+    Effect_SpawnRingsStep_80070190(pos, tmpl, n, base, 6, dir);
 }
 
 void Effect_SpawnChunks_80070310(SVECTOR *pos, ChunkParams *prm) {

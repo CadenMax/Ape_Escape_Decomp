@@ -1117,7 +1117,7 @@ void FinalGet_StepBossAnim_8013F3DC(FinalGetBoss *obj) {
 void FinalGet_BossUpdate_8013F464(void) {
     FinalGetBoss *o;
     SVECTOR toPlayer;
-    SVECTOR vec; // ring offset, puff point, then the direction to (-0x100, -0x100)
+    SVECTOR vec; // ring direction, puff point, then the direction to (-0x100, -0x100)
     SVECTOR burstPos;
     s32 i;
     u8 prev;

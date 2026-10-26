@@ -1454,10 +1454,10 @@ s32 Mechanism_ShellShardsUpdate_8013FDF0(void) {
 
 // ---- Specter Factory ------------------------------------------------------
 
-void SpecterFactory_TankShellImpact_8014022C(void *pos, void *rot) {
+void SpecterFactory_TankShellImpact_8014022C(void *pos, void *dir) {
     SpecterFactory_AddShards_8013FC70(pos, 0x20);
-    Effect_SpawnRings_800702E4(pos, &D_800B1D5C_ringTemplate2[0], 1, 0, rot);
-    Effect_SpawnRings_800702E4(pos, &D_800B1D5C_ringTemplate2[8], 1, 0, rot);
+    Effect_SpawnRings_800702E4(pos, &D_800B1D5C_ringTemplate2[0], 1, 0, dir);
+    Effect_SpawnRings_800702E4(pos, &D_800B1D5C_ringTemplate2[8], 1, 0, dir);
 }
 
 // ---- Mechanisms -----------------------------------------------------------

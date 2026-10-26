@@ -2706,10 +2706,10 @@ s32 Mechanism_ShellShardsUpdate_80142200(void) {
 
 // ---- TV Tower -------------------------------------------------------------
 
-void TVTower_TankShellImpact_8014263C(s32 pos, s32 rot) {
+void TVTower_TankShellImpact_8014263C(s32 pos, s32 dir) {
     TVTower_AddShards_80142080((u16 *)pos, 0x20);
-    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[0], 1, 0, (SVECTOR *)rot);
-    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[8], 1, 0, (SVECTOR *)rot);
+    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[0], 1, 0, (SVECTOR *)dir);
+    Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D5C_ringTemplate2[8], 1, 0, (SVECTOR *)dir);
 }
 
 // ---- Mechanisms -----------------------------------------------------------

@@ -144,8 +144,8 @@ extern void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, struct TexInfo *tex, s3
 extern void Effect_DrawRing_8006FA70(RingEffect *t);
 extern void Effect_ClearRings_8006FEB4(void);
 extern void Effect_UpdateRings_8006FF48(void);
-extern void Effect_SpawnRingsStep_80070190(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 base, s32 step, SVECTOR *rot);
-extern void Effect_SpawnRings_800702E4(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 base, SVECTOR *rot);
+extern void Effect_SpawnRingsStep_80070190(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 base, s32 step, SVECTOR *dir);
+extern void Effect_SpawnRings_800702E4(SVECTOR *pos, RingEffect *tmpl, s32 n, s32 base, SVECTOR *dir);
 extern void Effect_SpawnChunks_80070310(SVECTOR *pos, ChunkParams *prm);
 extern void Effect_UpdateChunks_800705C0(void);
 extern void Effect_ClearZigzags_80070BA8(void);
