@@ -329,7 +329,7 @@ void CardMenu_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
         sprt = prim.sprtT;
         setlen(sprt, 5);
         sprt->tpage = 0xE1000226;
-        sprt->code = 0x67;
+        sprt->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         sprt->x0 = x;
         sprt->y0 = y;
         sprt->u0 = (c & 0xF) << 4;
@@ -374,7 +374,7 @@ s32 CardMenu_DrawWindow_80136160(s32 x, s32 y, s32 w, s32 h) {
 
     for (i = 0; i < 6; i++) {
         setlen(p, 0xC);
-        p->code = 0x3E;
+        p->code = (GPU_CODE_POLY_GT4 | GPU_CODE_SEMI_TRANS);
 
         if (i < 3) {
             p->r0 = 0; p->g0 = 0; p->b0 = 0xC8;
@@ -449,7 +449,7 @@ s32 CardMenu_DrawDialogBox_80136554(s32 x, s32 y, s32 w, s32 h) {
 
     for (i = 0; i < 9; i++) {
         setlen(p, 9);
-        p->code = 0x2E;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS);
         p->r0 = 0x40;
         p->g0 = 0x40;
         p->b0 = 0x40;
@@ -838,7 +838,7 @@ s32 CardMenu_MenuInit_8013730C(void) {
     s16 id;
     ColorPair *ptr;
 
-    flag = Save_StageStatus_80096660(0x18) > 0;
+    flag = Save_StageStatus_80096660(STAGE_SPECTER_LAND_A) > 0;
     id = CardMenu_TotalMonkeyCount_80137424();
     CardMenu_FormatNumber_80137C9C(Save_TotalMonkeysCaught_80096390(0), (u8 *)&caughtText);
 
@@ -1113,7 +1113,7 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
             CardMenu_FormatNumber_80137C9C(D_8013B238_slotInfo[i].monkeysCaught, D_8013B238_slotInfo[i].monkeysLine);
             D_8013B238_slotInfo[i].monkeysLine[3] = 0x8D;
 
-            if (D_800E1940_cardFile.slot[i].stageStatus[0x18] != 0) {
+            if (D_800E1940_cardFile.slot[i].stageStatus[STAGE_SPECTER_LAND_A] != 0) {
                 D_8013B238_slotInfo[i].monkeysLine[4] = D_8013B238_slotInfo[i].monkeyTotalText[0];
                 D_8013B238_slotInfo[i].monkeysLine[5] = D_8013B238_slotInfo[i].monkeyTotalText[1];
                 D_8013B238_slotInfo[i].monkeysLine[6] = D_8013B238_slotInfo[i].monkeyTotalText[2];
@@ -1127,7 +1127,7 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
             CardMenu_FormatNumber_80137C9C(D_8013B238_slotInfo[i].coins, D_8013B238_slotInfo[i].coinsLine);
             D_8013B238_slotInfo[i].coinsLine[3] = 0x8D;
 
-            if (D_800E1940_cardFile.slot[i].stageStatus[0x18] != 0) {
+            if (D_800E1940_cardFile.slot[i].stageStatus[STAGE_SPECTER_LAND_A] != 0) {
                 D_8013B238_slotInfo[i].coinsLine[4] = D_8013B238_slotInfo[i].coinTotalText[0];
                 D_8013B238_slotInfo[i].coinsLine[5] = D_8013B238_slotInfo[i].coinTotalText[1];
                 D_8013B238_slotInfo[i].coinsLine[6] = D_8013B238_slotInfo[i].coinTotalText[2];
@@ -1731,7 +1731,7 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
     for (i = 0; i < 4; i++) {
         if (D_8013B238_slotInfo[i].lastStage >= 0 && D_800E1940_cardFile.slot[i].room >= 0) {
             setlen(P, 9);
-            P->code = 0x2D;
+            P->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
             P->clut = D_8013AFD4_fileScreenTex[i + 0xB].clut;
             P->tpage = 0x87;
             P->x0 = 0x120;
@@ -1757,7 +1757,7 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
 
     for (i = 0; i < 15; i++) {
         setlen(P, 9);
-        P->code = 0x2D;
+        P->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
         P->clut = D_8013AFD4_fileScreenTex[2].clut;
         P->tpage = 8;
         P->x0 = 0x118;
@@ -1898,7 +1898,7 @@ s32 CardMenu_DrawSavedSlot_801391C8(void) {
     CardMenu_DrawSlotInfo_80138DD8(1, D_800E3940_card.slot);
     CardMenu_DrawSlotCursor_80139588(0x38, 0x48);
     setlen(P, 9);
-    P->code = 0x2D;
+    P->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     P->clut = D_8013AFD4_fileScreenTex[D_800E3940_card.slot + 0xB].clut;
     P->tpage = 0x87;
     P->x0 = 0xF8;
@@ -1932,7 +1932,7 @@ s32 CardMenu_DrawIcon_80139484(s32 texture,s32 x,s32 y) {
  OtBuf *buf;
  u32 *ot;
  setlen(D_800EC410_game.prim, 4);
- ((SPRT *)D_800EC410_game.prim)->code=0x65;
+ ((SPRT *)D_800EC410_game.prim)->code=(GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
  ((SPRT *)D_800EC410_game.prim)->x0=x;
  ((SPRT *)D_800EC410_game.prim)->y0=y;
  ((SPRT *)D_800EC410_game.prim)->clut=(D_8013B14C_iconTextures[texture].clutY<<6)|((D_8013B14C_iconTextures[texture].clutX>>4)&63);
@@ -1952,7 +1952,7 @@ s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y) {
     s32 i;
 
     setlen(P, 9);
-    P->code = 0x2D;
+    P->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     P->clut = E.clut;
     P->tpage = 8;
     P->x0 = x;
@@ -1976,7 +1976,7 @@ s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y) {
 
     for (i = 0; i < 16; i++) {
         setlen(P, 9);
-        P->code = 0x2D;
+        P->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
         P->clut = E.clut;
         P->tpage = 8;
         P->x0 = x + 8 + i * 16;
@@ -2000,7 +2000,7 @@ s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y) {
     }
 
     setlen(P, 9);
-    P->code = 0x2D;
+    P->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     P->clut = E.clut;
     P->tpage = 8;
     P->x0 = x + 0x108;
@@ -2109,7 +2109,7 @@ s32 CardMenu_DrawMenuSprite_80139D08(void) {
     POLY_FT4 *p = D_800EC410_game.prim;
 
     setlen(p, 9);
-    p->code = 0x2D;
+    p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     p->clut = 0x3EE0;
     p->tpage = 8;
     p->x0 = 0x10A;
@@ -2142,7 +2142,7 @@ s32 CardMenu_DrawMenuSprite_80139D08(void) {
     p->v0 = 0x80;
     p->v1 = 0x80;
     setlen(p, 9);
-    p->code = 0x2D;
+    p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     p->tpage = 8;
     p->x0 = 0x10A;
     p->y0 = 0xBE;
@@ -2436,7 +2436,7 @@ s32 CardMenu_DrawFade_8013A724(void) {
     s32 c = D_8013AF90_fadeLevel * 255 / 30;
 
     setlen(prim, 3);
-    ((TILE *)prim)->code = 0x62;
+    ((TILE *)prim)->code = (GPU_CODE_TILE | GPU_CODE_SEMI_TRANS);
     ((TILE *)prim)->w = 0x180;
     ((TILE *)prim)->x0 = 0;
     ((TILE *)prim)->y0 = 0;

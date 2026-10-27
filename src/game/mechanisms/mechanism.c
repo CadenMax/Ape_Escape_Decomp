@@ -410,7 +410,7 @@ s32 Mechanism_MoveStepsUpdate_8009184C(Mechanism *e) {
     state = e->state;
     if (state == 1) {
         if (obj->unk32 == state) {
-            if ((D_800EC410_game.stage != 6) && (D_800EC410_game.room != 0x65)) {
+            if ((D_800EC410_game.stage != STAGE_CRYPTIC_RELICS) && (D_800EC410_game.room != 0x65)) {
                 Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *) obj);
             }
         }
@@ -419,7 +419,7 @@ s32 Mechanism_MoveStepsUpdate_8009184C(Mechanism *e) {
             obj->flags = (obj->flags & 0xFFF0) | 1;
             e->state = 2;
 
-            if ((D_800EC410_game.stage != 6) && (D_800EC410_game.room != 0x65)) {
+            if ((D_800EC410_game.stage != STAGE_CRYPTIC_RELICS) && (D_800EC410_game.room != 0x65)) {
                 Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *) obj);
             }
         }

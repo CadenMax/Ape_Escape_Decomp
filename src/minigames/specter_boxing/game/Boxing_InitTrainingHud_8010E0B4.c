@@ -35,7 +35,7 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
     t = D_80135EA0_textures;
 
     for (; i < 2; i++) {
-        D_80168C20_gaugeNeedlePoly[i].code = 0x38;
+        D_80168C20_gaugeNeedlePoly[i].code = GPU_CODE_POLY_G4;
         D_80168C20_gaugeNeedlePoly[i].tag = 0x08000000;
         D_80168C68_bestPowerNeedlePoly[i] = D_80168C20_gaugeNeedlePoly[i];
         D_80168C20_gaugeNeedlePoly[i].r0 = 0x6D;
@@ -68,7 +68,7 @@ void Boxing_InitTrainingHud_8010E0B4(void) {
         xv = 0x10;
         tag = 0x04000000;
 
-        D_80168E38_gaugeDialSprites[i].code = code = 0x65;
+        D_80168E38_gaugeDialSprites[i].code = code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         D_80168E38_gaugeDialSprites[i].tag = tag;
         D_80168E38_gaugeDialSprites[i].clut = t[16].clut;
         D_80168E38_gaugeDialSprites[i].x0 = xv;

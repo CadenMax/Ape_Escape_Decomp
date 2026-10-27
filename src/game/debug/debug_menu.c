@@ -423,7 +423,7 @@ void DebugMenu_Run_8007D590(void) {
 
                     for (k = 3; k >= 0; k--) {
                         setlen(FT4, 9);
-                        FT4->code = 0x2D;
+                        FT4->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
                         FT4->x0 = rs[k].x;
                         FT4->y0 = rs[k].y;
                         FT4->x1 = rs[k].x + rs[k].w;
@@ -531,7 +531,7 @@ void DebugMenu_Run_8007D590(void) {
                 ADDP(0xFF7);
                 D_800EC410_game.prim = (DR_TPAGE *)D_800EC410_game.prim + 1;
                 setlen(SP, 4);
-                SP->code = 0x65;
+                SP->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
                 b = q - 0x6A;
                 SP->x0 = win->x + win->w / 2 + a;
                 SP->y0 = win->y + b;
@@ -750,7 +750,7 @@ void DebugMenu_Run_8007D590(void) {
             }
 
             setlen(G4, 8);
-            G4->code = 0x38;
+            G4->code = GPU_CODE_POLY_G4;
             G4->x0 = win->cursorX + 0xA;
             G4->y0 = win->cursorY - 1;
             G4->x1 = win->cursorX - 0x20 + win->w;

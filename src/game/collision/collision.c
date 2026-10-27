@@ -567,7 +567,7 @@ s32 Collision_Update_800724DC(void) {
     s32 i;
     s32 t;
 
-    if (D_800EC2A0_player.state == 0x2D) {
+    if (D_800EC2A0_player.state == PLAYER_STATE_PIT_FALL) {
         D_800EC2A0_player.posX += D_800EC2A0_player.moveX;
         D_800EC2A0_player.posY += D_800EC2A0_player.moveY;
         D_800EC2A0_player.posZ += D_800EC2A0_player.moveZ;
@@ -708,7 +708,7 @@ s32 Pause_StopSounds_8007298C(void) {
         D_800B21B4_tankEngineSe.playing = 0;
     }
 
-    if (D_800EC410_game.stage == 0x1B) {
+    if (D_800EC410_game.stage == STAGE_SPECTER_LAND_D) {
         func_8013FB20(0);
     }
 
@@ -717,7 +717,7 @@ s32 Pause_StopSounds_8007298C(void) {
 }
 
 s32 Pause_ResumeSounds_80072A2C(void) {
-    if (D_800EC410_game.stage == 0x1B) {
+    if (D_800EC410_game.stage == STAGE_SPECTER_LAND_D) {
         func_8013FB20(1);
     }
 
@@ -892,9 +892,9 @@ s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pu
 
             if (shape->contact != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
                 D_800EC2A0_player.state != 0x23 && D_800EC2A0_player.state != 0x4A &&
-                D_800EC2A0_player.state != 0x2D && surface != 0x24 && surface != 0x25 &&
+                D_800EC2A0_player.state != PLAYER_STATE_PIT_FALL && surface != 0x24 && surface != 0x25 &&
                 D_800EC410_game.room != ROOM_BUILDC2) {
-                if (D_800EC410_game.stage != 0x20) {
+                if (D_800EC410_game.stage != STAGE_TRAINING) {
                     Player_Damage_8005E720(5);
                 } else {
                     Player_SetState_80064268(0x22);
@@ -3170,7 +3170,7 @@ s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
             return 0;
         }
 
-        if (D_800EC2A0_player.state == 0x23 || D_800EC2A0_player.state == 0x4A || D_800EC2A0_player.state == 0x2D) {
+        if (D_800EC2A0_player.state == 0x23 || D_800EC2A0_player.state == 0x4A || D_800EC2A0_player.state == PLAYER_STATE_PIT_FALL) {
             return 0;
         }
     }

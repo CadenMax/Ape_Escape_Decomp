@@ -525,7 +525,7 @@ s32 NewGadget_Update_80136954(void) {
         }
 
         setlen(p, 9);
-        p->code = 0x2D;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
         p->x0 = 0xC0;
         p->y0 = 0x80 - y;
         p->x1 = x + 0xC0;
@@ -546,7 +546,7 @@ s32 NewGadget_Update_80136954(void) {
         addp(&buf->ot[4095], p);
         p++;
         setlen(p, 9);
-        p->code = 0x2D;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
         p->x0 = 0xC0 - x;
         p->y0 = 0x80 - y;
         p->x1 = 0xC0;
@@ -613,7 +613,7 @@ s32 NewGadget_Update_80136954(void) {
         }
 
         setlen(p, 9);
-        p->code = 0x2D;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
         p->x0 = 0xC0 - x;
         p->y0 = 0x80 - y;
         p->x1 = 0xC0;
@@ -633,7 +633,7 @@ s32 NewGadget_Update_80136954(void) {
         p->v3 = 0xFF;
         addp(&buf->ot[4095], p);
         p++;
-        p->code = 0x2D;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
         setlen(p, 9);
         p->x0 = 0xC0;
         p->y0 = 0x80 - y;
@@ -656,7 +656,7 @@ s32 NewGadget_Update_80136954(void) {
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        p->code = 0x60;
+        p->code = GPU_CODE_TILE;
         p->x0 = 0;
         p->y0 = 0;
         ((TILE *)p)->w = 0x180;
@@ -665,7 +665,7 @@ s32 NewGadget_Update_80136954(void) {
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        p->code = 0x60;
+        p->code = GPU_CODE_TILE;
         p->x0 = 0;
         p->y0 = y + 0x80;
         ((TILE *)p)->w = 0x180;
@@ -674,7 +674,7 @@ s32 NewGadget_Update_80136954(void) {
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        p->code = 0x60;
+        p->code = GPU_CODE_TILE;
         p->x0 = 0;
         p->y0 = 0;
         ((TILE *)p)->w = 0xC0 - x;
@@ -683,7 +683,7 @@ s32 NewGadget_Update_80136954(void) {
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        p->code = 0x60;
+        p->code = GPU_CODE_TILE;
         p->x0 = x + 0xC0;
         p->y0 = 0;
         ((TILE *)p)->w = 0xC0 - x;
@@ -722,7 +722,7 @@ void NewGadget_DrawText_80137210(u8 *text) {
         p->v0 = v;
         p->v1 = v;
         setlen(p, 9);
-        p->code = 0x2F;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         p->x0 = x;
         p->x2 = x;
         p->y0 = y;

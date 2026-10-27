@@ -141,7 +141,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         e->flags |= 0x8000;
         break;
     case 22:
-        if (D_800EC410_game.stage == 6 || D_800EC410_game.room == 0x65) {
+        if (D_800EC410_game.stage == STAGE_CRYPTIC_RELICS || D_800EC410_game.room == 0x65) {
             Sound_PlaySEAt_80087AF8(0xB0, (Vec3u *)e);
         }
     case 6:
@@ -450,7 +450,7 @@ s32 Mechanism_BoxOccupied_80090834(s32 checkMonkeys, RoomObj *obj) {
     }
 
     for (i = 0; i < 8; i++) {
-        if (D_800E55C0_monkeys[i].state == 4) {
+        if (D_800E55C0_monkeys[i].state == MONKEY_STATE_ACTIVE) {
             if (RoomObj_ContainsPoint_800909FC(obj, D_800E55C0_monkeys[i].posX, D_800E55C0_monkeys[i].posY, D_800E55C0_monkeys[i].posZ) != 0) {
                 return 1;
             }

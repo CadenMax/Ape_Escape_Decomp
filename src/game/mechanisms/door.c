@@ -227,7 +227,7 @@ s32 Mechanism_ActorInBox_8008EC38(void *bounds, s16 unused, s16 *extent) {
     }
 
     for (i = 0; i < 8; i++) {
-        if (D_800E55C0_monkeys[i].state == 4) {
+        if (D_800E55C0_monkeys[i].state == MONKEY_STATE_ACTIVE) {
             if (Mechanism_PointInBox_8008ED50((Vec3i *)&D_800E55C0_monkeys[i].posX, bounds, unused, extent) != 0) {
                 return 1;
             }

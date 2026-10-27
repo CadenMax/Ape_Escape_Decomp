@@ -638,7 +638,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     D_800EC2A0_player.radius = 0x40;
     D_800EC2A0_player.attack = 1;
     D_800EC2A0_player.animFrame = 0;
-    D_800EC2A0_player.state = 0;
+    D_800EC2A0_player.state = PLAYER_STATE_IDLE;
     D_800EC2A0_player.blendTimer = 0;
     D_800EC2A0_player.stateFlags = 0;
     D_800EC2A0_player.moveX = 0;

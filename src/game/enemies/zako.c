@@ -290,7 +290,7 @@ void Zako_SaveRoomKills_800509EC(void) {
 
     entries = D_800E7890_zakoCtl.spawns;
 
-    if (D_800EC410_game.stage == 0x20) {
+    if (D_800EC410_game.stage == STAGE_TRAINING) {
         D_800EC410_game.zakoKills = 0;
         return;
     }

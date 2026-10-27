@@ -145,7 +145,7 @@ void Mem_DebugDrawBlocks_8008C2F4(void) {
     top = 10;
     bottom = 0x1A;
     len = 3;
-    code = 0x40;
+    code = GPU_CODE_LINE_F2;
     ot = (P_TAG *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     p = D_800EC410_game.prim;
 

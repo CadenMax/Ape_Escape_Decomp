@@ -708,7 +708,7 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
     }
 
     setlen(D_800EC410_game.prim, 8);
-    ((POLY_G4 *)D_800EC410_game.prim)->code = 0x38;
+    ((POLY_G4 *)D_800EC410_game.prim)->code = GPU_CODE_POLY_G4;
     ((POLY_G4 *)D_800EC410_game.prim)->code |= 2;
     ((POLY_G4 *)D_800EC410_game.prim)->x0 = 0x90;
     ((POLY_G4 *)D_800EC410_game.prim)->y0 = D_800B3690_debugMinigameCursor * 15 + 0x6E;

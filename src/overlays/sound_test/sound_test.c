@@ -148,7 +148,7 @@ s32 SoundTest_MainMenu_80136244(void) {
     DebugText_SetPosThunk_8008CD40(0x104, 0x96);
     DebugText_PrintfForced_8008CCDC(D_80136AB8_strFmtS, D_80136B54_sightSets[D_80136B40_sightSet].name2);
     setlen(D_800EC410_game.prim, 8);
-    ((POLY_G4 *)D_800EC410_game.prim)->code = 0x38;
+    ((POLY_G4 *)D_800EC410_game.prim)->code = GPU_CODE_POLY_G4;
     ((POLY_G4 *)D_800EC410_game.prim)->code |= 2;
     ((POLY_G4 *)D_800EC410_game.prim)->x0 = 0x90;
     ((POLY_G4 *)D_800EC410_game.prim)->y0 = D_80136B50_menuRow * 20 + 0x66;

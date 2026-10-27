@@ -609,7 +609,7 @@ void Player_Update_800607E0(void) {
         D_800EC2A0_player.dir = D_800EC2A0_player.pushDir;
         D_800EC2A0_player.prevVelX = D_800EC2A0_player.pushDir.vx << 5;
         D_800EC2A0_player.prevVelZ = D_800EC2A0_player.pushDir.vz << 5;
-        Player_SetState_80064268(6);
+        Player_SetState_80064268(PLAYER_STATE_PUSHED);
         Sound_PlaySE_800878D0(0x27);
     } else if (D_800EC2A0_player.flags & 0x40) {
         v = D_800EC2A0_player.posY - 1;
@@ -628,18 +628,18 @@ void Player_Update_800607E0(void) {
     } else {
         if (D_800EC2A0_player.flags & 0x20) {
             switch (D_800EC2A0_player.state) {
-            case 0:
+            case PLAYER_STATE_IDLE:
                 v = D_800EC2A0_player.posY - 1;
                 D_800EC2A0_player.moveY = -0x3C;
                 D_800EC2A0_player.posY = v;
-                Player_SetState_80064268(8);
+                Player_SetState_80064268(PLAYER_STATE_JUMP);
                 break;
             case 9:
                 v = D_800EC2A0_player.moveY;
                 if (abs(v) < 0x26) {
                     D_800EC2A0_player.moveY = v - 0x14;
                     D_800EC2A0_player.targetDir = D_800EC2A0_player.dir;
-                    Player_SetState_80064268(0x35);
+                    Player_SetState_80064268(PLAYER_STATE_TWO_STEP_JUMP);
                 }
                 break;
             case 0x36:
@@ -706,12 +706,12 @@ void Player_Update_800607E0(void) {
         D_800EC2A0_player.accelY = 0;
         D_800EC2A0_player.prevVelX = 0;
         D_800EC2A0_player.prevVelZ = 0;
-    case 0x46:
-    case 0x47:
+    case PLAYER_STATE_SWIM_STILL:
+    case PLAYER_STATE_SWIM:
     case 0x4C:
         switch (D_800EC2A0_player.area & 0xF) {
         case 0:
-            if (D_800EC2A0_player.state != 0x47) {
+            if (D_800EC2A0_player.state != PLAYER_STATE_SWIM) {
                 D_800EC2A0_player.accelY -= 0x800;
             }
             break;
@@ -748,7 +748,7 @@ void Player_Update_800607E0(void) {
         sc->script = D_800F4EA0_playerAnimSets[D_800EC2A0_player.heldGadget + 1].script;
 
         if (D_800EC2A0_player.state >= 0x80) {
-            Player_SetState_80064268(D_800EC2A0_player.groundY > D_800EC2A0_player.posY ? 0x24 : 0);
+            Player_SetState_80064268(D_800EC2A0_player.groundY > D_800EC2A0_player.posY ? PLAYER_STATE_FALL : PLAYER_STATE_IDLE);
         }
     }
 
@@ -958,7 +958,7 @@ void Player_Update_800607E0(void) {
             D_800EC2A0_player.animFrame++;
             break;
         case 12:
-            if (D_800EC2A0_player.state == 0x46) {
+            if (D_800EC2A0_player.state == PLAYER_STATE_SWIM_STILL) {
                 D_800EC2A0_player.velX = 0;
                 D_800EC2A0_player.velY = -0xA000;
                 D_800EC2A0_player.velZ = 0;
@@ -1084,7 +1084,7 @@ void Player_Update_800607E0(void) {
                     }
                 } else {
                     Player_Damage_8005E720(5);
-                    Player_SetState_80064268(0x2D);
+                    Player_SetState_80064268(PLAYER_STATE_PIT_FALL);
                     Player_PlaySE_800689CC(10);
 
                     if (D_800EC2A0_player.heldGadget == GADGET_DASH_HOOP) {
@@ -1155,7 +1155,7 @@ void Player_Update_800607E0(void) {
                 }
             }
 
-            if (D_800EC2A0_player.state == 0x2F) {
+            if (D_800EC2A0_player.state == PLAYER_STATE_SLIDE_FORWARD) {
                 s32 x = D_800EC2A0_player.moveX;
                 s32 z = D_800EC2A0_player.moveZ;
                 if ((abs(x) + abs(z)) / 2 >= 0xB) {
@@ -1187,7 +1187,7 @@ void Player_Update_800607E0(void) {
         }
 
         if (PlayerCond_EnterWater_80065850()) {
-            Player_SetState_80064268(0x46);
+            Player_SetState_80064268(PLAYER_STATE_SWIM_STILL);
             PlayerAct_ResetOxygen_80066640();
 
             switch (D_800EC2A0_player.heldGadget) {
@@ -1262,7 +1262,7 @@ L62CC8:
         sv10.vy = 0x1000;
         D_800EC2A0_player.yAxis.vy = 0x1000;
 
-        if (D_800EC2A0_player.state == 0x46) {
+        if (D_800EC2A0_player.state == PLAYER_STATE_SWIM_STILL) {
             sv10.vx = 0;
             sv10.vz = 0;
         } else {
@@ -1505,8 +1505,8 @@ void Player_Draw_80063688(void) {
         Matrix_Copy_80015F44((void *)D_800EC2A0_player.boneMats, &D_800EC2A0_player.rootMat);
     } else {
         switch (D_800EC2A0_player.state) {
-        case 0x46:
-        case 0x47:
+        case PLAYER_STATE_SWIM_STILL:
+        case PLAYER_STATE_SWIM:
         case 0x4C:
             Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.swimDir, (s32 *)&D_800EC2A0_player.yAxis, (MATRIX *)D_800EC2A0_player.boneMats, 1);
             break;
@@ -1753,7 +1753,7 @@ void Player_TryLedgeGrab_80063F24(void) {
     D_800EC2A0_player.moveX = 0;
     D_800EC2A0_player.moveY = 0;
     D_800EC2A0_player.moveZ = 0;
-    Player_SetState_80064268(0xE);
+    Player_SetState_80064268(PLAYER_STATE_LEDGE_HANG);
     D_800EC2A0_player.dir = dir;
 }
 
@@ -1782,15 +1782,15 @@ void Player_SetState_80064268(s32 newState) {
 
     sp->states = (Anim *)p;
 
-    if ((newState == 0 && D_800EC2A0_player.state != 0 &&
+    if ((newState == PLAYER_STATE_IDLE && D_800EC2A0_player.state != PLAYER_STATE_IDLE &&
          D_800EC2A0_player.animFrame != p[D_800EC2A0_player.state & 0x7F].end + 1) ||
-        (newState == 0x24 && (state = D_800EC2FE_playerState) != newState && state != 0xE && state != 0x8D) ||
-        (D_800EC2FE_playerState == 0x46 && newState == 0x47) ||
-        (D_800EC2FE_playerState == 0x47 && newState == 0x46)) {
+        (newState == PLAYER_STATE_FALL && (state = D_800EC2FE_playerState) != newState && state != PLAYER_STATE_LEDGE_HANG && state != 0x8D) ||
+        (D_800EC2FE_playerState == PLAYER_STATE_SWIM_STILL && newState == PLAYER_STATE_SWIM) ||
+        (D_800EC2FE_playerState == PLAYER_STATE_SWIM && newState == PLAYER_STATE_SWIM_STILL)) {
         D_800EC2A0_player.blendTimer = 5;
         // Called through a cast where the bytes need it: it passes Player * where the function takes void **; it passes s32 where the function takes int; it reads the int * return value as s32.
         D_800EC2A0_player.blendPose = ((s32 (*)(Player *, s32))Anim_FramePtr_80015260)(&D_800EC2A0_player, D_800EC2A0_player.animFrame);
-    } else if (newState != 0x24 || D_800EC2FE_playerState != newState) {
+    } else if (newState != PLAYER_STATE_FALL || D_800EC2FE_playerState != newState) {
         D_800EC32C_playerBlendTimer = 0;
     }
 
@@ -3184,7 +3184,7 @@ void PlayerAct_ClubSpinStart_800667A4(void) {
 // light rumble and SE 0x42, a hard landing (moveY +0x34 >= 0x21) a light rumble and SE 0x13, a soft one
 // SE 0x12. State 0x45 always calls Player_GroundImpact (the 0x4B branch too); every path sets flags 0x4000000 (just landed).
 void PlayerAct_Land_800667D0(void) {
-    if (D_800EC2A0_player.state == 0x45) {
+    if (D_800EC2A0_player.state == PLAYER_STATE_HIP_DROP_LAND) {
         Player_GroundImpact_8006BFE4();
 
         if ((s16)D_800EC2A0_player.fallFrames >= 6) {
@@ -3202,7 +3202,7 @@ void PlayerAct_Land_800667D0(void) {
         Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xF0, 8);
         D_800EC2A0_player.squashTimer = 0x3C;
         Player_GroundImpact_8006BFE4();
-        Player_SetState_80064268(0x4B);
+        Player_SetState_80064268(PLAYER_STATE_LAND_HURT);
         Player_PlaySE_800689CC(9);
         Sound_PlaySE_800878D0(0x43);
     } else if (D_800EC2A0_player.moveY >= 0x21) {
@@ -3231,11 +3231,11 @@ void Player_StartSlide_80066900(SVECTOR *normal) {
         Sound_PlaySE_800878D0(0x2B);
 
         if (temp > 0) {
-            Player_SetState_80064268(0x2F);
+            Player_SetState_80064268(PLAYER_STATE_SLIDE_FORWARD);
             D_800EC2A0_player.velX = D_800EC2A0_player.velX / 4;
             D_800EC2A0_player.velZ = D_800EC2A0_player.velZ / 4;
         } else {
-            Player_SetState_80064268(0x42);
+            Player_SetState_80064268(PLAYER_STATE_SLIDE_BACKWARD);
             D_800EC2A0_player.velX = D_800EC2A0_player.velX / 2;
             D_800EC2A0_player.velZ = D_800EC2A0_player.velZ / 2;
         }
@@ -3469,12 +3469,12 @@ s32 Player_HandleContact_80067028(void) {
         c->accelX = -(x << 3);
         c->accelZ = -(z << 3); }
 
-        if (c->state == 0x24) {
+        if (c->state == PLAYER_STATE_FALL) {
             goto ret0;
         }
 
         c->velY = 0;
-        Player_SetState_80064268(0x24);
+        Player_SetState_80064268(PLAYER_STATE_FALL);
         return 0;
     case 11:
         break;
@@ -3499,7 +3499,7 @@ s32 Player_HandleContact_80067028(void) {
 
     switch (attack & 0xFF00) {
     case 0x600:
-        Player_SetState_80064268(0x2F);
+        Player_SetState_80064268(PLAYER_STATE_SLIDE_FORWARD);
         Sound_PlaySE_800878D0(0x4A);
         Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 5);
         goto r2;
@@ -3532,7 +3532,7 @@ s32 Player_HandleContact_80067028(void) {
         }
 
         Player_GroundImpact_8006BFE4();
-        Player_SetState_80064268(0x4B);
+        Player_SetState_80064268(PLAYER_STATE_LAND_HURT);
         Sound_PlaySE_800878D0(0x42);
         Player_PlaySE_800689CC(9);
         goto r1;
@@ -3773,17 +3773,17 @@ s32 Gadget_SwitchOnPress_800679D4(void) {
 void Player_SwapStateForGadget_80067A7C(void) {
     if (PlayerCond_HoldsRadarPunchOrCar_800656F4()) {
         switch (D_800EC2FE_playerState) {
-        case 0: Player_SetState_80064268(1); break;
-        case 3: Player_SetState_80064268(4); break;
-        case 5: Player_SetState_80064268(7); break;
-        case 0x13: Player_SetState_80064268(0x14); break;
+        case PLAYER_STATE_IDLE: Player_SetState_80064268(PLAYER_STATE_IDLE_HOLDING); break;
+        case PLAYER_STATE_WALK: Player_SetState_80064268(PLAYER_STATE_WALK_HOLDING); break;
+        case PLAYER_STATE_RUN: Player_SetState_80064268(PLAYER_STATE_RUN_HOLDING); break;
+        case PLAYER_STATE_CRAWL: Player_SetState_80064268(PLAYER_STATE_CRAWL_HOLDING); break;
         }
     } else {
         switch (D_800EC2FE_playerState) {
-        case 1: Player_SetState_80064268(0); break;
-        case 4: Player_SetState_80064268(3); break;
-        case 7: Player_SetState_80064268(5); break;
-        case 0x14: Player_SetState_80064268(0x13); break;
+        case PLAYER_STATE_IDLE_HOLDING: Player_SetState_80064268(PLAYER_STATE_IDLE); break;
+        case PLAYER_STATE_WALK_HOLDING: Player_SetState_80064268(PLAYER_STATE_WALK); break;
+        case PLAYER_STATE_RUN_HOLDING: Player_SetState_80064268(PLAYER_STATE_RUN); break;
+        case PLAYER_STATE_CRAWL_HOLDING: Player_SetState_80064268(PLAYER_STATE_CRAWL); break;
         }
     }
 }
@@ -3902,7 +3902,7 @@ void Player_UpdateClimb_80067D0C(void) {
             p->posZ -= p->dir.vz / 32;
             p->velX = -p->dir.vx * 16;
             p->velZ = -p->dir.vz * 16;
-            Player_SetState_80064268(0);
+            Player_SetState_80064268(PLAYER_STATE_IDLE);
         } else if (dy <= 0) {
             Player_SetState_80064268(0x39);
         }
@@ -3928,7 +3928,7 @@ void Player_UpdateClimb_80067D0C(void) {
                 p->velY = 0;
                 p->velZ = 0;
                 p->posY = p->climbY - p->climbHeight - 0x100;
-                Player_SetState_80064268(0xE);
+                Player_SetState_80064268(PLAYER_STATE_LEDGE_HANG);
                 return;
             }
 
@@ -3979,7 +3979,7 @@ void Player_UpdateClimb_80067D0C(void) {
     }
 
     if ((sc->held & sc->changed & (PAD_R2 | PAD_R1)) && D_800EC2A0_player.state != 0x38) {
-        Player_SetState_80064268(8);
+        Player_SetState_80064268(PLAYER_STATE_JUMP);
         D_800EC2A0_player.posX -= D_800EC2A0_player.dir.vx / 32;
         D_800EC2A0_player.posZ -= D_800EC2A0_player.dir.vz / 32;
         D_800EC2A0_player.velX = -D_800EC2A0_player.dir.vx * 16;
@@ -4075,7 +4075,7 @@ void Player_UpdateSegment_80068244(void) {
     ((s32 (*)(s32))Player_CheckTransitions_80064A38)(sp->transitions);
 
     if ((sp->held & sp->changed & (PAD_R2 | PAD_R1)) && (d = &D_800EC2A0_player)->state != 0x3D) {
-        Player_SetState_80064268(0x35);
+        Player_SetState_80064268(PLAYER_STATE_TWO_STEP_JUMP);
 
         if (D_800E5558_padLeftState == 0) {
             d->velX = 0;
@@ -4094,7 +4094,7 @@ void Player_UpdateSegment_80068244(void) {
         d = &D_800EC2A0_player;
         if (!(d->flags & 4)) {
             Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
-            Player_SetState_80064268(0x24);
+            Player_SetState_80064268(PLAYER_STATE_FALL);
         }
 
         ((MATRIX *)d->boneMats)->t[1] = -0x100;
@@ -4134,7 +4134,7 @@ void Player_UpdateGrabbed_80068694(void) {
     }
 
     Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
-    Player_SetState_80064268(0);
+    Player_SetState_80064268(PLAYER_STATE_IDLE);
 }
 
 // Player_Update mode 10, the idle animation loaded into D_800B4E30_idleAnim after idleTimer reaches 0x385: runs its transition list, hands it Spike's position and frame, and draws its model.
@@ -4278,7 +4278,7 @@ s32 Player_IsSwimming_80068BDC(void) {
 void Player_SwimSound_80068C20(void) {
     s32 id = 0;
 
-    if (D_800EC2A0_player.state == 0x47) {
+    if (D_800EC2A0_player.state == PLAYER_STATE_SWIM) {
         if (D_800EC410_game.inputLock != INPUT_LOCKED) {
             id = 0x73;
 

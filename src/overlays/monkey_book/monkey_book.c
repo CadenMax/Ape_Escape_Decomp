@@ -222,7 +222,7 @@ void MonkeyBook_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
         sprt = prim.sprtT;
         setlen(sprt, 5);
         sprt->tpage = 0xE1000226;
-        sprt->code = 0x67;
+        sprt->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         sprt->x0 = x;
         sprt->y0 = y;
         sprt->u0 = (c & 0xF) << 4;
@@ -268,7 +268,7 @@ s32 MonkeyBook_DrawBluePanel_80136160(s32 x, s32 y, s32 w, s32 h) {
 
     for (i = 0; i < 6; i++) {
         setlen(p, 0xC);
-        p->code = 0x3E;
+        p->code = (GPU_CODE_POLY_GT4 | GPU_CODE_SEMI_TRANS);
 
         if (i < 3) {
             p->r0 = 0; p->g0 = 0; p->b0 = 0xC8;
@@ -344,7 +344,7 @@ s32 MonkeyBook_DrawPanel_80136554(s32 x, s32 y, s32 w, s32 h) {
 
     for (i = 0; i < 9; i++) {
         setlen(p, 9);
-        p->code = 0x2E;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS);
         p->r0 = 0x40;
         p->g0 = 0x40;
         p->b0 = 0x40;
@@ -550,7 +550,7 @@ s32 MonkeyBook_Init_80136CC4(void) {
     archive = (Archive *)0x80154000;
     D_801391AA_showTotal = 0;
 
-    if (Save_StageStatus_80096660(0x18) > 0) {
+    if (Save_StageStatus_80096660(STAGE_SPECTER_LAND_A) > 0) {
         D_801391AA_showTotal = 1;
     }
 
@@ -966,7 +966,7 @@ s32 MonkeyBook_DrawButtonIcons_80137C04(void) {
 
     t = D_800EC410_game.prim;
     setlen(t, 4);
-    t->code = 0x65;
+    t->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     t->clut = 0x7C5D;
     t->x0 = 0x64;
     t->y0 = 0xE0;
@@ -977,7 +977,7 @@ s32 MonkeyBook_DrawButtonIcons_80137C04(void) {
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t++;
     setlen(t, 4);
-    t->code = 0x65;
+    t->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     t->clut = 0x7C1D;
     t->x0 = 0xDC;
     t->y0 = 0xE0;
@@ -1013,7 +1013,7 @@ s32 MonkeyBook_DrawClearMarks_80137D40(void) {
 
     {
         setlen(t, 4);
-        t->code = 0x65;
+        t->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         t->clut = 0x3F9C;
         t->x0 = 0x32;
         t->y0 = 0x10;
@@ -1024,7 +1024,7 @@ s32 MonkeyBook_DrawClearMarks_80137D40(void) {
         addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
         t++;
         setlen(t, 4);
-        t->code = 0x65;
+        t->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         t->clut = 0x3F9C;
         t->x0 = 0x11E;
         t->y0 = 0x10;
@@ -1073,7 +1073,7 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
 
             s = p.sprt;
             setlen(s, 4);
-            s->code = 0x65;
+            s->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             s->clut = 0x3FDC;
             s->x0 = j * 42 + (s16)(off + 24);
             s->y0 = i * 48 + 0x49;
@@ -1129,7 +1129,7 @@ done:
     if (D_801391BE_stageSlide == 0) {
         s = p.sprt;
         setlen(s, 4);
-        s->code = 0x65;
+        s->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         s->clut = 0x3F9D;
         s->x0 = (D_801391B0_cursor % 8) * 42 + 15;
         s->y0 = (D_801391B0_cursor / 8) * 48 + 0x3C;
@@ -1144,7 +1144,7 @@ done:
     if (D_801391BA_stageIdx > 0) {
         s = p.sprt;
         setlen(s, 4);
-        s->code = 0x65;
+        s->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         s->clut = 0x3F9E;
         s->x0 = 0x12;
         s->y0 = 0xE0;
@@ -1159,7 +1159,7 @@ done:
     if (D_80139200_stageOrder[D_801391BA_stageIdx] < D_801391BC_furthestStage) {
         s = p.sprt;
         setlen(s, 4);
-        s->code = 0x65;
+        s->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         s->clut = 0x3F9E;
         s->x0 = 0x146;
         s->y0 = 0xE0;
@@ -1228,7 +1228,7 @@ s32 MonkeyBook_DrawMonkeyStats_80138428(void) {
 
         for (j = 0; j < 5; j++) {
             setlen(p, 8);
-            p->code = 0x38;
+            p->code = GPU_CODE_POLY_G4;
 
             if (j >= n) {
                 c = 0;
@@ -1277,7 +1277,7 @@ s32 MonkeyBook_DrawPortrait_801388A4(void) {
 
     t = D_800EC410_game.prim;
     setlen(t, 4);
-    t->code = 0x65;
+    t->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     t->clut = 0x3F5C;
     t->x0 = 0x28;
     t->y0 = 0x58;
@@ -1391,7 +1391,7 @@ s32 MonkeyBook_DrawFade_80138C44(void) {
     }
 
     setlen(p.b, 3);
-    p.tile->code = 0x62;
+    p.tile->code = (GPU_CODE_TILE | GPU_CODE_SEMI_TRANS);
     p.tile->w = 0x180;
     p.tile->x0 = 0;
     p.tile->y0 = 0;

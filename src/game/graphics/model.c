@@ -2819,7 +2819,7 @@ PrimHeadCI *Model_EmitF4_800191F8(u32 *ot, PrimHeadCI *p, ProjVert *v) {
             }
 
             gte_strgb(&prim.f4w->r0);
-            prim.f3w->code = 0x20;
+            prim.f3w->code = GPU_CODE_POLY_F3;
             prim.f3w++;
             { p++; continue; }
         case 2:
@@ -2866,7 +2866,7 @@ PrimHeadCI *Model_EmitF4_800191F8(u32 *ot, PrimHeadCI *p, ProjVert *v) {
             gte_stsxy_mm(13, &prim.f3w->xy0);
             gte_stsxy_mm(14, &prim.f3w->xy1);
             gte_strgb(&prim.f4w->r0);
-            prim.f3w->code = 0x20;
+            prim.f3w->code = GPU_CODE_POLY_F3;
             prim.f3w++;
             { p++; continue; }
         case 3:
@@ -3070,7 +3070,7 @@ PrimTex *Model_EmitFT3_8001980C(u32 *ot, PrimTex *p, ProjVert *v) {
                 gte_dpcs();
                 prim.g3m->mode = 0xE1000240;
                 setlen(prim.g3m, 7);
-                prim.g3m->code = 0x32;
+                prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
                 prim.g3m->xy1 = t;
                 gte_strgb_m(&prim.g3m->rgb1);
                 gte_ReadSZ3r(t);
@@ -3317,7 +3317,7 @@ PrimTex *Model_EmitGT3_80019DFC(u32 *ot, PrimTex *p, ProjVert *v) {
                 gte_dpcs();
                 prim.g3m->len = 7;
                 prim.g3m->mode = 0xE1000240;
-                prim.g3m->code = 0x32;
+                prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
                 prim.g3m->xy1 = t_;
                 gte_strgb_m(&prim.g3m->rgb1);
                 gte_ReadSZ3r(t_);
@@ -3658,7 +3658,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
                         gte_dpcs();
                         prim.g4m->mode = 0xE1000240;
                         prim.g4m->len = 9;
-                        prim.g4m->code = 0x3A;
+                        prim.g4m->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
                         prim.g4m->xy1 = zz;
                         gte_strgb_m(&prim.g4m->rgb1);
                         gte_stszn_r(18, zz);
@@ -3802,7 +3802,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
                     gte_dpcs();
                     prim.g3m->mode = 0xE1000240;
                     prim.g3m->len = 7;
-                    prim.g3m->code = 0x32;
+                    prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
                     prim.g3m->xy1 = zz;
                     gte_strgb_m(&prim.g3m->rgb1);
                     gte_stszn_r(18, zz);
@@ -3899,7 +3899,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
                 gte_dpcs();
                 prim.g3m->mode = 0xE1000240;
                 prim.g3m->len = 7;
-                prim.g3m->code = 0x32;
+                prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
                 prim.g3m->xy1 = zz;
                 gte_strgb_m(&prim.g3m->rgb1);
                 gte_stszn_r(19, zz);
@@ -4188,7 +4188,7 @@ PrimTex *Model_EmitGT4_8001B3EC(u32 *ot, PrimTex *p, ProjVertZ *v) {
                         gte_dpcs_b();
                         prim.g4m->mode = 0xE1000240;
                         prim.g4m->len = 9;
-                        prim.g4m->code = 0x3A;
+                        prim.g4m->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
                         prim.g4m->xy2 = zz;
                         prim.g4m->xy3 = q1;
                         gte_strgb_m(&prim.g4m->rgb1);
@@ -4409,7 +4409,7 @@ prim.gt4w->rgb3 = cb;
                     gte_dpcs();
                     prim.g3m->len = 7;
                     prim.g3m->mode = 0xE1000240;
-                    prim.g3m->code = 0x32;
+                    prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
                     gte_strgb_m(&prim.g3m->rgb1);
                     gte_stszn_r(18, zz);
                     gte_lddp_n(zz);
@@ -4538,7 +4538,7 @@ prim.gt4w->rgb3 = cb;
                 gte_dpcs();
 prim.g3m->len = 7;
 prim.g3m->mode = 0xE1000240;
-prim.g3m->code = 0x32;
+prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
 prim.g3m->xy2 = zz;
                 gte_strgb_m(&prim.g3m->rgb1);
                 gte_stszn_r(19, zz);
@@ -4666,7 +4666,7 @@ void Model_DrawScreenTex_8001C308(u32 *ot, ProjVertS16 *v, BoundModel *m) {
             addp((u32 *)((u8 *)ot + (t << 2)), prim.b);
             gte_stsxy3_ft3(prim.ft3);
             setlen(prim.ft3, 7);
-            prim.ft3->code = 0x25;
+            prim.ft3->code = (GPU_CODE_POLY_FT3 | GPU_CODE_SHADE_TEX);
             prim.ft3->tpage = tp;
             prim.ft3->u0 = prim.ft3->x0 / 2 + 0x20;
             prim.ft3->v0 = prim.ft3->y0;
@@ -4723,7 +4723,7 @@ void Model_DrawScreenTex_8001C308(u32 *ot, ProjVertS16 *v, BoundModel *m) {
             gte_stsxy3_ft4(prim.ft4);
             prim.ft4h->xy3 = s->sxy[3];
             setlen(prim.ft4, 9);
-            prim.ft4->code = 0x2D;
+            prim.ft4->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
             prim.ft4->tpage = tp;
             prim.ft4->u0 = prim.ft4->x0 / 2 + 0x20;
             prim.ft4->v0 = prim.ft4->y0;
@@ -4801,7 +4801,7 @@ void Model_DrawWireframe_8001C938(u32 *ot, ProjVertS16 *v, BoundModel *m) {
             addp((u32 *)((u8 *)ot + (t << 2)), prim.b);
             gte_stsxy3_lf4(prim.lf4);
             prim.lf4->len = 6;
-            prim.lf4->code = 0x4C;
+            prim.lf4->code = GPU_CODE_LINE_F4;
             prim.lf4->term = 0x55555555;
             prim.lf4->r0 = 0;
             prim.lf4->g0 = 0xFF;
@@ -4858,7 +4858,7 @@ void Model_DrawWireframe_8001C938(u32 *ot, ProjVertS16 *v, BoundModel *m) {
             gte_stsxy3_lf5(prim.lf5);
             prim.lf5->xy2 = s->sxy[3];
             prim.lf5->len = 7;
-            prim.lf5->code = 0x4C;
+            prim.lf5->code = GPU_CODE_LINE_F4;
             prim.lf5->term = 0x55555555;
             prim.lf5++;
             p.w += p.h->w0.b.len;
@@ -4934,7 +4934,7 @@ void Model_DrawEnvMap_8001CE74(u32 *ot, ProjVertXY *v, BoundModel *m) {
             addp((s->flags & 1) ? ot : ot + t, prim.b);
             gte_stsxy3_ft3(prim.ft3h);
             prim.ft3h->len = 7;
-            prim.ft3h->code = 0x25;
+            prim.ft3h->code = (GPU_CODE_POLY_FT3 | GPU_CODE_SHADE_TEX);
             prim.ft3h->tpage = tp;
             prim.ft3h->clut = cl;
             prim.ft3h->uv0 = D_800EA126_vertWorkUV[s->idx[0]].uv;
@@ -5004,7 +5004,7 @@ void Model_DrawEnvMap_8001CE74(u32 *ot, ProjVertXY *v, BoundModel *m) {
             prim.ft4w->xy0 = *(u32 *)&s->sxy[0];
             gte_stsxy3(&prim.ft4w->xy3, &prim.ft4w->xy1, &prim.ft4w->xy2);
             prim.ft4w->len = 9;
-            prim.ft4w->code = 0x2D;
+            prim.ft4w->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
             prim.ft4w->tpage = tp;
             prim.ft4w->clut = cl;
             prim.ft4w->uv0 = D_800EA126_vertWorkUV[s->idx[0]].uv;
@@ -5152,7 +5152,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, ProjVertS16 *v, RainbowModel *obj) {
             prim.g3w->rgb1 = D_800EA120_vertWork.col[(s16)s->idx.h[1]];
             t = D_800EA120_vertWork.col[(s16)s->idx.h[2]];
             prim.g3w->len = 6;
-            prim.g3w->rgbc.c.code = 0x30;
+            prim.g3w->rgbc.c.code = GPU_CODE_POLY_G3;
             prim.g3w->rgb2 = t;
             prim.g3w++;
             p.w += p.h->w0.b.len;
@@ -5267,7 +5267,7 @@ void Model_DrawRainbow_8001D550(u32 *ot, ProjVertS16 *v, RainbowModel *obj) {
             t = D_800EA120_vertWork.col[(s16)s->idx.h[3]];
             prim.g4w->len = 8;
             prim.g4w->rgb3 = t;
-            prim.g4w->rgbc.c.code = 0x38;
+            prim.g4w->rgbc.c.code = GPU_CODE_POLY_G4;
             prim.g4w++;
             p.w += p.h->w0.b.len;
             continue;

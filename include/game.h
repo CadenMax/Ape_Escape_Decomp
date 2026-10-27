@@ -3,6 +3,7 @@
 
 #include "ottag.h"
 #include "roomids.h"
+#include "stageids.h"
 
 // D_800EC410_game: the main game block (0x82E0 bytes; D_800F46F0_monkeyAttachModels follows).
 //   0x0000-0x80FF  graphics: packet cursor, ordering table, the two draw buffers

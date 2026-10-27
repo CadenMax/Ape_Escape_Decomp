@@ -106,7 +106,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     Pause_DrawWindow_80081FAC(0x1E, 0x1E, 0x130, 0xB0);
     p.b = D_800EC410_game.prim;
     p.sprt->len = 4;
-    p.sprt->code = 0x65;
+    p.sprt->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     t = (D_800EC410_game.frame >> 2) % 3;
 
     if (sel < 5) {
@@ -125,7 +125,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
 
     for (i = 0; i < 5; i++) {
         p.sprt16->len = 3;
-        p.sprt16->code = 0x7D;
+        p.sprt16->code = (GPU_CODE_SPRT_16 | GPU_CODE_SHADE_TEX);
         p.sprt16->x = 0x34;
         p.sprt16->y = 0x34 + i * 26;
         p.sprt16->uvclut = D_800B2900_optionsIconUVs[i];
@@ -295,14 +295,14 @@ void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n) {
 
     p.b = D_800EC410_game.prim;
     p.sprt16->len = 3;
-    p.sprt16->code = 0x7D;
+    p.sprt16->code = (GPU_CODE_SPRT_16 | GPU_CODE_SHADE_TEX);
     p.sprt16->uvclut = uv[0];
     p.sprt16->x = x - 8;
     p.sprt16->y = y;
     addp5(ot, p.b);
     p.sprt16++;
     p.sprt16->len = 3;
-    p.sprt16->code = 0x7D;
+    p.sprt16->code = (GPU_CODE_SPRT_16 | GPU_CODE_SHADE_TEX);
     p.sprt16->uvclut = uv[1];
 
     p.sprt16->x = x + 0x86;

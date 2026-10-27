@@ -18,7 +18,7 @@ void Boxing_InitNumber_8010DC20(BoxingNumber *n, s16 v) {
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {
-            n->spr[i][j].code = 0x65;
+            n->spr[i][j].code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             n->spr[i][j].tag = 0x04000000;
             n->spr[i][j].clut = D_80135EA0_textures[15].clut;
             n->spr[i][j].w = 0xC;

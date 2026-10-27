@@ -26,7 +26,7 @@ void Boxing_DrawSprite_80101F00(u32 *ot, s16 x, s16 y, s16 idx) {
         yy = (y & 0x7FFF) - (h >> 1);
     }
 
-    D_80135D28_primCursor->code = 0x65;
+    D_80135D28_primCursor->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     D_80135D28_primCursor->len = 4;
     D_80135D28_primCursor->x0 = xx;
     D_80135D28_primCursor->y0 = yy;

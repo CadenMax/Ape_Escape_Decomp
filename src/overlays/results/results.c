@@ -458,7 +458,7 @@ s32 Results_Main_80136208(void) {
         }
 
         switch (D_800EC410_game.stage) {
-        case 6:
+        case STAGE_CRYPTIC_RELICS:
             if (Save_RaceFlags_80096590(0x13) & 1) {
                 return 0;
             }
@@ -468,7 +468,7 @@ s32 Results_Main_80136208(void) {
             D_800EC410_game.selEra = 2;
             D_800EC410_game.selStage = 0;
             break;
-        case 13:
+        case STAGE_MONKEY_HOT_SPRINGS:
             if (Save_RaceFlags_80096590(0x24) & 1) {
                 return 0;
             }
@@ -478,12 +478,12 @@ s32 Results_Main_80136208(void) {
             D_800EC410_game.selEra = 5;
             D_800EC410_game.selStage = 0;
             break;
-        case 24:
-        case 25:
-        case 26:
-        case 27:
-        case 28:
-        case 29:
+        case STAGE_SPECTER_LAND_A:
+        case STAGE_SPECTER_LAND_B:
+        case STAGE_SPECTER_LAND_C:
+        case STAGE_SPECTER_LAND_D:
+        case STAGE_SPECTER_LAND_E:
+        case STAGE_SPECTER_LAND_F:
             if (Save_CutsceneSeen_80096648(4)) {
                 return 0;
             }
@@ -491,7 +491,7 @@ s32 Results_Main_80136208(void) {
             D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;
             D_800EC410_game.cutscene = CUTSCENE_END1;
             break;
-        case 17:
+        case STAGE_TRICK_CASTLE:
             if (Save_CutsceneSeen_80096648(1)) {
                 return 0;
             }
@@ -627,7 +627,7 @@ s32 Results_Update_801368FC(void) {
         }
 
         setlen(p, 9);
-        p->code = 0x2D;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
         p->x0 = 0xC0;
         p->y0 = 0x80 - y;
         p->x1 = x + 0xC0;
@@ -648,7 +648,7 @@ s32 Results_Update_801368FC(void) {
         addpUpdate(&buf->ot[4095], p);
         p++;
         setlen(p, 9);
-        p->code = 0x2D;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
         p->x0 = 0xC0 - x;
         p->y0 = 0x80 - y;
         p->x1 = 0xC0;
@@ -720,7 +720,7 @@ s32 Results_Update_801368FC(void) {
         }
 
         setlen(p, 9);
-        p->code = 0x2D;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
         p->x0 = 0xC0 - x;
         p->y0 = 0x80 - y;
         p->x1 = 0xC0;
@@ -740,7 +740,7 @@ s32 Results_Update_801368FC(void) {
         p->v3 = 0xFF;
         addpUpdate(&buf->ot[4095], p);
         p++;
-        p->code = 0x2D;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
         setlen(p, 9);
         p->x0 = 0xC0;
         p->y0 = 0x80 - y;
@@ -763,7 +763,7 @@ s32 Results_Update_801368FC(void) {
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        p->code = 0x60;
+        p->code = GPU_CODE_TILE;
         p->x0 = 0;
         p->y0 = 0;
         ((TILE *)p)->w = 0x180;
@@ -772,7 +772,7 @@ s32 Results_Update_801368FC(void) {
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        p->code = 0x60;
+        p->code = GPU_CODE_TILE;
         p->x0 = 0;
         p->y0 = y + 0x80;
         ((TILE *)p)->w = 0x180;
@@ -781,7 +781,7 @@ s32 Results_Update_801368FC(void) {
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        p->code = 0x60;
+        p->code = GPU_CODE_TILE;
         p->x0 = 0;
         p->y0 = 0;
         ((TILE *)p)->w = 0xC0 - x;
@@ -790,7 +790,7 @@ s32 Results_Update_801368FC(void) {
         p++;
         *(u32 *)&p->r0 = 0;
         setlen(p, 3);
-        p->code = 0x60;
+        p->code = GPU_CODE_TILE;
         p->x0 = x + 0xC0;
         p->y0 = 0;
         ((TILE *)p)->w = 0xC0 - x;
@@ -831,7 +831,7 @@ void Results_DrawText_801372CC(u8 *text) {
         p->v0 = v;
         p->v1 = v;
         setlen(p, 9);
-        p->code = 0x2F;
+        p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         p->x0 = x;
         p->x2 = x;
         p->y0 = y;
@@ -1140,7 +1140,7 @@ void Results_DrawMonkeyIcons_80137DC0(void) {
         y += (i / 8) * 24;
         p.sprt->y0 = y;
         setlen(p.sprt, 4);
-        p.sprt->code = 0x67;
+        p.sprt->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         p.sprt->w = 0x20;
         p.sprt->h = 0x20;
         p.sprt->v0 = (D_800EC410_game.frame % 10 >= 6) ? 0x40 : 0x60;
@@ -1220,7 +1220,7 @@ void Results_DrawFrame_80138254(s32 x, s32 y, s32 w, s32 h) {
         for (i = 0; i < w; i += 8) {
             *(u32 *)&p->r0 = 0x606060;
             setlen(p, 3);
-            p->code = 0x76;
+            p->code = (GPU_CODE_SPRT_8 | GPU_CODE_SEMI_TRANS);
             p->x0 = x + i;
             p->y0 = y + j;
             p->clut = 0x77AB;
@@ -1266,7 +1266,7 @@ void Results_DrawBanner_80138368(void) {
     mode = D_800EC410_game.gameMode;
     r = Save_StageStatus_80096660(D_800EC410_game.stage);
     setlen(p, 5);
-    p->code = 0x67;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
     p->x = 0x1E;
     p->y = 0x1E;
     p->w = 0x100;
@@ -1587,7 +1587,7 @@ void Results_DrawSwirl_80138E74(void) {
             *(u32 *)&poly->r2 = src[16].rgb;
             *(u32 *)&poly->r3 = next[16].rgb;
             setlen(poly, 8);
-            poly->code = 0x38;
+            poly->code = GPU_CODE_POLY_G4;
             *(u32 *)&poly->x0 = src->xy;
             *(u32 *)&poly->x1 = next->xy;
             *(u32 *)&poly->x2 = src[16].xy;
@@ -1618,13 +1618,13 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
     D_80139B70_scriptCtl.resultLoopAnim = 0;
 
     if (D_800EC410_game.gameMode == GAME_MODE_RESULTS || D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK_RESULTS) {
-        if (Save_StageStatus_80096660(0x11) > 0) {
+        if (Save_StageStatus_80096660(STAGE_TRICK_CASTLE) > 0) {
             if (Save_ProgressByte_8009648C(4) != 5) {
                 D_80139B70_scriptCtl.u.results.hideModels |= 1;
             }
         }
 
-        if (Save_StageStatus_80096660(0x11) > 0) {
+        if (Save_StageStatus_80096660(STAGE_TRICK_CASTLE) > 0) {
             if (Save_ProgressByte_8009648C(5) != 5) {
                 D_80139B70_scriptCtl.u.results.hideModels |= 2;
             }

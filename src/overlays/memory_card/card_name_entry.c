@@ -356,7 +356,7 @@ s32 CardMenu_DrawNameEntry_8013BC84(void) {
 
     for (i = 0; i < 5; i++) {
         setlen(G4, 8);
-        setcode(G4, 0x38);
+        setcode(G4, GPU_CODE_POLY_G4);
         G4->x0 = i * 16 + 0xB0;
         G4->y0 = 0x30;
         G4->x1 = i * 16 + 0xBC;

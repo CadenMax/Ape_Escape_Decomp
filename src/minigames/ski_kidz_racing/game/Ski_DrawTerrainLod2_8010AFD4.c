@@ -289,7 +289,7 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                 pt->uv0 = (i << 3) + 0x88;
                 pt->uv1 = (i << 3) + 0x498;
                 pt->uv2 = (i << 3) + 0xA8;
-                pt->code = 0x34;
+                pt->code = GPU_CODE_POLY_GT3;
                 pt->len = 9;
                 AddPrim(t - e[1].z, pt);
             }
@@ -331,7 +331,7 @@ void Ski_DrawTerrainLod2_8010AFD4(s16 x, s16 y, s16 left, s16 right, s16 top, s1
                 pt->uv0 = (j << 3) + 0x88;
                 pt->uv2 = (j << 3) + 0x2088;
                 pt->uv1 = (j << 3) + 0x108C;
-                pt->code = 0x34;
+                pt->code = GPU_CODE_POLY_GT3;
                 pt->len = 9;
                 AddPrim(t - e[5].z, pt);
             }

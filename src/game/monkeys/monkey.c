@@ -423,11 +423,11 @@ void Monkeys_SaveStates_800334E8(void) {
 
         if (D_800AEC48_roomMonkeyCount == 0 || D_800B4DB4_noMonkeyData != 0) {
             D_800EC410_game.savedMonkeyStates[i] = 0;
-        } else if (D_800E55C0_monkeys[i].state == 4 && (D_800B4DC0_monkeyNodes[D_800E55C0_monkeys[i].nodeHistory[1]].flags & 0x400) && D_800E55C0_monkeys[i].action == 0x2B) {
+        } else if (D_800E55C0_monkeys[i].state == MONKEY_STATE_ACTIVE && (D_800B4DC0_monkeyNodes[D_800E55C0_monkeys[i].nodeHistory[1]].flags & 0x400) && D_800E55C0_monkeys[i].action == 0x2B) {
             D_800EC410_game.savedMonkeyStates[i] = 5;
         } else if (D_800B4DC8_curMonkey->state == 1) {
             D_800EC410_game.savedMonkeyStates[i] = 0;
-        } else if (D_800B4DC8_curMonkey->state == 3) {
+        } else if (D_800B4DC8_curMonkey->state == MONKEY_STATE_CAUGHT) {
             D_800EC410_game.savedMonkeyStates[i] = 2;
         } else {
             D_800EC410_game.savedMonkeyStates[i] = D_800E55C0_monkeys[i].state;
@@ -589,7 +589,7 @@ s32 Monkeys_NearSlotActive_80033960(s16 slot) {
     if (slot < 4) {
         m = D_800E55B0_nearMonkeys[slot];
         if (m != 0) {
-            ret = m->state == 4;
+            ret = m->state == MONKEY_STATE_ACTIVE;
         }
     }
 
@@ -622,7 +622,7 @@ s32 Monkey_StageKind368OrRoom46_80033A0C(void) {
 
     ret = 0;
 
-    if ((D_800EC410_game.stageKind == 3) || (D_800EC410_game.stageKind == 6) || (D_800EC410_game.stageKind == 8) || (D_800EC410_game.room == ROOM_AMUSEB1)) {
+    if ((D_800EC410_game.stageKind == STAGE_KIND_DSPACE) || (D_800EC410_game.stageKind == 6) || (D_800EC410_game.stageKind == 8) || (D_800EC410_game.room == ROOM_AMUSEB1)) {
         ret = 1;
     }
 
@@ -701,7 +701,7 @@ int Monkey_IsJumping_80033C54(void)
     int result = 0;
     int state = D_800B4DC8_curMonkey->action;
 
-    if (state == 4 || state == 0x2C || state == 0x2D ||
+    if (state == MONKEY_ACTION_JUMP || state == 0x2C || state == 0x2D ||
         state == 0x2E || state == 0x31) {
         result = 1;
     }
@@ -1429,7 +1429,7 @@ s32 Monkey_StartJump_80035A9C(void) {
     Monkey *p;
 
     p = D_800B4DC8_curMonkey;
-    p->action = 4;
+    p->action = MONKEY_ACTION_JUMP;
     p->avoidNode = p->nodeHistory[1];
     Monkey_RestartAnim_800331D0();
     D_800B4DC8_curMonkey->animOfs = 5;
@@ -2178,7 +2178,7 @@ void Monkey_DecideAlert_80037570(void) {
         }
 
         c = D_800B4DC8_curMonkey->action;
-        if (c == 8 || c == 0x23 || c == 0x39 || D_800B4DC8_curMonkey->turnSteps > 0) {
+        if (c == 8 || c == MONKEY_ACTION_BANANA || c == 0x39 || D_800B4DC8_curMonkey->turnSteps > 0) {
             Monkey_SetAction_80033240(3);
         } else {
             rnd = Monkey_Rand_80032E50() % 100;
@@ -3180,7 +3180,7 @@ void Monkey_Draw_80039EF4(void) {
     s32 k;
     u32 *a;
 
-    if (D_800B4DC8_curMonkey->state == 4 || (D_800B4DC8_curMonkey->state == 3 && (D_800B4DC8_curMonkey->catchFlash % 3) == 0)) {
+    if (D_800B4DC8_curMonkey->state == MONKEY_STATE_ACTIVE || (D_800B4DC8_curMonkey->state == MONKEY_STATE_CAUGHT && (D_800B4DC8_curMonkey->catchFlash % 3) == 0)) {
         if (Monkey_IsSwimming_80033C20() != 0) {
             Matrix_FromDir_8001486C(&D_800B4DC8_curMonkey->dir, (MATRIX *)D_800B4DC8_curMonkey->boneMats);
         } else {
@@ -4634,19 +4634,19 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                         if (D_800AEC40_monkeyClock % 5 == 0) {
                             Monkey_FireMissile_80033E10();
                         }
-                    } else if (D_800B4DC8_curMonkey->action == 0x21 && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[0].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[0].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[0].maxDist >= D_800B4DC8_curMonkey->targetDist) {
+                    } else if (D_800B4DC8_curMonkey->action == MONKEY_ACTION_MGUN && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[0].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[0].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[0].maxDist >= D_800B4DC8_curMonkey->targetDist) {
                         Monkey_FireGun_80033E6C(0);
                     } else if (D_800B4DC8_curMonkey->action == 0x38 && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[5].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[5].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[5].maxDist >= D_800B4DC8_curMonkey->targetDist) {
                         Monkey_FireGun_80033E6C(5);
-                    } else if (D_800B4DC8_curMonkey->action == 0x1C && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[4].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[4].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[4].maxDist >= D_800B4DC8_curMonkey->targetDist) {
+                    } else if (D_800B4DC8_curMonkey->action == MONKEY_ACTION_STONE && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[4].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[4].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[4].maxDist >= D_800B4DC8_curMonkey->targetDist) {
                         if (D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].start == D_800B4DC8_curMonkey->animFrame - 10) {
                             Monkey_ThrowStone_800343D0();
                         }
-                    } else if (D_800B4DC8_curMonkey->action == 0x1B && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[3].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[3].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[3].maxDist >= D_800B4DC8_curMonkey->targetDist) {
+                    } else if (D_800B4DC8_curMonkey->action == MONKEY_ACTION_COCONUT && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[3].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[3].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[3].maxDist >= D_800B4DC8_curMonkey->targetDist) {
                         if (D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].start == D_800B4DC8_curMonkey->animFrame - 0x19) {
                             Monkey_ThrowCoconut_8003442C();
                         }
-                    } else if (D_800B4DC8_curMonkey->action == 0x37 && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].maxDist >= D_800B4DC8_curMonkey->targetDist) {
+                    } else if (D_800B4DC8_curMonkey->action == MONKEY_ACTION_SCRATCH && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].count != 0 && D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].minDist && D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].attacks[7].maxDist >= D_800B4DC8_curMonkey->targetDist) {
                         if ((D_800B4DC8_curMonkey->animFrame - D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].start) % 10 == 3 ||
                             (D_800B4DC8_curMonkey->animFrame - D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].start) % 10 == 7) {
                             Monkey_SpawnEnemyShot_80033CEC(3);
@@ -4663,7 +4663,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
             Monkey_RestartAnim_800331D0();
         } else {
             q7 = D_800B4DC8_curMonkey;
-            if (q7->action == 0x37) {
+            if (q7->action == MONKEY_ACTION_SCRATCH) {
                 q7->shotsLeft--;
                 q7->actionTime++;
 
@@ -4697,21 +4697,21 @@ void MonkeyAct_InPlace_8003DC9C(void) {
 
                     st3 = pq->action;
                     if (FLAG3(st3) ||
-                        (pq->action == 0x1C && pq->shotsLeft <= 0) ||
-                        (pq->action == 0x37 && pq->shotsLeft <= 0) ||
-                        (pq->action == 0x21 && pq->shotsLeft <= 0) ||
+                        (pq->action == MONKEY_ACTION_STONE && pq->shotsLeft <= 0) ||
+                        (pq->action == MONKEY_ACTION_SCRATCH && pq->shotsLeft <= 0) ||
+                        (pq->action == MONKEY_ACTION_MGUN && pq->shotsLeft <= 0) ||
                         (pq->action == 0x38 && pq->shotsLeft <= 0) ||
-                        (pq->action == 0x1B && pq->shotsLeft <= 0) ||
+                        (pq->action == MONKEY_ACTION_COCONUT && pq->shotsLeft <= 0) ||
                         ((fl8 & 4) && pq->nodeWait == 0) ||
                         (((*ps)[(*pp)->nodeHistory[1]].flags & 8) && Monkey_StageKind368OrRoom46_80033A0C() == 0 &&
                          (*pp)->targetDist < (*ps)[(*pp)->nodeHistory[1]].param) ||
                         ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x8000) && D_800B4DC8_curMonkey->targetDist >= 0x5DD) ||
                         ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param) == 2) ||
                         (D_800B4DC8_curMonkey->alerted == 1 && !FLAG3(D_800B4DC8_curMonkey->action) && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0) ||
-                        (D_800B4DC8_curMonkey->action != 0x37 &&
+                        (D_800B4DC8_curMonkey->action != MONKEY_ACTION_SCRATCH &&
                          ((!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0 &&
                            (D_800AEC40_monkeyClock + D_800B4DC8_curMonkey->id + 3) % 150 == 0 && Monkey_DetectTarget_800405E4(1) == 0) ||
-                          (D_800B4DC8_curMonkey->action != 0x37 && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0 && D_800B4DC8_curMonkey->targetDist < 200)))) {
+                          (D_800B4DC8_curMonkey->action != MONKEY_ACTION_SCRATCH && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0 && D_800B4DC8_curMonkey->targetDist < 200)))) {
                         if (D_800B4DC8_curMonkey->action == 0xB && (u32)(D_800B4DC8_curMonkey->targetDist - 300) >= 0x4B1) {
                             Monkey_DecideAlert_80037570();
                         } else {
@@ -4726,11 +4726,11 @@ void MonkeyAct_InPlace_8003DC9C(void) {
     }
 
     st10 = D_800B4DC8_curMonkey->action;
-    if (st10 == 0x1C || st10 == 0x21 || st10 == 0x38) {
+    if (st10 == MONKEY_ACTION_STONE || st10 == MONKEY_ACTION_MGUN || st10 == 0x38) {
         Monkey_TurnToTarget_8003CC5C(0xAA);
     } else if (st10 == 0xB && Monkey_StageKind368OrRoom46_80033A0C() == 0) {
         Monkey_TurnToTarget_8003CC5C(0x11C);
-    } else if (D_800B4DC8_curMonkey->action == 0x37) {
+    } else if (D_800B4DC8_curMonkey->action == MONKEY_ACTION_SCRATCH) {
         Monkey_TurnToTarget_8003CC5C(0x1FE);
     }
 }
@@ -5409,7 +5409,7 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
 
     ret = 0;
     m = D_800B4DC8_curMonkey;
-    if (m->state != 4) {
+    if (m->state != MONKEY_STATE_ACTIVE) {
         return 0;
     }
 
@@ -5558,7 +5558,7 @@ void Monkey_Think_800412D0(void) {
 
     D_800B4DC8_curMonkey->flags.w &= ~0x2000000;
 
-    if (D_800B4DC8_curMonkey->state == 3) {
+    if (D_800B4DC8_curMonkey->state == MONKEY_STATE_CAUGHT) {
         D_800B4DC8_curMonkey->catchFlash--;
     } else {
         if ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 2) & 1) {
@@ -5574,7 +5574,7 @@ void Monkey_Think_800412D0(void) {
         case 12:
         case 25:
         case 26:
-        case 35:
+        case MONKEY_ACTION_BANANA:
         case 36:
         case 53:
         case 57:
@@ -5590,17 +5590,17 @@ void Monkey_Think_800412D0(void) {
         case 22:
         case 23:
         case 24:
-        case 27:
-        case 28:
-        case 33:
-        case 34:
+        case MONKEY_ACTION_COCONUT:
+        case MONKEY_ACTION_STONE:
+        case MONKEY_ACTION_MGUN:
+        case MONKEY_ACTION_MISSILE:
         case 38:
         case 39:
         case 40:
         case 41:
         case 42:
         case 43:
-        case 55:
+        case MONKEY_ACTION_SCRATCH:
         case 56:
         case 66:
             MonkeyAct_InPlace_8003DC9C();
@@ -5623,7 +5623,7 @@ void Monkey_Think_800412D0(void) {
         case 60:
             MonkeyAct_LookEnd_8003F4D4();
             break;
-        case 4:
+        case MONKEY_ACTION_JUMP:
         case 29:
             MonkeyAct_Jump_8003F550();
             break;
@@ -5842,7 +5842,7 @@ void Monkey_Think_800412D0(void) {
         D_800B4DC8_curMonkey->hitCooldown--;
     }
 
-    if (D_800B4DC8_curMonkey->state == 4 && !Monkey_StageKind368OrRoom46_80033A0C() && !((D_800B4DC8_curMonkey->flags.w >> 30) & 1) &&
+    if (D_800B4DC8_curMonkey->state == MONKEY_STATE_ACTIVE && !Monkey_StageKind368OrRoom46_80033A0C() && !((D_800B4DC8_curMonkey->flags.w >> 30) & 1) &&
         Monkey_CheckHit_80039310()) {
         if (D_800B4DC8_curMonkey->action == 0x20) {
         } else if (D_800B4DC8_curMonkey->action == 0x1E && D_800B4DC8_curMonkey->flyTime > 0xF0) {
@@ -5851,7 +5851,7 @@ void Monkey_Think_800412D0(void) {
                 D_800B4DC8_curMonkey->hp -= 0xC8;
             }
         } else if (D_800B4DC8_curMonkey->hitKind == 8 && Game_NoQuitPending_8005DD14()) {
-            D_800B4DC8_curMonkey->state = 3;
+            D_800B4DC8_curMonkey->state = MONKEY_STATE_CAUGHT;
             Monkey_CollisionOff_80033088();
             D_800AEC3A_lastCaughtMonkey = D_800B4DC8_curMonkey->id;
         } else if (D_800B4DC8_curMonkey->hitKind == 0xB && D_800B4DC8_curMonkey->hitCooldown == 0 && !(D_800B4DC8_curMonkey->edgeFlags & 0x80000)) {
@@ -6009,7 +6009,7 @@ void Monkeys_SelectNearest_800426E4(void) {
         D_800B4DC8_curMonkey = mk;
         D_800B4DC8_curMonkey->playerDist = Vec_Distance_800346A4((VECTOR *)&mk->posX, &D_800EC2C4_playerPosX);
 
-        if (D_800B4DC8_curMonkey->state == 4) {
+        if (D_800B4DC8_curMonkey->state == MONKEY_STATE_ACTIVE) {
             D_800B4DC8_curMonkey->state = 1;
             Monkey_CollisionOff_80033088();
         }
@@ -6159,7 +6159,7 @@ s32 Monkeys_Update_80042E38(void) {
     for (i = 0; i < 8; i++) {
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
         if ((u32)((D_800B4DC8_curMonkey->flags.w >> 21) & 1) == 1) {
-            if (D_800B4DC8_curMonkey->state != 4 || Monkey_IsHitReacting_80033CA0() == 0) {
+            if (D_800B4DC8_curMonkey->state != MONKEY_STATE_ACTIVE || Monkey_IsHitReacting_80033CA0() == 0) {
                 D_800B4DC8_curMonkey->unk154 = -1;
                 D_800B4DC8_curMonkey->flags.w &= ~0x200000;
             }

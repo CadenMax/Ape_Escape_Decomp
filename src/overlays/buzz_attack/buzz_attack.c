@@ -9,6 +9,7 @@
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 and gas; BuzzAttack_AddMonkeyHitShapes_8013D290: GCC
 // 2.8.1 -O2 -G0 -mhard-float with gas.
 #include "ctx.h"
+#include "libgpu.h"
 #include "roomobj.h"
 #include "game.h"
 #include "monkey.h"
@@ -100,7 +101,7 @@ s32 Mechanism_RaceGoalUpdate_8013D010(Mechanism *s) {
 
         for (i = 0; i < 8; i++) {
             m = &D_800E55C0_monkeys[i];
-            if (m->state == 4 && ABS(m->posZ - s->unkC) < s->unk10 && ABS(m->posX - s->unk8) < s->unkE) {
+            if (m->state == MONKEY_STATE_ACTIVE && ABS(m->posZ - s->unkC) < s->unk10 && ABS(m->posX - s->unk8) < s->unkE) {
                 s->state = 2;
                 s->unk14 = i;
                 ((s32 (*)(s32, s16))BuzzAttack_AddMonkeyHitShapes_8013D290)(0xE, i);
@@ -144,7 +145,7 @@ s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx) {
     if (idx < 0) {
         for (i = 0; i < 8; i++) {
             m = &D_800E55C0_monkeys[i];
-            if (m->state == 4) {
+            if (m->state == MONKEY_STATE_ACTIVE) {
                 e = Collision_AllocShape_80072280();
                 if (e != 0) {
                     e->dir = dir;
@@ -199,7 +200,7 @@ void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
 
     p->len = 5;
     p->mode = 0xE1000226;
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->wh = 0x80008;
     p->uv = 0xF860;
     p->clut = 0x3F9B;
@@ -209,7 +210,7 @@ void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
     p++;
     p->len = 5;
     p->mode = 0xE1000226;
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->wh = 0x80008;
     p->uv = 0xF868;
     p->clut = 0x3F9B;
@@ -220,7 +221,7 @@ void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
     p->xy.w = (my << 16) | mx;
     p->len = 5;
     p->mode = 0xE1000226;
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->clut = 0x3FDB;
 
     if (mode == 0) {

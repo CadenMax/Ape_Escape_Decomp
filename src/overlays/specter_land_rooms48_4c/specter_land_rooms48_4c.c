@@ -2569,7 +2569,7 @@ s32 Mechanism_Nop_80142800(void) {
 void SpecterLand_RidePlayerUpdate_80142808(void) {
     SVECTOR sv;
 
-    D_800EC2A0_player.state = 0;
+    D_800EC2A0_player.state = PLAYER_STATE_IDLE;
     D_800EC2A0_player.blendTimer = 0;
     D_800EC2A0_player.animFrame++;
     D_800EC2A0_player.animData = D_800F4EA0_playerAnimSets[0].frames;

@@ -296,7 +296,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
             ((FT4 *)D_80140464_modelPrimCursor)->uv3 = 0xBFBF;
             ((FT4 *)D_80140464_modelPrimCursor)->tpage = 0x55;
             ((FT4 *)D_80140464_modelPrimCursor)->clut = 0x7825;
-            ((FT4 *)D_80140464_modelPrimCursor)->code = 0x2F;
+            ((FT4 *)D_80140464_modelPrimCursor)->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
             (D_80140464_modelPrimCursor)[3] = 9;
             AddPrim(D_801403A4_curOt + (0x41D - sz[0]), D_80140464_modelPrimCursor);
             D_80140464_modelPrimCursor += sizeof(FT4);
@@ -361,7 +361,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
             ((FT4 *)D_80140464_modelPrimCursor)->uv3 = 0xBFDF;
             ((FT4 *)D_80140464_modelPrimCursor)->tpage = 0x55;
             ((FT4 *)D_80140464_modelPrimCursor)->clut = 0x7825;
-            ((FT4 *)D_80140464_modelPrimCursor)->code = 0x2F;
+            ((FT4 *)D_80140464_modelPrimCursor)->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
             (D_80140464_modelPrimCursor)[3] = 9;
             AddPrim(D_801403A4_curOt + (0x41D - sz[0]), D_80140464_modelPrimCursor);
             k = (rel + dx) >> 2;
@@ -409,7 +409,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
             ((FT4 *)D_80140464_modelPrimCursor)->uv3 = 0xBFDF;
             ((FT4 *)D_80140464_modelPrimCursor)->tpage = 0x55;
             ((FT4 *)D_80140464_modelPrimCursor)->clut = 0x7825;
-            ((FT4 *)D_80140464_modelPrimCursor)->code = 0x2F;
+            ((FT4 *)D_80140464_modelPrimCursor)->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
             (D_80140464_modelPrimCursor)[3] = 9;
             AddPrim(D_801403A4_curOt + (0x41D - sz[0]), D_80140464_modelPrimCursor);
             D_80140464_modelPrimCursor += sizeof(FT4);
@@ -517,7 +517,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
                     ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv3 = scrollB - 0x50E0;
                     ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->tpage = ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->tpage = p0->tpage = 0x35;
                     ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->clut = ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->clut = p0->clut = 0x7826;
-                    p0->code = 0x2F;
+                    p0->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
                 }
 
                 (D_80140464_modelPrimCursor)[3] = 9;
@@ -623,7 +623,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
                     ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->uv3 = scrollB - 0x50E0;
                     ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->tpage = ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->tpage = p0->tpage = 0x35;
                     ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4) + sizeof(GT4)))->clut = ((GT4 *)(D_80140464_modelPrimCursor + sizeof(FT4)))->clut = p0->clut = 0x7826;
-                    p0->code = 0x2F;
+                    p0->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
                 }
 
                 (D_80140464_modelPrimCursor)[3] = 9;

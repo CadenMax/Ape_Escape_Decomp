@@ -23,7 +23,7 @@ void Banana_DebugTextInit_801070E4(BananaDebugText *o, s32 tx, s32 ty, s32 cx, s
         }
 
         f = (POLY_F4 *)((u8 *)o + i * sizeof(POLY_F4) + offsetof(BananaDebugText, bg));
-        { s32 c = 0x28; setlen(f, 5); setcode(f, c); }
+        { s32 c = GPU_CODE_POLY_F4; setlen(f, 5); setcode(f, c); }
 
         SetSemiTrans(&o->bg[i], 1);
         SetShadeTex(&o->bg[i], 0);
@@ -47,7 +47,7 @@ void Banana_DebugTextInit_801070E4(BananaDebugText *o, s32 tx, s32 ty, s32 cx, s
 
             q = (POLY_FT4 *)(i * sizeof(POLY_FT4) + (s32)o->glyphs[j]);
             setlen(q, 9);
-            setcode(q, 0x2C);
+            setcode(q, GPU_CODE_POLY_FT4);
             SetSemiTrans(q, 0);
             SetShadeTex(q, 0);
             q->r0 = 0x80;

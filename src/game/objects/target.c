@@ -123,7 +123,7 @@ void Target_DrawMarkers_8007CFB4(void) {
         if (D_800F52B0_targets[i] != 0) {
             RotTransPers(D_800F52B0_targets[i], &scr[0], &scr[1], &scr[1]);
             setlen(poly, 4);
-            poly->code = 0x20;
+            poly->code = GPU_CODE_POLY_F3;
             poly->r0 = 0xFF;
             poly->g0 = 0;
             poly->b0 = 0;

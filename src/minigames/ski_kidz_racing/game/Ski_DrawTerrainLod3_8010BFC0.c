@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "libgpu.h"
 #include "gte_extra.h"
 
 typedef struct {
@@ -199,7 +200,7 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
             pt->uv0 = 0x88;
             pt->uv1 = 0x4A8;
             pt->uv2 = 0xC8;
-            pt->code = 0x34;
+            pt->code = GPU_CODE_POLY_GT3;
             pt->len = 9;
             AddPrim(t - e[1].z, pt);
         }
@@ -235,7 +236,7 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
             pt->uv0 = 0x88;
             pt->uv1 = 0x208C;
             pt->uv2 = 0x4088;
-            pt->code = 0x34;
+            pt->code = GPU_CODE_POLY_GT3;
             pt->len = 9;
             AddPrim(t - e[3].z, pt);
         }

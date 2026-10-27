@@ -313,7 +313,7 @@ s32 GameOver_Main_80136208(void) {
         p = D_800EC410_game.prim;
         ot = D_800EC410_game.ot;
         setlen(p, 5);
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->y = 0x20;
         p->w = 0xC0;
         p->h = 0x40;
@@ -329,7 +329,7 @@ s32 GameOver_Main_80136208(void) {
         t = D_800EC410_game.prim;
         t->u.rgbc = 0;
         setlen(t, 3);
-        t->u.c.code = 0x60;
+        t->u.c.code = GPU_CODE_TILE;
         t->xy = 0;
         t->wh = 0x1000180;
         ot2 = &D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF];
@@ -537,10 +537,10 @@ void GameOver_PickVariant_80136C94(void) {
     s32 index = D_800EC410_game.frame % 14;
     switch (index) {
     case 0: case 1: case 2:
-        if (Save_StageStatus_80096660(0x11) > 0 && Save_ProgressByte_8009648C(4) != 5) index += 6;
+        if (Save_StageStatus_80096660(STAGE_TRICK_CASTLE) > 0 && Save_ProgressByte_8009648C(4) != 5) index += 6;
         break;
     case 3: case 4: case 5:
-        if (Save_StageStatus_80096660(0x11) > 0 && Save_ProgressByte_8009648C(5) != 5) index += 3;
+        if (Save_StageStatus_80096660(STAGE_TRICK_CASTLE) > 0 && Save_ProgressByte_8009648C(5) != 5) index += 3;
         break;
     case 9: case 10:
         if (Save_ProgressByte_8009648C(8) == 5) index -= 2;

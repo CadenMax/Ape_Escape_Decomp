@@ -47,7 +47,7 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj, s32 unusedArg) {
         t = &D_80135F20_shadowTexUv;
 
         for (j = 0; j < 8; j++) {
-            obj->shadow[i][j].code = 0x2E;
+            obj->shadow[i][j].code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS);
             obj->shadow[i][j].tag = 0x09000000;
             setRGB0(&obj->shadow[i][j], 0x50, 0x50, 0x50);
             { s32 w0 = t->uv[0].w;
@@ -86,7 +86,7 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj, s32 unusedArg) {
 
     for (i = 0; i < 2; i++) {
         setlen(&obj->healthBar[0][i], 3);
-        setcode(&obj->healthBar[0][i], 0x60);
+        setcode(&obj->healthBar[0][i], GPU_CODE_TILE);
         obj->healthBar[0][i].y0 = 0xE8;
         obj->healthBar[0][i].h = 6;
         obj->healthBar[1][i] = obj->healthBar[0][i];

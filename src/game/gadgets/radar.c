@@ -216,7 +216,7 @@ s32 Radar_CanTrackMonkey_8009A25C(Monkey *m) {
 
     ok = 0;
 
-    if (m->state == 4) {
+    if (m->state == MONKEY_STATE_ACTIVE) {
         ok = (m->flags.w >> 18) & 1;
     }
 

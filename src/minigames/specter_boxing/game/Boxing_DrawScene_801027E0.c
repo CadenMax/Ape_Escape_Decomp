@@ -259,7 +259,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
                 x = (s8)D_8012C8B4_countDigitGlyphs[j];
                 y = (s8)D_8012C8B4_countDigitGlyphs[j + 1];
                 uv = D_80135EA0_textures[13].uv0 + *(u16 *)&D_8012C8B4_countDigitGlyphs[j + 2];
-                D_80135D28_primCursor->code = 0x2F;
+                D_80135D28_primCursor->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
                 D_80135D28_primCursor->len = 9;
                 D_80135D28_primCursor->uv0 = uv;
                 D_80135D28_primCursor->uv1 = uv + w - 1;

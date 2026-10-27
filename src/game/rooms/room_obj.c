@@ -838,7 +838,7 @@ s32 RoomObjKind09_AreaPush_8008A590(RoomObj *a) {
             if ((p->stateFlags & 0xF0) == 0x60) {
                 // Called through a cast where the bytes need it: it reads the s16 return value as s32.
                 if (Ground_GetHeight_80043420(p->posX + p->moveX, p->posY + p->moveY, p->posZ + p->moveZ) > p->posY + p->moveY) {
-                    Player_SetState_80064268(8);
+                    Player_SetState_80064268(PLAYER_STATE_JUMP);
                 }
             }
             break;

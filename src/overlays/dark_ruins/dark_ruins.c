@@ -2034,7 +2034,7 @@ s32 Mechanism_FallingFloorMonkeyOn_80141034(s16 *box) {
     s32 y;
 
     for (i = 0; i < 8; i++) {
-        if (D_800E55C0_monkeys[i].state == 4) {
+        if (D_800E55C0_monkeys[i].state == MONKEY_STATE_ACTIVE) {
             if (abs(D_800E55C0_monkeys[i].posZ - box[2]) < box[5]) {
                 if (abs(D_800E55C0_monkeys[i].posX - box[0]) < box[3]) {
                     top = box[1];

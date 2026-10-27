@@ -263,7 +263,7 @@ s32 Game_InGame_8005BF90(void) {
                 Pause_StopSounds_8007298C();
                 Pause_Open_8007F5CC(1);
                 Sound_PlaySE_800878D0(2);
-            } else if ((pad & PAD_SELECT) && D_800EC410_game.stage != 7 && D_800EC410_game.stage != 0xE) {
+            } else if ((pad & PAD_SELECT) && D_800EC410_game.stage != STAGE_BUZZ_ATTACK_1 && D_800EC410_game.stage != STAGE_BUZZ_ATTACK_2) {
                 Pause_StopSounds_8007298C();
                 Pause_Open_8007F5CC(0xA);
                 Sound_PlaySE_800878D0(2);
@@ -295,7 +295,7 @@ s32 Game_InGame_8005BF90(void) {
 
     Gfx_WaitFlip_8005DEBC();
 
-    if (D_800EC410_game.stageKind != 3) {
+    if (D_800EC410_game.stageKind != STAGE_KIND_DSPACE) {
         Sound_StopAndUnload_800870A8(1);
     }
 
@@ -306,7 +306,7 @@ s32 Game_InGame_8005BF90(void) {
 
     switch (D_800EC410_game.transitionReq.h) {
     case TRANSITION_RESULTS:
-        if (D_800EC410_game.stageKind == 3) {
+        if (D_800EC410_game.stageKind == STAGE_KIND_DSPACE) {
             Save_SetRaceResult_800964BC(D_800EC410_game.room, 8);
             Sound_StartBGM_80087534();
         }
@@ -316,7 +316,7 @@ s32 Game_InGame_8005BF90(void) {
 
         if (Stage_IsTimed_80097758() != 0) {
             if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
-                if (D_800EC410_game.stageKind != 3) {
+                if (D_800EC410_game.stageKind != STAGE_KIND_DSPACE) {
                     D_800EC410_game.gameMode = GAME_MODE_TIME_ATTACK_RESULTS;
                 } else {
                     D_800EC410_game.gameMode = GAME_MODE_RACE_RESULTS;
@@ -401,8 +401,8 @@ s32 Game_InGame_8005BF90(void) {
     case TRANSITION_RETRY:
         Save_PackHeader_80095E24();
 
-        if ((u16)(D_800EC410_game.stage - 0x18) < 6) {
-            D_800EC410_game.stage = 0x18;
+        if ((u16)(D_800EC410_game.stage - STAGE_SPECTER_LAND_A) < 6) {
+            D_800EC410_game.stage = STAGE_SPECTER_LAND_A;
         }
 
         id = Stage_FirstRoom_8009772C(D_800EC410_game.stage);
@@ -553,7 +553,7 @@ void DebugMenu_DrawColorSwatch_8005CBBC(void) {
     b = (DrawBufOt *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     *(u32 *)&p->r0 = D_800F46D8_monColor;
     setlen(p, 5);
-    p->code = 0x28;
+    p->code = GPU_CODE_POLY_F4;
     p->x0 = 0xA0;
     p->y0 = 0x72;
     p->x1 = 0xE0;

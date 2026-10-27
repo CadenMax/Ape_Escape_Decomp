@@ -200,6 +200,40 @@ extern Player D_800EC2A0_player;
 #define PLAYER_MODE_LOCK_FREEZE 0xB // e.g. in-game cutscenes (Cutscene_UpdateInGame_8009B8DC)
 #define PLAYER_MODE_LOCK 0xE
 
+// Spike's states: Player.state (D_800EC2FE_playerState), Player_SetState_80064268's argument. Named where
+// docs/player.md ("States that follow from the lists and the code") proves the behaviour from the transition lists
+// read from the savestate, the code, the game's help text or the running game. The rest stay numbers: 2, 9/0xA, the
+// hip drop's 0x15-0x17, the knockback states 0x1B/0x1C/0x1D/0x2B/0x4C, the climb (0x38-0x3C) and segment (0x3D-0x41)
+// states one by one, and the held gadget's own states 0x80 and up (their meaning depends on the gadget).
+#define PLAYER_STATE_IDLE 0x00          // stick ladder 0 -> 2 -> 3 -> 5; 0 -> 5 seen in PCSX-Redux
+#define PLAYER_STATE_IDLE_HOLDING 0x01  // 0 with a Radar, Magic Punch or RC Car in hand (Player_SwapStateForGadget_80067A7C)
+#define PLAYER_STATE_WALK 0x03
+#define PLAYER_STATE_WALK_HOLDING 0x04  // 3 with a gadget in hand (Player_SwapStateForGadget_80067A7C)
+#define PLAYER_STATE_RUN 0x05
+#define PLAYER_STATE_PUSHED 0x06        // Player_SetPush_80066F4C (flags & 8); ends on PlayerCond_PushTimerDone
+#define PLAYER_STATE_RUN_HOLDING 0x07   // 5 with a gadget in hand (Player_SwapStateForGadget_80067A7C)
+#define PLAYER_STATE_JUMP 0x08          // jump take-off (PCSX-Redux); PlayerAct_JumpBoost fires on 8 -> 9
+#define PLAYER_STATE_LEDGE_HANG 0x0E    // Player_TryLedgeGrab_80063F24, the top of a climb
+#define PLAYER_STATE_LEDGE_CLIMB 0x0F   // 0xE -> 0xF: climbing up from the ledge
+#define PLAYER_STATE_TAKE_COVER 0x10    // L3 from standing; the help text's "take cover"
+#define PLAYER_STATE_COVER 0x11         // lying under cover: stick input -> 0x13, L3 released -> 0x12
+#define PLAYER_STATE_COVER_GET_UP 0x12  // rising from cover (PCSX-Redux, in-game tests round 14)
+#define PLAYER_STATE_CRAWL 0x13         // the help text's "you can crawl"
+#define PLAYER_STATE_CRAWL_HOLDING 0x14 // 0x13 with a gadget in hand (Player_SwapStateForGadget_80067A7C)
+#define PLAYER_STATE_FALL 0x24          // PlayerCond_Falling, ledge let-go; lands with PlayerAct_Land
+#define PLAYER_STATE_PIT_FALL 0x2D      // dropped into a pit cell: falls out of view (PCSX-Redux, Player.notInPit)
+#define PLAYER_STATE_GRABBED 0x2E       // Player_SetMode(PLAYER_MODE_GRABBED)
+#define PLAYER_STATE_SLIDE_FORWARD 0x2F // Player_StartSlide_80066900: the slope runs along the facing (speed / 4)
+#define PLAYER_STATE_PRETEND 0x31       // R3 under cover: the help text's "pretend you're not there"
+#define PLAYER_STATE_PRETEND_HOLD 0x32  // held while R3 is held
+#define PLAYER_STATE_PRETEND_END 0x33   // back to 0x11
+#define PLAYER_STATE_TWO_STEP_JUMP 0x35 // the help text's "2-step jump"; 9 -> 0x35 -> 0x36 seen in PCSX-Redux
+#define PLAYER_STATE_SLIDE_BACKWARD 0x42 // Player_StartSlide_80066900: the slope runs against the facing (speed / 2)
+#define PLAYER_STATE_HIP_DROP_LAND 0x45 // the Hip Drop Attack's landing (PlayerAct_Land)
+#define PLAYER_STATE_SWIM_STILL 0x46    // in water, no move input (PlayerCond_NoMoveInput); the oxygen meter drains
+#define PLAYER_STATE_SWIM 0x47          // in water, moving
+#define PLAYER_STATE_LAND_HURT 0x4B     // hurt after a long fall (PlayerAct_Land)
+
 // Game.inputLock's only nonzero value (Player_SetMode modes 0xB / 0xE); every reader tests for it.
 #define INPUT_LOCKED 0xB
 

@@ -894,7 +894,7 @@ s32 Pause_Run_8007FAB0(void) {
                         for (u = 0; u <= 16; u += 16) {
                             d->len = 5;
                             d->mode = 0xE100023D;
-                            d->code = 0x65;
+                            d->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
                             *(u32 *)&d->x = (y << 16) | x;
                             t = (u + 0x80) | 0x70F70000;
                             *(u32 *)&d->u = ((vv + 0x40) << 8) | t;
@@ -1112,7 +1112,7 @@ s32 Pause_Run_8007FAB0(void) {
         case 11:
             D_800EC410_game.prim = p;
 
-            if (D_800EC410_game.stageKind == 0xD) {
+            if (D_800EC410_game.stageKind == STAGE_KIND_TIME_STATION) {
                 Pause_HubStatusScreen_80082ACC();
             } else {
                 Pause_StatusScreen_8008242C();
@@ -1251,7 +1251,7 @@ void Hud_DrawOxygenMeter_80081214(void) {
     p.polyF4 = D_800EC410_game.prim;
     ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].otTerm;
     p.polyF4->len = 5;
-    p.modeSprt->code = 0x67;
+    p.modeSprt->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
     p.modeSprt->x = 0x118;
     p.modeSprt->y = 0x1C;
     p.modeSprt->v = 0xC0;
@@ -1278,7 +1278,7 @@ void Hud_DrawOxygenMeter_80081214(void) {
     for (i = 0; i < n; i += 15) {
         p.polyF4->len = 5;
         p.polyF4->color = color;
-        setcode(p.polyF4, 0x28);
+        setcode(p.polyF4, GPU_CODE_POLY_F4);
         p.polyF4->y0 = 60 - ((s * 28) >> 12);
         p.polyF4->y1 = 60 - ((s * 12) >> 12);
         p.polyF4->x0 = ((c * 28) >> 12) + 312;
@@ -1312,7 +1312,7 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
     x = D_800F51E0_gadgets.ammoPanelX;
 
     for (i = 0, y = 0x5A; i < 3; i++, y += 12) {
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->len = 5;
         p->mode = 0xE100021A;
         p->x = x + 0x15;
@@ -1340,7 +1340,7 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
             p->uv = 0xA040;
             p->len = 5;
             p->mode = 0xE100021A;
-            p->code = 0x67;
+            p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
             p->x = x + 0xE;
             p->y = y;
             p->wh = 0x100030;
@@ -1350,7 +1350,7 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
             p->mode = 0xE100025A;
             p->uv = 0xB040;
             p->len = 5;
-            p->code = 0x67;
+            p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
             p->x = x + 0xE;
             p->y = y;
             p->wh = 0x100030;
@@ -1421,7 +1421,7 @@ void Hud_DrawGadgets_800816F8(void) {
         if (D_800F51E0_gadgets.buttons[i] != -1) {
             p->mode = 0xE100021E;
             p->len = 5;
-            p->code = 0x65;
+            p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             p->clut = D_800B2334_gadgetIcons[D_800F51E0_gadgets.buttons[i]].clut;
             p->x = D_800B2314_hudGadgetPos[i].x - 0x10;
             d = -0x11;
@@ -1440,7 +1440,7 @@ void Hud_DrawGadgets_800816F8(void) {
         }
 
         p->mode = 0xE100021D;
-        p->code = 0x67;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         p->len = 5;
         p->clut = ((i + 0x1E1) << 6) | 0x37;
         p->x = D_800B2314_hudGadgetPos[i].x - 0x10;
@@ -1469,7 +1469,7 @@ void Hud_DrawGadgets_800816F8(void) {
         cy = (D_800F51E0_gadgets.cursorY + cy) >> 1;
         p->len = 5;
         p->mode = 0xE100023D;
-        p->code = 0x67;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         p->x = cx;
         p->y = cy;
         D_800F51E0_gadgets.cursorX = cx;
@@ -1512,7 +1512,7 @@ ModeSprt *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, ModeSprt *p) {
 
     if (n == -1) {
         p->len = 5;
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->u = 0x10;
         p->v = 0x96;
         p->mode = 0xE100021A;
@@ -1527,7 +1527,7 @@ ModeSprt *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, ModeSprt *p) {
     q = n / 10;
     p->len = 5;
     p->mode = 0xE100021A;
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->x = x;
     p->y = y;
     p->u = (q % 4) * 8;
@@ -1538,7 +1538,7 @@ ModeSprt *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, ModeSprt *p) {
     p++;
     p->len = 5;
     p->mode = 0xE100021A;
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->x = x + 8;
     p->y = y;
     p->u = ((n % 10) % 4) * 8;
@@ -1661,7 +1661,7 @@ void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h) {
         for (i = 0; i < w; i += 8) {
             *(u32 *)&p->r0 = 0x606060;
             setlen(p, 3);
-            p->code = 0x76;
+            p->code = (GPU_CODE_SPRT_8 | GPU_CODE_SEMI_TRANS);
             p->x0 = x + i;
             p->y0 = y + j;
             p->clut = 0x77AB;
@@ -1696,11 +1696,11 @@ void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h) {
 s32 Pause_ButtonEnabled_800820C4(s32 button) {
     switch (button) {
     case 2:
-        return D_800EC410_game.stageKind != 0xF;
+        return D_800EC410_game.stageKind != STAGE_KIND_TRAINING;
     case 3:
         return 1;
     case 1:
-        return D_800EC410_game.stageKind != 0xD;
+        return D_800EC410_game.stageKind != STAGE_KIND_TIME_STATION;
     case 0:
         switch (D_800EC410_game.room) {
         case ROOM_DIMA1:
@@ -1726,14 +1726,14 @@ u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width) {
 
     width >>= 1;
     p.sprt8UVClut->len = 3;
-    p.sprt8UVClut->code = 0x7D;
+    p.sprt8UVClut->code = (GPU_CODE_SPRT_16 | GPU_CODE_SHADE_TEX);
     p.sprt8UVClut->x = x - width;
     p.sprt8UVClut->y = y;
     p.sprt8UVClut->uvclut = 0x7F2BC0E0;
     addPrim24(ot, p.b);
     p.sprt8UVClut++;
     p.sprt8UVClut->len = 3;
-    p.sprt8UVClut->code = 0x7D;
+    p.sprt8UVClut->code = (GPU_CODE_SPRT_16 | GPU_CODE_SHADE_TEX);
     p.sprt8UVClut->x = x + width - 16;
     p.sprt8UVClut->y = y;
     p.sprt8UVClut->uvclut = 0x7F2BC0F0;
@@ -1795,7 +1795,7 @@ void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette) {
     while ((ch = *text) != 0) {
         if (ch >= 16) {
             setlen(p, 3);
-            p->code = 0x7D;
+            p->code = (GPU_CODE_SPRT_16 | GPU_CODE_SHADE_TEX);
             p->x0 = x;
             p->y0 = y;
             p->u0 = (ch & 15) << 4;
@@ -1844,7 +1844,7 @@ void Pause_StatusScreen_8008242C(void) {
 
         if (i < D_800EC410_game.monkeysCaught) {
             setlen(sp, 4);
-            sp->code = 0x67;
+            sp->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
             v = 0x60;
 
             if (D_800EC410_game.frame % 10 >= 6) {
@@ -1858,10 +1858,10 @@ void Pause_StatusScreen_8008242C(void) {
             if (i >= D_800EC410_game.monkeysToCatch && (Save_StageStatus_80096660(D_800EC410_game.stage) <= 0 || D_800EC410_game.clearStatus == CLEAR_STATUS_COMPLETED)) {
                 *(u32 *)&sp->r0 = 0x101010;
                 setlen(sp, 4);
-                sp->code = 0x64;
+                sp->code = GPU_CODE_SPRT;
             } else {
                 setlen(sp, 4);
-                sp->code = 0x67;
+                sp->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
             }
 
             v = 0x60;
@@ -1888,11 +1888,11 @@ void Pause_StatusScreen_8008242C(void) {
     buf = (u8 *)0x1F800000;
 
     switch (D_800EC410_game.stage) {
-    case 7:
+    case STAGE_BUZZ_ATTACK_1:
         b = 5;
         a = (Save_RaceFlags_80096590(0x13) & 0x10) ? b : 0;
         break;
-    case 0xE:
+    case STAGE_BUZZ_ATTACK_2:
         b = 5;
         a = (Save_RaceFlags_80096590(0x24) & 0x10) ? b : 0;
         break;
@@ -1942,7 +1942,7 @@ void Pause_StatusScreen_8008242C(void) {
     g2 = &D_800EC410_game;
     Hud_DrawTime_8005F9A8(0xF6, 0x5A, g2->bestTime);
 
-    if (g2->stage != 7 && g2->stage != 0xE) {
+    if (g2->stage != STAGE_BUZZ_ATTACK_1 && g2->stage != STAGE_BUZZ_ATTACK_2) {
         Hud_DrawRankIcon_8005F6BC(0xDE, 0x52, g2->bestTime, TimeAttack_RankTimes_80097F40(g2->stage));
     }
 }
@@ -1995,7 +1995,7 @@ void Pause_HubStatusScreen_80082ACC(void) {
     d = (D_800EC410_game.coins % 10);
     buf[1] = DIG(d);
 
-    if (Save_StageStatus_80096660(0x18) > 0) {
+    if (Save_StageStatus_80096660(STAGE_SPECTER_LAND_A) > 0) {
         len += 3;
         buf[2] = 0x8D;
         buf[3] = 0x7A;

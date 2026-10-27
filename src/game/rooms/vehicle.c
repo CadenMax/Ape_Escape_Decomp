@@ -66,22 +66,22 @@ void Vehicle_Init_8009B4AC(void *data, s32 kind) {
     o->remountDelay = 0;
 
     switch (D_800EC410_game.stage) {
-    case 21:
+    case STAGE_SPECTERS_FACTORY:
         D_800B4E90_tankIdleCb = D_80141128_specterFactoryTankIdle;
         D_800B4E88_tankRiddenCb = D_8014085C_specterFactoryTankRidden;
         break;
-    case 22:
+    case STAGE_TV_TOWER:
         D_800B4E90_tankIdleCb = D_801431B0_tvTowerTankIdle;
         D_800B4E88_tankRiddenCb = D_801428E4_tvTowerTankRidden;
         D_800B4E8C_boatIdleCb = D_80143F38_tvTowerBoatIdle;
         D_800B4E80_boatRiddenCb = D_801433F0_tvTowerBoatRidden;
         break;
-    case 4:
-    case 33:
+    case STAGE_JUNGLE_RIVER:
+    case STAGE_ATTRACT_DEMO:
         D_800B4E8C_boatIdleCb = D_801423AC_jungleRiverBoatIdle;
         D_800B4E80_boatRiddenCb = D_8014186C_jungleRiverBoatRidden;
         break;
-    case 12:
+    case STAGE_ICICLE_CAVE:
         D_800B4E8C_boatIdleCb = D_8014163C_icicleCaveBoatIdle;
         D_800B4E80_boatRiddenCb = D_80140AFC_icicleCaveBoatRidden;
         break;

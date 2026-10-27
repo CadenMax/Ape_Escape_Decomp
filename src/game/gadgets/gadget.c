@@ -387,7 +387,7 @@ void MagicPunch_Update_8007A574(void) {
         }
 
         if (D_800EC2FE_playerState == 0x82) {
-            Player_SetState_80064268(1);
+            Player_SetState_80064268(PLAYER_STATE_IDLE_HOLDING);
         }
     } else {
         switch (D_800EC2A0_player.state) {
@@ -470,11 +470,11 @@ void MagicPunch_Update_8007A574(void) {
     D_800F51E0_gadgets.u.magicPunch.reach = (D_800F51E0_gadgets.u.magicPunch.reach + D_800F51E0_gadgets.u.magicPunch.reachTarget) / 2;
 
     switch (D_800EC2FE_playerState) {
-    case 0xE:
-    case 0xF:
-    case 0x31:
-    case 0x32:
-    case 0x33:
+    case PLAYER_STATE_LEDGE_HANG:
+    case PLAYER_STATE_LEDGE_CLIMB:
+    case PLAYER_STATE_PRETEND:
+    case PLAYER_STATE_PRETEND_HOLD:
+    case PLAYER_STATE_PRETEND_END:
     case 0x38:
     case 0x39:
     case 0x3A:
@@ -597,7 +597,7 @@ void Slingshot_Fire_8007AAF8(void) {
         if (D_800F51E0_gadgets.slingAmmoFlash != 0) {
             mode = SHOT_FLASH;
 
-            if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
+            if (D_800EC410_game.stage != STAGE_TRAINING && D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
                 D_800F51E0_gadgets.slingAmmoFlash--;
             }
         }
@@ -606,7 +606,7 @@ void Slingshot_Fire_8007AAF8(void) {
         if (D_800F51E0_gadgets.slingAmmoGuided != 0) {
             mode = SHOT_GUIDED;
 
-            if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
+            if (D_800EC410_game.stage != STAGE_TRAINING && D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
                 D_800F51E0_gadgets.slingAmmoGuided--;
             }
         }
@@ -738,7 +738,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         }
 
         if (D_800EC2A0_player.state >= 0x80) {
-            Player_SetState_80064268(D_800EC2A0_player.groundY > D_800EC2A0_player.posY ? 0x24 : 0);
+            Player_SetState_80064268(D_800EC2A0_player.groundY > D_800EC2A0_player.posY ? PLAYER_STATE_FALL : PLAYER_STATE_IDLE);
         }
 
         Player_SwapStateForGadget_80067A7C();
@@ -854,13 +854,13 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
         break;
     case TRANSITION_STAGE_ENTER:
         switch (D_800EC410_game.stageKind) {
-        case 14:
+        case STAGE_KIND_ATTRACT_DEMO:
             r = Gadget_PresetForRoom_8007B024(r);
             break;
-        case 15:
+        case STAGE_KIND_TRAINING:
             r = Gadget_PresetForRoom_8007B024(r);
             break;
-        case 3:
+        case STAGE_KIND_DSPACE:
             Gadget_SaveLoadout_8007CA38();
             D_800F51E0_gadgets.buttons[0] = -1;
             D_800F51E0_gadgets.buttons[1] = -1;
@@ -1050,12 +1050,12 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c11 = &D_800EC2A0_player;
             c11->flyWarpTimer = 0x1E;
             c11->posY -= 0x200;
-            Player_SetState_80064268(0x24);
+            Player_SetState_80064268(PLAYER_STATE_FALL);
             c11->blendTimer = 0;
             break;
         case PLAYER_MODE_GRABBED:
             D_800EC410_game.playerMode = mode;
-            Player_SetState_80064268(0x2E);
+            Player_SetState_80064268(PLAYER_STATE_GRABBED);
             break;
         case PLAYER_MODE_NORMAL:
             D_800EC410_game.playerMode = mode;
@@ -1088,7 +1088,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         }
 
         e16->remountDelay = 10;
-        Player_SetState_80064268(8);
+        Player_SetState_80064268(PLAYER_STATE_JUMP);
         c16 = &D_800EC2A0_player;
         c16->moveY = -0x1E;
         c16->velY = 0xFFFE2000;
@@ -1104,7 +1104,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         break;
     case PLAYER_MODE_BOAT:
         D_800EC410_game.playerMode = mode;
-        Player_SetState_80064268(8);
+        Player_SetState_80064268(PLAYER_STATE_JUMP);
         e17 = D_800B4E84_vehicle;
         c17 = &D_800EC2A0_player;
         e17->roomObj->x = c17->posX;
@@ -1130,7 +1130,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         default:
             D_800EC410_game.freezeFlags = 0;
 
-            if (D_800EC410_game.stage == 0x20) {
+            if (D_800EC410_game.stage == STAGE_TRAINING) {
                 Game_Transition_8005D130(TRANSITION_PLAYING, D_800EC410_game.room, D_800EC410_game.entrance);
                 D_800EC410_game.playerMode = mode;
             } else if (Stage_CaptureGoalMet_80097B40() != 0) {
@@ -1159,7 +1159,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         Mem_Sfree_8008C144((void *)D_800B4E30_idleAnim->file);
         Mem_Sfree_8008C144(D_800B4E30_idleAnim);
         Player_SetIdleAnim_80032AFC(0);
-        Player_SetState_80064268(0);
+        Player_SetState_80064268(PLAYER_STATE_IDLE);
         D_800EC32C_playerBlendTimer = 0;
         break;
     default:
@@ -1183,7 +1183,7 @@ void Player_EndFreeze_8007BCFC(void) {
 void Capture_InitModel_8007BD14(void) {
     PlayerFileHdr *p = (PlayerFileHdr *)0x80103000;
 
-    if (D_800EC410_game.stage != 0x20) {
+    if (D_800EC410_game.stage != STAGE_TRAINING) {
         Model_Bind_80015AE0((SkinnedModel *)&D_800F5170_captureModel, (u8 *)D_800EC410_game.monkeyLods[0]);
         D_800F5170_captureModel.animData = ((u32 *)p + p->captureAnimDataOfs);
         D_800B4E60_captureAnims = (void *)((u32 *)p + p->captureAnimsOfs);
@@ -1237,7 +1237,7 @@ void Capture_Draw_8007BD98(void) {
         pts = D_800EC13C_timeNetVerts;
     }
 
-    if (D_800EC410_game.stage == 0x20) {
+    if (D_800EC410_game.stage == STAGE_TRAINING) {
         return;
     }
 

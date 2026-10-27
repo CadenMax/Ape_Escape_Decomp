@@ -102,7 +102,7 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
             } else {
                 x0 = x + (s8)gl->x;
                 y0 = y + (s8)gl->y;
-                D_80135D28_primCursor->code = 0x65;
+                D_80135D28_primCursor->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
                 D_80135D28_primCursor->len = 4;
                 D_80135D28_primCursor->x0 = x0;
                 D_80135D28_primCursor->y0 = y0;

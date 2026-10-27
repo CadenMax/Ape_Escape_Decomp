@@ -88,7 +88,7 @@ void Banana_BgInit_80101E7C(BananaBg *o) {
         for (j = 0; j < 7; j++) {
             p = (POLY_FT4 *)(j * 0x28 + (i * 0x118 + (s32)o));
             setlen(p, 9);
-            p->code = 0x2C;
+            p->code = GPU_CODE_POLY_FT4;
             SetSemiTrans(p, 0);
             SetShadeTex(p, 0);
             p->r0 = 0x80;

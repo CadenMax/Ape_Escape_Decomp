@@ -399,7 +399,7 @@ void Cutscene_CmdGradientBg_801386F0(s32 cmd, u32 *args) {
     p->c2 = args[2];
     p->c3 = args[3];
     setlen(p, 8);
-    setcode(p, 0x38);
+    setcode(p, GPU_CODE_POLY_G4);
     buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     ot = &buf->ot[0xFFF];
     addpCmdGradientBg(ot, p);
@@ -488,7 +488,7 @@ void Cutscene_DrawFixedQuad_80138A00(void) {
     POLY_FT4 *p = D_800EC410_game.prim;
 
     setlen(p, 9);
-    p->code = 0x2C;
+    p->code = GPU_CODE_POLY_FT4;
     p->r0 = 0x80;
     p->g0 = 0x80;
     p->b0 = 0x80;
@@ -556,7 +556,7 @@ void Cutscene_CmdOverlayFrontBuffer_80138BC0(void) {
     s32 y = g->db[g->bufIdx].disp.disp.y;
 
     setlen(p, 4);
-    ((SPRT *)p)->code = 0x67;
+    ((SPRT *)p)->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
     ((SPRT *)p)->x0 = 0x100;
     ((SPRT *)p)->y0 = 0;
     ((SPRT *)p)->w = 0x80;
@@ -570,7 +570,7 @@ void Cutscene_CmdOverlayFrontBuffer_80138BC0(void) {
     { OtBuf *bb = (OtBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[0]; addPrim24(ot, q); }
     p = q + sizeof(DR_TPAGE); q = 0;
     setlen(p, 4);
-    ((SPRT *)p)->code = 0x67;
+    ((SPRT *)p)->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
     ((SPRT *)p)->x0 = 0;
     ((SPRT *)p)->y0 = 0;
     ((SPRT *)p)->w = 0x100;
@@ -744,7 +744,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
     g = &D_800EC410_game;
     p.ft4 = g->prim;
     setlen(p.ft4, 9);
-    p.ft4->code = 0x2D;
+    p.ft4->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     p.ft4->x0 = q.a[0].vx;
     p.ft4->y0 = q.a[0].vy;
     p.ft4->x1 = q.a[1].vx;
@@ -773,7 +773,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
     }
 
     setlen(p.ft4, 9);
-    p.ft4->code = 0x2D;
+    p.ft4->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     p.ft4->x0 = q.b[0].vx;
     p.ft4->y0 = q.b[0].vy;
     p.ft4->x1 = q.b[1].vx;
@@ -794,7 +794,7 @@ void Cutscene_CmdZoomScreen_80139244(s32 cmd, s32 *args) {
     addb((OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p.ft4);
     p.ft4++;
     setlen(p.ft4, 5);
-    p.ft4->code = 0x28;
+    p.ft4->code = GPU_CODE_POLY_F4;
     p.ft4->r0 = 1;
     p.ft4->g0 = 1;
     p.ft4->b0 = 1;

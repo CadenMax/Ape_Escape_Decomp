@@ -165,7 +165,7 @@ s32 CutsceneViewer_MenuUpdate_80146230(void) {
     }
 
     setlen(D_800EC410_game.prim, 8);
-    ((POLY_G4 *)D_800EC410_game.prim)->code = 0x38;
+    ((POLY_G4 *)D_800EC410_game.prim)->code = GPU_CODE_POLY_G4;
     ((POLY_G4 *)D_800EC410_game.prim)->code |= 2;
     ((POLY_G4 *)D_800EC410_game.prim)->x0 = 0x6E;
     ((POLY_G4 *)D_800EC410_game.prim)->y0 = D_80146774_cursor * 20 + 0x46;
@@ -242,7 +242,7 @@ void CutsceneViewer_DrawText_8014666C(u8 *str, s32 x, s32 y, s32 clutY) {
     for (c = *str; c != 0; c = *str) {
         sprt = (SPRT_16 *)prim;
         setlen(sprt, 3);
-        sprt->code = 0x7D;
+        sprt->code = (GPU_CODE_SPRT_16 | GPU_CODE_SHADE_TEX);
         sprt->x0 = x;
         sprt->y0 = y;
         sprt->u0 = (c & 0xF) << 4;

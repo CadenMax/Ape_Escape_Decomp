@@ -165,9 +165,9 @@ void DashHoop_Update_800987C0(void) {
         CompMatrix(&sc->m, &D_800F47F0_poseMats[D_800EC160_dashHoopModel->bone], &sc->m);
 
         switch (D_800EC2FE_playerState) {
-        case 0x31:
-        case 0x32:
-        case 0x33:
+        case PLAYER_STATE_PRETEND:
+        case PLAYER_STATE_PRETEND_HOLD:
+        case PLAYER_STATE_PRETEND_END:
             Gadget_SetShown_8007CD6C(0);
             break;
         default:
@@ -213,13 +213,13 @@ void DashHoop_Update_800987C0(void) {
 
         if (flag) {
             D_800EC2A0_player.velY += -0x8000;
-            Player_SetState_80064268(0x24);
+            Player_SetState_80064268(PLAYER_STATE_FALL);
         }
 
         switch (D_800EC2FE_playerState) {
-        case 0x31:
-        case 0x32:
-        case 0x33:
+        case PLAYER_STATE_PRETEND:
+        case PLAYER_STATE_PRETEND_HOLD:
+        case PLAYER_STATE_PRETEND_END:
             Gadget_SetShown_8007CD6C(0);
             D_800F51E0_gadgets.u.dashHoop.charge = 0;
             break;

@@ -328,7 +328,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 *(u32 *)&pr.ft4->uv1 = *(u32 *)&t->uv1;
                 pr.ft4->uv2 = t->uv2;
                 pr.ft4->uv3 = t->uv3;
-                pr.ft4->code = 0x2C;
+                pr.ft4->code = GPU_CODE_POLY_FT4;
                 pr.ft4->len = 9;
                 // pr is bumped before the call, which is passed the old value
                 // (a plain call-then-bump keeps the bump after the call).
@@ -368,7 +368,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 pr.ft4->uv1 = t->uv4;
                 pr.ft4->uv2 = t->uv2;
                 pr.ft4->uv3 = t->uv5;
-                pr.ft4->code = 0x2C;
+                pr.ft4->code = GPU_CODE_POLY_FT4;
                 pr.ft4->len = 9;
                 AddPrim(D_80140498_cellOtBase - ((a->f.z + a->f.z + a->f.z + b->f.z) >> 6), pr.b);
                 pr.ft4++;
@@ -383,7 +383,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 pr.ft4->uv1 = t->uv1;
                 pr.ft4->uv2 = t->uv5;
                 pr.ft4->uv3 = t->uv3;
-                pr.ft4->code = 0x2C;
+                pr.ft4->code = GPU_CODE_POLY_FT4;
                 pr.ft4->len = 9;
                 AddPrim(D_80140498_cellOtBase - ((a->f.z + b->f.z + b->f.z + b->f.z) >> 6), pr.b);
                 pr.ft4++;
@@ -501,7 +501,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                     uvb ^= 0x700;
                     uva ^= 0x700;
                     du = 0x20 - ((D_8013906C_sinTable[k & 0x3FF] * w) >> 15);
-                    pr.ft3s->code = 0x25;
+                    pr.ft3s->code = (GPU_CODE_POLY_FT3 | GPU_CODE_SHADE_TEX);
                     pr.ft3s->uv2 = uvb + du;
                     pr.ft3s->len = 7;
                     AddPrim(ot, pr.b);
@@ -589,7 +589,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             pr.ft3->uv0 = uv[0];
             pr.ft3->uv1 = uv[1];
             pr.ft3->uv2 = uv[2];
-            pr.ft3->code = 0x25;
+            pr.ft3->code = (GPU_CODE_POLY_FT3 | GPU_CODE_SHADE_TEX);
             pr.ft3->tpage = tp;
             pr.ft3->clut = cl;
             pr.ft3->len = 7;
@@ -729,7 +729,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             pr.ft4->uv3 = uv[3];
             pr.ft4->tpage = tp;
             pr.ft4->clut = cl;
-            pr.ft4->code = 0x2D;
+            pr.ft4->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
             pr.ft4->len = 9;
             AddPrim(D_80140498_cellOtBase - ((a->f.z + d->f.z) >> 5), pr.b);
             pr.ft4++;
@@ -899,7 +899,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             pr.ft3->uv0 = uv[0];
             pr.ft3->uv1 = uv[1];
             pr.ft3->uv2 = uv[2];
-            pr.ft3->code = 0x25;
+            pr.ft3->code = (GPU_CODE_POLY_FT3 | GPU_CODE_SHADE_TEX);
             pr.ft3->tpage = tp;
             pr.ft3->clut = cl;
             pr.ft3->len = 7;
@@ -999,7 +999,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
                 pr.ft4->uv2 = uv[2];
                 pr.ft4->uv3 = uv[3];
                 pr.ft4->clut = cl;
-                pr.ft4->code = 0x2D;
+                pr.ft4->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
             } else {
                 u32 rgb;
 

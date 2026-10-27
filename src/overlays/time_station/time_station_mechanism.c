@@ -223,7 +223,7 @@ s32 Mechanism_RandomMonkeysInit_8013D5C0(Mechanism *spawn) {
 
     idx = e->roomObj;
     e->unk8 = 1;
-    D_800E55C0_monkeys[0].state = 4;
+    D_800E55C0_monkeys[0].state = MONKEY_STATE_ACTIVE;
     obj = &D_800EC410_game.roomObjs[idx];
     D_800E55C0_monkeys[0].posX = obj->x;
     D_800E55C0_monkeys[0].posY = obj->y;
@@ -237,7 +237,7 @@ s32 Mechanism_RandomMonkeysInit_8013D5C0(Mechanism *spawn) {
 
     idx = e->roomObj;
     e->unk8 = 2;
-    D_800E55C0_monkeys[1].state = 4;
+    D_800E55C0_monkeys[1].state = MONKEY_STATE_ACTIVE;
     obj = &D_800EC410_game.roomObjs[idx];
     D_800E55C0_monkeys[1].posX = obj->x;
     D_800E55C0_monkeys[1].posY = obj->y;
@@ -251,7 +251,7 @@ s32 Mechanism_RandomMonkeysInit_8013D5C0(Mechanism *spawn) {
 
     idx = e->roomObj;
     e->unk8 = 3;
-    D_800E55C0_monkeys[2].state = 4;
+    D_800E55C0_monkeys[2].state = MONKEY_STATE_ACTIVE;
     obj = &D_800EC410_game.roomObjs[idx];
     D_800E55C0_monkeys[2].posX = obj->x;
     D_800E55C0_monkeys[2].posY = obj->y;

@@ -501,7 +501,7 @@ s32 LevelSelect_Main_8013606C(void) {
                     gte_ldv0(&pos);
                     gte_rtps();
                     setlen(p, 9);
-                    p->code = 0x2D;
+                    p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
                     gte_stsxy(&pos);
                     gte_stsz(&sz0);
 
@@ -557,7 +557,7 @@ s32 LevelSelect_Main_8013606C(void) {
                     gte_ldv0(&pos);
                     gte_rtps();
                     setlen(p2, 9);
-                    p2->code = 0x2D;
+                    p2->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
                     gte_stsxy(&pos);
                     gte_stsz(&sz1);
                     w2 = 0x6BA0 / sz1;
@@ -633,7 +633,7 @@ s32 LevelSelect_Main_8013606C(void) {
             sprt = D_800EC410_game.prim;
             sprt->mode = 0xE1000207;
             setlen(sprt, 5);
-            sprt->code = 0x65;
+            sprt->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             sprt->x = 0xCA;
             sprt->y = 0xB4;
             sprt->u = 0x80;
@@ -648,7 +648,7 @@ s32 LevelSelect_Main_8013606C(void) {
             sprt->v = 0xC0;
             sprt->w = 0xC0;
             setlen(sprt, 5);
-            sprt->code = 0x65;
+            sprt->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             sprt->y = 0xB4;
             sprt->u = 0;
             sprt->h = 0x40;
@@ -660,12 +660,12 @@ s32 LevelSelect_Main_8013606C(void) {
             Stage_GetInfo_80097DEC(res, (void *)0x1F800000);
             D_800F4410_gameHi.bestTime = *(s32 *)0x1F800000;
 
-            if (((s32 (*)(s32, s32))LevelSelect_ClearStatus_801383C8)(D_80139BA4_selEra, D_80139BAC_selStage) == 2 && res != 0x1E) {
+            if (((s32 (*)(s32, s32))LevelSelect_ClearStatus_801383C8)(D_80139BA4_selEra, D_80139BAC_selStage) == 2 && res != STAGE_FINAL_GET) {
                 if (((*(u32 *)&D_80139BC0_statusBlinkTimer)++ >> 6) & 1) {
                     Sprt *sp;
                     sp = D_800EC410_game.prim;
                     sp->mode = 0xE1000227;
-                    sp->code = 0x67;
+                    sp->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
                     sp->y = 0xAC;
                     sp->x = 0x10;
                     setlen(sp, 5);
@@ -681,7 +681,7 @@ s32 LevelSelect_Main_8013606C(void) {
                     Sprt *sp;
                     sp = D_800EC410_game.prim;
                     sp->mode = 0xE1000227;
-                    sp->code = 0x67;
+                    sp->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
                     sp->x = 0x28;
                     sp->y = 0xBA;
                     sp->w = 0x48;
@@ -706,7 +706,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 *(u32 *)&l->r0 = 0;
                 l->rgb1 = r;
                 setlen(l, 4);
-                l->code = 0x52;
+                l->code = (GPU_CODE_LINE_G2 | GPU_CODE_SEMI_TRANS);
                 l->x0 = 0;
                 l->y0 = j;
                 l->x1 = 0xC0;
@@ -716,7 +716,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 *(u32 *)&l->r0 = r;
                 l->rgb1 = 0;
                 setlen(l, 4);
-                l->code = 0x52;
+                l->code = (GPU_CODE_LINE_G2 | GPU_CODE_SEMI_TRANS);
                 l->x0 = 0xC1;
                 l->y0 = j;
                 l->x1 = 0x180;
@@ -988,7 +988,7 @@ draw:
         }
 
         setlen(D_800EC410_game.prim, 8);
-        ((POLY_G4 *)D_800EC410_game.prim)->code = 0x38;
+        ((POLY_G4 *)D_800EC410_game.prim)->code = GPU_CODE_POLY_G4;
         ((POLY_G4 *)D_800EC410_game.prim)->code |= 2;
         ((POLY_G4 *)D_800EC410_game.prim)->x0 = (D_80139BA4_selEra % 3) * 80 + 0x7C;
         ((POLY_G4 *)D_800EC410_game.prim)->y0 = (D_80139BA4_selEra / 3) * 15 + 0x1E;
@@ -1152,7 +1152,7 @@ s32 LevelSelect_IsUnlocked_801382B4(s32 era, s32 level) {
     s32 ret;
     s32 i;
 
-    if (Room_Stage_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraStages[era].pairs[level].firstRoom]) == 1) {
+    if (Room_Stage_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraStages[era].pairs[level].firstRoom]) == STAGE_ANCIENT_PLAIN) {
         return 1;
     }
 
@@ -1201,11 +1201,11 @@ s32 LevelSelect_AllCoins_80138444(s32 era, s32 level) {
     Stage_GetInfo_80097DEC(id, (struct StageInfo *)0x1F800000);
 
     switch (id) {
-    case 7:
+    case STAGE_BUZZ_ATTACK_1:
         return Save_RaceFlags_80096590(0x13) & 0x10;
-    case 14:
+    case STAGE_BUZZ_ATTACK_2:
         return Save_RaceFlags_80096590(0x24) & 0x10;
-    case 30:
+    case STAGE_FINAL_GET:
         return 0;
     default:
         return Save_StageCoins_80098090(id) == (s16)((AllCoinsPad *)0x1F800000)->coinTotal;
@@ -1345,7 +1345,7 @@ void LevelSelect_DrawDots_80138848(void) {
         state = (state * 87 + 1) & 511;
         p->color.w = 0xFFFFFF;
         setlen(p, 2);
-        setcode(p, 0x68);
+        setcode(p, GPU_CODE_TILE_1);
         p->x = x;
         p->y = state;
         addPrim24(ot, p);

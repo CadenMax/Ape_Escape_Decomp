@@ -152,7 +152,7 @@ void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
     for (i = 0; i < D_8013C850_savedVramRectCount; i++) {
         sp = (SPRT *)p;
         setlen(sp, 4);
-        sp->code = 0x66;
+        sp->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS);
         sp->r0 = fade - 0x7F;
         sp->g0 = fade - 0x7F;
         sp->b0 = fade - 0x7F;
@@ -174,7 +174,7 @@ void Cutscene_FadeSavedVramRects_8013BD8C(u32 *ot, s32 fade) {
 
     t = (TILE *)(tp + 1);
     setlen(t, 3);
-    t->code = 0x62;
+    t->code = (GPU_CODE_TILE | GPU_CODE_SEMI_TRANS);
 
     if ((s16)c < 0) {
         c = 0;

@@ -26,7 +26,7 @@ void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line) {
         p++;
     }
     while (*(s16 *)&p->e != 0x202) {
-        SP->code = 0x65;
+        SP->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         SP->tag = 0x04000000;
         SP->x0 = x + p->x;
         SP->y0 = y + p->y;
@@ -65,7 +65,7 @@ void Boxing_DrawNameplateScaled_801040CC(void *ot, s16 x, s16 y, s16 line, s16 s
         b = p->y * scale;
         c = p->e.s.w * scale;
         d = p->e.s.h * scale;
-        FT->code = 0x2D;
+        FT->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
         FT->tag = 0x09000000;
         FT->x0 = FT->x2 = x + (a >> 8);
         FT->x1 = FT->x3 = FT->x0 + (c >> 8);

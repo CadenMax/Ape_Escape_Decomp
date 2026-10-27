@@ -349,7 +349,7 @@ s32 Mechanism_MonkeyOnBox_80094F3C(RoomObj *box) {
     s32 y;
 
     for (i = 0; i < 8; i++) {
-        if (D_800E55C0_monkeys[i].state == 4) {
+        if (D_800E55C0_monkeys[i].state == MONKEY_STATE_ACTIVE) {
             if (abs(D_800E55C0_monkeys[i].posZ - box->z) < box->sizeZ) {
                 if (abs(D_800E55C0_monkeys[i].posX - box->x) < box->sizeX) {
                     y = D_800E55C0_monkeys[i].posY;

@@ -1260,10 +1260,10 @@ s32 CardMenu_PocketDrawIcons_8013E458(void) {
     for (i = 0; i < 20; i++) {
         if (D_8013F2CC_pocketIcons[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
             setlen(p.b, 4);
-            p.sprt->code = 0x65;
+            p.sprt->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         } else {
             setlen(p.b, 4);
-            p.sprt->code = 0x64;
+            p.sprt->code = GPU_CODE_SPRT;
             p.sprt->r0 = 0x30;
             p.sprt->g0 = 0x30;
             p.sprt->b0 = 0x30;
@@ -1314,10 +1314,10 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
     for (i = 0; i < 12; i++) {
         if (D_8013F484_countItems[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
             p->len = 4;
-            p->code = 0x65;
+            p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         } else {
             p->len = 4;
-            p->code = 0x64;
+            p->code = GPU_CODE_SPRT;
             p->r0 = 0x30;
             p->g0 = 0x30;
             p->b0 = 0x30;
@@ -1379,10 +1379,10 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
         for (j = 0; j < n; j++) {
             if (D_8013F484_countItems[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
                 p->len = 4;
-                p->code = 0x65;
+                p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             } else {
                 p->len = 4;
-                p->code = 0x64;
+                p->code = GPU_CODE_SPRT;
                 p->r0 = 0x30;
                 p->g0 = 0x30;
                 p->b0 = 0x30;
@@ -1435,7 +1435,7 @@ s32 CardMenu_PocketDrawButtonIcons_8013EC08(void) {
 
     t = D_800EC410_game.prim;
     setlen(t, 4);
-    t->code = 0x65;
+    t->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     t->clut = 0x7C5D;
     t->x0 = 0x64;
     t->y0 = 0xE8;
@@ -1446,7 +1446,7 @@ s32 CardMenu_PocketDrawButtonIcons_8013EC08(void) {
     addpPocketDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t++;
     setlen(t, 4);
-    t->code = 0x65;
+    t->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     t->clut = 0x7C1D;
     t->x0 = 0xDC;
     t->y0 = 0xE8;
@@ -1482,11 +1482,11 @@ s32 CardMenu_PocketDrawDownloadProgress_8013ED44(void) {
 
         if (now - D_8013F2C8_downloadStartTime > (i + 1) * 150 && D_8013AF7E_state == 21) {
             setlen(t.sprt, 4);
-            t.sprt->code = 0x65;
+            t.sprt->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             v = (now % 40 > 20) ? 0x20 : 0;
         } else {
             setlen(t.sprt, 4);
-            t.sprt->code = 0x64;
+            t.sprt->code = GPU_CODE_SPRT;
             t.sprt->r0 = 0x30;
             t.sprt->g0 = 0x30;
             t.sprt->b0 = 0x30;

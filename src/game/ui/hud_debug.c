@@ -25,7 +25,7 @@ void Hud_DebugBar_8005E038(s32 width) {
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     setlen(p, 3);
-    p->code = 0x60;
+    p->code = GPU_CODE_TILE;
     p->y0 = 0xE6;
     p->h = 4;
     p->r0 = 0;

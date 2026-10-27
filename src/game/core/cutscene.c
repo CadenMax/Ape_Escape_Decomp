@@ -141,14 +141,14 @@ void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c) {
 
     *(u32 *)&((TilePrim *)p)->r = col;
     ((TilePrim *)p)->len = 3;
-    ((TilePrim *)p)->code = 0x62;
+    ((TilePrim *)p)->code = (GPU_CODE_TILE | GPU_CODE_SEMI_TRANS);
     ((TilePrim *)p)->xy = 0;
     ((TilePrim *)p)->wh = (a << 16) | 0x180;
     addp(ot, p);
     p += sizeof(TilePrim);
     *(u32 *)&((TilePrim *)p)->r = col;
     ((TilePrim *)p)->len = 3;
-    ((TilePrim *)p)->code = 0x62;
+    ((TilePrim *)p)->code = (GPU_CODE_TILE | GPU_CODE_SEMI_TRANS);
     ((TilePrim *)p)->xy = (0x100 - b) << 16;
     ((TilePrim *)p)->wh = (b << 16) | 0x180;
     addp(ot, p);

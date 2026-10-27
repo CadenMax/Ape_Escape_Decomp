@@ -255,7 +255,7 @@ void Hud_Draw_8005E120(void) {
     p->h = a;
     gte_strgb(&p->r0);
     setlen(p, 3);
-    p->code = 0x60;
+    p->code = GPU_CODE_TILE;
     addp(&D_800EC410_game.ot[0xFFF], p);
     p++;
     gte_ldirv(0x1000, 0, 0);
@@ -267,7 +267,7 @@ void Hud_Draw_8005E120(void) {
     p->w = 0x200;
     gte_strgb(&p->r0);
     setlen(p, 3);
-    p->code = 0x60;
+    p->code = GPU_CODE_TILE;
     addp(&D_800EC410_game.ot[0xFFF], p);
     p++;
     D_800EC410_game.prim = p;
@@ -277,8 +277,8 @@ void Hud_Draw_8005E120(void) {
     }
 
     switch (D_800EC410_game.stage) {
-    case 0x1F:
-    case 0x20:
+    case STAGE_TIME_STATION:
+    case STAGE_TRAINING:
         Hud_DrawGadgets_800816F8();
         break;
     default:
@@ -321,9 +321,9 @@ void Hud_Draw_8005E120(void) {
         Hud_DrawChipCounter_80095A04();
     }
 
-    if (D_800EC410_game.stage == 7) {
+    if (D_800EC410_game.stage == STAGE_BUZZ_ATTACK_1) {
         BuzzAttack_DrawMinimap_8013D424(0);
-    } else if (D_800EC410_game.stage == 0xE) {
+    } else if (D_800EC410_game.stage == STAGE_BUZZ_ATTACK_2) {
         BuzzAttack_DrawMinimap_8013D424(1);
     }
 
@@ -396,7 +396,7 @@ void Hud_DebugStateBar_8005E624(void) {
     u32 *ot;
 
     p->len = 9;
-    p->code = 0x3A;
+    p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     p->mode = 0xE1000200;
     k = D_800EC310_playerStateFlags[0] & 0xF;
     if (k != 0)
@@ -435,7 +435,7 @@ void Hud_DebugStateBar_8005E624(void) {
 void Player_Damage_8005E720(s32 n) {
     s32 left;
 
-    if ((n != 0) && (D_800EC410_game.stage != 0x20) && (D_800EC410_game.stage != 0x1F)) {
+    if ((n != 0) && (D_800EC410_game.stage != STAGE_TRAINING) && (D_800EC410_game.stage != STAGE_TIME_STATION)) {
         left = D_800EC2A0_player.cookies - n;
         if (left >= 0) {
             D_800EC2A0_player.cookies = left;
@@ -590,7 +590,7 @@ void Pad_DebugGraph_8005ECCC(void) {
         j1 = (j0 + 39) % 40;
         j2 = (j1 + 39) % 40;
         setlen(p, 5);
-        p->code = 0x28;
+        p->code = GPU_CODE_POLY_F4;
         p->r0 = 0;
         p->g0 = 0;
         p->b0 = 0xFF;
@@ -605,7 +605,7 @@ void Pad_DebugGraph_8005ECCC(void) {
         { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
         p++;
         setlen(p, 5);
-        p->code = 0x28;
+        p->code = GPU_CODE_POLY_F4;
         p->r0 = 0xFF;
         p->g0 = 0;
         p->b0 = 0;
@@ -675,7 +675,7 @@ void Pad_DebugSticks_8005EF58(void) {
 
     ((ModePolyF4 *)p)->len = 6;
     ((ModePolyF4 *)p)->mode = 0xE1000200;
-    ((ModePolyF4 *)p)->code = 0x2A;
+    ((ModePolyF4 *)p)->code = (GPU_CODE_POLY_F4 | GPU_CODE_SEMI_TRANS);
     ((ModePolyF4 *)p)->r = 0;
     ((ModePolyF4 *)p)->g = 0xFF;
     ((ModePolyF4 *)p)->b = 0xFF;
@@ -691,7 +691,7 @@ void Pad_DebugSticks_8005EF58(void) {
     p = (POLY_F4 *)((ModePolyF4 *)p + 1);
     ((ModePolyF4 *)p)->len = 6;
     ((ModePolyF4 *)p)->mode = 0xE1000200;
-    ((ModePolyF4 *)p)->code = 0x2A;
+    ((ModePolyF4 *)p)->code = (GPU_CODE_POLY_F4 | GPU_CODE_SEMI_TRANS);
     ((ModePolyF4 *)p)->r = 0;
     ((ModePolyF4 *)p)->g = g;
     ((ModePolyF4 *)p)->b = b;
@@ -735,13 +735,13 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
         return;
     }
 
-    if (D_800EC410_game.clearStatus == CLEAR_STATUS_COMPLETED && D_800EC410_game.stage == 0x1E) {
+    if (D_800EC410_game.clearStatus == CLEAR_STATUS_COMPLETED && D_800EC410_game.stage == STAGE_FINAL_GET) {
         return;
     }
 
-    if ((D_800EC410_game.stage == 0x11 || (u16)(D_800EC410_game.stage - 0x16) < 9) && D_800EC410_game.clearStatus != CLEAR_STATUS_COMPLETED) {
+    if ((D_800EC410_game.stage == STAGE_TRICK_CASTLE || (u16)(D_800EC410_game.stage - STAGE_TV_TOWER) < 9) && D_800EC410_game.clearStatus != CLEAR_STATUS_COMPLETED) {
         setlen(p.sprt, 4);
-        p.sprt->code = 0x65;
+        p.sprt->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p.sprt->x0 = x;
         p.sprt->y0 = y;
         v = 0xA0;
@@ -766,7 +766,7 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
         for (i = 0; i < D_800EC410_game.monkeysToCatch; i++) {
             if (i < D_800EC410_game.monkeysCaught) {
                 setlen(p.sprt, 4);
-                p.sprt->code = 0x67;
+                p.sprt->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
                 p.sprt->x0 = x;
                 p.sprt->y0 = y;
                 w = 0x60;
@@ -784,7 +784,7 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
                 p.sprt++;
             } else {
                 setlen(p.sprt, 4);
-                p.sprt->code = 0x67;
+                p.sprt->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
                 p.sprt->x0 = x;
                 p.sprt->y0 = y;
                 w = 0x60;
@@ -853,7 +853,7 @@ void Hud_DrawRankIcon_8005F6BC(s32 x, s32 y, u32 v, s16 *arr) {
         p->clut = (n << 6) | 0x37;
         p->mode = 0xE100023D;
         p->len = 5;
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->xy = (y << 16) | x;
         p->wh = 0x200010;
         p->uv = 0xE090;
@@ -943,7 +943,7 @@ void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
 
         p->len = 5;
         p->mode = 0xE100025D;
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->x0 = x;
         p->y0 = y;
         p->w = 8;
@@ -954,7 +954,7 @@ void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
         x += 8;
         p->len = 5;
         p->mode = 0xE100025D;
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->x0 = x;
         p->y0 = y;
         p->w = 8;
@@ -967,7 +967,7 @@ void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
         if (d2 != 0) {
             p->len = 5;
             p->mode = 0xE100025D;
-            p->code = 0x65;
+            p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             p->x0 = x;
             p->y0 = y;
             p->w = 8;
@@ -1098,7 +1098,7 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     p0 = x | 0x340000;
     l.lineF3->color.w = col | 0x808080;
     l.lineF3->len = 5;
-    setcode(l.lineF3, 0x48);
+    setcode(l.lineF3, GPU_CODE_LINE_F3);
     l.lineF3->term = 0x55555555;
     l.lineF3->xy0 = 0x3C00A0;
     l.lineF3->xy1 = 0x3400A0;
@@ -1108,7 +1108,7 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     l.lineF3->color.w = col & 0x7F7F;
     p1 = x | 0x3C0000;
     l.lineF3->len = 5;
-    setcode(l.lineF3, 0x48);
+    setcode(l.lineF3, GPU_CODE_LINE_F3);
     l.lineF3->term = 0x55555555;
     l.lineF3->xy0 = 0x3C00A0;
     l.lineF3->xy1 = p1;
@@ -1124,7 +1124,7 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     l.polyG4Words->xy1 = p0;
     l.polyG4Words->xy2 = 0x3C00A0;
     l.polyG4Words->xy3 = p1;
-    setcode(l.lineF3, 0x38);
+    setcode(l.lineF3, GPU_CODE_POLY_G4);
     addpOtM(ot, l.lineF3);
     l.lineF3 = (LineF3 *)(l.polyG4Words + 1);
     D_800EC410_game.prim = l.lineF3;
@@ -1162,7 +1162,7 @@ void Radar_DrawStatPips_80060244(s32 kind, s32 n) {
         else
             p->color.w = 0x101010;
         p->len = 4;
-        setcode(p, 0x64);
+        setcode(p, GPU_CODE_SPRT);
         p->x = x;
         p->y = y;
         p->w = 8;
@@ -1188,7 +1188,7 @@ void Radar_DrawFrame_80060354(s32 x, s32 y, s32 w, s32 h) {
     for (j = 0; j < h; j += 8) {
         for (i = 0; i < w; i += 8) {
             setlen(p.sprt8, 3);
-            p.sprt8->code = 0x77;
+            p.sprt8->code = (GPU_CODE_SPRT_8 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
             p.sprt8->x0 = x + i;
             p.sprt8->y0 = y + j;
             p.sprt8->clut = 0x77AB;
@@ -1262,7 +1262,7 @@ void Radar_DrawMonkeyInfo_80060468(Monkey *a) {
     ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[4096];
     p->len = 5;
     p->mode = 0xE100023A;
-    p->code = 0x67;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
     p->wh = 0x180018;
     p->xy = 0x100020;
     p->u = (D_800EC410_game.frame & 0x10) ? 0 : 0x18;

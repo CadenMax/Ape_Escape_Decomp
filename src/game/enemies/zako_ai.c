@@ -816,17 +816,17 @@ void ZakoAI_Type4D_800542E0(Zako *z) {
 
 void ZakoAI_Type0D_800543D0(Zako *z) {
     switch (D_800EC410_game.stage) {
-    case 6:
-    case 33:
+    case STAGE_CRYPTIC_RELICS:
+    case STAGE_ATTRACT_DEMO:
         func_8013D2BC();
         break;
-    case 27:
+    case STAGE_SPECTER_LAND_D:
         func_8013D630();
         break;
-    case 17:
+    case STAGE_TRICK_CASTLE:
         func_801424D4();
         break;
-    case 16:
+    case STAGE_GREAT_WALL:
         func_8013D7AC();
         break;
     default:
@@ -838,26 +838,26 @@ void ZakoAI_Type0D_800543D0(Zako *z) {
 // The handler for zako types 0x10, 0x4B: D_800AF430_zakoHandlers[0x10], [0x4B] all point here.
 void ZakoAI_Type10_4B_80054474(Zako *z) {
     switch (D_800EC410_game.stage) {
-    case 5:
+    case STAGE_DARK_RUINS:
         func_8013F408();
         break;
-    case 9:
+    case STAGE_PRIMITIVE_OCEAN:
         func_80140984();
         break;
-    case 10:
+    case STAGE_DEXTERS_ISLAND:
         func_80141760();
         break;
-    case 20:
+    case STAGE_URBAN_CITY:
         func_801405CC();
         break;
-    case 21:
+    case STAGE_SPECTERS_FACTORY:
         if (D_800EC410_game.room < 0x3B) {
             func_8013E150();
         } else {
             func_8013E074();
         }
         break;
-    case 29:
+    case STAGE_SPECTER_LAND_F:
         func_8013E02C();
         break;
     default:
@@ -868,13 +868,13 @@ void ZakoAI_Type10_4B_80054474(Zako *z) {
 
 void ZakoAI_Type13_8005456C(Zako *z) {
     switch (D_800EC410_game.stage) {
-    case 11:
+    case STAGE_FROZEN_OCEAN:
         func_8013F2E0();
         break;
-    case 12:
+    case STAGE_ICICLE_CAVE:
         func_8013F460();
         break;
-    case 13:
+    case STAGE_MONKEY_HOT_SPRINGS:
         func_80140348();
         break;
     default:
@@ -885,13 +885,13 @@ void ZakoAI_Type13_8005456C(Zako *z) {
 
 void ZakoAI_Type14_80054608(Zako *z) {
     switch (D_800EC410_game.stage) {
-    case 21:
+    case STAGE_SPECTERS_FACTORY:
         func_8013F7E0();
         break;
-    case 5:
+    case STAGE_DARK_RUINS:
         func_8013EF54();
         break;
-    case 15:
+    case STAGE_TRANQUIL_TEMPLE:
         func_8013F08C();
         break;
     default:
@@ -902,10 +902,10 @@ void ZakoAI_Type14_80054608(Zako *z) {
 
 void ZakoAI_Type26_8005469C(void) {
     switch (D_800EC410_game.stage) {
-    case 0xC:
+    case STAGE_ICICLE_CAVE:
         func_8013E778();
         break;
-    case 0xD:
+    case STAGE_MONKEY_HOT_SPRINGS:
         func_8013FAEC();
         break;
     }
@@ -913,16 +913,16 @@ void ZakoAI_Type26_8005469C(void) {
 
 void ZakoAI_Type28_800546FC(void) {
     switch (D_800EC410_game.stage) {
-    case 2:
+    case STAGE_RAINING_LAKE:
         func_8013DF54();
         break;
-    case 3:
+    case STAGE_DINOSAUR_VALLEY:
         func_80140880();
         break;
-    case 10:
+    case STAGE_DEXTERS_ISLAND:
         func_8014116C();
         break;
-    case 9:
+    case STAGE_PRIMITIVE_OCEAN:
         func_8013F504();
         break;
     }
@@ -931,10 +931,10 @@ void ZakoAI_Type28_800546FC(void) {
 // The handler for zako types 0x12, 0x17: D_800AF430_zakoHandlers[0x12], [0x17] all point here.
 void ZakoAI_Type12_17_800547A0(Zako *z) {
     switch (D_800EC410_game.stage) {
-    case 12:
+    case STAGE_ICICLE_CAVE:
         func_8013FCE0();
         break;
-    case 22:
+    case STAGE_TV_TOWER:
         func_80141CFC();
         break;
     default:
@@ -945,10 +945,10 @@ void ZakoAI_Type12_17_800547A0(Zako *z) {
 
 void ZakoAI_Type47_80054810(void) {
     switch (D_800EC410_game.stage) {
-    case 0x11:
+    case STAGE_TRICK_CASTLE:
         func_8013FB20();
         break;
-    case 0x1B:
+    case STAGE_SPECTER_LAND_D:
         func_8013D810();
         break;
     }
@@ -956,20 +956,20 @@ void ZakoAI_Type47_80054810(void) {
 
 void ZakoAI_Type0F_80054870(void) {
     switch (D_800EC410_game.stage) {
-    case 8:
+    case STAGE_PRIMITIVE_BEACH:
         func_8013DB38();
         break;
-    case 9:
+    case STAGE_PRIMITIVE_OCEAN:
         func_801403E0();
         break;
-    case 6:
-    case 33:
+    case STAGE_CRYPTIC_RELICS:
+    case STAGE_ATTRACT_DEMO:
         func_8013D714();
         break;
-    case 17:
+    case STAGE_TRICK_CASTLE:
         func_80141FDC();
         break;
-    case 27:
+    case STAGE_SPECTER_LAND_D:
         func_8013EA6C();
         break;
     }
@@ -978,16 +978,16 @@ void ZakoAI_Type0F_80054870(void) {
 // The handler for zako types 0x30, 0x3B: D_800AF430_zakoHandlers[0x30], [0x3B] all point here.
 void ZakoAI_Type30_3B_80054914(void) {
     switch (D_800EC410_game.stage) {
-    case 10:
+    case STAGE_DEXTERS_ISLAND:
         func_80140264();
         break;
-    case 3:
+    case STAGE_DINOSAUR_VALLEY:
         func_8013EED0();
         break;
-    case 9:
+    case STAGE_PRIMITIVE_OCEAN:
         func_8013FF9C();
         break;
-    case 15:
+    case STAGE_TRANQUIL_TEMPLE:
         func_8013D1BC();
         break;
     }
@@ -995,11 +995,11 @@ void ZakoAI_Type30_3B_80054914(void) {
 
 void ZakoAI_Type1D_800549B8(void) {
     switch (D_800EC410_game.stage) {
-    case 33:
-    case 8:
+    case STAGE_ATTRACT_DEMO:
+    case STAGE_PRIMITIVE_BEACH:
         func_8013D67C();
         break;
-    case 9:
+    case STAGE_PRIMITIVE_OCEAN:
         func_8013E8B4();
         break;
     }
@@ -1025,11 +1025,11 @@ void Zako_UnmarkParentKills_80054A28(s32 *killMask) {
 // The handler for zako types 0x67, 0x68, 0x69: D_800AF430_zakoHandlers[0x67], [0x68], [0x69] all point here. Runtime: slots of types 0x67 and 0x68 both ran it in room 0x0D (exp-v-m3-types-room0D).
 void ZakoAI_Type67to69_80054ADC(void) {
     switch (D_800EC410_game.stage) {
-    case 5:
+    case STAGE_DARK_RUINS:
         func_8013D484();
         break;
-    case 20:
-    case 33:
+    case STAGE_URBAN_CITY:
+    case STAGE_ATTRACT_DEMO:
         func_8013FE8C();
         break;
     }
@@ -1038,21 +1038,21 @@ void ZakoAI_Type67to69_80054ADC(void) {
 // The handler for zako types 0x59, 0x5A, 0x5B, 0x5C, 0x5D, 0x5E: D_800AF430_zakoHandlers[0x59], [0x5A], [0x5B], [0x5C], [0x5D], [0x5E] all point here. Runtime: slots of types 0x59 and 0x5C both ran it in room 0x13 (exp-v-m3-types-room13).
 void ZakoAI_Type59to5E_80054B58(void) {
     switch (D_800EC410_game.stage) {
-    case 13:
+    case STAGE_MONKEY_HOT_SPRINGS:
         func_8013EFBC();
         break;
-    case 29:
+    case STAGE_SPECTER_LAND_F:
         func_8013E340();
         break;
-    case 7:
-    case 14:
+    case STAGE_BUZZ_ATTACK_1:
+    case STAGE_BUZZ_ATTACK_2:
         ZakoAI_Type59_Update_8013D770();
         break;
     }
 }
 
 void ZakoAI_Type6A_80054BEC(Zako *z) {
-    if (D_800EC410_game.stage == 0x14) {
+    if (D_800EC410_game.stage == STAGE_URBAN_CITY) {
         func_8013F4F4();
     } else {
         ZakoAI_SetupOnly_80055348(z);
@@ -1060,22 +1060,22 @@ void ZakoAI_Type6A_80054BEC(Zako *z) {
 }
 
 void ZakoAI_Type08_80054C3C(void) {
-    if (D_800EC410_game.stage == 0x1D) {
+    if (D_800EC410_game.stage == STAGE_SPECTER_LAND_F) {
         func_80140800();
     }
 }
 
 void ZakoAI_Type2F_80054C7C(void) {
     switch (D_800EC410_game.stage) {
-    case 3:
-    case 33:
+    case STAGE_DINOSAUR_VALLEY:
+    case STAGE_ATTRACT_DEMO:
         func_8013FC98();
         break;
-    case 15:
+    case STAGE_TRANQUIL_TEMPLE:
         func_8013EA38();
         break;
-    case 7:
-    case 14:
+    case STAGE_BUZZ_ATTACK_1:
+    case STAGE_BUZZ_ATTACK_2:
         ZakoAI_Type2F_Update_8013DAEC();
         break;
     }
@@ -1083,39 +1083,39 @@ void ZakoAI_Type2F_80054C7C(void) {
 
 void ZakoAI_Type19_80054D00(void) {
     switch (D_800EC410_game.stage) {
-    case 4:
+    case STAGE_JUNGLE_RIVER:
         func_80140F9C();
         break;
-    case 8:
+    case STAGE_PRIMITIVE_BEACH:
         func_8013DE74();
         break;
-    case 12:
+    case STAGE_ICICLE_CAVE:
         func_8013ED60();
         break;
-    case 16:
+    case STAGE_GREAT_WALL:
         func_8013EB9C();
         break;
-    case 29:
+    case STAGE_SPECTER_LAND_F:
         func_8013E774();
         break;
-    case 21:
+    case STAGE_SPECTERS_FACTORY:
         func_8013FA2C();
         break;
     }
 }
 
 void ZakoAI_Type3C_80054DB4(void) {
-    if (D_800EC410_game.stage == 0x11) {
+    if (D_800EC410_game.stage == STAGE_TRICK_CASTLE) {
         func_8013EA4C();
     }
 }
 
 void ZakoAI_Type3E_80054DF4(void) {
     switch (D_800EC410_game.stage) {
-    case 4:
+    case STAGE_JUNGLE_RIVER:
         func_801407F8();
         break;
-    case 0x14:
+    case STAGE_URBAN_CITY:
         func_8013DA5C();
         break;
     }
@@ -1123,10 +1123,10 @@ void ZakoAI_Type3E_80054DF4(void) {
 
 void ZakoAI_Type44_80054E54(void) {
     switch (D_800EC410_game.stage) {
-    case 11:
+    case STAGE_FROZEN_OCEAN:
         func_8013E38C();
         break;
-    case 12:
+    case STAGE_ICICLE_CAVE:
         func_8013EF7C();
         break;
     }
@@ -1134,33 +1134,33 @@ void ZakoAI_Type44_80054E54(void) {
 
 void ZakoAI_Type38_80054EB4(void) {
     switch (D_800EC410_game.stage) {
-    case 11:
+    case STAGE_FROZEN_OCEAN:
         func_8013EA18();
         break;
-    case 12:
+    case STAGE_ICICLE_CAVE:
         func_8013D51C();
         break;
-    case 13:
+    case STAGE_MONKEY_HOT_SPRINGS:
         func_8013ECD4();
         break;
     }
 }
 
 void ZakoAI_Type50_80054F40(void) {
-    if (D_800EC410_game.stage == 4) {
+    if (D_800EC410_game.stage == STAGE_JUNGLE_RIVER) {
         func_8013F71C();
     }
 }
 
 void ZakoAI_Type52_80054F80(void) {
-    if ((D_800EC410_game.stage == 4) || (D_800EC410_game.stage == 0x21)) {
+    if ((D_800EC410_game.stage == STAGE_JUNGLE_RIVER) || (D_800EC410_game.stage == STAGE_ATTRACT_DEMO)) {
         func_801402E8();
     }
 }
 
 void ZakoAI_Type57_80054FC8(void) {
-    if (D_800EC410_game.stage != 0xA) {
-        if (D_800EC410_game.stage == 0x11) {
+    if (D_800EC410_game.stage != STAGE_DEXTERS_ISLAND) {
+        if (D_800EC410_game.stage == STAGE_TRICK_CASTLE) {
             func_8013F740();
         }
     } else {
@@ -1170,29 +1170,29 @@ void ZakoAI_Type57_80054FC8(void) {
 
 void ZakoAI_Type32_80055020(void) {
     switch (D_800EC410_game.stage) {
-    case 4:
-    case 33:
+    case STAGE_JUNGLE_RIVER:
+    case STAGE_ATTRACT_DEMO:
         func_801411B8();
         break;
-    case 9:
+    case STAGE_PRIMITIVE_OCEAN:
         func_8013EAF8();
         break;
-    case 17:
+    case STAGE_TRICK_CASTLE:
         func_8013FF2C();
         break;
     }
 }
 
 void ZakoAI_Type27_800550AC(void) {
-    if (D_800EC410_game.stage == 0xA) {
+    if (D_800EC410_game.stage == STAGE_DEXTERS_ISLAND) {
         func_8013E6BC();
     }
 }
 
 // The handler for zako types 0x42, 0x4C: D_800AF430_zakoHandlers[0x42], [0x4C] all point here.
 void ZakoAI_Type42_4C_800550EC(void) {
-    if (D_800EC410_game.stage != 0x15) {
-        if (D_800EC410_game.stage == 0x16) {
+    if (D_800EC410_game.stage != STAGE_SPECTERS_FACTORY) {
+        if (D_800EC410_game.stage == STAGE_TV_TOWER) {
             func_801407DC();
         }
     } else {
@@ -1201,7 +1201,7 @@ void ZakoAI_Type42_4C_800550EC(void) {
 }
 
 void ZakoAI_Type06_80055144(void) {
-    if (D_800EC410_game.stage == 0x16) {
+    if (D_800EC410_game.stage == STAGE_TV_TOWER) {
         func_801412FC();
     } else {
         // Called with no argument (the definition takes the enemy): the shipped code passes none.

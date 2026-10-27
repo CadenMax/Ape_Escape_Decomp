@@ -43,7 +43,7 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     s = D_800EC410_game.prim;
     r = (RECT *)&D_800EC410_game.db[D_800EC410_game.bufIdx].disp;
     setlen(s, 4);
-    s->code = 0x65;
+    s->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     s->x0 = 0;
     s->y0 = 0;
     s->w = 0xC0 - D_8013C5F2_splitOffset;
@@ -56,8 +56,8 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     D_800EC410_game.prim = (u32 *)D_800EC410_game.prim + sizeof(SPRT);
     p = D_800EC410_game.prim;
     setlen(p, 9);
-    p->code = 0x2D;
-    code = 0x2D;
+    p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
+    code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     p->x0 = 0xC0 - D_8013C5F2_splitOffset;
     p->y0 = 0x5D;
     p->x1 = 0xD0 - D_8013C5F2_splitOffset;
@@ -79,7 +79,7 @@ void Cutscene_CmdSplitScreen_8013A038(void) {
     D_800EC410_game.prim = (u32 *)D_800EC410_game.prim + sizeof(POLY_FT4);
     s = D_800EC410_game.prim;
     setlen(s, 4);
-    s->code = 0x65;
+    s->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     s->x0 = D_8013C5F2_splitOffset + 0xD0;
     s->y0 = 0;
     s->u0 = (D_8013C5F2_splitOffset + 0x10) - D_8013C5F0_splitSpeed;

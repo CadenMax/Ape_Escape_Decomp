@@ -172,7 +172,7 @@ s32 CardMenu_PocketDrawCursor_8013FA28(s32 row) {
 
     t = D_800EC410_game.prim;
     setlen(t, 4);
-    t->code = 0x65;
+    t->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     t->x0 = 0x4C;
     t->y0 = row * 25 + 0x51 - (D_800EC410_game.frame / 4) % 3;
     t->clut = 0x7DEB;

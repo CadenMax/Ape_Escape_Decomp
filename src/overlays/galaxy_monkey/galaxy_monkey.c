@@ -848,7 +848,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         DebugText_Reset_8008C470();
         p = D_800EC410_game.prim;
         setlen(p, 5);
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->x = 0x40;
         p->y = 0x18;
         p->w = 0x100;
@@ -1004,7 +1004,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         CompMatrix(&D_800AF180_aspectMatrix, &D_800E7980_viewMatrix, &D_800E7980_viewMatrix);
         p = D_800EC410_game.prim;
         setlen(p, 5);
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->x = 0x40;
         p->y = 0x18;
         p->w = 0x100;
@@ -2193,7 +2193,7 @@ void GalaxyMonkey_UpdatePlayerShots_801398C8(void) {
             gte_ldv0_m(&v);
             gte_rtps();
             setlen(p, 9);
-            p->code = 0x2F;
+            p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
             p->uv0 = 0;
             p->uv1 = 0x1F;
             p->uv2 = 0x1F00;
@@ -2732,7 +2732,7 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, DrawModelFlashModel 
             *(u32 *)&prim->r0 = 0xFFFFFF;
             gte_stsxy3_m(&prim->xy0, &prim->xy1, &prim->xy2);
             setlen(prim, 4);
-            prim->code = 0x20;
+            prim->code = GPU_CODE_POLY_F3;
             prim = (PolyF4 *)((POLY_F3 *)prim + 1);
             p.w += p.h->w0.b.len;
             continue;
@@ -2798,7 +2798,7 @@ void GalaxyMonkey_DrawModelFlash_8013A900(u32 *ot, Vert *v, DrawModelFlashModel 
             gte_stsxy3_m(&prim->xy3, &prim->xy1, &prim->xy2);
             setlen(prim, 5);
             *(u32 *)&prim->r0 = 0xFFFFFF;
-            prim->code = 0x28;
+            prim->code = GPU_CODE_POLY_F4;
             prim++;
             p.w += p.h->w0.b.len;
             continue;
@@ -3006,7 +3006,7 @@ DrawLifeIconPacket *GalaxyMonkey_DrawLifeIcon_8013B484(s32 x, s32 y) {
     DrawLifeIconPacket *p = D_800EC410_game.prim;
 
     setlen(p, 5);
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->uv = 0x40A0;
     p->mode = 0xE100020F;
     p->clut = 0x3A7F;
@@ -3585,7 +3585,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             *(u32 *)&p->r = 0x606060;
             setlen(p, 5);
             p->mode = 0xE1000238;
-            p->code = 0x66;
+            p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS);
             p->xy = i | (8 << 16);
             p->uv = 0x2000;
             p->wh = 0x200020;
@@ -3603,7 +3603,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             *(u32 *)&p->r = 0x606060;
             setlen(p, 5);
             p->mode = 0xE1000238;
-            p->code = 0x66;
+            p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS);
             p->xy = i | (0xC8 << 16);
             p->uv = 0x2000;
             p->wh = 0x200020;
@@ -3621,7 +3621,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             *(u32 *)&p->r = 0x606060;
             setlen(p, 5);
             p->mode = 0xE1000238;
-            p->code = 0x66;
+            p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS);
             p->xy = i << 16;
             p->uv = 0x2000;
             p->wh = 0x200020;
@@ -3639,7 +3639,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
             *(u32 *)&p->r = 0x606060;
             setlen(p, 5);
             p->mode = 0xE1000238;
-            p->code = 0x66;
+            p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS);
             p->xy = (i << 16) | 0x160;
             p->uv = 0x2000;
             p->wh = 0x200020;
@@ -3665,7 +3665,7 @@ void GalaxyMonkey_DrawSegmentDigit_8013CAD4(s32 digit, s32 x, s32 y, s32 shift) 
         if (D_8013F3BC_segmentMasks[digit] & (1 << i)) {
             p.drawSegmentDigitPolyF4->color.w = 0xFF00;
             setlen(p.drawSegmentDigitPolyF4, 5);
-            setcode(p.drawSegmentDigitPolyF4, 0x28);
+            setcode(p.drawSegmentDigitPolyF4, GPU_CODE_POLY_F4);
             p.drawSegmentDigitPolyF4->x0 = x + (D_8013F36C_segmentLines[i][0] >> shift);
             p.drawSegmentDigitPolyF4->y0 = y + (D_8013F36C_segmentLines[i][1] >> shift);
             p.drawSegmentDigitPolyF4->x1 = x + (D_8013F36C_segmentLines[i][2] >> shift);
@@ -3862,7 +3862,7 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
             c = rcos((D_800EC410_game.frame + i * 2) << 5) >> 7;
             setlen(p, 7);
             *(u32 *)&p->r0 = (i + 2) << 13;
-            p->code = 0x4C;
+            p->code = GPU_CODE_LINE_F4;
             p->x4 = p->x0 = x + c;
             p->y4 = p->y0 = y + s;
             p->x1 = x - s;
@@ -3901,7 +3901,7 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
 
             *(u32 *)&prim.lineF2->r0 = 0xA000;
             setlen(prim.b, 3);
-            prim.lineF2->code = 0x42;
+            prim.lineF2->code = (GPU_CODE_LINE_F2 | GPU_CODE_SEMI_TRANS);
 
             if (j == 1) {
                 prim.lineF2->x0 = x + 0x20;

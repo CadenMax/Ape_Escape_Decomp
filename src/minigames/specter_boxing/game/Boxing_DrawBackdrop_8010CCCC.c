@@ -14,7 +14,7 @@ void Boxing_DrawBackdrop_8010CCCC(void) {
 
     for (y = -0x10; y < 0x100; y += 0x80) {
         for (x = -0x20 - (y & 0x80); x < 0x140; x += 0x100) {
-            D_80135D28_primCursor->code = 0x65;
+            D_80135D28_primCursor->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             D_80135D28_primCursor->len = 4;
             D_80135D28_primCursor->w = 0x100;
             D_80135D28_primCursor->x0 = x;

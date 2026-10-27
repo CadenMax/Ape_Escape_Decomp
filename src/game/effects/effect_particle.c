@@ -531,7 +531,7 @@ void Effect_UpdateStreaks_8006E220(void) {
     s32 i, j;
     s32 s;
 
-    if (D_800EC2A0_player.state == 6) {
+    if (D_800EC2A0_player.state == PLAYER_STATE_PUSHED) {
         memset(&v, 0, 8);
         v.vx = D_800EC2A0_player.posX;
         v.vy = D_800EC2A0_player.posY;

@@ -178,7 +178,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
         t = D_800EC410_game.prim;
         *(u32 *)&t->r0 = 0x808080;
         setlen(t, 4);
-        t->code = 0x64;
+        t->code = GPU_CODE_SPRT;
         t->x0 = 0xC0;
         t->y0 = 0x80;
         t->w = 0xC0;
@@ -195,7 +195,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
     } else {
         *(u32 *)&t->r0 = 0x808080;
         setlen(t, 4);
-        t->code = 0x64;
+        t->code = GPU_CODE_SPRT;
         t->x0 = 0x20;
         t->y0 = 0x10;
         t->w = 0xFF;
@@ -211,7 +211,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
         t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
         *(u32 *)&t->r0 = 0x808080;
         setlen(t, 4);
-        t->code = 0x64;
+        t->code = GPU_CODE_SPRT;
         t->x0 = 0x11F;
         t->y0 = 0x10;
         t->w = 0x40;
@@ -306,7 +306,7 @@ s32 NoticeScreen_DrawPicture_8013690C(void) {
     t = D_800EC410_game.prim;
     *(u32 *)&t->r0 = 0x808080;
     setlen(t, 4);
-    t->code = 0x64;
+    t->code = GPU_CODE_SPRT;
     t->x0 = 0;
     t->y0 = 0x10;
     t->w = 0xFF;
@@ -322,7 +322,7 @@ s32 NoticeScreen_DrawPicture_8013690C(void) {
     t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     *(u32 *)&t->r0 = 0x808080;
     setlen(t, 4);
-    t->code = 0x64;
+    t->code = GPU_CODE_SPRT;
     t->x0 = 0xFF;
     t->y0 = 0x10;
     t->w = 0xC0;
@@ -371,7 +371,7 @@ s32 NoticeScreen_DrawFade_80136B00(void) {
     s32 c = D_80136CF4_fadeLevel * 255 / 30;
 
     setlen(prim, 3);
-    ((TILE *)prim)->code = 0x62;
+    ((TILE *)prim)->code = (GPU_CODE_TILE | GPU_CODE_SEMI_TRANS);
     ((TILE *)prim)->w = 0x180;
     ((TILE *)prim)->x0 = 0;
     ((TILE *)prim)->y0 = 0;
@@ -411,7 +411,7 @@ void NoticeScreen_DrawGlyphText_80136BF8(u8 *str, s32 x, s32 y, s32 clutY) {
     for (c = *str; c != 0; c = *str) {
         sprt = prim.sprt16;
         setlen(sprt, 3);
-        sprt->code = 0x7D;
+        sprt->code = (GPU_CODE_SPRT_16 | GPU_CODE_SHADE_TEX);
         sprt->x0 = x;
         sprt->y0 = y;
         sprt->u0 = (c & 0xF) << 4;

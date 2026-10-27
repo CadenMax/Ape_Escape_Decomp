@@ -439,7 +439,7 @@ s32 Briefing_DrawBackgroundImage_80136208(void) {
 
     *(u32 *)&((SPRT *)p)->r0 = 0x808080;
     setlen(p, 4);
-    ((SPRT *)p)->code = 0x64;
+    ((SPRT *)p)->code = GPU_CODE_SPRT;
     ((SPRT *)p)->x0 = 0;
     ((SPRT *)p)->y0 = 0;
     ((SPRT *)p)->u0 = 0;
@@ -455,7 +455,7 @@ s32 Briefing_DrawBackgroundImage_80136208(void) {
     p = q + sizeof(DR_TPAGE); q = 0;
     *(u32 *)&((SPRT *)p)->r0 = 0x808080;
     setlen(p, 4);
-    ((SPRT *)p)->code = 0x64;
+    ((SPRT *)p)->code = GPU_CODE_SPRT;
     ((SPRT *)p)->x0 = 0xFF;
     ((SPRT *)p)->y0 = 0;
     ((SPRT *)p)->u0 = 0;
@@ -490,7 +490,7 @@ s32 Briefing_DrawIconRow_80136394(s32 x, s32 y, s32 n, s16 k) {
         s32 xx = x + i * 16;
         *(u32 *)&p->r0 = 0x808080;
         setlen(p, 9);
-        p->code = 0x2C;
+        p->code = GPU_CODE_POLY_FT4;
         p->x0 = xx;
         p->y0 = y0;
         p->x1 = xx + 0x18;
@@ -710,27 +710,27 @@ s32 Briefing_Intro_80136A1C(void) {
 
     // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     switch (Room_Kind_80010CA4(D_800EC410_game.room)) {
-    case 2:
+    case STAGE_KIND_CENOZOIC:
         n = 2;
         D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B2EC_introScriptKind2;
         break;
-    case 4:
+    case STAGE_KIND_PRIMITIVE:
         n = 4;
         D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B328_introScriptKind4;
         break;
-    case 5:
+    case STAGE_KIND_ICEWORLD:
         n = 6;
         D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B364_introScriptKind5;
         break;
-    case 7:
+    case STAGE_KIND_PROGRESS:
         n = 8;
         D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B3A0_introScriptKind7;
         break;
-    case 10:
+    case STAGE_KIND_SPECTOR:
         n = 0xA;
         D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B3DC_introScriptKind10;
         break;
-    case 11:
+    case STAGE_KIND_AMPARK:
         n = 0xC;
         D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B450_introScriptPark;
         D_8013B9D8_scriptCtl.u.briefing.extraModel = 1;
@@ -964,7 +964,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
         D_8013B4B6_introWaitTimer = 0;
 
         // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-        if (Room_Kind_80010CA4(D_800EC410_game.room) == 10) {
+        if (Room_Kind_80010CA4(D_800EC410_game.room) == STAGE_KIND_SPECTOR) {
             n = 2;
         } else {
             n = 1;
@@ -1054,14 +1054,14 @@ s32 Briefing_IntroUpdate_80137198(void) {
     Briefing_UpdateModels_801399DC(D_8013B730_models);
 
     // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-    if (Room_Kind_80010CA4(D_800EC410_game.room) == 10) {
+    if (Room_Kind_80010CA4(D_800EC410_game.room) == STAGE_KIND_SPECTOR) {
         Briefing_AnimateFaceTexture_80136EAC();
     }
 
     t = D_800EC410_game.prim;
     setlen(t, 3);
     t->rgbc = 0;
-    setcode(t, 0x60);
+    setcode(t, GPU_CODE_TILE);
     t->xy = 0;
     t->wh = 0x1000180;
     { OtBuf *b = (OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot; addpIntroUpdate(&b->ot[4095], t); }
@@ -1268,11 +1268,11 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
             ((Cfg *)&D_8013AF24_textEvents)->event3Type = -1;
 
             switch (D_800EC410_game.stage) {
-            case 7:
+            case STAGE_BUZZ_ATTACK_1:
                 D_800EC410_game.selEra = 2;
                 D_800EC410_game.selStage = 0;
                 break;
-            case 0xE:
+            case STAGE_BUZZ_ATTACK_2:
                 D_800EC410_game.selEra = 5;
                 D_800EC410_game.selStage = 0;
                 break;
@@ -1466,7 +1466,7 @@ s32 Briefing_DrawBlinkSprite_80138370(void) {
     p = D_800EC410_game.prim;
     *(u32 *)&((SPRT *)p)->r0 = 0x808080;
     setlen(p, 4);
-    ((SPRT *)p)->code = 0x64;
+    ((SPRT *)p)->code = GPU_CODE_SPRT;
     ((SPRT *)p)->x0 = D_8013B4C0_blinkX[D_8013B4C6_blinkRow];
     ((SPRT *)p)->y0 = D_8013B4C6_blinkRow * 40 + 0x3C;
     ((SPRT *)p)->v0 = k * 13 - 0x50;
@@ -1643,22 +1643,22 @@ void Briefing_RunScript_801385B0(void) {
 
                 // Called through a cast where the bytes need it: it reads the s16 return value as s32.
                 switch (Room_Kind_80010CA4(w)) {
-                case 2:
+                case STAGE_KIND_CENOZOIC:
                     m = 1;
                     break;
-                case 4:
+                case STAGE_KIND_PRIMITIVE:
                     m = 2;
                     break;
-                case 5:
+                case STAGE_KIND_ICEWORLD:
                     m = 3;
                     break;
-                case 7:
+                case STAGE_KIND_PROGRESS:
                     m = 4;
                     break;
-                case 10:
+                case STAGE_KIND_SPECTOR:
                     m = 5;
                     break;
-                case 11:
+                case STAGE_KIND_AMPARK:
                     m = 6;
                     break;
                 }
@@ -1744,7 +1744,7 @@ void Briefing_DrawCounts_80138E04(void) {
     Briefing_DrawText_80139660(buf);
     p = D_800EC410_game.prim;
     setlen(p, 5);
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->mode = 0xE100023D;
     p->x = 0x94;
     p->u = 0x80;
@@ -1759,7 +1759,7 @@ void Briefing_DrawCounts_80138E04(void) {
     p->u = 0xA0;
     p->v = 0x40;
     setlen(p, 5);
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->x = 0x20;
     p->y = 0xC0;
     p->clut = 0x3A7F;
@@ -1833,7 +1833,7 @@ void Briefing_DrawStageInfo_80139248(void) {
             }
             break;
         case 1:
-            Stage_GetInfo_80097DEC(0x18, (struct StageInfo *)sc->stage18);
+            Stage_GetInfo_80097DEC(STAGE_SPECTER_LAND_A, (struct StageInfo *)sc->stage18);
 
             if ((s16)sc->stage18Status > 0) {
                 v = (s16)sc->stageMonkeys - (s16)sc->monkeysCaught;
@@ -1884,7 +1884,7 @@ void Briefing_DrawBanner_80139508(void) {
     case ROOM_DIMA1:
         p->xy = 0x1E003E;
         setlen(p, 5);
-        p->code = 0x67;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         p->mode = 0xE100022A;
         p->uv = 0;
         p->clut = 0x3C2B;
@@ -1893,7 +1893,7 @@ void Briefing_DrawBanner_80139508(void) {
     case ROOM_DIMB1:
         p->xy = 0x1E003E;
         setlen(p, 5);
-        p->code = 0x67;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         p->uv = 0x4000;
         p->mode = 0xE100022A;
         p->clut = 0x3C6B;
@@ -1902,7 +1902,7 @@ void Briefing_DrawBanner_80139508(void) {
     default:
         setlen(p, 5);
         p->mode = 0xE100022B;
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->wh = 0x200100;
         p->xy = 0x1E001E;
 
@@ -1963,7 +1963,7 @@ void Briefing_DrawBlackBackground_80139748(void) {
 
     setlen(p, 3);
     *(u32 *)&p->r0 = 0;
-    p->code = 0x60;
+    p->code = GPU_CODE_TILE;
     p->x0 = 0;
     p->y0 = 0;
     p->w = 0x180;
@@ -2004,7 +2004,7 @@ void Briefing_DrawBigNumber_8013982C(s32 x, s32 y, s32 n) {
     ot = D_800EC410_game.ot;
     setlen(p, 5);
     p->mode = 0xE100024B;
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->x = x;
     p->y = y;
     p->w = 0x18;
@@ -2019,7 +2019,7 @@ void Briefing_DrawBigNumber_8013982C(s32 x, s32 y, s32 n) {
     x += 0x18;
     setlen(p, 5);
     p->mode = 0xE100024B;
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->x = x;
     p->y = y;
     p->w = 0x18;
@@ -2177,7 +2177,7 @@ void Briefing_DrawOpenWipe_80139FF0(s32 x, s32 y) {
     OtTagBuf *buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     OtTag *ot;
     setlen(p, 9);
-    p->code = 0x2D;
+    p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     p->x0 = 192;
     p->y0 = 128-y;
     p->x1 = 192+x;
@@ -2199,7 +2199,7 @@ void Briefing_DrawOpenWipe_80139FF0(s32 x, s32 y) {
     addPrim24(ot, p);
     p++;
     setlen(p, 9);
-    p->code = 0x2D;
+    p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     p->x0 = 192-x;
     p->y0 = 128-y;
     p->x1 = 192;
@@ -2229,7 +2229,7 @@ void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
     TILE *t;
     p.ft4 = D_800EC410_game.prim;
     setlen(p.ft4, 9);
-    p.ft4->code = 0x2D;
+    p.ft4->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     p.ft4->x0 = 192-x;
     p.ft4->y0 = 128-y;
     p.ft4->x1 = 192;
@@ -2251,7 +2251,7 @@ void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
     addPrim24(ot, p.ft4);
     p.ft4++;
     setlen(p.ft4, 9);
-    p.ft4->code = 0x2D;
+    p.ft4->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SHADE_TEX);
     p.ft4->x0 = 192;
     p.ft4->y0 = 128-y;
     p.ft4->x1 = 192+x;
@@ -2274,7 +2274,7 @@ void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
     t = p.tile;
     *(u32 *)&t->r0 = 0;
     setlen(t, 3);
-    t->code = 0x60;
+    t->code = GPU_CODE_TILE;
     t->x0 = 0;
     t->y0 = 0;
     t->w = 0x180;
@@ -2284,7 +2284,7 @@ void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
     t = p.tile;
     *(u32 *)&t->r0 = 0;
     setlen(t, 3);
-    t->code = 0x60;
+    t->code = GPU_CODE_TILE;
     t->x0 = 0;
     t->y0 = 128+y;
     t->w = 0x180;
@@ -2294,7 +2294,7 @@ void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
     t = p.tile;
     *(u32 *)&t->r0 = 0;
     setlen(t, 3);
-    t->code = 0x60;
+    t->code = GPU_CODE_TILE;
     t->x0 = 0;
     t->y0 = 0;
     t->w = 192-x;
@@ -2304,7 +2304,7 @@ void Briefing_DrawCloseWipe_8013A144(s32 x, s32 y) {
     t = p.tile;
     *(u32 *)&t->r0 = 0;
     setlen(t, 3);
-    t->code = 0x60;
+    t->code = GPU_CODE_TILE;
     t->x0 = 192+x;
     t->y0 = 0;
     t->w = 192-x;
@@ -2550,7 +2550,7 @@ void Briefing_DrawSwirl_8013AB40(void) {
             *(u32 *)&poly->r2 = src[16].rgb;
             *(u32 *)&poly->r3 = next[16].rgb;
             setlen(poly, 8);
-            poly->code = 0x38;
+            poly->code = GPU_CODE_POLY_G4;
             *(u32 *)&poly->x0 = src->xy;
             *(u32 *)&poly->x1 = next->xy;
             *(u32 *)&poly->x2 = src[16].xy;
@@ -2601,7 +2601,7 @@ void Briefing_DrawWireTunnel_8013AC58(void) {
             gte_rtps();
             *(u32 *)&p->r0 = 0x8000;
             setlen(p, 3);
-            p->code = 0x40;
+            p->code = GPU_CODE_LINE_F2;
             gte_stsxy2(&p->x1);
             gte_stsxy1(&p->x0);
             addpIntroUpdate(ot, p);

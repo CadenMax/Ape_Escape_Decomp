@@ -283,4 +283,34 @@ typedef struct {
 #define setPolyF4(p) setlen(p, 5), setcode(p, 0x28)
 #define setPolyFT4(p) setlen(p, 9), setcode(p, 0x2c)
 
+// GPU primitive codes: the values Sony's LIBGPU.H initializers pass to setcode (setPolyF3 0x20, setPolyFT3 0x24,
+// setPolyF4 0x28, setPolyFT4 0x2c, setPolyG3 0x30, setPolyGT3 0x34, setPolyG4 0x38, setPolyGT4 0x3c, setLineF2 0x40,
+// setLineF3 0x48, setLineF4 0x4c, setLineG2 0x50, setLineG3 0x58, setLineG4 0x5c, setTile 0x60, setSprt 0x64,
+// setTile1 0x68, setTile8 0x70, setSprt8 0x74, setTile16 0x78, setSprt16 0x7c), and the two bits Sony's
+// setSemiTrans(p, 1) and setShadeTex(p, 1) set. Sony has no names for these numbers; the names follow the primitive
+// types. A code written into a primitive's code byte is the OR of one primitive and its bits.
+#define GPU_CODE_POLY_F3 0x20
+#define GPU_CODE_POLY_FT3 0x24
+#define GPU_CODE_POLY_F4 0x28
+#define GPU_CODE_POLY_FT4 0x2C
+#define GPU_CODE_POLY_G3 0x30
+#define GPU_CODE_POLY_GT3 0x34
+#define GPU_CODE_POLY_G4 0x38
+#define GPU_CODE_POLY_GT4 0x3C
+#define GPU_CODE_LINE_F2 0x40
+#define GPU_CODE_LINE_F3 0x48
+#define GPU_CODE_LINE_F4 0x4C
+#define GPU_CODE_LINE_G2 0x50
+#define GPU_CODE_LINE_G3 0x58
+#define GPU_CODE_LINE_G4 0x5C
+#define GPU_CODE_TILE 0x60
+#define GPU_CODE_SPRT 0x64
+#define GPU_CODE_TILE_1 0x68
+#define GPU_CODE_TILE_8 0x70
+#define GPU_CODE_SPRT_8 0x74
+#define GPU_CODE_TILE_16 0x78
+#define GPU_CODE_SPRT_16 0x7C
+#define GPU_CODE_SEMI_TRANS 0x02        // setSemiTrans(p, 1): semi-transparent
+#define GPU_CODE_SHADE_TEX 0x01         // setShadeTex(p, 1): texture drawn without shading (raw texture)
+
 #endif // LIBGPU_H

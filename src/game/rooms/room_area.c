@@ -1177,7 +1177,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
             }
 
             q->t1 = s->uv[1] | (s->tpage << 16);
-            q->code = 0x3C;
+            q->code = GPU_CODE_POLY_GT4;
             s->depth = lvl;
             {
                 u32 *o = s->ot + idx;
@@ -1240,7 +1240,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
             {
                 u16 u = s->uv[2];
                 PG->len = 9;
-                PG->code = 0x34;
+                PG->code = GPU_CODE_POLY_GT3;
                 PG->uv2 = u;
             }
 
@@ -1329,7 +1329,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 qy = sy / n;
                 lvl = 1;
                 q->v[1].z.f.z = n / 2;
-                q->code = 0x3C;
+                q->code = GPU_CODE_POLY_GT4;
                 s->depth = lvl;
                 {
                     u32 *o = s->ot + idx;
@@ -1397,7 +1397,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
             {
                 u16 u = s->uv[3];
                 PG->len = 9;
-                PG->code = 0x34;
+                PG->code = GPU_CODE_POLY_GT3;
                 PG->uv2 = u;
             }
 
@@ -1486,7 +1486,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 qy = sy / n;
                 lvl = 1;
                 q->v[1].z.f.z = n / 2;
-                q->code = 0x3C;
+                q->code = GPU_CODE_POLY_GT4;
                 s->depth = lvl;
                 {
                     u32 *o = s->ot + idx;
@@ -1590,7 +1590,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         gte_dpcs();
         gte_strgb(&((PolyG4 *)D_800EC410_game.prim)->c3);
         ((PolyG4 *)D_800EC410_game.prim)->len = 8;
-        ((PolyG4 *)D_800EC410_game.prim)->code = 0x38;
+        ((PolyG4 *)D_800EC410_game.prim)->code = GPU_CODE_POLY_G4;
         D_800EC410_game.prim = (PolyG4 *)D_800EC410_game.prim + 1;
         return;
     case 1:
@@ -1608,7 +1608,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         gte_dpct();
         gte_strgb3(&((PolyG4 *)D_800EC410_game.prim)->r0, &((PolyG4 *)D_800EC410_game.prim)->c1, &((PolyG4 *)D_800EC410_game.prim)->c2);
         ((PolyG4 *)D_800EC410_game.prim)->len = 6;
-        ((PolyG4 *)D_800EC410_game.prim)->code = 0x30;
+        ((PolyG4 *)D_800EC410_game.prim)->code = GPU_CODE_POLY_G3;
         D_800EC410_game.prim = (POLY_G3 *)D_800EC410_game.prim + 1;
         return;
 
@@ -1627,7 +1627,7 @@ void Gfx_EmitDepthCuedG4_80045C04(void) {
         gte_dpct();
         gte_strgb3(&((PolyG4 *)D_800EC410_game.prim)->r0, &((PolyG4 *)D_800EC410_game.prim)->c1, &((PolyG4 *)D_800EC410_game.prim)->c2);
         ((PolyG4 *)D_800EC410_game.prim)->len = 6;
-        ((PolyG4 *)D_800EC410_game.prim)->code = 0x30;
+        ((PolyG4 *)D_800EC410_game.prim)->code = GPU_CODE_POLY_G3;
         D_800EC410_game.prim = (POLY_G3 *)D_800EC410_game.prim + 1;
         return;
 

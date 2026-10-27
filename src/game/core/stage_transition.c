@@ -67,15 +67,15 @@ s32 Transition_StageStartInit_80095028(void) {
     if (Stage_IsTimed_80097758() == 0) {
         D_800EC410_game.freezeFlags = 0;
         D_800B38A4_stageStartState = 0;
-    } else if (D_800EC410_game.stageKind != 3) {
+    } else if (D_800EC410_game.stageKind != STAGE_KIND_DSPACE) {
         D_800EC410_game.freezeFlags = 0;
         D_800B38A4_stageStartState = 2;
     } else {
         D_800B38A4_stageStartState = 1;
     }
 
-    if ((D_800EC410_game.stage != 0x1F) && (D_800EC410_game.room != ROOM_AMUSEF1) &&
-        (D_800EC410_game.room != ROOM_AMUSEF9) && (D_800EC410_game.stage != 0x21)) {
+    if ((D_800EC410_game.stage != STAGE_TIME_STATION) && (D_800EC410_game.room != ROOM_AMUSEF1) &&
+        (D_800EC410_game.room != ROOM_AMUSEF9) && (D_800EC410_game.stage != STAGE_ATTRACT_DEMO)) {
         Cd_PlayXA_80011F6C((D_800EC410_game.frame % 5) + 4);
     }
 
@@ -171,7 +171,7 @@ s32 Hud_DrawMonkeyPanel_8009537C(void) {
     s16 t;
     s32 w;
 
-    if (D_800EC410_game.stage == 0x1F) {
+    if (D_800EC410_game.stage == STAGE_TIME_STATION) {
         return 0;
     }
 

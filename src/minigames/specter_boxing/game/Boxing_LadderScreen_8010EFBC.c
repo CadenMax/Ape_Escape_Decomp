@@ -121,7 +121,7 @@ loop:
                 r = &D_80147770_ladder[i];
                 m2->unk8 = i * 30 + 0x3E;
                 m1->unkA = i * 30 + 0x3E;
-                D_80135D28_primCursor->code = 0x65;
+                D_80135D28_primCursor->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
                 D_80135D28_primCursor->len = 4;
                 c = &D_8012CF84_ladderPlaceSprites[i];
                 D_80135D28_primCursor->x0 = c->x;

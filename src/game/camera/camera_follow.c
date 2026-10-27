@@ -638,7 +638,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         s16 e = sc->posY - cam->lastPosY;
         if (e != 0 && abs(e) < 0x60 &&
             ((D_800EC2A0_player.stateFlags & 0xF0) == 0x20 || (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 ||
-             (D_800EC2A0_player.stateFlags & 0xF0) == 0xA0 || D_800EC2A0_player.state == 6)) {
+             (D_800EC2A0_player.stateFlags & 0xF0) == 0xA0 || D_800EC2A0_player.state == PLAYER_STATE_PUSHED)) {
             if (sc->focusDirDot > 0 && e < 0) {
                 e = -e * 4;
             }
@@ -738,7 +738,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         sc->eyeTargetY = 0;
     }
 
-    if (D_800EC2FE_playerState == 0x2D) {
+    if (D_800EC2FE_playerState == PLAYER_STATE_PIT_FALL) {
         sc->eyeTargetX = sc->focusX - (s16)sc->focusDirX / 64;
         sc->eyeTargetZ = sc->focusZ - (s16)sc->focusDirZ / 64;
     }
@@ -796,7 +796,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         cam->eyeNudgeY = cam->eyeNudgeY * 7 / 8;
     }
 
-    if (D_800EC2FE_playerState != 0x2D) {
+    if (D_800EC2FE_playerState != PLAYER_STATE_PIT_FALL) {
         Camera_KeepEyeAboveGround_80048F8C(cam);
     }
 

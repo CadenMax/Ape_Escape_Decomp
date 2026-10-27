@@ -70,7 +70,7 @@ s32 Transition_Update_80079B70(void) {
 
         switch (D_800EC410_game.transitionReq.b) {
         case TRANSITION_STAGE_ENTER:
-            if (Stage_IsTimed_80097758() == 0 && D_800EC410_game.stage != 33) {
+            if (Stage_IsTimed_80097758() == 0 && D_800EC410_game.stage != STAGE_ATTRACT_DEMO) {
                 Game_Transition_8005D130(TRANSITION_ARRIVAL, D_800EC410_game.room, D_800EC410_game.entrance);
             } else {
                 Game_Transition_8005D130(TRANSITION_STAGE_START, D_800EC410_game.room, D_800EC410_game.entrance);
@@ -187,7 +187,7 @@ s32 Transition_DrawWipe_80079F2C(void) {
 
         p->len = 5;
         p->color = 0;
-        setcode(p, 0x28);
+        setcode(p, GPU_CODE_POLY_F4);
         p->x0 = (s >> 4) + 0xC0;
         p->y0 = (c >> 4) + 0x80;
         p->x1 = (ns >> 4) + 0xC0;

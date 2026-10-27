@@ -396,7 +396,7 @@ void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot) {
     gte_stsxy02_m(&p[1].xy0, &p[1].xy1);
     gte_ldv01_m(&w->d, &w->e);
     setlen(p, 9);
-    p->code = 0x2F;
+    p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
     gte_rtpt_b();
     p->uv0 = 0x40E0;
     p->uv1 = 0x40FF;
@@ -410,7 +410,7 @@ void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot) {
     gte_stsxy0_m(&p->xy3);
     gte_stsxy1_m(&p->xy2);
     setlen(p, 9);
-    p->code = 0x2F;
+    p->code = (GPU_CODE_POLY_FT4 | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
     p->uv0 = 0x40E0;
     p->uv1 = 0x4FEF;
     p->uv2 = 0x5FE0;
@@ -504,7 +504,7 @@ void Trail_Draw_8001F974(void) {
         gte_rtps();
         setlen(p, 9);
         p->tpage = 0xE1000220;
-        p->code = 0x3A;
+        p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
         addPrim(ot, p);
         gte_stsxy_m(&p->xy3);
         p++;
@@ -586,7 +586,7 @@ void Player_DebugDrawVectors_80020030(void) {
     SetTransMatrix(&D_800E7980_viewMatrix);
 
     setlen(p, 3);
-    p->code = 0x40;
+    p->code = GPU_CODE_LINE_F2;
     p->r0 = 0xFF;
     p->g0 = 0;
     p->b0 = 0;
@@ -605,7 +605,7 @@ void Player_DebugDrawVectors_80020030(void) {
     p++;
 
     setlen(p, 3);
-    p->code = 0x40;
+    p->code = GPU_CODE_LINE_F2;
     p->r0 = 0xFF;
     p->g0 = 0xFF;
     p->b0 = 0;
@@ -683,7 +683,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb2 = color;
     setlen(p, 9);
     p->tpage = 0xE1000220;
-    p->code = 0x3A;
+    p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x0 = *(u32 *)a;
     *(u32 *)&p->x2 = *(u32 *)b;
     ay14 = ay >> 14;
@@ -703,7 +703,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb2 = color;
     setlen(p, 9);
     p->tpage = 0xE1000220;
-    p->code = 0x3A;
+    p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x0 = *(u32 *)a;
     *(u32 *)&p->x2 = *(u32 *)b;
     p->x1 = a->vx + ay14;
@@ -719,7 +719,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb2 = color;
     setlen(p, 9);
     p->tpage = 0xE1000220;
-    p->code = 0x3A;
+    p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x2 = *(u32 *)a;
     ax >>= 15;
     p->x0 = a->vx - ax;
@@ -738,7 +738,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb2 = color;
     setlen(p, 9);
     p->tpage = 0xE1000220;
-    p->code = 0x3A;
+    p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x2 = *(u32 *)a;
     p->x0 = a->vx - ax;
     p->y0 = a->vy - ay;
@@ -755,7 +755,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb2 = 0;
     setlen(p, 9);
     p->tpage = 0xE1000220;
-    p->code = 0x3A;
+    p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x1 = *(u32 *)b;
     p->x0 = b->vx + by12;
     p->y0 = b->vy - bx12;
@@ -774,7 +774,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     p->rgb2 = 0;
     setlen(p, 9);
     p->tpage = 0xE1000220;
-    p->code = 0x3A;
+    p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x1 = *(u32 *)b;
     p->x0 = b->vx - by12;
     p->y0 = b->vy + bx12;

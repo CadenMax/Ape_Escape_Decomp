@@ -15,6 +15,25 @@
 #define LAMP_YELLOW 0x1C0   // on guard: flags bit 19, or alerted with the lost-sight count flags.b[1] within 1 of Monkey_LostSightLimit (limit - b[1] < 2; the limit is always 2, so at least one lost-sight check)
 #define LAMP_RED 0x380      // alerted
 
+// Monkey.state values watched in PCSX-Redux (docs/monkeys.md, field 0x7A): 4 while the monkey roams, 3 once it is
+// caught (Monkey_Think_800412D0 sets 3 on a net hit). 0 (Monkeys_InitRoom), 1 (outside the near set,
+// Monkeys_SelectNearest) and 2 (what a caught monkey becomes on its next Think, and how it is saved) stay numbers.
+#define MONKEY_STATE_CAUGHT 3
+#define MONKEY_STATE_ACTIVE 4
+
+// Monkey.action values (Monkey_SetAction_80033240, D_800AEA20_monkeyActionInfo index), docs/monkeys.md "Action
+// numbers". Action 4 is the edge jump (MonkeyAct_Jump_8003F550, run in action 4 and watched in PCSX-Redux:
+// experiments/runtime/verified.tsv, exp-v-m7-monkey-jump). The attack actions are named after the developers' "MON PRM"
+// debug window labels of their attack slots (D_800AEC94_monkeyAttackSlots[slot].action; slots 5 and 6, actions 0x38
+// and 0x39, have no label). Every other action stays a number: its meaning rests on the code alone.
+#define MONKEY_ACTION_JUMP 0x04
+#define MONKEY_ACTION_COCONUT 0x1B      // slot 3 "Coconut"
+#define MONKEY_ACTION_STONE 0x1C        // slot 4 "Stone"
+#define MONKEY_ACTION_MGUN 0x21         // slot 0 "Mgun"
+#define MONKEY_ACTION_MISSILE 0x22      // slot 1 "Missile"
+#define MONKEY_ACTION_BANANA 0x23       // slot 2 "Banana"
+#define MONKEY_ACTION_SCRATCH 0x37      // slot 7 "Scratch"
+
 // An entry of Monkey.animTable, 8 bytes per animation id (Anim_SampleTable_80014E54).
 typedef struct MonkeyAnim {
     u16 start;                          // animation start frame

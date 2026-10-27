@@ -408,11 +408,11 @@ s32 Save_Load_80095F60(void) {
 
 s32 Save_UpdateBestTime_800962B0(void) {
     if (Stage_IsTimed_80097758() != 0) {
-        if ((D_800EC410_game.stage >= 0x18) && (D_800EC410_game.stage < 0x1E)) {
-            D_800EC410_game.bestTime = D_800DFE00_bestTimes[0x18];
+        if ((D_800EC410_game.stage >= STAGE_SPECTER_LAND_A) && (D_800EC410_game.stage <= STAGE_SPECTER_LAND_F)) {
+            D_800EC410_game.bestTime = D_800DFE00_bestTimes[STAGE_SPECTER_LAND_A];
 
-            if (D_800EC410_game.stageClock < (u32)D_800DFE00_bestTimes[0x18]) {
-                D_800DFE00_bestTimes[0x18] = D_800EC410_game.stageClock;
+            if (D_800EC410_game.stageClock < (u32)D_800DFE00_bestTimes[STAGE_SPECTER_LAND_A]) {
+                D_800DFE00_bestTimes[STAGE_SPECTER_LAND_A] = D_800EC410_game.stageClock;
                 return 0;
             }
 
@@ -564,7 +564,7 @@ s32 Save_CutsceneSeen_80096648(s32 n) {
 // Clear status of `level` (D_800DFD30_stageStatus, CLEAR_STATUS_* in game.h): 2 shows "All Clear" in the
 // level select; the six Specter Land levels (0x18..0x1D) share one byte.
 s32 Save_StageStatus_80096660(s32 level) {
-    if ((u32)(level - 0x18) < 6) {
+    if ((u32)(level - STAGE_SPECTER_LAND_A) < 6) {
         return D_800DFD48_specterLandStatus;
     }
 
@@ -572,7 +572,7 @@ s32 Save_StageStatus_80096660(s32 level) {
 }
 
 s32 Save_BestTime_80096694(s32 level) {
-    if ((level - 0x18) < 6U) {
+    if ((level - STAGE_SPECTER_LAND_A) < 6U) {
         return D_800DFE60_specterLandBestTime;
     }
 
@@ -582,7 +582,7 @@ s32 Save_BestTime_80096694(s32 level) {
 s32 Stage_MonkeyCount_800966CC(s32 index) {
  LevelEntry *entries=(LevelEntry *)0x80102400;
 
- if((u32)(index-24)<6)return 24;
+ if((u32)(index-STAGE_SPECTER_LAND_A)<6)return 24;
  return entries[index].stageMonkeys;
 }
 
@@ -597,7 +597,7 @@ s32 Save_StoreStageStatus_80096718(s32 level) {
         return 0;
     }
 
-    if ((level - 0x18) < 6U) {
+    if ((level - STAGE_SPECTER_LAND_A) < 6U) {
         D_800DFD48_specterLandStatus = D_800EC410_game.clearStatus;
     } else {
         D_800DFD30_stageStatus[level] = D_800EC410_game.clearStatus;
@@ -639,8 +639,8 @@ s32 Stage_EnterRoom_80096794(s32 room) {
     Zako_ClearRoomKills_800509C4();
     Sound_Reset_80086220();
     firstRoom = Stage_FirstRoom_8009772C(D_800EC410_game.stage);
-    if (firstRoom == room && D_800EC410_game.stage != 0x1F && D_800EC410_game.stage != 0x20 && D_800EC410_game.stage != 0x22 &&
-        D_800EC410_game.stage != 0x21 && D_800EC410_game.stageKind != 3) {
+    if (firstRoom == room && D_800EC410_game.stage != STAGE_TIME_STATION && D_800EC410_game.stage != STAGE_TRAINING && D_800EC410_game.stage != 0x22 &&
+        D_800EC410_game.stage != STAGE_ATTRACT_DEMO && D_800EC410_game.stageKind != STAGE_KIND_DSPACE) {
         hdr = (StageSection2 *)(0x80154000 + *(s32 *)0x801544CC);
         tbl = (LevelEntry *)0x80102400;
         p = hdr->unk40;
@@ -660,10 +660,10 @@ s32 Stage_EnterRoom_80096794(s32 room) {
             D_800E00A0_roomMonkeyCounts[i] = p[i + 3];
         }
 
-        if ((u16)(D_800EC410_game.stage - 0x18) < 6) {
+        if ((u16)(D_800EC410_game.stage - STAGE_SPECTER_LAND_A) < 6) {
             D_800EC410_game.stageCoins = 0;
 
-            for (i = 0x18; i < 0x1E; i++) {
+            for (i = STAGE_SPECTER_LAND_A; i <= STAGE_SPECTER_LAND_F; i++) {
                 D_800EC410_game.stageCoins += tbl[i].stageCoins;
             }
         } else {
@@ -678,11 +678,11 @@ s32 Stage_EnterRoom_80096794(s32 room) {
                     }
                 }
 
-                if (D_800EC410_game.stage == 0x1C) {
+                if (D_800EC410_game.stage == STAGE_SPECTER_LAND_E) {
                     for (j = 0; j < 8; j++) {
                         D_800DFEC0_stageMonkeyStates.b[0][j] = D_800DFFE0_timeAttackMonkeyStates.b[0][j];
                     }
-                } else if (D_800EC410_game.stage == 0x1B) {
+                } else if (D_800EC410_game.stage == STAGE_SPECTER_LAND_D) {
                     for (j = 0; j < 8; j++) {
                         D_800DFEC0_stageMonkeyStates.b[0][j] = D_800DFFE0_timeAttackMonkeyStates.b[1][j];
                         D_800DFEC0_stageMonkeyStates.b[1][j] = D_800DFFE0_timeAttackMonkeyStates.b[2][j];
@@ -712,7 +712,7 @@ s32 Stage_EnterRoom_80096794(s32 room) {
 
         if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
             D_800EC410_game.clearStatus = CLEAR_STATUS_COMPLETED;
-        } else if ((u16)(D_800EC410_game.stage - 0x18) < 6) {
+        } else if ((u16)(D_800EC410_game.stage - STAGE_SPECTER_LAND_A) < 6) {
             D_800EC410_game.clearStatus = D_800DFD48_specterLandStatus;
             D_800EC410_game.monkeysCaught = D_800DFD70_specterLandMonkeysCaught;
         } else {
@@ -721,7 +721,7 @@ s32 Stage_EnterRoom_80096794(s32 room) {
         }
 
         D_800E00D0_entryClearStatus = D_800EC410_game.clearStatus;
-    } else if (D_800EC410_game.stage == 0x21) {
+    } else if (D_800EC410_game.stage == STAGE_ATTRACT_DEMO) {
         D_800EC410_game.roomCount = 1;
         D_800EC410_game.stageMonkeys = D_800B396C_demoMonkeyCounts[D_800EC410_game.demoIdx];
         D_800EC410_game.monkeysToCatch = D_800B396C_demoMonkeyCounts[D_800EC410_game.demoIdx];
@@ -758,7 +758,7 @@ s32 Stage_StoreProgress_80096EEC(void) {
         }
     }
 
-    if (D_800EC410_game.stage >= 0x18 && D_800EC410_game.stage < 0x1E) {
+    if (D_800EC410_game.stage >= STAGE_SPECTER_LAND_A && D_800EC410_game.stage <= STAGE_SPECTER_LAND_F) {
         D_800DFD70_specterLandMonkeysCaught = D_800EC410_game.monkeysCaught;
     } else {
         D_800DFD58_stageMonkeysCaught[D_800EC410_game.stage] = D_800EC410_game.monkeysCaught;
@@ -794,11 +794,11 @@ s32 Room_StoreStateOnExit_8009708C(s32 next) {
 
     if (next == 0x45 && Stage_FirstRoom_8009772C(D_800EC410_game.stage) == D_800EC410_game.room && D_800EC410_game.transitionReq.b == TRANSITION_DOOR_LOADING) {
         if (Stage_IsTimed_80097758() != 0) {
-            if (D_800EC410_game.stage == 0x1C) {
+            if (D_800EC410_game.stage == STAGE_SPECTER_LAND_E) {
                 for (j = 0; j < 8; j++) {
                     D_800DFFE0_timeAttackMonkeyStates.room[0].states[j] = D_800DFEC0_stageMonkeyStates.room[0].states[j];
                 }
-            } else if (D_800EC410_game.stage == 0x1B) {
+            } else if (D_800EC410_game.stage == STAGE_SPECTER_LAND_D) {
                 for (j = 0; j < 8; j++) {
                     D_800DFFE0_timeAttackMonkeyStates.room[1].states[j] = D_800DFEC0_stageMonkeyStates.room[0].states[j];
                     D_800DFFE0_timeAttackMonkeyStates.room[2].states[j] = D_800DFEC0_stageMonkeyStates.room[1].states[j];
@@ -946,7 +946,7 @@ s16 Stage_EntryClearStatus_80097748(void) {
 // exited to results mode 0x19 and showed its clock). Callers include pause Retry,
 // the HUD clock, best-time saving and the results-mode choice in Game_InGame.
 s32 Stage_IsTimed_80097758(void) {
-    if ((D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) || (D_800EC410_game.stageKind == 3)) {
+    if ((D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) || (D_800EC410_game.stageKind == STAGE_KIND_DSPACE)) {
         return 1;
     }
 
@@ -956,7 +956,7 @@ s32 Stage_IsTimed_80097758(void) {
 s32 LevelSelect_EntryKind_80097798(s32 room, s32 padRepeat) {
     s16 level;
 
-    if ((Training_IsDone_800979C0(6) == 0) && (Save_StageStatus_80096660(0x18) > 0) && (Room_Kind_80010CA4(room) != 3)) {
+    if ((Training_IsDone_800979C0(6) == 0) && (Save_StageStatus_80096660(STAGE_SPECTER_LAND_A) > 0) && (Room_Kind_80010CA4(room) != STAGE_KIND_DSPACE)) {
         D_800EC410_game.room = 0xFFFF;
         D_800B397A_trainingReturnPadRepeat = padRepeat;
         D_800B397C_trainingReturnRoom = room;
@@ -1086,7 +1086,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
     }
 
     switch (g->stage) {
-    case 0x16:
+    case STAGE_TV_TOWER:
         if (Save_ProgressByte_8009648C(0) != 5) {
             return 0;
         }
@@ -1096,7 +1096,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
         }
 
         return 0;
-    case 0x11:
+    case STAGE_TRICK_CASTLE:
         if (Save_ProgressByte_8009648C(1) != 5) {
             return 0;
         }
@@ -1106,12 +1106,12 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
         }
 
         return 0;
-    case 0x18:
-    case 0x19:
-    case 0x1A:
-    case 0x1B:
-    case 0x1C:
-    case 0x1D:
+    case STAGE_SPECTER_LAND_A:
+    case STAGE_SPECTER_LAND_B:
+    case STAGE_SPECTER_LAND_C:
+    case STAGE_SPECTER_LAND_D:
+    case STAGE_SPECTER_LAND_E:
+    case STAGE_SPECTER_LAND_F:
         if (Save_ProgressByte_8009648C(3) != 5) {
             return 0;
         }
@@ -1144,26 +1144,26 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
 }
 
 s32 Stage_UpdateClearStatus_80097CDC(void) {
-    if (D_800EC410_game.gameMode != GAME_MODE_STAGE || D_800EC410_game.stageKind == 3) {
+    if (D_800EC410_game.gameMode != GAME_MODE_STAGE || D_800EC410_game.stageKind == STAGE_KIND_DSPACE) {
         return 0;
     }
 
     switch (D_800EC410_game.stage) {
-    case 0x11:
-    case 0x16:
-    case 0x18:
-    case 0x19:
-    case 0x1A:
-    case 0x1B:
-    case 0x1C:
-    case 0x1D:
+    case STAGE_TRICK_CASTLE:
+    case STAGE_TV_TOWER:
+    case STAGE_SPECTER_LAND_A:
+    case STAGE_SPECTER_LAND_B:
+    case STAGE_SPECTER_LAND_C:
+    case STAGE_SPECTER_LAND_D:
+    case STAGE_SPECTER_LAND_E:
+    case STAGE_SPECTER_LAND_F:
         if (D_800EC410_game.monkeysCaught >= D_800EC410_game.monkeysToCatch) {
             D_800EC410_game.clearStatus = CLEAR_STATUS_COMPLETED;
         } else {
             D_800EC410_game.clearStatus = CLEAR_STATUS_CLEARED;
         }
         break;
-    case 0x1E:
+    case STAGE_FINAL_GET:
         D_800EC410_game.clearStatus = CLEAR_STATUS_COMPLETED;
         break;
     default:
@@ -1196,10 +1196,10 @@ s32 Stage_GetInfo_80097DEC(u32 idx, StageInfo *out) {
     out->monkeysToCatch = e[idx].monkeysToCatch;
     out->clearStatus = Save_StageStatus_80096660(idx);
 
-    if (idx - 0x18 < 6) {
+    if (idx - STAGE_SPECTER_LAND_A < 6) {
         out->coinTotal = 0;
 
-        for (i = 0x18; i < 0x1E; i++) {
+        for (i = STAGE_SPECTER_LAND_A; i <= STAGE_SPECTER_LAND_F; i++) {
             out->coinTotal += ((LevelEntry *)0x80102400)[i].stageCoins;
         }
     } else {
@@ -1212,7 +1212,7 @@ s32 Stage_GetInfo_80097DEC(u32 idx, StageInfo *out) {
     } else {
         out->coins = 0;
 
-        if (idx - 0x18 < 6) {
+        if (idx - STAGE_SPECTER_LAND_A < 6) {
             out->monkeysCaught = D_800DFD70_specterLandMonkeysCaught;
         } else {
             out->monkeysCaught = D_800DFD58_stageMonkeysCaught[idx];
@@ -1239,15 +1239,15 @@ void *TimeAttack_RankTimes_80097F40(unsigned int index)
 StageMonkeyStates *Room_MonkeyStates_80097F68(s32 room, s32 *out) {
     s32 idx;
 
-    if (Room_Stage_80010CC0(room) == 0x20) {
+    if (Room_Stage_80010CC0(room) == STAGE_TRAINING) {
         return 0;
     }
 
-    if (Room_Stage_80010CC0(room) == 0x1F) {
+    if (Room_Stage_80010CC0(room) == STAGE_TIME_STATION) {
         return 0;
     }
 
-    if (Room_Stage_80010CC0(room) == 0x18) {
+    if (Room_Stage_80010CC0(room) == STAGE_SPECTER_LAND_A) {
         return 0;
     }
 
@@ -1289,11 +1289,11 @@ s32 Save_StageCoins_80098090(s32 level) {
 
     tbl = (LevelEntry *)0x80102400;
 
-    if ((level - 0x18) < 6U) {
-        start = Stage_FirstRoom_8009772C(0x18);
-        total = tbl[0x18].roomCount;
+    if ((level - STAGE_SPECTER_LAND_A) < 6U) {
+        start = Stage_FirstRoom_8009772C(STAGE_SPECTER_LAND_A);
+        total = tbl[STAGE_SPECTER_LAND_A].roomCount;
 
-        for (i = 0x19; i < 0x1E; i++) {
+        for (i = STAGE_SPECTER_LAND_B; i <= STAGE_SPECTER_LAND_F; i++) {
             total += tbl[i].roomCount;
         }
 

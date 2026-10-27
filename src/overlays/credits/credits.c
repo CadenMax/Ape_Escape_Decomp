@@ -825,7 +825,7 @@ void Credits_DrawMesh_801376EC(void) {
             *(u32 *)&poly->r2 = src[16].rgb;
             *(u32 *)&poly->r3 = next[16].rgb;
             setlen(poly, 8);
-            poly->code = 0x38;
+            poly->code = GPU_CODE_POLY_G4;
             *(u32 *)&poly->x0 = src->xy;
             *(u32 *)&poly->x1 = next->xy;
             *(u32 *)&poly->x2 = src[16].xy;

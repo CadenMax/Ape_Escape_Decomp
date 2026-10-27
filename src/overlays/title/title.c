@@ -263,7 +263,7 @@ s32 Title_Main_80136000(void) {
         ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         setlen(p, 5);
         p->tpage = 0xE1000229;
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->xy = 0xD40040;
         p->wh = 0x100100;
         p->uv = 0x8000;
@@ -272,7 +272,7 @@ s32 Title_Main_80136000(void) {
         p++;
         setlen(p, 5);
         p->tpage = 0xE10002A9;
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->xy = 0x180040;
         p->wh = 0x800100;
         p->uv = 0;
@@ -389,7 +389,7 @@ void Title_DrawBackground_8013654C(void) {
         s32 c;
         c = *(u8 *)&D_800EC410_game.frame;
         setlen(p, 5);
-        p->code = 0x65;
+        p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->clut = 0x3F58;
         p->mode = 0xE10002AC;
         *(s32 *)&p->x = t << 16;
@@ -558,7 +558,7 @@ s32 Title_Menu_80136D00(void) {
     ot = g->ot;
     setlen(p, 5);
     p->tpage = 0xE100023A;
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->y = D_8013786C_cursor * 24 + (m + 0x80);
     p->x = 0x7C;
     *(u32 *)&p->u = 0x7DEBA0A0;
@@ -572,7 +572,7 @@ s32 Title_Menu_80136D00(void) {
 
     p++;
     setlen(p, 5);
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->tpage = 0xE100022B;
     p->x = 0x90;
     p->w = 0x60;
@@ -588,7 +588,7 @@ s32 Title_Menu_80136D00(void) {
 
     p++;
     setlen(p, 5);
-    p->code = 0x65;
+    p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     *(u16 *)&p->u = 0xA0;
     p->tpage = 0xE100022B;
     p->x = 0x90;
@@ -798,7 +798,7 @@ s32 Title_DrawFade_801375DC(void) {
     s32 c = D_8013783A_fadeLevel * 255 / 30;
 
     setlen(prim, 3);
-    ((TILE *)prim)->code = 0x62;
+    ((TILE *)prim)->code = (GPU_CODE_TILE | GPU_CODE_SEMI_TRANS);
     ((TILE *)prim)->w = 0x180;
     ((TILE *)prim)->x0 = 0;
     ((TILE *)prim)->y0 = 0;
