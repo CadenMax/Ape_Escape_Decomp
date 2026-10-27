@@ -2,6 +2,7 @@
 #include "ski.h"
 #include "minigame_pad.h"
 #include "pad.h"
+#include "libpad.h"
 
 extern u16 D_8014040C_options;
 extern s16 D_80140438_frameCount;
@@ -26,11 +27,11 @@ void Ski_UpdatePads_8011F930(void) {
         r = PadGetState(k);
         if (r < 2) {
             D_801404F8_padState[i] = 0;
-        } else if (r == 2) {
+        } else if (r == PadStateFindCTP1) {
             D_8014040C_options |= 0x200 << (i * 2);
             PadSetAct(k, &D_80179C28_padAct[i].unk1, 3);
             D_801404F8_padState[i] = 2;
-        } else if (r == 6) {
+        } else if (r == PadStateStable) {
             D_8014040C_options |= 0x100 << (i * 2);
 
             switch (D_801404F8_padState[i]) {

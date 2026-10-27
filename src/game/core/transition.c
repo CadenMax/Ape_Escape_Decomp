@@ -54,7 +54,7 @@ s32 Transition_Update_80079B70(void) {
         break;
     case 1:
         m = D_800EC410_game.transitionReq.b;
-        if (m != 1 && m != 13 && m != 2) {
+        if (m != TRANSITION_STAGE_ENTER && m != 13 && m != TRANSITION_DOOR_ENTERED) {
             D_800EC410_game.transitionKind = 0;
             break;
         }
@@ -69,21 +69,21 @@ s32 Transition_Update_80079B70(void) {
         D_800EC410_game.transitionKind = 0;
 
         switch (D_800EC410_game.transitionReq.b) {
-        case 1:
+        case TRANSITION_STAGE_ENTER:
             if (Stage_IsTimed_80097758() == 0 && D_800EC410_game.stage != 33) {
-                Game_Transition_8005D130(0x18, D_800EC410_game.room, D_800EC410_game.entrance);
+                Game_Transition_8005D130(TRANSITION_ARRIVAL, D_800EC410_game.room, D_800EC410_game.entrance);
             } else {
-                Game_Transition_8005D130(0x19, D_800EC410_game.room, D_800EC410_game.entrance);
+                Game_Transition_8005D130(TRANSITION_STAGE_START, D_800EC410_game.room, D_800EC410_game.entrance);
             }
             break;
         case 13:
-            Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
+            Game_Transition_8005D130(TRANSITION_PLAYING, D_800EC410_game.room, D_800EC410_game.entrance);
             Hud_ShowLivesPanel_800956E0(0, 0);
             Hud_ShowMonkeyPanel_80095324(0);
             Hud_ShowCookies_8005E45C(0);
             return 0;
         default:
-            Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
+            Game_Transition_8005D130(TRANSITION_PLAYING, D_800EC410_game.room, D_800EC410_game.entrance);
             break;
         }
         break;
@@ -96,7 +96,7 @@ s32 Transition_Update_80079B70(void) {
 
         D_800EC410_game.transitionTimer = 0;
         D_800EC410_game.transitionKind = 0;
-        Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
+        Game_Transition_8005D130(TRANSITION_PLAYING, D_800EC410_game.room, D_800EC410_game.entrance);
         break;
     case 2:
         Transition_DrawFade_80079ED8();

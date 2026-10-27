@@ -37,7 +37,7 @@ s32 Mechanism_ProgressCutsceneInit_8013D000(Mechanism *self) {
     self->state = self->unk8;
     self->unk6 = 0;
 
-    if (D_800EC410_game.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
         return 0;
     }
 
@@ -62,7 +62,7 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
     s32 f;
     RoomObj *obj;
 
-    if (D_800EC410_game.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
         return 0;
     }
 
@@ -77,7 +77,7 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
             return 0;
         }
 
-        if (D_800EC410_game.transitionReq.b != 3) {
+        if (D_800EC410_game.transitionReq.b != TRANSITION_PLAYING) {
             return 0;
         }
 
@@ -121,7 +121,7 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
 }
 
 s32 Mechanism_ZoneTypeByProgressInit_8013D2A0(Mechanism *self) {
-    if (D_800EC410_game.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
         return 0;
     }
 

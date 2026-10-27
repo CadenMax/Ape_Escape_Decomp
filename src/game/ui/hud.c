@@ -238,7 +238,7 @@ void Hud_Draw_8005E120(void) {
     k = D_800EC410_game.transitionReq.b;
     env = D_800EC410_game.roomHeader;
 
-    if (k == 0xB || k == 7 || k == 9) {
+    if (k == TRANSITION_RESPAWN || k == TRANSITION_LEVEL_SELECT || k == TRANSITION_GAME_OVER) {
         return;
     }
 
@@ -295,29 +295,29 @@ void Hud_Draw_8005E120(void) {
             }
         }
 
-        if (D_800F4E70_hudPanels.flags & 0x10) {
+        if (D_800F4E70_hudPanels.flags & HUD_COOKIES) {
             Hud_DrawCookies_8005E4D8();
         }
 
-        if (D_800F4E70_hudPanels.flags & 0x20) {
+        if (D_800F4E70_hudPanels.flags & HUD_GADGETS) {
             Hud_DrawGadgets_800816F8();
         }
         break;
     }
 
-    if (D_800F4E70_hudPanels.flags & 8) {
+    if (D_800F4E70_hudPanels.flags & HUD_LIVES) {
         Hud_DrawLivesPanel_80095770();
     }
 
-    if ((D_800F4E70_hudPanels.flags & 2) && D_800E69C8_camRadarView != 1) {
+    if ((D_800F4E70_hudPanels.flags & HUD_HINTS) && D_800E69C8_camRadarView != 1) {
         Hud_DrawButtonHints_80046BE4();
     }
 
-    if (D_800F4E70_hudPanels.flags & 4) {
+    if (D_800F4E70_hudPanels.flags & HUD_MONKEYS) {
         Hud_DrawMonkeyPanel_8009537C();
     }
 
-    if (D_800F4E70_hudPanels.flags & 1) {
+    if (D_800F4E70_hudPanels.flags & HUD_CHIPS) {
         Hud_DrawChipCounter_80095A04();
     }
 
@@ -338,7 +338,7 @@ void Hud_ShowCookies_8005E45C(s32 mode) {
         D_800F4E70_hudPanels.unk1C = 0;
         break;
     case 1:
-        if (D_800F4E70_hudPanels.flags & 0x10) {
+        if (D_800F4E70_hudPanels.flags & HUD_COOKIES) {
             if (D_800F4E70_hudPanels.unk1C >= 0x15) {
                 D_800F4E70_hudPanels.unk1C = 0x14;
             }
@@ -348,7 +348,7 @@ void Hud_ShowCookies_8005E45C(s32 mode) {
         break;
     }
 
-    D_800F4E70_hudPanels.flags |= 0x10;
+    D_800F4E70_hudPanels.flags |= HUD_COOKIES;
 }
 
 // The cookie (health) display: one 32x32 cookie per point of the halfword
@@ -727,7 +727,7 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
     p.sprt = D_800EC410_game.prim;
     ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;
 
-    if (D_800EC410_game.clearStatus == 1) {
+    if (D_800EC410_game.clearStatus == CLEAR_STATUS_CLEARED) {
         return;
     }
 
@@ -735,11 +735,11 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
         return;
     }
 
-    if (D_800EC410_game.clearStatus == 2 && D_800EC410_game.stage == 0x1E) {
+    if (D_800EC410_game.clearStatus == CLEAR_STATUS_COMPLETED && D_800EC410_game.stage == 0x1E) {
         return;
     }
 
-    if ((D_800EC410_game.stage == 0x11 || (u16)(D_800EC410_game.stage - 0x16) < 9) && D_800EC410_game.clearStatus != 2) {
+    if ((D_800EC410_game.stage == 0x11 || (u16)(D_800EC410_game.stage - 0x16) < 9) && D_800EC410_game.clearStatus != CLEAR_STATUS_COMPLETED) {
         setlen(p.sprt, 4);
         p.sprt->code = 0x65;
         p.sprt->x0 = x;

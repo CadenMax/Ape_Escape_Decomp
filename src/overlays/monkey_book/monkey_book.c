@@ -538,7 +538,7 @@ s32 MonkeyBook_Main_80136AB8(void) {
     D_800EC410_game.monkeyBookStageIdx = D_801391BA_stageIdx;
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);
-    D_800EC410_game.gameMode = 0x15;
+    D_800EC410_game.gameMode = GAME_MODE_CARD_MENU;
     return 0;
 }
 
@@ -811,12 +811,12 @@ s32 MonkeyBook_ListPage_801374DC(void) {
     }
 
     pad = D_800E53E0_pad.changed & D_800E53E0_pad.held;
-    if (pad & 0x800) {
+    if (pad & PAD_START) {
         Sound_PlaySE_800878D0(1);
         return -1;
     }
 
-    if (pad & 0x20) {
+    if (pad & PAD_CIRCLE) {
         if (D_80139368_monkeyList[D_801391B0_cursor].active == 1) {
             Sound_PlaySE_800878D0(3);
             MonkeyBook_LoadMonkeyData_80137308(D_801391B0_cursor);
@@ -827,7 +827,7 @@ s32 MonkeyBook_ListPage_801374DC(void) {
         return 0;
     }
 
-    if (D_800E53E0_pad.repeat == 4) {
+    if (D_800E53E0_pad.repeat == PAD_L1) {
         if (--D_801391BA_stageIdx < 0) {
             D_801391BA_stageIdx = 0;
         } else {
@@ -836,32 +836,32 @@ s32 MonkeyBook_ListPage_801374DC(void) {
         }
     }
 
-    if (D_800E5548_padRepeat == 8 && D_801391BE_stageSlide == 0 && D_80139200_stageOrder[D_801391BA_stageIdx + 1] <= D_801391BC_furthestStage) {
+    if (D_800E5548_padRepeat == PAD_R1 && D_801391BE_stageSlide == 0 && D_80139200_stageOrder[D_801391BA_stageIdx + 1] <= D_801391BC_furthestStage) {
         D_801391BA_stageIdx++;
         Sound_PlaySE_800878D0(0xB);
         D_801391BE_stageSlide = 0x1E;
     }
 
-    if (D_800E5548_padRepeat == 0x8000) {
+    if (D_800E5548_padRepeat == PAD_LEFT) {
         if (--D_801391B0_cursor < 0) {
             D_801391B0_cursor = 0;
         } else {
             Sound_PlaySE_800878D0(0);
         }
-    } else if (D_800E5548_padRepeat == 0x1000) {
+    } else if (D_800E5548_padRepeat == PAD_UP) {
         D_801391B0_cursor -= 8;
         if (D_801391B0_cursor < 0) {
             D_801391B0_cursor += 8;
         } else {
             Sound_PlaySE_800878D0(0);
         }
-    } else if (D_800E5548_padRepeat == 0x2000) {
+    } else if (D_800E5548_padRepeat == PAD_RIGHT) {
         if (++D_801391B0_cursor >= D_801391B4_monkeyCount) {
             D_801391B0_cursor = D_801391B4_monkeyCount - 1;
         } else {
             Sound_PlaySE_800878D0(0);
         }
-    } else if (D_800E5548_padRepeat == 0x4000) {
+    } else if (D_800E5548_padRepeat == PAD_DOWN) {
         D_801391B0_cursor += 8;
         if (D_801391B0_cursor >= D_801391B4_monkeyCount) {
             D_801391B0_cursor -= 8;
@@ -894,7 +894,7 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
     }
 
     pad = D_800E53E0_pad.changed & D_800E53E0_pad.held;
-    if (pad & 0x2000) {
+    if (pad & PAD_RIGHT) {
         i = D_801391B0_cursor + 1;
         D_801391B2_nextMonkey = D_801391B4_monkeyCount;
 
@@ -923,7 +923,7 @@ s32 MonkeyBook_DetailPage_801378C4(void) {
 
         Sound_PlaySE_800878D0(0);
         MonkeyBook_LoadMonkeyData_80137308(D_801391B2_nextMonkey);
-    } else if (pad & 0x8000) {
+    } else if (pad & PAD_LEFT) {
         D_801391B2_nextMonkey = -1;
 
         for (i = D_801391B0_cursor - 1; i >= 0; i--) {

@@ -148,7 +148,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
             e->posZ = D_800F4410_gameHi.cameraEye.vz;
             e->posY = D_800F4410_gameHi.cameraEye.vy;
 
-            if (kind == 5) {
+            if (kind == SHOT_CANNON) {
                 e->posY = D_800F4410_gameHi.cameraEye.vy + 0x20;
             }
         }
@@ -160,7 +160,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
         Projectile_Set_80084C18((struct Projectile *)o, (SVECTOR *)&e->posX, (s16 *)&v, 0);
 
         switch (kind) {
-        case 4:
+        case SHOT_MACHINE_GUN:
             Sound_PlaySE_800878D0(0x76);
 
             if (D_800E6990_cameraCtl.slingshotAim != 1) {
@@ -170,32 +170,32 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
             o->unk2A = 0xD04;
             o->collFlags = 0x201;
             Projectile_SetHitEffect_80084D48((struct Projectile *)o, 0x111, 0x5F, 0x22);
-            Pad_Vibrate_8001418C(1, 0x6E, 4);
+            Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x6E, 4);
             break;
         default:
-        case 1:
+        case SHOT_NORMAL:
             o->unk2A = 0xD02;
             o->collFlags = 0x201;
             Projectile_SetHitEffect_80084D48((struct Projectile *)o, 0x111, 0x5F, 0x22);
-            Pad_Vibrate_8001418C(1, 0x6E, 4);
+            Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x6E, 4);
             break;
-        case 5:
+        case SHOT_CANNON:
             o->unk2A = 0x836;
             o->collFlags = 0x203;
             Sound_PlaySE_800878D0(0x77);
             Camera_Shake_80048A20(0);
-            Pad_Vibrate_8001418C(1, 0xF0, 5);
+            Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xF0, 5);
             Projectile_SetHitEffect_80084D48((struct Projectile *)o, 4, 0x79, 0x79);
             Projectile_SetLife_80084C88((char *)o, 0x1E);
             o->velY -= 0x20;
             break;
-        case 2:
+        case SHOT_FLASH:
             o->unk2A = 0xE36;
             o->collFlags = 0x203;
             Projectile_SetHitEffect_80084D48((struct Projectile *)o, 4, 0x79, 0x79);
-            Pad_Vibrate_8001418C(1, 0x6E, 4);
+            Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x6E, 4);
             break;
-        case 3:
+        case SHOT_GUIDED:
             o->unk2A = 0xF24;
             o->collFlags = 0x202;
             Projectile_SetHitEffect_80084D48((struct Projectile *)o, 0x112, 0x4F, 0x4F);
@@ -205,7 +205,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
                 Projectile_SetLife_80084C88((char *)o, 0x5A);
             }
 
-            Pad_Vibrate_8001418C(1, 0x6E, 4);
+            Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x6E, 4);
             break;
         case 6:
             o->unk2A = 0xE36;
@@ -287,9 +287,9 @@ void PlayerShots_Update_800857CC(void) {
                 v.vy = 0;
                 v.vz = D_800EC2A0_player.posZ - e->posZ;
                 k = D_800EC410_game.room;
-                if (k == 0x42) {
+                if (k == ROOM_BUILDA4) {
                     func_8014263C(&e->posX, &v);
-                } else if (k == 0x38) {
+                } else if (k == ROOM_PLANTB1) {
                     func_8014022C(&e->posX, &v);
                 }
                 break;

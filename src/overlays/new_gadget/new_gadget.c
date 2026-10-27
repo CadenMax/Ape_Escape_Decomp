@@ -260,46 +260,46 @@ s32 NewGadget_Main_80136208(void) {
     D_80138D28_gadgetId = 0;
 
     switch (D_800EC410_game.room) {
-    case 2:
-        D_800EC410_game.room = 0x62;
+    case ROOM_DINOWA1:
+        D_800EC410_game.room = ROOM_TUTO7;
         D_80138CE0_scriptCtl.u.newGadget.gadgetId = 8;
         D_80138CE0_scriptCtl.xaTrack = 0x18;
         break;
-    case 6:
-        D_800EC410_game.room = 0x5C;
+    case ROOM_JUNGLE1:
+        D_800EC410_game.room = ROOM_TUTO1;
         D_80138CE0_scriptCtl.u.newGadget.gadgetId = 2;
         D_80138A04_gadgetFile = 0x30;
         D_80138CE0_scriptCtl.xaTrack = 0x19;
         break;
-    case 15:
-        D_800EC410_game.room = 0x5D;
+    case ROOM_RUINSB1:
+        D_800EC410_game.room = ROOM_TUTO2;
         D_80138CE0_scriptCtl.u.newGadget.gadgetId = 3;
         D_800F51E0_gadgets.slingAmmoFlash = 7;
         D_800F51E0_gadgets.slingAmmoGuided = 3;
         D_80138A04_gadgetFile = 0x31;
         D_80138CE0_scriptCtl.xaTrack = 0x1A;
         break;
-    case 20:
-        D_800EC410_game.room = 0x5E;
+    case ROOM_KAIGAN1:
+        D_800EC410_game.room = ROOM_TUTO3;
         D_80138CE0_scriptCtl.u.newGadget.gadgetId = 4;
         D_80138A04_gadgetFile = 0x32;
         D_80138CE0_scriptCtl.xaTrack = 0x1B;
         break;
-    case 30:
-        D_800EC410_game.room = 0x60;
+    case ROOM_SNOWYB1:
+        D_800EC410_game.room = ROOM_TUTO5;
         D_80138CE0_scriptCtl.u.newGadget.gadgetId = 6;
         D_80138A04_gadgetFile = 0x33;
         D_80138CE0_scriptCtl.xaTrack = 0x1C;
         break;
-    case 53:
-        D_800EC410_game.room = 0x61;
+    case ROOM_MACHIA1:
+        D_800EC410_game.room = ROOM_TUTO6;
         D_80138CE0_scriptCtl.u.newGadget.gadgetId = 7;
         D_801389F4_loadList.file1 = 0x24;
         D_801389F4_loadList.file2 = 0x34;
         D_80138CE0_scriptCtl.xaTrack = 0x1D;
         break;
     default:
-        D_800EC410_game.room = 0x5F;
+        D_800EC410_game.room = ROOM_TUTO4;
         D_80138CE0_scriptCtl.u.newGadget.gadgetId = 5;
         D_80138A04_gadgetFile = 0x35;
         D_80138CE0_scriptCtl.xaTrack = 0x1E;
@@ -326,7 +326,7 @@ s32 NewGadget_Main_80136208(void) {
     D_800EC410_game.db[0].draw.g0 = 0; // DRAWENV g0
     D_800EC410_game.db[1].draw.b0 = 8; // DRAWENV b0
     D_800EC410_game.db[0].draw.b0 = 8; // DRAWENV b0
-    D_800EC410_game.gameMode = 0x11;
+    D_800EC410_game.gameMode = GAME_MODE_TRAINING;
 
     do {
         Pad_Update_80013254(0);
@@ -581,7 +581,7 @@ s32 NewGadget_Update_80136954(void) {
         NewGadget_UpdateModels_80137DEC(D_80138D40_models);
         NewGadget_DrawScanlines_8013848C();
 
-        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_80138CE0_scriptCtl.pc == 0x3FC0) {
+        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) || (s16)*D_80138CE0_scriptCtl.pc == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_801389F0_state = 3;
             D_80138CE0_scriptCtl.wipePhase = 0;

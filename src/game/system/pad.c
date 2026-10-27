@@ -71,10 +71,10 @@ s32 Pad_Setup_80012CA0(s32 mode) {
 
     p = &D_800E53E0_pad;
     if (!(p->flags & 1)) {
-        if (PadInfoMode(0, 1, 0) != 7) {
-            n = PadInfoMode(0, 4, -1);
+        if (PadInfoMode(0, InfoModeCurID, 0) != 7) {
+            n = PadInfoMode(0, InfoModeIdTable, -1);
             for (i = 0; i < n; i++) {
-                if (PadInfoMode(0, 4, i) == 7) {
+                if (PadInfoMode(0, InfoModeIdTable, i) == 7) {
                     while (!PadSetMainMode(0, i, 3)) {
                         if (Pad_WaitStable_80012FA4() == -1) {
                             return -1;
@@ -89,7 +89,7 @@ s32 Pad_Setup_80012CA0(s32 mode) {
 
             return -1;
         }
-        while (!PadSetMainMode(0, PadInfoMode(0, 3, 0), 3)) {
+        while (!PadSetMainMode(0, PadInfoMode(0, InfoModeCurExOffs, 0), 3)) {
             if (Pad_WaitStable_80012FA4() == -1) {
                 return -1;
             }
@@ -105,9 +105,9 @@ next:
     if (D_800E53E0_pad.actAligned == 0) {
         n = PadInfoAct(0, -1, 0);
         for (i = 0; i < n; i++) {
-            t = PadInfoAct(0, i, 1);
+            t = PadInfoAct(0, i, InfoActFunc);
             if (t == 1) {
-                switch (PadInfoAct(0, i, 2)) {
+                switch (PadInfoAct(0, i, InfoActSub)) {
                 case 2:
                     D_800E53E0_pad.actAlign[0] = i;
                     break;
@@ -140,12 +140,12 @@ s32 Pad_WaitStable_80012FA4(void) {
     s32 v;
 
     v = PadGetState(0);
-    while (v != 6) {
-        if (v == 0) {
+    while (v != PadStateStable) {
+        if (v == PadStateDiscon) {
             return -1;
         }
 
-        if (v == 2) {
+        if (v == PadStateFindCTP1) {
             return -1;
         }
 
@@ -216,17 +216,17 @@ s32 Demo_NextInput_80013120(void) {
     p = &D_800E53E0_pad.samples[idx].w;
     n = D_800A8B34_demoInputIdx;
     pad = &D_800E5390_padBufs[0];
-    if (pad->status != 0xFF && (~((pad->btn[0] << 8) | pad->btn[1]) & 0x9F0)) {
+    if (pad->status != 0xFF && (~((pad->btn[0] << 8) | pad->btn[1]) & (PAD_FACE | PAD_SELECT | PAD_START))) {
         D_800A8B38_demoPlaying = 0;
         D_800A8B34_demoInputIdx = 0;
-        return 0x22;
+        return TRANSITION_DEMO_ABORT;
     }
 
     if (D_800A8B30_demoInput[n].buttons == 0) {
 end:
         D_800A8B38_demoPlaying = 0;
         D_800A8B34_demoInputIdx = 0;
-        return 0x20;
+        return TRANSITION_DEMO_END;
     }
 
     *p = D_800A8B30_demoInput[n].stick;
@@ -307,24 +307,24 @@ void Pad_Update_80013254(s32 mode) {
     s32 nv;
 
     switch (PadGetState(0)) {
-    case 0:
+    case PadStateDiscon:
         Pad_Setup_80012CA0(0);
         break;
-    case 1:
+    case PadStateFindPad:
         if (!(D_800E5554_padFlags & 1)) {
             Pad_Setup_80012CA0(0);
         }
         break;
-    case 2:
+    case PadStateFindCTP1:
         if (D_800E5390_padBufs[0].id != 0x73) {
             D_800E5390_padBufs[0].status = 0xFF;
             D_800E5390_padBufs[0].id = 0;
         }
         break;
-    case 6:
+    case PadStateStable:
         if (D_800E5554_padFlags != 3) {
             Pad_Setup_80012CA0(1);
-        } else if (PadInfoMode(0, 1, 0) != 7) {
+        } else if (PadInfoMode(0, InfoModeCurID, 0) != 7) {
             Pad_Setup_80012CA0(0);
         }
         break;
@@ -360,7 +360,7 @@ void Pad_Update_80013254(s32 mode) {
 
     if ((t = D_800E53E0_pad.held & D_800E53E0_pad.changed) == 0) {
         if (D_800E53E0_pad.repeatTimer > 16) {
-            D_800E53E0_pad.repeat = D_800E53E0_pad.held & 0xF000;
+            D_800E53E0_pad.repeat = D_800E53E0_pad.held & PAD_DPAD;
             D_800E53E0_pad.repeatTimer -= 4;
         } else {
             D_800E53E0_pad.repeatTimer++;
@@ -373,7 +373,7 @@ void Pad_Update_80013254(s32 mode) {
 
     if ((pressed2 = D_800E53E0_pad.held2 & D_800E53E0_pad.changed2) == 0) {
         if (D_800E53E0_pad.repeatTimer2 > 16) {
-            D_800E53E0_pad.repeat2 = D_800E53E0_pad.held2 & 0xF000;
+            D_800E53E0_pad.repeat2 = D_800E53E0_pad.held2 & PAD_DPAD;
             D_800E53E0_pad.repeatTimer2 -= 4;
         } else {
             D_800E53E0_pad.repeatTimer2++;
@@ -661,11 +661,11 @@ void Pad_Update_80013254(s32 mode) {
     D_800E53E0_pad.leftTravel = fb;
 
     if (D_800E53E0_pad.motorTime[0] == 0 || --D_800E53E0_pad.motorTime[0] == 0) {
-        Pad_StopVibrate_8001422C(0);
+        Pad_StopVibrate_8001422C(PAD_MOTOR_ON_OFF);
     }
 
     if (D_800E53E0_pad.motorTime[1] == 0 || --D_800E53E0_pad.motorTime[1] == 0) {
-        Pad_StopVibrate_8001422C(1);
+        Pad_StopVibrate_8001422C(PAD_MOTOR_LEVEL);
     }
 
     qw = &D_800E53E0_pad.stick.w;
@@ -680,20 +680,20 @@ s32 Pad_StickToDpad_800140D8(s32 buttons) {
     p = (s8 *) &D_800E53E0_pad + (D_800E53E0_pad.head * 4);
     stickX = p[2];
     if (stickX >= 0x61) {
-        buttons |= 0x2000;
+        buttons |= PAD_RIGHT;
     }
 
     if (stickX < -0x60) {
-        buttons |= 0x8000;
+        buttons |= PAD_LEFT;
     }
 
     stickY = p[3];
     if (stickY >= 0x61) {
-        buttons |= 0x1000;
+        buttons |= PAD_UP;
     }
 
     if (stickY < -0x60) {
-        buttons |= 0x4000;
+        buttons |= PAD_DOWN;
     }
 
     return buttons;
@@ -733,13 +733,13 @@ int Math_Quadrant_80014160(int x, int y)
 // every caller gives motor 0 power 1 (on/off), motor 1 a variable power.
 void Pad_Vibrate_8001418C(s32 motor, s32 power, s32 frames) {
     if (D_800EC410_game.vibration != 0) {
-        if (PadGetState(0) == 6) {
+        if (PadGetState(0) == PadStateStable) {
             switch (motor) {
-            case 0:
+            case PAD_MOTOR_ON_OFF:
                 D_800E53E0_pad.motor[0] = power;
                 D_800E53E0_pad.motorTime[0] = frames;
                 break;
-            case 1:
+            case PAD_MOTOR_LEVEL:
                 D_800E53E0_pad.motor[1] = power;
                 D_800E53E0_pad.motorTime[1] = frames;
                 break;
@@ -750,10 +750,10 @@ void Pad_Vibrate_8001418C(s32 motor, s32 power, s32 frames) {
 
 void Pad_StopVibrate_8001422C(s32 motor) {
     switch (motor) {
-    case 0:
+    case PAD_MOTOR_ON_OFF:
         D_800E5528_padMotor0 = 0;
         break;
-    case 1:
+    case PAD_MOTOR_LEVEL:
         D_800E5529_padMotor1 = 0;
         break;
     }

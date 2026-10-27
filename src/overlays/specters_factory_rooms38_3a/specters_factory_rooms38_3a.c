@@ -252,7 +252,7 @@ void SpecterFactory_TankCamFollow_8013D148(CameraActor *a) {
     a->dist = (a->dist * 3 + 0x400) / 4;
     Camera_ReadDpad_8004925C(a);
 
-    if (!(D_800E5538_padHeld & 0xA000)) {
+    if (!(D_800E5538_padHeld & (PAD_RIGHT | PAD_LEFT))) {
         a->yawDiff = (a->yawDiff * 3) / 4;
     }
 
@@ -1575,24 +1575,24 @@ s32 Mechanism_CountEventUpdate_80140590(Mechanism *e)
     case 0:
         counter = &D_800EC410_game.mechanisms[e->unk8];
         if (counter->unk16 > e->unkA) {
-            if (D_800EC410_game.playerMode == 8) {
+            if (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
                 e->state = 1;
             }
         }
         break;
     case 1:
-        if (D_800EC410_game.playerMode == 0) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             Mechanism_Trigger_8008FD10(e->unkE, e);
             Mechanism_Trigger_8008FD10(e->unk10, e);
             e->state = 2;
 
-            if (D_800EC410_game.gameMode != 0x13) {
+            if (D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
                 cam = e->unkC;
                 if (cam > 0) {
                     EventCam_Start_8004D3BC(cam - 1);
                 }
 
-                D_800EC410_game.freezeFlags = 7;
+                D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             }
         }
         break;
@@ -1694,7 +1694,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
         m.m[2][1] = 0;
         m.m[2][2] = rcos(ang);
 
-        if (D_800EC410_game.inputLock != 0xB) {
+        if (D_800EC410_game.inputLock != INPUT_LOCKED) {
             ApplyMatrixSV(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
         }
 
@@ -1704,7 +1704,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
         v.vz = -(D_800E53E0_pad.stick.b[3] + D_800E53E0_pad.stick.b[1]) / 2;
         ApplyMatrixSV(&m, &v, &v);
 
-        if (D_800EC410_game.inputLock != 0xB) {
+        if (D_800EC410_game.inputLock != INPUT_LOCKED) {
             D_800EC2A0_player.accelX += v.vx << 10;
             D_800EC2A0_player.accelZ += v.vz << 10;
         }
@@ -1765,9 +1765,9 @@ void SpecterFactory_TankRidden_8014085C(void) {
         }
     }
 
-    if (D_800EC410_game.inputLock != 0xB) {
+    if (D_800EC410_game.inputLock != INPUT_LOCKED) {
         if (D_800E6990_cameraCtl.slingshotAim != 1) {
-            if ((D_800E5538_padHeld & 0x400) && tank->u.tank.cannonReload >= 0x1F) {
+            if ((D_800E5538_padHeld & PAD_R3) && tank->u.tank.cannonReload >= 0x1F) {
                 SetRotMatrix(&D_800F47F0_poseMats);
                 SetTransMatrix(&D_800F47F0_poseMats);
                 RotTransSV(D_80141718_shellMuzzle, &v, gteFlag);
@@ -1778,7 +1778,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
                 tank->u.tank.cannonReload++;
             }
 
-            if ((D_800E5538_padHeld & 0x200) && tank->u.tank.machineGunReload >= 6) {
+            if ((D_800E5538_padHeld & PAD_L3) && tank->u.tank.machineGunReload >= 6) {
                 SetRotMatrix(&D_800F47F0_poseMats);
                 SetTransMatrix(&D_800F47F0_poseMats);
                 RotTransSV(D_80141720_gunMuzzle, &v, gteFlag);
@@ -1794,14 +1794,14 @@ void SpecterFactory_TankRidden_8014085C(void) {
             d.vz = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
             VectorNormalSS(&d, &d);
 
-            if ((D_800E5538_padHeld & 0x400) && tank->u.tank.cannonReload >= 0x1F) {
+            if ((D_800E5538_padHeld & PAD_R3) && tank->u.tank.cannonReload >= 0x1F) {
                 PlayerShot_Fire_80085700(&tank->rootTrans[0], &d, 5);
                 tank->u.tank.cannonReload = 0;
             } else {
                 tank->u.tank.cannonReload++;
             }
 
-            if ((D_800E5538_padHeld & 0x200) && tank->u.tank.machineGunReload >= 6) {
+            if ((D_800E5538_padHeld & PAD_L3) && tank->u.tank.machineGunReload >= 6) {
                 PlayerShot_Fire_80085700(&tank->rootTrans[0], &d, 4);
                 tank->u.tank.machineGunReload = 0;
             } else {
@@ -1823,18 +1823,18 @@ void SpecterFactory_TankRidden_8014085C(void) {
     }
 
     if (tank->hp <= 0) {
-        Player_SetMode_8007B3D4(0);
-    } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410_game.inputLock != 0xB) {
+        Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
+    } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410_game.inputLock != INPUT_LOCKED) {
         pressed = D_800E53E0_pad.held & D_800E53E0_pad.changed;
-        if (pressed & 0xA) {
-            Player_SetMode_8007B3D4(0);
+        if (pressed & (PAD_R2 | PAD_R1)) {
+            Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
             Camera_ClearFollowTimers_8004B85C();
-        } else if (pressed & 1) {
+        } else if (pressed & PAD_L2) {
             Camera_StartSlingshotAim_8004B4D8();
             Camera_EndRadarView_80048768();
         }
     } else {
-        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 1) {
+        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_L2) {
             Camera_EndSlingshotAim_8004B530();
         }
     }

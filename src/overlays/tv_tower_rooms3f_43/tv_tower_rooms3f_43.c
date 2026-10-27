@@ -308,20 +308,20 @@ s32 Mechanism_CountEventUpdate_8013D08C(Mechanism *g) {
     switch (g->state) {
     case 0:
         p = (Mechanism *)((char *)D_800EC410_game.mechanisms + g->unk8 * 0x18);
-        if (p->unk16 > g->unkA && D_800EC410_game.playerMode == 8) {
+        if (p->unk16 > g->unkA && D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
             g->state = 1;
         }
         break;
     case 1:
-        if (D_800EC410_game.playerMode == 0) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             Mechanism_Trigger_8008FD10(g->unkE, g);
             Mechanism_Trigger_8008FD10(g->unk10, g);
             g->state = 2;
 
-            if (D_800EC410_game.gameMode != 0x13) {
+            if (D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
                 if (g->unkC > 0) {
                     EventCam_Start_8004D3BC(g->unkC - 1);
-                    D_800EC410_game.freezeFlags = 7;
+                    D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
                 }
             }
         }
@@ -691,7 +691,7 @@ s32 Mechanism_TriggerCamSEUpdate_8013DC5C(Mechanism *g) {
         if (state == 1) {
             g->unk12 = Sound_PlayLooped_800879B8(0, 0xB9);
             EventCam_Start_8004D3BC(g->unkC - 1);
-            D_800EC410_game.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             D_800EC2F8_playerFloorObj = -1;
             g->state = state;
             g->unk6 = 0;
@@ -768,13 +768,13 @@ s32 Mechanism_CamZonesPersistentUpdate_8013DEB4(Mechanism *p) {
     case 0:
         e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + p->unk8 * 0x18);
         if (e->unk16 >= p->unkA) {
-            if (D_800EC410_game.playerMode == 8) {
+            if (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
                 p->state = 1;
             }
         }
         break;
     case 1:
-        if (D_800EC410_game.playerMode == 0) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             p->state = 2;
             Camera_SetAllZonesPersistent_8004BD2C();
         }
@@ -828,7 +828,7 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Mechanism *g) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             EventCam_Start_8004D3BC(2);
             g->unk6 = 0;
-            D_800EC410_game.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             g->unk16 = Sound_PlayLooped_800879B8(0, 0xB1);
         }
         break;
@@ -1071,7 +1071,7 @@ s32 Mechanism_RideSinkUpdate_8013E774(Mechanism *g) {
     Mechanism *e;
     RoomObj *obj;
 
-    if (D_800EC410_game.playerMode == 8) {
+    if (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
         return 0;
     }
 
@@ -1328,20 +1328,20 @@ s32 Mechanism_TriggerOnCountUpdate_8013EE2C(Mechanism *g) {
 
                 e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + g->unk8 * sizeof(Mechanism));
                 if (e->unk16 > g->unkA) {
-                    if (D_800EC410_game.playerMode == 8) {
+                    if (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
                         g->state = 1;
                     }
                 }
             }
         }
     } else {
-        if (D_800EC410_game.playerMode == 0) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             Mechanism_Trigger_8008FD10(g->unkE, g);
             Mechanism_Trigger_8008FD10(g->unk10, g);
 
             if (g->unkC > 0) {
                 EventCam_Start_8004D3BC(g->unkC - 1);
-                D_800EC410_game.freezeFlags = 7;
+                D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             }
 
             g->state = 2;
@@ -1379,7 +1379,7 @@ s32 Mechanism_CamOnTriggerUpdate_8013EF7C(Mechanism *g) {
             g->state = state;
             EventCam_Start_8004D3BC(3);
             g->unk6 = 0;
-            D_800EC410_game.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
         }
     }
 
@@ -1435,7 +1435,7 @@ void TVTower_TankCamFollow_8013F148(CameraActor *a) {
     a->dist = (a->dist * 3 + 0x400) / 4;
     Camera_ReadDpad_8004925C(a);
 
-    if (!(D_800E5538_padHeld & 0xA000)) {
+    if (!(D_800E5538_padHeld & (PAD_RIGHT | PAD_LEFT))) {
         a->yawDiff = (a->yawDiff * 3) / 4;
     }
 
@@ -2805,7 +2805,7 @@ void TVTower_TankRidden_801428E4(void) {
         m.m[2][1] = 0;
         m.m[2][2] = rcos(ang);
 
-        if (D_800EC410_game.inputLock != 0xB) {
+        if (D_800EC410_game.inputLock != INPUT_LOCKED) {
             ApplyMatrixSV(&m, &D_800EC2A0_player.dir, &D_800EC2A0_player.dir);
         }
 
@@ -2815,7 +2815,7 @@ void TVTower_TankRidden_801428E4(void) {
         v.vz = -(D_800E53E0_pad.stick.b[3] + D_800E53E0_pad.stick.b[1]) / 2;
         ApplyMatrixSV(&m, &v, &v);
 
-        if (D_800EC410_game.inputLock != 0xB) {
+        if (D_800EC410_game.inputLock != INPUT_LOCKED) {
             D_800EC2A0_player.accelX += v.vx << 10;
             D_800EC2A0_player.accelZ += v.vz << 10;
         }
@@ -2876,9 +2876,9 @@ void TVTower_TankRidden_801428E4(void) {
         }
     }
 
-    if (D_800EC410_game.inputLock != 0xB) {
+    if (D_800EC410_game.inputLock != INPUT_LOCKED) {
         if (D_800E6990_cameraCtl.slingshotAim != 1) {
-            if ((D_800E5538_padHeld & 0x400) && tank->u.tank.cannonReload >= 0x1F) {
+            if ((D_800E5538_padHeld & PAD_R3) && tank->u.tank.cannonReload >= 0x1F) {
                 SetRotMatrix(&D_800F47F0_poseMats);
                 SetTransMatrix(&D_800F47F0_poseMats);
                 RotTransSV(D_80144610_shellMuzzle, &v, flag);
@@ -2889,7 +2889,7 @@ void TVTower_TankRidden_801428E4(void) {
                 tank->u.tank.cannonReload++;
             }
 
-            if ((D_800E5538_padHeld & 0x200) && tank->u.tank.machineGunReload >= 6) {
+            if ((D_800E5538_padHeld & PAD_L3) && tank->u.tank.machineGunReload >= 6) {
                 SetRotMatrix(&D_800F47F0_poseMats);
                 SetTransMatrix(&D_800F47F0_poseMats);
                 RotTransSV(D_80144618_gunMuzzle, &v, flag);
@@ -2905,14 +2905,14 @@ void TVTower_TankRidden_801428E4(void) {
             d.vz = D_800EC410_game.cameraAt.vz - D_800EC410_game.cameraEye.vz;
             VectorNormalSS(&d, &d);
 
-            if ((D_800E5538_padHeld & 0x400) && tank->u.tank.cannonReload >= 0x1F) {
+            if ((D_800E5538_padHeld & PAD_R3) && tank->u.tank.cannonReload >= 0x1F) {
                 PlayerShot_Fire_80085700(&tank->rootTrans[0], &d, 5);
                 tank->u.tank.cannonReload = 0;
             } else {
                 tank->u.tank.cannonReload++;
             }
 
-            if ((D_800E5538_padHeld & 0x200) && tank->u.tank.machineGunReload >= 6) {
+            if ((D_800E5538_padHeld & PAD_L3) && tank->u.tank.machineGunReload >= 6) {
                 PlayerShot_Fire_80085700(&tank->rootTrans[0], &d, 4);
                 tank->u.tank.machineGunReload = 0;
             } else {
@@ -2934,18 +2934,18 @@ void TVTower_TankRidden_801428E4(void) {
     }
 
     if (tank->hp <= 0) {
-        Player_SetMode_8007B3D4(0);
-    } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410_game.inputLock != 0xB) {
+        Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
+    } else if (D_800E6990_cameraCtl.slingshotAim != 1 && D_800EC410_game.inputLock != INPUT_LOCKED) {
         pressed = D_800E53E0_pad.held & D_800E53E0_pad.changed;
-        if (pressed & 0xA) {
-            Player_SetMode_8007B3D4(0);
+        if (pressed & (PAD_R2 | PAD_R1)) {
+            Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
             Camera_ClearFollowTimers_8004B85C();
-        } else if (pressed & 1) {
+        } else if (pressed & PAD_L2) {
             Camera_StartSlingshotAim_8004B4D8();
             Camera_EndRadarView_80048768();
         }
     } else {
-        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 1) {
+        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_L2) {
             Camera_EndSlingshotAim_8004B530();
         }
     }
@@ -3261,8 +3261,8 @@ void TVTower_BoatRidden_801433F0(void) {
     Model_ProjectVerts_80016A80((SkinnedModel *)&D_800EC2A0_player);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)&D_800EC2A0_player);
 
-    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xA) {
-        Player_SetMode_8007B3D4(0);
+    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_R2 | PAD_R1)) {
+        Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
         Camera_ClearFollowTimers_8004B85C();
     }
 

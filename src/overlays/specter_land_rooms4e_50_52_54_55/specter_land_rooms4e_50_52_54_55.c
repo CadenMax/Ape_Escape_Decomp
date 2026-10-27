@@ -2545,7 +2545,7 @@ s32 Mechanism_RunOnTriggerUpdate_8014205C(Mechanism *self) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             // Called through a cast where the bytes need it: calls that pass 2 arguments; calls that pass 3 arguments.
             ((void (*)(s32, Mechanism *, s32))EventCam_Start_8004D3BC)(0, self, 1);
-            D_800EC410_game.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
         }
         break;
     case 1:
@@ -2604,7 +2604,7 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Mechanism *self) {
                 self->unk6 = 0;
                 Sound_PlaySE_800878D0(0xAA);
                 EventCam_Start_8004D3BC(0);
-                D_800EC410_game.freezeFlags = 7;
+                D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             }
         }
         break;
@@ -2821,7 +2821,7 @@ s32 Mechanism_PoweredRideUpdate_80142908(Mechanism *self) {
             EventCam_Start_8004D3BC(0);
             Mechanism_Trigger_8008FD10(self->unkC, self);
             self->unk16 = Sound_PlayLooped_800879B8(0, 0xC0);
-            D_800EC410_game.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
         }
         break;
     case 1:
@@ -2838,7 +2838,7 @@ s32 Mechanism_PoweredRideUpdate_80142908(Mechanism *self) {
             self->unk6 = 0;
             obj->flags = (obj->flags & 0xFFF0) | 2;
             Sound_PlaySE_800878D0(0x9C);
-            Player_SetMode_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             D_800EC410_game.freezeFlags = 0;
         }
         break;
@@ -2862,7 +2862,7 @@ s32 Mechanism_ShowByFlagInit_80142ACC(Mechanism *self) {
     s16 flag;
     RoomObj *obj;
 
-    if (D_800EC410_game.room == 0x50) {
+    if (D_800EC410_game.room == ROOM_AMUSEF3) {
         flag = D_800AFB04_poweredRideFlag;
     } else {
         flag = Save_ProgressByte_8009648C(13) == 5;
@@ -2926,20 +2926,20 @@ s32 Mechanism_TriggerOnCountUpdate_80142C9C(Mechanism *self) {
             if (self->state == 0) {
                 e = &D_800EC410_game.mechanisms[self->unk8];
                 if (e->unk16 > self->unkA) {
-                    if (D_800EC410_game.playerMode == 8) {
+                    if (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
                         self->state = 1;
                     }
                 }
             }
         }
     } else {
-        if (D_800EC410_game.playerMode == 0) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             Mechanism_Trigger_8008FD10(self->unkE, self);
             Mechanism_Trigger_8008FD10(self->unk10, self);
             cam = self->unkC;
             if (cam > 0) {
                 EventCam_Start_8004D3BC(cam - 1);
-                D_800EC410_game.freezeFlags = 7;
+                D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             }
 
             self->state = 2;
@@ -2987,7 +2987,7 @@ s32 Mechanism_EnableOnCrossXUpdate_80142EA0(Mechanism *self) {
 
         if (cam > 0) {
             EventCam_Start_8004D3BC(cam - 1);
-            D_800EC410_game.freezeFlags = 5;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_ZAKO);
         }
 
         e = D_800EC410_game.mechanisms + self->unkC;
@@ -3034,7 +3034,7 @@ s32 Mechanism_StepRideUpdate_80142FB8(Mechanism *self) {
             self->state = 1;
             self->unk6 = 0;
             obj->flags = (obj->flags & 0xFFF0) | 2;
-            Player_SetMode_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             D_800EC410_game.freezeFlags = 0;
         }
 
@@ -3095,7 +3095,7 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Mechanism *p) {
             p->state = 1;
             p->unk6 = 0;
             EventCam_Start_8004D3BC(0);
-            D_800EC410_game.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             Sound_StopSE_80088144(0x66, p->unk16);
         }
 
@@ -3301,7 +3301,7 @@ s32 Mechanism_ModelOnTriggerUpdate_801438E8(Mechanism *self, s32 unused, RoomObj
 s32 Mechanism_AmbientSEInit_80143A1C(AmbientSEInitActor *self) {
     Mechanism *p;
 
-    if ((D_800EC410_game.room != 0x4E) ||
+    if ((D_800EC410_game.room != ROOM_AMUSEF1) ||
         (self->loopSE91 = -1,
          p = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + self->watchEntry * sizeof(Mechanism)),
          p->state != 0)) {
@@ -3324,7 +3324,7 @@ s32 Mechanism_AmbientSEUpdate_80143AEC(AmbientSEUpdateObj *self) {
     s16 pos[3];
     Mechanism *p;
 
-    if (D_800EC410_game.room == 0x4E) {
+    if (D_800EC410_game.room == ROOM_AMUSEF1) {
         p = (Mechanism *)((s32)D_800EC410_game.mechanisms + self->watchEntry * sizeof(Mechanism));
         if (p->state != 0) {
             if (self->loopSE91 < 0) {
@@ -3411,7 +3411,7 @@ s32 Mechanism_EventCamOnTriggerUpdate_80143D08(Mechanism *self) {
             self->state = 1;
             // Called through a cast where the bytes need it: calls that pass 2 arguments; calls that pass 3 arguments.
             ((void (*)(s32, Mechanism *))EventCam_Start_8004D3BC)(0, self);
-            D_800EC410_game.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
         }
     }
 

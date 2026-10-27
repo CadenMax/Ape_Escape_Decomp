@@ -64,7 +64,7 @@ s32 Mechanisms_ClearSavedStates_8005ADB0(void) {
         D_800B90F0_mechanismSaves[i].index = -1;
     }
 
-    if (D_800EC410_game.transitionReq.b != 2) {
+    if (D_800EC410_game.transitionReq.b != TRANSITION_DOOR_ENTERED) {
         D_800AFB00_slideZFlag = 0;
         D_800AFB02_barrierFlag = 0;
         D_800AFB04_poweredRideFlag = 0;
@@ -374,7 +374,7 @@ s32 Mechanisms_UpdateRoom_8005B6AC(void) {
     for (i = 0; tbl[i].update != 0; i++) {
         if (tbl[i].grp == 0) {
             tbl[i].update(0);
-        } else if (!(D_800EC410_game.freezeFlags & 8)) {
+        } else if (!(D_800EC410_game.freezeFlags & FREEZE_ROOM_OBJS)) {
             grp = tbl[i].grp;
             for (j = 0; j < grp->count; j++)
                 tbl[i].update(&D_800EC410_game.mechanisms[grp->first + j]);
@@ -442,7 +442,7 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
             o->state = 1;
             o->unk6 = o->unkA;
 
-            if (D_800EC410_game.room == 0x29) {
+            if (D_800EC410_game.room == ROOM_CIVILB2) {
                 Sound_PlaySEAt_80087AF8(0xAC, (Vec3u *)d);
                 func_8013D358(d->x, d->y, d->z);
             } else {
@@ -463,7 +463,7 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
     case 7:
         o->state = 1;
         EventCam_Start_8004D3BC(0);
-        D_800EC410_game.freezeFlags = 7;
+        D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
         break;
     case 5:
         o->unk10 = 1;
@@ -534,7 +534,7 @@ s32 Cutscene_EndRoomFixup_8005BC30(void) {
     VECTOR old = D_800EC2C4_playerPosX;
 
     switch (D_800EC410_game.room) {
-    case 0x47:
+    case ROOM_AMUSEC1:
         if (D_800EC410_game.mechanisms->state == 1) {
             Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 2);
         } else {
@@ -544,18 +544,18 @@ s32 Cutscene_EndRoomFixup_8005BC30(void) {
 
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
-    case 0x4B:
+    case ROOM_AMUSED4:
         Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 2);
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
-    case 0x56:
+    case ROOM_AMUSEF9:
         Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 1);
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
-    case 0x45:
+    case ROOM_AMUSEA1:
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         break;
-    case 0x30:
+    case ROOM_CASTLE4:
         Player_WarpToEntrance_80032D58(1, D_800EC410_game.room, 2);
         Camera_MoveCurrent_800476B0(D_800EC2A0_player.posX - old.vx, D_800EC2A0_player.posY - old.vy, D_800EC2A0_player.posZ - old.vz);
         func_8013D000();

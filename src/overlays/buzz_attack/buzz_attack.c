@@ -93,7 +93,7 @@ s32 Mechanism_RaceGoalUpdate_8013D010(Mechanism *s) {
         if (ABS(D_800EC2CC_playerPosZ - s->unkC) < s->unk10 && ABS(D_800EC2C4_playerPosX - s->unk8) < s->unkE) {
             s->state = 1;
             D_800EC410_game.entrance = 2;
-            Game_Transition_8005D130(0x12, D_800EC410_game.room, 2);
+            Game_Transition_8005D130(TRANSITION_STAGE_CLEAR, D_800EC410_game.room, 2);
             BuzzAttack_AddMonkeyHitShapes_8013D290(0xF, -1);
             break;
         }

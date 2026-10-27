@@ -965,7 +965,7 @@ s32 Mechanism_BreakOnHitUpdate_8013F264(Mechanism *g) {
     if (g->state == 0 && obj->contact >= 0 && (obj->contact & 0x700) == 0x700) {
         obj->flags |= 0x8000;
         g->state = 1;
-        Pad_Vibrate_8001418C(0, 1, 3, g);
+        Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3, g);
         idx = obj->model;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "mini2_inline.h"
+#include "padbuttons.h"
 
 extern u16 *D_8012EDE4_titleMenus[];
 extern s32 D_80135D04_options;
@@ -37,7 +38,7 @@ s16 Boxing_TitleMenu_801168C0(s16 arg) {
             Boxing_PrintText_80104BA4(&D_8012F094_pressStartText);
         }
 
-        if (D_80135D8C_padPressed & 0x860) {
+        if (D_80135D8C_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) {
             arg = 1;
             D_80135E36_menuTimer = 0;
             D_80135E34_menuCursor = 0;

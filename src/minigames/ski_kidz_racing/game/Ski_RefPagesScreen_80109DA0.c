@@ -2,6 +2,7 @@
 #define DECLARES_Ski_ClearFrameBuffers_8011EB8C
 #include "ctx.h"
 #include "ski.h"
+#include "padbuttons.h"
 
 // Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
 void Ski_ClearFrameBuffers_8011EB8C(s32);
@@ -63,21 +64,21 @@ void Ski_RefPagesScreen_80109DA0(void) {
         D_80140434_padPressed = btn & ~prev;
         old = sel;
 
-        if (D_80140434_padPressed & 0x8000) {
+        if (D_80140434_padPressed & PAD_LEFT) {
             sel--;
             if (sel < 0) {
                 sel = 3;
             }
         }
 
-        if (D_80140434_padPressed & 0x2000) {
+        if (D_80140434_padPressed & PAD_RIGHT) {
             sel++;
             if (sel >= 4) {
                 sel = 0;
             }
         }
 
-        if (D_80140434_padPressed & 0x860) {
+        if (D_80140434_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) {
             break;
         }
 

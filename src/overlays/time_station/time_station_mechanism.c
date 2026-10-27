@@ -142,7 +142,7 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
         }
 
         Camera_Shake_80048A20(0);
-        Pad_Vibrate_8001418C(0, 1, 3);
+        Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
         pos.vx = obj->x;
         pos.vy = obj->y - 0x80;
         pos.vz = obj->z;

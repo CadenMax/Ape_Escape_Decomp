@@ -334,7 +334,7 @@ s32 Mechanism_CamOnTriggerUpdate_8013D9A4(Mechanism *e) {
     if (state == 1) {
         e->state = state;
         EventCam_Start_8004D3BC(e->unkA - 1, e);
-        D_800EC410_game.freezeFlags = 3;
+        D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS);
     }
 
     return 0;
@@ -649,9 +649,9 @@ s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
                         Effect_SpawnChunks_80070310((SVECTOR *)obj, (ChunkParams *)D_8013E980_breakableChunks);
                         Effect_Explosion_8006B450(obj->x, obj->y, obj->z);
                         Sound_PlaySEAt_80087AF8(0x6C, (Vec3u *)obj);
-                        Pad_Vibrate_8001418C(1, 0xA0, 7);
+                        Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xA0, 7);
                     } else {
-                        Pad_Vibrate_8001418C(0, 1, 3);
+                        Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
                     }
 
                     // goto end skips the fall to the shared return; a return 0 here changes the code; needed for the byte match

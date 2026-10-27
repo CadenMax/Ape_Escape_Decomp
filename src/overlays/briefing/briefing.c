@@ -635,31 +635,31 @@ s32 Briefing_Main_8013683C(void) {
     rect = D_8013AE30_clearRect;
     D_8013AEE0_state = 0;
 
-    if (D_800EC410_game.gameMode == 8) {
+    if (D_800EC410_game.gameMode == GAME_MODE_BRIEFING_FIRST) {
         Briefing_Intro_80136A1C(); // first visit only: an extra screen before the briefing
-        D_800EC410_game.gameMode = 0xA;
+        D_800EC410_game.gameMode = GAME_MODE_BRIEFING;
         D_8013AEE0_state = 0;
         D_8013BA20_scriptCtlExtraModel = 0;
     }
 
-    if (D_800EC410_game.room == 6) {
+    if (D_800EC410_game.room == ROOM_JUNGLE1) {
         if (Save_ProgressByte_8009648C(0xB) != 5) {
             ClearImage(&rect, 0, 0, 0);
             DrawSync(0);
-            D_800EC410_game.gameMode = 0x1A;
-            D_800EC410_game.cutscene = 7;
+            D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;
+            D_800EC410_game.cutscene = CUTSCENE_JUNGLE;
             return 0;
         }
     }
 
     Briefing_Screen_801375B4();
 
-    if (D_800EC410_game.gameMode == 0x12) {
-        D_800EC410_game.gameMode = 0x13;
-    } else if (D_800EC410_game.gameMode == 0x17) {
-        D_800EC410_game.gameMode = 0x18;
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK_BRIEFING) {
+        D_800EC410_game.gameMode = GAME_MODE_TIME_ATTACK;
+    } else if (D_800EC410_game.gameMode == GAME_MODE_RACE_BRIEFING) {
+        D_800EC410_game.gameMode = GAME_MODE_RACE;
     } else {
-        D_800EC410_game.gameMode = 0xB;
+        D_800EC410_game.gameMode = GAME_MODE_STAGE;
     }
 
     // copy the stage name into D_800EC410_game+0x8108 (the level select writes its
@@ -1011,7 +1011,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
 
         return 0;
     case 2:
-        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_8013B9D8_scriptCtl.pc == 0x3FC0) {
+        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) || (s16)*D_8013B9D8_scriptCtl.pc == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_8013B4B4_introLoading = 1;
             D_8013AEE0_state = 3;
@@ -1098,18 +1098,18 @@ s32 Briefing_Screen_801375B4(void) {
     Briefing_InitSwirlMesh_8013A82C();
 
     switch (D_800EC410_game.room) {
-    case 0x13:
-    case 0x24:
+    case ROOM_DIMA1:
+    case ROOM_DIMB1:
         D_8013AEE4_screenLoadList.file0 = 0x1B;
         D_8013AEE4_screenLoadList.file2 = 0x26;
         D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B1D0_scriptRace;
         break;
-    case 0x2D:
-    case 0x3F:
-    case 0x45:
-    case 0x57:
+    case ROOM_CASTLE1:
+    case ROOM_BUILDA1:
+    case ROOM_AMUSEA1:
+    case ROOM_EXSTG1:
         // Called through a cast where the bytes need it: it reads the s16 return value as s32.
-        if (D_800EC410_game.gameMode == 0x12 || Save_StageStatus_80096660(Room_Stage_80010CC0(D_800EC410_game.room)) > 0) {
+        if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK_BRIEFING || Save_StageStatus_80096660(Room_Stage_80010CC0(D_800EC410_game.room)) > 0) {
             D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B090_script;
         } else {
             D_8013AEE4_screenLoadList.file2 = 0x27;
@@ -1138,7 +1138,7 @@ s32 Briefing_Screen_801375B4(void) {
     D_800EC410_game.db[0].draw.b0 = 8;
     D_800EC410_game.ultraTime = -1;
 
-    if (D_800EC410_game.gameMode == 0x12) {
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK_BRIEFING) {
         // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         a = Room_Stage_80010CC0(D_800EC410_game.room);
         r = (Range *)TimeAttack_RankTimes_80097F40(a);
@@ -1256,12 +1256,12 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
         Briefing_LoadModels_80138138(2);
 
         switch (D_800EC410_game.gameMode) {
-        case 0xB:
+        case GAME_MODE_STAGE:
             break;
-        case 0x12:
+        case GAME_MODE_TIME_ATTACK_BRIEFING:
             ((Cfg *)&D_8013AF24_textEvents)->unk4 = 3;
             break;
-        case 0x17:
+        case GAME_MODE_RACE_BRIEFING:
             ((Cfg *)&D_8013AF24_textEvents)->unk4 = 4;
             ((Cfg *)&D_8013AF24_textEvents)->unkC = 5;
             ((Cfg *)&D_8013AF24_textEvents)->unk14 = 6;
@@ -1313,7 +1313,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
 
         return 0;
     case 2:
-        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_8013B9D8_scriptCtl.pc == 0x3FC0) {
+        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) || (s16)*D_8013B9D8_scriptCtl.pc == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_8013B4BC_loading = 2;
             D_8013AEE0_state = 3;
@@ -1350,7 +1350,7 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
                 Load_StartTable_80011104(1, D_800EC410_game.room);
                 D_8013B4BC_loading = 1;
 
-                if (D_800EC410_game.room != 0x13 && D_800EC410_game.room != 0x24) {
+                if (D_800EC410_game.room != ROOM_DIMA1 && D_800EC410_game.room != ROOM_DIMB1) {
                     Sound_StopAndUnload_800870A8(1);
                 }
             }
@@ -1636,7 +1636,7 @@ void Briefing_RunScript_801385B0(void) {
             break;
         case 0x3C0:
             w = D_800EC410_game.room;
-            if (w == 0x13 || w == 0x24) {
+            if (w == ROOM_DIMA1 || w == ROOM_DIMB1) {
                 Cd_PlayXA_80011F6C(0x28);
             } else {
                 m = 0;
@@ -1714,7 +1714,7 @@ done:
             if (D_800EC410_game.frame % 30 < 15) {
                 Briefing_DrawBanner_80139508();
 
-                if (D_800F4410_gameHi.room != 0x13 && D_800F4410_gameHi.room != 0x24 && D_800EC410_game.frame % 30 == 0) {
+                if (D_800F4410_gameHi.room != ROOM_DIMA1 && D_800F4410_gameHi.room != ROOM_DIMB1 && D_800EC410_game.frame % 30 == 0) {
                     Sound_PlaySE_800878D0(0xAF);
                 }
             }
@@ -1806,7 +1806,7 @@ void Briefing_DrawStageInfo_80139248(void) {
     u16 m;
 
     m = D_800EC410_game.room;
-    if (m == 0x13 || m == 0x24) {
+    if (m == ROOM_DIMA1 || m == ROOM_DIMB1) {
         Briefing_DrawLines_8013912C(D_8013B608_linesRaceRule, 3);
         return;
     }
@@ -1817,7 +1817,7 @@ void Briefing_DrawStageInfo_80139248(void) {
     Stage_GetInfo_80097DEC(lvl, (struct StageInfo *)sc);
 
     switch (D_800EC410_game.gameMode) {
-    case 0xA:
+    case GAME_MODE_BRIEFING:
         switch ((s16)sc->clearStatus) {
         case 0:
             if (lvl == 0x11 || (u32)(lvl - 0x16) < 9) {
@@ -1852,9 +1852,9 @@ void Briefing_DrawStageInfo_80139248(void) {
 
         Briefing_DrawCounts_80138E04();
         break;
-    case 0x14:
+    case GAME_MODE_TIME_ATTACK_RESULTS:
         break;
-    case 0x12:
+    case GAME_MODE_TIME_ATTACK_BRIEFING:
         v = (s16)sc->monkeysToCatchTimeAttack;
         Briefing_DrawLines_8013912C(D_8013B578_linesCapture, 3);
         Briefing_DrawBigNumber_8013982C(0x80, 0x58, v);
@@ -1881,7 +1881,7 @@ void Briefing_DrawBanner_80139508(void) {
     p->xy = 0x1E001E;
 
     switch (D_800EC410_game.room) {
-    case 0x13:
+    case ROOM_DIMA1:
         p->xy = 0x1E003E;
         setlen(p, 5);
         p->code = 0x67;
@@ -1890,7 +1890,7 @@ void Briefing_DrawBanner_80139508(void) {
         p->clut = 0x3C2B;
         p->wh = 0x3000C0;
         break;
-    case 0x24:
+    case ROOM_DIMB1:
         p->xy = 0x1E003E;
         setlen(p, 5);
         p->code = 0x67;
@@ -1907,11 +1907,11 @@ void Briefing_DrawBanner_80139508(void) {
         p->xy = 0x1E001E;
 
         switch (D_800EC410_game.gameMode) {
-        case 0xA:
+        case GAME_MODE_BRIEFING:
             p->uv = 0;
             p->clut = 0x3C37;
             break;
-        case 0x12:
+        case GAME_MODE_TIME_ATTACK_BRIEFING:
             p->uv = 0x2000;
             p->clut = 0x3637;
             break;
@@ -2088,7 +2088,7 @@ void Briefing_UpdateModels_801399DC(ScriptModel *arr) {
         Model_ProjectVerts_80016A80((SkinnedModel *)p);
 
         if (p->flags & 2) {
-            if (D_800EC410_game.gameMode == 0x17) {
+            if (D_800EC410_game.gameMode == GAME_MODE_RACE_BRIEFING) {
                 continue;
             }
 

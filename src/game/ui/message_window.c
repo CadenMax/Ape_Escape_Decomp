@@ -110,14 +110,14 @@ void MessageWindow_Step_8008E0DC(void) {
 
     MessageWindow_DrawText_8008E060();
     state = D_800F5AC0_messageWindow.state;
-    btn = (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xEA) != 0;
+    btn = (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_R2 | PAD_R1 | PAD_CIRCLE | PAD_CROSS | PAD_SQUARE)) != 0;
 
     if (state == 4) {
         Text_SetPos_8008DE90(0xB8, 0xA0);
         Text_DrawGlyph_8008DAB0(0x104, 0x1F0, 1);
     }
 
-    if ((state == 4 && D_800F5AC0_messageWindow.state == state && btn) || (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800)) {
+    if ((state == 4 && D_800F5AC0_messageWindow.state == state && btn) || (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_START)) {
         D_800F5AC0_messageWindow.state = 5;
         D_800F5AC0_messageWindow.slide = 0x80;
         Sound_PlaySE_800878D0(0);

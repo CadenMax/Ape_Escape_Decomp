@@ -239,34 +239,34 @@ typedef union {
 } PacketCursor;
 
 void SpecterLand_Room53Boss_RumbleStrong_8013D000(void) {
-    Pad_Vibrate_8001418C(1, 0xC8, 0xA);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 0xA);
 }
 
 // No caller in this overlay or in main. bns.0B0000 has the same Pad_Vibrate wrapper (SpecterLand_Room56Boss_RumbleWeak) and does call it.
 void SpecterLand_Room53Boss_RumbleWeak_8013D028(void) {
-    Pad_Vibrate_8001418C(1, 0x3C, 2);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x3C, 2);
 }
 
 // No caller in this overlay or in main. bns.0B0000 has the same Pad_Vibrate wrapper (SpecterLand_Room56Boss_RumbleMid) and does call it.
 void SpecterLand_Room53Boss_RumbleMid_8013D050(void) {
-    Pad_Vibrate_8001418C(1, 0x78, 2);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x78, 2);
 }
 
 void SpecterLand_Room53Boss_DropItem_8013D078(s32 pos) {
     s32 item;
     u16 temp;
 
-    item = 1;
+    item = ITEM_COOKIE;
 
     if (D_800EC388_playerCookies >= 3) {
         temp = (D_800AE9D0_rand1 * 5) + 1;
         D_800AE9D0_rand1 = temp;
 
         if ((temp >> 8) & 1) {
-            item = 6;
+            item = ITEM_FLASH_BULLET;
 
             if (D_800EC410_game.slingFlashMax == D_800F5281_slingAmmoFlash) {
-                item = 3;
+                item = ITEM_ENERGY_CHIP;
             }
         }
     }

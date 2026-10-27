@@ -33,13 +33,13 @@ s32 Mechanism_BossStartInit_80142B40(Mechanism *self) {
 s32 Mechanism_BossStartUpdate_80142B54(Mechanism *self) {
     s32 f;
 
-    if (D_800EC410_game.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
         return 0;
     }
 
     switch (self->state) {
     case 0:
-        if (D_800EC410_game.transitionReq.b != 3) {
+        if (D_800EC410_game.transitionReq.b != TRANSITION_PLAYING) {
             return 0;
         }
 
@@ -59,7 +59,7 @@ s32 Mechanism_BossStartUpdate_80142B54(Mechanism *self) {
         }
         break;
     case 2:
-        if (D_800EC410_game.transitionReq.b != 3) {
+        if (D_800EC410_game.transitionReq.b != TRANSITION_PLAYING) {
             return 0;
         }
 

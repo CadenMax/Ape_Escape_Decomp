@@ -362,7 +362,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
 
     switch (a->state) {
     case 1:
-        if (D_800EC410_game.room != 0x33 || D_800E78A2_zakoGenTrigger == 1) {
+        if (D_800EC410_game.room != ROOM_CASTLE7 || D_800E78A2_zakoGenTrigger == 1) {
             if (a->homeY < D_800EC2C8_playerPosY && D_800EC2C8_playerPosY - a->homeY < 0x800) {
                 if (Zako_SeesPlayer_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
                     a->state = 2;
@@ -446,7 +446,7 @@ void ZakoAI_Type35_Update_8013DC1C(Zako *self) {
     }
 
     if ((Save_ProgressByte_8009648C(5) >= 5) ||
-        ((Mechanism_GetState_8005BB7C(6) >= 5) && (D_800EC410_game.room == 0x4C))) {
+        ((Mechanism_GetState_8005BB7C(6) >= 5) && (D_800EC410_game.room == ROOM_AMUSED5))) {
         Zako_Kill_80051EB8(self, 0);
     } else {
         Zako_TurnToPlayer_8005698C(self);
@@ -742,7 +742,7 @@ void ZakoAI_Type6F_UpdateSpawned_8013E52C(Zako *a) {
 
 // ZAKO type 0x6F: a flier that circles Spike for 0xF0 frames with a hit sphere, trailing effect 0x2B. Room 0x4C uses the spawned form (from type 0x55), other rooms the placed form that appears when Spike comes in range.
 void ZakoAI_Type6F_Update_8013E7A4(void) {
-    if (D_800EC410_game.room == 0x4C) {
+    if (D_800EC410_game.room == ROOM_AMUSED5) {
         ((void (*)(void))ZakoAI_Type6F_UpdateSpawned_8013E52C)();
     } else {
         ((void (*)(void))ZakoAI_Type6F_UpdatePlaced_8013E214)();
@@ -1271,7 +1271,7 @@ s32 SpecterLand_PauseRideSounds_8013FB20(s32 resume) {
 s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
     s16 handle;
 
-    if (D_800EC410_game.transitionReq.b == 1) {
+    if (D_800EC410_game.transitionReq.b == TRANSITION_STAGE_ENTER) {
         D_801434C0_rideLoopSE_50AD.handle = -1;
         D_801434C0_rideLoopSE_50AD.active = 0;
         D_801434C4_rideLoopSE_50AE.handle = -1;
@@ -1301,9 +1301,9 @@ s32 SpecterLand_RideInit_8013FC00(s32 objIdx) {
     D_801434C8_boardSE.handle = -1;
     D_801434C8_boardSE.active = 0;
 
-    if ((D_800EC410_game.room == 0x49) || (D_800EC410_game.room == 0x4A) ||
-        ((D_800EC410_game.room == 0x4B) && (D_800EC410_game.entrance == 0))) {
-        D_800EC410_game.playerMode = 2;
+    if ((D_800EC410_game.room == ROOM_AMUSED2) || (D_800EC410_game.room == ROOM_AMUSED3) ||
+        ((D_800EC410_game.room == ROOM_AMUSED4) && (D_800EC410_game.entrance == 0))) {
+        D_800EC410_game.playerMode = PLAYER_MODE_SPECTER_RIDE;
 
         if (D_801434C0_rideLoopSE_50AD.handle < 0) {
             D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AD);
@@ -1602,8 +1602,8 @@ s32 SpecterLand_RideStep_80140430(RoomObj *o) {
         D_800E7940_rideCar.offY = 0;
     }
 
-    if (D_80142C3C_vibeStrength > 0 && D_800EC410_game.playerMode == 2) {
-        Pad_Vibrate_8001418C(1, D_80142C3C_vibeStrength, D_80142C3E_vibeLength);
+    if (D_80142C3C_vibeStrength > 0 && D_800EC410_game.playerMode == PLAYER_MODE_SPECTER_RIDE) {
+        Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, D_80142C3C_vibeStrength, D_80142C3E_vibeLength);
     }
 
     if (o->unk36 != 4) {
@@ -1614,14 +1614,14 @@ s32 SpecterLand_RideStep_80140430(RoomObj *o) {
 }
 
 s32 SpecterLand_RideFall_801408CC(RoomObj *self) {
-    Pad_Vibrate_8001418C(0, 1, 2);
+    Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 2);
     D_800E7940_rideCar.velY += 0x10;
     D_800E7940_rideCar.offY += D_800E7940_rideCar.velY;
     D_800E7940_rideCar.offX += D_800E7940_rideCar.driftX / 2;
     D_800E7940_rideCar.offZ += D_800E7940_rideCar.driftZ / 2;
 
     if (D_800E7940_rideCar.offY >= 0x801) {
-        Game_Transition_8005D130(0xA, D_800EC410_game.room, D_800EC410_game.entrance);
+        Game_Transition_8005D130(TRANSITION_DEATH, D_800EC410_game.room, D_800EC410_game.entrance);
         self->unk36 = 2;
     }
 
@@ -1715,7 +1715,7 @@ s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
     } else {
         self->state = 2;
         obj->unk22 = self->unkC;
-        D_800EC410_game.playerMode = 2;
+        D_800EC410_game.playerMode = PLAYER_MODE_SPECTER_RIDE;
 
         if (D_801434C0_rideLoopSE_50AD.handle < 0) {
             D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AD);
@@ -1745,7 +1745,7 @@ s32 Mechanism_RideTripUpdate_80140D18(Mechanism *e) {
     switch (e->state) {
     case 0:
         if (D_800EC2F8_playerFloorObj == idx) {
-            D_800EC410_game.playerMode = 2;
+            D_800EC410_game.playerMode = PLAYER_MODE_SPECTER_RIDE;
             s->unk36 = 0;
             s->flags = (s->flags & 0xFFF0) | 2;
             e->state = 1;
@@ -1776,7 +1776,7 @@ s32 Mechanism_RideTripUpdate_80140D18(Mechanism *e) {
             e->state = 3;
             ((void (*)(RoomObj *))SpecterLand_RideStop_801402D8)(s);
             SpecterLand_RideStopSounds_801402F8();
-            Player_SetMode_8007B3D4(0);
+            Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
             D_800EC2A0_player.posX = s->x;
             D_800EC2A0_player.posY = s->y - s->sizeY;
             D_800EC2A0_player.posZ = s->z;
@@ -1828,7 +1828,7 @@ s32 Mechanism_RideArriveUpdate_80140FE0(Actor* actor) {
         actor->state=1;
         ((void (*)(RoomObj*))SpecterLand_RideStop_801402D8)(entry);
         SpecterLand_RideStopSounds_801402F8();
-        Player_SetMode_8007B3D4(0);
+        Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
         D_800EC2A0_player.posX=entry->x;
         D_800EC2A0_player.posY=entry->y-entry->sizeY;
         D_800EC2A0_player.posZ=entry->z;
@@ -1895,7 +1895,7 @@ s32 Mechanism_RideMountUpdate_801411E8(Mechanism *self) {
         if (state < 2) {
             if (state == 0) {
                 if (D_800EC2F8_playerFloorObj == idx) {
-                    D_800EC410_game.playerMode = 2;
+                    D_800EC410_game.playerMode = PLAYER_MODE_SPECTER_RIDE;
                     e->flags = (e->flags & 0xFFF0) | 2;
                     self->state = 1;
                     D_801434C8_boardSE.handle = Sound_PlayLooped_800879B8(0, 0xAC);
@@ -1988,7 +1988,7 @@ s32 Mechanism_LinkRunTrigger_801414A0(Mechanism *self) {
 
     EventCam_Start_8004D3BC(0);
 
-    D_800EC410_game.freezeFlags = 7;
+    D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     self->state = 1;
 
@@ -2034,14 +2034,14 @@ s32 Mechanism_RideObstacleUpdate_801415E0(Mechanism *self) {
     switch (self->state) {
     case 0:
         if ((obj->unk32 == self->unk8) && (D_800E7948_rideCarOffY >= -0xFF) && (Game_PlayerInControl_8005DCA8(&D_800EC410_game) != 0)) {
-            Pad_Vibrate_8001418C(0, 1, 3);
+            Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
             Camera_Shake_80048A20(1);
             Player_Damage_8005E720(1);
 
             if (D_800EC388_playerCookies <= 0) {
                 self->state = 1;
                 self->unk6 = 0;
-                Game_Transition_8005D130(0xA, D_800EC410_game.room, D_800EC410_game.entrance);
+                Game_Transition_8005D130(TRANSITION_DEATH, D_800EC410_game.room, D_800EC410_game.entrance);
 
                 if (D_800EC410_game.frame & 1) {
                     Cd_PlayXA_80011F6C(0xD);
@@ -2277,7 +2277,7 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(Mechanism *self) {
     Mechanism *e;
     RoomObj *obj;
 
-    if (D_800EC410_game.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
         return 0;
     }
 
@@ -2286,7 +2286,7 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(Mechanism *self) {
         if (state < 5) {
             if (state >= 0) {
                 e = &D_800EC410_game.mechanisms[self->unk12];
-                if (e->unk16 >= self->unkE && D_800EC410_game.playerMode == 0) {
+                if (e->unk16 >= self->unkE && D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
                     link = self->unk10;
                     self->state = 4;
                     self->unk6 = 0;
@@ -2345,7 +2345,7 @@ s32 Mechanism_ZoneCutsceneInit_80141F08(Mechanism *self) {
 s32 Mechanism_ZoneCutsceneUpdate_80141F6C(Mechanism *self) {
     s32 state;
 
-    if (D_800EC410_game.gameMode != 0x13) {
+    if (D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
         state = self->state;
         if (state != 4) {
             if (state >= 5) {
@@ -2579,7 +2579,7 @@ void SpecterLand_RidePlayerUpdate_80142808(void) {
         D_800EC2A0_player.animFrame = D_800F4EA0_playerAnimSets[0].states->start;
     }
 
-    if ((D_800E53E0_pad.held & D_800E53E0_pad.changed) & 0xA) {
+    if ((D_800E53E0_pad.held & D_800E53E0_pad.changed) & (PAD_R2 | PAD_R1)) {
         D_800EC2D4_playerMoveY = -1;
     } else {
         D_800EC2D4_playerMoveY = 0;

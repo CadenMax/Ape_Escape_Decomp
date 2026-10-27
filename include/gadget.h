@@ -129,6 +129,19 @@ typedef struct GadgetModel {
     SVECTOR *verts;             // 0x0C vertex array (header + 0xC + colourCount words), 8 bytes per vertex
 } GadgetModel;
 
+// Gadget ids: Player.heldGadget / prevGadget, Gadgets.buttons, Gadget_Switch_8007ACC4, and the order of the pause
+// menu's SELECT GADGET help table D_800B2678_gadgetHelp, whose first string per entry is the gadget's on-screen name
+// (docs/pause-menu.md, docs/gadgets.md). Ids 8 (an animation set with no help entry, docs/player.md) and 9 (set while
+// riding a vehicle; Player_Draw draws nothing for it) have no name.
+#define GADGET_STUN_CLUB 0
+#define GADGET_TIME_NET 1
+#define GADGET_RADAR 2          // "Monkey Radar"
+#define GADGET_SLINGSHOT 3
+#define GADGET_DASH_HOOP 4
+#define GADGET_MAGIC_PUNCH 5
+#define GADGET_PROPELLER 6
+#define GADGET_RC_CAR 7
+
 // Shot kinds: PlayerShot_Fire_80085700 / PlayerShot_Spawn_80085324's kind argument. Slingshot_Fire_8007AAF8
 // fires 1, 2 (ammo row 1) or 3 (ammo row 2); the ridden tank (bns 078000 / 082800 TankRidden) fires 5 on R3
 // and 4 on L3. Names from the game's help text: normal / flash / guided bullets (PAL .bin 0x298638-0x298659),

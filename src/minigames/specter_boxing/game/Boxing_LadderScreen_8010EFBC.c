@@ -3,6 +3,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
+#include "padbuttons.h"
 
 // Declared as taking x, y and id as s32 (the definition takes them as s16): the shipped code in this file needs it.
 void Boxing_PrintBoxerName_80104BE4(s32 x, s32 y, s32 id);
@@ -160,7 +161,7 @@ loop:
     }
 
     // goto rather than a do/while: a real loop's notes reallocate the frame body's registers; needed for the byte match
-    if (!(D_80135D8C_padPressed & 0x860)) goto loop;
+    if (!(D_80135D8C_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START))) goto loop;
     DrawSync(0);
     VSync(0);
     Boxing_PlaySE_80112038(0);

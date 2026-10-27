@@ -2082,16 +2082,16 @@ s32 Mechanism_CountUnlockUpdate_80141AD0(Mechanism *self) {
     switch (self->state) {
     case 0:
         sp = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + idx * sizeof(Mechanism));
-        if ((sp->unk16 >= self->unkA) && (D_800EC410_game.playerMode == 8)) {
+        if ((sp->unk16 >= self->unkA) && (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE)) {
             self->state = 1;
         }
         break;
     case 1:
-        if (D_800EC410_game.playerMode == 0) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             sp = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + self->unkE * sizeof(Mechanism));
             sp->state = 5;
             EventCam_Start_8004D3BC(self->unkC - 1);
-            D_800EC410_game.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             self->state = 2;
             Sound_PlaySE_800878D0(0x80);
         }
@@ -2148,7 +2148,7 @@ s32 Mechanism_TriggerCamUpdate_80141C38(Mechanism *p) {
                 if (tmp == 1) {
                     p->state = tmp;
                     EventCam_Start_8004D3BC(p->unkA - 1);
-                    D_800EC410_game.freezeFlags = 3;
+                    D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS);
                     p->unk6 = 0;
                     p->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
                     Sound_PlaySE_800878D0(0x74);

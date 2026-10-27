@@ -131,7 +131,7 @@ s32 CardMenu_PocketMenuUpdate_8013F838(void) {
         return 0;
     }
 
-    if (D_800E5548_padRepeat == 0x1000) {
+    if (D_800E5548_padRepeat == PAD_UP) {
         Sound_PlaySE_800878D0(0);
         D_8013FB50_pocketMenuCursor -= 1;
         if (D_8013FB50_pocketMenuCursor < 2) {
@@ -139,7 +139,7 @@ s32 CardMenu_PocketMenuUpdate_8013F838(void) {
         }
     }
 
-    if (D_800E5548_padRepeat == 0x4000) {
+    if (D_800E5548_padRepeat == PAD_DOWN) {
         Sound_PlaySE_800878D0(0);
         D_8013FB50_pocketMenuCursor += 1;
         if (D_8013FB50_pocketMenuCursor >= 5) {

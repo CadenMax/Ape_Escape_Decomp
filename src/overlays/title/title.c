@@ -304,32 +304,32 @@ s32 Title_Main_80136000(void) {
 
     switch (ret) {
     case -1:
-        D_800EC410_game.gameMode = 0xD;
+        D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
         break;
     case -2:
-        D_800EC410_game.gameMode = 0xB;
+        D_800EC410_game.gameMode = GAME_MODE_STAGE;
         break;
     case -3:
-        D_800EC410_game.gameMode = 0x1A;
-        D_800EC410_game.cutscene = 0;
+        D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;
+        D_800EC410_game.cutscene = CUTSCENE_OP;
         break;
     case -4:
-        D_800EC410_game.gameMode = 6;
+        D_800EC410_game.gameMode = GAME_MODE_DEBUG_MINIGAME_MENU;
         break;
     case -5:
-        D_800EC410_game.gameMode = 5;
+        D_800EC410_game.gameMode = GAME_MODE_SOUND_TEST;
         break;
     case -6:
-        D_800EC410_game.gameMode = 0xE;
+        D_800EC410_game.gameMode = GAME_MODE_CARD_FILES;
         break;
     case -8:
-        D_800EC410_game.gameMode = 0x1B;
+        D_800EC410_game.gameMode = GAME_MODE_FMV;
         break;
     case -9:
         k = D_800EC410_game.demoIdx + 1;
         k %= 5;
         D_800EC410_game.room = k + 0x63;
-        D_800EC410_game.gameMode = 0x24;
+        D_800EC410_game.gameMode = GAME_MODE_ATTRACT_DEMO;
         D_800EC410_game.demoIdx = k;
         Game_ResetActors_80010B50(D_800EC410_game.room);
         Load_StartTable_80011104(1, D_800EC410_game.room);
@@ -612,7 +612,7 @@ s32 Title_Menu_80136D00(void) {
         }
 
         btn = D_800E53E0_pad.changed & D_800E53E0_pad.held;
-        if (btn & 0x860) {
+        if (btn & (PAD_CIRCLE | PAD_CROSS | PAD_START)) {
             Sound_PlaySE_800878D0(2);
 
             if (D_8013786C_cursor == 0) {
@@ -620,7 +620,7 @@ s32 Title_Menu_80136D00(void) {
             } else if (D_8013786C_cursor == sel) {
                 D_80137830_subState = sel;
             }
-        } else if (btn & 0x1000) {
+        } else if (btn & PAD_UP) {
             Sound_PlaySE_800878D0(0);
 
             if (--D_8013786C_cursor < 0) {
@@ -628,7 +628,7 @@ s32 Title_Menu_80136D00(void) {
             }
 
             D_8013783C_idleTimer = 0;
-        } else if (btn & 0x4000) {
+        } else if (btn & PAD_DOWN) {
             Sound_PlaySE_800878D0(0);
 
             if (++D_8013786C_cursor >= 2) {
@@ -648,18 +648,18 @@ s32 Title_Menu_80136D00(void) {
 s32 Title_DebugOptionMenu_80136F6C(void) {
     s32 s;
 
-    if (PRESSED(0x900)) {
+    if (PRESSED((PAD_SELECT | PAD_START))) {
         Sound_PlaySE_800878D0(2);
         D_80137830_subState = 0;
         return 0;
     }
 
-    if (PRESSED(0x1000)) {
+    if (PRESSED(PAD_UP)) {
         Sound_PlaySE_800878D0(0);
         D_80137834_optionRow--;
     }
 
-    if (PRESSED(0x4000)) {
+    if (PRESSED(PAD_DOWN)) {
         Sound_PlaySE_800878D0(0);
         D_80137834_optionRow++;
     }
@@ -667,7 +667,7 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
     D_80137834_optionRow = (D_80137834_optionRow + 5) % 5;
     switch (D_80137834_optionRow) {
     case 0:
-        if (PRESSED(0xA000)) {
+        if (PRESSED((PAD_RIGHT | PAD_LEFT))) {
             Sound_PlaySE_800878D0(1);
 
             if (D_800E53E0_pad.actionStickMode == 0) {
@@ -678,39 +678,39 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
         }
         break;
     case 1:
-        if (PRESSED(0xA000)) {
+        if (PRESSED((PAD_RIGHT | PAD_LEFT))) {
             Sound_PlaySE_800878D0(1);
             D_800EC410_game.stereo ^= 1;
             Sound_SetStereo_80087D3C(D_800EC410_game.stereo);
         }
         break;
     case 2:
-        if (PRESSED(0x8000)) {
+        if (PRESSED(PAD_LEFT)) {
             Sound_PlaySE_800878D0(1);
             D_800EC410_game.vibration = !D_800EC410_game.vibration;
         }
 
-        if (PRESSED(0x2000)) {
+        if (PRESSED(PAD_RIGHT)) {
             Sound_PlaySE_800878D0(1);
             D_800EC410_game.vibration = !D_800EC410_game.vibration;
         }
         break;
     case 3:
         if (D_800E53E0_pad.samples[D_800E53E0_pad.head].b[3] >= 0x29) {
-            Pad_Vibrate_8001418C(0, 1, 2);
+            Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 2);
         }
 
         if (D_800EC410_game.vibration != 0) {
             s = D_800E53E0_pad.samples[D_800E53E0_pad.head].b[1];
             if (s >= 11) {
-                Pad_Vibrate_8001418C(1, s * 2, 2);
+                Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, s * 2, 2);
                 DebugText_SetPosThunk_8008CD40(200, 200);
                 DebugText_PrintfForced_8008CCDC((u8 *)D_80137778_strVibPow, s * 2);
             }
         }
         break;
     case 4:
-        if (PRESSED(0xA000)) {
+        if (PRESSED((PAD_RIGHT | PAD_LEFT))) {
             Sound_PlaySE_800878D0(1);
             D_800EC410_game.remoteVib ^= 1;
         }

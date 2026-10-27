@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
+#include "padbuttons.h"
 
 extern u16 D_801403F8_raceFlags;
 extern s32 D_80140434_padPressed;
@@ -118,7 +119,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     s16 cmp;
     SkiGate *tbl;
 
-    if ((D_801403F8_raceFlags & 0x10) && (D_80140434_padPressed & 1)) {
+    if ((D_801403F8_raceFlags & 0x10) && (D_80140434_padPressed & PAD_L2)) {
         D_80140490_camRacer = (D_80140490_camRacer + 1) % 5;
     }
 
@@ -176,7 +177,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         i = D_801403B0_pad2Held;
     }
 
-    if ((i & 0xC) == 0xC && (D_801403F8_raceFlags & 0x40)) {
+    if ((i & (PAD_L1 | PAD_R1)) == (PAD_L1 | PAD_R1) && (D_801403F8_raceFlags & 0x40)) {
         {
             s32 ox;
             s32 oz;

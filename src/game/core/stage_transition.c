@@ -74,8 +74,8 @@ s32 Transition_StageStartInit_80095028(void) {
         D_800B38A4_stageStartState = 1;
     }
 
-    if ((D_800EC410_game.stage != 0x1F) && (D_800EC410_game.room != 0x4E) &&
-        (D_800EC410_game.room != 0x56) && (D_800EC410_game.stage != 0x21)) {
+    if ((D_800EC410_game.stage != 0x1F) && (D_800EC410_game.room != ROOM_AMUSEF1) &&
+        (D_800EC410_game.room != ROOM_AMUSEF9) && (D_800EC410_game.stage != 0x21)) {
         Cd_PlayXA_80011F6C((D_800EC410_game.frame % 5) + 4);
     }
 
@@ -101,8 +101,8 @@ s32 Transition_StageStartUpdate_80095110(void) {
         if (fly > 0) {
             fly--;
             if (fly == 0) {
-                Player_SetMode_8007B3D4(0);
-                Player_SetMode_8007B3D4(0xB);
+                Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
+                Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             }
 
             D_800EC2A0_player.flyWarpTimer = fly;
@@ -125,8 +125,8 @@ s32 Transition_StageStartUpdate_80095110(void) {
         break;
     case 3:
         StageClock_Start_8005DD48();
-        Game_Transition_8005D130((D_800EC410_game.transitionReq.h & 0x6000) | 3, D_800EC410_game.room, D_800EC410_game.entrance);
-        Player_SetMode_8007B3D4(0);
+        Game_Transition_8005D130((D_800EC410_game.transitionReq.h & 0x6000) | TRANSITION_PLAYING, D_800EC410_game.room, D_800EC410_game.entrance);
+        Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
 
         if (Room_EntryShowsHud_80097700() != 0) {
             Hud_ShowLivesPanel_800956E0(0, 0);
@@ -162,7 +162,7 @@ s32 Hud_ShowMonkeyPanel_80095324(s32 hold) {
         p->monkeyPhase = 0;
     }
 
-    D_800F4E70_hudPanels.flags |= 4;
+    D_800F4E70_hudPanels.flags |= HUD_MONKEYS;
     return 0;
 }
 
@@ -218,7 +218,7 @@ s32 Hud_DrawMonkeyPanel_8009537C(void) {
         if (w < 0) slideY = 0;
         break;
     case 4:
-        D_800F4E70_hudPanels.flags &= ~4;
+        D_800F4E70_hudPanels.flags &= ~HUD_MONKEYS;
         return 0;
     }
 
@@ -271,7 +271,7 @@ s32 Transition_LeaveStageUpdate_800955A4(void) {
         }
         break;
     case 4:
-        Game_Transition_8005D130(0x14, D_800EC410_game.room, D_800EC410_game.entrance);
+        Game_Transition_8005D130(TRANSITION_LEAVE_STAGE_END, D_800EC410_game.room, D_800EC410_game.entrance);
         break;
     }
 
@@ -280,7 +280,7 @@ s32 Transition_LeaveStageUpdate_800955A4(void) {
 
 // func_80095668 (0x80095668) stays its own file: a frozen legacy source, tools/legacy_asm.json.
 s32 Transition_LeaveStageEnd_800956A8(void) {
-    Game_Transition_8005D130(8, D_800EC410_game.room, D_800EC410_game.entrance);
+    Game_Transition_8005D130(TRANSITION_RESULTS, D_800EC410_game.room, D_800EC410_game.entrance);
     return 0;
 }
 
@@ -321,7 +321,7 @@ s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash) {
         p->hintsOffsetY = 0;
     }
 
-    D_800F4E70_hudPanels.flags |= 8;
+    D_800F4E70_hudPanels.flags |= HUD_LIVES;
     return 0;
 }
 
@@ -380,7 +380,7 @@ s32 Hud_DrawLivesPanel_80095770(void) {
         }
         break;
     case 4:
-        D_800F4E70_hudPanels.flags &= ~8;
+        D_800F4E70_hudPanels.flags &= ~HUD_LIVES;
         return 0;
     }
 
@@ -427,7 +427,7 @@ s32 Hud_DrawLivesPanel_80095770(void) {
 s32 Hud_ShowChipCounter_800959A0(s32 skipDropIn) {
     s32 timer;
 
-    D_800F4E70_hudPanels.flags |= 1;
+    D_800F4E70_hudPanels.flags |= HUD_CHIPS;
     timer = D_800F4E70_hudPanels.chipTimer;
 
     if (skipDropIn != 0) {
@@ -453,7 +453,7 @@ s32 Hud_ShowChipCounter_800959A0(s32 skipDropIn) {
 
 s32 Hud_DrawChipCounter_80095A04(void) {
     if (Hud_DrawChipCount_8005FDA0() != 0) {
-        D_800F4E70_hudPanels.flags &= ~1;
+        D_800F4E70_hudPanels.flags &= ~HUD_CHIPS;
     }
 
     return 0;

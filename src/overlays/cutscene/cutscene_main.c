@@ -33,20 +33,20 @@ s32 Cutscene_Main_80137B40(void) {
     }
 
     switch (D_800EC410_game.cutscene) {
-    case 0:
-        D_800EC410_game.gameMode = 8;
-        D_800EC410_game.room = 1;
+    case CUTSCENE_OP:
+        D_800EC410_game.gameMode = GAME_MODE_BRIEFING_FIRST;
+        D_800EC410_game.room = ROOM_AWORLD1;
         break;
-    case 1:
-        D_800EC410_game.gameMode = 0xD;
+    case CUTSCENE_INTER:
+        D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
         Save_MarkCutsceneSeen_80096620(1);
         break;
-    case 2:
-        D_800EC410_game.gameMode = 3;
+    case CUTSCENE_TITLE:
+        D_800EC410_game.gameMode = GAME_MODE_TITLE;
         break;
-    case 3:
-        D_800EC410_game.gameMode = 0xB;
-        D_800EC410_game.room = 0x4E;
+    case CUTSCENE_TAKEOFF:
+        D_800EC410_game.gameMode = GAME_MODE_STAGE;
+        D_800EC410_game.room = ROOM_AMUSEF1;
         Load_StartTable_80011104(1, 0x4E);
 
         for (;;) {
@@ -58,25 +58,25 @@ s32 Cutscene_Main_80137B40(void) {
             VSync(2);
         }
         break;
-    case 4:
-        D_800EC410_game.gameMode = 0x1D;
+    case CUTSCENE_END1:
+        D_800EC410_game.gameMode = GAME_MODE_CREDITS_END1;
         Save_MarkCutsceneSeen_80096620(4);
         break;
-    case 5:
-        D_800EC410_game.gameMode = 0xD;
+    case CUTSCENE_END2:
+        D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
         Save_MarkCutsceneSeen_80096620(5);
         break;
-    case 6:
-        D_800EC410_game.gameMode = 0x23;
+    case CUTSCENE_END3:
+        D_800EC410_game.gameMode = GAME_MODE_CARD_SAVE_PROMPT;
         break;
-    case 7:
+    case CUTSCENE_JUNGLE:
         Save_SetProgressByte_80096440(0xB, 5);
-        D_800EC410_game.gameMode = 0xA;
-        D_800EC410_game.room = 6;
+        D_800EC410_game.gameMode = GAME_MODE_BRIEFING;
+        D_800EC410_game.room = ROOM_JUNGLE1;
         break;
-    case 8:
-        D_800EC410_game.gameMode = 0xB;
-        D_800EC410_game.room = 0x56;
+    case CUTSCENE_SFIN_D2:
+        D_800EC410_game.gameMode = GAME_MODE_STAGE;
+        D_800EC410_game.room = ROOM_AMUSEF9;
         Load_StartTable_80011104(1, 0x56);
 
         for (;;) {

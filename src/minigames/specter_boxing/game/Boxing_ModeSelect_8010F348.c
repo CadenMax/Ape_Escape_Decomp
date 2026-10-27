@@ -202,12 +202,12 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
             }
 
             if (cur < 3) {
-                if ((D_80135D8C_padPressed & 0x1000) && cur > 0) {
+                if ((D_80135D8C_padPressed & PAD_UP) && cur > 0) {
                     cur--;
                     Boxing_PlaySE_80112038(1);
                 }
 
-                if ((D_80135D8C_padPressed & 0x4000) && cur < 2) {
+                if ((D_80135D8C_padPressed & PAD_DOWN) && cur < 2) {
                     cur++;
                     Boxing_PlaySE_80112038(1);
                 }
@@ -218,7 +218,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                     zoom++;
                 }
 
-                if (D_80135D8C_padPressed & 0x8000) {
+                if (D_80135D8C_padPressed & PAD_LEFT) {
                     sel--;
                     spin = -0x10;
 
@@ -229,7 +229,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
                     Boxing_PlaySE_80112038(1);
                 }
 
-                if (D_80135D8C_padPressed & 0x2000) {
+                if (D_80135D8C_padPressed & PAD_RIGHT) {
                     sel++;
                     spin = 0x10;
 
@@ -242,9 +242,9 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
             } else if (zoom != 0) {
                 zoom--;
             }
-        } while (!(D_80135D8C_padPressed & 0x860));
+        } while (!(D_80135D8C_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START)));
 
-        D_80135D0C_menuPadPort = !(D_80135DA4_pad1Pressed & 0x860);
+        D_80135D0C_menuPadPort = !(D_80135DA4_pad1Pressed & (PAD_CIRCLE | PAD_CROSS | PAD_START));
 
         if (cur != 0) {
             ret = D_8012D02C_modeActions[cur - 1];

@@ -161,13 +161,13 @@ s32 Pause_OptionsScreen_80082E3C(void) {
 
     switch (sel) {
     case 0:
-        if (btn & 0xA0F0) {
+        if (btn & (PAD_FACE | PAD_RIGHT | PAD_LEFT)) {
             D_800EC410_game.vibration ^= 1;
             Sound_PlaySE_800878D0(3);
         }
         break;
     case 1:
-        if (btn & 0xA0F0) {
+        if (btn & (PAD_FACE | PAD_RIGHT | PAD_LEFT)) {
             D_800EC410_game.stereo ^= 1;
             Sound_SetStereo_80087D3C(D_800EC410_game.stereo);
             Sound_PlaySE_800878D0(3);
@@ -176,15 +176,15 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     case 2:
         v = D_800BF050_pauseOptions.bgmVol;
 
-        if (btn & 0x2000) {
+        if (btn & PAD_RIGHT) {
             v += 8;
         }
 
-        if (btn & 0x8000) {
+        if (btn & PAD_LEFT) {
             v -= 8;
         }
 
-        if (btn & 0xA000) {
+        if (btn & (PAD_RIGHT | PAD_LEFT)) {
             Sound_PlaySE_800878D0(0x10);
         }
 
@@ -205,15 +205,15 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     case 3:
         v = D_800BF050_pauseOptions.seVol;
 
-        if (btn & 0x2000) {
+        if (btn & PAD_RIGHT) {
             v += 8;
         }
 
-        if (btn & 0x8000) {
+        if (btn & PAD_LEFT) {
             v -= 8;
         }
 
-        if (btn & 0xA000) {
+        if (btn & (PAD_RIGHT | PAD_LEFT)) {
             Sound_PlaySE_800878D0(0x10);
         }
 
@@ -232,7 +232,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         Sound_SetVolume_800863BC(v, D_800BF050_pauseOptions.bgmVol);
         break;
     case 4:
-        if (btn & 0xF0) {
+        if (btn & PAD_FACE) {
             Sound_ResetVolume_80086500(1);
             Sound_GetVolume_8008658C((struct VolumeOut *)&D_800BF050_pauseOptions.seVol);
             D_800EC410_game.vibration = 1;
@@ -243,19 +243,19 @@ s32 Pause_OptionsScreen_80082E3C(void) {
         break;
     }
 
-    if (btn & 0x1000) {
+    if (btn & PAD_UP) {
         sel--;
         Sound_PlaySE_800878D0(0);
     }
 
-    if (btn & 0x4000) {
+    if (btn & PAD_DOWN) {
         Sound_PlaySE_800878D0(0);
         sel++;
     }
 
     sel = (sel + 5) % 5;
 
-    if (btn & 0x800) {
+    if (btn & PAD_START) {
         Sound_PlaySE_800878D0(1);
         return -1;
     }

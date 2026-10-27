@@ -1359,9 +1359,9 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(MechanismList *c) {
                 obj->flags |= 0x8000;
                 c->state = 1;
                 c->unk6 = 0;
-                Pad_Vibrate_8001418C(0, 1, 3);
+                Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
                 EventCam_Start_8004D3BC(0);
-                D_800EC410_game.freezeFlags = 7;
+                D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
                 D_800EC2F8_playerFloorObj.v = -1;
 
                 if (obj->model >= 0) {

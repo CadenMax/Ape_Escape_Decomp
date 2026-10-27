@@ -1414,7 +1414,7 @@ s32 Mechanism_BreakOnContactUpdate_8013FA8C(Mechanism *g) {
 
         g->state = 1;
         Camera_Shake_80048A20(0);
-        Pad_Vibrate_8001418C(0, 1, 3);
+        Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
 
         a->flags |= 0x8000;
 

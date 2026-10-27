@@ -658,7 +658,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
             Cd_ReadFile_800112E4(0x1AB, 0x80136000);
             Cd_Sync_8001256C(0);
             GalaxyMonkey_Main_80137694();
-            D_800EC410_game.gameMode = 3;
+            D_800EC410_game.gameMode = GAME_MODE_TITLE;
             break;
         case 4:
             // v assigned inside the room store and room re-read into a: keeps the demo index's
@@ -666,7 +666,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
             D_800EC410_game.room = (v = *(u16 *)&D_800B36DC_debugDemoIdx) + 0x63;
             { s32 a = D_800EC410_game.room;
             // do/while(0): keeps the gameMode store after the room store (sched1 barrier); needed for the byte match
-            do { D_800EC410_game.gameMode = 0x24; } while (0);
+            do { D_800EC410_game.gameMode = GAME_MODE_ATTRACT_DEMO; } while (0);
             D_800EC410_game.demoIdx = v;
             Game_ResetActors_80010B50(a, v); }
             Load_StartTable_80011104(1, D_800EC410_game.room);
@@ -684,7 +684,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         }
       }
     } else {
-        D_800EC410_game.gameMode = 3;
+        D_800EC410_game.gameMode = GAME_MODE_TITLE;
     }
 
     return 0;
@@ -733,22 +733,22 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
     addPrim(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC410_game.prim);
     D_800EC410_game.prim = (POLY_G4 *)D_800EC410_game.prim + 1;
     b0 = D_800E53E0_pad.changed & D_800E53E0_pad.held;
-    if (b0 & 0x800) {
+    if (b0 & PAD_START) {
         Sound_PlaySE_800878D0(2);
 
         if (D_800B3690_debugMinigameCursor < 2) {
             return D_800B3690_debugMinigameCursor;
         }
-    } else if (b0 & 0x100) {
+    } else if (b0 & PAD_SELECT) {
         Sound_PlaySE_800878D0(2);
         return 999;
-    } else if (b0 & 0x1000) {
+    } else if (b0 & PAD_UP) {
         Sound_PlaySE_800878D0(0);
 
         if (--D_800B3690_debugMinigameCursor < 0) {
             D_800B3690_debugMinigameCursor = 1;
         }
-    } else if (b0 & 0x4000) {
+    } else if (b0 & PAD_DOWN) {
         Sound_PlaySE_800878D0(0);
 
         if (++D_800B3690_debugMinigameCursor >= 2) {
@@ -762,9 +762,9 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
 
         i--;
         btn = D_800E53E0_pad.changed & D_800E53E0_pad.held;
-        if (btn & 0x8000) {
+        if (btn & PAD_LEFT) {
             D_800B36D8_debugSceneIdx--;
-        } else if (btn & 0x2000) {
+        } else if (btn & PAD_RIGHT) {
             D_800B36D8_debugSceneIdx++;
         }
 
@@ -783,9 +783,9 @@ s32 DebugMinigameMenu_Update_8008D5EC(void) {
 
         i--;
         btn = D_800E53E0_pad.changed & D_800E53E0_pad.held;
-        if (btn & 0x8000) {
+        if (btn & PAD_LEFT) {
             D_800B36DC_debugDemoIdx--;
-        } else if (btn & 0x2000) {
+        } else if (btn & PAD_RIGHT) {
             D_800B36DC_debugDemoIdx++;
         }
 

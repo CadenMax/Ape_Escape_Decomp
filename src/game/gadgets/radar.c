@@ -127,7 +127,7 @@ void Radar_UpdateGadget_80099E50(void) {
     Sprt *p;
     Game *g;
 
-    if (D_800EC410_game.freezeFlags & 1) {
+    if (D_800EC410_game.freezeFlags & FREEZE_PLAYER) {
         Radar_DrawGadget_8009A5C8(D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, D_800EC410_game.frame << 7);
         return;
     }
@@ -175,7 +175,7 @@ void Radar_UpdateGadget_80099E50(void) {
                 D_800F51E0_gadgets.u.radar.voiceSignal = Sound_PlayLooped_800879B8(0, 0x26);
             } else {
                 Sound_SetSEPitch_80087D00(0x26, D_800F51E0_gadgets.u.radar.voiceSignal, n * 80 + 0x1000);
-                Pad_Vibrate_8001418C(1, n * 4 + 0x28, 2);
+                Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, n * 4 + 0x28, 2);
             }
         } else {
             Model_SetFlatColour_80020A40((ModelHdr **)&D_800EC230_radarSignalModel, ((D_800EC410_game.frame & 0x1F) << 8) | 0x20, 0, 6, 0x202020);

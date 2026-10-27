@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "minigame_pad.h"
+#include "libpad.h"
 
 extern u16 D_80135D0A_playerFlags;
 extern s16 D_80135E2C_padState[2];
@@ -22,11 +23,11 @@ void Boxing_PollPads_80113448(void) {
         r = PadGetState(k);
         if (r < 2) {
             D_80135E2C_padState[i] = 0;
-        } else if (r == 2) {
+        } else if (r == PadStateFindCTP1) {
             D_80135D0A_playerFlags |= 0x200 << (i * 2);
             PadSetAct(k, &D_8016A468_padAct[i].unk1, 3);
             D_80135E2C_padState[i] = 2;
-        } else if (r == 6) {
+        } else if (r == PadStateStable) {
             D_80135D0A_playerFlags |= 0x100 << (i * 2);
 
             switch (D_80135E2C_padState[i]) {

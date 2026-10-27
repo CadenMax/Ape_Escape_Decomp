@@ -1048,7 +1048,7 @@ void Zako_Generator2_80057A48(void) {
             D_800E7860_zakoGen.live++;
         } else if (dist < z->searchRadius && z->areaRadius < dist &&
                    Zako_SpawnType_80056BE4(z->type, 0, D_800E7860_zakoGen.slot) != 0) {
-            if (D_800EC410_game.room == 0x2C) {
+            if (D_800EC410_game.room == ROOM_CIVILB5) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 D_800E7860_zakoGen.timer = (D_800AE9D0_rand1 >> 8) + 0xF0;
             } else {
@@ -1146,7 +1146,7 @@ void Zako_InitGenerator_80057FF0(Zako *z, s32 type, s32 param) {
 
     switch (type) {
     case 0x6F:
-        if (D_800EC410_game.room == 0x4C) {
+        if (D_800EC410_game.room == ROOM_AMUSED5) {
             Zako_Kill_80051EB8(z, 0);
         }
         break;

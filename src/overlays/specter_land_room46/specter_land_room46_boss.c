@@ -426,32 +426,32 @@ void SpecterLand_Room46Boss_DebrisUpdate_8013DA4C(void) {
 // ---- Rumble and item drop -------------------------------------------------
 
 void SpecterLand_Room46Boss_RumbleHit_8013DE1C(void) {
-    Pad_Vibrate_8001418C(1, 0xC8, 0xA);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 0xA);
 }
 
 void SpecterLand_Room46Boss_RumbleLow_8013DE44(void) {
-    Pad_Vibrate_8001418C(1, 0x3C, 2);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x3C, 2);
 }
 
 void SpecterLand_Room46Boss_RumbleHigh_8013DE6C(void) {
-    Pad_Vibrate_8001418C(1, 0x78, 2);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x78, 2);
 }
 
 void SpecterLand_SeekerDropItem_8013DE94(int pos) {
     int item;
     unsigned int temp;
 
-    item = 1;
+    item = ITEM_COOKIE;
 
     if (D_800EC388_playerCookies >= 3) {
         temp = ((*(unsigned short *)&D_800AE9D0_rand1) * 5) + 1;
         (*(unsigned short *)&D_800AE9D0_rand1) = temp;
 
         if ((temp >> 8) & 1) {
-            item = 6;
+            item = ITEM_FLASH_BULLET;
 
             if (D_800EC410_game.slingFlashMax == D_800F5281_slingAmmoFlash) {
-                item = 3;
+                item = ITEM_ENERGY_CHIP;
             }
         }
     }
@@ -1047,7 +1047,7 @@ s32 SpecterLand_Room46Boss_Camera_8013F1AC(s32 cam) {
 
     scr->eyeTarget.vx = (scr->eyeTarget.vx < 0x80) ? 0x80 : ((scr->eyeTarget.vx > 0xB80) ? 0xB80 : scr->eyeTarget.vx);
 
-    if ((D_800EC392_heldGadget == 3) && (D_800E69D6_camSlingshotAim != 1)) {
+    if ((D_800EC392_heldGadget == GADGET_SLINGSHOT) && (D_800E69D6_camSlingshotAim != 1)) {
         Slingshot_AimMarker_8004AF98((CameraActor *)cam);
     }
 
@@ -1828,7 +1828,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
                     SpecterLand_Room46Boss_SeekersClear_8013E1AC();
                     SpecterLand_Room46Boss_SetState_8013EF00(0x19);
                     D_8014188C_stateTimer = 0x82;
-                    Player_SetMode_8007B3D4(0xE);
+                    Player_SetMode_8007B3D4(PLAYER_MODE_LOCK);
                 }
             } else {
                 Effect_Spawn_80069918(0x117, &weakFxPos);

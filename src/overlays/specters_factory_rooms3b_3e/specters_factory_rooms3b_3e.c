@@ -431,7 +431,7 @@ void ZakoAI_Type3F_EndShot_8013D890(Type3FEndShotActor* actor,s32 enabled) {
             p.vx=actor->x;
             p.vy=actor->y;
             p.vz=actor->z;
-            Items_Drop_80083B78(1,&p,3,0);
+            Items_Drop_80083B78(ITEM_COOKIE,&p,3,0);
         }
     }
 }
@@ -1549,7 +1549,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
         }
 
         if (a->animFrame >= a->animTable[a->anim].end) {
-            if ((a->flags.w & 1) && D_800EC410_game.playerMode == 7) {
+            if ((a->flags.w & 1) && D_800EC410_game.playerMode == PLAYER_MODE_GRABBED) {
                 a->state = 0xA;
                 a->anim = 7;
                 a->animFrame = a->animTable[7].start;

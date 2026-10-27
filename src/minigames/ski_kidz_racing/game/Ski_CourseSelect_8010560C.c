@@ -4,6 +4,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "ski.h"
+#include "padbuttons.h"
 
 // Declared as returning s32 and taking v as s32 * and p, tpage and clut as s32 (the definition returns struct PGT4 *
 // and takes SVECTOR *, struct PGT4 *, s16 and s16): the shipped code in this file needs it.
@@ -499,12 +500,12 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
         AddPrim(D_801403A4_curOt + 0x43E, &D_8015F228_textDrawModes[D_801403D0_bufIdx]);
 
         if (timer == 0) {
-            if (D_80140434_padPressed & 0x860) {
+            if (D_80140434_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) {
                 timer = 1;
                 Ski_PlaySE_8011F2E0(0);
             }
 
-            if (D_80140434_padPressed & 0x1000) {
+            if (D_80140434_padPressed & PAD_UP) {
                 if (--cur < 0) {
                     cur = 2;
                 }
@@ -513,7 +514,7 @@ s16 Ski_CourseSelect_8010560C(u16 flags) {
                 Ski_PlaySE_8011F2E0(1);
             }
 
-            if (D_80140434_padPressed & 0x4000) {
+            if (D_80140434_padPressed & PAD_DOWN) {
                 if (++cur >= 3) {
                     cur = 0;
                 }

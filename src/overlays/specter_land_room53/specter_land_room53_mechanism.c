@@ -278,7 +278,7 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Mechanism *self) {
     case 3:
         if (D_800E6A7E_zako0Status == 1) {
             self->state = 5;
-            Player_SetMode_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             Game_Transition_8005D130(0x1F, D_800EC410_game.room, D_800EC410_game.entrance);
         }
         break;
@@ -286,7 +286,7 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Mechanism *self) {
         if (Cutscene_IsActive_8009B880() == 0) {
             self->state = 5;
             Sound_SetBGMVolume_80086488(0, 0);
-            Player_SetMode_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             n = D_800EC410_game.triggerZoneCount;
             list = D_800EC410_game.triggerZones;
 

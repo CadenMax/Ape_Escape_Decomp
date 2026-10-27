@@ -131,15 +131,15 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
 
             e->unk8 = 0x300;
             e->unkA = 0;
-            Pad_Vibrate_8001418C(0, 1, 5);
+            Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 5);
             room = D_800EC410_game.room;
-            if (room == 7) {
+            if (room == ROOM_JUNGLE2) {
                 Sound_PlaySE_800878D0(0xB5);
-            } else if (room == 0x51 || room == 0x52 || room == 0x54) {
+            } else if (room == ROOM_AMUSEF4 || room == ROOM_AMUSEF5 || room == ROOM_AMUSEF7) {
                 Sound_PlaySE_800878D0(0xB3);
-            } else if (room == 0x32) {
+            } else if (room == ROOM_CASTLE6) {
                 Sound_PlaySE_800878D0(0xB6);
-            } else if (room == 0x47) {
+            } else if (room == ROOM_AMUSEC1) {
                 Sound_PlaySE_800878D0(0xAE);
             }
 
@@ -173,13 +173,13 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             e->state = 2;
         }
 
-        if (D_800EC410_game.room == 0x19) {
+        if (D_800EC410_game.room == ROOM_WORMHL2) {
             Sound_PlaySE_800878D0(0xBB);
         }
 
         e->unk8 = 0x300;
         e->unkA = 0;
-        Pad_Vibrate_8001418C(0, 1, 5);
+        Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 5);
         c2 = &D_800EC2A0_player;
         v.vx = c2->posX + c2->moveX - obj->x;
         v.vy = 0;
@@ -312,7 +312,7 @@ s32 ReflectWall_Update_80093FE4(Mechanism *ent) {
         case 4:
         case 6:
             d = Collision_DiagonalDistance_80077518(0, (VECTOR *)&D_800EC2A0_player.posX, (SVECTOR *)item, (VECTOR *)foot);
-            if (D_800EC410_game.room == 0x54 && ent->unkC < d) {
+            if (D_800EC410_game.room == ROOM_AMUSEF7 && ent->unkC < d) {
                 return 0;
             }
 
@@ -353,9 +353,9 @@ s32 ReflectWall_Update_80093FE4(Mechanism *ent) {
         D_800EC2A0_player.dir.vz = push.vz;
         ent->state = 1;
 
-        if (D_800EC410_game.room == 0x15) {
+        if (D_800EC410_game.room == ROOM_KAIGAN2) {
             Sound_PlaySE_800878D0(0xB3);
-        } else if (D_800EC410_game.room == 0x54) {
+        } else if (D_800EC410_game.room == ROOM_AMUSEF7) {
             Sound_PlaySE_800878D0(0xB4);
         }
 

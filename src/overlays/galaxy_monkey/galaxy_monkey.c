@@ -629,10 +629,10 @@ s32 GalaxyMonkey_SetupPadActuators_8013628C(s32 mode, s32 port, s32 padid) {
     }
 
     if (!(D_8013FC38_players.pl[port].padFlags & 1)) {
-        if (PadInfoMode(padid, 1, 0) != 7) {
-            n = PadInfoMode(padid, 4, -1);
+        if (PadInfoMode(padid, InfoModeCurID, 0) != 7) {
+            n = PadInfoMode(padid, InfoModeIdTable, -1);
             for (i = 0; i < n; i++) {
-                if (PadInfoMode(padid, 4, i) == 7) {
+                if (PadInfoMode(padid, InfoModeIdTable, i) == 7) {
                     if (PadSetMainMode(padid, i, 3)) {
                         D_8013FC38_players.pl[port].padFlags = 1;
                     }
@@ -644,7 +644,7 @@ s32 GalaxyMonkey_SetupPadActuators_8013628C(s32 mode, s32 port, s32 padid) {
             return -1;
         }
 
-        if (PadSetMainMode(padid, PadInfoMode(padid, 3, 0), 3)) {
+        if (PadSetMainMode(padid, PadInfoMode(padid, InfoModeCurExOffs, 0), 3)) {
             D_8013FC38_players.pl[port].padFlags = 1;
         }
 
@@ -653,9 +653,9 @@ s32 GalaxyMonkey_SetupPadActuators_8013628C(s32 mode, s32 port, s32 padid) {
 
     n = PadInfoAct(padid, -1, 0);
     for (i = 0; i < n; i++) {
-        t = PadInfoAct(padid, i, 1);
+        t = PadInfoAct(padid, i, InfoActFunc);
         if (t == 1) {
-            switch (PadInfoAct(padid, i, 2)) {
+            switch (PadInfoAct(padid, i, InfoActSub)) {
             case 2:
                 D_8013FC38_players.pl[port].actAlign[0] = i;
                 break;
@@ -682,21 +682,21 @@ void GalaxyMonkey_PollPadState_801364EC(void) {
         idx = i * 0x10;
         r = PadGetState(idx);
         switch (r) {
-        case 0:
+        case PadStateDiscon:
             GalaxyMonkey_SetupPadActuators_8013628C(0, i, idx);
             break;
-        case 2:
+        case PadStateFindCTP1:
             if (D_800E5390_padBufs[i].id != 0x73) {
                 D_800E5390_padBufs[i].status = 0xFF;
                 D_800E5390_padBufs[i].id = 0;
             }
             break;
-        case 1:
+        case PadStateFindPad:
             if (!(D_8013FC38_players.pl[i].padFlags & 1)) {
                 GalaxyMonkey_SetupPadActuators_8013628C(0, i, idx);
             }
             break;
-        case 6:
+        case PadStateStable:
             if (D_8013FC38_players.pl[i].padFlags != 3) {
                 GalaxyMonkey_SetupPadActuators_8013628C(1, i, idx);
             }
@@ -1216,7 +1216,7 @@ void GalaxyMonkey_Main_80137694(void) {
     Sound_StopAndUnload_800870A8(0);
     VSyncCallback(Game_VSyncCallback_8005CF54);
     Pad_Setup_80012CA0(0);
-    D_800EC410_game.gameMode = 0xD;
+    D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
     Load_NowLoading_80011754();
 }
 

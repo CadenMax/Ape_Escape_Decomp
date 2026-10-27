@@ -148,12 +148,12 @@ s32 CardMenu_NameEntryInput_8013B6E4(void) {
     }
 
     m = D_800E53E0_pad.changed & D_800E53E0_pad.held;
-    if (m & 0x800) {
+    if (m & PAD_START) {
         Sound_PlaySE_800878D0(2);
         return 1;
     }
 
-    if (m & 0x60) {
+    if (m & (PAD_CIRCLE | PAD_CROSS)) {
         Sound_PlaySE_800878D0(3);
         D_8013C5E0_name[D_8013C5CA_namePos] = D_8013C570_charGrid[D_8013C5C8_gridCursor + D_8013C5CE_pageBase];
 
@@ -161,12 +161,12 @@ s32 CardMenu_NameEntryInput_8013B6E4(void) {
             D_8013C5CA_namePos = 4;
         }
 
-        if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x20) {
+        if (D_800E53E0_pad.changed & D_800E53E0_pad.held & PAD_CIRCLE) {
             D_8013C5F0_buttonPressTimers[1] = 4;
         } else {
             D_8013C5F0_buttonPressTimers[0] = 4;
         }
-    } else if (m & 0x80) {
+    } else if (m & PAD_SQUARE) {
         Sound_PlaySE_800878D0(1);
         D_8013C5E0_name[D_8013C5CA_namePos] = 0xEF;
 
@@ -175,7 +175,7 @@ s32 CardMenu_NameEntryInput_8013B6E4(void) {
         }
 
         D_8013C5F0_buttonPressTimers[4] = 4;
-    } else if (m & 0x8) {
+    } else if (m & PAD_R1) {
         Sound_PlaySE_800878D0(0xB);
         D_8013C5F0_buttonPressTimers[3] = 4;
 
@@ -220,7 +220,7 @@ s32 CardMenu_NameEntryInput_8013B6E4(void) {
             D_8013C560_nameLabelShown[3] = 1;
             break;
         }
-    } else if (m & 0x4) {
+    } else if (m & PAD_L1) {
         Sound_PlaySE_800878D0(0xB);
         D_8013C5F0_buttonPressTimers[2] = 4;
 
@@ -267,7 +267,7 @@ s32 CardMenu_NameEntryInput_8013B6E4(void) {
         }
     }
 
-    if (D_800E5548_padRepeat == 0x1000) {
+    if (D_800E5548_padRepeat == PAD_UP) {
         Sound_PlaySE_800878D0(0);
 
         if ((D_8013C5C8_gridCursor -= D_8013C5D2_pageColumns) < 0) {
@@ -275,7 +275,7 @@ s32 CardMenu_NameEntryInput_8013B6E4(void) {
         }
     }
 
-    if (D_800E5548_padRepeat == 0x4000) {
+    if (D_800E5548_padRepeat == PAD_DOWN) {
         Sound_PlaySE_800878D0(0);
 
         if ((D_8013C5C8_gridCursor += D_8013C5D2_pageColumns) >= D_8013C5D0_pageSize) {
@@ -283,7 +283,7 @@ s32 CardMenu_NameEntryInput_8013B6E4(void) {
         }
     }
 
-    if (D_800E5548_padRepeat == 0x2000) {
+    if (D_800E5548_padRepeat == PAD_RIGHT) {
         Sound_PlaySE_800878D0(0);
 
         if (++D_8013C5C8_gridCursor >= D_8013C5D0_pageSize) {
@@ -291,7 +291,7 @@ s32 CardMenu_NameEntryInput_8013B6E4(void) {
         }
     }
 
-    if (D_800E5548_padRepeat == 0x8000) {
+    if (D_800E5548_padRepeat == PAD_LEFT) {
         Sound_PlaySE_800878D0(0);
 
         if (--D_8013C5C8_gridCursor < 0) {

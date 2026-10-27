@@ -251,7 +251,7 @@ s32 Room_CheckTriggerZones_80010D80(s32 mode) {
         return -1;
     }
 
-    if (D_800EC410_game.gameMode == 0x24) {
+    if (D_800EC410_game.gameMode == GAME_MODE_ATTRACT_DEMO) {
         return -1;
     }
 
@@ -263,10 +263,10 @@ s32 Room_CheckTriggerZones_80010D80(s32 mode) {
         z = zones + i;
 
         if (mode == 0) {
-            if (z->type == 2 && D_800EC410_game.gameMode == 0x11) {
+            if (z->type == 2 && D_800EC410_game.gameMode == GAME_MODE_TRAINING) {
                 if (ABSDIFF(D_800EC2A0_player.posX, z->x) < z->hx && ABSDIFF(D_800EC2A0_player.posY, z->y) < z->hy &&
                     ABSDIFF(D_800EC2A0_player.posZ, z->z) < z->hz) {
-                    Game_Transition_8005D130(0x16, D_800EC410_game.room, D_800EC410_game.entrance);
+                    Game_Transition_8005D130(TRANSITION_TRAINING_DONE, D_800EC410_game.room, D_800EC410_game.entrance);
                     return -1;
                 }
             } else {
@@ -462,7 +462,7 @@ s32 Load_StartsAtFirstFile_800115F4(s16 from, s16 to) {
     s32 count;
     s32 i;
 
-    if (D_800EC410_game.transitionReq.b == 0xB) {
+    if (D_800EC410_game.transitionReq.b == TRANSITION_RESPAWN) {
         return 0;
     }
 
@@ -663,7 +663,7 @@ s32 Minigame_Run_80011A2C(s32 id) {
 
     Sound_RestoreVolume_800865D4();
     Load_NowLoading_80011754();
-    D_800EC410_game.gameMode = 3;
+    D_800EC410_game.gameMode = GAME_MODE_TITLE;
     return 0;
 }
 
@@ -693,9 +693,9 @@ s32 Cd_LoadFileTable_80011CF8(void) {
 
     base = CdPosToInt(pos);
 
-    while (CdControl(2, pos, 0) == 0) {
+    while (CdControl(CdlSetloc, pos, 0) == 0) {
     }
-    while (CdRead(1, D_800B7F10_fileTable, 0x80) == 0) {
+    while (CdRead(1, D_800B7F10_fileTable, CdlModeSpeed) == 0) {
     }
 
     CdReadSync(0, result);
@@ -748,9 +748,9 @@ s32 Cd_LoadFileTable_80011CF8(void) {
     }
 
     param[0] = 0xC8;
-    while (CdControlB(0xE, param, 0) == 0) {
+    while (CdControlB(CdlSetmode, param, 0) == 0) {
     }
-    while (CdControlB(0xC, 0, 0) == 0) {
+    while (CdControlB(CdlDemute, 0, 0) == 0) {
     }
 
     return 0;
@@ -812,10 +812,10 @@ s32 Cd_XAManage_80012110(void) {
     ret = CdSync(1, 0);
     mode = ret;
     switch (mode) {
-    case 2:
+    case CdlComplete:
         if (D_800E3950_cd.wait == 0) {
             if (D_800E3950_cd.ticks % 10 != 0) {
-                if (CdControl(0x11, 0, result) != 0) {
+                if (CdControl(CdlGetlocP, 0, result) != 0) {
                     sector = CdPosToInt(&result[5]);
                     D_800E3950_cd.xaSector = sector;
 
@@ -830,7 +830,7 @@ s32 Cd_XAManage_80012110(void) {
                     printf(D_800A41C0_strGetLocPError);
                 }
             } else {
-                CdControl(1, 0, result);
+                CdControl(CdlNop, 0, result);
 
                 if (result[0] & 5) {
                     printf(D_800A41D8_strXaManageResult, result[0]);
@@ -840,11 +840,11 @@ s32 Cd_XAManage_80012110(void) {
             D_800E3950_cd.wait--;
         }
         break;
-    case 0:
+    case CdlNoIntr:
         printf(D_800A41F0_strXaManageNoIntr);
         break;
-    case 5:
-        CdControl(1, 0, result);
+    case CdlDiskError:
+        CdControl(CdlNop, 0, result);
         printf(D_800A4204_strCdDiskErrorStatus, result[0]);
 
         if (D_800E3950_cd.state & 0x10000) {
@@ -951,14 +951,14 @@ void Cd_Manage_800125B8(void) {
         }
         break;
     case 0xE0000:
-        while (CdControlB(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result) == 0) {
+        while (CdControlB(CdlSetmode, &D_800E3950_cd.mode, D_800E3950_cd.result) == 0) {
         }
 
         D_800E3950_cd.readPtr = D_800E3950_cd.readDst;
         e = &D_800E3950_cd.q[D_800E3950_cd.tail];
         D_800E3950_cd.readLeft = D_800E3950_cd.readCount;
 
-        if (CdControlB(6, e->param, (void *)e->result) == 1) {
+        if (CdControlB(CdlReadN, e->param, (void *)e->result) == 1) {
             D_800E3950_cd.issueTime = VSync(-1);
             D_800E3950_cd.state = 0x40000;
             CdReadyCallback(Cd_ReadyCallback_800128C8);
@@ -966,25 +966,25 @@ void Cd_Manage_800125B8(void) {
         }
         break;
     case 0xF0000:
-        if (CdSync(1, 0) == 2 && CdLastCom() == 1) {
+        if (CdSync(1, 0) == CdlComplete && CdLastCom() == 1) {
             f = p->result[0];
             if (f & 0x10) {
-                CdControl(1, 0, D_800E3950_cd.result);
+                CdControl(CdlNop, 0, D_800E3950_cd.result);
             } else if (f & 2) {
                 D_800E3950_cd.state = 0x50000;
             } else {
-                while (CdControlB(7, 0, D_800E3950_cd.result) == 0) {
+                while (CdControlB(CdlStandby, 0, D_800E3950_cd.result) == 0) {
                 }
-                while (CdControlB(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result) == 0) {
+                while (CdControlB(CdlSetmode, &D_800E3950_cd.mode, D_800E3950_cd.result) == 0) {
                 }
             }
         } else {
-            CdControl(1, 0, D_800E3950_cd.result);
+            CdControl(CdlNop, 0, D_800E3950_cd.result);
         }
         break;
     default:
         switch (CdSync(1, 0)) {
-        case 2:
+        case CdlComplete:
             if (D_800E3950_cd.tail != D_800E3950_cd.head) {
                 Cd_Issue_80012A0C(&D_800E3950_cd.q[D_800E3950_cd.tail]);
             } else {
@@ -995,7 +995,7 @@ void Cd_Manage_800125B8(void) {
                 D_800E3950_cd.state = 0;
             }
             break;
-        case 5:
+        case CdlDiskError:
             printf(D_800A4274_strCdManageDiskError);
 
             if (D_800E3950_cd.state == 0x40000) {
@@ -1003,7 +1003,7 @@ void Cd_Manage_800125B8(void) {
                 printf(D_800A4290_strCdReadRetryEr);
             } else {
                 D_800E3950_cd.state = 0xF0000;
-                CdControl(1, 0, D_800E3950_cd.result);
+                CdControl(CdlNop, 0, D_800E3950_cd.result);
             }
             break;
         }
@@ -1063,7 +1063,7 @@ s32 Cd_Issue_80012A0C(CdCommand *c) {
         p->readCount = p->readLeft = c->data[2];
         p->readFlag = c->flag;
 
-        if (CdControl(6, c->param, (void *)c->result) == 1) {
+        if (CdControl(CdlReadN, c->param, (void *)c->result) == 1) {
             CdReadyCallback(Cd_ReadyCallback_800128C8);
             D_800E3950_cd.state = 0x40000;
             c->com = 9;

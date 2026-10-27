@@ -409,7 +409,7 @@ void Effect_UpdateChunks_800705C0(void) {
     u32 uu, vv, cl, du, dv;
     u32 uv1;
 
-    flag = (D_800EC410_game.room == 0x23) << 25;
+    flag = (D_800EC410_game.room == ROOM_SNOWYC3) << 25;
     scr->cam = D_800E7980_viewMatrix;
 
     for (i = 31, e = D_800BB500_chunks; i >= 0; i--, e++) {

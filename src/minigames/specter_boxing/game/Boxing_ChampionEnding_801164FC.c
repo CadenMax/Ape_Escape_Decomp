@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+#include "padbuttons.h"
 
 typedef struct Mode {
     u32 w[3];
@@ -135,7 +136,7 @@ void Boxing_ChampionEnding_801164FC(s16 digit) {
             Boxing_SetCrowdFade_8011057C(-4);
         }
 
-        if (D_80135D8C_padPressed & 0x800) {
+        if (D_80135D8C_padPressed & PAD_START) {
             break;
         }
     }

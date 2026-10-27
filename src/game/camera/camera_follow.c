@@ -22,6 +22,7 @@
 #include "sound.h"
 #include "collision.h"
 #include "matrix.h"
+#include "gadget.h"
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
@@ -313,11 +314,11 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
         cam->inputYaw = 0;
 
         if ((stickX != 0) || ((cam->swingTimer == 0) && (cam->recenterTimer == 0))) {
-            if (((u32)D_800E5538_padHeld.samples[0].w & 0x2000) || (stickX > 0)) {
+            if (((u32)D_800E5538_padHeld.samples[0].w & PAD_RIGHT) || (stickX > 0)) {
                 cam->inputYaw = 0x22;
                 cam->stillFrames = 0;
                 cam->clearFrames = 0;
-            } else if (((u32)D_800E5538_padHeld.samples[0].w & 0x8000) || (stickX < 0)) {
+            } else if (((u32)D_800E5538_padHeld.samples[0].w & PAD_LEFT) || (stickX < 0)) {
                 cam->inputYaw = -0x22;
                 cam->stillFrames = 0;
                 cam->clearFrames = 0;
@@ -326,7 +327,7 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
 
         cam->inputEyeY = 0;
 
-        if (((u32)D_800E5538_padHeld.samples[0].w & 0x1000) || (stickY > 0)) {
+        if (((u32)D_800E5538_padHeld.samples[0].w & PAD_UP) || (stickY > 0)) {
             limit = scratch[0xD] - 0x404;
             cam->inputEyeY = -0x30;
 
@@ -335,7 +336,7 @@ void Camera_ReadDpad_8004925C(CameraActor *cam) {
             }
         }
 
-        if (((u32)D_800E5538_padHeld.samples[0].w & 0x4000) || (stickY < 0)) {
+        if (((u32)D_800E5538_padHeld.samples[0].w & PAD_DOWN) || (stickY < 0)) {
             limit = scratch[0xD] + 0x100;
             cam->inputEyeY = 0x30;
 
@@ -454,7 +455,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
             dist = 0x26C;
         }
 
-        if (D_800EC410_game.playerMode == 10) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_IDLE_ANIM) {
             dist = 0x2F8;
             ofsA = -0x32;
             ofsB = -0x64;
@@ -504,7 +505,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
 
         k = 0x40 - m;
         cam->yawDiff = cam->yawDiff * k / (k + 1);
-    } else if (cam->stillFrames >= 0x12 && sc->focusDirDot < 0xF3C && D_800EC410_game.playerMode != 10) {
+    } else if (cam->stillFrames >= 0x12 && sc->focusDirDot < 0xF3C && D_800EC410_game.playerMode != PLAYER_MODE_IDLE_ANIM) {
         k = cam->stillFrames - 0x12;
         if (k > 0) {
             if (k < 0x31) {
@@ -531,7 +532,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     if (cam->recenterTimer != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x80) {
         cam->dist += dist - 0x80;
         cam->dist /= 2;
-    } else if (D_800EC410_game.playerMode == 10) {
+    } else if (D_800EC410_game.playerMode == PLAYER_MODE_IDLE_ANIM) {
         cam->dist = (cam->dist * 7 + dist) / 8;
     } else {
         if (cam->dist > dist + 0x100) {
@@ -683,7 +684,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         }
     }
 
-    if ((s16)sc->atTargetY > 0 && D_800EC410_game.room != 7) {
+    if ((s16)sc->atTargetY > 0 && D_800EC410_game.room != ROOM_JUNGLE2) {
         sc->atTargetY = 0;
     }
 
@@ -691,7 +692,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     sc->eyeTargetZ = cam->at.vz + (rsin(cam->yaw) * cam->dist >> 12);
     sc->eyeTargetY = sc->posY + (ofsB - 0x80);
 
-    if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
+    if (D_800EC392_heldGadget == GADGET_SLINGSHOT && D_800E69D6_camSlingshotAim != 1) {
         Slingshot_AimMarker_8004AF98(cam);
     }
 
@@ -724,7 +725,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         cam->baseDist = (cam->baseDist * 3 + 0x460) / 4;
     }
 
-    if (!(D_800EC410_game.freezeFlags & 1) && cam->swingTimer == 0) {
+    if (!(D_800EC410_game.freezeFlags & FREEZE_PLAYER) && cam->swingTimer == 0) {
         sc->eyeTargetX += sc->moveX * 3 / 2;
         sc->eyeTargetZ += sc->moveZ * 3 / 2;
     }
@@ -819,7 +820,7 @@ s32 Camera_IsSpecterLandRide_8004A960(void) {
 
     ret = 0;
 
-    if (D_800EC410_game.playerMode == 2) {
+    if (D_800EC410_game.playerMode == PLAYER_MODE_SPECTER_RIDE) {
         tmp = D_800EC410_game.room - 0x48;
         ret = tmp < 5U;
     }
@@ -835,11 +836,11 @@ s32 RCCar_UseAimCamera_8004A998(void) {
         return 0;
     }
 
-    return (D_800EC392_heldGadget == 7) && (D_800F5B50_rcCarActive != 0) && (D_800EC410_game.playerMode == 0) &&
-           (D_800EC410_game.room != 0x3A) && (D_800EC410_game.room != 0x35) &&
-           (D_800EC410_game.room != 0x36) && (D_800EC410_game.room != 0x50) &&
-           (D_800EC410_game.room != 0x52) && (D_800EC410_game.room != 0x54) &&
-           (D_800EC410_game.room != 0x61);
+    return (D_800EC392_heldGadget == GADGET_RC_CAR) && (D_800F5B50_rcCarActive != 0) && (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) &&
+           (D_800EC410_game.room != ROOM_PLANTB3) && (D_800EC410_game.room != ROOM_MACHIA1) &&
+           (D_800EC410_game.room != ROOM_MACHIA2) && (D_800EC410_game.room != ROOM_AMUSEF3) &&
+           (D_800EC410_game.room != ROOM_AMUSEF5) && (D_800EC410_game.room != ROOM_AMUSEF7) &&
+           (D_800EC410_game.room != ROOM_TUTO6);
 }
 
 // Sets the follow camera's rcAim = 1 (Gadget_Switch): the RC-car camera turns focusDir toward the car.
@@ -952,13 +953,13 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
 
     angle = D_800E53E0_pad.stick.b[2] / 4;
 
-    if (D_800E53E0_pad.held & 0x8000) {
+    if (D_800E53E0_pad.held & PAD_LEFT) {
         angle -= 0x18;
     }
 
     rot = angle;
 
-    if (D_800E53E0_pad.held & 0x2000) {
+    if (D_800E53E0_pad.held & PAD_RIGHT) {
         rot += 0x18;
     }
 
@@ -977,11 +978,11 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
 
     pitch = actor->at.vy + D_800E53E0_pad.stick.b[3] * 2;
 
-    if (D_800E53E0_pad.held & 0x1000) {
+    if (D_800E53E0_pad.held & PAD_UP) {
         pitch += 0x100;
     }
 
-    if (D_800E53E0_pad.held & 0x4000) {
+    if (D_800E53E0_pad.held & PAD_DOWN) {
         pitch -= 0x100;
     }
 
@@ -1010,7 +1011,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     D_800E6990_cameraCtl.unk33 = 0;
     Camera_PlaceBehindSpike_80048D30(&D_800B4E00_cameras[D_800E6990_cameraCtl.followCam], (SVECTOR *)&sp->focusX, 0x333);
 
-    if (D_800EC410_game.playerMode == 1) {
+    if (D_800EC410_game.playerMode == PLAYER_MODE_TANK) {
         ((void (*)(s32, CameraActor *))Camera_CallVehicleHook_8004B5B0)(2, actor);
         return;
     }
@@ -1246,9 +1247,9 @@ void Camera_ForceFollow_8004B5A0(void) {
 // playerMode 1 (riding the kind-1 vehicle) camera: calls D_80141390_specterFactoryTankCams[idx] (room 0x38) or D_8014440C_tvTowerTankCams[idx] (room 0x42), the bns 078000 / 082800 overlays' tables, with arg.
 // Callers pass only idx and arg: tbl is never passed, so in any other room the call goes through whatever a2 holds.
 void Camera_CallVehicleHook_8004B5B0(int idx, int arg, VehicleCamFn *tbl) {
-    if (D_800EC410_game.room == 0x38) {
+    if (D_800EC410_game.room == ROOM_PLANTB1) {
         tbl = D_80141390_specterFactoryTankCams;
-    } else if (D_800EC410_game.room == 0x42) {
+    } else if (D_800EC410_game.room == ROOM_BUILDA4) {
         tbl = D_8014440C_tvTowerTankCams;
     }
 
@@ -1265,18 +1266,18 @@ void Camera_FollowBoat_8004B61C(CameraActor *cam) {
     cam->dist = (cam->dist + 0x464) / 2;
     Camera_FocusFacing_80047380(cam);
 
-    if (((u32)D_800E5538_padHeld.samples[0].w & 0xA000) == 0) {
+    if (((u32)D_800E5538_padHeld.samples[0].w & (PAD_RIGHT | PAD_LEFT)) == 0) {
         if (sp->focusDirCross < -0xB6) {
             cam->yaw = (cam->yaw + 0x1016) % 0x1000;
         } else if (sp->focusDirCross >= 0xB7) {
             cam->yaw = (cam->yaw + 0xFEA) % 0x1000;
         }
     } else {
-        if ((u32)D_800E5538_padHeld.samples[0].w & 0x8000) {
+        if ((u32)D_800E5538_padHeld.samples[0].w & PAD_LEFT) {
             cam->yaw = (cam->yaw + 0xFC8) % 0x1000;
         }
 
-        if ((u32)D_800E5538_padHeld.samples[0].w & 0x2000) {
+        if ((u32)D_800E5538_padHeld.samples[0].w & PAD_RIGHT) {
             cam->yaw = (cam->yaw + 0x1038) % 0x1000;
         }
     }
@@ -1288,11 +1289,11 @@ void Camera_FollowBoat_8004B61C(CameraActor *cam) {
     sp->eyeTargetY = sp->focusY - 0x1E0;
     sp->eyeTargetZ = sp->focusZ + ((rsin(cam->yaw) * cam->dist) >> 12);
 
-    if (D_800E53E0_pad.held & 0x4000) {
+    if (D_800E53E0_pad.held & PAD_DOWN) {
         sp->eyeTargetY += 0x180;
     }
 
-    if (D_800E53E0_pad.held & 0x1000) {
+    if (D_800E53E0_pad.held & PAD_UP) {
         sp->eyeTargetY -= 0x200;
         sp->atTargetY += 0x100;
     }

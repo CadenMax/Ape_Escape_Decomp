@@ -101,12 +101,12 @@ void DashHoop_Update_800987C0(void) {
 
     sc = (HoopScratch *)0x1F800000;
 
-    if (D_800EC410_game.freezeFlags & 1) {
+    if (D_800EC410_game.freezeFlags & FREEZE_PLAYER) {
         DashHoop_Draw_80098EAC();
         return;
     }
 
-    if (D_800EC410_game.inputLock == 0xB || D_800EC388_playerCookies == 0) {
+    if (D_800EC410_game.inputLock == INPUT_LOCKED || D_800EC388_playerCookies == 0) {
         sc->rightMag = 0;
         sc->rightTravel = 0;
         sc->rightSpin = 0;
@@ -243,7 +243,7 @@ void DashHoop_Update_800987C0(void) {
                 cs = 0x78;
             }
 
-            Pad_Vibrate_8001418C(1, cs, 2);
+            Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, cs, 2);
         }
 
         g = &D_800F51E0_gadgets;

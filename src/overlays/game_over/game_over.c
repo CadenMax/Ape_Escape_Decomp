@@ -363,7 +363,7 @@ s32 GameOver_Main_80136208(void) {
         D_80137010_camera.frame++;
     }
 
-    D_800EC410_game.gameMode = 0xD;
+    D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
     ClearImage(&r, 0, 0, 0);
     DrawSync(0);
     VSync(0);
@@ -379,7 +379,7 @@ s32 GameOver_Main_80136208(void) {
 s32 GameOver_CheckExit_80136724(void) {
     u16 temp;
 
-    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
+    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_START) {
         return -1;
     }
 

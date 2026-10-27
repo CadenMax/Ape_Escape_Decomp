@@ -620,14 +620,14 @@ s32 Collision_Update_800724DC(void) {
             *D_800B2198_collisionPrev = *o;
             D_800B21A8_segmentObj = D_800B21AA_climbObj = -1;
 
-            if (D_800F4410_gameHi.playerMode == 2) {
+            if (D_800F4410_gameHi.playerMode == PLAYER_MODE_SPECTER_RIDE) {
                 Collision_GatherNearby_800730AC(1, o);
                 break;
             }
 
-            if (D_800F4410_gameHi.playerMode == 6) {
+            if (D_800F4410_gameHi.playerMode == PLAYER_MODE_SEGMENT) {
                 D_800B21A8_segmentObj = o->floorObj;
-            } else if (D_800F4410_gameHi.playerMode == 5) {
+            } else if (D_800F4410_gameHi.playerMode == PLAYER_MODE_CLIMB) {
                 D_800B21AA_climbObj = o->floorObj;
                 o->moveZ = 0;
                 o->moveX = 0;
@@ -788,7 +788,7 @@ s32 RCCar_EngineSound_80072A74(CollisionShape *car) {
 
 // Tank engine (twin of RCCar_EngineSound): in player mode 1 (riding the tank), keeps looping SE 0xAD while it moves or either stick's Y axis is off centre (D_800E5480_padStick & 0xFF00FF00) and rumbles every third frame; stops the loop otherwise. Collision_Update type 1.
 s32 Tank_EngineSound_80072C48(CollisionShape *shape) {
-    if (D_800EC410_game.playerMode == 1) {
+    if (D_800EC410_game.playerMode == PLAYER_MODE_TANK) {
         if (D_800B221E_tankRumbleTimer == 0) {
             D_800B221C_tankRumble = 0x6E;
             D_800B221E_tankRumbleTimer = 2;
@@ -819,7 +819,7 @@ play:
     }
 
     if (D_800B221C_tankRumble > 0) {
-        Pad_Vibrate_8001418C(1, D_800B221C_tankRumble, D_800B221E_tankRumbleTimer);
+        Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, D_800B221C_tankRumble, D_800B221E_tankRumbleTimer);
     }
 
     return 0;
@@ -893,7 +893,7 @@ s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pu
             if (shape->contact != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
                 D_800EC2A0_player.state != 0x23 && D_800EC2A0_player.state != 0x4A &&
                 D_800EC2A0_player.state != 0x2D && surface != 0x24 && surface != 0x25 &&
-                D_800EC410_game.room != 0x44) {
+                D_800EC410_game.room != ROOM_BUILDC2) {
                 if (D_800EC410_game.stage != 0x20) {
                     Player_Damage_8005E720(5);
                 } else {
@@ -1543,7 +1543,7 @@ s32 Collision_ShapeCylinder_80074C1C(RoomObj *cyl, ShapeQuery *query, s32 *out) 
         return 1;
     case 0x3B:
     case 0x59:
-        if (D_800EC410_game.playerMode == 5) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_CLIMB) {
             if (D_800B21AA_climbObj == D_800B21A6_collisionCurObj && D_800B21AC_collisionKind == 1) {
                 D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
             }
@@ -2218,7 +2218,7 @@ s32 Collision_ShapeSegment_80076EE0(SegmentEnds *seg, ShapeQuery *body, s32 *unu
 
     limB = 0x40;
 
-    if (D_800EC410_game.playerMode == 6 && D_800B21A8_segmentObj == D_800B21A6_collisionCurObj) {
+    if (D_800EC410_game.playerMode == PLAYER_MODE_SEGMENT && D_800B21A8_segmentObj == D_800B21A6_collisionCurObj) {
         D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
         Player_SetSegment_80066EEC((Vec3u *)seg, (Vec3u *)&seg->x1);
         return 0;
@@ -2898,9 +2898,9 @@ void Item_Collect_80078A78(s16 type) {
     s32 ammo;
 
     snd = type;
-    if (snd == 4) {
+    if (snd == ITEM_COIN) {
         snd = 0xE;
-    } else if (snd == 2) {
+    } else if (snd == ITEM_LIFE) {
         snd = 0xD;
     } else {
         snd = 0x7A;
@@ -2909,10 +2909,10 @@ void Item_Collect_80078A78(s16 type) {
     Sound_PlaySE_800878D0(snd);
 
     switch (type) {
-    case 1:
+    case ITEM_COOKIE:
         Player_AddCookies_8005E7C4(1);
         break;
-    case 2:
+    case ITEM_LIFE:
         D_800EC410_game.lives++;
         if (D_800EC410_game.lives > 100) {
             D_800EC410_game.lives = 100;
@@ -2920,12 +2920,12 @@ void Item_Collect_80078A78(s16 type) {
 
         Hud_ShowLivesPanel_800956E0(0, 1);
         break;
-    case 3:
-    case 5:
-        if (D_800EC410_game.gameMode == 19) {
+    case ITEM_ENERGY_CHIP:
+    case ITEM_ENERGY_CHIP_5:
+        if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
             k = 5;
 
-            if (type == 3) {
+            if (type == ITEM_ENERGY_CHIP) {
                 k = 1;
             }
 
@@ -2934,7 +2934,7 @@ void Item_Collect_80078A78(s16 type) {
             n = D_800EC410_game.energyChips;
             k = 1;
 
-            if (type == 5) {
+            if (type == ITEM_ENERGY_CHIP_5) {
                 k = 5;
             }
 
@@ -2958,7 +2958,7 @@ void Item_Collect_80078A78(s16 type) {
             Hud_ShowChipCounter_800959A0(0);
         }
         break;
-    case 4:
+    case ITEM_COIN:
         D_800EC410_game.coins++;
         if (D_800EC410_game.coins > 60) {
             D_800EC410_game.coins = 60;
@@ -2966,7 +2966,7 @@ void Item_Collect_80078A78(s16 type) {
 
         Save_AddRoomCoin_80084A34(D_800EC410_game.room);
         break;
-    case 6:
+    case ITEM_FLASH_BULLET:
         ammo = D_800F51E0_gadgets.slingAmmoFlash;
         if (ammo < D_800EC410_game.slingFlashMax) {
             ammo++;
@@ -2974,7 +2974,7 @@ void Item_Collect_80078A78(s16 type) {
 
         D_800F51E0_gadgets.slingAmmoFlash = ammo;
         break;
-    case 7:
+    case ITEM_GUIDED_BULLET:
         ammo = D_800F51E0_gadgets.slingAmmoGuided;
         if (ammo < D_800EC410_game.slingGuidedMax) {
             ammo++;
@@ -3175,7 +3175,7 @@ s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
         }
     }
 
-    if (D_800EC410_game.playerMode == 6 && mode == 1) {
+    if (D_800EC410_game.playerMode == PLAYER_MODE_SEGMENT && mode == 1) {
         return 0;
     }
 

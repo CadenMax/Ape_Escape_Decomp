@@ -208,7 +208,7 @@ s32 RoomObjs_Update_80088B98(void) {
     s32 i;
     u8 k;
 
-    if (D_800EC410_game.freezeFlags & 8) {
+    if (D_800EC410_game.freezeFlags & FREEZE_ROOM_OBJS) {
         return 0;
     }
 
@@ -380,9 +380,9 @@ s32 RoomObjKind01_PushBlock_8008900C(RoomObj *obj, s16 id) {
         if (D_800B3448_pushBlockSeTimer == 0) {
             D_800B3448_pushBlockSeTimer = 0x18;
 
-            if (D_800EC410_game.room == 0xB) {
+            if (D_800EC410_game.room == ROOM_RUINSA1) {
                 Sound_PlaySE_800878D0(0xAE);
-            } else if (D_800EC410_game.room == 0xF || D_800EC410_game.room == 0x65) {
+            } else if (D_800EC410_game.room == ROOM_RUINSB1 || D_800EC410_game.room == 0x65) {
                 Sound_PlaySE_800878D0(0xB1);
             }
         }
@@ -694,12 +694,12 @@ s32 RoomObjKind08_PathStep_80089E4C(RoomObj *obj, s16 id) {
         obj->baseY += d.y;
         obj->baseZ += d.z;
 
-        if (D_800EC410_game.playerMode == 6 && D_800EC2F8_playerFloorObj == cid) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_SEGMENT && D_800EC2F8_playerFloorObj == cid) {
             Player_SetSegment_80066EEC((Vec3u *)obj, (Vec3u *)&obj->baseX);
         }
     }
 
-    if ((*(u8 *)&obj->shape == 0x3B || *(u8 *)&obj->shape == 0x59) && D_800EC410_game.playerMode == 5 && D_800EC2F8_playerFloorObj == id) {
+    if ((*(u8 *)&obj->shape == 0x3B || *(u8 *)&obj->shape == 0x59) && D_800EC410_game.playerMode == PLAYER_MODE_CLIMB && D_800EC2F8_playerFloorObj == id) {
         if (*(u8 *)&obj->shape == 0x3B) {
             Player_SetClimb_80066E88(x, y, z, obj->sizeX, obj->sizeY, 1);
         } else {
@@ -819,7 +819,7 @@ s32 RoomObjKind09_AreaPush_8008A590(RoomObj *a) {
             func_8013FC18(dx, dz);
             break;
         case 0x300:
-            if (D_800EC410_game.room == 0x1D) {
+            if (D_800EC410_game.room == ROOM_SNOWYA1) {
                 func_8013FC18(dx, dz);
             }
 

@@ -62,8 +62,8 @@ void Slingshot_UpdateGadget_8009AE40(void) {
     s32 z;
     LineG3 *p;
 
-    if (D_800EC410_game.inputLock != 0xB && (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x400)) {
-        Gadget_Switch_8007ACC4(3, 3);
+    if (D_800EC410_game.inputLock != INPUT_LOCKED && (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_R3)) {
+        Gadget_Switch_8007ACC4(GADGET_SLINGSHOT, GADGET_SLINGSHOT);
     }
 
     if (D_800EC2FE_playerState == 0x83) {

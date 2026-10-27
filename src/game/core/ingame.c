@@ -157,7 +157,7 @@ s32 Game_InGame_8005BF90(void) {
     u16 id;
 
     Gfx_ResetScreen_8005BF10();
-    Game_Transition_8005D130(1, D_800EC410_game.room, 0);
+    Game_Transition_8005D130(TRANSITION_STAGE_ENTER, D_800EC410_game.room, 0);
     Gfx_ResetFlip_8005DE10();
 
     for (;;) {
@@ -165,7 +165,7 @@ s32 Game_InGame_8005BF90(void) {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
 
-        if ((D_800EC410_game.transitionReq.h & 0xFF) == 6) {
+        if ((D_800EC410_game.transitionReq.h & 0xFF) == TRANSITION_DOOR_LOADING) {
             Game_UpdateExit_8005D8C0();
         } else {
             switch (Pause_Update_80082268()) {
@@ -173,10 +173,10 @@ s32 Game_InGame_8005BF90(void) {
             case 0:
                 break;
             case 3:
-                Game_Transition_8005D130(7, D_800EC410_game.room, D_800EC410_game.entrance);
+                Game_Transition_8005D130(TRANSITION_LEVEL_SELECT, D_800EC410_game.room, D_800EC410_game.entrance);
                 break;
             case 2:
-                Game_Transition_8005D130(0x1C, D_800EC410_game.room, D_800EC410_game.entrance);
+                Game_Transition_8005D130(TRANSITION_RETRY, D_800EC410_game.room, D_800EC410_game.entrance);
                 break;
             }
 
@@ -198,7 +198,7 @@ s32 Game_InGame_8005BF90(void) {
             Camera_Update_80047BF0();
             Light_SetMode_80015D78(1, 0, 0, 0);
 
-            if (D_800EC410_game.freezeFlags & 1) {
+            if (D_800EC410_game.freezeFlags & FREEZE_PLAYER) {
                 Player_Draw_80063688();
             } else {
                 Player_Update_800607E0();
@@ -206,12 +206,12 @@ s32 Game_InGame_8005BF90(void) {
 
             if (D_800F51E0_gadgets.vehicleFlags & 0xC) {
                 if (D_800F51E0_gadgets.vehicleFlags & 8) {
-                    if (D_800EC410_game.playerMode != 3) {
+                    if (D_800EC410_game.playerMode != PLAYER_MODE_BOAT) {
                         D_800B4E8C_boatIdleCb(0);
                         Vehicle_UpdateRemount_8009B7A8();
                     }
                 } else {
-                    if (D_800EC410_game.playerMode != 1) {
+                    if (D_800EC410_game.playerMode != PLAYER_MODE_TANK) {
                         D_800B4E90_tankIdleCb(0);
                         Vehicle_UpdateRemount_8009B7A8();
                     }
@@ -219,7 +219,7 @@ s32 Game_InGame_8005BF90(void) {
             }
 
             if (D_800F5B50_rcCarActive != 0) {
-                if (!(D_800EC410_game.freezeFlags & 1)) {
+                if (!(D_800EC410_game.freezeFlags & FREEZE_PLAYER)) {
                     RCCar_Update_80099588();
                 }
 
@@ -241,7 +241,7 @@ s32 Game_InGame_8005BF90(void) {
             Mechanisms_UpdateRoom_8005B6AC();
             Player_UpdateEyes_80067B50();
 
-            if (D_800EC410_game.playerMode != 8 && D_800EC410_game.playerMode != 0xD && !(D_800EC410_game.freezeFlags & 1)) {
+            if (D_800EC410_game.playerMode != PLAYER_MODE_CAPTURE && D_800EC410_game.playerMode != PLAYER_MODE_WARP_OUT && !(D_800EC410_game.freezeFlags & FREEZE_PLAYER)) {
                 Collision_Update_800724DC();
             }
 
@@ -257,20 +257,20 @@ s32 Game_InGame_8005BF90(void) {
             }
         }
 
-        if (Game_PlayerInControl_8005DCA8() != 0 && EventCam_IsPlaying_8004D124() == 0 && D_800EC410_game.inputLock != 0xB && (D_800EC2F0_playerContact >> 28) != 8) {
+        if (Game_PlayerInControl_8005DCA8() != 0 && EventCam_IsPlaying_8004D124() == 0 && D_800EC410_game.inputLock != INPUT_LOCKED && (D_800EC2F0_playerContact >> 28) != 8) {
             pad = D_800E53E0_pad.changed & D_800E53E0_pad.held;
-            if (pad & 0x800) {
+            if (pad & PAD_START) {
                 Pause_StopSounds_8007298C();
                 Pause_Open_8007F5CC(1);
                 Sound_PlaySE_800878D0(2);
-            } else if ((pad & 0x100) && D_800EC410_game.stage != 7 && D_800EC410_game.stage != 0xE) {
+            } else if ((pad & PAD_SELECT) && D_800EC410_game.stage != 7 && D_800EC410_game.stage != 0xE) {
                 Pause_StopSounds_8007298C();
                 Pause_Open_8007F5CC(0xA);
                 Sound_PlaySE_800878D0(2);
             }
         }
 
-        if ((D_800EC410_game.transitionReq.h & 0xFF) == 6) {
+        if ((D_800EC410_game.transitionReq.h & 0xFF) == TRANSITION_DOOR_LOADING) {
             DrawSync(0);
             VSync(2);
 
@@ -305,7 +305,7 @@ s32 Game_InGame_8005BF90(void) {
     }
 
     switch (D_800EC410_game.transitionReq.h) {
-    case 8:
+    case TRANSITION_RESULTS:
         if (D_800EC410_game.stageKind == 3) {
             Save_SetRaceResult_800964BC(D_800EC410_game.room, 8);
             Sound_StartBGM_80087534();
@@ -315,43 +315,43 @@ s32 Game_InGame_8005BF90(void) {
         Save_Commit_80095C1C();
 
         if (Stage_IsTimed_80097758() != 0) {
-            if (D_800EC410_game.gameMode == 0x13) {
+            if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
                 if (D_800EC410_game.stageKind != 3) {
-                    D_800EC410_game.gameMode = 0x14;
+                    D_800EC410_game.gameMode = GAME_MODE_TIME_ATTACK_RESULTS;
                 } else {
-                    D_800EC410_game.gameMode = 0x19;
+                    D_800EC410_game.gameMode = GAME_MODE_RACE_RESULTS;
                 }
             } else {
-                D_800EC410_game.gameMode = 0x19;
+                D_800EC410_game.gameMode = GAME_MODE_RACE_RESULTS;
             }
         } else {
-            D_800EC410_game.gameMode = 0xC;
+            D_800EC410_game.gameMode = GAME_MODE_RESULTS;
         }
         break;
     case 29:
         Save_Commit_80095C1C();
-        D_800EC410_game.gameMode = 0x1E;
+        D_800EC410_game.gameMode = GAME_MODE_CREDITS_END2;
         break;
-    case 9:
+    case TRANSITION_GAME_OVER:
         D_800EC410_game.lives = 5;
         Save_Commit_80095C1C();
-        D_800EC410_game.gameMode = 0xF;
+        D_800EC410_game.gameMode = GAME_MODE_GAME_OVER;
         break;
-    case 21:
+    case TRANSITION_ARCADE:
         Save_StoreFlags_80095DCC();
         Minigame_Run_80011A2C(D_800EC410_game.arcadeGame);
-        D_800EC410_game.gameMode = 0xD;
+        D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
         break;
-    case 30:
+    case TRANSITION_GALAXY_MONKEY:
         Save_StoreFlags_80095DCC();
-        D_800EC410_game.gameMode = 0x21;
+        D_800EC410_game.gameMode = GAME_MODE_GALAXY_MONKEY;
         break;
-    case 23:
+    case TRANSITION_CARD_MENU:
         Save_StoreFlags_80095DCC();
         Save_PackHeader_80095E24();
-        D_800EC410_game.gameMode = 0x15;
+        D_800EC410_game.gameMode = GAME_MODE_CARD_MENU;
         break;
-    case 22:
+    case TRANSITION_TRAINING_DONE:
         Training_Complete_80097900();
         Save_Commit_80095C1C();
         Training_ExitRoom_800979DC();
@@ -360,45 +360,45 @@ s32 Game_InGame_8005BF90(void) {
         Save_SetRaceResult_800964BC(D_800EC410_game.room, 0x1A);
         Save_Commit_80095C1C();
         Sound_StartBGM_80087534();
-        D_800EC410_game.gameMode = 0x19;
+        D_800EC410_game.gameMode = GAME_MODE_RACE_RESULTS;
         break;
-    case 7:
-        if (D_800EC410_game.gameMode == 0xB) {
+    case TRANSITION_LEVEL_SELECT:
+        if (D_800EC410_game.gameMode == GAME_MODE_STAGE) {
             Save_Commit_80095C1C();
-        } else if (D_800EC410_game.gameMode == 0x13) {
+        } else if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
             Save_PackHeader_80095E24();
-        } else if (D_800EC410_game.gameMode == 0x18) {
+        } else if (D_800EC410_game.gameMode == GAME_MODE_RACE) {
             Save_SetRaceResult_800964BC(D_800EC410_game.room, 7);
             Save_Commit_80095C1C();
-            D_800EC410_game.gameMode = 0xD;
+            D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
             break;
-        } else if (D_800EC410_game.gameMode == 0xD) {
+        } else if (D_800EC410_game.gameMode == GAME_MODE_TIME_STATION) {
             if ((u32)(D_800EC410_game.room - 0x5C) < 7) {
-                D_800EC410_game.gameMode = 0xD;
+                D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
                 break;
             }
 
             Save_StoreFlags_80095DCC();
         }
 
-        D_800EC410_game.gameMode = 9;
+        D_800EC410_game.gameMode = GAME_MODE_LEVEL_SELECT;
         break;
     case 27:
-        if (D_800EC410_game.gameMode == 0xB) {
+        if (D_800EC410_game.gameMode == GAME_MODE_STAGE) {
             Save_Commit_80095C1C();
-        } else if (D_800EC410_game.gameMode == 0x13) {
+        } else if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
             Save_PackHeader_80095E24();
         }
 
-        D_800EC410_game.gameMode = 0x1A;
-        D_800EC410_game.cutscene = 3;
+        D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;
+        D_800EC410_game.cutscene = CUTSCENE_TAKEOFF;
         break;
     case 31:
         Save_StoreFlags_80095DCC();
-        D_800EC410_game.gameMode = 0x1A;
-        D_800EC410_game.cutscene = 8;
+        D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;
+        D_800EC410_game.cutscene = CUTSCENE_SFIN_D2;
         break;
-    case 28:
+    case TRANSITION_RETRY:
         Save_PackHeader_80095E24();
 
         if ((u16)(D_800EC410_game.stage - 0x18) < 6) {
@@ -423,30 +423,30 @@ s32 Game_InGame_8005BF90(void) {
             VSync(2);
         }
         break;
-    case 32:
-        D_800EC410_game.gameMode = 0x1A;
-        D_800EC410_game.cutscene = 2;
+    case TRANSITION_DEMO_END:
+        D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;
+        D_800EC410_game.cutscene = CUTSCENE_TITLE;
         break;
-    case 34:
-        D_800EC410_game.gameMode = 3;
+    case TRANSITION_DEMO_ABORT:
+        D_800EC410_game.gameMode = GAME_MODE_TITLE;
         break;
-    case 10:
-    case 11:
+    case TRANSITION_DEATH:
+    case TRANSITION_RESPAWN:
     case 12:
     case 13:
     case 14:
     case 15:
-    case 16:
+    case TRANSITION_CAPTURE:
     case 17:
-    case 18:
-    case 19:
-    case 20:
-    case 24:
-    case 25:
+    case TRANSITION_STAGE_CLEAR:
+    case TRANSITION_LEAVE_STAGE:
+    case TRANSITION_LEAVE_STAGE_END:
+    case TRANSITION_ARRIVAL:
+    case TRANSITION_STAGE_START:
     case 33:
     default:
         Save_Commit_80095C1C();
-        D_800EC410_game.gameMode = 0xD;
+        D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
         break;
     }
 

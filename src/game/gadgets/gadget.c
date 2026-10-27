@@ -230,7 +230,7 @@ void Gadget_SetShown_8007CD6C(s32);
 // PlayerCond_EnterWater.
 void Gadget_StopSounds_8007A1E0(s32 gadget) {
     switch (gadget) {
-    case 6:
+    case GADGET_PROPELLER:
         if (D_800F51E0_gadgets.u.propeller.playing != 0) {
             if (D_800F51E0_gadgets.u.propeller.playing & 1) {
                 Sound_StopSE_80088144(0x1D, D_800F51E0_gadgets.u.propeller.voiceA);
@@ -243,13 +243,13 @@ void Gadget_StopSounds_8007A1E0(s32 gadget) {
             D_800F51E0_gadgets.u.propeller.playing = 0;
         }
         break;
-    case 0:
+    case GADGET_STUN_CLUB:
         if (D_800F51E0_gadgets.u.stunClub.voice != -1) {
             Sound_StopSE_80088144(0x3D, D_800F51E0_gadgets.u.stunClub.voice);
             D_800F51E0_gadgets.u.stunClub.voice = -1;
         }
         break;
-    case 2:
+    case GADGET_RADAR:
         if (D_800F51E0_gadgets.u.radar.voiceSearch != -1) {
             Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.u.radar.voiceSearch);
             D_800F51E0_gadgets.u.radar.voiceSearch = -1;
@@ -260,7 +260,7 @@ void Gadget_StopSounds_8007A1E0(s32 gadget) {
             D_800F51E0_gadgets.u.radar.voiceSignal = -1;
         }
         break;
-    case 4:
+    case GADGET_DASH_HOOP:
         if (D_800F51E0_gadgets.u.dashHoop.voiceSpin != -1) {
             Sound_StopSE_80088144(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceSpin);
             D_800F51E0_gadgets.u.dashHoop.voiceSpin = -1;
@@ -445,7 +445,7 @@ void MagicPunch_Update_8007A574(void) {
             snd = 0x1C;
             pb->u.magicPunch.reachTarget = 0x400;
             pb->u.magicPunch.state = 2;
-            Pad_Vibrate_8001418C(1, 0xC8, 4);
+            Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 4);
         }
 
         pb->u.magicPunch.fistShape = 0;
@@ -457,7 +457,7 @@ void MagicPunch_Update_8007A574(void) {
             snd = 0x1C;
             pc->u.magicPunch.reachTarget = 0x400;
             pc->u.magicPunch.state = 2;
-            Pad_Vibrate_8001418C(1, 0xC8, 4);
+            Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 4);
         }
 
         pc->u.magicPunch.armShape = 0;
@@ -597,7 +597,7 @@ void Slingshot_Fire_8007AAF8(void) {
         if (D_800F51E0_gadgets.slingAmmoFlash != 0) {
             mode = SHOT_FLASH;
 
-            if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != 0x13) {
+            if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
                 D_800F51E0_gadgets.slingAmmoFlash--;
             }
         }
@@ -606,7 +606,7 @@ void Slingshot_Fire_8007AAF8(void) {
         if (D_800F51E0_gadgets.slingAmmoGuided != 0) {
             mode = SHOT_GUIDED;
 
-            if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != 0x13) {
+            if (D_800EC410_game.stage != 0x20 && D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
                 D_800F51E0_gadgets.slingAmmoGuided--;
             }
         }
@@ -645,33 +645,33 @@ void Slingshot_Fire_8007AAF8(void) {
 // Slingshot_UpdateGadget.
 s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
     switch (b) {
-    case 6:
-        if (a != b) Gadget_StopSounds_8007A1E0(6);
+    case GADGET_PROPELLER:
+        if (a != b) Gadget_StopSounds_8007A1E0(GADGET_PROPELLER);
         break;
-    case 0:
-        if (a != 0) Gadget_StopSounds_8007A1E0(0);
+    case GADGET_STUN_CLUB:
+        if (a != GADGET_STUN_CLUB) Gadget_StopSounds_8007A1E0(GADGET_STUN_CLUB);
         break;
-    case 2:
-        if (a != b) Gadget_StopSounds_8007A1E0(2);
+    case GADGET_RADAR:
+        if (a != b) Gadget_StopSounds_8007A1E0(GADGET_RADAR);
         break;
-    case 4:
-        Gadget_StopSounds_8007A1E0(4);
+    case GADGET_DASH_HOOP:
+        Gadget_StopSounds_8007A1E0(GADGET_DASH_HOOP);
         break;
     }
 
     switch (a) {
-    case 0:
-        if (b != 0) {
+    case GADGET_STUN_CLUB:
+        if (b != GADGET_STUN_CLUB) {
             StunClub_ResetState_8007AAC4();
             Trail_Clear_8001F8A4();
         }
         break;
-    case 6:
-        if (b != 6) {
+    case GADGET_PROPELLER:
+        if (b != GADGET_PROPELLER) {
             D_800F51E0_gadgets.u.propeller.playing = 0;
         }
         break;
-    case 3:
+    case GADGET_SLINGSHOT:
         if (D_800EC392_heldGadget == a) {
             D_800F51E0_gadgets.ammoCycleTimer = 28;
             D_800F51E0_gadgets.slingAmmoType = (D_800F51E0_gadgets.slingAmmoType + 1) % 3;
@@ -688,7 +688,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
             Camera_StartSlingshotAim_8004B4D8();
         }
         break;
-    case 7:
+    case GADGET_RC_CAR:
         if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xC0 && b == a) {
             RCCar_Spawn_80099440(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
             Camera_AimAtRCCar_8004AA44();
@@ -699,7 +699,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
             Camera_EndSlingshotAim_8004B530();
         }
         break;
-    case 4:
+    case GADGET_DASH_HOOP:
         D_800F51E0_gadgets.u.dashHoop.dashing = 0;
         D_800F51E0_gadgets.u.dashHoop.charge = 0;
         D_800F51E0_gadgets.u.dashHoop.hoops[0] = 0;
@@ -709,26 +709,26 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         D_800F51E0_gadgets.u.dashHoop.voiceDash = -1;
         DashHoop_ClearRingGlow_8006DB28();
         break;
-    case 2:
-        if (b != 2) {
+    case GADGET_RADAR:
+        if (b != GADGET_RADAR) {
             Radar_ResetGadget_80099E00();
         }
         break;
-    case 5:
+    case GADGET_MAGIC_PUNCH:
         D_800F51E0_gadgets.u.magicPunch.reachTarget = 0x400;
         D_800F51E0_gadgets.u.magicPunch.state = 0;
         D_800F51E0_gadgets.u.magicPunch.fistShape = 0;
         D_800F51E0_gadgets.u.magicPunch.armShape = 0;
         D_800F51E0_gadgets.u.magicPunch.reach = 0x400;
         break;
-    case 1:
+    case GADGET_TIME_NET:
         break;
     }
 
     D_800EC2A0_player.heldGadget = a;
     D_800EC2A0_player.prevGadget = b;
 
-    if (a != 3 && D_800E69D6_camSlingshotAim == 1) {
+    if (a != GADGET_SLINGSHOT && D_800E69D6_camSlingshotAim == 1) {
         Camera_EndSlingshotAim_8004B530();
     }
 
@@ -747,7 +747,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
             Player_GadgetSwitchGlow_8006CE40();
         }
 
-        if (a == 7) {
+        if (a == GADGET_RC_CAR) {
             RCCar_ResetSignal_8006D004();
         }
 
@@ -773,62 +773,62 @@ s32 Gadget_PresetForRoom_8007B024(s32 heldGadget) {
     D_800F51E0_gadgets.buttons[3] = -1;
 
     switch (D_800EC410_game.room) {
-    case 0x5C:
+    case ROOM_TUTO1:
         D_800F526B_gadgetButtonCross = 2;
         ret = 2;
         break;
-    case 0x5D:
+    case ROOM_TUTO2:
         D_800F526B_gadgetButtonCross = 3;
         ret = 3;
         break;
-    case 0x5E:
+    case ROOM_TUTO3:
         D_800F526B_gadgetButtonCross = 4;
         ret = 4;
         break;
-    case 0x5F:
+    case ROOM_TUTO4:
         D_800F526B_gadgetButtonCross = 5;
         ret = 5;
         break;
-    case 0x60:
+    case ROOM_TUTO5:
         D_800F526B_gadgetButtonCross = 6;
         ret = 6;
         break;
-    case 0x61:
+    case ROOM_TUTO6:
         D_800F526B_gadgetButtonCross = 7;
         ret = 7;
         break;
-    case 0x62:
+    case ROOM_TUTO7:
         D_800F526B_gadgetButtonCross = 0;
         ret = 0;
         break;
     case 0x63:
     case 0x64:
         ret = 0;
-        D_800F51E0_gadgets.buttons[0] = 0;
-        D_800F51E0_gadgets.buttons[3] = 1;
+        D_800F51E0_gadgets.buttons[0] = GADGET_STUN_CLUB;
+        D_800F51E0_gadgets.buttons[3] = GADGET_TIME_NET;
         break;
     case 0x65:
         ret = 0;
-        D_800F51E0_gadgets.buttons[1] = 3;
-        D_800F51E0_gadgets.buttons[2] = 7;
-        D_800F51E0_gadgets.buttons[3] = 1;
+        D_800F51E0_gadgets.buttons[1] = GADGET_SLINGSHOT;
+        D_800F51E0_gadgets.buttons[2] = GADGET_RC_CAR;
+        D_800F51E0_gadgets.buttons[3] = GADGET_TIME_NET;
         D_800F51E0_gadgets.slingAmmoFlash = 9;
-        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.buttons[0] = GADGET_STUN_CLUB;
         D_800F51E0_gadgets.slingAmmoGuided = 5;
         break;
     case 0x66:
         ret = 0;
-        D_800F51E0_gadgets.buttons[1] = 2;
-        D_800F51E0_gadgets.buttons[2] = 4;
-        D_800F51E0_gadgets.buttons[0] = 0;
-        D_800F51E0_gadgets.buttons[3] = 1;
+        D_800F51E0_gadgets.buttons[1] = GADGET_RADAR;
+        D_800F51E0_gadgets.buttons[2] = GADGET_DASH_HOOP;
+        D_800F51E0_gadgets.buttons[0] = GADGET_STUN_CLUB;
+        D_800F51E0_gadgets.buttons[3] = GADGET_TIME_NET;
         break;
     case 0x67:
         ret = 0;
-        D_800F51E0_gadgets.buttons[1] = 6;
-        D_800F51E0_gadgets.buttons[2] = 7;
-        D_800F51E0_gadgets.buttons[0] = 0;
-        D_800F51E0_gadgets.buttons[3] = 1;
+        D_800F51E0_gadgets.buttons[1] = GADGET_PROPELLER;
+        D_800F51E0_gadgets.buttons[2] = GADGET_RC_CAR;
+        D_800F51E0_gadgets.buttons[0] = GADGET_STUN_CLUB;
+        D_800F51E0_gadgets.buttons[3] = GADGET_TIME_NET;
         break;
     }
 
@@ -842,17 +842,17 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
 
     switch (D_800EC410_game.transitionReq.b) {
     case 0:
-    case 7:
-    case 8:
+    case TRANSITION_LEVEL_SELECT:
+    case TRANSITION_RESULTS:
         r = 0;
         D_800F51E0_gadgets.buttons[1] = -1;
         D_800F51E0_gadgets.buttons[2] = -1;
-        D_800F51E0_gadgets.buttons[3] = 1;
-        D_800F51E0_gadgets.buttons[0] = 0;
+        D_800F51E0_gadgets.buttons[3] = GADGET_TIME_NET;
+        D_800F51E0_gadgets.buttons[0] = GADGET_STUN_CLUB;
         D_800F51E0_gadgets.owned = 3;
         Gadget_SaveLoadout_8007CA38();
         break;
-    case 1:
+    case TRANSITION_STAGE_ENTER:
         switch (D_800EC410_game.stageKind) {
         case 14:
             r = Gadget_PresetForRoom_8007B024(r);
@@ -866,28 +866,28 @@ void Gadget_SetupOnRoomEnter_8007B1CC(void) {
             D_800F51E0_gadgets.buttons[1] = -1;
             D_800F51E0_gadgets.buttons[2] = -1;
 
-            if (D_800EC410_game.room == 19) {
+            if (D_800EC410_game.room == ROOM_DIMA1) {
                 D_800F51E0_gadgets.buttons[3] = -1;
                 r = 9;
             } else {
-                D_800F51E0_gadgets.buttons[3] = 6;
+                D_800F51E0_gadgets.buttons[3] = GADGET_PROPELLER;
                 r = 6;
             }
             break;
         }
         break;
-    case 2:
-        if (D_800EC410_game.room == 90 && D_800EC410_game.entrance != 0) {
+    case TRANSITION_DOOR_ENTERED:
+        if (D_800EC410_game.room == ROOM_SELECT3 && D_800EC410_game.entrance != 0) {
             Gadget_RestoreLoadout_8007CA70();
             r = D_800EC392_heldGadget;
         } else if (D_800EC410_game.room >= 92 && D_800EC410_game.room < 99) {
             r = Gadget_PresetForRoom_8007B024(r);
         }
         break;
-    case 3:
-    case 4:
-    case 5:
-    case 6:
+    case TRANSITION_PLAYING:
+    case TRANSITION_DOOR_ZONE:
+    case TRANSITION_DOOR_READY:
+    case TRANSITION_DOOR_LOADING:
         break;
     }
 
@@ -925,19 +925,19 @@ void Player_SetMode_8007B3D4(s32 mode) {
     s32 d2;
     s32 t;
 
-    if (mode == 0xB || mode == 0xE) {
-        D_800EC410_game.inputLock = 0xB;
-        D_800F4E70_hudPanels.flags &= ~0x10;
+    if (mode == PLAYER_MODE_LOCK_FREEZE || mode == PLAYER_MODE_LOCK) {
+        D_800EC410_game.inputLock = INPUT_LOCKED;
+        D_800F4E70_hudPanels.flags &= ~HUD_COOKIES;
 
-        if (mode == 0xB) {
-            D_800EC410_game.freezeFlags = 0xE;
+        if (mode == PLAYER_MODE_LOCK_FREEZE) {
+            D_800EC410_game.freezeFlags = (FREEZE_MONKEYS | FREEZE_ZAKO | FREEZE_ROOM_OBJS);
         }
 
         D_800EC2A0_player.moveX = 0;
         D_800EC2A0_player.moveY = 0;
         D_800EC2A0_player.moveZ = 0;
 
-        if (D_800EC2A0_player.heldGadget == 4 && D_800F51E0_gadgets.u.dashHoop.dashing != 0) {
+        if (D_800EC2A0_player.heldGadget == GADGET_DASH_HOOP && D_800F51E0_gadgets.u.dashHoop.dashing != 0) {
             D_800F51E0_gadgets.u.dashHoop.dashing = 0;
             D_800F51E0_gadgets.u.dashHoop.charge = 0;
         }
@@ -946,11 +946,11 @@ void Player_SetMode_8007B3D4(s32 mode) {
     }
 
     switch (D_800EC410_game.playerMode) {
-    case 0:
-    case 5:
-    case 6:
+    case PLAYER_MODE_NORMAL:
+    case PLAYER_MODE_CLIMB:
+    case PLAYER_MODE_SEGMENT:
         switch (mode) {
-        case 1:
+        case PLAYER_MODE_TANK:
             e4 = D_800B4E84_vehicle;
             c4 = &D_800EC2A0_player;
             c4->posX = e4->posX;
@@ -962,17 +962,17 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c4->moveY = 0;
             c4->moveZ = 0;
 
-            D_800EC410_game.playerMode = 1;
+            D_800EC410_game.playerMode = PLAYER_MODE_TANK;
             Camera_CallVehicleHook_8004B5B0(0, 0);
 
-            if (D_800EC410_game.room != 0x52) {
+            if (D_800EC410_game.room != ROOM_AMUSEF5) {
                 Sound_PlaySE_800878D0(0xAC);
             }
 
             Gadget_Switch_8007ACC4(9, c4->heldGadget);
             Player_GroundImpact_8006BFE4();
             break;
-        case 3:
+        case PLAYER_MODE_BOAT:
             e5 = D_800B4E84_vehicle;
             c5 = &D_800EC2A0_player;
             c5->posX = e5->posX;
@@ -984,15 +984,15 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c5->moveY = 0;
             c5->moveZ = 0;
 
-            D_800EC410_game.playerMode = 3;
+            D_800EC410_game.playerMode = PLAYER_MODE_BOAT;
             Sound_PlaySE_800878D0(0xAF);
             Gadget_Switch_8007ACC4(9, c5->heldGadget);
             break;
-        case 8:
-            D_800EC410_game.playerMode = 8;
+        case PLAYER_MODE_CAPTURE:
+            D_800EC410_game.playerMode = PLAYER_MODE_CAPTURE;
             D_800F5234_captureTimer = 0x26;
             break;
-        case 5:
+        case PLAYER_MODE_CLIMB:
             D_800EC410_game.playerMode = mode;
             Player_SetState_80064268(0x38);
             c7 = &D_800EC2A0_player;
@@ -1001,7 +1001,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c7->targetDir.vz = c7->climbZ - c7->posZ;
             VectorNormalSS(&c7->targetDir, &c7->targetDir);
             break;
-        case 6:
+        case PLAYER_MODE_SEGMENT:
             D_800EC410_game.playerMode = mode;
             Player_SetState_80064268(0x3D);
             c8 = &D_800EC2A0_player;
@@ -1015,7 +1015,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c8->segPos = t;
             c8->segLen = Math_Sqrt_800465A4(VectorNormalSS(&v, &c8->segDir));
             break;
-        case 10:
+        case PLAYER_MODE_IDLE_ANIM:
             D_800EC410_game.playerMode = mode;
             c9 = &D_800EC2A0_player;
             D_800B4E30_idleAnim->savedGadget = c9->heldGadget;
@@ -1045,7 +1045,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             Camera_EndSlingshotAim_8004B530();
             Camera_ExitLook_80048450();
             break;
-        case 12:
+        case PLAYER_MODE_WARP_IN:
             D_800EC410_game.playerMode = mode;
             c11 = &D_800EC2A0_player;
             c11->flyWarpTimer = 0x1E;
@@ -1053,16 +1053,16 @@ void Player_SetMode_8007B3D4(s32 mode) {
             Player_SetState_80064268(0x24);
             c11->blendTimer = 0;
             break;
-        case 7:
+        case PLAYER_MODE_GRABBED:
             D_800EC410_game.playerMode = mode;
             Player_SetState_80064268(0x2E);
             break;
-        case 0:
+        case PLAYER_MODE_NORMAL:
             D_800EC410_game.playerMode = mode;
             D_800EC410_game.inputLock = 0;
             D_800EC410_game.freezeFlags = 0;
             break;
-        case 13:
+        case PLAYER_MODE_WARP_OUT:
             D_800EC410_game.playerMode = mode;
             D_800EC3A0_playerFlyTimer = 0;
             break;
@@ -1071,7 +1071,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             break;
         }
         break;
-    case 1:
+    case PLAYER_MODE_TANK:
         D_800EC410_game.playerMode = mode;
         e16 = D_800B4E84_vehicle;
         if (e16->hp <= 0) {
@@ -1102,7 +1102,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
 
         Gadget_Switch_8007ACC4(c16->prevGadget, c16->heldGadget);
         break;
-    case 3:
+    case PLAYER_MODE_BOAT:
         D_800EC410_game.playerMode = mode;
         Player_SetState_80064268(8);
         e17 = D_800B4E84_vehicle;
@@ -1124,19 +1124,19 @@ void Player_SetMode_8007B3D4(s32 mode) {
 
         Gadget_Switch_8007ACC4(c17->prevGadget, c17->heldGadget);
         break;
-    case 8:
+    case PLAYER_MODE_CAPTURE:
         switch (mode) {
-        case 0:
+        case PLAYER_MODE_NORMAL:
         default:
             D_800EC410_game.freezeFlags = 0;
 
             if (D_800EC410_game.stage == 0x20) {
-                Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
+                Game_Transition_8005D130(TRANSITION_PLAYING, D_800EC410_game.room, D_800EC410_game.entrance);
                 D_800EC410_game.playerMode = mode;
             } else if (Stage_CaptureGoalMet_80097B40() != 0) {
-                Game_Transition_8005D130(0x12, D_800EC410_game.room, D_800EC410_game.entrance);
+                Game_Transition_8005D130(TRANSITION_STAGE_CLEAR, D_800EC410_game.room, D_800EC410_game.entrance);
             } else {
-                Game_Transition_8005D130(3, D_800EC410_game.room, D_800EC410_game.entrance);
+                Game_Transition_8005D130(TRANSITION_PLAYING, D_800EC410_game.room, D_800EC410_game.entrance);
                 Hud_ShowMonkeyPanel_80095324(0);
                 D_800EC410_game.playerMode = mode;
             }
@@ -1153,7 +1153,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             break;
         }
         break;
-    case 10:
+    case PLAYER_MODE_IDLE_ANIM:
         D_800EC410_game.playerMode = mode;
         Gadget_Switch_8007ACC4(D_800B4E30_idleAnim->savedGadget, -1);
         Mem_Sfree_8008C144((void *)D_800B4E30_idleAnim->file);
@@ -1163,7 +1163,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         D_800EC32C_playerBlendTimer = 0;
         break;
     default:
-        if (mode == 0xD) {
+        if (mode == PLAYER_MODE_WARP_OUT) {
             D_800EC410_game.playerMode = mode;
             D_800EC3A0_playerFlyTimer = 0;
         } else {
@@ -1328,10 +1328,10 @@ void Capture_Update_8007C300(void) {
 
     if (D_800F5234_captureTimer >= 13) {
         if ((D_800F5234_captureTimer % 5) == 0) {
-            Pad_Vibrate_8001418C(1, 0xC8, 3);
+            Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 3);
         }
     } else if (D_800F5234_captureTimer >= 4) {
-        Pad_Vibrate_8001418C(0, 1, 1);
+        Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 1);
     }
 
     switch (D_800F5234_captureTimer) {
@@ -1341,7 +1341,7 @@ void Capture_Update_8007C300(void) {
         Capture_StartEffects_8006C704((struct CapturePosArg *)D_800F5194_captureModelPos);
         break;
     case 0x25:
-        D_800EC410_game.freezeFlags |= 0xE;
+        D_800EC410_game.freezeFlags |= (FREEZE_MONKEYS | FREEZE_ZAKO | FREEZE_ROOM_OBJS);
         break;
     case 9:
         Player_PlaySE_800689CC(6);
@@ -1350,7 +1350,7 @@ void Capture_Update_8007C300(void) {
 
     D_800F51E0_gadgets.captureTimer--;
     if (D_800F51E0_gadgets.captureTimer == 0) {
-        Player_SetMode_8007B3D4(0);
+        Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
     }
 }
 
@@ -1470,7 +1470,7 @@ void WaterNet_ShotUpdate_8007C72C(void) {
             timer = 0x10;
         } else if (Ground_GetHeight_80043420(x, y, z) < y) {
             timer = 0x10;
-        } else if (D_800EC410_game.inputLock != 0xB) {
+        } else if (D_800EC410_game.inputLock != INPUT_LOCKED) {
             if (D_800EC2A0_player.cookies > 0) {
                 shape = Collision_AllocShape_80072280();
                 if (shape != 0) {
@@ -1525,15 +1525,15 @@ s32 Gadget_CanUse_8007CAA8(s32 unused) {
         return 0;
     }
 
-    if (D_800EC410_game.playerMode == 5) {
+    if (D_800EC410_game.playerMode == PLAYER_MODE_CLIMB) {
         return 0;
     }
 
-    if (D_800EC410_game.playerMode == 6) {
+    if (D_800EC410_game.playerMode == PLAYER_MODE_SEGMENT) {
         return 0;
     }
 
-    if (D_800EC410_game.inputLock == 0xB) {
+    if (D_800EC410_game.inputLock == INPUT_LOCKED) {
         return 0;
     }
 

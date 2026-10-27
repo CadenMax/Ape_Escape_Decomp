@@ -132,17 +132,17 @@ s32 CutsceneViewer_MenuUpdate_80146230(void) {
     u32 *ot;
 
     t = D_800E53E0_pad.changed & D_800E53E0_pad.held;
-    if (t & 0x860) {
+    if (t & (PAD_CIRCLE | PAD_CROSS | PAD_START)) {
         Sound_PlaySE_800878D0(2);
         D_80146770_state = 1;
         return 1;
     }
 
-    if (t & 0x100) {
+    if (t & PAD_SELECT) {
         return -1;
     }
 
-    if (t & 0x1000) {
+    if (t & PAD_UP) {
         Sound_PlaySE_800878D0(0);
 
         if (--D_80146774_cursor < 0) {
@@ -150,7 +150,7 @@ s32 CutsceneViewer_MenuUpdate_80146230(void) {
         }
     }
 
-    if ((D_800E53E0_pad.changed & D_800E53E0_pad.held) & 0x4000) {
+    if ((D_800E53E0_pad.changed & D_800E53E0_pad.held) & PAD_DOWN) {
         Sound_PlaySE_800878D0(0);
 
         if (++D_80146774_cursor >= 0xC) {

@@ -177,7 +177,7 @@ s32 Credits_Main_80136000(void) {
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);
 
-    if (D_800EC410_game.gameMode == 0x1D) {
+    if (D_800EC410_game.gameMode == GAME_MODE_CREDITS_END1) {
         Load_StartList_80011194((LoadEntry *)D_80137840_loadListEnd1);
     } else {
         Load_StartList_80011194((LoadEntry *)D_80137860_loadListEnd2);
@@ -231,12 +231,12 @@ s32 Credits_Main_80136000(void) {
 
     Sound_StopAndUnload_800870A8(1);
 
-    if (D_800EC410_game.gameMode == 0x1D) {
-        D_800EC410_game.gameMode = 0x1A;
-        D_800EC410_game.cutscene = 5;
+    if (D_800EC410_game.gameMode == GAME_MODE_CREDITS_END1) {
+        D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;
+        D_800EC410_game.cutscene = CUTSCENE_END2;
     } else {
-        D_800EC410_game.gameMode = 0x1A;
-        D_800EC410_game.cutscene = 6;
+        D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;
+        D_800EC410_game.cutscene = CUTSCENE_END3;
     }
 
     return 0;
@@ -676,7 +676,7 @@ void Credits_UpdateParticles_80136E7C(void) {
 
     D_800EC410_game.prim = prim;
 
-    if (D_800EC410_game.gameMode == 0x1E) {
+    if (D_800EC410_game.gameMode == GAME_MODE_CREDITS_END2) {
         t = D_800EC410_game.frame & 0x1F;
         if (t >= 0x10) {
             t = 0x1F - t;
@@ -745,7 +745,7 @@ void Credits_UpdateMeshColours_8013748C(void) {
 
     i = 12;
     p = D_80138568_mesh + 0xB0;
-    f = D_800EC410_game.gameMode == 0x1E;
+    f = D_800EC410_game.gameMode == GAME_MODE_CREDITS_END2;
     do {
         x = 0;
         do {

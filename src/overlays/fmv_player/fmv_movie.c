@@ -125,7 +125,7 @@ s32 FmvPlayer_Main_801385B0(void) {
     VSync(0);
     PutDispEnv(&D_800EC410_game.db[0].disp);
     PutDrawEnv(&D_800EC410_game.db[0]);
-    D_800EC410_game.gameMode = 3;
+    D_800EC410_game.gameMode = GAME_MODE_TITLE;
     Load_StartList_80011194((LoadEntry *)D_80138F20_loadList);
 
     while (Load_Poll_800116C0() >= 0) {
@@ -157,7 +157,7 @@ s32 anim_801386FC(void) {
     strInit_80138A34(&file.pos, strCallback_80138AA0);
     DecDCTvlcBuild_80136820(D_80138F6C_vlc_table);
 
-    while (CdControlB(0xC, 0, 0) == 0);
+    while (CdControlB(CdlDemute, 0, 0) == 0);
 
     while (strNextVlc_80138BCC(&D_80138F90_dec) == -1) {
         printf(D_80138ECC_timeOut);
@@ -197,7 +197,7 @@ s32 anim_801386FC(void) {
             break;
         }
 
-        if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x860) {
+        if (D_800E53E0_pad.changed & D_800E53E0_pad.held & (PAD_CIRCLE | PAD_CROSS | PAD_START)) {
             break;
         }
     }
@@ -205,9 +205,9 @@ s32 anim_801386FC(void) {
     DecDCToutCallback_80136290(0);
     StUnSetRing();
 
-    while (CdControlB(0xB, 0, 0) == 0);
+    while (CdControlB(CdlMute, 0, 0) == 0);
 
-    while (CdControlB(9, 0, 0) == 0);
+    while (CdControlB(CdlPause, 0, 0) == 0);
     return 0;
 }
 
@@ -344,9 +344,9 @@ void strKickCD_80138E30(CdlLOC *loc) {
     param = 0x80;
 
 loop:
-    while (CdControl(2, (u8 *)loc, 0) == 0);
+    while (CdControl(CdlSetloc, (u8 *)loc, 0) == 0);
 
-    while (CdControl(0xE, &param, 0) == 0);
+    while (CdControl(CdlSetmode, &param, 0) == 0);
     VSync(3);
 
     if (CdRead2(0x1E0) == 0) {

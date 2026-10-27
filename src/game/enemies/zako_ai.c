@@ -1238,9 +1238,9 @@ void ZakoAI_Type3A_43_80055194(Zako *o) {
     }
 
     if ((o->contact >> 28) == 0xB) {
-        if (D_800EC410_game.room == 0x51) {
+        if (D_800EC410_game.room == ROOM_AMUSEF4) {
             fn = D_8013D6B8_room51BreakBurst;
-        } else if (D_800EC410_game.room == 0x52) {
+        } else if (D_800EC410_game.room == ROOM_AMUSEF5) {
             fn = D_8013D6B8_room52DefeatBurst;
         } else {
             fn = D_80141418_type3ABreakBurst;
@@ -1253,7 +1253,7 @@ void ZakoAI_Type3A_43_80055194(Zako *o) {
         v.vy = o->posY - 0x40;
         v.vz = o->posZ;
         pos = v;
-        Items_Drop_80083B78(2, &pos, 2, 0);
+        Items_Drop_80083B78(ITEM_LIFE, &pos, 2, 0);
         Obj_PlaySE_80055424(o, 0x69);
         Obj_PlaySE_80055424(o, 0x7A);
     }

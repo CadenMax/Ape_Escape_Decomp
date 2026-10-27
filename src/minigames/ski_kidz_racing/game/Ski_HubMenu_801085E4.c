@@ -4,6 +4,7 @@
 #include "skiracer.h"
 #include "libgpu.h"
 #include "ski.h"
+#include "padbuttons.h"
 
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Ski_Fatal_8011F598(void);
@@ -435,8 +436,8 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
         AddPrim(D_801403A4_curOt + 0x43E, &D_8015F228_textDrawModes[D_801403D0_bufIdx]);
 
         if (timer == 0) {
-            if (D_80140434_padPressed & 0x860) {
-                if (D_80140450_pad1Pressed & 0x860) {
+            if (D_80140434_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) {
+                if (D_80140450_pad1Pressed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) {
                     D_80140364_activePad = 0;
                 } else {
                     D_80140364_activePad = 1;
@@ -448,7 +449,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
 
             dir = 0;
 
-            if (D_80140434_padPressed & 0x1000) {
+            if (D_80140434_padPressed & PAD_UP) {
                 cur--;
                 if (cur < 0) {
                     cur = count - 1;
@@ -459,7 +460,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
                 dir = -1;
             }
 
-            if (D_80140434_padPressed & 0x4000) {
+            if (D_80140434_padPressed & PAD_DOWN) {
                 cur++;
                 if (cur >= n) {
                     cur = 0;

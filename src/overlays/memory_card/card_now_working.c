@@ -65,7 +65,7 @@ s32 CardMenu_NowWorking_8013C600(void) {
         DebugText_SetPosThunk_8008CD40(0x82, 0xB4);
         DebugText_PrintfForced_8008CCDC(D_8013C7F8_pushStart);
 
-        if (D_800E53E0_pad.held & 0x800) {
+        if (D_800E53E0_pad.held & PAD_START) {
             break;
         }
 

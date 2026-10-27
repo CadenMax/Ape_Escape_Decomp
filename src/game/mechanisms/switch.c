@@ -170,7 +170,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         Mechanism_Trigger_8008FD10(s->unkC, s);
         s->state = 2;
 
-        if (D_800EC410_game.room == 0x10) {
+        if (D_800EC410_game.room == ROOM_RUINSB2) {
             Sound_PlaySE_800878D0(0xB0);
         }
         break;
@@ -194,7 +194,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
             s->state = 2;
         }
 
-        if (D_800EC410_game.room == 0x15) {
+        if (D_800EC410_game.room == ROOM_KAIGAN2) {
             Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *)e);
         }
         break;

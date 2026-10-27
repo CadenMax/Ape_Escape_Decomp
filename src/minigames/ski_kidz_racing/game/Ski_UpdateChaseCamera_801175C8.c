@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
+#include "padbuttons.h"
 
 extern SkiRacer D_80141E30_racers[];
 extern s16 D_80179D58_gridOrder[];
@@ -52,15 +53,15 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
 
     if (id == 0) {
         mm = D_801403A8_pad1Held;
-        mm &= 0xC;
+        mm &= (PAD_L1 | PAD_R1);
     } else {
         mm = D_801403B0_pad2Held;
-        mm &= 0xC;
+        mm &= (PAD_L1 | PAD_R1);
     }
 
     k = 0;
 
-    if (mm == 0xC) {
+    if (mm == (PAD_L1 | PAD_R1)) {
         if (D_801403F8_raceFlags & 0x40) {
             pa = &a;
             tx = p->x;

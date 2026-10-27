@@ -861,7 +861,7 @@ void ZakoAI_Type4E_Blow_8013E560(Zako *z) {
         pos.y = z->posY - 0x2C6;
         pos.z = z->posZ + ((vz * 15) >> 10);
 
-        if (D_800EC410_game.room == 9) {
+        if (D_800EC410_game.room == ROOM_JUNGLE4) {
             Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0_effectSpawnParams, 0);
             Effect_SpawnFrom_8006974C(0xC9, &pos, D_801426C0_effectSpawnParams, 0);
         } else {
@@ -1002,7 +1002,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
     if (z->unkA8 != 0) {
         z->unkA8 -= 10;
 
-        if (D_800EC410_game.room == 9) {
+        if (D_800EC410_game.room == ROOM_JUNGLE4) {
             D_800EC2A0_player.moveX = -z->unkA8 / 2;
             D_800EC2A0_player.moveZ = -z->unkA8 / 2 - 10;
         } else {
@@ -2441,8 +2441,8 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
     Model_ProjectVerts_80016A80((SkinnedModel *)&D_800EC2A0_player);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)&D_800EC2A0_player);
 
-    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xA) {
-        Player_SetMode_8007B3D4(0);
+    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_R2 | PAD_R1)) {
+        Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
         Camera_ClearFollowTimers_8004B85C();
     }
 

@@ -604,7 +604,7 @@ s32 Monkey_InRoom29_35_43_800339AC(void) {
 
     ret = 0;
 
-    if ((D_800EC410_game.room == 0x29) || (D_800EC410_game.room == 0x43) || (D_800EC410_game.room == 0x35)) {
+    if ((D_800EC410_game.room == ROOM_CIVILB2) || (D_800EC410_game.room == ROOM_BUILDC1) || (D_800EC410_game.room == ROOM_MACHIA1)) {
         ret = 1;
     }
 
@@ -622,7 +622,7 @@ s32 Monkey_StageKind368OrRoom46_80033A0C(void) {
 
     ret = 0;
 
-    if ((D_800EC410_game.stageKind == 3) || (D_800EC410_game.stageKind == 6) || (D_800EC410_game.stageKind == 8) || (D_800EC410_game.room == 0x46)) {
+    if ((D_800EC410_game.stageKind == 3) || (D_800EC410_game.stageKind == 6) || (D_800EC410_game.stageKind == 8) || (D_800EC410_game.room == ROOM_AMUSEB1)) {
         ret = 1;
     }
 
@@ -1207,9 +1207,9 @@ s32 Monkey_ReachedDest_8003518C(void) {
         x = D_800B4DC8_curMonkey->speed * 2;
     } else if (D_800B4DC8_curMonkey->action == 9) {
         x = D_800B4DC8_curMonkey->speed * 15 / 10;
-    } else if ((D_800EC410_game.room == 0x4D && (D_800B4DC8_curMonkey->nodeHistory[0] == 5 || D_800B4DC8_curMonkey->nodeHistory[0] == 6 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x13 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x14 || D_800B4DC8_curMonkey->nodeHistory[0] == 0xB4 || D_800B4DC8_curMonkey->nodeHistory[0] == 0xB5 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9E || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9F || D_800B4DC8_curMonkey->nodeHistory[0] == 0xA4))) {
+    } else if ((D_800EC410_game.room == ROOM_AMUSEE1 && (D_800B4DC8_curMonkey->nodeHistory[0] == 5 || D_800B4DC8_curMonkey->nodeHistory[0] == 6 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x13 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x14 || D_800B4DC8_curMonkey->nodeHistory[0] == 0xB4 || D_800B4DC8_curMonkey->nodeHistory[0] == 0xB5 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9E || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9F || D_800B4DC8_curMonkey->nodeHistory[0] == 0xA4))) {
         x = D_800B4DC8_curMonkey->speed / 2;
-    } else if (D_800EC410_game.room == 0x1A && ((D_800B4DC8_curMonkey->nodeHistory[0] == 0x97 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x98 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x99 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9C || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9D || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9E || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9F || D_800B4DC8_curMonkey->nodeHistory[0] == 0xA0 || D_800B4DC8_curMonkey->nodeHistory[0] == 0xA9 || D_800B4DC8_curMonkey->nodeHistory[0] == 0xAA || D_800B4DC8_curMonkey->nodeHistory[0] == 0xAB || D_800B4DC8_curMonkey->nodeHistory[0] == 0xAD))) {
+    } else if (D_800EC410_game.room == ROOM_WORMHL3 && ((D_800B4DC8_curMonkey->nodeHistory[0] == 0x97 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x98 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x99 || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9C || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9D || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9E || D_800B4DC8_curMonkey->nodeHistory[0] == 0x9F || D_800B4DC8_curMonkey->nodeHistory[0] == 0xA0 || D_800B4DC8_curMonkey->nodeHistory[0] == 0xA9 || D_800B4DC8_curMonkey->nodeHistory[0] == 0xAA || D_800B4DC8_curMonkey->nodeHistory[0] == 0xAB || D_800B4DC8_curMonkey->nodeHistory[0] == 0xAD))) {
         x = D_800B4DC8_curMonkey->speed / 2;
     } else {
         x = D_800B4DC8_curMonkey->speed;
@@ -2137,7 +2137,7 @@ void Monkey_DecideAlert_80037570(void) {
         D_800B4DC8_curMonkey->flags.b[1] = 0;
     }
 
-    if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800EC410_game.transitionReq.b != 3) {
+    if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800EC410_game.transitionReq.b != TRANSITION_PLAYING) {
         if (D_800B4DC8_curMonkey->action == 0xB) {
             Monkey_RestartAnim_800331D0();
         } else {
@@ -3215,11 +3215,11 @@ void Monkey_Draw_80039EF4(void) {
                           D_800B4DC8_curMonkey->lampClut + D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant);
         }
 
-        if (D_800EC410_game.room == 0x46) {
+        if (D_800EC410_game.room == ROOM_AMUSEB1) {
             Monkey_DrawAttached_80039E70(&D_800F4770_monkeyAttachModel8);
         }
 
-        if (D_800EC410_game.room == 0x24) {
+        if (D_800EC410_game.room == ROOM_DIMB1) {
             if (D_800B4DC8_curMonkey->action == 0x1A) {
                 snd = &D_800EC240_propellerFlyModel;
 
@@ -4599,7 +4599,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
     }
 
     if (Monkey_ActionRunning_80033A5C() != 0) {
-        if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800B4DC8_curMonkey->action == 0xB && D_800EC410_game.transitionReq.b == 3) {
+        if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800B4DC8_curMonkey->action == 0xB && D_800EC410_game.transitionReq.b == TRANSITION_PLAYING) {
             Monkey_DecideAlert_80037570();
             D_800AEC3C_monkeyTick = 0;
         }
@@ -4659,7 +4659,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
             }
         }
     } else {
-        if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800EC410_game.transitionReq.b != 3) {
+        if (Monkey_StageKind368OrRoom46_80033A0C() != 0 && D_800EC410_game.transitionReq.b != TRANSITION_PLAYING) {
             Monkey_RestartAnim_800331D0();
         } else {
             q7 = D_800B4DC8_curMonkey;
@@ -5883,7 +5883,7 @@ void Monkey_Think_800412D0(void) {
         }
     }
 
-    if (D_800EC410_game.room == 0x46 && D_800B4DC8_curMonkey->hp < 0) {
+    if (D_800EC410_game.room == ROOM_AMUSEB1 && D_800B4DC8_curMonkey->hp < 0) {
         Mechanism_Signal_8005B8A0(10, 0, 0);
         D_800B4DC8_curMonkey->state = 2;
         Monkeys_SelectNearest_800426E4();
@@ -5947,7 +5947,7 @@ s32 Monkeys_ThinkNear_800424F4(void) {
         for (i = 0; i < 4; i++) {
             D_800B4DC8_curMonkey = D_800E55B0_nearMonkeys[i];
 
-            if (D_800EC2A0_player.heldGadget == 7 &&
+            if (D_800EC2A0_player.heldGadget == GADGET_RC_CAR &&
                 (d = Vec_Distance_800346A4((VECTOR *)&D_800B4DC8_curMonkey->posX, (VECTOR *)&D_800EC2A0_player.posX),
                  Vec_Distance_800346A4((VECTOR *)&D_800B4DC8_curMonkey->posX, (VECTOR *)D_800F5B04_rcCarPosX) < d)) {
                 D_800B4DC4_monkeyTargetIsRcCar = 1;
@@ -6099,7 +6099,7 @@ void Monkeys_UpdateNear_80042B88(void) {
         D_800B4DC8_curMonkey = m = D_800E55B0_nearMonkeys[i];
         if (((m->flags.w & 0x40030000) == 0x40020000 && (m->popStep > 0 || m->popStep >= m->actionLen)) ||
             (s32)m->flags.w < 0 || (m->edgeFlags & 0x4000) || m == 0 || m->state == 2 || Monkey_IsOffscreen_80039404() != 0) {
-            if (D_800F4410_gameHi.room == 0x24 && D_800B4DC8_curMonkey->loopSnd1 != -1) {
+            if (D_800F4410_gameHi.room == ROOM_DIMB1 && D_800B4DC8_curMonkey->loopSnd1 != -1) {
                 Sound_StopLoop_800881A8(0x602D, D_800B4DC8_curMonkey->loopSnd1);
                 D_800B4DC8_curMonkey->loopSnd1 = -1;
             }
@@ -6171,7 +6171,7 @@ s32 Monkeys_Update_80042E38(void) {
     }
 
     if (D_800B4DB4_noMonkeyData == 0 && D_800EC410_game.totalMonkeys > 0) {
-        if (!(D_800EC410_game.freezeFlags & 2)) {
+        if (!(D_800EC410_game.freezeFlags & FREEZE_MONKEYS)) {
             Monkeys_ThinkNear_800424F4();
         }
 

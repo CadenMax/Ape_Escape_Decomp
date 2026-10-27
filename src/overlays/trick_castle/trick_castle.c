@@ -942,7 +942,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
 
     switch (z->state) {
     case 1:
-        if (D_800EC410_game.room == 0x32 && D_800EC410_game.mechanisms[6].unk14 != 0) {
+        if (D_800EC410_game.room == ROOM_CASTLE6 && D_800EC410_game.mechanisms[6].unk14 != 0) {
             Zako_Kill_80051EB8(z, 0);
         } else if (ZakoAI_Type3C_PlayerInArea_8013E888(z) != 0) {
             z->state = 2;
@@ -1352,7 +1352,7 @@ void ZakoAI_Type47_Update_8013FB20(Zako *a) {
 
     switch (a->state) {
     case 1:
-        if (D_800EC410_game.room != 0x33 || D_800E78A2_zakoGenTrigger == 1) {
+        if (D_800EC410_game.room != ROOM_CASTLE7 || D_800E78A2_zakoGenTrigger == 1) {
             if (a->homeY < D_800EC2C8_playerPosY && D_800EC2C8_playerPosY - a->homeY < 0x800) {
                 if (Zako_SeesPlayer_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
                     a->state = 2;
@@ -1492,7 +1492,7 @@ void ZakoAI_Type1E_SlamEffect_801400B4(Zako *z, s32 withRings) {
 
     D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
     if ((D_800AE9D0_rand1 >> 8) & 1) {
-        Items_Drop_80083B78(1, &pos, 3, 0);
+        Items_Drop_80083B78(ITEM_COOKIE, &pos, 3, 0);
     }
 }
 
@@ -2468,13 +2468,13 @@ s32 Mechanism_TriggerOnCountUpdate_80142740(Actor *self) {
     case 0:
         counter = D_800EC410_game.mechanisms + self->unk08;
         if (counter->unk16 > self->unk0A) {
-            if (D_800EC410_game.playerMode == 8) {
+            if (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
                 self->unk02 = 1;
             }
         }
         break;
     case 1:
-        if (D_800EC410_game.playerMode == 0) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             Mechanism_Trigger_8008FD10(self->unk0E, (Mechanism *)self);
             Mechanism_Trigger_8008FD10(self->unk10, (Mechanism *)self);
             cam = self->unk0C;
@@ -2482,7 +2482,7 @@ s32 Mechanism_TriggerOnCountUpdate_80142740(Actor *self) {
                 EventCam_Start_8004D3BC(cam - 1);
             }
 
-            D_800EC410_game.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             self->unk02 = 2;
         }
         break;
@@ -2851,7 +2851,7 @@ s32 Mechanism_EventSeqUpdate_80143344(Mechanism *self) {
             state = sub->state;
             if (state == 1) {
                 EventCam_Start_8004D3BC(0);
-                D_800EC410_game.freezeFlags = 7;
+                D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
                 D_800EC2F8_playerFloorObj = -1;
                 self->state = state;
                 self->unk6 = 0;
@@ -2862,7 +2862,7 @@ s32 Mechanism_EventSeqUpdate_80143344(Mechanism *self) {
             self->unk6++;
             if (self->unk6 >= self->unkA) {
                 EventCam_Start_8004D3BC(1);
-                D_800EC410_game.freezeFlags = 7;
+                D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
                 self->state = 2;
                 self->unk6 = 0;
                 sub = &D_800EC410_game.mechanisms[self->unkE];
@@ -2876,7 +2876,7 @@ s32 Mechanism_EventSeqUpdate_80143344(Mechanism *self) {
             self->unk6++;
             if (self->unk6 >= self->unkC) {
                 EventCam_Start_8004D3BC(2);
-                D_800EC410_game.freezeFlags = 7;
+                D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
                 self->state = 3;
                 self->unk6 = 0;
                 sub = &D_800EC410_game.mechanisms[self->unk12];
@@ -2950,7 +2950,7 @@ s32 Mechanism_BossRoomInit_801436A8(Mechanism *self) {
     s32 state;
     u16 raw;
 
-    if (D_800EC410_game.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
         ent = &D_800EC410_game.mechanisms[self->unkC];
         if (ent->state == 4) {
             ent->state = 5;
@@ -2991,7 +2991,7 @@ s32 Mechanism_BossRoomInit_801436A8(Mechanism *self) {
 }
 
 s32 Mechanism_BossRoomUpdate_801437E8(BossRoomUpdateActor* actor) {
-    if (D_800EC410_game.gameMode == 0x13) return 0;
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) return 0;
 
     switch (actor->state) {
     case 0:
@@ -3022,7 +3022,7 @@ s32 Mechanism_BossRoomUpdate_801437E8(BossRoomUpdateActor* actor) {
 
             EventCam_Start_8004D3BC(0);
             actor->timer=0;
-            D_800EC410_game.freezeFlags=7;
+            D_800EC410_game.freezeFlags=(FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             break;
         }
 
@@ -3034,11 +3034,11 @@ s32 Mechanism_BossRoomUpdate_801437E8(BossRoomUpdateActor* actor) {
         return 0;
     case 4:
         actor->timer++;
-        D_800EC410_game.freezeFlags=7;
+        D_800EC410_game.freezeFlags=(FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
 
         if (actor->timer > actor->limit) {
             actor->state=5;
-            Game_Transition_8005D130(0x12,D_800EC410_game.room,D_800EC410_game.entrance);
+            Game_Transition_8005D130(TRANSITION_STAGE_CLEAR,D_800EC410_game.room,D_800EC410_game.entrance);
         }
         break;
     case 5: break;
@@ -3097,7 +3097,7 @@ s32 Mechanism_OpenPairUpdate_80143A64(Mechanism *self) {
         }
 
         EventCam_Start_8004D3BC(0);
-        g->freezeFlags = 7;
+        g->freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
     }
 
     return 0;
@@ -3437,7 +3437,7 @@ s32 Mechanism_GrowInUpdate_801444E4(Mechanism *self) {
                     obj->flags = obj->flags & 0x7FFF;
                     Sound_PlaySE_800878D0(0x9C);
                     EventCam_Start_8004D3BC(1);
-                    D_800EC410_game.freezeFlags = 7;
+                    D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
                 }
             }
         }

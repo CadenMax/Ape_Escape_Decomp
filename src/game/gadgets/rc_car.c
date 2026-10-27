@@ -156,10 +156,10 @@ void RCCar_Update_80099588(void) {
         }
     }
 
-    if (Gadget_CanUse_8007CAA8(7) != 0 && D_800EC2A0_player.heldGadget == 7 && D_800EC2A0_player.cookies > 0) {
+    if (Gadget_CanUse_8007CAA8(7) != 0 && D_800EC2A0_player.heldGadget == GADGET_RC_CAR && D_800EC2A0_player.cookies > 0) {
         if (D_800F5AE0_rcCar.posY >= y) {
             state = D_800EC410_game.playerMode;
-            if (state < 4 && state != 0) {
+            if (state < 4 && state != PLAYER_MODE_NORMAL) {
                 vx = 0;
                 vz = 0;
             } else {
@@ -306,7 +306,7 @@ void RCCar_Draw_80099BC0(void) {
         Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, w, (BoundModel *)o);
     }
 
-    if (D_800EC392_heldGadget != 7) {
+    if (D_800EC392_heldGadget != GADGET_RC_CAR) {
         D_800F5AE0_rcCar.moveX = 0;
         D_800F5AE0_rcCar.moveZ = 0;
         D_800F5AE0_rcCar.moveY += 7;

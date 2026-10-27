@@ -29,23 +29,23 @@ extern void func_8013F464(void);
 s32 Boss_RoomId_8005AB20(void) {
     u16 v = D_800EC410_game.room;
 
-    if (v == 0x44) {
+    if (v == ROOM_BUILDC2) {
         return 1;
     }
 
-    if (v == 0x53) {
+    if (v == ROOM_AMUSEF6) {
         return 2;
     }
 
-    if (v == 0x56) {
+    if (v == ROOM_AMUSEF9) {
         return 3;
     }
 
-    if (v == 0x46) {
+    if (v == ROOM_AMUSEB1) {
         return 4;
     }
 
-    if (v == 0x57) {
+    if (v == ROOM_EXSTG1) {
         return 5;
     }
 
@@ -54,7 +54,7 @@ s32 Boss_RoomId_8005AB20(void) {
 
 // True in room 0x53 (AMUSEF6, boss room 2). Camera_StartSlingshotAim refuses to start the aim there.
 s32 Boss_DenySlingshotAim_8005AB8C(void) {
-    return D_800EC410_game.room == 0x53;
+    return D_800EC410_game.room == ROOM_AMUSEF6;
 }
 
 void Boss_Init_8005ABB0(void) {

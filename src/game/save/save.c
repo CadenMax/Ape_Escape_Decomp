@@ -25,6 +25,7 @@
 #include "monkey.h"
 #include "sound.h"
 #include "cd.h"
+#include "padbuttons.h"
 
 // The two sound volumes Sound_GetVolume_8008658C fills and Sound_SetVolume_800863BC takes.
 typedef struct SoundVolumes {
@@ -189,7 +190,7 @@ s32 Save_NewGame_80095A40(void) {
     }
 
     for (i = 0; i < 0x23; i++) {
-        D_800DFD30_stageStatus[i] = 0;
+        D_800DFD30_stageStatus[i] = CLEAR_STATUS_NONE;
         D_800DFD58_stageMonkeysCaught[i] = 0;
         D_800DFE00_bestTimes[i] = -1;
     }
@@ -618,10 +619,10 @@ s32 Stage_EnterRoom_80096794(s32 room) {
     D_800EC410_game.stageKind = Room_Kind_80010CA4(room);
     D_800EC410_game.stage = Room_Stage_80010CC0(room);
 
-    if (D_800EC410_game.transitionReq.b == 1) {
+    if (D_800EC410_game.transitionReq.b == TRANSITION_STAGE_ENTER) {
         D_800EC410_game.monkeysCaught = 0;
 
-        if (D_800EC410_game.gameMode == 0x13) {
+        if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
             for (i = 0; i < 12; i++) {
                 for (j = 0; j < 8; j++) {
                     D_800DFFE0_timeAttackMonkeyStates.b[i][j] = 0;
@@ -646,7 +647,7 @@ s32 Stage_EnterRoom_80096794(s32 room) {
         D_800EC410_game.unk8194 = hdr;
         D_800EC410_game.roomCount = tbl[D_800EC410_game.stage].roomCount;
 
-        if (D_800EC410_game.gameMode == 0x13) {
+        if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
             D_800EC410_game.monkeysToCatch = tbl[D_800EC410_game.stage].monkeysToCatchTimeAttack;
         } else {
             D_800EC410_game.monkeysToCatch = tbl[D_800EC410_game.stage].monkeysToCatch;
@@ -669,8 +670,8 @@ s32 Stage_EnterRoom_80096794(s32 room) {
             D_800EC410_game.stageCoins = tbl[D_800EC410_game.stage].stageCoins;
         }
 
-        if (firstRoom != 0x45) {
-            if (D_800EC410_game.gameMode == 0x13) {
+        if (firstRoom != ROOM_AMUSEA1) {
+            if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
                 for (i = 0; i < 12; i++) {
                     for (j = 0; j < 8; j++) {
                         D_800DFEC0_stageMonkeyStates.b[i][j] = 0;
@@ -709,8 +710,8 @@ s32 Stage_EnterRoom_80096794(s32 room) {
             D_800EC410_game.savedMonkeyStates[i] = D_800DFEC0_stageMonkeyStates.b[room - Stage_FirstRoom_8009772C(D_800EC410_game.stage)][i];
         }
 
-        if (D_800EC410_game.gameMode == 0x13) {
-            D_800EC410_game.clearStatus = 2;
+        if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
+            D_800EC410_game.clearStatus = CLEAR_STATUS_COMPLETED;
         } else if ((u16)(D_800EC410_game.stage - 0x18) < 6) {
             D_800EC410_game.clearStatus = D_800DFD48_specterLandStatus;
             D_800EC410_game.monkeysCaught = D_800DFD70_specterLandMonkeysCaught;
@@ -774,7 +775,7 @@ s32 Room_StoreStateOnExit_8009708C(s32 next) {
     Mechanisms_SaveRoomStates_8005AE18();
     Mechanisms_WriteSaveProgress_8005B4A0();
 
-    if (D_800EC410_game.room == 0x45 && D_800EC410_game.transitionReq.b == 6) {
+    if (D_800EC410_game.room == ROOM_AMUSEA1 && D_800EC410_game.transitionReq.b == TRANSITION_DOOR_LOADING) {
         if (Stage_IsTimed_80097758() == 0) {
             D_800DFD70_specterLandMonkeysCaught = D_800EC410_game.monkeysCaught;
         }
@@ -791,7 +792,7 @@ s32 Room_StoreStateOnExit_8009708C(s32 next) {
         D_800DFEC0_stageMonkeyStates.room[roomIdx].states[i] = D_800EC410_game.savedMonkeyStates[i];
     }
 
-    if (next == 0x45 && Stage_FirstRoom_8009772C(D_800EC410_game.stage) == D_800EC410_game.room && D_800EC410_game.transitionReq.b == 6) {
+    if (next == 0x45 && Stage_FirstRoom_8009772C(D_800EC410_game.stage) == D_800EC410_game.room && D_800EC410_game.transitionReq.b == TRANSITION_DOOR_LOADING) {
         if (Stage_IsTimed_80097758() != 0) {
             if (D_800EC410_game.stage == 0x1C) {
                 for (j = 0; j < 8; j++) {
@@ -825,20 +826,20 @@ s32 Room_RestoreStateOnEnter_800973C0(s32 room) {
     s16 roomIdx;
 
     if (room == 0x45) {
-        if (D_800EC410_game.transitionReq.b == 2) {
+        if (D_800EC410_game.transitionReq.b == TRANSITION_DOOR_ENTERED) {
             Mechanisms_ClearSavedStates_8005ADB0();
             return 0;
         }
     }
 
-    if (D_800EC410_game.room == 0x45 && Stage_FirstRoom_8009772C(Room_Stage_80010CC0(room)) == room) {
-        if (D_800EC410_game.transitionReq.b == 2) {
+    if (D_800EC410_game.room == ROOM_AMUSEA1 && Stage_FirstRoom_8009772C(Room_Stage_80010CC0(room)) == room) {
+        if (D_800EC410_game.transitionReq.b == TRANSITION_DOOR_ENTERED) {
             Stage_EnterRoom_80096794(room);
             return 0;
         }
 
         D_800B3978_entryShowsHud = 1;
-    } else if (D_800EC410_game.transitionReq.b == 2) {
+    } else if (D_800EC410_game.transitionReq.b == TRANSITION_DOOR_ENTERED) {
         D_800B3978_entryShowsHud = 0;
     } else {
         D_800B3978_entryShowsHud = 1;
@@ -945,7 +946,7 @@ s16 Stage_EntryClearStatus_80097748(void) {
 // exited to results mode 0x19 and showed its clock). Callers include pause Retry,
 // the HUD clock, best-time saving and the results-mode choice in Game_InGame.
 s32 Stage_IsTimed_80097758(void) {
-    if ((D_800EC410_game.gameMode == 0x13) || (D_800EC410_game.stageKind == 3)) {
+    if ((D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) || (D_800EC410_game.stageKind == 3)) {
         return 1;
     }
 
@@ -962,7 +963,7 @@ s32 LevelSelect_EntryKind_80097798(s32 room, s32 padRepeat) {
         return 2;
     }
 
-    if ((Save_StageStatus_80096660(Room_Stage_80010CC0(room)) == 2) && (padRepeat == 0x800)) {
+    if ((Save_StageStatus_80096660(Room_Stage_80010CC0(room)) == CLEAR_STATUS_COMPLETED) && (padRepeat == PAD_START)) {
         return 3;
     }
 
@@ -996,25 +997,25 @@ s32 Training_Complete_80097900(void) {
     D_800DFE8C_trainingDone |= 1 << D_800B3980_trainingBits[D_800EC410_game.room - 0x5C];
 
     switch (D_800EC410_game.room) {
-    case 92:
+    case ROOM_TUTO1:
         Gadget_Give_8007B3B8(4);
         break;
-    case 93:
+    case ROOM_TUTO2:
         Gadget_Give_8007B3B8(8);
         break;
-    case 94:
+    case ROOM_TUTO3:
         Gadget_Give_8007B3B8(0x10);
         break;
-    case 95:
+    case ROOM_TUTO4:
         Gadget_Give_8007B3B8(0x20);
         break;
-    case 96:
+    case ROOM_TUTO5:
         Gadget_Give_8007B3B8(0x40);
         break;
-    case 97:
+    case ROOM_TUTO6:
         Gadget_Give_8007B3B8(0x80);
         break;
-    case 98:
+    case ROOM_TUTO7:
         Gadget_Give_8007B3B8(1);
         break;
     }
@@ -1031,38 +1032,38 @@ int Training_IsDone_800979C0(int n) {
 
 s32 Training_ExitRoom_800979DC(void) {
     switch (D_800EC410_game.room) {
-    case 98:
-        D_800EC410_game.room = 2;
-        D_800EC410_game.gameMode = 10;
+    case ROOM_TUTO7:
+        D_800EC410_game.room = ROOM_DINOWA1;
+        D_800EC410_game.gameMode = GAME_MODE_BRIEFING;
         break;
-    case 92:
-        D_800EC410_game.room = 6;
-        D_800EC410_game.gameMode = 8;
+    case ROOM_TUTO1:
+        D_800EC410_game.room = ROOM_JUNGLE1;
+        D_800EC410_game.gameMode = GAME_MODE_BRIEFING_FIRST;
         break;
-    case 93:
-        D_800EC410_game.room = 15;
-        D_800EC410_game.gameMode = 10;
+    case ROOM_TUTO2:
+        D_800EC410_game.room = ROOM_RUINSB1;
+        D_800EC410_game.gameMode = GAME_MODE_BRIEFING;
         break;
-    case 94:
-        D_800EC410_game.room = 20;
-        D_800EC410_game.gameMode = 8;
+    case ROOM_TUTO3:
+        D_800EC410_game.room = ROOM_KAIGAN1;
+        D_800EC410_game.gameMode = GAME_MODE_BRIEFING_FIRST;
         break;
-    case 95:
+    case ROOM_TUTO4:
         D_800EC410_game.room = D_800B397C_trainingReturnRoom;
 
         if (LevelSelect_EntryKind_80097798(D_800B397C_trainingReturnRoom, D_800B397A_trainingReturnPadRepeat) == 3) {
-            D_800EC410_game.gameMode = 0x12;
+            D_800EC410_game.gameMode = GAME_MODE_TIME_ATTACK_BRIEFING;
         } else {
-            D_800EC410_game.gameMode = 0xA;
+            D_800EC410_game.gameMode = GAME_MODE_BRIEFING;
         }
         break;
-    case 96:
-        D_800EC410_game.room = 30;
-        D_800EC410_game.gameMode = 10;
+    case ROOM_TUTO5:
+        D_800EC410_game.room = ROOM_SNOWYB1;
+        D_800EC410_game.gameMode = GAME_MODE_BRIEFING;
         break;
-    case 97:
-        D_800EC410_game.room = 53;
-        D_800EC410_game.gameMode = 8;
+    case ROOM_TUTO6:
+        D_800EC410_game.room = ROOM_MACHIA1;
+        D_800EC410_game.gameMode = GAME_MODE_BRIEFING_FIRST;
         break;
     }
 
@@ -1080,7 +1081,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
     Game *h;
     u16 n;
 
-    if (g->gameMode == 0x13) {
+    if (g->gameMode == GAME_MODE_TIME_ATTACK) {
         return g->monkeysCaught >= g->monkeysToCatch;
     }
 
@@ -1127,15 +1128,15 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
 
     h = &D_800EC410_game;
     n = h->clearStatus;
-    if (n == 0 && h->monkeysCaught >= h->monkeysToCatch) {
+    if (n == CLEAR_STATUS_NONE && h->monkeysCaught >= h->monkeysToCatch) {
         goto yes;
     }
 
-    if (n == 1 && h->monkeysCaught >= h->stageMonkeys) {
+    if (n == CLEAR_STATUS_CLEARED && h->monkeysCaught >= h->stageMonkeys) {
         goto yes;
     }
 
-    if (n == 2 && h->monkeysCaught >= h->stageMonkeys) {
+    if (n == CLEAR_STATUS_COMPLETED && h->monkeysCaught >= h->stageMonkeys) {
         goto yes;
     }
 
@@ -1143,7 +1144,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
 }
 
 s32 Stage_UpdateClearStatus_80097CDC(void) {
-    if (D_800EC410_game.gameMode != 0xB || D_800EC410_game.stageKind == 3) {
+    if (D_800EC410_game.gameMode != GAME_MODE_STAGE || D_800EC410_game.stageKind == 3) {
         return 0;
     }
 
@@ -1157,21 +1158,21 @@ s32 Stage_UpdateClearStatus_80097CDC(void) {
     case 0x1C:
     case 0x1D:
         if (D_800EC410_game.monkeysCaught >= D_800EC410_game.monkeysToCatch) {
-            D_800EC410_game.clearStatus = 2;
+            D_800EC410_game.clearStatus = CLEAR_STATUS_COMPLETED;
         } else {
-            D_800EC410_game.clearStatus = 1;
+            D_800EC410_game.clearStatus = CLEAR_STATUS_CLEARED;
         }
         break;
     case 0x1E:
-        D_800EC410_game.clearStatus = 2;
+        D_800EC410_game.clearStatus = CLEAR_STATUS_COMPLETED;
         break;
     default:
         if (D_800EC410_game.monkeysCaught >= D_800EC410_game.monkeysToCatch) {
-            D_800EC410_game.clearStatus = 1;
+            D_800EC410_game.clearStatus = CLEAR_STATUS_CLEARED;
         }
 
         if (D_800EC410_game.monkeysCaught >= D_800EC410_game.stageMonkeys) {
-            D_800EC410_game.clearStatus = 2;
+            D_800EC410_game.clearStatus = CLEAR_STATUS_COMPLETED;
         }
         break;
     }
@@ -1205,7 +1206,7 @@ s32 Stage_GetInfo_80097DEC(u32 idx, StageInfo *out) {
         out->coinTotal = e[idx].stageCoins;
     }
 
-    if (D_800EC410_game.gameMode == 0xB || D_800EC410_game.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == GAME_MODE_STAGE || D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
         out->coins = D_800EC410_game.coins;
         out->monkeysCaught = D_800EC410_game.monkeysCaught;
     } else {
@@ -1263,7 +1264,7 @@ s32 func_8009800C(void) {
 
     for (i = 0; i < 25; i++) {
         if (i != 0 && i != 7 && i != 14 && i != 18 && i != 19 && i != 23) {
-            if (D_800DFD30_stageStatus[i] != 2) {
+            if (D_800DFD30_stageStatus[i] != CLEAR_STATUS_COMPLETED) {
                 return 0;
             }
         }

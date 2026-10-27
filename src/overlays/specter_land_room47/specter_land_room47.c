@@ -214,8 +214,8 @@ void SpecterLand_DropItems_8013D2D0(Src *src) {
     pos.vy = src->y - 0x32;
     pos.vz = src->z;
     dropPos = pos;
-    Items_Drop_80083B78(1, &dropPos, 3, 1);
-    Items_Drop_80083B78(3, &dropPos, 3, 0);
+    Items_Drop_80083B78(ITEM_COOKIE, &dropPos, 3, 1);
+    Items_Drop_80083B78(ITEM_ENERGY_CHIP, &dropPos, 3, 0);
 }
 
 // ---- Zako type 0x5F -------------------------------------------------------
@@ -1545,7 +1545,7 @@ s32 Mechanism_FightCutscenesInit_80140264(Mechanism *e) {
 //   state: 0 waits for Spike z >= -0x7FF, 1 plays cutscene 2 (Cutscene_Request_8009B890 sets D_800F5B60_cutsceneReq.scene), 2 waits for z, 3 waits for signaled, 4 plays cutscene 3, 5 done
 //   unkE (signaled): set to 1 by Mechanism_Signal_8005B8A0 cmd 6 (ZakoAI_Type39_SignalFightEnd_8013E7A0, called as the type 0x39 zako is killed); state 3 waits for it
 s32 Mechanism_FightCutscenesUpdate_80140278(Mechanism *e) {
-    if (D_800EC410_game.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
         return 0;
     }
 
@@ -1618,7 +1618,7 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
         return 0;
     }
 
-    if (D_800EC410_game.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
         return 0;
     }
 
@@ -1630,7 +1630,7 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
     case 1:
         e->state = 3;
         Camera_Shake_80048A20(0);
-        Pad_Vibrate_8001418C(0, 1, 3);
+        Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
         obj->flags |= 0x8000;
 
         if (obj->model >= 0) {

@@ -2,6 +2,7 @@
 #define GAME_H
 
 #include "ottag.h"
+#include "roomids.h"
 
 // D_800EC410_game: the main game block (0x82E0 bytes; D_800F46F0_monkeyAttachModels follows).
 //   0x0000-0x80FF  graphics: packet cursor, ordering table, the two draw buffers
@@ -75,6 +76,98 @@ typedef struct OtTagBuf {
 #define ARCADE_SKI_KIDZ_RACING 0    // MINI1, exit reason 21, "SKI KIDZ RACING" title
 #define ARCADE_SPECTER_BOXING 1     // MINI2, exit reason 21, "SPECTER BOXING" title
 #define ARCADE_GALAXY_MONKEY 2      // bns.0C4800, exit reason 30 -> game mode 0x21, "GALAXY MONKEY" title
+
+// Game modes: Game.gameMode, the index into D_800AFB10_modeTable {handler, overlay file} that Game_Main_8005BDE0
+// runs. Names from the mode table's handlers and what each mode was seen doing in PCSX-Redux (docs/game-modes.md,
+// the rows marked there). Modes 1 (a second boot entry), 4 (an empty stub) and 0x22 (in-game, reached only from the
+// title's dead debug exit) have no name.
+#define GAME_MODE_BOOT 0x00                 // Boot_Main_80136000 (bns.007000), the mode after reset
+#define GAME_MODE_BOOT_BOXING 0x02          // Boot_RunBoxing_801368A4: runs MINI2 (boxing), then the title
+#define GAME_MODE_TITLE 0x03                // Title_Main_80136000 (bns.009800)
+#define GAME_MODE_SOUND_TEST 0x05           // SoundTest_Main_80136000 (bns.00B800)
+#define GAME_MODE_DEBUG_MINIGAME_MENU 0x06  // DebugMinigameMenu_Main_8008D2D0
+#define GAME_MODE_STAGE0_DEMO 0x07          // Stage0Demo_Main_80136000 (bns.00C800), never set
+#define GAME_MODE_BRIEFING_FIRST 0x08       // Briefing_Main_8013683C on a stage's first visit (with Briefing_Intro)
+#define GAME_MODE_LEVEL_SELECT 0x09         // LevelSelect_Main_8013606C (bns.027800)
+#define GAME_MODE_BRIEFING 0x0A             // Briefing_Main_8013683C, a stage already visited
+#define GAME_MODE_STAGE 0x0B                // Game_InGame_8005BF90: playing a stage
+#define GAME_MODE_RESULTS 0x0C              // Results_Main_80136208 (bns.01D800): "ALL CLEAR!"
+#define GAME_MODE_TIME_STATION 0x0D         // Game_InGame_8005BF90 in the Time Station (rooms 0x58-0x5B)
+#define GAME_MODE_CARD_FILES 0x0E           // CardMenu_Main_80136AB8 (bns.00E000): the memory card File 1-4 screen
+#define GAME_MODE_GAME_OVER 0x0F            // GameOver_Main_80136208 (bns.02B800)
+#define GAME_MODE_NEW_GADGET 0x10           // NewGadget_Main_80136208 (bns.02D000)
+#define GAME_MODE_TRAINING 0x11             // Game_InGame_8005BF90 in a gadget's training room (0x5C-0x62)
+#define GAME_MODE_TIME_ATTACK_BRIEFING 0x12 // Briefing_Main_8013683C: "TIME ATTACK!"
+#define GAME_MODE_TIME_ATTACK 0x13          // Game_InGame_8005BF90: a stage in Time Attack
+#define GAME_MODE_TIME_ATTACK_RESULTS 0x14  // Results_Main_80136208: "Clear Time / Best Time"
+#define GAME_MODE_CARD_MENU 0x15            // CardMenu_RunMenu_80136ED8: PocketStation / MEMORY CARD / Monkey Book
+#define GAME_MODE_POCKETSTATION 0x16        // CardMenu_RunPocketStation_8013C810
+#define GAME_MODE_RACE_BRIEFING 0x17        // Briefing_Main_8013683C before a Buzz Attack race
+#define GAME_MODE_RACE 0x18                 // Game_InGame_8005BF90: a Buzz Attack race (rooms 0x13 / 0x24)
+#define GAME_MODE_RACE_RESULTS 0x19         // Results_Main_80136208: "Spike wins!"
+#define GAME_MODE_CUTSCENE 0x1A             // Cutscene_Main_80137B40 (bns.000000): scene Game.cutscene
+#define GAME_MODE_FMV 0x1B                  // FmvPlayer_Main_801385B0 (bns.0CF000)
+#define GAME_MODE_MONKEY_BOOK 0x1C          // MonkeyBook_Main_80136AB8 (bns.0D2000)
+#define GAME_MODE_CREDITS_END1 0x1D         // Credits_Main_80136000 with D_80137840_loadListEnd1: after scene 4 (END1), then scene 5 (docs/credits.md)
+#define GAME_MODE_CREDITS_END2 0x1E         // Credits_Main_80136000 with D_80137860_loadListEnd2: after exit reason 29, then scene 6
+#define GAME_MODE_NOTICE 0x1F               // NoticeScreen_MainNotice_80136000 (bns.0D8000)
+#define GAME_MODE_NOTICE_PICTURE 0x20       // NoticeScreen_MainPicture_8013668C
+#define GAME_MODE_GALAXY_MONKEY 0x21        // GalaxyMonkey_Main_80137694 (bns.0C4800)
+#define GAME_MODE_CARD_SAVE_PROMPT 0x23     // CardMenu_Main_80136AB8: the save prompt after cutscene 6
+#define GAME_MODE_ATTRACT_DEMO 0x24         // Game_InGame_8005BF90: the title's attract demo (rooms 0x63-0x67)
+
+// Game.freezeFlags bits: each pauses one system's update while set (docs/game-block.md; the readers: Camera_MoveCurrent,
+// Radar_UpdateGadget, StunClub, Collision_Update test bit 0, Monkeys_Update bit 1, Zako_Update bit 2, RoomObjs_Update
+// and Mechanisms bit 3). Event cameras store 7, Player_SetMode(PLAYER_MODE_LOCK_FREEZE) 0xE, a stage exit -1.
+#define FREEZE_PLAYER 0x1       // Spike, the camera and the gadgets
+#define FREEZE_MONKEYS 0x2
+#define FREEZE_ZAKO 0x4
+#define FREEZE_ROOM_OBJS 0x8    // room objects and mechanisms
+
+// Story cutscene scenes: Game.cutscene, played in GAME_MODE_CUTSCENE. Named after each scene's files on the disc
+// (\DEMO\OP.ALL / .STR ..., the D_8013C100_scenes table of bns.000000; docs/cutscenes.md); the debug menu lists the
+// same names.
+#define CUTSCENE_OP 0
+#define CUTSCENE_INTER 1
+#define CUTSCENE_TITLE 2
+#define CUTSCENE_TAKEOFF 3
+#define CUTSCENE_END1 4
+#define CUTSCENE_END2 5
+#define CUTSCENE_END3 6
+#define CUTSCENE_JUNGLE 7
+#define CUTSCENE_SFIN_D2 8
+
+// Transition requests: Game_Transition_8005D130's first argument, kept in Game.transitionReq (its low byte; the code
+// also ORs flag bits 0x2000-0x8000 into it). Game_Transition runs each request's start, Game_UpdateExit_8005D8C0 its
+// per-frame part, and Game_InGame_8005BF90 maps the last one to the next game mode. What each does, from the code and
+// the runs in docs/game-modes.md ("Exit-reason driver", "Exit-reason handlers in main"). Requests 0x1A, 0x1B, 0x1D,
+// 0x1F and 0x21 have no name: each comes from one place and leads to a race result, a cutscene or the credits.
+#define TRANSITION_STAGE_ENTER 0x01     // enter the stage's first room (Stage_EnterRoom, Room_Enter, fade in)
+#define TRANSITION_DOOR_ENTERED 0x02    // the next room through a door has loaded
+#define TRANSITION_PLAYING 0x03         // playing; Game_UpdateExit checks the room's trigger zones
+#define TRANSITION_DOOR_ZONE 0x04       // inside a door's trigger zone, the CD seeking its room
+#define TRANSITION_DOOR_READY 0x05      // inside a door's trigger zone, the CD at its room
+#define TRANSITION_DOOR_LOADING 0x06    // going through the door: waits for Load_Poll, then TRANSITION_DOOR_ENTERED
+#define TRANSITION_LEVEL_SELECT 0x07    // the Time Station pad or the pause menu's QUIT -> GAME_MODE_LEVEL_SELECT
+#define TRANSITION_RESULTS 0x08         // the stage is over -> the results modes
+#define TRANSITION_GAME_OVER 0x09       // a death with no lives left -> GAME_MODE_GAME_OVER
+#define TRANSITION_DEATH 0x0A           // Spike died: takes a life, then TRANSITION_GAME_OVER or TRANSITION_RESPAWN
+#define TRANSITION_RESPAWN 0x0B         // after a death with lives left
+#define TRANSITION_CAPTURE 0x10         // a monkey caught (Player_Update; Game.monkeysCaught + 1)
+#define TRANSITION_STAGE_CLEAR 0x12     // the stage's goal met (the last required capture, a boss beaten, the race goal):
+                                        //      camera script 4, BGM fade-out
+#define TRANSITION_LEAVE_STAGE 0x13     // reached the stage's exit: warp out for 0x50 frames, then 0x14
+#define TRANSITION_LEAVE_STAGE_END 0x14 // then TRANSITION_RESULTS
+#define TRANSITION_ARCADE 0x15          // a Time Station arcade pad: Minigame_Run(Game.arcadeGame)
+#define TRANSITION_TRAINING_DONE 0x16   // a training room's exit zone: Training_Complete, Training_ExitRoom
+#define TRANSITION_CARD_MENU 0x17       // the Time Station memory card pad -> GAME_MODE_CARD_MENU
+#define TRANSITION_ARRIVAL 0x18         // stage arrival event camera (EventCam_StartSequence)
+#define TRANSITION_STAGE_START 0x19     // the start countdown (3-2-1-GO in timed stages), then TRANSITION_PLAYING
+#define TRANSITION_RETRY 0x1C           // the pause menu's Retry: the stage's first room again
+#define TRANSITION_GALAXY_MONKEY 0x1E   // the Galaxy Monkey pad -> GAME_MODE_GALAXY_MONKEY
+#define TRANSITION_DEMO_END 0x20        // the attract demo ends: its input ran out (Demo_NextInput_80013120) or Spike died
+                                        //      in its stage 0x21 -> cutscene 2 (TITLE)
+#define TRANSITION_DEMO_ABORT 0x22      // a button pressed during the attract demo -> GAME_MODE_TITLE
 
 #define CLEAR_STATUS_NONE 0
 #define CLEAR_STATUS_CLEARED 1

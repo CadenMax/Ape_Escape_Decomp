@@ -20,6 +20,7 @@
 #include "sound.h"
 #include "debris.h"
 #include "collision.h"
+#include "gadget.h"
 
 // Effect_DrawGlow_8006AC50's scratchpad work area.
 typedef struct {
@@ -374,7 +375,7 @@ void Player_SpawnPuff_8006B76C(void) {
     SVECTOR effectPos;
     SVECTOR pos;
 
-    if (D_800EC410_game.room == 2) {
+    if (D_800EC410_game.room == ROOM_DINOWA1) {
         func_8013F0C0();
         return;
     }
@@ -1049,11 +1050,11 @@ void RCCar_DrawSignal_8006D0A4(void) {
     u8 u;
     s16 hw, hh;
 
-    if (D_800EC392_heldGadget != 7) {
+    if (D_800EC392_heldGadget != GADGET_RC_CAR) {
         return;
     }
 
-    if (D_800EC410_game.playerMode == 0xA) {
+    if (D_800EC410_game.playerMode == PLAYER_MODE_IDLE_ANIM) {
         return;
     }
 

@@ -247,7 +247,7 @@ s32 Sound_StopSEResetVolume_80086248(void) {
     Sound_StopAllSE_800A350C(1);
     VSync(0);
     mode = D_800EC410_game.gameMode;
-    if (((mode - 0xA) < 4U) || ((mode - 0x11) < 4U) || ((mode - 0x17) < 3U) || (mode == 9)) {
+    if (((mode - 0xA) < 4U) || ((mode - 0x11) < 4U) || ((mode - 0x17) < 3U) || (mode == GAME_MODE_LEVEL_SELECT)) {
         vol = D_800BF740_soundSfxVolume;
     } else {
         vol = 0x7F;
@@ -510,7 +510,7 @@ s32 Sound_UpdateLoops_80086944(void) {
     s16 neg;
     SVECTOR *pv;
 
-    if (D_800EC410_game.transitionReq.b == 0x18 || D_800E69C8_camRadarView == 1) {
+    if (D_800EC410_game.transitionReq.b == TRANSITION_ARRIVAL || D_800E69C8_camRadarView == 1) {
         D_800BF748_soundListener = D_800EC410_game.cameraEye;
     } else {
         D_800BF748_soundListener.vx = D_800EC2A0_player.posX;
@@ -579,7 +579,7 @@ s32 Sound_UpdateLoops_80086944(void) {
         } else if (type == 0x5000) {
             continue;
         } else if (type == 0x6000) {
-            if (D_800F4410_gameHi.freezeFlags & 2) {
+            if (D_800F4410_gameHi.freezeFlags & FREEZE_MONKEYS) {
                 vol[1] = 0;
                 vol[0] = 0;
             } else {
@@ -589,7 +589,7 @@ s32 Sound_UpdateLoops_80086944(void) {
                 Sound_CalcPosVolume_80087D64(&pos, 0x2000, vol);
             }
         } else if (type == 0x7000) {
-            if (D_800F4410_gameHi.freezeFlags & 4) {
+            if (D_800F4410_gameHi.freezeFlags & FREEZE_ZAKO) {
                 vol[1] = 0;
                 vol[0] = 0;
             } else {
@@ -899,7 +899,7 @@ s32 Sound_OpenBGM_80087460(void) {
 
 s32 Game_IsPlayMode_800874E4(void) {
     u16 v = D_800EC410_game.gameMode;
-    if ((v == 0xD) || (v == 0xB) || (v == 0x11) || (v == 0x13) || (v == 0x18)) {
+    if ((v == GAME_MODE_TIME_STATION) || (v == GAME_MODE_STAGE) || (v == GAME_MODE_TRAINING) || (v == GAME_MODE_TIME_ATTACK) || (v == GAME_MODE_RACE)) {
         return 1;
     }
 
@@ -928,13 +928,13 @@ s32 Sound_StartBGM_80087534(void) {
         }
     } else {
         mode = D_800EC410_game.gameMode;
-        if (mode == 3) {
+        if (mode == GAME_MODE_TITLE) {
             Snd_FadeInSeq_800A2F1C(p->bgmSeq, 0x5A, 0x6E);
-        } else if (mode == 8 || mode == 0x10 || (u16) (mode - 0x1D) < 2) {
+        } else if (mode == GAME_MODE_BRIEFING_FIRST || mode == GAME_MODE_NEW_GADGET || (u16) (mode - 0x1D) < 2) {
             Snd_PlaySeq_800A2BAC(p->bgmSeq);
             Snd_SetSeqVolume_800A2508(p->bgmSeq, 0x4B);
-        } else if ((u16) (mode - 9) < 2 || mode == 0x12 || mode == 0x17 ||
-                   mode == 0xC || mode == 0x14 || mode == 0x19) {
+        } else if ((u16) (mode - 9) < 2 || mode == GAME_MODE_TIME_ATTACK_BRIEFING || mode == GAME_MODE_RACE_BRIEFING ||
+                   mode == GAME_MODE_RESULTS || mode == GAME_MODE_TIME_ATTACK_RESULTS || mode == GAME_MODE_RACE_RESULTS) {
             Snd_PlaySeq_800A2BAC(D_800BF730_sound.bgmSeq);
             Snd_SetSeqVolume_800A2508(D_800BF730_sound.bgmSeq, D_800BF730_sound.bgmVol);
         } else {

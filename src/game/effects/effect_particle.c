@@ -359,7 +359,7 @@ void DashHoop_UpdateRingGlow_8006DB58(void) {
     s32 w, h;
     s32 x0, y0;
 
-    if (D_800EC2A0_player.heldGadget != 4) {
+    if (D_800EC2A0_player.heldGadget != GADGET_DASH_HOOP) {
         return;
     }
 

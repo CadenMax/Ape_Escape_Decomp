@@ -63,13 +63,13 @@ void Banana_DancerControl_80102C50(BananaDancer *o, BananaPad *pad) {
         Banana_DancerArmInput_80103064(o, pad, i, x, y, D_80118CF0_dancerButtons, a);
     }
 done:
-    if ((prev & 4) && (D_80118CF0_dancerButtons & 4)) {
+    if ((prev & PAD_L1) && (D_80118CF0_dancerButtons & PAD_L1)) {
         D_80118CCC_l1Held = 1;
     } else {
         D_80118CCC_l1Held = 0;
     }
 
-    if ((prev & 8) && (D_80118CF0_dancerButtons & 8)) {
+    if ((prev & PAD_R1) && (D_80118CF0_dancerButtons & PAD_R1)) {
         D_80118CCD_r1Held = 1;
     } else {
         D_80118CCD_r1Held = 0;
@@ -79,12 +79,12 @@ done:
 
     switch (o->move) {
     case 0:
-        if ((D_80118CF0_dancerButtons & 4) && o->lift[0].mode == 0 && D_80118CCC_l1Held != 1) {
+        if ((D_80118CF0_dancerButtons & PAD_L1) && o->lift[0].mode == 0 && D_80118CCC_l1Held != 1) {
             o->lift[0].mode = 1;
             o->move = 1;
         }
 
-        if ((D_80118CF0_dancerButtons & 8) && o->lift[1].mode == 0 && D_80118CCD_r1Held != 1) {
+        if ((D_80118CF0_dancerButtons & PAD_R1) && o->lift[1].mode == 0 && D_80118CCD_r1Held != 1) {
             o->lift[1].mode = 1;
             o->move = 2;
         }

@@ -400,16 +400,16 @@ void FinalGet_ChunksUpdate_8013D4CC(void) {
 // ---- Rumble and item drop -------------------------------------------------
 
 void FinalGet_RumbleStrong_8013D89C(void) {
-    Pad_Vibrate_8001418C(1, 0xC8, 0xA);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 0xA);
 }
 
 void FinalGet_RumbleFaint_8013D8C4(void) {
-    Pad_Vibrate_8001418C(1, 0x3C, 2);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x3C, 2);
 }
 
 // Not called from this overlay or from main.
 void FinalGet_RumbleLight_8013D8EC(void) {
-    Pad_Vibrate_8001418C(1, 0x78, 2);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x78, 2);
 }
 
 // D_800AF430_zakoHandlers[0x11] also holds 0x8013D914. That entry is Jungle River's ZakoAI_Type11_Update.
@@ -417,17 +417,17 @@ void FinalGet_OrbDropItem_8013D914(s32 pos) {
     s32 item;
     u32 rnd;
 
-    item = 1;
+    item = ITEM_COOKIE;
 
     if (D_800EC388_playerCookies >= 3) {
         rnd = (D_800AE9D0_rand1 * 5) + 1;
         D_800AE9D0_rand1 = rnd;
 
         if ((rnd >> 8) & 1) {
-            item = 6;
+            item = ITEM_FLASH_BULLET;
 
             if (D_800EC410_game.slingFlashMax == D_800F5281_slingAmmoFlash) {
-                item = 3;
+                item = ITEM_ENERGY_CHIP;
             }
         }
     }
@@ -829,7 +829,7 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
         }
     }
 
-    if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
+    if (D_800EC392_heldGadget == GADGET_SLINGSHOT && D_800E69D6_camSlingshotAim != 1) {
         Slingshot_AimMarker_8004AF98((CameraActor *)cam);
     }
 
@@ -889,7 +889,7 @@ void FinalGet_CaptureStart_8013EA24(void) {
         a->capture = 1;
         a->captureRounds = 2;
         a->captureFrames = 0x10;
-        Pad_Vibrate_8001418C(1, 0xC8, 3);
+        Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 3);
         Sound_PlaySE_800878D0(0x37);
         Sound_PlaySE_800878D0(0x38);
     }
@@ -931,7 +931,7 @@ void FinalGet_CaptureSequence_8013EA9C(CameraActor *c) {
     }
 
     if (D_80142320_bossCtl.captureCount < 0x32 && D_80142320_bossCtl.captureFrames % 5 == 4) {
-        Pad_Vibrate_8001418C(1, 0xC8, 3);
+        Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 3);
     }
 
     if (--D_80142320_bossCtl.captureFrames == 0) {
@@ -1567,7 +1567,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
 // ---- Floor debris ---------------------------------------------------------
 
 void FinalGet_RumbleMid_80140794(void) {
-    Pad_Vibrate_8001418C(1, 0xAA, 6);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xAA, 6);
 }
 
 void FinalGet_FloorDebrisClear_801407BC(void) {

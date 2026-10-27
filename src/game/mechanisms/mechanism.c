@@ -198,7 +198,7 @@ s32 MessageObj_Update_80091258(Mechanism *e) {
     u8 mode;
 
     mode = D_800EC410_game.transitionReq.b;
-    if (mode == 0x17 || mode == 7 || mode == 0x15) {
+    if (mode == TRANSITION_CARD_MENU || mode == TRANSITION_LEVEL_SELECT || mode == TRANSITION_ARCADE) {
         return 0;
     }
 
@@ -298,12 +298,12 @@ s32 Breakable_Update_800914CC(MechanismList *e) {
             if (idx >= 8 || (v = e->list[idx]) < 0) {
                 e->state = 1;
                 obj->flags |= 0x8000;
-                Pad_Vibrate_8001418C(0, 1, 3);
+                Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
 
                 if (obj->model >= 0) {
                     D_800B4E24_roomModels[obj->model].areaMask = 0;
 
-                    if (D_800EC410_game.room == 0x1D) {
+                    if (D_800EC410_game.room == ROOM_SNOWYA1) {
                         Effect_Break_8006AAC0(obj, obj->model, 2);
                         return 0;
                     }
@@ -1096,11 +1096,11 @@ s32 Pendulum_Update_80092BEC(Mechanism *p) {
         *(MATRIX *)D_800B4E24_roomModels[p->unkC].rotOrMtx = mtx;
 
         if (p->unk6 == p->unkA / 2) {
-            if (D_800EC410_game.room == 0x3C) {
+            if (D_800EC410_game.room == ROOM_PLANTB5) {
                 if (D_800EC2C8_playerPosY < -0xB00) {
                     Sound_PlaySEAt_80087AF8(0xB4, (Vec3u *)&box);
                 }
-            } else if (D_800EC410_game.room == 0x17) {
+            } else if (D_800EC410_game.room == ROOM_SUICYU2) {
                 Sound_PlaySEAt_80087AF8(0xB2, (Vec3u *)&box);
             }
         }
@@ -1177,14 +1177,14 @@ s32 CamOnCount_Update_8009309C(Mechanism *e) {
     switch (e->state) {
     case 0:
         target = &D_800EC410_game.mechanisms[idx];
-        if ((target->unk16 >= e->unkA) && (D_800EC410_game.playerMode == 8)) {
+        if ((target->unk16 >= e->unkA) && (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE)) {
             e->state = 1;
         }
         break;
     case 1:
-        if (D_800EC410_game.playerMode == 0) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             EventCam_Start_8004D3BC(e->unkC - 1);
-            D_800EC410_game.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             e->state = 2;
         }
         break;
@@ -1238,7 +1238,7 @@ s32 CamOnTrigger_Update_800931F0(Mechanism *e) {
     state = target->state;
     if (state == 1) {
         EventCam_Start_8004D3BC(e->unkC - 1);
-        D_800EC410_game.freezeFlags = 7;
+        D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
         D_800EC2F8_playerFloorObj = -1;
         e->state = state;
     }

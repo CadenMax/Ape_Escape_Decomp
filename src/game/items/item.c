@@ -148,7 +148,7 @@ void Items_SpawnRoom_80083540(void) {
         if (!(bits & 1)) {
             if (rec->type == 4) {
                 if (Save_RoomCoinTaken_800849D4(D_800EC410_game.room) == 0) {
-                    Items_Spawn_80083914(4, (SVECTOR *)&pos, 0, i);
+                    Items_Spawn_80083914(ITEM_COIN, (SVECTOR *)&pos, 0, i);
                     D_800BF398_itemFromRoom[i] = 1;
                 }
             } else {
@@ -446,7 +446,7 @@ void Items_Update_80083D88(void) {
                 e->count = 10;
                 e->timer = 0;
 
-                if (t == 2 || t == 4) {
+                if (t == ITEM_LIFE || t == ITEM_COIN) {
                     Effect_SpawnGlow_8006EDD8((Bytes8 *)&e->x, 4, 0x200, 0);
                     Effect_Spawn_80069918(0x113, &e->x);
                     Effect_Spawn_80069918(0x109, &e->x);
@@ -455,7 +455,7 @@ void Items_Update_80083D88(void) {
                         Effect_Spawn_80069918(0x25, &e->x);
                     }
 
-                    if (e->type == 4) {
+                    if (e->type == ITEM_COIN) {
                         D_800B2972_coinRiseTimer = 0x20;
                         e->type = 0;
                         Countdown_SetCoin_80098478();
@@ -601,25 +601,25 @@ void Items_Draw_8008442C(void) {
         }
 
         switch (e->type) {
-        case 4:
+        case ITEM_COIN:
             Items_DrawEnvModel_800847A8(0xD, e);
             break;
-        case 1:
+        case ITEM_COOKIE:
             Items_DrawModel_800846B0(0xE, e);
             break;
-        case 3:
+        case ITEM_ENERGY_CHIP:
             Items_DrawEnvModel_800847A8(0xF, e);
             break;
-        case 6:
+        case ITEM_FLASH_BULLET:
             Items_DrawModel_800846B0(0x12, e);
             break;
-        case 7:
+        case ITEM_GUIDED_BULLET:
             Items_DrawModel_800846B0(0x13, e);
             break;
-        case 2:
+        case ITEM_LIFE:
             Items_DrawModel_800846B0(0x11, e);
             break;
-        case 5:
+        case ITEM_ENERGY_CHIP_5:
             Items_DrawEnvModel_800847A8(0x10, e);
             break;
         }

@@ -34,7 +34,7 @@ void StunClub_Update_8009A8E0(void) {
     s32 z;
     s32 k;
 
-    if (D_800EC410_game.freezeFlags & 1) {
+    if (D_800EC410_game.freezeFlags & FREEZE_PLAYER) {
         StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
         return;
     }
@@ -108,7 +108,7 @@ void Unused_StunClubUpdate_8009AB08(void) {
     s32 v;
     s32 k;
 
-    if (D_800EC410_game.freezeFlags & 1) {
+    if (D_800EC410_game.freezeFlags & FREEZE_PLAYER) {
         StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
         return;
     }

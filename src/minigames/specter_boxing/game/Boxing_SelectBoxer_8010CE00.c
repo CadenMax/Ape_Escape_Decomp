@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "boxing.h"
+#include "padbuttons.h"
 
 extern s16 D_80135D18_rosterCount;
 extern u32 *D_80135D50_hudOt;
@@ -144,13 +145,13 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
         }
 
         if (dir == 0 || abs(dir) >= 4) {
-            if (pad & 0x8000) {
+            if (pad & PAD_LEFT) {
                 d = 1;
             } else {
                 d = 0;
             }
 
-            if (pad & 0x2000) {
+            if (pad & PAD_RIGHT) {
                 d = -1;
             }
 
@@ -253,7 +254,7 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
             Boxing_DrawArrows_80115334(&r, (s32)(D_80135D50_hudOt + 0xD), 3);
         }
 
-        if ((D_80135D34_pad1Held & 0xC) && (flags & 4)) {
+        if ((D_80135D34_pad1Held & (PAD_L1 | PAD_R1)) && (flags & 4)) {
             s = D_80135E50_bestKoTimes[sel];
             if (s < 0x300) {
                 D_8012CF70_bestKoTimeText[4] = (s >> 8) + 0x31;
@@ -272,7 +273,7 @@ s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
         AddPrim(D_80135D50_hudOt + 4, D_80135D28_primCursor);
         D_80135D28_primCursor += sizeof(DR_AREA);
         AddPrim(D_80135D50_hudOt + 5, &D_8016A3E8_drawEnvPrims[D_80135D98_bufIdx]);
-    } while (!(pad & 0x860));
+    } while (!(pad & (PAD_CIRCLE | PAD_CROSS | PAD_START)));
 
     DrawSync(0);
     VSync(0);

@@ -169,7 +169,7 @@ void EventCam_Update_8004D42C(void) {
 void EventCam_EndSequence_8004D714(void) {
     D_800B8D80_eventCam.seqLeft = 0;
     D_800B8D80_eventCam.framesLeft = 0;
-    Game_Transition_8005D130(0x19, D_800EC410_game.room, D_800EC410_game.entrance);
+    Game_Transition_8005D130(TRANSITION_STAGE_START, D_800EC410_game.room, D_800EC410_game.entrance);
 }
 
 void EventCam_StartSequence_8004D75C(void) {
@@ -203,7 +203,7 @@ void EventCam_UpdateSequence_8004D7C0(void) {
             }
         }
 
-        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed) & 0x8E0) {
+        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed) & (PAD_CIRCLE | PAD_CROSS | PAD_SQUARE | PAD_START)) {
             EventCam_EndSequence_8004D714();
         }
     }

@@ -6,6 +6,7 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+#include "padbuttons.h"
 
 // Declared as taking ot, x, y and idx as s32 (the definition takes u32 *, s16, s16 and s16): the shipped code in this
 // file needs it.
@@ -111,7 +112,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         Boxing_DrawNameplate_80103F14(D_80135D50_hudOt + 0xE, 0x8C, 0x6C, 0x14);
         Boxing_ScriptedSplitFrame_80114CA4();
 
-        if (D_80135D8C_padPressed & 0x860) {
+        if (D_80135D8C_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) {
             break;
         }
     } while (++i < 0x190);
@@ -341,7 +342,7 @@ s16 Boxing_RunMatch_801158F8(void) {
 
             Boxing_ScriptedSplitFrame_80114CA4();
 
-            if (i >= 0x96 && (D_80135D8C_padPressed & 0x860)) {
+            if (i >= 0x96 && (D_80135D8C_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START))) {
                 break;
             }
         } while (++i < 0x1F4);
@@ -422,7 +423,7 @@ s16 Boxing_RunMatch_801158F8(void) {
 
             Boxing_ResultFrame_80114E44();
 
-            if (D_80135D8C_padPressed & 0x860) {
+            if (D_80135D8C_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) {
                 break;
             }
         } while (++i < 0x1F4);
@@ -438,7 +439,7 @@ s16 Boxing_RunMatch_801158F8(void) {
 
             D_80135E18_frameFunc();
 
-            if (i >= 0xC8 && (D_80135D8C_padPressed & 0x800)) {
+            if (i >= 0xC8 && (D_80135D8C_padPressed & PAD_START)) {
                 break;
             }
         }

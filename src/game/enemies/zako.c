@@ -366,7 +366,7 @@ void Zako_Update_80050C54(void) {
     EnemyShots_UpdateAndDraw_80059B28();
 
     if (D_800E78A4_zakoMask == 0) {
-        if (!(D_800EC410_game.freezeFlags & 4)) {
+        if (!(D_800EC410_game.freezeFlags & FREEZE_ZAKO)) {
             Zako_UpdateAll_800511C4();
         }
 
@@ -979,10 +979,10 @@ void Zako_DropItems_8005218C(Zako *z) {
             Items_Drop_80083B78(item, &pos, 3, 0);
 
             if (item == three) {
-                Items_Drop_80083B78(3, &pos, 3, 0);
+                Items_Drop_80083B78(ITEM_ENERGY_CHIP, &pos, 3, 0);
             }
         } else {
-            Items_Drop_80083B78(3, &pos, 3, 1);
+            Items_Drop_80083B78(ITEM_ENERGY_CHIP, &pos, 3, 1);
         }
     }
 }

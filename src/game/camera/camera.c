@@ -295,7 +295,7 @@ s32 Radar_CloseUpAvailable_8004690C(void) {
         return 0;
     }
 
-    if (D_800EC410_game.inputLock == 0xB) {
+    if (D_800EC410_game.inputLock == INPUT_LOCKED) {
         return 0;
     }
 
@@ -305,7 +305,7 @@ s32 Radar_CloseUpAvailable_8004690C(void) {
 
     ok = 0;
 
-    if (D_800EC392_heldGadget == 2) {
+    if (D_800EC392_heldGadget == GADGET_RADAR) {
         ok = Game_PlayerInControl_8005DCA8() != 0;
     }
 
@@ -393,7 +393,7 @@ void Hud_DrawButtonHints_80046BE4(void) {
 
     base = 0;
 
-    if (D_800F4E70_hudPanels.flags & 8) {
+    if (D_800F4E70_hudPanels.flags & HUD_LIVES) {
         base = (u16)D_800F4E70_hudPanels.hintsOffsetY;
     }
 
@@ -401,7 +401,7 @@ void Hud_DrawButtonHints_80046BE4(void) {
 
     mode = 1;
 
-    if ((D_800EC410_game.frame & 4) && D_800EC392_heldGadget == 2 && D_800F51E0_gadgets.u.radar.hasTarget == 1 && D_800F51E0_gadgets.u.radar.target != 0) {
+    if ((D_800EC410_game.frame & 4) && D_800EC392_heldGadget == GADGET_RADAR && D_800F51E0_gadgets.u.radar.hasTarget == 1 && D_800F51E0_gadgets.u.radar.target != 0) {
         mode = 2;
     }
 
@@ -430,7 +430,7 @@ void Hud_DrawButtonHints_80046BE4(void) {
 
     if (Radar_CloseUpAvailable_8004690C() != 0) {
         icon = 6;
-    } else if (D_800EC392_heldGadget == 3) {
+    } else if (D_800EC392_heldGadget == GADGET_SLINGSHOT) {
         icon = 7;
     }
 
@@ -656,7 +656,7 @@ void Camera_StartRecenter_80047674(CameraActor *cam) {
 void Camera_MoveCurrent_800476B0(s32 dx, s32 dy, s32 dz) {
     CameraActor *cam = D_800E6990_cameraCtl.cur;
 
-    if (D_800E6990_cameraCtl.radarView != 1 && !(D_800EC410_game.freezeFlags & 1)) {
+    if (D_800E6990_cameraCtl.radarView != 1 && !(D_800EC410_game.freezeFlags & FREEZE_PLAYER)) {
         cam->eye.vx += dx;
         cam->eye.vy += dy;
         cam->eye.vz += dz;
@@ -1014,12 +1014,12 @@ void Camera_Blend_80048010(void) {
 }
 
 void Camera_UpdateFollow_800482E0(CameraActor *cam) {
-    if (D_800EC410_game.playerMode == 3) {
+    if (D_800EC410_game.playerMode == PLAYER_MODE_BOAT) {
         Camera_FollowBoat_8004B61C();
         return;
     }
 
-    if (D_800EC410_game.playerMode == 1) {
+    if (D_800EC410_game.playerMode == PLAYER_MODE_TANK) {
         Camera_CallVehicleHook_8004B5B0(1, (int)cam);
         return;
     }
@@ -1063,23 +1063,23 @@ void Camera_UpdateLook_80048474(CameraActor *cam) {
     s32 pstate;
 
     if (D_800E69C2_camLookMode == 1) {
-        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 5) {
+        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_L2 | PAD_L1)) {
             Camera_ExitLook_80048450();
             cam->dist = cam->baseDist;
             Camera_EndRadarView_80048768();
             Sound_PlaySE_800878D0(5);
         }
     } else if (EventCam_IsPlaying_8004D124() == 0) {
-        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 1) {
-            if (D_800EC410_game.room == 0x13 || D_800EC410_game.room == 0x24) {
+        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_L2) {
+            if (D_800EC410_game.room == ROOM_DIMA1 || D_800EC410_game.room == ROOM_DIMB1) {
                 Camera_DenyViewChange_800489AC();
             } else {
                 mode = D_800EC410_game.playerMode;
-                if (mode != 1) {
-                    if (mode != 0 && mode < 4) {
+                if (mode != PLAYER_MODE_TANK) {
+                    if (mode != PLAYER_MODE_NORMAL && mode < 4) {
                         Camera_DenyViewChange_800489AC();
-                    } else if (D_800EC2A0_player.heldGadget != 2) {
-                        if (D_800EC2A0_player.heldGadget == 3) {
+                    } else if (D_800EC2A0_player.heldGadget != GADGET_RADAR) {
+                        if (D_800EC2A0_player.heldGadget == GADGET_SLINGSHOT) {
                             if (D_800E69D6_camSlingshotAim == 1) {
                                 Camera_EndSlingshotAim_8004B530();
                             } else {
@@ -1119,11 +1119,11 @@ void Camera_UpdateLook_80048474(CameraActor *cam) {
             }
         }
 
-        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 4) {
+        if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_L1) {
             if (D_800E6990_cameraCtl.slingshotAim == 1) {
                 Camera_EndSlingshotAim_8004B530();
             } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.locked == 0 &&
-                       D_800E6990_cameraCtl.forced == 0 && D_800EC410_game.playerMode != 1 &&
+                       D_800E6990_cameraCtl.forced == 0 && D_800EC410_game.playerMode != PLAYER_MODE_TANK &&
                        Game_PlayerInControl_8005DCA8() != 0) {
                 follow = &D_800B4E00_cameras[D_800E6990_cameraCtl.followCam];
                 if (follow->recenterTimer < 0xF) {
@@ -1153,7 +1153,7 @@ void Camera_UpdateRadar_8004877C(CameraActor *cam) {
         }
     }
 
-    if (((D_800E53E0_pad.changed & D_800E53E0_pad.held) & 1) && (Radar_CloseUpAvailable_8004690C() != 0)) {
+    if (((D_800E53E0_pad.changed & D_800E53E0_pad.held) & PAD_L2) && (Radar_CloseUpAvailable_8004690C() != 0)) {
         Camera_ExitLook_80048450();
 
         switch (D_800E6990_cameraCtl.radarView) {

@@ -958,7 +958,7 @@ s32 Mechanism_ShuttleUpdate_8013EDD0(Mechanism *self) {
         break;
     }
 
-    if (D_800EC410_game.transitionReq.b == 0x18 || D_800E69C8_camRadarView == 1) {
+    if (D_800EC410_game.transitionReq.b == TRANSITION_ARRIVAL || D_800E69C8_camRadarView == 1) {
         pos = D_800EC410_game.cameraEye;
     } else {
         pos.vx = D_800EC2A0_player.posX;
@@ -1217,7 +1217,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
             break;
         }
 
-        if (D_800EC410_game.playerMode != 8) {
+        if (D_800EC410_game.playerMode != PLAYER_MODE_CAPTURE) {
             break;
         }
 
@@ -1225,7 +1225,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
         self->unk6 = 0;
         break;
     case 2:
-        if (D_800EC410_game.playerMode != 0) {
+        if (D_800EC410_game.playerMode != PLAYER_MODE_NORMAL) {
             break;
         }
 
@@ -1262,9 +1262,9 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
         Camera_SetAllZonesPersistent_8004BD2C();
         self->state = 3;
 
-        if (D_800EC410_game.gameMode != 0x13) {
+        if (D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
             EventCam_Start_8004D3BC(0);
-            D_800EC410_game.freezeFlags = 7;
+            D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
         }
         break;
     }
@@ -1426,7 +1426,7 @@ s32 Mechanism_BreakOnTriggerAltUpdate_8013FDC8(Mechanism *a) {
             obj->flags |= 0x8000;
             a->state = 2;
             // Called through a cast where the bytes need it: calls that pass 4 arguments.
-            ((void (*)(s32, s32, s32, Mechanism *))Pad_Vibrate_8001418C)(0, 1, 3, a);
+            ((void (*)(s32, s32, s32, Mechanism *))Pad_Vibrate_8001418C)(PAD_MOTOR_ON_OFF, 1, 3, a);
             model = obj->model;
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0;
@@ -1481,19 +1481,19 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Mechanism *self) {
     switch (self->state) {
     case 0:
         counter = D_800EC410_game.mechanisms + self->unkA;
-        if ((counter->unk16 >= self->unkC) && (D_800EC410_game.playerMode == 8)) {
+        if ((counter->unk16 >= self->unkC) && (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE)) {
             self->state = 1;
         }
         break;
     case 1:
-        if (D_800EC410_game.playerMode == 0) {
+        if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             self->state = 2;
             Sound_PlaySE_800878D0(0x9C, obj);
             camId = self->unkE;
             if (camId > 0) {
                 EventCam_Start_8004D3BC(camId - 1);
-                D_800EC410_game.freezeFlags = 7;
+                D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             }
         }
         break;
@@ -2116,7 +2116,7 @@ s32 Mechanism_BreakOnTriggerUpdate_801412C4(Mechanism *self) {
         trigState = trigger->state;
         if (trigState == 1) {
             Camera_Shake_80048A20(0);
-            Pad_Vibrate_8001418C(0, 1, 3);
+            Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
             self->state = trigState;
             obj->flags |= 0x8000;
 
@@ -2236,7 +2236,7 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
 
     switch (self->state) {
     case 0:
-        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (self->unk6 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == PLAYER_MODE_SEGMENT) && (self->unk6 == 0)) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             self->unk6 = 1;
             self->state = 1;
@@ -2259,7 +2259,7 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
         }
         break;
     case 2:
-        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == 6) && (self->unk6 == 0)) {
+        if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == PLAYER_MODE_SEGMENT) && (self->unk6 == 0)) {
             obj->flags = (obj->flags & 0xFFF0) | 2;
             self->state = 3;
             self->unk6 = 1;

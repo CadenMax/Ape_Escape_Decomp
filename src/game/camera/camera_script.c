@@ -91,14 +91,14 @@ void CameraScript_Event_8004BA2C(s32 event) {
     case 1:
         break;
     case 2:
-        Game_Transition_8005D130(0x13, D_800EC410_game.room, D_800EC410_game.entrance);
+        Game_Transition_8005D130(TRANSITION_LEAVE_STAGE, D_800EC410_game.room, D_800EC410_game.entrance);
         Camera_StartScript_8004BB88(1, 0, 0);
         D_800E6990_cameraCtl.forced = 1;
         D_800E6990_cameraCtl.blend = 0;
         break;
     case 3:
         Effect_Spawn_80069918(0x119, &D_800B4E48_playerBodyPoint);
-        Pad_Vibrate_8001418C(1, 0xB4, 9);
+        Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xB4, 9);
         break;
     case 4:
         D_800AF211_scriptLookDown = 1;

@@ -323,8 +323,8 @@ s32 Results_Main_80136208(void) {
     D_80139B74_scriptCtlClut = 0x3FDF;
 
     switch (D_800EC410_game.room) {
-    case 0x13:
-    case 0x24:
+    case ROOM_DIMA1:
+    case ROOM_DIMB1:
         Load_StartList_80011194((LoadEntry *)D_801395D4_loadListRace);
         D_80139B74_scriptCtlClut = 0x1B;
         break;
@@ -448,10 +448,10 @@ s32 Results_Main_80136208(void) {
 
     if (D_80139592_allCleared != 0) {
         D_800EC410_game.room = 0xFF;
-    } else if (D_800EC410_game.gameMode == 0x14) {
-        D_800EC410_game.gameMode = 9;
+    } else if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK_RESULTS) {
+        D_800EC410_game.gameMode = GAME_MODE_LEVEL_SELECT;
     } else {
-        D_800EC410_game.gameMode = 0xD;
+        D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
 
         if (D_800EC410_game.room == 0xFF) {
             return 0;
@@ -463,8 +463,8 @@ s32 Results_Main_80136208(void) {
                 return 0;
             }
 
-            D_800EC410_game.room = 0x13;
-            D_800EC410_game.gameMode = 0x17;
+            D_800EC410_game.room = ROOM_DIMA1;
+            D_800EC410_game.gameMode = GAME_MODE_RACE_BRIEFING;
             D_800EC410_game.selEra = 2;
             D_800EC410_game.selStage = 0;
             break;
@@ -473,8 +473,8 @@ s32 Results_Main_80136208(void) {
                 return 0;
             }
 
-            D_800EC410_game.room = 0x24;
-            D_800EC410_game.gameMode = 0x17;
+            D_800EC410_game.room = ROOM_DIMB1;
+            D_800EC410_game.gameMode = GAME_MODE_RACE_BRIEFING;
             D_800EC410_game.selEra = 5;
             D_800EC410_game.selStage = 0;
             break;
@@ -488,16 +488,16 @@ s32 Results_Main_80136208(void) {
                 return 0;
             }
 
-            D_800EC410_game.gameMode = 0x1A;
-            D_800EC410_game.cutscene = 4;
+            D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;
+            D_800EC410_game.cutscene = CUTSCENE_END1;
             break;
         case 17:
             if (Save_CutsceneSeen_80096648(1)) {
                 return 0;
             }
 
-            D_800EC410_game.gameMode = 0x1A;
-            D_800EC410_game.cutscene = 1;
+            D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;
+            D_800EC410_game.cutscene = CUTSCENE_INTER;
             break;
         }
     }
@@ -570,7 +570,7 @@ s32 Results_Update_801368FC(void) {
             D_80139B70_scriptCtl.counterLimits = (u8 *)0x80154000 + ((Table *)0x80154000)->ent[12].off * 4;
         } else {
             switch (D_800EC410_game.gameMode) {
-            case 0xC:
+            case GAME_MODE_RESULTS:
                 if (Save_StageStatus_80096660(D_800EC410_game.stage) >= 2) {
                     D_80139B70_scriptCtl.pc = D_80139678_scriptAllClear;
                     Results_CheckAllCleared_80138AF0();
@@ -579,11 +579,11 @@ s32 Results_Update_801368FC(void) {
                     D_800EC410_game.selAdvance = 1;
                 }
                 break;
-            case 0x14:
+            case GAME_MODE_TIME_ATTACK_RESULTS:
                 D_80139B70_scriptCtl.pc = D_801397C4_scriptTimeAttack;
                 break;
-            case 0x19:
-                if (D_800EC410_game.transitionReq.h == 8) {
+            case GAME_MODE_RACE_RESULTS:
+                if (D_800EC410_game.transitionReq.h == TRANSITION_RESULTS) {
                     D_80139B70_scriptCtl.pc = D_80139894_scriptRaceWin;
                 } else {
                     D_80139B70_scriptCtl.pc = D_8013990C_scriptRaceLose;
@@ -682,13 +682,13 @@ s32 Results_Update_801368FC(void) {
         RoomModels_Draw_80016F54();
         Results_UpdateModels_80137F48(D_80139BD0_models);
 
-        if (D_800EC410_game.gameMode == 0x19) {
+        if (D_800EC410_game.gameMode == GAME_MODE_RACE_RESULTS) {
             Results_DrawSwirl_80138E74();
         } else {
             Results_DrawScanlines_801386B8();
         }
 
-        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x860) || (s16)*D_80139B70_scriptCtl.pc == 0x3FC0) {
+        if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) || (s16)*D_80139B70_scriptCtl.pc == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_80139590_state = 3;
             D_80139B70_scriptCtl.wipePhase = 0;
@@ -1081,7 +1081,7 @@ done:
             Results_DrawText_801372CC(Results_NthString_801361D8(D_80139980_strings, e->stringIdx));
             break;
         case 5:
-            if (D_800F4410_gameHi.gameMode == 0x19) {
+            if (D_800F4410_gameHi.gameMode == GAME_MODE_RACE_RESULTS) {
                 Results_DrawRaceReward_801393F0();
             } else {
                 Results_DrawTimeAttack_8013849C();
@@ -1273,7 +1273,7 @@ void Results_DrawBanner_80138368(void) {
     p->h = 0x20;
     p->mode = 0xE1000238;
     switch (mode) {
-    case 0xC:
+    case GAME_MODE_RESULTS:
         if (r >= 2) {
             uv = 0x2000;
             clut = 0x3FA7;
@@ -1282,7 +1282,7 @@ void Results_DrawBanner_80138368(void) {
             clut = 0x3F67;
         }
         break;
-    case 0x14:
+    case GAME_MODE_TIME_ATTACK_RESULTS:
         uv = 0x4000;
         clut = 0x3F27;
         break;
@@ -1617,7 +1617,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
     D_80139B70_scriptCtl.xaTrack = 0;
     D_80139B70_scriptCtl.resultLoopAnim = 0;
 
-    if (D_800EC410_game.gameMode == 0xC || D_800EC410_game.gameMode == 0x14) {
+    if (D_800EC410_game.gameMode == GAME_MODE_RESULTS || D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK_RESULTS) {
         if (Save_StageStatus_80096660(0x11) > 0) {
             if (Save_ProgressByte_8009648C(4) != 5) {
                 D_80139B70_scriptCtl.u.results.hideModels |= 1;
@@ -1632,7 +1632,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
     }
 
     switch (D_800EC410_game.gameMode) {
-    case 0xC:
+    case GAME_MODE_RESULTS:
         if (!(D_80139B70_scriptCtl.u.results.hideModels & 2)) {
             if (Save_StageStatus_80096660(D_800EC410_game.stage) >= 2) {
                 D_80139B70_scriptCtl.xaTrack = 0x20;
@@ -1641,7 +1641,7 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
             }
         }
         break;
-    case 0x14:
+    case GAME_MODE_TIME_ATTACK_RESULTS:
         // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         p = TimeAttack_RankTimes_80097F40(Room_Stage_80010CC0(D_800EC410_game.room));
         bestTimeRank = 0;
@@ -1711,8 +1711,8 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
             }
         }
         break;
-    case 0x19:
-        if (D_800EC410_game.transitionReq.h == 8) {
+    case GAME_MODE_RACE_RESULTS:
+        if (D_800EC410_game.transitionReq.h == TRANSITION_RESULTS) {
             D_80139BBC_xaTrack = 0x2A;
         } else {
             D_80139BBC_xaTrack = 0x29;
@@ -1752,12 +1752,12 @@ void Results_DrawRaceReward_801393F0(void) {
     s32 i;
 
     switch (D_800EC410_game.room) {
-    case 0x13:
+    case ROOM_DIMA1:
         if ((Save_RaceFlags_80096590(0x13) & 0x18) != 0x18) {
             return;
         }
         break;
-    case 0x24:
+    case ROOM_DIMB1:
         if ((Save_RaceFlags_80096590(0x24) & 0x18) != 0x18) {
             return;
         }

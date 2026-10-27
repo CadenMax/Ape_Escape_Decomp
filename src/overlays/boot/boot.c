@@ -149,8 +149,8 @@ s32 Boot_Main_80136000(void) {
         VSync(2);
     }
 
-    D_800EC410_game.gameMode = 0x1A;
-    D_800EC410_game.cutscene = 2;
+    D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;
+    D_800EC410_game.cutscene = CUTSCENE_TITLE;
     D_800EC410_game.demoIdx = 4;
     return 0;
 }
@@ -376,7 +376,7 @@ s32 Boot_RunBoxing_801368A4(void) {
     DrawSync(0);
     tmp = Minigame_Run_80011A2C(1);
     p = &D_800EC410_game;
-    p->gameMode = 3;
+    p->gameMode = GAME_MODE_TITLE;
     return tmp * 0;
 }
 

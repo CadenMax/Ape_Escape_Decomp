@@ -2026,8 +2026,8 @@ void IcicleCave_BoatRidden_80140AFC(void) {
     Model_ProjectVerts_80016A80((SkinnedModel *)&D_800EC2A0_player);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)&D_800EC2A0_player);
 
-    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xA) {
-        Player_SetMode_8007B3D4(0);
+    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_R2 | PAD_R1)) {
+        Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
         Camera_ClearFollowTimers_8004B85C();
     }
 

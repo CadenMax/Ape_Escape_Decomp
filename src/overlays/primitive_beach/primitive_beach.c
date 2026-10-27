@@ -712,7 +712,7 @@ s32 Mechanism_SquashPairUpdate_8013E52C(Mechanism *e) {
     case 0:
         if (a->contact >= 0 || b->contact >= 0) {
             Camera_Shake_80048A20(0);
-            Pad_Vibrate_8001418C(0, 1, 3);
+            Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
             e->state = 1;
             e->unk6 = 0;
         }
@@ -729,7 +729,7 @@ s32 Mechanism_SquashPairUpdate_8013E52C(Mechanism *e) {
     case 2:
         if (a->contact >= 0 || b->contact >= 0) {
             Camera_Shake_80048A20(0);
-            Pad_Vibrate_8001418C(0, 1, 3);
+            Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
             e->state = 3;
         }
         break;

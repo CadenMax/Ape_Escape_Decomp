@@ -295,7 +295,7 @@ old = VSync(-1); n = tp; t = old; cnt += t - n;
 
 void Cutscene_StreamStart_8013644C(s32 pos, s32 mode) {
     do {
-        while (CdControl(2, pos, 0) == 0) {
+        while (CdControl(CdlSetloc, pos, 0) == 0) {
             ;
         }
 
@@ -311,21 +311,21 @@ void Cutscene_PlayXAUntilButton_801364A8(CdlLOC *start,CdlLOC *end,s32 channel,s
  do{
  if(restart){
  i=0;do{ s32 status;
- CdControl(13,(s32)&params,0);CdControl(21,(s32)start,0);CdControl(27,0,0);
- status=CdSync(0,0);i++;if(status==2)break;
+ CdControl(CdlSetfilter,(s32)&params,0);CdControl(CdlSeekL,(s32)start,0);CdControl(CdlReadS,0,0);
+ status=CdSync(0,0);i++;if(status==CdlComplete)break;
  }while(i<100);
 
  CdReady(0,0);restart=0;
  }
 
- CdControl(16,0,(s32)result);
+ CdControl(CdlGetlocL,0,(s32)result);
  pos.m=result[0];pos.s=result[1];pos.f=result[2];
 
  if(CdPosToInt((CdlLOC *)&pos)>limit)restart=1;
  Pad_Update_80013254(0);
  }while(!((u16)D_800E53E0_pad.held|(D_800E53E0_pad.held2<<16)));
 
- CdControlB(9,0,0);
+ CdControlB(CdlPause,0,0);
 }
 
 void Cutscene_SaveRenderState_801365FC(void) {
@@ -373,7 +373,7 @@ s32 Cutscene_SetupScene_80136684(s32 *mode, s32 sceneId) {
 
     Sound_SetCDVolume_80086320(-1);
 
-    while (CdControlB(0xC, 0, 0) == 0) {
+    while (CdControlB(CdlDemute, 0, 0) == 0) {
     }
 
     Cutscene_FadeInBars_80136F08();
@@ -455,7 +455,7 @@ void Cutscene_EndScene_80136A38(s32 reason) {
 
     StUnSetRing();
 
-    if (D_800EC410_game.cutscene == 6 && reason == 0) {
+    if (D_800EC410_game.cutscene == CUTSCENE_END3 && reason == 0) {
         base = CdPosToInt(&D_8013C1C0_end3StrPos);
         a.minute = 0;
         a.second = 0x25;
@@ -471,12 +471,12 @@ void Cutscene_EndScene_80136A38(s32 reason) {
     Sound_SetCDVolume_80086320(2);
     Cutscene_SetXAChannel_80136ED0(0);
 
-    while (CdControl(9, 0, 0) == 0) {
+    while (CdControl(CdlPause, 0, 0) == 0) {
     }
 
     Cutscene_SetXAChannel_80136ED0(0);
 
-    while (CdControl(9, 0, 0) == 0) {
+    while (CdControl(CdlPause, 0, 0) == 0) {
     }
 
     Cutscene_FadeOut_80137050(reason);
@@ -584,7 +584,7 @@ s32 Cutscene_StreamNext_80136E68(s32 addr, s32 header) {
 
 void Cutscene_SetXAChannel_80136ED0(u8 value) {
     Command command = {1, value, 0};
-    CdControlB(0xD, (s32)&command, 0);
+    CdControlB(CdlSetfilter, (s32)&command, 0);
 }
 
 void Cutscene_FadeInBars_80136F08(void) {
@@ -749,7 +749,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
 
     Sound_SetCDVolume_80086320(-1);
 
-    while (CdControlB(0xC, 0, 0) == 0) {
+    while (CdControlB(CdlDemute, 0, 0) == 0) {
     }
 
     Cutscene_StreamStart_8013644C(((s32 (*)(s32, void *))CdIntToPos)(CdPosToInt(&D_8013C2B4_inGameScenes[scene].cdFile.pos) + 5, &D_8013C2B4_inGameScenes[scene].cdFile), mode);
@@ -783,7 +783,7 @@ s32 Cutscene_PlayInGame_801372A8(s32 scene) {
         RoomModels_Draw_80016F54();
         Hud_Draw_8005E120();
 
-        if (D_800EC410_game.room != 0x46) {
+        if (D_800EC410_game.room != ROOM_AMUSEB1) {
             Boss_Update_8005AD08();
         }
 
@@ -892,7 +892,7 @@ void Cutscene_EndInGame_80137950(s32 unused, u8 *savedFlags) {
     SetGeomScreen(D_8013C4FC_savedGeomScreen);
     StUnSetRing();
 
-    while (CdControl(9, 0, 0) == 0) {
+    while (CdControl(CdlPause, 0, 0) == 0) {
     }
 
     Cutscene_FreeObjects_80139E2C();

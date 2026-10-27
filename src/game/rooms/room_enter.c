@@ -205,14 +205,14 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
         D_800A8B38_demoPlaying = 0;
     }
 
-    if (D_800EC410_game.clearStatus == 2) {
+    if (D_800EC410_game.clearStatus == CLEAR_STATUS_COMPLETED) {
         D_800AE9D0_rand1 = 0x3039;
         D_800EC410_game.frame = 0;
         D_800AE9D2_rand2 = 0xD432;
     }
 
-    if (D_800EC410_game.transitionReq.b == 1) {
-        D_800EC410_game.freezeFlags = 1;
+    if (D_800EC410_game.transitionReq.b == TRANSITION_STAGE_ENTER) {
+        D_800EC410_game.freezeFlags = FREEZE_PLAYER;
     } else {
         D_800EC410_game.freezeFlags = 0;
     }
@@ -227,7 +227,7 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
     D_800EC410_game.stage = Room_Stage_80010CC0(room);
     D_800EC410_game.room = room;
     D_800EC410_game.entrance = entrance;
-    D_800EC410_game.playerMode = 0;
+    D_800EC410_game.playerMode = PLAYER_MODE_NORMAL;
     D_800EC410_game.inputLock = 0;
     D_800EC410_game.unk82C0 = 0;
     D_800EC410_game.debugText = 0;
@@ -304,12 +304,12 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
             *dst++ = *src++;
         }
 
-        if (D_800EC410_game.transitionReq.b == 2) {
-            if (room == 0x4B || room == 4 || room == 3 || room == 0x21 || room == 0x22 || room == 0x1E ||
-                room == 0x20 || room == 6 || room == 8 || room == 9 || room == 0xA) {
+        if (D_800EC410_game.transitionReq.b == TRANSITION_DOOR_ENTERED) {
+            if (room == ROOM_AMUSED4 || room == ROOM_DINOWB2 || room == ROOM_DINOWB1 || room == ROOM_SNOWYC1 || room == ROOM_SNOWYC2 || room == ROOM_SNOWYB1 ||
+                room == ROOM_SNOWYB3 || room == ROOM_JUNGLE1 || room == ROOM_JUNGLE3 || room == ROOM_JUNGLE4 || room == ROOM_JUNGLE5) {
                 Sound_OpenBGM_80087460();
                 Sound_StartBGM_80087534();
-            } else if (room == 0x48) {
+            } else if (room == ROOM_AMUSED1) {
                 Sound_OpenBGM_80087460();
             }
         }

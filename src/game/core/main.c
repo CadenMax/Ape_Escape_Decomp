@@ -38,7 +38,7 @@ s32 Game_Main_8005BDE0(void) {
     Gcc_main_800143D0();
     SetVideoMode(1);
     Game_InitSystem_8005CD70();
-    D_800EC410_game.gameMode = 0;
+    D_800EC410_game.gameMode = GAME_MODE_BOOT;
     do {
         temp = D_800AFB10_modeTable[D_800EC410_game.gameMode].fileId;
         if (temp >= 0) {
@@ -46,11 +46,11 @@ s32 Game_Main_8005BDE0(void) {
             Cd_Sync_8001256C(0);
         }
 
-        if (D_800EC410_game.gameMode == 0xD) {
-            if ((D_800EC410_game.transitionReq.h == 0x15) || (D_800EC410_game.transitionReq.h == 0x1E)) {
-                D_800EC410_game.room = 0x5B;
+        if (D_800EC410_game.gameMode == GAME_MODE_TIME_STATION) {
+            if ((D_800EC410_game.transitionReq.h == TRANSITION_ARCADE) || (D_800EC410_game.transitionReq.h == TRANSITION_GALAXY_MONKEY)) {
+                D_800EC410_game.room = ROOM_SELECT4;
             } else {
-                D_800EC410_game.room = 0x58;
+                D_800EC410_game.room = ROOM_SELECT1;
             }
 
             Load_StartTable_80011104(1, D_800EC410_game.room);

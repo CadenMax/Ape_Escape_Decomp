@@ -612,26 +612,26 @@ s32 CardMenu_Main_80136AB8(void) {
     DrawSync(0);
     Sound_StopSEResetVolume_80086248();
     CardMenu_Init_80136D90();
-if (D_800EC410_game.gameMode == 0x15) { D_8013AF92_caller = 0x15; CardMenu_RunMenu_80136ED8(); } else if (D_800EC410_game.gameMode == 0x23) { D_8013AF92_caller = 0x23; CardMenu_RunSavePrompt_80137104(); }
+if (D_800EC410_game.gameMode == GAME_MODE_CARD_MENU) { D_8013AF92_caller = GAME_MODE_CARD_MENU; CardMenu_RunMenu_80136ED8(); } else if (D_800EC410_game.gameMode == GAME_MODE_CARD_SAVE_PROMPT) { D_8013AF92_caller = GAME_MODE_CARD_SAVE_PROMPT; CardMenu_RunSavePrompt_80137104(); }
 
     while (1) {
         switch (D_800EC410_game.gameMode) {
-        case 0:
-        case 3:
-        case 13:
-        case 28:
+        case GAME_MODE_BOOT:
+        case GAME_MODE_TITLE:
+        case GAME_MODE_TIME_STATION:
+        case GAME_MODE_MONKEY_BOOK:
             // goto end leaves the menu loop from inside the switch; a flag or a copied tail changes the code; needed for the byte match
             goto end;
-        case 14:
+        case GAME_MODE_CARD_FILES:
             CardMenu_RunFileScreen_8013758C(D_8013AF92_caller);
             break;
-        case 22:
+        case GAME_MODE_POCKETSTATION:
             CardMenu_RunPocketStation_8013C810();
             break;
-        case 21:
+        case GAME_MODE_CARD_MENU:
             CardMenu_RunMenu_80136ED8();
             break;
-        case 35:
+        case GAME_MODE_CARD_SAVE_PROMPT:
             CardMenu_RunSavePrompt_80137104();
             break;
         }
@@ -644,7 +644,7 @@ end:
     ChangeClearPAD(0);
     Pad_Setup_80012CA0(0);
     D_800E55A0_padActionStickMode = 0;
-if (D_800EC410_game.gameMode != 0x1C) { if (D_800EC410_game.gameMode == 0) Sound_StopAndUnload_800870A8(0); else Sound_StopAndUnload_800870A8(1); }
+if (D_800EC410_game.gameMode != GAME_MODE_MONKEY_BOOK) { if (D_800EC410_game.gameMode == GAME_MODE_BOOT) Sound_StopAndUnload_800870A8(0); else Sound_StopAndUnload_800870A8(1); }
     VSyncCallback(D_8013B230_savedVSyncCallback);
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);
@@ -733,10 +733,10 @@ s32 CardMenu_RunMenu_80136ED8(void) {
         temp = ((s32 (*)(void))CardMenu_MenuUpdate_80137454)();
         if (temp >= 0) {
             switch (temp) {
-            case 0: nextMode = 0x16; break;
-            case 1: nextMode = 0xE; break;
-            case 2: nextMode = 0x1C; break;
-            case 3: nextMode = 0xD; break;
+            case 0: nextMode = GAME_MODE_POCKETSTATION; break;
+            case 1: nextMode = GAME_MODE_CARD_FILES; break;
+            case 2: nextMode = GAME_MODE_MONKEY_BOOK; break;
+            case 3: nextMode = GAME_MODE_TIME_STATION; break;
             }
 
             // Repeated store preserves GCC loop-invariant scheduling.
@@ -808,9 +808,9 @@ s32 CardMenu_RunSavePrompt_80137104(void) {
 
         if (temp != 0) {
             if (temp == 2) {
-                nextMode = 0;
+                nextMode = GAME_MODE_BOOT;
             } else {
-                nextMode = 0xE;
+                nextMode = GAME_MODE_CARD_FILES;
             }
 
             D_8013AF8E_fadeState = 2;
@@ -904,7 +904,7 @@ s16 CardMenu_MenuUpdate_80137454(void) {
 
         minCursor = D_8013AF94_pocketEnabled == 0; // pocketEnabled is only ever set to 0 in this build; held at 1 the PocketStation entry (cursor 0) becomes selectable (seen in the running game)
 
-        if (D_800E5548_padRepeat == 0x8000) {
+        if (D_800E5548_padRepeat == PAD_LEFT) {
             prev = D_8013AF7A_actionCursor - 1;
             D_8013AF7A_actionCursor = prev;
 
@@ -915,7 +915,7 @@ s16 CardMenu_MenuUpdate_80137454(void) {
             }
         }
 
-        if (D_800E5548_padRepeat == 0x2000) {
+        if (D_800E5548_padRepeat == PAD_RIGHT) {
             next = D_8013AF7A_actionCursor + 1;
             D_8013AF7A_actionCursor = next;
 
@@ -981,17 +981,17 @@ s32 CardMenu_RunFileScreen_8013758C(s32 caller) {
         if (temp < 0) {
             switch (temp) {
             case -4:
-                if (caller < 0) nextMode = 3;
-                else if (caller == 0x23) nextMode = 0x23;
-                else nextMode = 0x15;
+                if (caller < 0) nextMode = GAME_MODE_TITLE;
+                else if (caller == GAME_MODE_CARD_SAVE_PROMPT) nextMode = GAME_MODE_CARD_SAVE_PROMPT;
+                else nextMode = GAME_MODE_CARD_MENU;
                 break;
             case -1:
-                if (caller < 0) nextMode = 0xD;
-                else if (caller == 0x23) nextMode = 0;
-                else nextMode = 0x15;
+                if (caller < 0) nextMode = GAME_MODE_TIME_STATION;
+                else if (caller == GAME_MODE_CARD_SAVE_PROMPT) nextMode = GAME_MODE_BOOT;
+                else nextMode = GAME_MODE_CARD_MENU;
                 break;
-            case -2: nextMode = 3; break;
-            case -5: nextMode = 0; break;
+            case -2: nextMode = GAME_MODE_TITLE; break;
+            case -5: nextMode = GAME_MODE_BOOT; break;
             }
 
             // Repeated stores preserve GCC loop-invariant scheduling.
@@ -1059,7 +1059,7 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
             D_8013B010_actionEnabled[4] = -1;
             D_8013B010_actionEnabled[3] = -1;
             D_8013B010_actionEnabled[1] = -1;
-        } else if (D_8013AF92_caller == 0x23 || fileListMode == 2) {
+        } else if (D_8013AF92_caller == GAME_MODE_CARD_SAVE_PROMPT || fileListMode == 2) {
             D_8013B010_actionEnabled[4] = -1;
             D_8013B010_actionEnabled[3] = -1;
             D_8013B010_actionEnabled[2] = -1;
@@ -1348,7 +1348,7 @@ s32 CardMenu_FileScreenStep_80137E64(void) {
         CardMenu_SetState_8013784C(1, 5);
         break;
     case 11:
-        if (D_8013AF92_caller == 0x23) {
+        if (D_8013AF92_caller == GAME_MODE_CARD_SAVE_PROMPT) {
             CardMenu_DrawMainWindow_80139A54(4);
             CardMenu_DrawBackground_80139A80();
             return -5;
@@ -1881,16 +1881,16 @@ s32 CardMenu_DrawSavedSlot_801391C8(void) {
     held = D_800E53E0_pad.held;
     D_8013AF86_infoPage = 0;
 
-    if (held & 4) {
+    if (held & PAD_L1) {
         D_8013AF86_infoPage = 1;
 
-        if (D_800E53E0_pad.changed & held & 4) {
+        if (D_800E53E0_pad.changed & held & PAD_L1) {
             Sound_PlaySE_800878D0(4);
         }
-    } else if (held & 8) {
+    } else if (held & PAD_R1) {
         D_8013AF86_infoPage = 2;
 
-        if (D_800E53E0_pad.changed & held & 8) {
+        if (D_800E53E0_pad.changed & held & PAD_R1) {
             Sound_PlaySE_800878D0(4);
         }
     }
@@ -2074,7 +2074,7 @@ s32 CardMenu_DrawBackground_80139A80(void) {
     g = &D_800EC410_game;
     Model_DrawFlags7_8001A434(&buf->ot[0xFFF], ((u8 *)&D_800E7DC0_projVerts), (RoomModel *)D_8013B234_models);
 
-    if (g->gameMode == 0x15) { // also the mode-0x15 carousel of models[1..3]; models[1] (the PocketStation, seen in the running game) only while pocketEnabled
+    if (g->gameMode == GAME_MODE_CARD_MENU) { // also the mode-0x15 carousel of models[1..3]; models[1] (the PocketStation, seen in the running game) only while pocketEnabled
         lim = -D_8013AF7A_actionCursor << 9;
         if (D_8013AFA0_carouselAngle < lim - 0x80) {
             D_8013AFA0_carouselAngle += 0x80;
@@ -2178,12 +2178,12 @@ s32 CardMenu_YesNoInput_80139F20(void) {
     if (D_8013AF8E_fadeState != 1) {
         ret = 0;
     } else {
-        if (D_800E53E0_pad.repeat == 0x1000) {
+        if (D_800E53E0_pad.repeat == PAD_UP) {
             Sound_PlaySE_800878D0(0);
             D_8013AF82_yesNoCursor = D_8013AF82_yesNoCursor == 0;
         }
 
-        if (D_800E53E0_pad.repeat == 0x4000) {
+        if (D_800E53E0_pad.repeat == PAD_DOWN) {
             Sound_PlaySE_800878D0(0);
             D_8013AF82_yesNoCursor = D_8013AF82_yesNoCursor == 0;
         }
@@ -2208,22 +2208,22 @@ s32 CardMenu_FileScreenInput_80139FE0(void) {
 
     D_8013AF86_infoPage = 0;
 
-    if (D_800E53E0_pad.held & 4) {
+    if (D_800E53E0_pad.held & PAD_L1) {
         D_8013AF86_infoPage = 1;
 
-        if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 4) {
+        if (D_800E53E0_pad.changed & D_800E53E0_pad.held & PAD_L1) {
             Sound_PlaySE_800878D0(0xB);
         }
-    } else if (D_800E53E0_pad.held & 8) {
+    } else if (D_800E53E0_pad.held & PAD_R1) {
         D_8013AF86_infoPage = 2;
 
-        if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 8) {
+        if (D_800E53E0_pad.changed & D_800E53E0_pad.held & PAD_R1) {
             Sound_PlaySE_800878D0(0xB);
         }
     }
 
     if (D_8013AF7C_choosingSlot == 0) {
-        if (D_800E5548_padRepeat == 0x1000) {
+        if (D_800E5548_padRepeat == PAD_UP) {
             Sound_PlaySE_800878D0(0);
 
             do {
@@ -2232,7 +2232,7 @@ s32 CardMenu_FileScreenInput_80139FE0(void) {
                     D_8013AF7A_actionCursor = 4;
                 }
             } while (D_8013B010_actionEnabled[D_8013AF7A_actionCursor] != 1);
-        } else if (D_800E5548_padRepeat == 0x4000) {
+        } else if (D_800E5548_padRepeat == PAD_DOWN) {
             Sound_PlaySE_800878D0(0);
 
             do {
@@ -2320,13 +2320,13 @@ bad:
         return 0;
     }
 
-    if (D_800E5548_padRepeat == 0x1000) {
+    if (D_800E5548_padRepeat == PAD_UP) {
         Sound_PlaySE_800878D0(0);
         D_800E3940_card.slot--;
         if (D_800E3940_card.slot < 0) {
             D_800E3940_card.slot = 3;
         }
-    } else if (D_800E5548_padRepeat == 0x4000) {
+    } else if (D_800E5548_padRepeat == PAD_DOWN) {
         Sound_PlaySE_800878D0(0);
         D_800E3940_card.slot++;
         if (D_800E3940_card.slot >= 4) {
@@ -2342,7 +2342,7 @@ s32 CardMenu_ConfirmPressed_8013A418(void) {
         return 0;
     }
 
-    return (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x60) != 0;
+    return (D_800E53E0_pad.changed & D_800E53E0_pad.held & (PAD_CIRCLE | PAD_CROSS)) != 0;
 }
 
 s32 CardMenu_CancelPressed_8013A454(void) {
@@ -2350,7 +2350,7 @@ s32 CardMenu_CancelPressed_8013A454(void) {
         return 0;
     }
 
-    return (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x90) != 0;
+    return (D_800E53E0_pad.changed & D_800E53E0_pad.held & (PAD_TRIANGLE | PAD_SQUARE)) != 0;
 }
 
 // ---- Pictures, fades and models -------------------------------------------

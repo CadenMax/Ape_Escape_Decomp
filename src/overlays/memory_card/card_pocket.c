@@ -246,7 +246,7 @@ s32 CardMenu_RunPocketStation_8013C810(void) {
         }
     }
 done:
-    D_800EC410_game.gameMode = 0x15;
+    D_800EC410_game.gameMode = GAME_MODE_CARD_MENU;
     return 0;
 }
 
@@ -1211,7 +1211,7 @@ s32 CardMenu_PocketTransferInput_8013E32C(void) {
         return 0;
     }
 
-    if (D_800E5548_padRepeat == 0x1000) {
+    if (D_800E5548_padRepeat == PAD_UP) {
         Sound_PlaySE_800878D0(0);
         D_8013F2B8_transferRow -= 1;
         if (D_8013F2B8_transferRow < 0) {
@@ -1219,7 +1219,7 @@ s32 CardMenu_PocketTransferInput_8013E32C(void) {
         }
     }
 
-    if (D_800E5548_padRepeat == 0x4000) {
+    if (D_800E5548_padRepeat == PAD_DOWN) {
         Sound_PlaySE_800878D0(0);
         D_8013F2B8_transferRow += 1;
         if (D_8013F2B8_transferRow >= 2) {
@@ -1228,12 +1228,12 @@ s32 CardMenu_PocketTransferInput_8013E32C(void) {
     }
 
     flags = D_800E53E0_pad.changed & D_800E53E0_pad.held;
-    if (flags & 0x800) {
+    if (flags & PAD_START) {
         Sound_PlaySE_800878D0(1);
         return 1;
     }
 
-    if (flags & 0x20) {
+    if (flags & PAD_CIRCLE) {
         Sound_PlaySE_800878D0(3);
 
         if (D_8013F2B8_transferRow == 0) {

@@ -480,29 +480,29 @@ void SpecterLand_Room56Boss_UpdateShards_8013D60C(void) {
 // ---- Rumble and item drop -------------------------------------------------
 
 void SpecterLand_Room56Boss_RumbleStrong_8013D9DC(void) {
-    Pad_Vibrate_8001418C(1, 0xC8, 0xA);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 0xA);
 }
 
 void SpecterLand_Room56Boss_RumbleWeak_8013DA04(void) {
-    Pad_Vibrate_8001418C(1, 0x3C, 2);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x3C, 2);
 }
 
 void SpecterLand_Room56Boss_RumbleMid_8013DA2C(void) {
-    Pad_Vibrate_8001418C(1, 0x78, 2);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x78, 2);
 }
 
 void SpecterLand_Room56Boss_DropItem_8013DA54(s32 pos) {
     s32 item;
 
-    item = 1;
+    item = ITEM_COOKIE;
 
     if (D_800EC388_playerCookies >= 3) {
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
         if ((D_800AE9D0_rand1 >> 8) & 1) {
-            item = 6;
+            item = ITEM_FLASH_BULLET;
 
             if (D_800EC410_game.slingFlashMax == D_800F5281_slingAmmoFlash) {
-                item = 3;
+                item = ITEM_ENERGY_CHIP;
             }
         }
     }
@@ -2079,14 +2079,14 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
 
                 if ((u32)(i - 3) < 2) {
                     for (j = 0; j < 3; j++) {
-                        Items_Drop_80083B78(1, v, 3, 0);
+                        Items_Drop_80083B78(ITEM_COOKIE, v, 3, 0);
                     }
 
                     for (j = 0; j < 2; j++) {
-                        Items_Drop_80083B78(3, v, 3, 0);
+                        Items_Drop_80083B78(ITEM_ENERGY_CHIP, v, 3, 0);
                     }
 
-                    Items_Drop_80083B78(5, v, 3, 0);
+                    Items_Drop_80083B78(ITEM_ENERGY_CHIP_5, v, 3, 0);
                 }
 
                 SpecterLand_Room56Boss_SpawnShardBurst_8013D4A4(v);
@@ -2898,7 +2898,7 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
                     SpecterLand_Room56Boss_RestoreFloor_801423E8();
                     D_80144BE8_bossCtl.state = 8;
                     D_80144BE8_bossCtl.timer = 0xBE;
-                    Player_SetMode_8007B3D4(0xE);
+                    Player_SetMode_8007B3D4(PLAYER_MODE_LOCK);
                 }
             }
         }
@@ -3003,7 +3003,7 @@ s32 SpecterLand_Room56Boss_CameraHook_80143854(CameraActor *a) {
         }
     }
 
-    if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
+    if (D_800EC392_heldGadget == GADGET_SLINGSHOT && D_800E69D6_camSlingshotAim != 1) {
         Slingshot_AimMarker_8004AF98(a);
     }
 

@@ -203,7 +203,7 @@ s32 RoomObj_PlaySurfaceSE_8008EBC4(RoomObj *obj) {
 
     se = RoomObj_SurfaceSoundId_8005BBB8(obj->surface);
     if (se >= 0) {
-        if (D_800EC410_game.freezeFlags & 1) {
+        if (D_800EC410_game.freezeFlags & FREEZE_PLAYER) {
             Sound_PlaySE_800878D0(se);
         } else {
             Sound_PlaySEAt_80087AF8(se, (Vec3u *)obj);

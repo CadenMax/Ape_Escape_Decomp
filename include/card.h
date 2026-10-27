@@ -1,6 +1,8 @@
 #ifndef CARD_H
 #define CARD_H
 
+#include "libmcrd.h"
+
 // The memory-card SYS file buffer D_800E1940_cardFile: one 0x2000-byte card block,
 // read and written whole by Card_Request_80010000 (ops 1, 2, 5). It holds the standard
 // PS1 file header (Card_BuildHeader_8001088C) and four save slots. Each slot is a copy

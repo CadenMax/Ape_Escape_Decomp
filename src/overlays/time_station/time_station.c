@@ -86,9 +86,9 @@ s32 TimeStation_LevelSelectPadUpdate_8013DE28(Mechanism *spawn) {
     if (spawn->unk6 == 0) {
         player = &D_800EC2A0_player;
         if (player->floorObj == idx && hi->unk815A != 0xB) {
-            Player_SetMode_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             hi->freezeFlags = 6;
-            Game_Transition_8005D130(7, hi->room, hi->entrance);
+            Game_Transition_8005D130(TRANSITION_LEVEL_SELECT, hi->room, hi->entrance);
             spawn->unk6 = 1;
             spawn->unkA = player->posX;
             spawn->unkC = player->posZ;
@@ -114,13 +114,13 @@ s32 TimeStation_ArcadePadUpdate_8013DEFC(Mechanism *spawn) {
 
     if (spawn->unk6 == 0) {
         if (D_800EC2F8_playerFloorObj == idx && TimeStation_CoinCount_8013E2DC() >= spawn->unk8) {
-            Player_SetMode_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             hi->freezeFlags = 6;
 
             if (spawn->unkA == 2) {
-                Game_Transition_8005D130(0x1E, hi->room, hi->entrance);
+                Game_Transition_8005D130(TRANSITION_GALAXY_MONKEY, hi->room, hi->entrance);
             } else {
-                Game_Transition_8005D130(0x15, hi->room, hi->entrance);
+                Game_Transition_8005D130(TRANSITION_ARCADE, hi->room, hi->entrance);
             }
 
             (&D_800EC410_game)->arcadeGame = spawn->unkA;
@@ -150,9 +150,9 @@ s32 TimeStation_MemCardPadUpdate_8013E014(Mechanism *spawn) {
     if (spawn->unk6 == 0) {
         player = &D_800EC2A0_player;
         if (player->floorObj == idx && hi->unk815A != 0xB) {
-            Player_SetMode_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             hi->freezeFlags = 6;
-            Game_Transition_8005D130(0x17, hi->room, hi->entrance);
+            Game_Transition_8005D130(TRANSITION_CARD_MENU, hi->room, hi->entrance);
             spawn->unk6 = 1;
             spawn->unkA = player->posX;
             spawn->unkC = player->posZ;

@@ -110,7 +110,7 @@ s32 NoticeScreen_MainNotice_80136000(void) {
             D_80136CF4_fadeLevel = 0x1E;
         }
 
-        if (D_80136CF2_fadeState == 1 && (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x860)) {
+        if (D_80136CF2_fadeState == 1 && (D_800E53E0_pad.changed & D_800E53E0_pad.held & (PAD_CIRCLE | PAD_CROSS | PAD_START))) {
             Sound_PlaySE_800878D0(2);
             D_80136CF2_fadeState = 2;
             D_80136CF4_fadeLevel = 0;
@@ -126,7 +126,7 @@ s32 NoticeScreen_MainNotice_80136000(void) {
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 
-    D_800EC410_game.gameMode = 0xD;
+    D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);
     return 0;
@@ -278,7 +278,7 @@ s32 NoticeScreen_MainPicture_8013668C(void) {
             break;
         }
 
-        if (D_80136CF2_fadeState == 1 && (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x860)) {
+        if (D_80136CF2_fadeState == 1 && (D_800E53E0_pad.changed & D_800E53E0_pad.held & (PAD_CIRCLE | PAD_CROSS | PAD_START))) {
             Sound_PlaySE_800878D0(2);
             D_80136CF2_fadeState = 2;
             D_80136CF4_fadeLevel = 0;
@@ -294,7 +294,7 @@ s32 NoticeScreen_MainPicture_8013668C(void) {
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 
-    D_800EC410_game.gameMode = 3;
+    D_800EC410_game.gameMode = GAME_MODE_TITLE;
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);
     return 0;

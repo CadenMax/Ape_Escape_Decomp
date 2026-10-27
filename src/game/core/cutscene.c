@@ -11,6 +11,7 @@
 #include "tag24.h"
 #include "libgpu.h"
 #include "player.h"
+#include "hud.h"
 
 // The parameter of a queued data read (command 0x20).
 typedef struct {
@@ -84,7 +85,7 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
         D_800F4E90_hudPanelFlags = 0;
 
         if (D_800F5B60_cutsceneReq.loading == 0) {
-            Player_SetMode_8007B3D4(0xB);
+            Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
 
             if (D_800E3950_cd.state == 0) {
                 Cd_FilePos_80012C0C(&pos, 0x180);
@@ -122,8 +123,8 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
             Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, (s16)h2);
         } else {
             *(s32 *) &D_800F5B60_cutsceneReq = 0;
-            D_800F4E90_hudPanelFlags = 0x32;
-            Player_SetMode_8007B3D4(0);
+            D_800F4E90_hudPanelFlags = (HUD_HINTS | HUD_COOKIES | HUD_GADGETS);
+            Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
         }
         break;
     }

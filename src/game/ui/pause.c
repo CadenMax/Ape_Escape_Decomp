@@ -300,35 +300,35 @@ void Pause_CheatInput_8007F46C(void) {
     pressed = D_800E53E0_pad.held & D_800E53E0_pad.changed;
     code = 0;
 
-    if (pressed & 0x1000) {
+    if (pressed & PAD_UP) {
         code = 1;
     }
 
-    if (pressed & 0x4000) {
+    if (pressed & PAD_DOWN) {
         code = 2;
     }
 
-    if (pressed & 0x8000) {
+    if (pressed & PAD_LEFT) {
         code = 3;
     }
 
-    if (pressed & 0x2000) {
+    if (pressed & PAD_RIGHT) {
         code = 4;
     }
 
-    if (pressed & 0x4) {
+    if (pressed & PAD_L1) {
         code = 5;
     }
 
-    if (pressed & 0x1) {
+    if (pressed & PAD_L2) {
         code = 6;
     }
 
-    if (pressed & 0x8) {
+    if (pressed & PAD_R1) {
         code = 7;
     }
 
-    if (pressed & 0x2) {
+    if (pressed & PAD_R2) {
         code = 8;
     }
 
@@ -628,7 +628,7 @@ s32 Pause_Run_8007FAB0(void) {
     Pause_BlurReset_8007F890();
     bufs[0] = Mem_Smalloc_8008C17C(PAUSE_PACKET_BUF_SIZE);
     bufs[1] = Mem_Smalloc_8008C17C(PAUSE_PACKET_BUF_SIZE);
-    D_800F4E70_hudPanels.flags |= 0x10;
+    D_800F4E70_hudPanels.flags |= HUD_COOKIES;
     Hud_ShowMonkeyPanel_80095324(1);
     Hud_ShowLivesPanel_800956E0(1, 0);
 
@@ -689,7 +689,7 @@ s32 Pause_Run_8007FAB0(void) {
                 p = Pause_DrawRingButton_8007F644(a, rsin(i << 10) / 74, i, D_800BF034_pause.timer, p, ot);
             }
 
-            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x20) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_CIRCLE) {
                 if (Pause_ButtonEnabled_800820C4(2) != 0) {
                     Sound_PlaySE_800878D0(3);
                     D_800BF034_pause.state = 11;
@@ -698,7 +698,7 @@ s32 Pause_Run_8007FAB0(void) {
                 }
             }
 
-            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x80) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_SQUARE) {
                 if (Pause_ButtonEnabled_800820C4(1) != 0) {
                     Sound_PlaySE_800878D0(3);
                     cur = 1;
@@ -708,7 +708,7 @@ s32 Pause_Run_8007FAB0(void) {
                 }
             }
 
-            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x10) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_TRIANGLE) {
                 if (Pause_ButtonEnabled_800820C4(0) != 0) {
                     ret = 0;
                     cur = 0;
@@ -719,7 +719,7 @@ s32 Pause_Run_8007FAB0(void) {
                 }
             }
 
-            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x40) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_CROSS) {
                 if (Pause_ButtonEnabled_800820C4(3) != 0) {
                     ret = 0;
                     cur = 0;
@@ -731,7 +731,7 @@ s32 Pause_Run_8007FAB0(void) {
                 }
             }
 
-            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0xC00) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_R3 | PAD_START)) {
                 ret = 0;
                 D_800BF034_pause.state = 3;
                 D_800BF034_pause.timer = 0;
@@ -748,7 +748,7 @@ s32 Pause_Run_8007FAB0(void) {
                 D_800BF034_pause.state = 2;
             }
 
-            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_START) {
                 D_800BF034_pause.state = 3;
                 ret = 0;
                 Sound_PlaySE_800878D0(0x10);
@@ -787,10 +787,10 @@ s32 Pause_Run_8007FAB0(void) {
             }
 
             b = D_800E53E0_pad.repeat;
-            if (b & 0x5000) {
+            if (b & (PAD_UP | PAD_DOWN)) {
                 Sound_PlaySE_800878D0(0);
 
-                if (b & 0x1000) {
+                if (b & PAD_UP) {
                     cur--;
                 } else {
                     cur++;
@@ -825,7 +825,7 @@ s32 Pause_Run_8007FAB0(void) {
             Pause_DrawLabels_80081DE8();
             p = D_800EC410_game.prim;
 
-            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x8F0) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_FACE | PAD_START)) {
                 switch (cur) {
                 case 0:
                     D_800BF034_pause.state = 3;
@@ -999,34 +999,34 @@ s32 Pause_Run_8007FAB0(void) {
             // do/while(0) + break: a handled cursor key skips the gadget keys (a goto
             // version lays the blocks out differently); needed for the byte match
             do {
-                if (b & 0xF000) {
+                if (b & PAD_DPAD) {
                     Sound_PlaySE_800878D0(0);
 
-                    if (b & 0x8000) {
+                    if (b & PAD_LEFT) {
                         cur = (cur & 3) ? cur - 1 : cur + 3;
                         break;
                     }
 
-                    if (b & 0x2000) {
+                    if (b & PAD_RIGHT) {
                         cur = ((cur & 3) != 3) ? cur + 1 : cur - 3;
                         break;
                     }
 
-                    if (b & 0x1000) {
+                    if (b & PAD_UP) {
                         cur = (cur >> 2) ? cur - 4 : cur + 4;
                         break;
                     }
 
-                    if (b & 0x4000) {
+                    if (b & PAD_DOWN) {
                         cur = (cur >> 2) ? cur - 4 : cur + 4;
                         break;
                     }
                 }
 
-                if (b & 0xF0) {
+                if (b & PAD_FACE) {
                 if (Gadget_CanSwitch_80066FB0() == 0) {
                     Sound_PlaySE_800878D0(0x30);
-                } else if (b & 0x10) {
+                } else if (b & PAD_TRIANGLE) {
                     if ((1 << ret) & D_800F51E0_gadgets.owned) {
                         if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[0]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
@@ -1038,7 +1038,7 @@ s32 Pause_Run_8007FAB0(void) {
                     } else {
                         Sound_PlaySE_800878D0(0x30);
                     }
-                } else if (b & 0x80) {
+                } else if (b & PAD_SQUARE) {
                     if ((1 << ret) & D_800F51E0_gadgets.owned) {
                         if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[1]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
@@ -1050,7 +1050,7 @@ s32 Pause_Run_8007FAB0(void) {
                     } else {
                         Sound_PlaySE_800878D0(0x30);
                     }
-                } else if (b & 0x20) {
+                } else if (b & PAD_CIRCLE) {
                     if ((1 << ret) & D_800F51E0_gadgets.owned) {
                         if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[2]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
@@ -1062,7 +1062,7 @@ s32 Pause_Run_8007FAB0(void) {
                     } else {
                         Sound_PlaySE_800878D0(0x30);
                     }
-                } else if (b & 0x40) {
+                } else if (b & PAD_CROSS) {
                     if ((1 << ret) & D_800F51E0_gadgets.owned) {
                         if (D_800EC392_heldGadget == D_800F51E0_gadgets.buttons[3]) {
                             Gadget_Switch_8007ACC4(ret, D_800EC392_heldGadget);
@@ -1093,7 +1093,7 @@ s32 Pause_Run_8007FAB0(void) {
             addpBothM(ot + 0xFFE, p);
             p += sizeof(DR_STP);     // SetPriority writes a mask-bit (0xE6) packet, the same size
 
-            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_START) {
                 D_800BF034_pause.state = 2;
                 D_800BF034_pause.timer = 0x100;
                 Pause_SetLabelLayout_80081C30(1);
@@ -1101,7 +1101,7 @@ s32 Pause_Run_8007FAB0(void) {
                 StageClock_Stop_8005DD58();
             }
 
-            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x100) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_SELECT) {
                 ret = 0;
                 D_800BF034_pause.state = 3;
                 D_800BF034_pause.timer = 0;
@@ -1120,7 +1120,7 @@ s32 Pause_Run_8007FAB0(void) {
 
             Pause_DrawLabels_80081DE8();
 
-            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x8F0) {
+            if (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_FACE | PAD_START)) {
                 D_800BF034_pause.state = 2;
                 D_800BF034_pause.timer = 0x100;
                 Pause_SetLabelLayout_80081C30(1);
@@ -1376,7 +1376,7 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
         }
     }
 
-    if (D_800EC392_heldGadget != 3) {
+    if (D_800EC392_heldGadget != GADGET_SLINGSHOT) {
         D_800F527C_ammoPanelIn = -1;
     }
 
@@ -1409,7 +1409,7 @@ void Hud_DrawGadgets_800816F8(void) {
         return;
     }
 
-    if (D_800EC2A0_player.heldGadget == 3) {
+    if (D_800EC2A0_player.heldGadget == GADGET_SLINGSHOT) {
         Hud_DrawSlingshotAmmo_8008146C();
     }
 
@@ -1703,15 +1703,15 @@ s32 Pause_ButtonEnabled_800820C4(s32 button) {
         return D_800EC410_game.stageKind != 0xD;
     case 0:
         switch (D_800EC410_game.room) {
-        case 0x13:
-        case 0x24:
-        case 0x5C:
-        case 0x5D:
-        case 0x5E:
-        case 0x5F:
-        case 0x60:
-        case 0x61:
-        case 0x62:
+        case ROOM_DIMA1:
+        case ROOM_DIMB1:
+        case ROOM_TUTO1:
+        case ROOM_TUTO2:
+        case ROOM_TUTO3:
+        case ROOM_TUTO4:
+        case ROOM_TUTO5:
+        case ROOM_TUTO6:
+        case ROOM_TUTO7:
             return 0;
         }
 
@@ -1855,7 +1855,7 @@ void Pause_StatusScreen_8008242C(void) {
             sp->v0 = v;
             sp->clut = 0x3A3F;
         } else {
-            if (i >= D_800EC410_game.monkeysToCatch && (Save_StageStatus_80096660(D_800EC410_game.stage) <= 0 || D_800EC410_game.clearStatus == 2)) {
+            if (i >= D_800EC410_game.monkeysToCatch && (Save_StageStatus_80096660(D_800EC410_game.stage) <= 0 || D_800EC410_game.clearStatus == CLEAR_STATUS_COMPLETED)) {
                 *(u32 *)&sp->r0 = 0x101010;
                 setlen(sp, 4);
                 sp->code = 0x64;

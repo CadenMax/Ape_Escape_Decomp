@@ -12,28 +12,8 @@
 // (D_800E5480_padStick = stick, D_800E5538_padHeld = held, ...); keep those as they are.
 // Evidence: docs/pad.md.
 
-// Button bits of held / changed / repeat: ~((recv[2] << 8) | recv[3]) of the
-// libpad receive buffer, so the upper 16 bits are always set. Verified in code:
-// the d-pad (Pad_StickToDpad_800140D8 maps the left stick onto 0x1000-0x8000, menus step
-// rows on 0x1000/0x4000), START 0x800 and SELECT 0x100 (Pause_Run_8007FAB0),
-// the shoulders 1/2/4/8 (LevelSelect_Update_8013792C). The face buttons follow
-// the libpad order.
-#define PAD_L2       0x0001
-#define PAD_R2       0x0002
-#define PAD_L1       0x0004
-#define PAD_R1       0x0008
-#define PAD_TRIANGLE 0x0010
-#define PAD_CIRCLE   0x0020
-#define PAD_CROSS    0x0040
-#define PAD_SQUARE   0x0080
-#define PAD_SELECT   0x0100
-#define PAD_L3       0x0200
-#define PAD_R3       0x0400
-#define PAD_START    0x0800
-#define PAD_UP       0x1000
-#define PAD_RIGHT    0x2000
-#define PAD_DOWN     0x4000
-#define PAD_LEFT     0x8000
+#include "padbuttons.h"
+#include "libpad.h"
 
 // A libpad receive buffer (PadInitDirect): D_800E5390_padBufs (port 1), D_800E53B2_padBufPort2 (port 2).
 // The two are one array, declared `extern PadRecv D_800E5390_padBufs[2];` ([1] is D_800E53B2_padBufPort2):
@@ -114,6 +94,12 @@ typedef struct Pad {
     s32 actionStickMode;    // 0x1C0 debug OPTION MENU "Action Stick": 0 Objective, 1 Subjective (alias D_800E55A0_padActionStickMode)
     u8 pad1C4[0xC];         // 0x1C4 no access in retail or the 1999 prototype
 } Pad;
+
+// Pad_Vibrate_8001418C / Pad_StopVibrate_8001422C motor numbers, Pad.motor[0] and [1]: motor 0 is only switched on
+// or off (every Pad_Vibrate call for it passes power 1), motor 1 takes a power level (0x3C-0xB4 in the calls). Which
+// physical DualShock motor each one drives was not checked on hardware (docs/pad.md, open questions).
+#define PAD_MOTOR_ON_OFF 0
+#define PAD_MOTOR_LEVEL 1
 
 extern Pad D_800E53E0_pad;
 extern void Pad_Update_80013254(s32);

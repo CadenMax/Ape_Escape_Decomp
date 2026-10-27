@@ -4,6 +4,7 @@
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
+#include "padbuttons.h"
 
 // Declared as returning s32 and taking chr and players as s32 (the definition returns s16 and takes s16 and u16): the
 // shipped code in this file needs it.
@@ -130,7 +131,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
 
                         D_801403B6_sameCharMode = 0;
 
-                        if ((D_8014040C_options & 0x2000) && (D_80140394_padHeld & 0x100)) {
+                        if ((D_8014040C_options & 0x2000) && (D_80140394_padHeld & PAD_SELECT)) {
                             D_801403B6_sameCharMode = 1;
                         }
                     }

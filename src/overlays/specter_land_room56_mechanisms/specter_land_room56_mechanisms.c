@@ -39,7 +39,7 @@ s32 Mechanism_Room56BossEventUpdate_80145684(Mechanism *ev) {
     case 4:
         if (Cutscene_IsActive_8009B880() == 0) {
             ev->state = 5;
-            Game_Transition_8005D130(0x12, D_800EC410_game.room, D_800EC410_game.entrance);
+            Game_Transition_8005D130(TRANSITION_STAGE_CLEAR, D_800EC410_game.room, D_800EC410_game.entrance);
         }
         break;
     case 1:

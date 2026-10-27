@@ -102,7 +102,7 @@ s32 SoundTest_Main_80136000(void) {
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 
-    D_800EC410_game.gameMode = 3;
+    D_800EC410_game.gameMode = GAME_MODE_TITLE;
     return 0;
 }
 
@@ -174,7 +174,7 @@ s32 SoundTest_MainMenu_80136244(void) {
     D_800EC410_game.prim = D_800EC410_game.prim + sizeof(POLY_G4);
     pad = &D_800E53E0_pad;
     b0 = pad->held & pad->changed;
-    if (b0 & 0x800) {
+    if (b0 & PAD_START) {
         Sound_PlaySE_800878D0(2);
 
         if (D_80136B50_menuRow == 0) {
@@ -199,25 +199,25 @@ s32 SoundTest_MainMenu_80136244(void) {
         }
     } else {
         btn = pad->repeat;
-        if (btn & 0x1000) {
+        if (btn & PAD_UP) {
             Sound_PlaySE_800878D0(0);
 
             if (--D_80136B50_menuRow < 0) {
                 D_80136B50_menuRow = 2;
             }
-        } else if (btn & 0x4000) {
+        } else if (btn & PAD_DOWN) {
             Sound_PlaySE_800878D0(0);
 
             if (++D_80136B50_menuRow >= 3) {
                 D_80136B50_menuRow = 0;
             }
-        } else if (btn & 0x8000) {
+        } else if (btn & PAD_LEFT) {
             Sound_PlaySE_800878D0(0);
 
             if (--D_80136B40_sightSet < 0) {
                 D_80136B40_sightSet = 0x2A;
             }
-        } else if (btn & 0x2000) {
+        } else if (btn & PAD_RIGHT) {
             Sound_PlaySE_800878D0(0);
 
             if (++D_80136B40_sightSet >= 0x2B) {
@@ -243,13 +243,13 @@ s32 SoundTest_CommonTest_80136698(void) {
     DebugText_SetPos_8008C4A0(0x82, 0xD2);
     DebugText_Printf_8008C7D0((s8 *)D_80136AE4_strExit);
 
-    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
+    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_START) {
         Sound_PlaySE_800878D0(2);
         D_80136B4C_page = 0;
         return 0;
     }
 
-    if (D_800E53E0_pad.repeat & 0x1000) {
+    if (D_800E53E0_pad.repeat & PAD_UP) {
         Sound_PlaySE_800878D0(0);
         temp = D_80136B44_seId - 1;
         D_80136B44_seId = temp;
@@ -257,7 +257,7 @@ s32 SoundTest_CommonTest_80136698(void) {
         if (temp < 0) {
             D_80136B44_seId = 0xAB;
         }
-    } else if (D_800E53E0_pad.repeat & 0x4000) {
+    } else if (D_800E53E0_pad.repeat & PAD_DOWN) {
         Sound_PlaySE_800878D0(0);
         temp = D_80136B44_seId + 1;
         D_80136B44_seId = temp;
@@ -265,11 +265,11 @@ s32 SoundTest_CommonTest_80136698(void) {
         if (temp >= 0xAC) {
             D_80136B44_seId = 0;
         }
-    } else if (D_800E53E0_pad.repeat & 0x80) {
+    } else if (D_800E53E0_pad.repeat & PAD_SQUARE) {
         D_80136FD8_commonSeV = Sound_PlaySE_800878D0(D_80136B44_seId);
-    } else if (D_800E53E0_pad.repeat & 0x20) {
+    } else if (D_800E53E0_pad.repeat & PAD_CIRCLE) {
         D_80136FD8_commonSeV = Sound_PlaySE_800878D0(D_80136B44_seId);
-    } else if (D_800E53E0_pad.repeat & 0x100) {
+    } else if (D_800E53E0_pad.repeat & PAD_SELECT) {
         Sound_StopAllSE_800A350C(0);
     }
 
@@ -294,14 +294,14 @@ s32 SoundTest_SightTest_8013684C(void) {
     DebugText_SetPos_8008C4A0(0x82, 0xD2);
     DebugText_Printf_8008C7D0((s8 *)D_80136AE4_strExit);
 
-    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & 0x800) {
+    if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_START) {
         Sound_PlaySE_800878D0(2);
         D_80136B4C_page = 0;
         Sound_StopAndUnload_800870A8(1);
         return 0;
     }
 
-    if (D_800E53E0_pad.repeat & 0x1000) {
+    if (D_800E53E0_pad.repeat & PAD_UP) {
         Sound_PlaySE_800878D0(0);
         temp = D_80136B44_seId - 1;
         D_80136B44_seId = temp;
@@ -309,7 +309,7 @@ s32 SoundTest_SightTest_8013684C(void) {
         if (temp < 0xAC) {
             D_80136B44_seId = 0xC4;
         }
-    } else if (D_800E53E0_pad.repeat & 0x4000) {
+    } else if (D_800E53E0_pad.repeat & PAD_DOWN) {
         Sound_PlaySE_800878D0(0);
         temp = D_80136B44_seId + 1;
         D_80136B44_seId = temp;
@@ -317,7 +317,7 @@ s32 SoundTest_SightTest_8013684C(void) {
         if (temp >= 0xC5) {
             D_80136B44_seId = 0xAC;
         }
-    } else if (D_800E53E0_pad.repeat & 8) {
+    } else if (D_800E53E0_pad.repeat & PAD_R1) {
         if (D_80136B48_bgmMuted != 0) {
             Sound_SetVolume_800863BC(0x7F, 0x30);
         } else {
@@ -325,11 +325,11 @@ s32 SoundTest_SightTest_8013684C(void) {
         }
 
         D_80136B48_bgmMuted = D_80136B48_bgmMuted == 0;
-    } else if (D_800E53E0_pad.repeat & 0x80) {
+    } else if (D_800E53E0_pad.repeat & PAD_SQUARE) {
         D_80136FE4_sightSeV = Sound_PlaySE_800878D0(D_80136B44_seId);
-    } else if (D_800E53E0_pad.repeat & 0x20) {
+    } else if (D_800E53E0_pad.repeat & PAD_CIRCLE) {
         D_80136FE4_sightSeV = Sound_PlaySE_800878D0(D_80136B44_seId);
-    } else if (D_800E53E0_pad.repeat & 0x100) {
+    } else if (D_800E53E0_pad.repeat & PAD_SELECT) {
         Sound_StopAllSE_800A350C(0);
     }
 

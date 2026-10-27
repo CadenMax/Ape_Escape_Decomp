@@ -49,7 +49,7 @@ s32 Banana_Main_80100DB8(void) {
         Banana_GameUpdate_8010527C(&game, &pad, (s32)&disp);
         Banana_DispFlip_80101368(&disp);
         srand(VSync(-1));
-    } while (!(pad.held[0] & 0x900));
+    } while (!(pad.held[0] & (PAD_SELECT | PAD_START)));
 
     Banana_GameDestroy_801050A4(&game, 2);
     Banana_DispDestroy_80101060(&disp, 2);

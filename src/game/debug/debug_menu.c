@@ -318,11 +318,11 @@ void DebugMenu_Run_8007D590(void) {
     while (1) {
         Pad_Update_80013254(0);
 
-        if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x140) {
+        if (D_800E53E0_pad.changed & D_800E53E0_pad.held & (PAD_CROSS | PAD_SELECT)) {
             break;
         }
 
-        if (D_800EC410_game.transitionReq.b == 7 || quit) {
+        if (D_800EC410_game.transitionReq.b == TRANSITION_LEVEL_SELECT || quit) {
             break;
         }
 
@@ -595,7 +595,7 @@ void DebugMenu_Run_8007D590(void) {
                 continue;
             }
 
-            if (!(D_800E53E0_pad.held & 0xF000)) {
+            if (!(D_800E53E0_pad.held & PAD_DPAD)) {
                 D_800BF024_debugRepeatTimer = 1;
             } else if (--D_800BF024_debugRepeatTimer == 0) {
                 u32 b;
@@ -608,30 +608,30 @@ void DebugMenu_Run_8007D590(void) {
                 }
 
                 b = D_800E53E0_pad.held;
-                if (b & 0x1000) {
+                if (b & PAD_UP) {
                     do {
                         if (--win->cursor < 0) {
                             win->cursor += win->itemCount;
                         }
                     } while (!(win->items[win->cursor].flags & 0x8000));
-                } else if (b & 0x4000) {
+                } else if (b & PAD_DOWN) {
                     st = win->itemCount;
                     do {
                         if (st < ++win->cursor) {
                             win->cursor = 0;
                         }
                     } while (!(win->items[win->cursor].flags & 0x8000));
-                } else if (b & 0xA000) {
+                } else if (b & (PAD_RIGHT | PAD_LEFT)) {
                     if (win->items[win->cursor].flags == 0xC005 || win->items[win->cursor].flags == 0xC008) {
                         st = win->items[win->cursor].step;
 
-                        if (b & 8) {
+                        if (b & PAD_R1) {
                             st += st * 9;
                         }
 
                         step = st;
 
-                        if (!(b & 0x2000)) {
+                        if (!(b & PAD_RIGHT)) {
                             step = -step;
                         }
 
@@ -666,10 +666,10 @@ void DebugMenu_Run_8007D590(void) {
             VECTOR vv;
             MenuWindowDef h;
 
-            if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 0x8A0) {
+            if (D_800E53E0_pad.changed & D_800E53E0_pad.held & (PAD_CIRCLE | PAD_SQUARE | PAD_START)) {
                 switch (win->items[win->cursor].flags) {
                 case 0x8004:
-                    Game_Transition_8005D130(7, D_800EC410_game.room, D_800EC410_game.entrance);
+                    Game_Transition_8005D130(TRANSITION_LEVEL_SELECT, D_800EC410_game.room, D_800EC410_game.entrance);
                     Sound_PlaySE_800878D0(3);
                     break;
                 case 0x8007:
@@ -681,7 +681,7 @@ void DebugMenu_Run_8007D590(void) {
                             win->drawState = 1;
                         }
 
-                        if (!(D_800E53E0_pad.held & 0x80)) {
+                        if (!(D_800E53E0_pad.held & PAD_SQUARE)) {
                             Sound_PlaySE_800878D0(2);
                         }
                     }
@@ -720,7 +720,7 @@ void DebugMenu_Run_8007D590(void) {
                 }
             }
 
-            if (D_800E53E0_pad.changed & D_800E53E0_pad.held & 2) {
+            if (D_800E53E0_pad.changed & D_800E53E0_pad.held & PAD_R2) {
                 DebugMenu_WriteValue_8007D1E8(win->items[win->cursor].value, win->items[win->cursor].initValue,
                               win->items[win->cursor].type);
             }

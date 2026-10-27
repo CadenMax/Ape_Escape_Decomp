@@ -353,7 +353,7 @@ s32 LevelSelect_Main_8013606C(void) {
 
         if ((s8)D_800F4410_gameHi.selAdvance != 0) {
             D_800F4410_gameHi.selAdvance = 0;
-            (&D_800E53E0_pad)->repeat |= 0x2000;
+            (&D_800E53E0_pad)->repeat |= PAD_RIGHT;
         }
 
         Gfx_SwapBuffers_8005DF78();
@@ -757,25 +757,25 @@ s32 LevelSelect_Main_8013606C(void) {
 
     switch (ret) {
     case -2:
-        D_800EC410_game.gameMode = 0xB;
+        D_800EC410_game.gameMode = GAME_MODE_STAGE;
         break;
     case -1:
-        D_800EC410_game.gameMode = 0;
+        D_800EC410_game.gameMode = GAME_MODE_BOOT;
         break;
     case -3:
-        D_800EC410_game.gameMode = 8;
+        D_800EC410_game.gameMode = GAME_MODE_BRIEFING_FIRST;
         break;
     case -4:
-        D_800EC410_game.gameMode = 0xA;
+        D_800EC410_game.gameMode = GAME_MODE_BRIEFING;
         break;
     case -8:
-        D_800EC410_game.gameMode = 0x12;
+        D_800EC410_game.gameMode = GAME_MODE_TIME_ATTACK_BRIEFING;
         break;
     case -6:
-        D_800EC410_game.gameMode = 0x10;
+        D_800EC410_game.gameMode = GAME_MODE_NEW_GADGET;
         break;
     case -7:
-        D_800EC410_game.gameMode = 0xD;
+        D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
         break;
     }
 
@@ -916,12 +916,12 @@ s32 LevelSelect_Update_8013792C(void) {
 
     switch (D_80139BBC_menuState) {
     case 0:
-        if ((PAD & 3) == 3) {
+        if ((PAD & (PAD_L2 | PAD_R2)) == (PAD_L2 | PAD_R2)) {
             Sound_StopAndUnload_800870A8(0);
             return -1;
         }
 
-        if (PAD & 0x800) {
+        if (PAD & PAD_START) {
             Sound_PlaySE_800878D0(2);
 
             if (D_80139BA4_selEra < 0xB) {
@@ -939,14 +939,14 @@ s32 LevelSelect_Update_8013792C(void) {
                     D_80139BC8_lastRoom++;
                 }
             }
-        } else if (PAD & 0x4000) {
+        } else if (PAD & PAD_DOWN) {
             Sound_PlaySE_800878D0(0);
             D_80139BC4_cursorFlash = 8;
             D_80139BA4_selEra += 3;
             if (D_80139BA4_selEra >= 0xB) {
                 D_80139BA4_selEra %= 3;
             }
-        } else if (PAD & 0x1000) {
+        } else if (PAD & PAD_UP) {
             Sound_PlaySE_800878D0(0);
             D_80139BC4_cursorFlash = 8;
             D_80139BA4_selEra -= 3;
@@ -956,14 +956,14 @@ s32 LevelSelect_Update_8013792C(void) {
                     D_80139BA4_selEra = (D_80139BA4_selEra - 9) + 6;
                 }
             }
-        } else if (PAD & 0x8004) {
+        } else if (PAD & (PAD_L1 | PAD_LEFT)) {
             Sound_PlaySE_800878D0(0);
             D_80139BC4_cursorFlash = 8;
             D_80139BA4_selEra = (D_80139BA4_selEra / 3) * 3 + (D_80139BA4_selEra + 2) % 3;
             if (D_80139BA4_selEra >= 0xB) {
                 D_80139BA4_selEra = 0xA;
             }
-        } else if (PAD & 0x2008) {
+        } else if (PAD & (PAD_R1 | PAD_RIGHT)) {
             Sound_PlaySE_800878D0(0);
             D_80139BC4_cursorFlash = 8;
             D_80139BA4_selEra = (D_80139BA4_selEra / 3) * 3 + (D_80139BA4_selEra + 4) % 3;
@@ -1034,14 +1034,14 @@ draw:
         }
 
         switch (D_800E5548_padRepeat) {
-        case 0x80:
-        case 0x10:
+        case PAD_SQUARE:
+        case PAD_TRIANGLE:
             Sound_StopAndUnload_800870A8(1);
             Sound_PlaySE_800878D0(1);
             return -7;
-        case 0x20:
-        case 0x40:
-        case 0x800:
+        case PAD_CIRCLE:
+        case PAD_CROSS:
+        case PAD_START:
             if (D_80139958_stageNameIndex[D_80139BA4_selEra][D_80139BAC_selStage] == -1) {
                 break;
             }
@@ -1052,12 +1052,12 @@ draw:
             D_80139BA8_selRoom = idx; // an index into roomIds, not a room id; never read
             r = LevelSelect_EntryKind_80097798(D_80138A00_eraTable[D_80139BA4_selEra].roomIds[idx], D_800E53E0_pad.repeat);
 
-            if (D_800E53E0_pad.repeat == 0x800) {
+            if (D_800E53E0_pad.repeat == PAD_START) {
                 if (r != 3) {
                     break;
                 }
 
-                if (D_800EC410_game.room == 0x57) {
+                if (D_800EC410_game.room == ROOM_EXSTG1) {
                     break;
                 }
             }
@@ -1084,7 +1084,7 @@ draw:
             }
 
             return -4;
-        case 0x2000:
+        case PAD_RIGHT:
             if (D_801398F4_eraStages[D_80139BA4_selEra].pairs[0].unk0 > D_80139BAC_selStage + 1 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra, D_80139BAC_selStage + 1) != 0) {
                 D_80139BC0_statusBlinkTimer = 0;
                 D_80139BAC_selStage++;
@@ -1099,7 +1099,7 @@ draw:
                 Sound_PlaySE_800878D0(0xB);
             }
             break;
-        case 0x8000:
+        case PAD_LEFT:
             if (D_80139BAC_selStage > 0) {
                 D_80139BAC_selStage--;
                 D_80139BC0_statusBlinkTimer = 0;
@@ -1111,7 +1111,7 @@ draw:
                 Sound_PlaySE_800878D0(0xB);
             }
             break;
-        case 4:
+        case PAD_L1:
             if (D_80139BA4_selEra != 0) {
                 D_80139BB4_slideX = 0;
                 D_80139BB8_slidePhase = 1;
@@ -1119,7 +1119,7 @@ draw:
                 Sound_PlaySE_800878D0(0xB);
             }
             break;
-        case 8:
+        case PAD_R1:
             if (D_80139BA4_selEra < 9 && LevelSelect_IsUnlocked_801382B4(D_80139BA4_selEra + 1, 0) != 0) {
                 D_80139BB8_slidePhase = -1;
                 D_80139BB4_slideX = 0;
@@ -1127,9 +1127,9 @@ draw:
                 Sound_PlaySE_800878D0(0xB);
             }
             break;
-        case 0x100:
-        case 0x1000:
-        case 0x4000:
+        case PAD_SELECT:
+        case PAD_UP:
+        case PAD_DOWN:
             break;
         }
         break;

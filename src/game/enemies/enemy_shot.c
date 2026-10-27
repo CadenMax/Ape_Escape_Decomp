@@ -341,7 +341,7 @@ void EnemyShot_AddHitSphere_80059A74(EnemyShot *w, s16 radius, s16 attack, s16 c
 }
 
 void EnemyShots_UpdateAndDraw_80059B28(void) {
-    if (!(D_800EC410_game.freezeFlags & 6)) {
+    if (!(D_800EC410_game.freezeFlags & (FREEZE_MONKEYS | FREEZE_ZAKO))) {
         EnemyShots_Update_80059FC4();
     }
 

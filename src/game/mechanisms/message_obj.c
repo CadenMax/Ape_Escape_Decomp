@@ -115,7 +115,7 @@ void MessageObj_ClearAll_80071600(void) {
 void MessageObj_FreeText_80071614(void) {
     Mem_Sfree_8008C144((void *)D_800BBD10_messageObjs.text);
     D_800BBD10_messageObjs.readState = 0;
-    D_800F4E70_hudPanels.flags = D_800F4E70_hudPanels.flags | 0x10;
+    D_800F4E70_hudPanels.flags = D_800F4E70_hudPanels.flags | HUD_COOKIES;
 }
 
 // Returns 1 when the message playback state D_800BBE59_messageReadState is 2 (text shown) and MessageWindow_IsOpen() is 0.
@@ -205,12 +205,12 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         Cd_Queue_80012360(2, &readReq, D_800E3994_cdResult, 0);
         Cd_Queue_80012360(0x20, &readReq, D_800E3994_cdResult, &g->textLoaded);
         g->readState = 1;
-        Game_Transition_8005D130(3, 0, 0);
+        Game_Transition_8005D130(TRANSITION_PLAYING, 0, 0);
         h = (CdManager *)(D_800E3994_cdResult - offsetof(CdManager, result));
         h->loadPhase = 0;
         h->seekSector = -1;
-        Player_SetMode_8007B3D4(0xB);
-        D_800F4E70_hudPanels.flags &= ~0x10;
+        Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
+        D_800F4E70_hudPanels.flags &= ~HUD_COOKIES;
         Camera_ExitLook_80048450();
         Camera_EndRadarView_80048768();
         break;
@@ -229,9 +229,9 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         dropPos.x = e->posX;
         dropPos.y = e->posY - 0x140;
         dropPos.z = e->posZ;
-        Items_Drop_80083B78(1, &dropPos, 3, 0);
-        Items_Drop_80083B78(1, &dropPos, 3, 0);
-        Items_Drop_80083B78(1, &dropPos, 3, 0);
+        Items_Drop_80083B78(ITEM_COOKIE, &dropPos, 3, 0);
+        Items_Drop_80083B78(ITEM_COOKIE, &dropPos, 3, 0);
+        Items_Drop_80083B78(ITEM_COOKIE, &dropPos, 3, 0);
         break;
     default:
         return;

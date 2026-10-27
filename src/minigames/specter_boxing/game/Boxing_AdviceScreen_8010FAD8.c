@@ -2,6 +2,7 @@
 #include "boxer.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
+#include "padbuttons.h"
 
 typedef struct {
     u32 a, b, c;
@@ -153,7 +154,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
 
         D_80135D40_camRot.vx = 0x240;
         D_80135D40_camRot.vz = 0;
-        D_80135D40_camRot.vy = ((D_80135D20_padHeld & 0xC) != 0) << 11;
+        D_80135D40_camRot.vy = ((D_80135D20_padHeld & (PAD_L1 | PAD_R1)) != 0) << 11;
         RotMatrix(&D_80135D40_camRot, &D_801360E0_camMatrix);
         D_801360E0_camMatrix.t[1] = 0x50;
         D_801360E0_camMatrix.t[0] = 0;
@@ -221,13 +222,13 @@ void Boxing_AdviceScreen_8010FAD8(void) {
         AddPrim(D_80135D50_hudOt + 4, &spr[D_80135D98_bufIdx]);
         i = sel;
 
-        if (D_80135D8C_padPressed & 0x8000) {
+        if (D_80135D8C_padPressed & PAD_LEFT) {
             if (--sel < 0) {
                 sel = 3;
             }
         }
 
-        if (D_80135D8C_padPressed & 0x2000) {
+        if (D_80135D8C_padPressed & PAD_RIGHT) {
             if (++sel >= 4) {
                 sel = 0;
             }
@@ -239,7 +240,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
             mark = 0;
             seq = D_8012D0E8_adviceDemoScripts[sel] - 5;
         }
-    } while (!(D_80135D8C_padPressed & 0x860));
+    } while (!(D_80135D8C_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START)));
 
     DrawSync(0);
     VSync(0);

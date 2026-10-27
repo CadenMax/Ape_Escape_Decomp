@@ -216,7 +216,7 @@ void ZakoAI_Type09_SlideUntilCrash_8013D5BC(Zako *e) {
     pos.vz = e->posZ;
     Zako_AddHitSphereAttack800_8005838C((s32)e, (Vec3s *)&pos, 0x12C, 0x204);
     Zako_ShakeCamera_800553EC(e, (void *)2);
-    Pad_Vibrate_8001418C(1, 0xF0, 5);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xF0, 5);
     Sound_PlaySE_800878D0(0x80);
     Sound_PlaySE_800878D0(0x79);
 

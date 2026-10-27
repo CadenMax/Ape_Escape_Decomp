@@ -255,12 +255,12 @@ void Cutscene_CdReadStart_8013AE10(s32 dst, CdlFILE *file) {
     D_8013C7E4_cdReadDst = dst;
     mode = 0x80;
     do {
-    } while (CdControl(0xE, &mode, 0) == 0);
+    } while (CdControl(CdlSetmode, &mode, 0) == 0);
 
     VSync(3);
 
     do {
-    } while (CdControl(6, file, 0) == 0);
+    } while (CdControl(CdlReadN, file, 0) == 0);
 
     D_8013C7EC_savedReadyCallback = CdReadyCallback(&Cutscene_CdReadCallback_8013AF00);
 }

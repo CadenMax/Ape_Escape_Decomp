@@ -181,6 +181,28 @@ typedef struct KakeruParams {
 } KakeruParams;
 
 extern Player D_800EC2A0_player;
+// Player modes: Game.playerMode and Player_SetMode_8007B3D4's argument. Player_Update_800607E0 runs each mode's
+// handler before the normal movement code (docs/player.md, "Player modes"; the vehicles: docs/vehicle.md). Modes 4
+// and 9 are never set.
+#define PLAYER_MODE_NORMAL 0x0      // the normal movement code
+#define PLAYER_MODE_TANK 0x1        // D_800B4E88_tankRiddenCb (vehicle kind 1)
+#define PLAYER_MODE_SPECTER_RIDE 0x2 // SpecterLand_RidePlayerUpdate_80142808 (specter_land_rooms48_4c), seen in room 0x49
+#define PLAYER_MODE_BOAT 0x3        // D_800B4E80_boatRiddenCb (vehicle kind 2)
+#define PLAYER_MODE_CLIMB 0x5       // Player_UpdateClimb_80067D0C
+#define PLAYER_MODE_SEGMENT 0x6     // Player_UpdateSegment_80068244
+#define PLAYER_MODE_GRABBED 0x7     // Player_UpdateGrabbed_80068694
+#define PLAYER_MODE_CAPTURE 0x8     // Capture_Update_8007C300
+#define PLAYER_MODE_IDLE_ANIM 0xA   // Player_UpdateIdleAnim_80068838
+#define PLAYER_MODE_WARP_IN 0xC     // Player_UpdateWarpIn_80068B3C: arriving in a stage
+#define PLAYER_MODE_WARP_OUT 0xD    // Player_UpdateWarpOut_80068B7C: leaving a stage
+// Two requests Player_SetMode takes but never stores in Game.playerMode: both set Game.inputLock to INPUT_LOCKED
+// and stop Spike; 0xB also pauses the monkeys, ZAKO and room objects (freezeFlags 0xE). Mode 0 ends both.
+#define PLAYER_MODE_LOCK_FREEZE 0xB // e.g. in-game cutscenes (Cutscene_UpdateInGame_8009B8DC)
+#define PLAYER_MODE_LOCK 0xE
+
+// Game.inputLock's only nonzero value (Player_SetMode modes 0xB / 0xE); every reader tests for it.
+#define INPUT_LOCKED 0xB
+
 extern void Player_SetMode_8007B3D4(s32);
 extern s32 Player_LimitVelChangeXZ_800669FC(s32);
 

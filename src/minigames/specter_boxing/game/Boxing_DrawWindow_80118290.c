@@ -3,6 +3,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "boxing.h"
+#include "padbuttons.h"
 
 // Declared as taking flags as s32 (the definition takes u16): the shipped code in this file needs it.
 void Boxing_DrawMenu_801154EC(s32 *m, s32 flags, RECT *r);
@@ -34,11 +35,11 @@ s32 Boxing_MenuStep_801182B8(u16 *tbl, s16 flag) {
     old = D_80135E34_menuCursor;
     n = tbl[0];
 
-    if (D_80135D8C_padPressed & 0x1000) {
+    if (D_80135D8C_padPressed & PAD_UP) {
         D_80135E34_menuCursor--;
     }
 
-    if (D_80135D8C_padPressed & 0x4000) {
+    if (D_80135D8C_padPressed & PAD_DOWN) {
         D_80135E34_menuCursor++;
     }
 
@@ -66,7 +67,7 @@ s32 Boxing_MenuStep_801182B8(u16 *tbl, s16 flag) {
         Boxing_DrawFrame_80114F98(&r, D_80135D50_hudOt + 0xE, 0xF);
     }
 
-    if (D_80135D8C_padPressed & 0x860) {
+    if (D_80135D8C_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) {
         Boxing_PlaySE_80112038(2);
         return -1;
     }

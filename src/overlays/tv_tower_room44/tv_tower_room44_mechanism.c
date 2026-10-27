@@ -25,7 +25,7 @@ s32 Mechanism_BossEventInit_8013D000(Mechanism *ev) {
 // Mechanism fields as Mechanism_BossEventUpdate_8013D014 uses them:
 //   state: 0 and 2 wait for Spike z >= -0x7FF (0 calls Cutscene_Request_8009B890(0) -> 1, 2 starts the boss -> 3); 1 waits for Cutscene_IsActive 0, starts the boss -> 3; 3 until zako 0 status 1 -> Cutscene_Request_8009B890(1), 4; 4 waits for the cutscene, Game_Transition 0x12 -> 5
 s32 Mechanism_BossEventUpdate_8013D014(Mechanism *ev) {
-    if (D_800EC410_game.gameMode == 0x13) {
+    if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
         return 0;
     }
 
@@ -61,7 +61,7 @@ s32 Mechanism_BossEventUpdate_8013D014(Mechanism *ev) {
         if (Cutscene_IsActive_8009B880() == 0) {
             ev->state = 5;
             Sound_StartBGM_80087534();
-            Game_Transition_8005D130(0x12, D_800EC410_game.room, D_800EC410_game.entrance);
+            Game_Transition_8005D130(TRANSITION_STAGE_CLEAR, D_800EC410_game.room, D_800EC410_game.entrance);
         }
         break;
     case 5:

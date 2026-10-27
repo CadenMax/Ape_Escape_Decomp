@@ -395,32 +395,32 @@ void TVTower_UpdateDebris_8013D6BC(void) {
 // ---- Rumble and item drop -------------------------------------------------
 
 void TVTower_VibrateHit_8013DA8C(void) {
-    Pad_Vibrate_8001418C(1, 0xC8, 0xA);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 0xA);
 }
 
 void TVTower_VibrateWeak_8013DAB4(void) {
-    Pad_Vibrate_8001418C(1, 0x3C, 2);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x3C, 2);
 }
 
 void TVTower_VibrateStrong_8013DADC(void) {
-    Pad_Vibrate_8001418C(1, 0x78, 2);
+    Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x78, 2);
 }
 
 void TVTower_Boss_DropItem_8013DB04(s32 pos) {
     s32 item;
     u32 r;
 
-    item = 1;
+    item = ITEM_COOKIE;
 
     if (D_800EC388_playerCookies >= 3) {
         r = (D_800AE9D0_rand1 * 5) + 1;
         D_800AE9D0_rand1 = r;
 
         if ((r >> 8) & 1) {
-            item = 6;
+            item = ITEM_FLASH_BULLET;
 
             if (D_800EC410_game.slingFlashMax == D_800F5281_slingAmmoFlash) {
-                item = 3;
+                item = ITEM_ENERGY_CHIP;
             }
         }
     }
@@ -1515,7 +1515,7 @@ void TVTower_Boss_Camera_801402D8(void *cam) {
         e->ty = -0x1200;
     }
 
-    if (D_800EC392_heldGadget == 3 && D_800E69D6_camSlingshotAim != 1) {
+    if (D_800EC392_heldGadget == GADGET_SLINGSHOT && D_800E69D6_camSlingshotAim != 1) {
         Slingshot_AimMarker_8004AF98(cam);
     }
 
@@ -1808,7 +1808,7 @@ void TVTower_Boss_Update_80140D60(void) {
                 o->target.vz = 0x400;
                 o->lookAt = o->target;
                 TVTower_Boss_ClearBomb_8013F190();
-                Player_SetMode_8007B3D4(0xE);
+                Player_SetMode_8007B3D4(PLAYER_MODE_LOCK);
             }
         }
         break;

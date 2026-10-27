@@ -96,6 +96,6 @@ s32 DemoRoom_Main_80136000(void) {
     }
 
     Game_InGame_8005BF90();
-    D_800EC410_game.gameMode = 3;
+    D_800EC410_game.gameMode = GAME_MODE_TITLE;
     return 0;
 }
