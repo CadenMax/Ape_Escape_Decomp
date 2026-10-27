@@ -93,7 +93,8 @@ The `.bin` should have this SHA-1: `abe619ea253b6af1ceee54d31499f0db2919915d`.
 bash tools/setup_toolchain.sh
 ```
 
-This puts the old PlayStation compilers and other tools in `~/ape-tools`.
+This puts the old PlayStation compilers and other tools in `~/ape-tools`. Every download is checked against a
+pinned hash ([docs/preservation.md](docs/preservation.md)).
 
 **5. Build**
 
@@ -129,6 +130,7 @@ emulator such as DuckStation. For the rebuilt disc to play, also put your dump's
 | [How the build works](docs/build.md) | The build step by step, and the compilers |
 | [How names are verified](docs/verification.md) | Evidence levels and audits |
 | [Running and debugging](docs/debugging.md) | Playing the rebuilt disc with source-level debugging |
+| [Preservation](docs/preservation.md) | Every outside download with its hash and where else to find it, and how to prove a rebuild is exact |
 | [Repository layout](docs/layout.md) | What lives where |
 | [Glossary](docs/glossary.md) | Every name prefix and word, what it means and where it comes from |
 | [All tools](docs/tools.md) | Every script in `tools/` |

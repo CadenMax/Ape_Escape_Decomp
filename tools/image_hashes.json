@@ -1,0 +1,355 @@
+{
+ "_note": [
+  "The exact retail files this project rebuilds: SHA-1 and SHA-256 (and size) of",
+  "the PAL disc dump, the KKIIDDZZ.BNS container, and every image build.sh builds --",
+  "the main EXE, the three minigame EXEs and the 50 KKIIDDZZ.BNS overlays as",
+  "`ape.py bns-carve` cuts them (trailing sector padding removed). Hashes only,",
+  "never game data. build.sh's last step (`ape.py report-diff`) checks the rebuilt",
+  "file against this record as well as against orig/, so a match means the retail",
+  "bytes, not merely whatever disc was supplied. `ape.py image-hashes` checks",
+  "orig/ against it; `--write` regenerates it from a verified orig/ (only ever",
+  "needed if an image is added). docs/preservation.md explains its use."
+ ],
+ "disc": {
+  "Ape Escape (Europe).bin": {
+   "file": "Ape Escape (Europe).bin",
+   "size": 427198464,
+   "sha1": "abe619ea253b6af1ceee54d31499f0db2919915d",
+   "sha256": "53163e5a00ee0947c56e5b22d7c4e0bf564b459b791ce27603c61bf6e6a3df16"
+  }
+ },
+ "containers": {
+  "bns": {
+   "file": "KKIIDDZZ.BNS",
+   "size": 890880,
+   "sha1": "104cf59a8308d1be2a4c918edef5f364d2073ffc",
+   "sha256": "0000de35ee283891eadf2ff9acf02d335e9ff56b27152cf4ec14df26965f3f48"
+  }
+ },
+ "images": {
+  "main": {
+   "file": "SCES_015.64",
+   "size": 677888,
+   "sha1": "b15a1e38c653524b800b9fb80b4ab17e26a06986",
+   "sha256": "26af90a0369f3404cb87d6e6e23c44af53a40453726ff4676290ce24514f63cb"
+  },
+  "mini1": {
+   "file": "MINI1.EXE",
+   "size": 266240,
+   "sha1": "6c6d1196cd4950033b380e59326a3b4b20353773",
+   "sha256": "40e940f5b7a6bd95df69b8641962afbc45dd72b35bcb62b0197d0afb13e71177"
+  },
+  "mini2": {
+   "file": "MINI2.EXE",
+   "size": 223232,
+   "sha1": "3168ecc0b9b510f46d756c2296c6ad47e24dc251",
+   "sha256": "7be61e2588cf8bc3d788d9e2178a1c585f8785e3e8900ec4b63db581f480ff27"
+  },
+  "mini3": {
+   "file": "MINI3.EXE",
+   "size": 104448,
+   "sha1": "4b2e8b8288dd9e041c89c290a38acc7b91e58918",
+   "sha256": "69d4a90d26a606867f6771908f0304a8351e72933dc753681b5892e604bce8bd"
+  },
+  "bns.000000": {
+   "file": "bns.000000.bin",
+   "size": 26704,
+   "sha1": "e7b00e4698f1d6720af1b1e5b729cdd043c3cb79",
+   "sha256": "7f3af2be374494b6f8b6aac2cba8ec7ecadbae99cd40f913c6c69264bc417403"
+  },
+  "bns.007000": {
+   "file": "bns.007000.bin",
+   "size": 10168,
+   "sha1": "1e5f2bd524b38eb0f61712432fe74edb8d9ab943",
+   "sha256": "3ac9c731e5cf5c74e9ec877b68037ecc4eff59a9333817964aaaf8cf4d4864db"
+  },
+  "bns.009800": {
+   "file": "bns.009800.bin",
+   "size": 6256,
+   "sha1": "b54b05bfb6f498c642b4e705d63690ee07df486a",
+   "sha256": "d883e74fbd1c0247facf09d2663e8ddde0f17a5f166e6b6e32092488a6a3b0f7"
+  },
+  "bns.00B800": {
+   "file": "bns.00B800.bin",
+   "size": 4048,
+   "sha1": "bc4ce7588b0855dca9e2e23cfa5c870d357f5d38",
+   "sha256": "27b95f7e06df5a005b172c91a84c4bc101822e81e737640116b0fe5a21200e68"
+  },
+  "bns.00C800": {
+   "file": "bns.00C800.bin",
+   "size": 1032,
+   "sha1": "d7e016974e61aa2d891eda68eb88aa7712557e1a",
+   "sha256": "4cd42d97a07f11941356ee06638bb08c473a90cef8e32dc3c7d02faae706b21c"
+  },
+  "bns.00D000": {
+   "file": "bns.00D000.bin",
+   "size": 2768,
+   "sha1": "87e48606cc5869eba9a9e82729aae7abf44a44ee",
+   "sha256": "02f338ce90f27e6d018450af91d7ee6eabc5af299bcd916f04b84ddf895d8cfd"
+  },
+  "bns.00E000": {
+   "file": "bns.00E000.bin",
+   "size": 62944,
+   "sha1": "2a20e05019c990f08b6a3f9b887f7605a7912b1d",
+   "sha256": "9abb244ee61408a016b6ffb95474377ebf5e734f2d6bff829ea6b5fbe1e01b00"
+  },
+  "bns.01D800": {
+   "file": "bns.01D800.bin",
+   "size": 15208,
+   "sha1": "20f982926ba4942643f9baeb0d6f041e1ad5bdf4",
+   "sha256": "825abf30186b67e9c8237f8953d21ea2b6227b24cfc9bcf8e5050fa171367909"
+  },
+  "bns.021800": {
+   "file": "bns.021800.bin",
+   "size": 22308,
+   "sha1": "337a98826ed923501738a287ba617a1dfa168ea1",
+   "sha256": "7fd59045984b8978438590c4c59f48976eb5794094952a98c8f45879093a6ab3"
+  },
+  "bns.027800": {
+   "file": "bns.027800.bin",
+   "size": 15568,
+   "sha1": "c47b5f27ae141bab113e048b9befc9ffdeb4c301",
+   "sha256": "420547d5981fd56ce518c1e4dbebd864bc75097a75bf4934d98aa8874baaedb2"
+  },
+  "bns.02B800": {
+   "file": "bns.02B800.bin",
+   "size": 3828,
+   "sha1": "20e7a6fc5204e49ddc29dfb66d3eeaad2638c25b",
+   "sha256": "4786c32f7a5e4f34164d454039d83ad8c4437f8a670fc89118dca4452c0d1463"
+  },
+  "bns.02D000": {
+   "file": "bns.02D000.bin",
+   "size": 11476,
+   "sha1": "6ba028f9b56967065020deedaece695c853cd39e",
+   "sha256": "6dc3e4cb4d5ae4cf4af725e8d82423871f9676ffdc8f0b55a34cc185c2656b87"
+  },
+  "bns.030000": {
+   "file": "bns.030000.bin",
+   "size": 8844,
+   "sha1": "17bbbdff91dba60d0ed6d139a19a2fd0898d0157",
+   "sha256": "07583eebe17a2f00135827d25a05cfc0981ae401797667fa6cf6264fe16e3535"
+  },
+  "bns.033000": {
+   "file": "bns.033000.bin",
+   "size": 16696,
+   "sha1": "786ab93cba92698343f24af07c30d40a9c2592ae",
+   "sha256": "c8cf38fdd8d7fb4e2a98a9785db7f663076e8e0196c56b75a62d5b787362f595"
+  },
+  "bns.037800": {
+   "file": "bns.037800.bin",
+   "size": 22600,
+   "sha1": "474f79fbe1a2c183c1d6f3b69086fefc78de723a",
+   "sha256": "2b0e548cbc27d8cd6c18d04fd13c85fd7bb0ab969df2396e931cb77c9e3b199e"
+  },
+  "bns.03E000": {
+   "file": "bns.03E000.bin",
+   "size": 17388,
+   "sha1": "339ca1b2e83fc2e8b17f672963973e2d319dff07",
+   "sha256": "1dd7875f6d378af9680403924abe149388c6b3e570643aa08bfe46d50ca7a7f4"
+  },
+  "bns.042800": {
+   "file": "bns.042800.bin",
+   "size": 6540,
+   "sha1": "5a87d64998b15d8ca3747d99edbd222356204cdf",
+   "sha256": "24983944a59ed45d431aebcccf4c75eb32d2ea5c45a5d9eb090f8a141148b08c"
+  },
+  "bns.044800": {
+   "file": "bns.044800.bin",
+   "size": 6548,
+   "sha1": "95749f7c302ae269462acfd71e9ecb5d61f5dda1",
+   "sha256": "6da1f8985e7ab946b1ea109f3bf0ab8b3c073a59ead6d6f7d38e27f3a71b3236"
+  },
+  "bns.046800": {
+   "file": "bns.046800.bin",
+   "size": 17204,
+   "sha1": "19513452d27780fc2e0e0498364533b3d11280f9",
+   "sha256": "a61e69922bdceb8b759ce662141d298ed3255df9f698c812d68b7f179c2af0a3"
+  },
+  "bns.04B800": {
+   "file": "bns.04B800.bin",
+   "size": 15212,
+   "sha1": "b08c725173ba529775a5c6d1873d7b74a5bbda08",
+   "sha256": "c535f6e471d1252cf31f89df3c83378cf3759bbfa56035bc1c71f7463c942902"
+  },
+  "bns.050800": {
+   "file": "bns.050800.bin",
+   "size": 18752,
+   "sha1": "76c31ec076d277ac5883e6450b23fcc1c15940bb",
+   "sha256": "f35393b66291fc8b92a7899ba4db6934806b05f2acdb5d04627161aed4f3ff3d"
+  },
+  "bns.056000": {
+   "file": "bns.056000.bin",
+   "size": 17116,
+   "sha1": "79a79c1112b7c5d91d2a8581b2a43992cb3d8a48",
+   "sha256": "28843b1661772d45d766bb0bb6769ec4ba2bc15c76a6926a5a9ccdeb4ab32d09"
+  },
+  "bns.05A800": {
+   "file": "bns.05A800.bin",
+   "size": 10392,
+   "sha1": "9f6f48cd9ec52e024f3f179459e26abf82158bdd",
+   "sha256": "24d757d57f0215960b30cdcbd6c7f32a42e0cc8b08c98f879a8a489f47b87eac"
+  },
+  "bns.05D800": {
+   "file": "bns.05D800.bin",
+   "size": 19848,
+   "sha1": "e8c38d384179db0de3ec68b838ed65f7354ee23a",
+   "sha256": "bb6e0df506fb924346501e92b1e6856a4c54afa7e5ef5fff45c881e408d59932"
+  },
+  "bns.062800": {
+   "file": "bns.062800.bin",
+   "size": 32536,
+   "sha1": "d670a9feb490c713019b496ac5a43da2fd7e668a",
+   "sha256": "7554d890c013fe3f584467eef8045253df8e7f87b6fe010591177bf644cc25e3"
+  },
+  "bns.06B800": {
+   "file": "bns.06B800.bin",
+   "size": 23692,
+   "sha1": "500b0d1c419c60a0e4cd27c1493d0c2a23a8e98b",
+   "sha256": "3d7fc71e4185447eecfd2e540e77cf83828de584a1f0ebee1a5a282a557c3f38"
+  },
+  "bns.073000": {
+   "file": "bns.073000.bin",
+   "size": 17644,
+   "sha1": "868a2da6c1a1fc264c8975f6022e57468c0bf484",
+   "sha256": "f05da74db33881070ed9143f6ae77fb8d81768cef03a5b6cf7d39200f4b5a31d"
+  },
+  "bns.078000": {
+   "file": "bns.078000.bin",
+   "size": 18224,
+   "sha1": "44acf0af931f7ba221946e6a7356c62f6cd95872",
+   "sha256": "2507791a1de8af9eb452306f6c64faf78882e64e9c41b07fa2e458fbbec4eae6"
+  },
+  "bns.07D000": {
+   "file": "bns.07D000.bin",
+   "size": 19932,
+   "sha1": "7f4657cfbb7d432ca2a029ed73e3e8560d72d15a",
+   "sha256": "a775f96c552ddc8835a5a011eafbaa647458240640328d2d260e003fea44a31e"
+  },
+  "bns.082800": {
+   "file": "bns.082800.bin",
+   "size": 30248,
+   "sha1": "709ec1f533b4bbb871b6b0bfeb038967afc624b2",
+   "sha256": "0c36ea9a19124518fc618a0e409a520f66e4146068edad33a45e17012bb26b66"
+  },
+  "bns.08A800": {
+   "file": "bns.08A800.bin",
+   "size": 27372,
+   "sha1": "790269a4dff94d7693160426e8ca5602aad814ba",
+   "sha256": "b029bd4dedc2d33b61196755d6ed83a4e5ea0d583eb06d7054b99134ec67b1fe"
+  },
+  "bns.092000": {
+   "file": "bns.092000.bin",
+   "size": 1844,
+   "sha1": "5a1fdecdd135e479e37a8c71f2d1fb24fd5b857d",
+   "sha256": "f1b46a33d326a8fd5bf1290eb8d908110ab5b6796096cd7d9905367f89596223"
+  },
+  "bns.092800": {
+   "file": "bns.092800.bin",
+   "size": 18540,
+   "sha1": "56b8b651013b0a159bf2a03d2c38158444b67847",
+   "sha256": "a6914fac0371c139640a983fbe9e4c1adbd5d555241480ea937eeff6368b11ab"
+  },
+  "bns.098000": {
+   "file": "bns.098000.bin",
+   "size": 14928,
+   "sha1": "822824e473643fbef66fb2a5393c6ec597f281f8",
+   "sha256": "e7d6384aba447a5f3b890d061bd99b8a2d53dd12c48751b626c2d53e09196030"
+  },
+  "bns.09C000": {
+   "file": "bns.09C000.bin",
+   "size": 23596,
+   "sha1": "3fa00457b199b8a1dc0d170cdb54816071a8a27e",
+   "sha256": "56a0dea6f57a62f98bd60a3cdc823cf4ded398f4f5fd5061f50311695b7de9ab"
+  },
+  "bns.0A2800": {
+   "file": "bns.0A2800.bin",
+   "size": 968,
+   "sha1": "a4029539d9570fc2bb29f0f6ef5991072b942ba2",
+   "sha256": "1ebfde5c3497aa5b7ecd186a32e6ee2ad298b6d2e749ed4804b60d34795f8e63"
+  },
+  "bns.0A3000": {
+   "file": "bns.0A3000.bin",
+   "size": 30076,
+   "sha1": "bf5f1f36d3f09e9c348a69272a26c27cdcc0a1b1",
+   "sha256": "5eb8c6f2ad2c7cb2978abc135035bc6dd2c1ff8361aea5ddf77527aaa2df949e"
+  },
+  "bns.0AB000": {
+   "file": "bns.0AB000.bin",
+   "size": 18544,
+   "sha1": "548e9e3be78baed9e5c657db053901ff9291d8fa",
+   "sha256": "51b668e2976edc0c099d254f2513a5258f257d746baebfdc15609a5097fc6205"
+  },
+  "bns.0B0000": {
+   "file": "bns.0B0000.bin",
+   "size": 28640,
+   "sha1": "884550336f7b0871b86b5aaab09a5de263073b50",
+   "sha256": "ce54c3ece258dbecf58e48382da0ed66d528e6b7469eb9898e60af75479d6aed"
+  },
+  "bns.0B7000": {
+   "file": "bns.0B7000.bin",
+   "size": 6572,
+   "sha1": "c3bda42d5723be315fcbba20984ea3dd62da67dd",
+   "sha256": "3d876c1333cfd3d7791b8ceef25b7a38f87c002b8051972a1a05a406c0aa2f42"
+  },
+  "bns.0B9000": {
+   "file": "bns.0B9000.bin",
+   "size": 10932,
+   "sha1": "357505a1214a8234f4c0e2dcbdf3d5d6edfd9c48",
+   "sha256": "3f617918b8d36dd8eec425db291a6076773621b6530f769befeff218f2283877"
+  },
+  "bns.0BC000": {
+   "file": "bns.0BC000.bin",
+   "size": 23800,
+   "sha1": "40f62383eca4cd7142c8a102085cc1d043e18283",
+   "sha256": "dce296df4ca6a8fec39b3db632cc3994ad2eb95e8449b5c6cd73feea2ed4ac2c"
+  },
+  "bns.0C2000": {
+   "file": "bns.0C2000.bin",
+   "size": 3892,
+   "sha1": "bb3a248a22609b3d4cd4e86477cf3832b0d5c5ab",
+   "sha256": "56d034303f8148d2ee11693a320f875545489ccee77a4f90d5f8e928df395339"
+  },
+  "bns.0C3000": {
+   "file": "bns.0C3000.bin",
+   "size": 5488,
+   "sha1": "f20cb96144723a606cab85158d501437b8ef54ae",
+   "sha256": "80a857bea8416a072beb8b96ef862317660672f4558c8b7d51c39097705e0eb7"
+  },
+  "bns.0C4800": {
+   "file": "bns.0C4800.bin",
+   "size": 37912,
+   "sha1": "eb1a7751b64dbf15b328c4065c7d33db7398f6bb",
+   "sha256": "69e96254cef02c63086133061fa5347ec8536a839ec7b595bbee35cc78500f6b"
+  },
+  "bns.0CF000": {
+   "file": "bns.0CF000.bin",
+   "size": 12160,
+   "sha1": "0b48c7f887d5e9976d30dc493a03a1d6be8bc6ac",
+   "sha256": "9a572d403be9644e9c715a090cd0a4e47c667c9e39abb036214b897f8165c15b"
+  },
+  "bns.0D2000": {
+   "file": "bns.0D2000.bin",
+   "size": 13112,
+   "sha1": "202ef5792226d93cbf500155ad67855915ae81d8",
+   "sha256": "559025971cbf027736af893cff5fb9709f1b22b4d38da4c8c544d9d1ea29a8bb"
+  },
+  "bns.0D5800": {
+   "file": "bns.0D5800.bin",
+   "size": 8384,
+   "sha1": "891ddf521e1cd7746d3036ab09d3b72bb6b9eddb",
+   "sha256": "599ff0f2857d2d93defa133aa1c31a7196b02c79454b58a7d81ee898b60a7b98"
+  },
+  "bns.0D8000": {
+   "file": "bns.0D8000.bin",
+   "size": 3992,
+   "sha1": "aad588d94546be383082df2e14ef5edfe8603162",
+   "sha256": "04ceed9a80b716977b95226a5f66b7fa15f2c1e37e6897f58e60d7da067477f7"
+  },
+  "bns.0D9000": {
+   "file": "bns.0D9000.bin",
+   "size": 812,
+   "sha1": "55e6a82e828396db40f0aa7846b50d2ff9ef4503",
+   "sha256": "29eb0d89f7cec408d7c04d2ae288721248f07dd26f65ece905ff9b4864903329"
+  }
+ }
+}

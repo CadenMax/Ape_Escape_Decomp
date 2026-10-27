@@ -147,7 +147,12 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       defines stays as an alias of func_<ADDR>,
                                       for asm that still jumps to it)
   gen-undefined                       stdin(nm)->stdout linker defs for external syms (address-named, or SDK names via psyq_names)
-  report-diff <built> <orig> <map>    hash verdict + per-function diff report
+  report-diff <built> <orig> <map>    hash verdict + per-function diff report;
+                                      the built file must also equal the retail
+                                      hashes in tools/image_hashes.json
+  image-hashes [--write]              check orig/ and the disc dump against
+                                      tools/image_hashes.json (SHA-1 + SHA-256);
+                                      --write regenerates it from them
                                       (split-funcs, formerly mizuchi-prep, which
                                       wrote per-function asm, target objects and
                                       a symbol map for unmatched functions, was
@@ -2444,12 +2449,28 @@ def cmd_report_diff(args):
     orig = Path(args.orig).read_bytes()
     mapping = json.loads(Path(args.map).read_text())
 
+    # tools/image_hashes.json records the retail file each image must come out as,
+    # so the verdict does not rest on orig/ alone (that is only whatever the
+    # user's disc held): a rebuild equal to a wrong orig/ still fails here
+    want = _image_hash_record()["images"].get(IMAGE_KEY)
     if built == orig:
         print(f"MATCH  {args.built} is byte-identical to {args.orig}")
         print(f"sha1: {hashlib.sha1(built).hexdigest()}")
+        if want is None:
+            sys.exit(f"report-diff: no recorded hash for image {IMAGE_KEY} in {IMAGE_HASHES.relative_to(ROOT)}")
+        have = _hash_record(built)
+        if have != {k: want[k] for k in have}:
+            print(f"MISMATCH  {args.orig} is not the retail {want['file']}: "
+                  f"{IMAGE_HASHES.relative_to(ROOT)} expects sha256 {want['sha256']} ({want['size']:,} bytes), "
+                  f"this is sha256 {have['sha256']} ({have['size']:,} bytes) -- check the disc dump's SHA-1",
+                  flush=True)
+            sys.exit(1)
+        print(f"sha256: {have['sha256']} (matches {IMAGE_HASHES.relative_to(ROOT)})")
         return
 
     print(f"MISMATCH  built {len(built)} bytes vs original {len(orig)} bytes")
+    if want is not None and _hash_record(orig) != {k: want[k] for k in ("size", "sha1", "sha256")}:
+        print(f"  note: {args.orig} itself is not the retail file {IMAGE_HASHES.relative_to(ROOT)} records")
     bad = 0
     for name, info in sorted(mapping.items(), key=lambda kv: kv[1]["offset"]):
         off, size = info["offset"], info["size"]
@@ -2465,6 +2486,79 @@ def cmd_report_diff(args):
     if bad == 0:
         print("  (no per-symbol diffs -- length mismatch or padding issue)")
     sys.exit(1)
+
+
+# ==============================================================================
+# image-hashes: the committed record of the retail files the build reproduces
+# ==============================================================================
+
+IMAGE_HASHES = ROOT / "tools" / "image_hashes.json"
+
+
+def _hash_record(data):
+    return {"size": len(data), "sha1": hashlib.sha1(data).hexdigest(),
+            "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def _image_hash_record():
+    if not IMAGE_HASHES.exists():
+        sys.exit(f"missing {IMAGE_HASHES.relative_to(ROOT)}")
+    return json.loads(IMAGE_HASHES.read_text())
+
+
+def _image_hash_files():
+    """(section, key, path) for every file the record covers: the disc dump,
+    the KKIIDDZZ.BNS container, and each buildable image as orig/ holds it
+    (the 50 overlays as bns-carve cuts them)."""
+    yield "disc", "Ape Escape (Europe).bin", GAME_DIR / "Ape Escape (Europe).bin"
+    yield "containers", "bns", ROOT / "orig" / image_by_key("bns")["file"]
+    for key in [i["key"] for i in images() if i["key"] != "bns"] + \
+            ["bns." + o[2:] for o in json.loads(BNS_SEGMENTS.read_text())["segments"]]:
+        yield "images", key, ROOT / "orig" / image_by_key(key)["file"]
+
+
+def cmd_image_hashes(args):
+    """Check orig/ (and the disc dump) against tools/image_hashes.json, or with
+    --write regenerate the record from them. Hashes only: no game bytes."""
+    if args.write:
+        rec = {"_note": IMAGE_HASHES_NOTE, "disc": {}, "containers": {}, "images": {}}
+        for section, key, path in _image_hash_files():
+            if not path.exists():
+                sys.exit(f"image-hashes: {path} is missing (build once, or extract-disc --all)")
+            entry = {"file": path.name, **_hash_record(path.read_bytes())}
+            rec[section][key] = entry
+        IMAGE_HASHES.write_text(json.dumps(rec, indent=1) + "\n")
+        print(f"image-hashes: wrote {IMAGE_HASHES.relative_to(ROOT)} "
+              f"({len(rec['images'])} images, 1 container, 1 disc)")
+        return
+    rec = _image_hash_record()
+    bad = missing = 0
+    for section, key, path in _image_hash_files():
+        want = rec[section].get(key)
+        if want is None:
+            print(f"  NO RECORD  {key}"); bad += 1; continue
+        if not path.exists():
+            missing += 1; continue
+        have = _hash_record(path.read_bytes())
+        if have != {k: want[k] for k in have}:
+            print(f"  MISMATCH  {key}  {path}: sha256 {have['sha256']}, expected {want['sha256']}")
+            bad += 1
+    print(f"image-hashes: {bad} mismatched, {missing} not present to check")
+    if bad:
+        sys.exit(1)
+
+
+IMAGE_HASHES_NOTE = [
+    "The exact retail files this project rebuilds: SHA-1 and SHA-256 (and size) of",
+    "the PAL disc dump, the KKIIDDZZ.BNS container, and every image build.sh builds --",
+    "the main EXE, the three minigame EXEs and the 50 KKIIDDZZ.BNS overlays as",
+    "`ape.py bns-carve` cuts them (trailing sector padding removed). Hashes only,",
+    "never game data. build.sh's last step (`ape.py report-diff`) checks the rebuilt",
+    "file against this record as well as against orig/, so a match means the retail",
+    "bytes, not merely whatever disc was supplied. `ape.py image-hashes` checks",
+    "orig/ against it; `--write` regenerates it from a verified orig/ (only ever",
+    "needed if an image is added). docs/preservation.md explains its use.",
+]
 
 
 # ==============================================================================
@@ -6337,6 +6431,11 @@ def main():
     p.add_argument("map")
     p.set_defaults(fn=cmd_report_diff)
 
+    p = sub.add_parser("image-hashes")
+    p.add_argument("--write", action="store_true",
+                   help="regenerate tools/image_hashes.json from orig/ and the disc dump")
+    p.set_defaults(fn=cmd_image_hashes)
+
     p = sub.add_parser("psyq-match")
     p.add_argument("--image", default="main",
                    help="which code image to match, by tools/images.json key "
@@ -6395,7 +6494,8 @@ def main():
     # are run by hand against one image at a time.
     # The commands that run before asm/ has been generated (a fresh checkout
     # has no dumps) never select an image: selecting one needs its dump.
-    if args.cmd in ("image-vars", "image-keys", "extract-disc", "asm-sync", "asm-regen", "asm-layout"):
+    if args.cmd in ("image-vars", "image-keys", "extract-disc", "asm-sync", "asm-regen", "asm-layout",
+                    "image-hashes"):
         pass
     elif (getattr(args, "image", None) is None
             or args.cmd not in ("psyq-match", "disasm", "bns-carve")):

@@ -10,7 +10,14 @@
 #   gdb-mips        cross gdb for mipsel-none-elf, for APE_DEBUG=1 source debugging
 #   win32emu        runs 32-bit Windows console tools on Unicorn (tools/win32emu/win32emu.py)
 #   psyq-orig/4.1   Sony's original PsyQ 4.1 CC1PSX.EXE (24 MINI3 functions are pinned to it),
-#                   fetched from decomp.me's public compiler image, checked by SHA-1
+#                   fetched from decomp.me's public compiler image
+#
+# Every download is pinned to an exact version and checked before use: tarballs
+# and release assets by the SHA-256 below, the maspsx clone by its commit, the
+# Python packages by tools/requirements-*.txt (uv --require-hashes), the PsyQ
+# image by its manifest digest, layer digest and the compiler's own hashes.
+# A mismatch stops the install and names the file. docs/preservation.md lists
+# every one with where else to find it if its source disappears.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APE_TOOLS="${APE_TOOLS:-$HOME/ape-tools}"
@@ -24,7 +31,62 @@ GDB_VER=12.1
 GMP_VER=6.3.0
 SPIMDISASM_VER=1.42.2
 RABBITIZER_VER=1.16.2
+UV_VER=0.11.28
+PYTHON_VER=3.12.13
+PSYQ41_MANIFEST=sha256:3c6fa6abbe8f47ef669875e97da1a6bcfd76f2a4beb2d96b8e5f49d1d29abbf1   # linux/amd64
 PSYQ41_SHA1=866836bdfd1752ccbd07405ebaa904fc92ebc0c1
+PSYQ41_SHA256=17b0d9dc6a80b2aaec90f912bb442321ec8bc5cecaf7071f5bd187e1d6525d49
+
+# SHA-256 of every file this script downloads (docs/preservation.md has the same list)
+sha256_of() {
+    case "$1" in
+        gcc-2.8.1-psx-macos.tar.gz)        echo bab0c6ea1f394573d5aabbdd7b37e36aceeb83c522141d946a87a9f58c199ea0 ;;
+        gcc-2.8.1-psx.tar.gz)              echo f6f6e883942d4d3289d048236c672e71ed410e546aaae8ff655952f1567e1be0 ;;
+        gcc-2.7.2-psx-macos.tar.gz)        echo 4280894661c9792bc19f5c970c283d35381937fb44e479a91d0c044c95fcd208 ;;
+        gcc-2.7.2-psx.tar.gz)              echo 500a459b3485e885a8d302cac23c2a4632f3900e03a09153f6190699fd723571 ;;
+        binutils-2.42.tar.xz)              echo f6e4d41fd5fc778b06b7891457b3620da5ecea1006c6a4a41ae998109f85a800 ;;
+        gmp-6.3.0.tar.xz)                  echo a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898 ;;
+        gdb-12.1.tar.xz)                   echo 0e1793bf8f2b54d53f46dea84ccfd446f48f81b297b28c4f7fc017b818d69fed ;;
+        uv-aarch64-apple-darwin.tar.gz)    echo 33540eb7c883ab857eff79bd5ac2aa31fe27b595abecb4a9c003a2c998447232 ;;
+        uv-x86_64-apple-darwin.tar.gz)     echo 2ad79983127ffca7d77b77ce6a24278d7e4f7b817a1acf72fea5f8124b4aac5e ;;
+        uv-x86_64-unknown-linux-gnu.tar.gz)  echo e490a6464492183c5d4534a5527fb4440f7f2bb2f228162ad7e4afe076dc0224 ;;
+        uv-aarch64-unknown-linux-gnu.tar.gz) echo 03e9fe0a81b0718d0bc84625de3885df6cc3f89a8b6af6121d6b9f6113fb6533 ;;
+        *) echo "error: no pinned SHA-256 for $1" >&2; exit 1 ;;
+    esac
+}
+
+# verify FILE SHA256: stop, naming the file and both hashes, unless FILE has that
+# SHA-256 (python3 hashlib: shasum is not on every Linux, sha256sum not on macOS).
+# A bad file is deleted, so a rerun downloads it again instead of reusing it.
+verify() {
+    local have
+    have="$(python3 -c 'import hashlib, sys
+h = hashlib.sha256()
+with open(sys.argv[1], "rb") as f:
+    for chunk in iter(lambda: f.read(1 << 20), b""):
+        h.update(chunk)
+print(h.hexdigest())' "$1")"
+    if [ "$have" != "$2" ]; then
+        echo "error: checksum mismatch for $1" >&2
+        echo "       expected SHA-256 $2" >&2
+        echo "       got      SHA-256 $have" >&2
+        echo "       the file was deleted; a rerun downloads it again. If it still differs, the" >&2
+        echo "       source changed: see docs/preservation.md for other places to get it." >&2
+        rm -f "$1"
+        exit 1
+    fi
+}
+
+# fetch URL FILE: download FILE (unless already there) and verify it against sha256_of
+fetch() {
+    local want
+    want="$(sha256_of "$(basename "$2")")"
+    if [ ! -f "$2" ]; then
+        curl -fsSL -o "$2.part" "$1" || { echo "error: download failed: $1" >&2; rm -f "$2.part"; exit 1; }
+        mv "$2.part" "$2"
+    fi
+    verify "$2" "$want"
+}
 
 # the host tools the source builds below need; say which is missing up front,
 # since a failing configure only writes its reason to a log
@@ -57,17 +119,16 @@ for ver in 2.8.1 2.7.2; do
         *)      ASSET="gcc-$ver-psx.tar.gz" ;;
     esac
     echo "== downloading $ASSET (decompals/old-gcc $OLD_GCC_TAG) =="
-    mkdir -p "gcc-$ver-psx" && cd "gcc-$ver-psx"
-    curl -sL "https://github.com/decompals/old-gcc/releases/download/$OLD_GCC_TAG/$ASSET" | tar xz
-    cd ..
+    mkdir -p src "gcc-$ver-psx"
+    fetch "https://github.com/decompals/old-gcc/releases/download/$OLD_GCC_TAG/$ASSET" "src/$ASSET"
+    tar xzf "src/$ASSET" -C "gcc-$ver-psx"
 done
 
 # --- MIPS binutils (as, ld, nm, objcopy, objdump, readelf) ---
 if [ ! -x binutils-mips/bin/mips-linux-gnu-as ]; then
     echo "== building binutils $BINUTILS_VER for mips-linux-gnu (takes a few minutes) =="
     mkdir -p src && cd src
-    [ -f "binutils-$BINUTILS_VER.tar.xz" ] || \
-        curl -sL -O "https://ftp.gnu.org/gnu/binutils/binutils-$BINUTILS_VER.tar.xz"
+    fetch "https://ftp.gnu.org/gnu/binutils/binutils-$BINUTILS_VER.tar.xz" "binutils-$BINUTILS_VER.tar.xz"
     tar xf "binutils-$BINUTILS_VER.tar.xz"
     rm -rf build-binutils && mkdir build-binutils && cd build-binutils
     # --with-system-zlib: the bundled zlib does not compile against modern macOS SDKs
@@ -84,22 +145,48 @@ fi
 if [ ! -f maspsx/maspsx.py ]; then
     echo "== cloning maspsx @ $MASPSX_COMMIT =="
     git clone -q https://github.com/mkst/maspsx.git
-    git -C maspsx checkout -q "$MASPSX_COMMIT"
+    git -C maspsx checkout -q "$MASPSX_COMMIT" || {
+        echo "error: maspsx commit $MASPSX_COMMIT is not in https://github.com/mkst/maspsx" >&2
+        rm -rf maspsx; exit 1; }
+fi
+# git names a commit by the hash of its whole tree, so this checks every file
+if [ "$(git -C maspsx rev-parse HEAD)" != "$MASPSX_COMMIT" ] || [ -n "$(git -C maspsx status --porcelain)" ]; then
+    echo "error: $APE_TOOLS/maspsx is not maspsx commit $MASPSX_COMMIT (or has local changes)" >&2
+    echo "       it is at commit $(git -C maspsx rev-parse HEAD); delete the directory and rerun" >&2
+    exit 1
 fi
 
 # --- uv + python 3.12 for maspsx ---
-if [ ! -x "$HOME/.local/bin/uv" ]; then
-    echo "== installing uv (user-space) =="
-    curl -LsSf https://astral.sh/uv/install.sh | sh -s -- -q
+# uv comes from its pinned GitHub release asset (checked by SHA-256), not the
+# astral.sh install script, and lives in $APE_TOOLS/uv. The pinned uv knows the
+# SHA-256 of every Python build it can download and checks it, so the pinned
+# Python is verified too; it is installed under $APE_TOOLS/python.
+UV="$APE_TOOLS/uv/uv"
+export UV_PYTHON_INSTALL_DIR="$APE_TOOLS/python"
+if [ ! -x "$UV" ] || [ "$("$UV" --version | cut -d' ' -f2)" != "$UV_VER" ]; then
+    case "$(uname -s)/$(uname -m)" in
+        Darwin/arm64)          UV_TARGET=aarch64-apple-darwin ;;
+        Darwin/x86_64)         UV_TARGET=x86_64-apple-darwin ;;
+        Linux/x86_64)          UV_TARGET=x86_64-unknown-linux-gnu ;;
+        Linux/aarch64|Linux/arm64) UV_TARGET=aarch64-unknown-linux-gnu ;;
+        *) echo "error: no pinned uv build for $(uname -s)/$(uname -m)" >&2; exit 1 ;;
+    esac
+    echo "== installing uv $UV_VER =="
+    mkdir -p src uv
+    fetch "https://github.com/astral-sh/uv/releases/download/$UV_VER/uv-$UV_TARGET.tar.gz" "src/uv-$UV_TARGET.tar.gz"
+    tar xzf "src/uv-$UV_TARGET.tar.gz" -C uv --strip-components 1
 fi
-"$HOME/.local/bin/uv" python install 3.12 -q
+"$UV" python install "$PYTHON_VER" -q
+PY="$("$UV" python find --managed-python "$PYTHON_VER")"
+# build.sh runs maspsx with this interpreter
+mkdir -p pybin && ln -sf "$PY" pybin/python3 && ln -sf "$PY" pybin/python
 
 # --- spimdisasm (pinned): build.sh's first run disassembles the disc into asm/ with it ---
 if [ ! -x spimdisasm-venv/bin/singleFileDisasm ]; then
     echo "== installing spimdisasm $SPIMDISASM_VER =="
-    "$HOME/.local/bin/uv" venv -q --python 3.12 spimdisasm-venv
-    "$HOME/.local/bin/uv" pip install -q --python spimdisasm-venv/bin/python \
-        "spimdisasm==$SPIMDISASM_VER" "rabbitizer==$RABBITIZER_VER"
+    "$UV" venv -q --python "$PY" spimdisasm-venv
+    "$UV" pip install -q --python spimdisasm-venv/bin/python --require-hashes \
+        -r "$REPO/tools/requirements-spimdisasm.txt"
 fi
 
 # --- win32emu + the original PsyQ 4.1 compiler (MINI3's pinned functions) ---
@@ -108,8 +195,9 @@ fi
 if [ ! -x win32emu/win32emu ]; then
     echo "== setting up win32emu (unicorn + pefile) =="
     mkdir -p win32emu
-    "$HOME/.local/bin/uv" venv -q --python 3.12 win32emu/venv
-    "$HOME/.local/bin/uv" pip install -q --python win32emu/venv/bin/python unicorn==2.1.4 pefile==2024.8.26
+    "$UV" venv -q --python "$PY" win32emu/venv
+    "$UV" pip install -q --python win32emu/venv/bin/python --require-hashes \
+        -r "$REPO/tools/requirements-win32emu.txt"
     cat > win32emu/win32emu <<'SH'
 #!/bin/bash
 # Run a 32-bit Windows console tool (Unicorn x86 emulation + Python KERNEL32): win32emu TOOL.EXE args...
@@ -125,18 +213,22 @@ if [ ! -f psyq-orig/4.1/CC1PSX.EXE ]; then
     reg=https://ghcr.io/v2/decompme/compilers/ps1/psyq4.1
     tok="$(curl -s "https://ghcr.io/token?scope=repository:decompme/compilers/ps1/psyq4.1:pull" | python3 -c 'import sys, json; print(json.load(sys.stdin)["token"])')"
     hdr=(-H "Authorization: Bearer $tok" -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json")
-    man="$(curl -s "${hdr[@]}" "$reg/manifests/latest" | python3 -c 'import sys, json
-m = json.load(sys.stdin)
-print(next(x["digest"] for x in m["manifests"] if x["platform"]["os"] == "linux"))')"
-    for layer in $(curl -s "${hdr[@]}" "$reg/manifests/$man" | python3 -c 'import sys, json; [print(l["digest"]) for l in json.load(sys.stdin)["layers"]]'); do
-        curl -sL "${hdr[@]}" "$reg/blobs/$layer" | tar xz -C "$tmp"
+    # the image's linux/amd64 manifest, fetched by its digest (not the moving `latest`
+    # tag); a registry blob's name is its SHA-256, so each one is checked against it
+    curl -fsSL "${hdr[@]}" -o "$tmp/manifest.json" "$reg/manifests/$PSYQ41_MANIFEST"
+    verify "$tmp/manifest.json" "${PSYQ41_MANIFEST#sha256:}"
+    for layer in $(python3 -c 'import sys, json; [print(l["digest"]) for l in json.load(open(sys.argv[1]))["layers"]]' "$tmp/manifest.json"); do
+        curl -fsSL "${hdr[@]}" -o "$tmp/layer.tar.gz" "$reg/blobs/$layer"
+        verify "$tmp/layer.tar.gz" "${layer#sha256:}"
+        tar xzf "$tmp/layer.tar.gz" -C "$tmp"
     done
     cp "$tmp/compilers/ps1/psyq4.1/CC1PSX.EXE" psyq-orig/4.1/CC1PSX.EXE && rm -rf "$tmp"
     if [ "$(python3 -c "import hashlib, sys; print(hashlib.sha1(open(sys.argv[1], 'rb').read()).hexdigest())" psyq-orig/4.1/CC1PSX.EXE)" != "$PSYQ41_SHA1" ]; then
-        echo "PsyQ 4.1 CC1PSX.EXE does not match $PSYQ41_SHA1; MINI3 would not build byte-identical" >&2
+        echo "error: PsyQ 4.1 CC1PSX.EXE does not match SHA-1 $PSYQ41_SHA1; MINI3 would not build byte-identical" >&2
         rm -f psyq-orig/4.1/CC1PSX.EXE; exit 1
     fi
 fi
+verify psyq-orig/4.1/CC1PSX.EXE "$PSYQ41_SHA256"
 cat > psyq-orig/4.1/cc1 <<'SH'
 #!/bin/bash
 # Original PsyQ CC1PSX.EXE of this directory, run through win32emu (no Rosetta).
@@ -156,7 +248,7 @@ if [ ! -x gdb-mips/bin/mipsel-none-elf-gdb ]; then
     mkdir -p src && cd src
     if [ ! -f "$APE_TOOLS/gmp/lib/libgmp.a" ]; then
         echo "== building gmp $GMP_VER =="
-        [ -f "gmp-$GMP_VER.tar.xz" ] || curl -sL -O "https://ftp.gnu.org/gnu/gmp/gmp-$GMP_VER.tar.xz"
+        fetch "https://ftp.gnu.org/gnu/gmp/gmp-$GMP_VER.tar.xz" "gmp-$GMP_VER.tar.xz"
         tar xf "gmp-$GMP_VER.tar.xz"
         rm -rf build-gmp && mkdir build-gmp && cd build-gmp
         "../gmp-$GMP_VER/configure" --prefix="$APE_TOOLS/gmp" --disable-shared \
@@ -166,7 +258,7 @@ if [ ! -x gdb-mips/bin/mipsel-none-elf-gdb ]; then
         cd ..
     fi
     echo "== building gdb $GDB_VER for mipsel-none-elf (takes a few minutes) =="
-    [ -f "gdb-$GDB_VER.tar.xz" ] || curl -sL -O "https://ftp.gnu.org/gnu/gdb/gdb-$GDB_VER.tar.xz"
+    fetch "https://ftp.gnu.org/gnu/gdb/gdb-$GDB_VER.tar.xz" "gdb-$GDB_VER.tar.xz"
     rm -rf "gdb-$GDB_VER" && tar xf "gdb-$GDB_VER.tar.xz"
     # gdb 12.1 predates clang 16, which rejects `T (-1) < T (0)` as a non-constant
     # expression when -1 falls outside the enum's range; ask the underlying type

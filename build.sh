@@ -32,7 +32,9 @@ AS="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-as"
 LD="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-ld"
 OBJCOPY="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-objcopy"
 NM="$APE_TOOLS/binutils-mips/bin/mips-linux-gnu-nm"
-UV="${UV:-$HOME/.local/bin/uv}"
+# setup_toolchain.sh installs its pinned uv in $APE_TOOLS/uv (older setups: ~/.local/bin)
+UV="${UV:-$APE_TOOLS/uv/uv}"
+[ -e "$UV" ] || UV="$HOME/.local/bin/uv"
 # setup_toolchain.sh installs this pinned runtime. Prefer it over asking uv to
 # probe its cache; the latter is unnecessary and fails in restricted shells.
 PY312="${PY312:-$APE_TOOLS/pybin/python3}"
