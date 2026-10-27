@@ -1,8 +1,11 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80135D04_options
 #include "ctx.h"
 #include "libgpu.h"
 #include "boxing.h"
 
-extern s16 D_80135E34_menuCursor;
+// Declared as `u32 D_80135D04_options` (boxing.h declares `s32 D_80135D04_options`): the shipped code in this file
+// needs it.
 extern u32 D_80135D04_options;
 
 void Boxing_DrawMenu_801154EC(s32 *m, u16 flags, RECT *r) {

@@ -8,6 +8,8 @@
 // for each of its functions (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Pad_Vibrate_8001418C
+#define DECLARES_VectorNormalSS
+#define DECLARES_Vec_Length_80046638
 #include "ctx.h"
 #include "effect.h"
 #include "zako.h"
@@ -21,10 +23,19 @@
 #include "matrix.h"
 #include "collision.h"
 #include "pad.h"
+#include "libgte.h"
 
 // Declared as returning s32 and taking 4 arguments (the definition returns void and takes 3): the shipped code in
 // this file needs it.
 s32 Pad_Vibrate_8001418C(s32, s32, s32, Mechanism *);
+
+// Declared as returning void and taking v0 as s16 * and v1 as s16 * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(s16 *, s16 *);
+
+// Declared as taking 4 arguments (the definition: s32 Vec_Length_80046638(s32 x, s32 y, s32 z)): the shipped code in
+// this file needs it.
+extern s32 Vec_Length_80046638(s32, s32, s32, s32);
 
 typedef struct {
     Bytes8 pos;                         // position (x, y, z, pad)
@@ -41,40 +52,17 @@ typedef struct {
     s8 timer, pad11, owner, type;       // D_800E6A20_zako slot of the throwing zako
 } Type16UpdateShotsEntry;
 
-extern u16 D_800AE9D0_rand1;
-extern s32 D_8013F7F4_type4AChargeSe[];
-extern s16 D_800E78A0_zakoCount;
-extern s32 D_8013F8B0_type16ShotCount;
-extern Thing *D_8013F8B4_type16Shots;
-extern ShotModel D_8013F8B8_type16ShotModel;
-extern u8 D_800E7DC0_projVerts[];
-extern s32 D_800EC2C8_playerPosY;
-extern u16 D_800AE9D2_rand2;
-extern u8 D_8013F7E8_type2FFlameEffect[];
-extern RingEffect D_8013F6A0_type2FRingEffect;
-extern u8 D_800B1FFC_explosionDisc[];
-extern u8 D_800B1D08_ringTemplate1[];
-
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern s32 Math_AngleXZ_80046360(s32 x, s32 z);
-extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
-extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
-extern s16 rcos(s32);
-extern s16 rsin(s32);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void VectorNormalSS(s16 *, s16 *);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void Zako_SetAnimSet_80052154(Zako *, s32);
-extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern s32 Zako_FleePlayer_80055C9C(Zako *z, s16 speed);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern void Zako_PlaceRandomAroundHome_80056D00(Zako *z, s16 radius);
-extern s32 Vec_Length_80046638(s32, s32, s32, s32);
-extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
-
 void ZakoAI_Type16_UpdateShots_8013DAFC(void);
 
 // ---- Zako type 0x54 -------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_8013F7F4_type4AChargeSe[];
+extern s32 D_8013F8B0_type16ShotCount;
+extern Thing *D_8013F8B4_type16Shots;
+extern ShotModel D_8013F8B8_type16ShotModel;
+extern u8 D_8013F7E8_type2FFlameEffect[];
+extern RingEffect D_8013F6A0_type2FRingEffect;
 
 void ZakoAI_Type54_CheckHit_8013D000(Zako *z) {
     if ((z->contact >> 28) == 0xB) {

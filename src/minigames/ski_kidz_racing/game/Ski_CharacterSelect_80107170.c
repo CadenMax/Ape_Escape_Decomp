@@ -1,10 +1,14 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_Fatal_8011F598
 #define DECLARES_Ski_PlayMenuBGM_8010A094
 #define DECLARES_Ski_ResetModelPrims_80117240
+#define DECLARES_SetDrawEnv
+#define DECLARES_D_8014039E_geomScreen
 #include "ctx.h"
 #include "libgpu.h"
 #include "ski.h"
+#include "libc.h"
+#include "libgte.h"
 
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Ski_Fatal_8011F598(void);
@@ -15,7 +19,20 @@ void Ski_PlayMenuBGM_8010A094(s16);
 // Declared as unprototyped (no argument conversions) (the definition takes s16): the shipped code in this file needs
 // it.
 void Ski_ResetModelPrims_80117240();
-extern int abs(int);
+
+// Declared as taking dr_env as void * (Sony's declaration in libgpu.h: void SetDrawEnv(DR_ENV *dr_env, DRAWENV *env)):
+// the shipped code in this file needs it.
+extern void SetDrawEnv(void *, DRAWENV *);
+
+// Declared as `s16 D_8014039E_geomScreen[1]` (ski.h declares `s16 D_8014039E_geomScreen`): the shipped code in this
+// file needs it.
+extern s16 D_8014039E_geomScreen[1];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_801384D8_charSelectOrder[];
+extern SVECTOR D_801384E4_charSelectPoseKeys[2][11];
+extern u8 D_801402AC_player1Str[];
+extern u8 D_801402B4_player2Str[];
 
 typedef struct {
     u8 len[4];
@@ -32,55 +49,6 @@ typedef struct {
 typedef struct {
     u8 dat[0x40];
 } DrEnv;
-
-extern s32 D_801403FC_terrainPrimBufs;
-extern s32 *D_8014037C_charSelectPack;
-extern s32 D_80140394_padHeld;
-extern u32 *D_801403A4_curOt;
-extern s16 D_801403D0_bufIdx;
-extern s16 D_8014039E_geomScreen[1];
-extern s16 D_80140408_rightStickY;
-extern s16 D_8014040A_rightStickYP2;
-extern s16 D_8014040E_propTextCount;
-extern s16 D_801403D8_textGlyphCount;
-extern s32 D_80140450_pad1Pressed;
-extern s32 D_80140454_pad2Pressed;
-extern s16 D_801384D8_charSelectOrder[];
-extern SVECTOR D_801384E4_charSelectPoseKeys[2][11];
-extern u16 D_801384B4_menuScrollCurve[];
-extern MATRIX D_80142C08_viewMatrix;
-extern MATRIX D_80144E40_modelViewTrans;
-extern u32 D_80144E98_modelOts[][2][0x40];
-extern DRAWENV D_80179C80_drawEnvs[];
-extern DR_MODE D_8015F228_textDrawModes[];
-extern u8 D_801402AC_player1Str[];
-extern u8 D_801402B4_player2Str[];
-
-extern void DrawSync(s32);
-extern void Ski_Free_8011F244(void *ptr);
-extern void SetSprt(SPRT *);
-extern void SetSemiTrans(void *, s32);
-extern void SetShadeTex(SPRT *, s32);
-extern void SetTile(TILE *);
-extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
-extern s32 GetTPage(s32, s32, s32, s32);
-extern void Ski_InitModels_8010F10C(void);
-extern void Ski_InitMenuBackground_80104C60(s16 theme);
-extern void SetDispMask(s32);
-extern void Ski_ResetOTs_80123760(void);
-extern void Ski_UpdatePads_8011F930(void);
-extern void Ski_StartFrame_8011FADC(s16 stick);
-extern void Ski_DrawMenuBackground_80105118(void);
-extern void AddPrim(u32 *, void *);
-extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
-extern void SetDrawEnv(void *, DRAWENV *);
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void SetGeomScreen(s32);
-extern void SetGeomOffset(s32, s32);
-extern void ClearOTag(u32 *, s32);
-extern void AddPrims(u32 *, void *, void *);
-extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 
 static inline void setspr(SPRT *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
     SetSprt(s);

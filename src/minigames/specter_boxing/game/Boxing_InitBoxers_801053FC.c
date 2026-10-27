@@ -1,25 +1,21 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80159FA0_boxerModelCopies
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+
+// Declared as `u8 D_80159FA0_boxerModelCopies[][0x7400]` (boxing.h declares `u8 D_80159FA0_boxerModelCopies[]`): the
+// shipped code in this file needs it.
+extern u8 D_80159FA0_boxerModelCopies[][0x7400];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_801613A0_boxer2ModelCopy[];
 
 // A boxer model file (a BXSARU.BIN entry): byte offsets of the model and of its skeleton data.
 typedef struct BoxerModelFile {
     s32 modelOfs;
     s32 skeletonOfs;
 } BoxerModelFile;
-
-extern Boxer D_80146380_boxers[];
-// The four 0x7400-byte model buffers lie back to back: the boxers' models, then their copies
-// (D_801613A0_boxer2ModelCopy is the fourth).
-extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
-extern u8 D_80159FA0_boxerModelCopies[][0x7400];
-extern u8 D_801613A0_boxer2ModelCopy[];
-extern u8 *D_80135D84_anims;
-extern s16 D_80135D2E_downCount;
-extern s16 D_80135D2C_downTimer;
-extern u16 D_80135D08_gameFlags;
-extern u16 D_80135D0C_menuPadPort;
-extern void Boxing_InitCpuParams_8011311C(Boxer *, s32);
 
 void Boxing_InitBoxers_801053FC(void) {
     Boxer *p = D_80146380_boxers;

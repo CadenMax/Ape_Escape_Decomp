@@ -13,6 +13,7 @@
 #define DECLARES_Zako_AddHitSphereAttack800_8005838C
 #define DECLARES_Zako_AddHitSphere_8005815C
 #define DECLARES_Zako_SpawnDeflectSparks_8005746C
+#define DECLARES_RotMatrixYXZ
 #include "ctx.h"
 #include "camera.h"
 #include "player.h"
@@ -26,6 +27,7 @@
 #include "matrix.h"
 #include "sound.h"
 #include "gadget.h"
+#include "libgte.h"
 
 // Declared as taking unused, handle, num and den as s32 (the definition takes them as s16): the shipped code in this
 // file needs it.
@@ -38,6 +40,10 @@ void Sound_SetSEPosVolume_80087C0C(s32 unused, void *handle, s32 range, RoomObj 
 // Declared as returning s32 and taking radius and collFlags as s32 (the definition returns void and takes them as
 // s16): the shipped code in this file needs it.
 s32 Zako_AddHitSphereAttack800_8005838C(s32 obj, Vec3s *point, s32 radius, s32 collFlags);
+
+// Declared as returning void and taking r as s16 * and m as s32 (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixYXZ(s16 *, s32);
 
 #define SP ((ScratchPad *)0x1F800000)
 
@@ -202,51 +208,26 @@ typedef struct Actor801417DC {
     s16 loopSEB0;                       // Sound_PlayLooped handle of the SE 0xB0 loop, -1 = none
 } Actor801417DC;
 
-extern Unk70 D_80141E40_type3FParts[];
-extern u8 D_800E7DC0_projVerts[];
-extern Type3FUpdateShotsShot D_80141DF0_type3FShots[];
-extern u8 D_800E78B0_zakoTime;
-extern u16 D_800AE9D0_rand1;
-extern ShotModel D_80141F90_type3FShellModel[];
-extern u8 D_80141AA4_chargeStartRing[];
-extern int D_80141A50_chargeTrailCone;
-extern Deb D_80142008_type3FDebris[6];
-extern u16 D_800AE9D2_rand2;
-
-extern RingEffect D_80141B10_landRings[];
-extern Bytes8 T_801419E0;
-extern void D_80141BB8_jetRing;
-
-extern ChunkParams D_80141AF8_explodeChunks[];
-extern s32 D_80142000_hitSphereCooldown;
-extern s16 D_800EC2F8_playerFloorObj;
-extern GameHi D_800F4410_gameHi;
-extern void *D_80142320_platformLoopSE;
-
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 rcos(s32 angle);
-extern s32 rsin(s32 angle);
-extern s32 Vec_Length_80046638(s32, s32, s32);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
-extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern void RotMatrixYXZ(s16 *, s32);
-extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
-extern void Effect_Explosion_8006B450(s16, s16, s16);
-extern s32 Collision_GetType_80072214(s32 id);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
-extern s32 Sound_PlayLooped_800879B8(s32, s32);
-
 s32 Mechanism_DelayedMoverUpdate_80141090(Mechanism *e);
 s32 Mechanism_MoverPathStep_80141134(RoomObj *obj);
 s32 Mechanism_StartLinked_8014173C(s16 idx, s16 state);
 
 // ---- Specter Factory ------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern Unk70 D_80141E40_type3FParts[];
+extern Type3FUpdateShotsShot D_80141DF0_type3FShots[];
+extern u8 D_800E78B0_zakoTime;
+extern ShotModel D_80141F90_type3FShellModel[];
+extern u8 D_80141AA4_chargeStartRing[];
+extern int D_80141A50_chargeTrailCone;
+extern Deb D_80142008_type3FDebris[6];
+extern RingEffect D_80141B10_landRings[];
+extern Bytes8 T_801419E0;
+extern void D_80141BB8_jetRing;
+extern ChunkParams D_80141AF8_explodeChunks[];
+extern s32 D_80142000_hitSphereCooldown;
+extern void *D_80142320_platformLoopSE;
 
 // Stage camera motion hook at 0x8013D000 (D_800AF220_camMotionHooks entries 1/4/5/6/10/12): a follow-camera step: at eased toward Spike - 0x100 in y; eye eased toward x = 7/8 of Camera_GetAimPoint point 2 + 1/8 of Spike's x, y = that point's y - camZoneBox.half.vy, z = Spike's z - 1/3 of the unit eye-to-Spike z.
 void SpecterFactory_CameraHook_8013D000(CameraActor *cam) {

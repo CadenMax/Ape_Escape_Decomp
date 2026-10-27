@@ -1,10 +1,9 @@
 #include "ctx.h"
 #include "mini3_libcd.h"
+#include "libc.h"
+#include "libapi.h"
 
-extern s32 CdReset_8010DE6C(s32);
-extern s32 CdReadMode_80110F6C(s32 mode);
-extern void printf(char *);
-extern void DeliverEvent(u32, s32);
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern char D_80100818_cdInitFailedStr[];
 
 static void LibCd_def_cbsync_8010DDA4(u8 intr, u8 *result);

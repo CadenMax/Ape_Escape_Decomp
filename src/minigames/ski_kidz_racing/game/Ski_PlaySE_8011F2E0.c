@@ -7,9 +7,6 @@
 // takes u8, u8, u8, s16, s16 and s16): the shipped code in this file needs it.
 s32 Snd_PlaySEEx_8013497C(s32 bank, s32 prog, s32 key, s32 volL, s32 volR, s32 pitch);
 
-extern s16 D_8013986C_seTable[];
-extern s16 D_80140370_seBank;
-
 s16 Ski_PlaySE_8011F2E0(s16 idx) {
     s16 v;
 

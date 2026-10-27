@@ -2,8 +2,6 @@
 #include "libgpu.h"
 #include "mini3_libgpu.h"
 
-extern u16 GetTPage(s32, s32, s32, s32);
-
 u16 LoadTPage_80108250(u32 *pix, s32 tp, s32 abr, s32 x, s32 y, s32 w, s32 h) {
     RECT rect;
 

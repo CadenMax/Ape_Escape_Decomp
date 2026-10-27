@@ -6,6 +6,10 @@
 // it is one file as far as the layout shows. The file name is ours: no string in the overlay names a source file.
 // One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_SetDrawTPage
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -15,32 +19,29 @@
 #include "sound.h"
 #include "cd.h"
 #include "hud.h"
+#include "libetc.h"
 
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawTPage(DR_TPAGE *p, int dfe, int dtd, int
+// tpage)): the shipped code in this file needs it.
+extern void SetDrawTPage(u8 *, s32, s32, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80136CF8_noticeLoadList[];
 extern s16 D_80136CF0_page;
 extern s16 D_80136CF4_fadeLevel;
 extern RECT D_80136CE0_clearRect;
 extern s16 D_80136CF2_fadeState;
-extern u8 *D_800EC414_gamePrim;
 extern char D_80136D18_noticeWords[][0x20];
 extern u8 D_80136D08_pictureLoadList[];
 extern u8 D_80136E98_glyphWidths[];
-
-extern void func_80136CC4(void);
-extern s32 func_80137470(void);
-extern void ResetGraph(s32);
-extern void func_8014019C(void);
-extern s32 func_80139F20(void);
-extern void func_80139A54(s32);
-extern void func_80139A80(void);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern void ClearImage(void *, s32, s32, s32);
-extern void Text_SetPos_8008DE90(s16, s16);
-extern void SetDrawTPage(u8 *, s32, s32, s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

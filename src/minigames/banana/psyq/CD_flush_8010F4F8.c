@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "mini3_libcd.h"
 
-extern volatile u8 *D_801179B8_cdReg0;
-extern volatile u8 *D_801179C0_cdReg2;
-extern volatile u8 *D_801179C4_cdReg3;
-extern volatile u32 *D_801179C8_comDelay;
-extern volatile u8 D_801179D0_cdIntrStatus[];
-
 void CD_flush_8010F4F8(void) {
     volatile u8 *p;
     *D_801179B8_cdReg0 = 1;

@@ -1,33 +1,52 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_strcmp
+#define DECLARES_strcpy
+#define DECLARES_CdRead
+#define DECLARES_bcopy
+#define DECLARES_D_8010004C_cdPrefix
+#define DECLARES_D_80168FD0_pathBuf
+#define DECLARES_D_8016A250_packToc
 #include "ctx.h"
 #include "libcd.h"
 #include "minigame_heap.h"
 #include "boxing.h"
+#include "libc.h"
+
+// Declared as taking 2 arguments (Sony's declaration in libc.h: int strcmp()): the shipped code in this file needs it.
+extern s32 strcmp(char *, char *);
+
+// Declared as returning void and taking 2 arguments (Sony's declaration in libc.h: char *strcpy()): the shipped code in
+// this file needs it.
+extern void strcpy(char *, char *);
+
+// Declared as taking buf as u8 * (Sony's declaration in libcd.h: int CdRead(int sectors, u32 *buf, int mode)): the
+// shipped code in this file needs it.
+extern s32 CdRead(s32, u8 *, s32);
+
+// Declared as returning void and taking argument 2 as void * (Sony's declaration in libc.h: void *bcopy(u8 *, u8 *,
+// int)): the shipped code in this file needs it.
+extern void bcopy(u8 *, void *, s32);
+
+// Declared as `CdPath D_8010004C_cdPrefix[]` (boxing.h declares `struct CdPath D_8010004C_cdPrefix`): the shipped code
+// in this file needs it.
+extern CdPath D_8010004C_cdPrefix[];
+
+// Declared as `CdPath D_80168FD0_pathBuf[]` (boxing.h declares `struct CdPath D_80168FD0_pathBuf`): the shipped code in
+// this file needs it.
+extern CdPath D_80168FD0_pathBuf[];
+
+// Declared as `s32 D_8016A250_packToc[]` (boxing.h declares `s32 D_8016A250_packToc`): the shipped code in this file
+// needs it.
+extern s32 D_8016A250_packToc[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern char D_80169010_packName[];
+extern CdlFILE D_8016A238_packFile;
 
 typedef struct Arc {
     CdlFILE file;
     s32 table[0x54];
 } Arc;
-
-extern Block *D_80135E0C_heapHead;
-extern u8 *D_80135E10_heapEnd;
-extern s32 D_80135E04_lastFileSize;
-extern CdPath D_8010004C_cdPrefix[];
-extern CdPath D_80168FD0_pathBuf[];
-extern char D_80169010_packName[];
-extern CdlFILE D_8016A238_packFile;
-extern s32 D_8016A250_packToc[];
-extern char D_80100040_errFmt[];
-extern s32 strcmp(char *, char *);
-extern void strcpy(char *, char *);
-extern void strcat(char *, char *);
-extern s32 CdSearchFile(CdlFILE *, char *);
-extern s32 CdControl(s32, u8 *, u8 *);
-extern s32 CdRead(s32, u8 *, s32);
-extern s32 CdReadSync(s32, u8 *);
-extern void bcopy(u8 *, void *, s32);
-extern s32 CdPosToInt(CdlLOC *);
-extern void CdIntToPos(s32, CdlLOC *);
-extern void printf(char *, char *);
 
 static inline char *make_path(char *name) {
     D_80168FD0_pathBuf[0] = D_8010004C_cdPrefix[0];

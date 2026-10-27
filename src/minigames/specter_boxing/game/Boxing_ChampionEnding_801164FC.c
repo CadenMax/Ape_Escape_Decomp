@@ -1,7 +1,14 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetDrawMode
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
 #include "padbuttons.h"
+#include "libetc.h"
+
+// Declared as taking p as void * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int dfe,
+// int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
+extern void SetDrawMode(void *, s32, s32, s32, s32);
 
 typedef struct Mode {
     u32 w[3];
@@ -20,48 +27,11 @@ typedef struct Txt {
     u8 pad4[0x14];
 } Txt;
 
-extern Tex D_80135EA0_textures[];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Spr D_8012EFDC_championSprites[];
-extern u32 D_801473D0_hudOts[][0x10];
-extern u32 D_801477A0_ots[][2][0x400];
-extern u32 *D_80135D50_hudOt;
-extern u32 *D_80135D90_curOt;
-extern u32 *D_80135D94_curOt2;
-extern s16 D_80135D98_bufIdx;
-extern u16 D_80135D1A_sceneTimer;
-extern u16 D_80135D00_frameCount;
-extern s32 D_80135D20_padHeld;
-extern s16 D_80135E4A_notPaused;
-extern u16 D_80135D08_gameFlags;
-extern u32 D_80135D8C_padPressed;
-extern Boxer D_80146380_boxers[];
 extern u8 D_8012F02C_championEndingScript[];
 extern Txt D_8012F0D8_championText;
 extern Txt D_8012F0F0_championRecordText;
-
-extern void Boxing_InitCrowdNoise_80110490(void);
-extern void Boxing_InitConfetti_801042F8(void);
-extern void SetDrawMode(void *, s32, s32, s32, s32);
-extern void ClearOTag(void *, s32);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void SetDispMask(s32);
-extern void Boxing_StartCameraOrbit_80110364(s16 pitch);
-extern s32 Boxing_NameplateWidth_80104D10(s16 n);
-extern void AddPrim(void *, void *);
-extern void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line);
-extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
-extern void Boxing_StepAnimScript_8010A02C(Boxer *);
-extern void Boxing_UpdateParticles_80110394(void);
-extern void Boxing_UpdateVibration_80113188(void);
-extern void Boxing_UpdateCrowdNoise_8010D8FC(void);
-extern void Boxing_CameraOrbit_8010BC14(void);
-extern void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode);
-extern void Boxing_DrawHud_80103A20(s16 advance);
-extern void AddPrims(u32 *, u32 *, u32 *);
-extern void Boxing_SetCrowdFade_8011057C(s16 rate);
-extern void Boxing_StopCrowdNoise_801104EC(void);
-extern void Boxing_StopAllSE_8011216C(void);
 
 void Boxing_ChampionEnding_801164FC(s16 digit) {
     Mode buf[4];

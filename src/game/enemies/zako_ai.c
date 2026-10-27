@@ -15,6 +15,8 @@
 // between its copies of these functions either, and nothing marks a boundary at any of them.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Zako_MoveToPoint_80055738
+#define DECLARES_VectorNormalSS
+#define DECLARES_memset
 #include "ctx.h"
 #include "zako.h"
 #include "player.h"
@@ -22,23 +24,25 @@
 #include "collision.h"
 #include "roomobj.h"
 #include "gadget.h"
+#include "libgte.h"
+#include "matrix.h"
 
 // Declared as taking x, y and zPos as s32 (the definition takes them as s16): the shipped code in this file needs it.
 s32 Zako_MoveToPoint_80055738(Zako *z, s32 x, s32 y, s32 zPos, s32 speed);
 
+// Declared as returning void and taking v0 as s16 * and v1 as s16 * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(s16 *, s16 *);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s8 D_800E78AD_zakoValue3[];
-extern ZakoCtl D_800E7890_zakoCtl;
 extern s8 D_800E78B1_zakoHoming;
 extern s8 D_800E78AB_zakoSearchLen;
-extern s8 D_800E78AC_zakoValue2;
-extern u16 D_800AE9D0_rand1;
-extern s16 D_800E78A0_zakoCount;
 
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void VectorNormalSS(s16 *, s16 *);
-extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
 extern void func_8013D2BC(void);
 extern void func_8013D630(void);
 extern void func_801424D4(void);
@@ -101,18 +105,6 @@ extern void func_8013EF7C(void);
 extern void func_8013EA18(void);
 extern void func_8013D51C(void);
 extern void func_8013ECD4(void);
-extern void Zako_MoveTowardPlayer_800555F8(Zako *z, s32 speed);
-extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
-extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
-extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
-extern s32 Zako_FallToGround_800564AC(Zako *z);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern s32 Player_IsWithinBoxXYZ_80056ECC(Zako *z, s32 range);
-extern void Zako_ClampAnimFrame_800570F4(Zako *z, s32 n);
-extern void Zako_LeapAtPlayer_800571E4(Zako *z);
 extern void func_8013F71C(void);
 extern void func_801402E8(void);
 extern void func_8013F740(void);
@@ -128,8 +120,6 @@ extern void func_801412FC(void);
 extern void D_8013D6B8_room51BreakBurst(s32, s32, s32);
 extern void D_8013D6B8_room52DefeatBurst(s32, s32, s32);
 extern void D_80141418_type3ABreakBurst(s32, s32, s32);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void memset(void *, s32, s32);
 
 // ---- Types 0x03, 0x0E, 0x49 ----------------------------------------------
 

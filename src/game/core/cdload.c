@@ -6,6 +6,18 @@
 // Card_Shutdown) and Sony's LIBGPU object follows it; its rodata (D_800A41B0_hedFileName ..), data
 // (D_800A7200_loadTables ..) and bss (D_800B7710_exeHeader ..) start on 16-byte boundaries
 // (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_Exec
+#define DECLARES_CdSearchFile
+#define DECLARES_CdPosToInt
+#define DECLARES_CdIntToPos
+#define DECLARES_CdControl
+#define DECLARES_CdControlB
+#define DECLARES_CdRead
+#define DECLARES_CdReadyCallback
+#define DECLARES_CdGetSector
 #include "ctx.h"
 #include "game.h"
 #include "cd.h"
@@ -20,6 +32,52 @@
 #include "mem.h"
 #include "roommodel.h"
 #include "hud.h"
+#include "libetc.h"
+#include "libapi.h"
+#include "libc.h"
+#include "matrix.h"
+#include "sound.h"
+#include "pad.h"
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as returning s32 and taking fp as void * and name as void * (Sony's declaration in libcd.h: CdlFILE
+// *CdSearchFile(CdlFILE *fp, char *name)): the shipped code in this file needs it.
+extern s32 CdSearchFile(void *, void *);
+
+// Declared as taking p as void * (Sony's declaration in libcd.h: int CdPosToInt(CdlLOC *p)): the shipped code in this
+// file needs it.
+extern s32 CdPosToInt(void *);
+
+// Declared as returning void * and taking p as void * (Sony's declaration in libcd.h: CdlLOC *CdIntToPos(int i, CdlLOC
+// *p)): the shipped code in this file needs it.
+extern void *CdIntToPos(s32, void *);
+
+// Declared as taking com as s32, param as void * and result as void * (Sony's declaration in libcd.h: int CdControl(u8
+// com, u8 *param, u8 *result)): the shipped code in this file needs it.
+extern s32 CdControl(s32, void *, void *);
+
+// Declared as taking com as s32, param as void * and result as void * (Sony's declaration in libcd.h: int CdControlB(u8
+// com, u8 *param, u8 *result)): the shipped code in this file needs it.
+extern s32 CdControlB(s32, void *, void *);
+
+// Declared as taking buf as void * (Sony's declaration in libcd.h: int CdRead(int sectors, u32 *buf, int mode)): the
+// shipped code in this file needs it.
+extern s32 CdRead(s32, void *, s32);
+
+// Declared as returning void and taking func as void * (Sony's declaration in libcd.h: CdlCB CdReadyCallback(CdlCB
+// func)): the shipped code in this file needs it.
+extern void CdReadyCallback(void *);
+
+// Declared as returning void and taking madr as s32 (Sony's declaration in libcd.h: int CdGetSector(void *madr, int
+// size)): the shipped code in this file needs it.
+extern void CdGetSector(s32, s32);
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
 
@@ -83,15 +141,22 @@ typedef struct {
     u32 sectors : 12;                   // length in sectors
 } HedEntry;
 
-extern Monkey D_800E55C0_monkeys[];
-extern Zako D_800E6A20_zako[];
-extern Gadgets D_800F51E0_gadgets;
-extern void *D_800A8B30_demoInput;
+s32 Load_HandleFile_80011970(s32 kind, s32 dest);
+s32 Cd_LoadExe_80011C1C(s8 file, ExecInfo *exec);
+void Cd_ReadyCallback_800128C8(s32 status);
+s32 Cd_Issue_80012A0C(CdCommand *c);
+
+// Declared as returning void and taking argument 1 as ExecInfo *, argument 2 as s32 and argument 3 as s32 (Sony's
+// declaration in libapi.h: s32 Exec(struct EXEC *, s32, char **)): the shipped code in this file needs it.
+extern void Exec(ExecInfo *, s32, s32);
+
+// ---- Room setup ----------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern RoomDef D_800A8290_rooms[];
 extern u8 D_800A7CD8_room46Files[];
 extern u8 D_800A7D00_room46FilesAlt[];
 extern void *D_800A84C0_room46FilesPtr;
-extern CdManager D_800E3950_cd;
 extern LoadEntry D_800A7200_loadTables[];
 extern u8 D_800A85FC_firstFileRooms[];
 extern s16 D_800A8608_nowLoadingTables[];
@@ -101,7 +166,6 @@ extern ExeHeader D_800B7710_exeHeader;
 extern XaTrack D_800A8610_xaTracks[];
 extern HedEntry D_800B7F10_fileTable[];
 extern u8 D_800A41B0_hedFileName[];
-extern u8 D_800E3994_cdResult[];
 extern char D_800A41C0_strGetLocPError[];
 extern char D_800A41D8_strXaManageResult[];
 extern char D_800A41F0_strXaManageNoIntr[];
@@ -112,51 +176,6 @@ extern u8 D_800A425C_strCdManageReadRetry[];
 extern u8 D_800A4274_strCdManageDiskError[];
 extern u8 D_800A4290_strCdReadRetryEr[];
 extern u8 D_800A42B0_strCdGetSectorError[];
-
-s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
-s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst);
-s32 Load_StartsAtFirstFile_800115F4(s16 from, s16 to);
-s32 Load_HandleFile_80011970(s32 kind, s32 dest);
-s32 Cd_LoadExe_80011C1C(s8 file, ExecInfo *exec);
-s32 Cd_PlayXA_80011F6C(s32 track);
-s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
-void Cd_ReadyCallback_800128C8(s32 status);
-void Cd_Flush_80012964(s32 mode);
-s32 Cd_Issue_80012A0C(CdCommand *c);
-CdlFILE *Cd_FilePos_80012C0C(CdlFILE *pos, s32 file);
-extern u32 Vec_Length_80046638(s32, s32, s32);
-extern void Text_SetPos_8008DE90(s16 x, s16 y);
-extern s32 Sound_LoadBank_80086D84(s32 bank);
-extern CardSlot *Save_GetBlock_8009636C(void);
-extern s32 Sound_SaveVolume_800865B4(void);
-extern s32 Sound_RestoreVolume_800865D4(void);
-extern void Game_ShutdownSystem_8005CEE0(void);
-extern void Game_InitSystem_8005CD70(void);
-extern s32 Sound_SetCDVolume_80086320(s32);
-extern void ClearImage(RECT *, s32, s32, s32);
-extern void DrawSync(s32);
-extern void ResetGraph(s32);
-extern s32 VSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern void EnterCriticalSection(void);
-extern void Exec(ExecInfo *, s32, s32);
-extern void SetGraphDebug(s32);
-extern s32 CdSearchFile(void *, void *);
-extern s32 CdPosToInt(void *);
-extern void *CdIntToPos(s32, void *);
-extern s32 CdControl(s32, void *, void *);
-extern s32 CdControlB(s32, void *, void *);
-extern s32 CdRead(s32, void *, s32);
-extern void CdReadSync(s32, void *);
-extern s32 CdSync(s32, s32);
-extern s32 CdLastCom(void);
-extern void CdReadyCallback(void *);
-extern void CdGetSector(s32, s32);
-extern void printf();
-
-// ---- Room setup ----------------------------------------------------------
 
 // Takes the 0x7800 bytes just below &D_800DF858_bumpPtr (Mem_GetBufBelowBumpPtrVar_8008C0E0, which does not move the bump pointer) as the room buffer and stores it in D_800A8B30_demoInput and D_800A8290_rooms[room].files[3].dest, then zeroes the 8 monkeys, the player, 16 zako slots, CameraCtl, D_800E6980_camZoneBox and the gadgets. Callers: Title_Main, DebugMinigameMenu_Main.
 s32 Game_ResetActors_80010B50(s32 room) {

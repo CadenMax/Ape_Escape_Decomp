@@ -1,5 +1,10 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80118E58_gpuQueue
 #include "ctx.h"
 #include "mini3_libgpu.h"
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_80116578_i_mask_save;
 
 typedef struct {
     s32 (*exec)(u32 *, u32);
@@ -8,17 +13,10 @@ typedef struct {
     u32 param[21];
 } Que;
 
-extern volatile s32 D_80116570_queueIn;
-extern volatile s32 D_80116574_queueOut;
-extern s32 D_80116578_i_mask_save;
-extern volatile u32 *D_8011655C_gpuDmaChcr;
-extern volatile u32 *D_80116550_gpuStatus;
+// Declared as `volatile Que D_80118E58_gpuQueue[]` (mini3_libgpu.h declares `u8 D_80118E58_gpuQueue[]`): the shipped
+// code in this file needs it.
 extern volatile Que D_80118E58_gpuQueue[];
-extern void LibGpu_set_alarm_8010AE7C(void);
-extern s32 LibGpu_get_alarm_8010AEB0(void);
 extern void func_8010A990(void);
-extern s32 SetIntrMask(s32);
-extern void DMACallback(s32, void (*)(void));
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2114: runs a GPU command now or queues it in the 64-entry command queue.
 s32 LibGpu_addque2_8010A6E0(s32 (*exec)(u32 *, u32), u32 *param, s32 n, u32 mode) {

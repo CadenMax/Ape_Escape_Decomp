@@ -6,8 +6,9 @@
 // Boss_Update, 1 before 0x8005BDE0), its rodata starts on a padded 16-byte boundary (12 bytes after boss.c's
 // last jump table, then jtbl_800A5490) and its data (D_800AF948_mechanismTables ..) and bss
 // (D_800B90F0_mechanismSaves) are its own (build/tu-map/main.tsv).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Player_WarpToEntrance_80032D58
+#define DECLARES_D_800EC2C4_playerPosX
 #include "ctx.h"
 #include "game.h"
 #include "roomobj.h"
@@ -16,10 +17,15 @@
 #include "camera.h"
 #include "card.h"
 #include "sound.h"
+#include "zako.h"
 
 // Declared as taking dirSign, room and entrance as s32 (the definition takes them as s16): the shipped code in this
 // file needs it.
 s32 Player_WarpToEntrance_80032D58(s32 dirSign, s32 room, s32 entrance);
+
+// Declared as `VECTOR D_800EC2C4_playerPosX` (player.h declares `s32 D_800EC2C4_playerPosX`): the shipped code in this
+// file needs it.
+extern VECTOR D_800EC2C4_playerPosX;
 
 // A saved mechanism: D_800B90F0_mechanismSaves[64], 0x1E bytes each.
 typedef struct MechanismSave {
@@ -36,24 +42,15 @@ typedef struct MechanismHandler {
     MechanismGroup *grp;                // the group, set at room start (0 = run once with no entry)
 } MechanismHandler;
 
-extern MechanismSave D_800B90F0_mechanismSaves[64];
-extern s16 D_800AFB00_slideZFlag;
-extern s16 D_800AFB02_barrierFlag;
-extern s16 D_800AFB04_poweredRideFlag;
-extern GameHi D_800F4410_gameHi;
-extern MechanismHandler *D_800AF948_mechanismTables[];
-extern VECTOR D_800EC2C4_playerPosX;
-
-extern s32 Save_GetFlag_8009640C(s16);
-extern s32 Save_SetFlag_800963D4(s32 flag);
-extern u32 Save_SetProgressByte_80096440(u32 idx, u32 value);
 extern void func_8013D358(s32, s32, s32);
-extern void Zako_TriggerGenerator_80052D0C(s8 trigger);
 extern void func_8013FE04(void);
 extern void func_8013D000(void);
-extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
 
 s32 Mechanism_SaveState_8005B150(s32 id, Mechanism *src);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern MechanismSave D_800B90F0_mechanismSaves[64];
+extern MechanismHandler *D_800AF948_mechanismTables[];
 
 s32 Mechanisms_ClearSavedStates_8005ADB0(void) {
     s32 i;

@@ -1,18 +1,15 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80118C34_padPorts
 #include "ctx.h"
 #include "mini3_libpad.h"
-// SIO0 baud register (0x1F80104E)
-extern s32 D_80118C50_padChanStart;
-extern s32 D_80118C54_padChanStop;
-extern s32 D_80118C68_padVsyncFlag;
-extern s32 D_80118C38_padIntExec;
+
+// Declared as `s32 D_80118C34_padPorts` (mini3_libpad.h declares `PadPort *D_80118C34_padPorts`): the shipped code in
+// this file needs it.
 extern s32 D_80118C34_padPorts;
-extern s32 D_80118C40_padSioChan;
-extern s32 D_80118C44_padSioState;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_80118C48_padTotalCurr;
-extern SioRegs *D_80118C64_sioRegs;
-extern s32 D_8011CAF0_padRestPeriod[];
-extern void (*D_80118C00_padFuncNextPort)(s32);
-extern void LibPad_execIntState_80112894(s32);
+
 // Psy-Q LIBPAD padmain.obj internal, a close variant of main's LIBPAD_PADMAIN_1AC (0.94 op match; 91 vs 100 instructions): the libpad VSync-time port service.
 s32 LibPad_intPad_801123F0(void) {
     s32 *q;

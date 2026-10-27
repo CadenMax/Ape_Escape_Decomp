@@ -2,20 +2,18 @@
 #define DECLARES_CdMode_8010DE40
 #include "ctx.h"
 #include "mini3_libcd.h"
+#include "libetc.h"
+#include "libc.h"
 
 // Declared as returning s32 (the definition returns u8): the shipped code in this file needs it.
 s32 CdMode_8010DE40(void);
 
-extern volatile CdReadState D_80117A2C_cdReadState;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern char D_80100CB0_cdShellOpenStr[];
 extern char D_80100CC8_cdRetryStr[];
+
 extern void T_801107E0();
 extern void T_80110A40();
-extern u8 CdStatus_8010DE30(void);
-extern s32 VSync(s32);
-extern s32 puts(char *);
-extern s32 CdControlF_8010E118(u8 com, u8 *param);
-extern void CdFlush_8010DED8(void);
 
 // Psy-Q LIBCD cdread.obj internal, a close variant of main's LIBCD_CDREAD_378 (0.95 op match, 124 vs 122 instructions): the read (re)start routine; prints 'CdRead: Shell open...' and 'CdRead: retry...'.
 s32 LibCd_cd_read_retry_80110B0C(s32 retry) {

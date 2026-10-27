@@ -1,15 +1,12 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80146380_boxers
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
-extern s16 D_80135E22_loadedModelP2;
-extern s16 D_80135E20_loadedModel;
-extern s16 D_80135E48_player1Boxer;
-extern s16 D_80135E4C_player2Boxer;
+// Declared as `Boxer D_80146380_boxers[2]` (boxing.h declares `Boxer D_80146380_boxers[]`): the shipped code in this
+// file needs it.
 extern Boxer D_80146380_boxers[2];
-extern void Boxing_LoadHeads_80110464(void);
-extern s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags);
-extern s16 Boxing_RunGame_80116FCC(s16 arg);
-extern s16 Boxing_PlaySE_80112038(s16 idx);
 
 void Boxing_VsMode_80117D7C(void) {
     s16 r;

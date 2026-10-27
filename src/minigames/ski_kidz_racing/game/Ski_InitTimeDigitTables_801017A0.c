@@ -1,7 +1,5 @@
 #include "ctx.h"
-
-extern s16 D_8015DA18_secondsDigits[1000];
-extern s16 D_8015E1E8_ticksDigits[1600];
+#include "ski.h"
 
 void Ski_InitTimeDigitTables_801017A0(void) {
     s16 i;

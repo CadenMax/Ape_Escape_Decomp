@@ -11,6 +11,9 @@
 #define DECLARES_Mechanism_GetState_8005BB7C
 #define DECLARES_Save_ProgressByte_8009648C
 #define DECLARES_Zako_StepSpeedRamp_80056DE4
+#define DECLARES_RotMatrixYXZ
+#define DECLARES_ScaleMatrix
+#define DECLARES_memset
 #include "ctx.h"
 #include "zako.h"
 #include "game.h"
@@ -27,6 +30,7 @@
 #include "sound.h"
 #include "gadget.h"
 #include "camera.h"
+#include "libgte.h"
 
 // Declared as returning int (the definition returns s16): the shipped code in this file needs it.
 int Mechanism_GetState_8005BB7C(s32 idx);
@@ -37,6 +41,18 @@ int Save_ProgressByte_8009648C(u32 idx);
 // Declared as taking maxSpeed as s32 and accel and decel as s16 (the definition takes s16, s32 and s32): the shipped
 // code in this file needs it.
 s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s32 maxSpeed, s16 accel, s16 decel);
+
+// Declared as returning void and taking r as s16 * and m as s32 (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixYXZ(s16 *, s32);
+
+// Declared as returning void and taking m as s32 and v as s32 * (Sony's declaration in libgte.h: MATRIX
+// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
+extern void ScaleMatrix(s32, s32 *);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
 
 #define RND() ((((s32)((u32)(u16)(D_800AE9D0_rand1 = (u16)(D_800AE9D0_rand1 * 5 + 1)) >> 8)) - 0x80) / 4)
 
@@ -252,70 +268,31 @@ typedef struct Unk8014483C {
     s16 loopSE;                         // handle of loop SE 0xB1
 } Unk8014483C;
 
-extern s16 D_800E78A0_zakoCount;
-extern s32 D_80144F30_effectSlotCount;
-extern InitEffectSlotsEntry *D_80144F34_effectSlots;
-extern MATRIX D_800E7980_viewMatrix;
-extern u16 D_800AE9D0_rand1;
-extern u8 D_801449D4_effectScripts[];
-extern s32 D_8014495C_pieceAngles[];
-extern Entity D_80144F38_type3CPieces[7];
-extern u8 D_800E7DC0_projVerts[];
-extern s32 D_800EC2C8_playerPosY;
-extern s32 D_80145D20_type1EPhase;
-extern s32 D_80145D24_type1EPowerTimer;
-extern s32 D_80145D28_type1EFlinch;
-extern s32 D_80145D38_type1ECharged;
-extern ZakoType57Debris D_80145280_type57Debris[20];
-extern u16 D_800AE9D2_rand2;
-extern u8 D_800E78A2_zakoGenTrigger;
-extern ZakoCtl D_800E7890_zakoCtl;
-extern u8 D_801449D8_slamChunks[];
-
-extern RingEffect D_801449F0_slamRings[];
-extern s16 D_80145D30_type1EArcPoint[3];
-extern u8 D_801449E4_appearChunks;
-extern RingEffect D_80144AEC_growInRings[];
-extern u8 D_800B1DB0_ringTemplate3[];
-extern u8 D_80145D48_boltStrikePoints[];
-extern u8 D_80145D40_emitterPoints[];
-extern s16 D_800AFB00_slideZFlag;
-extern s16 D_800EC2F8_playerFloorObj;
-extern s32 D_800EC2CC_playerPosZ;
-
-extern s32 Zako_FindSlotByType_800569E4(s16 type, s16 active);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern int rcos(int);
-extern int rsin(int);
-extern s32 (*D_80144950_effectHandlers[])(AddEffectEntry *);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void Zako_MoveTowardPlayer_800555F8(Zako *, s32);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void RotMatrixYXZ(s16 *, s32);
-extern void ScaleMatrix(s32, s32 *);
-extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
-extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
-extern void Effect_GroundImpact_8006B5D0(s16, s16, s16);
-extern void memset(void *, s32, s32);
-extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
-extern void VectorNormalSS(SVECTOR *a, SVECTOR *b);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern s32 Sound_StopAndUnload_800870A8(s32 mode);
-extern s32 Sound_StartBGM_80087534(void);
-extern void Zako_TriggerGenerator_80052D0C(s8 trigger);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern CollisionShape *Collision_AllocShape_80072280(void);
-
 void TrickCastle_UpdateEffectSlots_8013DAFC(void);
 void ZakoAI_Type57_UpdateDebris_8013F4B4(void);
 s32 TrickCastle_CountGrowApply_80143E94(RoomObj *obj, Cmd *cmd);
 
 // ---- Trick Castle ---------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_80144F30_effectSlotCount;
+extern InitEffectSlotsEntry *D_80144F34_effectSlots;
+extern u8 D_801449D4_effectScripts[];
+extern s32 D_8014495C_pieceAngles[];
+extern Entity D_80144F38_type3CPieces[7];
+extern s32 D_80145D20_type1EPhase;
+extern s32 D_80145D24_type1EPowerTimer;
+extern s32 D_80145D28_type1EFlinch;
+extern s32 D_80145D38_type1ECharged;
+extern ZakoType57Debris D_80145280_type57Debris[20];
+extern u8 D_801449D8_slamChunks[];
+extern RingEffect D_801449F0_slamRings[];
+extern s16 D_80145D30_type1EArcPoint[3];
+extern u8 D_801449E4_appearChunks;
+extern RingEffect D_80144AEC_growInRings[];
+extern u8 D_80145D48_boltStrikePoints[];
+extern u8 D_80145D40_emitterPoints[];
+extern s32 (*D_80144950_effectHandlers[])(AddEffectEntry *);
 
 // Reached only from main Cutscene_EndRoomFixup_8005BC30 (room 0x30) after a cutscene; types 0x51/0x64/0x65 all run ZakoAI_Type51_Update_80141C90.
 void TrickCastle_RemoveCutsceneActors_8013D000(s32 unused) {

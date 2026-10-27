@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-extern s16 D_80135DDC_crowdVoices[3];
-extern s16 D_80135DD0_crowdLevel;
-extern s16 D_80135DD6_crowdFadeRate;
+#include "boxing.h"
 
 void Boxing_InitCrowdNoise_80110490(void) {
     s16 i;

@@ -8,16 +8,6 @@ typedef struct {
     Sprt spr[2][8];                  // per frame buffer, one per digit slot
 } Num;
 
-extern s16 D_80135DEE_gaugeTarget;
-extern s16 D_80135DF2_gaugeHoldTimer;
-extern s16 D_80135DEC_trainingHits;
-extern s16 D_80135D54_bestTrainingHits;
-extern s16 D_80135DD2_newRecordDelay;
-extern s16 D_80135D98_bufIdx;
-extern u32 *D_80135D50_hudOt;
-extern u16 D_80135F98_digitTexUv[];
-extern void AddPrim(u32 *, void *);
-
 void Boxing_CountTrainingHit_80110650(s16 gauge) {
     if (gauge > D_80135DEE_gaugeTarget) {
         D_80135DEE_gaugeTarget = gauge;

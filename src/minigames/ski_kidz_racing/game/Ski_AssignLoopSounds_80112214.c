@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-extern u16 D_801403F8_raceFlags;
-extern s16 D_801403AC_loopSoundCount;
-extern s16 D_80179D58_gridOrder[];
-extern SkiRacer D_80141E30_racers[];
-extern SkiLoopSound D_80141D80_loopSounds[];
+#include "ski.h"
 
 void Ski_AssignLoopSounds_80112214(void) {
     s16 i;

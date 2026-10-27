@@ -8,8 +8,12 @@
 // (build/tu-map/main.tsv). The file name is ours, from Game_InGame; no string names it. One setting builds
 // the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with MASPSX
 // (Gfx_ResetScreen needs MASPSX; tools/compiler_assignments.json).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Pause_GetState_8007F634
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_D_800E7980_viewMatrix
+#define DECLARES_D_800B4E8C_boatIdleCb
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -22,9 +26,36 @@
 #include "matrix.h"
 #include "hud.h"
 #include "debug.h"
+#include "libetc.h"
+#include "camera.h"
+#include "vehicle.h"
+#include "rccar.h"
+#include "zako.h"
+#include "monkey.h"
+#include "room.h"
+#include "collision.h"
+#include "roomobj.h"
+#include "effect.h"
+#include "card.h"
 
 // Declared as returning s32 (the definition returns signed char): the shipped code in this file needs it.
 s32 Pause_GetState_8007F634(void);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as `u8 D_800E7980_viewMatrix[]` (roommodel.h declares `MATRIX D_800E7980_viewMatrix`): the shipped code in
+// this file needs it.
+extern u8 D_800E7980_viewMatrix[];
+
+// Declared as `void (*D_800B4E8C_boatIdleCb)(s32)` (vehicle.h declares `void *D_800B4E8C_boatIdleCb`): the shipped code
+// in this file needs it.
+extern void (*D_800B4E8C_boatIdleCb)(s32);
 
 // A developer-menu window as DebugMenu_AddWindow_8007D338 takes it.
 typedef struct {
@@ -47,25 +78,18 @@ typedef struct {
     u8 unk4000[0x78];
 } DrawBufOt;
 
+extern s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def);
+
+// ---- In-game loop --------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern RECT D_800A5820_resetClearRect;
-extern u8 D_800E7980_viewMatrix[];
-extern s32 D_800EC084_fogScale, D_800EC41C_gameBufIdx;
-extern u16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
-extern s32 D_800A8B38_demoPlaying;
 extern u8 D_800AFC40_strDemo[];
-extern Gadgets D_800F51E0_gadgets;
-extern void (*D_800B4E8C_boatIdleCb)(s32);
-extern void (*D_800B4E90_tankIdleCb)(s32);
-extern s32 D_800F5B50_rcCarActive;
 extern s32 D_800B9870_frameTime;
-extern u32 D_800EC2F0_playerContact;
-extern s32 D_800B00EC_debugMenuMain;
 extern s32 D_800B0254_debugMenuPause;
 extern u8 D_800AFFA8_soundMenuItems[];
 extern u8 D_800B029C_soundTestId[];
 extern void *D_800B01A8_debugMenuSoundValue;
-extern KakeruParams D_800EC0D0_kakeruParams;
 extern MenuItem D_800AFCFC_kakeruMenuItems[18];
 extern u32 D_800F46D8_monColor;
 extern MenuItem D_800AFC48_monColorItems[5];
@@ -73,64 +97,6 @@ extern void *D_800B0160_debugMenuMonColValue;
 extern MenuItem D_800AFFF0_colTestMenuItems[6];
 extern void *D_800B01CC_debugMenuColTestValue;
 extern u8 D_800F46DC_colTest[];
-
-extern s32 ClearImage(RECT *, s32, s32, s32);
-extern s32 DrawSync(s32);
-extern void Gfx_ResetFlip_8005DE10(void);
-extern s32 Game_UpdateExit_8005D8C0(void);
-extern s32 Pause_Update_80082268(void);
-extern void DebugMenu_Run_8007D590(void);
-extern void MessageWindow_Update_8008E02C(void);
-extern void Cutscene_UpdateInGame_8009B8DC(void);
-extern void DebugText_Reset_8008C470(void);
-extern s32 Transition_Update_80079B70(void);
-extern void Camera_Update_80047BF0(void);
-extern void Player_Draw_80063688(void);
-extern void Player_Update_800607E0(void);
-extern void Vehicle_UpdateRemount_8009B7A8(void);
-extern void RCCar_Update_80099588(void);
-extern void RCCar_Draw_80099BC0(void);
-extern void Projectiles_UpdateAll_80084B70(void);
-extern void Zako_Update_80050C54(void);
-extern s32 Monkeys_Update_80042E38(void);
-extern void Boss_Update_8005AD08(void);
-extern void RoomGrid_Draw_80043AAC(void);
-extern void Items_UpdateAndDraw_80084668(void);
-extern void MessageObj_DrawAll_80071A58(void);
-extern void Effects_Update_80069C4C(void);
-extern void Effects_UpdatePools_8006AA58(void);
-extern void Countdown_Draw_800984C8(void);
-extern s32 RoomObjs_Update_80088B98(void);
-extern s32 Mechanisms_UpdateRoom_8005B6AC(void);
-extern void Player_UpdateEyes_80067B50(void);
-extern s32 Collision_Update_800724DC(void);
-extern s32 Sound_UpdateLoops_80086944(void);
-extern void Hud_Draw_8005E120(void);
-extern void Vram_AnimateTextures_80069258(void);
-extern s32 VSync(s32);
-extern int EventCam_IsPlaying_8004D124(void);
-extern s32 Pause_StopSounds_8007298C(void);
-extern void Pause_Open_8007F5CC(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(u32 *);
-extern void Gfx_WaitFlip_8005DEBC(void);
-extern void Gadget_RestoreLoadout_8007CA70(void);
-extern s32 Save_SetRaceResult_800964BC(s32 room, s32 result);
-extern s32 Save_UpdateBestTime_800962B0(void);
-extern s32 Save_Commit_80095C1C(void);
-extern s32 Stage_IsTimed_80097758(void);
-extern s32 Save_StoreFlags_80095DCC(void);
-extern s32 Minigame_Run_80011A2C(s32 id);
-extern s32 Save_PackHeader_80095E24(void);
-extern s32 Training_Complete_80097900(void);
-extern s32 Training_ExitRoom_800979DC(void);
-extern s32 Stage_FirstRoom_8009772C(s32 idx);
-extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
-extern s32 Sound_LoadBank_80086D84(s32 bank);
-extern s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def);
-
-// ---- In-game loop --------------------------------------------------------
 
 s32 Gfx_ResetScreen_8005BF10(void) {
     RECT rect = D_800A5820_resetClearRect;

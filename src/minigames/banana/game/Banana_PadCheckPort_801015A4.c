@@ -7,10 +7,9 @@
 // Declared as returning s32 (the definition returns void): the shipped code in this file needs it.
 s32 PadSetActAlign_80112174(int port, int data);
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_80118CA8_padPortIds[2];
 extern u8 D_80118CB0_padActAlign[8];
-extern s32 PadGetState_80111E40(s32);
-extern s32 Banana_PadSetMainModeWait_80101768(BananaPad *obj, s32 a, s32 b, s32 c);
 
 // *(i + o->state) is o->state[i] with the index added before the base, as the bytes have it
 void Banana_PadCheckPort_801015A4(BananaPad *o, s32 i) {

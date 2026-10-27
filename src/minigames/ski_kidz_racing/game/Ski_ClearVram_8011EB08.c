@@ -1,9 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-extern void VSync(int);
-extern void SetDispMask(int);
-extern void ClearImage(RECT *, int, int, int);
+#include "libetc.h"
 
 void Ski_ClearVram_8011EB08(void) {
     RECT rect;

@@ -1,7 +1,13 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetDrawMode
 #include "ctx.h"
 #include "boxer.h"
 #include "libgpu.h"
 #include "boxing.h"
+
+// Declared as taking p as BoxerDrMode * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int
+// dfe, int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
+extern void SetDrawMode(BoxerDrMode *, s32, s32, s32, s32);
 
 typedef struct UV {
     u8 u;
@@ -20,9 +26,9 @@ typedef struct TexUV {
     UVW uv[4];
 } TexUV;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern TexUV D_80135F20_shadowTexUv;
 extern TexUV D_80135F00_lowHealthEffectTexUv;
-extern void SetDrawMode(BoxerDrMode *, s32, s32, s32, s32);
 
 // also sets flags to 0x80 and health/maxHealth to 0x4000, and zeroes hitsTaken, gloveGapLevel/Sum, knockdowns, anim, animFrame and altHeadIndex
 void Boxing_InitBoxerPrims_80104FF0(Boxer *obj, s32 unusedArg) {

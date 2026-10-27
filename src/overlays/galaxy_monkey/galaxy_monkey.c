@@ -8,8 +8,17 @@
 // builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole file: most of it
 // with GCC 2.8.1 -O2 -G0 -mhard-float and gas; GalaxyMonkey_TitleMenu_80136F70, GalaxyMonkey_UpdateShips_80139C38:
 // GCC 2.8.1 -O2 -G0 -mhard-float with maspsx.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Sound_SetStereo_80087D3C
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_ClearImage
+#define DECLARES_SetDrawMove
+#define DECLARES_RotMatrixX
+#define DECLARES_MulMatrix
+#define DECLARES_D_800F4678_cameraAt
+#define DECLARES_D_800EC3F0_cameraRot
+#define DECLARES_D_800E9D20_boneMats
 #include "ctx.h"
 #include "galaxymonkey.h"
 #include "game.h"
@@ -25,9 +34,42 @@
 #include "matrix.h"
 #include "mem.h"
 #include "camera.h"
+#include "libgte.h"
+#include "libetc.h"
+#include "libc.h"
+#include "debug.h"
+#include "hud.h"
 
 // Declared as taking stereo as u16 (the definition takes s16): the shipped code in this file needs it.
 s32 Sound_SetStereo_80087D3C(u16 stereo);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
+
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
+// y)): the shipped code in this file needs it.
+extern void SetDrawMove(u8 *, RECT *, s32, s32);
+
+// Declared as `u8 D_800F4678_cameraAt[]` (camera.h declares `s32 D_800F4678_cameraAt`): the shipped code in this file
+// needs it.
+extern u8 D_800F4678_cameraAt[];
+
+// Declared as `u8 D_800EC3F0_cameraRot[]` (camera.h declares `MATRIX D_800EC3F0_cameraRot`): the shipped code in this
+// file needs it.
+extern u8 D_800EC3F0_cameraRot[];
+
+// Declared as `MATRIX D_800E9D20_boneMats` (roommodel.h declares `MATRIX D_800E9D20_boneMats[]`): the shipped code in
+// this file needs it.
+extern MATRIX D_800E9D20_boneMats;
 
 #define TPS(tp, px, py, puv, pclut, pwh)                       \
     ((TSprt *)p)->len = 5;                                     \
@@ -285,31 +327,30 @@ typedef struct Entity {
     s16 unkB0;
 } Entity;
 
+// Declared as returning void and taking r as s32 and m as UpdateEnemy4Scratch * (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixX(s32 r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixX(s32, UpdateEnemy4Scratch *);
+
+// Declared as returning void and taking m1 as UpdateEnemy4Scratch * (Sony's declaration in libgte.h: MATRIX
+// *MulMatrix(MATRIX *m0, MATRIX *m1)): the shipped code in this file needs it.
+extern void MulMatrix(MATRIX *, UpdateEnemy4Scratch *);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern GalaxyEnemy D_8013F458_enemies[16];
 extern GalaxyPlayState D_8013F420_playState;
 extern s32 *D_8013FDA0_highScores;
 extern GalaxyPlayers D_8013FC38_players;
 extern GalaxyPlayer D_8013FC48_playersPl[];
-extern PadRecv D_800E5390_padBufs[2];
 extern u8 T_8013EAD0[];
 extern char D_8013EAD4_strPress[];
 extern char D_8013EADC_strStartButton[];
 extern u8 D_8013EAEC_str2P[];
 extern char D_8013EAF0_strPressStartButton[];
-extern u8 D_800F4670_cameraEye[];
-extern u8 D_800F4678_cameraAt[];
-extern u8 D_800EC3F0_cameraRot[];
 extern u8 D_8013EE38_strReady[];
 extern u8 D_8013EE40_strGo[];
 extern GalaxyBody D_8013FDB0_ships[2];
 extern Model D_8013FE10_shipDir[];
-extern SVECTOR D_800F4BF0_boneAngles[];
 extern s32 D_8013F020_bgScroll;
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180_aspectMatrix;
-extern u8 D_800E7DC0_projVerts[];
-extern OtBuf D_800EC490_gameDbOt[];
-extern GameHi D_800F4410_gameHi;
 extern u8 D_8013EB04_strScoreReset[];
 extern u8 D_8013EB10_strYes[];
 extern u8 D_8013EB14_strNo[];
@@ -329,9 +370,6 @@ extern u8 D_8013EBDC_strExitQ[];
 extern u8 D_8013F024_loadList[];
 extern Bytes8 D_8013EC18_clearRect;
 extern GalaxyStar *D_8013FCB8_stars;
-extern u16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
-extern u8 *D_800EC414_gamePrim;
 extern u8 D_8013F088_glyphWidths[];
 extern GalaxyText D_8013FCC0_text;
 extern GalaxyPopup D_8013FCD8_scorePopups[];
@@ -343,11 +381,9 @@ extern GalaxyTargets D_8013FC18_enemyTargets;
 extern u8 D_8013FBD8_enemyGrid[8][8];
 extern u8 D_8013EE44_strPause[];
 extern u8 D_8013EE4C_strContinue[];
-
 // [0] is D_8013FD20_playerShots, [1] is D_8013FD24_enemyShots: the pair is
 // addressed from one base here.
 extern GalaxyShot *D_8013FD20_playerShots[2];
-
 extern GalaxyShot *D_8013FD24_enemyShots;
 extern s32 D_8013F430_level;
 extern s32 D_8013FC30_kills;
@@ -365,7 +401,6 @@ extern GalaxyWaveCmd D_8013F1C0_waveScriptLoop[];
 extern GalaxyPowerUp D_8013FD30_powerUps[5];
 extern u8 D_8013EF2C_str500[];
 extern s16 D_8013F442_playMode;
-extern MATRIX D_800E9D20_boneMats;
 extern u8 D_8013FD6C_edgeWarnings[4];
 extern u32 D_8013F3BC_segmentMasks[];
 extern u8 D_8013F36C_segmentLines[][8];
@@ -398,49 +433,6 @@ extern u8 D_8013EFF4_strScore[];
 extern GalaxyGameOver D_8013FD98_gameOverState;
 extern char D_8013EFFC_strGameOver[];
 extern const char D_8013F008_strHighScores[];
-
-extern s32 PadSetAct(s32, u8 *, s32);
-extern s32 PadInfoMode(s32, s32, s32);
-extern s32 PadSetMainMode(s32, s32, s32);
-extern s32 PadInfoAct(s32, s32, s32);
-extern s32 PadSetActAlign(s32, u8 *);
-extern s32 PadGetState(s32);
-extern void DebugText_Reset_8008C470(void);
-extern void Effects_Update_80069C4C(void);
-extern void Effects_UpdatePools_8006AA58(void);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern void CompMatrix(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-extern s32 rsin(s32);
-extern void Game_VSyncCallback_8005CF54(void);
-extern void VSyncCallback(void *);
-extern void Mem_Init_8008C0FC(void);
-extern void Effects_Init_80069560(void);
-extern void Effects_ClearPools_8006AA10(void);
-extern void SetGeomScreen(s32);
-extern void ClearImage(void *, s32, s32, s32);
-extern s32 Pad_Setup_80012CA0(s32 mode);
-extern s32 Load_NowLoading_80011754(void);
-extern s32 Math_StepToward_800463C4(s32, s32, s32);
-extern void printf(u8 *);
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void SetDrawMove(u8 *, RECT *, s32, s32);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void VectorNormal(VECTOR *, VECTOR *);
-extern void ScaleMatrixL(MATRIX *, VECTOR *);
-extern void RotMatrixX(s32, UpdateEnemy4Scratch *);
-extern void MulMatrix(MATRIX *, UpdateEnemy4Scratch *);
-extern s32 rcos(s32);
-extern void RotMatrixZ(s32, void *);
-extern void ApplyMatrixSV(void *, SVECTOR *, SVECTOR *);
-extern void ScaleMatrix(MATRIX *m, VECTOR *v);
-extern void RotMatrixZYX(SVECTOR *r, MATRIX *m);
-extern void Text_SetPos_8008DE90(s16 x, s16 y);
-extern void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused);
 
 static inline void addpOptionMenu(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 

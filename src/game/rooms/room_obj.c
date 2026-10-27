@@ -22,6 +22,16 @@
 #include "sound.h"
 #include "matrix.h"
 #include "collision.h"
+#include "libgte.h"
+#include "libc.h"
+#include "camera.h"
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_800B3444_kind13Obj;
+extern s32 D_800B3448_pushBlockSeTimer;
+extern RoomObj *D_800B3400_roomObjScratch;
+extern s32 D_800B3440_roomObjIdx;
+extern void (*D_800B3404_roomObjHandlers[])(RoomObj *, s16);
 
 // The ground hit record at 0x1F8003F0 (Ground_GetHeight_80043420 fills it), as RoomObjKind00_Fall reads it.
 typedef struct GroundHitS {
@@ -41,15 +51,6 @@ typedef struct {
     u16 unk8;
 } GroundHitU;
 
-extern s32 D_800B3444_kind13Obj;
-extern s32 D_800B3448_pushBlockSeTimer;
-extern RoomObj *D_800B3400_roomObjScratch;
-extern s32 D_800B3440_roomObjIdx;
-extern RCCar D_800F5AE0_rcCar;
-extern s16 D_800EC2F8_playerFloorObj;
-extern GameHi D_800F4410_gameHi;
-
-s16 RoomObj_AreaMask_80088ACC(RoomObj *obj);
 s32 RoomObj_MoveRiders_8008AB4C(RoomObj *obj, Vec3s *delta, s16 id);
 s32 RoomObj_RotateRiders_8008AC90(RoomObj *obj, SVECTOR *center, s16 id);
 s32 RoomObj_RotateRiderPos_8008ADF4(RoomObj *obj, SVECTOR *center, SVECTOR *rel, s32 *out);
@@ -62,17 +63,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id);
 s32 RoomObj_ResetToBase_8008BE94(RoomObj *obj);
 s32 RoomObj_ProbePoint_8008BF2C(RoomObj *obj, SVECTOR *out);
 extern void func_8013FC00(s32);
-extern void (*D_800B3404_roomObjHandlers[])(RoomObj *, s16);
-extern s32 rsin(s32);
-extern s32 rcos(s32);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern s32 ratan2(s32 arg0, s32 arg1);
-extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
-extern void Player_SetClimb_80066E88(s16 x, s16 y, s16 z, s16 radius, s32 height, s32 toLedge);
 extern void func_8013FC18(s16, s16);
-extern void Camera_MoveCurrent_800476B0(s32 dx, s32 dy, s32 dz);
-extern void Player_SetState_80064268(s32);
-extern int abs(int);
 
 // ---- Setup and update ----------------------------------------------------
 

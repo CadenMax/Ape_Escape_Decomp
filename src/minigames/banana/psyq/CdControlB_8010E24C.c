@@ -7,11 +7,6 @@
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 s32 CD_vol_8010F470(void);
 
-extern CdlCB D_801176F0_cdSyncCallback;
-extern s32 D_80117668_cdComNeedsSetloc[];
-extern u8 D_80117700_cdStatus;
-extern s32 CD_cw(u8, u8 *, u8 *, s32);
-
 static inline s32 cd_ctrl(u8 com, u8 *param, u8 *result) {
     CdlCB old = D_801176F0_cdSyncCallback;
     s32 cnt = 4;
@@ -35,8 +30,6 @@ static inline s32 cd_ctrl(u8 com, u8 *param, u8 *result) {
     D_801176F0_cdSyncCallback = old;
     return -1;
 }
-
-extern s32 CD_sync(s32, u8 *);
 
 s32 CdControlB_8010E24C(u8 com, u8 *param, u8 *result) {
     if (cd_ctrl(com, param, result)) {

@@ -8,6 +8,12 @@
 // assembly (Boot_CheckLibCrypt_80136920.s, tools/handwritten_asm.json): C around an inline COP0 block, its own file
 // in this tree, part of this one in the original. The file name is ours: no string in the overlay names a source
 // file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_SetDefDrawEnv
+#define DECLARES_SetDefDispEnv
+#define DECLARES_CdIntToPos
 #include "ctx.h"
 #include "pad.h"
 #include "game.h"
@@ -15,6 +21,34 @@
 #include "cd.h"
 #include "sound.h"
 #include "roommodel.h"
+#include "libetc.h"
+#include "libgte.h"
+#include "boot.h"
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as returning void and taking env as PsxDrawEnv * (Sony's declaration in libgpu.h: DRAWENV
+// *SetDefDrawEnv(DRAWENV *env, int x, int y, int w, int h)): the shipped code in this file needs it.
+extern void SetDefDrawEnv(PsxDrawEnv *, s32, s32, s32, s32);
+
+// Declared as returning void and taking env as PsxDispEnv * (Sony's declaration in libgpu.h: DISPENV
+// *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h)): the shipped code in this file needs it.
+extern void SetDefDispEnv(PsxDispEnv *, s32, s32, s32, s32);
+
+// Declared as returning void and taking p as void * (Sony's declaration in libcd.h: CdlLOC *CdIntToPos(int i, CdlLOC
+// *p)): the shipped code in this file needs it.
+extern void CdIntToPos(s32, void *);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern RECT D_80136B40_clearRect;
+extern u8 D_80136B50_bootLoadList[];
+extern Bytes8 D_80136B48_boxingClearRect;
 
 typedef struct {
     u32 unk0;
@@ -41,33 +75,7 @@ typedef struct {
     s32 count;                          // sectors to read (2)
 } Entry;
 
-extern RECT D_80136B40_clearRect;
-extern u8 D_80136B50_bootLoadList[];
-extern PadRecv D_800E5390_padBufs[2];
-extern CdManager D_800E3950_cd;
-extern PsxDrawEnv D_800EC420_gameDb;
-extern Bytes8 D_80136B48_boxingClearRect;
-
-extern s32 VSync(s32);
-extern void SetDispMask(s32);
-extern void ResetGraph(s32);
-extern void SetGraphDebug(s32);
-extern void ClearImage(RECT *, s32, s32, s32);
-extern void DrawSync(s32);
-extern void Boot_CheckLibCrypt_80136920(void);
-extern void ClearImage2(RECT *, s32, s32, s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void SetGeomOffset(s32, s32);
-extern void SetDefDrawEnv(PsxDrawEnv *, s32, s32, s32, s32);
-extern void SetDefDispEnv(PsxDispEnv *, s32, s32, s32, s32);
-extern void DrawOTag(void *);
-extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
-extern s32 Minigame_Run_80011A2C(s32);
 extern void D_80136B70_checkSectors(void);
-extern void Cd_Flush_80012964(s32);
-extern void CdIntToPos(s32, void *);
-extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 
 s32 Boot_ShowScreen1_801362A8(void);
 s32 Boot_InitDisplay_80136428(void);

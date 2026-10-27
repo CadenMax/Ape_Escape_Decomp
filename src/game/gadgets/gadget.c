@@ -4,13 +4,21 @@
 // recovered from the link layout: nop padding closes the text on both sides (3 words after
 // Transition_SwapAndWipe, 3 before Target_Clear at 0x8007CDC0) and its rodata starts on a padded
 // 16-byte boundary at D_800A5FD0 (build/tu-map/main.tsv).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Camera_CallVehicleHook_8004B5B0
 #define DECLARES_Light_SetMode_80015D78
 #define DECLARES_Monkey_CaughtVariant_80032E78
 #define DECLARES_Pause_GetState_8007F634
 #define DECLARES_Slingshot_DrawLockOnRing_80085ED8
 #define DECLARES_Target_FindAlongDir_8007CE5C
+#define DECLARES_VectorNormalSS
+#define DECLARES_RotTrans
+#define DECLARES_D_800EC2C4_playerPosX
+#define DECLARES_D_800EC300_playerDir
+#define DECLARES_D_800B4E30_idleAnim
+#define DECLARES_D_800F47F0_poseMats
+#define DECLARES_D_800E7DC0_projVerts
+#define DECLARES_D_800EC1A0_waterNetModel
 #include "ctx.h"
 #include "pad.h"
 #include "hud.h"
@@ -26,6 +34,9 @@
 #include "mem.h"
 #include "roommodel.h"
 #include "monkey.h"
+#include "libgte.h"
+#include "rccar.h"
+#include "card.h"
 
 // Declared as taking 2 arguments (the definition takes 3): the shipped code in this file needs it.
 void Camera_CallVehicleHook_8004B5B0(int idx, int arg);
@@ -45,6 +56,18 @@ void Slingshot_DrawLockOnRing_80085ED8(s32 x, s32 y, s32 n);
 // Declared as returning Vec3s * and taking pos and ref as void * (the definition returns SVECTOR * and takes VECTOR *
 // and SVECTOR *): the shipped code in this file needs it.
 Vec3s *Target_FindAlongDir_8007CE5C(void *pos, void *ref, s32 limit);
+
+// Declared as returning s32 and taking v0 as void * and v1 as void * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern s32 VectorNormalSS(void *, void *);
+
+// Declared as taking flag as VECTOR * (Sony's declaration in libgte.h: void RotTrans(SVECTOR *v0, VECTOR *v1, s32
+// *flag)): the shipped code in this file needs it.
+extern void RotTrans(SVECTOR *, VECTOR *, VECTOR *);
+
+// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts[];
 
 // The scratchpad as MagicPunch_Update uses it (0x1F800000).
 typedef struct PunchScratch {
@@ -132,96 +155,50 @@ typedef struct PoseMatTranslations {
     s32 pose16TransZ;                   // translation of D_800F47F0_poseMats[16]
 } PoseMatTranslations;
 
+// Declared as `PlayerFromPos D_800EC2C4_playerPosX` (player.h declares `s32 D_800EC2C4_playerPosX`): the shipped code
+// in this file needs it.
 extern PlayerFromPos D_800EC2C4_playerPosX;
+
+// Declared as `PlayerAxes D_800EC300_playerDir` (player.h declares `u8 D_800EC300_playerDir[]`): the shipped code in
+// this file needs it.
 extern PlayerAxes D_800EC300_playerDir;
+
+// Declared as `IdleAnimBuf *D_800B4E30_idleAnim` (player.h declares `struct IdleAnim *D_800B4E30_idleAnim`): the
+// shipped code in this file needs it.
+extern IdleAnimBuf *D_800B4E30_idleAnim;
+
+// Declared as `PoseMatTranslations D_800F47F0_poseMats` (roommodel.h declares `MATRIX D_800F47F0_poseMats[]`): the
+// shipped code in this file needs it.
+extern PoseMatTranslations D_800F47F0_poseMats;
+
+// Declared as `GadgetModelRun D_800EC1A0_waterNetModel` (gadget.h declares `GadgetModel D_800EC1A0_waterNetModel`): the
+// shipped code in this file needs it.
+extern GadgetModelRun D_800EC1A0_waterNetModel;
+
+void Slingshot_AddLockOn_8007A4EC(s32);
+void Gadget_SaveLoadout_8007CA38(void);
+
+// ---- Gadget sounds --------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_800EC2BC_playerRootTrans;
-extern u16 D_800EC2FE_playerState;
-extern s32 D_800EC310_playerStateFlags;
-extern s16 D_800EC32C_playerBlendTimer;
-extern s8 D_800EC392_heldGadget;
-extern s16 D_800EC3A0_playerFlyTimer;
-extern Gadgets D_800F51E0_gadgets;
 extern s16 D_800F51E6_punchReach;
 extern s16 D_800F5234_captureTimer;
 extern s8 D_800F526B_gadgetButtonCross;
 extern u8 D_800F5283_gadgetShown;
-extern SwimState D_800F5290_swim;
-extern s32 D_800F52A0_swimShotTimer;
-extern SlingLockOn D_800F5150_slingLockOns[3];
 extern u16 D_800E555A_padRightState;
 extern u16 D_800E555E_padRightFlick;
-extern u16 D_800E5562_padRightMag;
-extern u8 D_800E69C2_camLookMode;
-extern u8 D_800E69D6_camSlingshotAim;
-extern HudPanels D_800F4E70_hudPanels;
-extern s32 D_800F4E90_hudPanelFlags;
-extern IdleAnimBuf *D_800B4E30_idleAnim;
-extern void (*D_800B4E90_tankIdleCb)(s32);
 extern SVECTOR D_800A5FD0; // (0, 0, -0x200, 0), copied by MagicPunch_Update_8007A574 into a local it never reads
-extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
-extern MATRIX D_800F4810_poseMat1;
-extern PoseMatTranslations D_800F47F0_poseMats;
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E9D20_boneMats[];
-extern MATRIX D_800E9F00_gadgetBoneMat;
-extern MATRIX D_800F49D0_gadgetPoseMat;
-extern s32 D_800E7DC0_projVerts[];
-extern void *D_800EC418_gameOt;
-extern GadgetModelRun D_800EC1A0_waterNetModel;
 extern SVECTOR *D_800EC13C_timeNetVerts;
 extern GadgetModel D_800EC130_timeNetModel;
 extern GadgetModel D_800EC170_magicPunchArmModel;
 extern GadgetModel D_800EC1C0_magicPunchFistModel;
 extern s32 D_800EC1F0_waterNetShotModel[];
 extern GadgetModel D_800EC200_captureNetSwimModel;
-extern GadgetModel D_800F46F0_monkeyAttachModels[];
-extern u8 D_800AECD8_variantAttachModel[];
-extern CaptureModel D_800F5170_captureModel;
 extern CaptureAnimRange *D_800B4E60_captureAnims;
 extern s32 D_800F5194_captureModelPos[];
 extern CaptureNetJoint D_800B2268_captureNetJointsSwim[];
 extern CaptureNetJoint D_800B2220_captureNetJoints[];
-
-extern s32 VectorNormalSS(void *, void *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
-extern void RotTransSV(SVECTOR *, SVECTOR *, s32 *);
-extern void RotTrans(SVECTOR *, VECTOR *, VECTOR *);
-extern void RotMatrixX(s32, MATRIX *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void ScaleMatrixL(MATRIX *, VECTOR *);
-extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Player_SetState_80064268(s32);
-extern s32 PlayerShot_Fire_80085700(void *pos, void *dir, s32 kind);
-extern void Trail_Clear_8001F8A4(void);
-extern void RCCar_Spawn_80099440(s32, s32, s32);
-extern void Camera_AimAtRCCar_8004AA44(void);
-extern void Radar_ResetGadget_80099E00(void);
-extern void Player_SwapStateForGadget_80067A7C(void);
-extern void Player_GadgetSwitchGlow_8006CE40(void);
-extern void RCCar_ResetSignal_8006D004(void);
-extern void Hud_ResetGadgetCursor_80081A10(void);
-extern void Player_GroundImpact_8006BFE4(void);
-extern s32 Vec_Length_80046638(s32, s32, s32);
-extern s32 Math_Sqrt_800465A4(s32);
-extern void Camera_ExitLook_80048450(void);
-extern void Effect_Explosion_8006B450(s16, s16, s16);
-extern s32 Stage_CaptureGoalMet_80097B40(void);
-extern s32 Hud_ShowMonkeyPanel_80095324(s32 hold);
-extern s32 Player_IsSwimming_80068BDC(void);
-extern void Player_PlaySE_800689CC(s32);
-extern void Camera_StartCaptureShot_8004BCBC(void);
-
-void Slingshot_AddLockOn_8007A4EC(s32);
-void Gadget_SaveLoadout_8007CA38(void);
-void Gadget_RestoreLoadout_8007CA70(void);
-void MagicPunch_Draw_8007CB40(MATRIX *, s32, s32);
-void Gadget_SetShown_8007CD6C(s32);
-
-// ---- Gadget sounds --------------------------------------------------------
 
 // Stops the sounds `gadget` left running (voices stored in
 // D_800F51E0_gadgets, e.g. +0x48 for the Stun Club, +0x14/+0x16 for the Monkey

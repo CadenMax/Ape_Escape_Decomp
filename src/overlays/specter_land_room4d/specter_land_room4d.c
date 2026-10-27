@@ -11,9 +11,7 @@
 #include "roommodel.h"
 #include "collision.h"
 #include "sound.h"
-
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern CollisionShape *Collision_AllocShape_80072280(void);
+#include "libgte.h"
 
 s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self);
 

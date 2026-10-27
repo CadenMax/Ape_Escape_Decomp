@@ -10,6 +10,9 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_Zako_AddHitSphere_8005815C
+#define DECLARES_RotMatrixYXZ
+#define DECLARES_ScaleMatrix
+#define DECLARES_memset
 #include "ctx.h"
 #include "player.h"
 #include "zako.h"
@@ -22,6 +25,7 @@
 #include "collision.h"
 #include "effect.h"
 #include "matrix.h"
+#include "libgte.h"
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
@@ -29,6 +33,18 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 // Declared as returning s32 and taking radius, attack and collFlags as s32 (the definition returns struct
 // CollisionShape * and takes them as s16): the shipped code in this file needs it.
 s32 Zako_AddHitSphere_8005815C(Zako *z, s32 radius, s16 px, s16 py, s16 pz, s32 attack, s32 collFlags);
+
+// Declared as returning void and taking r as void * and m as s32 (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixYXZ(void *, s32);
+
+// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *ScaleMatrix(MATRIX *m, VECTOR
+// *v)): the shipped code in this file needs it.
+extern void ScaleMatrix(s32, VECTOR *);
+
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *dst, s32 c, s32 n);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -117,17 +133,19 @@ typedef struct ScratchVec {
     s16 vz; // 0x14
 } ScratchVec;
 
+void ZakoAI_Type57_UpdateDebris_8013DE2C(void);
+void ZakoAI_Type71_UpdateDebris_8013FAB8(void);
+void ZakoAI_Type28_UpdateShots_80140CAC(void);
+s32 Mechanism_PlayerNearBase_801426D4(RoomObj *obj, UnkArg1 *range);
+
+// ---- Dexters Island -------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_80142A60_type71CamFlag;
 extern Zako D_800E6E94_zako5;
-extern s32 D_800EC2C8_playerPosY;
-extern u8 D_800E78A2_zakoGenTrigger;
 extern u32 D_80142CA0_type15BodyShape[];
 extern SVECTOR D_80142CD8_type15Target;
 extern ZakoType57Debris D_80142CE0_type57Debris[20];
-extern u16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
-extern u8 D_800E7DC0_projVerts[];
-extern unsigned char D_800E78A5_zakoAreaDisp;
 extern s32 D_8014389C_childrenAway;
 extern s32 D_80143898_childrenCleared;
 extern CollisionShape D_80143780_bodyBoxes[];
@@ -137,35 +155,6 @@ extern SVECTOR D_801438A8_type71Target;
 extern u8 D_80142A64_shatterChunks[];
 extern ShotModel D_80144190_type28ShotModel[];
 extern ZakoType28Shot D_801440F0_type28Shots[];
-extern s32 D_800EC2CC_playerPosZ;
-extern s32 D_800EC2C4_playerPosX;
-
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 rsin(s32 angle);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void RotMatrixYXZ(void *, s32);
-extern void ScaleMatrix(s32, VECTOR *);
-extern void Zako_StepOrbitAngle_80055A08(Zako *, s16);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
-extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
-extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
-extern s32 Math_AngleXZ_80046360(s32, s32);
-extern s32 rcos(s32 angle);
-extern void Zako_ClampAnimFrame_800570F4(Zako*,s32);
-extern void *memset(void *dst, s32 c, s32 n);
-extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
-extern void Zako_TriggerGenerator_80052D0C(s8);
-
-void ZakoAI_Type57_UpdateDebris_8013DE2C(void);
-void ZakoAI_Type71_UpdateDebris_8013FAB8(void);
-void ZakoAI_Type28_UpdateShots_80140CAC(void);
-s32 Mechanism_PlayerNearBase_801426D4(RoomObj *obj, UnkArg1 *range);
-
-// ---- Dexters Island -------------------------------------------------------
 
 void DextersIsland_CameraHook_8013D000(s32 actor) {
     Scratch* s = (Scratch*)0x1F800000;

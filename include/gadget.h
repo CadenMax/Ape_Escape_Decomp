@@ -1,6 +1,9 @@
 #ifndef GADGET_H
 #define GADGET_H
 
+// Types other files define, for the prototypes below.
+struct CaptureModel;
+
 // The gadget state D_800F51E0_gadgets, 0xA8 bytes (Game_ResetActors_80010B50 zeroes 0x2A words).
 // +0x04..+0x53 belongs to whichever gadget is held: Gadget_Switch_8007ACC4 sets it up for the
 // new gadget, so the per-gadget views overlap in `u`. Gadget ids: 0 Stun Club, 1 Time Net,
@@ -169,6 +172,23 @@ struct Projectile;
 #ifndef DECLARES_Gadget_SpawnHitSpheres_8007C4C8
 extern void Gadget_SpawnHitSpheres_8007C4C8(s32 unused, s16 radius, s16 attack, s16 collFlags);
 #endif
+extern void Gadget_StopSounds_8007A1E0(s32 gadget);
+extern void Slingshot_ClearLockOns_8007A364(void);
+extern void Slingshot_UpdateLockOn_8007A38C(void);
+extern void MagicPunch_Update_8007A574(void);
+extern void Slingshot_Fire_8007AAF8(void);
+extern s32 Gadget_Switch_8007ACC4(s32 a, s32 b);
+extern void Vehicle_ClearFlags_8007B018(void);
+extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
+extern void Gadget_Give_8007B3B8(s32 mask);
+extern void Capture_InitModel_8007BD14(void);
+extern void Capture_Update_8007C300(void);
+extern void WaterNet_ShotStart_8007C678(void);
+extern void WaterNet_ShotUpdate_8007C72C(void);
+extern void Gadget_RestoreLoadout_8007CA70(void);
+extern s32 Gadget_CanUse_8007CAA8(s32 unused);
+extern void MagicPunch_Draw_8007CB40(MATRIX *base, s32 stretch, s32 setFist);
+extern void Gadget_SetShown_8007CD6C(s32 shown);
 
 // src/game/gadgets/projectile.c
 extern struct Projectile *Projectile_Alloc_80084B98(void);
@@ -176,11 +196,55 @@ extern void Projectile_Set_80084C18(struct Projectile *p, SVECTOR *pos, s16 *vel
 extern void Projectile_SetTrail_80084C44(struct Projectile *p, s32 trail);
 extern void Projectile_SetLife_80084C88(char *proj, char life);
 extern void Projectile_SetHitEffect_80084D48(struct Projectile *p, s16 effect, u8 hitSE, u8 surfaceSE);
+extern void Projectiles_Init_80084B30(void);
+extern void Projectiles_UpdateAll_80084B70(void);
 
 // src/game/gadgets/time_net.c
 extern void TimeNet_InitModel_80099090(s32 model);
+extern void TimeNet_Draw_800990CC(void);
 
 // src/game/items/item.c
 extern void Items_Drop_80083B78(s32 type, void *pos, s32 spawnMode, s32 mode);
+extern void Items_SpawnRoom_80083540(void);
+extern void Items_UpdateAndDraw_80084668(void);
+extern void Items_ClearCollected_80084894(void);
+extern void Items_StoreCollected_800848BC(void);
+extern void Room_EmptyStub_80084980(void);
+
+// src/game/gadgets/stun_club.c
+extern void StunClub_Update_8009A8E0(void);
+extern void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s32 stretch);
+
+// src/game/gadgets/slingshot.c
+extern void Slingshot_UpdateGadget_8009AE40(void);
+extern void Propeller_Update_8009B2A0(void);
+
+// src/game/gadgets/radar.c
+extern void Radar_ResetGadget_80099E00(void);
+extern void Radar_UpdateGadget_80099E50(void);
+extern s32 Radar_CanTrackMonkey_8009A25C(struct Monkey *m);
+extern void Radar_DrawGadgetModel_8009A654(MATRIX *mat, MATRIX *poseMat, SVECTOR *dir, s32 angle);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+extern u8 D_800B2972_coinRiseTimer;
+extern GadgetModel D_800EC120_gadgetModels[];
+extern GadgetModel D_800EC180_propellerModel;
+extern GadgetModel D_800EC190_rcRemoteModel[];
+#ifndef DECLARES_D_800EC1A0_waterNetModel
+extern GadgetModel D_800EC1A0_waterNetModel;
+#endif
+extern GadgetModel D_800EC240_propellerFlyModel;
+#ifndef DECLARES_D_800F4CF0_itemModels
+extern GadgetModel D_800F4CF0_itemModels[];
+#endif
+extern SlingLockOn D_800F5150_slingLockOns[3];
+#ifndef DECLARES_D_800F5170_captureModel
+extern struct CaptureModel D_800F5170_captureModel;
+#endif
+extern Gadgets D_800F51E0_gadgets;
+extern u8 D_800F5281_slingAmmoFlash;
+#ifndef DECLARES_D_800F5284_gadgetsOwned
+extern u32 D_800F5284_gadgetsOwned;
+#endif
 
 #endif

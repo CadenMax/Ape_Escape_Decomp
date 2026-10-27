@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-extern s16 D_80135DC0_bgmSeq;
-extern s16 D_80135DC2_bgmIndex;
-extern s16 D_80135DCA_bgmFadeStep;
-extern s16 D_80135DCC_bgmVolume;
+#include "boxing.h"
 
 void Boxing_ResetBgm_80112208(void) {
     D_80135DC0_bgmSeq = -1;

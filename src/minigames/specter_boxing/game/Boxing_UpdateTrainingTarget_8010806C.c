@@ -2,8 +2,6 @@
 #include "boxer.h"
 #include "boxing.h"
 
-extern s32 Boxing_Hypot_80111B30(s32, s32);
-
 void Boxing_UpdateTrainingTarget_8010806C(Boxer *e) {
     s32 temp;
 

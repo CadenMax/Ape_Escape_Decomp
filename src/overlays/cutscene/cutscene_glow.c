@@ -11,6 +11,11 @@
 #include "libgpu.h"
 #include "gpuwords.h"
 #include "cutscene.h"
+#include "libgte.h"
+#include "roommodel.h"
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u16 D_8013C800_glowCluts[];
 
 typedef struct {
     SVECTOR v;
@@ -26,19 +31,6 @@ typedef struct {
     u8 cmd;                             // packet byte 2: the command number, index into D_8013C21C_cmdHandlers
     u8 colourSel;                       // packet byte 3: picks one of three random r/g/b formulas (0 and default: blue largest; 1: red and green, low blue; 2: red largest)
 } Arg0;
-
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern u16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
-extern u16 D_8013C800_glowCluts[];
-
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 ReadGeomScreen(void);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
 
 void Cutscene_CmdDrawGlow_8013B400(Arg0 *cmd, s16 *args) {
     MATRIX m;

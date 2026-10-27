@@ -344,6 +344,8 @@ extern void Zako_WarpToPathPoint_80058658(int z, int point);
 #ifndef DECLARES_EnemyShot_Spawn_80059324
 extern s32 EnemyShot_Spawn_80059324(SVECTOR *pos, void *owner, s32 type, s32 param);
 #endif
+extern void EnemyShots_Init_80059300(void);
+extern void EnemyShots_UpdateAndDraw_80059B28(void);
 
 // src/game/enemies/zako.c
 extern s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 wide);
@@ -365,8 +367,64 @@ extern short Zako_MoveGetGround_800527AC(Zako *actor);
 extern u16 Zako_GetStatusBySpawn_80052C6C(s16 spawn);
 #endif
 extern s32 Zako_GetHomeBySpawn_80052D24(s32 spawn, Vec3i *out);
+extern void Zako_InitRoom_800505E8(void);
+extern void Zako_ClearRoomKills_800509C4(void);
+extern void Zako_SaveRoomKills_800509EC(void);
+extern void Room_EmptyStub_80050B1C(void);
+extern void Zako_Update_80050C54(void);
+extern void Zako_SetAnimSet_80052154(Zako *z, s32 type);
+extern s32 Zako_KnockbackBounce_800526A8(Zako *obj, s16 ground);
+extern void Zako_SignalBySpawn_80052CC0(s16 spawnIdx, s8 signal);
+extern void Zako_TriggerGenerator_80052D0C(s8 trigger);
 
 // src/game/enemies/zako_debug.c
 extern void Zako_DebugDrawBox_800590EC(VECTOR *pos, s32 w, s32 h);
+extern void Zako_InitDebugMenu_8005880C(void);
+extern void Zako_DebugDrawAreas_80058974(void);
+
+// src/game/enemies/zako_util.c
+extern void Zako_MoveTowardPlayer_800555F8(Zako *z, s32 speed);
+extern void Zako_StepOrbitAngle_80055A08(Zako *z, s16 speed);
+extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
+extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
+extern s32 Zako_FleePlayer_80055C9C(Zako *z, s16 speed);
+extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
+extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
+extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
+extern s32 Zako_FallToGround_800564AC(Zako *z);
+extern s32 Zako_IsPlayerOutOfRangeY_8005650C(Zako *z, s32 y);
+extern s32 Zako_IsInViewCone_800565E4(Zako *z, s32 fovDeg, s32 minDot, s32 dx, s32 dz);
+extern s32 Zako_SeesPlayerFromHome_80056694(Zako *z, s32 fovDeg, s32 minDot);
+extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
+extern s32 Zako_FindSlotByType_800569E4(s16 type, s16 active);
+extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
+extern void Zako_PlaceRandomAroundHome_80056D00(Zako *z, s16 radius);
+extern s32 Math_InSquareXZ_80056E9C(s32 x, s32 z, s32 half);
+extern void Zako_ClampAnimFrame_800570F4(Zako *z, s32 n);
+extern void Zako_LeapAtPlayer_800571E4(Zako *z);
+extern void Zako_ClearFrameHooks_80057578(void);
+extern void Zako_RunFrameHooks_8005762C(void);
+extern void Zako_InitGenerator_80057FF0(Zako *z, s32 type, s32 param);
+extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
+extern void Zako_SetPath_800583DC(Zako *z, s32 pathId);
+extern s16 Zako_MoveToPathPoint_80058420(Zako *z, u8 point, s8 use3D, s16 speed);
+extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
+
+// src/game/enemies/zako_ai.c
+extern void Zako_UnmarkParentKills_80054A28(s32 *killMask);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+#ifndef DECLARES_D_800E6A7E_zako0Status
+extern u16 D_800E6A7E_zako0Status;
+#endif
+extern u8 D_800E7861_zakoGenLive;
+extern ZakoCtl D_800E7890_zakoCtl;
+extern s16 D_800E78A0_zakoCount;
+extern u8 D_800E78A2_zakoGenTrigger;
+#ifndef DECLARES_D_800E78A4_zakoMask
+extern u8 D_800E78A4_zakoMask;
+#endif
+extern u8 D_800E78A5_zakoAreaDisp;
+extern s8 D_800E78AC_zakoValue2;
 
 #endif

@@ -6,6 +6,10 @@
 // them to the functions before it and the other 2 show nothing either way, so it is one file as far as the layout
 // shows. The file name is ours: no string in the overlay names a source file. One setting builds the whole file: GCC
 // 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions (tools/compiler_assignments.json).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_ClearImage
 #include "ctx.h"
 #include "game.h"
 #include "tag24.h"
@@ -19,6 +23,23 @@
 #include "mem.h"
 #include "roommodel.h"
 #include "matrix.h"
+#include "libgte.h"
+#include "libetc.h"
+#include "libc.h"
+#include "card.h"
+#include "room.h"
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
 
 typedef struct {
     u8 tag[3];
@@ -100,10 +121,8 @@ typedef struct {
     unsigned char pad2[14];
 } Entry;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80139230_glyphWidths[];
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180_aspectMatrix;
 extern u8 D_801391C8_loadList[];
 extern s16 D_801391BA_stageIdx;
 extern Bytes8 D_80138EBC_clearRect;
@@ -125,7 +144,6 @@ extern u8 D_80139468_caughtDigits[];
 extern u8 D_80139470_totalDigits[];
 extern u8 *D_80139478_monkeyData;
 extern Model *D_8013947C_models;
-extern GameHi D_800F4410_gameHi;
 extern s16 D_801391B4_monkeyCount;
 extern Slot D_80139368_monkeyList[];
 extern u8 D_801391E0_digitGlyphs[];
@@ -135,41 +153,10 @@ extern s8 D_80139180_stageNameIndex[];
 extern u8 D_80139108_eraNames[];
 extern u8 D_80138FC8_stageNames[];
 extern Label D_80138F80_listLabels[];
-extern s32 D_800E5548_padRepeat;
 extern Label D_80138EF0_statLabels[];
 extern s32 D_80139330_statGlow;
 extern s32 D_80139334_statGlowDir;
-extern u8 D_800E7DC0_projVerts[];
 extern char D_80138EDC_strTimPmode[];
-
-extern void VectorNormal(VECTOR *, VECTOR *);
-extern int SquareRoot0(int);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void ResetGraph(s32);
-extern void func_8014019C(void);
-extern s32 func_80139F20(void);
-extern void func_80139A54(s32);
-extern void func_80139A80(void);
-extern void DrawSync(s32 arg);
-extern void VSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern void ClearImage(void *, s32, s32, s32);
-extern s32 Save_StageStatus_80096660(s32);
-extern s32 Save_TotalMonkeysCaught_80096390(u8 *counts);
-extern void Mem_Init_8008C0FC(void);
-extern void SetGeomScreen(s32);
-extern void Room_ApplyFog_80032418(void);
-extern s32 Stage_FirstRoom_8009772C(s32);
-extern void *Save_GetRoomMonkeyStates_80096384(void);
-extern void RotMatrixZ(s32, MATRIX *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void RotMatrixX(s32, MATRIX *);
-extern s32 Math_StepToward_800463C4(s32, s32, s32);
-extern void LoadImage2(RECT *rect, u32 *data);
-extern void printf(char *fmt, u32 arg);
 
 static inline void addpDrawText(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 

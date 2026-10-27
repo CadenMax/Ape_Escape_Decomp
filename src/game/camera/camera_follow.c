@@ -10,8 +10,11 @@
 // reproduces the whole file: Camera_FollowStep and Camera_FollowAimRCCar need GNU as (its divide trap
 // without a nop after mflo), and from Camera_GetCurrentAt on the functions need MASPSX (no store moved
 // into the return's delay slot). Both parts use the same compiler flags (2.8.1 -O2 -G0 -mhard-float).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_RotTransPers
+#define DECLARES_memset
+#define DECLARES_D_800E5538_padHeld
 #include "ctx.h"
 #include "camera.h"
 #include "pad.h"
@@ -23,9 +26,35 @@
 #include "collision.h"
 #include "matrix.h"
 #include "gadget.h"
+#include "libgte.h"
+#include "libc.h"
+#include "effect.h"
+#include "room.h"
+#include "roommodel.h"
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+
+// Declared as returning s32 and taking sxy as void *, p as s32 * and flag as s32 * (Sony's declaration in libgte.h: s32
+// RotTransPers(SVECTOR *v0, s32 *sxy, s32 *p, s32 *flag)): the shipped code in this file needs it.
+extern s32 RotTransPers(SVECTOR *, void *, s32 *, s32 *);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as `Pad D_800E5538_padHeld` (pad.h declares `s32 D_800E5538_padHeld`): the shipped code in this file needs
+// it.
+extern Pad D_800E5538_padHeld;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u32 D_800E5560_padLeftMag;
+extern u16 D_800E6996_camCurType;
+extern u8 D_800B8D70_aimMarkerTimer; // marker size counter: & 0x1F triangle wave in player states 0x82-0x84 / 0x86 (mode 2, either view), else reset to 0x13
+extern struct CameraActor *D_800E6998_camCur;
+extern u8 D_800E69D2_camForceFollow;
+extern VehicleCamFn D_80141390_specterFactoryTankCams[];
+extern VehicleCamFn D_8014440C_tvTowerTankCams[];
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -153,45 +182,6 @@ typedef struct FollowInitView {
     s8 rcSwing;                         // CameraActor.rcSwing
     s8 rcAim;                           // CameraActor.rcAim (1 here)
 } FollowInitView;
-
-extern u32 D_800E5560_padLeftMag;
-extern u8 D_800E69C8_camRadarView;
-extern Pad D_800E5538_padHeld;
-extern u8 D_800E69A8_camFollowCam;
-extern CameraActor *D_800B4E00_cameras;
-extern MATRIX D_800E7980_viewMatrix;
-extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69D6_camSlingshotAim;
-extern u16 D_800EC2FE_playerState;
-extern s32 D_800F5B50_rcCarActive;
-extern RCCar D_800F5AE0_rcCar;
-extern u16 D_800E5562_padRightMag;
-extern u16 D_800E6996_camCurType;
-extern s8 D_800E5483_padStickLeftY;
-extern u8 D_800B8D70_aimMarkerTimer; // marker size counter: & 0x1F triangle wave in player states 0x82-0x84 / 0x86 (mode 2, either view), else reset to 0x13
-
-extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
-extern s32 Camera_FocusFacing_80047380(CameraActor *);
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 SquareRoot0(s32);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 RotTransPers(SVECTOR *, void *, s32 *, s32 *);
-extern s32 Player_IsUnderwater_8006BA58(void);
-extern void memset(void *, s32, s32);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern int abs(int);
-extern s32 Boss_RoomId_8005AB20(void);
-extern void Camera_PlaceBehindSpike_80048D30(CameraActor *, SVECTOR *, s32);
-extern void RotMatrixY(s32, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern int EventCam_IsPlaying_8004D124(void);
-extern s32 Boss_DenySlingshotAim_8005AB8C(void);
-
-s32 RCCar_UseAimCamera_8004A998(void);
-void Slingshot_AimMarker_8004AF98(CameraActor *o);
-void Camera_CallVehicleHook_8004B5B0(int idx, int arg, VehicleCamFn *tbl);
 
 void Camera_TrackFocus_80048DF0(CameraActor *cam) {
     FollowScratch *sc;
@@ -1229,11 +1219,6 @@ typedef struct {
     s32 pad18[23];
     s32 focusDirCross;                  // (focusDir.vx * n.vz - focusDir.vz * n.vx) / 4096, n = unit XZ vector from the eye to the focus (Camera_FocusFacing, also its return value)
 } BoatScratch;
-
-extern struct CameraActor *D_800E6998_camCur;
-extern u8 D_800E69D2_camForceFollow;
-extern VehicleCamFn D_80141390_specterFactoryTankCams[];
-extern VehicleCamFn D_8014440C_tvTowerTankCams[];
 
 void Camera_GetCurrentAt_8004B56C(AtWords *out) {
     AtWords *src = (AtWords *)&D_800E6998_camCur->at;

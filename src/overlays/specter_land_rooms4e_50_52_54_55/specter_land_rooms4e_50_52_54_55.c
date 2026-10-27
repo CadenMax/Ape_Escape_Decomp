@@ -13,6 +13,8 @@
 #define DECLARES_RoomModel_BindFromTable_80015CE8
 #define DECLARES_Sound_GetStartedBGMSeq_800864F0
 #define DECLARES_Zako_SpawnDeflectSparks_8005746C
+#define DECLARES_memset
+#define DECLARES_RotMatrixYXZ
 #include "ctx.h"
 #include "inline_n.h"
 #include "game.h"
@@ -31,6 +33,7 @@
 #include "matrix.h"
 #include "camera.h"
 #include "card.h"
+#include "libgte.h"
 
 // Declared as taking owner as Zako * (the definition takes void *): the shipped code in this file needs it.
 s32 EnemyShot_Spawn_80059324(SVECTOR *pos, Zako *owner, s32 type, s32 param);
@@ -46,6 +49,14 @@ s32 Sound_GetStartedBGMSeq_800864F0(void);
 
 // Declared as taking dx, dy and dz as s16 (the definition takes them as s32): the shipped code in this file needs it.
 void Zako_SpawnDeflectSparks_8005746C(Zako *z, s16 dx, s16 dy, s16 dz);
+
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *dst, s32 c, s32 n);
+
+// Declared as returning void and taking r as s16 * and m as s32 (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixYXZ(s16 *, s32);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -219,65 +230,24 @@ typedef struct AmbientSEUpdateObj {
     s16 watchEntry;                     // spawn entry whose state gates SE 0x91 in room 0x4E
 } AmbientSEUpdateObj;
 
-extern Debris D_80144590_debris[];
-extern u16 D_800AE9D0_rand1;
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern unsigned short D_800AE9D2_rand2;
-extern void *D_801440C4_chargeStartRing;
-extern s32 D_80144070_chargeTrailRing;
-extern u8 D_80144118_landingRing[];
-extern Deb D_80144688_type6BParts[7];
-extern s32 D_800E7DC0_projVerts;
-extern ZakoType6BPuff D_80144A28_type6BPuffs[];
-extern s32 D_800EC2C8_playerPosY;
-extern s32 D_80144650_type6BDropCount;
-extern Type6BInitThing D_80144658_type6BLauncherPorts[];
-extern u8 D_800E7861_zakoGenLive;
-extern Type08FindFreeBoltEntry D_80144AD0_type08Bolts[];
-extern u8 D_8014416C_fireRing[];
-extern u8 *D_800F4638_mechanisms;
-extern RCCar D_800F5AE0_rcCar;
-extern GameHi D_800F4410_gameHi;
-extern s16 D_800EC2F8_playerFloorObj;
-extern s16 D_800AFB02_barrierFlag;
-extern s32 D_800EC2C4_playerPosX;
-extern s32 D_800EC2CC_playerPosZ;
-extern s16 D_800AFB04_poweredRideFlag;
-
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void *memset(void *dst, s32 c, s32 n);
-extern int rcos(int);
-extern int rsin(int);
-extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
-extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void VectorNormalSS(SVECTOR *a, SVECTOR *b);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
-extern void RotMatrixYXZ(s16 *, s32);
-extern s32 Zako_IsPlayerOutOfRangeY_8005650C(Zako *, s32);
-extern s32 Vec_Length_80046638(s32, s32, s32);
-extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
-extern s32 Collision_GetType_80072214(s32);
-extern s32 Zako_FallToGround_800564AC(Zako *);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern s32 Sound_StartBGM_80087534(void);
-extern void Snd_SetSEVolScale_800A3650(s16 seq, s16 volL, s16 volR);
-
 void ZakoAI_Type6B_UpdatePuffs_8013F0CC(void);
 void ZakoAI_Type08_DrawBolts_80140310(void);
 s32 Mechanism_AllListedOn_80140B7C(AllListedOnObj *self);
 
 // ---- Mechanisms -----------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern Debris D_80144590_debris[];
+extern void *D_801440C4_chargeStartRing;
+extern s32 D_80144070_chargeTrailRing;
+extern u8 D_80144118_landingRing[];
+extern Deb D_80144688_type6BParts[7];
+extern ZakoType6BPuff D_80144A28_type6BPuffs[];
+extern s32 D_80144650_type6BDropCount;
+extern Type6BInitThing D_80144658_type6BLauncherPorts[];
+extern Type08FindFreeBoltEntry D_80144AD0_type08Bolts[];
+extern u8 D_8014416C_fireRing[];
+extern u8 *D_800F4638_mechanisms;
 
 s32 Mechanism_DebrisInit_8013D000(void) {
     s32 i;

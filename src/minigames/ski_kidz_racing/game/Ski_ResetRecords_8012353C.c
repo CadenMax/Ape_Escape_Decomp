@@ -1,15 +1,6 @@
 #include "ctx.h"
 #include "ski.h"
 
-extern SkiTime D_80179D68_fastestLapTimes[];
-extern SkiTime D_80179C18_record2Times[];
-extern SkiTime D_80179C38_recordTimes[];
-extern s16 D_801404D8_fastestLapHolders[3];
-extern s16 D_801404E8_record2Holders[3];
-extern s16 D_801404FC_recordTimeHolders[3];
-extern s16 D_801404D0_courseRanks[3];
-extern u16 D_8014040C_options;
-
 void Ski_ResetRecords_8012353C(void) {
     s16 i;
 

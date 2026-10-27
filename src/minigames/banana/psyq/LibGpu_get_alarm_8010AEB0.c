@@ -1,18 +1,16 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80116554_gpuDmaMadr
 #include "ctx.h"
+#include "libetc.h"
+#include "libc.h"
+#include "mini3_libgpu.h"
 
-extern volatile s32 *D_80116550_gpuStatus;
+// Declared as `volatile s32 *D_80116554_gpuDmaMadr` (mini3_libgpu.h declares `u32 *D_80116554_gpuDmaMadr`): the shipped
+// code in this file needs it.
 extern volatile s32 *D_80116554_gpuDmaMadr;
-extern volatile s32 *D_8011655C_gpuDmaChcr;
-extern volatile s32 *D_8011656C_dmaDpcr;
-extern volatile s32 D_80116570_queueIn;
-extern volatile s32 D_80116574_queueOut;
-extern s32 D_80116580_i_mask_save;
-extern s32 D_80116584_gpuTimeout;
-extern volatile s32 D_80116588_gpuTimeoutCount;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern char D_80100474_gpuTimeoutFmt[];
-extern s32 VSync(s32);
-extern void printf(char *, ...);
-extern s32 SetIntrMask(s32);
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_28E4: GPU timeout check: prints 'GPU timeout:que=%d,stat=...' empties the queue, rewrites GPU DMA CHCR (0x401, start bit clear) and sends GP1 0x02 (ack IRQ) and GP1 0x01 (reset command buffer), returns -1; else 0.
 s32 LibGpu_get_alarm_8010AEB0(void) {

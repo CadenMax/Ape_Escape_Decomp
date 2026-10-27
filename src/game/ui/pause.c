@@ -10,9 +10,15 @@
 // reason, and one 16-aligned function start inside it has no data on either side). The file name is ours,
 // from the Pause_ prefix; no string names it. One setting builds the whole file: GCC 2.8.1 -O2 -G0
 // -mhard-float (the loop-invariant hoisting pin) with GNU as (tools/compiler_assignments.json).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Save_CurrentScore_80098168
 #define DECLARES_StageClock_GetFreeze_8005DD64
+#define DECLARES_PutDrawEnv
+#define DECLARES_PutDispEnv
+#define DECLARES_SetDrawTPage
+#define DECLARES_D_800EC414_gamePrim
+#define DECLARES_D_800F5284_gadgetsOwned
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "pad.h"
 #include "player.h"
@@ -27,12 +33,42 @@
 #include "matrix.h"
 #include "mem.h"
 #include "card.h"
+#include "libgte.h"
+#include "libetc.h"
+#include "libc.h"
+#include "debug.h"
+#include "camera.h"
+#include "collision.h"
 
 // Declared as returning s32 (the definition returns void): the shipped code in this file needs it.
 s32 Save_CurrentScore_80098168(void);
 
 // Declared as returning s32 (the definition returns short): the shipped code in this file needs it.
 s32 StageClock_GetFreeze_8005DD64(void);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as taking p as void * (Sony's declaration in libgpu.h: void SetDrawTPage(DR_TPAGE *p, int dfe, int dtd, int
+// tpage)): the shipped code in this file needs it.
+extern void SetDrawTPage(void *, s32, s32, s32);
+
+// Declared as `void *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
+// needs it.
+extern void *D_800EC414_gamePrim;
+
+// Declared as `u32 D_800F5284_gadgetsOwned[]` (gadget.h declares `u32 D_800F5284_gadgetsOwned`): the shipped code in
+// this file needs it.
+extern u32 D_800F5284_gadgetsOwned[];
+
+// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts[];
 
 //  OFX/OFY (control regs 24/25) written from general registers already shifted
 // by the caller -- local, gte_extra.h style
@@ -143,23 +179,25 @@ typedef struct {
     u32 uvclut;
 } Sprt8UVClut;
 
+void Gadget_ReplaceOnButtons_800811D8(s32 from, s8 to);
+ModeSprt *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, ModeSprt *p);
+void Pause_SetLabelLayout_80081C30(s32 layout);
+s32 Pause_ButtonEnabled_800820C4(s32 button);
+void Pause_StatusScreen_8008242C(void);
+void Pause_DrawWobbleModel_800829C0(s32 x, s32 y);
+void Pause_HubStatusScreen_80082ACC(void);
+extern void SetPriority(u8 *, s32, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_800BF030_cheatHistory;
-extern GameHi D_800F4410_gameHi;
 extern s32 D_800B2300_cheatCodes[];
 extern PauseState D_800BF034_pause;
 extern PauseState D_800BF034_pause;
 extern s16 D_800BF036_pauseTimer;
-extern void *D_800EC414_gamePrim;
 extern u8 D_800F4D60_itemModel7[];
 extern PauseBlur D_800BF038_pauseBlur;
 extern s32 D_800BF03C_pauseBlurRow;
-extern s32 D_800EC41C_gameBufIdx;
 extern BlurTap D_800B27D0_pauseBlurTaps[];
-extern OtBuf D_800EC490_gameDbOt[];
-extern HudPanels D_800F4E70_hudPanels;
-extern Gadgets D_800F51E0_gadgets;
-extern s8 D_800EC392_heldGadget;
-extern u32 D_800F5284_gadgetsOwned[];
 extern GadgetHelp D_800B2678_gadgetHelp[];
 extern u8 D_800B2754_exitStagePrompt[];
 extern u8 D_800B2768_strEmpty[];
@@ -168,12 +206,6 @@ extern u8 D_800B2770_noLabel[];
 extern u8 D_800B2774_returnLabel[];
 extern u8 D_800B2794_retryLabel[];
 extern u8 D_800A61C4_strPacketFlow[];
-extern GadgetModel D_800EC120_gadgetModels[];
-extern GadgetModel D_800EC190_rcRemoteModel[];
-extern s32 D_800E7DC0_projVerts[];
-extern MATRIX D_800AF180_aspectMatrix;
-extern MATRIX D_800E7980_viewMatrix;
-extern s16 D_800F4E88_hudOxygen;
 extern u32 D_800B27F4_slingAmmoIconUVs[];
 extern s16 D_800F527C_ammoPanelIn;
 extern Vec2s D_800B2314_hudGadgetPos[]; // centre of each gadget button slot (the 32x32 button sprites are drawn at x - 0x10, y - 0x10)
@@ -186,75 +218,8 @@ extern u8 D_800B2780_stageLabel[];
 extern u8 D_800B2788_bestTimeLabel[];
 extern u8 D_800B279C_targetTimeLabel[];
 extern u8 D_800B27BC_ultraTimeLabel[];
-extern u8 D_800F4518_stageName[];
 extern s32 D_800F4DC0_itemModel13;
 extern u8 D_800B27A8_successRateLabel[];
-
-void Gadget_ReplaceOnButtons_800811D8(s32 from, s8 to);
-void Hud_DrawGadgets_800816F8(void);
-ModeSprt *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, ModeSprt *p);
-void Pause_SetLabelLayout_80081C30(s32 layout);
-void Pause_DrawLabels_80081DE8(void);
-void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h);
-s32 Pause_ButtonEnabled_800820C4(s32 button);
-u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width);
-s32 Font_StringWidth_800822C4(u8 *str);
-void SetUnreadGlobal_80082310(s32 value);
-void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette);
-void Pause_StatusScreen_8008242C(void);
-void Pause_DrawWobbleModel_800829C0(s32 x, s32 y);
-void Pause_HubStatusScreen_80082ACC(void);
-extern void StageClock_Stop_8005DD58(void);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void LoadImage(RECT *rect, void *addr);
-extern void SetPriority(u8 *, s32, s32);
-extern void DrawSync(s32);
-extern void StoreImage(RECT *, void *);
-extern void ClearOTagR(u32 *, s32);
-extern void DrawOTag(void *);
-extern void PutDrawEnv(void *);
-extern void PutDispEnv(void *);
-extern void VSync(s32);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void RotMatrixZ(s32, MATRIX *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void RotMatrixX(s32, MATRIX *);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void Hud_DrawButtonHints_80046BE4(void);
-extern void StageClock_Start_8005DD48(void);
-extern void Hud_DrawCookies_8005E4D8(void);
-extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
-extern void Hud_DrawLivesIcon_8005F62C(s32, s32);
-extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
-extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
-extern void Hud_DrawClockIcon_8005FCC4(s32, s32, s32);
-extern s32 Hud_DrawChipCount_8005FDA0(void);
-extern void Hud_DrawFreezeGauge_8005FFF4(s32);
-extern s32 Gadget_CanSwitch_80066FB0(void);
-extern s32 Pause_ResumeSounds_80072A2C(void);
-extern s32 Gadget_Switch_8007ACC4(s32 a, s32 b);
-extern void MagicPunch_Draw_8007CB40(MATRIX *, s32, s32);
-extern void Pause_OptionsInit_80082E10(void);
-extern s32 Pause_OptionsScreen_80082E3C(void);
-extern void DebugText_Reset_8008C470(void);
-extern void Text_SetPos_8008DE90(s16 x, s16 y);
-extern s32 Text_WidthUntil_8008DF48(void *s, u16 stop);
-extern s32 Hud_ShowMonkeyPanel_80095324(s32 hold);
-extern s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
-extern s32 Hud_ShowChipCounter_800959A0(s32);
-extern s32 Stage_IsTimed_80097758(void);
-extern void Radar_DrawGadgetModel_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
-extern void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s32 stretch);
-extern void printf(u8 *, ...);
-extern s32 Player_IsSwimming_80068BDC(void);
-extern void Gfx_WaitFlip_8005DEBC(void);
-extern void Gadget_StopSounds_8007A1E0(s32);
-extern void SetDrawTPage(void *, s32, s32, s32);
-extern s32 Save_StageStatus_80096660(s32);
-extern s32 Save_RaceFlags_80096590(s32);
-extern s32 Save_StageCoins_80098090(s32);
 
 // Link primitive p in front of OT entry ot (include/tag24.h), the OT entry (and in addpBothM the primitive)
 // as a memory operand.

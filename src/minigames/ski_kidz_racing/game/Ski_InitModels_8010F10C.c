@@ -1,5 +1,11 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_801403C0_models
 #include "ctx.h"
 #include "ski.h"
+
+// Declared as `s32 *D_801403C0_models` (ski.h declares `s32 D_801403C0_models`): the shipped code in this file needs
+// it.
+extern s32 *D_801403C0_models;
 
 typedef struct V4 {
     s32 pad;
@@ -7,12 +13,6 @@ typedef struct V4 {
     s32 y;
     s32 z;
 } V4;
-
-extern SkiModelBone *D_8016F7B0_modelBones[6];
-extern SkiModel *D_8016F798_modelHeaders[6];
-extern s32 D_80173A88_modelBoneOrigins[6][32];
-extern s32 *D_801403C0_models;
-extern u16 D_80138658_modelBoneLists[];
 
 void Ski_InitModels_8010F10C(void) {
     s16 i;

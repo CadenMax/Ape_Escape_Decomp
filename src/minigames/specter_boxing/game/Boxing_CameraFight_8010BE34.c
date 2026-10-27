@@ -1,13 +1,13 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80135D40_camRot
 #include "ctx.h"
 #include "boxer.h"
+#include "libgte.h"
+#include "boxing.h"
 
+// Declared as `SVECTOR D_80135D40_camRot` (boxing.h declares `s16 D_80135D40_camRot`): the shipped code in this file
+// needs it.
 extern SVECTOR D_80135D40_camRot;
-extern u16 D_80135D08_gameFlags;
-extern MATRIX D_801360E0_camMatrix;
-extern MATRIX D_80147450_camMatrix2;
-extern Boxer D_80146380_boxers[];
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 
 void Boxing_CameraFight_8010BE34(void) {
     Boxer *e;

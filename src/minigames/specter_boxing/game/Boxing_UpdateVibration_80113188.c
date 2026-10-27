@@ -1,17 +1,11 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "minigame_pad.h"
+#include "boxing.h"
 
-extern Boxer D_80146380_boxers[];
-extern MinigamePadAct D_8016A468_padAct[];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_8012EE20_vibPatterns[];
-extern u32 D_80135D04_options;
 extern u32 D_80135C5C_vibrationBits[2];
-extern s16 D_80135D0A_playerFlags;
-extern u16 D_80135D00_frameCount;
-extern s16 D_80135E38_vibSmallTimer[2];
-extern s16 D_80135E3C_vibLevel[2];
-extern s16 D_80135E40_vibLargeTimer[2];
 
 void Boxing_UpdateVibration_80113188(void) {
     s16 i;

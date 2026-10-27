@@ -6,6 +6,8 @@
 // starts could begin an object unseen (16-aligned, no padding before it); it shows nothing either way, so it is one
 // file as far as the layout shows. The file name is ours: no string in the overlay names a source file. One setting
 // builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_800F5170_captureModel
 #include "ctx.h"
 #include "roomobj.h"
 #include "roommodel.h"
@@ -17,6 +19,8 @@
 #include "pad.h"
 #include "effect.h"
 #include "cd.h"
+#include "card.h"
+#include "player.h"
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -36,13 +40,12 @@ typedef struct {
     Vec3i pos;
 } StructF5170;
 
-extern u16 D_800AE9D0_rand1;
-extern Monkey D_800E55C0_monkeys[8];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Unk8013DCE0 D_8013DCE0_bobbingBody;
-extern StructF5170 D_800F5170_captureModel;
 
-extern s32 Monkey_RoomCaughtCheck_80097534(s32 *);
-extern void Player_SetState_80064268(s32);
+// Declared as `StructF5170 D_800F5170_captureModel` (gadget.h declares `struct CaptureModel D_800F5170_captureModel`):
+// the shipped code in this file needs it.
+extern StructF5170 D_800F5170_captureModel;
 
 // One room model per monkey caught in this room: binds models unkC.. (table entry unkE) for the first
 // `count` of unk8 slots.

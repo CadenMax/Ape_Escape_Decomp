@@ -12,6 +12,8 @@
 #include "sprt.h"
 #include "boxing.h"
 
+#ifndef DECLARES_D_80135D28_primCursor
 extern Sprt *D_80135D28_primCursor;
+#endif
 
 #endif

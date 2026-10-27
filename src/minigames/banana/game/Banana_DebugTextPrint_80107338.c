@@ -1,8 +1,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "banana.h"
-
-extern s32 MoveImage_80108BD8(RECT *rect, s32 x, s32 y);
+#include "mini3_libgpu.h"
 
 void Banana_DebugTextPrint_80107338(BananaDebugText *o, BananaDisp *a, s32 x, s32 y, u8 *str, s32 unused) {
     RECT r;

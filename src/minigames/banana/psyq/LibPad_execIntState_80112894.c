@@ -1,10 +1,8 @@
 #include "ctx.h"
+#include "mini3_libpad.h"
 
-extern s32 D_80118C44_padSioState;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 (*D_80118C84_padIntFunc[])(s32);
-extern void (*D_80118C00_padFuncNextPort)(s32);
-extern void setRC2wait(s32);
-extern s32 _padClrIntSio0(void);
 
 // Psy-Q LIBPAD padmain.obj internal, a variant of main's LIBPAD_PADMAIN_794 (0.87 op match; 50 vs 60 instructions): port transfer step.
 void LibPad_execIntState_80112894(s32 port) {

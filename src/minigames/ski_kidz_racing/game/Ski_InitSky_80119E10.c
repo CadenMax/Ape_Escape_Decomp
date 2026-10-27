@@ -1,5 +1,7 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_Fatal_8011F598
+#define DECLARES_SetSprt
+#define DECLARES_D_801403FC_terrainPrimBufs
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
@@ -8,16 +10,13 @@
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Ski_Fatal_8011F598(void);
 
-extern u8 *D_801403FC_terrainPrimBufs;
-extern SkiSkyPanel D_80177F00_skyPanels[];
-extern void SetTile(TILE *);
+// Declared as taking p as Sprt * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this file
+// needs it.
 extern void SetSprt(Sprt *);
-extern void SetShadeTex(void *, s32);
-extern void SetDrawMode(DR_MODE *, s32, s32, s32, RECT *);
-extern void SetTexWindow(DR_TWIN *, RECT *);
-extern void SetPolyFT4(POLY_FT4 *);
-extern void SetSemiTrans(void *, s32);
-extern s32 GetTPage(s32, s32, s32, s32);
+
+// Declared as `u8 *D_801403FC_terrainPrimBufs` (ski.h declares `s32 D_801403FC_terrainPrimBufs`): the shipped code in
+// this file needs it.
+extern u8 *D_801403FC_terrainPrimBufs;
 
 void Ski_InitSky_80119E10(s32 unused) {
     RECT r;

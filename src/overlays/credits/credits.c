@@ -8,6 +8,11 @@
 // 2.8.1 -O2 -G0 and gas; Credits_Update_80136730, Credits_UpdateParticles_80136E7C,
 // Credits_UpdateMeshColours_8013748C: GCC 2.8.1 -O2 -G0 -mhard-float with gas; Credits_Main_80136000: GCC 2.8.1 -O2
 // -G0 -mhard-float with maspsx.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_ClearImage
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"
@@ -16,6 +21,25 @@
 #include "cd.h"
 #include "pad.h"
 #include "mem.h"
+#include "libetc.h"
+#include "libgte.h"
+#include "debug.h"
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as `POLY_G4 *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
+// needs it.
+extern POLY_G4 *D_800EC414_gamePrim;
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -129,6 +153,14 @@ typedef struct {
     u32 rgb;
 } MESH_POINT;
 
+void Credits_Init_80136590(void);
+s32 Credits_Update_80136730(void);
+void Credits_ClearParticles_80136E58(void);
+void Credits_UpdateParticles_80136E7C(void);
+void Credits_InitMesh_80137374(void);
+void Credits_DrawMesh_801376EC(void);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Bytes8 D_80137830_clearRect;
 extern u8 D_80137840_loadListEnd1[];
 extern u8 D_80137860_loadListEnd2[];
@@ -137,33 +169,11 @@ extern u8 D_80137880_glyphWidths[];
 extern Credits D_801380C0_creditsState;
 extern Bytes8 D_80137838_vramClearRect;
 extern u8 D_80137990_staffText[];
-extern u16 D_800AE9D0_rand1;
 extern u16 D_80137988_pictureTpages[];
 extern u16 D_8013798C_pictureCluts[];
 extern Particle D_801380E8_particles[];
 extern u16 D_801380B0_particleCluts[];
 extern Cell *D_80138568_mesh;
-extern POLY_G4 *D_800EC414_gamePrim;
-
-extern void ResetGraph(s32);
-extern void ClearImage(void *, s32, s32, s32);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void DebugText_Reset_8008C470(void);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern void LoadImage(RECT *arg0, void *arg1);
-extern s32 Sound_FadeOutBGM_800876E4(void);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-
-void Credits_Init_80136590(void);
-s32 Credits_Update_80136730(void);
-void Credits_ClearParticles_80136E58(void);
-void Credits_UpdateParticles_80136E7C(void);
-void Credits_InitMesh_80137374(void);
-void Credits_DrawMesh_801376EC(void);
 
 s32 Credits_Main_80136000(void) {
     Bytes8 rect;

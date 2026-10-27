@@ -11,21 +11,17 @@
 #include "gadget.h"
 #include "zako.h"
 #include "mem.h"
+#include "libetc.h"
+#include "pad.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 // File lists for rooms 0x63..0x67 (switch cases 0..4); entry [3] (dest 0x801A0800) is redirected to the
 // recorded-input buffer.
 extern LoadEntry D_80136240_room63LoadList[];
-
 extern LoadEntry D_80136270_room64LoadList[];
 extern LoadEntry D_801362A0_room65LoadList[];
 extern LoadEntry D_801362D0_room66LoadList[];
 extern LoadEntry D_80136300_room67LoadList[];
-extern void *D_800A8B30_demoInput;
-extern Monkey D_800E55C0_monkeys[];
-extern Gadgets D_800F51E0_gadgets;
-
-extern void VSync(s32);
-extern s32 Game_InGame_8005BF90(void);
 
 // Entry of overlay file 0x1B0, which no mode-table row loads (forced in PCSX-Redux: room 0x63 gameplay). Plays
 // demo room 0x63 + game.cutscene (+0x8162, not demoIdx) with this overlay's own load lists, allocating the

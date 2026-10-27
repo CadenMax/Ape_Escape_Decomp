@@ -9,11 +9,9 @@
 #include "game.h"
 #include "roomobj.h"
 #include "sound.h"
-
-extern s32 D_800EC2CC_playerPosZ;
-extern u16 D_800E6A7E_zako0Status;
-
-extern void TVTower_Boss_Start_80140760(void);
+#include "tvtowerboss.h"
+#include "player.h"
+#include "zako.h"
 
 s32 Mechanism_BossEventInit_8013D000(Mechanism *ev) {
     ev->unk6 = 0;

@@ -1,23 +1,18 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_Rand_8011EF80
+#define DECLARES_D_801404D8_fastestLapHolders
 #include "ctx.h"
 #include "ski.h"
 
 // Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
 s32 Ski_Rand_8011EF80(void);
 
-extern u16 D_8014040C_options;
-extern s16 D_8014043A_course;
-extern s16 D_80140380_player1Char;
+// Declared as `s16 D_801404D8_fastestLapHolders[4]` (ski.h declares `s16 D_801404D8_fastestLapHolders[3]`): the shipped
+// code in this file needs it.
 extern s16 D_801404D8_fastestLapHolders[4];
-extern s16 D_80139AB4_rivalTypesUnlocked[];
-extern s16 D_80139A94_rivalTypes[][5];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern SkiTime D_80139AC0_rivalTimes[][10];
-extern SkiTime D_80179BB8_racerTimes[];
-extern SkiTime D_80179D68_fastestLapTimes[];
-extern s16 D_80179D38_rankOrder[];
-extern s16 D_80179C48_timeFlash[];
-extern s16 D_80179D58_gridOrder[];
 
 void Ski_RollRivalTimes_80122FD0(void) {
     s16 i;

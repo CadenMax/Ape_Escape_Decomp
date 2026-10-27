@@ -1,27 +1,18 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_8016A3A0_padBufs
 #include "ctx.h"
 #include "pad.h"
+#include "boxing.h"
 
+// Declared as `PadRecv D_8016A3A0_padBufs[2]` (boxing.h declares `PadRecv D_8016A3A0_padBufs[]`): the shipped code in
+// this file needs it.
 extern PadRecv D_8016A3A0_padBufs[2];
-extern s16 D_80135E4A_notPaused;
-extern s16 D_80135D00_frameCount;
-extern u16 D_80135D08_gameFlags;
-extern s16 D_80135D1A_sceneTimer;
-extern s16 D_80135D4C_stickX;
-extern s16 D_80135D4E_stickY;
-extern s16 D_80135D6C_leftStickX;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_80135D6E_leftStickXP2;
-extern s16 D_80135D70_leftStickY;
 extern s16 D_80135D72_leftStickYP2;
-extern s16 D_80135D74_rightStickX;
 extern s16 D_80135D76_rightStickXP2;
-extern s16 D_80135D78_rightStickY;
 extern s16 D_80135D7A_rightStickYP2;
-extern void Boxing_ReadStick_80111120(s16 x, s16 y);
-extern void Boxing_UpdateBoxers_80108668(void);
-extern void Boxing_UpdateParticles_80110394(void);
-extern void Boxing_UpdateVibration_80113188(void);
-extern void Boxing_UpdateTrainingMeter_8010E4B4(void);
-extern void Boxing_UpdateCrowdNoise_8010D8FC(void);
 
 void Boxing_UpdateFight_80114818(void) {
     if (D_80135E4A_notPaused != 0) {

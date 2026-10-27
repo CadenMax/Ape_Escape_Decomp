@@ -1,10 +1,15 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_DrawCoursePreview_801051E8
 #define DECLARES_Ski_Fatal_8011F598
+#define DECLARES_SetDrawEnv
+#define DECLARES_D_801404D0_courseRanks
 #include "ctx.h"
 #include "libgpu.h"
 #include "ski.h"
 #include "padbuttons.h"
+#include "libetc.h"
+#include "libc.h"
+#include "libgte.h"
 
 // Declared as returning s32 and taking v as s32 * and p, tpage and clut as s32 (the definition returns struct PGT4 *
 // and takes SVECTOR *, struct PGT4 *, s16 and s16): the shipped code in this file needs it.
@@ -13,7 +18,18 @@ s32 Ski_DrawCoursePreview_801051E8(u32 *ot, s32 *v, s32 p, s32 tpage, s32 clut);
 // Declared as unprototyped (no argument conversions) (the definition takes s32): the shipped code in this file needs
 // it.
 void Ski_Fatal_8011F598();
-extern int abs(int);
+
+// Declared as taking dr_env as void * (Sony's declaration in libgpu.h: void SetDrawEnv(DR_ENV *dr_env, DRAWENV *env)):
+// the shipped code in this file needs it.
+extern void SetDrawEnv(void *, DRAWENV *);
+
+// Declared as `s16 D_801404D0_courseRanks[]` (ski.h declares `s16 D_801404D0_courseRanks[3]`): the shipped code in this
+// file needs it.
+extern s16 D_801404D0_courseRanks[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_80139904_recordTimeStr[];
+extern u8 D_80139914_fastestLapStr[];
 
 typedef struct {
     u8 len[4];
@@ -30,64 +46,6 @@ typedef struct {
 typedef struct {
     u8 dat[0x40];
 } DrEnv;
-
-extern s32 D_801403FC_terrainPrimBufs;
-extern s32 D_80140440_courseData;
-extern s32 *D_8014038C_courseSelectPack;
-extern s32 D_80140394_padHeld;
-extern u32 *D_801403A4_curOt;
-extern s16 D_801403D0_bufIdx;
-extern s16 D_801403E6_timTpage;
-extern s16 D_801403D4_timClut;
-extern s16 D_80140408_rightStickY;
-extern s16 D_8014040A_rightStickYP2;
-extern s16 D_8014040E_propTextCount;
-extern s16 D_801403D8_textGlyphCount;
-extern u16 D_80140366_textClut;
-extern s32 D_80140434_padPressed;
-extern s16 D_8014043A_course;
-extern u16 D_801384B4_menuScrollCurve[];
-extern s16 D_801404D0_courseRanks[];
-extern MATRIX D_80142C08_viewMatrix;
-extern DRAWENV D_80179C80_drawEnvs[];
-extern DR_MODE D_8015F228_textDrawModes[];
-extern SPRT_8 D_80140D30_textGlyphs[][0x80];
-extern u8 D_80139904_recordTimeStr[];
-extern u8 D_80139914_fastestLapStr[];
-// A second lap-time table: Ski_UpdateRacer_80112690 stores a better lap here instead of in fastestLapTimes when the
-// racer's flags & 0x200 (set when it leaves its gate segment), and shows the "REFERENCE RECORD" banner
-// D_801398F0_strReferenceRecord when that lap also beats fastestLapTimes for player 1's character. The course
-// select prints it under FASTEST LAP (another CLUT) when it beats fastestLapTimes.
-extern SkiTime D_80179C18_record2Times[];
-extern SkiTime D_80179C38_recordTimes[];
-extern SkiTime D_80179D68_fastestLapTimes[];
-
-extern void DrawSync(s32);
-extern void Ski_Free_8011F244(void *ptr);
-extern void SetSprt(SPRT *);
-extern void SetSemiTrans(void *, s32);
-extern void SetShadeTex(SPRT *, s32);
-extern void SetTile(TILE *);
-extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
-extern s32 GetTPage(s32, s32, s32, s32);
-extern void Ski_InitMenuBackground_80104C60(s16 theme);
-extern void VSync(s32);
-extern void SetDispMask(s32);
-extern void Ski_ResetOTs_80123760(void);
-extern void Ski_UpdatePads_8011F930(void);
-extern void Ski_StartFrame_8011FADC(s16 stick);
-extern void Ski_DrawMenuBackground_80105118(void);
-extern void AddPrim(u32 *, void *);
-extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
-extern void SetDrawEnv(void *, DRAWENV *);
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void SetGeomScreen(s32);
-extern void SetGeomOffset(s32, s32);
-extern void ClearOTag(u32 *, s32);
-extern void AddPrims(u32 *, void *, void *);
-extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 
 static inline void setspr(SPRT *s, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 clut) {
     SetSprt(s);

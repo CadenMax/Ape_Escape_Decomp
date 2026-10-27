@@ -2,11 +2,6 @@
 #include "skiracer.h"
 #include "ski.h"
 
-extern s16 D_801403AC_loopSoundCount;
-extern SkiLoopSound D_80141D80_loopSounds[];
-extern SkiLoopVoices D_8016F258_loopSEVoices[];
-extern s16 Ski_PlaySEPan_8011F358(s16, s16, s16, s16);
-
 void Ski_StartLoopSE_80112354(void) {
     s16 i;
 

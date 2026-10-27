@@ -1,14 +1,20 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_Fatal_8011F598
+#define DECLARES_D_801404DE_hasReplay
 #include "ctx.h"
 #include "skiracer.h"
 #include "libgpu.h"
 #include "ski.h"
 #include "padbuttons.h"
+#include "libetc.h"
+#include "libc.h"
 
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Ski_Fatal_8011F598(void);
-extern int abs(int);
+
+// Declared as `s16 D_801404DE_hasReplay __attribute__((section(".data")))` (ski.h declares `s16 D_801404DE_hasReplay`):
+// the shipped code in this file needs it.
+extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
 
 typedef struct {
     s16 tp;
@@ -34,57 +40,15 @@ typedef struct {
     s16 yb[4];
 } Work;
 
-extern s32 D_801403FC_terrainPrimBufs;
-extern s32 *D_80140354_hubMenuPack;
-extern u16 D_801403F8_raceFlags;
-extern s16 D_80140380_player1Char;
-extern s16 D_801403A0_player2Char;
-extern s32 D_80140394_padHeld;
-extern s16 D_80140430_bgmVolume;
-extern u32 *D_801403A4_curOt;
-extern s16 D_801403D0_bufIdx;
-extern s16 D_8014040E_propTextCount;
-extern s16 D_801403D8_textGlyphCount;
-extern s16 D_80140366_textClut;
-extern s16 D_8014043A_course;
-extern s32 D_80140434_padPressed;
-extern s32 D_80140450_pad1Pressed;
-extern s16 D_80140364_activePad;
-
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_801385AC_hubMenuLabelRows[];
 extern u16 D_8013863C_charNameU[];
-extern SkiRacer D_80141E30_racers[];
-extern u16 D_801384B4_menuScrollCurve[];
 extern Pic D_801385DC_hubMenuPics[];
-extern s16 D_80179D58_gridOrder[];
 extern u8 *D_80139948_gridLabels[];
 extern u8 *D_8013995C_courseNames[];
 extern u8 D_801402BC_vsStr[];
-extern SPRT_8 D_80140D30_textGlyphs[][0x80];
-extern DR_MODE D_8015F228_textDrawModes[];
 extern s16 D_80138594_hubMenuSE[];
 extern s16 D_801385C4_hubMenuActions[];
-extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
-
-extern void DrawSync(s32);
-extern void Ski_Free_8011F244(void *ptr);
-extern void SetSprt(SPRT *);
-extern void SetSemiTrans(void *, s32);
-extern void SetShadeTex(SPRT *, s32);
-extern void SetTile(TILE *);
-extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
-extern void Ski_InitMenuBackground_80104C60(s16 theme);
-extern void SetDispMask(s32);
-extern void Ski_ResetOTs_80123760(void);
-extern void Ski_StopAllSE_8011F424(void);
-extern void VSync(s32);
-extern void Ski_StartLoopSE_80112354(void);
-extern void Ski_PlayBGM_8011E9FC(s16 bgm);
-extern void Ski_UpdatePads_8011F930(void);
-extern void Ski_StartFrame_8011FADC(s16 stick);
-extern void Ski_DrawMenuBackground_80105118(void);
-extern void AddPrim(u32 *, void *);
-extern s16 Ski_PlaySE_8011F2E0(s16 idx);
 
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;

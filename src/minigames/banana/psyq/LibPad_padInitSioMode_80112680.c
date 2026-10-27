@@ -1,14 +1,16 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80118C20_padFuncRecvAuto
+#define DECLARES_D_80118C24_padFuncClrCmdNo
 #include "ctx.h"
 #include "mini3_libpad.h"
 
-extern SioRegs *D_80118C64_sioRegs;
-extern volatile s32 *D_80118C60_intrStat;
-extern s32 D_80118C40_padSioChan;
-extern s32 D_80118C58_padFixResult[];
+// Declared as `void (*D_80118C20_padFuncRecvAuto)(void *)` (mini3_libpad.h declares `void
+// *D_80118C20_padFuncRecvAuto`): the shipped code in this file needs it.
 extern void (*D_80118C20_padFuncRecvAuto)(void *);
+
+// Declared as `void (*D_80118C24_padFuncClrCmdNo)(void *)` (mini3_libpad.h declares `void
+// *D_80118C24_padFuncClrCmdNo`): the shipped code in this file needs it.
 extern void (*D_80118C24_padFuncClrCmdNo)(void *);
-extern void setRC2wait(s32);
-extern void LibPad_padWaitRXready_80112DF8(void);
 
 // Psy-Q LIBPAD _padInitSioMode (main 0x8002C420, same slot between _padStopCom and PADMAIN_794): SIO0 reset, mode 0xD, baud 0x88.
 s32 LibPad_padInitSioMode_80112680(PadPort *p) {

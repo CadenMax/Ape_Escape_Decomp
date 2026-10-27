@@ -217,4 +217,7 @@ typedef struct Room46BossDebris {
     u8 life;                // 0xA 0x28-0x47 at spawn, 0 = free
 } Room46BossDebris;
 
+// src/overlays/specter_land_room46/specter_land_room46_boss.c
+extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
+
 #endif

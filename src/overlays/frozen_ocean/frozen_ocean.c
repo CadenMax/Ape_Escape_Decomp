@@ -6,8 +6,12 @@
 // shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the
 // overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned
 // for each of its functions (tools/compiler_assignments.json).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Camera_SetAllZonesPersistent_8004BD2C
+#define DECLARES_RotMatrixYXZ
+#define DECLARES_memset
+#define DECLARES_RotMatrixZYX
+#define DECLARES_D_800EC2F8_playerFloorObj
 #include "ctx.h"
 #include "player.h"
 #include "zakoshots.h"
@@ -25,9 +29,22 @@
 #include "matrix.h"
 #include "pad.h"
 #include "sound.h"
+#include "libgte.h"
 
 // Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
 void Camera_SetAllZonesPersistent_8004BD2C(RoomObj *);
+
+// Declared as returning void and taking r as void * and m as void * (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixYXZ(void *, void *);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *RotMatrixZYX(SVECTOR *r,
+// MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixZYX(SVECTOR *, s32);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -120,53 +137,26 @@ typedef struct XZ {
     s16 z;
 } XZ;
 
-extern ZakoType07Collider D_80140B80_type07BackCollider;
-extern Deb D_80140BC8_type07Debris[16];
-extern u16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
-extern u8 D_800E7DC0_projVerts;
-
-extern RingEffect D_801409C0_type07StompRings[];
-extern u8 D_80140A68_type07StompChunks[];
-extern SVECTOR D_80140BB8_type07BackTarget;
-extern s32 D_80140BC0_type07BackTargetOn;
-extern u8 D_800E78A5_zakoAreaDisp;
-extern u8 D_80140A74_type38LandRings[];
-extern u8 D_80140AC8_type23Chunks[];
-extern Wind D_80141B38_snowWind;
-extern MATRIX D_800E7980_viewMatrix;
-extern Drop D_80141408_snowFlakes[];
+// Declared as `S16w D_800EC2F8_playerFloorObj` (player.h declares `s16 D_800EC2F8_playerFloorObj`): the shipped code in
+// this file needs it.
 extern S16w D_800EC2F8_playerFloorObj;
-extern s16 D_80141B3C_countMoveSe;
-
-// Called through a cast where the bytes need it: calls that pass 3 arguments.
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void RotMatrixYXZ(void *, void *);
-extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern s32 Vec_Length_80046638(s32 x, s32 y, s32 z);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void memset(void *, s32, s32);
-extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
-extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern s32 SquareRoot0(s32);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern void RotMatrixZYX(SVECTOR *, s32);
-extern CollisionShape *Collision_AllocShape_80072280(void);
 
 void ZakoAI_Type07_UpdateDebris_8013D488(void);
 
 // ---- Frozen Ocean ---------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern ZakoType07Collider D_80140B80_type07BackCollider;
+extern Deb D_80140BC8_type07Debris[16];
+extern RingEffect D_801409C0_type07StompRings[];
+extern u8 D_80140A68_type07StompChunks[];
+extern SVECTOR D_80140BB8_type07BackTarget;
+extern s32 D_80140BC0_type07BackTargetOn;
+extern u8 D_80140A74_type38LandRings[];
+extern u8 D_80140AC8_type23Chunks[];
+extern Wind D_80141B38_snowWind;
+extern Drop D_80141408_snowFlakes[];
+extern s16 D_80141B3C_countMoveSe;
 
 // Stage camera motion hook at 0x8013D000 (D_800AF220_camMotionHooks entries 1/4/5/6/10/12, run by Camera_CallMotionHook_8004D8A0 when a camera script sets motionHook): eases the target 0x190 above Spike and the eye 0x400 above him, behind the aim point (Camera_GetAimPoint_8004B914) rotated by 0x111.
 void FrozenOcean_CameraHook_8013D000(MyActor *cam) {

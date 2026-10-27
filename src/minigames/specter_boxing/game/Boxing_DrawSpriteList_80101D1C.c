@@ -1,15 +1,21 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetDrawMode
+#define DECLARES_D_80135EA0_textures
 #include "ctx.h"
 #include "libgpu.h"
 #include "sprt.h"
 #include "boxing.h"
+#include "mini2_sprt.h"
 
-extern Sprt *D_80135D28_primCursor;
+// Declared as taking p as Sprt * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int dfe,
+// int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
+extern void SetDrawMode(Sprt *, s32, s32, s32, s32);
+
+// Declared as `u16 D_80135EA0_textures[]` (boxing.h declares `Tex D_80135EA0_textures[]`): the shipped code in this
+// file needs it.
 // D_80135EA0_textures is a Tex array (boxing.h); this drawer reads an entry as eight halfwords (t[0] tpage, t[1] clut,
 // t[2] / t[3] image size, t[4] uv0): Tex member reads schedule differently in the bytes
 extern u16 D_80135EA0_textures[];
-extern u32 *D_80135D50_hudOt;
-extern void AddPrim(u32 *, Sprt *);
-extern void SetDrawMode(Sprt *, s32, s32, s32, s32);
 
 void Boxing_DrawSpriteList_80101D1C(s16 *rec) {
     u16 *t;

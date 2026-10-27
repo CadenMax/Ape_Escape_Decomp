@@ -1,12 +1,10 @@
 #include "ctx.h"
+#include "boxing.h"
 
 typedef struct {
     s16 value;                          // abs(v)
     u8 digits[4];                       // 4 decimal digits of value, most significant first
 } Digits;
-
-extern s16 D_80135DD6_crowdFadeRate;
-extern s16 D_80135C3C_digitDivisors2[4];
 
 void Boxing_SetCrowdFade_8011057C(s16 rate) {
     D_80135DD6_crowdFadeRate = rate;

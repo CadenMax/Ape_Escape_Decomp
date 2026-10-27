@@ -14,6 +14,8 @@
 #define DECLARES_Zako_OrbitPoint_80056258
 #define DECLARES_Zako_ShakeCamera_800553EC
 #define DECLARES_Zako_SpawnType_80056BE4
+#define DECLARES_memset
+#define DECLARES_ScaleMatrix
 #include "ctx.h"
 #include "effect.h"
 #include "pad.h"
@@ -27,6 +29,7 @@
 #include "collision.h"
 #include "matrix.h"
 #include "roommodel.h"
+#include "libgte.h"
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
@@ -49,6 +52,27 @@ void Zako_ShakeCamera_800553EC(Zako *z, s32 shake);
 // the shipped code in this file needs it.
 s32 Zako_SpawnType_80056BE4(s32 type, s32 pos, s32 parent);
 
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as returning void and taking m as s32 and v as s32 * (Sony's declaration in libgte.h: MATRIX
+// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
+extern void ScaleMatrix(s32, s32 *);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_80141064_type04SmashChunks[];
+extern s32 D_80141154_type04SmashPending;
+extern s32 D_80141150; // set 0 by ZakoAI_Type04_Init_8013D95C; nothing reads it
+extern s32 D_80141158_type01BombHit;
+extern s32 D_80141160_type01StopAngle;
+extern CollisionShape D_80141168_type01BodyBox;
+extern s32 D_8014115C_type01OrbitRadius;
+extern u8 D_80141058_type2FFlameEffect[];
+extern RingEffect D_80140F10_type2FRingEffect;
+extern ShotModel D_80141240_type28ShotModel[];
+extern ZakoType28Shot D_801411A0_type28Shots[];
+
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 typedef struct Unk88 {
@@ -60,41 +84,6 @@ typedef struct {
     s32 unk00;
     s32 unk04;
 } Struct8013F300;
-
-extern u16 D_800AE9D0_rand1;
-extern u8 D_80141064_type04SmashChunks[];
-extern u8 D_800B1DB0_ringTemplate3[];
-extern s32 D_80141154_type04SmashPending;
-extern s32 D_80141150; // set 0 by ZakoAI_Type04_Init_8013D95C; nothing reads it
-extern s32 D_80141158_type01BombHit;
-extern s32 D_80141160_type01StopAngle;
-extern CollisionShape D_80141168_type01BodyBox;
-extern u8 D_800E78A5_zakoAreaDisp;
-extern s32 D_8014115C_type01OrbitRadius;
-extern s32 D_800EC2C4_playerPosX;
-extern s32 D_800EC2C8_playerPosY;
-extern s32 D_800EC2CC_playerPosZ;
-extern u16 D_800AE9D2_rand2;
-extern u8 D_80141058_type2FFlameEffect[];
-extern RingEffect D_80140F10_type2FRingEffect;
-extern u8 D_800B1FFC_explosionDisc[];
-extern ShotModel D_80141240_type28ShotModel[];
-extern u8 D_800E7DC0_projVerts[];
-extern ZakoType28Shot D_801411A0_type28Shots[];
-
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void memset(void *, s32, s32);
-extern s32 Math_AngleXZ_80046360(s32, s32);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void Zako_PlaceRandomAroundHome_80056D00(Zako *z, s16 radius);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern s32 Math_Sqrt_800465A4(s32);
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void ScaleMatrix(s32, s32 *);
-extern s32 SquareRoot0(s32);
 
 void ZakoAI_Type28_UpdateShots_801403C0(void);
 

@@ -1,11 +1,16 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80117700_cdStatus
 #include "ctx.h"
+#include "libetc.h"
+#include "mini3_libcd.h"
 
-extern s32 D_801176F4_cdReadyCallback;
-extern s32 D_801176F0_cdSyncCallback;
-extern s32 D_80117704_cdStatus1; // result byte 1 of the last CD interrupt that also set D_80117700_cdStatus (libcd CD_status1)
+// Declared as `s32 D_80117700_cdStatus` (mini3_libcd.h declares `u8 D_80117700_cdStatus`): the shipped code in this
+// file needs it.
 extern s32 D_80117700_cdStatus;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_8010FC48_callback[];
-extern void ResetCallback(void);
+
 extern void InterruptCallback(s32, u8 *);
 
 void CD_initintr_8010F6BC(void) {

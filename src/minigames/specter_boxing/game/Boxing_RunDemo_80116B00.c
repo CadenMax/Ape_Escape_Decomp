@@ -1,21 +1,18 @@
+// mini2_inline.h's frame step declares ClearOTag and AddPrims with the call types this unit's shipped code needs.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_ClearOTag
+#define DECLARES_AddPrims
+#define DECLARES_D_80135D08_gameFlags
 #include "ctx.h"
+#include "libetc.h"
 
+// Declared as `s16 D_80135D08_gameFlags` (boxing.h declares `u16 D_80135D08_gameFlags`): the shipped code in this file
+// needs it.
 extern s16 D_80135D08_gameFlags;
+
 #define MINI2_FRAME_STEP_A
 #include "mini2_inline.h"
 #include "boxing.h"
-
-extern s16 D_80135E2A_cpuStrength;
-extern s16 D_80135D00_frameCount;
-extern s32 D_80135D20_padHeld;
-extern s16 D_80135D1A_sceneTimer;
-extern s16 D_80135E1C_clockSeconds;
-extern s16 D_80135E44_secondFrames;
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void Boxing_StartCameraOrbit_80110364(s16 pitch);
-extern void Boxing_ResetRound_8010A19C(void);
-extern s16 Boxing_TitleMenu_801168C0(s16);
 
 s16 Boxing_RunDemo_80116B00(void) {
     s16 i;

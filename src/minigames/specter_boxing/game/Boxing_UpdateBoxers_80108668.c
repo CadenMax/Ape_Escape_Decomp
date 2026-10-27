@@ -1,11 +1,16 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Boxing_Atan2_80110B90
 #define DECLARES_Boxing_CountTrainingHit_80110650
 #define DECLARES_Boxing_SetVibLargeTimer_80117FD0
 #define DECLARES_Boxing_SetVibSmallTimer_80117FB8
+#define DECLARES_D_80135D6C_leftStickX
+#define DECLARES_D_80135D70_leftStickY
+#define DECLARES_D_80135D74_rightStickX
+#define DECLARES_D_80135D78_rightStickY
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+#include "libgte.h"
 
 // Declared as returning s32 and taking x and y as s32 (the definition returns s16 and takes them as s16): the shipped
 // code in this file needs it.
@@ -20,33 +25,27 @@ void Boxing_SetVibLargeTimer_80117FD0(s32 idx, s32 val);
 // Declared as taking val as s32 (the definition takes s16): the shipped code in this file needs it.
 void Boxing_SetVibSmallTimer_80117FB8(s32 idx, s32 val);
 
-extern Boxer D_80146380_boxers[];
+// Declared as `s16 D_80135D6C_leftStickX[2]` (boxing.h declares `s16 D_80135D6C_leftStickX`): the shipped code in this
+// file needs it.
+extern s16 D_80135D6C_leftStickX[2];
+
+// Declared as `s16 D_80135D70_leftStickY[2]` (boxing.h declares `s16 D_80135D70_leftStickY`): the shipped code in this
+// file needs it.
+extern s16 D_80135D70_leftStickY[2];
+
+// Declared as `s16 D_80135D74_rightStickX[2]` (boxing.h declares `s16 D_80135D74_rightStickX`): the shipped code in
+// this file needs it.
+extern s16 D_80135D74_rightStickX[2];
+
+// Declared as `s16 D_80135D78_rightStickY[2]` (boxing.h declares `s16 D_80135D78_rightStickY`): the shipped code in
+// this file needs it.
+extern s16 D_80135D78_rightStickY[2];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Boxer D_80146BA8_boxer2;
-extern s16 D_8012E354_sinTable[];
 extern u16 D_8012CD78_downCountSEOffsets[];
 extern u16 D_8012CD88_clashSEOffsets[];
 extern u16 D_8012CD98_hardHitSEOffsets[];
-
-extern u16 D_80135D08_gameFlags;
-extern s16 D_80135D0A_playerFlags;
-extern s16 D_80135D2C_downTimer;
-extern s16 D_80135D2E_downCount;
-extern s16 D_80135D6C_leftStickX[2];
-extern s16 D_80135D70_leftStickY[2];
-extern s16 D_80135D74_rightStickX[2];
-extern s16 D_80135D78_rightStickY[2];
-extern s16 D_80135DB8_getUpInputLock;
-extern s16 D_80135DC4_scoreBalance;
-
-extern void Boxing_CpuControl_80112378(Boxer *);
-extern void Boxing_UpdateBoxer_80108468(Boxer *);
-extern s32 Boxing_Length3_801109D0(s32, s32, s32);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void Boxing_SpawnHitSparks_8010C88C(s16, s16, s16, s16, SVECTOR *);
-extern s16 Boxing_PlaySEPan_801120A0(s16, s16, s16, s16);
-extern s32 Boxing_Hypot_80111B30(s32, s32);
-extern SVECTOR *Boxing_ApplyHeadHit_80108280(Boxer *, MATRIX *, SVECTOR *, s16);
 
 #define abs(x) ((x) < 0 ? -(x) : (x))
 

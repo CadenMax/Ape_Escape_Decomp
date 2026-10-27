@@ -2,8 +2,6 @@
 #include "boxer.h"
 #include "boxing.h"
 
-extern u8 *D_80135D84_anims;
-
 void Boxing_StartAnimScript_8010A3CC(Boxer *o, u16 *p) {
     u16 flags;
     s16 v;

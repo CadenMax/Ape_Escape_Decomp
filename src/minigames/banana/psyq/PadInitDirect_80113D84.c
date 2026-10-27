@@ -1,25 +1,34 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_bzero
+#define DECLARES_D_80118C00_padFuncNextPort
+#define DECLARES_D_80118C08_padFuncGetTxd
+#define DECLARES_D_80118C14_padFuncPort2Info
 #include "ctx.h"
 #include "mini3_libpad.h"
 
-extern s32 D_80118C38_padIntExec;
-extern s32 D_80118C4C_padModeMtap;
+// Declared as returning void and taking argument 1 as void * (Sony's declaration in libc.h: void *bzero(u8 *, int)):
+// the shipped code in this file needs it.
+extern void bzero(void *, s32);
+
+// Declared as `void *D_80118C00_padFuncNextPort` (mini3_libpad.h declares `void (*D_80118C00_padFuncNextPort)(s32)`):
+// the shipped code in this file needs it.
 extern void *D_80118C00_padFuncNextPort;
-extern void *D_80118C04_padFuncClrInfo;
+
+// Declared as `void *D_80118C08_padFuncGetTxd` (mini3_libpad.h declares `s32 (*D_80118C08_padFuncGetTxd)(PadPort *,
+// s32)`): the shipped code in this file needs it.
 extern void *D_80118C08_padFuncGetTxd;
-extern void *D_80118C0C_padFuncCurrLimit;
-extern void *D_80118C10_padFuncPtr2Port;
+
+// Declared as `void *D_80118C14_padFuncPort2Info` (mini3_libpad.h declares `PadPort
+// *(*D_80118C14_padFuncPort2Info)()`): the shipped code in this file needs it.
 extern void *D_80118C14_padFuncPort2Info;
-extern void *D_80118C24_padFuncClrCmdNo;
-extern PadPort *D_80118C34_padPorts;
-extern PadPort D_8011CBA0_padPortBufs[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern void *D_80118C10_padFuncPtr2Port;
 extern u8 D_8011CB10_rxrawdata[][0x23];
 extern u8 D_8011CB58_txrawdata[][0x23];
-extern void LibPad_padInitDirSeq_801143E4(void);
-extern void bzero(void *, s32);
-extern void LibPad_padSetVsyncParam_8011235C(void);
+
 extern s32 func_80113F4C();
 extern s32 func_8011410C();
-extern u8 *LibPad_port2PadInfo_801143C0(s32 port);
 
 void PadInitDirect_80113D84(u8 *buf0, u8 *buf1) {
     PadPort *p;

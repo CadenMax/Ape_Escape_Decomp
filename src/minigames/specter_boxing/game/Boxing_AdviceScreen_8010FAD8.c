@@ -1,56 +1,35 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memcpy
+#define DECLARES_SetDrawOffset
+#define DECLARES_D_80135D40_camRot
 #include "ctx.h"
 #include "boxer.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
 #include "padbuttons.h"
+#include "libetc.h"
+#include "libgte.h"
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memcpy()): the shipped code in
+// this file needs it.
+extern void memcpy(void *, void *, s32);
+
+// Declared as taking p as void * and ofs as Vec2s * (Sony's declaration in libgpu.h: void SetDrawOffset(DR_OFFSET *p,
+// u16 *ofs)): the shipped code in this file needs it.
+extern void SetDrawOffset(void *, Vec2s *);
+
+// Declared as `SVECTOR D_80135D40_camRot` (boxing.h declares `s16 D_80135D40_camRot`): the shipped code in this file
+// needs it.
+extern SVECTOR D_80135D40_camRot;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s8 *D_8012D0E8_adviceDemoScripts[];
+extern u8 *D_8012D034_adviceText[];
+extern u8 D_8012F478_pressToReturnText[];
 
 typedef struct {
     u32 a, b, c;
 } Spr;
-
-extern s32 *D_80135D48_models;
-extern u32 *D_80135D50_hudOt;
-extern s16 D_80135D98_bufIdx;
-extern s16 D_80135D1A_sceneTimer;
-extern s16 D_80135D00_frameCount;
-extern s16 D_80135D08_gameFlags;
-extern u16 D_80135D0A_playerFlags;
-extern s32 D_80135D20_padHeld;
-extern s16 D_80135DC2_bgmIndex;
-extern s16 D_80135DCC_bgmVolume;
-extern u32 *D_80135D90_curOt;
-extern Sprt *D_80135D28_primCursor;
-extern SVECTOR D_80135D40_camRot;
-extern s32 D_80135D8C_padPressed;
-
-extern u8 D_80159FA0_boxerModelCopies[];
-extern DRAWENV D_8016A4D0_drawEnvs[];
-extern Boxer D_80146380_boxers[];
-extern u32 D_801473D0_hudOts[][0x10];
-extern s8 *D_8012D0E8_adviceDemoScripts[];
-extern u8 *D_8012D034_adviceText[];
-extern u8 D_8012F478_pressToReturnText[];
-extern MATRIX D_801360E0_camMatrix;
-extern DR_ENV D_8016A3E8_drawEnvPrims[];
-
-extern void memcpy(void *, void *, s32);
-extern void SetDrawOffset(void *, Vec2s *);
-extern void Boxing_InitBoxers_801053FC(void);
-extern void Boxing_ResetRound_8010A19C(void);
-extern void Boxing_ClearOTs_80117EC4(void);
-extern void SetDispMask(s32);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void Boxing_PlayBgm_8011187C(s16 idx);
-extern void Boxing_FadeOutBgm_801121B4(s16 frames);
-extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
-extern void ClearOTag(void *, s32);
-extern void Boxing_DrawBackdrop_8010CCCC(void);
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void Boxing_UpdateBoxer_80108468(Boxer *);
-extern void AddPrim(u32 *, void *);
-extern void AddPrims(u32 *, u32 *, u32 *);
-extern s16 Boxing_PlaySE_80112038(s16 idx);
 
 void Boxing_AdviceScreen_8010FAD8(void) {
     Spr spr[2];

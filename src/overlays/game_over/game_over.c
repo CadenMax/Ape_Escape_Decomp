@@ -6,6 +6,10 @@
 // is one file as far as the layout shows. The file name is ours: no string in the overlay names a source file. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_VectorNormalSS
 #include "ctx.h"
 #include "cd.h"
 #include "game.h"
@@ -20,6 +24,17 @@
 #include "matrix.h"
 #include "mem.h"
 #include "card.h"
+#include "libgte.h"
+#include "libetc.h"
+#include "debug.h"
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
 
 typedef struct {
     u8 tag[3];
@@ -137,42 +152,22 @@ typedef struct { u16 a,xaTrack; s16 startDelay,d; u16 modelFile,f; } Entry; // f
 
 typedef struct { char pad[0x48]; s32 variantIndex,xaTrack,d,startDelay; } State; // frames before the character appears
 
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180_aspectMatrix;
+// Declared as returning void and taking v0 as s32 * and v1 as UnkD * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(s32 *, UnkD *);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern RECT D_80136DF0_clearRect;
 extern u16 D_80136E30_timer;
 extern u8 D_80136E34_loadList[];
 extern Cam D_80137010_camera;
-extern CdManager D_800E3950_cd;
 extern ScriptModel D_80136F00_models[];
-extern MATRIX D_800E7DC0_projVerts;
 extern Unk80136F88 D_80136F88_character;
 extern s32 D_80137060_variantCharacterY;
 extern s32 D_80137058_variantIndex;
 extern Entry D_80136E4C_variants[];
 extern void *D_8013705C_xaTrack;
 extern u16 D_80136E3C_loadListModelFile;
-
-extern void VectorNormal(VECTOR *, VECTOR *);
-extern s32 SquareRoot0(s32);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void ScaleMatrixL(MATRIX *, VECTOR *);
-extern void Mem_Init_8008C0FC(void);
-extern void ClearImage(void *, s32, s32, s32);
-extern void DrawSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern void VSync(s32);
-extern void SetGeomScreen(s32);
-extern void DebugText_Reset_8008C470(void);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern s32 rsin(s32);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void VectorNormalSS(s32 *, UnkD *);
-extern s32 Math_StepToward_800463C4(s32, s32, s32);
-extern s32 Save_StageStatus_80096660(s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 

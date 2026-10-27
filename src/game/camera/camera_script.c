@@ -5,10 +5,31 @@
 // both sides (2 words after Camera_ClearFollowTimers, 1 before EventCam_Clear at 0x8004D110); its rodata
 // (from 0x800A4DD0, incl. "camera script error!!") and data (D_800AF210_zoomBlurTimer,
 // D_800AF211_scriptLookDown) are its own (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
+#define DECLARES_D_800F4670_cameraEye
 #include "ctx.h"
 #include "player.h"
 #include "camera.h"
 #include "game.h"
+#include "libc.h"
+#include "libgte.h"
+#include "matrix.h"
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as `Vec3s D_800F4670_cameraEye` (camera.h declares `u8 D_800F4670_cameraEye[]`): the shipped code in this
+// file needs it.
+extern Vec3s D_800F4670_cameraEye;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_800AF211_scriptLookDown;
+extern s8 D_800E69AB_camScriptCam;
+extern u8 D_800AF210_zoomBlurTimer;
+extern u8 D_800E699D_camZone;
+extern char D_800A4DE4_strCameraScriptError[];
 
 #include "libgpu.h"                     // setaddr / getaddr / addPrim / setlen / getTPage: Sony's P_TAG macros
 #include "sound.h"
@@ -21,29 +42,7 @@ typedef struct EyeWords {
     s32 unk04;
 } EyeWords;
 
-extern u8 D_800AF211_scriptLookDown;
-extern Vec3s D_800B4E48_playerBodyPoint;
-extern CameraActor *D_800B4E00_cameras;
-extern s8 D_800E69AB_camScriptCam;
-extern u8 D_800AF210_zoomBlurTimer;
-extern u16 D_800AE9D0_rand1;
-extern s32 D_800B4E04_radarTarget;
-extern u8 D_800E699D_camZone;
-extern GameHi D_800F4410_gameHi;
-extern Vec3s D_800F4670_cameraEye;
-extern char D_800A4DE4_strCameraScriptError[];
-
 extern void Camera_GetEye_800470EC(EyeWords *);
-extern void Camera_SetCurrent_80046DCC(s32);
-extern void Camera_EndRadarView_80048768(void);
-extern void memset(void *, s32, s32);
-extern void Camera_Free_800472B0(s32);
-extern void Camera_Select_80046E08(void);
-extern void printf(char *, s32);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 Math_AngleXZ_80046360(s32, s32);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
 
 s32 Camera_StartScript_8004BB88(s32 id, s32 keepCur, s32 fromData);
 

@@ -8,6 +8,15 @@
 // (docs/build.md), because no single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2
 // -G0 -mhard-float and gas; NewGadget_Main_80136208: GCC 2.8.1 -O2 -G0 with maspsx;
 // NewGadget_CopyVramTile_80137D48: GCC 2.8.1 -O2 -G0 -fno-schedule-insns with gas.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_ClearImage
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_SetDrawMove
+#define DECLARES_SetDrawStp
+#define DECLARES_VectorNormalSS
+#define DECLARES_memset
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "scriptctl.h"
 #include "roomgrid.h"
@@ -25,6 +34,41 @@
 #include "mem.h"
 #include "sound.h"
 #include "hud.h"
+#include "libgte.h"
+#include "libetc.h"
+#include "collision.h"
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as taking p as void * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
+// y)): the shipped code in this file needs it.
+extern void SetDrawMove(void *, RECT *, s32, s32);
+
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawStp(DR_STP *p, int pbw)): the shipped code
+// in this file needs it.
+extern void SetDrawStp(u8 *, s32);
+
+// Declared as returning void and taking v0 as s16 * and v1 as void * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(s16 *, void *);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as `s32 D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts;
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -82,66 +126,25 @@ typedef struct {
     u16 unk1C;
 } Thing;
 
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180_aspectMatrix;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Bytes8 D_801388C0_clearRect;
 extern ScriptCtl D_80138CE0_scriptCtl;
 extern Unk801389F4 D_801389F4_loadList;
 extern s16 D_801389F0_state;
 extern s16 D_80138A04_gadgetFile;
 extern s32 D_80138D28_gadgetId;
-extern Gadgets D_800F51E0_gadgets;
 extern s16 D_80138BCC_loading;
 extern s16 D_80138BCE_waitTimer;
 extern ScriptModel D_80138D40_models[];
 extern s16 D_80138AA4_scriptGadget7[];
 extern s16 D_80138A14_script[];
-extern u8 *D_800EC414_gamePrim;
 extern u8 D_80138BD0_glyphWidths[];
 extern s32 D_80138D3C_scriptCtlCounter;
 extern Event D_80138BBC_textEvents[];
 extern u8 D_80138AEC_strings[];
-extern s32 D_800E7DC0_projVerts;
-extern MATRIX D_800AE920_identityMatrix;
-extern GadgetModel D_800EC120_gadgetModels[];
-extern GadgetModel D_800EC190_rcRemoteModel[];
 extern u32 *D_80138D10_scriptCtlCounterLimits;
 extern void *D_80138D2C_xaTrack;
 extern s32 D_80138CD0_jitterTimer;
-extern u16 D_800AE9D0_rand1;
-
-extern void VectorNormal(VECTOR *, VECTOR *);
-extern s32 SquareRoot0(s32);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void ScaleMatrixL(MATRIX *, VECTOR *);
-extern void ResetGraph(s32);
-extern void ClearImage(void *, s32, s32, s32);
-extern void SetGeomScreen(s32);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern void Cd_Manage_800125B8(void);
-extern s32 Cd_StopXA_8001231C(void);
-extern s32 Sound_StopAndUnload_800870A8(s32 mode);
-extern s32 Load_StartTable_80011104(s32 kind, s32 n);
-extern s32 Sound_StopSEResetVolume_80086248(void);
-extern void Room_SetAreaBoxes_800433A0(s32 *data);
-extern void Text_SetPos_8008DE90(s16 arg0, s16 arg1);
-extern void SetDrawMove(void *, RECT *, s32, s32);
-extern void SetDrawStp(u8 *, s32);
-extern void VectorNormalSS(s16 *, void *);
-extern void RotMatrixZ(s32, MATRIX *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void MagicPunch_Draw_8007CB40(MATRIX *, s32, s32);
-extern void memset(void *, s32, s32);
-extern s16 rsin(s32);
-extern s16 rcos(s32);
-extern void Radar_DrawGadgetModel_8009A654(MATRIX *, MATRIX *, SVECTOR *, s32);
-extern void RotMatrixX(s32, MATRIX *);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 

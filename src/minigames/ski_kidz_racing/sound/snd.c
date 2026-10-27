@@ -14,9 +14,21 @@
 // legacy source of its own. It builds in two parts: Snd_CtlSELoop needs maspsx (where ASPSX 2.79 puts the
 // load-delay nop; tools/compiler_assignments.json), and maspsx for the whole file changes almost every other
 // function; both parts use GCC 2.8.1 -O2 -G0. The file name is ours, from the main EXE's file; no string names it.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_EnableEvent
+#define DECLARES_OpenEvent
 #include "ctx.h"
 #include "sound.h"
 #include "ski.h"
+#include "libapi.h"
+
+// Declared as returning void and taking argument 1 as void * (Sony's declaration in libapi.h: s32 EnableEvent(s32)):
+// the shipped code in this file needs it.
+extern void EnableEvent(void *arg0);
+
+// Declared as `void *OpenEvent(u32 arg0, s32 arg1, s32 arg2, s32 arg3)` (libapi.h declares `s32 OpenEvent(u32, s32,
+// s32, s32 (*func)())`): the shipped code in this file needs it.
+extern void *OpenEvent(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 // A program record (D_80180700_sndProgram): an 8-byte head, then its tones.
 typedef struct SndProgram {
@@ -68,48 +80,7 @@ typedef union SndDmaQueue {
     u32 w[0x20][3];
 } SndDmaQueue;
 
-extern SndVoices D_8017DB30_sndVoices;
-extern SndCtl D_801806C0_sndCtl;
-extern SndChannel *D_8018070C_sndChannel;
-extern u8 *D_80180700_sndProgram;
-extern SndTone *D_80180704_sndTone;
-extern u8 *D_8017EBA0_sndVelocityTable;
-extern SndSeq D_8017EBB8_sndSeqs[];
-extern u8 D_8013FF00_panTable[][2];
-extern u8 D_8013FB00_sndPanCurve[];
-extern u16 D_8013F640_sndPitchTable[];
-extern SndBanks D_8017E4C0_sndBanks;
-extern u8 *D_8017EB94_sndSeqData;
-extern SpuRegs *D_8017EBB4_spuRegs;
-extern u8 *D_80180708_sndCurData;
-extern SndBankHdr *D_8017EBB0_sndBankHeader;
-extern u16 *D_8017EBAC_sndSEMap;
-extern u16 *D_8017EB98_sndProgramTable;
-extern s16 D_801806DC_sndDmaBusy;
-extern void (*D_801806B8_sndDmaCallback)(void);
-extern Bytes16 D_80101134_spuDummyBlock; // 16 bytes of 0x07; Snd_Init uploads it to SPU address 0x1010
-extern u32 *D_8017EB80_spuDmaMadr;
-extern u32 *D_8017EB84_spuDmaBcr;
-extern u32 *D_8017EB88_spuDmaChcr;
-extern volatile u32 *D_8017EB8C_dmaDpcr;
-extern u32 *D_8017EB90_spuDelayReg;
-extern SndDmaQueue D_8017EAC0_sndDmaQueue;
-extern SndBankHdr *D_801806C8_sndBank[];
-extern u16 *D_8017EBA4_sndVibWaveIndex;
-extern u8 *D_8017EBA8_sndVibWaveData;
-extern u8 *D_8017EB9C_sndProgramTableCopy[];
-extern u16 D_801806F2_sndMono;
-extern u16 D_801806F0_sndReverbType;
-extern u16 D_8013FF40_sndReverbTable[];
-extern u8 D_80140192_sndMasterFadeCount;
-extern s32 D_80140194_sndTickLock;
-
-extern void EnterCriticalSection(void);
-extern void ExitCriticalSection(void);
-extern void *OpenEvent(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void EnableEvent(void *arg0);
 extern void DMACallback(s32, void *);
-extern void CloseEvent(s32 arg0);
 
 void Snd_EvSENoteOn_8012D804(u8 seq);
 void Snd_EvNoteOn_8012DF84(u8 seq);
@@ -156,13 +127,43 @@ s16 Snd_StartSpuDma_801329F8(u8 dir, u32 addr, u32 size, u32 spuAddr);
 s32 Snd_TickLock_80132B24(s32 lock);
 s16 Snd_QueueSpuWrite_80133004(u32 src, u32 spu, u32 size);
 s16 Snd_GetDmaBusy_801331F8(void);
-void Snd_SetReverbType_80133808(s16 type);
-void Snd_SetReverbDepth_801338CC(s16 depthL, s16 depthR);
-void Snd_SetReverbDelay_8013395C(short value);
-void Snd_SetReverbFeedback_80133A04(short value);
-void Snd_SetMasterVolume_80133BB8(s32 left, s32 right);
-s16 Snd_SetSeqVolume_80133C00(s16 seq, s16 vol);
-void Snd_StopOrPauseSeq_80134340(s16 seq, s16 mode);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern SndVoices D_8017DB30_sndVoices;
+extern SndCtl D_801806C0_sndCtl;
+extern SndChannel *D_8018070C_sndChannel;
+extern u8 *D_80180700_sndProgram;
+extern SndTone *D_80180704_sndTone;
+extern u8 *D_8017EBA0_sndVelocityTable;
+extern SndSeq D_8017EBB8_sndSeqs[];
+extern u8 D_8013FF00_panTable[][2];
+extern u8 D_8013FB00_sndPanCurve[];
+extern u16 D_8013F640_sndPitchTable[];
+extern SndBanks D_8017E4C0_sndBanks;
+extern u8 *D_8017EB94_sndSeqData;
+extern SpuRegs *D_8017EBB4_spuRegs;
+extern u8 *D_80180708_sndCurData;
+extern SndBankHdr *D_8017EBB0_sndBankHeader;
+extern u16 *D_8017EBAC_sndSEMap;
+extern u16 *D_8017EB98_sndProgramTable;
+extern s16 D_801806DC_sndDmaBusy;
+extern void (*D_801806B8_sndDmaCallback)(void);
+extern Bytes16 D_80101134_spuDummyBlock; // 16 bytes of 0x07; Snd_Init uploads it to SPU address 0x1010
+extern u32 *D_8017EB80_spuDmaMadr;
+extern u32 *D_8017EB84_spuDmaBcr;
+extern u32 *D_8017EB88_spuDmaChcr;
+extern volatile u32 *D_8017EB8C_dmaDpcr;
+extern u32 *D_8017EB90_spuDelayReg;
+extern SndDmaQueue D_8017EAC0_sndDmaQueue;
+extern SndBankHdr *D_801806C8_sndBank[];
+extern u16 *D_8017EBA4_sndVibWaveIndex;
+extern u8 *D_8017EBA8_sndVibWaveData;
+extern u8 *D_8017EB9C_sndProgramTableCopy[];
+extern u16 D_801806F2_sndMono;
+extern u16 D_801806F0_sndReverbType;
+extern u16 D_8013FF40_sndReverbTable[];
+extern u8 D_80140192_sndMasterFadeCount;
+extern s32 D_80140194_sndTickLock;
 
 static inline void setvol(s16 val, s16 ch) {
     SpuVoiceRegs *o = &D_8017EBB4_spuRegs->voice[ch];

@@ -1,12 +1,15 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Boxing_DrawSprite_80101F00
 #define DECLARES_Boxing_FightFrame_8011493C
 #define DECLARES_Boxing_PauseMenu_80115728
 #define DECLARES_Boxing_ShowBanner_80104A04
+#define DECLARES_D_80135D08_gameFlags
+#define DECLARES_D_80135DC4_scoreBalance
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
 #include "padbuttons.h"
+#include "libetc.h"
 
 // Declared as taking ot, x, y and idx as s32 (the definition takes u32 *, s16, s16 and s16): the shipped code in this
 // file needs it.
@@ -22,30 +25,18 @@ s16 Boxing_PauseMenu_80115728();
 // Declared as taking idx and val as s32 (the definition takes them as s16): the shipped code in this file needs it.
 void Boxing_ShowBanner_80104A04(s32 idx, s32 val);
 
+// Declared as `s16 D_80135D08_gameFlags` (boxing.h declares `u16 D_80135D08_gameFlags`): the shipped code in this file
+// needs it.
 extern s16 D_80135D08_gameFlags;
-extern s16 D_80135E4A_notPaused;
-extern s16 D_80135E34_menuCursor;
-extern s16 D_80135E36_menuTimer;
-extern u32 *D_80135D50_hudOt;
-extern s16 D_80135D1A_sceneTimer;
-extern s32 D_80135D8C_padPressed;
-extern s16 D_80135D00_frameCount;
-extern s32 D_80135D20_padHeld;
-extern s16 D_80135E1E_round;
-extern s16 D_80135E1C_clockSeconds;
-extern s16 D_80135E44_secondFrames;
-extern s16 D_80135D9C_roundScores[4];
-extern s16 D_80135D88_matchResult;
-extern s16 D_80135E32_championKOs;
-extern s16 D_80135E46_ladderPlace;
-extern void (*D_80135E18_frameFunc)(void);
+
+// Declared as `u16 D_80135DC4_scoreBalance __attribute__((section(".data")))` (boxing.h declares `s16
+// D_80135DC4_scoreBalance`): the shipped code in this file needs it.
 extern u16 D_80135DC4_scoreBalance __attribute__((section(".data")));
-extern Boxer D_80146380_boxers[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_80135D9C_roundScores[4];
 extern u16 D_8012EEE0_introAnimScript[];
 extern u16 func_8012EF08[];
-// Text strings for Boxing_DrawText_80102150: 0xFF00 (position), x, y, then one halfword per character, 0xFFFF ends it.
-// D_8012EEC0_roundClockText is "R" + [4] the round digit + " " + [6] [7] the clock seconds.
-extern u16 D_8012EEC0_roundClockText[];
 extern u16 D_8012EF4C_decisionLossCloseScript[];
 extern u16 D_8012EF68_decisionLossScriptA[];
 extern u16 D_8012EF84_decisionLossScriptB[];
@@ -56,22 +47,6 @@ extern u16 D_8012EFC0_koWinCrouchScript[];
 extern u16 D_8012EFD0_koWinJumpScript[];
 extern u16 D_8012F0B4_winnerText[];
 extern u16 func_8012F0C8[];
-
-extern void Boxing_FadeOutBgm_801121B4(s16 frames);
-extern void Boxing_ResetBoxerAnims_8010A254(void);
-extern void Boxing_ResetCameraSweep_80110388(void);
-extern void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line);
-extern void Boxing_ResetBoxerPositions_8010A298(void);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void Boxing_PlayBgm_8011187C(s16 idx);
-extern s32 Boxing_SplitViewFrame_80114B30(void);
-extern void Boxing_ResetRound_8010A19C(void);
-extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void Boxing_EmptyStub_8010A22C(void);
-extern void Boxing_RefillHealth_8010A234(void);
-extern s32 Boxing_NameplateWidth_80104D10(s16 n);
-extern void Boxing_StartCameraOrbit_80110364(s16 pitch);
 
 // takes no parameter; Boxing_RunGame passes one, which is ignored
 s16 Boxing_RunMatch_801158F8(void) {

@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-extern u32 *D_801403A4_curOt;
-extern s16 D_80140366_textClut;
-extern s16 D_801403D8_textGlyphCount;
-extern s16 D_801403D0_bufIdx;
-extern SPRT_8 D_80140D30_textGlyphs[][0x80];
-extern void AddPrim(u32 *, SPRT_8 *);
+#include "ski.h"
 
 // Each character is one SPRT_8 of D_80140D30_textGlyphs: x0 / y0 the pen, u0 = (c & 0xF) << 3, v0 = (c & 0x70) >> 1.
 void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 clut) {

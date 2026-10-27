@@ -10,11 +10,9 @@
 #include "game.h"
 #include "roomobj.h"
 #include "sound.h"
-
-extern s32 D_800EC310_playerStateFlags;
-extern u16 D_800E6A7E_zako0Status;
-
-extern void FinalGet_BossStartFight_8013F370(void);
+#include "finalget.h"
+#include "player.h"
+#include "zako.h"
 
 // ---- Mechanisms -----------------------------------------------------------
 

@@ -65,6 +65,8 @@ typedef struct RoomGrid {
     s32 modelFarZ;              // 0x2C fogStart * 4 + 0x400 (Room_Enter, Cutscene_EndInGame); RoomModels_Draw skips a room model whose view-space z is beyond it unless its bits 0xF00 are all set
 } RoomGrid;
 
+#ifndef DECLARES_D_800EC060_roomGrid
 extern RoomGrid D_800EC060_roomGrid;
+#endif
 
 #endif

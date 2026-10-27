@@ -1,7 +1,9 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_DrawPropText_8010147C
 #define DECLARES_Ski_ResetRecords_8012353C
 #define DECLARES_Ski_ShowBanner_8010A25C
+#define DECLARES_SetDrawOffset
+#define DECLARES_D_801404F4_rumbleLarge
 #include "ctx.h"
 #include "libgpu.h"
 #include "ski.h"
@@ -17,90 +19,19 @@ void Ski_ResetRecords_8012353C(s32);
 // Declared as taking 2 arguments, time as s32 (the definition takes 3, s16): the shipped code in this file needs it.
 void Ski_ShowBanner_8010A25C(s32 msg, s32 time);
 
-extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
-extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
-extern void SetDrawArea(DR_AREA *, RECT *);
+// Declared as taking p as DR_AREA * and ofs as s16 * (Sony's declaration in libgpu.h: void SetDrawOffset(DR_OFFSET *p,
+// u16 *ofs)): the shipped code in this file needs it.
 extern void SetDrawOffset(DR_AREA *, s16 *);
-extern void SetTile(TILE *);
-extern void Ski_InitTextSprites_801012E8(void);
-extern void ClearOTag(void *, s32);
-extern void Ski_LoadCourse_8011FF38(s16, s16);
-extern void Ski_SkipCountdown_80123660(void);
-extern void Ski_SetupGrid_80123314(void);
-extern void Ski_InitRacers_80111CC4(void);
-extern void Ski_InitCameras_80117480(void);
-extern void Ski_ResetRankChange_8010A294(void);
-extern void Ski_InitRaceHud_80102018(void);
-extern void Ski_InitTitleSprite_80104B64(void);
-extern void Ski_StopLoopSE_8011F444(void);
-extern void Snd_Tick_8012D298(void);
-extern void Ski_StartLoopSE_80112354(void);
-extern void Ski_PlayCourseBGM_8011F688(void);
-extern void SetDispMask(s32);
-extern void Ski_UpdatePads_8011F930(void);
-extern void Ski_StartFrame_8011FADC(s16 stick);
-extern void Ski_FadeOutBGM_8011F490(s16 frames);
-extern s16 Ski_PlaySE_8011F2E0(s16 idx);
-extern void Ski_ApplySoundMode_8011F464(void);
-extern void Ski_ResetTextCounts_80109F58(void);
-extern void Ski_UpdateRacers_80115C48(void);
-extern void Ski_UpdateRumble_8011F6B0(void);
-extern void Snd_SetSEVolScale_80134D18(s16 seq, s16 volL, s16 volR);
-extern void Ski_UpdateCamera_80117B94(s32);
-extern void Ski_DrawRacers_80115D3C(s32 unused, s16 view);
-extern void Ski_DrawHud_801028BC(s16 active);
-extern void Ski_StepMessages_80102624(s16 active);
-extern void Ski_DrawText_80109F68(s16 x, s16 y, u8 *str, s16 clut);
-extern void AddPrim(u32 *, void *);
-extern void Ski_DrawTerrain_8011C310(s32 unused, s16 view);
-extern void Ski_DrawTitleSprite_8010A2A0(void);
-extern void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id);
-extern void Ski_DrawHud2P_80103A88(s16 active);
-extern void DrawSync(s32);
 
-extern u16 D_801403F8_raceFlags;
-extern u16 D_80140350_raceSeed;
-extern u16 D_801403BE_sessionSeed;
-extern u8 *D_80140348_replayOt2Buf;
-// Ordering-table entries per buffer (the ClearOTag length); the buffers sit back to back.
-#define OT_LEN 0x440
-
-extern u32 *D_80140418_ot2Bufs;
-extern u32 *D_8014041C_ot2Buf1;
-extern s16 D_80140378_racerCount;
-extern s16 D_80140412_geomOffsetX;
-extern s16 D_80140414_geomOffsetY;
-extern s16 D_80140410_viewWidth;
-extern s16 D_80140400_viewHeight;
-extern s16 D_801404F0_rumbleSmall;
+// Declared as `s16 D_801404F4_rumbleLarge` (ski.h declares `s16 D_801404F4_rumbleLarge[2]`): the shipped code in this
+// file needs it.
 extern s16 D_801404F4_rumbleLarge;
-extern s16 D_801404F2_rumbleSmallP2;
-extern s16 D_801404F6_rumbleLargeP2;
-extern s32 D_801403B0_pad2Held;
-extern s32 D_801403A8_pad1Held;
-extern s32 D_80140394_padHeld;
-extern s16 D_801403D0_bufIdx;
-extern u32 *D_801403A4_curOt;
-extern u32 *D_80140340_curOt2;
-extern u16 D_8014040C_options;
-extern s16 D_8014043A_course;
-extern u16 D_801403E2_raceFrame;
-extern s32 D_80140434_padPressed;
-extern s16 D_8014050A_countdown;
-extern s16 D_801404F8_padState[2];
-extern s16 D_80140366_textClut;
 
-extern DISPENV D_80179C58_dispEnvs[];
-extern DRAWENV D_80179C80_drawEnvs[];
-extern MinigamePadAct D_80179C28_padAct[];
-extern u32 D_80142C28_otBufs[];
-extern s16 D_80139AB4_rivalTypesUnlocked[];
-extern s16 D_80139A94_rivalTypes[][5];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u16 D_80140350_raceSeed;
 extern s16 D_80139AA8_rivalTypesAttract[];
-extern s16 D_80179D48_racerCpuTypes[];
 extern u16 D_80139BF0_menuActions[][6];
 extern s16 D_80139C74_menuStartCursor[];
-extern PadRecv D_80179BD0_padBufs[];
 extern s16 D_80139C2C_menuItemCounts[];
 extern u8 *D_80139980_menuItems[][6];
 extern s16 func_80139C38[][6];
@@ -109,11 +40,12 @@ extern u8 D_80140324_banner3[];
 extern u8 D_80140328_banner2[];
 extern u8 D_8014032C_banner1[];
 extern u8 D_80140330_bannerGo[];
-extern SkiLoopVoices D_8016F258_loopSEVoices[];
 extern u8 D_801402A4_pauseStr[];
 extern u8 *D_80139968_pauseMenuItems[];
 extern u8 D_801402C0_replayStr[];
-extern DR_MODE D_8015F228_textDrawModes[];
+
+// Ordering-table entries per buffer (the ClearOTag length); the buffers sit back to back.
+#define OT_LEN 0x440
 
 // Mode flags (D_801403F8_raceFlags): 0x10 replay (seed D_80140350_raceSeed reused), 0x20 attract/title with the menus, 0x40 race (new seed, 3/2/1/GO over the 200-frame countdown D_8014050A_countdown), 0x80 time trial, 0x400 split screen; in a replay 0x100 toggles the HUD and 0x800 switches Ski_UpdateCamera to camera mode 7.
 s16 Ski_RaceLoop_80121BD8(u16 mode) {

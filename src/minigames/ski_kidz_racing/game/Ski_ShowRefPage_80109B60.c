@@ -1,5 +1,13 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetSprt
+#define DECLARES_SetDrawMode
+#define DECLARES_SetDefDrawEnv
+#define DECLARES_SetDefDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_PutDispEnv
 #include "ctx.h"
 #include "ski.h"
+#include "libetc.h"
 
 typedef struct {
     s32 unk0;
@@ -41,19 +49,29 @@ typedef struct {
     s32 unk0[24];
 } StructD;
 
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void SetDispMask(s32);
-extern void Ski_Free_8011F244(void *);
+// Declared as taking p as StructA * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this
+// file needs it.
 extern void SetSprt(StructA *);
-extern void SetSemiTrans(StructA *, s32);
-extern void SetShadeTex(StructA *, s32);
+
+// Declared as taking p as StructB * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int
+// dfe, int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
 extern void SetDrawMode(StructB *, s32, s32, s32, s32);
+
+// Declared as returning void and taking env as StructD * (Sony's declaration in libgpu.h: DRAWENV
+// *SetDefDrawEnv(DRAWENV *env, int x, int y, int w, int h)): the shipped code in this file needs it.
 extern void SetDefDrawEnv(StructD *, s32, s32, s32, s32);
+
+// Declared as returning void and taking env as StructC * (Sony's declaration in libgpu.h: DISPENV
+// *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h)): the shipped code in this file needs it.
 extern void SetDefDispEnv(StructC *, s32, s32, s32, s32);
+
+// Declared as returning void and taking env as StructD * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
 extern void PutDrawEnv(StructD *);
+
+// Declared as returning void and taking env as StructC * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
 extern void PutDispEnv(StructC *);
-extern void DrawPrim(void *);
 
 void Ski_ShowRefPage_80109B60(s32 *pack, s16 page) {
     StructA left;

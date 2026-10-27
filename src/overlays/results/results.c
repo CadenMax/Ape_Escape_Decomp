@@ -7,6 +7,15 @@
 // overlay names a source file. It builds in 3 parts (docs/build.md), because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; Results_Main_80136208: GCC
 // 2.8.1 -O2 -G0 with maspsx; Results_CopyVramTile_80137D1C: GCC 2.8.1 -O2 -G0 -fno-schedule-insns with gas.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_ClearImage
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_SetDrawStp
+#define DECLARES_SetDrawMove
+#define DECLARES_VectorNormalSS
+#define DECLARES_D_800EC414_gamePrim
+#define DECLARES_D_800F4CF0_itemModels
 #include "ctx.h"
 #include "scriptctl.h"
 #include "roomgrid.h"
@@ -24,6 +33,38 @@
 #include "mem.h"
 #include "hud.h"
 #include "card.h"
+#include "libgte.h"
+#include "libetc.h"
+#include "collision.h"
+#include "gadget.h"
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawStp(DR_STP *p, int pbw)): the shipped code
+// in this file needs it.
+extern void SetDrawStp(u8 *, s32);
+
+// Declared as taking p as void * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
+// y)): the shipped code in this file needs it.
+extern void SetDrawMove(void *, RECT *, s32, s32);
+
+// Declared as returning void and taking v0 as s16 * and v1 as void * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(s16 *, void *);
+
+// Declared as `POLY_FT4 *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this
+// file needs it.
+extern POLY_FT4 *D_800EC414_gamePrim;
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -125,8 +166,7 @@ typedef struct {
     s16 unk16;
 } Unk80139304;
 
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180_aspectMatrix;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Bytes8 D_801394C0_clearRect;
 extern ScriptCtl D_80139B70_scriptCtl;
 extern s16 D_80139B74_scriptCtlClut;
@@ -144,48 +184,19 @@ extern s16 D_80139848_scriptAllStagesCleared[];
 extern s16 D_801395EC_scriptClear[];
 extern s16 D_80139678_scriptAllClear[];
 extern s16 D_801397C4_scriptTimeAttack[];
-extern POLY_FT4 *D_800EC414_gamePrim;
 extern u8 D_80139A04_glyphWidths[];
 extern Event D_801399B0_textEvents[];
 extern u8 D_80139980_strings[];
-extern GameHi D_800F4410_gameHi;
-extern u8 D_800E7DC0_projVerts[];
 extern s32 D_80139B04; // Results_DrawBanner_80138368 sets it to 1 when it is 0; nothing else reads it
 extern u8 D_80139B08_timeAttackText[];
 extern s32 D_80139BBC_xaTrack;
 extern s32 D_80139B50_jitterTimer;
-extern u16 D_800AE9D0_rand1;
 extern s8 D_80139B54_allClearStages[];
 extern Unk80139E78 *D_80139E78_swirlMesh;
-extern UnkF4 D_800F4CF0_itemModels[];
-extern void *D_800EC418_gameOt;
 
-extern void VectorNormal(VECTOR *, VECTOR *);
-extern s32 SquareRoot0(s32);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void ScaleMatrixL(MATRIX *, VECTOR *);
-extern void ResetGraph(s32);
-extern void ClearImage(void *, s32, s32, s32);
-extern void SetGeomScreen(s32);
-extern void Mem_Init_8008C0FC(void);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern s32 Save_RaceFlags_80096590(s32);
-extern s32 Save_CutsceneSeen_80096648(s32);
-extern void Room_SetAreaBoxes_800433A0(s32 *data);
-extern s32 Save_StageStatus_80096660(s32);
-extern void Text_SetPos_8008DE90(s16 x, s16 y);
-extern void SetDrawStp(u8 *, s32);
-extern void SetDrawMove(void *, RECT *, s32, s32);
-extern void VectorNormalSS(s16 *, void *);
-extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void Matrix_RotateY_80014770(s32, MATRIX *);
+// Declared as `UnkF4 D_800F4CF0_itemModels[]` (gadget.h declares `GadgetModel D_800F4CF0_itemModels[]`): the shipped
+// code in this file needs it.
+extern UnkF4 D_800F4CF0_itemModels[];
 
 static inline void addpUpdate(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 

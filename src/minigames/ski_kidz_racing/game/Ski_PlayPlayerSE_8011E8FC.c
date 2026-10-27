@@ -7,12 +7,9 @@
 // s16): the shipped code in this file needs it.
 s16 Snd_PlaySEEx_8013497C(s32 bank, s32 prog, s32 key, s32 volL, s32 volR, s32 pitch);
 
-extern u16 D_801403F8_raceFlags;
-extern u16 D_8014040C_options;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_80140294_playerSEVolL[4];
 extern s16 D_8014029C_playerSEVolR[4];
-extern u16 D_8013986C_seTable[];
-extern s16 D_80140370_seBank;
 
 void Ski_PlayPlayerSE_8011E8FC(s16 idx, s16 se) {
     u16 v;

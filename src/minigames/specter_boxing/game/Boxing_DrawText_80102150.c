@@ -1,6 +1,23 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_AddPrim
+#define DECLARES_SetDrawMode
 #include "ctx.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
+
+// Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void AddPrim(void *ot, void *p)):
+// the shipped code in this file needs it.
+extern void AddPrim();
+
+// Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int
+// dfe, int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
+extern void SetDrawMode();
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_80135CF8_textBoxX0;
+extern s16 D_80135CFA_textBoxY0;
+extern s16 D_80135CFC_textBoxX1;
+extern s16 D_80135CFE_textBoxY1;
 
 typedef struct Glyph {
     u8 x;                               // s8 x offset from the pen
@@ -20,10 +37,6 @@ typedef struct {
     s16 h;
 } Tile;
 
-extern s16 D_80135CF8_textBoxX0;
-extern s16 D_80135CFA_textBoxY0;
-extern s16 D_80135CFC_textBoxX1;
-extern s16 D_80135CFE_textBoxY1;
 extern s16 Boxing_TextWidth_80102034(u16 *, Glyph *);
 
 void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tpage) {

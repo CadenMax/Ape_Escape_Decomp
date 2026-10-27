@@ -1,9 +1,13 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Boxing_RunDemo_80116B00
 #define DECLARES_Boxing_RunMatch_801158F8
+#define DECLARES_D_80135E20_loadedModel
+#define DECLARES_D_80159FA0_boxerModelCopies
 #include "ctx.h"
 #include "boxer.h"
 #include "mini2_inline.h"
+#include "libc.h"
+#include "libetc.h"
 
 // Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
 s16 Boxing_RunDemo_80116B00(s16);
@@ -11,45 +15,17 @@ s16 Boxing_RunDemo_80116B00(s16);
 // Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
 s16 Boxing_RunMatch_801158F8(s16);
 
-extern Boxer D_80146380_boxers[];
+// Declared as `s16 D_80135E20_loadedModel[2]` (boxing.h declares `s16 D_80135E20_loadedModel`): the shipped code in
+// this file needs it.
 extern s16 D_80135E20_loadedModel[2];
-// D_8012EE60_bxsaruPackEntry: "..BXSARU.BIN;1", a Boxing_LoadFile_801112FC name: a leading 0 marks an entry of the pack file named
-// from +2, and [1] is the entry's index
-extern char D_8012EE60_bxsaruPackEntry[];
-extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
+
+// Declared as `u8 D_80159FA0_boxerModelCopies[][0x7400]` (boxing.h declares `u8 D_80159FA0_boxerModelCopies[]`): the
+// shipped code in this file needs it.
 extern u8 D_80159FA0_boxerModelCopies[][0x7400];
-extern s16 D_80135D0A_playerFlags;
-extern u16 D_80135D08_gameFlags;
-extern s16 D_80135E38_vibSmallTimer[2];
-extern s16 D_80135E40_vibLargeTimer[2];
-extern s16 D_80135E3C_vibLevel[2];
-extern u32 D_801473D0_hudOts[][0x10];
-extern u32 D_801477A0_ots[][2][0x400];
-extern u32 *D_80135D90_curOt;
-extern u32 *D_80135D94_curOt2;
-extern s16 D_80135D98_bufIdx;
-extern s16 D_80135D1A_sceneTimer;
-extern s16 D_80135D00_frameCount;
-extern void (*D_80135E18_frameFunc)(void);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u16 D_8012ED68_vsRetryMenu[];
 extern u16 D_8012ED5C_trainingRetryMenu[];
-extern void bcopy(u8 *, u8 *, s32);
-extern void Boxing_ClearScreen_801119F4(void);
-extern void SetDispMask(s32);
-extern void Boxing_SeedRand_80111D28(void);
-extern void Boxing_ResetCamera_80110324(void);
-extern void Boxing_InitBoxers_801053FC(void);
-extern void Boxing_InitTrainingHud_8010E0B4(void);
-extern void Boxing_ClearParticles_801101FC(void);
-extern void Boxing_EmptyStub_80104CF8(void);
-extern void Boxing_EmptyStub_80104D00(void);
-extern void Boxing_HideBanner_801049F8(void);
-extern void Boxing_InitCrowdNoise_80110490(void);
-extern void ClearOTag(u32 *, s32);
-extern s16 Boxing_RunTraining_80116D74(void);
-extern void Boxing_StopCrowdNoise_801104EC(void);
-extern void DrawSync(s32);
-extern void VSync(s32);
 
 s16 Boxing_RunGame_80116FCC(s16 arg) {
     s16 i;

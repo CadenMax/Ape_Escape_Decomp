@@ -1,5 +1,9 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "libgte.h"
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_8012CDA8_boneParents[];
 
 typedef struct {
     s16 p[3];
@@ -11,12 +15,6 @@ typedef struct {
     u16 nb;
     Key k[1];
 } Anim;
-
-extern s16 D_8012CDA8_boneParents[];
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void MulMatrix(MATRIX *, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 
 void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 facing, s32 fallAngle) {
     MATRIX mt;

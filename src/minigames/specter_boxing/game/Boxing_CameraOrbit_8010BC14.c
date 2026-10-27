@@ -1,20 +1,22 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_RotMatrix
+#define DECLARES_D_80135D44_camRotZ
 #include "ctx.h"
 #include "boxer.h"
+#include "libgte.h"
+#include "boxing.h"
 
-extern s16 D_80135D40_camRot;
-extern s16 D_80135D42_camRotY;
+// Declared as returning void and taking r as s16 * (Sony's declaration in libgte.h: MATRIX *RotMatrix(SVECTOR *r,
+// MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrix(s16 *, MATRIX *);
+
 //  the rotation z is written through a struct lvalue: as a plain scalar the store
 // no longer orders before the gp loads (GCC 2.8.1 MEM_IN_STRUCT alias rule)
 typedef struct { s16 v; } RotZ;
+
+// Declared as `RotZ D_80135D44_camRotZ` (boxing.h declares `s16 D_80135D44_camRotZ`): the shipped code in this file
+// needs it.
 extern RotZ D_80135D44_camRotZ;
-extern s16 D_80135DE6_orbitYawStep;
-extern s16 D_80135DE8_orbitPitch;
-extern s16 D_80135DEA_orbitYawBase;
-extern MATRIX D_801360E0_camMatrix;
-extern MATRIX D_80147450_camMatrix2;
-extern Boxer D_80146380_boxers[];
-extern void RotMatrix(s16 *, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 
 void Boxing_CameraOrbit_8010BC14(void) {
     MATRIX *m;

@@ -10,6 +10,7 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Collision_AllocShape_80072280
 #define DECLARES_Sound_PlaySE_800878D0
+#define DECLARES_memset
 #include "ctx.h"
 #include "camera.h"
 #include "collision.h"
@@ -22,12 +23,23 @@
 #include "effect.h"
 #include "sound.h"
 #include "pad.h"
+#include "libgte.h"
+#include "libc.h"
 
 // Declared as taking 4 arguments (the definition takes none): the shipped code in this file needs it.
 CollisionShape *Collision_AllocShape_80072280(s32, s32, s32, s32);
 
 // Declared as taking 2 arguments (the definition takes 1): the shipped code in this file needs it.
 s32 Sound_PlaySE_800878D0(s32, RoomObj *);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, int, int);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_80141B54_hitRings[];
+extern u8 D_80141B00_type3DLandRings[];
+extern s32 D_80141BA8_type34Se[];
 
 typedef struct SPad {
     u16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484 reads scratchpad +0)
@@ -83,40 +95,6 @@ typedef struct RotateBarInitEntry {
     u16 unk18;
     u8 pad1A[0x1E];
 } RotateBarInitEntry;
-
-extern u8 D_80141B54_hitRings[];
-extern u16 D_800AE9D0_rand1;
-extern u8 D_80141B00_type3DLandRings[];
-extern s32 D_80141BA8_type34Se[];
-extern s32 D_800EC2C8_playerPosY;
-extern u8 D_800E69C8_camRadarView;
-extern s32 D_800EC2CC_playerPosZ;
-extern GameHi D_800F4410_gameHi;
-extern s16 D_800EC2F8_playerFloorObj;
-
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void VectorNormalSS(SVECTOR *dst, SVECTOR *src);
-extern void RotMatrixY(s32, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern s16 Zako_MoveToPathPoint_80058420(Zako *z, u8 point, s8 use3D, s16 speed);
-extern s32 Zako_IsInViewCone_800565E4(Zako *, s32, s32, s32, s32);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern int abs(int);
-extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern void memset(void *, int, int);
-extern s32 Vec_Length_80046638(s32, s32, s32);
-extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern void Zako_TriggerGenerator_80052D0C(s8 trigger);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
-extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
 s32 GreatWall_ExtendPairHit_8013FC68(s16 targetScale, Vec3s *pos, s32 side, s32 scale);
 s32 GreatWall_RaiseTiltApply_8014019C(Mechanism *self);

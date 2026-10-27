@@ -1,8 +1,14 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80116444_gpuPrintf
 #include "ctx.h"
 #include "ottag.h"
 #include "mini3_libgpu.h"
 
+// Declared as `s32 (*D_80116444_gpuPrintf)(char *, ...)` (mini3_libgpu.h declares `void (*D_80116444_gpuPrintf)(void *,
+// s32)`): the shipped code in this file needs it.
 extern s32 (*D_80116444_gpuPrintf)(char *, ...);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern char D_801003E4_clearOTagFmt[];
 extern char D_801003FC_clearOTagRFmt[];
 extern u32 D_80116508_nop2;

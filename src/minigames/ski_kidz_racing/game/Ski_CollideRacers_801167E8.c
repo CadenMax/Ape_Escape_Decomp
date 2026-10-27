@@ -1,16 +1,7 @@
 #include "ctx.h"
 #include "skiracer.h"
-extern int abs(int);
-
-extern u16 D_801403F8_raceFlags;
-extern s16 D_80140378_racerCount;
-extern s16 D_80140380_player1Char;
-extern s16 D_80179D58_gridOrder[];
-extern SkiRacer D_80141E30_racers[];
-extern s32 Ski_Dist2D_8011EDE0(s32, s32);
-extern s16 Ski_PlaySEPan_8011F358(s16 idx, s16 x, s16 y, s16 z);
-extern void Ski_AddRumbleLarge_80123688(s32, s16);
-extern void Ski_AddRumbleSmall_801236C8(s32, s16);
+#include "libc.h"
+#include "ski.h"
 
 void Ski_CollideRacers_801167E8(void) {
     s16 pb;

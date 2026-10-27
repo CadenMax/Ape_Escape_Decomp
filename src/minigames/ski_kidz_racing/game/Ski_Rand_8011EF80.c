@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "ski.h"
 #include "pad.h"
-extern s16 D_801404C8_randSeed;
-extern PadRecv D_80179BD0_padBufs[];
 s16 Ski_Rand_8011EF80(void) {
     s32 t, u;
     t = (D_801404C8_randSeed - 0x789B) & 0xFFFF;

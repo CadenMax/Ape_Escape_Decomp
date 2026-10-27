@@ -10,6 +10,7 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Ground_HeightAt_800433D0
 #define DECLARES_Zako_SetStateAnim_80056E70
+#define DECLARES_memset
 #include "ctx.h"
 #include "pad.h"
 #include "zako.h"
@@ -25,12 +26,18 @@
 #include "effect.h"
 #include "roommodel.h"
 #include "matrix.h"
+#include "libgte.h"
+#include "libc.h"
 
 // Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
 s32 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, struct GroundSlope *out);
 
 // Declared as taking state and anim as s32 (the definition takes them as u8): the shipped code in this file needs it.
 void Zako_SetStateAnim_80056E70(Zako *z, s32 state, s32 anim);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
@@ -170,63 +177,24 @@ typedef struct SpadCam {
     s16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } SpadCam;
 
-extern u16 D_800AE9D2_rand2;
-extern u16 D_800AE9D0_rand1;
+void ZakoAI_Type50_SpawnLeafBurst_8013F354(Zako *z, Zako *body);
+void ZakoAI_Type52_DrawBolts_8013FA20(void);
+
+// ---- Zako type 0x11 -------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_801426C0_effectSpawnParams[];
 extern u8 D_801426CC_type11DeathChunks[];
 extern Type4EClearLeavesEntry D_80142860_type4ELeaves[64];
-extern MATRIX D_800E7980_viewMatrix;
 extern SVECTOR D_801426D8_leafQuadVerts[];
 extern SVECTOR D_801426F0_leafQuadVert3;
 extern s32 D_80143160_type4EPartHits;
 extern s32 D_80143164_type4EAttackSide;
 extern s32 D_80143168_type4EHitCooldown;
 extern s32 D_800EC2D8_playerMoveZ;
-extern u8 D_800B1CB4_ringTemplates[];
-extern u8 D_800B1D08_ringTemplate1[];
 extern VECTOR D_80143170_type52Collider;
 extern Type52FindFreeBoltEntry D_801431B0_type52Bolts[];
-extern s32 D_800EC2C8_playerPosY;
 extern u8 D_801426F8_type2EChunks[];
-extern PadSampleBytes D_800E5480_padStick;
-extern s32 D_800E5584_padRightTurn;
-extern s32 D_800E5588_padLeftTurn;
-extern s32 D_800EC0D4_gravt;
-extern u8 D_800E69C2_camLookMode;
-extern SVECTOR D_800F4BF0_boneAngles[];
-extern s32 D_800E7DC0_projVerts;
-
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void Zako_MoveTowardPlayer_800555F8(Zako *, s32);
-extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
-extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern int abs(int);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void memset(void *, s32, s32);
-extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern void Zako_StepOrbitAngle_80055A08(Zako *z, s16 speed);
-extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
-extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
-extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
-extern void Vec_Length_80046638(s32, s32, s32);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void Boat_UpdateSplashes_8006C018(void);
-
-void ZakoAI_Type50_SpawnLeafBurst_8013F354(Zako *z, Zako *body);
-void ZakoAI_Type52_DrawBolts_8013FA20(void);
-
-// ---- Zako type 0x11 -------------------------------------------------------
 
 s32 ZakoAI_Type11_SticksShaken_8013D000(void) {
     if ((D_800E53E0_pad.rightTravel >= 0x191) || (D_800E53E0_pad.leftTravel >= 0x191)) {

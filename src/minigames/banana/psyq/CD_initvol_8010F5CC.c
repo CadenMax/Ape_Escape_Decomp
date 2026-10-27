@@ -1,4 +1,5 @@
 #include "ctx.h"
+#include "mini3_libcd.h"
 
 typedef struct {
     u8 pad0[0x180];
@@ -14,11 +15,8 @@ typedef struct {
     u16 curVolR;                        // SpuRegs.curVolR (include/sound.h)
 } SpuRegs;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern volatile SpuRegs *D_801179CC_spuRegs;
-extern volatile u8 *D_801179B8_cdReg0;
-extern volatile u8 *D_801179BC_cdReg1;
-extern volatile u8 *D_801179C0_cdReg2;
-extern volatile u8 *D_801179C4_cdReg3;
 
 s32 CD_initvol_8010F5CC(void) {
     u8 c[4];

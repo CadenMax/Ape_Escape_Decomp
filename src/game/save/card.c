@@ -5,8 +5,27 @@
 // nop padding closes its text (3 words before Game_ResetActors at 0x80010B50); its rodata
 // (D_800A38D0_cardSysName ..) and data (D_800A6B90_cardIconClut ..) start on 16-byte boundaries
 // (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_MemCardReadFile
+#define DECLARES_MemCardWriteFile
+#define DECLARES_MemCardCallback
 #include "ctx.h"
 #include "card.h"
+#include "libc.h"
+
+// Declared as returning void and taking chan as s32, adrs as void *, ofs as s32 and bytes as s32 (Sony's declaration in
+// libmcrd.h: s32 MemCardReadFile(s32 chan, char *file, u32 *adrs, s32 ofs, s32 bytes)): the shipped code in this file
+// needs it.
+extern void MemCardReadFile(s32 arg0, char *arg1, void *arg2, s32 arg3, s32 arg4);
+
+// Declared as returning void and taking chan as s32, adrs as void *, ofs as s32 and bytes as s32 (Sony's declaration in
+// libmcrd.h: s32 MemCardWriteFile(s32 chan, char *file, u32 *adrs, s32 ofs, s32 bytes)): the shipped code in this file
+// needs it.
+extern void MemCardWriteFile(s32 arg0, char *arg1, void *arg2, s32 arg3, s32 arg4);
+
+// Declared as returning void and taking func as void * (Sony's declaration in libmcrd.h: MemCB MemCardCallback(MemCB
+// func)): the shipped code in this file needs it.
+extern void MemCardCallback(void *arg0);
 
 // The default slot name D_800A6CB0_defaultSaveName ("File1" ..), copied into CardSlot.name.
 typedef struct {
@@ -34,11 +53,15 @@ typedef struct {
     s32 unk0[4];
 } CardTitle16;
 
-extern CardFile D_800E1940_cardFile;
+void Card_Callback_800104E0(s32 op, u32 result);
+s32 Card_Retry_800106C4(void);
+s32 Card_ClearSlots_80010720(CardFileSlot *slots);
+s32 Card_BuildHeader_8001088C(void);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern char D_800A38D0_cardSysName[];
 extern char D_800A38E0_cardPktName[];
 extern CardSlotName D_800A6CB0_defaultSaveName;
-extern u8 D_800E3946_cardSlot;
 extern u16 D_800E3948_cardRetries;
 extern s32 D_800A39D8_cardTitle[6];
 extern CardTitle16 D_800A39F0_cardKidzTitle;
@@ -46,23 +69,6 @@ extern CardClut D_800A6B90_cardIconClut;
 extern CardIcon D_800A6BB0_cardIconFrame1;
 extern CardIcon D_800A6C30_cardIconFrame2;
 extern CardIcon D_800E1A40_cardFileIconFrame2;
-
-void Card_Callback_800104E0(s32 op, u32 result);
-s32 Card_Retry_800106C4(void);
-s32 Card_ClearSlots_80010720(CardFileSlot *slots);
-s32 Card_BuildHeader_8001088C(void);
-extern CardSlot *Save_GetBlock_8009636C(void);
-extern s32 MemCardSync(s32 arg0, s32 *arg1, s32 *arg2);
-extern void MemCardAccept(s32 arg0);
-extern void MemCardExist(s32 arg0);
-extern void MemCardReadFile(s32 arg0, char *arg1, void *arg2, s32 arg3, s32 arg4);
-extern s32 MemCardCreateFile(s32 arg0, char *arg1, s32 arg2);
-extern void MemCardWriteFile(s32 arg0, char *arg1, void *arg2, s32 arg3, s32 arg4);
-extern s32 MemCardFormat(s32 arg0);
-extern void MemCardCallback(void *arg0);
-extern void MemCardClose(void);
-extern void MemCardInit(int a0);
-extern void MemCardStart(void);
 
 s32 Card_Request_80010000(s32 op, s32 unused) {
     s32 info;

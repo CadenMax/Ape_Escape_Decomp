@@ -2,11 +2,9 @@
 #include "mini2_inline.h"
 #include "padbuttons.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u16 *D_8012EDE4_titleMenus[];
-extern s32 D_80135D04_options;
-extern s16 D_80135D00_frameCount;
 extern MenuTxt D_8012F094_pressStartText;
-extern void Boxing_ApplySoundMode_8011218C(void);
 
 s16 Boxing_TitleMenu_801168C0(s16 arg) {
     u16 *tbl;

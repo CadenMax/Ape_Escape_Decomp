@@ -10,6 +10,9 @@
 // (RoomModels_Draw also the default register count; RoomModels_Draw .. Model_EmitG4 build with 2.8.1 -O2
 // -G0 and MASPSX), while Model_CopyNthFace and the FT3/GT3/FT4/GT4 emitters need -mhard-float (the
 // loop-invariant hoisting pin) with GNU as (every other function, 2.8.1 -O2 -G0 -mhard-float).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_800EA120_vertWork
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "gte_extra.h"
 #include "game.h"
@@ -20,6 +23,12 @@
 #include "tag24.h"
 #include "libgpu.h"
 #include "effect.h"
+#include "libc.h"
+#include "libgte.h"
+#include "collision.h"
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_800AE940_rainbowColours[];
 
 // gte_ldVXY012 / gte_ldVZ012r (include/gte_extra.h): VXY0-VXY2 written from general registers (with the hazard
 // nops between the writes), and VZ0-VZ2 loaded from an SVECTOR[3]
@@ -321,18 +330,19 @@ typedef struct {
 
 struct ProjVertXY;
 
-extern ProjVert D_800E7DC0_projVerts[];
 // D_800EA120_vertWork: a work buffer with one entry per vertex, written as env-map UVs or as one colour word each.
 typedef union {
     VertWorkUV uv[0];
     u32 col[0];
 } VertWork;
 
+// Declared as `VertWork D_800EA120_vertWork` (roommodel.h declares `s32 D_800EA120_vertWork`): the shipped code in this
+// file needs it.
 extern VertWork D_800EA120_vertWork;
 
-extern int abs(int);
-void Model_Draw_80017CF4(void *ot, void *verts, BoundModel *mdl);
-void Model_DrawEnvMap_8001CE74(u32 *ot, struct ProjVertXY *v, BoundModel *m);
+// Declared as `ProjVert D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in
+// this file needs it.
+extern ProjVert D_800E7DC0_projVerts[];
 
 static inline s32 clamp(s32 t) {
     s32 r;
@@ -924,29 +934,13 @@ typedef struct {
 // EmitG4Scratch's address, kept as a pointer or an integer.
 typedef union { EmitG4Scratch *p; u32 i; } EmitG4ScratchPtr;
 
-extern MATRIX D_800E7980_viewMatrix;
-
 // The MATRIX block in front of D_800E7DC0_projVerts: D_800E7980_viewMatrix, D_800E79A0_lightColorSaved and the
 // 32 D_800E79C0_roomModelMats, so projVerts - VIEW_MATRIX_BLOCK_LEN matrices is the view matrix again.
 #define VIEW_MATRIX_BLOCK_LEN 34
 struct ProjVertZ;
 
-extern MATRIX D_800AE920_identityMatrix;
-extern MATRIX D_800AF180_aspectMatrix;
-extern MATRIX D_800EC090_viewCameraRotMatrix;
-extern GameHi D_800F4410_gameHi;
-extern u16 D_800EC084_fogScale;
-extern u8 *D_800EC414_gamePrim;
-
-void RoomModel_Draw_80017F1C(void *ot, void *verts, RoomModel *m, s32 emitFlags);
-void Model_EmitPrims_800180D8(void *ot, ModelPrims p, void *verts);
 PrimHeadCI *Model_EmitG3_80018270(u32 *ot0, PrimHeadCI *p, ProjVert *v);
 PrimHeadCI *Model_EmitG4_80018624(u32 *ot, PrimHeadCI *p, ProjVert *v);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 Room_AreaMaskAt_8004628C(s32, s32, s32, s32);
-void Model_DrawFlags7_8001A434(void *ot, void *verts, RoomModel *model);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 PrimF3 *Model_EmitF3_80018EC0(u32 *ot, PrimF3 *p, ProjVert *v);
 PrimTex *Model_EmitFT3_8001980C(u32 *ot, PrimTex *p, ProjVert *v);
 PrimHeadCI *Model_EmitF4_800191F8(u32 *ot, PrimHeadCI *p, ProjVert *v);
@@ -2465,9 +2459,7 @@ typedef struct PolyFT4Halves {
 } PolyFT4Halves;
 
 extern VertWorkUVAt6 D_800EA126_vertWorkUV[];
-extern s32 D_800AE940_rainbowColours[];
 
-void *Model_SubdivGT4_8001DB94(u32 *ot, void *prim, SubdivQuadGT4 *p, s32 depth);
 void *Model_SubdivFT4_8001E848(u32 *ot, void *prim, SubdivQuadFT4 *p, s32 depth);
 
 static inline void addp(u32 *o, void *q) { u32 t = getaddr24(o); setaddr24m(o, (u32)q << 8); setaddr24m(q, t); }

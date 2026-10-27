@@ -1,9 +1,9 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
-extern Boxer D_80146380_boxers[];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_80146BB0_boxer2Facing[];
-extern u8 *D_80135D84_anims;
 
 void Boxing_ResetBoxerPositions_8010A298(void) {
     D_80146380_boxers[0].z = -0x80;

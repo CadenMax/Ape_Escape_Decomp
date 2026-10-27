@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-extern s16 D_8012EB54_seTable[];
-extern s16 D_80135DC6_seBank;
-extern s32 Snd_PlaySE_80128DFC(s32, s32, s32);
+#include "boxing.h"
 
 s16 Boxing_PlaySE_80112038(s16 idx) {
     s16 v;

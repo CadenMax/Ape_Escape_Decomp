@@ -8,6 +8,9 @@
 // overlay names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 and gas; BuzzAttack_AddMonkeyHitShapes_8013D290: GCC
 // 2.8.1 -O2 -G0 -mhard-float with gas.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_VectorNormalSS
+#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "libgpu.h"
 #include "roomobj.h"
@@ -17,6 +20,14 @@
 #include "tag24.h"
 #include "camera.h"
 #include "collision.h"
+
+// Declared as returning void and taking v0 as u16 * and v1 as u16 * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(u16 *, u16 *);
+
+// Declared as `void *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
+// needs it.
+extern void *D_800EC414_gamePrim;
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -57,14 +68,6 @@ typedef struct ScratchPad {
     u16 eyeToFocusY;                    // see eyeToFocusX (set 0)
     u16 eyeToFocusZ;                    // see eyeToFocusX; eyeTargetZ = focusZ - eyeToFocusZ / 3
 } ScratchPad;
-
-extern s32 D_800EC2C4_playerPosX;
-extern s32 D_800EC2CC_playerPosZ;
-extern Monkey D_800E55C0_monkeys[8];
-extern void *D_800EC414_gamePrim;
-
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void VectorNormalSS(u16 *, u16 *);
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

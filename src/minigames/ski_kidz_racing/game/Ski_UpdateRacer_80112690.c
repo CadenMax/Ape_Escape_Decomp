@@ -4,70 +4,100 @@
 // Non-empty do { } while (0) blocks raise reference counts: flow counts every ref inside a loop
 // at loop depth 2, which reorders local/global register allocation priorities.
 // Every do/while(0) below is needed for the byte match; unwrapping any one changes the output.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_CollideObstacles_80116070
+#define DECLARES_D_801403B6_sameCharMode
+#define DECLARES_D_80140408_rightStickY
+#define DECLARES_D_8014034C_speedKmh
+#define DECLARES_D_80140384_lastLapTime
+#define DECLARES_D_80140470_gateCount
+#define DECLARES_D_80140474_gates
+#define DECLARES_D_80140478_startLineX
+#define DECLARES_D_8014047A_startLineZ
+#define DECLARES_D_80140484_startLineDX
+#define DECLARES_D_80140486_startLineDZ
+#define DECLARES_D_801404D8_fastestLapHolders
+#define DECLARES_D_801404E8_record2Holders
+#define DECLARES_D_801404FC_recordTimeHolders
+#define DECLARES_D_8014050A_countdown
+#define DECLARES_D_8015F240_heightMap
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
+#include "libc.h"
 
 // Declared as returning s32 and taking 7 arguments (the definition returns s16 and takes 6): the shipped code in this
 // file needs it.
 s32 Ski_CollideObstacles_80116070(s32, s32, s32, s32, s32, s16 *, SkiRacer *);
 
-extern u8 *D_80140348_replayOt2Buf;
-extern s16 D_80140364_activePad;
-extern s16 D_80140374_leadLap;
-extern s16 D_80140380_player1Char;
+// Declared as `u16 D_801403B6_sameCharMode` (ski.h declares `s16 D_801403B6_sameCharMode`): the shipped code in this
+// file needs it.
 extern u16 D_801403B6_sameCharMode;
-extern s16 D_801403D6_replayLength;
-extern s16 D_801403E2_raceFrame;
-// Input replay: during a race (raceFlags 0x40, not split screen 0x400 or time trial 0x80) each update appends the stick sample to
-// the buffer (up to 0x2C00 samples) and both count up together; under 0x10 (the replay, which
-// blinks "REPLAY" at the top-left, 16 frames on / 16 off, seen in PCSX-Redux, in-game tests round 14) the samples are read back while replayFrame < replayLength.
-extern s16 D_801403E4_replayFrame;
-extern u16 D_801403F0_leftStickX[2];
-extern u16 D_801403F4_leftStickY[2];
-extern u16 D_801403F8_raceFlags;
-extern u16 D_80140404_rightStickX[2];
+
+// Declared as `u16 D_80140408_rightStickY[2]` (ski.h declares `s16 D_80140408_rightStickY`): the shipped code in this
+// file needs it.
 extern u16 D_80140408_rightStickY[2];
-extern u16 D_8014040C_options;
-extern s16 D_8014043A_course;
-extern s16 D_8013906C_sinTable[];
+
+// Declared as `s16 D_8014034C_speedKmh[4] __attribute__((section(".data")))` (ski.h declares `s16
+// D_8014034C_speedKmh`): the shipped code in this file needs it.
+extern s16 D_8014034C_speedKmh[4] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
+
+// Declared as `SkiTime D_80140384_lastLapTime __attribute__((section(".data")))` (ski.h declares `SkiTime
+// D_80140384_lastLapTime`): the shipped code in this file needs it.
+extern SkiTime D_80140384_lastLapTime __attribute__((section(".data")));
+
+// Declared as `s16 D_80140470_gateCount __attribute__((section(".data")))` (ski.h declares `u16 D_80140470_gateCount`):
+// the shipped code in this file needs it.
+extern s16 D_80140470_gateCount __attribute__((section(".data")));
+
+// Declared as `SkiGate *D_80140474_gates __attribute__((section(".data")))` (ski.h declares `SkiGate
+// *D_80140474_gates`): the shipped code in this file needs it.
+extern SkiGate *D_80140474_gates __attribute__((section(".data")));
+
+// Declared as `s16 D_80140478_startLineX __attribute__((section(".data")))` (ski.h declares `s16
+// D_80140478_startLineX`): the shipped code in this file needs it.
+extern s16 D_80140478_startLineX __attribute__((section(".data")));
+
+// Declared as `s16 D_8014047A_startLineZ __attribute__((section(".data")))` (ski.h declares `s16
+// D_8014047A_startLineZ`): the shipped code in this file needs it.
+extern s16 D_8014047A_startLineZ __attribute__((section(".data")));
+
+// Declared as `s16 D_80140484_startLineDX __attribute__((section(".data")))` (ski.h declares `s16
+// D_80140484_startLineDX`): the shipped code in this file needs it.
+extern s16 D_80140484_startLineDX __attribute__((section(".data")));
+
+// Declared as `s16 D_80140486_startLineDZ __attribute__((section(".data")))` (ski.h declares `s16
+// D_80140486_startLineDZ`): the shipped code in this file needs it.
+extern s16 D_80140486_startLineDZ __attribute__((section(".data")));
+
+// Declared as `u16 D_801404D8_fastestLapHolders[]` (ski.h declares `s16 D_801404D8_fastestLapHolders[3]`): the shipped
+// code in this file needs it.
+extern u16 D_801404D8_fastestLapHolders[];
+
+// Declared as `u16 D_801404E8_record2Holders[1] __attribute__((section(".data")))` (ski.h declares `s16
+// D_801404E8_record2Holders[3]`): the shipped code in this file needs it.
+// declared size must stay <= 8 bytes (D_801404FC_recordTimeHolders is 20 bytes on): a larger one changes the
+// addressing and scheduling at the store below; needed for the byte match
+extern u16 D_801404E8_record2Holders[1] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
+
+// Declared as `u16 D_801404FC_recordTimeHolders[]` (ski.h declares `s16 D_801404FC_recordTimeHolders[3]`): the shipped
+// code in this file needs it.
+extern u16 D_801404FC_recordTimeHolders[];
+
+// Declared as `s16 D_8014050A_countdown __attribute__((section(".data")))` (ski.h declares `s16 D_8014050A_countdown`):
+// the shipped code in this file needs it.
+extern s16 D_8014050A_countdown __attribute__((section(".data")));
+
+// Declared as `s8 D_8015F240_heightMap[]` (ski.h declares `s8 D_8015F240_heightMap[256][256]`): the shipped code in
+// this file needs it.
+extern s8 D_8015F240_heightMap[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_80140374_leadLap;
 extern u8 D_801398C8_strWrongWay[];
 extern u8 D_801398D4_strFinalLap[];
 extern u8 D_801398E0_strNewRecord[];
 extern u8 D_801398F0_strReferenceRecord[];
-extern s16 D_8014034C_speedKmh[4] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
-extern SkiTime D_80140384_lastLapTime __attribute__((section(".data")));
-extern s16 D_80140470_gateCount __attribute__((section(".data")));
-extern SkiGate *D_80140474_gates __attribute__((section(".data")));
-extern s16 D_80140478_startLineX __attribute__((section(".data")));
-extern s16 D_8014047A_startLineZ __attribute__((section(".data")));
-extern s16 D_80140484_startLineDX __attribute__((section(".data")));
-extern s16 D_80140486_startLineDZ __attribute__((section(".data")));
-extern u16 D_801404D8_fastestLapHolders[];
-// declared size must stay <= 8 bytes (D_801404FC_recordTimeHolders is 20 bytes on): a larger one changes the
-// addressing and scheduling at the store below; needed for the byte match
-extern u16 D_801404E8_record2Holders[1] __attribute__((section(".data"))); // small .data object: la, not hi/lo split
-extern u16 D_801404FC_recordTimeHolders[];
-extern s16 D_8014050A_countdown __attribute__((section(".data")));
-extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
-extern s8 D_8015F240_heightMap[];
-extern SkiRacerRender D_80173980_racerRender[];
-extern SkiTime D_80179BB8_racerTimes[];
-extern SkiTime D_80179C18_record2Times[];
-extern SkiTime D_80179C38_recordTimes[];
-extern s16 D_80179D38_rankOrder[];
-extern s16 D_80179D58_gridOrder[];
-extern SkiTime D_80179D68_fastestLapTimes[];
-
-extern void Ski_CpuSteer_8010EA44(SkiRacer *, s16);
-extern void Ski_PlayRacerSE_8010EE00(SkiRacer *, s16);
-extern void Ski_PlayPlayerSE_8011E8FC(s16, s16);
-extern s32 Ski_Dist2D_8011EDE0(s32, s32);
-extern int abs(int);
-extern void Ski_AddRumbleLarge_80123688(s32 idx, s16 val);
-extern void Ski_AddRumbleSmall_801236C8(s32 idx, s16 val);
 
 #define SIN(a) D_8013906C_sinTable[(a) & 0x3FF]
 #define COS(a) D_8013906C_sinTable[((a) + 0x100) & 0x3FF]

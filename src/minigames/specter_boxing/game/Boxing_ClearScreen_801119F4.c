@@ -1,10 +1,6 @@
 #include "ctx.h"
 #include "libgpu.h"
-
-extern void VSync(s32);
-extern void SetDispMask(s32);
-extern void ClearImage(RECT *, s32, s32, s32);
-extern void DrawSync(s32);
+#include "libetc.h"
 
 void Boxing_ClearScreen_801119F4(void) {
     RECT r;

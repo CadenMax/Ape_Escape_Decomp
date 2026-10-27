@@ -1,16 +1,19 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Boxing_Rand_80111D38
+#define DECLARES_ApplyMatrixSV
 #include "ctx.h"
 #include "boxing.h"
+#include "libgte.h"
 
 // Declared as returning u16 (the definition returns s16): the shipped code in this file needs it.
 u16 Boxing_Rand_80111D38(void);
 
-extern BoxingConfetti D_80146100_confetti[];
-extern BoxingConfettiShape D_80147470_confettiShapes[];
-extern s16 D_8012CC70_confettiTriangle[];
-extern void RotMatrix(SVECTOR *, MATRIX *);
+// Declared as returning void and taking v0 as s16 * (Sony's declaration in libgte.h: SVECTOR *ApplyMatrixSV(MATRIX *m,
+// SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void ApplyMatrixSV(MATRIX *, s16 *, SVECTOR *);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_8012CC70_confettiTriangle[];
 
 void Boxing_InitConfetti_801042F8(void) {
     s16 i;

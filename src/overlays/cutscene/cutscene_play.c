@@ -7,6 +7,19 @@
 // is one file as far as the layout shows. The file name is ours: no string in the overlay names a source file. It
 // builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole file: most of it
 // with GCC 2.8.1 -O2 -G0 -mhard-float and gas; Cutscene_EndScene_80136A38: GCC 2.8.1 -O2 -G0 with maspsx.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_StFreeRing
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_CdControl
+#define DECLARES_CdControlB
+#define DECLARES_VSyncCallback
+#define DECLARES_memset
+#define DECLARES_SetDefDrawEnv
+#define DECLARES_SetDefDispEnv
+#define DECLARES_SetColorMatrix
+#define DECLARES_StGetNext
+#define DECLARES_D_800EC420_gameDb
 #include "ctx.h"
 #include "cutscene.h"
 #include "pad.h"
@@ -16,6 +29,62 @@
 #include "roommodel.h"
 #include "mem.h"
 #include "cd.h"
+#include "libetc.h"
+#include "libgte.h"
+#include "libc.h"
+#include "effect.h"
+#include "sound.h"
+#include "hud.h"
+#include "room.h"
+#include "roomobj.h"
+
+// Declared as returning void and taking base as u16 * (Sony's declaration in libcd.h: u32 StFreeRing(u32 *base)): the
+// shipped code in this file needs it.
+extern void StFreeRing(u16 *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as taking com as s32, param as s32 and result as s32 (Sony's declaration in libcd.h: int CdControl(u8 com,
+// u8 *param, u8 *result)): the shipped code in this file needs it.
+extern s32 CdControl(s32, s32, s32);
+
+// Declared as taking com as s32, param as s32 and result as s32 (Sony's declaration in libcd.h: int CdControlB(u8 com,
+// u8 *param, u8 *result)): the shipped code in this file needs it.
+extern s32 CdControlB(s32, s32, s32);
+
+// Declared as taking f as s32 (Sony's declaration in libetc.h: int VSyncCallback(void (*f)(void))): the shipped code in
+// this file needs it.
+extern s32 VSyncCallback(s32);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *SetDefDrawEnv(DRAWENV
+// *env, int x, int y, int w, int h)): the shipped code in this file needs it.
+extern void SetDefDrawEnv(void *, s32, s32, s32, s32);
+
+// Declared as returning void and taking env as PsxDispEnv * (Sony's declaration in libgpu.h: DISPENV
+// *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h)): the shipped code in this file needs it.
+extern void SetDefDispEnv(PsxDispEnv *, s32, s32, s32, s32);
+
+// Declared as taking m as void * (Sony's declaration in libgte.h: void SetColorMatrix(MATRIX *m)): the shipped code in
+// this file needs it.
+extern void SetColorMatrix(void *);
+
+// Declared as returning s32 and taking addr as s32 and header as s32 (Sony's declaration in libcd.h: u32 StGetNext(u32
+// **addr, u32 **header)): the shipped code in this file needs it.
+extern s32 StGetNext(s32 arg0, s32 arg1);
+
+// Declared as `u8 D_800EC420_gameDb[]` (game.h declares `PsxDrawEnv D_800EC420_gameDb`): the shipped code in this file
+// needs it.
+extern u8 D_800EC420_gameDb[];
 
 typedef struct {
     u8 draw[0x5C];
@@ -71,81 +140,7 @@ typedef struct {
     CdlFILE cdFile;                     // pos and size filled by Cd_FilePos
 } Movie;
 
-extern void *D_8013C218_ringBuf;
-extern s32 D_8013C4F0_cdMode;
-extern Scene *D_8013C4F4_scene;
-extern s32 D_8013C520_sceneVSyncRate;
-extern s32 D_8013C524_vsyncRate;
-extern void (*D_8013C21C_cmdHandlers[])(u16 *, u16 *);
-extern s32 D_8013C4F8_savedVSyncCallback;
-extern s32 D_8013C4FC_savedGeomScreen;
-extern s32 D_8013C500_savedDepthCue24;
-extern s32 D_8013C504_savedDepthCue28;
-extern RoomColour D_8013C508_savedBackColor;
-extern RoomColour D_8013C50C_savedFogColor;
-extern Scene D_8013C100_scenes[];
-extern CdlLOC D_8013C1C0_end3StrPos;
-extern u8 D_800EC420_gameDb[];
-extern Q8 D_8013C0C0_doubleBufferRect;
-extern CutsceneReq D_800F5B60_cutsceneReq;
-extern Movie D_8013C2B4_inGameScenes[];
-extern u8 D_8013C0EC_strDemoError[];
-extern s32 D_8013C510_inGameSavedDepthCue24;
-extern s32 D_8013C514_inGameSavedDepthCue28;
-extern u32 D_8013C2C0_frameLimit;
-extern void *D_8013C228_cmdSetCameraHandler;
-
-extern void StSetRing(void *, int);
-extern void StSetStream(int, int, int, int, int);
-extern s32 CdPosToInt(CdlLOC *);
-// Called through a cast where the bytes need it: calls that read an s32 return value.
-extern void CdIntToPos(s32, CdlLOC *);
-extern void SetDispMask(s32);
-extern s32 VSync(s32);
-extern void Cutscene_ClearObjectFlags_80139E80(void);
-extern void Effects_Update_80069C4C(void);
-extern void Effects_UpdatePools_8006AA58(void);
-extern void StFreeRing(u16 *);
-extern void StRingStatus(s16 *, s16 *);
-extern void DrawSync(s32 arg0);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern s32 CdControl(s32, s32, s32);
-extern s32 CdSync(s32,void*);
-extern s32 CdRead2(s32);
-extern s32 CdReady(s32,void*);
-extern s32 CdControlB(s32, s32, s32);
-extern s32 VSyncCallback(s32);
-extern s32 ReadGeomScreen(void);
-extern void Cutscene_SaveRestoreVram_8013BAF0(s32);
-extern void Mem_Init_8008C0FC(void);
 extern void func_800A3830(s32);
-extern void Cutscene_AllocWork_80137DA0(void);
-extern s32 Sound_SetCDVolume_80086320(s32 mode);
-extern void MoveImage(RECT *arg0, s32 arg1, s32 arg2);
-extern s32 CdSearchFile(CdlFILE *, char *);
-extern s32 Cutscene_CdReadBusy_8013AEF0(void);
-extern void StUnSetRing(void);
-extern void Cutscene_FreeObjects_80139E2C(void);
-extern void SetGeomScreen(s32);
-extern void Cutscene_RestoreTextClut_8013AAE0(void);
-extern void memset(void *, s32, s32);
-extern void SetGeomOffset(s32, s32);
-extern void SetDefDrawEnv(void *, s32, s32, s32, s32);
-extern void SetDefDispEnv(PsxDispEnv *, s32, s32, s32, s32);
-extern void SetBackColor(s32, s32, s32);
-extern void SetColorMatrix(void *);
-extern s32 StGetNext(s32 arg0, s32 arg1);
-extern void Cutscene_DrawBars_8009BAA8(s32, s32, s32);
-extern void Gfx_WaitFlip_8005DEBC(void);
-extern void printf(void *);
-extern void exit(s32);
-extern void Hud_Draw_8005E120(void);
-extern void Boss_Update_8005AD08(void);
-extern void Vram_AnimateTextures_80069258(void);
-extern s32 Cutscene_EndRoomFixup_8005BC30(void);
-extern void ClearImage(RECT *rect, s32 r, s32 g, s32 b);
 
 void Cutscene_StreamStart_8013644C(s32 pos, s32 mode);
 s32 Cutscene_SetupScene_80136684(s32 *mode, s32 sceneId);
@@ -161,6 +156,29 @@ void Cutscene_EndInGame_80137950(s32 unused, u8 *savedFlags);
 void Cutscene_ClearScreens_80137AC4(void);
 
 // ---- Story scenes ---------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern void *D_8013C218_ringBuf;
+extern s32 D_8013C4F0_cdMode;
+extern Scene *D_8013C4F4_scene;
+extern s32 D_8013C520_sceneVSyncRate;
+extern s32 D_8013C524_vsyncRate;
+extern void (*D_8013C21C_cmdHandlers[])(u16 *, u16 *);
+extern s32 D_8013C4F8_savedVSyncCallback;
+extern s32 D_8013C4FC_savedGeomScreen;
+extern s32 D_8013C500_savedDepthCue24;
+extern s32 D_8013C504_savedDepthCue28;
+extern RoomColour D_8013C508_savedBackColor;
+extern RoomColour D_8013C50C_savedFogColor;
+extern Scene D_8013C100_scenes[];
+extern CdlLOC D_8013C1C0_end3StrPos;
+extern Q8 D_8013C0C0_doubleBufferRect;
+extern Movie D_8013C2B4_inGameScenes[];
+extern u8 D_8013C0EC_strDemoError[];
+extern s32 D_8013C510_inGameSavedDepthCue24;
+extern s32 D_8013C514_inGameSavedDepthCue28;
+extern u32 D_8013C2C0_frameLimit;
+extern void *D_8013C228_cmdSetCameraHandler;
 
 void Cutscene_StreamInit_80136000(void *unused, s32 nSectors) {
     s32 count;

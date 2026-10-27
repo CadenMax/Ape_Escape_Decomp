@@ -6,8 +6,7 @@
 // its own (build/tu-map/main.tsv).
 #include "ctx.h"
 #include "game.h"
-
-extern u8 D_800AF920_bossOff;
+#include "room.h"
 
 extern void func_8013DC68(void);
 extern void func_8013D1AC(void);

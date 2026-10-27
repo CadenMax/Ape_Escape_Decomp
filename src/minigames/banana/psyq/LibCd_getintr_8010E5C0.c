@@ -1,30 +1,31 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80117700_cdStatus
+#define DECLARES_D_801179D0_cdIntrStatus
 #include "ctx.h"
+#include "libc.h"
+#include "mini3_libcd.h"
 
-extern volatile u8 *D_801179B8_cdReg0;
-extern volatile u8 *D_801179BC_cdReg1;
-extern volatile u8 *D_801179C0_cdReg2;
-extern volatile u8 *D_801179C4_cdReg3;
-extern u8 D_80117711_cdLastCom;
+// Declared as `s32 D_80117700_cdStatus` (mini3_libcd.h declares `u8 D_80117700_cdStatus`): the shipped code in this
+// file needs it.
+extern s32 D_80117700_cdStatus;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_801178B8_cdAckSetsStatus[]; // per CD command, 32 words: nonzero = an Acknowledge interrupt (intr 3, cdIntrNames) stores result bytes 0/1 in cdStatus/cdStatus1; 0 only for commands 0x10/0x11 (GetlocL/GetlocP)
 extern s32 D_801177B8_ComAttr[];
-extern s32 D_80117700_cdStatus;
-extern s32 D_80117704_cdStatus1; // result byte 1 of the last CD interrupt that also set D_80117700_cdStatus (libcd CD_status1)
 extern s32 D_80117708_cdShellOpenCount;
-extern s32 D_801176FC_cdDebugLevel;
-extern char *D_80117718_cdComNames[];
-// D_801179D0_cdIntrStatus, declared u8[] where the other libcd functions index it: as a struct here, because the
-// bytes fold the member offset into the store (sb 1(v0)), which an array element folds into the address
-typedef struct { u8 s0; u8 s1; u8 s2; } IntrStat;
-extern volatile IntrStat D_801179D0_cdIntrStatus[];
-extern u8 D_8011A6A8_cdSyncResult[];
-extern u8 D_8011A6B0_cdReadyResult[];
 extern u8 D_8011A6B8_cdDataEndResult[];
 extern char D_801009B0_diskErrorStr[];
 extern char D_801009BC_cdComErrorFmt[];
 extern char D_801009D8_cdUnknownIntrStr[];
 extern char D_801009EC_cdUnknownIntrNumFmt[];
-extern void printf();
-extern void puts();
+
+// D_801179D0_cdIntrStatus, declared u8[] where the other libcd functions index it: as a struct here, because the
+// bytes fold the member offset into the store (sb 1(v0)), which an array element folds into the address
+typedef struct { u8 s0; u8 s1; u8 s2; } IntrStat;
+
+// Declared as `volatile IntrStat D_801179D0_cdIntrStatus[]` (mini3_libcd.h declares `u8 D_801179D0_cdIntrStatus[]`):
+// the shipped code in this file needs it.
+extern volatile IntrStat D_801179D0_cdIntrStatus[];
 
 static inline void cd_memcpy(u8 *dst, volatile u8 *src, s32 n)
 {

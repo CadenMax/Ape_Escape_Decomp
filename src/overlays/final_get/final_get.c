@@ -12,6 +12,7 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_Model_EmitPrims_800180D8
+#define DECLARES_memset
 #include "ctx.h"
 #include "game.h"
 #include "finalget.h"
@@ -31,6 +32,8 @@
 #include "card.h"
 #include "matrix.h"
 #include "pad.h"
+#include "libgte.h"
+#include "room.h"
 
 // Declared as returning s16 and taking x, y and z as s16 (the definition returns s32 and takes them as s32): the
 // shipped code in this file needs it.
@@ -39,6 +42,39 @@ s16 Ground_GetHeight_80043420(s16 x, s16 y, s16 z);
 // Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
 // void *): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern void *D_80142330_bossModels[];
+extern ZakoAnimBlock *D_80142334_bossAnims[];
+extern FinalGetChunk D_801423D8_chunks[];
+extern s32 D_80142798_loopSE;
+extern FinalGetBoss D_80142338_boss;
+extern SVECTOR D_80141CC0_teleportPoints[];
+extern FinalGetCtl D_80142320_bossCtl;
+extern s32 D_80141D00_glowPhase;
+extern u8 D_80141F88_effectScripts[];
+extern FinalGetShockwave D_801427A0_shockwave[];
+extern u8 D_80141FB0_shockwaveLandRing[];
+extern u8 D_80142004_shockwaveRings[];
+extern SVECTOR D_801422F8_captureEyeOffsets[];
+extern RingEffect D_80142250_captureRings[];
+extern FinalGetChargeLine D_801427C0_chargeLines[];
+extern u8 D_80142321_bossState;
+extern SVECTOR D_80142310_bossCenter;
+extern u8 D_80142100_teleportOutRings[];
+extern u8 D_801420AC_burstRing[];
+extern u8 D_80142154_teleportInRing[];
+extern u8 D_801421A8_chargeRing[];
+extern FinalGetOrb D_80142940_orbs[4];
+extern u8 D_801421FC_orbBurstRing[];
+extern FinalGetDebris D_801429C0_floorDebris[32];
+extern s8 D_80142322_orbLaunchSE;
+extern u8 D_80142323_drawDefeated;
+extern SVECTOR D_80142318_bossCenterP2;
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -111,66 +147,6 @@ typedef struct {
     u32 c1;
     u32 xy1;
 } LineG2T;
-
-extern void *D_80142330_bossModels[];
-extern ZakoAnimBlock *D_80142334_bossAnims[];
-extern FinalGetChunk D_801423D8_chunks[];
-extern u16 D_800AE9D0_rand1;
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern s16 D_800EC388_playerCookies;
-extern u8 D_800F5281_slingAmmoFlash;
-extern s32 D_80142798_loopSE;
-extern s16 D_800E6A7E_zako0Status;
-extern u8 D_800AF920_bossOff;
-extern FinalGetBoss D_80142338_boss;
-extern SVECTOR D_80141CC0_teleportPoints[];
-extern FinalGetCtl D_80142320_bossCtl;
-extern MATRIX D_800E7DC0_projVerts;
-extern u32 *D_800EC418_gameOt;
-extern s32 D_80141D00_glowPhase;
-extern u8 D_80141F88_effectScripts[];
-extern FinalGetShockwave D_801427A0_shockwave[];
-extern u8 D_80141FB0_shockwaveLandRing[];
-extern u8 D_80142004_shockwaveRings[];
-extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69D6_camSlingshotAim;
-extern SVECTOR D_801422F8_captureEyeOffsets[];
-
-extern RingEffect D_80142250_captureRings[];
-extern FinalGetChargeLine D_801427C0_chargeLines[];
-extern u8 D_80142321_bossState;
-extern SVECTOR D_80142310_bossCenter;
-extern u8 D_80142100_teleportOutRings[];
-extern u8 D_801420AC_burstRing[];
-extern u8 D_80142154_teleportInRing[];
-extern u8 D_801421A8_chargeRing[];
-extern FinalGetOrb D_80142940_orbs[4];
-extern u8 D_801421FC_orbBurstRing[];
-extern FinalGetDebris D_801429C0_floorDebris[32];
-extern s8 D_80142322_orbLaunchSE;
-extern u8 D_80142323_drawDefeated;
-extern SVECTOR D_80142318_bossCenterP2;
-
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
-extern void ScaleMatrix(MATRIX *, void *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void memset(void *, s32, s32);
-extern s32 rsin(s32);
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 rcos(s32);
-extern void Camera_StartZoomBlur_8004CEC8(u8 count);
-extern void Camera_StartCaptureShot_8004BCBC(void);
-extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
-extern s32 SquareRoot0(s32);
-extern s32 Collision_GetType_80072214(s32 id);
 
 void FinalGet_ShockwaveClear_8013E020(void);
 s32 FinalGet_CameraPhase2_8013E8A8(s32 cam);

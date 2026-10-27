@@ -1,9 +1,6 @@
 #include "ctx.h"
 #include "banana.h"
 
-extern u8 D_80118CC8_bobFrame;
-extern u8 D_80115E0C_bobTable[];
-
 void Banana_DancerBounce_80103E5C(BananaDancer *o) {
     s32 i, j;
 

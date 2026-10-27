@@ -13,6 +13,7 @@
 #include "player.h"
 #include "roommodel.h"
 #include "sound.h"
+#include "card.h"
 
 // D_800EC410_game from 0x8000 on: the handler addresses these fields off one base+0x8000 register
 typedef struct {
@@ -25,13 +26,6 @@ typedef struct {
     u8 pad134[0x26];
     u16 unk815A;                        // 0x815A
 } Extra;
-
-extern s16 D_800EC2F8_playerFloorObj;
-
-extern s32 func_8009800C(void);
-extern int Training_IsDone_800979C0(int n);
-extern int Save_CountCoins_80084AD4(void);
-extern s32 Save_RaceFlags_80096590(s32);
 
 s32 TimeStation_CoinCount_8013E2DC(void);
 

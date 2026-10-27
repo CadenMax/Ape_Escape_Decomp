@@ -1,8 +1,10 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Snd_CloseSeq_80133714
 #define DECLARES_Snd_SetSeqVolume_80133C00
+#define DECLARES_D_8014043C_sndTables
 #include "ctx.h"
 #include "ski.h"
+#include "libetc.h"
 
 // Declared as returning s32 and taking seq as s32 (the definition returns s16 and takes s16): the shipped code in
 // this file needs it.
@@ -12,6 +14,10 @@ s32 Snd_CloseSeq_80133714(s32 seq);
 // shipped code in this file needs it.
 s32 Snd_SetSeqVolume_80133C00(s32 seq, s32 vol);
 
+// Declared as `u8 *D_8014043C_sndTables` (ski.h declares `s32 *D_8014043C_sndTables`): the shipped code in this file
+// needs it.
+extern u8 *D_8014043C_sndTables;
+
 // The course data's head: byte offsets of its sections (cell grid, -, course header, BGM sequence).
 typedef struct CourseFile {
     s32 cellsOfs;                       // CellGrid (Ski_InitCourseData_8011A034)
@@ -19,18 +25,6 @@ typedef struct CourseFile {
     s32 hdrOfs;                         // the course header: nodes, gates, start line (Ski_InitCourseData_8011A034)
     s32 bgmOfs;                         // the course's BGM sequence (Ski_PlayBGM_8011E9FC)
 } CourseFile;
-
-extern s16 D_80140372_bgmSeq;
-extern s16 D_80140376_bgmIndex;
-extern s16 D_8014037A_bgmBank;
-extern s16 D_80140420_bgmFadeStep;
-extern u16 D_80140430_bgmVolume;
-extern u8 *D_8014043C_sndTables;
-extern u8 *D_80140440_courseData;
-extern void Snd_StopOrPauseSeq_80134340(s16 seq, s16 mode);
-extern void VSync(s32);
-extern s16 Snd_OpenSeq_801334E0(s16 id, u8 *data);
-extern void Snd_PlaySeq_801342A0(s16 seq);
 
 void Ski_PlayBGM_8011E9FC(s16 bgm) {
     s16 r;

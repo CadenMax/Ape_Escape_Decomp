@@ -1,7 +1,5 @@
 #include "ctx.h"
-
-extern s16 D_80135DC0_bgmSeq;
-extern s16 D_80135DCA_bgmFadeStep;
+#include "boxing.h"
 
 void Boxing_FadeOutBgm_801121B4(s16 frames) {
     if (D_80135DC0_bgmSeq >= 0) {

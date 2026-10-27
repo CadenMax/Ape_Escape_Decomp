@@ -7,8 +7,15 @@
 // source file. It builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole
 // file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; LevelSelect_ClearScreen_80136000: GCC 2.8.1 -O2 -G0
 // with maspsx.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
+#define DECLARES_SetDrawTPage
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_D_800EC060_roomGrid
+#define DECLARES_D_800E7DC0_projVerts
+#define DECLARES_D_800E5548_padRepeat
+#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "inline_n.h"
 #include "tag24.h"
@@ -25,10 +32,34 @@
 #include "card.h"
 #include "hud.h"
 #include "debug.h"
+#include "libgte.h"
+#include "libetc.h"
+#include "room.h"
+#include "player.h"
 
 // Declared as taking p as void * and verts as MATRIX * (the definition takes union ModelPrims and void *): the
 // shipped code in this file needs it.
 void Model_EmitPrims_800180D8(void *ot, void *p, MATRIX *verts);
+
+// Declared as taking p as void * (Sony's declaration in libgpu.h: void SetDrawTPage(DR_TPAGE *p, int dfe, int dtd, int
+// tpage)): the shipped code in this file needs it.
+extern void SetDrawTPage(void *, s32, s32, s32);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as `MATRIX D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in
+// this file needs it.
+extern MATRIX D_800E7DC0_projVerts;
+
+// Declared as `u32 D_800E5548_padRepeat` (pad.h declares `s32 D_800E5548_padRepeat`): the shipped code in this file
+// needs it.
+extern u32 D_800E5548_padRepeat;
 
 #define addPrim24MM(ot, prim) ({ u32 *_o = (u32 *)(ot); u32 _t = getaddr24(_o); setaddr24m(_o, (u32)(prim) << 8); setaddr24m(prim, _t); })
 
@@ -137,75 +168,13 @@ typedef struct {
     s16 x, y;
 } Dot;
 
-extern RECT D_801389B0_clearRect; // {0, 0, 384, 512}
-extern Unk16 D_801389B8; // 16 bytes (words 0x4000, 0x4000, 0x4000, 0) copied by LevelSelect_Main_8013606C into a local it never reads
-extern ScriptCtl D_80139CD0_textCursor;
+// Declared as `RoomGridView D_800EC060_roomGrid` (roomgrid.h declares `RoomGrid D_800EC060_roomGrid`): the shipped code
+// in this file needs it.
 extern RoomGridView D_800EC060_roomGrid;
-extern u8 D_80139B80_loadList[];
-extern s32 D_80139BA0; // set 0 by LevelSelect_Main_8013606C; nothing reads it
-extern s32 D_80139BA4_selEra;
-extern s32 D_80139BA8_selRoom;
-extern s32 D_80139BAC_selStage;
-extern s32 D_80139BB0_selStageAngle;
-extern s32 D_80139BB4_slideX;
-extern s32 D_80139BB8_slidePhase;
-extern s32 D_80139BBC_menuState;
-extern s32 D_80139BC0_statusBlinkTimer;
-extern GameHi D_800F4410_gameHi;
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E7DC0_projVerts;
-extern MainStructA D_801398F4_eraStages[];
-extern s8 D_80139958_stageNameIndex[][4];
-extern Blob D_80138A00_eraTable[];
-extern u8 D_801399C8_stageNames[];
-extern u16 D_800AE9D0_rand1;
-extern u8 D_80139BC4_cursorFlash;
-extern s32 D_80139BC8_lastRoom;
-extern u32 D_800E5548_padRepeat;
-extern u8 D_801389E8_debugTitle[];
-extern u8 D_801389F8_strFmtS[];
-extern u8 D_80139B08_eraTitles[];
-extern s8 D_80139988_unlockStages[];
-extern s8 D_801399B4_finalGetStages[];
-extern MATRIX D_800AF180_aspectMatrix;
-extern Packet *D_800EC414_gamePrim;
-extern u8 D_80139BD0_glyphWidths[];
-extern u16 D_800AE9D2_rand2;
 
-extern void ResetGraph(int);
-extern void ClearImage(RECT *, int, int, int);
-extern void DrawSync(int);
-extern void Mem_Init_8008C0FC(void);
-extern void SetGeomScreen(s32);
-extern void Room_ApplyFog_80032418(void);
-extern void VSync(s32);
-extern s32 Player_Init_8003274C(void);
-extern void DebugText_Reset_8008C470(void);
-extern void Vram_AnimateTextures_80069258(void);
-extern void RotMatrixZ(s32, MATRIX *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void RotMatrixX(s32, MATRIX *);
-extern s32 Math_StepToward_800463C4(s32, s32, s32);
-extern s32 rcos(s32 arg0);
-extern s32 rsin(s32 arg0);
-extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
-extern void SetDrawTPage(void *, s32, s32, s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern s32 Save_StoreStageCursor_80095F2C(void);
-extern void RotMatrix(void *a, MATRIX *m);
-extern void CompMatrix(MATRIX *a, MATRIX *b, MATRIX *c);
-extern void DebugText_SetPos_8008C4A0(s32, s32);
-extern s32 LevelSelect_EntryKind_80097798(s32, s32);
-// Called through a cast where the bytes need it: calls that pass s32 where it takes s8.
-extern s32 Save_StageStatus_80096660(s32 level);
-extern s32 Save_RaceFlags_80096590(s32);
-extern s32 Save_StageCoins_80098090(s32);
-extern void VectorNormal(VECTOR *, VECTOR *);
-extern s32 SquareRoot0(s32 arg0);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern s32 VectorNormalSS(SVECTOR *a, SVECTOR *b);
+// Declared as `Packet *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
+// needs it.
+extern Packet *D_800EC414_gamePrim;
 
 void LevelSelect_DrawStageModel_8013759C(SVECTOR *pos, void *rot, Model *model, s32 shade);
 void LevelSelect_DrawModel_801376F0(SVECTOR *pos, void *rot, Model *model, s32 shade);
@@ -222,6 +191,33 @@ u8 *LevelSelect_NthString_801387D8(u8 *p, s32 n);
 s32 LevelSelect_TextWidth_80138808(u8 *str);
 
 // ---- Main loop ------------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern RECT D_801389B0_clearRect; // {0, 0, 384, 512}
+extern Unk16 D_801389B8; // 16 bytes (words 0x4000, 0x4000, 0x4000, 0) copied by LevelSelect_Main_8013606C into a local it never reads
+extern ScriptCtl D_80139CD0_textCursor;
+extern u8 D_80139B80_loadList[];
+extern s32 D_80139BA0; // set 0 by LevelSelect_Main_8013606C; nothing reads it
+extern s32 D_80139BA4_selEra;
+extern s32 D_80139BA8_selRoom;
+extern s32 D_80139BAC_selStage;
+extern s32 D_80139BB0_selStageAngle;
+extern s32 D_80139BB4_slideX;
+extern s32 D_80139BB8_slidePhase;
+extern s32 D_80139BBC_menuState;
+extern s32 D_80139BC0_statusBlinkTimer;
+extern MainStructA D_801398F4_eraStages[];
+extern s8 D_80139958_stageNameIndex[][4];
+extern Blob D_80138A00_eraTable[];
+extern u8 D_801399C8_stageNames[];
+extern u8 D_80139BC4_cursorFlash;
+extern s32 D_80139BC8_lastRoom;
+extern u8 D_801389E8_debugTitle[];
+extern u8 D_801389F8_strFmtS[];
+extern u8 D_80139B08_eraTitles[];
+extern s8 D_80139988_unlockStages[];
+extern s8 D_801399B4_finalGetStages[];
+extern u8 D_80139BD0_glyphWidths[];
 
 // Run first by LevelSelect_Main_8013606C: Gfx_InitBuffers, ResetGraph(1), clear VRAM (0,0)-(384,512) to
 // black with ClearImage, then DrawSync(0). (SDK names from psyq_names.json.)

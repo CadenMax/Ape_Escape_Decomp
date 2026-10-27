@@ -1,17 +1,24 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80118C38_padIntExec
+#define DECLARES_D_80118C34_padPorts
+#define DECLARES_D_80118C04_padFuncClrInfo
 #include "ctx.h"
 #include "mini3_libpad.h"
+#include "libapi.h"
 
+// Declared as `volatile s32 D_80118C38_padIntExec` (mini3_libpad.h declares `s32 D_80118C38_padIntExec`): the shipped
+// code in this file needs it.
 extern volatile s32 D_80118C38_padIntExec;
-extern u8 D_8011CAE0_vsyncParam[];
-extern s32 D_8011CAF0_padRestPeriod[];
-extern volatile s32 *D_80118C60_intrStat;
+
+// Declared as `s32 D_80118C34_padPorts` (mini3_libpad.h declares `PadPort *D_80118C34_padPorts`): the shipped code in
+// this file needs it.
 extern s32 D_80118C34_padPorts;
+
+// Declared as `void (*D_80118C04_padFuncClrInfo)(s32)` (mini3_libpad.h declares `void
+// (*D_80118C04_padFuncClrInfo)(PadPort *)`): the shipped code in this file needs it.
 extern void (*D_80118C04_padFuncClrInfo)(s32);
-extern void EnterCriticalSection(void);
-extern void ExitCriticalSection(void);
-extern void SysDeqIntRP(s32, void *);
+
 extern void SysEnqIntRP(s32, void *);
-extern void ChangeClearRCnt(s32, s32);
 
 // Psy-Q LIBPAD _padStartCom, op-for-op twin of main/mini1/mini2.
 void LibPad_padStartCom_80112570(void) {

@@ -1,9 +1,5 @@
 #include "ctx.h"
-
-extern s16 D_8016F288_cpuThinkOrder[];
-extern s16 D_8014045A_cpuThinkSlot;
-extern s16 D_80140458_cpuLookaheadBonus;
-extern s16 D_801403BE_sessionSeed;
+#include "ski.h"
 
 void Ski_InitCpuThinkOrder_8010E91C(void) {
     s16 i;

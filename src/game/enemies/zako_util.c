@@ -18,6 +18,8 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Zako_MoveGetGround_800527AC
 #define DECLARES_Effect_Hit_8006B42C
+#define DECLARES_VectorNormalSS
+#define DECLARES_memset
 #include "ctx.h"
 #include "zako.h"
 #include "camera.h"
@@ -27,6 +29,17 @@
 #include "collision.h"
 #include "effect.h"
 #include "game.h"
+#include "libc.h"
+#include "libgte.h"
+#include "matrix.h"
+
+// Declared as returning void and taking v0 as s16 * and v1 as s16 * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(s16 *, s16 *);
+
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *, s32, s32);
 
 typedef struct Struct80055424 {
     u8 pad0[0x24];
@@ -83,32 +96,14 @@ short Zako_MoveGetGround_800527AC(void);
 // Declared as taking 2 arguments (the definition takes 1): the shipped code in this file needs it.
 void Effect_Hit_8006B42C(s32, s32);
 
-extern u16 D_800AE9D2_rand2;
-extern u16 D_800AE9D0_rand1;
-extern s32 D_800EC2C8_playerPosY;
-extern ZakoCtl D_800E7890_zakoCtl;
-extern s32 D_800EC2C4_playerPosX;
-extern s32 D_800EC2CC_playerPosZ;
+// ---- Movement ------------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern UnkE78C0 D_800E78C0_zakoAttachPoints[];
 extern RingEffect D_800AF600_deflectRingEffect;
 extern u8 D_800E7865_zakoFrameHookCount;
 extern void (*D_800B8DE0_zakoFrameHooks[2])(void);
 extern EntryE7898 *D_800E7898_zakoPaths;
-
-extern void VectorNormalSS(s16 *, s16 *);
-extern void *memset(void *, s32, s32);
-extern int abs(int);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
-extern s32 Zako_KnockbackBounce_800526A8(Zako *, s16);
-extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void Zako_SetForwardVel_80056220(Zako *arg0, s16 arg1);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-
-// ---- Movement ------------------------------------------------------------
 
 s32 Zako_IsOutsideArea_80055390(Zako *z, s16 margin) {
     s32 dx;

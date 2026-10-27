@@ -1,62 +1,31 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80140490_camRacer
+#define DECLARES_D_801558D0_rankSprites
 #include "ctx.h"
 #include "skiracer.h"
 #include "libgpu.h"
 #include "ski.h"
 #include "gpuwords.h"
+#include "libc.h"
 
-extern u32 *D_801403A4_curOt;
-extern s16 D_80140366_textClut;
-extern s16 D_801403D8_textGlyphCount;
-extern s16 D_801403D0_bufIdx;
-extern u16 D_801403F8_raceFlags;
-extern s16 D_8014043A_course;
-extern s16 D_80140380_player1Char;
-extern s16 D_801403B8_lapCount;
-extern s16 D_80140428_lapFlash[4];
-extern s16 D_80140346_curLap;
-extern s16 D_8014034C_speedKmh;
-extern SPRT_8 D_80140D30_textGlyphs[][0x80];
-extern s16 D_8015DA08_messageTimers[];
-extern s16 D_80144E60_messageX[];
-extern s16 D_80144E70_messageY[];
-extern u8 *D_80155920_messageText[];
-extern SkiBanner D_8013832C_bannerTable[];
-extern SPRT D_80141D30_bannerSprites[];
-extern DR_MODE D_80140518_bannerDrawMode[];
-extern DR_MODE D_801420B0_textDrawModesCopy[];
-extern DR_MODE D_8015F228_textDrawModes[];
-extern SPRT D_80141D58_courseMapSprites[];
-extern DR_MODE D_80144E28_courseMapDrawModes[];
-extern SPRT D_80142AC8_fastestLapLabelSprites[];
-extern SPRT D_80145898_totalTimeLabelSprites[];
-extern SPRT D_80142AF0_lapTimeLabelSprites[];
+// Declared as `s16 D_80140490_camRacer __attribute__((section(".data")))` (ski.h declares `s16 D_80140490_camRacer`):
+// the shipped code in this file needs it.
+extern s16 D_80140490_camRacer __attribute__((section(".data")));
+
+// Declared as `SprtWords D_801558D0_rankSprites[]` (ski.h declares `Sprt D_801558D0_rankSprites[]`): the shipped code
+// in this file needs it.
 extern SprtWords D_801558D0_rankSprites[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u16 D_801558DC_rankSpritesUv[];
-extern SPRT D_8015D940_rankIconSprites[];
-#define SPR2(i, b) (&((SPRT (*)[2])D_8015D940_rankIconSprites)[i][b])
-extern s16 D_80179D38_rankOrder[];
-extern s16 D_80179C48_timeFlash[];
-extern SkiRacer D_80141E30_racers[];
 extern u8 D_80141E86_racerRaceTimes[][0x80];
-extern SkiTime D_80179D68_fastestLapTimes[];
-extern SkiTime D_80142B18_lapTimes[];
-extern SkiTime D_80179BB8_racerTimes[];
 extern u8 D_801383B0_rankLabels[][4];
 extern u16 D_8013838C_rankSpriteUV[];
 extern u16 D_80138398_rankSpriteClut[];
 extern u16 D_801383A4_charIconXOffset[];
-extern u8 D_80140270_strLapCountFmt[];
-extern u8 D_80140268_strSpeedFmt[];
 extern u8 D_80140260_strLapTimeRowFmt[];
-extern s16 D_80140490_camRacer __attribute__((section(".data")));
-extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 
-extern void AddPrim(void *, void *);
-extern void SetSprt(SPRT *);
-extern void SetSemiTrans(SPRT *, s32);
-extern void SetShadeTex(SPRT *, s32);
-extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
-extern void sprintf(u8 *, u8 *, ...);
+#define SPR2(i, b) (&((SPRT (*)[2])D_8015D940_rankIconSprites)[i][b])
 
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;

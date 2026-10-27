@@ -13,5 +13,7 @@ extern void Mem_Sfree_8008C144(void *ptr);
 extern u8 *Mem_Smalloc_8008C17C(s32 size);
 #endif
 extern u8 *Mem_BumpAlloc_8008C298(s32 size);
+extern void Mem_Init_8008C0FC(void);
+extern void Mem_SetBumpPtr_8008C138(s32 ptr);
 
 #endif // MEM_H

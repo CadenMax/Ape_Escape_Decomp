@@ -2,9 +2,6 @@
 #include "libgpu.h"
 #include "banana.h"
 
-extern void SetSemiTrans(void *, s32);
-extern void SetShadeTex(void *, s32);
-
 void Banana_DebugTextInit_801070E4(BananaDebugText *o, s32 tx, s32 ty, s32 cx, s32 cy) {
     s32 i, j;
     POLY_F4 *f;

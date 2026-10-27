@@ -6,25 +6,34 @@
 // (build/tu-map/bns.tsv). The disassembly carried the function as data words until 2026-10-24
 // (docs/hidden-code.md). The file name is ours: no string in the overlay names a source file. One setting builds
 // the whole file: GCC 2.8.1 -O2 -G0 with maspsx, pinned (tools/compiler_assignments.json).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_ClearImage
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
 #include "sound.h"
 #include "debug.h"
+#include "libgpu.h"
+#include "libetc.h"
 
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Bytes8 D_8013C7E0_clearRect;
 extern u8 D_8013C7E8_nowWorking[];         // "Now working.\n"
 extern u8 D_8013C7F8_pushStart[];          // "Push START key.\n"
-
-extern void ResetGraph(s32);
-extern void ClearImage(void *, s32, s32, s32);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void DebugText_Reset_8008C470(void);
-extern void DebugText_SetPosThunk_8008CD40(s32, s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
 
 // No static reference (no jal or address word for 0x8013C600 in bns.00E000 or main). Clears the screen to dark
 // blue and prints "Now working." / "Push START key." with the debug text until Start (pad bit 0x800) is held, then

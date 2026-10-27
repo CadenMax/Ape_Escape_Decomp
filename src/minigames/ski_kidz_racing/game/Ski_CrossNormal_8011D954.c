@@ -1,3 +1,7 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_VectorNormal
+#define DECLARES_D_80173DA0_crossVec
+#define DECLARES_D_80173DB0_crossNormal
 #include "ctx.h"
 
 // A VECTOR (D_80173DA0_crossVec and D_80173DB0_crossNormal are VECTORs, as Ski_UpdateCamera_80117B94 declares them) with int
@@ -6,8 +10,16 @@ typedef struct {
     s32 vx, vy, vz, pad;
 } Vec;
 
+// Declared as `Vec D_80173DA0_crossVec` (ski.h declares `VECTOR D_80173DA0_crossVec`): the shipped code in this file
+// needs it.
 extern Vec D_80173DA0_crossVec;
+
+// Declared as `Vec D_80173DB0_crossNormal` (ski.h declares `VECTOR D_80173DB0_crossNormal`): the shipped code in this
+// file needs it.
 extern Vec D_80173DB0_crossNormal;
+
+// Declared as returning void and taking v0 as Vec * and v1 as Vec * (Sony's declaration in libgte.h: s32
+// VectorNormal(VECTOR *v0, VECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormal(Vec *, Vec *);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))

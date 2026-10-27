@@ -9,6 +9,8 @@
 // (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
+#define DECLARES_SetDrawMove
+#define DECLARES_SetDrawStp
 #include "ctx.h"
 #include "roomgrid.h"
 #include "cutscene.h"
@@ -19,6 +21,19 @@
 
 // Declared as taking p as void * (the definition takes union ModelPrims): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(void *ot, void *p, void *verts);
+
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
+// y)): the shipped code in this file needs it.
+extern void SetDrawMove(u8 *, RECT *, s32, s32);
+
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawStp(DR_STP *p, int pbw)): the shipped code
+// in this file needs it.
+extern void SetDrawStp(u8 *, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_8013C850_savedVramRectCount;
+extern RECT D_8013C820_savedVramRects[];
+extern RECT D_8013C810_vramStripRect;
 
 #define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
 
@@ -37,16 +52,6 @@ typedef struct ScratchBA20 {
     s8 pad3C8[0x3F4 - 0x3C8];
     u8 emitFlags;                       // scratchpad draw block +0x3F4
 } ScratchBA20;
-
-extern s32 D_8013C850_savedVramRectCount;
-extern RECT D_8013C820_savedVramRects[];
-extern RECT D_8013C810_vramStripRect;
-extern u8 *D_800EC414_gamePrim;
-
-extern void StoreImage(RECT *, u32 *);
-extern void LoadImage(RECT *, u32 *);
-extern void SetDrawMove(u8 *, RECT *, s32, s32);
-extern void SetDrawStp(u8 *, s32);
 
 static inline void addp(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 

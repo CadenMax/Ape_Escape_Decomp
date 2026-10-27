@@ -7,12 +7,43 @@
 // boundary). It builds in two parts, because no single compiler setting of this build reproduces the
 // whole file: Effects_Draw needs -mhard-float (the loop-invariant hoisting pin) and from Effects_Update
 // on the functions need the default register count (2.8.1 -O2 -G0). Both parts use GNU as.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
+#define DECLARES_D_800B1CB4_ringTemplates
+#define DECLARES_D_800B4E48_playerBodyPoint
 #include "ctx.h"
 #include "effect.h"
 #include "game.h"
 #include "player.h"
 #include "sound.h"
 #include "debris.h"
+#include "libgte.h"
+#include "libc.h"
+#include "roommodel.h"
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as `RingEffect D_800B1CB4_ringTemplates[]` (effect.h declares `u8 D_800B1CB4_ringTemplates[]`): the shipped
+// code in this file needs it.
+extern RingEffect D_800B1CB4_ringTemplates[];
+
+// Declared as `SVECTOR D_800B4E48_playerBodyPoint` (player.h declares `u8 D_800B4E48_playerBodyPoint[]`): the shipped
+// code in this file needs it.
+extern SVECTOR D_800B4E48_playerBodyPoint;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern EffectParticle D_800B99C0_effects[100];
+extern u8 D_800BAE10_effectNext;
+extern s32 D_800B183C_effectScripts;
+extern s32 D_800B1908_effectComposites;
+// ---- Particle scripts, pools and debris -----------------------------------
+extern char D_800A5CD0_strEffectIllegalCmd[];
+extern char D_800A5CF0_strFmtDSpace[];
+extern char D_800A5CF4_strNewline[];
+extern char D_800A5CF8_strEffectLoopDepth[];
+extern u8 D_800B1F00_waterSurfaceRing[];
 
 // A particle's position (EffectPos, include/effect.h) copied as bytes.
 typedef struct {
@@ -54,20 +85,6 @@ typedef struct {
 
 // ProjectedXY's address, kept as a pointer or an integer.
 typedef union { ProjectedXY *p; u32 i; } ProjectedXYPtr;
-
-extern EffectParticle D_800B99C0_effects[100];
-extern u8 D_800BAE10_effectNext;
-extern u16 D_800AE9D0_rand1;
-extern RingEffect D_800B1CB4_ringTemplates[];
-extern s32 D_800B183C_effectScripts;
-extern s32 D_800B1908_effectComposites;
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-
-extern void Effects_ClearPools_8006AA10(void);
-extern void Player_ResetEffects_8006B83C(void);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
 
 void Effects_Init_80069560(void) {
     s32 i;
@@ -293,22 +310,6 @@ void Effects_Draw_80069980(void) {
 }
 
 #undef scr
-
-// ---- Particle scripts, pools and debris -----------------------------------
-extern u16 D_800AE9D2_rand2;
-extern SVECTOR D_800B4E40_playerFootPoint;
-extern SVECTOR D_800B4E48_playerBodyPoint;
-extern s16 D_800B4E50_waterSurfaceY;
-extern char D_800A5CD0_strEffectIllegalCmd[];
-extern char D_800A5CF0_strFmtDSpace[];
-extern char D_800A5CF4_strNewline[];
-extern char D_800A5CF8_strEffectLoopDepth[];
-extern u8 D_800B1F00_waterSurfaceRing[];
-extern u8 D_800B1C58_stripTextures[];
-
-extern void printf();
-extern void memset(void *, s32, s32);
-extern void Effect_SpawnDebris_80071180(Vec3s *pos, s32 model);
 
 #define RAND(n) ((u16)((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8))
 #define RANDS(n) ((((seed = seed * 5 + 1) & 0xFFFF) >> 8) * (n) >> 8)

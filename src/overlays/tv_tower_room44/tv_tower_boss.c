@@ -8,8 +8,10 @@
 // far as the layout shows. The file name is ours: no string in the overlay names a source file. It builds in 2 parts
 // (docs/build.md), because no single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2
 // -G0 -mhard-float and gas; TVTower_Boss_Update_80140D60: GCC 2.8.1 -O2 -G0 -mhard-float with maspsx.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
+#define DECLARES_memset
+#define DECLARES_D_800E6A7E_zako0Status
 #include "ctx.h"
 #include "game.h"
 #include "roomgrid.h"
@@ -30,10 +32,20 @@
 #include "matrix.h"
 #include "roomobj.h"
 #include "pad.h"
+#include "libgte.h"
+#include "room.h"
 
 // Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
 // void *): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
+
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *, int, int);
+
+// Declared as `s16 D_800E6A7E_zako0Status[]` (zako.h declares `u16 D_800E6A7E_zako0Status`): the shipped code in this
+// file needs it.
+extern s16 D_800E6A7E_zako0Status[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -108,39 +120,36 @@ typedef struct Cam {
     s16 pz;
 } Cam;
 
+void TVTower_Boss_ClearGroundWaves_8013ECF4(void);
+void TVTower_Boss_InitBomb_8013F130(void);
+void TVTower_Boss_InitDrones_8013F68C(void);
+void TVTower_SetActorAnim_80140948(TVBossActor *obj, s32 anim);
+void TVTower_Boss_StartTakeoff_8014097C(TVBossActor *self);
+
+// ---- Models and attack shapes ---------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 *D_80143D50_actorModels[];
 extern ZakoAnimBlock *D_80143D60_actorAnims[];
 extern TVBossDebris D_80143F08_debris[];
-extern u16 D_800AE9D0_rand1;
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern s16 D_800EC388_playerCookies;
-extern u8 D_800F5281_slingAmmoFlash;
 extern s32 D_801442C8_loopSEA;
 extern s32 D_801442CC_loopSEB;
 extern TVBossCtl D_80143EF8_bossCtl;
-extern u8 D_800AF920_bossOff;
-extern s16 D_800E6A7E_zako0Status[];
 extern TVBossActor D_80143D70_bossActors;
 extern u8 D_80143718_effectScripts[];
 extern TVBossMissile D_801442D0_missiles[];
 extern VECTOR T_80143250;
 extern u8 D_800F4D00_itemModel1[];
-extern u8 D_800E7DC0_projVerts[];
 extern TVBossStreak D_80144370_chargeStreaks[];
 extern u32 D_80143A9C_chargeStreakColors[];
 extern MATRIX D_800E9F80_boneMat19[2];
 extern TVBossGroundWave D_80144570_groundWaves[];
 extern Tbl D_80143AA4_groundWaveParams[];
 extern TVBossBomb D_80144598_bomb[];
-extern u8 D_800B1CB4_ringTemplates[];
-
 extern RingEffect D_801439F4_bombBlastRings[];
 extern Q D_80143260_bombScale;
 extern TVBossDrone D_80143AF0_drones[];
 extern u8 D_801438A4_droneBurstRing[];
-extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69D6_camSlingshotAim;
 extern u8 D_80143F04_waitingFlag;
 extern u8 D_80143F05_itemDropped;
 extern u8 D_80143850_frontRing[];
@@ -149,35 +158,6 @@ extern u8 D_80143754_shakeRing[];
 extern RingEffect D_801437A8_explodeRings[];
 extern u8 D_8014394C_chargeRings[];
 extern u8 D_801438F8_groundWaveRing[];
-
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void *memset(void *, int, int);
-extern void ScaleMatrix(MATRIX *, void *);
-extern void RotMatrixZ(s32, MATRIX *);
-extern void Matrix_RotateY_80014770(s32, MATRIX *);
-extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
-extern s32 rsin(s32);
-extern s32 rcos(s32);
-extern void Camera_AddShift_80047740(s32, s32, s32);
-extern void Effect_Explosion_8006B450(s16, s16, s16);
-extern void Camera_EndSlingshotAim_8004B530(void);
-extern u32 SquareRoot0(s32);
-extern void RotMatrixY(s32, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-
-void TVTower_Boss_ClearGroundWaves_8013ECF4(void);
-void TVTower_Boss_InitBomb_8013F130(void);
-void TVTower_Boss_InitDrones_8013F68C(void);
-void TVTower_SetActorAnim_80140948(TVBossActor *obj, s32 anim);
-void TVTower_Boss_StartTakeoff_8014097C(TVBossActor *self);
-
-// ---- Models and attack shapes ---------------------------------------------
 
 void TVTower_BindActorModel_8013D1F0(s32 idx, Obj *obj, void **animOut) {
     ZedHeader *h;

@@ -12,10 +12,19 @@
 // the two functions are next to each other in both builds. One setting builds the whole file: GCC 2.8.1 -O2 -G0
 // -mhard-float (the loop-invariant hoisting pin, which Zako_DebugDrawAreas needs) with GNU as
 // (tools/compiler_assignments.json).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_800E78A4_zakoMask
 #include "ctx.h"
 #include "zako.h"
 #include "game.h"
 #include "debug.h"
+#include "libgte.h"
+#include "roommodel.h"
+#include "camera.h"
+
+// Declared as `u8 D_800E78A4_zakoMask[]` (zako.h declares `u8 D_800E78A4_zakoMask`): the shipped code in this file
+// needs it.
+extern u8 D_800E78A4_zakoMask[];
 
 // A ZAKO debug menu item (D_800AF670_zakoMenuItems), 0x24 bytes.
 typedef struct ZakoMenuItem {
@@ -41,26 +50,15 @@ typedef struct {
     u32 xy3;
 } PolyF4;
 
-extern ZakoCtl D_800E7890_zakoCtl;
+// ---- Debug commands ------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern ZakoMenuItem D_800AF670_zakoMenuItems[];
 extern ZakoMenuItem *D_800B0184_debugMenuZakoValue;
-extern u8 D_800E78A4_zakoMask[];
-extern MATRIX D_800E7980_viewMatrix;
 extern char D_800A53D8_strFmtBracketD[];
 extern char D_800A53E0_strO[];
 extern char D_800A53E4_strDash[];
 extern char D_800A53E8_strFmtD[];
-extern MATRIX D_800EC3F0_cameraRot;
-
-extern void DebugText_SetPos_8008C4A0(s32, s32);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-
-// ---- Debug commands ------------------------------------------------------
 
 // No callers: when enable != 0 kills (Zako_Kill(o, 0)) every active slot with flags.hasColl (bit 14)
 s32 Zako_KillAllWithCollider_80058720(s32 enable) {

@@ -15,11 +15,19 @@
 // reproduces the whole file: Monkey_PlanTurn and Monkey_Think need MASPSX (the ASPSX 2.79 assembler, with its divide
 // expansion), every other function GNU as; both parts use GCC 2.8.1 -O2 -G0 -mhard-float, the whole file's setting.
 // The file name is ours, from the Monkey_ prefix; no string names it.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Anim_SampleTable_80014E54
 #define DECLARES_Collision_GetShape_800721D0
 #define DECLARES_Mechanism_GetInfo_8005B7DC
 #define DECLARES_Zako_GetStatusBySpawn_80052C6C
+#define DECLARES_memset
+#define DECLARES_VectorNormalSS
+#define DECLARES_ApplyMatrixSV
+#define DECLARES_ScaleMatrix
+#define DECLARES_RotTransPers
+#define DECLARES_D_800EC2C4_playerPosX
+#define DECLARES_D_800F4810_poseMat1
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "monkey.h"
 #include "game.h"
@@ -34,6 +42,11 @@
 #include "roommodel.h"
 #include "mem.h"
 #include "debug.h"
+#include "libc.h"
+#include "libgte.h"
+#include "libetc.h"
+#include "camera.h"
+#include "pad.h"
 
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Anim_SampleTable_80014E54(void);
@@ -46,6 +59,30 @@ s32 Mechanism_GetInfo_8005B7DC(s32 idx, Mechanism *out);
 
 // Declared as returning s32 (the definition returns u16): the shipped code in this file needs it.
 s32 Zako_GetStatusBySpawn_80052C6C(s16 spawn);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as returning s32 and taking v0 as void * and v1 as void * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern s32 VectorNormalSS(void *, void *);
+
+// Declared as returning void and taking m as void *, v0 as void * and v1 as void * (Sony's declaration in libgte.h:
+// SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void ApplyMatrixSV(void *, void *, void *);
+
+// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *ScaleMatrix(MATRIX *m, VECTOR
+// *v)): the shipped code in this file needs it.
+extern void ScaleMatrix(s32, VECTOR *);
+
+// Declared as `VECTOR D_800EC2C4_playerPosX` (player.h declares `s32 D_800EC2C4_playerPosX`): the shipped code in this
+// file needs it.
+extern VECTOR D_800EC2C4_playerPosX;
+
+// Declared as `s32 D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts;
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
@@ -151,91 +188,15 @@ typedef struct ScreenOut {
     s32 b;
 } ScreenOut;
 
-extern u32 D_800B4DD0_monkeyRand;
-extern s16 D_800AEC3A_lastCaughtMonkey;
-extern MonParams *D_800B4DB0_monParams;
-extern Monkey *D_800B4DC8_curMonkey;
-extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
-extern MonkeyNode *D_800B4DC0_monkeyNodes;
-extern MonkeyHeader *D_800B4DD4_monkeyHeader;
-extern MonkeyRoutes *D_800B4DCC_monkeyRoutes;
-extern MonkeyEdge *D_800B4DDC_monkeyEdges;
-extern s16 D_800B4DE0_monkeyEdgeCount;
-extern s16 D_800B4DD8_monkeyNodeCount;
-extern Monkey D_800E55C0_monkeys[8];
-extern Monkey *D_800E55B0_nearMonkeys[4];
-extern MonkeyTarget *D_800B4DB8_monkeyTarget;
-extern u8 D_800B4DC4_monkeyTargetIsRcCar;
-extern MonkeyVoice D_800E6840_monkeyVoiceQueue[16];
-extern u32 D_800AEC40_monkeyClock;
-extern s32 D_800AEC3C_monkeyTick;
-extern s16 D_800AEC48_roomMonkeyCount;
-extern u8 D_800B4DB4_noMonkeyData;
-extern s16 D_800AEC46_aliveMonkeys;
-extern s16 D_800AEC44_initialAliveMonkeys;
-extern u8 D_800AEC39_monkeyGoalDebug;
-extern u8 D_800AEC38_monkeyIdDebug;
-extern s16 D_800AECF0_prevTotalMonkeys;
-extern s16 D_800AECF2_prevAliveMonkeys;
-extern u8 D_800AECD4_missileLaunchIdx;
-extern u16 D_800AEC4C_nodeAnimIds[];
-extern MonkeyAttackSlot D_800AEC94_monkeyAttackSlots[];
-extern u8 D_800AECD8_variantAttachModel[];
-extern s8 D_800AECE8_flyCircleSign[];
-extern s8 D_800AECEC_flyOrbitDir[];
-extern s16 D_800AECE0_monkeyFlyAttack[];
-extern s16 D_800B8D60_flyMonkeyLastX;
-extern s16 D_800B8D62_flyMonkeyLastZ;
-extern u8 D_800A49E0_strVoiceFull[];
-extern u8 D_800A4A10_strTooManyMonkeys[];
-extern u8 D_800A4A44_strMonkeyGoal[];
-extern u8 D_800A4A68_strMonkeyGoalNode[];
-extern u8 D_800A4A7C_strSelectNodeFailed[];
-extern u8 D_800A4C9C_strFmtD[];
-extern GameHi D_800F4410_gameHi;
-extern VECTOR D_800EC2C4_playerPosX;
-extern s16 D_800EC38A_playerHurtTimer;
-extern u8 D_800F5B04_rcCarPosX[];
-extern s32 D_800A8B38_demoPlaying;
-extern u8 D_800E69C8_camRadarView;
-extern u8 D_800F4670_cameraEye[];
-extern MATRIX D_800E7980_viewMatrix;
+// Declared as `PoseMatLow D_800F4810_poseMat1[]` (roommodel.h declares `MATRIX D_800F4810_poseMat1`): the shipped code
+// in this file needs it.
 extern PoseMatLow D_800F4810_poseMat1[];
-extern MATRIX D_800F47F0_poseMats[];
-extern MATRIX D_800E9D20_boneMats[];
-extern SVECTOR D_800F4BF0_boneAngles[];
-extern s32 D_800E7DC0_projVerts;
-extern GadgetModel D_800F46F0_monkeyAttachModels[];
-extern GadgetModel D_800F4770_monkeyAttachModel8;
-extern GadgetModel D_800EC240_propellerFlyModel; // gadgetModels[18], the model Propeller_Update draws in player states 0x83-0x84; here for action 0x1A in room 0x24
-extern GadgetModel D_800EC180_propellerModel;
 
-extern void printf(u8 *, ...);
-extern int abs(int);
-extern void memset(void *, s32, s32);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern s32 ratan2(s32, s32);
-extern s32 SquareRoot0(s32);
-extern void Square0(VECTOR *, VECTOR *);
-extern void VectorNormal(VECTOR *, VECTOR *);
-extern s32 VectorNormalSS(void *, void *);
-extern void ApplyMatrixSV(void *, void *, void *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void RotMatrixYXZ(SVECTOR *, MATRIX *);
-extern void ScaleMatrix(s32, VECTOR *);
+// Declared as returning s32 and taking v0 as Vec3s *, sxy as ScreenOut *, p as s32 * and flag as s32 * (Sony's
+// declaration in libgte.h: s32 RotTransPers(SVECTOR *v0, s32 *sxy, s32 *p, s32 *flag)): the shipped code in this file
+// needs it.
 extern s32 RotTransPers(Vec3s *, ScreenOut *, s32 *, s32 *);
-extern s32 VSync(s32);
 
-extern void Zako_SignalBySpawn_80052CC0(s16 spawnIdx, s8 signal);
-extern s32 Sound_StartLoop_8008839C(s32, s32, s32);
-extern s32 Sound_StopLoop_800881A8(s16 sound, s32 handle);
-extern void DebugMenu_SetupMonCount_80043080(void);
-extern void DebugMenu_SetupMonParams_80043110(s32);
-extern s32 Game_NoQuitPending_8005DD14(void);
-extern void DebugText_SetPos_8008C4A0(s32, s32);
 extern void func_80036B98(void);
 
 void Monkey_RefreshNodeDest_800355FC(void);
@@ -259,6 +220,47 @@ s32 Monkey_EnterNode_80040DB0(s16 node);
 void Monkeys_SelectNearest_800426E4(void);
 
 // ---- Random numbers, animation and action state --------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u32 D_800B4DD0_monkeyRand;
+extern s16 D_800AEC3A_lastCaughtMonkey;
+extern Monkey *D_800B4DC8_curMonkey;
+extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
+extern MonkeyNode *D_800B4DC0_monkeyNodes;
+extern MonkeyHeader *D_800B4DD4_monkeyHeader;
+extern MonkeyRoutes *D_800B4DCC_monkeyRoutes;
+extern MonkeyEdge *D_800B4DDC_monkeyEdges;
+extern s16 D_800B4DE0_monkeyEdgeCount;
+extern s16 D_800B4DD8_monkeyNodeCount;
+extern Monkey *D_800E55B0_nearMonkeys[4];
+extern MonkeyTarget *D_800B4DB8_monkeyTarget;
+extern u8 D_800B4DC4_monkeyTargetIsRcCar;
+extern MonkeyVoice D_800E6840_monkeyVoiceQueue[16];
+extern u32 D_800AEC40_monkeyClock;
+extern s32 D_800AEC3C_monkeyTick;
+extern s16 D_800AEC48_roomMonkeyCount;
+extern u8 D_800B4DB4_noMonkeyData;
+extern s16 D_800AEC44_initialAliveMonkeys;
+extern u8 D_800AEC39_monkeyGoalDebug;
+extern u8 D_800AEC38_monkeyIdDebug;
+extern s16 D_800AECF0_prevTotalMonkeys;
+extern s16 D_800AECF2_prevAliveMonkeys;
+extern u8 D_800AECD4_missileLaunchIdx;
+extern u16 D_800AEC4C_nodeAnimIds[];
+extern MonkeyAttackSlot D_800AEC94_monkeyAttackSlots[];
+extern s8 D_800AECE8_flyCircleSign[];
+extern s8 D_800AECEC_flyOrbitDir[];
+extern s16 D_800AECE0_monkeyFlyAttack[];
+extern s16 D_800B8D60_flyMonkeyLastX;
+extern s16 D_800B8D62_flyMonkeyLastZ;
+extern u8 D_800A49E0_strVoiceFull[];
+extern u8 D_800A4A10_strTooManyMonkeys[];
+extern u8 D_800A4A44_strMonkeyGoal[];
+extern u8 D_800A4A68_strMonkeyGoalNode[];
+extern u8 D_800A4A7C_strSelectNodeFailed[];
+extern u8 D_800A4C9C_strFmtD[];
+extern u8 D_800F5B04_rcCarPosX[];
+extern GadgetModel D_800F4770_monkeyAttachModel8;
 
 u16 Monkey_Rand_80032E50(void) {
     u32 seed;

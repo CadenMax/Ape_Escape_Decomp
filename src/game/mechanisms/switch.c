@@ -16,20 +16,14 @@
 #include "monkey.h"
 #include "rccar.h"
 #include "sound.h"
-
-extern RCCar D_800F5AE0_rcCar;
-extern Monkey D_800E55C0_monkeys[8];
+#include "libgte.h"
+#include "card.h"
 
 s32 Mechanism_EnableChain_80090310(Mechanism *e);
 s32 Mechanism_BoxOccupied_80090834(s32 checkMonkeys, RoomObj *obj);
-int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
 s32 CaughtTrigger_Update_80090E74(Mechanism *trig);
 s32 Mechanism_SwapModel_80090F34(s16 model, s16 mesh, s16 guard1, s16 guard2);
-extern s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode);
 extern void func_801414A0(Mechanism *);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern s32 Monkey_RoomCaughtCheck_80097534(s32 *);
-extern s32 Stage_CountCaughtMonkeys_800975E4(void);
 
 // ---- Triggering ----------------------------------------------------------
 

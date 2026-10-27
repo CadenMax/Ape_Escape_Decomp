@@ -9,6 +9,8 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Room_AreaAt_80079858
 #define DECLARES_Zako_AddHitSphere_8005815C
+#define DECLARES_rsin
+#define DECLARES_ScaleMatrix
 #include "ctx.h"
 #include "effect.h"
 #include "zako.h"
@@ -23,6 +25,9 @@
 #include "matrix.h"
 #include "roommodel.h"
 #include "collision.h"
+#include "libc.h"
+#include "libgte.h"
+#include "camera.h"
 
 // Declared as returning u16 (the definition returns s32): the shipped code in this file needs it.
 u16 Room_AreaAt_80079858(s32 x, s32 y, s32 z);
@@ -30,6 +35,14 @@ u16 Room_AreaAt_80079858(s32 x, s32 y, s32 z);
 // Declared as returning s32 and taking radius, attack and collFlags as s32 (the definition returns struct
 // CollisionShape * and takes them as s16): the shipped code in this file needs it.
 s32 Zako_AddHitSphere_8005815C(Zako *z, s32 radius, s16 px, s16 py, s16 pz, s32 attack, s32 collFlags);
+
+// Declared as taking a as s16 (Sony's declaration in libgte.h: int rsin(int a)): the shipped code in this file needs
+// it.
+extern s32 rsin(s16 arg0);
+
+// Declared as returning void and taking m as s32 and v as void * (Sony's declaration in libgte.h: MATRIX
+// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
+extern void ScaleMatrix(s32, void *);
 
 typedef struct {
     s16 x;                              // 0x00 current position (DripsUpdate Puff.x)
@@ -132,34 +145,15 @@ typedef struct {
     H16 z;                              // z step added to every drop each frame (read, then reset to -3)
 } Wind;
 
-extern u16 D_800AE9D0_rand1;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern RingEffect D_8013F1C0_type0BRingEffect;
-extern s32 D_800EC2C8_playerPosY;
 extern ShotModel D_8013F340_type28ShotModel[];
-extern char D_800E7DC0_projVerts[];
 extern ZakoType28Shot D_8013F2A0_type28Shots[];
 extern u8 D_8013F7B0_dripCount[1];
 extern Puff D_8013F3B0_dripSources[];
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
 extern Wind D_8013FEE8_rainWind;
-extern unsigned short D_800AE9D2_rand2;
 extern Drop D_8013F7B8_rainDrops[];
-extern u8 D_800E69C8_camRadarView;
-extern s32 D_800EC310_playerStateFlags;
 extern unsigned char D_8013F248_spikeAccelEffect[];
-
-extern s32 rsin(s16 arg0);
-extern s32 abs(s32);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void ScaleMatrix(s32, void *);
-extern s16 rcos(s16);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
 
 static inline void setquad(PolyFT4Words *p, s16 x, s16 y, s16 w, s16 h) {
     p->xy0 = (y << 16) | (x & 0xFFFF);

@@ -1,7 +1,19 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_ApplyMatrixLV
+#define DECLARES_AddPrim
 #include "ctx.h"
 #include "boxer.h"
 #include "gte_extra.h"
 #include "boxing.h"
+#include "libgte.h"
+
+// Declared as returning void and taking v0 as SVECTOR * (Sony's declaration in libgte.h: VECTOR *ApplyMatrixLV(MATRIX
+// *m, VECTOR *v0, VECTOR *v1)): the shipped code in this file needs it.
+extern void ApplyMatrixLV(MATRIX *, SVECTOR *, VECTOR *);
+
+// Declared as taking ot as s32 (Sony's declaration in libgpu.h: void AddPrim(void *ot, void *p)): the shipped code in
+// this file needs it.
+extern void AddPrim(s32, void *);
 
 // gte_rtps_zst (include/gte_extra.h): rtps, then the previous vertex's SZ3 (+ bias)
 // stored as a u16 if it is in 0..0xFFB, else 0 (the large case loads 0x0FFC0000, low half 0) -- hand-written with $t4/$t5 scratch
@@ -32,24 +44,11 @@ typedef struct {
     u16 uv3, pad3;
 } PolyFT4;
 
-extern s32 *D_80135D24_altBoneVerts;
-
 // One set of D_80135D24_altBoneVerts (its offset table gives each set's byte offset): a word, then the vertices.
 typedef struct AltBoneVerts {
     s32 unk0;
     SVECTOR verts[1];
 } AltBoneVerts;
-extern s16 D_80135D98_bufIdx;
-extern u16 D_8012E354_sinTable[];
-
-extern void SetGeomScreen(s32);
-extern void SetGeomOffset(s32, s32);
-extern void SetRotMatrix(void *);
-extern void SetTransMatrix(void *);
-extern void MulMatrix(MATRIX *, void *);
-extern void ApplyMatrixLV(MATRIX *, SVECTOR *, VECTOR *);
-extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
-extern void AddPrim(s32, void *);
 
 void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 view, u16 useAltHead) {
     s32 buf[0x200];

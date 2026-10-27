@@ -11,8 +11,13 @@
 // side to rule a hidden boundary in or out. The file name is ours, from the Hud_ prefix; no string names it.
 // One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with
 // GNU as (tools/compiler_assignments.json).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_StageClock_GetFreeze_8005DD64
+#define DECLARES_StoreImage
+#define DECLARES_LoadImage
+#define DECLARES_memset
+#define DECLARES_D_800EC310_playerStateFlags
+#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "hud.h"
 #include "game.h"
@@ -26,9 +31,31 @@
 #include "sound.h"
 #include "mem.h"
 #include "roommodel.h"
+#include "card.h"
+#include "camera.h"
 
 // Declared as returning s32 (the definition returns short): the shipped code in this file needs it.
 s32 StageClock_GetFreeze_8005DD64(void);
+
+// Declared as returning void and taking p as u16 * (Sony's declaration in libgpu.h: int StoreImage(RECT *rect, u32
+// *p)): the shipped code in this file needs it.
+extern void StoreImage(RECT *rect, u16 *buf);
+
+// Declared as returning void and taking p as u16 * (Sony's declaration in libgpu.h: int LoadImage(RECT *rect, u32 *p)):
+// the shipped code in this file needs it.
+extern void LoadImage(RECT *rect, u16 *buf);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as `s32 D_800EC310_playerStateFlags[]` (player.h declares `s32 D_800EC310_playerStateFlags`): the shipped
+// code in this file needs it.
+extern s32 D_800EC310_playerStateFlags[];
+
+// Declared as `void *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
+// needs it.
+extern void *D_800EC414_gamePrim;
 
 // The plain TILE, POLY_F4, SPRT and SPRT_8 primitives and the draw-mode primitive (DR_TPAGE) are libgpu.h's;
 // the packets below keep the game's own views (a draw-mode word in front, colours or coordinates as words).
@@ -155,47 +182,25 @@ typedef struct {
     u32 wh;
 } ModeSprtXYWH;
 
-extern s16 D_800E798E_viewMatrixM21;
-extern u8 D_800E69C8_camRadarView;
-extern HudPanels D_800F4E70_hudPanels;
-extern s16 D_800EC388_playerCookies;
+void Room_DrawFadeTextures_8005EAE0(s32 n);
+extern void BuzzAttack_DrawMinimap_8013D424(s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern CookiePos D_800B02C0_cookiePos[];
-extern s32 D_800EC310_playerStateFlags[];
 extern RECT D_800A5AE0_fadeTexDstRect;
 extern RECT D_800B9990_fadeTexRects[];
 extern RECT D_800A5AE8_fadeTexMoveRect;
-extern void *D_800EC414_gamePrim;
 extern u8 D_800F4E72_hudChipPending;
 extern s8 D_800B02E0_itemCountDropY[];
 extern VECTOR D_800A5AF0_itemCountModelScale;
 extern u8 D_800F4DE0_itemModel15[];
 extern SVECTOR D_800A5B00_freezeGaugeModelPos;
 extern VECTOR D_800A5B08_freezeGaugeModelScale;
-extern MonParams *D_800B4DB0_monParams;
 extern char D_800B02F4_strLive[];
 extern char D_800B02FC_strSpeed[];
 extern char D_800B0304_strAttack[];
 extern char D_800B030C_strAlert[];
 extern char D_800B0314_strMonkeyLevel[];
-
-void Hud_DrawCookies_8005E4D8(void);
-void Room_DrawFadeTextures_8005EAE0(s32 n);
-void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
-void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame);
-void Hud_DrawFreezeGauge_8005FFF4(s32 t);
-extern s32 Stage_IsTimed_80097758(void);
-extern void Hud_DrawGadgets_800816F8(void);
-extern s32 Hud_DrawLivesPanel_80095770(void);
-extern void Hud_DrawButtonHints_80046BE4(void);
-extern s32 Hud_DrawMonkeyPanel_8009537C(void);
-extern s32 Hud_DrawChipCounter_80095A04(void);
-extern void BuzzAttack_DrawMinimap_8013D424(s32);
-extern void StoreImage(RECT *rect, u16 *buf);
-extern void LoadImage(RECT *rect, u16 *buf);
-extern void DrawSync(s32 arg0);
-extern void SetDrawMove(void *, RECT *, s32, s32);
-extern void memset(void *, s32, s32);
-extern void SetUnreadGlobal_80082310(s32);
 
 // Link primitive p in front of OT entry ot (include/tag24.h); the M variants take the OT entry, or both, as a
 // memory operand, which is what the original code of each site reproduces under.

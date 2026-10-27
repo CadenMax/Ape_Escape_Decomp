@@ -10,8 +10,7 @@
 #include "game.h"
 #include "roommodel.h"
 #include "sound.h"
-
-extern u16 D_800E6A7E_zako0Status;
+#include "zako.h"
 
 extern void SpecterLand_Room56Boss_StartFight_80140A20(void);
 

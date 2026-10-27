@@ -9,6 +9,7 @@
 // Mechanism_ShockFenceUpdate_8013F370: GCC 2.8.1 -O2 -G0 with maspsx.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_memset
 #include "ctx.h"
 #include "inline_n.h"
 #include "game.h"
@@ -24,9 +25,14 @@
 #include "camera.h"
 #include "matrix.h"
 #include "roommodel.h"
+#include "libgte.h"
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -120,39 +126,17 @@ typedef struct {
     s16 sizeZ;                          // half-depth; box sizeZ for Mechanism_ShockFenceHit
 } Box;
 
+s32 Mechanism_ShockFenceHit_8013F6BC(s16 kind, Box *box, s16 radius);
+
+// ---- Mechanisms -----------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Debris D_8013FAD0_debris[];
-extern u16 D_800AE9D0_rand1;
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern unsigned short D_800AE9D2_rand2;
 extern Beam D_8013FB90_beams[];
-extern u8 D_800B1D08_ringTemplate1[];
 extern u8 D_8013F990_beamTexture[];
 extern Node D_8013FC50_bonePoints[];
 extern Node D_8013FC68_bonePoint2[];
 extern Unk84 D_8013F998_footJetEffect[];
-extern s32 D_800EC2C8_playerPosY;
-extern u8 D_800E69C8_camRadarView;
-
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void memset(void *, s32, s32);
-extern int rcos(int);
-extern int rsin(int);
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern void Zako_StepOrbitAngle_80055A08(Zako *z, s16 speed);
-extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern s32 Vec_Length_80046638(s32, s32, s32);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-
-s32 Mechanism_ShockFenceHit_8013F6BC(s16 kind, Box *box, s16 radius);
-
-// ---- Mechanisms -----------------------------------------------------------
 
 // The room 0x51 handler table has six entries. This pair is the sixth; its group word lies past the end of the file, in BSS.
 s32 Mechanism_DebrisInit_8013D000(void) {

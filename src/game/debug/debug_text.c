@@ -13,6 +13,8 @@
 // hoisting pin) with MASPSX (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Game_ResetActors_80010B50
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -20,10 +22,19 @@
 #include "debug.h"
 #include "cd.h"
 #include "sound.h"
+#include "libetc.h"
 
 // Declared as taking 2 arguments, argument 1 as u16 (the definition takes 1, s32): the shipped code in this file
 // needs it.
 s32 Game_ResetActors_80010B50(u16, u16);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
 
 // The debug print state D_800DF898_debugText.
 typedef struct {
@@ -138,6 +149,13 @@ typedef struct {
 
 // The minigame-menu cursor bar is libgpu.h's POLY_G4.
 
+s32 DebugMinigameMenu_Update_8008D5EC(void);
+extern void func_80136074(s32);
+extern void GalaxyMonkey_Main_80137694(void);
+
+// ---- Debug print ---------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern DebugTextState D_800DF898_debugText;
 extern s32 D_800DF8BC_debugTextColour;
 extern s32 D_800DF8C0_debugTextTpage;
@@ -159,24 +177,6 @@ extern u8 D_800A655C_strFmtS[];
 extern s32 D_800B36E0_debugMinigameRows[];          // the menu's row texts: [3] the selected cutscene scene name, [4] the selected attract demo name
 extern s32 D_800B36EC_debugSceneRow;
 extern s32 D_800B36F0_debugDemoRow;
-
-s32 DebugMinigameMenu_Update_8008D5EC(void);
-extern void ResetGraph(s32);
-extern void ClearImage(RECT *, s32, s32, s32);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern s32 Minigame_Run_80011A2C(s32 id);
-extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
-extern void Cd_Sync_8001256C(s32);
-extern void func_80136074(s32);
-extern void GalaxyMonkey_Main_80137694(void);
-extern s32 Load_StartTable_80011104(s32 kind, s32 n);
-extern void Cd_Manage_800125B8(void);
-
-// ---- Debug print ---------------------------------------------------------
 
 void DebugText_Reset_8008C470(void) {
     D_800DF898_debugText.x = 0;

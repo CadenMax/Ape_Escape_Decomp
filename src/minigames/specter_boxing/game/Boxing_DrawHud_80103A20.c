@@ -9,18 +9,6 @@ typedef struct {
     s16 str[17];
 } Msg;
 
-extern u32 *D_80135D50_hudOt;
-extern u8 D_8012C518_fontGlyphs[];
-extern s16 D_80135D30_textClut;
-extern s16 D_80135D1C_textTpage;
-extern u16 D_80135D08_gameFlags;
-extern s16 D_80135D0E_bannerTimer;
-extern s32 D_80135D10_bannerSprites;
-extern s16 D_80135D98_bufIdx;
-extern u8 *D_8012F044_boxerNames[];
-extern Boxer D_80146380_boxers[];
-extern void AddPrim(u32 *, void *);
-
 static inline void text(s16 x, s16 y, s16 id) {
     Msg m;
     u8 *s;

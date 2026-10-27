@@ -1,13 +1,12 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_8014050A_countdown
 #include "ctx.h"
 #include "skiracer.h"
+#include "ski.h"
 
-extern s16 D_8014045A_cpuThinkSlot;
-extern s16 D_801403E2_raceFrame;
-extern s16 D_8016F288_cpuThinkOrder[];
-extern s16 D_80179D48_racerCpuTypes[];
+// Declared as `s16 D_8014050A_countdown __attribute__((section(".data")))` (ski.h declares `s16 D_8014050A_countdown`):
+// the shipped code in this file needs it.
 extern s16 D_8014050A_countdown __attribute__((section(".data")));
-extern s16 D_8013906C_sinTable[];
-extern void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type);
 
 void Ski_CpuSteer_8010EA44(SkiRacer *c, s16 racer) {
     s16 id;

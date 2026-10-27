@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "gte_extra.h"
 #include "boxing.h"
+#include "libgte.h"
 
 // rtps, then the previous vertex's SZ3 (+ bias)
 // stored as a u16 if it is in 0..0xFFB, else 0 (the large case loads 0x0FFC0000, low half 0) -- hand-written with $t4/$t5 scratch
@@ -31,11 +32,6 @@ typedef struct Mdl {
     s32 unk4;
     s32 vertOfs;                        // byte offset of the SVECTOR vertex array from the model start
 } Mdl;
-
-extern void SetGeomScreen(s32);
-extern void SetGeomOffset(s32, s32);
-extern void SetRotMatrix(void *);
-extern void SetTransMatrix(void *);
 
 void Boxing_DrawModel_80104818(Mdl *m, void *mat, u32 *ot, s32 depthBias) {
     s32 buf[0x200];

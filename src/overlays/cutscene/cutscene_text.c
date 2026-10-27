@@ -9,6 +9,12 @@
 // (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Text_NextGlyph_8008DE48
+#define DECLARES_StoreImage
+#define DECLARES_LoadImage
+#define DECLARES_CdControl
+#define DECLARES_CdReadyCallback
+#define DECLARES_CdGetSector
+#define DECLARES_SetDrawMove
 #include "ctx.h"
 #include "cutscene.h"
 #include "tag24.h"
@@ -16,13 +22,37 @@
 #include "libgpu.h"
 #include "scanline.h"
 #include "hud.h"
+#include "libetc.h"
 
 // Declared as returning s32 and taking s as s32 (the definition returns u8 * and takes u8 *): the shipped code in
 // this file needs it.
 s32 Text_NextGlyph_8008DE48(s32 s, u16 *out);
 
-#define ABS(x) ((x) < 0 ? -(x) : (x))
+// Declared as returning void and taking p as u16 * (Sony's declaration in libgpu.h: int StoreImage(RECT *rect, u32
+// *p)): the shipped code in this file needs it.
+extern void StoreImage(RECT *, u16 *);
 
+// Declared as returning void and taking p as u16 * (Sony's declaration in libgpu.h: int LoadImage(RECT *rect, u32 *p)):
+// the shipped code in this file needs it.
+extern void LoadImage(RECT *arg0, u16 *arg1);
+
+// Declared as taking com as s32, param as void * and result as s32 (Sony's declaration in libcd.h: int CdControl(u8
+// com, u8 *param, u8 *result)): the shipped code in this file needs it.
+extern s32 CdControl(s32 arg0, void *arg1, s32 arg2);
+
+// Declared as returning s32 and taking func as void * (Sony's declaration in libcd.h: CdlCB CdReadyCallback(CdlCB
+// func)): the shipped code in this file needs it.
+extern s32 CdReadyCallback(void *arg0);
+
+// Declared as returning void and taking madr as s32 (Sony's declaration in libcd.h: int CdGetSector(void *madr, int
+// size)): the shipped code in this file needs it.
+extern void CdGetSector(s32, s32);
+
+// Declared as taking p as void * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
+// y)): the shipped code in this file needs it.
+extern void SetDrawMove(void *, RECT *, s32, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_8013C780_textIdx;
 extern s32 D_8013C784_textCount;
 extern CutTextEntry *D_8013C7C8_textEntries;
@@ -34,19 +64,8 @@ extern s32 D_8013C7E4_cdReadDst;
 extern s32 D_8013C7E8_cdReadLastSize;
 extern s32 D_8013C7EC_savedReadyCallback;
 extern s32 D_8013C7F0_jitterTimer;
-extern u16 D_800AE9D0_rand1;
 
-extern void StoreImage(RECT *, u16 *);
-extern void LoadImage(RECT *arg0, u16 *arg1);
-extern void DrawSync(s32 arg0);
-extern s32 Text_WidthUntil_8008DF48(void *s, u16 stop);
-extern void Text_SetPos_8008DE90(s16 x, s16 y);
-extern void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused);
-extern s32 CdControl(s32 arg0, void *arg1, s32 arg2);
-extern void VSync(s32 arg0);
-extern s32 CdReadyCallback(void *arg0);
-extern void CdGetSector(s32, s32);
-extern void SetDrawMove(void *, RECT *, s32, s32);
+#define ABS(x) ((x) < 0 ? -(x) : (x))
 
 static inline u16 rnd(void) {
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;

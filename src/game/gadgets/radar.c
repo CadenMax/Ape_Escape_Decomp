@@ -4,10 +4,15 @@
 // developers' original files, recovered from the link layout: nop padding closes the text on both
 // sides (1 word after RCCar_DrawRemote, 1 before StunClub_Update at 0x8009A8E0); no data of its own
 // (build/tu-map/main.tsv).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
 #define DECLARES_Model_SetFlatColour_80020A40
 #define DECLARES_Sound_SetSEPitch_80087D00
+#define DECLARES_RotTransSV
+#define DECLARES_memset
+#define DECLARES_D_800E7DC0_projVerts
+#define DECLARES_D_800E9F00_gadgetBoneMat
+#define DECLARES_D_800F49D0_gadgetPoseMat
 #include "ctx.h"
 #include "pad.h"
 #include "tag24.h"
@@ -19,6 +24,7 @@
 #include "sound.h"
 #include "card.h"
 #include "matrix.h"
+#include "libgte.h"
 
 // Declared as taking p as void * (the definition takes union ModelPrims): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(void *ot, void *p, void *verts);
@@ -29,6 +35,30 @@ void Model_SetFlatColour_80020A40(ModelHdr **mdl, s32 uvOffset, s32 clut, s32 fl
 
 // Declared as taking pitch as s32 (the definition takes s16): the shipped code in this file needs it.
 s32 Sound_SetSEPitch_80087D00(s32 unused, s16 handle, s32 pitch);
+
+// Declared as taking flag as SVECTOR * (Sony's declaration in libgte.h: void RotTransSV(SVECTOR *v0, SVECTOR *v1, s32
+// *flag)): the shipped code in this file needs it.
+extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts[];
+
+// Declared as `MATRIX D_800E9F00_gadgetBoneMat[]` (roommodel.h declares `MATRIX D_800E9F00_gadgetBoneMat`): the shipped
+// code in this file needs it.
+extern MATRIX D_800E9F00_gadgetBoneMat[];
+
+// Declared as `MATRIX D_800F49D0_gadgetPoseMat[]` (roommodel.h declares `MATRIX D_800F49D0_gadgetPoseMat`): the shipped
+// code in this file needs it.
+extern MATRIX D_800F49D0_gadgetPoseMat[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern GadgetModel D_800EC230_radarSignalModel;
+extern GadgetModel D_800EC140_radarModel[];
 
 typedef struct {
     s32 a;
@@ -78,35 +108,8 @@ typedef struct TriggerZone {
     u8 pad24[4];
 } TriggerZone;
 
-extern Gadgets D_800F51E0_gadgets;
-extern Monkey D_800E55C0_monkeys[];
-extern s16 D_800EC388_playerCookies;
-extern u16 D_800EC2FE_playerState;
-extern GadgetModel D_800EC230_radarSignalModel;
-extern GadgetModel D_800EC140_radarModel[];
-extern s32 D_800E7DC0_projVerts[];
-extern u8 D_800EC300_playerDir[];
-extern MATRIX D_800E9F00_gadgetBoneMat[];
-extern MATRIX D_800F49D0_gadgetPoseMat[];
-extern MATRIX D_800E7980_viewMatrix;
-
 void Radar_DrawGadget_8009A5C8(MATRIX *mat, MATRIX *poseMat, SVECTOR *dir, s32 angle);
-void Radar_DrawGadgetModel_8009A654(MATRIX *mat, MATRIX *poseMat, SVECTOR *dir, s32 angle);
 s32 Radar_SignalStrength_8009A284(void);
-s32 Radar_CanTrackMonkey_8009A25C(Monkey *m);
-extern s32 Gadget_CanUse_8007CAA8(s32);
-extern void Gadget_SetShown_8007CD6C(s32);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 Math_Sqrt_800465A4(s32);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
-extern void RotMatrixX(s32, MATRIX *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void memset(void *, s32, s32);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
 
 void Radar_ResetGadget_80099E00(void) {
     ((RadarDir *)&D_800F51E0_gadgets)->dir = ((PlayerDirView *)&D_800EC2A0_player)->dir;

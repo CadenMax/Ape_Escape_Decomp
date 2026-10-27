@@ -214,6 +214,7 @@ extern s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t);
 #ifndef DECLARES_Math_PointToLineXZ_800934D8
 extern s32 Math_PointToLineXZ_800934D8(Vec2s *a, Vec2s *b, s16 ang, s32 *out);
 #endif
+extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
 // src/game/mechanisms/mechanism_save.c
 #ifndef DECLARES_Mechanism_GetInfo_8005B7DC
@@ -223,17 +224,29 @@ extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);
 #endif
+extern s32 Mechanisms_ClearSavedStates_8005ADB0(void);
+extern s32 Mechanisms_SaveRoomStates_8005AE18(void);
+extern s32 Mechanisms_WriteSaveProgress_8005B4A0(void);
+extern s32 Mechanisms_StartRoom_8005B558(void);
+extern s32 Mechanisms_UpdateRoom_8005B6AC(void);
+extern s32 RoomObj_SurfaceSoundId_8005BBB8(s32 surface);
+extern s32 Cutscene_EndRoomFixup_8005BC30(void);
 
 // src/game/mechanisms/message_obj.c
 extern void MessageObj_BindModel_8007169C(struct ModelSection *sec);
 extern void MessageObj_BindType2Model_800716F4(struct ModelSection *sec);
 extern s32 MessageObj_Add_8007174C(s32 type, SVECTOR *pos, s32 angle);
+extern void MessageObj_ClearAll_80071600(void);
+extern void MessageObj_Activate_80071814(s32 idx, s32 msgNo);
+extern void MessageObj_DrawAll_80071A58(void);
 
 // src/game/mechanisms/step_platform.c
 extern s32 Mechanism_CarryLinked_80094C4C(s16 idx, Vec3s *pos, Vec3s *prevPos);
+extern s32 Mechanism_ChainRidden_80094B28(s32 idx);
 
 // src/game/mechanisms/switch.c
 extern s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other);
+extern int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
 
 // src/game/objects/target.c
 extern s32 Target_Add_8007CDE8(void *target);
@@ -241,8 +254,24 @@ extern void Target_Remove_8007CE24(void *target);
 #ifndef DECLARES_Target_FindAlongDir_8007CE5C
 extern SVECTOR *Target_FindAlongDir_8007CE5C(VECTOR *pos, SVECTOR *ref, s32 limit);
 #endif
+extern void Target_Clear_8007CDC0(void);
 
 // src/game/rooms/room_obj.c
 extern s16 RoomObj_AreaMask_80088ACC(RoomObj *obj);
+extern s32 RoomObjs_Init_80088750(void);
+extern int RoomObj_Kind13Index_80088A84(void);
+extern s32 RoomObj_QuadrantBit_80088A94(s16 x, s16 z);
+extern s32 RoomObjs_Update_80088B98(void);
+
+// src/game/mechanisms/dash_hoop.c
+extern void DashHoop_Update_800987C0(void);
+
+// src/game/mechanisms/door.c
+extern s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+extern s16 D_800AFB00_slideZFlag;
+extern s16 D_800AFB02_barrierFlag;
+extern s16 D_800AFB04_poweredRideFlag;
 
 #endif

@@ -40,6 +40,7 @@ typedef struct {
     u16 h;
 } Glyph;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern TextPen D_800DF8D0_textPos;
 extern Glyph D_800B37F8_esc0AGlyphs[];
 extern Glyph D_800B3860_esc0BGlyph1to10;

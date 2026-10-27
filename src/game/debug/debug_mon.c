@@ -4,9 +4,21 @@
 // files, recovered from the link layout: nop padding closes its text on both sides (3 words after
 // Monkeys_Update, 2 before Room_SetAreaBoxes at 0x800433A0), and its data (D_800AED00_monCountMenuItems,
 // D_800AED6C_monParamMenuItems) starts on a 16-byte boundary (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_800AEC46_aliveMonkeys
+#define DECLARES_D_800B4E04_radarTarget
+#define DECLARES_D_800B00EC_debugMenuMain
 #include "ctx.h"
 #include "monkey.h"
 #include "debug.h"
+
+// Declared as `u8 D_800AEC46_aliveMonkeys[]` (monkey.h declares `s16 D_800AEC46_aliveMonkeys`): the shipped code in
+// this file needs it.
+extern u8 D_800AEC46_aliveMonkeys[];
+
+// Declared as `void *D_800B4E04_radarTarget` (camera.h declares `s32 D_800B4E04_radarTarget`): the shipped code in this
+// file needs it.
+extern void *D_800B4E04_radarTarget;
 
 // The debug menu's main window D_800B00EC_debugMenuMain as these setups fill it.
 typedef struct DebugMenuMain {
@@ -21,16 +33,16 @@ typedef struct {
     u8 unk0[0x24];
 } DebugMenuItem;
 
-extern DebugMenuMain D_800B00EC_debugMenuMain;
+int DebugMenu_MonParamsChanged_80043378(s32 v);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern DebugMenuItem D_800AED00_monCountMenuItems[];
-extern u8 D_800AEC46_aliveMonkeys[];
 extern u8 D_800F459C_totalMonkeys[];
 extern DebugMenuItem D_800AED6C_monParamMenuItems[];
-extern Monkey D_800E55C0_monkeys[];
-extern void *D_800B4E04_radarTarget;
-extern MonParams *D_800B4DB0_monParams;
 
-int DebugMenu_MonParamsChanged_80043378(s32 v);
+// Declared as `DebugMenuMain D_800B00EC_debugMenuMain` (debug.h declares `s32 D_800B00EC_debugMenuMain`): the shipped
+// code in this file needs it.
+extern DebugMenuMain D_800B00EC_debugMenuMain;
 
 void DebugMenu_SetupMonCount_80043080(void) {
     DebugMenuMain *p;

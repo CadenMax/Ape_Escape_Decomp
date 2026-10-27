@@ -1,8 +1,6 @@
 #include "ctx.h"
-
-extern s32 VSync(s32);
-extern s32 D_80116584_gpuTimeout;
-extern volatile s32 D_80116588_gpuTimeoutCount;
+#include "libetc.h"
+#include "mini3_libgpu.h"
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_28B0: arms the GPU timeout: VSync(-1) + 0xF0.
 void LibGpu_set_alarm_8010AE7C(void) {

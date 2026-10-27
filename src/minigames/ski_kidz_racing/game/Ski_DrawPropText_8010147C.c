@@ -1,15 +1,18 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80137F24_propGlyphs
+#define DECLARES_D_80138024_propGlyphsExt
 #include "ctx.h"
 #include "sprt.h"
 #include "ski.h"
 
-extern u32 *D_801403A4_curOt;
-extern s16 D_8014040E_propTextCount;
-extern s16 D_801403D0_bufIdx;
+// Declared as `u16 D_80137F24_propGlyphs[]` (ski.h declares `u8 D_80137F24_propGlyphs[]`): the shipped code in this
+// file needs it.
 extern u16 D_80137F24_propGlyphs[];
+
+// Declared as `volatile u8 D_80138024_propGlyphsExt[]` (ski.h declares `u8 D_80138024_propGlyphsExt[]`): the shipped
+// code in this file needs it.
 // volatile: keeps the (s8) reads as lbu + sll/sra instead of lb; needed for the byte match
 extern volatile u8 D_80138024_propGlyphsExt[];
-extern Sprt D_801420C8_propTextSprites[][0x40];
-extern void AddPrim(void *, void *);
 
 void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut) {
     u8 *s;

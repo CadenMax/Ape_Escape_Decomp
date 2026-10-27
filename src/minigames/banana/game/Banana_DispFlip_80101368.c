@@ -1,10 +1,7 @@
 #include "ctx.h"
 #include "banana.h"
 #include "mini3_libgpu.h"
-
-extern void VSync(s32);
-extern void DrawSync_8010886C(s32);
-extern void PutDispEnv(DISPENV *);
+#include "libetc.h"
 
 void Banana_DispFlip_80101368(BananaDisp *disp) {
     void *ot;

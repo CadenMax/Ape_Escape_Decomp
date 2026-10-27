@@ -8,10 +8,11 @@
 #include "ctx.h"
 #include "inline_n.h"
 #include "gte_extra.h"
+#include "fmv.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 // in FmvPlayer_Decompress's object, right behind its code: a row of 64 codes per leading-zero count (t = count << 8)
 extern u32 D_80137AB0_vlcCodeTable[][64];
-extern u8 *FmvPlayer_Decompress_801379B0(u8 *dst, u8 *src, s32 n);
 
 // strNextVlc's VLC step for the IKI frames (it stands where the sample calls DecDCTvlc2): turns one frame's
 // bitstream `bs` into MDEC codes at `out`. The header's first two halfwords are copied; the 16x16 block count from

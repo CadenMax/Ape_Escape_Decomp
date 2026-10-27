@@ -1,28 +1,21 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_ClearFrameBuffers_8011EB8C
+#define DECLARES_D_801403FC_terrainPrimBufs
 #include "ctx.h"
 #include "ski.h"
 #include "padbuttons.h"
+#include "libetc.h"
 
 // Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
 void Ski_ClearFrameBuffers_8011EB8C(s32);
 
+// Declared as `u8 *D_801403FC_terrainPrimBufs` (ski.h declares `s32 D_801403FC_terrainPrimBufs`): the shipped code in
+// this file needs it.
 extern u8 *D_801403FC_terrainPrimBufs;
-extern u8 *D_80140440_courseData;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 T_80100000[];
-extern s16 D_801403F8_raceFlags;
-extern s32 D_801403B0_pad2Held;
-extern s32 D_801403A8_pad1Held;
-extern s32 D_80140394_padHeld;
-extern s32 D_80140434_padPressed;
 extern s16 D_80179C2C[5]; // [0] and [4] set 0 here; nothing reads the array
-extern void Ski_ResetOTs_80123760(void);
-extern void Ski_UpdatePads_8011F930(void);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern s32 Ski_ReadPadButtons_80123710(s32);
-extern s16 Ski_PlaySE_8011F2E0(s16 idx);
-extern void SetDispMask(s32);
 
 void Ski_RefPagesScreen_80109DA0(void) {
     u8 *m;

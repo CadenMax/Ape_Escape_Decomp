@@ -1,8 +1,11 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80117A2C_cdReadState
 #include "ctx.h"
 #include "mini3_libcd.h"
 
+// Declared as `CdReadState D_80117A2C_cdReadState` (mini3_libcd.h declares `volatile CdReadState
+// D_80117A2C_cdReadState`): the shipped code in this file needs it.
 extern CdReadState D_80117A2C_cdReadState;
-extern s32 CdControlF_8010E118(u8 com, u8 *param);
 
 // Psy-Q LIBCD cdread.obj: restores the saved sync/ready/data callbacks and issues CdControlF(CdlPause). Main's CdReadBreak at 0x80027D70 (tools/psyq_names.json) is a different, longer version (0x1A0 bytes against 0x94, with VSync wait loops); the v41 LIBCD cdread.o symbol table names it CdReadBreak too.
 void CdReadBreak_80110CFC(void) {

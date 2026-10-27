@@ -8,31 +8,37 @@
 // (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Load_Poll_800116C0
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_ClearImage
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
 #include "debug.h"
 #include "cd.h"
 #include "sound.h"
+#include "libgpu.h"
+#include "libetc.h"
 
 // Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
 s32 Load_Poll_800116C0(s32);
 
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Bytes8 D_801363E0_clearRect;
 extern char D_801363E8_strStage0Demo[];
 extern char D_801363FC_strPushStart[];
-
-extern void ResetGraph(s32);
-extern void DebugText_Reset_8008C470(void);
-extern s32 Load_StartTable_80011104(s32 kind, s32 n);
-
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern void ClearImage(void *, s32, s32, s32);
-extern void DebugText_SetPos_8008C4A0(s32, s32);
 
 s32 Stage0Demo_Run_801361D0(s32 number);
 s32 Stage0Demo_Update_80136350(s32 number);

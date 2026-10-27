@@ -8,6 +8,8 @@
 // Mechanism_DebrisInit. The file name is ours: no string in the overlay names a source file. One setting builds the
 // whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
 #include "ctx.h"
 #include "room53boss.h"
 #include "inline_n.h"
@@ -21,6 +23,16 @@
 #include "collision.h"
 #include "effect.h"
 #include "card.h"
+#include "libgte.h"
+#include "roommodel.h"
+#include "zako.h"
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *dst, s32 val, s32 len);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern Room53BossDebris D_80141880_debris[16];
 
 #define RND ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8)
 
@@ -43,20 +55,6 @@ typedef struct Effect {
     s32 room;                           // destination room (0x56)
     s32 entrance;                       // entrance in the destination room (0)
 } Effect;
-
-extern Room53BossDebris D_80141880_debris[16];
-extern u16 D_800AE9D0_rand1;
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern s16 D_800EC2F8_playerFloorObj;
-extern u16 D_800E6A7E_zako0Status;
-
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void memset(void *dst, s32 val, s32 len);
-extern void SpecterLand_Room53Boss_Activate_8013FC74(void);
 
 // ---- Mechanisms -----------------------------------------------------------
 

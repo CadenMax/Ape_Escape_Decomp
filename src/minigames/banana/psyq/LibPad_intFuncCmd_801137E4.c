@@ -1,14 +1,10 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
 
-extern s32 (*D_80118C18_padFuncSendAuto)();
-extern s32 D_80118C80_sendAuto;
-extern s32 D_80118C40_padSioChan;
-extern s32 D_80118C50_padChanStart;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_80118C3C_padGunExec;
 extern void (*D_80118C30_padFuncGetGunPos)(void);
 extern void (*D_80118C2C_padFuncSetGunPort)(void);
-extern s32 LibPad_padSioRW2_80112B34(PadPort *, s32);
 
 // Psy-Q LIBPAD padif.obj internal, same logic as main's LIBPAD_PADIF_48 (0x8002DF58), with the port-struct byte fields one lower (0x36 vs main's 0x37), a different LIBPAD build: port-interface helper.
 s32 LibPad_intFuncCmd_801137E4(PadPort *p) {

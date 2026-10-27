@@ -26,6 +26,7 @@
 #define DECLARES_Banana_DancerStepBounce_80102750
 #include "ctx.h"
 #include "banana.h"
+#include "libc.h"
 
 // Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
 void Banana_DancerStepBounce_80102750(BananaDancer *);
@@ -35,6 +36,18 @@ typedef struct LevelThresholds {
     s16 v[3];
 } LevelThresholds;
 
+void Banana_GameResetPhase_80105268(BananaGame *o);
+void Banana_GameDemo_80105378(BananaGame *o, BananaPad *pad, s32 disp);
+void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp);
+s32 Banana_GameCueStep_80105CDC(BananaGame *o);
+void Banana_GameScoreStep_80105DC0(BananaGame *o);
+u8 Banana_GameArmDirDistance_80105FE8(BananaGame *o, s32 i, s32 dir);
+void Banana_GameCheckStep_80106090(BananaGame *o);
+void Banana_GameDrawDebug_80106298(BananaGame *o, s32 disp);
+
+// ---- Create, destroy and init --------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern LevelThresholds D_80118CDC_levelThresholds;
 extern u8 D_80100174_gameVtable[];
 extern char D_801000DC_elapsedFmt[];
@@ -58,33 +71,6 @@ extern BananaDanceStep D_80116228_patternSet3[][8];
 extern u8 D_80116358_captionText[];
 extern s8 D_801163B0_posePenalty[];
 extern s8 D_801163BC_turnPenalty[];
-
-extern void Banana_DancerSetArms_80104390(BananaDancer *, u8, u8, u8, u8, u8, u8);
-extern void Banana_DancerReset_801026C0(BananaDancer *);
-extern s32 rand(void);
-extern void Banana_DancerSetMove_80104234(BananaDancer *, u8);
-extern void Banana_DancerAnimate_801042A8(BananaDancer *);
-extern void Banana_DebugTextDestroy_801070B0(BananaDebugText *, s32);
-extern void Banana_DancerDestroy_80102300(BananaDancer *, s32);
-extern void Banana_BgDestroy_80101E48(BananaBg *, s32);
-extern void __builtin_delete(BananaGame *);
-extern void sprintf(char *, char *, ...);
-extern void Banana_BgInit_80101E7C(BananaBg *);
-extern void Banana_DancerInit_80102334(BananaDancer *, s32, s32);
-extern void Banana_DebugTextInit_801070E4(BananaDebugText *, s32, s32, s32, s32);
-extern void Banana_DancerControl_80102C50(BananaDancer *, BananaPad *);
-extern void Banana_DancerClearArmStates_8010269C(BananaDancer *);
-
-void Banana_GameResetPhase_80105268(BananaGame *o);
-void Banana_GameDemo_80105378(BananaGame *o, BananaPad *pad, s32 disp);
-void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp);
-s32 Banana_GameCueStep_80105CDC(BananaGame *o);
-void Banana_GameScoreStep_80105DC0(BananaGame *o);
-u8 Banana_GameArmDirDistance_80105FE8(BananaGame *o, s32 i, s32 dir);
-void Banana_GameCheckStep_80106090(BananaGame *o);
-void Banana_GameDrawDebug_80106298(BananaGame *o, s32 disp);
-
-// ---- Create, destroy and init --------------------------------------------
 
 BananaGame *Banana_GameCreate_80105014(BananaGame *obj) {
     BananaDancer *p;

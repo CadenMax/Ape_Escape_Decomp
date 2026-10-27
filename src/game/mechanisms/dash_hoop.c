@@ -3,8 +3,9 @@
 // developers' original files, recovered from the link layout: nop padding closes the text on both sides
 // (1 word after Countdown_Draw, 2 before TimeNet_InitModel at 0x80099090); no data of its own
 // (build/tu-map/main.tsv).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Sound_ScaleSEVolume_80087C7C
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "pad.h"
 #include "player.h"
@@ -15,10 +16,19 @@
 #include "matrix.h"
 #include "effect.h"
 #include "roommodel.h"
+#include "libgte.h"
+#include "libc.h"
 
 // Declared as taking unused, handle, num and den as s32 (the definition takes them as s16): the shipped code in this
 // file needs it.
 s32 Sound_ScaleSEVolume_80087C7C(s32 unused, s32 handle, s32 num, s32 den);
+
+// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern RigidModelHdr *D_800EC160_dashHoopModel;
 
 // The scratchpad as DashHoop_Update uses it (0x1F800000).
 typedef struct HoopScratch {
@@ -39,25 +49,7 @@ typedef struct HoopDrawScratch {
     MATRIX m;
 } HoopDrawScratch;
 
-extern s16 D_800EC388_playerCookies;
-extern Gadgets D_800F51E0_gadgets;
-extern RigidModelHdr *D_800EC160_dashHoopModel;
-extern GadgetModel D_800EC120_gadgetModels[];
-extern MATRIX D_800E9D20_boneMats[];
-extern MATRIX D_800F47F0_poseMats[];
-extern MATRIX D_800E7980_viewMatrix;
-extern s32 D_800E7DC0_projVerts[];
-extern u16 D_800EC2FE_playerState;
-
 void DashHoop_Draw_80098EAC(void);
-extern s32 Gadget_CanUse_8007CAA8(s32);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void Gadget_SetShown_8007CD6C(s32);
-extern void Player_SetState_80064268(s32);
-extern s32 rsin(s32);
-extern s32 rcos(s32);
-extern void Matrix_RotateY_80014770(s32, MATRIX *);
-extern void ScaleMatrixL(MATRIX *, VECTOR *);
 
 static inline CollisionShape *spawn(s32 ang) {
     CollisionShape *o;

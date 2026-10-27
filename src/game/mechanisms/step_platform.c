@@ -13,17 +13,12 @@
 #include "rccar.h"
 #include "monkey.h"
 #include "sound.h"
-
-extern RCCar D_800F5AE0_rcCar;
-extern Monkey D_800E55C0_monkeys[8];
+#include "libc.h"
+#include "camera.h"
 
 s32 Mechanism_StartMove_80094A9C(s16 idx, s16 state);
-s32 Mechanism_ChainRidden_80094B28(s32 idx);
-s32 Mechanism_CarryLinked_80094C4C(s16 idx, Vec3s *pos, Vec3s *prevPos);
 s32 Mechanism_MoveWithRiders_80094CF0(s32 idx, s16 deltaX, s16 deltaY, s16 deltaZ);
 s32 Mechanism_MonkeyOnBox_80094F3C(RoomObj *box);
-extern int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
-extern void Camera_MoveCurrent_800476B0(s32 dx, s32 dy, s32 dz);
 
 // ---- Step platforms ------------------------------------------------------
 

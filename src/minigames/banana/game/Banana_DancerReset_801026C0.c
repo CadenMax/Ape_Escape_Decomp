@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "banana.h"
 
-extern u8 D_80118CC8_bobFrame;
-
 void Banana_DancerReset_801026C0(BananaDancer *obj) {
     s32 i;
 

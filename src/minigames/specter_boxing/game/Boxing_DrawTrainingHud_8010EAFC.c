@@ -2,29 +2,9 @@
 #include "mini2_sprt.h"
 #include "boxing.h"
 
-extern s16 D_80135D98_bufIdx;
-extern s16 D_80135DF0_gaugeNeedle;
-extern s16 D_80135D5C_bestPunchPower;
-extern s16 D_80135DF4_newRecordBlink;
-extern u32 *D_80135D50_hudOt;
-extern u16 D_80135F98_digitTexUv[];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80135C44_powerDigitWidths[];
 extern u8 D_80135C48_hitsDigitWidths[];
-extern POLY_G4 D_80168C20_gaugeNeedlePoly[];
-extern POLY_G4 D_80168C68_bestPowerNeedlePoly[];
-extern SPRT D_80168AB0_newRecordSprites[];
-extern SPRT D_80168948_bestPowerPanel[];
-extern SPRT D_80168920_bestHitsPanel[];
-extern SPRT D_80168E38_gaugeDialSprites[];
-extern SPRT D_80168E60_lastPowerPanel[];
-extern SPRT D_80168E10_hitsPanel[];
-extern DR_MODE D_80168908_tex16DrawModes[];
-extern DR_MODE D_80168DF8_tex15DrawModes[];
-extern BoxingNumber D_801687C0_bestPowerNum[];
-extern BoxingNumber D_80168E88_bestHitsNum[];
-extern BoxingNumber D_80168CB0_lastPowerNum[];
-extern BoxingNumber D_80168AD8_hitsNum[];
-extern void AddPrim(u32 *, void *);
 
 static inline void draw_num(BoxingNumber *n, s16 x, s16 y, u8 *widths) {
     s16 i;

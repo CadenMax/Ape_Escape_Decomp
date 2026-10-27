@@ -1,22 +1,24 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80118C0C_padFuncCurrLimit
+#define DECLARES_D_80118C20_padFuncRecvAuto
+#define DECLARES_D_80118C24_padFuncClrCmdNo
 #include "ctx.h"
 #include "mini3_libpad.h"
 
+// Declared as `s32 (*D_80118C0C_padFuncCurrLimit)()` (mini3_libpad.h declares `void *D_80118C0C_padFuncCurrLimit`): the
+// shipped code in this file needs it.
 extern s32 (*D_80118C0C_padFuncCurrLimit)();
-extern s32 D_80118C4C_padModeMtap;
-extern s32 D_80118C78_sioBytesLeft;
-extern s32 D_80118C40_padSioChan;
-extern s32 D_80118C58_padFixResult[];
-extern PadPort *D_80118C34_padPorts;
+
+// Declared as `s32 (*D_80118C20_padFuncRecvAuto)()` (mini3_libpad.h declares `void *D_80118C20_padFuncRecvAuto`): the
+// shipped code in this file needs it.
 extern s32 (*D_80118C20_padFuncRecvAuto)();
+
+// Declared as `s32 (*D_80118C24_padFuncClrCmdNo)()` (mini3_libpad.h declares `void *D_80118C24_padFuncClrCmdNo`): the
+// shipped code in this file needs it.
 extern s32 (*D_80118C24_padFuncClrCmdNo)();
-extern s32 (*D_80118C08_padFuncGetTxd)(PadPort *, s32);
-extern void (*D_80118C00_padFuncNextPort)(s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 *D_80118C7C_sioData;
-extern s32 LibPad_padSioRW2_80112B34(PadPort *, s32);
-extern s32 LibPad_padSioRW_8011295C(PadPort *, s32);
-extern void setRC2wait(s32);
-extern s32 _padClrIntSio0(void);
-extern void LibPad_padWaitRXready_80112DF8(void);
 
 // Psy-Q LIBPAD padif.obj internal, a variant of main's LIBPAD_PADIF_290 (0.85 op match; 223 vs 229 instructions): the per-port read state machine.
 s32 LibPad_intFuncData_80113A08(PadPort *p) {

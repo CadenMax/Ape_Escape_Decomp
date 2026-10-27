@@ -9,6 +9,8 @@
 // side to rule a hidden boundary in or out. The file name is ours, from SwingDoor / SlideDoor; no string
 // names it. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting
 // pin) with GNU as (tools/compiler_assignments.json).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_RotMatrixZYX
 #include "ctx.h"
 #include "game.h"
 #include "roomobj.h"
@@ -16,21 +18,18 @@
 #include "rccar.h"
 #include "roommodel.h"
 #include "sound.h"
+#include "libc.h"
+#include "player.h"
 
-extern VECTOR D_800EC2C4_playerPosX;
-extern RCCar D_800F5AE0_rcCar;
-extern Monkey D_800E55C0_monkeys[];
+// Declared as returning void and taking r as Vec3s * and m as s32 (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixZYX(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixZYX(Vec3s *, s32);
 
 s32 RoomObj_PlaySurfaceSE_8008EBC4(RoomObj *obj);
 s32 Mechanism_ActorInBox_8008EC38(void *bounds, s16 unused, s16 *extent);
 int Mechanism_PointInBox_8008ED50(Vec3i *position, RoomObj *bounds, int unused, short *extent);
-s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode);
 s32 SwingDoor_SetModelAngle_8008F3E8(Mechanism *e, s32 modelIdx);
 s32 SlideDoor_Move_8008FBB0(RoomObj *obj, s16 dir, s16 step);
-extern s32 RoomObj_SurfaceSoundId_8005BBB8(s32);
-extern int abs(int);
-extern void RotMatrixZYX(Vec3s *, s32);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
 
 // ---- Swing door ----------------------------------------------------------
 

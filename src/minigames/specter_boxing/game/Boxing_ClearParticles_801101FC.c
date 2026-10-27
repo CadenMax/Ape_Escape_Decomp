@@ -1,11 +1,6 @@
 #include "ctx.h"
 #include "boxing.h"
 
-extern BoxingParticle D_80168970_particles[];
-extern s16 D_8012CEC4_particleLife[];
-extern s16 D_8012CED4_particleTex[];
-extern Tex D_80135EA0_textures[];
-
 void Boxing_ClearParticles_801101FC(void) {
     s16 i;
 

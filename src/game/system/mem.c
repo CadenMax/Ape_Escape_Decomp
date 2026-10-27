@@ -5,25 +5,30 @@
 // RoomObj_ProbePoint, 3 before DebugText_Reset at 0x8008C470), and its rodata (D_800A6420_strSmallocError
 // ..) starts and ends on padded 16-byte boundaries (8 bytes of padding before it, 12 after its last string;
 // build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"
 #include "mem.h"
+#include "libc.h"
 
-// The debug view's lines are libgpu.h's LINE_F2, linked into the ordering table with its addPrim; the colour
-// word is written whole.
+// Declared as `LINE_F2 *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
+// needs it.
+extern LINE_F2 *D_800EC414_gamePrim;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 *D_800DF858_bumpPtr;
 extern s32 D_800BF750_smallocOwners[64];
 extern s32 D_800BF850_smallocStart;
 extern u8 D_800BF858_smallocPool[];
-extern LINE_F2 *D_800EC414_gamePrim;
 extern char D_800A6420_strSmallocError[];
 extern char D_800A6430_strSmallocSize[];
 
+// The debug view's lines are libgpu.h's LINE_F2, linked into the ordering table with its addPrim; the colour
+// word is written whole.
+
 u8 *Mem_SmallocFail_8008C428(s32 size);
-extern void printf();
-extern void exit(s32) __attribute__((noreturn));
 
 // Returns &D_800DF858_bumpPtr minus the size rounded up to 4 (the address of the bump pointer itself, not its value); Game_ResetActors_80010B50 and DemoRoom_Main_80136000 (bns.0D9000) call it.
 int Mem_GetBufBelowBumpPtrVar_8008C0E0(int size) {

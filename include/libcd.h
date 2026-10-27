@@ -130,4 +130,53 @@ typedef struct {
     CdlLOC loc;                         // 0x1C
 } StHEADER;
 
+// Functions, with the prototypes of Psy-Q's LIBCD.H (~/ape-tools/psyq/v45/INCLUDE; MINI3 links Psy-Q 4.1, whose
+// LIBCD.H declares them the same way), for the ones the game calls. Sony's long / u_long / u_short / u_char /
+// short are spelled s32 / u32 / u16 / u8 / s16 (same sizes and signedness). A file whose shipped code calls
+// one with another type declares it itself, and its prototype here is wrapped in #ifndef DECLARES_<name>
+// (docs/naming.md, Code style).
+void StSetRing(u32 *ring_addr, u32 ring_size);
+void StUnSetRing(void);
+void StSetStream(u32 mode, u32 start_frame, u32 end_frame, void (*func1)(), void (*func2)());
+#ifndef DECLARES_StFreeRing
+u32 StFreeRing(u32 *base);
+#endif
+#ifndef DECLARES_StGetNext
+u32 StGetNext(u32 **addr, u32 **header);
+#endif
+void StRingStatus(s16 *free_sectors, s16 *over_sectors);
+void StCdInterrupt(void);
+int StGetBackloc(CdlLOC *loc);
+#ifndef DECLARES_CdSearchFile
+CdlFILE *CdSearchFile(CdlFILE *fp, char *name);
+#endif
+#ifndef DECLARES_CdIntToPos
+CdlLOC *CdIntToPos(int i, CdlLOC *p);
+#endif
+#ifndef DECLARES_CdControl
+int CdControl(u8 com, u8 *param, u8 *result);
+#endif
+#ifndef DECLARES_CdControlB
+int CdControlB(u8 com, u8 *param, u8 *result);
+#endif
+#ifndef DECLARES_CdGetSector
+int CdGetSector(void *madr, int size);
+#endif
+#ifndef DECLARES_CdPosToInt
+int CdPosToInt(CdlLOC *p);
+#endif
+#ifndef DECLARES_CdRead
+int CdRead(int sectors, u32 *buf, int mode);
+#endif
+int CdRead2(s32 mode);
+int CdReadSync(int mode, u8 *result);
+int CdReady(int mode, u8 *result);
+int CdSetDebug(int level);
+int CdSync(int mode, u8 *result);
+#ifndef DECLARES_CdReadyCallback
+CdlCB CdReadyCallback(CdlCB func);
+#endif
+int CdInit(void);
+int CdLastCom(void);
+
 #endif // LIBCD_H

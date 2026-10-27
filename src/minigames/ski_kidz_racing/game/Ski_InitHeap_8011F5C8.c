@@ -1,13 +1,20 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_strcat
+#define DECLARES_D_801404C0_heapHigh
 #include "ctx.h"
 #include "minigame_heap.h"
+#include "ski.h"
 
-extern Block *D_801404B8_heapHead;
-extern u8 *D_801404BC_heapEnd;
-extern Block *D_801404C0_heapHigh;
-extern Block **D_801404C4_heapHeadPtr;
-extern CdPath D_80100340_cdPrefix[];
-extern CdPath D_80178170_pathBuf[];
+// Declared as returning void and taking argument 2 as s32 (Sony's declaration in libc.h: char *strcat(char *, char *)):
+// the shipped code in this file needs it.
 extern void strcat(char *, s32);
+
+// Declared as `Block *D_801404C0_heapHigh` (ski.h declares `u8 *D_801404C0_heapHigh`): the shipped code in this file
+// needs it.
+extern Block *D_801404C0_heapHigh;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern Block **D_801404C4_heapHeadPtr;
 
 void Ski_InitHeap_8011F5C8(void) {
     Block *b = (Block *)0x80181000;

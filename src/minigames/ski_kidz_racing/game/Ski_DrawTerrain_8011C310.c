@@ -1,45 +1,23 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_DrawTerrainLod2_8010AFD4
+#define DECLARES_D_801403FC_terrainPrimBufs
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
 #include "ski.h"
+#include "libgte.h"
+#include "libc.h"
 
 // Declared as taking x, y, left, right, top and bottom as s32 (the definition takes them as s16): the shipped code in
 // this file needs it.
 void Ski_DrawTerrainLod2_8010AFD4(s32 x, s32 y, s32 left, s32 right, s32 top, s32 bottom);
 
-extern u16 D_801403F8_raceFlags;
-extern s16 D_8014039E_geomScreen;
-extern s16 D_801403D0_bufIdx;
-extern u32 *D_801403A4_curOt;
-extern s32 D_80140358_camX;
-extern s32 D_80140360_camZ;
-extern s32 D_80140398_terrainPrimIdx;
-extern u32 *D_80140388_terrainPrims;
+// Declared as `u32 *D_801403FC_terrainPrimBufs` (ski.h declares `s32 D_801403FC_terrainPrimBufs`): the shipped code in
+// this file needs it.
 extern u32 *D_801403FC_terrainPrimBufs;
-extern s16 D_80140460_modelPrimWords;
-extern u8 *D_80140464_modelPrimCursor;
-extern s16 D_80140410_viewWidth;
-extern s16 D_80140412_geomOffsetX;
-extern s16 D_80140414_geomOffsetY;
-extern SkiSkyPanel D_80177F00_skyPanels[];
-extern MATRIX D_80142C08_viewMatrix;
-extern u16 D_80140530_terrainBlockAvg[32][32];
-extern u8 D_80173E00_cellShapePrimBufs[];
 
-extern void AddPrim(u32 *, void *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void SetGeomScreen(s32);
-extern void SetGeomOffset(s32, s32);
-extern void ApplyRotMatrix(SVECTOR *, VECTOR *);
-extern void RotTrans(SVECTOR *, VECTOR *, s32 *);
-extern void Ski_DrawCellShape_8011A454(s32, s32);
-extern void Ski_DrawTerrainLod0_8010A3F8(s16, s16, s16, s16, s16, s16);
-extern void Ski_DrawTerrainLod1_8010BBA8(s16, s16);
-extern void Ski_DrawTerrainLod3_8010BFC0(s16, s16, s16, s16, s16, s16);
-extern void Ski_DrawTerrainLod4_8010C6D0(s16, s16);
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_80173E00_cellShapePrimBufs[];
 
 // One frame's terrain packet buffer, in words (Ski_InitSky_80119E10 allocates two: 0xA900 bytes). The packets
 // are written from the end down (D_80140398_terrainPrimIdx); split screen gives each view half.
@@ -49,7 +27,6 @@ extern void Ski_DrawTerrainLod4_8010C6D0(s16, s16);
 #define MODEL_PRIM_VIEW_BYTES 0x1000
 
 #define ABS(x) abs(x)
-extern int abs(int);
 #define GRID(v) ((((v) / 1024 >> 7) - 0x24) & ~7)
 
 void Ski_DrawTerrain_8011C310(s32 unused, s16 view) {

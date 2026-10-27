@@ -1,15 +1,6 @@
 #include "ctx.h"
 #include "mini3_libcd.h"
 
-extern volatile u8 *D_801179B8_cdReg0;
-extern volatile u8 *D_801179C4_cdReg3;
-extern volatile u32 *D_801179C8_comDelay;
-extern volatile u32 *D_801179EC_cdDelay;
-extern volatile u32 *D_801179F0_dmaDpcrCd;
-extern volatile u32 *D_801179F4_cdDmaMadr;
-extern volatile u32 *D_801179F8_cdDmaBcr;
-extern volatile u32 *D_801179FC_cdDmaChcr;
-
 s32 CD_getsector_8010FA50(u32 madr, u32 size) {
     *D_801179B8_cdReg0 = 0;
     *D_801179C4_cdReg3 = 0x80;

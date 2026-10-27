@@ -1,31 +1,29 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_LoadImage
+#define DECLARES_D_80179C58_dispEnvs
+#define DECLARES_D_80179C80_drawEnvs
 #include "ctx.h"
 #include "libgpu.h"
+#include "ski.h"
+
+// Declared as returning void and taking p as u16 * (Sony's declaration in libgpu.h: int LoadImage(RECT *rect, u32 *p)):
+// the shipped code in this file needs it.
+extern void LoadImage(RECT *, u16 *);
+
+// Declared as `DISPENV D_80179C58_dispEnvs[2]` (ski.h declares `DISPENV D_80179C58_dispEnvs[]`): the shipped code in
+// this file needs it.
+extern DISPENV D_80179C58_dispEnvs[2];
+
+// Declared as `DRAWENV D_80179C80_drawEnvs[2]` (ski.h declares `DRAWENV D_80179C80_drawEnvs[]`): the shipped code in
+// this file needs it.
+extern DRAWENV D_80179C80_drawEnvs[2];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_801383C4_menuBgColors[];
 
 typedef struct {
     s16 r0, g0, b0, r1, g1, b1;
 } ColPair;
-
-extern DISPENV D_80179C58_dispEnvs[2];
-extern DRAWENV D_80179C80_drawEnvs[2];
-extern TILE D_8016F268_menuBgPanelTiles[2];
-extern TILE D_80141E10_menuBgEdgeTiles[2];
-extern SPRT D_8015EE68_menuBgSprites[2][24];
-extern DR_MODE D_8016F240_menuBgDrawModes[2];
-extern s32 D_801383C4_menuBgColors[];
-extern u16 D_8014040C_options;
-extern u16 D_801403F8_raceFlags;
-
-extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
-extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
-extern void SetTile(TILE *);
-extern void SetSemiTrans(void *, s32);
-extern void SetSprt(SPRT *);
-extern void SetShadeTex(void *, s32);
-extern u16 GetTPage(s32, s32, s32, s32);
-extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
-extern void MoveImage(RECT *, s32, s32);
-extern void DrawSync(s32);
-extern void LoadImage(RECT *, u16 *);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 void Ski_InitMenuBackground_80104C60(s16 theme) {

@@ -6,12 +6,16 @@
 // text on both sides (2 words after func_80046638, 3 before Camera_TrackFocus at 0x80048DF0); its rodata
 // (from D_800A4DA0_strCameraNameError) and data (D_800AF1C0_hudIconSprites, D_800AF200_defaultCameraData)
 // are its own (build/tu-map/main.tsv).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Camera_CallVehicleHook_8004B5B0
 #define DECLARES_Camera_FollowBoat_8004B61C
 #define DECLARES_Camera_InitFollow_800493F4
 #define DECLARES_Camera_InitScripted_8004C304
 #define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_memset
+#define DECLARES_printf
+#define DECLARES_D_800B4E04_radarTarget
+#define DECLARES_D_800F4670_cameraEye
 #include "ctx.h"
 #include "game.h"
 #include "camera.h"
@@ -24,6 +28,9 @@
 #include "collision.h"
 #include "mem.h"
 #include "roommodel.h"
+#include "libgte.h"
+#include "room.h"
+#include "matrix.h"
 
 // Declared as taking 2 arguments (the definition takes 3): the shipped code in this file needs it.
 void Camera_CallVehicleHook_8004B5B0(int idx, int arg);
@@ -39,6 +46,22 @@ void Camera_InitScripted_8004C304(void);
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as returning void and taking 2 arguments (Sony's declaration in libc.h: int printf(char *fmt, ...)): the
+// shipped code in this file needs it.
+extern void printf(s32 *, s32 *);
+
+// Declared as `Monkey *D_800B4E04_radarTarget` (camera.h declares `s32 D_800B4E04_radarTarget`): the shipped code in
+// this file needs it.
+extern Monkey *D_800B4E04_radarTarget;
+
+// Declared as `SVECTOR D_800F4670_cameraEye[2]` (camera.h declares `u8 D_800F4670_cameraEye[]`): the shipped code in
+// this file needs it.
+extern SVECTOR D_800F4670_cameraEye[2];
 
 #define SCRATCH ((FacingScratch *)0x1F800000)
 
@@ -144,57 +167,7 @@ typedef struct {
     u8 level;                           // strength of the running shake (Camera_Shake arg, 0..2)
 } CameraShake;
 
-extern MATRIX D_800AF180_aspectMatrix;
-extern MATRIX D_800EC090_viewCameraRotMatrix;
-extern s8 D_800EC392_heldGadget;
-extern HudIconSprite D_800AF1C0_hudIconSprites[];
-extern HudPanels D_800F4E70_hudPanels;
-extern Gadgets D_800F51E0_gadgets;
-extern CameraActor *D_800B4E00_cameras;
-extern CameraFileHeader D_800AF200_defaultCameraData;
-extern Monkey *D_800B4E04_radarTarget;
-extern s32 D_800A4DA0_strCameraNameError;
-extern SVECTOR D_800F4670_cameraEye[2];
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800EC3F0_cameraRot;
-extern SVECTOR D_800E69A0_camShift;
-extern u8 D_800E69C8_camRadarView;
-extern u8 D_800E69C2_camLookMode;
-extern u8 D_800E69D6_camSlingshotAim;
-extern CameraShake D_800E6A10_camShake;
-extern u16 D_800AE9D0_rand1;
-
-extern void VectorNormal(VECTOR *, VECTOR *);
-extern s32 SquareRoot0(s32);
-extern s16 rcos(s32);
-extern s16 rsin(s32);
-extern void memset(void *, s32, s32);
-extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern s32 Player_IsSwimming_80068BDC(void);
-extern s32 SetGeomScreen(u16 arg0);
-extern s32 Camera_IsSpecterLandRide_8004A960(void);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void printf(s32 *, s32 *);
-extern void Camera_SetScript_8004BAF8(s32 idx, s32 id, s8 mode, s32 fromData);
-extern void EventCam_Clear_8004D110(void);
-extern void Camera_UpdateZone_8004BF40(void);
-extern void CameraScript_Run_8004C338(CameraActor *);
-extern void Camera_MoveScripted_8004CA90(CameraActor *);
-extern void EventCam_UpdateSequence_8004D7C0(void);
-extern void EventCam_Update_8004D42C(void);
-extern void Camera_DrawZoomBlur_8004CED4(void);
-extern s32 RCCar_UseAimCamera_8004A998(void);
-extern void Camera_FollowAimRCCar_8004AA78(CameraActor *);
 extern void func_8013D000(CameraActor *);
-extern s32 Boss_CameraFollow_8005AC48(s32);
-extern s32 Boss_RoomId_8005AB20(void);
-extern int EventCam_IsPlaying_8004D124(void);
-extern void Camera_FirstPerson_8004ACA4(CameraActor *);
-extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
-extern s32 Radar_CanTrackMonkey_8009A25C(Monkey *);
-extern void Radar_DrawMonkeyInfo_80060468(Monkey *);
 
 void Camera_StopShake_80048A0C(void);
 void Camera_FocusSpike_80047DC4(void);
@@ -204,8 +177,13 @@ void Camera_UpdateLook_80048474(CameraActor *cam);
 void Camera_UpdateRadar_8004877C(CameraActor *cam);
 void Camera_UpdateShake_80048BDC(void);
 void Camera_DenyViewChange_800489AC(void);
-void Camera_EndRadarView_80048768(void);
-void Camera_PlaceBehindSpike_80048D30(CameraActor *cam, SVECTOR *focus, s32 dist);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern HudIconSprite D_800AF1C0_hudIconSprites[];
+extern CameraFileHeader D_800AF200_defaultCameraData;
+extern s32 D_800A4DA0_strCameraNameError;
+extern SVECTOR D_800E69A0_camShift;
+extern CameraShake D_800E6A10_camShake;
 
 // Builds view matrix *m (translation -eye, yaw then pitch towards `at`) and a
 // related matrix *m2, with `roll`. The in-game camera passes

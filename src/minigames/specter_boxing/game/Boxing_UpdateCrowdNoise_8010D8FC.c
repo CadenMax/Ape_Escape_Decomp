@@ -2,18 +2,6 @@
 #include "boxer.h"
 #include "boxing.h"
 
-extern s16 D_80135D00_frameCount;
-extern s32 D_80135D04_options;
-extern u16 D_80135D08_gameFlags;
-extern s16 D_80135D2C_downTimer;
-extern s16 D_80135DD0_crowdLevel;
-extern s16 D_80135DD6_crowdFadeRate;
-extern s16 D_80135DDC_crowdVoices[3];
-extern s16 D_8012E354_sinTable[];
-extern Boxer D_80146380_boxers[];
-extern s16 Boxing_PlaySEPan_801120A0(s16 idx, s16 volL, s16 volR, s16 pitch);
-extern void Snd_SetSEVolScale_801291F8(s16 seq, s16 volL, s16 volR);
-
 void Boxing_UpdateCrowdNoise_8010D8FC(void) {
     s16 i;
     s16 t;

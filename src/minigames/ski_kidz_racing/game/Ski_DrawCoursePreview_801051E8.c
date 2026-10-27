@@ -1,5 +1,8 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetPolyGT4
 #include "ctx.h"
 #include "ski.h"
+#include "libgte.h"
 
 typedef struct PGT4 {
     u32 tag;
@@ -21,10 +24,9 @@ typedef struct PGT4 {
     u16 pad3;
 } PGT4;
 
-extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
+// Declared as taking p as PGT4 * (Sony's declaration in libgpu.h: void SetPolyGT4(POLY_GT4 *p)): the shipped code in
+// this file needs it.
 extern void SetPolyGT4(PGT4 *);
-extern s32 NormalClip(s32, s32, s32);
-extern void AddPrim(u32 *, PGT4 *);
 
 PGT4 *Ski_DrawCoursePreview_801051E8(u32 *ot, SVECTOR *v, PGT4 *p, s16 tpage, s16 clut) {
     s32 pf[2];

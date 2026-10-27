@@ -2,12 +2,6 @@
 #include "mini1_inline.h"
 #include "ski.h"
 
-extern s16 D_801404B4_deadzoneInner;
-extern s16 D_801403C6_stickY;
-extern s16 D_801403C4_stickX;
-extern s16 D_801783B8_deadzoneEdge[][2];
-extern s32 D_801781B0_deadzoneScale[];
-
 void Ski_ApplyStickDeadzone_8011E304(s16 x, s16 y) {
     s16 d;
     s32 a;

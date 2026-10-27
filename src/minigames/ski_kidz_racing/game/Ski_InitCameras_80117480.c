@@ -2,18 +2,10 @@
 #include "skiracer.h"
 #include "ski.h"
 
-extern u16 D_801403F8_raceFlags;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_8014036C_camPitchP2;
-extern s32 D_80140368_camPitch;
-extern s32 D_80140448_camHeading[2];
-extern s16 D_80179D58_gridOrder[];
-extern SkiRacer D_80141E30_racers[];
-extern s16 D_80140380_player1Char;
 extern s32 D_80140288_attractFirstRun;
-extern s16 D_80140490_camRacer;
 extern s16 D_8014048E; // set -1 here; nothing reads it
-extern s16 D_8014048C_camMode;
-extern s16 D_8014049E_camCutCount;
 
 void Ski_InitCameras_80117480(void) {
     s16 i;

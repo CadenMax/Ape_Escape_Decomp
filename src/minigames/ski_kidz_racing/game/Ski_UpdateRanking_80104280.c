@@ -2,27 +2,10 @@
 #include "skiracer.h"
 #include "ski.h"
 
-extern u16 D_801403F8_raceFlags;
-extern s16 D_80140380_player1Char;
-extern s16 D_80140378_racerCount;
-extern s16 D_801403B4_rankChangeTimer;
-extern s16 D_80140346_curLap;
-extern s16 D_801403B8_lapCount;
-extern SkiTime D_80140384_lastLapTime;
-extern s16 D_80140428_lapFlash[4];
-extern s16 D_80179D38_rankOrder[];
-extern SkiRacer D_80141E30_racers[];
-extern SkiTime D_80179BB8_racerTimes[];
-extern SkiTime D_80144E80_prevRacerTimes[];
-extern s16 D_80179C48_timeFlash[];
-extern SkiTime D_80142B18_lapTimes[];
-extern s16 D_8015DA08_messageTimers[];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_801398B0_rankUpStr[];
 extern u8 D_801398BC_rankDownStr[];
 extern u8 D_80140284_banner4[];
-extern s16 Ski_CompareRacers_80101F3C(SkiRacer *, SkiRacer *);
-extern s16 Ski_PlaySE_8011F2E0(s16 idx);
-extern void Ski_PlayPlayerSE_8011E8FC(s16 idx, s16 se);
 
 static inline void ins(s16 i, s16 j) {
     s16 t;

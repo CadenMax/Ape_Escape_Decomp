@@ -2,11 +2,23 @@
 // Projectiles_Init .. Projectiles_Move in address order. One of the developers' original files,
 // recovered from the link layout: nop padding closes the text on both sides (2 words after
 // Save_CountCoins, 1 before PlayerShots_Clear at 0x80085300; build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
+#define DECLARES_VectorNormalSS
 #include "ctx.h"
 #include "collision.h"
 #include "sound.h"
 #include "gadget.h"
 #include "effect.h"
+#include "player.h"
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as returning void and taking v0 as void * and v1 as void * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(void *, void *);
 
 // A projectile: D_800F5440_projectiles[32], 0x34 bytes each.
 typedef struct Projectile {
@@ -51,16 +63,11 @@ typedef struct ScratchAreaBox {
     u16 sizeY;                          // area box sizeY
 } ScratchAreaBox;
 
+void Projectiles_Move_80084D64(void);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Projectile D_800F5440_projectiles[32];
 extern TrailStyle D_800B2A10_trailStyles[];
-extern u8 D_800B1C58_stripTextures[];
-
-extern void PlayerShots_Clear_80085300(void);
-extern void PlayerShots_Update_800857CC(void);
-extern void memset(void *, s32, s32);
-extern void VectorNormalSS(void *, void *);
-
-void Projectiles_Move_80084D64(void);
 
 void Projectiles_Init_80084B30(void) {
     s32 i;

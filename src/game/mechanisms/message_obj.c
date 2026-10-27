@@ -22,6 +22,9 @@
 #include "roommodel.h"
 #include "gadget.h"
 #include "matrix.h"
+#include "libc.h"
+#include "libgte.h"
+#include "camera.h"
 
 // Declared as returning s32 (the definition returns unsigned char): the shipped code in this file needs it.
 s32 MessageWindow_IsOpen_8008E01C(void);
@@ -81,29 +84,12 @@ typedef struct {
     s32 unkC;
 } CdReadParam;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern MessageObjs D_800BBD10_messageObjs;
-extern HudPanels D_800F4E70_hudPanels;
 extern u8 D_800BBE59_messageReadState;
 extern MessageEntryFields D_800BBDF4_messageEntries[];
-extern u8 D_800E3994_cdResult[];
 extern MessageObjModel D_800BBD14_messageModel;
 extern MessageObjModel D_800BBD84_messageModel2;
-extern MATRIX D_800E7980_viewMatrix;
-extern s32 D_800E7DC0_projVerts[];
-
-extern void exit(s32) __attribute__((noreturn));
-extern s16 rsin(s32);
-extern s16 rcos(s32);
-extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
-extern void Camera_EndRadarView_80048768(void);
-extern void MessageWindow_Open_8008DFCC(void);
-extern s32 CdPosToInt(CdlLOC *);
-extern void CdIntToPos(s32, CdlLOC *);
-extern void Camera_ExitLook_80048450(void);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void Player_EndFreeze_8007BCFC(void);
-extern void MessageWindow_SetText_8008E000(s32);
 
 // Room_Enter: D_800BBD10_messageObjs.count = 0 and D_800BBD10_messageObjs.readState = 0 (the up-to-4-entry animated-object list drawn by MessageObj_DrawAll_80071A58).
 void MessageObj_ClearAll_80071600(void) {

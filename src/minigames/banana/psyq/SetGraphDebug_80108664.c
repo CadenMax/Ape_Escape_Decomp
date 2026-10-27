@@ -1,19 +1,14 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80116444_gpuPrintf
 #include "ctx.h"
 #include "mini3_libgpu.h"
 
+// Declared as `void (*D_80116444_gpuPrintf)()` (mini3_libgpu.h declares `void (*D_80116444_gpuPrintf)(void *, s32)`):
+// the shipped code in this file needs it.
 extern void (*D_80116444_gpuPrintf)();
-extern u8 D_80116400_gpuJtb[];
-extern s32 D_801164C8_vramWidths[];
-extern s32 D_801164D4_vramHeights[];
-extern char D_801002CC_resetGraphJtbFmt[];
-extern char D_801002EC_resetGraphFmt[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern char D_80100300_setGraphDebugFmt[];
-extern char D_8010032C_setGraphQueFmt[];
-extern void printf(char *, ...);
-extern void ResetCallback(void);
-extern void GPU_cw(u32);
-extern s32 LibGpu_reset_8010ABF0(s32);
-extern void DMACallback(s32, s32);
 
 s32 SetGraphDebug_80108664(s32 level) {
     s32 old = D_80116448_gpuEnv.debug;

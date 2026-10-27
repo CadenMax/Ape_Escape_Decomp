@@ -8,8 +8,15 @@
 // could begin an object unseen (16-aligned, no padding before them); none of them shows anything either way, so it
 // is one file as far as the layout shows. The file name is ours: no string in the overlay names a source file. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_OpenTh
 #include "ctx.h"
 #include "card.h"
+#include "libapi.h"
+
+// Declared as returning s32 and taking func as s32, argument 2 as s32 and argument 3 as s32 (Sony's declaration in
+// libapi.h: s32 OpenTh(s32 (*func)(), u32, u32)): the shipped code in this file needs it.
+extern s32 OpenTh(s32, s32, s32);
 
 typedef struct Entry {
     u8 pad[0x94];
@@ -25,18 +32,15 @@ typedef struct Holder {
     Entry *tcb;                         // SysToT[2].head: the TCB array
 } Holder;
 
+extern s32 func_8002F220(void);
+extern void func_8002F270(s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Holder *D_80141BA0_sysToT;
 extern s32 *D_80141BB0_mainTcb;
 extern s32 **D_80141BB4_currentTcbSlot;
 extern s32 D_80141BB8_threadId;
 extern s16 D_80141BBC_threadActive;
-
-extern s32 func_8002F220(void);
-extern void EnterCriticalSection(void);
-extern s32 OpenTh(s32, s32, s32);
-extern void ExitCriticalSection(void);
-extern void CloseTh(s32);
-extern void func_8002F270(s32);
 
 s32 CardMenu_ThreadStart_80141A40(s32 entry) {
     Entry *p;

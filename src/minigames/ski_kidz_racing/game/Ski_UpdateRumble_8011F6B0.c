@@ -1,16 +1,21 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_8014040C_options
+#define DECLARES_D_801404F0_rumbleSmall
 #include "ctx.h"
 #include "ski.h"
 #include "minigame_pad.h"
 #include "pad.h"
 
-extern u16 D_801403F8_raceFlags;
-extern u16 D_80140364_activePad;
+// Declared as `s16 D_8014040C_options` (ski.h declares `u16 D_8014040C_options`): the shipped code in this file needs
+// it.
 extern s16 D_8014040C_options;
-extern s32 D_80140304_vibrationBits[2];
-extern s16 D_801404F4_rumbleLarge[2];
+
+// Declared as `s16 D_801404F0_rumbleSmall[2]` (ski.h declares `s16 D_801404F0_rumbleSmall`): the shipped code in this
+// file needs it.
 extern s16 D_801404F0_rumbleSmall[2];
-extern u16 D_801403E2_raceFrame;
-extern MinigamePadAct D_80179C28_padAct[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_80140304_vibrationBits[2];
 extern u8 D_80139B38_rumblePatterns[][8];
 
 void Ski_UpdateRumble_8011F6B0(void) {

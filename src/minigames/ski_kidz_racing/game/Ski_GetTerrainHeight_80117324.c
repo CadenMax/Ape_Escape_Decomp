@@ -4,8 +4,6 @@
 // The height map's side: 256 x 256 cells, so a cell's pointer + HEIGHTMAP_W is the cell one row down.
 #define HEIGHTMAP_W 256
 
-extern s8 D_8015F240_heightMap[HEIGHTMAP_W][HEIGHTMAP_W];
-
 s32 Ski_GetTerrainHeight_80117324(s16 px, s16 pz) {
     s16 x;
     s16 y;

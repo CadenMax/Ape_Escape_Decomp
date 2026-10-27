@@ -21,6 +21,10 @@
 #include "player.h"
 #include "monkey.h"
 #include "card.h"
+#include "libetc.h"
+#include "libc.h"
+#include "libgte.h"
+#include "camera.h"
 
 // Declared as returning s16 (the definition returns int): the shipped code in this file needs it.
 s16 Snd_IsDmaBusy_800A1D88(void);
@@ -122,6 +126,18 @@ typedef struct FrameSE {
     s16 volR;                           // right volume of a positional play
 } FrameSE;
 
+s32 Sound_UpdateBGMLayers_8008772C(void);
+s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out);
+s32 Sound_CalcLoopVolume_80087FB8(SoundLoop *loop, VolPair *out);
+s32 Sound_ClearLoops_8008826C(void);
+SoundLoop *Sound_AllocLoopSlot_800882A8(void);
+s32 Sound_ReleaseLoopSlot_800882E4(s16 sound, s16 handle);
+s32 Sound_PlayedThisFrame_80088680(s16 sound);
+s32 Sound_MarkPlayedThisFrame_800886D4(s16 type, s16 sound, VolPair *vol);
+
+// ---- Setup and volume ----------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern SoundState D_800BF730_sound;
 extern s16 D_800BF73A_soundMasterVol;
 extern u16 D_800BF740_soundSfxVolume;
@@ -132,62 +148,16 @@ extern short D_800BF746_soundStartedBgm;
 extern SoundLoop D_800BF430_soundLoops[];
 extern RoomLoops D_800B2A70_roomSoundLoops[];
 extern char D_800A62E0_strSndLoopGetErrorLoop[];
-extern Monkey D_800E55C0_monkeys[];
-extern GameHi D_800F4410_gameHi;
 extern SVECTOR D_800BF748_soundListener;
-extern u8 D_800E69C8_camRadarView;
 extern BankHandle D_800BF732_soundBgmBank;
 extern BankHandle D_800BF734_soundStageBank;
 extern s32 D_800E3974_cdLoadRoom;
-extern u32 D_800EC310_playerStateFlags;
 extern SoundEntry D_800B2DC8_seTable[];
 extern u8 D_800A630C_strSndErrorOn[];
 extern char D_800A6320_strSndErrorOnLoop[];
 extern char D_800A633C_strSndLoopGetError[];
 extern char D_800A635C_strSndLoopGetErrorAdd[];
 extern FrameSE D_800BF6D0_frameSEs[12];
-
-s32 Sound_ResetVolume_80086500(s32 apply);
-s32 Sound_OpenBGM_80087460(void);
-s32 Sound_UpdateBGMLayers_8008772C(void);
-s32 Sound_CalcPosVolume_80087D64(SVECTOR *pos, s16 range, s16 *out);
-s32 Sound_CalcLoopVolume_80087FB8(SoundLoop *loop, VolPair *out);
-s32 Sound_ClearLoops_8008826C(void);
-SoundLoop *Sound_AllocLoopSlot_800882A8(void);
-s32 Sound_ReleaseLoopSlot_800882E4(s16 sound, s16 handle);
-s32 Sound_ClearFrameSE_80088650(void);
-s32 Sound_PlayedThisFrame_80088680(s16 sound);
-s32 Sound_MarkPlayedThisFrame_800886D4(s16 type, s16 sound, VolPair *vol);
-extern void Snd_SetTickRate_800A2380(s16 mode);
-extern void Snd_SetMasterVolume_800A24C0(s32, s32);
-extern s16 Snd_QueueSpuWrite_800A1910(u32 src, u32 spu, u32 size);
-extern s16 Snd_GetDmaBusy_800A1B04(void);
-extern s16 Snd_SetSEVoiceLimit_800A206C(s16 limit);
-extern void Snd_SetReverbType_800A2110(s16 type);
-extern void Snd_SetReverbDepth_800A21D4(s16 depthL, s16 depthR);
-extern void Snd_SetInputEnable_800A29DC(s16 on, s16 cd);
-extern void Snd_SetCDVolume_800A2AF4(s16 left, s16 right);
-extern void Snd_SetExtVolume_800A2B50(s16 left, s16 right);
-extern void Sound_StopAllSE_800A350C(s16 clear);
-extern void VSync(s32);
-extern s16 Snd_SetBankSEVolume_800A2720(s16 id, s16 vol);
-extern s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol);
-extern void Snd_StopSE_800A337C(s16 seq);
-extern void printf(void *, ...);
-extern void Snd_SetSEVolScale_800A3650(s16, s16, s16);
-extern void Snd_StopOrPauseSeq_800A2C4C(s16, s16);
-extern s16 Snd_CloseSeq_800A201C(s16);
-extern void Snd_Shutdown_800A17F8(void);
-extern void Snd_PlaySeq_800A2BAC(s16);
-extern s32 Snd_FadeInSeq_800A2F1C(s16 seq, s16 frames, s16 target);
-extern s16 Snd_FadeSeqTo_800A3034(s16 seq, s16 frames, s16 target);
-extern s16 Snd_GetChannelProgram_800A31B8(s16 seq, s16 ch, s16 skip);
-extern void Snd_SetSEPitchScale_800A36DC(s16 seq, s32 scale);
-extern void Snd_SetMono_800A2374(s16 arg0);
-extern s32 SquareRoot0(s32);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-
-// ---- Setup and volume ----------------------------------------------------
 
 s32 Sound_Init_80086110(void) {
     s32 *p;

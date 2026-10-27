@@ -1,11 +1,15 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_801783B8_deadzoneEdge
 #include "ctx.h"
 #include "mini1_inline.h"
+#include "ski.h"
 
-extern s16 D_801404B4_deadzoneInner;
-extern s16 D_801404B6_deadzoneOuter;
-extern s16 D_8013906C_sinTable[];
-extern s32 D_801781B0_deadzoneScale[];
+// Declared as `Vec2s D_801783B8_deadzoneEdge[]` (ski.h declares `s16 D_801783B8_deadzoneEdge[][2]`): the shipped code
+// in this file needs it.
 extern Vec2s D_801783B8_deadzoneEdge[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_801404B6_deadzoneOuter;
 
 void Ski_InitStickDeadzone_8011E064(s16 a, s16 b) {
     s16 i;

@@ -392,6 +392,31 @@ extern s32 Snd_PlaySE_800A3238(s32 bank, s32 prog, s32 key);
 #ifndef DECLARES_Snd_PlaySEEx_800A3298
 extern s16 Snd_PlaySEEx_800A3298(u8 bank, u8 prog, u8 key, s16 volL, s16 volR, s16 pitch);
 #endif
+extern void Snd_Init_800A14CC(void);
+extern void Snd_Shutdown_800A17F8(void);
+extern s16 Snd_QueueSpuWrite_800A1910(u32 src, u32 spu, u32 size);
+extern s16 Snd_GetDmaBusy_800A1B04(void);
+extern s16 Snd_CloseSeq_800A201C(s16 seq);
+extern s16 Snd_SetSEVoiceLimit_800A206C(s16 limit);
+extern void Snd_SetReverbType_800A2110(s16 type);
+extern void Snd_SetReverbDepth_800A21D4(s16 depthL, s16 depthR);
+extern void Snd_SetMono_800A2374(s16 on);
+extern void Snd_SetTickRate_800A2380(s16 mode);
+extern void Snd_SetMasterVolume_800A24C0(s32 left, s32 right);
+extern s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol);
+extern s16 Snd_SetBankSEVolume_800A2720(s16 id, s16 vol);
+extern void Snd_SetInputEnable_800A29DC(s16 on, s16 cd);
+extern void Snd_SetCDVolume_800A2AF4(s16 left, s16 right);
+extern void Snd_SetExtVolume_800A2B50(s16 left, s16 right);
+extern void Snd_PlaySeq_800A2BAC(s16 seq);
+extern void Snd_StopOrPauseSeq_800A2C4C(s16 seq, s16 mode);
+extern s32 Snd_FadeInSeq_800A2F1C(s16 seq, s16 frames, s16 target);
+extern s16 Snd_FadeSeqTo_800A3034(s16 seq, s16 frames, s16 target);
+extern s16 Snd_GetChannelProgram_800A31B8(s16 seq, s16 ch, s16 skip);
+extern void Snd_StopSE_800A337C(s16 seq);
+extern void Sound_StopAllSE_800A350C(s16 clear);
+extern void Snd_SetSEVolScale_800A3650(s16 seq, s16 volL, s16 volR);
+extern void Snd_SetSEPitchScale_800A36DC(s16 seq, s32 scale);
 
 // src/game/sound/sound.c
 #ifndef DECLARES_Sound_SetVolume_800863BC
@@ -423,5 +448,27 @@ extern s16 Sound_FindLoopHandle_80088358(s16 sound);
 #endif
 extern s16 Sound_AddLoopEntry_8008850C(s32 sound, s32 rangeOrMonkey, void *posPtr);
 extern s32 Sound_ClearFrameSE_80088650(void);
+extern s32 Sound_Init_80086110(void);
+extern int Sound_Reset_80086220(void);
+extern s32 Sound_SetCDVolume_80086320(s32 mode);
+extern s32 Sound_ResetVolume_80086500(s32 apply);
+extern s32 Sound_SaveVolume_800865B4(void);
+extern s32 Sound_RestoreVolume_800865D4(void);
+extern s32 Sound_StartRoomLoops_80086618(void);
+extern s32 Sound_SetLoopsAudible_80086860(s32 audible);
+extern s32 Sound_UpdateLoops_80086944(void);
+extern s32 Sound_LoadBank_80086D84(s32 bank);
+extern s32 Sound_RoomSwapsBGM_80086FD8(s32 newRoom, s32 oldRoom);
+extern s32 Sound_OpenBGM_80087460(void);
+extern s32 Sound_FadeOutBGM_800876E4(void);
+extern s32 Sound_StopLoop_800881A8(s16 sound, s32 handle);
+extern s32 Sound_StartLoop_8008839C(s32 quietStart, s32 sound, s32 rangeOrMonkey);
+extern s32 Sound_PlayLoopedAddSlot_80088590(s16 quietStart, s16 sound);
+extern s32 Sound_GetSEInfo_80088620(s32 id, s32 *prog, s32 *key);
+
+// src/game/unsorted/func_800A0BEC.c
+#ifndef DECLARES_Snd_LerpU8_800A0BEC
+extern u8 Snd_LerpU8_800A0BEC(u8 arg0, u8 arg1, s32 arg2, u8 arg3);
+#endif
 
 #endif

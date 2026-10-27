@@ -1,9 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-extern u16 D_801403F8_raceFlags;
-extern u16 D_8014040C_options;
-extern s16 Ski_PlaySEPan_8011F358(s16 idx, s16 x, s16 y, s16 z);
+#include "ski.h"
 
 void Ski_PlayRacerSE_8010EE00(SkiRacer *o, s16 se) {
     s16 i;

@@ -1,11 +1,9 @@
 #include "ctx.h"
 #include "minigame_heap.h"
+#include "boxing.h"
 
-extern Block *D_80135E0C_heapHead;
-extern u8 *D_80135E10_heapEnd;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Block **D_80135E14_heapHeadPtr;
-
-extern Panic D_801FFFFF_heapPanic;
 
 void Boxing_InitHeap_80111D90(void) {
     Block *b = (Block *)0x80172000;

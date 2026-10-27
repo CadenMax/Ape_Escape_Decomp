@@ -1,6 +1,9 @@
 #ifndef PAD_H
 #define PAD_H
 
+// Types other files define, for the prototypes below.
+struct PadSampleBytes;
+
 // D_800E53E0_pad: the controller block (0x1D0 bytes; D_800E55B0_nearMonkeys follows).
 // Filled once a frame by Pad_Update_80013254 from the two libpad receive buffers
 // (D_800E5390_padBufs port 1, D_800E53B2_padBufPort2 port 2; PadInitDirect in Game_InitSystem_8005CD70).
@@ -109,5 +112,28 @@ extern void Pad_Vibrate_8001418C(s32 motor, s32 power, s32 frames);
 
 // src/game/system/pad.c
 extern void Pad_ReadSticks_8001300C(void);
+extern s32 Pad_Setup_80012CA0(s32 mode);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+#ifndef DECLARES_D_800A8B30_demoInput
+extern void *D_800A8B30_demoInput;
+#endif
+extern s32 D_800A8B34_demoInputIdx;
+extern s32 D_800A8B38_demoPlaying;
+extern PadRecv D_800E5390_padBufs[2];
+#ifndef DECLARES_D_800E5480_padStick
+extern struct PadSampleBytes D_800E5480_padStick;
+#endif
+extern s8 D_800E5483_padStickLeftY;
+#ifndef DECLARES_D_800E5538_padHeld
+extern s32 D_800E5538_padHeld;
+#endif
+#ifndef DECLARES_D_800E5548_padRepeat
+extern s32 D_800E5548_padRepeat;
+#endif
+extern u16 D_800E5562_padRightMag;
+extern s32 D_800E5584_padRightTurn;
+extern s32 D_800E5588_padLeftTurn;
+extern s32 D_800E55A0_padActionStickMode;
 
 #endif

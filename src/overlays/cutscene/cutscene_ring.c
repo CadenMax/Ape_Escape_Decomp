@@ -4,10 +4,29 @@
 // boundary, ending the object (build/tu-map/bns.tsv). None of its other function starts is 16-aligned, and every
 // object starts 16-aligned here, so nothing inside can begin another object. The file name is ours: no string in
 // the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
+#define DECLARES_gteMIMefunc
 #include "ctx.h"
 #include "cutscene.h"
 #include "tag24.h"
 #include "libgpu.h"
+#include "libgte.h"
+#include "roommodel.h"
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as taking otp as CutRingPt *, dfp as CutRingPt *, n as s32 and p as s32 (Sony's declaration in libgte.h:
+// void gteMIMefunc(SVECTOR *otp, SVECTOR *dfp, s32 n, s32 p)): the shipped code in this file needs it.
+extern void gteMIMefunc(CutRingPt *, CutRingPt *, s32, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern CutRing D_8013C600_ring;
+extern s32 D_8013C76C_ringInited;
+extern s16 D_800AF1A8_invAspectScaleY;
+extern u32 D_8013C768_ringColor;
 
 typedef struct {
     u8 tag[3];
@@ -18,22 +37,6 @@ typedef struct {
     s16 x2, y2;
     s16 x3, y3;
 } PolyF4;
-
-extern CutRing D_8013C600_ring;
-extern s32 D_8013C76C_ringInited;
-extern s16 D_800AF1A8_invAspectScaleY;
-extern MATRIX D_800AF180_aspectMatrix;
-extern MATRIX D_800AE920_identityMatrix;
-extern u32 D_8013C768_ringColor;
-
-extern void memset(void *, s32, s32);
-extern s32 SquareRoot0(s32);
-extern void RotMatrixZ(s32, MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
-extern void RotTrans(SVECTOR *, VECTOR *, s32 *);
-extern void gteMIMefunc(CutRingPt *, CutRingPt *, s32, s32);
 
 void Cutscene_InitRing_8013A4D0(CVECTOR *color, s16 w, s16 h) {
     SVECTOR inner;

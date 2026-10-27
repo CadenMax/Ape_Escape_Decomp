@@ -1,8 +1,5 @@
 #include "ctx.h"
-
-extern s16 D_80135DDC_crowdVoices[3];
-extern void Snd_StopSE_80128F40(s16 slot);
-extern void Snd_SetSEVolScale_801291F8(s16 seq, s16 volL, s16 volR);
+#include "boxing.h"
 
 void Boxing_StopCrowdNoise_801104EC(void) {
     s16 i;

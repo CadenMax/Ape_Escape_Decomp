@@ -1,7 +1,14 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetDrawMode
+#define DECLARES_D_80135D28_primCursor
 #include "ctx.h"
 #include "libgpu.h"
 #include "gte_extra.h"
 #include "boxing.h"
+
+// Declared as taking p as void * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int dfe,
+// int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
+extern void SetDrawMode(void *, s32, s32, s32, s32);
 
 typedef struct FT4 {
     u8 tag0;
@@ -23,9 +30,9 @@ typedef struct FT4 {
     u16 pad1;
 } FT4;
 
+// Declared as `FT4 *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// this file needs it.
 extern FT4 *D_80135D28_primCursor;
-extern void AddPrim(u32 *, void *);
-extern void SetDrawMode(void *, s32, s32, s32, s32);
 
 void Boxing_DrawParticle_8010C1C8(BoxingParticle *o, u32 *ot, s16 flag) {
     u8 *dm;

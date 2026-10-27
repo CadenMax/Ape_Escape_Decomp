@@ -1,42 +1,24 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_8014034C_speedKmh
+#define DECLARES_D_801558D0_rankSprites
 #include "ctx.h"
 #include "skiracer.h"
 #include "libgpu.h"
 #include "ski.h"
 #include "gpuwords.h"
+#include "libc.h"
 
-extern u32 *D_801403A4_curOt;
-extern s16 D_80140366_textClut;
-extern s16 D_801403D8_textGlyphCount;
-extern s16 D_801403D0_bufIdx;
+// Declared as `s16 D_8014034C_speedKmh[4]` (ski.h declares `s16 D_8014034C_speedKmh`): the shipped code in this file
+// needs it.
+extern s16 D_8014034C_speedKmh[4];
+
+// Declared as `SprtWords D_801558D0_rankSprites[]` (ski.h declares `Sprt D_801558D0_rankSprites[]`): the shipped code
+// in this file needs it.
+extern SprtWords D_801558D0_rankSprites[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u16 D_80140278_rankSpriteUV2P[4];
 extern u16 D_80140280_rankSpriteClut2P[4];
-extern s16 D_8014034C_speedKmh[4];
-extern SPRT_8 D_80140D30_textGlyphs[][0x80];
-extern s16 D_8015DA08_messageTimers[];
-extern s16 D_80144E60_messageX[];
-extern s16 D_80144E70_messageY[];
-extern u8 *D_80155920_messageText[];
-extern SkiBanner D_8013832C_bannerTable[];
-extern SPRT D_80141D30_bannerSprites[];
-extern DR_MODE D_80140518_bannerDrawMode[];
-extern DR_MODE D_801420B0_textDrawModesCopy[];
-extern DR_MODE D_8015F228_textDrawModes[];
-extern SPRT D_80141D58_courseMapSprites[];
-extern DR_MODE D_80144E28_courseMapDrawModes[];
-extern SprtWords D_801558D0_rankSprites[];
-extern s16 D_80179D58_gridOrder[];
-extern s16 D_80179D38_rankOrder[];
-extern SkiRacer D_80141E30_racers[];
-extern u8 D_80140270_strLapCountFmt[];
-extern u8 D_80140268_strSpeedFmt[];
-extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
-
-extern void AddPrim(void *, void *);
-extern void SetSprt(SPRT *);
-extern void SetSemiTrans(SPRT *, s32);
-extern void SetShadeTex(SPRT *, s32);
-extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
-extern void sprintf(u8 *, u8 *, ...);
 
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;

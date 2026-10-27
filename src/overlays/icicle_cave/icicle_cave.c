@@ -8,6 +8,9 @@
 // the whole file: GCC 2.8.1 -O2 -G0 with gas.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Ground_HeightAt_800433D0
+#define DECLARES_RotMatrixYXZ
+#define DECLARES_ScaleMatrix
+#define DECLARES_memset
 #include "ctx.h"
 #include "player.h"
 #include "zako.h"
@@ -25,9 +28,22 @@
 #include "effect.h"
 #include "matrix.h"
 #include "collision.h"
+#include "libgte.h"
 
 // Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
 s32 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, struct GroundSlope *out);
+
+// Declared as returning void and taking r as s16 * and m as s32 (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixYXZ(s16 *, s32);
+
+// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *ScaleMatrix(MATRIX *m, VECTOR
+// *v)): the shipped code in this file needs it.
+extern void ScaleMatrix(s32, VECTOR *);
+
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *dst, s32 val, s32 len);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -176,47 +192,14 @@ typedef struct BoatIdleHwBlk {
     s16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } BoatIdleHwBlk;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80141850_type38LandRings[];
-extern u16 D_800AE9D0_rand1;
 extern Deb D_80141950_type40Debris[16];
-extern u16 D_800AE9D2_rand2;
-extern s32 D_800E7DC0_projVerts;
 extern ShotModel D_80142270_type26ShotModel[];
 extern ZakoType26Shot D_801421D0_type26Shots[];
-extern s32 D_800EC2C8_playerPosY;
 extern s32 D_801422E0_type12ChaseMinY;
-extern s32 D_800EC2C4_playerPosX;
 extern Puff D_801422E8_dripSources[];
 extern u8 D_801426E8_dripCount;
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern PadSampleBytes D_800E5480_padStick;
-extern s32 D_800E5584_padRightTurn;
-extern s32 D_800E5588_padLeftTurn;
-extern s32 D_800EC0D4_gravt;
-extern u8 D_800E69C2_camLookMode;
-extern SVECTOR D_800F4BF0_boneAngles[];
-
-extern s32 Vec_Length_80046638(s32, s32, s32);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void RotMatrixYXZ(s16 *, s32);
-extern void ScaleMatrix(s32, VECTOR *);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 Zako_FleePlayer_80055C9C(Zako *z, s16 speed);
-extern void *memset(void *dst, s32 val, s32 len);
-extern s32 Math_AngleXZ_80046360(s32, s32);
-extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void Boat_UpdateSplashes_8006C018(void);
 
 static inline void setquad(PolyFT4Words *p, s16 x, s16 y, s16 w, s16 h) {
     p->xy0 = (y << 16) | (x & 0xFFFF);

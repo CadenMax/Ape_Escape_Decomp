@@ -1,4 +1,7 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_8011CAE0_vsyncParam
 #include "ctx.h"
+#include "mini3_libpad.h"
 
 typedef struct {
     s32 unk0;
@@ -7,10 +10,9 @@ typedef struct {
     s32 unkC;
 } PadCb;
 
+// Declared as `PadCb D_8011CAE0_vsyncParam` (mini3_libpad.h declares `u8 D_8011CAE0_vsyncParam[]`): the shipped code in
+// this file needs it.
 extern PadCb D_8011CAE0_vsyncParam;
-
-s32 LibPad_isVsync_80112388(void);
-s32 LibPad_intPad_801123F0(void);
 
 // Psy-Q LIBPAD _padSetVsyncParam, op-for-op twin of main 0x8002C0D8.
 void LibPad_padSetVsyncParam_8011235C(void) {

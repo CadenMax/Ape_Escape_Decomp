@@ -8,8 +8,17 @@
 // boundary (D_800A5040_strZakoSightOverflow, 8 bytes after ground.c's last table), its data
 // (D_800AF3E0_zakoDropTables ..) starts on a padded 16-byte boundary, and its small data
 // (D_800B4E10_offscreenFarZ) and bss (D_800B8DC0_zakoRoomKills) are its own (build/tu-map/main.tsv).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
+#define DECLARES_printf
+#define DECLARES_SetRotMatrix
+#define DECLARES_SetTransMatrix
+#define DECLARES_RotTransPers
+#define DECLARES_VectorNormalSS
+#define DECLARES_memset
+#define DECLARES_D_800E7980_viewMatrix
+#define DECLARES_D_800E7DC0_projVerts
+#define DECLARES_D_800F47F0_poseMats
 #include "ctx.h"
 #include "game.h"
 #include "zako.h"
@@ -22,10 +31,40 @@
 #include "matrix.h"
 #include "effect.h"
 #include "gadget.h"
+#include "libgte.h"
+#include "card.h"
 
 // Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
 // void *): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
+
+// Declared as returning void and taking 1 argument (Sony's declaration in libc.h: int printf(char *fmt, ...)): the
+// shipped code in this file needs it.
+extern void printf(s32 *);
+
+// Declared as taking m as void * (Sony's declaration in libgte.h: void SetRotMatrix(MATRIX *m)): the shipped code in
+// this file needs it.
+extern void SetRotMatrix(void *);
+
+// Declared as taking m as void * (Sony's declaration in libgte.h: void SetTransMatrix(MATRIX *m)): the shipped code in
+// this file needs it.
+extern void SetTransMatrix(void *);
+
+// Declared as returning void and taking v0 as s32 * and v1 as s32 * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(s32 *, s32 *);
+
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *, s32, s32);
+
+// Declared as `u8 D_800E7980_viewMatrix[]` (roommodel.h declares `MATRIX D_800E7980_viewMatrix`): the shipped code in
+// this file needs it.
+extern u8 D_800E7980_viewMatrix[];
+
+// Declared as `s32 D_800E7DC0_projVerts[1]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in
+// this file needs it.
+extern s32 D_800E7DC0_projVerts[1];
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
 
@@ -82,68 +121,41 @@ typedef struct {
     u8 unk3;
 } KnockbackKind;
 
-extern ZakoCtl D_800E7890_zakoCtl;
-extern s8 D_800E7870_zakoSpawnSlots[];
-extern s16 D_800B4E10_offscreenFarZ;
-extern s16 D_800B4E12_offscreenFarZWide;
-extern u32 D_800B8DC0_zakoRoomKills[];
-extern s32 D_800A5040_strZakoSightOverflow;
-extern u8 D_800E78A4_zakoMask;
-extern s16 D_800E78A0_zakoCount;
-extern GameHi D_800F4410_gameHi;
-extern u8 D_800E7980_viewMatrix[];
-extern PoseMatrix D_800F47F0_poseMats[];
-extern s8 D_800E78AE_zakoSize;
-extern s32 D_800E7DC0_projVerts[1];
-extern ZakoSpawn *D_800E7894_zakoSpawnPoints;
-extern s8 D_800AF3E0_zakoDropTables[][4];
-extern s8 D_800E78AF_zakoWeight;
-extern KnockbackKind D_800AF410_knockbackTable[];
-extern s8 D_800E78A8_zakoLife;
-extern s8 D_800E78A2_zakoGenTrigger;
-extern void (*D_800AF654_zakoGenHandlers[])(void);
-extern void (*D_800AF430_zakoHandlers[])(Zako *);
-
-extern void Zako_ClearFrameHooks_80057578(void);
-extern void Zako_InitDebugMenu_8005880C(void);
-extern s32 Stage_FirstRoom_8009772C(s32);
-extern void printf(s32 *);
-extern void Zako_SetPath_800583DC(Zako *, s32);
-extern void Zako_InitGenerator_80057FF0(Zako *, s32, s32);
-extern void Zako_UnmarkParentKills_80054A28(s32 *);
-extern void EnemyShots_UpdateAndDraw_80059B28(void);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
 extern void func_8013F660(Zako *);
-extern void Zako_RunFrameHooks_8005762C(void);
-extern void Zako_DebugDrawAreas_80058974(void);
-extern void SetRotMatrix(void *);
-extern void SetTransMatrix(void *);
+
+// Declared as returning s32 and taking sxy as ScreenPos *, p as s32 * and flag as s32 * (Sony's declaration in
+// libgte.h: s32 RotTransPers(SVECTOR *v0, s32 *sxy, s32 *p, s32 *flag)): the shipped code in this file needs it.
 extern s32 RotTransPers(SVECTOR *, ScreenPos *, s32 *, s32 *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern s32 Math_AngleXZ_80046360(s32 arg0, s32 arg1);
-extern void RotMatrixYXZ(SVECTOR *, MATRIX *);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void VectorNormalSS(s32 *, s32 *);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void *memset(void *, s32, s32);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
 
 void Zako_Spawn_800508D8(Zako *z, ZakoSpawn *spawn, s32 spawnIdx);
-void Zako_ClearRoomKills_800509C4(void);
-void Zako_Kill_80051EB8(Zako *z, s32 countKill);
 void Zako_InitSlot_80050D24(Zako *z, s32 type);
 Zako *Zako_FindFreeSlot_80050CD0(void);
 void Zako_UpdateAll_800511C4(void);
 void Zako_DrawAll_80051554(void);
-void Zako_SetTypeModel_80052058(Zako *z, s32 type);
-void Zako_SetAnimSet_80052154(Zako *z, s32 type);
 void Zako_EndKnockback_80052900(Zako *z);
 s16 Zako_UpdateKnockback_80052A44(Zako *obj);
 void Zako_UpdateAttackLatch_80052BE8(Zako *z);
 void Zako_UpdateHidden_80051A48(Zako *z);
 void Zako_Draw_80051C20(Zako *z);
-void Zako_DropItems_8005218C(Zako *z);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s8 D_800E7870_zakoSpawnSlots[];
+extern s16 D_800B4E10_offscreenFarZ;
+extern s16 D_800B4E12_offscreenFarZWide;
+extern u32 D_800B8DC0_zakoRoomKills[];
+extern s32 D_800A5040_strZakoSightOverflow;
+extern s8 D_800E78AE_zakoSize;
+extern ZakoSpawn *D_800E7894_zakoSpawnPoints;
+extern s8 D_800AF3E0_zakoDropTables[][4];
+extern s8 D_800E78AF_zakoWeight;
+extern KnockbackKind D_800AF410_knockbackTable[];
+extern s8 D_800E78A8_zakoLife;
+extern void (*D_800AF654_zakoGenHandlers[])(void);
+extern void (*D_800AF430_zakoHandlers[])(Zako *);
+
+// Declared as `PoseMatrix D_800F47F0_poseMats[]` (roommodel.h declares `MATRIX D_800F47F0_poseMats[]`): the shipped
+// code in this file needs it.
+extern PoseMatrix D_800F47F0_poseMats[];
 
 s32 Zako_IsNotPlacedType_800505A0(s32 type) {
     if (type == 0x61 || type == 0x63 || type == 0x6D || type == 0x6E || type == 0x84 ||

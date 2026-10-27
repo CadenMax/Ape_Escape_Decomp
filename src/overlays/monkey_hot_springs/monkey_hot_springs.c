@@ -7,6 +7,10 @@
 // as far as the layout shows. The file name is ours: no string in the overlay names a source file. One setting
 // builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
+#define DECLARES_ScaleMatrix
+#define DECLARES_SquareRoot0
 #include "ctx.h"
 #include "zako.h"
 #include "player.h"
@@ -20,48 +24,30 @@
 #include "pad.h"
 #include "camera.h"
 #include "matrix.h"
+#include "libgte.h"
+#include "libc.h"
 
-#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(SVECTOR *, s32, s32);
 
-extern u16 D_800AE9D0_rand1;
-extern u8 D_800B1D08_ringTemplate1[];
+// Declared as returning void and taking m as s32 and v as void * (Sony's declaration in libgte.h: MATRIX
+// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
+extern void ScaleMatrix(s32, void *);
 
+// Declared as returning u32 and taking a as s32 (Sony's declaration in libgte.h: s32 SquareRoot0(s32 a)): the shipped
+// code in this file needs it.
+extern u32 SquareRoot0(s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern ChunkParams D_80141164_type09CrashChunks[];
-extern u8 D_800B1DB0_ringTemplate3[];
-extern u16 D_800AE9D2_rand2;
-extern u16 D_800EC2FE_playerState;
-extern u8 D_800B4E48_playerBodyPoint[];
 extern ChunkParams D_80141158_type09HitChunks[];
-extern u8 D_800B1CB4_ringTemplates[];
 extern u8 D_80141150_type09HeadStarEffect[];
 extern u32 D_8014117C_type38LandRings;
 extern ShotModel D_80141380_type26ShotModel[];
-extern s32 D_800E7DC0_projVerts;
 extern ZakoType26Shot D_801412E0_type26Shots[];
-extern s16 D_800EC2F8_playerFloorObj;
 
-extern s32 Math_AngleXZ_80046360(s32 x, s32 y);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-// Called through a cast where the bytes need it: calls that pass s16 where it takes s32.
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern int abs(int);
-extern void memset(SVECTOR *, s32, s32);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
-extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
-extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
-extern s32 Vec_Length_80046638(s32, s32, s32);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void ScaleMatrix(s32, void *);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 Zako_FleePlayer_80055C9C(Zako *z, s16 speed);
-extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern u32 SquareRoot0(s32);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern CollisionShape *Collision_AllocShape_80072280(void);
+#define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
 // ---- Zako type 0x09 -------------------------------------------------------
 

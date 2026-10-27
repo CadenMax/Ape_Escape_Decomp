@@ -10,8 +10,25 @@
 // (docs/build.md), because no single setting of this build reproduces the whole file: most of it with PsyQ 4.1 CC1PSX
 // -O2 -G0 -mmips-as and gas; Boot_ShowModchipWarning_80137F48, Boot_DrawProhibitionSign_80138244: GCC 2.7.2 -O2 -G8
 // with gas; Boot_DrawKanjiText_80138090: GCC 2.8.1 -O2 -G0 -mhard-float with gas.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_exit
+#define DECLARES_LoadImage
+#define DECLARES_Krom2RawAdd
 #include "ctx.h"
 #include "libgpu.h"
+#include "libetc.h"
+#include "libapi.h"
+
+// Declared as taking no arguments (Sony's declaration in libc.h: void exit()): the shipped code in this file needs it.
+extern void exit(void);
+
+// Declared as returning void and taking p as u16 * (Sony's declaration in libgpu.h: int LoadImage(RECT *rect, u32 *p)):
+// the shipped code in this file needs it.
+extern void LoadImage(RECT *, u16 *);
+
+// Declared as `u8 *Krom2RawAdd(s32)` (libapi.h declares `s32 Krom2RawAdd(u32)`): the shipped code in this file needs
+// it.
+extern u8 *Krom2RawAdd(s32);
 
 typedef struct {
     u8 command;                         // byte written to the CD command register (0x1F801801 with index 0)
@@ -32,6 +49,9 @@ typedef struct {
     s8 v[4][2];
 } Offs;
 
+extern s32 func_800A37F0(u8 *);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern volatile u8 *D_80138450_cdIndexReg;
 extern volatile u8 *D_80138454_cdCmdReg;
 extern volatile u8 *D_80138458_cdParamReg;
@@ -44,21 +64,6 @@ extern u8 T_801383D0[];
 extern Offs D_8013840C_signQuadOffsets;
 extern u8 D_80138470_signRingTable[][2];
 
-extern void ResetGraph(s32);
-extern void StopCallback(void);
-extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
-extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
-extern s32 GetVideoMode(void);
-extern void PutDrawEnv(DRAWENV *);
-extern void PutDispEnv(DISPENV *);
-extern void DrawPrim(void *);
-extern void SetDispMask(s32);
-extern void exit(void);
-extern s32 func_800A37F0(u8 *);
-extern u8 *Krom2RawAdd(s32);
-extern void DrawSync(s32);
-extern void LoadImage(RECT *, u16 *);
-
 // float union: the null pointer then is not the same constant as i = 0, so it gets its own register
 // (a plain `volatile s32 *p = 0` shares one); needed for the byte match
 static inline void wait4(void) { s32 i; PF u; for (i = 0, u.f = 0; i < 4; i++) *u.p = i; }
@@ -69,7 +74,6 @@ void Boot_DrawProhibitionSign_80138244(void);
 
 s32 Boot_CdRawCommand_80137D1C(s32 cmdIndex);
 void Boot_ShowModchipWarning_80137F48(void);
-extern s32 VSync(s32);
 
 // No static reference (no jal or address word for 0x80137B70 in bns.007000 or main). Runs a fixed sequence of
 // D_80138428_cdCmdTable commands through Boot_CdRawCommand: Test (parameter 0x20), Getstat (stop on a status with any

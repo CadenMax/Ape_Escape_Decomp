@@ -8,6 +8,10 @@
 // CardMenu_PocketDrawCursor was data words in the disassembly until 2026-10-24 (docs/hidden-code.md). The file name
 // is ours: no string in the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with
 // gas.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_ClearImage
 #include "ctx.h"
 #include "game.h"
 #include "tag24.h"
@@ -16,29 +20,25 @@
 #include "sound.h"
 #include "pad.h"
 #include "card.h"
+#include "libetc.h"
+#include "cardmenu.h"
 
-extern s32 D_8013FB50_pocketMenuCursor;
-extern s32 D_8013F2B0_pocketScreen;
-extern Bytes8 D_8013FB40_pocketMenuClearRect;
-extern s16 D_8013AF7E_state;
-extern s16 D_8013AF8E_fadeState;
-extern s16 D_8013AF90_fadeLevel;
-extern u8 D_8013FB54_pocketMenuEnabled[];
-extern s32 D_800E5548_padRepeat;
-
-extern void ResetGraph(s32);
-extern s32 CardMenu_UpdateFade_8013A64C(void);
-extern s32 CardMenu_DrawStateMessages_8014019C(void);
-extern s32 CardMenu_YesNoInput_80139F20(void);
-extern s32 CardMenu_DrawBackground_80139A80(void);
-extern void DrawSync(s32);
-extern void VSync(s32);
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
 extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
 extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
 extern void ClearImage(void *, s32, s32, s32);
-extern s32 CardMenu_DrawIcon_80139484(s32 texture, s32 x, s32 y);
-extern s32 CardMenu_ConfirmPressed_8013A418(void);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_8013FB50_pocketMenuCursor;
+extern Bytes8 D_8013FB40_pocketMenuClearRect;
+extern u8 D_8013FB54_pocketMenuEnabled[];
 
 s32 CardMenu_PocketMenuUpdate_8013F838(void);
 s32 CardMenu_PocketDrawCursor_8013FA28(s32 row);

@@ -414,6 +414,8 @@ extern void Cutscene_Request_8009B890(u8 scene);
 extern void Cutscene_SetRoomData_8009B8A8(s32 data);
 extern void Cutscene_SetRoomData49_8009B8C4(s32 data);
 extern void Cutscene_SetRoomData50_8009B8D0(s32 data);
+extern void Cutscene_UpdateInGame_8009B8DC(void);
+extern void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c);
 
 // src/game/core/game.c
 #ifndef DECLARES_Game_PlayerInControl_8005DCA8
@@ -423,5 +425,68 @@ extern s32 Game_PlayerInControl_8005DCA8(void);
 extern short StageClock_GetFreeze_8005DD64(void);
 #endif
 extern void Gfx_QueueFlip_8005DF10(void *drawEnv, void *dispEnv, void *ot, void *ot2);
+extern void Game_InitSystem_8005CD70(void);
+extern s32 Game_ResetNewGame_8005CE24(void);
+extern void Game_ShutdownSystem_8005CEE0(void);
+extern void Game_VSyncCallback_8005CF54(void);
+extern s32 Game_UpdateExit_8005D8C0(void);
+extern s32 Game_NoQuitPending_8005DD14(void);
+extern void StageClock_Start_8005DD48(void);
+extern void StageClock_Stop_8005DD58(void);
+extern void StageClock_AddFreeze_8005DDA8(s16 units);
+extern void Gfx_ResetFlip_8005DE10(void);
+extern void Gfx_WaitFlip_8005DEBC(void);
+
+// src/game/unsorted/func_80095668.c
+extern s32 Transition_LeaveStageEndInit_80095668(void);
+
+// src/game/system/Gcc_main_800143D0.c
+extern void Gcc_main_800143D0(void);
+
+// src/game/core/transition.c
+extern s32 Transition_Update_80079B70(void);
+extern void Transition_SwapAndWipe_8007A1AC(void);
+
+// src/game/core/stage_transition.c
+extern int Transition_ArrivalInit_80095000(void);
+extern int Transition_ArrivalUpdate_80095020(void);
+extern s32 Transition_StageStartInit_80095028(void);
+extern s32 Transition_StageStartUpdate_80095110(void);
+extern s32 Hud_ShowMonkeyPanel_80095324(s32 hold);
+extern s32 Hud_DrawMonkeyPanel_8009537C(void);
+extern int Transition_StageClearInit_8009551C(void);
+extern int Transition_StageClearUpdate_80095544(void);
+extern s32 Transition_LeaveStageInit_8009554C(void);
+extern s32 Transition_LeaveStageUpdate_800955A4(void);
+extern s32 Transition_LeaveStageEnd_800956A8(void);
+extern s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
+extern s32 Hud_DrawLivesPanel_80095770(void);
+extern s32 Hud_ShowChipCounter_800959A0(s32 skipDropIn);
+extern s32 Hud_DrawChipCounter_80095A04(void);
+
+// src/game/core/ingame.c
+extern s32 Gfx_ResetScreen_8005BF10(void);
+extern s32 Game_InGame_8005BF90(void);
+extern void DebugMenu_SetupKakeru_8005CB3C(void);
+extern void DebugMenu_SetupMonColor_8005CC78(void);
+extern void DebugMenu_SetupColTest_8005CCFC(void);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+#ifndef DECLARES_D_800AE9D0_rand1
+extern u16 D_800AE9D0_rand1;
+#endif
+extern u16 D_800AE9D2_rand2;
+#ifndef DECLARES_D_800EC414_gamePrim
+extern u8 *D_800EC414_gamePrim;
+#endif
+extern void *D_800EC418_gameOt;
+extern s32 D_800EC41C_gameBufIdx;
+#ifndef DECLARES_D_800EC420_gameDb
+extern PsxDrawEnv D_800EC420_gameDb;
+#endif
+extern OtBuf D_800EC490_gameDbOt[];
+extern GameHi D_800F4410_gameHi;
+extern u8 D_800F4518_stageName[];
+extern CutsceneReq D_800F5B60_cutsceneReq;
 
 #endif

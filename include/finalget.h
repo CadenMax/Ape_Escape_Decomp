@@ -168,4 +168,7 @@ typedef struct FinalGetDebris {
     u8 life;                // 0xB 0x28-0x47 at spawn, 0 = free
 } FinalGetDebris;
 
+// src/overlays/final_get/final_get.c
+extern void FinalGet_BossStartFight_8013F370(void);
+
 #endif

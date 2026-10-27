@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "skiracer.h"
-
-extern s16 D_801403BE_sessionSeed;
-extern s16 Ski_ScrambleSeed_8011F004(s16 seed);
+#include "ski.h"
 
 void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     s16 i;

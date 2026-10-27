@@ -9,6 +9,12 @@
 // single compiler setting of this build reproduces the whole file: Effect_DrawGlow, Capture_UpdateEffects
 // and the warp effects need -mhard-float (the loop-invariant hoisting pin) and RCCar_DrawSignal, the last
 // function, the default register count (2.8.1 -O2 -G0). Both parts use GNU as.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
+#define DECLARES_ApplyMatrixSV
+#define DECLARES_D_800B1D08_ringTemplate1
+#define DECLARES_D_800B4E40_playerFootPoint
+#define DECLARES_D_800B4E48_playerBodyPoint
 #include "ctx.h"
 #include "game.h"
 #include "player.h"
@@ -21,6 +27,29 @@
 #include "debris.h"
 #include "collision.h"
 #include "gadget.h"
+#include "libgte.h"
+#include "libc.h"
+#include "roommodel.h"
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *arg0, s32 arg1, s32 arg2);
+
+// Declared as returning void and taking m as void *, v0 as void * and v1 as void * (Sony's declaration in libgte.h:
+// SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void ApplyMatrixSV(void *, void *, void *);
+
+// Declared as `RingEffect D_800B1D08_ringTemplate1` (effect.h declares `u8 D_800B1D08_ringTemplate1[]`): the shipped
+// code in this file needs it.
+extern RingEffect D_800B1D08_ringTemplate1;
+
+// Declared as `u8 D_800B4E40_playerFootPoint[]` (player.h declares `SVECTOR D_800B4E40_playerFootPoint`): the shipped
+// code in this file needs it.
+extern u8 D_800B4E40_playerFootPoint[];
+
+// Declared as `SVECTOR D_800B4E48_playerBodyPoint` (player.h declares `u8 D_800B4E48_playerBodyPoint[]`): the shipped
+// code in this file needs it.
+extern SVECTOR D_800B4E48_playerBodyPoint;
 
 // Effect_DrawGlow_8006AC50's scratchpad work area.
 typedef struct {
@@ -88,25 +117,20 @@ typedef struct TransMatrixHalves {
     u16 transZ;                         // MATRIX translation (low half of t[])
 } TransMatrixHalves;
 
-extern u16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
+void Player_UpdateWaterEffects_8006BA8C(void);
+void Player_UpdateHurtEffect_8006C394(void);
+extern void func_8013F0C0(void);
+
+// ---- Glows, light column and impacts -------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u16 D_800B1970_glowCluts[];
-extern MATRIX D_800E7980_viewMatrix;
 extern LightColumn D_800BAE28_lightColumn;
 extern RingEffect D_800B1974_lightColumnRings[];
-extern RingEffect D_800B1D08_ringTemplate1;
-extern u8 D_800B1FFC_explosionDisc[];
-extern s32 D_800B1CB4_ringTemplates;
 extern WaterEffect D_800BAE38_playerEffect;
 extern s32 D_800BAE30; // set 0 by Player_ResetEffects_8006B83C; nothing reads it
-extern s16 D_800B4E50_waterSurfaceY;
 extern u16 D_800BAE3C_waterEffectSurfaceY;
 extern u8 D_800BAE3B_playerInWater;
-extern u8 D_800E69C2_camLookMode;
-extern s32 D_800EC310_playerStateFlags;
-extern u8 D_800B1E04_waterRing[];
-extern u8 D_800B4E40_playerFootPoint[];
-extern SVECTOR D_800B4E48_playerBodyPoint;
 extern u32 D_800EC398_playerColourTarget;
 extern u16 D_800BAE3E_hurtEffectTimer;
 extern u8 D_800B1F54_twoStepJumpRing[];
@@ -117,24 +141,10 @@ extern s32 D_800B1BC0_captureStartRing;
 extern s32 D_800B1B18_lateRingsTemplate;
 extern RingEffect D_800B1A1C_captureEndColumn[];
 extern SVECTOR D_800BAE20_warpInBoltPos;
-extern s32 D_800EC300_playerDir;
-extern s16 D_800EC3A0_playerFlyTimer;
 extern s32 D_800B1A70_warpOutColumn; // the same template as D_800B1A1C_captureEndColumn[1] (0x54 bytes each)
 extern RcSignalEmitter D_800BAE50_rcSignalEmitter;
 extern SVECTOR *D_800EC19C_rcRemoteVerts;
-
-void Player_UpdateWaterEffects_8006BA8C(void);
-void Player_UpdateHurtEffect_8006C394(void);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void func_8013F0C0(void);
-extern void memset(void *arg0, s32 arg1, s32 arg2);
-extern int abs(int);
-extern void ApplyMatrixSV(void *, void *, void *);
-
-// ---- Glows, light column and impacts -------------------------------------
+extern u8 D_800B1C80_signalStripTex[];
 
 // Draws screen-aligned textured quads 0xD6 above pos (y grows down): 1 layer, or 4 when flag is set and the camera eye is within 0x335 of pos vertically; each layer is a pair of quads offset to either side along a direction that turns with the frame counter, randomly sized and tinted by mode (0 blue, 1 yellow-orange, 2 red). Callers: Title_DrawScene, Monkey_UpdateLamp_80039C58 and zako types 0x10/0x1B/0x30/0x42 in stage overlays.
 void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {
@@ -1025,12 +1035,6 @@ typedef struct {
     s32 otz;
     s32 sxy;
 } SignalScratch;
-
-extern s8 D_800EC392_heldGadget;
-extern RCCar D_800F5AE0_rcCar;
-extern u8 D_800B1C80_signalStripTex[];
-
-extern s32 Player_IsSwimming_80068BDC(void);
 
 // RC car signal: with the RC car held (and not in playerMode 0xA, look mode, swimming or out of control), on odd frames draws two short strips (Effect_DrawStrip_8006F430) stepping along the line from the remote's antenna D_800BAE50_rcSignalEmitter to the car, and on even frames a small sparkle sprite at the antenna (both seen in the running game). Called by RCCar_Draw.
 void RCCar_DrawSignal_8006D0A4(void) {

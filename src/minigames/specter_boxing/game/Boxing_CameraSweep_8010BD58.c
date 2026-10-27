@@ -1,12 +1,10 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_RotMatrix
 #include "ctx.h"
+#include "boxing.h"
 
-extern s16 D_80135D1A_sceneTimer;
-extern s16 D_80135DD8_camSweepDone;
-extern s16 D_80135D40_camRot;
-extern s16 D_80135D42_camRotY;
-extern s16 D_80135D44_camRotZ;
-extern MATRIX D_801360E0_camMatrix;
-extern MATRIX D_80147450_camMatrix2;
+// Declared as returning void and taking r as s16 * (Sony's declaration in libgte.h: MATRIX *RotMatrix(SVECTOR *r,
+// MATRIX *m)): the shipped code in this file needs it.
 extern void RotMatrix(s16 *, MATRIX *);
 
 void Boxing_CameraSweep_8010BD58(void) {

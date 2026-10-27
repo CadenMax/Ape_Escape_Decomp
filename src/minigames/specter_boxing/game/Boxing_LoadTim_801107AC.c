@@ -2,6 +2,15 @@
 #include "libgpu.h"
 #include "boxing.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_80135D60_timClutX;
+extern s16 D_80135D62_timClutY;
+extern s16 D_80135D5E_timClutW;
+extern s16 D_80135D56_timClutH;
+extern s16 D_80135D68_timImageX;
+extern s16 D_80135D6A_timImageY;
+extern u16 D_8012D0F8_timPixelsPerUnit[];
+
 // A TIM CLUT or image block header: the block's byte length, then its VRAM rectangle.
 typedef struct {
     u32 bnum;
@@ -10,24 +19,6 @@ typedef struct {
     u16 w;
     u16 h;
 } TimBlockHdr;
-
-extern s16 D_80135D60_timClutX;
-extern s16 D_80135D62_timClutY;
-extern s16 D_80135D5E_timClutW;
-extern s16 D_80135D56_timClutH;
-extern s16 D_80135D58_timClut;
-extern s16 D_80135D5A_timImageH;
-extern s16 D_80135D68_timImageX;
-extern s16 D_80135D6A_timImageY;
-extern s16 D_80135D66_timImageW;
-extern s16 D_80135D64_timTpage;
-extern s16 D_80135D7C_timUv0;
-extern s16 D_80135D7E_timUv1;
-extern s16 D_80135D80_timUv2;
-extern s16 D_80135D82_timUv3;
-extern u16 D_8012D0F8_timPixelsPerUnit[];
-extern void LoadImage(RECT *, u32 *);
-extern s16 GetClut(s32, s32);
 
 s32 Boxing_LoadTim_801107AC(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
     RECT r;

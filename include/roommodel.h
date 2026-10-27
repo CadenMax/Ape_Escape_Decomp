@@ -223,6 +223,7 @@ extern void *Model_SubdivGT4_8001DB94(u32 *ot, void *prim, struct SubdivQuadGT4 
 // src/game/graphics/tim.c
 extern void Tim_LoadList_80068D70(u32 *p);
 extern void Vram_MoveList_80069148(struct VramMoveEntry *p);
+extern void Vram_AnimateTextures_80069258(void);
 
 // src/game/graphics/trail.c
 extern void Ot_SkipEmptyRuns_8001F3C0(u32 ot);
@@ -233,5 +234,45 @@ extern void Model_DrawScreen_800207D4(struct GadgetModel *m, SVECTOR *pos, SVECT
 #ifndef DECLARES_Model_SetFlatColour_80020A40
 extern void Model_SetFlatColour_80020A40(ModelHdr **mdl, u16 uvOffset, u16 clut, u8 flags, u32 colour);
 #endif
+extern void Trail_Clear_8001F8A4(void);
+extern void Trail_Push_8001F8D0(void);
+extern void Trail_Draw_8001F974(void);
+extern void Gte_SetProjection_80020AA8(void);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+extern MATRIX D_800AE920_identityMatrix;
+extern MATRIX D_800AF180_aspectMatrix;
+extern MATRIX D_800B1C90_rotX90Matrix;
+#ifndef DECLARES_D_800E7980_viewMatrix
+extern MATRIX D_800E7980_viewMatrix;
+#endif
+extern s16 D_800E798E_viewMatrixM21;
+#ifndef DECLARES_D_800E7DC0_projVerts
+extern u8 D_800E7DC0_projVerts[];
+#endif
+#ifndef DECLARES_D_800E9D20_boneMats
+extern MATRIX D_800E9D20_boneMats[];
+#endif
+#ifndef DECLARES_D_800E9D40_boneMat1
+extern s32 D_800E9D40_boneMat1;
+#endif
+#ifndef DECLARES_D_800E9F00_gadgetBoneMat
+extern MATRIX D_800E9F00_gadgetBoneMat;
+#endif
+#ifndef DECLARES_D_800EA120_vertWork
+extern s32 D_800EA120_vertWork;
+#endif
+extern s32 D_800EC084_fogScale;
+extern MATRIX D_800EC090_viewCameraRotMatrix;
+#ifndef DECLARES_D_800F47F0_poseMats
+extern MATRIX D_800F47F0_poseMats[];
+#endif
+#ifndef DECLARES_D_800F4810_poseMat1
+extern MATRIX D_800F4810_poseMat1;
+#endif
+#ifndef DECLARES_D_800F49D0_gadgetPoseMat
+extern MATRIX D_800F49D0_gadgetPoseMat;
+#endif
+extern SVECTOR D_800F4BF0_boneAngles[];
 
 #endif

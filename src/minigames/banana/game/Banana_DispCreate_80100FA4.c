@@ -2,11 +2,9 @@
 #include "libgpu.h"
 #include "banana.h"
 #include "mini3_libgpu.h"
+#include "libetc.h"
 
 extern void D_80100000_dispVtable();
-extern s32 ResetGraph_801084F0(s32 mode);
-extern void DrawSync_8010886C(s32);
-extern void VSync(s32);
 
 BananaDisp *Banana_DispCreate_80100FA4(BananaDisp *obj) {
     RECT rect;

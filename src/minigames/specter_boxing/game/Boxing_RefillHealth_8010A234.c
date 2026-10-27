@@ -1,7 +1,6 @@
 #include "ctx.h"
 #include "boxer.h"
-
-extern Boxer D_80146380_boxers[];
+#include "boxing.h"
 
 void Boxing_RefillHealth_8010A234(void) {
     D_80146380_boxers[1].maxHealth = 0x4000;

@@ -6,11 +6,9 @@
 #include "ctx.h"
 #include "game.h"
 #include "cd.h"
-
-extern void VSync(s32);
-extern s32 Cutscene_PlayScene_80136074(s32 scene);
-extern s32 Save_MarkCutsceneSeen_80096620(s32 n);
-extern u32 Save_SetProgressByte_80096440(u32 idx, u32 value);
+#include "libetc.h"
+#include "cutscene.h"
+#include "card.h"
 
 // Story cutscenes (mode 0x1A; overlay bns.000000). Plays scene D_800EC410_game+0x8162
 // with Cutscene_PlayScene_80136074, then routes by scene: 0 -> mode 8 room 1 (NEW GAME

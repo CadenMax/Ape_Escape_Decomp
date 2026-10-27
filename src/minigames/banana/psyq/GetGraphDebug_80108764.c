@@ -1,7 +1,7 @@
 #include "ctx.h"
 #include "mini3_libgpu.h"
 
-extern void (*D_80116444_gpuPrintf)(void *, s32);
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80100340_drawSyncCallbackFmt[];
 
 s32 GetGraphDebug_80108764(void) {

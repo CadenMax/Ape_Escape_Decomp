@@ -11,6 +11,7 @@
 #define DECLARES_Mem_Smalloc_8008C17C
 #define DECLARES_Model_Bind_80015AE0
 #define DECLARES_RoomModel_Bind_80015C54
+#define DECLARES_memcpy
 #include "ctx.h"
 #include "cutscene.h"
 #include "mem.h"
@@ -25,6 +26,18 @@ void Model_Bind_80015AE0(void);
 
 // Declared as taking 1 argument (the definition takes 2): the shipped code in this file needs it.
 void RoomModel_Bind_80015C54(RoomModel *rm);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memcpy()): the shipped code in
+// this file needs it.
+extern void memcpy(void *, void *, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u32 D_8013C5DC_maxVertCount;
+extern u32 D_8013C5E0_maxColourCount;
+extern s32 *D_8013C5D4_objects;
+extern CutObjEntry *D_8013C5D0_objectEntries;
+extern u32 D_8013C5D8_objectCount;
+extern u8 *D_8013C5E4_objectFlags;
 
 typedef struct {
     s16 unk0;
@@ -100,15 +113,6 @@ typedef struct {
     u8 unk2;
     u8 unk3;
 } UnkEntry;
-
-extern u32 D_8013C5DC_maxVertCount;
-extern u32 D_8013C5E0_maxColourCount;
-extern s32 *D_8013C5D4_objects;
-extern CutObjEntry *D_8013C5D0_objectEntries;
-extern u32 D_8013C5D8_objectCount;
-extern u8 *D_8013C5E4_objectFlags;
-
-extern void memcpy(void *, void *, s32);
 
 // Called through a cast where the bytes need it: calls that pass 2 arguments.
 void Cutscene_BindRoomModel_80139EC4(BindRoomModelObj *obj);

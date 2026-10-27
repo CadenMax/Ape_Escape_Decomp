@@ -4,6 +4,9 @@
 // original files, recovered from the link layout: nop padding closes the text on both sides (2 words
 // after StunClub_DrawModel, 2 before Vehicle_RequestBoard at 0x8009B490); no data of its own
 // (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_800E7DC0_projVerts
+#define DECLARES_D_800F49D0_gadgetPoseMat
 #include "ctx.h"
 #include "pad.h"
 #include "player.h"
@@ -11,6 +14,23 @@
 #include "gadget.h"
 #include "roommodel.h"
 #include "sound.h"
+#include "libgte.h"
+#include "effect.h"
+#include "camera.h"
+
+// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts[];
+
+// Declared as `MATRIX D_800F49D0_gadgetPoseMat[]` (roommodel.h declares `MATRIX D_800F49D0_gadgetPoseMat`): the shipped
+// code in this file needs it.
+extern MATRIX D_800F49D0_gadgetPoseMat[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern GadgetModel D_800EC150_slingshotModel;
+extern s16 D_800F5204_slingPouchSet;
+extern SVECTOR D_800F51EC_slingForkL;
+extern SVECTOR D_800F51F4_slingPouch;
 
 // IR1..IR3 read one at a time -- local, gte_extra.h style
 #define gte_ReadIR1( r0 ) __asm__ volatile ( "mfc2   %0, $9" : "=r"( r0 ) )
@@ -29,28 +49,6 @@ typedef struct {
     u32 xy2;
     u32 term;
 } LineG3;
-
-extern u16 D_800EC2FE_playerState;
-extern Gadgets D_800F51E0_gadgets;
-extern u8 D_800E69D6_camSlingshotAim;
-extern GadgetModel D_800EC150_slingshotModel;
-extern GadgetModel D_800EC180_propellerModel;
-extern GadgetModel D_800EC240_propellerFlyModel; // gadgetModels[18], drawn instead of propellerModel in player states 0x83-0x84
-extern MATRIX D_800E9F00_gadgetBoneMat;
-extern s32 D_800E7DC0_projVerts[];
-extern MATRIX D_800F49D0_gadgetPoseMat[];
-extern MATRIX D_800E7980_viewMatrix;
-extern s16 D_800F5204_slingPouchSet;
-extern SVECTOR D_800F51EC_slingForkL;
-extern SVECTOR D_800F51F4_slingPouch;
-
-extern s32 Gadget_Switch_8007ACC4(s32 a, s32 b);
-extern void Slingshot_UpdateLockOn_8007A38C(void);
-extern void Slingshot_ClearLockOns_8007A364(void);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern void Propeller_FlightParticles_8006CF50(void);
 
 // ---- Slingshot ---------------------------------------------------------------
 

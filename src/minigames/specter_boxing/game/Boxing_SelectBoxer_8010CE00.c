@@ -1,55 +1,34 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetDrawArea
+#define DECLARES_D_80135D28_primCursor
+#define DECLARES_D_8014B7A0_boxerModelBufs
 #include "ctx.h"
 #include "libgpu.h"
 #include "boxing.h"
 #include "padbuttons.h"
+#include "libetc.h"
+#include "libc.h"
+#include "libgte.h"
 
-extern s16 D_80135D18_rosterCount;
-extern u32 *D_80135D50_hudOt;
-extern s16 D_80135D98_bufIdx;
-extern s16 D_80135D1A_sceneTimer;
-extern s16 D_80135D00_frameCount;
-extern s32 D_80135D20_padHeld;
-extern s32 D_80135D34_pad1Held;
-extern s32 D_80135D38_pad2Held;
-extern s16 D_80135DC2_bgmIndex;
-extern s16 D_80135DCC_bgmVolume;
-extern u32 *D_80135D90_curOt;
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawArea(DR_AREA *p, RECT *r)): the shipped
+// code in this file needs it.
+extern void SetDrawArea(u8 *, RECT *);
+
+// Declared as `u8 *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// this file needs it.
 extern u8 *D_80135D28_primCursor;
-extern s32 D_80135DA4_pad1Pressed;
-extern s32 D_80135DA8_pad2Pressed;
 
-extern s16 D_80135E78_roster[];
-extern s16 D_80135E50_bestKoTimes[];
+// Declared as `s32 D_8014B7A0_boxerModelBufs[]` (boxing.h declares `u8 D_8014B7A0_boxerModelBufs[][0x7400]`): the
+// shipped code in this file needs it.
 extern s32 D_8014B7A0_boxerModelBufs[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_8015DBA0_headModelBufs[][0x2A00];
-extern u32 D_801473D0_hudOts[][0x10];
-extern MATRIX D_801360E0_camMatrix;
 extern s16 D_8012CF24_selectSlideOffsets[];
 extern s16 D_8012CF48_selectNameText[];
 extern s16 D_8012CF70_bestKoTimeText[];
-extern u8 *D_8012F044_boxerNames[];
 extern u8 D_8012F110_player1Text[];
 extern u8 D_8012F128_player2Text[];
-extern DRAWENV D_8016A4D0_drawEnvs[];
-extern DR_ENV D_8016A3E8_drawEnvPrims[];
-
-extern void Boxing_ClearOTs_80117EC4(void);
-extern void Boxing_ClearScreen_801119F4(void);
-extern void SetDispMask(s32);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
-extern void ClearOTag(void *, s32);
-extern void Boxing_PlayBgm_8011187C(s16 idx);
-extern void Boxing_FadeOutBgm_801121B4(s16 frames);
-extern void Boxing_DrawBackdrop_8010CCCC(void);
-extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
-extern void AddPrims(u32 *, u32 *, u32 *);
-extern void SetDrawArea(u8 *, RECT *);
-extern void AddPrim(u32 *, void *);
-extern int abs(int);
 
 s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
     u8 *bufs[4];

@@ -1,15 +1,16 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_PadSetActAlign
 #include "ctx.h"
 #include "minigame_pad.h"
 #include "libpad.h"
+#include "boxing.h"
 
-extern u16 D_80135D0A_playerFlags;
-extern s16 D_80135E2C_padState[2];
-extern s32 D_80135C54_padActAlign;
-extern MinigamePadAct D_8016A468_padAct[];
-extern s16 PadGetState(s32);
-extern void PadSetAct(s32, u8 *, s32);
+// Declared as taking argument 2 as s32 * (Sony's declaration in libpad.h: int PadSetActAlign(int, u8 *)): the shipped
+// code in this file needs it.
 extern s32 PadSetActAlign(s32, s32 *);
-extern s32 PadSetMainMode(s32, s32, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_80135C54_padActAlign;
 
 void Boxing_PollPads_80113448(void) {
     s16 i;

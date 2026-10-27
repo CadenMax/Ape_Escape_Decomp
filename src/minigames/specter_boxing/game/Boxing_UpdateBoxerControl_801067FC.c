@@ -1,10 +1,12 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_8012CCF0_basePose
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+#include "libc.h"
 
-extern int abs(int);
-
-
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_80100020_stickHistoryWeights[];
 
 // D_8012CCF0_basePose (an s16 pose, Boxing_UpdateDowned_8010559C) copied whole into the boxer's pose: the bytes copy it as
 // 0x22 words, a struct copy of this block
@@ -12,14 +14,9 @@ typedef struct {
     s32 w[0x22];
 } Blk88;
 
-extern s16 D_80135DB8_getUpInputLock;
-extern u16 D_80135D08_gameFlags;
-extern u16 D_80135D00_frameCount;
-extern s16 D_80100020_stickHistoryWeights[];
+// Declared as `Blk88 D_8012CCF0_basePose` (boxing.h declares `s16 D_8012CCF0_basePose[]`): the shipped code in this
+// file needs it.
 extern Blk88 D_8012CCF0_basePose;
-extern s32 Boxing_Hypot_80111B30(s32, s32);
-extern void Boxing_SetVibLevel_80117FE8(s16, s16);
-extern void Boxing_UpdateDowned_8010559C(Boxer *);
 
 void Boxing_UpdateBoxerControl_801067FC(Boxer *o) {
     s16 x1;

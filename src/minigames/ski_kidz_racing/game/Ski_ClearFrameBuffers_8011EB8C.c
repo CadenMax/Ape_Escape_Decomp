@@ -2,8 +2,6 @@
 #include "libgpu.h"
 #include "ski.h"
 
-extern void ClearImage(RECT *rect, s32 r, s32 g, s32 b);
-
 void Ski_ClearFrameBuffers_8011EB8C(void) {
     RECT rect;
 

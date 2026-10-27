@@ -8,9 +8,11 @@
 // anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the overlay
 // names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each
 // of its functions (tools/compiler_assignments.json).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Camera_ResetFollowToEye_80049534
 #define DECLARES_Model_EmitPrims_800180D8
+#define DECLARES_memset
+#define DECLARES_D_800AE9D0_rand1
 #include "ctx.h"
 #include "game.h"
 #include "roomgrid.h"
@@ -31,6 +33,8 @@
 #include "roomobj.h"
 #include "camera.h"
 #include "pad.h"
+#include "libgte.h"
+#include "room.h"
 
 // Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
 void Camera_ResetFollowToEye_80049534(Room46BossCtl *);
@@ -38,6 +42,14 @@ void Camera_ResetFollowToEye_80049534(Room46BossCtl *);
 // Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
 // void *): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
+
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *, s32, s32);
+
+// Declared as `u16 D_800AE9D0_rand1[]` (game.h declares `u16 D_800AE9D0_rand1`): the shipped code in this file needs
+// it.
+extern u16 D_800AE9D0_rand1[];
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -117,32 +129,29 @@ typedef struct {
     s16 z;
 } Pos4;
 
+void SpecterLand_Room46Boss_SeekersInit_8013E14C(void);
+void SpecterLand_Room46Boss_FlungDriverInit_8013EC5C(void);
+void SpecterLand_Room46Boss_SetState_8013EF00(s8 state);
+void SpecterLand_Room46Boss_SetAnim_8013EF0C(Room46BossBody *self, s32 anim);
+void SpecterLand_Room46Boss_MissilesInit_8013F544(void);
+
+// ---- Models and hit spheres -----------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern void *D_80142240_actorModels[];
 extern ZakoAnimBlock *D_80142250_actorAnims[];
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E7DC0_projVerts;
 extern Room46BossDebris D_80142368_debris[];
-extern u16 D_800AE9D0_rand1[];
-extern u8 *D_800EC414_gamePrim;
-extern short D_800EC388_playerCookies;
-extern unsigned char D_800F5281_slingAmmoFlash;
 extern s32 D_80142728_loopSE;
 extern Room46BossBody D_80142260_bossBody;
 extern Room46BossWeakPoint D_801422F8_weakPoint;
 extern Room46BossCtl D_80141880_bossCtl;
-extern s16 D_800E6A7E_zako0Status;
-extern u8 D_800AF920_bossOff;
 extern Room46BossSeeker D_80141D20_seekers[];
 extern Room46BossFlungDriver D_801421C0_flungDriver;
 extern VECTOR D_80141384_flungDriverScale;
 extern u8 D_80141881_bossState;
 extern s32 D_80141870_glowPhase;
 extern u8 D_80141860_bossScale[];
-extern u8 D_800B4E48_playerBodyPoint[];
 extern u8 D_80141640_effectScripts[];
-extern s32 D_800EC2C4_playerPosX;
-extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69D6_camSlingshotAim;
 extern Room46BossMissile D_801418A0_missiles[8];
 extern Tbl D_80141394_missileScale;
 extern s32 D_8014231C_weakPointShape;
@@ -153,35 +162,8 @@ extern u8 D_80141708_chargeStartRing[];
 extern u8 D_80141660_jetRing[];
 extern u8 D_80141858_jetTexture[];
 extern u8 D_801416B4_crashRing[];
-
 extern RingEffect D_80141804_deathRings[];
 extern u8 D_8014175C_hitRing[];
-
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
-extern void ScaleMatrix(MATRIX *, void *);
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s16 rcos(s32);
-extern s16 rsin(s32);
-extern void *memset(void *, s32, s32);
-extern void Effect_Explosion_8006B450(s16, s16, s16);
-extern void Effect_GroundImpact_8006B5D0(s16, s16, s16);
-extern void RotMatrixY(s32, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern s32 Collision_GetType_80072214(s32);
-
-void SpecterLand_Room46Boss_SeekersInit_8013E14C(void);
-void SpecterLand_Room46Boss_FlungDriverInit_8013EC5C(void);
-void SpecterLand_Room46Boss_SetState_8013EF00(s8 state);
-void SpecterLand_Room46Boss_SetAnim_8013EF0C(Room46BossBody *self, s32 anim);
-void SpecterLand_Room46Boss_MissilesInit_8013F544(void);
-
-// ---- Models and hit spheres -----------------------------------------------
 
 void SpecterLand_BindModel_8013D440(s32 idx, AnimObj *obj, Room46BossAnimRange **anims) {
     ZedHeader *file;

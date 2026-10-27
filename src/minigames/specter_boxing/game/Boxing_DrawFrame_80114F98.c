@@ -1,5 +1,23 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetDrawMode
+#define DECLARES_D_80135D28_primCursor
 #include "ctx.h"
 #include "libgpu.h"
+
+// Sony's SetLineF3(LINE_F3 *p) (LIBGPU.H), called with the packet cursor; include/libgpu.h has no LINE_F3, so its
+// one caller declares it here.
+extern void SetLineF3(void *);
+
+// Declared as taking p as void * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int dfe,
+// int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
+extern void SetDrawMode(void *, s32, s32, s32, s32);
+
+// Declared as `u8 *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// this file needs it.
+extern u8 *D_80135D28_primCursor;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u32 D_8012EEB8_frameColors[];
 
 typedef struct {
     u8 t0, t1, t2, len;
@@ -13,12 +31,6 @@ typedef struct {
     s16 x0, y0, x1, y1, x2, y2;
     u32 pad;
 } LineF3;
-
-extern u8 *D_80135D28_primCursor;
-extern u32 D_8012EEB8_frameColors[];
-extern void AddPrim(void *, void *);
-extern void SetLineF3(void *);
-extern void SetDrawMode(void *, s32, s32, s32, s32);
 
 void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags) {
     u32 col = D_8012EEB8_frameColors[(flags >> 8) & 0xF];

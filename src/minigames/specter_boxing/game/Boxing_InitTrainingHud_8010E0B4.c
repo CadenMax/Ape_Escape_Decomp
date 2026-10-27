@@ -1,25 +1,28 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80168CB0_lastPowerNum
+#define DECLARES_D_80168AD8_hitsNum
+#define DECLARES_D_801687C0_bestPowerNum
+#define DECLARES_D_80168E88_bestHitsNum
 #include "ctx.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
 #include "boxing.h"
 
-extern Tex D_80135EA0_textures[];
-extern POLY_G4 D_80168C20_gaugeNeedlePoly[];
-extern POLY_G4 D_80168C68_bestPowerNeedlePoly[];
-extern DR_MODE D_80168DF8_tex15DrawModes[];
-extern DR_MODE D_80168908_tex16DrawModes[];
-extern SPRT D_80168E38_gaugeDialSprites[];
-extern SPRT D_80168E60_lastPowerPanel[];
-extern SPRT D_80168E10_hitsPanel[];
-extern SPRT D_80168AB0_newRecordSprites[];
-extern SPRT D_80168948_bestPowerPanel[];
-extern SPRT D_80168920_bestHitsPanel[];
+// Declared as `BoxingNumber D_80168CB0_lastPowerNum` (boxing.h declares `BoxingNumber D_80168CB0_lastPowerNum[]`): the
+// shipped code in this file needs it.
 extern BoxingNumber D_80168CB0_lastPowerNum;
+
+// Declared as `BoxingNumber D_80168AD8_hitsNum` (boxing.h declares `BoxingNumber D_80168AD8_hitsNum[]`): the shipped
+// code in this file needs it.
 extern BoxingNumber D_80168AD8_hitsNum;
+
+// Declared as `BoxingNumber D_801687C0_bestPowerNum` (boxing.h declares `BoxingNumber D_801687C0_bestPowerNum[]`): the
+// shipped code in this file needs it.
 extern BoxingNumber D_801687C0_bestPowerNum;
+
+// Declared as `BoxingNumber D_80168E88_bestHitsNum` (boxing.h declares `BoxingNumber D_80168E88_bestHitsNum[]`): the
+// shipped code in this file needs it.
 extern BoxingNumber D_80168E88_bestHitsNum;
-extern void SetDrawMode(void *, s32, s32, s32, s32);
-extern void Boxing_ResetTrainingStats_8010DD78(void);
 
 // Boxing_RunGame calls this for every mode, not only training
 void Boxing_InitTrainingHud_8010E0B4(void) {

@@ -8,9 +8,16 @@
 // this row "medium": seven 16-aligned function starts inside it (Gfx_ResetFlip among them, where the name
 // family changes) have no data on either side to rule a hidden boundary in or out, so the flip queue may
 // be a file of its own. The file name is ours, from the Game_ prefix; no string names it.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Load_RoomStartSector_80010D04
 #define DECLARES_Sound_SetStereo_80087D3C
+#define DECLARES_PadInitDirect
+#define DECLARES_SetDefDrawEnv
+#define DECLARES_SetDefDispEnv
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_DrawOTag
+#define DECLARES_D_800EC420_gameDb
 #include "ctx.h"
 #include "pad.h"
 #include "game.h"
@@ -20,12 +27,47 @@
 #include "sound.h"
 #include "camera.h"
 #include "card.h"
+#include "libetc.h"
+#include "libgte.h"
+#include "libapi.h"
+#include "mem.h"
+#include "roommodel.h"
+#include "gadget.h"
+#include "room.h"
 
 // Declared as returning s32 (the definition returns void): the shipped code in this file needs it.
 s32 Load_RoomStartSector_80010D04(s32 room);
 
 // Declared as taking stereo as s32 (the definition takes s16): the shipped code in this file needs it.
 s32 Sound_SetStereo_80087D3C(s32 stereo);
+
+// Declared as taking argument 1 as void * and argument 2 as void * (Sony's declaration in libpad.h: void
+// PadInitDirect(u8 *, u8 *)): the shipped code in this file needs it.
+extern void PadInitDirect(void *, void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *SetDefDrawEnv(DRAWENV
+// *env, int x, int y, int w, int h)): the shipped code in this file needs it.
+extern void SetDefDrawEnv(void *, s32, s32, s32, s32);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *SetDefDispEnv(DISPENV
+// *env, int x, int y, int w, int h)): the shipped code in this file needs it.
+extern void SetDefDispEnv(void *, s32, s32, s32, s32);
+
+// Declared as returning void and taking env as s32 (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV *env)):
+// the shipped code in this file needs it.
+extern void PutDispEnv(s32);
+
+// Declared as returning void and taking env as s32 (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV *env)):
+// the shipped code in this file needs it.
+extern void PutDrawEnv(s32);
+
+// Declared as taking p as s32 (Sony's declaration in libgpu.h: void DrawOTag(u32 *p)): the shipped code in this file
+// needs it.
+extern void DrawOTag(s32);
+
+// Declared as `DrawBuffer D_800EC420_gameDb[2]` (game.h declares `PsxDrawEnv D_800EC420_gameDb`): the shipped code in
+// this file needs it.
+extern DrawBuffer D_800EC420_gameDb[2];
 
 // The queued buffer flip D_800B9880_vsyncFlip that the vsync callback applies.
 typedef struct FlipQueue {
@@ -37,89 +79,22 @@ typedef struct FlipQueue {
     s32 ot2;                            // second OT for DrawOTag, 0 = none (Gfx_QueueFlip arg 3)
 } FlipQueue;
 
-extern PadRecv D_800E5390_padBufs[2];
-extern s32 D_800E55A0_padActionStickMode;
-extern s32 D_800A8B38_demoPlaying;
-extern int D_800B4E20_drawSyncTime;
-extern DrawBuffer D_800EC420_gameDb[2];
-extern CdManager D_800E3950_cd;
-extern s32 D_800E3958_cdLoadPhase;
-extern s32 D_800E3960_cdSeekSector;
-extern s16 D_800EC388_playerCookies;
-extern s16 D_800B02A2_clockHold;
-extern RECT D_800A59C0_transitionClearRect;
-extern u16 D_800EC2FE_playerState;
-extern s16 D_800B02A0_clockRunning;
-extern FlipQueue D_800B9880_vsyncFlip;
-
-void Game_VSyncCallback_8005CF54(void);
 void Game_DrawSyncCallback_8005CFE0(void);
-void StageClock_Start_8005DD48(void);
-void StageClock_Stop_8005DD58(void);
 void StageClock_Add60Ticks_8005DD74(s16 n);
 s32 StageClock_Tick_8005DDD0(void);
 void Gfx_VSyncFlip_8005DE24(void);
-void Gfx_WaitFlip_8005DEBC(void);
-extern void ResetCallback(void);
-extern void InitGeom(void);
-extern void Snd_Init_800A14CC(void);
-extern s32 Sound_Init_80086110(void);
-extern void CdInit(void);
-extern s32 Cd_InitManager_800110B0(void);
-extern void Card_Init_80010AF0(void);
-extern void PadInitDirect(void *, void *);
-extern void PadStartCom(void);
-extern void ChangeClearPAD(int);
-extern s32 Pad_Setup_80012CA0(s32 mode);
-extern void Mem_Init_8008C0FC(void);
-extern void Gte_SetProjection_80020AA8(void);
-extern void DrawSyncCallback(void *);
-extern void VSyncCallback(void *);
-extern s32 Cd_LoadFileTable_80011CF8(void);
-extern s32 Sound_ResetVolume_80086500(s32);
-extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
-extern s32 Save_NewGame_80095A40(void);
-extern int VSync(int a0);
-extern void SetGeomOffset(s32, s32);
-extern void SetDefDrawEnv(void *, s32, s32, s32, s32);
-extern void SetDefDispEnv(void *, s32, s32, s32, s32);
-extern void SetDispMask(s32);
-extern s32 Stage_EnterRoom_80096794(s32 room);
-extern s32 Player_Init_8003274C(void);
-extern s32 Room_Enter_80031B80(s32 room, s32 entrance);
-extern void ClearImage(RECT *, s32, s32, s32);
-extern void DrawSync(s32);
-extern s32 Room_RestoreStateOnEnter_800973C0(s32 room);
-extern s32 Sound_RoomSwapsBGM_80086FD8(s32, s32);
-extern int Transition_ArrivalInit_80095000(void);
-extern s32 Transition_StageStartInit_80095028(void);
-extern u32 Save_SetProgressByte_80096440(u32 idx, u32 value);
-extern s32 Stage_StoreProgress_80096EEC(void);
-extern s32 Sound_FadeOutBGM_800876E4(void);
-extern void Camera_ExitLook_80048450(void);
-extern s32 Stage_UpdateClearStatus_80097CDC(void);
-extern s32 Save_StoreStageStatus_80096718(s32 level);
-extern s32 Load_SeekRoom_800114D8(s32 room);
-extern s32 Room_StoreStateOnExit_8009708C(s32 next);
-extern s32 Load_StartsAtFirstFile_800115F4(s16, s16);
-extern s32 Load_ReadCurrent_80011208(void);
-extern int Transition_StageClearInit_8009551C(void);
-extern s32 Transition_LeaveStageInit_8009554C(void);
-extern void Transition_LeaveStageEndInit_80095668(void);
 extern void func_8013EA24(void);
-extern s32 Room_CheckTriggerZones_80010D80(s32);
-extern void Transition_SwapAndWipe_8007A1AC(void);
-extern int Transition_ArrivalUpdate_80095020(void);
-extern s32 Transition_StageStartUpdate_80095110(void);
-extern int Transition_StageClearUpdate_80095544(void);
-extern s32 Transition_LeaveStageUpdate_800955A4(void);
-extern s32 Transition_LeaveStageEnd_800956A8(void);
-extern void PutDispEnv(s32);
-extern void PutDrawEnv(s32);
-extern void DrawOTag(s32);
-extern void ClearOTagR(u32 *ot, s32 n);
 
 // ---- System setup and shutdown -------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern int D_800B4E20_drawSyncTime;
+extern s32 D_800E3958_cdLoadPhase;
+extern s32 D_800E3960_cdSeekSector;
+extern s16 D_800B02A2_clockHold;
+extern RECT D_800A59C0_transitionClearRect;
+extern s16 D_800B02A0_clockRunning;
+extern FlipQueue D_800B9880_vsyncFlip;
 
 void Game_InitSystem_8005CD70(void) {
     ResetCallback();

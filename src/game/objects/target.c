@@ -3,10 +3,42 @@
 // address order. One of the developers' original files, recovered from the link layout: nop padding
 // closes the text on both sides (3 words after Gadget_SetShown, 2 before DebugMenu_Reset at 0x8007D150);
 // no data of its own (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetRotMatrix
+#define DECLARES_SetTransMatrix
+#define DECLARES_RotTransPers
+#define DECLARES_D_800EC414_gamePrim
+#define DECLARES_D_800E7980_viewMatrix
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"
 #include "roomobj.h"
+#include "libgte.h"
+#include "matrix.h"
+
+// Declared as taking m as void * (Sony's declaration in libgte.h: void SetRotMatrix(MATRIX *m)): the shipped code in
+// this file needs it.
+extern void SetRotMatrix(void *);
+
+// Declared as taking m as void * (Sony's declaration in libgte.h: void SetTransMatrix(MATRIX *m)): the shipped code in
+// this file needs it.
+extern void SetTransMatrix(void *);
+
+// Declared as returning void and taking v0 as void *, sxy as DVECTOR *, p as DVECTOR * and flag as DVECTOR * (Sony's
+// declaration in libgte.h: s32 RotTransPers(SVECTOR *v0, s32 *sxy, s32 *p, s32 *flag)): the shipped code in this file
+// needs it.
+extern void RotTransPers(void *, DVECTOR *, DVECTOR *, DVECTOR *);
+
+// Declared as `POLY_F3 *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
+// needs it.
+extern POLY_F3 *D_800EC414_gamePrim;
+
+// Declared as `u8 D_800E7980_viewMatrix[]` (roommodel.h declares `MATRIX D_800E7980_viewMatrix`): the shipped code in
+// this file needs it.
+extern u8 D_800E7980_viewMatrix[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern SVECTOR *D_800F52B0_targets[32];
 
 // The marker drawn over each target is libgpu.h's POLY_F3 (a flat triangle), linked with its P_TAG macros.
 
@@ -15,16 +47,6 @@ typedef struct {
     u32 ot;
     u8 pad4[0x4074];
 } OtTagEntry;
-
-extern POLY_F3 *D_800EC414_gamePrim;
-extern SVECTOR *D_800F52B0_targets[32];
-extern u8 D_800E7980_viewMatrix[];
-
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
-extern void SetRotMatrix(void *);
-extern void SetTransMatrix(void *);
-extern void RotTransPers(void *, DVECTOR *, DVECTOR *, DVECTOR *);
 
 void Target_Clear_8007CDC0(void) {
     s32 i;

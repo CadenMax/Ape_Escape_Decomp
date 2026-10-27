@@ -1,6 +1,8 @@
 #ifndef MONKEY_H
 #define MONKEY_H
 
+#include "gadget.h"
+
 // One monkey: an entry of D_800E55C0_monkeys[8] (stride 0x250, cleared as 0x94
 // words by Game_ResetActors_80010B50). The first 0x60 bytes are the object header shared
 // with the player and the RC car (model, position, collision shape).
@@ -235,6 +237,21 @@ typedef struct MonkeyAttackSlot {
 // src/game/monkeys/monkey.c
 #ifndef DECLARES_Monkey_CaughtVariant_80032E78
 extern u16 Monkey_CaughtVariant_80032E78(void);
+#endif
+extern s32 Monkeys_ClearSavedStates_8003319C(void);
+extern void Monkeys_SaveStates_800334E8(void);
+extern void Monkeys_InitRoom_800395AC(void);
+extern s32 Monkeys_Update_80042E38(void);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+#ifndef DECLARES_D_800AEC46_aliveMonkeys
+extern s16 D_800AEC46_aliveMonkeys;
+#endif
+extern u8 D_800AECD8_variantAttachModel[];
+extern MonParams *D_800B4DB0_monParams;
+extern Monkey D_800E55C0_monkeys[8];
+#ifndef DECLARES_D_800F46F0_monkeyAttachModels
+extern GadgetModel D_800F46F0_monkeyAttachModels[];
 #endif
 
 #endif

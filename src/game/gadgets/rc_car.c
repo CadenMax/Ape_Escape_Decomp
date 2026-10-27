@@ -3,6 +3,9 @@
 // RCCar_DrawRemote in address order. One of the developers' original files, recovered from the link
 // layout: nop padding closes the text on both sides (2 words after TimeNet_Draw, 1 before
 // Radar_ResetGadget at 0x80099E00); no data of its own (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
@@ -14,6 +17,21 @@
 #include "effect.h"
 #include "matrix.h"
 #include "roommodel.h"
+#include "libgte.h"
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_800F5B10_rcCarMoveX;
+extern s32 D_800F5B18_rcCarMoveZ;
+extern u8 D_800F5B40_rcCarDir[];
+extern GadgetModel D_800EC1D0_rcCarModel;
 
 // A 4 x s16 vector (an effect / shot position on the stack).
 typedef struct Vec8 {
@@ -31,27 +49,6 @@ typedef struct GroundHitScratch {
     u16 slopeX;                         // scratchpad hit record slopeX
     u16 slopeZ;                         // scratchpad hit record slopeZ
 } GroundHitScratch;
-
-extern RCCar D_800F5AE0_rcCar;
-extern s32 D_800F5B10_rcCarMoveX;
-extern s32 D_800F5B18_rcCarMoveZ;
-extern u8 D_800F5B40_rcCarDir[];
-extern MATRIX D_800E7980_viewMatrix;
-extern GadgetModel D_800EC120_gadgetModels[];
-extern GadgetModel D_800EC1D0_rcCarModel;
-extern MATRIX D_800E9D20_boneMats[];
-extern MATRIX D_800F47F0_poseMats[];
-extern s32 D_800E7DC0_projVerts[];
-extern s8 D_800EC392_heldGadget;
-
-extern s32 Gadget_CanUse_8007CAA8(s32);
-void RCCar_Remove_8009954C(void);
-extern s32 PlayerShot_Fire_80085700(void *pos, void *dir, s32 kind);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 Math_StepToward_800463C4(s32, s32, s32);
-extern void memset(void *, s32, s32);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void RCCar_DrawSignal_8006D0A4(void);
 
 void RCCar_Spawn_80099440(s32 x, s32 y, s32 z) {
     RCCar *p;

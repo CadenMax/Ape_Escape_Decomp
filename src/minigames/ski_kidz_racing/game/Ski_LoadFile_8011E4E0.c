@@ -1,27 +1,17 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_CdRead
 #include "ctx.h"
 #include "libcd.h"
 #include "minigame_heap.h"
 #include "ski.h"
+#include "libc.h"
 
-extern Block *D_801404B8_heapHead;
-extern u8 *D_801404BC_heapEnd;
-extern u8 *D_801404C0_heapHigh;
-extern s32 D_801404B0_lastFileSize;
-extern CdPath D_80100340_cdPrefix[];
-extern CdPath D_80178170_pathBuf[];
-extern char D_80100334_errFmt[];
-extern u8 D_801793B8_loadSectorBuf[];
-extern void strcat(char *, char *);
-extern s32 CdSearchFile(CdlFILE *, char *);
-extern s32 CdControl(s32, u8 *, u8 *);
-extern void printf(char *, char *);
+// Declared as taking buf as u8 * (Sony's declaration in libcd.h: int CdRead(int sectors, u32 *buf, int mode)): the
+// shipped code in this file needs it.
 extern s32 CdRead(s32, u8 *, s32);
-extern s32 CdReadSync(s32, u8 *);
-extern s32 CdPosToInt(CdlLOC *);
-extern void CdIntToPos(s32, CdlLOC *);
-extern void bcopy(u8 *, u8 *, s32);
 
-extern Panic D_801FFFFF_heapPanic;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_801793B8_loadSectorBuf[];
 
 static inline char *make_path(char *name) {
     D_80178170_pathBuf[0] = D_80100340_cdPrefix[0];

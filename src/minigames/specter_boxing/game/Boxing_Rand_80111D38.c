@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "boxing.h"
 
-extern u16 D_80135E00_randSeed;
-
 s16 Boxing_Rand_80111D38(void) {
     u16 t;
 

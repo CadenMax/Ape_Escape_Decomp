@@ -1,21 +1,34 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_D_801404E4_vsyncCount
+#define DECLARES_D_80179C58_dispEnvs
+#define DECLARES_D_80179C80_drawEnvs
 #include "ctx.h"
 #include "ski.h"
+
+// Declared as `volatile u16 D_801404E4_vsyncCount` (ski.h declares `s16 D_801404E4_vsyncCount`): the shipped code in
+// this file needs it.
+extern volatile u16 D_801404E4_vsyncCount;
+
 typedef struct { s32 unk0[5]; } StructC;
 typedef struct { s32 unk0[23]; } StructD;
-extern volatile u16 D_80140502_vsyncFlags;
-extern s16 D_801403D0_bufIdx;
-extern u16 D_801403F8_raceFlags;
-extern u32 *D_80140340_curOt2;
-extern void *D_801403A4_curOt;
-extern volatile u16 D_801404E4_vsyncCount;
+
+// Declared as `StructC D_80179C58_dispEnvs[]` (ski.h declares `DISPENV D_80179C58_dispEnvs[]`): the shipped code in
+// this file needs it.
 extern StructC D_80179C58_dispEnvs[];
+
+// Declared as `StructD D_80179C80_drawEnvs[]` (ski.h declares `DRAWENV D_80179C80_drawEnvs[]`): the shipped code in
+// this file needs it.
 extern StructD D_80179C80_drawEnvs[];
-extern s32 DrawSync(s32);
+
+// Declared as returning void and taking env as StructC * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
 extern void PutDispEnv(StructC *);
+
+// Declared as returning void and taking env as StructD * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
 extern void PutDrawEnv(StructD *);
-extern void DrawOTag(void *);
-extern void Ski_StepBGMFade_8011F500(void);
-extern void Snd_Tick_8012D298(void);
 void Ski_VSyncCallback_8011FDFC(void) {
     if (DrawSync(1) == 0) {
         if (D_80140502_vsyncFlags & 4) {

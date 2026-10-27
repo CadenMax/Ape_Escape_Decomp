@@ -1,13 +1,10 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_ApplyMatrixSV
 #include "ctx.h"
 #include "boxing.h"
 
-extern BoxingParticle D_80168970_particles[];
-extern s16 D_8012CEC4_particleLife[];
-extern s16 D_8012CED4_particleTex[];
-extern Tex D_80135EA0_textures[];
-extern s16 D_8012E354_sinTable[];
-extern s32 D_8012CEE4_sparkSpreadMatrixA[];
-extern s32 D_8012CF04_sparkSpreadMatrixB[];
+// Declared as returning void and taking m as void * and v1 as void * (Sony's declaration in libgte.h: SVECTOR
+// *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void ApplyMatrixSV(void *, SVECTOR *, void *);
 
 static inline BoxingParticle *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 size) {

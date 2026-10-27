@@ -45,4 +45,88 @@ extern s32 CD_getsector2_8010FB50(s32 addr, s32 size);
 extern s32 CdRead_80110D90(s32 sectors, s32 buf, s32 mode);
 extern s32 CdReadCallback_80110F58(s32 cb);
 
+// src/minigames/banana/psyq/CdFlush_8010DED8.c
+extern void CdFlush_8010DED8(void);
+
+// src/minigames/banana/psyq/CdStatus_8010DE30.c
+extern u8 CdStatus_8010DE30(void);
+
+// src/minigames/banana/psyq/CdReadMode_80110F6C.c
+extern s32 CdReadMode_80110F6C(s32 mode);
+
+// src/minigames/banana/psyq/CdReset_8010DE6C.c
+extern s32 CdReset_8010DE6C(s32 mode);
+
+// src/minigames/banana/psyq/CdReadSync_80110E90.c
+extern s32 CdReadSync_80110E90(s32 mode, s32 result);
+
+// src/minigames/banana/psyq/CdSetDebug_8010DEF8.c
+extern s32 CdSetDebug_8010DEF8(s32 level);
+
+// src/minigames/banana/psyq/CD_initintr_8010F6BC.c
+extern void CD_initintr_8010F6BC(void);
+
+// src/minigames/banana/psyq/CdInit_8010DD20.c
+extern s32 CdInit_8010DD20(void);
+
+// src/minigames/banana/psyq/LibCd_cd_read_retry_80110B0C.c
+extern s32 LibCd_cd_read_retry_80110B0C(s32 retry);
+
+// src/minigames/banana/psyq/CD_initvol_8010F5CC.c
+extern s32 CD_initvol_8010F5CC(void);
+
+// src/minigames/banana/psyq/CdControlF_8010E118.c
+extern s32 CdControlF_8010E118(u8 com, u8 *param);
+
+// src/minigames/banana/psyq/LibCd_getintr_8010E5C0.c
+extern s32 LibCd_getintr_8010E5C0(void);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+extern s32 D_80117668_cdComNeedsSetloc[];
+#ifndef DECLARES_D_801176F0_cdSyncCallback
+extern CdlCB D_801176F0_cdSyncCallback;
+#endif
+#ifndef DECLARES_D_801176F4_cdReadyCallback
+extern s32 D_801176F4_cdReadyCallback;
+#endif
+extern s32 D_801176FC_cdDebugLevel;
+#ifndef DECLARES_D_80117700_cdStatus
+extern u8 D_80117700_cdStatus;
+#endif
+extern s32 D_80117704_cdStatus1;
+extern u8 D_80117711_cdLastCom;
+extern char *D_80117718_cdComNames[];
+#ifndef DECLARES_D_801179B8_cdReg0
+extern volatile u8 *D_801179B8_cdReg0;
+#endif
+#ifndef DECLARES_D_801179BC_cdReg1
+extern volatile u8 *D_801179BC_cdReg1;
+#endif
+#ifndef DECLARES_D_801179C0_cdReg2
+extern volatile u8 *D_801179C0_cdReg2;
+#endif
+#ifndef DECLARES_D_801179C4_cdReg3
+extern volatile u8 *D_801179C4_cdReg3;
+#endif
+extern volatile u32 *D_801179C8_comDelay;
+#ifndef DECLARES_D_801179D0_cdIntrStatus
+extern u8 D_801179D0_cdIntrStatus[];
+#endif
+extern volatile s32 *D_801179EC_cdDelay;
+extern volatile s32 *D_801179F0_dmaDpcrCd;
+extern volatile s32 *D_801179F4_cdDmaMadr;
+extern volatile s32 *D_801179F8_cdDmaBcr;
+extern volatile s32 *D_801179FC_cdDmaChcr;
+#ifndef DECLARES_D_80117A2C_cdReadState
+extern volatile CdReadState D_80117A2C_cdReadState;
+#endif
+extern u8 D_8011A6A8_cdSyncResult[];
+extern u8 D_8011A6B0_cdReadyResult[];
+
+// Psy-Q internals the library's functions call (no Sony header declares them; the types are the callers').
+extern s32 CD_cw(u8, u8 *, u8 *, s32);
+#ifndef DECLARES_CD_sync
+extern s32 CD_sync(s32, u8 *);
+#endif
+
 #endif // MINI3_LIBCD_H

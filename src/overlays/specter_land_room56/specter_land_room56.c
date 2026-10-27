@@ -12,8 +12,11 @@
 // SpecterLand_Room56Boss_UpdateDrones_8013FAA4, SpecterLand_Room56Boss_Update_80140A60,
 // SpecterLand_Room56Boss_UpdateFloorSections_801425EC: GCC 2.8.1 -O2 -G0 -mhard-float with gas;
 // SpecterLand_Room56Boss_UpdatePart_8013DD44: GCC 2.8.1 -O2 -G0 with maspsx.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
+#define DECLARES_memset
+#define DECLARES_SetDrawMove
+#define DECLARES_D_800F4810_poseMat1
 #include "ctx.h"
 #include "game.h"
 #include "roomgrid.h"
@@ -34,10 +37,21 @@
 #include "sound.h"
 #include "roomobj.h"
 #include "pad.h"
+#include "libgte.h"
+#include "libc.h"
+#include "room.h"
 
 // Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
 // void *): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
+
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *, s32, s32);
+
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
+// y)): the shipped code in this file needs it.
+extern void SetDrawMove(u8 *, RECT *, s32, s32);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -135,89 +149,9 @@ typedef struct Spad {
     u16 focusZ;                         // focus z: Spike
 } Spad;
 
-extern void *D_80144410_partModels[];
-extern u16 *D_80144438_partAnims[];
-extern MATRIX D_800E7980_viewMatrix;
-extern u8 D_800E7DC0_projVerts[];
-extern Room56BossShard D_80144C18_shards[80];
-extern u16 D_800AE9D0_rand1;
-extern u8 *D_800EC414_gamePrim;
-extern s16 D_800EC388_playerCookies;
-extern u8 D_800F5281_slingAmmoFlash;
-extern s16 D_800E6A7E_zako0Status;
-extern u8 D_800AF920_bossOff;
-extern Room56BossPart D_80144460_bossParts[];
-extern Room56BossTipBox D_80144888_armTipBoxes[];
-extern Room56BossCtl D_80144BE8_bossCtl;
-extern s32 D_801444E4_bodyAnimTable;
-extern u16 D_80144BFA_frameCount;
-extern UnkMtx D_800F48B0_poseMat6;
+// Declared as `UnkMtx D_800F4810_poseMat1` (roommodel.h declares `MATRIX D_800F4810_poseMat1`): the shipped code in
+// this file needs it.
 extern UnkMtx D_800F4810_poseMat1;
-extern u8 D_80143D00_partScale[];
-extern Room56BossPart D_801444F8_bossParts1[];
-extern Room56BossSpark D_80144FD8_chargeSparks[];
-extern Room56BossZap D_801451D8_zaps[16];
-extern u8 D_801452D8_nextZap;
-extern u8 D_800B1C70_boltStripTex[];
-extern Room56BossBeam D_801452E0_beams[];
-extern u8 D_80143F6C_beamRings[][0x54];
-extern u8 D_80143F00_effectScripts[];
-extern u8 D_8014435C_beamTextures[][8];
-extern Room56BossMortar D_80145390_mortars[];
-extern u8 D_80144260_mortarMarkRing[];
-extern u8 D_8014420C_knockbackRing[];
-extern u8 D_800B4E48_playerBodyPoint[];
-extern u8 D_80144068_impactRing[];
-extern Room56BossDrone D_80144AA8_drones[];
-extern u8 D_80144BF7_bossPhase;
-extern s32 D_800EC2C4_playerPosX;
-extern u16 D_800AE9D2_rand2;
-extern u8 D_80144014_blastRing[];
-extern T4 T_80143C50;
-extern u8 D_80144384_droneScale[];
-extern s16 D_80144C0C_paletteFlash;
-extern Bytes8 D_80143C7C_burstPoint;
-extern u8 D_80144BF4_bossState;
-extern u8 D_80143F18_facingRing[];
-extern s16 D_80144BF8_stateTimer;
-extern u8 D_80144BEE_animBusy;
-extern s16 D_801444A4_bodyRadius;
-extern u8 D_80144378_armChunks[];
-extern u8 D_80144164_slamRing[];
-extern u8 D_8014436C_slamChunks[];
-
-extern RingEffect D_801440BC_partLandRing[];
-extern Room56BossPart D_80144A10_coreBox;
-extern Room56BossPart D_80144978_phase2Body;
-extern u8 D_80144394_phase2BodyScale[];
-extern Room56BossFloorSection D_80145430_floorSections[];
-extern u8 D_801441B8_breakFloorRing[];
-extern u8 D_801443A4_floorPieceModels[];
-extern char D_801443B0_floorPieceHomes[][8];
-extern Room56BossFloorPiece D_80145458_floorPieces[];
-extern void *D_800EC418_gameOt;
-extern s16 D_800E6A7C_zako0AnimFrame[];
-extern u8 D_80144308_deathRings1[];
-extern RingEffect D_801442B4_deathRings[];
-extern s8 D_800EC392_heldGadget;
-extern u8 D_800E69D6_camSlingshotAim;
-
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
-extern void ScaleMatrix(MATRIX *, void *);
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern s32 VectorNormalSS(SVECTOR *a, SVECTOR *b);
-extern void *memset(void *, s32, s32);
-extern void SetDrawMove(u8 *, RECT *, s32, s32);
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern s32 Collision_GetType_80072214(s32);
-extern void Camera_EndSlingshotAim_8004B530(void);
-extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
-extern s32 SquareRoot0(s32);
 
 void SpecterLand_Room56Boss_ClearChargeSparks_8013E070(void);
 void SpecterLand_Room56Boss_ClearZaps_8013E4A8(void);
@@ -233,6 +167,57 @@ void SpecterLand_Room56Boss_DropFloorPiece_80142924(s32 index);
 void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void);
 
 // ---- Models and hit spheres -----------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern void *D_80144410_partModels[];
+extern u16 *D_80144438_partAnims[];
+extern Room56BossShard D_80144C18_shards[80];
+extern Room56BossPart D_80144460_bossParts[];
+extern Room56BossTipBox D_80144888_armTipBoxes[];
+extern Room56BossCtl D_80144BE8_bossCtl;
+extern s32 D_801444E4_bodyAnimTable;
+extern u16 D_80144BFA_frameCount;
+extern UnkMtx D_800F48B0_poseMat6;
+extern u8 D_80143D00_partScale[];
+extern Room56BossPart D_801444F8_bossParts1[];
+extern Room56BossSpark D_80144FD8_chargeSparks[];
+extern Room56BossZap D_801451D8_zaps[16];
+extern u8 D_801452D8_nextZap;
+extern Room56BossBeam D_801452E0_beams[];
+extern u8 D_80143F6C_beamRings[][0x54];
+extern u8 D_80143F00_effectScripts[];
+extern u8 D_8014435C_beamTextures[][8];
+extern Room56BossMortar D_80145390_mortars[];
+extern u8 D_80144260_mortarMarkRing[];
+extern u8 D_8014420C_knockbackRing[];
+extern u8 D_80144068_impactRing[];
+extern Room56BossDrone D_80144AA8_drones[];
+extern u8 D_80144BF7_bossPhase;
+extern u8 D_80144014_blastRing[];
+extern T4 T_80143C50;
+extern u8 D_80144384_droneScale[];
+extern s16 D_80144C0C_paletteFlash;
+extern Bytes8 D_80143C7C_burstPoint;
+extern u8 D_80144BF4_bossState;
+extern u8 D_80143F18_facingRing[];
+extern s16 D_80144BF8_stateTimer;
+extern u8 D_80144BEE_animBusy;
+extern s16 D_801444A4_bodyRadius;
+extern u8 D_80144378_armChunks[];
+extern u8 D_80144164_slamRing[];
+extern u8 D_8014436C_slamChunks[];
+extern RingEffect D_801440BC_partLandRing[];
+extern Room56BossPart D_80144A10_coreBox;
+extern Room56BossPart D_80144978_phase2Body;
+extern u8 D_80144394_phase2BodyScale[];
+extern Room56BossFloorSection D_80145430_floorSections[];
+extern u8 D_801441B8_breakFloorRing[];
+extern u8 D_801443A4_floorPieceModels[];
+extern char D_801443B0_floorPieceHomes[][8];
+extern Room56BossFloorPiece D_80145458_floorPieces[];
+extern s16 D_800E6A7C_zako0AnimFrame[];
+extern RingEffect D_801442B4_deathRings[];
+extern u8 D_80144308_deathRings1[]; // not used by the code: declared for the name of this address (docs/naming.md)
 
 void SpecterLand_Room56Boss_BindPartModel_8013D000(s32 idx, AnimTarget *mdl, u32 **outAnim) {
     AnimEntry *tbl;

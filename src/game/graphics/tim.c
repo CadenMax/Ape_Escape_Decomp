@@ -4,12 +4,24 @@
 // text on both sides (2 words after Player_SwimSound, 2 before Effects_Init at 0x80069560), and its rodata
 // (D_800A5CB0_strTimCount ..) and bss (D_800B99B0_vramMoveList) start on 16-byte boundaries
 // (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_LoadImage2
+#define DECLARES_SetDrawMove
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"                     // RECT (MoveImage, SetDrawMove)
 #include "roommodel.h"
 #include "debug.h"
 #include "mem.h"
+#include "libc.h"
+
+// Declared as returning void and taking rect as u32 * and p as void * (Sony's declaration in libgpu.h: int
+// LoadImage2(RECT *rect, u32 *p)): the shipped code in this file needs it.
+extern void LoadImage2(u32 *, void *);
+
+// Declared as taking p as void * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
+// y)): the shipped code in this file needs it.
+extern void SetDrawMove(void *, RECT *, s32, s32);
 
 // An entry of the room's VRAM move list (D_800B99B0_vramMoveList).
 typedef struct VramMoveEntry {
@@ -32,24 +44,19 @@ typedef struct {
     VramMoveEntry *ptr;
 } VramMoveList;
 
-extern char D_800A5CB0_strTimCount[];
-extern char D_800A5CC0_strTimPmode[];
-extern VramMoveList D_800B99B0_vramMoveList;
-
 u8 *Tim_UnpackRle4A_80068F6C(u8 *src, u32 size);
 u8 *Tim_UnpackRle4B_8006901C(u8 *src, u32 size);
-extern void LoadImage2(u32 *, void *);
-extern void DrawSync(s32);
-extern void printf(char *, u32);
-extern void exit(s32);
-extern void MoveImage(RECT *, u16, u16);
-extern void SetDrawMove(void *, RECT *, s32, s32);
 
 // A packet cursor: one packet after another, of several kinds.
 typedef union {
     u8 *b;
     OtTag *tag;
 } PacketCursor;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern char D_800A5CB0_strTimCount[];
+extern char D_800A5CC0_strTimPmode[];
+extern VramMoveList D_800B99B0_vramMoveList;
 
 // Uploads a list of TIM images (id 0x10; ids 0x10010 / 0x20010 have 4-bit RLE pixel data unpacked by
 // Tim_UnpackRle4A / Tim_UnpackRle4B) to VRAM with LoadImage2 according to their pixel mode; an unknown mode

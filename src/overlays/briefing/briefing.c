@@ -7,6 +7,14 @@
 // source file. It builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole
 // file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; Briefing_Screen_801375B4: GCC 2.8.1 -O2 -G0
 // -mhard-float with maspsx.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_ClearImage
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_SetDrawMove
+#define DECLARES_SetDrawStp
+#define DECLARES_VectorNormalSS
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "game.h"
 #include "tag24.h"
@@ -24,6 +32,39 @@
 #include "card.h"
 #include "mem.h"
 #include "hud.h"
+#include "libgte.h"
+#include "libetc.h"
+#include "debug.h"
+#include "player.h"
+#include "collision.h"
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as taking p as void * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
+// y)): the shipped code in this file needs it.
+extern void SetDrawMove(void *, RECT *, s32, s32);
+
+// Declared as taking p as void * (Sony's declaration in libgpu.h: void SetDrawStp(DR_STP *p, int pbw)): the shipped
+// code in this file needs it.
+extern void SetDrawStp(void *, s32);
+
+// Declared as returning void and taking v0 as s16 * and v1 as void * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(s16 *, void *);
+
+// Declared as `s32 D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts;
 
 #define TILE_HEAD(p) \
     (p)->b0 = 0; \
@@ -234,16 +275,13 @@ typedef struct {
     u32 rgb;
 } MESH_POINT;
 
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180_aspectMatrix;
-extern u8 *D_800EC414_gamePrim;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_8013AF4C_boxWipe;
 extern Bytes8 D_8013AE30_clearRect;
 extern s32 D_8013AEE0_state;
 extern s32 D_8013BA20_scriptCtlExtraModel;
 extern s8 D_8013B48C_stageNameIndex[];
 extern u8 D_8013AF50_stageNames[];
-extern u8 D_800F4518_stageName[];
 extern ScriptCtl D_8013B9D8_scriptCtl;
 extern u8 D_8013B2B0_introScriptDefault[];
 extern u8 D_8013B2EC_introScriptKind2[];
@@ -261,8 +299,6 @@ extern u8 D_8013B090_script[];
 extern u8 D_8013B1D0_scriptRace[];
 extern u8 D_8013B130_scriptNotCleared[];
 extern Unk8013AEE4 D_8013AEE4_screenLoadList;
-extern u16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
 extern s16 D_8013B4BC_loading;
 extern s16 D_8013B4BE_waitTimer;
 extern Event D_8013AF24_textEvents[];
@@ -270,7 +306,6 @@ extern u32 *D_8013BA08_scriptCtlCounterLimits;
 extern s16 D_8013B4C8_blinkTimer;
 extern s16 D_8013B4C6_blinkRow;
 extern u16 D_8013B4C0_blinkX[];
-extern GameHi D_800F4410_gameHi;
 extern u8 D_8013B4CC_messages[];
 extern TriEntry D_8013B608_linesRaceRule[];
 extern TriEntry D_8013B5D2_linesCatchSpecter[];
@@ -282,40 +317,8 @@ extern TriEntry D_8013B5C0_linesCompleted[];
 extern s16 D_8013B82A_model1Flags;
 extern u8 D_8013B61C_glyphWidths[];
 extern s32 D_8013B71C_countUp;
-extern s32 D_800EA120_vertWork;
-extern s32 D_800E9D40_boneMat1;
-extern s32 D_800E7DC0_projVerts;
 extern s32 D_8013B720_jitterTimer;
 extern MeshPoint *D_8013BA38_swirlMesh;
-
-extern long VectorNormal(VECTOR *, VECTOR *);
-extern long SquareRoot0(long);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void ScaleMatrixL(MATRIX *, VECTOR *);
-extern void ClearImage(void *, s32, s32, s32);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void ResetGraph(s32);
-extern void SetGeomScreen(s32);
-extern void Mem_Init_8008C0FC(void);
-extern void DebugText_Reset_8008C470(void);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern s32 Save_SetEraBriefed_800965BC(s32 index);
-extern void SetDrawMove(void *, RECT *, s32, s32);
-extern s32 Save_StageStatus_80096660(s32);
-extern void Player_SetEyeTexture_80067C68(s32);
-extern void Room_SetAreaBoxes_800433A0(s32 *data);
-extern s32 Save_StageCoins_80098090(s32);
-extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
-extern void SetDrawStp(void *, s32);
-extern s32 rsin(s32);
-extern void VectorNormalSS(s16 *, void *);
-extern int rcos(int);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
 
 static inline void addpDrawBackgroundImage(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

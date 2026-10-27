@@ -257,5 +257,125 @@ extern void Banana_CaptionDestroy_80106610(BananaCaption *obj, s32 flags);
 
 // src/minigames/banana/game/game.c
 extern void Banana_GameUpdate_8010527C(BananaGame *o, BananaPad *pad, s32 disp);
+extern BananaGame *Banana_GameCreate_80105014(BananaGame *obj);
+extern void Banana_GameDestroy_801050A4(BananaGame *obj, s32 flags);
+extern void Banana_GameInit_80105184(BananaGame *obj);
+
+// src/minigames/banana/game/Banana_DancerArmMove_80104F30.c
+extern void Banana_DancerArmMove_80104F30(BananaDancer *o, s32 i);
+
+// src/minigames/banana/game/Banana_DancerSetMove_80104234.c
+extern void Banana_DancerSetMove_80104234(BananaDancer *d, u8 move);
+
+// src/minigames/banana/system/Gcc_main_80107628.c
+extern void Gcc_main_80107628(void);
+
+// src/minigames/banana/game/Banana_CaptionLayout_80106920.c
+extern void Banana_CaptionLayout_80106920(BananaCaption *self);
+
+// src/minigames/banana/game/Banana_DancerArmRotate_80104DD4.c
+extern void Banana_DancerArmRotate_80104DD4(BananaDancer *o, s32 i);
+
+// src/minigames/banana/game/Banana_DancerClearArmStates_8010269C.c
+extern void Banana_DancerClearArmStates_8010269C(BananaDancer *p);
+
+// src/minigames/banana/game/Banana_DancerSetArms_80104390.c
+extern void Banana_DancerSetArms_80104390(BananaDancer *obj,u8 dst0,u8 mode0,u8 dur0,u8 dst1,u8 mode1,u8 dur1);
+
+// src/minigames/banana/game/Banana_DebugTextInit_801070E4.c
+extern void Banana_DebugTextInit_801070E4(BananaDebugText *o, s32 tx, s32 ty, s32 cx, s32 cy);
+
+// src/minigames/banana/game/Banana_DancerReset_801026C0.c
+extern void Banana_DancerReset_801026C0(BananaDancer *obj);
+
+// src/minigames/banana/game/Banana_DispSetEnvs_801011B0.c
+extern void Banana_DispSetEnvs_801011B0(BananaDisp *obj,s16 x,s16 y,s16 x2,s16 y2,s16 w,s16 h);
+
+// src/minigames/banana/game/Banana_PadUpdate_801018A8.c
+extern void Banana_PadUpdate_801018A8(BananaPad *ps);
+
+// src/minigames/banana/game/Banana_BgDestroy_80101E48.c
+extern void Banana_BgDestroy_80101E48(BananaBg *obj, s32 flags);
+
+// src/minigames/banana/game/Banana_DancerBounce_80103E5C.c
+extern void Banana_DancerBounce_80103E5C(BananaDancer *o);
+
+// src/minigames/banana/game/Banana_DancerDestroy_80102300.c
+extern void Banana_DancerDestroy_80102300(BananaDancer *obj, s32 flags);
+
+// src/minigames/banana/game/Banana_DancerLiftFoot_8010415C.c
+extern s32 Banana_DancerLiftFoot_8010415C(BananaDancer *o, s32 i, u8 *out);
+
+// src/minigames/banana/game/Banana_DebugTextDestroy_801070B0.c
+extern void Banana_DebugTextDestroy_801070B0(BananaDebugText *obj, s32 flags);
+
+// src/minigames/banana/game/Banana_CaptionHighlight_80106A50.c
+extern void Banana_CaptionHighlight_80106A50(BananaCaption *self, u16 color);
+
+// src/minigames/banana/game/Banana_DispFlip_80101368.c
+extern void Banana_DispFlip_80101368(BananaDisp *disp);
+
+// src/minigames/banana/game/Banana_PadDestroy_801014C0.c
+extern void Banana_PadDestroy_801014C0(BananaPad *obj, s32 flags);
+
+// src/minigames/banana/game/Banana_DancerArmUpdate_801046C4.c
+extern void Banana_DancerArmUpdate_801046C4(BananaDancer *o, s32 i);
+
+// src/minigames/banana/game/Banana_DispDestroy_80101060.c
+extern void Banana_DispDestroy_80101060(BananaDisp *obj, s32 flags);
+
+// src/minigames/banana/game/Banana_DancerJump_80103F58.c
+extern u8 Banana_DancerJump_80103F58(BananaDancer *o, u8 flag, u8 *pkt);
+
+// src/minigames/banana/game/Banana_ReadFile_80101D78.c
+extern void Banana_ReadFile_80101D78(char *name, void *dst, u32 size);
+
+// src/minigames/banana/game/Banana_DancerArmStart_80104410.c
+extern void Banana_DancerArmStart_80104410(BananaDancer *o, s32 i, u8 dst, u8 mode, u8 dur);
+
+// src/minigames/banana/game/Banana_DispCreate_80100FA4.c
+extern BananaDisp *Banana_DispCreate_80100FA4(BananaDisp *obj);
+
+// src/minigames/banana/game/Banana_PadSetMainModeWait_80101768.c
+extern s32 Banana_PadSetMainModeWait_80101768(BananaPad *obj, s32 a, s32 b, s32 c);
+
+// src/minigames/banana/game/Banana_CaptionBuildGlyphs_80106DF0.c
+extern void Banana_CaptionBuildGlyphs_80106DF0(BananaCaption *o);
+
+// src/minigames/banana/game/Banana_PadCreate_80101450.c
+extern BananaPad *Banana_PadCreate_80101450(BananaPad *obj);
+
+// src/minigames/banana/game/Banana_DancerAnimate_801042A8.c
+extern void Banana_DancerAnimate_801042A8(BananaDancer *obj);
+
+// src/minigames/banana/game/Banana_PadCheckPort_801015A4.c
+extern void Banana_PadCheckPort_801015A4(BananaPad *o, s32 i);
+
+// src/minigames/banana/game/Banana_DancerControl_80102C50.c
+extern void Banana_DancerControl_80102C50(BananaDancer *o, BananaPad *pad);
+
+// src/minigames/banana/game/Banana_DancerArmInput_80103064.c
+extern void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s32 x, s32 y, s32 unused, s32 ang);
+
+// src/minigames/banana/game/Banana_DancerInit_80102334.c
+extern void Banana_DancerInit_80102334(BananaDancer *o, s32 x, s32 y);
+
+// src/minigames/banana/game/Banana_BgInit_80101E7C.c
+extern void Banana_BgInit_80101E7C(BananaBg *o);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+extern u8 D_80100010_padVtable[];
+#ifndef DECLARES_D_80100068_bgVtable
+extern u32 D_80100068_bgVtable;
+#endif
+extern BananaVtableSlot D_801000B8_dancerVtable[];
+extern u8 D_801001A8_debugTextVtable[];
+extern s8 D_80115E0C_bobTable[];
+extern u8 D_80118CC8_bobFrame;
+
+// The C++ runtime's operator delete: the Destroy functions free their objects with it.
+#ifndef DECLARES___builtin_delete
+extern void __builtin_delete(void *);
+#endif
 
 #endif // BANANA_H

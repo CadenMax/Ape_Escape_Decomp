@@ -13,6 +13,10 @@
 #include "player.h"
 #include "hud.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_800F5B6C_cutsceneRoomData49;
+extern s32 D_800F5B70_cutsceneRoomData50;
+
 // The parameter of a queued data read (command 0x20).
 typedef struct {
     CdlLOC pos;                         // the CdlSetloc parameter
@@ -30,14 +34,6 @@ typedef struct {
 
 // The draw-mode primitive is libgpu.h's DR_TPAGE.
 
-extern CutsceneReq D_800F5B60_cutsceneReq;
-extern s32 D_800F5B6C_cutsceneRoomData49;
-extern s32 D_800F5B70_cutsceneRoomData50;
-extern s32 D_800F4E90_hudPanelFlags;
-extern CdManager D_800E3950_cd;
-
-void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c);
-extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 extern void func_801372A8(s32 arg0);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }

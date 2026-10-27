@@ -1,4 +1,9 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_VectorNormal
+#define DECLARES_D_80173DA0_crossVec
+#define DECLARES_D_80173DB0_crossNormal
 #include "ctx.h"
+#include "ski.h"
 
 // A VECTOR (D_80173DA0_crossVec and D_80173DB0_crossNormal are VECTORs, as Ski_UpdateCamera_80117B94 declares them) with int
 // members: the bytes need int, not VECTOR's long, in the products
@@ -6,11 +11,16 @@ typedef struct {
     s32 vx, vy, vz, pad;
 } Vec;
 
-extern s8 D_8015F240_heightMap[256][256];
-extern u8 D_801458C0_terrainShades[256][256];
-extern s16 D_80140530_terrainBlockAvg[32][32];
+// Declared as `Vec D_80173DA0_crossVec` (ski.h declares `VECTOR D_80173DA0_crossVec`): the shipped code in this file
+// needs it.
 extern Vec D_80173DA0_crossVec;
+
+// Declared as `Vec D_80173DB0_crossNormal` (ski.h declares `VECTOR D_80173DB0_crossNormal`): the shipped code in this
+// file needs it.
 extern Vec D_80173DB0_crossNormal;
+
+// Declared as returning void and taking v0 as Vec * and v1 as Vec * (Sony's declaration in libgte.h: s32
+// VectorNormal(VECTOR *v0, VECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormal(Vec *, Vec *);
 
 // The course's terrain data: byte offsets of its height section and shade section.

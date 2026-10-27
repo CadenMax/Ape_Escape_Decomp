@@ -1,5 +1,7 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_GetTerrainHeight_80117324
+#define DECLARES_D_80140472_courseNodeCount
+#define DECLARES_D_801404DE_hasReplay
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
@@ -7,28 +9,16 @@
 // Declared as taking px and pz as s32 (the definition takes them as s16): the shipped code in this file needs it.
 s32 Ski_GetTerrainHeight_80117324(s32 px, s32 pz);
 
-extern SkiCourseNode *D_801404A8_courseNodes __attribute__((section(".data")));
+// Declared as `s16 D_80140472_courseNodeCount __attribute__((section(".data")))` (ski.h declares `u16
+// D_80140472_courseNodeCount`): the shipped code in this file needs it.
 extern s16 D_80140472_courseNodeCount __attribute__((section(".data")));
+
+// Declared as `s16 D_801404DE_hasReplay __attribute__((section(".data")))` (ski.h declares `s16 D_801404DE_hasReplay`):
+// the shipped code in this file needs it.
 extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
-extern u16 D_801403F8_raceFlags;
-extern s16 D_801403B6_sameCharMode;
-extern s16 D_80140380_player1Char;
-extern s16 D_801403A0_player2Char;
-extern s16 D_80140378_racerCount;
-extern s16 D_801403E4_replayFrame;
-extern s16 D_801403D6_replayLength;
-extern SkiRacer D_80141E30_racers[];
-extern void *D_80173D88_racerPoses[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_8016F7C8_racerPoseBufs[][0x58];
-extern s16 D_80179D58_gridOrder[];
-extern s16 D_80173DD0_gridX[];
-extern s16 D_80173DF0_gridZ[];
-extern s16 D_80173DE0_gridY[];
-extern s16 D_80173DC0_gridAngle[];
-extern void Ski_AssignLoopSounds_80112214(void);
-extern void Ski_InitModels_8010F10C(void);
-extern void Ski_ResetRacer_80111B78(SkiRacer *, s16);
-extern void Ski_InitCpuThinkOrder_8010E91C(void);
 
 void Ski_InitRacers_80111CC4(void) {
     s16 last;

@@ -1,7 +1,21 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_AddPrim
+#define DECLARES_SetDrawMode
+#define DECLARES_D_80135EA0_textures
 #include "ctx.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
 
+// Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void AddPrim(void *ot, void *p)):
+// the shipped code in this file needs it.
+extern void AddPrim();
+
+// Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int
+// dfe, int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
+extern void SetDrawMode();
+
+// Declared as `u16 D_80135EA0_textures[]` (boxing.h declares `Tex D_80135EA0_textures[]`): the shipped code in this
+// file needs it.
 // D_80135EA0_textures is a Tex array (boxing.h); this drawer reads an entry as eight halfwords (t[0] tpage, t[1] clut,
 // t[2] / t[3] image size, t[4] uv0): Tex member reads schedule differently in the bytes
 extern u16 D_80135EA0_textures[];

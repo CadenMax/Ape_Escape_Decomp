@@ -1,10 +1,14 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_CharacterSelect_80107170
 #define DECLARES_Ski_CourseSelect_8010560C
+#define DECLARES_D_80140380_player1Char
+#define DECLARES_D_801403A0_player2Char
+#define DECLARES_D_8014043A_course
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
 #include "padbuttons.h"
+#include "libetc.h"
 
 // Declared as returning s32 and taking chr and players as s32 (the definition returns s16 and takes s16 and u16): the
 // shipped code in this file needs it.
@@ -14,28 +18,16 @@ s32 Ski_CharacterSelect_80107170(s32 chr, s32 players);
 // this file needs it.
 s32 Ski_CourseSelect_8010560C(s32 flags);
 
+// Declared as `u16 D_80140380_player1Char` (ski.h declares `s16 D_80140380_player1Char`): the shipped code in this file
+// needs it.
 extern u16 D_80140380_player1Char;
+
+// Declared as `u16 D_801403A0_player2Char` (ski.h declares `s16 D_801403A0_player2Char`): the shipped code in this file
+// needs it.
 extern u16 D_801403A0_player2Char;
-extern s16 D_801403B6_sameCharMode;
+
+// Declared as `u16 D_8014043A_course` (ski.h declares `s16 D_8014043A_course`): the shipped code in this file needs it.
 extern u16 D_8014043A_course;
-extern s16 D_80140364_activePad;
-extern s16 D_801404DE_hasReplay;
-extern s16 D_801403F8_raceFlags;
-extern u16 D_8014040C_options;
-extern s32 D_80140394_padHeld;
-extern s16 D_801404D0_courseRanks[3];
-
-extern SkiRacer D_80141E30_racers[];
-extern s16 D_80179D38_rankOrder[];
-extern s16 D_80179D58_gridOrder[];
-
-extern void Ski_RollRivalTimes_80122FD0(void);
-extern s16 Ski_RaceLoop_80121BD8(u16 mode);
-extern void VSync(s32);
-extern void SetDispMask(s32);
-extern void Ski_FadeOutBGM_8011F490(s16 frames);
-extern s16 Ski_HubMenu_801085E4(u16, s16);
-extern void Ski_RefPagesScreen_80109DA0(void);
 
 // Mode 0: attract/title loop until the main menu returns Start (2) / Match Race (3) / Quit (-1). Modes 1 and 2: hub state machine; state = Ski_HubMenu result + 1 (1 character select, 2 course select, 3 time trial 0xC0, 4 race 0x40 then replay 0x10 if placed top 3, 5 replay, 6 SKREF pages, 7 split-screen race 0x440).
 s16 Ski_RunMode_80121244(s16 mode) {

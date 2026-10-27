@@ -2,8 +2,6 @@
 #include "libgpu.h"
 #include "boxing.h"
 
-extern s16 D_8012E354_sinTable[];
-
 void Boxing_SetGaugeNeedle_8010E9E8(POLY_FT4 *poly, s16 value) {
     s16 idx;
     s32 tmp0;

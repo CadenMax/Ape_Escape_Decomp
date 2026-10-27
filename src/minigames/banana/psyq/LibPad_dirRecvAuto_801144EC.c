@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
 
-extern void (*D_80118C04_padFuncClrInfo)(PadPort *);
-
 // Psy-Q LIBPAD padseqd.obj internal, a variant of main's LIBPAD_PADSEQD_144 (0.78 op match, not the same code): direct-mode sequence step.
 void LibPad_dirRecvAuto_801144EC(PadPort *p) {
     s32 old;

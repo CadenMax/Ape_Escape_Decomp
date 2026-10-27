@@ -7,10 +7,6 @@
 // takes u8, u8, u8, s16, s16 and s16): the shipped code in this file needs it.
 s32 Snd_PlaySEEx_80128E5C(s32 rawId, s32 prog, s32 key, s32 volL, s32 volR, s32 pitch);
 
-extern u16 D_8012EB54_seTable[];
-extern s16 D_80135DC6_seBank;
-extern s32 D_80135D04_options;
-
 s16 Boxing_PlaySEPan_801120A0(s16 idx, s16 volL, s16 volR, s16 pitch) {
     u16 v;
     s16 sv;

@@ -2,14 +2,18 @@
 // address order. One of the developers' original files, recovered from the link layout: nop padding closes
 // the text on both sides (2 words after Unused_GetGame8104, 3 before Hud_Draw at 0x8005E120); no data of its
 // own (build/tu-map/main.tsv). The file name is ours, from Hud_DebugBar; no string names it.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"
 #include "hud.h"
 
-// A TILE primitive (Hud_DebugBar fills it at the game's primitive pointer): libgpu.h's TILE.
-
+// Declared as `TILE *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
+// needs it.
 extern TILE *D_800EC414_gamePrim;
+
+// A TILE primitive (Hud_DebugBar fills it at the game's primitive pointer): libgpu.h's TILE.
 
 // EmptyStub_8005E030 - verified byte-identical
 // Empty. Player_Draw calls it with (1, 0xFFFFFF), Zako_Update and Unused_CallEmptyStub_8005C9AC also call it.

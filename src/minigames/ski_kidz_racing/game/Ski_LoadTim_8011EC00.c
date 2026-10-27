@@ -2,6 +2,14 @@
 #include "libgpu.h"
 #include "ski.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_801403DE_timClutX;
+extern s16 D_801403E0_timClutY;
+extern s16 D_801403DC_timClutW;
+extern s16 D_801403D2_timClutH;
+extern s16 D_801403EA_timImageX;
+extern s16 D_801403EC_timImageY;
+
 // A TIM CLUT or image block header: the block's byte length, then its VRAM rectangle.
 typedef struct {
     u32 bnum;
@@ -10,20 +18,6 @@ typedef struct {
     u16 w;
     u16 h;
 } TimBlockHdr;
-
-extern s16 D_801403DE_timClutX;
-extern s16 D_801403E0_timClutY;
-extern s16 D_801403DC_timClutW;
-extern s16 D_801403D2_timClutH;
-extern s16 D_801403D4_timClut;
-extern s16 D_801403EA_timImageX;
-extern s16 D_801403EC_timImageY;
-extern s16 D_801403E8_timImageW;
-extern s16 D_801403DA_timImageH;
-extern s16 D_801403E6_timTpage;
-extern void LoadImage(RECT *, u32 *);
-extern s16 GetClut(s32, s32);
-extern s16 GetTPage(s32, s32, s32, s32);
 
 s32 Ski_LoadTim_8011EC00(u32 *p, s16 ix, s16 iy, s16 cx, s16 cy) {
     RECT r;

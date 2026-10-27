@@ -5,10 +5,31 @@
 // after Sony's SetPriority, 2 before SetRCnt at 0x80014260, no boundary in between). It builds in two
 // parts: from Pad_Update on, the functions need -mhard-float (the loop-invariant hoisting pin) and the
 // ones before it the default register count (tools/compiler_assignments.json).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_ApplyMatrixSV
+#define DECLARES_D_800A8B30_demoInput
+#define DECLARES_D_800EC3F0_cameraRot
 #include "ctx.h"
 #include "pad.h"
 #include "player.h"
 #include "game.h"
+#include "libgte.h"
+#include "libc.h"
+
+// Declared as returning void and taking m as void *, v0 as void * and v1 as void * (Sony's declaration in libgte.h:
+// SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void ApplyMatrixSV(void *, void *, void *);
+
+// Declared as `u8 D_800EC3F0_cameraRot[]` (camera.h declares `MATRIX D_800EC3F0_cameraRot`): the shipped code in this
+// file needs it.
+extern u8 D_800EC3F0_cameraRot[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern PadRecv D_800E53B2_padBufPort2;
+extern s32 D_800E5554_padFlags;
+extern u8 D_800E5528_padMotor0;
+extern u8 D_800E5529_padMotor1;
+extern u8 D_800E5564_padLeftDir[]; // not used by the code: declared for the name of this address (docs/naming.md)
 
 // A demo input record (D_800A8B30_demoInput).
 typedef struct {
@@ -16,18 +37,11 @@ typedef struct {
     u32 buttons;                        // raw active-low button bytes; 0 ends the demo
 } DemoInputRec;
 
-extern s32 D_800A8B38_demoPlaying;
-extern PadRecv D_800E5390_padBufs[2];
+// Declared as `DemoInputRec *D_800A8B30_demoInput` (pad.h declares `void *D_800A8B30_demoInput`): the shipped code in
+// this file needs it.
 extern DemoInputRec *D_800A8B30_demoInput;
-extern s32 D_800A8B34_demoInputIdx;
 
 s32 Pad_WaitStable_80012FA4(void);
-extern s32 PadSetAct(s32, u8 *, s32);
-extern s32 PadInfoMode(s32, s32, s32);
-extern s32 PadSetMainMode(s32, s32, s32);
-extern s32 PadInfoAct(s32, s32, s32);
-extern s32 PadSetActAlign(s32, u8 *);
-extern s32 PadGetState(s32);
 
 // ---- Setup and reading ---------------------------------------------------
 
@@ -250,24 +264,10 @@ end:
 // ---- Per-frame read and vibration ----------------------------------------
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-extern PadRecv D_800E5390_padBufs[2];
-extern PadRecv D_800E53B2_padBufPort2;
-extern s32 D_800E5554_padFlags;
-extern s32 D_800A8B38_demoPlaying;
-extern u8 D_800EC3F0_cameraRot[];
-extern u8 D_800E5564_padLeftDir[];
-extern u8 D_800E5528_padMotor0;
-extern u8 D_800E5529_padMotor1;
-
 s32 Pad_StickToDpad_800140D8(s32 buttons);
 int Math_Quadrant_80014160(int x, int y);
 void Pad_StopVibrate_8001422C(s32 motor);
-extern s32 PadGetState(s32);
-extern s32 PadInfoMode(s32, s32, s32);
 extern s32 Demo_NextInput_80013120(void);
-extern s32 VectorNormalSS(SVECTOR *, void *);
-extern void ApplyMatrixSV(void *, void *, void *);
-extern int abs(int);
 
 void Pad_Update_80013254(s32 mode) {
     SVECTOR sv;

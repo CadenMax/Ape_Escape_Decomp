@@ -1,27 +1,9 @@
 #include "ctx.h"
 #include "minigame_pad.h"
 #include "pad.h"
-
-extern volatile u16 D_80135E30_vsyncFlags;
-extern s16 D_80135D98_bufIdx;
-extern u32 *D_80135D50_hudOt;
-extern u32 *D_80135D90_curOt;
-extern u32 *D_80135D94_curOt2;
-extern s16 D_80135E2C_padState[2];
-extern u32 D_80135D34_pad1Held;
-extern u32 D_80135D38_pad2Held;
-extern u32 D_80135DA4_pad1Pressed;
-extern u32 D_80135DA8_pad2Pressed;
-extern u32 D_80135D20_padHeld;
-extern u32 D_80135D8C_padPressed;
-extern u32 D_801473D0_hudOts[][0x10];
-extern u32 D_801477A0_ots[][2][0x400];
-extern PadRecv D_8016A3A0_padBufs[];
-extern MinigamePadAct D_8016A468_padAct[];
-extern void VSync(s32);
-extern void Boxing_PollPads_80113448(void);
-extern void ClearOTag(u32 *, s32);
-extern void Boxing_ResetPrimBuffer_80104CD8(void);
+#include "libetc.h"
+#include "libgpu.h"
+#include "boxing.h"
 
 void Boxing_BeginFrame_801135E8(s16 useAnalog) {
     u32 b;

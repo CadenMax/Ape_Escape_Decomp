@@ -11,9 +11,16 @@
 // CardMenu_CardThread_801382B4, CardMenu_DrawFileScreen_801388A4, CardMenu_DrawSlotCursor_80139588,
 // CardMenu_DrawBackground_80139A80: GCC 2.8.1 -O2 -G0 -mhard-float with gas; CardMenu_Main_80136AB8: GCC 2.8.1 -O2
 // -G0 -mhard-float with maspsx.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
 #define DECLARES_Sound_GetBGMSeq_800864E0
+#define DECLARES_PadInitDirect
+#define DECLARES_ClearImage
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_D_800EC414_gamePrim
+#define DECLARES_D_800E7DC0_projVerts
+#define DECLARES_VSyncCallback
 #include "ctx.h"
 #include "game.h"
 #include "tag24.h"
@@ -27,6 +34,12 @@
 #include "mem.h"
 #include "roommodel.h"
 #include "matrix.h"
+#include "libgte.h"
+#include "libapi.h"
+#include "libetc.h"
+#include "libc.h"
+#include "cardmenu.h"
+#include "room.h"
 
 // Declared as taking p as void * and verts as MATRIX * (the definition takes union ModelPrims and void *): the
 // shipped code in this file needs it.
@@ -34,6 +47,34 @@ void Model_EmitPrims_800180D8(void *ot, void *p, MATRIX *verts);
 
 // Declared as returning s32 (the definition returns short): the shipped code in this file needs it.
 s32 Sound_GetBGMSeq_800864E0(void);
+
+// Declared as taking argument 1 as void * and argument 2 as void * (Sony's declaration in libpad.h: void
+// PadInitDirect(u8 *, u8 *)): the shipped code in this file needs it.
+extern void PadInitDirect(void *, void *);
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as `POLY_FT4 *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this
+// file needs it.
+extern POLY_FT4 *D_800EC414_gamePrim;
+
+// Declared as `MATRIX D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in
+// this file needs it.
+extern MATRIX D_800E7DC0_projVerts;
+
+// Declared as `void *VSyncCallback(void *)` (libetc.h declares `int VSyncCallback(void (*f)(void))`): the shipped code
+// in this file needs it.
+extern void *VSyncCallback(void *);
 
 #define P ((POLY_FT4 *)D_800EC410_game.prim)
 
@@ -159,13 +200,12 @@ typedef struct { u8 pad[0xE]; u16 count; } Header;
 
 typedef struct { Header *header; CVECTOR *colors; void *data; } DrawModelModel;
 
+extern void McxStartCom_80141BC0(void);
+extern void McxStopCom_80141C30(void);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_8013B04C_glyphWidths[];
-extern POLY_FT4 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800AF180_aspectMatrix;
 extern Bytes8 D_8013A9EC_clearRect;
-extern PadRecv D_800E5390_padBufs[2];
-extern s32 D_800E55A0_padActionStickMode;
 extern s16 D_8013AF92_caller;
 extern void *D_8013B230_savedVSyncCallback;
 extern u8 D_8013AFA4_loadListBgm[];
@@ -173,27 +213,18 @@ extern u8 D_8013AFAC_loadList[];
 extern Mdl *D_8013B234_models;
 extern s32 D_8013AF98_spinAngle;
 extern s32 D_8013AF9C_spinSpeed;
-extern s16 D_8013AF8E_fadeState;
-extern s16 D_8013AF90_fadeLevel;
-extern s16 D_8013AF7E_state;
 extern s16 D_8013AF7A_actionCursor;
 extern s16 D_8013AF94_pocketEnabled;
 extern s32 D_8013AFA0_carouselAngle;
-extern s32 D_800E5548_padRepeat;
-extern s16 D_8013AF78_fileListMode;
 extern s16 D_8013AF7C_choosingSlot;
 extern s16 D_8013AF88; // set 0 by CardMenu_RunFileScreen_8013758C; nothing reads it
 extern s16 D_8013AF8A; // set 0 by CardMenu_RunFileScreen_8013758C; nothing reads it
-extern s16 D_8013AF82_yesNoCursor;
 extern s16 D_8013AF84_formatDelay;
 extern s16 D_8013B010_actionEnabled[];
 extern DrawSlotInfoEntry D_8013B238_slotInfo[];
-extern CardFile D_800E1940_cardFile;
 extern u8 D_8013B040_digitGlyphs[];
 extern s16 D_8013AF80; // 5 in the overlay's data, never written; passed as CardMenu_SetState_8013784C(0x10, ...)'s fileListMode, which state 0x10 does not use
-extern s16 D_800E3944_cardOp;
 extern s16 D_8013AF8C_unformatted;
-extern s16 D_800E3946_cardSlot;
 extern Save D_800E1AC0_cardSaves[];
 extern TexEnt D_8013AFD4_fileScreenTex[];
 extern s16 D_8013AF86_infoPage;
@@ -201,69 +232,15 @@ extern s8 D_8013AF50_stageNameIndex[];
 extern u8 D_8013AE10_stageNames[];
 extern DrawSlotInfoSave D_800E1AD8_cardSlotNames[];
 extern Texture D_8013B14C_iconTextures[];
-extern MATRIX D_800E7DC0_projVerts;
 extern TRect4 D_8013ADC8_slotPictureRects;
 extern u8 D_8013B01C_stagePicture[];
 extern char D_8013ADE8_strTimPmode[];
 extern VECTOR D_8013ADF8_modelScale;
 
-extern void VectorNormal(VECTOR *, VECTOR *);
-extern s32 SquareRoot0(s32);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern void CompMatrix(MATRIX *a, MATRIX *b, MATRIX *c);
-extern void PadStopCom(void);
-extern void McxStartCom_80141BC0(void);
-extern void McxStopCom_80141C30(void);
-extern void PadInitDirect(void *, void *);
-extern void PadStartCom(void);
-extern void ChangeClearPAD(s32);
-extern s32 Pad_Setup_80012CA0(s32 mode);
-extern void VSync(s32);
-extern s32 CardMenu_ThreadReset_80141B20(void);
-extern void *VSyncCallback(void *);
-extern void ResetGraph(s32);
-extern void ClearImage(void *, s32, s32, s32);
-extern void DrawSync(s32);
-extern s32 CardMenu_RunPocketStation_8013C810(void);
-extern void Mem_Init_8008C0FC(void);
-extern void SetGeomScreen(s32);
-extern void Room_ApplyFog_80032418(void);
-extern s32 CardMenu_DrawStateMessages_8014019C(void);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern s32 CardMenu_ThreadRun_80141B30(void);
-extern s32 CardMenu_ThreadStop_80141AE4(void);
-extern s32 Save_StageStatus_80096660(s32);
-extern s32 Save_TotalMonkeysCaught_80096390(u8 *counts);
-extern s32 CardMenu_DrawMenuTitle_8013FB60(s32 menu);
-extern s32 CardMenu_NameEntryInit_8013B570(void);
-extern s32 CardMenu_DrawChecking_8013FF2C(s32 fileScreen);
-extern s32 Save_Load_80095F60(void);
-extern s32 CardMenu_DrawNameEntry_8013BC84(void);
-extern s32 CardMenu_NameEntryInput_8013B6E4(void);
-extern s32 CardMenu_ConfirmName_8013B49C(void);
-extern s32 CardMenu_OnRenameWrite_8013B420(void);
-extern s32 CardMenu_DrawActionList_8013FC5C(s32 sel, s16 *avail);
-extern s32 CardMenu_DrawEmptySlot_80140124(s32 slot);
-extern s32 CardMenu_DrawButtonHelp_801400A4(s32 choosingSlot);
-extern void RotMatrixZ(s32, MATRIX *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void RotMatrixX(s32, MATRIX *);
-extern s32 Math_StepToward_800463C4(s32, s32, s32);
-extern s32 rsin(s32);
-extern s32 rcos(s32);
-extern s32 CardMenu_DrawYesNo_8014001C(s32 sel);
-extern void LoadImage2(RECT *rect, u32 *data);
-extern void printf(char *fmt, u32 arg);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void RotMatrix(void *a, MATRIX *m);
-
 static inline void addpDrawText(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 
-s32 CardMenu_TextWidth_80136120(u8 *str);
 void CardMenu_VSyncCallback_80136D58(void);
 s32 CardMenu_Init_80136D90(void);
 s32 CardMenu_RunMenu_80136ED8(void);
@@ -289,19 +266,13 @@ s32 CardMenu_OnFormat_80138814(void);
 s32 CardMenu_DrawFileScreen_801388A4(void);
 s32 CardMenu_DrawSlotInfo_80138DD8(s32 single, s32 idx);
 s32 CardMenu_DrawSavedSlot_801391C8(void);
-s32 CardMenu_DrawIcon_80139484(s32 texture,s32 x,s32 y);
 s32 CardMenu_DrawSlotCursor_80139588(s32 x, s32 y);
 s32 CardMenu_SlotLastStage_801399FC(s32 slot);
-s32 CardMenu_DrawMainWindow_80139A54(s32 unused);
-s32 CardMenu_DrawBackground_80139A80(void);
 s32 CardMenu_DrawMenuSprite_80139D08(void);
-s32 CardMenu_YesNoInput_80139F20(void);
 s32 CardMenu_FileScreenInput_80139FE0(void);
-s32 CardMenu_ConfirmPressed_8013A418(void);
 s32 CardMenu_CancelPressed_8013A454(void);
 // Called through a cast where the bytes need it: calls that pass 2 arguments.
 s32 CardMenu_LoadSlotPicture_8013A490(s32 slotNo);
-s32 CardMenu_UpdateFade_8013A64C(void);
 s32 CardMenu_DrawFade_8013A724(void);
 void CardMenu_DrawModel_8013A81C(SVECTOR *pos, void *rot, DrawModelModel *model, s32 light);
 

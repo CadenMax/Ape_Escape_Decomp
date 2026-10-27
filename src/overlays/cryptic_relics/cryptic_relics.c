@@ -8,6 +8,7 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_EventCam_Start_8004D3BC
 #define DECLARES_Sound_PlaySE_800878D0
+#define DECLARES_VectorNormalSS
 #include "ctx.h"
 #include "zako.h"
 #include "player.h"
@@ -18,6 +19,7 @@
 #include "camera.h"
 #include "sound.h"
 #include "pad.h"
+#include "libgte.h"
 
 // Declared as taking 2 arguments (the definition takes 1): the shipped code in this file needs it.
 void EventCam_Start_8004D3BC(s32, Mechanism *);
@@ -25,18 +27,12 @@ void EventCam_Start_8004D3BC(s32, Mechanism *);
 // Declared as taking 2 arguments (the definition takes 1): the shipped code in this file needs it.
 s32 Sound_PlaySE_800878D0(s32, Mechanism *);
 
-extern s32 D_800EC2C8_playerPosY;
-extern u8 D_8013E980_breakableChunks[];
-
+// Declared as returning void and taking v0 as s16 * and v1 as s16 * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(s16 *a, s16 *b);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
-extern void Effect_SpawnAtPlayer_8006AB70(void);
-extern void Effect_Explosion_8006B450(s16 x, s16 y, s16 z);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_8013E980_breakableChunks[];
 
 s32 Mechanism_PathChainStart_8013DC70(s32 entryIdx, s16 state);
 s32 CrypticRelics_PathLerp_8013E54C(RoomObj *obj);

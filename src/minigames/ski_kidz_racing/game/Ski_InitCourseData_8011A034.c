@@ -1,5 +1,16 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80155940_terrainFogColors
+#define DECLARES_D_801404A8_courseNodes
 #include "ctx.h"
 #include "ski.h"
+
+// Declared as `u8 D_80155940_terrainFogColors[128][256]` (ski.h declares `u32 D_80155940_terrainFogColors[][64]`): the
+// shipped code in this file needs it.
+extern u8 D_80155940_terrainFogColors[128][256];
+
+// Declared as `SkiCourseNode *D_801404A8_courseNodes` (ski.h declares `SkiCourseNode *D_801404A8_courseNodes
+// __attribute__((section(".data")))`): the shipped code in this file needs it.
+extern SkiCourseNode *D_801404A8_courseNodes;
 
 typedef struct Col {
     u8 pad0[0xC];
@@ -46,29 +57,11 @@ typedef struct Hdr {
     u16 nodeCount;                      // number of course nodes
 } Hdr;
 
-extern u8 D_80155940_terrainFogColors[128][256];
-extern u8 D_80177E00_cellShadeColors[64][4];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Col D_801386DC[]; // per course, 0x12 bytes each; only r/g/b (+0xC) are read, to build D_80140488
 extern u32 D_80140488; // 0x40000000 | the course's B << 16 | G << 8 | R (D_801386DC); nothing reads it
-extern u8 *D_80140440_courseData;
-extern s32 *D_8014047C_cellIndex;
 extern CellGrid *D_80140494_cellGrid;
-extern s16 *D_80140480_cellShapes;
-extern SkiCourseNode *D_801404A8_courseNodes;
-extern s16 D_80140478_startLineX;
-extern s16 D_8014047A_startLineZ;
-extern s16 D_80140484_startLineDX;
-extern s16 D_80140486_startLineDZ;
-extern u16 D_801404A4_courseNodeTotal;
-extern SkiCamPoint *D_801404A0_camPoints;
-extern u16 D_80140472_courseNodeCount;
-extern u16 D_80140470_gateCount;
 extern u16 D_8014049C; // the course header's +0xE (Hdr.unkE); nothing reads it
-extern SkiGate *D_80140474_gates;
-extern s16 D_80173DD0_gridX[];
-extern s16 D_80173DF0_gridZ[];
-extern s16 D_80173DE0_gridY[];
-extern s16 D_80173DC0_gridAngle[];
 
 void Ski_InitCourseData_8011A034(s16 idx) {
     s16 i;

@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "banana.h"
 
-extern void Banana_PadCheckPort_801015A4(BananaPad *, s32);
-
 void Banana_PadUpdate_801018A8(BananaPad *ps) {
     s32 i, j;
     s32 *t;

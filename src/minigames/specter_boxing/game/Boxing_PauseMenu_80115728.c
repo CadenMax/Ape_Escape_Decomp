@@ -8,18 +8,11 @@
 // Declared as taking flags as s32 (the definition takes u16): the shipped code in this file needs it.
 void Boxing_DrawMenu_801154EC(s32 *m, s32 flags, RECT *r);
 
-extern s16 D_80135E4A_notPaused;
-extern s32 D_80135D8C_padPressed;
-extern s16 D_80135E34_menuCursor;
-extern s16 D_80135E36_menuTimer;
-extern u16 D_80135D08_gameFlags;
-extern u32 *D_80135D50_hudOt;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u16 D_8012ED38_pauseMenu[];
 extern u16 D_8012ED44_pauseMenuTraining[];
 extern u16 D_8012ED50_pauseMenuVs[];
 extern u8 D_8012F198_pauseText[];
-extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
 
 s32 Boxing_PauseMenu_80115728(void) {
     RECT r;

@@ -7,6 +7,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "cd.h"
+#include "libetc.h"
 
 // An entry of the game mode table D_800AFB10_modeTable, indexed by Game.gameMode.
 typedef struct GameModeEntry {
@@ -14,16 +15,8 @@ typedef struct GameModeEntry {
     s32 fileId;                         // KKIIDDZZ overlay read to 0x80136000; < 0 none
 } GameModeEntry;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern GameModeEntry D_800AFB10_modeTable[];
-
-extern void Gcc_main_800143D0(void);
-extern void SetVideoMode(s32);
-extern void Game_InitSystem_8005CD70(void);
-extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
-extern void Cd_Sync_8001256C(s32);
-extern s32 Load_StartTable_80011104(s32 kind, s32 n);
-extern void Cd_Manage_800125B8(void);
-extern void VSync(s32);
 
 // The game's top-level loop, jumped to from the crt0 entry. The current game
 // mode is D_800EC410_game+0x8128 (starts at 0). For each mode, D_800AFB10_modeTable

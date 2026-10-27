@@ -3,17 +3,11 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+#include "libgte.h"
+#include "libc.h"
 
 // Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
 s32 Boxing_Atan2_80110B90(s16 x, s16 y);
-
-extern int abs(int);
-
-extern Boxer D_80146380_boxers[];
-extern s16 D_8012E354_sinTable[];
-
-extern s32 Boxing_Hypot_80111B30(s32, s32);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 
 void Boxing_CpuControl_80112378(Boxer *o) {
     SVECTOR v;

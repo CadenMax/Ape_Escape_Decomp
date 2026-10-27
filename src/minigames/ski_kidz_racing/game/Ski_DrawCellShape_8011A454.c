@@ -1,5 +1,17 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80140400_viewHeight
+#define DECLARES_D_80140410_viewWidth
 #include "ctx.h"
 #include "ski.h"
+#include "libgte.h"
+
+// Declared as `u16 D_80140400_viewHeight` (ski.h declares `s16 D_80140400_viewHeight`): the shipped code in this file
+// needs it.
+extern u16 D_80140400_viewHeight;
+
+// Declared as `u16 D_80140410_viewWidth` (ski.h declares `s16 D_80140410_viewWidth`): the shipped code in this file
+// needs it.
+extern u16 D_80140410_viewWidth;
 
 typedef union {
     struct {
@@ -109,27 +121,6 @@ typedef union {
     LineF2 *lf2;
 } PrimCursor;
 
-extern s16 D_8014039E_geomScreen;
-extern u32 *D_801403A4_curOt;
-extern s16 D_801403D0_bufIdx;
-extern u16 D_801403F8_raceFlags;
-extern u16 D_80140400_viewHeight;
-extern u16 D_80140410_viewWidth;
-extern s16 D_80140460_modelPrimWords;
-extern u8 *D_80140464_modelPrimCursor;
-extern s32 *D_8014047C_cellIndex;
-extern s16 *D_80140480_cellShapes;
-extern u32 *D_80140498_cellOtBase;
-extern SVECTOR D_8014028C_sphereLightDir;
-extern TexQ D_801000F0_cellShapeTex[][2];
-extern s16 D_8013906C_sinTable[];
-extern MATRIX D_80142C08_viewMatrix;
-extern u8 D_80177E00_cellShadeColors[64][4];
-
-extern void AddPrim(u32 *, void *);
-extern SVECTOR *ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern s32 AverageZ3(s32, s32, s32);
-
 // The screen-space vertex cache on the scratchpad.
 #define SP ((SPEnt *)0x1F800000)
 
@@ -140,6 +131,11 @@ extern s32 AverageZ3(s32, s32, s32);
 // "=r" gets a different register and "=r" + "0" keeps a dead store in the delay slot.
 // mtc2 x3 with no nops between (gte_ldsxy3_n in gte_extra.h has them).
 // SXY0-2 to a stride-8 SPEnt run, SZ1-3 to a word array.
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u32 *D_80140498_cellOtBase;
+extern SVECTOR D_8014028C_sphereLightDir;
+extern TexQ D_801000F0_cellShapeTex[][2];
 
 void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
     VECTOR pad; // never used: holds the unused 16 bytes at sp+0x10 in the target frame

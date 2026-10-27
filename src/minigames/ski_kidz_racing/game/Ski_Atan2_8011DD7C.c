@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "ski.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u16 D_80138828_atanTable[];
 
 s16 Ski_Atan2_8011DD7C(s32 x, s32 y) {

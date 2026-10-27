@@ -1,9 +1,10 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "libgte.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern SVECTOR D_8012CE4C_targetBodyPointOffsets[];
 extern SVECTOR D_8012CE34_bodyPointOffsets[];
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 
 void Boxing_UpdateBodyPoints_8010B960(Boxer *p) {
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match

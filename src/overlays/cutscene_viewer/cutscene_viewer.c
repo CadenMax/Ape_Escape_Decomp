@@ -9,6 +9,10 @@
 // -G0 -mhard-float with maspsx.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Cutscene_Request_8009B890
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_ClearImage
+#define DECLARES_SetDrawTPage
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -17,9 +21,27 @@
 #include "ottag.h"
 #include "sound.h"
 #include "cd.h"
+#include "libetc.h"
+#include "room.h"
 
 // Declared as taking scene as s32 (the definition takes u8): the shipped code in this file needs it.
 void Cutscene_Request_8009B890(s32 scene);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
+
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawTPage(DR_TPAGE *p, int dfe, int dtd, int
+// tpage)): the shipped code in this file needs it.
+extern void SetDrawTPage(u8 *, s32, s32, s32);
 
 typedef struct {
     s32 room;                           // room id for Room_Enter_80031B80
@@ -27,6 +49,12 @@ typedef struct {
     s32 loadList;                       // file list for Load_StartList_80011194
 } Entry;
 
+s32 CutsceneViewer_Menu_8014607C(void);
+s32 CutsceneViewer_MenuUpdate_80146230(void);
+s32 CutsceneViewer_Play_80146500(void);
+void CutsceneViewer_DrawText_8014666C(u8 *str, s32 x, s32 y, s32 clutY);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_80146770_state;
 extern Bytes8 D_80146760_clearRect;
 extern s32 D_80146774_cursor;
@@ -34,23 +62,6 @@ extern u8 D_80146908_title[];
 extern u8 D_80146910_rowNames[][16];
 extern Entry D_80146878_entries[];
 extern u8 D_801469D0_glyphWidths[];
-
-extern void ResetGraph(s32);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern void ClearImage(void *, s32, s32, s32);
-extern s32 Gfx_ResetScreen_8005BF10(void);
-extern s32 Room_Enter_80031B80(s32 room, s32 entrance);
-extern void Cutscene_UpdateInGame_8009B8DC(void);
-extern void SetDrawTPage(u8 *, s32, s32, s32);
-
-s32 CutsceneViewer_Menu_8014607C(void);
-s32 CutsceneViewer_MenuUpdate_80146230(void);
-s32 CutsceneViewer_Play_80146500(void);
-void CutsceneViewer_DrawText_8014666C(u8 *str, s32 x, s32 y, s32 clutY);
 
 // In-stage cutscene viewer menu: 12 entries of {room, scene, load list} (CutsceneViewer_Play_80146500). No game mode is known to load this overlay.
 s32 CutsceneViewer_Main_80146000(void) {

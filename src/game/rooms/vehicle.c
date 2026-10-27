@@ -3,6 +3,10 @@
 // address order. One of the developers' original files, recovered from the link layout: nop padding
 // closes the text on both sides (2 words after Propeller_Update, 3 before Cutscene_IsActive at 0x8009B880);
 // its rodata (jtbl_800A6920, Vehicle_Init's 16-aligned jump table) is its own (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_rsin
+#define DECLARES_rcos
+#define DECLARES_D_800B4E90_tankIdleCb
 #include "ctx.h"
 #include "game.h"
 #include "player.h"
@@ -11,6 +15,28 @@
 #include "gadget.h"
 #include "mem.h"
 #include "roommodel.h"
+
+// Declared as returning s16 (Sony's declaration in libgte.h: int rsin(int a)): the shipped code in this file needs it.
+extern s16 rsin(s32);
+
+// Declared as returning s16 (Sony's declaration in libgte.h: int rcos(int a)): the shipped code in this file needs it.
+extern s16 rcos(s32);
+
+// Declared as `void *D_800B4E90_tankIdleCb` (vehicle.h declares `void (*D_800B4E90_tankIdleCb)(s32)`): the shipped code
+// in this file needs it.
+extern void *D_800B4E90_tankIdleCb;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_80141128_specterFactoryTankIdle[];
+extern u8 D_8014085C_specterFactoryTankRidden[];
+extern u8 D_801431B0_tvTowerTankIdle[];
+extern u8 D_801428E4_tvTowerTankRidden[];
+extern u8 D_80143F38_tvTowerBoatIdle[];
+extern u8 D_801433F0_tvTowerBoatRidden[];
+extern u8 D_801423AC_jungleRiverBoatIdle[];
+extern u8 D_8014186C_jungleRiverBoatRidden[];
+extern u8 D_8014163C_icicleCaveBoatIdle[];
+extern u8 D_80140AFC_icicleCaveBoatRidden[];
 
 // The vehicle's data block (Vehicle_Init's `data`): word offsets from its start.
 typedef struct VehicleFileHdr {
@@ -23,26 +49,6 @@ typedef struct VehicleFileHdr {
     u16 subModelOfs;                    // word offset of the kind-1 second model
     u16 unkE;
 } VehicleFileHdr;
-
-extern Gadgets D_800F51E0_gadgets;
-extern void *D_800B4E80_boatRiddenCb;
-extern void *D_800B4E88_tankRiddenCb;
-extern void *D_800B4E8C_boatIdleCb;
-extern void *D_800B4E90_tankIdleCb;
-extern u8 D_800E9D20_boneMats[];
-extern u8 D_80141128_specterFactoryTankIdle[];
-extern u8 D_8014085C_specterFactoryTankRidden[];
-extern u8 D_801431B0_tvTowerTankIdle[];
-extern u8 D_801428E4_tvTowerTankRidden[];
-extern u8 D_80143F38_tvTowerBoatIdle[];
-extern u8 D_801433F0_tvTowerBoatRidden[];
-extern u8 D_801423AC_jungleRiverBoatIdle[];
-extern u8 D_8014186C_jungleRiverBoatRidden[];
-extern u8 D_8014163C_icicleCaveBoatIdle[];
-extern u8 D_80140AFC_icicleCaveBoatRidden[];
-
-extern s16 rsin(s32);
-extern s16 rcos(s32);
 
 void Vehicle_RequestBoard_8009B490(s32 unused) {
     D_800EC2A0_player.flags = D_800EC2A0_player.flags | 0x10;

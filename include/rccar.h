@@ -57,4 +57,15 @@ typedef struct RCCar {
     u16 areaTimer;          // 0x7A frames in an area of kind 1; the car blows up at 0x1F
 } RCCar;
 
+// src/game/gadgets/rc_car.c
+extern void RCCar_Spawn_80099440(s32 x, s32 y, s32 z);
+extern void RCCar_Remove_8009954C(void);
+extern void RCCar_Update_80099588(void);
+extern void RCCar_Draw_80099BC0(void);
+extern void RCCar_DrawRemote_80099D24(void);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+extern RCCar D_800F5AE0_rcCar;
+extern s32 D_800F5B50_rcCarActive;
+
 #endif

@@ -1,5 +1,15 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80135D28_primCursor
 #include "ctx.h"
 #include "boxing.h"
+#include "libgte.h"
+
+// Declared as `u8 *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// this file needs it.
+extern u8 *D_80135D28_primCursor;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u32 D_8012CC50_confettiColors[];
 
 //  SZ3 read, biased by -0x800 and quartered, stored as a short -- local, in
 // the style of inline_n.h's gte_stszotz
@@ -20,17 +30,6 @@ typedef struct {
     u32 xy1;
     u32 xy2;
 } PolyF3;
-
-extern BoxingConfetti D_80146100_confetti[];
-extern BoxingConfettiShape D_80147470_confettiShapes[];
-extern u32 D_8012CC50_confettiColors[];
-extern u8 *D_80135D28_primCursor;
-
-extern void SetGeomScreen(s32);
-extern void SetGeomOffset(s32, s32);
-extern void SetRotMatrix(void *);
-extern void SetTransMatrix(void *);
-extern void AddPrim(void *, void *);
 
 void Boxing_DrawConfetti_80104434(void *mat, u32 *ot) {
     BoxingConfettiShape t;

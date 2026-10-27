@@ -160,4 +160,7 @@ typedef struct Room53BossDebris {
     u8 life;                // 0xB 0x28-0x47 at spawn, 0 = free
 } Room53BossDebris;
 
+// src/overlays/specter_land_room53/specter_land_room53_boss.c
+extern void SpecterLand_Room53Boss_Activate_8013FC74(void);
+
 #endif

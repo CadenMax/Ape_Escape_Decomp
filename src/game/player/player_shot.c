@@ -5,6 +5,8 @@
 // the link layout: nop padding closes the text on both sides (1 word after Projectiles_Move, 1 before
 // Sound_Init at 0x80086110), and its data is its own: rodata jtbl_800A62C0, data D_800B2A20 (the next
 // file's starts on a padded 16-byte boundary at D_800B2A70) and bss D_800BF3C0 (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "game.h"
 #include "player.h"
@@ -16,6 +18,11 @@
 #include "effect.h"
 #include "matrix.h"
 #include "roommodel.h"
+#include "libgte.h"
+
+// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts[];
 
 // The lock-on ring's textured quad.
 typedef struct {
@@ -67,27 +74,15 @@ typedef struct PlayerShot {
     u8 pad1A[2];
 } PlayerShot;
 
-extern PlayerShot D_800BF3C0_playerShots[];
-extern GameHi D_800F4410_gameHi;
-extern s32 D_800B2A20_guidedShotAngles[];
-extern SlingLockOn D_800F5150_slingLockOns[];
-extern u8 D_800B2A2C_playerShotModels[];
-extern GadgetModel D_800F4CF0_itemModels[];
-extern s32 D_800E7DC0_projVerts[];
-extern u16 D_800AE9D0_rand1;
-extern MATRIX D_800E7980_viewMatrix;
-
-extern void VectorNormalSS(void *, SVECTOR *);
-extern void RotMatrixY(s32, MATRIX *);
-extern void RotMatrixZ(s32, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, void *, SVECTOR *);
 extern void func_8014263C(s16 *, SVECTOR *);
 extern void func_8014022C(s16 *, SVECTOR *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
 
 // ---- Player shots ------------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern PlayerShot D_800BF3C0_playerShots[];
+extern s32 D_800B2A20_guidedShotAngles[];
+extern u8 D_800B2A2C_playerShotModels[];
 
 void PlayerShots_Clear_80085300(void) {
     PlayerShot *e;

@@ -15,6 +15,8 @@
 #define DECLARES_Sound_FindLoopHandle_80088358
 #define DECLARES_Zako_AddHitSphere_8005815C
 #define DECLARES_Zako_WalkToXZ_80055AC0
+#define DECLARES_RotMatrixYXZ
+#define DECLARES_ApplyMatrix
 #include "ctx.h"
 #include "zako.h"
 #include "player.h"
@@ -30,6 +32,10 @@
 #include "card.h"
 #include "sound.h"
 #include "cd.h"
+#include "libgte.h"
+#include "libc.h"
+#include "matrix.h"
+#include "hud.h"
 
 // Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
 s32 Game_PlayerInControl_8005DCA8(Game *);
@@ -51,6 +57,14 @@ s32 Zako_AddHitSphere_8005815C(s32 z, s32 radius, s16 px, s16 py, s32 pz, s32 at
 // Declared as returning void and taking targetX, targetZ and step as s16 (the definition returns s32 and takes them
 // as s32): the shipped code in this file needs it.
 void Zako_WalkToXZ_80055AC0(Zako *z, s16 targetX, s16 targetZ, s16 step);
+
+// Declared as returning void and taking r as void * and m as void * (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixYXZ(void *, void *);
+
+// Declared as returning void and unprototyped (no argument conversions) (Sony's declaration in libgte.h: VECTOR
+// *ApplyMatrix(MATRIX *m, SVECTOR *v0, VECTOR *v1)): the shipped code in this file needs it.
+extern void ApplyMatrix();
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -99,12 +113,19 @@ u8 pad218[0x228 - 0x218]; // 0x218
 Mechanism *mechanisms;               // Game.mechanisms (0x8228)
 } LinkRunInitGlob;
 
-extern u8 D_800E78A2_zakoGenTrigger;
-extern s32 D_800EC2C8_playerPosY;
-extern u16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
+void ZakoAI_Type60_UpdateDebris_8013F618(void);
+s32 SpecterLand_RideGetNode_8013FA8C(void **outNode, void **outUnk32);
+s32 SpecterLand_RideStep_80140430(RoomObj *o);
+s32 SpecterLand_RideFall_801408CC(RoomObj *self);
+// Called through a cast where the bytes need it: calls that pass 1 argument.
+s32 SpecterLand_RideFallStep_80140988(void);
+// Called through a cast where the bytes need it: calls that pass 4 arguments.
+s32 SpecterLand_RideReadMarkers_801409E8(RoomObj *obj, s32 *out);
+
+// ---- Specter Land ---------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern ZakoDebris D_80142C40_type60Debris[16];
-extern u8 D_800E7DC0_projVerts[1];
 extern RideSndLoop D_801434C0_rideLoopSE_50AD;
 extern RideSndLoop D_801434C4_rideLoopSE_50AE;
 extern RideSndLoop D_801434C8_boardSE;
@@ -117,55 +138,7 @@ extern short D_801434D2_noHop;
 extern s32 D_800E7958_rideCarPitch;
 extern s16 D_80142C3C_vibeStrength;
 extern s16 D_80142C3E_vibeLength;
-extern s32 D_800EC2D4_playerMoveY;
-extern GameHi D_800F4410_gameHi;
-extern s16 D_800EC2F8_playerFloorObj;
-extern s16 D_800EC388_playerCookies;
 extern s32 D_800E7948_rideCarOffY;
-extern s32 D_800EC2C4_playerPosX;
-extern s32 D_800EC2CC_playerPosZ;
-extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
-
-extern void VectorNormalSS(SVECTOR *v0, SVECTOR *v1);
-extern s32 Math_AngleXZ_80046360(s32, s32);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void Matrix_RotateY_80014770(s32, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
-extern s32 rsin(s32);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern s32 Math_InSquareXZ_80056E9C(s32, s32, s32);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern s32 rcos(s32);
-extern void Zako_StepOrbitAngle_80055A08(Zako *z, s16 speed);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
-extern void RotMatrixYXZ(void *, void *);
-extern void ScaleMatrix(void *, VECTOR *);
-extern int RoomObj_Kind13Index_80088A84(void);
-extern s32 Sound_PlayLoopedAddSlot_80088590(s16 quietStart, s16 sound);
-extern void MulMatrix2(MATRIX *, MATRIX *);
-extern void MulMatrix(MATRIX *, MATRIX *);
-// Called through a cast where the bytes need it: calls that read an s32 return value.
-extern s32 Sound_StopLoop_800881A8(s16 sound, s32 handle);
-extern s32 SquareRoot0(s32);
-extern s32 Sound_PlayLooped_800879B8(s32, s32);
-extern void Player_Damage_8005E720(s32);
-extern s32 Sound_SetBGMVolume_80086488(s32 mode, s32 vol);
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern void ApplyMatrix();
-
-void ZakoAI_Type60_UpdateDebris_8013F618(void);
-s32 SpecterLand_RideGetNode_8013FA8C(void **outNode, void **outUnk32);
-s32 SpecterLand_RideStep_80140430(RoomObj *o);
-s32 SpecterLand_RideFall_801408CC(RoomObj *self);
-// Called through a cast where the bytes need it: calls that pass 1 argument.
-s32 SpecterLand_RideFallStep_80140988(void);
-// Called through a cast where the bytes need it: calls that pass 4 arguments.
-s32 SpecterLand_RideReadMarkers_801409E8(RoomObj *obj, s32 *out);
-
-// ---- Specter Land ---------------------------------------------------------
 
 // Follow camera while riding (Game.playerMode == 2 in rooms 0x48-0x4C, Camera_IsSpecterLandRide_8004A960; called from Camera_UpdateFollow_800482E0): eases the look-at point toward d/4 ahead of the ride's current path node (0x12C up) and the eye toward d/3 behind it (0x226 up), d being the node's rotated direction; the roll eases with the turn, clamped +-0x2BC.
 void SpecterLand_RideCamFollow_8013D000(Cam *cam) {

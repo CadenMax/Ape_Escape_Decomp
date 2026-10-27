@@ -1,22 +1,15 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_801176F4_cdReadyCallback
 #include "ctx.h"
 #include "libcd.h"
 #include "mini3_libcd.h"
 
-extern volatile u8 *D_801179B8_cdReg0;
-extern volatile u8 *D_801179C4_cdReg3;
-extern volatile s32 *D_801179C8_comDelay;
-extern volatile s32 *D_801179EC_cdDelay;
-extern volatile s32 *D_801179F0_dmaDpcrCd;
-extern volatile s32 *D_801179F4_cdDmaMadr;
-extern volatile s32 *D_801179F8_cdDmaBcr;
-extern volatile s32 *D_801179FC_cdDmaChcr;
-extern s32 D_8011799C_testParmNum;
-extern u8 D_801179D0_cdIntrStatus[];
+// Declared as `CdlCB D_801176F4_cdReadyCallback` (mini3_libcd.h declares `s32 D_801176F4_cdReadyCallback`): the shipped
+// code in this file needs it.
 extern CdlCB D_801176F4_cdReadyCallback;
-extern CdlCB D_801176F0_cdSyncCallback;
-extern u8 D_8011A6B0_cdReadyResult[];
-extern u8 D_8011A6A8_cdSyncResult[];
-extern s32 LibCd_getintr_8010E5C0(void);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_8011799C_testParmNum;
 
 s32 CD_getsector2_8010FB50(s32 addr, s32 size) {
     volatile s32 dummy;

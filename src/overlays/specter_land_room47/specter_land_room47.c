@@ -13,6 +13,11 @@
 #define DECLARES_Save_ProgressByte_8009648C
 #define DECLARES_Zako_AddHitSphere_8005815C
 #define DECLARES_Zako_EnableCollision_80051DEC
+#define DECLARES_memset
+#define DECLARES_RotMatrixX
+#define DECLARES_CompMatrix
+#define DECLARES_ScaleMatrix
+#define DECLARES_SquareRoot0
 #include "ctx.h"
 #include "camera.h"
 #include "zako.h"
@@ -28,6 +33,8 @@
 #include "effect.h"
 #include "card.h"
 #include "gadget.h"
+#include "libgte.h"
+#include "libc.h"
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
@@ -44,6 +51,18 @@ void Zako_AddHitSphere_8005815C(Zako *z, int radius, s16 px, s16 py, s32 pz, s32
 
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Zako_EnableCollision_80051DEC(void);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, int, int);
+
+// Declared as returning void and taking m as s32 and v as s32 * (Sony's declaration in libgte.h: MATRIX
+// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
+extern void ScaleMatrix(s32, s32 *);
+
+// Declared as returning u32 and taking a as s32 (Sony's declaration in libgte.h: s32 SquareRoot0(s32 a)): the shipped
+// code in this file needs it.
+extern u32 SquareRoot0(s32);
 
 #define RAND8() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -87,13 +106,23 @@ typedef struct Sub8013E814 {
     u16 anim5Start;                     // animTable[5].start
 } Sub8013E814;
 
-extern u16 D_800AE9D0_rand1;
-extern u8 D_800B1D08_ringTemplate1[];
-extern s32 D_800EC2C8_playerPosY;
+// Declared as returning void and taking r as s32 and m as Mat32 * (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixX(s32 r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixX(s32, Mat32 *);
+
+// Declared as returning void and taking m0 as s32, m1 as Mat32 * and m2 as s32 (Sony's declaration in libgte.h: MATRIX
+// *CompMatrix(MATRIX *m0, MATRIX *m1, MATRIX *m2)): the shipped code in this file needs it.
+extern void CompMatrix(s32, Mat32 *, s32);
+
+s32 Mechanism_ChainCollisionOff_80140710(s16 entryIdx, s16 objIdx);
+s32 Mechanism_ChainCollisionOn_801407AC(s16 entryIdx, s16 objIdx);
+
+// ---- Specter Land ---------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_801409FC_effectScripts[];
 extern Type56Satellite D_80140A60_satellites[];
 extern Mat32 T_80140850;
-extern u8 D_800E7DC0_projVerts[];
 extern MATRIX D_800F48D0_poseMat7;
 extern s32 D_80140CF4_satelliteCount;
 extern s32 D_80140CF8_nextSatellite;
@@ -105,37 +134,6 @@ extern s32 D_80140D44_rearmTimer;
 extern int D_80140D48_type39Spawned;
 extern Zako *D_80140D4C_type39;
 extern s32 D_80140D50_regroupFlag;
-extern u8 D_800B1DB0_ringTemplate3[];
-extern s32 D_800EC2CC_playerPosZ;
-
-extern s32 VectorNormalSS(SVECTOR *a, SVECTOR *b);
-extern void RotMatrixY(s32, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *m, void *arg1, SVECTOR *out);
-extern void memset(void *, int, int);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern int abs(int);
-extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern void RotMatrixX(s32, Mat32 *);
-extern void CompMatrix(s32, Mat32 *, s32);
-extern void ScaleMatrix(s32, s32 *);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern s32 Math_AngleXZ_80046360(s32, s32);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void Zako_StepOrbitAngle_80055A08(Zako *z, s16 speed);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
-extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
-extern s32 Zako_FindSlotByType_800569E4(s16 type, s16 active);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
-extern s32 Vec_Length_80046638(s32, s32, s32);
-extern u32 SquareRoot0(s32);
-
-s32 Mechanism_ChainCollisionOff_80140710(s16 entryIdx, s16 objIdx);
-s32 Mechanism_ChainCollisionOn_801407AC(s16 entryIdx, s16 objIdx);
-
-// ---- Specter Land ---------------------------------------------------------
 
 // Camera motion hook (D_800AF220_camMotionHooks entries 1/4/5/6/10/12): when the focus is within 0xA00 (xz) of the zone point it forces the follow camera with eye y -0xD2 and distance 0x5E0; otherwise it eases the look-at to the focus (+0x1E y) and the eye to 0x12E0 from the zone point toward the focus (that direction turned by 0x2D), 0x348 above the look-at.
 void SpecterLand_CameraHook_8013D000(Actor *actor) {

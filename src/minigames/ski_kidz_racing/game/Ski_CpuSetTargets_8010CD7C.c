@@ -1,6 +1,12 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_801404A4_courseNodeTotal
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
+
+// Declared as `u16 D_801404A4_courseNodeTotal __attribute__((section(".data")))` (ski.h declares `u16
+// D_801404A4_courseNodeTotal`): the shipped code in this file needs it.
+extern u16 D_801404A4_courseNodeTotal __attribute__((section(".data")));
 
 typedef struct {
     s16 v[10];
@@ -10,15 +16,8 @@ typedef struct {
     s32 v[8];
 } Quad;
 
-extern SkiCourseNode *D_801404A8_courseNodes __attribute__((section(".data")));
-extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
-extern u16 D_801404A4_courseNodeTotal __attribute__((section(".data")));
-extern u16 D_801403F8_raceFlags;
-extern s16 D_80140458_cpuLookaheadBonus;
-extern s16 D_8013906C_sinTable[];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Tbl10 D_8010000C_cpuLookahead;
-
-extern s32 Ski_Dist2D_8011EDE0(s32, s32);
 
 void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     Quad q[4];

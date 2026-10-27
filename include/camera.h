@@ -241,6 +241,19 @@ extern void Camera_LookAt_80046690(SVECTOR *eye, SVECTOR *at, MATRIX *m, MATRIX 
 extern s32 Camera_Create_80047204(s32 kind, SVECTOR *pos);
 extern void Camera_EaseEye_80047484(CameraActor *cam, s32 nx, s32 ny, s32 nz);
 extern void Camera_EaseAt_80047578(CameraActor *cam, s32 nx, s32 ny, s32 nz);
+extern void Screen_Darken_800469B0(s32 shade);
+extern void Hud_DrawButtonHints_80046BE4(void);
+extern void Camera_SetCurrent_80046DCC(s32 idx);
+extern void Camera_Select_80046E08(void);
+extern void Camera_Free_800472B0(s32 idx);
+extern s32 Camera_FocusFacing_80047380(CameraActor *cam);
+extern void Camera_MoveCurrent_800476B0(s32 dx, s32 dy, s32 dz);
+extern void Camera_AddShift_80047740(s32 dx, s32 dy, s32 dz);
+extern void Camera_InitRoom_80047774(void);
+extern void Camera_Update_80047BF0(void);
+extern void Camera_ExitLook_80048450(void);
+extern void Camera_EndRadarView_80048768(void);
+extern void Camera_PlaceBehindSpike_80048D30(CameraActor *cam, SVECTOR *focus, s32 dist);
 
 // src/game/camera/camera_follow.c
 #ifndef DECLARES_Camera_InitFollow_800493F4
@@ -259,6 +272,14 @@ extern void Camera_CallVehicleHook_8004B5B0(int idx, int arg, VehicleCamFn *tbl)
 #ifndef DECLARES_Camera_FollowBoat_8004B61C
 extern void Camera_FollowBoat_8004B61C(CameraActor *cam);
 #endif
+extern void Camera_TrackFocus_80048DF0(CameraActor *cam);
+extern void Camera_KeepEyeAboveGround_80048F8C(CameraActor *cam);
+extern void Camera_ReadDpad_8004925C(CameraActor *cam);
+extern s32 Camera_IsSpecterLandRide_8004A960(void);
+extern s32 RCCar_UseAimCamera_8004A998(void);
+extern void Camera_AimAtRCCar_8004AA44(void);
+extern void Camera_FollowAimRCCar_8004AA78(CameraActor *a);
+extern void Camera_FirstPerson_8004ACA4(CameraActor *actor);
 
 // src/game/camera/camera_hook.c
 extern void Camera_CallMotionHook_8004D8A0(s32 cam, s32 index);
@@ -267,6 +288,41 @@ extern void Camera_CallMotionHook_8004D8A0(s32 cam, s32 index);
 extern void Camera_GetAimPoint_8004B914(CameraActor *cam, s32 mode, SVECTOR *out);
 #ifndef DECLARES_Camera_InitScripted_8004C304
 extern void Camera_InitScripted_8004C304(CameraActor *cam);
+#endif
+extern void Camera_SetScript_8004BAF8(s32 idx, s32 id, s8 mode, s32 fromData);
+extern void Camera_StartStageClearShot_8004BC10(void);
+extern void Camera_StartLeaveStageShot_8004BC7C(void);
+extern void Camera_StartCaptureShot_8004BCBC(void);
+extern void Camera_UpdateZone_8004BF40(void);
+extern void CameraScript_Run_8004C338(CameraActor *o);
+extern void Camera_MoveScripted_8004CA90(CameraActor *o);
+extern void Camera_StartZoomBlur_8004CEC8(u8 count);
+extern void Camera_DrawZoomBlur_8004CED4(void);
+
+// src/game/camera/event_cam.c
+extern void EventCam_Clear_8004D110(void);
+extern int EventCam_IsPlaying_8004D124(void);
+extern void EventCam_Update_8004D42C(void);
+extern void EventCam_StartSequence_8004D75C(void);
+extern void EventCam_UpdateSequence_8004D7C0(void);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+extern CameraActor *D_800B4E00_cameras;
+#ifndef DECLARES_D_800B4E04_radarTarget
+extern s32 D_800B4E04_radarTarget;
+#endif
+extern u8 D_800E69A8_camFollowCam;
+extern u8 D_800E69C2_camLookMode;
+extern u8 D_800E69C8_camRadarView;
+extern u8 D_800E69D6_camSlingshotAim;
+#ifndef DECLARES_D_800EC3F0_cameraRot
+extern MATRIX D_800EC3F0_cameraRot;
+#endif
+#ifndef DECLARES_D_800F4670_cameraEye
+extern u8 D_800F4670_cameraEye[];
+#endif
+#ifndef DECLARES_D_800F4678_cameraAt
+extern s32 D_800F4678_cameraAt;
 #endif
 
 #endif

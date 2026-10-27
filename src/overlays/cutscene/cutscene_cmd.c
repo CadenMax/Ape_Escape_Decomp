@@ -7,6 +7,14 @@
 // is one file as far as the layout shows. The file name is ours: no string in the overlay names a source file. It
 // builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole file: most of it
 // with GCC 2.8.1 -O2 -G0 -mhard-float and gas; Cutscene_CmdDrawFixedQuad_80138970: GCC 2.8.1 -O2 -G0 with maspsx.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetDrawMove
+#define DECLARES_memset
+#define DECLARES_SetDrawStp
+#define DECLARES_DpqColor
+#define DECLARES_RotMatrixZYX
+#define DECLARES_D_800AE9D0_rand1
+#define DECLARES_D_800E9D40_boneMat1
 #include "ctx.h"
 #include "cutscene.h"
 #include "roomgrid.h"
@@ -18,6 +26,27 @@
 #include "roommodel.h"
 #include "matrix.h"
 #include "effect.h"
+#include "libgte.h"
+
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
+// y)): the shipped code in this file needs it.
+extern void SetDrawMove(u8 *, RECT *, s32, s32);
+
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *, s32, s32);
+
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawStp(DR_STP *p, int pbw)): the shipped code
+// in this file needs it.
+extern void SetDrawStp(u8 *, s32);
+
+// Declared as taking v0 as s32 *, p as s32 and v1 as s32 * (Sony's declaration in libgte.h: void DpqColor(CVECTOR *v0,
+// s32 p, CVECTOR *v1)): the shipped code in this file needs it.
+extern void DpqColor(s32 *, s32, s32 *);
+
+// Declared as `u16 D_800AE9D0_rand1[]` (game.h declares `u16 D_800AE9D0_rand1`): the shipped code in this file needs
+// it.
+extern u16 D_800AE9D0_rand1[];
 
 #define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
 
@@ -123,37 +152,24 @@ typedef struct Unk20 {
     s32 unk0[8];
 } Unk20;
 
+// Declared as `Unk20 D_800E9D40_boneMat1[]` (roommodel.h declares `s32 D_800E9D40_boneMat1`): the shipped code in this
+// file needs it.
+extern Unk20 D_800E9D40_boneMat1[];
+
+// Declared as returning void and taking r as s16 * and m as Unk801396E4 * (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixZYX(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixZYX(s16 *, Unk801396E4 *);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 *D_8013C5B4_work;
 extern u8 *D_8013C5B8_workVerts;
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E7DC0_projVerts;
 extern CutDrawCmd D_8013C5C0_lastDrawCmd;
 extern CutDrawParams D_8013C5C8_drawParams;
-extern MATRIX D_800AF180_aspectMatrix;
 extern s32 D_8013C5A0_copyVramFrame;
 extern u8 *D_8013C5B0_copyVramOt;
 extern u8 D_800F5B63_cutsceneScene;
-extern u16 D_800AE9D0_rand1[];
 extern Quad8 D_8013C560_zoomCorners;
 extern s32 D_8013C5A4_zoomCapture;
-extern Unk20 D_800E9D40_boneMat1[];
-
-extern void Cutscene_GetMaxCounts_80139930(s32 *, s32 *);
-extern s32 Cutscene_GetObject_80139950(s16 idx);
-extern u8 Cutscene_GetObjectFlags_80139E64(s32 idx);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void SetBackColor(s32 r, s32 g, s32 b);
-// Called through a cast where the bytes need it: calls that read an s32 return value.
-extern void SetGeomScreen(s32);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void SetDrawMove(u8 *, RECT *, s32, s32);
-extern void *memset(void *, s32, s32);
-extern void SetDrawStp(u8 *, s32);
-extern void SetFarColor(s32, s32, s32);
-extern void DpqColor(s32 *, s32, s32 *);
-extern void MulMatrix0(MATRIX *, MATRIX *, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void RotMatrixZYX(s16 *, Unk801396E4 *);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 
@@ -168,7 +184,6 @@ static inline void addb(OtBuf *b, void *p) { addpCmdZoomScreen(&b->ot[1], p); }
 static inline void addc(u32 *ot, void *p) { addpCmdZoomScreen(ot + 1, p); }
 
 void Cutscene_DrawFixedQuad_80138A00(void);
-void Cutscene_BuildMatrix_801396E4(Unk801396E4 *mtx, s16 *key, s32 mode);
 void Cutscene_SetBoneMatrices_801397B8(s16 *bones, SetBoneMatricesArg1 *obj, s32 hasScale);
 void Cutscene_ComposeBoneMatrices_80139888(Unk20 *bones, SetBoneMatricesArg1 *obj);
 

@@ -3,6 +3,8 @@
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
+#include "libc.h"
+#include "libgte.h"
 
 // Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
 s32 Ski_Atan2_8011DD7C(s32 x, s32 y);
@@ -51,34 +53,12 @@ typedef struct {
     u16 pad3;
 } GT4;
 
-extern Pose D_80138678_basePose;
-extern s16 D_8013906C_sinTable[];
-extern SkiRacer D_80141E30_racers[];
-extern MATRIX D_80142C08_viewMatrix;
-
-extern s16 D_8014039E_geomScreen;
-extern u32 *D_801403A4_curOt;
-extern s16 D_801403E2_raceFrame;
-extern u16 D_801403F8_raceFlags;
-extern s16 D_80140412_geomOffsetX;
-extern s16 D_80140414_geomOffsetY;
-extern s16 D_80140460_modelPrimWords;
-extern u8 *D_80140464_modelPrimCursor;
-extern s32 D_80140468_modelViewX;
-extern s32 D_8014046C_modelViewZ;
-
-extern s32 Ski_Dist2D_8011EDE0(s32, s32);
-extern void ClearOTag(u32 *, s32);
-extern void AddPrim(u32 *, void *);
-extern void AddPrims(u32 *, void *, void *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void SetGeomOffset(s32, s32);
-extern void SetGeomScreen(s32);
-
 // sine / cosine lookups; COS truncates its angle to s16 first, as the target does
 #define SIN(a) D_8013906C_sinTable[(a) & 0x3FF]
 #define COS(a) D_8013906C_sinTable[((s16)(a) + 0x100) & 0x3FF]
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern Pose D_80138678_basePose;
 
 // Draws racer idx: poses it from D_80138678_basePose and the racer's motion, draws its character model (Ski_DrawModel), sets its loop-sound panAngle/camDist from the model's view position, then adds the terrain-hugging FT4 quads under it
 void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u32 *work, s16 slot, Pose *pose) {

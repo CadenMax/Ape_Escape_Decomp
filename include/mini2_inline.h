@@ -122,10 +122,13 @@ extern u32 *D_80135D90_curOt;
 extern u32 *D_80135D94_curOt2;
 extern s16 D_80135E4A_notPaused;
 extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
+// Declared as returning void (Sony's prototype in libgpu.h: u32 *ClearOTag(u32 *ot, int n)), as the unit declares it.
 extern void ClearOTag(u32 *, s32);
 extern void Boxing_UpdateFight_80114818(void);
 extern void Boxing_CameraOrbit_8010BC14(void);
 extern void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode);
+// Declared as taking u32 * arguments (Sony's prototype in libgpu.h: void AddPrims(void *ot, void *p0, void *p1)),
+// as the unit declares it.
 extern void AddPrims(u32 *, u32 *, u32 *);
 
 static __inline__ s32 frame_step_a(void) {

@@ -1,24 +1,12 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_8011654C_gpuData
 #include "ctx.h"
 #include "libgpu.h"
 #include "mini3_libgpu.h"
 
-extern u8 D_8011644A_gpuDebugLevel;
-extern void (*D_80116444_gpuPrintf)(void *, s32);
+// Declared as `volatile u32 *D_8011654C_gpuData` (mini3_libgpu.h declares `u32 *D_8011654C_gpuData`): the shipped code
+// in this file needs it.
 extern volatile u32 *D_8011654C_gpuData;
-extern volatile u32 *D_80116550_gpuStatus;
-extern volatile u32 *D_8011655C_gpuDmaChcr;
-extern s32 D_80116584_gpuTimeout;
-extern volatile s32 D_80116588_gpuTimeoutCount;
-extern u32 D_801164E0_com[];
-extern char D_801004A8_loadImage2Str[];
-extern char D_801003CC_storeImageStr[];
-extern char D_801003D8_moveImageStr[];
-extern char D_80100414_drawOTagFmt[];
-extern s32 VSync(s32);
-extern s32 LibGpu_get_alarm_8010AEB0(void);
-extern void DMACallback(s32, void (*)(void));
-extern void func_8010A990(void);
-void LibGpu_GPU_dummy_8010B4AC(void);
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2A28: GPU type probe through GP1 0x10.
 s32 LibGpu_version_8010AFF4(s32 mode)

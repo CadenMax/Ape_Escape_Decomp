@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "gte_extra.h"
+#include "ski.h"
 
 typedef struct {
     s16 sx;
@@ -50,15 +51,6 @@ typedef struct {
     u16 uv2;
     u16 pad0;
 } PolyGT3;
-
-extern s8 D_8015F240_heightMap[256][256];
-extern u8 D_801458C0_terrainShades[256][256];
-extern u32 D_80159940_terrainFogRow64[];
-extern s16 D_8014039E_geomScreen;
-extern s32 D_80140398_terrainPrimIdx;
-extern u32 *D_80140388_terrainPrims;
-extern u32 *D_801403A4_curOt;
-extern void AddPrim(u32 *, void *);
 
 void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s16 bottom) {
     SVECTOR v[4];

@@ -1,10 +1,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "banana.h"
-
-extern void Banana_DancerArmMove_80104F30(BananaDancer *, s32);
-extern void Banana_DancerArmRotate_80104DD4(BananaDancer *, s32);
-extern s32 rand(void);
+#include "libc.h"
 
 void Banana_DancerArmUpdate_801046C4(BananaDancer *o, s32 i) {
     s32 tbl[2] = {4, 5};

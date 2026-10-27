@@ -2,6 +2,9 @@
 #define HUD_H
 #include "libgpu.h"
 
+// Types other files define, for the prototypes below.
+struct Monkey;
+
 // The HUD panel state: the single object D_800F4E70_hudPanels, 0x24 bytes (the
 // last field used is the s32 at 0x20; the next symbol, D_800F4EA0_playerAnimSets,
 // starts at +0x30). flags picks the panels Hud_Draw_8005E120 draws each frame;
@@ -51,6 +54,21 @@ extern void Room_BuildFadeTextures_8005E81C(RECT *rect, s32 idx, struct RoomColo
 #endif
 extern void Hud_DrawRankIcon_8005F6BC(s32 x, s32 y, u32 v, s16 *arr);
 extern void Hud_DrawNumber_8005F8AC(struct XStep24 *x, s32 y, s32 value);
+extern void Hud_Draw_8005E120(void);
+extern void Hud_ShowCookies_8005E45C(s32 mode);
+extern void Hud_DrawCookies_8005E4D8(void);
+extern void Player_Damage_8005E720(s32 n);
+extern void Player_AddCookies_8005E7C4(s32 n);
+extern void Pad_DebugGraph_8005ECCC(void);
+extern void Pad_DebugSticks_8005EF58(void);
+extern void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y);
+extern void Hud_DrawLivesIcon_8005F62C(s32 x, s32 y);
+extern void Hud_DrawDigit_8005F7A0(s32 x, s32 y, s32 digit);
+extern void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t);
+extern void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame);
+extern s32 Hud_DrawChipCount_8005FDA0(void);
+extern void Hud_DrawFreezeGauge_8005FFF4(s32 t);
+extern void Radar_DrawMonkeyInfo_80060468(struct Monkey *a);
 
 // src/game/ui/hud_debug.c
 extern void EmptyStub_8005E030(s32 unused0, s32 unused1);
@@ -59,6 +77,10 @@ extern void EmptyStub_8005E030(s32 unused0, s32 unused1);
 #ifndef DECLARES_MessageWindow_IsOpen_8008E01C
 extern unsigned char MessageWindow_IsOpen_8008E01C(void);
 #endif
+extern void MessageWindow_Reset_8008DFC0(void);
+extern void MessageWindow_Open_8008DFCC(void);
+extern void MessageWindow_SetText_8008E000(s32 text);
+extern void MessageWindow_Update_8008E02C(void);
 
 // src/game/ui/pause.c
 #ifndef DECLARES_Pause_GetState_8007F634
@@ -66,6 +88,14 @@ extern signed char Pause_GetState_8007F634(void);
 #endif
 extern s32 Font_StringWidth_800822C4(u8 *str);
 extern void Font_DrawString_8008231C(u8 *text, s32 x, s32 y, s32 palette);
+extern void Pause_Open_8007F5CC(s32 mode);
+extern void Hud_DrawGadgets_800816F8(void);
+extern void Hud_ResetGadgetCursor_80081A10(void);
+extern void Pause_DrawLabels_80081DE8(void);
+extern void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h);
+extern u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width);
+extern s32 Pause_Update_80082268(void);
+extern void SetUnreadGlobal_80082310(s32 value);
 
 // src/game/ui/text.c
 #ifndef DECLARES_Text_NextGlyph_8008DE48
@@ -73,5 +103,24 @@ extern u8 *Text_NextGlyph_8008DE48(u8 *s, u16 *out);
 #endif
 extern void Text_Print_8008DEA8(void *s);
 extern s32 Text_Width_8008DEFC(u8 *str);
+extern void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused);
+extern void Text_SetPos_8008DE90(s16 x, s16 y);
+extern s32 Text_WidthUntil_8008DF48(void *s, u16 stop);
+
+// src/game/ui/countdown.c
+extern void Countdown_SetDigit_80098410(s32 digit);
+extern void Countdown_SetCoin_80098478(void);
+extern void Countdown_Draw_800984C8(void);
+
+// src/game/ui/pause_options.c
+extern void Pause_OptionsInit_80082E10(void);
+extern s32 Pause_OptionsScreen_80082E3C(void);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+extern HudPanels D_800F4E70_hudPanels;
+extern s16 D_800F4E88_hudOxygen;
+#ifndef DECLARES_D_800F4E90_hudPanelFlags
+extern s32 D_800F4E90_hudPanelFlags;
+#endif
 
 #endif

@@ -14,6 +14,8 @@
 #include "ctx.h"
 #include "game.h"
 #include "card.h"
+#include "hud.h"
+#include "cardmenu.h"
 
 typedef struct {
     s16 x;                              // row x (CardMenu_DrawText_80136000 x; -1 centres)
@@ -50,6 +52,7 @@ typedef struct {
     s16 ny;
 } Buf;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_801414AC_menuTitles[];
 extern u8 D_80141518_pocketSubtitle[];
 extern u8 D_80141560_cardSubtitle[];
@@ -62,14 +65,10 @@ extern char D_80141854_pocketMenuItems[];
 extern Data D_8014192C_pocketButtonLabels[];
 extern Entry D_801404A0_messages[];
 extern TextRange D_80141970_stateMessages[];
-extern s16 D_8013AF7E_state;
 extern SlotName D_800E1AD8_cardSlotNames[];
 extern u8 D_80141464_yesNoLabels[];
 extern Buf D_80141680_buttonHelp[];
 extern Elem D_801416E8_emptySlotLabels[2];
-
-extern s32 CardMenu_TextWidth_80136120(u8 *str);
-extern u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width);
 
 s32 CardMenu_DrawMenuTitle_8013FB60(s32 menu) {
     u8 *p;

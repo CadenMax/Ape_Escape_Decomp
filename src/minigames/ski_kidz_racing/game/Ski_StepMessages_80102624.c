@@ -2,19 +2,6 @@
 #include "libgpu.h"
 #include "ski.h"
 
-extern s16 D_8015DA08_messageTimers[];
-extern s16 D_80144E60_messageX[];
-extern s16 D_80144E70_messageY[];
-extern u8 *D_80155920_messageText[];
-extern SkiBanner D_8013832C_bannerTable[];
-extern SPRT D_80141D30_bannerSprites[];
-extern DR_MODE D_80140518_bannerDrawMode[];
-
-extern void SetSprt(SPRT *);
-extern void SetSemiTrans(SPRT *, s32);
-extern void SetShadeTex(SPRT *, s32);
-extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
-
 void Ski_StepMessages_80102624(s16 active) {
     s16 i;
     u8 *p;

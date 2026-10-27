@@ -1,8 +1,7 @@
 #include "ctx.h"
 #include "banana.h"
 
-extern u8 D_80118CC8_bobFrame;
-extern s8 D_80115E0C_bobTable[];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s8 D_80115D8C_jumpBodyTable[];
 extern s8 D_80115D64_jumpFeetTable[];
 extern u8 D_80115DB4_jumpRumble[];

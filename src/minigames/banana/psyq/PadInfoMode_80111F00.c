@@ -1,6 +1,5 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
-extern PadPort *(*D_80118C14_padFuncPort2Info)();
 s32 PadInfoMode_80111F00(s32 port, s32 a, s32 b) {
     PadPort *p = D_80118C14_padFuncPort2Info(port);
 

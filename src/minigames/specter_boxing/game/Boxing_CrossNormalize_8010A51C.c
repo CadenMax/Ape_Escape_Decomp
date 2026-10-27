@@ -1,3 +1,5 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_VectorNormal
 #include "ctx.h"
 #include "boxing.h"
 
@@ -5,11 +7,15 @@ typedef struct Vec {
     s32 vx, vy, vz, pad;
 } Vec;
 
-extern Vec D_801687A0_crossProduct;
-extern Vec D_801687B0_crossNormal;
+// Declared as returning void and taking v0 as Vec * and v1 as Vec * (Sony's declaration in libgte.h: s32
+// VectorNormal(VECTOR *v0, VECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormal(Vec *, Vec *);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern Vec D_801687A0_crossProduct;
+extern Vec D_801687B0_crossNormal;
 
 Vec Boxing_CrossNormalize_8010A51C(Vec *a, Vec *b) {
     D_801687A0_crossProduct.vx = b->vy * a->vz - a->vy * b->vz;

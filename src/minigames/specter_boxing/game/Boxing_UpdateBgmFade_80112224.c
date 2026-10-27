@@ -1,14 +1,12 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_strcat
 #include "ctx.h"
 #include "minigame_heap.h"
+#include "libc.h"
+#include "boxing.h"
 
-extern s16 D_80135DCA_bgmFadeStep;
-extern s16 D_80135DC0_bgmSeq;
-extern s16 D_80135DCC_bgmVolume;
-extern u8 D_80100040_errFmt[];
-extern CdPath D_8010004C_cdPrefix;
-extern CdPath D_80168FD0_pathBuf;
-extern s16 Snd_SetSeqVolume_801280E0(s16 seq, s16 vol);
-extern void printf(u8 *, void *);
+// Declared as returning void and taking argument 1 as CdPath * and argument 2 as void * (Sony's declaration in libc.h:
+// char *strcat(char *, char *)): the shipped code in this file needs it.
 extern void strcat(CdPath *, void *);
 
 void Boxing_UpdateBgmFade_80112224(void) {

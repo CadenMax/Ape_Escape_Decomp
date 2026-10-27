@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "boxing.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u16 D_8012DB10_atanTable[];
 
 s16 Boxing_Atan2_80110B90(s16 x, s16 y) {

@@ -1,3 +1,5 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_AddPrim
 #include "ctx.h"
 #include "ski.h"
 
@@ -13,7 +15,8 @@ typedef struct Prim {
     s16 x3, y3;
 } Prim;
 
-extern s16 D_8013906C_sinTable[];
+// Declared as taking ot as s32 and p as Prim * (Sony's declaration in libgpu.h: void AddPrim(void *ot, void *p)): the
+// shipped code in this file needs it.
 extern void AddPrim(s32, Prim *);
 
 // step: 0..0x3F (Ski_RaceLoop's local exit timer while it is below 0x40); sets both the rotation and the size of the squares

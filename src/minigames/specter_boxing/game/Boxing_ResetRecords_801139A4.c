@@ -1,11 +1,8 @@
 #include "ctx.h"
+#include "boxing.h"
 
-extern s16 D_80135D18_rosterCount;
-extern s16 D_80135D5C_bestPunchPower;
-extern s16 D_80135D54_bestTrainingHits;
-extern s16 D_80135E78_roster[];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_8012EE70_startRoster[];
-extern s16 D_80135E50_bestKoTimes[];
 
 void Boxing_ResetRecords_801139A4(void) {
     s16 i;

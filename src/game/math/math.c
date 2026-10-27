@@ -7,13 +7,11 @@
 // Math_ prefix; no string names it.
 #include "ctx.h"
 #include "matrix.h"
+#include "libgte.h"
 
 #define gte_ReadLzcr( r0 ) __asm__ volatile ( \
         "mfc2   %0, $31"                      \
         : "=r"( r0 ) )
-
-extern s32 ratan2(s32, s32);
-extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
 
 // Angle of direction (dx, dz) via ratan2(dz, dx), -0x800..0x800 (0x1000 = full
 // turn, not normalised); when dz is 0: 0 for dx >= 0, 0x800 for dx < 0.

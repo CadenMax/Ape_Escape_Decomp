@@ -1,8 +1,10 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Boxing_FightFrame_8011493C
 #define DECLARES_Boxing_PauseMenu_80115728
+#define DECLARES_D_80135D08_gameFlags
 #include "ctx.h"
 #include "boxing.h"
+#include "libetc.h"
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Boxing_FightFrame_8011493C(void);
@@ -11,25 +13,13 @@ s16 Boxing_FightFrame_8011493C(void);
 // arguments): the shipped code in this file needs it.
 s16 Boxing_PauseMenu_80115728();
 
-extern s16 D_80135D00_frameCount;
-extern s32 D_80135D20_padHeld;
-extern s16 D_80135E4A_notPaused;
-extern s16 D_80135E34_menuCursor;
-extern s16 D_80135E36_menuTimer;
+// Declared as `s16 D_80135D08_gameFlags` (boxing.h declares `u16 D_80135D08_gameFlags`): the shipped code in this file
+// needs it.
 extern s16 D_80135D08_gameFlags;
-extern s16 D_80135D1A_sceneTimer;
-extern s16 D_80135E1C_clockSeconds;
-extern s16 D_80135E44_secondFrames;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 // D_8012EED4_trainingTimeText: a Boxing_DrawText_80102150 string (0xFF00, x, y, characters); [3] [4] the clock seconds.
 extern u16 D_8012EED4_trainingTimeText[];
-
-extern void Boxing_FadeOutBgm_801121B4(s16 frames);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void Boxing_PlayBgm_8011187C(s16 idx);
-extern void Boxing_ResetRound_8010A19C(void);
-extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void Boxing_EmptyStub_8010A22C(void);
 
 s16 Boxing_RunTraining_80116D74(void) {
     s16 i;

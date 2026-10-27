@@ -4,8 +4,9 @@
 // reloc-asymmetry diffs, relchk 0 mismatches).
 #include "ctx.h"
 #include "boxer.h"
+#include "boxing.h"
 
-extern u16 D_80135D08_gameFlags;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern BoxerCpuParams func_8012EB84[]; // data, not a function: the BoxerCpuParams table (include/boxer.h)
 
 void Boxing_InitCpuParams_8011311C(Boxer *o, s32 index) {

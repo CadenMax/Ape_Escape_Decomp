@@ -1,12 +1,20 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetDrawMode
+#define DECLARES_D_80135D28_primCursor
 #include "ctx.h"
 #include "libgpu.h"
 #include "boxing.h"
 
-extern u8 *D_80135D28_primCursor;
-extern Tex D_80135FB0_nameplateTex;
-extern BoxingNameplateGlyph D_8012C8F0_nameplateGlyphs[];
-extern void AddPrim(void *, void *);
+// Declared as taking p as void * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int dfe,
+// int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
 extern void SetDrawMode(void *, s32, s32, s32, s32);
+
+// Declared as `u8 *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// this file needs it.
+extern u8 *D_80135D28_primCursor;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern Tex D_80135FB0_nameplateTex;
 
 #define SP ((SPRT *)D_80135D28_primCursor)
 #define FT ((POLY_FT4 *)D_80135D28_primCursor)

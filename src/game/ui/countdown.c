@@ -7,6 +7,8 @@
 #include "game.h"
 #include "libgpu.h"
 #include "gpuwords.h"
+#include "card.h"
+#include "gadget.h"
 
 // The banner D_800E0880_countdown.
 typedef struct CountdownBanner {
@@ -24,10 +26,8 @@ typedef struct CountdownBanner {
 // An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length;
 // read and written as libgpu.h's P_TAG.
 
-extern u8 D_800B2972_coinRiseTimer;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern CountdownBanner D_800E0880_countdown;
-
-extern s32 Stage_IsTimed_80097758(void);
 
 void Countdown_SetDigit_80098410(s32 digit) {
     D_800E0880_countdown.state = digit;

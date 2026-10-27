@@ -6,6 +6,15 @@
 
 #include "libgpu.h"
 
+#include "boxer.h"
+#include "minigame_pad.h"
+#include "pad.h"
+
+// Types other files define, for the prototypes below.
+struct Block;
+struct CdPath;
+struct Panic;
+
 // A texture of D_80135EA0_textures: its TIM's tpage and CLUT, the image size, and the u / v of a quad's four corners on
 // it.
 typedef struct Tex {
@@ -174,5 +183,518 @@ extern void Snd_SetMono_80127F4C(s16 on);
 extern s16 Snd_PlaySEEx_80128E5C(u8 rawId, u8 prog, u8 key, s16 volL, s16 volR, s16 pitch);
 #endif
 extern void Sound_StopAllSE_801290C0(s16 immediate);
+extern void Snd_Tick_80121778(void);
+extern void Snd_Init_80127078(void);
+extern void Snd_Shutdown_801273A4(void);
+extern s16 Snd_IsDmaBusy_801278B8(void);
+extern s32 Snd_CloseBank_801278DC(s16 bank);
+extern s16 Snd_OpenSeq_801279C0(s16 id, u8 *data);
+extern s16 Snd_CloseSeq_80127BF4(s16 seq);
+extern s16 Snd_SetSEVoiceLimit_80127C44(s16 limit);
+extern void Snd_SetReverbType_80127CE8(s16 type);
+extern void Snd_SetReverbDepth_80127DAC(s16 left, s16 right);
+extern void Snd_SetReverbDelay_80127E3C(short value);
+extern void Snd_SetReverbFeedback_80127EE4(short value);
+extern void Snd_SetTickRate_80127F58(s16 mode);
+extern void Snd_SetMasterVolume_80128098(s32 l, s32 r);
+extern s16 Snd_SetSeqVolume_801280E0(s16 seq, s16 vol);
+extern s16 Snd_SetBankSEVolume_80128300(s16 id, s16 vol);
+extern void Snd_PlaySeq_80128780(s16 seq);
+extern void Snd_StopOrPauseSeq_80128820(s16 seq, s16 mode);
+extern s32 Snd_PlaySE_80128DFC(s32 bank, s32 prog, s32 key);
+extern void Snd_StopSE_80128F40(s16 slot);
+extern void Snd_SetSEVolScale_801291F8(s16 seq, s16 volL, s16 volR);
+
+// src/minigames/specter_boxing/game/Boxing_EmptyStub_80104CF8.c
+extern void Boxing_EmptyStub_80104CF8(void);
+
+// src/minigames/specter_boxing/game/Boxing_EmptyStub_80104D00.c
+extern void Boxing_EmptyStub_80104D00(void);
+
+// src/minigames/specter_boxing/game/Boxing_EmptyStub_8010A22C.c
+extern void Boxing_EmptyStub_8010A22C(void);
+
+// src/minigames/specter_boxing/game/Boxing_Length3_801109D0.c
+extern s32 Boxing_Length3_801109D0(s32 x, s32 y, s32 z);
+
+// src/minigames/specter_boxing/game/Boxing_StopAllSE_8011216C.c
+extern void Boxing_StopAllSE_8011216C(void);
+
+// src/minigames/specter_boxing/system/Gcc_main_80100CB8.c
+extern void Gcc_main_80100CB8(void);
+
+// src/minigames/specter_boxing/game/Boxing_ClearScreen_801119F4.c
+extern void Boxing_ClearScreen_801119F4(void);
+
+// src/minigames/specter_boxing/game/Boxing_ClearVram_80111970.c
+extern void Boxing_ClearVram_80111970(void);
+
+// src/minigames/specter_boxing/game/Boxing_HideBanner_801049F8.c
+extern void Boxing_HideBanner_801049F8(void);
+
+// src/minigames/specter_boxing/game/Boxing_Hypot_80111B30.c
+extern s32 Boxing_Hypot_80111B30(s32 x, s32 y);
+
+// src/minigames/specter_boxing/game/Boxing_ResetCameraSweep_80110388.c
+extern void Boxing_ResetCameraSweep_80110388(void);
+
+// src/minigames/specter_boxing/game/Boxing_ResetModeSelect_801107A0.c
+extern void Boxing_ResetModeSelect_801107A0(void);
+
+// src/minigames/specter_boxing/game/Boxing_SeedRand_80111D28.c
+extern void Boxing_SeedRand_80111D28(void);
+
+// src/minigames/specter_boxing/game/Boxing_FadeOutBgm_801121B4.c
+extern void Boxing_FadeOutBgm_801121B4(s16 frames);
+
+// src/minigames/specter_boxing/game/Boxing_InitCd_80111EC4.c
+extern void Boxing_InitCd_80111EC4(void);
+
+// src/minigames/specter_boxing/game/Boxing_NameplateWidth_80104D10.c
+extern s32 Boxing_NameplateWidth_80104D10(s16 n);
+
+// src/minigames/specter_boxing/game/Boxing_RefillHealth_8010A234.c
+extern void Boxing_RefillHealth_8010A234(void);
+
+// src/minigames/specter_boxing/game/Boxing_TriangleLeg_80111C1C.c
+extern s32 Boxing_TriangleLeg_80111C1C(s32 a, s32 b);
+
+// src/minigames/specter_boxing/game/Boxing_UpdateParticles_80110394.c
+extern void Boxing_UpdateParticles_80110394(void);
+
+// src/minigames/specter_boxing/game/Boxing_ApplyHeadHit_80108280.c
+extern SVECTOR *Boxing_ApplyHeadHit_80108280(struct Boxer *obj, MATRIX *mat, SVECTOR *v, s16 scale);
+
+// src/minigames/specter_boxing/game/Boxing_InitCrowdNoise_80110490.c
+extern void Boxing_InitCrowdNoise_80110490(void);
+
+// src/minigames/specter_boxing/game/Boxing_PlaySE_80112038.c
+extern s16 Boxing_PlaySE_80112038(s16 idx);
+
+// src/minigames/specter_boxing/game/Boxing_ResetPrimBuffer_80104CD8.c
+extern void Boxing_ResetPrimBuffer_80104CD8(void);
+
+// src/minigames/specter_boxing/game/Boxing_StartCameraOrbit_80110364.c
+extern void Boxing_StartCameraOrbit_80110364(s16 pitch);
+
+// src/minigames/specter_boxing/game/Boxing_StopCrowdNoise_801104EC.c
+extern void Boxing_StopCrowdNoise_801104EC(void);
+
+// src/minigames/specter_boxing/game/Boxing_ResetBgm_80112208.c
+extern void Boxing_ResetBgm_80112208(void);
+
+// src/minigames/specter_boxing/game/Boxing_ResetBoxerPositions_8010A298.c
+extern void Boxing_ResetBoxerPositions_8010A298(void);
+
+// src/minigames/specter_boxing/game/Boxing_StepBothAnimScripts_8010A4E8.c
+extern void Boxing_StepBothAnimScripts_8010A4E8(void);
+
+// src/minigames/specter_boxing/game/Boxing_UpdateBodyPoints_8010B960.c
+extern void Boxing_UpdateBodyPoints_8010B960(struct Boxer *p);
+
+// src/minigames/specter_boxing/game/Boxing_ClearParticles_801101FC.c
+extern void Boxing_ClearParticles_801101FC(void);
+
+// src/minigames/specter_boxing/game/Boxing_Free_80111EF0.c
+extern void Boxing_Free_80111EF0(void *ptr);
+
+// src/minigames/specter_boxing/game/Boxing_LoadHeads_80110464.c
+extern void Boxing_LoadHeads_80110464(void);
+
+// src/minigames/specter_boxing/game/Boxing_InitHeap_80111D90.c
+extern void Boxing_InitHeap_80111D90(void);
+
+// src/minigames/specter_boxing/game/Boxing_InitStickTables_80110E80.c
+extern void Boxing_InitStickTables_80110E80(s16 a, s16 b);
+
+// src/minigames/specter_boxing/game/Boxing_ResetRecords_801139A4.c
+extern void Boxing_ResetRecords_801139A4(void);
+
+// src/minigames/specter_boxing/game/Boxing_ApplySoundMode_8011218C.c
+extern void Boxing_ApplySoundMode_8011218C(void);
+
+// src/minigames/specter_boxing/game/Boxing_CameraFight_8010BE34.c
+extern void Boxing_CameraFight_8010BE34(void);
+
+// src/minigames/specter_boxing/game/Boxing_InitCpuParams_8011311C.c
+extern void Boxing_InitCpuParams_8011311C(struct Boxer *o, s32 index);
+
+// src/minigames/specter_boxing/game/Boxing_ReadStick_80111120.c
+extern void Boxing_ReadStick_80111120(s16 x, s16 y);
+
+// src/minigames/specter_boxing/game/Boxing_SetCrowdFade_8011057C.c
+extern void Boxing_SetCrowdFade_8011057C(s16 rate);
+
+// src/minigames/specter_boxing/game/Boxing_TitleMenu_801168C0.c
+extern s16 Boxing_TitleMenu_801168C0(s16 arg);
+
+// src/minigames/specter_boxing/game/Boxing_BuildLadder_80117648.c
+extern void Boxing_BuildLadder_80117648(s16 playerId);
+
+// src/minigames/specter_boxing/game/Boxing_ClearOTs_80117EC4.c
+extern void Boxing_ClearOTs_80117EC4(void);
+
+// src/minigames/specter_boxing/game/Boxing_ResetRound_8010A19C.c
+extern void Boxing_ResetRound_8010A19C(void);
+
+// src/minigames/specter_boxing/game/Boxing_Training_80117E3C.c
+extern void Boxing_Training_80117E3C(void);
+
+// src/minigames/specter_boxing/game/Boxing_PlaySEPan_801120A0.c
+extern s16 Boxing_PlaySEPan_801120A0(s16 idx, s16 volL, s16 volR, s16 pitch);
+
+// src/minigames/specter_boxing/game/Boxing_ResetBoxerAnims_8010A254.c
+extern void Boxing_ResetBoxerAnims_8010A254(void);
+
+// src/minigames/specter_boxing/game/Boxing_VsMode_80117D7C.c
+extern void Boxing_VsMode_80117D7C(void);
+
+// src/minigames/specter_boxing/game/Boxing_PollPads_80113448.c
+extern void Boxing_PollPads_80113448(void);
+
+// src/minigames/specter_boxing/game/Boxing_UpdateVibration_80113188.c
+extern void Boxing_UpdateVibration_80113188(void);
+
+// src/minigames/specter_boxing/game/Boxing_CameraSweep_8010BD58.c
+extern void Boxing_CameraSweep_8010BD58(void);
+
+// src/minigames/specter_boxing/game/Boxing_CpuControl_80112378.c
+extern void Boxing_CpuControl_80112378(struct Boxer *o);
+
+// src/minigames/specter_boxing/game/Boxing_ResetCamera_80110324.c
+extern void Boxing_ResetCamera_80110324(void);
+
+// src/minigames/specter_boxing/game/Boxing_UpdateBoxer_80108468.c
+extern void Boxing_UpdateBoxer_80108468(struct Boxer *o);
+
+// src/minigames/specter_boxing/game/Boxing_UpdateCrowdNoise_8010D8FC.c
+extern void Boxing_UpdateCrowdNoise_8010D8FC(void);
+
+// src/minigames/specter_boxing/game/Boxing_DrawNameplate_80103F14.c
+extern void Boxing_DrawNameplate_80103F14(void *ot, s16 x, s16 y, s16 line);
+
+// src/minigames/specter_boxing/game/Boxing_PoseFromAnim_8010A720.c
+extern void Boxing_PoseFromAnim_8010A720(struct Boxer *o, s16 x, s16 y, s16 z, s32 facing, s32 fallAngle);
+
+// src/minigames/specter_boxing/game/Boxing_DrawBackdrop_8010CCCC.c
+extern void Boxing_DrawBackdrop_8010CCCC(void);
+
+// src/minigames/specter_boxing/game/Boxing_InitConfetti_801042F8.c
+extern void Boxing_InitConfetti_801042F8(void);
+
+// src/minigames/specter_boxing/game/Boxing_UpdateBgmFade_80112224.c
+extern void Boxing_UpdateBgmFade_80112224(void);
+
+// src/minigames/specter_boxing/game/Boxing_PlayBgm_8011187C.c
+extern void Boxing_PlayBgm_8011187C(s16 idx);
+
+// src/minigames/specter_boxing/game/Boxing_SplitViewFrame_80114B30.c
+extern s32 Boxing_SplitViewFrame_80114B30(void);
+
+// src/minigames/specter_boxing/game/Boxing_UpdateBoxerControl_801067FC.c
+extern void Boxing_UpdateBoxerControl_801067FC(struct Boxer *o);
+
+// src/minigames/specter_boxing/game/Boxing_CameraOrbit_8010BC14.c
+extern void Boxing_CameraOrbit_8010BC14(void);
+
+// src/minigames/specter_boxing/game/Boxing_DrawWindow_80118290.c
+extern void Boxing_DrawWindow_80118290(RECT *r);
+
+// src/minigames/specter_boxing/game/Boxing_InitBoxers_801053FC.c
+extern void Boxing_InitBoxers_801053FC(void);
+
+// src/minigames/specter_boxing/game/Boxing_InitTrainingHud_8010E0B4.c
+extern void Boxing_InitTrainingHud_8010E0B4(void);
+
+// src/minigames/specter_boxing/game/Boxing_VSyncCallback_80113888.c
+extern void Boxing_VSyncCallback_80113888(void);
+
+// src/minigames/specter_boxing/game/Boxing_BeginFrame_801135E8.c
+extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
+
+// src/minigames/specter_boxing/game/Boxing_UpdateFight_80114818.c
+extern void Boxing_UpdateFight_80114818(void);
+
+// src/minigames/specter_boxing/game/Boxing_UpdateDowned_8010559C.c
+extern void Boxing_UpdateDowned_8010559C(struct Boxer *o);
+
+// src/minigames/specter_boxing/game/Boxing_Championship_801179EC.c
+extern s16 Boxing_Championship_801179EC(void);
+
+// src/minigames/specter_boxing/game/Boxing_DrawFrame_80114F98.c
+extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
+
+// src/minigames/specter_boxing/game/Boxing_RunTraining_80116D74.c
+extern s16 Boxing_RunTraining_80116D74(void);
+
+// src/minigames/specter_boxing/game/Boxing_DrawParticle_8010C1C8.c
+extern void Boxing_DrawParticle_8010C1C8(BoxingParticle *o, u32 *ot, s16 flag);
+
+// src/minigames/specter_boxing/game/Boxing_ResetTrainingStats_8010DD78.c
+extern void Boxing_ResetTrainingStats_8010DD78(void);
+
+// src/minigames/specter_boxing/game/Boxing_SetVibLevel_80117FE8.c
+extern void Boxing_SetVibLevel_80117FE8(s16 i, s16 v);
+
+// src/minigames/specter_boxing/game/Boxing_PoseFromIK_8010AD80.c
+extern void Boxing_PoseFromIK_8010AD80(struct Boxer *obj);
+
+// src/minigames/specter_boxing/game/Boxing_UpdateTrainingMeter_8010E4B4.c
+extern void Boxing_UpdateTrainingMeter_8010E4B4(void);
+
+// src/minigames/specter_boxing/game/Boxing_StepAnimScript_8010A02C.c
+extern void Boxing_StepAnimScript_8010A02C(struct Boxer *o);
+
+// src/minigames/specter_boxing/game/Boxing_DrawHud_80103A20.c
+extern void Boxing_DrawHud_80103A20(s16 advance);
+
+// src/minigames/specter_boxing/game/Boxing_RunGame_80116FCC.c
+extern s16 Boxing_RunGame_80116FCC(s16 arg);
+
+// src/minigames/specter_boxing/game/Boxing_UpdateBoxers_80108668.c
+extern void Boxing_UpdateBoxers_80108668(void);
+
+// src/minigames/specter_boxing/game/Boxing_SpawnHitSparks_8010C88C.c
+extern void Boxing_SpawnHitSparks_8010C88C(s16 x, s16 y, s16 z, s16 n, SVECTOR *dir);
+
+// src/minigames/specter_boxing/game/Boxing_SelectBoxer_8010CE00.c
+extern s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags);
+
+// src/minigames/specter_boxing/game/Boxing_AdviceScreen_8010FAD8.c
+extern void Boxing_AdviceScreen_8010FAD8(void);
+
+// src/minigames/specter_boxing/game/Boxing_ModeSelect_8010F348.c
+extern s16 Boxing_ModeSelect_8010F348(s16 initial);
+
+// src/minigames/specter_boxing/game/Boxing_ChampionEnding_801164FC.c
+extern void Boxing_ChampionEnding_801164FC(s16 digit);
+
+// src/minigames/specter_boxing/game/Boxing_LadderScreen_8010EFBC.c
+extern s32 Boxing_LadderScreen_8010EFBC(s16 sel);
+
+// src/minigames/specter_boxing/game/Boxing_DrawScene_801027E0.c
+extern void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+extern char D_80100040_errFmt[];
+#ifndef DECLARES_D_8010004C_cdPrefix
+extern struct CdPath D_8010004C_cdPrefix;
+#endif
+extern u8 D_8012C518_fontGlyphs[];
+extern BoxingNameplateGlyph D_8012C8F0_nameplateGlyphs[];
+#ifndef DECLARES_D_8012CCF0_basePose
+extern s16 D_8012CCF0_basePose[];
+#endif
+extern s16 D_8012CEC4_particleLife[];
+extern s16 D_8012CED4_particleTex[];
+extern s32 D_8012CEE4_sparkSpreadMatrixA[];
+extern s32 D_8012CF04_sparkSpreadMatrixB[];
+extern s16 D_8012E354_sinTable[];
+extern s16 D_8012EB54_seTable[];
+extern Bytes16 D_8012ED0C_splitDividers[];
+extern s16 D_8012EDF8_strengthTable[];
+extern char D_8012EE60_bxsaruPackEntry[];
+extern u16 D_8012EEC0_roundClockText[];
+extern u8 *D_8012F044_boxerNames[];
+extern s16 D_80135C3C_digitDivisors2[4];
+extern s16 D_80135D00_frameCount;
+#ifndef DECLARES_D_80135D04_options
+extern s32 D_80135D04_options;
+#endif
+#ifndef DECLARES_D_80135D08_gameFlags
+extern u16 D_80135D08_gameFlags;
+#endif
+extern s16 D_80135D0A_playerFlags;
+extern s16 D_80135D0C_menuPadPort;
+extern s16 D_80135D0E_bannerTimer;
+extern s32 D_80135D10_bannerSprites;
+extern s16 D_80135D18_rosterCount;
+extern s16 D_80135D1A_sceneTimer;
+extern s16 D_80135D1C_textTpage;
+extern s32 D_80135D20_padHeld;
+extern s32 *D_80135D24_altBoneVerts;
+extern s16 D_80135D2C_downTimer;
+extern s16 D_80135D2E_downCount;
+extern s16 D_80135D30_textClut;
+extern s32 D_80135D34_pad1Held;
+extern s32 D_80135D38_pad2Held;
+#ifndef DECLARES_D_80135D40_camRot
+extern s16 D_80135D40_camRot;
+#endif
+extern s16 D_80135D42_camRotY;
+#ifndef DECLARES_D_80135D44_camRotZ
+extern s16 D_80135D44_camRotZ;
+#endif
+#ifndef DECLARES_D_80135D48_models
+extern s32 *D_80135D48_models;
+#endif
+extern s16 D_80135D4C_stickX;
+extern s16 D_80135D4E_stickY;
+extern u32 *D_80135D50_hudOt;
+extern s16 D_80135D54_bestTrainingHits;
+extern s16 D_80135D58_timClut;
+extern s16 D_80135D5A_timImageH;
+extern s16 D_80135D5C_bestPunchPower;
+extern s16 D_80135D64_timTpage;
+extern s16 D_80135D66_timImageW;
+#ifndef DECLARES_D_80135D6C_leftStickX
+extern s16 D_80135D6C_leftStickX;
+#endif
+#ifndef DECLARES_D_80135D70_leftStickY
+extern s16 D_80135D70_leftStickY;
+#endif
+#ifndef DECLARES_D_80135D74_rightStickX
+extern s16 D_80135D74_rightStickX;
+#endif
+#ifndef DECLARES_D_80135D78_rightStickY
+extern s16 D_80135D78_rightStickY;
+#endif
+extern s16 D_80135D7C_timUv0;
+extern s16 D_80135D7E_timUv1;
+extern s16 D_80135D80_timUv2;
+extern s16 D_80135D82_timUv3;
+#ifndef DECLARES_D_80135D84_anims
+extern u8 *D_80135D84_anims;
+#endif
+extern s16 D_80135D88_matchResult;
+extern s32 D_80135D8C_padPressed;
+#ifndef DECLARES_D_80135D90_curOt
+extern u32 *D_80135D90_curOt;
+#endif
+#ifndef DECLARES_D_80135D94_curOt2
+extern u32 *D_80135D94_curOt2;
+#endif
+extern s16 D_80135D98_bufIdx;
+extern s32 D_80135DA4_pad1Pressed;
+extern s32 D_80135DA8_pad2Pressed;
+extern s16 D_80135DB8_getUpInputLock;
+extern s32 *D_80135DBC_bxsndf;
+extern s16 D_80135DC0_bgmSeq;
+extern s16 D_80135DC2_bgmIndex;
+#ifndef DECLARES_D_80135DC4_scoreBalance
+extern s16 D_80135DC4_scoreBalance;
+#endif
+extern s16 D_80135DC6_seBank;
+extern s16 D_80135DC8_bgmBank;
+extern s16 D_80135DCA_bgmFadeStep;
+extern s16 D_80135DCC_bgmVolume;
+extern s16 D_80135DD0_crowdLevel;
+extern s16 D_80135DD2_newRecordDelay;
+extern s16 D_80135DD4_modeSelectCursor;
+extern s16 D_80135DD6_crowdFadeRate;
+extern s16 D_80135DD8_camSweepDone;
+extern s16 D_80135DDC_crowdVoices[3];
+extern s16 D_80135DE6_orbitYawStep;
+extern s16 D_80135DE8_orbitPitch;
+extern s16 D_80135DEA_orbitYawBase;
+extern s16 D_80135DEC_trainingHits;
+extern s16 D_80135DEE_gaugeTarget;
+extern s16 D_80135DF0_gaugeNeedle;
+extern s16 D_80135DF2_gaugeHoldTimer;
+extern s16 D_80135DF4_newRecordBlink;
+extern s16 D_80135DF6_gaugeNeedleVel;
+extern s16 D_80135DF8_sessionMaxPower;
+extern s16 D_80135DFA_lastPunchPower;
+extern s16 D_80135DFC_lastPowerHoldTimer;
+extern s16 D_80135E00_randSeed;
+extern s32 D_80135E04_lastFileSize;
+extern s16 D_80135E08_deadzoneInner;
+extern struct Block *D_80135E0C_heapHead;
+extern u8 *D_80135E10_heapEnd;
+extern void (*D_80135E18_frameFunc)(void);
+extern s16 D_80135E1C_clockSeconds;
+extern s16 D_80135E1E_round;
+#ifndef DECLARES_D_80135E20_loadedModel
+extern s16 D_80135E20_loadedModel;
+#endif
+extern s16 D_80135E22_loadedModelP2;
+extern volatile u16 D_80135E28_vsyncCount;
+extern s16 D_80135E2A_cpuStrength;
+#ifndef DECLARES_D_80135E2C_padState
+extern s16 D_80135E2C_padState[2];
+#endif
+extern volatile u16 D_80135E30_vsyncFlags;
+extern s16 D_80135E32_championKOs;
+extern s16 D_80135E34_menuCursor;
+extern s16 D_80135E36_menuTimer;
+extern s16 D_80135E38_vibSmallTimer[2];
+extern s16 D_80135E3C_vibLevel[2];
+extern s16 D_80135E40_vibLargeTimer[2];
+extern s16 D_80135E44_secondFrames;
+extern s16 D_80135E46_ladderPlace;
+extern s16 D_80135E48_player1Boxer;
+extern s16 D_80135E4A_notPaused;
+extern s16 D_80135E4C_player2Boxer;
+extern s16 D_80135E50_bestKoTimes[];
+extern s16 D_80135E78_roster[];
+#ifndef DECLARES_D_80135EA0_textures
+extern Tex D_80135EA0_textures[];
+#endif
+extern u16 D_80135F98_digitTexUv[];
+extern MATRIX D_801360E0_camMatrix;
+extern BoxingConfetti D_80146100_confetti[];
+#ifndef DECLARES_D_80146380_boxers
+extern Boxer D_80146380_boxers[];
+#endif
+extern u32 D_801473D0_hudOts[][0x10];
+extern MATRIX D_80147450_camMatrix2;
+extern BoxingConfettiShape D_80147470_confettiShapes[];
+extern BoxingLadderSlot D_80147770_ladder[];
+extern u32 D_801477A0_ots[][2][0x400];
+#ifndef DECLARES_D_8014B7A0_boxerModelBufs
+extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
+#endif
+#ifndef DECLARES_D_80159FA0_boxerModelCopies
+extern u8 D_80159FA0_boxerModelCopies[];
+#endif
+#ifndef DECLARES_D_801687C0_bestPowerNum
+extern BoxingNumber D_801687C0_bestPowerNum[];
+#endif
+extern DR_MODE D_80168908_tex16DrawModes[];
+extern SPRT D_80168920_bestHitsPanel[];
+extern SPRT D_80168948_bestPowerPanel[];
+extern BoxingParticle D_80168970_particles[];
+extern SPRT D_80168AB0_newRecordSprites[];
+#ifndef DECLARES_D_80168AD8_hitsNum
+extern BoxingNumber D_80168AD8_hitsNum[];
+#endif
+extern POLY_G4 D_80168C20_gaugeNeedlePoly[];
+extern POLY_G4 D_80168C68_bestPowerNeedlePoly[];
+#ifndef DECLARES_D_80168CB0_lastPowerNum
+extern BoxingNumber D_80168CB0_lastPowerNum[];
+#endif
+extern DR_MODE D_80168DF8_tex15DrawModes[];
+extern SPRT D_80168E10_hitsPanel[];
+extern SPRT D_80168E38_gaugeDialSprites[];
+extern SPRT D_80168E60_lastPowerPanel[];
+#ifndef DECLARES_D_80168E88_bestHitsNum
+extern BoxingNumber D_80168E88_bestHitsNum[];
+#endif
+#ifndef DECLARES_D_80168FD0_pathBuf
+extern struct CdPath D_80168FD0_pathBuf;
+#endif
+extern s32 D_80169030_deadzoneScale[];
+#ifndef DECLARES_D_80169238_deadzoneRing
+extern s16 D_80169238_deadzoneRing[][2];
+#endif
+#ifndef DECLARES_D_8016A250_packToc
+extern s32 D_8016A250_packToc;
+#endif
+#ifndef DECLARES_D_8016A3A0_padBufs
+extern PadRecv D_8016A3A0_padBufs[];
+#endif
+extern DR_ENV D_8016A3E8_drawEnvPrims[];
+extern MinigamePadAct D_8016A468_padAct[];
+#ifndef DECLARES_D_8016A478_dispEnvs
+extern DISPENV D_8016A478_dispEnvs[];
+#endif
+extern DR_AREA D_8016A4A0_splitDrawAreas[][2];
+#ifndef DECLARES_D_8016A4D0_drawEnvs
+extern DRAWENV D_8016A4D0_drawEnvs[];
+#endif
+extern DR_OFFSET D_8016A588_splitDrawOffsets[][2];
+#ifndef DECLARES_D_801FFFFF_heapPanic
+extern struct Panic D_801FFFFF_heapPanic;
+#endif
 
 #endif // BOXING_H

@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
 
-extern void (*D_80118C04_padFuncClrInfo)(PadPort *);
-
 // Psy-Q LIBPAD _dirFailAuto (0.99 op match to main 0x8002DD38).
 void LibPad_dirFailAuto_80114750(PadPort *p) {
     p->failTotal++;

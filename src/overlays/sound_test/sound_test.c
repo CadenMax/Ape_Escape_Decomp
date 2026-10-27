@@ -6,6 +6,10 @@
 // a source file. It builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole
 // file: most of it with GCC 2.8.1 -O2 -G0 and gas; SoundTest_Main_80136000: GCC 2.8.1 -O2 -G0 -mhard-float with
 // maspsx.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_ClearImage
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -14,6 +18,19 @@
 #include "sound.h"
 #include "cd.h"
 #include "debug.h"
+#include "libetc.h"
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
 
 typedef struct {
     u8 name[0x10]; // row name, e.g. "AWORLD", "SELECT", "END1", "LABDEMO" (not all stages)
@@ -21,6 +38,12 @@ typedef struct {
     u16 val; // HED file id written into D_80136FB4_sightLoadList (kind 2) for main's Load_StartList_80011194
 } Rec;
 
+s32 SoundTest_Update_801361BC(void);
+s32 SoundTest_MainMenu_80136244(void);
+s32 SoundTest_CommonTest_80136698(void);
+s32 SoundTest_SightTest_8013684C(void);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Bytes8 D_80136A80_clearRect;
 extern s32 D_80136B40_sightSet;
 extern s32 D_80136B4C_page;
@@ -44,24 +67,6 @@ extern s32 D_80136FE0_sightSeNo;
 extern s32 D_80136FE4_sightSeV;
 extern char D_80136B18_strSightTest[];
 extern char D_80136B28_strBgmMute[];
-
-extern void ResetGraph(s32);
-extern void DebugText_Reset_8008C470(void);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern void ClearImage(void *, s32, s32, s32);
-extern void DebugText_SetPosThunk_8008CD40(s32, s32);
-extern void DebugText_SetPos_8008C4A0(s32, s32);
-extern void Sound_StopAllSE_800A350C(s16 clear);
-extern s32 Sound_GetSEInfo_80088620(s32 id, s32 *prog, s32 *key);
-
-s32 SoundTest_Update_801361BC(void);
-s32 SoundTest_MainMenu_80136244(void);
-s32 SoundTest_CommonTest_80136698(void);
-s32 SoundTest_SightTest_8013684C(void);
 
 // Sound Test debug menu (KKIIDDZZ.BNS overlay 0x00B800); see
 // docs/sound-test.md. Clears the screen (ResetGraph / ClearImage / DrawSync),

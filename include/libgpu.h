@@ -313,4 +313,92 @@ typedef struct {
 #define GPU_CODE_SEMI_TRANS 0x02        // setSemiTrans(p, 1): semi-transparent
 #define GPU_CODE_SHADE_TEX 0x01         // setShadeTex(p, 1): texture drawn without shading (raw texture)
 
+// Functions, with the prototypes of Psy-Q's LIBGPU.H (~/ape-tools/psyq/v45/INCLUDE; MINI3 links Psy-Q 4.1, whose
+// LIBGPU.H declares them the same way), for the ones the game calls. Sony's long / u_long / u_short / u_char /
+// short are spelled s32 / u32 / u16 / u8 / s16 (same sizes and signedness). A file whose shipped code calls
+// one with another type declares it itself, and its prototype here is wrapped in #ifndef DECLARES_<name>
+// (docs/naming.md, Code style).
+#ifndef DECLARES_PutDispEnv
+DISPENV *PutDispEnv(DISPENV *env);
+#endif
+#ifndef DECLARES_SetDefDispEnv
+DISPENV *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h);
+#endif
+#ifndef DECLARES_PutDrawEnv
+DRAWENV *PutDrawEnv(DRAWENV *env);
+#endif
+#ifndef DECLARES_SetDefDrawEnv
+DRAWENV *SetDefDrawEnv(DRAWENV *env, int x, int y, int w, int h);
+#endif
+TIM_IMAGE *ReadTIM(TIM_IMAGE *timimg);
+#ifndef DECLARES_ClearImage
+int ClearImage(RECT *rect, u8 r, u8 g, u8 b);
+#endif
+int ClearImage2(RECT *rect, u8 r, u8 g, u8 b);
+int DrawSync(int mode);
+#ifndef DECLARES_LoadImage
+int LoadImage(RECT *rect, u32 *p);
+#endif
+int MoveImage(RECT *rect, int x, int y);
+int OpenTIM(u32 *addr);
+int ResetGraph(int mode);
+int SetGraphDebug(int level);
+#ifndef DECLARES_StoreImage
+int StoreImage(RECT *rect, u32 *p);
+#endif
+#ifndef DECLARES_ClearOTag
+u32 *ClearOTag(u32 *ot, int n);
+#endif
+u32 *ClearOTagR(u32 *ot, int n);
+u32 DrawSyncCallback(void (*func)(void));
+u16 GetClut(int x, int y);
+u16 GetTPage(int tp, int abr, int x, int y);
+#ifndef DECLARES_AddPrim
+void AddPrim(void *ot, void *p);
+#endif
+#ifndef DECLARES_AddPrims
+void AddPrims(void *ot, void *p0, void *p1);
+#endif
+#ifndef DECLARES_DrawOTag
+void DrawOTag(u32 *p);
+#endif
+void DrawPrim(void *p);
+void SetDispMask(int mask);
+#ifndef DECLARES_SetDrawArea
+void SetDrawArea(DR_AREA *p, RECT *r);
+#endif
+#ifndef DECLARES_SetDrawEnv
+void SetDrawEnv(DR_ENV *dr_env, DRAWENV *env);
+#endif
+#ifndef DECLARES_SetDrawMode
+void SetDrawMode(DR_MODE *p, int dfe, int dtd, int tpage, RECT *tw);
+#endif
+#ifndef DECLARES_SetDrawTPage
+void SetDrawTPage(DR_TPAGE *p, int dfe, int dtd, int tpage);
+#endif
+#ifndef DECLARES_SetDrawMove
+void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int y);
+#endif
+#ifndef DECLARES_SetDrawOffset
+void SetDrawOffset(DR_OFFSET *p, u16 *ofs);
+#endif
+#ifndef DECLARES_SetDrawStp
+void SetDrawStp(DR_STP *p, int pbw);
+#endif
+void SetPolyFT4(POLY_FT4 *p);
+#ifndef DECLARES_SetPolyGT4
+void SetPolyGT4(POLY_GT4 *p);
+#endif
+void SetSemiTrans(void *p, int abe);
+void SetShadeTex(void *p, int tge);
+#ifndef DECLARES_SetSprt
+void SetSprt(SPRT *p);
+#endif
+void SetSprt8(SPRT_8 *p);
+void SetTexWindow(DR_TWIN *p, RECT *tw);
+void SetTile(TILE *p);
+#ifndef DECLARES_LoadImage2
+int LoadImage2(RECT *rect, u32 *p);
+#endif
+
 #endif // LIBGPU_H

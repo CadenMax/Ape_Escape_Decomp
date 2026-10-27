@@ -23,30 +23,16 @@
 #include "sound.h"
 #include "cd.h"
 #include "card.h"
+#include "camera.h"
 
 // Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
 s32 Room_EntryShowsHud_80097700(void);
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_800B38A4_stageStartState;
 extern u16 D_800B38A6_stageStartTimer;
-extern s32 Stage_IsTimed_80097758(void);
-extern void Hud_ShowCookies_8005E45C(s32);
-extern void Countdown_SetDigit_80098410(s32);
-extern void StageClock_Start_8005DD48(void);
-extern HudPanels D_800F4E70_hudPanels;
-extern void Hud_DrawMonkeyIcons_8005F310(s32, s32);
 extern s16 D_800B38A0_leaveStageTimer;
 extern s16 D_800B38A2_leaveStageState;
-extern void Camera_StartLeaveStageShot_8004BC7C(void);
-extern void Hud_DrawDigit_8005F7A0(s32, s32, s32);
-extern void Hud_DrawLivesIcon_8005F62C(s32, s32);
-extern void EventCam_StartSequence_8004D75C(void);
-extern void Camera_StartStageClearShot_8004BC10(void);
-extern s32 Sound_FadeOutBGM_800876E4(void);
-extern s32 Hud_DrawChipCount_8005FDA0(void);
-
-s32 Hud_ShowMonkeyPanel_80095324(s32 hold);
-s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
 
 // ---- Arrival and the stage start -----------------------------------------
 

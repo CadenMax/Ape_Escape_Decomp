@@ -2,11 +2,10 @@
 #include "libgpu.h"
 #include "banana.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80118CC0_bgTimName[];
 extern u8 D_80100050_bgBackName[];
 extern u8 D_8010005C_bgSideName[];
-extern void SetSemiTrans(void *, s32);
-extern void SetShadeTex(void *, s32);
 
 #define SETUV(p, u, v, w, h) \
     (p)->u0 = (u);           \

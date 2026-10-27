@@ -94,5 +94,21 @@ extern s32 Cd_ReadSectors_800113CC(s32 file, s32 sector, u32 count, void *dst);
 extern u16 *Save_MinigameData_800119F4(s32 idx);
 extern s32 Cd_PlayXA_80011F6C(s32 track);
 extern CdlFILE *Cd_FilePos_80012C0C(CdlFILE *pos, s32 file);
+extern s32 Room_SetRoom46Files_80010CDC(s32 which);
+extern s32 Room_CheckTriggerZones_80010D80(s32 mode);
+extern s32 Cd_InitManager_800110B0(void);
+extern s32 Load_ReadCurrent_80011208(void);
+extern s32 Cd_ReadFile_800112E4(s32 file, s32 dst);
+extern s32 Load_SeekRoom_800114D8(s32 room);
+extern s32 Load_StartsAtFirstFile_800115F4(s16 from, s16 to);
+extern s32 Load_NowLoading_80011754(void);
+extern s32 Minigame_Run_80011A2C(s32 id);
+extern s32 Cd_LoadFileTable_80011CF8(void);
+extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
+extern void Cd_Flush_80012964(s32 mode);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+extern CdManager D_800E3950_cd;
+extern u8 D_800E3994_cdResult[];
 
 #endif

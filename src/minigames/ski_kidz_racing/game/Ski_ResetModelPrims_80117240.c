@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "ski.h"
 
-extern u16 D_801403F8_raceFlags;
-extern s16 D_80140460_modelPrimWords;
-extern u8 *D_80140464_modelPrimCursor;
-extern s16 D_801403D0_bufIdx;
-extern u8 D_8016F980_modelPrimBufs[];
-
 // Split screen: the second view's model packets start this far into the frame's 0x2000-byte buffer.
 #define MODEL_PRIM_VIEW_BYTES 0x1000
 

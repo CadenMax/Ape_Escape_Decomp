@@ -1,13 +1,13 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetSprt
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
 #include "ski.h"
 
-extern u16 D_80140366_textClut;
-extern void MoveImage(RECT *, s32, s32);
-extern void DrawSync(s32);
+// Declared as taking p as Sprt * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this file
+// needs it.
 extern void SetSprt(Sprt *);
-extern void SetShadeTex(Sprt *, s32);
 
 void Ski_RenderTextToVram_801011A0(Sprt *spr, s16 x, s16 y, u8 *str) {
     RECT rc;

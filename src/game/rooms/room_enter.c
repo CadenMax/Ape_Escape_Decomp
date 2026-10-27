@@ -5,9 +5,16 @@
 // (1 word after Sony's LIBGTE patch code, 2 before Monkey_Rand at 0x80032E50), and its rodata and data both
 // end in padding to a 16-byte boundary (12 bytes after D_800A49C0_strRtModelOver, 8 after
 // D_800AE9F4_monColorByRoom; build/tu-map/main.tsv).
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_Room_BuildFadeTextures_8005E81C
+#define DECLARES_RotMatrixY
+#define DECLARES_printf
+#define DECLARES_VectorNormalSS
+#define DECLARES_D_800AE9D0_rand1
+#define DECLARES_D_800F4E90_hudPanelFlags
+#define DECLARES_D_800F4CF0_itemModels
+#define DECLARES_D_800F46F0_monkeyAttachModels
 #include "ctx.h"
 #include "roomgrid.h"
 #include "game.h"
@@ -21,12 +28,60 @@
 #include "roomobj.h"
 #include "hud.h"
 #include "collision.h"
+#include "libgte.h"
+#include "libc.h"
+#include "vehicle.h"
+#include "room.h"
+#include "debug.h"
+#include "zako.h"
+#include "monkey.h"
+#include "effect.h"
+#include "rccar.h"
+#include "camera.h"
+#include "pad.h"
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 
 // Declared as taking col as u32 (the definition takes struct RoomColour): the shipped code in this file needs it.
 void Room_BuildFadeTextures_8005E81C(RECT *rect, s32 idx, u32 col);
+
+// Declared as returning void and taking r as s32 (Sony's declaration in libgte.h: MATRIX *RotMatrixY(s32 r, MATRIX
+// *m)): the shipped code in this file needs it.
+extern void RotMatrixY(s32, MATRIX *);
+
+// Declared as returning void and taking 1 argument (Sony's declaration in libc.h: int printf(char *fmt, ...)): the
+// shipped code in this file needs it.
+extern void printf(u8 *);
+
+// Declared as returning void and taking v0 as void * and v1 as void * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(void *, void *);
+
+// Declared as `s16 D_800AE9D0_rand1` (game.h declares `u16 D_800AE9D0_rand1`): the shipped code in this file needs it.
+extern s16 D_800AE9D0_rand1;
+
+// Declared as `s32 D_800F4E90_hudPanelFlags[]` (hud.h declares `s32 D_800F4E90_hudPanelFlags`): the shipped code in
+// this file needs it.
+extern s32 D_800F4E90_hudPanelFlags[];
+
+// Declared as `Bytes16 D_800F4CF0_itemModels[]` (gadget.h declares `GadgetModel D_800F4CF0_itemModels[]`): the shipped
+// code in this file needs it.
+extern Bytes16 D_800F4CF0_itemModels[];
+
+// Declared as `Bytes16 D_800F46F0_monkeyAttachModels[]` (monkey.h declares `GadgetModel
+// D_800F46F0_monkeyAttachModels[]`): the shipped code in this file needs it.
+extern Bytes16 D_800F46F0_monkeyAttachModels[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_800E39A4_cdLoadEnd;
+extern Bytes4 D_800AE9F4_monColorByRoom[];
+extern Bytes8 D_800A48D0_fadeTexSrcRect;
+extern MATRIX D_800E79C0_roomModelMats[];
+extern u8 D_800A49C0_strRtModelOver[];
+extern s16 D_800F4E84_hudLastDamage;
+extern s32 D_80154240_stageTriggerZoneCount; // not used by the code: declared for the name of this address (docs/naming.md)
+extern s32 D_80154000_loadBuf; // not used by the code: declared for the name of this address (docs/naming.md)
 
 // The model emitters' settings in the scratchpad (0x1F8003C0).
 typedef struct {
@@ -86,71 +141,8 @@ typedef struct {
     s32 unk24;
 } EntranceInfo;
 
-extern s32 D_800A8B34_demoInputIdx;
-extern s32 D_800A8B38_demoPlaying;
-extern s16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
-extern s32 D_800E39A4_cdLoadEnd;
-extern s32 D_800F4E90_hudPanelFlags[];
-extern MATRIX D_800E9D20_boneMats[];
-extern MATRIX D_800F47F0_poseMats[];
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800EC3F0_cameraRot;
-extern Gadgets D_800F51E0_gadgets;
-extern s32 D_80154240_stageTriggerZoneCount;
-extern s32 D_80154000_loadBuf;
-extern Bytes4 D_800AE9F4_monColorByRoom[];
-extern Bytes8 D_800A48D0_fadeTexSrcRect;
-extern MATRIX D_800E79C0_roomModelMats[];
-extern u8 D_800A49C0_strRtModelOver[];
-extern KakeruParams D_800EC0D0_kakeruParams;
-extern GadgetModel D_800EC120_gadgetModels[];
-extern Bytes16 D_800F4CF0_itemModels[];
-extern Bytes16 D_800F46F0_monkeyAttachModels[];
-extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
-extern s16 D_800F4E84_hudLastDamage;
-extern IdleAnim *D_800B4E30_idleAnim;
-
-void Room_ApplyFog_80032418(void);
 s32 Room_SetupModels_8003246C(void);
-void Player_SetIdleAnim_80032AFC(ObjFileHdr *file);
 s32 Player_PlaceAtEntrance_80032BDC(void);
-extern void Mem_Init_8008C0FC(void);
-extern void Mem_SetBumpPtr_8008C138(s32);
-extern void Vehicle_ClearFlags_8007B018(void);
-extern void Room_SetAreaBoxes_800433A0(s32 *data);
-extern void MessageObj_ClearAll_80071600(void);
-extern void Vehicle_Init_8009B4AC(void *, s32);
-extern s32 Sound_RoomSwapsBGM_80086FD8(s32, s32);
-extern s32 Sound_OpenBGM_80087460(void);
-extern s32 Sound_StartRoomLoops_80086618(void);
-extern u8 *Room_BuildHalfMap_80043918(void);
-extern void DebugMenu_Reset_8007D150(void);
-extern void DebugMenu_SetupKakeru_8005CB3C(void);
-extern void DebugMenu_SetupMonColor_8005CC78(void);
-extern void DebugMenu_SetupColTest_8005CCFC(void);
-extern void MessageWindow_Reset_8008DFC0(void);
-extern int Collision_Init_80071D9C(void);
-extern void Target_Clear_8007CDC0(void);
-extern void Zako_InitRoom_800505E8(void);
-extern void Monkeys_InitRoom_800395AC(void);
-extern void Capture_InitModel_8007BD14(void);
-extern void Projectiles_Init_80084B30(void);
-extern void EnemyShots_Init_80059300(void);
-extern void Effects_Init_80069560(void);
-extern s32 RoomObjs_Init_80088750(void);
-extern s32 Mechanisms_StartRoom_8005B558(void);
-extern void Boss_Init_8005ABB0(void);
-extern void Items_SpawnRoom_80083540(void);
-extern void Gadget_SetupOnRoomEnter_8007B1CC(void);
-extern void RCCar_Remove_8009954C(void);
-extern void SetFarColor(u8 arg0, u8 arg1, u8 arg2);
-extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
-extern void RotMatrixY(s32, MATRIX *);
-extern void printf(u8 *);
-extern void exit(s32);
-extern void VectorNormalSS(void *, void *);
-extern void Camera_InitRoom_80047774(void);
 
 // ---- Entering a room -----------------------------------------------------
 

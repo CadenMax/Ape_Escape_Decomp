@@ -1,9 +1,58 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_PadInitDirect
+#define DECLARES_SetDrawOffset
+#define DECLARES_strncmp
+#define DECLARES_strncpy
+#define DECLARES_D_80135E2C_padState
+#define DECLARES_D_80135D84_anims
+#define DECLARES_D_80135E20_loadedModel
+#define DECLARES_D_8016A3A0_padBufs
+#define DECLARES_VSyncCallback
 #include "ctx.h"
 #include "boxer.h"
 #include "libgpu.h"
 #include "boxing.h"
 #include "minigame_pad.h"
 #include "pad.h"
+#include "libetc.h"
+#include "libgte.h"
+#include "libapi.h"
+
+// Declared as taking argument 1 as void * and argument 2 as void * (Sony's declaration in libpad.h: void
+// PadInitDirect(u8 *, u8 *)): the shipped code in this file needs it.
+extern void PadInitDirect(void *, void *);
+
+// Declared as taking p as void * and ofs as Vec2s * (Sony's declaration in libgpu.h: void SetDrawOffset(DR_OFFSET *p,
+// u16 *ofs)): the shipped code in this file needs it.
+extern void SetDrawOffset(void *, Vec2s *);
+
+// Declared as taking argument 1 as void * and argument 2 as void * (Sony's declaration in libc.h: int strncmp(char *,
+// char *, int)): the shipped code in this file needs it.
+extern s32 strncmp(void *, void *, s32);
+
+// Declared as returning void and taking argument 1 as void * and argument 2 as void * (Sony's declaration in libc.h:
+// char *strncpy(char *, char *, int)): the shipped code in this file needs it.
+extern void strncpy(void *, void *, s32);
+
+// Declared as `s16 D_80135E2C_padState` (boxing.h declares `s16 D_80135E2C_padState[2]`): the shipped code in this file
+// needs it.
+extern s16 D_80135E2C_padState;
+
+// Declared as `s32 *D_80135D84_anims` (boxing.h declares `u8 *D_80135D84_anims`): the shipped code in this file needs
+// it.
+extern s32 *D_80135D84_anims;
+
+// Declared as `s16 D_80135E20_loadedModel[2]` (boxing.h declares `s16 D_80135E20_loadedModel`): the shipped code in
+// this file needs it.
+extern s16 D_80135E20_loadedModel[2];
+
+// Declared as `PadRecv D_8016A3A0_padBufs[2]` (boxing.h declares `PadRecv D_8016A3A0_padBufs[]`): the shipped code in
+// this file needs it.
+extern PadRecv D_8016A3A0_padBufs[2];
+
+// Declared as `void *VSyncCallback(void *)` (libetc.h declares `int VSyncCallback(void (*f)(void))`): the shipped code
+// in this file needs it.
+extern void *VSyncCallback(void *);
 
 typedef struct {
     u8 pad[0x14];
@@ -25,129 +74,20 @@ typedef struct {
     Pair t[20];
 } Save;
 
-extern volatile u16 D_80135E30_vsyncFlags;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern void *D_80135E24_prevVSyncCallback;
 extern s16 D_80135E2E_padStateP2;
-extern s16 D_80135E2C_padState;
-extern s16 D_80135D98_bufIdx;
-extern volatile u16 D_80135E28_vsyncCount;
-extern s16 D_80135D1C_textTpage;
-extern s16 D_80135D30_textClut;
-extern s32 D_80135D04_options;
-extern s16 D_80135D06_optionsHigh;
-extern s16 D_80135D18_rosterCount;
-extern s16 D_80135D5C_bestPunchPower;
-extern s16 D_80135D54_bestTrainingHits;
-extern s32 *D_80135D48_models;
-extern s32 *D_80135D84_anims;
-extern s32 *D_80135D24_altBoneVerts;
 extern s32 *D_80135D14_bxfix;
-extern s16 D_80135E20_loadedModel[2];
-extern s16 D_80135E22_loadedModelP2;
-extern s32 *D_80135DBC_bxsndf;
-extern s16 D_80135DC6_seBank;
-extern s16 D_80135DC8_bgmBank;
-extern u16 D_80135D64_timTpage;
-extern u16 D_80135D58_timClut;
-extern u16 D_80135D66_timImageW;
-extern u16 D_80135D5A_timImageH;
-extern u16 D_80135D7C_timUv0;
-extern u16 D_80135D7E_timUv1;
-extern u16 D_80135D80_timUv2;
-extern u16 D_80135D82_timUv3;
-extern u16 D_80135E48_player1Boxer;
-extern s16 D_80135E4C_player2Boxer;
-extern s16 D_80135E2A_cpuStrength;
-extern s16 D_80135D0C_menuPadPort;
-extern s16 D_80135DC2_bgmIndex;
-
-extern MinigamePadAct D_8016A468_padAct[];
 extern u8 D_8016A46A_padActSmallMotor[];
-extern PadRecv D_8016A3A0_padBufs[2];
-extern DISPENV D_8016A478_dispEnvs[];
-extern DRAWENV D_8016A4D0_drawEnvs[];
-extern u32 D_801473D0_hudOts[][0x10];
-extern u32 D_801477A0_ots[][2][0x400];
 extern Blk14 D_8012EE7C_loadScreenSprites[];
-extern DR_ENV D_8016A3E8_drawEnvPrims[];
-extern DR_AREA D_8016A4A0_splitDrawAreas[][2];
-extern DR_OFFSET D_8016A588_splitDrawOffsets[][2];
 extern u8 D_8012ED2C_saveMagic[];
-extern s16 D_80135E78_roster[];
-extern s16 D_80135E50_bestKoTimes[];
 extern u16 D_8012ECA4_texTpageBits[];
-extern Tex D_80135EA0_textures[];
-extern Boxer D_80146380_boxers[];
-// D_8012EE60_bxsaruPackEntry: "..BXSARU.BIN;1", a Boxing_LoadFile_801112FC name: a leading 0 marks an entry of the pack file named
-// from +2, and [1] is the entry's index
-extern char D_8012EE60_bxsaruPackEntry[];
-extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
 extern char D_80100060_bxloadName[];
 extern char D_80100070_bxtimName[];
 extern char D_8010007C_bxsndfName[];
 extern char D_8010008C_bxsndName[];
 extern char D_80100098_bxfixName[];
-
-extern void Boxing_VSyncCallback_80113888(void);
-extern void Gcc_main_80100CB8(void);
-extern void ResetCallback(void);
-extern void ResetGraph(s32);
-extern void SetGraphDebug(s32);
-extern void SetVideoMode(s32);
-extern void InitGeom(void);
-extern void Boxing_InitHeap_80111D90(void);
-extern void Boxing_InitCd_80111EC4(void);
-extern void *VSyncCallback(void *);
-extern void PadInitDirect(void *, void *);
-extern void PadSetAct(s32, void *, s32);
-extern void PadStartCom(void);
-extern void ChangeClearPAD(s32);
-extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
-extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
-extern void ClearOTag(void *, s32);
-extern void Boxing_ClearVram_80111970(void);
-extern void DrawSync(s32);
-extern void Boxing_Free_80111EF0(void *);
-extern void SetDrawMode(void *, s32, s32, s32, s32);
-extern void VSync(s32);
-extern void PutDrawEnv(DRAWENV *);
-extern void DrawPrim(void *);
-extern void SetDispMask(s32);
-extern void SetDrawEnv(void *, DRAWENV *);
-extern void SetDrawArea(void *, RECT *);
-extern void SetDrawOffset(void *, Vec2s *);
-extern void Boxing_ResetRecords_801139A4(void);
-extern s32 strncmp(void *, void *, s32);
-extern void strncpy(void *, void *, s32);
-extern void Boxing_ApplySoundMode_8011218C(void);
-extern void Snd_Init_80127078(void);
-extern void Snd_SetTickRate_80127F58(s16 mode);
-extern void Snd_SetMasterVolume_80128098(s32, s32);
-extern s16 Snd_SetBankSEVolume_80128300(s16 id, s16 vol);
-extern void Snd_SetReverbType_80127CE8(s16 type);
-extern void Snd_SetReverbDepth_80127DAC(s16 left, s16 right);
-extern void Snd_SetReverbDelay_80127E3C(short value);
-extern void Snd_SetReverbFeedback_80127EE4(short value);
-extern s16 Snd_IsDmaBusy_801278B8(void);
-extern s16 Snd_SetSEVoiceLimit_80127C44(s16 limit);
-extern void Boxing_ResetBgm_80112208(void);
-extern void Boxing_InitStickTables_80110E80(s16 a, s16 b);
-extern void Boxing_PlayBgm_8011187C(s16 idx);
-extern s16 Boxing_RunGame_80116FCC(s16 arg);
-extern void Boxing_ClearScreen_801119F4(void);
-extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void Boxing_StopCrowdNoise_801104EC(void);
-extern void Boxing_ResetModeSelect_801107A0(void);
-extern s16 Boxing_ModeSelect_8010F348(s16 initial);
-extern s16 Boxing_Championship_801179EC(void);
-extern void Boxing_VsMode_80117D7C(void);
-extern void Boxing_Training_80117E3C(void);
-extern void Boxing_AdviceScreen_8010FAD8(void);
-extern s32 Snd_CloseBank_801278DC(s16 bank);
-extern void Snd_Shutdown_801273A4(void);
-extern void StopRCnt(s32);
-extern void PadStopCom(void);
-extern void StopCallback(void);
+extern s16 D_80135D06_optionsHigh; // not used by the code: declared for the name of this address (docs/naming.md)
 
 static inline void setbank(s16 i, s16 v) {
     if (D_80135E20_loadedModel[i] != v) {

@@ -2,14 +2,6 @@
 #include "libgpu.h"
 #include "mini3_libgpu.h"
 
-extern s16 D_8011644C_vramWidth;
-extern s16 D_8011644E_vramHeight;
-extern u32 LibGpu_get_cs_80109C1C(s16, s16);
-extern u32 LibGpu_get_ce_80109CB4(s16, s16);
-extern u32 LibGpu_get_ofs_80109D4C(u32 x, u32 y);
-extern u32 LibGpu_get_mode_80109BFC(s32, s32, s32);
-extern u32 LibGpu_get_tw_80109D68(RECT *);
-
 #define LIMIT(v, max) ((v) < 0 ? 0 : ((v) > (max) - 1 ? (max) - 1 : (v)))
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_13C0 (0x80029730): builds the DR_ENV packet PutDrawEnv sends.

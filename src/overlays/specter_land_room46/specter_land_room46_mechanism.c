@@ -12,11 +12,8 @@
 #include "roomobj.h"
 #include "player.h"
 #include "sound.h"
-
-extern s32 D_800EC2C4_playerPosX;
-extern u16 D_800E6A7E_zako0Status;
-
-extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
+#include "room46boss.h"
+#include "zako.h"
 
 s32 Mechanism_BossGateInit_8013D000(Mechanism *e) {
     RoomObj *obj;

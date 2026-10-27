@@ -1,27 +1,37 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_801403FC_terrainPrimBufs
+#define DECLARES_D_8014050C_courseLaps
+#define DECLARES_D_8014039C_courseMapW
+#define DECLARES_D_80140390_courseMapH
 #include "ctx.h"
 #include "ski.h"
+#include "libetc.h"
+
+// Declared as `u8 *D_801403FC_terrainPrimBufs` (ski.h declares `s32 D_801403FC_terrainPrimBufs`): the shipped code in
+// this file needs it.
+extern u8 *D_801403FC_terrainPrimBufs;
+
+// Declared as `s16 D_8014050C_courseLaps` (ski.h declares `s16 D_8014050C_courseLaps
+// __attribute__((section(".data")))`): the shipped code in this file needs it.
+extern s16 D_8014050C_courseLaps;
+
+// Declared as `s16 D_8014039C_courseMapW __attribute__((section(".data")))` (ski.h declares `s16
+// D_8014039C_courseMapW`): the shipped code in this file needs it.
+extern s16 D_8014039C_courseMapW __attribute__((section(".data")));
+
+// Declared as `u16 D_80140390_courseMapH __attribute__((section(".data")))` (ski.h declares `s16
+// D_80140390_courseMapH`): the shipped code in this file needs it.
+extern u16 D_80140390_courseMapH __attribute__((section(".data")));
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u16 D_8014030C_courseLapCounts[4];
+extern u8 D_80139A64_courseGrdNames[];
+extern u8 D_80139A04_courseBinNames[];
 
 typedef struct {
     s32 unk0;
     s32 timOfs;                         // byte offset of the TIM in the .GRD file
 } Hdr;
-
-extern s16 D_8014043A_course;
-extern u8 *D_801403FC_terrainPrimBufs;
-extern u16 D_8014030C_courseLapCounts[4];
-extern s16 D_8014050C_courseLaps;
-extern s16 D_80140508_loadedCourse;
-extern u8 *D_80140440_courseData;
-extern s16 D_801403E8_timImageW;
-extern u16 D_801403DA_timImageH;
-extern s16 D_8014039C_courseMapW __attribute__((section(".data")));
-extern u16 D_80140390_courseMapH __attribute__((section(".data")));
-extern u8 D_80139A64_courseGrdNames[];
-extern u8 D_80139A04_courseBinNames[];
-extern void Ski_PlayBGM_8011E9FC(s16 bgm);
-extern void Ski_BuildTerrain_80119268(u8 *data, s32 unused, s16 flag);
-extern void VSync(s32);
-extern void Ski_InitCourseData_8011A034(s16 idx);
 
 void Ski_LoadCourse_8011FF38(s16 course, s16 alt) {
     s32 base;

@@ -1,6 +1,13 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_AddPrim
+#define DECLARES_SetDrawMode
+#define DECLARES_D_80135D28_primCursor
 #include "ctx.h"
 #include "libgpu.h"
 #include "boxing.h"
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern Tex D_80136060_arrowTex;
 
 typedef struct {
     u8 tag0;
@@ -17,9 +24,16 @@ typedef struct {
     s16 h;
 } Spr;
 
+// Declared as `Spr *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// this file needs it.
 extern Spr *D_80135D28_primCursor;
-extern Tex D_80136060_arrowTex;
+
+// Declared as taking ot as s32 and p as Spr * (Sony's declaration in libgpu.h: void AddPrim(void *ot, void *p)): the
+// shipped code in this file needs it.
 extern void AddPrim(s32, Spr *);
+
+// Declared as taking p as Spr * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int dfe,
+// int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
 extern void SetDrawMode(Spr *, s32, s32, s32, s32);
 
 void Boxing_DrawArrows_80115334(RECT *o, s32 ot, u16 flags) {

@@ -1,18 +1,7 @@
 #include "ctx.h"
 #include "boxing.h"
 #include "boxing.h"
-
-extern u16 D_80135D08_gameFlags;
-extern u32 *D_80135D90_curOt;
-extern u32 *D_80135D94_curOt2;
-extern BoxingParticle D_80168970_particles[];
-extern MATRIX D_801360E0_camMatrix;
-extern MATRIX D_80147450_camMatrix2;
-extern void SetGeomScreen(s32);
-extern void SetGeomOffset(s32, s32);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void Boxing_DrawParticle_8010C1C8(BoxingParticle *, u32 *, s16);
+#include "libgte.h"
 
 void Boxing_DrawParticles_8010C420(s32 unused) {
     s16 f;

@@ -3,10 +3,18 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
+#include "libgte.h"
+#include "libc.h"
 
 // Declared as returning void and taking 3 arguments, argument 1 and argument 2 as VECTOR * (the definition returns
 // struct Vec and takes 2, struct Vec * and struct Vec *): the shipped code in this file needs it.
 void Boxing_CrossNormalize_8010A51C(VECTOR *, VECTOR *, VECTOR *);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_80135C24_ikBoneLengths[2];
+extern s16 D_8012CDC8_ikChain[];
+extern s16 D_8012CDF4_targetIkChain[];
+extern MATRIX D_8012CE14_rotX90Matrix;
 
 // The skeleton data (Boxer.skeleton): a bone count, then one 10-byte record per bone. Boxing_DrawBoxer_80101620
 // projects nverts vertices per bone; here ofs is the bone's offset from its parent (x and z negated).
@@ -24,20 +32,6 @@ typedef struct BoxerSkeleton {
 typedef struct {
     s16 m[3][3];
 } M33;
-
-extern void *memcpy(void *, const void *, unsigned int);
-extern s32 D_80135C24_ikBoneLengths[2];
-extern s16 D_8012CDC8_ikChain[];
-extern s16 D_8012CDF4_targetIkChain[];
-extern MATRIX D_8012CE14_rotX90Matrix;
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void MulMatrix(MATRIX *, MATRIX *);
-extern void ApplyMatrix(MATRIX *, SVECTOR *, VECTOR *);
-extern void VectorNormal(VECTOR *, VECTOR *);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern void MatrixNormal(MATRIX *, MATRIX *);
-extern s32 Boxing_Length3_801109D0(s32, s32, s32);
-extern s32 Boxing_TriangleLeg_80111C1C(s32, s32);
 
 void Boxing_PoseFromIK_8010AD80(Boxer *obj) {
     MATRIX m;

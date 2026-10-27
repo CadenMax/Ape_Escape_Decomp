@@ -2,16 +2,13 @@
 #include "libgpu.h"
 #include "banana.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80118CC9_partsLoaded;
 extern char D_80100078_headTimName[];
 extern char D_80100084_bodyTimName[];
 extern char D_80100090_ponponTimName[];
 extern char D_8010009C_leftTimName[];
 extern char D_801000A8_rightTimName[];
-
-extern void Banana_DancerReset_801026C0(BananaDancer *);
-extern void SetSemiTrans(void *, s32);
-extern void SetShadeTex(void *, s32);
 
 #define SETUV(p, u, v, w, h) \
     (p)->u0 = (u);           \

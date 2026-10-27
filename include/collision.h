@@ -99,6 +99,11 @@ extern s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z);
 #ifndef DECLARES_Collision_ShapeFilter_80079A88
 extern s32 Collision_ShapeFilter_80079A88(s32 shape, s16 flagged);
 #endif
+extern s32 Ground_CountQuery_80071D80(void);
+extern int Collision_Init_80071D9C(void);
+extern s32 Collision_Update_800724DC(void);
+extern s32 Pause_StopSounds_8007298C(void);
+extern s32 Pause_ResumeSounds_80072A2C(void);
 
 // src/game/collision/ground.c
 extern struct GroundNode *Ground_FindNode_8004F708(s16 *p);
@@ -107,6 +112,10 @@ extern s32 Ground_CurvedRampHeight_8004F9A4(struct RoomObj *o, Vec3i *p, Vec3i *
 extern s32 Ground_CurvedRampCentre_8004FE68(struct RoomObj *obj, struct PointXZ *out);
 extern s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, struct GroundBox *box, Vec3i *pos, s32 *height);
 extern s32 Ground_LyingTubeHeight_800500F8(s16 shape, struct GroundBox *box, Vec3i *pos, s32 *height);
+extern s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z);
+extern s32 Ground_RampObjHeight_8004F568(struct RoomObj *obj, Vec3i *pos);
+extern s32 Ground_HalfPlaneGate_8004FF40(struct RoomObj *obj, Vec3i *pos);
+extern s32 Collision_OverlapsHeight_800504B0(s32 y, s32 height, s32 shapeY, s32 shapeHeight);
 
 // src/game/rooms/room_area.c
 #ifndef DECLARES_Ground_HeightAt_800433D0
@@ -115,5 +124,9 @@ extern s16 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, struct GroundSlope *out
 #ifndef DECLARES_Ground_GetHeight_80043420
 extern s32 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 #endif
+extern void Room_SetAreaBoxes_800433A0(s32 *data);
+extern u8 *Room_BuildHalfMap_80043918(void);
+extern void RoomGrid_Draw_80043AAC(void);
+extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
 
 #endif

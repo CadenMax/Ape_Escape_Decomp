@@ -1,16 +1,11 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "libgte.h"
+#include "boxing.h"
 
-extern u8 *D_80135D84_anims;
-extern u16 D_80135D08_gameFlags;
-extern s16 D_8012CCF0_basePose[];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_8012CD10_basePose4X[];
 extern s16 D_8012CD12_basePose4Y[];
-extern s32 Boxing_Length3_801109D0(s32 x, s32 y, s32 z);
-extern s32 Boxing_Hypot_80111B30(s32, s32);
-extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void RotMatrix(SVECTOR *, MATRIX *);
 
 static __inline__ s16 angdiff(s32 a, s16 b) {
     s16 r;

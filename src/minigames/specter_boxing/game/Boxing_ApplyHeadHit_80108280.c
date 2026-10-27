@@ -1,9 +1,9 @@
 #include "ctx.h"
 #include "boxer.h"
+#include "libgte.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern SVECTOR D_80135DB0_headHitDir;
-extern SVECTOR *ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *); // ApplyMatrixSV
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *); // VectorNormalSS
 
 SVECTOR *Boxing_ApplyHeadHit_80108280(Boxer *obj, MATRIX *mat, SVECTOR *v, s16 scale) {
     MATRIX m;

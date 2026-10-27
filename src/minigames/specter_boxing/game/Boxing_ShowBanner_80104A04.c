@@ -1,13 +1,27 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_AddPrim
+#define DECLARES_SetDrawMode
+#define DECLARES_D_80135EA0_textures
 #include "ctx.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
 
-extern s32 D_8012C504_bannerLists[];
-extern s16 D_80135D0E_bannerTimer;
-extern s32 D_80135D10_bannerSprites;
+// Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void AddPrim(void *ot, void *p)):
+// the shipped code in this file needs it.
+extern void AddPrim();
+
+// Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int
+// dfe, int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
+extern void SetDrawMode();
+
+// Declared as `u16 D_80135EA0_textures[]` (boxing.h declares `Tex D_80135EA0_textures[]`): the shipped code in this
+// file needs it.
 // D_80135EA0_textures is a Tex array (boxing.h); this drawer reads an entry as eight halfwords (t[0] tpage, t[1] clut,
 // t[2] / t[3] image size, t[4] uv0): Tex member reads schedule differently in the bytes
 extern u16 D_80135EA0_textures[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_8012C504_bannerLists[];
 
 void Boxing_ShowBanner_80104A04(s16 idx, s16 val) {
     D_80135D0E_bannerTimer = val;

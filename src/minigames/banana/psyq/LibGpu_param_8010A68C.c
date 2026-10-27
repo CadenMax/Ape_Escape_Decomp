@@ -1,8 +1,11 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80116550_gpuStatus
 #include "ctx.h"
 #include "mini3_libgpu.h"
 
+// Declared as `u32 *D_80116550_gpuStatus` (mini3_libgpu.h declares `volatile u32 *D_80116550_gpuStatus`): the shipped
+// code in this file needs it.
 extern u32 *D_80116550_gpuStatus;
-extern u32 *D_8011654C_gpuData;
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_20C0: GP1 0x10 GPU-info read (same file: 8010A6BC wrapper that queues a command).
 u32 LibGpu_param_8010A68C(u32 cmd) {

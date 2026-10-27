@@ -14,6 +14,7 @@
 #include "card.h"
 #include "sound.h"
 #include "effect.h"
+#include "cd.h"
 
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
@@ -21,14 +22,6 @@ typedef struct Zone {
     s32 type;                           // trigger zone type
     u8 pad4[0x24];
 } Zone;
-
-extern s32 D_800EC310_playerStateFlags;
-extern u16 D_800AE9D0_rand1;
-
-extern s32 Sound_SetBGMVolume_80086488(s32 mode, s32 vol);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern s32 Room_SetRoom46Files_80010CDC(s32);
 
 s32 Mechanism_ProgressCutsceneInit_8013D000(Mechanism *self) {
     RoomObj *obj;

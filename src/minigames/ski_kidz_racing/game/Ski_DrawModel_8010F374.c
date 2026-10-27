@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "ski.h"
+#include "libgte.h"
 
 typedef struct {
     s32 sxy;
@@ -64,29 +65,6 @@ typedef struct {
 
 #define SCR ((Scr *)0x1F800000)
 #define ABS(x) ((x) < 0 ? -(x) : (x))
-
-extern SkiModelBone *D_8016F7B0_modelBones[6];
-extern SkiModel *D_8016F798_modelHeaders[6];
-extern s32 D_80173A88_modelBoneOrigins[6][32];
-extern MATRIX D_80142C08_viewMatrix;
-extern MATRIX D_80144E40_modelViewTrans;
-extern u16 D_80138658_modelBoneLists[];
-extern s16 D_8014039E_geomScreen;
-extern s32 D_801403CC_camDist;
-extern s32 D_80140468_modelViewX;
-extern s32 D_8014046C_modelViewZ;
-extern s16 D_80140460_modelPrimWords;
-extern u8 *D_80140464_modelPrimCursor;
-
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void MulMatrix(MATRIX *, MATRIX *);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 NormalClip(s32, s32, s32);
-extern s32 AverageZ3(s32, s32, s32);
-extern void AddPrim(u32 *, void *);
 
 // A packet cursor: one packet after another, of several kinds.
 typedef union {

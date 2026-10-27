@@ -11,11 +11,17 @@
 // or puts them elsewhere (the next vtable, D_801001A8 of Banana_DebugTextDestroy_801070B0, follows this one directly,
 // which one object allows), so they keep their own files. The file name is ours, from the Banana_Caption prefix; no
 // string names it. One setting builds the whole file: GCC 2.7.2 -O2 -G8 with maspsx.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES___builtin_delete
 #include "ctx.h"
 #include "banana.h"
 
-extern u8 D_80100198_captionVtable[];
+// Declared as taking no arguments (banana.h declares `void __builtin_delete(void *)`): the shipped code in this file
+// needs it.
 extern void __builtin_delete(void);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_80100198_captionVtable[];
 
 BananaCaption *Banana_CaptionCreate_801065F4(BananaCaption *self) {
     self->vtable = D_80100198_captionVtable;

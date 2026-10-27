@@ -2,11 +2,6 @@
 #include "libcd.h"
 #include "mini3_libcd.h"
 
-extern CdlCB D_801176F0_cdSyncCallback;
-extern s32 D_80117668_cdComNeedsSetloc[];
-extern u8 D_80117700_cdStatus;
-extern s32 CD_cw(u8, u8 *, u8 *, s32);
-
 static inline s32 cd_ctrl(u8 com, u8 *param, u8 *result) {
     CdlCB old = D_801176F0_cdSyncCallback;
     s32 cnt = 4;

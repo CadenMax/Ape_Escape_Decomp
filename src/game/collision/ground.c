@@ -12,6 +12,9 @@
 #include "game.h"
 #include "roomobj.h"
 #include "collision.h"
+#include "libc.h"
+#include "libgte.h"
+#include "matrix.h"
 
 // Declared as taking shape as s16 (the definition takes s32): the shipped code in this file needs it.
 s32 Collision_ShapeFilter_80079A88(s16 shape, s16 flagged);
@@ -91,6 +94,12 @@ typedef struct {
     s32 pos[3];
 } ShapeQuery;
 
+s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z);
+s32 Ground_RingObjHeight_8004F458(RoomObj *obj, Vec3i *pos, s32 *height);
+s32 Ground_RampObjTest_8004F534(RoomObj *obj, Vec3i *pos, s32 *height);
+s32 Ground_CurvedRampQuadrant_8004FCAC(RoomObj *o, Vec3i *p, s32 m, s16 *out);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern GroundNode *D_800B8DB4_groundNodes;
 extern s16 *D_800B8DB0_groundGrid;
 extern s32 D_800AF3CC_groundSlopeX;
@@ -99,25 +108,6 @@ extern GroundHit *D_800AF3C4_hitRecord;
 extern AreaResult *D_800AF3C8_areaResult;
 extern GroundShapeFn D_800AF260_groundShapes[];
 extern DiagonalOrients D_800A4ED0_diagonalOrients;
-
-extern s32 Ground_CountQuery_80071D80(void);
-extern s32 RoomObj_QuadrantBit_80088A94(s16, s16);
-extern s32 Vec_Length_80046638(s32, s32, s32);
-extern int abs(int);
-extern void VectorNormalS(VECTOR *, SVECTOR *);
-extern s32 ratan2(s32, s32);
-extern s32 SquareRoot0(s32);
-
-s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z);
-s32 Ground_RingObjHeight_8004F458(RoomObj *obj, Vec3i *pos, s32 *height);
-s32 Ground_RampObjTest_8004F534(RoomObj *obj, Vec3i *pos, s32 *height);
-s32 Ground_CurvedRampHeight_8004F9A4(RoomObj *o, Vec3i *p, Vec3i *q, s16 *out);
-s32 Ground_HalfPlaneGate_8004FF40(RoomObj *obj, Vec3i *pos);
-s32 Ground_ShapeHalfCylinder_8004FFE8(s16 shape, GroundBox *box, Vec3i *pos, s32 *height);
-s32 Ground_LyingTubeHeight_800500F8(s16 shape, GroundBox *box, Vec3i *pos, s32 *height);
-s32 Ground_RampObjHeight_8004F568(RoomObj *obj, Vec3i *pos);
-s32 Ground_CurvedRampQuadrant_8004FCAC(RoomObj *o, Vec3i *p, s32 m, s16 *out);
-s32 Ground_CurvedRampCentre_8004FE68(RoomObj *obj, PointXZ *out);
 
 s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
     s32 out[2];

@@ -1,7 +1,36 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_ApplyMatrixLV
+#define DECLARES_D_80135D48_models
+#define DECLARES_D_80135D90_curOt
+#define DECLARES_D_80135D94_curOt2
+#define DECLARES_D_80135D28_primCursor
 #include "ctx.h"
 #include "boxer.h"
 #include "gte_extra.h"
 #include "boxing.h"
+#include "libgte.h"
+
+// Declared as returning void and taking v0 as SVECTOR * (Sony's declaration in libgte.h: VECTOR *ApplyMatrixLV(MATRIX
+// *m, VECTOR *v0, VECTOR *v1)): the shipped code in this file needs it.
+extern void ApplyMatrixLV(MATRIX *, SVECTOR *, VECTOR *);
+
+// Declared as `u8 *D_80135D48_models` (boxing.h declares `s32 *D_80135D48_models`): the shipped code in this file needs
+// it.
+extern u8 *D_80135D48_models;
+
+// Declared as `s32 D_80135D90_curOt` (boxing.h declares `u32 *D_80135D90_curOt`): the shipped code in this file needs
+// it.
+extern s32 D_80135D90_curOt;
+
+// Declared as `s32 D_80135D94_curOt2` (boxing.h declares `u32 *D_80135D94_curOt2`): the shipped code in this file needs
+// it.
+extern s32 D_80135D94_curOt2;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_8012C46C_clearTiles[][16];
+extern s32 D_8012C514_downSpriteLists[];
+extern u8 D_8012F174_rotateStickText[];
+extern u8 D_8012C8B4_countDigitGlyphs[];
 
 // gte_rtps_zst (include/gte_extra.h): rtps, then the previous vertex's SZ3 (+ bias) stored as a u16 if it is in
 // 0..0xFFB, else 0 (the large case loads 0x0FFC0000, low half 0) -- same block as MINI2 Boxing_DrawModel_80104818
@@ -37,37 +66,9 @@ typedef struct {
     MATRIX p;
 } Work;
 
-extern u16 D_80135D08_gameFlags;
-extern s16 D_80135D0A_playerFlags;
-extern u8 *D_80135D48_models;
-extern s32 D_80135D90_curOt;
-extern s32 D_80135D94_curOt2;
-extern u32 *D_80135D50_hudOt;
-extern s16 D_80135D98_bufIdx;
-extern s16 D_80135D2C_downTimer;
-extern u16 D_80135D2E_downCount;
-extern s16 D_80135D30_textClut;
-extern s16 D_80135D1C_textTpage;
-extern u16 D_80135D00_frameCount;
+// Declared as `FT4 *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// this file needs it.
 extern FT4 *D_80135D28_primCursor;
-extern Boxer D_80146380_boxers[];
-extern MATRIX D_801360E0_camMatrix;
-extern MATRIX D_80147450_camMatrix2;
-extern u8 D_8012C46C_clearTiles[][16];
-extern s32 D_8012C514_downSpriteLists[];
-extern u8 D_8012C518_fontGlyphs[];
-extern u8 D_8012F174_rotateStickText[];
-extern u8 D_8012C8B4_countDigitGlyphs[];
-extern Tex D_80135EA0_textures[];
-
-extern void SetGeomScreen(s32);
-extern void SetGeomOffset(s32, s32);
-extern void SetRotMatrix(void *);
-extern void SetTransMatrix(void *);
-extern void AddPrim(u32 *, void *);
-extern void MatrixNormal(MATRIX *, MATRIX *);
-extern void MulMatrix(MATRIX *, MATRIX *);
-extern void ApplyMatrixLV(MATRIX *, SVECTOR *, VECTOR *);
 
 // model i of the scene's model file: its offset table gives each model's byte offset
 #define MDL(i) ((Mdl *)(D_80135D48_models + ((s32 *)D_80135D48_models)[i]))

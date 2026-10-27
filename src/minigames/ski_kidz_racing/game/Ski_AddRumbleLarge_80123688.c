@@ -1,6 +1,5 @@
 #include "ctx.h"
-
-extern s16 D_801404F4_rumbleLarge[2];
+#include "ski.h"
 
 void Ski_AddRumbleLarge_80123688(s32 idx, s16 val) {
     s16 *p = &D_801404F4_rumbleLarge[idx & 1];

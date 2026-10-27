@@ -1,12 +1,6 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
 
-extern volatile SioRegs *D_80118C64_sioRegs;
-extern volatile u32 *D_80118C60_intrStat;
-extern s32 D_8011CD80_sioTimerStart;
-extern s32 D_8011CD84_sioTimeout;
-extern s32 chkRC2wait(void);
-
 // Psy-Q LIBPAD _padSioRW (0.94 op match to main/mini1/mini2).
 s32 LibPad_padSioRW_8011295C(PadPort *p, s32 c) {
     s32 r;

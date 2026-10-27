@@ -2,10 +2,6 @@
 #include "minigame_heap.h"
 #include "ski.h"
 
-extern Block *D_801404B8_heapHead;
-extern u8 *D_801404BC_heapEnd;
-extern u8 *D_801404C0_heapHigh;
-
 void *Ski_Alloc_8011F054(s32 size) {
     Block *cur;
     Block *next;

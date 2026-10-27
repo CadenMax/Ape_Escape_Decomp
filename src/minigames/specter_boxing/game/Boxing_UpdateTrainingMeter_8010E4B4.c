@@ -1,24 +1,6 @@
 #include "ctx.h"
 #include "boxing.h"
 
-extern s16 D_80135C3C_digitDivisors2[4];
-extern s16 D_80135D54_bestTrainingHits;
-extern s16 D_80135D5C_bestPunchPower;
-extern s16 D_80135DD2_newRecordDelay;
-extern s16 D_80135DEC_trainingHits;
-extern s16 D_80135DEE_gaugeTarget;
-extern s16 D_80135DF0_gaugeNeedle;
-extern s16 D_80135DF2_gaugeHoldTimer;
-extern s16 D_80135DF4_newRecordBlink;
-extern s16 D_80135DF6_gaugeNeedleVel;
-extern s16 D_80135DF8_sessionMaxPower;
-extern s16 D_80135DFA_lastPunchPower;
-extern s16 D_80135DFC_lastPowerHoldTimer;
-extern BoxingNumber D_80168CB0_lastPowerNum[];
-extern BoxingNumber D_80168AD8_hitsNum[];
-extern BoxingNumber D_801687C0_bestPowerNum[];
-extern BoxingNumber D_80168E88_bestHitsNum[];
-
 static __inline__ void num_split(BoxingNumber *n, s16 v) {
     s16 i;
 

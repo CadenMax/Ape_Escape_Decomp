@@ -1,7 +1,11 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_801404F0_rumbleSmall
 #include "ctx.h"
+#include "ski.h"
 
+// Declared as `s16 D_801404F0_rumbleSmall[2]` (ski.h declares `s16 D_801404F0_rumbleSmall`): the shipped code in this
+// file needs it.
 extern s16 D_801404F0_rumbleSmall[2];
-extern s16 D_801404F4_rumbleLarge[2];
 
 void Ski_AddRumbleSmall_801236C8(s32 idx, s16 val) {
     idx &= 1;

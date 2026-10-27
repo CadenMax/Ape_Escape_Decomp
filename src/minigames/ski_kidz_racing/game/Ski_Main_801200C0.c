@@ -1,12 +1,26 @@
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_Fatal_8011F598
 #define DECLARES_Ski_LoadFile_8011E4E0
+#define DECLARES_PadInitDirect
+#define DECLARES_SetDrawMode
+#define DECLARES_strncmp
+#define DECLARES_strncpy
+#define DECLARES_StoreImage
+#define DECLARES_LoadImage
+#define DECLARES_D_80140354_hubMenuPack
+#define DECLARES_D_8014038C_courseSelectPack
+#define DECLARES_D_8014037C_charSelectPack
+#define DECLARES_D_80179BD0_padBufs
+#define DECLARES_D_80140348_replayOt2Buf
 #include "ctx.h"
 #include "skiracer.h"
 #include "libgpu.h"
 #include "ski.h"
 #include "minigame_pad.h"
 #include "pad.h"
+#include "libetc.h"
+#include "libgte.h"
+#include "libapi.h"
 
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Ski_Fatal_8011F598(void);
@@ -14,6 +28,46 @@ void Ski_Fatal_8011F598(void);
 // Declared as returning s32 * and taking name as void * and dst as s32 (the definition returns u8 * and takes char *
 // and u8 *): the shipped code in this file needs it.
 s32 *Ski_LoadFile_8011E4E0(void *name, s32 dst);
+
+// Declared as taking argument 1 as void * and argument 2 as void * (Sony's declaration in libpad.h: void
+// PadInitDirect(u8 *, u8 *)): the shipped code in this file needs it.
+extern void PadInitDirect(void *, void *);
+
+// Declared as taking argument 1 as void * and argument 2 as void * (Sony's declaration in libc.h: int strncmp(char *,
+// char *, int)): the shipped code in this file needs it.
+extern s32 strncmp(void *, void *, s32);
+
+// Declared as returning void and taking argument 1 as void * and argument 2 as void * (Sony's declaration in libc.h:
+// char *strncpy(char *, char *, int)): the shipped code in this file needs it.
+extern void strncpy(void *, void *, s32);
+
+// Declared as returning void and taking p as u16 * (Sony's declaration in libgpu.h: int StoreImage(RECT *rect, u32
+// *p)): the shipped code in this file needs it.
+extern void StoreImage(RECT *, u16 *);
+
+// Declared as returning void and taking p as u16 * (Sony's declaration in libgpu.h: int LoadImage(RECT *rect, u32 *p)):
+// the shipped code in this file needs it.
+extern void LoadImage(RECT *, u16 *);
+
+// Declared as `s32 D_80140354_hubMenuPack __attribute__((section(".data")))` (ski.h declares `s32
+// *D_80140354_hubMenuPack`): the shipped code in this file needs it.
+extern s32 D_80140354_hubMenuPack __attribute__((section(".data")));
+
+// Declared as `s32 D_8014038C_courseSelectPack __attribute__((section(".data")))` (ski.h declares `s32
+// *D_8014038C_courseSelectPack`): the shipped code in this file needs it.
+extern s32 D_8014038C_courseSelectPack __attribute__((section(".data")));
+
+// Declared as `s32 D_8014037C_charSelectPack __attribute__((section(".data")))` (ski.h declares `s32
+// *D_8014037C_charSelectPack`): the shipped code in this file needs it.
+extern s32 D_8014037C_charSelectPack __attribute__((section(".data")));
+
+// Declared as `PadRecv D_80179BD0_padBufs[2]` (ski.h declares `PadRecv D_80179BD0_padBufs[]`): the shipped code in this
+// file needs it.
+extern PadRecv D_80179BD0_padBufs[2];
+
+// Declared as `s32 D_80140348_replayOt2Buf` (ski.h declares `u8 *D_80140348_replayOt2Buf`): the shipped code in this
+// file needs it.
+extern s32 D_80140348_replayOt2Buf;
 
 typedef struct {
     u32 d[3];
@@ -34,111 +88,24 @@ typedef struct {
     Rec rec[3];
 } Save;
 
-extern void Gcc_main_80101198(void);
-extern void ResetCallback(void);
-extern void ResetGraph(s32);
-extern void SetGraphDebug(s32);
-extern void SetVideoMode(s32);
-extern void InitGeom(void);
-extern void Ski_InitHeap_8011F5C8(void);
-extern void Ski_InitCd_8011F170(void);
-extern void Ski_SeedRand_8011EF70(void);
-extern void Ski_InitTimeDigitTables_801017A0(void);
-extern void VSync(s32);
-extern s32 VSyncCallback(void *);
-extern void PadInitDirect(void *, void *);
-extern void PadSetAct(s32, void *, s32);
-extern void PadStartCom(void);
-extern void ChangeClearPAD(s32);
-extern void Ski_InitStickDeadzone_8011E064(s16 a, s16 b);
-extern void Ski_ClearVram_8011EB08(void);
-extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
-extern void SetDefDrawEnv(DRAWENV *, s32, s32, s32, s32);
-extern void DrawSync(s32);
+// Declared as taking p as DRMODE * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int dfe,
+// int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
 extern void SetDrawMode(DRMODE *, s32, s32, s32, s32);
-extern void PutDrawEnv(DRAWENV *);
-extern void DrawPrim(void *);
-extern void SetDispMask(s32);
-extern s32 strncmp(void *, void *, s32);
-extern void strncpy(void *, void *, s32);
-extern void Snd_Init_80132B98(void);
-extern void Snd_SetTickRate_80133A78(s16 mode);
-extern void Snd_SetMono_80133A6C(s16 on);
-extern void Snd_SetMasterVolume_80133BB8(s32, s32);
-extern void Snd_SetReverbType_80133808(s16 type);
-extern void Snd_SetReverbDepth_801338CC(s16 depthL, s16 depthR);
-extern void Snd_SetReverbDelay_8013395C(short value);
-extern void Snd_SetReverbFeedback_80133A04(short value);
-extern void Ski_Free_8011F244(void *);
-extern s16 Snd_IsDmaBusy_801333D8(void);
-extern s16 Snd_SetSEVoiceLimit_80133764(s16 limit);
-extern s16 Snd_SetBankSEVolume_80133E20(s16 id, s16 vol);
-extern void Ski_ApplySoundMode_8011F464(void);
-extern void Ski_ResetBGM_8011F4E4(void);
-extern s16 GetTPage(s32, s32, s32, s32);
-extern void StoreImage(RECT *, u16 *);
-extern void LoadImage(RECT *, u16 *);
-extern void Ski_LoadCourse_8011FF38(s16 course, s16 alt);
-extern s16 Ski_RunMode_80121244(s16 mode);
-extern void Ski_PlayBGM_8011E9FC(s16 bgm);
-extern s32 Snd_CloseBank_801333FC(s16 bank);
-extern void Snd_Shutdown_80132EC4(void);
-extern void StopRCnt(u32);
-extern void PadStopCom(void);
-extern void StopCallback(void);
 
-extern volatile u16 D_80140502_vsyncFlags;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_801404E0_prevVSyncCallback;
 extern s16 D_80140506; // set 0 here; nothing reads it
 extern s16 D_80140504; // set 0 here; nothing reads it
-extern s16 D_801404E4_vsyncCount;
-extern u16 D_8014040C_options;
-extern s16 D_80140438_frameCount;
-extern s32 D_801403C0_models;
-extern s32 D_80140440_courseData;
-extern s32 D_801403FC_terrainPrimBufs;
-extern s16 D_8014043A_course;
-extern s16 D_80140508_loadedCourse;
-extern s16 D_801403A0_player2Char;
-extern s16 D_80140380_player1Char;
-extern s16 D_801403B6_sameCharMode;
-extern s16 D_801404DE_hasReplay;
 extern u16 D_80140314_settingsToOptions[4];
 extern u16 D_8014031C_optionsToSettings[4];
-extern s16 D_801404D0_courseRanks[3];
-extern u16 D_801404D8_fastestLapHolders[3];
-extern u16 D_801404E8_record2Holders[3];
-extern u16 D_801404FC_recordTimeHolders[3];
 extern s32 *D_80140510_skfix;
-extern s32 *D_8014043C_sndTables;
-extern s16 D_8014037A_bgmBank;
-extern s16 D_80140370_seBank;
-extern s32 D_80140348_replayOt2Buf;
-extern s16 D_80140344_textTpage;
-extern u16 D_80140366_textClut;
-
-extern s32 D_80140354_hubMenuPack __attribute__((section(".data")));
-extern s32 D_8014038C_courseSelectPack __attribute__((section(".data")));
-extern s32 D_8014037C_charSelectPack __attribute__((section(".data")));
-
-extern MinigamePadAct D_80179C28_padAct[];
-extern PadRecv D_80179BD0_padBufs[2];
 extern u8 D_80179C2A_padActMotor0[];
-extern DISPENV D_80179C58_dispEnvs[];
-extern DRAWENV D_80179C80_drawEnvs[];
 extern u8 D_8010044C_skloadName[];
 extern u8 D_8010045C_sktimName[];
 extern u8 D_80100468_skfixName[];
 extern u8 D_80100474_sksndName[];
 extern PRIM14 D_80139B78_loadScreenSprites[];
-extern SkiRacer D_80141E30_racers[];
 extern u8 D_801399F8_saveSignature[];
-// Printed under "FASTEST LAP" (MINI1.EXE D_80139914_fastestLapStr); save words 0/1.
-extern SkiTime D_80179D68_fastestLapTimes[];
-// Second lap-time slot (save words 2/3), meaning not settled: see Ski_CourseSelect_8010560C.
-extern SkiTime D_80179C18_record2Times[];
-// Printed under "RECORD TIME" (MINI1.EXE D_80139904_recordTimeStr): the whole-race record; save words 4/5.
-extern SkiTime D_80179C38_recordTimes[];
 extern s16 D_80139BB4_textClutTints[];
 
 s32 Ski_Main_801200C0(void) {

@@ -16,6 +16,7 @@
 #include "collision.h"
 #include "mem.h"
 #include "roommodel.h"
+#include "libgte.h"
 
 // gte_stsxy3_s8 / gte_stsz3_s8 / gte_ldsxy3_s8 (include/gte_extra.h): SXY0-2 / SZ1-3 stored to (or SXY0-2 loaded from) three 8-byte SVECTOR slots through one pointer
 // gte_ldfc1 (include/gte_extra.h): the same register written to all three far-colour components
@@ -203,21 +204,16 @@ typedef struct {
     s16 vx;
 } ZTrip;
 
-extern AreaBoxList D_800B4DF0_areaBoxes;
-extern MATRIX D_800E7980_viewMatrix;
-extern u32 D_800AF0C0_gridNearUVs0[];
-extern u32 D_800AF100_gridNearUVs1[];
-extern u32 D_800AF140_gridFarUVs[];
-extern u8 *D_800EC414_gamePrim;
-
-s32 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 void Gfx_EmitDepthCuedGT4_80044F14(s32 mask);
-extern s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
 extern void Gfx_EmitDepthCuedG4_80045C04(void);
 
 // ---- Area boxes and ground height ----------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern AreaBoxList D_800B4DF0_areaBoxes;
+extern u32 D_800AF0C0_gridNearUVs0[];
+extern u32 D_800AF100_gridNearUVs1[];
+extern u32 D_800AF140_gridFarUVs[];
 
 // Installs the room's area boxes (room-file section type 8, via Room_Enter): count and pointer in
 // D_800B4DF0_areaBoxes. NULL clears it (Room_Enter first, and the results, briefing and new-gadget overlays). Their only reader is Room_AreaMaskAt_8004628C, which ORs the flags

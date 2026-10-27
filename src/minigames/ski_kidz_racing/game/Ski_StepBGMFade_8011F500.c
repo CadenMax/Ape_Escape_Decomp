@@ -1,8 +1,10 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80140430_bgmVolume
 #include "ctx.h"
 #include "ski.h"
 
-extern s16 D_80140420_bgmFadeStep;
-extern s16 D_80140372_bgmSeq;
+// Declared as `u16 D_80140430_bgmVolume` (ski.h declares `s16 D_80140430_bgmVolume`): the shipped code in this file
+// needs it.
 extern u16 D_80140430_bgmVolume;
 
 void Ski_StepBGMFade_8011F500(void) {

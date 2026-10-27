@@ -1,7 +1,5 @@
 #include "ctx.h"
-
-extern s16 D_8014040E_propTextCount;
-extern s16 D_801403D8_textGlyphCount;
+#include "ski.h"
 
 void Ski_ResetTextCounts_80109F58(void) {
     D_8014040E_propTextCount = 0;

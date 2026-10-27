@@ -7,13 +7,6 @@
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Boxing_UpdateTrainingTarget_8010806C(void);
 
-extern u16 D_80135D08_gameFlags;
-extern s16 D_80135D2C_downTimer;
-extern void Boxing_UpdateBoxerControl_801067FC(Boxer *);
-extern void Boxing_PoseFromAnim_8010A720(Boxer *o, s16 x, s16 y, s16 z, s32 facing, s32 fallAngle);
-extern void Boxing_UpdateBodyPoints_8010B960(Boxer *);
-extern void Boxing_PoseFromIK_8010AD80(Boxer *);
-
 void Boxing_UpdateBoxer_80108468(Boxer *o) {
     s16 t;
     s16 v;

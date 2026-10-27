@@ -1,9 +1,11 @@
 #include "ctx.h"
 #include "mini3_libgpu.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern void (*D_80118B88_vsyncCallbacks[8])(void);
 extern s32 D_80118BA8_vsyncCount;
 extern volatile u32 *D_80118BAC_rcnt1Mode;
+
 extern void InterruptCallback(s32, void (*)(void));
 
 void LibEtc_trapIntrVSync_801119A8(void);

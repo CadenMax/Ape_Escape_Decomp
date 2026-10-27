@@ -1,9 +1,20 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_AddPrim
+#define DECLARES_SetDrawMode
 #include "ctx.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
 
+// Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void AddPrim(void *ot, void *p)):
+// the shipped code in this file needs it.
+extern void AddPrim();
+
+// Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int
+// dfe, int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
+extern void SetDrawMode();
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Tex D_80136000_backdropTex;
-extern u32 *D_80135D50_hudOt;
 
 void Boxing_DrawBackdrop_8010CCCC(void) {
     s16 x;

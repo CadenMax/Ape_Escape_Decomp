@@ -1,6 +1,7 @@
 #include "ctx.h"
 #include "gte_extra.h"
 #include "boxing.h"
+#include "libgte.h"
 
 typedef struct {
     u16 vertCount;                      // vertex count: the rtps loop runs this many times
@@ -8,11 +9,6 @@ typedef struct {
     s32 unk4;
     s32 vertOfs;                        // byte offset of the SVECTOR vertex array from the model start
 } Mdl;
-
-extern void SetGeomScreen(s32);
-extern void SetGeomOffset(s32, s32);
-extern void SetRotMatrix(void *);
-extern void SetTransMatrix(void *);
 
 // No caller. Like Boxing_DrawModel_80104818 but with no depth bias: every vertex gets Z 0, so the whole model goes into one OT slot.
 void Boxing_DrawModelFlat_80104930(Mdl *m, void *mat, s32 ot) {

@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "banana.h"
-
-extern s32 rcos(s32);
-extern s32 rsin(s32);
+#include "libgte.h"
 
 void Banana_DancerArmRotate_80104DD4(BananaDancer *o, s32 i) {
     s16 a;

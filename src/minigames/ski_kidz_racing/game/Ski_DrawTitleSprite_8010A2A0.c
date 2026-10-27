@@ -1,15 +1,18 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetSprt
+#define DECLARES_D_801404D0_courseRanks
 #include "ctx.h"
 #include "sprt.h"
+#include "libgpu.h"
+#include "ski.h"
 
-extern u32 *D_801403A4_curOt;
-extern s16 D_801403D0_bufIdx;
-extern Sprt D_80142BE0_titleSprites[];
-extern DrMode D_80142BC8_titleDrawModes[];
-extern u16 D_801404D0_courseRanks[];
-extern void AddPrim(u32 *, void *);
+// Declared as taking p as Sprt * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this file
+// needs it.
 extern void SetSprt(Sprt *);
-extern void SetSemiTrans(Sprt *, s32);
-extern void SetShadeTex(Sprt *, s32);
+
+// Declared as `u16 D_801404D0_courseRanks[]` (ski.h declares `s16 D_801404D0_courseRanks[3]`): the shipped code in this
+// file needs it.
+extern u16 D_801404D0_courseRanks[];
 
 void Ski_DrawTitleSprite_8010A2A0(void) {
     u32 *t;

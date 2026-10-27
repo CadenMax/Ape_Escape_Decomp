@@ -1,6 +1,9 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+// Types other files define, for the prototypes below.
+struct IdleAnim;
+
 // Spike: D_800EC2A0_player, 0x14C bytes (Game_ResetActors_80010B50 clears 0x53 words).
 // The first 0x60 bytes are the object header shared with the monkeys
 // (include/monkey.h) and the RC car; the names there match. Several fields are
@@ -254,16 +257,76 @@ extern void Vec_TurnTowardXZ_80066CF0(SVECTOR *target, SVECTOR *dir, s32 step);
 extern void Player_SetRootMatrix_80066E0C(struct MatrixRot *m, s32 tx, s32 ty, s32 tz);
 extern void Player_SetSegment_80066EEC(Vec3u *a, Vec3u *b);
 extern void Player_SetPush_80066F4C(struct PushDir *dir, s32 timer);
+extern void Player_Update_800607E0(void);
+extern void Player_Draw_80063688(void);
+extern void Player_TryLedgeGrab_80063F24(void);
+extern void Player_SetState_80064268(s32 newState);
+extern void Player_SetClimb_80066E88(s16 x, s16 y, s16 z, s16 radius, s32 height, s32 toLedge);
+extern void Player_SetBounce_80066F94(void);
+extern s32 Gadget_CanSwitch_80066FB0(void);
+extern void Player_SwapStateForGadget_80067A7C(void);
+extern void Player_UpdateEyes_80067B50(void);
+extern void Player_SetEyeTexture_80067C68(s32 index);
+extern void Player_PlaySE_800689CC(s32 id);
+extern s32 Player_IsSwimming_80068BDC(void);
 
 // src/game/player/player_shot.c
 #ifndef DECLARES_Slingshot_DrawLockOnRing_80085ED8
 extern void Slingshot_DrawLockOnRing_80085ED8(s16 x, s16 y, s32 n);
 #endif
+extern void PlayerShots_Clear_80085300(void);
+extern s32 PlayerShot_Fire_80085700(void *pos, void *dir, s32 kind);
+extern void PlayerShots_Update_800857CC(void);
 
 // src/game/rooms/room_enter.c
 extern void Player_SetIdleAnim_80032AFC(struct ObjFileHdr *file);
 #ifndef DECLARES_Player_WarpToEntrance_80032D58
 extern s32 Player_WarpToEntrance_80032D58(s16 dirSign, s16 room, s16 entrance);
 #endif
+extern s32 Player_Init_8003274C(void);
+
+// src/game/enemies/zako_util.c
+extern s32 Player_IsWithinBoxXYZ_80056ECC(struct Zako *z, s32 range);
+
+// src/game/gadgets/gadget.c
+extern void Player_EndFreeze_8007BCFC(void);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+#ifndef DECLARES_D_800B4E30_idleAnim
+extern struct IdleAnim *D_800B4E30_idleAnim;
+#endif
+#ifndef DECLARES_D_800B4E40_playerFootPoint
+extern SVECTOR D_800B4E40_playerFootPoint;
+#endif
+#ifndef DECLARES_D_800B4E48_playerBodyPoint
+extern u8 D_800B4E48_playerBodyPoint[];
+#endif
+extern KakeruParams D_800EC0D0_kakeruParams;
+extern s32 D_800EC0D4_gravt;
+#ifndef DECLARES_D_800EC2C4_playerPosX
+extern s32 D_800EC2C4_playerPosX;
+#endif
+extern s32 D_800EC2C8_playerPosY;
+extern s32 D_800EC2CC_playerPosZ;
+extern s32 D_800EC2D4_playerMoveY;
+extern u32 D_800EC2F0_playerContact;
+#ifndef DECLARES_D_800EC2F8_playerFloorObj
+extern s16 D_800EC2F8_playerFloorObj;
+#endif
+extern u16 D_800EC2FE_playerState;
+#ifndef DECLARES_D_800EC300_playerDir
+extern u8 D_800EC300_playerDir[];
+#endif
+#ifndef DECLARES_D_800EC310_playerStateFlags
+extern s32 D_800EC310_playerStateFlags;
+#endif
+extern s16 D_800EC32C_playerBlendTimer;
+extern s16 D_800EC388_playerCookies;
+extern s16 D_800EC38A_playerHurtTimer;
+extern s8 D_800EC392_heldGadget;
+extern s16 D_800EC3A0_playerFlyTimer;
+extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
+extern SwimState D_800F5290_swim;
+extern s32 D_800F52A0_swimShotTimer;
 
 #endif

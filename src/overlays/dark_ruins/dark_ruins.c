@@ -8,6 +8,9 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Obj_ApplyVelocity_80055510
 #define DECLARES_Sound_SetSEPosVolume_80087C0C
+#define DECLARES_memset
+#define DECLARES_RotMatrixZYX
+#define DECLARES_Vec_Length_80046638
 #include "ctx.h"
 #include "zako.h"
 #include "zakoshots.h"
@@ -21,6 +24,9 @@
 #include "pad.h"
 #include "collision.h"
 #include "effect.h"
+#include "libgte.h"
+#include "libc.h"
+#include "matrix.h"
 
 // Declared as returning int and unprototyped (no argument conversions) (the definition returns void and takes Zako
 // *): the shipped code in this file needs it.
@@ -29,6 +35,18 @@ int Obj_ApplyVelocity_80055510();
 // Declared as taking handle and range as s32 (the definition takes them as short): the shipped code in this file
 // needs it.
 int Sound_SetSEPosVolume_80087C0C(int unused, s32 handle, s32 range, void *position);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *RotMatrixZYX(SVECTOR *r,
+// MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixZYX(SVECTOR *, s32);
+
+// Declared as taking 4 arguments (the definition: s32 Vec_Length_80046638(s32 x, s32 y, s32 z)): the shipped code in
+// this file needs it.
+extern s32 Vec_Length_80046638(s32, s32, s32, s32);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -65,42 +83,14 @@ typedef struct {
     s32 spinAdd;                        // +0x20 of D_801413F0_type20Stack: degrees per frame added to the base spin of 3; +2 after each knockout
 } Type20Stack;
 
-extern s16 D_800E78A0_zakoCount;
-extern u16 D_800AE9D0_rand1;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80141248_type1FDeathChunks[];
 extern ZakoType1AShot D_80141418_type1AShots[];
-extern s32 D_800EC2C8_playerPosY;
 extern u8 D_80141254_type1ADeathChunks[];
 extern Type20Stack D_801413F0_type20Stack;
 extern s32 D_80141408_type20StackSpin;
-extern u8 D_800E7861_zakoGenLive;
-extern u8 D_800B1D08_ringTemplate1[];
 extern s32 D_801413E8_fanSe;
 extern u8 D_80141240_fanPuffEffect[];
-extern s16 D_800EC2F8_playerFloorObj;
-extern s32 D_800EC2CC_playerPosZ;
-extern u8 D_800B1E04_waterRing[];
-extern Monkey D_800E55C0_monkeys[8];
-
-extern void Zako_SetAnimSet_80052154(Zako *, s32);
-extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void memset(void *, s32, s32);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern s32 Vec_Length_80046638(s32, s32, s32, s32);
-extern int abs(int);
-extern s32 Math_AngleXZ_80046360(s32, s32);
-extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
-extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
-extern void RotMatrixZYX(SVECTOR *, s32);
-extern s32 SquareRoot0(s32);
 
 static inline void set_y(RoomObj *o, s16 y) {
     o->y = y;

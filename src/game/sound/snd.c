@@ -14,8 +14,20 @@
 // Snd_CtlDataEntry, Snd_OpenSeq, Snd_SetTickRate (with Snd_GetActiveMask_800A23BC), Snd_SetBankSEVolume, Snd_StopOrPauseSeq and
 // Sound_StopAllSE need -mhard-float, and with it for the whole file Snd_UpdateVoices and Snd_StopSE change; both
 // parts use GCC 2.8.1 -O2 -G0 and GNU as. The file name is ours, from the Snd_ prefix; no string names it.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_EnableEvent
+#define DECLARES_Snd_LerpU8_800A0BEC
 #include "ctx.h"
 #include "sound.h"
+#include "libapi.h"
+
+// Declared as returning void and taking argument 1 as void * (Sony's declaration in libapi.h: s32 EnableEvent(s32)):
+// the shipped code in this file needs it.
+extern void EnableEvent(void *);
+
+// Declared as taking arg2 as u8 (the definition: u8 Snd_LerpU8_800A0BEC(u8 arg0, u8 arg1, s32 arg2, u8 arg3)): the
+// shipped code in this file needs it.
+extern u8 Snd_LerpU8_800A0BEC(u8, u8, u8, u8);
 
 // A program record (D_800B4EA8_sndProgram): an 8-byte head, then its tones.
 typedef struct SndProgram {
@@ -60,49 +72,7 @@ typedef union SndDmaQueue {
     u32 w[0x20][3];
 } SndDmaQueue;
 
-extern SndSeq D_800F5B80_sndSeqs[];
-extern SndCtl D_800F7680_sndCtl;
-extern SpuRegs *D_800E1934_spuRegs;
-extern u8 *D_800E1914_sndSeqData;
-extern SndChannel *D_800B4EA0_sndChannel;
-extern SndVoices D_800E08B0_sndVoices;
-extern u8 *D_800B4EA8_sndProgram;
-extern SndTone *D_800B4EB0_sndTone;
-extern u8 *D_800E1920_sndVelocityTable;
-extern u8 D_800B4250_panTable[][2];
-extern SndBanks D_800E1240_sndBanks;
-extern u16 *D_800E1924_sndVibWaveIndex;
-extern u8 *D_800E1928_sndVibWaveData;
-extern SndBankHdr *D_800F7688_sndBank[];
-extern SndBankHdr *D_800E1930_sndBankHeader;
-extern u16 *D_800E1918_sndProgramTable;
-extern u8 *D_800E191C_sndProgramTableCopy[];
-extern u8 *D_800B4EA4_sndCurData;
-extern u16 D_800B3990_sndPitchTable[];
-extern u8 D_800B3E50_sndPanCurve[];
-extern u16 *D_800E192C_sndSEMap;
-extern SndDmaQueue D_800E1840_sndDmaQueue;
-extern void (*D_800B4EAC_sndDmaCallback)(void);
-extern u8 D_800B44E2_sndMasterFadeCount;
-extern u32 *D_800E1910_spuDelayReg;
-extern u32 *D_800E1900_spuDmaMadr;
-extern u32 *D_800E1904_spuDmaBcr;
-extern u32 *D_800E1908_spuDmaChcr;
-extern volatile u32 *D_800E190C_dmaDpcr;
-extern s32 D_800B44E4_sndTickLock;
-extern Bytes16 D_800A6B80_spuDummyBlock; // 16 bytes of 0x07 (shift 7; flags 7 = loop start/end/repeat); Snd_Init uploads it to SPU address 0x1010
-extern s16 D_800F769C_sndDmaBusy;
-extern u16 D_800F76B0_sndReverbType;
-extern u16 D_800F76B2_sndMono;
-extern u16 D_800B4290_sndReverbTable[];
-
-extern u8 Snd_LerpU8_800A0BEC(u8, u8, u8, u8);
 extern void DMACallback(s32, void *);
-extern void EnterCriticalSection(void);
-extern void *OpenEvent(s32, s32, s32, s32);
-extern void EnableEvent(void *);
-extern void ExitCriticalSection(void);
-extern void CloseEvent(s32);
 
 void Snd_EvSENoteOn_8009C0DC(u8 seq);
 void Snd_EvNoteOn_8009C85C(u8 seq);
@@ -146,17 +116,47 @@ short Snd_MaxVolume_800A1254(short a, short b);
 s16 Snd_ApplyVolScale_800A12DC(u16 vol, s32 scale);
 s16 Snd_StartSpuDma_800A132C(u8 dir, u32 addr, u32 size, u32 spuAddr);
 s32 Snd_TickLock_800A1458(s32 lock);
-s16 Snd_QueueSpuWrite_800A1910(u32 src, u32 spu, u32 size);
-s16 Snd_GetDmaBusy_800A1B04(void);
-void Snd_SetReverbType_800A2110(s16 type);
-void Snd_SetReverbDepth_800A21D4(s16 depthL, s16 depthR);
 void Snd_SetReverbDelay_800A2264(short value);
 void Snd_SetReverbFeedback_800A230C(short value);
-void Snd_SetMasterVolume_800A24C0(s32 left, s32 right);
-s16 Snd_SetSeqVolume_800A2508(s16 seq, s16 vol);
-void Snd_StopOrPauseSeq_800A2C4C(s16 seq, s16 mode);
 
 // ---- The tick and note-on events -----------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern SndSeq D_800F5B80_sndSeqs[];
+extern SndCtl D_800F7680_sndCtl;
+extern SpuRegs *D_800E1934_spuRegs;
+extern u8 *D_800E1914_sndSeqData;
+extern SndChannel *D_800B4EA0_sndChannel;
+extern SndVoices D_800E08B0_sndVoices;
+extern u8 *D_800B4EA8_sndProgram;
+extern SndTone *D_800B4EB0_sndTone;
+extern u8 *D_800E1920_sndVelocityTable;
+extern u8 D_800B4250_panTable[][2];
+extern SndBanks D_800E1240_sndBanks;
+extern u16 *D_800E1924_sndVibWaveIndex;
+extern u8 *D_800E1928_sndVibWaveData;
+extern SndBankHdr *D_800F7688_sndBank[];
+extern SndBankHdr *D_800E1930_sndBankHeader;
+extern u16 *D_800E1918_sndProgramTable;
+extern u8 *D_800E191C_sndProgramTableCopy[];
+extern u8 *D_800B4EA4_sndCurData;
+extern u16 D_800B3990_sndPitchTable[];
+extern u8 D_800B3E50_sndPanCurve[];
+extern u16 *D_800E192C_sndSEMap;
+extern SndDmaQueue D_800E1840_sndDmaQueue;
+extern void (*D_800B4EAC_sndDmaCallback)(void);
+extern u8 D_800B44E2_sndMasterFadeCount;
+extern u32 *D_800E1910_spuDelayReg;
+extern u32 *D_800E1900_spuDmaMadr;
+extern u32 *D_800E1904_spuDmaBcr;
+extern u32 *D_800E1908_spuDmaChcr;
+extern volatile u32 *D_800E190C_dmaDpcr;
+extern s32 D_800B44E4_sndTickLock;
+extern Bytes16 D_800A6B80_spuDummyBlock; // 16 bytes of 0x07 (shift 7; flags 7 = loop start/end/repeat); Snd_Init uploads it to SPU address 0x1010
+extern s16 D_800F769C_sndDmaBusy;
+extern u16 D_800F76B0_sndReverbType;
+extern u16 D_800F76B2_sndMono;
+extern u16 D_800B4290_sndReverbTable[];
 
 void Snd_Tick_8009BB70(void) {
     SndSeq *p;

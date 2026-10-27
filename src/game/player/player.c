@@ -13,9 +13,21 @@
 // Player_UpdateGrabbed need MASPSX (the ASPSX 2.79 assembler) where GNU as fills a delay slot, and every other
 // function needs GNU as (with MASPSX for the whole file, Player_Update, the velocity limits and Player_UpdateSegment
 // change size). Both parts use GCC 2.8.1 -O2 -G0.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Gadget_SpawnHitSpheres_8007C4C8
 #define DECLARES_Ground_GetHeight_80043420
+#define DECLARES_CdIntToPos
+#define DECLARES_memset
+#define DECLARES_ScaleMatrix
+#define DECLARES_SetRotMatrix
+#define DECLARES_SetTransMatrix
+#define DECLARES_ScaleMatrixL
+#define DECLARES_D_800B4E88_tankRiddenCb
+#define DECLARES_D_800B4E80_boatRiddenCb
+#define DECLARES_D_800E7980_viewMatrix
+#define DECLARES_D_800E7DC0_projVerts
+#define DECLARES_D_800EC300_playerDir
+#define DECLARES_D_800F47F0_poseMats
 #include "ctx.h"
 #include "cd.h"
 #include "libcd.h"
@@ -33,6 +45,9 @@
 #include "matrix.h"
 #include "effect.h"
 #include "roommodel.h"
+#include "libgte.h"
+#include "libc.h"
+#include "rccar.h"
 
 // Declared as taking radius, attack and collFlags as s32 (the definition takes them as s16): the shipped code in this
 // file needs it.
@@ -40,6 +55,54 @@ void Gadget_SpawnHitSpheres_8007C4C8(s32 unused, s32 radius, s32 attack, s32 col
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
+
+// Declared as returning void and taking p as u8 * (Sony's declaration in libcd.h: CdlLOC *CdIntToPos(int i, CdlLOC
+// *p)): the shipped code in this file needs it.
+extern void CdIntToPos(s32, u8 *);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *ScaleMatrix(MATRIX *m, VECTOR
+// *v)): the shipped code in this file needs it.
+extern void ScaleMatrix(s32, VECTOR *);
+
+// Declared as taking m as s32 * (Sony's declaration in libgte.h: void SetRotMatrix(MATRIX *m)): the shipped code in
+// this file needs it.
+extern void SetRotMatrix(s32 *);
+
+// Declared as taking m as s32 * (Sony's declaration in libgte.h: void SetTransMatrix(MATRIX *m)): the shipped code in
+// this file needs it.
+extern void SetTransMatrix(s32 *);
+
+// Declared as returning void and taking v as Vec3i * (Sony's declaration in libgte.h: MATRIX *ScaleMatrixL(MATRIX *m,
+// VECTOR *v)): the shipped code in this file needs it.
+extern void ScaleMatrixL(MATRIX *, Vec3i *);
+
+// Declared as `void (*D_800B4E88_tankRiddenCb)(void)` (vehicle.h declares `void *D_800B4E88_tankRiddenCb`): the shipped
+// code in this file needs it.
+extern void (*D_800B4E88_tankRiddenCb)(void);
+
+// Declared as `void (*D_800B4E80_boatRiddenCb)(void)` (vehicle.h declares `void *D_800B4E80_boatRiddenCb`): the shipped
+// code in this file needs it.
+extern void (*D_800B4E80_boatRiddenCb)(void);
+
+// Declared as `s32 D_800E7980_viewMatrix[]` (roommodel.h declares `MATRIX D_800E7980_viewMatrix`): the shipped code in
+// this file needs it.
+extern s32 D_800E7980_viewMatrix[];
+
+// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts[];
+
+// Declared as `s16 D_800EC300_playerDir` (player.h declares `u8 D_800EC300_playerDir[]`): the shipped code in this file
+// needs it.
+extern s16 D_800EC300_playerDir;
+
+// Declared as `MATRIX D_800F47F0_poseMats` (roommodel.h declares `MATRIX D_800F47F0_poseMats[]`): the shipped code in
+// this file needs it.
+extern MATRIX D_800F47F0_poseMats;
 
 // An entry of a state table (PlayerAnimState) with its behaviour word readable by byte.
 typedef struct Anim {
@@ -214,128 +277,8 @@ typedef struct IdleAnim {
     s16 variant;                        // 0x86 idle animation variant 0-7 (also Game.lastIdleAnim)
 } IdleAnim;
 
-extern IdleAnim *D_800B4E30_idleAnim;
-extern void (*D_800B4E88_tankRiddenCb)(void);
-extern void (*D_800B4E80_boatRiddenCb)(void);
-extern CdManager D_800E3950_cd;
-extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
-extern Gadgets D_800F51E0_gadgets;
-extern HudPanels D_800F4E70_hudPanels;
-extern s32 D_800EC0D4_gravt;
-extern s32 D_800EC0F4_runsp;
-extern s32 D_800EC0EC_tobim;
-extern SwimState D_800F5290_swim;
-extern SurfaceGrip D_800AF040_surfaceGrip[];
-extern s32 D_800F4EA8_playerTransitions;
-extern void (*D_800B048C_playerActions[])(void);
-extern MATRIX D_800AE820_rotY30Pos;
-extern MATRIX D_800AE840_rotY30Neg;
-extern u8 D_800E69C2_camLookMode;
-extern SVECTOR D_800F4BF0_boneAngles[];
-extern s32 D_800E7980_viewMatrix[];
-extern s32 D_800E7DC0_projVerts[];
-extern s8 D_800EC392_heldGadget;
-extern s16 D_800F4E8E_playerBlink;
-extern s16 D_800EC388_playerCookies;
-extern s32 D_800F52A0_swimShotTimer;
-extern GadgetModel D_800EC1A0_waterNetModel;
-extern MATRIX D_800E9F00_gadgetBoneMat;
-extern GadgetModel D_800EC120_gadgetModels[];
-extern MATRIX D_800E9D20_boneMats[];
-extern s16 D_800EC300_playerDir;
-extern s16 D_800EC304_playerDirZ;
-extern u16 D_800EC2FE_playerState;
-extern s16 D_800EC32C_playerBlendTimer;
-extern PlayerAnimState *D_800F4EA4_playerStateTable;
-extern GameHi D_800F4410_gameHi;
-extern MATRIX D_800F47F0_poseMats;
-extern s32 (*D_800B035C_playerScriptCallbacks[])(void);
-extern s32 (*D_800B0378_playerConditions[])(void);
-extern s16 D_800F5224_clubSpinHold;
-extern u16 D_800AE9D0_rand1;
-extern unsigned char D_800EC2F3_playerContactByte3;
-extern s32 D_800EC2D4_playerMoveY;
-extern u8 D_800E69D6_camSlingshotAim;
-extern unsigned short D_800EC3D8_playerArea;
-extern u32 D_800EC2F0_playerContact;
-extern KakeruParams D_800EC0D0_kakeruParams;
-extern int (*D_800B03DC_playerCond25)(void);
-extern s32 D_800EC0DC_jump2;
-extern s32 D_800EC0E4_jump4;
-extern s32 D_800EC0E0_jump3;
-extern u16 D_800EC32E_playerAnimSpeed;
-extern int D_800EC314_playerTargetDir;
-extern s16 D_800F4E88_hudOxygen;
-extern s16 D_800F52A4_swimBoostTimer;
-extern u8 D_800EC38E_playerVelSettled;
-extern MatrixRot D_800EC334_playerRootMat;
-extern s32 D_800EC378_playerPushDir;
-extern s16 D_800EC38A_playerHurtTimer;
-extern u8 D_800EC390_playerHurtLatch;
-extern u8 D_800EC38F_playerKnockbackHits;
-extern s32 D_800B0344_contactVelScale[];
-extern ContactKnockback D_800B0330_contactKnockback[];
-extern s8 D_800E5483_padStickLeftY;
-extern MATRIX D_800AE880_rotY10Neg;
-extern MATRIX D_800AE860_rotY10Pos;
-extern u16 D_800E5558_padLeftState;
-extern s32 *D_800EC418_gameOt;
-extern s16 D_800EC3A0_playerFlyTimer;
-extern s32 D_800E5538_padHeld;
-
-extern int abs(int);
-extern s32 CdPosToInt(CdlLOC *pos);
-extern void CdIntToPos(s32, u8 *);
-extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
-extern s32 Game_NoQuitPending_8005DD14(void);
 extern void func_80142808(void);
-extern void Capture_Update_8007C300(void);
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void Player_GroundImpact_8006BFE4(void);
-extern void Player_Damage_8005E720(s32);
-extern s32 rsin(s32);
-extern s32 rcos(s32);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void Player_SwimBoostWake_8006BF70(void);
-extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
-extern void Player_StartHurtEffect_8006C348(int kind);
-extern void Camera_ExitLook_80048450(void);
-extern s32 Gadget_Switch_8007ACC4(s32, s32);
-extern void Player_SpawnPuff_8006B76C(void);
-extern void memset(void *, s32, s32);
-extern void ScaleMatrix(s32, VECTOR *);
-extern void SetRotMatrix(s32 *);
-extern void SetTransMatrix(s32 *);
-extern s32 Math_StepToward_800463C4(s32 cur, s32 target, s32 step);
-extern void Gadget_StopSounds_8007A1E0(s32);
-extern void WaterNet_ShotStart_8007C678(void);
-extern void WaterNet_ShotUpdate_8007C72C(void);
-extern void DashHoop_Update_800987C0(void);
-extern void Slingshot_UpdateGadget_8009AE40(void);
-extern void TimeNet_Draw_800990CC(void);
-extern void StunClub_Update_8009A8E0(void);
-extern void RCCar_DrawRemote_80099D24(void);
-extern void MagicPunch_Update_8007A574(void);
-extern void Propeller_Update_8009B2A0(void);
-extern void Radar_UpdateGadget_80099E50(void);
-extern void Player_TwoStepJumpBurst_8006C5EC(void);
-extern void Player_SplashIn_8006B8A8(void);
-extern void Radar_ResetGadget_80099E00(void);
-extern void Player_SplashOut_8006B9B0(void);
-extern void Slingshot_Fire_8007AAF8(void);
-extern void RotMatrixY(s32, MATRIX *);
-extern void Player_PushEffect_8006CEFC(s32 unused0, s32 unused1, s32 unused2);
-extern void VectorNormalS(VECTOR *, SVECTOR *);
-extern void Camera_EndRadarView_80048768(void);
-extern void Player_HitFlash_8006C320(void);
-extern void Player_SpawnSwimKnockbackEffect_8006C264(void);
-extern void SetDrawMove(void *, RECT *, s32, s32);
-extern void ScaleMatrixL(MATRIX *, Vec3i *);
-extern void Player_WarpInEffects_8006C98C(void);
-extern void Player_WarpOutEffects_8006CC88(void);
 
-void Player_Draw_80063688(void);
-void Player_SetState_80064268(s32 newState);
 void Player_RunStateScript_800644B4(Anim *tbl, u8 *script);
 void Player_CheckTransitions_80064A38(PlayerTransition *list);
 s32 PlayerCond_OnGround_80065344(void);
@@ -345,22 +288,51 @@ void PlayerAct_DeathInWater_800660F4(void);
 void PlayerAct_ResetOxygen_80066640(void);
 void Player_StartSlide_80066900(SVECTOR *normal);
 s32 Player_LimitVelChange_80066B3C(s32 maxDelta);
-void Vec_TurnTowardXZ_80066CF0(SVECTOR *target, SVECTOR *dir, s32 step);
 s32 Player_HandleContact_80067028(void);
 s32 Gadget_SwitchOnPress_800679D4(void);
-void Player_SwapStateForGadget_80067A7C(void);
-void Player_SetEyeTexture_80067C68(s32 index);
 void Player_UpdateClimb_80067D0C(void);
 void Player_UpdateSegment_80068244(void);
 void Player_UpdateGrabbed_80068694(void);
 void Player_UpdateIdleAnim_80068838(void);
-void Player_PlaySE_800689CC(s32 id);
 void Player_UpdateWarpIn_80068B3C(void);
 void Player_UpdateWarpOut_80068B7C(void);
-s32 Player_IsSwimming_80068BDC(void);
 void Player_SwimSound_80068C20(void);
 
 // ---- Per-frame update and draw -------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_800EC0F4_runsp;
+extern s32 D_800EC0EC_tobim;
+extern SurfaceGrip D_800AF040_surfaceGrip[];
+extern s32 D_800F4EA8_playerTransitions;
+extern void (*D_800B048C_playerActions[])(void);
+extern MATRIX D_800AE820_rotY30Pos;
+extern MATRIX D_800AE840_rotY30Neg;
+extern s16 D_800F4E8E_playerBlink;
+extern s16 D_800EC304_playerDirZ;
+extern PlayerAnimState *D_800F4EA4_playerStateTable;
+extern s32 (*D_800B035C_playerScriptCallbacks[])(void);
+extern s32 (*D_800B0378_playerConditions[])(void);
+extern s16 D_800F5224_clubSpinHold;
+extern unsigned char D_800EC2F3_playerContactByte3;
+extern unsigned short D_800EC3D8_playerArea;
+extern int (*D_800B03DC_playerCond25)(void);
+extern s32 D_800EC0DC_jump2;
+extern s32 D_800EC0E4_jump4;
+extern s32 D_800EC0E0_jump3;
+extern u16 D_800EC32E_playerAnimSpeed;
+extern int D_800EC314_playerTargetDir;
+extern s16 D_800F52A4_swimBoostTimer;
+extern u8 D_800EC38E_playerVelSettled;
+extern MatrixRot D_800EC334_playerRootMat;
+extern s32 D_800EC378_playerPushDir;
+extern u8 D_800EC390_playerHurtLatch;
+extern u8 D_800EC38F_playerKnockbackHits;
+extern s32 D_800B0344_contactVelScale[];
+extern ContactKnockback D_800B0330_contactKnockback[];
+extern MATRIX D_800AE880_rotY10Neg;
+extern MATRIX D_800AE860_rotY10Pos;
+extern u16 D_800E5558_padLeftState;
 
 // Spike's per-frame update in stages and the Time Station, called by
 // Game_InGame_8005BF90 on non-exit frames (transitionReq != 6) unless Game.freezeFlags (+0x8100) bit 0 is set (then

@@ -3,28 +3,33 @@
 // of the developers' original files, recovered from the link layout: nop padding closes the text on
 // both sides (1 word after Radar_DrawGadgetModel, 2 before Slingshot_UpdateGadget at 0x8009AE40); no
 // data of its own (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_RotTransSV
+#define DECLARES_D_800E9F00_gadgetBoneMat
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "game.h"
 #include "gadget.h"
 #include "sound.h"
 #include "roommodel.h"
+#include "libc.h"
+#include "libgte.h"
+#include "player.h"
 
-extern Gadgets D_800F51E0_gadgets;
-extern u16 D_800EC2FE_playerState;
-extern s16 D_800E5594_padRightSpin;
-extern GadgetModel D_800EC120_gadgetModels[];
+// Declared as taking v0 as void * and flag as SVECTOR * (Sony's declaration in libgte.h: void RotTransSV(SVECTOR *v0,
+// SVECTOR *v1, s32 *flag)): the shipped code in this file needs it.
+extern void RotTransSV(void *, SVECTOR *, SVECTOR *);
+
+// Declared as `MATRIX D_800E9F00_gadgetBoneMat[]` (roommodel.h declares `MATRIX D_800E9F00_gadgetBoneMat`): the shipped
+// code in this file needs it.
 extern MATRIX D_800E9F00_gadgetBoneMat[];
-extern MATRIX D_800F49D0_gadgetPoseMat;
+
+// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
 extern s32 D_800E7DC0_projVerts[];
 
-void StunClub_DrawModel_8009ACD4(MATRIX *mtx, MATRIX *poseMat, s32 stretch);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void RotTransSV(void *, SVECTOR *, SVECTOR *);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern void Trail_Push_8001F8D0(void);
-extern void Trail_Draw_8001F974(void);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_800E5594_padRightSpin;
 
 void StunClub_Update_8009A8E0(void) {
     SVECTOR sv;

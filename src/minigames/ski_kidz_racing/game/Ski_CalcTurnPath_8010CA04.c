@@ -3,15 +3,13 @@
 #define DECLARES_Ski_Sqrt_8011EECC
 #include "ctx.h"
 #include "ski.h"
+#include "libc.h"
 
 // Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
 s32 Ski_Atan2_8011DD7C(s32 x, s32 y);
 
 // Declared as returning long long (the definition returns s32): the shipped code in this file needs it.
 long long Ski_Sqrt_8011EECC(s32 n);
-
-extern s16 D_8013906C_sinTable[];
-int abs(int);
 
 //  returned as float bits: an SFmode return copy is a SUBREG, so local-alloc does not
 //    rewrite the out[0] store to use v0 (the only caller ignores the result)

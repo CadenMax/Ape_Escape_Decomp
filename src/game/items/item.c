@@ -5,6 +5,9 @@
 // text on both sides (2 words after Pause_DrawVolumeBar, 2 before Save_ClearCoins at 0x80084990), and
 // its rodata starts with that string on a padded 16-byte boundary at D_800A6240; its data
 // (D_800B2962) and bss (D_800BF060) are its own (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_RotTransPers
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "game.h"
 #include "player.h"
@@ -14,6 +17,18 @@
 #include "effect.h"
 #include "matrix.h"
 #include "roommodel.h"
+#include "libc.h"
+#include "libgte.h"
+#include "card.h"
+#include "hud.h"
+
+// Declared as returning s32 and taking v0 as void *, sxy as s32 *, p as s32 * and flag as s32 * (Sony's declaration in
+// libgte.h: s32 RotTransPers(SVECTOR *v0, s32 *sxy, s32 *p, s32 *flag)): the shipped code in this file needs it.
+extern s32 RotTransPers(void *, s32 *, s32 *, s32 *);
+
+// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts[];
 
 // One record of the room's .ITM file.
 typedef struct {
@@ -52,7 +67,11 @@ typedef struct Item {
     u8 timer;                           // 0x17 counts down from 0xF0 in state 1; the item is removed at 0 (Items_Update_80083D88); blinks while 1..45
 } Item;
 
-extern RCCar D_800F5AE0_rcCar;
+void Items_Spawn_80083914(s32 type, SVECTOR *pos, s32 mode, s32 slot);
+void Items_DrawModel_800846B0(s32 model, Item *item);
+void Items_DrawEnvModel_800847A8(s32 model, Item *item);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Item D_800BF060_items[];
 extern Item D_800BF360_risingCoin;
 extern u8 D_800BF398_itemFromRoom[];
@@ -60,37 +79,12 @@ extern u32 D_800BF378_itemsCollected[];
 extern char D_800A6240_strItemSightOverflow[];
 extern u8 D_800B2970_lifeDropCooldown;
 extern u8 D_800B2971_itemsSpawningRoom;
-extern u8 D_800B2972_coinRiseTimer;
 extern u8 D_800BF375; // set 0 by Items_SpawnRoom_80083540; nothing reads it
 extern u8 D_800BF3B8_dropTable; // an index into D_800B2962_dropTables, not a table
 extern u8 D_800B29E0_stageDropTable[];
 extern u8 D_800B2962_dropTables[][5][5];
 extern u8 D_800B2974_dropKinds[];
-extern s16 D_800EC388_playerCookies;
-extern u16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
-extern u32 D_800F5284_gadgetsOwned;
 extern s32 D_800EC088_fogStart;
-extern MATRIX D_800E7980_viewMatrix;
-extern s32 D_800E7DC0_projVerts[];
-extern GadgetModel D_800F4CF0_itemModels[];
-extern void *D_800EC418_gameOt;
-
-void Items_Spawn_80083914(s32 type, SVECTOR *pos, s32 mode, s32 slot);
-void Items_DrawModel_800846B0(s32 model, Item *item);
-void Items_DrawEnvModel_800847A8(s32 model, Item *item);
-extern s32 Stage_FirstRoom_8009772C(s32);
-extern s32 Stage_IsTimed_80097758(void);
-extern void printf(char *);
-extern s32 Save_RoomCoinTaken_800849D4(s32);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void Countdown_SetCoin_80098478(void);
-extern void SetRotMatrix(void *);
-extern void SetTransMatrix(void *);
-extern s32 RotTransPers(void *, s32 *, s32 *, s32 *);
-extern void Matrix_RotateY_80014770(s32, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
 
 // Spawns the room's pickups (the developers' "item.c") from its item file
 // D_800EC410_game+0x8250, whose header must read ".I" "TM". Items whose bit is set in

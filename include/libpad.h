@@ -27,4 +27,23 @@
 #define InfoActCurr 4
 #define InfoActSign 5
 
+// Functions, with the prototypes of Psy-Q's LIBPAD.H (~/ape-tools/psyq/v45/INCLUDE; MINI3 links Psy-Q 4.1, whose
+// LIBPAD.H declares them the same way), for the ones the game calls. Sony's long / u_long / u_short / u_char /
+// short are spelled s32 / u32 / u16 / u8 / s16 (same sizes and signedness). A file whose shipped code calls
+// one with another type declares it itself, and its prototype here is wrapped in #ifndef DECLARES_<name>
+// (docs/naming.md, Code style).
+#ifndef DECLARES_PadInitDirect
+void PadInitDirect(u8 *, u8 *);
+#endif
+void PadStartCom(void);
+void PadStopCom(void);
+int PadGetState(int);
+int PadInfoMode(int, int, int);
+int PadInfoAct(int, int, int);
+#ifndef DECLARES_PadSetActAlign
+int PadSetActAlign(int, u8 *);
+#endif
+int PadSetMainMode(int socket, int offs, int lock);
+void PadSetAct(int, u8 *, int);
+
 #endif // LIBPAD_H

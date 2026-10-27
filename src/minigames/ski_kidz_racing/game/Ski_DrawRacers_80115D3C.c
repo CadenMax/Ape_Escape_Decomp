@@ -1,28 +1,23 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_801403BA_courseMapCenterX
+#define DECLARES_D_801403BC_courseMapCenterY
 #include "ctx.h"
 #include "libgpu.h"
 #include "ski.h"
 
-extern u16 D_801403F8_raceFlags;
-extern s16 D_801403D0_bufIdx;
-extern s16 D_80140460_modelPrimWords;
-extern u8 *D_80140464_modelPrimCursor;
-extern s16 D_80140378_racerCount;
-extern s16 D_80140380_player1Char;
-extern u32 *D_801403A4_curOt;
-extern u8 D_8016F980_modelPrimBufs[];
+// Declared as `u16 D_801403BA_courseMapCenterX __attribute__((section(".data")))` (ski.h declares `s16
+// D_801403BA_courseMapCenterX`): the shipped code in this file needs it.
+extern u16 D_801403BA_courseMapCenterX __attribute__((section(".data")));
+
+// Declared as `u16 D_801403BC_courseMapCenterY __attribute__((section(".data")))` (ski.h declares `s16
+// D_801403BC_courseMapCenterY`): the shipped code in this file needs it.
+extern u16 D_801403BC_courseMapCenterY __attribute__((section(".data")));
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern SVECTOR D_8016F298_racerPointHistory[][8][4];
 
 // Split screen: the second view's model packets start this far into the frame's 0x2000-byte buffer.
 #define MODEL_PRIM_VIEW_BYTES 0x1000
-extern s16 D_80179D58_gridOrder[];
-extern SkiRacerRender D_80173980_racerRender[];
-extern void *D_80173D88_racerPoses[];
-extern SVECTOR D_8016F298_racerPointHistory[][8][4];
-extern u32 D_80144E98_modelOts[][2][0x40];
-// The course-map dots, TILEs (see Ski_InitRaceHud_80102018).
-extern TILE D_80142B28_courseMapDots[][5];
-extern u16 D_801403BA_courseMapCenterX __attribute__((section(".data")));
-extern u16 D_801403BC_courseMapCenterY __attribute__((section(".data")));
-extern void AddPrim(u32 *, void *);
 
 // Draws every racer for one view (Ski_DrawRacer_8011028C per racer) and, in view 0 when raceFlags & 0x140 (a race, or a replay with the HUD shown),
 // places each racer's map dot (red for player 1, green for the others). Ski_RaceLoop calls it once per view (views 0

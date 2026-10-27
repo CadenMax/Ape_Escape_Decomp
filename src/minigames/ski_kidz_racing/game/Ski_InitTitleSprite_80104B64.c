@@ -1,12 +1,16 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetSprt
+#define DECLARES_SetDrawMode
 #include "ctx.h"
 #include "mini2_sprt.h"
+#include "ski.h"
 
-extern Sprt D_80142BE0_titleSprites[];
-extern DrMode D_80142BC8_titleDrawModes[];
-
+// Declared as taking p as Sprt * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this file
+// needs it.
 extern void SetSprt(Sprt *);
-extern void SetSemiTrans(Sprt *, s32);
-extern void SetShadeTex(Sprt *, s32);
+
+// Declared as taking p as DrMode * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int dfe,
+// int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
 extern void SetDrawMode(DrMode *, s32, s32, s32, s32);
 
 void Ski_InitTitleSprite_80104B64(void) {

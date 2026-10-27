@@ -132,4 +132,116 @@ extern s32 LibPad_dirSendAuto_80114418(PadPort *p);
 extern void LibPad_dirRecvAuto_801144EC(PadPort *p);
 extern s32 LibPad_dirChkEngCmd_8011482C(PadPort *port);
 
+// src/minigames/banana/psyq/LibPad_padWaitRXready_80112DF8.c
+extern void LibPad_padWaitRXready_80112DF8(void);
+
+// src/minigames/banana/psyq/LibPad_port2PadInfo_801143C0.c
+extern u8 *LibPad_port2PadInfo_801143C0(s32 port);
+
+// src/minigames/banana/psyq/PadStartCom_80111DB4.c
+extern void PadStartCom_80111DB4(void);
+
+// src/minigames/banana/psyq/LibPad_cmdNext_80113784.c
+extern void LibPad_cmdNext_80113784(PadPort *p);
+
+// src/minigames/banana/psyq/PadGetState_80111E40.c
+extern s32 PadGetState_80111E40(s32 port);
+
+// src/minigames/banana/psyq/LibPad_padInitDirSeq_801143E4.c
+extern void LibPad_padInitDirSeq_801143E4(void);
+
+// src/minigames/banana/psyq/PadStopCom_80111DD4.c
+extern void PadStopCom_80111DD4(void);
+
+// src/minigames/banana/psyq/LibPad_isVsync_80112388.c
+extern s32 LibPad_isVsync_80112388(void);
+
+// src/minigames/banana/psyq/LibPad_padStopCom_8011263C.c
+extern void LibPad_padStopCom_8011263C(void);
+
+// src/minigames/banana/psyq/LibPad_execIntState_80112894.c
+extern void LibPad_execIntState_80112894(s32 port);
+
+// src/minigames/banana/psyq/LibPad_padSioRW_8011295C.c
+extern s32 LibPad_padSioRW_8011295C(PadPort *p, s32 c);
+
+// src/minigames/banana/psyq/LibPad_padSioRW2_80112B34.c
+extern s32 LibPad_padSioRW2_80112B34(PadPort *p, s32 out);
+
+// src/minigames/banana/psyq/LibPad_padSetVsyncParam_8011235C.c
+extern void LibPad_padSetVsyncParam_8011235C(void);
+
+// src/minigames/banana/psyq/LibPad_intPad_801123F0.c
+extern s32 LibPad_intPad_801123F0(void);
+
+// src/minigames/banana/psyq/LibPad_padSendAtLoadInfo_80112E60.c
+extern void LibPad_padSendAtLoadInfo_80112E60(PadPort *p);
+
+// src/minigames/banana/psyq/PadInitDirect_80113D84.c
+extern void PadInitDirect_80113D84(u8 *buf0, u8 *buf1);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+#ifndef DECLARES_D_80118C00_padFuncNextPort
+extern void (*D_80118C00_padFuncNextPort)(s32);
+#endif
+#ifndef DECLARES_D_80118C04_padFuncClrInfo
+extern void (*D_80118C04_padFuncClrInfo)(PadPort *);
+#endif
+#ifndef DECLARES_D_80118C08_padFuncGetTxd
+extern s32 (*D_80118C08_padFuncGetTxd)(PadPort *, s32);
+#endif
+#ifndef DECLARES_D_80118C0C_padFuncCurrLimit
+extern void *D_80118C0C_padFuncCurrLimit;
+#endif
+#ifndef DECLARES_D_80118C14_padFuncPort2Info
+extern PadPort *(*D_80118C14_padFuncPort2Info)();
+#endif
+extern s32 (*D_80118C18_padFuncSendAuto)();
+#ifndef DECLARES_D_80118C1C_padFuncChkEng
+extern void *D_80118C1C_padFuncChkEng;
+#endif
+#ifndef DECLARES_D_80118C20_padFuncRecvAuto
+extern void *D_80118C20_padFuncRecvAuto;
+#endif
+#ifndef DECLARES_D_80118C24_padFuncClrCmdNo
+extern void *D_80118C24_padFuncClrCmdNo;
+#endif
+#ifndef DECLARES_D_80118C34_padPorts
+extern PadPort *D_80118C34_padPorts;
+#endif
+#ifndef DECLARES_D_80118C38_padIntExec
+extern s32 D_80118C38_padIntExec;
+#endif
+extern s32 D_80118C40_padSioChan;
+extern s32 D_80118C44_padSioState;
+extern s32 D_80118C4C_padModeMtap;
+extern s32 D_80118C50_padChanStart;
+extern s32 D_80118C54_padChanStop;
+extern s32 D_80118C58_padFixResult[];
+#ifndef DECLARES_D_80118C60_intrStat
+extern volatile s32 *D_80118C60_intrStat;
+#endif
+#ifndef DECLARES_D_80118C64_sioRegs
+extern SioRegs *D_80118C64_sioRegs;
+#endif
+extern s32 D_80118C68_padVsyncFlag;
+extern s32 D_80118C78_sioBytesLeft;
+extern s32 D_80118C80_sendAuto;
+#ifndef DECLARES_D_8011CAE0_vsyncParam
+extern u8 D_8011CAE0_vsyncParam[];
+#endif
+extern s32 D_8011CAF0_padRestPeriod[];
+#ifndef DECLARES_D_8011CBA0_padPortBufs
+extern PadPort D_8011CBA0_padPortBufs[];
+#endif
+extern s32 D_8011CD80_sioTimerStart;
+extern s32 D_8011CD84_sioTimeout;
+
+// Psy-Q internals the library's functions call (no Sony header declares them; the types are the callers').
+extern void ChangeClearRCnt(s32, s32);
+extern void SysDeqIntRP(s32, void *);
+extern s32 _padClrIntSio0(void);
+extern s32 chkRC2wait(void);
+extern void setRC2wait(s32);
+
 #endif // MINI3_LIBPAD_H

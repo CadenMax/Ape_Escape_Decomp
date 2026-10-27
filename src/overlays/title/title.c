@@ -7,8 +7,11 @@
 // layout shows. The file name is ours: no string in the overlay names a source file. It builds in 2 parts
 // (docs/build.md), because no single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2
 // -G0 and gas; Title_Main_80136000, Title_LoadModels_80136AC0: GCC 2.8.1 -O2 -G0 -mhard-float with gas.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Sound_SetStereo_80087D3C
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "roomgrid.h"
 #include "tag24.h"
@@ -25,9 +28,22 @@
 #include "effect.h"
 #include "sound.h"
 #include "debug.h"
+#include "libgte.h"
+#include "libetc.h"
+#include "room.h"
+#include "mem.h"
+#include "hud.h"
 
 // Declared as taking stereo as s32 (the definition takes s16): the shipped code in this file needs it.
 s32 Sound_SetStereo_80087D3C(s32 stereo);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
 
 #define PRESSED(m) ((D_800E53E0_pad.changed & D_800E53E0_pad.held) & (m))
 
@@ -107,29 +123,19 @@ typedef struct {
     s16 w, h;
 } TSprt;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80137848_titleLoadList[];
 extern s32 D_80137830_subState;
 extern short D_80137838_fadeState;
 extern short D_8013783A_fadeLevel;
 extern s16 D_8013783C_idleTimer;
-extern s32 D_800A8B38_demoPlaying;
-extern ModeSprite *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern s16 D_800E798E_viewMatrixM21;
 extern u32 D_80137868_groundScroll;
 extern u8 D_80137980_groundModel[];
-extern MATRIX D_800E7DC0_projVerts;
 extern Actor D_80137870_actors[2];
 extern GadgetModel D_801379C0_attachModels[2];
-extern MATRIX D_800E9D20_boneMats[];
-extern MATRIX D_800F47F0_poseMats[];
-extern s32 D_800F4670_cameraEye;
-extern s32 D_800F4678_cameraAt;
-extern s32 D_800EC3F0_cameraRot;
 extern RoomModel D_801378C0[]; // not an object of its own: Title_LoadModels_80136AC0 only uses [6] (0x801378C0 + 6 * 0x20 = D_80137980_groundModel), so the base lies 0xC0 bytes before it, inside D_80137870_actors
 extern s32 D_8013786C_cursor;
 extern s32 D_80137834_optionRow;
-extern s32 D_800E55A0_padActionStickMode;
 extern char D_80137778_strVibPow[];
 extern char D_80137788_strOptionMenu[];
 extern char D_801377A0_strActionStick[];
@@ -143,32 +149,9 @@ extern char D_801377E4_strVibration[];
 extern char D_801377F4_strVibrationTest[];
 extern char D_80137808_strRemoteVib[];
 
-extern s32 Game_ResetNewGame_8005CE24(void);
-extern void SetGeomScreen(s32);
-extern void ClearImage(void *, s32, s32, s32);
-extern void DrawSync(s32);
-extern void Cd_Manage_800125B8(void);
-extern void VSync(s32);
-extern void Effects_Init_80069560(void);
-extern void Room_ApplyFog_80032418(void);
-extern void DebugText_Reset_8008C470(void);
-extern s32 Sound_FadeOutBGM_800876E4(void);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern s32 Sound_StopAndUnload_800870A8(s32 mode);
-extern s32 Load_StartTable_80011104(s32 kind, s32 n);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 rsin(s32);
-extern s32 rcos(s32);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void Mem_Init_8008C0FC(void);
-extern void DebugText_SetPosThunk_8008CD40(s32, s32);
-extern void Pad_DebugSticks_8005EF58(void);
-extern void Pad_DebugGraph_8005ECCC(void);
+// Declared as `ModeSprite *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this
+// file needs it.
+extern ModeSprite *D_800EC414_gamePrim;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

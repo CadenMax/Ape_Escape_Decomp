@@ -118,6 +118,13 @@ struct TransMatrixHalves;
 // src/game/effects/effect.c
 extern void Effect_SpawnFrom_8006974C(s32 id, Vec3s *pos, void *scripts, s16 **table);
 extern void Effect_Spawn_80069918(s32 id, void *pos);
+extern void Effects_Init_80069560(void);
+extern void Effect_SpawnXYZ_80069944(int id, s16 x, s16 y, s16 z);
+extern void Effects_Update_80069C4C(void);
+extern void Effects_ClearPools_8006AA10(void);
+extern void Effects_UpdatePools_8006AA58(void);
+extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
+extern void Effect_SpawnAtPlayer_8006AB70(void);
 
 // src/game/effects/effect_particle.c
 extern void Effect_SpawnPuff_8006D5A8(struct PuffBytes *pos);
@@ -151,6 +158,7 @@ extern void Effect_SpawnZigzag_80070BD0(void *pos, u8 posIsVector, s32 tmplFlags
 extern void Effect_UpdateZigzags_80070DF4(void);
 extern void Effect_ClearDebris_80071158(void);
 extern void Effect_UpdateDebris_800713D0(void);
+extern void Effect_SpawnDebris_80071180(Vec3s *pos, s32 model);
 
 // src/game/effects/player_effect.c
 extern void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag);
@@ -162,5 +170,44 @@ extern void Player_UpdateEffects_8006B860(void);
 extern void Capture_StartEffects_8006C704(struct CapturePosArg *pos);
 extern void Capture_UpdateEffects_8006C734(void);
 extern void RCCar_SetSignalOrigin_8006D01C(struct TransMatrixHalves *mat);
+extern void Effect_GroundImpact_8006B5D0(s16 x, s16 y, s16 z);
+extern void Player_SpawnPuff_8006B76C(void);
+extern void Player_ResetEffects_8006B83C(void);
+extern void Player_SplashIn_8006B8A8(void);
+extern void Player_SplashOut_8006B9B0(void);
+extern s32 Player_IsUnderwater_8006BA58(void);
+extern void Player_SwimBoostWake_8006BF70(void);
+extern void Player_GroundImpact_8006BFE4(void);
+extern void Boat_UpdateSplashes_8006C018(void);
+extern void Player_SpawnSwimKnockbackEffect_8006C264(void);
+extern void Player_HitFlash_8006C320(void);
+extern void Player_StartHurtEffect_8006C348(int kind);
+extern void Player_TwoStepJumpBurst_8006C5EC(void);
+extern void Player_WarpInEffects_8006C98C(void);
+extern void Player_WarpOutEffects_8006CC88(void);
+extern void Player_GadgetSwitchGlow_8006CE40(void);
+extern void Player_PushEffect_8006CEFC(s32 unused0, s32 unused1, s32 unused2);
+extern void Propeller_FlightParticles_8006CF50(void);
+extern void RCCar_ResetSignal_8006D004(void);
+extern void RCCar_DrawSignal_8006D0A4(void);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+#ifndef DECLARES_D_800B1C58_stripTextures
+extern u8 D_800B1C58_stripTextures[];
+#endif
+#ifndef DECLARES_D_800B1C70_boltStripTex
+extern u8 D_800B1C70_boltStripTex[];
+#endif
+#ifndef DECLARES_D_800B1CB4_ringTemplates
+extern u8 D_800B1CB4_ringTemplates[];
+#endif
+#ifndef DECLARES_D_800B1D08_ringTemplate1
+extern u8 D_800B1D08_ringTemplate1[];
+#endif
+extern RingEffect D_800B1D5C_ringTemplate2[];
+extern u8 D_800B1DB0_ringTemplate3[];
+extern u8 D_800B1E04_waterRing[];
+extern u8 D_800B1FFC_explosionDisc[];
+extern s16 D_800B4E50_waterSurfaceY;
 
 #endif

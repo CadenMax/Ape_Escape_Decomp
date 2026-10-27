@@ -2,12 +2,6 @@
 #include "skiracer.h"
 #include "ski.h"
 
-extern s16 D_801403AC_loopSoundCount;
-extern SkiLoopSound D_80141D80_loopSounds[];
-extern SkiLoopVoices D_8016F258_loopSEVoices[];
-extern void Snd_SetSEVolScale_80134D18(s16 seq, s16 volL, s16 volR);
-extern void Snd_SetSEPitchScale_80134DA4(s16 seq, s32 scale);
-
 void Ski_MixLoopSE_80112454(void) {
     s16 sel[4];
     s16 mask;

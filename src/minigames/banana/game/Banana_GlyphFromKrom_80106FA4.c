@@ -1,6 +1,11 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_Krom2RawAdd
 #include "ctx.h"
 #include "banana.h"
+#include "libapi.h"
 
+// Declared as `u16 *Krom2RawAdd(s32)` (libapi.h declares `s32 Krom2RawAdd(u32)`): the shipped code in this file needs
+// it.
 extern u16 *Krom2RawAdd(s32);
 
 void Banana_GlyphFromKrom_80106FA4(void *unused, u8 *name, u16 *dst) {

@@ -1,21 +1,18 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
 #include "ctx.h"
 #include "banana.h"
+#include "libgte.h"
+#include "libc.h"
 
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *, s32, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u16 D_80118CF0_dancerButtons;
 extern u8 D_80118CCC_l1Held;
 extern u8 D_80118CCD_r1Held;
-
-extern void *memset(void *, s32, s32);
-extern s32 ratan2(s32, s32);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-// Sony's abs (LIBC2), called: cc1 expands a direct abs() as its built-in, so each call
-// goes through a pointer of the same type to keep the jal the shipped code has
-extern s32 abs(s32);
-extern void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s32 x, s32 y, s32 unused, s32 ang);
-extern s32 Banana_DancerLiftFoot_8010415C(BananaDancer *o, s32 i, u8 *out);
-extern void Banana_DancerBounce_80103E5C(BananaDancer *);
-extern u8 Banana_DancerJump_80103F58(BananaDancer *o, u8 flag, u8 *pkt);
 
 void Banana_DancerControl_80102C50(BananaDancer *o, BananaPad *pad) {
     u8 buf[4];

@@ -1,5 +1,8 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Boxing_PrintBoxerName_80104BE4
+#define DECLARES_VSync
+#define DECLARES_AddPrim
+#define DECLARES_SetDrawMode
 #include "ctx.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
@@ -7,6 +10,18 @@
 
 // Declared as taking x, y and id as s32 (the definition takes them as s16): the shipped code in this file needs it.
 void Boxing_PrintBoxerName_80104BE4(s32 x, s32 y, s32 id);
+
+// Declared as returning void (Sony's declaration in libetc.h: int VSync(int mode)): the shipped code in this file needs
+// it.
+extern void VSync(s32);
+
+// Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void AddPrim(void *ot, void *p)):
+// the shipped code in this file needs it.
+extern void AddPrim();
+
+// Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int
+// dfe, int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
+extern void SetDrawMode();
 
 typedef struct {
     s16 tpage;                          // tpage (TIM tpage | D_8012ECA4_texTpageBits[i]); passed to SetDrawMode
@@ -50,31 +65,12 @@ typedef struct {
     s16 h;
 } Tile;
 
-extern u32 *D_80135D50_hudOt;
-extern s16 D_80135D98_bufIdx;
-extern s16 D_80135D1A_sceneTimer;
-extern u16 D_80135D00_frameCount;
-extern s16 D_80135D08_gameFlags;
-extern s32 D_80135D20_padHeld;
-extern s16 D_80135DC2_bgmIndex;
-extern s16 D_80135DCC_bgmVolume;
-extern s32 D_80135D8C_padPressed;
-extern u32 D_801473D0_hudOts[][0x10];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Menu D_8012F140_ladderWinLossText[];
 extern Menu D_8012F160_ladderKoText[];
-extern BoxingLadderSlot D_80147770_ladder[];
 extern Cell D_8012CF84_ladderPlaceSprites[];
 extern s32 D_8012CFE4_ladderRowColors[];
 extern TexS D_80135FD0_ladderTex;
-extern void Boxing_ClearOTs_80117EC4(void);
-extern void SetDispMask(s32);
-extern s32 DrawSync(s32);
-extern void VSync(s32);
-extern void Boxing_PlayBgm_8011187C(s16 idx);
-extern void Boxing_FadeOutBgm_801121B4(s16 frames);
-extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
-extern void Boxing_DrawBackdrop_8010CCCC(void);
-extern s16 Boxing_PlaySE_80112038(s16 idx);
 
 s32 Boxing_LadderScreen_8010EFBC(s16 sel) {
     Menu *m1;

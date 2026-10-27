@@ -3,8 +3,6 @@
 #include "banana.h"
 #include "mini3_libgpu.h"
 
-extern void DrawSync_8010886C(s32);
-
 void Banana_CaptionHighlight_80106A50(BananaCaption *self, u16 color) {
     RECT r;
     s32 n;

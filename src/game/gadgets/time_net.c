@@ -3,10 +3,18 @@
 // files, recovered from the link layout: nop padding closes the text on both sides (2 words after
 // DashHoop_Draw, 2 before RCCar_Spawn at 0x80099440); its rodata (D_800A6910, 16-aligned) and bss
 // (D_800E0890) are its own (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_RotTransSV
 #include "ctx.h"
 #include "gadget.h"
 #include "roommodel.h"
 #include "matrix.h"
+#include "libgte.h"
+#include "game.h"
+
+// Declared as taking flag as SVECTOR * (Sony's declaration in libgte.h: void RotTransSV(SVECTOR *v0, SVECTOR *v1, s32
+// *flag)): the shipped code in this file needs it.
+extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
 
 // The Time Net's model (D_800E0890_timeNetModel, 0x100 bytes; Model_Bind_80015AE0).
 typedef struct TimeNetModel {
@@ -15,23 +23,11 @@ typedef struct TimeNetModel {
     u8 pad18[0xE8];
 } TimeNetModel;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern TimeNetModel D_800E0890_timeNetModel;
-extern MATRIX D_800E9D20_boneMats[];
-extern MATRIX D_800F49D0_gadgetPoseMat;
-extern MATRIX D_800E7980_viewMatrix;
 extern SVECTOR D_800A6910_timeNetHeadOffset;
 extern SVECTOR D_800A6918_timeNetModelRot;
 extern s16 D_800F5240_netPosX;
-extern Gadgets D_800F51E0_gadgets;
-extern s32 D_800E7DC0_projVerts;
-extern u32 *D_800EC418_gameOt;
-
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void MatrixNormal(MATRIX *, MATRIX *);
 
 void TimeNet_InitModel_80099090(s32 model) {
     Model_Bind_80015AE0((SkinnedModel *)&D_800E0890_timeNetModel, (u8 *)model);

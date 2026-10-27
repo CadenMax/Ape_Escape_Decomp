@@ -1,17 +1,13 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetSprt
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
+#include "ski.h"
 
-extern SPRT_8 D_80140D30_textGlyphs[][0x80];
-extern Sprt D_801420C8_propTextSprites[][0x40];
-extern DR_MODE D_8015F228_textDrawModes[];
-extern s16 D_80140366_textClut;
-extern s16 D_80140344_textTpage;
-extern void SetSprt8(SPRT_8 *);
-extern void SetSemiTrans(void *, s32);
-extern void SetShadeTex(void *, s32);
+// Declared as taking p as Sprt * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this file
+// needs it.
 extern void SetSprt(Sprt *);
-extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
 
 void Ski_InitTextSprites_801012E8(void) {
     s16 i;

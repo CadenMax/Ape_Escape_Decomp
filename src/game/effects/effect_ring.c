@@ -10,6 +10,9 @@
 // -mhard-float (the loop-invariant hoisting pin), Effect_SpawnRingsStep .. Effect_SpawnChunks MASPSX with
 // the default register count, and Effect_UpdateZigzags .. Effect_UpdateDebris MASPSX with -mhard-float
 // (all 2.8.1 -O2 -G0).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_800B1C58_stripTextures
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "game.h"
 #include "roommodel.h"
@@ -17,6 +20,25 @@
 #include "debris.h"
 #include "effect.h"
 #include "matrix.h"
+#include "libgte.h"
+
+// Declared as `u8 D_800B1C58_stripTextures[][8]` (effect.h declares `u8 D_800B1C58_stripTextures[]`): the shipped code
+// in this file needs it.
+extern u8 D_800B1C58_stripTextures[][8];
+
+// Declared as `MATRIX D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in
+// this file needs it.
+extern MATRIX D_800E7DC0_projVerts;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_800B1CB0_ringNext;
+extern RingEffect D_800BAFC0_rings[16];
+extern SVECTOR D_800B20A4_chunkVerts[];
+extern SVECTOR D_800B20BC_chunkVerts3[]; // = &D_800B20A4_chunkVerts[3]
+extern SVECTOR D_800B20D4_chunkVerts6[]; // = &D_800B20A4_chunkVerts[6]
+extern u32 D_800B20E4_chunkVertColors[];
+extern u8 D_800B213C_zigzagNext;
+extern u8 D_800B213D_debrisNext;
 
 // Effect_DrawRing_8006FA70's scratchpad work area.
 typedef struct {
@@ -25,18 +47,6 @@ typedef struct {
     MATRIX m;
     SVECTOR v[2];
 } RingScratch;
-
-extern MATRIX D_800E7980_viewMatrix;
-extern u8 D_800B1CB0_ringNext;
-extern RingEffect D_800BAFC0_rings[16];
-
-extern void RotMatrixZ(s32, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern CollisionShape *Collision_AllocShape_80072280(void);
 
 // Draws a D_800BAFC0_rings ring: n textured quads between a radius-r1 circle centred on (cx, cy) at local z r1Z and a radius-r2 circle centred on the origin at z 0, rotated by angle about Z and by its matrix, at (x, y, z). Called by Effect_UpdateRings_8006FF48 and SpecterLand_Room53Boss_UpdateShockwave_8013D860 (Specter Land room 53).
 // A ring effect as Effect_DrawRing_8006FA70 reads it (RingEffectLocal's draw fields and its matrix).
@@ -235,11 +245,7 @@ typedef struct {
     s8 drx;                             // 0x1F rot.vx/vy step
 } Chunk;
 
-extern MATRIX D_800B1C90_rotX90Matrix;
-extern u16 D_800AE9D0_rand1;
 extern Chunk D_800BB500_chunks[32];
-
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
 
 // Copies template tmpl n times into the 16-slot D_800BAFC0_rings effect ring (Effect_AllocRing_8006FEDC) at pos, oriented by the matrix Matrix_FromDir_8001486C builds from the direction vector dir (if 0, by D_800B1C90_rotX90Matrix: rotated 90 deg about X, which lays the ring flat), with start delays base + i*step in +0x4E. Those entries can register type-0x10 collision shapes (Effect_UpdateRings_8006FF48).
 // SVECTOR fields as Effect_SpawnRingsStep_80070190, Effect_SpawnRings_800702E4 and Effect_SpawnDebris_80071180 use them:
@@ -382,17 +388,9 @@ typedef struct {
     u16 seed;                           // 0x1A random seed for the jitter (rand >> 4 & 0xFF0 at spawn)
 } Zigzag;
 
-extern SVECTOR D_800B20A4_chunkVerts[];
-extern SVECTOR D_800B20BC_chunkVerts3[]; // = &D_800B20A4_chunkVerts[3]
-extern SVECTOR D_800B20D4_chunkVerts6[]; // = &D_800B20A4_chunkVerts[6]
-extern u32 D_800B20E4_chunkVertColors[];
 extern ChunkFace D_800B2104_chunkFaces[];
-extern u8 D_800B213C_zigzagNext;
 extern Zigzag D_800BB900_zigzags[8];
 extern ZigzagTemplate D_800B2134_zigzagTemplates[];
-
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 
@@ -596,15 +594,8 @@ typedef struct {
     s16 index;                          // 0x40
 } Debris;
 
-extern u8 D_800B1C58_stripTextures[][8];
-extern u16 D_800AE9D2_rand2;
-extern u8 D_800B213D_debrisNext;
 extern DebrisPiece D_800B2140_debrisPieces[];
 extern Debris D_800BB9E0_debris[12];
-extern MATRIX D_800E7DC0_projVerts;
-
-extern void RotMatrixZYX(SVECTOR *rot, MATRIX *m);
-extern void MulMatrix0(MATRIX *a, MATRIX *b, MATRIX *out);
 
 void Effect_UpdateZigzags_80070DF4(void) {
     SVECTOR pts[8];

@@ -5,6 +5,10 @@
 // after Zako_DebugDrawBox, 3 before Boss_RoomId at 0x8005AB20); its rodata (jump tables from
 // jtbl_800A53F0), data (D_800AF8E0_missileLaunchProfiles) and bss (D_800B8DF0_enemyShots) are its own
 // (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
+#define DECLARES_RotTransPers
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
@@ -17,6 +21,15 @@
 #include "gadget.h"
 #include "effect.h"
 #include "roommodel.h"
+#include "libgte.h"
+
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *, s32, s32);
+
+// Declared as `s32 D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
+// file needs it.
+extern s32 D_800E7DC0_projVerts;
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -82,24 +95,16 @@ typedef struct {
 
 typedef union { VECTOR v; SVECTOR sv; } VecUnion;
 
-extern EnemyShot D_800B8DF0_enemyShots[];
-extern MissileLaunchProfile D_800AF8E0_missileLaunchProfiles[];
-extern Model D_800F4CF0_itemModels[];
-extern s32 D_800E7DC0_projVerts;
-extern MATRIX D_800E7980_viewMatrix;
-extern u16 D_800AE9D0_rand1;
-
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern void *memset(void *, s32, s32);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
+// Declared as returning s32 and taking sxy as ScreenPos *, p as s32 * and flag as s32 * (Sony's declaration in
+// libgte.h: s32 RotTransPers(SVECTOR *v0, s32 *sxy, s32 *p, s32 *flag)): the shipped code in this file needs it.
 extern s32 RotTransPers(SVECTOR *, ScreenPos *, s32 *, s32 *);
-extern s32 SquareRoot0(s32);
 
 void EnemyShots_Draw_80059B74(void);
 void EnemyShots_Update_80059FC4(void);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern EnemyShot D_800B8DF0_enemyShots[];
+extern MissileLaunchProfile D_800AF8E0_missileLaunchProfiles[];
 
 void EnemyShots_Init_80059300(void) {
     EnemyShot *p;

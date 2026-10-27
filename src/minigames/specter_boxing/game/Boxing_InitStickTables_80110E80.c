@@ -1,11 +1,14 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80169238_deadzoneRing
 #include "ctx.h"
 #include "mini2_inline.h"
 
-extern s16 D_80135E08_deadzoneInner;
-extern s16 D_80135E0A_stickRange;
-extern s16 D_8012E354_sinTable[];
-extern s32 D_80169030_deadzoneScale[];
+// Declared as `Vec2s D_80169238_deadzoneRing[]` (boxing.h declares `s16 D_80169238_deadzoneRing[][2]`): the shipped
+// code in this file needs it.
 extern Vec2s D_80169238_deadzoneRing[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_80135E0A_stickRange;
 
 void Boxing_InitStickTables_80110E80(s16 a, s16 b) {
     s16 i;

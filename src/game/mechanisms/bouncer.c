@@ -14,15 +14,12 @@
 #include "pad.h"
 #include "matrix.h"
 #include "collision.h"
+#include "libgte.h"
 
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
 s32 Mechanism_PushDirInBox_80093928(s16 axis, RoomObj *box, SVECTOR *dir);
 s32 RoomObj_ContainsPointMargin_80094410(RoomObj *b, Vec3i *p, s16 mx, s16 mz);
-extern s32 rsin(s32);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
-extern void Player_SetBounce_80066F94(void);
 
 // ---- Push box ------------------------------------------------------------
 

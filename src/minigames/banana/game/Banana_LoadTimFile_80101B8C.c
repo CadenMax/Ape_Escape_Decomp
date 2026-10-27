@@ -3,11 +3,6 @@
 #include "banana.h"
 #include "mini3_libgpu.h"
 
-extern s32 OpenTIM(u32 *);
-extern void Banana_ReadFile_80101D78(char *, void *, u32);
-extern s32 ReadTIM(TIM_IMAGE *);
-extern void DrawSync_8010886C(s32);
-
 s32 Banana_LoadTimFile_80101B8C(name, px, py, cx, cy, out)
     char *name;
     s16 px;

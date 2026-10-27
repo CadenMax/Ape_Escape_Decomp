@@ -121,9 +121,15 @@ struct UnkBA20Arg3;
 extern void Cutscene_CmdSetCameraScaled_80138114(s32 cmd, struct UnkArg8013808C *args);
 extern void Cutscene_CmdFadeTile_801383D4(s32 cmd, u8 *args);
 extern void Cutscene_BuildMatrix_801396E4(struct Unk801396E4 *mtx, s16 *key, s32 mode);
+extern void Cutscene_AllocWork_80137DA0(void);
 
 // src/overlays/cutscene/cutscene_object.c
 extern void Cutscene_BindObjects_8013998C(u32 *data);
+extern void Cutscene_GetMaxCounts_80139930(s32 *vertCount, s32 *colourCount);
+extern s32 Cutscene_GetObject_80139950(s16 idx);
+extern void Cutscene_FreeObjects_80139E2C(void);
+extern u8 Cutscene_GetObjectFlags_80139E64(s32 idx);
+extern void Cutscene_ClearObjectFlags_80139E80(void);
 
 // src/overlays/cutscene/cutscene_prim_flags.c
 extern s32 Cutscene_SetPrimFlags_8013B940(struct Prim *prims, s32 n, struct PrimSet *flags);
@@ -132,8 +138,14 @@ extern s32 Cutscene_SetPrimFlags_8013B940(struct Prim *prims, s32 n, struct Prim
 extern void Cutscene_LoadText_8013A910(s32 *data);
 extern void Cutscene_ClearWords_8013AB38(s32 *dst, s32 size);
 extern void Cutscene_CdReadStart_8013AE10(s32 dst, CdlFILE *file);
+extern void Cutscene_RestoreTextClut_8013AAE0(void);
+extern s32 Cutscene_CdReadBusy_8013AEF0(void);
 
 // src/overlays/cutscene/cutscene_vram.c
 extern void Cutscene_DrawModel_8013BA20(void *ot, void *verts, struct BoundModel *obj, struct UnkBA20Arg3 *params);
+extern void Cutscene_SaveRestoreVram_8013BAF0(s32 restore);
+
+// src/overlays/cutscene/cutscene_play.c
+extern s32 Cutscene_PlayScene_80136074(s32 scene);
 
 #endif

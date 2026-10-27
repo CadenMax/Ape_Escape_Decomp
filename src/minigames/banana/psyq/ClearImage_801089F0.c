@@ -2,6 +2,7 @@
 #include "libgpu.h"
 #include "mini3_libgpu.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern char D_801003A8_clearImageStr[];
 extern char D_801003B4_clearImage2Str[];
 

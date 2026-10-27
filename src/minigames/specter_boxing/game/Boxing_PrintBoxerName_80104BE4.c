@@ -8,12 +8,6 @@ typedef struct {
     s16 str[17];
 } Msg;
 
-extern u32 *D_80135D50_hudOt;
-extern u8 D_8012C518_fontGlyphs[];
-extern s16 D_80135D30_textClut;
-extern s16 D_80135D1C_textTpage;
-extern u8 *D_8012F044_boxerNames[];
-
 void Boxing_PrintBoxerName_80104BE4(s16 x, s16 y, s16 id) {
     Msg m;
     u8 *s;

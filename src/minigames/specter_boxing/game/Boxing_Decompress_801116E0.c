@@ -1,11 +1,12 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_801FFFFF_heapPanic
 #include "ctx.h"
 #include "minigame_heap.h"
 #include "boxing.h"
 
+// Declared as `s16 D_801FFFFF_heapPanic __attribute__((section(".data")))` (boxing.h declares `struct Panic
+// D_801FFFFF_heapPanic`): the shipped code in this file needs it.
 extern s16 D_801FFFFF_heapPanic __attribute__((section(".data")));
-
-extern Block *D_80135E0C_heapHead;
-extern u8 *D_80135E10_heapEnd;
 
 static inline void *heap_alloc(s32 size) {
     Block *cur;

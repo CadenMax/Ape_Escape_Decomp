@@ -9,15 +9,14 @@
 #include "game.h"
 #include "libgpu.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_8013C5F0_splitSpeed;
+extern s16 D_8013C5F2_splitOffset;
+
 typedef struct Struct8013A020Arg {
     u8 unk0[4];
     u8 speed;                           // packet data byte 0: split speed
 } Struct8013A020Arg;
-
-extern u8 D_8013C5F0_splitSpeed;
-extern s16 D_8013C5F2_splitOffset;
-
-extern u16 GetTPage(s32, s32, s32, s32);
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24m(p, t); }
 

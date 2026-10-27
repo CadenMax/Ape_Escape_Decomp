@@ -12,6 +12,9 @@
 // functions (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Card_Request_80010000
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
+#define DECLARES_ClearImage
 #include "ctx.h"
 #include "game.h"
 #include "gadget.h"
@@ -21,10 +24,24 @@
 #include "libgpu.h"
 #include "ottag.h"
 #include "sound.h"
+#include "libetc.h"
+#include "cardmenu.h"
 
 // Declared as unprototyped (no argument conversions) (the definition takes s32 and s32): the shipped code in this
 // file needs it.
 s32 Card_Request_80010000();
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
+
+// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
+// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
+extern void ClearImage(void *, s32, s32, s32);
 
 typedef struct {
     u8 pad[0x110];
@@ -114,15 +131,18 @@ typedef struct AnimTarget {
     s16 v;                              // texture v of the pocket icon record (D_8013F2CC_pocketIcons)
 } AnimTarget;
 
-extern s16 D_8013AF7E_state;
-extern s32 D_8013F2B0_pocketScreen;
+s32 CardMenu_PocketDrawDownloadProgress_8013ED44(void);
+extern void McxCardType_80144504(s32);
+extern s32 McxSync_8014239C(s32 mode, s32 *cmd, s32 *result);
+extern void McxAllInfo_8014467C(s32, s16 *);
+extern void McxShowTrans_80143F84(s32, s32, s32);
+extern void McxHideTrans_801440B4(s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_8013F2B4_notPocketStation;
 extern s32 D_8013F2B8_transferRow;
-extern Gadgets D_800F51E0_gadgets;
 extern short D_8013F614_counts[];
 extern Bytes8 D_8013EF10_pocketClearRect;
-extern s16 D_8013AF8E_fadeState;
-extern s16 D_8013AF90_fadeLevel;
 extern s32 D_8013F2C8_downloadStartTime;
 extern s32 D_800E1A50_cardFilePocketCounts[];
 extern UnkStruct8013E1A8 *D_800E394C_cardPocketImage;
@@ -131,45 +151,11 @@ extern s16 D_8013F62C_countDeltas[];
 extern s16 D_8013F644_countStart[];
 extern s32 D_8013F2C4_countAnimFrame;
 extern s32 D_8013F2C0_downloadConfirmed;
-extern s16 D_8013AF82_yesNoCursor;
 extern s16 D_8013F2BC_pocketFormatDelay;
-extern s16 D_800E3944_cardOp;
-extern s32 D_800E5548_padRepeat;
-extern u8 *D_800EC414_gamePrim;
 extern Ent D_8013F2CC_pocketIcons[];
 extern Item D_8013F484_countItems[];
 extern Glyph D_8013F5C4_countGlyphs[];
 extern AnimEntry D_8013F58C_iconAnims[];
-
-extern void ResetGraph(int);
-extern s32 CardMenu_PocketRunMenu_8013F660(void);
-extern s32 Save_TotalMonkeysCaught_80096390(u8 *counts);
-extern s32 CardMenu_UpdateFade_8013A64C(void);
-extern s32 CardMenu_DrawStateMessages_8014019C(void);
-extern s32 CardMenu_YesNoInput_80139F20(void);
-extern s32 CardMenu_DrawBackground_80139A80(void);
-extern void DrawSync(s32);
-extern s32 VSync(s32);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern void DrawOTag(void *);
-extern void ClearImage(void *, s32, s32, s32);
-extern s32 CardMenu_ThreadRun_80141B30(void);
-extern s32 CardMenu_ThreadStop_80141AE4(void);
-extern s32 Save_PackHeader_80095E24(void);
-extern s32 CardMenu_DrawChecking_8013FF2C(s32 fileScreen);
-extern s32 CardMenu_DrawDialogBox_80136554(s32 x, s32 y, s32 w, s32 h);
-extern s32 CardMenu_ConfirmPressed_8013A418(void);
-s32 CardMenu_PocketDrawDownloadProgress_8013ED44(void);
-extern s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode);
-extern void MemCardSync(s32, s32 *, s32 *);
-extern void McxCardType_80144504(s32);
-extern s32 McxSync_8014239C(s32 mode, s32 *cmd, s32 *result);
-extern void McxAllInfo_8014467C(s32, s16 *);
-extern void McxShowTrans_80143F84(s32, s32, s32);
-extern void McxHideTrans_801440B4(s32);
-extern s32 CardMenu_PocketDrawButtonLabels_8013FED0(void);
-extern s32 CardMenu_DrawWindow_80136160(s32 x, s32 y, s32 w, s32 h);
 
 static inline void addp(OtTag *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 

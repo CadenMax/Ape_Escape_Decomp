@@ -1,48 +1,46 @@
 // Sets up the race HUD: the course map sprite and dots, rank sprites, the three time labels, the racer icons, and resets the lap count, lap times, flash timers and message queue.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_SetSprt
+#define DECLARES_D_80142AC8_fastestLapLabelSprites
+#define DECLARES_D_80142AF0_lapTimeLabelSprites
+#define DECLARES_D_80145898_totalTimeLabelSprites
+#define DECLARES_D_8015D940_rankIconSprites
+#define DECLARES_D_80141D58_courseMapSprites
 #include "ctx.h"
 #include "skiracer.h"
 #include "mini2_sprt.h"
 #include "libgpu.h"
 #include "ski.h"
 
-extern u16 D_801403F8_raceFlags;
-extern s16 D_8014039C_courseMapW;
-extern s16 D_80140390_courseMapH;
-extern s16 D_801403BA_courseMapCenterX;
-extern s16 D_801403BC_courseMapCenterY;
-extern s16 D_80140366_textClut;
-extern s16 D_801403B8_lapCount;
-extern s16 D_80140346_curLap;
-extern SkiTime D_80140384_lastLapTime;
-extern s16 D_80140428_lapFlash[4];
-extern s16 D_8014040E_propTextCount;
-extern s16 D_801403D8_textGlyphCount;
-extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
-extern DR_MODE D_80144E28_courseMapDrawModes[];
-extern Sprt D_80141D58_courseMapSprites[];
-extern DR_MODE D_801420B0_textDrawModesCopy[];
-extern DR_MODE D_8015F228_textDrawModes[];
-extern TILE D_80142B28_courseMapDots[][5];
-extern Sprt D_801558D0_rankSprites[];
+// Declared as taking p as Sprt * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this file
+// needs it.
+extern void SetSprt(Sprt *);
+
+// Declared as `Sprt D_80142AC8_fastestLapLabelSprites[]` (ski.h declares `SPRT D_80142AC8_fastestLapLabelSprites[]`):
+// the shipped code in this file needs it.
 extern Sprt D_80142AC8_fastestLapLabelSprites[];
+
+// Declared as `Sprt D_80142AF0_lapTimeLabelSprites[]` (ski.h declares `SPRT D_80142AF0_lapTimeLabelSprites[]`): the
+// shipped code in this file needs it.
 extern Sprt D_80142AF0_lapTimeLabelSprites[];
+
+// Declared as `Sprt D_80145898_totalTimeLabelSprites[]` (ski.h declares `SPRT D_80145898_totalTimeLabelSprites[]`): the
+// shipped code in this file needs it.
 extern Sprt D_80145898_totalTimeLabelSprites[];
+
+// Declared as `Sprt D_8015D940_rankIconSprites[][2]` (ski.h declares `SPRT D_8015D940_rankIconSprites[]`): the shipped
+// code in this file needs it.
 extern Sprt D_8015D940_rankIconSprites[][2];
-extern SkiRacer D_80141E30_racers[];
+
+// Declared as `Sprt D_80141D58_courseMapSprites[]` (ski.h declares `SPRT D_80141D58_courseMapSprites[]`): the shipped
+// code in this file needs it.
+extern Sprt D_80141D58_courseMapSprites[];
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_8013837C_charIconU[];
 extern u8 D_80139924_fastestLapLabel[];
 extern u8 D_80139930_lapTimeLabel[];
 extern u8 D_8013993C_totalTimeLabel[];
-extern SkiTime D_80142B18_lapTimes[];
-extern s16 D_80179C48_timeFlash[];
-extern SkiTime D_80144E80_prevRacerTimes[];
-extern SkiTime D_80179BB8_racerTimes[];
-extern s16 D_8015DA08_messageTimers[];
-extern void SetDrawMode(DR_MODE *, s32, s32, s32, s32);
-extern void SetSprt(Sprt *);
-extern void SetShadeTex(void *, s32);
-extern void SetSemiTrans(Sprt *, s32);
-extern void SetTile(TILE *);
 
 static inline void setspr(Sprt *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
     q->r0 = c;

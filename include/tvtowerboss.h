@@ -237,4 +237,7 @@ typedef struct TVBossDebris {
     u8 life;                // 0xA 0x28-0x47 at spawn, 0 = free
 } TVBossDebris;
 
+// src/overlays/tv_tower_room44/tv_tower_boss.c
+extern void TVTower_Boss_Start_80140760(void);
+
 #endif

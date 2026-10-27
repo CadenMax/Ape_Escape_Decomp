@@ -7,6 +7,7 @@
 // the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Zako_Wander_80055DE0
+#define DECLARES_memset
 #include "ctx.h"
 #include "camera.h"
 #include "player.h"
@@ -17,10 +18,19 @@
 #include "sound.h"
 #include "pad.h"
 #include "effect.h"
+#include "libgte.h"
 
 // Declared as returning s16 and taking headingOffset as int (the definition returns int and takes s16): the shipped
 // code in this file needs it.
 s16 Zako_Wander_80055DE0(struct Actor *actor, s16 speed, int headingOffset);
+
+// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
+// it.
+extern void *memset(void *dst, s32 val, s32 len);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_8013E9A4_ambientSePhase;
+extern s16 D_8013E9A6_ambientSeTimer;
 
 typedef struct Scratch {
     s16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484)
@@ -46,23 +56,6 @@ typedef struct {
     u8 pad135[0x12B];
     s16 x;
 } Extra;
-
-extern u16 D_800AE9D0_rand1;
-extern s32 D_800EC2C8_playerPosY;
-extern u8 D_800E69C8_camRadarView;
-extern s16 D_800EC2C4_playerPosX;
-extern s16 D_8013E9A4_ambientSePhase;
-extern s16 D_8013E9A6_ambientSeTimer;
-
-extern void VectorNormalSS(void *, void *);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern s32 Player_IsWithinBoxXYZ_80056ECC(Zako *arg0, s32 arg1);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern s32 rcos(s16);
-extern s32 rsin(s16);
-extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
-extern void *memset(void *dst, s32 val, s32 len);
-extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
 // ---- Primitive Beach ------------------------------------------------------
 

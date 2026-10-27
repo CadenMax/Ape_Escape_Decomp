@@ -20,6 +20,9 @@
 #include "vehicle.h"
 #include "sound.h"
 #include "matrix.h"
+#include "libgte.h"
+#include "card.h"
+#include "effect.h"
 
 // A Mechanism (include/roomobj.h) as HazardBox_Update reads it: the push mode and the box kept in the entry.
 typedef struct {
@@ -64,26 +67,7 @@ typedef struct HazardSphereMech {
     s16 unk10;                          // hurt kind: 1 -> hit word 0x301 (Player_StartHurtEffect kind 1, SE 0x34), 2 -> 0x401 (kind 3, SE 0x35), else 0x201 (kind 2, SE 0x33); damage is 1 in every case
 } HazardSphereMech;
 
-extern s32 D_800EC2C8_playerPosY;
-extern s16 D_800EC2F8_playerFloorObj;
-
-s32 Mechanism_FallToGround_80091678(RoomObj *obj, Mechanism *entry);
 s32 GrowBox_Apply_80091BD0(RoomObj *obj, Mechanism *e);
-s32 Mechanism_HazardBox_80091E04(s16 dirMode, HazardArea *box, s16 radius);
-s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t);
-s32 Math_PointToLineXZ_800934D8(Vec2s *a, Vec2s *b, s16 ang, s32 *out);
-extern void Vehicle_Place_8009B658(s32, s32, s32, Mechanism *);
-extern s32 Stage_IsTimed_80097758(void);
-extern s32 Vec_Length_80046638(s32 arg0, s32 arg1, s32 arg2);
-extern void MessageObj_Activate_80071814(s32 arg0, s32 arg1);
-extern void Effect_SpawnXYZ_80069944(int id, s16 x, s16 y, s16 z);
-extern void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern s32 rsin(s32);
-extern s32 rcos(s32);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
 
 // ---- Simple handlers -----------------------------------------------------
 

@@ -26,6 +26,9 @@
 #include "sound.h"
 #include "cd.h"
 #include "padbuttons.h"
+#include "roomobj.h"
+#include "zako.h"
+#include "player.h"
 
 // The two sound volumes Sound_GetVolume_8008658C fills and Sound_SetVolume_800863BC takes.
 typedef struct SoundVolumes {
@@ -114,6 +117,11 @@ typedef struct CardSlotScore {
     u32 bestTimes[0x19];                // CardSlot.bestTimes
 } CardSlotScore;
 
+s32 Training_Pending_8009789C(s32 id);
+
+// ---- New game, commit, the header and load -------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern CardSlot D_800E00D8_save;
 extern u8 D_800DF8E0_roomMonkeyStates[0x6A][8];
 extern u16 D_800DFC30_coinTable[];
@@ -135,11 +143,6 @@ extern u16 D_800E00A0_roomMonkeyCounts[];
 extern u16 D_800E00D0_entryClearStatus;
 extern s32 D_800E07EC_saveStageCursor;
 extern u32 D_800E07F0_saveSeenCutscenes;
-extern CardFile D_800E1940_cardFile;
-extern s16 D_800E3946_cardSlot;
-extern s8 D_800EC392_heldGadget;
-extern Gadgets D_800F51E0_gadgets;
-extern Monkey D_800E55C0_monkeys[8];
 extern s16 D_800B38B0_briefingStageByKind[];
 extern s16 D_800B38D0[]; // s16 table (0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 5, ...; 36 entries up to D_800B3918_stageFirstRoom) read only by Unused_GetTableB38D0_80097710, which has no caller
 extern s16 D_800B3918_stageFirstRoom[];
@@ -149,35 +152,6 @@ extern s16 D_800B3978_entryShowsHud;
 extern s16 D_800B397A_trainingReturnPadRepeat;
 extern s16 D_800B397C_trainingReturnRoom;
 extern u8 D_800B3980_trainingBits[];
-
-extern void Save_ClearCoins_80084990(void);
-extern int Save_CountCoins_80084AD4(void);
-extern s32 Save_RoomCoinTaken_800849D4(s32);
-extern s32 Mechanisms_SaveRoomStates_8005AE18(void);
-extern s32 Mechanisms_WriteSaveProgress_8005B4A0(void);
-extern s32 Mechanisms_ClearSavedStates_8005ADB0(void);
-extern int Sound_Reset_80086220(void);
-extern s32 Gadget_Switch_8007ACC4(s32 a, s32 b);
-extern void Gadget_Give_8007B3B8(s32);
-extern s32 Monkeys_ClearSavedStates_8003319C(void);
-extern void Monkeys_SaveStates_800334E8(void);
-extern void Items_ClearCollected_80084894(void);
-extern void Items_StoreCollected_800848BC(void);
-extern void Zako_ClearRoomKills_800509C4(void);
-extern void Zako_SaveRoomKills_800509EC(void);
-extern void Room_EmptyStub_80084980(void);
-extern void Room_EmptyStub_80050B1C(void);
-
-s32 Save_StoreFlags_80095DCC(void);
-s32 Save_PackHeader_80095E24(void);
-s32 Stage_FirstRoom_8009772C(s32 idx);
-s32 Stage_IsTimed_80097758(void);
-s32 Training_Pending_8009789C(s32 id);
-int Training_IsDone_800979C0(int n);
-StageMonkeyStates *Room_MonkeyStates_80097F68(s32 room, s32 *out);
-s32 Save_CompletionScore_8009824C(CardSlotScore *save);
-
-// ---- New game, commit, the header and load -------------------------------
 
 s32 Save_NewGame_80095A40(void) {
     s32 i;

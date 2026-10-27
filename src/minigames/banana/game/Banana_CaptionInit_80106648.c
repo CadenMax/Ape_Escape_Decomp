@@ -4,10 +4,6 @@
 #include "libgpu.h"
 #include "banana.h"
 
-extern void SetSemiTrans(void *, s32);
-extern void SetShadeTex(void *, s32);
-extern void Banana_CaptionLayout_80106920(BananaCaption *);
-
 void Banana_CaptionInit_80106648(BananaCaption *o, s16 x, s16 y, s16 tx, s16 ty) {
     s32 i, j;
     u8 bx, by;

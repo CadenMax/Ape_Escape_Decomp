@@ -1,24 +1,10 @@
 #include "ctx.h"
 #include "banana.h"
-
-extern void Gcc_main_80107628(void);
-extern void ResetCallback(void);
-extern void InitGeom(void);
-extern s32 CdInit_8010DD20(void);
-extern s32 CdSetDebug_8010DEF8(s32 level);
-extern BananaPad *Banana_PadCreate_80101450(BananaPad *);
-extern BananaDisp *Banana_DispCreate_80100FA4(BananaDisp *);
-extern BananaGame *Banana_GameCreate_80105014(BananaGame *);
-extern void Banana_GameInit_80105184(BananaGame *);
-extern void Banana_PadUpdate_801018A8(BananaPad *);
-extern void Banana_DispFlip_80101368(BananaDisp *);
-extern s32 VSync(s32);
-extern void srand(u32);
-extern void Banana_GameDestroy_801050A4(BananaGame *, s32);
-extern void Banana_DispDestroy_80101060(BananaDisp *, s32);
-extern void Banana_PadDestroy_801014C0(BananaPad *, s32);
-extern void StopRCnt(u32);
-extern void StopCallback(void);
+#include "libetc.h"
+#include "libgte.h"
+#include "libc.h"
+#include "libapi.h"
+#include "mini3_libcd.h"
 
 // main(): Crt0_Start_801075F4 jumps here, and like any GCC main it first calls __main (Gcc_main_80107628). The three
 // game objects are locals of this frame (pad at sp+0x30, display at sp+0xA8, the 0x85F4-byte game at sp+0x218). It

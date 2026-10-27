@@ -6,9 +6,6 @@
 // Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
 s32 Boxing_Rand_80111D38(void);
 
-extern s16 D_8012EDF8_strengthTable[];
-extern BoxingLadderSlot D_80147770_ladder[];
-
 void Boxing_BuildLadder_80117648(s16 playerId) {
     s16 ids[20];
     s16 keys[20];

@@ -36,12 +36,11 @@ typedef struct MessageWindow {
     u8 hasText;                         // 1 once MessageWindow_SetText gave it text; sliding in only finishes into state 2 when set
 } MessageWindow;
 
-extern MessageWindow D_800F5AC0_messageWindow;
-
 void MessageWindow_Step_8008E0DC(void);
 void MessageWindow_DrawFrame_8008E31C(void);
-extern void Text_SetPos_8008DE90(s16 x, s16 y);
-extern void Text_DrawGlyph_8008DAB0(u16 arg0, s32 arg1, s32 arg2);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern MessageWindow D_800F5AC0_messageWindow;
 
 void MessageWindow_Reset_8008DFC0(void) {
     D_800F5AC0_messageWindow.state = 0;

@@ -4,12 +4,26 @@
 // layout: nop padding closes its text on both sides (2 words after RCCar_DrawSignal, 1 before
 // Effect_DrawRing at 0x8006FA70), and its data (D_800B1C20_puffNext ..) and bss (D_800BAE60_puffs ..) start
 // on 16-byte boundaries (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
+#define DECLARES_D_800EC414_gamePrim
+#define DECLARES_D_800B1C70_boltStripTex
 #include "ctx.h"
 #include "game.h"
 #include "player.h"
 #include "gadget.h"
 #include "debris.h"
 #include "effect.h"
+#include "libgte.h"
+#include "roommodel.h"
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Declared as `void *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
+// needs it.
+extern void *D_800EC414_gamePrim;
 
 // A puff of D_800BAE60_puffs as Effect_AddPuff_8006D520 copies it in (Puff with its position as bytes).
 typedef struct PuffBytes {
@@ -181,34 +195,22 @@ typedef struct {
     Edge e[16];
 } StripScratch;
 
+// Declared as `TexInfo D_800B1C70_boltStripTex` (effect.h declares `u8 D_800B1C70_boltStripTex[]`): the shipped code in
+// this file needs it.
+extern TexInfo D_800B1C70_boltStripTex;
+
+// ---- Puffs ---------------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern PuffBytes D_800BAE60_puffs[32];
 extern HoopGlow D_800F4F90_hoopRingGlow[];
 extern Spark D_800BAF60_streaks[8];
 extern Glow D_800F50D0_glows[8];
-extern void *D_800EC414_gamePrim;
 extern WaterGlow D_800F4F50_waterGlows[8];
 extern u8 D_800B1C20_puffNext;
-extern u16 D_800AE9D0_rand1;
-extern MATRIX D_800E7980_viewMatrix;
-extern Gadgets D_800F51E0_gadgets;
 extern u8 D_800B1C21_streakNext;
-extern s32 D_800EC41C_gameBufIdx;
-extern MATRIX D_800AE920_identityMatrix;
 extern GlowTex D_800B1C24_sphereTextures[];
 extern u8 D_800B1C54_glowNext;
-extern TexInfo D_800B1C70_boltStripTex;
-
-void Effect_DrawStrip_8006F430(SVECTOR *v, s32 n, TexInfo *tex, s32 k);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void memset(void *, s32, s32);
-extern void RotMatrixY(s32, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-
-// ---- Puffs ---------------------------------------------------------------
 
 // Adds a puff {pos, life 9, variant} to the 32-slot ring D_800BAE60_puffs drawn by Effect_UpdatePuffs_8006D608. Wrapped by Effect_SpawnPuff_8006D5A8 (0), Effect_SpawnPuffStill_8006D5C8 (1) and Effect_SpawnPuffSmall_8006D5E8 (2).
 void Effect_AddPuff_8006D520(PuffBytes *pos, s32 variant) {

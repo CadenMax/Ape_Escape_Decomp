@@ -8,12 +8,23 @@
 // this build reproduces the whole file: Anim_SampleTable and Anim_SampleEntry need GNU as, and from
 // Model_GetRootTrans on the functions need MASPSX (Model_GetRootTrans built alone with 2.7.2 -O2 -G8
 // MASPSX and builds the same with 2.8.1). Both parts use 2.8.1 -O2 -G0.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_VectorNormalSS
 #include "ctx.h"
 #include "game.h"
 #include "roommodel.h"
 #include "gadget.h"
 #include "monkey.h"
 #include "matrix.h"
+#include "libgte.h"
+
+// Declared as returning void and taking v0 as void * and v1 as void * (Sony's declaration in libgte.h: s32
+// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalSS(void *, void *);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern MATRIX D_800EC0B0_lightColor;
+extern MATRIX D_800E79A0_lightColorSaved;
 
 // A monkey as Anim_SampleTable_80014E54 reads it (its one caller, monkey.c, passes the current monkey): the model
 // words, then Monkey.animTable at 0x16C.
@@ -23,14 +34,6 @@ typedef struct AnimModel {
     MonkeyAnim *animTable;  // 0x16C {start, end, ...} per animation id; Anim_SampleEntry_80014F10 takes its entry as an
                             //       argument instead
 } AnimModel;
-
-extern SVECTOR D_800F4BF0_boneAngles[];
-
-void Anim_BlendFrames_80014FC0(SkinnedModel *anim, s32 frameA, s32 frameB, s32 t);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void MulMatrix(MATRIX *, MATRIX *);
-extern void VectorNormalSS(void *, void *);
 
 // ---- Matrices ------------------------------------------------------------
 
@@ -322,19 +325,6 @@ void Anim_BlendFramePtrs_8001528C(SkinnedModel *anim, PackedXYZ *p1, PackedXYZ *
 }
 
 // ---- Bones ---------------------------------------------------------------
-
-extern MATRIX D_800F47F0_poseMats[];
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E9D20_boneMats[];
-extern MATRIX D_800EC0B0_lightColor;
-extern MATRIX D_800E79A0_lightColorSaved;
-
-void Matrix_Copy_80015F44(void *dst, void *src);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void SetBackColor(s32 arg0, s32 arg1, s32 arg2);
-extern void SetColorMatrix(MATRIX *m);
 
 // Copies the 8 bytes at +0x1C: the x/y/z translation of bone 1 (poseMats[1]) that Model_PoseBones stores there, plus pad.
 void Model_GetRootTrans_800154FC(SkinnedModel *mdl, Bytes8 *out) {

@@ -10,12 +10,27 @@
 // disassembly carried every function here as data words until 2026-10-24 (docs/hidden-code.md). The file name is
 // ours. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json; anim alone needs -mhard-float, the others also build without it).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_PutDispEnv
+#define DECLARES_PutDrawEnv
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
 #include "libgpu.h"
 #include "cd.h"
 #include "libcd.h"
+#include "libgte.h"
+#include "libetc.h"
+#include "libc.h"
+#include "fmv.h"
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
+// *env)): the shipped code in this file needs it.
+extern void PutDispEnv(void *);
+
+// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
+// *env)): the shipped code in this file needs it.
+extern void PutDrawEnv(void *);
 
 // Sony's DECENV (sample cd/MOVIE/TUTO0.C)
 typedef struct {
@@ -29,6 +44,24 @@ typedef struct {
     s32 isdone;
 } DECENV;
 
+extern void DecDCTvlcBuild_80136820(u32 *);
+extern void DecDCTin_80136158(u32 *, s32);
+extern void DecDCTout_801361D4(u32 *, s32);
+extern void DecDCTReset_80136000(s32);
+extern void DecDCToutCallback_80136290(void (*)());
+
+s32 anim_801386FC(void);
+void strSetDefDecEnv_801389CC(DECENV *dec, s32 x0, s32 y0, s32 x1, s32 y1);
+void strInit_80138A34(CdlLOC *loc, void (*callback)());
+void strCallback_80138AA0(void);
+s32 strNextVlc_80138BCC(DECENV *dec);
+u32 *strNext_80138C50(DECENV *dec);
+void strSync_80138D70(DECENV *dec, s32 mode);
+void strKickCD_80138E30(CdlLOC *loc);
+
+// ---- The player --------------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern RECT D_80138EA0_clearRect;
 extern char D_80138EA8_fileName[];         // "\\STR\\SAMPLE.IKI;1"
 extern char D_80138EBC_notFound[];         // "file not found\n"
@@ -49,46 +82,6 @@ extern s32 D_80138F84_StrHeight;
 extern DECENV D_80138F90_dec;
 extern s32 D_80138FC8_Rewind_Switch;
 extern s32 D_800B4D5C_StCdIntrFlag;
-
-extern void ResetGraph(s32);
-extern void ClearImage(RECT *, s32, s32, s32);
-extern void DrawSync(s32);
-extern s32 VSync(s32);
-extern void InitGeom(void);
-extern void PutDispEnv(void *);
-extern void PutDrawEnv(void *);
-extern s32 CdSearchFile(CdlFILE *, char *);
-extern s32 printf(const char *, ...);
-extern void DecDCTvlcBuild_80136820(u32 *);
-extern s32 CdControlB(s32, u8 *, u8 *);
-extern s32 CdControl(s32, u8 *, u8 *);
-extern s32 CdRead2(s32);
-extern void DecDCTin_80136158(u32 *, s32);
-extern void DecDCTout_801361D4(u32 *, s32);
-extern void DecDCTReset_80136000(s32);
-extern void DecDCToutCallback_80136290(void (*)());
-extern s32 StGetBackloc(CdlLOC *);
-extern void SetDefDispEnv(DISPENV *, s32, s32, s32, s32);
-extern void SetDispMask(s32);
-extern void StUnSetRing(void);
-extern void StSetRing(u32 *, s32);
-extern void StSetStream(s32, s32, s32, void *, void *);
-extern void StCdInterrupt(void);
-extern s32 StGetNext(u32 **, u32 **);
-extern void StFreeRing(u32 *);
-extern void LoadImage(RECT *, u32 *);
-extern void FmvPlayer_DecodeVlc_80137720(u16 *bs, u16 *out);
-
-s32 anim_801386FC(void);
-void strSetDefDecEnv_801389CC(DECENV *dec, s32 x0, s32 y0, s32 x1, s32 y1);
-void strInit_80138A34(CdlLOC *loc, void (*callback)());
-void strCallback_80138AA0(void);
-s32 strNextVlc_80138BCC(DECENV *dec);
-u32 *strNext_80138C50(DECENV *dec);
-void strSync_80138D70(DECENV *dec, s32 mode);
-void strKickCD_80138E30(CdlLOC *loc);
-
-// ---- The player --------------------------------------------------------------
 
 // Game mode 0x1B's handler (main's mode table). Clears the screen to black, sets debugText bit 1, plays the movie
 // (anim) and then restores the game's display and starts loading D_80138F20_loadList, sets gameMode 3 and runs the

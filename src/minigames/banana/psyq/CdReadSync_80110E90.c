@@ -1,9 +1,12 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80117A2C_cdReadState
 #include "ctx.h"
 #include "mini3_libcd.h"
+#include "libetc.h"
 
+// Declared as `CdReadState D_80117A2C_cdReadState` (mini3_libcd.h declares `volatile CdReadState
+// D_80117A2C_cdReadState`): the shipped code in this file needs it.
 extern CdReadState D_80117A2C_cdReadState;
-extern s32 VSync(s32);
-extern s32 LibCd_cd_read_retry_80110B0C(s32 retry);
 
 s32 CdReadSync_80110E90(s32 mode, s32 result) {
     s32 r;

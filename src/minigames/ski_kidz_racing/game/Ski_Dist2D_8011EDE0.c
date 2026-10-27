@@ -1,5 +1,6 @@
 #include "ctx.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_80138724_hypotTable[];
 
 s32 Ski_Dist2D_8011EDE0(s32 x, s32 y) {

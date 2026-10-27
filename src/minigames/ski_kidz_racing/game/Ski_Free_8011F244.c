@@ -1,11 +1,7 @@
 #include "ctx.h"
 #include "minigame_heap.h"
-
-extern Block *D_801404B8_heapHead;
-extern u8 *D_801404BC_heapEnd;
-extern s32 D_801404B0_lastFileSize;
-
-extern Panic D_801FFFFF_heapPanic;
+#include "ski.h"
+#include "boxing.h"
 
 void Ski_Free_8011F244(void *ptr) {
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match

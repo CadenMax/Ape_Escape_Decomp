@@ -13,6 +13,9 @@
 // hoisting pin; every function but the next two), Item_Collect needs the first scheduling pass off
 // (-fno-schedule-insns) and Collision_QuerySurface the default register count. All three parts use 2.8.1
 // -O2 -G0 and GNU as.
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_VectorNormalS
+#define DECLARES_D_800E5480_padStick
 #include "ctx.h"
 #include "collision.h"
 #include "game.h"
@@ -26,6 +29,19 @@
 #include "sound.h"
 #include "pad.h"
 #include "cd.h"
+#include "libc.h"
+#include "libgte.h"
+#include "matrix.h"
+#include "camera.h"
+#include "card.h"
+
+// Declared as returning void and taking v0 as s32 * and v1 as s16 * (Sony's declaration in libgte.h: s32
+// VectorNormalS(VECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
+extern void VectorNormalS(s32 *, s16 *);
+
+// Declared as `u32 D_800E5480_padStick` (pad.h declares `struct PadSampleBytes D_800E5480_padStick`): the shipped code
+// in this file needs it.
+extern u32 D_800E5480_padStick;
 
 // An entry of D_800BEF60_collisionMemo: something hit recently.
 typedef struct CollisionMemo {
@@ -133,6 +149,36 @@ typedef struct SegmentEnds {
 
 struct FindPos;
 
+CollisionNode *Collision_AllocNode_8007203C(void);
+s32 Collision_ClearShape_800722EC(CollisionShape *shape);
+s32 RCCar_EngineSound_80072A74(CollisionShape *car);
+s32 Tank_EngineSound_80072C48(CollisionShape *shape);
+s32 Collision_ClampFallToGround_80072D88(CollisionShape *shape);
+int Collision_ReturnZero_80072E24(CollisionShape *shape);
+s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pushY);
+s32 Collision_GatherNearby_800730AC(s16 ownerType, CollisionShape *pos);
+s32 Collision_OffsetProbes_8007343C(s32 dx, s32 dz);
+s32 Collision_PushOut_800734B0(s32 ownerType, CollisionShape *o);
+s32 Collision_TopInOrSpansHeight_80073A5C(s16 y, s16 height, s16 objY, s16 objSizeY);
+s32 Collision_BoxOutOfRange_80073B00(RoomObj *box, VECTOR *pos);
+s32 Collision_ShapeLyingCylinder_80075690(RoomObj *cyl, ShapeQueryHalves *query, s32 *out);
+s32 Collision_ShapeLyingTube_80075AA0(RoomObj *cyl, ShapeQueryHalves *shape, s32 *push);
+s32 Collision_ShapeCurvedRamp_80076B28(RoomObj *ramp, ShapeQuery *query, ShapePush *out);
+s32 Collision_ShapeSegment_80076EE0(SegmentEnds *seg, ShapeQuery *body, s32 *unused);
+s32 Collision_DiagonalOrient_800777AC(s32 flags);
+s32 Collision_PushBodies_8007780C(CollisionNode *self);
+s32 Collision_GetCenter_80077C88(s16 type, u16 *src, u16 *dst);
+s32 Collision_RingVsPlayer_80077D78(s32 ownerType, CollisionNode *ring);
+s32 Collision_SphereVsBodies_80077F48(s32 ownerType, CollisionNode *body);
+s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self);
+s32 Collision_HitSurfaceSE_80078868(s16 bodyType, s16 surface);
+s32 Collision_OwnerType_800788C4(CollisionOwner *obj);
+s32 Item_CheckPickup_80078918(s32 unused, CollisionNode *item);
+void Item_Collect_80078A78(s16 type);
+s32 Collision_FindObjUnder_80079328(struct FindPos *pos, s16 mode);
+extern void func_8013FB20(s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern CollisionNode *D_800B21B8_collisionHead;
 extern CollisionNode *D_800B21BC_collisionTail;
 extern CollisionNode D_800BBE60_collisionNodes[256];
@@ -151,71 +197,17 @@ extern s16 D_800F5B38_rcCarFloorObj;
 extern s16 D_800B21A8_segmentObj;
 extern s16 D_800B21AA_climbObj;
 extern s16 D_800B21AC_collisionKind;
-extern GameHi D_800F4410_gameHi;
-extern s16 D_800EC388_playerCookies;
 extern s32 D_800B2214_rcCarEnginePitch;
 extern s32 D_800B2218_rcCarPrevSpeedSq;
 extern s16 D_800B221C_tankRumble;
 extern s16 D_800B221E_tankRumbleTimer;
-extern u32 D_800E5480_padStick;
-extern RCCar D_800F5AE0_rcCar;
 extern u8 *D_800B21A0_collisionSkip;
 extern s16 D_800B21A6_collisionCurObj;
 extern DiagonalDirs D_800A5E64_diagonalDirs;
-extern s16 D_800EC2F8_playerFloorObj;
 extern char D_800A5F60_strCollisionDummyCheck[];
-extern s32 D_800EC310_playerStateFlags;
-
-CollisionNode *Collision_AllocNode_8007203C(void);
-s32 Collision_ClearShape_800722EC(CollisionShape *shape);
-s32 RCCar_EngineSound_80072A74(CollisionShape *car);
-s32 Tank_EngineSound_80072C48(CollisionShape *shape);
-s32 Collision_ClampFallToGround_80072D88(CollisionShape *shape);
-int Collision_ReturnZero_80072E24(CollisionShape *shape);
-s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pushY);
-s32 Collision_GatherNearby_800730AC(s16 ownerType, CollisionShape *pos);
-s32 Collision_OffsetProbes_8007343C(s32 dx, s32 dz);
-s32 Collision_PushOut_800734B0(s32 ownerType, CollisionShape *o);
-s32 Collision_TopInOrSpansHeight_80073A5C(s16 y, s16 height, s16 objY, s16 objSizeY);
-s32 Collision_BoxOutOfRange_80073B00(RoomObj *box, VECTOR *pos);
-s32 Collision_ShapeLyingCylinder_80075690(RoomObj *cyl, ShapeQueryHalves *query, s32 *out);
-s32 Collision_ShapeLyingTube_80075AA0(RoomObj *cyl, ShapeQueryHalves *shape, s32 *push);
-s32 Collision_ShapeCurvedRamp_80076B28(RoomObj *ramp, ShapeQuery *query, ShapePush *out);
-s32 Collision_ShapeSegment_80076EE0(SegmentEnds *seg, ShapeQuery *body, s32 *unused);
-s32 Collision_DiagonalDistance_80077518(s32 flags, VECTOR *pos, SVECTOR *origin, VECTOR *foot);
-s32 Collision_DiagonalOrient_800777AC(s32 flags);
-s32 Collision_PushBodies_8007780C(CollisionNode *self);
-s32 Collision_GetCenter_80077C88(s16 type, u16 *src, u16 *dst);
-s32 Collision_RingVsPlayer_80077D78(s32 ownerType, CollisionNode *ring);
-s32 Collision_SphereVsBodies_80077F48(s32 ownerType, CollisionNode *body);
-s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self);
-s32 Collision_HitSurfaceSE_80078868(s16 bodyType, s16 surface);
-s32 Collision_OwnerType_800788C4(CollisionOwner *obj);
-s32 Item_CheckPickup_80078918(s32 unused, CollisionNode *item);
-void Item_Collect_80078A78(s16 type);
-s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit);
-s32 Collision_FindObjUnder_80079328(struct FindPos *pos, s16 mode);
-extern s32 Sound_PlayLooped_800879B8(s32 quietStart, s32 sound);
-extern s32 Collision_OverlapsHeight_800504B0(s32 y, s32 height, s32 objY, s32 objSizeY);
-extern s32 SquareRoot0(s32);
-extern s32 Vec_Length_80046638(s32, s32, s32);
-extern s32 printf(char *, ...);
-extern void Player_TryLedgeGrab_80063F24(void);
-extern void func_8013FB20(s32);
-extern s32 Sound_SetLoopsAudible_80086860(s32 audible);
-extern void Player_SetState_80064268(s32 arg0);
-extern void RCCar_Remove_8009954C(void);
-extern void Player_Damage_8005E720(s32);
 extern s32 (*D_800B21C0_gridShapeFns[])(CollisionProbe *, s32 *, s32 *);
 extern s32 (*D_800B21E8_objShapeFns[])(RoomObj *, s32 *, s32 *);
-extern int abs(int);
-extern s32 Ground_HalfPlaneGate_8004FF40(RoomObj *, Vec3i *);
-extern void Player_SetClimb_80066E88(s16 x, s16 y, s16 z, s16 radius, s32 height, s32 toLedge);
-extern s32 Ground_RampObjHeight_8004F568(RoomObj *arg0, Vec3i *arg1);
-extern void VectorNormalS(s32 *, s16 *);
-extern void Camera_MoveCurrent_800476B0(s32, s32, s32);
-extern int Collision_ReturnZero_80098400(void);
-extern s32 RoomObj_SurfaceSoundId_8005BBB8(s32);
+extern RoomObj *D_800B219C_collisionObj;
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 
@@ -2882,15 +2874,6 @@ s32 Item_CheckPickup_80078918(s32 unused, CollisionNode *item) {
     return 0;
 }
 
-extern Gadgets D_800F51E0_gadgets;
-extern HudPanels D_800F4E70_hudPanels;
-
-extern void Player_AddCookies_8005E7C4(s32);
-extern s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash);
-extern void StageClock_AddFreeze_8005DDA8(s16 units);
-extern s32 Hud_ShowChipCounter_800959A0(s32 skipDropIn);
-extern void Save_AddRoomCoin_80084A34(u16 room);
-
 void Item_Collect_80078A78(s16 type) {
     s32 snd;
     s32 n;
@@ -2986,10 +2969,6 @@ void Item_Collect_80078A78(s16 type) {
 }
 
 // ---- The surface under a point -------------------------------------------
-
-extern RoomObj *D_800B219C_collisionObj;
-
-extern s32 Collision_ShapeFilter_80079A88(s32, s16);
 
 s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
     s16 *q = (s16 *)0x1F8003F0;

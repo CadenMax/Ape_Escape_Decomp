@@ -14,16 +14,12 @@
 #include "roomobj.h"
 #include "collision.h"
 #include "roommodel.h"
+#include "libgte.h"
+#include "game.h"
 
-extern u16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_8013DF28_type2FFlameEffect[];
 extern RingEffect D_8013DDE0_type2FRingEffect;
-extern u8 D_800B1FFC_explosionDisc[];
-
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void Zako_PlaceRandomAroundHome_80056D00(Zako *z, s16 radius);
 
 // ---- Zako type 0x59 -------------------------------------------------------
 

@@ -8,17 +8,9 @@
 // Declared as taking flags as s32 (the definition takes u16): the shipped code in this file needs it.
 void Boxing_DrawMenu_801154EC(s32 *m, s32 flags, RECT *r);
 
-extern u32 *D_80135D50_hudOt;
-extern s32 D_80135D8C_padPressed;
-extern s16 D_80135E34_menuCursor;
-extern s16 D_80135E36_menuTimer;
-// Text strings for Boxing_DrawText_80102150: 0xFF00 (position), x, y, then one halfword per character, 0xFFFF ends it.
-// D_8012EEC0_roundClockText is "R" + [4] the round digit + " " + [6] [7] the clock seconds.
-extern u16 D_8012EEC0_roundClockText[];
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 // D_8012EED4_trainingTimeText: a Boxing_DrawText_80102150 string (0xFF00, x, y, characters); [3] [4] the clock seconds.
 extern u16 D_8012EED4_trainingTimeText[];
-extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
-extern s16 Boxing_PlaySE_80112038(s16 idx);
 
 // Draws the menu window (Boxing_DrawFrame_80114F98, all borders) around a rect on the HUD OT (D_80135D50_hudOt + 0xE). Boxing_ModeSelect_8010F348 uses it for the 'No analog controller' box. The same file also holds the menu cursor step (up/down, SE 1, confirm SE 2) and the round and timer text setters.
 void Boxing_DrawWindow_80118290(RECT *r) {

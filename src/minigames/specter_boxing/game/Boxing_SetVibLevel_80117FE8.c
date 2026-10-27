@@ -1,38 +1,13 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_80135E20_loadedModel
 #include "ctx.h"
 #include "boxer.h"
 #include "pad.h"
 #include "boxing.h"
 
-extern s16 D_80135E3C_vibLevel[2];
-extern s16 D_80135E2C_padState[2];
-extern PadRecv D_8016A3A0_padBufs[];
+// Declared as `s16 D_80135E20_loadedModel[2]` (boxing.h declares `s16 D_80135E20_loadedModel`): the shipped code in
+// this file needs it.
 extern s16 D_80135E20_loadedModel[2];
-// D_8012EE60_bxsaruPackEntry: "..BXSARU.BIN;1", a Boxing_LoadFile_801112FC name: a leading 0 marks an entry of the pack file named
-// from +2, and [1] is the entry's index
-extern char D_8012EE60_bxsaruPackEntry[];
-extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
-extern s32 D_80135D04_options;
-extern u32 *D_80135D90_curOt;
-extern u32 *D_80135D94_curOt2;
-extern u16 D_80135D08_gameFlags;
-extern s16 D_80135E4A_notPaused;
-extern u32 *D_80135D50_hudOt;
-extern u16 D_80135D00_frameCount;
-extern u16 D_80135D1A_sceneTimer;
-extern Boxer D_80146380_boxers[];
-
-extern void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode);
-extern void Boxing_DrawHud_80103A20(s16 advance);
-extern void Boxing_StepAnimScript_8010A02C(Boxer *);
-extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
-extern void ClearOTag(u32 *, s32);
-extern void AddPrims(u32 *, u32 *, u32 *);
-extern void Boxing_ApplySoundMode_8011218C(void);
-extern void Boxing_UpdateFight_80114818(void);
-extern void Boxing_CameraOrbit_8010BC14(void);
-extern void Boxing_UpdateParticles_80110394(void);
-extern void Boxing_UpdateVibration_80113188(void);
-extern void Boxing_UpdateCrowdNoise_8010D8FC(void);
 
 void Boxing_SetVibLevel_80117FE8(s16 i, s16 v) {
     D_80135E3C_vibLevel[i] = v;

@@ -18,6 +18,21 @@
 #include "tag24.h"
 #include "ottag.h"
 #include "sound.h"
+#include "cardmenu.h"
+#include "hud.h"
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_8013C5D4_savedFileListMode;
+extern u8 D_8013C5E0_name[];
+extern s16 D_8013C5C8_gridCursor;
+extern s16 D_8013C5CA_namePos;
+extern s16 D_8013C5CC_charPage;
+extern s16 D_8013C5CE_pageBase;
+extern s16 D_8013C5D0_pageSize;
+extern s16 D_8013C5D2_pageColumns;
+extern s16 D_8013C560_nameLabelShown[];
+extern s16 D_8013C5F0_buttonPressTimers[];
+extern u8 D_8013C570_charGrid[];
 
 // The packet being built, at the game's packet cursor.
 #define G4 ((POLY_G4 *)D_800EC410_game.prim)
@@ -30,30 +45,6 @@
         setaddr24m(ot, (u32)D_800EC410_game.prim << 8); \
         setaddr24(D_800EC410_game.prim, t); \
     }
-
-extern s16 D_8013C5D4_savedFileListMode;
-extern CardFile D_800E1940_cardFile;
-extern u8 D_8013C5E0_name[];
-extern s16 D_8013C5C8_gridCursor;
-extern s16 D_8013C5CA_namePos;
-extern s16 D_8013C5CC_charPage;
-extern s16 D_8013C5CE_pageBase;
-extern s16 D_8013C5D0_pageSize;
-extern s16 D_8013C5D2_pageColumns;
-extern s16 D_8013C560_nameLabelShown[];
-extern s16 D_8013C5F0_buttonPressTimers[];
-extern u16 D_8013AF78_fileListMode;
-extern u8 D_8013C570_charGrid[];
-extern s32 D_800E5548_padRepeat;
-
-extern s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode);
-extern s32 CardMenu_DrawStateMessages_8014019C(void);
-extern s32 CardMenu_YesNoInput_80139F20(void);
-extern s32 CardMenu_DrawBackground_80139A80(void);
-extern u8 *CardMenu_GetDefaultName_8013FD74(void);
-extern u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width);
-extern s32 CardMenu_DrawNameEntryLabels_8013FD80(s16 *shown);
-extern s32 CardMenu_DrawIcon_80139484(s32 texture, s32 x, s32 y);
 
 s32 CardMenu_OnRenameWrite_8013B420(void) {
     switch ((s16)(D_800E3940_card.status + 8)) {

@@ -8,8 +8,9 @@
 // overlay names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas;
 // SpecterLand_Room53Boss_UpdateShockwave_8013D860: GCC 2.8.1 -O2 -G0 -mhard-float with maspsx.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
+#define DECLARES_D_800E6A7E_zako0Status
 #include "ctx.h"
 #include "zako.h"
 #include "game.h"
@@ -28,6 +29,12 @@
 #include "sound.h"
 #include "effect.h"
 #include "pad.h"
+#include "libgte.h"
+#include "libc.h"
+
+// Declared as `s16 D_800E6A7E_zako0Status[]` (zako.h declares `u16 D_800E6A7E_zako0Status`): the shipped code in this
+// file needs it.
+extern s16 D_800E6A7E_zako0Status[];
 
 #define ADDP(q) (((OtTag *)(q))->addr = ot[1].addr, ot[1].addr = (u32)(q))
 
@@ -172,50 +179,6 @@ typedef struct {
     s32 sxy;
 } Room53BossUpdateScr;
 
-extern s16 D_800EC388_playerCookies;
-extern u16 D_800AE9D0_rand1;
-extern u8 D_800F5281_slingAmmoFlash;
-extern u8 *D_80140870_partModels[];
-extern ZakoAnimBlock *D_80140898_partAnims[];
-extern Room53BossPart D_80140470_bossParts[];
-extern Room53BossCtl D_801408C0_bossCtl;
-extern s16 D_800E6A7E_zako0Status[];
-extern MATRIX D_800E7980_viewMatrix;
-extern MATRIX D_800E7DC0_projVerts;
-extern u8 D_80140944_shockwaveActive;
-extern Room53BossShockwave D_80140900_shockwave;
-extern MATRIX D_800B1C90_rotX90Matrix;
-extern s32 D_801408C4_lockOnWait;
-extern u8 D_80140394_effectScripts[];
-extern Room53BossMissile D_80140948_missiles[];
-extern u8 D_801403A0_missileTrailRing[];
-extern u8 D_80140448_missileTrailTexture[];
-extern Room53BossZap D_80140AB8_zaps[16];
-extern u8 D_80140CF8_nextZap;
-extern u8 D_800B1C70_boltStripTex[];
-extern Room53BossLockOn D_80140D00_lockOns[4];
-extern SVECTOR T_80140280;
-extern s32 D_801408CC_hitTimer;
-extern Icon D_80140450_hudSprites[];
-extern SVECTOR D_801408E4_muzzlePoint;
-extern Room53BossReadout D_80140D30_readout;
-extern SVECTOR D_801408EC_zapPoint;
-extern u8 D_801403F4_knockbackRing;
-extern u8 *D_800EC414_gamePrim;
-extern Room53BossPart D_801407F0_bossPart7[];
-extern u8 D_80140458_dormantScale[];
-
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 RotTransPers(SVECTOR *, s32 *, s32 *, s32 *);
-extern void ScaleMatrix(MATRIX *, void *);
-extern s32 SquareRoot0(s32);
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern s32 VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 Collision_GetType_80072214(s32);
-
 void SpecterLand_Room53Boss_ResetShockwave_8013D804(void);
 void SpecterLand_Room53Boss_ClearMissiles_8013DE14(void);
 void SpecterLand_Room53Boss_ClearZaps_8013E4D8(void);
@@ -237,6 +200,31 @@ typedef union {
     TSprt *tSprt;
     Tile1 *tile1;
 } PacketCursor;
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 *D_80140870_partModels[];
+extern ZakoAnimBlock *D_80140898_partAnims[];
+extern Room53BossPart D_80140470_bossParts[];
+extern Room53BossCtl D_801408C0_bossCtl;
+extern u8 D_80140944_shockwaveActive;
+extern Room53BossShockwave D_80140900_shockwave;
+extern s32 D_801408C4_lockOnWait;
+extern u8 D_80140394_effectScripts[];
+extern Room53BossMissile D_80140948_missiles[];
+extern u8 D_801403A0_missileTrailRing[];
+extern u8 D_80140448_missileTrailTexture[];
+extern Room53BossZap D_80140AB8_zaps[16];
+extern u8 D_80140CF8_nextZap;
+extern Room53BossLockOn D_80140D00_lockOns[4];
+extern SVECTOR T_80140280;
+extern s32 D_801408CC_hitTimer;
+extern Icon D_80140450_hudSprites[];
+extern SVECTOR D_801408E4_muzzlePoint;
+extern Room53BossReadout D_80140D30_readout;
+extern SVECTOR D_801408EC_zapPoint;
+extern u8 D_801403F4_knockbackRing;
+extern Room53BossPart D_801407F0_bossPart7[];
+extern u8 D_80140458_dormantScale[];
 
 void SpecterLand_Room53Boss_RumbleStrong_8013D000(void) {
     Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 0xA);

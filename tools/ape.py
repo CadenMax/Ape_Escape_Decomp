@@ -1866,6 +1866,7 @@ def prototype_mismatches(keys):
         for name, df, line, canon, ty, body, local, _ in decls:
             if body and not local:
                 defs[image_of[p]][name] = (canon, ty, Path(df).relative_to(ROOT), line)
+    sdk = _sdk_prototypes()
     out, seen = [], set()
     text = {}
     for p, decls in scans.items():
@@ -1873,7 +1874,7 @@ def prototype_mismatches(keys):
         if k not in keys:
             continue
         for name, df, line, canon, ty, body, local, implicit in decls:
-            d = defs[k].get(name) or (defs["main"].get(name) if k.startswith("bns.") else None)
+            d = defs[k].get(name) or (defs["main"].get(name) if k.startswith("bns.") else None) or sdk.get(name)
             if body or d is None or (df, line, name, k) in seen:
                 continue
             seen.add((df, line, name, k))
@@ -1894,6 +1895,24 @@ def prototype_mismatches(keys):
                     out.append((rel, line, f"declares {name} as {ty}; defined as {d[1]} at {where} (a declaration "
                                            f"that differs needs a `// Declared as ...` comment directly above it)"))
     return sorted(set(out))
+
+
+def _sdk_prototypes():
+    """name -> (canonical type, type, header, line) of every Sony library prototype in include/lib*.h: the reference
+    a declaration of a Psy-Q function (which has no C definition) is compared with."""
+    heads = sorted(p.name for p in (ROOT / "include").glob("lib*.h"))
+    tmp = ROOT / "build" / "check_c_sdk.c"
+    tmp.parent.mkdir(exist_ok=True)
+    tmp.write_text('#include "ctx.h"\n' + "".join(f'#include "{h}"\n' for h in heads))
+    try:
+        _, decls = _proto_decls(tmp)
+    finally:
+        tmp.unlink()
+    out = {}
+    for name, df, line, canon, ty, body, local, implicit in decls or ():
+        if not implicit and re.match(r"lib\w*\.h$", Path(df).name) and Path(df).parent == ROOT / "include":
+            out.setdefault(name, (canon, ty, Path(df).relative_to(ROOT), line))
+    return out
 
 
 def _declared_as_comment(lines, line):

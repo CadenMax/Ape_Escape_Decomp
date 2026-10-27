@@ -1,60 +1,43 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memcpy
+#define DECLARES_SetDrawArea
+#define DECLARES_D_80135D28_primCursor
+#define DECLARES_D_80135E2C_padState
 #include "ctx.h"
 #include "libgpu.h"
 #include "pad.h"
 #include "boxing.h"
+#include "libetc.h"
+#include "libgte.h"
+#include "libc.h"
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memcpy()): the shipped code in
+// this file needs it.
+extern void memcpy(void *, void *, s32);
+
+// Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawArea(DR_AREA *p, RECT *r)): the shipped
+// code in this file needs it.
+extern void SetDrawArea(u8 *, RECT *);
+
+// Declared as `u8 *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// this file needs it.
+extern u8 *D_80135D28_primCursor;
+
+// Declared as `s16 D_80135E2C_padState[4] __attribute__((section(".data")))` (boxing.h declares `s16
+// D_80135E2C_padState[2]`): the shipped code in this file needs it.
+extern s16 D_80135E2C_padState[4] __attribute__((section(".data")));
 
 typedef struct {
     s16 unk0;
     s16 var1;                           // first variable slot (reserved by FF51): ModeSelect writes "1"/"2" (((cur - 3) & 1) + 0x31), but this record has no FF41 code, so it is not drawn
 } Txt;
 
-extern s32 *D_80135D48_models;
-extern u32 *D_80135D50_hudOt;
-extern s16 D_80135D98_bufIdx;
-extern s16 D_80135D1A_sceneTimer;
-extern s16 D_80135D00_frameCount;
-extern s16 D_80135D08_gameFlags;
-extern s32 D_80135D20_padHeld;
-extern s16 D_80135DC2_bgmIndex;
-extern s16 D_80135DCC_bgmVolume;
-extern u32 *D_80135D90_curOt;
-extern u8 *D_80135D28_primCursor;
-extern s32 D_80135D8C_padPressed;
-extern s32 D_80135DA4_pad1Pressed;
-extern s16 D_80135DD4_modeSelectCursor;
-extern s16 D_80135D0C_menuPadPort;
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 *D_80135C4C_strAdviceReturn[2];
-
-extern u8 D_80159FA0_boxerModelCopies[];
-extern DRAWENV D_8016A4D0_drawEnvs[];
-extern u32 D_801473D0_hudOts[][0x10];
 extern s16 D_8012CFFC_carouselSpin[];
-extern DR_ENV D_8016A3E8_drawEnvPrims[];
 extern Txt D_8012F440_noAnalogText[];
 extern u8 *D_8012D020_modeNames[];
 extern s16 D_8012D02C_modeActions[];
-extern s16 D_80135E2C_padState[4] __attribute__((section(".data")));
-extern PadRecv D_8016A3A0_padBufs[];
-
-extern void memcpy(void *, void *, s32);
-extern void Boxing_ClearOTs_80117EC4(void);
-extern void SetDispMask(s32);
-extern void DrawSync(s32);
-extern void VSync(s32);
-extern void Boxing_PlayBgm_8011187C(s16 idx);
-extern void Boxing_FadeOutBgm_801121B4(s16 frames);
-extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
-extern void ClearOTag(void *, s32);
-extern void Boxing_DrawBackdrop_8010CCCC(void);
-extern void Boxing_DrawWindow_80118290(RECT *);
-extern void Boxing_DrawFrame_80114F98(RECT *r, void *ot, u16 flags);
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void AddPrim(u32 *, void *);
-extern void AddPrims(u32 *, u32 *, u32 *);
-extern void SetDrawArea(u8 *, RECT *);
-extern s16 Boxing_PlaySE_80112038(s16 idx);
-extern int abs(int);
 
 s16 Boxing_ModeSelect_8010F348(s16 initial) {
     u8 *bufs[6];

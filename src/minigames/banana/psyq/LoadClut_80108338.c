@@ -2,8 +2,6 @@
 #include "libgpu.h"
 #include "mini3_libgpu.h"
 
-extern u16 GetClut(s32, s32);
-
 u16 LoadClut_80108338(u32 *clut, s32 x, s32 y) {
     RECT rect;
 

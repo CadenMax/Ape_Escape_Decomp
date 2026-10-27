@@ -7,11 +7,15 @@
 // overlay names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; TVTower_TankCamBoard_8013F000:
 // GCC 2.8.1 -O2 -G0 with maspsx.
-// These functions are declared below with the call types this file's shipped code needs, not from their headers.
+// These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Collision_GetShape_800721D0
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_Sound_ScaleSEVolume_80087C7C
 #define DECLARES_Zako_SpawnDeflectSparks_8005746C
+#define DECLARES_memset
+#define DECLARES_RotTransSV
+#define DECLARES_D_800E9D20_boneMats
+#define DECLARES_D_800F47F0_poseMats
 #include "ctx.h"
 #include "game.h"
 #include "roomobj.h"
@@ -30,6 +34,7 @@
 #include "collision.h"
 #include "debris.h"
 #include "matrix.h"
+#include "libgte.h"
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
@@ -40,6 +45,22 @@ s32 Sound_ScaleSEVolume_80087C7C(s32 unused, s32 handle, s32 num, s32 den);
 
 // Declared as taking dx, dy and dz as s16 (the definition takes them as s32): the shipped code in this file needs it.
 void Zako_SpawnDeflectSparks_8005746C(Zako *z, s16 dx, s16 dy, s16 dz);
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *dst, s32 val, s32 len);
+
+// Declared as taking v0 as void *, v1 as void * and flag as void * (Sony's declaration in libgte.h: void
+// RotTransSV(SVECTOR *v0, SVECTOR *v1, s32 *flag)): the shipped code in this file needs it.
+extern void RotTransSV(void *, void *, void *);
+
+// Declared as `MATRIX D_800E9D20_boneMats` (roommodel.h declares `MATRIX D_800E9D20_boneMats[]`): the shipped code in
+// this file needs it.
+extern MATRIX D_800E9D20_boneMats;
+
+// Declared as `MATRIX D_800F47F0_poseMats` (roommodel.h declares `MATRIX D_800F47F0_poseMats[]`): the shipped code in
+// this file needs it.
+extern MATRIX D_800F47F0_poseMats;
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -208,77 +229,28 @@ typedef struct HwStruct {
     s16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } HwStruct;
 
-extern s16 D_800EC2F8_playerFloorObj;
-extern s32 D_80144630_liftLoopSE;
-extern SVECTOR D_80144638_boardDir;
-extern s32 D_800E5538_padHeld;
-extern u8 D_800EC300_playerDir[];
-extern u16 D_800E698A_camZoneHalfY;
-extern Type42LoadPartsUnkD80144690 D_80144690_type42Parts[4];
-extern s32 D_800E7DC0_projVerts;
-extern ZakoType42Shot D_80144640_type42Shots[];
-extern ShotModel D_801447E0_type42ShellModel;
-extern u8 D_80144418_emergeRings[];
-extern Type42DrawAnimPartThing D_80144770_type42AnimPart;
-extern u16 D_800AE9D0_rand1;
-extern u16 D_800AE9D2_rand2;
-extern s8 D_800E78AC_zakoValue2;
-extern s32 D_800EC2C8_playerPosY;
-extern s32 D_80144850_type12HeightGate;
-extern s32 D_800EC2C4_playerPosX;
-extern s32 D_800EC2CC_playerPosZ;
-extern Particle D_80144858_shellShards[];
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-
-extern RingEffect D_800B1D5C_ringTemplate2[];
-extern u8 D_80144608_effectScripts[];
-extern SVECTOR D_800F4BF0_boneAngles[3];
-extern MATRIX D_800E9D20_boneMats;
-extern MATRIX D_800F47F0_poseMats;
-extern s32 D_80144610_shellMuzzle[];
-extern s32 D_80144618_gunMuzzle[];
-extern SVECTOR D_80144620_shotDir;
-extern void *D_800EC418_gameOt;
-extern PadSampleBytes D_800E5480_padStick;
-extern s32 D_800E5584_padRightTurn;
-extern s32 D_800E5588_padLeftTurn;
-extern s32 D_800EC0D4_gravt;
-extern u8 D_800E69C2_camLookMode;
-
-extern s32 Mechanism_ChainRidden_80094B28(s32);
-extern void Camera_ExitLook_80048450(void);
-extern void Camera_EndRadarView_80048768(void);
-extern void Camera_TrackFocus_80048DF0(CameraActor *);
-extern void Camera_ReadDpad_8004925C(CameraActor *);
-extern void ApplyMatrixSV(MATRIX *, SVECTOR *, SVECTOR *);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern void Camera_KeepEyeAboveGround_80048F8C(CameraActor *);
-extern s32 Vec_Length_80046638(s32 x, s32 y, s32 z);
-extern void VectorNormalSS(SVECTOR *a, SVECTOR *b);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern void memset(void *dst, s32 val, s32 len);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern s32 Zako_SeesPlayerFromHome_80056694(Zako *, s32, s32);
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void CompMatrix(MATRIX *, MATRIX *, MATRIX *);
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 Math_StepToward_800463C4(s32 cur, s32 target, s32 step);
-extern void RotTransSV(void *, void *, void *);
-extern s32 PlayerShot_Fire_80085700(void *pos, void *dir, s32 kind);
-extern void RotMatrixY(s32, MATRIX *);
-extern void Boat_UpdateSplashes_8006C018(void);
-
 s32 Mechanism_MoverPathStep_8013D94C(RoomObj *obj);
 s32 Mechanism_PathSkipNode_8013ED24(RoomObj *obj);
 // Called through a cast where the bytes need it: calls that pass 1 argument.
 void Mechanism_SpinEaseEffects_801426B0(void);
 
 // ---- Mechanisms -----------------------------------------------------------
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s32 D_80144630_liftLoopSE;
+extern SVECTOR D_80144638_boardDir;
+extern u16 D_800E698A_camZoneHalfY;
+extern Type42LoadPartsUnkD80144690 D_80144690_type42Parts[4];
+extern ZakoType42Shot D_80144640_type42Shots[];
+extern ShotModel D_801447E0_type42ShellModel;
+extern u8 D_80144418_emergeRings[];
+extern Type42DrawAnimPartThing D_80144770_type42AnimPart;
+extern s32 D_80144850_type12HeightGate;
+extern Particle D_80144858_shellShards[];
+extern u8 D_80144608_effectScripts[];
+extern s32 D_80144610_shellMuzzle[];
+extern s32 D_80144618_gunMuzzle[];
+extern SVECTOR D_80144620_shotDir;
 
 // Mechanism fields as Mechanism_CountEventInit_8013D000, Mechanism_CountEventUpdate_8013D08C, Mechanism_TriggerOnCountInit_8013EDA0 and Mechanism_TriggerOnCountUpdate_8013EE2C use them:
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold

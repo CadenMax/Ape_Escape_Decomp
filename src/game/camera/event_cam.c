@@ -4,32 +4,31 @@
 // closes the text on both sides (1 word after Camera_DrawZoomBlur, 3 before Camera_CallMotionHook at
 // 0x8004D8A0); its rodata (D_800A4E90_strIllegalEventCam, "Illegal EventCam ID.") and bss
 // (D_800B8D80_eventCam) are its own (build/tu-map/main.tsv).
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_memset
 #include "ctx.h"
 #include "camera.h"
 #include "player.h"
 #include "game.h"
 #include "pad.h"
+#include "libgte.h"
+#include "libc.h"
+
+// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// this file needs it.
+extern void memset(void *, s32, s32);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern EventCam D_800B8D80_eventCam;
+extern short D_800B8DA0_eventCamFramesLeft;
+extern u8 D_800A4E90_strIllegalEventCam[];
+extern u8 *D_800E69F4_camSeqCams;
 
 // What EventCam_GetStatus_8004D134 reports.
 typedef struct {
     s32 framesLeft;                     // EventCam.framesLeft
     s32 id;                             // EventCam.id
 } EventCamStatus;
-
-extern EventCam D_800B8D80_eventCam;
-extern short D_800B8DA0_eventCamFramesLeft;
-extern u8 D_800A4E90_strIllegalEventCam[];
-extern CameraActor *D_800B4E00_cameras;
-extern u8 D_800E69A8_camFollowCam;
-extern u8 *D_800E69F4_camSeqCams;
-
-extern void RotMatrixZYX(SVECTOR *, MATRIX *);
-extern void printf(u8 *);
-extern void StageClock_Stop_8005DD58(void);
-extern void memset(void *, s32, s32);
-extern void Screen_Darken_800469B0(s32 arg0);
-extern void Camera_PlaceBehindSpike_80048D30(CameraActor *cam, SVECTOR *focus, s32 dist);
-extern void StageClock_Start_8005DD48(void);
 
 void EventCam_Clear_8004D110(void) {
     D_800B8D80_eventCam.framesLeft = 0;

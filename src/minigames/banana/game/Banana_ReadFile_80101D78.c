@@ -1,12 +1,11 @@
 #include "ctx.h"
 #include "libcd.h"
 #include "mini3_libcd.h"
+#include "libc.h"
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern char D_80118CB8_pathFmt[];
 extern char D_8010003C_cdPrefix[];
-extern void sprintf(char *, char *, ...);
-extern s32 CdSearchFile(CdlFILE *, char *);
-extern s32 CdReadSync_80110E90(s32 mode, s32 result);
 
 void Banana_ReadFile_80101D78(char *name, void *dst, u32 size) {
     CdlFILE fp;

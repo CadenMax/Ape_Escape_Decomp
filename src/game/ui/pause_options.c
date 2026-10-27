@@ -59,20 +59,15 @@ typedef struct {
     s16 x3, y3;
 } PolyG4;
 
+unsigned char *Str_Nth_800833CC(unsigned char *s, int n);
+void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n);
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern OptionsMenu D_800BF050_pauseOptions;
 extern u32 D_800B2918_optionsCursorUV;
 extern u32 D_800B2900_optionsIconUVs[];
 extern u8 D_800B2924_optionsStrings[];
-extern u8 *D_800EC414_gamePrim;
 extern u32 D_800B291C_volumeBarUVs[];
-
-unsigned char *Str_Nth_800833CC(unsigned char *s, int n);
-void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n);
-extern void Pause_DrawWindow_80081FAC(s32, s32, s32, s32);
-extern u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width);
-extern void Text_SetPos_8008DE90(s16 x, s16 y);
-extern s32 Sound_ResetVolume_80086500(s32 apply);
-extern void Pause_DrawLabels_80081DE8(void);
 
 static inline void addp5(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

@@ -1,11 +1,7 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "boxing.h"
-
-extern s16 D_80135D98_bufIdx;
-extern s32 NormalClip(s32, s32, s32);
-extern s32 AverageZ3(u16, u16, u16);
-extern void AddPrim(u32 *, void *);
+#include "libgte.h"
 
 // One record per primitive: packet type T twice (one per draw buffer, D_80135D98_bufIdx picks), then its 3 or 4
 // vertex indices (byte offsets into sxy, halved for zt). The screen xy words are stored into the packet's x0.. slots.

@@ -10,6 +10,7 @@
 #define DECLARES_Zako_MoveAboveGround_80056400
 #define DECLARES_Zako_StepSpeedRamp_80056DE4
 #define DECLARES_Zako_Wander_80055DE0
+#define DECLARES_ScaleMatrix
 #include "ctx.h"
 #include "game.h"
 #include "zako.h"
@@ -24,6 +25,7 @@
 #include "effect.h"
 #include "matrix.h"
 #include "roommodel.h"
+#include "libgte.h"
 
 // Declared as taking height as s32 (the definition takes s16): the shipped code in this file needs it.
 s16 Zako_MoveAboveGround_80056400(Zako *z, s32 height);
@@ -35,6 +37,10 @@ s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s32 maxSpeed, s16 accel, s16 decel);
 // Declared as returning s16 and taking headingOffset as int (the definition returns int and takes s16): the shipped
 // code in this file needs it.
 s16 Zako_Wander_80055DE0(struct Actor *actor, s16 speed, int headingOffset);
+
+// Declared as returning void and taking m as s32 and v as void * (Sony's declaration in libgte.h: MATRIX
+// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
+extern void ScaleMatrix(s32, void *);
 
 #define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
 
@@ -122,39 +128,13 @@ typedef struct Unk80141200 {
     char unk0[0xC];
 } Unk80141200;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern Puff D_80141350_dripSources[];
 extern u8 D_80141750_dripCount;
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern s32 D_800EC2C8_playerPosY;
-extern u8 D_800B1E04_waterRing;
-extern u16 D_800AE9D0_rand1;
-extern ZakoCtl D_800E7890_zakoCtl;
 extern ShotModel D_801417F8_type28ShotModel[];
-extern u8 D_800E7DC0_projVerts[];
 extern ZakoType28Shot D_80141758_type28Shots[];
 extern Unk80141200 D_80141200_type36WreckChunks[];
 extern s32 D_80141868_type36FireSignal;
-extern u16 D_800AE9D2_rand2;
-
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern s32 rcos(s32);
-extern s32 rsin(s32);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void Zako_StepOrbitAngle_80055A08(Zako *z, s16 speed);
-extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern s32 Player_IsWithinBoxXYZ_80056ECC(Zako *arg0, s32 arg1);
-extern void ScaleMatrix(s32, void *);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop);
-extern s32 Math_AngleXZ_80046360(s32, s32);
-extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
 static inline void setquad(PolyFT4Words *p, s16 x, s16 y, s16 w, s16 h) {
     p->xy0 = (y << 16) | (x & 0xFFFF);

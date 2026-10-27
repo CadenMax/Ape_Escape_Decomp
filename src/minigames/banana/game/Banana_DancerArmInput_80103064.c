@@ -1,6 +1,12 @@
 #include "ctx.h"
 #include "libgpu.h"
 #include "banana.h"
+#include "libc.h"
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern u8 D_80118CD0_armMoved[4];
+extern u8 D_80118CD4_armStill[4];
+extern s8 D_80118CD8_armShakeTimer[4];
 
 // The dancer seen idx arm-input records further on, so that e->in is o->input[idx]: the bytes add idx * 11 to the
 // dancer pointer and keep the 0x22C offset in every access, which &o->input[idx] does not compile to.
@@ -10,15 +16,6 @@ typedef struct {
 } Ent;
 
 #define E(o, i) ((Ent *)((u8 *)(o) + (i) * 11))
-
-extern u8 D_80118CD0_armMoved[4];
-extern u8 D_80118CD4_armStill[4];
-extern s8 D_80118CD8_armShakeTimer[4];
-
-// Sony's abs (LIBC2), called: cc1 expands a direct abs() as its built-in, so each call
-// goes through a pointer of the same type to keep the jal the shipped code has
-extern s32 abs(s32);
-extern s32 rand(void);
 
 #define SETUV(p, u, v, w, h) \
     (p)->u0 = (u);           \

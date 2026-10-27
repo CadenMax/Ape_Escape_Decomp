@@ -1,8 +1,6 @@
 #include "ctx.h"
 #include "boxing.h"
 
-extern BoxingParticle D_80168970_particles[8];
-
 void Boxing_UpdateParticles_80110394(void) {
     BoxingParticle *p;
     s16 i;

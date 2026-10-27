@@ -2,29 +2,6 @@
 #include "libgpu.h"
 #include "boxing.h"
 
-extern u16 D_80135D08_gameFlags;
-extern u32 *D_80135D90_curOt;
-extern u32 *D_80135D94_curOt2;
-extern u32 *D_80135D50_hudOt;
-extern s16 D_80135D00_frameCount;
-extern s16 D_80135D1A_sceneTimer;
-extern s16 D_80135D98_bufIdx;
-extern Bytes16 D_8012ED0C_splitDividers[];
-extern DR_ENV D_8016A3E8_drawEnvPrims[];
-extern DR_OFFSET D_8016A588_splitDrawOffsets[][2];
-extern DR_AREA D_8016A4A0_splitDrawAreas[][2];
-extern void Boxing_BeginFrame_801135E8(s16 useAnalog);
-extern void ClearOTag(u32 *, s32);
-extern void Boxing_StepBothAnimScripts_8010A4E8(void);
-extern void Boxing_UpdateParticles_80110394(void);
-extern void Boxing_UpdateVibration_80113188(void);
-extern void Boxing_UpdateCrowdNoise_8010D8FC(void);
-extern void Boxing_CameraSweep_8010BD58(void);
-extern void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode);
-extern void Boxing_DrawHud_80103A20(s16 advance);
-extern void AddPrim(u32 *, void *);
-extern void AddPrims(u32 *, u32 *, u32 *);
-
 s32 Boxing_ScriptedSplitFrame_80114CA4(void) {
     u32 *p;
 

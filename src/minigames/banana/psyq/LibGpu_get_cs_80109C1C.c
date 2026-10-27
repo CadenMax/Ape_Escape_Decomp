@@ -1,7 +1,5 @@
 #include "ctx.h"
-
-extern s16 D_8011644C_vramWidth;
-extern s16 D_8011644E_vramHeight;
+#include "mini3_libgpu.h"
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_1650: returns the 0xE3 draw-area top-left command, clamped to the VRAM size.
 u32 LibGpu_get_cs_80109C1C(s16 x, s16 y) {

@@ -1,32 +1,7 @@
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
-
-extern s16 D_80135E20_loadedModel;
-extern s16 D_80135E22_loadedModelP2;
-extern s16 D_80135E48_player1Boxer;
-extern s16 D_80135E32_championKOs;
-extern s16 D_80135E46_ladderPlace;
-extern s16 D_80135E2A_cpuStrength;
-extern s16 D_80135D88_matchResult;
-extern s16 D_80135D18_rosterCount;
-extern u16 D_80135E1E_round;
-extern u16 D_80135E1C_clockSeconds;
-extern u32 D_80135D04_options;
-extern Boxer D_80146380_boxers[];
-extern BoxingLadderSlot D_80147770_ladder[];
-extern u16 D_8012EDF8_strengthTable[];
-extern s16 D_80135E78_roster[];
-extern s16 D_80135E50_bestKoTimes[];
-
-extern void Boxing_LoadHeads_80110464(void);
-extern s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags);
-extern void Boxing_BuildLadder_80117648(s16 playerId);
-extern s32 Boxing_LadderScreen_8010EFBC(s16 sel);
-extern s16 Boxing_RunGame_80116FCC(s16 arg);
-extern void VSync(s32);
-extern void Boxing_ClearScreen_801119F4(void);
-extern void Boxing_ChampionEnding_801164FC(s16 digit);
+#include "libetc.h"
 
 s16 Boxing_Championship_801179EC(void) {
     BoxingLadderSlot *rec;

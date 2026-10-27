@@ -1,42 +1,33 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_801403A8_pad1Held
+#define DECLARES_D_801403B0_pad2Held
+#define DECLARES_D_80140448_camHeading
+#define DECLARES_D_8014050A_countdown
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
 #include "padbuttons.h"
+#include "libc.h"
+#include "libgte.h"
 
-extern u16 D_801403F8_raceFlags;
-extern s32 D_80140434_padPressed;
-extern s16 D_80140490_camRacer;
-extern s16 D_8014048C_camMode;
-extern s16 D_8014049E_camCutCount;
-extern s16 D_8014043A_course;
-extern SkiGate *D_80140474_gates;
-extern SkiCamPoint *D_801404A0_camPoints;
-extern s16 D_80140364_activePad;
+// Declared as `u16 D_801403A8_pad1Held` (ski.h declares `s32 D_801403A8_pad1Held`): the shipped code in this file needs
+// it.
 extern u16 D_801403A8_pad1Held;
-extern u16 D_801403B0_pad2Held;
-extern s32 D_80140368_camPitch;
-extern s32 D_80140448_camHeading;
-extern s16 D_8014039E_geomScreen;
-extern s32 D_801403C8_camHeight;
-extern s32 D_801403CC_camDist;
-extern s32 D_80140358_camX;
-extern s32 D_8014035C_camY;
-extern s32 D_80140360_camZ;
-extern s16 D_8014050A_countdown __attribute__((section(".data")));
-extern s16 D_801386D0_camRacerNext[];
-extern SkiRacer D_80141E30_racers[];
-extern MATRIX D_80142C08_viewMatrix;
-extern MATRIX D_80144E40_modelViewTrans;
-extern s16 D_8013906C_sinTable[];
-extern VECTOR D_80173DA0_crossVec;
-extern VECTOR D_80173DB0_crossNormal;
 
-extern s32 Ski_Dist2D_8011EDE0(s32, s32);
-extern void VectorNormal(VECTOR *, VECTOR *);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
-extern void ApplyMatrix(MATRIX *, SVECTOR *, VECTOR *);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void RotMatrix(SVECTOR *, MATRIX *);
+// Declared as `u16 D_801403B0_pad2Held` (ski.h declares `s32 D_801403B0_pad2Held`): the shipped code in this file needs
+// it.
+extern u16 D_801403B0_pad2Held;
+
+// Declared as `s32 D_80140448_camHeading` (ski.h declares `s32 D_80140448_camHeading[2]`): the shipped code in this
+// file needs it.
+extern s32 D_80140448_camHeading;
+
+// Declared as `s16 D_8014050A_countdown __attribute__((section(".data")))` (ski.h declares `s16 D_8014050A_countdown`):
+// the shipped code in this file needs it.
+extern s16 D_8014050A_countdown __attribute__((section(".data")));
+
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+extern s16 D_801386D0_camRacerNext[];
 
 #define ABS(x) abs(x)
 

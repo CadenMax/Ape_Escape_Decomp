@@ -3,8 +3,6 @@
 #include "banana.h"
 #include "mini3_libgpu.h"
 
-extern void DrawSync_8010886C(s32);
-
 void Banana_DispSetBgColor_801012B0(BananaDisp *o, s32 r, s32 g, s32 b) {
     o->r = r;
     o->g = g;

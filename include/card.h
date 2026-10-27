@@ -115,6 +115,7 @@ struct StageMonkeyStates;
 // src/game/save/card.c
 extern s32 Card_StoreSave_8001078C(CardSlot *slot);
 extern void Card_Shutdown_80010B1C(void);
+extern void Card_Init_80010AF0(void);
 
 // src/game/save/save.c
 extern void **Save_GetCoinTable_800963C8(void);
@@ -131,6 +132,42 @@ extern struct StageMonkeyStates *Room_MonkeyStates_80097F68(s32 room, s32 *out);
 extern void Save_CurrentScore_80098168(void);
 #endif
 extern s32 Save_CompletionScore_8009824C(struct CardSlotScore *save);
+extern s32 Save_NewGame_80095A40(void);
+extern s32 Save_Commit_80095C1C(void);
+extern s32 Save_StoreFlags_80095DCC(void);
+extern s32 Save_PackHeader_80095E24(void);
+extern s32 Save_StoreStageCursor_80095F2C(void);
+extern s32 Save_Load_80095F60(void);
+extern s32 Save_UpdateBestTime_800962B0(void);
+extern CardSlot *Save_GetBlock_8009636C(void);
+extern void *Save_GetRoomMonkeyStates_80096384(void);
+extern s32 Save_TotalMonkeysCaught_80096390(u8 *counts);
+extern s32 Save_SetFlag_800963D4(s32 flag);
+extern u32 Save_SetProgressByte_80096440(u32 idx, u32 value);
+extern s32 Save_SetRaceResult_800964BC(s32 room, s32 result);
+extern s32 Save_RaceFlags_80096590(s32 room);
+extern s32 Save_SetEraBriefed_800965BC(s32 index);
+extern s32 Save_MarkCutsceneSeen_80096620(s32 n);
+extern s32 Save_CutsceneSeen_80096648(s32 n);
+extern s32 Save_StageStatus_80096660(s32 level);
+extern s32 Save_StoreStageStatus_80096718(s32 level);
+extern s32 Stage_EnterRoom_80096794(s32 room);
+extern s32 Stage_StoreProgress_80096EEC(void);
+extern s32 Room_StoreStateOnExit_8009708C(s32 next);
+extern s32 Room_RestoreStateOnEnter_800973C0(s32 room);
+extern s32 Monkey_RoomCaughtCheck_80097534(s32 *outCount);
+extern s32 Stage_CountCaughtMonkeys_800975E4(void);
+extern s32 Stage_FirstRoom_8009772C(s32 idx);
+extern s32 Stage_IsTimed_80097758(void);
+extern s32 LevelSelect_EntryKind_80097798(s32 room, s32 padRepeat);
+extern s32 Training_Complete_80097900(void);
+extern int Training_IsDone_800979C0(int n);
+extern s32 Training_ExitRoom_800979DC(void);
+extern s32 Stage_CaptureGoalMet_80097B40(void);
+extern s32 Stage_UpdateClearStatus_80097CDC(void);
+extern s32 func_8009800C(void);
+extern s32 Save_StageCoins_80098090(s32 level);
+extern int Collision_ReturnZero_80098400(void);
 
 // src/overlays/memory_card/card_draw.c
 extern u8 *CardMenu_GetMonkeyBookText_8013FC50(void);
@@ -143,5 +180,19 @@ extern s32 CardMenu_DrawMainWindow_80139A54(s32 unused);
 // src/overlays/memory_card/card_thread.c
 extern s32 CardMenu_ThreadStart_80141A40(s32 entry);
 extern s32 CardMenu_ThreadVSync_80141B64(void);
+
+// src/game/unsorted/func_8009640C.c
+extern s32 Save_GetFlag_8009640C(s32 arg0);
+
+// src/game/save/save_coin.c
+extern void Save_ClearCoins_80084990(void);
+extern s32 Save_RoomCoinTaken_800849D4(s32 room);
+extern void Save_AddRoomCoin_80084A34(u16 room);
+extern int Save_CountCoins_80084AD4(void);
+
+// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+extern CardFile D_800E1940_cardFile;
+extern s16 D_800E3944_cardOp;
+extern s16 D_800E3946_cardSlot;
 
 #endif

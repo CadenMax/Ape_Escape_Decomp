@@ -10,6 +10,8 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Math_PointToLineXZ_800934D8
 #define DECLARES_Zako_AddGrabHitSphere_80058344
+#define DECLARES_RotMatrixYXZ
+#define DECLARES_RotMatrixZYX
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -23,9 +25,20 @@
 #include "debris.h"
 #include "effect.h"
 #include "sound.h"
+#include "libgte.h"
+#include "libc.h"
+#include "matrix.h"
 
 // Declared as returning u32 (the definition returns s32): the shipped code in this file needs it.
 u32 Math_PointToLineXZ_800934D8(Vec2s *a, Vec2s *b, s16 ang, s32 *out);
+
+// Declared as returning void and taking r as s16 * and m as s32 (Sony's declaration in libgte.h: MATRIX
+// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixYXZ(s16 *, s32);
+
+// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *RotMatrixZYX(SVECTOR *r,
+// MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixZYX(SVECTOR *g, s32 arg1);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -191,50 +204,15 @@ typedef struct Anim {
     s8 pad0[0xC]; // 0x00
 } Anim;
 
+// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_801418F0_dripCount;
 extern Puff D_801414F0_drips[];
-extern u8 *D_800EC414_gamePrim;
-extern MATRIX D_800E7980_viewMatrix;
-extern s32 D_800EC2C8_playerPosY;
-extern u16 D_800AE9D2_rand2;
 extern u8 D_801411D0_landingRing[];
 extern Deb D_80141908_type6AParts[7];
-extern u16 D_800AE9D0_rand1;
-extern u8 D_800E7DC0_projVerts[];
 extern u8 D_801418F8_type6ABeam[];
-extern s16 D_800E78A0_zakoCount;
 extern int D_80141278_chargeBurstRing;
 extern u8 D_80141224_chargeTrailCone[];
-extern s32 D_800EC2C4_playerPosX;
 extern Anim D_801414C8_boxChunks[];
-
-extern void SetRotMatrix(MATRIX *);
-extern void SetTransMatrix(MATRIX *);
-extern void Zako_StepOrbitAngle_80055A08(Zako *z, s16 speed);
-extern s32 rsin(s32 angle);
-extern int abs(int);
-extern void Zako_ChasePlayer_80055C20(Zako *z, s16 speed);
-extern void Obj_TurnToward_8005687C(Zako *z, s16 dx, s16 dz, s16 offset, s16 maxStep);
-extern void Zako_SetForwardVel_80056220(Zako *z, s16 speed);
-extern void Zako_OrbitHome_80055E8C(Zako *z, s16 speed);
-extern u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot);
-extern s32 Math_InSquareXZ_80056E9C(s32 x, s32 y, s32 z);
-extern s32 Math_AngleXZ_80046360(s32, s32);
-extern void RotMatrixYXZ(s16 *, s32);
-extern s32 Sound_FreeLoopSlot_800881F8(s32 slot);
-extern void VectorNormalSS(SVECTOR *, SVECTOR *);
-extern s32 Collision_GetType_80072214(s32);
-extern s32 rcos(s32 angle);
-extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
-extern void Effect_Explosion_8006B450(s16, s16, s16);
-extern void Zako_ClampAnimFrame_800570F4(Zako *, s32);
-extern s32 Zako_FallToGround_800564AC(Zako *);
-extern void Zako_SetAnimSet_80052154(Zako *z, s32 type);
-extern s32 Zako_ReturnToHomeY_80055BBC(Zako *z, s16 speed);
-extern s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz);
-extern void RotMatrixZYX(SVECTOR *g, s32 arg1);
-extern CollisionShape *Collision_AllocShape_80072280(void);
-extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
 
 static inline void setquad(PolyFT4Words *p, s16 x, s16 y, s16 w, s16 h) {
     p->xy0 = (y << 16) | (x & 0xFFFF);

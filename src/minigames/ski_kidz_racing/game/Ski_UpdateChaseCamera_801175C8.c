@@ -1,29 +1,29 @@
+// These are declared below as this file's shipped code needs them, not from their headers.
+#define DECLARES_D_801403A8_pad1Held
+#define DECLARES_D_801403B0_pad2Held
+#define DECLARES_D_8014048C_camMode
+#define DECLARES_D_80140368_camPitch
 #include "ctx.h"
 #include "skiracer.h"
 #include "ski.h"
 #include "padbuttons.h"
+#include "libgte.h"
 
-extern SkiRacer D_80141E30_racers[];
-extern s16 D_80179D58_gridOrder[];
-extern s16 D_8013906C_sinTable[];
+// Declared as `u16 D_801403A8_pad1Held` (ski.h declares `s32 D_801403A8_pad1Held`): the shipped code in this file needs
+// it.
 extern u16 D_801403A8_pad1Held;
+
+// Declared as `u16 D_801403B0_pad2Held` (ski.h declares `s32 D_801403B0_pad2Held`): the shipped code in this file needs
+// it.
 extern u16 D_801403B0_pad2Held;
-extern u16 D_801403F8_raceFlags;
+
+// Declared as `s16 D_8014048C_camMode[2]` (ski.h declares `s16 D_8014048C_camMode`): the shipped code in this file
+// needs it.
 extern s16 D_8014048C_camMode[2];
+
+// Declared as `s32 D_80140368_camPitch[2]` (ski.h declares `s32 D_80140368_camPitch`): the shipped code in this file
+// needs it.
 extern s32 D_80140368_camPitch[2];
-extern s32 D_80140448_camHeading[2];
-extern s16 D_8014039E_geomScreen;
-extern s32 D_801403C8_camHeight;
-extern s32 D_801403CC_camDist;
-extern s32 D_80140358_camX;
-extern s32 D_8014035C_camY;
-extern s32 D_80140360_camZ;
-extern MATRIX D_80142C08_viewMatrix;
-extern MATRIX D_80144E40_modelViewTrans;
-extern void RotMatrix(SVECTOR *, MATRIX *);
-extern void ApplyMatrix(MATRIX *, SVECTOR *, VECTOR *);
-extern void ScaleMatrix(MATRIX *, VECTOR *);
-extern void ApplyMatrixLV(MATRIX *, VECTOR *, VECTOR *);
 
 void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     SVECTOR r;
