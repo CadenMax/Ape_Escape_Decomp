@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "mini3_libgpu.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 D_80100340_drawSyncCallbackFmt[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 D_80100340_drawSyncCallbackFmt[] = "DrawSyncCallback(%08x)...\n";
 
 s32 GetGraphDebug_80108764(void) {
     return D_80116448_gpuEnv.debug;

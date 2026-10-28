@@ -8,8 +8,9 @@
 // in this file needs it.
 extern Vec2s D_801783B8_deadzoneEdge[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_801404B6_deadzoneOuter;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_801404B6_deadzoneOuter = 0;
 
 void Ski_InitStickDeadzone_8011E064(s16 a, s16 b) {
     s16 i;

@@ -231,12 +231,13 @@ typedef struct FlatColourScratch {
 // in this file needs it.
 extern ProjVert D_800E7DC0_projVerts[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Trail D_800B8B70_trail;
 extern SVECTOR D_800B8D28_heldGadgetPts[];
-extern s16 D_800AE9C0_heldGadgetVertIdx[];
-extern SVECTOR D_800B8C68_heldGadgetSmoothPts[2][12];
-extern ProjSlot D_800AE990_heldGadgetProjSlots[];
+s16 D_800AE9C0_heldGadgetVertIdx[] = { 90, 91, 92, 89, 88, 87, 0, 0 };
+SVECTOR D_800B8C68_heldGadgetSmoothPts[2][12];
+ProjSlot D_800AE990_heldGadgetProjSlots[] = { { 70, 90 }, { 73, 91 }, { 76, 92 }, { 79, 89 }, { 82, 88 } };
 
 // Links a packet into an ordering table entry. The four forms differ only in which tag24.h setters they use
 // (the "m" memory-operand forms or the plain ones) and whether they index the table themselves; each

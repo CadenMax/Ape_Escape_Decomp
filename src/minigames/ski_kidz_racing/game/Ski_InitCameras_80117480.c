@@ -2,10 +2,12 @@
 #include "skiracer.h"
 #include "ski.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_8014036C_camPitchP2;
-extern s32 D_80140288_attractFirstRun;
-extern s16 D_8014048E; // set -1 here; nothing reads it
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_8014036C_camPitchP2 = 0;
+s32 D_80140288_attractFirstRun = 1;
+// set -1 here; nothing reads it
+s16 D_8014048E = 0;
 
 void Ski_InitCameras_80117480(void) {
     s16 i;

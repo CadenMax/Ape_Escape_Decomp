@@ -22,9 +22,13 @@
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(void *, void *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern MATRIX D_800EC0B0_lightColor;
-extern MATRIX D_800E79A0_lightColorSaved;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+MATRIX D_800EC0B0_lightColor;
+MATRIX D_800E79A0_lightColorSaved;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+MATRIX D_800AE920_identityMatrix = { { { 4096, 0, 0 }, { 0, 4096, 0 }, { 0, 0, 4096 } }, { 0 } };
 
 // A monkey as Anim_SampleTable_80014E54 reads it (its one caller, monkey.c, passes the current monkey): the model
 // words, then Monkey.animTable at 0x16C.

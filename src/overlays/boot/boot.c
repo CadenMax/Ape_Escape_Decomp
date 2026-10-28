@@ -25,10 +25,11 @@
 // *p)): the shipped code in this file needs it.
 extern void CdIntToPos(s32, void *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern RECT D_80136B40_clearRect;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+RECT D_80136B40_clearRect = { 0, 0, 640, 512 };
 extern u8 D_80136B50_bootLoadList[];
-extern Bytes8 D_80136B48_boxingClearRect;
+Bytes8 D_80136B48_boxingClearRect = { { 0, 0, 0, 0, 128, 1, 0, 2 } };
 
 typedef struct {
     u32 unk0;

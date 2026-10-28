@@ -51,18 +51,23 @@ typedef struct {
 
 extern s32 func_800A37F0(u8 *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern volatile u8 *D_80138450_cdIndexReg;
 extern volatile u8 *D_80138454_cdCmdReg;
 extern volatile u8 *D_80138458_cdParamReg;
 extern volatile u8 *D_8013845C_cdIrqReg;
 extern CdCmd D_80138428_cdCmdTable[];
-extern u8 D_80138460_cdParams[];
-extern u8 D_80138468_cdResponse[];
-extern u32 D_801384A0_glyphColor;
+u8 D_80138460_cdParams[] = { 0 };
+u8 D_80138468_cdResponse[] = { 0 };
+u32 D_801384A0_glyphColor = 0;
 extern u8 T_801383D0[];
-extern Offs D_8013840C_signQuadOffsets;
-extern u8 D_80138470_signRingTable[][2];
+Offs D_8013840C_signQuadOffsets = { { { 1, 1 }, { -1, 1 }, { 1, -1 }, { -1, -1 } } };
+u8 D_80138470_signRingTable[][2] = {
+    { 0 }, { 6, 5 }, { 12, 10 }, { 18, 15 }, { 24, 20 }, { 30, 25 }, { 35, 30 }, { 40, 34 }, { 45, 38 },
+    { 49, 41 }, { 53, 44 }, { 56, 47 }, { 59, 49 }, { 61, 51 }, { 62, 52 }, { 63, 53 }, { 64, 54 }, { 0 }, { 0 },
+    { 0 }, { 0 }, { 0 }, { 0 }, { 0 },
+};
 
 // float union: the null pointer then is not the same constant as i = 0, so it gets its own register
 // (a plain `volatile s32 *p = 0` shares one); needed for the byte match

@@ -2,8 +2,9 @@
 #include "boxer.h"
 #include "libgte.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern SVECTOR D_80135DB0_headHitDir;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+SVECTOR D_80135DB0_headHitDir = { 0 };
 
 SVECTOR *Boxing_ApplyHeadHit_80108280(Boxer *obj, MATRIX *mat, SVECTOR *v, s16 scale) {
     MATRIX m;

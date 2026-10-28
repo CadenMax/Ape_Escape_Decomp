@@ -82,14 +82,18 @@ extern void func_8013EA24(void);
 
 // ---- System setup and shutdown -------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern int D_800B4E20_drawSyncTime;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+int D_800B4E20_drawSyncTime = 0;
 extern s32 D_800E3958_cdLoadPhase;
 extern s32 D_800E3960_cdSeekSector;
-extern s16 D_800B02A2_clockHold;
-extern RECT D_800A59C0_transitionClearRect;
-extern s16 D_800B02A0_clockRunning;
-extern FlipQueue D_800B9880_vsyncFlip;
+s16 D_800B02A2_clockHold = 0;
+RECT D_800A59C0_transitionClearRect = { 0, 0, 384, 512 };
+s16 D_800B02A0_clockRunning = 0;
+FlipQueue D_800B9880_vsyncFlip;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+Game D_800EC410_game;
 
 void Game_InitSystem_8005CD70(void) {
     ResetCallback();

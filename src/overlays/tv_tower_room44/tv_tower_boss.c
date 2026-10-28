@@ -123,7 +123,8 @@ void TVTower_Boss_StartTakeoff_8014097C(TVBossActor *self);
 
 // ---- Models and attack shapes ---------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 *D_80143D50_actorModels[];
 extern ZakoAnimBlock *D_80143D60_actorAnims[];
 extern TVBossDebris D_80143F08_debris[];
@@ -136,23 +137,69 @@ extern TVBossMissile D_801442D0_missiles[];
 extern VECTOR T_80143250;
 extern u8 D_800F4D00_itemModel1[];
 extern TVBossStreak D_80144370_chargeStreaks[];
-extern u32 D_80143A9C_chargeStreakColors[];
+u32 D_80143A9C_chargeStreakColors[] = { 0xA05A28, 0x285AA0 };
 extern MATRIX D_800E9F80_boneMat19[2];
 extern TVBossGroundWave D_80144570_groundWaves[];
-extern Tbl D_80143AA4_groundWaveParams[];
+Tbl D_80143AA4_groundWaveParams[] = {
+    { -60, -20, -60, 0 }, { 0, -30, -64, 0 }, { 60, -20, -60, 0 }, { -60, -20, -60, 0 },
+};
 extern TVBossBomb D_80144598_bomb[];
-extern RingEffect D_801439F4_bombBlastRings[];
-extern Q D_80143260_bombScale;
+RingEffect D_801439F4_bombBlastRings[] = {
+    {
+        { 0 }, 0, 0, 0, 16, 120, 0, -398, 0x7C2C, 0, 0, 63, 63, 8429778, { 0 }, 263431, -7, 200, 160, 30, 1, 0x200,
+        0, 0, 0,
+    },
+    {
+        { 0 }, 0, 0, 0, 32, 128, 0, -637, 0x7CAC, 0, 0, 63, 63, 6579300, { 0 }, 131586, 0, 190, 110, 48, 0, 0, 0,
+        0, 0,
+    },
+};
+Q D_80143260_bombScale = { { 8192, 8192, 8192, 0 } };
 extern TVBossDrone D_80143AF0_drones[];
-extern u8 D_801438A4_droneBurstRing[];
+u8 D_801438A4_droneBurstRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 208, 255, 0, 0, 0, 0, 32, 0, 128, 0, 232, 254, 165, 255, 172, 125, 0, 64, 63, 63, 80,
+    80, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3,
+    3, 3, 0, 10, 0, 80, 0, 100, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 extern u8 D_80143F04_waitingFlag;
 extern u8 D_80143F05_itemDropped;
-extern u8 D_80143850_frontRing[];
-extern SVECTOR D_80143AC4_divePoints[];
-extern u8 D_80143754_shakeRing[];
-extern RingEffect D_801437A8_explodeRings[];
-extern u8 D_8014394C_chargeRings[];
-extern u8 D_801438F8_groundWaveRing[];
+u8 D_80143850_frontRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 80, 0, 0, 0, 91, 0, 172, 124, 0, 0, 63, 63, 80, 80, 84, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 0, 0, 0,
+    40, 0, 38, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+SVECTOR D_80143AC4_divePoints[] = {
+    { 3548, -6144, -512, 0 }, { 3048, -6144, -3048, 0 }, { 0, -6144, -3048, 0 }, { -3048, -6144, -3048, 0 },
+    { -3548, -6144, -512, 0 },
+};
+u8 D_80143754_shakeRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 80, 0, 0, 0, 91, 0, 172, 124, 0, 0, 63, 63, 70, 70, 70, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0, 0,
+    80, 0, 84, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+RingEffect D_801437A8_explodeRings[] = {
+    {
+        { 0 }, -256, 0, 0, 16, 120, 80, -398, 0x7C2C, 8, 0, 47, 59, 3299968, { 0 }, 66308, -520, 170, 150, 30, 0,
+        0, 0, 0, 0,
+    },
+    {
+        { 0 }, -40, 0, 0, 16, 512, 0, -284, 0x7C2C, 8, 0, 47, 59, 3300006, { 0 }, 66052, -20, 200, 280, 38, 0, 0,
+        0, 0, 0,
+    },
+};
+u8 D_8014394C_chargeRings[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 0, 0, 0, 0, 32, 0, 24, 4, 132, 3, 165, 255, 172, 125, 0, 64, 63, 63, 80, 80,
+    80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4,
+    0, 40, 0, 146, 255, 136, 255, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 0, 0, 0, 0, 32, 0,
+    24, 4, 132, 3, 165, 255, 44, 124, 0, 64, 63, 63, 80, 80, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 0, 40, 0, 186, 255, 180, 255, 20, 0, 0, 0, 0, 0, 0, 0,
+    0, 0,
+};
+u8 D_801438F8_groundWaveRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 208, 255, 0, 0, 0, 0, 32, 0, 128, 0, 232, 254, 165, 255, 44, 124, 0, 64, 63, 63, 80,
+    80, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3,
+    3, 3, 0, 10, 0, 80, 0, 100, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 
 void TVTower_BindActorModel_8013D1F0(s32 idx, Obj *obj, void **animOut) {
     ZedHeader *h;

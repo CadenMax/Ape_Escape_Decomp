@@ -145,28 +145,62 @@ extern void GalaxyMonkey_Main_80137694(void);
 
 // ---- Debug print ---------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern DebugTextState D_800DF898_debugText;
-extern s32 D_800DF8BC_debugTextColour;
-extern s32 D_800DF8C0_debugTextTpage;
-extern Glyph D_800B3450_debugGlyphs[];
-extern s16 D_800B357C_debugMessages[][12];
-extern UV D_800B3510_debugMessageUVs[];
-extern s32 D_800DF860_debugLog[8];
-extern s16 D_800DF880_debugLogValues[8];
-extern u8 D_800DF890_debugLogAge[8];
-extern u8 D_800B3684_debugLogCount;
-extern RECT D_800A6544_minigameMenuClearRect;
-extern s32 D_800B3694_debugSceneNames[];
-extern s32 D_800B36C0_debugDemoNames[];
-extern s32 D_800B36D8_debugSceneIdx;
-extern s32 D_800B36DC_debugDemoIdx;
-extern s32 D_800B3690_debugMinigameCursor;
-extern u8 D_800A654C_strMiniGameTitle[];
-extern u8 D_800A655C_strFmtS[];
-extern s32 D_800B36E0_debugMinigameRows[];          // the menu's row texts: [3] the selected cutscene scene name, [4] the selected attract demo name
-extern s32 D_800B36EC_debugSceneRow;
-extern s32 D_800B36F0_debugDemoRow;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+DebugTextState D_800DF898_debugText;
+s32 D_800DF8BC_debugTextColour;
+s32 D_800DF8C0_debugTextTpage;
+Glyph D_800B3450_debugGlyphs[] = {
+    { 0, 8 }, { 7, 5 }, { 11, 8 }, { 18, 14 }, { 31, 11 }, { 42, 14 }, { 55, 12 }, { 65, 7 }, { 72, 7 }, { 78, 6 },
+    { 84, 10 }, { 93, 10 }, { 102, 8 }, { 110, 8 }, { 119, 7 }, { 125, 9 }, { 134, 10 }, { 144, 8 }, { 154, 8 },
+    { 163, 9 }, { 172, 10 }, { 182, 9 }, { 191, 10 }, { 201, 9 }, { 210, 10 }, { 220, 9 }, { 229, 7 }, { 237, 5 },
+    { 1, 7 }, { 10, 9 }, { 20, 8 }, { 29, 9 }, { 38, 14 }, { 52, 11 }, { 64, 9 }, { 73, 10 }, { 83, 11 },
+    { 94, 10 }, { 104, 9 }, { 113, 11 }, { 124, 11 }, { 135, 9 }, { 144, 11 }, { 155, 9 }, { 164, 9 }, { 173, 13 },
+    { 186, 12 }, { 199, 12 }, { 211, 8 }, { 219, 12 }, { 231, 9 }, { 240, 11 }, { 0, 12 }, { 12, 10 }, { 23, 10 },
+    { 34, 14 }, { 48, 12 }, { 60, 10 }, { 70, 11 }, { 80, 7 }, { 87, 9 }, { 95, 7 }, { 102, 9 }, { 110, 12 },
+    { 121, 6 }, { 130, 9 }, { 139, 9 }, { 148, 8 }, { 156, 9 }, { 165, 9 }, { 174, 8 }, { 182, 9 }, { 191, 8 },
+    { 199, 5 }, { 204, 7 }, { 212, 8 }, { 219, 5 }, { 225, 12 }, { 237, 8 }, { 0, 8 }, { 8, 9 }, { 17, 9 },
+    { 26, 7 }, { 33, 8 }, { 41, 8 }, { 49, 8 }, { 57, 8 }, { 65, 10 }, { 75, 9 }, { 84, 9 }, { 93, 8 }, { 101, 8 },
+    { 108, 5 }, { 113, 8 }, { 120, 10 }, { 0 },
+};
+s16 D_800B357C_debugMessages[][12] = {
+    { 0, 1, 2, 3, 4, 5, -1, 0, 0, 0, 0, 0 }, { 6, 4, 7, 8, 9, 11, -1, 0, 0, 0, 0, 0 },
+    { 12, 13, 14, 15, 16, -1, 0, 0, 0, 0, 0, 0 }, { 17, 18, 19, 20, 11, -1, 0, 0, 0, 0, 0, 0 },
+    { 21, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 23, 24, 25, 26, 20, -1, 0, 0, 0, 0, 0, 0 },
+    { 27, 2, 28, 29, -1, 0, 0, 0, 0, 0, 0, 0 }, { 51, 52, 39, 40, 30, 31, 49, 32, -1, 0, 0, 0 },
+    { 49, 46, 47, 48, 44, 45, 40, -1, 0, 0, 0, 0 }, { 41, 42, 43, 44, 45, 40, -1, 0, 0, 0, 0, 0 },
+    { 33, 34, 49, 35, 38, 36, 37, 50, -1, 0, 0, 0 },
+};
+UV D_800B3510_debugMessageUVs[] = {
+    { 0 }, { 24, 0 }, { 48, 0 }, { 72, 0 }, { 96, 0 }, { 120, 0 }, { 0, 24 }, { 24, 24 }, { 48, 24 }, { 72, 24 },
+    { 96, 24 }, { 120, 24 }, { 0, 48 }, { 24, 48 }, { 48, 48 }, { 72, 48 }, { 96, 48 }, { 0, 72 }, { 24, 72 },
+    { 48, 72 }, { 72, 72 }, { 96, 72 }, { 128, 72 }, { 0, 96 }, { 24, 96 }, { 48, 96 }, { 72, 96 }, { 96, 96 },
+    { 120, 96 }, { 144, 96 }, { 0 }, { 16, 0 }, { 32, 0 }, { 48, 0 }, { 0, 16 }, { 16, 16 }, { 32, 16 },
+    { 48, 16 }, { 0, 32 }, { 16, 32 }, { 32, 32 }, { 48, 32 }, { 0, 48 }, { 16, 48 }, { 32, 48 }, { 48, 48 },
+    { 0, 64 }, { 16, 64 }, { 32, 64 }, { 48, 64 }, { 0, 80 }, { 16, 80 }, { 32, 80 }, { 0 },
+};
+s32 D_800DF860_debugLog[8];
+s16 D_800DF880_debugLogValues[8];
+u8 D_800DF890_debugLogAge[8];
+u8 D_800B3684_debugLogCount = 0;
+RECT D_800A6544_minigameMenuClearRect = { 0, 0, 384, 512 };
+char *D_800B3694_debugSceneNames[] = {
+    "DEMO   OP", "DEMO   INTER", "DEMO   TITLE", "DEMO   TAKEOFF", "DEMO   END1", "DEMO   END2", "DEMO   END3",
+    "DEMO   JUNGLE", "DEMO   SFIN_D2", "DEMO   END_TEST", 0,
+};
+char *D_800B36C0_debugDemoNames[] = {
+    "PLAY   DEMO1", "PLAY   DEMO2", "PLAY   DEMO3", "PLAY   DEMO4", "PLAY   DEMO5", 0,
+};
+s32 D_800B36D8_debugSceneIdx = 0;
+s32 D_800B36DC_debugDemoIdx = 0;
+s32 D_800B3690_debugMinigameCursor = 0;
+u8 D_800A654C_strMiniGameTitle[] = "`4MINI GAME ";
+u8 D_800A655C_strFmtS[] = "%s";
+// the menu's five row texts; [3] and [4] are the words named on their own below, the selected cutscene
+// scene name and attract demo name
+char *D_800B36E0_debugMinigameRows[] = { "SKI", "BOXING", "?????" };
+char *D_800B36EC_debugSceneRow = 0;
+char *D_800B36F0_debugDemoRow = 0;
 
 void DebugText_Reset_8008C470(void) {
     D_800DF898_debugText.x = 0;

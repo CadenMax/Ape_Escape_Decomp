@@ -130,8 +130,9 @@ s32 Mechanism_PlayerNearBase_801426D4(RoomObj *obj, UnkArg1 *range);
 
 // ---- Dexters Island -------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_80142A60_type71CamFlag;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_80142A60_type71CamFlag = 0;
 extern Zako D_800E6E94_zako5;
 extern u32 D_80142CA0_type15BodyShape[];
 extern SVECTOR D_80142CD8_type15Target;

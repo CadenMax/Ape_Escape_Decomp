@@ -221,21 +221,39 @@ void Mechanism_SpinEaseEffects_801426B0(void);
 
 // ---- Mechanisms -----------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s32 D_80144630_liftLoopSE;
 extern SVECTOR D_80144638_boardDir;
 extern u16 D_800E698A_camZoneHalfY;
 extern Type42LoadPartsUnkD80144690 D_80144690_type42Parts[4];
 extern ZakoType42Shot D_80144640_type42Shots[];
 extern ShotModel D_801447E0_type42ShellModel;
-extern u8 D_80144418_emergeRings[];
+u8 D_80144418_emergeRings[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 236, 255, 0, 0, 0, 0, 32, 0, 180, 0, 160, 0, 86, 253, 172, 126, 120, 120, 63, 63, 32,
+    32, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
+    2, 2, 0, 188, 255, 24, 0, 6, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0,
+    160, 0, 130, 0, 244, 1, 108, 126, 0, 0, 63, 63, 32, 32, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 3, 0, 156, 255, 20, 0, 6, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 236, 255, 0, 0, 0, 0, 32, 0, 104, 1, 64, 1, 86, 253, 172, 126, 120, 120, 63, 63, 64,
+    64, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4,
+    4, 4, 0, 188, 255, 24, 0, 6, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0,
+    64, 1, 4, 1, 244, 1, 108, 126, 0, 0, 63, 63, 64, 80, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 4, 0, 156, 255, 20, 0, 6, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    30, 0, 120, 120, 63, 63, 48, 0, 2, 0, 43, 0, 37, 0, 70, 0, 70, 0, 70, 0, 39, 0, 3, 0, 35, 0, 80, 0, 100, 0, 19,
+    0, 24, 1, 40, 0, 8, 0, 20, 0, 64, 0, 32, 0, 2, 0, 4, 0, 1, 0, 2, 0, 2, 0, 3, 0, 36, 0, 51, 15, 51, 15, 12, 0,
+    3, 0, 24, 0, 204, 16, 204, 16, 204, 16, 3, 0, 4, 0, 0, 0, 30, 0, 120, 120, 63, 63, 48, 0, 2, 0, 43, 0, 37, 0,
+    52, 0, 52, 0, 52, 0, 39, 0, 2, 0, 35, 0, 60, 0, 80, 0, 19, 0, 32, 0, 16, 0, 8, 0, 20, 0, 24, 0, 150, 0, 2, 0,
+    5, 0, 2, 0, 2, 0, 2, 0, 3, 0, 36, 0, 51, 15, 51, 15, 12, 0, 3, 0, 24, 0, 81, 16, 204, 16, 81, 16, 3, 0, 4, 0,
+    0, 0,
+};
 extern Type42DrawAnimPartThing D_80144770_type42AnimPart;
 extern s32 D_80144850_type12HeightGate;
 extern Particle D_80144858_shellShards[];
 extern u8 D_80144608_effectScripts[];
-extern s32 D_80144610_shellMuzzle[];
-extern s32 D_80144618_gunMuzzle[];
-extern SVECTOR D_80144620_shotDir;
+s32 D_80144610_shellMuzzle[] = { -10682432, 65388 };
+s32 D_80144618_gunMuzzle[] = { -10747840, 65388 };
+SVECTOR D_80144620_shotDir = { 0, 0, -4096, 0 };
 
 // Mechanism fields as Mechanism_CountEventInit_8013D000, Mechanism_CountEventUpdate_8013D08C, Mechanism_TriggerOnCountInit_8013EDA0 and Mechanism_TriggerOnCountUpdate_8013EE2C use them:
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold

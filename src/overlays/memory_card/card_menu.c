@@ -183,39 +183,87 @@ typedef struct { Header *header; CVECTOR *colors; void *data; } DrawModelModel;
 extern void McxStartCom_80141BC0(void);
 extern void McxStopCom_80141C30(void);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 D_8013B04C_glyphWidths[];
-extern RECT D_8013A9EC_clearRect;
-extern s16 D_8013AF92_caller;
-extern void *D_8013B230_savedVSyncCallback;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 D_8013B04C_glyphWidths[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 11, 13, 12, 11, 10, 13, 11, 7, 10, 13, 10, 13, 13, 14, 12,
+    13, 12, 12, 11, 11, 12, 15, 12, 12, 10, 0, 0, 0, 0, 0, 0, 11, 11, 10, 11, 11, 7, 11, 10, 6, 6, 10, 6, 14, 10,
+    11, 11, 11, 8, 10, 8, 10, 11, 13, 11, 11, 10, 0, 0, 0, 0, 0, 0, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 13, 11, 6, 14, 13, 12, 12, 10, 11, 0, 15, 15, 15, 15, 15, 15, 13, 10, 8, 9, 9, 9, 9, 0, 0, 0,
+    15, 15, 15, 15, 15, 15, 14, 10, 7, 9, 9, 9, 12, 13, 15, 0, 15, 15, 15, 15, 15, 15, 10, 10, 7, 9, 11, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 8, 10, 15, 9, 9, 11, 13, 11, 15, 15, 15, 15, 15, 15, 15, 15, 9, 15, 15, 7,
+    15, 11, 15, 15, 15, 15, 15, 7, 15, 15, 15, 15, 9, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    9, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 7,
+};
+RECT D_8013A9EC_clearRect = { 0, 0, 384, 512 };
+s16 D_8013AF92_caller = 0;
+void *D_8013B230_savedVSyncCallback = 0;
 extern u8 D_8013AFA4_loadListBgm[];
 extern u8 D_8013AFAC_loadList[];
-extern Mdl *D_8013B234_models;
-extern s32 D_8013AF98_spinAngle;
-extern s32 D_8013AF9C_spinSpeed;
-extern s16 D_8013AF7A_actionCursor;
-extern s16 D_8013AF94_pocketEnabled;
-extern s32 D_8013AFA0_carouselAngle;
-extern s16 D_8013AF7C_choosingSlot;
-extern s16 D_8013AF88; // set 0 by CardMenu_RunFileScreen_8013758C; nothing reads it
-extern s16 D_8013AF8A; // set 0 by CardMenu_RunFileScreen_8013758C; nothing reads it
-extern s16 D_8013AF84_formatDelay;
-extern s16 D_8013B010_actionEnabled[];
+Mdl *D_8013B234_models = 0;
+s32 D_8013AF98_spinAngle = 0;
+s32 D_8013AF9C_spinSpeed = 0;
+s16 D_8013AF7A_actionCursor = 0;
+s16 D_8013AF94_pocketEnabled = 0;
+s32 D_8013AFA0_carouselAngle = 0;
+s16 D_8013AF7C_choosingSlot = 0;
+// set 0 by CardMenu_RunFileScreen_8013758C; nothing reads it
+s16 D_8013AF88 = 0;
+// set 0 by CardMenu_RunFileScreen_8013758C; nothing reads it
+s16 D_8013AF8A = 0;
+s16 D_8013AF84_formatDelay = 0;
+s16 D_8013B010_actionEnabled[] = { 1, 1, 1, 1, 1, 1 };
 extern DrawSlotInfoEntry D_8013B238_slotInfo[];
-extern u8 D_8013B040_digitGlyphs[];
-extern s16 D_8013AF80; // 5 in the overlay's data, never written; passed as CardMenu_SetState_8013784C(0x10, ...)'s fileListMode, which state 0x10 does not use
-extern s16 D_8013AF8C_unformatted;
+u8 D_8013B040_digitGlyphs[] = { 106, 107, 108, 109, 110, 111, 122, 123, 124, 125, 0, 0 };
+// 5 in the overlay's data, never written; passed as CardMenu_SetState_8013784C(0x10, ...)'s fileListMode, which state 0x10 does not use
+s16 D_8013AF80 = 5;
+s16 D_8013AF8C_unformatted = 0;
 extern Save D_800E1AC0_cardSaves[];
-extern TexEnt D_8013AFD4_fileScreenTex[];
-extern s16 D_8013AF86_infoPage;
-extern s8 D_8013AF50_stageNameIndex[];
-extern u8 D_8013AE10_stageNames[];
+TexEnt D_8013AFD4_fileScreenTex[] = {
+    { 0x3EDE, 112, 0 }, { 0x3EDD, 80, 0 }, { 0x3EDC, 0, 0 }, { 0x3F5B, 144, 128 }, { 0x3F18, 0, 176 },
+    { 0x3F98, 0, 64 }, { 0x3FD8, 0, 0 }, { 0x3FD9, 64, 0 }, { 0x3FDA, 128, 0 }, { 0x3FDB, 192, 0 },
+    { 0x3F98, 0, 64 }, { 0x3F1C, 0, 0 }, { 0x3F5C, 64, 0 }, { 0x3F9C, 0, 32 }, { 0x3FDC, 64, 32 },
+};
+s16 D_8013AF86_infoPage = 0;
+s8 D_8013AF50_stageNameIndex[] = {
+    -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, -1, -1, 17, 18, 19, 19, 20, 20, 20, 20, 20, 20,
+    21, -1, -1, -1, -1, -1, -1, -1, -1, 0,
+};
+u8 D_8013AE10_stageNames[] = {
+    16, 61, 50, 56, 52, 61, 67, 255, 31, 59, 48, 56, 61, 0, 33, 48, 56, 61, 56, 61, 54, 255, 27, 48, 58, 52, 0, 19,
+    56, 61, 62, 66, 48, 68, 65, 255, 37, 48, 59, 59, 52, 72, 0, 25, 68, 61, 54, 59, 52, 255, 33, 56, 69, 52, 65, 0,
+    19, 48, 65, 58, 255, 33, 68, 56, 61, 66, 0, 18, 65, 72, 63, 67, 56, 50, 255, 33, 52, 59, 56, 50, 66, 0, 17, 68,
+    73, 73, 255, 16, 67, 67, 48, 50, 58, 255, 31, 48, 65, 67, 255, 107, 0, 31, 65, 56, 60, 56, 67, 56, 69, 52, 255,
+    17, 52, 48, 50, 55, 0, 31, 65, 56, 60, 56, 67, 56, 69, 52, 255, 30, 50, 52, 48, 61, 0, 19, 52, 71, 67, 52, 65,
+    187, 66, 255, 24, 66, 59, 48, 61, 51, 0, 21, 65, 62, 73, 52, 61, 255, 62, 50, 52, 48, 61, 0, 24, 50, 56, 50,
+    59, 52, 255, 18, 48, 69, 52, 0, 28, 62, 61, 58, 52, 72, 255, 23, 62, 67, 255, 34, 63, 65, 56, 61, 54, 66, 0,
+    17, 68, 73, 73, 255, 16, 67, 67, 48, 50, 58, 255, 31, 48, 65, 67, 255, 108, 0, 35, 65, 48, 61, 64, 68, 56, 59,
+    255, 35, 52, 60, 63, 59, 52, 0, 35, 55, 52, 255, 22, 65, 52, 48, 67, 255, 38, 48, 59, 59, 0, 35, 65, 56, 50,
+    58, 255, 18, 48, 66, 67, 59, 52, 0, 36, 65, 49, 48, 61, 255, 18, 56, 67, 72, 0, 34, 63, 52, 50, 67, 52, 65,
+    187, 66, 255, 21, 48, 50, 67, 62, 65, 72, 0, 35, 37, 255, 35, 62, 70, 52, 65, 0, 34, 63, 52, 50, 67, 52, 65,
+    255, 27, 48, 61, 51, 0, 21, 56, 61, 48, 59, 255, 22, 52, 67, 0, 0, 0, 0,
+};
 extern DrawSlotInfoSave D_800E1AD8_cardSlotNames[];
-extern Texture D_8013B14C_iconTextures[];
-extern TRect4 D_8013ADC8_slotPictureRects;
-extern u8 D_8013B01C_stagePicture[];
-extern char D_8013ADE8_strTimPmode[];
-extern VECTOR D_8013ADF8_modelScale;
+Texture D_8013B14C_iconTextures[] = {
+    { 0x1D0, 0x1F0, 19, 18, 54, 0, 128, 0 }, { 0x1D0, 0x1F0, 19, 18, 0, 0, 128, 0 },
+    { 0x1D0, 0x1F0, 19, 18, 18, 0, 128, 0 }, { 0x1D0, 0x1F0, 19, 18, 36, 0, 128, 0 },
+    { 0x1D0, 0x1F1, 21, 16, 0, 0, 176, 0 }, { 0x1D0, 0x1F1, 21, 16, 48, 0, 176, 0 },
+    { 0x1D0, 0x1F1, 19, 17, 0, 0, 152, 0 }, { 0x220, 64, 16, 16, 0, 0, 64, 0 },
+    { 0x220, 65, 16, 16, 16, 0, 64, 0 }, { 0x220, 66, 16, 16, 32, 0, 64, 0 }, { 0x220, 67, 16, 16, 48, 0, 64, 0 },
+    { 0x220, 68, 16, 16, 64, 0, 64, 0 }, { 0x220, 69, 16, 16, 80, 0, 64, 0 }, { 0x220, 70, 16, 16, 96, 0, 64, 0 },
+    { 0x220, 71, 16, 16, 112, 0, 64, 0 }, { 0x220, 72, 16, 16, 0, 0, 80, 0 }, { 0x220, 73, 16, 16, 16, 0, 80, 0 },
+    { 0x220, 74, 16, 16, 32, 0, 80, 0 }, { 0x220, 75, 16, 16, 48, 0, 80, 0 },
+};
+TRect4 D_8013ADC8_slotPictureRects = {
+    { { 448, 0, 32, 32 }, { 480, 0, 32, 32 }, { 448, 32, 32, 32 }, { 480, 32, 32, 32 } },
+};
+u8 D_8013B01C_stagePicture[] = {
+    0, 0, 1, 2, 3, 4, 5, 5, 6, 7, 8, 9, 10, 11, 11, 12, 13, 14, 14, 14, 15, 16, 17, 17, 18, 18, 18, 18, 18, 18, 18,
+    18, 18, 18, 0, 0,
+};
+char D_8013ADE8_strTimPmode[] = "Tim Pmode  %d\n";
+VECTOR D_8013ADF8_modelScale = { 12288, 12288, 12288, 0 };
 
 static inline void addpDrawText(void *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 

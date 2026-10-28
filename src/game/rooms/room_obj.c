@@ -26,11 +26,12 @@
 #include "libc.h"
 #include "camera.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_800B3444_kind13Obj;
-extern s32 D_800B3448_pushBlockSeTimer;
-extern RoomObj *D_800B3400_roomObjScratch;
-extern s32 D_800B3440_roomObjIdx;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_800B3444_kind13Obj = 0;
+s32 D_800B3448_pushBlockSeTimer = 0;
+RoomObj *D_800B3400_roomObjScratch = (RoomObj *)0x1F800000;
+s32 D_800B3440_roomObjIdx = 0;
 extern void (*D_800B3404_roomObjHandlers[])(RoomObj *, s16);
 
 // The ground hit record at 0x1F8003F0 (Ground_GetHeight_80043420 fills it), as RoomObjKind00_Fall reads it.

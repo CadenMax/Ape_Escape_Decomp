@@ -8,8 +8,9 @@
 // needs it.
 extern Block *D_801404C0_heapHigh;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern Block **D_801404C4_heapHeadPtr;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+Block **D_801404C4_heapHeadPtr = 0;
 
 void Ski_InitHeap_8011F5C8(void) {
     Block *b = (Block *)0x80181000;

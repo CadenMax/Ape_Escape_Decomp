@@ -31,8 +31,9 @@ s32 Sound_PlaySE_800878D0(s32, Mechanism *);
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(s16 *a, s16 *b);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 D_8013E980_breakableChunks[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 D_8013E980_breakableChunks[] = { 16, 63, 31, 176, 183, 38, 10, 0, 193, 0, 32, 32 };
 
 s32 Mechanism_PathChainStart_8013DC70(s32 entryIdx, s16 state);
 s32 CrypticRelics_PathLerp_8013E54C(RoomObj *obj);

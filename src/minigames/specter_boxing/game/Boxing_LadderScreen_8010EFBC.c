@@ -56,12 +56,22 @@ typedef struct {
     s16 h;
 } Tile;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern Menu D_8012F140_ladderWinLossText[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+Menu D_8012F140_ladderWinLossText[] = {
+    {
+        0xFF52, 0, 0, 0xFF00, 168, 0,
+        { 65, 255, 19, 255, 87, 0, 32, 0, 16, 255, 66, 255, 19, 255, 76, 0, 255, 255, 0, 0 },
+    },
+};
 extern Menu D_8012F160_ladderKoText[];
-extern Cell D_8012CF84_ladderPlaceSprites[];
-extern s32 D_8012CFE4_ladderRowColors[];
-extern TexS D_80135FD0_ladderTex;
+Cell D_8012CF84_ladderPlaceSprites[] = {
+    { 20, 1, 32, 0, 32, 0, 24, 24, 0, 0 }, { 16, 6, 0, 0, 0, 0, 32, 16, 1, 0 },
+    { 16, 6, 0, 0, 16, 0, 32, 16, 1, 0 }, { 16, 6, 0, 0, 32, 0, 32, 16, 1, 0 },
+    { 16, 6, 32, 0, 0, 0, 32, 16, 1, 0 }, { 16, 6, 32, 0, 16, 0, 32, 16, 1, 0 },
+};
+s32 D_8012CFE4_ladderRowColors[] = { 1645746392, 1647843480, 1649940600, 1652037720, 1654134840, 1656231960 };
+TexS D_80135FD0_ladderTex = { 0 };
 
 s32 Boxing_LadderScreen_8010EFBC(s16 sel) {
     Menu *m1;

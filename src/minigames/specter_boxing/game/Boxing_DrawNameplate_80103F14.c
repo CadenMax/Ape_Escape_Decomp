@@ -13,8 +13,9 @@ extern void SetDrawMode(void *, s32, s32, s32, s32);
 // this file needs it.
 extern u8 *D_80135D28_primCursor;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern Tex D_80135FB0_nameplateTex;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+Tex D_80135FB0_nameplateTex = { 0 };
 
 #define SP ((SPRT *)D_80135D28_primCursor)
 #define FT ((POLY_FT4 *)D_80135D28_primCursor)

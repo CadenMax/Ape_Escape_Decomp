@@ -17,8 +17,9 @@
 // void gteMIMefunc(SVECTOR *otp, SVECTOR *dfp, s32 n, s32 p)): the shipped code in this file needs it.
 extern void gteMIMefunc(CutRingPt *, CutRingPt *, s32, s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern CutRing D_8013C600_ring;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+CutRing D_8013C600_ring = { 0 };
 extern s32 D_8013C76C_ringInited;
 extern s16 D_800AF1A8_invAspectScaleY;
 extern u32 D_8013C768_ringColor;

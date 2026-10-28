@@ -142,30 +142,109 @@ extern void Exec(ExecInfo *, s32, s32);
 
 // ---- Room setup ----------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern RoomDef D_800A8290_rooms[];
 extern u8 D_800A7CD8_room46Files[];
 extern u8 D_800A7D00_room46FilesAlt[];
-extern void *D_800A84C0_room46FilesPtr;
+void *D_800A84C0_room46FilesPtr = D_800A7CD8_room46Files;
 extern LoadEntry D_800A7200_loadTables[];
-extern u8 D_800A85FC_firstFileRooms[];
-extern s16 D_800A8608_nowLoadingTables[];
-extern s32 D_800A85EC_strNowLoading;
-extern s8 D_800A85E8_minigameFiles[];
-extern ExeHeader D_800B7710_exeHeader;
-extern XaTrack D_800A8610_xaTracks[];
+u8 D_800A85FC_firstFileRooms[] = { 69, 70, 71, 72, 77, 78, 56, 57, 80, 83, 255, 0 };
+s16 D_800A8608_nowLoadingTables[] = { 1, 7, 12, -1 };
+u8 D_800A85EC_strNowLoading[] = "\035>F\377\033>038=6\254\254\254";
+s8 D_800A85E8_minigameFiles[] = { 85, 86, 0, 0 };
+ExeHeader D_800B7710_exeHeader;
+XaTrack D_800A8610_xaTracks[] = {
+    { 0, 14400, 1, 0, 2, 0 }, { 0, 5850, 1, 1, 2, 0 }, { 0, 7875, 1, 2, 2, 0 }, { 0, 7875, 1, 3, 2, 0 },
+    { 0, 300, 1, 0, 1, 0 }, { 0, 300, 1, 1, 1, 0 }, { 0, 300, 1, 0, 1, 0 }, { 0, 300, 1, 1, 1, 0 },
+    { 0, 300, 1, 4, 1, 0 }, { 0, 1200, 1, 5, 1, 0 },
+};
 extern HedEntry D_800B7F10_fileTable[];
-extern u8 D_800A41B0_hedFileName[];
-extern char D_800A41C0_strGetLocPError[];
-extern char D_800A41D8_strXaManageResult[];
-extern char D_800A41F0_strXaManageNoIntr[];
-extern char D_800A4204_strCdDiskErrorStatus[];
-extern u8 D_800A4220_strCdCurFlowWarning[];
-extern u8 D_800A423C_strCdReadRetryRd[];
-extern u8 D_800A425C_strCdManageReadRetry[];
-extern u8 D_800A4274_strCdManageDiskError[];
-extern u8 D_800A4290_strCdReadRetryEr[];
-extern u8 D_800A42B0_strCdGetSectorError[];
+u8 D_800A41B0_hedFileName[] = "\\KKIIDDZZ.HED;1";
+char D_800A41C0_strGetLocPError[] = "Cdlib:GetLocP Error\n";
+char D_800A41D8_strXaManageResult[] = "XAmanage: result %x\n";
+char D_800A41F0_strXaManageNoIntr[] = "XAmanage CdlNoIntr\n";
+char D_800A4204_strCdDiskErrorStatus[] = "Cdlib:diskError status=%x\n";
+u8 D_800A4220_strCdCurFlowWarning[] = "Cdlib: Warning: cur flow\n";
+u8 D_800A423C_strCdReadRetryRd[] = "Cd ReadRetry started(RD)...\n";
+u8 D_800A425C_strCdManageReadRetry[] = "CdManage: Read Retry\n";
+u8 D_800A4274_strCdManageDiskError[] = "Cdlib:DiskError(cd manage)\n";
+u8 D_800A4290_strCdReadRetryEr[] = "Cd ReadRetry started(ER)...\n";
+u8 D_800A42B0_strCdGetSectorError[] = "CDlib: CdGetSector Error\n";
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+CdManager D_800E3950_cd;
+
+RoomDef D_800A8290_rooms[] = {
+    { 0 }, { (struct LoadEntry *)&D_800A7200_loadTables[18], 1, 1 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[22], 2, 1 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[27], 3, 1 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[32], 3, 1 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[37], 3, 1 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[42], 4, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[47], 4, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[52], 4, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[57], 4, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[62], 4, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[67], 5, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[72], 5, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[77], 5, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[82], 5, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[87], 6, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[92], 6, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[97], 6, 2 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[102], 6, 2 },
+    { (struct LoadEntry *)&D_800A7D00_room46FilesAlt[680], 7, 3 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[107], 8, 4 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[112], 8, 4 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[117], 9, 4 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[122], 9, 4 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[127], 10, 4 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[132], 10, 4 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[137], 10, 4 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[142], 10, 4 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[147], 10, 4 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[152], 11, 5 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[157], 12, 5 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[162], 12, 5 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[167], 12, 5 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[172], 13, 5 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[177], 13, 5 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[182], 13, 5 },
+    { (struct LoadEntry *)&D_800A7D00_room46FilesAlt[712], 14, 3 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[187], 15, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[192], 15, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[197], 15, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[202], 16, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[207], 16, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[212], 16, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[217], 16, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[222], 16, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[227], 17, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[232], 17, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[237], 17, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[242], 17, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[247], 17, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[252], 17, 7 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[257], 17, 7 }, { 0, 19, 9 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[262], 20, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[267], 20, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[272], 20, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[277], 21, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[282], 21, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[287], 21, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[292], 21, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[297], 21, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[302], 21, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[307], 21, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[312], 22, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[317], 22, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[322], 22, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[327], 22, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[332], 22, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[337], 22, 10 },
+    { (struct LoadEntry *)&D_800A7200_loadTables[342], 24, 11 },
+};
 
 // Takes the 0x7800 bytes just below &D_800DF858_bumpPtr (Mem_GetBufBelowBumpPtrVar_8008C0E0, which does not move the bump pointer) as the room buffer and stores it in D_800A8B30_demoInput and D_800A8290_rooms[room].files[3].dest, then zeroes the 8 monkeys, the player, 16 zako slots, CameraCtl, D_800E6980_camZoneBox and the gadgets. Callers: Title_Main, DebugMinigameMenu_Main.
 s32 Game_ResetActors_80010B50(s32 room) {
@@ -568,7 +647,7 @@ s32 Load_NowLoading_80011754(void) {
 
         if (D_800EC410_game.frame % 40 >= 0x15U) {
             Text_SetPos_8008DE90(0x6E, 0xB4);
-            Text_Print_8008DEA8(&D_800A85EC_strNowLoading);
+            Text_Print_8008DEA8(D_800A85EC_strNowLoading);
         }
 
         Cd_Manage_800125B8();

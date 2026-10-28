@@ -1,10 +1,20 @@
 #include "ctx.h"
 #include "banana.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s8 D_80115D8C_jumpBodyTable[];
-extern s8 D_80115D64_jumpFeetTable[];
-extern u8 D_80115DB4_jumpRumble[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s8 D_80115D8C_jumpBodyTable[] = {
+    0, 5, 9, 12, 14, 15, 15, 15, 15, 15, 9, 3, -2, -7, -11, -15, -18, -21, -23, -25, -26, -27, -27, -27, -26, -24,
+    -21, -17, -12, -6, 0, 3, 6, 8, 9, 5, 2, 0, 99, 0,
+};
+s8 D_80115D64_jumpFeetTable[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, -7, -11, -15, -18, -21, -23, -25, -26, -27, -27, -27, -26, -24, -21,
+    -17, -12, -6, 0, 0, 0, 0, 0, 0, 0, 0, 99, 0,
+};
+u8 D_80115DB4_jumpRumble[] = {
+    0, 70, 70, 70, 70, 70, 0, 0, 0, 0, 250, 250, 250, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 250, 250, 250,
+    250, 250, 0, 0, 0, 0, 99, 0, 0,
+};
 
 u8 Banana_DancerJump_80103F58(BananaDancer *o, u8 flag, u8 *pkt) {
     u8 ret = o->move;

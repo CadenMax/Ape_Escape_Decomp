@@ -112,31 +112,32 @@ typedef struct {
     s16 w, h;
 } TSprt;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_80137848_titleLoadList[];
-extern s32 D_80137830_subState;
-extern short D_80137838_fadeState;
-extern short D_8013783A_fadeLevel;
-extern s16 D_8013783C_idleTimer;
-extern u32 D_80137868_groundScroll;
+s32 D_80137830_subState = 0;
+short D_80137838_fadeState = 0;
+short D_8013783A_fadeLevel = 0;
+s16 D_8013783C_idleTimer = 0;
+u32 D_80137868_groundScroll = 0;
 extern u8 D_80137980_groundModel[];
 extern Actor D_80137870_actors[2];
 extern GadgetModel D_801379C0_attachModels[2];
 extern RoomModel D_801378C0[]; // not an object of its own: Title_LoadModels_80136AC0 only uses [6] (0x801378C0 + 6 * 0x20 = D_80137980_groundModel), so the base lies 0xC0 bytes before it, inside D_80137870_actors
-extern s32 D_8013786C_cursor;
-extern s32 D_80137834_optionRow;
-extern char D_80137778_strVibPow[];
-extern char D_80137788_strOptionMenu[];
-extern char D_801377A0_strActionStick[];
-extern char D_801377B0_strFmtS[];
-extern char D_801377B4_strSubjective[];
-extern char D_801377C0_strObjective[];
-extern char D_801377CC_strStereoType[];
-extern char D_801377DC_strOff[];
-extern char D_801377E0_strOn[];
-extern char D_801377E4_strVibration[];
-extern char D_801377F4_strVibrationTest[];
-extern char D_80137808_strRemoteVib[];
+s32 D_8013786C_cursor = 1;
+s32 D_80137834_optionRow = 0;
+char D_80137778_strVibPow[] = "VibPow = %d\n";
+char D_80137788_strOptionMenu[] = "--- OPTION MENU ---\n";
+char D_801377A0_strActionStick[] = "%c Action Stick";
+char D_801377B0_strFmtS[] = "%s";
+char D_801377B4_strSubjective[] = "Subjective";
+char D_801377C0_strObjective[] = "Objective";
+char D_801377CC_strStereoType[] = "%c Stereo Type";
+char D_801377DC_strOff[] = "OFF";
+char D_801377E0_strOn[] = "ON";
+char D_801377E4_strVibration[] = "%c VIBRATION";
+char D_801377F4_strVibrationTest[] = "%c Vibration TEST";
+char D_80137808_strRemoteVib[] = "%c Remote VIB";
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

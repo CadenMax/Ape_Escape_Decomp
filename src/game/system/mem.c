@@ -11,13 +11,14 @@
 #include "mem.h"
 #include "libc.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 *D_800DF858_bumpPtr;
-extern s32 D_800BF750_smallocOwners[64];
-extern s32 D_800BF850_smallocStart;
+s32 D_800BF750_smallocOwners[64];
+s32 D_800BF850_smallocStart;
 extern u8 D_800BF858_smallocPool[];
-extern char D_800A6420_strSmallocError[];
-extern char D_800A6430_strSmallocSize[];
+char D_800A6420_strSmallocError[] = "Smalloc Error!\n";
+char D_800A6430_strSmallocSize[] = "Size(%d),Cur(%d)\n";
 
 // The debug view's lines are libgpu.h's LINE_F2, linked into the ordering table with its addPrim; the colour
 // word is written whole.

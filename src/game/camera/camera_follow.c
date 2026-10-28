@@ -42,10 +42,12 @@ extern s32 RotTransPers(SVECTOR *, void *, s32 *, s32 *);
 // it.
 extern Pad D_800E5538_padHeld;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u32 D_800E5560_padLeftMag;
 extern u16 D_800E6996_camCurType;
-extern u8 D_800B8D70_aimMarkerTimer; // marker size counter: & 0x1F triangle wave in player states 0x82-0x84 / 0x86 (mode 2, either view), else reset to 0x13
+// marker size counter: & 0x1F triangle wave in player states 0x82-0x84 / 0x86 (mode 2, either view), else reset to 0x13
+u8 D_800B8D70_aimMarkerTimer;
 extern struct CameraActor *D_800E6998_camCur;
 extern u8 D_800E69D2_camForceFollow;
 extern VehicleCamFn D_80141390_specterFactoryTankCams[];

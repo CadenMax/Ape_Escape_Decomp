@@ -265,14 +265,15 @@ void Player_SwimSound_80068C20(void);
 
 // ---- Per-frame update and draw -------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s32 D_800EC0F4_runsp;
 extern s32 D_800EC0EC_tobim;
 extern SurfaceGrip D_800AF040_surfaceGrip[];
-extern s32 D_800F4EA8_playerTransitions;
+s32 D_800F4EA8_playerTransitions;
 extern void (*D_800B048C_playerActions[])(void);
-extern MATRIX D_800AE820_rotY30Pos;
-extern MATRIX D_800AE840_rotY30Neg;
+MATRIX D_800AE820_rotY30Pos = { { { 3547, 0, 2048 }, { 0, 4096, 0 }, { -2048, 0, 3547 } }, { 0 } };
+MATRIX D_800AE840_rotY30Neg = { { { 3547, 0, -2048 }, { 0, 4096, 0 }, { 2048, 0, 3547 } }, { 0 } };
 extern s16 D_800F4E8E_playerBlink;
 extern s16 D_800EC304_playerDirZ;
 extern PlayerAnimState *D_800F4EA4_playerStateTable;
@@ -293,11 +294,19 @@ extern MatrixRot D_800EC334_playerRootMat;
 extern s32 D_800EC378_playerPushDir;
 extern u8 D_800EC390_playerHurtLatch;
 extern u8 D_800EC38F_playerKnockbackHits;
-extern s32 D_800B0344_contactVelScale[];
-extern ContactKnockback D_800B0330_contactKnockback[];
-extern MATRIX D_800AE880_rotY10Neg;
-extern MATRIX D_800AE860_rotY10Pos;
+s32 D_800B0344_contactVelScale[] = { 24, 8, 0, 16, 24, 40 };
+ContactKnockback D_800B0330_contactKnockback[] = {
+    { 0, 0x2AA }, { 24, 0x2AA }, { 40, 0x2AA }, { 56, 0x238 }, { 160, 170 },
+};
+MATRIX D_800AE880_rotY10Neg = { { { 4034, 0, -711 }, { 0, 4096, 0 }, { 711, 0, 4034 } }, { 0 } };
+MATRIX D_800AE860_rotY10Pos = { { { 4034, 0, 711 }, { 0, 4096, 0 }, { -711, 0, 4034 } }, { 0 } };
 extern u16 D_800E5558_padLeftState;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+struct IdleAnim *D_800B4E30_idleAnim = 0;
+SVECTOR D_800B4E40_playerFootPoint = { 0 };
+KakeruParams D_800EC0D0_kakeruParams;
+Player D_800EC2A0_player;
 
 // Spike's per-frame update in stages and the Time Station, called by
 // Game_InGame_8005BF90 on non-exit frames (transitionReq != 6) unless Game.freezeFlags (+0x8100) bit 0 is set (then

@@ -204,15 +204,27 @@ typedef struct Anim {
     s8 pad0[0xC]; // 0x00
 } Anim;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_801418F0_dripCount;
 extern Puff D_801414F0_drips[];
-extern u8 D_801411D0_landingRing[];
+u8 D_801411D0_landingRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 246, 255, 0, 0, 0, 0, 16, 0, 20, 0, 0, 0, 91, 0, 172, 124, 40, 120, 31, 23, 160, 200,
+    240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 8,
+    9, 0, 0, 0, 20, 0, 40, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 extern Deb D_80141908_type6AParts[7];
 extern u8 D_801418F8_type6ABeam[];
-extern int D_80141278_chargeBurstRing;
-extern u8 D_80141224_chargeTrailCone[];
-extern Anim D_801414C8_boxChunks[];
+int D_80141278_chargeBurstRing = 0;
+u8 D_80141224_chargeTrailCone[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 140, 0, 0, 0, 0, 0, 8, 0, 0, 0, 40, 0, 114, 254, 44, 124, 8, 0, 47, 59, 128, 90, 50, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 18, 10, 0,
+    80, 0, 4, 0, 4, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+Anim D_801414C8_boxChunks[] = {
+    { { 16, 63, 31, -80, 119, 56, 9, 0, 1, 0, 32, 32 } }, { { 16, 63, 31, -80, 119, 62, 9, 0, 65, 0, 32, 32 } },
+    { { 16, 63, 31, -80, -9, 56, 9, 0, 64, 0, 32, 32 } },
+};
 
 static inline void setquad(PolyFT4Words *p, s16 x, s16 y, s16 w, s16 h) {
     p->xy0 = (y << 16) | (x & 0xFFFF);

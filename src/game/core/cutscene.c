@@ -13,9 +13,13 @@
 #include "player.h"
 #include "hud.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s32 D_800F5B6C_cutsceneRoomData49;
 extern s32 D_800F5B70_cutsceneRoomData50;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+CutsceneReq D_800F5B60_cutsceneReq;
 
 // The parameter of a queued data read (command 0x20).
 typedef struct {

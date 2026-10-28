@@ -60,9 +60,10 @@ typedef struct ScratchAreaBox {
 
 void Projectiles_Move_80084D64(void);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Projectile D_800F5440_projectiles[32];
-extern TrailStyle D_800B2A10_trailStyles[];
+TrailStyle D_800B2A10_trailStyles[] = { { 0, 7, 16 }, { 1, 7, 8 }, { 2, 5, 16 }, { 0 }, { 0 } };
 
 void Projectiles_Init_80084B30(void) {
     s32 i;

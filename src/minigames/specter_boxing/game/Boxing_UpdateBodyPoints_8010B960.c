@@ -2,9 +2,13 @@
 #include "boxer.h"
 #include "libgte.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern SVECTOR D_8012CE4C_targetBodyPointOffsets[];
-extern SVECTOR D_8012CE34_bodyPointOffsets[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+SVECTOR D_8012CE4C_targetBodyPointOffsets[] = {
+    { 0, 8, 64, 0 }, { 0, 0, 16, 0 }, { 4096, 0, 0, 0 }, { 4096, 0, 0, 0 }, { 4096, 0, 0, 0 }, { 0 },
+    { 32, 0, 0, 0 }, { 32, 32, 32, 32 }, { 64, 0, 0, 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 },
+};
+SVECTOR D_8012CE34_bodyPointOffsets[] = { { 0, -2, 29, 0 }, { 0, 0, 64, 0 }, { 0, -8, 0, 0 } };
 
 void Boxing_UpdateBodyPoints_8010B960(Boxer *p) {
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match

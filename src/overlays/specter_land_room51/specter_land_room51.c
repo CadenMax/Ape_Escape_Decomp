@@ -125,10 +125,11 @@ s32 Mechanism_ShockFenceHit_8013F6BC(s16 kind, Box *box, s16 radius);
 
 // ---- Mechanisms -----------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Debris D_8013FAD0_debris[];
 extern Beam D_8013FB90_beams[];
-extern u8 D_8013F990_beamTexture[];
+u8 D_8013F990_beamTexture[] = { 236, 126, 60, 0, 192, 0, 47, 47 };
 extern Node D_8013FC50_bonePoints[];
 extern Node D_8013FC68_bonePoint2[];
 extern Unk84 D_8013F998_footJetEffect[];

@@ -48,9 +48,15 @@ extern void func_8013D000(void);
 
 s32 Mechanism_SaveState_8005B150(s32 id, Mechanism *src);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern MechanismSave D_800B90F0_mechanismSaves[64];
 extern MechanismHandler *D_800AF948_mechanismTables[];
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_800AFB00_slideZFlag = 0;
+s16 D_800AFB02_barrierFlag = 0;
+s16 D_800AFB04_poweredRideFlag = 0;
 
 s32 Mechanisms_ClearSavedStates_8005ADB0(void) {
     s32 i;

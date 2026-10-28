@@ -137,27 +137,28 @@ void Cutscene_ClearScreens_80137AC4(void);
 
 // ---- Story scenes ---------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern void *D_8013C218_ringBuf;
-extern s32 D_8013C4F0_cdMode;
-extern Scene *D_8013C4F4_scene;
-extern s32 D_8013C520_sceneVSyncRate;
-extern s32 D_8013C524_vsyncRate;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+void *D_8013C218_ringBuf = 0;
+s32 D_8013C4F0_cdMode = 0;
+Scene *D_8013C4F4_scene = 0;
+s32 D_8013C520_sceneVSyncRate = 0;
+s32 D_8013C524_vsyncRate = 0;
 extern void (*D_8013C21C_cmdHandlers[])(u16 *, u16 *);
-extern s32 D_8013C4F8_savedVSyncCallback;
-extern s32 D_8013C4FC_savedGeomScreen;
-extern s32 D_8013C500_savedDepthCue24;
-extern s32 D_8013C504_savedDepthCue28;
-extern RoomColour D_8013C508_savedBackColor;
-extern RoomColour D_8013C50C_savedFogColor;
+s32 D_8013C4F8_savedVSyncCallback = 0;
+s32 D_8013C4FC_savedGeomScreen = 0;
+s32 D_8013C500_savedDepthCue24 = 0;
+s32 D_8013C504_savedDepthCue28 = 0;
+RoomColour D_8013C508_savedBackColor = { 0 };
+RoomColour D_8013C50C_savedFogColor = { 0 };
 extern Scene D_8013C100_scenes[];
-extern CdlLOC D_8013C1C0_end3StrPos;
-extern Q8 D_8013C0C0_doubleBufferRect;
+CdlLOC D_8013C1C0_end3StrPos = { 0 };
+Q8 D_8013C0C0_doubleBufferRect = { { 0, 0, 384, 512 } };
 extern Movie D_8013C2B4_inGameScenes[];
-extern u8 D_8013C0EC_strDemoError[];
-extern s32 D_8013C510_inGameSavedDepthCue24;
-extern s32 D_8013C514_inGameSavedDepthCue28;
-extern u32 D_8013C2C0_frameLimit;
+u8 D_8013C0EC_strDemoError[] = "Demo Error \n";
+s32 D_8013C510_inGameSavedDepthCue24 = 0;
+s32 D_8013C514_inGameSavedDepthCue28 = 0;
+u32 D_8013C2C0_frameLimit = 0;
 extern void *D_8013C228_cmdSetCameraHandler;
 
 void Cutscene_StreamInit_80136000(void *unused, s32 nSectors) {

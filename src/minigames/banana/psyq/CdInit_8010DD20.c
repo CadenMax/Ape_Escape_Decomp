@@ -3,8 +3,9 @@
 #include "libc.h"
 #include "libapi.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern char D_80100818_cdInitFailedStr[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+char D_80100818_cdInitFailedStr[] = "CdInit: Init failed\n";
 
 static void LibCd_def_cbsync_8010DDA4(u8 intr, u8 *result);
 static void LibCd_def_cbready_8010DDCC(u8 intr, u8 *result);

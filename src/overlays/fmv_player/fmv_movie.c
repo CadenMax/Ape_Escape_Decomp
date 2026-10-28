@@ -50,13 +50,19 @@ void strKickCD_80138E30(CdlLOC *loc);
 
 // ---- The player --------------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern RECT D_80138EA0_clearRect;
-extern char D_80138EA8_fileName[];         // "\\STR\\SAMPLE.IKI;1"
-extern char D_80138EBC_notFound[];         // "file not found\n"
-extern char D_80138ECC_timeOut[];          // "time out in strNext()"
-extern char D_80138EE4_timeOutFrame[];     // "time out in strNext() %d\n"
-extern char D_80138F00_timeOutDecode[];    // "time out in decoding !\n"
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+RECT D_80138EA0_clearRect = { 0, 0, 1024, 512 };
+// "\\STR\\SAMPLE.IKI;1"
+char D_80138EA8_fileName[] = "\\STR\\SAMPLE.IKI;1";
+// "file not found\n"
+char D_80138EBC_notFound[] = "file not found\n";
+// "time out in strNext()"
+char D_80138ECC_timeOut[] = "time out in strNext()";
+// "time out in strNext() %d\n"
+char D_80138EE4_timeOutFrame[] = "time out in strNext() %d\n";
+// "time out in decoding !\n"
+char D_80138F00_timeOutDecode[] = "time out in decoding !\n";
 extern u8 D_80138F20_loadList[];
 // The sample's globals under its own names (Ring_Buff, vlc_table, vlcbuf0/1, imgbuf0/1, StrWidth, StrHeight, dec,
 // Rewind_Switch); the game keeps the buffers as pointers (to 0x80154000 .. 0x8019FD00, in the overlay data), not arrays.

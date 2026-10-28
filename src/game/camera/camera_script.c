@@ -19,12 +19,13 @@
 // this file needs it.
 extern Vec3s D_800F4670_cameraEye;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 D_800AF211_scriptLookDown;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 D_800AF211_scriptLookDown = 0;
 extern s8 D_800E69AB_camScriptCam;
-extern u8 D_800AF210_zoomBlurTimer;
+u8 D_800AF210_zoomBlurTimer = 0;
 extern u8 D_800E699D_camZone;
-extern char D_800A4DE4_strCameraScriptError[];
+char D_800A4DE4_strCameraScriptError[] = "camera script error!! ..(%d)\n";
 
 #include "libgpu.h"                     // setaddr / getaddr / addPrim / setlen / getTPage: Sony's P_TAG macros
 #include "sound.h"

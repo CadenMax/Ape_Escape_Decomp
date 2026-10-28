@@ -20,10 +20,11 @@
 // Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
 s32 Load_Poll_800116C0(s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern RECT D_801363E0_clearRect;
-extern char D_801363E8_strStage0Demo[];
-extern char D_801363FC_strPushStart[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+RECT D_801363E0_clearRect = { 0, 0, 384, 512 };
+char D_801363E8_strStage0Demo[] = "`4STAGE0 Demo (%d)\n";
+char D_801363FC_strPushStart[] = "Push Start\n";
 
 s32 Stage0Demo_Run_801361D0(s32 number);
 s32 Stage0Demo_Update_80136350(s32 number);

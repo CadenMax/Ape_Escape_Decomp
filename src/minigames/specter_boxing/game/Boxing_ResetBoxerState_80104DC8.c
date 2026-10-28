@@ -2,8 +2,9 @@
 #include "boxer.h"
 #include "boxing.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern MATRIX D_8012CC88_identityMatrix;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+MATRIX D_8012CC88_identityMatrix = { { { 4096, 0, 0 }, { 0, 4096, 0 }, { 0, 0, 4096 } }, { 0 } };
 
 // Boxing_ResetRound (0 / 1) and Boxing_InitBoxers (0) pass a second argument that this ignores
 void Boxing_ResetBoxerState_80104DC8(Boxer *o, s32 unused) {

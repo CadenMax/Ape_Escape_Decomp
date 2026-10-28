@@ -26,11 +26,27 @@ extern s32 D_80135D90_curOt;
 // it.
 extern s32 D_80135D94_curOt2;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 D_8012C46C_clearTiles[][16];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 D_8012C46C_clearTiles[][16] = {
+    { 0, 0, 0, 3, 0, 0, 0, 96, 0, 0, 0, 0, 64, 1, 0, 1 }, { 0, 0, 0, 3, 0, 0, 0, 96, 0, 0, 0, 0, 64, 1, 0, 1 },
+    { 160, 128, 128, 128, 9, 0, 255, 255, 0, 0, 0, 0, 93, 0, 112, 0 },
+    { 10, 0, 0, 0, 0, 0, 100, 0, 26, 0, 203, 0, 112, 0, 10, 0 },
+    { 0, 0, 26, 0, 24, 0, 26, 0, 0, 0, 0, 0, 93, 0, 112, 0 },
+    { 10, 0, 0, 0, 0, 0, 100, 0, 26, 0, 203, 0, 112, 0, 10, 0 },
+    { 24, 0, 26, 0, 24, 0, 26, 0, 0, 0, 0, 0, 93, 0, 112, 0 },
+    { 10, 0, 0, 0, 0, 0, 100, 0, 26, 0, 203, 0, 112, 0, 10, 0 },
+    { 48, 0, 26, 0, 24, 0, 26, 0, 0, 0, 0, 0, 160, 128, 56, 0 },
+};
 extern s32 D_8012C514_downSpriteLists[];
-extern u8 D_8012F174_rotateStickText[];
-extern u8 D_8012C8B4_countDigitGlyphs[];
+u8 D_8012F174_rotateStickText[] = {
+    0, 255, 160, 128, 168, 0, 82, 0, 111, 0, 116, 0, 97, 0, 116, 0, 101, 0, 32, 0,
+};
+u8 D_8012C8B4_countDigitGlyphs[] = {
+    246, 237, 35, 0, 19, 41, 242, 237, 53, 0, 32, 41, 241, 237, 84, 0, 34, 41, 241, 237, 0, 40, 34, 41, 241, 237,
+    33, 40, 33, 42, 241, 237, 65, 40, 33, 42, 242, 238, 97, 40, 31, 41, 241, 237, 0, 81, 34, 41, 242, 237, 33, 81,
+    33, 41, 234, 237, 65, 81, 49, 41,
+};
 
 // gte_rtps_zst (include/gte_extra.h): rtps, then the previous vertex's SZ3 (+ bias) stored as a u16 if it is in
 // 0..0xFFB, else 0 (the large case loads 0x0FFC0000, low half 0) -- same block as MINI2 Boxing_DrawModel_80104818

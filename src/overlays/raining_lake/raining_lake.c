@@ -140,8 +140,11 @@ typedef struct {
     H16 z;                              // z step added to every drop each frame (read, then reset to -3)
 } Wind;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern RingEffect D_8013F1C0_type0BRingEffect;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+RingEffect D_8013F1C0_type0BRingEffect = {
+    { 0 }, 0, 0, 0, 16, 200, 170, 0, 0x7CAC, 0, 136, 39, 27, 4604992, { 0 }, 131586, 0, 28, 26, 30, 0, 0, 0, 0, 0,
+};
 extern ShotModel D_8013F340_type28ShotModel[];
 extern ZakoType28Shot D_8013F2A0_type28Shots[];
 extern u8 D_8013F7B0_dripCount[1];

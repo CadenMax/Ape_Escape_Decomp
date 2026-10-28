@@ -23,10 +23,11 @@ typedef struct TimeNetModel {
     u8 pad18[0xE8];
 } TimeNetModel;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern TimeNetModel D_800E0890_timeNetModel;
-extern SVECTOR D_800A6910_timeNetHeadOffset;
-extern SVECTOR D_800A6918_timeNetModelRot;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+TimeNetModel D_800E0890_timeNetModel;
+SVECTOR D_800A6910_timeNetHeadOffset = { 0, 192, 0, 0 };
+SVECTOR D_800A6918_timeNetModelRot = { 0, 0, 2048, 0 };
 extern s16 D_800F5240_netPosX;
 
 void TimeNet_InitModel_80099090(s32 model) {

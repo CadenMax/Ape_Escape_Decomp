@@ -139,19 +139,30 @@ void Credits_UpdateParticles_80136E7C(void);
 void Credits_InitMesh_80137374(void);
 void Credits_DrawMesh_801376EC(void);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern RECT D_80137830_clearRect;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+RECT D_80137830_clearRect = { 0, 0, 384, 512 };
 extern u8 D_80137840_loadListEnd1[];
 extern u8 D_80137860_loadListEnd2[];
-extern u16 D_80137980_lineCluts[];
-extern u8 D_80137880_glyphWidths[];
+u16 D_80137980_lineCluts[] = { 24, 88, 152, 216 };
+u8 D_80137880_glyphWidths[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 12, 13, 14, 10, 10,
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 13, 15, 9, 11, 13, 11, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 14,
+    14, 12, 15, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 12, 11, 13, 15, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 13, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 13, 13, 15, 15, 15, 13, 13, 15, 15, 15, 15, 15, 15,
+    13, 15, 15, 15, 15, 15, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 11, 11, 15, 15, 15, 13, 13, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 5, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 12, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 13, 13, 13, 13, 13, 9, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 13, 13, 13, 13, 13, 5,
+};
 extern Credits D_801380C0_creditsState;
-extern RECT D_80137838_vramClearRect;
+RECT D_80137838_vramClearRect = { 448, 0, 256, 128 };
 extern u8 D_80137990_staffText[];
-extern u16 D_80137988_pictureTpages[];
-extern u16 D_8013798C_pictureCluts[];
+u16 D_80137988_pictureTpages[] = { 167, 169 };
+u16 D_8013798C_pictureCluts[] = { 0x3F9C, 0x3FDC };
 extern Particle D_801380E8_particles[];
-extern u16 D_801380B0_particleCluts[];
+u16 D_801380B0_particleCluts[] = { 0, 0x7C2C, 0x7CAC, 0x7DAC, 0x7E6C, 0x7EAC, 0x7EEC, 0x7DAC };
 extern Cell *D_80138568_mesh;
 
 s32 Credits_Main_80136000(void) {

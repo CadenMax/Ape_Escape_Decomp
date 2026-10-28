@@ -155,16 +155,20 @@ extern Unk20 D_800E9D40_boneMat1[];
 // *RotMatrixZYX(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
 extern void RotMatrixZYX(s16 *, Unk801396E4 *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 *D_8013C5B4_work;
-extern u8 *D_8013C5B8_workVerts;
-extern CutDrawCmd D_8013C5C0_lastDrawCmd;
-extern CutDrawParams D_8013C5C8_drawParams;
-extern s32 D_8013C5A0_copyVramFrame;
-extern u8 *D_8013C5B0_copyVramOt;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 *D_8013C5B4_work = 0;
+u8 *D_8013C5B8_workVerts = 0;
+CutDrawCmd D_8013C5C0_lastDrawCmd = { 0 };
+CutDrawParams D_8013C5C8_drawParams = { 0 };
+s32 D_8013C5A0_copyVramFrame = -1;
+u8 *D_8013C5B0_copyVramOt = 0;
 extern u8 D_800F5B63_cutsceneScene;
-extern Quad8 D_8013C560_zoomCorners;
-extern s32 D_8013C5A4_zoomCapture;
+Quad8 D_8013C560_zoomCorners = {
+    { { -192, -128, 0, 0 }, { 0, -128, 0, 0 }, { -192, 128, 0, 0 }, { 0, 128, 0, 0 } },
+    { { 0, -128, 0, 0 }, { 192, -128, 0, 0 }, { 0, 128, 0, 0 }, { 192, 128, 0, 0 } },
+};
+s32 D_8013C5A4_zoomCapture = 1;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24m(p, t); }
 

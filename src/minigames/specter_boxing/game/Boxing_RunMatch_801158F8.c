@@ -28,19 +28,22 @@ void Boxing_ShowBanner_80104A04(s32 idx, s32 val);
 // D_80135DC4_scoreBalance`): the shipped code in this file needs it.
 extern u16 D_80135DC4_scoreBalance __attribute__((section(".data")));
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_80135D9C_roundScores[4];
-extern u16 D_8012EEE0_introAnimScript[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_80135D9C_roundScores[4] = { 0 };
+u16 D_8012EEE0_introAnimScript[] = {
+    15, 0, 0, 80, 0, 10, 48, 17, 50, 17, 50, 13, 44, 17, 50, 10, 40, 10, 32, 0xFFFD,
+};
 extern u16 func_8012EF08[];
-extern u16 D_8012EF4C_decisionLossCloseScript[];
-extern u16 D_8012EF68_decisionLossScriptA[];
-extern u16 D_8012EF84_decisionLossScriptB[];
-extern u16 D_8012EF2C_decisionWinScript[];
-extern u16 D_8012EFA0_koWinScript[];
+u16 D_8012EF4C_decisionLossCloseScript[] = { 15, 0, 0, 120, 0x800, 10, 40, 10, 42, 10 };
+u16 D_8012EF68_decisionLossScriptA[] = { 15, 0, 0, 120, 0x800, 10, 40, 10, 40, 10, 40, 16, 48, 0x8100 };
+u16 D_8012EF84_decisionLossScriptB[] = { 15, 0, 0, 120, 0x800, 10, 44, 10, 44, 10 };
+u16 D_8012EF2C_decisionWinScript[] = { 15, 0, 0, 120, 0x800, 10, 42, 10, 42, 10, 42, 11, 48, 12, 48, 0xFFFD };
+u16 D_8012EFA0_koWinScript[] = { 0, 0x8000, 11, 48, 12, 48, 0xFFFD, 0 };
 extern u16 D_8012EFB0_koWinAltHeadScript[]; // koWinScript's moves (anims 11, 12) with altHeadIndex 1 (command 0x8001); the KO winner's script when its gloveGapLevel is 1..0x20
 extern u16 D_8012EFC0_koWinCrouchScript[];
 extern u16 D_8012EFD0_koWinJumpScript[];
-extern u16 D_8012F0B4_winnerText[];
+u16 D_8012F0B4_winnerText[] = { 0xFF00, 0x80A0, 80, 87, 105, 110, 110, 101, 114, 0xFFFF };
 extern u16 func_8012F0C8[];
 
 // takes no parameter; Boxing_RunGame passes one, which is ignored

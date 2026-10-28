@@ -51,13 +51,16 @@ void ZakoAI_Type16_UpdateShots_8013DAFC(void);
 
 // ---- Zako type 0x54 -------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s32 D_8013F7F4_type4AChargeSe[];
 extern s32 D_8013F8B0_type16ShotCount;
 extern Thing *D_8013F8B4_type16Shots;
 extern ShotModel D_8013F8B8_type16ShotModel;
 extern u8 D_8013F7E8_type2FFlameEffect[];
-extern RingEffect D_8013F6A0_type2FRingEffect;
+RingEffect D_8013F6A0_type2FRingEffect = {
+    { 0 }, 0, 0, 0, 32, 30, 0, 0, 0x7C2C, 0, 136, 39, 27, 5263440, { 0 }, 263172, 0, 34, 28, 20, 0, 0, 0, 0, 0,
+};
 
 void ZakoAI_Type54_CheckHit_8013D000(Zako *z) {
     if ((z->contact >> 28) == 0xB) {

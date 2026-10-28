@@ -57,8 +57,14 @@ typedef struct {
 #define SIN(a) D_8013906C_sinTable[(a) & 0x3FF]
 #define COS(a) D_8013906C_sinTable[((s16)(a) + 0x100) & 0x3FF]
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern Pose D_80138678_basePose;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+Pose D_80138678_basePose = {
+    {
+        304, 0, 0, 0, -288, 0, 0, 0, 0, 448, 160, 0, 0, -448, -160, 0, -768, 0, 0, 0, -768, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, -8, 0, 0, 0, -8, 0, 0, 0, 0, 128, 0,
+    },
+};
 
 // Draws racer idx: poses it from D_80138678_basePose and the racer's motion, draws its character model (Ski_DrawModel), sets its loop-sound panAngle/camDist from the model's view position, then adds the terrain-hugging FT4 quads under it
 void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u32 *work, s16 slot, Pose *pose) {

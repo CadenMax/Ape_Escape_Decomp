@@ -18,8 +18,9 @@
 #include "hud.h"
 #include "camera.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern RECT D_800A5FB0_transitionUpdateClearRect;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+RECT D_800A5FB0_transitionUpdateClearRect = { 0, 0, 384, 512 };
 
 // A POLY_F4 (one wedge of the wipe).
 typedef struct {

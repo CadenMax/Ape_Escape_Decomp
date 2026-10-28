@@ -23,17 +23,27 @@
 // code in this file needs it.
 extern SVECTOR D_800B4E48_playerBodyPoint;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern EffectParticle D_800B99C0_effects[100];
-extern u8 D_800BAE10_effectNext;
-extern s32 D_800B183C_effectScripts;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+EffectParticle D_800B99C0_effects[100];
+u8 D_800BAE10_effectNext;
+s32 D_800B183C_effectScripts = 0;
 extern s32 D_800B1908_effectComposites;
 // ---- Particle scripts, pools and debris -----------------------------------
-extern char D_800A5CD0_strEffectIllegalCmd[];
-extern char D_800A5CF0_strFmtDSpace[];
-extern char D_800A5CF4_strNewline[];
-extern char D_800A5CF8_strEffectLoopDepth[];
-extern u8 D_800B1F00_waterSurfaceRing[];
+char D_800A5CD0_strEffectIllegalCmd[] = "Type[%d] Illegal command...: ";
+char D_800A5CF0_strFmtDSpace[] = "%d ";
+char D_800A5CF4_strNewline[] = "\n";
+char D_800A5CF8_strEffectLoopDepth[] = "*** type[%d] LoopDepth error!! (cmd: %d)\n";
+u8 D_800B1F00_waterSurfaceRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 10, 0, 0, 0, 85, 5, 172, 125, 40, 120, 23, 23, 60, 60, 60, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0,
+    0, 14, 0, 11, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u8 D_800B1C58_stripTextures[] = {
+    172, 124, 124, 0, 192, 0, 47, 47, 108, 124, 28, 0, 0, 120, 39, 14, 236, 124, 28, 0, 0, 120, 39, 14,
+};
 
 // A particle's position (EffectPos, include/effect.h) copied as bytes.
 typedef struct {

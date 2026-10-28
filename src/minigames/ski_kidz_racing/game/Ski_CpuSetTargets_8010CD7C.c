@@ -16,8 +16,9 @@ typedef struct {
     s32 v[8];
 } Quad;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern Tbl10 D_8010000C_cpuLookahead;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+Tbl10 D_8010000C_cpuLookahead = { { 550, 600, 650, 700, 850, 520, 500, 600, 550, 520 } };
 
 void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     Quad q[4];

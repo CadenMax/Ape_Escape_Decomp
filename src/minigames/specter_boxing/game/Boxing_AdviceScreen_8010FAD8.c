@@ -17,14 +17,27 @@ extern void SetDrawOffset(void *, Vec2s *);
 // needs it.
 extern SVECTOR D_80135D40_camRot;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s8 *D_8012D0E8_adviceDemoScripts[];
 extern u8 *D_8012D034_adviceText[];
-extern u8 D_8012F478_pressToReturnText[];
+u8 D_8012F478_pressToReturnText[] = {
+    3, 255, 146, 0, 208, 0, 80, 0, 114, 0, 101, 0, 115, 0, 115, 0, 3, 255, 188, 0, 226, 0, 116, 0, 111, 0, 95, 0,
+    114, 0, 101, 0, 116, 0, 117, 0, 114, 0, 110, 0, 255, 255, 0, 0, 3, 255, 160, 0, 48, 0, 91, 0, 49, 0, 93, 0, 0,
+    255, 134, 0, 74, 0, 80, 0, 114, 0, 101, 0, 115, 0, 115, 0, 95, 0, 117, 0, 112, 0, 95, 0, 116, 0, 111, 0, 0,
+    255, 134, 0, 92, 0, 112, 0, 117, 0, 110, 0, 99, 0, 104, 0, 1, 255, 134, 0, 110, 0, 80, 0, 117, 0, 108, 0, 108,
+    0, 95, 0, 100, 0, 111, 0, 119, 0, 110, 0, 95, 0, 102, 0, 105, 0, 114, 0, 115, 0, 116, 0, 0, 255, 134, 0, 128,
+    0, 97, 0,
+};
 
 typedef struct {
     u32 a, b, c;
 } Spr;
+
+s8 *D_8012D0E8_adviceDemoScripts[] = {
+    (s8 *)&D_8012D034_adviceText[4], (s8 *)&D_8012D034_adviceText[9], (s8 *)&D_8012D034_adviceText[14],
+    (s8 *)&D_8012D034_adviceText[24],
+};
 
 void Boxing_AdviceScreen_8010FAD8(void) {
     Spr spr[2];

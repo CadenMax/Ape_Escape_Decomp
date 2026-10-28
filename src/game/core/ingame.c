@@ -67,20 +67,21 @@ extern s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def);
 
 // ---- In-game loop --------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern RECT D_800A5820_resetClearRect;
-extern u8 D_800AFC40_strDemo[];
-extern s32 D_800B9870_frameTime;
-extern s32 D_800B0254_debugMenuPause;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+RECT D_800A5820_resetClearRect = { 0, 0, 384, 512 };
+u8 D_800AFC40_strDemo[] = "\023\024\034\036";
+s32 D_800B9870_frameTime;
+s32 D_800B0254_debugMenuPause = 1;
 extern u8 D_800AFFA8_soundMenuItems[];
-extern u8 D_800B029C_soundTestId[];
-extern void *D_800B01A8_debugMenuSoundValue;
+u8 D_800B029C_soundTestId[] = { 0 };
+void *D_800B01A8_debugMenuSoundValue = D_800AFFA8_soundMenuItems;
 extern MenuItem D_800AFCFC_kakeruMenuItems[18];
 extern u32 D_800F46D8_monColor;
 extern MenuItem D_800AFC48_monColorItems[5];
-extern void *D_800B0160_debugMenuMonColValue;
+void *D_800B0160_debugMenuMonColValue = D_800AFC48_monColorItems;
 extern MenuItem D_800AFFF0_colTestMenuItems[6];
-extern void *D_800B01CC_debugMenuColTestValue;
+void *D_800B01CC_debugMenuColTestValue = D_800AFFF0_colTestMenuItems;
 extern u8 D_800F46DC_colTest[];
 
 s32 Gfx_ResetScreen_8005BF10(void) {

@@ -24,6 +24,9 @@ extern void func_80140A60(void);
 extern void func_8013FA2C(void);
 extern void func_8013F464(void);
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u8 D_800AF920_bossOff = 0;
+
 // Not a room id: returns the boss hook index 1-5 for the current room (0x44, 0x53, 0x56, 0x46, 0x57), else 0.
 s32 Boss_RoomId_8005AB20(void) {
     u16 v = D_800EC410_game.room;

@@ -214,18 +214,34 @@ s32 Mechanism_StartLinked_8014173C(s16 idx, s16 state);
 
 // ---- Specter Factory ------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Unk70 D_80141E40_type3FParts[];
 extern Type3FUpdateShotsShot D_80141DF0_type3FShots[];
 extern u8 D_800E78B0_zakoTime;
 extern ShotModel D_80141F90_type3FShellModel[];
-extern u8 D_80141AA4_chargeStartRing[];
-extern int D_80141A50_chargeTrailCone;
+u8 D_80141AA4_chargeStartRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 246, 255, 0, 0, 0, 0, 16, 0, 20, 0, 0, 0, 91, 0, 172, 124, 40, 120, 31, 23, 128, 80,
+    80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 4, 4,
+    0, 0, 0, 20, 0, 40, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+int D_80141A50_chargeTrailCone = 0;
 extern Deb D_80142008_type3FDebris[6];
-extern RingEffect D_80141B10_landRings[];
+RingEffect D_80141B10_landRings[] = {
+    {
+        { 0 }, -10, 0, 0, 32, 200, 0, 91, 0x7CAC, 40, 120, 31, 23, 15780000, { 0 }, 789000, -14, 80, 90, 19, 1, 0,
+        0, 0, 0,
+    },
+    {
+        { 0 }, -10, 0, 0, 32, 200, 0, 91, 0x7CAC, 40, 168, 31, 14, 15780000, { 0 }, 789000, 0, 80, 20, 19, 0, 0, 0,
+        0, 0,
+    },
+};
 extern Bytes8 T_801419E0;
 extern void D_80141BB8_jetRing;
-extern ChunkParams D_80141AF8_explodeChunks[];
+ChunkParams D_80141AF8_explodeChunks[] = {
+    { 4, 63, 31, 63, 0x3FA0, 8, 269484225 }, { 4, 63, 31, 63, 0x3A60, 8, 269484097 },
+};
 extern s32 D_80142000_hitSphereCooldown;
 extern void *D_80142320_platformLoopSE;
 

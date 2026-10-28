@@ -3,12 +3,13 @@
 #include "libc.h"
 #include "libetc.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_80116400_gpuJtb[];
-extern s32 D_801164C8_vramWidths[];
-extern s32 D_801164D4_vramHeights[];
-extern char D_801002CC_resetGraphJtbFmt[];
-extern char D_801002EC_resetGraphFmt[];
+s32 D_801164C8_vramWidths[] = { 1024, 1024, 1024 };
+s32 D_801164D4_vramHeights[] = { 512, 512, 1024 };
+char D_801002CC_resetGraphJtbFmt[] = "ResetGraph:jtb=%08x,env=%08x\n";
+char D_801002EC_resetGraphFmt[] = "ResetGraph(%d)...\n";
 
 extern void GPU_cw(u32);
 

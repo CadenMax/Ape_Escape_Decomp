@@ -8,9 +8,10 @@
 // Declared as returning s32 (the definition returns u8): the shipped code in this file needs it.
 s32 CdMode_8010DE40(void);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern char D_80100CB0_cdShellOpenStr[];
-extern char D_80100CC8_cdRetryStr[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+char D_80100CB0_cdShellOpenStr[] = "CdRead: Shell open...\n";
+char D_80100CC8_cdRetryStr[] = "CdRead: retry...\n";
 
 extern void T_801107E0();
 extern void T_80110A40();

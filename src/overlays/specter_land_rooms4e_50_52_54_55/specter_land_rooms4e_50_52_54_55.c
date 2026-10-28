@@ -227,11 +227,16 @@ s32 Mechanism_AllListedOn_80140B7C(AllListedOnObj *self);
 
 // ---- Mechanisms -----------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Debris D_80144590_debris[];
-extern void *D_801440C4_chargeStartRing;
-extern s32 D_80144070_chargeTrailRing;
-extern u8 D_80144118_landingRing[];
+void *D_801440C4_chargeStartRing = 0;
+s32 D_80144070_chargeTrailRing = 0;
+u8 D_80144118_landingRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 246, 255, 0, 0, 0, 0, 16, 0, 20, 0, 0, 0, 91, 0, 172, 124, 40, 120, 31, 23, 160, 200,
+    240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 8,
+    9, 0, 0, 0, 20, 0, 40, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 extern Deb D_80144688_type6BParts[7];
 extern ZakoType6BPuff D_80144A28_type6BPuffs[];
 extern s32 D_80144650_type6BDropCount;

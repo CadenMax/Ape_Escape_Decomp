@@ -41,8 +41,9 @@ extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
 // code in this file needs it.
 extern MATRIX D_800F49D0_gadgetPoseMat[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern GadgetModel D_800EC230_radarSignalModel;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+GadgetModel D_800EC230_radarSignalModel;
 extern GadgetModel D_800EC140_radarModel[];
 
 typedef struct {

@@ -2,9 +2,10 @@
 #include "skiracer.h"
 #include "ski.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 D_801398B0_rankUpStr[];
-extern u8 D_801398BC_rankDownStr[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 D_801398B0_rankUpStr[] = { 24, 82, 65, 78, 75, 32, 85, 80, 0, 0, 0, 0 };
+u8 D_801398BC_rankDownStr[] = { 24, 82, 65, 78, 75, 32, 68, 79, 87, 78, 0, 0 };
 extern u8 D_80140284_banner4[];
 
 static inline void ins(s16 i, s16 j) {

@@ -22,13 +22,20 @@ extern u8 *D_80135D28_primCursor;
 // shipped code in this file needs it.
 extern s32 D_8014B7A0_boxerModelBufs[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_8015DBA0_headModelBufs[][0x2A00];
-extern s16 D_8012CF24_selectSlideOffsets[];
-extern s16 D_8012CF48_selectNameText[];
-extern s16 D_8012CF70_bestKoTimeText[];
-extern u8 D_8012F110_player1Text[];
-extern u8 D_8012F128_player2Text[];
+s16 D_8012CF24_selectSlideOffsets[] = {
+    0, 3, 19, 34, 48, 61, 73, 84, 94, 103, 111, 118, 124, 129, 133, 131, 128, 0,
+};
+s16 D_8012CF48_selectNameText[] = { -256, -32608, 174, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+s16 D_8012CF70_bestKoTimeText[] = { -254, -32608, 200, 82, 48, 45, 48, 48, -1, 0 };
+u8 D_8012F110_player1Text[] = {
+    0, 255, 16, 0, 40, 0, 80, 0, 108, 0, 97, 0, 121, 0, 101, 0, 114, 0, 95, 0, 49, 0, 255, 255,
+};
+u8 D_8012F128_player2Text[] = {
+    0, 255, 16, 0, 40, 0, 80, 0, 108, 0, 97, 0, 121, 0, 101, 0, 114, 0, 95, 0, 50, 0, 255, 255,
+};
 
 s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
     u8 *bufs[4];

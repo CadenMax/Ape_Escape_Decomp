@@ -7,9 +7,10 @@
 // s16): the shipped code in this file needs it.
 s16 Snd_PlaySEEx_8013497C(s32 bank, s32 prog, s32 key, s32 volL, s32 volR, s32 pitch);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_80140294_playerSEVolL[4];
-extern s16 D_8014029C_playerSEVolR[4];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_80140294_playerSEVolL[4] = { 4096, 1024, 4096, 2560 };
+s16 D_8014029C_playerSEVolR[4] = { 1024, 4096, 2560, 4096 };
 
 void Ski_PlayPlayerSE_8011E8FC(s16 idx, s16 se) {
     u16 v;

@@ -121,37 +121,45 @@ s32 Training_Pending_8009789C(s32 id);
 
 // ---- New game, commit, the header and load -------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern CardSlot D_800E00D8_save;
-extern u8 D_800DF8E0_roomMonkeyStates[0x6A][8];
+u8 D_800DF8E0_roomMonkeyStates[0x6A][8];
 extern u16 D_800DFC30_coinTable[];
 extern u8 D_800DFD30_stageStatus[];
 extern u8 D_800DFD48_specterLandStatus;
 extern u8 D_800DFD58_stageMonkeysCaught[];
 extern u8 D_800DFD70_specterLandMonkeysCaught;
-extern s32 D_800DFD80_saveFlags[0x20];
+s32 D_800DFD80_saveFlags[0x20];
 extern s32 D_800DFE00_bestTimes[];
 extern s32 D_800DFE60_specterLandBestTime;
-extern s32 D_800DFE8C_trainingDone;
-extern s32 D_800DFE90_raceFlags;
-extern s32 D_800DFE98_progressBytes[8];
-extern s32 D_800DFEB8_briefedEras;
-extern s32 D_800DFEBC_seenCutscenes;
-extern StageMonkeyStateTable D_800DFEC0_stageMonkeyStates;
-extern StageMonkeyStateTable D_800DFFE0_timeAttackMonkeyStates;
+s32 D_800DFE8C_trainingDone;
+s32 D_800DFE90_raceFlags;
+s32 D_800DFE98_progressBytes[8];
+s32 D_800DFEB8_briefedEras;
+s32 D_800DFEBC_seenCutscenes;
+StageMonkeyStateTable D_800DFEC0_stageMonkeyStates;
+StageMonkeyStateTable D_800DFFE0_timeAttackMonkeyStates;
 extern u16 D_800E00A0_roomMonkeyCounts[];
 extern u16 D_800E00D0_entryClearStatus;
-extern s32 D_800E07EC_saveStageCursor;
-extern u32 D_800E07F0_saveSeenCutscenes;
-extern s16 D_800B38B0_briefingStageByKind[];
-extern s16 D_800B38D0[]; // s16 table (0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 5, ...; 36 entries up to D_800B3918_stageFirstRoom) read only by Unused_GetTableB38D0_80097710, which has no caller
-extern s16 D_800B3918_stageFirstRoom[];
-extern s16 D_800B395C_trainingRooms[];
-extern u16 D_800B396C_demoMonkeyCounts[];
-extern s16 D_800B3978_entryShowsHud;
-extern s16 D_800B397A_trainingReturnPadRepeat;
-extern s16 D_800B397C_trainingReturnRoom;
-extern u8 D_800B3980_trainingBits[];
+s32 D_800E07EC_saveStageCursor;
+u32 D_800E07F0_saveSeenCutscenes;
+s16 D_800B38B0_briefingStageByKind[] = { -1, 1, 4, -1, 8, 11, -1, 15, -1, -1, 20, 24, -1, -1, -1, -1 };
+// s16 table (0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 5, ...; 36 entries up to D_800B3918_stageFirstRoom) read only by Unused_GetTableB38D0_80097710, which has no caller
+s16 D_800B38D0[] = {
+    0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 5, 5, 5, 3, 7, 7, 7, 3, 9, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 12, 13, 15,
+    14, 15, 0,
+};
+s16 D_800B3918_stageFirstRoom[] = {
+    0, 1, 2, 3, 6, 11, 15, 19, 20, 22, 24, 29, 30, 33, 36, 37, 40, 45, 36, 52, 53, 56, 63, 63, 69, 70, 71, 72, 77,
+    78, 87, 88, 92, 99,
+};
+s16 D_800B395C_trainingRooms[] = { 2, 6, 15, 20, 30, 53, -1, 0 };
+u16 D_800B396C_demoMonkeyCounts[] = { 4, 6, 5, 5, 8, 3 };
+s16 D_800B3978_entryShowsHud = 0;
+s16 D_800B397A_trainingReturnPadRepeat = 0;
+s16 D_800B397C_trainingReturnRoom = 0;
+u8 D_800B3980_trainingBits[] = { 1, 2, 3, 6, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 s32 Save_NewGame_80095A40(void) {
     s32 i;

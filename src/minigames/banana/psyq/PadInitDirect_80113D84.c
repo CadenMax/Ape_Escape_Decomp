@@ -7,18 +7,19 @@
 
 // Declared as `void *D_80118C00_padFuncNextPort` (mini3_libpad.h declares `void (*D_80118C00_padFuncNextPort)(s32)`):
 // the shipped code in this file needs it.
-extern void *D_80118C00_padFuncNextPort;
+void *D_80118C00_padFuncNextPort = 0;
 
 // Declared as `void *D_80118C08_padFuncGetTxd` (mini3_libpad.h declares `s32 (*D_80118C08_padFuncGetTxd)(PadPort *,
 // s32)`): the shipped code in this file needs it.
-extern void *D_80118C08_padFuncGetTxd;
+void *D_80118C08_padFuncGetTxd = 0;
 
 // Declared as `void *D_80118C14_padFuncPort2Info` (mini3_libpad.h declares `PadPort
 // *(*D_80118C14_padFuncPort2Info)()`): the shipped code in this file needs it.
-extern void *D_80118C14_padFuncPort2Info;
+void *D_80118C14_padFuncPort2Info = 0;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern void *D_80118C10_padFuncPtr2Port;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+void *D_80118C10_padFuncPtr2Port = 0;
 extern u8 D_8011CB10_rxrawdata[][0x23];
 extern u8 D_8011CB58_txrawdata[][0x23];
 

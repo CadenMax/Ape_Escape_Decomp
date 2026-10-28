@@ -168,14 +168,15 @@ extern PoseMatTranslations D_800F47F0_poseMats;
 
 // Declared as `GadgetModelRun D_800EC1A0_waterNetModel` (gadget.h declares `GadgetModel D_800EC1A0_waterNetModel`): the
 // shipped code in this file needs it.
-extern GadgetModelRun D_800EC1A0_waterNetModel;
+GadgetModelRun D_800EC1A0_waterNetModel;
 
 void Slingshot_AddLockOn_8007A4EC(s32);
 void Gadget_SaveLoadout_8007CA38(void);
 
 // ---- Gadget sounds --------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_800EC2BC_playerRootTrans;
 extern s16 D_800F51E6_punchReach;
 extern s16 D_800F5234_captureTimer;
@@ -183,17 +184,30 @@ extern s8 D_800F526B_gadgetButtonCross;
 extern u8 D_800F5283_gadgetShown;
 extern u16 D_800E555A_padRightState;
 extern u16 D_800E555E_padRightFlick;
-extern SVECTOR D_800A5FD0; // (0, 0, -0x200, 0), copied by MagicPunch_Update_8007A574 into a local it never reads
+// (0, 0, -0x200, 0), copied by MagicPunch_Update_8007A574 into a local it never reads
+SVECTOR D_800A5FD0 = { 0, 0, -512, 0 };
 extern SVECTOR *D_800EC13C_timeNetVerts;
 extern GadgetModel D_800EC130_timeNetModel;
-extern GadgetModel D_800EC170_magicPunchArmModel;
+GadgetModel D_800EC170_magicPunchArmModel;
 extern GadgetModel D_800EC1C0_magicPunchFistModel;
 extern s32 D_800EC1F0_waterNetShotModel[];
 extern GadgetModel D_800EC200_captureNetSwimModel;
-extern CaptureAnimRange *D_800B4E60_captureAnims;
+CaptureAnimRange *D_800B4E60_captureAnims = 0;
 extern s32 D_800F5194_captureModelPos[];
-extern CaptureNetJoint D_800B2268_captureNetJointsSwim[];
-extern CaptureNetJoint D_800B2220_captureNetJoints[];
+CaptureNetJoint D_800B2268_captureNetJointsSwim[] = {
+    { 16, 1, { 48, 0, 0, 0 } }, { 17, 7, { 48, 0, 0, 0 } }, { 6, 15, { -32, 96, -32, 0 } },
+    { 6, 9, { -32, 96, 32, 0 } }, { 6, 0, { 32, 96, -32, 0 } }, { 6, 6, { 32, 96, 32, 0 } },
+};
+CaptureNetJoint D_800B2220_captureNetJoints[] = {
+    { 16, 74, { 48, 0, 0, 0 } }, { 17, 79, { 48, 0, 0, 0 } }, { 6, 83, { -32, 96, -32, 0 } },
+    { 6, 86, { -32, 96, 32, 0 } }, { 6, 82, { 32, 96, -32, 0 } }, { 6, 87, { 32, 96, 32, 0 } },
+};
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+GadgetModel D_800EC180_propellerModel;
+GadgetModel D_800EC240_propellerFlyModel;
+SlingLockOn D_800F5150_slingLockOns[3];
+struct CaptureModel D_800F5170_captureModel;
 
 // Stops the sounds `gadget` left running (voices stored in
 // D_800F51E0_gadgets, e.g. +0x48 for the Stun Club, +0x14/+0x16 for the Monkey

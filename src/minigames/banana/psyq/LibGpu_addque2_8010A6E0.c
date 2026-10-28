@@ -3,8 +3,9 @@
 #include "ctx.h"
 #include "mini3_libgpu.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_80116578_i_mask_save;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_80116578_i_mask_save = 0;
 
 typedef struct {
     s32 (*exec)(u32 *, u32);

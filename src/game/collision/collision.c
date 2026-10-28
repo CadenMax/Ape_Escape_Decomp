@@ -178,36 +178,39 @@ void Item_Collect_80078A78(s16 type);
 s32 Collision_FindObjUnder_80079328(struct FindPos *pos, s16 mode);
 extern void func_8013FB20(s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern CollisionNode *D_800B21B8_collisionHead;
-extern CollisionNode *D_800B21BC_collisionTail;
-extern CollisionNode D_800BBE60_collisionNodes[256];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+CollisionNode *D_800B21B8_collisionHead = 0;
+CollisionNode *D_800B21BC_collisionTail = 0;
+CollisionNode D_800BBE60_collisionNodes[256];
 extern CollisionShape D_800BD260_hitShapes[]; // the hit-shape pool (0x38 bytes a slot): callers register a slot with Collision_Set_80071EA4, Collision_Update_800724DC frees n->shape through Collision_FreeShape_80072334
 extern s16 D_800BEE60_hitShapeUsed[];
 extern CollisionMemo D_800BEF60_collisionMemo[16];
-extern EngineLoop D_800B21B0_rcCarEngineSe;
-extern EngineLoop D_800B21B4_tankEngineSe;
-extern s16 D_800B21A4_collisionObjTests;
-extern CollisionShape *D_800B2198_collisionPrev;
-extern CollisionProbe *D_800B2190_collisionProbes;
-extern Vec3i *D_800B2194_collisionPos;
-extern s32 D_800B2210_groundQueryCount;
-extern char D_800A5E00_strCollisionSetError[];
+EngineLoop D_800B21B0_rcCarEngineSe = { 0 };
+EngineLoop D_800B21B4_tankEngineSe = { 0 };
+s16 D_800B21A4_collisionObjTests = 0;
+CollisionShape *D_800B2198_collisionPrev = (CollisionShape *)0x1F80008C;
+CollisionProbe *D_800B2190_collisionProbes = (CollisionProbe *)0x1F800000;
+Vec3i *D_800B2194_collisionPos = (Vec3i *)0x1F800080;
+s32 D_800B2210_groundQueryCount = 0;
+char D_800A5E00_strCollisionSetError[] = " Collision_set Error %d\n";
 extern s16 D_800F5B38_rcCarFloorObj;
-extern s16 D_800B21A8_segmentObj;
-extern s16 D_800B21AA_climbObj;
-extern s16 D_800B21AC_collisionKind;
-extern s32 D_800B2214_rcCarEnginePitch;
-extern s32 D_800B2218_rcCarPrevSpeedSq;
-extern s16 D_800B221C_tankRumble;
-extern s16 D_800B221E_tankRumbleTimer;
-extern u8 *D_800B21A0_collisionSkip;
-extern s16 D_800B21A6_collisionCurObj;
-extern DiagonalDirs D_800A5E64_diagonalDirs;
-extern char D_800A5F60_strCollisionDummyCheck[];
+s16 D_800B21A8_segmentObj = 0;
+s16 D_800B21AA_climbObj = 0;
+s16 D_800B21AC_collisionKind = 0;
+s32 D_800B2214_rcCarEnginePitch = 3328;
+s32 D_800B2218_rcCarPrevSpeedSq = 0;
+s16 D_800B221C_tankRumble = 0;
+s16 D_800B221E_tankRumbleTimer = 0;
+u8 *D_800B21A0_collisionSkip = (u8 *)0x1F800140;
+s16 D_800B21A6_collisionCurObj = 0;
+DiagonalDirs D_800A5E64_diagonalDirs = {
+    { { -2048, 0, -2048, 0 }, { -2048, 0, 2048, 0 }, { 2048, 0, 2048, 0 }, { 2048, 0, -2048, 0 } },
+};
+char D_800A5F60_strCollisionDummyCheck[] = " Collision dmychk %x Not Define\n";
 extern s32 (*D_800B21C0_gridShapeFns[])(CollisionProbe *, s32 *, s32 *);
 extern s32 (*D_800B21E8_objShapeFns[])(RoomObj *, s32 *, s32 *);
-extern RoomObj *D_800B219C_collisionObj;
+RoomObj *D_800B219C_collisionObj = (RoomObj *)0x1F8000B8;
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 

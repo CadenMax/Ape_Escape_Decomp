@@ -32,8 +32,9 @@ extern void RotTransPers(void *, DVECTOR *, DVECTOR *, DVECTOR *);
 // this file needs it.
 extern u8 D_800E7980_viewMatrix[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern SVECTOR *D_800F52B0_targets[32];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+SVECTOR *D_800F52B0_targets[32];
 
 // The marker drawn over each target is libgpu.h's POLY_F3 (a flat triangle), linked with its P_TAG macros.
 

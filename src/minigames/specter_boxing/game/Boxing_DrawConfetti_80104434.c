@@ -8,8 +8,11 @@
 // this file needs it.
 extern u8 *D_80135D28_primCursor;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u32 D_8012CC50_confettiColors[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u32 D_8012CC50_confettiColors[] = {
+    0x20FF00FF, 0x200000FF, 0x2000FF00, 0x2000FFFF, 0x20FF0000, 0x20FF00FF, 0x20FFFF00, 0x20FFFFFF,
+};
 
 //  SZ3 read, biased by -0x800 and quartered, stored as a short -- local, in
 // the style of inline_n.h's gte_stszotz

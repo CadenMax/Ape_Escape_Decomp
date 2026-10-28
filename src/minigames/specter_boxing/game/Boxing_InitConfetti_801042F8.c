@@ -12,8 +12,9 @@ u16 Boxing_Rand_80111D38(void);
 // SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void ApplyMatrixSV(MATRIX *, s16 *, SVECTOR *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_8012CC70_confettiTriangle[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_8012CC70_confettiTriangle[] = { 0, 0, 12, 0, -9, 0, -6, 0, 9, 0, -6, 0 };
 
 void Boxing_InitConfetti_801042F8(void) {
     s16 i;

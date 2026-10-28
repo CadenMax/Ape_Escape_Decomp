@@ -49,15 +49,22 @@ extern void VectorNormalSS(void *, void *);
 // this file needs it.
 extern s32 D_800F4E90_hudPanelFlags[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s32 D_800E39A4_cdLoadEnd;
-extern Bytes4 D_800AE9F4_monColorByRoom[];
-extern Bytes8 D_800A48D0_fadeTexSrcRect;
+Bytes4 D_800AE9F4_monColorByRoom[] = {
+    { { 0, 128, 160, 0 } }, { { 180, 128, 0, 0 } }, { { 128, 144, 16, 0 } }, { { 230, 220, 220, 0 } },
+};
+Bytes8 D_800A48D0_fadeTexSrcRect = { { 112, 3, 128, 0, 16, 0, 128, 0 } };
 extern MATRIX D_800E79C0_roomModelMats[];
-extern u8 D_800A49C0_strRtModelOver[];
+u8 D_800A49C0_strRtModelOver[] = "RT Model Over!!\n";
 extern s16 D_800F4E84_hudLastDamage;
 extern s32 D_80154240_stageTriggerZoneCount; // not used by the code: declared for the name of this address (docs/naming.md)
 extern s32 D_80154000_loadBuf; // not used by the code: declared for the name of this address (docs/naming.md)
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u16 D_800AE9D0_rand1 = 0x3039;
+u16 D_800AE9D2_rand2 = 0xD432;
 
 // The model emitters' settings in the scratchpad (0x1F8003C0).
 typedef struct {

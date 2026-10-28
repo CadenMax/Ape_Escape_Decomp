@@ -8,9 +8,10 @@
 // it.
 extern void *memcpy(void *, void *, s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern char D_80100428_putDrawEnvFmt[];
-extern char D_80100440_drawOTagEnvFmt[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+char D_80100428_putDrawEnvFmt[] = "PutDrawEnv(%08x)...\n";
+char D_80100440_drawOTagEnvFmt[] = "DrawOTagEnv(%08x,&08x)...\n";
 
 DRAWENV *PutDrawEnv_80108ED0(DRAWENV *env) {
     if (D_80116448_gpuEnv.debug >= 2) {

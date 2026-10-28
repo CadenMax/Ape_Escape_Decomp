@@ -9,8 +9,9 @@
 // code in this file needs it.
 extern volatile s32 *D_80116554_gpuDmaMadr;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern char D_80100474_gpuTimeoutFmt[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+char D_80100474_gpuTimeoutFmt[] = "GPU timeout:que=%d,stat=%08x,chcr=%08x,madr=%08x\n";
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_28E4: GPU timeout check: prints 'GPU timeout:que=%d,stat=...' empties the queue, rewrites GPU DMA CHCR (0x401, start bit clear) and sends GP1 0x02 (ack IRQ) and GP1 0x01 (reset command buffer), returns -1; else 0.
 s32 LibGpu_get_alarm_8010AEB0(void) {

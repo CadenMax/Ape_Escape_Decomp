@@ -11,8 +11,22 @@ s32 Ski_Rand_8011EF80(void);
 // code in this file needs it.
 extern s16 D_801404D8_fastestLapHolders[4];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern SkiTime D_80139AC0_rivalTimes[][10];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+SkiTime D_80139AC0_rivalTimes[][10] = {
+    {
+        { 23, 0 }, { 22, 0 }, { 21, 800 }, { 21, 0 }, { 20, 800 }, { 22, 800 }, { 21, 800 }, { 24, 0 }, { 28, 0 },
+        { 40, 0 },
+    },
+    {
+        { 23, 0 }, { 22, 0 }, { 21, 0 }, { 20, 0 }, { 20, 800 }, { 23, 0 }, { 22, 800 }, { 27, 0 }, { 30, 0 },
+        { 38, 0 },
+    },
+    {
+        { 53, 0 }, { 51, 0 }, { 49, 0 }, { 47, 800 }, { 48, 0 }, { 55, 0 }, { 54, 0 }, { 99, 0 }, { 99, 0 },
+        { 99, 0 },
+    },
+};
 
 void Ski_RollRivalTimes_80122FD0(void) {
     s16 i;

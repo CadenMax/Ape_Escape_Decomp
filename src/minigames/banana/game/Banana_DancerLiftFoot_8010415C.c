@@ -1,9 +1,14 @@
 #include "ctx.h"
 #include "banana.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s8 D_80115DDC_footLiftTable[];
-extern u8 D_80115DF4_footLiftRumble[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s8 D_80115DDC_footLiftTable[] = {
+    0, 0, 0, 0, -1, -3, -6, -10, -13, -15, -16, -16, -16, -16, -16, -15, -13, -10, -6, -1, 0, 99, 0, 0,
+};
+u8 D_80115DF4_footLiftRumble[] = {
+    0, 0, 0, 0, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 200, 200, 99, 0, 0,
+};
 
 s32 Banana_DancerLiftFoot_8010415C(BananaDancer *o, s32 i, u8 *out) {
     s32 map[2];

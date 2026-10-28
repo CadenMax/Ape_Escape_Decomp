@@ -1,8 +1,9 @@
 #include "ctx.h"
 #include "boxing.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_8012EE70_startRoster[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_8012EE70_startRoster[] = { 0, 1, 3, 11, 19, 0 };
 
 void Boxing_ResetRecords_801139A4(void) {
     s16 i;

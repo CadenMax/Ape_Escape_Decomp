@@ -58,17 +58,61 @@ s32 Card_Retry_800106C4(void);
 s32 Card_ClearSlots_80010720(CardFileSlot *slots);
 s32 Card_BuildHeader_8001088C(void);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern char D_800A38D0_cardSysName[];
-extern char D_800A38E0_cardPktName[];
-extern CardSlotName D_800A6CB0_defaultSaveName;
+// Data only this file uses, defined here. The two file names and the two save titles sit in the image's
+// .rodata (0x800A38D0.., ahead of this file's switch tables and in the order its functions use them), the
+// icon and the default slot name in its .data (0x800A6B90-0x800A6CC0); the libmcrd data follows.
+char D_800A38D0_cardSysName[] = "BESCES-01564SYS";
+char D_800A38E0_cardPktName[] = "BESCES-01564PKT";
+// Shift-JIS "ＡＰＥ　ＥＳＣＡＰＥ" (Ape Escape), the card header's title.
+char D_800A39D8_cardTitle[] = "\202\140\202\220\202\205\201\100\202\144\202\223\202\203\202\201\202\220\202\205";
+// Shift-JIS "ＫＩＤＺ （仮）" (KIDZ (provisional)) as the four words the copy moves.
+CardTitle16 D_800A39F0_cardKidzTitle = {
+    { 0x68826A82, 0x79826382, 0x89698120, 0x006A81BC },
+};
+// The icon's 16 BGR555 colours.
+CardClut D_800A6B90_cardIconClut = {
+    {
+        0x04217FFF, 0x0466001F, 0x42DE263D, 0x03FF0509,
+        0x51807B31, 0x080A28A0, 0x08271014, 0x00000828,
+    },
+};
+// The icon's first 16x16 4-bit frame.
+CardIcon D_800A6BB0_cardIconFrame1 = {
+    {
+        0x22222222, 0x2CC22222, 0xCCC2222B, 0xC2C22222,
+        0xCC2C2B19, 0x2C2C222C, 0xC2C22B99, 0x72C222CC,
+        0xCC22BBB1, 0x772C2CCC, 0xC2C2C222, 0x7772CCCC,
+        0xCC2C2C21, 0x776B2CCE, 0xECC2C219, 0x7644ECC4,
+        0xDCCC2199, 0x6433BB54, 0xDCC21999, 0x4388E354,
+        0xECCB9999, 0x48A08834, 0xECB99999, 0x48AA8834,
+        0xCC999999, 0x40AA0034, 0xCB999999, 0x40AA0034,
+        0x4B999999, 0x44000055, 0x41999999, 0x44445555,
+    },
+};
+// The icon's second frame.
+CardIcon D_800A6C30_cardIconFrame2 = {
+    {
+        0xFFFFFFFF, 0x66666666, 0x66666666, 0xFFFFFFFF,
+        0x00000000, 0xEE000000, 0xE47E0000, 0xA4C30000,
+        0x01BD8000, 0x01668018, 0x014A803C, 0x017E8064,
+        0x00C301E4, 0x0381E326, 0x04FF7327, 0x041D5601,
+        0x077FDD27, 0x0E1415A6, 0x096A54A4, 0x1B2E52A4,
+        0x10B27A9C, 0x1FFFE3CE, 0x70003FE3, 0xC0000001,
+        0xC0FFFF03, 0x67C003FE, 0x3C000000, 0x00000000,
+        0xFFFFFFFF, 0x66666666, 0x66666666, 0xFFFFFFFF,
+    },
+};
+// "File1" in the disc font's codes (0x15 0x38 0x3B 0x34 = "File", digit 0x6B = '1'); the digit is
+// rewritten per slot.
+CardSlotName D_800A6CB0_defaultSaveName = { 0x15, 0x38, 0x3B, 0x34, 0x6B };
+
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u16 D_800E3948_cardRetries;
-extern s32 D_800A39D8_cardTitle[6];
-extern CardTitle16 D_800A39F0_cardKidzTitle;
-extern CardClut D_800A6B90_cardIconClut;
-extern CardIcon D_800A6BB0_cardIconFrame1;
-extern CardIcon D_800A6C30_cardIconFrame2;
-extern CardIcon D_800E1A40_cardFileIconFrame2;
+CardIcon D_800E1A40_cardFileIconFrame2;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+CardState D_800E3940_card;
 
 s32 Card_Request_80010000(s32 op, s32 unused) {
     s32 info;

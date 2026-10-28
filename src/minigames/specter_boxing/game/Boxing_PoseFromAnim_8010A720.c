@@ -2,8 +2,9 @@
 #include "boxer.h"
 #include "libgte.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_8012CDA8_boneParents[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_8012CDA8_boneParents[] = { -1, 0, 1, 1, 1, 3, 4, 0, 0, 7, 8, 9, 10, 2, -256, 1 };
 
 typedef struct {
     s16 p[3];

@@ -132,7 +132,8 @@ void SpecterLand_Room46Boss_MissilesInit_8013F544(void);
 
 // ---- Models and hit spheres -----------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern void *D_80142240_actorModels[];
 extern ZakoAnimBlock *D_80142250_actorAnims[];
 extern Room46BossDebris D_80142368_debris[];
@@ -142,23 +143,47 @@ extern Room46BossWeakPoint D_801422F8_weakPoint;
 extern Room46BossCtl D_80141880_bossCtl;
 extern Room46BossSeeker D_80141D20_seekers[];
 extern Room46BossFlungDriver D_801421C0_flungDriver;
-extern VECTOR D_80141384_flungDriverScale;
+VECTOR D_80141384_flungDriverScale = { 4096, 4096, 4096, 0 };
 extern u8 D_80141881_bossState;
 extern s32 D_80141870_glowPhase;
-extern u8 D_80141860_bossScale[];
+u8 D_80141860_bossScale[] = { 0, 32, 0, 0, 0, 32, 0, 0, 0, 32, 0, 0 };
 extern u8 D_80141640_effectScripts[];
 extern Room46BossMissile D_801418A0_missiles[8];
-extern Tbl D_80141394_missileScale;
+Tbl D_80141394_missileScale = { { 8192, 8192, 8192, 0 } };
 extern s32 D_8014231C_weakPointShape;
 extern s32 D_8014188C_stateTimer;
 extern s32 D_80141890_farTimer;
 extern Pos4 D_80142730_chargeHitPoint;
-extern u8 D_80141708_chargeStartRing[];
-extern u8 D_80141660_jetRing[];
-extern u8 D_80141858_jetTexture[];
-extern u8 D_801416B4_crashRing[];
-extern RingEffect D_80141804_deathRings[];
-extern u8 D_8014175C_hitRing[];
+u8 D_80141708_chargeStartRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 60, 0, 0, 0, 0, 0, 172, 124, 40, 168, 31, 23, 64, 64, 64, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 0, 0,
+    0, 20, 0, 24, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u8 D_80141660_jetRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 192, 255, 0, 0, 0, 0, 16, 0, 192, 0, 0, 0, 182, 0, 172, 125, 64, 0, 63, 31, 80, 80, 80,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 8, 0,
+    176, 255, 30, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u8 D_80141858_jetTexture[] = { 172, 125, 60, 0, 0, 136, 39, 27 };
+u8 D_801416B4_crashRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 220, 0, 0, 0, 0, 0, 172, 124, 40, 168, 31, 23, 64, 64, 64, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0,
+    0, 80, 0, 40, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+RingEffect D_80141804_deathRings[] = {
+    {
+        { 0 }, -256, 0, 0, 16, 120, 80, -398, 0x7C2C, 8, 0, 47, 59, 3299968, { 0 }, 66308, -320, 110, 90, 30, 0, 0,
+        0, 0, 0,
+    },
+};
+u8 D_8014175C_hitRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 0, 0, 0, 0, 32, 0, 158, 2, 88, 2, 165, 255, 172, 124, 40, 168, 31, 14, 48, 70,
+    160, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3,
+    6, 0, 212, 254, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 216, 255, 0, 0, 0, 0, 16, 0,
+    0, 2, 0, 0, 228, 254, 44, 124, 8, 0, 47, 59, 166, 90, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 2, 1, 0, 236, 255, 200, 0, 24, 1, 38, 0, 0, 0, 0, 0, 0, 0, 0,
+    0,
+};
 
 void SpecterLand_BindModel_8013D440(s32 idx, AnimObj *obj, Room46BossAnimRange **anims) {
     ZedHeader *file;

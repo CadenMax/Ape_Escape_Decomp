@@ -26,8 +26,9 @@ extern s32 D_80140448_camHeading;
 // the shipped code in this file needs it.
 extern s16 D_8014050A_countdown __attribute__((section(".data")));
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_801386D0_camRacerNext[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_801386D0_camRacerNext[] = { 3, 0, 4, 2, 1, 0 };
 
 #define ABS(x) abs(x)
 

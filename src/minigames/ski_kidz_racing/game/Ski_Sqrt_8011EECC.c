@@ -1,8 +1,12 @@
 #include "ctx.h"
 #include "ski.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_8013902C_sqrtTable[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_8013902C_sqrtTable[] = {
+    1, 4, 16, 64, 256, 1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864, 268435456,
+    1073741824,
+};
 
 s32 Ski_Sqrt_8011EECC(s32 n) {
     s32 *ptr;

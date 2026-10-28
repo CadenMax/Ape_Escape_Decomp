@@ -40,8 +40,9 @@ typedef struct {
     Vec3i pos;
 } StructF5170;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern Unk8013DCE0 D_8013DCE0_bobbingBody;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+Unk8013DCE0 D_8013DCE0_bobbingBody = { 0 };
 
 // Declared as `StructF5170 D_800F5170_captureModel` (gadget.h declares `struct CaptureModel D_800F5170_captureModel`):
 // the shipped code in this file needs it.

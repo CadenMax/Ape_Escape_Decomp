@@ -26,13 +26,14 @@ void Model_Bind_80015AE0(void);
 // Declared as taking 1 argument (the definition takes 2): the shipped code in this file needs it.
 void RoomModel_Bind_80015C54(RoomModel *rm);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u32 D_8013C5DC_maxVertCount;
-extern u32 D_8013C5E0_maxColourCount;
-extern s32 *D_8013C5D4_objects;
-extern CutObjEntry *D_8013C5D0_objectEntries;
-extern u32 D_8013C5D8_objectCount;
-extern u8 *D_8013C5E4_objectFlags;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u32 D_8013C5DC_maxVertCount = 0;
+u32 D_8013C5E0_maxColourCount = 0;
+s32 *D_8013C5D4_objects = 0;
+CutObjEntry *D_8013C5D0_objectEntries = 0;
+u32 D_8013C5D8_objectCount = 0;
+u8 *D_8013C5E4_objectFlags = 0;
 
 typedef struct {
     s16 unk0;

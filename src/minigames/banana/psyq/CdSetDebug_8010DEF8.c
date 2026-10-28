@@ -7,9 +7,15 @@
 // needs it.
 extern s32 CD_sync(void);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern char *D_80117798_cdIntrNames[];
 extern char D_80100838_noneStr[];
+
+char *D_80117798_cdIntrNames[] = {
+    &D_80100838_noneStr[324], &D_80100838_noneStr[312], &D_80100838_noneStr[300], &D_80100838_noneStr[288],
+    &D_80100838_noneStr[280], &D_80100838_noneStr[268], &D_80100838_noneStr[100], &D_80100838_noneStr[100],
+};
 
 s32 CdSetDebug_8010DEF8(s32 level) {
     s32 old = D_801176FC_cdDebugLevel;

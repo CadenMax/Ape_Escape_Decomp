@@ -16,13 +16,16 @@ extern s16 D_80140490_camRacer __attribute__((section(".data")));
 // in this file needs it.
 extern SprtWords D_801558D0_rankSprites[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u16 D_801558DC_rankSpritesUv[];
 extern u8 D_80141E86_racerRaceTimes[][0x80];
-extern u8 D_801383B0_rankLabels[][4];
-extern u16 D_8013838C_rankSpriteUV[];
-extern u16 D_80138398_rankSpriteClut[];
-extern u16 D_801383A4_charIconXOffset[];
+u8 D_801383B0_rankLabels[][4] = {
+    { 49, 83, 84, 0 }, { 50, 78, 68, 0 }, { 51, 82, 68, 0 }, { 52, 94, 95, 0 }, { 53, 94, 95, 0 },
+};
+u16 D_8013838C_rankSpriteUV[] = { 128, 0x2080, 0x4080, 192, 0x20C0, 0 };
+u16 D_80138398_rankSpriteClut[] = { 0x7820, 0x7821, 0x7822, 0x7823, 0x7823, 0 };
+u16 D_801383A4_charIconXOffset[] = { 0, 0, 0xFFFC, 0, 0, 0 };
 extern u8 D_80140260_strLapTimeRowFmt[];
 
 #define SPR2(i, b) (&((SPRT (*)[2])D_8015D940_rankIconSprites)[i][b])

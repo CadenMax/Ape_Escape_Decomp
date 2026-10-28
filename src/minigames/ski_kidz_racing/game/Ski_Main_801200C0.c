@@ -82,21 +82,28 @@ typedef struct {
 // int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
 extern void SetDrawMode(DRMODE *, s32, s32, s32, s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_801404E0_prevVSyncCallback;
-extern s16 D_80140506; // set 0 here; nothing reads it
-extern s16 D_80140504; // set 0 here; nothing reads it
-extern u16 D_80140314_settingsToOptions[4];
-extern u16 D_8014031C_optionsToSettings[4];
-extern s32 *D_80140510_skfix;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_801404E0_prevVSyncCallback = 0;
+// set 0 here; nothing reads it
+s16 D_80140506 = 0;
+// set 0 here; nothing reads it
+s16 D_80140504 = 0;
+u16 D_80140314_settingsToOptions[4] = { 0, 2, 1, 3 };
+u16 D_8014031C_optionsToSettings[4] = { 0, 2, 1, 3 };
+s32 *D_80140510_skfix = 0;
 extern u8 D_80179C2A_padActMotor0[];
-extern u8 D_8010044C_skloadName[];
-extern u8 D_8010045C_sktimName[];
-extern u8 D_80100468_skfixName[];
-extern u8 D_80100474_sksndName[];
-extern PRIM14 D_80139B78_loadScreenSprites[];
-extern u8 D_801399F8_saveSignature[];
-extern s16 D_80139BB4_textClutTints[];
+u8 D_8010044C_skloadName[] = "SKLOAD.BIN;1";
+u8 D_8010045C_sktimName[] = "SKTIM.BIN;1";
+u8 D_80100468_skfixName[] = "SKFIX.BIN;1";
+u8 D_80100474_sksndName[] = "SKSND.BIN;1";
+PRIM14 D_80139B78_loadScreenSprites[] = {
+    { { 0x4000000, 0x65000000, 0, 0x7FA00000, 0x1000100 } },
+    { { 0x4000000, 0x65000000, 0x100, 0x7FA00000, 0x1000040 } },
+    { { 0x4000000, 0x65000000, 0x700054, 0x7FE00000, 0x120098 } },
+};
+u8 D_801399F8_saveSignature[] = "wakadaishoA";
+s16 D_80139BB4_textClutTints[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 96, 0, 0, 0, 0, 96, 112, 96, 255, 255, 64, 80, 0 };
 
 s32 Ski_Main_801200C0(void) {
     struct {

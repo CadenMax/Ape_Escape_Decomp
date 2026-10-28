@@ -78,14 +78,15 @@ typedef struct {
 
 // ---- Values and items ----------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u16 D_800BF020_debugWindowCount;
-extern u16 D_800BF022_debugFocusWindow;
-extern u16 D_800BF024_debugRepeatTimer;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u16 D_800BF020_debugWindowCount;
+u16 D_800BF022_debugFocusWindow;
+u16 D_800BF024_debugRepeatTimer;
 extern Win D_800F5330_debugWindows[];
-extern s8 D_800A6194_strFmtColour3SNl[];
-extern s8 D_800A619C_strFmtSNl[];
-extern s8 D_800A61A0_strFmtS5DNl[];
+s8 D_800A6194_strFmtColour3SNl[] = "`3%s\n";
+s8 D_800A619C_strFmtSNl[] = "%s\n";
+s8 D_800A61A0_strFmtS5DNl[] = "%s%5d\n";
 extern Item D_800B22B0_linkedWindowItems[];
 extern s32 D_800F4D10_itemModel2[];
 

@@ -2,9 +2,10 @@
 #include "mini2_inline.h"
 #include "padbuttons.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u16 *D_8012EDE4_titleMenus[];
-extern MenuTxt D_8012F094_pressStartText;
+MenuTxt D_8012F094_pressStartText = { { 0, 255, 160, 128, 100, 0 }, 80, 114, { 101, 0 }, 115, 115 };
 
 s16 Boxing_TitleMenu_801168C0(s16 arg) {
     u16 *tbl;

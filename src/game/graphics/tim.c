@@ -53,9 +53,10 @@ typedef union {
     OtTag *tag;
 } PacketCursor;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern char D_800A5CB0_strTimCount[];
-extern char D_800A5CC0_strTimPmode[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+char D_800A5CB0_strTimCount[] = "       %d TIMs\n";
+char D_800A5CC0_strTimPmode[] = "Tim Pmode  %d\n";
 extern VramMoveList D_800B99B0_vramMoveList;
 
 // Uploads a list of TIM images (id 0x10; ids 0x10010 / 0x20010 have 4-bit RLE pixel data unpacked by

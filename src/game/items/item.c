@@ -66,20 +66,32 @@ void Items_Spawn_80083914(s32 type, SVECTOR *pos, s32 mode, s32 slot);
 void Items_DrawModel_800846B0(s32 model, Item *item);
 void Items_DrawEnvModel_800847A8(s32 model, Item *item);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Item D_800BF060_items[];
 extern Item D_800BF360_risingCoin;
 extern u8 D_800BF398_itemFromRoom[];
 extern u32 D_800BF378_itemsCollected[];
-extern char D_800A6240_strItemSightOverflow[];
-extern u8 D_800B2970_lifeDropCooldown;
-extern u8 D_800B2971_itemsSpawningRoom;
+char D_800A6240_strItemSightOverflow[] = "item.c: sight_idx overflow\n";
+u8 D_800B2970_lifeDropCooldown = 3;
+u8 D_800B2971_itemsSpawningRoom = 0;
 extern u8 D_800BF375; // set 0 by Items_SpawnRoom_80083540; nothing reads it
 extern u8 D_800BF3B8_dropTable; // an index into D_800B2962_dropTables, not a table
-extern u8 D_800B29E0_stageDropTable[];
+u8 D_800B29E0_stageDropTable[] = {
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 extern u8 D_800B2962_dropTables[][5][5];
-extern u8 D_800B2974_dropKinds[];
+u8 D_800B2974_dropKinds[] = {
+    3, 5, 1, 7, 2, 0, 0, 0, 0, 0, 15, 30, 50, 0, 0, 5, 6, 10, 100, 100, 77, 41, 17, 0, 0, 0, 20, 20, 0, 0, 3, 3, 3,
+    40, 45, 50, 55, 60, 7, 7, 7, 7, 7, 30, 25, 20, 15, 10, 20, 20, 20, 20, 20, 3, 3, 3, 3, 3, 60, 65, 70, 70, 75,
+    19, 19, 19, 19, 19, 15, 10, 5, 5, 0, 5, 5, 5, 5, 5, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 20, 25, 25, 30, 30, 40, 30,
+    30, 25, 25, 20, 25, 25, 25, 25, 20, 20, 20, 20, 20,
+};
 extern s32 D_800EC088_fogStart;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u8 D_800B2972_coinRiseTimer = 0;
 
 // Spawns the room's pickups (the developers' "item.c") from its item file
 // D_800EC410_game+0x8250, whose header must read ".I" "TM". Items whose bit is set in

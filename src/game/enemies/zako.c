@@ -108,17 +108,24 @@ void Zako_UpdateAttackLatch_80052BE8(Zako *z);
 void Zako_UpdateHidden_80051A48(Zako *z);
 void Zako_Draw_80051C20(Zako *z);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s8 D_800E7870_zakoSpawnSlots[];
-extern s16 D_800B4E10_offscreenFarZ;
-extern s16 D_800B4E12_offscreenFarZWide;
+s16 D_800B4E10_offscreenFarZ = 0;
+s16 D_800B4E12_offscreenFarZWide = 0;
 extern u32 D_800B8DC0_zakoRoomKills[];
-extern s32 D_800A5040_strZakoSightOverflow;
+char D_800A5040_strZakoSightOverflow[] = "zako.c: sight_idx overflow\n";
 extern s8 D_800E78AE_zakoSize;
 extern ZakoSpawn *D_800E7894_zakoSpawnPoints;
-extern s8 D_800AF3E0_zakoDropTables[][4];
+s8 D_800AF3E0_zakoDropTables[][4] = {
+    { 0, -1, -1, -1 }, { 0, 3, -1, -1 }, { 0, 0, 1, -1 }, { 6, 6, 6, -1 }, { 7, 7, 7, -1 }, { 0, 6, -1, -1 },
+    { 2, 3, 3, 3 }, { 3, 3, 3, -1 }, { 0, 7, -1, -1 }, { 7, 3, -1, -1 }, { 0, 0, 0, -1 }, { 2, -1, -1, -1 },
+};
 extern s8 D_800E78AF_zakoWeight;
-extern KnockbackKind D_800AF410_knockbackTable[];
+KnockbackKind D_800AF410_knockbackTable[] = {
+    { 1, 1, 7, 0 }, { 70, 50, 15, 0 }, { 90, 48, 15, 0 }, { 70, 80, 12, 0 }, { 90, 80, 12, 0 }, { 0 }, { 0 },
+    { 0 },
+};
 extern s8 D_800E78A8_zakoLife;
 extern void (*D_800AF654_zakoGenHandlers[])(void);
 extern void (*D_800AF430_zakoHandlers[])(Zako *);
@@ -212,7 +219,7 @@ void Zako_InitRoom_800505E8(void) {
     o = D_800E6A20_zako;
     idx = D_800EC410_game.room - Stage_FirstRoom_8009772C(D_800EC410_game.stage);
     if (idx >= 8) {
-        printf(&D_800A5040_strZakoSightOverflow);
+        printf(D_800A5040_strZakoSightOverflow);
         idx = 0;
     }
 
@@ -280,7 +287,7 @@ void Zako_SaveRoomKills_800509EC(void) {
     if (D_800E7890_zakoCtl.spawnCount != 0) {
         roomIdx = D_800EC410_game.room - Stage_FirstRoom_8009772C(D_800EC410_game.stage);
         if (roomIdx >= 8) {
-            printf(&D_800A5040_strZakoSightOverflow);
+            printf(D_800A5040_strZakoSightOverflow);
             roomIdx = 0;
         }
 

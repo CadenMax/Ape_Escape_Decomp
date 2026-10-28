@@ -28,11 +28,12 @@
 // Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
 s32 Room_EntryShowsHud_80097700(void);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_800B38A4_stageStartState;
-extern u16 D_800B38A6_stageStartTimer;
-extern s16 D_800B38A0_leaveStageTimer;
-extern s16 D_800B38A2_leaveStageState;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_800B38A4_stageStartState = 0;
+u16 D_800B38A6_stageStartTimer = 0;
+s16 D_800B38A0_leaveStageTimer = 40;
+s16 D_800B38A2_leaveStageState = 0;
 
 // ---- Arrival and the stage start -----------------------------------------
 

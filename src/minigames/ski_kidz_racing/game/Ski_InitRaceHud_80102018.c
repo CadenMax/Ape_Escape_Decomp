@@ -5,11 +5,12 @@
 #include "libgpu.h"
 #include "ski.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_8013837C_charIconU[];
-extern u8 D_80139924_fastestLapLabel[];
-extern u8 D_80139930_lapTimeLabel[];
-extern u8 D_8013993C_totalTimeLabel[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_8013837C_charIconU[] = { 0, 20, 40, 68, 88, 108, 128, 0 };
+u8 D_80139924_fastestLapLabel[] = "FASTEST LAP";
+u8 D_80139930_lapTimeLabel[] = "LAP TIME";
+u8 D_8013993C_totalTimeLabel[] = "TOTAL TIME";
 
 static inline void setspr(SPRT *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
     q->r0 = c;

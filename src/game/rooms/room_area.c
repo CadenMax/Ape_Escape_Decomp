@@ -209,11 +209,15 @@ extern void Gfx_EmitDepthCuedG4_80045C04(void);
 
 // ---- Area boxes and ground height ----------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern AreaBoxList D_800B4DF0_areaBoxes;
-extern u32 D_800AF0C0_gridNearUVs0[];
-extern u32 D_800AF100_gridNearUVs1[];
-extern u32 D_800AF140_gridFarUVs[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+AreaBoxList D_800B4DF0_areaBoxes = { 0 };
+u32 D_800AF0C0_gridNearUVs0[] = { 0x3F00, 0x3F1F1F, 0x3F003F3F };
+u32 D_800AF100_gridNearUVs1[] = { 0x1F1F3F00 };
+u32 D_800AF140_gridFarUVs[] = {
+    0x3F00, 0x3F3F3F, 0x3F003F3F, 63, 0x3F3F003F, 0x3F000000, 0x3F0000, 0x3F3F3F00, 0x3F3F3F, 0x3F00, 0x3F3F3F00,
+    0x3F0000, 0x3F000000, 0x3F3F003F, 63,
+};
 
 // Installs the room's area boxes (room-file section type 8, via Room_Enter): count and pointer in
 // D_800B4DF0_areaBoxes. NULL clears it (Room_Enter first, and the results, briefing and new-gadget overlays). Their only reader is Room_AreaMaskAt_8004628C, which ORs the flags

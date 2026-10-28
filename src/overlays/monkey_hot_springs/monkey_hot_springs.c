@@ -29,11 +29,14 @@
 // code in this file needs it.
 extern u32 SquareRoot0(s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern ChunkParams D_80141164_type09CrashChunks[];
-extern ChunkParams D_80141158_type09HitChunks[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+ChunkParams D_80141164_type09CrashChunks[] = {
+    { 10, 31, 25, 126, 0x20B7, 45, 538968192 }, { 10, 31, 25, 189, 0x2177, 44, 538968096 },
+};
+ChunkParams D_80141158_type09HitChunks[] = { { 8, 5, 12, 25, 0x2177, 44, 538968096 } };
 extern u8 D_80141150_type09HeadStarEffect[];
-extern u32 D_8014117C_type38LandRings;
+u32 D_8014117C_type38LandRings = 0;
 extern ShotModel D_80141380_type26ShotModel[];
 extern ZakoType26Shot D_801412E0_type26Shots[];
 

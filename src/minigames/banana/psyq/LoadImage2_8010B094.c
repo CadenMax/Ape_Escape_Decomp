@@ -3,8 +3,9 @@
 #include "mini3_libgpu.h"
 #include "libetc.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern char D_801004A8_loadImage2Str[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+char D_801004A8_loadImage2Str[] = "LoadImage2";
 
 static inline void set_alarm(void)
 {

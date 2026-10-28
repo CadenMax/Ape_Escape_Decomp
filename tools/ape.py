@@ -146,6 +146,25 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       (an `alabel .L<ADDR>` inside a span C now
                                       defines stays as an alias of func_<ADDR>,
                                       for asm that still jumps to it)
+                                      (data a unit defines -- globals, string
+                                      literals, .comm/.lcomm -- gets one
+                                      section per object, placed at the address
+                                      its name carries, a literal's measured
+                                      from the original's pointer word or the
+                                      function's own %lo reference in the dump;
+                                      its bytes leave the dump, a cut inside a
+                                      dump line keeps the line's other bytes as
+                                      .byte; .bss past the file end is NOLOAD)
+  data-init [NAME ...] [--owner NAME=FILE] [--bss-end ADDR] [--write]
+                                      turn the image's `extern D_...` globals
+                                      into definitions in the file that owns
+                                      them, initialised from the original bytes
+                                      and shaped by clang's view of the type
+                                      (strings, arrays, structs, pointers to
+                                      named functions/globals or to text as a
+                                      string literal); reports what it leaves
+                                      extern and why; --bss-end also defines
+                                      uninitialised globals past the file end
   gen-undefined                       stdin(nm)->stdout linker defs for external syms (address-named, or SDK names via psyq_names)
   report-diff <built> <orig> <map>    hash verdict + per-function diff report;
                                       the built file must also equal the retail
@@ -1350,7 +1369,309 @@ def addr_of(name):
 # gen-link: split asm + per-function C sections + linker script + map
 # ==============================================================================
 
-def split_c_unit(path, out_path, jtbl_size=None):
+# ---- data a C unit defines (2026-10-28) --------------------------------------
+# cc1 writes a file's initialised globals into `.data` (`.rdata` when const,
+# `.sdata` when small under -G8), its string literals into `.rdata` as $LC<n>,
+# and its uninitialised globals as `.comm` / `.lcomm`. A unit's data is placed
+# the way its functions are: every object gets a section of its own
+# (`.data.<name>`, `.rodata.<name>`, `.sdata.<name>`, `.bss.<name>`, ...) that
+# the linker script puts at the object's original address, with the same
+# end-address ASSERT, and gen-link drops those bytes from the asm dump. The
+# address comes from the name, as for every symbol (D_800A38D0_cardSysName);
+# a string literal has no name, so its address is MEASURED: a literal a data
+# object points at is wherever the original image's pointer word says, and a
+# literal a function uses is wherever that function's own address reference in
+# the asm dump points (the n-th %lo / %gp_rel of the C function and the n-th of
+# its span in the dump are the same instruction, since the code is byte-
+# identical). Anything that cannot be placed fails the build loudly.
+DATA_SECTIONS = {"data": "data", "rdata": "rodata", "rodata": "rodata",
+                 "sdata": "sdata", "sbss": "sbss", "bss": "bss"}
+RE_DATA_SECTION = re.compile(
+    r"^\s*(?:\.(data|rdata|sdata|sbss|bss)|\.section\s+\.(data|rodata|rdata|sdata|sbss|bss))\s*(?:,.*)?$")
+RE_TEXT_SECTION = re.compile(r"^\s*(?:\.text|\.section\s+\.text)\s*(?:,.*)?$")
+RE_DATA_LABEL = re.compile(r"^([A-Za-z_.$][\w.$]*):\s*(?:#.*)?$")
+RE_COMM = re.compile(r"^\s*\.(comm|lcomm)\s+([\w.$]+)\s*,\s*(\d+)")
+RE_GLOBL = re.compile(r"^\s*\.glob(?:a)?l\s+([\w.$]+)")
+RE_LITERAL = re.compile(r"^\$LC\d+$")
+# the gen-undefined rule: an address, optionally followed by a readable suffix
+RE_DATA_NAME_ADDR = re.compile(r"_([0-9A-Fa-f]{8})(?:_[A-Za-z]\w*)?$")
+RE_ADDR_REF = re.compile(r"%(?:lo|gp_rel)\(([^)]+)\)")
+RE_MACRO_REF = re.compile(
+    r"^\s*(?:la|lb|lbu|lh|lhu|lw|lwl|lwr|sb|sh|sw|swl|swr|lwc2|swc2|ulw|usw|ulh|ulhu|ush)"
+    r"\s+\$\w+\s*,\s*(\$LC\d+|[A-Za-z_.][\w.$]*)\s*([+-]\s*(?:0x[0-9A-Fa-f]+|\d+))?"
+    r"\s*(?:\(\$\w+\))?\s*(?:#.*)?$")
+DATA_SIZES = {"word": 4, "gpword": 4, "float": 4, "half": 2, "short": 2,
+              "hword": 2, "byte": 1, "double": 8, "dword": 8}
+
+
+def data_name_addr(name):
+    """The address a data symbol's name carries (D_800A38D0, D_800A38D0_cardSysName), or None."""
+    m = RE_DATA_NAME_ADDR.search(name)
+    return int(m.group(1), 16) if m else None
+
+
+def _ascii_len(s):
+    """Bytes the assembler emits for the body of a .ascii string."""
+    n = i = 0
+    while i < len(s):
+        if s[i] == "\\" and i + 1 < len(s):
+            i += 1
+            if s[i] in "01234567":
+                j = i
+                while j < len(s) and j - i < 3 and s[j] in "01234567":
+                    j += 1
+                i = j
+            elif s[i] == "x":
+                i += 1
+                while i < len(s) and s[i] in "0123456789abcdefABCDEF":
+                    i += 1
+            else:
+                i += 1
+        else:
+            i += 1
+        n += 1
+    return n
+
+
+def _sym_term(t):
+    """`sym`, `sym+4`, `sym - 0x10` -> (sym, addend); a plain number -> (None, value)."""
+    t = t.strip()
+    m = re.match(r"^(-?(?:0x[0-9A-Fa-f]+|\d+))$", t)
+    if m:
+        return None, int(m.group(1), 0)
+    m = re.match(r"^(\$LC\d+|[A-Za-z_.][\w.$]*)\s*(?:([+-])\s*(0x[0-9A-Fa-f]+|\d+))?$", t)
+    if not m:
+        return t, 0
+    add = int(m.group(3), 0) if m.group(3) else 0
+    return m.group(1), -add if m.group(2) == "-" else add
+
+
+def _data_line(line):
+    """(bytes, [(offset, symbol, addend)]) for one data directive, or None if
+    the line emits nothing (a comment, a blank, a directive without bytes)."""
+    m = re.match(r'^\s*\.(ascii|asciiz)\s+"((?:\\.|[^"\\])*)"', line)
+    if m:
+        return _ascii_len(m.group(2)) + (m.group(1) == "asciiz"), []
+    m = re.match(r"^\s*\.(\w+)\s*(.*?)\s*(?:#.*)?$", line)
+    if not m:
+        return None
+    op, arg = m.group(1), m.group(2)
+    if op in ("space", "skip"):
+        return int(arg.split(",")[0], 0), []
+    if op not in DATA_SIZES:
+        return None
+    size, refs = 0, []
+    for item in arg.split(","):
+        sym, add = _sym_term(item)
+        if sym is not None and op in ("word", "gpword"):
+            refs.append((size, sym, add))
+        size += DATA_SIZES[op]
+    return size, refs
+
+
+def scan_c_unit(path):
+    """What a compiled unit (its assembler-ready .mas.s) defines outside its
+    functions, and every function's address references in order.
+
+    -> (objects, funcrefs): objects = [{name, kind, size, refs, comm}] in
+    output order, kind one of data/rodata/sdata/bss/sbss (`.comm`/`.lcomm`
+    are bss, with comm=True/False for global/local), refs = the `.word sym`
+    entries as (offset, sym, addend); funcrefs = {function: [(sym, addend)]},
+    one entry per %lo / %gp_rel operand or assembler macro with a symbol
+    operand (`la $4,$LC0`, `lw $2,sym`), the instructions that carry an
+    address's low half."""
+    objects, funcrefs = [], {}
+    in_func, sect, cur = None, "text", None
+    for line in path.read_text().splitlines():
+        m = re.match(r"^\s*\.ent\s+(\S+)", line)
+        if m:
+            in_func, cur = m.group(1), None
+            funcrefs.setdefault(in_func, [])
+            continue
+        if in_func is not None:
+            if re.match(r"^\s*\.end\s+(\S+)", line):
+                in_func = None
+                continue
+            refs = RE_ADDR_REF.findall(line)
+            if refs:
+                funcrefs[in_func] += [_sym_term(r) for r in refs]
+            else:
+                m = RE_MACRO_REF.match(line)
+                if m:
+                    funcrefs[in_func].append(_sym_term(m.group(1) + (m.group(2) or "")))
+            continue
+        m = RE_COMM.match(line)
+        if m:
+            objects.append({"name": m.group(2), "kind": "bss", "size": int(m.group(3)),
+                            "refs": [], "comm": m.group(1) == "comm"})
+            cur = None
+            continue
+        m = RE_DATA_SECTION.match(line)
+        if m:
+            sect, cur = DATA_SECTIONS[m.group(1) or m.group(2)], None
+            continue
+        if RE_TEXT_SECTION.match(line):
+            sect, cur = "text", None
+            continue
+        if sect == "text":
+            continue
+        if RE_ALIGN.match(line):
+            cur = None
+            continue
+        m = RE_DATA_LABEL.match(line)
+        if m:
+            cur = {"name": m.group(1), "kind": sect, "size": 0, "refs": [], "comm": None}
+            objects.append(cur)
+            continue
+        d = _data_line(line)
+        if d is None or d[0] == 0:
+            continue
+        if cur is None:
+            sys.exit(f"gen-link: {path.name} emits {sect} bytes outside any object: {line.strip()}")
+        cur["refs"] += [(cur["size"] + o, s, a) for o, s, a in d[1]]
+        cur["size"] += d[0]
+    return objects, funcrefs
+
+
+def _orig_reader():
+    """read(vram, n) -> the original image's bytes there (orig/<file>)."""
+    data = (ROOT / "orig" / image_by_key(IMAGE_KEY)["file"]).read_bytes()
+    return lambda va, n: data[va - VRAM_BASE + FILE_BASE:va - VRAM_BASE + FILE_BASE + n]
+
+
+def place_unit_data(units, func_lines):
+    """Where every data object the compiled units define goes.
+
+    units: {unit path: [function names]} in build order; func_lines: {C
+    function: [dump lines of its span]} (for measuring its literals).
+    -> (place, items): place = {unit path: {object: (section, flags) | None}}
+    for split_c_unit; items = [(start, end, unit base, section, nobits)].
+
+    A named object sits at the address its name carries. A later part of a
+    file compiled in parts (<stem>.v2 ...) repeats the file's definitions; the
+    first part's copy is the one placed. A string literal ($LC<n>) is placed
+    where the original points at it: from the pointer word of a placed object
+    that holds it, or from the C function's n-th address reference matched to
+    the n-th in its dump span. A literal nothing kept refers to is dropped; one
+    that is used but cannot be measured fails the build."""
+    read = _orig_reader()
+    sdk = _sdk_symbol_addrs()
+    gp = image_gp() is not None
+    owner, place, items = {}, {}, []
+
+    def in_image(a):
+        return VRAM_BASE <= a < IMAGE_END
+
+    def target(sym, add):
+        """(address or None, in-image guess) for a C-side reference."""
+        if sym is None or RE_LITERAL.match(sym):
+            return None, True
+        a = data_name_addr(sym)
+        if a is None:
+            a = sdk.get(sym)
+        return (a + add if a is not None else None), (a is None or in_image(a))
+
+    for p in units:
+        base = p.name.replace(".mas.s", "")
+        stem = re.sub(r"\.v\d+$", "", base)
+        objects, funcrefs = scan_c_unit(p)
+        if not objects:
+            continue
+        asg = _as_flags_for(units[p][0]) if units[p] else "-G0"
+        small_ok = gp and asg == "-G8"
+        pl, lit = {}, {}
+        # 1. named objects
+        for o in objects:
+            if RE_LITERAL.match(o["name"]):
+                continue
+            a = data_name_addr(o["name"])
+            if a is None:
+                sys.exit(f"gen-link: {p.name} defines data {o['name']} whose name carries no "
+                         "address (D_XXXXXXXX or D_XXXXXXXX_name); a static local or an "
+                         "unnamed object cannot be placed")
+            if o["name"] in owner:
+                if owner[o["name"]] != stem:
+                    sys.exit(f"gen-link: {o['name']} is defined in both {owner[o['name']]} and {stem}")
+                pl[o["name"]] = None          # a later part's copy
+                continue
+            owner[o["name"]] = stem
+            o["addr"] = a
+            pl[o["name"]] = o
+        # 2. literals from the pointer words of the placed objects
+        def note(name, a, why):
+            if lit.get(name, a) != a:
+                sys.exit(f"gen-link: {p.name}: literal {name} measured at both 0x{lit[name]:08X} "
+                         f"and 0x{a:08X} ({why}); the original has two copies -- give it a name")
+            lit[name] = a
+        for o in list(pl.values()):
+            if not o:
+                continue
+            for off, sym, add in o["refs"]:
+                if RE_LITERAL.match(sym):
+                    w = int.from_bytes(read(o["addr"] + off, 4), "little")
+                    note(sym, w - add, f"pointer at 0x{o['addr'] + off:08X}")
+        # 3. literals from the functions' address references
+        for fn, refs in funcrefs.items():
+            if not any(s and RE_LITERAL.match(s) for s, _ in refs):
+                continue
+            c = [(s, a) for s, a in refs if target(s, a)[1]]
+            d = []
+            for ln in func_lines.get(fn, ()):
+                for t in RE_ADDR_REF.findall(ln):
+                    s, a = _sym_term(t)
+                    m = re.search(r"([0-9A-Fa-f]{8})$", s or "")
+                    if m and in_image(int(m.group(1), 16)):
+                        d.append(int(m.group(1), 16) + a)
+            if len(c) != len(d):
+                sys.exit(f"gen-link: {fn} uses a string literal, but its {len(c)} address "
+                         f"references do not line up with the {len(d)} of its span in "
+                         f"{ASM_DUMP.name}; give the literal a name")
+            for (s, a), dv in zip(c, d):
+                if RE_LITERAL.match(s):
+                    note(s, dv - a, f"{fn}")
+                else:
+                    t = target(s, a)[0]
+                    if t is not None and t != dv:
+                        sys.exit(f"gen-link: {fn}: address references do not line up with "
+                                 f"{ASM_DUMP.name} ({s} is 0x{t:08X}, the dump has 0x{dv:08X}); "
+                                 "give the literal a name")
+        used = {s for refs in funcrefs.values() for s, _ in refs if s} | \
+               {s for o in pl.values() if o for _, s, _ in o["refs"]}
+        for o in objects:
+            if RE_LITERAL.match(o["name"]):
+                if o["name"] in lit:
+                    o["addr"] = lit[o["name"]]
+                    pl[o["name"]] = o
+                elif o["name"] in used:
+                    sys.exit(f"gen-link: {p.name}: string literal {o['name']} is used but its "
+                             "address cannot be measured; give it a name")
+                else:
+                    pl[o["name"]] = None
+        # 4. sections
+        place[p] = {}
+        for name, o in pl.items():
+            if o is None:
+                place[p][name] = None
+                continue
+            a, kind = o["addr"], o["kind"]
+            nobits = kind in ("bss", "sbss") and a >= IMAGE_END
+            # the assembler, not cc1, decides $gp: in a unit it runs with -G8, a small
+            # extern was reached through $gp, so its definition must stay small data
+            if kind == "bss" and small_ok and o["size"] <= 8:
+                kind = "sbss"
+            if kind in ("data", "rodata") and small_ok and o["size"] <= 8 and not RE_LITERAL.match(name):
+                kind = "sdata"
+            if kind in ("bss", "sbss") and not nobits:
+                kind = "sdata" if kind == "sbss" else "data"   # zeros inside the file
+            tag = f"L{a:08X}" if RE_LITERAL.match(name) else name
+            sec = f".{kind}.{tag}"
+            flags = '"a"' if kind == "rodata" else ('"aw", @nobits' if nobits else '"aw"')
+            place[p][name] = (sec, flags)
+            items.append((a, a + o["size"], base, sec, nobits))
+    return place, items
+
+
+def split_c_unit(path, out_path, jtbl_size=None, place=None):
     """Rewrite C-compiler asm so each function lives in .text.<name>.
 
     A switch also emits a jump table, and cc1 (both camps) writes it as
@@ -1369,24 +1690,73 @@ def split_c_unit(path, out_path, jtbl_size=None):
     object, so nothing here has to fix up their values. .align is dropped for
     the same reason chunks drop it -- the section is placed at an explicit
     address, so alignment can only pad it past its own end.
+
+    Data defined OUTSIDE the functions (scan_c_unit's objects: globals,
+    string literals, .comm/.lcomm) goes object by object into the section
+    `place` names for it ({name: (section, flags)}; None drops the object --
+    a later part's copy of a file-scope definition, or a literal nothing
+    kept refers to). Every object must be in `place`.
     """
     lines = path.read_text().splitlines()
     ent_names = set(re.findall(r"^\s*\.ent\s+(\S+)", path.read_text(), re.M))
-    forbidden = re.compile(r"^\s*\.(data|sdata|sbss|comm|lcomm)\b")
+    place = place or {}
     out = []
     sectioned = set()
     cur_fn = None          # function whose body we are inside
+    in_func = False        # between .ent and .end
+    data_sect = None       # outside functions: the data section cc1 is in
+    skipping = False       # inside a dropped data object
     in_rodata = False
     rodata_seen = {}       # function -> how many .rdata blocks it has opened
     rodata_body = False
     rodata_bytes = {}      # function -> bytes of table words emitted so far
+
+    def unplaced(name):
+        sys.exit(f"gen-link: {path.name} defines {name}, which gen-link did not place")
+
     for line in lines:
-        if forbidden.match(line):
-            sys.exit(
-                f"gen-link: {path.name} emits data ({line.strip()}). Functions that "
-                "produce writable data (e.g. string literals) are not supported by "
-                "the link generator yet; read-only switch tables are."
-            )
+        if not in_func and not in_rodata:
+            m = RE_COMM.match(line)
+            if m:
+                name = m.group(2)
+                if name not in place:
+                    unplaced(name)
+                if place[name] is not None:
+                    sec, flags = place[name]
+                    out.append(f"\t.section {sec}, {flags}")
+                    if m.group(1) == "comm":
+                        out.append(f"\t.globl {name}")
+                    out += [f"{name}:", f"\t.space {m.group(3)}"]
+                    out.append("\t.text")
+                continue
+            m = RE_DATA_SECTION.match(line)
+            if m:
+                data_sect, skipping = DATA_SECTIONS[m.group(1) or m.group(2)], True
+                continue
+            if data_sect is not None:
+                if RE_TEXT_SECTION.match(line):
+                    data_sect, skipping = None, False
+                    out.append(line)
+                    continue
+                if RE_ALIGN.match(line):
+                    skipping = True       # objects are placed by address
+                    continue
+                m = RE_DATA_LABEL.match(line)
+                if m:
+                    name = m.group(1)
+                    if name not in place:
+                        unplaced(name)
+                    skipping = place[name] is None
+                    if not skipping:
+                        sec, flags = place[name]
+                        out += [f"\t.section {sec}, {flags}", line]
+                    continue
+                if RE_GLOBL.match(line) or not skipping:
+                    out.append(line)
+                continue
+        m = re.match(r"^\s*\.end\s+(\S+)", line)
+        if m:
+            in_func = False
         # maspsx rewrites cc1's `.rdata` as `.section .rodata` (its first
         # switch landed 2026-09-23, mini3 801015A4); both open the table
         if re.match(r"^\s*(\.rdata\b|\.section\s+\.rodata\s*$)", line):
@@ -1422,7 +1792,7 @@ def split_c_unit(path, out_path, jtbl_size=None):
         # section switch must go directly before .ent (nothing follows it but code)
         m = re.match(r"^\s*\.ent\s+(\S+)", line)
         if m:
-            cur_fn = m.group(1)
+            cur_fn, in_func = m.group(1), True
             if cur_fn not in sectioned:
                 out.append(f'\t.section .text.{cur_fn}, "ax"')
                 sectioned.add(cur_fn)
@@ -2128,6 +2498,25 @@ def cmd_gen_link(args):
         psyq_cuts = sorted(psyq_cuts + [(s, e) for s, e, _ in jtbl_ranges])
         cut_starts = [s for s, _ in psyq_cuts]
 
+    # ---- data the C units define (place_unit_data): each object's bytes
+    # come out of the dump by address, like a switch table's
+    func_lines = {}
+    for owner, group in span_group.items():
+        f = funcs[owner]
+        for j, n in enumerate(group):
+            lo = addr_of(n)
+            hi = addr_of(group[j + 1]) if j + 1 < len(group) else vram_of(f["end_off"])
+            func_lines[n] = [lines[k] for k in range(f["start_line"], f["end_line"] + 1)
+                             if lo <= line_vram[k] < hi and line_size(lines[k])]
+    data_place, data_items = place_unit_data(units, func_lines)
+    for s, e, *_ in data_items:
+        if s < VRAM_BASE or (e > vram_of(FILE_BASE + total) and s < vram_of(FILE_BASE + total)):
+            sys.exit(f"gen-link: C data at 0x{s:08X}-0x{e:08X} straddles the image's bounds")
+    if data_items:
+        psyq_cuts = sorted(psyq_cuts + [(s, e) for s, e, _b, _s, nobits in data_items
+                                        if not nobits])
+        cut_starts = [s for s, _ in psyq_cuts]
+
     def psyq_dropped(i):
         laddr = label_addr(lines[i])
         if laddr is not None:
@@ -2144,6 +2533,14 @@ def cmd_gen_link(args):
         if line_size(lines[i]) > 0:
             return in_psyq(line_vram[i])
         return False                 # blanks / directives: kept, harmless
+
+    def chunk_end(addr):
+        """Where the asm chunk opened at `addr` stops: the next cut, or the image end."""
+        k = bisect.bisect_right(cut_starts, addr)
+        nxt = [s for s in cut_starts[k:k + 1]] + [s for s, _e in
+                                                  [(vram_of(funcs[n]["start_off"]), 0) for n in span_group]
+                                                  if s > addr]
+        return min(nxt + [vram_of(FILE_BASE + total)])
 
     drop_by_start = {funcs[n]["start_line"]:
                      (funcs[n]["end_line"], vram_of(funcs[n]["end_off"]))
@@ -2167,6 +2564,29 @@ def cmd_gen_link(args):
             pending_section = restart
             i = end_line + 1
             continue
+        n_bytes = line_size(lines[i])
+        if n_bytes > 1 and lines[i].lstrip().startswith("/*"):
+            a0 = line_vram[i]
+            k = bisect.bisect_right(cut_starts, a0 + n_bytes - 1) - 1
+            partial = [(s, e) for s, e in psyq_cuts[max(k - 3, 0):k + 1]
+                       if s < a0 + n_bytes and e > a0 and not (s <= a0 and e >= a0 + n_bytes)]
+            if partial:
+                # a cut that ends or starts inside one line of the dump (a C
+                # object 2-aligned inside a .word): keep its other bytes as
+                # .byte, read from the original image
+                raw = _orig_reader()(a0, n_bytes)
+                for b in range(n_bytes):
+                    if in_psyq(a0 + b):
+                        pending_section = a0 + b + 1
+                        continue
+                    if pending_section is not None:
+                        out.append(f'.section .text.chunk_{a0 + b:08X}, "ax"')
+                        if (a0 + b) % 4 or chunk_end(a0 + b) % 4:
+                            out.append("    .align 0")
+                        pending_section = None
+                    out.append(f"    .byte 0x{raw[b]:02X}")
+                i += 1
+                continue
         if psyq_dropped(i):                          # Psy-Q: drop by address
             if line_size(lines[i]) > 0:
                 pending_section = line_vram[i]        # bytes removed → reopen
@@ -2189,6 +2609,11 @@ def cmd_gen_link(args):
             la = label_addr(line)
             addr = la if la is not None else line_vram[i]
             out.append(f'.section .text.chunk_{addr:08X}, "ax"')
+            if addr % 4 or chunk_end(addr) % 4:
+                # a chunk that starts or ends off a word boundary: no auto-
+                # alignment of its .word/.short past their address, and no
+                # padding of the section's size up to a word
+                out.append("    .align 0")
             pending_section = None
             out.append(wordize_mips3(line))
         else:
@@ -2200,7 +2625,7 @@ def cmd_gen_link(args):
     # ---- write per-unit split asm ----
     for p in units:
         split_c_unit(p, gen_dir / (p.name.replace(".mas.s", "") + "_split.s"),
-                     {fn: e - st for st, e, fn in jtbl_ranges})
+                     {fn: e - st for st, e, fn in jtbl_ranges}, data_place.get(p))
 
     # ---- write psyq_split.s: relinked SDK module words + labels ----
     if psyq_items:
@@ -2234,6 +2659,9 @@ def cmd_gen_link(args):
         carve.append((start, end, "psyq", key))
     for start, end, fn in jtbl_ranges:
         carve.append((start, end, "rodata", fn))
+    for start, end, base, sec, nobits in data_items:
+        if not nobits:
+            carve.append((start, end, "cdata", (base, sec)))
     carve.sort()
     items = []
     pos = VRAM_BASE
@@ -2248,14 +2676,21 @@ def cmd_gen_link(args):
                 s = addr_of(n)
                 e = addr_of(group[j + 1]) if j + 1 < len(group) else end
                 items.append(("cfunc", s, e, n))
-        elif kind == "rodata":
-            items.append(("rodata", start, end, payload))
+        elif kind in ("rodata", "cdata"):
+            items.append((kind, start, end, payload))
         else:
             items.append(("psyq", start, end, payload))
         pos = end
     end_vram = vram_of(FILE_BASE + total)
     if pos < end_vram:
         items.append(("chunk", pos, end_vram, None))
+    # uninitialised data past the end of the file: RAM the image's .bss
+    # covers, placed NOLOAD so no byte of it reaches the file
+    bss_items = sorted(("bss", s, e, (b, sec)) for s, e, b, sec, nobits in data_items if nobits)
+    for (_k, s, _e, (_b, sec)), (_k2, s2, _e2, (_b2, sec2)) in zip(bss_items, bss_items[1:]):
+        if s2 < _e:
+            sys.exit(f"gen-link: C data {sec} and {sec2} overlap")
+    items += bss_items
 
     # ---- multi-function units: what cc1 wrote must be what the file defines,
     # and the definitions must tile one stretch of the image in source order.
@@ -2332,10 +2767,16 @@ def cmd_gen_link(args):
             # same table, so it must never be relaxed to make a switch link
             sec, src = f".rodata.{name}", f"{BUILD_REL}/obj/{matched[name]}.o"
             label = f"jtbl of {name}"
+        elif kind in ("cdata", "bss"):
+            # a data object a C unit defines, at the address its name carries
+            # (or, for a string literal, the address the original uses)
+            sec, src = name[1], f"{BUILD_REL}/obj/{name[0]}.o"
+            label = f"{sec} of {name[0]}"
         else:
             sec, src = f".text.{name}", f"{BUILD_REL}/obj/{matched[name]}.o"
             label = name
-        ld.append(f"    .t_{start:08X} 0x{start:08X} : {{ {src}({sec}) }}")
+        noload = " (NOLOAD)" if kind == "bss" else ""
+        ld.append(f"    .t_{start:08X} 0x{start:08X}{noload} : {{ {src}({sec}) }}")
         ld.append(f'    ASSERT(. == 0x{end:08X}, "SIZE MISMATCH in {label}: expected end 0x{end:08X}")')
     ld += [
         "    /DISCARD/ : { *(.text) *(.data) *(.rodata) *(.bss) *(.sbss) *(.scommon)",
@@ -2354,6 +2795,8 @@ def cmd_gen_link(args):
         # a switch table shares its function's name, so key it by address or it
         # would overwrite the function's own map entry
         key = (f"jtbl_{start:08X}" if kind == "rodata"
+               else f"data_{start:08X}" if kind == "cdata"
+               else f"bss_{start:08X}" if kind == "bss"
                else name if name else f"chunk_{start:08X}")
         if kind == "psyq":
             m = psyq_meta.get(name, {})
@@ -2364,6 +2807,9 @@ def cmd_gen_link(args):
             source = f"src ({matched[name]}.c)"
         elif kind == "rodata":
             source = f"src ({matched[name]}.c switch table)"
+        elif kind in ("cdata", "bss"):
+            # a .bss object has an address but no bytes in the file
+            source = f"src ({name[0]}.c data {name[1]})"
         else:
             source = str(ASM_DUMP.relative_to(ROOT))
         mapping[key] = {
@@ -2374,9 +2820,14 @@ def cmd_gen_link(args):
         }
     (gen_dir / "map.json").write_text(json.dumps(mapping, indent=1))
 
+    cdata = [i for i in items if i[0] in ("cdata", "bss")]
     print(f"gen-link: {len(matched)} C functions, {len(psyq_items)} Psy-Q SDK modules, "
           f"{sum(1 for i in items if i[0] == 'chunk')} asm chunks, "
           f"image 0x{total:X} bytes")
+    print(f"gen-link: C data: {sum(1 for i in cdata if i[0] == 'cdata')} objects "
+          f"({sum(e - s for k, s, e, _ in cdata if k == 'cdata')} bytes) in the file, "
+          f"{sum(1 for i in cdata if i[0] == 'bss')} uninitialised "
+          f"({sum(e - s for k, s, e, _ in cdata if k == 'bss')} bytes) past its end")
 
 
 # ==============================================================================
@@ -6295,6 +6746,669 @@ def _rebuild_sector(sector, data2048):
     return bytes(s)
 
 
+# ==============================================================================
+# data-init: C definitions for the image's data, rendered from the original bytes
+# ==============================================================================
+# A global the C declares `extern` (D_800A6B90_cardIconClut) still has its bytes
+# in the asm dump. data-init turns the declaration into a definition in the file
+# that owns it, with an initialiser read from the original image and shaped by the
+# declared type (clang's view of the file: field offsets, element types), so the
+# build places the object at its address (place_unit_data) and the dump stops
+# emitting it. It writes only what it can type honestly: a struct with non-zero
+# padding, a bitfield, a union whose first member does not cover it, a float, or a
+# pointer to something the file has no name for is reported and left extern.
+
+RE_EXTERN_LINE = re.compile(r"^extern\s+(?P<decl>[^;()=]*?)\s*;[ \t]*(?P<cmt>//[^\n]*)?$", re.M)
+RE_DECLARATOR = re.compile(r"^(?P<type>.*?)\b(?P<name>D_(?P<addr>[0-9A-F]{8})(?:_\w+)?)\s*(?P<arr>(?:\[[^\]]*\])*)$")
+DATA_BLOCK_OLD = ("// Data only this file uses. It lives in the image's disassembly: the game's data is "
+                  "not decompiled yet.")
+DATA_BLOCK_NEW = ("// Data only this file uses. A definition here is placed at its original address; "
+                  "what is still extern\n// lives in the image's disassembly.")
+
+
+class DataInitSkip(Exception):
+    pass
+
+
+class _CTypes:
+    """The types of one translation unit, from clang's JSON AST."""
+    INTS = {"char": (1, True), "signed char": (1, True), "unsigned char": (1, False),
+            "short": (2, True), "unsigned short": (2, False), "int": (4, True),
+            "unsigned int": (4, False), "long": (4, True), "unsigned long": (4, False),
+            "short int": (2, True), "short unsigned int": (2, False), "long int": (4, True),
+            "long unsigned int": (4, False), "unsigned": (4, False), "signed": (4, True),
+            "long long": (8, True), "unsigned long long": (8, False)}
+
+    def __init__(self, ast):
+        self.records, self.by_tag, self.typedefs, self.vars, self.funcs = {}, {}, {}, {}, {}
+
+        def walk(n, parent=None):
+            k = n.get("kind")
+            if k == "RecordDecl" and n.get("completeDefinition"):
+                self.records[n["id"]] = n
+                if n.get("name"):
+                    self.by_tag[f"{n.get('tagUsed', 'struct')} {n['name']}"] = n
+            elif k == "TypedefDecl":
+                self.typedefs[n["name"]] = n
+            elif k == "VarDecl" and parent == "top":
+                self.vars[n["name"]] = n
+            elif k == "FunctionDecl" and parent == "top":
+                self.funcs.setdefault(n["name"], []).append(n)
+            for c in n.get("inner", ()):
+                walk(c, "top" if k == "TranslationUnitDecl" else k)
+        walk(ast)
+
+    @staticmethod
+    def _decl_id(tree):
+        """The RecordDecl id a type tree (a TypedefDecl's inner) names, if any."""
+        for n in tree:
+            if n.get("kind") == "RecordType":
+                return n.get("decl", {}).get("id")
+            r = _CTypes._decl_id(n.get("inner", ()))
+            if r:
+                return r
+        return None
+
+    def resolve(self, t, anon=None):
+        """A type string -> ('int', size, signed) | ('char',) | ('ptr', pointee)
+        | ('array', elem, count|None) | ('record', node) | ('float', size)."""
+        t = re.sub(r"\b(const|volatile)\b", "", t).strip()
+        t = re.sub(r"\s+", " ", t)
+        m = re.match(r"^([^\[]*?)\s*\[(\d*)\](.*)$", t)
+        if m and "(" not in m.group(1):
+            return ("array", self.resolve(m.group(1) + m.group(3), anon),
+                    int(m.group(2)) if m.group(2) else None)
+        if t.endswith("*") or "(*" in t:
+            return ("ptr", t[:-1].strip() if t.endswith("*") else t)
+        if t.startswith(("struct ", "union ")):
+            if "(unnamed" in t or "(anonymous" in t:
+                if anon is None:
+                    raise DataInitSkip(f"anonymous record {t}")
+                return ("record", anon)
+            if t not in self.by_tag:
+                raise DataInitSkip(f"incomplete type {t}")
+            return ("record", self.by_tag[t])
+        if t.startswith("enum "):
+            return ("int", 4, True)
+        if t == "char":
+            return ("char",)
+        if t in self.INTS:
+            return ("int",) + self.INTS[t]
+        if t in ("float", "double", "long double"):
+            return ("float", 8 if t != "float" else 4)
+        if t == "void":
+            return ("void",)
+        if t in self.typedefs:
+            td = self.typedefs[t]
+            rid = self._decl_id(td.get("inner", ()))
+            ty = td.get("type", {})
+            under = ty.get("desugaredQualType") or ty.get("qualType")
+            if rid and rid in self.records and (under == t or "(unnamed" in under
+                                                or under.startswith(("struct", "union"))):
+                return ("record", self.records[rid])
+            if under and under != t:
+                return self.resolve(under, anon)
+        raise DataInitSkip(f"unknown type {t}")
+
+    def canon(self, t):
+        """A type string with every typedef spelled out, for comparing two types."""
+        for _ in range(8):
+            def sub(m):
+                td = self.typedefs.get(m.group(0))
+                if td is None:
+                    return m.group(0)
+                u = td.get("type", {}).get("qualType", m.group(0))
+                return u if u != m.group(0) else m.group(0)
+            new = re.sub(r"(?<!struct )(?<!union )(?<!enum )\b[A-Za-z_]\w*\b", sub, t)
+            if new == t:
+                break
+            t = new
+        t = re.sub(r"\b(const|volatile)\b", "", t)
+        return re.sub(r"\s+", " ", re.sub(r"\s*([(),*\[\]])\s*", r"\1", t)).strip()
+
+    def fields(self, rec):
+        """[(name, type)] of a record, anonymous member records resolved."""
+        out, last = [], None
+        for c in rec.get("inner", ()):
+            if c.get("kind") == "RecordDecl":
+                last = c if c.get("completeDefinition") else last
+            elif c.get("kind") == "FieldDecl":
+                if c.get("isBitfield"):
+                    raise DataInitSkip("bitfield")
+                ty = c.get("type", {})
+                t = ty.get("desugaredQualType") or ty.get("qualType")
+                out.append((c.get("name", ""), self.resolve(t, last)))
+            elif "Attr" in c.get("kind", "") and c.get("kind") != "MaxFieldAlignmentAttr":
+                raise DataInitSkip(f"record attribute {c['kind']}")
+        return out
+
+    def layout(self, ty):
+        """(size, align) of a resolved type; arrays of unknown length size 0."""
+        k = ty[0]
+        if k == "int":
+            return ty[1], ty[1]
+        if k == "char":
+            return 1, 1
+        if k == "ptr":
+            return 4, 4
+        if k == "float":
+            return ty[1], ty[1]
+        if k == "array":
+            es, ea = self.layout(ty[1])
+            return es * (ty[2] or 0), ea
+        if k == "record":
+            fs, off, al = self.fields(ty[1]), 0, 1
+            union = ty[1].get("tagUsed") == "union"
+            size = 0
+            for _n, f in fs:
+                fsz, fal = self.layout(f)
+                al = max(al, fal)
+                if union:
+                    size = max(size, fsz)
+                else:
+                    off = (off + fal - 1) // fal * fal + fsz
+            size = size if union else off
+            return (size + al - 1) // al * al, al
+        raise DataInitSkip(f"no layout for {ty[0]}")
+
+
+def _reads_as_text(text):
+    """A byte table (not declared char, not named _str) that is really ASCII text: printable,
+    with words in it (a space, a dot, a backslash, a printf conversion, or a lowercase word),
+    never the game font's codes, which also land in the printable range ("!4CDA=", "jklmnoz{|}")."""
+    if len(text) < 4 or not all(0x20 <= b < 0x7F or b in (9, 10) for b in text):
+        return False
+    t = text.decode("ascii")
+    if sum(c.isalpha() for c in t) < 2 or any(c in "{|}" for c in t):
+        return False
+    if "%" in t and not re.search(r"%[-+ #0-9.]*l?[dsxXcuip]", t):
+        return False
+    return bool(re.search(r"[ .\\]|%[-+ #0-9.]*l?[dsxXcuip]|[a-z]{4}", t))
+
+
+def _c_string(raw, force=False):
+    """A C string literal for raw bytes (no NUL), or None if they do not read as text
+    (`force`: the name says it is a string, in the game font's own codes). Bytes outside
+    printable ASCII become 3-digit octal escapes (Shift-JIS stays exact)."""
+    if not raw:
+        return '""'
+    text = sum(1 for b in raw if 0x20 <= b < 0x7F or b in (9, 10))
+    sjis = sum(1 for b in raw if b >= 0x80)
+    if not force and (text + sjis != len(raw) or text == 0 and sjis < 2):
+        return None
+    out = []
+    for b in raw:
+        c = chr(b)
+        if c == '"' or c == "\\":
+            out.append("\\" + c)
+        elif c == "\n":
+            out.append("\\n")
+        elif c == "\t":
+            out.append("\\t")
+        elif 0x20 <= b < 0x7F:
+            out.append(c)
+        else:
+            out.append(f"\\{b:03o}")
+    return '"' + "".join(out) + '"'
+
+
+def _wrap_list(items, indent, width=116, lead=0):
+    """`{ a, b, ... }` broken over lines at `width`; `lead` is what precedes it on its first line."""
+    one = "{ " + ", ".join(items) + " }"
+    if len(one) + max(indent, lead) <= width and "\n" not in one:
+        return one
+    pad = " " * (indent + 4)
+    rows, cur = [], ""
+    for it in items:
+        if "\n" in it:
+            if cur:
+                rows.append(cur.rstrip())
+                cur = ""
+            rows.append(it + ",")             # its own lines carry their indent
+            continue
+        piece = it + ", "
+        if cur and len(pad) + len(cur) + len(piece) > width:
+            rows.append(cur.rstrip())
+            cur = ""
+        cur += piece
+    if cur:
+        rows.append(cur.rstrip())
+    return "{\n" + "\n".join(pad + r for r in rows) + "\n" + " " * indent + "}"
+
+
+class _DataRenderer:
+    def __init__(self, types, read, symbols, literal_ok, sugar=None):
+        self.t, self.read, self.symbols, self.literal_ok = types, read, symbols, literal_ok
+        self.sugar = sugar or {}          # desugared pointer type -> the name the file uses
+        self.raw_high = IMAGE_KEY == "main"
+        self.textual = False              # the object's name says it is a string (D_..._str...)
+        self.literals = []
+
+    def num(self, v, size, signed):
+        if signed and v >= 1 << (8 * size - 1):
+            v -= 1 << (8 * size)
+        if signed or 0 <= v < 0x100:
+            return str(v)
+        return f"0x{v:X}"
+
+    def ptr(self, pointee, v):
+        if v == 0:
+            return "0"
+        hits = self.symbols.get(v)
+        if hits:
+            name, kind, is_array, tstr = hits[0][:4]
+            if kind == "func":
+                # a table whose functions do not all have the element's exact
+                # type: the original needed the same cast to compile cleanly
+                want = self.t.canon(pointee.replace("(*)", ""))
+                same = all(self.t.canon(ft) == want for ft in tstr)
+                return name if same or pointee == "void" else f"({self.sugar.get(pointee, pointee)}){name}"
+            ref = name if is_array else f"&{name}"
+            pt = re.sub(r"\b(const|volatile)\b", "", pointee).strip()
+            return ref if pt in ("void", tstr) else f"({pointee} *){ref}"
+        pt = re.sub(r"\b(const|volatile)\b", "", pointee).strip()
+        cast = f"({self.sugar.get(pointee, pointee)})" if "(*" in pointee else f"({pointee} *)"
+        # inside an array the file declares, on an element boundary: &name[k]
+        below = [(a2, h) for a2, hs in self.symbols.items() for h in hs
+                 if h[1] == "data" and h[2] and a2 < v and h[4]]
+        if below:
+            a2, (name, _k, _arr, tstr, es, count) = max(below, key=lambda x: x[0])
+            if (v - a2) % es == 0 and (count is None or (v - a2) // es < count) \
+                    and not any(a2 < a3 <= v for a3 in self.symbols):
+                ref = f"&{name}[{(v - a2) // es}]"
+                return ref if pt in ("void", tstr) else f"{cast}{ref}"
+        # the scratchpad, and (from the main EXE) the overlay area: RAM no image
+        # here names, reached by its address as the game's own code does
+        if 0x1F800000 <= v < 0x1F800400 or (self.raw_high and v >= 0x80100000):
+            return f"{cast}0x{v:08X}"
+        if pt in ("char", "unsigned char", "signed char") and self.literal_ok(v):
+            raw = self.read(v, 256)
+            end = raw.find(b"\0")
+            lit = _c_string(raw[:end]) if end >= 0 else None
+            if lit is not None:
+                self.literals.append((v, end + 1))
+                return lit if pt == "char" else f"({pointee} *){lit}"
+        raise DataInitSkip(f"pointer 0x{v:08X} names nothing this file declares")
+
+    def render(self, ty, addr, size, indent=0, lead=0):
+        k = ty[0]
+        raw = self.read(addr, size)
+        if k in ("int", "char"):
+            n, signed = (1, True) if k == "char" else (ty[1], ty[2])
+            v = int.from_bytes(raw[:n], "little")
+            if n == 4 and 0x80010000 <= v < 0x80200000:
+                raise DataInitSkip(f"an integer holds 0x{v:08X}, an address: type it as a pointer first")
+            return self.num(v, n, signed)
+        if k == "float":
+            raise DataInitSkip("float")
+        if k == "ptr":
+            return self.ptr(ty[1], int.from_bytes(raw[:4], "little"))
+        if k == "array":
+            elem = ty[1]
+            es, _ = self.t.layout(elem)
+            count = size // es
+            if elem[0] == "char" or (elem[0] == "int" and elem[1] == 1):
+                body = raw[:count]
+                nul = body.find(b"\0")
+                text = body[:nul] if nul >= 0 else b""
+                # a byte array that holds text: printable ASCII with letters in it
+                # (a u8 table of small numbers never reads as a word)
+                reads = elem[0] == "char" or self.textual or _reads_as_text(text)
+                if nul >= 0 and not any(body[nul:]) and reads:
+                    lit = _c_string(text, force=self.textual)
+                    if lit is not None:
+                        return lit
+            if not any(raw):
+                return "{ 0 }"
+            if elem[0] in ("int", "char") and es < 4 and addr % 4 == 0:
+                # words of small integers that read as addresses: a struct with
+                # pointers in it, typed as a byte or halfword table
+                for i in range(0, len(raw) - 3, 4):
+                    w = int.from_bytes(raw[i:i + 4], "little")
+                    if 0x80010000 <= w < 0x80200000 and w & 3 == 0:
+                        raise DataInitSkip(f"a {es}-byte table holds 0x{w:08X}, an address: give it its struct type first")
+            items = [self.render(elem, addr + i * es, es, indent + 4) for i in range(count)]
+            return _wrap_list(items, indent, lead=lead)
+        if k == "record":
+            fs = self.t.fields(ty[1])
+            if ty[1].get("tagUsed") == "union":
+                fsz, _ = self.t.layout(fs[0][1])
+                if fsz != size and any(raw[fsz:]):
+                    raise DataInitSkip("union whose first member does not cover its bytes")
+                fs = fs[:1]
+            if not any(raw):
+                return "{ 0 }"
+            items, off = [], 0
+            for _n, f in fs:
+                fsz, fal = self.t.layout(f)
+                start = (off + fal - 1) // fal * fal
+                if any(raw[off:start]):
+                    raise DataInitSkip("non-zero padding between fields")
+                if fsz == 0:
+                    raise DataInitSkip("flexible array member")
+                items.append(self.render(f, addr + start, fsz, indent + 4))
+                off = start + fsz
+            if any(raw[off:]):
+                raise DataInitSkip("non-zero padding after the last field")
+            return _wrap_list(items, indent, lead=lead)
+        raise DataInitSkip(f"cannot render {k}")
+
+
+def _data_decls(files):
+    """{name: [(path, decl-type text, array suffix, line text)]} for the `extern` declarations of D_ names."""
+    out = {}
+    for p in files:
+        text = p.read_text(errors="replace")
+        for m in RE_EXTERN_LINE.finditer(text):
+            d = RE_DECLARATOR.match(m.group("decl").strip())
+            if not d or "," in m.group("decl"):
+                continue
+            out.setdefault(d.group("name"), []).append(
+                (p, d.group("type").strip(), d.group("arr"), m.group(0)))
+    return out
+
+
+def _dump_labels():
+    """Every label address in the selected image's dump (functions, data, tables)."""
+    out = set()
+    for line in ASM_DUMP.read_text().splitlines():
+        m = re.match(r"^(?:glabel|dlabel|jlabel|alabel)\s+\S*?_([0-9A-Fa-f]{8})\b", line)
+        if m:
+            out.add(int(m.group(1), 16))
+    return out
+
+
+def cmd_data_init(args):
+    lines, funcs, total = parse_800()
+    img_end = vram_of(FILE_BASE + total)
+    bss_end = int(args.bss_end, 16) if args.bss_end else None
+    code_spans = sorted((vram_of(f["start_off"]), vram_of(f["end_off"]), n) for n, f in funcs.items())
+    code_starts = [c[0] for c in code_spans]
+    read = _orig_reader()
+    srcs = src_files()
+    headers = sorted((ROOT / "include").glob("*.h"))
+    decls = _data_decls(srcs + headers)
+    # a header can declare another image's globals (the overlays share addresses):
+    # only names this image's own files use
+    mentioned = set()
+    for p in srcs:
+        mentioned |= set(re.findall(r"\bD_[0-9A-F]{8}\w*", p.read_text(errors="replace")))
+    decls = {n: d for n, d in decls.items() if n in mentioned}
+    defined = set()
+    for p in srcs:
+        for o in re.findall(r"^(?!extern)[A-Za-z_][^;(){}=]*\b(D_[0-9A-F]{8}\w*)\s*(?:\[[^\]]*\])*\s*[=;]",
+                            p.read_text(errors="replace"), re.M):
+            defined.add(o)
+    # what C already defines (the last build's map), so an alias of it is left alone
+    have = []
+    # build.sh builds an image other than main into build/<key> unless $APE_BUILD says otherwise
+    mp = (BUILD if IMAGE_KEY == "main" or "APE_BUILD" in os.environ else ROOT / "build" / IMAGE_KEY) \
+        / "gen" / "map.json"
+    if mp.exists():
+        # only objects the source still defines (the map may be older than the source)
+        for k, v in json.loads(mp.read_text()).items():
+            sec = re.search(r" data \.\w+\.(\S+)\)$", v["source"]) if k.startswith(("data_", "bss_")) else None
+            if sec and (sec.group(1) in defined or re.match(r"L[0-9A-F]{8}$", sec.group(1))):
+                have.append((v["vram"], v["vram"] + v["size"]))
+    frozen = {ROOT / f for f in json.loads((ROOT / "tools" / "legacy_asm.json").read_text())}
+    # where an array declared [] ends: the next label of the dump, or the next
+    # name the image's sources use (declared or already defined)
+    labels = sorted(_dump_labels() | {data_name_addr(n) for n in mentioned})
+    jtbls = {int(a, 16) for a in re.findall(r"^dlabel jtbl_([0-9A-F]{8})", ASM_DUMP.read_text(), re.M)}
+    want = set(args.names or ())
+    owners = dict(o.split("=", 1) for o in (args.owner or ()))
+    cands = []
+    for name, ds in sorted(decls.items(), key=lambda kv: data_name_addr(kv[0]) or 0):
+        a = data_name_addr(name)
+        if want and name not in want or name in defined:
+            continue
+        in_file = VRAM_BASE <= a < img_end
+        in_bss = bss_end is not None and img_end <= a < bss_end
+        k = bisect.bisect_right(code_starts, a) - 1
+        if in_file and k >= 0 and a < code_spans[k][1]:
+            print(f"skip  {name}: is code (inside {code_spans[k][2]})")
+            continue
+        if not (in_file or in_bss):
+            continue
+        if any(s0 <= a < e0 for s0, e0 in have) or any(data_name_addr(n) == a for n in defined):
+            continue                     # an alias of something C already defines
+        reason = None
+        if in_bss:
+            # .bss has no dump labels to end an array declared [] -- a name above
+            # one may be an element of it, so it is not given an object of its own
+            below = max((data_name_addr(n) for n in decls if data_name_addr(n) < a), default=None)
+            if below is not None and any(d[2].startswith("[]") for n2, d2 in decls.items()
+                                         if data_name_addr(n2) == below for d in d2):
+                reason = f"may lie inside the array declared [] at 0x{below:08X}"
+        local = [d for d in ds if d[0].suffix == ".c" and d[0] not in frozen]
+        in_header = any(d[0].suffix == ".h" for d in ds)
+        users = [p for p in srcs if p not in frozen
+                 and re.search(r"\b" + re.escape(name) + r"\b", p.read_text(errors="replace"))]
+        if name in owners:
+            owner = ROOT / owners[name]
+        elif not in_header and len({d[0] for d in local}) == 1:
+            # a header-declared global's local `// Declared as` copy is one file's
+            # view of it, not its owner: those are decided like any shared global
+            owner = local[0][0]
+        elif len(users) == 1:
+            owner = users[0]
+        else:
+            # still sized (from a file that uses it), so what lies inside it stays alone
+            owner = users[0] if users else None
+            reason = reason or (f"declared in {', '.join(sorted({d[0].name for d in ds}))}, used by "
+                                f"{len(users)} files; pass --owner {name}=<file>")
+        if owner is None:
+            print(f"skip  {name}: {reason}")
+            continue
+        cands.append((a, name, owner, ds, in_file, reason))
+    asts = {}
+    done, edits = [], {}
+    taken = []                     # (start, end) of objects defined this run
+    blocked = []                   # (start, end) of objects left extern: their insides too
+    for a, name, owner, ds, in_file, reason in cands:
+        try:
+            if owner not in asts:
+                # the flags check-c parses every file with (some files do not
+                # compile cleanly under clang's stricter rules)
+                r = subprocess.run(["clang", "-target", "mipsel-unknown-none-elf", "-std=gnu89", "-fsyntax-only",
+                                    "-Wno-everything", "-ferror-limit=0", "-nostdinc",
+                                    "-I", str(ROOT / "include"), "-I", str(owner.parent),
+                                    "-Xclang", "-ast-dump=json", str(owner)], capture_output=True, text=True)
+                try:
+                    asts[owner] = _CTypes(json.loads(r.stdout))
+                except ValueError:
+                    raise DataInitSkip(f"clang cannot parse {owner.name}")
+            types = asts[owner]
+            if not any(d[0] == owner for d in ds) and re.search(
+                    r"^extern\b[^;]*\b" + re.escape(name) + r"\b", owner.read_text(), re.M):
+                raise DataInitSkip(f"{owner.name} declares it in a form data-init does not rewrite "
+                                   "(a function pointer); define it by hand")
+            v = types.vars.get(name)
+            if v is None:
+                raise DataInitSkip(f"{owner.name} does not see a declaration")
+            tstr = v["type"].get("desugaredQualType") or v["type"]["qualType"]
+            ty = types.resolve(tstr)
+            size, align = types.layout(ty)
+            if a % align:
+                raise DataInitSkip(f"address not {align}-aligned for its type")
+            nxt = next((x for x in labels if x > a), img_end)
+            if ty[0] == "array" and ty[2] is None:
+                if not in_file:
+                    raise DataInitSkip("array of unknown length in .bss")
+                es, _ = types.layout(ty[1])
+                raw = read(a, nxt - a)
+                nul = raw.find(b"\0")
+                text = raw[:nul] if nul >= 0 else b""
+                textual = re.search(r"_str[A-Z0-9]", name) is not None
+                if ty[1][0] == "char" or (ty[1][0] == "int" and ty[1][1] == 1 and (
+                        textual and nul >= 0 or _reads_as_text(text))):
+                    if nul < 0:
+                        raise DataInitSkip("char array without a NUL before the next label")
+                    size = nul + 1
+                else:
+                    size = (min(nxt, img_end) - a) // es * es
+                if size == 0:
+                    raise DataInitSkip("no bytes before the next label")
+            if size == 0:
+                raise DataInitSkip("zero-sized type")
+            inside = next(((s0, e0) for s0, e0 in taken + blocked if s0 < a < e0), None)
+            if inside:
+                raise DataInitSkip(f"lies inside the object at 0x{inside[0]:08X} (an alias of part of it)")
+            if reason:
+                blocked.append((a, a + size))
+                raise DataInitSkip(reason)
+            ofuncs = unit_functions(owner)
+            g8 = bool(ofuncs) and "-G8" in _cc_config_for(ofuncs[0], lines, funcs).split()
+            if size <= 8 and g8 and _as_flags_for(ofuncs[0], lines, funcs) == "-G0":
+                # cc1 -G8 puts a small definition in .sdata and the assembler then
+                # reaches it through $gp, where the extern was a lui/%lo pair
+                raise DataInitSkip("small data in a cc1 -G8 / assembler -G0 unit")
+            if g8 and size <= 8 and any(d[2].startswith("[]") for d in ds):
+                # small enough for .sdata, yet its users reach it through lui/%lo
+                # because they see it without a size: the original defined it in
+                # another file, and defining it in a user changes that user's code
+                raise DataInitSkip("small data the code reaches without $gp: its defining file is not a user")
+            end = a + size
+            if in_file and end > img_end:
+                raise DataInitSkip("runs past the end of the file")
+            if any(a <= j < end for j in jtbls):
+                raise DataInitSkip("covers a switch table")
+            if any(s < end and a < e for s, e in taken):
+                raise DataInitSkip("overlaps an object defined in this run (an alias inside it)")
+            sym = {}
+            for n2, v2 in types.vars.items():
+                a2 = data_name_addr(n2)
+                if a2 is not None:
+                    t2 = v2["type"].get("desugaredQualType") or v2["type"]["qualType"]
+                    t2 = re.sub(r"\b(const|volatile)\b", "", t2).strip()
+                    arr = re.match(r"^([^\[]*?)\s*\[", t2)
+                    es = count = None
+                    try:
+                        r2 = types.resolve(t2)
+                        if r2[0] == "array":
+                            es, count = types.layout(r2[1])[0], r2[2]
+                    except DataInitSkip:
+                        pass
+                    sym.setdefault(a2, []).append((n2, "data", bool(arr), arr.group(1) if arr else t2,
+                                                   es, count))
+            for n2, f2 in types.funcs.items():
+                a2 = addr_in_name(n2)
+                if a2 is not None:
+                    ft = [f["type"].get("desugaredQualType") or f["type"]["qualType"] for f in f2]
+                    sym.setdefault(a2, []).insert(0, (n2, "func", False, ft, None, None))
+            # a literal may go only where nothing else is: no name, no table, not this object
+            lit_ok = lambda va: (VRAM_BASE <= va < img_end and va not in sym and not (a <= va < end)
+                                 and not any(j == va for j in jtbls))
+            # an array of a typedef'd function pointer: casts are written with the typedef's name
+            sugared = re.sub(r"\b(const|volatile)\b", "", v["type"]["qualType"]).strip()
+            m = re.match(r"^([A-Za-z_]\w*)\s*\[", sugared)
+            sugar = {ty[1][1]: m.group(1)} if m and ty[0] == "array" and ty[1][0] == "ptr" else {}
+            dr = _DataRenderer(types, read, sym, lit_ok, sugar)
+            dr.textual = re.search(r"_str[A-Z0-9]", name) is not None
+            if in_file:
+                lead = len(re.sub(r"^extern\s+", "", ds[0][1])) + len(name) + 8
+                init = dr.render(ty, a, size, lead=lead)
+            else:
+                init = None
+            for la, ln in dr.literals:
+                if any(s < la + ln and la < e for s, e in taken):
+                    raise DataInitSkip("a string it points at overlaps another object")
+        except DataInitSkip as e:
+            print(f"skip  {name}: {e}")
+            continue
+        taken.append((a, end))
+        taken += [(la, la + ln) for la, ln in dr.literals]
+        done.append((name, owner, size, in_file))
+        local = [d for d in ds if d[0] == owner]
+        if local:
+            _p, ttext, arr, line = local[0]
+        else:
+            # the declaration the owner sees: its header's
+            d0 = next((d for d in ds if d[0].suffix == ".h"), ds[0])
+            ttext, arr, line = d0[1], d0[2], None
+        sep = "" if ttext.endswith("*") else " "
+        if init is None:
+            defn = f"{ttext}{sep}{name}{arr};"
+        else:
+            defn = f"{ttext}{sep}{name}{arr} = {init};"
+        edits.setdefault(owner, []).append((line, defn, name))
+        print(f"ok    {name} ({size} bytes) -> {owner.relative_to(ROOT)}")
+    print(f"data-init: {len(done)} definitions ({sum(s for _n, _o, s, f in done if f)} bytes initialised, "
+          f"{sum(s for _n, _o, s, f in done if not f)} bytes .bss) in {len(edits)} files")
+    if not args.write:
+        return
+    blank = lambda m: re.sub(r"[^\n]", " ", m.group(0))
+
+    def clang_errors(path):
+        r = subprocess.run(["clang", "-target", "mipsel-unknown-none-elf", "-std=gnu89", "-fsyntax-only",
+                            "-Wno-everything", "-ferror-limit=0", "-nostdinc", "-I", str(ROOT / "include"),
+                            "-I", str(path.parent), str(path)], capture_output=True, text=True)
+        return [ln for ln in r.stderr.splitlines() if ": error:" in ln]
+
+    for owner, es in edits.items():
+        before = len(clang_errors(owner))
+        text = owner.read_text()
+        new_defs, late = [], []
+        for line, defn, name in es:
+            # every name the initialiser uses must be declared above it: one
+            # declared further down the file keeps the extern where it is and
+            # puts the definition before the first function after that point
+            bare = _C_SKIP_RE.sub(blank, text)
+            at = text.find(line) if line is not None else -1
+            need = 0
+            for ident in set(re.findall(r"\b[A-Za-z_]\w*_[0-9A-F]{8}\w*\b", defn)) - {name}:
+                m = re.search(r"\b" + re.escape(ident) + r"\b", bare)
+                if m:
+                    need = max(need, m.end())
+            if line is not None and at >= 0 and need <= at:
+                m = RE_EXTERN_LINE.search(line)
+                cmt = m.group("cmt") if m else None
+                rep = (cmt + "\n" + defn) if cmt else defn
+                text = text.replace(line, rep, 1)
+            elif need:
+                late.append((need, defn))
+            else:
+                new_defs.append(defn)
+        for need, defn in sorted(late, reverse=True):
+            spans = [d for d in _c_function_spans(text) if d["start"] >= need]
+            at = spans[0]["start"] if spans else len(text)
+            while True:
+                prev = text.rfind("\n", 0, max(at - 1, 0))
+                if prev >= 0 and text[prev + 1:at].lstrip().startswith("//"):
+                    at = prev + 1
+                    continue
+                break
+            text = text[:at] + defn + "\n\n" + text[at:]
+        if new_defs:
+            shared = "// Data other files use too (declared in their headers), defined in the file that owns it.\n"
+            spans = _c_function_spans(text)
+            first = spans[0]["start"] if spans else len(text)
+            mark = next((m for m in (shared, DATA_BLOCK_OLD, DATA_BLOCK_NEW) if 0 <= text.find(m) < first), None)
+            if mark is not None:
+                # after the file's data block (or into the shared block a
+                # previous run started), which ends at its first blank line
+                end = text.find("\n\n", text.find(mark))
+                at = end + 1 if 0 <= end < first else first
+                block = ("" if mark == shared else "\n" + shared) + "\n".join(new_defs) + "\n"
+            else:
+                at = first
+                # back up over the comment lines that introduce the first function
+                while True:
+                    prev = text.rfind("\n", 0, max(at - 1, 0))
+                    if prev >= 0 and text[prev + 1:at].lstrip().startswith("//"):
+                        at = prev + 1
+                        continue
+                    break
+                block = shared + "\n".join(new_defs) + "\n\n"
+            text = text[:at] + block + text[at:]
+        text = text.replace(DATA_BLOCK_OLD, DATA_BLOCK_NEW)
+        owner.write_text(text)
+        after = clang_errors(owner)
+        if len(after) > before:
+            print(f"data-init: clang reports {len(after) - before} new error(s) in {owner.relative_to(ROOT)}:\n"
+                  + "\n".join(after[:10]))
+
+
 def cmd_build_disc(_args):
     exe = BUILT_EXE.read_bytes()
     disc = Disc(SRC_BIN)
@@ -6502,6 +7616,15 @@ def main():
 
     p = sub.add_parser("field-uses")
     p.set_defaults(fn=cmd_field_uses)
+
+    p = sub.add_parser("data-init")
+    p.add_argument("names", nargs="*", help="only these D_ globals (default: every extern one in the image)")
+    p.add_argument("--owner", action="append", metavar="NAME=FILE",
+                   help="the src/ file that defines a global several files use")
+    p.add_argument("--bss-end", metavar="ADDR",
+                   help="also define uninitialised globals from the end of the file up to ADDR (hex)")
+    p.add_argument("--write", action="store_true", help="edit the files (default: report only)")
+    p.set_defaults(fn=cmd_data_init)
 
     p = sub.add_parser("build-disc")
     p.set_defaults(fn=cmd_build_disc)

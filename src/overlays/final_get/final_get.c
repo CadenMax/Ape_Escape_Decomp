@@ -42,34 +42,74 @@ s16 Ground_GetHeight_80043420(s16 x, s16 y, s16 z);
 // void *): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern void *D_80142330_bossModels[];
-extern ZakoAnimBlock *D_80142334_bossAnims[];
-extern FinalGetChunk D_801423D8_chunks[];
-extern s32 D_80142798_loopSE;
-extern FinalGetBoss D_80142338_boss;
-extern SVECTOR D_80141CC0_teleportPoints[];
-extern FinalGetCtl D_80142320_bossCtl;
-extern s32 D_80141D00_glowPhase;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+void *D_80142330_bossModels[] = { 0 };
+ZakoAnimBlock *D_80142334_bossAnims[] = { 0 };
+FinalGetChunk D_801423D8_chunks[] = { 0 };
+s32 D_80142798_loopSE = 0;
+FinalGetBoss D_80142338_boss = { 0 };
+SVECTOR D_80141CC0_teleportPoints[] = {
+    { -2636, -3180, -2636, 0 }, { -256, -3180, -3656, 0 }, { 2124, -3180, -2636, 0 }, { -3656, -3180, -256, 0 },
+    { 3144, -3180, -256, 0 }, { -2636, -3180, 2124, 0 }, { -256, -3180, 3144, 0 }, { 2124, -3180, 2124, 0 },
+};
+FinalGetCtl D_80142320_bossCtl = { 0 };
+s32 D_80141D00_glowPhase = 0;
 extern u8 D_80141F88_effectScripts[];
-extern FinalGetShockwave D_801427A0_shockwave[];
-extern u8 D_80141FB0_shockwaveLandRing[];
-extern u8 D_80142004_shockwaveRings[];
-extern SVECTOR D_801422F8_captureEyeOffsets[];
-extern RingEffect D_80142250_captureRings[];
-extern FinalGetChargeLine D_801427C0_chargeLines[];
+FinalGetShockwave D_801427A0_shockwave[] = { 0 };
+u8 D_80141FB0_shockwaveLandRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 128, 0, 0, 0, 85, 5, 172, 125, 64, 0, 63, 31, 70, 70, 70, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0,
+    0, 250, 0, 170, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u8 D_80142004_shockwaveRings[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 128, 0, 0, 0, 142, 3, 172, 125, 40, 168, 23, 15, 80, 160, 128,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0,
+    0, 0, 155, 0, 130, 0, 32, 1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 128, 0,
+    0, 0, 142, 3, 172, 125, 40, 168, 23, 15, 80, 160, 128, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0, 0, 120, 0, 110, 0, 32, 1, 0, 4, 0, 0, 0, 0, 0, 0,
+};
+SVECTOR D_801422F8_captureEyeOffsets[] = { { 0 }, { -1048, -1048, -2000, 0 }, { 3048, -2048, 400, 0 } };
+RingEffect D_80142250_captureRings[] = {
+    { { 0 }, 0, 0, 0, 32, 128, 0, 182, 0x7E6C, 64, 0, 63, 63, 8421504, { 0 }, 263172, 0, 70, 50, 32, 0, 0, 0, 0, 0 },
+    {
+        { 0 }, -80, 0, 0, 32, 128, 110, 182, 0x7DAC, 0, 0, 63, 63, 6316128, { 0 }, 263172, -90, 20, 18, 24, 0, 0,
+        0, 0, 0,
+    },
+};
+FinalGetChargeLine D_801427C0_chargeLines[] = { 0 };
 extern u8 D_80142321_bossState;
-extern SVECTOR D_80142310_bossCenter;
-extern u8 D_80142100_teleportOutRings[];
-extern u8 D_801420AC_burstRing[];
-extern u8 D_80142154_teleportInRing[];
-extern u8 D_801421A8_chargeRing[];
-extern FinalGetOrb D_80142940_orbs[4];
-extern u8 D_801421FC_orbBurstRing[];
-extern FinalGetDebris D_801429C0_floorDebris[32];
+SVECTOR D_80142310_bossCenter = { 0 };
+u8 D_80142100_teleportOutRings[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 128, 0, 0, 0, 91, 0, 172, 124, 40, 168, 31, 23, 80, 80, 80, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 0, 0,
+    0, 10, 0, 100, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u8 D_801420AC_burstRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 128, 0, 0, 0, 182, 0, 172, 125, 64, 0, 63, 63, 70, 70, 70, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0,
+    0, 150, 0, 86, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u8 D_80142154_teleportInRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 224, 4, 44, 1, 182, 0, 172, 125, 64, 0, 63, 63, 70, 70, 70, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0,
+    0, 156, 255, 174, 255, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u8 D_801421A8_chargeRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 188, 2, 200, 0, 91, 0, 172, 125, 40, 168, 31, 23, 40, 60, 50,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 2, 0,
+    0, 0, 176, 255, 226, 255, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+FinalGetOrb D_80142940_orbs[4] = { 0 };
+u8 D_801421FC_orbBurstRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 236, 255, 0, 0, 0, 0, 16, 0, 40, 0, 20, 0, 0, 248, 108, 126, 64, 0, 63, 32, 80, 80, 80,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 0,
+    228, 255, 30, 0, 20, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+FinalGetDebris D_801429C0_floorDebris[32] = { 0 };
 extern s8 D_80142322_orbLaunchSE;
 extern u8 D_80142323_drawDefeated;
-extern SVECTOR D_80142318_bossCenterP2;
+SVECTOR D_80142318_bossCenterP2 = { 0 };
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 

@@ -16,9 +16,10 @@ extern s16 D_8014034C_speedKmh[4];
 // in this file needs it.
 extern SprtWords D_801558D0_rankSprites[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u16 D_80140278_rankSpriteUV2P[4];
-extern u16 D_80140280_rankSpriteClut2P[4];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u16 D_80140278_rankSpriteUV2P[4] = { 128, 0x2080, 0x40C0, 0x40E0 };
+u16 D_80140280_rankSpriteClut2P[4] = { 0x7820, 0x7821, 0x41F, 0 };
 
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;

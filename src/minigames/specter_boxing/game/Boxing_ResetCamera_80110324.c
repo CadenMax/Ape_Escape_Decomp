@@ -7,9 +7,12 @@
 // MATRIX *m)): the shipped code in this file needs it.
 extern void RotMatrix(s16 *, MATRIX *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_80135DE2; // set 0 here; nothing reads it
-extern s16 D_80135DE4; // set 0 here; nothing reads it
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+// set 0 here; nothing reads it
+s16 D_80135DE2 = 0;
+// set 0 here; nothing reads it
+s16 D_80135DE4 = 0;
 
 void Boxing_ResetCamera_80110324(void) {
     D_80135DE2 = 0;

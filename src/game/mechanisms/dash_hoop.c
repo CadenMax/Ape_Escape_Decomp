@@ -22,8 +22,9 @@
 // file needs it.
 s32 Sound_ScaleSEVolume_80087C7C(s32 unused, s32 handle, s32 num, s32 den);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern RigidModelHdr *D_800EC160_dashHoopModel;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+RigidModelHdr *D_800EC160_dashHoopModel;
 
 // The scratchpad as DashHoop_Update uses it (0x1F800000).
 typedef struct HoopScratch {

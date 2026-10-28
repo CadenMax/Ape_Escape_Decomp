@@ -123,24 +123,66 @@ extern void McxAllInfo_8014467C(s32, s16 *);
 extern void McxShowTrans_80143F84(s32, s32, s32);
 extern void McxHideTrans_801440B4(s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_8013F2B4_notPocketStation;
-extern s32 D_8013F2B8_transferRow;
-extern short D_8013F614_counts[];
-extern RECT D_8013EF10_pocketClearRect;
-extern s32 D_8013F2C8_downloadStartTime;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_8013F2B4_notPocketStation = 1;
+s32 D_8013F2B8_transferRow = 0;
+short D_8013F614_counts[] = { 0 };
+RECT D_8013EF10_pocketClearRect = { 0, 0, 384, 512 };
+s32 D_8013F2C8_downloadStartTime = 0;
 extern s32 D_800E1A50_cardFilePocketCounts[];
 extern UnkStruct8013E1A8 *D_800E394C_cardPocketImage;
-extern s16 D_8013F620; // set 0 by CardMenu_PocketSetState_8013CD3C; nothing reads it
-extern s16 D_8013F62C_countDeltas[];
-extern s16 D_8013F644_countStart[];
-extern s32 D_8013F2C4_countAnimFrame;
-extern s32 D_8013F2C0_downloadConfirmed;
-extern s16 D_8013F2BC_pocketFormatDelay;
-extern Ent D_8013F2CC_pocketIcons[];
-extern Item D_8013F484_countItems[];
-extern Glyph D_8013F5C4_countGlyphs[];
-extern AnimEntry D_8013F58C_iconAnims[];
+// set 0 by CardMenu_PocketSetState_8013CD3C; nothing reads it
+s16 D_8013F620 = 0;
+s16 D_8013F62C_countDeltas[] = { 0 };
+s16 D_8013F644_countStart[] = { 0 };
+s32 D_8013F2C4_countAnimFrame = 0;
+s32 D_8013F2C0_downloadConfirmed = 0;
+s16 D_8013F2BC_pocketFormatDelay = 0;
+Ent D_8013F2CC_pocketIcons[] = {
+    { 0, 614, 0, 0x250, 248, 30, 34, 33, 24, 178, 0, 0, 0 },
+    { 1, 614, 0, 0x250, 248, 30, 124, 33, 24, 178, 0, 0, 0 },
+    { 0, 576, 0, 0x240, 248, 78, 30, 112, 32, 0, 0, 0, 0 },
+    { 1, 576, 0, 0x240, 248, 172, 120, 112, 32, 0, 0, 40, 0 },
+    { 0, 576, 80, 0x260, 248, 218, 38, 64, 16, 0, 0, 80, 0 },
+    { 1, 576, 80, 0x260, 248, 90, 128, 64, 16, 0, 0, 144, 0 },
+    { 0, 614, 0, 0x250, 248, 0x12E, 34, 24, 24, 152, 0, 0, 0 },
+    { 1, 614, 0, 0x250, 248, 0x12E, 124, 24, 24, 152, 0, 0, 0 },
+    { 0, 606, 0, 0x270, 248, 60, 70, 32, 32, 120, 0, 0, 0 },
+    { 0, 606, 0, 0x270, 248, 220, 70, 32, 32, 120, 0, 0, 0 },
+    { 1, 618, 112, 0x270, 249, 40, 158, 17, 16, 176, 0, 120, 0 },
+    { 1, 618, 112, 0x270, 249, 200, 158, 17, 16, 176, 0, 120, 0 },
+    { 1, 618, 180, 0x250, 249, 40, 176, 20, 24, 176, 0, 86, 0 },
+    { 1, 618, 180, 0x250, 249, 200, 176, 20, 24, 176, 0, 86, 0 },
+    { 1, 626, 180, 0x260, 249, 40, 194, 20, 24, 208, 0, 86, 0 },
+    { 1, 626, 180, 0x260, 249, 200, 194, 20, 24, 208, 0, 86, 0 },
+    { 1, 634, 0, 0x250, 250, 106, 178, 16, 16, 232, 0, 0, 0 },
+    { 1, 634, 0, 0x250, 250, 0x10A, 178, 16, 16, 232, 0, 0, 0 },
+    { 1, 630, 0, 0x240, 250, 106, 196, 16, 16, 216, 0, 0, 0 },
+    { 1, 630, 0, 0x240, 250, 0x10A, 196, 16, 16, 216, 0, 0, 0 },
+};
+Item D_8013F484_countItems[] = {
+    { 0, 600, 80, 0x240, 249, 100, 82, 15, 15, 96, 0, 80, 0 },
+    { 1, 600, 80, 0x240, 249, 64, 162, 15, 15, 96, 0, 80, 0 },
+    { 1, 600, 80, 0x240, 249, 64, 180, 15, 15, 96, 0, 80, 0 },
+    { 1, 600, 80, 0x240, 249, 64, 198, 15, 15, 96, 0, 80, 0 },
+    { 1, 600, 80, 0x240, 249, 128, 180, 15, 15, 96, 0, 80, 0 },
+    { 1, 600, 80, 0x240, 249, 128, 198, 15, 15, 96, 0, 80, 0 },
+    { 0, 600, 80, 0x240, 249, 260, 82, 15, 15, 96, 0, 80, 0 },
+    { 1, 600, 80, 0x240, 249, 224, 162, 15, 15, 96, 0, 80, 0 },
+    { 1, 600, 80, 0x240, 249, 224, 180, 15, 15, 96, 0, 80, 0 },
+    { 1, 600, 80, 0x240, 249, 224, 198, 15, 15, 96, 0, 80, 0 },
+    { 1, 600, 80, 0x240, 249, 288, 180, 15, 15, 96, 0, 80, 0 },
+    { 1, 600, 80, 0x240, 249, 288, 198, 15, 15, 96, 0, 80, 0 },
+};
+Glyph D_8013F5C4_countGlyphs[] = {
+    { 0, 0, 0, 0, 10 }, { 10, 0, 0, 0, 10 }, { 20, 0, 0, 0, 10 }, { 0, 0, 15, 0, 10 }, { 10, 0, 15, 0, 10 },
+    { 20, 0, 15, 0, 12 }, { 0, 0, 30, 0, 10 }, { 10, 0, 30, 0, 10 }, { 20, 0, 30, 0, 12 }, { 0, 0, 45, 0, 9 },
+    { 9, 0, 45, 0, 10 }, { 19, 0, 45, 0, 14 }, { 0, 0, 60, 0, 10 },
+};
+AnimEntry D_8013F58C_iconAnims[] = {
+    { 8, 32, 1, 2, 0, 10, 0 }, { 9, 32, 0, 2, 0, 10, 0 }, { 4, 16, 2, 4, 0, 6, 80 }, { 5, 16, 0, 4, 0, 6, 144 },
+};
 
 static inline void addp(OtTag *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 

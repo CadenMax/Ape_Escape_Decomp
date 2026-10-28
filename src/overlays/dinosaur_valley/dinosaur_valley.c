@@ -41,7 +41,8 @@ void Zako_NextPathPoint_800584E8(Zako *, s32, s32);
 // needs it.
 void Zako_OrbitPoint_80056258(Zako *z, s32 cx, s32 cz, s32 radius, s32 step);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_80141064_type04SmashChunks[];
 extern s32 D_80141154_type04SmashPending;
 extern s32 D_80141150; // set 0 by ZakoAI_Type04_Init_8013D95C; nothing reads it
@@ -50,7 +51,9 @@ extern s32 D_80141160_type01StopAngle;
 extern CollisionShape D_80141168_type01BodyBox;
 extern s32 D_8014115C_type01OrbitRadius;
 extern u8 D_80141058_type2FFlameEffect[];
-extern RingEffect D_80140F10_type2FRingEffect;
+RingEffect D_80140F10_type2FRingEffect = {
+    { 0 }, 0, 0, 0, 32, 30, 0, 0, 0x7C2C, 0, 136, 39, 27, 5263440, { 0 }, 263172, 0, 34, 28, 20, 0, 0, 0, 0, 0,
+};
 extern ShotModel D_80141240_type28ShotModel[];
 extern ZakoType28Shot D_801411A0_type28Shots[];
 

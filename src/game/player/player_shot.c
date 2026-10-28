@@ -73,10 +73,15 @@ extern void func_8014022C(s16 *, SVECTOR *);
 
 // ---- Player shots ------------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern PlayerShot D_800BF3C0_playerShots[];
-extern s32 D_800B2A20_guidedShotAngles[];
-extern u8 D_800B2A2C_playerShotModels[];
+s32 D_800B2A20_guidedShotAngles[] = { 0, -170, 170 };
+u8 D_800B2A2C_playerShotModels[] = {
+    0, 0, 11, 1, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 172, 0, 0, 32, 0, 16, 0, 250, 0, 240, 0, 24, 0, 0,
+    0, 0, 173, 0, 0, 32, 0, 16, 0, 250, 0, 240, 0, 24, 0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0,
+};
 
 void PlayerShots_Clear_80085300(void) {
     PlayerShot *e;

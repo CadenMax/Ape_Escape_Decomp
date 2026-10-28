@@ -64,19 +64,27 @@ typedef struct {
     Pair t[20];
 } Save;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern void *D_80135E24_prevVSyncCallback;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+void *D_80135E24_prevVSyncCallback = 0;
 extern s16 D_80135E2E_padStateP2;
-extern s32 *D_80135D14_bxfix;
+s32 *D_80135D14_bxfix = 0;
 extern u8 D_8016A46A_padActSmallMotor[];
-extern Blk14 D_8012EE7C_loadScreenSprites[];
-extern u8 D_8012ED2C_saveMagic[];
-extern u16 D_8012ECA4_texTpageBits[];
-extern char D_80100060_bxloadName[];
-extern char D_80100070_bxtimName[];
-extern char D_8010007C_bxsndfName[];
-extern char D_8010008C_bxsndName[];
-extern char D_80100098_bxfixName[];
+Blk14 D_8012EE7C_loadScreenSprites[] = {
+    { { 0, 0, 0, 4, 0, 0, 0, 101, 0, 0, 0, 0, 0, 0, 160, 127, 0, 1, 0, 1 } },
+    { { 0, 0, 0, 4, 0, 0, 0, 101, 0, 1, 0, 0, 0, 0, 160, 127, 64, 0, 0, 1 } },
+    { { 0, 0, 0, 4, 0, 0, 0, 101, 84, 0, 140, 0, 0, 0, 224, 127, 152, 0, 18, 0 } },
+};
+u8 D_8012ED2C_saveMagic[] = "specboxingA";
+u16 D_8012ECA4_texTpageBits[] = {
+    32, 0, 0, 0, 32, 32, 32, 32, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0x300, 0x2000, 0x6020, 0, 0, 0x140, 0x100, 0, 0x300, 0x2000, 0x6020, 0, 0, 0x140, 0x100,
+};
+char D_80100060_bxloadName[] = "BXLOAD.BIN;1";
+char D_80100070_bxtimName[] = "BXTIM.BIN;1";
+char D_8010007C_bxsndfName[] = "BXSNDF.BIN;1";
+char D_8010008C_bxsndName[] = "BXSND.BIN;1";
+char D_80100098_bxfixName[] = "BXFIX.BIN;1";
 extern s16 D_80135D06_optionsHigh; // not used by the code: declared for the name of this address (docs/naming.md)
 
 static inline void setbank(s16 i, s16 v) {

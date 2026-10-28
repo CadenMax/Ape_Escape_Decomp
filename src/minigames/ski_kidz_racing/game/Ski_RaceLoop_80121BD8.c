@@ -27,22 +27,30 @@ extern void SetDrawOffset(DR_AREA *, s16 *);
 // file needs it.
 extern s16 D_801404F4_rumbleLarge;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u16 D_80140350_raceSeed;
-extern s16 D_80139AA8_rivalTypesAttract[];
-extern u16 D_80139BF0_menuActions[][6];
-extern s16 D_80139C74_menuStartCursor[];
-extern s16 D_80139C2C_menuItemCounts[];
+s16 D_80139AA8_rivalTypesAttract[] = { 1, 5, 0, 1, 6, 0 };
+u16 D_80139BF0_menuActions[][6] = {
+    { 0x502, 0x403, 0x103, 0x102, 0, 0 }, { 0xFFFF, 0x100, 0, 0, 0, 0 }, { 0x200, 0x207, 0x201, 0x104, 0x100, 0 },
+    { 0x300, 0x100, 0, 0, 0, 0 }, { 0x100, 0x100, 0, 0, 0, 0 },
+};
+s16 D_80139C74_menuStartCursor[] = { 0, 0, 1, 0, 1, 0 };
+s16 D_80139C2C_menuItemCounts[] = { 4, 2, 5, 2, 0, 0 };
 extern u8 *D_80139980_menuItems[][6];
 extern s16 func_80139C38[][6];
-extern u8 D_8013989C_pressStartStr[];
+u8 D_8013989C_pressStartStr[] = "Press Start button";
 extern u8 D_80140324_banner3[];
 extern u8 D_80140328_banner2[];
 extern u8 D_8014032C_banner1[];
 extern u8 D_80140330_bannerGo[];
 extern u8 D_801402A4_pauseStr[];
 extern u8 *D_80139968_pauseMenuItems[];
-extern u8 D_801402C0_replayStr[];
+u8 D_801402C0_replayStr[] = {
+    18, 82, 69, 80, 76, 65, 89, 0, 82, 101, 116, 105, 114, 101, 0, 0, 81, 117, 105, 116, 0, 0, 0, 0, 82, 101, 116,
+    117, 114, 110, 0, 0, 78, 111, 0, 0, 89, 101, 115, 0, 0, 0, 0, 0, 79, 112, 116, 105, 111, 110, 0, 0, 83, 116,
+    97, 114, 116, 0, 0, 0,
+};
 
 // Ordering-table entries per buffer (the ClearOTag length); the buffers sit back to back.
 #define OT_LEN 0x440

@@ -26,9 +26,10 @@ typedef struct TexUV {
     UVW uv[4];
 } TexUV;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern TexUV D_80135F20_shadowTexUv;
-extern TexUV D_80135F00_lowHealthEffectTexUv;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+TexUV D_80135F20_shadowTexUv = { 0 };
+TexUV D_80135F00_lowHealthEffectTexUv = { 0 };
 
 // also sets flags to 0x80 and health/maxHealth to 0x4000, and zeroes hitsTaken, gloveGapLevel/Sum, knockdowns, anim, animFrame and altHeadIndex
 void Boxing_InitBoxerPrims_80104FF0(Boxer *obj, s32 unusedArg) {

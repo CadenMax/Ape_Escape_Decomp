@@ -28,9 +28,21 @@ extern void SetDrawEnv(void *, DRAWENV *);
 // file needs it.
 extern s16 D_8014039E_geomScreen[1];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_801384D8_charSelectOrder[];
-extern SVECTOR D_801384E4_charSelectPoseKeys[2][11];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_801384D8_charSelectOrder[] = { 0, 3, 4, 2, 1, 0 };
+SVECTOR D_801384E4_charSelectPoseKeys[2][11] = {
+    {
+        { 304, 0, -128, 0 }, { -288, 0, 144, 0 }, { 320, 832, 416, 0 }, { 0, -832, 608, 0 }, { -816, 0, 512, 0 },
+        { -832, 0, 256, 0 }, { 0, -256, 0, 0 }, { 0, -256, 32, 0 }, { 12, -8, 0, 0 }, { -6, -8, 0, 0 },
+        { 0, 0, 128, 0 },
+    },
+    {
+        { 352, 0, 112, 0 }, { -384, 0, -144, 0 }, { 0, 832, -608, 0 }, { 320, -832, -416, 0 },
+        { -960, 0, -256, 0 }, { -816, 0, -512, 0 }, { 0, 256, 0, 0 }, { 0, 256, 0, 0 }, { 12, -32, 0, 0 },
+        { -24, -32, 0, 0 }, { 0, 0, 128, 0 },
+    },
+};
 extern u8 D_801402AC_player1Str[];
 extern u8 D_801402B4_player2Str[];
 

@@ -27,11 +27,16 @@ typedef struct Txt {
     u8 pad4[0x14];
 } Txt;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Spr D_8012EFDC_championSprites[];
 extern u8 D_8012F02C_championEndingScript[];
-extern Txt D_8012F0D8_championText;
-extern Txt D_8012F0F0_championRecordText;
+Txt D_8012F0D8_championText = {
+    -256, 32, { 92, 0, 67, 0, 104, 0, 97, 0, 109, 0, 112, 0, 105, 0, 111, 0, 110, 0, 255, 255 },
+};
+Txt D_8012F0F0_championRecordText = {
+    -175, 0, { 0, 255, 160, 128, 164, 0, 53, 0, 87, 0, 32, 0, 48, 0, 76, 0, 32, 0, 65, 255 },
+};
 
 void Boxing_ChampionEnding_801164FC(s16 digit) {
     Mode buf[4];

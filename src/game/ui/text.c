@@ -40,12 +40,27 @@ typedef struct {
     u16 h;
 } Glyph;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern TextPen D_800DF8D0_textPos;
-extern Glyph D_800B37F8_esc0AGlyphs[];
-extern Glyph D_800B3860_esc0BGlyph1to10;
-extern Glyph D_800B3880_esc0BGlyphOther;
-extern u8 D_800B3700_textWidths[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+TextPen D_800DF8D0_textPos;
+Glyph D_800B37F8_esc0AGlyphs[] = {
+    { 0, 0x806, 0xC05, 0x404 }, { 0x7C1D, 0x8000, 19, 18 }, { 0x7C1D, 0x8012, 19, 18 }, { 0x7C1D, 0x8024, 19, 18 },
+    { 0x7C1D, 0x8036, 19, 18 }, { 0x7C5D, 0xB000, 21, 16 }, { 0x7C5D, 0xB018, 21, 16 }, { 0x7C5D, 0xB030, 21, 16 },
+    { 0x7C5D, 0xB048, 21, 16 }, { 0x7C5D, 0x9800, 19, 17 }, { 0x7C5D, 0x9818, 21, 17 }, { 0x7C1D, 0x9830, 20, 23 },
+    { 0x7C1D, 0x9848, 20, 23 },
+};
+Glyph D_800B3860_esc0BGlyph1to10 = { 0x7D5D, 0xC000, 28, 17 };
+Glyph D_800B3880_esc0BGlyphOther = { 0x7D5D, 0xD800, 28, 17 };
+u8 D_800B3700_textWidths[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 10, 12, 11, 10, 10, 11, 10, 4, 9, 11, 10, 13, 10, 12, 10,
+    12, 11, 10, 11, 11, 12, 14, 14, 11, 11, 0, 0, 0, 0, 0, 0, 9, 9, 10, 9, 10, 8, 9, 8, 4, 8, 9, 4, 12, 8, 10, 9,
+    9, 8, 9, 8, 8, 10, 12, 10, 10, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 9, 15, 15, 9, 12, 10,
+    5, 12, 11, 11, 10, 10, 11, 0, 10, 5, 10, 10, 10, 9, 12, 10, 5, 10, 8, 9, 8, 0, 0, 0, 8, 9, 10, 10, 5, 10, 15,
+    10, 6, 10, 8, 9, 10, 9, 6, 0, 12, 12, 12, 12, 12, 13, 9, 10, 4, 10, 8, 9, 11, 9, 0, 0, 8, 8, 6, 6, 7, 7, 9, 10,
+    0, 10, 8, 9, 11, 10, 0, 0, 7, 5, 4, 5, 4, 4, 9, 0, 0, 8, 0, 7, 0, 10, 0, 0, 7, 5, 14, 15, 12, 13, 9, 0, 0, 0,
+    0, 14, 0, 5, 0, 0, 5, 8, 12, 14, 13, 11, 9, 0, 0, 0, 0, 14, 0, 10, 0, 0, 14, 15, 14, 14, 15, 15, 14, 0, 0, 0,
+    0, 0, 0, 6, 0, 0, 10, 10, 11, 11, 11, 15, 7, 0, 0, 0, 0, 0, 0, 0,
+};
 
 // Draws one glyph at the text pen D_800DF8D0_textPos and advances the pen. Plain chars: the font glyph twice as SPRT
 // code 0x67, at x and x+1, advancing by D_800B3700_textWidths + 1 (no +1 for 0xCC / 0xCE); other bytes below 0x10 draw

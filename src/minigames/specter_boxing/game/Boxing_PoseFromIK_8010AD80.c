@@ -10,11 +10,16 @@
 // struct Vec and takes 2, struct Vec * and struct Vec *): the shipped code in this file needs it.
 void Boxing_CrossNormalize_8010A51C(VECTOR *, VECTOR *, VECTOR *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_80135C24_ikBoneLengths[2];
-extern s16 D_8012CDC8_ikChain[];
-extern s16 D_8012CDF4_targetIkChain[];
-extern MATRIX D_8012CE14_rotX90Matrix;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_80135C24_ikBoneLengths[2] = { 52, 48 };
+s16 D_8012CDC8_ikChain[] = {
+    512, 2, 1537, 4, 1025, 6, 1025, 7, -255, -255, 1280, 10, 1280, 11, -256, -256, -246, -247, 2, 16, -256, 1,
+};
+s16 D_8012CDF4_targetIkChain[] = {
+    512, 2, 1537, 4, -255, -255, -255, -255, -256, -256, -256, -256, -246, -247, -254, 0,
+};
+MATRIX D_8012CE14_rotX90Matrix = { { { 4096, 0, 0 }, { 0, 0, -4096 }, { 0, 4096, 0 } }, { 0 } };
 
 // The skeleton data (Boxer.skeleton): a bone count, then one 10-byte record per bone. Boxing_DrawBoxer_80101620
 // projects nverts vertices per bone; here ofs is the bone's offset from its parent (x and z negated).

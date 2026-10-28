@@ -27,8 +27,14 @@
 #include "libgte.h"
 #include "collision.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_800AE940_rainbowColours[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_800AE940_rainbowColours[] = { 16777215 };
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+MATRIX D_800AF180_aspectMatrix = { { { 4096, 0, 0 }, { 0, 3242, 0 }, { 0, 0, 4096 } }, { 0 } };
+RoomModel *D_800B4E24_roomModels = 0;
+MATRIX D_800EC090_viewCameraRotMatrix;
 
 // gte_ldVXY012 / gte_ldVZ012r (include/gte_extra.h): VXY0-VXY2 written from general registers (with the hazard
 // nops between the writes), and VZ0-VZ2 loaded from an SVECTOR[3]

@@ -21,9 +21,10 @@ extern s16 rcos(s32);
 
 // Declared as `void *D_800B4E90_tankIdleCb` (vehicle.h declares `void (*D_800B4E90_tankIdleCb)(s32)`): the shipped code
 // in this file needs it.
-extern void *D_800B4E90_tankIdleCb;
+void *D_800B4E90_tankIdleCb = 0;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_80141128_specterFactoryTankIdle[];
 extern u8 D_8014085C_specterFactoryTankRidden[];
 extern u8 D_801431B0_tvTowerTankIdle[];
@@ -34,6 +35,12 @@ extern u8 D_801423AC_jungleRiverBoatIdle[];
 extern u8 D_8014186C_jungleRiverBoatRidden[];
 extern u8 D_8014163C_icicleCaveBoatIdle[];
 extern u8 D_80140AFC_icicleCaveBoatRidden[];
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+void *D_800B4E80_boatRiddenCb = 0;
+Vehicle *D_800B4E84_vehicle = 0;
+void *D_800B4E88_tankRiddenCb = 0;
+void *D_800B4E8C_boatIdleCb = 0;
 
 // The vehicle's data block (Vehicle_Init's `data`): word offsets from its start.
 typedef struct VehicleFileHdr {

@@ -30,15 +30,26 @@ extern u8 D_800B1C58_stripTextures[][8];
 // this file needs it.
 extern MATRIX D_800E7DC0_projVerts;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 D_800B1CB0_ringNext;
-extern RingEffect D_800BAFC0_rings[16];
-extern SVECTOR D_800B20A4_chunkVerts[];
-extern SVECTOR D_800B20BC_chunkVerts3[]; // = &D_800B20A4_chunkVerts[3]
-extern SVECTOR D_800B20D4_chunkVerts6[]; // = &D_800B20A4_chunkVerts[6]
-extern u32 D_800B20E4_chunkVertColors[];
-extern u8 D_800B213C_zigzagNext;
-extern u8 D_800B213D_debrisNext;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 D_800B1CB0_ringNext = 0;
+RingEffect D_800BAFC0_rings[16];
+SVECTOR D_800B20A4_chunkVerts[] = { { 0, 0, -64, 0 }, { 0, 0, 64, 0 }, { 55, 0, -31, 0 } };
+// = &D_800B20A4_chunkVerts[3]
+SVECTOR D_800B20BC_chunkVerts3[] = { { 55, 0, 32, 0 }, { -27, 48, -31, 0 }, { -27, 47, 32, 0 } };
+// = &D_800B20A4_chunkVerts[6]
+SVECTOR D_800B20D4_chunkVerts6[] = { { -27, -48, -32, 0 }, { -27, -48, 32, 0 } };
+u32 D_800B20E4_chunkVertColors[] = {
+    0x505050, 0x303030, 0x606060, 0x808080, 0x202020, 0x404040, 0x383838, 0x505050,
+};
+u8 D_800B213C_zigzagNext = 0;
+u8 D_800B213D_debrisNext = 0;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+MATRIX D_800B1C90_rotX90Matrix = { { { 4096, 0, 0 }, { 0, 0, 4096 }, { 0, -4096, 0 } }, { 0 } };
+RingEffect D_800B1CB4_ringTemplates[] = {
+    { { 0 }, 0, 0, 0, 32, 220, 0, 0, 0x7CAC, 0, 136, 39, 27, 3421236, { 0 }, 197379, 0, 14, 28, 17, 0, 0, 0, 0, 0 },
+};
 
 // Effect_DrawRing_8006FA70's scratchpad work area.
 typedef struct {
@@ -245,7 +256,7 @@ typedef struct {
     s8 drx;                             // 0x1F rot.vx/vy step
 } Chunk;
 
-extern Chunk D_800BB500_chunks[32];
+Chunk D_800BB500_chunks[32];
 
 // Copies template tmpl n times into the 16-slot D_800BAFC0_rings effect ring (Effect_AllocRing_8006FEDC) at pos, oriented by the matrix Matrix_FromDir_8001486C builds from the direction vector dir (if 0, by D_800B1C90_rotX90Matrix: rotated 90 deg about X, which lays the ring flat), with start delays base + i*step in +0x4E. Those entries can register type-0x10 collision shapes (Effect_UpdateRings_8006FF48).
 // SVECTOR fields as Effect_SpawnRingsStep_80070190, Effect_SpawnRings_800702E4 and Effect_SpawnDebris_80071180 use them:
@@ -388,9 +399,12 @@ typedef struct {
     u16 seed;                           // 0x1A random seed for the jitter (rand >> 4 & 0xFF0 at spawn)
 } Zigzag;
 
-extern ChunkFace D_800B2104_chunkFaces[];
-extern Zigzag D_800BB900_zigzags[8];
-extern ZigzagTemplate D_800B2134_zigzagTemplates[];
+ChunkFace D_800B2104_chunkFaces[] = {
+    { 4, 0, 2, 0 }, { 4, 2, 5, 0 }, { 2, 3, 5, 0 }, { 3, 1, 5, 0 }, { 6, 0, 4, 0 }, { 6, 4, 7, 0 }, { 4, 5, 7, 0 },
+    { 5, 1, 7, 0 }, { 2, 0, 6, 0 }, { 2, 6, 3, 0 }, { 6, 7, 3, 0 }, { 7, 1, 3, 0 },
+};
+Zigzag D_800BB900_zigzags[8];
+ZigzagTemplate D_800B2134_zigzagTemplates[] = { { 3, 6, 64 }, { 3, 6, 64 } };
 
 static inline u32 mk(u32 a, u32 b) { return a | b; }
 
@@ -594,8 +608,11 @@ typedef struct {
     s16 index;                          // 0x40
 } Debris;
 
-extern DebrisPiece D_800B2140_debrisPieces[];
-extern Debris D_800BB9E0_debris[12];
+DebrisPiece D_800B2140_debrisPieces[] = {
+    { 0, 0, -256, 4096, 4096, 409 }, { 256, 0, 0, 409, 4096, 4096 }, { 0, -512, 0, 4096, 409, 4096 },
+    { -256, 0, 0, 409, 4096, 4096 }, { 0, 0, 0, 4096, 409, 4096 }, { 0, 0, 256, 4096, 4096, 409 },
+};
+Debris D_800BB9E0_debris[12];
 
 void Effect_UpdateZigzags_80070DF4(void) {
     SVECTOR pts[8];

@@ -23,15 +23,28 @@
 // tpage)): the shipped code in this file needs it.
 extern void SetDrawTPage(u8 *, s32, s32, s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_80136CF8_noticeLoadList[];
-extern s16 D_80136CF0_page;
-extern s16 D_80136CF4_fadeLevel;
-extern RECT D_80136CE0_clearRect;
-extern s16 D_80136CF2_fadeState;
-extern char D_80136D18_noticeWords[][0x20];
+s16 D_80136CF0_page = 0;
+s16 D_80136CF4_fadeLevel = 0;
+RECT D_80136CE0_clearRect = { 0, 0, 384, 512 };
+s16 D_80136CF2_fadeState = 0;
+char D_80136D18_noticeWords[][0x20] = {
+    "#0:4", "0", "B=40:", "?44:", "0C", "C7A44", ">C74A", "60364CB", "8=", "C74", "#A08=8=6", "!>><~",
+};
 extern u8 D_80136D08_pictureLoadList[];
-extern u8 D_80136E98_glyphWidths[];
+u8 D_80136E98_glyphWidths[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 12, 13, 15, 10, 10,
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 13, 15, 9, 11, 15, 11, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 12, 15, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 10, 12, 13, 15, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 12, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 13, 13, 15, 15, 15, 13, 13, 15, 15, 15, 15, 15, 15,
+    13, 15, 15, 15, 15, 15, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 11, 11, 15, 15, 15, 13, 13, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 5, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 13, 13, 13, 13, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 13, 13, 13, 13, 13, 5,
+};
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

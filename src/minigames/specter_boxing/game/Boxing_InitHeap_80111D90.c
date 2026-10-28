@@ -2,8 +2,9 @@
 #include "minigame_heap.h"
 #include "boxing.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern Block **D_80135E14_heapHeadPtr;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+Block **D_80135E14_heapHeadPtr = 0;
 
 void Boxing_InitHeap_80111D90(void) {
     Block *b = (Block *)0x80172000;

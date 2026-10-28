@@ -9,8 +9,9 @@
 // code in this file needs it.
 extern s32 PadSetActAlign(s32, s32 *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_80135C54_padActAlign;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_80135C54_padActAlign = -65280;
 
 void Boxing_PollPads_80113448(void) {
     s16 i;

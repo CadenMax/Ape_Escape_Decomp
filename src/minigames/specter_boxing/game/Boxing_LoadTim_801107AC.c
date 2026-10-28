@@ -2,14 +2,15 @@
 #include "libgpu.h"
 #include "boxing.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_80135D60_timClutX;
-extern s16 D_80135D62_timClutY;
-extern s16 D_80135D5E_timClutW;
-extern s16 D_80135D56_timClutH;
-extern s16 D_80135D68_timImageX;
-extern s16 D_80135D6A_timImageY;
-extern u16 D_8012D0F8_timPixelsPerUnit[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_80135D60_timClutX = 0;
+s16 D_80135D62_timClutY = 0;
+s16 D_80135D5E_timClutW = 0;
+s16 D_80135D56_timClutH = 0;
+s16 D_80135D68_timImageX = 0;
+s16 D_80135D6A_timImageY = 0;
+u16 D_8012D0F8_timPixelsPerUnit[] = { 4, 2, 1, 1, 1, 1, 1, 1 };
 
 // A TIM CLUT or image block header: the block's byte length, then its VRAM rectangle.
 typedef struct {

@@ -158,12 +158,24 @@ void Camera_UpdateRadar_8004877C(CameraActor *cam);
 void Camera_UpdateShake_80048BDC(void);
 void Camera_DenyViewChange_800489AC(void);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern HudIconSprite D_800AF1C0_hudIconSprites[];
-extern CameraFileHeader D_800AF200_defaultCameraData;
-extern s32 D_800A4DA0_strCameraNameError;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+HudIconSprite D_800AF1C0_hudIconSprites[] = {
+    { 216, 144, 24, 22, 0x7CDD, 55 }, { 24, 176, 22, 16, 0x7C5D, 23 }, { 24, 176, 22, 16, 0x7C9D, 23 },
+    { 120, 152, 16, 16, 0x7E1D, 23 }, { 96, 128, 18, 16, 0x7E1D, 23 }, { 176, 128, 18, 16, 0x7C5D, 23 },
+    { 136, 128, 16, 16, 0x7E1D, 23 }, { 152, 128, 17, 16, 0x7E5D, 23 },
+};
+CameraFileHeader D_800AF200_defaultCameraData = { 0x4143, 77, 46, 0, 0, 0, 0, 0, 0 };
+char D_800A4DA0_strCameraNameError[] = "CameraName Error %s\n";
 extern SVECTOR D_800E69A0_camShift;
-extern CameraShake D_800E6A10_camShake;
+CameraShake D_800E6A10_camShake;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+CameraActor *D_800B4E00_cameras = 0;
+void *D_800B4E04_radarTarget = 0;
+CamZoneBox D_800E6980_camZoneBox;
+CameraCtl D_800E6990_cameraCtl;
+MATRIX D_800EC3F0_cameraRot;
 
 // Builds view matrix *m (translation -eye, yaw then pitch towards `at`) and a
 // related matrix *m2, with `roll`. The in-game camera passes
@@ -738,7 +750,7 @@ void Camera_InitRoom_80047774(void) {
             do { lk = l->name; } while (0);
             if (ek[0] != lk[0] || ek[1] != lk[1] || ek[2] != lk[2] || ek[3] != lk[3] ||
                 ek[4] != lk[4] || ek[5] != lk[5] || ek[6] != lk[6] || ek[7] != lk[7]) {
-                do { do { if (j == *cnt - 1) { printf(&D_800A4DA0_strCameraNameError, ek); } } while (0); } while (0);
+                do { do { if (j == *cnt - 1) { printf(D_800A4DA0_strCameraNameError, ek); } } while (0); } while (0);
             } else {
                 do { do { e->script = j; e->flags = l->flags; } while (0); } while (0);
                 continue;

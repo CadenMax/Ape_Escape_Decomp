@@ -39,6 +39,10 @@ Click a file for a map of every function in it.
   disassembly when the SDK is not installed.
 - **Handwritten asm**: six functions the developers wrote in assembly (or with instructions no compiler emits).
 
+The game's data (its strings, tables and global variables) is moving into the C files as well: a definition in
+`src/` is placed at its original address, and what is not C yet still comes from the disassembly
+([how](docs/build.md)).
+
 ## Names
 
 The game shipped without any names, so every name here was chosen by this project.

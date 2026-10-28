@@ -13,11 +13,12 @@ extern void AddPrim();
 // dfe, int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
 extern void SetDrawMode();
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_80135CF8_textBoxX0;
-extern s16 D_80135CFA_textBoxY0;
-extern s16 D_80135CFC_textBoxX1;
-extern s16 D_80135CFE_textBoxY1;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_80135CF8_textBoxX0 = 0;
+s16 D_80135CFA_textBoxY0 = 0;
+s16 D_80135CFC_textBoxX1 = 0;
+s16 D_80135CFE_textBoxY1 = 0;
 
 typedef struct Glyph {
     u8 x;                               // s8 x offset from the pen

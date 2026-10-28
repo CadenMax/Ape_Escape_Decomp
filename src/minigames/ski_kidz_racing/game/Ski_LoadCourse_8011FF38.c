@@ -8,7 +8,7 @@
 
 // Declared as `s16 D_8014050C_courseLaps` (ski.h declares `s16 D_8014050C_courseLaps
 // __attribute__((section(".data")))`): the shipped code in this file needs it.
-extern s16 D_8014050C_courseLaps;
+s16 D_8014050C_courseLaps = 0;
 
 // Declared as `s16 D_8014039C_courseMapW __attribute__((section(".data")))` (ski.h declares `s16
 // D_8014039C_courseMapW`): the shipped code in this file needs it.
@@ -18,10 +18,11 @@ extern s16 D_8014039C_courseMapW __attribute__((section(".data")));
 // D_80140390_courseMapH`): the shipped code in this file needs it.
 extern u16 D_80140390_courseMapH __attribute__((section(".data")));
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u16 D_8014030C_courseLapCounts[4];
-extern u8 D_80139A64_courseGrdNames[];
-extern u8 D_80139A04_courseBinNames[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u16 D_8014030C_courseLapCounts[4] = { 4, 4, 3, 0 };
+u8 D_80139A64_courseGrdNames[] = "CRS1.GRD;1";
+u8 D_80139A04_courseBinNames[] = "CRS1.BIN;1";
 
 typedef struct {
     s32 unk0;

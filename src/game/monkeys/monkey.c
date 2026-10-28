@@ -206,46 +206,59 @@ void Monkeys_SelectNearest_800426E4(void);
 
 // ---- Random numbers, animation and action state --------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u32 D_800B4DD0_monkeyRand;
-extern s16 D_800AEC3A_lastCaughtMonkey;
-extern Monkey *D_800B4DC8_curMonkey;
-extern MonkeyActionInfo D_800AEA20_monkeyActionInfo[];
-extern MonkeyNode *D_800B4DC0_monkeyNodes;
-extern MonkeyHeader *D_800B4DD4_monkeyHeader;
-extern MonkeyRoutes *D_800B4DCC_monkeyRoutes;
-extern MonkeyEdge *D_800B4DDC_monkeyEdges;
-extern s16 D_800B4DE0_monkeyEdgeCount;
-extern s16 D_800B4DD8_monkeyNodeCount;
-extern Monkey *D_800E55B0_nearMonkeys[4];
-extern MonkeyTarget *D_800B4DB8_monkeyTarget;
-extern u8 D_800B4DC4_monkeyTargetIsRcCar;
-extern MonkeyVoice D_800E6840_monkeyVoiceQueue[16];
-extern u32 D_800AEC40_monkeyClock;
-extern s32 D_800AEC3C_monkeyTick;
-extern s16 D_800AEC48_roomMonkeyCount;
-extern u8 D_800B4DB4_noMonkeyData;
-extern s16 D_800AEC44_initialAliveMonkeys;
-extern u8 D_800AEC39_monkeyGoalDebug;
-extern u8 D_800AEC38_monkeyIdDebug;
-extern s16 D_800AECF0_prevTotalMonkeys;
-extern s16 D_800AECF2_prevAliveMonkeys;
-extern u8 D_800AECD4_missileLaunchIdx;
-extern u16 D_800AEC4C_nodeAnimIds[];
-extern MonkeyAttackSlot D_800AEC94_monkeyAttackSlots[];
-extern s8 D_800AECE8_flyCircleSign[];
-extern s8 D_800AECEC_flyOrbitDir[];
-extern s16 D_800AECE0_monkeyFlyAttack[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u32 D_800B4DD0_monkeyRand = 0;
+s16 D_800AEC3A_lastCaughtMonkey = 0;
+Monkey *D_800B4DC8_curMonkey = 0;
+MonkeyActionInfo D_800AEA20_monkeyActionInfo[] = {
+    { 0, 102 }, { 0, 102 }, { 1, 102 }, { 2, 102 }, { 3, 0 }, { 4, 4 }, { 5, 36 }, { 6, 38 }, { 7, 38 }, { 8, 37 },
+    { 9, 102 }, { 10, 102 }, { 11, 37 }, { 12, 102 }, { 13, 102 }, { 14, 102 }, { 15, 102 }, { 16, 102 },
+};
+MonkeyNode *D_800B4DC0_monkeyNodes = 0;
+MonkeyHeader *D_800B4DD4_monkeyHeader = 0;
+MonkeyRoutes *D_800B4DCC_monkeyRoutes = 0;
+MonkeyEdge *D_800B4DDC_monkeyEdges = 0;
+s16 D_800B4DE0_monkeyEdgeCount = 0;
+s16 D_800B4DD8_monkeyNodeCount = 0;
+Monkey *D_800E55B0_nearMonkeys[4];
+MonkeyTarget *D_800B4DB8_monkeyTarget = 0;
+u8 D_800B4DC4_monkeyTargetIsRcCar = 0;
+MonkeyVoice D_800E6840_monkeyVoiceQueue[16];
+u32 D_800AEC40_monkeyClock = 0;
+s32 D_800AEC3C_monkeyTick = 0;
+s16 D_800AEC48_roomMonkeyCount = 0;
+u8 D_800B4DB4_noMonkeyData = 0;
+s16 D_800AEC44_initialAliveMonkeys = 0;
+u8 D_800AEC39_monkeyGoalDebug = 0;
+u8 D_800AEC38_monkeyIdDebug = 0;
+s16 D_800AECF0_prevTotalMonkeys = 0;
+s16 D_800AECF2_prevAliveMonkeys = 0;
+u8 D_800AECD4_missileLaunchIdx = 0;
+u16 D_800AEC4C_nodeAnimIds[] = {
+    0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84,
+    87, 90, 93, 96, 99, 102, 0,
+};
+MonkeyAttackSlot D_800AEC94_monkeyAttackSlots[] = { { 3, 33, 5, 5 }, { 1, 34, 7, 5 }, { 1, 35, -1, 2 } };
+s8 D_800AECE8_flyCircleSign[] = { 1, 1, 1, 1 };
+s8 D_800AECEC_flyOrbitDir[] = { 1, 1, 1, 1 };
+s16 D_800AECE0_monkeyFlyAttack[] = { 100, 100, 100, 100 };
 extern s16 D_800B8D60_flyMonkeyLastX;
-extern s16 D_800B8D62_flyMonkeyLastZ;
-extern u8 D_800A49E0_strVoiceFull[];
-extern u8 D_800A4A10_strTooManyMonkeys[];
-extern u8 D_800A4A44_strMonkeyGoal[];
-extern u8 D_800A4A68_strMonkeyGoalNode[];
-extern u8 D_800A4A7C_strSelectNodeFailed[];
-extern u8 D_800A4C9C_strFmtD[];
+s16 D_800B8D62_flyMonkeyLastZ;
+u8 D_800A49E0_strVoiceFull[] = "voice full\n";
+u8 D_800A4A10_strTooManyMonkeys[] = "Error!!! Too many monkeys in one area. Max is %d\n";
+u8 D_800A4A44_strMonkeyGoal[] = "goal: id=%d; gnode=%d, grp=%d ->";
+u8 D_800A4A68_strMonkeyGoalNode[] = " gnode=%d, grp=%d\n";
+u8 D_800A4A7C_strSelectNodeFailed[] = "select node failed(%d)\n";
+u8 D_800A4C9C_strFmtD[] = "%d";
 extern u8 D_800F5B04_rcCarPosX[];
 extern GadgetModel D_800F4770_monkeyAttachModel8;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_800AEC46_aliveMonkeys = 0;
+u8 D_800AECD8_variantAttachModel[] = { 1, 2, 0, 2, 3, 4, 0, 0 };
+MonParams *D_800B4DB0_monParams = 0;
+Monkey D_800E55C0_monkeys[8];
 
 u16 Monkey_Rand_80032E50(void) {
     u32 seed;

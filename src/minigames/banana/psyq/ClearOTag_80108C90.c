@@ -8,11 +8,12 @@
 // the shipped code in this file needs it.
 extern s32 (*D_80116444_gpuPrintf)(char *, ...);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern char D_801003E4_clearOTagFmt[];
-extern char D_801003FC_clearOTagRFmt[];
-extern u32 D_80116508_nop2;
-extern u32 D_801164F4_otTermNop;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+char D_801003E4_clearOTagFmt[] = "ClearOTag(%08x,%d)...\n";
+char D_801003FC_clearOTagRFmt[] = "ClearOTagR(%08x,%d)...\n";
+u32 D_80116508_nop2 = 0;
+u32 D_801164F4_otTermNop = 0x4FFFFFF;
 
 u32 *ClearOTag_80108C90(u32 *ot, s32 n) {
     u32 *t;

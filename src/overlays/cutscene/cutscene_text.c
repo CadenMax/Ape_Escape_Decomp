@@ -52,18 +52,19 @@ extern void CdGetSector(s32, s32);
 // y)): the shipped code in this file needs it.
 extern void SetDrawMove(void *, RECT *, s32, s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_8013C780_textIdx;
-extern s32 D_8013C784_textCount;
-extern CutTextEntry *D_8013C7C8_textEntries;
-extern RECT D_8013C770_textClutRect;
-extern u16 D_8013C788_savedTextClut[];
-extern s32 D_8013C7D0_cdReadBusy;
-extern s32 D_8013C7E0_cdReadSectors;
-extern s32 D_8013C7E4_cdReadDst;
-extern s32 D_8013C7E8_cdReadLastSize;
-extern s32 D_8013C7EC_savedReadyCallback;
-extern s32 D_8013C7F0_jitterTimer;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_8013C780_textIdx = 0;
+s32 D_8013C784_textCount = 0;
+CutTextEntry *D_8013C7C8_textEntries = 0;
+RECT D_8013C770_textClutRect = { 448, 502, 16, 2 };
+u16 D_8013C788_savedTextClut[] = { 0 };
+s32 D_8013C7D0_cdReadBusy = 0;
+s32 D_8013C7E0_cdReadSectors = 0;
+s32 D_8013C7E4_cdReadDst = 0;
+s32 D_8013C7E8_cdReadLastSize = 0;
+s32 D_8013C7EC_savedReadyCallback = 0;
+s32 D_8013C7F0_jitterTimer = 90;
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 

@@ -99,15 +99,16 @@ s32 Ground_RingObjHeight_8004F458(RoomObj *obj, Vec3i *pos, s32 *height);
 s32 Ground_RampObjTest_8004F534(RoomObj *obj, Vec3i *pos, s32 *height);
 s32 Ground_CurvedRampQuadrant_8004FCAC(RoomObj *o, Vec3i *p, s32 m, s16 *out);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern GroundNode *D_800B8DB4_groundNodes;
-extern s16 *D_800B8DB0_groundGrid;
-extern s32 D_800AF3CC_groundSlopeX;
-extern s32 D_800AF3D0_groundSlopeZ;
-extern GroundHit *D_800AF3C4_hitRecord;
-extern AreaResult *D_800AF3C8_areaResult;
+s16 *D_800B8DB0_groundGrid;
+s32 D_800AF3CC_groundSlopeX = 0;
+s32 D_800AF3D0_groundSlopeZ = 0;
+GroundHit *D_800AF3C4_hitRecord = (GroundHit *)0x1F8003F0;
+AreaResult *D_800AF3C8_areaResult = (AreaResult *)0x1F8003D4;
 extern GroundShapeFn D_800AF260_groundShapes[];
-extern DiagonalOrients D_800A4ED0_diagonalOrients;
+DiagonalOrients D_800A4ED0_diagonalOrients = { 0, 1024, 2048, 3072 };
 
 s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
     s32 out[2];
@@ -993,6 +994,40 @@ s32 Ground_ShapeDiagonalHalf_8004F350(s16 shape, GroundBox *box, VECTOR *pos, s3
     *height = box->sizeY;
     return 1;
 }
+
+GroundShapeFn D_800AF260_groundShapes[] = {
+    Ground_ShapeFlat_8004E35C, Ground_ShapeFlat_8004E35C, Ground_ShapeFlat_8004E35C,
+    Ground_ShapeProbeStrip_8004E464, Ground_ShapeProbeStrip_8004E464, Ground_ShapeProbeStrip_8004E464,
+    Ground_ShapeProbeStrip_8004E464, Ground_ShapeSlope45_8004EA3C, Ground_ShapeSlope45_8004EA3C,
+    Ground_ShapeSlope45_8004EA3C, Ground_ShapeSlope45_8004EA3C, Ground_ShapeSlopeHalf_8004ED50,
+    Ground_ShapeSlopeHalf_8004ED50, Ground_ShapeSlopeHalf_8004ED50, Ground_ShapeSlopeHalf_8004ED50,
+    Ground_ShapeSlopeHalf_8004ED50, Ground_ShapeSlopeHalf_8004ED50, Ground_ShapeSlopeHalf_8004ED50,
+    Ground_ShapeSlopeHalf_8004ED50, Ground_ShapeSlopeQuarter_8004EEB4, Ground_ShapeSlopeQuarter_8004EEB4,
+    Ground_ShapeSlopeQuarter_8004EEB4, Ground_ShapeSlopeQuarter_8004EEB4, Ground_ShapeSlopeQuarter_8004EEB4,
+    Ground_ShapeSlopeQuarter_8004EEB4, Ground_ShapeSlopeQuarter_8004EEB4, Ground_ShapeSlopeQuarter_8004EEB4,
+    Ground_ShapeSlopeQuarter_8004EEB4, Ground_ShapeSlopeQuarter_8004EEB4, Ground_ShapeSlopeQuarter_8004EEB4,
+    Ground_ShapeSlopeQuarter_8004EEB4, Ground_ShapeSlopeQuarter_8004EEB4, Ground_ShapeSlopeQuarter_8004EEB4,
+    Ground_ShapeSlopeQuarter_8004EEB4, Ground_ShapeSlopeQuarter_8004EEB4, Ground_ShapeRound_8004EC5C,
+    Ground_ShapeRound_8004EC5C, Ground_ShapeRound_8004EC5C, (GroundShapeFn)Ground_ShapeDiagonalHalf_8004F350,
+    (GroundShapeFn)Ground_ShapeDiagonalHalf_8004F350, (GroundShapeFn)Ground_ShapeDiagonalHalf_8004F350,
+    (GroundShapeFn)Ground_ShapeDiagonalHalf_8004F350, Ground_ShapeProbeStrip_8004E464,
+    Ground_ShapeProbeStrip_8004E464, Ground_ShapeProbeStrip_8004E464, Ground_ShapeProbeStrip_8004E464,
+    Ground_ShapeProbeStripOffset_8004E65C, Ground_ShapeProbeStripOffset_8004E65C,
+    Ground_ShapeProbeStripOffset_8004E65C, Ground_ShapeProbeStripOffset_8004E65C,
+    Ground_ShapeProbeStripOffset_8004E65C, Ground_ShapeProbeStripOffset_8004E65C,
+    Ground_ShapeProbeStripOffset_8004E65C, Ground_ShapeProbeStripOffset_8004E65C, Ground_ShapeFlat_8004E35C,
+    (GroundShapeFn)Ground_ShapeProbeDiagonal_8004E918, (GroundShapeFn)Ground_ShapeProbeDiagonal_8004E918,
+    (GroundShapeFn)Ground_ShapeProbeDiagonal_8004E918, (GroundShapeFn)Ground_ShapeProbeDiagonal_8004E918,
+    Ground_ShapeRound_8004EC5C, Ground_ShapeFlat_8004E35C, Ground_ShapeFlat_8004E35C, Ground_ShapeFlat_8004E35C,
+    Ground_ShapeFlat_8004E35C, Ground_ShapeSlope45_8004EA3C, Ground_ShapeSlope45_8004EA3C,
+    Ground_ShapeSlope45_8004EA3C, Ground_ShapeSlope45_8004EA3C, Ground_ShapeFlat_8004E35C,
+    Ground_ShapeRound_8004EC5C, Ground_ShapeRound_8004EC5C, Ground_ShapeRound_8004EC5C, Ground_ShapeRound_8004EC5C,
+    Ground_ShapeRound_8004EC5C, Ground_ShapeProbeStrip_8004E464, Ground_ShapeProbeStrip_8004E464,
+    Ground_ShapeProbeStrip_8004E464, Ground_ShapeProbeStrip_8004E464, Ground_ShapeFlat_8004E35C,
+    Ground_ShapeFlat_8004E35C, Ground_ShapeFlat_8004E35C, Ground_ShapeFlat_8004E35C, Ground_ShapeRound_8004EC5C,
+    Ground_ShapeRound_8004EC5C, Ground_ShapeRound_8004EC5C, Ground_ShapeSlopeBox_8004F020,
+    Ground_ShapeSlopeBox_8004F020, Ground_ShapeSlopeBox_8004F020, Ground_ShapeSlopeBox_8004F020,
+};
 
 s32 Ground_RingObjHeight_8004F458(RoomObj *obj, Vec3i *pos, s32 *height) {
     s32 range;

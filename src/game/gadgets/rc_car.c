@@ -16,11 +16,15 @@
 #include "roommodel.h"
 #include "libgte.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s32 D_800F5B10_rcCarMoveX;
 extern s32 D_800F5B18_rcCarMoveZ;
 extern u8 D_800F5B40_rcCarDir[];
 extern GadgetModel D_800EC1D0_rcCarModel;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+RCCar D_800F5AE0_rcCar;
 
 // A 4 x s16 vector (an effect / shot position on the stack).
 typedef struct Vec8 {

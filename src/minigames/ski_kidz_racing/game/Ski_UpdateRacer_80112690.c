@@ -92,12 +92,13 @@ extern s16 D_8014050A_countdown __attribute__((section(".data")));
 // this file needs it.
 extern s8 D_8015F240_heightMap[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_80140374_leadLap;
-extern u8 D_801398C8_strWrongWay[];
-extern u8 D_801398D4_strFinalLap[];
-extern u8 D_801398E0_strNewRecord[];
-extern u8 D_801398F0_strReferenceRecord[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_80140374_leadLap = 0;
+u8 D_801398C8_strWrongWay[] = "\030WRONG WAY";
+u8 D_801398D4_strFinalLap[] = "\030\022FINAL LAP";
+u8 D_801398E0_strNewRecord[] = "\030\021NEW RECORD";
+u8 D_801398F0_strReferenceRecord[] = "\030\021REFERENCE RECORD";
 
 #define SIN(a) D_8013906C_sinTable[(a) & 0x3FF]
 #define COS(a) D_8013906C_sinTable[((a) + 0x100) & 0x3FF]

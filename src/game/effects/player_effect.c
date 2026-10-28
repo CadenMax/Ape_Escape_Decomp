@@ -36,7 +36,9 @@ extern void ApplyMatrixSV(void *, void *, void *);
 
 // Declared as `RingEffect D_800B1D08_ringTemplate1` (effect.h declares `u8 D_800B1D08_ringTemplate1[]`): the shipped
 // code in this file needs it.
-extern RingEffect D_800B1D08_ringTemplate1;
+RingEffect D_800B1D08_ringTemplate1 = {
+    { 0 }, 0, 0, 0, 32, 220, 0, 0, 0x7CAC, 40, 168, 31, 23, 3158064, { 0 }, 131586, 0, 16, 35, 20, 0, 0, 0, 0, 0,
+};
 
 // Declared as `u8 D_800B4E40_playerFootPoint[]` (player.h declares `SVECTOR D_800B4E40_playerFootPoint`): the shipped
 // code in this file needs it.
@@ -44,7 +46,7 @@ extern u8 D_800B4E40_playerFootPoint[];
 
 // Declared as `SVECTOR D_800B4E48_playerBodyPoint` (player.h declares `u8 D_800B4E48_playerBodyPoint[]`): the shipped
 // code in this file needs it.
-extern SVECTOR D_800B4E48_playerBodyPoint;
+SVECTOR D_800B4E48_playerBodyPoint = { 0 };
 
 // Effect_DrawGlow_8006AC50's scratchpad work area.
 typedef struct {
@@ -118,28 +120,70 @@ extern void func_8013F0C0(void);
 
 // ---- Glows, light column and impacts -------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u16 D_800B1970_glowCluts[];
-extern LightColumn D_800BAE28_lightColumn;
-extern RingEffect D_800B1974_lightColumnRings[];
-extern WaterEffect D_800BAE38_playerEffect;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u16 D_800B1970_glowCluts[] = { 0x7C2D, 0x7C6D };
+LightColumn D_800BAE28_lightColumn;
+RingEffect D_800B1974_lightColumnRings[] = {
+    {
+        { 0 }, -20, 0, 0, 32, 180, 160, -682, 0x7EAC, 120, 120, 63, 63, 2105376, { 0 }, 131586, -68, 24, 6, 16, 0,
+        0, 0, 0, 0,
+    },
+    {
+        { 0 }, 0, 0, 0, 32, 160, 130, 500, 0x7E6C, 0, 0, 63, 63, 3153952, { 0 }, 197122, -100, 20, 6, 16, 0, 0, 0,
+        0, 0,
+    },
+};
+WaterEffect D_800BAE38_playerEffect;
 extern s32 D_800BAE30; // set 0 by Player_ResetEffects_8006B83C; nothing reads it
 extern u16 D_800BAE3C_waterEffectSurfaceY;
 extern u8 D_800BAE3B_playerInWater;
 extern u32 D_800EC398_playerColourTarget;
 extern u16 D_800BAE3E_hurtEffectTimer;
-extern u8 D_800B1F54_twoStepJumpRing[];
+u8 D_800B1F54_twoStepJumpRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 248, 255, 0, 0, 0, 0, 32, 0, 32, 0, 0, 0, 91, 0, 172, 124, 192, 0, 47, 47, 40, 40, 40,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 0,
+    248, 255, 16, 0, 12, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 20, 0,
+    0, 0, 0, 0, 172, 126, 40, 168, 31, 14, 64, 64, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 0, 4, 0, 50, 0, 42, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 extern Vec3s D_800BAE44_captureEffectPos;
-extern CaptureEffect D_800BAE40_captureEffect;
-extern s32 D_800B1B6C_tiltedRingsTemplate;
-extern s32 D_800B1BC0_captureStartRing;
-extern s32 D_800B1B18_lateRingsTemplate;
-extern RingEffect D_800B1A1C_captureEndColumn[];
-extern SVECTOR D_800BAE20_warpInBoltPos;
-extern s32 D_800B1A70_warpOutColumn; // the same template as D_800B1A1C_captureEndColumn[1] (0x54 bytes each)
-extern RcSignalEmitter D_800BAE50_rcSignalEmitter;
+CaptureEffect D_800BAE40_captureEffect;
+s32 D_800B1B6C_tiltedRingsTemplate = 0;
+s32 D_800B1BC0_captureStartRing = 0;
+s32 D_800B1B18_lateRingsTemplate = 0;
+RingEffect D_800B1A1C_captureEndColumn[] = {
+    {
+        { 0 }, -200, 0, 0, 32, 128, 128, -2730, 0x7EEC, 40, 120, 31, 23, 4737096, { 0 }, 263172, -120, -16, -16,
+        16, 0, 0, 0, 0, 0,
+    },
+};
+SVECTOR D_800BAE20_warpInBoltPos;
+// the same template as D_800B1A1C_captureEndColumn[1] (0x54 bytes each)
+s32 D_800B1A70_warpOutColumn = 0;
+RcSignalEmitter D_800BAE50_rcSignalEmitter;
 extern SVECTOR *D_800EC19C_rcRemoteVerts;
-extern u8 D_800B1C80_signalStripTex[];
+u8 D_800B1C80_signalStripTex[] = { 172, 126, 60, 0, 72, 152, 47, 15, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u8 D_800B1E04_waterRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 30, 0, 0, 0, 85, 5, 172, 125, 0, 136, 39, 27, 60, 60, 60, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0,
+    0, 28, 0, 26, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 240, 255, 0, 0, 0, 0, 8, 0, 60, 0, 55,
+    0, 29, 251, 44, 124, 64, 0, 63, 51, 128, 90, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 6, 3, 0, 206, 255, 18, 0, 14, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 216, 255, 0, 0, 0, 0, 16, 0, 40, 0, 20, 0, 29, 255, 172, 125, 16, 0, 31, 59, 80, 89, 96, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 0, 211,
+    255, 18, 0, 10, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u8 D_800B1FFC_explosionDisc[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 20, 0, 0, 0, 0, 0, 172, 126, 0, 0, 63, 63, 66, 96, 80, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 6, 5, 0, 0, 0,
+    80, 0, 22, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 240, 255, 0, 0, 0, 0, 16, 0, 60, 0, 20, 0,
+    0, 248, 44, 124, 64, 0, 63, 63, 128, 128, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 5, 0, 230, 255, 39, 0, 20, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+s16 D_800B4E50_waterSurfaceY = 0;
 
 // Draws screen-aligned textured quads 0xD6 above pos (y grows down): 1 layer, or 4 when flag is set and the camera eye is within 0x335 of pos vertically; each layer is a pair of quads offset to either side along a direction that turns with the frame counter, randomly sized and tinted by mode (0 blue, 1 yellow-orange, 2 red). Callers: Title_DrawScene, Monkey_UpdateLamp_80039C58 and zako types 0x10/0x1B/0x30/0x42 in stage overlays.
 void Effect_DrawGlow_8006AC50(SVECTOR *pos, s32 mode, s32 flag) {

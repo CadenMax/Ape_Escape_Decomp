@@ -40,15 +40,20 @@ typedef struct {
     s16 yb[4];
 } Work;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_801385AC_hubMenuLabelRows[];
-extern u16 D_8013863C_charNameU[];
-extern Pic D_801385DC_hubMenuPics[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_801385AC_hubMenuLabelRows[] = { 0, 1, 2, 3, 4, 5, 6, 0, 1, 7, 5, 6 };
+u16 D_8013863C_charNameU[] = { 0, 0, 20, 0, 40, 0xFFFC, 68, 0, 88, 0, 108, 0, 128, 0 };
+Pic D_801385DC_hubMenuPics[] = {
+    { 0, 0, 0, 0, 0, 25 }, { 0, 0, 0, 28, 0, 24 }, { 0, 0, 0, 52, 0, 92 }, { 1, 96, 0, 0, 0, 78 },
+    { 1, 96, 0, 80, 0, 26 }, { 1, 96, 0, 112, 0, 31 }, { 1, 96, 0, 146, 0, 14 }, { 0, 0, 0, 0, 0, 25 },
+    { 0, 0, 0, 28, 0, 24 }, { 1, 96, 0, 166, 0, 18 }, { 1, 96, 0, 112, 0, 31 }, { 1, 96, 0, 146, 0, 14 },
+};
 extern u8 *D_80139948_gridLabels[];
 extern u8 *D_8013995C_courseNames[];
 extern u8 D_801402BC_vsStr[];
-extern s16 D_80138594_hubMenuSE[];
-extern s16 D_801385C4_hubMenuActions[];
+s16 D_80138594_hubMenuSE[] = { 0, 0, 3, 3, 0, 0, 0, 0, 0, 3, 0, 0 };
+s16 D_801385C4_hubMenuActions[] = { 0, 1, 2, 3, 4, 5, -1, 0, 1, 6, 5, -1 };
 
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;

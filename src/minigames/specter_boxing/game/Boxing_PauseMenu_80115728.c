@@ -8,11 +8,15 @@
 // Declared as taking flags as s32 (the definition takes u16): the shipped code in this file needs it.
 void Boxing_DrawMenu_801154EC(s32 *m, s32 flags, RECT *r);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u16 D_8012ED38_pauseMenu[];
 extern u16 D_8012ED44_pauseMenuTraining[];
 extern u16 D_8012ED50_pauseMenuVs[];
-extern u8 D_8012F198_pauseText[];
+u8 D_8012F198_pauseText[] = {
+    3, 255, 160, 128, 88, 0, 45, 0, 80, 0, 65, 0, 85, 0, 83, 0, 69, 0, 45, 0, 255, 255, 0, 0, 0, 255, 160, 128,
+    112, 0, 67, 0, 79, 0, 78, 0, 84, 0, 73, 0, 78, 0, 85, 0, 69, 0, 255, 255,
+};
 
 s32 Boxing_PauseMenu_80115728(void) {
     RECT r;

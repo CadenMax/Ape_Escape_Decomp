@@ -168,38 +168,99 @@ void Pause_DrawWobbleModel_800829C0(s32 x, s32 y);
 void Pause_HubStatusScreen_80082ACC(void);
 extern void SetPriority(u8 *, s32, s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_800BF030_cheatHistory;
-extern s32 D_800B2300_cheatCodes[];
-extern PauseState D_800BF034_pause;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_800BF030_cheatHistory;
+s32 D_800B2300_cheatCodes[] = { 303196037, 875845750, -2107555261, 1966507109, 826431096 };
+PauseState D_800BF034_pause;
 extern PauseState D_800BF034_pause;
 extern s16 D_800BF036_pauseTimer;
 extern u8 D_800F4D60_itemModel7[];
-extern PauseBlur D_800BF038_pauseBlur;
+PauseBlur D_800BF038_pauseBlur;
 extern s32 D_800BF03C_pauseBlurRow;
-extern BlurTap D_800B27D0_pauseBlurTaps[];
+BlurTap D_800B27D0_pauseBlurTaps[] = {
+    { -385, 0 }, { -384, 1 }, { -383, 0 }, { -1, 1 }, { 0, 2 }, { 1, 1 }, { 383, 0 }, { 384, 1 }, { 385, 0 },
+};
 extern GadgetHelp D_800B2678_gadgetHelp[];
-extern u8 D_800B2754_exitStagePrompt[];
-extern u8 D_800B2768_strEmpty[];
-extern u8 D_800B276C_yesLabel[];
-extern u8 D_800B2770_noLabel[];
-extern u8 D_800B2774_returnLabel[];
-extern u8 D_800B2794_retryLabel[];
-extern u8 D_800A61C4_strPacketFlow[];
-extern u32 D_800B27F4_slingAmmoIconUVs[];
+u8 D_800B2754_exitStagePrompt[] = {
+    20, 71, 56, 67, 255, 67, 55, 56, 66, 255, 66, 67, 48, 54, 52, 127, 0, 0, 0, 0,
+};
+u8 D_800B2768_strEmpty[] = "";
+u8 D_800B276C_yesLabel[] = { 40, 52, 66, 0 };
+u8 D_800B2770_noLabel[] = { 29, 62, 0, 0 };
+u8 D_800B2774_returnLabel[] = { 10, 9, 33, 52, 67, 68, 65, 61, 0, 0, 0, 0 };
+u8 D_800B2794_retryLabel[] = { 33, 52, 67, 65, 72, 0, 0, 0 };
+u8 D_800A61C4_strPacketFlow[] = "packet fllow!!\n";
+u32 D_800B27F4_slingAmmoIconUVs[] = { 0x742B40E0, 0x74AB40F0, 0x752B50E0 };
 extern s16 D_800F527C_ammoPanelIn;
-extern Vec2s D_800B2314_hudGadgetPos[]; // centre of each gadget button slot (the 32x32 button sprites are drawn at x - 0x10, y - 0x10)
-extern GadgetIcon D_800B2334_gadgetIcons[];
-extern PauseLabel D_800B2724_pauseLabels[];
-extern u8 D_800B2800_fontWidths[];
-extern s32 D_800BF040;
-extern u8 D_800B2718_digitChars[];
-extern u8 D_800B2780_stageLabel[];
-extern u8 D_800B2788_bestTimeLabel[];
-extern u8 D_800B279C_targetTimeLabel[];
-extern u8 D_800B27BC_ultraTimeLabel[];
+// centre of each gadget button slot (the 32x32 button sprites are drawn at x - 0x10, y - 0x10)
+Vec2s D_800B2314_hudGadgetPos[] = {
+    { 312, 40 }, { 286, 56 }, { 338, 56 }, { 312, 72 }, { 269, 32 }, { 240, 61 }, { 298, 61 }, { 269, 90 },
+};
+GadgetIcon D_800B2334_gadgetIcons[] = {
+    { 224, 96, 0x723B }, { 192, 96, 0x703B }, { 192, 128, 0x72FB }, { 128, 96, 0x71FB }, { 160, 96, 0x70FB },
+    { 224, 128, 0x71BB }, { 128, 128, 0x72BB }, { 160, 128, 0x727B }, { 224, 96, 0x723B }, { 128, 160, 0x713B },
+    { 0, 0, 0x782B }, { 64, 0, 0x762B }, { 0, 64, 0x776B }, { 64, 64, 0x772B }, { 34, 67, 0x3D44 },
+    { 255, 18, 0x443B }, { 49, 0, 0 }, { 18, 59, 0x3144 }, { 255, 72, 0x443E }, { 65, 255, 0x3D34 },
+    { 52, 60, 0x3438 }, { 66, 255, 0x3D30 }, { 51, 255, 0x4342 }, { 68, 61, 0x43FF }, { 55, 52, 0x3CFF },
+    { 62, 61, 0x343A }, { 72, 66, 172 }, { 34, 70, 0x3D38 }, { 54, 255, 0x3743 }, { 52, 255, 0x3B12 },
+    { 68, 49, 0x30FF }, { 65, 62, 0x3D44 }, { 51, 255, 0x3E35 }, { 65, 255, 0xFF30 }, { 109, 122, 0xFF6A },
+    { 48, 67, 0x3043 }, { 50, 58, 126 }, { 0 }, { 0 }, { 35, 56, 0x343C }, { 255, 29, 0x4334 }, { 0 },
+    { 40, 62, 0xFF44 }, { 50, 48, 0xBB3D }, { 67, 255, 0x3032 }, { 67, 50, 0xFF37 }, { 60, 62, 0x3A3D },
+    { 52, 72, 0xFF42 }, { 70, 56, 0x3743 }, { 62, 68, 67 }, { 72, 62, 0x4144 }, { 255, 29, 0x4334 }, { 126, 0, 0 },
+    { 26, 52, 0x3F34 }, { 255, 56, 0xFF43 }, { 70, 56, 0x3743 }, { 255, 72, 0x443E }, { 255, 48, 0xFF43 },
+    { 48, 59, 0xFF3B }, { 67, 56, 0x343C }, { 66, 126, 0 }, { 0 }, { 28, 62, 0x3A3D }, { 52, 72, 0x21FF },
+    { 48, 51, 0x4130 }, { 0 }, { 35, 55, 0xFF34 }, { 28, 62, 0x3A3D }, { 52, 72, 0x21FF }, { 48, 51, 0x4130 },
+    { 255, 67, 0x3041 }, { 50, 58, 0xFF42 }, { 51, 62, 0x3D46 }, { 0 }, { 67, 55, 0x423E }, { 52, 255, 0x343F },
+    { 66, 58, 0xFF48 }, { 60, 62, 0x3A3D }, { 52, 72, 0xAC42 }, { 0 }, { 31, 65, 0x4234 }, { 66, 255, 0x6C1B },
+    { 255, 49, 0x4344 }, { 67, 62, 0xFF3D }, { 53, 62, 0xFF41 }, { 48, 255, 0x3B32 }, { 62, 66, 0x8B34 },
+    { 68, 63, 0x45FF }, { 56, 52, 0xAC46 }, { 0 }, { 0 }, { 34, 59, 0x3D38 }, { 54, 66, 0x3E37 }, { 67, 0, 0 },
+    { 36, 66, 0xFF34 }, { 67, 55, 0xFF34 }, { 34, 59, 0x3D38 }, { 54, 66, 0x3E37 }, { 67, 255, 0x3E35 },
+    { 65, 255, 0x3E3B }, { 61, 54, 0x33FF }, { 56, 66, 0x3043 }, { 61, 50, 52 }, { 48, 67, 0x3043 },
+    { 50, 58, 0xAC42 }, { 255, 31, 0x3B44 }, { 59, 255, 0x3743 }, { 52, 255, 0x3841 }, { 54, 55, 0xFF43 },
+    { 66, 67, 0x3238 }, { 58, 255, 0 }, { 67, 62, 0x3046 }, { 65, 51, 0xFF42 }, { 72, 62, 0xFF44 },
+    { 48, 61, 0xFF33 }, { 59, 52, 0xFF43 }, { 56, 67, 0x36FF }, { 62, 126, 255 }, { 31, 65, 0x4234 },
+    { 66, 255, 0x6C1B }, { 255, 49, 0x4344 }, { 67, 62, 0xFF3D }, { 53, 62, 0xFF41 }, { 67, 48, 0x3641 },
+    { 52, 67, 0x3D38 }, { 54, 172, 0 }, { 19, 48, 0x3742 }, { 255, 23, 0x3E3E }, { 63, 0, 0 }, { 34, 63, 0x3D38 },
+    { 255, 67, 0x3437 }, { 255, 19, 0x4230 }, { 55, 255, 0x3E17 }, { 62, 63, 0x41FF }, { 62, 68, 0x333D },
+    { 255, 48, 0x333D }, { 255, 65, 0x443E }, { 61, 51, 0 }, { 67, 62, 0x32FF }, { 65, 52, 0x4330 },
+    { 52, 255, 0xFF30 }, { 66, 55, 0x3438 }, { 59, 51, 172 }, { 40, 62, 0xBB44 }, { 59, 59, 0x41FF },
+    { 68, 61, 0x35FF }, { 48, 66, 0x3443 }, { 65, 255, 0x3E43 }, { 62, 126, 0 }, { 0 }, { 31, 65, 0x3F3E },
+    { 52, 59, 0x343B }, { 65, 0, 0 }, { 33, 62, 0x3043 }, { 67, 52, 0x43FF }, { 55, 52, 0x1FFF },
+    { 65, 62, 0x343F }, { 59, 59, 0x4134 }, { 255, 53, 0x413E }, { 0 }, { 48, 61, 0x44FF }, { 63, 59, 0x3538 },
+    { 67, 56, 0x363D }, { 255, 52, 0x3F47 }, { 52, 65, 0x3438 }, { 61, 50, 0x7E34 }, { 0 }, { 0 }, { 0 },
+    { 33, 18, 0x12FF }, { 48, 65, 0 }, { 16, 255, 0x3021 }, { 51, 56, 0x8B3E }, { 18, 62, 0x433D },
+    { 65, 62, 0x3B3B }, { 52, 51, 0x12FF }, { 48, 65, 126 }, { 24, 67, 0x42BB }, { 255, 65, 0x3034 },
+    { 59, 59, 0xFF48 }, { 53, 68, 0xFF3D }, { 16, 29, 0xFF13 }, { 56, 67, 0x3BBB }, { 59, 255, 0x3436 },
+    { 67, 255, 0x3D38 }, { 67, 62, 0 }, { 48, 65, 0x3034 }, { 66, 255, 0x3E43 }, { 62, 255, 0x3C42 },
+    { 48, 59, 0xFF3B }, { 53, 62, 0xFF41 }, { 72, 62, 0x7E44 }, { 0 }, { 0 }, { 28, 48, 0x3836 },
+    { 50, 255, 0x441F }, { 61, 50, 55 }, { 31, 68, 0x3742 }, { 255, 56, 0xFF43 }, { 62, 68, 0xFF43 },
+    { 23, 16, 0x1321 }, { 255, 53, 0x413E }, { 255, 48, 0 }, { 63, 62, 0x3446 }, { 65, 53, 0x3B44 },
+    { 255, 63, 0x3D44 }, { 50, 55, 172 }, { 0 }, { 0 },
+};
+PauseLabel D_800B2724_pauseLabels[] = {
+    { 128, 60, 128, 60, 0x79EB0080 }, { 40, 110, 40, 110, 0x79EB3080 }, { 220, 110, 220, 110, 0x79EB2080 },
+    { 128, 170, 128, 170, 0x79EB1080 },
+};
+u8 D_800B2800_fontWidths[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 11, 13, 12, 11, 10, 13, 11, 7, 10, 13, 10, 13, 13, 14, 12,
+    13, 12, 12, 11, 11, 12, 15, 12, 12, 10, 0, 0, 0, 0, 0, 0, 11, 11, 10, 11, 11, 7, 11, 10, 6, 6, 10, 6, 14, 10,
+    11, 11, 11, 8, 10, 8, 10, 11, 13, 11, 11, 10, 0, 0, 0, 0, 0, 0, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 13, 11, 6, 14, 13, 12, 12, 10, 11, 0, 15, 15, 15, 15, 15, 15, 13, 10, 8, 9, 9, 9, 9, 0, 0, 0,
+    15, 15, 15, 15, 15, 15, 14, 10, 7, 9, 9, 9, 12, 13, 15, 0, 15, 15, 15, 15, 15, 15, 10, 10, 7, 9, 11, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15, 15, 8, 10, 15, 9, 9, 11, 13, 11, 15, 15, 15, 15, 15, 15, 15, 15, 9, 15, 15, 7,
+    15, 11, 15, 15, 15, 15, 15, 7, 15, 15, 15, 15, 9, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    9, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 7,
+};
+s32 D_800BF040;
+u8 D_800B2718_digitChars[] = { 106, 107, 108, 109, 110, 111, 122, 123, 124, 125, 0, 0 };
+u8 D_800B2780_stageLabel[] = { 34, 67, 48, 54, 52, 0, 0, 0 };
+u8 D_800B2788_bestTimeLabel[] = { 17, 52, 66, 67, 255, 67, 56, 60, 52, 0, 0, 0 };
+u8 D_800B279C_targetTimeLabel[] = { 35, 48, 65, 54, 52, 67, 255, 35, 56, 60, 52, 0 };
+u8 D_800B27BC_ultraTimeLabel[] = { 36, 59, 67, 65, 48, 255, 67, 56, 60, 52, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 extern s32 D_800F4DC0_itemModel13;
-extern u8 D_800B27A8_successRateLabel[];
+u8 D_800B27A8_successRateLabel[] = { 34, 68, 50, 50, 52, 66, 66, 255, 33, 48, 67, 52, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 // Link primitive p in front of OT entry ot (include/tag24.h), the OT entry (and in addpBothM the primitive)
 // as a memory operand.
@@ -232,6 +293,65 @@ typedef union {
     ModeSprt *modeSprt;
     PolyF4 *polyF4;
 } PacketCursor2;
+
+GadgetHelp D_800B2678_gadgetHelp[] = {
+    {
+        {
+            (u8 *)&D_800B2334_gadgetIcons[14], (u8 *)&D_800B2334_gadgetIcons[17],
+            (u8 *)&D_800B2334_gadgetIcons[27], (u8 *)&D_800B2334_gadgetIcons[37],
+            (u8 *)&D_800B2334_gadgetIcons[38],
+        },
+    },
+    {
+        {
+            (u8 *)&D_800B2334_gadgetIcons[39], (u8 *)&D_800B2334_gadgetIcons[42],
+            (u8 *)&D_800B2334_gadgetIcons[50], (u8 *)&D_800B2334_gadgetIcons[53],
+            (u8 *)&D_800B2334_gadgetIcons[61],
+        },
+    },
+    {
+        {
+            (u8 *)&D_800B2334_gadgetIcons[62], (u8 *)&D_800B2334_gadgetIcons[66],
+            (u8 *)&D_800B2334_gadgetIcons[74], (u8 *)&D_800B2334_gadgetIcons[80],
+            (u8 *)&D_800B2334_gadgetIcons[90],
+        },
+    },
+    {
+        {
+            (u8 *)&D_800B2334_gadgetIcons[91], (u8 *)&D_800B2334_gadgetIcons[94],
+            (u8 *)&D_800B2334_gadgetIcons[103], (u8 *)&D_800B2334_gadgetIcons[111],
+            (u8 *)&D_800B2334_gadgetIcons[118],
+        },
+    },
+    {
+        {
+            (u8 *)&D_800B2334_gadgetIcons[126], (u8 *)&D_800B2334_gadgetIcons[129],
+            (u8 *)&D_800B2334_gadgetIcons[138], (u8 *)&D_800B2334_gadgetIcons[143],
+            (u8 *)&D_800B2334_gadgetIcons[149],
+        },
+    },
+    {
+        {
+            (u8 *)&D_800B2334_gadgetIcons[194], (u8 *)&D_800B2334_gadgetIcons[197],
+            (u8 *)&D_800B2334_gadgetIcons[203], (u8 *)&D_800B2334_gadgetIcons[207],
+            (u8 *)&D_800B2334_gadgetIcons[208],
+        },
+    },
+    {
+        {
+            (u8 *)&D_800B2334_gadgetIcons[150], (u8 *)&D_800B2334_gadgetIcons[153],
+            (u8 *)&D_800B2334_gadgetIcons[160], (u8 *)&D_800B2334_gadgetIcons[167],
+            (u8 *)&D_800B2334_gadgetIcons[168],
+        },
+    },
+    {
+        {
+            (u8 *)&D_800B2334_gadgetIcons[169], (u8 *)&D_800B2334_gadgetIcons[171],
+            (u8 *)&D_800B2334_gadgetIcons[177], (u8 *)&D_800B2334_gadgetIcons[186],
+            (u8 *)&D_800B2334_gadgetIcons[193],
+        },
+    },
+};
 
 void Pause_ResetCheat_8007F460(void) {
     D_800BF030_cheatHistory = 0;

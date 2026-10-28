@@ -35,12 +35,13 @@ typedef struct Holder {
 extern s32 func_8002F220(void);
 extern void func_8002F270(s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Holder *D_80141BA0_sysToT;
-extern s32 *D_80141BB0_mainTcb;
-extern s32 **D_80141BB4_currentTcbSlot;
-extern s32 D_80141BB8_threadId;
-extern s16 D_80141BBC_threadActive;
+s32 *D_80141BB0_mainTcb = 0;
+s32 **D_80141BB4_currentTcbSlot = 0;
+s32 D_80141BB8_threadId = 0;
+s16 D_80141BBC_threadActive = 0;
 
 s32 CardMenu_ThreadStart_80141A40(s32 entry) {
     Entry *p;

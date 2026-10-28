@@ -20,12 +20,18 @@
 // SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void ApplyMatrixSV(void *, void *, void *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern PadRecv D_800E53B2_padBufPort2;
 extern s32 D_800E5554_padFlags;
 extern u8 D_800E5528_padMotor0;
 extern u8 D_800E5529_padMotor1;
 extern u8 D_800E5564_padLeftDir[]; // not used by the code: declared for the name of this address (docs/naming.md)
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s32 D_800A8B34_demoInputIdx = 0;
+PadRecv D_800E5390_padBufs[2];
+Pad D_800E53E0_pad;
 
 // A demo input record (D_800A8B30_demoInput).
 typedef struct {
@@ -35,7 +41,7 @@ typedef struct {
 
 // Declared as `DemoInputRec *D_800A8B30_demoInput` (pad.h declares `void *D_800A8B30_demoInput`): the shipped code in
 // this file needs it.
-extern DemoInputRec *D_800A8B30_demoInput;
+DemoInputRec *D_800A8B30_demoInput = (DemoInputRec *)0x801A0800;
 
 s32 Pad_WaitStable_80012FA4(void);
 

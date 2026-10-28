@@ -26,8 +26,9 @@ typedef struct CountdownBanner {
 // An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length;
 // read and written as libgpu.h's P_TAG.
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern CountdownBanner D_800E0880_countdown;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+CountdownBanner D_800E0880_countdown;
 
 void Countdown_SetDigit_80098410(s32 digit) {
     D_800E0880_countdown.state = digit;

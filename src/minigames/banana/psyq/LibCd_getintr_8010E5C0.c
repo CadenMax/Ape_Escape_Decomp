@@ -9,15 +9,21 @@
 // file needs it.
 extern s32 D_80117700_cdStatus;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_801178B8_cdAckSetsStatus[]; // per CD command, 32 words: nonzero = an Acknowledge interrupt (intr 3, cdIntrNames) stores result bytes 0/1 in cdStatus/cdStatus1; 0 only for commands 0x10/0x11 (GetlocL/GetlocP)
-extern s32 D_801177B8_ComAttr[];
-extern s32 D_80117708_cdShellOpenCount;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+// per CD command, 32 words: nonzero = an Acknowledge interrupt (intr 3, cdIntrNames) stores result bytes 0/1 in cdStatus/cdStatus1; 0 only for commands 0x10/0x11 (GetlocL/GetlocP)
+s32 D_801178B8_cdAckSetsStatus[] = {
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+};
+s32 D_801177B8_ComAttr[] = {
+    0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+};
+s32 D_80117708_cdShellOpenCount = 0;
 extern u8 D_8011A6B8_cdDataEndResult[];
-extern char D_801009B0_diskErrorStr[];
-extern char D_801009BC_cdComErrorFmt[];
-extern char D_801009D8_cdUnknownIntrStr[];
-extern char D_801009EC_cdUnknownIntrNumFmt[];
+char D_801009B0_diskErrorStr[] = "DiskError: ";
+char D_801009BC_cdComErrorFmt[] = "com=%s,code=(%02x:%02x)\n";
+char D_801009D8_cdUnknownIntrStr[] = "CDROM: unknown intr";
+char D_801009EC_cdUnknownIntrNumFmt[] = "(%d)\n";
 
 // D_801179D0_cdIntrStatus, declared u8[] where the other libcd functions index it: as a struct here, because the
 // bytes fold the member offset into the store (sb 1(v0)), which an array element folds into the address

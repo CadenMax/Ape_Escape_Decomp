@@ -177,12 +177,13 @@ void ZakoAI_Type52_DrawBolts_8013FA20(void);
 
 // ---- Zako type 0x11 -------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_801426C0_effectSpawnParams[];
-extern u8 D_801426CC_type11DeathChunks[];
+u8 D_801426CC_type11DeathChunks[] = { 8, 1, 6, 18, 183, 60, 24, 0, 129, 0, 64, 64 };
 extern Type4EClearLeavesEntry D_80142860_type4ELeaves[64];
-extern SVECTOR D_801426D8_leafQuadVerts[];
-extern SVECTOR D_801426F0_leafQuadVert3;
+SVECTOR D_801426D8_leafQuadVerts[] = { { -22, 0, -22, 0 }, { 22, 0, -22, 0 }, { -22, 0, 22, 0 } };
+SVECTOR D_801426F0_leafQuadVert3 = { 22, 0, 22, 0 };
 extern s32 D_80143160_type4EPartHits;
 extern s32 D_80143164_type4EAttackSide;
 extern s32 D_80143168_type4EHitCooldown;

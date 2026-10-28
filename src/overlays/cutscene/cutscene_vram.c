@@ -30,10 +30,14 @@ extern void SetDrawMove(u8 *, RECT *, s32, s32);
 // in this file needs it.
 extern void SetDrawStp(u8 *, s32);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s32 D_8013C850_savedVramRectCount;
-extern RECT D_8013C820_savedVramRects[];
-extern RECT D_8013C810_vramStripRect;
+RECT D_8013C820_savedVramRects[] = {
+    { 384, 256, 64, 256 }, { 640, 256, 64, 256 }, { 896, 0, 64, 256 }, { 960, 0, 64, 256 }, { 896, 256, 64, 256 },
+    { 960, 256, 64, 256 },
+};
+RECT D_8013C810_vramStripRect = { 0, 0, 64, 256 };
 
 #define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
 

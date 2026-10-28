@@ -9,9 +9,10 @@
 #include "game.h"
 #include "libgpu.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 D_8013C5F0_splitSpeed;
-extern s16 D_8013C5F2_splitOffset;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 D_8013C5F0_splitSpeed = 0;
+s16 D_8013C5F2_splitOffset = 0;
 
 typedef struct Struct8013A020Arg {
     u8 unk0[4];

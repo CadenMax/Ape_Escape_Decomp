@@ -18,8 +18,15 @@ extern DISPENV D_80179C58_dispEnvs[2];
 // this file needs it.
 extern DRAWENV D_80179C80_drawEnvs[2];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_801383C4_menuBgColors[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_801383C4_menuBgColors[] = {
+    16253034, 4718775, 7864448, 13107312, 4718792, 7864448, 5243135, 4718704, 6291568, 0, 0, 0, 2097176, 40, 0,
+    16253034, 4718775, 7864448, 4784133, 2621524, 6881382, 5243135, 4718704, 6291568, 3801224, 2621485, 6881382,
+    2097176, 40, 0, 16253034, 5243063, 8912960, 13107312, 5243080, 8912960, 5243135, 5242992, 8912960, 0, 0, 0,
+    2097176, 40, 0, 16253034, 5243063, 8912960, 4784133, 3670100, 7864352, 5243135, 5242992, 8912960, 3801224,
+    2621485, 6291472, 2097176, 40, 0,
+};
 
 typedef struct {
     s16 r0, g0, b0, r1, g1, b1;

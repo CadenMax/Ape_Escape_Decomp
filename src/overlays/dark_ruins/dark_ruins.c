@@ -78,13 +78,14 @@ typedef struct {
     s32 spinAdd;                        // +0x20 of D_801413F0_type20Stack: degrees per frame added to the base spin of 3; +2 after each knockout
 } Type20Stack;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 D_80141248_type1FDeathChunks[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 D_80141248_type1FDeathChunks[] = { 20, 12, 31, 94, 248, 58, 14, 0, 224, 0, 64, 64 };
 extern ZakoType1AShot D_80141418_type1AShots[];
 extern u8 D_80141254_type1ADeathChunks[];
 extern Type20Stack D_801413F0_type20Stack;
 extern s32 D_80141408_type20StackSpin;
-extern s32 D_801413E8_fanSe;
+s32 D_801413E8_fanSe = -1;
 extern u8 D_80141240_fanPuffEffect[];
 
 static inline void set_y(RoomObj *o, s16 y) {

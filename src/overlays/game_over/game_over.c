@@ -146,18 +146,25 @@ typedef struct { char pad[0x48]; s32 variantIndex,xaTrack,d,startDelay; } State;
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(s32 *, UnkD *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern RECT D_80136DF0_clearRect;
-extern u16 D_80136E30_timer;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+RECT D_80136DF0_clearRect = { 0, 0, 384, 512 };
+u16 D_80136E30_timer = 0;
 extern u8 D_80136E34_loadList[];
 extern Cam D_80137010_camera;
 extern ScriptModel D_80136F00_models[];
 extern Unk80136F88 D_80136F88_character;
 extern s32 D_80137060_variantCharacterY;
 extern s32 D_80137058_variantIndex;
-extern Entry D_80136E4C_variants[];
+Entry D_80136E4C_variants[] = {
+    { 1, 47, 180, 0, 69, 0 }, { 0x101, 48, 180, 0, 69, 0 }, { 1, 46, 180, 0, 69, 0 }, { 0x102, 51, 180, 0, 70, 0 },
+    { 0x102, 52, 180, 0, 70, 0 }, { 0x102, 53, 180, 0, 70, 0 }, { 3, 43, 180, 0, 71, 0 },
+    { 0x103, 44, 180, 0, 71, 0 }, { 0x203, 45, 180, 0, 71, 0 }, { 4, 49, 230, 0, 72, 0 },
+    { 0x104, 50, 230, 0, 72, 0 }, { 5, 54, 180, 128, 73, 0 }, { 0x105, 55, 180, 128, 73, 0 },
+    { 0x205, 56, 180, 128, 73, 0 },
+};
 extern void *D_8013705C_xaTrack;
-extern u16 D_80136E3C_loadListModelFile;
+u16 D_80136E3C_loadListModelFile = 69;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 

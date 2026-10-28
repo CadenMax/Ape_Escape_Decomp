@@ -2,13 +2,14 @@
 #include "libgpu.h"
 #include "banana.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 D_80118CC9_partsLoaded;
-extern char D_80100078_headTimName[];
-extern char D_80100084_bodyTimName[];
-extern char D_80100090_ponponTimName[];
-extern char D_8010009C_leftTimName[];
-extern char D_801000A8_rightTimName[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 D_80118CC9_partsLoaded = 0;
+char D_80100078_headTimName[] = "HEAD.TIM";
+char D_80100084_bodyTimName[] = "BODY.TIM";
+char D_80100090_ponponTimName[] = "PONPON.TIM";
+char D_8010009C_leftTimName[] = "LEFT.TIM";
+char D_801000A8_rightTimName[] = "RIGHT.TIM";
 
 #define SETUV(p, u, v, w, h) \
     (p)->u0 = (u);           \

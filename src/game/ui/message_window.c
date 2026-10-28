@@ -39,8 +39,9 @@ typedef struct MessageWindow {
 void MessageWindow_Step_8008E0DC(void);
 void MessageWindow_DrawFrame_8008E31C(void);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern MessageWindow D_800F5AC0_messageWindow;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+MessageWindow D_800F5AC0_messageWindow;
 
 void MessageWindow_Reset_8008DFC0(void) {
     D_800F5AC0_messageWindow.state = 0;

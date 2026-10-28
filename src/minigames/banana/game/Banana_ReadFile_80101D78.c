@@ -3,9 +3,10 @@
 #include "mini3_libcd.h"
 #include "libc.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern char D_80118CB8_pathFmt[];
-extern char D_8010003C_cdPrefix[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+char D_80118CB8_pathFmt[] = "%s%s;1";
+char D_8010003C_cdPrefix[] = "\\MINIGAME\\MINI3\\";
 
 void Banana_ReadFile_80101D78(char *name, void *dst, u32 size) {
     CdlFILE fp;

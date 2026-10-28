@@ -2,13 +2,14 @@
 #include "libgpu.h"
 #include "ski.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s16 D_801403DE_timClutX;
-extern s16 D_801403E0_timClutY;
-extern s16 D_801403DC_timClutW;
-extern s16 D_801403D2_timClutH;
-extern s16 D_801403EA_timImageX;
-extern s16 D_801403EC_timImageY;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s16 D_801403DE_timClutX = 0;
+s16 D_801403E0_timClutY = 0;
+s16 D_801403DC_timClutW = 0;
+s16 D_801403D2_timClutH = 0;
+s16 D_801403EA_timImageX = 0;
+s16 D_801403EC_timImageY = 0;
 
 // A TIM CLUT or image block header: the block's byte length, then its VRAM rectangle.
 typedef struct {

@@ -187,20 +187,25 @@ typedef struct {
 
 // Declared as `TexInfo D_800B1C70_boltStripTex` (effect.h declares `u8 D_800B1C70_boltStripTex[]`): the shipped code in
 // this file needs it.
-extern TexInfo D_800B1C70_boltStripTex;
+TexInfo D_800B1C70_boltStripTex = { 0x7E2C, 60, 0, 136, 39, 27 };
 
 // ---- Puffs ---------------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern PuffBytes D_800BAE60_puffs[32];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+PuffBytes D_800BAE60_puffs[32];
 extern HoopGlow D_800F4F90_hoopRingGlow[];
-extern Spark D_800BAF60_streaks[8];
+Spark D_800BAF60_streaks[8];
 extern Glow D_800F50D0_glows[8];
-extern WaterGlow D_800F4F50_waterGlows[8];
-extern u8 D_800B1C20_puffNext;
-extern u8 D_800B1C21_streakNext;
-extern GlowTex D_800B1C24_sphereTextures[];
-extern u8 D_800B1C54_glowNext;
+WaterGlow D_800F4F50_waterGlows[8];
+u8 D_800B1C20_puffNext = 0;
+u8 D_800B1C21_streakNext = 0;
+GlowTex D_800B1C24_sphereTextures[] = {
+    { 0x7C2C, 136, 136, 31, 31 }, { 0x7DAC, 0, 0, 63, 63 }, { 0x7D6C, 72, 184, 47, 31 },
+    { 0x7EEC, 72, 120, 47, 31 }, { 0x7EAC, 120, 120, 63, 63 }, { 0x7E6C, 72, 120, 47, 31 },
+    { 0x7EEC, 72, 152, 47, 31 }, { 0x7DAC, 0, 136, 32, 27 },
+};
+u8 D_800B1C54_glowNext = 0;
 
 // Adds a puff {pos, life 9, variant} to the 32-slot ring D_800BAE60_puffs drawn by Effect_UpdatePuffs_8006D608. Wrapped by Effect_SpawnPuff_8006D5A8 (0), Effect_SpawnPuffStill_8006D5C8 (1) and Effect_SpawnPuffSmall_8006D5E8 (2).
 void Effect_AddPuff_8006D520(PuffBytes *pos, s32 variant) {

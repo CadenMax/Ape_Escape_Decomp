@@ -27,12 +27,20 @@ typedef struct {
     s16 var1;                           // first variable slot (reserved by FF51): ModeSelect writes "1"/"2" (((cur - 3) & 1) + 0x31), but this record has no FF41 code, so it is not drawn
 } Txt;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 *D_80135C4C_strAdviceReturn[2];
-extern s16 D_8012CFFC_carouselSpin[];
-extern Txt D_8012F440_noAnalogText[];
-extern u8 *D_8012D020_modeNames[];
+s16 D_8012CFFC_carouselSpin[] = { 0, -3, -5, -1, 4, 10, 17, 25, 34, 44, 55, 67, 80, 94, 109, 125, 128, 0 };
+Txt D_8012F440_noAnalogText[] = {
+    { -175, 0 }, { -253, -32640 }, { 80, 78 }, { 111, 32 }, { 97, 110 }, { 97, 108 }, { 111, 103 },
+    { -253, -32576 }, { 100, 99 }, { 111, 110 },
+};
+u8 *D_8012D020_modeNames[] = {
+    (u8 *)&D_8012F044_boxerNames[142], (u8 *)&D_8012F044_boxerNames[150], (u8 *)&D_8012F044_boxerNames[156],
+};
 extern s16 D_8012D02C_modeActions[];
+
+u8 *D_80135C4C_strAdviceReturn[2] = { (u8 *)&D_8012F044_boxerNames[162], (u8 *)&D_8012F044_boxerNames[167] };
 
 s16 Boxing_ModeSelect_8010F348(s16 initial) {
     u8 *bufs[6];

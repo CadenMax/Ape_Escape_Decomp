@@ -52,13 +52,14 @@ typedef struct {
 
 // ---- Debug commands ------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern ZakoMenuItem D_800AF670_zakoMenuItems[];
-extern ZakoMenuItem *D_800B0184_debugMenuZakoValue;
-extern char D_800A53D8_strFmtBracketD[];
-extern char D_800A53E0_strO[];
-extern char D_800A53E4_strDash[];
-extern char D_800A53E8_strFmtD[];
+ZakoMenuItem *D_800B0184_debugMenuZakoValue = D_800AF670_zakoMenuItems;
+char D_800A53D8_strFmtBracketD[] = "[%d]";
+char D_800A53E0_strO[] = "o";
+char D_800A53E4_strDash[] = "-";
+char D_800A53E8_strFmtD[] = "%d";
 
 // No callers: when enable != 0 kills (Zako_Kill(o, 0)) every active slot with flags.hasColl (bit 14)
 s32 Zako_KillAllWithCollider_80058720(s32 enable) {

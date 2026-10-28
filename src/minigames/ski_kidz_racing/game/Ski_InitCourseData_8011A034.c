@@ -10,7 +10,7 @@ extern u8 D_80155940_terrainFogColors[128][256];
 
 // Declared as `SkiCourseNode *D_801404A8_courseNodes` (ski.h declares `SkiCourseNode *D_801404A8_courseNodes
 // __attribute__((section(".data")))`): the shipped code in this file needs it.
-extern SkiCourseNode *D_801404A8_courseNodes;
+SkiCourseNode *D_801404A8_courseNodes = 0;
 
 typedef struct Col {
     u8 pad0[0xC];
@@ -57,11 +57,20 @@ typedef struct Hdr {
     u16 nodeCount;                      // number of course nodes
 } Hdr;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern Col D_801386DC[]; // per course, 0x12 bytes each; only r/g/b (+0xC) are read, to build D_80140488
-extern u32 D_80140488; // 0x40000000 | the course's B << 16 | G << 8 | R (D_801386DC); nothing reads it
-extern CellGrid *D_80140494_cellGrid;
-extern u16 D_8014049C; // the course header's +0xE (Hdr.unkE); nothing reads it
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+// per course, 0x12 bytes each; only r/g/b (+0xC) are read, to build D_80140488
+Col D_801386DC[] = {
+    { { 112, 0, 212, 0, 176, 0, 248, 0, 255, 0, 236, 0 }, 128, 140, 160 },
+    { { 224, 0, 168, 0, 196, 0, 255, 0, 240, 0, 248, 0 }, 160, 140, 190 },
+    { { 144, 0, 144, 0, 232, 0, 240, 0, 240, 0, 255, 0 }, 140, 160, 190 },
+    { { 224, 0, 168, 0, 196, 0, 255, 0, 240, 0, 248, 0 }, 160, 140, 190 },
+};
+// 0x40000000 | the course's B << 16 | G << 8 | R (D_801386DC); nothing reads it
+u32 D_80140488 = 0;
+CellGrid *D_80140494_cellGrid = 0;
+// the course header's +0xE (Hdr.unkE); nothing reads it
+u16 D_8014049C = 0;
 
 void Ski_InitCourseData_8011A034(s16 idx) {
     s16 i;

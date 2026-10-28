@@ -14,8 +14,9 @@
 #include "libgte.h"
 #include "roommodel.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u16 D_8013C800_glowCluts[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u16 D_8013C800_glowCluts[] = { 0x7C2D, 0x7C6D, 0, 0, 0, 0, 0, 0 };
 
 typedef struct {
     SVECTOR v;

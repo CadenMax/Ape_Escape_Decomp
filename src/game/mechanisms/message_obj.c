@@ -84,8 +84,9 @@ typedef struct {
     s32 unkC;
 } CdReadParam;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern MessageObjs D_800BBD10_messageObjs;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+MessageObjs D_800BBD10_messageObjs;
 extern u8 D_800BBE59_messageReadState;
 extern MessageEntryFields D_800BBDF4_messageEntries[];
 extern MessageObjModel D_800BBD14_messageModel;

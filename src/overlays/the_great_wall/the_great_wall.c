@@ -31,9 +31,18 @@ CollisionShape *Collision_AllocShape_80072280(s32, s32, s32, s32);
 // Declared as taking 2 arguments (the definition takes 1): the shipped code in this file needs it.
 s32 Sound_PlaySE_800878D0(s32, RoomObj *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 D_80141B54_hitRings[];
-extern u8 D_80141B00_type3DLandRings[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 D_80141B54_hitRings[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 192, 0, 0, 0, 91, 0, 172, 124, 40, 168, 31, 14, 80, 80, 84, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0,
+    0, 32, 0, 44, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u8 D_80141B00_type3DLandRings[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 64, 0, 128, 0, 0, 0, 172, 124, 0, 136, 39, 27, 86, 86, 86, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 0, 0,
+    0, 40, 0, 60, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 extern s32 D_80141BA8_type34Se[];
 
 typedef struct SPad {

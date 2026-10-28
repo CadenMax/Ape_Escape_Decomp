@@ -41,11 +41,12 @@ extern s16 D_80135D74_rightStickX[2];
 // this file needs it.
 extern s16 D_80135D78_rightStickY[2];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Boxer D_80146BA8_boxer2;
-extern u16 D_8012CD78_downCountSEOffsets[];
-extern u16 D_8012CD88_clashSEOffsets[];
-extern u16 D_8012CD98_hardHitSEOffsets[];
+u16 D_8012CD78_downCountSEOffsets[] = { 0, 0, 0, 1, 1, 2, 2, 2 };
+u16 D_8012CD88_clashSEOffsets[] = { 0, 0, 0, 1, 1, 1, 2, 2 };
+u16 D_8012CD98_hardHitSEOffsets[] = { 0, 0, 0, 1, 1, 1, 2, 2 };
 
 #define abs(x) ((x) < 0 ? -(x) : (x))
 

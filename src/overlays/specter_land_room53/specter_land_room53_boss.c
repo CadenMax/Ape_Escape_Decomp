@@ -201,30 +201,35 @@ typedef union {
     Tile1 *tile1;
 } PacketCursor;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u8 *D_80140870_partModels[];
-extern ZakoAnimBlock *D_80140898_partAnims[];
-extern Room53BossPart D_80140470_bossParts[];
-extern Room53BossCtl D_801408C0_bossCtl;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u8 *D_80140870_partModels[] = { 0 };
+ZakoAnimBlock *D_80140898_partAnims[] = { 0 };
+Room53BossPart D_80140470_bossParts[] = { 0 };
+Room53BossCtl D_801408C0_bossCtl = { 0 };
 extern u8 D_80140944_shockwaveActive;
-extern Room53BossShockwave D_80140900_shockwave;
+Room53BossShockwave D_80140900_shockwave = { 0 };
 extern s32 D_801408C4_lockOnWait;
 extern u8 D_80140394_effectScripts[];
-extern Room53BossMissile D_80140948_missiles[];
-extern u8 D_801403A0_missileTrailRing[];
-extern u8 D_80140448_missileTrailTexture[];
-extern Room53BossZap D_80140AB8_zaps[16];
-extern u8 D_80140CF8_nextZap;
-extern Room53BossLockOn D_80140D00_lockOns[4];
+Room53BossMissile D_80140948_missiles[] = { 0 };
+u8 D_801403A0_missileTrailRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 32, 0, 0, 0, 165, 255, 172, 126, 0, 0, 63, 63, 60, 60, 60, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0,
+    0, 18, 0, 19, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u8 D_80140448_missileTrailTexture[] = { 172, 126, 60, 0, 192, 0, 47, 47 };
+Room53BossZap D_80140AB8_zaps[16] = { 0 };
+u8 D_80140CF8_nextZap = 0;
+Room53BossLockOn D_80140D00_lockOns[4] = { 0 };
 extern SVECTOR T_80140280;
 extern s32 D_801408CC_hitTimer;
-extern Icon D_80140450_hudSprites[];
+Icon D_80140450_hudSprites[] = { { 0, 128, 47, 39, 169, 109 } };
 extern SVECTOR D_801408E4_muzzlePoint;
-extern Room53BossReadout D_80140D30_readout;
+Room53BossReadout D_80140D30_readout = { 0 };
 extern SVECTOR D_801408EC_zapPoint;
-extern u8 D_801403F4_knockbackRing;
-extern Room53BossPart D_801407F0_bossPart7[];
-extern u8 D_80140458_dormantScale[];
+u8 D_801403F4_knockbackRing = 0;
+Room53BossPart D_801407F0_bossPart7[] = { 0 };
+u8 D_80140458_dormantScale[] = { 0, 20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 void SpecterLand_Room53Boss_RumbleStrong_8013D000(void) {
     Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 0xA);

@@ -154,19 +154,28 @@ s32 Mechanism_SwitchOffsetPos_80140454(Mechanism *e, RoomObj *pos, s32 delta);
 
 // ---- Specter Factory ------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern SVECTOR D_80141730_boardDir;
 extern Thing D_80141788_type42Parts[];
 extern ZakoType42Shot D_80141738_type42Shots[];
 extern ShotModel D_801418D8_type42ShellModel;
-extern u8 D_801413F0_chargeStartRing[];
-extern u8 D_8014139C_chargeTrailCone[];
+u8 D_801413F0_chargeStartRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 246, 255, 0, 0, 0, 0, 16, 0, 20, 0, 0, 0, 91, 0, 172, 124, 40, 120, 31, 23, 128, 80,
+    80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 4, 4,
+    0, 0, 0, 20, 0, 40, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+u8 D_8014139C_chargeTrailCone[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 140, 0, 0, 0, 0, 0, 8, 0, 0, 0, 40, 0, 114, 254, 44, 124, 8, 0, 47, 59, 128, 90, 50, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 18, 10, 0,
+    80, 0, 4, 0, 4, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 extern Type42EmergeEffectThing D_80141444_emergeRings[];
 extern Type42DrawAnimPartEntity D_80141868_type42AnimPart;
 extern Particle D_80141948_shellShards[];
-extern s32 D_80141718_shellMuzzle[];
-extern s32 D_80141720_gunMuzzle[];
-extern SVECTOR D_80141728_shotDir;
+s32 D_80141718_shellMuzzle[] = { -10682432, 65388 };
+s32 D_80141720_gunMuzzle[] = { -10747840, 65388 };
+SVECTOR D_80141728_shotDir = { 0, 0, -4096, 0 };
 
 void SpecterFactory_TankCamBoard_8013D000(void)
 {

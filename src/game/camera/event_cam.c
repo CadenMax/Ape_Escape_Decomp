@@ -12,10 +12,11 @@
 #include "libgte.h"
 #include "libc.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern EventCam D_800B8D80_eventCam;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+EventCam D_800B8D80_eventCam;
 extern short D_800B8DA0_eventCamFramesLeft;
-extern u8 D_800A4E90_strIllegalEventCam[];
+u8 D_800A4E90_strIllegalEventCam[] = "Illegal EventCam ID.\n";
 extern u8 *D_800E69F4_camSeqCams;
 
 // What EventCam_GetStatus_8004D134 reports.

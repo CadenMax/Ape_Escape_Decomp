@@ -14,10 +14,13 @@
 #include "libgpu.h"
 #include "libetc.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern RECT D_8013C7E0_clearRect;
-extern u8 D_8013C7E8_nowWorking[];         // "Now working.\n"
-extern u8 D_8013C7F8_pushStart[];          // "Push START key.\n"
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+RECT D_8013C7E0_clearRect = { 0, 0, 384, 512 };
+// "Now working.\n"
+u8 D_8013C7E8_nowWorking[] = "Now working.\n";
+// "Push START key.\n"
+u8 D_8013C7F8_pushStart[] = "Push START key.\n";
 
 // No static reference (no jal or address word for 0x8013C600 in bns.00E000 or main). Clears the screen to dark
 // blue and prints "Now working." / "Push START key." with the debug text until Start (pad bit 0x800) is held, then

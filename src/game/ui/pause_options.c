@@ -62,12 +62,17 @@ typedef struct {
 unsigned char *Str_Nth_800833CC(unsigned char *s, int n);
 void Pause_DrawVolumeBar_800833FC(s32 x, s32 y, s32 n);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern OptionsMenu D_800BF050_pauseOptions;
-extern u32 D_800B2918_optionsCursorUV;
-extern u32 D_800B2900_optionsIconUVs[];
-extern u8 D_800B2924_optionsStrings[];
-extern u32 D_800B291C_volumeBarUVs[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+OptionsMenu D_800BF050_pauseOptions;
+u32 D_800B2918_optionsCursorUV = 0x7DEBA0A0;
+u32 D_800B2900_optionsIconUVs[] = { 0x7D2BB0F0, 0x7D6BA0C0, 0x7DABA0D0, 0x7CEBA0F0, 0x7CABC0A0, 0x7C6B50F0 };
+u8 D_800B2924_optionsStrings[] = {
+    37, 56, 49, 65, 48, 67, 56, 62, 61, 0, 34, 62, 68, 61, 51, 0, 28, 68, 66, 56, 50, 0, 34, 21, 39, 0, 19, 52, 53,
+    48, 68, 59, 67, 255, 34, 52, 67, 67, 56, 61, 54, 66, 0, 30, 61, 0, 30, 53, 53, 0, 34, 67, 52, 65, 52, 62, 0,
+    28, 62, 61, 62, 0,
+};
+u32 D_800B291C_volumeBarUVs[] = { 0x7F6BC0C0, 0x7F6BC0D0 };
 
 static inline void addp5(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

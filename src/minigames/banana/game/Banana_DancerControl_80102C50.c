@@ -3,10 +3,11 @@
 #include "libgte.h"
 #include "libc.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern u16 D_80118CF0_dancerButtons;
-extern u8 D_80118CCC_l1Held;
-extern u8 D_80118CCD_r1Held;
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+u16 D_80118CF0_dancerButtons = 0;
+u8 D_80118CCC_l1Held = 0;
+u8 D_80118CCD_r1Held = 0;
 
 void Banana_DancerControl_80102C50(BananaDancer *o, BananaPad *pad) {
     u8 buf[4];

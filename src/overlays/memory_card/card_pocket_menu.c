@@ -19,10 +19,11 @@
 #include "libetc.h"
 #include "cardmenu.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern s32 D_8013FB50_pocketMenuCursor;
-extern RECT D_8013FB40_pocketMenuClearRect;
-extern u8 D_8013FB54_pocketMenuEnabled[];
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
+s32 D_8013FB50_pocketMenuCursor = 2;
+RECT D_8013FB40_pocketMenuClearRect = { 0, 0, 384, 512 };
+u8 D_8013FB54_pocketMenuEnabled[] = { 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0 };
 
 s32 CardMenu_PocketMenuUpdate_8013F838(void);
 s32 CardMenu_PocketDrawCursor_8013FA28(s32 row);

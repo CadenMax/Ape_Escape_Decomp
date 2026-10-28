@@ -17,9 +17,12 @@
 #include "libgte.h"
 #include "game.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_8013DF28_type2FFlameEffect[];
-extern RingEffect D_8013DDE0_type2FRingEffect;
+RingEffect D_8013DDE0_type2FRingEffect = {
+    { 0 }, 0, 0, 0, 32, 30, 0, 0, 0x7C2C, 0, 136, 39, 27, 5263440, { 0 }, 263172, 0, 34, 28, 20, 0, 0, 0, 0, 0,
+};
 
 // ---- Zako type 0x59 -------------------------------------------------------
 
