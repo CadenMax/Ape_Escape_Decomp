@@ -184,22 +184,16 @@ extern void PadInitDirect_80113D84(u8 *buf0, u8 *buf1);
 #ifndef DECLARES_D_80118C00_padFuncNextPort
 extern void (*D_80118C00_padFuncNextPort)(s32);
 #endif
-#ifndef DECLARES_D_80118C04_padFuncClrInfo
-extern void (*D_80118C04_padFuncClrInfo)(PadPort *);
-#endif
+extern void (*D_80118C04_padFuncClrInfo)();
 #ifndef DECLARES_D_80118C08_padFuncGetTxd
 extern s32 (*D_80118C08_padFuncGetTxd)(PadPort *, s32);
 #endif
-#ifndef DECLARES_D_80118C0C_padFuncCurrLimit
-extern void *D_80118C0C_padFuncCurrLimit;
-#endif
+extern s32 (*D_80118C0C_padFuncCurrLimit)();
 #ifndef DECLARES_D_80118C14_padFuncPort2Info
 extern PadPort *(*D_80118C14_padFuncPort2Info)();
 #endif
 extern s32 (*D_80118C18_padFuncSendAuto)();
-#ifndef DECLARES_D_80118C1C_padFuncChkEng
-extern void *D_80118C1C_padFuncChkEng;
-#endif
+extern s32 (*D_80118C1C_padFuncChkEng)(PadPort *);
 #ifndef DECLARES_D_80118C20_padFuncRecvAuto
 extern void *D_80118C20_padFuncRecvAuto;
 #endif

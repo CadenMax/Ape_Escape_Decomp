@@ -9,7 +9,6 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Camera_SetAllZonesPersistent_8004BD2C
 #define DECLARES_RotMatrixYXZ
-#define DECLARES_memset
 #define DECLARES_RotMatrixZYX
 #define DECLARES_D_800EC2F8_playerFloorObj
 #include "ctx.h"
@@ -37,10 +36,6 @@ void Camera_SetAllZonesPersistent_8004BD2C(RoomObj *);
 // Declared as returning void and taking r as void * and m as void * (Sony's declaration in libgte.h: MATRIX
 // *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
 extern void RotMatrixYXZ(void *, void *);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
 
 // Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *RotMatrixZYX(SVECTOR *r,
 // MATRIX *m)): the shipped code in this file needs it.

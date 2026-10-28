@@ -52,7 +52,7 @@ by the code. [How names are verified](docs/verification.md).
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
 | functions | 988 | 1,133 | 3,190 | 3 | 0 | 8 | **99.7%** | – |
-| struct fields | 61 | 428 | 2,308 | 0 | 0 | 103 | **96.4%** | 360 |
+| struct fields | 61 | 416 | 2,308 | 0 | 0 | 103 | **96.4%** | 360 |
 | globals | 210 | 12 | 2,181 | 0 | 0 | 23 | **99.0%** | – |
 <!-- verified:end -->
 

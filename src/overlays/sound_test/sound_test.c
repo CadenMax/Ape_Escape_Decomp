@@ -6,10 +6,6 @@
 // a source file. It builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole
 // file: most of it with GCC 2.8.1 -O2 -G0 and gas; SoundTest_Main_80136000: GCC 2.8.1 -O2 -G0 -mhard-float with
 // maspsx.
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
-#define DECLARES_ClearImage
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -19,18 +15,6 @@
 #include "cd.h"
 #include "debug.h"
 #include "libetc.h"
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
-// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
-extern void ClearImage(void *, s32, s32, s32);
 
 typedef struct {
     u8 name[0x10]; // row name, e.g. "AWORLD", "SELECT", "END1", "LABDEMO" (not all stages)
@@ -44,7 +28,7 @@ s32 SoundTest_CommonTest_80136698(void);
 s32 SoundTest_SightTest_8013684C(void);
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern Bytes8 D_80136A80_clearRect;
+extern RECT D_80136A80_clearRect;
 extern s32 D_80136B40_sightSet;
 extern s32 D_80136B4C_page;
 extern s32 D_80136B50_menuRow;
@@ -73,7 +57,7 @@ extern char D_80136B28_strBgmMute[];
 // runs SoundTest_Update each frame until it returns < 0, then sets the next
 // game mode D_800EC410_game+0x8128 to 3.
 s32 SoundTest_Main_80136000(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 idx;
 
     rect = D_80136A80_clearRect;
@@ -103,7 +87,7 @@ s32 SoundTest_Main_80136000(void) {
         idx = D_800EC410_game.bufIdx;
         D_800EC410_game.frame = D_800EC410_game.frame + 1;
         PutDispEnv(&D_800EC410_game.db[idx].disp);
-        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 

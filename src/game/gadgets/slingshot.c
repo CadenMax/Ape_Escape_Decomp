@@ -5,7 +5,6 @@
 // after StunClub_DrawModel, 2 before Vehicle_RequestBoard at 0x8009B490); no data of its own
 // (build/tu-map/main.tsv).
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_D_800E7DC0_projVerts
 #define DECLARES_D_800F49D0_gadgetPoseMat
 #include "ctx.h"
 #include "pad.h"
@@ -17,10 +16,6 @@
 #include "libgte.h"
 #include "effect.h"
 #include "camera.h"
-
-// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts[];
 
 // Declared as `MATRIX D_800F49D0_gadgetPoseMat[]` (roommodel.h declares `MATRIX D_800F49D0_gadgetPoseMat`): the shipped
 // code in this file needs it.

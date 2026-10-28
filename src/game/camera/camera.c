@@ -12,10 +12,6 @@
 #define DECLARES_Camera_InitFollow_800493F4
 #define DECLARES_Camera_InitScripted_8004C304
 #define DECLARES_Ground_GetHeight_80043420
-#define DECLARES_memset
-#define DECLARES_printf
-#define DECLARES_D_800B4E04_radarTarget
-#define DECLARES_D_800F4670_cameraEye
 #include "ctx.h"
 #include "game.h"
 #include "camera.h"
@@ -46,22 +42,6 @@ void Camera_InitScripted_8004C304(void);
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
-// Declared as returning void and taking 2 arguments (Sony's declaration in libc.h: int printf(char *fmt, ...)): the
-// shipped code in this file needs it.
-extern void printf(s32 *, s32 *);
-
-// Declared as `Monkey *D_800B4E04_radarTarget` (camera.h declares `s32 D_800B4E04_radarTarget`): the shipped code in
-// this file needs it.
-extern Monkey *D_800B4E04_radarTarget;
-
-// Declared as `SVECTOR D_800F4670_cameraEye[2]` (camera.h declares `u8 D_800F4670_cameraEye[]`): the shipped code in
-// this file needs it.
-extern SVECTOR D_800F4670_cameraEye[2];
 
 #define SCRATCH ((FacingScratch *)0x1F800000)
 

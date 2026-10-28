@@ -3,7 +3,6 @@
 // recovered from the link layout: nop padding closes the text on both sides (2 words after
 // Save_CountCoins, 1 before PlayerShots_Clear at 0x80085300; build/tu-map/main.tsv).
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memset
 #define DECLARES_VectorNormalSS
 #include "ctx.h"
 #include "collision.h"
@@ -11,10 +10,6 @@
 #include "gadget.h"
 #include "effect.h"
 #include "player.h"
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
 
 // Declared as returning void and taking v0 as void * and v1 as void * (Sony's declaration in libgte.h: s32
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.

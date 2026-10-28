@@ -10,12 +10,8 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
 #define DECLARES_SetDrawTPage
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
 #define DECLARES_D_800EC060_roomGrid
 #define DECLARES_D_800E7DC0_projVerts
-#define DECLARES_D_800E5548_padRepeat
-#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "inline_n.h"
 #include "tag24.h"
@@ -45,21 +41,9 @@ void Model_EmitPrims_800180D8(void *ot, void *p, MATRIX *verts);
 // tpage)): the shipped code in this file needs it.
 extern void SetDrawTPage(void *, s32, s32, s32);
 
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as `MATRIX D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in
+// Declared as `MATRIX D_800E7DC0_projVerts` (roommodel.h declares `s32 D_800E7DC0_projVerts[]`): the shipped code in
 // this file needs it.
 extern MATRIX D_800E7DC0_projVerts;
-
-// Declared as `u32 D_800E5548_padRepeat` (pad.h declares `s32 D_800E5548_padRepeat`): the shipped code in this file
-// needs it.
-extern u32 D_800E5548_padRepeat;
 
 #define addPrim24MM(ot, prim) ({ u32 *_o = (u32 *)(ot); u32 _t = getaddr24(_o); setaddr24m(_o, (u32)(prim) << 8); setaddr24m(prim, _t); })
 
@@ -171,10 +155,6 @@ typedef struct {
 // Declared as `RoomGridView D_800EC060_roomGrid` (roomgrid.h declares `RoomGrid D_800EC060_roomGrid`): the shipped code
 // in this file needs it.
 extern RoomGridView D_800EC060_roomGrid;
-
-// Declared as `Packet *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
-// needs it.
-extern Packet *D_800EC414_gamePrim;
 
 void LevelSelect_DrawStageModel_8013759C(SVECTOR *pos, void *rot, Model *model, s32 shade);
 void LevelSelect_DrawModel_801376F0(SVECTOR *pos, void *rot, Model *model, s32 shade);

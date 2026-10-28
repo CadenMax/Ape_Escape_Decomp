@@ -1,15 +1,10 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_D_801403FC_terrainPrimBufs
 #define DECLARES_D_8014050C_courseLaps
 #define DECLARES_D_8014039C_courseMapW
 #define DECLARES_D_80140390_courseMapH
 #include "ctx.h"
 #include "ski.h"
 #include "libetc.h"
-
-// Declared as `u8 *D_801403FC_terrainPrimBufs` (ski.h declares `s32 D_801403FC_terrainPrimBufs`): the shipped code in
-// this file needs it.
-extern u8 *D_801403FC_terrainPrimBufs;
 
 // Declared as `s16 D_8014050C_courseLaps` (ski.h declares `s16 D_8014050C_courseLaps
 // __attribute__((section(".data")))`): the shipped code in this file needs it.

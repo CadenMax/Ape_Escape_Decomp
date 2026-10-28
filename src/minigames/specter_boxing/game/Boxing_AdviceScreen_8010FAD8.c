@@ -1,5 +1,4 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memcpy
 #define DECLARES_SetDrawOffset
 #define DECLARES_D_80135D40_camRot
 #include "ctx.h"
@@ -9,10 +8,6 @@
 #include "padbuttons.h"
 #include "libetc.h"
 #include "libgte.h"
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memcpy()): the shipped code in
-// this file needs it.
-extern void memcpy(void *, void *, s32);
 
 // Declared as taking p as void * and ofs as Vec2s * (Sony's declaration in libgpu.h: void SetDrawOffset(DR_OFFSET *p,
 // u16 *ofs)): the shipped code in this file needs it.
@@ -50,7 +45,7 @@ void Boxing_AdviceScreen_8010FAD8(void) {
     s16 c;
     s16 d;
     s8 k;
-    Sprt *p;
+    SPRT *p;
     Boxer *e;
 
     dst = D_80159FA0_boxerModelCopies;

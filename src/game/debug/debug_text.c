@@ -13,8 +13,6 @@
 // hoisting pin) with MASPSX (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Game_ResetActors_80010B50
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -27,14 +25,6 @@
 // Declared as taking 2 arguments, argument 1 as u16 (the definition takes 1, s32): the shipped code in this file
 // needs it.
 s32 Game_ResetActors_80010B50(u16, u16);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
 
 // The debug print state D_800DF898_debugText.
 typedef struct {
@@ -639,7 +629,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
         VSync(0);
         D_800EC410_game.frame++;
         PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
-        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 

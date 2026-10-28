@@ -16,8 +16,8 @@
 // this file needs it.
 extern u8 D_800AEC46_aliveMonkeys[];
 
-// Declared as `void *D_800B4E04_radarTarget` (camera.h declares `s32 D_800B4E04_radarTarget`): the shipped code in this
-// file needs it.
+// Declared as `void *D_800B4E04_radarTarget` (camera.h declares `void *D_800B4E04_radarTarget`): the shipped code in
+// this file needs it.
 extern void *D_800B4E04_radarTarget;
 
 // The debug menu's main window D_800B00EC_debugMenuMain as these setups fill it.

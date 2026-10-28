@@ -26,7 +26,7 @@
 // in this file needs it.
 extern u8 D_800B1C58_stripTextures[][8];
 
-// Declared as `MATRIX D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in
+// Declared as `MATRIX D_800E7DC0_projVerts` (roommodel.h declares `s32 D_800E7DC0_projVerts[]`): the shipped code in
 // this file needs it.
 extern MATRIX D_800E7DC0_projVerts;
 

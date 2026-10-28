@@ -6,7 +6,6 @@
 // (from 0x800A4DD0, incl. "camera script error!!") and data (D_800AF210_zoomBlurTimer,
 // D_800AF211_scriptLookDown) are its own (build/tu-map/main.tsv).
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memset
 #define DECLARES_D_800F4670_cameraEye
 #include "ctx.h"
 #include "player.h"
@@ -16,12 +15,8 @@
 #include "libgte.h"
 #include "matrix.h"
 
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
+// Declared as `Vec3s D_800F4670_cameraEye` (camera.h declares `SVECTOR D_800F4670_cameraEye[2]`): the shipped code in
 // this file needs it.
-extern void memset(void *, s32, s32);
-
-// Declared as `Vec3s D_800F4670_cameraEye` (camera.h declares `u8 D_800F4670_cameraEye[]`): the shipped code in this
-// file needs it.
 extern Vec3s D_800F4670_cameraEye;
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.

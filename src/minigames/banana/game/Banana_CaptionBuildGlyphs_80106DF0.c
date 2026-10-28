@@ -1,13 +1,7 @@
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memset
 #include "ctx.h"
 #include "libgpu.h"
 #include "banana.h"
 #include "mini3_libgpu.h"
-
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *, s32, s32);
 
 void Banana_CaptionBuildGlyphs_80106DF0(BananaCaption *o) {
     BananaGlyph buf;

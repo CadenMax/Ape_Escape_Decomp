@@ -13,7 +13,6 @@
 #define DECLARES_Sound_SetStereo_80087D3C
 #define DECLARES_PadInitDirect
 #define DECLARES_SetDefDrawEnv
-#define DECLARES_SetDefDispEnv
 #define DECLARES_PutDispEnv
 #define DECLARES_PutDrawEnv
 #define DECLARES_DrawOTag
@@ -49,10 +48,6 @@ extern void PadInitDirect(void *, void *);
 // *env, int x, int y, int w, int h)): the shipped code in this file needs it.
 extern void SetDefDrawEnv(void *, s32, s32, s32, s32);
 
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *SetDefDispEnv(DISPENV
-// *env, int x, int y, int w, int h)): the shipped code in this file needs it.
-extern void SetDefDispEnv(void *, s32, s32, s32, s32);
-
 // Declared as returning void and taking env as s32 (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV *env)):
 // the shipped code in this file needs it.
 extern void PutDispEnv(s32);
@@ -65,7 +60,7 @@ extern void PutDrawEnv(s32);
 // needs it.
 extern void DrawOTag(s32);
 
-// Declared as `DrawBuffer D_800EC420_gameDb[2]` (game.h declares `PsxDrawEnv D_800EC420_gameDb`): the shipped code in
+// Declared as `DrawBuffer D_800EC420_gameDb[2]` (game.h declares `DRAWENV D_800EC420_gameDb`): the shipped code in
 // this file needs it.
 extern DrawBuffer D_800EC420_gameDb[2];
 

@@ -9,14 +9,10 @@
 // with GCC 2.8.1 -O2 -G0 -mhard-float and gas; Cutscene_EndScene_80136A38: GCC 2.8.1 -O2 -G0 with maspsx.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_StFreeRing
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
 #define DECLARES_CdControl
 #define DECLARES_CdControlB
 #define DECLARES_VSyncCallback
-#define DECLARES_memset
 #define DECLARES_SetDefDrawEnv
-#define DECLARES_SetDefDispEnv
 #define DECLARES_SetColorMatrix
 #define DECLARES_StGetNext
 #define DECLARES_D_800EC420_gameDb
@@ -42,14 +38,6 @@
 // shipped code in this file needs it.
 extern void StFreeRing(u16 *);
 
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
 // Declared as taking com as s32, param as s32 and result as s32 (Sony's declaration in libcd.h: int CdControl(u8 com,
 // u8 *param, u8 *result)): the shipped code in this file needs it.
 extern s32 CdControl(s32, s32, s32);
@@ -62,17 +50,9 @@ extern s32 CdControlB(s32, s32, s32);
 // this file needs it.
 extern s32 VSyncCallback(s32);
 
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
 // Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *SetDefDrawEnv(DRAWENV
 // *env, int x, int y, int w, int h)): the shipped code in this file needs it.
 extern void SetDefDrawEnv(void *, s32, s32, s32, s32);
-
-// Declared as returning void and taking env as PsxDispEnv * (Sony's declaration in libgpu.h: DISPENV
-// *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h)): the shipped code in this file needs it.
-extern void SetDefDispEnv(PsxDispEnv *, s32, s32, s32, s32);
 
 // Declared as taking m as void * (Sony's declaration in libgte.h: void SetColorMatrix(MATRIX *m)): the shipped code in
 // this file needs it.
@@ -82,7 +62,7 @@ extern void SetColorMatrix(void *);
 // **addr, u32 **header)): the shipped code in this file needs it.
 extern s32 StGetNext(s32 arg0, s32 arg1);
 
-// Declared as `u8 D_800EC420_gameDb[]` (game.h declares `PsxDrawEnv D_800EC420_gameDb`): the shipped code in this file
+// Declared as `u8 D_800EC420_gameDb[]` (game.h declares `DRAWENV D_800EC420_gameDb`): the shipped code in this file
 // needs it.
 extern u8 D_800EC420_gameDb[];
 
@@ -110,8 +90,8 @@ typedef struct {
     u32 unk4;
     u32 unk8;
     void *ptr;
-    PsxDrawEnv draw;
-    PsxDispEnv disp;
+    DRAWENV draw;
+    DISPENV disp;
     u32 buf[0xFFE];
 } DB;
 
@@ -521,8 +501,8 @@ void Cutscene_InitDisplay_80136C2C(void) {
     Marg m;
     Q8 q;
     u8 buf[0x20];
-    PsxDrawEnv *draw0;
-    PsxDrawEnv *draw1;
+    DRAWENV *draw0;
+    DRAWENV *draw1;
     DB *db;
     u32 bg;
     Scratch *sc = (Scratch *)0x1F800000;
@@ -540,15 +520,15 @@ void Cutscene_InitDisplay_80136C2C(void) {
         m.y = 0;
     }
 
-    draw0 = ((PsxDrawEnv *)&D_800EC420_gameDb);
+    draw0 = ((DRAWENV *)&D_800EC420_gameDb);
     SetDefDrawEnv(&D_800EC420_gameDb, 0, m.y, 0x180, 0x100 - m.h);
-    SetDefDispEnv((PsxDispEnv *)(draw0 + 1), 0, 0x100, 0x180, 0x100);
-    draw1 = (PsxDrawEnv *)((u8 *)draw0 + sizeof(DB));
+    SetDefDispEnv((DISPENV *)(draw0 + 1), 0, 0x100, 0x180, 0x100);
+    draw1 = (DRAWENV *)((u8 *)draw0 + sizeof(DB));
     db = (DB *)((u8 *)draw0 - offsetof(DB, draw));
     db[0].draw.ofs[1] = 0;
     db[0].draw.ofs[0] = 0;
     SetDefDrawEnv(draw1, 0, m.y + 0x100, 0x180, 0x100 - m.h);
-    SetDefDispEnv((PsxDispEnv *)(draw1 + 1), 0, 0, 0x180, 0x100);
+    SetDefDispEnv((DISPENV *)(draw1 + 1), 0, 0, 0x180, 0x100);
     db[1].disp.screen.y = 0x14;
     db[0].disp.screen.y = 0x14;
     db[1].draw.ofs[0] = 0;

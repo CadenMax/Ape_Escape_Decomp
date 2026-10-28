@@ -32,14 +32,6 @@
 // Declared as returning u32 (the definition returns s32): the shipped code in this file needs it.
 u32 Math_PointToLineXZ_800934D8(Vec2s *a, Vec2s *b, s16 ang, s32 *out);
 
-// Declared as returning void and taking r as s16 * and m as s32 (Sony's declaration in libgte.h: MATRIX
-// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
-extern void RotMatrixYXZ(s16 *, s32);
-
-// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *RotMatrixZYX(SVECTOR *r,
-// MATRIX *m)): the shipped code in this file needs it.
-extern void RotMatrixZYX(SVECTOR *g, s32 arg1);
-
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
 #define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
@@ -115,7 +107,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x14];
-    s32 boneMats;                       // 0x14 Zako.boneMats: the matrix rotated by rx..rz
+    MATRIX *boneMats;                       // 0x14 Zako.boneMats: the matrix rotated by rx..rz
     u8 pad18[0xC];
     s32 x;
     s32 y;
@@ -165,6 +157,14 @@ typedef struct Prim {
 
 // Declared as returning Prim * (the definition returns void): the shipped code in this file needs it.
 Prim *Zako_AddGrabHitSphere_80058344(s32 obj, Vec3s *point, s16 radius);
+
+// Declared as taking r as s16 * (Sony's declaration in libgte.h: MATRIX *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the
+// shipped code in this file needs it.
+MATRIX *RotMatrixYXZ(s16 *r, MATRIX *m);
+
+// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *RotMatrixZYX(SVECTOR *r,
+// MATRIX *m)): the shipped code in this file needs it.
+extern void RotMatrixZYX(SVECTOR *g, s32 arg1);
 
 typedef struct {
     short x, y, z;

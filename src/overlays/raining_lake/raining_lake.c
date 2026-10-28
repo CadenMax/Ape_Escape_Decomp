@@ -10,7 +10,6 @@
 #define DECLARES_Room_AreaAt_80079858
 #define DECLARES_Zako_AddHitSphere_8005815C
 #define DECLARES_rsin
-#define DECLARES_ScaleMatrix
 #include "ctx.h"
 #include "effect.h"
 #include "zako.h"
@@ -39,10 +38,6 @@ s32 Zako_AddHitSphere_8005815C(Zako *z, s32 radius, s16 px, s16 py, s16 pz, s32 
 // Declared as taking a as s16 (Sony's declaration in libgte.h: int rsin(int a)): the shipped code in this file needs
 // it.
 extern s32 rsin(s16 arg0);
-
-// Declared as returning void and taking m as s32 and v as void * (Sony's declaration in libgte.h: MATRIX
-// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
-extern void ScaleMatrix(s32, void *);
 
 typedef struct {
     s16 x;                              // 0x00 current position (DripsUpdate Puff.x)
@@ -320,16 +315,16 @@ void ZakoAI_Type28_LoadShotModel_8013D660(Zako *src, ShotModel *model, s32 model
 }
 
 void ZakoAI_Type28_DrawShot_8013D700(s32 idx, s32 scale) {
-    s32 scaleVec[3];
+    VECTOR scaleVec;
     ShotModel *e;
 
     e = &D_8013F340_type28ShotModel[idx];
     if (Obj_IsOffscreen_80051430((VECTOR *)&e->posX, 0, 0) == 0) {
-        scaleVec[2] = scale << 8;
-        scaleVec[1] = scale << 8;
-        scaleVec[0] = scale << 8;
-        Matrix_FromDir_8001486C(&e->dir, (MATRIX *)e->boneMats);
-        ScaleMatrix(e->boneMats, scaleVec);
+        scaleVec.vz = scale << 8;
+        scaleVec.vy = scale << 8;
+        scaleVec.vx = scale << 8;
+        Matrix_FromDir_8001486C(&e->dir, e->boneMats);
+        ScaleMatrix(e->boneMats, &scaleVec);
         Model_PoseBones_800157A0((SkinnedModel *)e, 3);
         Model_ProjectVerts_80016A80((SkinnedModel *)e);
         Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (SkinnedModel *)e);

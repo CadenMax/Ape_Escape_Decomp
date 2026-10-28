@@ -10,7 +10,6 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Collision_AllocShape_80072280
 #define DECLARES_Sound_PlaySE_800878D0
-#define DECLARES_memset
 #include "ctx.h"
 #include "camera.h"
 #include "collision.h"
@@ -31,10 +30,6 @@ CollisionShape *Collision_AllocShape_80072280(s32, s32, s32, s32);
 
 // Declared as taking 2 arguments (the definition takes 1): the shipped code in this file needs it.
 s32 Sound_PlaySE_800878D0(s32, RoomObj *);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, int, int);
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80141B54_hitRings[];

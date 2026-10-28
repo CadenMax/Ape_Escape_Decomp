@@ -9,10 +9,7 @@
 // SpecterFactory_TankCamBoard_8013D000: GCC 2.8.1 -O2 -G0 with maspsx.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ground_GetHeight_80043420
-#define DECLARES_memset
 #define DECLARES_RotTransSV
-#define DECLARES_D_800E9D20_boneMats
-#define DECLARES_D_800F47F0_poseMats
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
@@ -36,21 +33,9 @@
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
 // Declared as taking v0 as void *, v1 as void * and flag as void * (Sony's declaration in libgte.h: void
 // RotTransSV(SVECTOR *v0, SVECTOR *v1, s32 *flag)): the shipped code in this file needs it.
 extern void RotTransSV(void *, void *, void *);
-
-// Declared as `MATRIX D_800E9D20_boneMats` (roommodel.h declares `MATRIX D_800E9D20_boneMats[]`): the shipped code in
-// this file needs it.
-extern MATRIX D_800E9D20_boneMats;
-
-// Declared as `MATRIX D_800F47F0_poseMats` (roommodel.h declares `MATRIX D_800F47F0_poseMats[]`): the shipped code in
-// this file needs it.
-extern MATRIX D_800F47F0_poseMats;
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -108,7 +93,7 @@ typedef struct UnkDst {
 
 typedef struct Thing {
     u8 unk00[0x14]; // 0x00
-    s32 boneMats;                       // 0x14 MATRIX * per bone (Matrix_FromDir_8001486C target)
+    MATRIX *boneMats;                       // 0x14 MATRIX * per bone (Matrix_FromDir_8001486C target)
     u8 unk18[0x0C]; // 0x18
     u8 pos[0x3C];                       // 0x24 position (posX/Y/Z; the byte array runs on to 0x5F) passed to Obj_IsOffscreen_80051430 as the VECTOR *pos
     u8 dir[0x10];                       // 0x60 facing (Matrix_FromDir_8001486C source)
@@ -281,7 +266,7 @@ void ZakoAI_Type42_DrawPart_8013D41C(s32 i) {
 
     thing = &D_80141788_type42Parts[i];
     if (Obj_IsOffscreen_80051430((VECTOR *)thing->pos, 0, 0) == 0) {
-        Matrix_FromDir_8001486C((SVECTOR *)thing->dir, (MATRIX *)thing->boneMats);
+        Matrix_FromDir_8001486C((SVECTOR *)thing->dir, thing->boneMats);
         Model_PoseBones_800157A0((SkinnedModel *)thing, 3);
         Model_ProjectVerts_80016A80((SkinnedModel *)thing);
         Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (&D_800E7DC0_projVerts), (SkinnedModel *)thing);
@@ -1713,7 +1698,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
     VectorNormalSS(&v, &D_800EC2A0_player.yAxis);
 
     if (D_800E6990_cameraCtl.slingshotAim != 1) {
-        Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, (MATRIX *)tank->boneMats, 0);
+        Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, tank->boneMats, 0);
         tank->posX = D_800EC2A0_player.posX;
         tank->posY = D_800EC2A0_player.posY;
         tank->posZ = D_800EC2A0_player.posZ;
@@ -1732,7 +1717,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
         Matrix_Identity_8004639C(&m);
         m.t[2] = 0x20;
         m.t[1] = -0xC8;
-        CompMatrix(&D_800E9D20_boneMats, &m, &m);
+        CompMatrix(D_800E9D20_boneMats, &m, &m);
         Model_ProjectRigid_800161E0((struct GadgetModel *)tank->extra.subModel, &m, (s32 *)&D_800E7DC0_projVerts);
         Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)tank->extra.subModel);
     }
@@ -1749,10 +1734,10 @@ void SpecterFactory_TankRidden_8014085C(void) {
     if (D_800EC410_game.inputLock != INPUT_LOCKED) {
         if (D_800E6990_cameraCtl.slingshotAim != 1) {
             if ((D_800E5538_padHeld & PAD_R3) && tank->u.tank.cannonReload >= 0x1F) {
-                SetRotMatrix(&D_800F47F0_poseMats);
-                SetTransMatrix(&D_800F47F0_poseMats);
+                SetRotMatrix(D_800F47F0_poseMats);
+                SetTransMatrix(D_800F47F0_poseMats);
                 RotTransSV(D_80141718_shellMuzzle, &v, gteFlag);
-                ApplyMatrixSV(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
+                ApplyMatrixSV(D_800F47F0_poseMats, &D_80141728_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 5);
                 tank->u.tank.cannonReload = 0;
             } else {
@@ -1760,10 +1745,10 @@ void SpecterFactory_TankRidden_8014085C(void) {
             }
 
             if ((D_800E5538_padHeld & PAD_L3) && tank->u.tank.machineGunReload >= 6) {
-                SetRotMatrix(&D_800F47F0_poseMats);
-                SetTransMatrix(&D_800F47F0_poseMats);
+                SetRotMatrix(D_800F47F0_poseMats);
+                SetTransMatrix(D_800F47F0_poseMats);
                 RotTransSV(D_80141720_gunMuzzle, &v, gteFlag);
-                ApplyMatrixSV(&D_800F47F0_poseMats, &D_80141728_shotDir, &w);
+                ApplyMatrixSV(D_800F47F0_poseMats, &D_80141728_shotDir, &w);
                 PlayerShot_Fire_80085700(&v, &w, 4);
                 tank->u.tank.machineGunReload = 0;
             } else {
@@ -1865,7 +1850,7 @@ void SpecterFactory_TankIdle_80141128(s32 mode) {
     tank->rootTrans[0] = tank->posX;
     tank->rootTrans[1] = tank->posY - 0x80;
     tank->rootTrans[2] = tank->posZ;
-    Matrix_FromDirYAxis_80014AA4((s32 *)&tank->dir, (s32 *)&tank->yAxis, (MATRIX *)tank->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&tank->dir, (s32 *)&tank->yAxis, tank->boneMats, 0);
     D_800F4BF0_boneAngles[0].vx = 0;
     D_800F4BF0_boneAngles[0].vy = 0;
     D_800F4BF0_boneAngles[0].vz = 0;

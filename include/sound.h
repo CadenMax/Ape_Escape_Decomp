@@ -370,9 +370,7 @@ extern s32 Sound_SetBGMVolume_80086488(s32, s32);
 extern s32 Sound_StartBGM_80087534(void);
 extern s32 Sound_StopAndUnload_800870A8(s32);
 extern s32 Sound_StopSEResetVolume_80086248(void);
-#ifndef DECLARES_Sound_StopSE_80088144
 extern s32 Sound_StopSE_80088144(s32 sound, s32 handle);
-#endif
 
 // defined elsewhere; declared here for the prototypes below
 struct VolumeOut;

@@ -8,13 +8,8 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_Room_BuildFadeTextures_8005E81C
-#define DECLARES_RotMatrixY
-#define DECLARES_printf
 #define DECLARES_VectorNormalSS
-#define DECLARES_D_800AE9D0_rand1
 #define DECLARES_D_800F4E90_hudPanelFlags
-#define DECLARES_D_800F4CF0_itemModels
-#define DECLARES_D_800F46F0_monkeyAttachModels
 #include "ctx.h"
 #include "roomgrid.h"
 #include "game.h"
@@ -46,32 +41,13 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 // Declared as taking col as u32 (the definition takes struct RoomColour): the shipped code in this file needs it.
 void Room_BuildFadeTextures_8005E81C(RECT *rect, s32 idx, u32 col);
 
-// Declared as returning void and taking r as s32 (Sony's declaration in libgte.h: MATRIX *RotMatrixY(s32 r, MATRIX
-// *m)): the shipped code in this file needs it.
-extern void RotMatrixY(s32, MATRIX *);
-
-// Declared as returning void and taking 1 argument (Sony's declaration in libc.h: int printf(char *fmt, ...)): the
-// shipped code in this file needs it.
-extern void printf(u8 *);
-
 // Declared as returning void and taking v0 as void * and v1 as void * (Sony's declaration in libgte.h: s32
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(void *, void *);
 
-// Declared as `s16 D_800AE9D0_rand1` (game.h declares `u16 D_800AE9D0_rand1`): the shipped code in this file needs it.
-extern s16 D_800AE9D0_rand1;
-
 // Declared as `s32 D_800F4E90_hudPanelFlags[]` (hud.h declares `s32 D_800F4E90_hudPanelFlags`): the shipped code in
 // this file needs it.
 extern s32 D_800F4E90_hudPanelFlags[];
-
-// Declared as `Bytes16 D_800F4CF0_itemModels[]` (gadget.h declares `GadgetModel D_800F4CF0_itemModels[]`): the shipped
-// code in this file needs it.
-extern Bytes16 D_800F4CF0_itemModels[];
-
-// Declared as `Bytes16 D_800F46F0_monkeyAttachModels[]` (monkey.h declares `GadgetModel
-// D_800F46F0_monkeyAttachModels[]`): the shipped code in this file needs it.
-extern Bytes16 D_800F46F0_monkeyAttachModels[];
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_800E39A4_cdLoadEnd;
@@ -651,7 +627,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     D_800EC2A0_player.yAxis.vy = 0x1000;
     D_800EC2A0_player.yAxis.vx = 0;
     D_800EC2A0_player.yAxis.vz = 0;
-    D_800EC2A0_player.boneMats = (s32)D_800E9D20_boneMats;
+    D_800EC2A0_player.boneMats = D_800E9D20_boneMats;
     D_800EC2A0_player.dir.vx = dir.x;
     D_800EC2A0_player.dir.vy = dir.y;
     D_800EC2A0_player.dir.vz = dir.z;

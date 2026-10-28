@@ -7,8 +7,6 @@
 // (D_800A7200_loadTables ..) and bss (D_800B7710_exeHeader ..) start on 16-byte boundaries
 // (build/tu-map/main.tsv).
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
 #define DECLARES_Exec
 #define DECLARES_CdSearchFile
 #define DECLARES_CdPosToInt
@@ -38,14 +36,6 @@
 #include "matrix.h"
 #include "sound.h"
 #include "pad.h"
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
 
 // Declared as returning s32 and taking fp as void * and name as void * (Sony's declaration in libcd.h: CdlFILE
 // *CdSearchFile(CdlFILE *fp, char *name)): the shipped code in this file needs it.

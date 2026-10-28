@@ -17,7 +17,6 @@
 #define DECLARES_D_800EC300_playerDir
 #define DECLARES_D_800B4E30_idleAnim
 #define DECLARES_D_800F47F0_poseMats
-#define DECLARES_D_800E7DC0_projVerts
 #define DECLARES_D_800EC1A0_waterNetModel
 #include "ctx.h"
 #include "pad.h"
@@ -64,10 +63,6 @@ extern s32 VectorNormalSS(void *, void *);
 // Declared as taking flag as VECTOR * (Sony's declaration in libgte.h: void RotTrans(SVECTOR *v0, VECTOR *v1, s32
 // *flag)): the shipped code in this file needs it.
 extern void RotTrans(SVECTOR *, VECTOR *, VECTOR *);
-
-// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts[];
 
 // The scratchpad as MagicPunch_Update uses it (0x1F800000).
 typedef struct PunchScratch {
@@ -1296,7 +1291,7 @@ void Capture_Update_8007C300(void) {
     base = D_800EC300_playerDir.dir;
     p = (Player *)((u8 *)base - offsetof(Player, dir));
 
-    Matrix_FromDirYAxis_80014AA4(base, D_800EC300_playerDir.up, (MATRIX *)p->boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4(base, D_800EC300_playerDir.up, p->boneMats, 0);
     Anim_DecodeFrame_80014D90((SkinnedModel *)p);
     Model_BuildBoneMats_80015524((SkinnedModel *)p, 3);
     Model_ProjectVerts_80016A80((SkinnedModel *)p);

@@ -10,9 +10,6 @@
 // (Gfx_ResetScreen needs MASPSX; tools/compiler_assignments.json).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Pause_GetState_8007F634
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
-#define DECLARES_D_800E7980_viewMatrix
 #define DECLARES_D_800B4E8C_boatIdleCb
 #include "ctx.h"
 #include "game.h"
@@ -40,18 +37,6 @@
 
 // Declared as returning s32 (the definition returns signed char): the shipped code in this file needs it.
 s32 Pause_GetState_8007F634(void);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as `u8 D_800E7980_viewMatrix[]` (roommodel.h declares `MATRIX D_800E7980_viewMatrix`): the shipped code in
-// this file needs it.
-extern u8 D_800E7980_viewMatrix[];
 
 // Declared as `void (*D_800B4E8C_boatIdleCb)(s32)` (vehicle.h declares `void *D_800B4E8C_boatIdleCb`): the shipped code
 // in this file needs it.
@@ -104,7 +89,7 @@ s32 Gfx_ResetScreen_8005BF10(void) {
     Gfx_InitBuffers_8005D00C();
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);
-    Matrix_Identity_8004639C(D_800E7980_viewMatrix);
+    Matrix_Identity_8004639C(&D_800E7980_viewMatrix);
     D_800EC084_fogScale = 0;
     D_800EC41C_gameBufIdx = 0;
     return 0;

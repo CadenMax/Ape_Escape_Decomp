@@ -1,7 +1,5 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_Fatal_8011F598
-#define DECLARES_SetSprt
-#define DECLARES_D_801403FC_terrainPrimBufs
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
@@ -10,20 +8,12 @@
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Ski_Fatal_8011F598(void);
 
-// Declared as taking p as Sprt * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this file
-// needs it.
-extern void SetSprt(Sprt *);
-
-// Declared as `u8 *D_801403FC_terrainPrimBufs` (ski.h declares `s32 D_801403FC_terrainPrimBufs`): the shipped code in
-// this file needs it.
-extern u8 *D_801403FC_terrainPrimBufs;
-
 void Ski_InitSky_80119E10(s32 unused) {
     RECT r;
     s16 i;
     s16 j;
     SkiSkyPanel *p;
-    Sprt *s;
+    SPRT *s;
     POLY_FT4 *e;
 
     if (D_801403FC_terrainPrimBufs == 0) {

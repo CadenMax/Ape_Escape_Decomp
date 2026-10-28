@@ -3,9 +3,6 @@
 // RCCar_DrawRemote in address order. One of the developers' original files, recovered from the link
 // layout: nop padding closes the text on both sides (2 words after TimeNet_Draw, 1 before
 // Radar_ResetGadget at 0x80099E00); no data of its own (build/tu-map/main.tsv).
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memset
-#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
@@ -18,14 +15,6 @@
 #include "matrix.h"
 #include "roommodel.h"
 #include "libgte.h"
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
-// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts[];
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_800F5B10_rcCarMoveX;

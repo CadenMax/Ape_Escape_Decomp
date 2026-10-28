@@ -66,7 +66,7 @@ typedef struct {
     MATRIX p;
 } Work;
 
-// Declared as `FT4 *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// Declared as `FT4 *D_80135D28_primCursor` (mini2_sprt.h declares `SPRT *D_80135D28_primCursor`): the shipped code in
 // this file needs it.
 extern FT4 *D_80135D28_primCursor;
 

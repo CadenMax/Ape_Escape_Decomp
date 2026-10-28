@@ -6,8 +6,6 @@
 // D_800A5FB0_transitionUpdateClearRect) starts on a 16-byte boundary after 12 bytes of padding and ends in 4
 // bytes of padding before 0x800A5FD0 (build/tu-map/main.tsv). The file name is ours, from the Transition_
 // prefix; no string names it.
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "cd.h"
 #include "game.h"
@@ -32,10 +30,6 @@ typedef struct {
     s16 x2, y2;
     s16 x3, y3;
 } PolyF4;
-
-// Declared as `PolyF4 *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
-// needs it.
-extern PolyF4 *D_800EC414_gamePrim;
 
 void Transition_DrawFade_80079ED8(void);
 s32 Transition_DrawWipe_80079F2C(void);

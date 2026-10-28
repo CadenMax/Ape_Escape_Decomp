@@ -14,9 +14,7 @@
 // 0x800547A0, 0x80054810, 0x80054870, 0x80054D00, 0x80054F40, 0x80054F80, 0x80055020); the prototype has no padding
 // between its copies of these functions either, and nothing marks a boundary at any of them.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
-#define DECLARES_Zako_MoveToPoint_80055738
 #define DECLARES_VectorNormalSS
-#define DECLARES_memset
 #include "ctx.h"
 #include "zako.h"
 #include "player.h"
@@ -27,16 +25,9 @@
 #include "libgte.h"
 #include "matrix.h"
 
-// Declared as taking x, y and zPos as s32 (the definition takes them as s16): the shipped code in this file needs it.
-s32 Zako_MoveToPoint_80055738(Zako *z, s32 x, s32 y, s32 zPos, s32 speed);
-
 // Declared as returning void and taking v0 as s16 * and v1 as s16 * (Sony's declaration in libgte.h: s32
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(s16 *, s16 *);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s8 D_800E78AD_zakoValue3[];

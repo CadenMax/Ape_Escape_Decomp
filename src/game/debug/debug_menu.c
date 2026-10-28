@@ -9,10 +9,6 @@
 // file's 16-aligned D_800B2300_cheatCodes (build/tu-map/main.tsv rates the row "medium" for that reason). The
 // file name is ours, from the DebugMenu_ prefix; no string names it. One setting builds the whole file: GCC
 // 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with GNU as (tools/compiler_assignments.json).
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_PutDrawEnv
-#define DECLARES_PutDispEnv
-#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -22,18 +18,6 @@
 #include "roommodel.h"
 #include "libgte.h"
 #include "libetc.h"
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts[];
 
 #define ADDP(K) addPrim(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[K], D_800EC410_game.prim)
 #define G4 ((POLY_G4 *) D_800EC410_game.prim)

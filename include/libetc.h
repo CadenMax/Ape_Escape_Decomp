@@ -11,9 +11,7 @@
 // (docs/naming.md, Code style).
 int ResetCallback(void);
 int StopCallback(void);
-#ifndef DECLARES_VSync
 int VSync(int mode);
-#endif
 #ifndef DECLARES_VSyncCallback
 int VSyncCallback(void (*f)(void));
 #endif

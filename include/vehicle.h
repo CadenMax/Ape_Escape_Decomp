@@ -49,7 +49,7 @@ typedef struct Vehicle {
     u8 pad04[0xC];          // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims (Model_Bind_80015AE0,
                             //      Model_Draw_80017CF4 get this object as its model)
     u8 *verts;              // 0x10 vertex array
-    s32 boneMats;           // 0x14 MATRIX * per bone (D_800E9D20_boneMats; Matrix_FromDirXZ_80014824(dir, boneMats))
+    MATRIX *boneMats;           // 0x14 MATRIX * per bone (D_800E9D20_boneMats; Matrix_FromDirXZ_80014824(dir, boneMats))
     s32 animData;           // 0x18 animation data; the boat swaps it into the player's to pose Spike
     s16 rootTrans[3];       // 0x1C root-bone translation (pos, y - 0x80)
     s32 posX;               // 0x24 position

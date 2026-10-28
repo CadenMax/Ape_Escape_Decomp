@@ -1,6 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include "libgpu.h"
 #include "ottag.h"
 #include "roomids.h"
 #include "stageids.h"
@@ -12,38 +13,11 @@
 // D_800F4410_gameHi (= +0x8000) and D_800EC414_gamePrim (= .prim) are separate alias symbols
 // the original code also uses. Evidence: docs/game-block.md.
 
-// Psy-Q libgpu's RECT / DRAWENV / DISPENV layouts (libgpu.h has them under Sony's names). The game's own rects
-// use libgpu.h's RECT; these stay under their Psx names because the ledger (experiments/runtime/verified.tsv)
-// vouches for PsxDrawEnv / PsxDispEnv fields by these names.
-typedef struct PsxRect {
-    s16 x, y, w, h;
-} PsxRect;
-
-typedef struct PsxDrawEnv {
-    PsxRect clip;           // 0x00
-    s16 ofs[2];             // 0x08
-    PsxRect tw;             // 0x0C
-    u16 tpage;              // 0x14
-    u8 dtd;                 // 0x16
-    u8 dfe;                 // 0x17
-    u8 isbg;                // 0x18
-    u8 r0, g0, b0;          // 0x19
-    u32 dr_env[16];         // 0x1C DR_ENV packet
-} PsxDrawEnv;
-
-typedef struct PsxDispEnv {
-    PsxRect disp;           // 0x00
-    PsxRect screen;         // 0x08
-    u8 isinter;             // 0x10
-    u8 isrgb24;             // 0x11
-    u8 pad0, pad1;
-} PsxDispEnv;
-
 // One draw buffer: DRAWENV, DISPENV, the 4096-entry ordering table, then the
 // base of the buffer's packet area (loaded into Game.prim on a buffer swap).
 typedef struct DrawBuffer {
-    PsxDrawEnv draw;        // 0x00
-    PsxDispEnv disp;        // 0x5C
+    DRAWENV draw;           // 0x00
+    DISPENV disp;           // 0x5C
     u32 ot[0x1000];         // 0x70
     u32 otTerm;             // 0x4070 terminator packet: 0xFFFFFF, ot[0] links to it (Gfx_SwapBuffers_8005DF78); HUD, debug and
                             //      text draws also link prims onto it as the front-most slot, and Pause_Run_8007FAB0 DrawOTags it alone
@@ -476,13 +450,11 @@ extern void DebugMenu_SetupColTest_8005CCFC(void);
 extern u16 D_800AE9D0_rand1;
 #endif
 extern u16 D_800AE9D2_rand2;
-#ifndef DECLARES_D_800EC414_gamePrim
-extern u8 *D_800EC414_gamePrim;
-#endif
+extern void *D_800EC414_gamePrim;
 extern void *D_800EC418_gameOt;
 extern s32 D_800EC41C_gameBufIdx;
 #ifndef DECLARES_D_800EC420_gameDb
-extern PsxDrawEnv D_800EC420_gameDb;
+extern DRAWENV D_800EC420_gameDb;
 #endif
 extern OtBuf D_800EC490_gameDbOt[];
 extern GameHi D_800F4410_gameHi;

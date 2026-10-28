@@ -9,9 +9,6 @@
 // -G0 -mhard-float with maspsx.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Cutscene_Request_8009B890
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
-#define DECLARES_ClearImage
 #define DECLARES_SetDrawTPage
 #include "ctx.h"
 #include "game.h"
@@ -26,18 +23,6 @@
 
 // Declared as taking scene as s32 (the definition takes u8): the shipped code in this file needs it.
 void Cutscene_Request_8009B890(s32 scene);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
-// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
-extern void ClearImage(void *, s32, s32, s32);
 
 // Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawTPage(DR_TPAGE *p, int dfe, int dtd, int
 // tpage)): the shipped code in this file needs it.
@@ -56,7 +41,7 @@ void CutsceneViewer_DrawText_8014666C(u8 *str, s32 x, s32 y, s32 clutY);
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_80146770_state;
-extern Bytes8 D_80146760_clearRect;
+extern RECT D_80146760_clearRect;
 extern s32 D_80146774_cursor;
 extern u8 D_80146908_title[];
 extern u8 D_80146910_rowNames[][16];
@@ -82,7 +67,7 @@ s32 CutsceneViewer_Main_80146000(void) {
 }
 
 s32 CutsceneViewer_Menu_8014607C(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 ret;
     s32 idx;
     s32 i;
@@ -124,7 +109,7 @@ s32 CutsceneViewer_Menu_8014607C(void) {
         idx = D_800EC410_game.bufIdx;
         D_800EC410_game.frame = D_800EC410_game.frame + 1;
         PutDispEnv(&D_800EC410_game.db[idx].disp);
-        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
         Cd_Manage_800125B8();
     }

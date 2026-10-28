@@ -1,19 +1,13 @@
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_SetSprt
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
 #include "ski.h"
 
-// Declared as taking p as Sprt * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this file
-// needs it.
-extern void SetSprt(Sprt *);
-
 void Ski_InitTextSprites_801012E8(void) {
     s16 i;
     s16 j;
     SPRT_8 *g;
-    Sprt *s;
+    SPRT *s;
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 0x80; j++) {

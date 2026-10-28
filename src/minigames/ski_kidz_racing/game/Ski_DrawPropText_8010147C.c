@@ -26,7 +26,7 @@ void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut) {
     s32 ww;
     s16 sp;
     void *ot;
-    Sprt *p;
+    SPRT *p;
     s16 n;
     s32 sh;
 

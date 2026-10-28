@@ -10,14 +10,8 @@
 // (D_800B4E10_offscreenFarZ) and bss (D_800B8DC0_zakoRoomKills) are its own (build/tu-map/main.tsv).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
-#define DECLARES_printf
-#define DECLARES_SetRotMatrix
-#define DECLARES_SetTransMatrix
 #define DECLARES_RotTransPers
 #define DECLARES_VectorNormalSS
-#define DECLARES_memset
-#define DECLARES_D_800E7980_viewMatrix
-#define DECLARES_D_800E7DC0_projVerts
 #define DECLARES_D_800F47F0_poseMats
 #include "ctx.h"
 #include "game.h"
@@ -38,33 +32,9 @@
 // void *): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
 
-// Declared as returning void and taking 1 argument (Sony's declaration in libc.h: int printf(char *fmt, ...)): the
-// shipped code in this file needs it.
-extern void printf(s32 *);
-
-// Declared as taking m as void * (Sony's declaration in libgte.h: void SetRotMatrix(MATRIX *m)): the shipped code in
-// this file needs it.
-extern void SetRotMatrix(void *);
-
-// Declared as taking m as void * (Sony's declaration in libgte.h: void SetTransMatrix(MATRIX *m)): the shipped code in
-// this file needs it.
-extern void SetTransMatrix(void *);
-
 // Declared as returning void and taking v0 as s32 * and v1 as s32 * (Sony's declaration in libgte.h: s32
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(s32 *, s32 *);
-
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *, s32, s32);
-
-// Declared as `u8 D_800E7980_viewMatrix[]` (roommodel.h declares `MATRIX D_800E7980_viewMatrix`): the shipped code in
-// this file needs it.
-extern u8 D_800E7980_viewMatrix[];
-
-// Declared as `s32 D_800E7DC0_projVerts[1]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in
-// this file needs it.
-extern s32 D_800E7DC0_projVerts[1];
 
 #define ABSDIFF(a, b) (((a) - (b)) < 0 ? ((b) - (a)) : ((a) - (b)))
 
@@ -585,8 +555,8 @@ s32 Obj_IsOffscreen_80051430(VECTOR *pos, s32 yOffset, s32 wide) {
     u16 y;
     s16 v;
 
-    SetRotMatrix(D_800E7980_viewMatrix);
-    SetTransMatrix(D_800E7980_viewMatrix);
+    SetRotMatrix(&D_800E7980_viewMatrix);
+    SetTransMatrix(&D_800E7980_viewMatrix);
     sv.vx = pos->vx;
     sv.vy = pos->vy - yOffset;
     sv.vz = pos->vz;
@@ -709,9 +679,9 @@ void Zako_CalcMatrix_800518CC(Zako *z) {
         rot.vx = z->rotX;
         rot.vy = (0x1C00 - z->heading) % 4096;
         rot.vz = z->rotZ;
-        RotMatrixYXZ(&rot, (MATRIX *)z->boneMats);
+        RotMatrixYXZ(&rot, z->boneMats);
     } else {
-        Matrix_FromDir_8001486C(&z->dir, (MATRIX *)z->boneMats);
+        Matrix_FromDir_8001486C(&z->dir, z->boneMats);
     }
 
     size = z->size;
@@ -731,14 +701,14 @@ void Zako_CalcMatrix_800518CC(Zako *z) {
             scale.vx = scale.vz;
         }
 
-        ScaleMatrix((MATRIX *)z->boneMats, &scale);
+        ScaleMatrix(z->boneMats, &scale);
     }
 
     if ((u8)z->flags.w >> 7) {
         squash.vz = 0x14CC;
         squash.vx = 0x14CC;
         squash.vy = 0x600;
-        ScaleMatrix((MATRIX *)z->boneMats, &squash);
+        ScaleMatrix(z->boneMats, &squash);
     }
 }
 

@@ -2,13 +2,8 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_ClearOTag
 #define DECLARES_AddPrims
-#define DECLARES_D_80135D08_gameFlags
 #include "ctx.h"
 #include "libetc.h"
-
-// Declared as `s16 D_80135D08_gameFlags` (boxing.h declares `u16 D_80135D08_gameFlags`): the shipped code in this file
-// needs it.
-extern s16 D_80135D08_gameFlags;
 
 #define MINI2_FRAME_STEP_A
 #include "mini2_inline.h"

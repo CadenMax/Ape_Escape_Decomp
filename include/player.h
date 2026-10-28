@@ -14,7 +14,7 @@ typedef struct Player {
     u8 pad04[0xC];          // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims
                             //      (Model_BindWide_80015B50, Model_DrawEnvMap_8001CE74 get this object as its model)
     SVECTOR *verts;         // 0x10 vertex array
-    s32 boneMats;           // 0x14 MATRIX * per bone
+    MATRIX *boneMats;           // 0x14 MATRIX * per bone
     s32 animData;           // 0x18 animation data (per held gadget)
     s16 rootTrans[3];       // 0x1C root-bone translation
     u16 pad22;              // 0x22 copied with rootTrans as one 8-byte value by Model_GetRootTrans_800154FC (Spike is

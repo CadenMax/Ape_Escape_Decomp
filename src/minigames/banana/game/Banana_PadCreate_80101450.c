@@ -1,11 +1,5 @@
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_bzero
 #include "ctx.h"
 #include "banana.h"
-
-// Declared as returning void and taking argument 1 as void * (Sony's declaration in libc.h: void *bzero(u8 *, int)):
-// the shipped code in this file needs it.
-extern void bzero(void *, s32);
 
 //  C++ constructor: vtable, three bzero'd members, zeroed fields; returns this.
 //    The identical if/else arms (merged by cross-jumping) split the cse block so the

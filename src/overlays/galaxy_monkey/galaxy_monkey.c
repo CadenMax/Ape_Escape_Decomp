@@ -10,15 +10,9 @@
 // GCC 2.8.1 -O2 -G0 -mhard-float with maspsx.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Sound_SetStereo_80087D3C
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
-#define DECLARES_ClearImage
 #define DECLARES_SetDrawMove
 #define DECLARES_RotMatrixX
 #define DECLARES_MulMatrix
-#define DECLARES_D_800F4678_cameraAt
-#define DECLARES_D_800EC3F0_cameraRot
-#define DECLARES_D_800E9D20_boneMats
 #include "ctx.h"
 #include "galaxymonkey.h"
 #include "game.h"
@@ -43,33 +37,9 @@
 // Declared as taking stereo as u16 (the definition takes s16): the shipped code in this file needs it.
 s32 Sound_SetStereo_80087D3C(u16 stereo);
 
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
-// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
-extern void ClearImage(void *, s32, s32, s32);
-
 // Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
 // y)): the shipped code in this file needs it.
 extern void SetDrawMove(u8 *, RECT *, s32, s32);
-
-// Declared as `u8 D_800F4678_cameraAt[]` (camera.h declares `s32 D_800F4678_cameraAt`): the shipped code in this file
-// needs it.
-extern u8 D_800F4678_cameraAt[];
-
-// Declared as `u8 D_800EC3F0_cameraRot[]` (camera.h declares `MATRIX D_800EC3F0_cameraRot`): the shipped code in this
-// file needs it.
-extern u8 D_800EC3F0_cameraRot[];
-
-// Declared as `MATRIX D_800E9D20_boneMats` (roommodel.h declares `MATRIX D_800E9D20_boneMats[]`): the shipped code in
-// this file needs it.
-extern MATRIX D_800E9D20_boneMats;
 
 #define TPS(tp, px, py, puv, pclut, pwh)                       \
     ((TSprt *)p)->len = 5;                                     \
@@ -368,7 +338,7 @@ extern u8 D_8013EBCC_strOption[];
 extern u8 D_8013EBD4_strExit[];
 extern u8 D_8013EBDC_strExitQ[];
 extern u8 D_8013F024_loadList[];
-extern Bytes8 D_8013EC18_clearRect;
+extern RECT D_8013EC18_clearRect;
 extern GalaxyStar *D_8013FCB8_stars;
 extern u8 D_8013F088_glyphWidths[];
 extern GalaxyText D_8013FCC0_text;
@@ -1151,7 +1121,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
 // NORMAL PLAY / 3 MINUTE TIME ATTACK / HOW TO / OPTION / EXIT. Returns to 0xD.
 // The debug MINI GAME menu has a row that would load file 0x1AB and call this, but its cursor never reaches it.
 void GalaxyMonkey_Main_80137694(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 choice;
 
     VSyncCallback(GalaxyMonkey_VSyncCallback_801365E8);
@@ -1789,7 +1759,7 @@ void GalaxyMonkey_Play_80138C70(void) {
     D_800EC410_game.cameraAt.vx = 0;
     D_800EC410_game.cameraAt.vy = 0;
     D_800EC410_game.cameraAt.vz = 0x1000;
-    Camera_LookAt_80046690((SVECTOR *)D_800F4670_cameraEye, (SVECTOR *)D_800F4678_cameraAt, &D_800E7980_viewMatrix, (MATRIX *)D_800EC3F0_cameraRot, 0);
+    Camera_LookAt_80046690((SVECTOR *)D_800F4670_cameraEye, (SVECTOR *)D_800F4678_cameraAt, &D_800E7980_viewMatrix, (MATRIX *)&D_800EC3F0_cameraRot, 0);
     GalaxyMonkey_ResetWaveScript_8013B4F4();
 
     while (1) {
@@ -3462,23 +3432,23 @@ void GalaxyMonkey_UpdateEnemy4_8013C3A8(GalaxyBody *e) {
     sc->scale.vx = 0;
     sc->scale.vy = 0;
     sc->scale.vz = 0x1000;
-    Matrix_FromDirYAxis_80014AA4((s32 *)&sc->rot, (s32 *)&sc->scale, &D_800E9D20_boneMats, 0);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&sc->rot, (s32 *)&sc->scale, D_800E9D20_boneMats, 0);
     Matrix_Identity_8004639C((MATRIX *)sc);
     RotMatrixX(D_800EC410_game.frame * 32, sc);
-    MulMatrix(&D_800E9D20_boneMats, sc);
-    D_800E9D20_boneMats.t[0] = e->posX;
-    D_800E9D20_boneMats.t[1] = e->posY;
-    D_800E9D20_boneMats.t[2] = 0xA40;
+    MulMatrix(D_800E9D20_boneMats, sc);
+    D_800E9D20_boneMats[0].t[0] = e->posX;
+    D_800E9D20_boneMats[0].t[1] = e->posY;
+    D_800E9D20_boneMats[0].t[2] = 0xA40;
 
     if (D_8013F442_playMode == 1) {
         sc->sv.vx = 0x800;
         sc->sv.vy = 0x800;
         sc->sv.vz = 0x800;
-        ScaleMatrixL(&D_800E9D20_boneMats, &sc->sv);
+        ScaleMatrixL(D_800E9D20_boneMats, &sc->sv);
     }
 
-    CompMatrix(&D_800E7980_viewMatrix, &D_800E9D20_boneMats, &D_800E9D20_boneMats);
-    RoomModel_Project_8001610C((RoomModel *)e, &D_800E9D20_boneMats, (s32 *)&D_800E7DC0_projVerts);
+    CompMatrix(&D_800E7980_viewMatrix, D_800E9D20_boneMats, D_800E9D20_boneMats);
+    RoomModel_Project_8001610C((RoomModel *)e, D_800E9D20_boneMats, (s32 *)&D_800E7DC0_projVerts);
 }
 
 void GalaxyMonkey_TurnToward_8013C514(SVECTOR *a, SVECTOR *b, s32 c) {
@@ -3542,12 +3512,12 @@ void GalaxyMonkey_UpdateEnemy5_8013C630(GalaxyBody *actor) {
         sp->scl.vz = 0x1000;
     }
 
-    Matrix_FromDirYAxis_80014AA4((s32 *)&sp->rot, (s32 *)&sp->scl, &D_800E9D20_boneMats, 0);
-    D_800E9D20_boneMats.t[0] = actor->posX;
-    D_800E9D20_boneMats.t[1] = actor->posY;
-    D_800E9D20_boneMats.t[2] = 0xA40;
-    CompMatrix(&D_800E7980_viewMatrix, &D_800E9D20_boneMats, &D_800E9D20_boneMats);
-    RoomModel_Project_8001610C((RoomModel *)actor, &D_800E9D20_boneMats, (s32 *)D_800E7DC0_projVerts);
+    Matrix_FromDirYAxis_80014AA4((s32 *)&sp->rot, (s32 *)&sp->scl, D_800E9D20_boneMats, 0);
+    D_800E9D20_boneMats[0].t[0] = actor->posX;
+    D_800E9D20_boneMats[0].t[1] = actor->posY;
+    D_800E9D20_boneMats[0].t[2] = 0xA40;
+    CompMatrix(&D_800E7980_viewMatrix, D_800E9D20_boneMats, D_800E9D20_boneMats);
+    RoomModel_Project_8001610C((RoomModel *)actor, D_800E9D20_boneMats, (s32 *)D_800E7DC0_projVerts);
 }
 
 // ---- Edge warnings --------------------------------------------------------
@@ -4126,7 +4096,7 @@ void GalaxyMonkey_HowTo_8013DBB4(void) {
     D_800EC410_game.cameraAt.vx = 0;
     D_800EC410_game.cameraAt.vy = 0;
     D_800EC410_game.cameraAt.vz = 0x1000;
-    Camera_LookAt_80046690((SVECTOR *)D_800F4670_cameraEye, (SVECTOR *)D_800F4678_cameraAt, &D_800E7980_viewMatrix, (MATRIX *)D_800EC3F0_cameraRot, 0);
+    Camera_LookAt_80046690((SVECTOR *)D_800F4670_cameraEye, (SVECTOR *)D_800F4678_cameraAt, &D_800E7980_viewMatrix, (MATRIX *)&D_800EC3F0_cameraRot, 0);
     GalaxyMonkey_ResetWaveScript_8013B4F4();
     D_800EC410_game.frame = 0;
 

@@ -9,8 +9,6 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Ground_HeightAt_800433D0
 #define DECLARES_RotMatrixYXZ
-#define DECLARES_ScaleMatrix
-#define DECLARES_memset
 #include "ctx.h"
 #include "player.h"
 #include "zako.h"
@@ -33,17 +31,9 @@
 // Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
 s32 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, struct GroundSlope *out);
 
-// Declared as returning void and taking r as s16 * and m as s32 (Sony's declaration in libgte.h: MATRIX
-// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
-extern void RotMatrixYXZ(s16 *, s32);
-
-// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *ScaleMatrix(MATRIX *m, VECTOR
-// *v)): the shipped code in this file needs it.
-extern void ScaleMatrix(s32, VECTOR *);
-
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *dst, s32 val, s32 len);
+// Declared as taking r as s16 * (Sony's declaration in libgte.h: MATRIX *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the
+// shipped code in this file needs it.
+MATRIX *RotMatrixYXZ(s16 *r, MATRIX *m);
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -66,7 +56,7 @@ typedef struct Type40InitDebrisUnk88 {
 
 typedef struct {
     u8 pad0[0x14];
-    s32 boneMats;                       // 0x14 MATRIX * per bone
+    MATRIX *boneMats;                       // 0x14 MATRIX * per bone
     u8 pad18[0xC];
     s32 x;                              // position x
     s32 y;                              // position y
@@ -596,7 +586,7 @@ void ZakoAI_Type26_DrawShot_8013E018(s32 idx, s32 scale) {
         scaleVec[2] = scale << 8;
         scaleVec[1] = scale << 8;
         scaleVec[0] = scale << 8;
-        Matrix_FromDir_8001486C(&obj->dir, (MATRIX *)obj->boneMats);
+        Matrix_FromDir_8001486C(&obj->dir, obj->boneMats);
         ScaleMatrix(obj->boneMats, (VECTOR *)scaleVec);
         Model_PoseBones_800157A0((SkinnedModel *)obj, 3);
         Model_ProjectVerts_80016A80((SkinnedModel *)obj);
@@ -1994,7 +1984,7 @@ void IcicleCave_BoatRidden_80140AFC(void) {
     }
 
     Matrix_FromDirXZ_80014824((u16 *)&D_800EC2A0_player.dir, (u16 *)D_800EC2A0_player.boneMats);
-    RotMatrixY(0x800, (MATRIX *)D_800EC2A0_player.boneMats);
+    RotMatrixY(0x800, D_800EC2A0_player.boneMats);
     saved = D_800EC2A0_player.animData;
     D_800EC2A0_player.animData = a->animData;
     Anim_DecodeFrame_80014D90((SkinnedModel *)&D_800EC2A0_player);

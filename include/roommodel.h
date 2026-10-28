@@ -248,17 +248,13 @@ extern MATRIX D_800E7980_viewMatrix;
 #endif
 extern s16 D_800E798E_viewMatrixM21;
 #ifndef DECLARES_D_800E7DC0_projVerts
-extern u8 D_800E7DC0_projVerts[];
+extern s32 D_800E7DC0_projVerts[];
 #endif
-#ifndef DECLARES_D_800E9D20_boneMats
 extern MATRIX D_800E9D20_boneMats[];
-#endif
 #ifndef DECLARES_D_800E9D40_boneMat1
 extern s32 D_800E9D40_boneMat1;
 #endif
-#ifndef DECLARES_D_800E9F00_gadgetBoneMat
 extern MATRIX D_800E9F00_gadgetBoneMat;
-#endif
 #ifndef DECLARES_D_800EA120_vertWork
 extern s32 D_800EA120_vertWork;
 #endif

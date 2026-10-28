@@ -3,7 +3,6 @@
 #define DECLARES_Boxing_FightFrame_8011493C
 #define DECLARES_Boxing_PauseMenu_80115728
 #define DECLARES_Boxing_ShowBanner_80104A04
-#define DECLARES_D_80135D08_gameFlags
 #define DECLARES_D_80135DC4_scoreBalance
 #include "ctx.h"
 #include "boxer.h"
@@ -24,10 +23,6 @@ s16 Boxing_PauseMenu_80115728();
 
 // Declared as taking idx and val as s32 (the definition takes them as s16): the shipped code in this file needs it.
 void Boxing_ShowBanner_80104A04(s32 idx, s32 val);
-
-// Declared as `s16 D_80135D08_gameFlags` (boxing.h declares `u16 D_80135D08_gameFlags`): the shipped code in this file
-// needs it.
-extern s16 D_80135D08_gameFlags;
 
 // Declared as `u16 D_80135DC4_scoreBalance __attribute__((section(".data")))` (boxing.h declares `s16
 // D_80135DC4_scoreBalance`): the shipped code in this file needs it.

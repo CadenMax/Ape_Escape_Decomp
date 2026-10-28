@@ -15,9 +15,7 @@
 #define DECLARES_StageClock_GetFreeze_8005DD64
 #define DECLARES_StoreImage
 #define DECLARES_LoadImage
-#define DECLARES_memset
 #define DECLARES_D_800EC310_playerStateFlags
-#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "hud.h"
 #include "game.h"
@@ -45,17 +43,9 @@ extern void StoreImage(RECT *rect, u16 *buf);
 // the shipped code in this file needs it.
 extern void LoadImage(RECT *rect, u16 *buf);
 
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
 // Declared as `s32 D_800EC310_playerStateFlags[]` (player.h declares `s32 D_800EC310_playerStateFlags`): the shipped
 // code in this file needs it.
 extern s32 D_800EC310_playerStateFlags[];
-
-// Declared as `void *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
-// needs it.
-extern void *D_800EC414_gamePrim;
 
 // The plain TILE, POLY_F4, SPRT and SPRT_8 primitives and the draw-mode primitive (DR_TPAGE) are libgpu.h's;
 // the packets below keep the game's own views (a draw-mode word in front, colours or coordinates as words).

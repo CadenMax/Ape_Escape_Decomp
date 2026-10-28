@@ -22,7 +22,7 @@ typedef struct Type56Satellite {
     u8 pad04[0xC];          // 0x04 same bytes as the model slots SkinnedModel.bones/prims (Zako_DrawModel_80051AC4,
                             //      Model_ProjectVerts_80016A80 get this object as its model)
     SVECTOR *verts;         // 0x10 vertex array (SatelliteTrail spawns its effects at vertex 0x5E)
-    s32 boneMats;           // 0x14 MATRIX * per bone
+    MATRIX *boneMats;           // 0x14 MATRIX * per bone
     s32 animData;           // 0x18 animation data
     s16 rootTrans[3];       // 0x1C root-bone translation: the target point (Target_Add) and the explosion's hit sphere
     s32 posX;               // 0x24 position (also the start of the collision shape, type 4)

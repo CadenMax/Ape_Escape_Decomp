@@ -49,7 +49,7 @@ typedef struct Monkey {
     u8 pad04[0xC];          // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims (Model_Bind_80015AE0,
                             //      Model_DrawWithClut_80017DB4 get this object as its model)
     u8 *verts;              // 0x10 vertex array, 8 bytes per vertex
-    s32 boneMats;           // 0x14 MATRIX * per bone
+    MATRIX *boneMats;           // 0x14 MATRIX * per bone
     s32 animData;           // 0x18 animation data (from D_800EC410_game)
     u8 rootTrans[8];        // 0x1C root-bone translation
     s32 posX;               // 0x24 position (also the start of the collision shape)
@@ -250,8 +250,6 @@ extern s16 D_800AEC46_aliveMonkeys;
 extern u8 D_800AECD8_variantAttachModel[];
 extern MonParams *D_800B4DB0_monParams;
 extern Monkey D_800E55C0_monkeys[8];
-#ifndef DECLARES_D_800F46F0_monkeyAttachModels
 extern GadgetModel D_800F46F0_monkeyAttachModels[];
-#endif
 
 #endif

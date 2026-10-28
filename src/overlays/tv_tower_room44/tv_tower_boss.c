@@ -10,7 +10,6 @@
 // -G0 -mhard-float and gas; TVTower_Boss_Update_80140D60: GCC 2.8.1 -O2 -G0 -mhard-float with maspsx.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
-#define DECLARES_memset
 #define DECLARES_D_800E6A7E_zako0Status
 #include "ctx.h"
 #include "game.h"
@@ -38,10 +37,6 @@
 // Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
 // void *): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
-
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *, int, int);
 
 // Declared as `s16 D_800E6A7E_zako0Status[]` (zako.h declares `u16 D_800E6A7E_zako0Status`): the shipped code in this
 // file needs it.

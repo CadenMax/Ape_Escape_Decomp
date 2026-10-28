@@ -1,40 +1,9 @@
 // Sets up the race HUD: the course map sprite and dots, rank sprites, the three time labels, the racer icons, and resets the lap count, lap times, flash timers and message queue.
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_SetSprt
-#define DECLARES_D_80142AC8_fastestLapLabelSprites
-#define DECLARES_D_80142AF0_lapTimeLabelSprites
-#define DECLARES_D_80145898_totalTimeLabelSprites
-#define DECLARES_D_8015D940_rankIconSprites
-#define DECLARES_D_80141D58_courseMapSprites
 #include "ctx.h"
 #include "skiracer.h"
 #include "mini2_sprt.h"
 #include "libgpu.h"
 #include "ski.h"
-
-// Declared as taking p as Sprt * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this file
-// needs it.
-extern void SetSprt(Sprt *);
-
-// Declared as `Sprt D_80142AC8_fastestLapLabelSprites[]` (ski.h declares `SPRT D_80142AC8_fastestLapLabelSprites[]`):
-// the shipped code in this file needs it.
-extern Sprt D_80142AC8_fastestLapLabelSprites[];
-
-// Declared as `Sprt D_80142AF0_lapTimeLabelSprites[]` (ski.h declares `SPRT D_80142AF0_lapTimeLabelSprites[]`): the
-// shipped code in this file needs it.
-extern Sprt D_80142AF0_lapTimeLabelSprites[];
-
-// Declared as `Sprt D_80145898_totalTimeLabelSprites[]` (ski.h declares `SPRT D_80145898_totalTimeLabelSprites[]`): the
-// shipped code in this file needs it.
-extern Sprt D_80145898_totalTimeLabelSprites[];
-
-// Declared as `Sprt D_8015D940_rankIconSprites[][2]` (ski.h declares `SPRT D_8015D940_rankIconSprites[]`): the shipped
-// code in this file needs it.
-extern Sprt D_8015D940_rankIconSprites[][2];
-
-// Declared as `Sprt D_80141D58_courseMapSprites[]` (ski.h declares `SPRT D_80141D58_courseMapSprites[]`): the shipped
-// code in this file needs it.
-extern Sprt D_80141D58_courseMapSprites[];
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_8013837C_charIconU[];
@@ -42,7 +11,7 @@ extern u8 D_80139924_fastestLapLabel[];
 extern u8 D_80139930_lapTimeLabel[];
 extern u8 D_8013993C_totalTimeLabel[];
 
-static inline void setspr(Sprt *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
+static inline void setspr(SPRT *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
     q->r0 = c;
     q->g0 = c;
     q->b0 = c;
@@ -68,7 +37,7 @@ void Ski_InitRaceHud_80102018(void) {
     s32 ii;
 
     for (i = 0; i < 2; i++) {
-        Sprt *q1;
+        SPRT *q1;
         SetDrawMode(&D_80144E28_courseMapDrawModes[i], 0, 0, 6, 0);
         q1 = &D_80141D58_courseMapSprites[i];
         D_801420B0_textDrawModesCopy[i] = D_8015F228_textDrawModes[i];
@@ -117,7 +86,7 @@ void Ski_InitRaceHud_80102018(void) {
     }
 
     for (i = 0; i < 4; i++) {
-        Sprt *q2 = &D_801558D0_rankSprites[i];
+        SPRT *q2 = &D_801558D0_rankSprites[i];
         SetSprt(q2);
         SetSemiTrans(q2, 0);
         SetShadeTex(q2, 1);
@@ -144,10 +113,10 @@ void Ski_InitRaceHud_80102018(void) {
         // differently -- needed for the byte match
     loop3:
         {
-            Sprt *q3;
+            SPRT *q3;
             k = D_80141E30_racers[j].character;
-            q3 = (Sprt *)(j * 40 + ii * 20);
-            q3 = (Sprt *)((u8 *)q3 + (s32)D_8015D940_rankIconSprites);
+            q3 = (SPRT *)(j * 40 + ii * 20);
+            q3 = (SPRT *)((u8 *)q3 + (s32)D_8015D940_rankIconSprites);
             u = D_8013837C_charIconU[k + 1];
             y = (u16)D_8013837C_charIconU[k];
             u -= y;

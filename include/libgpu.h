@@ -12,8 +12,7 @@
 // (the len byte is the same sb either way). The ordering-table entry itself is u32 ot[] in the game
 // block (game.h) and in Sony's API; read as bitfields it is ottag.h's OtTag (4 bytes, so an OT is an array of
 // them, which this header's 8-byte P_TAG cannot be), and the 24-bit OT link through lwl/swl is the game's own
-// tag24.h. include/game.h keeps its PsxRect / PsxDrawEnv / PsxDispEnv (the RECT / DRAWENV / DISPENV layouts
-// below) under those names because the ledger vouches for their fields by them.
+// tag24.h. The game block's draw buffers (include/game.h DrawBuffer) hold this header's DRAWENV and DISPENV.
 // Keep this header C89 and GCC 2.7.2-clean, like ctx.h.
 #ifndef LIBGPU_H
 #define LIBGPU_H
@@ -331,9 +330,7 @@ DRAWENV *PutDrawEnv(DRAWENV *env);
 DRAWENV *SetDefDrawEnv(DRAWENV *env, int x, int y, int w, int h);
 #endif
 TIM_IMAGE *ReadTIM(TIM_IMAGE *timimg);
-#ifndef DECLARES_ClearImage
 int ClearImage(RECT *rect, u8 r, u8 g, u8 b);
-#endif
 int ClearImage2(RECT *rect, u8 r, u8 g, u8 b);
 int DrawSync(int mode);
 #ifndef DECLARES_LoadImage

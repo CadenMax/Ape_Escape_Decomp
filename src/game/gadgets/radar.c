@@ -9,9 +9,6 @@
 #define DECLARES_Model_SetFlatColour_80020A40
 #define DECLARES_Sound_SetSEPitch_80087D00
 #define DECLARES_RotTransSV
-#define DECLARES_memset
-#define DECLARES_D_800E7DC0_projVerts
-#define DECLARES_D_800E9F00_gadgetBoneMat
 #define DECLARES_D_800F49D0_gadgetPoseMat
 #include "ctx.h"
 #include "pad.h"
@@ -39,18 +36,6 @@ s32 Sound_SetSEPitch_80087D00(s32 unused, s16 handle, s32 pitch);
 // Declared as taking flag as SVECTOR * (Sony's declaration in libgte.h: void RotTransSV(SVECTOR *v0, SVECTOR *v1, s32
 // *flag)): the shipped code in this file needs it.
 extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
-// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts[];
-
-// Declared as `MATRIX D_800E9F00_gadgetBoneMat[]` (roommodel.h declares `MATRIX D_800E9F00_gadgetBoneMat`): the shipped
-// code in this file needs it.
-extern MATRIX D_800E9F00_gadgetBoneMat[];
 
 // Declared as `MATRIX D_800F49D0_gadgetPoseMat[]` (roommodel.h declares `MATRIX D_800F49D0_gadgetPoseMat`): the shipped
 // code in this file needs it.
@@ -131,14 +116,14 @@ void Radar_UpdateGadget_80099E50(void) {
     Game *g;
 
     if (D_800EC410_game.freezeFlags & FREEZE_PLAYER) {
-        Radar_DrawGadget_8009A5C8(D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, D_800EC410_game.frame << 7);
+        Radar_DrawGadget_8009A5C8(&D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, D_800EC410_game.frame << 7);
         return;
     }
 
     if (Gadget_CanUse_8007CAA8(2) != 0 && D_800E53E0_pad.state.s.right != 0 && D_800EC388_playerCookies > 0) {
         Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.rightWorld, &D_800F51E0_gadgets.u.radar.dir, 0x155);
         n = Radar_SignalStrength_8009A284();
-        Radar_DrawGadget_8009A5C8(D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, D_800EC410_game.frame << 7);
+        Radar_DrawGadget_8009A5C8(&D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, D_800EC410_game.frame << 7);
 
         if (n > 0) {
             g = &D_800EC410_game;
@@ -195,7 +180,7 @@ void Radar_UpdateGadget_80099E50(void) {
         }
     } else {
         Vec_TurnTowardXZ_80066CF0((SVECTOR *)D_800EC300_playerDir, &D_800F51E0_gadgets.u.radar.dir, 0x155);
-        Radar_DrawGadget_8009A5C8(D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, 0);
+        Radar_DrawGadget_8009A5C8(&D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, 0);
 
         if (D_800F51E0_gadgets.u.radar.voiceSearch != -1) {
             Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.u.radar.voiceSearch);

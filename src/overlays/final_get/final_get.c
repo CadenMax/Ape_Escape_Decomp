@@ -12,7 +12,6 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_Model_EmitPrims_800180D8
-#define DECLARES_memset
 #include "ctx.h"
 #include "game.h"
 #include "finalget.h"
@@ -42,10 +41,6 @@ s16 Ground_GetHeight_80043420(s16 x, s16 y, s16 z);
 // Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
 // void *): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern void *D_80142330_bossModels[];

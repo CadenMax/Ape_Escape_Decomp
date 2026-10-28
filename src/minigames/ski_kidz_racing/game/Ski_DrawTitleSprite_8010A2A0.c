@@ -1,14 +1,9 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_SetSprt
 #define DECLARES_D_801404D0_courseRanks
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
 #include "ski.h"
-
-// Declared as taking p as Sprt * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this file
-// needs it.
-extern void SetSprt(Sprt *);
 
 // Declared as `u16 D_801404D0_courseRanks[]` (ski.h declares `s16 D_801404D0_courseRanks[3]`): the shipped code in this
 // file needs it.
@@ -23,7 +18,7 @@ void Ski_DrawTitleSprite_8010A2A0(void) {
 }
 
 // draws one of three rank sprites when D_801404D0_courseRanks[idx] & 7 is below 3
-void Ski_DrawCourseRank_8010A30C(Sprt *o, s16 x, s16 y, s16 idx) {
+void Ski_DrawCourseRank_8010A30C(SPRT *o, s16 x, s16 y, s16 idx) {
     u16 *p;
     s16 k;
     s32 u;

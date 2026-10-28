@@ -1,7 +1,6 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_D_80118C38_padIntExec
 #define DECLARES_D_80118C34_padPorts
-#define DECLARES_D_80118C04_padFuncClrInfo
 #include "ctx.h"
 #include "mini3_libpad.h"
 #include "libapi.h"
@@ -13,10 +12,6 @@ extern volatile s32 D_80118C38_padIntExec;
 // Declared as `s32 D_80118C34_padPorts` (mini3_libpad.h declares `PadPort *D_80118C34_padPorts`): the shipped code in
 // this file needs it.
 extern s32 D_80118C34_padPorts;
-
-// Declared as `void (*D_80118C04_padFuncClrInfo)(s32)` (mini3_libpad.h declares `void
-// (*D_80118C04_padFuncClrInfo)(PadPort *)`): the shipped code in this file needs it.
-extern void (*D_80118C04_padFuncClrInfo)(s32);
 
 extern void SysEnqIntRP(s32, void *);
 

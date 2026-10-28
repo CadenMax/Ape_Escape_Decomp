@@ -128,9 +128,7 @@ extern s8 D_800E5483_padStickLeftY;
 #ifndef DECLARES_D_800E5538_padHeld
 extern s32 D_800E5538_padHeld;
 #endif
-#ifndef DECLARES_D_800E5548_padRepeat
-extern s32 D_800E5548_padRepeat;
-#endif
+extern u32 D_800E5548_padRepeat;
 extern u16 D_800E5562_padRightMag;
 extern s32 D_800E5584_padRightTurn;
 extern s32 D_800E5588_padLeftTurn;

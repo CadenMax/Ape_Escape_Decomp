@@ -42,7 +42,7 @@ typedef struct SkiBanner {
 typedef struct SkiSkyPanel {
     TILE t0;                // 0x00 sky gradient tile, top colour
     TILE t1;                // 0x10 copy of t0, bottom colour
-    Sprt spr;               // 0x20 textured strip
+    SPRT spr;               // 0x20 textured strip
     DR_MODE drawMode;       // 0x34 draw mode with a texture window
     DR_TWIN texWindow;      // 0x40
     POLY_FT4 ft[2];         // 0x4C
@@ -138,7 +138,7 @@ struct Pose;
 struct Prim;
 struct SndBankHdr;
 
-extern void Ski_RenderTextToVram_801011A0(Sprt *spr, s16 x, s16 y, u8 *str);
+extern void Ski_RenderTextToVram_801011A0(SPRT *spr, s16 x, s16 y, u8 *str);
 #ifndef DECLARES_Ski_DrawPropText_8010147C
 extern void Ski_DrawPropText_8010147C(s16 x, s16 y, u8 *str, s16 clut);
 #endif
@@ -578,12 +578,8 @@ extern s16 D_801403E8_timImageW;
 extern s16 D_801403F0_leftStickX[2];
 extern s16 D_801403F4_leftStickY[2];
 extern u16 D_801403F8_raceFlags;
-#ifndef DECLARES_D_801403FC_terrainPrimBufs
-extern s32 D_801403FC_terrainPrimBufs;
-#endif
-#ifndef DECLARES_D_80140400_viewHeight
-extern s16 D_80140400_viewHeight;
-#endif
+extern u32 *D_801403FC_terrainPrimBufs;
+extern u16 D_80140400_viewHeight;
 extern s16 D_80140404_rightStickX[2];
 #ifndef DECLARES_D_80140408_rightStickY
 extern s16 D_80140408_rightStickY;
@@ -683,9 +679,7 @@ extern s16 D_801404D8_fastestLapHolders[3];
 #ifndef DECLARES_D_801404DE_hasReplay
 extern s16 D_801404DE_hasReplay;
 #endif
-#ifndef DECLARES_D_801404E4_vsyncCount
-extern s16 D_801404E4_vsyncCount;
-#endif
+extern volatile u16 D_801404E4_vsyncCount;
 #ifndef DECLARES_D_801404E8_record2Holders
 extern s16 D_801404E8_record2Holders[3];
 #endif
@@ -713,24 +707,18 @@ extern DR_MODE D_80140518_bannerDrawMode[];
 extern s16 D_80140530_terrainBlockAvg[32][32];
 extern SPRT_8 D_80140D30_textGlyphs[][0x80];
 extern SPRT D_80141D30_bannerSprites[];
-#ifndef DECLARES_D_80141D58_courseMapSprites
 extern SPRT D_80141D58_courseMapSprites[];
-#endif
 extern SkiLoopSound D_80141D80_loopSounds[];
 extern TILE D_80141E10_menuBgEdgeTiles[2];
 extern SkiRacer D_80141E30_racers[];
 extern DR_MODE D_801420B0_textDrawModesCopy[];
-extern Sprt D_801420C8_propTextSprites[][0x40];
-#ifndef DECLARES_D_80142AC8_fastestLapLabelSprites
+extern SPRT D_801420C8_propTextSprites[][0x40];
 extern SPRT D_80142AC8_fastestLapLabelSprites[];
-#endif
-#ifndef DECLARES_D_80142AF0_lapTimeLabelSprites
 extern SPRT D_80142AF0_lapTimeLabelSprites[];
-#endif
 extern SkiTime D_80142B18_lapTimes[];
 extern TILE D_80142B28_courseMapDots[][5];
 extern DrMode D_80142BC8_titleDrawModes[];
-extern Sprt D_80142BE0_titleSprites[];
+extern SPRT D_80142BE0_titleSprites[];
 extern MATRIX D_80142C08_viewMatrix;
 #ifndef DECLARES_D_80142C28_otBufs
 extern u32 D_80142C28_otBufs[];
@@ -741,28 +729,20 @@ extern s16 D_80144E60_messageX[];
 extern s16 D_80144E70_messageY[];
 extern SkiTime D_80144E80_prevRacerTimes[];
 extern u32 D_80144E98_modelOts[][2][0x40];
-#ifndef DECLARES_D_80145898_totalTimeLabelSprites
 extern SPRT D_80145898_totalTimeLabelSprites[];
-#endif
 extern u8 D_801458C0_terrainShades[256][256];
 #ifndef DECLARES_D_801558D0_rankSprites
-extern Sprt D_801558D0_rankSprites[];
+extern SPRT D_801558D0_rankSprites[];
 #endif
 extern u8 *D_80155920_messageText[];
 #ifndef DECLARES_D_80155940_terrainFogColors
 extern u32 D_80155940_terrainFogColors[][64];
 #endif
 extern u32 D_80159940_terrainFogRow64[];
-#ifndef DECLARES_D_8015D940_rankIconSprites
-extern SPRT D_8015D940_rankIconSprites[];
-#endif
+extern SPRT D_8015D940_rankIconSprites[][2];
 extern s16 D_8015DA08_messageTimers[];
-#ifndef DECLARES_D_8015DA18_secondsDigits
-extern s16 D_8015DA18_secondsDigits[1000];
-#endif
-#ifndef DECLARES_D_8015E1E8_ticksDigits
-extern s16 D_8015E1E8_ticksDigits[1600];
-#endif
+extern u16 D_8015DA18_secondsDigits[]; // 1000 entries
+extern u16 D_8015E1E8_ticksDigits[]; // 1600 entries
 extern SPRT D_8015EE68_menuBgSprites[2][24];
 extern DR_MODE D_8015F228_textDrawModes[];
 #ifndef DECLARES_D_8015F240_heightMap

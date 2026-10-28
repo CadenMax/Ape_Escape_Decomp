@@ -7,7 +7,6 @@
 #define DECLARES_SetRotMatrix
 #define DECLARES_SetTransMatrix
 #define DECLARES_RotTransPers
-#define DECLARES_D_800EC414_gamePrim
 #define DECLARES_D_800E7980_viewMatrix
 #include "ctx.h"
 #include "game.h"
@@ -28,10 +27,6 @@ extern void SetTransMatrix(void *);
 // declaration in libgte.h: s32 RotTransPers(SVECTOR *v0, s32 *sxy, s32 *p, s32 *flag)): the shipped code in this file
 // needs it.
 extern void RotTransPers(void *, DVECTOR *, DVECTOR *, DVECTOR *);
-
-// Declared as `POLY_F3 *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
-// needs it.
-extern POLY_F3 *D_800EC414_gamePrim;
 
 // Declared as `u8 D_800E7980_viewMatrix[]` (roommodel.h declares `MATRIX D_800E7980_viewMatrix`): the shipped code in
 // this file needs it.

@@ -3,8 +3,6 @@
 #define DECLARES_Ski_LoadFile_8011E4E0
 #define DECLARES_PadInitDirect
 #define DECLARES_SetDrawMode
-#define DECLARES_strncmp
-#define DECLARES_strncpy
 #define DECLARES_StoreImage
 #define DECLARES_LoadImage
 #define DECLARES_D_80140354_hubMenuPack
@@ -32,14 +30,6 @@ s32 *Ski_LoadFile_8011E4E0(void *name, s32 dst);
 // Declared as taking argument 1 as void * and argument 2 as void * (Sony's declaration in libpad.h: void
 // PadInitDirect(u8 *, u8 *)): the shipped code in this file needs it.
 extern void PadInitDirect(void *, void *);
-
-// Declared as taking argument 1 as void * and argument 2 as void * (Sony's declaration in libc.h: int strncmp(char *,
-// char *, int)): the shipped code in this file needs it.
-extern s32 strncmp(void *, void *, s32);
-
-// Declared as returning void and taking argument 1 as void * and argument 2 as void * (Sony's declaration in libc.h:
-// char *strncpy(char *, char *, int)): the shipped code in this file needs it.
-extern void strncpy(void *, void *, s32);
 
 // Declared as returning void and taking p as u16 * (Sony's declaration in libgpu.h: int StoreImage(RECT *rect, u32
 // *p)): the shipped code in this file needs it.

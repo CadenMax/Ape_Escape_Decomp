@@ -9,9 +9,6 @@
 // -G0 and gas; Title_Main_80136000, Title_LoadModels_80136AC0: GCC 2.8.1 -O2 -G0 -mhard-float with gas.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Sound_SetStereo_80087D3C
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
-#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "roomgrid.h"
 #include "tag24.h"
@@ -36,14 +33,6 @@
 
 // Declared as taking stereo as s32 (the definition takes s16): the shipped code in this file needs it.
 s32 Sound_SetStereo_80087D3C(s32 stereo);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
 
 #define PRESSED(m) ((D_800E53E0_pad.changed & D_800E53E0_pad.held) & (m))
 
@@ -148,10 +137,6 @@ extern char D_801377E0_strOn[];
 extern char D_801377E4_strVibration[];
 extern char D_801377F4_strVibrationTest[];
 extern char D_80137808_strRemoteVib[];
-
-// Declared as `ModeSprite *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this
-// file needs it.
-extern ModeSprite *D_800EC414_gamePrim;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

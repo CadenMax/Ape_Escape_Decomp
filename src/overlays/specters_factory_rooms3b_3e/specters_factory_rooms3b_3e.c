@@ -41,10 +41,6 @@ void Sound_SetSEPosVolume_80087C0C(s32 unused, void *handle, s32 range, RoomObj 
 // s16): the shipped code in this file needs it.
 s32 Zako_AddHitSphereAttack800_8005838C(s32 obj, Vec3s *point, s32 radius, s32 collFlags);
 
-// Declared as returning void and taking r as s16 * and m as s32 (Sony's declaration in libgte.h: MATRIX
-// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
-extern void RotMatrixYXZ(s16 *, s32);
-
 #define SP ((ScratchPad *)0x1F800000)
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
@@ -93,7 +89,7 @@ typedef struct Thing {
 
 typedef struct Unk70 {
     unsigned char unk00[0x14];
-    s32 boneMats;                       // 0x14 MATRIX * per bone (Matrix_FromDir_8001486C target)
+    MATRIX *boneMats;                       // 0x14 MATRIX * per bone (Matrix_FromDir_8001486C target)
     unsigned char unk18[0x48];
     SVECTOR dir;                        // 0x60 Zako.dir
     unsigned char unk68[8];
@@ -137,6 +133,10 @@ s32 Zako_AddHitSphere_8005815C(Zako *z, s32 radius, s16 px, s16 py, s16 pz, s32 
 // Declared as taking dx, dy and dz as s16 (the definition takes them as s32): the shipped code in this file needs it.
 void Zako_SpawnDeflectSparks_8005746C(Zako *z, s16 dx, s16 dy, s16 dz);
 
+// Declared as taking r as s16 * (Sony's declaration in libgte.h: MATRIX *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the
+// shipped code in this file needs it.
+MATRIX *RotMatrixYXZ(s16 *r, MATRIX *m);
+
 typedef struct Unk80141DF0 {
     s32 unk0;
     s32 unk4;
@@ -148,7 +148,7 @@ typedef struct Unk80141DF0 {
 
 typedef struct {
     u8 pad0[0x14];
-    s32 boneMats;                       // 0x14 MATRIX * per bone, rotated by rx/ry/rz
+    MATRIX *boneMats;                       // 0x14 MATRIX * per bone, rotated by rx/ry/rz
     u8 pad18[0xC];
     s32 x;
     s32 y;
@@ -270,7 +270,7 @@ void ZakoAI_Type3F_DrawPart_8013D208(s32 i) {
 
     part = &D_80141E40_type3FParts[i];
     if (Obj_IsOffscreen_80051430((VECTOR *)(&part->boneMats + 4), 0, 0) == 0) {
-        Matrix_FromDir_8001486C(&part->dir, (MATRIX *)part->boneMats);
+        Matrix_FromDir_8001486C(&part->dir, part->boneMats);
         Model_PoseBones_800157A0((SkinnedModel *)part, 3);
         Model_ProjectVerts_80016A80((SkinnedModel *)part);
         Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (&D_800E7DC0_projVerts), (SkinnedModel *)part);

@@ -11,7 +11,6 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Camera_ResetFollowToEye_80049534
 #define DECLARES_Model_EmitPrims_800180D8
-#define DECLARES_memset
 #define DECLARES_D_800AE9D0_rand1
 #include "ctx.h"
 #include "game.h"
@@ -42,10 +41,6 @@ void Camera_ResetFollowToEye_80049534(Room46BossCtl *);
 // Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
 // void *): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
-
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *, s32, s32);
 
 // Declared as `u16 D_800AE9D0_rand1[]` (game.h declares `u16 D_800AE9D0_rand1`): the shipped code in this file needs
 // it.

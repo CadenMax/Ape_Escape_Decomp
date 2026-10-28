@@ -8,10 +8,6 @@
 // CardMenu_PocketDrawCursor was data words in the disassembly until 2026-10-24 (docs/hidden-code.md). The file name
 // is ours: no string in the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with
 // gas.
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
-#define DECLARES_ClearImage
 #include "ctx.h"
 #include "game.h"
 #include "tag24.h"
@@ -23,28 +19,16 @@
 #include "libetc.h"
 #include "cardmenu.h"
 
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
-// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
-extern void ClearImage(void *, s32, s32, s32);
-
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s32 D_8013FB50_pocketMenuCursor;
-extern Bytes8 D_8013FB40_pocketMenuClearRect;
+extern RECT D_8013FB40_pocketMenuClearRect;
 extern u8 D_8013FB54_pocketMenuEnabled[];
 
 s32 CardMenu_PocketMenuUpdate_8013F838(void);
 s32 CardMenu_PocketDrawCursor_8013FA28(s32 row);
 
 s32 CardMenu_PocketRunMenu_8013F660(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 screen;
     s32 temp;
     s32 idx;
@@ -94,7 +78,7 @@ s32 CardMenu_PocketRunMenu_8013F660(void) {
         idx = D_800EC410_game.bufIdx;
         D_800EC410_game.frame = D_800EC410_game.frame + 1;
         PutDispEnv(&D_800EC410_game.db[idx].disp);
-        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 

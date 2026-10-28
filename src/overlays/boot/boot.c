@@ -9,10 +9,6 @@
 // in this tree, part of this one in the original. The file name is ours: no string in the overlay names a source
 // file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
-#define DECLARES_SetDefDrawEnv
-#define DECLARES_SetDefDispEnv
 #define DECLARES_CdIntToPos
 #include "ctx.h"
 #include "pad.h"
@@ -24,22 +20,6 @@
 #include "libetc.h"
 #include "libgte.h"
 #include "boot.h"
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as returning void and taking env as PsxDrawEnv * (Sony's declaration in libgpu.h: DRAWENV
-// *SetDefDrawEnv(DRAWENV *env, int x, int y, int w, int h)): the shipped code in this file needs it.
-extern void SetDefDrawEnv(PsxDrawEnv *, s32, s32, s32, s32);
-
-// Declared as returning void and taking env as PsxDispEnv * (Sony's declaration in libgpu.h: DISPENV
-// *SetDefDispEnv(DISPENV *env, int x, int y, int w, int h)): the shipped code in this file needs it.
-extern void SetDefDispEnv(PsxDispEnv *, s32, s32, s32, s32);
 
 // Declared as returning void and taking p as void * (Sony's declaration in libcd.h: CdlLOC *CdIntToPos(int i, CdlLOC
 // *p)): the shipped code in this file needs it.
@@ -55,8 +35,8 @@ typedef struct {
     u32 unk4;
     u32 unk8;
     void *ptr;
-    PsxDrawEnv draw;
-    PsxDispEnv disp;
+    DRAWENV draw;
+    DISPENV disp;
     u32 buf[0xFFE];
 } DB;
 
@@ -227,18 +207,18 @@ s32 Boot_ShowScreen1_801362A8(void) {
 }
 
 s32 Boot_InitDisplay_80136428(void) {
-    PsxDrawEnv *draw0;
-    PsxDrawEnv *draw1;
+    DRAWENV *draw0;
+    DRAWENV *draw1;
     DB *db;
 
     SetGeomOffset(0xC0, 0x80);
 
     draw0 = &D_800EC420_gameDb;
     SetDefDrawEnv(draw0, 0, 0, 0x280, 0x200);
-    draw1 = (PsxDrawEnv *)((u8 *)draw0 + sizeof(DB));
+    draw1 = (DRAWENV *)((u8 *)draw0 + sizeof(DB));
     SetDefDrawEnv(draw1, 0, 0, 0x280, 0x200);
-    SetDefDispEnv((PsxDispEnv *)(draw0 + 1), 0, 0, 0x280, 0x200);
-    SetDefDispEnv((PsxDispEnv *)(draw1 + 1), 0, 0, 0x280, 0x200);
+    SetDefDispEnv((DISPENV *)(draw0 + 1), 0, 0, 0x280, 0x200);
+    SetDefDispEnv((DISPENV *)(draw1 + 1), 0, 0, 0x280, 0x200);
 
     db = (DB *)((u8 *)draw0 - offsetof(DB, draw));
     db[1].draw.dtd = 1;

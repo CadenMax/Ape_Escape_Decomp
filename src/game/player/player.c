@@ -17,17 +17,10 @@
 #define DECLARES_Gadget_SpawnHitSpheres_8007C4C8
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_CdIntToPos
-#define DECLARES_memset
-#define DECLARES_ScaleMatrix
-#define DECLARES_SetRotMatrix
-#define DECLARES_SetTransMatrix
 #define DECLARES_ScaleMatrixL
 #define DECLARES_D_800B4E88_tankRiddenCb
 #define DECLARES_D_800B4E80_boatRiddenCb
-#define DECLARES_D_800E7980_viewMatrix
-#define DECLARES_D_800E7DC0_projVerts
 #define DECLARES_D_800EC300_playerDir
-#define DECLARES_D_800F47F0_poseMats
 #include "ctx.h"
 #include "cd.h"
 #include "libcd.h"
@@ -60,22 +53,6 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 // *p)): the shipped code in this file needs it.
 extern void CdIntToPos(s32, u8 *);
 
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
-// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *ScaleMatrix(MATRIX *m, VECTOR
-// *v)): the shipped code in this file needs it.
-extern void ScaleMatrix(s32, VECTOR *);
-
-// Declared as taking m as s32 * (Sony's declaration in libgte.h: void SetRotMatrix(MATRIX *m)): the shipped code in
-// this file needs it.
-extern void SetRotMatrix(s32 *);
-
-// Declared as taking m as s32 * (Sony's declaration in libgte.h: void SetTransMatrix(MATRIX *m)): the shipped code in
-// this file needs it.
-extern void SetTransMatrix(s32 *);
-
 // Declared as returning void and taking v as Vec3i * (Sony's declaration in libgte.h: MATRIX *ScaleMatrixL(MATRIX *m,
 // VECTOR *v)): the shipped code in this file needs it.
 extern void ScaleMatrixL(MATRIX *, Vec3i *);
@@ -88,21 +65,9 @@ extern void (*D_800B4E88_tankRiddenCb)(void);
 // code in this file needs it.
 extern void (*D_800B4E80_boatRiddenCb)(void);
 
-// Declared as `s32 D_800E7980_viewMatrix[]` (roommodel.h declares `MATRIX D_800E7980_viewMatrix`): the shipped code in
-// this file needs it.
-extern s32 D_800E7980_viewMatrix[];
-
-// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts[];
-
 // Declared as `s16 D_800EC300_playerDir` (player.h declares `u8 D_800EC300_playerDir[]`): the shipped code in this file
 // needs it.
 extern s16 D_800EC300_playerDir;
-
-// Declared as `MATRIX D_800F47F0_poseMats` (roommodel.h declares `MATRIX D_800F47F0_poseMats[]`): the shipped code in
-// this file needs it.
-extern MATRIX D_800F47F0_poseMats;
 
 // An entry of a state table (PlayerAnimState) with its behaviour word readable by byte.
 typedef struct Anim {
@@ -1480,10 +1445,10 @@ void Player_Draw_80063688(void) {
         case PLAYER_STATE_SWIM_STILL:
         case PLAYER_STATE_SWIM:
         case 0x4C:
-            Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.swimDir, (s32 *)&D_800EC2A0_player.yAxis, (MATRIX *)D_800EC2A0_player.boneMats, 1);
+            Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.swimDir, (s32 *)&D_800EC2A0_player.yAxis, D_800EC2A0_player.boneMats, 1);
             break;
         default:
-            Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, (MATRIX *)D_800EC2A0_player.boneMats, 0);
+            Matrix_FromDirYAxis_80014AA4((s32 *)&D_800EC2A0_player.dir, (s32 *)&D_800EC2A0_player.yAxis, D_800EC2A0_player.boneMats, 0);
             break;
         }
     }
@@ -1508,8 +1473,8 @@ void Player_Draw_80063688(void) {
         sc->waterPointX = x;
         sc->waterPointY = y;
         sc->waterPointZ = z;
-        SetRotMatrix(D_800E7980_viewMatrix);
-        SetTransMatrix(D_800E7980_viewMatrix);
+        SetRotMatrix(&D_800E7980_viewMatrix);
+        SetTransMatrix(&D_800E7980_viewMatrix);
         gte_ldv0(&sc->waterPointX);
         gte_rtps();
         gte_ReadSXY2(sxy);
@@ -1809,7 +1774,7 @@ void Player_RunStateScript_800644B4(Anim *tbl, u8 *script) {
 
     pl = &D_800EC2A0_player;
     tb = D_800B035C_playerScriptCallbacks;
-    m = &D_800F47F0_poseMats;
+    m = D_800F47F0_poseMats;
     g = &D_800F4410_gameHi;
     cam = &D_800F51E0_gadgets;
     //  Keep the address addition wide: GCC 2.8.1 then rematerializes the
@@ -4069,9 +4034,9 @@ void Player_UpdateSegment_80068244(void) {
             Player_SetState_80064268(PLAYER_STATE_FALL);
         }
 
-        ((MATRIX *)d->boneMats)->t[1] = -0x100;
-        ((MATRIX *)d->boneMats)->t[0] = 0;
-        ((MATRIX *)d->boneMats)->t[2] = 0;
+        (d->boneMats)->t[1] = -0x100;
+        (d->boneMats)->t[0] = 0;
+        (d->boneMats)->t[2] = 0;
     }
 }
 
@@ -4204,10 +4169,10 @@ void Player_DrawWarp_80068A50(void) {
         scale.x = t;
         scale.y = (timer << 11) + 0x1000;
         scale.z = t;
-        ScaleMatrixL((MATRIX *)D_800EC2A0_player.boneMats, &scale);
-        ((MATRIX *)D_800EC2A0_player.boneMats)->t[0] = 0;
-        ((MATRIX *)D_800EC2A0_player.boneMats)->t[1] = timer << 5;
-        ((MATRIX *)D_800EC2A0_player.boneMats)->t[2] = 0;
+        ScaleMatrixL(D_800EC2A0_player.boneMats, &scale);
+        (D_800EC2A0_player.boneMats)->t[0] = 0;
+        (D_800EC2A0_player.boneMats)->t[1] = timer << 5;
+        (D_800EC2A0_player.boneMats)->t[2] = 0;
         Model_BuildBoneMats_80015524((SkinnedModel *)&D_800EC2A0_player, 7);
         Model_ProjectVerts_80016A80((SkinnedModel *)&D_800EC2A0_player);
         Model_RainbowColours_8001D4C8((struct RainbowVert *)D_800E7DC0_projVerts, ((ModelHead *)D_800EC2A0_player.model)->vertCount);

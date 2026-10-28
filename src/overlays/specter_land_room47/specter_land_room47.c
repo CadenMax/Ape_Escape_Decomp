@@ -11,12 +11,7 @@
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_Mechanism_GetState_8005BB7C
 #define DECLARES_Save_ProgressByte_8009648C
-#define DECLARES_Zako_AddHitSphere_8005815C
 #define DECLARES_Zako_EnableCollision_80051DEC
-#define DECLARES_memset
-#define DECLARES_RotMatrixX
-#define DECLARES_CompMatrix
-#define DECLARES_ScaleMatrix
 #define DECLARES_SquareRoot0
 #include "ctx.h"
 #include "camera.h"
@@ -45,20 +40,8 @@ s32 Mechanism_GetState_8005BB7C(s32 idx);
 // Declared as returning s32 (the definition returns u32): the shipped code in this file needs it.
 s32 Save_ProgressByte_8009648C(u32 idx);
 
-// Declared as returning void and taking radius as int and pz, attack and collFlags as s32 (the definition returns
-// struct CollisionShape * and takes them as s16): the shipped code in this file needs it.
-void Zako_AddHitSphere_8005815C(Zako *z, int radius, s16 px, s16 py, s32 pz, s32 attack, s32 collFlags);
-
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Zako_EnableCollision_80051DEC(void);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, int, int);
-
-// Declared as returning void and taking m as s32 and v as s32 * (Sony's declaration in libgte.h: MATRIX
-// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
-extern void ScaleMatrix(s32, s32 *);
 
 // Declared as returning u32 and taking a as s32 (Sony's declaration in libgte.h: s32 SquareRoot0(s32 a)): the shipped
 // code in this file needs it.
@@ -97,22 +80,10 @@ typedef struct {
     u16 z;                              // low half of the caller's s32 posZ
 } Src;
 
-typedef struct {
-    s32 a, b, c, d, e, f, g, h;
-} Mat32;
-
 typedef struct Sub8013E814 {
     char pad0[0x14];
     u16 anim5Start;                     // animTable[5].start
 } Sub8013E814;
-
-// Declared as returning void and taking r as s32 and m as Mat32 * (Sony's declaration in libgte.h: MATRIX
-// *RotMatrixX(s32 r, MATRIX *m)): the shipped code in this file needs it.
-extern void RotMatrixX(s32, Mat32 *);
-
-// Declared as returning void and taking m0 as s32, m1 as Mat32 * and m2 as s32 (Sony's declaration in libgte.h: MATRIX
-// *CompMatrix(MATRIX *m0, MATRIX *m1, MATRIX *m2)): the shipped code in this file needs it.
-extern void CompMatrix(s32, Mat32 *, s32);
 
 s32 Mechanism_ChainCollisionOff_80140710(s16 entryIdx, s16 objIdx);
 s32 Mechanism_ChainCollisionOn_801407AC(s16 entryIdx, s16 objIdx);
@@ -122,7 +93,7 @@ s32 Mechanism_ChainCollisionOn_801407AC(s16 entryIdx, s16 objIdx);
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_801409FC_effectScripts[];
 extern Type56Satellite D_80140A60_satellites[];
-extern Mat32 T_80140850;
+extern MATRIX T_80140850;
 extern MATRIX D_800F48D0_poseMat7;
 extern s32 D_80140CF4_satelliteCount;
 extern s32 D_80140CF8_nextSatellite;
@@ -421,12 +392,12 @@ void ZakoAI_Type56_SatelliteStopLoopSE_8013DA84(Type56Satellite *sat) {
 }
 
 void ZakoAI_Type56_SatelliteDraw_8013DAC8(Type56Satellite *obj, s32 size, s8 *unk7C) {
-    s32 scale[3];
-    Mat32 mat;
+    VECTOR scale;
+    MATRIX mat;
     s32 tint;
     s32 phase;
     s32 temp;
-    s32 temp2;
+    MATRIX *temp2;
     s8 t;
 
     Shadow_Draw_8001F624(&obj->posX, Ground_GetHeight_80043420(obj->posX, obj->posY, obj->posZ), 100, *(s32 *)0x1F8003FC);
@@ -450,10 +421,10 @@ void ZakoAI_Type56_SatelliteDraw_8013DAC8(Type56Satellite *obj, s32 size, s8 *un
     }
 
     temp = (size << 12) / 10;
-    scale[2] = temp;
-    scale[1] = temp;
-    scale[0] = temp;
-    ScaleMatrix(obj->boneMats, scale);
+    scale.vz = temp;
+    scale.vy = temp;
+    scale.vx = temp;
+    ScaleMatrix(obj->boneMats, &scale);
     Model_PoseBones_800157A0((SkinnedModel *)obj, 3);
     Model_ProjectVerts_80016A80((SkinnedModel *)obj);
     Zako_DrawModel_80051AC4((s32 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot, (s32 *)D_800E7DC0_projVerts, (BoundModel *)obj, tint);

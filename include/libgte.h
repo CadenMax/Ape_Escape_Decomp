@@ -38,19 +38,13 @@ MATRIX *RotMatrixZYX(SVECTOR *r, MATRIX *m);
 #ifndef DECLARES_RotMatrixX
 MATRIX *RotMatrixX(s32 r, MATRIX *m);
 #endif
-#ifndef DECLARES_RotMatrixY
 MATRIX *RotMatrixY(s32 r, MATRIX *m);
-#endif
 MATRIX *RotMatrixZ(s32 r, MATRIX *m);
-#ifndef DECLARES_ScaleMatrix
 MATRIX *ScaleMatrix(MATRIX *m, VECTOR *v);
-#endif
 #ifndef DECLARES_ScaleMatrixL
 MATRIX *ScaleMatrixL(MATRIX *m, VECTOR *v);
 #endif
-#ifndef DECLARES_CompMatrix
 MATRIX *CompMatrix(MATRIX *m0, MATRIX *m1, MATRIX *m2);
-#endif
 void MatrixNormal(MATRIX *m, MATRIX *n);
 #ifndef DECLARES_SetRotMatrix
 void SetRotMatrix(MATRIX *m);

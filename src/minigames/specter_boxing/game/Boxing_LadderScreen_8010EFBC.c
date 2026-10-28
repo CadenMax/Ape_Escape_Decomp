@@ -1,23 +1,14 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Boxing_PrintBoxerName_80104BE4
-#define DECLARES_VSync
-#define DECLARES_AddPrim
 #define DECLARES_SetDrawMode
 #include "ctx.h"
 #include "libgpu.h"
 #include "mini2_sprt.h"
 #include "padbuttons.h"
+#include "libetc.h"
 
 // Declared as taking x, y and id as s32 (the definition takes them as s16): the shipped code in this file needs it.
 void Boxing_PrintBoxerName_80104BE4(s32 x, s32 y, s32 id);
-
-// Declared as returning void (Sony's declaration in libetc.h: int VSync(int mode)): the shipped code in this file needs
-// it.
-extern void VSync(s32);
-
-// Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void AddPrim(void *ot, void *p)):
-// the shipped code in this file needs it.
-extern void AddPrim();
 
 // Declared as unprototyped (no argument conversions) (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int
 // dfe, int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
@@ -118,7 +109,7 @@ loop:
                 m2->unk8 = i * 30 + 0x3E;
                 m1->unkA = i * 30 + 0x3E;
                 D_80135D28_primCursor->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
-                D_80135D28_primCursor->len = 4;
+                setlen(D_80135D28_primCursor, 4);
                 c = &D_8012CF84_ladderPlaceSprites[i];
                 D_80135D28_primCursor->x0 = c->x;
                 y = i * 30 + 0x38;
@@ -134,7 +125,7 @@ loop:
                 AddPrim(D_80135D50_hudOt + 0xD, D_80135D28_primCursor);
                 m1->var1 = r->win + 0x30;
                 m1->var2 = r->lose + 0x30;
-                D_80135D28_primCursor = (Sprt *)((DR_MODE *)D_80135D28_primCursor + 1);
+                D_80135D28_primCursor = (SPRT *)((DR_MODE *)D_80135D28_primCursor + 1);
                 m2->var1 = r->kos + 0x30;
                 Boxing_PrintText_80104BA4(m1);
                 Boxing_PrintText_80104BA4(m2);
@@ -145,13 +136,13 @@ loop:
                 }
 
                 { s32 *cr; t = (Tile *)D_8012CFE4_ladderRowColors; cr = i + (s32 *)t; ((Tile *)D_80135D28_primCursor)->rgbc = *cr; t = 0; }
-                D_80135D28_primCursor->len = 3;
+                setlen(D_80135D28_primCursor, 3);
                 ((Tile *)D_80135D28_primCursor)->x = 0xC;
                 ((Tile *)D_80135D28_primCursor)->y = y2 + 3;
                 ((Tile *)D_80135D28_primCursor)->w = 0x120;
                 ((Tile *)D_80135D28_primCursor)->h = 0x16;
                 AddPrim(D_80135D50_hudOt + 0xD, D_80135D28_primCursor);
-                D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + sizeof(Tile));
+                D_80135D28_primCursor = (SPRT *)((u8 *)D_80135D28_primCursor + sizeof(Tile));
             }
         } while (0);
     }

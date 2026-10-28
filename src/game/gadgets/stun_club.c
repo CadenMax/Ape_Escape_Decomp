@@ -5,8 +5,6 @@
 // data of its own (build/tu-map/main.tsv).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_RotTransSV
-#define DECLARES_D_800E9F00_gadgetBoneMat
-#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "game.h"
 #include "gadget.h"
@@ -20,14 +18,6 @@
 // SVECTOR *v1, s32 *flag)): the shipped code in this file needs it.
 extern void RotTransSV(void *, SVECTOR *, SVECTOR *);
 
-// Declared as `MATRIX D_800E9F00_gadgetBoneMat[]` (roommodel.h declares `MATRIX D_800E9F00_gadgetBoneMat`): the shipped
-// code in this file needs it.
-extern MATRIX D_800E9F00_gadgetBoneMat[];
-
-// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts[];
-
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_800E5594_padRightSpin;
 
@@ -40,7 +30,7 @@ void StunClub_Update_8009A8E0(void) {
     s32 k;
 
     if (D_800EC410_game.freezeFlags & FREEZE_PLAYER) {
-        StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
+        StunClub_DrawModel_8009ACD4(&D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
         return;
     }
 
@@ -76,7 +66,7 @@ void StunClub_Update_8009A8E0(void) {
         z = 0x800;
     }
 
-    StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, z + 0x800);
+    StunClub_DrawModel_8009ACD4(&D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, z + 0x800);
     SetRotMatrix(&f->u.stunClub.mat);
     SetTransMatrix(&f->u.stunClub.mat);
     RotTransSV(&D_800EC120_gadgetModels[9].verts[8], &f->u.stunClub.outer, pv = &sv);
@@ -114,7 +104,7 @@ void Unused_StunClubUpdate_8009AB08(void) {
     s32 k;
 
     if (D_800EC410_game.freezeFlags & FREEZE_PLAYER) {
-        StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
+        StunClub_DrawModel_8009ACD4(&D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
         return;
     }
 
@@ -147,7 +137,7 @@ void Unused_StunClubUpdate_8009AB08(void) {
         D_800F51E0_gadgets.u.stunClub.spinHold = k - 1;
     }
 
-    StunClub_DrawModel_8009ACD4(D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
+    StunClub_DrawModel_8009ACD4(&D_800E9F00_gadgetBoneMat, &D_800F49D0_gadgetPoseMat, D_800F51E0_gadgets.u.stunClub.stretch + 0x800);
     f = &D_800F51E0_gadgets;
     SetRotMatrix(&f->u.stunClub.mat);
     SetTransMatrix(&f->u.stunClub.mat);

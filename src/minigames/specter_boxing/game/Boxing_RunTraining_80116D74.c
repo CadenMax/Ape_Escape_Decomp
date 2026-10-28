@@ -1,7 +1,6 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Boxing_FightFrame_8011493C
 #define DECLARES_Boxing_PauseMenu_80115728
-#define DECLARES_D_80135D08_gameFlags
 #include "ctx.h"
 #include "boxing.h"
 #include "libetc.h"
@@ -12,10 +11,6 @@ s16 Boxing_FightFrame_8011493C(void);
 // Declared as returning s16 and unprototyped (no argument conversions) (the definition returns s32 and takes no
 // arguments): the shipped code in this file needs it.
 s16 Boxing_PauseMenu_80115728();
-
-// Declared as `s16 D_80135D08_gameFlags` (boxing.h declares `u16 D_80135D08_gameFlags`): the shipped code in this file
-// needs it.
-extern s16 D_80135D08_gameFlags;
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 // D_8012EED4_trainingTimeText: a Boxing_DrawText_80102150 string (0xFF00, x, y, characters); [3] [4] the clock seconds.

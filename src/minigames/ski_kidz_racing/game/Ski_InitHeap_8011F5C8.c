@@ -1,13 +1,8 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_strcat
 #define DECLARES_D_801404C0_heapHigh
 #include "ctx.h"
 #include "minigame_heap.h"
 #include "ski.h"
-
-// Declared as returning void and taking argument 2 as s32 (Sony's declaration in libc.h: char *strcat(char *, char *)):
-// the shipped code in this file needs it.
-extern void strcat(char *, s32);
 
 // Declared as `Block *D_801404C0_heapHigh` (ski.h declares `u8 *D_801404C0_heapHigh`): the shipped code in this file
 // needs it.

@@ -10,7 +10,6 @@
 // and the warp effects need -mhard-float (the loop-invariant hoisting pin) and RCCar_DrawSignal, the last
 // function, the default register count (2.8.1 -O2 -G0). Both parts use GNU as.
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memset
 #define DECLARES_ApplyMatrixSV
 #define DECLARES_D_800B1D08_ringTemplate1
 #define DECLARES_D_800B4E40_playerFootPoint
@@ -30,10 +29,6 @@
 #include "libgte.h"
 #include "libc.h"
 #include "roommodel.h"
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *arg0, s32 arg1, s32 arg2);
 
 // Declared as returning void and taking m as void *, v0 as void * and v1 as void * (Sony's declaration in libgte.h:
 // SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.

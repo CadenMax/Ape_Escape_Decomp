@@ -4,8 +4,8 @@
 #include "ottag.h"
 #include "mini3_libgpu.h"
 
-// Declared as `s32 (*D_80116444_gpuPrintf)(char *, ...)` (mini3_libgpu.h declares `void (*D_80116444_gpuPrintf)(void *,
-// s32)`): the shipped code in this file needs it.
+// Declared as `s32 (*D_80116444_gpuPrintf)(char *, ...)` (mini3_libgpu.h declares `void (*D_80116444_gpuPrintf)()`):
+// the shipped code in this file needs it.
 extern s32 (*D_80116444_gpuPrintf)(char *, ...);
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.

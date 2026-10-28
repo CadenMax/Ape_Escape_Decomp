@@ -309,20 +309,16 @@ extern void EventCam_UpdateSequence_8004D7C0(void);
 // Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
 extern CameraActor *D_800B4E00_cameras;
 #ifndef DECLARES_D_800B4E04_radarTarget
-extern s32 D_800B4E04_radarTarget;
+extern void *D_800B4E04_radarTarget;
 #endif
 extern u8 D_800E69A8_camFollowCam;
 extern u8 D_800E69C2_camLookMode;
 extern u8 D_800E69C8_camRadarView;
 extern u8 D_800E69D6_camSlingshotAim;
-#ifndef DECLARES_D_800EC3F0_cameraRot
 extern MATRIX D_800EC3F0_cameraRot;
-#endif
 #ifndef DECLARES_D_800F4670_cameraEye
-extern u8 D_800F4670_cameraEye[];
+extern SVECTOR D_800F4670_cameraEye[2];
 #endif
-#ifndef DECLARES_D_800F4678_cameraAt
-extern s32 D_800F4678_cameraAt;
-#endif
+extern u8 D_800F4678_cameraAt[];
 
 #endif

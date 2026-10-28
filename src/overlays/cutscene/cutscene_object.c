@@ -11,7 +11,6 @@
 #define DECLARES_Mem_Smalloc_8008C17C
 #define DECLARES_Model_Bind_80015AE0
 #define DECLARES_RoomModel_Bind_80015C54
-#define DECLARES_memcpy
 #include "ctx.h"
 #include "cutscene.h"
 #include "mem.h"
@@ -26,10 +25,6 @@ void Model_Bind_80015AE0(void);
 
 // Declared as taking 1 argument (the definition takes 2): the shipped code in this file needs it.
 void RoomModel_Bind_80015C54(RoomModel *rm);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memcpy()): the shipped code in
-// this file needs it.
-extern void memcpy(void *, void *, s32);
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u32 D_8013C5DC_maxVertCount;
@@ -98,7 +93,7 @@ typedef struct Unk80139F08 {
     s32 prims;                          // polygon list (Model_Bind_80015AE0)
     s32 bones;                          // bone records (Model_Bind_80015AE0)
     s32 verts;                          // vertex array (Model_Bind_80015AE0)
-    s32 boneMats;                       // bone matrices (Model_Bind_80015AE0)
+    MATRIX *boneMats;                       // bone matrices (Model_Bind_80015AE0)
     s32 srcColours;                     // DpqColor input colours (Cutscene_CmdDepthCueObject: DpqColor(srcColours -> colours)); Cutscene_BindModel/BindRoomModel set it equal to colours, and Cutscene_BindObjects gives flag-0x10 copies (CutObjEntry.flags bit 4) private colours and srcColours buffers
 } Unk80139F08;
 

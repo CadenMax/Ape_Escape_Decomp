@@ -12,10 +12,6 @@
 #define DECLARES_Zako_AddGrabHitSphere_80058344
 #define DECLARES_Zako_NextPathPoint_800584E8
 #define DECLARES_Zako_OrbitPoint_80056258
-#define DECLARES_Zako_ShakeCamera_800553EC
-#define DECLARES_Zako_SpawnType_80056BE4
-#define DECLARES_memset
-#define DECLARES_ScaleMatrix
 #include "ctx.h"
 #include "effect.h"
 #include "pad.h"
@@ -44,21 +40,6 @@ void Zako_NextPathPoint_800584E8(Zako *, s32, s32);
 // Declared as taking cx, cz, radius and step as s32 (the definition takes them as s16): the shipped code in this file
 // needs it.
 void Zako_OrbitPoint_80056258(Zako *z, s32 cx, s32 cz, s32 radius, s32 step);
-
-// Declared as taking shake as s32 (the definition takes void *): the shipped code in this file needs it.
-void Zako_ShakeCamera_800553EC(Zako *z, s32 shake);
-
-// Declared as returning s32 and taking type and parent as s32 (the definition returns Zako * and takes them as s16):
-// the shipped code in this file needs it.
-s32 Zako_SpawnType_80056BE4(s32 type, s32 pos, s32 parent);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
-// Declared as returning void and taking m as s32 and v as s32 * (Sony's declaration in libgte.h: MATRIX
-// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
-extern void ScaleMatrix(s32, s32 *);
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80141064_type04SmashChunks[];
@@ -1414,16 +1395,16 @@ void ZakoAI_Type28_LoadShotModel_8013FF84(Zako *src, ShotModel *model, s32 id) {
 }
 
 void ZakoAI_Type28_DrawShot_80140024(s32 idx, s32 scale) {
-    s32 scaleVec[3];
+    VECTOR scaleVec;
     ShotModel *model;
 
     model = &D_80141240_type28ShotModel[idx];
     if (Obj_IsOffscreen_80051430((VECTOR *)&model->posX, 0, 0) == 0) {
-        scaleVec[2] = scale << 8;
-        scaleVec[1] = scale << 8;
-        scaleVec[0] = scale << 8;
-        Matrix_FromDir_8001486C(&model->dir, (MATRIX *)model->boneMats);
-        ScaleMatrix(model->boneMats, scaleVec);
+        scaleVec.vz = scale << 8;
+        scaleVec.vy = scale << 8;
+        scaleVec.vx = scale << 8;
+        Matrix_FromDir_8001486C(&model->dir, model->boneMats);
+        ScaleMatrix(model->boneMats, &scaleVec);
         Model_PoseBones_800157A0((SkinnedModel *)model, 3);
         Model_ProjectVerts_80016A80((SkinnedModel *)model);
         Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (SkinnedModel *)model);

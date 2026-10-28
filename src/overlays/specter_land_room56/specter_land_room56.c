@@ -14,7 +14,6 @@
 // SpecterLand_Room56Boss_UpdatePart_8013DD44: GCC 2.8.1 -O2 -G0 with maspsx.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
-#define DECLARES_memset
 #define DECLARES_SetDrawMove
 #define DECLARES_D_800F4810_poseMat1
 #include "ctx.h"
@@ -44,10 +43,6 @@
 // Declared as taking ot and verts as s32 * and p as PrimHead * (the definition takes void *, union ModelPrims and
 // void *): the shipped code in this file needs it.
 void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
-
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *, s32, s32);
 
 // Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
 // y)): the shipped code in this file needs it.

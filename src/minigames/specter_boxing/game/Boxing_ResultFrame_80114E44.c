@@ -1,12 +1,6 @@
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_D_80135D08_gameFlags
 #include "ctx.h"
 #include "boxer.h"
 #include "boxing.h"
-
-// Declared as `s16 D_80135D08_gameFlags` (boxing.h declares `u16 D_80135D08_gameFlags`): the shipped code in this file
-// needs it.
-extern s16 D_80135D08_gameFlags;
 
 s32 Boxing_ResultFrame_80114E44(void) {
     s16 i;

@@ -8,12 +8,10 @@
 // single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas;
 // ZakoAI_Type6B_SetAnim_8013F1F4: GCC 2.8.1 -O2 -G0 with maspsx.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
-#define DECLARES_EnemyShot_Spawn_80059324
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_RoomModel_BindFromTable_80015CE8
 #define DECLARES_Sound_GetStartedBGMSeq_800864F0
 #define DECLARES_Zako_SpawnDeflectSparks_8005746C
-#define DECLARES_memset
 #define DECLARES_RotMatrixYXZ
 #include "ctx.h"
 #include "inline_n.h"
@@ -35,9 +33,6 @@
 #include "card.h"
 #include "libgte.h"
 
-// Declared as taking owner as Zako * (the definition takes void *): the shipped code in this file needs it.
-s32 EnemyShot_Spawn_80059324(SVECTOR *pos, Zako *owner, s32 type, s32 param);
-
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 
@@ -50,13 +45,9 @@ s32 Sound_GetStartedBGMSeq_800864F0(void);
 // Declared as taking dx, dy and dz as s16 (the definition takes them as s32): the shipped code in this file needs it.
 void Zako_SpawnDeflectSparks_8005746C(Zako *z, s16 dx, s16 dy, s16 dz);
 
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *dst, s32 c, s32 n);
-
-// Declared as returning void and taking r as s16 * and m as s32 (Sony's declaration in libgte.h: MATRIX
-// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
-extern void RotMatrixYXZ(s16 *, s32);
+// Declared as taking r as s16 * (Sony's declaration in libgte.h: MATRIX *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the
+// shipped code in this file needs it.
+MATRIX *RotMatrixYXZ(s16 *r, MATRIX *m);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -82,7 +73,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x14];                      // 0x00
-    s32 boneMats;                       // 0x14 object header boneMats; passed with &rx to RotMatrixYXZ before Model_PoseBones_800157A0
+    MATRIX *boneMats;                       // 0x14 object header boneMats; passed with &rx to RotMatrixYXZ before Model_PoseBones_800157A0
     u8 pad18[0xC];                      // 0x18
     s32 x;                              // 0x24
     s32 y;                              // 0x28

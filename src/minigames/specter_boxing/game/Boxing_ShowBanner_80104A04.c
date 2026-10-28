@@ -59,7 +59,7 @@ void Boxing_DrawSpriteFlags_80104A6C(s32 ot, s16 x, s16 y, s16 idx, u16 code) {
     }
 
     D_80135D28_primCursor->code = code | 0x64;
-    D_80135D28_primCursor->len = 4;
+    setlen(D_80135D28_primCursor, 4);
     D_80135D28_primCursor->x0 = px;
     D_80135D28_primCursor->y0 = py;
     D_80135D28_primCursor->u0 = t[4];
@@ -71,5 +71,5 @@ void Boxing_DrawSpriteFlags_80104A6C(s32 ot, s16 x, s16 y, s16 idx, u16 code) {
     D_80135D28_primCursor++;
     SetDrawMode(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
     AddPrim(ot, D_80135D28_primCursor);
-    D_80135D28_primCursor = (Sprt *)((DR_MODE *)D_80135D28_primCursor + 1);
+    D_80135D28_primCursor = (SPRT *)((DR_MODE *)D_80135D28_primCursor + 1);
 }

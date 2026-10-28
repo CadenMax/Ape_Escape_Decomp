@@ -12,7 +12,7 @@
 // the shipped code in this file needs it.
 extern s16 D_80140490_camRacer __attribute__((section(".data")));
 
-// Declared as `SprtWords D_801558D0_rankSprites[]` (ski.h declares `Sprt D_801558D0_rankSprites[]`): the shipped code
+// Declared as `SprtWords D_801558D0_rankSprites[]` (ski.h declares `SPRT D_801558D0_rankSprites[]`): the shipped code
 // in this file needs it.
 extern SprtWords D_801558D0_rankSprites[];
 

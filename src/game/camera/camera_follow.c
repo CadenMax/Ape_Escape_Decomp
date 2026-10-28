@@ -13,7 +13,6 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_RotTransPers
-#define DECLARES_memset
 #define DECLARES_D_800E5538_padHeld
 #include "ctx.h"
 #include "camera.h"
@@ -38,10 +37,6 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 // Declared as returning s32 and taking sxy as void *, p as s32 * and flag as s32 * (Sony's declaration in libgte.h: s32
 // RotTransPers(SVECTOR *v0, s32 *sxy, s32 *p, s32 *flag)): the shipped code in this file needs it.
 extern s32 RotTransPers(SVECTOR *, void *, s32 *, s32 *);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
 
 // Declared as `Pad D_800E5538_padHeld` (pad.h declares `s32 D_800E5538_padHeld`): the shipped code in this file needs
 // it.

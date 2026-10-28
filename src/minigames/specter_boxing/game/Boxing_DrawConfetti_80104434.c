@@ -4,7 +4,7 @@
 #include "boxing.h"
 #include "libgte.h"
 
-// Declared as `u8 *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// Declared as `u8 *D_80135D28_primCursor` (mini2_sprt.h declares `SPRT *D_80135D28_primCursor`): the shipped code in
 // this file needs it.
 extern u8 *D_80135D28_primCursor;
 

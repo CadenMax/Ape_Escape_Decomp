@@ -340,8 +340,8 @@ typedef union {
 // file needs it.
 extern VertWork D_800EA120_vertWork;
 
-// Declared as `ProjVert D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in
-// this file needs it.
+// Declared as `ProjVert D_800E7DC0_projVerts[]` (roommodel.h declares `s32 D_800E7DC0_projVerts[]`): the shipped code
+// in this file needs it.
 extern ProjVert D_800E7DC0_projVerts[];
 
 static inline s32 clamp(s32 t) {

@@ -5,8 +5,6 @@
 // the link layout: nop padding closes the text on both sides (1 word after Projectiles_Move, 1 before
 // Sound_Init at 0x80086110), and its data is its own: rodata jtbl_800A62C0, data D_800B2A20 (the next
 // file's starts on a padded 16-byte boundary at D_800B2A70) and bss D_800BF3C0 (build/tu-map/main.tsv).
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "game.h"
 #include "player.h"
@@ -19,10 +17,6 @@
 #include "matrix.h"
 #include "roommodel.h"
 #include "libgte.h"
-
-// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts[];
 
 // The lock-on ring's textured quad.
 typedef struct {

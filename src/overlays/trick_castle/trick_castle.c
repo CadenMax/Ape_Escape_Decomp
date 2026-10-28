@@ -12,8 +12,6 @@
 #define DECLARES_Save_ProgressByte_8009648C
 #define DECLARES_Zako_StepSpeedRamp_80056DE4
 #define DECLARES_RotMatrixYXZ
-#define DECLARES_ScaleMatrix
-#define DECLARES_memset
 #include "ctx.h"
 #include "zako.h"
 #include "game.h"
@@ -42,17 +40,9 @@ int Save_ProgressByte_8009648C(u32 idx);
 // code in this file needs it.
 s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s32 maxSpeed, s16 accel, s16 decel);
 
-// Declared as returning void and taking r as s16 * and m as s32 (Sony's declaration in libgte.h: MATRIX
-// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
-extern void RotMatrixYXZ(s16 *, s32);
-
-// Declared as returning void and taking m as s32 and v as s32 * (Sony's declaration in libgte.h: MATRIX
-// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
-extern void ScaleMatrix(s32, s32 *);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
+// Declared as taking r as s16 * (Sony's declaration in libgte.h: MATRIX *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the
+// shipped code in this file needs it.
+MATRIX *RotMatrixYXZ(s16 *r, MATRIX *m);
 
 #define RND() ((((s32)((u32)(u16)(D_800AE9D0_rand1 = (u16)(D_800AE9D0_rand1 * 5 + 1)) >> 8)) - 0x80) / 4)
 
@@ -135,7 +125,7 @@ typedef struct Unk80144F38 {
 
 typedef struct Entity {
     u8 pad0[0x14];
-    s32 boneMats;                       // 0x14 per-bone matrices
+    MATRIX *boneMats;                       // 0x14 per-bone matrices
     u8 pad18[4];
     u8 rootTrans[8];                    // 0x1C root-bone translation (Model_PoseBones_800157A0 writes it from bone 1's pose matrix); used as the dust / effect position
     s32 posX;                           // 0x24 posX
@@ -1132,7 +1122,7 @@ void ZakoAI_Type57_BurstDebris_8013F1CC(Zako *obj) {
 }
 
 void ZakoAI_Type57_UpdateDebris_8013F4B4(void) {
-    s32 scale[3];
+    VECTOR scale;
     ZakoType57Debris *base;
     ZakoType57Debris *e;
     s32 i;
@@ -1155,10 +1145,10 @@ void ZakoAI_Type57_UpdateDebris_8013F4B4(void) {
             if (Obj_IsOffscreen_80051430((VECTOR *)&e->posX, 0, 0) == 0) {
                 RotMatrixYXZ(&e->rotX, e->boneMats);
                 t = e->scale;
-                scale[2] = t;
-                scale[1] = t;
-                scale[0] = t;
-                ScaleMatrix(e->boneMats, scale);
+                scale.vz = t;
+                scale.vy = t;
+                scale.vx = t;
+                ScaleMatrix(e->boneMats, &scale);
                 Model_PoseBones_800157A0((SkinnedModel *)e, 3);
                 Model_ProjectVerts_80016A80((SkinnedModel *)e);
                 Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (SkinnedModel *)e);

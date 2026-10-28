@@ -7,10 +7,8 @@
 // in the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas,
 // pinned for each of its functions (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
-#define DECLARES_Zako_MoveAboveGround_80056400
 #define DECLARES_Zako_StepSpeedRamp_80056DE4
 #define DECLARES_Zako_Wander_80055DE0
-#define DECLARES_ScaleMatrix
 #include "ctx.h"
 #include "game.h"
 #include "zako.h"
@@ -27,9 +25,6 @@
 #include "roommodel.h"
 #include "libgte.h"
 
-// Declared as taking height as s32 (the definition takes s16): the shipped code in this file needs it.
-s16 Zako_MoveAboveGround_80056400(Zako *z, s32 height);
-
 // Declared as taking maxSpeed as s32 and accel and decel as s16 (the definition takes s16, s32 and s32): the shipped
 // code in this file needs it.
 s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s32 maxSpeed, s16 accel, s16 decel);
@@ -37,10 +32,6 @@ s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s32 maxSpeed, s16 accel, s16 decel);
 // Declared as returning s16 and taking headingOffset as int (the definition returns int and takes s16): the shipped
 // code in this file needs it.
 s16 Zako_Wander_80055DE0(struct Actor *actor, s16 speed, int headingOffset);
-
-// Declared as returning void and taking m as s32 and v as void * (Sony's declaration in libgte.h: MATRIX
-// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
-extern void ScaleMatrix(s32, void *);
 
 #define RAND1() (t = D_800AE9D2_rand2 * 5 + 1, D_800AE9D2_rand2 = t, t >> 8)
 
@@ -978,14 +969,14 @@ void ZakoAI_Type28_SetupShotModel_8013EC38(Zako *src, ShotModel *dst, void *mode
 }
 
 void ZakoAI_Type28_DrawShot_8013ECD8(s32 slot, s32 size) {
-    s32 scale[3];
+    VECTOR scale;
     ShotModel *self;
 
     self = &D_801417F8_type28ShotModel[slot];
     if (Obj_IsOffscreen_80051430((VECTOR *)&self->posX, 0, 0) == 0) {
-        scale[0] = scale[1] = scale[2] = size << 8;
-        Matrix_FromDir_8001486C(&self->dir, (MATRIX *)self->boneMats);
-        ScaleMatrix(self->boneMats, scale);
+        scale.vx = scale.vy = scale.vz = size << 8;
+        Matrix_FromDir_8001486C(&self->dir, self->boneMats);
+        ScaleMatrix(self->boneMats, &scale);
         Model_PoseBones_800157A0((SkinnedModel *)self, 3);
         Model_ProjectVerts_80016A80((SkinnedModel *)self);
         Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (SkinnedModel *)self);

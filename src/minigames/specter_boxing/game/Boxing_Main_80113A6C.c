@@ -1,8 +1,6 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_PadInitDirect
 #define DECLARES_SetDrawOffset
-#define DECLARES_strncmp
-#define DECLARES_strncpy
 #define DECLARES_D_80135E2C_padState
 #define DECLARES_D_80135D84_anims
 #define DECLARES_D_80135E20_loadedModel
@@ -25,14 +23,6 @@ extern void PadInitDirect(void *, void *);
 // Declared as taking p as void * and ofs as Vec2s * (Sony's declaration in libgpu.h: void SetDrawOffset(DR_OFFSET *p,
 // u16 *ofs)): the shipped code in this file needs it.
 extern void SetDrawOffset(void *, Vec2s *);
-
-// Declared as taking argument 1 as void * and argument 2 as void * (Sony's declaration in libc.h: int strncmp(char *,
-// char *, int)): the shipped code in this file needs it.
-extern s32 strncmp(void *, void *, s32);
-
-// Declared as returning void and taking argument 1 as void * and argument 2 as void * (Sony's declaration in libc.h:
-// char *strncpy(char *, char *, int)): the shipped code in this file needs it.
-extern void strncpy(void *, void *, s32);
 
 // Declared as `s16 D_80135E2C_padState` (boxing.h declares `s16 D_80135E2C_padState[2]`): the shipped code in this file
 // needs it.

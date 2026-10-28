@@ -10,7 +10,6 @@
 // 2.8.1 -O2 -G0 -mhard-float with gas.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_VectorNormalSS
-#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "libgpu.h"
 #include "roomobj.h"
@@ -24,10 +23,6 @@
 // Declared as returning void and taking v0 as u16 * and v1 as u16 * (Sony's declaration in libgte.h: s32
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(u16 *, u16 *);
-
-// Declared as `void *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
-// needs it.
-extern void *D_800EC414_gamePrim;
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 

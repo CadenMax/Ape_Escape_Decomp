@@ -24,7 +24,7 @@ typedef struct {
     s16 h;
 } Spr;
 
-// Declared as `Spr *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// Declared as `Spr *D_80135D28_primCursor` (mini2_sprt.h declares `SPRT *D_80135D28_primCursor`): the shipped code in
 // this file needs it.
 extern Spr *D_80135D28_primCursor;
 

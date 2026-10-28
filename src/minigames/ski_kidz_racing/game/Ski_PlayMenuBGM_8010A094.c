@@ -1,14 +1,8 @@
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_SetSprt
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
 #include "ski.h"
 #include "libetc.h"
-
-// Declared as taking p as Sprt * (Sony's declaration in libgpu.h: void SetSprt(SPRT *p)): the shipped code in this file
-// needs it.
-extern void SetSprt(Sprt *);
 
 void Ski_PlayMenuBGM_8010A094(void) {
     if (D_80140376_bgmIndex == 0) {
@@ -19,7 +13,7 @@ void Ski_PlayMenuBGM_8010A094(void) {
     }
 }
 
-void Ski_InitSprt_8010A0D4(Sprt *o, s16 x, s16 y, s16 w, s32 h, u16 u, u16 v, s32 clut) {
+void Ski_InitSprt_8010A0D4(SPRT *o, s16 x, s16 y, s16 w, s32 h, u16 u, u16 v, s32 clut) {
     SetSprt(o);
     SetSemiTrans(o, 0);
     SetShadeTex(o, 1);

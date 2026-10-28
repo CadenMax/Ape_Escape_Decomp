@@ -1,6 +1,5 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_DrawTerrainLod2_8010AFD4
-#define DECLARES_D_801403FC_terrainPrimBufs
 #include "ctx.h"
 #include "sprt.h"
 #include "libgpu.h"
@@ -11,10 +10,6 @@
 // Declared as taking x, y, left, right, top and bottom as s32 (the definition takes them as s16): the shipped code in
 // this file needs it.
 void Ski_DrawTerrainLod2_8010AFD4(s32 x, s32 y, s32 left, s32 right, s32 top, s32 bottom);
-
-// Declared as `u32 *D_801403FC_terrainPrimBufs` (ski.h declares `s32 D_801403FC_terrainPrimBufs`): the shipped code in
-// this file needs it.
-extern u32 *D_801403FC_terrainPrimBufs;
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80173E00_cellShapePrimBufs[];

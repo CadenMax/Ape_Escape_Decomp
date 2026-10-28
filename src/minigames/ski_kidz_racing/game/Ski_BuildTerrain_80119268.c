@@ -1,7 +1,7 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_VectorNormal
 #define DECLARES_D_80173DA0_crossVec
 #define DECLARES_D_80173DB0_crossNormal
+#define DECLARES_VectorNormal
 #include "ctx.h"
 #include "ski.h"
 

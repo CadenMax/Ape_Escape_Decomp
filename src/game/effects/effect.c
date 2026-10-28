@@ -8,8 +8,6 @@
 // whole file: Effects_Draw needs -mhard-float (the loop-invariant hoisting pin) and from Effects_Update
 // on the functions need the default register count (2.8.1 -O2 -G0). Both parts use GNU as.
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memset
-#define DECLARES_D_800B1CB4_ringTemplates
 #define DECLARES_D_800B4E48_playerBodyPoint
 #include "ctx.h"
 #include "effect.h"
@@ -20,14 +18,6 @@
 #include "libgte.h"
 #include "libc.h"
 #include "roommodel.h"
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
-// Declared as `RingEffect D_800B1CB4_ringTemplates[]` (effect.h declares `u8 D_800B1CB4_ringTemplates[]`): the shipped
-// code in this file needs it.
-extern RingEffect D_800B1CB4_ringTemplates[];
 
 // Declared as `SVECTOR D_800B4E48_playerBodyPoint` (player.h declares `u8 D_800B4E48_playerBodyPoint[]`): the shipped
 // code in this file needs it.

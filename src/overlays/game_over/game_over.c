@@ -7,8 +7,6 @@
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
 #define DECLARES_VectorNormalSS
 #include "ctx.h"
 #include "cd.h"
@@ -27,14 +25,6 @@
 #include "libgte.h"
 #include "libetc.h"
 #include "debug.h"
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
 
 typedef struct {
     u8 tag[3];
@@ -90,7 +80,7 @@ typedef struct UnkA {
     s32 unk08;
     s32 unk0C;
     s32 unk10;
-    s32 boneMats;                       // MATRIX * per bone
+    MATRIX *boneMats;                       // MATRIX * per bone
     s32 unk18;
     s32 unk1C;
     s32 unk20;
@@ -431,7 +421,7 @@ void GameOver_DrawSpinModels_801368CC(void) {
     rot.vx = 0;
     rot.vz = 0;
     rot.vy = D_800EC410_game.frame * 12;
-    RotMatrixZYX(&rot, (MATRIX *)D_80136F00_models[0].boneMats);
+    RotMatrixZYX(&rot, D_80136F00_models[0].boneMats);
 
     D_80136F00_models[0].posX = 0;
     D_80136F00_models[0].posY = 0;
@@ -446,7 +436,7 @@ void GameOver_DrawSpinModels_801368CC(void) {
     Model_PoseBones_800157A0((SkinnedModel *)D_80136F00_models, 1);
     Model_ProjectVerts_80016A80((SkinnedModel *)&D_80136F00_models[0]);
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)&D_80136F00_models[0]);
-    RoomModel_Project_8001610C(D_800B4E24_roomModels, (MATRIX *)D_80136F00_models[0].boneMats, (s32 *)&D_800E7DC0_projVerts);
+    RoomModel_Project_8001610C(D_800B4E24_roomModels, D_80136F00_models[0].boneMats, (s32 *)&D_800E7DC0_projVerts);
     RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, D_800B4E24_roomModels, 0);
 
     rot.vx = 0;
@@ -463,7 +453,7 @@ void GameOver_DrawSpinModels_801368CC(void) {
     mtx.t[0] = 0;
     mtx.t[1] = -0x80;
     mtx.t[2] = 0x60;
-    CompMatrix((MATRIX *)D_80136F00_models[0].boneMats, &mtx, &mtx);
+    CompMatrix(D_80136F00_models[0].boneMats, &mtx, &mtx);
 
     RoomModel_Project_8001610C(&D_800B4E24_roomModels[1], &mtx, (s32 *)&D_800E7DC0_projVerts);
     RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[1], 0);

@@ -8,7 +8,6 @@
 // for each of its functions (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Pad_Vibrate_8001418C
-#define DECLARES_VectorNormalSS
 #define DECLARES_Vec_Length_80046638
 #include "ctx.h"
 #include "effect.h"
@@ -28,10 +27,6 @@
 // Declared as returning s32 and taking 4 arguments (the definition returns void and takes 3): the shipped code in
 // this file needs it.
 s32 Pad_Vibrate_8001418C(s32, s32, s32, Mechanism *);
-
-// Declared as returning void and taking v0 as s16 * and v1 as s16 * (Sony's declaration in libgte.h: s32
-// VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
-extern void VectorNormalSS(s16 *, s16 *);
 
 // Declared as taking 4 arguments (the definition: s32 Vec_Length_80046638(s32 x, s32 y, s32 z)): the shipped code in
 // this file needs it.
@@ -396,14 +391,14 @@ void ZakoAI_Type16_BurstEffect_8013DC70(s16 x, s16 y, s16 z) {
 }
 
 void ZakoAI_Type16_PlaceNearPlayer_8013DD94(Zako *z) {
-    s16 dir[4];
+    SVECTOR dir;
 
-    dir[0] = z->homeX - D_800EC2A0_player.posX;
-    dir[1] = 0;
-    dir[2] = z->homeZ - D_800EC2A0_player.posZ;
-    VectorNormalSS(dir, dir);
-    z->posX = D_800EC2A0_player.posX + (((dir[0] << 16) >> 16) >> 2);
-    z->posZ = D_800EC2A0_player.posZ + (((dir[2] << 16) >> 16) >> 2);
+    dir.vx = z->homeX - D_800EC2A0_player.posX;
+    dir.vy = 0;
+    dir.vz = z->homeZ - D_800EC2A0_player.posZ;
+    VectorNormalSS(&dir, &dir);
+    z->posX = D_800EC2A0_player.posX + (((dir.vx << 16) >> 16) >> 2);
+    z->posZ = D_800EC2A0_player.posZ + (((dir.vz << 16) >> 16) >> 2);
     z->posY = Zako_GetGroundY_80056C78(z, 0, 0, 0) - 0x400;
     z->velZ = 0;
     z->velY = 0;

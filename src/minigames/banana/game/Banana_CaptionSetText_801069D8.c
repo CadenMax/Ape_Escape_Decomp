@@ -1,17 +1,5 @@
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_strcpy
-#define DECLARES_strlen
 #include "ctx.h"
 #include "banana.h"
-
-// Declared as taking 2 arguments (Sony's declaration in libc.h: char *strcpy()): the shipped code in this file needs
-// it.
-extern char *strcpy(void *, void *);
-
-// Declared as returning u32 and taking 1 argument (Sony's declaration in libc.h: int strlen()): the shipped code in
-// this file needs it.
-// unsigned (ANSI size_t): the shipped code shifts the length logically
-extern u32 strlen(void *);
 
 void Banana_CaptionSetText_801069D8(BananaCaption *self, s8 *text) {
     void *buf;

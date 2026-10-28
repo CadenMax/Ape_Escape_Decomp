@@ -198,9 +198,7 @@ extern u8 D_800B1C58_stripTextures[];
 #ifndef DECLARES_D_800B1C70_boltStripTex
 extern u8 D_800B1C70_boltStripTex[];
 #endif
-#ifndef DECLARES_D_800B1CB4_ringTemplates
-extern u8 D_800B1CB4_ringTemplates[];
-#endif
+extern RingEffect D_800B1CB4_ringTemplates[];
 #ifndef DECLARES_D_800B1D08_ringTemplate1
 extern u8 D_800B1D08_ringTemplate1[];
 #endif

@@ -70,7 +70,7 @@ typedef struct ScriptModel {
     struct ModelHdr *model; // 0x00 model header
     u8 pad04[0x10];         // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims/verts
                             //      (Model_Bind_80015AE0, Model_DrawWireframe_8001C938 get this object as its model)
-    s32 boneMats;           // 0x14 MATRIX * per bone
+    MATRIX *boneMats;           // 0x14 MATRIX * per bone
     u32 *animData;          // 0x18 animation data (after the anim table)
     u8 pad1C[8];            // 0x1C the shared object layout's SkinnedModel slot (rootTrans); no access in retail or the
                             //      1999 prototype

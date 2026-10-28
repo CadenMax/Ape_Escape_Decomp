@@ -113,7 +113,7 @@ extern char D_801003CC_storeImageStr[];
 extern char D_801003D8_moveImageStr[];
 extern char D_80100414_drawOTagFmt[];
 #ifndef DECLARES_D_80116444_gpuPrintf
-extern void (*D_80116444_gpuPrintf)(void *, s32);
+extern void (*D_80116444_gpuPrintf)();
 #endif
 extern u8 D_8011644A_gpuDebugLevel;
 extern s16 D_8011644C_vramWidth;
@@ -145,9 +145,7 @@ extern u8 D_80118E58_gpuQueue[];
 #endif
 
 // Psy-Q internals the library's functions call (no Sony header declares them; the types are the callers').
-#ifndef DECLARES_DMACallback
 extern void DMACallback(s32, void (*)(void));
-#endif
 extern s32 SetIntrMask(s32);
 
 #endif // MINI3_LIBGPU_H

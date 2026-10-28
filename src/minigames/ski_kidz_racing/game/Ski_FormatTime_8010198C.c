@@ -1,16 +1,5 @@
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_D_8015DA18_secondsDigits
-#define DECLARES_D_8015E1E8_ticksDigits
 #include "ctx.h"
 #include "ski.h"
-
-// Declared as `u16 D_8015DA18_secondsDigits[]` (ski.h declares `s16 D_8015DA18_secondsDigits[1000]`): the shipped code
-// in this file needs it.
-extern u16 D_8015DA18_secondsDigits[];
-
-// Declared as `u16 D_8015E1E8_ticksDigits[]` (ski.h declares `s16 D_8015E1E8_ticksDigits[1600]`): the shipped code in
-// this file needs it.
-extern u16 D_8015E1E8_ticksDigits[];
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_80140338_timeStrBuf[8];

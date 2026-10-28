@@ -1,13 +1,8 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_D_80118C0C_padFuncCurrLimit
 #define DECLARES_D_80118C20_padFuncRecvAuto
 #define DECLARES_D_80118C24_padFuncClrCmdNo
 #include "ctx.h"
 #include "mini3_libpad.h"
-
-// Declared as `s32 (*D_80118C0C_padFuncCurrLimit)()` (mini3_libpad.h declares `void *D_80118C0C_padFuncCurrLimit`): the
-// shipped code in this file needs it.
-extern s32 (*D_80118C0C_padFuncCurrLimit)();
 
 // Declared as `s32 (*D_80118C20_padFuncRecvAuto)()` (mini3_libpad.h declares `void *D_80118C20_padFuncRecvAuto`): the
 // shipped code in this file needs it.

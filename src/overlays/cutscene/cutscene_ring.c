@@ -5,7 +5,6 @@
 // object starts 16-aligned here, so nothing inside can begin another object. The file name is ours: no string in
 // the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memset
 #define DECLARES_gteMIMefunc
 #include "ctx.h"
 #include "cutscene.h"
@@ -13,10 +12,6 @@
 #include "libgpu.h"
 #include "libgte.h"
 #include "roommodel.h"
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
 
 // Declared as taking otp as CutRingPt *, dfp as CutRingPt *, n as s32 and p as s32 (Sony's declaration in libgte.h:
 // void gteMIMefunc(SVECTOR *otp, SVECTOR *dfp, s32 n, s32 p)): the shipped code in this file needs it.

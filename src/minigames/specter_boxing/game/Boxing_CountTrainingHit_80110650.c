@@ -5,7 +5,7 @@ typedef struct {
     s16 val;
     u8 d[4];
     u8 pad6[2];
-    Sprt spr[2][8];                  // per frame buffer, one per digit slot
+    SPRT spr[2][8];                  // per frame buffer, one per digit slot
 } Num;
 
 void Boxing_CountTrainingHit_80110650(s16 gauge) {
@@ -23,7 +23,7 @@ void Boxing_CountTrainingHit_80110650(s16 gauge) {
 
 void Boxing_DrawNumber_801106A4(Num *n, s16 x, s16 y, u8 *widths) {
     s16 i;
-    Sprt *p;
+    SPRT *p;
     u16 *uv;
     u16 tp;
 

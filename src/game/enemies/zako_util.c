@@ -19,7 +19,6 @@
 #define DECLARES_Zako_MoveGetGround_800527AC
 #define DECLARES_Effect_Hit_8006B42C
 #define DECLARES_VectorNormalSS
-#define DECLARES_memset
 #include "ctx.h"
 #include "zako.h"
 #include "camera.h"
@@ -36,10 +35,6 @@
 // Declared as returning void and taking v0 as s16 * and v1 as s16 * (Sony's declaration in libgte.h: s32
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(s16 *, s16 *);
-
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *, s32, s32);
 
 typedef struct Struct80055424 {
     u8 pad0[0x24];

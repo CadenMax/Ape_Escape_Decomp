@@ -1,5 +1,4 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memcpy
 #define DECLARES_SetDrawArea
 #define DECLARES_D_80135D28_primCursor
 #define DECLARES_D_80135E2C_padState
@@ -11,15 +10,11 @@
 #include "libgte.h"
 #include "libc.h"
 
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memcpy()): the shipped code in
-// this file needs it.
-extern void memcpy(void *, void *, s32);
-
 // Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawArea(DR_AREA *p, RECT *r)): the shipped
 // code in this file needs it.
 extern void SetDrawArea(u8 *, RECT *);
 
-// Declared as `u8 *D_80135D28_primCursor` (mini2_sprt.h declares `Sprt *D_80135D28_primCursor`): the shipped code in
+// Declared as `u8 *D_80135D28_primCursor` (mini2_sprt.h declares `SPRT *D_80135D28_primCursor`): the shipped code in
 // this file needs it.
 extern u8 *D_80135D28_primCursor;
 

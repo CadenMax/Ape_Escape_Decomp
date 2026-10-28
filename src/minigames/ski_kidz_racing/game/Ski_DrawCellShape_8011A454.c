@@ -1,13 +1,8 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_D_80140400_viewHeight
 #define DECLARES_D_80140410_viewWidth
 #include "ctx.h"
 #include "ski.h"
 #include "libgte.h"
-
-// Declared as `u16 D_80140400_viewHeight` (ski.h declares `s16 D_80140400_viewHeight`): the shipped code in this file
-// needs it.
-extern u16 D_80140400_viewHeight;
 
 // Declared as `u16 D_80140410_viewWidth` (ski.h declares `s16 D_80140410_viewWidth`): the shipped code in this file
 // needs it.

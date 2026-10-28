@@ -1,6 +1,5 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ski_ClearFrameBuffers_8011EB8C
-#define DECLARES_D_801403FC_terrainPrimBufs
 #include "ctx.h"
 #include "ski.h"
 #include "padbuttons.h"
@@ -8,10 +7,6 @@
 
 // Declared as taking 1 argument (the definition takes none): the shipped code in this file needs it.
 void Ski_ClearFrameBuffers_8011EB8C(s32);
-
-// Declared as `u8 *D_801403FC_terrainPrimBufs` (ski.h declares `s32 D_801403FC_terrainPrimBufs`): the shipped code in
-// this file needs it.
-extern u8 *D_801403FC_terrainPrimBufs;
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 T_80100000[];

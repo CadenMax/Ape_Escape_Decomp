@@ -12,18 +12,12 @@
 #ifndef DECLARES_memcpy
 void *memcpy(); // no prototype in Sony's header either
 #endif
-#ifndef DECLARES_memset
 void *memset(); // no prototype in Sony's header either
-#endif
 #ifndef DECLARES_bcopy
 void *bcopy(u8 *, u8 *, int);
 #endif
-#ifndef DECLARES_bzero
 void *bzero(u8 *, int);
-#endif
-#ifndef DECLARES_printf
 int printf(char *fmt, ...);
-#endif
 int sprintf(char *buffer, char *fmt, ...);
 void puts(char *);
 #ifndef DECLARES_exit
@@ -35,20 +29,10 @@ void srand(u32);
 #ifndef DECLARES_strcat
 char *strcat(char *, char *);
 #endif
-#ifndef DECLARES_strcmp
 int strcmp(); // no prototype in Sony's header either
-#endif
-#ifndef DECLARES_strncmp
 int strncmp(char *, char *, int);
-#endif
-#ifndef DECLARES_strcpy
 char *strcpy(); // no prototype in Sony's header either
-#endif
-#ifndef DECLARES_strncpy
 char *strncpy(char *, char *, int);
-#endif
-#ifndef DECLARES_strlen
 int strlen(); // no prototype in Sony's header either
-#endif
 
 #endif // LIBC_H

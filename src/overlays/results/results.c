@@ -8,14 +8,11 @@
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; Results_Main_80136208: GCC
 // 2.8.1 -O2 -G0 with maspsx; Results_CopyVramTile_80137D1C: GCC 2.8.1 -O2 -G0 -fno-schedule-insns with gas.
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_ClearImage
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
 #define DECLARES_SetDrawStp
 #define DECLARES_SetDrawMove
 #define DECLARES_VectorNormalSS
-#define DECLARES_D_800EC414_gamePrim
 #define DECLARES_D_800F4CF0_itemModels
+#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "scriptctl.h"
 #include "roomgrid.h"
@@ -38,18 +35,6 @@
 #include "collision.h"
 #include "gadget.h"
 
-// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
-// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
-extern void ClearImage(void *, s32, s32, s32);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
 // Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawStp(DR_STP *p, int pbw)): the shipped code
 // in this file needs it.
 extern void SetDrawStp(u8 *, s32);
@@ -62,9 +47,9 @@ extern void SetDrawMove(void *, RECT *, s32, s32);
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(s16 *, void *);
 
-// Declared as `POLY_FT4 *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this
+// Declared as `u8 D_800E7DC0_projVerts[]` (roommodel.h declares `s32 D_800E7DC0_projVerts[]`): the shipped code in this
 // file needs it.
-extern POLY_FT4 *D_800EC414_gamePrim;
+extern u8 D_800E7DC0_projVerts[];
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -167,7 +152,7 @@ typedef struct {
 } Unk80139304;
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern Bytes8 D_801394C0_clearRect;
+extern RECT D_801394C0_clearRect;
 extern ScriptCtl D_80139B70_scriptCtl;
 extern s16 D_80139B74_scriptCtlClut;
 extern u8 D_801395D4_loadListRace[];
@@ -316,7 +301,7 @@ u8 *Results_NthString_801361D8(u8 *s, s32 n) {
 // briefing (0x17); after levels 24-29 / 17 it starts cutscene 4 / 1 (mode
 // 0x1A) unless Save_CutsceneSeen says that scene was seen.
 s32 Results_Main_80136208(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 k;
     s32 j;
 

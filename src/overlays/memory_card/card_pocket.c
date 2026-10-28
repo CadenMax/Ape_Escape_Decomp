@@ -12,9 +12,6 @@
 // functions (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Card_Request_80010000
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
-#define DECLARES_ClearImage
 #include "ctx.h"
 #include "game.h"
 #include "gadget.h"
@@ -30,18 +27,6 @@
 // Declared as unprototyped (no argument conversions) (the definition takes s32 and s32): the shipped code in this
 // file needs it.
 s32 Card_Request_80010000();
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
-// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
-extern void ClearImage(void *, s32, s32, s32);
 
 typedef struct {
     u8 pad[0x110];
@@ -142,7 +127,7 @@ extern void McxHideTrans_801440B4(s32);
 extern s16 D_8013F2B4_notPocketStation;
 extern s32 D_8013F2B8_transferRow;
 extern short D_8013F614_counts[];
-extern Bytes8 D_8013EF10_pocketClearRect;
+extern RECT D_8013EF10_pocketClearRect;
 extern s32 D_8013F2C8_downloadStartTime;
 extern s32 D_800E1A50_cardFilePocketCounts[];
 extern UnkStruct8013E1A8 *D_800E394C_cardPocketImage;
@@ -247,7 +232,7 @@ int CardMenu_PocketGetStats_8013C908(void) {
 }
 
 s32 CardMenu_PocketRunDownload_8013C974(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 idx;
     s32 i;
     DrawBuffer *p;
@@ -295,7 +280,7 @@ s32 CardMenu_PocketRunDownload_8013C974(void) {
         idx = D_800EC410_game.bufIdx;
         D_800EC410_game.frame = D_800EC410_game.frame + 1;
         PutDispEnv(&D_800EC410_game.db[idx].disp);
-        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 
@@ -308,7 +293,7 @@ s32 CardMenu_PocketRunDownload_8013C974(void) {
 }
 
 s32 CardMenu_PocketRunTransfer_8013CB50(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 idx;
     s32 i;
     DrawBuffer *p;
@@ -357,7 +342,7 @@ s32 CardMenu_PocketRunTransfer_8013CB50(void) {
         idx = D_800EC410_game.bufIdx;
         D_800EC410_game.frame = D_800EC410_game.frame + 1;
         PutDispEnv(&D_800EC410_game.db[idx].disp);
-        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 

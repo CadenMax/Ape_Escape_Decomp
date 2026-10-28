@@ -7,7 +7,6 @@
 // the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Zako_Wander_80055DE0
-#define DECLARES_memset
 #include "ctx.h"
 #include "camera.h"
 #include "player.h"
@@ -23,10 +22,6 @@
 // Declared as returning s16 and taking headingOffset as int (the definition returns int and takes s16): the shipped
 // code in this file needs it.
 s16 Zako_Wander_80055DE0(struct Actor *actor, s16 speed, int headingOffset);
-
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *dst, s32 val, s32 len);
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_8013E9A4_ambientSePhase;

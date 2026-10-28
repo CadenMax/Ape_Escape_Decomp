@@ -1,6 +1,4 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_strcmp
-#define DECLARES_strcpy
 #define DECLARES_CdRead
 #define DECLARES_bcopy
 #define DECLARES_D_8010004C_cdPrefix
@@ -11,13 +9,6 @@
 #include "minigame_heap.h"
 #include "boxing.h"
 #include "libc.h"
-
-// Declared as taking 2 arguments (Sony's declaration in libc.h: int strcmp()): the shipped code in this file needs it.
-extern s32 strcmp(char *, char *);
-
-// Declared as returning void and taking 2 arguments (Sony's declaration in libc.h: char *strcpy()): the shipped code in
-// this file needs it.
-extern void strcpy(char *, char *);
 
 // Declared as taking buf as u8 * (Sony's declaration in libcd.h: int CdRead(int sectors, u32 *buf, int mode)): the
 // shipped code in this file needs it.

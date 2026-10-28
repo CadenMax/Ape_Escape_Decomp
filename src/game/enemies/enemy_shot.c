@@ -6,9 +6,7 @@
 // jtbl_800A53F0), data (D_800AF8E0_missileLaunchProfiles) and bss (D_800B8DF0_enemyShots) are its own
 // (build/tu-map/main.tsv).
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memset
 #define DECLARES_RotTransPers
-#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
@@ -22,14 +20,6 @@
 #include "effect.h"
 #include "roommodel.h"
 #include "libgte.h"
-
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *, s32, s32);
-
-// Declared as `s32 D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts;
 
 #define RND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 
@@ -396,8 +386,8 @@ void EnemyShots_Draw_80059B74(void) {
             m.t[1] = e->y;
             m.t[2] = e->z;
             CompMatrix(&D_800E7980_viewMatrix, &m, &m);
-            Model_ProjectRigid_800161E0((GadgetModel *)&D_800F4CF0_itemModels[e->model], &m, &D_800E7DC0_projVerts);
-            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)&D_800F4CF0_itemModels[e->model]);
+            Model_ProjectRigid_800161E0((GadgetModel *)&D_800F4CF0_itemModels[e->model], &m, D_800E7DC0_projVerts);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)&D_800F4CF0_itemModels[e->model]);
             continue;
         }
 

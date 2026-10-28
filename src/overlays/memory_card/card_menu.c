@@ -15,10 +15,6 @@
 #define DECLARES_Model_EmitPrims_800180D8
 #define DECLARES_Sound_GetBGMSeq_800864E0
 #define DECLARES_PadInitDirect
-#define DECLARES_ClearImage
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
-#define DECLARES_D_800EC414_gamePrim
 #define DECLARES_D_800E7DC0_projVerts
 #define DECLARES_VSyncCallback
 #include "ctx.h"
@@ -52,23 +48,7 @@ s32 Sound_GetBGMSeq_800864E0(void);
 // PadInitDirect(u8 *, u8 *)): the shipped code in this file needs it.
 extern void PadInitDirect(void *, void *);
 
-// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
-// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
-extern void ClearImage(void *, s32, s32, s32);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as `POLY_FT4 *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this
-// file needs it.
-extern POLY_FT4 *D_800EC414_gamePrim;
-
-// Declared as `MATRIX D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in
+// Declared as `MATRIX D_800E7DC0_projVerts` (roommodel.h declares `s32 D_800E7DC0_projVerts[]`): the shipped code in
 // this file needs it.
 extern MATRIX D_800E7DC0_projVerts;
 
@@ -205,7 +185,7 @@ extern void McxStopCom_80141C30(void);
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 D_8013B04C_glyphWidths[];
-extern Bytes8 D_8013A9EC_clearRect;
+extern RECT D_8013A9EC_clearRect;
 extern s16 D_8013AF92_caller;
 extern void *D_8013B230_savedVSyncCallback;
 extern u8 D_8013AFA4_loadListBgm[];
@@ -555,7 +535,7 @@ u8 *CardMenu_NthString_80136A88(u8 *str, s32 count) {
 
 // Overlay entry for game modes 0xE, 0x15, 0x16 and 0x23; runs each mode's frame loop until gameMode becomes 0, 3, 0xD or 0x1C.
 s32 CardMenu_Main_80136AB8(void) {
-    Bytes8 rect;
+    RECT rect;
 
     rect = D_8013A9EC_clearRect;
     PadStopCom();
@@ -665,7 +645,7 @@ s32 CardMenu_Init_80136D90(void) {
 // ---- Menu -----------------------------------------------------------------
 
 s32 CardMenu_RunMenu_80136ED8(void) {
-    Bytes8 rect;
+    RECT rect;
     s16 nextMode;
     s32 temp;
     s32 idx;
@@ -721,7 +701,7 @@ s32 CardMenu_RunMenu_80136ED8(void) {
         idx = D_800EC410_game.bufIdx;
         D_800EC410_game.frame = D_800EC410_game.frame + 1;
         PutDispEnv(&D_800EC410_game.db[idx].disp);
-        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 
@@ -734,7 +714,7 @@ s32 CardMenu_RunMenu_80136ED8(void) {
 }
 
 s32 CardMenu_RunSavePrompt_80137104(void) {
-    Bytes8 rect;
+    RECT rect;
     s16 nextMode;
     s32 temp;
     s32 idx;
@@ -792,7 +772,7 @@ s32 CardMenu_RunSavePrompt_80137104(void) {
         idx = D_800EC410_game.bufIdx;
         D_800EC410_game.frame = D_800EC410_game.frame + 1;
         PutDispEnv(&D_800EC410_game.db[idx].disp);
-        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 
@@ -977,7 +957,7 @@ s32 CardMenu_RunFileScreen_8013758C(s32 caller) {
         idx = D_800EC410_game.bufIdx;
         D_800EC410_game.frame = D_800EC410_game.frame + 1;
         PutDispEnv(&D_800EC410_game.db[idx].disp);
-        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx]);
+        PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 

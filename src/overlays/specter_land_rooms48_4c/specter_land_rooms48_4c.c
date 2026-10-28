@@ -2561,14 +2561,14 @@ void SpecterLand_RidePlayerUpdate_80142808(void) {
     Anim_DecodeFrame_80014D90((SkinnedModel *)&D_800EC2A0_player);
 
     if (D_800EC2A0_player.flags & 1) {
-        *(MATRIX *)D_800EC2A0_player.boneMats = D_800EC2A0_player.rootMat;
+        *D_800EC2A0_player.boneMats = D_800EC2A0_player.rootMat;
         sv.vx = D_800EC2A0_player.rootMat.t[0];
         sv.vy = D_800EC2A0_player.rootMat.t[1];
         sv.vz = D_800EC2A0_player.rootMat.t[2];
-        ApplyMatrix(D_800EC2A0_player.boneMats, &sv, &((MATRIX *)D_800EC2A0_player.boneMats)->t[0]);
+        ApplyMatrix(D_800EC2A0_player.boneMats, &sv, &(D_800EC2A0_player.boneMats)->t[0]);
     }
 
-    Matrix_RotateY_80014770(0x400, (MATRIX *)D_800EC2A0_player.boneMats);
+    Matrix_RotateY_80014770(0x400, D_800EC2A0_player.boneMats);
     Model_BuildBoneMats_80015524((SkinnedModel *)&D_800EC2A0_player, 7);
     Model_ProjectVerts_80016A80((SkinnedModel *)&D_800EC2A0_player);
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)&D_800EC2A0_player);

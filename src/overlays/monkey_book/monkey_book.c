@@ -6,10 +6,6 @@
 // them to the functions before it and the other 2 show nothing either way, so it is one file as far as the layout
 // shows. The file name is ours: no string in the overlay names a source file. One setting builds the whole file: GCC
 // 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions (tools/compiler_assignments.json).
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
-#define DECLARES_ClearImage
 #include "ctx.h"
 #include "game.h"
 #include "tag24.h"
@@ -28,18 +24,6 @@
 #include "libc.h"
 #include "card.h"
 #include "room.h"
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
-// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
-extern void ClearImage(void *, s32, s32, s32);
 
 typedef struct {
     u8 tag[3];
@@ -125,7 +109,7 @@ typedef struct {
 extern u8 D_80139230_glyphWidths[];
 extern u8 D_801391C8_loadList[];
 extern s16 D_801391BA_stageIdx;
-extern Bytes8 D_80138EBC_clearRect;
+extern RECT D_80138EBC_clearRect;
 extern s16 D_801391B6_fadeState;
 extern s16 D_801391AA_showTotal;
 extern s16 D_801391AC_totalMonkeys;
@@ -464,7 +448,7 @@ u8 *MonkeyBook_NthString_80136A88(u8 *p, s32 n) {
 // ---- Main loop ------------------------------------------------------------
 
 s32 MonkeyBook_Main_80136AB8(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 idx;
     s32 i;
     DrawBuffer *buf;

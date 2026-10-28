@@ -11,8 +11,6 @@
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_Zako_AddHitSphere_8005815C
 #define DECLARES_RotMatrixYXZ
-#define DECLARES_ScaleMatrix
-#define DECLARES_memset
 #include "ctx.h"
 #include "player.h"
 #include "zako.h"
@@ -34,17 +32,9 @@ s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
 // CollisionShape * and takes them as s16): the shipped code in this file needs it.
 s32 Zako_AddHitSphere_8005815C(Zako *z, s32 radius, s16 px, s16 py, s16 pz, s32 attack, s32 collFlags);
 
-// Declared as returning void and taking r as void * and m as s32 (Sony's declaration in libgte.h: MATRIX
-// *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the shipped code in this file needs it.
-extern void RotMatrixYXZ(void *, s32);
-
-// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *ScaleMatrix(MATRIX *m, VECTOR
-// *v)): the shipped code in this file needs it.
-extern void ScaleMatrix(s32, VECTOR *);
-
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *dst, s32 c, s32 n);
+// Declared as taking r as s16 * (Sony's declaration in libgte.h: MATRIX *RotMatrixYXZ(SVECTOR *r, MATRIX *m)): the
+// shipped code in this file needs it.
+MATRIX *RotMatrixYXZ(s16 *r, MATRIX *m);
 
 #define RAND0() (t = D_800AE9D0_rand1 * 5 + 1, D_800AE9D0_rand1 = t, t >> 8)
 
@@ -81,7 +71,7 @@ typedef struct Unk8013 {
 
 typedef struct {
     u8 pad0[0x14];
-    s32 boneMats;                       // 0x14 MATRIX *
+    MATRIX *boneMats;                       // 0x14 MATRIX *
     u8 pad18[0xC];
     s32 posX;                           // 0x24 position; also read as x
     s32 posY;                           // 0x28; also read as y
@@ -1592,7 +1582,7 @@ void ZakoAI_Type28_DrawShot_80140938(s32 idx, s32 scale) {
         scl[2] = scale << 8;
         scl[1] = scale << 8;
         scl[0] = scale << 8;
-        Matrix_FromDir_8001486C(&shot->dir, (MATRIX *)shot->boneMats);
+        Matrix_FromDir_8001486C(&shot->dir, shot->boneMats);
         ScaleMatrix(shot->boneMats, (VECTOR *)scl);
         Model_PoseBones_800157A0((SkinnedModel *)shot, 3);
         Model_ProjectVerts_80016A80((SkinnedModel *)shot);

@@ -8,21 +8,17 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_ApplyMatrixSV
 #define DECLARES_D_800A8B30_demoInput
-#define DECLARES_D_800EC3F0_cameraRot
 #include "ctx.h"
 #include "pad.h"
 #include "player.h"
 #include "game.h"
 #include "libgte.h"
 #include "libc.h"
+#include "camera.h"
 
 // Declared as returning void and taking m as void *, v0 as void * and v1 as void * (Sony's declaration in libgte.h:
 // SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void ApplyMatrixSV(void *, void *, void *);
-
-// Declared as `u8 D_800EC3F0_cameraRot[]` (camera.h declares `MATRIX D_800EC3F0_cameraRot`): the shipped code in this
-// file needs it.
-extern u8 D_800EC3F0_cameraRot[];
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern PadRecv D_800E53B2_padBufPort2;
@@ -580,8 +576,8 @@ void Pad_Update_80013254(s32 mode) {
         }
 
         if (mode & 1) {
-            ApplyMatrixSV(D_800EC3F0_cameraRot, &D_800E53E0_pad.leftDir, &D_800E53E0_pad.leftWorld);
-            ApplyMatrixSV(D_800EC3F0_cameraRot, &D_800E53E0_pad.rightDir, &D_800E53E0_pad.rightWorld);
+            ApplyMatrixSV(&D_800EC3F0_cameraRot, &D_800E53E0_pad.leftDir, &D_800E53E0_pad.leftWorld);
+            ApplyMatrixSV(&D_800EC3F0_cameraRot, &D_800E53E0_pad.rightDir, &D_800E53E0_pad.rightWorld);
             sv.vx = D_800EC2A0_player.dir.vx;
             sv.vy = 0;
             sv.vz = D_800EC2A0_player.dir.vz;

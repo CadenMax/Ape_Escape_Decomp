@@ -501,9 +501,7 @@ extern s16 D_80135D00_frameCount;
 #ifndef DECLARES_D_80135D04_options
 extern s32 D_80135D04_options;
 #endif
-#ifndef DECLARES_D_80135D08_gameFlags
-extern u16 D_80135D08_gameFlags;
-#endif
+extern s16 D_80135D08_gameFlags;
 extern s16 D_80135D0A_playerFlags;
 extern s16 D_80135D0C_menuPadPort;
 extern s16 D_80135D0E_bannerTimer;
@@ -685,13 +683,9 @@ extern PadRecv D_8016A3A0_padBufs[];
 #endif
 extern DR_ENV D_8016A3E8_drawEnvPrims[];
 extern MinigamePadAct D_8016A468_padAct[];
-#ifndef DECLARES_D_8016A478_dispEnvs
 extern DISPENV D_8016A478_dispEnvs[];
-#endif
 extern DR_AREA D_8016A4A0_splitDrawAreas[][2];
-#ifndef DECLARES_D_8016A4D0_drawEnvs
 extern DRAWENV D_8016A4D0_drawEnvs[];
-#endif
 extern DR_OFFSET D_8016A588_splitDrawOffsets[][2];
 #ifndef DECLARES_D_801FFFFF_heapPanic
 extern struct Panic D_801FFFFF_heapPanic;

@@ -4,7 +4,6 @@
 // closes the text on both sides (2 words after Propeller_Update, 3 before Cutscene_IsActive at 0x8009B880);
 // its rodata (jtbl_800A6920, Vehicle_Init's 16-aligned jump table) is its own (build/tu-map/main.tsv).
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_rsin
 #define DECLARES_rcos
 #define DECLARES_D_800B4E90_tankIdleCb
 #include "ctx.h"
@@ -15,9 +14,7 @@
 #include "gadget.h"
 #include "mem.h"
 #include "roommodel.h"
-
-// Declared as returning s16 (Sony's declaration in libgte.h: int rsin(int a)): the shipped code in this file needs it.
-extern s16 rsin(s32);
+#include "libgte.h"
 
 // Declared as returning s16 (Sony's declaration in libgte.h: int rcos(int a)): the shipped code in this file needs it.
 extern s16 rcos(s32);
@@ -68,7 +65,7 @@ void Vehicle_Init_8009B4AC(void *data, s32 kind) {
     o->yAxis.vx = 0;
     o->yAxis.vy = 0x1000;
     o->animData = (s32)((u32 *)hdr + (hdr->animOfs + 1));
-    o->boneMats = (s32)D_800E9D20_boneMats;
+    o->boneMats = D_800E9D20_boneMats;
     o->remountDelay = 0;
 
     switch (D_800EC410_game.stage) {

@@ -9,7 +9,6 @@
 // with GCC 2.8.1 -O2 -G0 -mhard-float and gas; Cutscene_CmdDrawFixedQuad_80138970: GCC 2.8.1 -O2 -G0 with maspsx.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_SetDrawMove
-#define DECLARES_memset
 #define DECLARES_SetDrawStp
 #define DECLARES_DpqColor
 #define DECLARES_RotMatrixZYX
@@ -31,10 +30,6 @@
 // Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
 // y)): the shipped code in this file needs it.
 extern void SetDrawMove(u8 *, RECT *, s32, s32);
-
-// Declared as taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in this file needs
-// it.
-extern void *memset(void *, s32, s32);
 
 // Declared as taking p as u8 * (Sony's declaration in libgpu.h: void SetDrawStp(DR_STP *p, int pbw)): the shipped code
 // in this file needs it.

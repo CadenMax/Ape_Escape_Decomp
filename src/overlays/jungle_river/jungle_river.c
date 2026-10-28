@@ -10,7 +10,6 @@
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Ground_HeightAt_800433D0
 #define DECLARES_Zako_SetStateAnim_80056E70
-#define DECLARES_memset
 #include "ctx.h"
 #include "pad.h"
 #include "zako.h"
@@ -34,10 +33,6 @@ s32 Ground_HeightAt_800433D0(s32 x, s32 y, s32 z, struct GroundSlope *out);
 
 // Declared as taking state and anim as s32 (the definition takes them as u8): the shipped code in this file needs it.
 void Zako_SetStateAnim_80056E70(Zako *z, s32 state, s32 anim);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
 
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
 
@@ -2394,7 +2389,7 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
     }
 
     Matrix_FromDirXZ_80014824((u16 *)&D_800EC2A0_player.dir, (u16 *)D_800EC2A0_player.boneMats);
-    RotMatrixY(0x800, (MATRIX *)D_800EC2A0_player.boneMats);
+    RotMatrixY(0x800, D_800EC2A0_player.boneMats);
     saved = D_800EC2A0_player.animData;
     D_800EC2A0_player.animData = a->animData;
     Anim_DecodeFrame_80014D90((SkinnedModel *)&D_800EC2A0_player);

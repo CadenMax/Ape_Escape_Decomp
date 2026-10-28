@@ -13,12 +13,8 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Save_CurrentScore_80098168
 #define DECLARES_StageClock_GetFreeze_8005DD64
-#define DECLARES_PutDrawEnv
-#define DECLARES_PutDispEnv
 #define DECLARES_SetDrawTPage
-#define DECLARES_D_800EC414_gamePrim
 #define DECLARES_D_800F5284_gadgetsOwned
-#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "pad.h"
 #include "player.h"
@@ -46,29 +42,13 @@ s32 Save_CurrentScore_80098168(void);
 // Declared as returning s32 (the definition returns short): the shipped code in this file needs it.
 s32 StageClock_GetFreeze_8005DD64(void);
 
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
 // Declared as taking p as void * (Sony's declaration in libgpu.h: void SetDrawTPage(DR_TPAGE *p, int dfe, int dtd, int
 // tpage)): the shipped code in this file needs it.
 extern void SetDrawTPage(void *, s32, s32, s32);
 
-// Declared as `void *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
-// needs it.
-extern void *D_800EC414_gamePrim;
-
 // Declared as `u32 D_800F5284_gadgetsOwned[]` (gadget.h declares `u32 D_800F5284_gadgetsOwned`): the shipped code in
 // this file needs it.
 extern u32 D_800F5284_gadgetsOwned[];
-
-// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts[];
 
 //  OFX/OFY (control regs 24/25) written from general registers already shifted
 // by the caller -- local, gte_extra.h style

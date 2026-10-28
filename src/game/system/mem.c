@@ -5,17 +5,11 @@
 // RoomObj_ProbePoint, 3 before DebugText_Reset at 0x8008C470), and its rodata (D_800A6420_strSmallocError
 // ..) starts and ends on padded 16-byte boundaries (8 bytes of padding before it, 12 after its last string;
 // build/tu-map/main.tsv).
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_D_800EC414_gamePrim
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"
 #include "mem.h"
 #include "libc.h"
-
-// Declared as `LINE_F2 *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
-// needs it.
-extern LINE_F2 *D_800EC414_gamePrim;
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern u8 *D_800DF858_bumpPtr;

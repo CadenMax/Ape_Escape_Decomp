@@ -7,9 +7,9 @@
 #include "boxing.h"
 #include "mini2_sprt.h"
 
-// Declared as taking p as Sprt * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int dfe,
+// Declared as taking p as SPRT * and tw as s32 (Sony's declaration in libgpu.h: void SetDrawMode(DR_MODE *p, int dfe,
 // int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
-extern void SetDrawMode(Sprt *, s32, s32, s32, s32);
+extern void SetDrawMode(SPRT *, s32, s32, s32, s32);
 
 // Declared as `u16 D_80135EA0_textures[]` (boxing.h declares `Tex D_80135EA0_textures[]`): the shipped code in this
 // file needs it.
@@ -47,7 +47,7 @@ void Boxing_DrawSpriteList_80101D1C(s16 *rec) {
         }
 
         D_80135D28_primCursor->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
-        D_80135D28_primCursor->len = 4;
+        setlen(D_80135D28_primCursor, 4);
         D_80135D28_primCursor->x0 = px;
         D_80135D28_primCursor->y0 = y;
         D_80135D28_primCursor->u0 = t[4];
@@ -70,6 +70,6 @@ void Boxing_DrawSpriteList_80101D1C(s16 *rec) {
         D_80135D28_primCursor++;
         SetDrawMode(D_80135D28_primCursor, 0, 1, (s16)t[0], 0);
         AddPrim(D_80135D50_hudOt + 0xD, D_80135D28_primCursor);
-        D_80135D28_primCursor = (Sprt *)((DR_MODE *)D_80135D28_primCursor + 1);
+        D_80135D28_primCursor = (SPRT *)((DR_MODE *)D_80135D28_primCursor + 1);
     }
 }

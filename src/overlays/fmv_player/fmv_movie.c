@@ -10,9 +10,6 @@
 // disassembly carried every function here as data words until 2026-10-24 (docs/hidden-code.md). The file name is
 // ours. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json; anim alone needs -mhard-float, the others also build without it).
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
 #include "ctx.h"
 #include "game.h"
 #include "pad.h"
@@ -23,14 +20,6 @@
 #include "libetc.h"
 #include "libc.h"
 #include "fmv.h"
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
 
 // Sony's DECENV (sample cd/MOVIE/TUTO0.C)
 typedef struct {
@@ -117,7 +106,7 @@ s32 FmvPlayer_Main_801385B0(void) {
     Gfx_InitBuffers_8005D00C();
     VSync(0);
     PutDispEnv(&D_800EC410_game.db[0].disp);
-    PutDrawEnv(&D_800EC410_game.db[0]);
+    PutDrawEnv(&D_800EC410_game.db[0].draw);
     D_800EC410_game.gameMode = GAME_MODE_TITLE;
     Load_StartList_80011194((LoadEntry *)D_80138F20_loadList);
 

@@ -8,8 +8,6 @@
 // builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memset
-#define DECLARES_ScaleMatrix
 #define DECLARES_SquareRoot0
 #include "ctx.h"
 #include "zako.h"
@@ -26,14 +24,6 @@
 #include "matrix.h"
 #include "libgte.h"
 #include "libc.h"
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(SVECTOR *, s32, s32);
-
-// Declared as returning void and taking m as s32 and v as void * (Sony's declaration in libgte.h: MATRIX
-// *ScaleMatrix(MATRIX *m, VECTOR *v)): the shipped code in this file needs it.
-extern void ScaleMatrix(s32, void *);
 
 // Declared as returning u32 and taking a as s32 (Sony's declaration in libgte.h: s32 SquareRoot0(s32 a)): the shipped
 // code in this file needs it.
@@ -946,18 +936,18 @@ void ZakoAI_Type26_BindShotModel_8013F2EC(Zako *src, ShotModel *dst, void *asset
 }
 
 void ZakoAI_Type26_DrawShot_8013F38C(s32 idx, s32 scale) {
-    s32 scaleVec[3];
+    VECTOR scaleVec;
     ShotModel *model;
     s32 s;
 
     model = &D_80141380_type26ShotModel[idx];
     if (Obj_IsOffscreen_80051430((VECTOR *)&model->posX, 0, 0) == 0) {
         s = scale << 8;
-        scaleVec[2] = s;
-        scaleVec[1] = s;
-        scaleVec[0] = s;
-        Matrix_FromDir_8001486C(&model->dir, (MATRIX *)model->boneMats);
-        ScaleMatrix(model->boneMats, scaleVec);
+        scaleVec.vz = s;
+        scaleVec.vy = s;
+        scaleVec.vx = s;
+        Matrix_FromDir_8001486C(&model->dir, model->boneMats);
+        ScaleMatrix(model->boneMats, &scaleVec);
         Model_PoseBones_800157A0((SkinnedModel *)model, 3);
         Model_ProjectVerts_80016A80((SkinnedModel *)model);
         Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (SkinnedModel *)model);

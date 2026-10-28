@@ -5,8 +5,6 @@
 // Effect_DrawRing at 0x8006FA70), and its data (D_800B1C20_puffNext ..) and bss (D_800BAE60_puffs ..) start
 // on 16-byte boundaries (build/tu-map/main.tsv).
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_memset
-#define DECLARES_D_800EC414_gamePrim
 #define DECLARES_D_800B1C70_boltStripTex
 #include "ctx.h"
 #include "game.h"
@@ -16,14 +14,6 @@
 #include "effect.h"
 #include "libgte.h"
 #include "roommodel.h"
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
-// Declared as `void *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
-// needs it.
-extern void *D_800EC414_gamePrim;
 
 // A puff of D_800BAE60_puffs as Effect_AddPuff_8006D520 copies it in (Puff with its position as bytes).
 typedef struct PuffBytes {

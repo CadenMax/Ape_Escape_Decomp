@@ -28,7 +28,7 @@ typedef struct Zako {
                             //      (Model_BindAuto_80015BC0, ZakoAI_Type26_BindShotModel_8013DF78 get this object as
                             //      its model)
     u8 *verts;              // 0x10 vertex array
-    s32 boneMats;           // 0x14 MATRIX * per bone
+    MATRIX *boneMats;           // 0x14 MATRIX * per bone
     s32 animData;           // 0x18 animation data (Zako_GetAnimTable_800520C8)
     s16 rootTrans[3];       // 0x1C root-bone translation
     s32 posX;               // 0x24 position
@@ -270,19 +270,13 @@ struct BoundModel;
 struct CollisionShape;
 struct UnkE78C0;
 
-#ifndef DECLARES_ZakoAI_SetupOnly_80055348
 extern void ZakoAI_SetupOnly_80055348(Zako *z);
-#endif
 extern s32 Zako_IsOutsideArea_80055390(Zako *z, s16 margin);
-#ifndef DECLARES_Zako_ShakeCamera_800553EC
 extern void Zako_ShakeCamera_800553EC(Zako *z, void *shake);
-#endif
 extern void Zako_WalkSnap_80055480(Zako *z);
 extern void Zako_SetMoveDir_80055544(Zako *z, s16 *dir, s32 speed, s16 headingOffset);
 extern void Zako_MoveTowardHome_80055694(Zako *z, s32 speed, s32 headingOffset);
-#ifndef DECLARES_Zako_MoveToPoint_80055738
 extern s32 Zako_MoveToPoint_80055738(Zako *z, s16 x, s16 y, s16 zPos, s32 speed);
-#endif
 #ifndef DECLARES_Zako_WalkToXZ_80055AC0
 extern s32 Zako_WalkToXZ_80055AC0(Zako *z, s32 targetX, s32 targetZ, s32 step);
 #endif
@@ -295,16 +289,12 @@ extern void Zako_RunFromPlayer_80056148(Zako *z, s16 speed);
 #ifndef DECLARES_Zako_OrbitPoint_80056258
 extern void Zako_OrbitPoint_80056258(Zako *z, s16 cx, s16 cz, s16 radius, s16 step);
 #endif
-#ifndef DECLARES_Zako_MoveAboveGround_80056400
 extern s16 Zako_MoveAboveGround_80056400(Zako *z, s16 height);
-#endif
 extern s32 Zako_IsPlayerOutOfRange_8005656C(Zako *z, s32 x, s32 y, s32 zPos, s16 radius);
 extern s32 Zako_PlayerBehind_80056734(Zako *z, s32 fovDeg, s32 minDot, s16 radius);
 extern s32 Zako_SeesPlayer_800567D8(Zako *z, s32 fovDeg, s32 minDot, s16 radius);
 extern void Zako_Respawn_80056B04(Zako *z, Vec3i *pos, s16 parent);
-#ifndef DECLARES_Zako_SpawnType_80056BE4
 extern Zako *Zako_SpawnType_80056BE4(s16 type, s32 pos, s16 parent);
-#endif
 #ifndef DECLARES_Zako_StepSpeedRamp_80056DE4
 extern s32 Zako_StepSpeedRamp_80056DE4(Zako *z, s16 maxSpeed, s32 accel, s32 decel);
 #endif
@@ -319,9 +309,7 @@ extern void Zako_SpawnDeflectRing_8005740C(Vec3u *pos);
 extern void Zako_SpawnDeflectSparks_8005746C(Zako *z, s32 dx, s32 dy, s32 dz);
 #endif
 extern void Zako_SpawnEffect_80057524(Zako *z, s16 effectId, s32 dx, s32 dy, s32 dz);
-#ifndef DECLARES_Zako_AddFrameHook_800575A8
 extern s32 Zako_AddFrameHook_800575A8(void *hook);
-#endif
 extern void Zako_EmptyStub_80058154(Zako *z, s16 radius);
 #ifndef DECLARES_Zako_AddHitSphere_8005815C
 extern struct CollisionShape *Zako_AddHitSphere_8005815C(Zako *z, s16 radius, s16 px, s16 py, s16 pz, s16 attack, s16 collFlags);
@@ -341,9 +329,7 @@ extern s32 Zako_FollowPath_800585F0(Zako *z, s16 speed, s8 pingPong, s8 use3D);
 extern void Zako_WarpToPathPoint_80058658(int z, int point);
 
 // src/game/enemies/enemy_shot.c
-#ifndef DECLARES_EnemyShot_Spawn_80059324
 extern s32 EnemyShot_Spawn_80059324(SVECTOR *pos, void *owner, s32 type, s32 param);
-#endif
 extern void EnemyShots_Init_80059300(void);
 extern void EnemyShots_UpdateAndDraw_80059B28(void);
 

@@ -9,7 +9,6 @@
 // Mechanism_ShockFenceUpdate_8013F370: GCC 2.8.1 -O2 -G0 with maspsx.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Ground_GetHeight_80043420
-#define DECLARES_memset
 #include "ctx.h"
 #include "inline_n.h"
 #include "game.h"
@@ -29,10 +28,6 @@
 
 // Declared as returning s16 (the definition returns s32): the shipped code in this file needs it.
 s16 Ground_GetHeight_80043420(s32 x, s32 y, s32 z);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
 
 #define RAND() (D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)
 

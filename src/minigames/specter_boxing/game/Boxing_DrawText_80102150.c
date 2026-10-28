@@ -73,7 +73,7 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
             cl = clut + (c & 0xF);
             break;
         case 0xFF20:
-            D_80135D28_primCursor->len = 3;
+            setlen(D_80135D28_primCursor, 3);
             *(s32 *)&D_80135D28_primCursor->r0 = 0x62000000;
             ((Tile *)D_80135D28_primCursor)->x = s[0];
             ((Tile *)D_80135D28_primCursor)->y = s[1];
@@ -81,7 +81,7 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
             ((Tile *)D_80135D28_primCursor)->h = s[3];
             s += 4;
             AddPrim(ot, D_80135D28_primCursor);
-            D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + sizeof(Tile));
+            D_80135D28_primCursor = (SPRT *)((u8 *)D_80135D28_primCursor + sizeof(Tile));
             break;
         case 0xFF30:
             if ((s16)c == (s16)0xFF30) {
@@ -90,14 +90,14 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
                 D_80135CFE_textBoxY1 = y;
                 D_80135CFA_textBoxY0 = y;
             } else {
-                D_80135D28_primCursor->len = 3;
+                setlen(D_80135D28_primCursor, 3);
                 *(s32 *)&D_80135D28_primCursor->r0 = 0x62000000;
                 ((Tile *)D_80135D28_primCursor)->x = D_80135CF8_textBoxX0;
                 ((Tile *)D_80135D28_primCursor)->y = D_80135CFA_textBoxY0;
                 ((Tile *)D_80135D28_primCursor)->w = D_80135CFC_textBoxX1 - D_80135CF8_textBoxX0;
                 ((Tile *)D_80135D28_primCursor)->h = D_80135CFE_textBoxY1 - D_80135CFA_textBoxY0;
                 AddPrim(ot, D_80135D28_primCursor);
-                D_80135D28_primCursor = (Sprt *)((u8 *)D_80135D28_primCursor + sizeof(Tile));
+                D_80135D28_primCursor = (SPRT *)((u8 *)D_80135D28_primCursor + sizeof(Tile));
             }
             break;
         case 0xFF50:
@@ -116,7 +116,7 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
                 x0 = x + (s8)gl->x;
                 y0 = y + (s8)gl->y;
                 D_80135D28_primCursor->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
-                D_80135D28_primCursor->len = 4;
+                setlen(D_80135D28_primCursor, 4);
                 D_80135D28_primCursor->x0 = x0;
                 D_80135D28_primCursor->y0 = y0;
                 *(u16 *)&D_80135D28_primCursor->u0 = uv + gl->uv;
@@ -151,5 +151,5 @@ void Boxing_DrawText_80102150(u16 *s, s32 ot, Glyph *g, s16 uv, s16 clut, s16 tp
 
     SetDrawMode(D_80135D28_primCursor, 0, 1, tpage, 0);
     AddPrim(ot, D_80135D28_primCursor);
-    D_80135D28_primCursor = (Sprt *)((DR_MODE *)D_80135D28_primCursor + 1);
+    D_80135D28_primCursor = (SPRT *)((DR_MODE *)D_80135D28_primCursor + 1);
 }

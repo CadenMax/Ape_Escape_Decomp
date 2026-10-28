@@ -9,14 +9,9 @@
 // -G0 -mhard-float and gas; NewGadget_Main_80136208: GCC 2.8.1 -O2 -G0 with maspsx;
 // NewGadget_CopyVramTile_80137D48: GCC 2.8.1 -O2 -G0 -fno-schedule-insns with gas.
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_ClearImage
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
 #define DECLARES_SetDrawMove
 #define DECLARES_SetDrawStp
 #define DECLARES_VectorNormalSS
-#define DECLARES_memset
-#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "scriptctl.h"
 #include "roomgrid.h"
@@ -38,18 +33,6 @@
 #include "libetc.h"
 #include "collision.h"
 
-// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
-// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
-extern void ClearImage(void *, s32, s32, s32);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
 // Declared as taking p as void * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
 // y)): the shipped code in this file needs it.
 extern void SetDrawMove(void *, RECT *, s32, s32);
@@ -61,14 +44,6 @@ extern void SetDrawStp(u8 *, s32);
 // Declared as returning void and taking v0 as s16 * and v1 as void * (Sony's declaration in libgte.h: s32
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(s16 *, void *);
-
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
-// Declared as `s32 D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts;
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -127,7 +102,7 @@ typedef struct {
 } Thing;
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
-extern Bytes8 D_801388C0_clearRect;
+extern RECT D_801388C0_clearRect;
 extern ScriptCtl D_80138CE0_scriptCtl;
 extern Unk801389F4 D_801389F4_loadList;
 extern s16 D_801389F0_state;
@@ -246,7 +221,7 @@ u8 *NewGadget_NthString_801361D8(u8 *p, s32 n) {
 // the running game: a level-select pick went mode 9 -> 0x10 -> 0x11 in room
 // 0x5F, the training room (ledger Training_Pending_8009789C).
 s32 NewGadget_Main_80136208(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 k;
     s32 j;
 
@@ -1094,7 +1069,7 @@ void NewGadget_UpdateModels_80137DEC(ScriptModel *arr) {
 
         Model_PoseBones_800157A0((SkinnedModel *)p, 1);
         Model_ProjectVerts_80016A80((SkinnedModel *)p);
-        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)p);
+        Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)p);
     }
 }
 
@@ -1131,13 +1106,13 @@ void NewGadget_DrawGadget_801380D4(void) {
         return;
     case 7:
         m.t[2] = 0x200;
-        Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[0], &m, &D_800E7DC0_projVerts);
-        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, (BoundModel *)&D_800EC190_rcRemoteModel[0]);
+        Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[0], &m, D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(elem, D_800E7DC0_projVerts, (BoundModel *)&D_800EC190_rcRemoteModel[0]);
         m.t[0] += 0x40;
         m.t[1] += 0x40;
         RotMatrixX(0x800, &m);
-        Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[4], &m, &D_800E7DC0_projVerts);
-        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, (BoundModel *)&D_800EC190_rcRemoteModel[4]);
+        Model_ProjectRigid_800161E0(&D_800EC190_rcRemoteModel[4], &m, D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(elem, D_800E7DC0_projVerts, (BoundModel *)&D_800EC190_rcRemoteModel[4]);
         return;
     case 5:
         Matrix_Identity_8004639C(&m2);
@@ -1150,8 +1125,8 @@ void NewGadget_DrawGadget_801380D4(void) {
         MagicPunch_Draw_8007CB40(&m2, 0x555, 0);
         return;
     default:
-        Model_ProjectRigid_800161E0(&D_800EC120_gadgetModels[state], &m, &D_800E7DC0_projVerts);
-        Model_Draw_80017CF4(elem, &D_800E7DC0_projVerts, (BoundModel *)&D_800EC120_gadgetModels[state]);
+        Model_ProjectRigid_800161E0(&D_800EC120_gadgetModels[state], &m, D_800E7DC0_projVerts);
+        Model_Draw_80017CF4(elem, D_800E7DC0_projVerts, (BoundModel *)&D_800EC120_gadgetModels[state]);
         break;
     }
 }

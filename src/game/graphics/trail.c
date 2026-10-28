@@ -10,7 +10,6 @@
 #define DECLARES_Model_EmitPrims_800180D8
 #define DECLARES_VectorNormalSS
 #define DECLARES_RotTransSV
-#define DECLARES_D_800EC414_gamePrim
 #define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "game.h"
@@ -30,10 +29,6 @@ extern s32 VectorNormalSS(void *, void *);
 // Declared as taking flag as SVECTOR * (Sony's declaration in libgte.h: void RotTransSV(SVECTOR *v0, SVECTOR *v1, s32
 // *flag)): the shipped code in this file needs it.
 extern void RotTransSV(SVECTOR *, SVECTOR *, SVECTOR *);
-
-// Declared as `void *D_800EC414_gamePrim` (game.h declares `u8 *D_800EC414_gamePrim`): the shipped code in this file
-// needs it.
-extern void *D_800EC414_gamePrim;
 
 #undef addPrim                          // this file links with its own tag24.h addPrim below, not the SDK macro
 #include "roomgrid.h"
@@ -232,8 +227,8 @@ typedef struct FlatColourScratch {
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } FlatColourScratch;
 
-// Declared as `ProjVert D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in
-// this file needs it.
+// Declared as `ProjVert D_800E7DC0_projVerts[]` (roommodel.h declares `s32 D_800E7DC0_projVerts[]`): the shipped code
+// in this file needs it.
 extern ProjVert D_800E7DC0_projVerts[];
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.

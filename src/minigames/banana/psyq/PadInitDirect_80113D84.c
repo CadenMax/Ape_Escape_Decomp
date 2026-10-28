@@ -1,14 +1,9 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_bzero
 #define DECLARES_D_80118C00_padFuncNextPort
 #define DECLARES_D_80118C08_padFuncGetTxd
 #define DECLARES_D_80118C14_padFuncPort2Info
 #include "ctx.h"
 #include "mini3_libpad.h"
-
-// Declared as returning void and taking argument 1 as void * (Sony's declaration in libc.h: void *bzero(u8 *, int)):
-// the shipped code in this file needs it.
-extern void bzero(void *, s32);
 
 // Declared as `void *D_80118C00_padFuncNextPort` (mini3_libpad.h declares `void (*D_80118C00_padFuncNextPort)(s32)`):
 // the shipped code in this file needs it.

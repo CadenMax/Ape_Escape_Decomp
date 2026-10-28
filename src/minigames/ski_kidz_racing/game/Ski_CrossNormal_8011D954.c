@@ -1,7 +1,7 @@
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_VectorNormal
 #define DECLARES_D_80173DA0_crossVec
 #define DECLARES_D_80173DB0_crossNormal
+#define DECLARES_VectorNormal
 #include "ctx.h"
 
 // A VECTOR (D_80173DA0_crossVec and D_80173DB0_crossNormal are VECTORs, as Ski_UpdateCamera_80117B94 declares them) with int

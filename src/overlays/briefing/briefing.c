@@ -8,13 +8,9 @@
 // file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; Briefing_Screen_801375B4: GCC 2.8.1 -O2 -G0
 // -mhard-float with maspsx.
 // These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_ClearImage
-#define DECLARES_PutDispEnv
-#define DECLARES_PutDrawEnv
 #define DECLARES_SetDrawMove
 #define DECLARES_SetDrawStp
 #define DECLARES_VectorNormalSS
-#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "game.h"
 #include "tag24.h"
@@ -38,18 +34,6 @@
 #include "player.h"
 #include "collision.h"
 
-// Declared as returning void and taking rect as void *, r as s32, g as s32 and b as s32 (Sony's declaration in
-// libgpu.h: int ClearImage(RECT *rect, u8 r, u8 g, u8 b)): the shipped code in this file needs it.
-extern void ClearImage(void *, s32, s32, s32);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DISPENV *PutDispEnv(DISPENV
-// *env)): the shipped code in this file needs it.
-extern void PutDispEnv(void *);
-
-// Declared as returning void and taking env as void * (Sony's declaration in libgpu.h: DRAWENV *PutDrawEnv(DRAWENV
-// *env)): the shipped code in this file needs it.
-extern void PutDrawEnv(void *);
-
 // Declared as taking p as void * (Sony's declaration in libgpu.h: void SetDrawMove(DR_MOVE *p, RECT *rect, int x, int
 // y)): the shipped code in this file needs it.
 extern void SetDrawMove(void *, RECT *, s32, s32);
@@ -61,10 +45,6 @@ extern void SetDrawStp(void *, s32);
 // Declared as returning void and taking v0 as s16 * and v1 as void * (Sony's declaration in libgte.h: s32
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(s16 *, void *);
-
-// Declared as `s32 D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts;
 
 #define TILE_HEAD(p) \
     (p)->b0 = 0; \
@@ -136,7 +116,7 @@ typedef struct {
 } TileW;
 
 typedef struct {
-    PsxDrawEnv draw;
+    DRAWENV draw;
     u8 disp[0x14];
     u32 ot[0x1001];
     u8 pad[4];
@@ -277,7 +257,7 @@ typedef struct {
 
 // Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
 extern s16 D_8013AF4C_boxWipe;
-extern Bytes8 D_8013AE30_clearRect;
+extern RECT D_8013AE30_clearRect;
 extern s32 D_8013AEE0_state;
 extern s32 D_8013BA20_scriptCtlExtraModel;
 extern s8 D_8013B48C_stageNameIndex[];
@@ -629,7 +609,7 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
 // Briefing_Intro_80136A1C, then carries on as 0xA. Next mode: 0x12 -> 0x13 (time attack
 // play), 0x17 -> 0x18 (Buzz Attack race), otherwise 0xB (normal play).
 s32 Briefing_Main_8013683C(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 id;
     s8 c;
     u8 *src;
@@ -692,7 +672,7 @@ s32 Briefing_Main_8013683C(void) {
 // D_800DFEB8_briefedEras (Save_SetEraBriefed_800965BC); LevelSelect_EntryKind_80097798 returns 0 only while that bit is clear and the
 // room's level is D_800B38B0_briefingStageByKind[kind].
 s32 Briefing_Intro_80136A1C(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 n;
     s32 k;
 
@@ -1080,7 +1060,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
 // (0x12) and "-RULE- First to goal wins." (race). Per-frame work is
 // Briefing_ScreenUpdate_80137C88.
 s32 Briefing_Screen_801375B4(void) {
-    Bytes8 rect;
+    RECT rect;
     s32 k;
     s32 j;
     s32 a;
@@ -2107,11 +2087,11 @@ void Briefing_UpdateModels_801399DC(ScriptModel *arr) {
             Model_DrawWireframe_8001C938(D_800EC410_game.ot, (struct ProjVertS16 *)&D_800EA120_vertWork, (BoundModel *)p);
             Briefing_CopySplitRow_80139E44(k);
         } else {
-            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)p);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)p);
 
             if (D_8013B9D8_scriptCtl.u.briefing.extraModel != 0) {
-                RoomModel_Project_8001610C(&D_800B4E24_roomModels[4], (MATRIX *)&D_800E9D40_boneMat1, &D_800E7DC0_projVerts);
-                RoomModel_Draw_80017F1C(D_800EC410_game.ot, &D_800E7DC0_projVerts, &D_800B4E24_roomModels[4], 0);
+                RoomModel_Project_8001610C(&D_800B4E24_roomModels[4], (MATRIX *)&D_800E9D40_boneMat1, D_800E7DC0_projVerts);
+                RoomModel_Draw_80017F1C(D_800EC410_game.ot, D_800E7DC0_projVerts, &D_800B4E24_roomModels[4], 0);
             }
         }
     }
@@ -2152,7 +2132,7 @@ void Briefing_ClampVertsY_80139F18(s32 mode, s32 count, s32 limit) {
     Vtx3 *dst;
     s32 i;
 
-    src = ((Vtx3 *)&D_800E7DC0_projVerts);
+    src = ((Vtx3 *)D_800E7DC0_projVerts);
     dst = ((Vtx3 *)&D_800EA120_vertWork);
 
     switch (mode) {

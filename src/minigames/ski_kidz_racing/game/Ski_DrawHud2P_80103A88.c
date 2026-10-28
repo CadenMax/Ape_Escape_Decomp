@@ -12,7 +12,7 @@
 // needs it.
 extern s16 D_8014034C_speedKmh[4];
 
-// Declared as `SprtWords D_801558D0_rankSprites[]` (ski.h declares `Sprt D_801558D0_rankSprites[]`): the shipped code
+// Declared as `SprtWords D_801558D0_rankSprites[]` (ski.h declares `SPRT D_801558D0_rankSprites[]`): the shipped code
 // in this file needs it.
 extern SprtWords D_801558D0_rankSprites[];
 

@@ -7,7 +7,6 @@
 // (D_800B2962) and bss (D_800BF060) are its own (build/tu-map/main.tsv).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_RotTransPers
-#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "game.h"
 #include "player.h"
@@ -25,10 +24,6 @@
 // Declared as returning s32 and taking v0 as void *, sxy as s32 *, p as s32 * and flag as s32 * (Sony's declaration in
 // libgte.h: s32 RotTransPers(SVECTOR *v0, s32 *sxy, s32 *p, s32 *flag)): the shipped code in this file needs it.
 extern s32 RotTransPers(void *, s32 *, s32 *, s32 *);
-
-// Declared as `s32 D_800E7DC0_projVerts[]` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts[];
 
 // One record of the room's .ITM file.
 typedef struct {

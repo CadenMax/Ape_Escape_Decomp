@@ -20,14 +20,11 @@
 #define DECLARES_Collision_GetShape_800721D0
 #define DECLARES_Mechanism_GetInfo_8005B7DC
 #define DECLARES_Zako_GetStatusBySpawn_80052C6C
-#define DECLARES_memset
 #define DECLARES_VectorNormalSS
 #define DECLARES_ApplyMatrixSV
-#define DECLARES_ScaleMatrix
 #define DECLARES_RotTransPers
 #define DECLARES_D_800EC2C4_playerPosX
 #define DECLARES_D_800F4810_poseMat1
-#define DECLARES_D_800E7DC0_projVerts
 #include "ctx.h"
 #include "monkey.h"
 #include "game.h"
@@ -60,10 +57,6 @@ s32 Mechanism_GetInfo_8005B7DC(s32 idx, Mechanism *out);
 // Declared as returning s32 (the definition returns u16): the shipped code in this file needs it.
 s32 Zako_GetStatusBySpawn_80052C6C(s16 spawn);
 
-// Declared as returning void and taking 3 arguments (Sony's declaration in libc.h: void *memset()): the shipped code in
-// this file needs it.
-extern void memset(void *, s32, s32);
-
 // Declared as returning s32 and taking v0 as void * and v1 as void * (Sony's declaration in libgte.h: s32
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern s32 VectorNormalSS(void *, void *);
@@ -72,17 +65,9 @@ extern s32 VectorNormalSS(void *, void *);
 // SVECTOR *ApplyMatrixSV(MATRIX *m, SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void ApplyMatrixSV(void *, void *, void *);
 
-// Declared as returning void and taking m as s32 (Sony's declaration in libgte.h: MATRIX *ScaleMatrix(MATRIX *m, VECTOR
-// *v)): the shipped code in this file needs it.
-extern void ScaleMatrix(s32, VECTOR *);
-
 // Declared as `VECTOR D_800EC2C4_playerPosX` (player.h declares `s32 D_800EC2C4_playerPosX`): the shipped code in this
 // file needs it.
 extern VECTOR D_800EC2C4_playerPosX;
-
-// Declared as `s32 D_800E7DC0_projVerts` (roommodel.h declares `u8 D_800E7DC0_projVerts[]`): the shipped code in this
-// file needs it.
-extern s32 D_800E7DC0_projVerts;
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
@@ -3165,8 +3150,8 @@ void Monkey_UpdateLamp_80039C58(void) {
 }
 
 void Monkey_DrawAttached_80039E70(GadgetModel *mdl) {
-    Model_ProjectRigid_800161E0(mdl, &D_800E9D20_boneMats[mdl->model->bone], &D_800E7DC0_projVerts);
-    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)mdl);
+    Model_ProjectRigid_800161E0(mdl, &D_800E9D20_boneMats[mdl->model->bone], D_800E7DC0_projVerts);
+    Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)mdl);
 }
 
 // Draws D_800B4DC8_curMonkey (state 4, or state 3 when catchFlash % 3 == 0): builds
@@ -3184,7 +3169,7 @@ void Monkey_Draw_80039EF4(void) {
 
     if (D_800B4DC8_curMonkey->state == MONKEY_STATE_ACTIVE || (D_800B4DC8_curMonkey->state == MONKEY_STATE_CAUGHT && (D_800B4DC8_curMonkey->catchFlash % 3) == 0)) {
         if (Monkey_IsSwimming_80033C20() != 0) {
-            Matrix_FromDir_8001486C(&D_800B4DC8_curMonkey->dir, (MATRIX *)D_800B4DC8_curMonkey->boneMats);
+            Matrix_FromDir_8001486C(&D_800B4DC8_curMonkey->dir, D_800B4DC8_curMonkey->boneMats);
         } else {
             Matrix_FromDirXZ_80014824((u16 *)&D_800B4DC8_curMonkey->dir, (u16 *)D_800B4DC8_curMonkey->boneMats);
         }
@@ -3207,13 +3192,13 @@ void Monkey_Draw_80039EF4(void) {
         Model_ProjectVerts_80016A80((SkinnedModel *)D_800B4DC8_curMonkey);
 
         if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
-            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)D_800B4DC8_curMonkey);
+            Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)D_800B4DC8_curMonkey);
         } else if (D_800B4DC8_curMonkey->lod == 3) {
-            Model_DrawWithClut_80017DB4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)D_800B4DC8_curMonkey, 0);
+            Model_DrawWithClut_80017DB4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)D_800B4DC8_curMonkey, 0);
         } else {
             Monkey_UpdateLamp_80039C58();
             a = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
-            Model_DrawWithClut_80017DB4(a + 4, &D_800E7DC0_projVerts, (BoundModel *)D_800B4DC8_curMonkey,
+            Model_DrawWithClut_80017DB4(a + 4, D_800E7DC0_projVerts, (BoundModel *)D_800B4DC8_curMonkey,
                           D_800B4DC8_curMonkey->lampClut + D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].variant);
         }
 
