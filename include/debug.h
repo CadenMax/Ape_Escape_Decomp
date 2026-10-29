@@ -32,4 +32,12 @@ extern void DebugMenu_SetupMonParams_80043110(s32 idx);
 extern s32 D_800B00EC_debugMenuMain;
 #endif
 
+// The value editor's value types (DebugMenu_BindValue_8007D240 / BindToggle's type, DebugMenu_ReadValue /
+// WriteValue): DebugMenu_ReadValue_8007D178 loads the value as s8, s16, s32 or u8 for 0-3 (debug_menu.c), and in the
+// game ReadValue(0x800EC0D4, 2) returned the KAKERU "GRAVT" word 173 as the s32 (verified.tsv 8007D178, level game).
+#define DEBUG_VALUE_S8 0
+#define DEBUG_VALUE_S16 1
+#define DEBUG_VALUE_S32 2
+#define DEBUG_VALUE_U8 3
+
 #endif // DEBUG_H

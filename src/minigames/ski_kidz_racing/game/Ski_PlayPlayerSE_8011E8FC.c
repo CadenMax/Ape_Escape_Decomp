@@ -17,7 +17,7 @@ void Ski_PlayPlayerSE_8011E8FC(s16 idx, s16 se) {
     s16 x;
     s16 y;
 
-    if (!(D_801403F8_raceFlags & 0x400) || !(D_8014040C_options & 2)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE) || !(D_8014040C_options & SKI_OPTION_STEREO)) {
         if ((u16)se < 0x18) {
             v = D_8013986C_seTable[se];
             if ((s16)v >= 0) {

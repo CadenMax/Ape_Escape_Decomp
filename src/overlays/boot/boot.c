@@ -125,13 +125,13 @@ s32 Boot_Main_80136000(void) {
         }
     }
 
-    Sound_StopAndUnload_800870A8(1);
+    Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
     ClearImage2(&r, 0, 0, 0);
     DrawSync(0);
     Gfx_InitBuffers_8005D00C();
     PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
     PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-    Load_StartTable_80011104(0, 0xC);
+    Load_StartTable_80011104(LOAD_FROM_TABLE, 0xC);
 
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();
@@ -165,7 +165,7 @@ s32 Boot_ShowScreen1_801362A8(void) {
     ClearImage2(&rect, 0, 0, 0);
     DrawSync(0);
     VSync(0);
-    Load_StartTable_80011104(0, 0);
+    Load_StartTable_80011104(LOAD_FROM_TABLE, 0);
 
     D_800EC410_game.bufIdx = 1;
     D_800EC410_game.prim = D_800EC410_game.db[D_800EC410_game.bufIdx].primBase;         // the word after the OT
@@ -260,7 +260,7 @@ s32 Boot_ShowScreen2_80136538(void) {
     ClearImage2(&rect, 0, 0, 0);
     DrawSync(0);
     VSync(0);
-    Load_StartTable_80011104(0, 6);
+    Load_StartTable_80011104(LOAD_FROM_TABLE, 6);
 
     counter = -1;
     flag = 1;
@@ -384,10 +384,10 @@ s32 Boot_ReadCheckSectors_80136A50(void) {
     entry.name = buf.name;
     entry.dest = D_80136B70_checkSectors;
     entry.count = 2;
-    Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, p, 0);
-    Cd_Queue_80012360(2, &entry, p, 0);
-    Cd_Queue_80012360(1, 0, p, 0);
-    Cd_Queue_80012360(0x20, &entry, p, 0);
+    Cd_Queue_80012360(CdlSetmode, &D_800E3950_cd.mode, p, 0);
+    Cd_Queue_80012360(CdlSetloc, &entry, p, 0);
+    Cd_Queue_80012360(CdlNop, 0, p, 0);
+    Cd_Queue_80012360(CD_QUEUE_READ, &entry, p, 0);
     Cd_Sync_8001256C(0);
     return 0;
 }

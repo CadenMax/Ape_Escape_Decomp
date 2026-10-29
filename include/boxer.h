@@ -180,4 +180,29 @@ typedef struct Boxer {
     BoxerTile healthBar[5][2]; // 0x788 [bar][buffer]: health, regenerable, lost, and the two blend pixels
 } Boxer; // 0x828
 
+// Boxer.id: the index into the boxers' name table D_8012F044_boxerNames (decoded from MINI2.EXE; verified.tsv mini2
+// 8012F044). 0x14 has no name; it is the training target, set by Boxing_RunGame_80116FCC for training and seen there
+// in the game (verified.tsv mini2 80168E38).
+#define BOXER_ID_BRUNO 0x00
+#define BOXER_ID_FUMP 0x01
+#define BOXER_ID_DON 0x02
+#define BOXER_ID_HENRI 0x03
+#define BOXER_ID_FRANK 0x04
+#define BOXER_ID_NAZZ 0x05
+#define BOXER_ID_RAGE 0x06
+#define BOXER_ID_BIFF 0x07
+#define BOXER_ID_ALI 0x08
+#define BOXER_ID_KING 0x09
+#define BOXER_ID_PUNCH 0x0A
+#define BOXER_ID_MARVIE 0x0B
+#define BOXER_ID_SUGAZ 0x0C
+#define BOXER_ID_BAZ 0x0D
+#define BOXER_ID_TY 0x0E
+#define BOXER_ID_SKIP 0x0F
+#define BOXER_ID_GLOVE 0x10
+#define BOXER_ID_BULLY 0x11
+#define BOXER_ID_DUFF 0x12
+#define BOXER_ID_HITMAN 0x13
+#define BOXER_ID_TRAINING_TARGET 0x14
+
 #endif

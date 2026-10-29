@@ -55,7 +55,7 @@ s32 Boxing_PauseMenu_80115728(void) {
     default:
         tbl = D_8012ED38_pauseMenu;
         break;
-    case 0x10:
+    case BOXING_GAME_TRAINING:
         tbl = D_8012ED44_pauseMenuTraining;
         break;
     case 0x1000:

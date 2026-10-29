@@ -517,7 +517,7 @@ void EnemyShots_Update_80059FC4(void) {
                 p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
             }
 
-            if (p->ground - 0x40 < p->y || p->timer >= 0x5B || (p->shape != 0 && (p->shape->contact >> 28) == 6)) {
+            if (p->ground - 0x40 < p->y || p->timer >= 0x5B || (p->shape != 0 && (p->shape->contact >> 28) == CONTACT_ATTACK_LANDED)) {
                 p->type = 0;
 
                 if ((p->y - p->ground >= 0 ? p->y - p->ground : -(p->y - p->ground)) < 0x154) {
@@ -526,7 +526,7 @@ void EnemyShots_Update_80059FC4(void) {
 
                 Effect_Spawn_80069918(0x102, &p->x);
                 Sound_PlaySE_800878D0(0x4D);
-                Camera_Shake_80048A20(1);
+                Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
                 continue;
             }
 
@@ -601,7 +601,7 @@ void EnemyShots_Update_80059FC4(void) {
                     }
                 }
 
-                if (p->shape != 0 && (p->shape->contact >> 28) == 6) {
+                if (p->shape != 0 && (p->shape->contact >> 28) == CONTACT_ATTACK_LANDED) {
                     p->vx = -p->vx / 4;
                     p->vz = -p->vz / 4;
                     p->vy = -0x16;
@@ -672,7 +672,7 @@ void EnemyShots_Update_80059FC4(void) {
             if (p->projectile->state - 1 < 2U) {
                 p->type = 0;
                 Effect_Spawn_80069918(0x102, &p->x);
-                Camera_Shake_80048A20(0);
+                Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
                 Sound_PlaySE_800878D0(0x4D);
             }
 

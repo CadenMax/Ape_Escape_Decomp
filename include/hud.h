@@ -123,4 +123,41 @@ extern s16 D_800F4E88_hudOxygen;
 extern s32 D_800F4E90_hudPanelFlags;
 #endif
 
+// Pause menu states (PauseState.state in pause.c, Pause_Open_8007F5CC's argument), read in PCSX-Redux after each
+// press (docs/pause-menu.md, 2026-09-29). 0 by the code: Pause_Update_80082268 runs nothing while 0 and Pause_Run's
+// loop ends when the state returns to 0.
+#define PAUSE_STATE_CLOSED 0
+#define PAUSE_STATE_RING_OPENING 1  // the ring spinning in
+#define PAUSE_STATE_RING 2          // the idle ring
+#define PAUSE_STATE_RING_CLOSING 3  // the ring spinning out
+#define PAUSE_STATE_QUIT 4          // "QUIT: Exit this stage?"
+#define PAUSE_STATE_GADGETS 10      // "SELECT GADGET" (also opened directly by Select)
+#define PAUSE_STATE_STATUS 11       // "STATUS"
+#define PAUSE_STATE_OPTIONS 12      // "OPTIONS"
+
+// Pause_SetLabelLayout_80081C30's layouts, code-proof (pause.c): 1 puts the four labels on the ring, 2-5 move one label to the title
+// position (0x78, 0x1E). Each is set with its state (pause.c): GADGETS with PAUSE_STATE_GADGETS, STATUS with
+// PAUSE_STATE_STATUS, QUIT with PAUSE_STATE_QUIT, OPTIONS with PAUSE_STATE_OPTIONS. 0 stays a number.
+#define PAUSE_LAYOUT_RING 1
+#define PAUSE_LAYOUT_GADGETS 2
+#define PAUSE_LAYOUT_STATUS 3
+#define PAUSE_LAYOUT_QUIT 4
+#define PAUSE_LAYOUT_OPTIONS 5
+
+// Pause_Update_80082268's results that ingame.c acts on (code-proof, and the QUIT screen was seen): QUIT -> Yes returns 3 (-> TRANSITION_LEVEL_SELECT) and
+// Retry returns 2 (-> TRANSITION_RETRY); docs/pause-menu.md (the QUIT screen in PCSX-Redux).
+#define PAUSE_RESULT_RETRY 2
+#define PAUSE_RESULT_QUIT 3
+
+// The message window's states (MessageWindow.state, message_window.c; its functions are in verified.tsv). Code-proof:
+// Reset stores 0 and Update does nothing while 0; Open stores 1 and the frame slides in; 2 when the slide-in ends with
+// text, or after a page; the text's 0x0F glyph stops a page (3, waits for a button) and its 0x00 glyph ends it (4,
+// draws the prompt and waits); a button at the end starts the slide-out (5), which ends in 0.
+#define MESSAGE_WINDOW_CLOSED 0
+#define MESSAGE_WINDOW_OPENING 1
+#define MESSAGE_WINDOW_TEXT 2
+#define MESSAGE_WINDOW_PAGE_WAIT 3
+#define MESSAGE_WINDOW_END 4
+#define MESSAGE_WINDOW_CLOSING 5
+
 #endif

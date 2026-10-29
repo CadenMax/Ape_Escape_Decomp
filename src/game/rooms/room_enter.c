@@ -638,7 +638,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     D_800EC2A0_player.dir.vx = dir.x;
     D_800EC2A0_player.dir.vy = dir.y;
     D_800EC2A0_player.dir.vz = dir.z;
-    Collision_Set_80071EA4(1, (CollisionShape *)&D_800EC2A0_player.posX, (CollisionOwner *)&D_800EC2A0_player);
+    Collision_Set_80071EA4(COLLISION_PLAYER, (CollisionShape *)&D_800EC2A0_player.posX, (CollisionOwner *)&D_800EC2A0_player);
     Camera_InitRoom_80047774();
     return 0;
 }

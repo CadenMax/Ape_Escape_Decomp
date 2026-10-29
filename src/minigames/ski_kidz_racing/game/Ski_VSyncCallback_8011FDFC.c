@@ -7,7 +7,7 @@ void Ski_VSyncCallback_8011FDFC(void) {
             PutDispEnv(&D_80179C58_dispEnvs[D_801403D0_bufIdx]);
             PutDrawEnv(&D_80179C80_drawEnvs[D_801403D0_bufIdx]);
 
-            if (D_801403F8_raceFlags & 0x400) {
+            if (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE) {
                 DrawOTag(D_80140340_curOt2);
             }
 

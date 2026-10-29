@@ -137,7 +137,7 @@ s32 Ski_Main_801200C0(void) {
     ResetCallback();
     ResetGraph(0);
     SetGraphDebug(0);
-    SetVideoMode(1);
+    SetVideoMode(MODE_PAL);
     InitGeom();
     Ski_InitHeap_8011F5C8();
     Ski_InitCd_8011F170();
@@ -196,7 +196,7 @@ s32 Ski_Main_801200C0(void) {
     VSync(0);
     i = 0;
     SetDispMask(1);
-    D_8014040C_options = 3;
+    D_8014040C_options = (SKI_OPTION_VIBRATION_1P | SKI_OPTION_STEREO);
     D_80140438_frameCount = 0;
     D_801403C0_models = 0;
     D_80140440_courseData = 0;
@@ -270,9 +270,9 @@ s32 Ski_Main_801200C0(void) {
             }
         }
     } else {
-        D_8014040C_options &= ~0x80;
-        if (D_8014040C_options & 1) {
-            D_8014040C_options |= 0x80;
+        D_8014040C_options &= ~SKI_OPTION_VIBRATION_2P;
+        if (D_8014040C_options & SKI_OPTION_VIBRATION_1P) {
+            D_8014040C_options |= SKI_OPTION_VIBRATION_2P;
         }
     }
 
@@ -520,7 +520,7 @@ s32 Ski_Main_801200C0(void) {
     Snd_Shutdown_80132EC4();
     VSync(0);
     VSyncCallback((void *)D_801404E0_prevVSyncCallback);
-    i = D_8014031C_optionsToSettings[D_8014040C_options & 3];
+    i = D_8014031C_optionsToSettings[D_8014040C_options & (SKI_OPTION_VIBRATION_1P | SKI_OPTION_STEREO)];
     *(u16 *)0x1F800000 = i;
 
     for (i = 0; i < 0x40; i++) {
@@ -552,10 +552,10 @@ s32 Ski_Main_801200C0(void) {
 
     s->chk = -sum;
     VSync(0);
-    StopRCnt(0xF2000000);
-    StopRCnt(0xF2000001);
-    StopRCnt(0xF2000002);
-    StopRCnt(0xF2000003);
+    StopRCnt(RCntCNT0);
+    StopRCnt(RCntCNT1);
+    StopRCnt(RCntCNT2);
+    StopRCnt(RCntCNT3);
     ResetGraph(3);
     PadStopCom();
     StopCallback();

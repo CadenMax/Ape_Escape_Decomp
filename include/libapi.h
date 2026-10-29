@@ -34,4 +34,20 @@ s32 Krom2RawAdd(u32);
 #endif
 void ChangeClearPAD(s32);
 
+// Event descriptors, event specs and modes, and the root counters, from Psy-Q's KERNEL.H (included by LIBAPI.H;
+// ~/ape-tools/psyq/v45/INCLUDE), under Sony's own names, for the values the game passes to OpenEvent, DeliverEvent
+// and StopRCnt.
+#define DescHW 0xf0000000
+#define DescRC 0xf2000000
+#define HwCdRom (DescHW|0x03)           // CDROM decoder
+#define HwSPU (DescHW|0x09)             // SPU
+#define RCntCNT0 (DescRC|0x00)          // display pixel
+#define RCntCNT1 (DescRC|0x01)          // horizontal sync
+#define RCntCNT2 (DescRC|0x02)          // one-eighth of system clock
+#define RCntCNT3 (DescRC|0x03)          // vertical sync target value fixed to 1
+#define EvSpCOMP 0x0020                 // command completed
+#define EvSpDR 0x0040                   // data ready
+#define EvMdINTR 0x1000
+#define EvMdNOINTR 0x2000
+
 #endif // LIBAPI_H

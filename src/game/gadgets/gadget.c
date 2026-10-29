@@ -461,12 +461,12 @@ void MagicPunch_Update_8007A574(void) {
     case PLAYER_STATE_PRETEND:
     case PLAYER_STATE_PRETEND_HOLD:
     case PLAYER_STATE_PRETEND_END:
-    case 0x38:
+    case PLAYER_STATE_CLIMB_START:
     case 0x39:
-    case 0x3A:
+    case PLAYER_STATE_CLIMB_UP:
     case 0x3B:
     case 0x3C:
-    case 0x3D:
+    case PLAYER_STATE_SEGMENT_START:
     case 0x3E:
     case 0x3F:
     case 0x40:
@@ -943,7 +943,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c4->posY = e4->posY;
             c4->posZ = e4->posZ;
             c4->dir = e4->dir;
-            e4->roomObj->flags |= 0x8000;
+            e4->roomObj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             c4->moveX = 0;
             c4->moveY = 0;
             c4->moveZ = 0;
@@ -965,7 +965,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c5->posY = e5->posY;
             c5->posZ = e5->posZ;
             c5->dir = e5->dir;
-            e5->roomObj->flags |= 0x8000;
+            e5->roomObj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             c5->moveX = 0;
             c5->moveY = 0;
             c5->moveZ = 0;
@@ -980,7 +980,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             break;
         case PLAYER_MODE_CLIMB:
             D_800EC410_game.playerMode = mode;
-            Player_SetState_80064268(0x38);
+            Player_SetState_80064268(PLAYER_STATE_CLIMB_START);
             c7 = &D_800EC2A0_player;
             c7->targetDir.vy = 0;
             c7->targetDir.vx = c7->climbX - c7->posX;
@@ -989,7 +989,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             break;
         case PLAYER_MODE_SEGMENT:
             D_800EC410_game.playerMode = mode;
-            Player_SetState_80064268(0x3D);
+            Player_SetState_80064268(PLAYER_STATE_SEGMENT_START);
             c8 = &D_800EC2A0_player;
             d1 = Vec_Length_80046638(c8->posX - c8->segAX, 0, c8->posZ - c8->segAZ);
             d2 = Vec_Length_80046638(c8->posX - c8->segBX, 0, c8->posZ - c8->segBZ);
@@ -1065,7 +1065,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             Effect_Explosion_8006B450(e16->rootTrans[0], e16->rootTrans[1], e16->rootTrans[2]);
             D_800B4E90_tankIdleCb(1);
         } else {
-            e16->roomObj->flags &= 0x7FFF;
+            e16->roomObj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
             e16->roomObj->x = D_800EC2A0_player.posX;
             e16->roomObj->y = D_800EC2A0_player.posY;
             e16->roomObj->z = D_800EC2A0_player.posZ;
@@ -1097,7 +1097,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
         e17->roomObj->y = c17->posY + 0x80;
         e17->roomObj->z = c17->posZ;
         e17->dir = c17->dir;
-        e17->roomObj->flags &= 0x7FFF;
+        e17->roomObj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
         e17->remountDelay = 10;
 
         c17->moveY = -0x1E;

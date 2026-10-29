@@ -195,7 +195,7 @@ void Projectiles_Move_80084D64(void) {
 
         if (p->shape != 0) {
             type = p->shape->contact >> 28;
-            if (type == 6 || type == 0xB) {
+            if (type == CONTACT_ATTACK_LANDED || type == CONTACT_HIT_BY_ATTACK) {
                 Projectile_End_80084C90(p, 0);
                 continue;
             }

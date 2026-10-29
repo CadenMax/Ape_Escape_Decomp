@@ -157,10 +157,10 @@ void Game_ShutdownSystem_8005CEE0(void) {
     DrawSync(0);
     Sound_Shutdown_80087334();
     Card_Shutdown_80010B1C();
-    StopRCnt(0xF2000000);
-    StopRCnt(0xF2000001);
-    StopRCnt(0xF2000002);
-    StopRCnt(0xF2000003);
+    StopRCnt(RCntCNT0);
+    StopRCnt(RCntCNT1);
+    StopRCnt(RCntCNT2);
+    StopRCnt(RCntCNT3);
     ResetGraph(3);
     PadStopCom();
     StopCallback();
@@ -266,7 +266,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         }
 
         Room_Enter_80031B80(room, entrance);
-        D_800EC410_game.transitionKind = 1;
+        D_800EC410_game.transitionKind = TRANSITION_KIND_FADE_IN;
         D_800EC410_game.transitionTimer = 0x30;
 
         if (D_800EC410_game.stageKind == STAGE_KIND_DSPACE) {
@@ -294,11 +294,11 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         Room_RestoreStateOnEnter_800973C0(room);
 
         if (room == 0x35 || room == 0x18) {
-            Sound_StopAndUnload_800870A8(2);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_NONE);
         }
 
         if (Sound_RoomSwapsBGM_80086FD8(room, D_800EC410_game.room)) {
-            Sound_StopAndUnload_800870A8(3);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_BGM);
         }
 
         if ((u32)(room - 0x36) < 2 || room == 0x19 || room == 0x49) {
@@ -323,7 +323,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         Room_Enter_80031B80(room, entrance);
         D_800EC410_game.db[1].draw.isbg = 0;
         D_800EC410_game.db[0].draw.isbg = 0;
-        D_800EC410_game.transitionKind = 1;
+        D_800EC410_game.transitionKind = TRANSITION_KIND_FADE_IN;
         D_800EC410_game.transitionTimer = 0x30;
         break;
     case TRANSITION_ARRIVAL:
@@ -406,7 +406,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         Room_StoreStateOnExit_8009708C(room);
 
         if (Load_StartsAtFirstFile_800115F4(D_800EC410_game.room, room)) {
-            Sound_StopAndUnload_800870A8(1);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
         }
 
         Sound_PlaySE_800878D0(0x7B);
@@ -506,13 +506,13 @@ s32 Game_UpdateExit_8005D8C0(void) {
 
     st = D_800EC410_game.transitionReq.h & 0xFF;
     if (st >= 3 && st <= 5) {
-        if (D_800EC2FE_playerState == 0x23 || D_800EC2FE_playerState == 0x4A || D_800EC2FE_playerState == PLAYER_STATE_PIT_FALL)
+        if (D_800EC2FE_playerState == PLAYER_STATE_DEATH_END || D_800EC2FE_playerState == PLAYER_STATE_DROWN_END || D_800EC2FE_playerState == PLAYER_STATE_PIT_FALL)
             Game_Transition_8005D130(TRANSITION_DEATH, D_800EC410_game.room, D_800EC410_game.entrance);
     }
 
     Cd_Manage_800125B8();
     st = D_800EC410_game.transitionReq.h;
-    if ((st & 0xC000) && D_800E3950_cd.state == 0) {
+    if ((st & 0xC000) && D_800E3950_cd.state == CD_STATE_IDLE) {
         D_800E3950_cd.exitPending = -1;
         D_800E3950_cd.seekSector = -1;
         D_800E3950_cd.loadPhase = 0;
@@ -553,7 +553,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
             D_800EC2A0_player.moveX = 0;
         }
 
-        if (D_800E3950_cd.state != 0)
+        if (D_800E3950_cd.state != CD_STATE_IDLE)
             break;
 
         if (D_800E3950_cd.pos == D_800E3950_cd.seekPos) {
@@ -611,9 +611,9 @@ s32 Game_UpdateExit_8005D8C0(void) {
         Transition_LeaveStageUpdate_800955A4();
         break;
     case TRANSITION_LEAVE_STAGE_END:
-        D_800EC2A0_player.flags |= 0x20;
+        D_800EC2A0_player.flags |= PLAYER_FLAG_LEAVE_STAGE;
 
-        if (D_800E3950_cd.state == 0)
+        if (D_800E3950_cd.state == CD_STATE_IDLE)
             Transition_LeaveStageEnd_800956A8();
         break;
     case TRANSITION_STAGE_ENTER:
@@ -626,7 +626,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
 
 s32 Game_PlayerInControl_8005DCA8(void) {
     if ((D_800EC410_game.transitionReq.b - 3) < 3U) {
-        if ((D_800EC2A0_player.state != 0x23) && (D_800EC2A0_player.state != 0x4A) &&
+        if ((D_800EC2A0_player.state != PLAYER_STATE_DEATH_END) && (D_800EC2A0_player.state != PLAYER_STATE_DROWN_END) &&
             (D_800EC2A0_player.state != PLAYER_STATE_PIT_FALL) && ((D_800EC2A0_player.stateFlags & 0xF0) != 0xE0)) {
             return 1;
         }

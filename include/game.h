@@ -144,6 +144,13 @@ typedef struct OtTagBuf {
                                         //      in its stage 0x21 -> cutscene 2 (TITLE)
 #define TRANSITION_DEMO_ABORT 0x22      // a button pressed during the attract demo -> GAME_MODE_TITLE
 
+// Game.transitionKind. 1 was watched in PCSX-Redux (docs/backlog.md, 2026-09-30): a stage started from the level
+// select runs kind 1, its timer 0x30 counting down while the picture fades in from black. 0 by the code: Transition_Update
+// does nothing for it and every finished transition stores it. Kinds 2-4 stay numbers (not yet seen in the game).
+#define TRANSITION_KIND_NONE 0
+#define TRANSITION_KIND_FADE_IN 1
+
+
 #define CLEAR_STATUS_NONE 0
 #define CLEAR_STATUS_CLEARED 1
 #define CLEAR_STATUS_COMPLETED 2

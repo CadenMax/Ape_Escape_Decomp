@@ -413,7 +413,7 @@ void Items_Update_80083D88(void) {
                     if ((e->obj = Collision_AllocShape_80072280()) != 0) {
                         Items_SetCollider_800837B0(e);
 
-                        if (Collision_Set_80071EA4(9, e->obj, 0) < 0) {
+                        if (Collision_Set_80071EA4(COLLISION_ITEM, e->obj, 0) < 0) {
                             Collision_FreeShape_80072334(e->obj);
                             e->obj = 0;
                         }
@@ -430,12 +430,12 @@ void Items_Update_80083D88(void) {
             switch (e->obj->contact >> 28) {
             case 0:
                 break;
-            case 1:
+            case CONTACT_PLAYER:
             case 2:
             case 3:
             case 4:
             case 8:
-            case 11:
+            case CONTACT_HIT_BY_ATTACK:
             case 12:
             case 13:
                 Collision_FreeShape_80072334(e->obj);

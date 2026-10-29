@@ -16,7 +16,7 @@ void Ski_InitCameras_80117480(void) {
     D_8014036C_camPitchP2 = 0x2000;
     D_80140368_camPitch = 0x2000;
 
-    if (D_801403F8_raceFlags & 0x400) {
+    if (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE) {
         for (i = 0; i < 2; i++) {
             D_80140448_camHeading[i] = D_80141E30_racers[D_80179D58_gridOrder[i]].heading;
         }
@@ -24,7 +24,7 @@ void Ski_InitCameras_80117480(void) {
         D_80140448_camHeading[0] = D_80141E30_racers[D_80140380_player1Char].heading;
     }
 
-    if (D_801403F8_raceFlags & 0x20) {
+    if (D_801403F8_raceFlags & SKI_RACE_TITLE) {
         if (D_80140288_attractFirstRun != 0) {
             D_80140490_camRacer = 0;
             D_80140288_attractFirstRun = 0;

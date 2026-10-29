@@ -22,7 +22,7 @@ s32 Boxing_FightFrame_8011493C(void) {
     Boxing_EmptyStub_80104D08(D_80135E4A_notPaused);
     Boxing_DrawHud_80103A20(D_80135E4A_notPaused);
 
-    if (D_80135D08_gameFlags & 0x10) {
+    if (D_80135D08_gameFlags & BOXING_GAME_TRAINING) {
         Boxing_DrawTrainingHud_8010EAFC(D_80135E4A_notPaused);
     }
 

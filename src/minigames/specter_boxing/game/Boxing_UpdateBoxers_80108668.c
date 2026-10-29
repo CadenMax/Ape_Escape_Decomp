@@ -378,7 +378,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                             }
                         }
 
-                        if (D_80135D08_gameFlags & 0x10) {
+                        if (D_80135D08_gameFlags & BOXING_GAME_TRAINING) {
                             Boxing_CountTrainingHit_80110650(g);
                         }
 
@@ -523,7 +523,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                         if (g > 0x400) {
                             Boxing_PlaySEPan_801120A0(6, (g - 0x400) << 2, (g - 0x400) << 2, 0x1000);
 
-                            if (!(D_80135D08_gameFlags & 0x10)) {
+                            if (!(D_80135D08_gameFlags & BOXING_GAME_TRAINING)) {
                                 f = Boxing_Rand_80111D38() & 0x3FF;
                                 f += 0xE00;
                                 Boxing_PlaySEPan_801120A0(D_8012CD98_hardHitSEOffsets[Boxing_Rand_80111D38() & 7] + 0x10, ((g - 0x400) << 2) + 0x800, ((g - 0x400) << 2) + 0x800, f);

@@ -168,7 +168,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     s16 pad;
     s16 a;
 
-    if (!(D_801403F8_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
         pl = 0;
 
         if (id != D_80140380_player1Char) {
@@ -201,11 +201,11 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     ox = o->x;
     oz = o->z;
 
-    if ((D_801403F8_raceFlags & 0x50) && pl >= 0) {
-        if (D_801403F8_raceFlags & 0x40) {
+    if ((D_801403F8_raceFlags & (SKI_RACE_REPLAY | SKI_RACE_RACING)) && pl >= 0) {
+        if (D_801403F8_raceFlags & SKI_RACE_RACING) {
             s16 p;
 
-            if (!(D_801403F8_raceFlags & 0x400)) {
+            if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
                 p = D_80140364_activePad;
             } else {
                 p = pl;
@@ -460,7 +460,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             if (!(o->pushBoost & 0x8000)) {
                 o->pushBoostPulse = 0x200;
 
-                if ((D_801403F8_raceFlags & 0x40) && pad >= 0) {
+                if ((D_801403F8_raceFlags & SKI_RACE_RACING) && pad >= 0) {
                     rumble_large(o, pad, 0x400);
                     rumble_small(o, pad, 0x200);
                 }
@@ -492,7 +492,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         }
     }
 
-    if ((D_801403F8_raceFlags & 0x40) && pad >= 0 && o->pushBoostPulse != 0) {
+    if ((D_801403F8_raceFlags & SKI_RACE_RACING) && pad >= 0 && o->pushBoostPulse != 0) {
         rumble_large(o, pad, (o->pushBoostPulse >> 5) + 0x10);
         rumble_small(o, pad, (o->pushBoostPulse >> 3) + 0x30);
     }
@@ -564,7 +564,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         }
     }
 
-    if ((D_801403F8_raceFlags & 0x40) && pad >= 0) {
+    if ((D_801403F8_raceFlags & SKI_RACE_RACING) && pad >= 0) {
         if (acc >= 0x1F5 && !(o->pushBoost & 0x8000)) {
             if (!(o->rumbleCounter & 0x8000)) {
                 o->rumbleCounter = 0x8000;
@@ -829,7 +829,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         oldv = o->ySpringVel;
 
         if (o->y + o->velY - ground >= -0xBF) {
-            if ((D_801403F8_raceFlags & 0x40) && pad >= 0 && !(o->flags & 1) && o->velY >= 0x80) {
+            if ((D_801403F8_raceFlags & SKI_RACE_RACING) && pad >= 0 && !(o->flags & 1) && o->velY >= 0x80) {
                 rumble_large(o, pad, (o->velY + 0x400) >> 4);
             }
 
@@ -862,7 +862,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         o->ySpring = o->y + 0x2000;
     }
 
-    if ((D_801403F8_raceFlags & 0x40) && pad >= 0) {
+    if ((D_801403F8_raceFlags & SKI_RACE_RACING) && pad >= 0) {
         s16 jolt;
 
         k1 = o->ySpringVel - oldv;
@@ -983,7 +983,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             if (o->wallHitTimer < 0x30) {
                 Ski_PlayRacerSE_8010EE00(o, 0x11);
 
-                if ((D_801403F8_raceFlags & 0x40) && pad >= 0) {
+                if ((D_801403F8_raceFlags & SKI_RACE_RACING) && pad >= 0) {
                     n_1 = abs(n_1);
                     rumble_large(o, pad, (n_1 >> 5) + 0x200);
                     rumble_small(o, pad, (n_1 >> 4) + 0x400);
@@ -1059,7 +1059,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
 
     o->gateDist = k >> 10;
 
-    if ((D_801403F8_raceFlags & 0x40) && pl >= 0) {
+    if ((D_801403F8_raceFlags & SKI_RACE_RACING) && pl >= 0) {
         if (SIN(o->heading >> 8) * sg->dz - cs * sg->dx < 0) {
             o->wrongWayTimer++;
             if (o->wrongWayTimer >= 0x79) {
@@ -1190,7 +1190,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                         }
 
                         if (o->lap >= D_8014050C_courseLaps) {
-                            o->flags |= 0x4000;
+                            o->flags |= SKI_RACER_FINISHED;
                             o->raceTime[1] += fr;
                             if (o->raceTime[1] >= 0x640) {
                                 o->raceTime[1] -= 0x640;
@@ -1200,7 +1200,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                                 }
                             }
 
-                            if ((D_801403F8_raceFlags & 0x440) == 0x40 && Ski_CompareTime_8011ED9C(&D_80179C38_recordTimes[D_8014043A_course], (SkiTime *)&o->raceTime[0]) > 0) {
+                            if ((D_801403F8_raceFlags & (SKI_RACE_RACING | SKI_RACE_MATCH_RACE)) == SKI_RACE_RACING && Ski_CompareTime_8011ED9C(&D_80179C38_recordTimes[D_8014043A_course], (SkiTime *)&o->raceTime[0]) > 0) {
                                 u16 *q;
 
                                 D_80179C38_recordTimes[D_8014043A_course] = *(SkiTime *)&o->raceTime[0];
@@ -1208,7 +1208,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                                 *q = id;
                             }
 
-                            if (pl >= 0 && !(o->flags & 0x2000) && !(D_801403F8_raceFlags & 0x20)) {
+                            if (pl >= 0 && !(o->flags & 0x2000) && !(D_801403F8_raceFlags & SKI_RACE_TITLE)) {
                                 Ski_PlayPlayerSE_8011E8FC(pl + 2, 8);
                             }
                         }
@@ -1216,7 +1216,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
 
                     lap = 1;
 
-                    if ((D_801403F8_raceFlags & 0x440) == 0x40) {
+                    if ((D_801403F8_raceFlags & (SKI_RACE_RACING | SKI_RACE_MATCH_RACE)) == SKI_RACE_RACING) {
                         SkiTime *pp;
                         u16 *q8;
 
@@ -1268,7 +1268,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                         D_80140374_leadLap = o->lap;
                     }
 
-                    if (pl >= 0 && !(D_801403F8_raceFlags & 0x400)) {
+                    if (pl >= 0 && !(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
                         D_80140384_lastLapTime = *(SkiTime *)&o->lapSeconds;
                         D_801403F8_raceFlags |= 6;
                     } else {
@@ -1333,7 +1333,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         s16 m2;
         
 
-        if (!(D_801403F8_raceFlags & 0x400)) {
+        if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
             if ((D_801403E2_raceFrame ^ id) & 3) {
                 // goto done skips the loop-sound update; nesting it under the tests changes the register allocation; needed for the byte match
                 goto done;
@@ -1354,7 +1354,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
 
             s = o->loopSounds[w & 1];
 
-            if (D_8014040C_options & 2) {
+            if (D_8014040C_options & SKI_OPTION_STEREO) {
                 bias = 0x40;
 
                 if ((w & 1) == 0) {
@@ -1380,7 +1380,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                     m2 = 0x10000 / n_3;
                 }
 
-                if (!(D_8014040C_options & 2)) {
+                if (!(D_8014040C_options & SKI_OPTION_STEREO)) {
                     ka = m2 = (ka + m2) >> 1;
                 }
 

@@ -215,7 +215,7 @@ s16 Ski_HubMenu_801085E4(u16 sel, s16 mode) {
             (&th[i][j])->b0 = 0x20;
         }
 
-        if (!(D_801403F8_raceFlags & 0x400)) {
+        if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
             // id is not read after this; the (id = id2) copy decides the register
             // allocation; needed for the byte match
             {

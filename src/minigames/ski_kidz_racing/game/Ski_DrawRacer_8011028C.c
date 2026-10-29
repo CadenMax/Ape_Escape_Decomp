@@ -166,7 +166,7 @@ void Ski_DrawRacer_8011028C(SkiRacerRender *obj, s16 idx, SVECTOR (*hist)[4], u3
 
         D_80141E30_racers[idx].loopSounds[slot]->panAngle = t;
 
-        if (D_801403F8_raceFlags & 0x200) {
+        if (D_801403F8_raceFlags & SKI_RACE_CAMERA_MODE_CHANGED) {
             D_80141E30_racers[idx].loopSounds[slot]->camDist = -1;
         } else {
             D_80141E30_racers[idx].loopSounds[slot]->camDist = Ski_Dist2D_8011EDE0(D_80140468_modelViewX, D_8014046C_modelViewZ);

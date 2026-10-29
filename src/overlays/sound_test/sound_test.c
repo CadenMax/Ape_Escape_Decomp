@@ -331,7 +331,7 @@ s32 SoundTest_SightTest_8013684C(void) {
     if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_START) {
         Sound_PlaySE_800878D0(2);
         D_80136B4C_page = 0;
-        Sound_StopAndUnload_800870A8(1);
+        Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
         return 0;
     }
 

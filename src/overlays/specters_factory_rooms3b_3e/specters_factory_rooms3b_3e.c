@@ -450,7 +450,7 @@ void ZakoAI_Type3F_UpdateShots_8013D974(void) {
             p->y += p->vy;
             p->z += p->vz;
 
-            if (Zako_PopHitResult_8005830C(owner, 0) == 6 || owner->posY + 0x600 < p->y) {
+            if (Zako_PopHitResult_8005830C(owner, 0) == CONTACT_ATTACK_LANDED || owner->posY + 0x600 < p->y) {
                 ZakoAI_Type3F_EndShot_8013D890((Type3FEndShotActor*)p, 0);
             }
 
@@ -529,7 +529,7 @@ void ZakoAI_Type10_StartReturn_8013DCD0(Zako *z) {
     z->state = 4;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
-    z->flags.w &= 0xFF3FFFFF;
+    z->flags.w &= ~ZAKO_FLAG_ROT_MODE;
     angle = Math_AngleXZ_80046360(z->homeX - z->posX, z->homeZ - z->posZ) + 0x1000;
     z->orbitAngle = angle % 0x1000;
 }
@@ -563,7 +563,7 @@ void ZakoAI_Type10_Return_8013DDC8(Zako *z) {
 void ZakoAI_Type10_Charge_8013DE8C(Zako *e) {
     s16 *v;
 
-    if (Zako_PopHitResult_8005830C(e, 0) == 6) {
+    if (Zako_PopHitResult_8005830C(e, 0) == CONTACT_ATTACK_LANDED) {
         Obj_PlaySE_80055424(e, 0x5F);
         ZakoAI_Type10_StartReturn_8013DCD0(e);
         return;
@@ -580,7 +580,7 @@ void ZakoAI_Type10_Charge_8013DE8C(Zako *e) {
         v = &e->dir.vx;
         v[1] = e->velY;
         v[2] = e->velZ;
-        e->flags.w = (e->flags.w & 0xFF3FFFFF) | 0x800000;
+        e->flags.w = (e->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x800000;
         VectorNormalSS((SVECTOR *)v, (SVECTOR *)v);
         Obj_ApplyVelocity_80055510(e);
         e->hit[0] = Zako_AddHitSphereNear_80058240(e, (e->radius + 0x32), e->posX, (e->posY - 0x1E), e->posZ, 0x401, 0x103);
@@ -592,8 +592,8 @@ void ZakoAI_Type10_Charge_8013DE8C(Zako *e) {
 }
 
 s32 ZakoAI_Type10_CheckHit_8013DFF0(Zako *z) {
-    if ((z->contact >> 0x1C) == 0xB) {
-        z->flags.w &= 0xFF3FFFFF;
+    if ((z->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK) {
+        z->flags.w &= ~ZAKO_FLAG_ROT_MODE;
         z->prevAnim = z->anim;
         z->anim = z->hitAnim;
         z->animFrame = z->animTable[z->anim].start;
@@ -919,7 +919,7 @@ void ZakoAI_Type3F_DashHitSphere_8013EEA8(Zako *z) {
     s16 pos[3];
 
     if (!(z->flags.w & 1)) {
-        if (Zako_PopHitResult_8005830C(z, 0) == 6) {
+        if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
             z->flags.w |= 1;
             return;
         }
@@ -940,7 +940,7 @@ void ZakoAI_Type3F_AddBodyHitSphere_8013EF34(Zako *z) {
         return;
     }
 
-    if (Zako_PopHitResult_8005830C(z, 1) == 6) {
+    if (Zako_PopHitResult_8005830C(z, 1) == CONTACT_ATTACK_LANDED) {
         if (z->state != 0x11) {
             D_80142000_hitSphereCooldown = 0xA;
         }
@@ -1080,7 +1080,7 @@ void ZakoAI_Type3F_DamageEffect_8013F3A4(Zako *z) {
 void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
     CollisionShape *shape;
 
-    if ((z->contact >> 28) != 0xB) {
+    if ((z->contact >> 28) != CONTACT_HIT_BY_ATTACK) {
         return;
     }
 
@@ -1092,9 +1092,9 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
         return;
     }
 
-    shape = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
+    shape = Collision_GetShape_800721D0((u16)z->contact & CONTACT_NODE_MASK);
 
-    if (Collision_GetType_80072214((u16)z->contact & 0xFFF) != 2 && Zako_PlayerBehind_80056734(z, 0xB4, 0, 0) != 0) {
+    if (Collision_GetType_80072214((u16)z->contact & CONTACT_NODE_MASK) != 2 && Zako_PlayerBehind_80056734(z, 0xB4, 0, 0) != 0) {
         z->unk8F = 0;
         z->turnSpeed = 0x5B;
         Zako_TakeHit_80052600(z);
@@ -1212,15 +1212,15 @@ void ZakoAI_Type3F_Init_8013FA24(Zako *z) {
     z->flags.w |= 0x200000;
     z->drops = 6;
     z->flags.bits.b24 = 1;
-    z->flags.w |= 0x2000;
+    z->flags.w |= ZAKO_FLAG_HAS_ATTACH;
     z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 0x16, 0x14E);
     z->searchRadius = 0x320;
     z->loopSE = -1;
     z->pathIdx = 1;
     D_80142000_hitSphereCooldown = 0;
-    z->flags.w &= ~0x40;
+    z->flags.w &= ~ZAKO_FLAG_PATH_BACK;
     t = z->pathLen;
-    z->flags.w &= ~0x1000;
+    z->flags.w &= ~ZAKO_FLAG_HITTABLE;
 
     if (t != 0) {
         Zako_WarpToPathPoint_80058658((int)z, 0);
@@ -1243,12 +1243,12 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
         a->state = 1;
         a->anim = 9;
         a->animFrame = a->animTable[9].start;
-        a->flags.w |= 8;
+        a->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(a, a->radius);
 
-    if (a->monkeySignal == 4) {
+    if (a->monkeySignal == ZAKO_SIGNAL_MONKEY_RESTORE) {
         Zako_Kill_80051EB8(a, 1);
         return;
     }
@@ -1294,7 +1294,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
     case 4:
         if ((a->animFrame - a->animTable[a->anim].start) % ((a->animTable[a->anim].end - a->animTable[a->anim].start) / 2) == 2) {
             Obj_PlaySE_80055424(a, 0xA9);
-            Zako_ShakeCamera_800553EC(a, 0);
+            Zako_ShakeCamera_800553EC(a, CAMERA_SHAKE_SMALL);
         }
 
         if (Zako_IsOutsideArea_80055390(a, -0x64) != 0) {
@@ -1472,7 +1472,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
                 a->anim = 5;
                 a->animFrame = a->animTable[5].start;
                 Obj_PlaySE_80055424(a, 0x95);
-                Zako_ShakeCamera_800553EC(a, 0);
+                Zako_ShakeCamera_800553EC(a, CAMERA_SHAKE_SMALL);
             } else {
                 a->posY += a->velY;
             }
@@ -1509,7 +1509,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             a->anim = 5;
             a->animFrame = a->animTable[5].start;
             Obj_PlaySE_80055424(a, 0x95);
-            Zako_ShakeCamera_800553EC(a, 0);
+            Zako_ShakeCamera_800553EC(a, CAMERA_SHAKE_SMALL);
             Zako_WalkSnap_80055480(a);
             ZakoAI_Type3F_LandEffect_8013E908(a);
         }
@@ -1531,7 +1531,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
 
             a->radius = 1;
 
-            if (Zako_PopHitResult_8005830C(a, 0) == 6) {
+            if (Zako_PopHitResult_8005830C(a, 0) == CONTACT_ATTACK_LANDED) {
                 a->flags.w |= 1;
             }
 
@@ -1611,7 +1611,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
                 a->anim = 5;
                 a->animFrame = a->animTable[5].start;
                 Obj_PlaySE_80055424(a, 0x95);
-                Zako_ShakeCamera_800553EC(a, 0);
+                Zako_ShakeCamera_800553EC(a, CAMERA_SHAKE_SMALL);
             } else {
                 Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 0x50);
                 Obj_ApplyVelocity_80055510(a);
@@ -1662,7 +1662,7 @@ s32 Mechanism_ObjHazardUpdate_80140BD0(Mechanism *e) {
     s16 t;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
-    obj->flags |= 0x8000;
+    obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     t = e->unk8;
     if (t >= 0) {
         if (t < 2) {
@@ -1817,7 +1817,7 @@ s32 Mechanism_DelayedMoverInit_80140F9C(Mechanism *e) {
     s16 model;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     model = e->unkC;
     e->state = 0;
     e->unk6 = 0;
@@ -1829,7 +1829,7 @@ s32 Mechanism_DelayedMoverInit_80140F9C(Mechanism *e) {
     for (i = 0; i < e->unkA; i++) {
         Mechanism_DelayedMoverUpdate_80141090(e);
 
-        if ((obj->flags & 0xF) != 1) {
+        if ((obj->flags & ROOMOBJ_MODE_MASK) != ROOMOBJ_MODE_LINKS_ONLY) {
             Mechanism_MoverPathStep_80141134(obj);
         }
     }
@@ -1855,7 +1855,7 @@ s32 Mechanism_DelayedMoverUpdate_80141090(Mechanism *e) {
                 D_800B4E24_roomModels[model].areaMask = 0xFFFFU;
             }
 
-            obj->flags = (obj->flags & 0xFFF0) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
         }
     }
 
@@ -1972,7 +1972,7 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
     switch (e->state) {
     case 0:
         if ((D_800EC2F8_playerFloorObj == idx) && (e->unk6 == 0)) {
-            obj->flags = (obj->flags & 0xFFF0) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
             e->unk6 = 1;
             e->state = 1;
             e->unk12 = obj->x;
@@ -1994,7 +1994,7 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
         }
 
         if (obj->unk32 >= ((e->unkC * 2) + 1)) {
-            obj->flags = (obj->flags & 0xFFF0) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
             e->state = 2;
 
             if (e->unk8 >= 0) {
@@ -2009,7 +2009,7 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
         break;
     case 2:
         if ((D_800EC2F8_playerFloorObj == idx) && (e->unk6 == 0)) {
-            obj->flags = (obj->flags & 0xFFF0) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
             e->state = 3;
             e->unk6 = 1;
             e->unk12 = obj->x;
@@ -2031,7 +2031,7 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
         }
 
         if (obj->unk32 == 1) {
-            obj->flags = (obj->flags & 0xFFF0) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
             e->state = 0;
 
             if (e->unk8 >= 0) {
@@ -2055,7 +2055,7 @@ s32 Mechanism_StartLinked_8014173C(s16 idx, s16 state) {
 
     e = &D_800EC410_game.mechanisms[idx];
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 2;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
     e->state = state;
     e->unk12 = obj->x;
     e->unk14 = obj->y;

@@ -261,7 +261,7 @@ s32 Title_Main_80136000(void) {
 
     DrawSync(0);
     VSync(0);
-    Sound_StopAndUnload_800870A8(1);
+    Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
 
     if (ret == -3) {
         ClearImage(&r, 0xFF, 0xFF, 0xFF);
@@ -301,7 +301,7 @@ s32 Title_Main_80136000(void) {
         D_800EC410_game.gameMode = GAME_MODE_ATTRACT_DEMO;
         D_800EC410_game.demoIdx = k;
         Game_ResetActors_80010B50(D_800EC410_game.room);
-        Load_StartTable_80011104(1, D_800EC410_game.room);
+        Load_StartTable_80011104(LOAD_FROM_ROOM, D_800EC410_game.room);
 
         while (Load_Poll_800116C0() == 0) {
             Cd_Manage_800125B8();

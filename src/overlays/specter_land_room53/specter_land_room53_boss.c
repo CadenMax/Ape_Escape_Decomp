@@ -518,7 +518,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
             b->uv = 0x3F2F0008;
             b->color = 0x909090;
             b->m = D_800B1C90_rotX90Matrix;
-            Camera_Shake_80048A20(1);
+            Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
             SpecterLand_Room53Boss_ClearLockOns_8013E8C0();
             D_801408C4_lockOnWait = 0x3C;
             Sound_PlaySE_800878D0(0x94);
@@ -531,7 +531,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
                 Effect_SpawnFrom_8006974C(j / 2 + 0xC9, (Vec3s *)&v, D_80140394_effectScripts, 0);
             }
 
-            Camera_Shake_80048A20(0);
+            Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         }
     }
 
@@ -543,7 +543,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
         b->color += 0xFFFDFDFE;
         p = b;
 
-        if (b->shape != 0 && (b->shape->contact >> 28) == 6) {
+        if (b->shape != 0 && (b->shape->contact >> 28) == CONTACT_ATTACK_LANDED) {
             b->addShape = 0;
         } else if (b->addShape != 0) {
             b->shape = (Room53BossShape *)Collision_AllocShape_80072280();
@@ -556,7 +556,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
                 ((CollisionShape *)b->shape)->height = abs(d);  // the ring half width (|r1 - r2|)
                 ((CollisionShape *)b->shape)->attack = 0x201;
                 ((CollisionShape *)b->shape)->flags = 0x200;
-                Collision_Set_80071EA4(0x10, (CollisionShape *)b->shape, 0);
+                Collision_Set_80071EA4(COLLISION_RING, (CollisionShape *)b->shape, 0);
             }
         }
 
@@ -582,7 +582,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
 
         if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F) == 0) {
             Sound_PlaySE_800878D0(0x95);
-            Camera_Shake_80048A20(0);
+            Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         }
 
         if (++b->timer >= 0x29) {
@@ -665,7 +665,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
                 q->state = 2;
                 q->count = 0;
                 Effect_SpawnRings_800702E4(&q->trail[0], (RingEffect *)D_801403A0_missileTrailRing, 1, 0, (SVECTOR *)&q->vx);
-                Camera_Shake_80048A20(0);
+                Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
                 Effect_Spawn_80069918(4, &q->trail[0]);
 
                 for (k = 0; k < 5; k++) {
@@ -688,7 +688,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
             d.vz = q->target.vz - q->trail[0].vz;
 
             if (VectorNormalSS(&d, &d) <= 0x960F || q->count >= 0x40 ||
-                (q->shape != 0 && (q->shape->contact >> 28) == 6)) {
+                (q->shape != 0 && (q->shape->contact >> 28) == CONTACT_ATTACK_LANDED)) {
                 q->trail[0].vy = -0x3620;
                 q->state = 3;
                 q->timer = q->count;
@@ -981,7 +981,7 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
             b = &D_801408C0_bossCtl;
             e->active = 0;
             b->recoil = 0x10;
-            Camera_Shake_80048A20(0);
+            Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             c = ++b->lockOnCount;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             if (c > ((D_800AE9D0_rand1 >> 8) & 7) + 0x11) {
@@ -1210,7 +1210,7 @@ void SpecterLand_Room53Boss_KnockbackPlayer_8013F694(Room53BossPart *self, s32 d
         v.y = D_800EC2A0_player.posY;
         v.z = self->posZ;
         Effect_SpawnRings_800702E4((SVECTOR *)&v, (RingEffect *)&D_801403F4_knockbackRing, 1, 0, 0);
-        Camera_Shake_80048A20(0);
+        Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         Sound_PlaySE_800878D0(0x82);
         Sound_PlaySE_800878D0(0x4B);
         SpecterLand_Room53Boss_RumbleStrong_8013D000();
@@ -1380,7 +1380,7 @@ void SpecterLand_Room53Boss_Update_8013FD74(void) {
         b->lockOnWait = 0xF;
     }
 
-    if ((obj->contact >> 28) == 0xB && D_801408C0_bossCtl.hitTimer == 0) {
+    if ((obj->contact >> 28) == CONTACT_HIT_BY_ATTACK && D_801408C0_bossCtl.hitTimer == 0) {
         o = Collision_GetShape_800721D0(*(u16 *)&obj->contact & 0xFFF);
         k = Collision_GetType_80072214(*(u16 *)&obj->contact & 0xFFF);
         if ((o->attack & 0xFF00) != 0xD00 && (o->attack & 0xFF00) != 0xF00 && k != 2) {
@@ -1391,7 +1391,7 @@ void SpecterLand_Room53Boss_Update_8013FD74(void) {
                 SpecterLand_Room53Boss_KnockbackPlayer_8013F694(obj, 0xC);
             }
 
-            Camera_Shake_80048A20(1);
+            Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
             Sound_PlaySE_800878D0(0x79);
             SpecterLand_Room53Boss_RumbleStrong_8013D000();
 
@@ -1437,7 +1437,7 @@ void SpecterLand_Room53Boss_Update_8013FD74(void) {
     if (D_801408C0_bossCtl.knockTimer == 0 && D_801408C0_bossCtl.dist < 0x300) {
         SpecterLand_Room53Boss_KnockbackPlayer_8013F694(obj, 0x18);
         SpecterLand_Room53Boss_ClearLockOns_8013E8C0();
-        Camera_Shake_80048A20(0);
+        Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         w.vy = 0;
         w.vx = obj->posX - 0x800;
         w.vz = obj->posZ - 0x384;

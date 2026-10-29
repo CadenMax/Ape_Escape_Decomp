@@ -31,7 +31,7 @@ s32 Mechanism_Room56BossEventUpdate_80145684(Mechanism *ev) {
     case 3:
         if (D_800E6A7E_zako0Status == 1) {
             ev->state = 4;
-            Sound_StopAndUnload_800870A8(2);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_NONE);
             Cutscene_Request_8009B890(0xB);
         }
         break;
@@ -107,9 +107,9 @@ s32 Mechanism_CollisionByStateUpdate_801458D4(Mechanism *e) {
 
     if (e->state == 0) {
         if (src->state == 3 || src->state == 4) {
-            obj->flags |= 0x8000;
+            obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         } else {
-            obj->flags &= 0x7FFF;
+            obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
         }
     }
 

@@ -328,7 +328,7 @@ s32 GameOver_Main_80136208(void) {
         addp(ot2, t);
         D_800EC410_game.prim = t + 1;
 
-        if (GameOver_CheckExit_80136724() < 0 && D_800E3950_cd.state == 0) {
+        if (GameOver_CheckExit_80136724() < 0 && D_800E3950_cd.state == CD_STATE_IDLE) {
             break;
         }
 

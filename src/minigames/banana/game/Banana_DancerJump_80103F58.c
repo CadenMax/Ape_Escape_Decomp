@@ -61,7 +61,7 @@ u8 Banana_DancerJump_80103F58(BananaDancer *o, u8 flag, u8 *pkt) {
             o->jumpMode = 0;
 
             for (v = 0; v < 2; v++) {
-                o->input[v].state = 1;
+                o->input[v].state = BANANA_ARM_INPUT_SHAKE;
                 o->input[v].timer = 0;
                 o->input[v].cnt = 2;
             }

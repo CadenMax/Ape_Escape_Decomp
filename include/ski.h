@@ -794,4 +794,26 @@ extern s16 D_80179D48_racerCpuTypes[];
 extern s16 D_80179D58_gridOrder[];
 extern SkiTime D_80179D68_fastestLapTimes[];
 
+// D_801403F8_raceFlags (MINI1): the session Ski_RaceLoop_80121BD8 runs (its argument) plus per-frame bits. From the
+// game's own strings and the earlier in-game tests (experiments/runtime/verified.tsv, mini1): REPLAY draws the
+// blinking "REPLAY" string; TITLE draws "Press Start button" and the title logo (Ski_DrawTitleSprite_8010A2A0, game);
+// RACING is the bit of every raced session (a race read 0x40 and showed the 3/2/1/GO banners, game; time trial 0xC0
+// and Match Race 0x440 carry it too); MATCH_RACE is set for every screen behind the title menu's "Match Race" row.
+// Code-proof: REPLAY_HUD is toggled by R2 in a replay and shows the race HUD instead of "REPLAY"; CAMERA_MODE_CHANGED
+// is set only by Ski_UpdateCamera_80117B94 when the camera mode changes and cleared every frame. 0x8, 0x80 and 0x800
+// stay numbers, and so does any mask that holds them.
+#define SKI_RACE_REPLAY 0x10
+#define SKI_RACE_TITLE 0x20
+#define SKI_RACE_RACING 0x40
+#define SKI_RACE_REPLAY_HUD 0x100
+#define SKI_RACE_CAMERA_MODE_CHANGED 0x200
+#define SKI_RACE_MATCH_RACE 0x400
+
+// D_8014040C_options (MINI1): the option rows toggle these bits, and each row prints the first of its two strings
+// only while the bit is set ("Vibration ON 1P" / "Vibration OFF 1P", "Stereo" / "Monaural", "Vibration ON 2P" /
+// "Vibration OFF 2P"; decoded from MINI1.EXE). 0x2000, 0x4000, 0x8000 and 0xF00 stay numbers.
+#define SKI_OPTION_VIBRATION_1P 0x1
+#define SKI_OPTION_STEREO 0x2
+#define SKI_OPTION_VIBRATION_2P 0x80
+
 #endif // SKI_H

@@ -142,7 +142,7 @@ void Zako_WalkSnap_80055480(Zako *z) {
         z->posX += z->velX;
         z->posZ += z->velZ;
     } else {
-        z->flags.w &= ~0x100;
+        z->flags.w &= ~ZAKO_FLAG_GROUND_VALID;
     }
 
     z->posY = groundY;
@@ -435,7 +435,7 @@ s16 Zako_WalkOnGround_80056364(Zako *z, s16 maxDrop) {
         return 1;
     }
 
-    z->flags.w &= ~0x100;
+    z->flags.w &= ~ZAKO_FLAG_GROUND_VALID;
     return 0;
 }
 
@@ -451,7 +451,7 @@ s16 Zako_MoveAboveGround_80056400(Zako *z, s16 height) {
         return 0;
     }
 
-    z->flags.w &= ~0x100;
+    z->flags.w &= ~ZAKO_FLAG_GROUND_VALID;
     return 1;
 }
 
@@ -615,7 +615,7 @@ s32 Zako_FindSlotByType_800569E4(s16 type, s16 active) {
 }
 
 void Zako_Respawn_80056B04(Zako *z, Vec3i *pos, s16 parent) {
-    z->flags.w |= 0x10;
+    z->flags.w |= ZAKO_FLAG_ACTIVE;
 
     if (pos != 0) {
         z->posX = pos->x;
@@ -630,10 +630,10 @@ void Zako_Respawn_80056B04(Zako *z, Vec3i *pos, s16 parent) {
     z->state = 1;
     z->life = 1;
     z->parent = parent;
-    z->flags.w &= ~8;
+    z->flags.w &= ~ZAKO_FLAG_INIT;
     z->animFrame = 0;
     z->anim = 0;
-    z->flags.w &= ~2;
+    z->flags.w &= ~ZAKO_FLAG_COLL_OFF;
     if ((z->flags.w >> 14) & 1) {
         Collision_Set_80071EA4(4, (CollisionShape *)&z->posX, (CollisionOwner *)z);
 
@@ -661,7 +661,7 @@ s16 Zako_GetGroundY_80056C78(Zako *z, s16 dx, s16 dy, s16 dz) {
     if (!((z->flags.w >> 8) & 1)) {
         z->groundY = Ground_GetHeight_80043420(z->posX + dx, z->posY + dy, z->posZ + dz);
         z->groundTilt = *(s32 *)0x1F8003FC;
-        z->flags.w |= 0x100;
+        z->flags.w |= ZAKO_FLAG_GROUND_VALID;
     }
 
     return z->groundY;
@@ -854,7 +854,7 @@ void Zako_LeapAtPlayer_800571E4(Zako *z) {
     speed = 50;
     z->velY = -((rsin(0x238) * speed * 2) >> 12);
     hspeed = (rcos(0x238) * speed * 2) >> 12;
-    z->flags.w = (z->flags.w & ~0x20) | 0x400;
+    z->flags.w = (z->flags.w & ~ZAKO_FLAG_KB_WALL) | ZAKO_FLAG_BOUNCED;
     z->velX = (z->dir.vx * hspeed) >> 12;
     z->velZ = (z->dir.vz * hspeed) >> 12;
 }
@@ -874,7 +874,7 @@ s32 Zako_UpdateLeap_800572EC(Zako *e) {
         e->dir.vx = rcos(angle);
         e->dir.vz = rsin(e->heading);
         ret = 0;
-        e->flags.w &= ~0x20;
+        e->flags.w &= ~ZAKO_FLAG_KB_WALL;
     }
 
     return ret;
@@ -1120,7 +1120,7 @@ void Zako_Generator3_80057CD0(void) {
             // Called through a cast where the bytes need it: it reads the s16 return value as s32.
             pos[1] = Ground_GetHeight_80043420(pos[0], z->homeY, pos[2]);
             z->groundY = pos[1];
-            z->flags.w |= 0x100;
+            z->flags.w |= ZAKO_FLAG_GROUND_VALID;
 
             if (Zako_SpawnType_80056BE4(0x3D, (s32) pos, D_800E7860_zakoGen.slot) != 0) {
                 D_800E7860_zakoGen.live++;
@@ -1135,7 +1135,7 @@ void Zako_Generator3_80057CD0(void) {
 }
 
 void Zako_InitGenerator_80057FF0(Zako *z, s32 type, s32 param) {
-    z->flags.w |= 0x40000;
+    z->flags.w |= ZAKO_FLAG_NO_FALL_KILL;
 
     switch (type) {
     case 0x6F:
@@ -1165,7 +1165,7 @@ void Zako_InitGenerator_80057FF0(Zako *z, s32 type, s32 param) {
         D_800E7860_zakoGen.live++;
         break;
     default:
-        z->flags.w &= 0xFFFBFFFF;
+        z->flags.w &= ~ZAKO_FLAG_NO_FALL_KILL;
         break;
     }
 }
@@ -1222,7 +1222,7 @@ u32 Zako_PopHitResult_8005830C(Zako *z, s32 slot) {
 
 // Zako_AddHitSphere(obj, radius, point, attack 0xB00, 0x200): attack 0xB00 makes Player_HandleContact grab Spike (player mode 7)
 void Zako_AddGrabHitSphere_80058344(s32 obj, Vec3s *point, s16 radius) {
-    Zako_AddHitSphere_8005815C((Zako *)obj, radius, point->x, point->y, point->z, 0xB00, 0x200);
+    Zako_AddHitSphere_8005815C((Zako *)obj, radius, point->x, point->y, point->z, ATTACK_GRAB, 0x200);
 }
 
 // Zako_AddHitSphere(obj, radius, point, attack 0x800, collFlags); callers are dash / slide-until-crash spheres (0x800 is also the only attack that hurts type 0x05, ZakoAI_Type05_21_31_CheckHit)
@@ -1288,7 +1288,7 @@ void Zako_NextPathPoint_800584E8(Zako *z, s8 pingPong) {
 
     z->pathIdx++;
     if (z->pathIdx == z->pathLen) {
-        z->flags.w |= 0x40;
+        z->flags.w |= ZAKO_FLAG_PATH_BACK;
         z->pathIdx = z->pathLen - 2;
     }
 }

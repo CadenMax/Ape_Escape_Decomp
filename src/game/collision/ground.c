@@ -243,7 +243,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
 
             if (D_800EC410_game.floorIgnoreObj == i) continue;
 
-            if (o->flags & 0x8000) continue;
+            if (o->flags & ROOMOBJ_FLAG_NO_COLLISION) continue;
             r = Ground_RoomObjHeight_8004DF58(o, x, y, z);
             if (r == 0) continue;
             d = D_800EC410_game.roomObjs[i].y - r;
@@ -335,7 +335,7 @@ s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
     }
 
     switch (o->shape & 0xF000) {
-    case 0x3000:
+    case ROOMOBJ_SHAPE_CYLINDER:
     case 0x9000:
         k = o->shape & 0xFF;
         if (k == 0x36 || k == 0x44 || (k >= 0x4E && k < 0x52)) {
@@ -412,7 +412,7 @@ s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
         D_800AF3CC_groundSlopeX = 0;
         D_800AF3D0_groundSlopeZ = 0;
         return o->sizeY;
-    case 0x1000:
+    case ROOMOBJ_SHAPE_RAMP_WALL:
         if ((u32)((o->shape & 0xFF) - 0x4A) < 4) {
             v.x = x;
             v.y = y;
@@ -428,8 +428,8 @@ s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
         }
 
         return 0;
-    case 0x2000:
-    case 0x4000:
+    case ROOMOBJ_SHAPE_PROFILED_BOX:
+    case ROOMOBJ_SHAPE_DIAGONAL:
         if (o->x + o->sizeX < x || x < o->x - o->sizeX ||
             o->z + o->sizeZ < z || z < o->z - o->sizeZ || o->y < y) {
             return 0;

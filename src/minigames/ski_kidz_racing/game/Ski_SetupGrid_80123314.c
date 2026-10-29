@@ -7,7 +7,7 @@ void Ski_SetupGrid_80123314(void) {
     s16 a;
     s16 b;
 
-    if (D_801403F8_raceFlags & 0x400) {
+    if (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE) {
         n = i = 0;
         D_80179D58_gridOrder[0] = 0;
         D_80179D58_gridOrder[1] = 1;
@@ -23,7 +23,7 @@ void Ski_SetupGrid_80123314(void) {
 
             D_80179D38_rankOrder[i] = D_80179D58_gridOrder[i];
         }
-    } else if (D_801403F8_raceFlags & 0x20) {
+    } else if (D_801403F8_raceFlags & SKI_RACE_TITLE) {
         for (i = 0; i < 5; i++) {
             D_80179D38_rankOrder[i] = 4 - i;
         }

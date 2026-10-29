@@ -43,20 +43,20 @@ void ZakoAI_Type59_Update_8013D770(Zako *obj) {
         obj->collFlags = -0x3EFF;
         obj->attack = 0;
         obj->posY = obj->homeY - 0xD7;
-        obj->flags.w |= 0x200;
+        obj->flags.w |= ZAKO_FLAG_WIDE_CULL;
         obj->anim = 0;
-        obj->flags.w &= ~0x1000;
+        obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
         obj->animFrame = obj->animTable[0].start;
 
         if ((u8)(obj->type - 0x59) < 3) {
-            obj->flags.w |= 0x80000;
+            obj->flags.w |= ZAKO_FLAG_ORBIT_REV;
             obj->animFrame = (obj->animTable[obj->anim].start + obj->animTable[obj->anim].end) >> 1;
         } else {
-            obj->flags.w &= ~0x80000;
+            obj->flags.w &= ~ZAKO_FLAG_ORBIT_REV;
         }
 
         Obj_Countdown_800558AC(obj, 0);
-        obj->flags.w |= 8;
+        obj->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(obj, obj->radius);
@@ -120,7 +120,7 @@ void ZakoAI_Type2F_Update_8013DAEC(Zako *z) {
         z->posY += 100;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     z->velY += 4;

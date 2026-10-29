@@ -479,10 +479,10 @@ u32 Save_ProgressByte_8009648C(u32 idx) {
 s32 Save_SetRaceResult_800964BC(s32 room, s32 result) {
     u16 flags;
 
-    if (room == 0x13) {
+    if (room == ROOM_DIMA1) {
         flags = 1;
 
-        if (result == 8) {
+        if (result == TRANSITION_RESULTS) {
             if (!(D_800DFE90_raceFlags & 0x10)) {
                 D_800EC410_game.coins = D_800EC410_game.coins + 5;
                 flags = 9;
@@ -495,7 +495,7 @@ s32 Save_SetRaceResult_800964BC(s32 room, s32 result) {
     } else {
         flags = 0x100;
 
-        if (result == 8) {
+        if (result == TRANSITION_RESULTS) {
             if (!(D_800DFE90_raceFlags & 0x1000)) {
                 D_800EC410_game.coins = D_800EC410_game.coins + 5;
                 flags = 0x900;
@@ -515,7 +515,7 @@ s32 Save_SetRaceResult_800964BC(s32 room, s32 result) {
 // D_800DFE90_raceFlags, otherwise the high byte. Save_SetRaceResult_800964BC sets 1 on any result and
 // 0x10 on result 8; 8 marks the first result-8 run (the one that adds 5 coins) and is cleared by the next run.
 s32 Save_RaceFlags_80096590(s32 room) {
- if(room==19)return (u8)D_800DFE90_raceFlags;
+ if(room==ROOM_DIMA1)return (u8)D_800DFE90_raceFlags;
  return (D_800DFE90_raceFlags&0xFF00)>>8;
 }
 

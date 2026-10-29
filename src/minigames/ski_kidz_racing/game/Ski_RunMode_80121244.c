@@ -89,7 +89,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
 
         do {
             if (mode != 1) {
-                D_801403F8_raceFlags = 0x400;
+                D_801403F8_raceFlags = SKI_RACE_MATCH_RACE;
             } else {
                 D_801403F8_raceFlags = 0;
             }

@@ -51,7 +51,7 @@ s32 Stage0Demo_LoadRoom0_80136038(void) {
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
     D_800EC410_game.bufIdx = 0;
-    Load_StartTable_80011104(1, 0);
+    Load_StartTable_80011104(LOAD_FROM_ROOM, 0);
     DebugText_Log_8008D144(0, -1);
 
     while (1) {

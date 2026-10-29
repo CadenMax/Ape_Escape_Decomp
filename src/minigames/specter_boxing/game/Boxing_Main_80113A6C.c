@@ -122,7 +122,7 @@ s32 Boxing_Main_80113A6C(void) {
     ResetCallback();
     ResetGraph(0);
     SetGraphDebug(0);
-    SetVideoMode(1);
+    SetVideoMode(MODE_PAL);
     InitGeom();
     Boxing_InitHeap_80111D90();
     Boxing_InitCd_80111EC4();
@@ -301,9 +301,9 @@ s32 Boxing_Main_80113A6C(void) {
     D_80135E20_loadedModel[0] = -1;
     Boxing_InitStickTables_80110E80(0x30, 0x40);
     Snd_SetReverbDepth_80127DAC(0x14, 0x14);
-    D_80146380_boxers[0].id = 0;
+    D_80146380_boxers[0].id = BOXER_ID_BRUNO;
     setbank(0, 0);
-    D_80146380_boxers[1].id = 1;
+    D_80146380_boxers[1].id = BOXER_ID_FUMP;
     setbank(1, 1);
     D_80135E48_player1Boxer = 0;
     D_80135E4C_player2Boxer = 1;
@@ -446,10 +446,10 @@ s32 Boxing_Main_80113A6C(void) {
 
     sv->sum = -m;
     VSync(0);
-    StopRCnt(0xF2000000);
-    StopRCnt(0xF2000001);
-    StopRCnt(0xF2000002);
-    StopRCnt(0xF2000003);
+    StopRCnt(RCntCNT0);
+    StopRCnt(RCntCNT1);
+    StopRCnt(RCntCNT2);
+    StopRCnt(RCntCNT3);
     ResetGraph(3);
     PadStopCom();
     StopCallback();

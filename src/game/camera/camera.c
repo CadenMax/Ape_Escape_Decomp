@@ -1011,7 +1011,7 @@ void Camera_UpdateFollow_800482E0(CameraActor *cam) {
 
 void Camera_EnterLook_800483B8(void) {
     if ((D_800E6990_cameraCtl.lookMode != 1) && (Game_PlayerInControl_8005DCA8() != 0) && (D_800E6990_cameraCtl.locked == 0) && (D_800E6990_cameraCtl.forced == 0)) {
-        if (Boss_RoomId_8005AB20() != 0) {
+        if (Boss_RoomId_8005AB20() != BOSS_NONE) {
             Camera_DenyViewChange_800489AC();
             return;
         }
@@ -1186,7 +1186,7 @@ void Camera_Shake_80048A20(s32 level) {
     if ((D_800E6A10_camShake.timer == 0) || (level >= D_800E6A10_camShake.level)) {
         D_800E6A10_camShake.level = level;
         switch (level) {
-        case 0:
+        case CAMERA_SHAKE_SMALL:
         default:
             D_800E6A10_camShake.timer = 0xA;
             rnd = D_800AE9D0_rand1 * 5 + 1;
@@ -1199,7 +1199,7 @@ void Camera_Shake_80048A20(s32 level) {
             D_800AE9D0_rand1 = rnd;
             D_800E6A10_camShake.ofsZ = ((rnd >> 8) & 3) - 2;
             break;
-        case 1:
+        case CAMERA_SHAKE_MEDIUM:
             D_800E6A10_camShake.timer = 0xB;
             rnd = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = rnd;
@@ -1211,7 +1211,7 @@ void Camera_Shake_80048A20(s32 level) {
             D_800AE9D0_rand1 = rnd;
             D_800E6A10_camShake.ofsZ = ((rnd >> 8) & 7) - 4;
             break;
-        case 2:
+        case CAMERA_SHAKE_LARGE:
             D_800E6A10_camShake.timer = 0xC;
             rnd = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = rnd;

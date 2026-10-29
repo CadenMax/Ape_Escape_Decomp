@@ -170,7 +170,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
     case 0x1000:
         body = MDL(3);
         break;
-    case 0x10:
+    case BOXING_GAME_TRAINING:
     case 0x1010:
         body = MDL(7);
         break;

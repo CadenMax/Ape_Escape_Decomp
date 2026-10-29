@@ -22,7 +22,7 @@ s32 Mechanism_BossGateInit_8013D000(Mechanism *e) {
     e->unk6 = 0;
     e->state = e->unk8;
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags |= 0x8000;
+    obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     model = e->unkC;
     if (model >= 0) {
         D_800B4E24_roomModels[model].areaMask = 0;
@@ -41,7 +41,7 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
             e->state = 1;
             e->unk6 = 0;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
-            obj->flags &= 0x7FFF;
+            obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
 
             if (e->unkC >= 0) {
                 D_800B4E24_roomModels[e->unkC].areaMask = 0xFFFF;
@@ -62,7 +62,7 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
         if (D_800EC2C4_playerPosX >= -0x1BF) {
             e->state = 3;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
-            obj->flags &= 0x7FFF;
+            obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
 
             if (e->unkC >= 0) {
                 D_800B4E24_roomModels[e->unkC].areaMask = 0xFFFF;
@@ -75,13 +75,13 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
         if (D_800E6A7E_zako0Status == 1) {
             e->state = 4;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
-            obj->flags |= 0x8000;
+            obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
 
             if (e->unkC >= 0) {
                 D_800B4E24_roomModels[e->unkC].areaMask = 0;
             }
 
-            Sound_StopAndUnload_800870A8(2);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_NONE);
             Cutscene_Request_8009B890(8);
         }
         break;

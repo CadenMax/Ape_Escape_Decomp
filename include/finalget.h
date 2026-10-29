@@ -171,4 +171,10 @@ typedef struct FinalGetDebris {
 // src/overlays/final_get/final_get.c
 extern void FinalGet_BossStartFight_8013F370(void);
 
+// FinalGetCtl.state (FinalGet_SetBossState_8013F398) values watched in the game (verified.tsv bns.0BC000, level game).
+// The others stay numbers.
+#define FINALGET_BOSS_STATE_CHARGE 0x0B       // the charge lines pulled into the boss (FinalGet_ChargeLinesSpawn)
+#define FINALGET_BOSS_STATE_FALL 0x13         // the hit boss falls and crashes
+#define FINALGET_BOSS_STATE_PHASE2_START 0x14 // phase 2 begins; `state >= 0x14` is the phase-2 test
+
 #endif

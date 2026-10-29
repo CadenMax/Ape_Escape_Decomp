@@ -84,7 +84,7 @@ s16 Boxing_RunTraining_80116D74(void) {
                     }
                 }
 
-                if (!(D_80135D08_gameFlags & 0xC000)) {
+                if (!(D_80135D08_gameFlags & (BOXING_GAME_BOXER0_LOST | BOXING_GAME_BOXER1_LOST))) {
                     continue;
                 }
             }

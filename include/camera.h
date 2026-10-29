@@ -321,4 +321,11 @@ extern SVECTOR D_800F4670_cameraEye[2];
 #endif
 extern u8 D_800F4678_cameraAt[];
 
+// Camera_Shake_80048A20's level (also Zako_ShakeCamera_800553EC's, passed straight on). Code-proof (camera.c): level 0
+// shakes 10 frames by +-2 (x/z) / +-4 (y), level 1 11 frames by +-4 / +-8, level 2 12 frames by +-8 / +-16, and a
+// higher level replaces a running lower one. Level 0 at a hit was watched in the game (verified.tsv 80048A20).
+#define CAMERA_SHAKE_SMALL 0
+#define CAMERA_SHAKE_MEDIUM 1
+#define CAMERA_SHAKE_LARGE 2
+
 #endif

@@ -243,7 +243,7 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
         }
     }
 
-    if ((e->state == 1) && ((e->contact >> 28) == 1)) {
+    if ((e->state == 1) && ((e->contact >> 28) == CONTACT_PLAYER)) {
         sel = (e->anim == 0) ? 6 : 3;
         ZakoAI_Type37_SetAnim_8013D080(e, sel);
         e->monkeySignal = 0;
@@ -251,7 +251,7 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
     }
 
     switch (e->monkeySignal) {
-    case 1:
+    case ZAKO_SIGNAL_MONKEY_ENTER_NODE:
         flags = e->flags.w;
         if (!(flags & 1)) {
             e->flags.w = flags | 1;
@@ -264,7 +264,7 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
             }
         }
         break;
-    case 3:
+    case ZAKO_SIGNAL_MONKEY_IN_PLACE:
         if ((e->anim - 3) >= 2U) {
             D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
             sel = ((s32) (((u32) (D_800AE9D2_rand2 >> 8) * 5) >> 7) < 5) ? 3 : 4;
@@ -284,7 +284,7 @@ void ZakoAI_Type37_Init_8013D274(Zako *obj) {
     obj->height = -0x14A;
     obj->radius = 0xA0;
     obj->attack = 0;
-    obj->flags.w &= ~0x1000;
+    obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
     obj->flags.w &= ~1;
 
     if (obj->pathLen != 0) {
@@ -301,7 +301,7 @@ void ZakoAI_Type37_Update_8013D300(Zako *z) {
 
     if (((z->flags.w >> 3) & 1) == 0) {
         ((void (*)(void))ZakoAI_Type37_Init_8013D274)();
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
@@ -343,7 +343,7 @@ void ZakoAI_Type11_AddHitSphere_8013D430(Zako *z, s32 back, s16 attack, s16 coll
 
 // declared int but has no return statement
 int ZakoAI_Type11_CheckGrab_8013D4C8(Zako *z) {
-    if (Zako_PopHitResult_8005830C(z, 0) == 6) {
+    if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
         z->state = 2;
         z->anim = 1;
         z->animFrame = z->animTable[1].start;
@@ -471,7 +471,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         z->flags.w &= ~0x800;
         z->anim = 0;
         z->animFrame = z->animTable[z->anim].start;
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
@@ -632,7 +632,7 @@ void ZakoAI_Type2D_Update_8013DE78(Zako *actor) {
         Zako_InitOrbit_80055F3C(actor, 0x13);
         actor->anim = 0;
         actor->animFrame = actor->animTable[0].start;
-        actor->flags.w |= 8;
+        actor->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(actor, actor->radius);
@@ -844,14 +844,14 @@ void ZakoAI_Type4E_CheckHit_8013E688(Zako *z) {
     u16 pos[3];
     Unk8013E688 *shape;
 
-    if ((z->contact >> 0x1C) == 0xB) {
-        shape = (Unk8013E688 *)Collision_GetShape_800721D0((u16) z->contact & 0xFFF);
+    if ((z->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK) {
+        shape = (Unk8013E688 *)Collision_GetShape_800721D0((u16) z->contact & CONTACT_NODE_MASK);
         pos[0] = shape->x;
         pos[1] = shape->y;
         pos[2] = shape->z;
         Effect_Hit_8006B42C((s32)pos);
         Obj_PlaySE_80055424(z, 0xB7);
-        Zako_TakeDamage_800525C0(z, Collision_GetShape_800721D0((u16) z->contact & 0xFFF));
+        Zako_TakeDamage_800525C0(z, Collision_GetShape_800721D0((u16) z->contact & CONTACT_NODE_MASK));
         z->hitFlash = 0x14;
 
         if (z->life == 0) {
@@ -922,11 +922,11 @@ void ZakoAI_Type4E_Init_8013E8A8(Zako *z) {
     z->height = 0x30C;
     z->collFlags = -0x3F00;
     z->attack = 0;
-    z->flags.w &= ~0x1000;
+    z->flags.w &= ~ZAKO_FLAG_HITTABLE;
     z->life = 0x24;
     z->flags.w &= ~0x8000;
     z->loopSE = -1;
-    z->flags.w |= 0x2000;
+    z->flags.w |= ZAKO_FLAG_HAS_ATTACH;
     z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 0xA, 0x78);
     z->attach1 = (s32)Zako_AllocAttachPoint_80057160(z, 9, 0x6F);
     Zako_SpawnType_80056BE4(0x50, 0, z->slot);
@@ -954,7 +954,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
 
     if (((z->flags.w >> 3) & 1) == 0) {
         ZakoAI_Type4E_Init_8013E8A8(z);
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
@@ -985,7 +985,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
     case 1:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
 
-        if (z->monkeySignal == 1) {
+        if (z->monkeySignal == ZAKO_SIGNAL_MONKEY_ENTER_NODE) {
             z->state = 2;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
@@ -1089,7 +1089,7 @@ void ZakoAI_Type50_Slam_8013EEB8(Zako *obj) {
     Vec3s pos;
     s32 i;
 
-    Camera_Shake_80048A20(0);
+    Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
     pos.x = obj->posX;
     pos.y = obj->posY;
     pos.z = obj->posZ;
@@ -1117,7 +1117,7 @@ void ZakoAI_Type50_CheckHit_8013F020(Zako *obj) {
     s32 i;
     u16 t;
 
-    if ((obj->contact >> 28) == 0xB && D_80143168_type4EHitCooldown == 0) {
+    if ((obj->contact >> 28) == CONTACT_HIT_BY_ATTACK && D_80143168_type4EHitCooldown == 0) {
         if (obj->unk8F == 0) {
             D_80143160_type4EPartHits |= 1;
         } else {
@@ -1244,7 +1244,7 @@ void ZakoAI_Type50_Init_8013F608(Zako *z) {
     z->drops = 7;
     z->size = 0;
     z->countdown = 0;
-    z->flags.w = z->flags.w & ~0x1000;
+    z->flags.w = z->flags.w & ~ZAKO_FLAG_HITTABLE;
     z->unk8F = D_800E7860_zakoGen.live;
     D_800E7860_zakoGen.live = D_800E7860_zakoGen.live + 1;
     z->anim = 0;
@@ -1270,7 +1270,7 @@ void ZakoAI_Type50_Update_8013F71C(Zako *z) {
 
     if (!((z->flags.w >> 3) & 1)) {
         ZakoAI_Type50_Init_8013F608(z);
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
@@ -1416,7 +1416,7 @@ void ZakoAI_Type52_Zap_8013FAF4(Zako *obj, SVECTOR *pos) {
     }
 
     if (!(obj->flags.w & 1)) {
-        if (Zako_PopHitResult_8005830C(obj, 0) == 6) {
+        if (Zako_PopHitResult_8005830C(obj, 0) == CONTACT_ATTACK_LANDED) {
             obj->flags.w |= 1;
             Obj_Countdown_800558AC(obj, 0x1E);
         } else {
@@ -1543,7 +1543,7 @@ void ZakoAI_Type52_ReturnToStart_80140150(Zako *self) {
     // dz * 2, not dz * dz: that is what the matched code computes
     if (dz * 2 + dx * dx < 0x190) {
         self->pathIdx = 1;
-        self->flags.w &= ~0x40;
+        self->flags.w &= ~ZAKO_FLAG_PATH_BACK;
         self->posX = target->vx;
         self->posZ = target->vz;
         self->state = 1;
@@ -1563,9 +1563,9 @@ void ZakoAI_Type52_Init_80140214(Zako *self) {
     self->radius = 0x10E;
     self->flags.w |= 0x10000;
     self->unkA8 = 0;
-    self->flags.w |= 0x200;
+    self->flags.w |= ZAKO_FLAG_WIDE_CULL;
     self->unk8F = 0;
-    self->flags.w &= ~0x40;
+    self->flags.w &= ~ZAKO_FLAG_PATH_BACK;
     self->pathIdx = 1;
 
     if (self->pathLen != 0) {
@@ -1594,7 +1594,7 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
 
     if (!((obj->flags.w >> 3) & 1)) {
         ZakoAI_Type52_Init_80140214(obj);
-        obj->flags.w |= 8;
+        obj->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(obj, obj->radius);
@@ -1678,7 +1678,7 @@ void ZakoAI_Type3E_Die_8014055C(s32 z) {
 }
 
 void ZakoAI_Type3E_CheckHit_801405AC(Zako *z) {
-    if ((z->contact >> 0x1C) == 0xB) {
+    if ((z->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK) {
         ((void (*)(void))ZakoAI_Type3E_StopLoopSE_80140538)();
         Zako_TakeHit_80052600(z);
         Zako_PlayHitEffect_80052884(z);
@@ -1732,7 +1732,7 @@ void ZakoAI_Type3E_Init_80140760(Zako *obj) {
     obj->height = n;
     obj->orbitAngle = 0;
     obj->drops = 0;
-    obj->flags.w &= ~0x1000;
+    obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
     ((void (*)(void))ZakoAI_Type3E_StartLoopSE_80140504)();
     Zako_InitOrbit_80055F3C(obj, n);
     obj->anim = 0;
@@ -1746,7 +1746,7 @@ void ZakoAI_Type3E_Update_801407F8(Zako *z) {
 
     if (!((z->flags.w >> 3) & 1)) {
         ((void (*)(void))ZakoAI_Type3E_Init_80140760)();
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     switch (z->state) {
@@ -1767,7 +1767,7 @@ void ZakoAI_Type3E_Update_801407F8(Zako *z) {
     case 2:
         ZakoAI_Type3E_ChasePlayer_80140684(z);
 
-        if (Zako_PopHitResult_8005830C(z, 0) == 6) {
+        if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
             ZakoAI_Type3E_Die_8014055C((s32)z);
             return;
         }
@@ -1836,13 +1836,13 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         obj->velY = 0;
         obj->velX = 0;
         obj->orbitAngle = 0;
-        obj->flags.w &= ~0x1000;
+        obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
         obj->pathIdx = 1;
-        obj->flags.w &= ~0x40;
+        obj->flags.w &= ~ZAKO_FLAG_PATH_BACK;
         Zako_WarpToPathPoint_80058658((int)obj, 0);
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
-        obj->flags.w |= 8;
+        obj->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(obj, obj->radius);
@@ -1936,15 +1936,15 @@ void ZakoAI_Type19_Update_80140F9C(Zako *p) {
         p->state = 1;
         p->shadowSize = 0;
         p->anim = 0;
-        p->flags.w = p->flags.w & ~0x1000;
+        p->flags.w = p->flags.w & ~ZAKO_FLAG_HITTABLE;
         p->animFrame = p->animTable[0].start;
         Zako_DisableCollision_80051E54(p);
         Zako_SetTypeModel_80052058(p, 0x84);
         p->scaleX = 0;
-        p->flags.w = p->flags.w | 8;
+        p->flags.w = p->flags.w | ZAKO_FLAG_INIT;
     }
 
-    if (p->monkeySignal == 1) {
+    if (p->monkeySignal == ZAKO_SIGNAL_MONKEY_ENTER_NODE) {
         p->state = 2;
         p->anim = 1;
         p->animFrame = p->animTable[1].start;
@@ -2004,7 +2004,7 @@ void ZakoAI_Type32_Update_801411B8(Zako *z) {
         z->anim = 0;
         z->flags.w |= 0x10000;
         z->animFrame = z->animTable[0].start;
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
@@ -2112,7 +2112,7 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->animFrame = obj->animTable[obj->anim].start + (obj->slot * 17) % (obj->animTable[obj->anim].end - obj->animTable[obj->anim].start);
-        obj->flags.w |= 8;
+        obj->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(obj, obj->radius);

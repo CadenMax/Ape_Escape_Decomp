@@ -47,7 +47,7 @@ void Ski_InitRaceHud_80102018(void) {
         {
             s16 ua;
 
-            if (!(D_801403F8_raceFlags & 0x400)) {
+            if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
                 ua = 0xC;
                 x = 0x130;
                 q1->y0 = ua;

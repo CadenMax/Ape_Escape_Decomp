@@ -119,147 +119,147 @@ s32 Card_Request_80010000(s32 op, s32 unused) {
     s32 info2;
 
     switch (op) {
-    case 7:
+    case CARD_OP_CLEAR_SLOTS:
         Card_ClearSlots_80010720((CardFileSlot *)&D_800E1940_cardFile);
         break;
-    case 0:
-    case 10:
-    case 17:
+    case CARD_OP_ACCEPT_SYS:
+    case CARD_OP_ACCEPT_PKT:
+    case CARD_OP_ACCEPT:
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
-        D_800E3940_card.status = 1;
+        D_800E3940_card.status = CARD_STATUS_BUSY;
         MemCardAccept(0);
         break;
-    case 4:
-    case 11:
-    case 16:
+    case CARD_OP_EXIST_SYS:
+    case CARD_OP_EXIST_PKT:
+    case CARD_OP_EXIST:
         if (MemCardSync(1, &info, &info2) < 0) {
             D_800E3940_card.op = op;
-            D_800E3940_card.status = 1;
+            D_800E3940_card.status = CARD_STATUS_BUSY;
             MemCardExist(0);
         }
         break;
-    case 1:
+    case CARD_OP_READ_SYS:
         Card_ClearSlots_80010720((CardFileSlot *)&D_800E1940_cardFile);
         D_800E3940_card.op = op;
-        D_800E3940_card.status = 1;
+        D_800E3940_card.status = CARD_STATUS_BUSY;
         MemCardReadFile(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x2000);
         break;
-    case 12:
+    case CARD_OP_READ_PKT:
         D_800E3940_card.op = op;
-        D_800E3940_card.status = 1;
+        D_800E3940_card.status = CARD_STATUS_BUSY;
         MemCardReadFile(0, D_800A38E0_cardPktName, &D_800E1940_cardFile, 0, 0x180);
         break;
-    case 5:
+    case CARD_OP_CREATE_SYS:
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
-        D_800E3940_card.status = 1;
+        D_800E3940_card.status = CARD_STATUS_BUSY;
 
         switch (MemCardCreateFile(0, D_800A38D0_cardSysName, 1)) {
         case McErrNone:
-            D_800E3940_card.status = 0;
+            D_800E3940_card.status = CARD_STATUS_OK;
             break;
         case McErrCardNotExist:
-            D_800E3940_card.status = -7;
+            D_800E3940_card.status = CARD_STATUS_NO_CARD;
             break;
         case McErrCardInvalid:
             Card_Retry_800106C4();
             break;
         case McErrNotFormat:
-            D_800E3940_card.status = -8;
+            D_800E3940_card.status = CARD_STATUS_UNFORMATTED;
             break;
         case McErrAlreadyExist:
-            D_800E3940_card.status = -6;
+            D_800E3940_card.status = CARD_STATUS_FILE_EXISTS;
             break;
         case McErrBlockFull:
-            D_800E3940_card.status = -4;
+            D_800E3940_card.status = CARD_STATUS_FULL;
             break;
         }
 
-        if (D_800E3940_card.status != 0) {
+        if (D_800E3940_card.status != CARD_STATUS_OK) {
             return -1;
         }
 
         Card_BuildHeader_8001088C();
         MemCardWriteFile(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x100);
         break;
-    case 2:
+    case CARD_OP_WRITE_SYS:
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
-        D_800E3940_card.status = 1;
+        D_800E3940_card.status = CARD_STATUS_BUSY;
         Card_BuildHeader_8001088C();
         MemCardWriteFile(0, D_800A38D0_cardSysName, &D_800E1940_cardFile, 0, 0x2000);
         break;
-    case 13:
+    case CARD_OP_CREATE_PKT:
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
-        D_800E3940_card.status = 1;
+        D_800E3940_card.status = CARD_STATUS_BUSY;
 
         switch (MemCardCreateFile(0, D_800A38E0_cardPktName, 0xC)) {
         case McErrNone:
-            D_800E3940_card.status = 0;
+            D_800E3940_card.status = CARD_STATUS_OK;
             break;
         case McErrCardNotExist:
-            D_800E3940_card.status = -7;
+            D_800E3940_card.status = CARD_STATUS_NO_CARD;
             break;
         case McErrCardInvalid:
             Card_Retry_800106C4();
             break;
         case McErrNotFormat:
-            D_800E3940_card.status = -8;
+            D_800E3940_card.status = CARD_STATUS_UNFORMATTED;
             break;
         case McErrAlreadyExist:
-            D_800E3940_card.status = -6;
+            D_800E3940_card.status = CARD_STATUS_FILE_EXISTS;
             break;
         case McErrBlockFull:
-            D_800E3940_card.status = -4;
+            D_800E3940_card.status = CARD_STATUS_FULL;
             break;
         }
 
-        if (D_800E3940_card.status != 0) {
+        if (D_800E3940_card.status != CARD_STATUS_OK) {
             return -1;
         }
 
         MemCardWriteFile(0, D_800A38E0_cardPktName, D_800E3940_card.pktData, 0, 0x18000);
         break;
-    case 14:
+    case CARD_OP_WRITE_PKT:
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
-        D_800E3940_card.status = 1;
+        D_800E3940_card.status = CARD_STATUS_BUSY;
         MemCardWriteFile(0, D_800A38E0_cardPktName, D_800E3940_card.pktData, 0, 0x18000);
         break;
-    case 15:
+    case CARD_OP_WRITE_PKT_HEAD:
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
-        D_800E3940_card.status = 1;
+        D_800E3940_card.status = CARD_STATUS_BUSY;
         MemCardWriteFile(0, D_800A38E0_cardPktName, D_800E3940_card.pktData, 0, 0x180);
         break;
-    case 3:
+    case CARD_OP_FORMAT:
         MemCardSync(0, &info, &info2);
         D_800E3940_card.op = op;
-        D_800E3940_card.status = 1;
+        D_800E3940_card.status = CARD_STATUS_BUSY;
 
         switch (MemCardFormat(0)) {
         case McErrNone:
-            D_800E3940_card.status = 0;
+            D_800E3940_card.status = CARD_STATUS_OK;
             break;
         case McErrCardNotExist:
-            D_800E3940_card.status = -7;
+            D_800E3940_card.status = CARD_STATUS_NO_CARD;
             break;
         case McErrCardInvalid:
             Card_Retry_800106C4();
             break;
         }
         break;
-    case 8:
+    case CARD_OP_SET_CALLBACK:
         MemCardSync(0, &info, &info2);
         MemCardCallback(Card_Callback_800104E0);
         break;
-    case 9:
+    case CARD_OP_CLEAR_CALLBACK:
         MemCardSync(0, &info, &info2);
         MemCardCallback(0);
         break;
-    case 6:
+    case CARD_OP_NONE:
         break;
     }
 
@@ -271,21 +271,21 @@ void Card_Callback_800104E0(s32 op, u32 result) {
     case McFuncExist:
         switch (result) {
         case McErrNone:
-            D_800E3940_card.status = 0;
+            D_800E3940_card.status = CARD_STATUS_OK;
             break;
         case McErrCardNotExist:
-            D_800E3940_card.status = -7;
+            D_800E3940_card.status = CARD_STATUS_NO_CARD;
             break;
         case McErrCardInvalid:
             Card_Retry_800106C4();
             break;
         case McErrNewCard:
-            if (D_800E3940_card.op == 4) {
-                Card_Request_80010000(0, 0);
-            } else if (D_800E3940_card.op == 0xB) {
-                Card_Request_80010000(0xA, 0);
+            if (D_800E3940_card.op == CARD_OP_EXIST_SYS) {
+                Card_Request_80010000(CARD_OP_ACCEPT_SYS, 0);
+            } else if (D_800E3940_card.op == CARD_OP_EXIST_PKT) {
+                Card_Request_80010000(CARD_OP_ACCEPT_PKT, 0);
             } else {
-                Card_Request_80010000(0x11, 0);
+                Card_Request_80010000(CARD_OP_ACCEPT, 0);
             }
             break;
         }
@@ -293,25 +293,25 @@ void Card_Callback_800104E0(s32 op, u32 result) {
     case McFuncAccept:
         switch (result) {
         case McErrNone:
-            D_800E3940_card.status = 0;
+            D_800E3940_card.status = CARD_STATUS_OK;
             break;
         case McErrCardNotExist:
-            D_800E3940_card.status = -7;
+            D_800E3940_card.status = CARD_STATUS_NO_CARD;
             break;
         case McErrCardInvalid:
             Card_Retry_800106C4();
             break;
         case McErrNewCard:
-            if (D_800E3940_card.op == 0) {
-                Card_Request_80010000(1, 0);
-            } else if (D_800E3940_card.op == 0xA) {
-                Card_Request_80010000(0xC, 0);
+            if (D_800E3940_card.op == CARD_OP_ACCEPT_SYS) {
+                Card_Request_80010000(CARD_OP_READ_SYS, 0);
+            } else if (D_800E3940_card.op == CARD_OP_ACCEPT_PKT) {
+                Card_Request_80010000(CARD_OP_READ_PKT, 0);
             } else {
-                D_800E3940_card.status = 0;
+                D_800E3940_card.status = CARD_STATUS_OK;
             }
             break;
         case McErrNotFormat:
-            D_800E3940_card.status = -8;
+            D_800E3940_card.status = CARD_STATUS_UNFORMATTED;
             break;
         }
         break;
@@ -319,26 +319,26 @@ void Card_Callback_800104E0(s32 op, u32 result) {
     case McFuncReadData:
         switch (result) {
         case McErrNone:
-            D_800E3940_card.status = 0;
+            D_800E3940_card.status = CARD_STATUS_OK;
             MemCardClose();
             break;
         case McErrCardNotExist:
-            D_800E3940_card.status = -7;
+            D_800E3940_card.status = CARD_STATUS_NO_CARD;
             break;
         case McErrCardInvalid:
             Card_Retry_800106C4();
             break;
         case McErrNewCard:
-            if (D_800E3940_card.op == 1) {
-                Card_Request_80010000(1, 0);
+            if (D_800E3940_card.op == CARD_OP_READ_SYS) {
+                Card_Request_80010000(CARD_OP_READ_SYS, 0);
             } else {
-                Card_Request_80010000(0xC, 0);
+                Card_Request_80010000(CARD_OP_READ_PKT, 0);
             }
             break;
         case McErrNotFormat:
             break;
         case McErrFileNotExist:
-            D_800E3940_card.status = -5;
+            D_800E3940_card.status = CARD_STATUS_NO_FILE;
             break;
         }
         break;
@@ -346,22 +346,22 @@ void Card_Callback_800104E0(s32 op, u32 result) {
     case McFuncWriteData:
         switch (result) {
         case McErrNone:
-            D_800E3940_card.status = 0;
+            D_800E3940_card.status = CARD_STATUS_OK;
             MemCardClose();
             break;
         case McErrCardNotExist:
-            D_800E3940_card.status = -7;
+            D_800E3940_card.status = CARD_STATUS_NO_CARD;
             break;
         case McErrCardInvalid:
             Card_Retry_800106C4();
             break;
         case McErrNewCard:
-            Card_Request_80010000(1, 0);
+            Card_Request_80010000(CARD_OP_READ_SYS, 0);
             break;
         case McErrNotFormat:
             break;
         case McErrFileNotExist:
-            D_800E3940_card.status = -5;
+            D_800E3940_card.status = CARD_STATUS_NO_FILE;
             break;
         }
         break;
@@ -375,7 +375,7 @@ s32 Card_Retry_800106C4(void) {
     D_800E3940_card.retries = tries;
 
     if (tries >= 6) {
-        D_800E3940_card.status = -1;
+        D_800E3940_card.status = CARD_STATUS_FAILED;
         D_800E3940_card.retries = 0;
     } else {
         Card_Request_80010000(D_800E3940_card.op, 0);

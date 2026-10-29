@@ -31,13 +31,13 @@ s32 CdInit_8010DD20(void) {
 }
 
 static void LibCd_def_cbsync_8010DDA4(u8 intr, u8 *result) {
-    DeliverEvent(0xF0000003, 0x20);
+    DeliverEvent(HwCdRom, EvSpCOMP);
 }
 
 static void LibCd_def_cbready_8010DDCC(u8 intr, u8 *result) {
-    DeliverEvent(0xF0000003, 0x40);
+    DeliverEvent(HwCdRom, EvSpDR);
 }
 
 static void LibCd_def_cbread_8010DDF4(u8 intr, u8 *result) {
-    DeliverEvent(0xF0000003, 0x40);
+    DeliverEvent(HwCdRom, EvSpDR);
 }

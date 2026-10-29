@@ -337,7 +337,7 @@ void Effect_StartLightColumn_8006B37C(Bytes8 *pos) {
     Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D08_ringTemplate1, 2, 0, 0);
     ((LightColumnBytes *)&D_800BAE28_lightColumn)->pos = *pos;
     D_800BAE28_lightColumn.timer = 0x10F;
-    Camera_Shake_80048A20(1);
+    Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
     Sound_PlaySE_800878D0(0xA7);
 }
 
@@ -375,7 +375,7 @@ void Effect_Explosion_8006B450(s16 x, s16 y, s16 z) {
         Effect_Spawn_80069918(7, &pos);
     }
 
-    Camera_Shake_80048A20(1);
+    Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
 }
 
 // Ground impact at (x, z), 0x10 above the ground height under (x, y, z): ring template D_800B1CB4_ringTemplates (Effect_SpawnRings_800702E4, laid flat), Camera_Shake(1), 25 scattered effect 0x16.
@@ -389,7 +389,7 @@ void Effect_GroundImpact_8006B5D0(s16 x, s16 y, s16 z) {
     pos.vy = gy;
     pos.vz = z;
     Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1CB4_ringTemplates, 1, 4, 0);
-    Camera_Shake_80048A20(1);
+    Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
     i = 0x18;
     do {
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;

@@ -509,21 +509,21 @@ void Banana_GameScoreStep_80105DC0(BananaGame *o) {
             // goto penalty / c3: cases share the penalty tails; copying them into each case changes the code; needed for the byte match
             goto penalty;
         case 1:
-            if (!(o->hi.match[i] & 4) || o->hi.pattern[o->hi.stepIndex].arm[i].dst == 0) {
+            if (!(o->hi.match[i] & BANANA_MATCH_MOVE) || o->hi.pattern[o->hi.stepIndex].arm[i].dst == 0) {
                 goto penalty;
             }
 
             o->hi.pointLast -= D_801163B0_posePenalty[Banana_GameArmDirDistance_80105FE8(o, i, 1)];
             break;
         case 2:
-            if (!(o->hi.match[i] & 4)) {
+            if (!(o->hi.match[i] & BANANA_MATCH_MOVE)) {
                 goto penalty;
             }
 
             o->hi.pointLast -= D_801163BC_turnPenalty[Banana_GameArmDirDistance_80105FE8(o, i, -1)];
             break;
         case 3:
-            if (o->hi.match[i] & 4) {
+            if (o->hi.match[i] & BANANA_MATCH_MOVE) {
                 goto c3;
             }
 
@@ -571,17 +571,17 @@ void Banana_GameCheckStep_80106090(BananaGame *o) {
 
     if (o->hi.moveDone == 0) {
         switch (o->dancers[2].move) {
-        case 1:
+        case BANANA_MOVE_LIFT_FOOT0:
             if (y == 1) {
                 o->hi.moveDone = 1;
             }
             break;
-        case 2:
+        case BANANA_MOVE_LIFT_FOOT1:
             if (y == o->dancers[2].move) {
                 o->hi.moveDone = 1;
             }
             break;
-        case 3:
+        case BANANA_MOVE_JUMP:
             if (y == o->dancers[2].move) {
                 o->hi.moveDone = 1;
             }
@@ -600,29 +600,29 @@ void Banana_GameCheckStep_80106090(BananaGame *o) {
         e2 = e;
 
         if (e->dir == o->hi.pattern[o->hi.stepIndex].arm[i].dst) {
-            o->hi.match[i] = 1;
+            o->hi.match[i] = BANANA_MATCH_POS;
         }
 
-        if (e->state == 1) {
+        if (e->state == BANANA_ARM_INPUT_SHAKE) {
             o->hi.match[i] |= 2;
         }
 
         switch (e2->prev) {
-        case 1:
+        case BANANA_ARM_INPUT_SHAKE:
             break;
         case 2:
             if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == 2) {
-                o->hi.match[i] |= 4;
+                o->hi.match[i] |= BANANA_MATCH_MOVE;
             }
             break;
         case 3:
             if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == 3) {
-                o->hi.match[i] |= 4;
+                o->hi.match[i] |= BANANA_MATCH_MOVE;
             }
             break;
         case 4:
             if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == 1) {
-                o->hi.match[i] |= 4;
+                o->hi.match[i] |= BANANA_MATCH_MOVE;
             }
             break;
         }
@@ -650,13 +650,13 @@ void Banana_GameDrawDebug_80106298(BananaGame *o, s32 disp) {
     Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 11, 6, (u8 *)buf, 0);
     sprintf(buf, D_80100118_timingFmt, o->hi.timing);
     Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 9, 7, (u8 *)buf, 0);
-    sprintf(buf, D_80100124_leftMoveFmt, (o->hi.match[0] & 4) ? D_80118CE4_okStr : D_80118CE8_ngStr);
+    sprintf(buf, D_80100124_leftMoveFmt, (o->hi.match[0] & BANANA_MATCH_MOVE) ? D_80118CE4_okStr : D_80118CE8_ngStr);
     Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 22, 2, (u8 *)buf, 0);
-    sprintf(buf, D_80100134_posFmt, (o->hi.match[0] & 1) ? D_80118CE4_okStr : D_80118CE8_ngStr);
+    sprintf(buf, D_80100134_posFmt, (o->hi.match[0] & BANANA_MATCH_POS) ? D_80118CE4_okStr : D_80118CE8_ngStr);
     Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 29, 3, (u8 *)buf, 0);
-    sprintf(buf, D_80100140_rightMoveFmt, (o->hi.match[1] & 4) ? D_80118CE4_okStr : D_80118CE8_ngStr);
+    sprintf(buf, D_80100140_rightMoveFmt, (o->hi.match[1] & BANANA_MATCH_MOVE) ? D_80118CE4_okStr : D_80118CE8_ngStr);
     Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 22, 4, (u8 *)buf, 0);
-    sprintf(buf, D_80100134_posFmt, (o->hi.match[1] & 1) ? D_80118CE4_okStr : D_80118CE8_ngStr);
+    sprintf(buf, D_80100134_posFmt, (o->hi.match[1] & BANANA_MATCH_POS) ? D_80118CE4_okStr : D_80118CE8_ngStr);
     Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 29, 5, (u8 *)buf, 0);
     sprintf(buf, D_80100150_pointLastFmt, o->hi.pointLast);
     Banana_DebugTextPrint_80107338(&o->debugText, (BananaDisp *)disp, 22, 7, (u8 *)buf, 0);

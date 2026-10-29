@@ -111,20 +111,20 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     s16 cmp;
     SkiGate *tbl;
 
-    if ((D_801403F8_raceFlags & 0x10) && (D_80140434_padPressed & PAD_L2)) {
+    if ((D_801403F8_raceFlags & SKI_RACE_REPLAY) && (D_80140434_padPressed & PAD_L2)) {
         D_80140490_camRacer = (D_80140490_camRacer + 1) % 5;
     }
 
     obj = &D_80141E30_racers[D_80140490_camRacer];
 
-    switch (D_801403F8_raceFlags & 0x70) {
+    switch (D_801403F8_raceFlags & (SKI_RACE_REPLAY | SKI_RACE_TITLE | SKI_RACE_RACING)) {
     default:
         p = &tmp;
         p->dx = D_8013906C_sinTable[(obj->heading >> 8) & 0x3FF];
         mode = 8;
         p->dz = D_8013906C_sinTable[((obj->heading >> 8) + 0x100) & 0x3FF];
         break;
-    case 0x20:
+    case SKI_RACE_TITLE:
         tbl = D_80140474_gates;
         p = &D_801404A0_camPoints[(u8)tbl[obj->gate].camIdx];
         mode = p->flags & 0xF;
@@ -157,7 +157,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             }
         }
         break;
-    case 0x10:
+    case SKI_RACE_REPLAY:
         p = &D_801404A0_camPoints[(u8)D_80140474_gates[obj->gate].camIdx];
         mode = p->flags & 0xF;
         break;
@@ -169,7 +169,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         i = D_801403B0_pad2Held;
     }
 
-    if ((i & (PAD_L1 | PAD_R1)) == (PAD_L1 | PAD_R1) && (D_801403F8_raceFlags & 0x40)) {
+    if ((i & (PAD_L1 | PAD_R1)) == (PAD_L1 | PAD_R1) && (D_801403F8_raceFlags & SKI_RACE_RACING)) {
         {
             s32 ox;
             s32 oz;
@@ -503,7 +503,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     }
 
     if (mode != D_8014048C_camMode) {
-        D_801403F8_raceFlags |= 0x200;
+        D_801403F8_raceFlags |= SKI_RACE_CAMERA_MODE_CHANGED;
     }
 
     D_8014048C_camMode = mode;

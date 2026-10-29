@@ -208,7 +208,7 @@ void Effect_UpdateRings_8006FF48(void) {
         p->r1Step = p->r1Step * 15 / 16;
         p->r2Step = p->r2Step * 15 / 16;
 
-        if (p->shape != 0 && (p->shape->contact >> 28) == 6) {
+        if (p->shape != 0 && (p->shape->contact >> 28) == CONTACT_ATTACK_LANDED) {
             p->addShape = 0;
             continue;
         }
@@ -228,7 +228,7 @@ void Effect_UpdateRings_8006FF48(void) {
         p->shape->height = r;
         p->shape->attack = p->unk4C | 1;
         p->shape->flags = 0x200;
-        Collision_Set_80071EA4(0x10, p->shape, 0);
+        Collision_Set_80071EA4(COLLISION_RING, p->shape, 0);
     }
 }
 

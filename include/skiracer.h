@@ -82,4 +82,9 @@ typedef struct SkiRacer {
     SkiLoopSound *loopSounds[2]; // 0x78 the racer's loop-sound sources; both point at the same entry except for the two grid-order racers when raceFlags & 0x400 (Ski_AssignLoopSounds_80112214)
 } SkiRacer;
 
+// SkiRacer.flags, code-proof: set only when the racer's lap count reaches the course laps (Ski_UpdateRacer_80112690), and the
+// first key of Ski_CompareRacers_80101F3C ("finished flag 0x4000 then race time", verified.tsv codeproof). The other
+// bits stay numbers.
+#define SKI_RACER_FINISHED 0x4000
+
 #endif

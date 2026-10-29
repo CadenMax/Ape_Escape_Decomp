@@ -693,7 +693,7 @@ s32 DebugMinigameMenu_Main_8008D2D0(void) {
             do { D_800EC410_game.gameMode = GAME_MODE_ATTRACT_DEMO; } while (0);
             D_800EC410_game.demoIdx = v;
             Game_ResetActors_80010B50(a, v); }
-            Load_StartTable_80011104(1, D_800EC410_game.room);
+            Load_StartTable_80011104(LOAD_FROM_ROOM, D_800EC410_game.room);
 
             for (;;) {
                 r = Load_Poll_800116C0();

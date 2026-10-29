@@ -32,26 +32,26 @@ s32 Boss_RoomId_8005AB20(void) {
     u16 v = D_800EC410_game.room;
 
     if (v == ROOM_BUILDC2) {
-        return 1;
+        return BOSS_BUILDC2;
     }
 
     if (v == ROOM_AMUSEF6) {
-        return 2;
+        return BOSS_AMUSEF6;
     }
 
     if (v == ROOM_AMUSEF9) {
-        return 3;
+        return BOSS_AMUSEF9;
     }
 
     if (v == ROOM_AMUSEB1) {
-        return 4;
+        return BOSS_AMUSEB1;
     }
 
     if (v == ROOM_EXSTG1) {
-        return 5;
+        return BOSS_EXSTG1;
     }
 
-    return 0;
+    return BOSS_NONE;
 }
 
 // True in room 0x53 (AMUSEF6, boss room 2). Camera_StartSlingshotAim refuses to start the aim there.
@@ -63,19 +63,19 @@ void Boss_Init_8005ABB0(void) {
     D_800AF920_bossOff = 0;
 
     switch (Boss_RoomId_8005AB20()) {
-    case 1:
+    case BOSS_BUILDC2:
         func_8013DC68();
         break;
-    case 2:
+    case BOSS_AMUSEF6:
         func_8013D1AC();
         break;
-    case 3:
+    case BOSS_AMUSEF9:
         func_8013DAE8();
         break;
-    case 4:
+    case BOSS_AMUSEB1:
         func_8013DF90();
         break;
-    case 5:
+    case BOSS_EXSTG1:
         func_8013DA10();
         break;
     }
@@ -84,27 +84,27 @@ void Boss_Init_8005ABB0(void) {
 s32 Boss_CameraFollow_8005AC48(s32 cam) {
     if (D_800AF920_bossOff == 0) {
         switch (Boss_RoomId_8005AB20()) {
-        case 0:
+        case BOSS_NONE:
             break;
-        case 1:
+        case BOSS_BUILDC2:
             func_801402D8(cam);
             return 1;
-        case 2:
+        case BOSS_AMUSEF6:
             if (func_8013D57C(cam) != 0) {
                 return 1;
             }
             break;
-        case 3:
+        case BOSS_AMUSEF9:
             if (func_80143854(cam) != 0) {
                 return 1;
             }
             break;
-        case 4:
+        case BOSS_AMUSEB1:
             if (func_8013F1AC(cam) != 0) {
                 return 1;
             }
             break;
-        case 5:
+        case BOSS_EXSTG1:
             if (func_8013E4B4(cam) != 0) {
                 return 1;
             }
@@ -118,19 +118,19 @@ s32 Boss_CameraFollow_8005AC48(s32 cam) {
 void Boss_Update_8005AD08(void) {
     if (D_800AF920_bossOff == 0) {
         switch (Boss_RoomId_8005AB20()) {
-        case 1:
+        case BOSS_BUILDC2:
             func_80140D60();
             break;
-        case 2:
+        case BOSS_AMUSEF6:
             func_8013FD74();
             break;
-        case 3:
+        case BOSS_AMUSEF9:
             func_80140A60();
             break;
-        case 4:
+        case BOSS_AMUSEB1:
             func_8013FA2C();
             break;
-        case 5:
+        case BOSS_EXSTG1:
             func_8013F464();
             break;
         }

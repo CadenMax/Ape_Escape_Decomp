@@ -195,4 +195,47 @@ extern CardFile D_800E1940_cardFile;
 extern s16 D_800E3944_cardOp;
 extern s16 D_800E3946_cardSlot;
 
+// Card_Request_80010000's request codes (CardState.op, D_800E3944_cardOp). Code-proof: each is one case of
+// Card_Request that issues one Sony libmcrd call (card.c; verified.tsv 80010000), and Card_Callback_800104E0 chains
+// the accept / exist requests on a new card (to READ_SYS, to ACCEPT_SYS, to ACCEPT_PKT, to EXIST). SYS is the save
+// file "BESCES-01564SYS", PKT the PocketStation file "BESCES-01564PKT".
+#define CARD_OP_ACCEPT_SYS 0x00     // MemCardAccept; on a new card the callback reads SYS (CARD_OP_READ_SYS)
+#define CARD_OP_READ_SYS 0x01       // MemCardReadFile SYS, 0x2000 bytes
+#define CARD_OP_WRITE_SYS 0x02      // MemCardWriteFile SYS, 0x2000 bytes
+#define CARD_OP_FORMAT 0x03         // MemCardFormat
+#define CARD_OP_EXIST_SYS 0x04      // MemCardExist; on a new card -> CARD_OP_ACCEPT_SYS
+#define CARD_OP_CREATE_SYS 0x05     // MemCardCreateFile SYS (1 block), then the 0x100-byte header
+#define CARD_OP_NONE 0x06           // an empty case
+#define CARD_OP_CLEAR_SLOTS 0x07    // Card_ClearSlots_80010720
+#define CARD_OP_SET_CALLBACK 0x08   // MemCardCallback(Card_Callback_800104E0)
+#define CARD_OP_CLEAR_CALLBACK 0x09 // MemCardCallback(0)
+#define CARD_OP_ACCEPT_PKT 0x0A     // MemCardAccept; on a new card -> CARD_OP_READ_PKT
+#define CARD_OP_EXIST_PKT 0x0B      // MemCardExist; on a new card -> CARD_OP_ACCEPT_PKT
+#define CARD_OP_READ_PKT 0x0C       // MemCardReadFile PKT, 0x180 bytes
+#define CARD_OP_CREATE_PKT 0x0D     // MemCardCreateFile PKT (12 blocks), then 0x18000 bytes
+#define CARD_OP_WRITE_PKT 0x0E      // MemCardWriteFile PKT, 0x18000 bytes
+#define CARD_OP_WRITE_PKT_HEAD 0x0F // MemCardWriteFile PKT, its first 0x180 bytes
+#define CARD_OP_EXIST 0x10          // MemCardExist; on a new card -> CARD_OP_ACCEPT
+#define CARD_OP_ACCEPT 0x11         // MemCardAccept; on a new card, status 0 and no read
+
+// CardState.status, code-proof: 1 is stored with every request, and every other value is set from one Sony McErr* result
+// (include/libmcrd.h) in Card_Request / Card_Callback, or by Card_Retry_800106C4 after 6 tries (card.c). -2 is
+// compared but never stored, so it stays a number.
+#define CARD_STATUS_BUSY 1
+#define CARD_STATUS_OK 0            // McErrNone
+#define CARD_STATUS_FAILED -1       // Card_Retry_800106C4: retries exhausted
+#define CARD_STATUS_FULL -4         // McErrBlockFull
+#define CARD_STATUS_NO_FILE -5      // McErrFileNotExist
+#define CARD_STATUS_FILE_EXISTS -6  // McErrAlreadyExist
+#define CARD_STATUS_NO_CARD -7      // McErrCardNotExist
+#define CARD_STATUS_UNFORMATTED -8  // McErrNotFormat
+
+// One race's byte of the Buzz Attack race flags: Save_RaceFlags_80096590(room)'s result (room ROOM_DIMA1 is the low
+// byte of D_800DFE90_raceFlags, ROOM_DIMB1 the high byte). In-game (verified.tsv 800964BC / 80096590, level game):
+// a lost race leaves 0x01 ("Buzz wins!"), the first win leaves 0x19 and pays the 5 coins ("Spike wins!", coins 10 ->
+// 15). Save_SetRaceResult_800964BC sets FIRST_WIN only on the win that pays the coins and clears it on the next run.
+#define RACE_FLAG_RAN 0x01
+#define RACE_FLAG_FIRST_WIN 0x08
+#define RACE_FLAG_WON 0x10
+
 #endif

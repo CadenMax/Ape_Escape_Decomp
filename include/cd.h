@@ -111,4 +111,24 @@ extern void Cd_Flush_80012964(s32 mode);
 extern CdManager D_800E3950_cd;
 extern u8 D_800E3994_cdResult[];
 
+// Load_StartTable_80011104's first argument (cdload.c): 0 starts entry n of D_800A7200_loadTables, 1 starts room
+// n's own load list (RoomDef.files). Code-proof: the two branches of Load_StartTable (verified.tsv 80011104).
+#define LOAD_FROM_TABLE 0
+#define LOAD_FROM_ROOM 1
+
+// The command ring's one command that is not Sony's (CdCommand.com, Cd_Queue_80012360's first argument; the others
+// are LIBCD.H's Cdl* codes, which Cd_Issue_80012A0C hands to CdControl unchanged). Code-proof: Cd_Queue copies two
+// more words for it and Cd_Issue turns it into CdControl(CdlReadN) plus the sector callback that reads data[2]
+// sectors to data[1] (cdload.c, verified.tsv 80012360 / 80012A0C).
+#define CD_QUEUE_READ 0x20
+
+// CdManager.state values whose meaning the code shows (Cd_Manage_800125B8 / Cd_Issue_80012A0C, cdload.c). Code-proof,
+// and the two error states print the overlay's own strings. 0x10000 and 0x50000 stay numbers: the code also tests
+// `state & 0x10000`, which holds for 0x10000, 0x50000 and 0xF0000, so they double as bit patterns whose bit is unproven.
+#define CD_STATE_IDLE 0             // the queue is empty (after CdlComplete); Cd_Sync waits for it
+#define CD_STATE_SEEKING 0x20000    // after a CdlSeekL / CdlSeekP is issued; on completion pos = setlocPos
+#define CD_STATE_READING 0x40000    // after CdlReadN and the ready callback
+#define CD_STATE_READ_RETRY 0xE0000 // CdlDiskError while reading: prints "CdManage: Read Retry" (verified.tsv 800125B8)
+#define CD_STATE_DISK_ERROR 0xF0000 // CdlDiskError otherwise, after the "CdManage: DiskError" string
+
 #endif

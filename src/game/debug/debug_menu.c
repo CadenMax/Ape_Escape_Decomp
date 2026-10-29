@@ -103,29 +103,29 @@ void DebugMenu_NoCallback_8007D170(void) {
 // The caller supplies one of the four supported scalar types.
 s32 DebugMenu_ReadValue_8007D178(void *ptr, s32 type) {
     switch (type) {
-    case 0:
+    case DEBUG_VALUE_S8:
         return *(s8 *)ptr;
-    case 1:
+    case DEBUG_VALUE_S16:
         return *(s16 *)ptr;
-    case 2:
+    case DEBUG_VALUE_S32:
         return *(s32 *)ptr;
-    case 3:
+    case DEBUG_VALUE_U8:
         return *(u8 *)ptr;
     }
 }
 
 void DebugMenu_WriteValue_8007D1E8(void *addr, s32 value, s32 type) {
     switch (type) {
-    case 0:
+    case DEBUG_VALUE_S8:
         *(u8 *)addr = value;
         break;
-    case 1:
+    case DEBUG_VALUE_S16:
         *(s16 *)addr = value;
         break;
-    case 2:
+    case DEBUG_VALUE_S32:
         *(s32 *)addr = value;
         break;
-    case 3:
+    case DEBUG_VALUE_U8:
         *(u8 *)addr = value;
         break;
     }

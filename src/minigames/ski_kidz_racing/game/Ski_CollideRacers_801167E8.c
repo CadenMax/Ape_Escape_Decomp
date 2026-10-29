@@ -21,7 +21,7 @@ void Ski_CollideRacers_801167E8(void) {
     s32 m;
 
     for (i = 0; i < D_80140378_racerCount - 1; i++) {
-        if (!(D_801403F8_raceFlags & 0x400)) {
+        if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
             a = &D_80141E30_racers[i];
             pa = (i == D_80140380_player1Char) ? 0 : -1;
         } else {
@@ -34,7 +34,7 @@ void Ski_CollideRacers_801167E8(void) {
         az = a->z;
 
         for (j = i + 1; j < D_80140378_racerCount; j++) {
-            if (!(D_801403F8_raceFlags & 0x400)) {
+            if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
                 b = &D_80141E30_racers[j];
                 pb = (j == D_80140380_player1Char) ? 0 : -1;
             } else {
@@ -74,7 +74,7 @@ void Ski_CollideRacers_801167E8(void) {
             pz = d * dz / 1024;
 
             if (a->bumpTimer == 0 || b->bumpTimer == 0) {
-                if (!(D_801403F8_raceFlags & 0x400)) {
+                if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
                     SkiLoopSound *ea = a->loopSounds[0];
                     SkiLoopSound *eb = b->loopSounds[0];
                     s32 k = ((ea->camDist + eb->camDist) >> 7) - 8;
@@ -110,7 +110,7 @@ void Ski_CollideRacers_801167E8(void) {
                     a->velZ = (a->velZ << 9) / d;
                 }
 
-                if ((D_801403F8_raceFlags & 0x40) && pa >= 0) {
+                if ((D_801403F8_raceFlags & SKI_RACE_RACING) && pa >= 0) {
                     m = abs(d);
                     {
                         s16 v = (m >> 5) + 0x200;
@@ -140,7 +140,7 @@ void Ski_CollideRacers_801167E8(void) {
                     b->velZ = (b->velZ << 9) / d;
                 }
 
-                if ((D_801403F8_raceFlags & 0x40) && pb >= 0) {
+                if ((D_801403F8_raceFlags & SKI_RACE_RACING) && pb >= 0) {
                     m = abs(d);
                     {
                         s16 v = (m >> 5) + 0x200;

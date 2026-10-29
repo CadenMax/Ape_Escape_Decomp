@@ -819,7 +819,7 @@ s32 Camera_IsSpecterLandRide_8004A960(void) {
 // gadget 7 held, D_800F5B50_rcCarActive set, D_800EC410_game.playerMode == 0, and not in rooms
 // 0x35, 0x36, 0x3A, 0x50, 0x52, 0x54 or 0x61.
 s32 RCCar_UseAimCamera_8004A998(void) {
-    if (Boss_RoomId_8005AB20() != 0) {
+    if (Boss_RoomId_8005AB20() != BOSS_NONE) {
         return 0;
     }
 
@@ -1071,7 +1071,7 @@ void Slingshot_AimMarker_8004AF98(CameraActor *o) {
             pad = (Pad *)&D_800E53E0_pad;
             mode = 2;
 
-            if ((pad->leftMag >= 0x33) && (Boss_RoomId_8005AB20() == 0)) {
+            if ((pad->leftMag >= 0x33) && (Boss_RoomId_8005AB20() == BOSS_NONE)) {
                 if (pad->stick.b[2] > 0) {
                     o->yaw = (o->yaw + 0xFEA) % 0x1000;
                     o->stillFrames = 0;

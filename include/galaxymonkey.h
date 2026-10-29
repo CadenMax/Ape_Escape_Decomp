@@ -226,4 +226,11 @@ typedef struct GalaxyGameOver {
                                 //     runtime: 2 through the whole game-over screen, never the SE id (evidence/exp-galaxy-gameover-loop.json.gz)
 } GalaxyGameOver;
 
+// GalaxyPlayer.state, code-proof: 1 runs GalaxyMonkey_RespawnShip_8013AEA4 then falls into 2, which runs
+// GalaxyMonkey_ShipFlyIn_8013B000; RespawnShip sets 2 and the fly-in sets 3 at its end, and `state >= 3` is the
+// playing branch (galaxy_monkey.c). Both functions were checked in the game (verified.tsv bns.0C4800).
+#define GALAXY_PLAYER_STATE_RESPAWN 1
+#define GALAXY_PLAYER_STATE_FLY_IN 2
+#define GALAXY_PLAYER_STATE_PLAYING 3
+
 #endif

@@ -34,7 +34,7 @@ s32 PushBox_Init_80093820(Mechanism *o) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[o->roomObj];
-    e->flags |= 0x8000;
+    e->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     o->state = 0;
     o->unk6 = 0;
     return 0;
@@ -257,7 +257,7 @@ s32 ReflectWall_Init_80093F54(Mechanism *e) {
     item = &D_800EC410_game.roomObjs[e->roomObj];
 
     if (e->unk8 >= 4) {
-        item->flags |= 0x8000;
+        item->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     }
 
     if (item->model >= 0) {

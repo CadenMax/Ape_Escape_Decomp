@@ -113,7 +113,7 @@ s32 SwingDoor_Init_8008E6A0(Mechanism *e) {
     // unk6 is the swing angle (0 .. 0x400); unkE/unk10 are the x/z half-extents of the area Mechanism_ActorInBox_8008EC38 tests (type 1); unkC != 0 starts it swung (unk6 = 0x400)
     if (e->type == 1) {
         if (e->unkC != 0) {
-            obj->flags |= 0x8000;
+            obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             e->state = 0;
             e->unk6 = 0x400;
             SwingDoor_SetModelAngle_8008F3E8(e, obj->model);
@@ -142,7 +142,7 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
     switch (e->state) {
     case 3:
         if (Mechanism_ActorInBox_8008EC38(obj, 0, &e->unkE) != 0) {
-            obj->flags |= 0x8000;
+            obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             e->state = 5;
         }
         break;
@@ -165,7 +165,7 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
         break;
     case 0:
         if (Mechanism_ActorInBox_8008EC38(obj, 0, &e->unkE) == 0) {
-            obj->flags |= 0x8000;
+            obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             e->state = 2;
         }
         break;
@@ -186,7 +186,7 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
             }
 
             e->unk6 = 0;
-            obj->flags &= 0x7FFF;
+            obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
         }
         break;
     case 1:
@@ -261,7 +261,7 @@ s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode) {
     z = box->z;
     w = box->sizeX;
     d = box->sizeZ;
-    box->flags &= 0x7FFF;
+    box->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
 
     switch (dir) {
     case 0:

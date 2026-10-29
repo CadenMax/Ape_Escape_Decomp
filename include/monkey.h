@@ -27,7 +27,7 @@
 // numbers". Action 4 is the edge jump (MonkeyAct_Jump_8003F550, run in action 4 and watched in PCSX-Redux:
 // experiments/runtime/verified.tsv, exp-v-m7-monkey-jump). The attack actions are named after the developers' "MON PRM"
 // debug window labels of their attack slots (D_800AEC94_monkeyAttackSlots[slot].action; slots 5 and 6, actions 0x38
-// and 0x39, have no label). Every other action stays a number: its meaning rests on the code alone.
+// and 0x39, have no label). Round 3 (below) adds the actions that one verified function sets.
 #define MONKEY_ACTION_JUMP 0x04
 #define MONKEY_ACTION_COCONUT 0x1B      // slot 3 "Coconut"
 #define MONKEY_ACTION_STONE 0x1C        // slot 4 "Stone"
@@ -35,6 +35,31 @@
 #define MONKEY_ACTION_MISSILE 0x22      // slot 1 "Missile"
 #define MONKEY_ACTION_BANANA 0x23       // slot 2 "Banana"
 #define MONKEY_ACTION_SCRATCH 0x37      // slot 7 "Scratch"
+// Round 3: actions set by one function whose name is verified (experiments/runtime/verified.tsv): code-proof, or
+// watched in PCSX-Redux where the line says (game). The rest stay numbers.
+#define MONKEY_ACTION_IDLE 0x01         // Monkey_StartIdle_80036320
+#define MONKEY_ACTION_NOTICE 0x07       // Monkey_StartNotice_80035800
+#define MONKEY_ACTION_RUN_ATTACK 0x08   // the run in which Monkey_PickRunAttack_80037440 throws (game)
+#define MONKEY_ACTION_SWIM_TURNING 0x0C // Monkey_StartSwimTurning_80035F74 (game)
+#define MONKEY_ACTION_HIDDEN_MOVE 0x1D  // Monkey_StartHiddenMove_80035A10
+#define MONKEY_ACTION_FLY 0x1E          // MonkeyAct_Fly_8003CDA4 (game)
+#define MONKEY_ACTION_FLY_HIT 0x20      // Monkey_FlyHit_80035EC4 (game)
+#define MONKEY_ACTION_SWIM 0x24         // Monkey_StartSwim_80035F3C (game)
+#define MONKEY_ACTION_HOP 0x2A          // Monkey_StartHop_80036480
+#define MONKEY_ACTION_FALL 0x2F         // Monkey_StartFall_80035D38
+#define MONKEY_ACTION_LAND 0x30         // Monkey_Land_80035DF8
+#define MONKEY_ACTION_JUMP_UP 0x31      // MonkeyAct_JumpUp_8003FD9C (game)
+#define MONKEY_ACTION_NODE_ANIM_START 0x32 // Monkey_StartNodeAnim_80035938
+#define MONKEY_ACTION_NODE_ANIM_END 0x34   // Monkey_EndNodeAnim (game, 800335F0)
+#define MONKEY_ACTION_FLY_END 0x36      // Monkey_EndFly_80035E8C (game)
+#define MONKEY_ACTION_DASH 0x3D         // Monkey_StartDash_800360F8
+#define MONKEY_ACTION_DASH_BRAKE 0x3E   // Monkey_StartDashBrake_8003614C
+#define MONKEY_ACTION_DASH_STOP 0x3F    // Monkey_StartDashStop_80036194
+
+// Monkey.flags.w bits written by one function only, code-proof (monkey.c; names verified): the rest stay numbers.
+#define MONKEY_FLAG_TURNED_TO_TARGET 0x2000000  // set only by Monkey_TurnToTarget_8003CC5C, cleared by Monkey_Think each frame
+#define MONKEY_FLAG_TARGET_DETECTED 0x10000000  // written only by Monkey_DetectTarget_800405E4: set when it returns 1
+
 
 // An entry of Monkey.animTable, 8 bytes per animation id (Anim_SampleTable_80014E54).
 typedef struct MonkeyAnim {

@@ -5,7 +5,7 @@
 void Ski_UpdateRacers_80115C48(void) {
     s16 i;
 
-    if (D_801403F8_raceFlags & 0x400) {
+    if (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE) {
         for (i = 0; i < D_80140378_racerCount; i++) {
             Ski_UpdateRacer_80112690(&D_80141E30_racers[D_80179D58_gridOrder[i]], D_80179D58_gridOrder[i]);
         }

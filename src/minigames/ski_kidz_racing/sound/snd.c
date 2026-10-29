@@ -19,6 +19,7 @@
 #define DECLARES_OpenEvent
 #include "ctx.h"
 #include "sound.h"
+#include "libsnd.h"
 #include "ski.h"
 #include "libapi.h"
 
@@ -1838,59 +1839,59 @@ void Snd_CtlDataEntry_801312B8(u8 seq) {
         p->dataEntry = p->data2;
         // goto end skips the voice update to the shared pos += 3; a copied tail with a return in each case changes the code; needed for the byte match
         goto end;
-    case 4:
+    case DE_ADSR_AR_L:
         D_80180704_sndTone->adsr1 &= 0xFF;
         D_80180704_sndTone->adsr1 |= (0x7F - p->data2) << 8;
         break;
-    case 5:
+    case DE_ADSR_AR_E:
         D_80180704_sndTone->adsr1 &= 0xFF;
         D_80180704_sndTone->adsr1 = D_80180704_sndTone->adsr1 | ((0x7F - p->data2) << 8) | 0x8000;
         break;
-    case 6:
+    case DE_ADSR_DR:
         D_80180704_sndTone->adsr1 &= 0xFF0F;
         D_80180704_sndTone->adsr1 |= ((0x7F - p->data2) >> 3) << 4;
         break;
-    case 7:
+    case DE_ADSR_SL:
         D_80180704_sndTone->adsr1 &= 0xFFF0;
         D_80180704_sndTone->adsr1 |= p->data2 >> 3;
         break;
-    case 8:
+    case DE_ADSR_SR_L:
         D_80180704_sndTone->adsr2 &= 0x3F;
         D_80180704_sndTone->adsr2 |= (0x7F - p->data2) << 6;
         D_80180704_sndTone->adsr2 |= 0x4000 - p->susDir;
         break;
-    case 9:
+    case DE_ADSR_SR_E:
         D_80180704_sndTone->adsr2 &= 0x3F;
         D_80180704_sndTone->adsr2 |= ((0x7F - p->data2) << 6);
         D_80180704_sndTone->adsr2 |= 0x8000;
         D_80180704_sndTone->adsr2 |= 0x4000 - p->susDir;
         break;
-    case 10:
+    case DE_ADSR_RR_L:
         D_80180704_sndTone->adsr2 &= 0xFFC0;
         D_80180704_sndTone->adsr2 |= (0x7F - p->data2) >> 2;
         break;
-    case 11:
+    case DE_ADSR_RR_E:
         D_80180704_sndTone->adsr2 &= 0xFFC0;
         D_80180704_sndTone->adsr2 = D_80180704_sndTone->adsr2 | ((0x7F - p->data2) >> 2) | 0x20;
         break;
-    case 12:
+    case DE_ADSR_SR:
         if (p->data2 > 0x40) {
             p->susDir = 0x4000;
         } else {
             p->susDir = 0;
         }
         break;
-    case 15:
+    case DE_REV_TYPE:
         Snd_SetReverbType_80133808(p->data2);
         goto end;
-    case 16:
+    case DE_REV_DEPTH:
         Snd_SetReverbDepth_801338CC(p->data2, p->data2);
         goto end;
-    case 17:
+    case DE_ECHO_FB:
         Snd_SetReverbFeedback_80133A04(p->data2);
         goto end;
-    case 18:
-    case 19:
+    case DE_ECHO_DELAY:
+    case DE_DELAY:
         Snd_SetReverbDelay_8013395C(p->data2);
         goto end;
     }
@@ -2557,7 +2558,7 @@ void Snd_Init_80132B98(void) {
 
     EnterCriticalSection();
     Snd_SetDmaCallback_80131E9C(Snd_DmaDoneCallback_80131EC0);
-    tmp = OpenEvent(0xF0000009, 0x20, 0x2000, 0);
+    tmp = OpenEvent(HwSPU, EvSpCOMP, EvMdNOINTR, 0);
     ctl->spuEvent = (s32)tmp;
     EnableEvent(tmp);
     ExitCriticalSection();

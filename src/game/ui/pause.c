@@ -443,8 +443,8 @@ void Pause_Open_8007F5CC(s32 mode) {
     D_800BF034_pause.toGadgets = 0;
     Pause_ResetCheat_8007F460();
 
-    if (state != 1) {
-        state = 1;
+    if (state != PAUSE_STATE_RING_OPENING) {
+        state = PAUSE_STATE_RING_OPENING;
         D_800BF034_pause.toGadgets = 1;
         D_800BF034_pause.timer = state;
     } else {
@@ -483,13 +483,13 @@ u8 *Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 mode, u8 *prim, 
     }
 
     switch (D_800BF034_pause.state) {
-    case 1:
+    case PAUSE_STATE_RING_OPENING:
         temp = 0x1000 - (D_800BF034_pause.timer << 8);
         scale[0] = temp;
         scale[1] = temp;
         scale[2] = temp;
         // fallthrough
-    case 3:
+    case PAUSE_STATE_RING_CLOSING:
         if (mode == -1) {
             temp2 = D_800BF036_pauseTimer * 0x600;
         } else {
@@ -500,7 +500,7 @@ u8 *Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 mode, u8 *prim, 
         scale[1] = temp2;
         scale[2] = temp2;
         break;
-    case 2:
+    case PAUSE_STATE_RING:
         temp3 = 0x1000 - (D_800BF034_pause.timer << 6);
         if (temp3 < 0x800) {
             temp3 = 0x800;
@@ -702,7 +702,7 @@ s32 Pause_Run_8007FAB0(void) {
     }
 
     Pause_SetLabelLayout_80081C30(0);
-    Pause_SetLabelLayout_80081C30(1);
+    Pause_SetLabelLayout_80081C30(PAUSE_LAYOUT_RING);
     SetUnreadGlobal_80082310(1);
     DrawSync(0);
     VSync(2);
@@ -725,18 +725,18 @@ s32 Pause_Run_8007FAB0(void) {
             if (Pause_ButtonEnabled_800820C4(0) != 0) {
                 ret = 0;
                 cur = 0;
-                D_800BF034_pause.state = 10;
+                D_800BF034_pause.state = PAUSE_STATE_GADGETS;
                 D_800BF034_pause.timer = 0;
-                Pause_SetLabelLayout_80081C30(2);
+                Pause_SetLabelLayout_80081C30(PAUSE_LAYOUT_GADGETS);
                 StageClock_Start_8005DD48();
             } else {
                 D_800BF034_pause.timer = 15;
-                D_800BF034_pause.state = 1;
+                D_800BF034_pause.state = PAUSE_STATE_RING_OPENING;
             }
         }
 
         switch (D_800BF034_pause.state) {
-        case 2:
+        case PAUSE_STATE_RING:
             Pause_CheatInput_8007F46C();
 
             if (D_800BF034_pause.timer < 0x100) {
@@ -757,9 +757,9 @@ s32 Pause_Run_8007FAB0(void) {
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_CIRCLE) {
                 if (Pause_ButtonEnabled_800820C4(2) != 0) {
                     Sound_PlaySE_800878D0(3);
-                    D_800BF034_pause.state = 11;
+                    D_800BF034_pause.state = PAUSE_STATE_STATUS;
                     D_800BF034_pause.timer = 0;
-                    Pause_SetLabelLayout_80081C30(3);
+                    Pause_SetLabelLayout_80081C30(PAUSE_LAYOUT_STATUS);
                 }
             }
 
@@ -767,9 +767,9 @@ s32 Pause_Run_8007FAB0(void) {
                 if (Pause_ButtonEnabled_800820C4(1) != 0) {
                     Sound_PlaySE_800878D0(3);
                     cur = 1;
-                    D_800BF034_pause.state = 4;
+                    D_800BF034_pause.state = PAUSE_STATE_QUIT;
                     D_800BF034_pause.timer = 0;
-                    Pause_SetLabelLayout_80081C30(4);
+                    Pause_SetLabelLayout_80081C30(PAUSE_LAYOUT_QUIT);
                 }
             }
 
@@ -777,9 +777,9 @@ s32 Pause_Run_8007FAB0(void) {
                 if (Pause_ButtonEnabled_800820C4(0) != 0) {
                     ret = 0;
                     cur = 0;
-                    D_800BF034_pause.state = 10;
+                    D_800BF034_pause.state = PAUSE_STATE_GADGETS;
                     D_800BF034_pause.timer = 0;
-                    Pause_SetLabelLayout_80081C30(2);
+                    Pause_SetLabelLayout_80081C30(PAUSE_LAYOUT_GADGETS);
                     Sound_PlaySE_800878D0(3);
                 }
             }
@@ -788,9 +788,9 @@ s32 Pause_Run_8007FAB0(void) {
                 if (Pause_ButtonEnabled_800820C4(3) != 0) {
                     ret = 0;
                     cur = 0;
-                    D_800BF034_pause.state = 12;
+                    D_800BF034_pause.state = PAUSE_STATE_OPTIONS;
                     D_800BF034_pause.timer = 0;
-                    Pause_SetLabelLayout_80081C30(5);
+                    Pause_SetLabelLayout_80081C30(PAUSE_LAYOUT_OPTIONS);
                     Sound_PlaySE_800878D0(3);
                     Pause_OptionsInit_80082E10();
                 }
@@ -798,28 +798,28 @@ s32 Pause_Run_8007FAB0(void) {
 
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_R3 | PAD_START)) {
                 ret = 0;
-                D_800BF034_pause.state = 3;
+                D_800BF034_pause.state = PAUSE_STATE_RING_CLOSING;
                 D_800BF034_pause.timer = 0;
                 Sound_PlaySE_800878D0(1);
             }
             break;
-        case 1:
+        case PAUSE_STATE_RING_OPENING:
             for (i = 0; i < 4; i++) {
                 a = rcos((D_800BF034_pause.timer << 7) + (i << 10)) / (52 - D_800BF034_pause.timer * 2);
                 p = Pause_DrawRingButton_8007F644(a, rsin((D_800BF034_pause.timer << 7) + (i << 10)) / (74 - D_800BF034_pause.timer * 2), i, 0, p, ot);
             }
 
             if (--D_800BF034_pause.timer == 0) {
-                D_800BF034_pause.state = 2;
+                D_800BF034_pause.state = PAUSE_STATE_RING;
             }
 
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_START) {
-                D_800BF034_pause.state = 3;
+                D_800BF034_pause.state = PAUSE_STATE_RING_CLOSING;
                 ret = 0;
                 Sound_PlaySE_800878D0(0x10);
             }
             break;
-        case 3:
+        case PAUSE_STATE_RING_CLOSING:
             for (i = 0; i < 4; i++) {
                 a = rcos((D_800BF034_pause.timer << 7) + (i << 10)) / (52 - D_800BF034_pause.timer * 2);
                 p = Pause_DrawRingButton_8007F644(a, rsin((D_800BF034_pause.timer << 7) + (i << 10)) / (74 - D_800BF034_pause.timer * 2), i, 0x20, p, ot);
@@ -828,19 +828,19 @@ s32 Pause_Run_8007FAB0(void) {
             if (++D_800BF034_pause.timer >= 0x10) {
                 switch (ret) {
                 case 1:
-                    D_800BF034_pause.state = 11;
+                    D_800BF034_pause.state = PAUSE_STATE_STATUS;
                     break;
                 case 4:
-                    D_800BF034_pause.state = 10;
+                    D_800BF034_pause.state = PAUSE_STATE_GADGETS;
                     cur = 0;
                     break;
                 default:
-                    D_800BF034_pause.state = 0;
+                    D_800BF034_pause.state = PAUSE_STATE_CLOSED;
                     break;
                 }
             }
             break;
-        case 4:
+        case PAUSE_STATE_QUIT:
             D_800EC410_game.prim = p;
             Font_DrawString_8008231C(D_800B2754_exitStagePrompt, (0x180 - Font_StringWidth_800822C4(D_800B2754_exitStagePrompt)) >> 1, 0x64, 2);
             Font_DrawString_8008231C(D_800B2768_strEmpty, (0x180 - Font_StringWidth_800822C4(D_800B2768_strEmpty)) >> 1, 0x78, 2);
@@ -893,26 +893,26 @@ s32 Pause_Run_8007FAB0(void) {
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_FACE | PAD_START)) {
                 switch (cur) {
                 case 0:
-                    D_800BF034_pause.state = 3;
+                    D_800BF034_pause.state = PAUSE_STATE_RING_CLOSING;
                     ret = 3;
                     Sound_PlaySE_800878D0(3);
                     break;
                 case 1:
-                    D_800BF034_pause.state = 2;
+                    D_800BF034_pause.state = PAUSE_STATE_RING;
                     D_800BF034_pause.timer = 0x100;
                     Sound_PlaySE_800878D0(1);
                     break;
                 case 2:
-                    D_800BF034_pause.state = 3;
+                    D_800BF034_pause.state = PAUSE_STATE_RING_CLOSING;
                     ret = 2;
                     Sound_PlaySE_800878D0(3);
                     break;
                 }
 
-                Pause_SetLabelLayout_80081C30(1);
+                Pause_SetLabelLayout_80081C30(PAUSE_LAYOUT_RING);
             }
             break;
-        case 10:
+        case PAUSE_STATE_GADGETS:
             StageClock_Start_8005DD48();
             D_800EC410_game.prim = p;
 
@@ -1159,22 +1159,22 @@ s32 Pause_Run_8007FAB0(void) {
             p += sizeof(DR_STP);     // SetPriority writes a mask-bit (0xE6) packet, the same size
 
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_START) {
-                D_800BF034_pause.state = 2;
+                D_800BF034_pause.state = PAUSE_STATE_RING;
                 D_800BF034_pause.timer = 0x100;
-                Pause_SetLabelLayout_80081C30(1);
+                Pause_SetLabelLayout_80081C30(PAUSE_LAYOUT_RING);
                 Sound_PlaySE_800878D0(1);
                 StageClock_Stop_8005DD58();
             }
 
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_SELECT) {
                 ret = 0;
-                D_800BF034_pause.state = 3;
+                D_800BF034_pause.state = PAUSE_STATE_RING_CLOSING;
                 D_800BF034_pause.timer = 0;
                 Sound_PlaySE_800878D0(1);
                 StageClock_Stop_8005DD58();
             }
             break;
-        case 11:
+        case PAUSE_STATE_STATUS:
             D_800EC410_game.prim = p;
 
             if (D_800EC410_game.stageKind == STAGE_KIND_TIME_STATION) {
@@ -1186,21 +1186,21 @@ s32 Pause_Run_8007FAB0(void) {
             Pause_DrawLabels_80081DE8();
 
             if (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_FACE | PAD_START)) {
-                D_800BF034_pause.state = 2;
+                D_800BF034_pause.state = PAUSE_STATE_RING;
                 D_800BF034_pause.timer = 0x100;
-                Pause_SetLabelLayout_80081C30(1);
+                Pause_SetLabelLayout_80081C30(PAUSE_LAYOUT_RING);
                 Sound_PlaySE_800878D0(1);
             }
 
             p = D_800EC410_game.prim;
             break;
-        case 12:
+        case PAUSE_STATE_OPTIONS:
             D_800EC410_game.prim = p;
 
             if (Pause_OptionsScreen_80082E3C() == -1) {
-                D_800BF034_pause.state = 2;
+                D_800BF034_pause.state = PAUSE_STATE_RING;
                 D_800BF034_pause.timer = 0x100;
-                Pause_SetLabelLayout_80081C30(1);
+                Pause_SetLabelLayout_80081C30(PAUSE_LAYOUT_RING);
             }
 
             p = D_800EC410_game.prim;
@@ -1220,10 +1220,10 @@ s32 Pause_Run_8007FAB0(void) {
         }
 
         switch (D_800BF034_pause.state) {
-        case 4:
-        case 10:
-        case 11:
-        case 12:
+        case PAUSE_STATE_QUIT:
+        case PAUSE_STATE_GADGETS:
+        case PAUSE_STATE_STATUS:
+        case PAUSE_STATE_OPTIONS:
             break;
         default:
             Hud_DrawMonkeyIcons_8005F310(0x136, 0xD0);
@@ -1267,9 +1267,9 @@ s32 Pause_Run_8007FAB0(void) {
             printf(D_800A61C4_strPacketFlow);
         }
 
-        if (D_800BF034_pause.state == 0) {
+        if (D_800BF034_pause.state == PAUSE_STATE_CLOSED) {
             gte_SetGeomScreen(h);
-            D_800BF034_pause.state = 0;
+            D_800BF034_pause.state = PAUSE_STATE_CLOSED;
             DrawSync(0);
             break;
         }
@@ -1628,7 +1628,7 @@ void Pause_SetLabelLayout_80081C30(s32 layout) {
         D_800B2724_pauseLabels[3].tx = 0x80;
         D_800B2724_pauseLabels[3].ty = 0x120;
         break;
-    case 1:
+    case PAUSE_LAYOUT_RING:
         D_800B2724_pauseLabels[0].x = 0x80;
         D_800B2724_pauseLabels[0].y = 0x3C;
         D_800B2724_pauseLabels[1].x = 0x28;
@@ -1638,7 +1638,7 @@ void Pause_SetLabelLayout_80081C30(s32 layout) {
         D_800B2724_pauseLabels[3].x = 0x80;
         D_800B2724_pauseLabels[3].y = 0xB2;
         break;
-    case 2:
+    case PAUSE_LAYOUT_GADGETS:
         D_800B2724_pauseLabels[0].x = 0x78;
         D_800B2724_pauseLabels[0].y = 0x1E;
         D_800B2724_pauseLabels[1].x = -0x80;
@@ -1648,7 +1648,7 @@ void Pause_SetLabelLayout_80081C30(s32 layout) {
         D_800B2724_pauseLabels[3].x = 0x80;
         D_800B2724_pauseLabels[3].y = 0x120;
         break;
-    case 3:
+    case PAUSE_LAYOUT_STATUS:
         D_800B2724_pauseLabels[0].x = 0x80;
         D_800B2724_pauseLabels[0].y = -0x20;
         D_800B2724_pauseLabels[1].x = -0x80;
@@ -1658,7 +1658,7 @@ void Pause_SetLabelLayout_80081C30(s32 layout) {
         D_800B2724_pauseLabels[3].x = 0x80;
         D_800B2724_pauseLabels[3].y = 0x120;
         break;
-    case 4:
+    case PAUSE_LAYOUT_QUIT:
         D_800B2724_pauseLabels[0].x = 0x80;
         D_800B2724_pauseLabels[0].y = -0x20;
         D_800B2724_pauseLabels[1].x = 0x78;
@@ -1668,7 +1668,7 @@ void Pause_SetLabelLayout_80081C30(s32 layout) {
         D_800B2724_pauseLabels[3].x = 0x80;
         D_800B2724_pauseLabels[3].y = 0x120;
         break;
-    case 5:
+    case PAUSE_LAYOUT_OPTIONS:
         D_800B2724_pauseLabels[0].x = 0x80;
         D_800B2724_pauseLabels[0].y = -0x20;
         D_800B2724_pauseLabels[1].x = -0x80;
@@ -1687,7 +1687,7 @@ void Pause_DrawLabels_80081DE8(void) {
     s32 i;
     p.b = D_800EC410_game.prim;
 
-    if (Stage_IsTimed_80097758() != 0 && D_800BF034_pause.state != 2) {
+    if (Stage_IsTimed_80097758() != 0 && D_800BF034_pause.state != PAUSE_STATE_RING) {
         return;
     }
 
@@ -1815,8 +1815,8 @@ u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width) {
 // (state 1, set by Pause_Open) it runs the pause screens and returns their
 // result, otherwise 0.
 s32 Pause_Update_80082268(void) {
-    if (D_800BF034_pause.state != 0) {
-        if (D_800BF034_pause.state == 1) {
+    if (D_800BF034_pause.state != PAUSE_STATE_CLOSED) {
+        if (D_800BF034_pause.state == PAUSE_STATE_RING_OPENING) {
             Gfx_WaitFlip_8005DEBC();
             Gadget_StopSounds_8007A1E0(D_800EC392_heldGadget);
             return Pause_Run_8007FAB0();
@@ -1955,11 +1955,11 @@ void Pause_StatusScreen_8008242C(void) {
     switch (D_800EC410_game.stage) {
     case STAGE_BUZZ_ATTACK_1:
         b = 5;
-        a = (Save_RaceFlags_80096590(0x13) & 0x10) ? b : 0;
+        a = (Save_RaceFlags_80096590(ROOM_DIMA1) & RACE_FLAG_WON) ? b : 0;
         break;
     case STAGE_BUZZ_ATTACK_2:
         b = 5;
-        a = (Save_RaceFlags_80096590(0x24) & 0x10) ? b : 0;
+        a = (Save_RaceFlags_80096590(ROOM_DIMB1) & RACE_FLAG_WON) ? b : 0;
         break;
     default:
         a = Save_StageCoins_80098090(D_800EC410_game.stage);

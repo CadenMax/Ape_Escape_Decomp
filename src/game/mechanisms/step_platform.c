@@ -36,7 +36,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
     case 0:
         if (D_800EC2A0_player.floorObj == a->roomObj || Mechanism_MonkeyOnBox_80094F3C(e) != 0) {
             if (a->unk6 == 0) {
-                e->flags = (e->flags & 0xFFF0) | 2;
+                e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
                 a->unk6 = 1;
                 a->state = 1;
                 a->unk12 = e->x;
@@ -64,7 +64,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
             break;
         }
 
-        e->flags = (e->flags & 0xFFF0) | 1;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
         a->state = 2;
         Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
         a->unk6 = D_800EC2A0_player.floorObj == a->roomObj;
@@ -72,7 +72,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
     case 2:
         if (D_800EC2A0_player.floorObj == a->roomObj || Mechanism_MonkeyOnBox_80094F3C(e) != 0) {
             if (a->unk6 == 0) {
-                e->flags = (e->flags & 0xFFF0) | 2;
+                e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
                 a->state = 3;
                 a->unk6 = 1;
                 a->unk12 = e->x;
@@ -100,7 +100,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
             break;
         }
 
-        e->flags = (e->flags & 0xFFF0) | 1;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
         a->state = 0;
         Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
         a->unk6 = D_800EC2A0_player.floorObj == a->roomObj;
@@ -125,7 +125,7 @@ s32 Mechanism_RiddenLinkRunUpdate_8009476C(Mechanism *a) {
 
         if (a->unk6 == 0) {
             if (D_800EC2A0_player.floorObj == a->roomObj || Mechanism_MonkeyOnBox_80094F3C(e) != 0 || r != 0) {
-                e->flags = (e->flags & 0xFFF0) | 2;
+                e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
                 a->unk6 = 1;
                 a->state = 1;
                 a->unkE = e->x;
@@ -147,7 +147,7 @@ s32 Mechanism_RiddenLinkRunUpdate_8009476C(Mechanism *a) {
             break;
         }
 
-        e->flags = (e->flags & 0xFFF0) | 1;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
         a->state = 0;
         Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
 
@@ -173,7 +173,7 @@ s32 Mechanism_LinkRunInit_80094930(Mechanism *a) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[a->roomObj];
-    e->flags = (e->flags & 0xFFF0) | 1;
+    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
     a->unk6 = 0;
     a->state = a->unk14;
 
@@ -186,7 +186,7 @@ s32 Mechanism_LinkRunInit_80094930(Mechanism *a) {
             D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
         }
 
-        e->flags = (e->flags & 0xFFF0) | 2;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
     }
 
     return 0;
@@ -203,7 +203,7 @@ s32 Mechanism_LinkRunUpdate_800949F8(Mechanism *a) {
         Mechanism_CarryLinked_80094C4C(a->unkA, (Vec3s *)e, (Vec3s *)&a->unkE);
 
         if (e->unk32 >= a->unkC * 2) {
-            e->flags = (e->flags & 0xFFF0) | 1;
+            e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
             a->state = 2;
         }
     }
@@ -219,7 +219,7 @@ s32 Mechanism_StartMove_80094A9C(s16 idx, s16 state) {
 
     e = &D_800EC410_game.mechanisms[idx];
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 2;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
     e->state = state;
     // unk12/unk14/unk16 keep the box's x/y/z at the start (StepLift_Update keeps the prevPos it passes to Mechanism_CarryLinked in the same three fields)
     e->unk12 = obj->x;

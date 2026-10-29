@@ -15,16 +15,16 @@ void Banana_DancerAnimate_801042A8(BananaDancer *obj) {
     Banana_DancerArmUpdate_801046C4(obj, 1);
 
     switch (obj->move) {
-    case 1:
+    case BANANA_MOVE_LIFT_FOOT0:
         Banana_DancerLiftFoot_8010415C(obj, 0, buf);
         Banana_DancerBounce_80103E5C(obj);
         break;
-    case 2:
+    case BANANA_MOVE_LIFT_FOOT1:
         Banana_DancerLiftFoot_8010415C(obj, 1, buf);
     case 0:
         Banana_DancerBounce_80103E5C(obj);
         break;
-    case 3:
+    case BANANA_MOVE_JUMP:
         Banana_DancerJump_80103F58(obj, 0, buf);
         break;
     }

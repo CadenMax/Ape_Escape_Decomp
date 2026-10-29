@@ -129,4 +129,37 @@ extern u8 *Room_BuildHalfMap_80043918(void);
 extern void RoomGrid_Draw_80043AAC(void);
 extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
 
+// Collision node types (CollisionNode.type, Collision_Set_80071EA4's first argument) that have one registrant and one
+// case in Collision_Update_800724DC (collision.c; verified.tsv 800724DC, level game). Code-proof from the callers:
+// the player is registered only by Player_PlaceAtEntrance_80032BDC, the RC Car only by RCCar_Spawn_80099440, items
+// only by Items_Update_80083D88 (its case runs Item_CheckPickup_80078918), the rings by Effect_UpdateRings_8006FF48 and
+// the room-53 shockwave (case: Collision_RingVsPlayer_80077D78), and Spike's shots only by PlayerShots_Update_800857CC
+// (case: Collision_SphereVsBodies_80077F48). Types 3-8 and 10-15 stay numbers: each has several registrants.
+#define COLLISION_FREE -1           // Collision_Init / Collision_Remove; Collision_AllocNode takes a node below 0
+#define COLLISION_PLAYER 1
+#define COLLISION_RC_CAR 2
+#define COLLISION_ITEM 9
+#define COLLISION_RING 0x10
+#define COLLISION_PLAYER_SHOT 0x11
+
+// The contact kind: the top nibble of a contact word (CollisionShape.contact >> 28, the same word in Zako, Player and
+// Monkey), written by the collision code each frame. Proven in the game: a Stun Club hit gives the enemy 0xB
+// (Zako_IsHitBySpike_80052660 / Zako_UpdateAttackLatch_80052BE8, verified.tsv level game, exp-zako-attacklatch), and
+// Spike walking into an enemy's hit sphere gives 6 (Zako_PopHitResult_8005830C, verified.tsv level game). In the code
+// 0xB is written on whatever an attack shape touches and 6 on the attack shape (and its owner) whose attack reached a
+// body (Collision_UpdateAttack_800780E8, Collision_SphereVsBodies_80077F48). Collision_PushBodies_8007780C and the item
+// pickup write the touching node's type instead, and type 1 is only ever Spike (COLLISION_PLAYER). The other kinds
+// (4, 5, 8, 0xA, 0xE, 0xF) stay numbers.
+#define CONTACT_PLAYER 1            // touched by Spike's body
+#define CONTACT_ATTACK_LANDED 6     // this attack shape reached a body
+#define CONTACT_HIT_BY_ATTACK 0xB   // hit by an attack shape
+// The contact word's low 12 bits: the other node's index, stored as `id & 0xFFF` by every writer and passed to
+// Collision_GetShape_800721D0 by the readers (collision.c).
+#define CONTACT_NODE_MASK 0xFFF
+
+// An attack word (CollisionShape.attack, Zako.attack) whose reaction byte (attack & 0xFF00) is 0xB00 grabs Spike:
+// Player_HandleContact_80067028 puts him in PLAYER_MODE_GRABBED and Player_UpdateGrabbed_80068694 holds him at the shape
+// while it stays 0xB00 (player.c; Zako_AddGrabHitSphere_80058344). The other reaction bytes stay numbers.
+#define ATTACK_GRAB 0xB00
+
 #endif

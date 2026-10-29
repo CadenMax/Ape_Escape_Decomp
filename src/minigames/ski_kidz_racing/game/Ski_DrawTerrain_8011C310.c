@@ -82,7 +82,7 @@ void Ski_DrawTerrain_8011C310(s32 unused, s16 view) {
     s32 h;
     u16 hh;
 
-    if (!(D_801403F8_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
         lo = -0x260;
         hi = 0xA0;
     } else {
@@ -219,7 +219,7 @@ void Ski_DrawTerrain_8011C310(s32 unused, s16 view) {
     SetGeomScreen(D_8014039E_geomScreen);
     SetGeomOffset(D_80140412_geomOffsetX, D_80140414_geomOffsetY);
 
-    if (!(D_801403F8_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
         D_80140398_terrainPrimIdx = TERRAIN_BUF_WORDS;
         D_80140460_modelPrimWords = 0;
         pp = D_801403FC_terrainPrimBufs;
@@ -263,7 +263,7 @@ void Ski_DrawTerrain_8011C310(s32 unused, s16 view) {
         m = tm;
     }
 
-    if (!(D_801403F8_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
         base = 0;
         lo2 = (D_8014039E_geomScreen >> 1) - m;
         mid2 = D_8014039E_geomScreen + 0x3600 + m;

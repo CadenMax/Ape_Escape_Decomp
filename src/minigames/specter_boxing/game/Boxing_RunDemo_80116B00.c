@@ -67,7 +67,7 @@ s16 Boxing_RunDemo_80116B00(void) {
                     }
                 }
             }
-        } while (!(D_80135D08_gameFlags & 0xC000));
+        } while (!(D_80135D08_gameFlags & (BOXING_GAME_BOXER0_LOST | BOXING_GAME_BOXER1_LOST)));
     }
 
     return r;

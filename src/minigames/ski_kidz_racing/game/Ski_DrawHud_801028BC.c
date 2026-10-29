@@ -256,7 +256,7 @@ void Ski_DrawHud_801028BC(s16 active) {
                 text(x, y, Ski_FormatTime_8010198C(&D_80179BB8_racerTimes[id]), col);
             } else {
                 if (D_80141E30_racers[id].flags & 0x6000) {
-                    if (D_80141E30_racers[id].flags & 0x4000) {
+                    if (D_80141E30_racers[id].flags & SKI_RACER_FINISHED) {
                         text(x, y, Ski_FormatTime_8010198C((SkiTime *)((u8 *)((id << 7) + (u32)pn))), col);
                     } else {
                         text(x + 8, y, D_801383B0_rankLabels[k], col);

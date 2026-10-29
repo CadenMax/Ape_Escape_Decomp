@@ -419,8 +419,8 @@ s32 NewGadget_Main_80136208(void) {
     DrawSync(0);
     VSync(0);
     Cd_StopXA_8001231C();
-    Sound_StopAndUnload_800870A8(1);
-    Load_StartTable_80011104(1, D_800EC410_game.room);
+    Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
+    Load_StartTable_80011104(LOAD_FROM_ROOM, D_800EC410_game.room);
 
     while (!Load_Poll_800116C0()) {
         Cd_Manage_800125B8();

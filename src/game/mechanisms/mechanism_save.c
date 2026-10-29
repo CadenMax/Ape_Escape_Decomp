@@ -111,7 +111,7 @@ s32 Mechanisms_SaveRoomStates_8005AE18(void) {
             case 24:
             case 32:
             case 33:
-            case 34:
+            case MECHANISM_TYPE_SAVE_FLAG:
             case 35:
             case 37:
             case 39:
@@ -121,7 +121,7 @@ s32 Mechanisms_SaveRoomStates_8005AE18(void) {
             case 46:
             case 47:
             case 48:
-            case 50:
+            case MECHANISM_TYPE_SAVE_PROGRESS:
                 Mechanism_SaveState_8005B150(k, &D_800EC410_game.mechanisms[k]);
                 break;
             }
@@ -155,7 +155,7 @@ s32 Mechanisms_RestoreStates_8005AF6C(void) {
             case 7:
             case 32:
             case 33:
-            case 34:
+            case MECHANISM_TYPE_SAVE_FLAG:
             case 35:
                 D_800F4410_gameHi.mechanisms[k].unk8 = D_800B90F0_mechanismSaves[i].m.unkA;
                 break;
@@ -185,7 +185,7 @@ s32 Mechanisms_RestoreStates_8005AF6C(void) {
                 D_800F4410_gameHi.mechanisms[k].unk8 = D_800B90F0_mechanismSaves[i].m.unk8;
                 D_800F4410_gameHi.mechanisms[k].unkC = D_800B90F0_mechanismSaves[i].m.unkC;
                 break;
-            case 50:
+            case MECHANISM_TYPE_SAVE_PROGRESS:
                 D_800F4410_gameHi.mechanisms[k].unk8 = D_800B90F0_mechanismSaves[i].m.unk8;
                 break;
             }
@@ -219,7 +219,7 @@ s32 Mechanism_SaveState_8005B150(s32 id, Mechanism *src) {
             case 23:
             case 32:
             case 33:
-            case 34:
+            case MECHANISM_TYPE_SAVE_FLAG:
             case 35:
                 D_800B90F0_mechanismSaves[i].m.unkA = D_800B90F0_mechanismSaves[i].m.state;
                 break;
@@ -255,7 +255,7 @@ s32 Mechanism_SaveState_8005B150(s32 id, Mechanism *src) {
                 else
                     D_800B90F0_mechanismSaves[i].m.unk14 = 4;
                 break;
-            case 50:
+            case MECHANISM_TYPE_SAVE_PROGRESS:
                 switch (D_800B90F0_mechanismSaves[i].m.state) {
                 case 0:
                     D_800B90F0_mechanismSaves[i].m.unk8 = 0;
@@ -299,11 +299,11 @@ s32 Mechanisms_LoadSaveProgress_8005B338(void) {
             for (j = 0; j < grp->count; j++) {
                 o = &D_800EC410_game.mechanisms[grp->first + j];
                 switch (o->type) {
-                case 0x22:
+                case MECHANISM_TYPE_SAVE_FLAG:
                     if (Save_GetFlag_8009640C(o->unk12) != 0)
                         o->unk8 = 1;
                     break;
-                case 0x32:
+                case MECHANISM_TYPE_SAVE_PROGRESS:
                     o->unk8 = Save_ProgressByte_8009648C(o->unkA);
                     break;
                 }
@@ -320,13 +320,13 @@ s32 Mechanisms_WriteSaveProgress_8005B4A0(void) {
     for (i = 0; i < 64; i++) {
         if (D_800B90F0_mechanismSaves[i].used >= 0) {
             // type 0x22 sets save flag unk12 when the saved state is set, type 0x32 writes progress byte unkA = unk8
-            if (D_800B90F0_mechanismSaves[i].m.type == 0x22) {
+            if (D_800B90F0_mechanismSaves[i].m.type == MECHANISM_TYPE_SAVE_FLAG) {
                 if (D_800B90F0_mechanismSaves[i].m.unkA != 0) {
                     Save_SetFlag_800963D4(D_800B90F0_mechanismSaves[i].m.unk12);
                 }
             }
 
-            if (D_800B90F0_mechanismSaves[i].m.type == 0x32) {
+            if (D_800B90F0_mechanismSaves[i].m.type == MECHANISM_TYPE_SAVE_PROGRESS) {
                 Save_SetProgressByte_80096440(D_800B90F0_mechanismSaves[i].m.unkA, D_800B90F0_mechanismSaves[i].m.unk8);
             }
         }
@@ -432,7 +432,7 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         } else if (o->state == 0) {
             Mechanism_Trigger_8008FD10(o->unkC, o);
             o->state = 1;
-            d->flags |= 0x8000;
+            d->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             // cmd 1: unk10 is the mesh bound to the room object (RoomModel_BindFromTable_80015CE8), < 0 = no change
             Sound_PlaySEAt_80087AF8(0x75, (Vec3u *)d);
 
@@ -452,7 +452,7 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
                 Sound_PlaySEAt_80087AF8(0xAF, (Vec3u *)d);
             }
 
-            Camera_Shake_80048A20(0);
+            Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             Zako_TriggerGenerator_80052D0C(1);
         }
         break;

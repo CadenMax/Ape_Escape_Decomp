@@ -62,7 +62,7 @@ void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     k = 0;
 
     if (mm == (PAD_L1 | PAD_R1)) {
-        if (D_801403F8_raceFlags & 0x40) {
+        if (D_801403F8_raceFlags & SKI_RACE_RACING) {
             pa = &a;
             tx = p->x;
             pa->vy = p->z >> 10;

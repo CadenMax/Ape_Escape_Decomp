@@ -33,7 +33,7 @@ void Ski_UpdateRumble_8011F6B0(void) {
 
     sel = 0;
 
-    if (!(D_801403F8_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
         sel = D_80140364_activePad;
     }
 

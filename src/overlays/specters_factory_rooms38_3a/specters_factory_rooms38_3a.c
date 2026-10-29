@@ -413,7 +413,7 @@ void ZakoAI_Type42_UpdateShots_8013DA0C(void) {
             p->y += p->vy;
             p->z += p->vz;
             res = Zako_PopHitResult_8005830C(owner, 0);
-            if (ZakoAI_Type42_ShotHitGround_8013D948((s16 *)p) != 0 || owner->posY + 0x600 < p->y || res == 6) {
+            if (ZakoAI_Type42_ShotHitGround_8013D948((s16 *)p) != 0 || owner->posY + 0x600 < p->y || res == CONTACT_ATTACK_LANDED) {
                 tmp.x = p->x;
                 tmp.y = p->y;
                 tmp.z = p->z;
@@ -498,7 +498,7 @@ void ZakoAI_Type10_StartReturn_8013DDAC(Zako *z, Zako *unused) {
     z->state = 4;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
-    z->flags.w = z->flags.w & 0xFF3FFFFF;
+    z->flags.w = z->flags.w & ~ZAKO_FLAG_ROT_MODE;
     temp = Math_AngleXZ_80046360(z->homeX - z->posX, z->homeZ - z->posZ);
     z->orbitAngle = (temp + 0x1000) % 0x1000;
 }
@@ -532,7 +532,7 @@ void ZakoAI_Type10_Return_8013DEA4(Zako *z) {
 void ZakoAI_Type10_Charge_8013DF68(Zako *z) {
     u16 *dir;
 
-    if (Zako_PopHitResult_8005830C(z, 0) == 6) {
+    if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
         Obj_PlaySE_80055424(z, 0x5F);
         ((void (*)(Zako *))ZakoAI_Type10_StartReturn_8013DDAC)(z);
         return;
@@ -549,7 +549,7 @@ void ZakoAI_Type10_Charge_8013DF68(Zako *z) {
         dir = (u16 *)&z->dir;
         dir[1] = z->velY;
         dir[2] = z->velZ;
-        z->flags.w = (z->flags.w & 0xFF3FFFFF) | 0x800000;
+        z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x800000;
         VectorNormalSS((SVECTOR *)dir, (SVECTOR *)dir);
         Obj_ApplyVelocity_80055510(z);
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 0x401, 0x103);
@@ -563,10 +563,10 @@ void ZakoAI_Type10_Charge_8013DF68(Zako *z) {
 s32 ZakoAI_Type10_CheckHit_8013E0CC(Zako *z) {
     s32 ret;
 
-    if ((z->contact >> 0x1C) != 0xB) {
+    if ((z->contact >> 0x1C) != CONTACT_HIT_BY_ATTACK) {
         ret = 0;
     } else {
-        z->flags.w &= 0xFF3FFFFF;
+        z->flags.w &= ~ZAKO_FLAG_ROT_MODE;
         z->prevAnim = z->anim;
         z->anim = z->hitAnim;
         z->animFrame = z->animTable[z->anim].start;
@@ -774,9 +774,9 @@ void ZakoAI_Type42_DrawAnimPart_8013E77C(Zako *z) {
 
 // Called through a cast where the bytes need it: calls that pass no arguments.
 s32 ZakoAI_Type42_CheckValidHit_8013E864(Zako *self) {
-    if ((self->contact >> 0x1C) == 0xB) {
+    if ((self->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK) {
         if (Player_WithinXZ_80057114(self->posX, self->posZ, 0x1200) != 0) {
-            if ((Collision_GetShape_800721D0(((u16) self->contact) & 0xFFF)->attack & 0xFF00) == 0x800) {
+            if ((Collision_GetShape_800721D0(((u16) self->contact) & CONTACT_NODE_MASK)->attack & 0xFF00) == 0x800) {
                 return 1;
             }
 
@@ -790,7 +790,7 @@ s32 ZakoAI_Type42_CheckValidHit_8013E864(Zako *self) {
 
 void ZakoAI_Type42_HandleSignal_8013E8E4(Zako *z) {
     if (z->life != 0) {
-        if (z->monkeySignal == 1) {
+        if (z->monkeySignal == ZAKO_SIGNAL_MONKEY_ENTER_NODE) {
             if (!(z->flags.w & 1)) {
                 z->flags.w |= 1;
                 z->state = 2;
@@ -842,7 +842,7 @@ s32 ZakoAI_Type42_TakeHit_8013E970(Zako *e) {
                 e->rotX = 0;
                 e->flags.w &= ~1;
                 e->anim = 1;
-                e->flags.w = (e->flags.w & 0xFF3FFFFF) | 0x400000;
+                e->flags.w = (e->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x400000;
                 e->animFrame = e->animTable[1].start;
                 Zako_SetTypeModel_80052058(e, 0x8D);
             }
@@ -893,7 +893,7 @@ void ZakoAI_Type42_AddBodyHitSphere_8013EC50(Zako *z) {
             return;
         }
 
-        if (Zako_PopHitResult_8005830C(z, 1) == 6) {
+        if (Zako_PopHitResult_8005830C(z, 1) == CONTACT_ATTACK_LANDED) {
             z->unkDE = 0xA;
             return;
         }
@@ -933,7 +933,7 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
         z->collFlags = -0x3EFF;
         z->life = 5;
         z->attack = 0;
-        z->flags.w &= ~0x1000;
+        z->flags.w &= ~ZAKO_FLAG_HITTABLE;
         z->flags.w &= ~0x3000000;
         z->flags.w |= 0x1000000;
         z->flags.w &= ~0x8000;
@@ -942,7 +942,7 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
         z->flags.w &= ~1;
         z->height = 0x1EA;
         z->size = 0;
-        z->flags.w |= 0x2000;
+        z->flags.w |= ZAKO_FLAG_HAS_ATTACH;
         z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 7, 0xD9);
         Zako_DisableCollision_80051E54(z);
         z->unkDE = 0;
@@ -956,7 +956,7 @@ void ZakoAI_Type42_Update_8013EEB4(Zako *z) {
         z->homeY -= 0x68;
         z->animFrame = z->animTable[2].start;
         ZakoAI_Type42_LoadParts_8013E464(z);
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
@@ -1116,8 +1116,8 @@ void ZakoAI_Type14_StartExplode_8013F644(Zako *self) {
     self->anim = 3;
     self->animFrame = self->animTable[3].start;
     self->kbMode = 0;
-    self->flags.w &= 0xFFEFFFFF;
-    self->flags.w &= ~0x1000;
+    self->flags.w &= ~ZAKO_FLAG_KB_DONE;
+    self->flags.w &= ~ZAKO_FLAG_HITTABLE;
     self->unk8F = 0;
     Obj_TurnToward_8005687C(self, (D_800EC2A0_player.posX - self->posX), (D_800EC2A0_player.posZ - self->posZ), 0, 0x1000);
     pos.x = self->posX;
@@ -1152,7 +1152,7 @@ void ZakoAI_Type14_Update_8013F7E0(Zako *z) {
 
     if (!((z->flags.w >> 3) & 1)) {
         ((void (*)(void))ZakoAI_Type14_Init_8013F5D4)(); // takes z; it arrives through a0
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
@@ -1230,15 +1230,15 @@ void ZakoAI_Type19_Update_8013FA2C(Zako *z) {
         z->state = 1;
         z->shadowSize = 0;
         z->anim = 0;
-        z->flags.w &= ~0x1000;
+        z->flags.w &= ~ZAKO_FLAG_HITTABLE;
         z->animFrame = z->animTable[0].start;
         Zako_DisableCollision_80051E54(z);
         Zako_SetTypeModel_80052058(z, 0x84);
         z->scaleX = 0;
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
-    if (z->monkeySignal == 1) {
+    if (z->monkeySignal == ZAKO_SIGNAL_MONKEY_ENTER_NODE) {
         z->state = 2;
         z->anim = 1;
         z->animFrame = z->animTable[1].start;
@@ -1584,7 +1584,7 @@ s32 Mechanism_CarryLinkedInit_801406A0(Mechanism *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 2;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
     e->state = 1;
     e->unk6 = 0;
     e->unkE = obj->x;
@@ -1623,7 +1623,7 @@ void SpecterFactory_TankReset_801407B4(void) {
     p->posX = p->roomObj->x = p->savedX;
     p->posY = p->roomObj->y = p->savedY;
     p->posZ = p->roomObj->z = p->savedZ;
-    p->roomObj->flags &= 0x7FFF;
+    p->roomObj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
     p->dir = p->savedDir;
     p->yAxis.vy = 0x1000;
     p->yAxis.vx = 0;
@@ -1792,7 +1792,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
         }
     }
 
-    if ((D_800EC2A0_player.contact >> 28) == 0xB) {
+    if ((D_800EC2A0_player.contact >> 28) == CONTACT_HIT_BY_ATTACK) {
         { s32 n = Collision_GetShape_800721D0(*(u16 *)&D_800EC2A0_player.contact & 0xFFF)->attack & 0xF; tank->hp -= n; }
         Sound_PlaySE_800878D0(0x78);
     }

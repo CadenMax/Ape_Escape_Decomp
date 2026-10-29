@@ -50,7 +50,7 @@ void Ski_InitRacers_80111CC4(void) {
         p = &D_80141E30_racers[i];
         Ski_ResetRacer_80111B78(p, i);
 
-        if (!(D_801403F8_raceFlags & 0x400)) {
+        if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
             D_80173D88_racerPoses[i] = (void *)0x1F800000;
 
             if (D_801403B6_sameCharMode == 0) {

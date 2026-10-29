@@ -68,7 +68,7 @@ void RCCar_Spawn_80099440(s32 x, s32 y, s32 z) {
         p->radius = 0x40;
         p->height = 0x40;
         p->contact = 0;
-        Collision_Set_80071EA4(2, (CollisionShape *)&p->posX, (CollisionOwner *)p);
+        Collision_Set_80071EA4(COLLISION_RC_CAR, (CollisionShape *)&p->posX, (CollisionOwner *)p);
         p->spawnTimer = 0xA;
     }
 }
@@ -217,7 +217,7 @@ void RCCar_Update_80099588(void) {
         }
     }
 
-    if ((D_800F5AE0_rcCar.contact >> 28) == 0xB) {
+    if ((D_800F5AE0_rcCar.contact >> 28) == CONTACT_HIT_BY_ATTACK) {
         Sound_PlaySE_800878D0(0x79);
         shotPos.x = D_800F5AE0_rcCar.posX;
         shotPos.y = D_800F5AE0_rcCar.posY;

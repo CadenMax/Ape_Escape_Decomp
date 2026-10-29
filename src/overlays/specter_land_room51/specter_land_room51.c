@@ -441,7 +441,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             e->width = 0xC;
             Effect_Spawn_80069918(0x114, &e->b);
             Effect_SpawnRings_800702E4(&e->b, (RingEffect *)D_800B1D08_ringTemplate1, 1, 0, (SVECTOR *)e->vel);
-            Camera_Shake_80048A20(0);
+            Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             Obj_PlaySE_80055424(e->owner, e->se);
             break;
         case 2:
@@ -456,7 +456,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             e->a.vz += e->vel[2];
             r = Ground_GetHeight_80043420(e->a.vx, e->a.vy, e->a.vz);
             // contact kind 6: this beam's own hit sphere touched a body
-            if (e->elapsed >= 16 || e->a.vy > r || (e->shape != 0 && (e->shape->contact >> 28) == 6)) {
+            if (e->elapsed >= 16 || e->a.vy > r || (e->shape != 0 && (e->shape->contact >> 28) == CONTACT_ATTACK_LANDED)) {
                 if (((e->a.vy - r) < 0 ? -(e->a.vy - r) : (e->a.vy - r)) < 0x100) {
                     e->a.vy = r - 0x20;
                 }
@@ -703,12 +703,12 @@ void ZakoAI_Type6C_StartMove_8013E8A0(Zako *e) {
     if (Player_WithinXZ_80057114(e->posX, e->posZ, 0x800) != 0) {
         ZakoAI_Type6C_SetPathTarget_8013E670(e, 1);
         e->anim = 7;
-        e->flags.w |= 0x40;
+        e->flags.w |= ZAKO_FLAG_PATH_BACK;
         e->animFrame = e->animTable[7].start;
     } else {
         ZakoAI_Type6C_SetPathTarget_8013E670(e, 0);
         e->anim = 4;
-        e->flags.w &= ~0x40;
+        e->flags.w &= ~ZAKO_FLAG_PATH_BACK;
         e->animFrame = e->animTable[4].start;
     }
 
@@ -774,8 +774,8 @@ void ZakoAI_Type6C_CheckHit_8013EB3C(Zako *z) {
         return;
     }
 
-    if (z->contact >> 28 == 0xB) {
-        entry = Collision_GetShape_800721D0((u16)z->contact & 0xFFF);
+    if (z->contact >> 28 == CONTACT_HIT_BY_ATTACK) {
+        entry = Collision_GetShape_800721D0((u16)z->contact & CONTACT_NODE_MASK);
         if ((entry->attack & 0xFF00) != 0xD00) {
             Zako_TakeDamage_800525C0(z, entry);
             z->hitFlash = 0x14;
@@ -827,7 +827,7 @@ void ZakoAI_Type6C_Init_8013ECE8(Zako *z) {
     z->drops = 9;
     z->size = 0;
     z->unk8F = 0;
-    z->flags.w &= ~0x1000;
+    z->flags.w &= ~ZAKO_FLAG_HITTABLE;
     z->loopSE = -1;
     z->flags.w = (z->flags.w & 0xFCFFFFFF) | 0x1000000;
     Zako_WarpToPathPoint_80058658((int)z, 0);
@@ -847,7 +847,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
 
     if (((z->flags.w >> 3) & 1) == 0) {
         ZakoAI_Type6C_Init_8013ECE8(z);
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
@@ -1015,7 +1015,7 @@ s32 Mechanism_ShockFenceUpdate_8013F370(Mechanism *p) {
     s16 i;
 
     sp = &D_800EC410_game.roomObjs[p->roomObj];
-    sp->flags |= 0x8000;
+    sp->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     st.x = sp->x;
     st.y = sp->y + 0x100;
     st.z = sp->z;

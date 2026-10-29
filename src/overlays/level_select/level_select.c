@@ -1063,7 +1063,7 @@ s32 LevelSelect_Update_8013792C(void) {
     switch (D_80139BBC_menuState) {
     case 0:
         if ((PAD & (PAD_L2 | PAD_R2)) == (PAD_L2 | PAD_R2)) {
-            Sound_StopAndUnload_800870A8(0);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_ALL);
             return -1;
         }
 
@@ -1182,7 +1182,7 @@ draw:
         switch (D_800E5548_padRepeat) {
         case PAD_SQUARE:
         case PAD_TRIANGLE:
-            Sound_StopAndUnload_800870A8(1);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
             Sound_PlaySE_800878D0(1);
             return -7;
         case PAD_CIRCLE:
@@ -1208,7 +1208,7 @@ draw:
                 }
             }
 
-            Sound_StopAndUnload_800870A8(1);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
             Sound_PlaySE_800878D0(3);
             // remembered cursor: LevelSelect_Main_8013606C restores it from the same
             // address (0x800F46E4 / 0x800F46E5) the next time it opens
@@ -1348,9 +1348,9 @@ s32 LevelSelect_AllCoins_80138444(s32 era, s32 level) {
 
     switch (id) {
     case STAGE_BUZZ_ATTACK_1:
-        return Save_RaceFlags_80096590(0x13) & 0x10;
+        return Save_RaceFlags_80096590(ROOM_DIMA1) & RACE_FLAG_WON;
     case STAGE_BUZZ_ATTACK_2:
-        return Save_RaceFlags_80096590(0x24) & 0x10;
+        return Save_RaceFlags_80096590(ROOM_DIMB1) & RACE_FLAG_WON;
     case STAGE_FINAL_GET:
         return 0;
     default:

@@ -236,7 +236,7 @@ int Collision_Init_80071D9C(void)
     D_800B21BC_collisionTail = 0;
 
     for (; i < 256; i++) {
-        D_800BBE60_collisionNodes[i].type = -1;
+        D_800BBE60_collisionNodes[i].type = COLLISION_FREE;
         D_800BBE60_collisionNodes[i].id = -1;
         D_800BBE60_collisionNodes[i].shape = 0;
         D_800BBE60_collisionNodes[i].owner = 0;
@@ -279,7 +279,7 @@ s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *
     node->owner = owner;
     node->shape = shape;
 
-    if ((node->type == 1) || (node->type == 3) || (node->type == 4) || (node->type == 5)) {
+    if ((node->type == COLLISION_PLAYER) || (node->type == 3) || (node->type == 4) || (node->type == 5)) {
         if (owner != 0) {
             node->owner->collNode = node->id;
         }
@@ -289,7 +289,7 @@ s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *
         node->shape->flags |= 0x8000;
     }
 
-    if (node->type == 2) {
+    if (node->type == COLLISION_RC_CAR) {
         if (owner != 0) {
             node->owner->collNode = node->id;
         }
@@ -351,7 +351,7 @@ s32 Collision_Remove_80072078(CollisionShape *shape) {
         return -1;
     }
 
-    if (found->type == 2) {
+    if (found->type == COLLISION_RC_CAR) {
         D_800F5B38_rcCarFloorObj = -1;
 
         if (D_800B21B0_rcCarEngineSe.playing != 0) {
@@ -360,7 +360,7 @@ s32 Collision_Remove_80072078(CollisionShape *shape) {
         }
     }
 
-    found->type = -1;
+    found->type = COLLISION_FREE;
     found->id = -1;
     found->owner = 0;
     found->shape = 0;
@@ -593,8 +593,8 @@ s32 Collision_Update_800724DC(void) {
         case 13:
         case 14:
         case 15:
-        case 16:
-        case 17:
+        case COLLISION_RING:
+        case COLLISION_PLAYER_SHOT:
             if (o->life == 0) {
                 Collision_FreeShape_80072334(o);
                 Collision_Remove_80072078(o);
@@ -611,12 +611,12 @@ s32 Collision_Update_800724DC(void) {
         next = n->next;
 
         switch (n->type) {
-        case 1:
+        case COLLISION_PLAYER:
             *D_800B2198_collisionPrev = *o;
             D_800B21A8_segmentObj = D_800B21AA_climbObj = -1;
 
             if (D_800F4410_gameHi.playerMode == PLAYER_MODE_SPECTER_RIDE) {
-                Collision_GatherNearby_800730AC(1, o);
+                Collision_GatherNearby_800730AC(COLLISION_PLAYER, o);
                 break;
             }
 
@@ -632,18 +632,18 @@ s32 Collision_Update_800724DC(void) {
             Tank_EngineSound_80072C48(o);
             Collision_ClampFallToGround_80072D88(o);
             Collision_ReturnZero_80072E24(o);
-            Collision_GatherNearby_800730AC(1, o);
+            Collision_GatherNearby_800730AC(COLLISION_PLAYER, o);
             Collision_MoveVertical_80072E2C(o, n->type, Collision_PushOut_800734B0(n->type, o));
             Player_TryLedgeGrab_80063F24();
             Collision_FindObjUnder_80079328((struct FindPos *)o, 1);
             break;
-        case 2:
+        case COLLISION_RC_CAR:
             *D_800B2198_collisionPrev = *o;
             o->floorObj = -1;
             RCCar_EngineSound_80072A74(o);
             Collision_ClampFallToGround_80072D88(o);
             Collision_ReturnZero_80072E24(o);
-            Collision_GatherNearby_800730AC(2, o);
+            Collision_GatherNearby_800730AC(COLLISION_RC_CAR, o);
             Collision_MoveVertical_80072E2C(o, n->type, Collision_PushOut_800734B0(n->type, o));
             Collision_FindObjUnder_80079328((struct FindPos *)o, 2);
             break;
@@ -663,7 +663,7 @@ s32 Collision_Update_800724DC(void) {
             Collision_UpdateAttack_800780E8(n->type, n);
             o->life--;
             break;
-        case 9:
+        case COLLISION_ITEM:
             if (D_800F4410_gameHi.freezeFlags == 0 && D_800EC388_playerCookies > 0) {
                 Item_CheckPickup_80078918(n->type, n);
             }
@@ -671,11 +671,11 @@ s32 Collision_Update_800724DC(void) {
         case 10:
         case 11:
             break;
-        case 16:
+        case COLLISION_RING:
             Collision_RingVsPlayer_80077D78(n->type, n);
             o->life--;
             break;
-        case 17:
+        case COLLISION_PLAYER_SHOT:
             Collision_SphereVsBodies_80077F48(n->type, n);
             o->life--;
             break;
@@ -886,13 +886,13 @@ s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pu
             }
 
             if (shape->contact != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
-                D_800EC2A0_player.state != 0x23 && D_800EC2A0_player.state != 0x4A &&
+                D_800EC2A0_player.state != PLAYER_STATE_DEATH_END && D_800EC2A0_player.state != PLAYER_STATE_DROWN_END &&
                 D_800EC2A0_player.state != PLAYER_STATE_PIT_FALL && surface != 0x24 && surface != 0x25 &&
                 D_800EC410_game.room != ROOM_BUILDC2) {
                 if (D_800EC410_game.stage != STAGE_TRAINING) {
                     Player_Damage_8005E720(5);
                 } else {
-                    Player_SetState_80064268(0x22);
+                    Player_SetState_80064268(PLAYER_STATE_DEATH);
 
                     if (D_800EC410_game.frame & 1) {
                         Cd_PlayXA_80011F6C(0xD);
@@ -985,10 +985,10 @@ s32 Collision_GatherNearby_800730AC(s16 ownerType, CollisionShape *pos) {
     for (i = D_800EC410_game.roomObjCount - 1; i >= 0; i--) {
         D_800B21A0_collisionSkip[i] = 0;
 
-        if (D_800EC410_game.roomObjs[i].flags & 0x8000) {
+        if (D_800EC410_game.roomObjs[i].flags & ROOMOBJ_FLAG_NO_COLLISION) {
             D_800B21A0_collisionSkip[i] = 1;
         } else if (D_800EC410_game.roomObjs[i].kind != 14) {
-            if (ownerType == 1 && D_800EC410_game.roomObjs[i].kind == 1) {
+            if (ownerType == COLLISION_PLAYER && D_800EC410_game.roomObjs[i].kind == ROOMOBJ_KIND_PUSH_BLOCK) {
                 D_800EC410_game.roomObjs[i].unk32 = -1;
             }
 
@@ -1118,11 +1118,11 @@ s32 Collision_PushOut_800734B0(s32 ownerType, CollisionShape *o) {
         objKind = obj->kind;
         flags = obj->surface | 0xA0000000;
 
-        if ((u8)objKind == 1) {
+        if ((u8)objKind == ROOMOBJ_KIND_PUSH_BLOCK) {
             flags |= 0x08000000;
         }
 
-        if (objKind == 1) {
+        if (objKind == ROOMOBJ_KIND_PUSH_BLOCK) {
             obj->unk32 = (u16)o->node;
             o->contact = flags | 0xA0000000;
         }
@@ -1539,7 +1539,7 @@ s32 Collision_ShapeCylinder_80074C1C(RoomObj *cyl, ShapeQuery *query, s32 *out) 
     case 0x3B:
     case 0x59:
         if (D_800EC410_game.playerMode == PLAYER_MODE_CLIMB) {
-            if (D_800B21AA_climbObj == D_800B21A6_collisionCurObj && D_800B21AC_collisionKind == 1) {
+            if (D_800B21AA_climbObj == D_800B21A6_collisionCurObj && D_800B21AC_collisionKind == COLLISION_PLAYER) {
                 D_800EC2F8_playerFloorObj = D_800B21A6_collisionCurObj;
             }
             break;
@@ -1560,7 +1560,7 @@ s32 Collision_ShapeCylinder_80074C1C(RoomObj *cyl, ShapeQuery *query, s32 *out) 
             break;
         }
 
-        if (D_800B21AC_collisionKind == 1) {
+        if (D_800B21AC_collisionKind == COLLISION_PLAYER) {
             if ((query->shape & 0xFF) == 0x3B) {
                 Player_SetClimb_80066E88(cyl->x, cyl->y, cyl->z, cyl->sizeX, cyl->sizeY, 1);
             } else {
@@ -2207,7 +2207,7 @@ s32 Collision_ShapeSegment_80076EE0(SegmentEnds *seg, ShapeQuery *body, s32 *unu
     s32 dx;
     s32 s;
 
-    if (D_800B21AC_collisionKind != 1) {
+    if (D_800B21AC_collisionKind != COLLISION_PLAYER) {
         return 0;
     }
 
@@ -2441,7 +2441,7 @@ s32 Collision_PushBodies_8007780C(CollisionNode *self) {
 
         // the two self->type == 4 tests stay separate: (3 || 4) folds into a range check (byte match)
         if (node->type < 6 && node->shape->contact == 0
-            && !(self->type == 3 && node->type != 1 && node->type != 3 && node->type != 2)
+            && !(self->type == 3 && node->type != COLLISION_PLAYER && node->type != 3 && node->type != COLLISION_RC_CAR)
             && !(self->type == 4 && node->type == 3) && !(self->type == 4 && node->type == 4)
             && !(self->type == 5 && (node->type == 5 || node->type == 3))) {
             obj = node->shape;
@@ -2465,7 +2465,7 @@ s32 Collision_PushBodies_8007780C(CollisionNode *self) {
                     }
 
                     {
-                        if ((node->type == 5 && self->type == 4) || (node->type == 4 && self->type == 5) || node->type == 1) {
+                        if ((node->type == 5 && self->type == 4) || (node->type == 4 && self->type == 5) || node->type == COLLISION_PLAYER) {
                             node->shape->contact = (self->type << 28) | self->id;
                         }
 
@@ -2488,7 +2488,7 @@ s32 Collision_PushBodies_8007780C(CollisionNode *self) {
                                 node->shape->z += z;
                                 Collision_GetCenter_80077C88(node->type, (u16 *)node->shape, (u16 *)pb);
 
-                                if (node->type == 1) {
+                                if (node->type == COLLISION_PLAYER) {
                                     Camera_MoveCurrent_800476B0(x, 0, z);
                                 }
                             } else {
@@ -2513,7 +2513,7 @@ s32 Collision_PushBodies_8007780C(CollisionNode *self) {
 #undef ABS
 
 s32 Collision_GetCenter_80077C88(s16 type, u16 *src, u16 *dst) {
-    if ((u16)(type - 6) < 4 || type == 0xC || type == 0xD || type == 0x10 || type == 0x11) {
+    if ((u16)(type - 6) < 4 || type == 0xC || type == 0xD || type == COLLISION_RING || type == COLLISION_PLAYER_SHOT) {
         dst[0] = src[0];
         dst[1] = src[2];
         dst[2] = src[4];
@@ -2522,7 +2522,7 @@ s32 Collision_GetCenter_80077C88(s16 type, u16 *src, u16 *dst) {
         dst[1] = src[2] - (s16)src[0x11] / 2;
         dst[2] = src[4];
 
-        if (type == 1 && (D_800EC310_playerStateFlags & 0xF0) == 0x60) {
+        if (type == COLLISION_PLAYER && (D_800EC310_playerStateFlags & 0xF0) == 0x60) {
             dst[1] = src[2] + (s16)src[0x11] / 2;
         }
     }
@@ -2542,7 +2542,7 @@ s32 Collision_RingVsPlayer_80077D78(s32 ownerType, CollisionNode *ring) {
     pos = (s16 *)0x1F8000F0;
 
     for (node = D_800B21B8_collisionHead; node != 0; ) {
-        if (node->type != 1 || (node->shape->contact != 0 && (node->shape->contact >> 28) != 10)) {
+        if (node->type != COLLISION_PLAYER || (node->shape->contact != 0 && (node->shape->contact >> 28) != 10)) {
             node = node->next;
             continue;
         }
@@ -2661,7 +2661,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
             f = node->shape->contact;
             if (f != 0 && (f >> 28) >= 6 && (f >> 28) != 10) continue;
 
-            if (node->type == 1 && owner != 0 && (owner->contact >> 28) == 8) continue;
+            if (node->type == COLLISION_PLAYER && owner != 0 && (owner->contact >> 28) == 8) continue;
 
             if (node->owner == (CollisionOwner *)&D_800EC2A0_player && owner == (CollisionOwner *)&D_800F5AE0_rcCar) continue;
 
@@ -2710,7 +2710,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
                 obj = (CollisionShape *)(s32)self->shape->attack;
                 obj = (CollisionShape *)((s32)obj << 12);
 
-                if (node->type == 1 && Collision_ReturnZero_80098400() != 0) {
+                if (node->type == COLLISION_PLAYER && Collision_ReturnZero_80098400() != 0) {
                     self->shape->contact = ((s32)obj & 0xFFFF000) | mkB(node->id);
 
                     if (self->owner != 0) {
@@ -2859,7 +2859,7 @@ s32 Item_CheckPickup_80078918(s32 unused, CollisionNode *item) {
     if (node != 0) {
         do {
             type = node->type;
-            if (type == 1 || type == 2 || type == type8 || type == type13) {
+            if (type == COLLISION_PLAYER || type == COLLISION_RC_CAR || type == type8 || type == type13) {
                 obj = node->shape;
                 Collision_GetCenter_80077C88(node->type, (u16 *)obj, (u16 *)pos);
 
@@ -3152,7 +3152,7 @@ s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
             return 0;
         }
 
-        if (D_800EC2A0_player.state == 0x23 || D_800EC2A0_player.state == 0x4A || D_800EC2A0_player.state == PLAYER_STATE_PIT_FALL) {
+        if (D_800EC2A0_player.state == PLAYER_STATE_DEATH_END || D_800EC2A0_player.state == PLAYER_STATE_DROWN_END || D_800EC2A0_player.state == PLAYER_STATE_PIT_FALL) {
             return 0;
         }
     }
@@ -3164,15 +3164,15 @@ s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
     g = &D_800EC410_game;
     for (i = g->roomObjCount - 1; i >= 0; i--) {
         e = &g->roomObjs[i];
-        if ((e->flags & 0xF) == 3) {
+        if ((e->flags & ROOMOBJ_MODE_MASK) == ROOMOBJ_MODE_OFF) {
             continue;
         }
 
-        if (e->flags & 0x8000) {
+        if (e->flags & ROOMOBJ_FLAG_NO_COLLISION) {
             continue;
         }
 
-        if (((u8)e->kind) == 9) {
+        if (((u8)e->kind) == ROOMOBJ_KIND_AREA_PUSH) {
             continue;
         }
 

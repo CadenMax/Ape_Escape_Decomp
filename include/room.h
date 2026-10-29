@@ -17,4 +17,13 @@ extern void Room_ApplyFog_80032418(void);
 // Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
 extern u8 D_800AF920_bossOff;
 
+// Boss_RoomId_8005AB20's result, code-proof: not a room id but a boss index, each returned for exactly one room (boss.c), named
+// here after that room's developer code (include/roomids.h). Boss_Init / Boss_CameraFollow / Boss_Update switch on it.
+#define BOSS_NONE 0
+#define BOSS_BUILDC2 1  // ROOM_BUILDC2
+#define BOSS_AMUSEF6 2  // ROOM_AMUSEF6
+#define BOSS_AMUSEF9 3  // ROOM_AMUSEF9
+#define BOSS_AMUSEB1 4  // ROOM_AMUSEB1
+#define BOSS_EXSTG1 5   // ROOM_EXSTG1
+
 #endif // ROOM_H

@@ -469,4 +469,12 @@ extern s32 Sound_GetSEInfo_80088620(s32 id, s32 *prog, s32 *key);
 extern u8 Snd_LerpU8_800A0BEC(u8 arg0, u8 arg1, s32 arg2, u8 arg3);
 #endif
 
+// Sound_StopAndUnload_800870A8's modes. Code-proof (sound.c; verified.tsv 800870A8): every mode stops the BGM
+// sequence first; 0 then closes it, clears the loop table, stops every SE and closes sound banks 0-2; 1 does the same
+// but keeps bank 0; 2 does nothing more; 3 only closes the sequence.
+#define SOUND_UNLOAD_ALL 0
+#define SOUND_UNLOAD_KEEP_BANK0 1
+#define SOUND_UNLOAD_NONE 2
+#define SOUND_UNLOAD_BGM 3
+
 #endif

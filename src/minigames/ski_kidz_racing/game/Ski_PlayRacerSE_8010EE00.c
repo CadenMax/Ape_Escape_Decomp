@@ -11,7 +11,7 @@ void Ski_PlayRacerSE_8010EE00(SkiRacer *o, s16 se) {
     s16 b;
     s32 d;
 
-    if (!(D_801403F8_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
         n = (o->loopSounds[0]->camDist >> 6) - 8;
         d = o->loopSounds[0]->panAngle;
 
@@ -32,7 +32,7 @@ void Ski_PlayRacerSE_8010EE00(SkiRacer *o, s16 se) {
         }
     } else {
         for (i = 0; i < 2; i++) {
-            if (D_8014040C_options & 2) {
+            if (D_8014040C_options & SKI_OPTION_STEREO) {
                 if (i == 0) {
                     k = -0x40;
                 } else {

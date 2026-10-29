@@ -14,7 +14,7 @@ void Banana_DancerBounce_80103E5C(BananaDancer *o) {
     case 2:
         if (D_80118CC8_bobFrame == 0) {
             for (i = 0; i < 2; i++) {
-                o->input[i].state = 1;
+                o->input[i].state = BANANA_ARM_INPUT_SHAKE;
                 o->input[i].timer = 0;
                 o->input[i].cnt = 2;
             }

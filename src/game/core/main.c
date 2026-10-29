@@ -29,7 +29,7 @@ s32 Game_Main_8005BDE0(void) {
     s32 temp;
 
     Gcc_main_800143D0();
-    SetVideoMode(1);
+    SetVideoMode(MODE_PAL);
     Game_InitSystem_8005CD70();
     D_800EC410_game.gameMode = GAME_MODE_BOOT;
     do {
@@ -46,7 +46,7 @@ s32 Game_Main_8005BDE0(void) {
                 D_800EC410_game.room = ROOM_SELECT1;
             }
 
-            Load_StartTable_80011104(1, D_800EC410_game.room);
+            Load_StartTable_80011104(LOAD_FROM_ROOM, D_800EC410_game.room);
 
             while (Load_Poll_800116C0() == 0) {
                 Cd_Manage_800125B8();

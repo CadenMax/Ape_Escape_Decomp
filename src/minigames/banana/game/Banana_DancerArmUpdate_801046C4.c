@@ -16,7 +16,7 @@ void Banana_DancerArmUpdate_801046C4(BananaDancer *o, s32 i) {
         }
     }
 
-    if (o->input[i].state == 1) {
+    if (o->input[i].state == BANANA_ARM_INPUT_SHAKE) {
         if (o->input[i].cnt < 0) {
             o->input[i].state = 0;
             o->input[i].jx = 0;

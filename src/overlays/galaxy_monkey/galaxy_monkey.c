@@ -797,19 +797,19 @@ void GalaxyMonkey_JoinScreen_80136744(void) {
         Cd_Manage_800125B8();
 
         if ((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x860) {
-            if (D_8013FC38_players.pl[0].state == 1) {
+            if (D_8013FC38_players.pl[0].state == GALAXY_PLAYER_STATE_RESPAWN) {
                 break;
             }
 
-            D_8013FC38_players.pl[0].state = 1;
+            D_8013FC38_players.pl[0].state = GALAXY_PLAYER_STATE_RESPAWN;
         }
 
         if ((D_8013FC38_players.held2 & D_8013FC38_players.changed2) & 0x860) {
-            if (D_8013FC38_players.pl[1].state == 1) {
+            if (D_8013FC38_players.pl[1].state == GALAXY_PLAYER_STATE_RESPAWN) {
                 break;
             }
 
-            D_8013FC38_players.pl[1].state = 1;
+            D_8013FC38_players.pl[1].state = GALAXY_PLAYER_STATE_RESPAWN;
         }
     }
 
@@ -1081,11 +1081,11 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
                 st->mode = 2;
 
                 if ((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x860) {
-                    D_8013FC38_players.pl[0].state = 1;
+                    D_8013FC38_players.pl[0].state = GALAXY_PLAYER_STATE_RESPAWN;
                     Sound_PlaySE_800878D0(0xA5);
                     st->clock = -1;
                 } else if ((D_8013FC38_players.held2 & D_8013FC38_players.changed2) & 0x860) {
-                    D_8013FC38_players.pl[1].state = 1;
+                    D_8013FC38_players.pl[1].state = GALAXY_PLAYER_STATE_RESPAWN;
                     Sound_PlaySE_800878D0(0xA5);
                     st->clock = -1;
                 }
@@ -1097,11 +1097,11 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
                 st->mode = 3;
 
                 if ((D_8013FC38_players.held1 & D_8013FC38_players.changed1) & 0x860) {
-                    D_8013FC38_players.pl[0].state = 1;
+                    D_8013FC38_players.pl[0].state = GALAXY_PLAYER_STATE_RESPAWN;
                     Sound_PlaySE_800878D0(0xA5);
                     st->clock = 0x2328;
                 } else if ((D_8013FC38_players.held2 & D_8013FC38_players.changed2) & 0x860) {
-                    D_8013FC38_players.pl[1].state = 1;
+                    D_8013FC38_players.pl[1].state = GALAXY_PLAYER_STATE_RESPAWN;
                     Sound_PlaySE_800878D0(0xA5);
                     st->clock = 0x2328;
                 }
@@ -1212,7 +1212,7 @@ void GalaxyMonkey_Main_80137694(void) {
     VSync(0);
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);
-    Sound_StopAndUnload_800870A8(0);
+    Sound_StopAndUnload_800870A8(SOUND_UNLOAD_ALL);
     VSyncCallback(Game_VSyncCallback_8005CF54);
     Pad_Setup_80012CA0(0);
     D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
@@ -2286,9 +2286,9 @@ void GalaxyMonkey_UpdateShips_80139C38(void) {
         switch (e->state) {
         case 0:
             continue;
-        case 1:
+        case GALAXY_PLAYER_STATE_RESPAWN:
             GalaxyMonkey_RespawnShip_8013AEA4(i);
-        case 2:
+        case GALAXY_PLAYER_STATE_FLY_IN:
             GalaxyMonkey_ShipFlyIn_8013B000(i);
             continue;
         default:
@@ -2854,7 +2854,7 @@ void GalaxyMonkey_RespawnShip_8013AEA4(s32 player) {
     ship->up.vz = 0;
     ship->dir.vx = 0;
     ship->dir.vy = 0;
-    st->state = 2;
+    st->state = GALAXY_PLAYER_STATE_FLY_IN;
     st->flyIn = 0;
 }
 
@@ -2915,7 +2915,7 @@ void GalaxyMonkey_ShipFlyIn_8013B000(s32 player) {
         ship->up.vz = Math_StepToward_800463C4(ship->up.vz, 0x1000, 0x3F);
 
         if (ship->posZ == 0xA40) {
-            st->state = 3;
+            st->state = GALAXY_PLAYER_STATE_PLAYING;
             ship->timer = 0xB4;
         }
         break;

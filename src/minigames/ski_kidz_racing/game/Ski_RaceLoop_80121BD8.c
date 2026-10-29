@@ -102,7 +102,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     D_80140418_ot2Bufs = (u32 *)D_80140348_replayOt2Buf;
     D_8014041C_ot2Buf1 = (u32 *)D_80140348_replayOt2Buf + OT_LEN;
 
-    if (!(D_801403F8_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
         D_80140378_racerCount = 5;
         SetDefDispEnv(&D_80179C58_dispEnvs[0], 0, 0, 0x140, 0x100);
         SetDefDispEnv(&D_80179C58_dispEnvs[1], 0, 0x100, 0x140, 0x100);
@@ -177,7 +177,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     ClearOTag(D_80142C28_otBufs, OT_LEN);
     ClearOTag(D_80142C28_otBufs + OT_LEN, OT_LEN);
 
-    if (D_801403F8_raceFlags & 0x400) {
+    if (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE) {
         ClearOTag(D_80140418_ot2Bufs, OT_LEN);
         ClearOTag(D_8014041C_ot2Buf1, OT_LEN);
     }
@@ -187,8 +187,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     D_801403A4_curOt = D_80142C28_otBufs;
     D_80140340_curOt2 = D_80140418_ot2Bufs;
 
-    switch (D_801403F8_raceFlags & 0x70) {
-    case 0x40:
+    switch (D_801403F8_raceFlags & (SKI_RACE_REPLAY | SKI_RACE_TITLE | SKI_RACE_RACING)) {
+    case SKI_RACE_RACING:
         if (D_8014040C_options & 0x4000) {
             src = D_80139AB4_rivalTypesUnlocked;
         } else {
@@ -199,7 +199,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             D_80179D48_racerCpuTypes[i] = src[i];
         }
         break;
-    case 0x20:
+    case SKI_RACE_TITLE:
         if (D_8014040C_options & 0x4000) {
             src = D_80139AB4_rivalTypesUnlocked;
         } else {
@@ -210,11 +210,11 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             D_80179D48_racerCpuTypes[i] = src[i];
         }
         break;
-    case 0x10:
+    case SKI_RACE_REPLAY:
         break;
     }
 
-    Ski_LoadCourse_8011FF38(-1, (D_801403F8_raceFlags & 0x400));
+    Ski_LoadCourse_8011FF38(-1, (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE));
     Ski_InitSky_80119E10(D_8014043A_course);
 
     if (D_801403F8_raceFlags & 0x80) {
@@ -233,14 +233,14 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     Ski_ResetRankChange_8010A294();
 
     switch (D_801403F8_raceFlags & 0xF0) {
-    case 0x10:
+    case SKI_RACE_REPLAY:
     case 0x90:
         timer = 0x2C00;
-    case 0x40:
+    case SKI_RACE_RACING:
     case 0xC0:
         Ski_InitRaceHud_80102018();
         break;
-    case 0x20:
+    case SKI_RACE_TITLE:
     case 0xA0:
         timer = 0x1194;
         Ski_InitTitleSprite_80104B64();
@@ -254,7 +254,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     ClearOTag(D_80142C28_otBufs, OT_LEN);
     ClearOTag(D_80142C28_otBufs + OT_LEN, OT_LEN);
 
-    if (D_801403F8_raceFlags & 0x400) {
+    if (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE) {
         ClearOTag(D_80140418_ot2Bufs, OT_LEN);
         ClearOTag(D_8014041C_ot2Buf1, OT_LEN);
     }
@@ -274,7 +274,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     for (;;) {
         Ski_UpdatePads_8011F930();
         Ski_StartFrame_8011FADC(1);
-        D_801403F8_raceFlags &= ~0x200;
+        D_801403F8_raceFlags &= ~SKI_RACE_CAMERA_MODE_CHANGED;
 
         if (timer != 0) {
             if (timer == 0x80) {
@@ -286,8 +286,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             }
         }
 
-        switch (D_801403F8_raceFlags & 0x70) {
-        case 0x20:
+        switch (D_801403F8_raceFlags & (SKI_RACE_REPLAY | SKI_RACE_TITLE | SKI_RACE_RACING)) {
+        case SKI_RACE_TITLE:
             if (--timer == 0) {
                 sel = 1;
                 break;
@@ -411,7 +411,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                 Ski_DrawPropText_8010147C(0x80A0, 0x6C, D_8013989C_pressStartStr, 1);
             }
             break;
-        case 0x40:
+        case SKI_RACE_RACING:
             if ((active == 0 && (D_80140434_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START))) || (D_8014050A_countdown == 0 && (D_80140434_padPressed & PAD_START))) {
                 Ski_PlaySE_8011F2E0(2);
                 active ^= 1;
@@ -439,7 +439,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                 }
             }
             break;
-        case 0x10:
+        case SKI_RACE_REPLAY:
             if ((D_80140434_padPressed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) && timer > 0x40) {
                 timer = 0x40;
                 Ski_FadeOutBGM_8011F490(0x32);
@@ -473,7 +473,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             if (D_8014050A_countdown != 0) {
                 D_8014050A_countdown--;
 
-                if ((D_801403F8_raceFlags & 0xC0) == 0x40) {
+                if ((D_801403F8_raceFlags & 0xC0) == SKI_RACE_RACING) {
                     if (D_8014050A_countdown == 0x96) {
                         Ski_ShowBanner_8010A25C((s32)D_80140324_banner3, 0x8014);
                         Ski_PlaySE_8011F2E0(0xA);
@@ -523,8 +523,8 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             Ski_DrawPropText_8010147C(0x80A0, 0x68, D_801402A4_pauseStr, 2);
             base = 4;
 
-            if (!(D_801403F8_raceFlags & 0x400)) {
-                base = ((D_801403F8_raceFlags & 0xC0) == 0x40) * 2;
+            if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
+                base = ((D_801403F8_raceFlags & 0xC0) == SKI_RACE_RACING) * 2;
             }
 
             for (i = 0; i < 2; i++) {
@@ -538,13 +538,13 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         }
 
         switch (D_801403F8_raceFlags & 0x4F0) {
-        case 0x10:
+        case SKI_RACE_REPLAY:
         case 0x90:
             Ski_UpdateRanking_80104280(active);
             Ski_UpdateCamera_80117B94(active);
             Ski_DrawRacers_80115D3C(active, 0);
 
-            if (D_801403F8_raceFlags & 0x100) {
+            if (D_801403F8_raceFlags & SKI_RACE_REPLAY_HUD) {
                 Ski_DrawHud_801028BC(active);
             } else {
                 Ski_StepMessages_80102624(active);
@@ -557,7 +557,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             }
 
             if (D_80140434_padPressed & PAD_R2) {
-                D_801403F8_raceFlags ^= 0x100;
+                D_801403F8_raceFlags ^= SKI_RACE_REPLAY_HUD;
             }
 
             if (D_80140434_padPressed & PAD_R1) {
@@ -566,7 +566,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
 
             Ski_DrawTerrain_8011C310(active, 0);
             break;
-        case 0x40:
+        case SKI_RACE_RACING:
         case 0xC0:
             Ski_UpdateRanking_80104280(active);
             Ski_UpdateCamera_80117B94(active);
@@ -574,7 +574,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             Ski_DrawHud_801028BC(active);
             Ski_DrawTerrain_8011C310(active, 0);
             break;
-        case 0x20:
+        case SKI_RACE_TITLE:
         case 0xA0:
             Ski_UpdateCamera_80117B94(active);
             Ski_DrawRacers_80115D3C(active, 0);

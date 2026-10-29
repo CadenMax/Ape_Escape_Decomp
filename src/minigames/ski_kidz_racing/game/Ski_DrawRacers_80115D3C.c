@@ -30,7 +30,7 @@ void Ski_DrawRacers_80115D3C(s32 unused, s16 view) {
     s16 x;
 
     // the same code as Ski_ResetModelPrims_80117240
-    if (!(D_801403F8_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
         D_80140460_modelPrimWords = 0;
         D_80140464_modelPrimCursor = D_8016F980_modelPrimBufs + (D_801403D0_bufIdx << 13);
     } else {
@@ -43,7 +43,7 @@ void Ski_DrawRacers_80115D3C(s32 unused, s16 view) {
     }
 
     for (i = 0; i < D_80140378_racerCount; i++) {
-        if (!(D_801403F8_raceFlags & 0x400)) {
+        if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
             x = i;
             id = i;
         } else {
@@ -54,7 +54,7 @@ void Ski_DrawRacers_80115D3C(s32 unused, s16 view) {
         Ski_DrawRacer_8011028C(&D_80173980_racerRender[id], id, D_8016F298_racerPointHistory[x], D_80144E98_modelOts[x][D_801403D0_bufIdx], view,
                                D_80173D88_racerPoses[id]);
 
-        if ((D_801403F8_raceFlags & 0x140) && view == 0) {
+        if ((D_801403F8_raceFlags & (SKI_RACE_RACING | SKI_RACE_REPLAY_HUD)) && view == 0) {
             if (id == D_80140380_player1Char) {
                 (D_80142B28_courseMapDots[D_801403D0_bufIdx] + id)->r0 = 0xFF;
                 (D_80142B28_courseMapDots[D_801403D0_bufIdx] + id)->g0 = 0;

@@ -54,10 +54,10 @@ u8 D_8013C570_charGrid[] = {
 
 s32 CardMenu_OnRenameWrite_8013B420(void) {
     switch ((s16)(D_800E3940_card.status + 8)) {
-    case 8: CardMenu_SetState_8013784C(1,D_8013C5D4_savedFileListMode); break;
-    case 1: CardMenu_SetState_8013784C(2,0); break;
+    case 8: CardMenu_SetState_8013784C(CARDMENU_STATE_FILE_SCREEN,D_8013C5D4_savedFileListMode); break;
+    case 1: CardMenu_SetState_8013784C(CARDMENU_STATE_NO_CARD,0); break;
     case 6:
-    case 7: CardMenu_SetState_8013784C(0x2C,0); break;
+    case 7: CardMenu_SetState_8013784C(CARDMENU_STATE_RENAME_FAILED,0); break;
     case 0:
     case 2:
     case 3:
@@ -86,11 +86,11 @@ s32 CardMenu_ConfirmName_8013B49C(void) {
             D_800E1940_cardFile.slot[D_800E3940_card.slot].name[i] = D_8013C5E0_name[i];
         }
 
-        Card_Request_80010000(2, 0);
-        CardMenu_SetState_8013784C(0x11, 0);
+        Card_Request_80010000(CARD_OP_WRITE_SYS, 0);
+        CardMenu_SetState_8013784C(CARDMENU_STATE_RENAME_WRITE, 0);
         break;
     default:
-        CardMenu_SetState_8013784C(1, D_8013C5D4_savedFileListMode);
+        CardMenu_SetState_8013784C(CARDMENU_STATE_FILE_SCREEN, D_8013C5D4_savedFileListMode);
         break;
     }
 

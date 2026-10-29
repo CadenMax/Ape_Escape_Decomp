@@ -37,7 +37,7 @@ void Ski_StartFrame_8011FADC(s16 stick) {
     D_80140340_curOt2 = D_80140418_ot2Bufs[D_801403D0_bufIdx];
     ClearOTag(D_801403A4_curOt, 0x440);
 
-    if (D_801403F8_raceFlags & 0x400) {
+    if (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE) {
         ClearOTag(D_80140340_curOt2, 0x440);
     }
 

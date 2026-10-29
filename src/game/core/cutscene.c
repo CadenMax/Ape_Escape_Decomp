@@ -87,14 +87,14 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
         if (D_800F5B60_cutsceneReq.loading == 0) {
             Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
 
-            if (D_800E3950_cd.state == 0) {
+            if (D_800E3950_cd.state == CD_STATE_IDLE) {
                 Cd_FilePos_80012C0C(&pos, 0x180);
                 req.pos = pos.pos;
                 req.dest = 0x80136000;
                 req.sectors = pos.size >> 11;
-                Cd_Queue_80012360(0xE, &D_800E3950_cd.mode, D_800E3950_cd.result, 0);
-                Cd_Queue_80012360(2, &req, D_800E3950_cd.result, 0);
-                Cd_Queue_80012360(0x20, &req, D_800E3950_cd.result, &D_800F5B60_cutsceneReq.loaded);
+                Cd_Queue_80012360(CdlSetmode, &D_800E3950_cd.mode, D_800E3950_cd.result, 0);
+                Cd_Queue_80012360(CdlSetloc, &req, D_800E3950_cd.result, 0);
+                Cd_Queue_80012360(CD_QUEUE_READ, &req, D_800E3950_cd.result, &D_800F5B60_cutsceneReq.loaded);
                 D_800F5B60_cutsceneReq.loading = state;
                 D_800F5B60_cutsceneReq.barShade = 0;
             }

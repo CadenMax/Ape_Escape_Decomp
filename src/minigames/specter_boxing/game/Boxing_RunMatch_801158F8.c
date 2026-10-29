@@ -189,14 +189,14 @@ s16 Boxing_RunMatch_801158F8(void) {
                     }
                 }
 
-                if (!(D_80135D08_gameFlags & 0xC000)) {
+                if (!(D_80135D08_gameFlags & (BOXING_GAME_BOXER0_LOST | BOXING_GAME_BOXER1_LOST))) {
                     continue;
                 }
             }
             break;
         }
 
-        if (D_80135D08_gameFlags & 0xC000) {
+        if (D_80135D08_gameFlags & (BOXING_GAME_BOXER0_LOST | BOXING_GAME_BOXER1_LOST)) {
             break;
         }
 
@@ -250,14 +250,14 @@ s16 Boxing_RunMatch_801158F8(void) {
             }
         }
 
-        D_80135D08_gameFlags |= 0xC000;
+        D_80135D08_gameFlags |= (BOXING_GAME_BOXER0_LOST | BOXING_GAME_BOXER1_LOST);
 
         if (cnt > 0) {
-            D_80135D08_gameFlags &= 0xBFFF;
+            D_80135D08_gameFlags &= ~BOXING_GAME_BOXER0_LOST;
         }
 
         if (cnt < 0) {
-            D_80135D08_gameFlags &= 0x7FFF;
+            D_80135D08_gameFlags &= ~BOXING_GAME_BOXER1_LOST;
         }
 
         i = cnt;
@@ -281,11 +281,11 @@ s16 Boxing_RunMatch_801158F8(void) {
             Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[k], p);
         }
 
-        switch (D_80135D08_gameFlags & 0xC000) {
-        case 0x8000:
+        switch (D_80135D08_gameFlags & (BOXING_GAME_BOXER0_LOST | BOXING_GAME_BOXER1_LOST)) {
+        case BOXING_GAME_BOXER1_LOST:
             D_80135D88_matchResult = 0;
             break;
-        case 0x4000:
+        case BOXING_GAME_BOXER0_LOST:
             D_80135D88_matchResult = 1;
             break;
         default:
@@ -372,11 +372,11 @@ s16 Boxing_RunMatch_801158F8(void) {
 
         Boxing_StartCameraOrbit_80110364(0x80);
 
-        switch (D_80135D08_gameFlags & 0xC000) {
-        case 0x8000:
+        switch (D_80135D08_gameFlags & (BOXING_GAME_BOXER0_LOST | BOXING_GAME_BOXER1_LOST)) {
+        case BOXING_GAME_BOXER1_LOST:
             D_80135D88_matchResult = 0;
             break;
-        case 0x4000:
+        case BOXING_GAME_BOXER0_LOST:
             D_80135D88_matchResult = 1;
             break;
         default:
@@ -418,11 +418,11 @@ s16 Boxing_RunMatch_801158F8(void) {
         }
     }
 
-    switch (D_80135D08_gameFlags & 0xC000) {
-    case 0x8000:
+    switch (D_80135D08_gameFlags & (BOXING_GAME_BOXER0_LOST | BOXING_GAME_BOXER1_LOST)) {
+    case BOXING_GAME_BOXER1_LOST:
         D_80135D88_matchResult = 0;
         break;
-    case 0x4000:
+    case BOXING_GAME_BOXER0_LOST:
         D_80135D88_matchResult = 1;
         break;
     default:

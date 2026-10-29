@@ -90,7 +90,7 @@ s32 Mechanism_DefaultInit_80090FA0(void *entry) {
 
     idx = arg0s[2];
     obj = &D_800EC410_game.roomObjs[idx];
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     arg0s[1] = 0;
     arg0s[3] = 0;
     return 0;
@@ -101,7 +101,7 @@ s32 Mechanism_VehiclePlaceInit_80090FEC(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->areaMask = 0x1111;
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     e->state = 0;
     e->unk6 = 0;
     Vehicle_Place_8009B658(e->unk8, e->roomObj, e->unkA, e);
@@ -116,7 +116,7 @@ s32 Mechanism_VehiclePlaceUpdate_80091060(Mechanism *e) {
     s32 y;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    if (obj->flags & 0x8000) {
+    if (obj->flags & ROOMOBJ_FLAG_NO_COLLISION) {
         return 0;
     }
 
@@ -148,11 +148,11 @@ s32 MessageObj_Init_80091140(Mechanism *e) {
     RoomObj *ent;
 
     ent = &D_800EC410_game.roomObjs[e->roomObj];
-    ent->flags = (ent->flags & 0xFFF0) | 1;
+    ent->flags = (ent->flags & ~ROOMOBJ_MODE_MASK) | 1;
 
     if (Stage_IsTimed_80097758() != 0) {
         e->state = 2;
-        ent->flags |= 0x8000;
+        ent->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     } else {
         ent->sizeZ = 0x50;
         ent->sizeX = 0x50;
@@ -240,7 +240,7 @@ s32 Breakable_Init_80091438(Mechanism *e) {
             D_800B4E24_roomModels[idx].areaMask = 0;
         }
 
-        obj->flags = obj->flags | 0x8000;
+        obj->flags = obj->flags | ROOMOBJ_FLAG_NO_COLLISION;
     }
 
     return 0;
@@ -274,14 +274,14 @@ s32 Breakable_Update_800914CC(MechanismList *e) {
         }
 
         // unk8[1] counts hits, unk8[2] is the hits per mesh step, unk8[3..7] the meshes in order
-        Camera_Shake_80048A20(0);
+        Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         e->list[1]++;
         if (e->list[1] >= e->list[2]) {
             e->list[1] = 0;
             idx = (u8) e->unk6;
             if (idx >= 8 || (v = e->list[idx]) < 0) {
                 e->state = 1;
-                obj->flags |= 0x8000;
+                obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
                 Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
 
                 if (obj->model >= 0) {
@@ -347,7 +347,7 @@ s32 Mechanism_HideIfUnk8ZeroInit_80091768(Mechanism *e) {
     s32 model;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     e->state = 0;
     e->unk6 = 0;
 
@@ -374,7 +374,7 @@ s32 Mechanism_MoveStepsInit_800917E4(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     model = obj->model;
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
 
     if (model >= 0) {
         D_800B4E24_roomModels[model].areaMask = 0;
@@ -400,7 +400,7 @@ s32 Mechanism_MoveStepsUpdate_8009184C(Mechanism *e) {
         }
 
         if (obj->unk32 >= e->unkC) {
-            obj->flags = (obj->flags & 0xFFF0) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
             e->state = 2;
 
             if ((D_800EC410_game.stage != STAGE_CRYPTIC_RELICS) && (D_800EC410_game.room != 0x65)) {
@@ -419,7 +419,7 @@ s32 GrowBox_Init_80091950(Mechanism *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     e->state = 0;
     e->unk6 = 0;
     obj->unk32 = obj->sizeX;

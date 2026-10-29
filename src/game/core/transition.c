@@ -44,12 +44,12 @@ s32 Transition_Update_80079B70(void) {
     v = D_800A5FB0_transitionUpdateClearRect;
 
     switch (D_800EC410_game.transitionKind) {
-    case 0:
+    case TRANSITION_KIND_NONE:
         break;
-    case 1:
+    case TRANSITION_KIND_FADE_IN:
         m = D_800EC410_game.transitionReq.b;
         if (m != TRANSITION_STAGE_ENTER && m != 13 && m != TRANSITION_DOOR_ENTERED) {
-            D_800EC410_game.transitionKind = 0;
+            D_800EC410_game.transitionKind = TRANSITION_KIND_NONE;
             break;
         }
 
@@ -60,7 +60,7 @@ s32 Transition_Update_80079B70(void) {
         }
 
         D_800EC410_game.transitionTimer = 0;
-        D_800EC410_game.transitionKind = 0;
+        D_800EC410_game.transitionKind = TRANSITION_KIND_NONE;
 
         switch (D_800EC410_game.transitionReq.b) {
         case TRANSITION_STAGE_ENTER:
@@ -89,7 +89,7 @@ s32 Transition_Update_80079B70(void) {
         }
 
         D_800EC410_game.transitionTimer = 0;
-        D_800EC410_game.transitionKind = 0;
+        D_800EC410_game.transitionKind = TRANSITION_KIND_NONE;
         Game_Transition_8005D130(TRANSITION_PLAYING, D_800EC410_game.room, D_800EC410_game.entrance);
         break;
     case 2:
@@ -99,7 +99,7 @@ s32 Transition_Update_80079B70(void) {
             return 0;
         }
 
-        D_800EC410_game.transitionKind = 0;
+        D_800EC410_game.transitionKind = TRANSITION_KIND_NONE;
         D_800EC410_game.transitionTimer = 0;
         ClearImage(&v, 0, 0, 0);
         DrawSync(0);
@@ -111,13 +111,13 @@ s32 Transition_Update_80079B70(void) {
             return 0;
         }
 
-        D_800EC410_game.transitionKind = 0;
+        D_800EC410_game.transitionKind = TRANSITION_KIND_NONE;
         D_800EC410_game.transitionTimer = 0;
-        Sound_StopAndUnload_800870A8(2);
+        Sound_StopAndUnload_800870A8(SOUND_UNLOAD_NONE);
         ClearImage(&v, 0, 0, 0);
         DrawSync(0);
 
-        while (D_800E3950_cd.state != 0) {
+        while (D_800E3950_cd.state != CD_STATE_IDLE) {
             D_800EC410_game.frame++;
             Cd_Manage_800125B8();
             VSync(2);

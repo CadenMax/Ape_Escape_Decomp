@@ -44,12 +44,12 @@ void MessageWindow_DrawFrame_8008E31C(void);
 MessageWindow D_800F5AC0_messageWindow;
 
 void MessageWindow_Reset_8008DFC0(void) {
-    D_800F5AC0_messageWindow.state = 0;
+    D_800F5AC0_messageWindow.state = MESSAGE_WINDOW_CLOSED;
 }
 
 void MessageWindow_Open_8008DFCC(void) {
     D_800F5AC0_messageWindow.hasText = 0;
-    D_800F5AC0_messageWindow.state = 1;
+    D_800F5AC0_messageWindow.state = MESSAGE_WINDOW_OPENING;
     D_800F5AC0_messageWindow.clutY = 0x1F0;
     D_800F5AC0_messageWindow.slide = 0x80;
     D_800F5AC0_messageWindow.delay = 1;
@@ -69,7 +69,7 @@ unsigned char MessageWindow_IsOpen_8008E01C(void)
 }
 
 void MessageWindow_Update_8008E02C(void) {
-    if (D_800F5AC0_messageWindow.state != 0) {
+    if (D_800F5AC0_messageWindow.state != MESSAGE_WINDOW_CLOSED) {
         MessageWindow_Step_8008E0DC();
         MessageWindow_DrawFrame_8008E31C();
     }
@@ -104,7 +104,7 @@ void MessageWindow_Step_8008E0DC(void) {
     u8 *q;
     u16 old;
 
-    if (D_800F5AC0_messageWindow.state == 1 || D_800F5AC0_messageWindow.state == 5) {
+    if (D_800F5AC0_messageWindow.state == MESSAGE_WINDOW_OPENING || D_800F5AC0_messageWindow.state == MESSAGE_WINDOW_CLOSING) {
         return;
     }
 
@@ -112,26 +112,26 @@ void MessageWindow_Step_8008E0DC(void) {
     state = D_800F5AC0_messageWindow.state;
     btn = (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_R2 | PAD_R1 | PAD_CIRCLE | PAD_CROSS | PAD_SQUARE)) != 0;
 
-    if (state == 4) {
+    if (state == MESSAGE_WINDOW_END) {
         Text_SetPos_8008DE90(0xB8, 0xA0);
         Text_DrawGlyph_8008DAB0(0x104, 0x1F0, 1);
     }
 
-    if ((state == 4 && D_800F5AC0_messageWindow.state == state && btn) || (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_START)) {
-        D_800F5AC0_messageWindow.state = 5;
+    if ((state == MESSAGE_WINDOW_END && D_800F5AC0_messageWindow.state == state && btn) || (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_START)) {
+        D_800F5AC0_messageWindow.state = MESSAGE_WINDOW_CLOSING;
         D_800F5AC0_messageWindow.slide = 0x80;
         Sound_PlaySE_800878D0(0);
         return;
     }
 
-    if (D_800F5AC0_messageWindow.state == 3) {
+    if (D_800F5AC0_messageWindow.state == MESSAGE_WINDOW_PAGE_WAIT) {
         if (!(++D_800F5AC0_messageWindow.blink & 8)) {
             Text_SetPos_8008DE90(0xB8, 0xA0);
             Text_DrawGlyph_8008DAB0(0x104, 0x1F0, 1);
         }
 
         if (btn) {
-            D_800F5AC0_messageWindow.state = 2;
+            D_800F5AC0_messageWindow.state = MESSAGE_WINDOW_TEXT;
             D_800F5AC0_messageWindow.pageStart = ++D_800F5AC0_messageWindow.cursor;
             Sound_PlaySE_800878D0(0);
         }
@@ -143,11 +143,11 @@ void MessageWindow_Step_8008E0DC(void) {
     // glyph checks at the end: that block order is needed for the byte match (inline returns place them last)
     goto L;
 c0:
-    D_800F5AC0_messageWindow.state = 4;
+    D_800F5AC0_messageWindow.state = MESSAGE_WINDOW_END;
     D_800F5AC0_messageWindow.cursor = p - 1;
     return;
 cF:
-    D_800F5AC0_messageWindow.state = 3;
+    D_800F5AC0_messageWindow.state = MESSAGE_WINDOW_PAGE_WAIT;
     D_800F5AC0_messageWindow.cursor = p - 1;
     D_800F5AC0_messageWindow.blink = 0;
     return;
@@ -199,19 +199,19 @@ void MessageWindow_DrawFrame_8008E31C(void) {
 
     x = 0x10;
 
-    if ((D_800F5AC0_messageWindow.slide >>= 1), D_800F5AC0_messageWindow.state == 1) {
+    if ((D_800F5AC0_messageWindow.slide >>= 1), D_800F5AC0_messageWindow.state == MESSAGE_WINDOW_OPENING) {
         if (D_800F5AC0_messageWindow.slide < 2) {
             if (D_800F5AC0_messageWindow.hasText != 0) {
-                D_800F5AC0_messageWindow.state = 2;
+                D_800F5AC0_messageWindow.state = MESSAGE_WINDOW_TEXT;
             }
         }
 
         x -= D_800F5AC0_messageWindow.slide * 2;
     }
 
-    if (D_800F5AC0_messageWindow.state == 5) {
+    if (D_800F5AC0_messageWindow.state == MESSAGE_WINDOW_CLOSING) {
         if (D_800F5AC0_messageWindow.slide < 2) {
-            D_800F5AC0_messageWindow.state = 0;
+            D_800F5AC0_messageWindow.state = MESSAGE_WINDOW_CLOSED;
         }
 
         x -= 0x80 / (D_800F5AC0_messageWindow.slide + 1);

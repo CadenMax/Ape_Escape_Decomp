@@ -274,4 +274,35 @@ extern s16 D_800AFB00_slideZFlag;
 extern s16 D_800AFB02_barrierFlag;
 extern s16 D_800AFB04_poweredRideFlag;
 
+// RoomObj.flags (docs/room-objects.md, field 0x18). Code-proof: bit 15 takes the object out of the collision and floor
+// queries (Collision_GatherNearby_800730AC, Collision_FindObjUnder_80079328 and Ground_FindFloor_8004D8E0 skip it, and
+// RoomObjs_Init_80088750 gives it areaMask 0); bit 8 is set only by RoomObj_LinkTrigger_8008BA60 and cleared each
+// frame by RoomObj_RunLinks_8008B8D8; the low nibble is one field, the mode, read as `flags & 0xF`.
+#define ROOMOBJ_FLAG_LINK_TRIGGERED 0x100
+#define ROOMOBJ_FLAG_NO_COLLISION 0x8000
+#define ROOMOBJ_MODE_MASK 0xF
+// RoomObj modes (flags & ROOMOBJ_MODE_MASK): RoomObjs_Update_80088B98 runs only the links in mode 1 and skips the
+// object in mode 3, as Collision_FindObjUnder does. Mode 2 stays a number.
+#define ROOMOBJ_MODE_LINKS_ONLY 1
+#define ROOMOBJ_MODE_OFF 3
+
+// RoomObj.kind (low byte), code-proof: entries of the handler table D_800B3404_roomObjHandlers whose handler names the kind
+// (RoomObjKind01_PushBlock_8008900C, RoomObjKind09_AreaPush_8008A590).
+#define ROOMOBJ_KIND_PUSH_BLOCK 1
+#define ROOMOBJ_KIND_AREA_PUSH 9
+
+// RoomObj.shape & 0xF000, code-proof: the index (>> 12) into D_800B21E8_objShapeFns, each entry a named shape function
+// (docs/room-objects.md). 0x9000 (the cylinder's handler again) stays a number.
+#define ROOMOBJ_SHAPE_BOX 0x0000            // Collision_ShapeBox
+#define ROOMOBJ_SHAPE_RAMP_WALL 0x1000      // Collision_ShapeRampWall
+#define ROOMOBJ_SHAPE_PROFILED_BOX 0x2000   // Collision_ShapeProfiledBox
+#define ROOMOBJ_SHAPE_CYLINDER 0x3000       // Collision_ShapeCylinder
+#define ROOMOBJ_SHAPE_DIAGONAL 0x4000       // Collision_ShapeDiagonal
+
+// The two Mechanism.type values the save code handles, code-proof (mechanism_save.c): Mechanisms_LoadSaveProgress_8005B338 loads
+// type 0x22's unk8 from a save flag and type 0x32's from Save_ProgressByte, and Mechanisms_WriteSaveProgress_8005B4A0
+// writes them back. Elsewhere `type` is a per-handler sub-type, so every other value stays a number.
+#define MECHANISM_TYPE_SAVE_FLAG 0x22
+#define MECHANISM_TYPE_SAVE_PROGRESS 0x32
+
 #endif

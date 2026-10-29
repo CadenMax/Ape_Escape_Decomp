@@ -14,7 +14,7 @@ extern u8 D_80118CB0_padActAlign[8];
 // *(i + o->state) is o->state[i] with the index added before the base, as the bytes have it
 void Banana_PadCheckPort_801015A4(BananaPad *o, s32 i) {
     switch (PadGetState_80111E40(*(D_80118CA8_padPortIds + i))) {
-    case 0:
+    case PadStateDiscon:
         if (*(i + o->state) != 0) {
             Banana_PadSetConnected_8010180C(o, i, 0);
         }
@@ -22,13 +22,13 @@ void Banana_PadCheckPort_801015A4(BananaPad *o, s32 i) {
         *(i + o->state) = 0;
         o->actAlignPending[i] = 1;
         break;
-    case 2:
+    case PadStateFindCTP1:
         if (*(i + o->state) == 0) {
             *(i + o->state) = 1;
             Banana_PadSetConnected_8010180C(o, i, 1);
         }
         break;
-    case 6:
+    case PadStateStable:
         if (*(i + o->state) == 0) {
             *(i + o->state) = 2;
         }
@@ -37,10 +37,10 @@ void Banana_PadCheckPort_801015A4(BananaPad *o, s32 i) {
             o->actAlignPending[i] = 0;
         }
         break;
-    case 1:
-    case 3:
-    case 4:
-    case 5:
+    case PadStateFindPad:
+    case PadStateFindCTP2:
+    case PadStateReqInfo:
+    case PadStateExecCmd:
         break;
     }
 

@@ -19,7 +19,7 @@
 s32 Cutscene_Main_80137B40(void) {
     VSync(2);
     Cutscene_PlayScene_80136074(D_800EC410_game.cutscene);
-    Load_StartTable_80011104(0, 0xC);
+    Load_StartTable_80011104(LOAD_FROM_TABLE, 0xC);
 
     for (;;) {
         if (Load_Poll_800116C0() != 0) {
@@ -45,7 +45,7 @@ s32 Cutscene_Main_80137B40(void) {
     case CUTSCENE_TAKEOFF:
         D_800EC410_game.gameMode = GAME_MODE_STAGE;
         D_800EC410_game.room = ROOM_AMUSEF1;
-        Load_StartTable_80011104(1, 0x4E);
+        Load_StartTable_80011104(LOAD_FROM_ROOM, 0x4E);
 
         for (;;) {
             if (Load_Poll_800116C0() != 0) {
@@ -75,7 +75,7 @@ s32 Cutscene_Main_80137B40(void) {
     case CUTSCENE_SFIN_D2:
         D_800EC410_game.gameMode = GAME_MODE_STAGE;
         D_800EC410_game.room = ROOM_AMUSEF9;
-        Load_StartTable_80011104(1, 0x56);
+        Load_StartTable_80011104(LOAD_FROM_ROOM, 0x56);
 
         for (;;) {
             if (Load_Poll_800116C0() != 0) {

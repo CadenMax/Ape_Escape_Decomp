@@ -413,4 +413,38 @@ extern u8 D_800E78A4_zakoMask;
 extern u8 D_800E78A5_zakoAreaDisp;
 extern s8 D_800E78AC_zakoValue2;
 
+// Zako.flags.w bits, named after the members of the flags bitfield above (each member's comment gives its evidence).
+// ATTACK_LATCH and NO_FALL_KILL were checked in the game; the others are code-proof (each bit's setters and readers in
+// zako.c / zako_util.c, docs/zako.md). Bits 0, 7, 11, 15, 16, 21, 24-25 and 28-31 have no name and
+// stay numbers, as does any mask that holds one of them.
+#define ZAKO_FLAG_COLL_OFF 0x2
+#define ZAKO_FLAG_OFFSCREEN 0x4
+#define ZAKO_FLAG_INIT 0x8
+#define ZAKO_FLAG_ACTIVE 0x10
+#define ZAKO_FLAG_KB_WALL 0x20
+#define ZAKO_FLAG_PATH_BACK 0x40
+#define ZAKO_FLAG_GROUND_VALID 0x100
+#define ZAKO_FLAG_WIDE_CULL 0x200
+#define ZAKO_FLAG_BOUNCED 0x400
+#define ZAKO_FLAG_HITTABLE 0x1000
+#define ZAKO_FLAG_HAS_ATTACH 0x2000
+#define ZAKO_FLAG_HAS_COLL 0x4000
+#define ZAKO_FLAG_ATTACK_LATCH 0x20000
+#define ZAKO_FLAG_NO_FALL_KILL 0x40000
+#define ZAKO_FLAG_ORBIT_REV 0x80000
+#define ZAKO_FLAG_KB_DONE 0x100000
+#define ZAKO_FLAG_ROT_MODE 0xC00000     // the 2-bit rotMode field, read as one value by Zako_CalcMatrix_800518CC
+#define ZAKO_FLAG_RAINBOW 0x4000000
+#define ZAKO_FLAG_LOCK_ON 0x8000000
+
+// Zako.monkeySignal values (Zako_SignalBySpawn_80052CC0's second argument), code-proof: each value has one sender, and the name
+// says only who sent it (monkey.c; senders in verified.tsv); what the enemy does with it is per type.
+#define ZAKO_SIGNAL_MONKEY_ENTER_NODE 1 // Monkey_EnterNode_80040DB0, at a node with flag 0x4000
+#define ZAKO_SIGNAL_MONKEY_IN_PLACE 3   // MonkeyAct_InPlace_8003DC9C, at a node with flag 0x10000
+#define ZAKO_SIGNAL_MONKEY_RESTORE 4    // Monkeys_RestoreStates_80033318, at a node with flag 0x400
+
+// Zako.drops, code-proof: Zako_DropItems_8005218C drops nothing for 0x63 (verified.tsv codeproof); Zako_InitSlot's default.
+// Other values are rows of D_800AF3E0_zakoDropTables and stay numbers.
+#define ZAKO_DROPS_NONE 0x63
+
 #endif

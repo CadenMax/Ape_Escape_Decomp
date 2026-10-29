@@ -62,7 +62,7 @@ s32 TimeStation_PadInit_8013DDDC(Mechanism *spawn) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     spawn->state = 0;
     spawn->unk6 = 0;
     return 0;
@@ -166,7 +166,7 @@ s32 TimeStation_TrainingPadInit_8013E0E8(Mechanism *spawn) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     spawn->state = 0;
     spawn->unk6 = 0;
 
@@ -190,7 +190,7 @@ s32 TimeStation_TrainingPadUpdate_8013E178(Mechanism *spawn) {
     case 0:
         player = &D_800EC2A0_player;
         if (player->floorObj == idx && Training_IsDone_800979C0(spawn->unk8) && spawn->unk6 == 0) {
-            obj->flags = (obj->flags & 0xFFF0) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
             spawn->state = 1;
             spawn->unk6 = 1;
             spawn->unk14 = player->posX;
@@ -223,11 +223,11 @@ s32 TimeStation_CoinModelInit_8013E280(Mechanism *spawn) {
 s32 TimeStation_CoinCount_8013E2DC(void) {
     s32 n = Save_CountCoins_80084AD4();
 
-    if (Save_RaceFlags_80096590(0x13) & 0x10) {
+    if (Save_RaceFlags_80096590(ROOM_DIMA1) & RACE_FLAG_WON) {
         n += 5;
     }
 
-    if (Save_RaceFlags_80096590(0x24) & 0x10) {
+    if (Save_RaceFlags_80096590(ROOM_DIMB1) & RACE_FLAG_WON) {
         n += 5;
     }
 
@@ -246,14 +246,14 @@ s32 TimeStation_RunOnStandUpdate_8013E334(Mechanism *spawn) {
     switch (spawn->state) {
     case 0:
         if (D_800EC2F8_playerFloorObj == idx && spawn->unk6 == 0) {
-            obj->flags = (obj->flags & 0xFFF0) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
             spawn->state = 1;
             spawn->unk6 = 1;
         }
         break;
     case 1:
         if (obj->unk32 >= spawn->unkC * 2 + 1) {
-            obj->flags = (obj->flags & 0xFFF0) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
             spawn->state = 2;
 
             if (spawn->unk8 >= 0) {

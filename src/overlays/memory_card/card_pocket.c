@@ -327,7 +327,7 @@ s32 CardMenu_PocketRunDownload_8013C974(void) {
     }
 
     CardMenu_ThreadStop_80141AE4();
-    Card_Request_80010000(9, 0);
+    Card_Request_80010000(CARD_OP_CLEAR_CALLBACK, 0);
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);
     D_8013F2B0_pocketScreen = 0;
@@ -389,7 +389,7 @@ s32 CardMenu_PocketRunTransfer_8013CB50(void) {
     }
 
     CardMenu_ThreadStop_80141AE4();
-    Card_Request_80010000(9, 0);
+    Card_Request_80010000(CARD_OP_CLEAR_CALLBACK, 0);
     ClearImage(&rect, 0, 0, 0);
     DrawSync(0);
     Save_PackHeader_80095E24();
@@ -406,10 +406,10 @@ s32 CardMenu_PocketSetState_8013CD3C(s32 state, s32 keepCounts) {
     D_8013AF7E_state = state;
 
     switch (state) {
-    case 21:
+    case CARDMENU_STATE_POCKET_DOWNLOADING:
         D_8013F2C8_downloadStartTime = VSync(-1);
         break;
-    case 32:
+    case CARDMENU_STATE_POCKET_LOADING:
         q = D_800E1A50_cardFilePocketCounts;
         u = (*(Unk394C **)&D_800E394C_cardPocketImage);
         p = u->counts;
@@ -471,7 +471,7 @@ s32 CardMenu_PocketSetState_8013CD3C(s32 state, s32 keepCounts) {
         p[5] = q[5];
         p[6] = q[6];
         break;
-    case 29:
+    case CARDMENU_STATE_POCKET_TRANSFER_SCREEN:
         if (keepCounts == 0) {
             q = D_800E1A50_cardFilePocketCounts;
             D_8013F614_counts[6] = q[6];
@@ -483,7 +483,7 @@ s32 CardMenu_PocketSetState_8013CD3C(s32 state, s32 keepCounts) {
             D_8013F2B8_transferRow = 0;
         }
         break;
-    case 34:
+    case CARDMENU_STATE_POCKET_LOAD_DONE:
         D_8013F2C4_countAnimFrame = 0;
 
         if (D_8013F2B8_transferRow != 0) {
@@ -501,29 +501,29 @@ s32 CardMenu_PocketSetState_8013CD3C(s32 state, s32 keepCounts) {
             D_800E1A50_cardFilePocketCounts[i] = p[i];
         }
         break;
-    case 24:
-    case 31:
-    case 40:
+    case CARDMENU_STATE_POCKET_FORMAT_PROMPT:
+    case CARDMENU_STATE_POCKET_DOWNLOAD_MONKEY_CONFIRM:
+    case CARDMENU_STATE_POCKET_UPLOAD_ITEM_CONFIRM:
         D_8013AF82_yesNoCursor = 1;
         break;
-    case 26:
-    case 37:
-    case 39:
+    case CARDMENU_STATE_POCKET_OVERWRITE_CONFIRM:
+    case CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_NEW:
+    case CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_EXISTING:
         D_8013F2C0_downloadConfirmed = 0;
         D_8013AF82_yesNoCursor = 1;
         break;
-    case 25:
+    case CARDMENU_STATE_POCKET_FORMATTING:
         D_8013F2BC_pocketFormatDelay = 0;
         break;
-    case 18:
-    case 30:
-    case 36:
-    case 38:
-        D_800E3944_cardOp = 0xB;
+    case CARDMENU_STATE_POCKET_NO_CARD:
+    case CARDMENU_STATE_POCKET_NO_GAME_DATA:
+    case CARDMENU_STATE_POCKET_NOT_POCKETSTATION:
+    case CARDMENU_STATE_POCKET_DOWNLOAD_DONE:
+        D_800E3944_cardOp = CARD_OP_EXIST_PKT;
         break;
-    case 14: case 15: case 16: case 17: case 19: case 20: case 22: case 23:
-    case 27: case 28: case 33: case 35: case 41: case 42: case 43: case 44:
-    case 45: case 46: case 47: case 48: case 49:
+    case 14: case CARDMENU_STATE_NAME_ENTRY: case CARDMENU_STATE_NAME_CONFIRM: case CARDMENU_STATE_RENAME_WRITE: case CARDMENU_STATE_POCKET_CHECKING: case CARDMENU_STATE_POCKET_APP_RUNNING: case 22: case CARDMENU_STATE_POCKET_NO_SPACE:
+    case 27: case 28: case CARDMENU_STATE_POCKET_LOADING_WRITE: case CARDMENU_STATE_SAVE_PROMPT: case CARDMENU_STATE_BAD_CARD: case CARDMENU_STATE_FORMAT_FAILED: case CARDMENU_STATE_SAVE_FAILED: case CARDMENU_STATE_RENAME_FAILED:
+    case CARDMENU_STATE_DELETE_FAILED: case CARDMENU_STATE_POCKET_DOWNLOAD_FAILED: case CARDMENU_STATE_POCKET_UPLOAD_FAILED: case 48: case CARDMENU_STATE_POCKET_NO_CHANGE_MONKEY:
         break;
     }
 
@@ -531,12 +531,12 @@ s32 CardMenu_PocketSetState_8013CD3C(s32 state, s32 keepCounts) {
 }
 
 s32 CardMenu_PocketStartCheck_8013D1BC(void) {
-    D_8013AF7E_state = 0x13;
-    (Card_Request_80010000)(8, 0);
+    D_8013AF7E_state = CARDMENU_STATE_POCKET_CHECKING;
+    (Card_Request_80010000)(CARD_OP_SET_CALLBACK, 0);
     D_800E3940_card.pktData = (void *)0x80158000;
-    D_800E3940_card.status = 1;
+    D_800E3940_card.status = CARD_STATUS_BUSY;
     D_800E3940_card.retries = 0;
-    Card_Request_80010000(0xA, 0, &D_800E3940_card);
+    Card_Request_80010000(CARD_OP_ACCEPT_PKT, 0, &D_800E3940_card);
     return 0;
 }
 
@@ -554,7 +554,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
     s32 i;
 
     switch (D_8013AF7E_state) {
-    case 19:
+    case CARDMENU_STATE_POCKET_CHECKING:
     case 28:
         CardMenu_DrawChecking_8013FF2C(0);
         CardMenu_DrawMainWindow_80139A54(4);
@@ -564,15 +564,15 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
         return 1;
-    case 29:
+    case CARDMENU_STATE_POCKET_TRANSFER_SCREEN:
         CardMenu_PocketDrawTransferScreen_8013E2B0();
 
         if (CardMenu_PocketTransferInput_8013E32C()) {
             return 1;
         }
         break;
-    case 31:
-    case 40:
+    case CARDMENU_STATE_POCKET_DOWNLOAD_MONKEY_CONFIRM:
+    case CARDMENU_STATE_POCKET_UPLOAD_ITEM_CONFIRM:
         CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
         CardMenu_DrawDialogBox_80136554(0x60, 0x50, 0xC0, 0x84);
@@ -583,13 +583,13 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         }
 
         if (r == 2) {
-            CardMenu_PocketSetState_8013CD3C(0x1D, 1);
+            CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_TRANSFER_SCREEN, 1);
             break;
         }
 
-        CardMenu_PocketSetState_8013CD3C(0x20, 0);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_LOADING, 0);
         break;
-    case 49:
+    case CARDMENU_STATE_POCKET_NO_CHANGE_MONKEY:
         CardMenu_DrawStateMessages_8014019C();
         CardMenu_DrawDialogBox_80136554(0x60, 0x50, 0xC0, 0x84);
         CardMenu_PocketDrawTransferScreen_8013E2B0();
@@ -599,11 +599,11 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         }
 
         Sound_PlaySE_800878D0(3);
-        CardMenu_PocketSetState_8013CD3C(0x1D, 1);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_TRANSFER_SCREEN, 1);
         break;
-    case 34:
+    case CARDMENU_STATE_POCKET_LOAD_DONE:
         if (++D_8013F2C4_countAnimFrame >= 0x5B) {
-            CardMenu_PocketSetState_8013CD3C(0x1D, 1);
+            CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_TRANSFER_SCREEN, 1);
         } else if (D_8013F2B8_transferRow == 0) {
             D_8013F614_counts[6] = D_8013F614_counts[0] * D_8013F2C4_countAnimFrame / 90;
         } else {
@@ -615,15 +615,15 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
                 D_8013F614_counts[i] = D_8013F644_countStart[i] - D_8013F62C_countDeltas[i] * D_8013F2C4_countAnimFrame / 90;
             }
         }
-    case 32:
-    case 33:
+    case CARDMENU_STATE_POCKET_LOADING:
+    case CARDMENU_STATE_POCKET_LOADING_WRITE:
         CardMenu_DrawStateMessages_8014019C();
         CardMenu_DrawDialogBox_80136554(0x60, 0x50, 0xC0, 0x84);
         CardMenu_PocketDrawTransferScreen_8013E2B0();
         break;
-    case 18:
-    case 30:
-        if (D_800E3944_cardOp != 11) {
+    case CARDMENU_STATE_POCKET_NO_CARD:
+    case CARDMENU_STATE_POCKET_NO_GAME_DATA:
+        if (D_800E3944_cardOp != CARD_OP_EXIST_PKT) {
             CardMenu_DrawChecking_8013FF2C(0);
         } else {
             CardMenu_DrawStateMessages_8014019C();
@@ -632,7 +632,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
 
-        if (D_800E3944_cardOp != 11) {
+        if (D_800E3944_cardOp != CARD_OP_EXIST_PKT) {
             break;
         }
 
@@ -642,21 +642,21 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
 
         Sound_PlaySE_800878D0(3);
         return 1;
-    case 21:
+    case CARDMENU_STATE_POCKET_DOWNLOADING:
     case 48:
         CardMenu_DrawStateMessages_8014019C();
         CardMenu_PocketDrawDownloadProgress_8013ED44();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
         break;
-    case 20:
-    case 23:
-    case 36:
-    case 38:
-    case 41:
-    case 42:
-    case 46:
-    case 47:
+    case CARDMENU_STATE_POCKET_APP_RUNNING:
+    case CARDMENU_STATE_POCKET_NO_SPACE:
+    case CARDMENU_STATE_POCKET_NOT_POCKETSTATION:
+    case CARDMENU_STATE_POCKET_DOWNLOAD_DONE:
+    case CARDMENU_STATE_BAD_CARD:
+    case CARDMENU_STATE_FORMAT_FAILED:
+    case CARDMENU_STATE_POCKET_DOWNLOAD_FAILED:
+    case CARDMENU_STATE_POCKET_UPLOAD_FAILED:
         CardMenu_DrawStateMessages_8014019C();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
@@ -667,7 +667,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
 
         Sound_PlaySE_800878D0(3);
         return 1;
-    case 24:
+    case CARDMENU_STATE_POCKET_FORMAT_PROMPT:
         CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
         CardMenu_DrawMainWindow_80139A54(4);
@@ -681,11 +681,11 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
             return 1;
         }
 
-        CardMenu_PocketSetState_8013CD3C(0x19, 0);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_FORMATTING, 0);
         return 0;
-    case 26:
-    case 37:
-    case 39:
+    case CARDMENU_STATE_POCKET_OVERWRITE_CONFIRM:
+    case CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_NEW:
+    case CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_EXISTING:
         CardMenu_DrawStateMessages_8014019C();
         r = CardMenu_YesNoInput_80139F20();
         CardMenu_DrawMainWindow_80139A54(4);
@@ -705,7 +705,7 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
 
         D_8013F2C0_downloadConfirmed = 1;
         break;
-    case 25:
+    case CARDMENU_STATE_POCKET_FORMATTING:
         CardMenu_DrawStateMessages_8014019C();
         CardMenu_DrawMainWindow_80139A54(4);
         CardMenu_DrawBackground_80139A80();
@@ -720,39 +720,39 @@ s32 CardMenu_PocketUpdate_8013D258(void) {
 void CardMenu_PocketDownloadThread_8013D6A8(void) {
     while (1) {
         switch (D_8013AF7E_state) {
-        case 19:
+        case CARDMENU_STATE_POCKET_CHECKING:
             CardMenu_PocketOnDownloadCheck_8013D854();
 
-            if (D_800E3940_card.op != 13) {
-                Card_Request_80010000(11, 0);
+            if (D_800E3940_card.op != CARD_OP_CREATE_PKT) {
+                Card_Request_80010000(CARD_OP_EXIST_PKT, 0);
             }
             break;
         case 14:
-        case 20:
-        case 23:
-        case 24:
-        case 36:
+        case CARDMENU_STATE_POCKET_APP_RUNNING:
+        case CARDMENU_STATE_POCKET_NO_SPACE:
+        case CARDMENU_STATE_POCKET_FORMAT_PROMPT:
+        case CARDMENU_STATE_POCKET_NOT_POCKETSTATION:
             CardMenu_PocketOnPollCard_8013DA20();
-            Card_Request_80010000(11, 0);
+            Card_Request_80010000(CARD_OP_EXIST_PKT, 0);
             break;
-        case 26:
-        case 37:
-        case 39:
+        case CARDMENU_STATE_POCKET_OVERWRITE_CONFIRM:
+        case CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_NEW:
+        case CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_EXISTING:
         case 48:
             ((void (*)(void))CardMenu_PocketOnDownloadConfirm_8013DC98)();
-            Card_Request_80010000(11, 0);
+            Card_Request_80010000(CARD_OP_EXIST_PKT, 0);
             break;
-        case 18:
+        case CARDMENU_STATE_POCKET_NO_CARD:
             CardMenu_PocketOnDownloadNoCard_8013DA9C();
 
-            if (D_800E3940_card.op != 13) {
-                Card_Request_80010000(11, 0);
+            if (D_800E3940_card.op != CARD_OP_CREATE_PKT) {
+                Card_Request_80010000(CARD_OP_EXIST_PKT, 0);
             }
             break;
-        case 21:
+        case CARDMENU_STATE_POCKET_DOWNLOADING:
             CardMenu_PocketOnDownloading_8013DC10();
             break;
-        case 25:
+        case CARDMENU_STATE_POCKET_FORMATTING:
             ((void (*)(void))CardMenu_PocketOnFormat_8013DF60)();
             break;
         }
@@ -762,32 +762,32 @@ void CardMenu_PocketDownloadThread_8013D6A8(void) {
 void CardMenu_PocketTransferThread_8013D784(void) {
     while (1) {
         switch (D_8013AF7E_state) {
-        case 19:
+        case CARDMENU_STATE_POCKET_CHECKING:
             CardMenu_PocketOnTransferCheck_8013D94C();
 
-            if (D_800E3940_card.op != 13) {
-                Card_Request_80010000(11, 0);
+            if (D_800E3940_card.op != CARD_OP_CREATE_PKT) {
+                Card_Request_80010000(CARD_OP_EXIST_PKT, 0);
             }
             break;
-        case 32:
+        case CARDMENU_STATE_POCKET_LOADING:
             CardMenu_PocketOnLoading_8013DE10();
             break;
-        case 33:
+        case CARDMENU_STATE_POCKET_LOADING_WRITE:
             CardMenu_PocketOnLoadDone_8013DED4();
             break;
-        case 18:
+        case CARDMENU_STATE_POCKET_NO_CARD:
             CardMenu_PocketOnTransferNoCard_8013DB68();
-            Card_Request_80010000(11, 0);
+            Card_Request_80010000(CARD_OP_EXIST_PKT, 0);
             break;
-        case 29:
-        case 30:
-        case 31:
-        case 34:
-        case 36:
-        case 40:
-        case 49:
+        case CARDMENU_STATE_POCKET_TRANSFER_SCREEN:
+        case CARDMENU_STATE_POCKET_NO_GAME_DATA:
+        case CARDMENU_STATE_POCKET_DOWNLOAD_MONKEY_CONFIRM:
+        case CARDMENU_STATE_POCKET_LOAD_DONE:
+        case CARDMENU_STATE_POCKET_NOT_POCKETSTATION:
+        case CARDMENU_STATE_POCKET_UPLOAD_ITEM_CONFIRM:
+        case CARDMENU_STATE_POCKET_NO_CHANGE_MONKEY:
             CardMenu_PocketOnPollCard_8013DA20();
-            Card_Request_80010000(11, 0);
+            Card_Request_80010000(CARD_OP_EXIST_PKT, 0);
             break;
         }
     }
@@ -798,25 +798,25 @@ s32 CardMenu_PocketOnDownloadCheck_8013D854(void) {
     case 3:
         CardMenu_PocketCheckType_8013E0B8();
 
-        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
-        CardMenu_PocketSetState_8013CD3C(0x25,0);
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION,0); break; }
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_NEW,0);
         break;
     case 8:
-        if (D_800E3944_cardOp == 0xA) { Card_Request_80010000(0xC,0); break; }
+        if (D_800E3944_cardOp == CARD_OP_ACCEPT_PKT) { Card_Request_80010000(CARD_OP_READ_PKT,0); break; }
         CardMenu_PocketCheckType_8013E0B8();
 
-        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
-        CardMenu_PocketSetState_8013CD3C(0x27,0);
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION,0); break; }
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_EXISTING,0);
         break;
-    case 1: CardMenu_PocketSetState_8013CD3C(0x12,0); break;
+    case 1: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_CARD,0); break;
     case 0:
         CardMenu_PocketCheckType_8013E0B8();
 
-        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
-        CardMenu_PocketSetState_8013CD3C(0x18,0);
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION,0); break; }
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_FORMAT_PROMPT,0);
         break;
     case 6:
-    case 7: CardMenu_PocketSetState_8013CD3C(0x29,0); break;
+    case 7: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_BAD_CARD,0); break;
     case 2:
     case 4:
     case 5:
@@ -829,26 +829,26 @@ s32 CardMenu_PocketOnDownloadCheck_8013D854(void) {
 s32 CardMenu_PocketOnTransferCheck_8013D94C(void) {
     switch ((s16)(D_800E3940_card.status + 8)) {
     case 8:
-        if (D_800E3944_cardOp == 0xA) {
-            Card_Request_80010000(0xC,0);
+        if (D_800E3944_cardOp == CARD_OP_ACCEPT_PKT) {
+            Card_Request_80010000(CARD_OP_READ_PKT,0);
             break;
         }
 
         CardMenu_PocketCheckType_8013E0B8();
 
-        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
-        CardMenu_PocketSetState_8013CD3C(0x1D,0);
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION,0); break; }
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_TRANSFER_SCREEN,0);
         break;
-    case 1: CardMenu_PocketSetState_8013CD3C(0x12,0); break;
+    case 1: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_CARD,0); break;
     case 0:
     case 3:
         CardMenu_PocketCheckType_8013E0B8();
 
-        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
-        CardMenu_PocketSetState_8013CD3C(0x1E,0);
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION,0); break; }
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_GAME_DATA,0);
         break;
     case 6:
-    case 7: CardMenu_PocketSetState_8013CD3C(0x29,0); break;
+    case 7: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_BAD_CARD,0); break;
     case 2:
     case 4:
     case 5:
@@ -861,11 +861,11 @@ s32 CardMenu_PocketOnTransferCheck_8013D94C(void) {
 s32 CardMenu_PocketOnPollCard_8013DA20(void) {
     switch ((s16)(D_800E3940_card.status + 8)) {
     case 1:
-        if (D_8013AF7E_state == 0x26) break;
-        CardMenu_PocketSetState_8013CD3C(0x12,0);
+        if (D_8013AF7E_state == CARDMENU_STATE_POCKET_DOWNLOAD_DONE) break;
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_CARD,0);
         break;
     case 6:
-    case 7: CardMenu_PocketSetState_8013CD3C(0x29,0); break;
+    case 7: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_BAD_CARD,0); break;
     case 0:
     case 2:
     case 3:
@@ -883,23 +883,23 @@ s32 CardMenu_PocketOnDownloadNoCard_8013DA9C(void) {
     case 3:
         CardMenu_PocketCheckType_8013E0B8();
 
-        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
-        CardMenu_PocketSetState_8013CD3C(0x25,0);
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION,0); break; }
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_NEW,0);
         break;
     case 8:
         CardMenu_PocketCheckType_8013E0B8();
 
-        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
-        CardMenu_PocketSetState_8013CD3C(0x27,0);
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION,0); break; }
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_EXISTING,0);
         break;
     case 0:
         CardMenu_PocketCheckType_8013E0B8();
 
-        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
-        CardMenu_PocketSetState_8013CD3C(0x18,0);
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION,0); break; }
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_FORMAT_PROMPT,0);
         break;
     case 6:
-    case 7: CardMenu_PocketSetState_8013CD3C(0x29,0); break;
+    case 7: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_BAD_CARD,0); break;
     case 1:
     case 2:
     case 4:
@@ -915,18 +915,18 @@ s32 CardMenu_PocketOnTransferNoCard_8013DB68(void) {
     case 8:
         CardMenu_PocketCheckType_8013E0B8();
 
-        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
-        CardMenu_PocketSetState_8013CD3C(0x1D,0);
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION,0); break; }
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_TRANSFER_SCREEN,0);
         break;
     case 0:
     case 3:
         CardMenu_PocketCheckType_8013E0B8();
 
-        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
-        CardMenu_PocketSetState_8013CD3C(0x1E,0);
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION,0); break; }
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_GAME_DATA,0);
         break;
     case 6:
-    case 7: CardMenu_PocketSetState_8013CD3C(0x29,0); break;
+    case 7: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_BAD_CARD,0); break;
     case 1:
     case 2:
     case 4:
@@ -939,11 +939,11 @@ s32 CardMenu_PocketOnTransferNoCard_8013DB68(void) {
 
 s32 CardMenu_PocketOnDownloading_8013DC10(void) {
     switch ((s16)(D_800E3940_card.status + 8)) {
-    case 8: ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(0); CardMenu_PocketSetState_8013CD3C(0x26,0); break;
-    case 4: ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-4); CardMenu_PocketSetState_8013CD3C(0x17,0); break;
-    case 1: CardMenu_PocketSetState_8013CD3C(0x12,0); break;
+    case 8: ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(0); CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOAD_DONE,0); break;
+    case 4: ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-4); CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_SPACE,0); break;
+    case 1: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_CARD,0); break;
     case 6:
-    case 7: CardMenu_PocketSetState_8013CD3C(0x2E,0); break;
+    case 7: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOAD_FAILED,0); break;
     case 0:
     case 2:
     case 3:
@@ -959,56 +959,56 @@ s32 CardMenu_PocketOnDownloadConfirm_8013DC98(Unk8013E034 *unused) {
     case 8:
         if (D_8013F2C0_downloadConfirmed == 0) break;
 
-        if (D_8013AF7E_state == 0x27) {
-            CardMenu_PocketSetState_8013CD3C(0x1A, 0);
+        if (D_8013AF7E_state == CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_EXISTING) {
+            CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_OVERWRITE_CONFIRM, 0);
             break;
         }
 
         CardMenu_PocketCheckType_8013E0B8();
 
         if (D_8013F2B4_notPocketStation != 0) {
-            CardMenu_PocketSetState_8013CD3C(0x24, 0);
+            CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION, 0);
             break;
         }
 
         if (CardMenu_PocketAppRunning_8013E134() != 0) {
-            CardMenu_PocketSetState_8013CD3C(0x14, 0);
+            CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_APP_RUNNING, 0);
             break;
         }
 
         CardMenu_PocketShowTransfer_8013E1A8(1);
 
-        if (D_8013AF7E_state == 0x25) {
+        if (D_8013AF7E_state == CARDMENU_STATE_POCKET_DOWNLOAD_CONFIRM_NEW) {
             CardMenu_PocketSetState_8013CD3C(0x30, 0);
-            Card_Request_80010000(0xD, 0);
+            Card_Request_80010000(CARD_OP_CREATE_PKT, 0);
 
-            if (D_800E3940_card.status == 0) {
-                D_800E3940_card.status = 1;
-            } else if (D_800E3940_card.status == -4) {
+            if (D_800E3940_card.status == CARD_STATUS_OK) {
+                D_800E3940_card.status = CARD_STATUS_BUSY;
+            } else if (D_800E3940_card.status == CARD_STATUS_FULL) {
                 ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-4);
-                CardMenu_PocketSetState_8013CD3C(0x17, 0);
+                CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_SPACE, 0);
                 break;
-            } else if (D_800E3940_card.status == -7) {
+            } else if (D_800E3940_card.status == CARD_STATUS_NO_CARD) {
                 ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-7);
-                CardMenu_PocketSetState_8013CD3C(0x12, 0);
+                CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_CARD, 0);
                 break;
             } else if ((u16)(D_800E3940_card.status + 2) < 2) {
                 ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-1);
-                CardMenu_PocketSetState_8013CD3C(0x2E, 0);
+                CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOAD_FAILED, 0);
                 break;
             }
         } else {
-            Card_Request_80010000(0xE, 0);
+            Card_Request_80010000(CARD_OP_WRITE_PKT, 0);
         }
 
-        CardMenu_PocketSetState_8013CD3C(0x15, 0);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOADING, 0);
         break;
     case 1:
-        CardMenu_PocketSetState_8013CD3C(0x12, 0);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_CARD, 0);
         break;
     case 6:
     case 7:
-        CardMenu_PocketSetState_8013CD3C(0x2E, 0);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOAD_FAILED, 0);
         break;
     case 0:
     case 2:
@@ -1027,16 +1027,16 @@ s32 CardMenu_PocketOnLoading_8013DE10(void) {
     case 8:
         CardMenu_PocketCheckType_8013E0B8();
 
-        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(0x24,0); break; }
+        if (D_8013F2B4_notPocketStation != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION,0); break; }
 
-        if (CardMenu_PocketAppRunning_8013E134() != 0) { CardMenu_PocketSetState_8013CD3C(0x14,0); break; }
+        if (CardMenu_PocketAppRunning_8013E134() != 0) { CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_APP_RUNNING,0); break; }
 
         if (D_8013F2B8_transferRow == 0) CardMenu_PocketShowTransfer_8013E1A8(0);
-        Card_Request_80010000(0xF,0);
-        CardMenu_PocketSetState_8013CD3C(0x21,0); break;
-    case 1: CardMenu_PocketSetState_8013CD3C(0x12,0); break;
+        Card_Request_80010000(CARD_OP_WRITE_PKT_HEAD,0);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_LOADING_WRITE,0); break;
+    case 1: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_CARD,0); break;
     case 6:
-    case 7: CardMenu_PocketSetState_8013CD3C(0x2F,0); break;
+    case 7: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_UPLOAD_FAILED,0); break;
     case 0:
     case 2:
     case 3:
@@ -1052,10 +1052,10 @@ s32 CardMenu_PocketOnLoadDone_8013DED4(void) {
     switch ((s16)(D_800E3940_card.status + 8)) {
     case 8:
         if (D_8013F2B8_transferRow == 0) ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(0);
-        CardMenu_PocketSetState_8013CD3C(0x22,0); break;
-    case 1: CardMenu_PocketSetState_8013CD3C(0x12,0); break;
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_LOAD_DONE,0); break;
+    case 1: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_CARD,0); break;
     case 6:
-    case 7: CardMenu_PocketSetState_8013CD3C(0x2F,0); break;
+    case 7: CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_UPLOAD_FAILED,0); break;
     case 0:
     case 2:
     case 3:
@@ -1073,51 +1073,51 @@ s32 CardMenu_PocketOnFormat_8013DF60(Unk8013E034 *unused) {
         return 0;
     }
 
-    Card_Request_80010000(3, 0);
+    Card_Request_80010000(CARD_OP_FORMAT, 0);
 
     if ((u16) (D_800E3940_card.status + 2) < 2) {
-        CardMenu_SetState_8013784C(0x2A, 0);
+        CardMenu_SetState_8013784C(CARDMENU_STATE_FORMAT_FAILED, 0);
         return 0;
     }
 
-    if (D_800E3940_card.status != 0) {
-        CardMenu_PocketSetState_8013CD3C(0x12, 0);
+    if (D_800E3940_card.status != CARD_STATUS_OK) {
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_CARD, 0);
         return 0;
     }
 
     CardMenu_PocketCheckType_8013E0B8();
 
     if (D_8013F2B4_notPocketStation != 0) {
-        CardMenu_PocketSetState_8013CD3C(0x24, 0);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NOT_POCKETSTATION, 0);
         return 0;
     }
 
     if (CardMenu_PocketAppRunning_8013E134() != 0) {
-        CardMenu_PocketSetState_8013CD3C(0x14, 0);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_APP_RUNNING, 0);
         return 0;
     }
 
     CardMenu_PocketShowTransfer_8013E1A8(1);
     CardMenu_PocketSetState_8013CD3C(0x30, 0);
-    Card_Request_80010000(0xD, 0);
+    Card_Request_80010000(CARD_OP_CREATE_PKT, 0);
 
-    if (D_800E3940_card.status == 0) {
-        D_800E3940_card.status = 1;
-    } else if (D_800E3940_card.status == -4) {
+    if (D_800E3940_card.status == CARD_STATUS_OK) {
+        D_800E3940_card.status = CARD_STATUS_BUSY;
+    } else if (D_800E3940_card.status == CARD_STATUS_FULL) {
         ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-4);
-        CardMenu_PocketSetState_8013CD3C(0x17, 0);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_SPACE, 0);
         return 0;
-    } else if (D_800E3940_card.status == -7) {
+    } else if (D_800E3940_card.status == CARD_STATUS_NO_CARD) {
         ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-7);
-        CardMenu_PocketSetState_8013CD3C(0x12, 0);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_CARD, 0);
         return 0;
     } else if ((u16) (D_800E3940_card.status + 2) < 2) {
         ((void (*)(s32))CardMenu_PocketHideTransfer_8013E24C)(-1);
-        CardMenu_PocketSetState_8013CD3C(0x2E, 0);
+        CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOAD_FAILED, 0);
         return 0;
     }
 
-    CardMenu_PocketSetState_8013CD3C(0x15, 0);
+    CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOADING, 0);
     return 0;
 }
 
@@ -1204,7 +1204,7 @@ s32 CardMenu_PocketDrawTransferScreen_8013E2B0(void) {
     CardMenu_PocketDrawIcons_8013E458();
     CardMenu_PocketDrawCounts_8013E628();
 
-    if (D_8013AF7E_state == 0x1D) {
+    if (D_8013AF7E_state == CARDMENU_STATE_POCKET_TRANSFER_SCREEN) {
         CardMenu_PocketDrawButtonIcons_8013EC08();
         CardMenu_PocketDrawButtonLabels_8013FED0();
     }
@@ -1251,12 +1251,12 @@ s32 CardMenu_PocketTransferInput_8013E32C(void) {
 
         if (D_8013F2B8_transferRow == 0) {
             if (D_8013F614_counts[0] > D_8013F614_counts[6]) {
-                CardMenu_PocketSetState_8013CD3C(0x1F, 0);
+                CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_DOWNLOAD_MONKEY_CONFIRM, 0);
             } else {
-                CardMenu_PocketSetState_8013CD3C(0x31, 0);
+                CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_NO_CHANGE_MONKEY, 0);
             }
         } else {
-            CardMenu_PocketSetState_8013CD3C(0x28, 0);
+            CardMenu_PocketSetState_8013CD3C(CARDMENU_STATE_POCKET_UPLOAD_ITEM_CONFIRM, 0);
         }
     }
 
@@ -1271,7 +1271,7 @@ s32 CardMenu_PocketDrawIcons_8013E458(void) {
     p.b = D_800EC410_game.prim;
 
     for (i = 0; i < 20; i++) {
-        if (D_8013F2CC_pocketIcons[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
+        if (D_8013F2CC_pocketIcons[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == CARDMENU_STATE_POCKET_TRANSFER_SCREEN) {
             setlen(p.b, 4);
             p.sprt->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         } else {
@@ -1325,7 +1325,7 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
     p = D_800EC410_game.prim;
 
     for (i = 0; i < 12; i++) {
-        if (D_8013F484_countItems[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
+        if (D_8013F484_countItems[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == CARDMENU_STATE_POCKET_TRANSFER_SCREEN) {
             p->len = 4;
             p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         } else {
@@ -1390,7 +1390,7 @@ s32 CardMenu_PocketDrawCounts_8013E628(void) {
         }
 
         for (j = 0; j < n; j++) {
-            if (D_8013F484_countItems[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == 0x1D) {
+            if (D_8013F484_countItems[i].row == D_8013F2B8_transferRow && D_8013AF7E_state == CARDMENU_STATE_POCKET_TRANSFER_SCREEN) {
                 p->len = 4;
                 p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             } else {
@@ -1493,7 +1493,7 @@ s32 CardMenu_PocketDrawDownloadProgress_8013ED44(void) {
     for (i = 0; i < 10; i++) {
         v = 0;
 
-        if (now - D_8013F2C8_downloadStartTime > (i + 1) * 150 && D_8013AF7E_state == 21) {
+        if (now - D_8013F2C8_downloadStartTime > (i + 1) * 150 && D_8013AF7E_state == CARDMENU_STATE_POCKET_DOWNLOADING) {
             setlen(t.sprt, 4);
             t.sprt->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             v = (now % 40 > 20) ? 0x20 : 0;

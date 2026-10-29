@@ -124,10 +124,10 @@ s32 Game_InGame_8005BF90(void) {
             case 1:
             case 0:
                 break;
-            case 3:
+            case PAUSE_RESULT_QUIT:
                 Game_Transition_8005D130(TRANSITION_LEVEL_SELECT, D_800EC410_game.room, D_800EC410_game.entrance);
                 break;
-            case 2:
+            case PAUSE_RESULT_RETRY:
                 Game_Transition_8005D130(TRANSITION_RETRY, D_800EC410_game.room, D_800EC410_game.entrance);
                 break;
             }
@@ -213,11 +213,11 @@ s32 Game_InGame_8005BF90(void) {
             pad = D_800E53E0_pad.changed & D_800E53E0_pad.held;
             if (pad & PAD_START) {
                 Pause_StopSounds_8007298C();
-                Pause_Open_8007F5CC(1);
+                Pause_Open_8007F5CC(PAUSE_STATE_RING_OPENING);
                 Sound_PlaySE_800878D0(2);
             } else if ((pad & PAD_SELECT) && D_800EC410_game.stage != STAGE_BUZZ_ATTACK_1 && D_800EC410_game.stage != STAGE_BUZZ_ATTACK_2) {
                 Pause_StopSounds_8007298C();
-                Pause_Open_8007F5CC(0xA);
+                Pause_Open_8007F5CC(PAUSE_STATE_GADGETS);
                 Sound_PlaySE_800878D0(2);
             }
         }
@@ -248,7 +248,7 @@ s32 Game_InGame_8005BF90(void) {
     Gfx_WaitFlip_8005DEBC();
 
     if (D_800EC410_game.stageKind != STAGE_KIND_DSPACE) {
-        Sound_StopAndUnload_800870A8(1);
+        Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
     }
 
     id = D_800EC410_game.room;
@@ -259,7 +259,7 @@ s32 Game_InGame_8005BF90(void) {
     switch (D_800EC410_game.transitionReq.h) {
     case TRANSITION_RESULTS:
         if (D_800EC410_game.stageKind == STAGE_KIND_DSPACE) {
-            Save_SetRaceResult_800964BC(D_800EC410_game.room, 8);
+            Save_SetRaceResult_800964BC(D_800EC410_game.room, TRANSITION_RESULTS);
             Sound_StartBGM_80087534();
         }
 
@@ -320,7 +320,7 @@ s32 Game_InGame_8005BF90(void) {
         } else if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
             Save_PackHeader_80095E24();
         } else if (D_800EC410_game.gameMode == GAME_MODE_RACE) {
-            Save_SetRaceResult_800964BC(D_800EC410_game.room, 7);
+            Save_SetRaceResult_800964BC(D_800EC410_game.room, TRANSITION_LEVEL_SELECT);
             Save_Commit_80095C1C();
             D_800EC410_game.gameMode = GAME_MODE_TIME_STATION;
             break;
@@ -361,14 +361,14 @@ s32 Game_InGame_8005BF90(void) {
         D_800EC410_game.room = id;
 
         if (id == 0x13 || id == 0x24) {
-            Sound_StopAndUnload_800870A8(1);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
             VSync(0);
             Cd_ReadFile_800112E4(0x1B, 0x80146000);
             Cd_Sync_8001256C(0);
             Sound_LoadBank_80086D84(2);
         }
 
-        Load_StartTable_80011104(1, D_800EC410_game.room);
+        Load_StartTable_80011104(LOAD_FROM_ROOM, D_800EC410_game.room);
 
         while (Load_Poll_800116C0() == 0) {
             Cd_Manage_800125B8();
@@ -448,7 +448,7 @@ void DebugMenu_SetupSound_8005CA54(void) {
     q = D_800AFFA8_soundMenuItems;
     p = q;
     D_800B01A8_debugMenuSoundValue = q;
-    DebugMenu_BindValue_8007D240(q, D_800B029C_soundTestId, 1);
+    DebugMenu_BindValue_8007D240(q, D_800B029C_soundTestId, DEBUG_VALUE_S16);
     q = 0;
     DebugMenu_SetCallback_8007D2FC(p, DebugMenu_SoundTestPlay_8005CA34);
 }
@@ -487,7 +487,7 @@ void DebugMenu_SetupKakeru_8005CB3C(void) {
     q = (u32 *)&D_800EC0D0_kakeruParams.vrsn;
     p = &D_800AFCFC_kakeruMenuItems[0];
     do {
-        DebugMenu_BindValue_8007D240((struct Item *)p, q, 2);
+        DebugMenu_BindValue_8007D240((struct Item *)p, q, DEBUG_VALUE_S32);
         q++;
         i++;
         p++;
@@ -525,7 +525,7 @@ void DebugMenu_SetupMonColor_8005CC78(void) {
     D_800B0160_debugMenuMonColValue = &D_800AFC48_monColorItems[0];
 
     for (i = 0; i < 5; i++) {
-        DebugMenu_BindValue_8007D240((struct Item *)&D_800AFC48_monColorItems[i], &((u8 *)&D_800F46D8_monColor)[i], 3);
+        DebugMenu_BindValue_8007D240((struct Item *)&D_800AFC48_monColorItems[i], &((u8 *)&D_800F46D8_monColor)[i], DEBUG_VALUE_U8);
         DebugMenu_SetCallback_8007D2FC((struct Item *)&D_800AFC48_monColorItems[i], (s32 (*)(s32))DebugMenu_DrawColorSwatch_8005CBBC);
     }
 }
@@ -536,6 +536,6 @@ void DebugMenu_SetupColTest_8005CCFC(void) {
     D_800B01CC_debugMenuColTestValue = &D_800AFFF0_colTestMenuItems[0];
 
     for (i = 0; i < 6; i++) {
-        DebugMenu_BindValue_8007D240((struct Item *)&D_800AFFF0_colTestMenuItems[i], &D_800F46DC_colTest[i], 3);
+        DebugMenu_BindValue_8007D240((struct Item *)&D_800AFFF0_colTestMenuItems[i], &D_800F46DC_colTest[i], DEBUG_VALUE_U8);
     }
 }

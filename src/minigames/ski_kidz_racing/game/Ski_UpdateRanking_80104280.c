@@ -35,7 +35,7 @@ void Ski_UpdateRanking_80104280(s32 unused) {
         mypos = 0;
         me = 0;
 
-        if (!(D_801403F8_raceFlags & 0x400)) {
+        if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
             me = D_80140380_player1Char;
         }
 
@@ -58,7 +58,7 @@ void Ski_UpdateRanking_80104280(s32 unused) {
         }
 
         for (i = 0; i < D_80140378_racerCount; i++) {
-            if (prev[i] != D_80179D38_rankOrder[i] && D_80179D38_rankOrder[i] == me && !(D_801403F8_raceFlags & 0x20)) {
+            if (prev[i] != D_80179D38_rankOrder[i] && D_80179D38_rankOrder[i] == me && !(D_801403F8_raceFlags & SKI_RACE_TITLE)) {
                 if (i < mypos) {
                     D_801403B4_rankChangeTimer = 10;
                 }
@@ -72,7 +72,7 @@ void Ski_UpdateRanking_80104280(s32 unused) {
         if (D_801403B4_rankChangeTimer != 0) {
             D_801403B4_rankChangeTimer--;
             if (!(D_801403B4_rankChangeTimer & 0x7FFF)) {
-                if (!(D_801403F8_raceFlags & 0x400)) {
+                if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
                     if (D_801403B4_rankChangeTimer < 0) {
                         Ski_PlaySE_8011F2E0(5);
                     } else {
@@ -86,12 +86,12 @@ void Ski_UpdateRanking_80104280(s32 unused) {
             }
         }
 
-        k = (D_801403F8_raceFlags & 0x400) ? 0 : 2;
-        if (D_80141E30_racers[D_80179D38_rankOrder[k]].flags & 0x4000) {
+        k = (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE) ? 0 : 2;
+        if (D_80141E30_racers[D_80179D38_rankOrder[k]].flags & SKI_RACER_FINISHED) {
             D_801403F8_raceFlags |= 8;
 
             for (i = k + 1; i < 5; i++) {
-                if (!(D_80141E30_racers[D_80179D38_rankOrder[i]].flags & 0x4000)) {
+                if (!(D_80141E30_racers[D_80179D38_rankOrder[i]].flags & SKI_RACER_FINISHED)) {
                     D_80141E30_racers[D_80179D38_rankOrder[i]].flags |= 0x2000;
 
                     if (k != 0 && D_80179D38_rankOrder[i] == D_80140380_player1Char) {

@@ -12,7 +12,7 @@ s32 Banana_PadSetMainModeWait_80101768(BananaPad *obj, s32 a, s32 b, s32 c) {
     s32 i;
     for (i = 0; i < 10; i++) {
         if (PadSetMainMode_801121AC(a, b, c)) {
-            while (PadGetState_80111E40(a) != 6) {
+            while (PadGetState_80111E40(a) != PadStateStable) {
                 VSync(0);
             }
 

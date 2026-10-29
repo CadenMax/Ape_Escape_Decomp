@@ -378,4 +378,19 @@ extern u8 D_80118CC8_bobFrame;
 extern void __builtin_delete(void *);
 #endif
 
+// BananaDancer.move (Banana_DancerSetMove_80104234): in the game, moves 1, 2, 3 lifted the left foot, lifted the right
+// foot and jumped (verified.tsv mini3 80104234, game; foot 0 / foot 1 are the foot0 / foot1 fields).
+#define BANANA_MOVE_LIFT_FOOT0 1
+#define BANANA_MOVE_LIFT_FOOT1 2
+#define BANANA_MOVE_JUMP 3
+
+// BananaGameHi.match[] bits, printed by the retail debug overlay as "MOVE" (& 4) and "POS" (& 1) with OK / NG
+// (Banana_GameDrawDebug, docs/banana.md). Bit 0x2 stays a number.
+#define BANANA_MATCH_POS 0x1
+#define BANANA_MATCH_MOVE 0x4
+
+// BananaArmInput.state / prev: state 1 is the shake (in the game, the pom-pom jitters when the shake timer runs out,
+// verified.tsv mini3 80118CD8 / 80103064, game). 2, 3 and 4 stay numbers.
+#define BANANA_ARM_INPUT_SHAKE 1
+
 #endif // BANANA_H

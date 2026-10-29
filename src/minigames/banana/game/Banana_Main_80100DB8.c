@@ -40,10 +40,10 @@ s32 Banana_Main_80100DB8(void) {
     Banana_GameDestroy_801050A4(&game, 2);
     Banana_DispDestroy_80101060(&disp, 2);
     Banana_PadDestroy_801014C0(&pad, 2);
-    StopRCnt(0xF2000000);
-    StopRCnt(0xF2000001);
-    StopRCnt(0xF2000002);
-    StopRCnt(0xF2000003);
+    StopRCnt(RCntCNT0);
+    StopRCnt(RCntCNT1);
+    StopRCnt(RCntCNT2);
+    StopRCnt(RCntCNT3);
     StopCallback();
     return 0;
 }

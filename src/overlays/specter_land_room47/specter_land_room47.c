@@ -229,13 +229,13 @@ void ZakoAI_Type5F_CheckHit_8013D4D8(Zako *z) {
     u32 hit;
 
     hit = z->contact >> 0x1C;
-    if (hit == 0xB) {
+    if (hit == CONTACT_HIT_BY_ATTACK) {
         SpecterLand_DropItems_8013D2D0((Src *)&z->posX);
         ZakoAI_Type5F_Pop_8013D3E4(z);
         return;
     }
 
-    if (hit == 1) {
+    if (hit == CONTACT_PLAYER) {
         ZakoAI_Type5F_Explode_8013D43C(z);
     }
 }
@@ -272,10 +272,10 @@ void ZakoAI_Type5F_Init_8013D684(Zako *z) {
     z->size = 5;
     z->radius = 0x50;
     z->height = 0x82;
-    z->flags.w &= ~0x1000;
+    z->flags.w &= ~ZAKO_FLAG_HITTABLE;
     z->velY = 0;
     z->posY = z->homeY - 0x12C;
-    z->flags.w &= ~0x2000;
+    z->flags.w &= ~ZAKO_FLAG_HAS_ATTACH;
     z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 7, 0x5E);
     z->loopSE = -1;
     Zako_InitOrbit_80055F3C(z, 6);
@@ -288,7 +288,7 @@ void ZakoAI_Type5F_Init_8013D684(Zako *z) {
 void ZakoAI_Type5F_Update_8013D738(Zako *z) {
     if (((z->flags.w >> 3) & 1) == 0) {
         ((void (*)(void))ZakoAI_Type5F_Init_8013D684)(); // takes z; it arrives through a0
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
@@ -314,7 +314,7 @@ void ZakoAI_Type5F_Update_8013D738(Zako *z) {
             z->animFrame = z->animTable[1].start;
             Obj_Countdown_800558AC(z, 0x46);
             ZakoAI_Type5F_StartLoopSE_8013D374(z);
-            z->flags.w |= 0x2000;
+            z->flags.w |= ZAKO_FLAG_HAS_ATTACH;
         }
         break;
     case 2:
@@ -654,7 +654,7 @@ void ZakoAI_Type56_SatelliteCheckHit_8013E44C(Type56Satellite *sat) {
     u32 hit;
 
     hit = sat->contact >> 0x1C;
-    if (hit == 0xB) {
+    if (hit == CONTACT_HIT_BY_ATTACK) {
         Zako_SpawnHitEffect_800573C0((Zako *)sat, 0, 0, 0);
         Sound_PlaySE_800878D0(0x5F);
         Sound_PlaySE_800878D0(0x15);
@@ -665,7 +665,7 @@ void ZakoAI_Type56_SatelliteCheckHit_8013E44C(Type56Satellite *sat) {
         return;
     }
 
-    if (hit == 1) {
+    if (hit == CONTACT_PLAYER) {
         ZakoAI_Type56_SatelliteExplode_8013E3B8(sat);
     }
 }
@@ -826,7 +826,7 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
         D_80140D40_hittable = 0;
         Zako_SetTypeModel_80052058(obj, 0xA5);
     } else if ((obj->flags.w >> 20) & 1) {
-        obj->flags.w &= 0xFFEFFFFF;
+        obj->flags.w &= ~ZAKO_FLAG_KB_DONE;
         Zako_SetTypeModel_80052058(obj, 0x56);
 
         if (obj->life == 0) {
@@ -862,7 +862,7 @@ void ZakoAI_Type56_BodyHitSphere_8013EAD4(Zako *z) {
         return;
     }
 
-    if (Zako_PopHitResult_8005830C(z, 0) == 6) {
+    if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
         Obj_PlaySE_80055424(z, 0x1C);
         z->unk8F = 0x1E;
         z->state = 7;
@@ -947,7 +947,7 @@ void ZakoAI_Type56_Init_8013ED4C(Zako *actor)
     D_80140D40_hittable = 1;
     D_80140D44_rearmTimer = 0;
     D_80140D48_type39Spawned = 0;
-    actor->flags.w = (actor->flags.w & ~0x1000) | 0x200000;
+    actor->flags.w = (actor->flags.w & ~ZAKO_FLAG_HITTABLE) | 0x200000;
     D_80140D00_upperCollider.radius = 160;
     D_80140D00_upperCollider.height = 360;
     D_80140D00_upperCollider.attack = 1;
@@ -971,7 +971,7 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *z) {
         z->state = 8;
         z->anim = 12;
         z->animFrame = z->animTable[z->anim].start;
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
@@ -1119,7 +1119,7 @@ void ZakoAI_Type39_BodyHitSphere_8013F37C(Zako *z) {
         return;
     }
 
-    if (Zako_PopHitResult_8005830C(z, 0) == 6) {
+    if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
         Obj_PlaySE_80055424(z, 0x1C);
         z->unk8F = 0x1E;
         Zako_DisableCollision_80051E54(z);
@@ -1175,7 +1175,7 @@ void ZakoAI_Type39_Init_8013F528(Zako *z) {
     z->loopSE = -1;
     D_80140D40_hittable = 1;
     D_80140D48_type39Spawned = 1;
-    z->flags.w = z->flags.w & ~0x1000;
+    z->flags.w = z->flags.w & ~ZAKO_FLAG_HITTABLE;
     ZakoAI_Type39_SetLoopSE_8013F4D4(z, 0xB1);
     z->state = 1;
     z->anim = 3;
@@ -1194,9 +1194,9 @@ void ZakoAI_Type39_StartTurn_8013F5F8(Zako *z) {
 
 void ZakoAI_Type39_CheckHit_8013F64C(Zako *actor)
 {
-    if (D_80140D40_hittable && (actor->contact >> 28) == 11 &&
+    if (D_80140D40_hittable && (actor->contact >> 28) == CONTACT_HIT_BY_ATTACK &&
         Player_WithinXZ_80057114(actor->homeX, actor->homeZ, actor->areaRadius)) {
-        Zako_TakeDamage_800525C0(actor, Collision_GetShape_800721D0((unsigned short)actor->contact & 0xFFF));
+        Zako_TakeDamage_800525C0(actor, Collision_GetShape_800721D0((unsigned short)actor->contact & CONTACT_NODE_MASK));
         ZakoAI_Type39_StartTurn_8013F5F8(actor);
         D_80140D40_hittable = 0;
         actor->turnLeft = 0;
@@ -1231,7 +1231,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
 
     if (((z->flags.w >> 3) & 1) == 0) {
         ZakoAI_Type39_Init_8013F528(z);
-        z->flags.w |= 8;
+        z->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(z, z->radius);
@@ -1288,7 +1288,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             z->velX /= -2;
             z->velZ /= -2;
             z->turnLeft = 0;
-            Zako_ShakeCamera_800553EC(z, (void *)1);
+            Zako_ShakeCamera_800553EC(z, (void *)CAMERA_SHAKE_MEDIUM);
             Zako_SetTypeModel_80052058(z, 0x39);
             Obj_PlaySE_80055424(z, 0xB2);
             ZakoAI_Type39_StopLoopSE_8013F490(z);
@@ -1337,7 +1337,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
         break;
     case 6:
         if (z->animFrame == z->animTable[z->anim].end - 10) {
-            Zako_ShakeCamera_800553EC(z, (void *)2);
+            Zako_ShakeCamera_800553EC(z, (void *)CAMERA_SHAKE_LARGE);
 
             for (i = 0; i < 24; i++) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -1408,7 +1408,7 @@ void ZakoAI_Type22_PickOrbitSide_8013FEF0(Zako *self) {
     o = D_80140D4C_type39;
     z = self->posZ;
     dz = self->homeZ - z;
-    self->flags.w = (self->flags.w & 0xFFF7FFFF) |
+    self->flags.w = (self->flags.w & ~ZAKO_FLAG_ORBIT_REV) |
         ((u32) (((h1 - x) * (o->posZ - z)) - ((o->posX - x) * dz)) >> 0x1F) << 0x13;
 }
 
@@ -1447,10 +1447,10 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
         obj->turnSpeed = 0xB6;
         obj->state = 1;
         obj->anim = 0;
-        obj->flags.w &= ~0x1000;
+        obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
         D_80140D50_regroupFlag = 0;
         obj->animFrame = obj->animTable[0].start;
-        obj->flags.w |= 8;
+        obj->flags.w |= ZAKO_FLAG_INIT;
     }
 
     d = D_800EC2C8_playerPosY - obj->posY;
@@ -1543,7 +1543,7 @@ s32 Mechanism_FightCutscenesUpdate_80140278(Mechanism *e) {
     case 3:
         if (e->unkE != 0) {
             e->state = 4;
-            Sound_StopAndUnload_800870A8(2);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_NONE);
             Cutscene_Request_8009B890(3);
         }
         break;
@@ -1598,9 +1598,9 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
         break;
     case 1:
         e->state = 3;
-        Camera_Shake_80048A20(0);
+        Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
-        obj->flags |= 0x8000;
+        obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
 
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].areaMask = 0;
@@ -1610,7 +1610,7 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
     case 2:
         if (Vec_Length_80046638(D_800EC2A0_player.posX, D_800EC2A0_player.posY + 0xA00, D_800EC2A0_player.posZ - 0xD00) < 0x9D0) {
             if (D_800EC2A0_player.posY >= -0xC2F) {
-                obj->flags &= 0x7FFF;
+                obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
 
                 if (obj->model >= 0) {
                     D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
@@ -1666,7 +1666,7 @@ s32 Mechanism_ChainCollisionOff_80140710(s16 entryIdx, s16 objIdx) {
 
     if (objIdx >= 0) {
         obj = &D_800EC410_game.roomObjs[objIdx];
-        obj->flags |= 0x8000;
+        obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     }
 
     if (entryIdx < 0) {
@@ -1682,7 +1682,7 @@ s32 Mechanism_ChainCollisionOn_801407AC(s16 entryIdx, s16 objIdx) {
 
     if (objIdx >= 0) {
         obj = &D_800EC410_game.roomObjs[objIdx];
-        obj->flags &= 0x7FFF;
+        obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
     }
 
     if (entryIdx < 0) {

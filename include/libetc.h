@@ -18,4 +18,8 @@ int VSyncCallback(void (*f)(void));
 s32 GetVideoMode(void);
 s32 SetVideoMode(s32 mode);
 
+// Video modes (SetVideoMode / GetVideoMode), from Psy-Q's LIBETC.H.
+#define MODE_NTSC 0
+#define MODE_PAL 1
+
 #endif // LIBETC_H

@@ -489,7 +489,7 @@ s32 Results_Main_80136208(void) {
     DrawSync(0);
     VSync(0);
     Cd_StopXA_8001231C();
-    Sound_StopAndUnload_800870A8(1);
+    Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
 
     if (D_80139592_allCleared != 0) {
         D_800EC410_game.room = 0xFF;
@@ -504,7 +504,7 @@ s32 Results_Main_80136208(void) {
 
         switch (D_800EC410_game.stage) {
         case STAGE_CRYPTIC_RELICS:
-            if (Save_RaceFlags_80096590(0x13) & 1) {
+            if (Save_RaceFlags_80096590(ROOM_DIMA1) & RACE_FLAG_RAN) {
                 return 0;
             }
 
@@ -514,7 +514,7 @@ s32 Results_Main_80136208(void) {
             D_800EC410_game.selStage = 0;
             break;
         case STAGE_MONKEY_HOT_SPRINGS:
-            if (Save_RaceFlags_80096590(0x24) & 1) {
+            if (Save_RaceFlags_80096590(ROOM_DIMB1) & RACE_FLAG_RAN) {
                 return 0;
             }
 
@@ -1798,12 +1798,12 @@ void Results_DrawRaceReward_801393F0(void) {
 
     switch (D_800EC410_game.room) {
     case ROOM_DIMA1:
-        if ((Save_RaceFlags_80096590(0x13) & 0x18) != 0x18) {
+        if ((Save_RaceFlags_80096590(ROOM_DIMA1) & (RACE_FLAG_FIRST_WIN | RACE_FLAG_WON)) != (RACE_FLAG_FIRST_WIN | RACE_FLAG_WON)) {
             return;
         }
         break;
     case ROOM_DIMB1:
-        if ((Save_RaceFlags_80096590(0x24) & 0x18) != 0x18) {
+        if ((Save_RaceFlags_80096590(ROOM_DIMB1) & (RACE_FLAG_FIRST_WIN | RACE_FLAG_WON)) != (RACE_FLAG_FIRST_WIN | RACE_FLAG_WON)) {
             return;
         }
         break;

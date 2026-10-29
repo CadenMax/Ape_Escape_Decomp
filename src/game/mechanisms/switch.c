@@ -46,7 +46,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         case 4:
             if (((u16)s->unk8) < 8) {
                 s->state = 5;
-                e->flags |= 0x8000;
+                e->flags |= ROOMOBJ_FLAG_NO_COLLISION;
                 break;
             }
 
@@ -56,7 +56,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
             break;
         case 5:
             if (((u16)s->unk8) < 8) {
-                e->flags |= 0x8000;
+                e->flags |= ROOMOBJ_FLAG_NO_COLLISION;
                 s->state = 2;
                 SwingDoor_RotateBox_8008EDDC(e, s->unk8, 2);
                 break;
@@ -68,7 +68,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
             break;
         case 2:
             if (((u16)s->unk8) < 8) {
-                e->flags |= 0x8000;
+                e->flags |= ROOMOBJ_FLAG_NO_COLLISION;
                 s->state = 5;
                 SwingDoor_RotateBox_8008EDDC(e, s->unk8, 5);
                 break;
@@ -80,7 +80,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
             break;
         case 1:
             if (((u16)s->unk8) < 8) {
-                e->flags |= 0x8000;
+                e->flags |= ROOMOBJ_FLAG_NO_COLLISION;
                 s->state = 2;
                 break;
             }
@@ -119,7 +119,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
     case 39:
         if (s->state == 4) {
             s->state = 5;
-            e->flags |= 0x8000;
+            e->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         }
         break;
     case 3:
@@ -132,7 +132,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
             break;
         }
 
-        e->flags |= 0x8000;
+        e->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         break;
     case 22:
         if (D_800EC410_game.stage == STAGE_CRYPTIC_RELICS || D_800EC410_game.room == 0x65) {
@@ -145,7 +145,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
             D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
         }
 
-        e->flags = (e->flags & 0xFFF0) | 2;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
         break;
     case 10:
         Mechanism_EnableChain_80090310(s);
@@ -174,11 +174,11 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         s->unkE = e->x;
         s->unk10 = e->y;
         s->unk12 = e->z;
-        e->flags = (e->flags & 0xFFF0) | 2;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
         break;
     case 44:
         s->state = 2;
-        e->flags = (e->flags & 0xFFF0) | 2;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
         break;
     case 26:
     case 29:
@@ -210,7 +210,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
     case 40:
         if (other->state == 0 && s->state == 0) {
             s->state = 1;
-            e->flags = (e->flags & 0xFFF0) | 2;
+            e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
         }
         break;
     case 7:
@@ -267,7 +267,7 @@ s32 Mechanism_EnableChain_80090310(Mechanism *e) {
         D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
     }
 
-    obj->flags = (obj->flags & 0xFFF0) | 2;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
 
     if (e->unkE >= 0) {
         Mechanism_EnableChain_80090310(&D_800EC410_game.mechanisms[e->unkE]);
@@ -308,7 +308,7 @@ s32 TouchSwitch_Init_80090450(Mechanism *e) {
             cur = e->unk10;
             Mechanism_Trigger_8008FD10(e->unkC, e);
             e->state = 1;
-            obj->flags |= 0x8000;
+            obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         }
 
         Mechanism_SwapModel_80090F34(obj->model, cur, e->unkE, e->unk10);
@@ -321,7 +321,7 @@ s32 TouchSwitch_Init_80090450(Mechanism *e) {
             cur = e->unk10;
             Mechanism_Trigger_8008FD10(e->unkC, e);
             e->state = initState;
-            obj->flags |= 0x8000;
+            obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         } else {
             cur = e->unk12;
             e->state = 2;
@@ -347,7 +347,7 @@ s32 TouchSwitch_Update_800905E0(Mechanism *e) {
     if (e->state == 0 && obj->contact >= 0) {
         Mechanism_Trigger_8008FD10(e->unkC, e);
         e->state = 1;
-        obj->flags |= 0x8000;
+        obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         val = e->unk10;
         Mechanism_SwapModel_80090F34(obj->model, val, val, 0);
     }
@@ -363,13 +363,13 @@ s32 FloorSwitch_Init_80090684(Mechanism *e) {
     // unkA != 0 starts it pressed (triggers unkC at once); unkE is the up mesh, unk10 the pressed mesh
     if (e->unkA == 0) {
         e->state = 0;
-        obj->flags |= 0x8000;
+        obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         val = e->unkE;
         Mechanism_SwapModel_80090F34(obj->model, val, val, e->unk10);
     } else {
         Mechanism_Trigger_8008FD10(e->unkC, e);
         e->state = 1;
-        obj->flags |= 0x8000;
+        obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         val = e->unk10;
         Mechanism_SwapModel_80090F34(obj->model, val, e->unkE, val);
     }
@@ -425,7 +425,7 @@ s32 Mechanism_BoxOccupied_80090834(s32 checkMonkeys, RoomObj *obj) {
         list = D_800EC410_game.roomObjs;
         do {
             box = &list[i];
-            if (((u8)box->kind) == 1) {
+            if (((u8)box->kind) == ROOMOBJ_KIND_PUSH_BLOCK) {
                 dx = box->x - obj->x;
                 if ((dx < 0 ? -dx : dx) < box->sizeX + obj->sizeX) {
                     dz = box->z - obj->z;

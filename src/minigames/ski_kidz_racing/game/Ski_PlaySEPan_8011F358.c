@@ -16,7 +16,7 @@ s16 Ski_PlaySEPan_8011F358(s16 idx, s16 x, s16 y, s16 z) {
         return -1;
     }
 
-    if (!(D_8014040C_options & 2)) {
+    if (!(D_8014040C_options & SKI_OPTION_STEREO)) {
         m = (x + y) >> 1;
         y = m;
         x = m;

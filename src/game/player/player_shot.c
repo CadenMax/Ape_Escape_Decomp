@@ -177,7 +177,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
             o->unk2A = 0x836;
             o->collFlags = 0x203;
             Sound_PlaySE_800878D0(0x77);
-            Camera_Shake_80048A20(0);
+            Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xF0, 5);
             Projectile_SetHitEffect_80084D48((struct Projectile *)o, 4, 0x79, 0x79);
             Projectile_SetLife_80084C88((char *)o, 0x1E);
@@ -379,7 +379,7 @@ void PlayerShots_Update_800857CC(void) {
                 e->shape->radius = e->timer * 48;
                 e->shape->attack = 0xE36;
                 e->shape->flags = 0x203;
-                Collision_Set_80071EA4(0x11, e->shape, (CollisionOwner *)&D_800EC2A0_player);
+                Collision_Set_80071EA4(COLLISION_PLAYER_SHOT, e->shape, (CollisionOwner *)&D_800EC2A0_player);
             }
             break;
         }

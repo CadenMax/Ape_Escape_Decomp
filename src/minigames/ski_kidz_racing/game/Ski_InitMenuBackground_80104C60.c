@@ -104,7 +104,7 @@ void Ski_InitMenuBackground_80104C60(s16 theme) {
         SetDrawMode(&D_8016F240_menuBgDrawModes[i], 0, 0, GetTPage(0, 0, 0x280, 0), 0);
     }
 
-    if ((D_8014040C_options & 0x4000) && !(D_801403F8_raceFlags & 0x400)) {
+    if ((D_8014040C_options & 0x4000) && !(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
         theme += 2;
         r.x = 0x1A0;
         r.y = 0x1E3;

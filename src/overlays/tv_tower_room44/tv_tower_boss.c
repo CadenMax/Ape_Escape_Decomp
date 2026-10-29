@@ -630,11 +630,11 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
             break;
         case 2:
             if (p->pos.timer == 0 || p->pos.vy >= -0x1020 ||
-                (p->shape != 0 && ((t = p->shape->contact >> 28) == 6 || t == 10 || t == 11))) {
+                (p->shape != 0 && ((t = p->shape->contact >> 28) == 6 || t == 10 || t == CONTACT_HIT_BY_ATTACK))) {
                 p->pos.active = 0;
                 p->pos.vy = -0x1020;
                 Effect_Spawn_80069918(0x102, &D_801442D0_missiles[i].pos);
-                Camera_Shake_80048A20(0);
+                Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
                 Sound_PlaySE_800878D0(0x4D);
 
                 if (D_80143EF8_bossCtl.itemDropped == 0 && !(((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1)) {
@@ -931,7 +931,7 @@ void TVTower_Boss_StartGroundWaves_8013ED18(s16 *pos) {
             i--;
         } while (i >= 0);
 
-        Camera_Shake_80048A20(1);
+        Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
         Sound_PlaySE_800878D0(0x8F);
         Sound_PlaySE_800878D0(0x95);
         D_80143EF8_bossCtl.camKick = -0xBE;
@@ -977,7 +977,7 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *owner) {
             Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&p->x);
             break;
         case 2:
-            Camera_Shake_80048A20(0);
+            Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
 
             if (p->z < -0x200) {
                 p->state = 0;
@@ -1048,7 +1048,7 @@ void TVTower_Boss_DropBomb_8013F1B4(SVECTOR *pos) {
 
     for (i = 0; i < 1; i++) {
         if (p->state == 0) {
-            p->state = 1;
+            p->state = TVBOSS_BOMB_STATE_FALL;
             p->posX = pos->vx;
             p->posY = pos->vy;
             p->posZ = pos->vz;
@@ -1080,7 +1080,7 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
         }
 
         switch (e->state) {
-        case 1:
+        case TVBOSS_BOMB_STATE_FALL:
             e->posX += e->velX;
             e->posY += e->velY;
             e->posZ += e->velZ;
@@ -1093,7 +1093,7 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
             if (e->posY >= -0x107F) {
                 e->velY = -0x19;
                 e->posY = -0x1080;
-                e->state = 2;
+                e->state = TVBOSS_BOMB_STATE_BOUNCE;
                 v.vy = -0x1000;
 
                 for (j = 0; j < 30; j++) {
@@ -1101,11 +1101,11 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
                 }
 
                 Effect_SpawnRings_800702E4(&v, (RingEffect *)D_800B1CB4_ringTemplates, 1, 4, 0);
-                Camera_Shake_80048A20(1);
+                Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
                 Sound_PlaySE_800878D0(0x9C);
             }
             break;
-        case 2:
+        case TVBOSS_BOMB_STATE_BOUNCE:
             e->posX += e->velX;
             e->posY += e->velY;
             e->posZ += e->velZ;
@@ -1124,12 +1124,12 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
 
                 e->velY = -e->velY / 3;
                 if (e->velY >= -0x13) {
-                    e->state = 3;
+                    e->state = TVBOSS_BOMB_STATE_FUSE;
                     e->timer = 0;
                 }
             }
             break;
-        case 3:
+        case TVBOSS_BOMB_STATE_FUSE:
             v.vx = e->posX;
             v.vy = -0x1080;
             v.vz = e->posZ;
@@ -1147,12 +1147,12 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
                 Sound_PlaySE_800878D0(0x80);
                 Sound_PlaySE_800878D0(0x6C);
                 Sound_PlaySE_800878D0(0x95);
-                Camera_Shake_80048A20(2);
-                e->state = 4;
+                Camera_Shake_80048A20(CAMERA_SHAKE_LARGE);
+                e->state = TVBOSS_BOMB_STATE_EXPLODE;
                 e->timer = 0;
             }
             break;
-        case 4:
+        case TVBOSS_BOMB_STATE_EXPLODE:
             if (e->timer >= 0x29) {
                 e->state = 0;
             }
@@ -1166,7 +1166,7 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
             m = D_80143260_bombScale;
             c = 0;
 
-            if (e->state == 3 && (e->timer & 1)) {
+            if (e->state == TVBOSS_BOMB_STATE_FUSE && (e->timer & 1)) {
                 c = 0x141E80;
             }
 
@@ -1282,7 +1282,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
 
         if (o->state == 1) {
             TVTower_Boss_DroneBurst_8013F838((s32)&v);
-            Camera_Shake_80048A20(1);
+            Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
             Sound_PlaySE_800878D0(0x8F);
             o->state = 2;
             Collision_Set_80071EA4(5, (CollisionShape *)&o->pos, (CollisionOwner *)o);
@@ -1307,12 +1307,12 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
             o->pos.vy += o->vel.vy;
             o->pos.vz += o->vel.vz;
 
-            if (o->timer > o->limit || (o->shape != 0 && (o->shape->contact >> 28) == 6)) {
+            if (o->timer > o->limit || (o->shape != 0 && (o->shape->contact >> 28) == CONTACT_ATTACK_LANDED)) {
                 TVTower_Boss_DroneBurst_8013F838((s32)&v);
                 o->timer = 0;
                 o->state = 3;
                 Sound_PlaySE_800878D0(0x90);
-            } else if (o->state == 2 && (o->contact >> 28) == 0xB) {
+            } else if (o->state == 2 && (o->contact >> 28) == CONTACT_HIT_BY_ATTACK) {
                 Effect_Spawn_80069918(0x113, &v);
 
                 if (--o->hp == 0) {
@@ -1559,7 +1559,7 @@ void TVTower_Boss_Camera_801402D8(void *cam) {
 void TVTower_Boss_Start_80140760(void) {
     D_80143F04_waitingFlag = 0;
     TVTower_Boss_StartTakeoff_8014097C(&D_80143D70_bossActors);
-    Camera_Shake_80048A20(1);
+    Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
 }
 
 s32 TVTower_Boss_NearTarget_80140794(TVBossActor *self, s32 radius) {
@@ -1604,7 +1604,7 @@ void TVTower_SetActorAnim_80140948(TVBossActor *obj, s32 anim) {
 }
 
 void TVTower_Boss_StartTakeoff_8014097C(TVBossActor *self) {
-    self->state = 8;
+    self->state = TVBOSS_STATE_TAKEOFF;
     self->target.vy = -0x1480;
     self->target.vz = 0x978;
     self->target.vx = 0;
@@ -1622,7 +1622,7 @@ void TVTower_Boss_StartTakeoff_8014097C(TVBossActor *self) {
 }
 
 void TVTower_Boss_StartRetreat_80140A18(TVBossActor *self) {
-    self->state = 0xF;
+    self->state = TVBOSS_STATE_RETREAT;
     self->target.vy = -0x1800;
     self->target.vz = 0x1400;
     self->target.vx = 0;
@@ -1750,7 +1750,7 @@ void TVTower_Boss_Update_80140D60(void) {
     sc[2].vy = o->target.vy - o->posY;
     VectorNormalSS((SVECTOR *)0x1F800010, (SVECTOR *)0x1F800010);
 
-    if (o->hp != 0 && (o->contact >> 28) == 0xB && o->state < 0x14 && o->hitCooldown == 0) {
+    if (o->hp != 0 && (o->contact >> 28) == CONTACT_HIT_BY_ATTACK && o->state < 0x14 && o->hitCooldown == 0) {
         h = Collision_GetShape_800721D0(*(u16 *)&o->contact & 0xFFF);
         fxPos.vx = o->posX + o->dir.vx / 4;
         fxPos.vy = 0;
@@ -1766,7 +1766,7 @@ void TVTower_Boss_Update_80140D60(void) {
 
             Effect_Explosion_8006B450(fxPos.vx, fxPos.vy, fxPos.vz);
             TVTower_SpawnDebris_8013D554((Vec3u *)&fxPos);
-            Camera_Shake_80048A20(1);
+            Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
             memset(&burstPos, 0, 8);
             burstPos.vx = D_800EC2A0_player.dir.vx;
             burstPos.vz = D_800EC2A0_player.dir.vz;
@@ -1793,7 +1793,7 @@ void TVTower_Boss_Update_80140D60(void) {
             fxPos.vy = o->posY - 0x100;
             ((void (*)(SVECTOR *))TVTower_SpawnStreaks8_8013DE24)(&fxPos);
             ((void (*)(SVECTOR *))TVTower_SpawnStreaks8_8013DE24)(&fxPos);
-            Camera_Shake_80048A20(0);
+            Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             Sound_PlaySE_800878D0(0x22);
             Sound_PlaySE_800878D0(0x60);
             TVTower_VibrateHit_8013DA8C();
@@ -1873,7 +1873,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->velY = -o->velY / 3;
 
             if (--o->timer == 0) {
-                o->state = 0x17;
+                o->state = TVBOSS_STATE_EXPLODE;
                 o->timer = 0xB4;
                 Sound_PlaySE_800878D0(0x78);
             } else {
@@ -1886,10 +1886,10 @@ void TVTower_Boss_Update_80140D60(void) {
                 Sound_PlaySE_800878D0(0x4D);
             }
 
-            Camera_Shake_80048A20(1);
+            Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
         }
         break;
-    case 23:
+    case TVBOSS_STATE_EXPLODE:
         Camera_EndSlingshotAim_8004B530();
 
         if (--o->timer == 0) {
@@ -1952,12 +1952,12 @@ void TVTower_Boss_Update_80140D60(void) {
         }
 
         if (o->timer < 0x50) {
-            Camera_Shake_80048A20(0);
+            Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         } else if (o->timer < 0x78) {
-            Camera_Shake_80048A20(1);
+            Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
             TVTower_VibrateWeak_8013DAB4();
         } else {
-            Camera_Shake_80048A20(2);
+            Camera_Shake_80048A20(CAMERA_SHAKE_LARGE);
             TVTower_VibrateStrong_8013DADC();
         }
 
@@ -2011,7 +2011,7 @@ void TVTower_Boss_Update_80140D60(void) {
             TVTower_SetActorAnim_80140948(o, 2);
             Sound_PlaySE_800878D0(0x4D);
             Sound_PlaySE_800878D0(0x60);
-            Camera_Shake_80048A20(1);
+            Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
         }
 
         if (--o->timer == 0) {
@@ -2102,8 +2102,8 @@ void TVTower_Boss_Update_80140D60(void) {
             TVTower_Boss_StartTakeoff_8014097C(o);
         }
         break;
-    case 8:
-        Camera_Shake_80048A20(0);
+    case TVBOSS_STATE_TAKEOFF:
+        Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
 
         if (o->timer != 0 && --o->timer == 0) {
             o->effectC8Frames = 0x7530;
@@ -2136,13 +2136,13 @@ void TVTower_Boss_Update_80140D60(void) {
             bodyVec.vz = o->posZ;
             launchPos = bodyVec;
             Effect_SpawnRings_800702E4(&launchPos, (RingEffect *)D_80143754_shakeRing, 1, 0, 0);
-            Camera_Shake_80048A20(1);
+            Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
             Sound_PlaySE_800878D0(0x80);
             Sound_PlaySE_800878D0(0x79);
         }
 
         if (TVTower_Boss_NearTarget_80140794(o, 0x40)) {
-            o->state = 9;
+            o->state = TVBOSS_STATE_ORBIT;
             o->turnRate = 0x38;
             o->orbitStep = 0x16;
 
@@ -2160,7 +2160,7 @@ void TVTower_Boss_Update_80140D60(void) {
             Sound_PlaySE_800878D0(0xBA);
         }
         break;
-    case 9:
+    case TVBOSS_STATE_ORBIT:
         TVTower_SetActorAnim_80140948(o, 0);
 
         if (o->turning != 0) {
@@ -2254,7 +2254,7 @@ void TVTower_Boss_Update_80140D60(void) {
             bodyVec = spawnPos;
             Effect_SpawnRings_800702E4(&bodyVec, (RingEffect *)D_80143754_shakeRing, 1, 0, 0);
             Effect_Explosion_8006B450(bodyVec.vx, bodyVec.vy, bodyVec.vz);
-            Camera_Shake_80048A20(2);
+            Camera_Shake_80048A20(CAMERA_SHAKE_LARGE);
             o->velY = -0xF0;
             TVTower_LoopSEAStop_8013DBD0(0xBC);
             Sound_PlaySE_800878D0(0x80);
@@ -2344,7 +2344,7 @@ void TVTower_Boss_Update_80140D60(void) {
             Sound_PlaySE_800878D0(0xBA);
         }
 
-        Camera_Shake_80048A20(1);
+        Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
         break;
     case 14:
         TVTower_Boss_StepToTarget_801407FC(o, 0x50, 0, 0x50);
@@ -2368,7 +2368,7 @@ void TVTower_Boss_Update_80140D60(void) {
             TVTower_Boss_StartRetreat_80140A18(o);
         }
         break;
-    case 15:
+    case TVBOSS_STATE_RETREAT:
         TVTower_Boss_StepToTarget_801407FC(o, 0x40, 0x40, 0x40);
 
         if (o->animPlaying == 0) {
@@ -2377,7 +2377,7 @@ void TVTower_Boss_Update_80140D60(void) {
 
         if (TVTower_Boss_NearTarget_80140794(o, 0x60)) {
             o->posZ = 0x1400;
-            o->state = 0x10;
+            o->state = TVBOSS_STATE_DESCEND;
             o->target.vy = -0x1240;
             o->target.vz = 0x400;
             o->posX = 0;
@@ -2391,7 +2391,7 @@ void TVTower_Boss_Update_80140D60(void) {
             Sound_PlaySE_800878D0(0x80);
         }
         break;
-    case 16:
+    case TVBOSS_STATE_DESCEND:
         if (o->turning != 0) {
             o->posY += o->velY;
             o->velY += 2;
@@ -2422,7 +2422,7 @@ void TVTower_Boss_Update_80140D60(void) {
 
         if (o->posY >= -0xFFF) {
             o->posY = -0x1000;
-            Camera_Shake_80048A20(1);
+            Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
             memset(&spawnPos, 0, 8);
             spawnPos.vy = -0x1020;
             spawnPos.vx = o->posX;
@@ -2549,7 +2549,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->missiles--;
         }
 
-        if (o->state != 0x17 && (o->hp < 5 || o->state == 0x14)) {
+        if (o->state != TVBOSS_STATE_EXPLODE && (o->hp < 5 || o->state == 0x14)) {
             memset(&scriptFxPos, 0, 8);
             scriptFxPos.vx = o->posX + (((u16)RND() >> 8) - 0x80) * 8;
             scriptFxPos.vy = o->posY - (((RND() >> 6) & 0x3FC) + 0x100);

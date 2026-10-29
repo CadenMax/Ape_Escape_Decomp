@@ -220,4 +220,11 @@ typedef struct Room46BossDebris {
 // src/overlays/specter_land_room46/specter_land_room46_boss.c
 extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
 
+// Room46BossCtl.state (D_80141881_bossState, SpecterLand_Room46Boss_SetState_8013EF00). Watched in the game
+// (verified.tsv bns.092800, level game) and tied to the one function each state runs. The others stay numbers.
+#define ROOM46_BOSS_STATE_IDLE 0x01     // SpecterLand_Room46Boss_ToIdle_8013EE74's only value
+#define ROOM46_BOSS_STATE_MISSILES 0x04 // the only caller of SpecterLand_Room46Boss_MissileFire_8013F5A8 (the pods fire)
+#define ROOM46_BOSS_STATE_SEEKERS 0x08  // the only caller of SpecterLand_Room46Boss_SeekerSpawn_8013E1D0 (rockets curve onto Spike)
+#define ROOM46_BOSS_STATE_DEFEATED 0x19 // hp 0: it blows up and the outro follows
+
 #endif

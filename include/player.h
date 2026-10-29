@@ -205,9 +205,10 @@ extern Player D_800EC2A0_player;
 
 // Spike's states: Player.state (D_800EC2FE_playerState), Player_SetState_80064268's argument. Named where
 // docs/player.md ("States that follow from the lists and the code") proves the behaviour from the transition lists
-// read from the savestate, the code, the game's help text or the running game. The rest stay numbers: 2, 9/0xA, the
-// hip drop's 0x15-0x17, the knockback states 0x1B/0x1C/0x1D/0x2B/0x4C, the climb (0x38-0x3C) and segment (0x3D-0x41)
-// states one by one, and the held gadget's own states 0x80 and up (their meaning depends on the gadget).
+// read from the savestate, the code, the game's help text or the running game; round 3 (below) adds states from the
+// in-game test rows of experiments/runtime/verified.tsv. The rest stay numbers: 2, 9/0xA, the hip drop's 0x15-0x17,
+// the knockback states 0x1B/0x1C/0x2B, the other climb (0x39, 0x3B, 0x3C) and segment (0x3E-0x41) states, and the held
+// gadget's own states 0x80 and up (their meaning depends on the gadget).
 #define PLAYER_STATE_IDLE 0x00          // stick ladder 0 -> 2 -> 3 -> 5; 0 -> 5 seen in PCSX-Redux
 #define PLAYER_STATE_IDLE_HOLDING 0x01  // 0 with a Radar, Magic Punch or RC Car in hand (Player_SwapStateForGadget_80067A7C)
 #define PLAYER_STATE_WALK 0x03
@@ -236,6 +237,30 @@ extern Player D_800EC2A0_player;
 #define PLAYER_STATE_SWIM_STILL 0x46    // in water, no move input (PlayerCond_NoMoveInput); the oxygen meter drains
 #define PLAYER_STATE_SWIM 0x47          // in water, moving
 #define PLAYER_STATE_LAND_HURT 0x4B     // hurt after a long fall (PlayerAct_Land)
+// Round 3, from the in-game test rows of experiments/runtime/verified.tsv (level game); DEATH_END, DROWN_END and BOUNCE are
+// code-proof (each is entered only from the state or flag named on its line):
+#define PLAYER_STATE_HURT 0x1D          // knocked back by a hit that costs a cookie (cookies 5 -> 4 with state 29, several stage rows)
+#define PLAYER_STATE_DEATH 0x22         // cookies 0: 0x46 -> 0x22 (Player_Update), verified 800660F4
+#define PLAYER_STATE_DEATH_END 0x23     // 0x22 ends in it and holds; Game_UpdateExit starts TRANSITION_DEATH here
+#define PLAYER_STATE_BOUNCE 0x2C        // set only on Player.flags PLAYER_FLAG_BOUNCE (Player_SetBounce; Bouncer_Update in game)
+#define PLAYER_STATE_CLIMB_START 0x38   // Player_SetMode(PLAYER_MODE_CLIMB) enters it; 0x38-0x3A seen on a palm trunk (800B21AA)
+#define PLAYER_STATE_CLIMB_UP 0x3A      // the climb state that tops out; posY rises to the top in game (80067D0C)
+#define PLAYER_STATE_SEGMENT_START 0x3D // Player_SetMode(PLAYER_MODE_SEGMENT) enters it; Spike catches the beam in it (80066494)
+#define PLAYER_STATE_DROWN 0x49         // PlayerAct_DeathInWater with cookies 0: Spike sinks (800660F4)
+#define PLAYER_STATE_DROWN_END 0x4A     // 0x49 ends in it and holds; Game_UpdateExit starts TRANSITION_DEATH here
+#define PLAYER_STATE_SWIM_HURT 0x4C     // hit while swimming: 0x46 -> 0x4C, cookies 5 -> 4 (8006C264, bns.0B9000 8013F904)
+
+// Player.flags / prevFlags: requests to Player_Update, each bit set by one function (docs/player.md, field 0xE0).
+// Code-proof from the setters (verified.tsv); BOARD was watched in the game (Vehicle_RequestBoard_8009B490).
+#define PLAYER_FLAG_ROOT_MATRIX 0x1     // Player_SetRootMatrix_80066E0C
+#define PLAYER_FLAG_CLIMB 0x2           // Player_SetClimb_80066E88 -> PLAYER_MODE_CLIMB
+#define PLAYER_FLAG_SEGMENT 0x4         // Player_SetSegment_80066EEC -> PLAYER_MODE_SEGMENT
+#define PLAYER_FLAG_PUSH 0x8            // Player_SetPush_80066F4C -> PLAYER_STATE_PUSHED
+#define PLAYER_FLAG_BOARD 0x10          // Vehicle_RequestBoard_8009B490 -> Player_SetMode(PLAYER_MODE_BOAT)
+#define PLAYER_FLAG_LEAVE_STAGE 0x20    // Game_UpdateExit's TRANSITION_LEAVE_STAGE_END -> PLAYER_MODE_WARP_OUT
+#define PLAYER_FLAG_BOUNCE 0x40         // Player_SetBounce_80066F94 -> PLAYER_STATE_BOUNCE
+#define PLAYER_FLAG_LANDED 0x4000000    // PlayerAct_Land_800667D0
+
 
 // Game.inputLock's only nonzero value (Player_SetMode modes 0xB / 0xE); every reader tests for it.
 #define INPUT_LOCKED 0xB

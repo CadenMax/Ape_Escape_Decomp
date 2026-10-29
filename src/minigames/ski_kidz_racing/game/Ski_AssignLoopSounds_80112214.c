@@ -5,7 +5,7 @@
 void Ski_AssignLoopSounds_80112214(void) {
     s16 i;
 
-    if (!(D_801403F8_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
         D_801403AC_loopSoundCount = 5;
 
         for (i = 0; i < 5; i++) {

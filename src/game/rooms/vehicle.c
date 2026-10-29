@@ -55,7 +55,7 @@ typedef struct VehicleFileHdr {
 } VehicleFileHdr;
 
 void Vehicle_RequestBoard_8009B490(s32 unused) {
-    D_800EC2A0_player.flags = D_800EC2A0_player.flags | 0x10;
+    D_800EC2A0_player.flags = D_800EC2A0_player.flags | PLAYER_FLAG_BOARD;
 }
 
 void Vehicle_Init_8009B4AC(void *data, s32 kind) {

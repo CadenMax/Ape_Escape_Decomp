@@ -1102,7 +1102,7 @@ s32 Briefing_IntroUpdate_80137198(void) {
         }
 
         if (--D_8013B9D8_scriptCtl.wipeStep < 0) {
-            Sound_StopAndUnload_800870A8(1);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
             return -1;
         }
 
@@ -1408,11 +1408,11 @@ s32 Briefing_ScreenUpdate_80137C88(void) {
 
             if (--D_8013B9D8_scriptCtl.wipeStep < 0) {
                 D_8013B9D8_scriptCtl.wipePhase = 2;
-                Load_StartTable_80011104(1, D_800EC410_game.room);
+                Load_StartTable_80011104(LOAD_FROM_ROOM, D_800EC410_game.room);
                 D_8013B4BC_loading = 1;
 
                 if (D_800EC410_game.room != ROOM_DIMA1 && D_800EC410_game.room != ROOM_DIMB1) {
-                    Sound_StopAndUnload_800870A8(1);
+                    Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
                 }
             }
         }

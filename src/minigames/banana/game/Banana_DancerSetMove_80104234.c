@@ -13,13 +13,13 @@ void Banana_DancerSetMove_80104234(BananaDancer *d, u8 move) {
         d->lift[1].mode = 0;
         d->jumpMode = 0;
         return;
-    case 1:
+    case BANANA_MOVE_LIFT_FOOT0:
         d->lift[0].mode = one;
         return;
-    case 2:
+    case BANANA_MOVE_LIFT_FOOT1:
         d->lift[1].mode = one;
         return;
-    case 3:
+    case BANANA_MOVE_JUMP:
         d->jumpMode = one;
         return;
     }

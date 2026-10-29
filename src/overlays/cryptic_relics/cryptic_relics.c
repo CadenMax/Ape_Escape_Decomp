@@ -14,6 +14,7 @@
 #include "player.h"
 #include "game.h"
 #include "roomobj.h"
+#include "collision.h"
 #include "roommodel.h"
 #include "effect.h"
 #include "camera.h"
@@ -214,7 +215,7 @@ void ZakoAI_Type0F_ResetWhenFar_8013D5F0(Zako *z) {
 }
 
 void ZakoAI_Type0F_HitCheck_8013D670(Zako *self) {
-    if (Zako_PopHitResult_8005830C(self, 0) == 6) {
+    if (Zako_PopHitResult_8005830C(self, 0) == CONTACT_ATTACK_LANDED) {
         self->state = 4;
         self->anim = 3;
         self->animFrame = self->animTable[3].start;
@@ -241,7 +242,7 @@ void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->posY = obj->homeY + 0x100;
-        obj->flags.w |= 8;
+        obj->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(obj, obj->radius);
@@ -345,7 +346,7 @@ s32 Mechanism_PathChainInit_8013DA34(Mechanism *e) {
     s16 model;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     e->unk6 = 0;
     e->state = e->unk14;
 
@@ -362,7 +363,7 @@ s32 Mechanism_PathChainInit_8013DA34(Mechanism *e) {
             D_800B4E24_roomModels[model].areaMask = 0xFFFF;
         }
 
-        obj->flags = (obj->flags & 0xFFF0) | 2;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
     }
 
     return 0;
@@ -377,7 +378,7 @@ s32 Mechanism_PathChainUpdate_8013DAFC(Mechanism *e) {
     switch (e->state) {
     case 0:
         if (e->unkA == 1 && obj->contact >= 0) {
-            obj->flags = (obj->flags & 0xFFF0) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
 
             if (e->unk8 == 0) {
                 model = obj->model;
@@ -404,7 +405,7 @@ s32 Mechanism_PathChainUpdate_8013DAFC(Mechanism *e) {
         break;
     case 2:
         if (obj->unk32 >= e->unk10 * 2) {
-            obj->flags = (obj->flags & 0xFFF0) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
 
             if (e->unk12 >= 0) {
                 Sound_PlaySEAt_80087AF8(e->unk12, (Vec3u *)obj);
@@ -425,7 +426,7 @@ s32 Mechanism_PathChainStart_8013DC70(s32 entryIdx, s16 state) {
 
     e = &D_800EC410_game.mechanisms[entryIdx];
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 2;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
 
     if (e->unk8 == 0) {
         model = obj->model;
@@ -444,7 +445,7 @@ s32 Mechanism_TriggerRelayInit_8013DD08(Mechanism *e) {
     u16 kind;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
 
     if (e->unk8 == 0) {
         e->state = 0;
@@ -512,7 +513,7 @@ s32 Mechanism_SinkBlockInit_8013DE90(Mechanism *e) {
     s32 model2;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
 
     if (e->unk8 == 0) {
         e->state = 0;
@@ -613,7 +614,7 @@ s32 Mechanism_BreakableInit_8013E170(Mechanism *e) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
 
-        obj->flags |= 0x8000;
+        obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     }
 
     return 0;
@@ -638,11 +639,11 @@ s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
                 // unk8..count read as an s16[8] list; the array view is what matches (plain pointer indexing swaps an addu)
                 if (stage >= 8 || (v = ((struct { s16 a[8]; } *)&e->unk8)->a[stage]) < 0) {
                     e->state = 2;
-                    obj->flags |= 0x8000;
+                    obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
 
                     if (obj->model >= 0) {
                         D_800B4E24_roomModels[obj->model].areaMask = 0;
-                        Camera_Shake_80048A20(2);
+                        Camera_Shake_80048A20(CAMERA_SHAKE_LARGE);
                         Effect_SpawnChunks_80070310((SVECTOR *)obj, (ChunkParams *)D_8013E980_breakableChunks);
                         Effect_Explosion_8006B450(obj->x, obj->y, obj->z);
                         Sound_PlaySEAt_80087AF8(0x6C, (Vec3u *)obj);
@@ -674,7 +675,7 @@ s32 Mechanism_PathMoverInit_8013E3A4(Mechanism *e) {
     s16 model;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & 0xFFF0) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     e->unk6 = 0;
     e->state = e->unk14;
 
@@ -711,7 +712,7 @@ s32 Mechanism_PathMoverUpdate_8013E4A8(Mechanism *e) {
 
     if (e->state == 1) {
         if (obj->unk32 >= (e->unkC * 2)) {
-            obj->flags = (obj->flags & 0xFFF0) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
             e->state = 2;
         }
 

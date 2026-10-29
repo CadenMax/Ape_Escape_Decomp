@@ -326,7 +326,7 @@ s32 Mechanism_StepLiftUpdate_801416D8(Mechanism *self) {
     case 0:
         if (D_800EC2F8_playerFloorObj == idx) {
             if (self->unk6 == 0) {
-                obj->flags = (obj->flags & 0xFFF0) | 2;
+                obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
                 self->unk6 = 1;
                 self->state = 3;
                 Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
@@ -342,7 +342,7 @@ s32 Mechanism_StepLiftUpdate_801416D8(Mechanism *self) {
         }
 
         if (obj->unk32 >= (self->unkE * 2) + 1) {
-            obj->flags = (obj->flags & 0xFFF0) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
             self->state = 0;
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
             self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);

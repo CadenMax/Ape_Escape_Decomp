@@ -72,7 +72,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
             if (--D_80118CD8_armShakeTimer[idx] < 0) {
                 D_80118CD8_armShakeTimer[idx] = 3;
                 o->input[idx].prev = o->input[idx].state;
-                o->input[idx].state = 1;
+                o->input[idx].state = BANANA_ARM_INPUT_SHAKE;
                 o->input[idx].flag = 0;
                 o->input[idx].dir2 = dir;
                 o->input[idx].timer = 0;
@@ -88,7 +88,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
         if (dir == 0) {
             if (o->input[idx].dir) {
                 o->input[idx].prev = o->input[idx].state;
-                o->input[idx].state = 1;
+                o->input[idx].state = BANANA_ARM_INPUT_SHAKE;
                 o->input[idx].flag = 0;
                 o->input[idx].dir2 = dir;
                 o->input[idx].timer = 0;
@@ -163,7 +163,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
 
         o->input[idx].dir = dir;
         break;
-    case 1:
+    case BANANA_ARM_INPUT_SHAKE:
         if (!D_80118CD4_armStill[idx]) {
             o->input[idx].state = 4;
             o->input[idx].dir2 = dir;

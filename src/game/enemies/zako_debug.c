@@ -103,23 +103,23 @@ void Zako_InitDebugMenu_8005880C(void) {
     p = D_800AF670_zakoMenuItems;
     t = D_800E78A4_zakoMask;
     D_800B0184_debugMenuZakoValue = p;
-    DebugMenu_BindToggle_8007D29C((struct Item *)(p++), &t[0], 0);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[1], 0);
+    DebugMenu_BindToggle_8007D29C((struct Item *)(p++), &t[0], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[1], DEBUG_VALUE_S8);
     p++;
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[2], 0);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[3], 0);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[7], 0);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[13], 0);
-    DebugMenu_BindValue_8007D240((struct Item *)p, &t[4], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[2], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[3], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[7], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[13], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((struct Item *)p, &t[4], DEBUG_VALUE_S8);
     DebugMenu_SetCallback_8007D2FC((struct Item *)(p++), Zako_DebugSetLife_800587BC);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[10], 0);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[12], 3);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[11], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[10], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[12], DEBUG_VALUE_U8);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[11], DEBUG_VALUE_S8);
     p++;
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[5], 0);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[6], 0);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[8], 0);
-    DebugMenu_BindValue_8007D240((struct Item *)p, &t[9], 0);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[5], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[6], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[8], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((struct Item *)p, &t[9], DEBUG_VALUE_S8);
 }
 
 void Zako_DebugDrawAreas_80058974(void) {

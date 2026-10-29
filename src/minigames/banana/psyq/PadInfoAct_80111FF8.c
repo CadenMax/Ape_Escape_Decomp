@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
+#include "libpad.h"
 s32 PadInfoAct_80111FF8(s32 port, s32 a, s32 b) {
     PadPort *p = D_80118C14_padFuncPort2Info(port);
     PadActInfo *m;
@@ -12,11 +13,11 @@ s32 PadInfoAct_80111FF8(s32 port, s32 a, s32 b) {
         m = &p->actInfo[a];
 
         switch (b) {
-        case 1: return m->func;
-        case 2: return m->sub;
-        case 3: return m->size;
-        case 4: return m->curr;
-        case 5: return m->sign;
+        case InfoActFunc: return m->func;
+        case InfoActSub: return m->sub;
+        case InfoActSize: return m->size;
+        case InfoActCurr: return m->curr;
+        case InfoActSign: return m->sign;
         }
     }
 

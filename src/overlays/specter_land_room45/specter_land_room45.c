@@ -36,14 +36,14 @@ s32 Mechanism_ProgressCutsceneInit_8013D000(Mechanism *self) {
 
     if (self->state == 5) {
         obj = &D_800EC410_game.roomObjs[self->roomObj];
-        obj->flags |= 0x8000;
+        obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         ent = &D_800EC410_game.mechanisms[self->unkE];
         ent->unkC = 1;
         ent = &D_800EC410_game.mechanisms[self->unk10];
         ent->unkC = 1;
     } else if ((u16)(self->state - 2) < 2) {
         obj = &D_800EC410_game.roomObjs[self->roomObj];
-        obj->flags |= 0x8000;
+        obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     }
 
     return 0;
@@ -82,7 +82,7 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
         self->state = 1;
         self->unk6 = 0;
         obj = &D_800EC410_game.roomObjs[self->roomObj];
-        obj->flags |= 0x8000;
+        obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         Sound_SetBGMVolume_80086488(2, 0x28);
         Cutscene_Request_8009B890(6);
         return 0;

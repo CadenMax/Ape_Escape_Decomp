@@ -485,7 +485,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
             } else if (r < 0x30) {
                 step = 0x40;
                 cost = 0x80;
-            } else if (r < 0x60 || (D_801403F8_raceFlags & 0x400)) {
+            } else if (r < 0x60 || (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
                 step = 0x2B;
                 cost = 0xC0;
             } else {

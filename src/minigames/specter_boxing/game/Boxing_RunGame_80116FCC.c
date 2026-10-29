@@ -34,9 +34,9 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
     s16 ret;
 
     if (arg & 0x800) {
-        D_80146380_boxers[1].id = 0x14;
+        D_80146380_boxers[1].id = BOXER_ID_TRAINING_TARGET;
     } else if (D_80146380_boxers[1].id >= 0x14) {
-        D_80146380_boxers[1].id = 1;
+        D_80146380_boxers[1].id = BOXER_ID_FUMP;
     }
 
     for (i = 0; i < 2; i++) {

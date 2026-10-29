@@ -5,7 +5,7 @@
 #define MODEL_PRIM_VIEW_BYTES 0x1000
 
 void Ski_ResetModelPrims_80117240(s16 view) {
-    if (!(D_801403F8_raceFlags & 0x400)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
         D_80140460_modelPrimWords = 0;
         D_80140464_modelPrimCursor = D_8016F980_modelPrimBufs + (D_801403D0_bufIdx << 13);
     } else {

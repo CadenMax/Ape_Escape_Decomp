@@ -84,7 +84,7 @@ s32 Mechanism_HideOnTriggerUpdate_8013D0B4(Mechanism *spawn) {
         s32 state = e->state;
         if (state == 1) {
             spawn->state = state;
-            obj->flags |= 0x8000;
+            obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
 
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
@@ -145,7 +145,7 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
             D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
         }
 
-        Camera_Shake_80048A20(0);
+        Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
         pos.vx = obj->x;
         pos.vy = obj->y - 0x80;
@@ -154,7 +154,7 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
         if (spawn->unk8 == 0) {
             spawn->state = 2;
             spawn->unk6 = 0x28;
-            obj->flags |= 0x8000;
+            obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             break;
         }
 
@@ -186,7 +186,7 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
         if (spawn->unk6 % 5 == 0 && spawn->unk6 <= 20) {
             if (spawn->unk6 == 20) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0;
-                Player_SetState_80064268(0x22);
+                Player_SetState_80064268(PLAYER_STATE_DEATH);
                 Cd_PlayXA_80011F6C((D_800EC410_game.frame & 1) ? 0xD : 0xF);
             }
 

@@ -32,7 +32,7 @@ s32 Mechanism_BossEventUpdate_8013D014(Mechanism *ev) {
         if (D_800EC2CC_playerPosZ >= -0x7FF) {
             Cutscene_Request_8009B890(0);
             ev->state = 1;
-            Sound_StopAndUnload_800870A8(2);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_NONE);
         }
         break;
     case 1:
@@ -52,7 +52,7 @@ s32 Mechanism_BossEventUpdate_8013D014(Mechanism *ev) {
         if (D_800E6A7E_zako0Status == 1) {
             Cutscene_Request_8009B890(1);
             ev->state = 4;
-            Sound_StopAndUnload_800870A8(2);
+            Sound_StopAndUnload_800870A8(SOUND_UNLOAD_NONE);
         }
         break;
     case 4:

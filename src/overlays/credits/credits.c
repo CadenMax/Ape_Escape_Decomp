@@ -229,7 +229,7 @@ s32 Credits_Main_80136000(void) {
         DrawOTag(&D_800EC410_game.db[D_800EC410_game.bufIdx].ot[0xFFF]);
     }
 
-    Sound_StopAndUnload_800870A8(1);
+    Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
 
     if (D_800EC410_game.gameMode == GAME_MODE_CREDITS_END1) {
         D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;

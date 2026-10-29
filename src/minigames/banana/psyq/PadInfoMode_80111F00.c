@@ -1,16 +1,17 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
+#include "libpad.h"
 s32 PadInfoMode_80111F00(s32 port, s32 a, s32 b) {
     PadPort *p = D_80118C14_padFuncPort2Info(port);
 
     switch (a) {
-    case 1:
+    case InfoModeCurID:
         return p->curId;
-    case 2:
+    case InfoModeCurExID:
         return p->curExId;
-    case 3:
+    case InfoModeCurExOffs:
         return p->curExOffs;
-    case 4:
+    case InfoModeIdTable:
         if (b < 0) {
             return p->idCount;
         }
