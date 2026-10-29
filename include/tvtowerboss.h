@@ -79,7 +79,7 @@ typedef struct TVBossActor {
 
 // The boss controller: D_80143EF8_bossCtl, 0xE bytes. Its last two bytes are
 // also referenced on their own as D_80143F04_waitingFlag (waiting) and
-// D_80143F05 (itemDropped).
+// D_80143F05_itemDropped (itemDropped).
 typedef struct TVBossCtl {
     s16 pushAmp;            // 0x0 Spike's push-back speed (PushBack: moveZ = -pushAmp, * 3 / 4 per frame)
     u8 pushTime;            // 0x2 push-back frames left (10)
@@ -90,7 +90,7 @@ typedef struct TVBossCtl {
     s16 timer;              // 0x8 landed-state timer
     s16 chargeDelay;        // 0xA frames from the charge-up to the attack (0x1E)
     u8 waiting;             // 0xC 1 from Init until the room mechanism calls TVTower_Boss_Start (= D_80143F04_waitingFlag)
-    u8 itemDropped;         // 0xD set once a missile or drone has dropped an item this attack (= D_80143F05; StartTakeoff clears it)
+    u8 itemDropped;         // 0xD set once a missile or drone has dropped an item this attack (= D_80143F05_itemDropped; StartTakeoff clears it)
 } TVBossCtl;
 
 // The bomb: D_80144598_bomb[1], 0x84 bytes (DropBomb at the bottom of the dive, y -0x1258; UpdateBomb
@@ -184,7 +184,7 @@ typedef struct TVBossDrone {
     SVECTOR cur;            // 0x74 position as shorts (emitter position, lock-on target)
     TVBossAnimRange *anims; // 0x7C written by BindActorModel
     u8 pad80[2];            // 0x80 no access in retail or the 1999 prototype
-    u8 bouncing;            // 0x82 mode 1: set once it leaves the circle and bounces inside x +-0x600, z -0x200..0xA00
+    u8 bouncing;            // 0x82 mode 1: set once z drops below 0xA8C (or vel.pad is 1); from then it also bounces inside x +-0x600, z -0x200..0xA00
     u8 mode;                // 0x83 0 homes on Spike (the first drone), 1 circles then bounces
     u8 state;               // 0x84 0 free, 1 launched, 2 flying, 3 bursting, 4 knocked away
     u8 timer;               // 0x85 frames since launch (compared with limit), then frames into the burst (state 3 ends at 8)

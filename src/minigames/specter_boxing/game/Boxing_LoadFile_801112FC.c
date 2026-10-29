@@ -30,7 +30,8 @@ extern CdPath D_80168FD0_pathBuf[];
 // needs it.
 extern s32 D_8016A250_packToc[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern char D_80169010_packName[];
 extern CdlFILE D_8016A238_packFile;
 

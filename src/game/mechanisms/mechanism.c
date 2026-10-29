@@ -316,7 +316,6 @@ s32 Mechanism_FallToGround_80091678(RoomObj *obj, Mechanism *entry) {
     s32 model;
 
     D_800EC410_game.floorIgnoreObj = entry->roomObj;
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     groundY = Ground_GetHeight_80043420(obj->x, obj->y + entry->unk16 + 8, obj->z);
     if (groundY < obj->y + entry->unk16 + 8) {
         entry->unk16 = 0;
@@ -982,7 +981,6 @@ s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t) {
     if ((D_800EC2A0_player.posX - t->x >= 0 ? D_800EC2A0_player.posX - t->x : t->x - D_800EC2A0_player.posX) < t->sizeX &&
         (D_800EC2A0_player.posZ - t->z >= 0 ? D_800EC2A0_player.posZ - t->z : t->z - D_800EC2A0_player.posZ) < t->sizeZ) {
         c2 = &D_800EC2A0_player;
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         v = Ground_GetHeight_80043420(c2->posX, c2->posY + c2->moveY, c2->posZ);
         if (v < c2->posY + c2->moveY) {
             c2->posY = v;

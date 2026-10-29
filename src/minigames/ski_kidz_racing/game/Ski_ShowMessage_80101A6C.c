@@ -2,7 +2,8 @@
 #include "libgpu.h"
 #include "ski.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s16 D_801558C0_messageKey[];
 
 void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {

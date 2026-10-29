@@ -8,7 +8,8 @@
 // shipped code in this file needs it.
 extern u8 D_80159FA0_boxerModelCopies[][0x7400];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_801613A0_boxer2ModelCopy[];
 
 // A boxer model file (a BXSARU.BIN entry): byte offsets of the model and of its skeleton data.
@@ -56,7 +57,7 @@ void Boxing_InitBoxers_801053FC(void) {
     q[0].downTimer = 0;
     q[0].anim = D_80135D84_anims + *(s32 *)D_80135D84_anims;
     q[0].animFrame = 0;
-    q[0].altHeadIndex = 0;
+    q[0].altBone2Index = 0;
     Boxing_InitCpuParams_8011311C(&q[0], 0);
     r = &q[1];
     Boxing_InitBoxerPrims_80104FF0(r, 1);
@@ -64,7 +65,7 @@ void Boxing_InitBoxers_801053FC(void) {
     r->downTimer = 0;
     r->anim = D_80135D84_anims + *(s32 *)D_80135D84_anims;
     r->animFrame = 0;
-    r->altHeadIndex = 0;
+    r->altBone2Index = 0;
     Boxing_InitCpuParams_8011311C(r, 0);
     D_80135D2C_downTimer = D_80135D2E_downCount = 0;
 

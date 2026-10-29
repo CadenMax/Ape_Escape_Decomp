@@ -18,7 +18,8 @@
 // SVECTOR *v1, s32 *flag)): the shipped code in this file needs it.
 extern void RotTransSV(void *, SVECTOR *, SVECTOR *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s16 D_800E5594_padRightSpin;
 
 void StunClub_Update_8009A8E0(void) {

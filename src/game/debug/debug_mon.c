@@ -35,7 +35,8 @@ typedef struct {
 
 int DebugMenu_MonParamsChanged_80043378(s32 v);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern DebugMenuItem D_800AED00_monCountMenuItems[];
 extern u8 D_800F459C_totalMonkeys[];
 extern DebugMenuItem D_800AED6C_monParamMenuItems[];

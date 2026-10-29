@@ -433,7 +433,7 @@ s32 Mechanism_ModelSwapUpdate_8013D3C4(Mechanism *g) {
 
 // Room 0x41 mechanism init: if entry unk8's state is already nonzero, clears this mechanism's own room object's motion bits (kind &= 0xFF) and sets flag 0x8000 on the room objects of entries unkC / unkE.
 // MechanismList fields as Mechanism_StopOnTriggerInit_8013D46C and Mechanism_StopOnTriggerUpdate_8013D548 use them:
-//   unk6 (counter)
+//   unk6: zeroed by Init; neither function reads it
 int Mechanism_StopOnTriggerInit_8013D46C(MechanismList *task)
 {
     RoomObj *object = D_800EC410_game.roomObjs;
@@ -823,7 +823,7 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Mechanism *g) {
 }
 
 // Mechanism fields as Mechanism_AppearOnSignalInit_8013E120 uses them:
-//   unk8 (watchEntry): spawn entry whose nonzero state shows the object
+//   unk8 (watchEntry): spawn entry whose nonzero state shows the object (one already flagged 0x8000 at init is hidden instead)
 s32 Mechanism_AppearOnSignalInit_8013E120(Mechanism *g) {
     RoomObj *obj;
     Mechanism *ent;
@@ -959,7 +959,7 @@ s32 Mechanism_SpinEaseUpdate_8013E3A4(Mechanism *g) {
 }
 
 // Mechanism fields as Mechanism_LinkValueOnSignalInit_8013E59C and Mechanism_LinkValueOnSignalUpdate_8013E64C use them:
-//   unk6 (counter)
+//   unk6: zeroed by Init; neither function reads it
 //   unk8 (entry)
 //   unkA (value)
 // LinkNode fields as Mechanism_LinkValueOnSignalInit_8013E59C and Mechanism_LinkValueOnSignalUpdate_8013E64C use them:

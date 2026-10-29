@@ -3,7 +3,8 @@
 #include "banana.h"
 #include "libc.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_80118CD0_armMoved[4];
 extern u8 D_80118CD4_armStill[4];
 extern s8 D_80118CD8_armShakeTimer[4];

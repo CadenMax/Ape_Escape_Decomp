@@ -34,7 +34,7 @@ typedef struct CollisionShape {
     s16 node;               // 0x28 the node's index (the owner's collNode)
     u16 life;               // 0x2A frames an attack shape lives (types 6-8, 12-17: 1 at Collision_Set, counted down
                             //      each frame, freed at 0); 0 for a body
-    u32 contact;            // 0x2C 0 each frame, else (hitter type << 28) | hitter node; 0xB = hit by an attack
+    u32 contact;            // 0x2C cleared each frame (Collision_Update_800724DC); a body touching it stores (its type << 28) | its node, an attack stores 0xB << 28 | (attack word << 12) | its node; Collision_UpdateAttack_800780E8 also stores 6, 0xE and 0xF kinds
     s32 unk30;              // 0x30
     s16 floorObj;           // 0x34 room object under it (Collision_FindObjUnder_80079328); -1 each frame for types 1/2
 } CollisionShape;

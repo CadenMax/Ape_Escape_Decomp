@@ -190,7 +190,7 @@ extern s32 Save_RoomCoinTaken_800849D4(s32 room);
 extern void Save_AddRoomCoin_80084A34(u16 room);
 extern int Save_CountCoins_80084AD4(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern CardFile D_800E1940_cardFile;
 extern s16 D_800E3944_cardOp;
 extern s16 D_800E3946_cardSlot;

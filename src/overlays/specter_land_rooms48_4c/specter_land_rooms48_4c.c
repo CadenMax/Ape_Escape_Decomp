@@ -119,12 +119,12 @@ s32 SpecterLand_RideStep_80140430(RoomObj *o);
 s32 SpecterLand_RideFall_801408CC(RoomObj *self);
 // Called through a cast where the bytes need it: calls that pass 1 argument.
 s32 SpecterLand_RideFallStep_80140988(void);
-// Called through a cast where the bytes need it: calls that pass 4 arguments.
 s32 SpecterLand_RideReadMarkers_801409E8(RoomObj *obj, s32 *out);
 
 // ---- Specter Land ---------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern ZakoDebris D_80142C40_type60Debris[16];
 extern RideSndLoop D_801434C0_rideLoopSE_50AD;
 extern RideSndLoop D_801434C4_rideLoopSE_50AE;

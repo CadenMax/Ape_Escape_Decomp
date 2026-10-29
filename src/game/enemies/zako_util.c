@@ -1117,7 +1117,6 @@ void Zako_Generator3_80057CD0(void) {
 
             pos[0] = (s16) cx + ((rsin(angle) * (s16) dist) >> 12);
             pos[2] = (s16) cz + ((rcos(angle) * (s16) dist) >> 12);
-            // Called through a cast where the bytes need it: it reads the s16 return value as s32.
             pos[1] = Ground_GetHeight_80043420(pos[0], z->homeY, pos[2]);
             z->groundY = pos[1];
             z->flags.w |= ZAKO_FLAG_GROUND_VALID;

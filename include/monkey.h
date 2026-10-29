@@ -187,7 +187,10 @@ typedef struct Monkey {
     s16 nodeAnimEndless;                 // 0x244 node +0x12 / 100; when >= nodeAnimLoops the loop never ends while the target is far
     s16 nodeAnimLoops;          // 0x246 loops of the node animation (node +0x12 % 100), counted in flags.b[0]
     union {
-        u32 w;              // bit 30 collision off, bit 31 hidden
+        u32 w;              // bit 30: Monkey_Hide_80036B44's flag (it also turns collision off); func_80036B98 clears it and
+                            // turns collision back on; while set Monkey_Think skips its collision-on and hit checks.
+                            // bit 31: the first 30 frames of a fly (Monkey_StartFly_8003583C, MonkeyAct_Fly_8003CDA4);
+                            // while set Monkeys_UpdateNear_80042B88 skips the monkey's near-monkey update
         u16 h[2];
         u8 b[4];            // b[0] node-animation loop count (code only), b[1] lost-sight count (runtime: counts to
                             // Monkey_LostSightLimit during an alerted search, then 0; evidence/exp-monkey-flags-bytes.json.gz).
@@ -242,7 +245,7 @@ typedef struct MonParams {
 } MonParams;
 
 // Per-action info: D_800AEA20_monkeyActionInfo[Monkey.action], 8 bytes each (0x218 bytes, 67
-// entries, up to D_800AEC39). Evidence: docs/monkeys.md.
+// entries, up to D_800AEC38_monkeyIdDebug). Evidence: docs/monkeys.md.
 typedef struct MonkeyActionInfo {
     s32 anim;               // 0x00 animation clip for the action (Monkey_AnimId_80032EA4)
     u32 flags;              // 0x04 bits 0-1 hit response (1 = a hit sets action 0x40, 2+ = damage + Monkey_TakeHit);
@@ -268,7 +271,7 @@ extern void Monkeys_SaveStates_800334E8(void);
 extern void Monkeys_InitRoom_800395AC(void);
 extern s32 Monkeys_Update_80042E38(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 #ifndef DECLARES_D_800AEC46_aliveMonkeys
 extern s16 D_800AEC46_aliveMonkeys;
 #endif

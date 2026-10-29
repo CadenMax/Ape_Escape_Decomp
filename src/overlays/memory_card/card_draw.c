@@ -963,7 +963,7 @@ s32 CardMenu_DrawEmptySlot_80140124(s32 slot) {
 }
 
 // Draws the message lines of the current screen state: D_80141970_stateMessages[D_8013AF7E_state] gives a run of
-// lines in D_801404A0_messages (states 3, 14, 15, 19, 22 and 27-29 draw none). A line at x -2 is centred and blinks
+// lines in D_801404A0_messages (states 0, 1, 3, 14, 15, 19, 22 and 27-29 draw none). A line at x -2 is centred and blinks
 // (hidden while frame % 20 > 10); a line at x -3 is the selected slot's save name followed by the line's text,
 // centred together; any other line is drawn as it is (x -1 centres it, CardMenu_DrawText).
 s32 CardMenu_DrawStateMessages_8014019C(void) {

@@ -725,7 +725,6 @@ s32 Briefing_Main_8013683C(void) {
 
     // copy the stage name into D_800EC410_game+0x8108 (the level select writes its
     // chosen level's name there too)
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     id = Room_Stage_80010CC0(D_800EC410_game.room);
     c = D_8013B48C_stageNameIndex[id];
     if (c != -1) {
@@ -769,7 +768,6 @@ s32 Briefing_Intro_80136A1C(void) {
     D_8013B9D8_scriptCtl.u.briefing.extraModel = 0;
     n = 0;
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     switch (Room_Kind_80010CA4(D_800EC410_game.room)) {
     case STAGE_KIND_CENOZOIC:
         n = 2;
@@ -1024,7 +1022,6 @@ s32 Briefing_IntroUpdate_80137198(void) {
 
         D_8013B4B6_introWaitTimer = 0;
 
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         if (Room_Kind_80010CA4(D_800EC410_game.room) == STAGE_KIND_SPECTOR) {
             n = 2;
         } else {
@@ -1114,7 +1111,6 @@ s32 Briefing_IntroUpdate_80137198(void) {
     RoomModels_Draw_80016F54();
     Briefing_UpdateModels_801399DC(D_8013B730_models);
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Room_Kind_80010CA4(D_800EC410_game.room) == STAGE_KIND_SPECTOR) {
         Briefing_AnimateFaceTexture_80136EAC();
     }
@@ -1169,7 +1165,6 @@ s32 Briefing_Screen_801375B4(void) {
     case ROOM_BUILDA1:
     case ROOM_AMUSEA1:
     case ROOM_EXSTG1:
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK_BRIEFING || Save_StageStatus_80096660(Room_Stage_80010CC0(D_800EC410_game.room)) > 0) {
             D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B090_script;
         } else {
@@ -1200,7 +1195,6 @@ s32 Briefing_Screen_801375B4(void) {
     D_800EC410_game.ultraTime = -1;
 
     if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK_BRIEFING) {
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         a = Room_Stage_80010CC0(D_800EC410_game.room);
         r = (Range *)TimeAttack_RankTimes_80097F40(a);
         Stage_GetInfo_80097DEC(a, (void *)0x1F800000);
@@ -1702,7 +1696,6 @@ void Briefing_RunScript_801385B0(void) {
             } else {
                 m = 0;
 
-                // Called through a cast where the bytes need it: it reads the s16 return value as s32.
                 switch (Room_Kind_80010CA4(w)) {
                 case STAGE_KIND_CENOZOIC:
                     m = 1;
@@ -1798,7 +1791,6 @@ void Briefing_DrawCounts_80138E04(void) {
     D_8013B9D8_scriptCtl.x = 0x40;
     D_8013B9D8_scriptCtl.y = 0xC8;
     Briefing_DrawText_80139660(buf);
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     FMT(buf, Save_StageCoins_80098090(Room_Stage_80010CC0(D_800EC410_game.room)), sc->coinTotal);
     D_8013B9D8_scriptCtl.x = 0xB4;
     D_8013B9D8_scriptCtl.y = 0xC8;
@@ -1873,7 +1865,6 @@ void Briefing_DrawStageInfo_80139248(void) {
     }
 
     sc = (DrawStageInfoScratch *)0x1F800000;
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     lvl = Room_Stage_80010CC0(m);
     Stage_GetInfo_80097DEC(lvl, (struct StageInfo *)sc);
 

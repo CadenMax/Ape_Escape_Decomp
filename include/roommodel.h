@@ -239,7 +239,7 @@ extern void Trail_Push_8001F8D0(void);
 extern void Trail_Draw_8001F974(void);
 extern void Gte_SetProjection_80020AA8(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern MATRIX D_800AE920_identityMatrix;
 extern MATRIX D_800AF180_aspectMatrix;
 extern MATRIX D_800B1C90_rotX90Matrix;

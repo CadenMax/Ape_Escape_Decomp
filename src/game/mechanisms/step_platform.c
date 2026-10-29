@@ -22,10 +22,10 @@ s32 Mechanism_MonkeyOnBox_80094F3C(RoomObj *box);
 
 // ---- Step platforms ------------------------------------------------------
 
-// StepLift: unk10 is the carried entry and unk12/14/16 the box's last x/y/z; Mechanism_RiddenLinkRunUpdate_8009476C keeps the last x/y/z in unkE/10/12; Mechanism_LinkRunInit_80094930 starts in state unk14 and hides the model when unk8 is 0
+// StepPlatform_Update_800944C0: unk10 is the carried entry and unk12/14/16 the box's last x/y/z; Mechanism_RiddenLinkRunUpdate_8009476C keeps the last x/y/z in unkE/10/12; Mechanism_LinkRunInit_80094930 starts in state unk14 and hides the model when unk8 is 0
 // Mechanism fields as StepPlatform_Update_800944C0, Mechanism_RiddenLinkRunUpdate_8009476C, Mechanism_LinkRunInit_80094930 and Mechanism_LinkRunUpdate_800949F8 use them:
-//   unk6 (riderLatch): set 1 when a run starts and a run starts only while it is 0; StepLift_Update clears it when the player floorObj < 0, Mechanism_RiddenLinkRunUpdate_8009476C when nothing rides the box or chain; set at the end of a run to whether the player stands on it
-//   unkA (linked): linked spawn entry (-1 = none): moved with StepLift, ridden chain / carried entry in the others
+//   unk6 (riderLatch): set 1 when a run starts and a run starts only while it is 0; StepPlatform_Update_800944C0 clears it when the player floorObj < 0, Mechanism_RiddenLinkRunUpdate_8009476C when nothing rides the box or chain; set at the end of a run to whether the player stands on it
+//   unkA (linked): linked spawn entry (-1 = none): moved with StepPlatform_Update_800944C0, ridden chain / carried entry in the others
 //   unkC (steps): run ends when the box's unk32 step counter reaches steps * 2 (+1)
 s32 StepPlatform_Update_800944C0(Mechanism *a) {
     RoomObj *e;
@@ -221,7 +221,7 @@ s32 Mechanism_StartMove_80094A9C(s16 idx, s16 state) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
     e->state = state;
-    // unk12/unk14/unk16 keep the box's x/y/z at the start (StepLift_Update keeps the prevPos it passes to Mechanism_CarryLinked in the same three fields)
+    // unk12/unk14/unk16 keep the box's x/y/z at the start (StepPlatform_Update_800944C0 keeps the prevPos it passes to Mechanism_CarryLinked in the same three fields)
     e->unk12 = obj->x;
     e->unk14 = obj->y;
     e->unk16 = obj->z;

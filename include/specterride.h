@@ -15,7 +15,7 @@ typedef struct RideSndLoop {
 } RideSndLoop;
 
 // One of the 16 pieces a type-0x60 zako breaks into: D_80142C40_type60Debris[16], 0x88
-// bytes each. ZakoAI_Type60_InitDebris_8013F380 loads model 0xB5 into each (Zako_LoadModel /
+// bytes each. ZakoAI_Type60_InitDebris_8013F380 loads model 0xB5 into each (Zako_SetTypeModel_80052058 /
 // Zako_GetAnimTable, so the start is the model header the zako slots have too, include/zako.h),
 // ZakoAI_Type60_BurstDebris_8013F418 throws them from the zako and
 // ZakoAI_Type60_UpdateDebris_8013F618 (a zako frame hook) moves and draws them.

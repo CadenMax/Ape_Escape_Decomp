@@ -363,7 +363,7 @@ extern void Banana_DancerInit_80102334(BananaDancer *o, s32 x, s32 y);
 // src/minigames/banana/game/Banana_BgInit_80101E7C.c
 extern void Banana_BgInit_80101E7C(BananaBg *o);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern u8 D_80100010_padVtable[];
 #ifndef DECLARES_D_80100068_bgVtable
 extern u32 D_80100068_bgVtable;

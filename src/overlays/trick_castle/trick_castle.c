@@ -79,7 +79,7 @@ typedef struct {
     Bytes8 unk08;
     s8 timer;                           // frames left, 0 = free; frames left (8, or 0x10 for kind 2)
     s8 prev;                            // the `prev` argument: slot the ribbon joins
-    s8 zakoSlot;                        // owning zako slot; also read as object
+    s8 zakoSlot;                        // owning zako slot (index into D_800E6A20_zako)
     s8 type;                            // handler index (0 ribbon, 1 drift, 2 ring)
 } AddEffectEntry;
 

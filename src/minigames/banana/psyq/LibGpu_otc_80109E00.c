@@ -8,7 +8,8 @@
 // in this file needs it.
 extern u32 *D_8011656C_dmaDpcr;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u32 *D_80116560_otcDmaMadr;
 extern u32 *D_80116564_otcDmaBcr;
 extern u32 *D_80116568_otcDmaChcr;

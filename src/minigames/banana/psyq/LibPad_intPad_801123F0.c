@@ -7,7 +7,8 @@
 // this file needs it.
 extern s32 D_80118C34_padPorts;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s32 D_80118C48_padTotalCurr;
 
 // Psy-Q LIBPAD padmain.obj internal, a close variant of main's LIBPAD_PADMAIN_1AC (0.94 op match; 91 vs 100 instructions): the libpad VSync-time port service.

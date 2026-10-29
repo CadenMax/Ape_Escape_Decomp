@@ -42,7 +42,7 @@ typedef struct RCCar {
                             //      only by Collision_Update_800724DC's whole-shape copy for the RC Car (type 2); none
                             //      in the 1999 prototype either
     s16 floorObj;               // 0x58 room object under the car (-1 = none; Collision_FindObjUnder, alias D_800F5B38_rcCarFloorObj)
-    u16 pad5A;                  // 0x5A inside the collision shape (CollisionShape.pad36, the shape starts at posX):
+    u16 pad5A;                  // 0x5A inside the collision shape (CollisionShape bytes 0x36-0x37, the padding after floorObj; the shape starts at posX):
                                 //      read only by Collision_Update_800724DC's whole-shape copy for the RC Car (type
                                 //      2); none in the 1999 prototype either
     u16 unk5C;                  // 0x5C unused by the car (same evidence as unk00); none in the 1999 prototype either
@@ -64,7 +64,7 @@ extern void RCCar_Update_80099588(void);
 extern void RCCar_Draw_80099BC0(void);
 extern void RCCar_DrawRemote_80099D24(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern RCCar D_800F5AE0_rcCar;
 extern s32 D_800F5B50_rcCarActive;
 

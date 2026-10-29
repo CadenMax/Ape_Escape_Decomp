@@ -18,7 +18,7 @@ static __inline__ s32 seq_step(Boxer *o) {
             // goto out leaves the loop from inside the switch to the shared return; a return 1 there changes the code; needed for the byte match
             goto out;
         case 0x8000:
-            o->altHeadIndex = v & 0xFF;
+            o->altBone2Index = v & 0xFF;
             break;
         }
 

@@ -143,7 +143,6 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, void *owner, s32 type, s32 param) {
         }
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     floor = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
     i = 15;
     e = D_800B8DF0_enemyShots;

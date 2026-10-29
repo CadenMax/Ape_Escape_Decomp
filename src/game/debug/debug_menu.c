@@ -100,7 +100,7 @@ void DebugMenu_Reset_8007D150(void) {
 void DebugMenu_NoCallback_8007D170(void) {
 }
 
-// The caller supplies one of the four supported scalar types.
+// Types 0-3 (s8, s16, s32, u8); any other type falls off the end with no return value.
 s32 DebugMenu_ReadValue_8007D178(void *ptr, s32 type) {
     switch (type) {
     case DEBUG_VALUE_S8:

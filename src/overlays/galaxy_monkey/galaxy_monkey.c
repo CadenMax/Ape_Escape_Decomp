@@ -2118,8 +2118,8 @@ void GalaxyMonkey_SpawnPlayerShotTwin_80139734(Vec2i *pos, Vec3s *dir, void *pla
     ((void (*)(Vec2i *, Vec3s *, void *))GalaxyMonkey_SpawnPlayerShot_801396AC)((Vec2i *)&scr->bX, dir, player);
 }
 
-// gte_ldv0_t0: VXY0/VZ0 loaded through $t0 with lw + mtc2 (not lwc2) -- local, gte_extra.h style
-// gte_stirv: IR1-IR3 read into general registers
+// gte_ldv0_t0 (gte_extra.h): VXY0/VZ0 loaded through $t0 with lw + mtc2 (not lwc2)
+// gte_stirv (gte_extra.h): IR1-IR3 read into general registers
 void GalaxyMonkey_SpawnPlayerShot3Way_801397CC(s32 *pos, SVECTOR *dir, void *player) {
     Scratch *s;
     s32 i;
@@ -2141,8 +2141,7 @@ void GalaxyMonkey_SpawnPlayerShot3Way_801397CC(s32 *pos, SVECTOR *dir, void *pla
 }
 
 // gte_ldR11R12:  Rotation matrix control registers (ctc2 $0..$4) written one at a time from a
-// general register -- inline_n.h's gte_SetRotMatrix only loads from memory.
-// Local, same style as gte_extra.h.
+// general register (gte_extra.h) -- inline_n.h's gte_SetRotMatrix only loads from memory.
 void GalaxyMonkey_SetSpreadRotation_80139880(s32 flip) {
     s32 a, b;
 

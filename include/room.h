@@ -14,7 +14,7 @@ extern void Boss_Update_8005AD08(void);
 extern s32 Room_Enter_80031B80(s32 room, s32 entrance);
 extern void Room_ApplyFog_80032418(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern u8 D_800AF920_bossOff;
 
 // Boss_RoomId_8005AB20's result, code-proof: not a room id but a boss index, each returned for exactly one room (boss.c), named

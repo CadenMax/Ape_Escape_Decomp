@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s32 D_8011CAF4_padRestPeriod1[];
 
 s32 PadEnableCom_80112244(s32 mode) {

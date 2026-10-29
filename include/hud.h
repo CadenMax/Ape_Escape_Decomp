@@ -116,7 +116,7 @@ extern void Countdown_Draw_800984C8(void);
 extern void Pause_OptionsInit_80082E10(void);
 extern s32 Pause_OptionsScreen_80082E3C(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern HudPanels D_800F4E70_hudPanels;
 extern s16 D_800F4E88_hudOxygen;
 #ifndef DECLARES_D_800F4E90_hudPanelFlags

@@ -8,7 +8,8 @@
 // file needs it.
 extern s32 D_80117700_cdStatus;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_8010FC48_callback[];
 
 extern void InterruptCallback(s32, u8 *);

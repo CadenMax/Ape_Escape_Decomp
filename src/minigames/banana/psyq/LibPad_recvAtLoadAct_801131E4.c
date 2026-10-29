@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 *D_8011CB00_actDataCursor[];
 
 // Psy-Q LIBPAD padcmd.obj, main's LIBPAD_PADCMD_4C4 slot (after PADCMD_41C, before _padSetActAlign): command-sequence step.

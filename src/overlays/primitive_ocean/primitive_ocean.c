@@ -120,7 +120,8 @@ typedef struct Unk80141200 {
     char unk0[0xC];
 } Unk80141200;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Puff D_80141350_dripSources[];
 extern u8 D_80141750_dripCount;
 extern ShotModel D_801417F8_type28ShotModel[];
@@ -1034,7 +1035,7 @@ s32 ZakoAI_Type28_ShotBelowGround_8013EF68(ZakoType28Shot *pos) {
     return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
 }
 
-void ZakoAI_Type28_ShotTrailEffect_8013EFA4(Pos3 *src) {
+void ZakoAI_Type28_ShotSpawnEffect4_8013EFA4(Pos3 *src) {
     Pos3 pos;
 
     pos.x = src->x;
@@ -1069,7 +1070,7 @@ void ZakoAI_Type28_UpdateShots_8013F044(void) {
             p->timer++;
             p->vy += 4;
             owner = &D_800E6A20_zako[p->owner];
-            ZakoAI_Type28_ShotTrailEffect_8013EFA4((Pos3 *)p);
+            ZakoAI_Type28_ShotSpawnEffect4_8013EFA4((Pos3 *)p);
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;

@@ -20,7 +20,8 @@ extern void SetDrawMode();
 // t[2] / t[3] image size, t[4] uv0): Tex member reads schedule differently in the bytes
 extern u16 D_80135EA0_textures[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s32 D_8012C504_bannerLists[];
 
 void Boxing_ShowBanner_80104A04(s16 idx, s16 val) {

@@ -27,7 +27,7 @@ extern void DebugText_SetPosThunk_8008CD40(s32 x, s32 y);
 extern void DebugMenu_SetupMonCount_80043080(void);
 extern void DebugMenu_SetupMonParams_80043110(s32 idx);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 #ifndef DECLARES_D_800B00EC_debugMenuMain
 extern s32 D_800B00EC_debugMenuMain;
 #endif

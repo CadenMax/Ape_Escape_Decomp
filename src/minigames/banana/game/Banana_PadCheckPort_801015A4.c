@@ -7,7 +7,8 @@
 // Declared as returning s32 (the definition returns void): the shipped code in this file needs it.
 s32 PadSetActAlign_80112174(int port, int data);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s32 D_80118CA8_padPortIds[2];
 extern u8 D_80118CB0_padActAlign[8];
 

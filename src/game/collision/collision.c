@@ -6,7 +6,7 @@
 // Ground_CountQuery .. Collision_ShapeFilter in address order. One of the developers' original files,
 // recovered from the link layout (nop padding on both sides: 1 word after MessageObj_DrawAll, 2 before
 // Transition_Update at 0x80079B70, no boundary in between; its rodata D_800A5E00_strCollisionSetError ..
-// starts on a 16-byte boundary and ends in 12 bytes of padding before D_800A5FB0, and its data
+// starts on a 16-byte boundary and ends in 12 bytes of padding before D_800A5FB0_transitionUpdateClearRect, and its data
 // D_800B2190_collisionProbes .. and bss D_800BBE60_collisionNodes .. start on 16-byte boundaries). It
 // builds in three parts, because no single compiler setting of this build reproduces all of it:
 // Collision_Update, several shape tests and Collision_FindObjUnder need -mhard-float (the loop-invariant
@@ -834,7 +834,6 @@ s32 Collision_ClampFallToGround_80072D88(CollisionShape *shape) {
             return 0;
         }
 
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         if (Ground_GetHeight_80043420(shape->x + shape->moveX, shape->y + dy, shape->z + shape->moveZ) < (shape->y + dy)) {
             shape->moveY = dy;
             return 0;
@@ -858,7 +857,6 @@ s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pu
     u16 surface;
 
     D_800EC410_game.skipAreaFloor = 1;
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     ground = Ground_GetHeight_80043420(shape->x, (shape->y + shape->moveY) - (shape->height / 2), shape->z);
     scratch->unkC = ground;
     y = shape->y;
@@ -3089,7 +3087,6 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
         return res;
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Ground_GetHeight_80043420(pos[0], pos[1] - pos[3], pos[2]) < pos[1] - pos[3]) {
         if (q[0] < 0) {
             res = q[5];

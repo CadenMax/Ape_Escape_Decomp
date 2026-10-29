@@ -14,7 +14,8 @@
 #include "libetc.h"
 #include "pad.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 // File lists for rooms 0x63..0x67 (switch cases 0..4); entry [3] (dest 0x801A0800) is redirected to the
 // recorded-input buffer.
 extern LoadEntry D_80136240_room63LoadList[];

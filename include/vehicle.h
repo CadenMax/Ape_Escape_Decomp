@@ -117,7 +117,7 @@ extern void Vehicle_Init_8009B4AC(void *data, s32 kind);
 extern void Vehicle_Place_8009B658(s32 kind, s32 objIdx, s32 angle, Mechanism *entry);
 extern void Vehicle_UpdateRemount_8009B7A8(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 #ifndef DECLARES_D_800B4E80_boatRiddenCb
 extern void *D_800B4E80_boatRiddenCb;
 #endif

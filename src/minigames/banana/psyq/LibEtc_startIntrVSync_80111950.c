@@ -1,7 +1,8 @@
 #include "ctx.h"
 #include "mini3_libgpu.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern void (*D_80118B88_vsyncCallbacks[8])(void);
 extern s32 D_80118BA8_vsyncCount;
 extern volatile u32 *D_80118BAC_rcnt1Mode;

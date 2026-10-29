@@ -25,7 +25,8 @@
 #include "roommodel.h"
 #include "zako.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Room53BossDebris D_80141880_debris[16];
 
 #define RND ((u16)(D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8)

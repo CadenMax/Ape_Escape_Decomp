@@ -82,7 +82,7 @@ typedef struct Gadgets {
         } propeller;
     } u;
     s16 captureTimer;           // 0x54 capture countdown (0x26 from Player_SetMode(8); Capture_Update)
-    u8 pad56[0xA];              // 0x56 only Game_ResetActors_80010B50's clear of the whole block touches it; no other
+    u8 pad56[0xA];              // 0x56 only the whole-block clears (Game_ResetActors_80010B50, DemoRoom_Main_80136000 in bns.0D9000) touch it; no other
                                 //      access in retail or the 1999 prototype
     SVECTOR netPos;             // 0x60 Time Net position last frame
     SVECTOR netSwing;           // 0x68 net lag (position change << 6, clamped), bends the net model
@@ -97,7 +97,7 @@ typedef struct Gadgets {
     s16 ammoCycleTimer;          // 0x9A 28 when the Slingshot ammo type cycles (Gadget_Switch), counted down by Hud_DrawSlingshotAmmo; nothing
                                 //      else reads it and forcing it changes no pixel (runtime evidence/exp-gadgets-ammocycletimer.json.gz)
     s16 ammoPanelIn;            // 0x9C 1 slides the ammo panel in
-    s16 unk9E;                  // 0x9E only Game_ResetActors_80010B50's clear of the whole block touches it; no other
+    s16 unk9E;                  // 0x9E only the whole-block clears (Game_ResetActors_80010B50, DemoRoom_Main_80136000 in bns.0D9000) touch it; no other
                                 //      access in retail or the 1999 prototype
     u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row: 0 normal (never used up), 1 flash, 2 guided. The game help text (PAL .bin 0x29860A, game font) lists "normal bullets", "flash bullets", "guided bullets" and says only normal bullets are endless; Slingshot_Fire_8007AAF8 never spends row 0, and only row 2 turns on the lock-ons (Slingshot_UpdateGadget_8009AE40 -> Slingshot_UpdateLockOn_8007A38C, PlayerShot_Spawn mode 3 homes on lockOn). R3 cycles it (Slingshot_UpdateGadget_8009AE40 -> Gadget_Switch_8007ACC4(3, 3): +1 mod 3, ammoCycleTimer 28, SE 3); the help text: change the bullets by pushing the right stick in (PAL .bin 0x29874C)
     u8 slingAmmoFlash;          // 0xA1 flash bullets left (row 1)
@@ -225,7 +225,7 @@ extern void Radar_UpdateGadget_80099E50(void);
 extern s32 Radar_CanTrackMonkey_8009A25C(struct Monkey *m);
 extern void Radar_DrawGadgetModel_8009A654(MATRIX *mat, MATRIX *poseMat, SVECTOR *dir, s32 angle);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern u8 D_800B2972_coinRiseTimer;
 extern GadgetModel D_800EC120_gadgetModels[];
 extern GadgetModel D_800EC180_propellerModel;

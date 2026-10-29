@@ -15,7 +15,8 @@ typedef struct GameModeEntry {
     s32 fileId;                         // KKIIDDZZ overlay read to 0x80136000; < 0 none
 } GameModeEntry;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern GameModeEntry D_800AFB10_modeTable[];
 
 // The game's top-level loop, jumped to from the crt0 entry. The current game

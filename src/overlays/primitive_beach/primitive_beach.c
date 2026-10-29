@@ -24,7 +24,8 @@
 // code in this file needs it.
 s16 Zako_Wander_80055DE0(struct Actor *actor, s16 speed, int headingOffset);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s16 D_8013E9A4_ambientSePhase;
 extern s16 D_8013E9A6_ambientSeTimer;
 

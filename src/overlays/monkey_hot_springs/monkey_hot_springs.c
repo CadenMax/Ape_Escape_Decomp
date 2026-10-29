@@ -920,7 +920,6 @@ void ZakoAI_Type59_Update_8013EFBC(Zako *obj) {
         v.vx = obj->posX + s;
         v.vy = obj->posY;
         v.vz = obj->posZ + c;
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         Shadow_Draw_8001F624((s32 *)&v, Ground_GetHeight_80043420(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
     }
 }
@@ -1003,7 +1002,6 @@ void ZakoAI_Type26_SpawnShot_8013F4D8(Zako *z, s32 height, s16 dist) {
 }
 
 s32 ZakoAI_Type26_ShotInGround_8013F618(ZakoType26Shot *shot) {
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     return Ground_GetHeight_80043420(shot->x, shot->y, shot->z) < shot->y;
 }
 
@@ -1262,7 +1260,6 @@ void ZakoAI_Type13_ReturnHome_80140098(Zako *z) {
 
     tx = z->homeX + ((rcos(z->orbitAngle) * z->areaRadius) >> 12);
     tz = z->homeZ + ((rsin(z->orbitAngle) * z->areaRadius) >> 12);
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Zako_MoveToPoint_80055738(z, tx, z->posY, tz, 0x14) != 0) {
         z->state = 1;
         Obj_Countdown_800558AC(z, 0x1E);
@@ -1285,7 +1282,6 @@ void ZakoAI_Type13_Charge_80140160(Zako *z) {
         Zako_StepSpeedRamp_80056DE4(z, 0x53, 0x37, 0);
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     if (Zako_MoveToPoint_80055738(z, z->unkBC, z->unkBE, z->unkC0, (z->unkA8) >> 3) != 0) {
         ZakoAI_Type13_StartReturn_8013FFD4(z);
         return;

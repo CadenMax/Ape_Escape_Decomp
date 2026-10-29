@@ -8,7 +8,7 @@
 // frame from Ski_UpdateRacers_80115C48, Ski_CpuSteer_8010EA44 steers the CPU
 // ones, Ski_CollideRacers_801167E8 bumps them apart and
 // Ski_CompareRacers_80101F3C ranks them. Every 32-bit slot below 0x20 and at
-// 0x38/0x3C is an s32, every other slot up to 0x74 an s16 (from the load and
+// 0x38/0x3C is an s32, every other slot up to 0x74 16 bits (s16, u16 for flags and gateDist) (from the load and
 // store widths in Ski_UpdateRacer_80112690). Evidence: docs/ski.md.
 
 // A racer's loop-sound source, 0x1C bytes: its distance and pan from the camera and its two loop voices (D_80141D80_loopSounds, counted by
@@ -59,7 +59,7 @@ typedef struct SkiRacer {
     s16 bumpTimer;          // 0x4C 8 after a racer-racer bump, counts down; no bump sound or push while set
     s16 lapLineNet;             // 0x4E net crossings of the lap line (D_80140478_startLineX segment, tested when gate goes last <-> 0 inside its extent): +1 forward, -1 back (only when D_8014050A_countdown == 0, min -0x40); > 0 -> 0 and lap++; ranked as lap + lapLineNet; -1 at reset
     s16 lap;                // 0x50 current lap (the HUD prints lap + 1); -2 for racers not in the race
-    s16 lapSeconds;         // 0x52 lap clock seconds (cap 0x7D0), reset each lap; compared with the lap records D_80179D68 / D_80179C18
+    s16 lapSeconds;         // 0x52 lap clock seconds (cap 0x7D0), reset each lap; compared with the lap records D_80179D68_fastestLapTimes / D_80179C18_record2Times
     s16 lapTicks;           // 0x54 +0x20 per frame, carries into lapSeconds at 0x640
     s16 raceTime[2];        // 0x56 running race clock: [0] seconds (cap 2000), [1] 1/1600 s (+0x20 per frame, carries at 0x640); frozen at the finish, compared by Ski_CompareTime_8011ED9C
     s16 cpuNode;            // 0x5A the CPU planner's course node (D_801404A8_courseNodes, advanced to ->next by Ski_CpuSetTargets_8010CD7C); set at the start (the last node on the grid, else the next node)
@@ -76,7 +76,7 @@ typedef struct SkiRacer {
     s16 skiSpreadTarget;                  // 0x6A skiSpread is eased toward it (Ski_CpuSteer_8010EA44); CPU racers set it from the planned speed or 0x180 (Ski_CpuSetTargets_8010CD7C)
     s16 wobblePhase;        // 0x6C += wobbleStep each frame (& 0xFFF); its sine varies the CPU's planned speed and push limit (Ski_CpuSetTargets)
     s16 wobbleStep;         // 0x6E step of wobblePhase, random 4..35 at reset
-    s16 wrongWayTimer;      // 0x70 +1 per frame while the wrong-way test holds, -0xA otherwise; at 0x79 shows D_801398C8 ("\x18WRONG WAY") and drops to 0x38; SE 7 at 0x68 / 0x78
+    s16 wrongWayTimer;      // 0x70 +1 per frame while the wrong-way test holds, -0xA otherwise; at 0x79 shows D_801398C8_strWrongWay ("\x18WRONG WAY") and drops to 0x38; SE 7 at 0x68 / 0x78
     s16 character;          // 0x72 character id (the racer id, or the player's pick)
     s16 rumbleCounter;                  // 0x74 with bit 0x8000 it counts thrust-rumble frames (cap 0x5A); without it, frames with pushes < 0x10, setting flags 0x100 (no rumble) after 0xFA
     SkiLoopSound *loopSounds[2]; // 0x78 the racer's loop-sound sources; both point at the same entry except for the two grid-order racers when raceFlags & 0x400 (Ski_AssignLoopSounds_80112214)

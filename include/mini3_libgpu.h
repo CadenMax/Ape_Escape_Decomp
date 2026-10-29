@@ -108,7 +108,7 @@ extern s32 LibGpu_get_alarm_8010AEB0(void);
 // src/minigames/banana/psyq/LibGpu_reset_8010ABF0.c
 extern s32 LibGpu_reset_8010ABF0(s32 mode);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern char D_801003CC_storeImageStr[];
 extern char D_801003D8_moveImageStr[];
 extern char D_80100414_drawOTagFmt[];

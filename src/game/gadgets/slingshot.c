@@ -21,7 +21,8 @@
 // code in this file needs it.
 extern MATRIX D_800F49D0_gadgetPoseMat[];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern GadgetModel D_800EC150_slingshotModel;
 extern s16 D_800F5204_slingPouchSet;
 extern SVECTOR D_800F51EC_slingForkL;

@@ -1687,7 +1687,6 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
         }
         break;
     case GAME_MODE_TIME_ATTACK_RESULTS:
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         p = TimeAttack_RankTimes_80097F40(Room_Stage_80010CC0(D_800EC410_game.room));
         bestTimeRank = 0;
         clockRank = 0;

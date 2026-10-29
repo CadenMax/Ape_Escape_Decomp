@@ -118,7 +118,7 @@ typedef struct Room56BossDrone {
 
 // The boss controller: D_80144BE8_bossCtl, 0x30 bytes. Absolute aliases of
 // its fields: D_80144BEE_animBusy (animPlaying), D_80144BF4_bossState (state),
-// D_80144BF7 (phase), D_80144BF8_stateTimer (timer), D_80144BFA (frameCount),
+// D_80144BF7_bossPhase (phase), D_80144BF8_stateTimer (timer), D_80144BFA_frameCount (frameCount),
 // D_80144C0C_paletteFlash (paletteFlash).
 typedef struct Room56BossCtl {
     u16 anim;               // 0x00 current body animation (SetAnim)
@@ -244,7 +244,7 @@ typedef struct Room56BossFloorPiece {
     s16 pad1A;              // 0x1A no access in retail or the 1999 prototype
     s16 rotVel[3];          // 0x1C
     s16 pad22;              // 0x22 no access in retail or the 1999 prototype
-    s16 home[4];            // 0x24 start position (InitFloorPieces copies 8 bytes from D_801443B0)
+    s16 home[4];            // 0x24 start position (InitFloorPieces copies 8 bytes from D_801443B0_floorPieceHomes)
 } Room56BossFloorPiece;
 
 // Room56BossDrone.state. Watched in the game (2026-10-09 round 3 R2): DronesAppear, then 1 -> 2 -> 3 and the drones

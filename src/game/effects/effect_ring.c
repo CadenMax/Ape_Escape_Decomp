@@ -301,7 +301,6 @@ void Effect_SpawnChunks_80070310(SVECTOR *pos, ChunkParams *prm) {
     s32 t;
 
     i = 31;
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     ground = Ground_GetHeight_80043420(pos->vx, pos->vy, pos->vz);
     p = D_800BB500_chunks;
     n = prm->count;
@@ -690,7 +689,6 @@ void Effect_SpawnDebris_80071180(Vec3s *pos, s32 model) {
     s32 groundY;
     s32 i;
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     groundY = Ground_GetHeight_80043420(pos->x, pos->y, pos->z);
     i = 0;
     p = (DebrisInit *)D_800BB9E0_debris;

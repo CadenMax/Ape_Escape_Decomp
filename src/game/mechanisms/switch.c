@@ -581,8 +581,8 @@ s32 Mechanism_TouchTurnerUpdate_80090ADC(MechanismList *e) {
 
 // Mechanism fields as CaughtTrigger_Init_80090E4C and CaughtTrigger_Update_80090E74 use them:
 //   unk6 (fired): 1 once unkC has been triggered
-//   unk8 (countMode): 0 = the room's caught count (Lamp_RoomCaughtCheck), else Stage_CountCaughtMonkeys
-//   unkA (threshold): count that fires the trigger (< 0: fires when Lamp_RoomCaughtCheck reports all of the room's monkeys caught)
+//   unk8 (countMode): 0 = the room's caught count (Monkey_RoomCaughtCheck_80097534), else Stage_CountCaughtMonkeys
+//   unkA (threshold): count that fires the trigger (< 0: fires when Monkey_RoomCaughtCheck_80097534 reports all of the room's monkeys caught)
 //   unkC (target): spawn entry triggered
 //   unk16 (count): the caught count
 s32 CaughtTrigger_Init_80090E4C(Mechanism *m) {

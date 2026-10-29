@@ -12,7 +12,8 @@ s16 Boxing_FightFrame_8011493C(void);
 // arguments): the shipped code in this file needs it.
 s16 Boxing_PauseMenu_80115728();
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 // D_8012EED4_trainingTimeText: a Boxing_DrawText_80102150 string (0xFF00, x, y, characters); [3] [4] the clock seconds.
 extern u16 D_8012EED4_trainingTimeText[];
 

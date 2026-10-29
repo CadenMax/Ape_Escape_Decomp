@@ -90,7 +90,8 @@ s32 Mechanism_ChainCollisionOn_801407AC(s16 entryIdx, s16 objIdx);
 
 // ---- Specter Land ---------------------------------------------------------
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_801409FC_effectScripts[];
 extern Type56Satellite D_80140A60_satellites[];
 extern MATRIX T_80140850;
@@ -104,7 +105,7 @@ extern u32 D_80140D2C_upperContact;
 extern s32 D_80140D44_rearmTimer;
 extern int D_80140D48_type39Spawned;
 extern Zako *D_80140D4C_type39;
-extern s32 D_80140D50_regroupFlag;
+extern s32 D_80140D50_joinOrbitFlag;
 
 // Camera motion hook (D_800AF220_camMotionHooks entries 1/4/5/6/10/12): when the focus is within 0xA00 (xz) of the zone point it forces the follow camera with eye y -0xD2 and distance 0x5E0; otherwise it eases the look-at to the focus (+0x1E y) and the eye to 0x12E0 from the zone point toward the focus (that direction turned by 0x2D), 0x348 above the look-at.
 void SpecterLand_CameraHook_8013D000(Actor *actor) {
@@ -1292,7 +1293,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             Zako_SetTypeModel_80052058(z, 0x39);
             Obj_PlaySE_80055424(z, 0xB2);
             ZakoAI_Type39_StopLoopSE_8013F490(z);
-            D_80140D50_regroupFlag = 1;
+            D_80140D50_joinOrbitFlag = 1;
             Sound_PlaySE_800878D0(0x79);
 
             for (i = 0; i < 32; i++) {
@@ -1430,10 +1431,10 @@ void ZakoAI_Type22_JoinOrbit_8013FF58(Zako *z) {
 }
 
 void ZakoAI_Type22_CheckRegroup_8014001C(Zako *z) {
-    if (D_80140D50_regroupFlag != 0) {
+    if (D_80140D50_joinOrbitFlag != 0) {
         ((void (*)(void))ZakoAI_Type22_JoinOrbit_8013FF58)(); // takes z; it arrives through a0
         z->anim = 1;
-        D_80140D50_regroupFlag = 0;
+        D_80140D50_joinOrbitFlag = 0;
         z->animFrame = z->animTable[1].start;
     }
 }
@@ -1448,7 +1449,7 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
         obj->state = 1;
         obj->anim = 0;
         obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
-        D_80140D50_regroupFlag = 0;
+        D_80140D50_joinOrbitFlag = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->flags.w |= ZAKO_FLAG_INIT;
     }

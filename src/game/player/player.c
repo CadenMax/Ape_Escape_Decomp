@@ -1707,7 +1707,7 @@ void Player_TryLedgeGrab_80063F24(void) {
 
 // Switches Spike to state `newState`: animSpeed 0x1000, animFrac 0, animFrame = the state's start frame,
 // animData and stateFlags from the tables. Only some changes (to 0 before the old animation ended, into
-// 0x24 from most states, 0x46 <-> 0x47) start the 5-frame blend from the current pose; others clear blendTimer.
+// 0x24 from most states, 0x46 <-> 0x47) start the 5-frame blend from the current pose; others clear blendTimer, except 0x24 -> 0x24, which leaves it.
 // States below 0x80 come from the common table D_800F4EA4_playerStateTable, 0x80 and above from
 // the held gadget's own table (D_800F4EA0_playerAnimSets[gadget + 1]); sets 0-9 are loaded from
 // the player data at 0x80103000 by Player_Init_8003274C, set 10 (gadget 9, idle animation mode 10) by Player_SetIdleAnim_80032AFC.
@@ -2797,7 +2797,7 @@ void PlayerAct_JumpBoost_80065D7C(void) {
     }
 }
 
-// Jump variant: vertical velocity = jump3, horizontal scaled by jusp3 percent.
+// Jump variant: vertical velocity = jump3 << 7, horizontal scaled by jusp3 percent.
 void PlayerAct_JumpJusp3_80065DC8(void) {
     D_800EC2A0_player.velY = D_800EC0D0_kakeruParams.jump3 << 7;
     D_800EC2A0_player.prevVelX = (D_800EC2A0_player.prevVelX * D_800EC0D0_kakeruParams.jusp3) / 100;
@@ -2816,7 +2816,7 @@ void PlayerAct_HipDrop_80065E4C(void) {
     D_800EC2A0_player.velY = D_800EC0E4_jump4 << 7;
 }
 
-// Jump variant: vertical velocity = jump3, horizontal scaled by jusp2 percent.
+// Jump variant: vertical velocity = jump3 << 7, horizontal scaled by jusp2 percent.
 void PlayerAct_JumpJusp2_80065E78(void) {
     D_800EC2A0_player.velY = D_800EC0D0_kakeruParams.jump3 << 7;
     D_800EC2A0_player.prevVelX = (D_800EC2A0_player.prevVelX * D_800EC0D0_kakeruParams.jusp2) / 100;
@@ -2940,7 +2940,7 @@ void PlayerAct_AimRightStick_800661F8(void) {
 }
 
 // Player action 19, the mid-air second jump (the game's help text calls it the "2-step jump", PAL .bin
-// 0x2A0733): vertical velocity = jump3, and a
+// 0x2A0733): vertical velocity = jump3 << 7, and a
 // horizontal velocity steered by the stick (x runsp x jusp3) that also sets targetDir; with the stick
 // neutral it keeps the previous horizontal velocity and only sets targetDir to the current facing.
 void PlayerAct_TwoStepJump_80066234(void) {

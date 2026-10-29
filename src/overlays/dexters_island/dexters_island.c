@@ -2023,11 +2023,10 @@ void ZakoAI_Type10_Update_80141760(Zako *z) {
 // ---- Mechanisms -----------------------------------------------------------
 
 // Mechanism fields as Mechanism_CountUnlockInit_80141A54 uses them:
-//   unk6 (counter)
+//   unk6: zeroed here; nothing in this file reads it
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold
 //   unkA (threshold): count at which it fires
-//   unkC (eventCam): event camera number + 1
-//   unkE (target): spawn entry set to state 5 when it fires
+//   unkE (target): spawn entry set to state 5 when the count is already reached here
 int Mechanism_CountUnlockInit_80141A54(Mechanism *task)
 {
     Mechanism *entry;

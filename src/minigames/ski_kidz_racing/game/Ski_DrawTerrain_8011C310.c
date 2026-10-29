@@ -11,7 +11,8 @@
 // this file needs it.
 void Ski_DrawTerrainLod2_8010AFD4(s32 x, s32 y, s32 left, s32 right, s32 top, s32 bottom);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_80173E00_cellShapePrimBufs[];
 
 // One frame's terrain packet buffer, in words (Ski_InitSky_80119E10 allocates two: 0xA900 bytes). The packets

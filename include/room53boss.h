@@ -50,7 +50,7 @@ typedef struct Room53BossPart {
 } Room53BossPart;
 
 // The boss controller: D_801408C0_bossCtl, 0x40 bytes. Absolute aliases of its fields:
-// D_801408C4 (lockOnWait), D_801408CC (hitTimer), D_801408E4_muzzlePoint (muzzle),
+// D_801408C4_lockOnWait (lockOnWait), D_801408CC_hitTimer (hitTimer), D_801408E4_muzzlePoint (muzzle),
 // D_801408EC_zapPoint (zapPoint).
 typedef struct Room53BossCtl {
     s32 frame;              // 0x00 +1 per frame (HUD dot scroll and blinks)
@@ -85,7 +85,7 @@ typedef struct Room53BossShockwave {
     s16 cx;                 // 0x0A 0
     s16 cy;                 // 0x0C 0
     u8 n;                   // 0x0E ring segments (0x20)
-    s16 r1;                 // 0x10 outer radius (timer * 96 + 0x100)
+    s16 r1;                 // 0x10 outer radius (timer * 96 + 0x100, plus a random -0x40..0x3F)
     s16 r2;                 // 0x12 inner radius (timer * 96)
     s16 angle;              // 0x14 0x38E
     u16 clut;               // 0x16 0x7C2C

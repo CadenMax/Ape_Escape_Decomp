@@ -63,7 +63,7 @@ typedef struct {
     u16 h;                              // sprite height
     u8 u;                               // texture u
     u8 pad13;
-    u8 v;                               // texture v (CardMenu_PocketAnimateIcons_8013EB4C rewrites it per frame)
+    u8 v;                               // texture v (CardMenu_PocketAnimateIcons_8013EB4C rewrites it for icons 4, 5, 8 and 9 each time their animation frame advances)
     u8 pad15;
 } Ent;
 
@@ -89,7 +89,7 @@ typedef struct {
     s16 h;                              // sprite height
     u8 u;                               // texture u
     u8 pad13;
-    u8 v;                               // texture v (CardMenu_PocketAnimateIcons_8013EB4C rewrites it per frame)
+    u8 v;                               // texture v (CardMenu_PocketAnimateIcons_8013EB4C rewrites it for icons 4, 5, 8 and 9 each time their animation frame advances)
     u8 pad15;
 } Item;
 

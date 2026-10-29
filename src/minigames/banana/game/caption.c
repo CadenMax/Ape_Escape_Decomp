@@ -8,7 +8,7 @@
 // new object, and game.c ends right before Banana_CaptionCreate (src/minigames/banana/game/game.c). Where the file
 // ends is not proven: MINI3's linker leaves no padding between objects, and the 15 functions from
 // Banana_CaptionInit_80106648 to Banana_DebugTextDraw_8010754C use no rodata or data of their own that ties them to it
-// or puts them elsewhere (the next vtable, D_801001A8 of Banana_DebugTextDestroy_801070B0, follows this one directly,
+// or puts them elsewhere (the next vtable, D_801001A8_debugTextVtable of Banana_DebugTextDestroy_801070B0, follows this one directly,
 // which one object allows), so they keep their own files. The file name is ours, from the Banana_Caption prefix; no
 // string names it. One setting builds the whole file: GCC 2.7.2 -O2 -G8 with maspsx.
 // These are declared below as this file's shipped code needs them, not from their headers.
@@ -20,7 +20,8 @@
 // needs it.
 extern void __builtin_delete(void);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_80100198_captionVtable[];
 
 BananaCaption *Banana_CaptionCreate_801065F4(BananaCaption *self) {

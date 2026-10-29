@@ -82,7 +82,7 @@ typedef struct RoomObj {
 } RoomObj;
 
 // A path node, D_800EC410_game.pathNodes[i] (a room-file section, set by Room_Enter_80031B80): the points room objects
-// with a path kind move along (RoomObj_PathStep / PathLerp in src/game/rooms/room_obj.c).
+// with a path kind move along (RoomObjKind08_PathStep_80089E4C / RoomObjKind02_PathLerp_800893A4 in src/game/rooms/room_obj.c).
 typedef struct PathNode {
     s16 x;                  // 0x00 node position x
     s16 y;                  // 0x02 node position y
@@ -111,7 +111,7 @@ typedef struct LinkNode {
 // belongs to handler i of the room's table D_800AF948_mechanismTables[room], and Mechanisms_StartRoom_8005B558
 // (room start) / Mechanisms_UpdateRoom_8005B6AC (each non-exit frame of Game_InGame) call that handler with each entry of
 // the group. So the mechanism handlers in main and in the stage overlays take a
-// Mechanism *. Mechanism_Trigger_8008FD10(idx, from) triggers entry idx. Fields 0x06-0x14 are per type.
+// Mechanism *. Mechanism_Trigger_8008FD10(idx, from) triggers entry idx. Fields 0x06-0x16 are per type.
 typedef struct Mechanism {
     s16 type;               // 0x00 mechanism type (the switch in Mechanism_Trigger_8008FD10)
     s16 state;                  // 0x02 state machine value, 0-5 in the shared code (Mechanism_Signal / Mechanism_Trigger advance it); Mechanism_GetState returns it and Mechanism_SaveState derives the saved value from it
@@ -125,7 +125,7 @@ typedef struct Mechanism {
     s16 unk12;                  // 0x12 per type: a chained entry (Mechanism_EnableChain), a save flag index (type 0x22)
     s16 unk14;                  // 0x14 per type; Mechanism_SaveState keeps the saved state here for types 10, 39, 41, 42, 45-48
     s16 unk16;              // 0x16 per-type slot (was `count`): the count other entries read (CountDisplay, TriggerOnCount and
-                            //      CountLift thresholds, CountRise weights), but also a looped-SE handle, a z position, an entry
+                            //      CountMove thresholds, CountRise weights), but also a looped-SE handle, a z position, an entry
                             //      index or, in per-type views, a tilt angle / x step. Runtime values by handler: 2..20 (CaughtTrigger),
                             //      20..70 step 5 (PathMover), -1, -40, 64, 0xAB34 (runtime evidence/exp-spawnentry-slot16.json.gz)
 } Mechanism;
@@ -269,7 +269,7 @@ extern void DashHoop_Update_800987C0(void);
 // src/game/mechanisms/door.c
 extern s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern s16 D_800AFB00_slideZFlag;
 extern s16 D_800AFB02_barrierFlag;
 extern s16 D_800AFB04_poweredRideFlag;

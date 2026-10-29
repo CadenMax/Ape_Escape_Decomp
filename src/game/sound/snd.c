@@ -5,7 +5,7 @@
 // nop padding closes its text on both sides (1 word after cutscene.c's Cutscene_DrawBars_8009BAA8, 1 before
 // Crt0_Start_800A3740); its rodata starts on a 16-byte boundary with jtbl_800A69A0, after 8 bytes of padding, and its
 // data starts on a 16-byte boundary with D_800B3990_sndPitchTable, after 8 bytes of padding behind the last data of
-// the file before (D_800B3980), and ends in 12 bytes of padding before 0x800B44F0. Inside, the data and small data
+// the file before (D_800B3980_trainingBits), and ends in 12 bytes of padding before 0x800B44F0. Inside, the data and small data
 // the functions use interleave across every 16-byte-aligned start from Snd_LookupProgram to Snd_SetReverbType; the 6
 // aligned starts after it (0x800A2380, 0x800A24C0, 0x800A2720, 0x800A2B50, 0x800A3100, 0x800A3650) have no data of
 // their own to test, and nothing marks a boundary at any of them. func_800A0BEC (Snd_LerpU8) at 0x800A0BEC stays its

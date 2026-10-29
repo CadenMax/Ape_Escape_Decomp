@@ -2,7 +2,7 @@
 // water, on some floors or when hit, drawn with the remote), 0x80099440-0x80099DFC, RCCar_Spawn ..
 // RCCar_DrawRemote in address order. One of the developers' original files, recovered from the link
 // layout: nop padding closes the text on both sides (2 words after TimeNet_Draw, 1 before
-// Radar_ResetGadget at 0x80099E00); no data of its own (build/tu-map/main.tsv).
+// Radar_ResetGadget at 0x80099E00); the map finds no data only it uses (build/tu-map/main.tsv).
 #include "ctx.h"
 #include "player.h"
 #include "game.h"
@@ -122,7 +122,6 @@ void RCCar_Update_80099588(void) {
         return;
     }
 
-    // Called through a cast where the bytes need it: it reads the s16 return value as s32.
     y = Ground_GetHeight_80043420(D_800F5AE0_rcCar.posX, D_800F5AE0_rcCar.posY, D_800F5AE0_rcCar.posZ);
     if (D_800F5AE0_rcCar.posY >= y) {
         scr = (GroundHitScratch *)0x1F8003F0;

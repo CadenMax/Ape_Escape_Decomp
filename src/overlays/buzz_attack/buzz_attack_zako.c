@@ -91,7 +91,6 @@ void ZakoAI_Type59_Update_8013D770(Zako *obj) {
         v.vx = obj->posX + s;
         v.vy = obj->posY;
         v.vz = obj->posZ + c;
-        // Called through a cast where the bytes need it: it reads the s16 return value as s32.
         Shadow_Draw_8001F624((s32 *)&v, Ground_GetHeight_80043420(v.vx, v.vy, v.vz), 100, *(s32 *)0x1F8003FC);
     }
 }

@@ -37,7 +37,7 @@ typedef struct Player {
                             //      only by Collision_Update_800724DC's whole-shape copy for Spike (type 1); none in the
                             //      1999 prototype either
     s16 floorObj;               // 0x58 room object under Spike (-1 = none; Collision_FindObjUnder), or the pole / segment he holds (alias D_800EC2F8_playerFloorObj)
-    u16 pad5A;                  // 0x5A inside the collision shape (CollisionShape.pad36, the shape starts at posX):
+    u16 pad5A;                  // 0x5A inside the collision shape (CollisionShape bytes 0x36-0x37, the padding after floorObj; the shape starts at posX):
                                 //      read only by Collision_Update_800724DC's whole-shape copy for Spike (type 1);
                                 //      none in the 1999 prototype either
     u16 animFrame;          // 0x5C
@@ -179,7 +179,7 @@ typedef struct KakeruParams {
     s32 tobup;                  // 0x34 TOBUP -1900: velY added per rising fly frame
     s32 tobjp;                  // 0x38 TOBJP -5550: fly-start velocity from a jump
     s32 tobnp;                  // 0x3C TOBNP -4440: fly-start velocity from a 2-step jump
-    s32 tobdm;                  // 0x40 TOBDM -120: velY added per falling fly frame
+    s32 tobdm;                  // 0x40 TOBDM -120: Player_FlyStep adds tobdm << 7 to velY on each fly frame after the first flyT
     s32 toblt;                  // 0x44 TOBLT 2650: fall speed cap (<< 5) while flying and the right stick spins; otherwise the cap is 0
 } KakeruParams;
 
@@ -316,7 +316,7 @@ extern s32 Player_IsWithinBoxXYZ_80056ECC(struct Zako *z, s32 range);
 // src/game/gadgets/gadget.c
 extern void Player_EndFreeze_8007BCFC(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 #ifndef DECLARES_D_800B4E30_idleAnim
 extern struct IdleAnim *D_800B4E30_idleAnim;
 #endif

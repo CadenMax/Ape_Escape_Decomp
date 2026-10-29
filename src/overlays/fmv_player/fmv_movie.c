@@ -199,7 +199,7 @@ s32 anim_801386FC(void) {
     return 0;
 }
 
-// The sample's strSetDefDecEnv(): the buffers are pointers in the overlay's data (D_80138F70..7C).
+// The sample's strSetDefDecEnv(): the buffers are pointers in the overlay's data (D_80138F70_vlcbuf0..7C).
 void strSetDefDecEnv_801389CC(DECENV *dec, s32 x0, s32 y0, s32 x1, s32 y1) {
     dec->vlcbuf[0] = D_80138F70_vlcbuf0;
     dec->vlcbuf[1] = D_80138F74_vlcbuf1;

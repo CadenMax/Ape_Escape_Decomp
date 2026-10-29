@@ -17,7 +17,8 @@ extern s16 D_80140472_courseNodeCount __attribute__((section(".data")));
 // the shipped code in this file needs it.
 extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_8016F7C8_racerPoseBufs[][0x58];
 
 void Ski_InitRacers_80111CC4(void) {

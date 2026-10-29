@@ -12,7 +12,8 @@ extern s32 (*D_80118C20_padFuncRecvAuto)();
 // shipped code in this file needs it.
 extern s32 (*D_80118C24_padFuncClrCmdNo)();
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 *D_80118C7C_sioData;
 
 // Psy-Q LIBPAD padif.obj internal, a variant of main's LIBPAD_PADIF_290 (0.85 op match; 223 vs 229 instructions): the per-port read state machine.

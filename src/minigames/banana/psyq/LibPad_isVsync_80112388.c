@@ -3,7 +3,8 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern void (*D_80118C28_padFuncIntGun)(void);
 
 typedef struct {

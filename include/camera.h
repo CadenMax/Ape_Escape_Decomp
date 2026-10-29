@@ -55,7 +55,7 @@ typedef struct CameraCtl {
     u8 lookCam;             // 0x19 type-2 camera for lookMode / slingshotAim
     u8 radarCam;            // 0x1A type-3 camera for radarView
     u8 scriptCam;           // 0x1B the active script camera, 0xFF = none: set by Camera_UpdateZone for a camera zone and by
-                                //      Camera_StartScript for any script start (runtime: the stage-exit sequence sets 4 with no zone;
+                                //      Camera_StartScript when the started script takes the view (keepCur 0) (runtime: the stage-exit sequence sets 4 with no zone;
                                 //      evidence/exp-camera-scriptcam.json.gz) (D_800E69AB_camScriptCam)
     SVECTOR fromEye;        // 0x1C eye when the camera switched (blend start)
     SVECTOR fromAt;         // 0x24 at when the camera switched
@@ -100,7 +100,7 @@ typedef struct CameraCtl {
     SVECTOR focusDir;       // 0x74 facing of that point
 } CameraCtl;                // 0x7C: Game_ResetActors_80010B50 clears 0x1F words; D_800E6A10_camShake is at +0x80
 
-// A camera actor: D_800B4E00_cameras[12], 0xB0 bytes each.
+// A camera actor: D_800B4E00_cameras points at 12 of them (0x840 bytes from Camera_InitRoom_80047774), 0xB0 bytes each.
 // Types: 1 follow (Camera_UpdateFollow_800482E0), 2 look/aim (Camera_UpdateLook_80048474), 3 radar close-up
 // (Camera_UpdateRadar_8004877C), 4/5 zone and event cameras that run camera scripts
 // (CameraScript_Run_8004C338, moved by Camera_MoveScripted_8004CA90).
@@ -306,7 +306,7 @@ extern void EventCam_Update_8004D42C(void);
 extern void EventCam_StartSequence_8004D75C(void);
 extern void EventCam_UpdateSequence_8004D7C0(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern CameraActor *D_800B4E00_cameras;
 #ifndef DECLARES_D_800B4E04_radarTarget
 extern void *D_800B4E04_radarTarget;

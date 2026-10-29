@@ -23,7 +23,8 @@ extern s16 D_80135E20_loadedModel[2];
 // shipped code in this file needs it.
 extern u8 D_80159FA0_boxerModelCopies[][0x7400];
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u16 D_8012ED68_vsRetryMenu[];
 extern u16 D_8012ED5C_trainingRetryMenu[];
 

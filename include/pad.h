@@ -114,7 +114,7 @@ extern void Pad_Vibrate_8001418C(s32 motor, s32 power, s32 frames);
 extern void Pad_ReadSticks_8001300C(void);
 extern s32 Pad_Setup_80012CA0(s32 mode);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 #ifndef DECLARES_D_800A8B30_demoInput
 extern void *D_800A8B30_demoInput;
 #endif

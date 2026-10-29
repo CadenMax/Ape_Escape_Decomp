@@ -12,7 +12,8 @@ extern u32 *D_80116550_gpuStatus;
 // code in this file needs it.
 extern u32 *D_8011655C_gpuDmaChcr;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u32 *D_80116558_gpuDmaBcr;
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_2078: starts a GPU DMA transfer of a packet.

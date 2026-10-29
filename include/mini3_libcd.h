@@ -6,7 +6,7 @@
 #include "libcd.h"
 
 // The state of one CdRead (D_80117A2C_cdReadState): CdRead_80110D90 fills it, LibCd_cd_read_retry_80110B0C (re)starts
-// the read, the sector callbacks count it down, CdReadSync_80110E90 / CdReadBreak_80110CFC end it.
+// the read, the sector callbacks count it down, CdReadSync_80110E90 waits on it (restarting a stalled read), CdReadBreak_80110CFC stops it.
 typedef struct CdReadState {
     s32 sectors;            // 0x00 sectors to read (CdRead's sectors argument)
     s32 buf;                // 0x04 destination buffer (CdRead's buf argument)
@@ -81,7 +81,7 @@ extern s32 CdControlF_8010E118(u8 com, u8 *param);
 // src/minigames/banana/psyq/LibCd_getintr_8010E5C0.c
 extern s32 LibCd_getintr_8010E5C0(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern s32 D_80117668_cdComNeedsSetloc[];
 #ifndef DECLARES_D_801176F0_cdSyncCallback
 extern CdlCB D_801176F0_cdSyncCallback;

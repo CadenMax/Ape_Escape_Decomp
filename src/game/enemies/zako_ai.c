@@ -29,7 +29,8 @@
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
 extern void VectorNormalSS(s16 *, s16 *);
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern s8 D_800E78AD_zakoValue3[];
 extern s8 D_800E78B1_zakoHoming;
 extern s8 D_800E78AB_zakoSearchLen;

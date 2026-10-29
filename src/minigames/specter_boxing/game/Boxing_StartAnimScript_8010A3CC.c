@@ -25,7 +25,7 @@ void Boxing_StartAnimScript_8010A3CC(Boxer *o, u16 *p) {
 
     o->animScript = p;
     o->animFrame = 0;
-    o->altHeadIndex = 0;
+    o->altBone2Index = 0;
     v = *o->animScript++;
     while (v < 0) {
         switch (v & 0xFF00) {
@@ -36,7 +36,7 @@ void Boxing_StartAnimScript_8010A3CC(Boxer *o, u16 *p) {
             o->animScript -= 2;
             return;
         case 0x8000:
-            o->altHeadIndex = v & 0xFF;
+            o->altBone2Index = v & 0xFF;
             break;
         }
 

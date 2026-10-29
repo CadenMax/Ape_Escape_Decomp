@@ -180,7 +180,7 @@ extern void LibPad_padSendAtLoadInfo_80112E60(PadPort *p);
 // src/minigames/banana/psyq/PadInitDirect_80113D84.c
 extern void PadInitDirect_80113D84(u8 *buf0, u8 *buf1);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 #ifndef DECLARES_D_80118C00_padFuncNextPort
 extern void (*D_80118C00_padFuncNextPort)(s32);
 #endif

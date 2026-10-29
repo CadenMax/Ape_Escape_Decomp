@@ -90,7 +90,7 @@ typedef struct FinalGetBoss {
 } FinalGetBoss;
 
 // The state block: D_80142320_bossCtl, 0x10 bytes. Absolute aliases:
-// D_80142321_bossState (state), D_80142322_orbLaunchSE (orbLaunchSE), D_80142323 (drawDefeated).
+// D_80142321_bossState (state), D_80142322_orbLaunchSE (orbLaunchSE), D_80142323_drawDefeated (drawDefeated).
 typedef struct FinalGetCtl {
     u8 inactive;            // 0x0 1 from Init until FinalGet_BossStartFight_8013F370; BossUpdate returns and the camera runs the intro orbit
     u8 state;               // 0x1 boss state (FinalGet_SetBossState_8013F398): 1-19 phase 1, 0x14-0x1A phase 2

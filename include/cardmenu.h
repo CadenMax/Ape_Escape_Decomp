@@ -44,7 +44,7 @@ extern s32 CardMenu_YesNoInput_80139F20(void);
 extern s32 CardMenu_ConfirmPressed_8013A418(void);
 extern s32 CardMenu_UpdateFade_8013A64C(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern s16 D_8013AF78_fileListMode;
 extern s16 D_8013AF7E_state;
 extern s16 D_8013AF82_yesNoCursor;

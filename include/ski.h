@@ -48,7 +48,7 @@ typedef struct SkiSkyPanel {
     POLY_FT4 ft[2];         // 0x4C
 } SkiSkyPanel;
 
-// A racer model (D_8016F798_modelHeaders[6]; Ski_InitModels_8010F10C loads them, Ski_DrawModel_8010F374 draws them):
+// A racer model (D_8016F798_modelHeaders[6]; Ski_InitModels_8010F10C points them into D_801403C0_models, Ski_DrawModel_8010F374 draws them):
 // the vertex and face counts, the vertices, then the faces.
 typedef struct SkiModel {
     s16 nverts;             // 0x0
@@ -469,7 +469,7 @@ extern void Ski_DrawCellShape_8011A454(s32 x, s32 z);
 // src/minigames/ski_kidz_racing/game/Ski_HubMenu_801085E4.c
 extern s16 Ski_HubMenu_801085E4(u16 sel, s16 mode);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern char D_80100334_errFmt[];
 extern CdPath D_80100340_cdPrefix[];
 #ifndef DECLARES_D_80137F24_propGlyphs

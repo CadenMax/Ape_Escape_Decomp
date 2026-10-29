@@ -104,7 +104,7 @@ struct SndBankHdr;
 struct Vec;
 
 extern void Boxing_DrawModelPrims_80100CC0(u8 *base, u8 *sxy, u8 *zt, u32 *ot);
-extern void Boxing_DrawBoxer_80101620(struct Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 view, u16 useAltHead);
+extern void Boxing_DrawBoxer_80101620(struct Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 view, u16 useAltBone2);
 extern void Boxing_DrawSpriteList_80101D1C(s16 *rec);
 #ifndef DECLARES_Boxing_DrawSprite_80101F00
 extern void Boxing_DrawSprite_80101F00(u32 *ot, s16 x, s16 y, s16 idx);
@@ -475,7 +475,7 @@ extern s32 Boxing_LadderScreen_8010EFBC(s16 sel);
 // src/minigames/specter_boxing/game/Boxing_DrawScene_801027E0.c
 extern void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern char D_80100040_errFmt[];
 #ifndef DECLARES_D_8010004C_cdPrefix
 extern struct CdPath D_8010004C_cdPrefix;

@@ -399,7 +399,7 @@ extern void Zako_FacePathPoint_8005868C(Zako *z, s16 idx);
 // src/game/enemies/zako_ai.c
 extern void Zako_UnmarkParentKills_80054A28(s32 *killMask);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 #ifndef DECLARES_D_800E6A7E_zako0Status
 extern u16 D_800E6A7E_zako0Status;
 #endif

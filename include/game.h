@@ -452,7 +452,7 @@ extern void DebugMenu_SetupKakeru_8005CB3C(void);
 extern void DebugMenu_SetupMonColor_8005CC78(void);
 extern void DebugMenu_SetupColTest_8005CCFC(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 #ifndef DECLARES_D_800AE9D0_rand1
 extern u16 D_800AE9D0_rand1;
 #endif

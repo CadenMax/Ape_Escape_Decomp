@@ -283,8 +283,6 @@ void Slingshot_ClearLockOns_8007A364(void) {
     } while (i >= 0);
 }
 
-// A 3 x s16 vector: Slingshot_Fire's aim vectors are 6 bytes on the stack, not an 8-byte SVECTOR
-// (the frame layout depends on it).
 void Slingshot_UpdateLockOn_8007A38C(void) {
     SVECTOR aimDir;
     s32 sxy;

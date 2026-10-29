@@ -8,7 +8,7 @@
 // glove/glove and glove/head hit tests), Boxing_DrawBoxer_80101620 draws one.
 // The training target is a boxer too, with id 0x14 or more.
 // Absolute aliases that stay as they are: D_80146BA8_boxer2 = D_80146380_boxers[1],
-// D_80146722_boxer1Id = D_80146380_boxers[0].id, D_80146BB0 = D_80146380_boxers[1].facing.
+// D_80146722_boxer1Id = D_80146380_boxers[0].id, D_80146BB0_boxer2Facing = D_80146380_boxers[1].facing.
 // Fields are named only where a caller or docs/boxing.md shows the meaning; the
 // rest keep their offset name. Evidence: docs/boxer.md.
 
@@ -166,7 +166,7 @@ typedef struct Boxer {
     u8 *anim;               // 0x3B0 current animation (D_80135D84_anims)
     s16 animFrame;          // 0x3B4
     u16 *animScript;        // 0x3B8 animation script (Boxing_StartAnimScript_8010A3CC)
-    s16 altHeadIndex;           // 0x3BC set by animScript command 0x80xx; nonzero = 1-based index into D_80135D24_altBoneVerts of alternate vertices that Boxing_DrawBoxer_80101620 draws for bone 2 (the head) when its useAltHead is set
+    s16 altBone2Index;      // 0x3BC set by animScript command 0x80xx; nonzero = 1-based index into D_80135D24_altBoneVerts of alternate vertices that Boxing_DrawBoxer_80101620 draws for bone 2 when its useAltBone2 is set (named by the bone: that bone 2 is the head has not been seen in the game)
     BoxerFT4 shadow[2][8];  // 0x3C0 [buffer][viewport * 4 + foot * 2 + half]
     BoxerDrMode shadowMode[2][4]; // 0x640 [buffer][viewport * 2 + foot]
     BoxerFT4 lowHealthEffect[2][2];   // 0x6A0 [buffer][viewport], drawn at bones[13] when down or health < 0x1800

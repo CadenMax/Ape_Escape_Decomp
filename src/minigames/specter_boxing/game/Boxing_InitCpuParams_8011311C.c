@@ -6,7 +6,8 @@
 #include "boxer.h"
 #include "boxing.h"
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern BoxerCpuParams func_8012EB84[]; // data, not a function: the BoxerCpuParams table (include/boxer.h)
 
 void Boxing_InitCpuParams_8011311C(Boxer *o, s32 index) {

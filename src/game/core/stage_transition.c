@@ -3,7 +3,7 @@
 // Transition_ArrivalInit .. Hud_DrawChipCounter in address order. One of the developers' original files, recovered from
 // the link layout: nop padding opens its text (1 word after step_platform.c's Mechanism_MonkeyOnBox_80094F3C), its
 // rodata starts on a 16-byte boundary with jtbl_800A6860 (Hud_DrawMonkeyPanel) and its data on a 16-byte boundary with
-// D_800B38A0_leaveStageTimer. Its data ends in 8 zero bytes before the 16-byte-aligned D_800B38B0, read only by save.c,
+// D_800B38A0_leaveStageTimer. Its data ends in 8 zero bytes before the 16-byte-aligned D_800B38B0_briefingStageByKind, read only by save.c,
 // so an object ends there; Hud_DrawLivesPanel's jump table follows Hud_DrawMonkeyPanel's with only a 4-byte .align
 // between them, so the file runs at least to Hud_DrawLivesPanel. Retail pads no end (the cut could be at 0x800959A0 or
 // 0x80095A40); the Feb 1999 prototype (STAGE0.EXE) places it: its copy of Hud_DrawChipCounter ends at 0x8009EBA4 and 3

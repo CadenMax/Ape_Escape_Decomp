@@ -182,7 +182,8 @@ typedef struct BoatIdleHwBlk {
     s16 sizeY;                          // area box sizeY (Room_AreaAt output +0x10)
 } BoatIdleHwBlk;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern u8 D_80141850_type38LandRings[];
 extern Deb D_80141950_type40Debris[16];
 extern ShotModel D_80142270_type26ShotModel[];

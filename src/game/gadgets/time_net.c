@@ -1,8 +1,8 @@
 // time_net.c: the Time Net model (bound to the player's bone matrices; TimeNet_Draw bends it by the
 // net's lag), 0x80099090-0x80099438, TimeNet_InitModel and TimeNet_Draw. One of the developers' original
 // files, recovered from the link layout: nop padding closes the text on both sides (2 words after
-// DashHoop_Draw, 2 before RCCar_Spawn at 0x80099440); its rodata (D_800A6910, 16-aligned) and bss
-// (D_800E0890) are its own (build/tu-map/main.tsv).
+// DashHoop_Draw, 2 before RCCar_Spawn at 0x80099440); its rodata (D_800A6910_timeNetHeadOffset, 16-aligned) and bss
+// (D_800E0890_timeNetModel) are its own (build/tu-map/main.tsv).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_RotTransSV
 #include "ctx.h"

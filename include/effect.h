@@ -191,7 +191,7 @@ extern void Propeller_FlightParticles_8006CF50(void);
 extern void RCCar_ResetSignal_8006D004(void);
 extern void RCCar_DrawSignal_8006D0A4(void);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 #ifndef DECLARES_D_800B1C58_stripTextures
 extern u8 D_800B1C58_stripTextures[];
 #endif

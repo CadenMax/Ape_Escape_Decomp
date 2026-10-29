@@ -13,7 +13,8 @@ extern void VectorNormal(Vec *, Vec *);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern Vec D_801687A0_crossProduct;
 extern Vec D_801687B0_crossNormal;
 

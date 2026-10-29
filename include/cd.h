@@ -107,7 +107,7 @@ extern s32 Cd_LoadFileTable_80011CF8(void);
 extern s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag);
 extern void Cd_Flush_80012964(s32 mode);
 
-// Globals other files use too (the data itself is still in the disassembly; data is not decompiled yet).
+// Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern CdManager D_800E3950_cd;
 extern u8 D_800E3994_cdResult[];
 

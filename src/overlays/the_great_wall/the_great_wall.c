@@ -1422,7 +1422,7 @@ s32 Mechanism_BreakOnTriggerAltUpdate_8013FDC8(Mechanism *a) {
 }
 
 // Mechanism fields as Mechanism_LowerOnCountInit_8013FEA4 uses them:
-//   unk6 (counter)
+//   unk6: zeroed by Init; neither function reads it
 //   unk8 (steps): the run ends when the box's unk32 step counter reaches steps * 2 + 1
 //   unkA (watchEntry): spawn entry whose count is compared with threshold
 //   unkC (threshold): count that starts the lowering

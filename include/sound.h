@@ -8,9 +8,9 @@
 // same, only the addresses differ. One header serves all three images:
 //
 //                        main          mini1         mini2
-//   SndSeq  seq[24]      D_800F5B80_sndSeqs    D_8017EBB8    D_8016F3F8
-//   SndVoice voice[24]   D_800E08B0_sndVoices    D_8017DB30    D_8016E370
-//   SndCtl  ctl          D_800F7680_sndCtl    D_801806C0    D_80170F00
+//   SndSeq  seq[24]      D_800F5B80_sndSeqs    D_8017EBB8_sndSeqs    D_8016F3F8_sndSeqs
+//   SndVoice voice[24]   D_800E08B0_sndVoices    D_8017DB30_sndVoices    D_8016E370_sndVoices
+//   SndCtl  ctl          D_800F7680_sndCtl    D_801806C0_sndCtl    D_80170F00_sndCtl
 //
 // A sequence slot plays a BGM sequence ("SSsq" data) or a sound effect (a program
 // in an "SShd" bank). Each note it keys takes a voice. The voice array index is

@@ -40,7 +40,7 @@ u16 D_8012EF68_decisionLossScriptA[] = { 15, 0, 0, 120, 0x800, 10, 40, 10, 40, 1
 u16 D_8012EF84_decisionLossScriptB[] = { 15, 0, 0, 120, 0x800, 10, 44, 10, 44, 10 };
 u16 D_8012EF2C_decisionWinScript[] = { 15, 0, 0, 120, 0x800, 10, 42, 10, 42, 10, 42, 11, 48, 12, 48, 0xFFFD };
 u16 D_8012EFA0_koWinScript[] = { 0, 0x8000, 11, 48, 12, 48, 0xFFFD, 0 };
-extern u16 D_8012EFB0_koWinAltHeadScript[]; // koWinScript's moves (anims 11, 12) with altHeadIndex 1 (command 0x8001); the KO winner's script when its gloveGapLevel is 1..0x20
+extern u16 D_8012EFB0_koWinAltHeadScript[]; // koWinScript's moves (anims 11, 12) with altBone2Index 1 (command 0x8001); the KO winner's script when its gloveGapLevel is 1..0x20
 extern u16 D_8012EFC0_koWinCrouchScript[];
 extern u16 D_8012EFD0_koWinJumpScript[];
 u16 D_8012F0B4_winnerText[] = { 0xFF00, 0x80A0, 80, 87, 105, 110, 110, 101, 114, 0xFFFF };

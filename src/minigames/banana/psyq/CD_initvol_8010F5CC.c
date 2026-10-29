@@ -15,7 +15,8 @@ typedef struct {
     u16 curVolR;                        // SpuRegs.curVolR (include/sound.h)
 } SpuRegs;
 
-// Data only this file uses. It lives in the image's disassembly: the game's data is not decompiled yet.
+// Data only this file uses. A definition here is placed at its original address; what is still extern
+// lives in the image's disassembly.
 extern volatile SpuRegs *D_801179CC_spuRegs;
 
 s32 CD_initvol_8010F5CC(void) {
