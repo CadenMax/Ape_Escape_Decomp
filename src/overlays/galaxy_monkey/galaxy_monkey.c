@@ -1444,7 +1444,7 @@ void GalaxyMonkey_UpdateMessage_80138150(void) {
         }
 
         if (play) {
-            Sound_PlaySE_800878D0(0xA4);
+            Sound_PlaySE_800878D0(SE_GALAXY_MESSAGE_CHAR);
         }
 
         GalaxyMonkey_DrawText_801383A8(D_8013FCC0_text.x, D_8013FCC0_text.y,
@@ -4434,7 +4434,7 @@ s32 GalaxyMonkey_GameOver_8013E754(void) {
     }
 
     if (timer == 0) {
-        D_8013FD98_gameOverState.loopHandle = Sound_PlayLooped_800879B8(0, 0x50);
+        D_8013FD98_gameOverState.loopHandle = Sound_PlayLooped_800879B8(0, SE_GALAXY_GAME_OVER);
         GalaxyMonkey_ExplodeAllEnemies_80136000();
     }
 
@@ -4450,7 +4450,7 @@ s32 GalaxyMonkey_GameOver_8013E754(void) {
 
         if (timer == 0x7F) {
             if (D_8013FD98_gameOverState.loopHandle != -1) {
-                Sound_StopSE_80088144(0x50, D_8013FD98_gameOverState.loopHandle);
+                Sound_StopSE_80088144(SE_GALAXY_GAME_OVER, D_8013FD98_gameOverState.loopHandle);
             }
 
             Sound_PlaySE_800878D0(0x6C);

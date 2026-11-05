@@ -245,7 +245,7 @@ void Projectiles_Move_80084D64(void) {
             p->velX = p->velX / 2;
             p->velY = p->velY / 2;
             p->velZ = p->velZ / 2;
-            Sound_PlaySE_800878D0(0x72);
+            Sound_PlaySE_800878D0(SE_SPLASH);
         }
 
         p->area = res;

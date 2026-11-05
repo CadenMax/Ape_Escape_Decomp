@@ -2568,7 +2568,7 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Mechanism *self) {
             if (e->state == 1) {
                 self->state = 1;
                 self->unk6 = 0;
-                Sound_PlaySE_800878D0(0xAA);
+                Sound_PlaySE_800878D0(SE_SHRINK_AWAY);
                 EventCam_Start_8004D3BC(0);
                 D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             }
@@ -2649,7 +2649,7 @@ s32 Mechanism_FlagZapBarrierInit_8014247C(Mechanism *e) {
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     } else {
         e->state = 0;
-        e->unk16 = Sound_PlayLooped_800879B8(1, 0x66);
+        e->unk16 = Sound_PlayLooped_800879B8(1, SE_ZAP_BARRIER);
     }
 
     e->unk6 = 0;
@@ -2675,7 +2675,7 @@ s32 Mechanism_FlagZapBarrierUpdate_80142508(Mechanism *self) {
             self->state = 1;
             e = &D_800EC410_game.roomObjs[self->roomObj];
             e->flags |= ROOMOBJ_FLAG_NO_COLLISION;
-            Sound_StopSE_80088144(0x66, self->unk16);
+            Sound_StopSE_80088144(SE_ZAP_BARRIER, self->unk16);
         } else {
             for (i = 0; i < 8; i++) {
                 p1.vx = -0x1400;
@@ -2696,7 +2696,7 @@ s32 Mechanism_FlagZapBarrierUpdate_80142508(Mechanism *self) {
             rot.vx = -0x1400;
             rot.vy = -0x1A00;
             rot.vz = -0x1C00;
-            Sound_SetSEPosVolume_80087C0C(0x66, self->unk16, 0x1800, &rot);
+            Sound_SetSEPosVolume_80087C0C(SE_ZAP_BARRIER, self->unk16, 0x1800, &rot);
 
             if (ABS(D_800EC2C4_playerPosX - -0x1400) < 0x81) {
                 if (ABS(D_800EC2CC_playerPosZ - -0x1C00) < 0x201) {
@@ -3032,7 +3032,7 @@ s32 Mechanism_ZapBarrierInit_801430B0(Mechanism *self) {
         self->state = 2;
     } else {
         self->state = 0;
-        self->unk16 = Sound_PlayLooped_800879B8(1, 0x66);
+        self->unk16 = Sound_PlayLooped_800879B8(1, SE_ZAP_BARRIER);
     }
 
     self->unk6 = 0;
@@ -3062,7 +3062,7 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Mechanism *p) {
             p->unk6 = 0;
             EventCam_Start_8004D3BC(0);
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
-            Sound_StopSE_80088144(0x66, p->unk16);
+            Sound_StopSE_80088144(SE_ZAP_BARRIER, p->unk16);
         }
 
         a.vz = b.vz = sp->z;
@@ -3074,7 +3074,7 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Mechanism *p) {
         s.rot.vx = sp->x;
         s.rot.vy = sp->y - sp->sizeY + 0x80;
         s.rot.vz = sp->z;
-        Sound_SetSEPosVolume_80087C0C(0x66, p->unk16, 0x1800, &s);
+        Sound_SetSEPosVolume_80087C0C(SE_ZAP_BARRIER, p->unk16, 0x1800, &s);
 
         if (((D_800EC2C4_playerPosX - sp->x) < 0 ? -(D_800EC2C4_playerPosX - sp->x) : (D_800EC2C4_playerPosX - sp->x)) <= sp->sizeX &&
             ((D_800EC2CC_playerPosZ - sp->z) < 0 ? -(D_800EC2CC_playerPosZ - sp->z) : (D_800EC2CC_playerPosZ - sp->z)) <= sp->sizeZ) {

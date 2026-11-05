@@ -219,11 +219,11 @@ void Gadget_StopSounds_8007A1E0(s32 gadget) {
     case GADGET_PROPELLER:
         if (D_800F51E0_gadgets.u.propeller.playing != 0) {
             if (D_800F51E0_gadgets.u.propeller.playing & 1) {
-                Sound_StopSE_80088144(0x1D, D_800F51E0_gadgets.u.propeller.voiceA);
+                Sound_StopSE_80088144(SE_PROPELLER_1, D_800F51E0_gadgets.u.propeller.voiceA);
             }
 
             if (D_800F51E0_gadgets.u.propeller.playing & 2) {
-                Sound_StopSE_80088144(0x1E, D_800F51E0_gadgets.u.propeller.voiceB);
+                Sound_StopSE_80088144(SE_PROPELLER_2, D_800F51E0_gadgets.u.propeller.voiceB);
             }
 
             D_800F51E0_gadgets.u.propeller.playing = 0;
@@ -231,29 +231,29 @@ void Gadget_StopSounds_8007A1E0(s32 gadget) {
         break;
     case GADGET_STUN_CLUB:
         if (D_800F51E0_gadgets.u.stunClub.voice != -1) {
-            Sound_StopSE_80088144(0x3D, D_800F51E0_gadgets.u.stunClub.voice);
+            Sound_StopSE_80088144(SE_STUN_CLUB, D_800F51E0_gadgets.u.stunClub.voice);
             D_800F51E0_gadgets.u.stunClub.voice = -1;
         }
         break;
     case GADGET_RADAR:
         if (D_800F51E0_gadgets.u.radar.voiceSearch != -1) {
-            Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.u.radar.voiceSearch);
+            Sound_StopSE_80088144(SE_RADAR_NO_SIGNAL, D_800F51E0_gadgets.u.radar.voiceSearch);
             D_800F51E0_gadgets.u.radar.voiceSearch = -1;
         }
 
         if (D_800F51E0_gadgets.u.radar.voiceSignal != -1) {
-            Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.u.radar.voiceSignal);
+            Sound_StopSE_80088144(SE_RADAR_SIGNAL, D_800F51E0_gadgets.u.radar.voiceSignal);
             D_800F51E0_gadgets.u.radar.voiceSignal = -1;
         }
         break;
     case GADGET_DASH_HOOP:
         if (D_800F51E0_gadgets.u.dashHoop.voiceSpin != -1) {
-            Sound_StopSE_80088144(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceSpin);
+            Sound_StopSE_80088144(SE_DASH_HOOP_1, D_800F51E0_gadgets.u.dashHoop.voiceSpin);
             D_800F51E0_gadgets.u.dashHoop.voiceSpin = -1;
         }
 
         if (D_800F51E0_gadgets.u.dashHoop.voiceDash != -1) {
-            Sound_StopSE_80088144(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceDash);
+            Sound_StopSE_80088144(SE_DASH_HOOP_1, D_800F51E0_gadgets.u.dashHoop.voiceDash);
             D_800F51E0_gadgets.u.dashHoop.voiceDash = -1;
         }
         break;

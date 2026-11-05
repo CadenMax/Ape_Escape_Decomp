@@ -644,7 +644,7 @@ s32 ZakoAI_Type26_ShotInGround_8013E2A4(ZakoType26Shot *pos) {
     return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
 }
 
-void ZakoAI_Type26_ShotTrailEffect_8013E2E0(SVECTOR *pos) {
+void ZakoAI_Type26_ShotSpawnEffect4_8013E2E0(SVECTOR *pos) {
     SVECTOR v;
 
     v.vx = pos->vx;
@@ -672,7 +672,7 @@ void ZakoAI_Type26_UpdateShots_8013E360(Zako *self) {
         if (p->timer != 0 && p->owner == self->slot) {
             p->timer++;
             p->vy += 4;
-            ZakoAI_Type26_ShotTrailEffect_8013E2E0((SVECTOR *)p);
+            ZakoAI_Type26_ShotSpawnEffect4_8013E2E0((SVECTOR *)p);
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
@@ -1059,7 +1059,7 @@ void ZakoAI_Type13_StartAttack_8013F178(Zako *z) {
     z->state = 2;
     z->anim = 2;
     z->animFrame = z->animTable[2].start;
-    Obj_PlaySE_80055424(z, 0x62);
+    Obj_PlaySE_80055424(z, SE_ZAKO_START_ATTACK);
 }
 
 void ZakoAI_Type13_ReturnHome_8013F1B0(Zako *z) {

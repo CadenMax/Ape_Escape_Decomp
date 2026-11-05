@@ -259,7 +259,7 @@ void ZakoAI_Type0D_StartAttack_8013D6F0(Zako *z) {
         z->state = 2;
         z->anim = 1;
         z->animFrame = z->animTable[1].start;
-        Obj_PlaySE_80055424(z, 0x62);
+        Obj_PlaySE_80055424(z, SE_ZAKO_START_ATTACK);
         z->unk8F = 0;
     }
 }
@@ -950,12 +950,12 @@ s32 Mechanism_ShuttleUpdate_8013EDD0(Mechanism *self) {
 
     if (Vec_Length_80046638(pos.vx - obj->x, pos.vy - obj->y, pos.vz - obj->z) < 0x1800) {
         if (self->unk16 < 0) {
-            self->unk16 = Sound_PlayLooped_800879B8(1, 0x7D);
+            self->unk16 = Sound_PlayLooped_800879B8(1, SE_SHUTTLE);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7D, self->unk16, 0x1800, obj);
+            Sound_SetSEPosVolume_80087C0C(SE_SHUTTLE, self->unk16, 0x1800, obj);
         }
     } else if (self->unk16 >= 0) {
-        Sound_StopSE_80088144(0x7D, self->unk16);
+        Sound_StopSE_80088144(SE_SHUTTLE, self->unk16);
         self->unk16 = -1;
     }
 

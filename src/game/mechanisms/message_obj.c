@@ -224,7 +224,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         return;
     }
 
-    Sound_PlaySE_800878D0(0xF);
+    Sound_PlaySE_800878D0(SE_MESSAGE_OBJ_ACTIVATE);
 }
 
 // Called by Game_InGame on every non-exit frame (transitionReq != 6): animates and draws the up-to-4 message objects D_800BBD10_messageObjs with the models of room sections 16/17, shows the text once loaded (MessageWindow_SetText), and ends the playback when the window closes.

@@ -612,11 +612,11 @@ void Player_Update_800607E0(void) {
                 t += 0xF;
                 if (t > 0x258) {
                     t = 0x258;
-                    Sound_PlaySE_800878D0(0x41);
+                    Sound_PlaySE_800878D0(SE_OXYGEN_FULL);
                 }
 
                 if (t < 0x1C2 && r->oxygenDraining != 0) {
-                    Sound_PlaySE_800878D0(0x40);
+                    Sound_PlaySE_800878D0(SE_OXYGEN_REFILL);
                 }
             }
 
@@ -626,11 +626,11 @@ void Player_Update_800607E0(void) {
             s32 t = D_800F4E70_hudPanels.oxygen - 1;
             if (t < 0x96) {
                 if (D_800EC410_game.frame == D_800EC410_game.frame / 10 * 10) {
-                    Sound_PlaySE_800878D0(0x23);
+                    Sound_PlaySE_800878D0(SE_OXYGEN_LOW);
                 }
             } else if (t < 0x12C) {
                 if (D_800EC410_game.frame == D_800EC410_game.frame / 25 * 25) {
-                    Sound_PlaySE_800878D0(0x23);
+                    Sound_PlaySE_800878D0(SE_OXYGEN_LOW);
                 }
             }
 
@@ -936,7 +936,7 @@ void Player_Update_800607E0(void) {
                     Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, t * 8, 1);
 
                     if (t == 0x1C) {
-                        Sound_PlaySE_800878D0(0x3E);
+                        Sound_PlaySE_800878D0(SE_SWIM_BOOST);
                     }
 
                     if (t >= 0xB) {
@@ -1018,13 +1018,13 @@ void Player_Update_800607E0(void) {
 
                         switch (surface) {
                         case 1:
-                            Sound_PlaySE_800878D0(0x34);
+                            Sound_PlaySE_800878D0(SE_HURT_KIND_1);
                             break;
                         case 2:
-                            Sound_PlaySE_800878D0(0x33);
+                            Sound_PlaySE_800878D0(SE_HURT_KIND_2);
                             break;
                         case 3:
-                            Sound_PlaySE_800878D0(0x35);
+                            Sound_PlaySE_800878D0(SE_HURT_KIND_3);
                             break;
                         }
                     }
@@ -3153,7 +3153,7 @@ void PlayerAct_Land_800667D0(void) {
         Sound_PlaySE_800878D0(0x43);
     } else if (D_800EC2A0_player.moveY >= 0x21) {
         Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 1);
-        Sound_PlaySE_800878D0(0x13);
+        Sound_PlaySE_800878D0(SE_LAND);
     } else {
         Sound_PlaySE_800878D0(0x12);
     }
@@ -3513,16 +3513,16 @@ s32 Player_HandleContact_80067028(void) {
     case 0x300:
         Player_StartHurtEffect_8006C348(1);
         Player_PlaySE_800689CC(0xB);
-        Sound_PlaySE_800878D0(0x34);
+        Sound_PlaySE_800878D0(SE_HURT_KIND_1);
         break;
     case 0x200:
         Player_StartHurtEffect_8006C348(2);
         Player_PlaySE_800689CC(0xB);
-        Sound_PlaySE_800878D0(0x33);
+        Sound_PlaySE_800878D0(SE_HURT_KIND_2);
         break;
     case 0x400:
         Player_StartHurtEffect_8006C348(3);
-        Sound_PlaySE_800878D0(0x35);
+        Sound_PlaySE_800878D0(SE_HURT_KIND_3);
         break;
     }
 

@@ -1,6 +1,8 @@
 #ifndef SOUND_H
 #define SOUND_H
 
+#include "seids.h"
+
 // The sound driver: a MIDI-style sequencer that writes the SPU registers
 // directly (it doesn't call libspu/libsnd). Evidence: docs/sound.md.
 //

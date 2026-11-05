@@ -868,7 +868,7 @@ void Monkey_ThrowRunning_800342BC(s16 slot) {
         EnemyShot_Spawn_80059324(&pos, m, 5, (s32)&dir);
     }
 
-    Monkey_QueueVoice_80033764(0x49, 0);
+    Monkey_QueueVoice_80033764(SE_MONKEY_THROW, 0);
     D_800B4DC8_curMonkey->lampFlash = 10;
     D_800B4DC8_curMonkey->shotsLeft--;
 }
@@ -897,7 +897,7 @@ void Monkey_ThrowCoconut_8003442C(void) {
     dir.vx = D_800B4DB8_monkeyTarget->posY - D_800B4DC8_curMonkey->posY;
     dir.vx = D_800B4DB8_monkeyTarget->posZ - D_800B4DC8_curMonkey->posZ;
     EnemyShot_Spawn_80059324(&pos, D_800B4DC8_curMonkey, 8, (s32)&dir);
-    Monkey_QueueVoice_80033764(0x49, 0);
+    Monkey_QueueVoice_80033764(SE_MONKEY_THROW, 0);
     D_800B4DC8_curMonkey->shotsLeft = D_800B4DC8_curMonkey->shotsLeft - 1;
 }
 
@@ -1327,17 +1327,17 @@ s32 Monkey_LookVoice_80035770(void) {
     switch (temp) {
     case 0x40:
     case 0xC0:
-        return 0x55;
+        return SE_MONKEY_LOOK_40;
     // 0x80/0x100/0x180 listed with the default: they move the compare tree's pivot to 0xC0;
     // needed for the byte match
     case 0x80:
     case 0x100:
     case 0x180:
     default:
-        return 0x56;
+        return SE_MONKEY_LOOK;
     case 0:
     case 0x140:
-        return 0x57;
+        return SE_MONKEY_LOOK_0;
     }
 }
 
@@ -1441,11 +1441,11 @@ s32 Monkey_StartJump_80035A9C(void) {
 
     if (Monkey_StageKind368OrRoom46_80033A0C() != 0) {
         Monkey_QueueVoice_80033764(0xB1, 0);
-        Monkey_QueueVoice_80033764(0x11, 0);
-        Monkey_QueueVoice_80033764(0x13, (D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].end -
+        Monkey_QueueVoice_80033764(SE_JUMP, 0);
+        Monkey_QueueVoice_80033764(SE_LAND, (D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].end -
                              D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].start) - 1);
     } else {
-        Monkey_QueueVoice_80033764(0x44, 3);
+        Monkey_QueueVoice_80033764(SE_MONKEY_JUMP, 3);
         Monkey_QueueVoice_80033764(0x45, (D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].end -
                              D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].start) + 1);
     }
@@ -1819,7 +1819,7 @@ s32 Monkey_StartJumpPhased_80036984(void) {
     Monkey_RefreshNodeDest_800355FC();
     Monkey_SolveJump_800364DC();
     Monkey_SpawnFootEffect_80038F20();
-    Monkey_QueueVoice_80033764(0x44, 3);
+    Monkey_QueueVoice_80033764(SE_MONKEY_JUMP, 3);
     Monkey_QueueVoice_80033764(0x45,
                   D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].end -
                       D_800B4DC8_curMonkey->animTable[Monkey_AnimId_80032EA4()].start);
@@ -2837,7 +2837,7 @@ void Monkey_Splash_80039268(void) {
     pos[1] = D_800B4DC8_curMonkey->posY;
     pos[2] = D_800B4DC8_curMonkey->posZ;
     Effect_Spawn_80069918(0x100, pos);
-    Monkey_QueueVoice_80033764(0x72, 1);
+    Monkey_QueueVoice_80033764(SE_SPLASH, 1);
 }
 
 // Spawns effect 5 at the monkey; called by Monkey_Hide_80036B44 and func_80036B98 (its counterpart: clears flag 0x40000000, sets 0x10000, collision on).

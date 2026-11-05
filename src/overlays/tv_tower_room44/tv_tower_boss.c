@@ -1311,7 +1311,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                 TVTower_Boss_DroneBurst_8013F838((s32)&v);
                 o->timer = 0;
                 o->state = 3;
-                Sound_PlaySE_800878D0(0x90);
+                Sound_PlaySE_800878D0(SE_TVTOWER_DRONE_BURST);
             } else if (o->state == 2 && (o->contact >> 28) == CONTACT_HIT_BY_ATTACK) {
                 Effect_Spawn_80069918(0x113, &v);
 
@@ -1319,7 +1319,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                     TVTower_Boss_DroneBurst_8013F838((s32)&v);
                     o->timer = 0;
                     o->state = 3;
-                    Sound_PlaySE_800878D0(0x90);
+                    Sound_PlaySE_800878D0(SE_TVTOWER_DRONE_BURST);
                     Sound_PlaySE_800878D0(0x6E);
 
                     if (D_80143EF8_bossCtl.itemDropped == 0 && !((RAND() >> 8) & 1)) {
@@ -1375,7 +1375,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                     o->vel.vz = o->vel.vz < -0x1C ? -0x1C : (o->vel.vz > 0x1C ? 0x1C : o->vel.vz);
 
                     if ((o->timer & 0x1F) == 0 && ((RAND() >> 8) & 1)) {
-                        Sound_PlaySE_800878D0(0x96);
+                        Sound_PlaySE_800878D0(SE_TVTOWER_DRONE);
                     }
                     break;
                 case 1:
@@ -1389,7 +1389,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                         o->vel.vy = 0;
                         o->vel.vx = ((RAND() >> 8) & 0x7F) - 0x40;
                         o->vel.vz = -((RAND() >> 8) & 0x3F) - 8;
-                        Sound_PlaySE_800878D0(0x96);
+                        Sound_PlaySE_800878D0(SE_TVTOWER_DRONE);
                     }
 
                     if (o->bouncing != 0) {

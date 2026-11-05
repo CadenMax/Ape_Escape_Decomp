@@ -202,7 +202,7 @@ void RCCar_Update_80099588(void) {
 
         if ((D_800F5AE0_rcCar.prevArea >> 12) != (D_800F5AE0_rcCar.area >> 12)) {
             Effect_Spawn_80069918(0x100, &pos);
-            Sound_PlaySE_800878D0(0x72);
+            Sound_PlaySE_800878D0(SE_SPLASH);
             D_800F5AE0_rcCar.areaTimer = 0;
         }
 

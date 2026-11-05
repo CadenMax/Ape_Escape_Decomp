@@ -1430,7 +1430,7 @@ void ZakoAI_Type22_JoinOrbit_8013FF58(Zako *z) {
     Obj_Countdown_800558AC(z, 0x14);
 }
 
-void ZakoAI_Type22_CheckRegroup_8014001C(Zako *z) {
+void ZakoAI_Type22_CheckJoinOrbit_8014001C(Zako *z) {
     if (D_80140D50_joinOrbitFlag != 0) {
         ((void (*)(void))ZakoAI_Type22_JoinOrbit_8013FF58)(); // takes z; it arrives through a0
         z->anim = 1;
@@ -1467,7 +1467,7 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
     }
 
     Zako_EmptyStub_80058154(obj, obj->radius);
-    ZakoAI_Type22_CheckRegroup_8014001C(obj);
+    ZakoAI_Type22_CheckJoinOrbit_8014001C(obj);
 
     switch (obj->state) {
     case 1:

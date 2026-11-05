@@ -162,14 +162,14 @@ void Propeller_Update_8009B2A0(void) {
         v = D_800EC2FE_playerState;
         if (v >= 0x80) {
             if (v < 0x83) {
-                id = Sound_PlayLooped_800879B8(0, 0x1D);
+                id = Sound_PlayLooped_800879B8(0, SE_PROPELLER_1);
                 D_800F51E0_gadgets.u.propeller.voiceA = id;
 
                 if (id != -1) {
                     D_800F51E0_gadgets.u.propeller.playing = 1;
                 }
             } else if (v < 0x85) {
-                id = Sound_PlayLooped_800879B8(0, 0x1E);
+                id = Sound_PlayLooped_800879B8(0, SE_PROPELLER_2);
                 D_800F51E0_gadgets.u.propeller.voiceB = id;
 
                 if (id != -1) {
@@ -188,7 +188,7 @@ void Propeller_Update_8009B2A0(void) {
 
         id = D_800F51E0_gadgets.u.propeller.voiceA;
         if (id != -1) {
-            Sound_StopSE_80088144(0x1D, id);
+            Sound_StopSE_80088144(SE_PROPELLER_1, id);
         }
 
         D_800F51E0_gadgets.u.propeller.playing = 0;
@@ -203,7 +203,7 @@ void Propeller_Update_8009B2A0(void) {
 
         id = D_800F51E0_gadgets.u.propeller.voiceB;
         if (id != -1) {
-            Sound_StopSE_80088144(0x1E, id);
+            Sound_StopSE_80088144(SE_PROPELLER_2, id);
         }
 
         D_800F51E0_gadgets.u.propeller.playing = 0;

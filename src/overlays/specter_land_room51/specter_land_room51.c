@@ -1046,12 +1046,12 @@ s32 Mechanism_ShockFenceUpdate_8013F370(Mechanism *p) {
     st.y = sp->y - p->unkC / 2;
     if (Vec_Length_80046638(boltFrom.vx - st.x, boltFrom.vy - st.y, boltFrom.vz - st.z) < 0x1000) {
         if (p->unk16 < 0) {
-            p->unk16 = Sound_PlayLooped_800879B8(1, 0x66);
+            p->unk16 = Sound_PlayLooped_800879B8(1, SE_ZAP_BARRIER);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x66, p->unk16, 0x1000, &st);
+            Sound_SetSEPosVolume_80087C0C(SE_ZAP_BARRIER, p->unk16, 0x1000, &st);
         }
     } else if (p->unk16 >= 0) {
-        Sound_StopSE_80088144(0x66, p->unk16);
+        Sound_StopSE_80088144(SE_ZAP_BARRIER, p->unk16);
         p->unk16 = -1;
     }
 

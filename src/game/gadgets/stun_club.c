@@ -78,7 +78,7 @@ void StunClub_Update_8009A8E0(void) {
     if (v < 0x8E) {
         if (v >= 0x8A) {
             if (f->u.stunClub.voice == -1) {
-                f->u.stunClub.voice = Sound_PlayLooped_800879B8(0, 0x3D);
+                f->u.stunClub.voice = Sound_PlayLooped_800879B8(0, SE_STUN_CLUB);
             }
 
             Trail_Push_8001F8D0();
@@ -87,7 +87,7 @@ void StunClub_Update_8009A8E0(void) {
     }
 
     if (D_800F51E0_gadgets.u.stunClub.voice != -1) {
-        Sound_StopSE_80088144(0x3D, D_800F51E0_gadgets.u.stunClub.voice);
+        Sound_StopSE_80088144(SE_STUN_CLUB, D_800F51E0_gadgets.u.stunClub.voice);
         D_800F51E0_gadgets.u.stunClub.voice = -1;
     }
 end:

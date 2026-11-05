@@ -109,12 +109,12 @@ void DashHoop_Update_800987C0(void) {
     default:
     case 0:
         if (f->u.dashHoop.voiceSpin != -1) {
-            Sound_StopSE_80088144(0x2C, f->u.dashHoop.voiceSpin);
+            Sound_StopSE_80088144(SE_DASH_HOOP_1, f->u.dashHoop.voiceSpin);
             f->u.dashHoop.voiceSpin = -1;
         }
 
         if (f->u.dashHoop.voiceDash != -1) {
-            Sound_StopSE_80088144(0x2D, f->u.dashHoop.voiceDash);
+            Sound_StopSE_80088144(SE_DASH_HOOP_2, f->u.dashHoop.voiceDash);
             f->u.dashHoop.voiceDash = -1;
         }
 
@@ -134,7 +134,7 @@ void DashHoop_Update_800987C0(void) {
                 f->u.dashHoop.dashStart = 1;
 
                 if (f->u.dashHoop.voiceSpin == -1) {
-                    f->u.dashHoop.voiceSpin = Sound_PlayLooped_800879B8(0, 0x2C);
+                    f->u.dashHoop.voiceSpin = Sound_PlayLooped_800879B8(0, SE_DASH_HOOP_1);
                 }
             }
 
@@ -166,7 +166,7 @@ void DashHoop_Update_800987C0(void) {
         break;
     case 1:
         if (D_800EC2FE_playerState == 0x8D && f->u.dashHoop.voiceDash == -1) {
-            f->u.dashHoop.voiceDash = Sound_PlayLooped_800879B8(0, 0x2D);
+            f->u.dashHoop.voiceDash = Sound_PlayLooped_800879B8(0, SE_DASH_HOOP_2);
         }
 
         p = &D_800EC2A0_player;
@@ -223,7 +223,7 @@ void DashHoop_Update_800987C0(void) {
             D_800F51E0_gadgets.u.dashHoop.dashing = 0;
         } else {
             if (D_800F51E0_gadgets.u.dashHoop.voiceSpin != -1) {
-                Sound_ScaleSEVolume_80087C7C(0x2C, D_800F51E0_gadgets.u.dashHoop.voiceSpin, e * 8 + 0x200, 0x1000);
+                Sound_ScaleSEVolume_80087C7C(SE_DASH_HOOP_1, D_800F51E0_gadgets.u.dashHoop.voiceSpin, e * 8 + 0x200, 0x1000);
             }
 
             cs = (e << 8) / 320;

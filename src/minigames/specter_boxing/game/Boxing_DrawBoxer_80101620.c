@@ -187,9 +187,9 @@ void Boxing_DrawBoxer_80101620(Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 view
         p = &o->shadow[D_80135D98_bufIdx][which * 4 + i * 2];
         gte_rtps_b();
         tx = x - 0x60;
-        v.vx = tx - ((x - o->head[0].vx) >> 1);
+        v.vx = tx - ((x - o->bone2Point[0].vx) >> 1);
         tx = y - 0x70;
-        v.vz = tx - ((y - o->head[0].vz) >> 1);
+        v.vz = tx - ((y - o->bone2Point[0].vz) >> 1);
         gte_stsxy(&p[0].xy1);
         gte_stsxy(&p[1].xy1);
         gte_stsz(&z);

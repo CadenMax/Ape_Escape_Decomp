@@ -24,6 +24,7 @@
 #include "gadget.h"
 #include "libgte.h"
 #include "matrix.h"
+#include "seids.h"
 
 // Declared as returning void and taking v0 as s16 * and v1 as s16 * (Sony's declaration in libgte.h: s32
 // VectorNormalSS(SVECTOR *v0, SVECTOR *v1)): the shipped code in this file needs it.
@@ -494,7 +495,7 @@ void ZakoAI_Type03_0E_49_80053570(Zako *p) {
 void ZakoAI_Type05_21_31_ChargeSE_800539D4(Zako *z) {
     if (z->unkA8 > 0) {
         if (z->orbitAngle == 0) {
-            Obj_PlaySE_80055424(z, 0xA1);
+            Obj_PlaySE_80055424(z, SE_ZAKO_TYPE05_21_31_CHARGE);
             z->orbitAngle = 1;
         }
     } else if (z->orbitAngle != 0) {
@@ -621,7 +622,7 @@ s32 ZakoAI_Type05_21_31_SpotPlayer_80053D08(Zako *z, s32 delayCharge) {
     if ((z->flags.b[3] & 3) == 2) {
         Obj_PlaySE_80055424(z, 0x6F);
     } else {
-        Obj_PlaySE_80055424(z, 0x63);
+        Obj_PlaySE_80055424(z, SE_ZAKO_TYPE05_21_31_SPOT);
     }
 
     z->flags.w &= ~ZAKO_FLAG_HITTABLE;

@@ -99,12 +99,12 @@ s32 Transition_StageStartUpdate_80095110(void) {
     case 1:
         timer = D_800B38A6_stageStartTimer;
         if (timer == 0) {
-            Sound_PlaySE_800878D0(7);
+            Sound_PlaySE_800878D0(SE_COUNTDOWN_END);
             Countdown_SetDigit_80098410(1);
             D_800EC410_game.freezeFlags = 0;
             D_800B38A4_stageStartState = 3;
         } else if ((timer % 30) == 0) {
-            Sound_PlaySE_800878D0(6);
+            Sound_PlaySE_800878D0(SE_COUNTDOWN_TICK);
             Countdown_SetDigit_80098410(((s16) D_800B38A6_stageStartTimer / 30) + 1);
         }
 

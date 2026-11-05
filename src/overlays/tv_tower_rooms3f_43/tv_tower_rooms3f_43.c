@@ -2113,7 +2113,7 @@ s32 ZakoAI_Type06_CheckAlert_80140FD4(Zako *z) {
         z->state = 3;
         z->unk8F = 0;
         Obj_Countdown_800558AC(z, 0x1E);
-        Obj_PlaySE_80055424(z, 0x9E);
+        Obj_PlaySE_80055424(z, SE_ZAKO_TYPE06_ALERT);
     } else {
         return 0;
     }

@@ -719,7 +719,7 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
                     o->vel.vz = o->vel.vz < -0x1C ? -0x1C : (o->vel.vz > 0x1C ? 0x1C : o->vel.vz);
 
                     if (((RAND_ROOM46BOSSSEEKERSUPDATE() >> 8) & 0x1F) == 0) {
-                        Sound_PlaySE_800878D0(0x97);
+                        Sound_PlaySE_800878D0(SE_ROOM46_BOSS_SEEKER);
                     }
                     break;
                 case 1:
@@ -731,7 +731,7 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
                         o->vel.vx = d.vx >> 6;
                         o->vel.vz = d.vz >> 6;
                         o->mode = 2;
-                        Sound_PlaySE_800878D0(0x97);
+                        Sound_PlaySE_800878D0(SE_ROOM46_BOSS_SEEKER);
                     }
                     break;
                 case 2:

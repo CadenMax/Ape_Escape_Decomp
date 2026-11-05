@@ -186,7 +186,7 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, void *owner, s32 type, s32 param) {
             e->startDelay = tb->startDelay;
             e->steerDelay = tb->steerDelay;
             e->model = 1;
-            Sound_PlaySE_800878D0(0x4C);
+            Sound_PlaySE_800878D0(SE_MISSILE_LAUNCH);
             break;
         case 7:
             e->model = 3;

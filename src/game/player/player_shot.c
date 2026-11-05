@@ -155,7 +155,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
 
         switch (kind) {
         case SHOT_MACHINE_GUN:
-            Sound_PlaySE_800878D0(0x76);
+            Sound_PlaySE_800878D0(SE_MACHINE_GUN_SHOT);
 
             if (D_800E6990_cameraCtl.slingshotAim != 1) {
                 Effect_Spawn_80069918(0x10B, &e->posX);

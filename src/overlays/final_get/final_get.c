@@ -902,7 +902,7 @@ void FinalGet_CaptureStart_8013EA24(void) {
         a->captureFrames = 0x10;
         Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 3);
         Sound_PlaySE_800878D0(0x37);
-        Sound_PlaySE_800878D0(0x38);
+        Sound_PlaySE_800878D0(SE_CAPTURE_3);
     }
 }
 
@@ -923,8 +923,8 @@ void FinalGet_CaptureSequence_8013EA9C(CameraActor *c) {
         Effect_SpawnRings_800702E4(&sv, D_80142250_captureRings, 1, 0, 0);
         Effect_SpawnRings_800702E4(&sv, &D_80142250_captureRings[1], 2, 3, 0);
         Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
-        Sound_PlaySE_800878D0(0x36);
-        Sound_PlaySE_800878D0(0x39);
+        Sound_PlaySE_800878D0(SE_CAPTURE_1);
+        Sound_PlaySE_800878D0(SE_CAPTURE_4);
         Sound_PlaySE_800878D0(0x3B);
         Sound_PlaySE_800878D0(0x6C);
         c->eye.vx = o->posX + (u16)D_801422F8_captureEyeOffsets[D_80142320_bossCtl.captureRounds].vx;

@@ -385,7 +385,7 @@ void ZakoAI_Type11_StartDeath_8013D608(Zako *z) {
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
     Zako_DisableCollision_80051E54(z);
-    Obj_PlaySE_80055424(z, 0x9A);
+    Obj_PlaySE_80055424(z, SE_ZAKO_TYPE11_DEATH);
     Obj_Countdown_800558AC(z, 0xC);
     z->turnLeft = 0;
 }
@@ -497,7 +497,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
     case 3:
         if ((s16)ZakoAI_Type11_SticksShaken_8013D000() != 0) {
             z->state = 4;
-            Obj_PlaySE_80055424(z, 0x99);
+            Obj_PlaySE_80055424(z, SE_ZAKO_TYPE11_SHAKE);
         }
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
@@ -509,7 +509,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         break;
     case 4:
         if ((z->animFrame - z->animTable[z->anim].start) % 10 == 0) {
-            Obj_PlaySE_80055424(z, 0x99);
+            Obj_PlaySE_80055424(z, SE_ZAKO_TYPE11_SHAKE);
         }
 
         if ((s16)ZakoAI_Type11_SticksShakenHard_8013D040() != 0) {

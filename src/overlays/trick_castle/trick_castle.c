@@ -2351,7 +2351,7 @@ void ZakoAI_Type0D_StartAttack_80142418(Zako *z) {
         z->state = 2;
         z->anim = 1;
         z->animFrame = z->animTable[1].start;
-        Obj_PlaySE_80055424(z, 0x62);
+        Obj_PlaySE_80055424(z, SE_ZAKO_START_ATTACK);
         z->unk8F = 0;
     }
 }

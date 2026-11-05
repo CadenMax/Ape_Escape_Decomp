@@ -156,14 +156,14 @@ void Radar_UpdateGadget_80099E50(void) {
             D_800EC410_game.prim = p;
 
             if (D_800F51E0_gadgets.u.radar.voiceSearch != -1) {
-                Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.u.radar.voiceSearch);
+                Sound_StopSE_80088144(SE_RADAR_NO_SIGNAL, D_800F51E0_gadgets.u.radar.voiceSearch);
                 D_800F51E0_gadgets.u.radar.voiceSearch = -1;
             }
 
             if (D_800F51E0_gadgets.u.radar.voiceSignal == -1) {
-                D_800F51E0_gadgets.u.radar.voiceSignal = Sound_PlayLooped_800879B8(0, 0x26);
+                D_800F51E0_gadgets.u.radar.voiceSignal = Sound_PlayLooped_800879B8(0, SE_RADAR_SIGNAL);
             } else {
-                Sound_SetSEPitch_80087D00(0x26, D_800F51E0_gadgets.u.radar.voiceSignal, n * 80 + 0x1000);
+                Sound_SetSEPitch_80087D00(SE_RADAR_SIGNAL, D_800F51E0_gadgets.u.radar.voiceSignal, n * 80 + 0x1000);
                 Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, n * 4 + 0x28, 2);
             }
         } else {
@@ -171,12 +171,12 @@ void Radar_UpdateGadget_80099E50(void) {
             Model_EmitPrims_800180D8(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800EC230_radarSignalModel.prims, D_800E7DC0_projVerts);
 
             if (D_800F51E0_gadgets.u.radar.voiceSignal != -1) {
-                Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.u.radar.voiceSignal);
+                Sound_StopSE_80088144(SE_RADAR_SIGNAL, D_800F51E0_gadgets.u.radar.voiceSignal);
                 D_800F51E0_gadgets.u.radar.voiceSignal = -1;
             }
 
             if (D_800F51E0_gadgets.u.radar.voiceSearch == -1) {
-                D_800F51E0_gadgets.u.radar.voiceSearch = Sound_PlayLooped_800879B8(0, 0x25);
+                D_800F51E0_gadgets.u.radar.voiceSearch = Sound_PlayLooped_800879B8(0, SE_RADAR_NO_SIGNAL);
             }
         }
     } else {
@@ -184,12 +184,12 @@ void Radar_UpdateGadget_80099E50(void) {
         Radar_DrawGadget_8009A5C8(&D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, 0);
 
         if (D_800F51E0_gadgets.u.radar.voiceSearch != -1) {
-            Sound_StopSE_80088144(0x25, D_800F51E0_gadgets.u.radar.voiceSearch);
+            Sound_StopSE_80088144(SE_RADAR_NO_SIGNAL, D_800F51E0_gadgets.u.radar.voiceSearch);
             D_800F51E0_gadgets.u.radar.voiceSearch = -1;
         }
 
         if (D_800F51E0_gadgets.u.radar.voiceSignal != -1) {
-            Sound_StopSE_80088144(0x26, D_800F51E0_gadgets.u.radar.voiceSignal);
+            Sound_StopSE_80088144(SE_RADAR_SIGNAL, D_800F51E0_gadgets.u.radar.voiceSignal);
             D_800F51E0_gadgets.u.radar.voiceSignal = -1;
         }
     }

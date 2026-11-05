@@ -1110,7 +1110,7 @@ void ZakoAI_Type10_StartWindup_8013F12C(Zako *self) {
     self->state = 2;
     self->anim = 2;
     self->animFrame = self->animTable[2].start;
-    Obj_PlaySE_80055424(self, 0x62);
+    Obj_PlaySE_80055424(self, SE_ZAKO_START_ATTACK);
     self->flags.w &= ~1;
 }
 
@@ -1962,7 +1962,7 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Mechanism *ctrl) {
                 Effect_Spawn_80069918(0x100, o);
                 Effect_SpawnWaterGlow_8006EF68((Vec3s *)o);
                 Effect_SpawnRings_800702E4((SVECTOR *)o, (RingEffect *)D_800B1E04_waterRing, 1, 0, 0);
-                Sound_PlaySE_800878D0(0x72);
+                Sound_PlaySE_800878D0(SE_SPLASH);
             }
         }
         break;

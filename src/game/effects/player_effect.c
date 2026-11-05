@@ -338,7 +338,7 @@ void Effect_StartLightColumn_8006B37C(Bytes8 *pos) {
     ((LightColumnBytes *)&D_800BAE28_lightColumn)->pos = *pos;
     D_800BAE28_lightColumn.timer = 0x10F;
     Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
-    Sound_PlaySE_800878D0(0xA7);
+    Sound_PlaySE_800878D0(SE_LIGHT_COLUMN);
 }
 
 // Effect 0x113 at the given point.
@@ -476,7 +476,7 @@ void Player_SplashIn_8006B8A8(void) {
         tmp.vz = D_800EC2A0_player.posZ;
         pos = tmp;
         Effect_Spawn_80069918(0x100, &pos);
-        Sound_PlaySE_800878D0(0x72);
+        Sound_PlaySE_800878D0(SE_SPLASH);
         D_800BAE38_playerEffect.dripTimer = 0;
         D_800BAE38_playerEffect.splashTimer = D_800EC2A0_player.moveY / 2;
         if (D_800BAE38_playerEffect.splashTimer >= 0x15) {
@@ -871,16 +871,16 @@ void Capture_UpdateEffects_8006C734(void) {
         Effect_Spawn_80069918(0x112, &pos);
         Effect_Spawn_80069918(0x108, &pos);
         Effect_SpawnGlow_8006EDD8((Bytes8 *)&pos, 1, -600, 0);
-        Sound_PlaySE_800878D0(0x36);
+        Sound_PlaySE_800878D0(SE_CAPTURE_1);
         Sound_PlaySE_800878D0(0x37);
     }
 
     if (timer == 18) {
-        Sound_PlaySE_800878D0(0x38);
+        Sound_PlaySE_800878D0(SE_CAPTURE_3);
     }
 
     if (timer == 14) {
-        Sound_PlaySE_800878D0(0x39);
+        Sound_PlaySE_800878D0(SE_CAPTURE_4);
     }
 
     if (timer == 5) {
@@ -897,9 +897,9 @@ void Capture_UpdateEffects_8006C734(void) {
         Effect_Spawn_80069918(0x108, &pos);
         Effect_SpawnRings_800702E4(&pos, &D_800B1A1C_captureEndColumn[0], 1, 2, 0);
         Effect_SpawnRings_800702E4(&pos, &D_800B1A1C_captureEndColumn[1], 1, 0, 0);
-        Sound_PlaySE_800878D0(0x3A);
+        Sound_PlaySE_800878D0(SE_CAPTURE_5);
         Sound_PlaySE_800878D0(0x3B);
-        Sound_PlaySE_800878D0(0x3C);
+        Sound_PlaySE_800878D0(SE_CAPTURE_7);
     }
 
     timer--;

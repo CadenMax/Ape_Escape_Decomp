@@ -997,7 +997,7 @@ void ZakoAI_Type13_StartAttack_8013EFF8(Zako *z) {
     z->state = 2;
     z->anim = 2;
     z->animFrame = z->animTable[2].start;
-    Obj_PlaySE_80055424(z, 0x62);
+    Obj_PlaySE_80055424(z, SE_ZAKO_START_ATTACK);
 }
 
 void ZakoAI_Type13_ReturnHome_8013F030(Zako *z) {

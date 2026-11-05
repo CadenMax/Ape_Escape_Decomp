@@ -1875,7 +1875,7 @@ void ZakoAI_Type10_StartAttack_80141484(Zako *obj) {
     obj->state = 2;
     obj->anim = 2;
     obj->animFrame = obj->animTable[2].start;
-    Obj_PlaySE_80055424(obj, 0x62);
+    Obj_PlaySE_80055424(obj, SE_ZAKO_START_ATTACK);
     obj->flags.w &= ~1;
 }
 

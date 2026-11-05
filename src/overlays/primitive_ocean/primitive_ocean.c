@@ -583,7 +583,7 @@ void ZakoAI_Type0A_FrontEffect_8013DF04(Zako *z) {
     pos.z = -0x8E4;
     pos.y = z->posZ + ((z->dir.vz * 0x19) >> 9);
     Effect_Spawn_80069918(0x100, &pos);
-    Obj_PlaySE_80055424(z, 0xA3);
+    Obj_PlaySE_80055424(z, SE_ZAKO_TYPE0A_FRONT_EFFECT);
 }
 
 void ZakoAI_Type0A_Decelerate_8013DF8C(Zako *z) {
@@ -1647,7 +1647,7 @@ void ZakoAI_Type10_StartAttack_801406A8(Zako *z) {
     z->state = 2;
     z->anim = 2;
     z->animFrame = z->animTable[2].start;
-    Obj_PlaySE_80055424(z, 0x62);
+    Obj_PlaySE_80055424(z, SE_ZAKO_START_ATTACK);
     z->flags.w &= ~1;
 }
 

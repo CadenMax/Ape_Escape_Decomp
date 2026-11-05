@@ -308,7 +308,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         Room_Enter_80031B80(room, entrance);
         D_800EC410_game.transitionKind = 4;
         D_800EC410_game.transitionTimer = 0x18;
-        Sound_PlaySE_800878D0(0x7B);
+        Sound_PlaySE_800878D0(SE_DOOR);
         break;
     case 13:
         StageClock_Start_8005DD48();
@@ -409,7 +409,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
             Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0);
         }
 
-        Sound_PlaySE_800878D0(0x7B);
+        Sound_PlaySE_800878D0(SE_DOOR);
         Load_ReadCurrent_80011208();
         D_800EC410_game.transitionTimer = 0;
 

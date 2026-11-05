@@ -232,7 +232,7 @@ void ZakoAI_Type0D_CheckAttack_8013D574(Zako *z) {
         z->state = 2;
         z->anim = 1;
         z->animFrame = z->animTable[1].start;
-        Obj_PlaySE_80055424(z, 0x62);
+        Obj_PlaySE_80055424(z, SE_ZAKO_START_ATTACK);
         z->unk8F = 0;
     }
 }
@@ -1554,7 +1554,7 @@ s32 SpecterLand_RideStep_80140430(RoomObj *o) {
             }
 
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
-            Sound_PlaySE_800878D0(0x19);
+            Sound_PlaySE_800878D0(SE_RIDE_CAR_LAND);
             D_80142C3C_vibeStrength = 0xF0;
             D_80142C3E_vibeLength = 5;
         }
