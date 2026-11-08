@@ -257,7 +257,7 @@ void ZakoAI_Type67_HopEffects_8013D3D8(Zako *z) {
         }
 
         if (frame == 0x15) {
-            Zako_SpawnEffect_80057524(z, 5, 0, 0, 0);
+            Zako_SpawnEffect_80057524(z, EFFECT_PUFF, 0, 0, 0);
         }
     }
 }
@@ -408,7 +408,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         obj->drops = 0;
         obj->anim = 0;
         obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
-        obj->flags.w |= 0x200000;
+        obj->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
         obj->animFrame = obj->animTable[0].start;
 
         if (obj->pathLen != 0) {
@@ -590,8 +590,8 @@ void ZakoAI_Type1A_Die_8013DE6C(Zako *self) {
 // ---- Zako type 0x20 -------------------------------------------------------
 
 void ZakoAI_Type20_SignalCleared_8013DF08(void) {
-    Mechanism_Signal_8005B8A0(4, 3, 0);
-    Mechanism_Signal_8005B8A0(7, 0x11, 0);
+    Mechanism_Signal_8005B8A0(MECH_SIGNAL_ADVANCE, 3, 0);
+    Mechanism_Signal_8005B8A0(MECH_SIGNAL_EVENT_CAM, 0x11, 0);
 }
 
 // ---- Zako type 0x1A -------------------------------------------------------
@@ -705,7 +705,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         obj->shadowSize = 0;
         obj->drops = 0;
         obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
-        obj->flags.w |= 0x200000;
+        obj->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
         obj->life = 0xC;
         f = obj->flags.w;
         f &= ~ZAKO_FLAG_ORBIT_REV;
@@ -1005,7 +1005,7 @@ void ZakoAI_Type14_Init_8013ED0C(Zako *obj) {
     obj->height = 0;
     obj->unkA8 = 0;
     obj->anim = 0;
-    obj->flags.w |= 0x200000;
+    obj->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     obj->animFrame = obj->animTable[0].start;
 }
 
@@ -1959,7 +1959,7 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Mechanism *ctrl) {
             ctrl->unk14 = 0;
 
             if (ctrl->unk10 != 0) {
-                Effect_Spawn_80069918(0x100, o);
+                Effect_Spawn_80069918(EFFECT_SPLASH, o);
                 Effect_SpawnWaterGlow_8006EF68((Vec3s *)o);
                 Effect_SpawnRings_800702E4((SVECTOR *)o, (RingEffect *)D_800B1E04_waterRing, 1, 0, 0);
                 Sound_PlaySE_800878D0(SE_SPLASH);

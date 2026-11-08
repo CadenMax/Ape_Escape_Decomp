@@ -276,7 +276,7 @@ void PlayerShots_Update_800857CC(void) {
             switch (e->kind) {
             case 5:
                 e->kind = 0;
-                Effect_Spawn_80069918(0x10D, &e->posX);
+                Effect_Spawn_80069918(EFFECT_EXPLOSION_2, &e->posX);
                 v.vx = D_800EC2A0_player.posX - e->posX;
                 v.vy = 0;
                 v.vz = D_800EC2A0_player.posZ - e->posZ;
@@ -288,12 +288,12 @@ void PlayerShots_Update_800857CC(void) {
                 }
                 break;
             case 2:
-                Effect_Spawn_80069918(0x102, &e->posX);
+                Effect_Spawn_80069918(EFFECT_EXPLOSION, &e->posX);
                 e->velZ = 0;
                 e->velY = 0;
                 e->velX = 0;
                 PlayerShot_Fire_80085700(&e->posX, &e->velX, 6);
-                Effect_Spawn_80069918(0x113, &e->posX);
+                Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &e->posX);
                 e->kind = 0;
                 break;
             default:
@@ -335,7 +335,7 @@ void PlayerShots_Update_800857CC(void) {
                 if (t >= -0x13) {
                     e->kind = 0;
                 } else {
-                    Effect_Spawn_80069918(4, &e->posX);
+                    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &e->posX);
                 }
             }
 
@@ -344,7 +344,7 @@ void PlayerShots_Update_800857CC(void) {
             }
             break;
         case 5:
-            Effect_Spawn_80069918(4, &e->posX);
+            Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &e->posX);
             e->proj->velY += 4;
             break;
         case 3:

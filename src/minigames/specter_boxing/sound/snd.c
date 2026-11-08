@@ -2970,7 +2970,7 @@ void Snd_SetReverbDelay_80127E3C(short value)
     int first;
     int second;
 
-    if (D_80170F30_sndReverbType == 7 || D_80170F30_sndReverbType == 8) {
+    if (D_80170F30_sndReverbType == SPU_REV_MODE_ECHO || D_80170F30_sndReverbType == SPU_REV_MODE_DELAY) {
         if (value < 128) {
             first = value * 0x2000 / 127;
             second = value * 0x1000 / 127;
@@ -2988,7 +2988,7 @@ void Snd_SetReverbFeedback_80127EE4(short value)
 {
     volatile unsigned short *spu = (volatile unsigned short *)0x1F801C00;
 
-    if (D_80170F30_sndReverbType == 7 || D_80170F30_sndReverbType == 8) {
+    if (D_80170F30_sndReverbType == SPU_REV_MODE_ECHO || D_80170F30_sndReverbType == SPU_REV_MODE_DELAY) {
         if (value < 128)
             spu[0x1CE / 2] = value * 0x8100 / 127;
     }

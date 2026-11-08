@@ -635,7 +635,7 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
         sc.vz = 0x1800;
 
         if (o->state == 1) {
-            Effect_Spawn_80069918(0x113, &v);
+            Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &v);
             Sound_PlaySE_800878D0(0x18);
             o->state = 2;
             Collision_Set_80071EA4(4, (CollisionShape *)&o->pos, (CollisionOwner *)&D_80142260_bossBody);
@@ -658,13 +658,13 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
             }
 
             if (o->pos.vz >= -0xC3F || o->timer > o->limit) {
-                Effect_Spawn_80069918(0x102, &v);
+                Effect_Spawn_80069918(EFFECT_EXPLOSION, &v);
                 Sound_PlaySE_800878D0(0x4D);
                 o->timer = 0;
                 o->state = 3;
             } else if (o->state == 2 && (o->contact >> 28) == CONTACT_HIT_BY_ATTACK) {
                 if (--o->hp == 0) {
-                    Effect_Spawn_80069918(0x102, &v);
+                    Effect_Spawn_80069918(EFFECT_EXPLOSION, &v);
                     Sound_PlaySE_800878D0(0x4D);
                     o->timer = 0;
                     o->state = 3;
@@ -675,7 +675,7 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
                     }
                 } else {
                     o->state = 4;
-                    Effect_Spawn_80069918(0x113, &v);
+                    Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &v);
                     o->knockTimer = 0x20;
                     o->vel.vx = o->pos.vx - D_800EC2A0_player.posX;
                     o->vel.vy = 0;
@@ -869,8 +869,8 @@ void SpecterLand_Room46Boss_FlungDriverUpdate_8013ECD4(void) {
         pos.vy = D_801421C0_flungDriver.pos.vy - 0x40;
         pos.vz = D_801421C0_flungDriver.pos.vz;
         fxPos = pos;
-        Effect_Spawn_80069918(5, &fxPos);
-        Effect_Spawn_80069918(5, &fxPos);
+        Effect_Spawn_80069918(EFFECT_PUFF, &fxPos);
+        Effect_Spawn_80069918(EFFECT_PUFF, &fxPos);
         Effect_Spawn_80069918(0x28, &fxPos);
         Effect_Spawn_80069918(0x30, &fxPos);
         D_801421C0_flungDriver.pos.vy += D_801421C0_flungDriver.velY;
@@ -1146,7 +1146,7 @@ void SpecterLand_Room46Boss_MissilesUpdate_8013F6F8(void) {
                 a.vx = p->posX;
                 a.vy = -0xA40;
                 a.vz = p->posZ;
-                Effect_Spawn_80069918(0x102, &a);
+                Effect_Spawn_80069918(EFFECT_EXPLOSION, &a);
                 Sound_PlaySE_800878D0(0x4D);
                 Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
                 p->active = 0;
@@ -1372,7 +1372,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
 
             for (i = 0; i < 2; i++) {
                 Effect_SpawnGlow_8006EDD8((Bytes8 *)&glowPos, 1, 0x400, 0);
-                Effect_Spawn_80069918(0x112, &glowPos);
+                Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &glowPos);
                 glowPos.vx += 0x100;
             }
 
@@ -1418,8 +1418,8 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
 
         for (i = 0, pv = &jetStart; i < 2; i++) {
             k = 0; // dead store (k is set before its read further down); needed for the byte match
-            Effect_Spawn_80069918(4, &jetFxPos);
-            Effect_Spawn_80069918(5, &jetFxPos);
+            Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &jetFxPos);
+            Effect_Spawn_80069918(EFFECT_PUFF, &jetFxPos);
 
             if ((D_80141880_bossCtl.stateTimer & 3) == 1) {
                 Effect_SpawnRings_800702E4(pv, (RingEffect *)D_80141660_jetRing, 1, 0, &jetRingDir);
@@ -1535,7 +1535,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
         fx6Pos.vx = o->posX + o->dir.vx / 8 + (((u16)RND_ROOM46BOSSUPDATE() >> 8) - 0x80) * 2;
         fx6Pos.vy = o->posY - 0x20;
         fx6Pos.vz = o->posZ + o->dir.vz / 8 + (((u16)RND_ROOM46BOSSUPDATE() >> 8) - 0x80) * 2;
-        Effect_Spawn_80069918(6, &fx6Pos);
+        Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &fx6Pos);
         break;
     case 18:
         o->spin = 0;
@@ -1581,7 +1581,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
                 fx6Pos2.vx = o->posX + (((u16)RND_ROOM46BOSSUPDATE() >> 8) - 0x80) * 4;
                 fx6Pos2.vy = o->posY - 0x80;
                 fx6Pos2.vz = o->posZ;
-                Effect_Spawn_80069918(6, &fx6Pos2);
+                Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &fx6Pos2);
             }
 
             o->spin = 0x44;
@@ -1657,7 +1657,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             weakFxPos.vy = o->posY - 0x100;
             weakFxPos.vz = o->posZ;
             fxPos = weakFxPos;
-            Effect_Spawn_80069918(0x112, &fxPos);
+            Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &fxPos);
             SpecterLand_Room46Boss_FlungDriverLaunch_8013EC94(o->posX, o->posY - 0x100, o->posZ);
             Effect_GroundImpact_8006B5D0(o->posX, o->posY - 0x100, o->posZ);
             Sound_PlaySE_800878D0(0xA8);
@@ -1768,7 +1768,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             if (i == 0 && o->hp < 3) {
                 Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&fxPos);
             } else {
-                Effect_Spawn_80069918(7, &fxPos);
+                Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &fxPos);
             }
         }
     }
@@ -1810,7 +1810,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             if ((D_80141880_bossCtl.state == 0xE || D_80141880_bossCtl.state == 0x10) && (hh->attack & 0xFF00) != 0xD00 && (hh->attack & 0xFF00) != 0xF00) {
                 SpecterLand_Room46Boss_DebrisBurst_8013D8E4((Vec3u *)&weakFxPos);
                 Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
-                Effect_Spawn_80069918(0x102, &weakFxPos);
+                Effect_Spawn_80069918(EFFECT_EXPLOSION, &weakFxPos);
                 Effect_SpawnGlow_8006EDD8((Bytes8 *)&weakFxPos, 0, 0x300, 0);
                 SpecterLand_Room46Boss_SetState_8013EF00(0x18);
                 SpecterLand_Room46Boss_SetAnim_8013EF0C(o, 3);
@@ -1861,7 +1861,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
                 D_80141880_bossCtl.pushX = burstStage.vx / 32;
                 D_80141880_bossCtl.pushY = 0;
                 D_80141880_bossCtl.pushZ = burstStage.vz / 32;
-                Effect_Spawn_80069918(0x112, D_800B4E48_playerBodyPoint);
+                Effect_Spawn_80069918(EFFECT_FLASH_BLUE, D_800B4E48_playerBodyPoint);
             }
 
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);

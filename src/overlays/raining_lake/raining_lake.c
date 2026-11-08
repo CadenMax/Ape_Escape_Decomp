@@ -391,7 +391,7 @@ void ZakoAI_Type28_ShotTrail_8013D9CC(ZakoType28Shot *shot) {
     pos[0] = shot->x;
     pos[1] = shot->y;
     pos[2] = shot->z;
-    Effect_Spawn_80069918(4, pos);
+    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, pos);
 }
 
 void ZakoAI_Type28_ShotBurst_8013DA0C(ZakoType28Shot *shot) {
@@ -412,8 +412,8 @@ void ZakoAI_Type28_ShotBurst_8013DA0C(ZakoType28Shot *shot) {
         i += 1;
     } while (i < 0x10);
 
-    Effect_Spawn_80069918(5, pos);
-    Effect_Spawn_80069918(0x108, pos);
+    Effect_Spawn_80069918(EFFECT_PUFF, pos);
+    Effect_Spawn_80069918(EFFECT_RAYS, pos);
 }
 
 void ZakoAI_Type28_UpdateShots_8013DA94(void) {
@@ -460,7 +460,7 @@ void ZakoAI_Type28_UpdateShots_8013DA94(void) {
 }
 
 void ZakoAI_Type28_SpawnEffect_8013DC70(int z) {
-    Zako_SpawnEffect_80057524((Zako *)z, 0x106, 0, 0, 0);
+    Zako_SpawnEffect_80057524((Zako *)z, EFFECT_FLASH_WHITE, 0, 0, 0);
 }
 
 void ZakoAI_Type28_CheckSpikeHit_8013DC9C(Zako *z) {

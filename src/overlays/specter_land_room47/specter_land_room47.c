@@ -155,7 +155,7 @@ void SpecterLand_BurstFlashRings_8013D180(Zako *e, s32 dx, s32 dy, s32 dz) {
     pos.vx = e->posX + dx;
     pos.vy = e->posY + dy;
     pos.vz = e->posZ + dz;
-    Effect_Spawn_80069918(0x113, &pos);
+    Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &pos);
 
     for (i = 0; i < 3; i++) {
         dir.vx = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 4) & 0xFF0;
@@ -219,7 +219,7 @@ void ZakoAI_Type5F_Explode_8013D43C(Zako *z) {
     pos[0] = z->posX;
     pos[1] = z->posY;
     pos[2] = z->posZ;
-    Effect_Spawn_80069918(0x102, pos);
+    Effect_Spawn_80069918(EFFECT_EXPLOSION, pos);
     Obj_PlaySE_80055424(z, 0x6E);
     Zako_AddHitSphere_8005815C(z, 0x12C, z->rootTrans[0], z->rootTrans[1] - 0x64, z->rootTrans[2], 0x201, 0x201);
     Zako_Kill_80051EB8(z, 1);
@@ -644,7 +644,7 @@ void ZakoAI_Type56_SatelliteExplode_8013E3B8(Type56Satellite *sat) {
     pos[0] = sat->posX;
     pos[1] = sat->posY;
     pos[2] = sat->posZ;
-    Effect_Spawn_80069918(0x102, pos);
+    Effect_Spawn_80069918(EFFECT_EXPLOSION, pos);
     Sound_PlaySE_800878D0(0x6E);
     Zako_AddHitSphere_8005815C((Zako *)sat, 0x12C, sat->rootTrans[0], (s16)(sat->rootTrans[1] - 0x64), sat->rootTrans[2], 0x201, 0x201);
     ZakoAI_Type56_SatelliteRemoveCollision_8013E27C(sat);
@@ -734,7 +734,7 @@ void ZakoAI_Type56_SatelliteEmerge_8013E650(Zako *boss, s32 framesLeft) {
         pos.x = p->posX;
         pos.y = p->posY;
         pos.z = p->posZ;
-        Effect_Spawn_80069918(5, &pos);
+        Effect_Spawn_80069918(EFFECT_PUFF, &pos);
         ZakoAI_Type56_SatelliteAddCollision_8013E2C4(p);
         p->timer = idx * 0x33;
     }
@@ -753,7 +753,7 @@ void ZakoAI_Type56_SatellitesExplodeAll_8013E730(void) {
 // ---- Zako type 0x39 -------------------------------------------------------
 
 void ZakoAI_Type39_SignalFightEnd_8013E7A0(void) {
-    Mechanism_Signal_8005B8A0(6, 0, 0);
+    Mechanism_Signal_8005B8A0(MECH_SIGNAL_SET_UNKE, 0, 0);
 }
 
 // ---- Zako type 0x56 -------------------------------------------------------
@@ -785,7 +785,7 @@ void ZakoAI_Type56_SpawnType39_8013E83C(Zako *z) {
 }
 
 void ZakoAI_Type56_SignalDefeated_8013E864(void) {
-    Mechanism_Signal_8005B8A0(11, 1, 0);
+    Mechanism_Signal_8005B8A0(MECH_SIGNAL_START, 1, 0);
 }
 
 void ZakoAI_Type56_Remove_8013E88C(Zako *z) {
@@ -948,7 +948,7 @@ void ZakoAI_Type56_Init_8013ED4C(Zako *actor)
     D_80140D40_hittable = 1;
     D_80140D44_rearmTimer = 0;
     D_80140D48_type39Spawned = 0;
-    actor->flags.w = (actor->flags.w & ~ZAKO_FLAG_HITTABLE) | 0x200000;
+    actor->flags.w = (actor->flags.w & ~ZAKO_FLAG_HITTABLE) | ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     D_80140D00_upperCollider.radius = 160;
     D_80140D00_upperCollider.height = 360;
     D_80140D00_upperCollider.attack = 1;
@@ -1139,7 +1139,7 @@ void ZakoAI_Type39_Dust_8013F450(Zako *z) {
     pos.vx = z->posX;
     pos.vy = z->posY;
     pos.vz = z->posZ;
-    Effect_Spawn_80069918(5, &pos);
+    Effect_Spawn_80069918(EFFECT_PUFF, &pos);
 }
 
 // Called through a cast where the bytes need it: calls that pass no arguments.
@@ -1303,7 +1303,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
                 v.y = z->posY - (D_800AE9D0_rand1 >> 8);
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 v.z = z->posZ + (((D_800AE9D0_rand1 >> 8) - 0x80) * 2);
-                Effect_Spawn_80069918(6, &v);
+                Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &v);
             }
 
             v.x = z->posX + z->dir.vx / 16;
@@ -1348,7 +1348,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 v.z = z->posZ + (((D_800AE9D0_rand1 >> 8) - 0x80) * 4);
                 Effect_Spawn_80069918(0x16, &v);
-                Effect_Spawn_80069918(6, &v);
+                Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &v);
             }
 
             v.x = z->posX;
@@ -1394,7 +1394,7 @@ void ZakoAI_Type22_Dust_8013FEB0(Zako *z) {
     pos.vx = z->posX;
     pos.vy = z->posY;
     pos.vz = z->posZ;
-    Effect_Spawn_80069918(4, &pos);
+    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &pos);
 }
 
 void ZakoAI_Type22_PickOrbitSide_8013FEF0(Zako *self) {

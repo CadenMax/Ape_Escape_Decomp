@@ -1128,7 +1128,7 @@ void SpecterLand_Room56Boss_LaunchMortar_8013F0A4(Room56BossPart *self) {
             r = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = r;
             p->vy = 0xFFA0 - ((r >> 8) & 0x3F);
-            Effect_Spawn_80069918(0x112, &p->x);
+            Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &p->x);
             return;
         }
     }
@@ -1181,7 +1181,7 @@ void SpecterLand_Room56Boss_UpdateMortars_8013F198(void) {
                 p->y = -0x3020;
                 p->state = 3;
                 p->timer = 0x28;
-                Effect_Spawn_80069918(0x112, &p->x);
+                Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &p->x);
                 Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
                 Sound_PlaySE_800878D0(0x4D);
             }
@@ -1263,7 +1263,7 @@ void SpecterLand_Room56Boss_KnockbackPlayer_8013F598(Room56BossPart *self) {
             ringPos.vx = 0;
             ringPos.vz = 0x10B8;
             Effect_SpawnRings_800702E4(&ringPos, (RingEffect *)D_8014420C_knockbackRing, 1, 0, 0);
-            Effect_Spawn_80069918(0x112, D_800B4E48_playerBodyPoint);
+            Effect_Spawn_80069918(EFFECT_FLASH_BLUE, D_800B4E48_playerBodyPoint);
             Sound_PlaySE_800878D0(0x82);
             Sound_PlaySE_800878D0(0x4B);
         }
@@ -1294,7 +1294,7 @@ void SpecterLand_Room56Boss_DetachPart_8013F78C(Room56BossPart *part, s16 velX, 
     dir[1] = ((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 4) & 0xFF0;
     dir[2] = ((D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1) >> 4) & 0xFF0;
     Effect_SpawnRings_800702E4(pos, (RingEffect *)D_80144068_impactRing, 1, 0, (SVECTOR *)dir);
-    Effect_Spawn_80069918(0x109, pos);
+    Effect_Spawn_80069918(EFFECT_RAYS_2, pos);
 }
 
 void SpecterLand_Room56Boss_InitDrones_8013F86C(void) {
@@ -1372,7 +1372,7 @@ void SpecterLand_Room56Boss_ExplodeDrones_8013F9FC(void) {
     i = 0;
     p = D_80144AA8_drones;
     do {
-        Effect_Spawn_80069918(0x102, &p->base);
+        Effect_Spawn_80069918(EFFECT_EXPLOSION, &p->base);
         Effect_SpawnGlow_8006EDD8((Bytes8 *)&p->base, 0, 0x200, 0);
 
         for (j = 0; j < 0xC; j++) {
@@ -1417,15 +1417,15 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
             }
 
             if ((o->timer & 7) == 0) {
-                Effect_Spawn_80069918(0x112, &o->cur);
+                Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &o->cur);
             }
 
             if (o->timer >= 9) {
                 for (k = 0x14; k > 0; k--) {
-                    Effect_Spawn_80069918(6, &o->cur);
+                    Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &o->cur);
                 }
 
-                Effect_Spawn_80069918(0x112, &o->cur);
+                Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &o->cur);
                 Effect_SpawnRings_800702E4(&o->cur, (RingEffect *)D_80144014_blastRing, 1, 0, &o->dir);
                 o->state = 2;
                 o->timer = 0;
@@ -1867,7 +1867,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
         if (++D_80144BE8_bossCtl.timer < 0x2D) {
             for (i = 0; i < 2; i++) {
                 *v = D_80144460_bossParts[i + 3].tip;
-                Effect_Spawn_80069918(6, v);
+                Effect_Spawn_80069918(EFFECT_PUFF_LARGE, v);
 
                 if (((RND() >> 8) & 3) == 0) {
                     Effect_SpawnChunks_80070310(v, (ChunkParams *)D_80144378_armChunks);
@@ -1886,7 +1886,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
                 v->vx = ((RND() >> 8) - 0x7F) << 4;
                 v->vy = -0x3000;
                 v->vz = 0xEB8 - ((RND() >> 5) & 0x7F8);
-                Effect_Spawn_80069918(6, v);
+                Effect_Spawn_80069918(EFFECT_PUFF_LARGE, v);
             }
 
             v->vy = -0x3000;
@@ -2004,7 +2004,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
             fxOrigin.vy = -0x3300;
             fxOrigin.vx = 0;
             fxOrigin.vz = 0xEB8;
-            Effect_Spawn_80069918(0x105, &fxOrigin);
+            Effect_Spawn_80069918(EFFECT_FLASH_YELLOW, &fxOrigin);
             Effect_SpawnGlow_8006EDD8((Bytes8 *)&fxOrigin, 0, 0x3E8, 0);
             SpecterLand_Room56Boss_SpawnShardBurst_8013D4A4(&fxOrigin);
             Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
@@ -2036,10 +2036,10 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
             blastPos.vy = -0x3370;
             blastPos.vx = 0;
             blastPos.vz = 0xEB8;
-            Effect_Spawn_80069918(0x105, &blastPos);
+            Effect_Spawn_80069918(EFFECT_FLASH_YELLOW, &blastPos);
             Effect_SpawnGlow_8006EDD8((Bytes8 *)&blastPos, 0, 0x640, 0);
             SpecterLand_Room56Boss_SpawnShardBurst_8013D4A4(&blastPos);
-            Effect_Spawn_80069918(0x109, &blastPos);
+            Effect_Spawn_80069918(EFFECT_RAYS_2, &blastPos);
             Camera_Shake_80048A20(CAMERA_SHAKE_LARGE);
             SpecterLand_Room56Boss_RumbleStrong_8013D9DC();
             memset(&toPlayer, 0, 8);
@@ -2075,7 +2075,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
             o->posY += o->velY;
             o->posZ += o->velZ;
             o->velY += 0xB;
-            Effect_Spawn_80069918(6, &o->base);
+            Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &o->base);
 
             if (D_80144BE8_bossCtl.frameCount & 1) {
                 Effect_SpawnFrom_8006974C(0xCD, (Vec3s *)&o->base, D_80143F00_effectScripts, 0);
@@ -2104,7 +2104,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
                 v->vy -= 0x60;
                 Effect_SpawnRings_800702E4(v, &D_801440BC_partLandRing[-1], 2, (RND() >> 8) & 3, 0); // = D_80144068_impactRing
                 Effect_SpawnGlow_8006EDD8((Bytes8 *)v, 0, 0x578, 0);
-                Effect_Spawn_80069918(0x109, &o->base);
+                Effect_Spawn_80069918(EFFECT_RAYS_2, &o->base);
 
                 for (j = 0; j < 0xF; j++) {
                     Effect_SpawnFrom_8006974C(0xCD, (Vec3s *)v, D_80143F00_effectScripts, 0);
@@ -2152,7 +2152,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
             }
 
             if (!((RND() >> 8) & 1)) {
-                Effect_Spawn_80069918(7, &fxOrigin);
+                Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &fxOrigin);
                 Effect_Spawn_80069918(0x31, &fxOrigin);
             }
 
@@ -2173,7 +2173,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
                 if (o != D_80144BE8_bossCtl.armPart || (h->attack & 0xFF00) == 0xD00 || (h->attack & 0xFF00) == 0xF00
                     || (u32)(D_80144BE8_bossCtl.state - 0xA) >= 2 || k2 != 1) {
                     D_80144BE8_bossCtl.hitTimer = 0xC;
-                    Effect_Spawn_80069918(0x109, &o->tip);
+                    Effect_Spawn_80069918(EFFECT_RAYS_2, &o->tip);
                     Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
                     Sound_PlaySE_800878D0(0x60);
                     SpecterLand_Room56Boss_RumbleStrong_8013D9DC();
@@ -2186,7 +2186,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
                     SpecterLand_Room56Boss_SetAnim_801406F8(i + 0xB);
                     D_80144BE8_bossCtl.hitTimer = 0x1E;
                     D_80144BE8_bossCtl.state = 0xC;
-                    Effect_Spawn_80069918(0x105, &tipPos);
+                    Effect_Spawn_80069918(EFFECT_FLASH_YELLOW, &tipPos);
                     Effect_SpawnGlow_8006EDD8((Bytes8 *)&tipPos, 0, 0x300, 0);
                     SpecterLand_Room56Boss_SpawnShardBurst_8013D4A4(&tipPos);
                     Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
@@ -2389,7 +2389,7 @@ void SpecterLand_Room56Boss_RestoreFloor_801423E8(void) {
 
     for (i = 0; i < 3; i++) {
         D_80145430_floorSections[i].state = 1;
-        Mechanism_Signal_8005B8A0(9, i + 1, 0);
+        Mechanism_Signal_8005B8A0(MECH_SIGNAL_SET_STATE, i + 1, 0);
     }
 
     D_80145430_floorSections[0].x = 0;
@@ -2473,7 +2473,7 @@ void SpecterLand_Room56Boss_UpdateFloorSections_801425EC(void) {
             break;
         case 2:
             if (--e->blink == 0) {
-                Mechanism_Signal_8005B8A0(9, i + 1, 3);
+                Mechanism_Signal_8005B8A0(MECH_SIGNAL_SET_STATE, i + 1, 3);
                 e->state = 0;
                 e->brokenTimer = 0xB4;
 
@@ -2497,7 +2497,7 @@ void SpecterLand_Room56Boss_UpdateFloorSections_801425EC(void) {
 
                 Sound_PlaySE_800878D0(0x6C);
             } else {
-                Mechanism_Signal_8005B8A0(9, i + 1, e->blink & 1);
+                Mechanism_Signal_8005B8A0(MECH_SIGNAL_SET_STATE, i + 1, e->blink & 1);
 
                 for (k = 0; k < 4; k++) {
                     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -2505,16 +2505,16 @@ void SpecterLand_Room56Boss_UpdateFloorSections_801425EC(void) {
                     v.vy = e->y;
                     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                     v.vz = e->z + ((D_800AE9D0_rand1 >> 8) - 0x80) * 12;
-                    Effect_Spawn_80069918(6, &v);
+                    Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &v);
                 }
             }
             break;
         case 3:
             if (--e->blink == 0) {
-                Mechanism_Signal_8005B8A0(9, i + 1, 0);
+                Mechanism_Signal_8005B8A0(MECH_SIGNAL_SET_STATE, i + 1, 0);
                 e->state = 1;
             } else {
-                Mechanism_Signal_8005B8A0(9, i + 1, (e->blink & 1) | 2);
+                Mechanism_Signal_8005B8A0(MECH_SIGNAL_SET_STATE, i + 1, (e->blink & 1) | 2);
             }
             break;
         }
@@ -2754,10 +2754,10 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
             fxPos.vy = -0x3000 - (RND() >> 8) * 3;
             fxPos.vz = o->posZ - (RND() >> 8);
             Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&fxPos);
-            Effect_Spawn_80069918(7, &fxPos);
+            Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &fxPos);
 
             if ((D_80144BE8_bossCtl.timer & 7) == 0) {
-                Effect_Spawn_80069918(0x109, &fxPos);
+                Effect_Spawn_80069918(EFFECT_RAYS_2, &fxPos);
             }
         }
 
@@ -2880,7 +2880,7 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
 
             if ((h->attack & 0xFF00) == 0xD00 || (h->attack & 0xFF00) == 0xF00) {
                 D_80144BE8_bossCtl.hitTimer = 0x1E;
-                Effect_Spawn_80069918(0x109, &fxPos);
+                Effect_Spawn_80069918(EFFECT_RAYS_2, &fxPos);
                 Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
                 Sound_PlaySE_800878D0(0x60);
                 SpecterLand_Room56Boss_RumbleStrong_8013D9DC();
@@ -2888,7 +2888,7 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
                 D_80144BE8_bossCtl.hitTimer = 0x3C;
                 D_80144BE8_bossCtl.state = 7;
                 SpecterLand_Room56Boss_SetAnim_801406F8(8);
-                Effect_Spawn_80069918(0x105, &fxPos);
+                Effect_Spawn_80069918(EFFECT_FLASH_YELLOW, &fxPos);
                 Effect_SpawnGlow_8006EDD8((Bytes8 *)&fxPos, 0, 0x300, 0);
                 SpecterLand_Room56Boss_SpawnShardBurst_8013D4A4(&fxPos);
                 Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);

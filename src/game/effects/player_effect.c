@@ -317,7 +317,7 @@ void Effect_UpdateLightColumn_8006B1C8(void) {
         pos.vy = D_800BAE28_lightColumn.vec.vy - ((D_800AE9D0_rand1 >> 8) * 2);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         pos.vz = D_800BAE28_lightColumn.vec.vz + ((D_800AE9D0_rand1 >> 8) - 128);
-        Effect_Spawn_80069918(5, &pos);
+        Effect_Spawn_80069918(EFFECT_PUFF, &pos);
         Effect_Spawn_80069918(0x2B, &pos);
     }
 }
@@ -333,7 +333,7 @@ void Effect_StartLightColumn_8006B37C(Bytes8 *pos) {
         i++;
     } while (i < 0x28);
 
-    Effect_Spawn_80069918(0x112, pos);
+    Effect_Spawn_80069918(EFFECT_FLASH_BLUE, pos);
     Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_800B1D08_ringTemplate1, 2, 0, 0);
     ((LightColumnBytes *)&D_800BAE28_lightColumn)->pos = *pos;
     D_800BAE28_lightColumn.timer = 0x10F;
@@ -343,7 +343,7 @@ void Effect_StartLightColumn_8006B37C(Bytes8 *pos) {
 
 // Effect 0x113 at the given point.
 void Effect_Hit_8006B42C(s32 pos) {
-    Effect_Spawn_80069918(0x113, (void *)pos);
+    Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, (void *)pos);
 }
 
 // Explosion at (x, y, z): effect 0x10D, a kind-0 glow (Effect_SpawnGlow_8006EDD8, radius 0x320), two ring templates from D_800B1FFC_explosionDisc (Effect_SpawnRings_800702E4, the second 0x20 higher), 16 x effect 0x17, 16 scattered effect 7, Camera_Shake(1). Callers include Monkey_Explode_80036CA4, Player_SetMode_8007B3D4 (mode 1 with D_800B4E84_vehicle's hp at 0), the tank idle updates, the Specter Land / TV Tower / Final Get bosses, zako types 0x3F/0x42/0x6A/0x6B and Cryptic Relics' breakable mechanism.
@@ -354,7 +354,7 @@ void Effect_Explosion_8006B450(s16 x, s16 y, s16 z) {
     pos.vx = x;
     pos.vy = y;
     pos.vz = z;
-    Effect_Spawn_80069918(0x10D, &pos);
+    Effect_Spawn_80069918(EFFECT_EXPLOSION_2, &pos);
     Effect_SpawnGlow_8006EDD8((Bytes8 *)&pos, 0, 0x320, 0);
     Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1FFC_explosionDisc[0], 1, 0, 0);
     pos.vy -= 0x20;
@@ -372,7 +372,7 @@ void Effect_Explosion_8006B450(s16 x, s16 y, s16 z) {
         pos.vy = y - (D_800AE9D0_rand1 >> 8);
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         pos.vz = (z + (D_800AE9D0_rand1 >> 8)) - 0x80;
-        Effect_Spawn_80069918(7, &pos);
+        Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &pos);
     }
 
     Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
@@ -411,7 +411,7 @@ void Player_SpawnGroundEffect_8006B710(void) {
     buf[0] = D_800EC2A0_player.posX;
     buf[1] = Ground_GetHeight_80043420(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     buf[2] = D_800EC2A0_player.posZ;
-    Effect_Spawn_80069918(5, buf);
+    Effect_Spawn_80069918(EFFECT_PUFF, buf);
 }
 
 // PlayerScript_Empty_8006B764 - verified byte-identical
@@ -435,7 +435,7 @@ void Player_SpawnPuff_8006B76C(void) {
         pos.vy = D_800EC2A0_player.posY - 0x20;
         pos.vz = D_800EC2A0_player.posZ - (D_800EC2A0_player.moveZ * 2);
         effectPos = pos;
-        Effect_Spawn_80069918(4, &effectPos);
+        Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &effectPos);
     }
 }
 
@@ -475,7 +475,7 @@ void Player_SplashIn_8006B8A8(void) {
         tmp.vy = D_800BAE38_playerEffect.surfaceY;
         tmp.vz = D_800EC2A0_player.posZ;
         pos = tmp;
-        Effect_Spawn_80069918(0x100, &pos);
+        Effect_Spawn_80069918(EFFECT_SPLASH, &pos);
         Sound_PlaySE_800878D0(SE_SPLASH);
         D_800BAE38_playerEffect.dripTimer = 0;
         D_800BAE38_playerEffect.splashTimer = D_800EC2A0_player.moveY / 2;
@@ -493,7 +493,7 @@ void Player_SplashOut_8006B9B0(void) {
     pos.vx = D_800EC2A0_player.posX;
     pos.vy = D_800BAE3C_waterEffectSurfaceY;
     pos.vz = D_800EC2A0_player.posZ;
-    Effect_Spawn_80069918(0x101, &pos);
+    Effect_Spawn_80069918(EFFECT_SPLASH_2, &pos);
     speed = D_800EC2A0_player.moveY;
     if (speed < 0) {
         speed = -speed;
@@ -555,7 +555,7 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
                     pos2.vy = D_800BAE38_playerEffect.surfaceY;
                     pos2.vz = D_800EC2A0_player.posZ;
                     pos = pos2;
-                    Effect_Spawn_80069918(0x101, &pos);
+                    Effect_Spawn_80069918(EFFECT_SPLASH_2, &pos);
                     Sound_PlaySE_800878D0(0x9D);
                     D_800BAE38_playerEffect.dripTimer = 0;
                 }
@@ -791,7 +791,7 @@ void Player_UpdateHurtEffect_8006C394(void) {
         id = 0x1C;
 
         if (D_800BAE38_playerEffect.hurtTimer & 1) {
-            id = 7;
+            id = EFFECT_SMOKE_DARK;
         }
 
         Effect_Spawn_80069918(id, &pos);
@@ -828,7 +828,7 @@ void Player_TwoStepJumpBurst_8006C5EC(void) {
     Effect_SpawnRings_800702E4(&pos, (RingEffect *)D_800B1F54_twoStepJumpRing, 1, 0, &vec);
     i = 0;
     do {
-        Effect_Spawn_80069918(4, &pos);
+        Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &pos);
         Effect_Spawn_80069918(3, &pos);
         i++;
     } while (i < 2);
@@ -868,8 +868,8 @@ void Capture_UpdateEffects_8006C734(void) {
         }
 
         Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1BC0_captureStartRing, 1, 0, 0);
-        Effect_Spawn_80069918(0x112, &pos);
-        Effect_Spawn_80069918(0x108, &pos);
+        Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &pos);
+        Effect_Spawn_80069918(EFFECT_RAYS, &pos);
         Effect_SpawnGlow_8006EDD8((Bytes8 *)&pos, 1, -600, 0);
         Sound_PlaySE_800878D0(SE_CAPTURE_1);
         Sound_PlaySE_800878D0(0x37);
@@ -892,9 +892,9 @@ void Capture_UpdateEffects_8006C734(void) {
             Effect_Spawn_80069918(0x29, &pos);
         }
 
-        Effect_Spawn_80069918(0x112, &pos);
-        Effect_Spawn_80069918(0x109, &pos);
-        Effect_Spawn_80069918(0x108, &pos);
+        Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &pos);
+        Effect_Spawn_80069918(EFFECT_RAYS_2, &pos);
+        Effect_Spawn_80069918(EFFECT_RAYS, &pos);
         Effect_SpawnRings_800702E4(&pos, &D_800B1A1C_captureEndColumn[0], 1, 2, 0);
         Effect_SpawnRings_800702E4(&pos, &D_800B1A1C_captureEndColumn[1], 1, 0, 0);
         Sound_PlaySE_800878D0(SE_CAPTURE_5);
@@ -934,7 +934,7 @@ void Player_WarpInEffects_8006C98C(void) {
         }
 
         if ((t & 3) == 0) {
-            Effect_Spawn_80069918(0x112, p);
+            Effect_Spawn_80069918(EFFECT_FLASH_BLUE, p);
         }
     }
 
@@ -985,7 +985,7 @@ void Player_WarpOutEffects_8006CC88(void) {
     p = &D_800B4E48_playerBodyPoint;
 
     if (t < 8 && (t & 3) == 0) {
-        Effect_Spawn_80069918(0x112, p);
+        Effect_Spawn_80069918(EFFECT_FLASH_BLUE, p);
     }
 
     if (t == 1) {
@@ -1049,7 +1049,7 @@ void Propeller_FlightParticles_8006CF50(void) {
     Effect_Spawn_80069918(0x30, pos);
 
     if (!(D_800EC410_game.frame & 3)) {
-        Effect_Spawn_80069918(4, pos);
+        Effect_Spawn_80069918(EFFECT_PUFF_SMALL, pos);
     }
 }
 

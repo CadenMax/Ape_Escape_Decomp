@@ -204,7 +204,7 @@ s32 MessageObj_Update_80091258(Mechanism *e) {
     case 1:
         if (dist < e->unkE && ent->contact >= 0 && e->unk10 == 0) {
             MessageObj_Activate_80071814(e->unk14, e->unk12);
-            Effect_SpawnXYZ_80069944(0x112, ent->x, ent->y - 0xBE, ent->z);
+            Effect_SpawnXYZ_80069944(EFFECT_FLASH_BLUE, ent->x, ent->y - 0xBE, ent->z);
         }
         break;
     case 2:
@@ -214,7 +214,7 @@ s32 MessageObj_Update_80091258(Mechanism *e) {
             e->state = 0;
         } else if (ent->contact >= 0) {
             MessageObj_Activate_80071814(e->unk14, e->unk12);
-            Effect_SpawnXYZ_80069944(0x112, ent->x, ent->y - 0xBE, ent->z);
+            Effect_SpawnXYZ_80069944(EFFECT_FLASH_BLUE, ent->x, ent->y - 0xBE, ent->z);
         }
         break;
     }

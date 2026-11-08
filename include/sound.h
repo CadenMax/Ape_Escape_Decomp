@@ -471,6 +471,14 @@ extern s32 Sound_GetSEInfo_80088620(s32 id, s32 *prog, s32 *key);
 extern u8 Snd_LerpU8_800A0BEC(u8 arg0, u8 arg1, s32 arg2, u8 arg3);
 #endif
 
+// Reverb modes: Sony's SPU_REV_MODE_* (LIBSPU.H), the Snd_SetReverbType_800A2110 argument (also in the MINI1 and MINI2
+// driver copies). The game's 33-halfword table D_800B4290_sndReverbTable holds, row for row, Sony's libspu presets in
+// mode order: the nine rows are byte-consecutive in Psy-Q 4.5 LIBSPU.LIB (ROOM .. PIPE, row n = mode n; checked
+// 2026-11-08, record in experiments/runtime/verify/2026-11-08-constants-round17/). Only the modes the code names here.
+#define SPU_REV_MODE_STUDIO_C 4     // the mode the game sets (Sound_Init_80086110 and the minigame mains)
+#define SPU_REV_MODE_ECHO 7         // Snd_SetReverbDelay_800A2264 / Snd_SetReverbFeedback_800A230C act only with mode ECHO or DELAY
+#define SPU_REV_MODE_DELAY 8
+
 // Sound_StopAndUnload_800870A8's modes. Code-proof (sound.c; verified.tsv 800870A8): every mode stops the BGM
 // sequence first; 0 then closes it, clears the loop table, stops every SE and closes sound banks 0-2; 1 does the same
 // but keeps bank 0; 2 does nothing more; 3 only closes the sequence.

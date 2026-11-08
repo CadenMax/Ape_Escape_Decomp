@@ -14,6 +14,7 @@
 #include "skiracer.h"
 #include "libgpu.h"
 #include "ski.h"
+#include "sound.h"
 #include "minigame_pad.h"
 #include "pad.h"
 #include "libetc.h"
@@ -280,7 +281,7 @@ s32 Ski_Main_801200C0(void) {
     Snd_SetTickRate_80133A78(1);
     Snd_SetMono_80133A6C(0);
     Snd_SetMasterVolume_80133BB8(0x7F, 0x7F);
-    Snd_SetReverbType_80133808(4);
+    Snd_SetReverbType_80133808(SPU_REV_MODE_STUDIO_C);
     Snd_SetReverbDepth_801338CC(0, 0);
     Snd_SetReverbDelay_8013395C(0);
     Snd_SetReverbFeedback_80133A04(0);

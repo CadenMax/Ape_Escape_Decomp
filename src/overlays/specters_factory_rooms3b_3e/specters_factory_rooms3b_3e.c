@@ -403,7 +403,7 @@ void ZakoAI_Type3F_ShotTrail_8013D810(Type3FUpdateShotsShot *pos) {
     v.vx = pos->x;
     v.vy = pos->y;
     v.vz = pos->z;
-    Effect_Spawn_80069918(4, &v);
+    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &v);
 }
 
 void ZakoAI_Type3F_ShotBurst_8013D850(Vec3s *pos) {
@@ -412,7 +412,7 @@ void ZakoAI_Type3F_ShotBurst_8013D850(Vec3s *pos) {
     v.x = pos->x;
     v.y = pos->y;
     v.z = pos->z;
-    Effect_Spawn_80069918(0x102, &v);
+    Effect_Spawn_80069918(EFFECT_EXPLOSION, &v);
 }
 
 void ZakoAI_Type3F_EndShot_8013D890(Type3FEndShotActor* actor,s32 enabled) {
@@ -746,7 +746,7 @@ void ZakoAI_Type3F_UpdateDebris_8013E674(Zako *z) {
         if (z->homeY < o->y) {
             o->active = 0;
             pos.vy = z->homeY - 0x32;
-            Effect_Spawn_80069918(0x102, &pos);
+            Effect_Spawn_80069918(EFFECT_EXPLOSION, &pos);
             Obj_PlaySE_80055424(z, 0x6E);
             continue;
         }
@@ -760,7 +760,7 @@ void ZakoAI_Type3F_UpdateDebris_8013E674(Zako *z) {
             Model_PoseBones_800157A0((SkinnedModel *)o, 3);
             Model_ProjectVerts_80016A80((SkinnedModel *)o);
             Model_DrawEnvOrLit_80016EDC((D_800EC410_game.db[D_800EC410_game.bufIdx].ot), D_800E7DC0_projVerts, (SkinnedModel *)o);
-            Effect_Spawn_80069918(7, &pos);
+            Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &pos);
             Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&pos);
         }
     }
@@ -1004,7 +1004,7 @@ void ZakoAI_Type3F_DamageEffect7_8013F058(Zako *actor, s32 behind) {
     RAND2_VIA_RAND1 = r;
     pos[1] = actor->posY - (r >> 8) - 0xC8;
     pos[2] = actor->posZ + ((rsin(angle) * 256) >> 12);
-    Effect_Spawn_80069918(7, pos);
+    Effect_Spawn_80069918(EFFECT_SMOKE_DARK, pos);
 }
 
 void ZakoAI_Type3F_DamageSparks_8013F1C0(Zako *z) {
@@ -1182,7 +1182,7 @@ void ZakoAI_Type3F_DeathBursts_8013F860(Zako *z) {
         pos.x = z->posX + ((rcos(angle) << 8) >> 12);
         pos.y = z->posY - (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9) + 0xFA);
         pos.z = z->posZ + ((rsin(angle) << 8) >> 12);
-        Effect_Spawn_80069918(0x102, &pos);
+        Effect_Spawn_80069918(EFFECT_EXPLOSION, &pos);
         Obj_PlaySE_80055424(z, 0x4D);
     }
 }
@@ -1209,7 +1209,7 @@ void ZakoAI_Type3F_Init_8013FA24(Zako *z) {
     z->attack = 0x800;
     z->collFlags = -0x3EFF;
     z->hitAnim = 1;
-    z->flags.w |= 0x200000;
+    z->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     z->drops = 6;
     z->flags.bits.b24 = 1;
     z->flags.w |= ZAKO_FLAG_HAS_ATTACH;

@@ -634,7 +634,7 @@ void ZakoAI_Type6A_UpdateParts_8013E010(Zako *self) {
         if (self->homeY < o->y) {
             o->active = 0;
             pos.vy = self->homeY - 0x32;
-            Effect_Spawn_80069918(0x102, &pos);
+            Effect_Spawn_80069918(EFFECT_EXPLOSION, &pos);
             Obj_PlaySE_80055424(self, 0x6E);
             continue;
         }
@@ -648,7 +648,7 @@ void ZakoAI_Type6A_UpdateParts_8013E010(Zako *self) {
             Model_PoseBones_800157A0((SkinnedModel *)o, 3);
             Model_ProjectVerts_80016A80((SkinnedModel *)o);
             Model_DrawEnvOrLit_80016EDC(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (SkinnedModel *)o);
-            Effect_Spawn_80069918(7, &pos);
+            Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &pos);
             Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&pos);
         }
     }
@@ -1011,7 +1011,7 @@ void ZakoAI_Type6A_DamageSmoke_8013EF18(Zako *z) {
     D_800AE9D2_rand2 = (D_800AE9D2_rand2 * 5) + 1;
     pos.vy = (z->posY - (D_800AE9D2_rand2 >> 8)) - 0x12C;
     pos.vz = z->posZ + ((rsin(angle) << 8) >> 12);
-    Effect_Spawn_80069918(7, &pos);
+    Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &pos);
 }
 
 void ZakoAI_Type6A_DamageZigzag_8013F01C(Zako *z) {
@@ -1089,7 +1089,7 @@ void ZakoAI_Type6A_DyingBlasts_8013F264(Zako *z) {
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
         pos.y = z->posY - ((D_800AE9D0_rand1 >> 9) + 0xFA);
         pos.z = z->posZ + ((rsin(ang) << 8) >> 12);
-        Effect_Spawn_80069918(0x102, &pos);
+        Effect_Spawn_80069918(EFFECT_EXPLOSION, &pos);
         Obj_PlaySE_80055424(z, 0x4D);
         Obj_PlaySE_80055424(z, 0x6C);
     }
@@ -1104,8 +1104,8 @@ void ZakoAI_Type6A_Init_8013F3D0(Zako *z) {
     z->drops = 6;
     z->weight = 7;
     z->unkDD = 1;
-    z->flags.w = (z->flags.w & 0xFCFFFFFF) | 0x1000000;
-    z->flags.w |= 0x200000;
+    z->flags.w = (z->flags.w & ~ZAKO_FLAG_HIT_KIND_MASK) | 0x1000000;
+    z->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     z->size = 0;
     z->flags.w &= ~ZAKO_FLAG_HITTABLE;
     z->life = 0x14;
@@ -1435,7 +1435,7 @@ void ZakoAI_Type67_StepEffects_8013FDE0(Zako *z) {
         }
 
         if (frame == 0x15) {
-            Zako_SpawnEffect_80057524(z, 5, 0, 0, 0);
+            Zako_SpawnEffect_80057524(z, EFFECT_PUFF, 0, 0, 0);
         }
     }
 }

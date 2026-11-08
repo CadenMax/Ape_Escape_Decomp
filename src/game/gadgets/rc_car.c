@@ -137,7 +137,7 @@ void RCCar_Update_80099588(void) {
                     pos.x = D_800F5AE0_rcCar.posX;
                     pos.y = D_800F5AE0_rcCar.posY;
                     pos.z = D_800F5AE0_rcCar.posZ;
-                    Effect_Spawn_80069918(0x102, &pos);
+                    Effect_Spawn_80069918(EFFECT_EXPLOSION, &pos);
                     RCCar_Remove_8009954C();
                     Sound_PlaySE_800878D0(0x79);
                 }
@@ -201,14 +201,14 @@ void RCCar_Update_80099588(void) {
         pos.z = D_800F5AE0_rcCar.posZ;
 
         if ((D_800F5AE0_rcCar.prevArea >> 12) != (D_800F5AE0_rcCar.area >> 12)) {
-            Effect_Spawn_80069918(0x100, &pos);
+            Effect_Spawn_80069918(EFFECT_SPLASH, &pos);
             Sound_PlaySE_800878D0(SE_SPLASH);
             D_800F5AE0_rcCar.areaTimer = 0;
         }
 
         D_800F5AE0_rcCar.areaTimer++;
         if ((s16)D_800F5AE0_rcCar.areaTimer >= 0x1F) {
-            Effect_Spawn_80069918(0x102, &pos);
+            Effect_Spawn_80069918(EFFECT_EXPLOSION, &pos);
             Sound_PlaySE_800878D0(0x79);
             RCCar_Remove_8009954C();
         } else if ((D_800EC410_game.frame & 7) == 0) {
@@ -221,7 +221,7 @@ void RCCar_Update_80099588(void) {
         shotPos.x = D_800F5AE0_rcCar.posX;
         shotPos.y = D_800F5AE0_rcCar.posY;
         shotPos.z = D_800F5AE0_rcCar.posZ;
-        Effect_Spawn_80069918(0x102, &shotPos);
+        Effect_Spawn_80069918(EFFECT_EXPLOSION, &shotPos);
         tmp.x = 0;
         tmp.y = 0;
         tmp.z = 0;
@@ -247,7 +247,7 @@ void RCCar_Update_80099588(void) {
         tmp.y = D_800F5AE0_rcCar.posY;
         tmp.z = D_800F5AE0_rcCar.posZ;
         shotPos = tmp;
-        Effect_Spawn_80069918(4, &shotPos);
+        Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &shotPos);
     }
 }
 

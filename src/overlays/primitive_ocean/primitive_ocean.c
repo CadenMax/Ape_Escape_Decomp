@@ -582,7 +582,7 @@ void ZakoAI_Type0A_FrontEffect_8013DF04(Zako *z) {
     pos.x = z->posX + ((z->dir.vx * 0x19) >> 9);
     pos.z = -0x8E4;
     pos.y = z->posZ + ((z->dir.vz * 0x19) >> 9);
-    Effect_Spawn_80069918(0x100, &pos);
+    Effect_Spawn_80069918(EFFECT_SPLASH, &pos);
     Obj_PlaySE_80055424(z, SE_ZAKO_TYPE0A_FRONT_EFFECT);
 }
 
@@ -853,7 +853,7 @@ void ZakoAI_Type1D_InitStats_8013E834(Zako *obj) {
     obj->flags.w &= ~0x10000;
     obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
     obj->hitAnim = 2;
-    obj->flags.w |= 0x200000;
+    obj->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     obj->drops = 0;
     obj->anim = 0;
     obj->animFrame = obj->animTable[0].start;
@@ -1041,7 +1041,7 @@ void ZakoAI_Type28_ShotSpawnEffect4_8013EFA4(Pos3 *src) {
     pos.x = src->x;
     pos.z = src->z;
     pos.y = src->y;
-    Effect_Spawn_80069918(4, &pos);
+    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &pos);
 }
 
 void ZakoAI_Type28_ShotBurst_8013EFE4(ZakoType28Shot *pos) {
@@ -1102,7 +1102,7 @@ void ZakoAI_Type28_UpdateShots_8013F044(void) {
 }
 
 void ZakoAI_Type28_SpawnEffect_8013F220(int z) {
-    Zako_SpawnEffect_80057524((Zako *)z, 0x106, 0, 0, 0);
+    Zako_SpawnEffect_80057524((Zako *)z, EFFECT_FLASH_WHITE, 0, 0, 0);
 }
 
 void ZakoAI_Type28_HitReaction_8013F24C(Zako *e) {
@@ -1412,7 +1412,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
             v.vx = (u16)obj->posX + (RAND1() - 0x80) * 2;
             v.vy = (u16)obj->posY - RAND1() - 0x64;
             v.vz = (u16)obj->posZ + (RAND1() - 0x80) * 2;
-            Effect_Spawn_80069918(7, &v);
+            Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &v);
         }
         break;
     case 5:

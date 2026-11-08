@@ -451,7 +451,7 @@ void Player_Update_800607E0(void) {
         D_800EC2A0_player.notInPit = 1;
     }
 
-    if ((D_800EC2A0_player.contact >> 28) == 8) {
+    if ((D_800EC2A0_player.contact >> 28) == CONTACT_NET) {
         SVECTOR shapePos; // written, never read
         CollisionShape *t = Collision_GetShape_800721D0(D_800EC2A0_player.contact);
         shapePos.vx = *(u16 *)&t->x;
@@ -1111,7 +1111,7 @@ void Player_Update_800607E0(void) {
                     c.vy = D_800EC2A0_player.posY;
                     c.vz = D_800EC2A0_player.posZ;
                     b = c;
-                    Effect_Spawn_80069918(4, &b);
+                    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &b);
                 }
             }
 
@@ -1123,7 +1123,7 @@ void Player_Update_800607E0(void) {
                 c2.vy = D_800EC2A0_player.posY - rsin(D_800EC410_game.frame * 360) / 32 - 0x80;
                 c2.vz = D_800EC2A0_player.posZ + rcos(D_800EC410_game.frame * 360) / 32;
                 b2 = c2;
-                Effect_Spawn_80069918(0x103, &b2);
+                Effect_Spawn_80069918(EFFECT_STAR_BURST, &b2);
             }
 
             D_800EC2A0_player.surface = surface;
@@ -1280,7 +1280,7 @@ L62CC8:
                     f->y = D_800F51E0_gadgets.netPos.vy;
                     f->z = D_800F51E0_gadgets.netPos.vz;
                     f->radius = 0x80;
-                    Collision_Set_80071EA4(8, f, (CollisionOwner *)&D_800EC2A0_player);
+                    Collision_Set_80071EA4(COLLISION_NET, f, (CollisionOwner *)&D_800EC2A0_player);
                     f->attack = 0x100;
                     f->flags = 0;
                 }
@@ -1600,7 +1600,7 @@ void Player_TryLedgeGrab_80063F24(void) {
         return;
     }
 
-    if ((D_800EC2A0_player.contact >> 28) == 8) {
+    if ((D_800EC2A0_player.contact >> 28) == CONTACT_NET) {
         return;
     }
 
@@ -1841,7 +1841,7 @@ loop:
                         o3->y = pl->posY + sv.vy;
                         o3->z = pl->posZ + sv.vz;
                         o3->radius = q3->radius * 8;
-                        Collision_Set_80071EA4(8, o3, (CollisionOwner *)pl);
+                        Collision_Set_80071EA4(COLLISION_NET, o3, (CollisionOwner *)pl);
                         o3->attack = 0x100;
                         o3->flags = 0;
                     }
@@ -1856,7 +1856,7 @@ loop:
                         o7->y = cam->netPos.vy;
                         o7->z = cam->netPos.vz;
                         o7->radius = ((ScriptHitSphere *)(script + off))->radius * 8;
-                        Collision_Set_80071EA4(8, o7, (CollisionOwner *)pl);
+                        Collision_Set_80071EA4(COLLISION_NET, o7, (CollisionOwner *)pl);
                         o7->attack = 0x100;
                         o7->flags = 0;
                     }

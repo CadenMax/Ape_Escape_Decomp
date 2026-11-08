@@ -146,9 +146,15 @@ typedef struct OtTagBuf {
 
 // Game.transitionKind. 1 was watched in PCSX-Redux (docs/backlog.md, 2026-09-30): a stage started from the level
 // select runs kind 1, its timer 0x30 counting down while the picture fades in from black. 0 by the code: Transition_Update
-// does nothing for it and every finished transition stores it. Kinds 2-4 stay numbers (not yet seen in the game).
+// does nothing for it and every finished transition stores it. 2, 3 and 4 seen on 2026-11-08 (Game.transitionKind recorded,
+// experiments/runtime/verify/2026-11-08-constants-round17/T0-transition-kinds.json): 4 after a door (TRANSITION_DOOR_ENTERED, timer 24 -> 0,
+// Transition_DrawWipe_80079F2C), 2 going to the level select (timer counts up to 48, a fade), 3 going to a respawn (same fade;
+// 3 also unloads the sound before the screen is cleared, code-proof).
 #define TRANSITION_KIND_NONE 0
 #define TRANSITION_KIND_FADE_IN 1
+#define TRANSITION_KIND_FADE_OUT 2
+#define TRANSITION_KIND_FADE_OUT_RESPAWN 3
+#define TRANSITION_KIND_WIPE_IN 4
 
 
 #define CLEAR_STATUS_NONE 0

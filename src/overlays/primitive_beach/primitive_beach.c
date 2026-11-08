@@ -241,7 +241,7 @@ void ZakoAI_Type1D_InitStats_8013D5FC(Zako *obj) {
     obj->flags.w &= ~0x10000;
     obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
     obj->hitAnim = 2;
-    obj->flags.w |= 0x200000;
+    obj->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     obj->drops = 0;
     obj->anim = 0;
     obj->animFrame = obj->animTable[0].start;

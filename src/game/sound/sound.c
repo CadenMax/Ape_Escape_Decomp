@@ -224,7 +224,7 @@ s32 Sound_Init_80086110(void) {
     }
 
     Snd_SetSEVoiceLimit_800A206C(0xC);
-    Snd_SetReverbType_800A2110(4);
+    Snd_SetReverbType_800A2110(SPU_REV_MODE_STUDIO_C);
     Snd_SetReverbDepth_800A21D4(0xA, 0xA);
     Snd_SetInputEnable_800A29DC(1, 1);
     Snd_SetInputEnable_800A29DC(0, 0);
@@ -685,7 +685,7 @@ s32 Sound_LoadBank_80086D84(s32 bank) {
         while (Snd_IsDmaBusy_800A1D88() != 0) {
         }
 
-        Snd_SetReverbType_800A2110(4);
+        Snd_SetReverbType_800A2110(SPU_REV_MODE_STUDIO_C);
         Snd_SetReverbDepth_800A21D4(10, 10);
         D_800BF730_sound.bank[2] = handle;
 
@@ -874,7 +874,7 @@ s32 Sound_Shutdown_80087334(void) {
         }
     }
 
-    Snd_SetReverbType_800A2110(4);
+    Snd_SetReverbType_800A2110(SPU_REV_MODE_STUDIO_C);
     Snd_SetReverbDepth_800A21D4(0, 0);
     Snd_Shutdown_800A17F8();
     return 0;

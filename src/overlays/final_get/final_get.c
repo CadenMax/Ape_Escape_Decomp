@@ -751,7 +751,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
             e->timer--;
             if (e->timer == 0) {
                 e->state = 0;
-                Effect_Spawn_80069918(0x112, &e->pos);
+                Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &e->pos);
             } else if ((e->timer % 16) == 0) {
                 for (k = 16; k > 0; k--) {
                     Effect_SpawnFrom_8006974C(0xCA, (Vec3s *)&e->pos, D_80141F88_effectScripts, 0);
@@ -919,7 +919,7 @@ void FinalGet_CaptureSequence_8013EA9C(CameraActor *c) {
         sv.vx = o->posX;
         sv.vy = o->posY;
         sv.vz = o->posZ;
-        Effect_Spawn_80069918(0x113, &sv);
+        Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &sv);
         Effect_SpawnRings_800702E4(&sv, D_80142250_captureRings, 1, 0, 0);
         Effect_SpawnRings_800702E4(&sv, &D_80142250_captureRings[1], 2, 3, 0);
         Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
@@ -1203,7 +1203,7 @@ void FinalGet_BossUpdate_8013F464(void) {
         if (++D_80142320_bossCtl.timer >= 0xC) {
             FinalGet_EffectBurst_8013DFB0((s32)&D_80142310_bossCenter);
             FinalGet_SetBossState_8013F398(3);
-            Effect_Spawn_80069918(0x112, &D_80142310_bossCenter);
+            Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &D_80142310_bossCenter);
             D_80142320_bossCtl.timer = 0;
             Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_801420AC_burstRing, 2, 6, 0);
         }
@@ -1266,7 +1266,7 @@ void FinalGet_BossUpdate_8013F464(void) {
             D_80142320_bossCtl.timer = 0x78;
             Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142310_bossCenter, 1, 0x136, 0);
             FinalGet_ShockwaveFire_8013E044((UnkVec *)&D_80142310_bossCenter);
-            Effect_Spawn_80069918(0x112, &D_80142310_bossCenter);
+            Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &D_80142310_bossCenter);
             Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_801420AC_burstRing, 1, 0, &o->dir);
             ((void (*)(s32))FinalGet_LoopSEStop_8013D9E0)(0xAF);
             FinalGet_LoopSEStart_8013D9B8(0xB0);
@@ -1300,10 +1300,10 @@ void FinalGet_BossUpdate_8013F464(void) {
         vec.vy = D_80142310_bossCenter.vy + (((RND() >> 8) - 0x80) << 1);
         vec.vz = D_80142310_bossCenter.vz + ((RND() >> 8) - 0x80);
         Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&vec);
-        Effect_Spawn_80069918(7, &vec);
+        Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &vec);
 
         if (((RND() >> 8) & 7) == 0) {
-            Effect_Spawn_80069918(0x102, &vec);
+            Effect_Spawn_80069918(EFFECT_EXPLOSION, &vec);
             Sound_PlaySE_800878D0(0x6C);
         }
 
@@ -1537,7 +1537,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
                 p->state = 0;
                 p->pos.vy = -0xA20;
                 Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
-                Effect_Spawn_80069918(0x112, &p->pos);
+                Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &p->pos);
                 Effect_SpawnGlow_8006EDD8((Bytes8 *)&p->pos, 5, 0x12C, 0);
                 Effect_SpawnRings_800702E4((SVECTOR *)&p->pos, (RingEffect *)D_801421FC_orbBurstRing, 1, 0, 0);
                 Sound_PlaySE_800878D0(0x93);
@@ -1756,7 +1756,7 @@ void FinalGet_ShieldBreak_80140F08(FinalGetBoss *boss, SVECTOR *pos) {
     boss->shield = 0;
     boss->radius = 0x80;
     FinalGet_FloorDebrisSpawn_801407E4((Vec3u *)pos, 0x20);
-    Effect_Spawn_80069918(0x112, pos);
+    Effect_Spawn_80069918(EFFECT_FLASH_BLUE, pos);
     Sound_PlaySE_800878D0(0x92);
     Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
 }
@@ -2021,7 +2021,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
                 Collision_Remove_80072078((CollisionShape *)&o->posX);
                 FinalGet_SetBossAnim_8013F3A4(o, 5);
                 FinalGet_SetBossState_8013F398(0x1A);
-                Collision_Set_80071EA4(3, (CollisionShape *)&o->posX, (CollisionOwner *)o);
+                Collision_Set_80071EA4(COLLISION_NET_TARGET, (CollisionShape *)&o->posX, (CollisionOwner *)o);
                 o->collFlags = -0x8000;
                 o->radius = 0x80;
                 o->hitWord = 0;
@@ -2030,8 +2030,8 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
 
             FinalGet_RumbleStrong_8013D89C();
         } else {
-            Effect_Spawn_80069918(0x112, &D_80142318_bossCenterP2);
-            Effect_Spawn_80069918(0x109, &D_80142318_bossCenterP2);
+            Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &D_80142318_bossCenterP2);
+            Effect_Spawn_80069918(EFFECT_RAYS_2, &D_80142318_bossCenterP2);
             Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142318_bossCenterP2, 1, 0x200, 0);
             o->invuln = 0x18;
             o->knockX = -toPlayer.vx / 32;
@@ -2052,7 +2052,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
     }
 
     if (o->hp < 4) {
-        Effect_Spawn_80069918(7, &D_80142318_bossCenterP2);
+        Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &D_80142318_bossCenterP2);
     }
 
     FinalGet_StepBossAnim_8013F3DC(o);

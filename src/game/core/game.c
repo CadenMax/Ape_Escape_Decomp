@@ -306,7 +306,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         }
 
         Room_Enter_80031B80(room, entrance);
-        D_800EC410_game.transitionKind = 4;
+        D_800EC410_game.transitionKind = TRANSITION_KIND_WIPE_IN;
         D_800EC410_game.transitionTimer = 0x18;
         Sound_PlaySE_800878D0(SE_DOOR);
         break;
@@ -351,7 +351,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
     case TRANSITION_DEMO_END:
     case TRANSITION_DEMO_ABORT:
         Sound_FadeOutBGM_800876E4();
-        D_800EC410_game.transitionKind = 2;
+        D_800EC410_game.transitionKind = TRANSITION_KIND_FADE_OUT;
         D_800EC410_game.transitionTimer = 0;
         Camera_ExitLook_80048450();
         Camera_EndSlingshotAim_8004B530();
@@ -369,7 +369,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         D_800EC2A0_player.moveY = 0;
         D_800EC2A0_player.moveX = 0;
         Sound_FadeOutBGM_800876E4();
-        D_800EC410_game.transitionKind = 2;
+        D_800EC410_game.transitionKind = TRANSITION_KIND_FADE_OUT;
         D_800EC410_game.transitionTimer = 0;
         break;
     case TRANSITION_GAME_OVER:
@@ -389,7 +389,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         }
 
         Stage_StoreProgress_80096EEC();
-        D_800EC410_game.transitionKind = 2;
+        D_800EC410_game.transitionKind = TRANSITION_KIND_FADE_OUT;
         D_800EC410_game.transitionTimer = 0;
         break;
     case TRANSITION_PLAYING:
@@ -461,7 +461,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         Room_StoreStateOnExit_8009708C(room);
         Sound_FadeOutBGM_800876E4();
         D_800EC388_playerCookies = 0;
-        D_800EC410_game.transitionKind = 3;
+        D_800EC410_game.transitionKind = TRANSITION_KIND_FADE_OUT_RESPAWN;
         D_800EC410_game.transitionTimer = 0;
         Load_SeekRoom_800114D8(room);
         break;

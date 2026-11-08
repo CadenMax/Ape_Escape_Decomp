@@ -15,6 +15,7 @@
 #include "libetc.h"
 #include "libgte.h"
 #include "libapi.h"
+#include "sound.h"
 
 // Declared as taking argument 1 as void * and argument 2 as void * (Sony's declaration in libpad.h: void
 // PadInitDirect(u8 *, u8 *)): the shipped code in this file needs it.
@@ -251,7 +252,7 @@ s32 Boxing_Main_80113A6C(void) {
     Snd_SetMono_80127F4C(0);
     Snd_SetMasterVolume_80128098(0x7F, 0x7F);
     Snd_SetBankSEVolume_80128300(0x7F, 0x7F);
-    Snd_SetReverbType_80127CE8(4);
+    Snd_SetReverbType_80127CE8(SPU_REV_MODE_STUDIO_C);
     Snd_SetReverbDepth_80127DAC(0, 0);
     Snd_SetReverbDelay_80127E3C(0);
     Snd_SetReverbFeedback_80127EE4(0);

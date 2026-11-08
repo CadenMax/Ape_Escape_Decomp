@@ -701,14 +701,14 @@ void Effects_UpdatePools_8006AA58(void) {
 
 // Break effect: 0x109 plus Effect_SpawnDebris_80071180, then by variant 0 effects 0x105/0x103 with SE 0x4B/0x5F, 1 SE 0x4D/0x5F, 2 SE 0xB9. Callers: Breakable_Update_800914CC (variants 1/2) and stage-overlay break mechanisms (Great Wall, Tranquil Temple, Dark Ruins, Frozen Ocean incl. its SpinBar, Specter Land room 47; all variant 1); no caller passes variant 0.
 void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant) {
-    Effect_Spawn_80069918(0x109, pos);
+    Effect_Spawn_80069918(EFFECT_RAYS_2, pos);
     Effect_SpawnDebris_80071180(pos, model);
 
     switch (variant) {
     case 0:
     default:
-        Effect_Spawn_80069918(0x105, pos);
-        Effect_Spawn_80069918(0x103, pos);
+        Effect_Spawn_80069918(EFFECT_FLASH_YELLOW, pos);
+        Effect_Spawn_80069918(EFFECT_STAR_BURST, pos);
         Sound_PlaySE_800878D0(0x4B);
         Sound_PlaySE_800878D0(0x5F);
         break;
@@ -732,6 +732,6 @@ void Effect_SpawnAtPlayer_8006AB70(void) {
     v.vy = D_800EC2A0_player.posY - 0x80;
     v.vz = D_800EC2A0_player.posZ + (D_800EC2A0_player.dir.vz / 12);
     pos = v;
-    Effect_Spawn_80069918(0x105, &pos);
-    Effect_Spawn_80069918(0x108, &pos);
+    Effect_Spawn_80069918(EFFECT_FLASH_YELLOW, &pos);
+    Effect_Spawn_80069918(EFFECT_RAYS, &pos);
 }

@@ -93,7 +93,7 @@ s32 Mechanism_RaceGoalUpdate_8013D010(Mechanism *s) {
             s->state = 1;
             D_800EC410_game.entrance = 2;
             Game_Transition_8005D130(TRANSITION_STAGE_CLEAR, D_800EC410_game.room, 2);
-            BuzzAttack_AddMonkeyHitShapes_8013D290(0xF, -1);
+            BuzzAttack_AddMonkeyHitShapes_8013D290(COLLISION_RACE_GOAL_SPIKE, -1);
             break;
         }
 
@@ -102,13 +102,13 @@ s32 Mechanism_RaceGoalUpdate_8013D010(Mechanism *s) {
             if (m->state == MONKEY_STATE_ACTIVE && ABS(m->posZ - s->unkC) < s->unk10 && ABS(m->posX - s->unk8) < s->unkE) {
                 s->state = 2;
                 s->unk14 = i;
-                ((s32 (*)(s32, s16))BuzzAttack_AddMonkeyHitShapes_8013D290)(0xE, i);
+                ((s32 (*)(s32, s16))BuzzAttack_AddMonkeyHitShapes_8013D290)(COLLISION_RACE_GOAL_MONKEY, i);
                 break;
             }
         }
         break;
     case 1:
-        BuzzAttack_AddMonkeyHitShapes_8013D290(0xF, -1);
+        BuzzAttack_AddMonkeyHitShapes_8013D290(COLLISION_RACE_GOAL_SPIKE, -1);
         break;
     case 2:
         if (ABS(D_800EC2CC_playerPosZ - s->unkC) < s->unk10 && ABS(D_800EC2C4_playerPosX - s->unk8) < s->unkE) {
@@ -116,7 +116,7 @@ s32 Mechanism_RaceGoalUpdate_8013D010(Mechanism *s) {
             Game_Transition_8005D130(0x1A, D_800EC410_game.room, D_800EC410_game.entrance);
         }
     case 3:
-        BuzzAttack_AddMonkeyHitShapes_8013D290(0xE, s->unk14);
+        BuzzAttack_AddMonkeyHitShapes_8013D290(COLLISION_RACE_GOAL_MONKEY, s->unk14);
         break;
     }
 

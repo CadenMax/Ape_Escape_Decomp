@@ -590,7 +590,7 @@ void ZakoAI_Type3C_PieceDust_8013DC04(Vec3u *pos) {
 }
 
 void ZakoAI_Type3C_PieceEffect_8013DD40(u8 *pos) {
-    Effect_Spawn_80069918(4, pos);
+    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, pos);
 }
 
 void ZakoAI_Type3C_InitPieces_8013DD64(Zako *z) {
@@ -665,7 +665,7 @@ void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *obj) {
 
 // Called through a cast where the bytes need it: calls that pass 1 argument.
 void ZakoAI_Type3C_SignalDefeat_8013E134(void) {
-    Mechanism_Signal_8005B8A0(8, 6, 0);
+    Mechanism_Signal_8005B8A0(MECH_SIGNAL_SET_STATE_1, 6, 0);
 }
 
 void ZakoAI_Type3C_BreakSE_8013E15C(Zako *entity) {
@@ -875,9 +875,9 @@ void ZakoAI_Type3C_Init_8013E930(Zako *z) {
     z->size = 0xB;
     z->radius = 0xC8;
     z->weight = 8;
-    z->flags.w = (z->flags.w & 0xFCFFFFFF) | 0x01000000;
+    z->flags.w = (z->flags.w & ~ZAKO_FLAG_HIT_KIND_MASK) | 0x01000000;
     z->drops = 6;
-    z->flags.w = z->flags.w | 0x202000;
+    z->flags.w = z->flags.w | (ZAKO_FLAG_HAS_ATTACH | ZAKO_FLAG_HANDLER_IN_KNOCKBACK);
     z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 0x12, 0xE7);
     z->attach1 = (s32)Zako_AllocAttachPoint_80057160(z, 0x12, 0xD2);
     z->collFlags = -0x4000;
@@ -1173,7 +1173,7 @@ void ZakoAI_Type57_UpdateDebris_8013F4B4(void) {
 }
 
 void ZakoAI_Type57_Burst_8013F65C(Zako *z) {
-    Zako_SpawnEffect_80057524(z, 6, 0, 0x80, 0);
+    Zako_SpawnEffect_80057524(z, EFFECT_PUFF_LARGE, 0, 0x80, 0);
     ZakoAI_Type57_BurstDebris_8013F1CC(z);
     Obj_PlaySE_80055424(z, 0x4D);
     D_800E7860_zakoGen.live = D_800E7860_zakoGen.live - 1;
@@ -1240,7 +1240,7 @@ void ZakoAI_Type57_Update_8013F740(Zako *z) {
     z->shadowSize = 0x12C - (height >> 10);
 
     if ((z->unkDD == 0) && (z->animFrame == 0)) {
-        Zako_SpawnEffect_80057524(z, 6, 0, 0, 0);
+        Zako_SpawnEffect_80057524(z, EFFECT_PUFF_LARGE, 0, 0, 0);
         Obj_PlaySE_80055424(z, 0xB2);
         Zako_ShakeCamera_800553EC(z, CAMERA_SHAKE_SMALL);
     }
@@ -1267,7 +1267,7 @@ void ZakoAI_Type57_Update_8013F740(Zako *z) {
                 z->animFrame = z->animTable[0].start;
                 break;
             case 1:
-                Zako_SpawnEffect_80057524(z, 6, 0, 0, 0);
+                Zako_SpawnEffect_80057524(z, EFFECT_PUFF_LARGE, 0, 0, 0);
                 Obj_PlaySE_80055424(z, 0xB2);
                 Zako_ShakeCamera_800553EC(z, CAMERA_SHAKE_SMALL);
 
@@ -1677,7 +1677,7 @@ void ZakoAI_Type1E_UpdatePower_80140778(Zako *z) {
 }
 
 void ZakoAI_Type1E_StepEffect_801408C8(Zako *z, s32 side) {
-    Zako_SpawnEffect_80057524(z, 5, (s16)(-((z->dir.vz * 65) >> 11) * side), 0,
+    Zako_SpawnEffect_80057524(z, EFFECT_PUFF, (s16)(-((z->dir.vz * 65) >> 11) * side), 0,
                   (s16)(((z->dir.vx * 65) >> 11) * side));
     Obj_PlaySE_80055424(z, 0xB7);
     Zako_ShakeCamera_800553EC(z, CAMERA_SHAKE_SMALL);
@@ -1714,9 +1714,9 @@ void ZakoAI_Type1E_Init_80140A18(Zako *z) {
     z->height = 0x2BC;
     z->weight = 8;
     z->size = 0;
-    z->flags.w = (z->flags.w & 0xFCFFFFFF) | 0x01000000;
+    z->flags.w = (z->flags.w & ~ZAKO_FLAG_HIT_KIND_MASK) | 0x01000000;
     z->collFlags = -0x4000;
-    z->flags.w = (z->flags.w & ~ZAKO_FLAG_HITTABLE) | 0x00200000;
+    z->flags.w = (z->flags.w & ~ZAKO_FLAG_HITTABLE) | ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     z->loopSE = -1;
     z->flags.w = z->flags.w | ZAKO_FLAG_HAS_ATTACH;
     z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 0x12, 0x135);
@@ -1801,7 +1801,7 @@ void ZakoAI_Type1E_GrowIn_80140C54(Zako *z) {
         pos.y -= ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 4;
         pos.x += (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 4;
         pos.z += (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 4;
-        Effect_Spawn_80069918(0x112, &pos);
+        Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &pos);
     }
 }
 
@@ -1819,7 +1819,7 @@ void ZakoAI_Type1E_CheckAppear_80140EE0(Zako *z) {
 }
 
 void ZakoAI_Type1E_SignalDefeat_80140F5C(void) {
-    Mechanism_Signal_8005B8A0(5, 1, 0);
+    Mechanism_Signal_8005B8A0(MECH_SIGNAL_SET_UNK10, 1, 0);
 }
 
 // Shared phase flag D_80145D20_type1EPhase (0 from Init and at the end of states 11, 3 and 8; 2 set by CheckAppear; 1 set in state 3 below) is read by the type 0x24 zakos (ZakoAI_Type24_Update_80141AE0 / ArmTimer); D_80145D24_type1EPowerTimer is the power timer, D_80145D28_type1EFlinch the flinch flag, D_80145D38_type1ECharged set to 1 when the power timer reaches 1 in state 2 (only Init clears it).
@@ -2032,7 +2032,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 pos.z = z->posZ + (((D_800AE9D0_rand1 >> 8) - 0x80) * 8);
                 Effect_Spawn_80069918(0x16, &pos);
-                Effect_Spawn_80069918(6, &pos);
+                Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &pos);
             }
 
             pos.x = z->posX;

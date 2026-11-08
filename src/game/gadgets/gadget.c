@@ -506,7 +506,7 @@ void MagicPunch_Update_8007A574(void) {
             o->attack = 0x836;
             o->flags = 0x202;
             p->u.magicPunch.fistShape = o;
-            Collision_Set_80071EA4(0xD, o, (CollisionOwner *)&D_800EC2A0_player);
+            Collision_Set_80071EA4(COLLISION_PUNCH_FIST, o, (CollisionOwner *)&D_800EC2A0_player);
         }
 
         o = Collision_AllocShape_80072280();
@@ -525,7 +525,7 @@ void MagicPunch_Update_8007A574(void) {
             o->attack = 0x836;
             o->flags = 0x202;
             D_800F51E0_gadgets.u.magicPunch.armShape = o;
-            Collision_Set_80071EA4(0xC, o, (CollisionOwner *)&D_800EC2A0_player);
+            Collision_Set_80071EA4(COLLISION_PUNCH_ARM, o, (CollisionOwner *)&D_800EC2A0_player);
         }
     }
 }
@@ -1463,7 +1463,7 @@ void WaterNet_ShotUpdate_8007C72C(void) {
                     shape->y = D_800F5290_swim.y;
                     shape->z = D_800F5290_swim.z;
                     shape->radius = D_800F5290_swim.shotTimer << 4;
-                    Collision_Set_80071EA4(8, shape, (CollisionOwner *)&D_800EC2A0_player);
+                    Collision_Set_80071EA4(COLLISION_NET, shape, (CollisionOwner *)&D_800EC2A0_player);
                     shape->attack = 0x100;
                     shape->flags = 0;
                 }

@@ -99,10 +99,10 @@ void ZakoAI_Type04_SmashEffect_8013D040(Zako *e) {
         p2.vx = pos.vx + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 4;
         p2.vy = pos.vy + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 4;
         p2.vz = pos.vz + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 4;
-        Effect_Spawn_80069918(6, &p2);
+        Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &p2);
     }
 
-    Effect_Spawn_80069918(0x113, &pos);
+    Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &pos);
     Effect_SpawnRings_800702E4(&pos, (RingEffect *)D_800B1DB0_ringTemplate3, 2, 0, (SVECTOR *)&e->dir.vx);
 }
 
@@ -175,7 +175,7 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
             pos.vy = z->posY - 0x100;
             pos.vz = z->posZ + z->dir.vz / 6;
             fxPos = pos;
-            Effect_Spawn_80069918(0x114, &fxPos);
+            Effect_Spawn_80069918(EFFECT_FLASH_PINK, &fxPos);
             Sound_PlaySE_800878D0(0x5F);
         }
         break;
@@ -400,7 +400,7 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
     case 4:
         ZakoAI_Type04_HandleHits_8013D260(obj);
         Obj_ApplyVelocity_80055510(obj);
-        Zako_SpawnEffect_80057524(obj, 6, 0, 0, 0);
+        Zako_SpawnEffect_80057524(obj, EFFECT_PUFF_LARGE, 0, 0, 0);
 
         if (obj->anim == 8 && obj->animFrame == obj->animTable[obj->anim].end) {
             obj->anim = 3;
@@ -510,7 +510,7 @@ void ZakoAI_Type01_SpawnPuffAt_8013DFC4(Zako *z, s32 step, s16 offX, s32 offZ) {
     pos.y = temp - 0x32;
     pos.z = offZ - temp;
     ZakoAI_Type01_LocalToWorld_8013DF3C(z, (SVECTOR *)&pos);
-    Effect_Spawn_80069918(5, &pos);
+    Effect_Spawn_80069918(EFFECT_PUFF, &pos);
 }
 
 void ZakoAI_Type01_StepPuff_8013E010(Zako *z) {
@@ -790,7 +790,7 @@ void ZakoAI_Type4F_Explode_8013E994(Zako *z) {
     pos[0] = z->posX;
     pos[1] = z->posY;
     pos[2] = z->posZ;
-    Effect_Spawn_80069918(0x102, pos);
+    Effect_Spawn_80069918(EFFECT_EXPLOSION, pos);
     Zako_Kill_80051EB8(z, 0);
     z->kbMode = 0;
     z->flags.w = z->flags.w & ~ZAKO_FLAG_KB_DONE;
@@ -824,7 +824,7 @@ void ZakoAI_Type4F_Init_8013EA8C(Zako *z) {
     z->unk8F = 0;
     z->flags.w &= ~ZAKO_FLAG_HITTABLE;
     thrower = &D_800E6A20_zako[z->parent];
-    z->flags.w |= 0x200000;
+    z->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     ZakoAI_Type4F_PlaceAtThrower_8013E934(z, thrower);
     z->dir = thrower->dir;
     z->size = 0;
@@ -1470,7 +1470,7 @@ void ZakoAI_Type28_ShotTrail_801402F8(ZakoType28Shot *shot) {
     pos.x = shot->x;
     pos.y = shot->y;
     pos.z = shot->z;
-    Effect_Spawn_80069918(4, &pos);
+    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &pos);
 }
 
 void ZakoAI_Type28_ShotBurst_80140338(u16 *shot) {
@@ -1491,8 +1491,8 @@ void ZakoAI_Type28_ShotBurst_80140338(u16 *shot) {
         i += 1;
     } while (i < 0x10);
 
-    Effect_Spawn_80069918(5, pos);
-    Effect_Spawn_80069918(0x108, pos);
+    Effect_Spawn_80069918(EFFECT_PUFF, pos);
+    Effect_Spawn_80069918(EFFECT_RAYS, pos);
 }
 
 void ZakoAI_Type28_UpdateShots_801403C0(void) {
@@ -1539,7 +1539,7 @@ void ZakoAI_Type28_UpdateShots_801403C0(void) {
 }
 
 void ZakoAI_Type28_SpawnEffect_8014059C(Zako *z) {
-    Zako_SpawnEffect_80057524(z, 0x106, 0, 0, 0);
+    Zako_SpawnEffect_80057524(z, EFFECT_FLASH_WHITE, 0, 0, 0);
 }
 
 void ZakoAI_Type28_CheckSpikeHit_801405C8(Zako *z) {

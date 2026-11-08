@@ -81,7 +81,7 @@ s32 Transition_Update_80079B70(void) {
             break;
         }
         break;
-    case 4:
+    case TRANSITION_KIND_WIPE_IN:
         Transition_DrawWipe_80079F2C();
 
         if (--D_800EC410_game.transitionTimer > 0) {
@@ -92,7 +92,7 @@ s32 Transition_Update_80079B70(void) {
         D_800EC410_game.transitionKind = TRANSITION_KIND_NONE;
         Game_Transition_8005D130(TRANSITION_PLAYING, D_800EC410_game.room, D_800EC410_game.entrance);
         break;
-    case 2:
+    case TRANSITION_KIND_FADE_OUT:
         Transition_DrawFade_80079ED8();
 
         if (++D_800EC410_game.transitionTimer < 48) {
@@ -104,7 +104,7 @@ s32 Transition_Update_80079B70(void) {
         ClearImage(&v, 0, 0, 0);
         DrawSync(0);
         return -1;
-    case 3:
+    case TRANSITION_KIND_FADE_OUT_RESPAWN:
         Transition_DrawFade_80079ED8();
 
         if (++D_800EC410_game.transitionTimer < 48) {

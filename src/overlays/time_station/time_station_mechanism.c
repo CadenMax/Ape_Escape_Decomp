@@ -161,7 +161,7 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
         spawn->state = state;
         spawn->unk6 = 0x14;
         Sound_PlaySE_800878D0(0x7A);
-        Effect_Spawn_80069918(0x103, &pos);
+        Effect_Spawn_80069918(EFFECT_STAR_BURST, &pos);
         break;
     case 1:
         if (--spawn->unk6 < 0) {
@@ -174,7 +174,7 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
             pos.vy = obj->y - (((RND() >> 7) & 0xFE) + 0x80);
             pos.vz = obj->z - (((RND() >> 7) & 0xFE) - 0x80);
             Sound_PlaySE_800878D0(0x7A);
-            Effect_Spawn_80069918(0x103, &pos);
+            Effect_Spawn_80069918(EFFECT_STAR_BURST, &pos);
         }
         break;
     case 2:
@@ -193,7 +193,7 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
             pos.vx = obj->x - (((RND() >> 7) & 0xFE) - 0x80);
             pos.vy = obj->y - (((RND() >> 7) & 0xFE) + 0x80);
             pos.vz = obj->z - (((RND() >> 7) & 0xFE) - 0x80);
-            Effect_Spawn_80069918(0x102, &pos);
+            Effect_Spawn_80069918(EFFECT_EXPLOSION, &pos);
             Sound_PlaySE_800878D0(0x4D);
             Sound_PlaySE_800878D0(0x5F);
         }
@@ -318,7 +318,7 @@ s32 Mechanism_BobbingBodyInit_8013D8F8(Mechanism *spawn) {
     d->shape.x = D_800B4E24_roomModels[spawn->unkC].posX;
     d->shape.y = D_800B4E24_roomModels[spawn->unkC].posY;
     d->shape.z = D_800B4E24_roomModels[spawn->unkC].posZ;
-    Collision_Set_80071EA4(3, &d->shape, (CollisionOwner *)d);
+    Collision_Set_80071EA4(COLLISION_NET_TARGET, &d->shape, (CollisionOwner *)d);
     spawn->state = 0;
     spawn->unk6 = 0;
     spawn->unkA = 0;
@@ -338,7 +338,7 @@ s32 Mechanism_BobbingBodyUpdate_8013D9D4(Mechanism *spawn) {
     c->pos.z = d->shape.z;
 
     if (spawn->state == 0) {
-        if ((d->shape.contact >> 28) == 8) {
+        if ((d->shape.contact >> 28) == CONTACT_NET) {
             Mechanism_Trigger_8008FD10(spawn->unk8, spawn);
             Collision_Remove_80072078(&d->shape);
             D_800B4E24_roomModels[spawn->unkC].areaMask = 0;

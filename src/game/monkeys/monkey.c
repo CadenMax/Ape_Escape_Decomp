@@ -321,7 +321,7 @@ s32 Monkey_CollisionOn_80033028(void) {
         ret = 0;
     } else {
         sp->flags2 = flags | 2;
-        Collision_Set_80071EA4(3, (CollisionShape *)&sp->posX, (CollisionOwner *)sp);
+        Collision_Set_80071EA4(COLLISION_NET_TARGET, (CollisionShape *)&sp->posX, (CollisionOwner *)sp);
         Target_Add_8007CDE8(sp->rootTrans);
         ret = 1;
     }
@@ -1542,8 +1542,8 @@ void Monkey_FlyHit_80035EC4(void) {
     pos[1] = D_800B4DC8_curMonkey->posY;
     pos[2] = D_800B4DC8_curMonkey->posZ;
     Monkey_SetAction_80033240(MONKEY_ACTION_FLY_HIT);
-    Effect_Spawn_80069918(5, pos);
-    Effect_Spawn_80069918(5, pos);
+    Effect_Spawn_80069918(EFFECT_PUFF, pos);
+    Effect_Spawn_80069918(EFFECT_PUFF, pos);
     Monkey_QueueVoice_80033764(0x78, 0);
     Monkey_QueueVoice_80033764(0x78, 2);
 }
@@ -2801,7 +2801,7 @@ void Monkey_SpawnSmokeBurst_80038FF8(void) {
         at.x = pos.x - ((Monkey_Rand_80032E50() % 200) - 100);
         at.y = pos.y - ((Monkey_Rand_80032E50() % 200) - 50);
         at.z = pos.z - ((Monkey_Rand_80032E50() % 200) - 100);
-        Effect_Spawn_80069918(7, &at);
+        Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &at);
     }
 }
 
@@ -2816,7 +2816,7 @@ void Monkey_SpawnSmoke_80039118(void) {
     at.x = pos.x - ((Monkey_Rand_80032E50() % 200) - 100);
     at.y = pos.y - ((Monkey_Rand_80032E50() % 200) - 50);
     at.z = pos.z - ((Monkey_Rand_80032E50() % 200) - 100);
-    Effect_Spawn_80069918(7, &at);
+    Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &at);
 }
 
 // Spawns small bubbles (effect 0x14, seen rising from the underwater monkey in the running game, in-game tests round 4, S0 wake) at the monkey; Monkey_Think in swim actions 0xC/0x24 for 10 of every 50 frames.
@@ -2836,7 +2836,7 @@ void Monkey_Splash_80039268(void) {
     pos[0] = D_800B4DC8_curMonkey->posX;
     pos[1] = D_800B4DC8_curMonkey->posY;
     pos[2] = D_800B4DC8_curMonkey->posZ;
-    Effect_Spawn_80069918(0x100, pos);
+    Effect_Spawn_80069918(EFFECT_SPLASH, pos);
     Monkey_QueueVoice_80033764(SE_SPLASH, 1);
 }
 
@@ -2847,7 +2847,7 @@ void Monkey_SpawnPuff_800392BC(void) {
     pos[0] = D_800B4DC8_curMonkey->posX;
     pos[1] = D_800B4DC8_curMonkey->posY;
     pos[2] = D_800B4DC8_curMonkey->posZ;
-    Effect_Spawn_80069918(5, pos);
+    Effect_Spawn_80069918(EFFECT_PUFF, pos);
 }
 
 // ---- Hits, visibility, room setup, the lamp and drawing ------------------
@@ -5438,11 +5438,11 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
     }
 
     if (D_800B4DC0_monkeyNodes[node].flags & 0x20000) {
-        Mechanism_Signal_8005B8A0(1, D_800B4DC0_monkeyNodes[node].param, 0);
+        Mechanism_Signal_8005B8A0(MECH_SIGNAL_TRIGGER, D_800B4DC0_monkeyNodes[node].param, 0);
     }
 
     if (D_800B4DC0_monkeyNodes[node].flags & 0x40000) {
-        Mechanism_Signal_8005B8A0(2, D_800B4DC0_monkeyNodes[node].param, 0);
+        Mechanism_Signal_8005B8A0(MECH_SIGNAL_SHAKE, D_800B4DC0_monkeyNodes[node].param, 0);
     }
 
     if (D_800B4DC0_monkeyNodes[node].flags & 0x400) {

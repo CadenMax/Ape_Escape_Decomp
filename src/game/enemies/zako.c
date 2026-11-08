@@ -459,7 +459,7 @@ void Zako_InitSlot_80050D24(Zako *z, s32 type) {
     z->flags.w &= ~ZAKO_FLAG_KB_DONE;
     z->flags.w &= ~ZAKO_FLAG_COLL_OFF;
     z->flags.w &= ~0x80;
-    z->flags.w &= ~0x200000;
+    z->flags.w &= ~ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     z->pathIdx = 0;
     z->rotX = 0;
     z->rotZ = 0;
@@ -474,7 +474,7 @@ void Zako_InitSlot_80050D24(Zako *z, s32 type) {
     z->flags.w &= ~ZAKO_FLAG_RAINBOW;
     z->orbitStep = 0;
     z->flags.w &= ~ZAKO_FLAG_WIDE_CULL;
-    z->flags.w &= ~0x3000000;
+    z->flags.w &= ~ZAKO_FLAG_HIT_KIND_MASK;
     z->spawner = 0xFF;
     z->weight = 5;
     z->flags.w |= ZAKO_FLAG_HITTABLE;
@@ -873,10 +873,10 @@ void Zako_Defeat_80051F3C(Zako *z) {
     Zako_Kill_80051EB8(z, 1);
 
     if ((z->flags.b[3] & 3) == 2) {
-        Effect_Spawn_80069918(0x102, &pos);
+        Effect_Spawn_80069918(EFFECT_EXPLOSION, &pos);
         Obj_PlaySE_80055424(z, 0x6E);
     } else {
-        Effect_Spawn_80069918(0x106, &pos);
+        Effect_Spawn_80069918(EFFECT_FLASH_WHITE, &pos);
     }
 
     Zako_DropItems_8005218C(z);

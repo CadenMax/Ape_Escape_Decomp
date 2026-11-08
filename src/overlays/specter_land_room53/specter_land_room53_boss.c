@@ -666,7 +666,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
                 q->count = 0;
                 Effect_SpawnRings_800702E4(&q->trail[0], (RingEffect *)D_801403A0_missileTrailRing, 1, 0, (SVECTOR *)&q->vx);
                 Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
-                Effect_Spawn_80069918(4, &q->trail[0]);
+                Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &q->trail[0]);
 
                 for (k = 0; k < 5; k++) {
                     Effect_SpawnFrom_8006974C(0xC8, (Vec3s *)&q->trail[0], D_80140394_effectScripts, 0);
@@ -692,7 +692,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
                 q->trail[0].vy = -0x3620;
                 q->state = 3;
                 q->timer = q->count;
-                Effect_Spawn_80069918(0x113, &q->trail[0]);
+                Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &q->trail[0]);
                 Effect_SpawnRings_800702E4(&q->trail[0], (RingEffect *)D_801403A0_missileTrailRing, 1, 0, 0);
             } else {
                 SpecterLand_Room53Boss_AddHitSphere_8013D708((Thing *)q, (s32)D_80140470_bossParts, 0x80);
@@ -1205,7 +1205,7 @@ void SpecterLand_Room53Boss_KnockbackPlayer_8013F694(Room53BossPart *self, s32 d
         D_801408C0_bossCtl.knockY = y;
         D_801408C0_bossCtl.knockZ = z;
         // Called through a cast where the bytes need it: calls that pass 4 arguments.
-        ((void (*)(s32, Vec3s *, s32, s32))Effect_Spawn_80069918)(0x112, &v, tmp, y);
+        ((void (*)(s32, Vec3s *, s32, s32))Effect_Spawn_80069918)(EFFECT_FLASH_BLUE, &v, tmp, y);
         v.x = self->posX;
         v.y = D_800EC2A0_player.posY;
         v.z = self->posZ;

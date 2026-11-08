@@ -550,7 +550,7 @@ void ZakoAI_Type57_Sway_8013E02C(Zako *z, s16 speed, s32 amp, s32 vertical) {
 }
 
 void ZakoAI_Type57_Explode_8013E11C(Zako *z) {
-    Zako_SpawnEffect_80057524(z, 6, 0, 0x80, 0);
+    Zako_SpawnEffect_80057524(z, EFFECT_PUFF_LARGE, 0, 0x80, 0);
     ZakoAI_Type57_ScatterDebris_8013DB44(z);
     Obj_PlaySE_80055424(z, 0x4D);
     D_800E7860_zakoGen.live--;
@@ -620,7 +620,7 @@ void ZakoAI_Type57_Update_8013E200(Zako *z) {
     z->shadowSize = 0x12C - (height >> 10);
 
     if ((z->unkDD == 0) && (z->animFrame == 0)) {
-        Zako_SpawnEffect_80057524(z, 6, 0, 0, 0);
+        Zako_SpawnEffect_80057524(z, EFFECT_PUFF_LARGE, 0, 0, 0);
         Obj_PlaySE_80055424(z, 0xAF);
         Zako_ShakeCamera_800553EC(z, CAMERA_SHAKE_SMALL);
     }
@@ -647,7 +647,7 @@ void ZakoAI_Type57_Update_8013E200(Zako *z) {
                 z->animFrame = z->animTable[0].start;
                 break;
             case 1:
-                Zako_SpawnEffect_80057524(z, 6, 0, 0, 0);
+                Zako_SpawnEffect_80057524(z, EFFECT_PUFF_LARGE, 0, 0, 0);
                 Obj_PlaySE_80055424(z, 0xAF);
                 Zako_ShakeCamera_800553EC(z, CAMERA_SHAKE_SMALL);
 
@@ -1647,7 +1647,7 @@ void ZakoAI_Type28_ShotTrail_80140C0C(ZakoType28Shot *shot) {
     pos.x = shot->x;
     pos.y = shot->y;
     pos.z = shot->z;
-    Effect_Spawn_80069918(4, &pos);
+    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &pos);
 }
 
 void ZakoAI_Type28_ShotBurst_80140C4C(ZakoType28Shot *shot) {
@@ -1708,7 +1708,7 @@ void ZakoAI_Type28_UpdateShots_80140CAC(void) {
 }
 
 void ZakoAI_Type28_SpawnEffect_80140E88(Zako *z) {
-    Zako_SpawnEffect_80057524(z, 0x106, 0, 0, 0);
+    Zako_SpawnEffect_80057524(z, EFFECT_FLASH_WHITE, 0, 0, 0);
 }
 
 void ZakoAI_Type28_CheckSpikeHit_80140EB4(Zako *z) {
@@ -2532,7 +2532,7 @@ s32 Mechanism_EffectColumn_80142810(Mechanism *self) {
         pos.vx = obj->x + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * obj->sizeX)) / 255 - obj->sizeX / 2;
         pos.vy = 0xF6E0 - (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) - (i * step) / 20;
         pos.vz = obj->z + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * obj->sizeZ)) / 255 - obj->sizeZ / 2;
-        Effect_Spawn_80069918(5, &pos);
+        Effect_Spawn_80069918(EFFECT_PUFF, &pos);
     }
 
     return 0;

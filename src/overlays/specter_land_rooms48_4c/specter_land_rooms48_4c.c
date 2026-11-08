@@ -2050,7 +2050,7 @@ s32 Mechanism_RideObstacleUpdate_801415E0(Mechanism *self) {
             mdl = obj->model;
             if (mdl >= 0) {
                 D_800B4E24_roomModels[mdl].areaMask = 0;
-                Effect_Spawn_80069918(0x102, obj);
+                Effect_Spawn_80069918(EFFECT_EXPLOSION, obj);
                 Sound_PlaySE_800878D0(0x4D);
                 Sound_PlaySE_800878D0(0x5F);
             }
@@ -2061,7 +2061,7 @@ s32 Mechanism_RideObstacleUpdate_801415E0(Mechanism *self) {
             Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
 
             if (obj->model >= 0) {
-                Effect_Spawn_80069918(0x102, obj);
+                Effect_Spawn_80069918(EFFECT_EXPLOSION, obj);
                 Sound_PlaySE_800878D0(0x4D);
                 Sound_PlaySE_800878D0(0x5F);
             }
@@ -2091,7 +2091,7 @@ s32 Mechanism_RideObstacleUpdate_801415E0(Mechanism *self) {
             Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
 
             if (obj->model >= 0) {
-                Effect_Spawn_80069918(0x102, obj);
+                Effect_Spawn_80069918(EFFECT_EXPLOSION, obj);
                 Sound_PlaySE_800878D0(0x4D);
                 Sound_PlaySE_800878D0(0x5F);
             }

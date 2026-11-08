@@ -473,7 +473,7 @@ void EnemyShots_Update_80059FC4(void) {
 
                 if (p->y >= p->ground) {
                     p->y = p->ground;
-                    Effect_Spawn_80069918(4, &p->x);
+                    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &p->x);
                 }
             } else {
                 if (p->frameTimer == 0) {
@@ -523,7 +523,7 @@ void EnemyShots_Update_80059FC4(void) {
                     p->y = p->ground;
                 }
 
-                Effect_Spawn_80069918(0x102, &p->x);
+                Effect_Spawn_80069918(EFFECT_EXPLOSION, &p->x);
                 Sound_PlaySE_800878D0(0x4D);
                 Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
                 continue;
@@ -535,7 +535,7 @@ void EnemyShots_Update_80059FC4(void) {
             Effect_Spawn_80069918(0x1A, &p->x);
 
             if (!(p->timer & 3)) {
-                Effect_Spawn_80069918(4, &p->x);
+                Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &p->x);
             }
 
             if (p->steerDelay != 0 && --p->steerDelay == 0) {
@@ -596,7 +596,7 @@ void EnemyShots_Update_80059FC4(void) {
                         p->vx /= 4;
                         p->vz /= 4;
                         p->timer = 0x400;
-                        Effect_Spawn_80069918(4, &p->x);
+                        Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &p->x);
                     }
                 }
 
@@ -605,7 +605,7 @@ void EnemyShots_Update_80059FC4(void) {
                     p->vz = -p->vz / 4;
                     p->vy = -0x16;
                     p->timer = 0x400;
-                    Effect_Spawn_80069918(4, &p->x);
+                    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &p->x);
                     p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);
                 }
 
@@ -620,7 +620,7 @@ void EnemyShots_Update_80059FC4(void) {
                     if (p->vy >= -7) {
                         p->type = 0;
                     } else if (p->vy < -0xA) {
-                        Effect_Spawn_80069918(4, &p->x);
+                        Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &p->x);
                     }
                 }
             }
@@ -647,7 +647,7 @@ void EnemyShots_Update_80059FC4(void) {
                         }
 
                         p->timer = 0x400;
-                        Effect_Spawn_80069918(5, &p->x);
+                        Effect_Spawn_80069918(EFFECT_PUFF, &p->x);
                     }
 
                     if (SquareRoot0((p->x - D_800EC2A0_player.posX) * (p->x - D_800EC2A0_player.posX) + (p->z - D_800EC2A0_player.posZ) * (p->z - D_800EC2A0_player.posZ)) < 0x80) {
@@ -660,7 +660,7 @@ void EnemyShots_Update_80059FC4(void) {
                     if (p->vy >= -7) {
                         p->type = 0;
                     } else if (p->vy < -0xA) {
-                        Effect_Spawn_80069918(4, &p->x);
+                        Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &p->x);
                     }
                 }
             }
@@ -670,7 +670,7 @@ void EnemyShots_Update_80059FC4(void) {
         case 10:
             if (p->projectile->state - 1 < 2U) {
                 p->type = 0;
-                Effect_Spawn_80069918(0x102, &p->x);
+                Effect_Spawn_80069918(EFFECT_EXPLOSION, &p->x);
                 Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
                 Sound_PlaySE_800878D0(0x4D);
             }

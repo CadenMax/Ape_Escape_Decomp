@@ -183,7 +183,7 @@ void GreatWall_HitEffect_8013D358(s16 x, s32 y, s16 z) {
     dir[0] = 0;
     dir[1] = 0;
     Effect_SpawnRings_800702E4((SVECTOR *)pos, (RingEffect *)D_80141B54_hitRings, 1, 4, (SVECTOR *)dir);
-    Effect_Spawn_80069918(0x112, pos);
+    Effect_Spawn_80069918(EFFECT_FLASH_BLUE, pos);
 }
 
 // ---- Zako type 0x3D -------------------------------------------------------
@@ -629,7 +629,7 @@ void ZakoAI_Type25_Fire_8013E3AC(Zako *z) {
     pos.vz = z->posZ + ((z->dir.vz * 65) >> 10);
     EnemyShot_Spawn_80059324(&pos, z, 0xA, 1);
     Obj_PlaySE_80055424(z, 0x64);
-    Effect_Spawn_80069918(7, &pos);
+    Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &pos);
 }
 
 s32 ZakoAI_Type25_ClampMag_8013E43C(s32 value, s32 limit) {

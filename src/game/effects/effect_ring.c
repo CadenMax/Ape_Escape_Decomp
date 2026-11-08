@@ -508,7 +508,7 @@ void Effect_UpdateChunks_800705C0(void) {
             }
 
             if (--e->life != 0) {
-                Effect_Spawn_80069918(4, e);
+                Effect_Spawn_80069918(EFFECT_PUFF_SMALL, e);
             }
         }
     }
@@ -760,7 +760,7 @@ void Effect_UpdateDebris_800713D0(void) {
 
         if (vy >= 0 && d->pos.y > d->groundY) {
             d->pos.y = d->groundY;
-            Effect_Spawn_80069918(5, &d->pos);
+            Effect_Spawn_80069918(EFFECT_PUFF, &d->pos);
             d->state--;
             if (d->state != 0) {
                 d->vel.y = -d->vel.y / 3;

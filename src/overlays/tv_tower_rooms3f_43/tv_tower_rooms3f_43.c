@@ -1584,7 +1584,7 @@ void ZakoAI_Type42_ShotTrail_8013FAC0(short *shot) {
     pos[0] = shot[0];
     pos[1] = shot[1];
     pos[2] = shot[2];
-    Effect_Spawn_80069918(4, pos);
+    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, pos);
 }
 
 void ZakoAI_Type42_ShotBurst_8013FB00(ZakoType42Shot *shot) {
@@ -1593,7 +1593,7 @@ void ZakoAI_Type42_ShotBurst_8013FB00(ZakoType42Shot *shot) {
     pos[0] = shot->x;
     pos[1] = shot->y;
     pos[2] = shot->z;
-    Effect_Spawn_80069918(0x102, pos);
+    Effect_Spawn_80069918(EFFECT_EXPLOSION, pos);
 }
 
 void ZakoAI_Type42_UpdateShots_8013FB40(void) {
@@ -1803,8 +1803,8 @@ s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
         pos.vy = self->posY;
         pos.vz = self->posZ;
         spawnPos = pos;
-        Effect_Spawn_80069918(5, &spawnPos);
-        Effect_Spawn_80069918(0x108, &spawnPos);
+        Effect_Spawn_80069918(EFFECT_PUFF, &spawnPos);
+        Effect_Spawn_80069918(EFFECT_RAYS, &spawnPos);
         life = self->life;
         self->status = 0;
 
@@ -1819,7 +1819,7 @@ s32 ZakoAI_Type42_TakeHit_80140298(Zako *self) {
                 Obj_PlaySE_80055424(self, 0x78);
             } else {
                 self->life = 0;
-                Zako_SpawnEffect_80057524(self, 0x102, 0, 0x12C, 0);
+                Zako_SpawnEffect_80057524(self, EFFECT_EXPLOSION, 0, 0x12C, 0);
                 Obj_PlaySE_80055424(self, 0x79);
                 self->status = 2;
                 self->velY = -0x5A;
@@ -1905,7 +1905,7 @@ void ZakoAI_Type42_DeathBursts_80140670(Zako *self) {
         pos.x = self->posX + ((rcos(angle) << 8) >> 12);
         pos.y = self->posY - (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9) + 0xFA);
         pos.z = self->posZ + ((rsin(angle) << 8) >> 12);
-        Effect_Spawn_80069918(0x102, &pos);
+        Effect_Spawn_80069918(EFFECT_EXPLOSION, &pos);
         Obj_PlaySE_80055424(self, 0x4D);
         Obj_PlaySE_80055424(self, 0x6C);
     }
@@ -1982,7 +1982,7 @@ void ZakoAI_Type42_Update_801407DC(Zako *a) {
                 v.x = a->posX + ((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1)) >> 8) - 0x80) * 2;
                 v.y = a->posY - (((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1)) >> 8) - 0x12C;
                 v.z = a->posZ + ((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1)) >> 8) - 0x80) * 2;
-                Effect_Spawn_80069918(7, &v);
+                Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &v);
                 Effect_SpawnZigzag_80070BD0(&a->posX, 1, 0, 0x100);
 
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0xF) == 0) {
@@ -2205,8 +2205,8 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
         self->unkA8 = 0;
         self->pathIdx = 0;
         self->flags.w &= ~ZAKO_FLAG_HITTABLE;
-        self->flags.w &= ~0x3000000;
-        self->flags.w |= 0x2000000;
+        self->flags.w &= ~ZAKO_FLAG_HIT_KIND_MASK;
+        self->flags.w |= ZAKO_FLAG_DEFEAT_EXPLOSION;
         Zako_WarpToPathPoint_80058658((int)self, 0);
         self->anim = 0;
         self->posY = self->homeY - 0x1A4;
@@ -2844,7 +2844,7 @@ void TVTower_TankRidden_801428E4(void) {
 
     if (tank->hp < 5 && D_800E6990_cameraCtl.slingshotAim != 1) {
         r.vx = tank->rootTrans[0] + ((RAND() >> 8) + 0xFF80); r.vy = tank->rootTrans[1] - (RAND() >> 9); r.vz = tank->rootTrans[2] + ((RAND() >> 8) + 0xFF80);
-        Effect_Spawn_80069918(7, &r);
+        Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &r);
 
         if (tank->hp < 3) {
             Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&r);
@@ -2989,7 +2989,7 @@ void TVTower_TankIdle_801431B0(s32 mode) {
         pos[0] = e->rootTrans[0] + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
         pos[1] = e->rootTrans[1] - ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 9);
         pos[2] = e->rootTrans[2] + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80);
-        Effect_Spawn_80069918(7, pos);
+        Effect_Spawn_80069918(EFFECT_SMOKE_DARK, pos);
 
         if (e->hp < 3) {
             Effect_SpawnPuff_8006D5A8((struct PuffBytes *)pos);

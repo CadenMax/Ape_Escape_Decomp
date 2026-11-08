@@ -52,7 +52,7 @@ void ZakoAI_Type09_HitEffect_8013D000(Zako *e, s32 dx, s32 dy, s32 dz) {
     pos.vx = e->posX + dx;
     pos.vy = e->posY + dy;
     pos.vz = e->posZ + dz;
-    Effect_Spawn_80069918(0x113, &pos);
+    Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &pos);
 
     for (i = 0; i < 3; i++) {
         dir.vx = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 4) & 0xFF0;
@@ -203,7 +203,7 @@ void ZakoAI_Type09_SlideUntilCrash_8013D5BC(Zako *e) {
         p2.vx = pos.vx + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 2;
         p2.vy = pos.vy + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80);
         p2.vz = pos.vz + ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1)) >> 8) - 0x80) * 2;
-        Effect_Spawn_80069918(6, &p2);
+        Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &p2);
     }
 
     Effect_SpawnRings_800702E4(&pos, (RingEffect *)D_800B1DB0_ringTemplate3, 1, 0, (SVECTOR *)&e->dir.vx);
@@ -241,7 +241,7 @@ void ZakoAI_Type09_MouthPuff_8013D7AC(Zako *o, SVECTOR *pos) {
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
         t = pos->vz + ((o->dir.vz * 75) >> 11) - 10;
         v.vz = t + (((u32)(D_800AE9D2_rand2 >> 8) * 5) >> 6);
-        Effect_Spawn_80069918(4, &v);
+        Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &v);
     }
 }
 
@@ -495,7 +495,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
 
                 if ((frame == 25 || frame == 38) && (z->contact >> 28) == CONTACT_ATTACK_LANDED && (D_800EC2FE_playerState < 0x1D0 || D_800EC2FE_playerState > 0x210)) {
                     Effect_SpawnChunks_80070310((SVECTOR *)D_800B4E48_playerBodyPoint, D_80141158_type09HitChunks);
-                    Effect_Spawn_80069918(0x112, D_800B4E48_playerBodyPoint);
+                    Effect_Spawn_80069918(EFFECT_FLASH_BLUE, D_800B4E48_playerBodyPoint);
                     Effect_SpawnRings_800702E4((SVECTOR *)D_800B4E48_playerBodyPoint, (RingEffect *)D_800B1CB4_ringTemplates, 1, 0, &z->dir);
                 }
 
@@ -1011,7 +1011,7 @@ void ZakoAI_Type26_ShotSpawnEffect4_8013F654(ZakoType26Shot *shot) {
     pos.x = shot->x;
     pos.y = shot->y;
     pos.z = shot->z;
-    Effect_Spawn_80069918(4, &pos);
+    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &pos);
 }
 
 // D_800AF430_zakoHandlers[0] also holds 0x8013F694; that entry belongs to Dinosaur Valley (bns.033000), not to this helper.
@@ -1021,7 +1021,7 @@ void ZakoAI_Type26_ShotBurstEffect_8013F694(ZakoType26Shot *shot) {
     pos.x = shot->x;
     pos.y = shot->y;
     pos.z = shot->z;
-    Effect_Spawn_80069918(0x102, &pos);
+    Effect_Spawn_80069918(EFFECT_EXPLOSION, &pos);
 }
 
 void ZakoAI_Type26_UpdateShots_8013F6D4(Zako *self) {
@@ -1059,7 +1059,7 @@ void ZakoAI_Type26_UpdateShots_8013F6D4(Zako *self) {
 }
 
 void ZakoAI_Type26_BurrowEffect_8013F89C(int z) {
-    Zako_SpawnEffect_80057524((Zako *)z, 0x106, 0, 0, 0);
+    Zako_SpawnEffect_80057524((Zako *)z, EFFECT_FLASH_WHITE, 0, 0, 0);
 }
 
 void ZakoAI_Type26_CheckHit_8013F8C8(Zako *a) {
@@ -1308,7 +1308,7 @@ void ZakoAI_Type13_StartCharge_80140284(Zako *z) {
 
 void ZakoAI_Type13_EndKnockback_801402D4(Zako *obj) {
     if (obj->life == 0) {
-        obj->flags.w &= ~0x200000;
+        obj->flags.w &= ~ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     } else if (obj->velY >= 0x39) {
         obj->kbMode = 0;
         obj->unk8F = 0;
@@ -1336,7 +1336,7 @@ void ZakoAI_Type13_Update_80140348(Zako *z) {
         z->homeY = y;
         z->posY = y;
         z->anim = 0;
-        z->flags.w |= 0x200000;
+        z->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
         z->animFrame = z->animTable[0].start;
         Zako_InitOrbit_80055F3C(z, 8);
         z->flags.w |= ZAKO_FLAG_INIT;
@@ -1552,7 +1552,7 @@ s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
         pos.vx = ent->unk8 + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
         pos.vy = ent->unkA - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20);
         pos.vz = ent->unkC + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-        Effect_Spawn_80069918(5, &pos);
+        Effect_Spawn_80069918(EFFECT_PUFF, &pos);
         break;
     case 2:
         ent->unk6++;
@@ -1567,7 +1567,7 @@ s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
             pos.vx = ent->unk8 + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             pos.vy = (ent->unkA - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
             pos.vz = ent->unkC + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-            Effect_Spawn_80069918(5, &pos);
+            Effect_Spawn_80069918(EFFECT_PUFF, &pos);
         }
 
         dx = D_800EC2A0_player.posX - ent->unk8;
@@ -1611,7 +1611,7 @@ s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
             pos.vx = ent->unk8 + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
             pos.vy = (ent->unkA - ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x20)) - (i << 7);
             pos.vz = ent->unkC + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
-            Effect_Spawn_80069918(5, &pos);
+            Effect_Spawn_80069918(EFFECT_PUFF, &pos);
         }
 
         dx = D_800EC2A0_player.posX - ent->unk8;

@@ -227,7 +227,7 @@ void Projectiles_Move_80084D64(void) {
 
                 if (p->velY < -0x14) {
                     Sound_PlaySE_800878D0(0x51);
-                    Effect_Spawn_80069918(4, p->pos);
+                    Effect_Spawn_80069918(EFFECT_PUFF_SMALL, p->pos);
                 }
             }
         }
@@ -241,7 +241,7 @@ void Projectiles_Move_80084D64(void) {
             tmp.vy = sc->y - sc->sizeY;
             tmp.vz = pos->vz;
             splash = tmp;
-            Effect_Spawn_80069918(0x100, &splash);
+            Effect_Spawn_80069918(EFFECT_SPLASH, &splash);
             p->velX = p->velX / 2;
             p->velY = p->velY / 2;
             p->velZ = p->velZ / 2;

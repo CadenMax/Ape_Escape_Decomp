@@ -134,11 +134,23 @@ extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
 // the player is registered only by Player_PlaceAtEntrance_80032BDC, the RC Car only by RCCar_Spawn_80099440, items
 // only by Items_Update_80083D88 (its case runs Item_CheckPickup_80078918), the rings by Effect_UpdateRings_8006FF48 and
 // the room-53 shockwave (case: Collision_RingVsPlayer_80077D78), and Spike's shots only by PlayerShots_Update_800857CC
-// (case: Collision_SphereVsBodies_80077F48). Types 3-8 and 10-15 stay numbers: each has several registrants.
+// (case: Collision_SphereVsBodies_80077F48). The rest: seen in the running game (experiments/runtime/verify/2026-11-08-constants-round17,
+// exp-r17-coll-*.json.gz, each gadget used and Collision_Set logged): COLLISION_NET from the Time Net (Spike's shape and the
+// Water Net shot), COLLISION_PUNCH_FIST / _ARM from MagicPunch_Update_8007A574 (at the glove and halfway along the arm;
+// exp-v-m5-magicpunch-reach); COLLISION_NET_TARGET is the only body type the net can touch (code: Collision_UpdateAttack_800780E8,
+// only type 3 stores the 8 contact; Monkey_CollisionOn_80033028, the Time Station bobbing body, the Final Get second phase);
+// the two race goal types from Mechanism_RaceGoalUpdate_8013D010 only (code-proof). 4 and 5 (Zako and boss bodies, 5
+// pushes 4), 6 and 7 (attack shapes of many owners; 7 is also the Slingshot's Projectiles_Move_80084D64), 10 and 11 stay numbers.
 #define COLLISION_FREE -1           // Collision_Init / Collision_Remove; Collision_AllocNode takes a node below 0
 #define COLLISION_PLAYER 1
 #define COLLISION_RC_CAR 2
+#define COLLISION_NET_TARGET 3
+#define COLLISION_NET 8
 #define COLLISION_ITEM 9
+#define COLLISION_PUNCH_ARM 0xC
+#define COLLISION_PUNCH_FIST 0xD
+#define COLLISION_RACE_GOAL_MONKEY 0xE  // a monkey reached the race goal box first
+#define COLLISION_RACE_GOAL_SPIKE 0xF   // Spike reached it
 #define COLLISION_RING 0x10
 #define COLLISION_PLAYER_SHOT 0x11
 
@@ -149,10 +161,11 @@ extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
 // 0xB is written on whatever an attack shape touches and 6 on the attack shape (and its owner) whose attack reached a
 // body (Collision_UpdateAttack_800780E8, Collision_SphereVsBodies_80077F48). Collision_PushBodies_8007780C and the item
 // pickup write the touching node's type instead, and type 1 is only ever Spike (COLLISION_PLAYER). The other kinds
-// (4, 5, 8, 0xA, 0xE, 0xF) stay numbers.
+// (4, 5, 0xA, 0xE, 0xF) stay numbers.
 #define CONTACT_PLAYER 1            // touched by Spike's body
 #define CONTACT_ATTACK_LANDED 6     // this attack shape reached a body
 #define CONTACT_HIT_BY_ATTACK 0xB   // hit by an attack shape
+#define CONTACT_NET 8               // a type-8 net shape touched a net target (or an item); code-proof, every writer and reader is net-related (Item pickup too)
 // The contact word's low 12 bits: the other node's index, stored as `id & 0xFFF` by every writer and passed to
 // Collision_GetShape_800721D0 by the readers (collision.c).
 #define CONTACT_NODE_MASK 0xFFF

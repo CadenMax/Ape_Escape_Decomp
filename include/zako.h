@@ -433,9 +433,40 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_FLAG_NO_FALL_KILL 0x40000
 #define ZAKO_FLAG_ORBIT_REV 0x80000
 #define ZAKO_FLAG_KB_DONE 0x100000
+// Bit 21 (seen: experiments/runtime/verify/2026-11-08-constants-round17/F0-zako-bits.json, forced on a type-3 slot): the
+// handler keeps running while kbMode is nonzero (Zako_UpdateAll_800511C4); Zako_EndKnockback_80052900 at life 0 calls
+// Zako_EnableCollision_80051DEC instead of Zako_Defeat_80051F3C (code-proof).
+#define ZAKO_FLAG_HANDLER_IN_KNOCKBACK 0x200000
+// Bits 24-25 (`b24`), read as a pair: Zako_Defeat_80051F3C and Zako_PlayHitEffect_80052884. Seen (same record): pair = 2
+// -> the defeat spawns EFFECT_EXPLOSION (0x102) instead of EFFECT_FLASH_WHITE (0x106); pair = 1 only changes the hit SE.
+#define ZAKO_FLAG_DEFEAT_EXPLOSION 0x2000000
+#define ZAKO_FLAG_HIT_KIND_MASK 0x3000000
 #define ZAKO_FLAG_ROT_MODE 0xC00000     // the 2-bit rotMode field, read as one value by Zako_CalcMatrix_800518CC
 #define ZAKO_FLAG_RAINBOW 0x4000000
 #define ZAKO_FLAG_LOCK_ON 0x8000000
+
+// Zako.state per enemy type (the numbers mean something else for every other type). Each value here was seen with that
+// behaviour in the running game (records exp-r17-z03-*, exp-r17-z05-full, exp-r17-z49-leap; docs/zako.md); a type's own code
+// uses its own set only.
+// Types 0x03 / 0x0E / 0x49 (ZakoAI_Type03_0E_49_80053570). 4 lasts one frame only (the area edge, code-proof);
+// 10-12 are type 0x49 only, forced in the running game by writing state 10 (r17-z49-leap).
+#define ZAKO_T03_STATE_WANDER 1
+#define ZAKO_T03_STATE_HOP 2        // the hop on spotting Spike
+#define ZAKO_T03_STATE_CHASE 3
+#define ZAKO_T03_STATE_LEFT_AREA 4
+#define ZAKO_T03_STATE_GO_HOME 5
+#define ZAKO_T03_STATE_SLIDE_BACK 6 // after its hit sphere touched Spike
+#define ZAKO_T03_STATE_RUN_AWAY 7   // then runs from Spike, then ZAKO_T03_STATE_WANDER
+#define ZAKO_T49_STATE_HOPS 10
+#define ZAKO_T49_STATE_LEAP 11
+#define ZAKO_T49_STATE_LEAP_END 12
+// Types 0x05 / 0x21 / 0x31 (ZakoAI_Type05_21_31_80053EB8), seen in room 0x12 as 9 -> 2 -> 3 -> 8 -> 6 -> 1 -> 9.
+#define ZAKO_T05_STATE_WALK_HOME 1
+#define ZAKO_T05_STATE_WIND_UP 2
+#define ZAKO_T05_STATE_CHARGE 3
+#define ZAKO_T05_STATE_UNWIND 6     // the wind-up animation played backwards, then ZAKO_T05_STATE_WALK_HOME
+#define ZAKO_T05_STATE_SPIN_DOWN 8
+#define ZAKO_T05_STATE_IDLE 9       // at home, watching the area
 
 // Zako.monkeySignal values (Zako_SignalBySpawn_80052CC0's second argument), code-proof: each value has one sender, and the name
 // says only who sent it (monkey.c; senders in verified.tsv); what the enemy does with it is per type.

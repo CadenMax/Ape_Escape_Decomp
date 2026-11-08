@@ -1134,7 +1134,7 @@ void ZakoAI_Type50_CheckHit_8013F020(Zako *obj) {
         r.vy = obj->posY - 0x80;
         r.vz = obj->posZ;
         pos = r;
-        Effect_Spawn_80069918(0x113, &pos);
+        Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &pos);
 
         for (i = 0; i < 3; i++) {
             t = D_800AE9D0_rand1 * 5 + 1;
@@ -1816,7 +1816,7 @@ void ZakoAI_Type2E_SpawnTrail_80140A70(Zako *z, s32 divisor) {
     pos.vy = z->posY - (D_800AE9D0_rand1 >> 8);
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
     pos.vz = z->posZ - dz + (((D_800AE9D0_rand1 >> 8) - 0x80) / 2);
-    Effect_Spawn_80069918(5, &pos);
+    Effect_Spawn_80069918(EFFECT_PUFF, &pos);
 }
 
 // ZAKO type 0x2E (D_800AF430_zakoHandlers[0x2E]): runs along its path with a big hit sphere and a trail, and bursts at the end of the path.
@@ -1883,7 +1883,7 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         b.vy -= 0x80;
 
         for (i = 0; i < 9; i++) {
-            Effect_Spawn_80069918(6, &b);
+            Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &b);
         }
 
         Sound_FreeLoopSlot_800881F8(obj->loopSE);
@@ -2084,8 +2084,8 @@ void ZakoAI_Type02_SnoutPuff_801413F8(Zako *z) {
         return;
     }
 
-    Zako_SpawnEffect_80057524(z, 4, fwdX + sideX, 0x64, fwdZ + sideZ);
-    Zako_SpawnEffect_80057524(z, 4, fwdX - sideX, 0x64, fwdZ - sideZ);
+    Zako_SpawnEffect_80057524(z, EFFECT_PUFF_SMALL, fwdX + sideX, 0x64, fwdZ + sideZ);
+    Zako_SpawnEffect_80057524(z, EFFECT_PUFF_SMALL, fwdX - sideX, 0x64, fwdZ - sideZ);
     ZakoAI_Type02_PlaySENear_801413AC(z, 0xBA);
 }
 

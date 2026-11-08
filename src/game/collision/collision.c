@@ -279,13 +279,13 @@ s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *
     node->owner = owner;
     node->shape = shape;
 
-    if ((node->type == COLLISION_PLAYER) || (node->type == 3) || (node->type == 4) || (node->type == 5)) {
+    if ((node->type == COLLISION_PLAYER) || (node->type == COLLISION_NET_TARGET) || (node->type == 4) || (node->type == 5)) {
         if (owner != 0) {
             node->owner->collNode = node->id;
         }
     }
 
-    if (node->type == 3) {
+    if (node->type == COLLISION_NET_TARGET) {
         node->shape->flags |= 0x8000;
     }
 
@@ -588,11 +588,11 @@ s32 Collision_Update_800724DC(void) {
         switch (t) {
         case 6:
         case 7:
-        case 8:
-        case 12:
-        case 13:
-        case 14:
-        case 15:
+        case COLLISION_NET:
+        case COLLISION_PUNCH_ARM:
+        case COLLISION_PUNCH_FIST:
+        case COLLISION_RACE_GOAL_MONKEY:
+        case COLLISION_RACE_GOAL_SPIKE:
         case COLLISION_RING:
         case COLLISION_PLAYER_SHOT:
             if (o->life == 0) {
@@ -647,19 +647,19 @@ s32 Collision_Update_800724DC(void) {
             Collision_MoveVertical_80072E2C(o, n->type, Collision_PushOut_800734B0(n->type, o));
             Collision_FindObjUnder_80079328((struct FindPos *)o, 2);
             break;
-        case 3:
+        case COLLISION_NET_TARGET:
         case 4:
         case 5:
             Collision_PushBodies_8007780C(n);
             break;
         case 6:
         case 7:
-        case 12:
-        case 13:
+        case COLLISION_PUNCH_ARM:
+        case COLLISION_PUNCH_FIST:
             Collision_GatherNearby_800730AC(n->type, o);
-        case 8:
-        case 14:
-        case 15:
+        case COLLISION_NET:
+        case COLLISION_RACE_GOAL_MONKEY:
+        case COLLISION_RACE_GOAL_SPIKE:
             Collision_UpdateAttack_800780E8(n->type, n);
             o->life--;
             break;
@@ -905,7 +905,7 @@ s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pu
             pos.x = D_800F5AE0_rcCar.posX;
             pos.y = D_800F5AE0_rcCar.posY;
             pos.z = D_800F5AE0_rcCar.posZ;
-            Effect_Spawn_80069918(0x102, &pos);
+            Effect_Spawn_80069918(EFFECT_EXPLOSION, &pos);
         }
     }
 
@@ -1139,7 +1139,7 @@ s32 Collision_PushOut_800734B0(s32 ownerType, CollisionShape *o) {
             sv.vx = D_800F5AE0_rcCar.posX;
             sv.vy = D_800F5AE0_rcCar.posY;
             sv.vz = D_800F5AE0_rcCar.posZ;
-            Effect_Spawn_80069918(0x102, &sv);
+            Effect_Spawn_80069918(EFFECT_EXPLOSION, &sv);
         }
 
         o->contact = flags;
@@ -2439,9 +2439,9 @@ s32 Collision_PushBodies_8007780C(CollisionNode *self) {
 
         // the two self->type == 4 tests stay separate: (3 || 4) folds into a range check (byte match)
         if (node->type < 6 && node->shape->contact == 0
-            && !(self->type == 3 && node->type != COLLISION_PLAYER && node->type != 3 && node->type != COLLISION_RC_CAR)
-            && !(self->type == 4 && node->type == 3) && !(self->type == 4 && node->type == 4)
-            && !(self->type == 5 && (node->type == 5 || node->type == 3))) {
+            && !(self->type == COLLISION_NET_TARGET && node->type != COLLISION_PLAYER && node->type != COLLISION_NET_TARGET && node->type != COLLISION_RC_CAR)
+            && !(self->type == 4 && node->type == COLLISION_NET_TARGET) && !(self->type == 4 && node->type == 4)
+            && !(self->type == 5 && (node->type == 5 || node->type == COLLISION_NET_TARGET))) {
             obj = node->shape;
             Collision_GetCenter_80077C88(node->type, (u16 *)obj, (u16 *)pb);
 
@@ -2469,7 +2469,7 @@ s32 Collision_PushBodies_8007780C(CollisionNode *self) {
 
                         self->shape->contact = (node->type << 28) | node->id;
 
-                        if (self->type != 3 || node->type != self->type) {
+                        if (self->type != COLLISION_NET_TARGET || node->type != self->type) {
                             VectorNormalS(d, out);
                             sx = out[0] >> 10;
                             sz = out[2] >> 10;
@@ -2511,7 +2511,7 @@ s32 Collision_PushBodies_8007780C(CollisionNode *self) {
 #undef ABS
 
 s32 Collision_GetCenter_80077C88(s16 type, u16 *src, u16 *dst) {
-    if ((u16)(type - 6) < 4 || type == 0xC || type == 0xD || type == COLLISION_RING || type == COLLISION_PLAYER_SHOT) {
+    if ((u16)(type - 6) < 4 || type == COLLISION_PUNCH_ARM || type == COLLISION_PUNCH_FIST || type == COLLISION_RING || type == COLLISION_PLAYER_SHOT) {
         dst[0] = src[0];
         dst[1] = src[2];
         dst[2] = src[4];
@@ -2659,11 +2659,11 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
             f = node->shape->contact;
             if (f != 0 && (f >> 28) >= 6 && (f >> 28) != 10) continue;
 
-            if (node->type == COLLISION_PLAYER && owner != 0 && (owner->contact >> 28) == 8) continue;
+            if (node->type == COLLISION_PLAYER && owner != 0 && (owner->contact >> 28) == CONTACT_NET) continue;
 
             if (node->owner == (CollisionOwner *)&D_800EC2A0_player && owner == (CollisionOwner *)&D_800F5AE0_rcCar) continue;
 
-            if (node->type == 3 && owner != (CollisionOwner *)&D_800EC2A0_player && owner != (CollisionOwner *)&D_800F5AE0_rcCar) continue;
+            if (node->type == COLLISION_NET_TARGET && owner != (CollisionOwner *)&D_800EC2A0_player && owner != (CollisionOwner *)&D_800F5AE0_rcCar) continue;
 
             if (node->type == 4 && kind != 5 && owner != (CollisionOwner *)&D_800EC2A0_player && owner != (CollisionOwner *)&D_800F5AE0_rcCar) continue;
 
@@ -2674,7 +2674,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
             d->vy = pos[1] - self->shape->y;
             d->vz = pos[2] - self->shape->z;
 
-            if (node->type == 6 || node->type == 7 || node->type == 12 || node->type == 13) {
+            if (node->type == 6 || node->type == 7 || node->type == COLLISION_PUNCH_ARM || node->type == COLLISION_PUNCH_FIST) {
                 if (Vec_Length_80046638(d->vx, d->vy, d->vz) < obj->radius + self->shape->radius) {
                     node->shape->contact = 0xB0000000;
                     self->shape->contact = 0xB0000000;
@@ -2703,7 +2703,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
 
             continue;
         hit:
-            if (type == 6 || type == 7 || type == 12 || type == 13) {
+            if (type == 6 || type == 7 || type == COLLISION_PUNCH_ARM || type == COLLISION_PUNCH_FIST) {
                 self->shape->contact = 0x60000000;
                 obj = (CollisionShape *)(s32)self->shape->attack;
                 obj = (CollisionShape *)((s32)obj << 12);
@@ -2721,23 +2721,23 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
                         self->owner->contact = 0x60000000;
                     }
                 }
-            } else if (type == 14) {
+            } else if (type == COLLISION_RACE_GOAL_MONKEY) {
                 node->shape->contact = 0xE0000000;
-            } else if (type == 15) {
+            } else if (type == COLLISION_RACE_GOAL_SPIKE) {
                 node->shape->contact = 0xF0000000;
             } else {
-                do { if (type != 8) goto cont; } while (0);
+                do { if (type != COLLISION_NET) goto cont; } while (0);
                 // the dead dy store is needed for the byte match
-                if (node->type == 3) {
+                if (node->type == COLLISION_NET_TARGET) {
                     if (node->shape->flags & 0x4000) continue;
                 } else {
                     dy = 0;
                 }
 
-                if (self->owner != 0 && (self->owner->contact >> 28) == 8) continue;
+                if (self->owner != 0 && (self->owner->contact >> 28) == CONTACT_NET) continue;
                 nv = 0x80000000;
 
-                if (node->type == 3) {
+                if (node->type == COLLISION_NET_TARGET) {
                     node->shape->contact = (self->id & 0xFFF) | nv;
                     self->shape->contact = (node->id & 0xFFF) | nv;
 
@@ -2757,7 +2757,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
 
     mode = 0;
 
-    if ((kind == 1 || kind == 5) && (type == 6 || type == 7 || type == 12 || type == 13)) {
+    if ((kind == 1 || kind == 5) && (type == 6 || type == 7 || type == COLLISION_PUNCH_ARM || type == COLLISION_PUNCH_FIST)) {
         mode = 1;
     } else if (kind == 3 && type == 7) {
         mode = 2;

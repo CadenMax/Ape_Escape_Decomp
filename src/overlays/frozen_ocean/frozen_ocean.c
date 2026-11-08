@@ -653,7 +653,7 @@ void ZakoAI_Type44_Update_8013E38C(Zako *e) {
         e->shadowSize = 0;
         e->anim = 0;
         e->flags.w &= ~ZAKO_FLAG_HITTABLE;
-        e->flags.w &= 0xFCFFFFFF;
+        e->flags.w &= ~ZAKO_FLAG_HIT_KIND_MASK;
         e->flags.w |= 0x01000000;
         e->animFrame = e->animTable[0].start;
 
@@ -1054,7 +1054,7 @@ void ZakoAI_Type13_StartCharge_8013F21C(Zako *z) {
 
 void ZakoAI_Type13_EndKnockback_8013F26C(Zako *obj) {
     if (obj->life == 0) {
-        obj->flags.w &= ~0x200000;
+        obj->flags.w &= ~ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     } else if (obj->velY >= 0x39) {
         obj->kbMode = 0;
         obj->unk8F = 0;
@@ -1082,7 +1082,7 @@ void ZakoAI_Type13_Update_8013F2E0(Zako *z) {
         z->homeY = y;
         z->posY = y;
         z->anim = 0;
-        z->flags.w |= 0x200000;
+        z->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
         z->animFrame = z->animTable[0].start;
         Zako_InitOrbit_80055F3C(z, 8);
         z->flags.w |= ZAKO_FLAG_INIT;

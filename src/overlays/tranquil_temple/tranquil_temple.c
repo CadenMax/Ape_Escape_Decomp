@@ -77,7 +77,7 @@ void ZakoAI_Type54_Update_8013D04C(Zako *obj) {
         obj->shadowSize = 0;
         obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
         obj->height = -0x12C;
-        obj->flags.w = (obj->flags.w & 0xFCFFFFFF) | 0x01000000;
+        obj->flags.w = (obj->flags.w & ~ZAKO_FLAG_HIT_KIND_MASK) | 0x01000000;
         Zako_SpawnType_80056BE4(0x3B, 0, obj->slot);
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
@@ -238,7 +238,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
     }
 
     if (z->state != 1) {
-        Zako_SpawnEffect_80057524(z, 5, -((z->dir.vx * 25) >> 9), 0, -((z->dir.vz * 25) >> 9));
+        Zako_SpawnEffect_80057524(z, EFFECT_PUFF, -((z->dir.vx * 25) >> 9), 0, -((z->dir.vz * 25) >> 9));
 
         if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
             Zako_DisableCollision_80051E54(z);
@@ -377,7 +377,7 @@ void ZakoAI_Type16_BurstEffect_8013DC70(s16 x, s16 y, s16 z) {
     pos[0] = x;
     pos[1] = y;
     pos[2] = z;
-    Effect_Spawn_80069918(6, pos);
+    Effect_Spawn_80069918(EFFECT_PUFF_LARGE, pos);
 
     for (i = 3; i > 0; i--) {
         r = (D_800AE9D0_rand1 * 5) + 1;
@@ -389,7 +389,7 @@ void ZakoAI_Type16_BurstEffect_8013DC70(s16 x, s16 y, s16 z) {
         r = (D_800AE9D0_rand1 * 5) + 1;
         D_800AE9D0_rand1 = r;
         pos[2] = z + (((r >> 8) - 0x80) / 2);
-        Effect_Spawn_80069918(6, pos);
+        Effect_Spawn_80069918(EFFECT_PUFF_LARGE, pos);
     }
 }
 
@@ -499,7 +499,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
         z->radius = 0x5A;
         z->life = 12;
         z->drops = 10;
-        z->flags.w |= 0x200000;
+        z->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
         z->size = 0;
         z->flags.w &= ~ZAKO_FLAG_HITTABLE;
         Zako_DisableCollision_80051E54(z);
@@ -515,7 +515,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
         if (z->life == 0 && z->anim == 2 && z->animFrame == z->animTable[z->anim].start + 5) {
             z->anim = 3;
             z->animFrame = z->animTable[z->anim].start;
-            z->flags.w &= ~0x200000;
+            z->flags.w &= ~ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
         }
 
         return;
@@ -829,7 +829,7 @@ void ZakoAI_Type14_Init_8013EE80(Zako *obj) {
     obj->height = 0;
     obj->unkA8 = 0;
     obj->anim = 0;
-    obj->flags.w |= 0x200000;
+    obj->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     obj->animFrame = obj->animTable[0].start;
 }
 

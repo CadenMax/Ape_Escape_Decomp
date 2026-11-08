@@ -434,7 +434,7 @@ void Items_Update_80083D88(void) {
             case 2:
             case 3:
             case 4:
-            case 8:
+            case CONTACT_NET:
             case CONTACT_HIT_BY_ATTACK:
             case 12:
             case 13:
@@ -449,8 +449,8 @@ void Items_Update_80083D88(void) {
 
                 if (t == ITEM_LIFE || t == ITEM_COIN) {
                     Effect_SpawnGlow_8006EDD8((Bytes8 *)&e->x, 4, 0x200, 0);
-                    Effect_Spawn_80069918(0x113, &e->x);
-                    Effect_Spawn_80069918(0x109, &e->x);
+                    Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &e->x);
+                    Effect_Spawn_80069918(EFFECT_RAYS_2, &e->x);
 
                     for (j = 0; j < 0x14; j++) {
                         Effect_Spawn_80069918(0x25, &e->x);
@@ -462,7 +462,7 @@ void Items_Update_80083D88(void) {
                         Countdown_SetCoin_80098478();
                     }
                 } else {
-                    Effect_Spawn_80069918(0x103, &e->x);
+                    Effect_Spawn_80069918(EFFECT_STAR_BURST, &e->x);
                 }
                 break;
             }
@@ -494,7 +494,7 @@ void Items_Update_80083D88(void) {
                     }
                 }
 
-                Effect_Spawn_80069918(4, &e->x);
+                Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &e->x);
             }
 
             if (e->age >= 0x5A) {
@@ -529,7 +529,7 @@ void Items_Update_80083D88(void) {
 
             if (--e->count == 0) {
                 e->type = 0;
-                Effect_Spawn_80069918(0x104, &e->x);
+                Effect_Spawn_80069918(EFFECT_STAR_BURST_2, &e->x);
             }
             break;
         }
@@ -635,7 +635,7 @@ void Items_Draw_8008442C(void) {
         pos.z = D_800EC2A0_player.posZ;
 
         if ((n & 7) == 0) {
-            Effect_Spawn_80069918(0x104, &pos);
+            Effect_Spawn_80069918(EFFECT_STAR_BURST_2, &pos);
         }
 
         q->x = pos.x;

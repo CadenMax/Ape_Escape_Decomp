@@ -157,7 +157,7 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
             if (p->y > p->floor) {
                 p->y = p->floor;
                 p->vy = -p->vy / 3;
-                Effect_Spawn_80069918(4, p);
+                Effect_Spawn_80069918(EFFECT_PUFF_SMALL, p);
 
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 3) == 0) {
                     Sound_PlaySE_800878D0(0x67);
@@ -218,7 +218,7 @@ void ZakoAI_Type3A_BreakBurst_80141418(s16 x, s16 y, s16 z) {
     pos.y = y - 0x60;
     pos.z = z;
     Mechanism_DebrisSpawn_80140D88(&pos, 0x10);
-    Effect_Spawn_80069918(0x112, &pos);
+    Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &pos);
     Effect_SpawnGlow_8006EDD8((Bytes8 *)&pos, 5, 0x80, 0);
 }
 

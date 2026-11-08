@@ -523,7 +523,7 @@ void GalaxyMonkey_ExplodeAllEnemies_80136000(void) {
             pos.vx = p->posX >> 1;
             pos.vy = p->posY >> 1;
             pos.vz = p->posZ >> 1;
-            Effect_Spawn_80069918(0x105, &pos);
+            Effect_Spawn_80069918(EFFECT_FLASH_YELLOW, &pos);
             D_8013F458_enemies[i].type = 0;
         }
     }
@@ -2429,7 +2429,7 @@ void GalaxyMonkey_CheckShipHits_80139FC0(s32 idx) {
             p->x = p->x >> 1;
             p->y = p->y >> 1;
             p->z = p->z >> 1;
-            Effect_Spawn_80069918(0x102, p);
+            Effect_Spawn_80069918(EFFECT_EXPLOSION, p);
             GalaxyMonkey_Vibrate_8013E8AC(idx, 1, 200, 15);
             GalaxyMonkey_Vibrate_8013E8AC(idx, 0, 1, 5);
             Sound_PlaySE_800878D0(0x6C);
@@ -2456,7 +2456,7 @@ void GalaxyMonkey_CheckShipHits_80139FC0(s32 idx) {
             v->vx = x >> 1;
             v->vy = y >> 1;
             v->vz = 0x520;
-            Effect_Spawn_80069918(0x102, v);
+            Effect_Spawn_80069918(EFFECT_EXPLOSION, v);
             Sound_PlaySE_800878D0(0x6C);
             GalaxyMonkey_Vibrate_8013E8AC(idx, 1, 200, 15);
             GalaxyMonkey_Vibrate_8013E8AC(idx, 0, 1, 5);
@@ -2530,7 +2530,7 @@ void GalaxyMonkey_CheckEnemyHits_8013A308(GalaxyEnemy *o) {
                 v.vx = b->posX >> 1;
                 v.vy = b->posY >> 1;
                 v.vz = b->posZ >> 1;
-                Effect_Spawn_80069918(0x105, &v);
+                Effect_Spawn_80069918(EFFECT_FLASH_YELLOW, &v);
                 c = D_8013FC18_enemyTargets.kills++;
                 if ((c & 7) == 0) {
                     GalaxyMonkey_SpawnPowerUp_8013B8F8(1, (s16 *)&b->posX, &p->vel.v.vx);

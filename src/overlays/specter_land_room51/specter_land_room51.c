@@ -236,7 +236,7 @@ s32 Mechanism_DebrisUpdate_8013D218(void) {
             if (p->y > p->floor) {
                 p->y = p->floor;
                 p->vy = -p->vy / 3;
-                Effect_Spawn_80069918(4, p);
+                Effect_Spawn_80069918(EFFECT_PUFF_SMALL, p);
 
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 3) == 0) {
                     Sound_PlaySE_800878D0(0x67);
@@ -297,7 +297,7 @@ void ZakoAI_Type3A_BreakBurst_8013D6B8(s16 x, s32 y, s16 z) {
     pos.vy = y - 0x60;
     pos.vz = z;
     Mechanism_DebrisSpawn_8013D028(&pos, 0x10);
-    Effect_Spawn_80069918(0x112, &pos);
+    Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &pos);
     Effect_SpawnGlow_8006EDD8((Bytes8 *)&pos, 5, 0x80, 0);
 }
 
@@ -311,7 +311,7 @@ void ZakoAI_Type6C_DamageSmoke_8013D73C(Zako *actor)
     position.vx = actor->posX + ((rcos(angle) * 256) >> 12);
     position.vy = actor->posY - ((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) - 300;
     position.vz = actor->posZ + ((rsin(angle) * 256) >> 12);
-    Effect_Spawn_80069918(7, &position);
+    Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &position);
 }
 
 void ZakoAI_Type6C_DamageZigzag_8013D840(s32 z) {
@@ -351,7 +351,7 @@ void ZakoAI_Type6C_DyingBlast_8013D9A8(Zako *z) {
     D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
     pos[1] = z->posY - ((D_800AE9D0_rand1 >> 9) + 0xFA);
     pos[2] = z->posZ + ((rsin(angle) << 8) >> 12);
-    Effect_Spawn_80069918(0x102, pos);
+    Effect_Spawn_80069918(EFFECT_EXPLOSION, pos);
     Obj_PlaySE_80055424(z, 0x6C);
     Obj_PlaySE_80055424(z, 0x4D);
 }
@@ -439,7 +439,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             e->state = 2;
             e->elapsed = 0;
             e->width = 0xC;
-            Effect_Spawn_80069918(0x114, &e->b);
+            Effect_Spawn_80069918(EFFECT_FLASH_PINK, &e->b);
             Effect_SpawnRings_800702E4(&e->b, (RingEffect *)D_800B1D08_ringTemplate1, 1, 0, (SVECTOR *)e->vel);
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             Obj_PlaySE_80055424(e->owner, e->se);
@@ -463,7 +463,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
 
                 e->state = 3;
                 e->timer = e->elapsed;
-                Effect_Spawn_80069918(0x114, &e->a);
+                Effect_Spawn_80069918(EFFECT_FLASH_PINK, &e->a);
                 Effect_SpawnRings_800702E4(&e->a, (RingEffect *)D_800B1D08_ringTemplate1, 1, 0, 0);
             } else {
                 ZakoAI_Type6C_BeamHitSphere_8013DB34((HitSphereObj *)e, (s32)e->owner, 0x80, 0x200);
@@ -829,7 +829,7 @@ void ZakoAI_Type6C_Init_8013ECE8(Zako *z) {
     z->unk8F = 0;
     z->flags.w &= ~ZAKO_FLAG_HITTABLE;
     z->loopSE = -1;
-    z->flags.w = (z->flags.w & 0xFCFFFFFF) | 0x1000000;
+    z->flags.w = (z->flags.w & ~ZAKO_FLAG_HIT_KIND_MASK) | 0x1000000;
     Zako_WarpToPathPoint_80058658((int)z, 0);
     z->posY = z->posY + 0x2B8;
     ZakoAI_Type6C_InitBonePoints_8013E1C4();
