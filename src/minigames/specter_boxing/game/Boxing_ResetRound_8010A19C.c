@@ -13,6 +13,10 @@ extern Boxer D_80146380_boxers[2];
 // it.
 extern s32 *D_80135D84_anims;
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135DB8_getUpInputLock = 0;
+s16 D_80135DC4_scoreBalance = 0;
+
 void Boxing_ResetRound_8010A19C(void) {
     Boxer *e = D_80146380_boxers;
 

@@ -68,15 +68,17 @@ void Items_DrawEnvModel_800847A8(s32 model, Item *item);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern Item D_800BF060_items[];
-extern Item D_800BF360_risingCoin;
-extern u8 D_800BF398_itemFromRoom[];
-extern u32 D_800BF378_itemsCollected[];
+Item D_800BF060_items[32];
+Item D_800BF360_risingCoin;
+u8 D_800BF398_itemFromRoom[32];
+u32 D_800BF378_itemsCollected[8];
 char D_800A6240_strItemSightOverflow[] = "item.c: sight_idx overflow\n";
 u8 D_800B2970_lifeDropCooldown = 3;
 u8 D_800B2971_itemsSpawningRoom = 0;
-extern u8 D_800BF375; // set 0 by Items_SpawnRoom_80083540; nothing reads it
-extern u8 D_800BF3B8_dropTable; // an index into D_800B2962_dropTables, not a table
+// set 0 by Items_SpawnRoom_80083540; nothing reads it
+extern u8 D_800BF375;
+// an index into D_800B2962_dropTables, not a table
+u8 D_800BF3B8_dropTable;
 u8 D_800B29E0_stageDropTable[] = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

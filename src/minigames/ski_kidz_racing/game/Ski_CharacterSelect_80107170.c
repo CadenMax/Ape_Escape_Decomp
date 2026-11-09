@@ -26,7 +26,7 @@ extern void SetDrawEnv(void *, DRAWENV *);
 
 // Declared as `s16 D_8014039E_geomScreen[1]` (ski.h declares `s16 D_8014039E_geomScreen`): the shipped code in this
 // file needs it.
-extern s16 D_8014039E_geomScreen[1];
+s16 D_8014039E_geomScreen[1] = { 0 };
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
@@ -45,6 +45,9 @@ SVECTOR D_801384E4_charSelectPoseKeys[2][11] = {
 };
 extern u8 D_801402AC_player1Str[];
 extern u8 D_801402B4_player2Str[];
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s32 *D_8014037C_charSelectPack = 0;
 
 typedef struct {
     u8 len[4];

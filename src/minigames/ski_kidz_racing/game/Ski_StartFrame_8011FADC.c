@@ -15,11 +15,18 @@ extern u32 *D_80140418_ot2Bufs[2];
 
 // Declared as `s16 D_80140408_rightStickY[2]` (ski.h declares `s16 D_80140408_rightStickY`): the shipped code in this
 // file needs it.
-extern s16 D_80140408_rightStickY[2];
+s16 D_80140408_rightStickY[2] = { 0 };
 
 // Declared as `u32 D_80142C28_otBufs[][0x440]` (ski.h declares `u32 D_80142C28_otBufs[]`): the shipped code in this
 // file needs it.
 extern u32 D_80142C28_otBufs[][0x440];
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_801403F0_leftStickX[2] = { 0 };
+s16 D_801403F4_leftStickY[2] = { 0 };
+s16 D_80140404_rightStickX[2] = { 0 };
+s32 D_80140450_pad1Pressed = 0;
+s32 D_80140454_pad2Pressed = 0;
 
 // Held and newly-pressed button masks: D_801403A8_pad1Held/D_80140450_pad1Pressed for pad 1, D_801403B0_pad2Held/D_80140454_pad2Pressed for pad 2, D_80140394_padHeld/D_80140434_padPressed combined (held/new). Stick-as-dpad when stick != 0.
 void Ski_StartFrame_8011FADC(s16 stick) {

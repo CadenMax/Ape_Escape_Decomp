@@ -132,10 +132,10 @@ s16 Snd_GetDmaBusy_801276D8(void);
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 extern SndVoices D_8016E370_sndVoices;
-extern SndCtl D_80170F00_sndCtl;
-extern SndChannel *D_80170F4C_sndChannel;
-extern u8 *D_80170F40_sndProgram;
-extern SndTone *D_80170F44_sndTone;
+SndCtl D_80170F00_sndCtl;
+SndChannel *D_80170F4C_sndChannel;
+u8 *D_80170F40_sndProgram;
+SndTone *D_80170F44_sndTone;
 extern SndSeq D_8016F3F8_sndSeqs[];
 extern u8 *D_8016F3E0_sndVelocityTable;
 u8 D_801358CC_panTable[][2] = {
@@ -229,10 +229,10 @@ u16 D_8013500C_sndPitchTable[] = {
     0x3EA1, 0x3EDB, 0x3F15, 0x3F4F, 0x3F8A, 0x3FC5, 0x4000, 0x403B, 0x4076, 0x40B2, 0x40EE, 0x412A, 0x4166, 0x41A3,
     0x41E0, 0x421D, 0x425A, 0x4297, 0x42D5, 0x4313, 0x4351, 0x438F,
 };
-extern SndBanks D_8016ED00_sndBanks;
+SndBanks D_8016ED00_sndBanks;
 extern u8 *D_8016F3D4_sndSeqData;
 extern SpuRegs *D_8016F3F4_spuRegs;
-extern u8 *D_80170F48_sndCurData;
+u8 *D_80170F48_sndCurData;
 extern SndBankHdr *D_8016F3F0_sndBankHeader;
 extern u16 *D_8016F3EC_sndSEMap;
 extern u16 *D_8016F3D8_sndProgramTable;
@@ -245,7 +245,7 @@ extern u32 *D_8016F3C4_spuDmaBcr;
 extern u32 *D_8016F3C8_spuDmaChcr;
 extern volatile u32 *D_8016F3CC_dmaDpcr;
 extern u32 *D_8016F3D0_spuDelayReg;
-extern SndDmaQueue D_8016F300_sndDmaQueue;
+SndDmaQueue D_8016F300_sndDmaQueue;
 extern SndBankHdr *D_80170F08_sndBank[];
 extern u16 *D_8016F3E4_sndVibWaveIndex;
 extern u8 *D_8016F3E8_sndVibWaveData;

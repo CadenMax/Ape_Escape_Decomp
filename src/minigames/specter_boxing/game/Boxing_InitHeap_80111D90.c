@@ -6,6 +6,10 @@
 // lives in the image's disassembly.
 Block **D_80135E14_heapHeadPtr = 0;
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+struct Block *D_80135E0C_heapHead = 0;
+u8 *D_80135E10_heapEnd = 0;
+
 void Boxing_InitHeap_80111D90(void) {
     Block *b = (Block *)0x80172000;
 

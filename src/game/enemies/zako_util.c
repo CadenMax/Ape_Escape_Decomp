@@ -95,13 +95,15 @@ void Effect_Hit_8006B42C(s32, s32);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern UnkE78C0 D_800E78C0_zakoAttachPoints[];
+UnkE78C0 D_800E78C0_zakoAttachPoints[16];
 RingEffect D_800AF600_deflectRingEffect = {
     { 0 }, 0, 0, 0, 32, 0, 140, 0, 0x7CAC, 40, 168, 31, 23, 4210752, { 0 }, 328965, 0, 40, -16, 11, 0, 0, 0, 0, 0,
 };
 extern u8 D_800E7865_zakoFrameHookCount;
 extern void (*D_800B8DE0_zakoFrameHooks[2])(void);
 extern EntryE7898 *D_800E7898_zakoPaths;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
 
 s32 Zako_IsOutsideArea_80055390(Zako *z, s16 margin) {
     s32 dx;

@@ -2,6 +2,11 @@
 #include "boxer.h"
 #include "boxing.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135DD0_crowdLevel = 0;
+s16 D_80135DD6_crowdFadeRate = 0;
+s16 D_80135DDC_crowdVoices[3] = { 0 };
+
 void Boxing_UpdateCrowdNoise_8010D8FC(void) {
     s16 i;
     s16 t;

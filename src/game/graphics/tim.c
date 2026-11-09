@@ -57,7 +57,7 @@ typedef union {
 // lives in the image's disassembly.
 char D_800A5CB0_strTimCount[] = "       %d TIMs\n";
 char D_800A5CC0_strTimPmode[] = "Tim Pmode  %d\n";
-extern VramMoveList D_800B99B0_vramMoveList;
+VramMoveList D_800B99B0_vramMoveList;
 
 // Uploads a list of TIM images (id 0x10; ids 0x10010 / 0x20010 have 4-bit RLE pixel data unpacked by
 // Tim_UnpackRle4A / Tim_UnpackRle4B) to VRAM with LoadImage2 according to their pixel mode; an unknown mode

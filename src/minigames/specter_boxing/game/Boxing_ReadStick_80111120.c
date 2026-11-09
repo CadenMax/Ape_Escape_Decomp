@@ -1,6 +1,10 @@
 #include "ctx.h"
 #include "mini2_inline.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135D4C_stickX = 0;
+s16 D_80135D4E_stickY = 0;
+
 // applies the deadzone to the stick bytes the caller passes; it does not read the pad itself
 void Boxing_ReadStick_80111120(s16 x, s16 y) {
     s16 d;

@@ -40,6 +40,9 @@ u8 *D_8012D020_modeNames[] = {
 };
 extern s16 D_8012D02C_modeActions[];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135DD4_modeSelectCursor = 0;
+
 u8 *D_80135C4C_strAdviceReturn[2] = { (u8 *)&D_8012F044_boxerNames[162], (u8 *)&D_8012F044_boxerNames[167] };
 
 s16 Boxing_ModeSelect_8010F348(s16 initial) {

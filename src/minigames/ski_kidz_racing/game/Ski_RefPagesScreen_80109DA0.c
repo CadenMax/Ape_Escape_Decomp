@@ -13,6 +13,11 @@ void Ski_ClearFrameBuffers_8011EB8C(s32);
 extern u8 T_80100000[];
 extern s16 D_80179C2C[5]; // [0] and [4] set 0 here; nothing reads the array
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s32 D_801403A8_pad1Held = 0;
+s32 D_801403B0_pad2Held = 0;
+s32 D_80140434_padPressed = 0;
+
 void Ski_RefPagesScreen_80109DA0(void) {
     u8 *m;
     s16 sel;

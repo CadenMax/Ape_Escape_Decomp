@@ -179,18 +179,30 @@ void ZakoAI_Type52_DrawBolts_8013FA20(void);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u8 D_801426C0_effectSpawnParams[];
+s16 D_80142670[] = {
+    30, 30840, 16191, 48, 2, 43, 37, 32, 20, 12, 39, 2, 35, 40, 60, 19, 32, 16, 8, 32, 32, 16, 2, 5, 2, 2, 2, 3,
+    36, 3891, 3891, 12, 3, 24, 4177, 4300, 4177, 3, 4, 0,
+};
+s16 D_80142620[] = {
+    30, 30840, 16191, 48, 2, 43, 37, 24, 24, 24, 39, 2, 35, 60, 80, 19, 32, 73, 8, -100, 24, 96, 2, 5, 2, 2, 2, 3,
+    36, 3891, 3891, 12, 3, 24, 4177, 4300, 4177, 3, 4, 0,
+};
+s16 D_801425D0[] = {
+    30, 30840, 16191, 48, 2, 43, 37, 24, 24, 24, 39, 2, 35, 60, 80, 19, 32, 16, 8, -100, 24, -120, 2, 5, 2, 2, 2,
+    3, 36, 3891, 3891, 12, 3, 24, 4177, 4300, 4177, 3, 4, 0,
+};
+s16 *D_801426C0_effectSpawnParams[3] = { D_801425D0, D_80142620, D_80142670 };
 u8 D_801426CC_type11DeathChunks[] = { 8, 1, 6, 18, 183, 60, 24, 0, 129, 0, 64, 64 };
 extern Type4EClearLeavesEntry D_80142860_type4ELeaves[64];
 SVECTOR D_801426D8_leafQuadVerts[] = { { -22, 0, -22, 0 }, { 22, 0, -22, 0 }, { -22, 0, 22, 0 } };
 SVECTOR D_801426F0_leafQuadVert3 = { 22, 0, 22, 0 };
-extern s32 D_80143160_type4EPartHits;
-extern s32 D_80143164_type4EAttackSide;
-extern s32 D_80143168_type4EHitCooldown;
+s32 D_80143160_type4EPartHits;
+s32 D_80143164_type4EAttackSide;
+s32 D_80143168_type4EHitCooldown;
 extern s32 D_800EC2D8_playerMoveZ;
-extern VECTOR D_80143170_type52Collider;
+VECTOR D_80143170_type52Collider;
 extern Type52FindFreeBoltEntry D_801431B0_type52Bolts[];
-extern u8 D_801426F8_type2EChunks[];
+ChunkParams D_801426F8_type2EChunks[1] = { { 20, 63, 31, 220, 0x3AF8, 14, 1077936352 } };
 
 s32 ZakoAI_Type11_SticksShaken_8013D000(void) {
     if ((D_800E53E0_pad.rightTravel >= 0x191) || (D_800E53E0_pad.leftTravel >= 0x191)) {
@@ -1879,7 +1891,7 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         a.vy = obj->posY;
         a.vz = obj->posZ;
         b = a;
-        Effect_SpawnChunks_80070310(&b, (ChunkParams *)D_801426F8_type2EChunks);
+        Effect_SpawnChunks_80070310(&b, D_801426F8_type2EChunks);
         b.vy -= 0x80;
 
         for (i = 0; i < 9; i++) {

@@ -167,11 +167,11 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void);
 // lives in the image's disassembly.
 extern void *D_80144410_partModels[];
 extern u16 *D_80144438_partAnims[];
-extern Room56BossShard D_80144C18_shards[80];
+Room56BossShard D_80144C18_shards[80];
 extern Room56BossPart D_80144460_bossParts[];
 extern Room56BossTipBox D_80144888_armTipBoxes[];
 extern Room56BossCtl D_80144BE8_bossCtl;
-extern s32 D_801444E4_bodyAnimTable;
+s32 D_801444E4_bodyAnimTable;
 extern u16 D_80144BFA_frameCount;
 extern UnkMtx D_800F48B0_poseMat6;
 u8 D_80143D00_partScale[] = {
@@ -196,7 +196,7 @@ u8 D_80143D00_partScale[] = {
 extern Room56BossPart D_801444F8_bossParts1[];
 extern Room56BossSpark D_80144FD8_chargeSparks[];
 extern Room56BossZap D_801451D8_zaps[16];
-extern u8 D_801452D8_nextZap;
+u8 D_801452D8_nextZap;
 extern Room56BossBeam D_801452E0_beams[];
 u8 D_80143F6C_beamRings[][0x54] = {
     {
@@ -231,7 +231,7 @@ extern u8 D_80144378_armChunks[];
 extern u8 D_80144164_slamRing[];
 extern u8 D_8014436C_slamChunks[];
 extern RingEffect D_801440BC_partLandRing[];
-extern Room56BossPart D_80144A10_coreBox;
+Room56BossPart D_80144A10_coreBox;
 extern Room56BossPart D_80144978_phase2Body;
 extern u8 D_80144394_phase2BodyScale[];
 extern Room56BossFloorSection D_80145430_floorSections[];
@@ -240,7 +240,7 @@ extern u8 D_801443A4_floorPieceModels[];
 extern char D_801443B0_floorPieceHomes[][8];
 extern Room56BossFloorPiece D_80145458_floorPieces[];
 extern s16 D_800E6A7C_zako0AnimFrame[];
-extern RingEffect D_801442B4_deathRings[];
+extern RingEffect D_801442B4_deathRings[2];
 extern u8 D_80144308_deathRings1[]; // not used by the code: declared for the name of this address (docs/naming.md)
 
 void SpecterLand_Room56Boss_BindPartModel_8013D000(s32 idx, AnimTarget *mdl, u32 **outAnim) {

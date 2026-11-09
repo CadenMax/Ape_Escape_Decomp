@@ -16,7 +16,7 @@ extern void VectorNormal(Vec *, Vec *);
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 extern Vec D_801687A0_crossProduct;
-extern Vec D_801687B0_crossNormal;
+Vec D_801687B0_crossNormal;
 
 Vec Boxing_CrossNormalize_8010A51C(Vec *a, Vec *b) {
     D_801687A0_crossProduct.vx = b->vy * a->vz - a->vy * b->vz;

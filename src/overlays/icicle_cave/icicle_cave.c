@@ -184,8 +184,13 @@ typedef struct BoatIdleHwBlk {
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u8 D_80141850_type38LandRings[];
-extern Deb D_80141950_type40Debris[16];
+RingEffect D_80141850_type38LandRings[1] = {
+    {
+        { 0 }, -10, 0, 0, 16, 20, 0, 91, 0x7CAC, 40, 120, 31, 23, 15780000, { 0 }, 1183756, 0, 40, 60, 12, 0, 0, 0,
+        0, 0,
+    },
+};
+Deb D_80141950_type40Debris[16];
 extern ShotModel D_80142270_type26ShotModel[];
 extern ZakoType26Shot D_801421D0_type26Shots[];
 extern s32 D_801422E0_type12ChaseMinY;
@@ -233,7 +238,7 @@ void ZakoAI_Type38_LandEffect_8013D144(Zako *z) {
         pos.x = z->posX;
         pos.y = Zako_GetGroundY_80056C78(z, 0, 0, 0);
         pos.z = z->posZ;
-        Effect_SpawnRings_800702E4((SVECTOR *)&pos, (RingEffect *)D_80141850_type38LandRings, 1, 0, 0);
+        Effect_SpawnRings_800702E4((SVECTOR *)&pos, D_80141850_type38LandRings, 1, 0, 0);
         Obj_PlaySE_80055424(z, 0x4B);
     }
 }

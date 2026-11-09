@@ -199,8 +199,10 @@ u8 D_8013B04C_glyphWidths[] = {
 RECT D_8013A9EC_clearRect = { 0, 0, 384, 512 };
 s16 D_8013AF92_caller = 0;
 void *D_8013B230_savedVSyncCallback = 0;
-extern u8 D_8013AFA4_loadListBgm[];
-extern u8 D_8013AFAC_loadList[];
+LoadEntry D_8013AFA4_loadListBgm[] = { { 0x136, 2, 0x80146000 } };
+LoadEntry D_8013AFAC_loadList[] = {
+    { 26, 0, 0x80154000 }, { 23, 1, 0x80158000 }, { 25, 0, 0x80158000 }, { 24, 0, 0x80170000 }, { 0, -1, 0 },
+};
 Mdl *D_8013B234_models = 0;
 s32 D_8013AF98_spinAngle = 0;
 s32 D_8013AF9C_spinSpeed = 0;
@@ -595,9 +597,9 @@ s32 CardMenu_Main_80136AB8(void) {
     D_800E55A0_padActionStickMode = 0;
 
     if (Sound_GetBGMSeq_800864E0() < 0) {
-        Load_StartList_80011194((LoadEntry *)D_8013AFA4_loadListBgm);
+        Load_StartList_80011194(D_8013AFA4_loadListBgm);
     } else {
-        Load_StartList_80011194((LoadEntry *)D_8013AFAC_loadList);
+        Load_StartList_80011194(D_8013AFAC_loadList);
     }
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();

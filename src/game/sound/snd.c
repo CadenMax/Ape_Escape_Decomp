@@ -124,8 +124,8 @@ void Snd_SetReverbFeedback_800A230C(short value);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern SndSeq D_800F5B80_sndSeqs[];
-extern SndCtl D_800F7680_sndCtl;
+SndSeq D_800F5B80_sndSeqs[24];
+SndCtl D_800F7680_sndCtl;
 extern SpuRegs *D_800E1934_spuRegs;
 extern u8 *D_800E1914_sndSeqData;
 SndChannel *D_800B4EA0_sndChannel = 0;

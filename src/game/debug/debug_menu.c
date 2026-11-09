@@ -28,32 +28,18 @@
 // POLY_G4, POLY_FT4 and SPRT. An ordering-table entry (or a primitive's tag word): the next pointer's low
 // 24 bits and a length, written through libgpu.h's P_TAG macros (setaddr / getaddr / addPrim / setlen).
 
-// A developer-menu item row (0x24 bytes): {flags, name, value, callback, min, max, initValue, step, type}.
-typedef struct Item {
-    u16 flags;
-    s16 unk2;
-    u8 *name;
-    void *value;
-    s32 (*cb)(s32);
-    s32 min;
-    s32 max;
-    s32 initValue;                      // value read when the item was bound; R2 writes it back
-    s32 step;
-    u8 type;
-} Item;
-
 // A window as DebugMenu_AddWindow_8007D338 takes it: position and item rows.
 typedef struct {
     s16 x;                              // window x
     s16 y;                              // window y
-    Item *items;                        // item array (0x24-byte rows, flags 0 ends)
+    DebugMenuItem *items;                        // item array (0x24-byte rows, flags 0 ends)
 } MenuWindowDef;
 
 // An open developer-menu window, D_800F5330_debugWindows[6].
 typedef struct {
     s16 x;
     s16 y;
-    Item *items;
+    DebugMenuItem *items;
     s16 w;
     s16 h;
     u8 mode;                            // 0 skipped, 1 has a selectable row and takes input, 2 no selectable row (display only)
@@ -83,11 +69,11 @@ typedef struct {
 u16 D_800BF020_debugWindowCount;
 u16 D_800BF022_debugFocusWindow;
 u16 D_800BF024_debugRepeatTimer;
-extern Win D_800F5330_debugWindows[];
+Win D_800F5330_debugWindows[6];
 s8 D_800A6194_strFmtColour3SNl[] = "`3%s\n";
 s8 D_800A619C_strFmtSNl[] = "%s\n";
 s8 D_800A61A0_strFmtS5DNl[] = "%s%5d\n";
-extern Item D_800B22B0_linkedWindowItems[];
+DebugMenuItem D_800B22B0_linkedWindowItems[2] = { { 0x2006, 0, (u8 *)"", 0, 0, 0, 0, 0, 0, 0 }, { 0 } };
 extern s32 D_800F4D10_itemModel2[];
 
 void DebugMenu_Reset_8007D150(void) {
@@ -131,7 +117,7 @@ void DebugMenu_WriteValue_8007D1E8(void *addr, s32 value, s32 type) {
     }
 }
 
-void DebugMenu_BindValue_8007D240(Item *item, void *addr, s32 type) {
+void DebugMenu_BindValue_8007D240(DebugMenuItem *item, void *addr, s32 type) {
     item->type = type;
     item->cb = (s32 (*)(s32))&DebugMenu_NoCallback_8007D170;
     item->value = addr;
@@ -141,7 +127,7 @@ void DebugMenu_BindValue_8007D240(Item *item, void *addr, s32 type) {
     item->step = 1;
 }
 
-void DebugMenu_BindToggle_8007D29C(Item *item, void *addr, s32 type) {
+void DebugMenu_BindToggle_8007D29C(DebugMenuItem *item, void *addr, s32 type) {
     item->type = type;
     item->cb = (s32 (*)(s32))&DebugMenu_NoCallback_8007D170;
     item->value = addr;
@@ -152,18 +138,18 @@ void DebugMenu_BindToggle_8007D29C(Item *item, void *addr, s32 type) {
 }
 
 // DebugMenu_SetRange_8007D2F0 - verified byte-identical
-void DebugMenu_SetRange_8007D2F0(Item *item, s32 min, s32 max) {
+void DebugMenu_SetRange_8007D2F0(DebugMenuItem *item, s32 min, s32 max) {
     item->min = min;
     item->max = max;
 }
 
 // DebugMenu_SetCallback_8007D2FC - verified byte-identical
-void DebugMenu_SetCallback_8007D2FC(Item *item, s32 (*cb)(s32)) {
+void DebugMenu_SetCallback_8007D2FC(DebugMenuItem *item, s32 (*cb)(s32)) {
     item->cb = cb;
 }
 
 // DebugMenu_SetStep_8007D304 - verified byte-identical
-void DebugMenu_SetStep_8007D304(Item *item, s32 step) {
+void DebugMenu_SetStep_8007D304(DebugMenuItem *item, s32 step) {
     item->step = step;
 }
 
@@ -184,7 +170,7 @@ int DebugMenu_TextLen_8007D30C(unsigned char *str) {
 // Opens a debug-menu window {x, y, items} and returns its index (-1 when 6 windows are already open).
 s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def) {
     Win *win;
-    Item *item;
+    DebugMenuItem *item;
     s32 max;
     s32 w;
     s16 h;
@@ -268,7 +254,7 @@ s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def) {
 void DebugMenu_Run_8007D590(void) {
     s32 st;
     Win *win;
-    Item *it;
+    DebugMenuItem *it;
     RECT r;
     s32 i;
     s32 j;
@@ -663,7 +649,7 @@ void DebugMenu_Run_8007D590(void) {
                 case 0x8007:
                 case 0xC008:
                     if (win->items[win->cursor].cb != 0) {
-                        Item *p = &win->items[win->cursor];
+                        DebugMenuItem *p = &win->items[win->cursor];
                         if (win->items[win->cursor].cb(DebugMenu_ReadValue_8007D178(p->value, p->type)) == 1) {
                             win->redraw = 1;
                             win->drawState = 1;

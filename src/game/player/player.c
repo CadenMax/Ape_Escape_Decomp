@@ -269,8 +269,13 @@ void Player_SwimSound_80068C20(void);
 // lives in the image's disassembly.
 extern s32 D_800EC0F4_runsp;
 extern s32 D_800EC0EC_tobim;
-extern SurfaceGrip D_800AF040_surfaceGrip[];
-s32 D_800F4EA8_playerTransitions;
+SurfaceGrip D_800AF040_surfaceGrip[8] = {
+    { 49152, 16384, { 0, 16 }, 4096, 384, 4096 }, { 49152, 16384, { 0, 8 }, 2048, 384, 2048 },
+    { 49152, 16384, { 0, 2 }, 512, 384, 512 }, { 49152, 16384, { 0, 2 }, 512, 384, 512 },
+    { 8192, 4096, { 0, 2 }, 512, 384, 256 }, { 4096, 2048, { 0, 2 }, 512, 384, 256 }, { 0, 0, { 0 }, 0, 512, 0 },
+    { 0, 0, { 0 }, 0, 64, 0 },
+};
+extern s32 D_800F4EA8_playerTransitions;
 extern void (*D_800B048C_playerActions[])(void);
 MATRIX D_800AE820_rotY30Pos = { { { 3547, 0, 2048 }, { 0, 4096, 0 }, { -2048, 0, 3547 } }, { 0 } };
 MATRIX D_800AE840_rotY30Neg = { { { 3547, 0, -2048 }, { 0, 4096, 0 }, { 2048, 0, 3547 } }, { 0 } };
@@ -307,6 +312,8 @@ struct IdleAnim *D_800B4E30_idleAnim = 0;
 SVECTOR D_800B4E40_playerFootPoint = { 0 };
 KakeruParams D_800EC0D0_kakeruParams;
 Player D_800EC2A0_player;
+PlayerAnimSet D_800F4EA0_playerAnimSets[11];
+SwimState D_800F5290_swim;
 
 // Spike's per-frame update in stages and the Time Station, called by
 // Game_InGame_8005BF90 on non-exit frames (transitionReq != 6) unless Game.freezeFlags (+0x8100) bit 0 is set (then

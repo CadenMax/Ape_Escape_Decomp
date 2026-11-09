@@ -37,6 +37,11 @@ u8 D_8012F128_player2Text[] = {
     0, 255, 16, 0, 40, 0, 80, 0, 108, 0, 97, 0, 121, 0, 101, 0, 114, 0, 95, 0, 50, 0, 255, 255,
 };
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135D00_frameCount = 0;
+s16 D_80135D1A_sceneTimer = 0;
+u32 *D_80135D50_hudOt = 0;
+
 s16 Boxing_SelectBoxer_8010CE00(s16 id, s16 player, u16 flags) {
     u8 *bufs[4];
     SVECTOR rot;

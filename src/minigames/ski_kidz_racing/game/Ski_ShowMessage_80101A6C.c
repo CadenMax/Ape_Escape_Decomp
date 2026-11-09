@@ -6,6 +6,14 @@
 // lives in the image's disassembly.
 extern s16 D_801558C0_messageKey[];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+SkiBanner D_8013832C_bannerTable[] = {
+    { 137, 112, 46, 32, 2, 166, 22, 0x7C5F }, { 149, 112, 22, 35, 50, 165, 22, 0x7C5F },
+    { 144, 110, 32, 37, 42, 128, 22, 0x7C5F }, { 144, 110, 32, 37, 2, 128, 22, 0x7C5F },
+    { 204, 208, 100, 32, 128, 224, 6, 0x7C5E },
+};
+DR_MODE D_80140518_bannerDrawMode[] = { 0 };
+
 void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {
     SkiBanner *e;
     u16 spriteX;

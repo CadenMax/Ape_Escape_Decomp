@@ -16,6 +16,16 @@ static __inline__ void num_split(BoxingNumber *n, s16 v) {
     }
 }
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135C3C_digitDivisors2[4] = { 1000, 100, 10, 1 };
+s16 D_80135DD2_newRecordDelay = 0;
+s16 D_80135DF0_gaugeNeedle = 0;
+s16 D_80135DF4_newRecordBlink = 0;
+s16 D_80135DF6_gaugeNeedleVel = 0;
+s16 D_80135DF8_sessionMaxPower = 0;
+s16 D_80135DFA_lastPunchPower = 0;
+s16 D_80135DFC_lastPowerHoldTimer = 0;
+
 void Boxing_ResetTrainingStats_8010DD78(void) {
     D_80135DFA_lastPunchPower = 0;
     D_80135DF8_sessionMaxPower = 0;

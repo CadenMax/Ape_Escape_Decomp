@@ -15,7 +15,7 @@ extern void SetDrawMode(SPRT *, s32, s32, s32, s32);
 // file needs it.
 // D_80135EA0_textures is a Tex array (boxing.h); this drawer reads an entry as eight halfwords (t[0] tpage, t[1] clut,
 // t[2] / t[3] image size, t[4] uv0): Tex member reads schedule differently in the bytes
-extern u16 D_80135EA0_textures[];
+u16 D_80135EA0_textures[] = { 0 };
 
 void Boxing_DrawSpriteList_80101D1C(s16 *rec) {
     u16 *t;

@@ -10,10 +10,16 @@ extern PadRecv D_8016A3A0_padBufs[2];
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern s16 D_80135D6E_leftStickXP2;
-extern s16 D_80135D72_leftStickYP2;
-extern s16 D_80135D76_rightStickXP2;
-extern s16 D_80135D7A_rightStickYP2;
+s16 D_80135D6E_leftStickXP2 = 0;
+s16 D_80135D72_leftStickYP2 = 0;
+s16 D_80135D76_rightStickXP2 = 0;
+s16 D_80135D7A_rightStickYP2 = 0;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135D6C_leftStickX = 0;
+s16 D_80135D70_leftStickY = 0;
+s16 D_80135D74_rightStickX = 0;
+s16 D_80135D78_rightStickY = 0;
 
 void Boxing_UpdateFight_80114818(void) {
     if (D_80135E4A_notPaused != 0) {

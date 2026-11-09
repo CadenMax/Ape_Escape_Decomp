@@ -125,19 +125,19 @@ s32 SpecterLand_RideReadMarkers_801409E8(RoomObj *obj, s32 *out);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern ZakoDebris D_80142C40_type60Debris[16];
-extern RideSndLoop D_801434C0_rideLoopSE_50AD;
-extern RideSndLoop D_801434C4_rideLoopSE_50AE;
-extern RideSndLoop D_801434C8_boardSE;
+ZakoDebris D_80142C40_type60Debris[16];
+RideSndLoop D_801434C0_rideLoopSE_50AD;
+RideSndLoop D_801434C4_rideLoopSE_50AE;
+RideSndLoop D_801434C8_boardSE;
 extern RideCar D_800E7940_rideCar;
 extern Pair D_800B4E70_rideSEPitch;
-extern s16 D_801434CC_crashed;
-extern s16 D_801434CE_crashPitch;
-extern s16 D_801434D0_crashRoll;
-extern short D_801434D2_noHop;
+s16 D_801434CC_crashed;
+s16 D_801434CE_crashPitch;
+s16 D_801434D0_crashRoll;
+short D_801434D2_noHop;
 extern s32 D_800E7958_rideCarPitch;
-extern s16 D_80142C3C_vibeStrength;
-extern s16 D_80142C3E_vibeLength;
+s16 D_80142C3C_vibeStrength;
+s16 D_80142C3E_vibeLength;
 extern s32 D_800E7948_rideCarOffY;
 
 // Follow camera while riding (Game.playerMode == 2 in rooms 0x48-0x4C, Camera_IsSpecterLandRide_8004A960; called from Camera_UpdateFollow_800482E0): eases the look-at point toward d/4 ahead of the ride's current path node (0x12C up) and the eye toward d/3 behind it (0x226 up), d being the node's rotated direction; the roll eases with the turn, clamped +-0x2BC.

@@ -11,6 +11,12 @@ s16 D_801403D2_timClutH = 0;
 s16 D_801403EA_timImageX = 0;
 s16 D_801403EC_timImageY = 0;
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_801403D4_timClut = 0;
+s16 D_801403DA_timImageH = 0;
+s16 D_801403E6_timTpage = 0;
+s16 D_801403E8_timImageW = 0;
+
 // A TIM CLUT or image block header: the block's byte length, then its VRAM rectangle.
 typedef struct {
     u32 bnum;

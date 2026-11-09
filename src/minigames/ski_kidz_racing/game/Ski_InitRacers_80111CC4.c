@@ -21,6 +21,10 @@ extern s16 D_801404DE_hasReplay __attribute__((section(".data")));
 // lives in the image's disassembly.
 extern u8 D_8016F7C8_racerPoseBufs[][0x58];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_801403D6_replayLength = 0;
+s16 D_801403E4_replayFrame = 0;
+
 void Ski_InitRacers_80111CC4(void) {
     s16 last;
     s16 i;

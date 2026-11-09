@@ -6,11 +6,15 @@
 
 // Declared as `Block *D_801404C0_heapHigh` (ski.h declares `u8 *D_801404C0_heapHigh`): the shipped code in this file
 // needs it.
-extern Block *D_801404C0_heapHigh;
+Block *D_801404C0_heapHigh = 0;
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 Block **D_801404C4_heapHeadPtr = 0;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+struct Block *D_801404B8_heapHead = 0;
+u8 *D_801404BC_heapEnd = 0;
 
 void Ski_InitHeap_8011F5C8(void) {
     Block *b = (Block *)0x80181000;

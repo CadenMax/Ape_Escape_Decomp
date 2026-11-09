@@ -2,6 +2,12 @@
 #include "libgpu.h"
 #include "boxing.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+Bytes16 D_8012ED0C_splitDividers[] = {
+    { { 0, 0, 0, 3, 0, 0, 0, 96, 159, 0, 0, 0, 2, 0, 0, 1 } },
+    { { 0, 0, 0, 3, 0, 0, 0, 96, 159, 0, 0, 0, 2, 0, 0, 1 } },
+};
+
 s32 Boxing_FightFrame_8011493C(void) {
     u32 *p;
 

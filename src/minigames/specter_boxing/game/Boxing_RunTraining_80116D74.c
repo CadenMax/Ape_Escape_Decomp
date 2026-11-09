@@ -15,7 +15,7 @@ s16 Boxing_PauseMenu_80115728();
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 // D_8012EED4_trainingTimeText: a Boxing_DrawText_80102150 string (0xFF00, x, y, characters); [3] [4] the clock seconds.
-extern u16 D_8012EED4_trainingTimeText[];
+u16 D_8012EED4_trainingTimeText[] = { 0xFF00, 16, 16, 48, 48, 0xFFFF };
 
 s16 Boxing_RunTraining_80116D74(void) {
     s16 i;

@@ -142,8 +142,12 @@ void Credits_DrawMesh_801376EC(void);
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 RECT D_80137830_clearRect = { 0, 0, 384, 512 };
-extern u8 D_80137840_loadListEnd1[];
-extern u8 D_80137860_loadListEnd2[];
+LoadEntry D_80137840_loadListEnd1[] = {
+    { 76, 2, 0x80146000 }, { 74, 1, 0x80155000 }, { 75, 0, 0x80155000 }, { 0, -1, 0 },
+};
+LoadEntry D_80137860_loadListEnd2[] = {
+    { 78, 2, 0x80146000 }, { 74, 1, 0x80155000 }, { 77, 0, 0x80155000 }, { 0, -1, 0 },
+};
 u16 D_80137980_lineCluts[] = { 24, 88, 152, 216 };
 u8 D_80137880_glyphWidths[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 12, 13, 14, 10, 10,
@@ -178,9 +182,9 @@ s32 Credits_Main_80136000(void) {
     DrawSync(0);
 
     if (D_800EC410_game.gameMode == GAME_MODE_CREDITS_END1) {
-        Load_StartList_80011194((LoadEntry *)D_80137840_loadListEnd1);
+        Load_StartList_80011194(D_80137840_loadListEnd1);
     } else {
-        Load_StartList_80011194((LoadEntry *)D_80137860_loadListEnd2);
+        Load_StartList_80011194(D_80137860_loadListEnd2);
     }
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();

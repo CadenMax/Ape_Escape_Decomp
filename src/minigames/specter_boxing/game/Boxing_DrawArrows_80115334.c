@@ -8,7 +8,7 @@
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern Tex D_80136060_arrowTex;
+Tex D_80136060_arrowTex;
 
 typedef struct {
     u8 tag0;

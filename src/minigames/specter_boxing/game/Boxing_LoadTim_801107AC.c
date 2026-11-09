@@ -12,6 +12,16 @@ s16 D_80135D68_timImageX = 0;
 s16 D_80135D6A_timImageY = 0;
 u16 D_8012D0F8_timPixelsPerUnit[] = { 4, 2, 1, 1, 1, 1, 1, 1 };
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135D58_timClut = 0;
+s16 D_80135D5A_timImageH = 0;
+s16 D_80135D64_timTpage = 0;
+s16 D_80135D66_timImageW = 0;
+s16 D_80135D7C_timUv0 = 0;
+s16 D_80135D7E_timUv1 = 0;
+s16 D_80135D80_timUv2 = 0;
+s16 D_80135D82_timUv3 = 0;
+
 // A TIM CLUT or image block header: the block's byte length, then its VRAM rectangle.
 typedef struct {
     u32 bnum;

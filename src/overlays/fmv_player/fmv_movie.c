@@ -63,7 +63,10 @@ char D_80138ECC_timeOut[] = "time out in strNext()";
 char D_80138EE4_timeOutFrame[] = "time out in strNext() %d\n";
 // "time out in decoding !\n"
 char D_80138F00_timeOutDecode[] = "time out in decoding !\n";
-extern u8 D_80138F20_loadList[];
+LoadEntry D_80138F20_loadList[] = {
+    { 1, 1, 0x80154000 }, { 2, 1, 0x80154000 }, { 4, 1, 0x80154000 }, { 3, 1, 0x80154000 }, { 5, 1, 0x80154000 },
+    { 2, 1, 0x80154000 }, { 9, 1, 0x80154000 }, { 6, 1, 0x80154000 }, { 0, -1, 0 },
+};
 // The sample's globals under its own names (Ring_Buff, vlc_table, vlcbuf0/1, imgbuf0/1, StrWidth, StrHeight, dec,
 // Rewind_Switch); the game keeps the buffers as pointers (to 0x80154000 .. 0x8019FD00, in the overlay data), not arrays.
 extern u32 *D_80138F68_Ring_Buff;
@@ -72,10 +75,10 @@ extern u32 *D_80138F70_vlcbuf0;
 extern u32 *D_80138F74_vlcbuf1;
 extern u16 *D_80138F78_imgbuf0;
 extern u16 *D_80138F7C_imgbuf1;
-extern s32 D_80138F80_StrWidth;
-extern s32 D_80138F84_StrHeight;
-extern DECENV D_80138F90_dec;
-extern s32 D_80138FC8_Rewind_Switch;
+s32 D_80138F80_StrWidth;
+s32 D_80138F84_StrHeight;
+DECENV D_80138F90_dec;
+s32 D_80138FC8_Rewind_Switch;
 extern s32 D_800B4D5C_StCdIntrFlag;
 
 // Game mode 0x1B's handler (main's mode table). Clears the screen to black, sets debugText bit 1, plays the movie
@@ -114,7 +117,7 @@ s32 FmvPlayer_Main_801385B0(void) {
     PutDispEnv(&D_800EC410_game.db[0].disp);
     PutDrawEnv(&D_800EC410_game.db[0].draw);
     D_800EC410_game.gameMode = GAME_MODE_TITLE;
-    Load_StartList_80011194((LoadEntry *)D_80138F20_loadList);
+    Load_StartList_80011194(D_80138F20_loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();

@@ -32,7 +32,7 @@ s32 Ski_CollideObstacles_80116070(s32, s32, s32, s32, s32, s16 *, SkiRacer *);
 
 // Declared as `u16 D_801403B6_sameCharMode` (ski.h declares `s16 D_801403B6_sameCharMode`): the shipped code in this
 // file needs it.
-extern u16 D_801403B6_sameCharMode;
+u16 D_801403B6_sameCharMode = 0;
 
 // Declared as `u16 D_80140408_rightStickY[2]` (ski.h declares `s16 D_80140408_rightStickY`): the shipped code in this
 // file needs it.
@@ -99,6 +99,9 @@ u8 D_801398C8_strWrongWay[] = "\030WRONG WAY";
 u8 D_801398D4_strFinalLap[] = "\030\022FINAL LAP";
 u8 D_801398E0_strNewRecord[] = "\030\021NEW RECORD";
 u8 D_801398F0_strReferenceRecord[] = "\030\021REFERENCE RECORD";
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u8 *D_80140348_replayOt2Buf = 0;
 
 #define SIN(a) D_8013906C_sinTable[(a) & 0x3FF]
 #define COS(a) D_8013906C_sinTable[((a) + 0x100) & 0x3FF]

@@ -125,13 +125,13 @@ s32 Training_Pending_8009789C(s32 id);
 // lives in the image's disassembly.
 extern CardSlot D_800E00D8_save;
 u8 D_800DF8E0_roomMonkeyStates[0x6A][8];
-extern u16 D_800DFC30_coinTable[];
-extern u8 D_800DFD30_stageStatus[];
+u16 D_800DFC30_coinTable[128];
+u8 D_800DFD30_stageStatus[25];
 extern u8 D_800DFD48_specterLandStatus;
-extern u8 D_800DFD58_stageMonkeysCaught[];
+u8 D_800DFD58_stageMonkeysCaught[25];
 extern u8 D_800DFD70_specterLandMonkeysCaught;
 s32 D_800DFD80_saveFlags[0x20];
-extern s32 D_800DFE00_bestTimes[];
+s32 D_800DFE00_bestTimes[25];
 extern s32 D_800DFE60_specterLandBestTime;
 s32 D_800DFE8C_trainingDone;
 s32 D_800DFE90_raceFlags;

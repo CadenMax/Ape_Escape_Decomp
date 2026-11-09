@@ -89,11 +89,11 @@ char D_80136ACC_strAllSeStop[] = "Select  All Se Stop\n";
 char D_80136AE4_strExit[] = "Exit  Push Start\n";
 char D_80136AF8_strSeStatus[] = "SE [%d]    B[%d] No[%d] V[%d]\n";
 extern s32 D_80136FD0_commonSeB;
-extern s32 D_80136FD4_commonSeNo;
-extern s32 D_80136FD8_commonSeV;
-extern s32 D_80136FDC_sightSeB;
-extern s32 D_80136FE0_sightSeNo;
-extern s32 D_80136FE4_sightSeV;
+s32 D_80136FD4_commonSeNo;
+s32 D_80136FD8_commonSeV;
+s32 D_80136FDC_sightSeB;
+s32 D_80136FE0_sightSeNo;
+s32 D_80136FE4_sightSeV;
 char D_80136B18_strSightTest[] = "`4Sight Test\n";
 char D_80136B28_strBgmMute[] = "R1 bgm Mute on/off\n";
 

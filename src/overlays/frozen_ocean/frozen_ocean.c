@@ -142,8 +142,8 @@ void ZakoAI_Type07_UpdateDebris_8013D488(void);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern ZakoType07Collider D_80140B80_type07BackCollider;
-extern Deb D_80140BC8_type07Debris[16];
+ZakoType07Collider D_80140B80_type07BackCollider;
+Deb D_80140BC8_type07Debris[16];
 RingEffect D_801409C0_type07StompRings[] = {
     {
         { 0 }, -10, 0, 0, 32, 200, 0, 91, 0x7CAC, 40, 120, 31, 23, 15780000, { 0 }, 394500, -14, 140, 150, 39, 1,
@@ -155,17 +155,17 @@ RingEffect D_801409C0_type07StompRings[] = {
     },
 };
 u8 D_80140A68_type07StompChunks[] = { 16, 6, 31, 63, 248, 58, 14, 0, 224, 0, 64, 64 };
-extern SVECTOR D_80140BB8_type07BackTarget;
-extern s32 D_80140BC0_type07BackTargetOn;
+SVECTOR D_80140BB8_type07BackTarget;
+s32 D_80140BC0_type07BackTargetOn;
 u8 D_80140A74_type38LandRings[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 246, 255, 0, 0, 0, 0, 16, 0, 20, 0, 0, 0, 91, 0, 172, 124, 40, 120, 31, 23, 160, 200,
     240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 16,
     18, 0, 0, 0, 40, 0, 60, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
-extern u8 D_80140AC8_type23Chunks[];
+ChunkParams D_80140AC8_type23Chunks[1] = { { 16, 63, 31, 176, 0x3C77, 24, 1077936128 } };
 extern Wind D_80141B38_snowWind;
 extern Drop D_80141408_snowFlakes[];
-extern s16 D_80141B3C_countMoveSe;
+s16 D_80141B3C_countMoveSe;
 
 // Stage camera motion hook at 0x8013D000 (D_800AF220_camMotionHooks entries 1/4/5/6/10/12, run by Camera_CallMotionHook_8004D8A0 when a camera script sets motionHook): eases the target 0x190 above Spike and the eye 0x400 above him, behind the aim point (Camera_GetAimPoint_8004B914) rotated by 0x111.
 void FrozenOcean_CameraHook_8013D000(MyActor *cam) {
@@ -964,7 +964,7 @@ void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
         a.vy = obj->posY;
         a.vz = obj->posZ;
         b = a;
-        Effect_SpawnChunks_80070310(&b, (ChunkParams *)D_80140AC8_type23Chunks);
+        Effect_SpawnChunks_80070310(&b, D_80140AC8_type23Chunks);
         Zako_Kill_80051EB8(obj, 0);
         D_800E7860_zakoGen.live--;
         break;

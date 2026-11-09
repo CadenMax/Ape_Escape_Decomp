@@ -15,6 +15,13 @@ void Ski_DrawTerrainLod2_8010AFD4(s32 x, s32 y, s32 left, s32 right, s32 top, s3
 // lives in the image's disassembly.
 extern u8 D_80173E00_cellShapePrimBufs[];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u32 *D_80140388_terrainPrims = 0;
+s32 D_80140398_terrainPrimIdx = 0;
+u32 *D_801403FC_terrainPrimBufs = 0;
+s16 D_80140412_geomOffsetX = 0;
+s16 D_80140414_geomOffsetY = 0;
+
 // One frame's terrain packet buffer, in words (Ski_InitSky_80119E10 allocates two: 0xA900 bytes). The packets
 // are written from the end down (D_80140398_terrainPrimIdx); split screen gives each view half.
 #define TERRAIN_BUF_WORDS 0x1520

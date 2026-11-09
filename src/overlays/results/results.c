@@ -154,11 +154,15 @@ typedef struct {
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 RECT D_801394C0_clearRect = { 0, 0, 384, 512 };
-extern ScriptCtl D_80139B70_scriptCtl;
+ScriptCtl D_80139B70_scriptCtl;
 extern s16 D_80139B74_scriptCtlClut;
-extern u8 D_801395D4_loadListRace[];
-extern u8 D_801395B4_loadListAllCleared[];
-extern u8 D_80139594_loadList[];
+LoadEntry D_801395D4_loadListRace[] = { { 36, 1, 0x80154000 }, { 38, 0, 0x80154000 }, { 0, -1, 0 } };
+LoadEntry D_801395B4_loadListAllCleared[] = {
+    { 79, 2, 0x80146000 }, { 44, 1, 0x80154000 }, { 46, 0, 0x80154000 }, { 0, -1, 0 },
+};
+LoadEntry D_80139594_loadList[] = {
+    { 79, 2, 0x80146000 }, { 44, 1, 0x80154000 }, { 45, 0, 0x80154000 }, { 0, -1, 0 },
+};
 s16 D_80139590_state = 0;
 s16 D_80139592_allCleared = 0;
 s16 D_80139A00_loading = 1;
@@ -370,14 +374,14 @@ s32 Results_Main_80136208(void) {
     switch (D_800EC410_game.room) {
     case ROOM_DIMA1:
     case ROOM_DIMB1:
-        Load_StartList_80011194((LoadEntry *)D_801395D4_loadListRace);
+        Load_StartList_80011194(D_801395D4_loadListRace);
         D_80139B74_scriptCtlClut = 0x1B;
         break;
     case 0xFF:
-        Load_StartList_80011194((LoadEntry *)D_801395B4_loadListAllCleared);
+        Load_StartList_80011194(D_801395B4_loadListAllCleared);
         break;
     default:
-        Load_StartList_80011194((LoadEntry *)D_80139594_loadList);
+        Load_StartList_80011194(D_80139594_loadList);
         break;
     }
 

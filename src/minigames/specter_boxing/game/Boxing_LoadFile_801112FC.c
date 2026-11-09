@@ -20,7 +20,7 @@ extern void bcopy(u8 *, void *, s32);
 
 // Declared as `CdPath D_8010004C_cdPrefix[]` (boxing.h declares `struct CdPath D_8010004C_cdPrefix`): the shipped code
 // in this file needs it.
-extern CdPath D_8010004C_cdPrefix[];
+CdPath D_8010004C_cdPrefix[] = { { "\\MINIGAME\\MINI2\\" } };
 
 // Declared as `CdPath D_80168FD0_pathBuf[]` (boxing.h declares `struct CdPath D_80168FD0_pathBuf`): the shipped code in
 // this file needs it.
@@ -34,6 +34,10 @@ extern s32 D_8016A250_packToc[];
 // lives in the image's disassembly.
 extern char D_80169010_packName[];
 extern CdlFILE D_8016A238_packFile;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+char D_80100040_errFmt[] = "ERR - '%s'";
+s32 D_80135E04_lastFileSize = 0;
 
 typedef struct Arc {
     CdlFILE file;

@@ -18,11 +18,26 @@
 // lives in the image's disassembly.
 // File lists for rooms 0x63..0x67 (switch cases 0..4); entry [3] (dest 0x801A0800) is redirected to the
 // recorded-input buffer.
-extern LoadEntry D_80136240_room63LoadList[];
-extern LoadEntry D_80136270_room64LoadList[];
-extern LoadEntry D_801362A0_room65LoadList[];
-extern LoadEntry D_801362D0_room66LoadList[];
-extern LoadEntry D_80136300_room67LoadList[];
+LoadEntry D_80136240_room63LoadList[] = {
+    { 98, 2, 0x80146000 }, { 0x127, 1, 0x80154000 }, { 0x18D, 0, 0x8013D000 }, { 0x128, 0, 0x801A0800 },
+    { 0x129, 0, 0x80154000 }, { 0, -1, 0 },
+};
+LoadEntry D_80136270_room64LoadList[] = {
+    { 108, 2, 0x80146000 }, { 0x12A, 1, 0x80154000 }, { 0x18E, 0, 0x8013D000 }, { 0x12B, 0, 0x801A0800 },
+    { 0x12C, 0, 0x80154000 }, { 0, -1, 0 },
+};
+LoadEntry D_801362A0_room65LoadList[] = {
+    { 124, 2, 0x80146000 }, { 0x12D, 1, 0x80154000 }, { 0x190, 0, 0x8013D000 }, { 0x12E, 0, 0x801A0800 },
+    { 0x12F, 0, 0x80154000 }, { 0, -1, 0 },
+};
+LoadEntry D_801362D0_room66LoadList[] = {
+    { 133, 2, 0x80146000 }, { 0x130, 1, 0x80154000 }, { 0x191, 0, 0x8013D000 }, { 0x131, 0, 0x801A0800 },
+    { 0x132, 0, 0x80154000 }, { 0, -1, 0 },
+};
+LoadEntry D_80136300_room67LoadList[] = {
+    { 206, 2, 0x80146000 }, { 0x133, 1, 0x80154000 }, { 0x19A, 0, 0x8013D000 }, { 0x134, 0, 0x801A0800 },
+    { 0x135, 0, 0x80154000 },
+};
 
 // Entry of overlay file 0x1B0, which no mode-table row loads (forced in PCSX-Redux: room 0x63 gameplay). Plays
 // demo room 0x63 + game.cutscene (+0x8162, not demoIdx) with this overlay's own load lists, allocating the

@@ -114,14 +114,16 @@ typedef struct {
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u8 D_80137848_titleLoadList[];
+LoadEntry D_80137848_titleLoadList[] = {
+    { 29, 2, 0x80146000 }, { 40, 1, 0x80154000 }, { 41, 0, 0x80154000 }, { 0, -1, 0 },
+};
 s32 D_80137830_subState = 0;
 short D_80137838_fadeState = 0;
 short D_8013783A_fadeLevel = 0;
 s16 D_8013783C_idleTimer = 0;
 u32 D_80137868_groundScroll = 0;
 extern u8 D_80137980_groundModel[];
-extern Actor D_80137870_actors[2];
+Actor D_80137870_actors[2];
 extern GadgetModel D_801379C0_attachModels[2];
 extern RoomModel D_801378C0[]; // not an object of its own: Title_LoadModels_80136AC0 only uses [6] (0x801378C0 + 6 * 0x20 = D_80137980_groundModel), so the base lies 0xC0 bytes before it, inside D_80137870_actors
 s32 D_8013786C_cursor = 1;
@@ -181,7 +183,7 @@ s32 Title_Main_80136000(void) {
     D_800EC410_game.db[1].draw.isbg = 1;
     D_800EC410_game.db[0].draw.isbg = 1;
     D_800EC410_game.bufIdx = 0;
-    Load_StartList_80011194((LoadEntry *)D_80137848_titleLoadList);
+    Load_StartList_80011194(D_80137848_titleLoadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();

@@ -37,6 +37,8 @@ extern s8 D_800E78AD_zakoValue3[];
 extern s8 D_800E78B1_zakoHoming;
 extern s8 D_800E78AB_zakoSearchLen;
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+
 extern void func_8013D2BC(void);
 extern void func_8013D630(void);
 extern void func_801424D4(void);

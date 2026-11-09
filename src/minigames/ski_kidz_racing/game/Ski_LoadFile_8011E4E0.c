@@ -14,6 +14,11 @@ extern s32 CdRead(s32, u8 *, s32);
 // lives in the image's disassembly.
 extern u8 D_801793B8_loadSectorBuf[];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+char D_80100334_errFmt[] = "ERR - '%s'";
+s32 D_801404B0_lastFileSize = 0;
+CdPath D_80100340_cdPrefix[1] = { { "\\MINIGAME\\MINI1\\" } };
+
 static inline char *make_path(char *name) {
     D_80178170_pathBuf[0] = D_80100340_cdPrefix[0];
     strcat(D_80178170_pathBuf[0].s, name);

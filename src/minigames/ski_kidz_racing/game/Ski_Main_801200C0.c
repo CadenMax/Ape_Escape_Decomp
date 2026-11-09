@@ -106,6 +106,21 @@ PRIM14 D_80139B78_loadScreenSprites[] = {
 u8 D_801399F8_saveSignature[] = "wakadaishoA";
 s16 D_80139BB4_textClutTints[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 96, 0, 0, 0, 0, 96, 112, 96, 255, 255, 64, 80, 0 };
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80140344_textTpage = 0;
+s16 D_80140366_textClut = 0;
+s16 D_80140370_seBank = 0;
+s16 D_80140380_player1Char = 0;
+s16 D_801403A0_player2Char = 0;
+s32 D_801403C0_models = 0;
+s16 D_80140438_frameCount = 0;
+s16 D_8014043A_course = 0;
+u8 *D_80140440_courseData = 0;
+volatile u16 D_801404E4_vsyncCount = 0;
+s16 D_801404E8_record2Holders[3] = { 0 };
+volatile u16 D_80140502_vsyncFlags = 0;
+s16 D_80140508_loadedCourse = 0;
+
 s32 Ski_Main_801200C0(void) {
     struct {
         DRMODE dm[3];

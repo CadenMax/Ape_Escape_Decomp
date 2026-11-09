@@ -182,7 +182,7 @@ CookiePos D_800B02C0_cookiePos[] = {
     { -2, 0 }, { 2, 5 }, { 6, 7 }, { 6, 5 }, { 2, 0 }, { 0 }, { 0 },
 };
 RECT D_800A5AE0_fadeTexDstRect = { 576, 256, 16, 128 };
-extern RECT D_800B9990_fadeTexRects[];
+RECT D_800B9990_fadeTexRects[4];
 RECT D_800A5AE8_fadeTexMoveRect = { 0, 0, 16, 128 };
 extern u8 D_800F4E72_hudChipPending;
 s8 D_800B02E0_itemCountDropY[] = { -20, -10, 0, 5, 10, 15, 20, 25, 30, 25, 23, 25, 30, 26, 30, 26, 30, 0, 0, 0 };
@@ -195,6 +195,8 @@ char D_800B02FC_strSpeed[] = "\"?443";
 char D_800B0304_strAttack[] = "\020CC02:";
 char D_800B030C_strAlert[] = "\020;4AC";
 char D_800B0314_strMonkeyLevel[] = "\034>=:4H\377;4E4;\377j";
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
 
 // Link primitive p in front of OT entry ot (include/tag24.h); the M variants take the OT entry, or both, as a
 // memory operand, which is what the original code of each site reproduces under.

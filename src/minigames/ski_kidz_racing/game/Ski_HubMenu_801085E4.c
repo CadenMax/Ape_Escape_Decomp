@@ -49,11 +49,17 @@ Pic D_801385DC_hubMenuPics[] = {
     { 1, 96, 0, 80, 0, 26 }, { 1, 96, 0, 112, 0, 31 }, { 1, 96, 0, 146, 0, 14 }, { 0, 0, 0, 0, 0, 25 },
     { 0, 0, 0, 28, 0, 24 }, { 1, 96, 0, 166, 0, 18 }, { 1, 96, 0, 112, 0, 31 }, { 1, 96, 0, 146, 0, 14 },
 };
-extern u8 *D_80139948_gridLabels[];
-extern u8 *D_8013995C_courseNames[];
+u8 *D_80139948_gridLabels[] = {
+    (u8 *)"1ST GRID", (u8 *)"2ND GRID", (u8 *)"3RD GRID", (u8 *)"4TH GRID", (u8 *)"5TH GRID",
+};
+u8 *D_8013995C_courseNames[] = { (u8 *)"COURSE 1", (u8 *)"COURSE 2", (u8 *)"COURSE 3" };
 extern u8 D_801402BC_vsStr[];
 s16 D_80138594_hubMenuSE[] = { 0, 0, 3, 3, 0, 0, 0, 0, 0, 3, 0, 0 };
 s16 D_801385C4_hubMenuActions[] = { 0, 1, 2, 3, 4, 5, -1, 0, 1, 6, 5, -1 };
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s32 *D_80140354_hubMenuPack = 0;
+s16 D_80140364_activePad = 0;
 
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {
     u8 c;

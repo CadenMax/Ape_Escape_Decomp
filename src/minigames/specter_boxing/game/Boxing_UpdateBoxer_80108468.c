@@ -7,6 +7,9 @@
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Boxing_UpdateTrainingTarget_8010806C(void);
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135D08_gameFlags = 0;
+
 void Boxing_UpdateBoxer_80108468(Boxer *o) {
     s16 t;
     s16 v;

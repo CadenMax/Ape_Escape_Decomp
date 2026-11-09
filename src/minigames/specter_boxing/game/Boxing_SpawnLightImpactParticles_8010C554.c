@@ -43,6 +43,12 @@ static inline BoxingParticle *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 size
     return p;
 }
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_8012CEC4_particleLife[] = { 6, 6, 6, 3, 10 };
+s16 D_8012CED4_particleTex[] = { 0, 0, 0, 0, 4 };
+s32 D_8012CEE4_sparkSpreadMatrixA[] = { 167772160, -167709184, 167772160, -167769600, 0, 0, 0, 0 };
+s32 D_8012CF04_sparkSpreadMatrixB[] = { -67108864, -218041600, -67108864, -218039296, 0, 0, 0, 0 };
+
 void Boxing_SpawnLightImpactParticles_8010C554(s16 x, s16 y, s16 z, SVECTOR *unused) {
     SVECTOR v;
     s16 r;

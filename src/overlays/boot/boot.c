@@ -28,7 +28,7 @@ extern void CdIntToPos(s32, void *);
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 RECT D_80136B40_clearRect = { 0, 0, 640, 512 };
-extern u8 D_80136B50_bootLoadList[];
+LoadEntry D_80136B50_bootLoadList[] = { { 30, 0, 0x80146000 }, { 31, 4, 0x80154000 }, { 0, -1, 0 }, { 0 } };
 Bytes8 D_80136B48_boxingClearRect = { { 0, 0, 0, 0, 128, 1, 0, 2 } };
 
 typedef struct {
@@ -76,7 +76,7 @@ s32 Boot_Main_80136000(void) {
     r = D_80136B40_clearRect; // dead: all four fields are overwritten before the first ClearImage
     VSync(0);
     t = VSync(-1);
-    Load_StartList_80011194((LoadEntry *)D_80136B50_bootLoadList);
+    Load_StartList_80011194(D_80136B50_bootLoadList);
 
     while (Load_Poll_800116C0() == 0) {
         Cd_Manage_800125B8();

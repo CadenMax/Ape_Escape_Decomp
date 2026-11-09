@@ -1,6 +1,9 @@
 #include "ctx.h"
 #include "banana.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u8 D_80118CC8_bobFrame = 0;
+
 void Banana_DancerReset_801026C0(BananaDancer *obj) {
     s32 i;
 

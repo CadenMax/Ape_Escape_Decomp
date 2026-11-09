@@ -266,20 +266,20 @@ s32 TrickCastle_CountGrowApply_80143E94(RoomObj *obj, Cmd *cmd);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern s32 D_80144F30_effectSlotCount;
-extern InitEffectSlotsEntry *D_80144F34_effectSlots;
-extern u8 D_801449D4_effectScripts[];
+s32 D_80144F30_effectSlotCount;
+InitEffectSlotsEntry *D_80144F34_effectSlots;
+extern s16 *D_801449D4_effectScripts[1];
 s32 D_8014495C_pieceAngles[] = {
     1024, 682, 0, 2730, 3413, 2730, 2048, 2021130270, 3161919, 2818054, 3145765, 3145776, 131111, 3145737, 3145752,
     3145752, 2293784, 2621500, 2097171, 2097168, 2097222, 131088, 196612, 131074, 2359298, 255004467, 196620,
     241565720, 241569382, 262147,
 };
-extern Entity D_80144F38_type3CPieces[7];
-extern s32 D_80145D20_type1EPhase;
-extern s32 D_80145D24_type1EPowerTimer;
-extern s32 D_80145D28_type1EFlinch;
-extern s32 D_80145D38_type1ECharged;
-extern ZakoType57Debris D_80145280_type57Debris[20];
+Entity D_80144F38_type3CPieces[7];
+s32 D_80145D20_type1EPhase;
+s32 D_80145D24_type1EPowerTimer;
+s32 D_80145D28_type1EFlinch;
+s32 D_80145D38_type1ECharged;
+ZakoType57Debris D_80145280_type57Debris[20];
 u8 D_801449D8_slamChunks[] = { 20, 6, 31, 63, 183, 52, 11, 0, 0, 0, 32, 32 };
 RingEffect D_801449F0_slamRings[] = {
     {
@@ -292,12 +292,31 @@ RingEffect D_801449F0_slamRings[] = {
     },
     { { 0 }, -10, 0, 0, 32, 70, 0, 91, 0x7CAC, 40, 120, 31, 23, 0, { 0 }, 0, -7, 70, 70, 19, 1, 0x400, 0, 0, 0 },
 };
-extern s16 D_80145D30_type1EArcPoint[3];
+s16 D_80145D30_type1EArcPoint[3];
 u8 D_801449E4_appearChunks = 8;
-extern RingEffect D_80144AEC_growInRings[];
+RingEffect D_80144AEC_growInRings[4] = {
+    {
+        { 0 }, -20, 0, 0, 32, 360, 320, -682, 0x7EAC, 120, 120, 63, 63, 4210752, { 0 }, 263172, -68, 24, 6, 16, 0,
+        0, 0, 0, 0,
+    },
+    {
+        { 0 }, 0, 0, 0, 32, 320, 260, 500, 0x7E6C, 0, 0, 63, 63, 4214848, { 0 }, 263428, -100, 20, 6, 16, 0, 0, 0,
+        0, 0,
+    },
+    {
+        { 0 }, -10, 0, 0, 32, 320, 260, 91, 0x7CAC, 40, 168, 31, 14, 15780000, { 0 }, 789000, 0, 300, 100, 19, 0,
+        0, 0, 0, 0,
+    },
+    {
+        { 0 }, -256, 0, 0, 32, 200, 200, -91, 0x7CAC, 40, 168, 31, 14, 10503728, { 0 }, 393986, -300, 60, 47, 13,
+        0, 0, 0, 0, 0,
+    },
+};
 extern u8 D_80145D48_boltStrikePoints[];
 extern u8 D_80145D40_emitterPoints[];
 extern s32 (*D_80144950_effectHandlers[])(AddEffectEntry *);
+
+s16 *D_801449D4_effectScripts[1] = { (s16 *)&D_8014495C_pieceAngles[7] };
 
 // Reached only from main Cutscene_EndRoomFixup_8005BC30 (room 0x30) after a cutscene; types 0x51/0x64/0x65 all run ZakoAI_Type51_Update_80141C90.
 void TrickCastle_RemoveCutsceneActors_8013D000(s32 unused) {

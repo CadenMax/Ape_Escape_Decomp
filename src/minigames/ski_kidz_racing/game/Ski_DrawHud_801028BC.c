@@ -28,6 +28,9 @@ u16 D_80138398_rankSpriteClut[] = { 0x7820, 0x7821, 0x7822, 0x7823, 0x7823, 0 };
 u16 D_801383A4_charIconXOffset[] = { 0, 0, 0xFFFC, 0, 0, 0 };
 extern u8 D_80140260_strLapTimeRowFmt[];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_8014034C_speedKmh = 0;
+
 #define SPR2(i, b) (&((SPRT (*)[2])D_8015D940_rankIconSprites)[i][b])
 
 static inline void text(s16 x, s16 y, u8 *str, s16 clut) {

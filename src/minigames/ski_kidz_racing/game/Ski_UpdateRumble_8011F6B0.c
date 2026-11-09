@@ -12,12 +12,15 @@ extern s16 D_8014040C_options;
 
 // Declared as `s16 D_801404F0_rumbleSmall[2]` (ski.h declares `s16 D_801404F0_rumbleSmall`): the shipped code in this
 // file needs it.
-extern s16 D_801404F0_rumbleSmall[2];
+s16 D_801404F0_rumbleSmall[2] = { 0 };
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 s32 D_80140304_vibrationBits[2] = { 1, 128 };
 extern u8 D_80139B38_rumblePatterns[][8];
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_801404F4_rumbleLarge[2] = { 0 };
 
 void Ski_UpdateRumble_8011F6B0(void) {
     s16 i;

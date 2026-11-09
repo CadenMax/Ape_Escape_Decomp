@@ -6,6 +6,9 @@
 // Declared as returning s32 (the definition returns s16): the shipped code in this file needs it.
 s32 Boxing_Rand_80111D38(void);
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_8012EDF8_strengthTable[] = { 1, 1, 5, 0, 0, 6, 3, 3, 4, 2, 3, 1, 4, 4, 6, 5, 5, 6, 2, 0 };
+
 void Boxing_BuildLadder_80117648(s16 playerId) {
     s16 ids[20];
     s16 keys[20];

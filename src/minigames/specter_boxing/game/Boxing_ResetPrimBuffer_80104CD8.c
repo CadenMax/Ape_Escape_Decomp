@@ -6,7 +6,7 @@
 
 // Declared as `u8 *D_80135D28_primCursor` (mini2_sprt.h declares `SPRT *D_80135D28_primCursor`): the shipped code in
 // this file needs it.
-extern u8 *D_80135D28_primCursor;
+u8 *D_80135D28_primCursor = 0;
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.

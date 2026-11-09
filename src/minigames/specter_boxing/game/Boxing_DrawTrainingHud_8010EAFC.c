@@ -7,6 +7,9 @@
 extern u8 D_80135C44_powerDigitWidths[];
 extern u8 D_80135C48_hitsDigitWidths[];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u16 D_80135F98_digitTexUv[] = { 0 };
+
 static inline void draw_num(BoxingNumber *n, s16 x, s16 y, u8 *widths) {
     s16 i;
     SPRT *p;

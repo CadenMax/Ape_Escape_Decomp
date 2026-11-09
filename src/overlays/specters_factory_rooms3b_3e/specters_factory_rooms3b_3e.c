@@ -226,7 +226,7 @@ u8 D_80141AA4_chargeStartRing[] = {
     0, 0, 0, 20, 0, 40, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 int D_80141A50_chargeTrailCone = 0;
-extern Deb D_80142008_type3FDebris[6];
+Deb D_80142008_type3FDebris[6];
 RingEffect D_80141B10_landRings[] = {
     {
         { 0 }, -10, 0, 0, 32, 200, 0, 91, 0x7CAC, 40, 120, 31, 23, 15780000, { 0 }, 789000, -14, 80, 90, 19, 1, 0,
@@ -243,7 +243,7 @@ ChunkParams D_80141AF8_explodeChunks[] = {
     { 4, 63, 31, 63, 0x3FA0, 8, 269484225 }, { 4, 63, 31, 63, 0x3A60, 8, 269484097 },
 };
 extern s32 D_80142000_hitSphereCooldown;
-extern void *D_80142320_platformLoopSE;
+void *D_80142320_platformLoopSE;
 
 // Stage camera motion hook at 0x8013D000 (D_800AF220_camMotionHooks entries 1/4/5/6/10/12): a follow-camera step: at eased toward Spike - 0x100 in y; eye eased toward x = 7/8 of Camera_GetAimPoint point 2 + 1/8 of Spike's x, y = that point's y - camZoneBox.half.vy, z = Spike's z - 1/3 of the unit eye-to-Spike z.
 void SpecterFactory_CameraHook_8013D000(CameraActor *cam) {

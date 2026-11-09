@@ -76,6 +76,10 @@ typedef union {
     PL2 *pL2;
 } PacketCursor;
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s32 D_80140468_modelViewX = 0;
+s32 D_8014046C_modelViewZ = 0;
+
 s16 Ski_DrawModel_8010F374(s16 n, s32 x, s32 y, s32 z, s32 ry, SVECTOR *pose, u32 *ot) {
     VECTOR boneOfs;
     VECTOR viewPos; // first the 0x800 scale vector

@@ -9,6 +9,12 @@ s32 D_80140288_attractFirstRun = 1;
 // set -1 here; nothing reads it
 s16 D_8014048E = 0;
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s32 D_80140368_camPitch = 0;
+s32 D_80140448_camHeading[2] = { 0 };
+s16 D_8014048C_camMode = 0;
+s16 D_8014049E_camCutCount = 0;
+
 void Ski_InitCameras_80117480(void) {
     s16 i;
     s16 r;

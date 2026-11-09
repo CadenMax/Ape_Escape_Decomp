@@ -12,6 +12,16 @@ u8 D_80139924_fastestLapLabel[] = "FASTEST LAP";
 u8 D_80139930_lapTimeLabel[] = "LAP TIME";
 u8 D_8013993C_totalTimeLabel[] = "TOTAL TIME";
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80140346_curLap = 0;
+SkiTime D_80140384_lastLapTime = { 0 };
+s16 D_80140390_courseMapH = 0;
+s16 D_8014039C_courseMapW = 0;
+s16 D_801403B8_lapCount = 0;
+s16 D_801403D8_textGlyphCount = 0;
+s16 D_8014040E_propTextCount = 0;
+s16 D_80140428_lapFlash[4] = { 0 };
+
 static inline void setspr(SPRT *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
     q->r0 = c;
     q->g0 = c;

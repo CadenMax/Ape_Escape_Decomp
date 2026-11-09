@@ -5,6 +5,16 @@
 #include "libgpu.h"
 #include "boxing.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s32 D_80135D20_padHeld = 0;
+s32 D_80135D34_pad1Held = 0;
+s32 D_80135D38_pad2Held = 0;
+s32 D_80135D8C_padPressed = 0;
+u32 *D_80135D90_curOt = 0;
+u32 *D_80135D94_curOt2 = 0;
+s32 D_80135DA4_pad1Pressed = 0;
+s32 D_80135DA8_pad2Pressed = 0;
+
 void Boxing_BeginFrame_801135E8(s16 useAnalog) {
     u32 b;
     u32 old;

@@ -194,9 +194,9 @@ TexInfo D_800B1C70_boltStripTex = { 0x7E2C, 60, 0, 136, 39, 27 };
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 PuffBytes D_800BAE60_puffs[32];
-extern HoopGlow D_800F4F90_hoopRingGlow[];
+HoopGlow D_800F4F90_hoopRingGlow[40];
 Spark D_800BAF60_streaks[8];
-extern Glow D_800F50D0_glows[8];
+Glow D_800F50D0_glows[8];
 WaterGlow D_800F4F50_waterGlows[8];
 u8 D_800B1C20_puffNext = 0;
 u8 D_800B1C21_streakNext = 0;

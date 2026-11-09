@@ -18,6 +18,10 @@ u8 D_8012F198_pauseText[] = {
     112, 0, 67, 0, 79, 0, 78, 0, 84, 0, 73, 0, 78, 0, 85, 0, 69, 0, 255, 255,
 };
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135E34_menuCursor = 0;
+s16 D_80135E36_menuTimer = 0;
+
 s32 Boxing_PauseMenu_80115728(void) {
     RECT r;
     u16 *tbl;

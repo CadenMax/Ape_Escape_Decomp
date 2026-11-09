@@ -471,7 +471,7 @@ extern s16 Ski_HubMenu_801085E4(u16 sel, s16 mode);
 
 // Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern char D_80100334_errFmt[];
-extern CdPath D_80100340_cdPrefix[];
+extern CdPath D_80100340_cdPrefix[1];
 #ifndef DECLARES_D_80137F24_propGlyphs
 extern u8 D_80137F24_propGlyphs[];
 #endif

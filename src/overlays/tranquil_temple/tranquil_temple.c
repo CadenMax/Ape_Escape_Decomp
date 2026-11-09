@@ -55,9 +55,21 @@ void ZakoAI_Type16_UpdateShots_8013DAFC(void);
 // lives in the image's disassembly.
 extern s32 D_8013F7F4_type4AChargeSe[];
 extern s32 D_8013F8B0_type16ShotCount;
-extern Thing *D_8013F8B4_type16Shots;
-extern ShotModel D_8013F8B8_type16ShotModel;
-extern u8 D_8013F7E8_type2FFlameEffect[];
+Thing *D_8013F8B4_type16Shots;
+ShotModel D_8013F8B8_type16ShotModel;
+s16 D_8013F788[] = {
+    30, 192, 12079, 48, 0, 43, 37, 96, 96, 96, 40, 3, 2, 9, 256, 128, 128, 64, 256, 128, 35, 30, 24, 19, 128, 64,
+    128, 128, 128, 64, 2, 30, 14, 12, 36, 3686, 3686, 24, 3686, 3686, 3686, 23, 0, 9, 0, 3, 4, 0,
+};
+s16 D_8013F744[] = {
+    30, 192, 12079, 48, 0, 43, 37, 96, 96, 96, 40, 3, 1, 35, 6, 6, 19, 32, 16, 32, 22, 32, 16, 2, 10, 8, 12, 23, 0,
+    4, 0, 3, 4, 0,
+};
+s16 D_8013F6F4[] = {
+    30, 30840, 16191, 48, 0, 43, 37, 96, 96, 96, 39, 9, 9, 80, 40, 20, 10, 80, 40, 35, 60, 80, 15, 0, 0, 0, 2, 3,
+    2, 2, 2, 1, 36, 3686, 3686, 12, 3, 3, 4, 0,
+};
+s16 *D_8013F7E8_type2FFlameEffect[3] = { D_8013F6F4, D_8013F744, D_8013F788 };
 RingEffect D_8013F6A0_type2FRingEffect = {
     { 0 }, 0, 0, 0, 32, 30, 0, 0, 0x7C2C, 0, 136, 39, 27, 5263440, { 0 }, 263172, 0, 34, 28, 20, 0, 0, 0, 0, 0,
 };

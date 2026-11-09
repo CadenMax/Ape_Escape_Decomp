@@ -136,14 +136,14 @@ s32 D_80142A60_type71CamFlag = 0;
 extern Zako D_800E6E94_zako5;
 extern u32 D_80142CA0_type15BodyShape[];
 extern SVECTOR D_80142CD8_type15Target;
-extern ZakoType57Debris D_80142CE0_type57Debris[20];
-extern s32 D_8014389C_childrenAway;
+ZakoType57Debris D_80142CE0_type57Debris[20];
+s32 D_8014389C_childrenAway;
 extern s32 D_80143898_childrenCleared;
 extern CollisionShape D_80143780_bodyBoxes[];
-extern s32 D_801438A0_nextBodyBox;
-extern Type71ScatterDebrisDeb D_801438B0_type71Debris[16];
-extern SVECTOR D_801438A8_type71Target;
-extern u8 D_80142A64_shatterChunks[];
+s32 D_801438A0_nextBodyBox;
+Type71ScatterDebrisDeb D_801438B0_type71Debris[16];
+SVECTOR D_801438A8_type71Target;
+ChunkParams D_80142A64_shatterChunks[1] = { { 20, 63, 31, 157, 0x3FE0, 8, 538968273 } };
 extern ShotModel D_80144190_type28ShotModel[];
 extern ZakoType28Shot D_801440F0_type28Shots[];
 
@@ -1469,7 +1469,7 @@ void ZakoAI_Type1C_Shatter_801404FC(Zako *z) {
     src.vy = z->posY;
     src.vz = z->posZ;
     pos = src;
-    Effect_SpawnChunks_80070310(&pos, (ChunkParams *)D_80142A64_shatterChunks);
+    Effect_SpawnChunks_80070310(&pos, D_80142A64_shatterChunks);
     Sound_FreeLoopSlot_800881F8(z->loopSE);
     Obj_PlaySE_80055424(z, 0x4D);
 }

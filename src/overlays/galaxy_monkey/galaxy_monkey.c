@@ -307,10 +307,10 @@ extern void MulMatrix(MATRIX *, UpdateEnemy4Scratch *);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern GalaxyEnemy D_8013F458_enemies[16];
-extern GalaxyPlayState D_8013F420_playState;
-extern s32 *D_8013FDA0_highScores;
-extern GalaxyPlayers D_8013FC38_players;
+GalaxyEnemy D_8013F458_enemies[16];
+GalaxyPlayState D_8013F420_playState;
+s32 *D_8013FDA0_highScores;
+GalaxyPlayers D_8013FC38_players;
 extern GalaxyPlayer D_8013FC48_playersPl[];
 extern u8 T_8013EAD0[];
 char D_8013EAD4_strPress[] = "PRESS";
@@ -319,7 +319,7 @@ u8 D_8013EAEC_str2P[] = "2P";
 char D_8013EAF0_strPressStartButton[] = "PRESS START BUTTON";
 u8 D_8013EE38_strReady[] = "READY";
 u8 D_8013EE40_strGo[] = "GO!";
-extern GalaxyBody D_8013FDB0_ships[2];
+GalaxyBody D_8013FDB0_ships[2];
 extern Model D_8013FE10_shipDir[];
 s32 D_8013F020_bgScroll = 0;
 u8 D_8013EB04_strScoreReset[] = "SCORE RESET";
@@ -338,9 +338,13 @@ u8 D_8013EBC4_strHowTo[] = "HOW TO";
 u8 D_8013EBCC_strOption[] = "OPTION";
 u8 D_8013EBD4_strExit[] = "EXIT";
 u8 D_8013EBDC_strExitQ[] = "EXIT?";
-extern u8 D_8013F024_loadList[];
+LoadEntry D_8013F024_loadList[] = {
+    { 0x124, 2, 0x80146000 }, { 87, 1, 0x80154000 }, { 88, 0, 0x80154000 }, { 0, -1, 0 }, { 0x4C3D, 11082, 0 },
+    { 0x4B4A, 16154, 75 }, { 0x3C3B, 0, 1058949708 }, { 0, 0, 15723 }, { 0x3D6C, 0, 439294506 },
+    { 0x5A4F, 0, 775633978 }, { 0x5A1E, 0, 726289469 }, { 0, 0, 1058687818 },
+};
 RECT D_8013EC18_clearRect = { 0, 0, 640, 480 };
-extern GalaxyStar *D_8013FCB8_stars;
+GalaxyStar *D_8013FCB8_stars;
 u8 D_8013F088_glyphWidths[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 12, 13, 15, 10, 10,
     15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 13, 15, 9, 11, 15, 11, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
@@ -352,19 +356,19 @@ u8 D_8013F088_glyphWidths[] = {
     15, 15, 15, 15, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
     15, 15, 15, 15, 15, 15, 13, 13, 13, 13, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 13, 13, 13, 13, 13, 5,
 };
-extern GalaxyText D_8013FCC0_text;
+GalaxyText D_8013FCC0_text;
 extern GalaxyPopup D_8013FCD8_scorePopups[];
-extern GalaxyBody D_8013FEA0_enemyTemplates[5];
+GalaxyBody D_8013FEA0_enemyTemplates[5];
 extern Obj20 D_80140240_stickModels[];
 Pair D_8013F188_enemyHitsAndRadius[] = { { 16, 96 }, { 20, 156 }, { 20, 156 }, { 32, 156 }, { 2, 156 } };
 u8 D_8013EE24_strDataInit[] = "Garaxy Data Init.\n";
-extern GalaxyTargets D_8013FC18_enemyTargets;
-extern u8 D_8013FBD8_enemyGrid[8][8];
+GalaxyTargets D_8013FC18_enemyTargets;
+u8 D_8013FBD8_enemyGrid[8][8];
 u8 D_8013EE44_strPause[] = "PAUSE";
 u8 D_8013EE4C_strContinue[] = "CONTINUE";
 // [0] is D_8013FD20_playerShots, [1] is D_8013FD24_enemyShots: the pair is
 // addressed from one base here.
-extern GalaxyShot *D_8013FD20_playerShots[2];
+GalaxyShot *D_8013FD20_playerShots[2];
 extern GalaxyShot *D_8013FD24_enemyShots;
 extern s32 D_8013F430_level;
 extern s32 D_8013FC30_kills;
@@ -397,10 +401,10 @@ u8 D_8013F1C4_waveScript[] = {
 };
 u8 D_8013EF20_strLevel000[] = "LEVEL 000";
 GalaxyWaveCmd D_8013F1C0_waveScriptLoop[] = { { 88, 238, 19, -128 } };
-extern GalaxyPowerUp D_8013FD30_powerUps[5];
+GalaxyPowerUp D_8013FD30_powerUps[5];
 u8 D_8013EF2C_str500[] = "500";
 extern s16 D_8013F442_playMode;
-extern u8 D_8013FD6C_edgeWarnings[4];
+u8 D_8013FD6C_edgeWarnings[4];
 u32 D_8013F3BC_segmentMasks[] = {
     231, 68, 189, 221, 94, 219, 251, 69, 255, 95, 0x300, 0x3791D061, 0x27A9FB48, 0, 0xA13C1F4C, 0x3220B412, 0,
     0x4837B171, 0x27A9FB, 0x12A17040, 66, 0x15CCA5F5,
@@ -412,7 +416,7 @@ u8 D_8013F36C_segmentLines[][8] = {
     { 20, 60, 44, 60, 20, 76, 44, 76 },
 };
 extern RoomModel D_80140260_stickBaseModel[];
-extern GalaxyPointer D_8013FD70_howToPointer;
+GalaxyPointer D_8013FD70_howToPointer;
 extern s32 D_8013FD74_howToPointerState;
 extern s16 D_8013FD36_powerUp0Kind;
 u8 D_8013EF30_strMove[] = "MOVE";
@@ -422,22 +426,22 @@ u8 D_8013EF4C_strRightStick[] = "RIGHT STICK";
 u8 D_8013EF58_strPowerUp[] = "POWER UP";
 extern u8 D_8013FC55_pl0State;
 s8 D_8013F417_howToStickX = 0;
-extern s8 D_8013F418_howToStickY;
-extern s8 D_8013F419_howToAimX;
-extern s8 D_8013F41A_howToAimY;
+s8 D_8013F418_howToStickY;
+s8 D_8013F419_howToAimX;
+s8 D_8013F41A_howToAimY;
 u8 D_8013EF64_str200Points[] = "... 200 POINTS";
 u8 D_8013EF74_str400Points[] = "... 400 POINTS";
 u8 D_8013EF84_str800Points[] = "... 800 POINTS";
 u8 D_8013EF94_strUnknownPoints[] = "... ??? POINTS";
 u8 D_8013EFA4_str100Points[] = "... 100 POINTS";
 char D_8013EFCC_strPressToSkip[] = "PRESS       TO SKIP";
-extern GalaxyTally D_8013FD80_bonusTally;
+GalaxyTally D_8013FD80_bonusTally;
 extern s32 D_8013FCAC_pl1Level;
 u8 D_8013EFE0_strBonus[] = "BONUS";
 u8 D_8013EFE8_strX[] = "X";
 u8 D_8013EFEC_strLevel[] = "LEVEL";
 u8 D_8013EFF4_strScore[] = "SCORE";
-extern GalaxyGameOver D_8013FD98_gameOverState;
+GalaxyGameOver D_8013FD98_gameOverState;
 char D_8013EFFC_strGameOver[] = "GAME OVER";
 const char D_8013F008_strHighScores[] = "HIGH SCORES";
 
@@ -1176,7 +1180,7 @@ void GalaxyMonkey_Main_80137694(void) {
     D_800EC060_roomGrid.fogScale = 0;
     D_800EC060_roomGrid.fogStart = 0x1000;
     VSync(0);
-    Load_StartList_80011194((LoadEntry *)D_8013F024_loadList);
+    Load_StartList_80011194(D_8013F024_loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();

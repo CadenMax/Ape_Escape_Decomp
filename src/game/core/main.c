@@ -7,6 +7,7 @@
 #include "ctx.h"
 #include "game.h"
 #include "cd.h"
+#include "debug.h"
 #include "libetc.h"
 
 // An entry of the game mode table D_800AFB10_modeTable, indexed by Game.gameMode.
@@ -67,3 +68,19 @@ s32 Game_Main_8005BDE0(void) {
 int Game_ModeStub04_8005BF04(void) {
     return 0;
 }
+GameModeEntry D_800AFB10_modeTable[] = {
+    { (s32 (*)(void))0x80136000, 385 }, { (s32 (*)(void))0x80136000, 385 }, { (s32 (*)(void))0x801368A4, 385 },
+    { (s32 (*)(void))0x80136000, 386 }, { Game_ModeStub04_8005BF04, -1 }, { (s32 (*)(void))0x80136000, 387 },
+    { DebugMinigameMenu_Main_8008D2D0, -1 }, { (s32 (*)(void))0x80136000, 388 },
+    { (s32 (*)(void))0x8013683C, 392 }, { (s32 (*)(void))0x8013606C, 393 }, { (s32 (*)(void))0x8013683C, 392 },
+    { Game_InGame_8005BF90, -1 }, { (s32 (*)(void))0x80136208, 391 }, { Game_InGame_8005BF90, -1 },
+    { (s32 (*)(void))0x80136AB8, 390 }, { (s32 (*)(void))0x80136208, 394 }, { (s32 (*)(void))0x80136208, 395 },
+    { Game_InGame_8005BF90, -1 }, { (s32 (*)(void))0x8013683C, 392 }, { Game_InGame_8005BF90, -1 },
+    { (s32 (*)(void))0x80136208, 391 }, { (s32 (*)(void))0x80136AB8, 390 }, { (s32 (*)(void))0x80136AB8, 390 },
+    { (s32 (*)(void))0x8013683C, 392 }, { Game_InGame_8005BF90, -1 }, { (s32 (*)(void))0x80136208, 391 },
+    { (s32 (*)(void))0x80137B40, 384 }, { (s32 (*)(void))0x801385B0, 428 }, { (s32 (*)(void))0x80136AB8, 429 },
+    { (s32 (*)(void))0x80136000, 430 }, { (s32 (*)(void))0x80136000, 430 }, { (s32 (*)(void))0x80136000, 431 },
+    { (s32 (*)(void))0x8013668C, 431 }, { (s32 (*)(void))0x80137694, 427 }, { Game_InGame_8005BF90, -1 },
+    { (s32 (*)(void))0x80136AB8, 390 }, { Game_InGame_8005BF90, -1 }, { 0 },
+};
+

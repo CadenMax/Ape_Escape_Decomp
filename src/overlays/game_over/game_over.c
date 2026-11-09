@@ -150,8 +150,8 @@ extern void VectorNormalSS(s32 *, UnkD *);
 // lives in the image's disassembly.
 RECT D_80136DF0_clearRect = { 0, 0, 384, 512 };
 u16 D_80136E30_timer = 0;
-extern u8 D_80136E34_loadList[];
-extern Cam D_80137010_camera;
+LoadEntry D_80136E34_loadList[] = { { 68, 1, 0x80154000 } };
+Cam D_80137010_camera;
 extern ScriptModel D_80136F00_models[];
 extern Unk80136F88 D_80136F88_character;
 extern s32 D_80137060_variantCharacterY;
@@ -268,7 +268,7 @@ s32 GameOver_Main_80136208(void) {
     VSync(0);
     D_80136E30_timer = 0;
     GameOver_PickVariant_80136C94();
-    Load_StartList_80011194((LoadEntry *)D_80136E34_loadList);
+    Load_StartList_80011194(D_80136E34_loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         VSync(2);

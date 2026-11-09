@@ -14,6 +14,9 @@ extern s32 PadSetActAlign(s32, s32 *);
 // lives in the image's disassembly.
 s32 D_801402FC_padActAlign = -65280;
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_801404F8_padState[2] = { 0 };
+
 void Ski_UpdatePads_8011F930(void) {
     s16 i;
     s16 r;

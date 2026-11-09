@@ -25,7 +25,7 @@ extern void SetDrawTPage(u8 *, s32, s32, s32);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u8 D_80136CF8_noticeLoadList[];
+LoadEntry D_80136CF8_noticeLoadList[] = { { 32, 1, 0x80154000 }, { 0, -1, 0 } };
 s16 D_80136CF0_page = 0;
 s16 D_80136CF4_fadeLevel = 0;
 RECT D_80136CE0_clearRect = { 0, 0, 384, 512 };
@@ -33,7 +33,7 @@ s16 D_80136CF2_fadeState = 0;
 char D_80136D18_noticeWords[][0x20] = {
     "#0:4", "0", "B=40:", "?44:", "0C", "C7A44", ">C74A", "60364CB", "8=", "C74", "#A08=8=6", "!>><~",
 };
-extern u8 D_80136D08_pictureLoadList[];
+LoadEntry D_80136D08_pictureLoadList[] = { { 33, 1, 0x80154000 }, { 0, -1, 0 } };
 u8 D_80136E98_glyphWidths[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 12, 13, 15, 10, 10,
     15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 13, 15, 9, 11, 15, 11, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
@@ -68,7 +68,7 @@ s32 NoticeScreen_MainNotice_80136000(void) {
     DrawBuffer *p;
 
     rect = D_80136CE0_clearRect;
-    Load_StartList_80011194((LoadEntry *)D_80136CF8_noticeLoadList);
+    Load_StartList_80011194(D_80136CF8_noticeLoadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();
@@ -242,7 +242,7 @@ s32 NoticeScreen_MainPicture_8013668C(void) {
     DrawBuffer *p;
 
     rect = D_80136CE0_clearRect;
-    Load_StartList_80011194((LoadEntry *)D_80136D08_pictureLoadList);
+    Load_StartList_80011194(D_80136D08_pictureLoadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();

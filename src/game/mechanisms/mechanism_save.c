@@ -50,8 +50,44 @@ s32 Mechanism_SaveState_8005B150(s32 id, Mechanism *src);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern MechanismSave D_800B90F0_mechanismSaves[64];
-extern MechanismHandler *D_800AF948_mechanismTables[];
+MechanismSave D_800B90F0_mechanismSaves[64];
+extern MechanismHandler D_800AF930[];
+MechanismHandler *D_800AF948_mechanismTables[] = {
+    0, D_800AF930, (MechanismHandler *)0x8013F26C, (MechanismHandler *)0x801410D0, (MechanismHandler *)0x801410F4,
+    (MechanismHandler *)0x80141118, (MechanismHandler *)0x80142774, (MechanismHandler *)0x8014278C,
+    (MechanismHandler *)0x801427D4, (MechanismHandler *)0x8014281C, (MechanismHandler *)0x80142840,
+    (MechanismHandler *)0x80141280, (MechanismHandler *)0x801412E0, (MechanismHandler *)0x80141310,
+    (MechanismHandler *)0x80141370, (MechanismHandler *)0x8013E860, (MechanismHandler *)0x8013E8C0,
+    (MechanismHandler *)0x8013E8FC, (MechanismHandler *)0x8013E95C, (MechanismHandler *)0x8013D730,
+    (MechanismHandler *)0x8013E8C0, (MechanismHandler *)0x8013E920, (MechanismHandler *)0x801412D8,
+    (MechanismHandler *)0x80141308, (MechanismHandler *)0x80142B10, (MechanismHandler *)0x80142B88,
+    (MechanismHandler *)0x80142BC4, (MechanismHandler *)0x80142C24, (MechanismHandler *)0x80142C48,
+    (MechanismHandler *)0x80140B04, 0, (MechanismHandler *)0x801418FC, (MechanismHandler *)0x80141914,
+    (MechanismHandler *)0x80141240, (MechanismHandler *)0x80141270, (MechanismHandler *)0x80141288,
+    (MechanismHandler *)0x8013D754, (MechanismHandler *)0x8013F830, (MechanismHandler *)0x8013F848,
+    (MechanismHandler *)0x8013F86C, (MechanismHandler *)0x80141BD0, (MechanismHandler *)0x80141C18,
+    (MechanismHandler *)0x80141C90, (MechanismHandler *)0x80141D08, (MechanismHandler *)0x80141D5C,
+    (MechanismHandler *)0x80144CDC, (MechanismHandler *)0x80144D48, (MechanismHandler *)0x80144DA8,
+    (MechanismHandler *)0x80144E08, (MechanismHandler *)0x80144E2C, (MechanismHandler *)0x80144E8C,
+    (MechanismHandler *)0x80144ED4, 0, (MechanismHandler *)0x801413FC, (MechanismHandler *)0x80141438,
+    (MechanismHandler *)0x80141480, (MechanismHandler *)0x801415D4, (MechanismHandler *)0x80141634,
+    (MechanismHandler *)0x801416B8, (MechanismHandler *)0x80141C9C, (MechanismHandler *)0x80141D14,
+    (MechanismHandler *)0x80141D80, (MechanismHandler *)0x80141DC8, (MechanismHandler *)0x80144190,
+    (MechanismHandler *)0x801441B4, (MechanismHandler *)0x801441F0, (MechanismHandler *)0x80144280,
+    (MechanismHandler *)0x8014431C, (MechanismHandler *)0x8013D1C0, (MechanismHandler *)0x8013D6F0,
+    (MechanismHandler *)0x8013D410, (MechanismHandler *)0x80140A0C, (MechanismHandler *)0x80142AE0,
+    (MechanismHandler *)0x80142B10, (MechanismHandler *)0x80142B28, (MechanismHandler *)0x80142B64,
+    (MechanismHandler *)0x80142BE8, (MechanismHandler *)0x8013D3C0, (MechanismHandler *)0x80144280,
+    (MechanismHandler *)0x801442B0, (MechanismHandler *)0x80144328, (MechanismHandler *)0x8013FA70,
+    (MechanismHandler *)0x801443C4, (MechanismHandler *)0x80141850, (MechanismHandler *)0x8014449C,
+    (MechanismHandler *)0x80144514, (MechanismHandler *)0x80145980, (MechanismHandler *)0x80142CF0,
+    (MechanismHandler *)0x8013E4C0, 0, (MechanismHandler *)0x8013E520, (MechanismHandler *)0x8013E544,
+    (MechanismHandler *)0x8013DB30, (MechanismHandler *)0x8013DB90, (MechanismHandler *)0x8013DBCC,
+    (MechanismHandler *)0x8013DC08, (MechanismHandler *)0x8013DC50, (MechanismHandler *)0x8013DC74,
+    (MechanismHandler *)0x8013DCA4, (MechanismHandler *)0x801410F4, (MechanismHandler *)0x801427D4,
+    (MechanismHandler *)0x8013E860, (MechanismHandler *)0x8013E8C0, (MechanismHandler *)0x80141480, 0, 0, 0, 0, 0,
+    0,
+};
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s16 D_800AFB00_slideZFlag = 0;

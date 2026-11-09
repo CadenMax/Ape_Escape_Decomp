@@ -176,6 +176,8 @@ void *D_800B4E04_radarTarget = 0;
 CamZoneBox D_800E6980_camZoneBox;
 CameraCtl D_800E6990_cameraCtl;
 MATRIX D_800EC3F0_cameraRot;
+HudPanels D_800F4E70_hudPanels;
+Gadgets D_800F51E0_gadgets;
 
 // Builds view matrix *m (translation -eye, yaw then pitch towards `at`) and a
 // related matrix *m2, with `roll`. The in-game camera passes

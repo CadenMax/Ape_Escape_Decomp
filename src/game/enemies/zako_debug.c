@@ -26,11 +26,6 @@
 // needs it.
 extern u8 D_800E78A4_zakoMask[];
 
-// A ZAKO debug menu item (D_800AF670_zakoMenuItems), 0x24 bytes.
-typedef struct ZakoMenuItem {
-    u8 unk0[0x24];
-} ZakoMenuItem;
-
 // A LINE_F2 packet.
 typedef struct {
     u32 addr : 24;
@@ -54,12 +49,30 @@ typedef struct {
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern ZakoMenuItem D_800AF670_zakoMenuItems[];
-ZakoMenuItem *D_800B0184_debugMenuZakoValue = D_800AF670_zakoMenuItems;
+extern DebugMenuItem *D_800B0184_debugMenuZakoValue; // the ZAKO row's value in D_800B00EC_debugMenuMain
 char D_800A53D8_strFmtBracketD[] = "[%d]";
 char D_800A53E0_strO[] = "o";
 char D_800A53E4_strDash[] = "-";
 char D_800A53E8_strFmtD[] = "%d";
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+DebugMenuItem D_800AF670_zakoMenuItems[17] = {
+    { 0xC005, 0, (u8 *)"Mask        :", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"AreaDisp    :", 0, 0, 0, 0, 0, 0, 0 }, { 1, 0, (u8 *)"~~~~~~", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"Walk  spd   :", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"Chase spd   :", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"Search len  :", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"Homing      :", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"Life        :", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"Size(1/10)  :", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"time        :", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"Weight   5+ :", 0, 0, 0, 0, 0, 0, 0 }, { 1, 0, (u8 *)"~~~~~~", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"dwn,hbk,jmp :", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"value 1 (+v):", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"value 2 (-v):", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"value 3(act):", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+};
+
 
 // No callers: when enable != 0 kills (Zako_Kill(o, 0)) every active slot with flags.hasColl (bit 14)
 s32 Zako_KillAllWithCollider_80058720(s32 enable) {
@@ -97,29 +110,29 @@ s32 Zako_DebugSetLife_800587BC(s32 life) {
 // ---- ZAKO debug menu and area display ------------------------------------
 
 void Zako_InitDebugMenu_8005880C(void) {
-    ZakoMenuItem *p;
+    DebugMenuItem *p;
     u8 *t;
 
     p = D_800AF670_zakoMenuItems;
     t = D_800E78A4_zakoMask;
     D_800B0184_debugMenuZakoValue = p;
-    DebugMenu_BindToggle_8007D29C((struct Item *)(p++), &t[0], DEBUG_VALUE_S8);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[1], DEBUG_VALUE_S8);
+    DebugMenu_BindToggle_8007D29C((DebugMenuItem *)(p++), &t[0], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)(p++), &t[1], DEBUG_VALUE_S8);
     p++;
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[2], DEBUG_VALUE_S8);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[3], DEBUG_VALUE_S8);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[7], DEBUG_VALUE_S8);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[13], DEBUG_VALUE_S8);
-    DebugMenu_BindValue_8007D240((struct Item *)p, &t[4], DEBUG_VALUE_S8);
-    DebugMenu_SetCallback_8007D2FC((struct Item *)(p++), Zako_DebugSetLife_800587BC);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[10], DEBUG_VALUE_S8);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[12], DEBUG_VALUE_U8);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[11], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)(p++), &t[2], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)(p++), &t[3], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)(p++), &t[7], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)(p++), &t[13], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)p, &t[4], DEBUG_VALUE_S8);
+    DebugMenu_SetCallback_8007D2FC((DebugMenuItem *)(p++), Zako_DebugSetLife_800587BC);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)(p++), &t[10], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)(p++), &t[12], DEBUG_VALUE_U8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)(p++), &t[11], DEBUG_VALUE_S8);
     p++;
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[5], DEBUG_VALUE_S8);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[6], DEBUG_VALUE_S8);
-    DebugMenu_BindValue_8007D240((struct Item *)(p++), &t[8], DEBUG_VALUE_S8);
-    DebugMenu_BindValue_8007D240((struct Item *)p, &t[9], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)(p++), &t[5], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)(p++), &t[6], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)(p++), &t[8], DEBUG_VALUE_S8);
+    DebugMenu_BindValue_8007D240((DebugMenuItem *)p, &t[9], DEBUG_VALUE_S8);
 }
 
 void Zako_DebugDrawAreas_80058974(void) {

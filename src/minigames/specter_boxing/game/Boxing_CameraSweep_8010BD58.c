@@ -7,6 +7,9 @@
 // MATRIX *m)): the shipped code in this file needs it.
 extern void RotMatrix(s16 *, MATRIX *);
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135DD8_camSweepDone = 0;
+
 void Boxing_CameraSweep_8010BD58(void) {
     s16 w = D_80135D1A_sceneTimer;
     s16 half;

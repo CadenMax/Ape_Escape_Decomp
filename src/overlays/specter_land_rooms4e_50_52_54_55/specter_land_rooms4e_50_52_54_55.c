@@ -242,7 +242,12 @@ extern ZakoType6BPuff D_80144A28_type6BPuffs[];
 extern s32 D_80144650_type6BDropCount;
 extern Type6BInitThing D_80144658_type6BLauncherPorts[];
 extern Type08FindFreeBoltEntry D_80144AD0_type08Bolts[];
-extern u8 D_8014416C_fireRing[];
+RingEffect D_8014416C_fireRing[1] = {
+    {
+        { 0 }, -48, 0, 0, 32, 128, 0, -91, 0x7EAC, 40, 168, 31, 14, 4605510, { 0 }, 197379, 10, 25, 30, 20, 0, 0,
+        0, 0, 0,
+    },
+};
 extern u8 *D_800F4638_mechanisms;
 
 s32 Mechanism_DebrisInit_8013D000(void) {
@@ -1659,7 +1664,7 @@ void ZakoAI_Type08_Fire_80140598(Zako *self) {
     vel = &self->velX;
     dir.vz = z >> 4;
     EnemyShot_Spawn_80059324(vel, self, 2, (s32)&dir);
-    Effect_SpawnRings_800702E4(vel, (RingEffect *)D_8014416C_fireRing, 1, 0, &self->dir);
+    Effect_SpawnRings_800702E4(vel, D_8014416C_fireRing, 1, 0, &self->dir);
     Obj_PlaySE_80055424(self, 0xA0);
 }
 

@@ -8,6 +8,11 @@
 extern u8 D_8012EE20_vibPatterns[];
 u32 D_80135C5C_vibrationBits[2] = { 2, 0x10000 };
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135E38_vibSmallTimer[2] = { 0 };
+s16 D_80135E3C_vibLevel[2] = { 0 };
+s16 D_80135E40_vibLargeTimer[2] = { 0 };
+
 void Boxing_UpdateVibration_80113188(void) {
     s16 i;
     s16 n;

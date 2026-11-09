@@ -208,6 +208,7 @@ GadgetModel D_800EC180_propellerModel;
 GadgetModel D_800EC240_propellerFlyModel;
 SlingLockOn D_800F5150_slingLockOns[3];
 struct CaptureModel D_800F5170_captureModel;
+GadgetModel D_800F4CF0_itemModels[24];
 
 // Stops the sounds `gadget` left running (voices stored in
 // D_800F51E0_gadgets, e.g. +0x48 for the Stun Club, +0x14/+0x16 for the Monkey

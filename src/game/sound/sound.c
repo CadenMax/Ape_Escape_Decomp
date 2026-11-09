@@ -146,8 +146,34 @@ extern s16 D_800BF73E_soundBgmVolume;
 extern s16 D_800BF736_soundBgmSeq;
 // Sound_GetStartedBGMSeq_800864F0 - verified byte-identical
 extern short D_800BF746_soundStartedBgm;
-extern SoundLoop D_800BF430_soundLoops[];
-extern RoomLoops D_800B2A70_roomSoundLoops[];
+SoundLoop D_800BF430_soundLoops[24];
+RoomLoopRec D_800B2A40[] = {
+    { 172, 8192, 4096, -1536, -4096, 6144, 0, 0 }, { 173, 8192, 4096, -1536, -4096, 6144, 0, 0 },
+    { -1, 0, 0, 0, 0, 0, 0, 0 },
+};
+RoomLoops D_800B2A70_roomSoundLoops[] = {
+    { 0 }, { D_800B2A40, 0 }, { (RoomLoopRec *)0x8013F24C, 0 }, { (RoomLoopRec *)0x80141070, 0 }, { 0 }, { 0 },
+    { (RoomLoopRec *)0x80142704, 0 }, { 0 }, { (RoomLoopRec *)0x80142734, 0 }, { (RoomLoopRec *)0x80142754, 0 },
+    { 0 }, { 0 }, { 0 }, { 0 }, { (RoomLoopRec *)0x80141260, 0 }, { (RoomLoopRec *)0x8013E7F0, 0 },
+    { (RoomLoopRec *)0x8013E810, 0 }, { (RoomLoopRec *)0x8013E830, 0 }, { 0 }, { 0 },
+    { (RoomLoopRec *)0x8013E840, 0 }, { (RoomLoopRec *)0x8013E880, 0 }, { (RoomLoopRec *)0x80141218, 0 },
+    { (RoomLoopRec *)0x80141268, 0 }, { (RoomLoopRec *)0x80142A70, 0 }, { 0 }, { 0 },
+    { (RoomLoopRec *)0x80142AE0, 0 }, { (RoomLoopRec *)0x80142AF0, 0 }, { (RoomLoopRec *)0x80140AD4, 0 },
+    { (RoomLoopRec *)0x801418A4, 0 }, { (RoomLoopRec *)0x801418C4, 0 }, { 0 }, { (RoomLoopRec *)0x801411D0, 0 },
+    { (RoomLoopRec *)0x80141210, 0 }, { 0 }, { 0 }, { 0 }, { (RoomLoopRec *)0x8013F800, 0 }, { 0 }, { 0 }, { 0 },
+    { (RoomLoopRec *)0x80141BB0, 0 }, { 0 }, { 0 }, { (RoomLoopRec *)0x80144C3C, 0 }, { 0 },
+    { (RoomLoopRec *)0x80144C8C, 0 }, { 0 }, { (RoomLoopRec *)0x80144CAC, 0 }, { 0 }, { 0 }, { 0 },
+    { (RoomLoopRec *)0x801412CC, 0 }, { (RoomLoopRec *)0x8014133C, 0 }, { (RoomLoopRec *)0x8014136C, 0 }, { 0 },
+    { (RoomLoopRec *)0x80141594, 0 }, { 0 }, { (RoomLoopRec *)0x80141C0C, 0 }, { 0 },
+    { (RoomLoopRec *)0x80141C4C, 0 }, { (RoomLoopRec *)0x80141C7C, 0 }, { (RoomLoopRec *)0x80144140, 0 }, { 0 },
+    { 0 }, { 0 }, { 0 }, { 0 }, { (RoomLoopRec *)0x8013D6D0, 0 }, { 0 }, { 0 }, { (RoomLoopRec *)0x80142A70, 0 },
+    { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { (RoomLoopRec *)0x801441C0, 0 }, { (RoomLoopRec *)0x801441D0, 0 }, { 0 },
+    { (RoomLoopRec *)0x8013FA40, 0 }, { (RoomLoopRec *)0x801441E0, 0 }, { 0 }, { 0 },
+    { (RoomLoopRec *)0x80144220, 0 }, { 0 }, { 0 }, { (RoomLoopRec *)0x8013E420, 0 }, { 0 },
+    { (RoomLoopRec *)0x8013E460, 0 }, { (RoomLoopRec *)0x8013E4A0, 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 },
+    { 0 }, { 0 }, { (RoomLoopRec *)0x80142734, 0 }, { (RoomLoopRec *)0x8013E7F0, 0 },
+    { (RoomLoopRec *)0x8013E840, 0 }, { (RoomLoopRec *)0x8014136C, 0 }, { 0 }, { 0 }, { 0 },
+};
 char D_800A62E0_strSndLoopGetErrorLoop[] = " Sound Loop Table Get Error LOOP (%x)!!\n";
 SVECTOR D_800BF748_soundListener;
 extern BankHandle D_800BF732_soundBgmBank;
@@ -191,7 +217,7 @@ u8 D_800A630C_strSndErrorOn[] = " Error on %d %d %d\n";
 char D_800A6320_strSndErrorOnLoop[] = " Error on loop %d %d %d\n";
 char D_800A633C_strSndLoopGetError[] = " Sound Loop Table Get Error !!\n";
 char D_800A635C_strSndLoopGetErrorAdd[] = " Sound Loop Table Get Error ADD  (%x)!!\n";
-extern FrameSE D_800BF6D0_frameSEs[12];
+FrameSE D_800BF6D0_frameSEs[12];
 
 s32 Sound_Init_80086110(void) {
     s32 *p;

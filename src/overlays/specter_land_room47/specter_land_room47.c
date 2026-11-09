@@ -92,20 +92,36 @@ s32 Mechanism_ChainCollisionOn_801407AC(s16 entryIdx, s16 objIdx);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u8 D_801409FC_effectScripts[];
+s16 D_801409B4[] = {
+    8, 0, 48, 0, 19, 20, 10, 12, 38, 20, 10, 30, 192, 12079, 48, 0, 43, 37, 96, 96, 96, 39, 4, 35, 4, 4, 2, 8, 8,
+    12, 23, 0, 5, 0, 3, 4,
+};
+s16 D_80140970[] = {
+    30, 64, 16191, 48, 0, 43, 37, 80, 80, 80, 39, 14, 35, 19, 4, 10, 1, 35, 14, 4, 10, 1, 35, 10, 4, 10, 1, 35, 8,
+    4, 10, 1, 4, 0,
+};
+s16 D_80140920[] = {
+    30, 18640, 3855, 48, 10, 43, 37, 96, 96, 70, 39, 4, 19, 8, 4, 12, 18, 8, 4, 9, 128, 64, 48, 24, 128, 64, 1, 4,
+    35, 8, 10, 14, 2, 4, 24, 4096, 3891, 4096, 3, 4,
+};
+s16 D_801408D0[] = {
+    30, 14544, 3855, 48, 10, 43, 37, 128, 128, 80, 39, 8, 19, 8, 4, 12, 18, 8, 4, 9, 128, 64, 48, 24, 128, 64, 1,
+    4, 35, 12, 12, 14, 2, 4, 24, 4096, 3891, 4096, 3, 4,
+};
+s16 *D_801409FC_effectScripts[4] = { D_801408D0, D_80140920, D_80140970, D_801409B4 };
 extern Type56Satellite D_80140A60_satellites[];
 extern MATRIX T_80140850;
 extern MATRIX D_800F48D0_poseMat7;
 extern s32 D_80140CF4_satelliteCount;
-extern s32 D_80140CF8_nextSatellite;
-extern s32 D_80140D40_hittable;
-extern CollisionShape D_80140D00_upperCollider;
-extern SVECTOR D_80140D38_upperTarget;
+s32 D_80140CF8_nextSatellite;
+s32 D_80140D40_hittable;
+CollisionShape D_80140D00_upperCollider;
+SVECTOR D_80140D38_upperTarget;
 extern u32 D_80140D2C_upperContact;
-extern s32 D_80140D44_rearmTimer;
-extern int D_80140D48_type39Spawned;
-extern Zako *D_80140D4C_type39;
-extern s32 D_80140D50_joinOrbitFlag;
+s32 D_80140D44_rearmTimer;
+int D_80140D48_type39Spawned;
+Zako *D_80140D4C_type39;
+s32 D_80140D50_joinOrbitFlag;
 
 // Camera motion hook (D_800AF220_camMotionHooks entries 1/4/5/6/10/12): when the focus is within 0xA00 (xz) of the zone point it forces the follow camera with eye y -0xD2 and distance 0x5E0; otherwise it eases the look-at to the focus (+0x1E y) and the eye to 0x12E0 from the zone point toward the focus (that direction turned by 0x2D), 0x348 above the look-at.
 void SpecterLand_CameraHook_8013D000(Actor *actor) {

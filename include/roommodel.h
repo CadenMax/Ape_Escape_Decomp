@@ -250,7 +250,7 @@ extern s16 D_800E798E_viewMatrixM21;
 #ifndef DECLARES_D_800E7DC0_projVerts
 extern s32 D_800E7DC0_projVerts[];
 #endif
-extern MATRIX D_800E9D20_boneMats[];
+extern MATRIX D_800E9D20_boneMats[32];
 #ifndef DECLARES_D_800E9D40_boneMat1
 extern s32 D_800E9D40_boneMat1;
 #endif
@@ -261,7 +261,7 @@ extern s32 D_800EA120_vertWork;
 extern s32 D_800EC084_fogScale;
 extern MATRIX D_800EC090_viewCameraRotMatrix;
 #ifndef DECLARES_D_800F47F0_poseMats
-extern MATRIX D_800F47F0_poseMats[];
+extern MATRIX D_800F47F0_poseMats[32];
 #endif
 #ifndef DECLARES_D_800F4810_poseMat1
 extern MATRIX D_800F4810_poseMat1;
@@ -269,6 +269,6 @@ extern MATRIX D_800F4810_poseMat1;
 #ifndef DECLARES_D_800F49D0_gadgetPoseMat
 extern MATRIX D_800F49D0_gadgetPoseMat;
 #endif
-extern SVECTOR D_800F4BF0_boneAngles[];
+extern SVECTOR D_800F4BF0_boneAngles[32];
 
 #endif

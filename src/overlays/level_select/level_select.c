@@ -178,8 +178,10 @@ s32 LevelSelect_TextWidth_80138808(u8 *str);
 RECT D_801389B0_clearRect = { 0, 0, 384, 512 };
 // 16 bytes (words 0x4000, 0x4000, 0x4000, 0) copied by LevelSelect_Main_8013606C into a local it never reads
 Unk16 D_801389B8 = { { 0x4000, 0x4000, 0x4000, 0 } };
-extern ScriptCtl D_80139CD0_textCursor;
-extern u8 D_80139B80_loadList[];
+ScriptCtl D_80139CD0_textCursor;
+LoadEntry D_80139B80_loadList[] = {
+    { 80, 2, 0x80146000 }, { 42, 1, 0x80154000 }, { 43, 0, 0x80154000 }, { 0, -1, 0 },
+};
 // set 0 by LevelSelect_Main_8013606C; nothing reads it
 s32 D_80139BA0 = 0;
 s32 D_80139BA4_selEra = 0;
@@ -444,7 +446,7 @@ s32 LevelSelect_Main_8013606C(void) {
     D_800EC060_roomGrid.unk2C = 0x1000;
     D_800EC060_roomGrid.fogColour = 0;
     Room_ApplyFog_80032418();
-    Load_StartList_80011194((LoadEntry *)D_80139B80_loadList);
+    Load_StartList_80011194(D_80139B80_loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();

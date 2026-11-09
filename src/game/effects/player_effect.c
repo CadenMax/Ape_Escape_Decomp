@@ -135,7 +135,8 @@ RingEffect D_800B1974_lightColumnRings[] = {
     },
 };
 WaterEffect D_800BAE38_playerEffect;
-extern s32 D_800BAE30; // set 0 by Player_ResetEffects_8006B83C; nothing reads it
+// set 0 by Player_ResetEffects_8006B83C; nothing reads it
+extern s32 D_800BAE30;
 extern u16 D_800BAE3C_waterEffectSurfaceY;
 extern u8 D_800BAE3B_playerInWater;
 extern u32 D_800EC398_playerColourTarget;

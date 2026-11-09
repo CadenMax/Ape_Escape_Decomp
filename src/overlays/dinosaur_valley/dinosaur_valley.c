@@ -43,14 +43,26 @@ void Zako_OrbitPoint_80056258(Zako *z, s32 cx, s32 cz, s32 radius, s32 step);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u8 D_80141064_type04SmashChunks[];
-extern s32 D_80141154_type04SmashPending;
+ChunkParams D_80141064_type04SmashChunks[1] = { { 20, 63, 31, 126, 0x3AF8, 14, 1077936352 } };
+s32 D_80141154_type04SmashPending;
 extern s32 D_80141150; // set 0 by ZakoAI_Type04_Init_8013D95C; nothing reads it
-extern s32 D_80141158_type01BombHit;
-extern s32 D_80141160_type01StopAngle;
-extern CollisionShape D_80141168_type01BodyBox;
-extern s32 D_8014115C_type01OrbitRadius;
-extern u8 D_80141058_type2FFlameEffect[];
+s32 D_80141158_type01BombHit;
+s32 D_80141160_type01StopAngle;
+CollisionShape D_80141168_type01BodyBox;
+s32 D_8014115C_type01OrbitRadius;
+s16 D_80140FF8[] = {
+    30, 192, 12079, 48, 0, 43, 37, 96, 96, 96, 40, 3, 2, 9, 256, 128, 128, 64, 256, 128, 35, 30, 24, 19, 128, 64,
+    128, 128, 128, 64, 2, 30, 14, 12, 36, 3686, 3686, 24, 3686, 3686, 3686, 23, 0, 9, 0, 3, 4, 0,
+};
+s16 D_80140FB4[] = {
+    30, 192, 12079, 48, 0, 43, 37, 96, 96, 96, 40, 3, 1, 35, 6, 6, 19, 32, 16, 32, 22, 32, 16, 2, 10, 8, 12, 23, 0,
+    4, 0, 3, 4, 0,
+};
+s16 D_80140F64[] = {
+    30, 30840, 16191, 48, 0, 43, 37, 96, 96, 96, 39, 9, 9, 80, 40, 20, 10, 80, 40, 35, 60, 80, 15, 0, 0, 0, 2, 3,
+    2, 2, 2, 1, 36, 3686, 3686, 12, 3, 3, 4, 0,
+};
+s16 *D_80141058_type2FFlameEffect[3] = { D_80140F64, D_80140FB4, D_80140FF8 };
 RingEffect D_80140F10_type2FRingEffect = {
     { 0 }, 0, 0, 0, 32, 30, 0, 0, 0x7C2C, 0, 136, 39, 27, 5263440, { 0 }, 263172, 0, 34, 28, 20, 0, 0, 0, 0, 0,
 };
@@ -92,7 +104,7 @@ void ZakoAI_Type04_SmashEffect_8013D040(Zako *e) {
     pos.vy = e->posY;
     pos.vz = e->posZ + (e->dir.vz * 5 >> 5);
     Obj_PlaySE_80055424(e, 0x4D);
-    Effect_SpawnChunks_80070310(&pos, (ChunkParams *)D_80141064_type04SmashChunks);
+    Effect_SpawnChunks_80070310(&pos, D_80141064_type04SmashChunks);
     Camera_Shake_80048A20(CAMERA_SHAKE_LARGE);
 
     for (i = 0; i < 0x20; i++) {

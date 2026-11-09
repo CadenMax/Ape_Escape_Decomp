@@ -350,7 +350,7 @@ extern s16 D_800EC388_playerCookies;
 extern s16 D_800EC38A_playerHurtTimer;
 extern s8 D_800EC392_heldGadget;
 extern s16 D_800EC3A0_playerFlyTimer;
-extern PlayerAnimSet D_800F4EA0_playerAnimSets[];
+extern PlayerAnimSet D_800F4EA0_playerAnimSets[11];
 extern SwimState D_800F5290_swim;
 extern s32 D_800F52A0_swimShotTimer;
 

@@ -2,6 +2,9 @@
 #include "skiracer.h"
 #include "ski.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_801403AC_loopSoundCount = 0;
+
 void Ski_AssignLoopSounds_80112214(void) {
     s16 i;
 

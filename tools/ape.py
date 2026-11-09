@@ -165,6 +165,11 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       string literal); reports what it leaves
                                       extern and why; --bss-end also defines
                                       uninitialised globals past the file end
+                                      (--bss-end: main 80100000, minigames
+                                      80200000, overlays 80146000);
+                                      --extern-targets names a pointer's
+                                      unnamed data target as extern D_<ADDR>[];
+                                      a .c with no function is a data-only unit
   gen-undefined                       stdin(nm)->stdout linker defs for external syms (address-named, or SDK names via psyq_names)
   report-diff <built> <orig> <map>    hash verdict + per-function diff report;
                                       the built file must also equal the retail
@@ -2333,8 +2338,8 @@ def cmd_gen_link(args):
     for a in args.units:
         p = Path(a)
         names = re.findall(r"^\s*\.ent\s+(\S+)", p.read_text(), re.M)
-        if not names:
-            sys.exit(f"gen-link: no functions found in {p}")
+        if not names and not scan_c_unit(p)[0]:     # a data-only unit has objects instead
+            sys.exit(f"gen-link: no functions or data found in {p}")
         units[p] = names
 
     matched = {}  # func name -> unit basename
@@ -3428,6 +3433,12 @@ def unit_parts(src, lines, funcs):
     compiled once, but whose recovered C needs a per-function setting) is
     compiled once per config, as <stem>.v1, <stem>.v2 ... in order of first
     appearance; unit_part_text writes each part's source."""
+    if src.suffix == ".c" and not unit_functions(src) and addr_in_name(src.stem) is None:
+        # a data-only unit (docs/build.md, Data in C): nothing but definitions, so
+        # no function's config applies; the flags cannot move a byte, every
+        # object is placed by the address in its name
+        ver, flags = CC_CONFIG["split"]
+        return [(src.stem, (f"{ver} {flags}", "gas -G0"), [])]
     names = unit_functions(src) or [src.stem]
     starts = sorted((vram_of(f["start_off"]), n) for n, f in funcs.items())
     span_starts = [a for a, _ in starts]
@@ -6873,11 +6884,13 @@ class _CTypes:
             if c.get("kind") == "RecordDecl":
                 last = c if c.get("completeDefinition") else last
             elif c.get("kind") == "FieldDecl":
-                if c.get("isBitfield"):
-                    raise DataInitSkip("bitfield")
                 ty = c.get("type", {})
                 t = ty.get("desugaredQualType") or ty.get("qualType")
-                out.append((c.get("name", ""), self.resolve(t, last)))
+                r = self.resolve(t, last)
+                if c.get("isBitfield"):
+                    width = next(int(i["value"]) for i in c["inner"] if "value" in i)
+                    r = ("bitfield", r[1] if r[0] == "int" else 1, width)
+                out.append((c.get("name", ""), r))
             elif "Attr" in c.get("kind", "") and c.get("kind") != "MaxFieldAlignmentAttr":
                 raise DataInitSkip(f"record attribute {c['kind']}")
         return out
@@ -6899,8 +6912,22 @@ class _CTypes:
         if k == "record":
             fs, off, al = self.fields(ty[1]), 0, 1
             union = ty[1].get("tagUsed") == "union"
-            size = 0
+            size, bit = 0, None       # bit: the next free bit while inside a run of bitfields
             for _n, f in fs:
+                if f[0] == "bitfield":
+                    # a run packs into storage units of its declared type, never across one
+                    unit, w = f[1] * 8, f[2]
+                    al = max(al, f[1])
+                    if union:
+                        size = max(size, (w + 7) // 8)
+                        continue
+                    bit = off * 8 if bit is None else bit
+                    if w == 0 or bit // unit != (bit + w - 1) // unit:
+                        bit = (bit + unit - 1) // unit * unit
+                    bit += w
+                    off = (bit + 7) // 8
+                    continue
+                bit = None
                 fsz, fal = self.layout(f)
                 al = max(al, fal)
                 if union:
@@ -6977,11 +7004,13 @@ def _wrap_list(items, indent, width=116, lead=0):
 
 
 class _DataRenderer:
-    def __init__(self, types, read, symbols, literal_ok, sugar=None):
+    def __init__(self, types, read, symbols, literal_ok, sugar=None, img_end=0):
         self.t, self.read, self.symbols, self.literal_ok = types, read, symbols, literal_ok
         self.sugar = sugar or {}          # desugared pointer type -> the name the file uses
         self.raw_high = IMAGE_KEY == "main"
         self.textual = False              # the object's name says it is a string (D_..._str...)
+        self.load_field, self.img_end = False, img_end
+        self.extern_targets, self.is_data = None, lambda _v: False
         self.literals = []
 
     def num(self, v, size, signed):
@@ -7008,6 +7037,17 @@ class _DataRenderer:
             return ref if pt in ("void", tstr) else f"({pointee} *){ref}"
         pt = re.sub(r"\b(const|volatile)\b", "", pointee).strip()
         cast = f"({self.sugar.get(pointee, pointee)})" if "(*" in pointee else f"({pointee} *)"
+        # the scratchpad, and (from the main EXE) the overlay area: RAM no image
+        # here names, reached by its address as the game's own code does
+        if 0x1F800000 <= v < 0x1F800400 or (self.raw_high and v >= 0x80100000):
+            return f"{cast}0x{v:08X}"
+        if self.t.canon(pt) in ("char", "unsigned char", "signed char") and self.literal_ok(v):
+            raw = self.read(v, 256)
+            end = raw.find(b"\0")
+            lit = _c_string(raw[:end]) if end >= 0 else None
+            if lit is not None:
+                self.literals.append((v, end + 1))
+                return lit if pt == "char" else f"({pt} *){lit}"
         # inside an array the file declares, on an element boundary: &name[k]
         below = [(a2, h) for a2, hs in self.symbols.items() for h in hs
                  if h[1] == "data" and h[2] and a2 < v and h[4]]
@@ -7017,17 +7057,12 @@ class _DataRenderer:
                     and not any(a2 < a3 <= v for a3 in self.symbols):
                 ref = f"&{name}[{(v - a2) // es}]"
                 return ref if pt in ("void", tstr) else f"{cast}{ref}"
-        # the scratchpad, and (from the main EXE) the overlay area: RAM no image
-        # here names, reached by its address as the game's own code does
-        if 0x1F800000 <= v < 0x1F800400 or (self.raw_high and v >= 0x80100000):
-            return f"{cast}0x{v:08X}"
-        if pt in ("char", "unsigned char", "signed char") and self.literal_ok(v):
-            raw = self.read(v, 256)
-            end = raw.find(b"\0")
-            lit = _c_string(raw[:end]) if end >= 0 else None
-            if lit is not None:
-                self.literals.append((v, end + 1))
-                return lit if pt == "char" else f"({pointee} *){lit}"
+        if self.extern_targets is not None and "(" not in pointee and self.is_data(v):
+            # a pointer to data no name covers yet: named by its address, as an extern
+            # the dump still defines (--extern-targets)
+            name = f"D_{v:08X}"
+            self.extern_targets[name] = "u8" if pt == "void" else pt
+            return name
         raise DataInitSkip(f"pointer 0x{v:08X} names nothing this file declares")
 
     def render(self, ty, addr, size, indent=0, lead=0):
@@ -7036,6 +7071,8 @@ class _DataRenderer:
         if k in ("int", "char"):
             n, signed = (1, True) if k == "char" else (ty[1], ty[2])
             v = int.from_bytes(raw[:n], "little")
+            if self.load_field and n == 4 and v >= 0x80100000 and not VRAM_BASE <= v < self.img_end:
+                return f"0x{v:08X}"           # a load destination: RAM no image's link names
             if n == 4 and 0x80010000 <= v < 0x80200000:
                 raise DataInitSkip(f"an integer holds 0x{v:08X}, an address: type it as a pointer first")
             return self.num(v, n, signed)
@@ -7069,6 +7106,8 @@ class _DataRenderer:
                         raise DataInitSkip(f"a {es}-byte table holds 0x{w:08X}, an address: give it its struct type first")
             items = [self.render(elem, addr + i * es, es, indent + 4) for i in range(count)]
             return _wrap_list(items, indent, lead=lead)
+        if k == "bitfield":
+            raise DataInitSkip("bitfield")
         if k == "record":
             fs = self.t.fields(ty[1])
             if ty[1].get("tagUsed") == "union":
@@ -7080,13 +7119,19 @@ class _DataRenderer:
                 return "{ 0 }"
             items, off = [], 0
             for _n, f in fs:
+                if f[0] == "bitfield":
+                    raise DataInitSkip("bitfield")
                 fsz, fal = self.t.layout(f)
                 start = (off + fal - 1) // fal * fal
                 if any(raw[off:start]):
                     raise DataInitSkip("non-zero padding between fields")
                 if fsz == 0:
                     raise DataInitSkip("flexible array member")
+                # a load list's destination is a plain RAM address (the game's own calls
+                # write them as numbers too: Cd_ReadFile_800112E4(6, 0x80154000))
+                self.load_field = ty[1].get("name") == "LoadEntry" and _n == "dest"
                 items.append(self.render(f, addr + start, fsz, indent + 4))
+                self.load_field = False
                 off = start + fsz
             if any(raw[off:]):
                 raise DataInitSkip("non-zero padding after the last field")
@@ -7144,6 +7189,9 @@ def cmd_data_init(args):
     # build.sh builds an image other than main into build/<key> unless $APE_BUILD says otherwise
     mp = (BUILD if IMAGE_KEY == "main" or "APE_BUILD" in os.environ else ROOT / "build" / IMAGE_KEY) \
         / "gen" / "map.json"
+    if not mp.exists() and defined:
+        sys.exit(f"data-init: {mp.relative_to(ROOT)} is missing: build the image first, so what C already "
+                 "defines (and every alias inside it) is known")
     if mp.exists():
         # only objects the source still defines (the map may be older than the source)
         for k, v in json.loads(mp.read_text()).items():
@@ -7177,8 +7225,9 @@ def cmd_data_init(args):
             # .bss has no dump labels to end an array declared [] -- a name above
             # one may be an element of it, so it is not given an object of its own
             below = max((data_name_addr(n) for n in decls if data_name_addr(n) < a), default=None)
-            if below is not None and any(d[2].startswith("[]") for n2, d2 in decls.items()
-                                         if data_name_addr(n2) == below for d in d2):
+            at_below = [d for n2, d2 in decls.items() if data_name_addr(n2) == below for d in d2
+                        if d[0] not in frozen]
+            if at_below and all(d[2].startswith("[]") for d in at_below):
                 reason = f"may lie inside the array declared [] at 0x{below:08X}"
         local = [d for d in ds if d[0].suffix == ".c" and d[0] not in frozen]
         in_header = any(d[0].suffix == ".h" for d in ds)
@@ -7202,7 +7251,7 @@ def cmd_data_init(args):
             continue
         cands.append((a, name, owner, ds, in_file, reason))
     asts = {}
-    done, edits = [], {}
+    done, edits, extern_seen = [], {}, {}
     taken = []                     # (start, end) of objects defined this run
     blocked = []                   # (start, end) of objects left extern: their insides too
     for a, name, owner, ds, in_file, reason in cands:
@@ -7254,6 +7303,13 @@ def cmd_data_init(args):
             inside = next(((s0, e0) for s0, e0 in taken + blocked if s0 < a < e0), None)
             if inside:
                 raise DataInitSkip(f"lies inside the object at 0x{inside[0]:08X} (an alias of part of it)")
+            if reason and reason.startswith("may lie inside") and name in owners:
+                reason = None             # an --owner says it is an object of its own
+            if reason and reason.startswith("may lie inside"):
+                # the array above it is itself an element of an object defined this run
+                below = int(reason.rsplit("0x", 1)[1], 16)
+                if any(s0 < below < e0 for s0, e0 in taken + have):
+                    reason = None
             if reason:
                 blocked.append((a, a + size))
                 raise DataInitSkip(reason)
@@ -7303,8 +7359,13 @@ def cmd_data_init(args):
             sugared = re.sub(r"\b(const|volatile)\b", "", v["type"]["qualType"]).strip()
             m = re.match(r"^([A-Za-z_]\w*)\s*\[", sugared)
             sugar = {ty[1][1]: m.group(1)} if m and ty[0] == "array" and ty[1][0] == "ptr" else {}
-            dr = _DataRenderer(types, read, sym, lit_ok, sugar)
+            dr = _DataRenderer(types, read, sym, lit_ok, sugar, img_end)
             dr.textual = re.search(r"_str[A-Z0-9]", name) is not None
+            if args.extern_targets:
+                dr.extern_targets = {}
+                dr.is_data = lambda va: (VRAM_BASE <= va < img_end and va not in sym and not (a <= va < end)
+                                         and not (code_spans[bisect.bisect_right(code_starts, va) - 1][0] <= va
+                                                  < code_spans[bisect.bisect_right(code_starts, va) - 1][1]))
             if in_file:
                 lead = len(re.sub(r"^extern\s+", "", ds[0][1])) + len(name) + 8
                 init = dr.render(ty, a, size, lead=lead)
@@ -7318,6 +7379,8 @@ def cmd_data_init(args):
             continue
         taken.append((a, end))
         taken += [(la, la + ln) for la, ln in dr.literals]
+        for en, et in sorted((dr.extern_targets or {}).items()):
+            print(f"      extern {et} {en}[]")
         done.append((name, owner, size, in_file))
         local = [d for d in ds if d[0] == owner]
         if local:
@@ -7330,7 +7393,14 @@ def cmd_data_init(args):
         if init is None:
             defn = f"{ttext}{sep}{name}{arr};"
         else:
+            if init == "{ 0 }" and arr.startswith("[]") and ty[0] == "array":
+                arr = f"[{size // types.layout(ty[1])[0]}]" + arr[2:]   # all zero: { 0 } alone would size it 1
             defn = f"{ttext}{sep}{name}{arr} = {init};"
+            ex_seen = extern_seen.setdefault(owner, set())
+            for en, et in sorted((dr.extern_targets or {}).items()):
+                if en not in ex_seen:
+                    ex_seen.add(en)
+                    defn = f"extern {et} {en}[];\n{defn}"
         edits.setdefault(owner, []).append((line, defn, name))
         print(f"ok    {name} ({size} bytes) -> {owner.relative_to(ROOT)}")
     print(f"data-init: {len(done)} definitions ({sum(s for _n, _o, s, f in done if f)} bytes initialised, "
@@ -7621,6 +7691,8 @@ def main():
     p.add_argument("names", nargs="*", help="only these D_ globals (default: every extern one in the image)")
     p.add_argument("--owner", action="append", metavar="NAME=FILE",
                    help="the src/ file that defines a global several files use")
+    p.add_argument("--extern-targets", action="store_true",
+                   help="a pointer to data no name covers becomes an extern D_<ADDR>[] the dump keeps defining")
     p.add_argument("--bss-end", metavar="ADDR",
                    help="also define uninitialised globals from the end of the file up to ADDR (hex)")
     p.add_argument("--write", action="store_true", help="edit the files (default: report only)")

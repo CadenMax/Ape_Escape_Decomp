@@ -27,15 +27,15 @@ extern void SetDrawOffset(void *, Vec2s *);
 
 // Declared as `s16 D_80135E2C_padState` (boxing.h declares `s16 D_80135E2C_padState[2]`): the shipped code in this file
 // needs it.
-extern s16 D_80135E2C_padState;
+s16 D_80135E2C_padState = 0;
 
 // Declared as `s32 *D_80135D84_anims` (boxing.h declares `u8 *D_80135D84_anims`): the shipped code in this file needs
 // it.
-extern s32 *D_80135D84_anims;
+s32 *D_80135D84_anims = 0;
 
 // Declared as `s16 D_80135E20_loadedModel[2]` (boxing.h declares `s16 D_80135E20_loadedModel`): the shipped code in
 // this file needs it.
-extern s16 D_80135E20_loadedModel[2];
+s16 D_80135E20_loadedModel[2] = { 0 };
 
 // Declared as `PadRecv D_8016A3A0_padBufs[2]` (boxing.h declares `PadRecv D_8016A3A0_padBufs[]`): the shipped code in
 // this file needs it.
@@ -68,7 +68,7 @@ typedef struct {
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 void *D_80135E24_prevVSyncCallback = 0;
-extern s16 D_80135E2E_padStateP2;
+s16 D_80135E2E_padStateP2 = 0;
 s32 *D_80135D14_bxfix = 0;
 extern u8 D_8016A46A_padActSmallMotor[];
 Blk14 D_8012EE7C_loadScreenSprites[] = {
@@ -87,6 +87,24 @@ char D_8010007C_bxsndfName[] = "BXSNDF.BIN;1";
 char D_8010008C_bxsndName[] = "BXSND.BIN;1";
 char D_80100098_bxfixName[] = "BXFIX.BIN;1";
 extern s16 D_80135D06_optionsHigh; // not used by the code: declared for the name of this address (docs/naming.md)
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+char D_8012EE60_bxsaruPackEntry[] = "..BXSARU.BIN;1";
+s32 D_80135D04_options = 0;
+s16 D_80135D0C_menuPadPort = 0;
+s16 D_80135D1C_textTpage = 0;
+s32 *D_80135D24_altBoneVerts = 0;
+s16 D_80135D30_textClut = 0;
+s32 *D_80135D48_models = 0;
+s16 D_80135D98_bufIdx = 0;
+s32 *D_80135DBC_bxsndf = 0;
+s16 D_80135DC6_seBank = 0;
+s16 D_80135DC8_bgmBank = 0;
+volatile u16 D_80135E28_vsyncCount = 0;
+s16 D_80135E2A_cpuStrength = 0;
+volatile u16 D_80135E30_vsyncFlags = 0;
+s16 D_80135E48_player1Boxer = 0;
+s16 D_80135E4C_player2Boxer = 0;
 
 static inline void setbank(s16 i, s16 v) {
     if (D_80135E20_loadedModel[i] != v) {

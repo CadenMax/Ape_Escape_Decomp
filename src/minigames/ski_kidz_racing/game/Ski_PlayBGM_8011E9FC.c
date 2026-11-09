@@ -16,7 +16,7 @@ s32 Snd_SetSeqVolume_80133C00(s32 seq, s32 vol);
 
 // Declared as `u8 *D_8014043C_sndTables` (ski.h declares `s32 *D_8014043C_sndTables`): the shipped code in this file
 // needs it.
-extern u8 *D_8014043C_sndTables;
+u8 *D_8014043C_sndTables = 0;
 
 // The course data's head: byte offsets of its sections (cell grid, -, course header, BGM sequence).
 typedef struct CourseFile {
@@ -25,6 +25,12 @@ typedef struct CourseFile {
     s32 hdrOfs;                         // the course header: nodes, gates, start line (Ski_InitCourseData_8011A034)
     s32 bgmOfs;                         // the course's BGM sequence (Ski_PlayBGM_8011E9FC)
 } CourseFile;
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80140376_bgmIndex = 0;
+s16 D_8014037A_bgmBank = 0;
+s16 D_80140420_bgmFadeStep = 0;
+s16 D_80140430_bgmVolume = 0;
 
 void Ski_PlayBGM_8011E9FC(s16 bgm) {
     s16 r;

@@ -8,6 +8,9 @@ u8 D_801398B0_rankUpStr[] = { 24, 82, 65, 78, 75, 32, 85, 80, 0, 0, 0, 0 };
 u8 D_801398BC_rankDownStr[] = { 24, 82, 65, 78, 75, 32, 68, 79, 87, 78, 0, 0 };
 extern u8 D_80140284_banner4[];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u16 D_801403F8_raceFlags = 0;
+
 static inline void ins(s16 i, s16 j) {
     s16 t;
     s16 k;

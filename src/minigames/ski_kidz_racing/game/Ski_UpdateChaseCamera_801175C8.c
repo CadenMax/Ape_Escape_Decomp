@@ -25,6 +25,13 @@ extern s16 D_8014048C_camMode[2];
 // needs it.
 extern s32 D_80140368_camPitch[2];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s32 D_80140358_camX = 0;
+s32 D_8014035C_camY = 0;
+s32 D_80140360_camZ = 0;
+s32 D_801403C8_camHeight = 0;
+s32 D_801403CC_camDist = 0;
+
 void Ski_UpdateChaseCamera_801175C8(s16 flag, s16 id) {
     SVECTOR r;
     VECTOR v;

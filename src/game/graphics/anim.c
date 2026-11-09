@@ -29,6 +29,9 @@ MATRIX D_800E79A0_lightColorSaved;
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 MATRIX D_800AE920_identityMatrix = { { { 4096, 0, 0 }, { 0, 4096, 0 }, { 0, 0, 4096 } }, { 0 } };
+MATRIX D_800E9D20_boneMats[32];
+MATRIX D_800F47F0_poseMats[32];
+SVECTOR D_800F4BF0_boneAngles[32];
 
 // A monkey as Anim_SampleTable_80014E54 reads it (its one caller, monkey.c, passes the current monkey): the model
 // words, then Monkey.animTable at 0x16C.

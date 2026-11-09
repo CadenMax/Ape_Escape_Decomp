@@ -8,6 +8,11 @@ typedef struct {
     SPRT spr[2][8];                  // per frame buffer, one per digit slot
 } Num;
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135DEC_trainingHits = 0;
+s16 D_80135DEE_gaugeTarget = 0;
+s16 D_80135DF2_gaugeHoldTimer = 0;
+
 void Boxing_CountTrainingHit_80110650(s16 gauge) {
     if (gauge > D_80135DEE_gaugeTarget) {
         D_80135DEE_gaugeTarget = gauge;

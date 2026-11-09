@@ -243,7 +243,7 @@ MonkeyAttackSlot D_800AEC94_monkeyAttackSlots[] = { { 3, 33, 5, 5 }, { 1, 34, 7,
 s8 D_800AECE8_flyCircleSign[] = { 1, 1, 1, 1 };
 s8 D_800AECEC_flyOrbitDir[] = { 1, 1, 1, 1 };
 s16 D_800AECE0_monkeyFlyAttack[] = { 100, 100, 100, 100 };
-extern s16 D_800B8D60_flyMonkeyLastX;
+s16 D_800B8D60_flyMonkeyLastX;
 s16 D_800B8D62_flyMonkeyLastZ;
 u8 D_800A49E0_strVoiceFull[] = "voice full\n";
 u8 D_800A4A10_strTooManyMonkeys[] = "Error!!! Too many monkeys in one area. Max is %d\n";
@@ -259,6 +259,7 @@ s16 D_800AEC46_aliveMonkeys = 0;
 u8 D_800AECD8_variantAttachModel[] = { 1, 2, 0, 2, 3, 4, 0, 0 };
 MonParams *D_800B4DB0_monParams = 0;
 Monkey D_800E55C0_monkeys[8];
+GadgetModel D_800F46F0_monkeyAttachModels[16];
 
 u16 Monkey_Rand_80032E50(void) {
     u32 seed;

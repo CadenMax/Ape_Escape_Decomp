@@ -2,6 +2,11 @@
 #include "libgpu.h"
 #include "ski.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u32 *D_80140340_curOt2 = 0;
+u32 *D_801403A4_curOt = 0;
+s16 D_801403D0_bufIdx = 0;
+
 void Ski_ResetOTs_80123760(void) {
     ClearOTag(D_80142C28_otBufs, 0x440);
     ClearOTag(D_80142C28_otBufs + 0x440, 0x440);

@@ -118,7 +118,7 @@ u8 D_80139230_glyphWidths[] = {
     9, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
     15, 15, 15, 15, 12, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 7,
 };
-extern u8 D_801391C8_loadList[];
+LoadEntry D_801391C8_loadList[] = { { 82, 1, 0x80158000 }, { 83, 1, 0x80158000 }, { 0, -1, 0 } };
 s16 D_801391BA_stageIdx = 0;
 RECT D_80138EBC_clearRect = { 0, 0, 384, 512 };
 s16 D_801391B6_fadeState = 0;
@@ -140,7 +140,7 @@ extern u8 D_80139340_stageAllCaught[]; // [level] = 1 when Save_StageStatus >= 2
 extern u8 D_80139468_caughtDigits[];
 extern u8 D_80139470_totalDigits[];
 extern u8 *D_80139478_monkeyData;
-extern Model *D_8013947C_models;
+Model *D_8013947C_models;
 s16 D_801391B4_monkeyCount = 0;
 extern Slot D_80139368_monkeyList[];
 u8 D_801391E0_digitGlyphs[] = { 106, 107, 108, 109, 110, 111, 122, 123, 124, 125, 0, 0 };
@@ -489,7 +489,7 @@ s32 MonkeyBook_Main_80136AB8(void) {
     DrawBuffer *buf;
 
     rect = D_80138EBC_clearRect;
-    Load_StartList_80011194((LoadEntry *)D_801391C8_loadList);
+    Load_StartList_80011194(D_801391C8_loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();

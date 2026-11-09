@@ -94,7 +94,7 @@ void EnemyShots_Update_80059FC4(void);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern EnemyShot D_800B8DF0_enemyShots[];
+EnemyShot D_800B8DF0_enemyShots[16];
 MissileLaunchProfile D_800AF8E0_missileLaunchProfiles[] = {
     { { 0, -40, 0, 0 }, 0, 4, { 0 } }, { { -28, -10, -11, 0 }, 0, 1, { 0 } }, { { 23, -15, -15, 0 }, 0, 2, { 0 } },
     { { -14, -22, 5, 0 }, 0, 9, { 0 } }, { { 17, -25, 7, 0 }, 0, 7, { 0 } },

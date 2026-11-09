@@ -13,10 +13,10 @@
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u8 *D_800DF858_bumpPtr;
+u8 *D_800DF858_bumpPtr;
 s32 D_800BF750_smallocOwners[64];
 s32 D_800BF850_smallocStart;
-extern u8 D_800BF858_smallocPool[];
+u8 D_800BF858_smallocPool[131072];
 char D_800A6420_strSmallocError[] = "Smalloc Error!\n";
 char D_800A6430_strSmallocSize[] = "Size(%d),Cur(%d)\n";
 

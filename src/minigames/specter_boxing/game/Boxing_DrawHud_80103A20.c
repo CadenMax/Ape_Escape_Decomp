@@ -33,6 +33,9 @@ static inline void text(s16 x, s16 y, s16 id) {
     Boxing_DrawText_80102150((u16 *)&m, (s32)(D_80135D50_hudOt + 0xE), (struct Glyph *)D_8012C518_fontGlyphs, 0, D_80135D30_textClut, D_80135D1C_textTpage);
 }
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135D0E_bannerTimer = 0;
+
 void Boxing_DrawHud_80103A20(s16 advance) {
     s16 k;
     Boxer *o;

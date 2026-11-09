@@ -30,6 +30,9 @@ u8 D_8012F478_pressToReturnText[] = {
     0, 97, 0,
 };
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135D0A_playerFlags = 0;
+
 typedef struct {
     u32 a, b, c;
 } Spr;

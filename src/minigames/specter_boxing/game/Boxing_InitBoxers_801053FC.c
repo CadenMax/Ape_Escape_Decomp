@@ -12,6 +12,10 @@ extern u8 D_80159FA0_boxerModelCopies[][0x7400];
 // lives in the image's disassembly.
 extern u8 D_801613A0_boxer2ModelCopy[];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80135D2C_downTimer = 0;
+s16 D_80135D2E_downCount = 0;
+
 // A boxer model file (a BXSARU.BIN entry): byte offsets of the model and of its skeleton data.
 typedef struct BoxerModelFile {
     s32 modelOfs;

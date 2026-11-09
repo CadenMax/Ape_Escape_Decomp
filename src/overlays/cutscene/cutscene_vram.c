@@ -32,7 +32,7 @@ extern void SetDrawStp(u8 *, s32);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern s32 D_8013C850_savedVramRectCount;
+s32 D_8013C850_savedVramRectCount;
 RECT D_8013C820_savedVramRects[] = {
     { 384, 256, 64, 256 }, { 640, 256, 64, 256 }, { 896, 0, 64, 256 }, { 960, 0, 64, 256 }, { 896, 256, 64, 256 },
     { 960, 256, 64, 256 },

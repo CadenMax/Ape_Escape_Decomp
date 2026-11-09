@@ -183,9 +183,10 @@ extern void func_8013FB20(s32);
 CollisionNode *D_800B21B8_collisionHead = 0;
 CollisionNode *D_800B21BC_collisionTail = 0;
 CollisionNode D_800BBE60_collisionNodes[256];
-extern CollisionShape D_800BD260_hitShapes[]; // the hit-shape pool (0x38 bytes a slot): callers register a slot with Collision_Set_80071EA4, Collision_Update_800724DC frees n->shape through Collision_FreeShape_80072334
-extern s16 D_800BEE60_hitShapeUsed[];
-extern CollisionMemo D_800BEF60_collisionMemo[16];
+// the hit-shape pool (0x38 bytes a slot): callers register a slot with Collision_Set_80071EA4, Collision_Update_800724DC frees n->shape through Collision_FreeShape_80072334
+CollisionShape D_800BD260_hitShapes[128];
+s16 D_800BEE60_hitShapeUsed[128];
+CollisionMemo D_800BEF60_collisionMemo[16];
 EngineLoop D_800B21B0_rcCarEngineSe = { 0 };
 EngineLoop D_800B21B4_tankEngineSe = { 0 };
 s16 D_800B21A4_collisionObjTests = 0;

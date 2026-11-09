@@ -46,6 +46,15 @@ extern u16 D_8012EFD0_koWinJumpScript[];
 u16 D_8012F0B4_winnerText[] = { 0xFF00, 0x80A0, 80, 87, 105, 110, 110, 101, 114, 0xFFFF };
 extern u16 func_8012F0C8[];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u16 D_8012EEC0_roundClockText[] = { 0xFF00, 20, 16, 82, 48, 32, 48, 48, 0xFFFF, 0 };
+s16 D_80135D88_matchResult = 0;
+s16 D_80135E1C_clockSeconds = 0;
+s16 D_80135E1E_round = 0;
+s16 D_80135E32_championKOs = 0;
+s16 D_80135E44_secondFrames = 0;
+s16 D_80135E4A_notPaused = 0;
+
 // takes no parameter; Boxing_RunGame passes one, which is ignored
 s16 Boxing_RunMatch_801158F8(void) {
     s16 i;

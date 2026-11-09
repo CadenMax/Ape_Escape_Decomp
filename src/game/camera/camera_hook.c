@@ -10,7 +10,11 @@ typedef void (*FuncPtr)(s32);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern FuncPtr D_800AF220_camMotionHooks[];
+FuncPtr D_800AF220_camMotionHooks[] = {
+    0, (FuncPtr)0x8013D000, (FuncPtr)0x8013D20C, (FuncPtr)Camera_ForceFollow_8004B5A0, (FuncPtr)0x8013D000,
+    (FuncPtr)0x8013D000, (FuncPtr)0x8013D000, (FuncPtr)0x8013D5C4, 0, (FuncPtr)0x8013F37C, (FuncPtr)0x8013D000,
+    (FuncPtr)0x80140B0C, (FuncPtr)0x8013D000, (FuncPtr)0x8013D0C8, 0, 0,
+};
 
 void Camera_CallMotionHook_8004D8A0(s32 cam, s32 index) {
     D_800AF220_camMotionHooks[index](cam);

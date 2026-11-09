@@ -256,6 +256,7 @@ extern void Camera_EndRadarView_80048768(void);
 extern void Camera_PlaceBehindSpike_80048D30(CameraActor *cam, SVECTOR *focus, s32 dist);
 
 // src/game/camera/camera_follow.c
+extern void Camera_ForceFollow_8004B5A0(void);
 #ifndef DECLARES_Camera_InitFollow_800493F4
 extern void Camera_InitFollow_800493F4(struct FollowInitView *cam);
 #endif

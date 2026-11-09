@@ -29,7 +29,7 @@ extern s16 D_801404F4_rumbleLarge;
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u16 D_80140350_raceSeed;
+u16 D_80140350_raceSeed = 0;
 s16 D_80139AA8_rivalTypesAttract[] = { 1, 5, 0, 1, 6, 0 };
 u16 D_80139BF0_menuActions[][6] = {
     { 0x502, 0x403, 0x103, 0x102, 0, 0 }, { 0xFFFF, 0x100, 0, 0, 0, 0 }, { 0x200, 0x207, 0x201, 0x104, 0x100, 0 },
@@ -52,8 +52,29 @@ u8 D_801402C0_replayStr[] = {
     97, 114, 116, 0, 0, 0,
 };
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80139AB4_rivalTypesUnlocked[] = { 2, 0, 1, 3, 4, 0 };
+s16 D_80140378_racerCount = 0;
+s16 D_801403BE_sessionSeed = 0;
+s16 D_801403E2_raceFrame = 0;
+s16 D_80140410_viewWidth = 0;
+u32 *D_80140418_ot2Bufs = 0;
+u32 *D_8014041C_ot2Buf1 = 0;
+
 // Ordering-table entries per buffer (the ClearOTag length); the buffers sit back to back.
 #define OT_LEN 0x440
+
+u8 *D_80139980_menuItems[][6] = {
+    {
+        &D_801402C0_replayStr[52], (u8 *)"Match Race", &D_801402C0_replayStr[44], &D_801402C0_replayStr[16],
+        &D_801402C0_replayStr[40], &D_801402C0_replayStr[40],
+    },
+};
+
+u8 *D_80139968_pauseMenuItems[] = {
+    (u8 *)"Continue", &D_801402C0_replayStr[16], (u8 *)"Continue", &D_801402C0_replayStr[8], (u8 *)"Continue",
+    &D_801402C0_replayStr[16],
+};
 
 // Mode flags (D_801403F8_raceFlags): 0x10 replay (seed D_80140350_raceSeed reused), 0x20 attract/title with the menus, 0x40 race (new seed, 3/2/1/GO over the 200-frame countdown D_8014050A_countdown), 0x80 time trial, 0x400 split screen; in a replay 0x100 toggles the HUD and 0x800 switches Ski_UpdateCamera to camera mode 7.
 s16 Ski_RaceLoop_80121BD8(u16 mode) {

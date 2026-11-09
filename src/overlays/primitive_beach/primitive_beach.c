@@ -26,8 +26,8 @@ s16 Zako_Wander_80055DE0(struct Actor *actor, s16 speed, int headingOffset);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern s16 D_8013E9A4_ambientSePhase;
-extern s16 D_8013E9A6_ambientSeTimer;
+s16 D_8013E9A4_ambientSePhase;
+s16 D_8013E9A6_ambientSeTimer;
 
 typedef struct Scratch {
     s16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484)

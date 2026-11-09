@@ -110,10 +110,10 @@ void Zako_Draw_80051C20(Zako *z);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern s8 D_800E7870_zakoSpawnSlots[];
+s8 D_800E7870_zakoSpawnSlots[32];
 s16 D_800B4E10_offscreenFarZ = 0;
 s16 D_800B4E12_offscreenFarZWide = 0;
-extern u32 D_800B8DC0_zakoRoomKills[];
+u32 D_800B8DC0_zakoRoomKills[8];
 char D_800A5040_strZakoSightOverflow[] = "zako.c: sight_idx overflow\n";
 extern s8 D_800E78AE_zakoSize;
 extern ZakoSpawn *D_800E7894_zakoSpawnPoints;
@@ -130,9 +130,14 @@ extern s8 D_800E78A8_zakoLife;
 extern void (*D_800AF654_zakoGenHandlers[])(void);
 extern void (*D_800AF430_zakoHandlers[])(Zako *);
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+Zako D_800E6A20_zako[16];
+ZakoGen D_800E7860_zakoGen;
+ZakoCtl D_800E7890_zakoCtl;
+
 // Declared as `PoseMatrix D_800F47F0_poseMats[]` (roommodel.h declares `MATRIX D_800F47F0_poseMats[]`): the shipped
 // code in this file needs it.
-extern PoseMatrix D_800F47F0_poseMats[];
+extern PoseMatrix D_800F47F0_poseMats[32];
 
 s32 Zako_IsNotPlacedType_800505A0(s32 type) {
     if (type == 0x61 || type == 0x63 || type == 0x6D || type == 0x6E || type == 0x84 ||

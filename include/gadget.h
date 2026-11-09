@@ -235,7 +235,7 @@ extern GadgetModel D_800EC1A0_waterNetModel;
 #endif
 extern GadgetModel D_800EC240_propellerFlyModel;
 #ifndef DECLARES_D_800F4CF0_itemModels
-extern GadgetModel D_800F4CF0_itemModels[];
+extern GadgetModel D_800F4CF0_itemModels[24];
 #endif
 extern SlingLockOn D_800F5150_slingLockOns[3];
 #ifndef DECLARES_D_800F5170_captureModel

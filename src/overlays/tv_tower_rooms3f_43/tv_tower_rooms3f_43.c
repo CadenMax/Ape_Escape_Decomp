@@ -223,8 +223,8 @@ void Mechanism_SpinEaseEffects_801426B0(void);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern s32 D_80144630_liftLoopSE;
-extern SVECTOR D_80144638_boardDir;
+s32 D_80144630_liftLoopSE;
+SVECTOR D_80144638_boardDir;
 extern u16 D_800E698A_camZoneHalfY;
 extern Type42LoadPartsUnkD80144690 D_80144690_type42Parts[4];
 extern ZakoType42Shot D_80144640_type42Shots[];
@@ -248,9 +248,9 @@ u8 D_80144418_emergeRings[] = {
     0, 0,
 };
 extern Type42DrawAnimPartThing D_80144770_type42AnimPart;
-extern s32 D_80144850_type12HeightGate;
+s32 D_80144850_type12HeightGate;
 extern Particle D_80144858_shellShards[];
-extern u8 D_80144608_effectScripts[];
+s16 *D_80144608_effectScripts[1] = { (s16 *)&D_80144418_emergeRings[336] };
 s32 D_80144610_shellMuzzle[] = { -10682432, 65388 };
 s32 D_80144618_gunMuzzle[] = { -10747840, 65388 };
 SVECTOR D_80144620_shotDir = { 0, 0, -4096, 0 };

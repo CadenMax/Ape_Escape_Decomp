@@ -35,6 +35,7 @@ s32 D_800AE940_rainbowColours[] = { 16777215 };
 MATRIX D_800AF180_aspectMatrix = { { { 4096, 0, 0 }, { 0, 3242, 0 }, { 0, 0, 4096 } }, { 0 } };
 RoomModel *D_800B4E24_roomModels = 0;
 MATRIX D_800EC090_viewCameraRotMatrix;
+MATRIX D_800E7980_viewMatrix;
 
 // gte_ldVXY012 / gte_ldVZ012r (include/gte_extra.h): VXY0-VXY2 written from general registers (with the hazard
 // nops between the writes), and VZ0-VZ2 loaded from an SVECTOR[3]

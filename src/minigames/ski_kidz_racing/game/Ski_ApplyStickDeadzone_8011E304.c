@@ -2,6 +2,10 @@
 #include "mini1_inline.h"
 #include "ski.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_801403C4_stickX = 0;
+s16 D_801403C6_stickY = 0;
+
 void Ski_ApplyStickDeadzone_8011E304(s16 x, s16 y) {
     s16 d;
     s32 a;

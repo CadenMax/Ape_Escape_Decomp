@@ -49,11 +49,6 @@ typedef struct {
     void *items;                        // item array (0x24-byte rows, flags 0 ends)
 } MenuWindowDef;
 
-// A developer-menu item row (0x24 bytes; DebugMenu_BindValue_8007D240 and DebugMenu_SetCallback_8007D2FC fill it).
-typedef struct MenuItem {
-    u8 unk0[0x24];
-} MenuItem;
-
 // The swatch is libgpu.h's POLY_F4, linked through its P_TAG macros (setlen / setaddr / getaddr).
 
 // A DrawBuffer (include/game.h) from its ordering table: the entry at +0x3FFC that DebugMenu_DrawColorSwatch links into.
@@ -72,17 +67,39 @@ extern s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def);
 RECT D_800A5820_resetClearRect = { 0, 0, 384, 512 };
 u8 D_800AFC40_strDemo[] = "\023\024\034\036";
 s32 D_800B9870_frameTime;
-s32 D_800B0254_debugMenuPause = 1;
-extern u8 D_800AFFA8_soundMenuItems[];
+DebugMenuItem D_800B0254_debugMenuPause[2] = { { 1, 0, (u8 *)"PAUSE", 0, 0, 0, 0, 0, 0, 0 }, { 0 } };
 u8 D_800B029C_soundTestId[] = { 0 };
-void *D_800B01A8_debugMenuSoundValue = D_800AFFA8_soundMenuItems;
-extern MenuItem D_800AFCFC_kakeruMenuItems[18];
+extern void *D_800B01A8_debugMenuSoundValue; // the SOUND row's value in D_800B00EC_debugMenuMain
 extern u32 D_800F46D8_monColor;
-extern MenuItem D_800AFC48_monColorItems[5];
-void *D_800B0160_debugMenuMonColValue = D_800AFC48_monColorItems;
-extern MenuItem D_800AFFF0_colTestMenuItems[6];
-void *D_800B01CC_debugMenuColTestValue = D_800AFFF0_colTestMenuItems;
-extern u8 D_800F46DC_colTest[];
+extern void *D_800B0160_debugMenuMonColValue; // the MON COL row's value in D_800B00EC_debugMenuMain
+extern void *D_800B01CC_debugMenuColTestValue; // the COLTEST row's value in D_800B00EC_debugMenuMain
+extern u8 D_800F46DC_colTest[6];
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+DebugMenuItem D_800AFC48_monColorItems[5] = {
+    { 0xC005, 0, (u8 *)"R:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"G:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"B:", 0, 0, 0, 0, 0, 0, 0 }, { 1, 0, (u8 *)" ", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+};
+DebugMenuItem D_800AFCFC_kakeruMenuItems[19] = {
+    { 0xC005, 0, (u8 *)"VRSN.:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"GRAVT:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"JUMP1:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"JUMP2:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"JUMP3:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"JUMP4:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"FLY_T:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"TOBIM:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"JUMPM:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"RUNSP:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"JUSP1:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"JUSP2:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"JUSP3:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"TOBUP:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"TOBJP:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"TOBNP:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"TOBDM:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"TOBLT:", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+};
+DebugMenuItem D_800AFFA8_soundMenuItems[2] = { { 0xC008, 0, (u8 *)"TEST:", 0, 0, 0, 0, 0, 0, 0 }, { 0 } };
+DebugMenuItem D_800AFFF0_colTestMenuItems[7] = {
+    { 0xC005, 0, (u8 *)"TYPE :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"LEVEL:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"SPEC :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"DOWN :", 0, 0, 0, 0, 0, 0, 0 },
+    { 0xC005, 0, (u8 *)"HBAK :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"RAD  :", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+};
+
+
+
 
 s32 Gfx_ResetScreen_8005BF10(void) {
     RECT rect = D_800A5820_resetClearRect;
@@ -480,20 +497,20 @@ s32 Kakeru_DefaultParams_8005CAA4(void) {
 
 void DebugMenu_SetupKakeru_8005CB3C(void) {
     u32 i;
-    MenuItem *p;
+    DebugMenuItem *p;
     u32 *q;
 
     i = 0;
     q = (u32 *)&D_800EC0D0_kakeruParams.vrsn;
     p = &D_800AFCFC_kakeruMenuItems[0];
     do {
-        DebugMenu_BindValue_8007D240((struct Item *)p, q, DEBUG_VALUE_S32);
+        DebugMenu_BindValue_8007D240((DebugMenuItem *)p, q, DEBUG_VALUE_S32);
         q++;
         i++;
         p++;
     } while (i < 18U);
 
-    DebugMenu_SetCallback_8007D2FC((struct Item *)&D_800AFCFC_kakeruMenuItems[0], (s32 (*)(s32))&Kakeru_DefaultParams_8005CAA4);
+    DebugMenu_SetCallback_8007D2FC((DebugMenuItem *)&D_800AFCFC_kakeruMenuItems[0], (s32 (*)(s32))&Kakeru_DefaultParams_8005CAA4);
     DebugMenu_SetupSound_8005CA54();
 }
 
@@ -525,8 +542,8 @@ void DebugMenu_SetupMonColor_8005CC78(void) {
     D_800B0160_debugMenuMonColValue = &D_800AFC48_monColorItems[0];
 
     for (i = 0; i < 5; i++) {
-        DebugMenu_BindValue_8007D240((struct Item *)&D_800AFC48_monColorItems[i], &((u8 *)&D_800F46D8_monColor)[i], DEBUG_VALUE_U8);
-        DebugMenu_SetCallback_8007D2FC((struct Item *)&D_800AFC48_monColorItems[i], (s32 (*)(s32))DebugMenu_DrawColorSwatch_8005CBBC);
+        DebugMenu_BindValue_8007D240((DebugMenuItem *)&D_800AFC48_monColorItems[i], &((u8 *)&D_800F46D8_monColor)[i], DEBUG_VALUE_U8);
+        DebugMenu_SetCallback_8007D2FC((DebugMenuItem *)&D_800AFC48_monColorItems[i], (s32 (*)(s32))DebugMenu_DrawColorSwatch_8005CBBC);
     }
 }
 
@@ -536,6 +553,17 @@ void DebugMenu_SetupColTest_8005CCFC(void) {
     D_800B01CC_debugMenuColTestValue = &D_800AFFF0_colTestMenuItems[0];
 
     for (i = 0; i < 6; i++) {
-        DebugMenu_BindValue_8007D240((struct Item *)&D_800AFFF0_colTestMenuItems[i], &D_800F46DC_colTest[i], DEBUG_VALUE_U8);
+        DebugMenu_BindValue_8007D240((DebugMenuItem *)&D_800AFFF0_colTestMenuItems[i], &D_800F46DC_colTest[i], DEBUG_VALUE_U8);
     }
 }
+DebugMenuItem D_800B00EC_debugMenuMain[10] = {
+    { 0x8003, 0, (u8 *)"KAKERU", D_800AFCFC_kakeruMenuItems, 0, 0, 0, 0, 0, 0 },
+    { 0x8003, 0, (u8 *)"MON xN", D_800AED00_monCountMenuItems, 0, 0, 0, 0, 0, 0 },
+    { 0x8003, 0, (u8 *)"MON PRM", D_800AED6C_monParamMenuItems, 0, 0, 0, 0, 0, 0 },
+    { 0x8003, 0, (u8 *)"MON COL", D_800AFC48_monColorItems, 0, 0, 0, 0, 0, 0 },
+    { 0x8003, 0, (u8 *)"ZAKO", D_800AF670_zakoMenuItems, 0, 0, 0, 0, 0, 0 },
+    { 0x8003, 0, (u8 *)"SOUND", D_800AFFA8_soundMenuItems, 0, 0, 0, 0, 0, 0 },
+    { 0x8003, 0, (u8 *)"COLTEST", D_800AFFF0_colTestMenuItems, 0, 0, 0, 0, 0, 0 },
+    { 1, 0, (u8 *)"~~~~~~", 0, 0, 0, 0, 0, 0, 0 }, { 0x8004, 0, (u8 *)"`1RESET", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+};
+

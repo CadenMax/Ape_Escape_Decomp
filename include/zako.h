@@ -247,7 +247,7 @@ typedef struct ZakoCtl {
     u8 pad24[0xC];          // 0x24 no access in retail or the 1999 prototype
 } ZakoCtl;
 
-extern Zako D_800E6A20_zako[];
+extern Zako D_800E6A20_zako[16];
 extern ZakoGen D_800E7860_zakoGen;
 extern void Zako_DisableCollision_80051E54(Zako *);
 extern void Zako_TakeHit_80052600(Zako *);

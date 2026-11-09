@@ -189,6 +189,9 @@ TexQ D_801000F0_cellShapeTex[][2] = {
     { 0 },
 };
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u16 D_80140400_viewHeight = 0;
+
 void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
     VECTOR pad; // never used: holds the unused 16 bytes at sp+0x10 in the target frame
     s32 sz[3];

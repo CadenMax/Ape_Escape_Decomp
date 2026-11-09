@@ -273,7 +273,7 @@ u8 D_8013AF50_stageNames[] = {
     17, 52, 48, 50, 55, 0, 31, 65, 56, 60, 56, 67, 56, 69, 52, 255, 30, 50, 52, 48, 61, 0, 19, 52, 71, 67, 52, 65,
     187, 66, 255, 24, 66,
 };
-extern ScriptCtl D_8013B9D8_scriptCtl;
+ScriptCtl D_8013B9D8_scriptCtl;
 u8 D_8013B2B0_introScriptDefault[] = {
     64, 0, 188, 2, 0, 0, 0, 0, 1, 0, 128, 0, 0, 240, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 81, 0, 20, 1, 236, 254, 0, 0,
     80, 0, 4, 11, 240, 0, 236, 255, 192, 3, 192, 1, 15, 0, 0, 2, 0, 3, 64, 1, 255, 255, 128, 3, 171, 4, 192, 63,
@@ -376,7 +376,7 @@ u8 D_8013B61C_glyphWidths[] = {
 };
 s32 D_8013B71C_countUp = 0;
 s32 D_8013B720_jitterTimer = 90;
-extern MeshPoint *D_8013BA38_swirlMesh;
+MeshPoint *D_8013BA38_swirlMesh;
 
 static inline void addpDrawBackgroundImage(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24m(ot, (u32)p << 8); setaddr24(p, t); }
 

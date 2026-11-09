@@ -82,11 +82,19 @@ typedef struct {
 // lives in the image's disassembly.
 u8 D_80141248_type1FDeathChunks[] = { 20, 12, 31, 94, 248, 58, 14, 0, 224, 0, 64, 64 };
 extern ZakoType1AShot D_80141418_type1AShots[];
-extern u8 D_80141254_type1ADeathChunks[];
+ChunkParams D_80141254_type1ADeathChunks[1] = { { 20, 12, 31, 94, 0x3AF8, 14, 1077936352 } };
 extern Type20Stack D_801413F0_type20Stack;
 extern s32 D_80141408_type20StackSpin;
 s32 D_801413E8_fanSe = -1;
-extern u8 D_80141240_fanPuffEffect[];
+s16 D_801411F0[] = {
+    30, 30840, 16191, 48, 2, 43, 37, 52, 52, 52, 39, 2, 35, 60, 80, 19, 32, 16, 8, 20, 24, 150, 2, 5, 2, 2, 2, 3,
+    36, 3891, 3891, 12, 3, 24, 4177, 4300, 4177, 3, 4, 0,
+};
+s16 D_801411A0[] = {
+    30, 30840, 16191, 48, 2, 43, 37, 52, 52, 52, 39, 2, 35, 60, 80, 19, 64, 32, 8, 20, 40, 280, 2, 5, 2, 2, 2, 3,
+    36, 3891, 3891, 12, 3, 24, 4300, 4300, 4300, 3, 4, 0,
+};
+s16 *D_80141240_fanPuffEffect[2] = { D_801411A0, D_801411F0 };
 
 static inline void set_y(RoomObj *o, s16 y) {
     o->y = y;
@@ -581,7 +589,7 @@ void ZakoAI_Type1A_Die_8013DE6C(Zako *self) {
     posTmp.vy = self->posY;
     posTmp.vz = self->posZ;
     pos = posTmp;
-    Effect_SpawnChunks_80070310(&pos, (ChunkParams *)D_80141254_type1ADeathChunks);
+    Effect_SpawnChunks_80070310(&pos, D_80141254_type1ADeathChunks);
     Obj_PlaySE_80055424(self, 0x4D);
     Zako_DropItems_8005218C(self);
     Zako_Kill_80051EB8(self, 1);

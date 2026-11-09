@@ -219,6 +219,9 @@ u32 D_800AF140_gridFarUVs[] = {
     0x3F0000, 0x3F000000, 0x3F3F003F, 63,
 };
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+RoomGrid D_800EC060_roomGrid;
+
 // Installs the room's area boxes (room-file section type 8, via Room_Enter): count and pointer in
 // D_800B4DF0_areaBoxes. NULL clears it (Room_Enter first, and the results, briefing and new-gadget overlays). Their only reader is Room_AreaMaskAt_8004628C, which ORs the flags
 // of the boxes containing a point; no ground code reads them (runtime evidence/exp-v-m1-roomenter.json.gz).

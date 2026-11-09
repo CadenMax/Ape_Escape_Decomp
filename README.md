@@ -56,8 +56,8 @@ by the code. [How names are verified](docs/verification.md).
 | names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
 |---|---|---|---|---|---|---|---|---|
 | functions | 990 | 1,133 | 3,188 | 3 | 0 | 8 | **99.7%** | – |
-| struct fields | 67 | 416 | 2,302 | 0 | 0 | 103 | **96.4%** | 360 |
-| globals | 213 | 13 | 2,177 | 0 | 0 | 23 | **99.0%** | – |
+| struct fields | 67 | 416 | 2,302 | 0 | 8 | 103 | **96.1%** | 361 |
+| globals | 213 | 13 | 2,177 | 0 | 1 | 88 | **96.4%** | – |
 <!-- verified:end -->
 
 Spotted a wrong name or comment? Please open an issue with what you saw.

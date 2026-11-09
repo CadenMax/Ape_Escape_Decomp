@@ -1,6 +1,10 @@
 #include "ctx.h"
 #include "ski.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_80140458_cpuLookaheadBonus = 0;
+s16 D_8014045A_cpuThinkSlot = 0;
+
 void Ski_InitCpuThinkOrder_8010E91C(void) {
     s16 i;
     s16 j;

@@ -104,7 +104,7 @@ typedef struct {
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 RECT D_801388C0_clearRect = { 0, 0, 384, 512 };
-extern ScriptCtl D_80138CE0_scriptCtl;
+ScriptCtl D_80138CE0_scriptCtl;
 Unk801389F4 D_801389F4_loadList = { 79, { 2, 0, 0, 96, 20, 128 }, 44, { 1, 0, 0, 64, 21, 128 }, 47 };
 s16 D_801389F0_state = 0;
 extern s16 D_80138A04_gadgetFile;

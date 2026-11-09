@@ -6,7 +6,13 @@
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 extern s16 D_8012CD10_basePose4X[];
-extern s16 D_8012CD12_basePose4Y[];
+s16 D_8012CD12_basePose4Y[] = {
+    0, 192, 0, 0, 0, 0, 0, -10, 16, -32, 0, 10, 24, -32, 0, -2, 64, -4, 0, 2, 74, -4, 0, -40, 64, -128, 0, 40, 64,
+    -128, 0, -24, 28, -88, 0, 24, -28, -88, 0, 0, 0, 256, 0, 256, 0, 256, 0, 0, 0, 0, 0,
+};
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s16 D_8012CCF0_basePose[] = { -928, 32, 192, 0, 0, -116, 0, 0, 96, -32, 128, 0, -96, -32, 128, 0 };
 
 static __inline__ s16 angdiff(s32 a, s16 b) {
     s16 r;

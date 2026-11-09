@@ -72,6 +72,18 @@ CellGrid *D_80140494_cellGrid = 0;
 // the course header's +0xE (Hdr.unkE); nothing reads it
 u16 D_8014049C = 0;
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u16 D_80140470_gateCount = 0;
+u16 D_80140472_courseNodeCount = 0;
+SkiGate *D_80140474_gates = 0;
+s16 D_80140478_startLineX = 0;
+s16 D_8014047A_startLineZ = 0;
+s32 *D_8014047C_cellIndex = 0;
+s16 *D_80140480_cellShapes = 0;
+s16 D_80140484_startLineDX = 0;
+s16 D_80140486_startLineDZ = 0;
+SkiCamPoint *D_801404A0_camPoints = 0;
+
 void Ski_InitCourseData_8011A034(s16 idx) {
     s16 i;
     s16 j;

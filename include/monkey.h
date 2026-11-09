@@ -278,6 +278,6 @@ extern s16 D_800AEC46_aliveMonkeys;
 extern u8 D_800AECD8_variantAttachModel[];
 extern MonParams *D_800B4DB0_monParams;
 extern Monkey D_800E55C0_monkeys[8];
-extern GadgetModel D_800F46F0_monkeyAttachModels[];
+extern GadgetModel D_800F46F0_monkeyAttachModels[16];
 
 #endif

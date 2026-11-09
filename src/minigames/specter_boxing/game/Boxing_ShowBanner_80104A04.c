@@ -24,6 +24,9 @@ extern u16 D_80135EA0_textures[];
 // lives in the image's disassembly.
 extern s32 D_8012C504_bannerLists[];
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+s32 D_80135D10_bannerSprites = 0;
+
 void Boxing_ShowBanner_80104A04(s16 idx, s16 val) {
     D_80135D0E_bannerTimer = val;
     D_80135D10_bannerSprites = D_8012C504_bannerLists[idx];
