@@ -223,7 +223,7 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_Signal_8005B8A0's `cmd`: code-proof from the switch (mechanism_save.c) and the senders, one effect per name;
 // in the game (experiments/runtime/verify/2026-11-08-constants-round17/M1-signal-direct.json) cmd 1 ran Mechanism_Trigger_8008FD10
 // with state 0 -> 1 (room 0x55 entry 1) and state 4 -> 5 on type 0x2B (room 0x29), and cmd 2 did the shake and generator.
-// Commands 0 and 10 have no effect (no case); 3, 12, 13, 15 and 14 stay numbers: 3 is the same case as 4, and 12/13/15
+// Commands 0 (an empty case) and 10 (no case) have no effect; 3, 12, 13, 15 and 14 stay numbers: 3 is the same case as 4, and 12/13/15
 // are one case too (state 4 -> 5) with one sender each (13 seen sent every game frame by the Type71 handler in room 0x1B).
 #define MECH_SIGNAL_TRIGGER 1       // state 0 -> 1, trigger entry unkC, collision off, SE 0x75, bind mesh unk10 (type 0x2B: state 4 -> 5); sent by Monkey_EnterNode_80040DB0 at a node with flag 0x20000
 #define MECH_SIGNAL_SHAKE 2         // state 0 -> 1, timer unk6 = unkA, Camera_Shake_80048A20, Zako_TriggerGenerator_80052D0C; sent by Monkey_EnterNode_80040DB0 at a node with flag 0x40000

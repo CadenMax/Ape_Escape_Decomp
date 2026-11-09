@@ -30,7 +30,7 @@ s16 D_8014039E_geomScreen[1] = { 0 };
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-s16 D_801384D8_charSelectOrder[] = { 0, 3, 4, 2, 1, 0 };
+s16 D_801384D8_charSelectOrder[5] = { 0, 3, 4, 2, 1 };
 SVECTOR D_801384E4_charSelectPoseKeys[2][11] = {
     {
         { 304, 0, -128, 0 }, { -288, 0, 144, 0 }, { 320, 832, 416, 0 }, { 0, -832, 608, 0 }, { -816, 0, 512, 0 },

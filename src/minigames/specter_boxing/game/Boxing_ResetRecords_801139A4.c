@@ -9,8 +9,8 @@ s16 D_8012EE70_startRoster[] = { 0, 1, 3, 11, 19, 0 };
 s16 D_80135D18_rosterCount = 0;
 s16 D_80135D54_bestTrainingHits = 0;
 s16 D_80135D5C_bestPunchPower = 0;
-s16 D_80135E50_bestKoTimes[] = { 0 };
-s16 D_80135E78_roster[] = { 0 };
+s16 D_80135E50_bestKoTimes[20] = { 0 };
+s16 D_80135E78_roster[20] = { 0 };
 
 void Boxing_ResetRecords_801139A4(void) {
     s16 i;

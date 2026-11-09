@@ -35,15 +35,15 @@ Txt D_8012F440_noAnalogText[] = {
     { -175, 0 }, { -253, -32640 }, { 80, 78 }, { 111, 32 }, { 97, 110 }, { 97, 108 }, { 111, 103 },
     { -253, -32576 }, { 100, 99 }, { 111, 110 },
 };
-u8 *D_8012D020_modeNames[] = {
-    (u8 *)&D_8012F044_boxerNames[142], (u8 *)&D_8012F044_boxerNames[150], (u8 *)&D_8012F044_boxerNames[156],
-};
+extern u8 D_8012F27C[], D_8012F29C[], D_8012F2B4[];
+u8 *D_8012D020_modeNames[] = { D_8012F27C, D_8012F29C, D_8012F2B4 };
 extern s16 D_8012D02C_modeActions[];
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s16 D_80135DD4_modeSelectCursor = 0;
 
-u8 *D_80135C4C_strAdviceReturn[2] = { (u8 *)&D_8012F044_boxerNames[162], (u8 *)&D_8012F044_boxerNames[167] };
+extern u8 D_8012F2CC[], D_8012F2E0[];
+u8 *D_80135C4C_strAdviceReturn[2] = { D_8012F2CC, D_8012F2E0 };
 
 s16 Boxing_ModeSelect_8010F348(s16 initial) {
     u8 *bufs[6];

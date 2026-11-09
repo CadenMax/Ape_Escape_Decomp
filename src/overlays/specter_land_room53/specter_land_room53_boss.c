@@ -203,15 +203,15 @@ typedef union {
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-u8 *D_80140870_partModels[] = { 0 };
-ZakoAnimBlock *D_80140898_partAnims[] = { 0 };
-Room53BossPart D_80140470_bossParts[] = { 0 };
+u8 *D_80140870_partModels[8] = { 0 };
+ZakoAnimBlock *D_80140898_partAnims[8] = { 0 };
+Room53BossPart D_80140470_bossParts[8] = { 0 };
 Room53BossCtl D_801408C0_bossCtl = { 0 };
 extern u8 D_80140944_shockwaveActive;
 Room53BossShockwave D_80140900_shockwave = { 0 };
 extern s32 D_801408C4_lockOnWait;
 extern u8 D_80140394_effectScripts[];
-Room53BossMissile D_80140948_missiles[] = { 0 };
+Room53BossMissile D_80140948_missiles[4] = { 0 };
 u8 D_801403A0_missileTrailRing[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 32, 0, 0, 0, 165, 255, 172, 126, 0, 0, 63, 63, 60, 60, 60, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0,
@@ -228,7 +228,7 @@ extern SVECTOR D_801408E4_muzzlePoint;
 Room53BossReadout D_80140D30_readout = { 0 };
 extern SVECTOR D_801408EC_zapPoint;
 u8 D_801403F4_knockbackRing = 0;
-Room53BossPart D_801407F0_bossPart7[] = { 0 };
+extern Room53BossPart D_801407F0_bossPart7[]; // D_80140470_bossParts[7]
 u8 D_80140458_dormantScale[] = { 0, 20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 void SpecterLand_Room53Boss_RumbleStrong_8013D000(void) {

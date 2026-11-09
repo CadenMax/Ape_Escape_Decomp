@@ -17,5 +17,4 @@ u32 D_8012EEB8_frameColors[] = { 0xE0FF, 0xFFE000 };
 extern u8 *D_8012F044_boxerNames[];
 u8 D_80135C44_powerDigitWidths[] = { 12, 12, 17, 0 };
 u8 D_80135C48_hitsDigitWidths[] = { 12, 12, 12, 0 };
-u8 *D_8012F044_boxerNames[] = { &D_80135C48_hitsDigitWidths[164] };
 

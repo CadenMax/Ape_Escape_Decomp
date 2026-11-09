@@ -12,7 +12,7 @@ SkiBanner D_8013832C_bannerTable[] = {
     { 144, 110, 32, 37, 42, 128, 22, 0x7C5F }, { 144, 110, 32, 37, 2, 128, 22, 0x7C5F },
     { 204, 208, 100, 32, 128, 224, 6, 0x7C5E },
 };
-DR_MODE D_80140518_bannerDrawMode[] = { 0 };
+DR_MODE D_80140518_bannerDrawMode[2] = { 0 };
 
 void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {
     SkiBanner *e;

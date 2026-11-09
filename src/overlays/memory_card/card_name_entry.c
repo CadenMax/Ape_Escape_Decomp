@@ -24,7 +24,7 @@
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 s16 D_8013C5D4_savedFileListMode = 5;
-u8 D_8013C5E0_name[] = { 0 };
+u8 D_8013C5E0_name[16] = { 0 };
 s16 D_8013C5C8_gridCursor = 0;
 s16 D_8013C5CA_namePos = 0;
 s16 D_8013C5CC_charPage = 0;
@@ -32,7 +32,7 @@ s16 D_8013C5CE_pageBase = 0;
 s16 D_8013C5D0_pageSize = 0;
 s16 D_8013C5D2_pageColumns = 0;
 s16 D_8013C560_nameLabelShown[] = { 1, 1, 1, -1, -1, 1, 1, 0 };
-s16 D_8013C5F0_buttonPressTimers[] = { 0 };
+s16 D_8013C5F0_buttonPressTimers[5] = { 0 };
 u8 D_8013C570_charGrid[] = {
     16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 172,
     173, 239, 126, 127, 204, 239, 106, 107, 108, 109, 110, 111, 122, 123, 124, 125, 239, 48, 49, 50, 51, 52, 53,

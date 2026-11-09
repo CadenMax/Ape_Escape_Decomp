@@ -473,8 +473,8 @@ extern u8 Snd_LerpU8_800A0BEC(u8 arg0, u8 arg1, s32 arg2, u8 arg3);
 
 // Reverb modes: Sony's SPU_REV_MODE_* (LIBSPU.H), the Snd_SetReverbType_800A2110 argument (also in the MINI1 and MINI2
 // driver copies). The game's 33-halfword table D_800B4290_sndReverbTable holds, row for row, Sony's libspu presets in
-// mode order: the nine rows are byte-consecutive in Psy-Q 4.5 LIBSPU.LIB (ROOM .. PIPE, row n = mode n; checked
-// 2026-11-08, record in experiments/runtime/verify/2026-11-08-constants-round17/). Only the modes the code names here.
+// mode order: halfwords 1-32 of the nine rows are in Psy-Q 4.5 LIBSPU.LIB, 68 bytes apart (ROOM .. PIPE; Snd_SetReverbType
+// uses row mode - 1; experiments/runtime/verify/2026-11-08-constants-round17/R0-reverb-table.txt). Only the modes the code names here.
 #define SPU_REV_MODE_STUDIO_C 4     // the mode the game sets (Sound_Init_80086110 and the minigame mains)
 #define SPU_REV_MODE_ECHO 7         // Snd_SetReverbDelay_800A2264 / Snd_SetReverbFeedback_800A230C act only with mode ECHO or DELAY
 #define SPU_REV_MODE_DELAY 8

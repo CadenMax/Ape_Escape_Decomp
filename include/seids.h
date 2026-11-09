@@ -6,7 +6,8 @@
 // No string or table names a sound, so an id is named after the one event that plays it, never after how it sounds.
 // An id is named only when every code site of it is in functions whose verified names agree on that event
 // (experiments/runtime/verified.tsv), and the name says only that; where it was also seen played by that event in the
-// running game the comment says so and cites the record (experiments/runtime/verify/2026-11-05-se-ids-round16/).
+// running game the comment says so and cites the record (experiments/runtime/verify/2026-11-05-se-ids-round16/); a
+// bare "(game)" or "game" after a function is that function's own ledger level, not a sighting of the sound.
 // Ids played from unrelated places (the menu sounds 0x00-0x03, the hit, explosion and debris sounds) stay numbers;
 // docs/sound.md "Sound effect ids" lists what stays and why. The numbered names (SE_CAPTURE_n, SE_PROPELLER_n ...)
 // are sounds of one event told apart only by when they play.
@@ -72,7 +73,7 @@
 #define SE_CAPTURE_7 0x3C           // timer 1, the end
 
 // ---- Enemies, mechanisms and bosses (one handler or one handler family each) --------------------------------------
-#define SE_ZAKO_START_ATTACK 0x62   // ZAKO types 0x0D, 0x10, 0x13 entering their attack (state 2): every StartAttack / StartWindup / CheckAttack copy
+#define SE_ZAKO_START_ATTACK 0x62   // ZAKO types 0x0D, 0x10, 0x13 entering their attack (state 2): the StartAttack / StartWindup / CheckAttack copies that play it (four other type 0x10 copies play 0x6F)
 #define SE_ZAKO_TYPE05_21_31_SPOT 0x63   // ZakoAI_Type05_21_31_SpotPlayer_80053D08 (flags bits 24-25 not 2)
 #define SE_ZAKO_TYPE05_21_31_CHARGE 0xA1 // ZakoAI_Type05_21_31_ChargeSE_800539D4
 #define SE_ZAKO_TYPE06_ALERT 0x9E   // ZakoAI_Type06_CheckAlert_80140FD4 (game)

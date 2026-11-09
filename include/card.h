@@ -197,7 +197,7 @@ extern s16 D_800E3946_cardSlot;
 
 // Card_Request_80010000's request codes (CardState.op, D_800E3944_cardOp). Code-proof: each is one case of
 // Card_Request that issues one Sony libmcrd call (card.c; verified.tsv 80010000), and Card_Callback_800104E0 chains
-// the accept / exist requests on a new card (to READ_SYS, to ACCEPT_SYS, to ACCEPT_PKT, to EXIST). SYS is the save
+// the accept / exist / read requests on a new card (to READ_SYS, READ_PKT, ACCEPT_SYS, ACCEPT_PKT or ACCEPT). SYS is the save
 // file "BESCES-01564SYS", PKT the PocketStation file "BESCES-01564PKT".
 #define CARD_OP_ACCEPT_SYS 0x00     // MemCardAccept; on a new card the callback reads SYS (CARD_OP_READ_SYS)
 #define CARD_OP_READ_SYS 0x01       // MemCardReadFile SYS, 0x2000 bytes

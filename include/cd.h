@@ -123,12 +123,12 @@ extern u8 D_800E3994_cdResult[];
 #define CD_QUEUE_READ 0x20
 
 // CdManager.state values whose meaning the code shows (Cd_Manage_800125B8 / Cd_Issue_80012A0C, cdload.c). Code-proof,
-// and the two error states print the overlay's own strings. 0x10000 and 0x50000 stay numbers: the code also tests
+// and the two error states print cdload.c's own strings. 0x10000 and 0x50000 stay numbers: the code also tests
 // `state & 0x10000`, which holds for 0x10000, 0x50000 and 0xF0000, so they double as bit patterns whose bit is unproven.
 #define CD_STATE_IDLE 0             // the queue is empty (after CdlComplete); Cd_Sync waits for it
 #define CD_STATE_SEEKING 0x20000    // after a CdlSeekL / CdlSeekP is issued; on completion pos = setlocPos
 #define CD_STATE_READING 0x40000    // after CdlReadN and the ready callback
-#define CD_STATE_READ_RETRY 0xE0000 // CdlDiskError while reading: prints "CdManage: Read Retry" (verified.tsv 800125B8)
+#define CD_STATE_READ_RETRY 0xE0000 // CdlDiskError or the 0x259-VSync timeout while reading; its case prints "CdManage: Read Retry" (verified.tsv 800125B8)
 #define CD_STATE_DISK_ERROR 0xF0000 // CdlDiskError otherwise, after the "CdManage: DiskError" string
 
 #endif

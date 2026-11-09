@@ -10,8 +10,8 @@ extern u32 *D_80116550_gpuStatus;
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-u32 D_80118D08_p0[] = { 0 };
-u32 D_80118D30_p1[] = { 0 };
+u32 D_80118D08_p0[10] = { 0 };
+u32 D_80118D30_p1[8] = { 0 };
 
 // Psy-Q LIBGPU sys.obj internal, same code as main's LIBGPU_SYS_1914: builds and sends the fill-rectangle packet behind ClearImage.
 s32 LibGpu_clr_80109EE0(RECT *rect, u32 color) {

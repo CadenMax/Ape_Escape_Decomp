@@ -68,7 +68,7 @@ RECT D_800A5820_resetClearRect = { 0, 0, 384, 512 };
 u8 D_800AFC40_strDemo[] = "\023\024\034\036";
 s32 D_800B9870_frameTime;
 DebugMenuItem D_800B0254_debugMenuPause[2] = { { 1, 0, (u8 *)"PAUSE", 0, 0, 0, 0, 0, 0, 0 }, { 0 } };
-u8 D_800B029C_soundTestId[] = { 0 };
+s16 D_800B029C_soundTestId[1] = { 0 };
 extern void *D_800B01A8_debugMenuSoundValue; // the SOUND row's value in D_800B00EC_debugMenuMain
 extern u32 D_800F46D8_monColor;
 extern void *D_800B0160_debugMenuMonColValue; // the MON COL row's value in D_800B00EC_debugMenuMain

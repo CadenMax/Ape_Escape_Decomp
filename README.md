@@ -57,7 +57,7 @@ by the code. [How names are verified](docs/verification.md).
 |---|---|---|---|---|---|---|---|---|
 | functions | 990 | 1,133 | 3,188 | 3 | 0 | 8 | **99.7%** | – |
 | struct fields | 67 | 416 | 2,302 | 0 | 8 | 103 | **96.1%** | 361 |
-| globals | 213 | 13 | 2,177 | 0 | 1 | 88 | **96.4%** | – |
+| globals | 213 | 13 | 2,177 | 0 | 1 | 98 | **96.0%** | – |
 <!-- verified:end -->
 
 Spotted a wrong name or comment? Please open an issue with what you saw.

@@ -15,7 +15,7 @@ extern u8 *D_80135D28_primCursor;
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-Tex D_80135FB0_nameplateTex = { 0 };
+extern Tex D_80135FB0_nameplateTex; // D_80135EA0_textures[17]
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 BoxingNameplateGlyph D_8012C8F0_nameplateGlyphs[] = {

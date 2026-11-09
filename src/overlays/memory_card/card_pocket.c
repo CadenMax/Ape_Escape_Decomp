@@ -127,15 +127,15 @@ extern void McxHideTrans_801440B4(s32);
 // lives in the image's disassembly.
 s16 D_8013F2B4_notPocketStation = 1;
 s32 D_8013F2B8_transferRow = 0;
-short D_8013F614_counts[] = { 0 };
+short D_8013F614_counts[12] = { 0 };
 RECT D_8013EF10_pocketClearRect = { 0, 0, 384, 512 };
 s32 D_8013F2C8_downloadStartTime = 0;
 extern s32 D_800E1A50_cardFilePocketCounts[];
 extern UnkStruct8013E1A8 *D_800E394C_cardPocketImage;
-// set 0 by CardMenu_PocketSetState_8013CD3C; nothing reads it
-s16 D_8013F620 = 0;
-s16 D_8013F62C_countDeltas[] = { 0 };
-s16 D_8013F644_countStart[] = { 0 };
+// D_8013F614_counts[6]; set 0 here by CardMenu_PocketSetState_8013CD3C
+extern s16 D_8013F620;
+s16 D_8013F62C_countDeltas[12] = { 0 };
+s16 D_8013F644_countStart[12] = { 0 };
 s32 D_8013F2C4_countAnimFrame = 0;
 s32 D_8013F2C0_downloadConfirmed = 0;
 s16 D_8013F2BC_pocketFormatDelay = 0;

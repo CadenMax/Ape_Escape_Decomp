@@ -23,8 +23,8 @@ extern u8 D_80141E86_racerRaceTimes[][0x80];
 u8 D_801383B0_rankLabels[][4] = {
     { 49, 83, 84, 0 }, { 50, 78, 68, 0 }, { 51, 82, 68, 0 }, { 52, 94, 95, 0 }, { 53, 94, 95, 0 },
 };
-u16 D_8013838C_rankSpriteUV[] = { 128, 0x2080, 0x4080, 192, 0x20C0, 0 };
-u16 D_80138398_rankSpriteClut[] = { 0x7820, 0x7821, 0x7822, 0x7823, 0x7823, 0 };
+u16 D_8013838C_rankSpriteUV[5] = { 128, 0x2080, 0x4080, 192, 0x20C0 };
+u16 D_80138398_rankSpriteClut[5] = { 0x7820, 0x7821, 0x7822, 0x7823, 0x7823 };
 u16 D_801383A4_charIconXOffset[] = { 0, 0, 0xFFFC, 0, 0, 0 };
 extern u8 D_80140260_strLapTimeRowFmt[];
 

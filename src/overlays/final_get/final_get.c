@@ -44,9 +44,9 @@ void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-void *D_80142330_bossModels[] = { 0 };
-ZakoAnimBlock *D_80142334_bossAnims[] = { 0 };
-FinalGetChunk D_801423D8_chunks[] = { 0 };
+void *D_80142330_bossModels[1] = { 0 };
+ZakoAnimBlock *D_80142334_bossAnims[1] = { 0 };
+FinalGetChunk D_801423D8_chunks[80] = { 0 };
 s32 D_80142798_loopSE = 0;
 FinalGetBoss D_80142338_boss = { 0 };
 SVECTOR D_80141CC0_teleportPoints[] = {
@@ -95,7 +95,7 @@ s16 *D_80141F88_effectScripts[10] = {
     D_80141D04, D_80141D50, D_80141D98, D_80141DCC, D_80141E0C, D_80141E4C, D_80141E80, D_80141EB0, D_80141EE0,
     D_80141F30,
 };
-FinalGetShockwave D_801427A0_shockwave[] = { 0 };
+FinalGetShockwave D_801427A0_shockwave[1] = { 0 };
 u8 D_80141FB0_shockwaveLandRing[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 128, 0, 0, 0, 85, 5, 172, 125, 64, 0, 63, 31, 70, 70, 70, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0,
@@ -116,7 +116,7 @@ RingEffect D_80142250_captureRings[] = {
         0, 0, 0,
     },
 };
-FinalGetChargeLine D_801427C0_chargeLines[] = { 0 };
+FinalGetChargeLine D_801427C0_chargeLines[32] = { 0 };
 extern u8 D_80142321_bossState;
 SVECTOR D_80142310_bossCenter = { 0 };
 u8 D_80142100_teleportOutRings[] = {

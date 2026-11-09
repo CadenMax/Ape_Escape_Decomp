@@ -691,9 +691,9 @@ extern DR_OFFSET D_8016A588_splitDrawOffsets[][2];
 extern struct Panic D_801FFFFF_heapPanic;
 #endif
 
-// D_80135D08_gameFlags (MINI2). TRAINING: the mode-select row "TRAINING" runs Boxing_RunGame with 0x800, its only
-// setter of 0x10, and the game then showed the training gauge with the training target (verified.tsv mini2
-// 80168E38, game). BOXER0_LOST / BOXER1_LOST: Boxing_RunMatch_801158F8 marks boxer k the loser with 0x4000 << k; in the
+// D_80135D08_gameFlags (MINI2). TRAINING: the mode-select row "TRAINING" runs Boxing_RunGame with 0x800, the only case of
+// its switch that sets 0x10 (Boxing_AdviceScreen_8010FAD8 also stores 0x210), and the game then showed the training gauge with the training target (verified.tsv mini2
+// 80168E38, game). BOXER0_LOST / BOXER1_LOST: Boxing_UpdateBoxers_80108668 marks boxer k the loser with 0x4000 << k and Boxing_RunMatch_801158F8 reads it; in the
 // game 0xAC00 came with the "Winner BRUNO" banner and 0xEC00 (both) with "Draw" (verified.tsv mini2 8012EF4C /
 // 8012EF68, game). The other bits stay numbers.
 #define BOXING_GAME_TRAINING 0x10

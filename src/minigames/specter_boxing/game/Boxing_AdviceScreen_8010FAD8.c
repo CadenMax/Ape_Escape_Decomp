@@ -37,10 +37,8 @@ typedef struct {
     u32 a, b, c;
 } Spr;
 
-s8 *D_8012D0E8_adviceDemoScripts[] = {
-    (s8 *)&D_8012D034_adviceText[4], (s8 *)&D_8012D034_adviceText[9], (s8 *)&D_8012D034_adviceText[14],
-    (s8 *)&D_8012D034_adviceText[24],
-};
+extern s8 D_8012D044[], D_8012D058[], D_8012D06C[], D_8012D094[];
+s8 *D_8012D0E8_adviceDemoScripts[] = { D_8012D044, D_8012D058, D_8012D06C, D_8012D094 };
 
 void Boxing_AdviceScreen_8010FAD8(void) {
     Spr spr[2];

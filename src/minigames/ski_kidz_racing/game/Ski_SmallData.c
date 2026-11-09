@@ -19,6 +19,6 @@ u8 D_80140324_banner3[] = { 31, 3, 0, 0 };
 u8 D_80140328_banner2[] = { 31, 2, 0, 0 };
 u8 D_8014032C_banner1[] = { 31, 1, 0, 0 };
 u8 D_80140330_bannerGo[] = { 31, 0, 0, 0, 0, 0, 0, 0 };
-s16 D_801404D0_courseRanks[] = { 0 };
+s16 D_801404D0_courseRanks[3] = { 0 };
 s16 D_801404D8_fastestLapHolders[3] = { 0 };
 s16 D_801404FC_recordTimeHolders[3] = { 0 };

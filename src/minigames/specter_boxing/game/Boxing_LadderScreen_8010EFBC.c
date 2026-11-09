@@ -71,7 +71,7 @@ Cell D_8012CF84_ladderPlaceSprites[] = {
     { 16, 6, 32, 0, 0, 0, 32, 16, 1, 0 }, { 16, 6, 32, 0, 16, 0, 32, 16, 1, 0 },
 };
 s32 D_8012CFE4_ladderRowColors[] = { 1645746392, 1647843480, 1649940600, 1652037720, 1654134840, 1656231960 };
-TexS D_80135FD0_ladderTex = { 0 };
+extern TexS D_80135FD0_ladderTex; // D_80135EA0_textures[19]
 
 s32 Boxing_LadderScreen_8010EFBC(s16 sel) {
     Menu *m1;

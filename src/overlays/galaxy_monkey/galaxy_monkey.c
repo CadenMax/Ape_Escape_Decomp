@@ -373,8 +373,8 @@ extern GalaxyShot *D_8013FD24_enemyShots;
 extern s32 D_8013F430_level;
 extern s32 D_8013FC30_kills;
 Award D_8013F19C_enemyAwards[] = {
-    { 200, &D_8013EE4C_strContinue[32] }, { 400, &D_8013EE4C_strContinue[28] },
-    { 800, &D_8013EE4C_strContinue[24] }, { 5024, &D_8013EE4C_strContinue[16] },
+    { 200, "200" }, { 400, "400" },
+    { 800, "800" }, { 5024, "5024" },
 };
 extern s32 D_8013FC20_targetCentre;
 extern s32 D_8013FDD4_ship0PosX;
@@ -405,10 +405,8 @@ GalaxyPowerUp D_8013FD30_powerUps[5];
 u8 D_8013EF2C_str500[] = "500";
 extern s16 D_8013F442_playMode;
 u8 D_8013FD6C_edgeWarnings[4];
-u32 D_8013F3BC_segmentMasks[] = {
-    231, 68, 189, 221, 94, 219, 251, 69, 255, 95, 0x300, 0x3791D061, 0x27A9FB48, 0, 0xA13C1F4C, 0x3220B412, 0,
-    0x4837B171, 0x27A9FB, 0x12A17040, 66, 0x15CCA5F5,
-};
+// digits 0-9, then 0xA (the clock's colon)
+u32 D_8013F3BC_segmentMasks[11] = { 231, 68, 189, 221, 94, 219, 251, 69, 255, 95, 0x300 };
 u8 D_8013F36C_segmentLines[][8] = {
     { 2, 0, 62, 0, 18, 16, 46, 16 }, { 0, 2, 16, 18, 0, 46, 16, 38 }, { 48, 18, 64, 2, 48, 38, 64, 46 },
     { 18, 40, 46, 40, 2, 48, 62, 48 }, { 2, 48, 62, 48, 18, 56, 46, 56 }, { 0, 50, 16, 58, 0, 94, 16, 78 },

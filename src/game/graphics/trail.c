@@ -235,7 +235,7 @@ extern ProjVert D_800E7DC0_projVerts[];
 // lives in the image's disassembly.
 Trail D_800B8B70_trail;
 SVECTOR D_800B8D28_heldGadgetPts[7];
-s16 D_800AE9C0_heldGadgetVertIdx[] = { 90, 91, 92, 89, 88, 87, 0, 0 };
+s16 D_800AE9C0_heldGadgetVertIdx[6] = { 90, 91, 92, 89, 88, 87 };
 SVECTOR D_800B8C68_heldGadgetSmoothPts[2][12];
 ProjSlot D_800AE990_heldGadgetProjSlots[] = { { 70, 90 }, { 73, 91 }, { 76, 92 }, { 79, 89 }, { 82, 88 } };
 

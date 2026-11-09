@@ -249,7 +249,7 @@ typedef struct Room56BossFloorPiece {
 
 // Room56BossDrone.state. Watched in the game (2026-10-09 round 3 R2): DronesAppear, then 1 -> 2 -> 3 and the drones
 // hover at the room sides; DronesAttack, then 4 -> 5 -> 6 with a beam aimed at Spike. Code-proof: 1 is set only by
-// SpecterLand_Room56Boss_DronesAppear_8013F930 and 4 only by DronesAttack_8013F964, 5 is the only caller of SpawnZap
+// SpecterLand_Room56Boss_DronesAppear_8013F930 and 4 only by DronesAttack_8013F964, 5 spawns zaps for 0x50 frames
 // and leaves through FireBeam into 6, which returns to 3. 2 stays a number.
 #define ROOM56_DRONE_STATE_APPEAR 1
 #define ROOM56_DRONE_STATE_HOVER 3

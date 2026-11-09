@@ -144,7 +144,6 @@ extern s16 D_800BF73A_soundMasterVol;
 extern u16 D_800BF740_soundSfxVolume;
 extern s16 D_800BF73E_soundBgmVolume;
 extern s16 D_800BF736_soundBgmSeq;
-// Sound_GetStartedBGMSeq_800864F0 - verified byte-identical
 extern short D_800BF746_soundStartedBgm;
 SoundLoop D_800BF430_soundLoops[24];
 RoomLoopRec D_800B2A40[] = {

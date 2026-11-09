@@ -415,8 +415,8 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Zako.flags.w bits, named after the members of the flags bitfield above (each member's comment gives its evidence).
 // ATTACK_LATCH and NO_FALL_KILL were checked in the game; the others are code-proof (each bit's setters and readers in
-// zako.c / zako_util.c, docs/zako.md). Bits 0, 7, 11, 15, 16, 21, 24-25 and 28-31 have no name and
-// stay numbers, as does any mask that holds one of them.
+// zako.c / zako_util.c, docs/zako.md). Bits 21 and 24-25 are named just below; bits 0, 7, 11, 15, 16 and 28-31 have
+// no name and stay numbers, as does any mask that holds one of them.
 #define ZAKO_FLAG_COLL_OFF 0x2
 #define ZAKO_FLAG_OFFSCREEN 0x4
 #define ZAKO_FLAG_INIT 0x8
@@ -438,7 +438,8 @@ extern s8 D_800E78AC_zakoValue2;
 // Zako_EnableCollision_80051DEC instead of Zako_Defeat_80051F3C (code-proof).
 #define ZAKO_FLAG_HANDLER_IN_KNOCKBACK 0x200000
 // Bits 24-25 (`b24`), read as a pair: Zako_Defeat_80051F3C and Zako_PlayHitEffect_80052884. Seen (same record): pair = 2
-// -> the defeat spawns EFFECT_EXPLOSION (0x102) instead of EFFECT_FLASH_WHITE (0x106); pair = 1 only changes the hit SE.
+// -> the defeat spawns EFFECT_EXPLOSION (0x102) instead of EFFECT_FLASH_WHITE (0x106). From the code: pair = 1 only
+// changes the hit SE (Zako_PlayHitEffect_80052884); the record saw the defeat effect unchanged.
 #define ZAKO_FLAG_DEFEAT_EXPLOSION 0x2000000
 #define ZAKO_FLAG_HIT_KIND_MASK 0x3000000
 #define ZAKO_FLAG_ROT_MODE 0xC00000     // the 2-bit rotMode field, read as one value by Zako_CalcMatrix_800518CC
@@ -446,7 +447,7 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_FLAG_LOCK_ON 0x8000000
 
 // Zako.state per enemy type (the numbers mean something else for every other type). Each value here was seen with that
-// behaviour in the running game (records exp-r17-z03-*, exp-r17-z05-full, exp-r17-z49-leap; docs/zako.md); a type's own code
+// behaviour in the running game (records experiments/runtime/evidence/exp-r17-z03-*, exp-r17-z05-full, exp-r17-z49-leap; docs/zako.md); a type's own code
 // uses its own set only.
 // Types 0x03 / 0x0E / 0x49 (ZakoAI_Type03_0E_49_80053570). 4 lasts one frame only (the area edge, code-proof);
 // 10-12 are type 0x49 only, forced in the running game by writing state 10 (r17-z49-leap).
@@ -464,7 +465,7 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T05_STATE_WALK_HOME 1
 #define ZAKO_T05_STATE_WIND_UP 2
 #define ZAKO_T05_STATE_CHARGE 3
-#define ZAKO_T05_STATE_UNWIND 6     // the wind-up animation played backwards, then ZAKO_T05_STATE_WALK_HOME
+#define ZAKO_T05_STATE_UNWIND 6     // the charge's animation (2) played backwards, then ZAKO_T05_STATE_WALK_HOME
 #define ZAKO_T05_STATE_SPIN_DOWN 8
 #define ZAKO_T05_STATE_IDLE 9       // at home, watching the area
 
