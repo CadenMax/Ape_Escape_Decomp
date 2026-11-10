@@ -357,7 +357,7 @@ void Effect_Hit_8006B42C(s32 pos) {
     Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, (void *)pos);
 }
 
-// Explosion at (x, y, z): effect 0x10D, a kind-0 glow (Effect_SpawnGlow_8006EDD8, radius 0x320), two ring templates from D_800B1FFC_explosionDisc (Effect_SpawnRings_800702E4, the second 0x20 higher), 16 x effect 0x17, 16 scattered effect 7, Camera_Shake(1). Callers include Monkey_Explode_80036CA4, Player_SetMode_8007B3D4 (mode 1 with D_800B4E84_vehicle's hp at 0), the tank idle updates, the Specter Land / TV Tower / Final Get bosses, zako types 0x3F/0x42/0x6A/0x6B and Cryptic Relics' breakable mechanism.
+// Explosion at (x, y, z): effect 0x10D, a kind-0 glow (Effect_SpawnGlow_8006EDD8, radius 0x320), two ring templates (Effect_SpawnRings_800702E4): D_800B1FFC_explosionDisc, then 0x20 higher D_800B1CB4_ringTemplates[3], written as explosionDisc[-0x24C], 16 x effect 0x17, 16 scattered effect 7, Camera_Shake(1). Callers include Monkey_Explode_80036CA4, Player_SetMode_8007B3D4 (mode 1 with D_800B4E84_vehicle's hp at 0), the tank idle updates, the Specter Land / TV Tower / Final Get bosses, zako types 0x3F/0x42/0x6A/0x6B and Cryptic Relics' breakable mechanism.
 void Effect_Explosion_8006B450(s16 x, s16 y, s16 z) {
     SVECTOR pos;
     s32 i;

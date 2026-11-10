@@ -715,8 +715,9 @@ extern struct Panic D_801FFFFF_heapPanic;
 // (round 12's championship route, the player's boxer BRUNO given no input; forced: the fight clock held at 0, BRUNO's
 // health and maxHealth written to 0x400 once when the fight started, his damageBuildup written to 0x7000 once at his
 // knock-down so he could not get up; the record's note has the addresses): the CPU's punch knocked BRUNO down at tick
-// 1468 and 0x40 was set with the "DOWN" mark on the health bar; 0x20 followed 51 VSyncs later (tick 1519), and the
-// screenshots from tick 1528 (8 VSyncs apart) show "DOWN!" and "Rotate stick!". 0x80 is the same code for boxer 1, not
+// 1468 and 0x40 was set (the "DOWN" box under the health bars is on screen before and after the knock-down, so it does
+// not show this bit); 0x20 followed 51 VSyncs later (tick 1519), and the screenshots (8 VSyncs apart) show "DOWN!" from
+// tick 1528 and the blinking "Rotate stick!" from 1536. 0x80 is the same code for boxer 1, not
 // seen. exp-r23-box-ko (same run without the damageBuildup write) shows 0x40 and 0x20 cleared together when BRUNO got
 // up by himself (ticks 1468-1966).
 #define BOXING_GAME_DOWN_COUNT 0x20
@@ -741,7 +742,7 @@ extern struct Panic D_801FFFFF_heapPanic;
 #define BOXING_PHASE_VERDICT 0xC00
 // KO, DEMO_OPENING, MENU (round 23). KO: Boxing_RunMatch_801158F8 writes 0x800 when a boxer was counted out during a
 // round (from the code); seen in exp-r23-box-ko2 (forced setups above): 0x4860 at tick 2018 (BRUNO's LOST bit, KO, the
-// DOWN bits), the screen then showed "KO!" with the count's "10", and "Winner FRANK" from tick 2176 (screenshots 8
+// DOWN bits), the screen then showed "KO!" with the count's "10", and "Winner FRANK" from tick 2168 (screenshots 8
 // VSyncs apart). DEMO_OPENING: Boxing_RunDemo_80116B00 writes 0x400 for its first 100 frames and then clears the phase
 // (from the code); seen with the MINI2 title left alone (exp-r23-box-title-idle, no input, no RAM writes): 0x400 at
 // ticks 2824-2923, the attract demo's opening (the title logo over two boxers in the ring, the camera circling them),

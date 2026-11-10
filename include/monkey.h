@@ -92,7 +92,7 @@
 // was not used in these runs.
 #define MONKEY_FLAG_RADAR_TRACKABLE 0x40000
 // Bit 19. Set only by Monkey_StartLookAtTarget_800363C4. Seen in Fossil Field (exp-r23-mf-ff-guard: Spike placed 900
-// from the monkey at load, camera held on it): set at tick 130 in action 1, when the lamp value became LAMP_YELLOW; the
+// from the monkey at load, camera held on it, cookies held at 5): set at tick 130 in action 1, when the lamp value became LAMP_YELLOW; the
 // lamp is yellow in the screenshots from tick 138 to 154 while the monkey ran actions 0x10 and 0x11; at tick 152 the
 // notice (action 7) cleared it and the lamp value became LAMP_RED (red in the screenshot at tick 162). An exec watch
 // put the call at tick 129, from Monkey_Think (exp-r23-mf-ff-guard-w).
@@ -100,19 +100,20 @@
 // Bit 21. Set when a hit, a fall or a landing plays SE 0x4E (Monkey_TakeHit_80035BF0, Monkey_StartFall_80035D38,
 // Monkey_Land_80035DF8), which they skip while it is set; Monkeys_Update_80042E38 clears it once the hit reaction is
 // over (from the code). Seen with two Stun Club hits in Fossil Field (exp-r23-mf-ff-club3: the club put in Spike's
-// hand by a RAM write, Spike re-placed beside the monkey every 30 VSyncs and the right stick pushed up): each hit
+// hand by a RAM write, Spike re-placed beside the monkey every 30 VSyncs and the right stick pushed up, cookies held at
+// 5): each hit
 // played 0x4E once (exec watch, ticks 23 and 143) and set the bit; it stayed set through actions 5, 0x25 and 6 and was
 // cleared at tick 128, 2 VSyncs after the monkey was back in action 1.
 #define MONKEY_FLAG_HIT_SOUND_PLAYED 0x200000
 // Bit 24. Set by MonkeyAct_Fly_8003CDA4 when a flying monkey's hp is 400 or less; cleared by Monkey_StartFly_8003583C
 // (from the code). Seen in Specter Land room 0x4F with the first flying monkey's hp poked to 400 at load
-// (exp-r23-mf-4f-crash, camera held on it): set at tick 4; the saucer flew to a node trailing black smoke, came down
+// (exp-r23-mf-4f-crash, camera held on it, cookies held at 5): set at tick 4; the saucer flew to a node trailing black smoke, came down
 // and exploded at tick 144 (Monkey_EndFly, action MONKEY_ACTION_FLY_END, hp back to 1000), and the monkey went on on
 // foot with the bit still set to the end of the record (tick 402).
 #define MONKEY_FLAG_FLY_CRASHING 0x1000000
 // Bit 30. Monkey_Hide_80036B44's flag (see the flags comment in Monkey). Seen in room 0x06 in Time Attack
-// (exp-r23-mf-06-hide: the scene started from the level select with START, no RAM writes, no input, camera held on
-// the monkey): it jumped onto a hanging pot, and at tick 648 it took an edge with MONKEY_EDGE_HIDDEN and the bit was
+// (exp-r23-mf-06-hide: the scene made from the level select by writing its cursor (era 1, level 0) and pressing START;
+// cookies held at 5, no other RAM writes, no input, camera held on the monkey from tick 570): it jumped onto a hanging pot, and at tick 648 it took an edge with MONKEY_EDGE_HIDDEN and the bit was
 // set; the screenshots at 648 and 652 still show it at the pot's mouth, from 656 it is not drawn and the pot's lid is
 // open, and it stayed hidden to the end of the record (tick 734).
 #define MONKEY_FLAG_HIDDEN 0x40000000
@@ -145,7 +146,7 @@ typedef struct Monkey {
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during hit actions 5 / 0x41; never read for a monkey (runtime: written 0 on each of its 9 updates after a Stun Club hit, evidence/exp-r19-slide-watch)
+    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during hit actions 5 / 0x41; never read for a monkey (runtime: after a Stun Club hit Monkey_Think wrote it on each of the 9 updates of a 30-VSync record that ends mid-hit, evidence/exp-r19-slide-watch; the value was 0 on every row of evidence/exp-r19-slide-m3; both with Spike placed 120 beside the monkey and the club put in his hand by RAM writes)
     s32 moveY;                  // 0x34 a monkey only zeroes it (Monkey_Init); never read for a monkey
     s32 moveZ;                  // 0x38 as moveX
     SVECTOR dirCopy;              // 0x3C Monkey_Think copies dir here on each pass that gets past its early returns (Monkey_Think_800412D0 in monkey.c) and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json.gz)

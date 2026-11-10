@@ -1745,7 +1745,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             Effect_SpawnGlow_8006EDD8((Bytes8 *)&burstPos, 0, 0x52C, 8);
             Effect_SpawnRings_800702E4(&burstPos, D_80141804_deathRings, 3, 0, 0);
             burstPos.vy = -0xA40;
-            Effect_SpawnRings_800702E4(&burstPos, &D_80141804_deathRings[-1], 1, 6, 0); // the 0x54-byte template before deathRings
+            Effect_SpawnRings_800702E4(&burstPos, &D_80141804_deathRings[-1], 1, 6, 0); // the 0x54-byte template before deathRings: the second half of D_8014175C_hitRing
             burstPos.vy = -0xBA4;
             Effect_SpawnRings_800702E4(&burstPos, &D_80141804_deathRings[-1], 1, 0xD, 0);
             burstPos.vy = -0xD20;

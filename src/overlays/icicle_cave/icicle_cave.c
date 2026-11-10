@@ -2066,7 +2066,8 @@ void IcicleCave_BoatIdle_8014163C(void) {
 // The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
 // one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
 // the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
-// definition takes another view of the entry is cast to the table's type.
+// definition takes another view of the entry, or no parameter, or extra ones, is cast to the table's type; it is still
+// called with one argument, the entry (0 for a handler with no group).
 
 // Room 0x1F (D_800AF948_mechanismTables).
 MechanismHandler D_801418FC[] = {

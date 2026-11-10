@@ -126,12 +126,14 @@ s32 Training_Pending_8009789C(s32 id);
 extern CardSlot D_800E00D8_save;
 u8 D_800DF8E0_roomMonkeyStates[0x6A][8];
 u16 D_800DFC30_coinTable[128];
-u8 D_800DFD30_stageStatus[25];
+// The three per-stage arrays below have 0x23 entries: Save_NewGame_80095A40 clears 0x23 of each, and the card copies
+// the first 0x20. The specterLand* names are entry 0x18 of each.
+u8 D_800DFD30_stageStatus[0x23];
 extern u8 D_800DFD48_specterLandStatus;
-u8 D_800DFD58_stageMonkeysCaught[25];
+u8 D_800DFD58_stageMonkeysCaught[0x23];
 extern u8 D_800DFD70_specterLandMonkeysCaught;
 s32 D_800DFD80_saveFlags[0x20];
-s32 D_800DFE00_bestTimes[25];
+s32 D_800DFE00_bestTimes[0x23];
 extern s32 D_800DFE60_specterLandBestTime;
 s32 D_800DFE8C_trainingDone;
 s32 D_800DFE90_raceFlags;

@@ -1503,7 +1503,7 @@ void ZakoAI_Type1E_TakeHit_801401D4(Zako *z) {
 }
 
 // Touching Spike (contact kind 6): state 8, anim 0xA, SE 0xB5. In game the knight stands still flashing for
-// about 120 ticks; it is no easier to hit then, and Spike is hurt by the touch whether or not this runs.
+// 118 VSyncs (exp-r23-z1e-fight, ticks 750-867); it is no easier to hit then, and Spike is hurt by the touch whether or not this runs.
 int ZakoAI_Type1E_OnTouchSpike_801401F8(Zako *z) {
     if ((z->contact >> 0x1C) == CONTACT_ATTACK_LANDED) {
         z->state = ZAKO_T1E_STATE_TOUCHED_SPIKE;
@@ -3527,7 +3527,8 @@ s32 Mechanism_LoopSEUpdate_80144870(Mechanism *e) {
 // The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
 // one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
 // the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
-// definition takes another view of the entry is cast to the table's type.
+// definition takes another view of the entry, or no parameter, or extra ones, is cast to the table's type; it is still
+// called with one argument, the entry (0 for a handler with no group).
 
 // Room 0x2D (D_800AF948_mechanismTables).
 MechanismHandler D_80144CDC[] = {
