@@ -26,14 +26,14 @@ CdPath D_8010004C_cdPrefix[] = { { "\\MINIGAME\\MINI2\\" } };
 // this file needs it.
 extern CdPath D_80168FD0_pathBuf[];
 
-// Declared as `s32 D_8016A250_packToc[]` (boxing.h declares `s32 D_8016A250_packToc`): the shipped code in this file
-// needs it.
-extern s32 D_8016A250_packToc[];
+// Declared as `s32 D_8016A250_packToc[0x54]` (boxing.h declares `s32 D_8016A250_packToc`): the shipped code in this file
+// needs it. It is the pack's table of contents: 0x150 bytes copied from its first sector.
+s32 D_8016A250_packToc[0x54];
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 extern char D_80169010_packName[];
-extern CdlFILE D_8016A238_packFile;
+CdlFILE D_8016A238_packFile;
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 char D_80100040_errFmt[] = "ERR - '%s'";

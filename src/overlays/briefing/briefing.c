@@ -102,13 +102,6 @@ extern void VectorNormalSS(s16 *, void *);
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 typedef struct {
-    u8 pad0[8];
-    u16 file1;                          // file id of load-list entry 1 (plus n, picked by Room_Kind: 0/2/4/6/8/0xA/0xC)
-    u8 padA[6];
-    u16 file2;                          // file id of load-list entry 2 (plus the same n)
-} Unk8013AF04;
-
-typedef struct {
     u8 tag[3], len;
     u32 rgbc;
     u32 xy;
@@ -305,7 +298,11 @@ u8 D_8013B450_introScriptPark[] = {
     253, 80, 0, 0, 0, 202, 254, 234, 255, 192, 3, 192, 1, 15, 0, 0, 2, 0, 3, 64, 1, 255, 255, 128, 3, 32, 3, 192,
     63,
 };
-extern Unk8013AF04 D_8013AF04_introLoadList;
+// The intro's file list: entries 1 and 2 get the era offset n (picked by Room_Kind: 0/2/4/6/8/0xA/0xC) added to
+// their file ids before it loads.
+LoadEntry D_8013AF04_introLoadList[] = {
+    { 81, 2, 0x80146000 }, { 54, 1, 0x80154000 }, { 55, 0, 0x80154000 }, { 0, -1, 0 },
+};
 extern s32 D_8013BA34_scriptCtlCounter;
 s16 D_8013B4B4_introLoading = 1;
 s16 D_8013B4B6_introWaitTimer = 0;
@@ -796,9 +793,9 @@ s32 Briefing_Intro_80136A1C(void) {
         break;
     }
 
-    D_8013AF04_introLoadList.file1 += n;
-    D_8013AF04_introLoadList.file2 += n;
-    Load_StartList_80011194((LoadEntry *)&D_8013AF04_introLoadList);
+    D_8013AF04_introLoadList[1].file += n;
+    D_8013AF04_introLoadList[2].file += n;
+    Load_StartList_80011194(D_8013AF04_introLoadList);
     D_8013B9D8_scriptCtl.clut = 0x3FDF;
     D_8013B9D8_scriptCtl.tpage = 6;
     D_8013B9D8_scriptCtl.scale = 0x10;

@@ -8,6 +8,9 @@
 // Declared as taking no arguments (the definition takes 1): the shipped code in this file needs it.
 void Ski_Fatal_8011F598(void);
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+SkiSkyPanel D_80177F00_skyPanels[4];
+
 void Ski_InitSky_80119E10(s32 unused) {
     RECT r;
     s16 i;

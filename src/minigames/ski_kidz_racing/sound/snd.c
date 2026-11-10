@@ -131,7 +131,7 @@ s16 Snd_GetDmaBusy_801331F8(void);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern SndVoices D_8017DB30_sndVoices;
+SndVoices D_8017DB30_sndVoices;
 SndCtl D_801806C0_sndCtl;
 SndChannel *D_8018070C_sndChannel;
 u8 *D_80180700_sndProgram;

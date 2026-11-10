@@ -1,6 +1,9 @@
 #include "ctx.h"
 #include "boxing.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+BoxingParticle D_80168970_particles[8];
+
 void Boxing_ClearParticles_801101FC(void) {
     s16 i;
 

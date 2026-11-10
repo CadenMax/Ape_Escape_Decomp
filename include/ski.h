@@ -705,51 +705,51 @@ extern s16 D_8014050C_courseLaps __attribute__((section(".data")));
 #endif
 extern DR_MODE D_80140518_bannerDrawMode[];
 extern s16 D_80140530_terrainBlockAvg[32][32];
-extern SPRT_8 D_80140D30_textGlyphs[][0x80];
-extern SPRT D_80141D30_bannerSprites[];
-extern SPRT D_80141D58_courseMapSprites[];
+extern SPRT_8 D_80140D30_textGlyphs[2][0x80];
+extern SPRT D_80141D30_bannerSprites[2];
+extern SPRT D_80141D58_courseMapSprites[2];
 extern SkiLoopSound D_80141D80_loopSounds[];
 extern TILE D_80141E10_menuBgEdgeTiles[2];
 extern SkiRacer D_80141E30_racers[];
-extern DR_MODE D_801420B0_textDrawModesCopy[];
-extern SPRT D_801420C8_propTextSprites[][0x40];
-extern SPRT D_80142AC8_fastestLapLabelSprites[];
-extern SPRT D_80142AF0_lapTimeLabelSprites[];
-extern SkiTime D_80142B18_lapTimes[];
-extern TILE D_80142B28_courseMapDots[][5];
-extern DrMode D_80142BC8_titleDrawModes[];
-extern SPRT D_80142BE0_titleSprites[];
+extern DR_MODE D_801420B0_textDrawModesCopy[2];
+extern SPRT D_801420C8_propTextSprites[2][0x40];
+extern SPRT D_80142AC8_fastestLapLabelSprites[2];
+extern SPRT D_80142AF0_lapTimeLabelSprites[2];
+extern SkiTime D_80142B18_lapTimes[4];
+extern TILE D_80142B28_courseMapDots[2][5];
+extern DrMode D_80142BC8_titleDrawModes[2];
+extern SPRT D_80142BE0_titleSprites[2];
 extern MATRIX D_80142C08_viewMatrix;
 #ifndef DECLARES_D_80142C28_otBufs
 extern u32 D_80142C28_otBufs[];
 #endif
-extern DR_MODE D_80144E28_courseMapDrawModes[];
+extern DR_MODE D_80144E28_courseMapDrawModes[2];
 extern MATRIX D_80144E40_modelViewTrans;
-extern s16 D_80144E60_messageX[];
-extern s16 D_80144E70_messageY[];
+extern s16 D_80144E60_messageX[8];
+extern s16 D_80144E70_messageY[8];
 extern SkiTime D_80144E80_prevRacerTimes[];
 extern u32 D_80144E98_modelOts[][2][0x40];
-extern SPRT D_80145898_totalTimeLabelSprites[];
+extern SPRT D_80145898_totalTimeLabelSprites[2];
 extern u8 D_801458C0_terrainShades[256][256];
 #ifndef DECLARES_D_801558D0_rankSprites
 extern SPRT D_801558D0_rankSprites[];
 #endif
-extern u8 *D_80155920_messageText[];
+extern u8 *D_80155920_messageText[8];
 #ifndef DECLARES_D_80155940_terrainFogColors
 extern u32 D_80155940_terrainFogColors[][64];
 #endif
 extern u32 D_80159940_terrainFogRow64[];
-extern SPRT D_8015D940_rankIconSprites[][2];
-extern s16 D_8015DA08_messageTimers[];
-extern u16 D_8015DA18_secondsDigits[]; // 1000 entries
-extern u16 D_8015E1E8_ticksDigits[]; // 1600 entries
+extern SPRT D_8015D940_rankIconSprites[5][2];
+extern s16 D_8015DA08_messageTimers[8];
+extern u16 D_8015DA18_secondsDigits[0x3E8]; // 1000 entries
+extern u16 D_8015E1E8_ticksDigits[0x640]; // 1600 entries
 extern SPRT D_8015EE68_menuBgSprites[2][24];
-extern DR_MODE D_8015F228_textDrawModes[];
+extern DR_MODE D_8015F228_textDrawModes[2];
 #ifndef DECLARES_D_8015F240_heightMap
 extern s8 D_8015F240_heightMap[256][256];
 #endif
 extern DR_MODE D_8016F240_menuBgDrawModes[2];
-extern SkiLoopVoices D_8016F258_loopSEVoices[];
+extern SkiLoopVoices D_8016F258_loopSEVoices[4];
 extern TILE D_8016F268_menuBgPanelTiles[2];
 extern s16 D_8016F288_cpuThinkOrder[];
 extern SkiModel *D_8016F798_modelHeaders[6];
@@ -769,11 +769,11 @@ extern s16 D_80173DD0_gridX[];
 extern s16 D_80173DE0_gridY[];
 extern s16 D_80173DF0_gridZ[];
 extern u8 D_80177E00_cellShadeColors[64][4];
-extern SkiSkyPanel D_80177F00_skyPanels[];
+extern SkiSkyPanel D_80177F00_skyPanels[4];
 extern CdPath D_80178170_pathBuf[];
 extern s32 D_801781B0_deadzoneScale[];
 #ifndef DECLARES_D_801783B8_deadzoneEdge
-extern s16 D_801783B8_deadzoneEdge[][2];
+extern s16 D_801783B8_deadzoneEdge[0x400][2];
 #endif
 extern SkiTime D_80179BB8_racerTimes[];
 #ifndef DECLARES_D_80179BD0_padBufs
@@ -782,12 +782,12 @@ extern PadRecv D_80179BD0_padBufs[];
 extern SkiTime D_80179C18_record2Times[];
 extern MinigamePadAct D_80179C28_padAct[];
 extern SkiTime D_80179C38_recordTimes[];
-extern s16 D_80179C48_timeFlash[];
+extern s16 D_80179C48_timeFlash[8];
 #ifndef DECLARES_D_80179C58_dispEnvs
-extern DISPENV D_80179C58_dispEnvs[];
+extern DISPENV D_80179C58_dispEnvs[2];
 #endif
 #ifndef DECLARES_D_80179C80_drawEnvs
-extern DRAWENV D_80179C80_drawEnvs[];
+extern DRAWENV D_80179C80_drawEnvs[2];
 #endif
 extern s16 D_80179D38_rankOrder[];
 extern s16 D_80179D48_racerCpuTypes[];

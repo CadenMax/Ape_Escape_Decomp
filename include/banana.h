@@ -18,7 +18,7 @@ typedef struct BananaDisp {
     u8 b;                   // 0x088
     DRAWENV drawEnv[2];     // 0x08C DRAWENV per buffer
     DISPENV dispEnv[2];     // 0x144 DISPENV per buffer
-    void (*vtable)();       // 0x16C C++ vtable pointer (D_80100000_dispVtable)
+    struct BananaVtableSlot *vtable; // 0x16C C++ vtable pointer (D_80100000_dispVtable)
 } BananaDisp;
 
 // An analog stick reading, raw bytes (0x80 = centre).
@@ -364,12 +364,11 @@ extern void Banana_DancerInit_80102334(BananaDancer *o, s32 x, s32 y);
 extern void Banana_BgInit_80101E7C(BananaBg *o);
 
 // Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
-extern u8 D_80100010_padVtable[];
-#ifndef DECLARES_D_80100068_bgVtable
-extern u32 D_80100068_bgVtable;
-#endif
+extern BananaVtableSlot D_80100000_dispVtable[];
+extern BananaVtableSlot D_80100010_padVtable[];
+extern BananaVtableSlot D_80100068_bgVtable[];
 extern BananaVtableSlot D_801000B8_dancerVtable[];
-extern u8 D_801001A8_debugTextVtable[];
+extern BananaVtableSlot D_801001A8_debugTextVtable[];
 extern s8 D_80115E0C_bobTable[];
 extern u8 D_80118CC8_bobFrame;
 

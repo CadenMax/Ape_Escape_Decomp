@@ -1,6 +1,10 @@
 #include "ctx.h"
 #include "ski.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u16 D_8015DA18_secondsDigits[0x3E8];
+u16 D_8015E1E8_ticksDigits[0x640];
+
 void Ski_InitTimeDigitTables_801017A0(void) {
     s16 i;
     s16 rem;

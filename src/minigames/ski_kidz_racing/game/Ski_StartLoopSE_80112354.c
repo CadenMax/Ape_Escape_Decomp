@@ -2,6 +2,9 @@
 #include "skiracer.h"
 #include "ski.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+SkiLoopVoices D_8016F258_loopSEVoices[4];
+
 void Ski_StartLoopSE_80112354(void) {
     s16 i;
 

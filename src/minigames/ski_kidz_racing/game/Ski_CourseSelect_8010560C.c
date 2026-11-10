@@ -30,7 +30,7 @@ extern s16 D_801404D0_courseRanks[];
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 u8 D_80139904_recordTimeStr[] = { 19, 82, 69, 67, 79, 82, 68, 32, 84, 73, 77, 69, 0, 0, 0, 0 };
-extern u8 D_80139914_fastestLapStr[];
+u8 D_80139914_fastestLapStr[] = "\023FASTEST LAP";
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 u16 D_801384B4_menuScrollCurve[] = {
@@ -38,6 +38,7 @@ u16 D_801384B4_menuScrollCurve[] = {
 };
 s32 *D_8014038C_courseSelectPack = 0;
 s32 D_80140394_padHeld = 0;
+MATRIX D_80142C08_viewMatrix;
 
 typedef struct {
     u8 len[4];

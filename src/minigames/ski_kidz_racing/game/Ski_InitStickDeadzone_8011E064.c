@@ -6,7 +6,7 @@
 
 // Declared as `Vec2s D_801783B8_deadzoneEdge[]` (ski.h declares `s16 D_801783B8_deadzoneEdge[][2]`): the shipped code
 // in this file needs it.
-extern Vec2s D_801783B8_deadzoneEdge[];
+Vec2s D_801783B8_deadzoneEdge[0x400];
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.

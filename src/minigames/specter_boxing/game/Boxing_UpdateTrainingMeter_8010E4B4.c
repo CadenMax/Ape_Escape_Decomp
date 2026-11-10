@@ -91,8 +91,8 @@ void Boxing_UpdateTrainingMeter_8010E4B4(void) {
         D_80135DF4_newRecordBlink--;
     }
 
-    num_split(D_80168CB0_lastPowerNum, D_80135DFA_lastPunchPower >> 1);
-    num_split(D_80168AD8_hitsNum, D_80135DEC_trainingHits);
-    num_split(D_801687C0_bestPowerNum, D_80135D5C_bestPunchPower >> 1);
-    num_split(D_80168E88_bestHitsNum, D_80135D54_bestTrainingHits);
+    num_split(&D_80168CB0_lastPowerNum, D_80135DFA_lastPunchPower >> 1);
+    num_split(&D_80168AD8_hitsNum, D_80135DEC_trainingHits);
+    num_split(&D_801687C0_bestPowerNum, D_80135D5C_bestPunchPower >> 1);
+    num_split(&D_80168E88_bestHitsNum, D_80135D54_bestTrainingHits);
 }

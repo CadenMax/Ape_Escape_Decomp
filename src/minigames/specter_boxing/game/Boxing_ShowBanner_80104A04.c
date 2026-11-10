@@ -22,7 +22,13 @@ extern u16 D_80135EA0_textures[];
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern s32 D_8012C504_bannerLists[];
+// Sprite lists for Boxing_DrawSpriteList_80101D1C: {x, y, texture, -1} draws the whole texture, {x, y, texture, u, v, w,
+// h} a part of it; an x or y with 0x8000 set is a centre; a 0 ends the list.
+s16 D_8012C48C[] = { -32608, -32640, 9, -1, 0 };
+s16 D_8012C498[] = { 93, 112, 10, 0, 0, 100, 26, 203, 112, 10, 0, 26, 24, 26, 0 };
+s16 D_8012C4B8[] = { 93, 112, 10, 0, 0, 100, 26, 203, 112, 10, 24, 26, 24, 26, 0 };
+s16 D_8012C4D8[] = { 93, 112, 10, 0, 0, 100, 26, 203, 112, 10, 48, 26, 24, 26, 0 };
+s32 D_8012C504_bannerLists[] = { (s32)D_8012C48C, (s32)D_8012C498, (s32)D_8012C4B8, (s32)D_8012C4D8 };
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s32 D_80135D10_bannerSprites = 0;

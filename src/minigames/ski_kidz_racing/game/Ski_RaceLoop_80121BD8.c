@@ -37,7 +37,7 @@ u16 D_80139BF0_menuActions[][6] = {
 };
 s16 D_80139C74_menuStartCursor[] = { 0, 0, 1, 0, 1, 0 };
 s16 D_80139C2C_menuItemCounts[] = { 4, 2, 5, 2, 0, 0 };
-extern u8 *D_80139980_menuItems[][6];
+extern u8 *D_80139980_menuItems[5][6];
 extern s16 func_80139C38[][6];
 u8 D_8013989C_pressStartStr[] = "Press Start button";
 extern u8 D_80140324_banner3[];
@@ -46,11 +46,7 @@ extern u8 D_8014032C_banner1[];
 extern u8 D_80140330_bannerGo[];
 extern u8 D_801402A4_pauseStr[];
 extern u8 *D_80139968_pauseMenuItems[];
-u8 D_801402C0_replayStr[] = {
-    18, 82, 69, 80, 76, 65, 89, 0, 82, 101, 116, 105, 114, 101, 0, 0, 81, 117, 105, 116, 0, 0, 0, 0, 82, 101, 116,
-    117, 114, 110, 0, 0, 78, 111, 0, 0, 89, 101, 115, 0, 0, 0, 0, 0, 79, 112, 116, 105, 111, 110, 0, 0, 83, 116,
-    97, 114, 116, 0, 0, 0,
-};
+extern u8 D_801402C0_replayStr[];
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s16 D_80139AB4_rivalTypesUnlocked[] = { 2, 0, 1, 3, 4, 0 };
@@ -64,16 +60,20 @@ u32 *D_8014041C_ot2Buf1 = 0;
 // Ordering-table entries per buffer (the ClearOTag length); the buffers sit back to back.
 #define OT_LEN 0x440
 
-u8 *D_80139980_menuItems[][6] = {
+// The race menus' items, one row of six per menu (indexed by menu - 1); the last row's sixth entry is 0.
+u8 *D_80139980_menuItems[5][6] = {
+    { (u8 *)"Start", (u8 *)"Match Race", (u8 *)"Option", (u8 *)"Quit", (u8 *)"", (u8 *)"" },
+    { (u8 *)"Yes", (u8 *)"No", (u8 *)"", (u8 *)"", (u8 *)"", (u8 *)"" },
     {
-        &D_801402C0_replayStr[52], (u8 *)"Match Race", &D_801402C0_replayStr[44], &D_801402C0_replayStr[16],
-        &D_801402C0_replayStr[40], &D_801402C0_replayStr[40],
+        (u8 *)"Vibration ON 1P", (u8 *)"Vibration ON 2P", (u8 *)"Stereo", (u8 *)"Delete Record", (u8 *)"Return",
+        (u8 *)"",
     },
+    { (u8 *)"Yes", (u8 *)"No", (u8 *)"", (u8 *)"", (u8 *)"", (u8 *)"" },
+    { (u8 *)"\001No Analog Controller", (u8 *)"", (u8 *)"", (u8 *)"", (u8 *)"", 0 },
 };
 
 u8 *D_80139968_pauseMenuItems[] = {
-    (u8 *)"Continue", &D_801402C0_replayStr[16], (u8 *)"Continue", &D_801402C0_replayStr[8], (u8 *)"Continue",
-    &D_801402C0_replayStr[16],
+    (u8 *)"Continue", (u8 *)"Quit", (u8 *)"Continue", (u8 *)"Retire", (u8 *)"Continue", (u8 *)"Quit",
 };
 
 // Mode flags (D_801403F8_raceFlags): 0x10 replay (seed D_80140350_raceSeed reused), 0x20 attract/title with the menus, 0x40 race (new seed, 3/2/1/GO over the 200-frame countdown D_8014050A_countdown), 0x80 time trial, 0x400 split screen; in a replay 0x100 toggles the HUD and 0x800 switches Ski_UpdateCamera to camera mode 7.

@@ -208,6 +208,8 @@ struct ModelSection;
 extern void Obj_PlaySE_80055424(void *object, s32 se);
 
 // src/game/mechanisms/mechanism.c
+extern s32 MessageObj_Init_80091140(Mechanism *e);
+extern s32 MessageObj_Update_80091258(Mechanism *e);
 extern s32 Mechanism_FallToGround_80091678(RoomObj *obj, Mechanism *entry);
 extern s32 Mechanism_HazardBox_80091E04(s16 dirMode, struct HazardArea *box, s16 radius);
 extern s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t);

@@ -83,6 +83,7 @@ s16 *D_80140480_cellShapes = 0;
 s16 D_80140484_startLineDX = 0;
 s16 D_80140486_startLineDZ = 0;
 SkiCamPoint *D_801404A0_camPoints = 0;
+u8 D_80177E00_cellShadeColors[64][4];
 
 void Ski_InitCourseData_8011A034(s16 idx) {
     s16 i;

@@ -24,7 +24,7 @@ s32 Sound_ScaleSEVolume_80087C7C(s32 unused, s32 handle, s32 num, s32 den);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-RigidModelHdr *D_800EC160_dashHoopModel;
+extern RigidModelHdr *D_800EC160_dashHoopModel; // D_800EC120_gadgetModels[4].model
 
 // The scratchpad as DashHoop_Update uses it (0x1F800000).
 typedef struct HoopScratch {

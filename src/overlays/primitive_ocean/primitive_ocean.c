@@ -122,11 +122,13 @@ typedef struct Unk80141200 {
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern Puff D_80141350_dripSources[];
+Puff D_80141350_dripSources[0x20];
 extern u8 D_80141750_dripCount;
 extern ShotModel D_801417F8_type28ShotModel[];
 extern ZakoType28Shot D_80141758_type28Shots[];
-extern Unk80141200 D_80141200_type36WreckChunks[];
+Unk80141200 D_80141200_type36WreckChunks[2] = {
+    { { 8, 18, 31, 63, -96, 63, 8, 0, -95, 0, 32, 32 } }, { { 8, 12, 31, 63, -96, 62, 8, 0, -63, 0, 32, 32 } },
+};
 extern s32 D_80141868_type36FireSignal;
 
 static inline void setquad(PolyFT4Words *p, s16 x, s16 y, s16 w, s16 h) {

@@ -27,15 +27,29 @@ typedef struct Txt {
     u8 pad4[0x14];
 } Txt;
 
+// The same record layout, 6 bytes longer: D_8012F0F0_championRecordText runs to its 0xFFFF end.
+typedef struct RecordTxt {
+    s16 unk0;
+    s16 var1;                           // the KO-count digit (FF41 prints it)
+    u8 pad4[0x1A];
+} RecordTxt;
+
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern Spr D_8012EFDC_championSprites[];
-extern u8 D_8012F02C_championEndingScript[];
+// Two sprites per draw buffer ([bufIdx * 2] and [bufIdx * 2 + 1]); uv0 and clut are set at run time.
+Spr D_8012EFDC_championSprites[4] = {
+    { { 0, 0, 0, 4, 128, 128, 128, 101, 14, 0, 16, 0 }, 0, 0, { 0, 1, 36, 0 } },
+    { { 0, 0, 0, 4, 128, 128, 128, 101, 14, 1, 16, 0 }, 0, 0, { 36, 0, 36, 0 } },
+    { { 0, 0, 0, 4, 128, 128, 128, 101, 14, 0, 16, 0 }, 0, 0, { 0, 1, 36, 0 } },
+    { { 0, 0, 0, 4, 128, 128, 128, 101, 14, 1, 16, 0 }, 0, 0, { 36, 0, 36, 0 } },
+};
+// An anim script (ends at its 0xFFFD loop command; the zero after it is padding).
+u16 D_8012F02C_championEndingScript[] = { 15, 0, 0, 0, 0, 0x8001, 11, 48, 12, 48, 0xFFFD };
 Txt D_8012F0D8_championText = {
     -256, 32, { 92, 0, 67, 0, 104, 0, 97, 0, 109, 0, 112, 0, 105, 0, 111, 0, 110, 0, 255, 255 },
 };
-Txt D_8012F0F0_championRecordText = {
-    -175, 0, { 0, 255, 160, 128, 164, 0, 53, 0, 87, 0, 32, 0, 48, 0, 76, 0, 32, 0, 65, 255 },
+RecordTxt D_8012F0F0_championRecordText = {
+    -175, 0, { 0, 255, 160, 128, 164, 0, 53, 0, 87, 0, 32, 0, 48, 0, 76, 0, 32, 0, 65, 255, 75, 0, 79, 0, 255, 255 },
 };
 
 void Boxing_ChampionEnding_801164FC(s16 digit) {
@@ -69,7 +83,7 @@ void Boxing_ChampionEnding_801164FC(s16 digit) {
     DrawSync(0);
     VSync(0);
     SetDispMask(1);
-    Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[0], (u16 *)D_8012F02C_championEndingScript);
+    Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[0], D_8012F02C_championEndingScript);
     D_80135E4A_notPaused = 1;
     Boxing_StartCameraOrbit_80110364(0x80);
     x = 0xA0 - Boxing_NameplateWidth_80104D10(D_80146380_boxers[0].id) / 2;

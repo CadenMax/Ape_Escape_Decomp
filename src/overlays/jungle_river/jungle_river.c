@@ -193,7 +193,7 @@ s16 D_801425D0[] = {
 };
 s16 *D_801426C0_effectSpawnParams[3] = { D_801425D0, D_80142620, D_80142670 };
 u8 D_801426CC_type11DeathChunks[] = { 8, 1, 6, 18, 183, 60, 24, 0, 129, 0, 64, 64 };
-extern Type4EClearLeavesEntry D_80142860_type4ELeaves[64];
+Type4EClearLeavesEntry D_80142860_type4ELeaves[64];
 SVECTOR D_801426D8_leafQuadVerts[] = { { -22, 0, -22, 0 }, { 22, 0, -22, 0 }, { -22, 0, 22, 0 } };
 SVECTOR D_801426F0_leafQuadVert3 = { 22, 0, 22, 0 };
 s32 D_80143160_type4EPartHits;

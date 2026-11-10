@@ -4,8 +4,6 @@
 #include "mini3_libgpu.h"
 #include "libetc.h"
 
-extern void D_80100000_dispVtable();
-
 BananaDisp *Banana_DispCreate_80100FA4(BananaDisp *obj) {
     RECT rect;
 

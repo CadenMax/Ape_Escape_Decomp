@@ -174,28 +174,34 @@ extern Room56BossCtl D_80144BE8_bossCtl;
 s32 D_801444E4_bodyAnimTable;
 extern u16 D_80144BFA_frameCount;
 extern UnkMtx D_800F48B0_poseMat6;
-u8 D_80143D00_partScale[] = {
-    0, 20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 30, 0, 0, 96, 23, 23, 48, 0, 11, 0, 43, 0, 37, 0, 128, 0,
-    80, 0, 152, 0, 39, 0, 3, 0, 35, 0, 30, 0, 30, 0, 19, 0, 32, 0, 16, 0, 32, 0, 16, 0, 32, 0, 16, 0, 10, 0, 1, 0,
-    35, 0, 5, 0, 8, 0, 2, 0, 6, 0, 6, 0, 13, 0, 3, 0, 24, 0, 102, 14, 102, 14, 102, 14, 3, 0, 4, 0, 30, 0, 0, 96,
-    23, 23, 48, 0, 10, 0, 43, 0, 37, 0, 128, 0, 128, 0, 128, 0, 39, 0, 3, 0, 35, 0, 30, 0, 30, 0, 19, 0, 32, 0, 16,
-    0, 32, 0, 16, 0, 32, 0, 16, 0, 10, 0, 1, 0, 35, 0, 5, 0, 8, 0, 2, 0, 6, 0, 6, 0, 13, 0, 3, 0, 24, 0, 102, 14,
-    102, 14, 102, 14, 3, 0, 4, 0, 30, 0, 128, 0, 31, 31, 48, 0, 2, 0, 43, 0, 37, 0, 52, 0, 52, 0, 48, 0, 39, 0, 3,
-    0, 9, 0, 64, 0, 32, 0, 64, 0, 32, 0, 64, 0, 32, 0, 35, 0, 100, 0, 100, 0, 19, 0, 64, 0, 32, 0, 80, 0, 206, 255,
-    40, 0, 120, 0, 2, 0, 16, 0, 20, 0, 36, 0, 102, 14, 102, 14, 12, 0, 24, 0, 102, 14, 102, 14, 102, 14, 23, 0, 0,
-    0, 248, 255, 0, 0, 3, 0, 4, 0, 30, 0, 0, 200, 47, 54, 48, 0, 9, 0, 43, 0, 37, 0, 32, 0, 32, 0, 32, 0, 39, 0, 1,
-    0, 35, 0, 50, 0, 42, 0, 19, 0, 16, 0, 8, 0, 64, 0, 64, 0, 16, 0, 8, 0, 1, 0, 5, 0, 2, 0, 3, 0, 3, 0, 12, 0, 36,
-    0, 174, 15, 174, 15, 24, 0, 102, 14, 102, 14, 102, 14, 3, 0, 31, 0, 48, 0, 3, 0, 4, 0, 30, 0, 120, 120, 63, 63,
-    48, 0, 9, 0, 43, 0, 37, 0, 48, 0, 48, 0, 48, 0, 39, 0, 2, 0, 35, 0, 50, 0, 40, 0, 19, 0, 16, 0, 8, 0, 64, 0,
-    64, 0, 16, 0, 8, 0, 1, 0, 5, 0, 2, 0, 3, 0, 3, 0, 12, 0, 36, 0, 174, 15, 174, 15, 24, 0, 102, 14, 102, 14, 102,
-    14, 3, 0, 3, 0, 4, 0, 30, 0, 192, 0, 47, 47, 48, 0, 0, 0, 43, 0, 37, 0, 110, 0, 110, 0, 110, 0, 40, 0, 2, 0, 2,
-    0, 9, 0, 0, 2, 0, 1, 250, 0, 20, 0, 0, 2, 0, 1, 35, 0, 70, 0, 84, 0, 19, 0, 0, 1, 128, 0, 196, 0, 196, 0, 0, 1,
-    128, 0, 2, 0, 30, 0, 14, 0, 12, 0, 36, 0, 102, 14, 102, 14, 24, 0, 102, 14, 102, 14, 102, 14, 23, 0, 0, 0, 0,
-    0, 9, 0, 3, 0, 4, 0, 0, 0,
+VECTOR D_80143D00_partScale = { 5120, 5120, 5120, 0 };
+s16 D_80143D10[] = {
+    30, 24576, 5911, 48, 11, 43, 37, 128, 80, 152, 39, 3, 35, 30, 30, 19, 32, 16, 32, 16, 32, 16, 10, 1, 35, 5, 8,
+    2, 6, 6, 13, 3, 24, 3686, 3686, 3686, 3, 4,
+};
+s16 D_80143D5C[] = {
+    30, 24576, 5911, 48, 10, 43, 37, 128, 128, 128, 39, 3, 35, 30, 30, 19, 32, 16, 32, 16, 32, 16, 10, 1, 35, 5, 8,
+    2, 6, 6, 13, 3, 24, 3686, 3686, 3686, 3, 4,
+};
+s16 D_80143DA8[] = {
+    30, 128, 7967, 48, 2, 43, 37, 52, 52, 48, 39, 3, 9, 64, 32, 64, 32, 64, 32, 35, 100, 100, 19, 64, 32, 80, -50,
+    40, 120, 2, 16, 20, 36, 3686, 3686, 12, 24, 3686, 3686, 3686, 23, 0, -8, 0, 3, 4,
+};
+s16 D_80143E04[] = {
+    30, -14336, 13871, 48, 9, 43, 37, 32, 32, 32, 39, 1, 35, 50, 42, 19, 16, 8, 64, 64, 16, 8, 1, 5, 2, 3, 3, 12,
+    36, 4014, 4014, 24, 3686, 3686, 3686, 3, 31, 48, 3, 4,
+};
+s16 D_80143E54[] = {
+    30, 30840, 16191, 48, 9, 43, 37, 48, 48, 48, 39, 2, 35, 50, 40, 19, 16, 8, 64, 64, 16, 8, 1, 5, 2, 3, 3, 12, 36,
+    4014, 4014, 24, 3686, 3686, 3686, 3, 3, 4,
+};
+s16 D_80143EA0[] = {
+    30, 192, 12079, 48, 0, 43, 37, 110, 110, 110, 40, 2, 2, 9, 512, 256, 250, 20, 512, 256, 35, 70, 84, 19, 256,
+    128, 196, 196, 256, 128, 2, 30, 14, 12, 36, 3686, 3686, 24, 3686, 3686, 3686, 23, 0, 0, 9, 3, 4, 0,
 };
 extern Room56BossPart D_801444F8_bossParts1[];
-extern Room56BossSpark D_80144FD8_chargeSparks[];
-extern Room56BossZap D_801451D8_zaps[16];
+Room56BossSpark D_80144FD8_chargeSparks[0x20];
+Room56BossZap D_801451D8_zaps[16];
 u8 D_801452D8_nextZap;
 extern Room56BossBeam D_801452E0_beams[];
 u8 D_80143F6C_beamRings[][0x54] = {
@@ -205,7 +211,11 @@ u8 D_80143F6C_beamRings[][0x54] = {
         3, 3, 3, 0, 10, 0, 25, 0, 30, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     },
 };
-extern u8 D_80143F00_effectScripts[];
+// Indexed by effect kind - 0xC8 (the code spawns 0xC8 + a shard's kind and 0xCB to 0xCD). The three zero words after the
+// six entries stay in the disassembly: whether they end the table or pad it is unknown.
+s16 *D_80143F00_effectScripts[6] = {
+    D_80143D10, D_80143D5C, D_80143DA8, D_80143E04, D_80143E54, D_80143EA0,
+};
 extern u8 D_8014435C_beamTextures[][8];
 extern Room56BossMortar D_80145390_mortars[];
 extern u8 D_80144260_mortarMarkRing[];
@@ -215,7 +225,7 @@ extern Room56BossDrone D_80144AA8_drones[];
 extern u8 D_80144BF7_bossPhase;
 extern u8 D_80144014_blastRing[];
 extern T4 T_80143C50;
-extern u8 D_80144384_droneScale[];
+VECTOR D_80144384_droneScale;
 extern s16 D_80144C0C_paletteFlash;
 Bytes8 D_80143C7C_burstPoint = { { 128, 0, 0, 205, 184, 15, 0, 0 } };
 extern u8 D_80144BF4_bossState;
@@ -233,12 +243,12 @@ extern u8 D_8014436C_slamChunks[];
 extern RingEffect D_801440BC_partLandRing[];
 Room56BossPart D_80144A10_coreBox;
 extern Room56BossPart D_80144978_phase2Body;
-extern u8 D_80144394_phase2BodyScale[];
+VECTOR D_80144394_phase2BodyScale;
 extern Room56BossFloorSection D_80145430_floorSections[];
 extern u8 D_801441B8_breakFloorRing[];
-extern u8 D_801443A4_floorPieceModels[];
-extern char D_801443B0_floorPieceHomes[][8];
-extern Room56BossFloorPiece D_80145458_floorPieces[];
+u8 D_801443A4_floorPieceModels[12];
+char D_801443B0_floorPieceHomes[12][8];
+extern Room56BossFloorPiece D_80145458_floorPieces[12];
 extern s16 D_800E6A7C_zako0AnimFrame[];
 extern RingEffect D_801442B4_deathRings[2];
 extern u8 D_80144308_deathRings1[]; // not used by the code: declared for the name of this address (docs/naming.md)
@@ -654,7 +664,7 @@ void SpecterLand_Room56Boss_UpdatePart_8013DD44(Room56BossPart *self) {
         color = (x << 5) | 0x10000;
     }
 
-    if (SpecterLand_Room56Boss_DrawPart_8013D1FC((Room56BossDrawPartActor *)self, D_80143D00_partScale, color) != 0) {
+    if (SpecterLand_Room56Boss_DrawPart_8013D1FC((Room56BossDrawPartActor *)self, &D_80143D00_partScale, color) != 0) {
         return;
     }
 
@@ -1550,7 +1560,7 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
         case ROOM56_DRONE_STATE_APPEAR:
             break;
         default:
-            o->culled = SpecterLand_Room56Boss_DrawPart_8013D1FC((Room56BossDrawPartActor *)o, D_80144384_droneScale, 0);
+            o->culled = SpecterLand_Room56Boss_DrawPart_8013D1FC((Room56BossDrawPartActor *)o, &D_80144384_droneScale, 0);
             Shadow_Draw_8001F624(&o->posX, -0x3010, 0x80, 0);
             break;
         case 2:
@@ -2340,7 +2350,7 @@ void SpecterLand_Room56Boss_DrawPhase2Body_801420BC(Room56BossPart *self) {
         color = (x << 5) | 0x10000;
     }
 
-    if (SpecterLand_Room56Boss_DrawPart_8013D1FC((Room56BossDrawPartActor *)self, D_80144394_phase2BodyScale, color) != 0) {
+    if (SpecterLand_Room56Boss_DrawPart_8013D1FC((Room56BossDrawPartActor *)self, &D_80144394_phase2BodyScale, color) != 0) {
         return;
     }
 

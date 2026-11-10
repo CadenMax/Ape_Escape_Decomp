@@ -31,7 +31,7 @@ extern void SetDrawTPage(u8 *, s32, s32, s32);
 typedef struct {
     s32 room;                           // room id for Room_Enter_80031B80
     s32 scene;                          // in-stage cutscene id for the setter Cutscene_Request_8009B890
-    s32 loadList;                       // file list for Load_StartList_80011194
+    LoadEntry *loadList;                // file list for Load_StartList_80011194
 } Entry;
 
 s32 CutsceneViewer_Menu_8014607C(void);
@@ -59,7 +59,21 @@ u8 D_80146910_rowNames[][16] = {
     { 149, 55, 233, 55, 80, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
     { 149, 55, 233, 55, 16, 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
-extern Entry D_80146878_entries[];
+// The file lists ({file, kind, dest}, ended by kind -1), one per room the viewer enters (D_80146878_entries[].room).
+LoadEntry D_80146778[] = { { 240, 1, 0x80154000 }, { 414, 0, 0x8013D000 }, { 241, 0, 0x80154000 }, { 0, -1, 0 } };
+LoadEntry D_80146798[] = { { 243, 1, 0x80154000 }, { 415, 0, 0x8013D000 }, { 244, 0, 0x80154000 }, { 0, -1, 0 } };
+LoadEntry D_801467B8[] = { { 246, 1, 0x80154000 }, { 416, 0, 0x8013D000 }, { 247, 0, 0x80154000 }, { 0, -1, 0 } };
+LoadEntry D_801467D8[] = { { 249, 1, 0x80154000 }, { 417, 0, 0x8013D000 }, { 250, 0, 0x80154000 }, { 0, -1, 0 } };
+LoadEntry D_801467F8[] = { { 259, 1, 0x80154000 }, { 418, 0, 0x8013D000 }, { 260, 0, 0x80154000 }, { 0, -1, 0 } };
+LoadEntry D_80146818[] = { { 261, 1, 0x80154000 }, { 418, 0, 0x8013D000 }, { 262, 0, 0x80154000 }, { 0, -1, 0 } };
+LoadEntry D_80146838[] = { { 278, 1, 0x80154000 }, { 421, 0, 0x8013D000 }, { 279, 0, 0x80154000 }, { 0, -1, 0 } };
+LoadEntry D_80146858[] = { { 284, 1, 0x80154000 }, { 422, 0, 0x8013D000 }, { 285, 0, 0x80154000 }, { 0, -1, 0 } };
+// One per cursor position (0 to 0xB).
+Entry D_80146878_entries[12] = {
+    { 0x44, 0, D_80146778 }, { 0x44, 1, D_80146778 }, { 0x47, 2, D_801467D8 }, { 0x47, 3, D_801467D8 },
+    { 0x4B, 4, D_801467F8 }, { 0x4C, 5, D_80146818 }, { 0x45, 6, D_80146798 }, { 0x46, 7, D_801467B8 },
+    { 0x46, 8, D_801467B8 }, { 0x53, 9, D_80146838 }, { 0x53, 10, D_80146838 }, { 0x56, 11, D_80146858 },
+};
 u8 D_801469D0_glyphWidths[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 12, 13, 15, 10, 10,
     15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 13, 15, 9, 11, 15, 11, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
@@ -220,7 +234,7 @@ s32 CutsceneViewer_Play_80146500(void) {
     u8 *p2;
     u8 *p3;
 
-    Load_StartList_80011194((LoadEntry *)D_80146878_entries[D_80146774_cursor].loadList);
+    Load_StartList_80011194(D_80146878_entries[D_80146774_cursor].loadList);
 
     while (Load_Poll_800116C0() >= 0) {
         Cd_Manage_800125B8();

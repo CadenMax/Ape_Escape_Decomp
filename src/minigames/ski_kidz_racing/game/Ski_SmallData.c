@@ -6,7 +6,6 @@
 #include "ski.h"
 
 // Data other files use too (declared in their headers or their own files), defined in the file that owns it.
-u8 D_80139914_fastestLapStr[] = { 19, 70, 65, 83 };
 u8 D_80140258_noTimeStr[] = { 45, 45, 45, 46, 45, 45, 45, 0 };
 u8 D_80140260_strLapTimeRowFmt[] = "%c%s";
 u8 D_80140268_strSpeedFmt[] = "%3d[\\]";
@@ -15,6 +14,7 @@ u8 D_801402A4_pauseStr[] = { 80, 65, 85, 83, 69, 0, 0, 0 };
 u8 D_801402AC_player1Str[] = "Player1";
 u8 D_801402B4_player2Str[] = "Player2";
 u8 D_801402BC_vsStr[] = { 86, 83, 0, 0 };
+u8 D_801402C0_replayStr[] = "\022REPLAY";
 u8 D_80140324_banner3[] = { 31, 3, 0, 0 };
 u8 D_80140328_banner2[] = { 31, 2, 0, 0 };
 u8 D_8014032C_banner1[] = { 31, 1, 0, 0 };

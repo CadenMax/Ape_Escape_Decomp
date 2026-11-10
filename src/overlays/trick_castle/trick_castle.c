@@ -269,10 +269,10 @@ s32 TrickCastle_CountGrowApply_80143E94(RoomObj *obj, Cmd *cmd);
 s32 D_80144F30_effectSlotCount;
 InitEffectSlotsEntry *D_80144F34_effectSlots;
 extern s16 *D_801449D4_effectScripts[1];
-s32 D_8014495C_pieceAngles[] = {
-    1024, 682, 0, 2730, 3413, 2730, 2048, 2021130270, 3161919, 2818054, 3145765, 3145776, 131111, 3145737, 3145752,
-    3145752, 2293784, 2621500, 2097171, 2097168, 2097222, 131088, 196612, 131074, 2359298, 255004467, 196620,
-    241565720, 241569382, 262147,
+s32 D_8014495C_pieceAngles[7] = { 1024, 682, 0, 2730, 3413, 2730, 2048 };
+s16 D_80144978[] = {
+    30, 30840, 16191, 48, 6, 43, 37, 48, 48, 48, 39, 2, 9, 48, 24, 48, 24, 48, 24, 35, 60, 40, 19, 32, 16, 32, 70,
+    32, 16, 2, 4, 3, 2, 2, 2, 36, 3891, 3891, 12, 3, 24, 3686, 3686, 3686, 3, 4,
 };
 Entity D_80144F38_type3CPieces[7];
 s32 D_80145D20_type1EPhase;
@@ -316,7 +316,7 @@ extern u8 D_80145D48_boltStrikePoints[];
 extern u8 D_80145D40_emitterPoints[];
 extern s32 (*D_80144950_effectHandlers[])(AddEffectEntry *);
 
-s16 *D_801449D4_effectScripts[1] = { (s16 *)&D_8014495C_pieceAngles[7] };
+s16 *D_801449D4_effectScripts[1] = { D_80144978 };
 
 // Reached only from main Cutscene_EndRoomFixup_8005BC30 (room 0x30) after a cutscene; types 0x51/0x64/0x65 all run ZakoAI_Type51_Update_80141C90.
 void TrickCastle_RemoveCutsceneActors_8013D000(s32 unused) {

@@ -10,7 +10,8 @@ u8 *D_80135D28_primCursor = 0;
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u8 D_80136100_primBufs[];
+// two 0x8000-byte primitive buffers, one per draw buffer (D_80135D98_bufIdx << 15)
+u8 D_80136100_primBufs[0x10000];
 
 void Boxing_ResetPrimBuffer_80104CD8(void) {
     D_80135D28_primCursor = &D_80136100_primBufs[D_80135D98_bufIdx << 15];

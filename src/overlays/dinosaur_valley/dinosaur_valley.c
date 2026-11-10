@@ -45,7 +45,8 @@ void Zako_OrbitPoint_80056258(Zako *z, s32 cx, s32 cz, s32 radius, s32 step);
 // lives in the image's disassembly.
 ChunkParams D_80141064_type04SmashChunks[1] = { { 20, 63, 31, 126, 0x3AF8, 14, 1077936352 } };
 s32 D_80141154_type04SmashPending;
-extern s32 D_80141150; // set 0 by ZakoAI_Type04_Init_8013D95C; nothing reads it
+// set 0 by ZakoAI_Type04_Init_8013D95C; nothing reads it
+s32 D_80141150;
 s32 D_80141158_type01BombHit;
 s32 D_80141160_type01StopAngle;
 CollisionShape D_80141168_type01BodyBox;

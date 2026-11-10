@@ -90,7 +90,7 @@ extern s16 D_8014050A_countdown __attribute__((section(".data")));
 
 // Declared as `s8 D_8015F240_heightMap[]` (ski.h declares `s8 D_8015F240_heightMap[256][256]`): the shipped code in
 // this file needs it.
-extern s8 D_8015F240_heightMap[];
+extern s8 D_8015F240_heightMap[0x100];
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.

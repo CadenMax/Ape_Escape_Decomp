@@ -48,6 +48,7 @@ extern u8 D_801402B4_player2Str[];
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s32 *D_8014037C_charSelectPack = 0;
+MATRIX D_80144E40_modelViewTrans;
 
 typedef struct {
     u8 len[4];

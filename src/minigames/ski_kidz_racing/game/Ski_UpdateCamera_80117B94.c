@@ -30,6 +30,10 @@ extern s16 D_8014050A_countdown __attribute__((section(".data")));
 // lives in the image's disassembly.
 s16 D_801386D0_camRacerNext[] = { 3, 0, 4, 2, 1, 0 };
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+VECTOR D_80173DA0_crossVec;
+VECTOR D_80173DB0_crossNormal;
+
 #define ABS(x) abs(x)
 
 static inline void nrm(s32 ax, s32 az, s32 bx, s32 by, s32 bz, s32 ay) {

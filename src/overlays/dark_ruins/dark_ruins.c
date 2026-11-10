@@ -83,7 +83,7 @@ typedef struct {
 u8 D_80141248_type1FDeathChunks[] = { 20, 12, 31, 94, 248, 58, 14, 0, 224, 0, 64, 64 };
 extern ZakoType1AShot D_80141418_type1AShots[];
 ChunkParams D_80141254_type1ADeathChunks[1] = { { 20, 12, 31, 94, 0x3AF8, 14, 1077936352 } };
-extern Type20Stack D_801413F0_type20Stack;
+Type20Stack D_801413F0_type20Stack;
 extern s32 D_80141408_type20StackSpin;
 s32 D_801413E8_fanSe = -1;
 s16 D_801411F0[] = {

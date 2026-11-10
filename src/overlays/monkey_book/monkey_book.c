@@ -136,13 +136,14 @@ u8 D_80139200_stageOrder[] = { 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15, 16, 1
 u8 D_80139214_selToStage[] = {
     1, 2, 3, 4, 5, 6, 7, 7, 7, 8, 9, 10, 11, 12, 13, 14, 14, 14, 15, 16, 17, 20, 21, 22, 24, 24, 24, 0,
 };
-extern u8 D_80139340_stageAllCaught[]; // [level] = 1 when Save_StageStatus >= 2 (levels 1-24; see Stage_UpdateClearStatus_80097CDC for when 2 is set)
+// [level] = 1 when Save_StageStatus >= 2 (levels 1-24; see Stage_UpdateClearStatus_80097CDC for when 2 is set)
+u8 D_80139340_stageAllCaught[25];
 extern u8 D_80139468_caughtDigits[];
 extern u8 D_80139470_totalDigits[];
 extern u8 *D_80139478_monkeyData;
 Model *D_8013947C_models;
 s16 D_801391B4_monkeyCount = 0;
-extern Slot D_80139368_monkeyList[];
+Slot D_80139368_monkeyList[32];
 u8 D_801391E0_digitGlyphs[] = { 106, 107, 108, 109, 110, 111, 122, 123, 124, 125, 0, 0 };
 short D_801391A8_page = 1;
 u8 D_801391EC_stageEra[] = { 0, 0, 0, 1, 1, 1, 3, 3, 3, 4, 4, 4, 6, 6, 6, 7, 7, 7, 8, 0 };

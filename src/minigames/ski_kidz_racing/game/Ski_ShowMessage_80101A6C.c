@@ -4,7 +4,7 @@
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern s16 D_801558C0_messageKey[];
+s16 D_801558C0_messageKey[8];
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 SkiBanner D_8013832C_bannerTable[] = {
@@ -13,6 +13,10 @@ SkiBanner D_8013832C_bannerTable[] = {
     { 204, 208, 100, 32, 128, 224, 6, 0x7C5E },
 };
 DR_MODE D_80140518_bannerDrawMode[2] = { 0 };
+SPRT D_80141D30_bannerSprites[2];
+s16 D_80144E60_messageX[8];
+s16 D_80144E70_messageY[8];
+u8 *D_80155920_messageText[8];
 
 void Ski_ShowMessage_80101A6C(s16 slot, u8 *msg, s16 time, s16 key) {
     SkiBanner *e;

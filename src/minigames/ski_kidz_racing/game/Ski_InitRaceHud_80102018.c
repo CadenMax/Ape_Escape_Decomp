@@ -21,6 +21,17 @@ s16 D_801403B8_lapCount = 0;
 s16 D_801403D8_textGlyphCount = 0;
 s16 D_8014040E_propTextCount = 0;
 s16 D_80140428_lapFlash[4] = { 0 };
+SPRT D_80141D58_courseMapSprites[2];
+DR_MODE D_801420B0_textDrawModesCopy[2];
+SPRT D_80142AC8_fastestLapLabelSprites[2];
+SPRT D_80142AF0_lapTimeLabelSprites[2];
+SkiTime D_80142B18_lapTimes[4];
+TILE D_80142B28_courseMapDots[2][5];
+DR_MODE D_80144E28_courseMapDrawModes[2];
+SPRT D_80145898_totalTimeLabelSprites[2];
+SPRT D_8015D940_rankIconSprites[5][2];
+s16 D_8015DA08_messageTimers[8];
+s16 D_80179C48_timeFlash[8];
 
 static inline void setspr(SPRT *q, s32 c, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v) {
     q->r0 = c;

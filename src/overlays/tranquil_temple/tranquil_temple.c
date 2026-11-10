@@ -53,7 +53,7 @@ void ZakoAI_Type16_UpdateShots_8013DAFC(void);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern s32 D_8013F7F4_type4AChargeSe[];
+s32 D_8013F7F4_type4AChargeSe[2] = { 179, 180 };
 extern s32 D_8013F8B0_type16ShotCount;
 Thing *D_8013F8B4_type16Shots;
 ShotModel D_8013F8B8_type16ShotModel;

@@ -50,7 +50,10 @@ void Banana_GameDrawDebug_80106298(BananaGame *o, s32 disp);
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 LevelThresholds D_80118CDC_levelThresholds = { { 1550, 3100, 4650 } };
-extern u8 D_80100174_gameVtable[];
+// The class's vtable, beside its key function (the destructor, the class's only virtual function).
+BananaVtableSlot D_80100174_gameVtable[] = {
+    { 0 }, { 0, 0, (void (*)(void *, s32))Banana_GameDestroy_801050A4 },
+};
 char D_801000DC_elapsedFmt[] = "ELAPSED:%3d";
 char D_801000E8_loopFmt[] = "LOOP: %2d";
 char D_801000F4_levelFmt[] = "LEVEL: %2d";

@@ -16,6 +16,9 @@ typedef struct V4 {
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 u16 D_80138658_modelBoneLists[] = { 5, 1, 2, 3, 4, 5, 0, 0, 0, 1, 0x8006, 1, 0x8007, 0, 0, 0 };
+SkiModel *D_8016F798_modelHeaders[6];
+SkiModelBone *D_8016F7B0_modelBones[6];
+s32 D_80173A88_modelBoneOrigins[6][32];
 
 void Ski_InitModels_8010F10C(void) {
     s16 i;

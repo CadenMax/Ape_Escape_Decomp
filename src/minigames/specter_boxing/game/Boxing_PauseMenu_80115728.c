@@ -10,13 +10,24 @@ void Boxing_DrawMenu_801154EC(s32 *m, s32 flags, RECT *r);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u16 D_8012ED38_pauseMenu[];
-extern u16 D_8012ED44_pauseMenuTraining[];
-extern u16 D_8012ED50_pauseMenuVs[];
-u8 D_8012F198_pauseText[] = {
-    3, 255, 160, 128, 88, 0, 45, 0, 80, 0, 65, 0, 85, 0, 83, 0, 69, 0, 45, 0, 255, 255, 0, 0, 0, 255, 160, 128,
-    112, 0, 67, 0, 79, 0, 78, 0, 84, 0, 73, 0, 78, 0, 85, 0, 69, 0, 255, 255,
-};
+// "CONTINUE"
+u16 D_8012F1B0_pauseContinueText[] = { 0xFF00, 0x80A0, 112, 67, 79, 78, 84, 73, 78, 85, 69, 0xFFFF };
+// "QUIT"
+u16 D_8012F1C8_pauseQuitText[] = { 0xFF00, 0x80A0, 132, 81, 85, 73, 84, 0xFFFF };
+// "CONTINUE"
+u16 D_8012F1D8_trainingVsContinueText[] = { 0xFF00, 0x80A0, 112, 67, 79, 78, 84, 73, 78, 85, 69, 0xFFFF };
+// "QUIT"
+u16 D_8012F1F0_trainingQuitText[] = { 0xFF00, 0x80A0, 132, 81, 85, 73, 84, 0xFFFF };
+// "QUIT"
+u16 D_8012F200_vsQuitText[] = { 0xFF00, 0x80A0, 132, 81, 85, 73, 84, 0xFFFF };
+// A menu is a table of words: its item count, then each item's text, then (for a menu whose choice the code acts on)
+// one action per item. Boxing_DrawMenu_801154EC reads an action for every item, so for these menus, which have none,
+// it reads the words of the table that follows (none of them is an option-toggle action, so nothing changes).
+s32 D_8012ED38_pauseMenu[] = { 2, (s32)D_8012F1B0_pauseContinueText, (s32)D_8012F1C8_pauseQuitText };
+s32 D_8012ED44_pauseMenuTraining[] = { 2, (s32)D_8012F1D8_trainingVsContinueText, (s32)D_8012F1F0_trainingQuitText };
+s32 D_8012ED50_pauseMenuVs[] = { 2, (s32)D_8012F1D8_trainingVsContinueText, (s32)D_8012F200_vsQuitText };
+// "-PAUSE-"
+u16 D_8012F198_pauseText[] = { 0xFF03, 0x80A0, 88, 45, 80, 65, 85, 83, 69, 45, 0xFFFF };
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s16 D_80135E34_menuCursor = 0;
@@ -57,13 +68,13 @@ s32 Boxing_PauseMenu_80115728(void) {
 
     switch (D_80135D08_gameFlags & 0x1010) {
     default:
-        tbl = D_8012ED38_pauseMenu;
+        tbl = (u16 *)D_8012ED38_pauseMenu;
         break;
     case BOXING_GAME_TRAINING:
-        tbl = D_8012ED44_pauseMenuTraining;
+        tbl = (u16 *)D_8012ED44_pauseMenuTraining;
         break;
     case 0x1000:
-        tbl = D_8012ED50_pauseMenuVs;
+        tbl = (u16 *)D_8012ED50_pauseMenuVs;
         break;
     }
 

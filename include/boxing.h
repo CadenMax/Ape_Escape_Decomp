@@ -480,7 +480,7 @@ extern char D_80100040_errFmt[];
 #ifndef DECLARES_D_8010004C_cdPrefix
 extern struct CdPath D_8010004C_cdPrefix;
 #endif
-extern u8 D_8012C518_fontGlyphs[];
+extern u8 D_8012C518_fontGlyphs[][6];
 extern BoxingNameplateGlyph D_8012C8F0_nameplateGlyphs[];
 #ifndef DECLARES_D_8012CCF0_basePose
 extern s16 D_8012CCF0_basePose[];
@@ -630,63 +630,63 @@ extern Tex D_80135EA0_textures[];
 #endif
 extern u16 D_80135F98_digitTexUv[];
 extern MATRIX D_801360E0_camMatrix;
-extern BoxingConfetti D_80146100_confetti[];
+extern BoxingConfetti D_80146100_confetti[0x50];
 #ifndef DECLARES_D_80146380_boxers
 extern Boxer D_80146380_boxers[];
 #endif
-extern u32 D_801473D0_hudOts[][0x10];
+extern u32 D_801473D0_hudOts[2][0x10];
 extern MATRIX D_80147450_camMatrix2;
-extern BoxingConfettiShape D_80147470_confettiShapes[];
-extern BoxingLadderSlot D_80147770_ladder[];
-extern u32 D_801477A0_ots[][2][0x400];
+extern BoxingConfettiShape D_80147470_confettiShapes[0x20];
+extern BoxingLadderSlot D_80147770_ladder[6];
+extern u32 D_801477A0_ots[2][2][0x400];
 #ifndef DECLARES_D_8014B7A0_boxerModelBufs
-extern u8 D_8014B7A0_boxerModelBufs[][0x7400];
+extern u8 D_8014B7A0_boxerModelBufs[2][0x7400];
 #endif
 #ifndef DECLARES_D_80159FA0_boxerModelCopies
 extern u8 D_80159FA0_boxerModelCopies[];
 #endif
 #ifndef DECLARES_D_801687C0_bestPowerNum
-extern BoxingNumber D_801687C0_bestPowerNum[];
+extern BoxingNumber D_801687C0_bestPowerNum;
 #endif
-extern DR_MODE D_80168908_tex16DrawModes[];
-extern SPRT D_80168920_bestHitsPanel[];
-extern SPRT D_80168948_bestPowerPanel[];
-extern BoxingParticle D_80168970_particles[];
-extern SPRT D_80168AB0_newRecordSprites[];
+extern DR_MODE D_80168908_tex16DrawModes[2];
+extern SPRT D_80168920_bestHitsPanel[2];
+extern SPRT D_80168948_bestPowerPanel[2];
+extern BoxingParticle D_80168970_particles[8];
+extern SPRT D_80168AB0_newRecordSprites[2];
 #ifndef DECLARES_D_80168AD8_hitsNum
-extern BoxingNumber D_80168AD8_hitsNum[];
+extern BoxingNumber D_80168AD8_hitsNum;
 #endif
-extern POLY_G4 D_80168C20_gaugeNeedlePoly[];
-extern POLY_G4 D_80168C68_bestPowerNeedlePoly[];
+extern POLY_G4 D_80168C20_gaugeNeedlePoly[2];
+extern POLY_G4 D_80168C68_bestPowerNeedlePoly[2];
 #ifndef DECLARES_D_80168CB0_lastPowerNum
-extern BoxingNumber D_80168CB0_lastPowerNum[];
+extern BoxingNumber D_80168CB0_lastPowerNum;
 #endif
-extern DR_MODE D_80168DF8_tex15DrawModes[];
-extern SPRT D_80168E10_hitsPanel[];
-extern SPRT D_80168E38_gaugeDialSprites[];
-extern SPRT D_80168E60_lastPowerPanel[];
+extern DR_MODE D_80168DF8_tex15DrawModes[2];
+extern SPRT D_80168E10_hitsPanel[2];
+extern SPRT D_80168E38_gaugeDialSprites[2];
+extern SPRT D_80168E60_lastPowerPanel[2];
 #ifndef DECLARES_D_80168E88_bestHitsNum
-extern BoxingNumber D_80168E88_bestHitsNum[];
+extern BoxingNumber D_80168E88_bestHitsNum;
 #endif
 #ifndef DECLARES_D_80168FD0_pathBuf
 extern struct CdPath D_80168FD0_pathBuf;
 #endif
-extern s32 D_80169030_deadzoneScale[];
+extern s32 D_80169030_deadzoneScale[0x81];
 #ifndef DECLARES_D_80169238_deadzoneRing
-extern s16 D_80169238_deadzoneRing[][2];
+extern s16 D_80169238_deadzoneRing[0x400][2];
 #endif
 #ifndef DECLARES_D_8016A250_packToc
 extern s32 D_8016A250_packToc;
 #endif
 #ifndef DECLARES_D_8016A3A0_padBufs
-extern PadRecv D_8016A3A0_padBufs[];
+extern PadRecv D_8016A3A0_padBufs[2];
 #endif
-extern DR_ENV D_8016A3E8_drawEnvPrims[];
+extern DR_ENV D_8016A3E8_drawEnvPrims[2];
 extern MinigamePadAct D_8016A468_padAct[];
-extern DISPENV D_8016A478_dispEnvs[];
-extern DR_AREA D_8016A4A0_splitDrawAreas[][2];
-extern DRAWENV D_8016A4D0_drawEnvs[];
-extern DR_OFFSET D_8016A588_splitDrawOffsets[][2];
+extern DISPENV D_8016A478_dispEnvs[2];
+extern DR_AREA D_8016A4A0_splitDrawAreas[2][2];
+extern DRAWENV D_8016A4D0_drawEnvs[2];
+extern DR_OFFSET D_8016A588_splitDrawOffsets[2][2];
 #ifndef DECLARES_D_801FFFFF_heapPanic
 extern struct Panic D_801FFFFF_heapPanic;
 #endif

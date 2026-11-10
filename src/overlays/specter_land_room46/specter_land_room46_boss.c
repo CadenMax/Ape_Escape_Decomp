@@ -145,7 +145,7 @@ extern Room46BossSeeker D_80141D20_seekers[];
 extern Room46BossFlungDriver D_801421C0_flungDriver;
 VECTOR D_80141384_flungDriverScale = { 4096, 4096, 4096, 0 };
 extern u8 D_80141881_bossState;
-extern s32 D_80141870_glowPhase;
+s32 D_80141870_glowPhase;
 u8 D_80141860_bossScale[] = { 0, 32, 0, 0, 0, 32, 0, 0, 0, 32, 0, 0 };
 s16 D_801415E0[] = {
     30, 192, 12079, 48, 0, 43, 37, 110, 110, 110, 40, 2, 2, 9, 512, 256, 250, 20, 512, 256, 35, 60, 64, 19, 256,

@@ -16,6 +16,10 @@ extern void ApplyMatrixSV(MATRIX *, s16 *, SVECTOR *);
 // lives in the image's disassembly.
 s16 D_8012CC70_confettiTriangle[] = { 0, 0, 12, 0, -9, 0, -6, 0, 9, 0, -6, 0 };
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+BoxingConfetti D_80146100_confetti[0x50];
+BoxingConfettiShape D_80147470_confettiShapes[0x20];
+
 void Boxing_InitConfetti_801042F8(void) {
     s16 i;
     s16 j;

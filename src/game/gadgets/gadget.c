@@ -167,8 +167,8 @@ extern IdleAnimBuf *D_800B4E30_idleAnim;
 extern PoseMatTranslations D_800F47F0_poseMats;
 
 // Declared as `GadgetModelRun D_800EC1A0_waterNetModel` (gadget.h declares `GadgetModel D_800EC1A0_waterNetModel`): the
-// shipped code in this file needs it.
-GadgetModelRun D_800EC1A0_waterNetModel;
+// shipped code in this file needs it. Slots 8 to 14 of D_800EC120_gadgetModels.
+extern GadgetModelRun D_800EC1A0_waterNetModel;
 
 void Slingshot_AddLockOn_8007A4EC(s32);
 void Gadget_SaveLoadout_8007CA38(void);
@@ -188,7 +188,7 @@ extern u16 D_800E555E_padRightFlick;
 SVECTOR D_800A5FD0 = { 0, 0, -512, 0 };
 extern SVECTOR *D_800EC13C_timeNetVerts;
 extern GadgetModel D_800EC130_timeNetModel;
-GadgetModel D_800EC170_magicPunchArmModel;
+extern GadgetModel D_800EC170_magicPunchArmModel;
 extern GadgetModel D_800EC1C0_magicPunchFistModel;
 extern s32 D_800EC1F0_waterNetShotModel[];
 extern GadgetModel D_800EC200_captureNetSwimModel;
@@ -204,8 +204,10 @@ CaptureNetJoint D_800B2220_captureNetJoints[] = {
 };
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
-GadgetModel D_800EC180_propellerModel;
-GadgetModel D_800EC240_propellerFlyModel;
+// The gadget model pool (gadget.h). The code binds and walks D_800EC410_game.gadgetModelCount entries, read from the
+// player data file; 24 is the layout's: the pool runs to the next object, D_800EC2A0_player. The slots with names of
+// their own (D_800EC130_timeNetModel .. D_800EC240_propellerFlyModel) are entries of this array, not objects.
+GadgetModel D_800EC120_gadgetModels[24];
 SlingLockOn D_800F5150_slingLockOns[3];
 struct CaptureModel D_800F5170_captureModel;
 GadgetModel D_800F4CF0_itemModels[24];

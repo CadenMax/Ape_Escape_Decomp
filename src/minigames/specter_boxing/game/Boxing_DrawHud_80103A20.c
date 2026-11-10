@@ -2,6 +2,14 @@
 #include "boxer.h"
 #include "boxing.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+// The boxers' names by boxer id (0x14 of them).
+u8 *D_8012F044_boxerNames[20] = {
+    (u8 *)"BRUNO", (u8 *)"FUMP", (u8 *)"DON", (u8 *)"HENRI", (u8 *)"FRANK", (u8 *)"NAZZ", (u8 *)"RAGE", (u8 *)"BIFF",
+    (u8 *)"ALI", (u8 *)"KING", (u8 *)"PUNCH", (u8 *)"MARVIE", (u8 *)"SUGAZ", (u8 *)"BAZ", (u8 *)"TY", (u8 *)"SKIP",
+    (u8 *)"GLOVE", (u8 *)"BULLY", (u8 *)"DUFF", (u8 *)"HITMAN",
+};
+
 typedef struct {
     s16 posCmd;                         // 0xFF03 (-0xFD): text code FF0n = set position from the next two halfwords, then clut + n
     s16 x;                              // text x (centring flags in bits 14/15)

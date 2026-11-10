@@ -1,12 +1,6 @@
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_D_8016A3A0_padBufs
 #include "ctx.h"
 #include "pad.h"
 #include "boxing.h"
-
-// Declared as `PadRecv D_8016A3A0_padBufs[2]` (boxing.h declares `PadRecv D_8016A3A0_padBufs[]`): the shipped code in
-// this file needs it.
-extern PadRecv D_8016A3A0_padBufs[2];
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.

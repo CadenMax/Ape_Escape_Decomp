@@ -34,15 +34,17 @@ s16 D_80135D9C_roundScores[4] = { 0 };
 u16 D_8012EEE0_introAnimScript[] = {
     15, 0, 0, 80, 0, 10, 48, 17, 50, 17, 50, 13, 44, 17, 50, 10, 40, 10, 32, 0xFFFD,
 };
-extern u16 func_8012EF08[];
-u16 D_8012EF4C_decisionLossCloseScript[] = { 15, 0, 0, 120, 0x800, 10, 40, 10, 42, 10 };
+u16 D_8012EF08[] = { 15, 0, 0, 80, 0, 10, 48, 13, 44, 17, 50, 13, 44, 10, 40, 10, 32, 0xFFFD };
+u16 D_8012EF4C_decisionLossCloseScript[] = { 15, 0, 0, 120, 0x800, 10, 40, 10, 42, 10, 44, 15, 48, 0x8100 };
 u16 D_8012EF68_decisionLossScriptA[] = { 15, 0, 0, 120, 0x800, 10, 40, 10, 40, 10, 40, 16, 48, 0x8100 };
-u16 D_8012EF84_decisionLossScriptB[] = { 15, 0, 0, 120, 0x800, 10, 44, 10, 44, 10 };
+u16 D_8012EF84_decisionLossScriptB[] = { 15, 0, 0, 120, 0x800, 10, 44, 10, 44, 10, 44, 16, 48, 0x8100 };
 u16 D_8012EF2C_decisionWinScript[] = { 15, 0, 0, 120, 0x800, 10, 42, 10, 42, 10, 42, 11, 48, 12, 48, 0xFFFD };
-u16 D_8012EFA0_koWinScript[] = { 0, 0x8000, 11, 48, 12, 48, 0xFFFD, 0 };
-extern u16 D_8012EFB0_koWinAltHeadScript[]; // koWinScript's moves (anims 11, 12) with altHeadIndex 1 (command 0x8001); the KO winner's script when its gloveGapLevel is 1..0x20
-extern u16 D_8012EFC0_koWinCrouchScript[];
-extern u16 D_8012EFD0_koWinJumpScript[];
+// The scripts end at their 0x8100 (stop) or 0xFFFD (loop back) command; a zero after one is alignment padding (the
+// script reader never reaches it).
+u16 D_8012EFA0_koWinScript[] = { 0, 0x8000, 11, 48, 12, 48, 0xFFFD };
+u16 D_8012EFB0_koWinAltHeadScript[] = { 0, 0x8001, 11, 48, 12, 48, 0xFFFD }; // koWinScript's moves (anims 11, 12) with altHeadIndex 1 (command 0x8001); the KO winner's script when its gloveGapLevel is 1..0x20
+u16 D_8012EFC0_koWinCrouchScript[] = { 0, 0x8001, 19, 40, 20, 48, 0xFFFD };
+u16 D_8012EFD0_koWinJumpScript[] = { 0, 0x8001, 18, 38, 0xFFFD };
 u16 D_8012F0B4_winnerText[] = { 0xFF00, 0x80A0, 80, 87, 105, 110, 110, 101, 114, 0xFFFF };
 extern u16 func_8012F0C8[];
 
@@ -81,10 +83,10 @@ s16 Boxing_RunMatch_801158F8(void) {
     d = r - 0x100;
     k = d & 1;
     D_8012EEE0_introAnimScript[4] = r + 0x700;
-    func_8012EF08[4] = 0x800 - d;
+    D_8012EF08[4] = 0x800 - d;
     Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[k], D_8012EEE0_introAnimScript);
     k ^= 1;
-    Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[k], func_8012EF08);
+    Boxing_StartAnimScript_8010A3CC(&D_80146380_boxers[k], D_8012EF08);
     D_80135D1A_sceneTimer = 0;
     Boxing_ResetCameraSweep_80110388();
 

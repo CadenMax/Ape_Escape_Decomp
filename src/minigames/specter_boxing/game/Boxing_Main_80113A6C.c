@@ -4,7 +4,6 @@
 #define DECLARES_D_80135E2C_padState
 #define DECLARES_D_80135D84_anims
 #define DECLARES_D_80135E20_loadedModel
-#define DECLARES_D_8016A3A0_padBufs
 #define DECLARES_VSyncCallback
 #include "ctx.h"
 #include "boxer.h"
@@ -36,10 +35,6 @@ s32 *D_80135D84_anims = 0;
 // Declared as `s16 D_80135E20_loadedModel[2]` (boxing.h declares `s16 D_80135E20_loadedModel`): the shipped code in
 // this file needs it.
 s16 D_80135E20_loadedModel[2] = { 0 };
-
-// Declared as `PadRecv D_8016A3A0_padBufs[2]` (boxing.h declares `PadRecv D_8016A3A0_padBufs[]`): the shipped code in
-// this file needs it.
-extern PadRecv D_8016A3A0_padBufs[2];
 
 // Declared as `void *VSyncCallback(void *)` (libetc.h declares `int VSyncCallback(void (*f)(void))`): the shipped code
 // in this file needs it.
@@ -105,6 +100,14 @@ s16 D_80135E2A_cpuStrength = 0;
 volatile u16 D_80135E30_vsyncFlags = 0;
 s16 D_80135E48_player1Boxer = 0;
 s16 D_80135E4C_player2Boxer = 0;
+u32 D_801473D0_hudOts[2][0x10];
+u32 D_801477A0_ots[2][2][0x400];
+PadRecv D_8016A3A0_padBufs[2];
+DR_ENV D_8016A3E8_drawEnvPrims[2];
+DISPENV D_8016A478_dispEnvs[2];
+DR_AREA D_8016A4A0_splitDrawAreas[2][2];
+DRAWENV D_8016A4D0_drawEnvs[2];
+DR_OFFSET D_8016A588_splitDrawOffsets[2][2];
 
 static inline void setbank(s16 i, s16 v) {
     if (D_80135E20_loadedModel[i] != v) {

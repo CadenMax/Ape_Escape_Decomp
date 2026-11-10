@@ -47,9 +47,9 @@ void Boxing_DrawTrainingHud_8010EAFC(s32 unused) {
     AddPrim(D_80135D50_hudOt + 0xD, &D_80168E60_lastPowerPanel[D_80135D98_bufIdx]);
     AddPrim(D_80135D50_hudOt + 0xD, &D_80168E10_hitsPanel[D_80135D98_bufIdx]);
     AddPrim(D_80135D50_hudOt + 0xD, &D_80168908_tex16DrawModes[D_80135D98_bufIdx]);
-    draw_num(D_801687C0_bestPowerNum, 0xEC, 0xC8, D_80135C44_powerDigitWidths);
-    draw_num(D_80168E88_bestHitsNum, 0xEC, 0xE4, D_80135C48_hitsDigitWidths);
-    draw_num(D_80168CB0_lastPowerNum, 0x14, 0xC8, D_80135C44_powerDigitWidths);
-    draw_num(D_80168AD8_hitsNum, 0x14, 0xE4, D_80135C48_hitsDigitWidths);
+    draw_num(&D_801687C0_bestPowerNum, 0xEC, 0xC8, D_80135C44_powerDigitWidths);
+    draw_num(&D_80168E88_bestHitsNum, 0xEC, 0xE4, D_80135C48_hitsDigitWidths);
+    draw_num(&D_80168CB0_lastPowerNum, 0x14, 0xC8, D_80135C44_powerDigitWidths);
+    draw_num(&D_80168AD8_hitsNum, 0x14, 0xE4, D_80135C48_hitsDigitWidths);
     AddPrim(D_80135D50_hudOt + 0xD, &D_80168DF8_tex15DrawModes[D_80135D98_bufIdx]);
 }

@@ -12,11 +12,11 @@ extern void LoadImage(RECT *, u16 *);
 
 // Declared as `DISPENV D_80179C58_dispEnvs[2]` (ski.h declares `DISPENV D_80179C58_dispEnvs[]`): the shipped code in
 // this file needs it.
-extern DISPENV D_80179C58_dispEnvs[2];
+DISPENV D_80179C58_dispEnvs[2];
 
 // Declared as `DRAWENV D_80179C80_drawEnvs[2]` (ski.h declares `DRAWENV D_80179C80_drawEnvs[]`): the shipped code in
 // this file needs it.
-extern DRAWENV D_80179C80_drawEnvs[2];
+DRAWENV D_80179C80_drawEnvs[2];
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
@@ -27,6 +27,12 @@ s32 D_801383C4_menuBgColors[] = {
     2097176, 40, 0, 16253034, 5243063, 8912960, 4784133, 3670100, 7864352, 5243135, 5242992, 8912960, 3801224,
     2621485, 6291472, 2097176, 40, 0,
 };
+
+// Data other files use too (declared in their headers), defined in the file that owns it.
+TILE D_80141E10_menuBgEdgeTiles[2];
+SPRT D_8015EE68_menuBgSprites[2][24];
+DR_MODE D_8016F240_menuBgDrawModes[2];
+TILE D_8016F268_menuBgPanelTiles[2];
 
 typedef struct {
     s16 r0, g0, b0, r1, g1, b1;

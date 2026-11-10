@@ -20,14 +20,27 @@ extern SVECTOR D_80135D40_camRot;
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 extern s8 *D_8012D0E8_adviceDemoScripts[];
-extern u8 *D_8012D034_adviceText[];
-u8 D_8012F478_pressToReturnText[] = {
-    3, 255, 146, 0, 208, 0, 80, 0, 114, 0, 101, 0, 115, 0, 115, 0, 3, 255, 188, 0, 226, 0, 116, 0, 111, 0, 95, 0,
-    114, 0, 101, 0, 116, 0, 117, 0, 114, 0, 110, 0, 255, 255, 0, 0, 3, 255, 160, 0, 48, 0, 91, 0, 49, 0, 93, 0, 0,
-    255, 134, 0, 74, 0, 80, 0, 114, 0, 101, 0, 115, 0, 115, 0, 95, 0, 117, 0, 112, 0, 95, 0, 116, 0, 111, 0, 0,
-    255, 134, 0, 92, 0, 112, 0, 117, 0, 110, 0, 99, 0, 104, 0, 1, 255, 134, 0, 110, 0, 80, 0, 117, 0, 108, 0, 108,
-    0, 95, 0, 100, 0, 111, 0, 119, 0, 110, 0, 95, 0, 102, 0, 105, 0, 114, 0, 115, 0, 116, 0, 0, 255, 134, 0, 128,
-    0, 97, 0,
+// "Press to_return"
+u16 D_8012F478_pressToReturnText[] = { 0xFF03, 146, 208, 80, 114, 101, 115, 115, 0xFF03, 188, 226, 116, 111, 95, 114,
+    101, 116, 117, 114, 110, 0xFFFF };
+// "[1] Press_up_to punch Pull_down_first and_up_to punch_harder."
+u16 D_8012F4A4_advicePage1Text[] = { 0xFF03, 160, 48, 91, 49, 93, 0xFF00, 134, 74, 80, 114, 101, 115, 115, 95, 117, 112,
+    95, 116, 111, 0xFF00, 134, 92, 112, 117, 110, 99, 104, 0xFF01, 134, 110, 80, 117, 108, 108, 95, 100, 111, 119, 110,
+    95, 102, 105, 114, 115, 116, 0xFF00, 134, 128, 97, 110, 100, 95, 117, 112, 95, 116, 111, 0xFF00, 134, 146, 112, 117,
+    110, 99, 104, 95, 104, 97, 114, 100, 101, 114, 46, 0xFFFF };
+// "[2] Pull_down_to guard."
+u16 D_8012F53C_advicePage2Text[] = { 0xFF03, 160, 48, 91, 50, 93, 0xFF00, 134, 74, 80, 117, 108, 108, 95, 100, 111, 119,
+    110, 95, 116, 111, 0xFF00, 134, 92, 103, 117, 97, 114, 100, 46, 0xFFFF };
+// "[3] Move_left_or right_to_sway."
+u16 D_8012F57C_advicePage3Text[] = { 0xFF03, 160, 48, 91, 51, 93, 0xFF00, 134, 74, 77, 111, 118, 101, 95, 108, 101, 102,
+    116, 95, 111, 114, 0xFF00, 134, 92, 114, 105, 103, 104, 116, 95, 116, 111, 95, 115, 119, 97, 121, 46, 0xFFFF };
+// "[4] To_punch consecutively, the_right timing_is important."
+u16 D_8012F5CC_advicePage4Text[] = { 0xFF03, 160, 48, 91, 52, 93, 0xFF00, 134, 74, 84, 111, 95, 112, 117, 110, 99, 104,
+    0xFF00, 134, 92, 99, 111, 110, 115, 101, 99, 117, 116, 105, 118, 101, 108, 121, 44, 0xFF01, 134, 110, 116, 104, 101,
+    95, 114, 105, 103, 104, 116, 0xFF01, 134, 128, 116, 105, 109, 105, 110, 103, 95, 105, 115, 0xFF01, 134, 146, 105,
+    109, 112, 111, 114, 116, 97, 110, 116, 46, 0xFFFF };
+u16 *D_8012D034_adviceText[] = {
+    D_8012F4A4_advicePage1Text, D_8012F53C_advicePage2Text, D_8012F57C_advicePage3Text, D_8012F5CC_advicePage4Text,
 };
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
@@ -37,7 +50,17 @@ typedef struct {
     u32 a, b, c;
 } Spr;
 
-extern s8 D_8012D044[], D_8012D058[], D_8012D06C[], D_8012D094[];
+// The advice pages' demo inputs, played on the boxer: 5-byte frames {frames to hold, the 4 stick values}; a frame
+// count of 0 starts a 2-byte control {0, k}: k = -1 stops the flashing sprite drawn at (0x2D, 0x90), another negative
+// k starts it, k >= 0 jumps to byte k of the script (each ends with such a jump; the zero bytes after it are padding).
+s8 D_8012D044[] = { 40, -16, -60, 16, -60, 20, 16, 56, 16, -60, 100, -16, -60, -12, 60, 0, 5 };
+s8 D_8012D058[] = { 20, 8, -60, -8, -60, 30, 12, -60, -6, -60, 40, 8, -60, -10, -60, 0, 0 };
+s8 D_8012D06C[] = { 50, -8, -60, 8, -60, 10, 0, -60, 24, -60, 16, -52, -32, -52, -32, 4, 0, -60, 0, -60, 16, 52, -32,
+    52, -32, 4, 0, -60, 0, -60, 16, -24, -32, -24, -32, 0, 0 };
+s8 D_8012D094[] = { 60, -16, -60, 16, -60, 0, -2, 10, 16, 56, 16, -60, 8, -16, -60, -12, 60, 11, 16, 56, 16, -60, 10,
+    -16, -60, -12, 60, 8, 16, 56, 16, -60, 11, -16, -60, -12, 60, 9, 16, 56, 16, -60, 10, -16, -60, -12, 60, 40, -16,
+    -60, 16, -60, 0, -1, 20, -16, -60, 16, -60, 18, 24, 56, 24, -60, 20, -16, -60, -12, 60, 18, 24, 56, 16, -60, 18,
+    -16, -60, -12, 60, 0, 0 };
 s8 *D_8012D0E8_adviceDemoScripts[] = { D_8012D044, D_8012D058, D_8012D06C, D_8012D094 };
 
 void Boxing_AdviceScreen_8010FAD8(void) {

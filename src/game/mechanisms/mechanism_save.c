@@ -51,7 +51,9 @@ s32 Mechanism_SaveState_8005B150(s32 id, Mechanism *src);
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 MechanismSave D_800B90F0_mechanismSaves[64];
-extern MechanismHandler D_800AF930[];
+// The main EXE's own handler table (D_800AF948_mechanismTables[1]): the message object, then the init = 0 entry that
+// ends a table.
+MechanismHandler D_800AF930[] = { { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 }, { 0 } };
 MechanismHandler *D_800AF948_mechanismTables[] = {
     0, D_800AF930, (MechanismHandler *)0x8013F26C, (MechanismHandler *)0x801410D0, (MechanismHandler *)0x801410F4,
     (MechanismHandler *)0x80141118, (MechanismHandler *)0x80142774, (MechanismHandler *)0x8014278C,

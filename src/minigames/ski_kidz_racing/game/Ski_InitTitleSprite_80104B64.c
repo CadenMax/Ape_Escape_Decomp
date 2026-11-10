@@ -8,6 +8,10 @@
 // int dtd, int tpage, RECT *tw)): the shipped code in this file needs it.
 extern void SetDrawMode(DrMode *, s32, s32, s32, s32);
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+DrMode D_80142BC8_titleDrawModes[2];
+SPRT D_80142BE0_titleSprites[2];
+
 void Ski_InitTitleSprite_80104B64(void) {
     s16 i;
     SPRT *p;

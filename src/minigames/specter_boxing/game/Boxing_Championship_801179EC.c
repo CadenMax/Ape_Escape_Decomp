@@ -5,6 +5,7 @@
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s16 D_80135E46_ladderPlace = 0;
+BoxingLadderSlot D_80147770_ladder[6];
 
 s16 Boxing_Championship_801179EC(void) {
     BoxingLadderSlot *rec;

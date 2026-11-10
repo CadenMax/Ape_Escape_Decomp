@@ -35,7 +35,7 @@ s32 D_80136B4C_page = 0;
 s32 D_80136B50_menuRow = 0;
 u8 D_80136AA0_strMainMenu[] = "`4Sound Test Main Menu\n";
 u8 D_80136AB8_strFmtS[] = "%s";
-extern s32 D_80136FC4_menuItems[];
+char *D_80136FC4_menuItems[3] = { "RETURN", "COMMON", "SIGHT" };
 s32 D_80136B44_seId = 0;
 s32 D_80136B48_bgmMuted = 0;
 Rec D_80136B54_sightSets[] = {

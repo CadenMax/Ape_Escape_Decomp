@@ -25,8 +25,17 @@ extern u8 D_80159FA0_boxerModelCopies[][0x7400];
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u16 D_8012ED68_vsRetryMenu[];
-extern u16 D_8012ED5C_trainingRetryMenu[];
+// "RETRY"
+u16 D_8012F210_retryText[] = { 0xFF00, 0x80A0, 92, 82, 69, 84, 82, 89, 0xFFFF };
+// "QUIT"
+u16 D_8012F224_trainingRetryQuitText[] = { 0xFF00, 0x80A0, 118, 81, 85, 73, 84, 0xFFFF };
+// "QUIT"
+u16 D_8012F234_vsRetryQuitText[] = { 0xFF00, 0x80A0, 118, 81, 85, 73, 84, 0xFFFF };
+// A menu is a table of words: its item count, then each item's text, then (for a menu whose choice the code acts on)
+// one action per item. Boxing_DrawMenu_801154EC reads an action for every item, so for these menus, which have none,
+// it reads the words of the table that follows (or the title menus) (none of them is an option-toggle action, so nothing changes).
+s32 D_8012ED5C_trainingRetryMenu[] = { 2, (s32)D_8012F210_retryText, (s32)D_8012F224_trainingRetryQuitText };
+s32 D_8012ED68_vsRetryMenu[] = { 2, (s32)D_8012F210_retryText, (s32)D_8012F234_vsRetryQuitText };
 
 s16 Boxing_RunGame_80116FCC(s16 arg) {
     s16 i;
@@ -134,7 +143,7 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
 
         do {
             D_80135E18_frameFunc();
-        } while (menu_step(D_8012ED68_vsRetryMenu, 1) == 0);
+        } while (menu_step((u16 *)D_8012ED68_vsRetryMenu, 1) == 0);
 
         if (D_80135E34_menuCursor == 0) {
             ret = -2;
@@ -151,7 +160,7 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
 
         do {
             Boxing_FightFrame_8011493C();
-        } while (menu_step(D_8012ED5C_trainingRetryMenu, 1) == 0);
+        } while (menu_step((u16 *)D_8012ED5C_trainingRetryMenu, 1) == 0);
 
         if (D_80135E34_menuCursor == 0) {
             ret = -2;

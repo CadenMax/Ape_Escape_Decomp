@@ -3,6 +3,11 @@
 #include "libgpu.h"
 #include "ski.h"
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+SPRT_8 D_80140D30_textGlyphs[2][0x80];
+SPRT D_801420C8_propTextSprites[2][0x40];
+DR_MODE D_8015F228_textDrawModes[2];
+
 void Ski_InitTextSprites_801012E8(void) {
     s16 i;
     s16 j;

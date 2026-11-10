@@ -54,7 +54,7 @@ extern s32 D_8014037C_charSelectPack __attribute__((section(".data")));
 
 // Declared as `PadRecv D_80179BD0_padBufs[2]` (ski.h declares `PadRecv D_80179BD0_padBufs[]`): the shipped code in this
 // file needs it.
-extern PadRecv D_80179BD0_padBufs[2];
+PadRecv D_80179BD0_padBufs[2];
 
 // Declared as `s32 D_80140348_replayOt2Buf` (ski.h declares `u8 *D_80140348_replayOt2Buf`): the shipped code in this
 // file needs it.

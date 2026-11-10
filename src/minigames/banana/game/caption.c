@@ -22,7 +22,10 @@ extern void __builtin_delete(void);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u8 D_80100198_captionVtable[];
+// The class's vtable, beside its key function (the destructor, the class's only virtual function).
+BananaVtableSlot D_80100198_captionVtable[] = {
+    { 0 }, { 0, 0, (void (*)(void *, s32))Banana_CaptionDestroy_80106610 },
+};
 
 BananaCaption *Banana_CaptionCreate_801065F4(BananaCaption *self) {
     self->vtable = D_80100198_captionVtable;

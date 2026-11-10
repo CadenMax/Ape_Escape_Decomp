@@ -5,7 +5,7 @@
 
 // Declared as `Vec2s D_80169238_deadzoneRing[]` (boxing.h declares `s16 D_80169238_deadzoneRing[][2]`): the shipped
 // code in this file needs it.
-extern Vec2s D_80169238_deadzoneRing[];
+Vec2s D_80169238_deadzoneRing[0x400];
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
@@ -21,6 +21,7 @@ s16 D_8012E354_sinTable[] = {
     659, 664, 669, 674, 678, 683, 688, 692,
 };
 s16 D_80135E08_deadzoneInner = 0;
+s32 D_80169030_deadzoneScale[0x81];
 
 void Boxing_InitStickTables_80110E80(s16 a, s16 b) {
     s16 i;

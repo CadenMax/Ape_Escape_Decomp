@@ -43,7 +43,7 @@ u8 D_80141B00_type3DLandRings[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 0, 0,
     0, 40, 0, 60, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
-extern s32 D_80141BA8_type34Se[];
+s32 D_80141BA8_type34Se[2] = { 182, 183 };
 
 typedef struct SPad {
     u16 eyeTargetX;                     // eye target x (Camera_EaseEye_80047484 reads scratchpad +0)

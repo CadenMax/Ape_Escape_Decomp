@@ -31,19 +31,30 @@ typedef struct {
 // lives in the image's disassembly.
 extern u8 *D_80135C4C_strAdviceReturn[2];
 s16 D_8012CFFC_carouselSpin[] = { 0, -3, -5, -1, 4, 10, 17, 25, 34, 44, 55, 67, 80, 94, 109, 125, 128, 0 };
+// "No analog controller": the whole record, to its 0xFFFF end.
 Txt D_8012F440_noAnalogText[] = {
-    { -175, 0 }, { -253, -32640 }, { 80, 78 }, { 111, 32 }, { 97, 110 }, { 97, 108 }, { 111, 103 },
-    { -253, -32576 }, { 100, 99 }, { 111, 110 },
+    { -175, 0 }, { -253, -32640 }, { 80, 78 }, { 111, 32 }, { 97, 110 }, { 97, 108 }, { 111, 103 }, { -253, -32576 },
+    { 100, 99 }, { 111, 110 }, { 116, 114 }, { 111, 108 }, { 108, 101 }, { 114, -1 },
 };
-extern u8 D_8012F27C[], D_8012F29C[], D_8012F2B4[];
-u8 *D_8012D020_modeNames[] = { D_8012F27C, D_8012F29C, D_8012F2B4 };
+// "CHAMPIONSHIP"
+u16 D_8012F27C_championshipText[] = { 0xFF00, 0x80A0, 164, 67, 72, 65, 77, 80, 73, 79, 78, 83, 72, 73, 80, 0xFFFF };
+// "VS MODE"
+u16 D_8012F29C_vsModeText[] = { 0xFF00, 0x80A0, 164, 86, 83, 32, 77, 79, 68, 69, 0xFFFF };
+// "TRAINING"
+u16 D_8012F2B4_trainingText[] = { 0xFF00, 0x80A0, 164, 84, 82, 65, 73, 78, 73, 78, 71, 0xFFFF };
+u8 *D_8012D020_modeNames[] = {
+    (u8 *)D_8012F27C_championshipText, (u8 *)D_8012F29C_vsModeText, (u8 *)D_8012F2B4_trainingText,
+};
 extern s16 D_8012D02C_modeActions[];
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s16 D_80135DD4_modeSelectCursor = 0;
 
-extern u8 D_8012F2CC[], D_8012F2E0[];
-u8 *D_80135C4C_strAdviceReturn[2] = { D_8012F2CC, D_8012F2E0 };
+// "ADVICE"
+u16 D_8012F2CC_modeAdviceText[] = { 0xFF00, 0x80A0, 186, 65, 68, 86, 73, 67, 69, 0xFFFF };
+// "RETURN"
+u16 D_8012F2E0_modeReturnText[] = { 0xFF00, 0x80A0, 208, 82, 69, 84, 85, 82, 78, 0xFFFF };
+u8 *D_80135C4C_strAdviceReturn[2] = { (u8 *)D_8012F2CC_modeAdviceText, (u8 *)D_8012F2E0_modeReturnText };
 
 s16 Boxing_ModeSelect_8010F348(s16 initial) {
     u8 *bufs[6];

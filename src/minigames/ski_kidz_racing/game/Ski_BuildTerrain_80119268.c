@@ -56,6 +56,10 @@ static inline void nrm(s32 ax, s32 az, s32 bx, s32 by, s32 bz, s32 ay) {
     }
 }
 
+// Data other files use too (declared in their headers), defined in the file that owns it.
+u8 D_801458C0_terrainShades[256][256];
+s8 D_8015F240_heightMap[256][256];
+
 void Ski_BuildTerrain_80119268(u8 *data, s32 unused, s16 flag) {
     Vec n[4];
     s16 ox;
