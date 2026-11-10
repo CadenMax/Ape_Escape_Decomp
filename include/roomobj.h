@@ -285,7 +285,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // game updates every second VSync; cookies held at 5, no pad input; the handler tables read from RAM). Values of other
 // handlers stay numbers.
 // FloorSwitch_Init_80090684 / FloorSwitch_Update_80090740 (main EXE). exp-r25-mech-0e (room 0x0E): Spike placed 100
-// above entry 7's room object at VSync 10, above a falling floor at 150, above entry 8's at 800.
+// above entry 7's room object at VSync 10, above a falling floor (entry 13) at 150, above entry 10's at 450 (while the
+// room was restarting after his fall, so nothing was seen there) and above entry 8's at 800.
 #define MECH_FLOORSWITCH_UP 0           // at load; entry 7 again at 153, 3 VSyncs after Spike was placed elsewhere
 #define MECH_FLOORSWITCH_PRESSED 1      // entry 7 from 27 (Spike on it from his landing), entry 8 from 814; the code
                                         // triggers entry unkC and swaps the mesh on each change

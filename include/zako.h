@@ -694,29 +694,29 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x13 in Icicle Cave (ZakoAI_Type13_* of bns.050800), room 0x1E slot 5, Spike placed at it + (700, 0, 0) at
 // load (exp-r24-z13-near): 2 -> 3 -> 4 -> 1. In the game a blue bird. Frozen Ocean's copy (bns.04B800) was run too, room
 // 0x1D slot 9, Spike placed at it + (700, 0, 0) at load (exp-r24-z13fo-near): 1 (3-10) -> 2 (11-58, wings spread at
-// 43) -> 3 (59-78, pointing down at 63 and 71; y from -1256 to -983) -> 4 (79-360) -> 1 (from 361 to the end, 500).
+// 43) -> 3 (59-78, pointing down at 63 and 71; y from -1256 to -1033) -> 4 (79-360) -> 1 (from 361 to the end, 503).
 // Monkey Hot Springs' copy was not run. 5 (after a knock-back, code) was not reached in either.
-#define ZAKO_T13_STATE_CIRCLE 1     // glides about (from 310 to the end, 600)
+#define ZAKO_T13_STATE_CIRCLE 1     // glides about (from 310 to the end, 603)
 #define ZAKO_T13_STATE_WIND_UP 2    // hovers facing Spike with its wings spread (4-51)
 #define ZAKO_T13_STATE_DIVE 3       // swoops down at him: y from -3528 to -2002 (52-105; y grows downward)
-#define ZAKO_T13_STATE_RETURN 4     // flies back up, to y -3116 (106-309)
+#define ZAKO_T13_STATE_RETURN 4     // flies back up, to y -3108 (106-309)
 // Type 0x12 in Icicle Cave only (ZakoAI_Type12_* of bns.050800), room 0x1F slot 4, Spike placed at it + (400, 0, 0) at
 // load, where the screenshots show him on a wire fence (exp-r24-z12-near): 1 -> 3 -> 4 -> 5 -> 1, then 1 and 3 by
 // turns every 4 VSyncs to the end. In the game a jellyfish. 2 from exp-r24-z12-far (the same slot, Spike placed at it +
 // (3000, 0, 0) at load, screenshots every 2 VSyncs): 1 -> 2 -> 1 -> 2.
 #define ZAKO_T12_STATE_HOVER 1      // floats near home (3-9; in -z12-far 3-106 and 139-286)
 #define ZAKO_T12_STATE_SPARK 2      // -z12-far: its head drawn white at 121 and 125, thin blue-white zigzag lines about its
-                                    // tentacles at 115-135 (107-138 and from 287 to the end, 300)
+                                    // tentacles at 115-135 (107-138 and from 287 to the end, 303)
 #define ZAKO_T12_STATE_CHASE 3      // drifts toward Spike (10-42)
 #define ZAKO_T12_STATE_ZAP 4        // beside him with thin blue-white zigzag lines around it (43-105; screenshots 71, 103)
 #define ZAKO_T12_STATE_REST 5       // floats near him with no lines at screenshot 151 (106-230)
 // Type 0x38 in Frozen Ocean (ZakoAI_Type38_* of bns.04B800), room 0x1D slot 6, Spike placed at it + (700, 0, 0) at
 // load (exp-r24-z38f-near): 2 -> 3 -> 4 -> 3 -> 5 -> 1. In the game a snowman with a bucket for a hat. Monkey Hot
 // Springs' copy (bns.056000) was run too, room 0x21 slot 8, Spike placed at it + (700, 0, 0) at load
-// (exp-r24-z38m-near): the same chain (2 3-74, 3 75-214, 4 215-277, 3 278-447, 5 448-495, 1 from 496 to the end, 600),
+// (exp-r24-z38m-near): the same chain (2 3-74, 3 75-214, 4 215-277, 3 278-447, 5 448-495, 1 from 496 to the end, 603),
 // a snowman again, Spike lying on the snow at 271 and 303, the bucket alone at 503-591. Icicle Cave's copy is in no
 // slot of the room 0x1E-0x20 scenes and was not run. Ticks below are Frozen Ocean's.
-#define ZAKO_T38_STATE_BURIED 1     // only the bucket and two blue hands on the snow (from 489 to the end, 600)
+#define ZAKO_T38_STATE_BURIED 1     // only the bucket and two blue hands on the snow (from 489 to the end, 603)
 #define ZAKO_T38_STATE_RISE 2       // rises out of the snow into a snowman (3-72; bucket only at 23, standing at 63)
 #define ZAKO_T38_STATE_HOP 3        // hops at Spike, in the air over its shadow at 111 (73-206, 269-440)
 #define ZAKO_T38_STATE_RETREAT 4    // after reaching him: beside him at 231, Spike lying on the snow at 263 (207-268)
@@ -724,7 +724,8 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x4E in Jungle River (ZakoAI_Type4E_* of bns.037800, the tree with two leaf-ball parts of type 0x50), room 0x07
 // slot 0 (exp-r24-z4e-wake): Spike placed at it + (0, -64, 700) at load and its monkeySignal written 1 once at load, as
 // round 4's setup, in place of a monkey entering its node; screenshots every 6 VSyncs with the camera held on it, to
-// 900. 1 -> 2 -> 3 -> 4 -> 8 -> 4 -> 8. 5, 6, 7 and 9 (part hits, defeat, code) were not reached.
+// the record's end (tick 907). 1 -> 2 -> 3 -> 4 -> 8 -> 4 -> 8. 5, 6, 7 and 9 (part hits, defeat, code) were not
+// reached.
 #define ZAKO_T4E_STATE_DORMANT 1    // at load, until the signal (code); left 1 VSync after the write
 #define ZAKO_T4E_STATE_WAKE 2       // 4-120: its anim 0 plays, the leaf balls still up by the canopy (43, 103)
 #define ZAKO_T4E_STATE_PRE_BLOW 3   // 121-142: a leaf ball lowered in front of the trunk (127)
@@ -767,20 +768,21 @@ extern s8 D_800E78AC_zakoValue2;
 // entering its node, camera held on it in 2-4 (from the chunk after each state began), screenshots every 20 VSyncs
 // there and at each state change. 1 -> 2 -> 3 -> 4 -> 1. Its other copies (Icicle Cave, Jungle River, Primitive Beach,
 // Specter's Factory, Specter Land) were not run.
-#define ZAKO_T19_STATE_IDLE 1       // a red patterned top over its ring (screenshot 647; from 642 to the end, 1400); until
+#define ZAKO_T19_STATE_IDLE 1       // a red patterned top over its ring (screenshot 647; from 642 to the end, 1402); until
                                     // the signal (from the code)
 #define ZAKO_T19_STATE_OPENING 2    // 4-21; from the code its anim 1 plays and collision goes on. Not on camera: its one
                                     // screenshot (7) was taken before the hold began
-#define ZAKO_T19_STATE_LIGHT 3      // the ring open with nothing above it (27), then white light above it (107, 407);
-                                    // 22-623 (a 300-frame count from the code)
+#define ZAKO_T19_STATE_LIGHT 3      // the ring open with nothing above it (27), then white light above it (47-587,
+                                    // e.g. 107, 407), none again at 607; 22-623 (a 300-frame count from the code)
 #define ZAKO_T19_STATE_CLOSING 4    // the ring open, no light (627); 624-641, then ZAKO_T19_STATE_IDLE
 // Type 0x28 in Raining Lake only (ZakoAI_Type28_* of bns.030000), room 0x02 slot 1 (exp-r25-z28rl-near): Spike placed at
 // it + (800, 0, 0) at load, no pad input, camera held on it in 3, 4 and 6, screenshots every 4 VSyncs there. In the game
 // a green plant. 1 -> 3 -> 4 -> 6 -> 1. Its copies in Dinosaur Valley, Primitive Ocean and Dexter's Island were not run.
-#define ZAKO_T28_STATE_HIDDEN 1     // a dark spot with a small sprout (419); 3-263, and from 416 to the end (900) once its
+#define ZAKO_T28_STATE_HIDDEN 1     // a dark spot with a small sprout (419); 3-263, and from 416 to the end (904) once its
                                     // shot had knocked Spike away
 #define ZAKO_T28_STATE_EMERGE 3     // grows out of the ground (291), then a larger plant (323); 264-339
-#define ZAKO_T28_STATE_FIRE 4       // a line of green puffs from it toward Spike (391, 395); 340-393
+#define ZAKO_T28_STATE_FIRE 4       // a line of green puffs from it toward Spike (391; at 395, after 6
+                                    // began, the puffs are still in the air); 340-393
 #define ZAKO_T28_STATE_SINK 6       // shrinks into the ground inside a white flash (403, 415); 394-415, entered the VSync its
                                     // shot hit Spike (its contact kind 6 at 393, player state 0x1D at 394)
 // Type 0x67 in Dark Ruins only (ZakoAI_Type67_* of bns.03E000, the splitting enemy; a 0x67 splits into 0x68s and a 0x68
@@ -789,12 +791,14 @@ extern s8 D_800E78AC_zakoValue2;
 // at load, then 8 times from VSync 60, every 30 VSyncs, re-placed at it + (300, 0, 0) facing it with the Stun Club put
 // in his hand by a RAM write and swung (right stick up), camera held on it in 2 and 3. In the game a purple blob. Urban
 // City's copy was not run.
-#define ZAKO_T67_STATE_CHASE 1      // -z67dr-touch 3-171: it closed on Spike from 500 to 206
+#define ZAKO_T67_STATE_CHASE 1      // -z67dr-touch 3-171: 500 from Spike at load, 220 at 171
 #define ZAKO_T67_STATE_SPLIT_HOP 2  // -z67dr-club 126-211: after the third swing its life read 20 (a 0x68's, from the code)
                                     // and it bounced (y -4134 to -4584 and back, several times), a pink blob at 151 and
                                     // 171; then ZAKO_T67_STATE_CHASE
 #define ZAKO_T67_STATE_RUN_AWAY 3   // -z67dr-touch 172-293 and 488-609, each entered the VSync Spike was knocked down
-                                    // (player state 0x1D); it went from 206 to 1,144 from him, apart from him at 200-292
+                                    // (player state 0x1D); it moved away from him, about 360 in 172-220 (then
+                                    // still to 293) and about 890 in 488-609, while he was knocked back too
+                                    // (207 -> 1,145 and 204 -> 1,677 apart)
 // Type 0x1D in Primitive Beach (bns.044800), room 0x14 slot 0, 3,000 VSyncs (exp-r25-z1d-long: Spike where the scene
 // has him, no pad input, no camera hold). Each VSync step in which it moved was compared with its dir (the facing
 // vector, from the code): in both states every such step went sideways (build/round13/crab.py).
