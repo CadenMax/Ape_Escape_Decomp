@@ -129,7 +129,9 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       a C data object pointed into off its elements or
                                       mid-string (interior), one that stops before its
                                       string/text/table ends or is read past its end
-                                      (truncated), a one-element array indexed with a
+                                      (truncated; also behind the dump's own labels when
+                                      a subscript mask or guard, a string or the element
+                                      pattern goes on), a one-element array indexed with a
                                       variable (one), a pointer entry that reaches another
                                       object through the wrong name (named); a real
                                       exception is a `//` comment above the definition
@@ -2348,6 +2350,12 @@ def cmd_check_c(args):
 #             bytes after it, up to the terminator, start no other object); one followed by non-zero bytes that
 #             nothing else names or points into (the run up to the next label or pointer target: read through
 #             this object, or by nobody); one the code reads past its end by a constant offset or index;
+#             and, past labels only the disassembler made (D_/T_/jtbl_/func_/L + address, which no C file,
+#             header, ledger row or relocation names: they hid MINI1's sinTable behind its 30th entry), one
+#             whose following bytes the evidence says it goes on into: a subscript mask or guard larger than
+#             its length (`X[i & 0x3FF]`, `for (i = 0; i < n; ...)`, `if (i >= n) return`, `if (k >= 8) k = 7`),
+#             a last string that runs on, or bytes that continue its elements (a monotonic run of numbers with
+#             the same steps, one zero/pointer/other word shape shared by every element, rows of strings);
 #   one       a one-element array (`T x[1]`, `T x[] = { v }`) that some C file indexes with a variable;
 #   named     a pointer-table entry `&X[k]` / `X + k` whose address starts another object, or that reaches
 #             into another object through X, or code that reaches another object as X + offset: the entry
@@ -2519,7 +2527,133 @@ def _data_facts(f):
             if k not in ("loc", "range", "type", "referencedDecl", "decl") and isinstance(v, (dict, list)):
                 walk(v, top and kind == "TranslationUnitDecl")
     walk(ast, True)
-    return f, (defs, sorted(x for x in indexed if x), tdefs, consts)
+
+    # the highest index the code implies for each array: a mask on the subscript (`X[i & 0x3FF]` -> 0x3FF), or
+    # a constant that a comparison guarding the subscript compares its variable with: a loop's condition
+    # (`for (i = 0; i < 6; i++) X[i]` -> 5), an if's (`if (i < 0x18) X[i]`), the left side of `||` / `&&`
+    # (`if (i >= 0x18 || X[i] < 0)` -> 0x17), an earlier `if (...) return / break / continue / goto` or clamp
+    # (`if (k >= 8) k = 7;`) in the same block. Constants, + * << of bounded parts. The truncated check reads it only for the bytes after an object
+    # that just the dump's own labels name (data_problems)
+    def kids(x):
+        return [v for k, v in x.items() if k not in ("loc", "range", "type", "referencedDecl", "decl")
+                and isinstance(v, (dict, list))]
+
+    def nodes(n):
+        stack = [n]
+        while stack:
+            x = stack.pop()
+            if isinstance(x, list):
+                stack.extend(x)
+            elif isinstance(x, dict):
+                yield x
+                stack.extend(kids(x))
+
+    def var_of(n):
+        n = bare(n)
+        d = n.get("referencedDecl", {}) if n.get("kind") == "DeclRefExpr" else {}
+        return d.get("id") if d.get("kind") in ("VarDecl", "ParmVarDecl") else None
+
+    def literal(n):
+        n = bare(n)
+        return int(n.get("value", "0"), 0) if n.get("kind") == "IntegerLiteral" else None
+
+    flip = {"<": ">", "<=": ">=", ">": "<", ">=": "<=", "!=": "!="}
+    top_index = {"<": -1, "<=": 0, ">": 0, ">=": -1, "!=": -1}       # var OP C -> highest index C + this
+    leaves = ("ReturnStmt", "GotoStmt", "BreakStmt", "ContinueStmt")
+
+    def limits(guards):
+        out = {}
+        for g in guards:
+            for n in nodes(g):
+                inner = n.get("inner", ())
+                if n.get("kind") == "BinaryOperator" and n.get("opcode") in flip and len(inner) == 2:
+                    for a, b, op in ((0, 1, n["opcode"]), (1, 0, flip[n["opcode"]])):
+                        v, c = var_of(inner[a]), literal(inner[b])
+                        if v and c is not None:
+                            out[v] = min(out.get(v, c + top_index[op]), c + top_index[op])
+        return out
+
+    def top_of(x, limit):
+        x = bare(x)
+        if literal(x) is not None:
+            return literal(x)
+        if var_of(x):
+            return limit.get(var_of(x))
+        ops = x.get("inner", ())
+        if x.get("kind") != "BinaryOperator" or len(ops) != 2:
+            return None
+        op = x.get("opcode")
+        if op == "&":
+            m = [literal(y) for y in ops if literal(y) is not None]
+            return m[0] if m and m[0] >= 0 else None
+        a, b = top_of(ops[0], limit), top_of(ops[1], limit)
+        if a is None or b is None or a < 0 or b < 0:
+            return None
+        return {"+": a + b, "*": a * b, "<<": a << b if b < 32 else None}.get(op)
+
+    def leaves_block(st):
+        st = st or {}
+        if st.get("kind") == "CompoundStmt" and st.get("inner"):
+            st = st["inner"][-1]
+        return st.get("kind") in leaves
+
+    def clamps(cond, st):
+        # `if (v >= 8) v = 7;`: the variable compared is set to a constant no larger than the bound
+        st = st or {}
+        if st.get("kind") == "CompoundStmt" and len(st.get("inner", ())) == 1:
+            st = st["inner"][0]
+        ops = st.get("inner", ())
+        if st.get("kind") != "BinaryOperator" or st.get("opcode") != "=" or len(ops) != 2 or not var_of(ops[0]):
+            return False
+        lim = limits([cond]).get(var_of(ops[0]))
+        return lim is not None and literal(ops[1]) is not None and 0 <= literal(ops[1]) <= lim
+
+    bounds = {}
+
+    def scan(n, guards):
+        if isinstance(n, list):
+            for x in n:
+                scan(x, guards)
+            return
+        if not isinstance(n, dict):
+            return
+        kind, inner = n.get("kind"), n.get("inner", [])
+        if kind == "ArraySubscriptExpr" and len(inner) == 2 and array_name(inner[0]) and not const(inner[1]):
+            top = top_of(inner[1], limits(guards))
+            name = array_name(inner[0])
+            if top is not None and top > bounds.get(name, (-1, ""))[0]:
+                bounds[name] = (top, "a subscript masked with & " + hex(top) if bare(inner[1]).get("opcode") == "&"
+                                else f"a subscript its guards take up to [{top:#x}]")
+        if kind in ("ForStmt", "WhileStmt") and inner:
+            scan(inner[:-1], guards)
+            scan(inner[-1], guards + inner[:-1])
+        elif kind == "DoStmt" and len(inner) == 2:
+            scan(inner, guards + inner[1:])
+        elif kind == "IfStmt" and inner:
+            scan(inner[0], guards)
+            scan(inner[1:2], guards + inner[:1])
+            scan(inner[2:], guards)
+        elif kind == "BinaryOperator" and n.get("opcode") in ("||", "&&") and len(inner) == 2:
+            scan(inner[0], guards)
+            scan(inner[1], guards + inner[:1])
+        elif kind == "ConditionalOperator" and len(inner) == 3:
+            scan(inner[0], guards)
+            scan(inner[1], guards + inner[:1])
+            scan(inner[2], guards)
+        elif kind == "CompoundStmt":
+            g = list(guards)
+            for st in inner:
+                scan(st, g)
+                if st.get("kind") == "IfStmt" and len(st.get("inner", ())) == 2 and \
+                        (leaves_block(st["inner"][1]) or clamps(*st["inner"])):
+                    g.append(st["inner"][0])
+        else:
+            for k in kids(n):
+                scan(k, guards)
+    for fn in ast.get("inner", ()):
+        if fn.get("kind") == "FunctionDecl":
+            scan(fn.get("inner", []), [])
+    return f, (defs, sorted(x for x in indexed if x), tdefs, consts, bounds)
 
 
 def _record_layouts(f):
@@ -2689,6 +2823,109 @@ def _is_text16(b):
     return len(w) >= 2 and 0xFF00 <= w[0] <= 0xFF5F
 
 
+_DUMP_LABEL_RE = re.compile(r"^(?:D_|T_|jtbl_|func_|\.L|L)[0-9A-F]{8}$")
+
+
+def _names_in_sources(key):
+    """Every dump-style address name (D_/T_/jtbl_/func_/L + 8 hex digits, any suffix cut) that the C files of
+    image `key` (the main EXE: also src/*.c) or a header in include/ spell."""
+    d = ROOT / image_by_key(key)["src"]
+    files = list(d.rglob("*.c")) if d.is_dir() else []
+    if key == "main":
+        files += list((ROOT / "src").glob("*.c"))
+    files += list((ROOT / "include").rglob("*.h"))
+    out = set()
+    for f in files:
+        out.update(re.findall(r"\b((?:D_|T_|jtbl_|func_|L)[0-9A-F]{8})", f.read_text(errors="replace")))
+    return out
+
+
+def _ledger_rows():
+    """The columns of every row of the name ledger (experiments/runtime/verified.tsv)."""
+    if not VERIFIED_TSV.exists():
+        return []
+    return [line.split("\t") for line in VERIFIED_TSV.read_text().splitlines()
+            if line.strip() and not line.startswith("#") and line.count("\t") >= 2]
+
+
+def _hidden_tail_evidence(img, o, el, top, hidden):
+    """Why C object `o` goes on into the bytes `hidden` after it that only the disassembler's own labels name,
+    or None: (1) the code indexes it past its declared length (`top`: a mask on the subscript, or a constant the
+    subscript variable is compared with) and those elements' bytes are not all zero; (2) the bytes continue its
+    elements: a monotonic run of numbers goes on with steps of the same size, every element of a table of
+    pointers or of records has one shape of zero / pointer / other words and the next one(s) have it too, or
+    rows of strings go on with another string row."""
+    if el is None:
+        return None
+    base, ds, e, _bounds = el
+    n = o[1] // e if e else 0
+    if ds and top is not None and top[0] + 1 > ds[0]:
+        row = o[1] // ds[0]
+        if (top[0] + 1) * row - o[1] <= len(hidden):
+            return f"C code indexes it with {top[1]}: {top[0] + 1:#x} elements, {ds[0]:#x} declared"
+    if not ds or n < 2 or not any(hidden):
+        return None
+    lo, hi = 0x80010000, 0x80200000
+
+    def words(b):
+        return struct.unpack(f"<{len(b) // 4}I", b[:len(b) // 4 * 4])
+
+    def cls(w):
+        return "z" if w == 0 else "p" if lo <= w < hi else "n"
+    body = img.bytes_at(o[0], o[1])
+    scalar = _scalar_size(base)
+    pointer = "*" in base or "(" in base
+    if scalar in (2, 4) and not pointer and base not in ("float", "double") and e == scalar and n >= 4:
+        fmt = "<h" if e == 2 else "<i"
+        if base.startswith("unsigned") or base in ("unsigned", "u16", "u32"):
+            fmt = fmt.upper()
+        vals = [struct.unpack_from(fmt, body, i)[0] for i in range(0, o[1] - e + 1, e)]
+        nxt = [struct.unpack_from(fmt, hidden, i)[0] for i in range(0, min(len(hidden), 4 * e) - e + 1, e)]
+        last = vals[-8:]
+        d = [b - a for a, b in zip(last, last[1:])]
+        if len(nxt) < 4 or not any(d):
+            return None
+        nd = [b - a for a, b in zip([last[-1]] + nxt, nxt)]
+        up, down = all(x >= 0 for x in d), all(x <= 0 for x in d)
+        big = max(abs(x) for x in d)
+        if (up and all(0 <= x <= big + max(1, big // 2) for x in nd)) or \
+                (down and all(-(big + max(1, big // 2)) <= x <= 0 for x in nd)):
+            return (f"the numbers after it go on with its steps ({', '.join(map(str, last[-3:]))} | "
+                    f"{', '.join(map(str, nxt))})")
+        return None
+    if e % 4 == 0 and (pointer or e >= 8) and len(hidden) >= e:
+        sig = {tuple(cls(w) for w in words(body[i:i + e])) for i in range(0, o[1], e)}
+        if len(sig) != 1:
+            return None
+        s = sig.pop()
+        tail = [tuple(cls(w) for w in words(hidden[i:i + e])) for i in range(0, len(hidden) - e + 1, e)][:2]
+        if not tail or tail[0] != s:
+            return None
+        if "p" in s or ("z" in s and "n" in s and len(tail) == 2 and tail[1] == s):
+            return f"the {e:#x}-byte element after it has the shape of all {n} of its elements ({''.join(s)})"
+        return None
+    if e == 1 and len(ds) == 1 and body[-1] and hidden[0] and 0 in hidden and body.count(0) >= 2:
+        # NUL-terminated strings back to back whose last one runs on (in any encoding: the bytes up to the
+        # NUL lie in the range of its other non-zero bytes)
+        nz = [c for c in body if c]
+        run = hidden[:hidden.index(0)]
+        if min(nz) <= min(run) and max(run) <= max(nz):
+            return f"its last string runs on past its end ({len(run)} more bytes up to a NUL)"
+    if e == 1 and len(ds) == 1:
+        # one char array of strings at a fixed stride: a row each
+        starts = [i for i in range(o[1]) if body[i] and (i == 0 or not body[i - 1])]
+        if len(starts) >= 2 and starts[0] == 0 and o[1] % starts[1] == 0 and \
+                starts == list(range(0, o[1], starts[1])):
+            ds = [o[1] // starts[1], starts[1]]
+    if e == 1 and len(ds) == 2 and len(hidden) >= ds[1]:
+        r = ds[1]
+        rows = [body[i:i + r] for i in range(0, o[1], r)] + [hidden[:r]]
+        if all(x[0] and 0 in x and _texty(x) and not any(x[x.index(0):]) for x in rows):
+            first = hidden[:r].split(bytes(1))[0]
+            return f"the {r}-byte row after it is another string ({first!r})"
+    return None
+
+
 def data_problems(keys, all_images):
     """(path, line, message) for every data definition in the images `keys` that one of check-data's four
     checks rejects and no exception comment (DATA_EXCEPTIONS) allows."""
@@ -2741,14 +2978,17 @@ def data_problems(keys, all_images):
             foreign_targets |= {r[5] for r in m.relocs if img.vram <= r[5] < img.vram + img.size}
             # (D_800AF948_mechanismTables holds overlay addresses as plain words)
             foreign_targets |= {w for _a, w in m.data_words() if img.vram <= w < img.vram + img.size}
-        defs, indexed, const_idx = {}, set(), {}
+        defs, indexed, const_idx, top_idx = {}, set(), {}, {}
         for f in files[key]:
-            fd, idx, tdefs, consts = facts[f]
+            fd, idx, tdefs, consts, tops = facts[f]
             for name, qt, line in fd:
                 defs[name] = {"file": f, "line": line, "type": qt, "tdefs": tdefs}
             indexed |= set(idx)
             for n, k in consts.items():
                 const_idx[n] = max(const_idx.get(n, 0), k)
+            for n, t in tops.items():
+                if t[0] > top_idx.get(n, (-1,))[0]:
+                    top_idx[n] = t
 
         def where(o):
             d = defs.get(o[2])
@@ -2845,9 +3085,48 @@ def data_problems(keys, all_images):
         targets = {r[5] for r in img.relocs + foreign_relocs} | set(foreign_syms) | foreign_targets
         targets.update(w for _a, w in img.data_words())
         tsorted = sorted(targets)
+        tsorted_set = set(tsorted)
+        # a start that is more than the dump's guess: an object or function of the build (not a cut chunk), a
+        # name some C file, header or ledger row uses; a dump label (D_/T_/jtbl_/func_/.L + address) that nothing
+        # else names is weak (pointer targets stop the run separately)
+        named = _names_in_sources(key)
+        ledger = {int(r[2], 16) for r in _ledger_rows() if r[0] == "global" and r[1] == key
+                  and re.fullmatch(r"[0-9A-Fa-f]{8}", r[2])}
+
+        def weak_name(n):
+            return bool(_DUMP_LABEL_RE.match(n)) and n not in named
+
+        strong = {v["vram"] for k, v in img.map.items() if not k.startswith("chunk_")}
+        strong |= {a for a, ns in img.names_at.items() if not all(weak_name(n) for n in ns)}
+        strong |= ledger
+        strong = sorted(strong)
+
+        def weak_in(a, b):
+            return {n for x, ns in img.names_at.items() if a <= x < b for n in ns if weak_name(n)}
+
+        def hidden_tail(o, end):
+            """The run after `o` read past the dump's own labels (a disassembler's guess, which nothing else
+            names) up to the next real start or pointer target, flagged only on evidence that `o` goes on."""
+            j = bisect.bisect_right(strong, end)
+            wstop = strong[j] if j < len(strong) else img.vram + img.size
+            j = bisect.bisect_left(tsorted, end)
+            wstop = min(wstop, tsorted[j]) if j < len(tsorted) else wstop
+            hidden = img.bytes_at(end, wstop - end)
+            if wstop <= end or o[2].startswith("L"):
+                return
+            why = _hidden_tail_evidence(img, o, element(o), top_idx.get(o[2]), hidden)
+            if why:
+                labels = ", ".join(sorted(weak_in(end, wstop))[:3])
+                labels = f"carry only the disassembler's labels ({labels})" if labels else "are named by nothing"
+                report(o, "truncated", f"{why}; the {len(hidden):#x} bytes after its {o[1]:#x} (to {wstop:08X}) "
+                                       f"{labels}: declare its whole extent, or say what they are")
+        strong_set = set(strong)
         for o in img.objs:
             end = o[0] + o[1]
-            if end >= img.vram + img.size or end in img.starts:
+            if end >= img.vram + img.size or end in strong_set:
+                continue
+            if end in img.starts:
+                hidden_tail(o, end)
                 continue
             nxt = img.next_start(end)
             body, after = img.bytes_at(o[0], o[1]), img.bytes_at(end, nxt - end)
@@ -2874,6 +3153,8 @@ def data_problems(keys, all_images):
                 report(o, "truncated", f"the {len(run):#x} bytes after its {o[1]:#x} (to {stop:08X}, the next "
                                        f"label or pointer target) are not all zero and nothing else names or points "
                                        f"into them: declare its whole extent, or say what they are")
+                continue
+            hidden_tail(o, end)
         # 3. one element, indexed with a variable
         for o in img.objs:
             d = defs.get(o[2])

@@ -215,7 +215,12 @@ u8 D_801411D0_landingRing[] = {
 };
 extern Deb D_80141908_type6AParts[7];
 extern u8 D_801418F8_type6ABeam[];
-int D_80141278_chargeBurstRing = 0;
+// A RingEffect template (Effect_SpawnRings_800702E4 copies all 0x54 bytes), like its neighbours.
+u8 D_80141278_chargeBurstRing[] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 246, 255, 0, 0, 0, 0, 16, 0, 20, 0, 0, 0, 91, 0, 172, 124, 40, 120, 31, 23, 128, 80, 80,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 4, 4, 0,
+    0, 0, 20, 0, 40, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 u8 D_80141224_chargeTrailCone[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 140, 0, 0, 0, 0, 0, 8, 0, 0, 0, 40, 0, 114, 254, 44, 124, 8, 0, 47, 59, 128, 90, 50, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 18, 10, 0,
@@ -1513,7 +1518,7 @@ void ZakoAI_Type67_Update_8013FE8C(Zako *z) {
 void ZakoAI_Type10_ChargeBurst_801400D4(Zako *z) {
     int attach;
     attach = z->attach1;
-    Effect_SpawnRings_800702E4((SVECTOR *)attach, (RingEffect *)&D_80141278_chargeBurstRing, 1, 0, &z->dir);
+    Effect_SpawnRings_800702E4((SVECTOR *)attach, (RingEffect *)D_80141278_chargeBurstRing, 1, 0, &z->dir);
 }
 
 void ZakoAI_Type10_ChargeTrail_80140110(Zako *z) {

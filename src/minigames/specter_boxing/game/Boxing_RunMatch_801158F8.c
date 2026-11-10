@@ -46,7 +46,8 @@ u16 D_8012EFB0_koWinAltHeadScript[] = { 0, 0x8001, 11, 48, 12, 48, 0xFFFD }; // 
 u16 D_8012EFC0_koWinCrouchScript[] = { 0, 0x8001, 19, 40, 20, 48, 0xFFFD };
 u16 D_8012EFD0_koWinJumpScript[] = { 0, 0x8001, 18, 38, 0xFFFD };
 u16 D_8012F0B4_winnerText[] = { 0xFF00, 0x80A0, 80, 87, 105, 110, 110, 101, 114, 0xFFFF };
-extern u16 func_8012F0C8[];
+// "Draw", printed instead of D_8012F0B4_winnerText when D_80135D88_matchResult is 2 or more.
+u16 D_8012F0C8_drawText[] = { 0xFF00, 0x80A0, 88, 68, 114, 97, 119, 0xFFFF };
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 u16 D_8012EEC0_roundClockText[] = { 0xFF00, 20, 16, 82, 48, 32, 48, 48, 0xFFFF, 0 };
@@ -320,7 +321,7 @@ s16 Boxing_RunMatch_801158F8(void) {
                     Boxing_PrintText_80104BA4(D_8012F0B4_winnerText);
                     Boxing_DrawNameplate_80103F14(D_80135D50_hudOt + 0xE, x, 0x68, D_80146380_boxers[D_80135D88_matchResult].id);
                 } else {
-                    Boxing_PrintText_80104BA4(func_8012F0C8);
+                    Boxing_PrintText_80104BA4(D_8012F0C8_drawText);
                 }
             }
 
@@ -402,7 +403,7 @@ s16 Boxing_RunMatch_801158F8(void) {
                 Boxing_PrintText_80104BA4(D_8012F0B4_winnerText);
                 Boxing_DrawNameplate_80103F14(D_80135D50_hudOt + 0xE, x, 0x68, D_80146380_boxers[D_80135D88_matchResult].id);
             } else {
-                Boxing_PrintText_80104BA4(func_8012F0C8);
+                Boxing_PrintText_80104BA4(D_8012F0C8_drawText);
             }
 
             Boxing_ResultFrame_80114E44();

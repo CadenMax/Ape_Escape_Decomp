@@ -15,6 +15,8 @@ extern s32 D_80117700_cdStatus;
 s32 D_801178B8_cdAckSetsStatus[] = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 };
+// per CD command, 32 words; the 32 words after it (to D_801178B8_cdAckSetsStatus) are another per-command table that
+// no code reads
 s32 D_801177B8_ComAttr[] = {
     0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0,
 };
