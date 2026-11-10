@@ -280,6 +280,26 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define MECH_SIGNAL_SET_STATE_1 8   // state = 1; sent by ZakoAI_Type3C_SignalDefeat_8013E134
 #define MECH_SIGNAL_SET_STATE 9     // state = arg + 1; sent for each floor section by the room 0x56 boss
 #define MECH_SIGNAL_START 11        // state 0 -> 1; sent by ZakoAI_Type56_SignalDefeated_8013E864
+
+// Mechanism.state per handler, round 25 (records experiments/runtime/evidence/exp-r25-mech-*: one row per VSync, the
+// game updates every second VSync; cookies held at 5, no pad input; the handler tables read from RAM). Values of other
+// handlers stay numbers.
+// FloorSwitch_Init_80090684 / FloorSwitch_Update_80090740 (main EXE). exp-r25-mech-0e (room 0x0E): Spike placed 100
+// above entry 7's room object at VSync 10, above a falling floor at 150, above entry 8's at 800.
+#define MECH_FLOORSWITCH_UP 0           // at load; entry 7 again at 153, 3 VSyncs after Spike was placed elsewhere
+#define MECH_FLOORSWITCH_PRESSED 1      // entry 7 from 27 (Spike on it from his landing), entry 8 from 814; the code
+                                        // triggers entry unkC and swaps the mesh on each change
+// Mechanism_FallingFloorUpdate_80140D4C (Dark Ruins, bns.03E000) and Mechanism_FallingFloorUpdate_80140730 (Monkey Hot
+// Springs, bns.056000, the ice bridge of room 0x21). exp-r25-mech-0e: Spike placed 100 above Dark Ruins entry 13's
+// room object at VSync 150; exp-r25-mech-21: placed above entry 4's at VSync 10 (he landed on entry 5's) and above
+// entry 10's at 300. Ticks: Dark Ruins entry 13, then Monkey Hot Springs entry 5.
+#define MECH_FALLINGFLOOR_WAIT 0        // at load; entry 5 again from 359, the VSync Spike, falling with entry 10, was
+                                        // 6,678 from it (past its unkE, 6606: the code's re-arm distance)
+#define MECH_FALLINGFLOOR_STOOD_ON 1    // 164-185 and 54-59, Spike on it (its unk8 + 1 game updates, from the code)
+#define MECH_FALLINGFLOOR_FALL 2        // 186-203 (its y from -2432 to -2000, y grows downward) and 60-96 (a gap in the ice
+                                        // bridge and a block below it in the screenshots at 78 and 90)
+#define MECH_FALLINGFLOOR_GONE 3        // from 204 (collision off, flags 0x8001, y back to its base; Spike fell and the room
+                                        // restarted after 372) and 97-358
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

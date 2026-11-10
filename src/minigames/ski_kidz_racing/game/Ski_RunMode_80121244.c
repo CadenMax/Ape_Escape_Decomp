@@ -123,7 +123,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
 
                         D_801403B6_sameCharMode = 0;
 
-                        if ((D_8014040C_options & 0x2000) && (D_80140394_padHeld & PAD_SELECT)) {
+                        if ((D_8014040C_options & SKI_OPTION_EVERY_COURSE_WON_AGAIN) && (D_80140394_padHeld & PAD_SELECT)) {
                             D_801403B6_sameCharMode = 1;
                         }
                     }
@@ -219,7 +219,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
 
                     k = cur;
 
-                    if (!(D_8014040C_options & 0x4000)) {
+                    if (!(D_8014040C_options & SKI_OPTION_EVERY_COURSE_WON)) {
                         cur |= 8;
                     }
 
@@ -234,7 +234,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
                     }
 
                     if (cur >= 3) {
-                        D_8014040C_options |= 0xC000;
+                        D_8014040C_options |= (SKI_OPTION_EVERY_COURSE_WON | SKI_OPTION_EVERY_COURSE_WON_KEPT);
                     }
 
                     for (cur = 0; cur < 3; cur++) {
@@ -244,10 +244,10 @@ s16 Ski_RunMode_80121244(s16 mode) {
                     }
 
                     if (cur >= 3) {
-                        D_8014040C_options |= 0x2000;
+                        D_8014040C_options |= SKI_OPTION_EVERY_COURSE_WON_AGAIN;
                     }
 
-                    if (D_8014040C_options & 0x4000) {
+                    if (D_8014040C_options & SKI_OPTION_EVERY_COURSE_WON) {
                         for (cur = 0; cur < 3; cur++) {
                             if (D_801404D0_courseRanks[cur] & 8) {
                                 D_801404D0_courseRanks[cur] = 4;

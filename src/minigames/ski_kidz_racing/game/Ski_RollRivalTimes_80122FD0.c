@@ -41,7 +41,7 @@ void Ski_RollRivalTimes_80122FD0(void) {
     s16 *jp;
     s16 tmp;
 
-    if (D_8014040C_options & 0x4000) {
+    if (D_8014040C_options & SKI_OPTION_EVERY_COURSE_WON) {
         tbl = D_80139AB4_rivalTypesUnlocked;
     } else {
         tbl = D_80139A94_rivalTypes[D_8014043A_course];

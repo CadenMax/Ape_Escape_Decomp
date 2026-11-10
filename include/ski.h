@@ -818,9 +818,24 @@ extern SkiTime D_80179D68_fastestLapTimes[];
 
 // D_8014040C_options (MINI1): the option rows toggle these bits, and each row prints the first of its two strings
 // only while the bit is set ("Vibration ON 1P" / "Vibration OFF 1P", "Stereo" / "Monaural", "Vibration ON 2P" /
-// "Vibration OFF 2P"; decoded from MINI1.EXE). 0x2000, 0x4000, 0x8000 and 0xF00 stay numbers.
+// "Vibration OFF 2P"; decoded from MINI1.EXE). 0xF00 stays a number.
 #define SKI_OPTION_VIBRATION_1P 0x1
 #define SKI_OPTION_STEREO 0x2
 #define SKI_OPTION_VIBRATION_2P 0x80
+// Round 25. From the code: Ski_Main_801200C0 (at load) and Ski_RunMode_80121244 (after a race, when the player's racer flags have 0x6000) set
+// 0x4000 and 0x8000 together when every course's best rank (D_801404D0_courseRanks) is under 9, and 0x2000 when every
+// one is 0. A rank is stored | 8 while 0x4000 is clear and Ski_ResetRecords_8012353C starts each at 0xC, so before
+// 0x4000 only a first place (8) is under 9, and after it a first place is stored as 0. 0x4000 picks the unlocked CPU
+// rival table and the menu background colours; the save stores both (mask 0xC080) but reads back only 0x8000 (mask
+// 0x8080), and Ski_ResetRecords_8012353C clears 0x4000 and keeps 0x8000, which nothing else reads; 0x2000
+// with SELECT held at the character select sets D_801403B6_sameCharMode. Seen in the deciding-race scene, whose
+// options already had 0xE000 and every rank 0 (exp-r25-ski-ranks0): with the three bits cleared by a RAM write at load
+// and the three ranks written 0, the race called by writing SKI_RACER_FINISHED once on every CPU racer (as round 20),
+// all three were set again at tick 289 as the game returned to its menu, and the menu was drawn on purple stripes
+// (exp-r25-ski-clr-r0, screenshots 305-695); with the ranks written 9 instead they stayed clear and the same menu was
+// drawn on teal stripes (exp-r25-ski-clr-r9). Neither run used the rivals or SELECT.
+#define SKI_OPTION_EVERY_COURSE_WON 0x4000
+#define SKI_OPTION_EVERY_COURSE_WON_KEPT 0x8000
+#define SKI_OPTION_EVERY_COURSE_WON_AGAIN 0x2000
 
 #endif // SKI_H

@@ -268,7 +268,7 @@ s32 Ski_Main_801200C0(void) {
         }
 
         if (i >= 3) {
-            D_8014040C_options |= 0xC000;
+            D_8014040C_options |= (SKI_OPTION_EVERY_COURSE_WON | SKI_OPTION_EVERY_COURSE_WON_KEPT);
         }
 
         for (i = 0; i < 3; i++) {
@@ -278,10 +278,10 @@ s32 Ski_Main_801200C0(void) {
         }
 
         if (i >= 3) {
-            D_8014040C_options |= 0x2000;
+            D_8014040C_options |= SKI_OPTION_EVERY_COURSE_WON_AGAIN;
         }
 
-        if (D_8014040C_options & 0x4000) {
+        if (D_8014040C_options & SKI_OPTION_EVERY_COURSE_WON) {
             for (i = 0; i < 3; i++) {
                 if (D_801404D0_courseRanks[i] & 8) {
                     D_801404D0_courseRanks[i] = 4;
@@ -547,7 +547,7 @@ s32 Ski_Main_801200C0(void) {
     }
 
     strncpy(s, D_801399F8_saveSignature, 0xC);
-    s->flags = D_8014040C_options & 0xC080;
+    s->flags = D_8014040C_options & (SKI_OPTION_VIBRATION_2P | SKI_OPTION_EVERY_COURSE_WON | SKI_OPTION_EVERY_COURSE_WON_KEPT);
 
     for (i = 0; i < 3; i++) {
         Rec *rc = &s->rec[i];

@@ -16,5 +16,5 @@ void Ski_ResetRecords_8012353C(void) {
         D_801404D0_courseRanks[i] = 0xC;
     }
 
-    D_8014040C_options &= 0xBFFF;
+    D_8014040C_options &= ~SKI_OPTION_EVERY_COURSE_WON;
 }

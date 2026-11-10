@@ -362,13 +362,13 @@ s32 FloorSwitch_Init_80090684(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     // unkA != 0 starts it pressed (triggers unkC at once); unkE is the up mesh, unk10 the pressed mesh
     if (e->unkA == 0) {
-        e->state = 0;
+        e->state = MECH_FLOORSWITCH_UP;
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         val = e->unkE;
         Mechanism_SwapModel_80090F34(obj->model, val, val, e->unk10);
     } else {
         Mechanism_Trigger_8008FD10(e->unkC, e);
-        e->state = 1;
+        e->state = MECH_FLOORSWITCH_PRESSED;
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         val = e->unk10;
         Mechanism_SwapModel_80090F34(obj->model, val, e->unkE, val);
@@ -383,18 +383,18 @@ s32 FloorSwitch_Update_80090740(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     // state 0 up, 1 pressed; unkC is triggered on press and again on release, unk10/unkE are the pressed/up meshes
     switch (e->state) {
-    case 0:
+    case MECH_FLOORSWITCH_UP:
         if (Mechanism_BoxOccupied_80090834(1, obj) != 0) {
             Mechanism_Trigger_8008FD10(e->unkC, e);
-            e->state = 1;
+            e->state = MECH_FLOORSWITCH_PRESSED;
             Sound_PlaySEAt_80087AF8(0x75, (Vec3u *)obj);
             Mechanism_SwapModel_80090F34(obj->model, e->unk10, e->unkE, e->unk10);
         }
         break;
-    case 1:
+    case MECH_FLOORSWITCH_PRESSED:
         if (Mechanism_BoxOccupied_80090834(1, obj) == 0) {
             Mechanism_Trigger_8008FD10(e->unkC, e);
-            e->state = 0;
+            e->state = MECH_FLOORSWITCH_UP;
             Mechanism_SwapModel_80090F34(obj->model, e->unkE, e->unkE, e->unk10);
         }
         break;

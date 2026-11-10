@@ -718,9 +718,12 @@ extern struct Panic D_801FFFFF_heapPanic;
 // knock-down so he could not get up; the record's note has the addresses): the CPU's punch knocked BRUNO down at tick
 // 1468 and 0x40 was set (the "DOWN" box under the health bars is on screen before and after the knock-down, so it does
 // not show this bit); 0x20 followed 51 VSyncs later (tick 1519), and the screenshots (8 VSyncs apart) show "DOWN!" from
-// tick 1528 and the blinking "Rotate stick!" from 1536. 0x80 is the same code for boxer 1, not
-// seen. exp-r23-box-ko (same run without the damageBuildup write) shows 0x40 and 0x20 cleared together when BRUNO got
-// up by himself (ticks 1468-1966).
+// tick 1528 and the blinking "Rotate stick!" from 1536. 0x80 is the same code for boxer 1, seen in round 25
+// (exp-r25-box-b1down: the same route, both boxers made CPU by round 19's two RAM holds, the fight clock held at 0,
+// boxer 1's health and maxHealth written to 0x400 once when the fight started): set at tick 1559 when boxer 1's health
+// fell to -696, 0x20 followed at 1610 ("DOWN!" in the screenshot at 1616), and both cleared at 2045 as he got up.
+// exp-r23-box-ko (same run without the damageBuildup write) shows 0x40 and 0x20 cleared together when BRUNO got up by
+// himself (ticks 1468-1966).
 #define BOXING_GAME_DOWN_COUNT 0x20
 #define BOXING_GAME_BOXER0_DOWN 0x40
 #define BOXING_GAME_BOXER1_DOWN 0x80

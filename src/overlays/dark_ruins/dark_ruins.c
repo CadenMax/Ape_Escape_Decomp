@@ -127,7 +127,7 @@ void ZakoAI_Type67_InitSize_8013D000(Zako *z) {
         z->shadowSize = 0x50;
         z->collFlags = -0x7DFD;
         z->life = 0x1E;
-        z->state = 1;
+        z->state = ZAKO_T67_STATE_CHASE;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
         break;
@@ -137,7 +137,7 @@ void ZakoAI_Type67_InitSize_8013D000(Zako *z) {
         z->shadowSize = 0x28;
         z->collFlags = -0x7DFE;
         z->life = 0x14;
-        z->state = 2;
+        z->state = ZAKO_T67_STATE_SPLIT_HOP;
         z->anim = 2;
         z->animFrame = z->animTable[2].start;
         break;
@@ -148,7 +148,7 @@ void ZakoAI_Type67_InitSize_8013D000(Zako *z) {
         z->collFlags = -0x7EFD;
         z->life = 2;
         z->drops = 0;
-        z->state = 2;
+        z->state = ZAKO_T67_STATE_SPLIT_HOP;
         z->anim = 2;
         z->animFrame = z->animTable[2].start;
         break;
@@ -255,7 +255,7 @@ void ZakoAI_Type67_UpdateHeight_8013D378(Zako *z) {
 void ZakoAI_Type67_HopEffects_8013D3D8(Zako *z) {
     s32 frame;
 
-    if (z->state != 2) {
+    if (z->state != ZAKO_T67_STATE_SPLIT_HOP) {
         frame = z->animFrame - z->animTable[z->anim].start;
         if (frame == 6) {
             if (Player_WithinXZ_80057114(z->posX, z->posZ, 0x800) != 0) {
@@ -292,7 +292,7 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
     ZakoAI_Type67_UpdateHeight_8013D378(entity);
 
     switch (entity->state) {
-    case 1:
+    case ZAKO_T67_STATE_CHASE:
         if (Zako_IsPlayerOutOfRange_8005656C(entity, entity->homeX, entity->posY, entity->homeZ, entity->searchRadius) == 0) {
             Zako_ChasePlayer_80055C20(entity, 0xE);
         } else {
@@ -305,7 +305,7 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
             if (entity->type == 0x69) {
                 ZakoAI_Type67_Die_8013D33C(entity);
             } else {
-                entity->state = 3;
+                entity->state = ZAKO_T67_STATE_RUN_AWAY;
                 Obj_Countdown_800558AC(entity, 0x3C);
             }
         } else {
@@ -314,20 +314,20 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
                                           entity->attack, entity->collFlags);
         }
         break;
-    case 3:
+    case ZAKO_T67_STATE_RUN_AWAY:
         Zako_RunFromPlayer_80056148(entity, 0xE);
         Zako_WalkSnap_80055480(entity);
 
         if (Obj_Countdown_800558AC(entity, -1) == 0) {
-            entity->state = 1;
+            entity->state = ZAKO_T67_STATE_CHASE;
         }
         break;
-    case 2:
+    case ZAKO_T67_STATE_SPLIT_HOP:
         if (Zako_UpdateLeap_800572EC(entity) != 0) {
             entity->velZ = 0;
             entity->velY = 0;
             entity->velX = 0;
-            entity->state = 1;
+            entity->state = ZAKO_T67_STATE_CHASE;
             entity->anim = 0;
             entity->animFrame = entity->animTable[0].start;
         }
@@ -1931,7 +1931,7 @@ s32 Mechanism_FallingFloorInit_80140CF8(Mechanism *g) {
 
     e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
     e->baseY = e->y;
-    g->state = 0;
+    g->state = MECH_FALLINGFLOOR_WAIT;
     g->unk6 = 0;
     g->unk14 = 0;
     return 0;
@@ -1952,17 +1952,17 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Mechanism *ctrl) {
     s16 v;
 
     switch (ctrl->state) {
-    case 0:
+    case MECH_FALLINGFLOOR_WAIT:
         d = Mechanism_FallingFloorMonkeyOn_80141034((s16 *)o);
         if (D_800EC2F8_playerFloorObj == ctrl->roomObj || d != 0) {
-            ctrl->state = 1;
+            ctrl->state = MECH_FALLINGFLOOR_STOOD_ON;
             ctrl->unk6 = 0;
         }
         break;
-    case 1:
+    case MECH_FALLINGFLOOR_STOOD_ON:
         ctrl->unk6++;
         if (ctrl->unk8 < ctrl->unk6) {
-            ctrl->state = 2;
+            ctrl->state = MECH_FALLINGFLOOR_FALL;
             ctrl->unk6 = 0;
             ctrl->unk14 = 0;
 
@@ -1974,11 +1974,11 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Mechanism *ctrl) {
             }
         }
         break;
-    case 2:
+    case MECH_FALLINGFLOOR_FALL:
         ctrl->unk6 += ctrl->unkA;
         ctrl->unk14 += ctrl->unk6;
         if (ctrl->unkC < ctrl->unk14) {
-            ctrl->state = 3;
+            ctrl->state = MECH_FALLINGFLOOR_GONE;
             ctrl->unk6 = 0;
 
             if (ctrl->unk10 == 0) {
@@ -1997,13 +1997,13 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Mechanism *ctrl) {
             set_y(o, o->baseY + ctrl->unk14);
         }
         break;
-    case 3:
+    case MECH_FALLINGFLOOR_GONE:
         dx = D_800EC2A0_player.posX - o->x;
         dy = D_800EC2A0_player.posY - o->y;
         dz = D_800EC2A0_player.posZ - o->z;
         d = SquareRoot0(dx * dx + dy * dy + dz * dz);
         if (ctrl->unkE < d) {
-            ctrl->state = 0;
+            ctrl->state = MECH_FALLINGFLOOR_WAIT;
             ctrl->unk6 = 0;
 
             if (ctrl->unk10 == 0) {

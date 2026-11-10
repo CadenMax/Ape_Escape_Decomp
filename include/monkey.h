@@ -118,8 +118,8 @@
 // open, and it stayed hidden to the end of the record (tick 734).
 #define MONKEY_FLAG_HIDDEN 0x40000000
 // Round 24 (records experiments/runtime/evidence/exp-r24-mw-*: one row per VSync with a write watch on one monkey's
-// flags.w and edgeFlags, the pc and ra of every store logged). Bits 26 and 29 stay numbers
-// (verify/2026-11-16-round24/R0-not-named.md).
+// flags.w and edgeFlags, the pc and ra of every store logged). Bits 26 and 29 stayed numbers
+// (verify/2026-11-16-round24/R0-not-named.md); round 25 named 26 (below).
 // Bit 20. Set by Monkey_EnterNode_80040DB0 whenever one of its node triggers started an action, cleared by
 // Monkey_Think_800412D0 each update; while set, the alerted and calm decisions return at once (from the code). Seen in
 // exp-r24-mw-06 (scene build/runtime/r23-ta-room06.state, made from the level select by writing its cursor and pressing START; cookies held
@@ -147,6 +147,18 @@
 // ClearGoalField called from Monkeys_SelectNearest_800426E4 and at 846 from Monkey_NextGoal_8003ADBC. Nothing on screen
 // shows it.
 #define MONKEY_FLAG_GOAL_FIELD_DONE 0x8000000
+// Round 25 (records experiments/runtime/evidence/exp-r25-mw-*: the same write watch, no camera hold; scene
+// fossil-field-start, Spike placed at the watched monkey + (800, 0, 0) at load, cookies held at 5, no pad input).
+// Bit 26. Monkey_EnterNode_80040DB0 sets it on arrival at a node with node flag 0x20 and clears it at any other node;
+// with it set, the alerted decision picks MonkeyAct_InPlace (action 0xB) when Spike is 300-1500 away, and the routing
+// cone narrows to rcos(0x38) (from the code). exp-r25-mw-ff3-near: slot 3, at node 191 with the bit set at load (as in
+// exp-r24-mw-ff3), noticed Spike at tick 33 (action 7) and from tick 57 to the end of the record (702) stayed in
+// action 0xB, its position unchanged, 800 from him. exp-r25-mw-ff0-near, the same setup on slot 0 (bit clear): after
+// its notice at tick 158 it ran (actions 3, 8, 4, 3) and was 1,350 from him at tick 474. The screenshots, with no
+// camera hold, do not show either monkey.
+#define MONKEY_FLAG_HOLD_NODE 0x4000000
+// Bit 29 stays a number: both round-25 records show it set with MONKEY_FLAG_TARGET_DETECTED at the notice (ticks 33
+// and 158) by Monkey_DetectTarget_800405E4's line-of-sight store (pc +0x1CC, ra +0x190), and nothing reads it in C.
 
 // Monkey.edgeFlags / MonkeyEdge.flags bits (round 23; the other bits stay numbers, table in docs/monkeys.md).
 // 0x4000: Monkey_Think hides the monkey while it is on the edge and Monkeys_UpdateNear does not draw it (from the

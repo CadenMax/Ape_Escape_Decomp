@@ -791,12 +791,12 @@ void ZakoAI_Type26_Update_8013E778(Zako *a) {
         a->shadowSize+=5;
 
         if(a->animFrame>=a->animTable[a->anim].end) {
-            a->state=2;
+            a->state=ZAKO_T26_STATE_LOOK_AROUND;
             a->anim=2;
             a->animFrame=a->animTable[2].start;
         }
         break;
-    case 2:
+    case ZAKO_T26_STATE_LOOK_AROUND:
         if(Zako_SeesPlayer_800567D8(a,360,-0x1000,0x800)) {
             a->state=ZAKO_T26_STATE_FIRE_WINDUP;
             a->anim=4;

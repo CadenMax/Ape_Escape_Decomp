@@ -214,7 +214,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
 
     switch (D_801403F8_raceFlags & (SKI_RACE_REPLAY | SKI_RACE_TITLE | SKI_RACE_RACING)) {
     case SKI_RACE_RACING:
-        if (D_8014040C_options & 0x4000) {
+        if (D_8014040C_options & SKI_OPTION_EVERY_COURSE_WON) {
             src = D_80139AB4_rivalTypesUnlocked;
         } else {
             src = D_80139A94_rivalTypes[D_8014043A_course];
@@ -225,7 +225,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
         }
         break;
     case SKI_RACE_TITLE:
-        if (D_8014040C_options & 0x4000) {
+        if (D_8014040C_options & SKI_OPTION_EVERY_COURSE_WON) {
             src = D_80139AB4_rivalTypesUnlocked;
         } else {
             src = D_80139AA8_rivalTypesAttract;

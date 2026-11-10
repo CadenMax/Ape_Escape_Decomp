@@ -104,8 +104,8 @@ void ZakoAI_Type1D_CheckHits_8013D1BC(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
-    case 2:
+    case ZAKO_T1D_STATE_SIDE_WALK:
+    case ZAKO_T1D_STATE_SIDE_DASH:
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x64, z->posX, z->posY, z->posZ, z->attack, z->collFlags);
         // fall through
     default:
@@ -134,7 +134,7 @@ void ZakoAI_Type1D_Wander_8013D2E0(Zako *z) {
     s32 nz;
 
     if (Zako_Wander_80055DE0((struct Actor *)z, z->unkA8, 0x400) != 0) {
-        z->state = 2;
+        z->state = ZAKO_T1D_STATE_SIDE_DASH;
     }
 
     rnd = (D_800AE9D0_rand1 * 5) + 1;
@@ -227,7 +227,7 @@ void ZakoAI_Type1D_Strafe_8013D4AC(Zako *actor) {
             actor->posY = Zako_GetGroundY_80056C78(actor, 0, 0, 0);
         }
     } else {
-        actor->state = 1;
+        actor->state = ZAKO_T1D_STATE_SIDE_WALK;
     }
 }
 
@@ -276,10 +276,10 @@ void ZakoAI_Type1D_Update_8013D67C(Zako *z) {
     ZakoAI_Type1D_CheckHits_8013D1BC(z);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T1D_STATE_SIDE_WALK:
         ZakoAI_Type1D_Wander_8013D2E0(z);
         break;
-    case 2:
+    case ZAKO_T1D_STATE_SIDE_DASH:
         ZakoAI_Type1D_Strafe_8013D4AC(z);
         break;
     case ZAKO_T1D_STATE_FLIPPED:
@@ -302,7 +302,7 @@ void ZakoAI_Type1D_Update_8013D67C(Zako *z) {
         break;
     case ZAKO_T1D_STATE_RIGHT_ITSELF:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 1;
+            z->state = ZAKO_T1D_STATE_SIDE_WALK;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
             Zako_MoveTowardHome_80055694(z, z->unkA8, 0x400);

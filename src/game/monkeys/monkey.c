@@ -5424,9 +5424,9 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
     }
 
     if (D_800B4DC0_monkeyNodes[node].flags & 0x20) {
-        m->flags.w |= 0x04000000;
+        m->flags.w |= MONKEY_FLAG_HOLD_NODE;
     } else {
-        m->flags.w &= ~0x04000000;
+        m->flags.w &= ~MONKEY_FLAG_HOLD_NODE;
     }
 
     m2 = D_800B4DC8_curMonkey;

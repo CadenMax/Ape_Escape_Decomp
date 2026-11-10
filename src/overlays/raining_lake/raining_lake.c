@@ -482,7 +482,7 @@ void ZakoAI_Type28_CheckSpikeHit_8013DC9C(Zako *z) {
 void ZakoAI_Type28_StartEmerge_8013DD2C(Zako *z) {
     u16 frame;
 
-    z->state = 3;
+    z->state = ZAKO_T28_STATE_EMERGE;
     z->anim = 1;
     frame = z->animTable[1].start;
     z->velZ = 0;
@@ -562,7 +562,7 @@ void ZakoAI_Type28_Update_8013DF54(Zako *z) {
     Zako_EmptyStub_80058154(z, z->radius);
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T28_STATE_HIDDEN:
         z->size = 0;
         Shadow_Draw_8001F624(&z->posX, Zako_GetGroundY_80056C78(z, 0, 0, 0), z->shadowSize, z->groundTilt);
 
@@ -574,7 +574,7 @@ void ZakoAI_Type28_Update_8013DF54(Zako *z) {
             }
         }
         break;
-    case 3:
+    case ZAKO_T28_STATE_EMERGE:
         Zako_TurnToPlayer_8005698C(z);
         anim = z->anim;
         if (z->animFrame >= z->animTable[anim].end) {
@@ -582,32 +582,32 @@ void ZakoAI_Type28_Update_8013DF54(Zako *z) {
                 z->anim = 4;
                 z->animFrame = z->animTable[4].start;
             } else {
-                z->state = 4;
+                z->state = ZAKO_T28_STATE_FIRE;
                 z->anim = state;
                 z->animFrame = z->animTable[state].start;
                 z->unk8F = 0;
             }
         }
         break;
-    case 4:
+    case ZAKO_T28_STATE_FIRE:
         if (ZakoAI_Type28_CheckShotHit_8013DEF8(z) == 0) {
             if (z->animFrame == z->animTable[z->anim].start + 0x14) {
                 ZakoAI_Type28_Fire_8013DDBC(z);
             }
 
             if (z->unk8F >= 3) {
-                z->state = 6;
+                z->state = ZAKO_T28_STATE_SINK;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
                 ZakoAI_Type28_SpawnEffect_8013DC70((int)z);
             }
         }
         break;
-    case 6:
+    case ZAKO_T28_STATE_SINK:
         Zako_DisableCollision_80051E54(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 1;
+            z->state = ZAKO_T28_STATE_HIDDEN;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
             ZakoAI_Type28_SpawnEffect_8013DC70((int)z);
