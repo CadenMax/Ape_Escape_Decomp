@@ -27,19 +27,19 @@ void Boxing_SetVibSmallTimer_80117FB8(s32 idx, s32 val);
 
 // Declared as `s16 D_80135D6C_leftStickX[2]` (boxing.h declares `s16 D_80135D6C_leftStickX`): the shipped code in this
 // file needs it.
-extern s16 D_80135D6C_leftStickX[2];
+s16 D_80135D6C_leftStickX[2] = { 0 }; // [1] is D_80135D6E_leftStickXP2
 
 // Declared as `s16 D_80135D70_leftStickY[2]` (boxing.h declares `s16 D_80135D70_leftStickY`): the shipped code in this
 // file needs it.
-extern s16 D_80135D70_leftStickY[2];
+s16 D_80135D70_leftStickY[2] = { 0 }; // [1] is D_80135D72_leftStickYP2
 
 // Declared as `s16 D_80135D74_rightStickX[2]` (boxing.h declares `s16 D_80135D74_rightStickX`): the shipped code in
 // this file needs it.
-extern s16 D_80135D74_rightStickX[2];
+s16 D_80135D74_rightStickX[2] = { 0 }; // [1] is D_80135D76_rightStickXP2
 
 // Declared as `s16 D_80135D78_rightStickY[2]` (boxing.h declares `s16 D_80135D78_rightStickY`): the shipped code in
 // this file needs it.
-extern s16 D_80135D78_rightStickY[2];
+s16 D_80135D78_rightStickY[2] = { 0 }; // [1] is D_80135D7A_rightStickYP2
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.

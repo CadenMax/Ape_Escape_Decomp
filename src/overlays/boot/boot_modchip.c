@@ -60,8 +60,11 @@ extern volatile u8 *D_8013845C_cdIrqReg;
 extern CdCmd D_80138428_cdCmdTable[];
 u8 D_80138460_cdParams[8] = { 0 };
 u8 D_80138468_cdResponse[8] = { 0 };
+// Ends here: the 0x3C bytes after it are zero and then MIPS instructions (lui/mtc0 writes to cop0 registers,
+// ending jr ra) that no jal, name or pointer in any image reaches.
 u32 D_801384A0_glyphColor = 0;
 extern u8 T_801383D0[];
+// Ends here: the 0x14 bytes after it (zeros, then 0x001C7350, 0x01100000) are not part of it; no name, pointer or relocation in any image reaches them.
 Offs D_8013840C_signQuadOffsets = { { { 1, 1 }, { -1, 1 }, { 1, -1 }, { -1, -1 } } };
 u8 D_80138470_signRingTable[][2] = {
     { 0 }, { 6, 5 }, { 12, 10 }, { 18, 15 }, { 24, 20 }, { 30, 25 }, { 35, 30 }, { 40, 34 }, { 45, 38 },

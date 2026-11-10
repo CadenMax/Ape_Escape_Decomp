@@ -44,7 +44,10 @@ s16 D_801410B0[] = {
     4, 35, 12, 12, 14, 2, 4, 24, 4096, 3891, 4096, 3, 4,
 };
 s16 *D_80141150_type09HeadStarEffect[2] = { D_801410B0, D_80141100 };
-u32 D_8014117C_type38LandRings = 0;
+RingEffect D_8014117C_type38LandRings = {
+    { 0 }, -10, 0, 0, 16, 20, 0, 91, 0x7CAC, 40, 120, 31, 23, 15780000, { 0 }, 1183756, 0, 40, 60, 12, 0, 0, 0, 0,
+    0,
+};
 extern ShotModel D_80141380_type26ShotModel[];
 extern ZakoType26Shot D_801412E0_type26Shots[];
 
@@ -681,7 +684,7 @@ void ZakoAI_Type38_LandEffect_8013E8FC(Zako *z) {
             pos[0] = z->posX;
             pos[1] = Zako_GetGroundY_80056C78(z, 0, 0, 0);
             pos[2] = z->posZ;
-            Effect_SpawnRings_800702E4((SVECTOR *)pos, (RingEffect *)&D_8014117C_type38LandRings, 1, 0, 0);
+            Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_8014117C_type38LandRings, 1, 0, 0);
             Obj_PlaySE_80055424(z, 0x4B);
         }
     }

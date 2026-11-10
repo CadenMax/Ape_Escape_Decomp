@@ -225,7 +225,9 @@ u8 D_80141AA4_chargeStartRing[] = {
     80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 4, 4,
     0, 0, 0, 20, 0, 40, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
-int D_80141A50_chargeTrailCone = 0;
+RingEffect D_80141A50_chargeTrailCone = {
+    { 0 }, 140, 0, 0, 8, 0, 40, -398, 0x7C2C, 8, 0, 47, 59, 3299968, { 0 }, 659993, 80, 4, 4, 5, 0, 0, 0, 0, 0,
+};
 Deb D_80142008_type3FDebris[6];
 RingEffect D_80141B10_landRings[] = {
     {
@@ -493,7 +495,7 @@ void ZakoAI_Type10_ChargeTrailEffect_8013DBB8(Zako *z) {
     int pos = z->attach1;
 
     if (D_800EC410_game.frame & 1) {
-        Effect_SpawnRings_800702E4((SVECTOR *)pos, (RingEffect *)&D_80141A50_chargeTrailCone, 1, 0, &z->dir);
+        Effect_SpawnRings_800702E4((SVECTOR *)pos, &D_80141A50_chargeTrailCone, 1, 0, &z->dir);
     }
 }
 

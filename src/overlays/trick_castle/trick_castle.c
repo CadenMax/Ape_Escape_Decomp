@@ -293,7 +293,7 @@ RingEffect D_801449F0_slamRings[] = {
     { { 0 }, -10, 0, 0, 32, 70, 0, 91, 0x7CAC, 40, 120, 31, 23, 0, { 0 }, 0, -7, 70, 70, 19, 1, 0x400, 0, 0, 0 },
 };
 s16 D_80145D30_type1EArcPoint[3];
-u8 D_801449E4_appearChunks = 8;
+ChunkParams D_801449E4_appearChunks = { 8, 6, 18, 31, 0x34B7, 11, 538968064 };
 RingEffect D_80144AEC_growInRings[4] = {
     {
         { 0 }, -20, 0, 0, 32, 360, 320, -682, 0x7EAC, 120, 120, 63, 63, 4210752, { 0 }, 263172, -68, 24, 6, 16, 0,
@@ -1777,7 +1777,7 @@ void ZakoAI_Type1E_AppearEffect_80140B40(Zako *z) {
 
     if (D_800EC410_game.frame % 10 == 0) {
         Effect_GroundImpact_8006B5D0(pos.vx, pos.vy, pos.vz);
-        Effect_SpawnChunks_80070310(&pos, (ChunkParams *)&D_801449E4_appearChunks);
+        Effect_SpawnChunks_80070310(&pos, &D_801449E4_appearChunks);
     }
 }
 

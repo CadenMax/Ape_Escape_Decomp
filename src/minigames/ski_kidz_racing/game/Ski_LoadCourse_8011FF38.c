@@ -21,8 +21,12 @@ extern u16 D_80140390_courseMapH __attribute__((section(".data")));
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 u16 D_8014030C_courseLapCounts[4] = { 4, 4, 3, 0 };
-u8 D_80139A64_courseGrdNames[] = "CRS1.GRD;1";
-u8 D_80139A04_courseBinNames[] = "CRS1.BIN;1";
+// File names 16 bytes apart: three courses' .GRD files, four .BIN files (the fourth is CRS1V.BIN).
+u8 D_80139A64_courseGrdNames[0x30] =
+    "CRS1.GRD;1\0\0\0\0\0\0" "CRS2.GRD;1\0\0\0\0\0\0" "CRS3.GRD;1\0\0\0\0\0\0";
+u8 D_80139A04_courseBinNames[0x40] =
+    "CRS1.BIN;1\0\0\0\0\0\0" "CRS2.BIN;1\0\0\0\0\0\0" "CRS3.BIN;1\0\0\0\0\0\0"
+    "CRS1V.BIN;1\0\0\0\0\0";
 
 typedef struct {
     s32 unk0;

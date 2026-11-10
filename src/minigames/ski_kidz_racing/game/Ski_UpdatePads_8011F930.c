@@ -1,18 +1,13 @@
-// These are declared below as this file's shipped code needs them, not from their headers.
-#define DECLARES_PadSetActAlign
 #include "ctx.h"
 #include "ski.h"
 #include "minigame_pad.h"
 #include "pad.h"
 #include "libpad.h"
 
-// Declared as taking argument 2 as s32 * (Sony's declaration in libpad.h: int PadSetActAlign(int, u8 *)): the shipped
-// code in this file needs it.
-extern s32 PadSetActAlign(s32, s32 *);
-
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-s32 D_801402FC_padActAlign = -65280;
+// The actuator align table PadSetActAlign reads (6 bytes).
+u8 D_801402FC_padActAlign[6] = { 0, 1, 0xFF, 0xFF, 0xFF, 0xFF };
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s16 D_801404F8_padState[2] = { 0 };
@@ -39,7 +34,7 @@ void Ski_UpdatePads_8011F930(void) {
 
             switch (D_801404F8_padState[i]) {
             case 0:
-                if (PadSetActAlign(k, &D_801402FC_padActAlign)) {
+                if (PadSetActAlign(k, D_801402FC_padActAlign)) {
                     D_801404F8_padState[i] = 1;
                 }
 

@@ -4,6 +4,7 @@
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
+// Ends here: the 4 bytes after it (0xFF00, 0x0001) are not part of it; no name, pointer or relocation in any image reaches them.
 s16 D_8012CDA8_boneParents[14] = { -1, 0, 1, 1, 1, 3, 4, 0, 0, 7, 8, 9, 10, 2 };
 
 typedef struct {

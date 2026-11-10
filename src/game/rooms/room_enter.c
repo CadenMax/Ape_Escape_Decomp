@@ -52,8 +52,11 @@ extern s32 D_800F4E90_hudPanelFlags[];
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 extern s32 D_800E39A4_cdLoadEnd;
-Bytes4 D_800AE9F4_monColorByRoom[] = {
+// Indexed room % 9.
+Bytes4 D_800AE9F4_monColorByRoom[9] = {
     { { 0, 128, 160, 0 } }, { { 180, 128, 0, 0 } }, { { 128, 144, 16, 0 } }, { { 230, 220, 220, 0 } },
+    { { 255, 128, 32, 0 } }, { { 220, 235, 0, 0 } }, { { 0, 235, 220, 0 } }, { { 94, 240, 0, 0 } },
+    { { 240, 0, 96, 0 } },
 };
 Bytes8 D_800A48D0_fadeTexSrcRect = { { 112, 3, 128, 0, 16, 0, 128, 0 } };
 MATRIX D_800E79C0_roomModelMats[32];
@@ -63,7 +66,10 @@ extern s32 D_80154240_stageTriggerZoneCount; // not used by the code: declared f
 extern s32 D_80154000_loadBuf; // not used by the code: declared for the name of this address (docs/naming.md)
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
+// Named by offset: specters_factory_rooms3b_3e (bns.07D000) reads D_800AE9D2_rand2 as (&D_800AE9D0_rand1)[1], the
+// way its shipped code computes it (RAND2_VIA_RAND1 there).
 u16 D_800AE9D0_rand1 = 0x3039;
+// Ends here: the 0x20 bytes after it hold an identity matrix; no name, pointer or relocation in any image reaches them.
 u16 D_800AE9D2_rand2 = 0xD432;
 
 // The model emitters' settings in the scratchpad (0x1F8003C0).

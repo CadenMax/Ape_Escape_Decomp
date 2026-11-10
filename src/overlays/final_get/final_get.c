@@ -44,7 +44,11 @@ void Model_EmitPrims_800180D8(s32 *ot, PrimHead *p, s32 *verts);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
+// One element: FinalGet_BindModel_8013D000 is also called with idx 1 (for the phase-2 boss), and that write lands
+// on the next object, D_80142334_bossAnims[0]; the shipped tables have one slot each.
 void *D_80142330_bossModels[1] = { 0 };
+// One element: with idx 1 FinalGet_BindModel_8013D000's write lands on the next object, D_80142338_boss's first
+// word.
 ZakoAnimBlock *D_80142334_bossAnims[1] = { 0 };
 FinalGetChunk D_801423D8_chunks[80] = { 0 };
 s32 D_80142798_loopSE = 0;

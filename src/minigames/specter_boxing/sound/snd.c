@@ -273,6 +273,7 @@ u16 D_8013590C_sndReverbTable[] = {
     0x11F, 89, 0x1A0, 227, 88, 64, 40, 20, 0x8000, 0x8000,
 };
 u8 D_80135B5E_sndMasterFadeCount = 0;
+// Ends here: the two words after it (0x000C7350, 0x00450000) are not part of it; no name, pointer or relocation in any image reaches them.
 s32 D_80135B60_sndTickLock = 0;
 
 static inline void setvol(s16 val, s16 ch) {

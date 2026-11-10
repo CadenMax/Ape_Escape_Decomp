@@ -193,7 +193,7 @@ LoadEntry D_800A7D00_room46FilesAlt[] = {
     { 0x132, 0, 0x80154000 }, { 0, -1, 0 }, { 206, 2, 0x80146000 }, { 211, 1, 0x80154000 },
     { 0x19A, 0, 0x8013D000 }, { 0x134, 0, 0x801A0800 }, { 0x135, 0, 0x80154000 }, { 0, -1, 0 },
 };
-void *D_800A84C0_room46FilesPtr = D_800A7CD8_room46Files;
+extern void *D_800A84C0_room46FilesPtr;
 LoadEntry D_800A7200_loadTables[] = {
     { 17, 1, 0x80154000 }, { 11, 0, 0x80100000 }, { 10, 3, 0x80154000 }, { 22, 0, 0x80102400 },
     { 0, 0, 0x80102800 }, { 0, -1, 0 }, { 18, 1, 0x80154000 }, { 8, 0, 0x80103000 }, { 1, 1, 0x80154000 },
@@ -271,10 +271,26 @@ s16 D_800A8608_nowLoadingTables[] = { 1, 7, 12, -1 };
 u8 D_800A85EC_strNowLoading[] = "\035>F\377\033>038=6\254\254\254";
 s8 D_800A85E8_minigameFiles[] = { 85, 86, 0, 0 };
 ExeHeader D_800B7710_exeHeader;
-XaTrack D_800A8610_xaTracks[] = {
+// 0x3A tracks: the code below sets the start sector of tracks 4 to 0x39 from six XA files.
+// Pointed into: Sony's libgte code (psyq_8002FC40) reaches its sine table as 0x800A8690 + 2 * angle for large
+// angles, so the dump's label at 0x800A8690, inside this table, is a folded base address, not an object.
+// Ends here: the 0x10 bytes after it (zeros, then 0x00077350, 0x00450000) are not part of it; no name, pointer or relocation in any image reaches them.
+XaTrack D_800A8610_xaTracks[0x3A] = {
     { 0, 14400, 1, 0, 2, 0 }, { 0, 5850, 1, 1, 2, 0 }, { 0, 7875, 1, 2, 2, 0 }, { 0, 7875, 1, 3, 2, 0 },
     { 0, 300, 1, 0, 1, 0 }, { 0, 300, 1, 1, 1, 0 }, { 0, 300, 1, 0, 1, 0 }, { 0, 300, 1, 1, 1, 0 },
-    { 0, 300, 1, 4, 1, 0 }, { 0, 1200, 1, 5, 1, 0 },
+    { 0, 300, 1, 4, 1, 0 }, { 0, 1200, 1, 5, 1, 0 }, { 0, 1200, 1, 6, 1, 0 }, { 0, 1200, 1, 7, 1, 0 },
+    { 0, 300, 1, 8, 1, 0 }, { 0, 300, 1, 9, 1, 0 }, { 0, 600, 1, 10, 1, 0 }, { 0, 300, 1, 8, 1, 0 },
+    { 0, 9150, 1, 0, 1, 0 }, { 0, 7350, 1, 1, 1, 0 }, { 0, 1950, 1, 2, 1, 0 }, { 0, 3000, 1, 3, 1, 0 },
+    { 0, 2850, 1, 4, 1, 0 }, { 0, 9150, 1, 5, 1, 0 }, { 0, 5850, 1, 6, 1, 0 }, { 0, 2250, 1, 7, 1, 0 },
+    { 0, 3150, 1, 0, 1, 0 }, { 0, 3150, 1, 1, 1, 0 }, { 0, 3150, 1, 2, 1, 0 }, { 0, 3150, 1, 3, 1, 0 },
+    { 0, 3150, 1, 4, 1, 0 }, { 0, 3150, 1, 5, 1, 0 }, { 0, 3150, 1, 6, 1, 0 }, { 0, 300, 1, 0, 1, 0 },
+    { 0, 300, 1, 1, 1, 0 }, { 0, 300, 1, 2, 1, 0 }, { 0, 300, 1, 3, 1, 0 }, { 0, 300, 1, 4, 1, 0 },
+    { 0, 300, 1, 5, 1, 0 }, { 0, 300, 1, 6, 1, 0 }, { 0, 300, 1, 7, 1, 0 }, { 0, 300, 1, 8, 1, 0 },
+    { 0, 900, 1, 9, 1, 0 }, { 0, 600, 1, 10, 1, 0 }, { 0, 450, 1, 11, 1, 0 }, { 0, 1425, 1, 0, 1, 0 },
+    { 0, 1425, 1, 1, 1, 0 }, { 0, 1425, 1, 2, 1, 0 }, { 0, 1425, 1, 3, 1, 0 }, { 0, 1425, 1, 4, 1, 0 },
+    { 0, 1425, 1, 5, 1, 0 }, { 0, 1425, 1, 6, 1, 0 }, { 0, 1425, 1, 7, 1, 0 }, { 0, 1425, 1, 0, 1, 0 },
+    { 0, 1425, 1, 1, 1, 0 }, { 0, 1425, 1, 2, 1, 0 }, { 0, 1425, 1, 3, 1, 0 }, { 0, 1425, 1, 4, 1, 0 },
+    { 0, 1425, 1, 5, 1, 0 }, { 0, 1275, 1, 6, 5, 0 },
 };
 HedEntry D_800B7F10_fileTable[792];
 u8 D_800A41B0_hedFileName[] = "\\KKIIDDZZ.HED;1";
@@ -292,6 +308,7 @@ u8 D_800A42B0_strCdGetSectorError[] = "CDlib: CdGetSector Error\n";
 // Data other files use too (declared in their headers), defined in the file that owns it.
 CdManager D_800E3950_cd;
 
+// One entry per room id, to the { 0, -1, -1 } end; room 0x46's files word is also D_800A84C0_room46FilesPtr.
 RoomDef D_800A8290_rooms[] = {
     { 0 }, { &D_800A7200_loadTables[18], 1, 1 },
     { &D_800A7200_loadTables[22], 2, 1 },
@@ -361,6 +378,39 @@ RoomDef D_800A8290_rooms[] = {
     { &D_800A7200_loadTables[332], 22, 10 },
     { &D_800A7200_loadTables[337], 22, 10 },
     { &D_800A7200_loadTables[342], 24, 11 },
+    { D_800A7CD8_room46Files, 25, 11 },
+    { &D_800A7D00_room46FilesAlt[5], 26, 11 },
+    { &D_800A7D00_room46FilesAlt[10], 27, 11 },
+    { &D_800A7D00_room46FilesAlt[15], 27, 11 },
+    { &D_800A7D00_room46FilesAlt[20], 27, 11 },
+    { &D_800A7D00_room46FilesAlt[25], 27, 11 },
+    { &D_800A7D00_room46FilesAlt[30], 27, 11 },
+    { &D_800A7D00_room46FilesAlt[35], 28, 11 },
+    { &D_800A7D00_room46FilesAlt[40], 29, 11 },
+    { &D_800A7D00_room46FilesAlt[45], 29, 11 },
+    { &D_800A7D00_room46FilesAlt[50], 29, 11 },
+    { &D_800A7D00_room46FilesAlt[55], 29, 11 },
+    { &D_800A7D00_room46FilesAlt[60], 29, 11 },
+    { &D_800A7D00_room46FilesAlt[65], 29, 11 },
+    { &D_800A7D00_room46FilesAlt[70], 29, 11 },
+    { &D_800A7D00_room46FilesAlt[75], 29, 11 },
+    { &D_800A7D00_room46FilesAlt[80], 29, 11 },
+    { &D_800A7D00_room46FilesAlt[93], 30, 12 },
+    { &D_800A7D00_room46FilesAlt[98], 31, 13 }, { 0, 31, 13 },
+    { &D_800A7D00_room46FilesAlt[103], 31, 13 },
+    { &D_800A7D00_room46FilesAlt[108], 31, 13 },
+    { &D_800A7D00_room46FilesAlt[113], 32, 15 },
+    { &D_800A7D00_room46FilesAlt[118], 32, 15 },
+    { &D_800A7D00_room46FilesAlt[123], 32, 15 },
+    { &D_800A7D00_room46FilesAlt[128], 32, 15 },
+    { &D_800A7D00_room46FilesAlt[133], 32, 15 },
+    { &D_800A7D00_room46FilesAlt[138], 32, 15 },
+    { &D_800A7D00_room46FilesAlt[143], 32, 15 },
+    { &D_800A7D00_room46FilesAlt[148], 33, 14 },
+    { &D_800A7D00_room46FilesAlt[154], 33, 14 },
+    { &D_800A7D00_room46FilesAlt[160], 33, 14 },
+    { &D_800A7D00_room46FilesAlt[166], 33, 14 },
+    { &D_800A7D00_room46FilesAlt[172], 33, 14 }, { 0, 33, 14 }, { 0, 34, 15 }, { 0, -1, -1 },
 };
 
 // Takes the 0x7800 bytes just below &D_800DF858_bumpPtr (Mem_GetBufBelowBumpPtrVar_8008C0E0, which does not move the bump pointer) as the room buffer and stores it in D_800A8B30_demoInput and D_800A8290_rooms[room].files[3].dest, then zeroes the 8 monkeys, the player, 16 zako slots, CameraCtl, D_800E6980_camZoneBox and the gadgets. Callers: Title_Main, DebugMinigameMenu_Main.

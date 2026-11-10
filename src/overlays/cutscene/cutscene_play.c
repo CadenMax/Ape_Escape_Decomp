@@ -151,15 +151,19 @@ s32 D_8013C500_savedDepthCue24 = 0;
 s32 D_8013C504_savedDepthCue28 = 0;
 RoomColour D_8013C508_savedBackColor = { 0 };
 RoomColour D_8013C50C_savedFogColor = { 0 };
-Scene D_8013C100_scenes[] = {
+// Scene 6 (END3)'s strPos is also D_8013C1C0_end3StrPos.
+Scene D_8013C100_scenes[9] = {
     { 2, 40, 0, 5, "\\DEMO\\OP.ALL;1", "\\DEMO\\OP.STR;1", { 0 }, { 0 } },
     { 2, 40, 0, 6, "\\DEMO\\INTER.ALL;1", "\\DEMO\\INTER.STR;1", { 0 }, { 0 } },
     { 0, 6, 0, 6, "\\DEMO\\TITLE.ALL;1", "\\DEMO\\TITLE.STR;1", { 0 }, { 0 } },
     { 2, 40, 0, 5, "\\DEMO\\TAKEOFF.ALL;1", "\\DEMO\\TAKEOFF.STR;1", { 0 }, { 0 } },
     { 2, 40, 0, 5, "\\DEMO\\END1.ALL;1", "\\DEMO\\END1.STR;1", { 0 }, { 0 } },
     { 2, 40, 0, 5, "\\DEMO\\END2.ALL;1", "\\DEMO\\END2.STR;1", { 0 }, { 0 } },
+    { 2, 40, 0, 5, "\\DEMO\\END3.ALL;1", "\\DEMO\\END3.STR;1", { 0 }, { 0 } },
+    { 2, 40, 0, 5, "\\DEMO\\JUNGLE.ALL;1", "\\DEMO\\JUNGLE.STR;1", { 0 }, { 0 } },
+    { 2, 40, 0, 6, "\\DEMO\\SFIN_D2.ALL;1", "\\DEMO\\SFIN_D2.STR;1", { 0 }, { 0 } },
 };
-CdlLOC D_8013C1C0_end3StrPos = { 0 };
+extern CdlLOC D_8013C1C0_end3StrPos;
 Q8 D_8013C0C0_doubleBufferRect = { { 0, 0, 384, 512 } };
 extern Movie D_8013C2B4_inGameScenes[];
 u8 D_8013C0EC_strDemoError[] = "Demo Error \n";

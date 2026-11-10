@@ -67,6 +67,7 @@ if [ "${1:-}" = "all" ]; then
         python3 tools/ape.py verified
     fi
     [ "$failed" -eq 0 ] || { echo "$failed image(s) did not match" >&2; exit 1; }
+    if command -v clang >/dev/null; then python3 tools/ape.py check-data --all-images; fi
     echo "every image is byte-identical"
     exit 0
 fi
@@ -292,6 +293,12 @@ done
 
 # 5. verify
 $APE report-diff "$OUT/$ORIG_FILE" "$ORIG" "$OUT/gen/map.json"
+# a data definition that rebuilds every byte can still be the wrong shape: one that overruns into the next
+# object, stops mid-string, or is reached through another object's name (ape.py check-data; `all` below
+# also runs it across images, where the BNS overlays reach into the main EXE)
+if command -v clang >/dev/null && [ "$APE_DEBUG" != "1" ]; then
+    $APE check-data
+fi
 
 # 6. refresh the README progress grid -- main checkout only: worktrees commit
 # with `git add -A`, and per-branch grid deltas would collide on merge

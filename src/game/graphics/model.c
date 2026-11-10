@@ -29,12 +29,19 @@
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-s32 D_800AE940_rainbowColours[] = { 16777215 };
+s32 D_800AE940_rainbowColours[20] = {
+    16777215, 8092671, 1842431, 10751, 31231, 52479, 455906, 1629846, 2738763, 3847168, 7455744, 11523072,
+    16506880, 13071360, 11089408, 9634572, 10682971, 12190148, 13510398, 14976767,
+};
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
+// Ends here: the 8 bytes after it start another matrix (diagonal 0x1000, 0x1435, 0x1000), which the code
+// reaches only at 0x800AF1A8.
 MATRIX D_800AF180_aspectMatrix = { { { 4096, 0, 0 }, { 0, 3242, 0 }, { 0, 0, 4096 } }, { 0 } };
 RoomModel *D_800B4E24_roomModels = 0;
 MATRIX D_800EC090_viewCameraRotMatrix;
+// Named by offset: RoomModels_Draw_80016F54 reaches D_800E7DC0_projVerts as &D_800E7980_viewMatrix +
+// VIEW_MATRIX_BLOCK_LEN, the way its shipped code computes it (see there).
 MATRIX D_800E7980_viewMatrix;
 
 // gte_ldVXY012 / gte_ldVZ012r (include/gte_extra.h): VXY0-VXY2 written from general registers (with the hazard

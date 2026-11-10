@@ -120,6 +120,8 @@ LoadEntry D_80137848_titleLoadList[] = {
 s32 D_80137830_subState = 0;
 short D_80137838_fadeState = 0;
 short D_8013783A_fadeLevel = 0;
+// Ends here: the 0xA bytes after it (a zero halfword, then 0x8013771C and 0x80137710) are not part of it;
+// no name, pointer or relocation in any image reaches them.
 s16 D_8013783C_idleTimer = 0;
 u32 D_80137868_groundScroll = 0;
 extern u8 D_80137980_groundModel[];

@@ -212,11 +212,19 @@ extern void Gfx_EmitDepthCuedG4_80045C04(void);
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 AreaBoxList D_800B4DF0_areaBoxes = { 0 };
-u32 D_800AF0C0_gridNearUVs0[] = { 0x3F00, 0x3F1F1F, 0x3F003F3F };
-u32 D_800AF100_gridNearUVs1[] = { 0x1F1F3F00 };
-u32 D_800AF140_gridFarUVs[] = {
+// Three uv tables, 8 { uv0/uv1, uv2/uv3 } pairs each, picked by ((cell >> 7) & 0xF) * 2; each table ends where the
+// next begins.
+u32 D_800AF0C0_gridNearUVs0[16] = {
+    0x3F00, 0x3F1F1F, 0x3F003F3F, 0x1F1F, 0x3F3F003F, 0x3F001F1F, 0x3F0000, 0x3F3F1F1F, 0x3F3F3F, 0x1F1F,
+    0x3F3F3F00, 0x3F1F1F, 0x3F000000, 0x3F3F1F1F, 63, 0x3F001F1F,
+};
+u32 D_800AF100_gridNearUVs1[16] = {
+    0x1F1F3F00, 0x3F3F3F, 0x1F1F3F3F, 63, 0x1F1F003F, 0x3F000000, 0x1F1F0000, 0x3F3F3F00, 0x1F1F3F3F, 0x3F00,
+    0x1F1F3F00, 0x3F0000, 0x1F1F0000, 0x3F3F003F, 0x1F1F003F, 0x3F003F3F,
+};
+u32 D_800AF140_gridFarUVs[16] = {
     0x3F00, 0x3F3F3F, 0x3F003F3F, 63, 0x3F3F003F, 0x3F000000, 0x3F0000, 0x3F3F3F00, 0x3F3F3F, 0x3F00, 0x3F3F3F00,
-    0x3F0000, 0x3F000000, 0x3F3F003F, 63,
+    0x3F0000, 0x3F000000, 0x3F3F003F, 63, 0x3F003F3F,
 };
 
 // Data other files use too (declared in their headers), defined in the file that owns it.

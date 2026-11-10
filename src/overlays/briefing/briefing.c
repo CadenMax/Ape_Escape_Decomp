@@ -115,11 +115,6 @@ typedef struct {
     u8 pad[4];
 } ScreenDrawBuf;
 
-typedef struct {
-    s16 file0;                          // file id of load-list entry 0
-    u8 pad2[0xE];
-    s16 file2;                          // file id of load-list entry 2
-} Unk8013AEE4;
 
 typedef struct {
     s16 bronzeTime;                     // rank time [0] (Bronze)
@@ -332,7 +327,10 @@ u8 D_8013B130_scriptNotCleared[] = {
     0, 0, 0, 0, 0, 0, 16, 60, 0, 192, 1, 60, 0, 0, 2, 129, 0, 0, 240, 0, 0, 0, 0, 60, 0, 192, 1, 30, 0, 0, 2, 192,
     63,
 };
-Unk8013AEE4 D_8013AEE4_screenLoadList = { 28, { 2, 0, 0, 96, 20, 128, 36, 0, 1, 0, 0, 64, 21, 128 }, 37 };
+// The screen's file list: entries 0 and 2 get other file ids in some rooms before it loads.
+LoadEntry D_8013AEE4_screenLoadList[] = {
+    { 28, 2, 0x80146000 }, { 36, 1, 0x80154000 }, { 37, 0, 0x80154000 }, { 0, -1, 0 },
+};
 s16 D_8013B4BC_loading = 1;
 s16 D_8013B4BE_waitTimer = 0;
 extern Event D_8013AF24_textEvents[];
@@ -1154,8 +1152,8 @@ s32 Briefing_Screen_801375B4(void) {
     switch (D_800EC410_game.room) {
     case ROOM_DIMA1:
     case ROOM_DIMB1:
-        D_8013AEE4_screenLoadList.file0 = 0x1B;
-        D_8013AEE4_screenLoadList.file2 = 0x26;
+        D_8013AEE4_screenLoadList[0].file = 0x1B;
+        D_8013AEE4_screenLoadList[2].file = 0x26;
         D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B1D0_scriptRace;
         break;
     case ROOM_CASTLE1:
@@ -1165,7 +1163,7 @@ s32 Briefing_Screen_801375B4(void) {
         if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK_BRIEFING || Save_StageStatus_80096660(Room_Stage_80010CC0(D_800EC410_game.room)) > 0) {
             D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B090_script;
         } else {
-            D_8013AEE4_screenLoadList.file2 = 0x27;
+            D_8013AEE4_screenLoadList[2].file = 0x27;
             D_8013B9D8_scriptCtl.pc = (u16 *)D_8013B130_scriptNotCleared;
         }
         break;
@@ -1174,7 +1172,7 @@ s32 Briefing_Screen_801375B4(void) {
         break;
     }
 
-    Load_StartList_80011194((LoadEntry *)&D_8013AEE4_screenLoadList);
+    Load_StartList_80011194(D_8013AEE4_screenLoadList);
     D_800EC410_game.bufIdx = 0;
     D_8013B9D8_scriptCtl.clut = 0x1B;
     D_8013B9D8_scriptCtl.tpage = 0x26;

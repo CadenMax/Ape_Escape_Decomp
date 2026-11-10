@@ -196,11 +196,11 @@ s32 D_800B36DC_debugDemoIdx = 0;
 s32 D_800B3690_debugMinigameCursor = 0;
 u8 D_800A654C_strMiniGameTitle[] = "`4MINI GAME ";
 u8 D_800A655C_strFmtS[] = "%s";
-// the menu's five row texts; [3] and [4] are the words named on their own below, the selected cutscene
-// scene name and attract demo name
-char *D_800B36E0_debugMinigameRows[] = { "SKI", "BOXING", "?????" };
-char *D_800B36EC_debugSceneRow = 0;
-char *D_800B36F0_debugDemoRow = 0;
+// the menu's five row texts; [3] and [4] are also named on their own (D_800B36EC_debugSceneRow,
+// D_800B36F0_debugDemoRow): the selected cutscene scene name and attract demo name
+char *D_800B36E0_debugMinigameRows[5] = { "SKI", "BOXING", "?????", 0, 0 };
+extern char *D_800B36EC_debugSceneRow;
+extern char *D_800B36F0_debugDemoRow;
 
 void DebugText_Reset_8008C470(void) {
     D_800DF898_debugText.x = 0;

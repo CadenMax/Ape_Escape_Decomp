@@ -237,7 +237,11 @@ Trail D_800B8B70_trail;
 SVECTOR D_800B8D28_heldGadgetPts[7];
 s16 D_800AE9C0_heldGadgetVertIdx[6] = { 90, 91, 92, 89, 88, 87 };
 SVECTOR D_800B8C68_heldGadgetSmoothPts[2][12];
-ProjSlot D_800AE990_heldGadgetProjSlots[] = { { 70, 90 }, { 73, 91 }, { 76, 92 }, { 79, 89 }, { 82, 88 } };
+// One slot per smoothed point: the projection loop below runs over 12.
+ProjSlot D_800AE990_heldGadgetProjSlots[12] = {
+    { 70, 90 }, { 73, 91 }, { 76, 92 }, { 79, 89 }, { 82, 88 }, { 85, 87 }, { 69, 70 }, { 72, 73 }, { 75, 76 },
+    { 78, 79 }, { 81, 82 }, { 84, 85 },
+};
 
 // Links a packet into an ordering table entry. The four forms differ only in which tag24.h setters they use
 // (the "m" memory-operand forms or the plain ones) and whether they index the table themselves; each

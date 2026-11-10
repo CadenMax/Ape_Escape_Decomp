@@ -4,6 +4,8 @@
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
+// Ends here: the 0x48 bytes after it (halfwords 0x20, 0, 0, 0, 0x20, 0x20, 0x20, 0x20, 0x40, then zeros) are not part of it;
+// no name, pointer or relocation in any image reaches them.
 MATRIX D_8012CC88_identityMatrix = { { { 4096, 0, 0 }, { 0, 4096, 0 }, { 0, 0, 4096 } }, { 0 } };
 
 // Boxing_ResetRound (0 / 1) and Boxing_InitBoxers (0) pass a second argument that this ignores

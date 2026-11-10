@@ -303,6 +303,7 @@ s32 D_800B0344_contactVelScale[] = { 24, 8, 0, 16, 24, 40 };
 ContactKnockback D_800B0330_contactKnockback[] = {
     { 0, 0x2AA }, { 24, 0x2AA }, { 40, 0x2AA }, { 56, 0x238 }, { 160, 170 },
 };
+// Ends here: the 0x80 bytes after it (to D_800AE920_identityMatrix) hold four more rotation matrices; no name, pointer or relocation in any image reaches them.
 MATRIX D_800AE880_rotY10Neg = { { { 4034, 0, -711 }, { 0, 4096, 0 }, { 711, 0, 4034 } }, { 0 } };
 MATRIX D_800AE860_rotY10Pos = { { { 4034, 0, 711 }, { 0, 4096, 0 }, { -711, 0, 4034 } }, { 0 } };
 extern u16 D_800E5558_padLeftState;
@@ -311,6 +312,8 @@ extern u16 D_800E5558_padLeftState;
 struct IdleAnim *D_800B4E30_idleAnim = 0;
 SVECTOR D_800B4E40_playerFootPoint = { 0 };
 KakeruParams D_800EC0D0_kakeruParams;
+// Pointed into: D_800EC2F3_playerContactByte3 is the top byte of contact (+0x50), which Player condition 22 reads
+// on its own.
 Player D_800EC2A0_player;
 PlayerAnimSet D_800F4EA0_playerAnimSets[11];
 SwimState D_800F5290_swim;

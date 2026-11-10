@@ -12,6 +12,8 @@ s16 D_8012CD12_basePose4Y[] = {
 };
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
+// Ends here: Boxing_UpdateDowned_8010559C reads [0x10] to [0x12] past it, which are D_8012CD10_basePose4X and the
+// first two halfwords of D_8012CD12_basePose4Y (separate objects the other code reads by those names).
 s16 D_8012CCF0_basePose[] = { -928, 32, 192, 0, 0, -116, 0, 0, 96, -32, 128, 0, -96, -32, 128, 0 };
 
 static __inline__ s16 angdiff(s32 a, s16 b) {

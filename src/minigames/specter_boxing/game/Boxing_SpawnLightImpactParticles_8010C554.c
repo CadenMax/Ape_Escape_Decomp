@@ -44,8 +44,9 @@ static inline BoxingParticle *alloc_part(s16 x, s16 y, s16 z, s16 type, u16 size
 }
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
-s16 D_8012CEC4_particleLife[] = { 6, 6, 6, 3, 10 };
-s16 D_8012CED4_particleTex[] = { 0, 0, 0, 0, 4 };
+// Per particle type; each table runs to the next (8 entries), and the code reads at least entry 5.
+s16 D_8012CEC4_particleLife[8] = { 6, 6, 6, 3, 10, 6, 6, 6 };
+s16 D_8012CED4_particleTex[8] = { 0, 0, 0, 0, 4, 5, 4, 4 };
 s32 D_8012CEE4_sparkSpreadMatrixA[] = { 167772160, -167709184, 167772160, -167769600, 0, 0, 0, 0 };
 s32 D_8012CF04_sparkSpreadMatrixB[] = { -67108864, -218041600, -67108864, -218039296, 0, 0, 0, 0 };
 

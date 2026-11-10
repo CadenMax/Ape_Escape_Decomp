@@ -15,7 +15,6 @@ s16 D_80135DE2 = 0;
 s16 D_80135DE4 = 0;
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
-s16 D_80135D40_camRot = 0;
 s16 D_80135DE6_orbitYawStep = 0;
 
 void Boxing_ResetCamera_80110324(void) {

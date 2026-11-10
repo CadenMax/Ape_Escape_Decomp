@@ -27,7 +27,62 @@ extern SVECTOR D_800B4E48_playerBodyPoint;
 // lives in the image's disassembly.
 EffectParticle D_800B99C0_effects[100];
 u8 D_800BAE10_effectNext;
-s32 D_800B183C_effectScripts = 0;
+extern s16 D_800B1500[];
+extern s16 D_800B1460[];
+extern s16 D_800B1404[];
+extern s16 D_800B13BC[];
+extern s16 D_800B1360[];
+extern s16 D_800B1318[];
+extern s16 D_800B12BC[];
+extern s16 D_800B1274[];
+extern s16 D_800B121C[];
+extern s16 D_800B1180[];
+extern s16 D_800B10DC[];
+extern s16 D_800B1080[];
+extern s16 D_800B1038[];
+extern s16 D_800B0FE4[];
+extern s16 D_800B0F84[];
+extern s16 D_800B0EF4[];
+extern s16 D_800B0EAC[];
+extern s16 D_800B0E64[];
+extern s16 D_800B0E10[];
+extern s16 D_800B0DBC[];
+extern s16 D_800B0D7C[];
+extern s16 D_800B0D38[];
+extern s16 D_800B0D08[];
+extern s16 D_800B0CD0[];
+extern s16 D_800B0C78[];
+extern s16 D_800B0C28[];
+extern s16 D_800B0BC8[];
+extern s16 D_800B0B78[];
+extern s16 D_800B0B28[];
+extern s16 D_800B0ABC[];
+extern s16 D_800B0A30[];
+extern s16 D_800B09D4[];
+extern s16 D_800B0990[];
+extern s16 D_800B0900[];
+extern s16 D_800B08B8[];
+extern s16 D_800B0878[];
+extern s16 D_800B0838[];
+extern s16 D_800B0804[];
+extern s16 D_800B07D0[];
+extern s16 D_800B0788[];
+extern s16 D_800B073C[];
+extern s16 D_800B06E0[];
+extern s16 D_800B068C[];
+extern s16 D_800B0638[];
+extern s16 D_800B05F0[];
+extern s16 D_800B059C[];
+extern s16 D_800B0540[];
+// The fixed effect scripts by effect id, up to D_800B1908_effectComposites (entries 0, 1 and 50 are none).
+s16 *D_800B183C_effectScripts[51] = {
+    0, 0, D_800B0540, D_800B059C, D_800B05F0, D_800B0638, D_800B068C, D_800B06E0, D_800B073C, D_800B073C,
+    D_800B0788, D_800B07D0, D_800B0804, D_800B0838, D_800B0878, D_800B08B8, D_800B0900, D_800B0990, D_800B09D4,
+    D_800B0A30, D_800B0ABC, D_800B0B28, D_800B0B78, D_800B0BC8, D_800B0C28, D_800B0C78, D_800B0CD0, D_800B0D08,
+    D_800B0D38, D_800B0D7C, D_800B0DBC, D_800B0E10, D_800B0E64, D_800B0EAC, D_800B0EF4, D_800B0F84, D_800B0FE4,
+    D_800B1038, D_800B1080, D_800B10DC, D_800B1180, D_800B121C, D_800B1274, D_800B12BC, D_800B1318, D_800B1360,
+    D_800B13BC, D_800B1404, D_800B1460, D_800B1500, 0,
+};
 s16 D_800B1808[] = { 44, 0, 5, 0, 42, 0, 5, 0, 46, 0, 5, 0, 45, 0, 2, 0, 43, 0, 2, 0, 47, 0, 2, 0, 0, 0 };
 s16 D_800B17E4[] = { 24, 24, 5, 4, 25, 24, 6, 6, 3, 24, 2, 3, 38, 24, 3, 1, 0, 0 };
 s16 D_800B17C8[] = { 5, 0, 3, 2, 4, 0, 3, 2, 11, 0, 8, 0, 0, 0 };

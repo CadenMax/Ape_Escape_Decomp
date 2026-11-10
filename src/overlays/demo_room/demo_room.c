@@ -34,6 +34,8 @@ LoadEntry D_801362D0_room66LoadList[] = {
     { 133, 2, 0x80146000 }, { 0x130, 1, 0x80154000 }, { 0x191, 0, 0x8013D000 }, { 0x131, 0, 0x801A0800 },
     { 0x132, 0, 0x80154000 }, { 0, -1, 0 },
 };
+// Ends here: its end entry is the overlay file's last word (file 0, kind -1); the entry's dest word would lie
+// past the end of the file.
 LoadEntry D_80136300_room67LoadList[] = {
     { 206, 2, 0x80146000 }, { 0x133, 1, 0x80154000 }, { 0x19A, 0, 0x8013D000 }, { 0x134, 0, 0x801A0800 },
     { 0x135, 0, 0x80154000 },

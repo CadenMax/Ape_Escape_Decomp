@@ -150,7 +150,8 @@ extern void VectorNormalSS(s32 *, UnkD *);
 // lives in the image's disassembly.
 RECT D_80136DF0_clearRect = { 0, 0, 384, 512 };
 u16 D_80136E30_timer = 0;
-LoadEntry D_80136E34_loadList[] = { { 68, 1, 0x80154000 } };
+// Entry 1's file id is the character's model file (D_80136E3C_loadListModelFile, set per variant).
+LoadEntry D_80136E34_loadList[] = { { 68, 1, 0x80154000 }, { 69, 0, 0x80154000 }, { 0, -1, 0 } };
 Cam D_80137010_camera;
 extern ScriptModel D_80136F00_models[];
 extern Unk80136F88 D_80136F88_character;
@@ -164,7 +165,7 @@ Entry D_80136E4C_variants[] = {
     { 0x205, 56, 180, 128, 73, 0 },
 };
 extern void *D_8013705C_xaTrack;
-u16 D_80136E3C_loadListModelFile = 69;
+extern u16 D_80136E3C_loadListModelFile;
 
 static inline void addp(u32 *ot, void *p) { u32 t = getaddr24(ot); setaddr24(ot, (u32)p << 8); setaddr24(p, t); }
 

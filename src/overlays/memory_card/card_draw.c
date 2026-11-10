@@ -130,7 +130,37 @@ Sub D_80141734_nameEntryLabels[] = {
         },
     },
 };
-char D_80141854_pocketMenuItems[] = { 31, 62, 50, 58, 52, 67, 34, 67, 48, 67, 56, 62, 61, 0 };
+// The pocket menu's item texts, 36 bytes apart (each item's x/y sit in the 4 bytes before its text, see
+// CardMenu_PocketDrawMenu_8013FE14). The seventh item's text is D_8014192C_pocketButtonLabels' first label.
+char D_80141854_pocketMenuItems[6][36] = {
+    {
+        31, 62, 50, 58, 52, 67, 34, 67, 48, 67, 56, 62, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 124, 0, 60, 0,
+    },
+    {
+        -17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0,
+        105, 0,
+    },
+    {
+        33, 52, 67, 68, 65, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100,
+        0, -126, 0,
+    },
+    {
+        19, 62, 70, 61, 59, 62, 48, 51, -17, 22, 48, 60, 52, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 100, 0, -101, 0,
+    },
+    {
+        27, 62, 48, 51, -17, 60, 62, 61, 58, 52, 72, -115, 24, 67, 52, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 38, 1, -40, 0,
+    },
+    {
+        30, 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 120, 0,
+        -24, 0,
+    },
+};
+// The code reaches these records by their text: each label's x/y are the 4 bytes before it.
+// Ends here: the second label's text is the 0x20 bytes after it (CardMenu_PocketDrawButtonLabels_8013FED0 reads
+// it as d[1]); a second whole record would run 4 bytes into D_80141970_stateMessages.
 Data D_8014192C_pocketButtonLabels[] = {
     {
         {
@@ -139,6 +169,8 @@ Data D_8014192C_pocketButtonLabels[] = {
         },
     },
 };
+// Ends here: the 4 bytes after it are the x/y of the record whose text is D_80141464_yesNoLabels, which the code
+// reaches by its text (CardMenu_DrawYesNo_8014001C).
 Entry D_801404A0_messages[] = {
     {
         -2, 110,
@@ -765,6 +797,9 @@ u8 D_80141464_yesNoLabels[] = {
     180, 0, 29, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255,
     255, 43, 0,
 };
+// The code reaches these records by their text: each label's x/y are the 4 bytes after the previous text.
+// Ends here: the third label's text ("No" in the overlay glyphs) is the 0x20 bytes after it, read as b[2] by
+// CardMenu_DrawButtonHelp_801400A4; its x/y would be D_801416E8_emptySlotLabels[0]'s first word.
 Buf D_80141680_buttonHelp[] = {
     {
         { 40, 52, 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 25,
@@ -775,6 +810,7 @@ Buf D_80141680_buttonHelp[] = {
         25, 190,
     },
 };
+// Ends here: the 4 bytes after it are the x/y of the record whose text is D_80141734_nameEntryLabels.
 Elem D_801416E8_emptySlotLabels[2] = {
     {
         104, 32,
@@ -877,8 +913,8 @@ int CardMenu_PocketDrawMenu_8013FE14(int selected, short *enabled)
 {
     int i;
     short active = 1;
-    char (*text)[36] = (char (*)[36])D_80141854_pocketMenuItems;
-    Elem *coords = (Elem *)(D_80141854_pocketMenuItems - offsetof(Elem, text));
+    char (*text)[36] = D_80141854_pocketMenuItems;
+    Elem *coords = (Elem *)(D_80141854_pocketMenuItems[0] - offsetof(Elem, text));
 
     for (i = 0; i < 7; i++) {
         if (enabled[i] == active) {

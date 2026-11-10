@@ -12,6 +12,7 @@ extern s32 (*D_80116444_gpuPrintf)(char *, ...);
 // lives in the image's disassembly.
 char D_801003E4_clearOTagFmt[] = "ClearOTag(%08x,%d)...\n";
 char D_801003FC_clearOTagRFmt[] = "ClearOTagR(%08x,%d)...\n";
+// Ends here: the 0x12 bytes after it (0x80000000, 0, 0, 0x00010002, 0x024E) are not part of it; no name, pointer or relocation in any image reaches them.
 u32 D_80116508_nop2 = 0;
 u32 D_801164F4_otTermNop = 0x4FFFFFF;
 

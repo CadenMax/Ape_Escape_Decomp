@@ -48,14 +48,6 @@ extern void VectorNormalSS(s16 *, void *);
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 typedef struct {
-    s16 unk0;
-    u8 pad2[6];
-    s16 file1;                          // file id of load-list entry 1
-    u8 padA[6];
-    s16 file2;                          // file id of load-list entry 2 (the same word as D_80138A04_gadgetFile)
-} Unk801389F4;
-
-typedef struct {
     u16 off;
     u16 x;
 } Ent;
@@ -105,7 +97,11 @@ typedef struct {
 // lives in the image's disassembly.
 RECT D_801388C0_clearRect = { 0, 0, 384, 512 };
 ScriptCtl D_80138CE0_scriptCtl;
-Unk801389F4 D_801389F4_loadList = { 79, { 2, 0, 0, 96, 20, 128 }, 44, { 1, 0, 0, 64, 21, 128 }, 47 };
+// The screen's file list: entry 2's file id (also reached as D_80138A04_gadgetFile) is the new gadget's, entry 1's
+// changes for one of them.
+LoadEntry D_801389F4_loadList[] = {
+    { 79, 2, 0x80146000 }, { 44, 1, 0x80154000 }, { 47, 0, 0x80154000 }, { 0, -1, 0 },
+};
 s16 D_801389F0_state = 0;
 extern s16 D_80138A04_gadgetFile;
 extern s32 D_80138D28_gadgetId;
@@ -299,8 +295,8 @@ s32 NewGadget_Main_80136208(void) {
     case ROOM_MACHIA1:
         D_800EC410_game.room = ROOM_TUTO6;
         D_80138CE0_scriptCtl.u.newGadget.gadgetId = 7;
-        D_801389F4_loadList.file1 = 0x24;
-        D_801389F4_loadList.file2 = 0x34;
+        D_801389F4_loadList[1].file = 0x24;
+        D_801389F4_loadList[2].file = 0x34;
         D_80138CE0_scriptCtl.xaTrack = 0x1D;
         break;
     default:
@@ -311,7 +307,7 @@ s32 NewGadget_Main_80136208(void) {
         break;
     }
 
-    Load_StartList_80011194((LoadEntry *)&D_801389F4_loadList);
+    Load_StartList_80011194(D_801389F4_loadList);
     D_800EC410_game.bufIdx = 0;
     D_80138CE0_scriptCtl.clut = 0x3FDF;
     D_80138CE0_scriptCtl.tpage = 0x26;

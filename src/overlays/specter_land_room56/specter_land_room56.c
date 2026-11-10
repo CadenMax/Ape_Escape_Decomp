@@ -204,6 +204,9 @@ Room56BossSpark D_80144FD8_chargeSparks[0x20];
 Room56BossZap D_801451D8_zaps[16];
 u8 D_801452D8_nextZap;
 extern Room56BossBeam D_801452E0_beams[];
+// One element: a beam of kind 1 spawns ring [1], whose first 0x20 bytes are the last bytes of the overlay
+// file and whose rest lies past its end (D_80144014_blastRing follows it there).
+// Ends here: those 0x20 bytes are the start of ring [1], cut off by the end of the file.
 u8 D_80143F6C_beamRings[][0x54] = {
     {
         0, 0, 0, 0, 0, 0, 0, 0, 208, 255, 0, 0, 0, 0, 32, 0, 128, 0, 0, 0, 165, 255, 236, 126, 40, 168, 31, 14, 70,

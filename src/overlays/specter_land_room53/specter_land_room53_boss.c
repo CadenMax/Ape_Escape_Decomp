@@ -236,11 +236,15 @@ u8 D_80140CF8_nextZap = 0;
 Room53BossLockOn D_80140D00_lockOns[4] = { 0 };
 extern SVECTOR T_80140280;
 extern s32 D_801408CC_hitTimer;
+// One element: its draw loop (i = 0; i >= 0; i--) visits only [0].
 Icon D_80140450_hudSprites[] = { { 0, 128, 47, 39, 169, 109 } };
 extern SVECTOR D_801408E4_muzzlePoint;
 Room53BossReadout D_80140D30_readout = { 0 };
 extern SVECTOR D_801408EC_zapPoint;
-u8 D_801403F4_knockbackRing = 0;
+RingEffect D_801403F4_knockbackRing = {
+    { 0 }, 0, 0, 0, 32, 1370, 1300, -91, 0x7CAC, 40, 168, 31, 14, 10503728, { 0 }, 196865, -700, 0, 0, 32, 0, 0, 0,
+    0, 0,
+};
 extern Room53BossPart D_801407F0_bossPart7[]; // D_80140470_bossParts[7]
 u8 D_80140458_dormantScale[] = { 0, 20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
@@ -1222,7 +1226,7 @@ void SpecterLand_Room53Boss_KnockbackPlayer_8013F694(Room53BossPart *self, s32 d
         v.x = self->posX;
         v.y = D_800EC2A0_player.posY;
         v.z = self->posZ;
-        Effect_SpawnRings_800702E4((SVECTOR *)&v, (RingEffect *)&D_801403F4_knockbackRing, 1, 0, 0);
+        Effect_SpawnRings_800702E4((SVECTOR *)&v, &D_801403F4_knockbackRing, 1, 0, 0);
         Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         Sound_PlaySE_800878D0(0x82);
         Sound_PlaySE_800878D0(0x4B);

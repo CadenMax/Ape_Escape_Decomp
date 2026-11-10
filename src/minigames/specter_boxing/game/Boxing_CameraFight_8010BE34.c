@@ -7,7 +7,8 @@
 
 // Declared as `SVECTOR D_80135D40_camRot` (boxing.h declares `s16 D_80135D40_camRot`): the shipped code in this file
 // needs it.
-extern SVECTOR D_80135D40_camRot;
+// D_80135D42_camRotY and D_80135D44_camRotZ are its vy and vz.
+SVECTOR D_80135D40_camRot = { 0 };
 
 void Boxing_CameraFight_8010BE34(void) {
     Boxer *e;

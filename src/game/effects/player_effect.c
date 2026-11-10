@@ -35,10 +35,8 @@
 extern void ApplyMatrixSV(void *, void *, void *);
 
 // Declared as `RingEffect D_800B1D08_ringTemplate1` (effect.h declares `u8 D_800B1D08_ringTemplate1[]`): the shipped
-// code in this file needs it.
-RingEffect D_800B1D08_ringTemplate1 = {
-    { 0 }, 0, 0, 0, 32, 220, 0, 0, 0x7CAC, 40, 168, 31, 23, 3158064, { 0 }, 131586, 0, 16, 35, 20, 0, 0, 0, 0, 0,
-};
+// code in this file needs it. It is D_800B1CB4_ringTemplates[1].
+extern RingEffect D_800B1D08_ringTemplate1;
 
 // Declared as `u8 D_800B4E40_playerFootPoint[]` (player.h declares `SVECTOR D_800B4E40_playerFootPoint`): the shipped
 // code in this file needs it.
@@ -150,18 +148,30 @@ u8 D_800B1F54_twoStepJumpRing[] = {
 };
 extern Vec3s D_800BAE44_captureEffectPos;
 CaptureEffect D_800BAE40_captureEffect;
-s32 D_800B1B6C_tiltedRingsTemplate = 0;
-s32 D_800B1BC0_captureStartRing = 0;
-s32 D_800B1B18_lateRingsTemplate = 0;
-RingEffect D_800B1A1C_captureEndColumn[] = {
+RingEffect D_800B1B6C_tiltedRingsTemplate = {
+    { 0 }, 0, 0, 0, 32, 700, 10, -91, 0x7DAC, 64, 0, 63, 63, 7882310, { 0 }, 656902, 0, -60, 0, 10, 0, 0, 0, 0, 0,
+};
+RingEffect D_800B1BC0_captureStartRing = {
+    { 0 }, 0, 0, 0, 32, 900, 300, -91, 0x7E6C, 64, 0, 63, 63, 8413280, { 0 }, 525830, 0, -80, -32, 16, 0, 0, 0, 0,
+    0,
+};
+RingEffect D_800B1B18_lateRingsTemplate = {
+    { 0 }, 0, 0, 0, 32, 200, 0, -91, 0x7DAC, 64, 0, 63, 63, 5258300, { 0 }, 525830, 0, 48, 53, 10, 0, 0, 0, 0, 0,
+};
+// The capture-end column's two ring templates; [1] is also the warp-out column (D_800B1A70_warpOutColumn).
+// Ends here: the 0x54 bytes after it hold one more RingEffect-shaped template that no code in any image reaches.
+RingEffect D_800B1A1C_captureEndColumn[2] = {
     {
         { 0 }, -200, 0, 0, 32, 128, 128, -2730, 0x7EEC, 40, 120, 31, 23, 4737096, { 0 }, 263172, -120, -16, -16,
         16, 0, 0, 0, 0, 0,
     },
+    {
+        { 0 }, 0, 0, 0, 32, 128, 128, -2730, 0x7DAC, 40, 120, 31, 22, 5263440, { 0 }, 328965, -270, -18, -18, 16,
+        0, 0, 0, 0, 0,
+    },
 };
 SVECTOR D_800BAE20_warpInBoltPos;
-// the same template as D_800B1A1C_captureEndColumn[1] (0x54 bytes each)
-s32 D_800B1A70_warpOutColumn = 0;
+extern RingEffect D_800B1A70_warpOutColumn;
 RcSignalEmitter D_800BAE50_rcSignalEmitter;
 extern SVECTOR *D_800EC19C_rcRemoteVerts;
 u8 D_800B1C80_signalStripTex[] = { 172, 126, 60, 0, 72, 152, 47, 15, 0, 0, 0, 0, 0, 0, 0, 0 };
@@ -865,10 +875,10 @@ void Capture_UpdateEffects_8006C734(void) {
             v.vy = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             v.vz = (D_800AE9D0_rand1 >> 4) & 0xFF0;
-            Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1B6C_tiltedRingsTemplate, 1, i, &v);
+            Effect_SpawnRings_800702E4(&pos, &D_800B1B6C_tiltedRingsTemplate, 1, i, &v);
         }
 
-        Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1BC0_captureStartRing, 1, 0, 0);
+        Effect_SpawnRings_800702E4(&pos, &D_800B1BC0_captureStartRing, 1, 0, 0);
         Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &pos);
         Effect_Spawn_80069918(EFFECT_RAYS, &pos);
         Effect_SpawnGlow_8006EDD8((Bytes8 *)&pos, 1, -600, 0);
@@ -885,7 +895,7 @@ void Capture_UpdateEffects_8006C734(void) {
     }
 
     if (timer == 5) {
-        Effect_SpawnRings_800702E4(&pos, (RingEffect *)&D_800B1B18_lateRingsTemplate, 2, 3, 0);
+        Effect_SpawnRings_800702E4(&pos, &D_800B1B18_lateRingsTemplate, 2, 3, 0);
     }
 
     if (timer == 1) {
@@ -947,7 +957,7 @@ void Player_WarpInEffects_8006C98C(void) {
             v.vy = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             v.vz = (D_800AE9D0_rand1 >> 4) & 0xFF0;
-            Effect_SpawnRings_800702E4(p, (RingEffect *)&D_800B1B6C_tiltedRingsTemplate, 1, i * 2, &v);
+            Effect_SpawnRings_800702E4(p, &D_800B1B6C_tiltedRingsTemplate, 1, i * 2, &v);
         }
     }
 
@@ -958,7 +968,7 @@ void Player_WarpInEffects_8006C98C(void) {
 
     if (t == 10) {
         Effect_SpawnGlow_8006EDD8((Bytes8 *)p, 1, 0xF0, 0);
-        Effect_SpawnRings_800702E4(p, (RingEffect *)&D_800B1B18_lateRingsTemplate, 1, 4, 0);
+        Effect_SpawnRings_800702E4(p, &D_800B1B18_lateRingsTemplate, 1, 4, 0);
         Sound_PlaySE_800878D0(0xC);
     }
 
@@ -997,11 +1007,11 @@ void Player_WarpOutEffects_8006CC88(void) {
             v.vy = (D_800AE9D0_rand1 >> 4) & 0xFF0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             v.vz = (D_800AE9D0_rand1 >> 4) & 0xFF0;
-            Effect_SpawnRings_800702E4(p, (RingEffect *)&D_800B1B6C_tiltedRingsTemplate, 1, i * 2, &v);
+            Effect_SpawnRings_800702E4(p, &D_800B1B6C_tiltedRingsTemplate, 1, i * 2, &v);
         }
 
         Effect_SpawnGlow_8006EDD8((Bytes8 *)p, 1, 0xE0, 0);
-        Effect_SpawnRings_800702E4(p, (RingEffect *)&D_800B1B18_lateRingsTemplate, 2, 4, 0);
+        Effect_SpawnRings_800702E4(p, &D_800B1B18_lateRingsTemplate, 2, 4, 0);
         Effect_SpawnRings_800702E4(p, &D_800B1D08_ringTemplate1, 1, 0, (SVECTOR *)&D_800EC300_playerDir);
         Sound_PlaySE_800878D0(0xC);
     }
@@ -1011,7 +1021,7 @@ void Player_WarpOutEffects_8006CC88(void) {
             Effect_Spawn_80069918(0x29, p);
         }
 
-        Effect_SpawnRings_800702E4(p, (RingEffect *)&D_800B1A70_warpOutColumn, 1, 0, 0);
+        Effect_SpawnRings_800702E4(p, &D_800B1A70_warpOutColumn, 1, 0, 0);
         Sound_PlaySE_800878D0(10);
     }
 }

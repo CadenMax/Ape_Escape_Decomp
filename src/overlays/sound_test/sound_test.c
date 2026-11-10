@@ -83,7 +83,8 @@ Rec D_80136B54_sightSets[] = {
     { { 69, 88, 80, 76, 65, 78, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 77, 79, 75, 85, 84, 69, 0, 0 }, 28 },
     { { 84, 73, 84, 76, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, { 75, 73, 68, 90, 48, 49, 0, 0 }, 29 },
 };
-u16 D_80136FB4_sightLoadList = 0x136;
+// One sound bank (kind 2): its file id is the chosen sight set's.
+LoadEntry D_80136FB4_sightLoadList[] = { { 0x136, 2, 0x80146000 }, { 0, -1, 0 } };
 char D_80136ABC_strCommonTest[] = "`4Common Test\n";
 char D_80136ACC_strAllSeStop[] = "Select  All Se Stop\n";
 char D_80136AE4_strExit[] = "Exit  Push Start\n";
@@ -221,9 +222,9 @@ s32 SoundTest_MainMenu_80136244(void) {
         } else {
             D_80136B4C_page = 2;
             D_80136B44_seId = 0xAC;
-            D_80136FB4_sightLoadList = D_80136B54_sightSets[D_80136B40_sightSet].val;
+            D_80136FB4_sightLoadList[0].file = D_80136B54_sightSets[D_80136B40_sightSet].val;
             D_80136B48_bgmMuted = 0;
-            Load_StartList_80011194((LoadEntry *)&D_80136FB4_sightLoadList);
+            Load_StartList_80011194(D_80136FB4_sightLoadList);
 
             while (Load_Poll_800116C0() >= 0) {
                 Cd_Manage_800125B8();

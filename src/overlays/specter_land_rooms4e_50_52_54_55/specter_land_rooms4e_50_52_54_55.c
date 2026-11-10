@@ -230,8 +230,12 @@ s32 Mechanism_AllListedOn_80140B7C(AllListedOnObj *self);
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 extern Debris D_80144590_debris[];
-void *D_801440C4_chargeStartRing = 0;
-s32 D_80144070_chargeTrailRing = 0;
+RingEffect D_801440C4_chargeStartRing = {
+    { 0 }, -10, 0, 0, 16, 20, 0, 91, 0x7CAC, 40, 120, 31, 23, 5263488, { 0 }, 263174, 0, 20, 40, 19, 0, 0, 0, 0, 0,
+};
+RingEffect D_80144070_chargeTrailRing = {
+    { 0 }, 140, 0, 0, 8, 0, 40, -398, 0x7C2C, 8, 0, 47, 59, 3299968, { 0 }, 659993, 80, 4, 4, 5, 0, 0, 0, 0, 0,
+};
 u8 D_80144118_landingRing[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 246, 255, 0, 0, 0, 0, 16, 0, 20, 0, 0, 0, 91, 0, 172, 124, 40, 120, 31, 23, 160, 200,
     240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 8,
@@ -484,7 +488,7 @@ void ZakoAI_Type6B_DyingBlasts_8013DAC8(Zako *z, u8 unused1, void *unused2) {
 
 void ZakoAI_Type10_ChargeStartEffect_8013DB34(Zako *z) {
     void *attach = (void *)z->attach1;
-    Effect_SpawnRings_800702E4(attach, (RingEffect *)&D_801440C4_chargeStartRing, 1, 0, &z->dir);
+    Effect_SpawnRings_800702E4(attach, &D_801440C4_chargeStartRing, 1, 0, &z->dir);
 }
 
 void ZakoAI_Type10_ChargeTrailEffect_8013DB70(Zako *self) {
@@ -492,7 +496,7 @@ void ZakoAI_Type10_ChargeTrailEffect_8013DB70(Zako *self) {
     s32 attach = z->attach1;
 
     if (D_800EC410_game.frame & 1) {
-        Effect_SpawnRings_800702E4((SVECTOR *)attach, (RingEffect *)&D_80144070_chargeTrailRing, 1, 0, &z->dir);
+        Effect_SpawnRings_800702E4((SVECTOR *)attach, &D_80144070_chargeTrailRing, 1, 0, &z->dir);
     }
 }
 

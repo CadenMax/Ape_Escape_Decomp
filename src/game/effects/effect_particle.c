@@ -187,6 +187,7 @@ typedef struct {
 
 // Declared as `TexInfo D_800B1C70_boltStripTex` (effect.h declares `u8 D_800B1C70_boltStripTex[]`): the shipped code in
 // this file needs it.
+// Ends here: the 8 bytes after it hold one more TexInfo-shaped entry (0x7EAC, ...); no name, pointer or relocation in any image reaches them.
 TexInfo D_800B1C70_boltStripTex = { 0x7E2C, 60, 0, 136, 39, 27 };
 
 // ---- Puffs ---------------------------------------------------------------

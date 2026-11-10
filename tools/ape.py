@@ -122,7 +122,19 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
   check-c [--all-images]              reject new explicit asm/register bindings, stale func_
                                       names, and function declarations that differ from
                                       the definition in the same image (unless a comment
-                                      starting "// Declared as " sits directly above)
+                                      starting "// Declared as " sits directly above);
+                                      then runs check-data on the same images
+  check-data [--all-images]           the data checks, from the linked build (build.sh runs
+                                      it after report-diff, `build.sh all` across images):
+                                      a C data object pointed into off its elements or
+                                      mid-string (interior), one that stops before its
+                                      string/text/table ends or is read past its end
+                                      (truncated), a one-element array indexed with a
+                                      variable (one), a pointer entry that reaches another
+                                      object through the wrong name (named); a real
+                                      exception is a `//` comment above the definition
+                                      starting with the check's phrase (DATA_EXCEPTIONS:
+                                      "// Ends here: ", "// Pointed into: ", ...)
   units                               build.sh's compile list, `<key> <source>
                                       <dir>`; a file whose functions need
                                       different configs is compiled in parts,
@@ -2317,6 +2329,572 @@ def cmd_check_c(args):
     if bad:
         sys.exit(f"check-c: {len(bad)} function declarations or calls that do not match the definition (see above)")
     print("check-c: every function declaration matches its definition or says how it differs (// Declared as)")
+    # the data checks read the linked build: check-c --all-images needs every image built (build.sh all)
+    cmd_check_data(args)
+
+
+# ==============================================================================
+# check-data: data definitions in C that the byte-identical build cannot catch
+# ==============================================================================
+#
+# A data object defined in C is placed at the address its name carries and its bytes leave the dump, so a
+# definition that is too long (swallowing the next object), too short (stopping mid-string), or reached through
+# the wrong symbol still rebuilds every byte. check-data reads the linked build (map.json, ape.elf, every unit's
+# relocations, the image's bytes) and clang's view of each definition, and fails on four shapes:
+#   interior  an image word, a symbol or a relocation that points inside a C object at an offset that is not an
+#             element boundary of its declared type (array elements, and the members of a struct at any depth),
+#             or into the middle of a string / 0xFFFF text pool;
+#   truncated an object whose last string or text runs on past its end (no NUL / 0xFFFF inside it, and the
+#             bytes after it, up to the terminator, start no other object); one followed by non-zero bytes that
+#             nothing else names or points into (the run up to the next label or pointer target: read through
+#             this object, or by nobody); one the code reads past its end by a constant offset or index;
+#   one       a one-element array (`T x[1]`, `T x[] = { v }`) that some C file indexes with a variable;
+#   named     a pointer-table entry `&X[k]` / `X + k` whose address starts another object, or that reaches
+#             into another object through X, or code that reaches another object as X + offset: the entry
+#             should name that object.
+# The main EXE and the BNS overlays reach into each other by address: with --all-images an overlay's
+# references into the main EXE count for its objects, and the main EXE's into an overlay's slot count as readers.
+# A real exception is a `//` line in the comment block directly above the definition that starts with the
+# check's phrase (DATA_EXCEPTIONS) and says why.
+DATA_EXCEPTIONS = {
+    "pool": "// String pool: ",          # pointers into the middle of this char array / text block are meant
+    "interior": "// Pointed into: ",     # other pointers inside this object are honest (say whose)
+    "truncated": "// Ends here: ",       # the bytes after it are not part of it (say what they are)
+    "one": "// One element: ",           # one element although indexed with a variable (say why)
+    "named": "// Named by offset: ",     # pointer entries reach other objects by offset on purpose (say why)
+}
+_DATA_SRC_RE = re.compile(r"^src \((\S+) data \.(\w+)\.(\S+)\)$")
+_SCALAR_SIZES = {1: ("char", "signed char", "unsigned char", "_Bool"),
+                 2: ("short", "unsigned short", "short int", "unsigned short int"),
+                 4: ("int", "unsigned int", "long", "unsigned long", "long int", "unsigned long int", "float",
+                     "unsigned", "signed"),
+                 8: ("long long", "unsigned long long", "double")}
+_SCALAR_SIZE = {n: s for s, ns in _SCALAR_SIZES.items() for n in ns}
+
+
+def _elf_read(path):
+    """(sections [(name, type, offset, size, link, info)], symbols [(name, value, type, shndx)], bytes) of an
+    ELF32 little-endian file: just enough to read a unit's relocations and the linked symbol table."""
+    d = path.read_bytes()
+    shoff, = struct.unpack_from("<I", d, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    raw = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
+
+    def cstr(sec, off):
+        o = raw[sec][4] + off
+        return d[o:d.index(b"\0", o)].decode(errors="replace")
+    secs = [(cstr(shstrndx, s[0]), s[1], s[4], s[5], s[6], s[7]) for s in raw]
+    syms = []
+    for s in secs:
+        if s[1] == 2:                                       # SHT_SYMTAB
+            for j in range(s[3] // 16):
+                nm, val, _size, info, _other, shndx = struct.unpack_from("<IIIBBH", d, s[2] + j * 16)
+                syms.append((cstr(s[4], nm), val, info & 0xF, shndx))
+    return secs, syms, d
+
+
+def _unit_relocs(path, secbase, symval):
+    """(section, offset, type, symbol name, target address, addend, instruction word) for every data or code
+    relocation of one object file whose symbol resolves to a linked address. A section symbol resolves through
+    `secbase` (the map's placement of that section), a named one through the linked ELF's `symval`."""
+    secs, syms, d = _elf_read(path)
+    out = []
+    for sec in secs:
+        if sec[1] != 9:                                     # SHT_REL
+            continue
+        tname, _t, toff, _ts, _l, _i = secs[sec[5]]
+        if not tname.startswith((".text.", ".data.", ".sdata.", ".rodata.", ".bss.", ".sbss.")):
+            continue
+        hi = {}
+        for j in range(sec[3] // 8):
+            off, info = struct.unpack_from("<II", d, sec[2] + j * 8)
+            typ, (sname, sval, stype, shndx) = info & 0xFF, syms[info >> 8]
+            if typ not in (2, 5, 6, 7):                     # R_MIPS_32, HI16, LO16, GPREL16
+                continue
+            word = struct.unpack_from("<I", d, toff + off)[0]
+            if stype == 3:                                  # STT_SECTION
+                sname = secs[shndx][0]
+                m = re.match(r"\.text\.chunk_([0-9A-F]{8})$", sname)
+                base = int(m.group(1), 16) if m else secbase.get(sname)
+            else:
+                base = symval.get(sname)
+            if base is None:
+                continue
+            base += sval if stype == 3 else 0
+            if typ == 5:
+                hi[sname] = word & 0xFFFF
+                continue
+            if typ == 2:
+                add = word - (1 << 32) if word >= 0x80000000 and base >= 0x80000000 else word
+            else:
+                lo = word & 0xFFFF
+                add = lo - ((lo & 0x8000) << 1)
+                if typ == 6:
+                    add += hi.get(sname, 0) << 16
+            out.append((tname, off, typ, sname, (base + add) & 0xFFFFFFFF, add, word))
+    return out
+
+
+def _data_facts(f):
+    """(file, (definitions, indexed)) from clang's AST of one C file: every file-scope definition of an object
+    in that file as (name, declared type, desugared type, line), and the names some expression in it indexes
+    with a non-constant subscript or offset."""
+    r = subprocess.run(["clang", "-target", "mipsel-unknown-none-elf", "-std=gnu89", "-fsyntax-only", "-w",
+                        "-ferror-limit=0", "-nostdinc", "-I", str(ROOT / "include"), "-I", str(f.parent),
+                        "-Xclang", "-ast-dump=json", str(f)], capture_output=True, text=True)
+    try:
+        ast = json.loads(r.stdout)
+    except ValueError:
+        return f, None
+    cur = {"file": str(f), "line": 0}
+    defs, indexed, tdefs, anon, consts = [], set(), {}, {}, {}
+
+    def note(loc):
+        for k in ("spellingLoc", "expansionLoc"):
+            if k in loc:
+                note(loc[k])
+        cur.update({k: loc[k] for k in ("file", "line", "col") if k in loc})
+
+    def bare(n):
+        while n.get("kind") in ("ImplicitCastExpr", "ParenExpr", "CStyleCastExpr") and n.get("inner"):
+            n = n["inner"][0]
+        return n
+
+    def const(n):
+        n = bare(n)
+        k = n.get("kind")
+        if k in ("IntegerLiteral", "CharacterLiteral", "UnaryExprOrTypeTraitExpr"):
+            return True
+        if k == "DeclRefExpr":
+            return n.get("referencedDecl", {}).get("kind") == "EnumConstantDecl"
+        if k in ("UnaryOperator", "BinaryOperator", "ConditionalOperator"):
+            return all(const(x) for x in n.get("inner", ()))
+        return False
+
+    def array_name(n):
+        n = bare(n)
+        return n.get("referencedDecl", {}).get("name") if n.get("kind") == "DeclRefExpr" else None
+
+    def walk(n, top):
+        if isinstance(n, list):
+            for x in n:
+                walk(x, top)
+            return
+        if not isinstance(n, dict):
+            return
+        if "loc" in n:
+            note(n["loc"])
+        here = (cur["file"], cur["line"], cur.get("col"))
+        for k in ("begin", "end"):
+            if k in n.get("range", {}):
+                note(n["range"][k])
+        kind, inner = n.get("kind"), n.get("inner", ())
+        if kind == "VarDecl" and top and n.get("storageClass") != "extern" and here[0] == str(f):
+            t = n.get("type", {})
+            defs.append((n["name"], t.get("qualType", ""), here[1]))
+        elif kind == "RecordDecl" and not n.get("name"):
+            # clang's layout dump names an anonymous record by where it is written
+            anon[n.get("id")] = f"{n.get('tagUsed', 'struct')} (unnamed at {here[0]}:{here[1]}:{here[2]})"
+        elif kind == "TypedefDecl" and top:
+            tdefs[n["name"]] = n.get("type", {}).get("qualType", "")
+            rt = [n]
+            while rt and not isinstance(rt[-1].get("decl"), dict):
+                x = rt.pop()
+                rt.extend(c for c in x.get("inner", ()) if isinstance(c, dict))
+            if rt and rt[-1]["decl"].get("id") in anon:
+                tdefs[n["name"]] = re.sub(r"^(?:struct|union) \S+", anon[rt[-1]["decl"]["id"]],
+                                          tdefs[n["name"]].replace("struct " + n["name"], "struct _")
+                                                          .replace("union " + n["name"], "union _"))
+        elif kind == "ArraySubscriptExpr" and len(inner) == 2 and not const(inner[1]):
+            indexed.add(array_name(inner[0]))
+        elif kind == "ArraySubscriptExpr" and len(inner) == 2 and bare(inner[1]).get("kind") == "IntegerLiteral":
+            name = array_name(inner[0])
+            if name:
+                consts[name] = max(consts.get(name, 0), int(bare(inner[1]).get("value", "0"), 0))
+        elif kind == "BinaryOperator" and n.get("opcode") in ("+", "-") and len(inner) == 2:
+            for a, b in ((0, 1), (1, 0)):
+                if inner[a].get("castKind") == "ArrayToPointerDecay" and not const(inner[b]):
+                    indexed.add(array_name(inner[a]))
+        for k, v in n.items():
+            if k not in ("loc", "range", "type", "referencedDecl", "decl") and isinstance(v, (dict, list)):
+                walk(v, top and kind == "TranslationUnitDecl")
+    walk(ast, True)
+    return f, (defs, sorted(x for x in indexed if x), tdefs, consts)
+
+
+def _record_layouts(f):
+    """{record name as clang spells it: (size, [(offset, depth, type, member name)])} for one C file."""
+    r = subprocess.run(["clang", "-target", "mipsel-unknown-none-elf", "-std=gnu89", "-fsyntax-only", "-w",
+                        "-ferror-limit=0", "-nostdinc", "-I", str(ROOT / "include"), "-I", str(f.parent),
+                        "-Xclang", "-fdump-record-layouts-complete", str(f)], capture_output=True, text=True)
+    out, cur = {}, None
+    for line in r.stdout.splitlines():
+        m = re.match(r"\s*([\d:\-]+) \|( +)(.*)$", line)
+        if m:
+            off, depth, what = int(m.group(1).split(":")[0]), (len(m.group(2)) - 1) // 2, m.group(3)
+            if depth == 0:
+                cur = out.setdefault(what, [0, []])
+            elif cur is not None:
+                ty, _, name = what.rpartition(" ")
+                cur[1].append((off, depth, ty, name))
+            continue
+        m = re.match(r"\s*\| \[sizeof=(\d+)", line)
+        if m and cur is not None:
+            cur[0] = int(m.group(1))
+            cur = None
+    return out
+
+
+def _type_dims(t):
+    """(base type, [dimensions]) of a C type string as clang spells it: `struct Txt[5]` -> ('struct Txt', [5])."""
+    t = re.sub(r"\((?!unnamed at )(?:[^()]|\([^()]*\))*\)", "()", t)   # a parameter list is no dimension
+    base = re.sub(r"\[.*", "", t).strip()
+    return base, [int(x) for x in re.findall(r"\[(\d+)\]", t[len(base):])]
+
+
+def _resolve_type(t, tdefs):
+    """(base type, [dimensions]) of a type with its typedefs resolved (`VEC3 x[4]`, VEC3 = s16[3] -> s16, [4, 3]);
+    an anonymous record is spelled as clang's layout dump spells it."""
+    base, dims = _type_dims(t)
+    for _ in range(20):
+        base = re.sub(r"\b(const|volatile)\s+", "", base).strip()
+        if base not in tdefs:
+            break
+        b2, d2 = _type_dims(tdefs[base])
+        base, dims = b2, dims + d2
+    return re.sub(r"\((?:unnamed|anonymous) (?:struct |union )?at ", "(unnamed at ", base), dims
+
+
+def _scalar_size(t):
+    t = re.sub(r"\b(const|volatile|signed(?= \w))\b", "", t).strip()
+    t = re.sub(r"\s+", " ", t)
+    if "*" in t or t.startswith("enum "):
+        return 4
+    return _SCALAR_SIZE.get(t)
+
+
+def _record_bounds(layouts, tdefs, name, size, depth=0):
+    """Every offset inside one `size`-byte element of record `name` at which a member starts: members at any
+    depth, array members element by element (and inside each element of an array of records); None when
+    clang's dump has no such record."""
+    rec = layouts.get(name)
+    if rec is None or depth > 8:
+        return None
+    members = rec[1]
+    out = {0}
+    for i, (off, dp, ty, _n) in enumerate(members):
+        out.add(off)
+        base, ds = _resolve_type(ty, tdefs)
+        if not ds:
+            continue
+        n = 1
+        for x in ds:
+            n *= x
+        nxt = next((o for o, d2, _t, _ in members[i + 1:] if d2 <= dp), size)
+        e = _scalar_size(base) or layouts.get(base, [0])[0] or ((nxt - off) // n if n else 0)
+        inner = _record_bounds(layouts, tdefs, base, e, depth + 1) if base in layouts else None
+        for k in range(n if e else 0):
+            out.add(off + k * e)
+            out.update(off + k * e + b for b in inner or ())
+    return out
+
+
+class _DataImage:
+    """One built image as check-data sees it."""
+
+    def __init__(self, key, out_dir):
+        self.key = key
+        mp, elf = out_dir / "gen" / "map.json", out_dir / "ape.elf"
+        if not mp.exists() or not elf.exists():
+            sys.exit(f"check-data: {key} has no build in {out_dir.relative_to(ROOT)} -- run build.sh {key} first")
+        self.map = json.loads(mp.read_text())
+        self.data, self.fbase, self.vram, self.size = _layout_geometry(key)
+        self.objs, self.secbase, self.code, self.starts = [], {}, [], set()
+        for k, v in self.map.items():
+            src = v.get("source", "")
+            if not k.startswith("chunk_"):             # a chunk is where the dump was cut, not a label
+                self.starts.add(v["vram"])
+            m = _DATA_SRC_RE.match(src)
+            if m:
+                self.objs.append((v["vram"], v["size"], m.group(3), m.group(1)))
+                self.secbase[f".{m.group(2)}.{m.group(3)}"] = v["vram"]
+            elif src.startswith("src ("):
+                self.secbase[".text." + k] = v["vram"]
+                if "switch table" not in src:
+                    self.code.append((v["vram"], v["vram"] + v["size"]))
+        self.objs.sort()
+        self.code.sort()
+        self.obj_at = {o[0]: o for o in self.objs}
+        self._ostarts = [o[0] for o in self.objs]
+        _secs, syms, _d = _elf_read(elf)
+        self.symval, self.names_at = {}, {}
+        for name, val, stype, shndx in syms:
+            if not name or stype in (3, 4) or name.endswith(".NON_MATCHING") or name == "_gp":
+                continue
+            if name.startswith("func_") and name not in self.map:
+                continue                     # the dump's or gen-undefined's name for a junk jal target, no label
+            self.symval.setdefault(name, val)
+            self.names_at.setdefault(val, set()).add(name)
+        self.starts |= set(self.names_at)
+        self._sorted_starts = sorted(self.starts)
+        self.relocs = []
+        for o in sorted((out_dir / "obj").glob("*.o")):
+            if o.name not in ("header.o", "psyq_split.o"):
+                self.relocs += [(o.name,) + r for r in _unit_relocs(o, self.secbase, self.symval)]
+
+    def data_words(self):
+        """[(address, value)] of every word of the image outside C function code."""
+        if not hasattr(self, "_words"):
+            cst, out = [c[0] for c in self.code], []
+            for i in range(self.vram, self.vram + self.size - 3, 4):
+                j = bisect.bisect_right(cst, i) - 1
+                if not (j >= 0 and i < self.code[j][1]):
+                    out.append((i, struct.unpack("<I", self.bytes_at(i, 4))[0]))
+            self._words = out
+        return self._words
+
+    def inside(self, a):
+        """The C object `a` lies strictly inside (not at its start), or None."""
+        j = bisect.bisect_right(self._ostarts, a) - 1
+        if j >= 0 and self.objs[j][0] < a < self.objs[j][0] + self.objs[j][1]:
+            return self.objs[j]
+        return None
+
+    def bytes_at(self, a, n):
+        i = self.fbase + a - self.vram
+        return self.data[i:i + n] if self.vram <= a and i >= 0 else b""
+
+    def next_start(self, a):
+        """The first object, label or symbol start after address `a`, or the image end."""
+        j = bisect.bisect_right(self._sorted_starts, a)
+        nxt = self._sorted_starts[j] if j < len(self._sorted_starts) else self.vram + self.size
+        return min(nxt, self.vram + self.size) if a < self.vram + self.size else nxt
+
+
+def _texty(b):
+    """True when bytes read as NUL-separated printable strings."""
+    nz = [c for c in b if c]
+    return len(nz) >= 2 and all(0x20 <= c < 0x7F or c in (9, 10, 13) or c >= 0x80 for c in nz) \
+        and sum(0x20 <= c < 0x7F for c in nz) * 4 >= len(nz) * 3
+
+
+def _u16s(b):
+    return struct.unpack(f"<{len(b) // 2}H", b[:len(b) // 2 * 2])
+
+
+def _is_text16(b):
+    """True when bytes start like one of the game's 0xFFFF-terminated u16 texts (a 0xFF00-0xFF5F control word
+    first, then a string the 0xFFFF ends)."""
+    w = _u16s(b)
+    return len(w) >= 2 and 0xFF00 <= w[0] <= 0xFF5F
+
+
+def data_problems(keys, all_images):
+    """(path, line, message) for every data definition in the images `keys` that one of check-data's four
+    checks rejects and no exception comment (DATA_EXCEPTIONS) allows."""
+    import concurrent.futures
+    dirs = {k: ROOT / image_by_key(k)["src"] for k in dump_keys()}
+    files = {k: sorted(dirs[k].rglob("*.c")) if dirs[k].is_dir() else [] for k in keys}
+    if "main" in keys:
+        files["main"] += sorted((ROOT / "src").glob("*.c"))
+    every = sorted({f for fs in files.values() for f in fs})
+    with concurrent.futures.ProcessPoolExecutor() as ex:
+        facts = dict(ex.map(_data_facts, every, chunksize=8))
+    failed = [p for p, s in facts.items() if s is None]
+    if failed:
+        sys.exit(f"check-data: clang could not parse {len(failed)} files, e.g. {failed[0].relative_to(ROOT)}")
+    texts, layouts, out = {}, {}, []
+
+    def lines_of(p):
+        return texts.setdefault(p, p.read_text(errors="replace").split("\n"))
+
+    def excepted(d, check):
+        if d is None:
+            return False
+        lines, i = lines_of(d["file"]), d["line"] - 2
+        while i >= 0 and lines[i].lstrip().startswith("//"):
+            if lines[i].lstrip().startswith(DATA_EXCEPTIONS[check]):
+                return True
+            i -= 1
+        return False
+
+    imgs = {k: _DataImage(k, ROOT / "build" / ("" if k == "main" else k) if all_images else BUILD) for k in keys}
+    if any(k.startswith("bns.") for k in keys) and "main" not in imgs and (ROOT / "build" / "ape.elf").exists():
+        imgs["main"] = _DataImage("main", ROOT / "build")      # read only for what it points at in the overlay
+    for key in keys:
+        img = imgs[key]
+        # a BNS overlay reaches into the resident main EXE by address: its symbols and relocations there count
+        foreign_syms, foreign_relocs, foreign_targets = {}, [], set()
+        if key == "main":
+            for k2, i2 in imgs.items():
+                if k2.startswith("bns."):
+                    for val, names in i2.names_at.items():
+                        if val < i2.vram:
+                            foreign_syms.setdefault(val, set()).update(f"{n} ({k2})" for n in names)
+                    foreign_relocs += [(f"{k2} {r[0]}",) + r[1:] for r in i2.relocs if r[5] < i2.vram]
+        elif key.startswith("bns.") and "main" in imgs:
+            # and the main EXE names some overlay addresses itself (a slot several overlays share)
+            # (only as readers of the bytes after an object: the slot is not this overlay's alone)
+            m = imgs["main"]
+            foreign_targets = {v for v, ns in m.names_at.items() if img.vram <= v < img.vram + img.size
+                               and not all(n.startswith("func_") for n in ns)}     # (a jal target is no reader)
+            foreign_targets |= {r[5] for r in m.relocs if img.vram <= r[5] < img.vram + img.size}
+            # (D_800AF948_mechanismTables holds overlay addresses as plain words)
+            foreign_targets |= {w for _a, w in m.data_words() if img.vram <= w < img.vram + img.size}
+        defs, indexed, const_idx = {}, set(), {}
+        for f in files[key]:
+            fd, idx, tdefs, consts = facts[f]
+            for name, qt, line in fd:
+                defs[name] = {"file": f, "line": line, "type": qt, "tdefs": tdefs}
+            indexed |= set(idx)
+            for n, k in consts.items():
+                const_idx[n] = max(const_idx.get(n, 0), k)
+
+        def where(o):
+            d = defs.get(o[2])
+            return (str(d["file"].relative_to(ROOT)), d["line"]) if d else (f"{key}:{o[3]}", 0)
+
+        def report(o, check, msg):
+            if not excepted(defs.get(o[2]), check):
+                rel, line = where(o)
+                out.append((rel, line, f"{o[2]} ({key}): {msg} [{check}; allow with "
+                                       f"`{DATA_EXCEPTIONS[check].strip()} <why>`]"))
+
+        def element(o):
+            """(base type, dims, element size, struct member offsets or None) of C object o."""
+            d = defs.get(o[2])
+            if d is None:
+                return None
+            base, ds = _resolve_type(d["type"], d["tdefs"])
+            n = 1
+            for x in ds:
+                n *= x
+            e = o[1] // n if n else o[1]
+            bounds = None
+            if base.startswith(("struct ", "union ")):
+                if d["file"] not in layouts:
+                    layouts[d["file"]] = _record_layouts(d["file"])
+                bounds = _record_bounds(layouts[d["file"]], d["tdefs"], base, e)
+            return base, ds, e, bounds
+
+        def check_interior(o, tgt, what):
+            el = element(o)
+            off = tgt - o[0]
+            if el is None:
+                return
+            base, ds, e, bounds = el
+            body = img.bytes_at(o[0], o[1])
+            if e == 1 and ds:                                 # chars: a string, or a pool of strings
+                row = ds[-1] if len(ds) > 1 else o[1]
+                if off % row == 0:
+                    return
+                if _texty(body):
+                    if not (excepted(defs.get(o[2]), "pool") and _scalar_size(base) == 1):
+                        report(o, "pool", f"{what} points {off:#x} bytes into a string (a pool of strings must "
+                                          f"be a char array with a `{DATA_EXCEPTIONS['pool'].strip()}` comment, "
+                                          f"or be split into its strings)")
+                    return
+                return                                         # a byte table: any element is a boundary
+            if e and off % e == 0:
+                if e == 2 and not len(ds) > 1 and _is_text16(body) and 0xFFFF in _u16s(body[:off]):
+                    if not excepted(defs.get(o[2]), "pool"):
+                        report(o, "pool", f"{what} points {off:#x} bytes into a block of 0xFFFF texts "
+                                          f"(split it into its texts)")
+                return
+            if bounds is not None and off % e in bounds:
+                return
+            report(o, "interior", f"{what} points {off:#x} bytes into it, not at an element or member of "
+                                  f"`{defs[o[2]]['type']}`")
+
+        # 1. interior: image words outside code, symbols, relocations
+        for i, w in img.data_words():
+            o = img.inside(w)
+            if o:
+                check_interior(o, w, f"the word at {i:08X}")
+        for val, names in sorted(img.names_at.items()) + sorted(foreign_syms.items()):
+            o = img.inside(val)
+            if o:
+                check_interior(o, val, "symbol " + "/".join(sorted(names)))
+        by_name = {o[2]: o for o in img.objs}
+        for unit, sec, off, typ, sname, tgt, add, word in img.relocs + foreign_relocs:
+            src = img.obj_at.get((tgt - add) & 0xFFFFFFFF)
+            o = img.inside(tgt)
+            op = word >> 26
+            access = typ in (6, 7) and (0x20 <= op <= 0x2E or op in (0x32, 0x3A))
+            if src is None or add == 0:
+                continue
+            # a pointer-table entry is reported at the table (where its comment goes), a code reference at the
+            # object whose name it goes through
+            holder = by_name.get(sec.split(".", 2)[-1], src) if typ == 2 and not unit.startswith(("bns.", "main ")) \
+                and sec.startswith((".data.", ".sdata.", ".rodata.")) else src
+            if o is not None and o is not src:
+                report(holder, "named", f"{sname}{add:+#x} in {unit} ({sec}) reaches {tgt - o[0]:#x} "
+                                        f"bytes into {o[2]}: name that object")
+            elif typ == 2 and sec.startswith((".data.", ".sdata.", ".rodata.")) and \
+                    img.names_at.get(tgt, set()) - {sname}:
+                others = "/".join(sorted(img.names_at[tgt] - {sname}))
+                report(holder, "named", f"{sname}{add:+#x} in {unit} ({sec}) is {others}: name it")
+            elif (add > src[1] or (add == src[1] and access)) and (img.names_at.get(tgt) or tgt in img.obj_at):
+                other = "/".join(sorted(img.names_at.get(tgt) or {img.obj_at[tgt][2]}))
+                report(src, "named", f"{unit} ({sec}) {'reads' if access else 'reaches'} {other} as "
+                                     f"{sname}{add:+#x}, through this object's name")
+            elif add > src[1] or (add == src[1] and access):
+                report(src, "truncated", f"{unit} ({sec}) {'reads' if access else 'reaches'} "
+                                         f"{sname}{add:+#x}, past its {src[1]:#x} bytes")
+        # 2. truncated: a string or text that runs on past the object's end
+        targets = {r[5] for r in img.relocs + foreign_relocs} | set(foreign_syms) | foreign_targets
+        targets.update(w for _a, w in img.data_words())
+        tsorted = sorted(targets)
+        for o in img.objs:
+            end = o[0] + o[1]
+            if end >= img.vram + img.size or end in img.starts:
+                continue
+            nxt = img.next_start(end)
+            body, after = img.bytes_at(o[0], o[1]), img.bytes_at(end, nxt - end)
+            el = element(o)
+            onebyte = (el is None and o[2].startswith("L")) or (el is not None and el[2] == 1 and el[1])
+            if onebyte and body and body[-1] != 0 and after and after[0] != 0 and 0 in after \
+                    and _texty(body[-8:] + after[:after.index(0)]):
+                report(o, "truncated", f"its last string runs on past its {o[1]:#x} bytes "
+                                       f"({body[-8:] + after[:after.index(0)]!r} ...)")
+            elif len(body) >= 4 and _is_text16(body) and o[0] % 2 == 0:
+                w = _u16s(body)
+                tail = len(w)
+                while tail and w[tail - 1] == 0:
+                    tail -= 1
+                if (not tail or w[tail - 1] != 0xFFFF) and 0xFFFF in _u16s(after) and tail == len(w):
+                    report(o, "truncated", f"its 0xFFFF-terminated text runs on past its {o[1]:#x} bytes")
+                    continue
+            # the run after it up to the next label or the first address anything points at: bytes nothing
+            # else names or points into are read through this object (its declared size stops short) or by nobody
+            j = bisect.bisect_left(tsorted, end)
+            stop = min(nxt, tsorted[j]) if j < len(tsorted) else nxt
+            run = after[:stop - end]
+            if any(run) and not o[2].startswith("L"):
+                report(o, "truncated", f"the {len(run):#x} bytes after its {o[1]:#x} (to {stop:08X}, the next "
+                                       f"label or pointer target) are not all zero and nothing else names or points "
+                                       f"into them: declare its whole extent, or say what they are")
+        # 3. one element, indexed with a variable
+        for o in img.objs:
+            d = defs.get(o[2])
+            dims = _resolve_type(d["type"], d["tdefs"])[1] if d else []
+            if d and o[2] in indexed and dims[:1] == [1]:
+                report(o, "one", f"`{d['type']}` has one element, but C code indexes it with a variable")
+            if d and dims and const_idx.get(o[2], 0) >= dims[0]:
+                report(o, "truncated", f"C code indexes it with [{const_idx[o[2]]}], past its {dims[0]} elements")
+    return sorted(set(out))
+
+
+def cmd_check_data(args):
+    keys = dump_keys() if args.all_images else [IMAGE_KEY]
+    bad = data_problems(keys, args.all_images)
+    for rel, ln, msg in bad:
+        print(f"check-data: {rel}:{ln}: {msg}", file=sys.stderr)
+    if bad:
+        sys.exit(f"check-data: {len(bad)} data definitions to fix (see above)")
+    print(f"check-data: {len(keys)} image(s): no C data object is pointed into off its elements, runs a string "
+          f"past its end, is a one-element array indexed with a variable, or is reached through another's name")
+
 
 
 def cmd_gen_link(args):
@@ -6497,7 +7075,7 @@ def _global_symbols():
     same address is a different global in each of them."""
     def img_of(rel):
         return src_image_of(rel) or "main"       # include/ and loose files count as main's
-    out, headers = {}, {}
+    out, headers, named_in = {}, {}, {}
     for p in list((ROOT / "src").rglob("*.c")) + list((ROOT / "include").glob("*.h")):
         rel = p.relative_to(ROOT).as_posix()
         img = img_of(rel)
@@ -6509,10 +7087,14 @@ def _global_symbols():
             out.setdefault(key, set())
             if n:
                 out[key].add(n)
+                named_in.setdefault((a, n), set()).add(key)
     for a, names in headers.items():   # belongs to the images whose files use it, not to main
-        users = [k for k in out if k[1] == a] or [("main", a)]
-        for k in users:
-            out.setdefault(k, set()).update(names)
+        for n in names:
+            # the images whose files use it by this name; only when none does, every image that uses the
+            # address (another overlay's object at the same address, written as a bare D_ADDR, is not this one)
+            users = named_in.get((a, n)) or [k for k in out if k[1] == a] or [("main", a)]
+            for k in users:
+                out.setdefault(k, set()).add(n)
     return out
 
 
@@ -7624,6 +8206,11 @@ def main():
     p.add_argument("--all-images", action="store_true",
                    help="check every production C source instead of the selected image")
     p.set_defaults(fn=cmd_check_c)
+
+    p = sub.add_parser("check-data")
+    p.add_argument("--all-images", action="store_true",
+                   help="check every image's build (build/, build/<key>/) instead of the selected image's")
+    p.set_defaults(fn=cmd_check_data)
 
     p = sub.add_parser("gen-undefined")
     p.set_defaults(fn=cmd_gen_undefined)

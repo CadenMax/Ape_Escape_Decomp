@@ -338,10 +338,10 @@ u8 D_8013EBC4_strHowTo[] = "HOW TO";
 u8 D_8013EBCC_strOption[] = "OPTION";
 u8 D_8013EBD4_strExit[] = "EXIT";
 u8 D_8013EBDC_strExitQ[] = "EXIT?";
+// Ends here: the 0x48 bytes after it (to D_8013F088_glyphWidths) look like strings in the overlay's glyph code;
+// no name, pointer or relocation in any image reaches them.
 LoadEntry D_8013F024_loadList[] = {
-    { 0x124, 2, 0x80146000 }, { 87, 1, 0x80154000 }, { 88, 0, 0x80154000 }, { 0, -1, 0 }, { 0x4C3D, 11082, 0 },
-    { 0x4B4A, 16154, 75 }, { 0x3C3B, 0, 1058949708 }, { 0, 0, 15723 }, { 0x3D6C, 0, 439294506 },
-    { 0x5A4F, 0, 775633978 }, { 0x5A1E, 0, 726289469 }, { 0, 0, 1058687818 },
+    { 0x124, 2, 0x80146000 }, { 87, 1, 0x80154000 }, { 88, 0, 0x80154000 }, { 0, -1, 0 },
 };
 RECT D_8013EC18_clearRect = { 0, 0, 640, 480 };
 GalaxyStar *D_8013FCB8_stars;
@@ -372,9 +372,9 @@ GalaxyShot *D_8013FD20_playerShots[2];
 extern GalaxyShot *D_8013FD24_enemyShots;
 extern s32 D_8013F430_level;
 extern s32 D_8013FC30_kills;
-Award D_8013F19C_enemyAwards[] = {
-    { 200, "200" }, { 400, "400" },
-    { 800, "800" }, { 5024, "5024" },
+// Type 5's text pointer is also D_8013F1C0_waveScriptLoop's first word (the wave script's restart address).
+Award D_8013F19C_enemyAwards[5] = {
+    { 200, "200" }, { 400, "400" }, { 800, "800" }, { 5024, "5024" }, { 100, "100" },
 };
 extern s32 D_8013FC20_targetCentre;
 extern s32 D_8013FDD4_ship0PosX;
@@ -400,12 +400,14 @@ u8 D_8013F1C4_waveScript[] = {
     127, 1, 0, 200, 127, 1, 0, 80, 129, 1, 0, 200, 127, 2, 0, 0, 0, 255, 0, 0, 0,
 };
 u8 D_8013EF20_strLevel000[] = "LEVEL 000";
-GalaxyWaveCmd D_8013F1C0_waveScriptLoop[] = { { 88, 238, 19, -128 } };
+// D_8013F1C4_waveScript - 4: D_8013F19C_enemyAwards[4]'s text pointer, which the wave script restarts from.
+extern GalaxyWaveCmd D_8013F1C0_waveScriptLoop[];
 GalaxyPowerUp D_8013FD30_powerUps[5];
 u8 D_8013EF2C_str500[] = "500";
 extern s16 D_8013F442_playMode;
 u8 D_8013FD6C_edgeWarnings[4];
 // digits 0-9, then 0xA (the clock's colon)
+// Ends here: the 0x2F bytes after it (to D_8013F417_howToStickX) are not part of it; no name, pointer or relocation in any image reaches them.
 u32 D_8013F3BC_segmentMasks[11] = { 231, 68, 189, 221, 94, 219, 251, 69, 255, 95, 0x300 };
 u8 D_8013F36C_segmentLines[][8] = {
     { 2, 0, 62, 0, 18, 16, 46, 16 }, { 0, 2, 16, 18, 0, 46, 16, 38 }, { 48, 18, 64, 2, 48, 38, 64, 46 },

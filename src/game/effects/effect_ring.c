@@ -47,8 +47,18 @@ u8 D_800B213D_debrisNext = 0;
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 MATRIX D_800B1C90_rotX90Matrix = { { { 4096, 0, 0 }, { 0, 0, 4096 }, { 0, -4096, 0 } }, { 0 } };
-RingEffect D_800B1CB4_ringTemplates[] = {
+// The ring templates effect scripts pick by index; [1] is also D_800B1D08_ringTemplate1.
+RingEffect D_800B1CB4_ringTemplates[4] = {
     { { 0 }, 0, 0, 0, 32, 220, 0, 0, 0x7CAC, 0, 136, 39, 27, 3421236, { 0 }, 197379, 0, 14, 28, 17, 0, 0, 0, 0, 0 },
+    { { 0 }, 0, 0, 0, 32, 220, 0, 0, 0x7CAC, 40, 168, 31, 23, 3158064, { 0 }, 131586, 0, 16, 35, 20, 0, 0, 0, 0, 0 },
+    {
+        { 0 }, 0, 0, 0, 32, 220, 0, 910, 0x7CAC, 0, 136, 39, 27, 6316128, { 0 }, 394758, 0, 28, 48, 16, 0, 0, 0, 0,
+        0,
+    },
+    {
+        { 0 }, 0, 0, 0, 32, 384, 128, 1820, 0x7CAC, 0, 136, 39, 27, 6316128, { 0 }, 394758, 0, 70, 90, 16, 0, 0, 0,
+        0, 0,
+    },
 };
 
 // Effect_DrawRing_8006FA70's scratchpad work area.

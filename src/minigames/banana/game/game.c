@@ -140,6 +140,7 @@ BananaDanceStep D_801160E8_patternSet2[][8] = {
     },
     { { 0, 99, { 0 } }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 }, { 0 } },
 };
+// Ends here: the 0x30 bytes after it hold 4, 4, 4, 4, 0xFF, 0, 0, 0 and Shift-JIS text (0x8260 ...); no name, pointer or relocation in any image reaches them.
 BananaDanceStep D_80116228_patternSet3[][8] = {
     {
         { 1, 0, { { 1, 1, 10 }, { 5, 1, 10 } } }, { 1, 0, { { 5, 1, 10 }, { 1, 1, 10 } } },

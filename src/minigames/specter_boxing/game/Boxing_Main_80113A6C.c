@@ -26,7 +26,7 @@ extern void SetDrawOffset(void *, Vec2s *);
 
 // Declared as `s16 D_80135E2C_padState` (boxing.h declares `s16 D_80135E2C_padState[2]`): the shipped code in this file
 // needs it.
-s16 D_80135E2C_padState = 0;
+extern s16 D_80135E2C_padState;
 
 // Declared as `s32 *D_80135D84_anims` (boxing.h declares `u8 *D_80135D84_anims`): the shipped code in this file needs
 // it.
@@ -63,7 +63,7 @@ typedef struct {
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 void *D_80135E24_prevVSyncCallback = 0;
-s16 D_80135E2E_padStateP2 = 0;
+extern s16 D_80135E2E_padStateP2; // D_80135E2C_padState[1]
 s32 *D_80135D14_bxfix = 0;
 extern u8 D_8016A46A_padActSmallMotor[];
 Blk14 D_8012EE7C_loadScreenSprites[] = {

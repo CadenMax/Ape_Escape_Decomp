@@ -12,6 +12,7 @@ void Boxing_CrossNormalize_8010A51C(VECTOR *, VECTOR *, VECTOR *);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
+// Ends here: the two words after it are its squares (0xA90 = 52 * 52, 0x900 = 48 * 48); no name, pointer or relocation in any image reaches them.
 s32 D_80135C24_ikBoneLengths[2] = { 52, 48 };
 s16 D_8012CDC8_ikChain[] = {
     512, 2, 1537, 4, 1025, 6, 1025, 7, -255, -255, 1280, 10, 1280, 11, -256, -256, -246, -247, 2, 16, -256, 1,

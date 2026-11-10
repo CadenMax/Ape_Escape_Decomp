@@ -49,7 +49,9 @@ Glyph D_800B37F8_esc0AGlyphs[] = {
     { 0x7C5D, 0xB048, 21, 16 }, { 0x7C5D, 0x9800, 19, 17 }, { 0x7C5D, 0x9818, 21, 17 }, { 0x7C1D, 0x9830, 20, 23 },
     { 0x7C1D, 0x9848, 20, 23 },
 };
+// Ends here: the 0x18 bytes after it hold three more glyphs (0x7D5D, 0xC020 / 0xC040 / 0xC060, 28, 17); no name, pointer or relocation in any image reaches them.
 Glyph D_800B3860_esc0BGlyph1to10 = { 0x7D5D, 0xC000, 28, 17 };
+// Ends here: the 0x18 bytes after it hold three more glyphs (0x7D5D, 0xD820 / 0xD840 / 0xD860, 28, 17); no name, pointer or relocation in any image reaches them.
 Glyph D_800B3880_esc0BGlyphOther = { 0x7D5D, 0xD800, 28, 17 };
 u8 D_800B3700_textWidths[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 10, 12, 11, 10, 10, 11, 10, 4, 9, 11, 10, 13, 10, 12, 10,
