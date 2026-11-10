@@ -81,7 +81,7 @@ s16 Boxing_RunGame_80116FCC(s16 arg) {
         break;
     case 0x3000:
         D_80135D0A_playerFlags = 0;
-        D_80135D08_gameFlags = 0x1000;
+        D_80135D08_gameFlags = BOXING_GAME_VS_MODE;
         break;
     case 0x800:
         D_80135D0A_playerFlags = 0x5000;

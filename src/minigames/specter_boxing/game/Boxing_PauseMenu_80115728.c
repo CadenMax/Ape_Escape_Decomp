@@ -66,14 +66,14 @@ s32 Boxing_PauseMenu_80115728(void) {
     D_80135E36_menuTimer++;
     old = D_80135E34_menuCursor;
 
-    switch (D_80135D08_gameFlags & 0x1010) {
+    switch (D_80135D08_gameFlags & (BOXING_GAME_TRAINING | BOXING_GAME_VS_MODE)) {
     default:
         tbl = (u16 *)D_8012ED38_pauseMenu;
         break;
     case BOXING_GAME_TRAINING:
         tbl = (u16 *)D_8012ED44_pauseMenuTraining;
         break;
-    case 0x1000:
+    case BOXING_GAME_VS_MODE:
         tbl = (u16 *)D_8012ED50_pauseMenuVs;
         break;
     }

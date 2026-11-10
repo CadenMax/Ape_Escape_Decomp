@@ -122,7 +122,10 @@ struct TransMatrixHalves;
 // and stays numbers. Seen in the running game: each id was spawned alone at Spike's head with Effect_SpawnXYZ in Fossil
 // Field and Specter Land room 0x4B, same picture in both (experiments/runtime/verify/2026-11-08-constants-round17/,
 // E0-gallery.md). A numbered name (_2) is a near-identical look told apart only by the id. Colours are the
-// picture's. Other ids stay numbers (docs/engine.md "Effects").
+// picture's. Other ids stay numbers (docs/engine.md "Effects"). Round 21 compared the flash look-alikes frame by frame
+// in Fossil Field and room 0x4B (experiments/runtime/evidence/exp-r21-fx-flash, exp-r21-fx-flash-sl): 0x119 is not
+// pink like 0x114; its dots are yellow, blue and pink (its composite D_800B1808 spawns the parts of 0x105, 0x112 and
+// 0x114), so the round-17 name EFFECT_FLASH_PINK_2 was wrong.
 #define EFFECT_PUFF_SMALL 0x04      // small white puff
 #define EFFECT_PUFF 0x05            // white puff, wider
 #define EFFECT_PUFF_LARGE 0x06      // very large soft white cloud
@@ -140,7 +143,7 @@ struct TransMatrixHalves;
 #define EFFECT_FLASH_BLUE 0x112     // blue flash breaking into glowing dots
 #define EFFECT_FLASH_YELLOW_2 0x113
 #define EFFECT_FLASH_PINK 0x114     // pink flash breaking into glowing dots
-#define EFFECT_FLASH_PINK_2 0x119
+#define EFFECT_FLASH_MULTICOLOUR 0x119 // pink flash breaking into yellow, blue and pink dots (round 21; was _PINK_2)
 extern void Effect_SpawnFrom_8006974C(s32 id, Vec3s *pos, void *scripts, s16 **table);
 extern void Effect_Spawn_80069918(s32 id, void *pos);
 extern void Effects_Init_80069560(void);

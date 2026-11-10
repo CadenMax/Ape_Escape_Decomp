@@ -74,7 +74,7 @@ void Boxing_InitBoxers_801053FC(void) {
     Boxing_InitCpuParams_8011311C(r, 0);
     D_80135D2C_downTimer = D_80135D2E_downCount = 0;
 
-    if (!(D_80135D08_gameFlags & 0x1000)) {
+    if (!(D_80135D08_gameFlags & BOXING_GAME_VS_MODE)) {
         v = D_80135D0C_menuPadPort;
         q[0].padPort = v;
         v ^= 1;

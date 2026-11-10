@@ -92,7 +92,7 @@ void CameraScript_Event_8004BA2C(s32 event) {
         D_800E6990_cameraCtl.blend = 0;
         break;
     case 3:
-        Effect_Spawn_80069918(EFFECT_FLASH_PINK_2, &D_800B4E48_playerBodyPoint);
+        Effect_Spawn_80069918(EFFECT_FLASH_MULTICOLOUR, &D_800B4E48_playerBodyPoint);
         Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xB4, 9);
         break;
     case 4:

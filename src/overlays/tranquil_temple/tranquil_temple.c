@@ -543,7 +543,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
         z->size = 0;
 
         if (Obj_Countdown_800558AC(z, -1) == 0 && Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {
-            z->state = 2;
+            z->state = ZAKO_T16_STATE_DROP;
             z->anim = 1;
             z->animFrame = z->animTable[z->anim].start + 15;
             ZakoAI_Type16_PlaceNearPlayer_8013DD94(z);
@@ -552,7 +552,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
             z->size = 5;
         }
         break;
-    case 2:
+    case ZAKO_T16_STATE_DROP:
         Zako_TurnToPlayer_8005698C(z);
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
         ground = Zako_GetGroundY_80056C78(z, 0, 0, 0);
@@ -584,14 +584,14 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
         if (z->animFrame >= z->animTable[z->anim].end) {
             switch (z->anim) {
             case 5:
-                z->state = 4;
+                z->state = ZAKO_T16_STATE_THROW;
                 z->anim = 6;
                 z->animFrame = z->animTable[z->anim].start;
                 Obj_Countdown_800558AC(z, 0x3C);
                 z->unk8F = 0;
                 break;
             case 7:
-                z->state = 5;
+                z->state = ZAKO_T16_STATE_FLEE;
                 z->anim = 0;
                 z->animFrame = z->animTable[z->anim].start;
                 Obj_Countdown_800558AC(z, 0x2D);
@@ -599,7 +599,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
             }
         }
         break;
-    case 4:
+    case ZAKO_T16_STATE_THROW:
         ZakoAI_Type16_EndThrowOnContact_8013DE4C(z);
 
         if (z->countdown % 10 == 0 && !((z->flags.w >> 2) & 1)) {
@@ -620,12 +620,12 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
 
         Obj_Countdown_800558AC(z, -1);
         break;
-    case 5:
+    case ZAKO_T16_STATE_FLEE:
         if (Zako_FleePlayer_80055C9C(z, 0x32) != 0) {
             Zako_WalkSnap_80055480(z);
             ZakoAI_Type16_StepSE_8013E004(z);
         } else {
-            z->state = 9;
+            z->state = ZAKO_T16_STATE_JUMP_HOME;
             z->anim = 1;
             z->animFrame = z->animTable[z->anim].start;
             Obj_TurnToward_8005687C(z, z->homeX - z->posX, z->homeZ - z->posZ, 0, 0x1000);
@@ -638,7 +638,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 9:
+    case ZAKO_T16_STATE_JUMP_HOME:
         if (z->countdown != 0) {
             z->countdown--;
         }
@@ -655,7 +655,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
                     z->velZ = 0;
                     z->velY = 0;
                     z->velX = 0;
-                    z->state = 5;
+                    z->state = ZAKO_T16_STATE_FLEE;
                     z->anim = 0;
                     z->animFrame = z->animTable[z->anim].start;
                     Obj_PlaySE_80055424(z, 0xB4);

@@ -471,7 +471,8 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x3F (ZakoAI_Type3F_Update_8013FB34, the walker with jets, bns.07D000). Seen in room 0x3E, revived (records
 // experiments/runtime/evidence/exp-r18-z-t3f-chase: 1 -> 2 -> 3 -> 4 -> 19 -> 17 -> 18 -> 12 -> 14 -> 13 -> 8; and
-// verify/2026-10-09-ingame-tests-round4/S3-verdicts.tsv for 5, 9-11, 15, 22). 3 and 23 stay numbers (anim-only, not told apart).
+// verify/2026-10-09-ingame-tests-round4/S3-verdicts.tsv for 5, 9-11, 15, 22). 3 stays a number (anim-only, not told apart;
+// round 21's records have the camera off it), and so does 0x14 (hit from behind, not landed).
 #define ZAKO_T3F_STATE_WAIT 1           // waits until Spike is in the territory
 #define ZAKO_T3F_STATE_DASH 2           // dashes across the room (moved about 2000 units in the record)
 #define ZAKO_T3F_STATE_CHASE 4          // walks toward Spike
@@ -488,6 +489,8 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T3F_STATE_CHARGE_END 18    // stops after the charge, then the jet jump or walks home (code)
 #define ZAKO_T3F_STATE_CHARGE_WINDUP 19 // turns toward Spike and prepares the charge
 #define ZAKO_T3F_STATE_FIRE_SHELLS 22   // from outside the territory: FirePair every 60 frames (S3, round 4)
+#define ZAKO_T3F_STATE_LEFT_AREA 23     // round 21 (revived as round 18, exp-r21-z3f-behind): chasing, it ended 2,800 from home with
+                                        // Spike beside it: 14 frames turning to him, then ZAKO_T3F_STATE_FIRE_SHELLS (ten times)
 
 // Type 0x09 (ZakoAI_Type09_Update, Monkey Hot Springs), seen in room 0x23 (exp-r18-z-t09-near, t09-box): 1 -> 2 -> 3, then
 // either 5 -> 14 -> 3 or, within 0x600 of Spike, 18 -> 4. Knockback and death states stay numbers.
@@ -548,6 +551,53 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T0F_STATE_DROP 2           // falls to the floor (y -3328 -> -2560 in the record)
 #define ZAKO_T0F_STATE_CIRCLE 3         // circles its home on the floor (the angle about the centre grew steadily)
 #define ZAKO_T0F_STATE_ATTACK_LANDED 4  // after its hit sphere struck Spike (Spike knocked back, state 0x1D / 0x1F), then 3
+
+// Type 0x56 (ZakoAI_Type56_Update_8013EE4C, the clown on a ball in Specter Land room 0x47), round 21 in
+// room-47-fight-pb3 (experiments/runtime/evidence/exp-r21-z56-near, -z56-club, -z56-cycle): 8 -> 9 -> 6 <-> 7 untouched;
+// a Stun Club hit outside 4-7 starts 2 -> 3 -> 4 -> 5 -> 3 ... State 2's juggling was seen in round 7 (ledger
+// ZakoAI_Type56_StartJuggle). 9 (anims 12, 13, 2, 3; the clown was off screen in every record) and 1 stay numbers.
+#define ZAKO_T56_STATE_JUGGLE 2             // stands on its ball and juggles, then ZAKO_T56_STATE_SUMMON
+#define ZAKO_T56_STATE_SUMMON 3             // jumps up out of view off the ball and comes back down with the balloons (satellites)
+#define ZAKO_T56_STATE_SUMMON_END 4         // back on the ball, the balloons circling it (19 frames in the record)
+#define ZAKO_T56_STATE_LAUNCH_SATELLITES 5  // the balloons fly at Spike one by one and burst on him; the clown can be hit
+#define ZAKO_T56_STATE_CHASE 6              // rolls on its ball after Spike
+#define ZAKO_T56_STATE_GO_HOME 7            // after leaving its area, rolls back home, then ZAKO_T56_STATE_CHASE again
+#define ZAKO_T56_STATE_WAIT 8               // until Spike is near its home (stayed 8 for 1,500 frames with Spike 6,160 away)
+
+// Type 0x6C (ZakoAI_Type6C_Update_8013EDBC, the red jet robot of Specter Land room 0x51), round 21 in room-51 with Spike
+// held in the air beside its first path point, above it (experiments/runtime/evidence/exp-r21-z6c-held, -z6c-club,
+// -z6c-death): 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 4 ... 3 (before the first shots) and 5 (two frames) stay numbers.
+#define ZAKO_T6C_STATE_WAIT 1               // until Spike is within 0x800 and above it (stayed 1 with Spike 6,337 away)
+#define ZAKO_T6C_STATE_RISE 2               // rises (y -4424 -> -5376 in 32 frames)
+#define ZAKO_T6C_STATE_SHOOT 4              // fires its pair of beams at Spike
+#define ZAKO_T6C_STATE_MOVE_START 6         // flies off toward another path point on its jets
+#define ZAKO_T6C_STATE_MOVE 7               // still flying, until it reaches the point
+#define ZAKO_T6C_STATE_BRAKE 8              // stops there, then ZAKO_T6C_STATE_SHOOT
+#define ZAKO_T6C_STATE_HIT 9                // a Stun Club hit landed (life 20 -> 16), then it flies off flashing red
+#define ZAKO_T6C_STATE_DEFEATED 10          // the hit that took its last life (life poked to 4 -> 0)
+
+// Type 0x6A (ZakoAI_Type6A_Update_8013F4F4, the olive walker with two hammers and a cannon, Urban City room 0x35),
+// round 21 (experiments/runtime/evidence/exp-r21-z6a-near, -z6a-club, -z6a-death): 8 -> 9 -> 10 -> 1, then 4 (Spike
+// within 0x400) or 5 -> 6 -> 7 (farther), back to 1. 2, 3 (after a beam hit), 10 (also entered on reaching home from
+// 11, code) and 11 stay numbers.
+#define ZAKO_T6A_STATE_IDLE 1               // at home, turning to Spike; 2 frames in the record before the next attack
+#define ZAKO_T6A_STATE_SWING 4              // spins its two hammers round (Spike knocked back, player state 0x1E)
+#define ZAKO_T6A_STATE_BEAM_WINDUP 5        // raises its cannon
+#define ZAKO_T6A_STATE_BEAM_CHARGE 6        // a white glow at the cannon's tip
+#define ZAKO_T6A_STATE_FIRE_BEAM 7          // fires the lightning bolt
+#define ZAKO_T6A_STATE_WAIT 8               // above the room until Spike is near its home at its height
+#define ZAKO_T6A_STATE_DROP 9               // falls to the floor (y -5048 -> -2048)
+#define ZAKO_T6A_STATE_DYING 12             // after the hit that took its last life: burns and sparks
+#define ZAKO_T6A_STATE_EXPLODED 13          // blows apart into its parts, then the slot is freed
+
+// Type 0x16 (ZakoAI_Type16_Update_8013E134, the blue shot thrower of Tranquil Temple), round 21 in room 0x26 with Spike
+// placed 600 from its home (experiments/runtime/evidence/exp-r21-z16-near): 2 -> 7 -> 3 -> 4 -> 3 -> 5 -> 9 -> 5 -> 6 ...
+// 3 (both its wind-up, anims 4-5, and the clip after the throw, anim 7), 6 / 7 (anims 9-14, not told apart on screen),
+// 1, 8 and 11 stay numbers.
+#define ZAKO_T16_STATE_DROP 2               // appears above the floor near Spike and falls (y -3584 -> -2560)
+#define ZAKO_T16_STATE_THROW 4              // throws its shots at Spike (he was knocked down, player state 0x1F)
+#define ZAKO_T16_STATE_FLEE 5               // runs from Spike (1,030 -> 1,813 away)
+#define ZAKO_T16_STATE_JUMP_HOME 9          // when it cannot run farther: one leap back toward its home, then ZAKO_T16_STATE_FLEE
 
 // Zako.monkeySignal values (Zako_SignalBySpawn_80052CC0's second argument), code-proof: each value has one sender, and the name
 // says only who sent it (monkey.c; senders in verified.tsv); what the enemy does with it is per type.

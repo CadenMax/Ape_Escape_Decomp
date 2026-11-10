@@ -53,15 +53,15 @@ typedef struct {
 // The advice pages' demo inputs, played on the boxer: 5-byte frames {frames to hold, the 4 stick values}; a frame
 // count of 0 starts a 2-byte control {0, k}: k = -1 stops the flashing sprite drawn at (0x2D, 0x90), another negative
 // k starts it, k >= 0 jumps to byte k of the script (each ends with such a jump; the zero bytes after it are padding).
-s8 D_8012D044[] = { 40, -16, -60, 16, -60, 20, 16, 56, 16, -60, 100, -16, -60, -12, 60, 0, 5 };
-s8 D_8012D058[] = { 20, 8, -60, -8, -60, 30, 12, -60, -6, -60, 40, 8, -60, -10, -60, 0, 0 };
-s8 D_8012D06C[] = { 50, -8, -60, 8, -60, 10, 0, -60, 24, -60, 16, -52, -32, -52, -32, 4, 0, -60, 0, -60, 16, 52, -32,
+s8 D_8012D044_punchDemoScript[] = { 40, -16, -60, 16, -60, 20, 16, 56, 16, -60, 100, -16, -60, -12, 60, 0, 5 };
+s8 D_8012D058_guardDemoScript[] = { 20, 8, -60, -8, -60, 30, 12, -60, -6, -60, 40, 8, -60, -10, -60, 0, 0 };
+s8 D_8012D06C_swayDemoScript[] = { 50, -8, -60, 8, -60, 10, 0, -60, 24, -60, 16, -52, -32, -52, -32, 4, 0, -60, 0, -60, 16, 52, -32,
     52, -32, 4, 0, -60, 0, -60, 16, -24, -32, -24, -32, 0, 0 };
-s8 D_8012D094[] = { 60, -16, -60, 16, -60, 0, -2, 10, 16, 56, 16, -60, 8, -16, -60, -12, 60, 11, 16, 56, 16, -60, 10,
+s8 D_8012D094_consecutivePunchDemoScript[] = { 60, -16, -60, 16, -60, 0, -2, 10, 16, 56, 16, -60, 8, -16, -60, -12, 60, 11, 16, 56, 16, -60, 10,
     -16, -60, -12, 60, 8, 16, 56, 16, -60, 11, -16, -60, -12, 60, 9, 16, 56, 16, -60, 10, -16, -60, -12, 60, 40, -16,
     -60, 16, -60, 0, -1, 20, -16, -60, 16, -60, 18, 24, 56, 24, -60, 20, -16, -60, -12, 60, 18, 24, 56, 16, -60, 18,
     -16, -60, -12, 60, 0, 0 };
-s8 *D_8012D0E8_adviceDemoScripts[] = { D_8012D044, D_8012D058, D_8012D06C, D_8012D094 };
+s8 *D_8012D0E8_adviceDemoScripts[] = { D_8012D044_punchDemoScript, D_8012D058_guardDemoScript, D_8012D06C_swayDemoScript, D_8012D094_consecutivePunchDemoScript };
 
 void Boxing_AdviceScreen_8010FAD8(void) {
     Spr spr[2];

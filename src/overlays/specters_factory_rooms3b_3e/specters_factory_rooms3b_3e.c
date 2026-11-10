@@ -1303,7 +1303,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             if (((s32 (*)(Zako *, s32))ZakoAI_Type3F_SpikeInTerritory_8013F9C0)(a, 0) != 0) {
                 Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 8);
             } else {
-                a->state = 0x17;
+                a->state = ZAKO_T3F_STATE_LEFT_AREA;
                 a->anim = 0xA;
                 a->animFrame = a->animTable[0xA].end - 1;
                 a->turnSpeed = 0x5B;
@@ -1383,7 +1383,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             break;
         }
         break;
-    case 23:
+    case ZAKO_T3F_STATE_LEFT_AREA:
         Zako_TurnToPlayer_8005698C(a);
         a->animFrame -= 3;
         if (a->animFrame < a->animTable[a->anim].start + 0x14) {

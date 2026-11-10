@@ -373,7 +373,7 @@ s16 Boxing_RunMatch_801158F8(void) {
                     p = D_8012EFC0_koWinCrouchScript;
                 }
 
-                if (!(f & 0x1000) && k == 0 && D_80135E46_ladderPlace < 2) {
+                if (!(f & BOXING_GAME_VS_MODE) && k == 0 && D_80135E46_ladderPlace < 2) {
                     p = D_8012EFD0_koWinJumpScript;
                 }
 
@@ -415,7 +415,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         D_80135E18_frameFunc = (void (*)(void))Boxing_ResultFrame_80114E44;
     }
 
-    if (!(D_80135D08_gameFlags & 0x1000) && D_80135D88_matchResult > 0) {
+    if (!(D_80135D08_gameFlags & BOXING_GAME_VS_MODE) && D_80135D88_matchResult > 0) {
         for (i = 0; i < 0x1F4; i++) {
             if (i >= 0x64) {
                 Boxing_DrawSprite_80101F00((s32)(D_80135D50_hudOt + 0xD), 0x80A0, 0x8080, 0x12);

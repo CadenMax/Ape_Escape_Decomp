@@ -9,7 +9,7 @@ void Boxing_DrawParticles_8010C420(s32 unused) {
     u32 *p;
     BoxingParticle *e;
 
-    f = D_80135D08_gameFlags & 0x1000;
+    f = D_80135D08_gameFlags & BOXING_GAME_VS_MODE;
     SetGeomScreen(0x800);
     SetGeomOffset(0xA0, 0x80);
     SetRotMatrix(&D_801360E0_camMatrix);

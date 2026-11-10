@@ -776,13 +776,13 @@ void ZakoAI_Type39_SignalFightEnd_8013E7A0(void) {
 
 void ZakoAI_Type56_StartJuggle_8013E7C8(Zako *z) {
     z->turnSpeed = 0x38;
-    z->state = 2;
+    z->state = ZAKO_T56_STATE_JUGGLE;
     z->anim = 4;
     z->animFrame = z->animTable[4].start;
 }
 
 void ZakoAI_Type56_StartChase_8013E7F0(Zako *z) {
-    z->state = 6;
+    z->state = ZAKO_T56_STATE_CHASE;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
     z->turnSpeed = 0x5B;
@@ -790,7 +790,7 @@ void ZakoAI_Type56_StartChase_8013E7F0(Zako *z) {
 
 void ZakoAI_Type56_StartSummon_8013E814(Zako *z) {
     Sub8013E814 *sub = (Sub8013E814 *)z->animTable;
-    z->state = 3;
+    z->state = ZAKO_T56_STATE_SUMMON;
     z->anim = 5;
     D_80140D40_hittable = 0;
     z->animFrame = sub->anim5Start;
@@ -826,11 +826,11 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
         if (obj->life == 0) {
             obj->anim = 0xB;
             obj->animFrame = obj->animTable[0xB].start;
-        } else if (obj->state == 4 || obj->state == 5) {
+        } else if (obj->state == ZAKO_T56_STATE_SUMMON_END || obj->state == ZAKO_T56_STATE_LAUNCH_SATELLITES) {
             obj->anim = 9;
             obj->animFrame = obj->animTable[9].start;
             obj->prevAnim = 10;
-        } else if (obj->state == 6 || obj->state == 7) {
+        } else if (obj->state == ZAKO_T56_STATE_CHASE || obj->state == ZAKO_T56_STATE_GO_HOME) {
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
             obj->prevAnim = 0;
@@ -849,10 +849,10 @@ void ZakoAI_Type56_CheckHit_8013E8CC(Zako *obj) {
         if (obj->life == 0) {
             ZakoAI_Type56_SpawnType39_8013E83C(obj);
             ZakoAI_Type56_Remove_8013E88C(obj);
-        } else if (obj->state == 4 || obj->state == 5) {
-            obj->state = 5;
+        } else if (obj->state == ZAKO_T56_STATE_SUMMON_END || obj->state == ZAKO_T56_STATE_LAUNCH_SATELLITES) {
+            obj->state = ZAKO_T56_STATE_LAUNCH_SATELLITES;
             obj->countdown = 0;
-        } else if (obj->state == 6 || obj->state == 7) {
+        } else if (obj->state == ZAKO_T56_STATE_CHASE || obj->state == ZAKO_T56_STATE_GO_HOME) {
             D_80140D44_rearmTimer = 30;
         } else {
             ZakoAI_Type56_StartJuggle_8013E7C8(obj);
@@ -882,7 +882,7 @@ void ZakoAI_Type56_BodyHitSphere_8013EAD4(Zako *z) {
     if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
         Obj_PlaySE_80055424(z, 0x1C);
         z->unk8F = 0x1E;
-        z->state = 7;
+        z->state = ZAKO_T56_STATE_GO_HOME;
         z->turnSpeed = 0x38;
         z->countdown = 0x14;
         Zako_DisableCollision_80051E54(z);
@@ -985,7 +985,7 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *z) {
         z->areaRadius = 0x600;
         ZakoAI_Type56_SatellitesInit_8013D910();
         D_80140CF4_satelliteCount = 3;
-        z->state = 8;
+        z->state = ZAKO_T56_STATE_WAIT;
         z->anim = 12;
         z->animFrame = z->animTable[z->anim].start;
         z->flags.w |= ZAKO_FLAG_INIT;
@@ -1007,7 +1007,7 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *z) {
     }
 
     switch (z->state) {
-    case 8:
+    case ZAKO_T56_STATE_WAIT:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].start + 1);
 
         if (Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->searchRadius) == 0) {
@@ -1036,16 +1036,16 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *z) {
             }
         }
         break;
-    case 6:
+    case ZAKO_T56_STATE_CHASE:
         Zako_ChasePlayer_80055C20(z, 0xC);
         Obj_ApplyVelocity_80055510(z);
 
         if (Zako_IsOutsideArea_80055390(z, 0) != 0) {
-            z->state = 7;
+            z->state = ZAKO_T56_STATE_GO_HOME;
             z->turnSpeed = 0x38;
         }
         break;
-    case 7:
+    case ZAKO_T56_STATE_GO_HOME:
         if (z->countdown != 0) {
             z->countdown--;
         }
@@ -1067,38 +1067,38 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *z) {
             ZakoAI_Type56_StartJuggle_8013E7C8(z);
         }
         break;
-    case 2:
+    case ZAKO_T56_STATE_JUGGLE:
         Zako_TurnToPlayer_8005698C(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
             ZakoAI_Type56_StartSummon_8013E814(z);
         }
         break;
-    case 3:
+    case ZAKO_T56_STATE_SUMMON:
         if (z->animTable[z->anim].end - z->animFrame <= D_80140CF4_satelliteCount * 5 - 1) {
             ZakoAI_Type56_SatelliteEmerge_8013E650(z, z->animTable[z->anim].end - z->animFrame);
         }
 
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 4;
+            z->state = ZAKO_T56_STATE_SUMMON_END;
             z->anim = 6;
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 4:
+    case ZAKO_T56_STATE_SUMMON_END:
         Zako_StepOrbitAngle_80055A08(z, 0x1C);
         Zako_TurnToPlayer_8005698C(z);
         ZakoAI_Type56_UpdateLaunchDir_8013EBC0(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 5;
+            z->state = ZAKO_T56_STATE_LAUNCH_SATELLITES;
             z->anim = 7;
             z->animFrame = z->animTable[z->anim].start;
             Obj_Countdown_800558AC(z, D_80140CF4_satelliteCount * 51);
             D_80140D40_hittable = 1;
         }
         break;
-    case 5:
+    case ZAKO_T56_STATE_LAUNCH_SATELLITES:
         Zako_StepOrbitAngle_80055A08(z, 0x1C);
         ZakoAI_Type56_UpdateLaunchDir_8013EBC0(z);
 

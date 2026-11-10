@@ -151,10 +151,10 @@ extern u8 D_8013F7B0_dripCount[1];
 extern Puff D_8013F3B0_dripSources[];
 extern Wind D_8013FEE8_rainWind;
 extern Drop D_8013F7B8_rainDrops[];
-s16 D_8013F214[] = {
+s16 D_8013F214_spikeAccelScript[] = {
     30, 8368, 1806, 48, 4, 45, 47, 33, 12, 12, 19, 7, 3, 31, 27, 7, 4, 1, 3, 14, 2, 1, 32, 8, 3, 4,
 };
-s16 *D_8013F248_spikeAccelEffect[1] = { D_8013F214 };
+s16 *D_8013F248_spikeAccelEffect[1] = { D_8013F214_spikeAccelScript };
 
 static inline void setquad(PolyFT4Words *p, s16 x, s16 y, s16 w, s16 h) {
     p->xy0 = (y << 16) | (x & 0xFFFF);

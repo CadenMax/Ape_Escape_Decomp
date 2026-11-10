@@ -712,7 +712,7 @@ void ZakoAI_Type6C_StartMove_8013E8A0(Zako *e) {
         e->animFrame = e->animTable[4].start;
     }
 
-    e->state = 6;
+    e->state = ZAKO_T6C_STATE_MOVE_START;
     e->unkA8 = 0;
     ZakoAI_Type6C_StartLoopSE_8013E22C(e);
 }
@@ -756,7 +756,7 @@ void ZakoAI_Type6C_Shoot_8013E994(Zako *e) {
 }
 
 void ZakoAI_Type6C_StartShoot_8013EB00(Zako *z) {
-    z->state = 4;
+    z->state = ZAKO_T6C_STATE_SHOOT;
     z->anim = 2;
     z->animFrame = z->animTable[2].start;
     Obj_Countdown_800558AC(z, 0x3C);
@@ -770,7 +770,7 @@ void ZakoAI_Type6C_CheckHit_8013EB3C(Zako *z) {
         return;
     }
 
-    if (z->state == 9) {
+    if (z->state == ZAKO_T6C_STATE_HIT) {
         return;
     }
 
@@ -783,11 +783,11 @@ void ZakoAI_Type6C_CheckHit_8013EB3C(Zako *z) {
             Zako_PlayHitEffect_80052884(z);
 
             if (z->life != 0) {
-                z->state = 9;
+                z->state = ZAKO_T6C_STATE_HIT;
                 z->anim = 0xB;
                 z->animFrame = z->animTable[11].start;
             } else {
-                z->state = 0xA;
+                z->state = ZAKO_T6C_STATE_DEFEATED;
                 z->anim = 1;
                 z->animFrame = z->animTable[1].start;
                 Zako_DisableCollision_80051E54(z);
@@ -855,9 +855,9 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
     ZakoAI_Type6C_CheckHit_8013EB3C(z);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T6C_STATE_WAIT:
         if (Player_WithinXZ_80057114(z->posX, z->posZ, 0x800) != 0 && D_800EC2C8_playerPosY < z->posY) {
-            z->state = 2;
+            z->state = ZAKO_T6C_STATE_RISE;
             z->animFrame = z->animTable[z->anim].start;
             z->size = 15;
             z->velY = -0x70;
@@ -865,7 +865,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
             ZakoAI_Type6C_StartLoopSE_8013E22C(z);
         }
         break;
-    case 2:
+    case ZAKO_T6C_STATE_RISE:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
         Zako_TurnToPlayer_8005698C(z);
         ZakoAI_Type6C_Emitters_8013E2B0(z, 0);
@@ -889,7 +889,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
             Zako_EnableCollision_80051DEC(z);
         }
         break;
-    case 4:
+    case ZAKO_T6C_STATE_SHOOT:
         ZakoAI_Type6C_Hover_8013E948(z);
         ZakoAI_Type6C_Emitters_8013E2B0(z, 1);
         Zako_TurnToPlayer_8005698C(z);
@@ -907,13 +907,13 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
         Zako_TurnToPlayer_8005698C(z);
         ZakoAI_Type6C_StartMove_8013E8A0(z);
         break;
-    case 6:
+    case ZAKO_T6C_STATE_MOVE_START:
         ZakoAI_Type6C_Hover_8013E948(z);
         ZakoAI_Type6C_Emitters_8013E2B0(z, 0);
         ZakoAI_Type6C_MoveToPathPoint_8013E7CC(z, 0x5A);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 7;
+            z->state = ZAKO_T6C_STATE_MOVE;
 
             if ((z->flags.w >> 6) & 1) {
                 z->anim = 8;
@@ -924,12 +924,12 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
             }
         }
         break;
-    case 7:
+    case ZAKO_T6C_STATE_MOVE:
         ZakoAI_Type6C_Hover_8013E948(z);
         ZakoAI_Type6C_Emitters_8013E2B0(z, 0);
 
         if (ZakoAI_Type6C_MoveToPathPoint_8013E7CC(z, 0x5A) != 0) {
-            z->state = 8;
+            z->state = ZAKO_T6C_STATE_BRAKE;
 
             if ((z->flags.w >> 6) & 1) {
                 z->anim = 9;
@@ -943,7 +943,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
             Obj_PlaySE_80055424(z, 0x9F);
         }
         break;
-    case 8:
+    case ZAKO_T6C_STATE_BRAKE:
         ZakoAI_Type6C_Hover_8013E948(z);
         ZakoAI_Type6C_Brake_8013E740(z);
         ZakoAI_Type6C_Emitters_8013E2B0(z, 0);
@@ -952,7 +952,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
             ZakoAI_Type6C_StartShoot_8013EB00(z);
         }
         break;
-    case 9:
+    case ZAKO_T6C_STATE_HIT:
         ZakoAI_Type6C_Emitters_8013E2B0(z, 1);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
@@ -960,7 +960,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
             z->unk8F = 0x3C;
         }
         break;
-    case 10:
+    case ZAKO_T6C_STATE_DEFEATED:
         z->flags.bits.rotMode = 1;
         z->rotX = (z->rotX + 3) % 0x1000;
         z->rotZ = (z->rotZ + 5) % 0x1000;

@@ -203,15 +203,15 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
     u16 uv2;
     s16 x, y, w, h;
 
-    switch (D_80135D08_gameFlags & 0x1010) {
+    switch (D_80135D08_gameFlags & (BOXING_GAME_TRAINING | BOXING_GAME_VS_MODE)) {
     default:
         body = MDL(2);
         break;
-    case 0x1000:
+    case BOXING_GAME_VS_MODE:
         body = MDL(3);
         break;
     case BOXING_GAME_TRAINING:
-    case 0x1010:
+    case (BOXING_GAME_TRAINING | BOXING_GAME_VS_MODE):
         body = MDL(7);
         break;
     }

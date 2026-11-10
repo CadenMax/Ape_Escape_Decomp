@@ -80,7 +80,7 @@ void Boxing_CameraFight_8010BE34(void) {
         m0->t[1] -= a.vy;
         m0->t[2] -= a.vz;
 
-        if (D_80135D08_gameFlags & 0x1000) {
+        if (D_80135D08_gameFlags & BOXING_GAME_VS_MODE) {
             r = D_80135D40_camRot;
             r.vy -= e[1].facing - e[0].facing;
             RotMatrix(&r, m2);
