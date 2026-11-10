@@ -770,3 +770,22 @@ s32 Mechanism_TimedSEUpdate_8013E76C(Mechanism *spawn) {
     Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
     return 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Rooms 0x14, 0x66 (D_800AF948_mechanismTables).
+MechanismHandler D_8013E8C0[] = {
+    { Mechanism_SquashPairInit_8013E424, Mechanism_SquashPairUpdate_8013E52C, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { CountDisplay_Update_80092F54, CountDisplay_Update_80092F54, 0 },
+    { CamOnCount_Init_80093030, CamOnCount_Update_8009309C, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0, (s32 (*)(Mechanism *))PrimitiveBeach_AmbientSE_8013E0F4, 0 },
+    { 0 },
+};

@@ -2060,3 +2060,16 @@ void IcicleCave_BoatIdle_8014163C(void) {
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)obj);
     obj->posY = saved;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x1F (D_800AF948_mechanismTables).
+MechanismHandler D_801418FC[] = {
+    { Mechanism_VehiclePlaceInit_80090FEC, Mechanism_VehiclePlaceUpdate_80091060, 0 },
+    { 0 },
+};

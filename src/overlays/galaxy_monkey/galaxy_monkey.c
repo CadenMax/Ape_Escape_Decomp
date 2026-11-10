@@ -312,7 +312,7 @@ GalaxyPlayState D_8013F420_playState;
 s32 *D_8013FDA0_highScores;
 GalaxyPlayers D_8013FC38_players;
 extern GalaxyPlayer D_8013FC48_playersPl[];
-extern u8 T_8013EAD0[];
+u8 D_8013EAD0_str1P[4] = "1P";
 char D_8013EAD4_strPress[] = "PRESS";
 char D_8013EADC_strStartButton[] = "START BUTTON";
 u8 D_8013EAEC_str2P[] = "2P";
@@ -717,7 +717,7 @@ void GalaxyMonkey_VSyncCallback_801365E8(void) {
 
 void GalaxyMonkey_DrawJoinText_80136610(void) {
     GalaxyMonkey_SetTextPalette_80138390(0);
-    GalaxyMonkey_DrawText_801383A8(0x60, 0x3C, T_8013EAD0, 0x808080);
+    GalaxyMonkey_DrawText_801383A8(0x60, 0x3C, D_8013EAD0_str1P, 0x808080);
 
     if (D_8013FC38_players.pl[0].state == 0) {
         GalaxyMonkey_DrawText_801383A8(0x50, 0x7E, D_8013EAD4_strPress, 0x808080);
@@ -4298,7 +4298,7 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
 
         if (D_8013F420_playState.joined & 1) {
             GalaxyMonkey_SetTextPalette_80138390(0);
-            GalaxyMonkey_DrawText_801383A8(0xB4, 0x4A, T_8013EAD0, 0x808080);
+            GalaxyMonkey_DrawText_801383A8(0xB4, 0x4A, D_8013EAD0_str1P, 0x808080);
             GalaxyMonkey_SetTextPalette_80138390(2);
             GalaxyMonkey_DrawLifeIcon_8013B484(0x50, 0x54);
             GalaxyMonkey_DrawSmallText_8013850C(0x70, 0x64, D_8013EFE8_strX, 0x808080);
@@ -4401,7 +4401,7 @@ s32 GalaxyMonkey_BonusTally_8013DFC0(void) {
 
     if (D_8013F420_playState.joined & 1) {
         GalaxyMonkey_SetTextPalette_80138390(0);
-        GalaxyMonkey_DrawText_801383A8(0xB4, 0x4A, T_8013EAD0, 0x808080);
+        GalaxyMonkey_DrawText_801383A8(0xB4, 0x4A, D_8013EAD0_str1P, 0x808080);
         GalaxyMonkey_DrawSegmentNumber_8013E978(0x66, 0x62, D_8013FC38_players.pl[0].score);
     }
 

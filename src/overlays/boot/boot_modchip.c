@@ -63,7 +63,12 @@ u8 D_80138468_cdResponse[8] = { 0 };
 // Ends here: the 0x3C bytes after it are zero and then MIPS instructions (lui/mtc0 writes to cop0 registers,
 // ending jr ra) that no jal, name or pointer in any image reaches.
 u32 D_801384A0_glyphColor = 0;
-extern u8 T_801383D0[];
+// The kanji text Boot_DrawKanjiText_80138090 draws (Shift-JIS, three lines split by \n, then the NUL and a pad byte).
+u8 D_801383D0[] = {
+    139, 173, 144, 167, 143, 73, 151, 185, 130, 181, 130, 220, 130, 181, 130, 189, 129, 66, 10, 150, 123, 145, 204,
+    130, 170, 137, 252, 145, 162, 130, 179, 130, 234, 130, 196, 130, 162, 130, 233, 10, 130, 168, 130, 187, 130,
+    234, 130, 170, 130, 160, 130, 232, 130, 220, 130, 183, 129, 66, 0, 0,
+};
 // Ends here: the 0x14 bytes after it (zeros, then 0x001C7350, 0x01100000) are not part of it; no name, pointer or relocation in any image reaches them.
 Offs D_8013840C_signQuadOffsets = { { { 1, 1 }, { -1, 1 }, { 1, -1 }, { -1, -1 } } };
 u8 D_80138470_signRingTable[][2] = {
@@ -260,7 +265,7 @@ void Boot_ShowModchipWarning_80137F48(void) {
         r.h = 0xF;
         r.w = 0x10;
         r.y = i + 0x5C;
-        Boot_DrawKanjiText_80138090(T_801383D0, &r);
+        Boot_DrawKanjiText_80138090(D_801383D0, &r);
         D_801384A0_glyphColor = 0x8000;
     }
 

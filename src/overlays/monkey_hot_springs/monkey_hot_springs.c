@@ -1665,3 +1665,36 @@ s32 Mechanism_AmbientSEUpdate_80140F94(s32 ent) {
 
     return 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x21 (D_800AF948_mechanismTables).
+MechanismHandler D_80141240[] = {
+    { Mechanism_FallingFloorInit_801406E0, Mechanism_FallingFloorUpdate_80140730, 0 },
+    { Mechanism_GeyserInit_80140968, Mechanism_GeyserUpdate_801409B0, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x22 (D_800AF948_mechanismTables).
+MechanismHandler D_80141270[] = {
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x23 (D_800AF948_mechanismTables).
+// Ends here: the { 0 } entry stops both loops; the 8 bytes after it (words 0xB01F3F10, 0x000D2337) are not part of it
+// and nothing reaches them (0x801412D8 after them is room 0x16's entry in D_800AF948_mechanismTables, Primitive Ocean's).
+MechanismHandler D_80141288[] = {
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, (s32 (*)(Mechanism *))Mechanism_AmbientSEUpdate_80140F94, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};

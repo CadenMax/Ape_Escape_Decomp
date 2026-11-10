@@ -2574,3 +2574,48 @@ void SpecterLand_RidePlayerUpdate_80142808(void) {
     Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)&D_800EC2A0_player);
     D_800EC2A0_player.flags = 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x48 (D_800AF948_mechanismTables).
+MechanismHandler D_80142AE0[] = {
+    { Mechanism_RideTripInit_80140AC4, Mechanism_RideTripUpdate_80140D18, 0 },
+    { Mechanism_RideNoHopZone_80141C70, Mechanism_RideNoHopZone_80141C70, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x49 (D_800AF948_mechanismTables).
+MechanismHandler D_80142B10[] = {
+    { Mechanism_RideObstacleInit_801415D4, Mechanism_RideObstacleUpdate_801415E0, 0 },
+    { 0 },
+};
+
+// Room 0x4A (D_800AF948_mechanismTables).
+MechanismHandler D_80142B28[] = {
+    { Mechanism_RandomObstaclesInit_801419AC, (s32 (*)(Mechanism *))Mechanism_Nop_80141C68, 0 },
+    { Mechanism_RideObstacleInit_801415D4, Mechanism_RideObstacleUpdate_801415E0, 0 },
+    { Mechanism_RideNoHopZone_80141C70, Mechanism_RideNoHopZone_80141C70, 0 },
+    { Mechanism_RideCueSE_80141CD4, Mechanism_RideCueSE_80141CD4, 0 },
+    { 0 },
+};
+
+// Room 0x4B (D_800AF948_mechanismTables).
+MechanismHandler D_80142B64[] = {
+    { SwingDoor_Init_8008E6A0, SwingDoor_Update_8008E9EC, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { Mechanism_RideArriveInit_80140F30, (s32 (*)(Mechanism *))Mechanism_RideArriveUpdate_80140FE0, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { Mechanism_HideIfUnk8ZeroInit_80091768, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_800917DC, 0 },
+    { Mechanism_LinkRunInit_8014134C, Mechanism_LinkRunUpdate_800949F8, 0 },
+    { Mechanism_RideNoHopZone_80141C70, Mechanism_RideNoHopZone_80141C70, 0 },
+    { Mechanism_ZoneCutsceneInit_80141F08, Mechanism_ZoneCutsceneUpdate_80141F6C, 0 },
+    { Mechanism_SwingHitInit_80142054, Mechanism_SwingHitUpdate_801420E8, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};

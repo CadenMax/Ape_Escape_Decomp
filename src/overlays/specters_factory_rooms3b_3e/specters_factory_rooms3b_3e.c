@@ -239,7 +239,7 @@ RingEffect D_80141B10_landRings[] = {
         0, 0,
     },
 };
-extern Bytes8 T_801419E0;
+Bytes8 D_801419E0 = { { 0, 0, 0, 240, 0, 0, 0, 0 } };
 extern void D_80141BB8_jetRing;
 ChunkParams D_80141AF8_explodeChunks[] = {
     { 4, 63, 31, 63, 0x3FA0, 8, 269484225 }, { 4, 63, 31, 63, 0x3A60, 8, 269484097 },
@@ -798,7 +798,7 @@ void ZakoAI_Type3F_LandEffect_8013E908(Zako *z) {
 void ZakoAI_Type3F_EmitJet_8013E97C(SVECTOR *pos) {
     Bytes8 dir;
 
-    dir = T_801419E0;
+    dir = D_801419E0;
     Effect_SpawnRings_800702E4(pos, &D_80141BB8_jetRing, 1, 0, (SVECTOR *)&dir);
 }
 
@@ -2117,3 +2117,47 @@ s32 Mechanism_RandomSEUpdate_80141960(s32 self) {
 
     return 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x3B (D_800AF948_mechanismTables).
+MechanismHandler D_80141C9C[] = {
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, Mechanism_ObjHazardUpdate_80140BD0, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, StepPlatform_Update_800944C0, 0 },
+    { Mechanism_HideIfUnk8ZeroInit_80091768, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_800917DC, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_TouchTurnerInit_80090A88, (s32 (*)(Mechanism *))Mechanism_TouchTurnerUpdate_80090ADC, 0 },
+    { Mechanism_CountMoveInit_80140CDC, Mechanism_CountMoveUpdate_80140D60, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, (s32 (*)(Mechanism *))Mechanism_RandomSEUpdate_80141960, 0 },
+    { 0 },
+};
+
+// Room 0x3C (D_800AF948_mechanismTables).
+MechanismHandler D_80141D14[] = {
+    { (s32 (*)(Mechanism *))Mechanism_TouchTurnerInit_80090A88, (s32 (*)(Mechanism *))Mechanism_TouchTurnerUpdate_80090ADC, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { Pendulum_Init_80092B48, Pendulum_Update_80092BEC, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, (s32 (*)(Mechanism *))HazardBox_Update_80091DD8, 0 },
+    { Mechanism_CountMoveInit_80140CDC, Mechanism_CountMoveUpdate_80140D60, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_RidePlatformUpdate_80141494, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, (s32 (*)(Mechanism *))Mechanism_StepHideUpdate_801413D8, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_AmbientLoopsInit_801417C8, (s32 (*)(Mechanism *))Mechanism_AmbientLoopsUpdate_801417DC, 0 },
+    { 0 },
+};
+
+// Room 0x3D (D_800AF948_mechanismTables).
+MechanismHandler D_80141D80[] = {
+    { Mechanism_DelayedMoverInit_80140F9C, Mechanism_DelayedMoverUpdate_80141090, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};

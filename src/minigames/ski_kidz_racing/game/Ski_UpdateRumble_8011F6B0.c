@@ -17,7 +17,19 @@ s16 D_801404F0_rumbleSmall[2] = { 0 };
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 s32 D_80140304_vibrationBits[2] = { 1, 128 };
-extern u8 D_80139B38_rumblePatterns[][8];
+// Small-motor patterns by strength: 8 rows of 8 frames, indexed by vol >> 4 with vol clamped to 0 .. 0x80 (row 0, vol
+// under 0x10, is never read). vol = 0x80 exactly would read row 8, which is D_80139B78_loadScreenSprites, so the table is
+// the 8 rows up to it.
+u8 D_80139B38_rumblePatterns[8][8] = {
+    { 0, 0, 0, 1, 0, 0, 0, 0 },
+    { 0, 1, 0, 0, 0, 1, 0, 0 },
+    { 0, 0, 1, 0, 1, 0, 0, 1 },
+    { 1, 0, 1, 0, 1, 0, 1, 0 },
+    { 1, 1, 0, 1, 1, 0, 1, 0 },
+    { 0, 1, 1, 1, 0, 1, 1, 1 },
+    { 0, 1, 1, 1, 1, 1, 1, 1 },
+    { 1, 1, 1, 1, 1, 1, 1, 1 },
+};
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s16 D_801404F4_rumbleLarge[2] = { 0 };

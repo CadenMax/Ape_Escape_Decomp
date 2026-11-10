@@ -38,7 +38,11 @@ u16 D_80139BF0_menuActions[][6] = {
 s16 D_80139C74_menuStartCursor[] = { 0, 0, 1, 0, 1, 0 };
 s16 D_80139C2C_menuItemCounts[] = { 4, 2, 5, 2, 0, 0 };
 extern u8 *D_80139980_menuItems[5][6];
-extern s16 func_80139C38[][6];
+// Menus 1-5: the y each item is drawn at, less 0x10, for as many items as D_80139C2C_menuItemCounts gives.
+s16 D_80139C38[5][6] = {
+    { 70, 90, 110, 130, 0, 0 }, { 88, 108, 0, 0, 0, 0 }, { 60, 80, 100, 120, 140, 0 }, { 88, 108, 0, 0, 0, 0 },
+    { -1, -1, 0, 0, 0, 0 },
+};
 u8 D_8013989C_pressStartStr[] = "Press Start button";
 extern u8 D_80140324_banner3[];
 extern u8 D_80140328_banner2[];
@@ -411,7 +415,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                         }
 
                         if (hl >= 0) {
-                            Ski_DrawPropText_8010147C(0x80A0, func_80139C38[menu - 1][i] + 0x10, s, hl);
+                            Ski_DrawPropText_8010147C(0x80A0, D_80139C38[menu - 1][i] + 0x10, s, hl);
                         }
                     }
                 } else {

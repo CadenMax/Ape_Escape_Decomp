@@ -2002,3 +2002,39 @@ s32 Mechanism_TiltOnceUpdate_80141084(Mechanism *a) {
     RoomModel_RotateByDir_80091CE4(7, a->unkC, a->unk16);
     return 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x35 (D_800AF948_mechanismTables).
+MechanismHandler D_801413FC[] = {
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { CountDisplay_Update_80092F54, CountDisplay_Update_80092F54, 0 },
+    { CamOnCount_Init_80093030, CamOnCount_Update_8009309C, 0 },
+    { Mechanism_TipUpInit_801408E0, Mechanism_TipUpUpdate_801409F8, 0 },
+    { 0 },
+};
+
+// Room 0x36 (D_800AF948_mechanismTables).
+MechanismHandler D_80141438[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { GrowBox_Init_80091950, GrowBox_Update_800919DC, 0 },
+    { Mechanism_TiltOnceInit_80140FF4, Mechanism_TiltOnceUpdate_80141084, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DripsInit_8013D000, (s32 (*)(Mechanism *))Mechanism_DripsUpdate_8013D15C, 0 },
+    { 0 },
+};
+
+// Rooms 0x37, 0x67 (D_800AF948_mechanismTables).
+MechanismHandler D_80141480[] = {
+    { (s32 (*)(Mechanism *))Mechanism_SpinBarXInit_80140B78, Mechanism_SpinBarXUpdate_80140B84, 0 },
+    { Mechanism_DelayedAppearInit_80140E68, Mechanism_DelayedAppearUpdate_80140ED4, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_RiddenLinkRunUpdate_8009476C, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { 0 },
+};

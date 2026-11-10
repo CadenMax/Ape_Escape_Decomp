@@ -227,7 +227,7 @@ extern u8 D_80144068_impactRing[];
 extern Room56BossDrone D_80144AA8_drones[];
 extern u8 D_80144BF7_bossPhase;
 extern u8 D_80144014_blastRing[];
-extern T4 T_80143C50;
+T4 D_80143C50 = { 4096, 4096, 4096, 0 };
 VECTOR D_80144384_droneScale;
 extern s16 D_80144C0C_paletteFlash;
 Bytes8 D_80143C7C_burstPoint = { { 128, 0, 0, 205, 184, 15, 0, 0 } };
@@ -1568,7 +1568,7 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
             break;
         case 2:
             c = (o->timer & 1) * 255;
-            t = T_80143C50;
+            t = D_80143C50;
 
             if (o->timer < 8) {
                 t.a = o->timer * 16;

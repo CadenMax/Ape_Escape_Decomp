@@ -10,7 +10,7 @@ void Ski_ClearFrameBuffers_8011EB8C(s32);
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
-extern u8 T_80100000[];
+u8 D_80100000_skrefName[] = "SKREF.BIN;1";
 // [0] and [4] set 0 here; nothing reads the array
 s16 D_80179C2C[5];
 
@@ -38,7 +38,7 @@ void Ski_RefPagesScreen_80109DA0(void) {
         D_80140440_courseData = 0;
     }
 
-    m = Ski_LoadFile_8011E4E0((char *)T_80100000, 0);
+    m = Ski_LoadFile_8011E4E0((char *)D_80100000_skrefName, 0);
     D_801403F8_raceFlags = 0;
     Ski_ResetOTs_80123760();
     sel = 0;

@@ -780,3 +780,50 @@ s32 CrypticRelics_PathLerp_8013E54C(RoomObj *obj) {
 
     return 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Rooms 0xF, 0x65 (D_800AF948_mechanismTables).
+MechanismHandler D_8013E860[] = {
+    { Mechanism_MoveStepsInit_800917E4, Mechanism_MoveStepsUpdate_8009184C, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { Mechanism_PathMoverInit_8013E3A4, Mechanism_PathMoverUpdate_8013E4A8, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x10 (D_800AF948_mechanismTables).
+MechanismHandler D_8013E8C0[] = {
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { Mechanism_PathChainInit_8013DA34, Mechanism_PathChainUpdate_8013DAFC, 0 },
+    { Mechanism_TriggerRelayInit_8013DD08, Mechanism_TriggerRelayUpdate_8013DDD8, 0 },
+    { Mechanism_SinkBlockInit_8013DE90, Mechanism_SinkBlockUpdate_8013DFAC, 0 },
+    { 0 },
+};
+
+// Room 0x11 (D_800AF948_mechanismTables).
+MechanismHandler D_8013E8FC[] = {
+    { (s32 (*)(Mechanism *))Mechanism_TouchTurnerInit_80090A88, (s32 (*)(Mechanism *))Mechanism_TouchTurnerUpdate_80090ADC, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { Mechanism_CountRiseInit_8008F548, Mechanism_CountRiseUpdate_8008F61C, 0 },
+    { Mechanism_CamOnTriggerInit_8013D950, Mechanism_CamOnTriggerUpdate_8013D9A4, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x12 (D_800AF948_mechanismTables).
+MechanismHandler D_8013E95C[] = {
+    { Mechanism_BreakableInit_8013E170, Mechanism_BreakableUpdate_8013E208, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};

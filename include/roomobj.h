@@ -149,6 +149,14 @@ typedef struct MechanismGroup {
     s16 unk6;               // 0x06 file data: no code reads it, in retail or the 1999 prototype
 } MechanismGroup;
 
+// One handler of a room's mechanism table (D_800AF948_mechanismTables[room], ends at init = 0): the main EXE's own table
+// in mechanism_save.c, the stage overlays' at the end of their files.
+typedef struct MechanismHandler {
+    s32 (*init)(Mechanism *);           // run at room start for each entry of the group
+    s32 (*update)(Mechanism *);         // run every frame for each entry of the group
+    MechanismGroup *grp;                // the group, set at room start (0 = run once with no entry)
+} MechanismHandler;
+
 // A message object's model (0x70 bytes): the object header shared with the player and the RC Car
 // (include/rccar.h). MessageObjs.models[0] = D_800BBD14_messageModel (room section 16, types 0/1),
 // models[1] = D_800BBD84_messageModel2 (room section 17, type 2).
@@ -203,9 +211,19 @@ typedef struct MessageObjs {
 
 // defined elsewhere; declared here for the prototypes below
 struct HazardArea;
+struct HazardBoxMech;
+struct HazardSphereMech;
 struct ModelSection;
 
 extern void Obj_PlaySE_80055424(void *object, s32 se);
+
+// src/game/mechanisms/bouncer.c
+extern s32 Bouncer_Init_800939FC(Mechanism *e);
+extern s32 Bouncer_Update_80093A6C(Mechanism *e);
+extern s32 PushBox_Init_80093820(Mechanism *o);
+extern s32 PushBox_Update_80093868(Mechanism *o);
+extern s32 ReflectWall_Init_80093F54(Mechanism *e);
+extern s32 ReflectWall_Update_80093FE4(Mechanism *ent);
 
 // src/game/mechanisms/mechanism.c
 extern s32 MessageObj_Init_80091140(Mechanism *e);
@@ -217,6 +235,30 @@ extern s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t);
 extern s32 Math_PointToLineXZ_800934D8(Vec2s *a, Vec2s *b, s16 ang, s32 *out);
 #endif
 extern s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle);
+extern int Mechanism_EmptyInit_80090F90(void);
+extern int Mechanism_EmptyUpdate_80090F98(void);
+extern int Mechanism_EmptyUpdate_800917DC(void);
+extern int Pendulum_Init_80092B48(Mechanism *task);
+extern s32 Breakable_Init_80091438(Mechanism *e);
+extern s32 Breakable_Update_800914CC(MechanismList *e);
+extern s32 CamOnCount_Init_80093030(Mechanism *e);
+extern s32 CamOnCount_Update_8009309C(Mechanism *e);
+extern s32 CamOnTrigger_Init_80093184(Mechanism *e);
+extern s32 CamOnTrigger_Update_800931F0(Mechanism *e);
+extern s32 CountDisplay_Update_80092F54(Mechanism *self);
+extern s32 GrowBox_Init_80091950(Mechanism *e);
+extern s32 GrowBox_Update_800919DC(Mechanism *e);
+extern s32 HazardBox_Update_80091DD8(struct HazardBoxMech *e);
+extern s32 HazardSphere_Update_800936D0(struct HazardSphereMech *t);
+extern s32 Mechanism_DefaultInit_80090FA0(void *entry);
+extern s32 Mechanism_HideIfUnk8ZeroInit_80091768(Mechanism *e);
+extern s32 Mechanism_MoveStepsInit_800917E4(Mechanism *e);
+extern s32 Mechanism_MoveStepsUpdate_8009184C(Mechanism *e);
+extern s32 Mechanism_VehiclePlaceInit_80090FEC(Mechanism *e);
+extern s32 Mechanism_VehiclePlaceUpdate_80091060(Mechanism *e);
+extern s32 Pendulum_Update_80092BEC(Mechanism *p);
+extern s32 TiltPanel_Init_80092090(Mechanism *panel);
+extern s32 TiltPanel_Update_8009218C(Mechanism *panel);
 
 // src/game/mechanisms/mechanism_save.c
 #ifndef DECLARES_Mechanism_GetInfo_8005B7DC
@@ -260,10 +302,22 @@ extern void MessageObj_DrawAll_80071A58(void);
 // src/game/mechanisms/step_platform.c
 extern s32 Mechanism_CarryLinked_80094C4C(s16 idx, Vec3s *pos, Vec3s *prevPos);
 extern s32 Mechanism_ChainRidden_80094B28(s32 idx);
+extern s32 Mechanism_LinkRunInit_80094930(Mechanism *a);
+extern s32 Mechanism_LinkRunUpdate_800949F8(Mechanism *a);
+extern s32 Mechanism_RiddenLinkRunUpdate_8009476C(Mechanism *a);
+extern s32 StepPlatform_Update_800944C0(Mechanism *a);
 
 // src/game/mechanisms/switch.c
 extern s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other);
 extern int RoomObj_ContainsPoint_800909FC(RoomObj *bounds, int x, int y, int z);
+extern s32 CaughtTrigger_Init_80090E4C(Mechanism *m);
+extern s32 CaughtTrigger_Update_80090E74(Mechanism *trig);
+extern s32 FloorSwitch_Init_80090684(Mechanism *e);
+extern s32 FloorSwitch_Update_80090740(Mechanism *e);
+extern s32 Mechanism_TouchTurnerInit_80090A88(MechanismList *e);
+extern s32 Mechanism_TouchTurnerUpdate_80090ADC(MechanismList *e);
+extern s32 TouchSwitch_Init_80090450(Mechanism *e);
+extern s32 TouchSwitch_Update_800905E0(Mechanism *e);
 
 // src/game/objects/target.c
 extern s32 Target_Add_8007CDE8(void *target);
@@ -285,6 +339,14 @@ extern void DashHoop_Update_800987C0(void);
 
 // src/game/mechanisms/door.c
 extern s32 SwingDoor_RotateBox_8008EDDC(RoomObj *box, s16 dir, s16 mode);
+extern int Mechanism_CountRiseInit_8008F548(Mechanism *task);
+extern s32 Mechanism_CountRiseUpdate_8008F61C(Mechanism *entry);
+extern s32 RiseOnActor_Init_8008F040(Mechanism *e);
+extern s32 RiseOnActor_Update_8008F19C(Mechanism *e);
+extern s32 SlideDoor_Init_8008F800(Mechanism *e);
+extern s32 SlideDoor_Update_8008F9B4(Mechanism *e);
+extern s32 SwingDoor_Init_8008E6A0(Mechanism *e);
+extern s32 SwingDoor_Update_8008E9EC(Mechanism *e);
 
 // Globals other files use too. One defined in C is defined in the file that owns it; the rest live in the image's disassembly.
 extern s16 D_800AFB00_slideZFlag;

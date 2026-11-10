@@ -2466,3 +2466,43 @@ void JungleRiver_BoatIdleUpdate_801423AC(void) {
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)p);
     p->posY = saved;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x6 (D_800AF948_mechanismTables).
+MechanismHandler D_80142774[] = {
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x7 (D_800AF948_mechanismTables).
+MechanismHandler D_8014278C[] = {
+    { Bouncer_Init_800939FC, Bouncer_Update_80093A6C, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_TouchTurnerInit_80090A88, (s32 (*)(Mechanism *))Mechanism_TouchTurnerUpdate_80090ADC, 0 },
+    { Mechanism_CountRiseInit_8008F548, Mechanism_CountRiseUpdate_8008F61C, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, (s32 (*)(Mechanism *))HazardSphere_Update_800936D0, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Rooms 0x8, 0x64 (D_800AF948_mechanismTables).
+MechanismHandler D_801427D4[] = {
+    { (s32 (*)(Mechanism *))Mechanism_TouchTurnerInit_80090A88, (s32 (*)(Mechanism *))Mechanism_TouchTurnerUpdate_80090ADC, 0 },
+    { Mechanism_CountRiseInit_8008F548, Mechanism_CountRiseUpdate_8008F61C, 0 },
+    { Mechanism_VehiclePlaceInit_80090FEC, Mechanism_VehiclePlaceUpdate_80091060, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x9 (D_800AF948_mechanismTables).
+MechanismHandler D_8014281C[] = {
+    { Mechanism_VehiclePlaceInit_80090FEC, Mechanism_VehiclePlaceUpdate_80091060, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};

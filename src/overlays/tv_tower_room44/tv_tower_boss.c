@@ -190,7 +190,7 @@ s16 *D_80143718_effectScripts[15] = {
     D_80143580, D_801435B0, D_801435E0, D_80143610_droneBurstScript, D_80143658, D_801436B8,
 };
 extern TVBossMissile D_801442D0_missiles[];
-extern VECTOR T_80143250;
+VECTOR D_80143250 = { 10240, 10240, 10240, 0 };
 extern u8 D_800F4D00_itemModel1[];
 extern TVBossStreak D_80144370_chargeStreaks[];
 u32 D_80143A9C_chargeStreakColors[] = { 0xA05A28, 0x285AA0 };
@@ -724,7 +724,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
             v2 = v;
             Shadow_Draw_8001F624((s32 *)&v2, -0x1010, 0x80, 0);
             Matrix_FromDir_8001486C((SVECTOR *)&D_801442D0_missiles[i].vel, &m);
-            v = T_80143250;
+            v = D_80143250;
             ScaleMatrix(&m, &v);
             m.t[0] = p->pos.vx;
             m.t[1] = p->pos.vy;

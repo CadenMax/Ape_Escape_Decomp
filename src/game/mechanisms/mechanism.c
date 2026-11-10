@@ -25,7 +25,7 @@
 #include "effect.h"
 
 // A Mechanism (include/roomobj.h) as HazardBox_Update reads it: the push mode and the box kept in the entry.
-typedef struct {
+typedef struct HazardBoxMech {
     char pad[8];
     s16 mode;                           // push direction mode for Mechanism_HazardBox (0-3 fixed, 4 away from the centre, 5/6 by side)
     char box[0x80];                     // the hazard box (x, y, z, sizeX, sizeY, sizeZ) kept in the entry from +0xA

@@ -267,3 +267,29 @@ s32 TimeStation_RunOnStandUpdate_8013E334(Mechanism *spawn) {
 
     return 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x58 (D_800AF948_mechanismTables).
+MechanismHandler D_8013E4C0[] = {
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, TimeStation_RunOnStandUpdate_8013E334, 0 },
+    { TimeStation_PadInit_8013DDDC, TimeStation_MemCardPadUpdate_8013E014, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, TimeStation_RunOnStandUpdate_8013E334, 0 },
+    { TimeStation_PadInit_8013DDDC, TimeStation_LevelSelectPadUpdate_8013DE28, 0 },
+    { TimeStation_CoinModelInit_8013E280, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_80090F98, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x5A (D_800AF948_mechanismTables).
+MechanismHandler D_8013E520[] = {
+    { TimeStation_TrainingPadInit_8013E0E8, TimeStation_TrainingPadUpdate_8013E178, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};

@@ -3294,3 +3294,83 @@ void TVTower_BoatIdle_80143F38(void) {
     Model_Draw_80017CF4(D_800EC410_game.ot, &D_800E7DC0_projVerts, (BoundModel *)actor);
     actor->posY = savedY;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x3F (D_800AF948_mechanismTables).
+MechanismHandler D_80144190[] = {
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { SwingDoor_Init_8008E6A0, SwingDoor_Update_8008E9EC, 0 },
+    { 0 },
+};
+
+// Room 0x40 (D_800AF948_mechanismTables).
+MechanismHandler D_801441B4[] = {
+    { Mechanism_VehiclePlaceInit_80090FEC, Mechanism_VehiclePlaceUpdate_80091060, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { Mechanism_CountEventInit_8013D000, Mechanism_CountEventUpdate_8013D08C, 0 },
+    { 0 },
+};
+
+// Room 0x41 (D_800AF948_mechanismTables).
+MechanismHandler D_801441F0[] = {
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { SwingDoor_Init_8008E6A0, SwingDoor_Update_8008E9EC, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { Mechanism_LinkRunInit_80094930, Mechanism_LinkRunUpdate_800949F8, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_StopOnTriggerInit_8013D46C, (s32 (*)(Mechanism *))Mechanism_StopOnTriggerUpdate_8013D548, 0 },
+    { Mechanism_ModelSwapInit_8013D31C, Mechanism_ModelSwapUpdate_8013D3C4, 0 },
+    { Mechanism_SinkAndHideInit_8013D19C, Mechanism_SinkAndHideUpdate_8013D210, 0 },
+    { Mechanism_TriggerCamSEInit_8013DBF0, Mechanism_TriggerCamSEUpdate_8013DC5C, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { Mechanism_CountEventInit_8013D000, Mechanism_CountEventUpdate_8013D08C, 0 },
+    { CountDisplay_Update_80092F54, CountDisplay_Update_80092F54, 0 },
+    { 0 },
+};
+
+// Room 0x42 (D_800AF948_mechanismTables).
+MechanismHandler D_80144280[] = {
+    { Mechanism_VehiclePlaceInit_80090FEC, Mechanism_VehiclePlaceUpdate_80091060, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { Mechanism_StepPathLiftInit_8013D620, Mechanism_StepPathLiftUpdate_8013D6D0, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { Mechanism_StepPathLiftInitReady_8013D8D8, Mechanism_StepPathLiftUpdate_8013D6D0, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { Mechanism_CountEventInit_8013D000, Mechanism_CountEventUpdate_8013D08C, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_CountModels_8013DD64, (s32 (*)(Mechanism *))Mechanism_CountModels_8013DD64, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_ShellShardsInit_80142058, (s32 (*)(Mechanism *))Mechanism_ShellShardsUpdate_80142200, 0 },
+    { 0 },
+};
+
+// Room 0x43 (D_800AF948_mechanismTables).
+MechanismHandler D_8014431C[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { Mechanism_RideSinkInit_8013E704, Mechanism_RideSinkUpdate_8013E774, 0 },
+    { Mechanism_HideIfUnk8ZeroInit_80091768, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_800917DC, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { Mechanism_PathAppearInit_8013EA44, Mechanism_PathAppearUpdate_8013EB94, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { CamOnTrigger_Init_80093184, CamOnTrigger_Update_800931F0, 0 },
+    { Mechanism_PathAppearInit_8013EA44, Mechanism_PathAppearUpdate_8013EB94, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { Mechanism_CamZonesPersistentInit_8013DE4C, Mechanism_CamZonesPersistentUpdate_8013DEB4, 0 },
+    { Mechanism_SignalMoverInit_8013DF6C, Mechanism_SignalMoverUpdate_8013E004, 0 },
+    { Mechanism_AppearOnSignalInit_8013E120, Mechanism_AppearOnSignalUpdate_8013E20C, 0 },
+    { Mechanism_SpinEaseInit_8013E2A8, Mechanism_SpinEaseUpdate_8013E3A4, 0 },
+    { Mechanism_LinkValueOnSignalInit_8013E59C, Mechanism_LinkValueOnSignalUpdate_8013E64C, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { Mechanism_TriggerOnCountInit_8013EDA0, Mechanism_TriggerOnCountUpdate_8013EE2C, 0 },
+    { Mechanism_CamOnTriggerInit_8013EF2C, Mechanism_CamOnTriggerUpdate_8013EF7C, 0 },
+    { 0 },
+};

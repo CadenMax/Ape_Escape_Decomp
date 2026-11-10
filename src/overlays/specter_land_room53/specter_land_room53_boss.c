@@ -234,7 +234,7 @@ u8 D_80140448_missileTrailTexture[] = { 172, 126, 60, 0, 192, 0, 47, 47 };
 Room53BossZap D_80140AB8_zaps[16] = { 0 };
 u8 D_80140CF8_nextZap = 0;
 Room53BossLockOn D_80140D00_lockOns[4] = { 0 };
-extern SVECTOR T_80140280;
+SVECTOR D_80140280 = { 0, -13824, 4792, 0 };
 extern s32 D_801408CC_hitTimer;
 // One element: its draw loop (i = 0; i >= 0; i--) visits only [0].
 Icon D_80140450_hudSprites[] = { { 0, 128, 47, 39, 169, 109 } };
@@ -1002,7 +1002,7 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
             c = ++b->lockOnCount;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             if (c > ((D_800AE9D0_rand1 >> 8) & 7) + 0x11) {
-                tv = T_80140280;
+                tv = D_80140280;
                 b->lockOnCount = 0;
                 SpecterLand_Room53Boss_StartShockwave_8013D810((Bytes8 *)&tv);
             }

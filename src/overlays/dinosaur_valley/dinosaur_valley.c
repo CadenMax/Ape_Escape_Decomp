@@ -1769,3 +1769,24 @@ s32 Mechanism_CounterSEUpdate_80140E40(Mechanism *entry) {
 
     return 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x3 (D_800AF948_mechanismTables).
+MechanismHandler D_801410D0[] = {
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, Mechanism_CounterSEUpdate_80140E40, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Rooms 0x4, 0x63 (D_800AF948_mechanismTables).
+MechanismHandler D_801410F4[] = {
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};

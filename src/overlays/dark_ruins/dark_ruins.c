@@ -2058,3 +2058,56 @@ s32 Mechanism_StepSE_801410F4(Mechanism *g) {
 
     return 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0xB (D_800AF948_mechanismTables).
+MechanismHandler D_80141280[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { Mechanism_BreakOnContactInit_8013F9C0, Mechanism_BreakOnContactUpdate_8013FA8C, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_80090F98, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, Mechanism_ToppleUpdate_8013F6FC, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0xC (D_800AF948_mechanismTables).
+MechanismHandler D_801412E0[] = {
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { Mechanism_FanInit_8013FC18, Mechanism_FanUpdate_8013FC64, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0xD (D_800AF948_mechanismTables).
+MechanismHandler D_80141310[] = {
+    { Mechanism_CycleTiltInit_801406D4, Mechanism_CycleTiltUpdate_80140768, 0 },
+    { Mechanism_TriggeredTiltInit_8014090C, Mechanism_TriggeredTiltUpdate_801409D8, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_RiddenLinkRunUpdate_8009476C, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0xE (D_800AF948_mechanismTables).
+MechanismHandler D_80141370[] = {
+    { Mechanism_RidePlatformInit_80140098, Mechanism_RidePlatformUpdate_801400E4, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { GrowBox_Init_80091950, GrowBox_Update_800919DC, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { Mechanism_FallingFloorInit_80140CF8, Mechanism_FallingFloorUpdate_80140D4C, 0 },
+    { Mechanism_ZTriggerInit_8014060C, Mechanism_ZTriggerUpdate_8014061C, 0 },
+    { Mechanism_SlideZInit_80140B50, Mechanism_SlideZUpdate_80140BF4, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, Mechanism_StepSE_801410F4, 0 },
+    { 0 },
+};

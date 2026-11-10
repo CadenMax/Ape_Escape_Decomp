@@ -110,7 +110,7 @@ s16 D_801408D0[] = {
 };
 s16 *D_801409FC_effectScripts[4] = { D_801408D0, D_80140920, D_80140970, D_801409B4 };
 extern Type56Satellite D_80140A60_satellites[];
-extern MATRIX T_80140850;
+MATRIX D_80140850 = { { { 4096, 0, 0 }, { 0, 4096, 0 }, { 0, 0, 4096 } }, { 0 } };
 extern MATRIX D_800F48D0_poseMat7;
 extern s32 D_80140CF4_satelliteCount;
 s32 D_80140CF8_nextSatellite;
@@ -421,7 +421,7 @@ void ZakoAI_Type56_SatelliteDraw_8013DAC8(Type56Satellite *obj, s32 size, s8 *un
     Matrix_FromDirXZ_80014824((u16 *)&obj->dir, (u16 *)obj->boneMats);
 
     if (*unk7C != 0) {
-        mat = T_80140850;
+        mat = D_80140850;
         phase = D_800EC410_game.frame % 5;
         if (phase >= 3) {
             phase = 5 - phase;

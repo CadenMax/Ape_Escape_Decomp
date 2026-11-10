@@ -3490,3 +3490,85 @@ s32 Mechanism_TriggerLiftUpdate_80143E54(Mechanism *e) {
 
     return 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x4E (D_800AF948_mechanismTables).
+MechanismHandler D_80144280[] = {
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { Mechanism_ShrinkAwayInit_80142154, Mechanism_ShrinkAwayUpdate_801421E4, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_AmbientSEInit_80143A1C, (s32 (*)(Mechanism *))Mechanism_AmbientSEUpdate_80143AEC, 0 },
+    { 0 },
+};
+
+// Room 0x4F (D_800AF948_mechanismTables).
+MechanismHandler D_801442B0[] = {
+    { SwingDoor_Init_8008E6A0, SwingDoor_Update_8008E9EC, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, StepPlatform_Update_800944C0, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { Mechanism_TriggerOnCountInit_80142C10, Mechanism_TriggerOnCountUpdate_80142C9C, 0 },
+    { Mechanism_ShowByFlagInit_80142ACC, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_80090F98, 0 },
+    { CountDisplay_Update_80092F54, CountDisplay_Update_80092F54, 0 },
+    { Mechanism_StoryStateInit_80142F40, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_80090F98, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_AmbientSEInit_80143A1C, (s32 (*)(Mechanism *))Mechanism_AmbientSEUpdate_80143AEC, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x50 (D_800AF948_mechanismTables).
+MechanismHandler D_80144328[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { Mechanism_AllOnTriggerInit_80140AA0, Mechanism_AllOnTriggerUpdate_80140AF0, 0 },
+    { SwingDoor_Init_8008E6A0, SwingDoor_Update_8008E9EC, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_80090F98, 0 },
+    { Mechanism_GrowOnStepInit_80141C3C, (s32 (*)(Mechanism *))Mechanism_GrowOnStepUpdate_80141CB4, 0 },
+    { Mechanism_FlagZapBarrierInit_8014247C, Mechanism_FlagZapBarrierUpdate_80142508, 0 },
+    { Mechanism_ShowByFlagInit_80142ACC, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_80090F98, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_StepRideUpdate_80142FB8, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { Mechanism_EventCamOnTriggerInit_80143CB8, Mechanism_EventCamOnTriggerUpdate_80143D08, 0 },
+    { 0 },
+};
+
+// Room 0x52 (D_800AF948_mechanismTables).
+MechanismHandler D_801443C4[] = {
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_RiddenLinkRunUpdate_8009476C, 0 },
+    { Mechanism_TriggerLiftInit_80143DE8, Mechanism_TriggerLiftUpdate_80143E54, 0 },
+    { Mechanism_HideIfUnk8ZeroInit_80091768, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_800917DC, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_TouchTurnerInit_80090A88, (s32 (*)(Mechanism *))Mechanism_TouchTurnerUpdate_80090ADC, 0 },
+    { GrowBox_Init_80091950, GrowBox_Update_800919DC, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_CountSlideZInit_80140C00, Mechanism_CountSlideZUpdate_80140CB4, 0 },
+    { Mechanism_DriftPlatformInit_80140E1C, Mechanism_DriftPlatformUpdate_80140F24, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { Mechanism_AppearOnTriggerInit_80141A6C, Mechanism_AppearOnTriggerUpdate_80141B4C, 0 },
+    { Bouncer_Init_800939FC, Bouncer_Update_80093A6C, 0 },
+    { Mechanism_RiseOnActorAltInit_80143BE4, RiseOnActor_Update_8008F19C, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { Mechanism_PoweredRideInit_8014281C, Mechanism_PoweredRideUpdate_80142908, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_80090F98, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_ModelOnTriggerInit_801437B4, (s32 (*)(Mechanism *))Mechanism_ModelOnTriggerUpdate_801438E8, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DebrisInit_8013D000, (s32 (*)(Mechanism *))Mechanism_DebrisUpdate_8013D218, 0 },
+    { 0 },
+};
+
+// Room 0x54 (D_800AF948_mechanismTables).
+MechanismHandler D_8014449C[] = {
+    { (s32 (*)(Mechanism *))Mechanism_TouchTurnerInit_80090A88, (s32 (*)(Mechanism *))Mechanism_TouchTurnerUpdate_80090ADC, 0 },
+    { Mechanism_CountStretchInit_8014143C, Mechanism_CountStretchUpdate_8014153C, 0 },
+    { Bouncer_Init_800939FC, Bouncer_Update_80093A6C, 0 },
+    { PushBox_Init_80093820, PushBox_Update_80093868, 0 },
+    { ReflectWall_Init_80093F54, ReflectWall_Update_80093FE4, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { Mechanism_BarrierFlagInit_801423C8, Mechanism_BarrierFlagUpdate_80142424, 0 },
+    { Mechanism_ZapBarrierInit_801430B0, Mechanism_ZapBarrierUpdate_80143158, 0 },
+    { 0 },
+};

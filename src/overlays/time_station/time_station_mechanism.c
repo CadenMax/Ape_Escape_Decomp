@@ -365,3 +365,73 @@ s32 Mechanism_BobbingBodyUpdate_8013D9D4(Mechanism *spawn) {
 
     return 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x5C (D_800AF948_mechanismTables).
+MechanismHandler D_8013DB30[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { Mechanism_RandomMonkeysInit_8013D5C0, Mechanism_RandomMonkeysUpdate_8013D7E8, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_HideOnTriggerUpdate_8013D0B4, 0 },
+    { Mechanism_ShowOnTriggerInit_8013D158, Mechanism_ShowOnTriggerUpdate_8013D208, 0 },
+    { Mechanism_CaughtCountModels_8013D000, Mechanism_CaughtCountModels_8013D000, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x5D (D_800AF948_mechanismTables).
+MechanismHandler D_8013DB90[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_ZakoKillTriggerUpdate_8013D8A8, 0 },
+    { 0 },
+};
+
+// Room 0x5E (D_800AF948_mechanismTables).
+MechanismHandler D_8013DBCC[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_ZakoKillTriggerUpdate_8013D8A8, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x5F (D_800AF948_mechanismTables).
+MechanismHandler D_8013DC08[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { Mechanism_MoveStepsInit_800917E4, Mechanism_MoveStepsUpdate_8009184C, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x60 (D_800AF948_mechanismTables).
+MechanismHandler D_8013DC50[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x61 (D_800AF948_mechanismTables).
+MechanismHandler D_8013DC74[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x62 (D_800AF948_mechanismTables).
+MechanismHandler D_8013DCA4[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { Mechanism_BobbingBodyInit_8013D8F8, Mechanism_BobbingBodyUpdate_8013D9D4, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};

@@ -35,13 +35,6 @@ typedef struct MechanismSave {
     Mechanism m;                        // the saved Mechanism; Mechanism_SaveState keeps the state to restore in its unkA or unk14 (unk8 for types 37 and 50)
 } MechanismSave;
 
-// One handler of a room's mechanism table (D_800AF948_mechanismTables[room], ends at init = 0).
-typedef struct MechanismHandler {
-    s32 (*init)(Mechanism *);           // run at room start for each entry of the group
-    s32 (*update)(Mechanism *);         // run every frame for each entry of the group
-    MechanismGroup *grp;                // the group, set at room start (0 = run once with no entry)
-} MechanismHandler;
-
 extern void func_8013D358(s32, s32, s32);
 extern void func_8013FE04(void);
 extern void func_8013D000(void);

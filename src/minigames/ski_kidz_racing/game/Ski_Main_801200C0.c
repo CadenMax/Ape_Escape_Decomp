@@ -104,7 +104,10 @@ PRIM14 D_80139B78_loadScreenSprites[] = {
     { { 0x4000000, 0x65000000, 0x700054, 0x7FE00000, 0x120098 } },
 };
 u8 D_801399F8_saveSignature[] = "wakadaishoA";
-s16 D_80139BB4_textClutTints[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 96, 0, 0, 0, 0, 96, 112, 96, 255, 255, 64, 80, 0 };
+// 30 entries: Ski_Main_801200C0 tints five CLUTs, the n-th (n = 0 .. 4) from [3 n] to [15 + 3 n], three components each.
+s16 D_80139BB4_textClutTints[30] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 96, 0, 0, 0, 0, 96, 112, 96, 255, 255, 64, 80, 0, 255, 64, 255, 255, 0, 0, 255, 255,
+};
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s16 D_80140344_textTpage = 0;

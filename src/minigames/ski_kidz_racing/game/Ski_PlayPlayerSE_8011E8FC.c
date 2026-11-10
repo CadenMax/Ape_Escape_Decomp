@@ -13,7 +13,11 @@ s16 D_80140294_playerSEVolL[4] = { 4096, 1024, 4096, 2560 };
 s16 D_8014029C_playerSEVolR[4] = { 1024, 4096, 2560, 4096 };
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
-u16 D_8013986C_seTable[] = { 0x102, 0x100, 0x102, 0x103, 11, 12, 10, 14, 15, 12, 7, 8, 0xFFFF, 0xFFFF };
+// 0x18 entries: Ski_PlaySEPan_8011F358 rejects an index >= 0x18 (0xFFFF = none).
+u16 D_8013986C_seTable[0x18] = {
+    0x102, 0x100, 0x102, 0x103, 11, 12, 10, 14, 15, 12, 7, 8,
+    0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 9, 6, 9, 5, 0, 3, 0xFFFF, 0xFFFF,
+};
 u16 D_8014040C_options = 0;
 
 void Ski_PlayPlayerSE_8011E8FC(s16 idx, s16 se) {

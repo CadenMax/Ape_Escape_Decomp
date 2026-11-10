@@ -73,3 +73,18 @@ s32 Mechanism_BossEventUpdate_8013D014(Mechanism *ev) {
 s32 Unused_Mechanism1StateAtLeast4_8013D174(void) {
     return D_800EC410_game.mechanisms[1].state >= 4;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x44 (D_800AF948_mechanismTables).
+MechanismHandler D_8013D1C0[] = {
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, StepPlatform_Update_800944C0, 0 },
+    { Mechanism_BossEventInit_8013D000, Mechanism_BossEventUpdate_8013D014, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { 0 },
+};

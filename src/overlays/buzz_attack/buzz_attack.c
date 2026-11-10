@@ -259,3 +259,23 @@ void BuzzAttack_CameraHook_8013D5C4(CameraActor *cam) {
     SP->eyeTargetZ = SP->focusZ - (s16) SP->eyeToFocusZ / 3;
     Camera_EaseEye_80047484(cam, 6, 6, 6);
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x13 (D_800AF948_mechanismTables).
+MechanismHandler D_8013D730[] = {
+    { PushBox_Init_80093820, PushBox_Update_80093868, 0 },
+    { Mechanism_RaceGoalInit_8013D000, Mechanism_RaceGoalUpdate_8013D010, 0 },
+    { 0 },
+};
+
+// Room 0x24 (D_800AF948_mechanismTables).
+MechanismHandler D_8013D754[] = {
+    { Mechanism_RaceGoalInit_8013D000, Mechanism_RaceGoalUpdate_8013D010, 0 },
+    { 0 },
+};

@@ -3521,3 +3521,76 @@ s32 Mechanism_LoopSEUpdate_80144870(Mechanism *e) {
     Sound_SetSEPosVolume_80087C0C(0xB1, e->unk8, 0x1000, &D_800EC410_game.roomObjs[e->roomObj]);
     return 0;
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x2D (D_800AF948_mechanismTables).
+MechanismHandler D_80144CDC[] = {
+    { SwingDoor_Init_8008E6A0, SwingDoor_Update_8008E9EC, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_TriggerOnCountInit_801426B4, (s32 (*)(Mechanism *))Mechanism_TriggerOnCountUpdate_80142740, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_HideOnFlagInit_8014318C, (s32 (*)(Mechanism *))Mechanism_HideOnFlagUpdate_80143240, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { Mechanism_GrowInInit_80144438, Mechanism_GrowInUpdate_801444E4, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x2E (D_800AF948_mechanismTables).
+MechanismHandler D_80144D48[] = {
+    { SwingDoor_Init_8008E6A0, SwingDoor_Update_8008E9EC, 0 },
+    { Mechanism_StartOnStepInit_80143B14, Mechanism_StartOnStepUpdate_80143B8C, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_TriggerOnCountInit_801426B4, (s32 (*)(Mechanism *))Mechanism_TriggerOnCountUpdate_80142740, 0 },
+    { Mechanism_SpinOnFlagInit_80143248, (s32 (*)(Mechanism *))Mechanism_SpinOnFlagUpdate_801432E8, 0 },
+    { CountDisplay_Update_80092F54, CountDisplay_Update_80092F54, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x2F (D_800AF948_mechanismTables).
+MechanismHandler D_80144DA8[] = {
+    { SwingDoor_Init_8008E6A0, SwingDoor_Update_8008E9EC, 0 },
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { Mechanism_SideHazardInit_80144240, Mechanism_SideHazardUpdate_80144280, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { 0 },
+};
+
+// Room 0x30 (D_800AF948_mechanismTables).
+MechanismHandler D_80144E08[] = {
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { Mechanism_BossRoomInit_801436A8, (s32 (*)(Mechanism *))Mechanism_BossRoomUpdate_801437E8, 0 },
+    { 0 },
+};
+
+// Room 0x31 (D_800AF948_mechanismTables).
+MechanismHandler D_80144E2C[] = {
+    { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_SlidePairInit_80142840, Mechanism_SlidePairUpdate_8014296C, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_SpinRampInit_80142CCC, Mechanism_SpinRampUpdate_80142DB0, 0 },
+    { Mechanism_SlideZInit_80142FD8, Mechanism_SlideZUpdate_80143068, 0 },
+    { Mechanism_SpinStartInit_80143524, Mechanism_SpinStartUpdate_80143534, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { Mechanism_EventSeqInit_801432F0, Mechanism_EventSeqUpdate_80143344, 0 },
+    { 0 },
+};
+
+// Room 0x32 (D_800AF948_mechanismTables).
+MechanismHandler D_80144E8C[] = {
+    { Bouncer_Init_800939FC, Bouncer_Update_80093A6C, 0 },
+    { SwingDoor_Init_8008E6A0, SwingDoor_Update_8008E9EC, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_StepLiftUpdate_801446D4, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_OpenPairInit_801439C8, Mechanism_OpenPairUpdate_80143A64, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_LoopSEInit_8014483C, Mechanism_LoopSEUpdate_80144870, 0 },
+    { 0 },
+};

@@ -1885,3 +1885,49 @@ void SpecterFactory_TankIdle_80141128(s32 mode) {
         }
     }
 }
+
+// ---- Mechanism handler tables ----------------------------------------------
+
+// The room mechanism tables in this file's data: D_800AF948_mechanismTables[room] (mechanism_save.c) holds each
+// one's address, Mechanisms_StartRoom_8005B558 / Mechanisms_UpdateRoom_8005B6AC run its handlers with each entry of
+// the handler's group: the inits up to the first init = 0, the updates up to the first update = 0. A handler whose
+// definition takes another view of the entry is cast to the table's type.
+
+// Room 0x38 (D_800AF948_mechanismTables).
+MechanismHandler D_801415D4[] = {
+    { Mechanism_VehiclePlaceInit_80090FEC, Mechanism_VehiclePlaceUpdate_80091060, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { Mechanism_CountEventInit_80140538, Mechanism_CountEventUpdate_80140590, 0 },
+    { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_ShellShardsInit_8013FC48, (s32 (*)(Mechanism *))Mechanism_ShellShardsUpdate_8013FDF0, 0 },
+    { 0 },
+};
+
+// Room 0x39 (D_800AF948_mechanismTables).
+MechanismHandler D_80141634[] = {
+    { (s32 (*)(Mechanism *))Mechanism_TouchTurnerInit_80090A88, (s32 (*)(Mechanism *))Mechanism_TouchTurnerUpdate_80090ADC, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_CarryLinkedUpdate_80140714, 0 },
+    { Mechanism_HideIfUnk8ZeroInit_80091768, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_800917DC, 0 },
+    { Mechanism_ShiftSwitchInit_801402A0, Mechanism_ShiftSwitchUpdate_80140350, 0 },
+    { TiltPanel_Init_80092090, TiltPanel_Update_8009218C, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { CountDisplay_Update_80092F54, CountDisplay_Update_80092F54, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_80090F98, 0 },
+    { Mechanism_CountEventInit_80140538, Mechanism_CountEventUpdate_80140590, 0 },
+    { 0 },
+};
+
+// Room 0x3A (D_800AF948_mechanismTables).
+MechanismHandler D_801416B8[] = {
+    { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
+    { GrowBox_Init_80091950, GrowBox_Update_800919DC, 0 },
+    { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
+    { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
+    { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
+    { Mechanism_CountEventInit_80140538, Mechanism_CountEventUpdate_80140590, 0 },
+    { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
+    { 0 },
+};
