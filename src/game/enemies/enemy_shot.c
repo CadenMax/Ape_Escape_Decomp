@@ -404,8 +404,14 @@ void EnemyShots_Draw_80059B74(void) {
             continue;
         }
 
-        x = o.u.s.x; { s32 yy = o.u.s.y; if ((u16)(x + 0x20) > 0x1C0 || (y = yy) < -0x20 || y > 0x120) continue; } if (0) {
-            continue;
+        x = o.u.s.x;
+        {
+            // yy: y is loaded ahead of the x test but copied after it; needed for the byte match
+            s32 yy = o.u.s.y;
+
+            if ((u16)(x + 0x20) > 0x1C0 || (y = yy) < -0x20 || y > 0x120) {
+                continue;
+            }
         }
 
         w = e->w * 0x148 / d;

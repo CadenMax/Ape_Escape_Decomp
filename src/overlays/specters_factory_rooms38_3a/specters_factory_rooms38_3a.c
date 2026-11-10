@@ -67,9 +67,9 @@ typedef struct Spad {
     u16 focusY;                         // focus y
     u16 focusZ;                         // focus z
     u8 pad16[0x40 - 0x16];
-    vu16 focusDirX;                     // focus direction x (scratchpad +0x40)
-    vu16 unk42;
-    vu16 focusDirZ;                     // focus direction z (scratchpad +0x44)
+    u16 focusDirX;                      // focus direction x (scratchpad +0x40)
+    u16 unk42;
+    u16 focusDirZ;                      // focus direction z (scratchpad +0x44)
 } Spad;
 
 typedef struct UnkDst {

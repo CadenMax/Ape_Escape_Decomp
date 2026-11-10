@@ -63,7 +63,7 @@ void Boxing_Free_80111E28(void *ptr) {
 
     blk = (Block *)ptr - 1;
     cur = D_80135E0C_heapHead;
-    // goto loops, not while/for: a real loop gets the panic flag's address hoisted out of it;
+    // goto loop, not while/for: a real loop gets the panic flag's address hoisted out of it;
     // needed for the byte match
 search:
     if (cur == blk) {
@@ -83,17 +83,11 @@ search:
     goto search;
 merge:
     cur = D_80135E0C_heapHead;
-scan:
-    next = cur->next;
-    if (next == 0) {
-        return;
+    while ((next = cur->next) != 0) {
+        if (next->size == 0) {
+            cur->next = next->next;
+        } else {
+            cur = next;
+        }
     }
-
-    if (next->size == 0) {
-        cur->next = next->next;
-    } else {
-        cur = next;
-    }
-
-    goto scan;
 }

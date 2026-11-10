@@ -95,9 +95,9 @@ typedef struct Spad {
     u16 focusY;                         // focus y (scratchpad +0x10 block; Camera_TrackFocus_80048DF0 compares +0x10/+0x14 with lastFocusX/Z)
     u16 focusZ;                         // focus z (scratchpad +0x10 block; Camera_TrackFocus_80048DF0 compares +0x10/+0x14 with lastFocusX/Z)
     u8 pad16[0x40 - 0x16];
-    vu16 focusDirX;                     // focus direction x (scratchpad +0x40; Camera_TrackFocus copies it to prevFocusDir)
-    vu16 unk42;
-    vu16 focusDirZ;                     // focus direction z (scratchpad +0x40; Camera_TrackFocus copies it to prevFocusDir)
+    u16 focusDirX;                      // focus direction x (scratchpad +0x40; Camera_TrackFocus copies it to prevFocusDir)
+    u16 unk42;
+    u16 focusDirZ;                      // focus direction z (scratchpad +0x40; Camera_TrackFocus copies it to prevFocusDir)
 } Spad;
 
 typedef struct ScratchPad {

@@ -210,7 +210,7 @@ s32 Ski_Main_801200C0(void) {
     }
 
     VSync(0);
-    *(volatile s16 *)&D_801404E4_vsyncCount = 0;
+    D_801404E4_vsyncCount = 0;
     D_80140502_vsyncFlags = 8;
     VSync(0);
     i = 0;
