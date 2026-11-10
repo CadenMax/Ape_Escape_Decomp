@@ -731,7 +731,7 @@ void ZakoAI_Type38_Hop_8013EA88(Zako *z) {
             z->unkA8 = 0;
 
             if (ZakoAI_Type38_AtHome_8013E9F8(z) != 0) {
-                z->state = 5;
+                z->state = ZAKO_T38_STATE_SINK;
                 z->anim = 4;
                 z->animFrame = z->animTable[4].start;
             }
@@ -752,7 +752,7 @@ void ZakoAI_Type38_Hop_8013EA88(Zako *z) {
     }
 
     if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
-        z->state = 4;
+        z->state = ZAKO_T38_STATE_RETREAT;
         Obj_Countdown_800558AC(z, 0x1E);
         return;
     }
@@ -779,7 +779,7 @@ void ZakoAI_Type38_UpdateHeight_8013EC2C(Zako *z) {
 }
 
 void ZakoAI_Type38_CheckHit_8013EC6C(Zako *z) {
-    if ((z->state != 1) && ((z->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK)) {
+    if ((z->state != ZAKO_T38_STATE_BURIED) && ((z->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK)) {
         z->prevAnim = 3;
         z->anim = 5;
         z->animFrame = z->animTable[5].start;
@@ -812,13 +812,13 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *z) {
 
     if ((z->flags.w >> 20) & 1) {
         z->flags.w &= ~ZAKO_FLAG_KB_DONE;
-        z->state = 3;
+        z->state = ZAKO_T38_STATE_HOP;
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T38_STATE_BURIED:
         if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {
-            z->state = 2;
+            z->state = ZAKO_T38_STATE_RISE;
             z->anim = 2;
             z->animFrame = z->animTable[2].start;
         }
@@ -834,26 +834,26 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *z) {
             }
         }
         break;
-    case 2:
+    case ZAKO_T38_STATE_RISE:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 3;
+            z->state = ZAKO_T38_STATE_HOP;
             z->anim = 3;
             z->animFrame = z->animTable[3].start;
         }
         break;
-    case 3:
+    case ZAKO_T38_STATE_HOP:
         ZakoAI_Type38_Hop_8013EA88(z);
         break;
-    case 4:
+    case ZAKO_T38_STATE_RETREAT:
         ZakoAI_Type38_Flee_8013EBE8(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 3;
+            z->state = ZAKO_T38_STATE_HOP;
         }
         break;
-    case 5:
+    case ZAKO_T38_STATE_SINK:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 1;
+            z->state = ZAKO_T38_STATE_BURIED;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
             Obj_Countdown_800558AC(z, RND() >> 9);

@@ -117,6 +117,36 @@
 // set; the screenshots at 648 and 652 still show it at the pot's mouth, from 656 it is not drawn and the pot's lid is
 // open, and it stayed hidden to the end of the record (tick 734).
 #define MONKEY_FLAG_HIDDEN 0x40000000
+// Round 24 (records experiments/runtime/evidence/exp-r24-mw-*: one row per VSync with a write watch on one monkey's
+// flags.w and edgeFlags, the pc and ra of every store logged). Bits 26 and 29 stay numbers
+// (verify/2026-11-16-round24/R0-not-named.md).
+// Bit 20. Set by Monkey_EnterNode_80040DB0 whenever one of its node triggers started an action, cleared by
+// Monkey_Think_800412D0 each update; while set, the alerted and calm decisions return at once (from the code). Seen in
+// exp-r24-mw-06 (scene build/runtime/r23-ta-room06.state, made from the level select by writing its cursor and pressing START; cookies held
+// at 5, camera held on monkey slot 0 for the whole run): set at tick 689 by EnterNode's store at 0x80041278 (ra in
+// Monkey_SelectNode_8003B094, which calls it for nodeHistory[1], here node 18, with node 30 pushed next) as the monkey
+// in the hanging pot stopped in action 0, cleared 2 VSyncs later by Monkey_Think; the screenshot at tick 690 shows
+// the pot with its lid open and no monkey drawn.
+#define MONKEY_FLAG_NODE_ACTION_STARTED 0x100000
+// Bit 22. Cleared on every node arrival and set by the branches of Monkey_EnterNode_80040DB0 for the four wait flags
+// (node flags 4, 8, 0x8000, 0x10000, see docs/monkeys.md); while set, Monkey_StartEdgeAction_80036CF0 starts no edge
+// action (from the code). Seen in exp-r24-mw-06 (setups above): set at tick 689 by the store at 0x80041248, the
+// node-flag-0x10000 branch (from the code; node 18's flags read 0x110000 from RAM at load), as the monkey stopped in
+// action 0 inside the pot, and still set when the record ends (tick 762).
+#define MONKEY_FLAG_NODE_WAIT 0x400000
+// Bit 23. Code-proof: Monkey_SetEdge_8003B694 clears it on an edge with MONKEY_EDGE_NO_ATTACKS and sets it on any
+// other edge, and it gates every attack pick (Monkey_PickAttack_800373AC, Monkey_PickRunAttack_80037440,
+// Monkey_PickFlyAttack_800374D8). exp-r24-mw-4d1 (scene sl-room4d, Spike placed at monkey slot 0 + (900, 0, 0) at load,
+// cookies held at 5) shows only the bit following the edge: slot 1, alerted, was cleared at tick 620 by SetEdge's
+// stores on an edge 0x2002 and set again at 682 on an edge 0x2. No attack was looked for.
+#define MONKEY_FLAG_ATTACKS_ALLOWED 0x800000
+// Bit 27. Code-proof: set by Monkey_SpreadGoalField_8004088C when a spread step reached no new node, cleared by
+// Monkey_ClearGoalField_80040810 and by the spread and routing code once the field is used. exp-r24-mw-ff3 (scene
+// fossil-field-start, Spike placed at monkey slot 0 + (900, 0, 0) at load, cookies held at 5) shows those writers only:
+// slot 3's bit set at ticks 366 and 894 by SpreadGoalField's store at 0x80040B88, cleared at 322 and 1102 by
+// ClearGoalField called from Monkeys_SelectNearest_800426E4 and at 846 from Monkey_NextGoal_8003ADBC. Nothing on screen
+// shows it.
+#define MONKEY_FLAG_GOAL_FIELD_DONE 0x8000000
 
 // Monkey.edgeFlags / MonkeyEdge.flags bits (round 23; the other bits stay numbers, table in docs/monkeys.md).
 // 0x4000: Monkey_Think hides the monkey while it is on the edge and Monkeys_UpdateNear does not draw it (from the
@@ -125,6 +155,16 @@
 // 0x4000000: Monkey_SetEdge_8003B694 clears MONKEY_FLAG_RADAR_TRACKABLE on it (code-proof; the records show the bit
 // clear on such edges, see above).
 #define MONKEY_EDGE_NO_RADAR 0x4000000
+// 0x200 (round 24, code-proof): Monkey_SetEdge_8003B694 sets Monkey.avoidNode to the node the edge starts from,
+// Monkey_PushNode_800350A0 sets it to the previous node on arrival, and Monkey_StartEdgeAction_80036CF0,
+// Monkey_DecideAlert_80037570 and Monkey_DecideCalm_80037928 leave it instead of resetting it to -1. The records show only
+// SetEdge writing it: set at tick 642 of exp-r24-mw-06 (setups above) on an edge 0x80203 from node 26 to 29, cleared at
+// 228 of exp-r24-mw-ff0 (scene fossil-field-start, Spike placed at the monkey + (900, 0, 0) at load, cookies held at 5,
+// camera held on the monkey).
+#define MONKEY_EDGE_AVOID_FROM_NODE 0x200
+// 0x2000 (round 24, code-proof): the only reader is Monkey_SetEdge_8003B694, which clears MONKEY_FLAG_ATTACKS_ALLOWED
+// on it (see above, exp-r24-mw-4d1).
+#define MONKEY_EDGE_NO_ATTACKS 0x2000
 
 
 // An entry of Monkey.animTable, 8 bytes per animation id (Anim_SampleTable_80014E54).

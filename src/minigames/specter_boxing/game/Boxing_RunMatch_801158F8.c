@@ -143,7 +143,7 @@ s16 Boxing_RunMatch_801158F8(void) {
             }
         }
 
-        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | 0x600;
+        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | BOXING_PHASE_ROUND_HOLD;
         Boxing_ShowBanner_80104A04(D_80135E1E_round + 1, 0x5A);
         i = 0;
         Boxing_ResetRound_8010A19C();
@@ -216,7 +216,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         // (fewer changes register allocation in the rest of the function)
         m = D_80135E1C_clockSeconds * 3 + D_80135E44_secondFrames; m = D_80135E34_menuCursor * 5 + D_80135E36_menuTimer; m = D_80135D1A_sceneTimer * 7 + D_80135E32_championKOs; m = D_80135E46_ladderPlace * 9 + D_80135D88_matchResult; m = D_80135E4A_notPaused * 11 + D_80135E1E_round; m = D_80135D08_gameFlags * 13 + D_80135E34_menuCursor; m = D_80135E36_menuTimer * 15 + D_80135E1C_clockSeconds; m = D_80135E44_secondFrames * 17 + D_80135E32_championKOs;
         i = 0;
-        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | 0x600;
+        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | BOXING_PHASE_ROUND_HOLD;
         D_80135D9C_roundScores[D_80135E1E_round] = D_80135DC4_scoreBalance;
         Boxing_EmptyStub_8010A22C();
 

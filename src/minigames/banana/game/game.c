@@ -359,7 +359,7 @@ void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp) {
 
     switch (H->subState) {
     case 0:
-    case 1:
+    case BANANA_PLAY_PICK_PATTERN:
         if (--H->phase <= 0) {
             check_level_up(obj);
             H->phase = 4;
@@ -380,10 +380,10 @@ void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp) {
         Banana_DancerAnimate_801042A8(&obj->dancers[0]);
         Banana_DancerAnimate_801042A8(&obj->dancers[1]);
         Banana_DancerControl_80102C50(&obj->dancers[2], pad);
-        H->subState = 2;
+        H->subState = BANANA_PLAY_SHOW_STEPS;
         H->elapsed++;
         break;
-    case 2:
+    case BANANA_PLAY_SHOW_STEPS:
         if (--H->beatTimer <= 0) {
             H->beatTimer = 0x30;
         }
@@ -394,7 +394,7 @@ void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp) {
                 Banana_DancerSetMove_80104234(&obj->dancers[0], 0);
                 Banana_DancerSetMove_80104234(&obj->dancers[1], 0);
                 Banana_DancerClearArmStates_8010269C(&obj->dancers[2]);
-                H->subState = 3;
+                H->subState = BANANA_PLAY_START_TURN;
             } else {
                 H->stepIndex++;
                 H->timing = Banana_GameCueStep_80105CDC(obj);
@@ -412,7 +412,7 @@ void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp) {
         Banana_DancerControl_80102C50(&obj->dancers[2], pad);
         Banana_CaptionUpdate_80106BC8((BananaCaption *)obj->caption);
         break;
-    case 3:
+    case BANANA_PLAY_START_TURN:
         Banana_CaptionSetMode_80106BA0((BananaCaption *)obj->caption, 1);
         H->stepIndex = 0;
         H->beatTimer = 0x30;
@@ -423,12 +423,12 @@ void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp) {
         H->moveDone = 0;
         H->span = 0;
         H->timing = H->pattern[H->stepIndex].len * 24;
-        H->subState = 4;
+        H->subState = BANANA_PLAY_PLAYER_TURN;
         Banana_DancerAnimate_801042A8(&obj->dancers[0]);
         Banana_DancerAnimate_801042A8(&obj->dancers[1]);
         Banana_DancerControl_80102C50(&obj->dancers[2], pad);
         break;
-    case 4:
+    case BANANA_PLAY_PLAYER_TURN:
         if (--H->beatTimer <= 0) {
             H->beatTimer = 0x30;
         }
@@ -444,7 +444,7 @@ void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp) {
             H->span += H->pattern[H->stepIndex].len;
             if (H->span >= 8) {
                 Banana_DancerClearArmStates_8010269C(&obj->dancers[2]);
-                H->subState = 1;
+                H->subState = BANANA_PLAY_PICK_PATTERN;
             } else {
                 H->stepIndex++;
                 H->timing = H->pattern[H->stepIndex].len * 24;

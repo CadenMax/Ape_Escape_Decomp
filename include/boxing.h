@@ -731,7 +731,7 @@ extern struct Panic D_801FFFFF_heapPanic;
 // entry, gameFlags' upper half at 0x1000 and the word at 0x80146AF8): 0x500 the split-view "BRUNO vs FRANK" introduction, 0x200
 // the round being fought (the clock runs; "FIGHT!"), 0x300 the split-view "INTERVAL" between rounds. 0x600 came with
 // both the "ROUND 1" call and the end of the round, 0x100 before the bout (the ladder screen sets it; no screenshot):
-// 0x600 stays a number; 0x100, 0x400 and 0x800 were named in round 23 (below). VERDICT (round 22): Boxing_RunMatch_801158F8 writes 0xC00
+// 0x600 was named in round 24 and 0x100, 0x400 and 0x800 in round 23 (below). VERDICT (round 22): Boxing_RunMatch_801158F8 writes 0xC00
 // only after all three rounds ran (code); round 12's exp-l-Q0-bx-dec-close, with the round, clock and round scores held
 // to end the bout on points, recorded 0x8C00 then 0xAC00 and the screen showed "Verdict", then "Winner BRUNO" (steps
 // 16-35). A round-22 CPU-vs-CPU bout to reach 0x800 naturally stopped when the emulator died in round 1
@@ -752,9 +752,18 @@ extern struct Panic D_801FFFFF_heapPanic;
 // 0x100 (from the code); seen in exp-r23-box-route-menus (round 12's route, no RAM writes): 0x100 from tick 95 to 513,
 // with the "SELECT MODE", "SELECT BOXER" and "SBC RANKING" screens; the title menu before it was 0. The (gameFlags &
 // 0x500) == 0x100 tests in Boxing_UpdateBoxer_80108468 and Boxing_UpdateBoxers_80108668 also match the interval (0x300),
-// so they keep the number. 0x600 stays a number (both the round call and the end of a round, round 19).
+// so they keep the number.
 #define BOXING_PHASE_MENU 0x100
 #define BOXING_PHASE_DEMO_OPENING 0x400
 #define BOXING_PHASE_KO 0x800
+// ROUND_HOLD (round 24): Boxing_RunMatch_801158F8 writes 0x600 for the 100 frames before each round's fight (the round
+// banner, then "FIGHT!") and for the 100 frames after it ends, with the fight clock not counting (from the code).
+// Seen in experiments/runtime/evidence/exp-r24-box-600 (round 12's championship route, both boxers made CPU by round
+// 19's two RAM holds at Boxing_UpdateBoxers_80108668 entry; at tick 1024, when the fight started, the fight clock
+// written once to 57 and boxer 1's health and maxHealth once to 0x40; screenshots every 8 VSyncs in 0x600): 0x600 at
+// ticks 917-1016 with "ROUND 1" on screen (920-1008) and then "FIGHT!" (1016), and at ticks 1170-1269 after the clock
+// reached 60, the two boxers standing with no banner and no clock text (1176-1264); 0x300 (the interval) followed.
+// Boxing_RunTraining_80116D74 writes the same value (code) but training was not run, so its two sites keep the number.
+#define BOXING_PHASE_ROUND_HOLD 0x600
 
 #endif // BOXING_H

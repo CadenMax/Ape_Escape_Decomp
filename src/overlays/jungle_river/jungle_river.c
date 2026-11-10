@@ -906,7 +906,7 @@ s32 ZakoAI_Type4E_CheckPartHit_8013E768(Zako *z) {
 void ZakoAI_Type4E_EnterBlowState_8013E7EC(Zako *z) {
     u16 r;
 
-    z->state = 4;
+    z->state = ZAKO_T4E_STATE_BLOW;
     z->anim = 1;
     r = (D_800AE9D0_rand1 * 5) + 1;
     D_800AE9D0_rand1 = r;
@@ -952,7 +952,7 @@ void ZakoAI_Type4E_Init_8013E8A8(Zako *z) {
         Zako_FacePathPoint_8005868C(z, 1);
     }
 
-    z->state = 1;
+    z->state = ZAKO_T4E_STATE_DORMANT;
     z->anim = 4;
     z->animFrame = z->animTable[4].end - 1;
     Zako_SetTypeModel_80052058(z, 0x78);
@@ -994,35 +994,35 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T4E_STATE_DORMANT:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
 
         if (z->monkeySignal == ZAKO_SIGNAL_MONKEY_ENTER_NODE) {
-            z->state = 2;
+            z->state = ZAKO_T4E_STATE_WAKE;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
             Zako_SetTypeModel_80052058(z, 0x4E);
             z->monkeySignal = 0;
         }
         break;
-    case 2:
+    case ZAKO_T4E_STATE_WAKE:
         if (z->animTable[z->anim].end - 2 < z->animFrame) {
-            z->state = 3;
+            z->state = ZAKO_T4E_STATE_PRE_BLOW;
             Obj_Countdown_800558AC(z, 10);
         }
         break;
-    case 3:
+    case ZAKO_T4E_STATE_PRE_BLOW:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             ZakoAI_Type4E_EnterBlowState_8013E7EC(z);
         }
         break;
-    case 4:
+    case ZAKO_T4E_STATE_BLOW:
         ZakoAI_Type4E_Blow_8013E560(z);
 
         if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 8;
+            z->state = ZAKO_T4E_STATE_PART_ATTACK;
             z->anim = 5;
             z->animFrame = z->animTable[z->anim].start;
             D_80143164_type4EAttackSide = 0;
@@ -1075,7 +1075,7 @@ void ZakoAI_Type4E_Update_8013E9D8(Zako *z) {
             ZakoAI_Type4E_EnterBlowState_8013E7EC(z);
         }
         break;
-    case 8:
+    case ZAKO_T4E_STATE_PART_ATTACK:
         ZakoAI_Type4E_Blow_8013E560(z);
 
         if (ZakoAI_Type4E_CheckPartHit_8013E768(z) == 0 && z->animFrame >= z->animTable[z->anim].end) {

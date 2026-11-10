@@ -398,4 +398,17 @@ extern void __builtin_delete(void *);
 #define BANANA_ARM_INPUT_TURN_CW 3
 #define BANANA_ARM_INPUT_MOVE 4
 
+// BananaGameHi.subState in Banana_GamePlay_8010572C (round 24): 1 picks a pattern, 2 drives dancers 0 and 1 through
+// it, 3 sets up the pad turn and 4 scores the player's dancer step by step with Banana_GameScoreStep_80105DC0 (from the
+// code; 0 runs case 1's code). Recorded once per VSync from the mini3-play scene (saved in round 6's setup: main's file
+// table pointed at MINI3.EXE and Banana_ReadFile patched to hand back stand-in textures, docs/banana.md), with no pad
+// input and no RAM writes in the run (experiments/runtime/evidence/exp-r24-ban-play, ticks 1-1600): 1 and 3 last 1 VSync each, 2 and 4 192 VSyncs each
+// (four steps, stepIndex 0-3, 48 VSyncs apart), in the order 4, 1, 2, 3, 4, 1, 2, ...; the recorded sum rose only at
+// the end of a step of 4 (340 to 440, 520, 600, 680 at ticks 820, 868, 916, 964), and the debug overlay on screen read
+// "SUM: 600" at 964.
+#define BANANA_PLAY_PICK_PATTERN 1
+#define BANANA_PLAY_SHOW_STEPS 2
+#define BANANA_PLAY_START_TURN 3
+#define BANANA_PLAY_PLAYER_TURN 4
+
 #endif // BANANA_H
