@@ -187,6 +187,8 @@ u8 D_800B1E04_waterRing[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 0, 211,
     255, 18, 0, 10, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
+// Named by offset: Effect_Explosion_8006B450's second ring template is written &D_800B1FFC_explosionDisc[-0x24C], which is
+// D_800B1CB4_ringTemplates[3] (0x800B1DB0); the code reaches it through this name, as its comment says.
 u8 D_800B1FFC_explosionDisc[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 20, 0, 0, 0, 0, 0, 172, 126, 0, 0, 63, 63, 66, 96, 80, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 6, 5, 0, 0, 0,

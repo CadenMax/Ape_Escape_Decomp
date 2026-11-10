@@ -125,9 +125,11 @@ struct TransMatrixHalves;
 // same except that the puffs 0x04-0x07 were barely visible against its background and 0x119's flash was pink-white
 // there but white in Fossil Field. A numbered name (_2) is a near-identical look told apart only by the id. Colours
 // are the picture's. Other ids stay numbers (docs/engine.md "Effects"). Round 21 compared the flash look-alikes frame by frame
-// in Fossil Field and room 0x4B (experiments/runtime/evidence/exp-r21-fx-flash, exp-r21-fx-flash-sl): 0x119 is not
-// pink like 0x114; its dots are yellow, blue and pink (its composite D_800B1808 spawns the parts of 0x105, 0x112 and
-// 0x114), so the round-17 name EFFECT_FLASH_PINK_2 was wrong.
+// in Fossil Field and room 0x4B (experiments/runtime/evidence/exp-r21-fx-flash, exp-r21-fx-flash-sl; each id spawned
+// once by a direct call of Effect_SpawnXYZ_80069944 260 above Spike right after the scene loaded): 0x119 is not pink
+// like 0x114. Its dots were pale yellow-green over the grass in Fossil Field (a few pink) and pink and blue in room
+// 0x4B; in the code its composite D_800B1808 spawns the parts of 0x105, 0x112 and 0x114 (the yellow, blue and pink
+// looks of those ids), so the round-17 name EFFECT_FLASH_PINK_2 was wrong.
 #define EFFECT_PUFF_SMALL 0x04      // small white puff
 #define EFFECT_PUFF 0x05            // white puff, wider
 #define EFFECT_PUFF_LARGE 0x06      // very large soft white cloud
@@ -145,8 +147,10 @@ struct TransMatrixHalves;
 #define EFFECT_FLASH_BLUE 0x112     // blue flash breaking into glowing dots
 #define EFFECT_FLASH_YELLOW_2 0x113
 #define EFFECT_FLASH_PINK 0x114     // pink flash breaking into glowing dots
-#define EFFECT_FLASH_MULTICOLOUR 0x119 // a flash (white in Fossil Field, pink-white in room 0x4B) breaking into yellow, blue
-                                       // and pink dots (round 21; was _PINK_2)
+#define EFFECT_FLASH_MULTICOLOUR 0x119 // a flash (white in Fossil Field, pink-white in room 0x4B) breaking into dots: seen
+                                       // pale yellow-green in Fossil Field, pink and blue in room 0x4B; its composite
+                                       // spawns the yellow, blue and pink parts 0x105 / 0x112 / 0x114 (code) (round 21;
+                                       // was _PINK_2)
 extern void Effect_SpawnFrom_8006974C(s32 id, Vec3s *pos, void *scripts, s16 **table);
 extern void Effect_Spawn_80069918(s32 id, void *pos);
 extern void Effects_Init_80069560(void);

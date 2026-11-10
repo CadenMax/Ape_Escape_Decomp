@@ -182,6 +182,9 @@ extern void func_8013FB20(s32);
 // lives in the image's disassembly.
 CollisionNode *D_800B21B8_collisionHead = 0;
 CollisionNode *D_800B21BC_collisionTail = 0;
+// Ends here: Collision_GetShape_800721D0 (`(u16)id <= 0x100`) and Collision_GetType_80072214 (`(u32)id > 0x100`)
+// let index 0x100 through, one past the 256 nodes, but a node's id is the index Collision_AllocNode_8007203C gives it
+// (0..0xFF) and the callers pass a node id (a contact word's low 12 bits, or an owner's collNode), so [0x100] is not read.
 CollisionNode D_800BBE60_collisionNodes[256];
 // the hit-shape pool (0x38 bytes a slot): callers register a slot with Collision_Set_80071EA4, Collision_Update_800724DC frees n->shape through Collision_FreeShape_80072334
 CollisionShape D_800BD260_hitShapes[128];

@@ -473,7 +473,7 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T05_STATE_IDLE 9       // at home, watching the area
 
 // Type 0x3F (ZakoAI_Type3F_Update_8013FB34, the walker with jets, bns.07D000). Seen in room 0x3E, revived (records
-// experiments/runtime/evidence/exp-r18-z-t3f-chase: 1 -> 2 -> 3 -> 4 -> 19 -> 17 -> 18 -> 12 -> 14 -> 13 -> 8; and
+// experiments/runtime/evidence/exp-r18-z-t3f-chase, Spike placed 1,000 from it at load, cookies held at 5: 1 -> 2 -> 3 -> 4 -> 19 -> 17 -> 18 -> 12 -> 14 -> 13 -> 8; and
 // verify/2026-10-09-ingame-tests-round4/S3-verdicts.tsv for 5, 9-11, 15, 22; S3 set those up by RAM pokes: state 5 with
 // life 0, state 4 before the grab, posY below the kill line for 15, state 22). Round 22 (revived the same way, Spike
 // placed by RAM writes, cookies held at 5, no state poked): exp-r22-z3f-windup-e (12 with the camera held on the robot) and
@@ -502,9 +502,11 @@ extern s8 D_800E78AC_zakoValue2;
                                         // its own after ZAKO_T3F_STATE_LEFT_AREA (exp-r22-z3f-shells: Spike placed once outside
                                         // the territory); S3 (round 4) saw the same rate with the state poked
 #define ZAKO_T3F_STATE_LEFT_AREA 23     // round 21 (revived as round 18, exp-r21-z3f-behind): chasing, it ended about 2,860 from home
-                                        // with Spike placed beside it: 14 VSyncs turning to him, then ZAKO_T3F_STATE_FIRE_SHELLS (14 times)
+                                        // with Spike placed beside it (placed 150 from it once, then every 20 frames 250
+                                        // behind it facing its way, a Stun Club swing each time): 14 VSyncs turning to him, then ZAKO_T3F_STATE_FIRE_SHELLS (14 times)
 
-// Type 0x09 (ZakoAI_Type09_Update, Monkey Hot Springs), seen in room 0x23 (exp-r18-z-t09-near, t09-box): 1 -> 2 -> 3, then
+// Type 0x09 (ZakoAI_Type09_Update, Monkey Hot Springs), seen in room 0x23 (exp-r18-z-t09-near, t09-box; Spike
+// placed 700 / 1,300 from it at load, cookies held at 5): 1 -> 2 -> 3, then
 // either 5 -> 14 -> 3 or, within 0x600 of Spike, 18 -> 4. The knockback 6 is named from round 19 (below); 7-13, 17, 19,
 // 20 and the death states stay numbers.
 #define ZAKO_T09_STATE_WAIT 1           // until Spike enters its box
@@ -515,8 +517,10 @@ extern s8 D_800E78AC_zakoValue2;
                                         // (states 0x1D-0x20)
 #define ZAKO_T09_STATE_ATTACK_END 14
 #define ZAKO_T09_STATE_RUN_WINDUP 18
-#define ZAKO_T09_STATE_KNOCKED_BACK 6  // round 19: a Stun Club hit (contact 0xB) sent it out of view (exp-r19-z-t09-club); 7, 8 follow off screen
-// Type 0x6B (ZakoAI_Type6B_Update_8013FD38, Specter Land room 0x52), seen falling in and attacking (exp-r18-z-t6b-near): 1 -> 2 -> 3 -> 5 -> 4, then 9 -> 11 -> 6 -> 7 -> 11 -> 9 ...
+#define ZAKO_T09_STATE_KNOCKED_BACK 6  // round 19: a Stun Club hit (contact 0xB) sent it out of view (exp-r19-z-t09-club: Spike re-placed
+                                       // 130 from it before each swing, every 30 frames, cookies held at 5); 7, 8 follow off screen
+// Type 0x6B (ZakoAI_Type6B_Update_8013FD38, Specter Land room 0x52), seen falling in and attacking (exp-r18-z-t6b-near, Spike
+// placed 800 from it at load, cookies held at 5): 1 -> 2 -> 3 -> 5 -> 4, then 9 -> 11 -> 6 -> 7 -> 11 -> 9 ...
 // Death states (12, 13) and 8, 10 stay numbers.
 #define ZAKO_T6B_STATE_WAIT 1           // until Spike is near its home
 #define ZAKO_T6B_STATE_WAIT_ALL_READY 2 // until every enemy of its generator has counted itself in (D_80144650_type6BDropCount == D_800E7861_zakoGenLive, code)
@@ -527,8 +531,8 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T6B_STATE_FIRE_MISSILES 7  // ZakoAI_Type6B_FireMissile_8013F390
 #define ZAKO_T6B_STATE_FIRE_SHOTS 9     // ZakoAI_Type6B_FireShots_8013F4C8
 #define ZAKO_T6B_STATE_ATTACK_END 11    // the recover clip, then ZakoAI_Type6B_ChooseAttack
-// Type 0x3C (ZakoAI_Type3C_Update_8013EA4C, Trick Castle room 0x32), seen in exp-r18-z-t3c-near / t3c-close. Its
-// sequence is walk the path out (10), approach (3), attack (4), recover (12) and back (7, 8, 9, 1).
+// Type 0x3C (ZakoAI_Type3C_Update_8013EA4C, Trick Castle room 0x32), seen in exp-r18-z-t3c-near / t3c-close (Spike
+// placed 800 / 300 from it at load, cookies held at 5). Its sequence is walk the path out (10), approach (3), attack (4), recover (12) and back (7, 8, 9, 1).
 #define ZAKO_T3C_STATE_AT_HOME 1
 #define ZAKO_T3C_STATE_APPROACH 3       // seen only as a 2-VSync pass (Spike close: ZAKO_T3C_STATE_ATTACK; outside its area:
                                         // ZAKO_T3C_STATE_WALK_BACK); the walk toward Spike is code (ZakoAI_Type3C_Approach_8013E814)
@@ -538,12 +542,14 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T3C_STATE_RETURN_END 9     // anim 4 played backwards, then ZAKO_T3C_STATE_AT_HOME
 #define ZAKO_T3C_STATE_WALK_OUT 10
 #define ZAKO_T3C_STATE_ATTACK_END 12
-// Round 19, clubbed (exp-r19-z-t3c-club): facing Spike it takes the club on its guard and swings its sword back (life
+// Round 19, clubbed (exp-r19-z-t3c-club: Spike re-placed 130 from it before each swing, every 30 frames, cookies held
+// at 5): facing Spike it takes the club on its guard and swings its sword back (life
 // unchanged, Spike staggered, player state 0x1C), and that state is the contact kind 0xB itself (ZakoAI_Type3C_CheckHit);
 // otherwise the hit lands: life -4, knocked back, then ZAKO_T3C_STATE_APPROACH.
 #define ZAKO_T3C_STATE_HIT 5
 #define ZAKO_T3C_STATE_COUNTER 0xB
-// Type 0x11 (ZakoAI_Type11_Update, Jungle River room 9), seen in exp-r18-z-t11-touch: 1 -> 2 (grabs Spike, player state 0x2E)
+// Type 0x11 (ZakoAI_Type11_Update, Jungle River room 9), seen in exp-r18-z-t11-touch (Spike placed 100 from it
+// at load, cookies held at 5): 1 -> 2 (grabs Spike, player state 0x2E)
 // -> 3 (holds, 60 frames) -> 6 (gives up) -> 5 (release clip) -> 8 -> 1. 7, 9, 10 (death) stay numbers.
 #define ZAKO_T11_STATE_NEAR_HOME 1
 #define ZAKO_T11_STATE_GRAB 2
@@ -551,11 +557,12 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T11_STATE_RELEASE 5
 #define ZAKO_T11_STATE_GIVE_UP 6
 #define ZAKO_T11_STATE_AFTER_RELEASE 8
-#define ZAKO_T11_STATE_STRUGGLE 4       // round 19: while it holds Spike, each right-stick push turned 3 into 4 and back (SE_ZAKO_TYPE11_SHAKE; exp-r19-z-t11-club)
+#define ZAKO_T11_STATE_STRUGGLE 4       // round 19: while it holds Spike, each right-stick push turned 3 into 4 and back (SE_ZAKO_TYPE11_SHAKE; exp-r19-z-t11-club,
+                                        // Spike re-placed 130 from it before each swing, every 30 frames, cookies held at 5)
 
 // Type 0x10 in Primitive Ocean only (ZakoAI_Type10_Update_80140984; the type-0x10 handlers of Specter's Factory, Urban City,
-// Dark Ruins, Dexter's Island and Specter Land rooms 0x4E-0x55 are other code), seen in room 0x16 (exp-r18-z-t10-near):
-// 1 -> 2 -> 3 -> 4 -> 1.
+// Dark Ruins, Dexter's Island and Specter Land rooms 0x4E-0x55 are other code), seen in room 0x16 (exp-r18-z-t10-near, Spike placed
+// 700 from it at load, cookies held at 5): 1 -> 2 -> 3 -> 4 -> 1.
 #define ZAKO_T10_STATE_ORBIT 1          // circles its home
 #define ZAKO_T10_STATE_WINDUP 2         // turns to Spike
 #define ZAKO_T10_STATE_CHARGE 3         // flies at Spike (at the position locked in the windup, and SE 0xA6, from the code)
@@ -563,7 +570,9 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x0F in Cryptic Relics only (ZakoAI_Type0F_Update_8013D714; the type-0x0F handlers of Primitive Beach, Primitive
 // Ocean, Trick Castle and Specter Land rooms 0x48-0x4C are other code), round 20 in room 0x0F with Spike placed below it
-// (experiments/runtime/evidence/exp-r20-z-t0f-under): 2 -> 3 -> 4 -> 3; it held 1 in round 18's exp-r18-z-t0f-near.
+// (experiments/runtime/evidence/exp-r20-z-t0f-under: 600 below it at the start, then re-placed 300 from it before each
+// Stun Club swing, every 30 frames, cookies held at 5): 2 -> 3 -> 4 -> 3; it held 1 in round 18's exp-r18-z-t0f-near
+// (Spike placed 800 from it at load, cookies held at 5).
 #define ZAKO_T0F_STATE_WAIT 1           // hangs above its home until Spike is under it
 #define ZAKO_T0F_STATE_DROP 2           // falls to the floor (y -3328 -> -2560 in the record)
 #define ZAKO_T0F_STATE_CIRCLE 3         // circles its home on the floor (the angle about the centre grew steadily)
@@ -571,7 +580,8 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x56 (ZakoAI_Type56_Update_8013EE4C, the clown on a ball in Specter Land room 0x47), round 21 in
 // room-47-fight-pb3 (experiments/runtime/evidence/exp-r21-z56-near, -z56-club, -z56-cycle; Spike placed 1,500 from it at
-// load in -near, 300 in -club and -cycle): with no input 8 -> 9 -> 6 <-> 7; a Stun Club hit outside 4-7 starts
+// load in -near, 300 in -club and -cycle, and re-placed there before each Stun Club swing every 30 frames in -club;
+// cookies held at 5 in all three): with no input 8 -> 9 -> 6 <-> 7; a Stun Club hit outside 4-7 starts
 // 2 -> 3 -> 4 -> 5 -> 3 ... State 2's juggling was seen in round 7 (ledger
 // ZakoAI_Type56_StartJuggle). 9 (anims 12, 13, 2, 3; the clown was off screen in every record) and 1 stay numbers.
 #define ZAKO_T56_STATE_JUGGLE 2             // stands on its ball and juggles, then ZAKO_T56_STATE_SUMMON
@@ -588,7 +598,8 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x6C (ZakoAI_Type6C_Update_8013EDBC, the red jet robot of Specter Land room 0x51), round 21 in room-51 with Spike
 // held in the air beside its first path point, above it (experiments/runtime/evidence/exp-r21-z6c-held, -z6c-club,
-// -z6c-death): 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 4 ... 3 (before the first shots) and 5 (two VSyncs) stay numbers.
+// -z6c-death; Spike's position held, re-placed before each Stun Club swing every 30 frames in -club / -death, cookies
+// held at 5): 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 4 ... 3 (before the first shots) and 5 (two VSyncs) stay numbers.
 #define ZAKO_T6C_STATE_WAIT 1               // until Spike is within 0x800 and above it (stayed 1 with Spike 6,337 away)
 #define ZAKO_T6C_STATE_RISE 2               // rises (y -4424 -> -5376 in 32 VSyncs)
 #define ZAKO_T6C_STATE_SHOOT 4              // fires its pair of beams at Spike
@@ -599,8 +610,9 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T6C_STATE_DEFEATED 10          // the hit that took its last life (life poked to 4 -> 0)
 
 // Type 0x6A (ZakoAI_Type6A_Update_8013F4F4, the olive walker with two hammers and a cannon, Urban City room 0x35),
-// round 21 (experiments/runtime/evidence/exp-r21-z6a-near with Spike placed 900 from it, -z6a-club, -z6a-death with life
-// poked to 4; round 22's exp-r22-z6a-beam-cam with Spike placed 900 from it and, once it landed, 1,400, cookies held at 5): 8 -> 9 -> 10 -> 1, then 4 (Spike
+// round 21 (experiments/runtime/evidence/exp-r21-z6a-near with Spike placed 900 from it, -z6a-club and -z6a-death with
+// Spike placed 300 from it and re-placed there before each Stun Club swing every 30 frames, -z6a-death with life poked to
+// 4; cookies held at 5 in all three; round 22's exp-r22-z6a-beam-cam with Spike placed 900 from it and, once it landed, 1,400, cookies held at 5): 8 -> 9 -> 10 -> 1, then 4 (Spike
 // within 0x400) or 5 -> 6 -> 7 (farther), back to 1. 2, 3 (after a beam hit), 10 (also entered on reaching home from
 // 11, code) and 11 stay numbers.
 #define ZAKO_T6A_STATE_IDLE 1               // at home, turning to Spike; 2 VSyncs in the record before the next attack
@@ -618,7 +630,7 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T6A_STATE_EXPLODED 13          // blows apart into its parts, then the slot is freed
 
 // Type 0x16 (ZakoAI_Type16_Update_8013E134, the blue shot thrower of Tranquil Temple), round 21 in room 0x26 with Spike
-// placed 600 from its home (experiments/runtime/evidence/exp-r21-z16-near): 2 -> 7 -> 3 -> 4 -> 3 -> 5 -> 9 -> 5 -> 6 ...
+// placed 600 from its home at load, cookies held at 5 and no input (experiments/runtime/evidence/exp-r21-z16-near): 2 -> 7 -> 3 -> 4 -> 3 -> 5 -> 9 -> 5 -> 6 ...
 // 3 (both its wind-up, anims 4-5, and the clip after the throw, anim 7), 6 / 7 (anims 9-14, not told apart on screen),
 // 1, 8 and 11 stay numbers.
 #define ZAKO_T16_STATE_DROP 2               // appears above the floor near Spike and falls (y -3584 -> -2560)
@@ -637,12 +649,15 @@ extern s8 D_800E78AC_zakoValue2;
 // in a puff of dust in 3 (58), the cannon pointed in 7 (18), a shot flying toward Spike in 4 (it knocked him down,
 // player state 0x1D, at ticks 480, 734 and 1190), a flash as it sank in 6 (22). Three times 4 lasted only 2 VSyncs
 // (ticks 28, 222, 926) and Spike was not knocked down.
-#define ZAKO_T26_STATE_UNDERGROUND 1        // nothing of it in view (19-92 VSyncs); it moves away from Spike under the snow (code)
-#define ZAKO_T26_STATE_EMERGE 3             // a burst of snow at its spot, then it rises out of the snow and turns (58-59 VSyncs)
+#define ZAKO_T26_STATE_UNDERGROUND 1        // nothing of it in view (19-92 VSyncs); it moves away from Spike under the snow (code; under
+                                            // the stone floor in Monkey Hot Springs)
+#define ZAKO_T26_STATE_EMERGE 3             // a burst of snow at its spot, then it rises out of the snow and turns (58-59 VSyncs);
+                                            // in Monkey Hot Springs a puff of dust from the stone floor
 #define ZAKO_T26_STATE_FIRE_WINDUP 7        // points its cannon (18 VSyncs; SE 0x61 from the code)
 #define ZAKO_T26_STATE_SHOOT 4              // fires a dark shot toward Spike (one seen in flight); Spike was knocked down
                                             // (player state 0x1D) as each ended (58-80 VSyncs)
-#define ZAKO_T26_STATE_BURROW 6             // rears up with snow spraying at its base and sinks out of view (22 VSyncs)
+#define ZAKO_T26_STATE_BURROW 6             // rears up with snow spraying at its base and sinks out of view (22 VSyncs);
+                                            // in Monkey Hot Springs a flash as it sank
 
 // Types 0x2C / 0x70 (ZakoAI_Type2C_Update_8013F2CC, Dexter's Island bns.06B800, one handler for both), round 22 with
 // the type-0x2C column in room 0x1C, slot 2, Spike placed 600 from it at load, cookies held at 5 and no input

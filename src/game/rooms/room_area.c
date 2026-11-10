@@ -214,14 +214,21 @@ extern void Gfx_EmitDepthCuedG4_80045C04(void);
 AreaBoxList D_800B4DF0_areaBoxes = { 0 };
 // Three uv tables, 8 { uv0/uv1, uv2/uv3 } pairs each, picked by ((cell >> 7) & 0xF) * 2; each table ends where the
 // next begins.
+// Reads past its end: RoomGrid_Draw_80043AAC indexes all three with ((cell >> 7) & 0xF) * 2 (+ 1), up to [0x1F], and
+// the room data sets that field to 8-0xF on drawn cells (bit 0 set, textured or not) in 25 of the 82 room save states
+// in build/runtime/room-*.state, so drawing such a cell reads 8 more pairs: this table's go on into
+// D_800AF100_gridNearUVs1, gridNearUVs1's into D_800AF140_gridFarUVs, gridFarUVs' into D_800AF180_aspectMatrix and
+// the words after it.
 u32 D_800AF0C0_gridNearUVs0[16] = {
     0x3F00, 0x3F1F1F, 0x3F003F3F, 0x1F1F, 0x3F3F003F, 0x3F001F1F, 0x3F0000, 0x3F3F1F1F, 0x3F3F3F, 0x1F1F,
     0x3F3F3F00, 0x3F1F1F, 0x3F000000, 0x3F3F1F1F, 63, 0x3F001F1F,
 };
+// Reads past its end: indexed up to [0x1F] like D_800AF0C0_gridNearUVs0 (see there).
 u32 D_800AF100_gridNearUVs1[16] = {
     0x1F1F3F00, 0x3F3F3F, 0x1F1F3F3F, 63, 0x1F1F003F, 0x3F000000, 0x1F1F0000, 0x3F3F3F00, 0x1F1F3F3F, 0x3F00,
     0x1F1F3F00, 0x3F0000, 0x1F1F0000, 0x3F3F003F, 0x1F1F003F, 0x3F003F3F,
 };
+// Reads past its end: indexed up to [0x1F] like D_800AF0C0_gridNearUVs0 (see there).
 u32 D_800AF140_gridFarUVs[16] = {
     0x3F00, 0x3F3F3F, 0x3F003F3F, 63, 0x3F3F003F, 0x3F000000, 0x3F0000, 0x3F3F3F00, 0x3F3F3F, 0x3F00, 0x3F3F3F00,
     0x3F0000, 0x3F000000, 0x3F3F003F, 63, 0x3F003F3F,

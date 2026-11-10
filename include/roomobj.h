@@ -266,7 +266,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #endif
 // Mechanism_Signal_8005B8A0's `cmd`: code-proof from the switch (mechanism_save.c) and the senders, one effect per name;
 // in the game, called directly by the test script (experiments/runtime/verify/2026-11-08-constants-round17/M1-signal-direct.json),
-// cmd 1 ran Mechanism_Trigger_8008FD10 with state 0 -> 1 (room 0x55 entry 1) and state 4 -> 5 on type 0x2B (room 0x29), and
+// cmd 1 ran Mechanism_Trigger_8008FD10 with state 0 -> 1 (room 0x55 entry 1); on type 0x2B (room 0x29 entry 11) it set
+// state 4 -> 5 and played SE 0xB0 (Sound_PlaySEAt_80087AF8) with no Mechanism_Trigger_8008FD10 call; and
 // cmd 2 called Camera_Shake_80048A20 and Zako_TriggerGenerator_80052D0C (rooms 0x29 and 0x33).
 // Commands 0 (an empty case) and 10 (no case) have no effect; 3, 12, 13, 15 and 14 stay numbers: 3 is the same case as 4, and 12/13/15
 // are one case too (state 4 -> 5) with one sender each (13 seen sent every 2 VSyncs, 30 times in 60, by the Type71 handler in room 0x1B, exp-r17-sig-1b).

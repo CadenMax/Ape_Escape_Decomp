@@ -19,7 +19,7 @@
 
 // Monkey.state values watched in PCSX-Redux (docs/monkeys.md, field 0x7A): 4 while the monkey roams, 3 once it is
 // caught (Monkey_Think_800412D0 sets 3 on a net hit). Round 20 (Fossil Field, 4 monkeys, 3 near slots; Spike placed
-// beside each monkey in turn, evidence/exp-r20-mstates-ff): 0 the monkey that has not been in the near set since the
+// 400 from each monkey in turn, then the Time Net put in his hand by RAM writes, evidence/exp-r20-mstates-ff): 0 the monkey that has not been in the near set since the
 // scene loaded (it went 0 -> 4 when a near-set pass took it in, with Spike 3,128 from it); 1 the active monkey left out of the near set, the farthest
 // from Spike, at each Monkeys_SelectNearest_800426E4 pass (4 -> 1, and back to 4 when Spike came near). A netted
 // monkey vanished and stayed 3 for 600 VSyncs: it leaves the near set, so Monkey_Think_800412D0 never runs its
@@ -75,7 +75,7 @@
 // VSyncs and then a new decision with no knock-down (evidence/exp-r19-m40-spin, Spike placed beside it); a Magic Punch
 // (attack 0x836, power 0x30; the punch put in Spike's hand by poking heldGadget) gave 0x41, hp 1000 -> 500, for 30
 // VSyncs and then 0x25, still running when the record ends 67 VSyncs later (actionTimer 0x28 in the code)
-// (evidence/exp-r19-m41-punch). 0x40 is also what a hit sets on an action whose hit response is 1. Attack words per club move: evidence/exp-r19-club-attack-words.
+// (evidence/exp-r19-m41-punch, thrown from Spike placed 250 from it on each of four sides). 0x40 is also what a hit sets on an action whose hit response is 1. Attack words per club move: evidence/exp-r19-club-attack-words.
 #define MONKEY_ACTION_HIT_LIGHT 0x40
 #define MONKEY_ACTION_HIT_STRONG 0x41
 

@@ -24,6 +24,9 @@ u8 D_8012EE20_vibPatterns[0x40] = {
     0, 1, 1, 1, 1, 1, 1, 1,
     1, 1, 1, 1, 1, 1, 1, 1,
 };
+// Ends here: Boxing_DrawFrame_80114F98 picks [(flags >> 8) & 0xF], but all 8 calls in MINI2 (Boxing_SelectBoxer,
+// Boxing_ModeSelect, Boxing_PauseMenu, Boxing_DrawWindow and the inline in mini2_inline.h) pass flags 0xF, so it reads
+// [0] only.
 u32 D_8012EEB8_frameColors[] = { 0xE0FF, 0xFFE000 };
 u8 D_80135C44_powerDigitWidths[] = { 12, 12, 17, 0 };
 u8 D_80135C48_hitsDigitWidths[] = { 12, 12, 12, 0 };

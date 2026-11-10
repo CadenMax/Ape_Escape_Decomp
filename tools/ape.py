@@ -131,12 +131,19 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       string/text/table ends or is read past its end
                                       (truncated; also behind the dump's own labels when
                                       a subscript mask or guard, a string or the element
-                                      pattern goes on), a one-element array indexed with a
-                                      variable (one), a pointer entry that reaches another
-                                      object through the wrong name (named); a real
+                                      pattern goes on; a constant index past its end, or a
+                                      sentinel loop none of its elements stops), a one-
+                                      element array indexed with a variable (one), a pointer
+                                      entry or code that reaches another object through the
+                                      wrong name, also before its start (`X[-1]`) (named),
+                                      a guard, mask or pointer walk that takes it past its
+                                      end into .bss, a named neighbour or a pointer target
+                                      (overread; indexes compared in bytes, in the element
+                                      type the code reads, guards read by polarity); a real
                                       exception is a `//` comment above the definition
                                       starting with the check's phrase (DATA_EXCEPTIONS:
-                                      "// Ends here: ", "// Pointed into: ", ...)
+                                      "// Ends here: ", "// Pointed into: ", "// Reads past
+                                      its end: ", ...)
   units                               build.sh's compile list, `<key> <source>
                                       <dir>`; a file whose functions need
                                       different configs is compiled in parts,
@@ -2342,7 +2349,7 @@ def cmd_check_c(args):
 # A data object defined in C is placed at the address its name carries and its bytes leave the dump, so a
 # definition that is too long (swallowing the next object), too short (stopping mid-string), or reached through
 # the wrong symbol still rebuilds every byte. check-data reads the linked build (map.json, ape.elf, every unit's
-# relocations, the image's bytes) and clang's view of each definition, and fails on four shapes:
+# relocations, the image's bytes) and clang's view of each definition, and fails on five shapes:
 #   interior  an image word, a symbol or a relocation that points inside a C object at an offset that is not an
 #             element boundary of its declared type (array elements, and the members of a struct at any depth),
 #             or into the middle of a string / 0xFFFF text pool;
@@ -2356,10 +2363,16 @@ def cmd_check_c(args):
 #             its length (`X[i & 0x3FF]`, `for (i = 0; i < n; ...)`, `if (i >= n) return`, `if (k >= 8) k = 7`),
 #             a last string that runs on, or bytes that continue its elements (a monotonic run of numbers with
 #             the same steps, one zero/pointer/other word shape shared by every element, rows of strings);
+#             and a sentinel loop (`for (i = 0; X[i] != C; i++)`) that none of its elements stops;
 #   one       a one-element array (`T x[1]`, `T x[] = { v }`) that some C file indexes with a variable;
 #   named     a pointer-table entry `&X[k]` / `X + k` whose address starts another object, or that reaches
 #             into another object through X, or code that reaches another object as X + offset: the entry
-#             should name that object.
+#             should name that object; also code that reaches before its start (`&X[-1]`, `X - 4`);
+#   overread  a subscript guard, mask (not a byte extract) or pointer walk that takes it past its end where no
+#             hidden run corroborates it: past the file image (.bss), into a named neighbour, or past the first
+#             pointer target -- a possible over-read: fix the length, prove the bound (`// Ends here: `), or state
+#             the original over-read (`// Reads past its end: `).
+# Indexes are compared in bytes, in the element type the subscript reads (a cast or a file's own extern).
 # The main EXE and the BNS overlays reach into each other by address: with --all-images an overlay's
 # references into the main EXE count for its objects, and the main EXE's into an overlay's slot count as readers.
 # A real exception is a `//` line in the comment block directly above the definition that starts with the
@@ -2370,7 +2383,11 @@ DATA_EXCEPTIONS = {
     "truncated": "// Ends here: ",       # the bytes after it are not part of it (say what they are)
     "one": "// One element: ",           # one element although indexed with a variable (say why)
     "named": "// Named by offset: ",     # pointer entries reach other objects by offset on purpose (say why)
+    "overread": "// Reads past its end: ",   # the shipped code really reads past it (an original bug: say where)
 }
+# an over-read is also allowed by a proof that the access stays inside (`// Ends here: `) or by a reason it
+# reaches the neighbour on purpose (`// Named by offset: `)
+_DATA_EXCEPTIONS_ALSO = {"overread": ("truncated", "named")}
 _DATA_SRC_RE = re.compile(r"^src \((\S+) data \.(\w+)\.(\S+)\)$")
 _SCALAR_SIZES = {1: ("char", "signed char", "unsigned char", "_Bool"),
                  2: ("short", "unsigned short", "short int", "unsigned short int"),
@@ -2444,9 +2461,11 @@ def _unit_relocs(path, secbase, symval):
 
 
 def _data_facts(f):
-    """(file, (definitions, indexed)) from clang's AST of one C file: every file-scope definition of an object
-    in that file as (name, declared type, desugared type, line), and the names some expression in it indexes
-    with a non-constant subscript or offset."""
+    """(file, (definitions, indexed, typedefs, consts, bounds, sentinels)) from clang's AST of one C file: every
+    file-scope definition of an object in that file as (name, declared type, line), the names some expression in
+    it indexes with a non-constant subscript or offset, the constant subscripts and offsets of each name (negative
+    ones too) with the element type they read, the highest index guards, masks and pointer walks imply for each,
+    and its sentinel loops."""
     r = subprocess.run(["clang", "-target", "mipsel-unknown-none-elf", "-std=gnu89", "-fsyntax-only", "-w",
                         "-ferror-limit=0", "-nostdinc", "-I", str(ROOT / "include"), "-I", str(f.parent),
                         "-Xclang", "-ast-dump=json", str(f)], capture_output=True, text=True)
@@ -2455,7 +2474,7 @@ def _data_facts(f):
     except ValueError:
         return f, None
     cur = {"file": str(f), "line": 0}
-    defs, indexed, tdefs, anon, consts = [], set(), {}, {}, {}
+    defs, indexed, tdefs, anon, consts, nline = [], set(), {}, {}, {}, {}
 
     def note(loc):
         for k in ("spellingLoc", "expansionLoc"):
@@ -2483,6 +2502,21 @@ def _data_facts(f):
         n = bare(n)
         return n.get("referencedDecl", {}).get("name") if n.get("kind") == "DeclRefExpr" else None
 
+    def signed_literal(n):
+        """The value of an integer literal, or of `-` one, else None."""
+        n = bare(n)
+        if n.get("kind") == "UnaryOperator" and n.get("opcode") == "-" and n.get("inner"):
+            v = signed_literal(n["inner"][0])
+            return -v if v is not None else None
+        return int(n.get("value", "0"), 0) if n.get("kind") == "IntegerLiteral" else None
+
+    def pointee(t):
+        """The element type a pointer type points at: `s16 *` -> s16, `s16 (*)[3]` -> s16[3]."""
+        m = re.fullmatch(r"(.*?)\s*\(\*\)\s*(\[.*\])", t)
+        if m:
+            return m.group(1) + m.group(2)
+        return re.sub(r"\s*\*\s*$", "", t)
+
     def walk(n, top):
         if isinstance(n, list):
             for x in n:
@@ -2497,6 +2531,8 @@ def _data_facts(f):
             if k in n.get("range", {}):
                 note(n["range"][k])
         kind, inner = n.get("kind"), n.get("inner", ())
+        if "id" in n:
+            nline[n["id"]] = here[1]
         if kind == "VarDecl" and top and n.get("storageClass") != "extern" and here[0] == str(f):
             t = n.get("type", {})
             defs.append((n["name"], t.get("qualType", ""), here[1]))
@@ -2515,25 +2551,41 @@ def _data_facts(f):
                                                           .replace("union " + n["name"], "union _"))
         elif kind == "ArraySubscriptExpr" and len(inner) == 2 and not const(inner[1]):
             indexed.add(array_name(inner[0]))
-        elif kind == "ArraySubscriptExpr" and len(inner) == 2 and bare(inner[1]).get("kind") == "IntegerLiteral":
+        elif kind == "ArraySubscriptExpr" and len(inner) == 2 and signed_literal(inner[1]) is not None:
+            # a constant subscript, negative ones too (`X[-1]`), in the units of the element type it is read
+            # as (a cast `((u32 *)X)[3]` or a per-file extern of another shape changes them)
             name = array_name(inner[0])
             if name:
-                consts[name] = max(consts.get(name, 0), int(bare(inner[1]).get("value", "0"), 0))
+                consts.setdefault(name, {}).setdefault(
+                    (signed_literal(inner[1]), n.get("type", {}).get("qualType", ""), "sub"), here[1])
         elif kind == "BinaryOperator" and n.get("opcode") in ("+", "-") and len(inner) == 2:
             for a, b in ((0, 1), (1, 0)):
                 if inner[a].get("castKind") == "ArrayToPointerDecay" and not const(inner[b]):
                     indexed.add(array_name(inner[a]))
+                elif inner[a].get("castKind") == "ArrayToPointerDecay" and array_name(inner[a]) and \
+                        signed_literal(inner[b]) is not None and (a == 0 or n["opcode"] == "+"):
+                    # `X + k` / `X - k`: a pointer k elements from the start
+                    k = signed_literal(inner[b]) * (-1 if n["opcode"] == "-" else 1)
+                    consts.setdefault(array_name(inner[a]), {}).setdefault(
+                        (k, pointee(inner[a].get("type", {}).get("qualType", "")), "ptr"), here[1])
         for k, v in n.items():
             if k not in ("loc", "range", "type", "referencedDecl", "decl") and isinstance(v, (dict, list)):
                 walk(v, top and kind == "TranslationUnitDecl")
     walk(ast, True)
 
-    # the highest index the code implies for each array: a mask on the subscript (`X[i & 0x3FF]` -> 0x3FF), or
-    # a constant that a comparison guarding the subscript compares its variable with: a loop's condition
-    # (`for (i = 0; i < 6; i++) X[i]` -> 5), an if's (`if (i < 0x18) X[i]`), the left side of `||` / `&&`
-    # (`if (i >= 0x18 || X[i] < 0)` -> 0x17), an earlier `if (...) return / break / continue / goto` or clamp
-    # (`if (k >= 8) k = 7;`) in the same block. Constants, + * << of bounded parts. The truncated check reads it only for the bytes after an object
-    # that just the dump's own labels name (data_problems)
+    # the highest index the code implies for each array, `bounds`: {name: {(kind, use type): (top, why, line)}}.
+    # A mask on the subscript (`X[i & 0x3FF]` -> 0x3FF; a byte extract `& 0xFF` / `& 0xFFFF` is kind "bytemask",
+    # not a bound), a `%` (`X[k % 12]` -> 11), or the constants that the comparisons guarding the subscript
+    # compare its variable with, each read the way it holds on that path: a loop's condition
+    # (`for (i = 0; i < 6; i++) X[i]` -> 5, and `i != 6` in a counting-up loop), an if's then (`if (i < 0x18)`)
+    # and else (`if (i >= 0x18) ...; else X[i]`), the left side of `&&` / `||` (`if (i >= 0x18 || X[i] < 0)`), an
+    # earlier `if (...) return / break / continue / goto` or clamp (`if (k >= 8) k = 7;`) in the same block, a
+    # count-down for's start (`for (i = 7; i >= 0; i--)`); `!` flips a guard; only an upper bound limits (a
+    # lower-bound test `i < 0 || i >= 12` leaves 11); an assignment to the variable ends what its guards said.
+    # Constants, enum values, + - * << >> % and ?: of bounded parts. A pointer local that walks an array in a loop
+    # of known trip count (`p = X + k; for (i = 0; i < n; i++) { p[j]; p += c; }`) takes it up to
+    # k + (n - 1) * c + max j. `sentinels`: loops that scan an array for an element that ends them
+    # (`for (i = 0; X[i] != -1; i++)`). data_problems compares them with the declared length in bytes
     def kids(x):
         return [v for k, v in x.items() if k not in ("loc", "range", "type", "referencedDecl", "decl")
                 and isinstance(v, (dict, list))]
@@ -2553,43 +2605,100 @@ def _data_facts(f):
         d = n.get("referencedDecl", {}) if n.get("kind") == "DeclRefExpr" else {}
         return d.get("id") if d.get("kind") in ("VarDecl", "ParmVarDecl") else None
 
+    enumval = {}
+    for x in nodes(ast):
+        if x.get("kind") == "EnumDecl":
+            v = -1
+            for c in x.get("inner", ()):
+                if c.get("kind") != "EnumConstantDecl":
+                    continue
+                ce = [y for y in c.get("inner", ()) if y.get("kind") == "ConstantExpr" and "value" in y]
+                try:
+                    v = int(ce[0]["value"], 0) if ce else (v + 1 if v is not None else None)
+                except ValueError:
+                    v = None
+                enumval[c.get("id")] = v
+
     def literal(n):
         n = bare(n)
-        return int(n.get("value", "0"), 0) if n.get("kind") == "IntegerLiteral" else None
+        if n.get("kind") == "ConstantExpr" and n.get("inner"):
+            n = bare(n["inner"][0])
+        if n.get("kind") == "IntegerLiteral":
+            return int(n.get("value", "0"), 0)
+        if n.get("kind") == "UnaryOperator" and n.get("opcode") == "-" and n.get("inner"):
+            v = literal(n["inner"][0])
+            return -v if v is not None else None
+        if n.get("kind") == "DeclRefExpr" and n.get("referencedDecl", {}).get("kind") == "EnumConstantDecl":
+            return enumval.get(n["referencedDecl"].get("id"))
+        return None
 
-    flip = {"<": ">", "<=": ">=", ">": "<", ">=": "<=", "!=": "!="}
-    top_index = {"<": -1, "<=": 0, ">": 0, ">=": -1, "!=": -1}       # var OP C -> highest index C + this
+    flip = {"<": ">", "<=": ">=", ">": "<", ">=": "<=", "!=": "!=", "==": "=="}
+    negate = {"<": ">=", "<=": ">", ">": "<=", ">=": "<", "!=": "==", "==": "!="}
     leaves = ("ReturnStmt", "GotoStmt", "BreakStmt", "ContinueStmt")
+    bytemasks = (0xFF, 0xFFFF, 0xFFFFFFFF)
+
+    # a guard is (condition, holds, counting) -- holds: the condition is true on the path (then, loop body,
+    # `&&`'s right side) or false (else, after an early leave or clamp, `||`'s right side); counting: the
+    # condition of a for loop that counts up, where `i != C` stops at C - 1 -- or ("limit", variable, top)
+    def facts(e, holds, counting, out):
+        e = bare(e)
+        k, op, inner = e.get("kind"), e.get("opcode"), e.get("inner", ())
+        if k == "UnaryOperator" and op == "!" and inner:
+            return facts(inner[0], not holds, counting, out)
+        if k == "BinaryOperator" and op in ("&&", "||") and len(inner) == 2:
+            if (op == "&&") == holds:                   # a && b holds, or a || b fails: both parts do
+                facts(inner[0], holds, False, out)
+                facts(inner[1], holds, False, out)
+            return
+        if k == "BinaryOperator" and op in flip and len(inner) == 2:
+            for a, b, o in ((0, 1, op), (1, 0, flip[op])):
+                v, c = var_of(inner[a]), literal(inner[b])
+                if v and c is not None:
+                    o = o if holds else negate[o]
+                    t = {"<": c - 1, "<=": c, "==": c}.get(o)
+                    if o == "!=" and counting:
+                        t = c - 1
+                    if t is not None:
+                        out[v] = min(out.get(v, t), t)
 
     def limits(guards):
         out = {}
         for g in guards:
-            for n in nodes(g):
-                inner = n.get("inner", ())
-                if n.get("kind") == "BinaryOperator" and n.get("opcode") in flip and len(inner) == 2:
-                    for a, b, op in ((0, 1, n["opcode"]), (1, 0, flip[n["opcode"]])):
-                        v, c = var_of(inner[a]), literal(inner[b])
-                        if v and c is not None:
-                            out[v] = min(out.get(v, c + top_index[op]), c + top_index[op])
+            if g[0] == "limit":
+                out[g[1]] = min(out.get(g[1], g[2]), g[2])
+            else:
+                facts(g[0], g[1], g[2], out)
         return out
 
     def top_of(x, limit):
+        """The highest value subscript x can take under `limit`, or None."""
         x = bare(x)
         if literal(x) is not None:
             return literal(x)
         if var_of(x):
             return limit.get(var_of(x))
         ops = x.get("inner", ())
+        if x.get("kind") == "ConditionalOperator" and len(ops) == 3:
+            l1, l2 = dict(limit), dict(limit)
+            facts(ops[0], True, False, l1)
+            facts(ops[0], False, False, l2)
+            a, b = top_of(ops[1], l1), top_of(ops[2], l2)
+            return None if a is None or b is None else max(a, b)
         if x.get("kind") != "BinaryOperator" or len(ops) != 2:
             return None
         op = x.get("opcode")
         if op == "&":
             m = [literal(y) for y in ops if literal(y) is not None]
             return m[0] if m and m[0] >= 0 else None
+        if op == "%":
+            m = literal(ops[1])
+            return m - 1 if m is not None and m > 0 else None
         a, b = top_of(ops[0], limit), top_of(ops[1], limit)
+        if op == "-" and a is not None and literal(ops[1]) is not None:
+            return a - literal(ops[1]) if a - literal(ops[1]) >= 0 else None
         if a is None or b is None or a < 0 or b < 0:
             return None
-        return {"+": a + b, "*": a * b, "<<": a << b if b < 32 else None}.get(op)
+        return {"+": a + b, "*": a * b, "<<": a << b if b < 32 else None, ">>": a >> b}.get(op)
 
     def leaves_block(st):
         st = st or {}
@@ -2598,17 +2707,85 @@ def _data_facts(f):
         return st.get("kind") in leaves
 
     def clamps(cond, st):
-        # `if (v >= 8) v = 7;`: the variable compared is set to a constant no larger than the bound
+        # `if (v >= 8) v = 7;`: when the condition fails v is under its bound, when it holds v is set to a
+        # constant no larger than that
         st = st or {}
         if st.get("kind") == "CompoundStmt" and len(st.get("inner", ())) == 1:
             st = st["inner"][0]
         ops = st.get("inner", ())
         if st.get("kind") != "BinaryOperator" or st.get("opcode") != "=" or len(ops) != 2 or not var_of(ops[0]):
             return False
-        lim = limits([cond]).get(var_of(ops[0]))
+        lim = {}
+        facts(cond, False, False, lim)
+        lim = lim.get(var_of(ops[0]))
         return lim is not None and literal(ops[1]) is not None and 0 <= literal(ops[1]) <= lim
 
-    bounds = {}
+    def for_parts(n):
+        """(variable, start, step, condition) of a for loop whose init sets one variable to a constant and whose
+        increment steps it by a constant, else None."""
+        inner = n.get("inner", [])
+        if n.get("kind") != "ForStmt" or len(inner) != 5:
+            return None
+        init, cond, inc = inner[0] or {}, inner[2] or {}, inner[3] or {}
+
+        def parts(e):                                   # the operands of a comma list
+            e = bare(e)
+            if e.get("kind") == "BinaryOperator" and e.get("opcode") == "," and len(e.get("inner", ())) == 2:
+                return parts(e["inner"][0]) + parts(e["inner"][1])
+            return [e]
+        v = step = None
+        for x in parts(inc):
+            xo = x.get("inner", ())
+            if x.get("kind") == "UnaryOperator" and x.get("opcode") in ("++", "--") and xo and var_of(xo[0]):
+                v, step = var_of(xo[0]), 1 if x["opcode"] == "++" else -1
+            elif x.get("kind") == "CompoundAssignOperator" and x.get("opcode") in ("+=", "-=") and len(xo) == 2 \
+                    and var_of(xo[0]) and literal(xo[1]):
+                v, step = var_of(xo[0]), literal(xo[1]) * (1 if x["opcode"] == "+=" else -1)
+            if v and cond and v in {var_of(y) for y in nodes(cond) if y.get("kind") == "DeclRefExpr"}:
+                break
+            v = step = None
+        a = None
+        for x in parts(init) if init.get("kind") != "DeclStmt" else init.get("inner", ()):
+            if x.get("kind") == "BinaryOperator" and x.get("opcode") == "=" and len(x.get("inner", ())) == 2 \
+                    and var_of(x["inner"][0]) == v:
+                a = literal(x["inner"][1])
+            elif x.get("kind") == "VarDecl" and x.get("id") == v and x.get("inner"):
+                a = literal(x["inner"][0])
+        if v is None or a is None or not step:
+            return None
+        return v, a, step, cond
+
+    def trips(n):
+        """How many times a for loop of for_parts' shape runs its body, when its condition compares the
+        variable with a constant; else None."""
+        p = for_parts(n)
+        if p is None:
+            return None
+        v, a, step, cond = p
+        c = bare(cond)
+        if c.get("kind") != "BinaryOperator" or len(c.get("inner", ())) != 2 or c.get("opcode") not in flip:
+            return None
+        for x, y, op in ((0, 1, c["opcode"]), (1, 0, flip[c["opcode"]])):
+            if var_of(c["inner"][x]) == v and literal(c["inner"][y]) is not None:
+                b = literal(c["inner"][y])
+                if step > 0 and op in ("<", "<=", "!="):
+                    span = b - a + (1 if op == "<=" else 0)
+                elif step < 0 and op in (">", ">=", "!="):
+                    span = a - b + (1 if op == ">=" else 0)
+                else:
+                    return None
+                s = abs(step)
+                if op == "!=" and span % s:
+                    return None
+                return max(0, -(-span // s))
+        return None
+
+    bounds, sentinels = {}, {}
+
+    def bound(name, top, kind, why, use, line):
+        key = (kind, use)
+        if top > bounds.setdefault(name, {}).get(key, (-1,))[0]:
+            bounds[name][key] = (top, why, line)
 
     def scan(n, guards):
         if isinstance(n, list):
@@ -2619,41 +2796,212 @@ def _data_facts(f):
             return
         kind, inner = n.get("kind"), n.get("inner", [])
         if kind == "ArraySubscriptExpr" and len(inner) == 2 and array_name(inner[0]) and not const(inner[1]):
-            top = top_of(inner[1], limits(guards))
-            name = array_name(inner[0])
-            if top is not None and top > bounds.get(name, (-1, ""))[0]:
-                bounds[name] = (top, "a subscript masked with & " + hex(top) if bare(inner[1]).get("opcode") == "&"
-                                else f"a subscript its guards take up to [{top:#x}]")
-        if kind in ("ForStmt", "WhileStmt") and inner:
+            lim = limits(guards)
+            top = top_of(inner[1], lim)
+            if top is not None:
+                masked = bare(inner[1]).get("opcode") == "&"
+                kind2 = "bytemask" if masked and top in bytemasks else "evidence"
+                why = "a subscript masked with & " + hex(top) if masked else f"a subscript its guards take up to [{top:#x}]"
+                bound(array_name(inner[0]), top, kind2, why, n.get("type", {}).get("qualType", ""),
+                      nline.get(n.get("id"), 0))
+        if kind == "ForStmt" and len(inner) == 5:
+            scan(inner[:4], guards)
+            g = list(guards)
+            p = for_parts(n)
+            if inner[2]:
+                g.append((inner[2], True, bool(p and p[2] > 0)))
+            if p and p[2] < 0:
+                g.append(("limit", p[0], p[1]))
+            elif p and p[2] > 1 and trips(n):
+                g.append(("limit", p[0], p[1] + (trips(n) - 1) * p[2]))    # `i += 8` stops at the last step
+            sentinel(n, p)
+            scan(inner[4], g)
+        elif kind in ("ForStmt", "WhileStmt") and inner:
             scan(inner[:-1], guards)
-            scan(inner[-1], guards + inner[:-1])
+            scan(inner[-1], guards + [(inner[0], True, False)] if kind == "WhileStmt" else guards)
         elif kind == "DoStmt" and len(inner) == 2:
-            scan(inner, guards + inner[1:])
+            scan(inner, guards)                         # the body runs once before its condition is tested
         elif kind == "IfStmt" and inner:
             scan(inner[0], guards)
-            scan(inner[1:2], guards + inner[:1])
-            scan(inner[2:], guards)
+            scan(inner[1:2], guards + [(inner[0], True, False)])
+            scan(inner[2:], guards + [(inner[0], False, False)])
         elif kind == "BinaryOperator" and n.get("opcode") in ("||", "&&") and len(inner) == 2:
             scan(inner[0], guards)
-            scan(inner[1], guards + inner[:1])
+            scan(inner[1], guards + [(inner[0], n.get("opcode") == "&&", False)])
         elif kind == "ConditionalOperator" and len(inner) == 3:
             scan(inner[0], guards)
-            scan(inner[1], guards + inner[:1])
-            scan(inner[2], guards)
+            scan(inner[1], guards + [(inner[0], True, False)])
+            scan(inner[2], guards + [(inner[0], False, False)])
         elif kind == "CompoundStmt":
             g = list(guards)
             for st in inner:
+                # a statement that sets or raises a guarded variable ends what its guards said about it
+                ops = st.get("inner", ())
+                v = None
+                if st.get("kind") in ("BinaryOperator", "CompoundAssignOperator") and ops and \
+                        (st.get("opcode") == "=" or st.get("kind") == "CompoundAssignOperator"):
+                    v = var_of(ops[0])
+                elif st.get("kind") == "UnaryOperator" and st.get("opcode") == "++" and ops:
+                    v = var_of(ops[0])
+                if v:
+                    g = [x for x in g if (x[1] != v if x[0] == "limit" else v not in limits([x]))]
                 scan(st, g)
                 if st.get("kind") == "IfStmt" and len(st.get("inner", ())) == 2 and \
                         (leaves_block(st["inner"][1]) or clamps(*st["inner"])):
-                    g.append(st["inner"][0])
+                    g.append((st["inner"][0], False, False))
         else:
             for k in kids(n):
                 scan(k, guards)
+
+    def sentinel(n, p):
+        # `for (i = 0; X[i] != C; i++)` with no other way out of the body: some element must end it
+        if not p or p[1] != 0 or p[2] != 1 or not p[3]:
+            return
+        if any(x.get("kind") in leaves for x in nodes(n["inner"][4])):
+            return
+        c = bare(p[3])
+        sub, op, k = None, "!=", 0
+        if c.get("kind") == "ArraySubscriptExpr":
+            sub = c
+        elif c.get("kind") == "BinaryOperator" and c.get("opcode") in flip and len(c.get("inner", ())) == 2:
+            for x, y, o in ((0, 1, c["opcode"]), (1, 0, flip[c["opcode"]])):
+                if bare(c["inner"][x]).get("kind") == "ArraySubscriptExpr" and literal(c["inner"][y]) is not None:
+                    sub, op, k = bare(c["inner"][x]), o, literal(c["inner"][y])
+        if sub is None or len(sub.get("inner", ())) != 2 or not array_name(sub["inner"][0]) or \
+                var_of(sub["inner"][1]) != p[0]:
+            return
+        sentinels.setdefault(array_name(sub["inner"][0]), {}).setdefault(
+            (op, k, sub.get("type", {}).get("qualType", "")), nline.get(sub.get("id"), 0))
+
+    def plain(e):
+        while e.get("kind") in ("ImplicitCastExpr", "ParenExpr") and e.get("inner"):
+            e = e["inner"][0]
+        return e
+
+    def array_ref(e):
+        """(array name, element type) when e names a file-scope array (no cast), else None."""
+        e = plain(e)
+        d = e.get("referencedDecl", {}) if e.get("kind") == "DeclRefExpr" else {}
+        m = re.fullmatch(r"(.*?)\s*\[\d*\](.*)", d.get("type", {}).get("qualType", ""))
+        return (d.get("name"), (m.group(1) + m.group(2)).strip()) if d.get("kind") == "VarDecl" and m else None
+
+    def walk_base(e):
+        """(array name, element type, start index) of `X`, `X + k`, `X - k` or `&X[k]`, else None."""
+        e = plain(e or {})
+        r = array_ref(e)
+        if r:
+            return r + (0,)
+        ops = e.get("inner", ())
+        if e.get("kind") == "BinaryOperator" and e.get("opcode") in ("+", "-") and len(ops) == 2:
+            r, k = array_ref(ops[0]), signed_literal(ops[1])
+            if r and k is not None and plain(ops[1]).get("kind") != "DeclRefExpr":
+                return r + (k if e["opcode"] == "+" else -k,)
+        if e.get("kind") == "UnaryOperator" and e.get("opcode") == "&" and ops:
+            s = plain(ops[0])
+            if s.get("kind") == "ArraySubscriptExpr" and len(s.get("inner", ())) == 2:
+                r, k = array_ref(s["inner"][0]), signed_literal(s["inner"][1])
+                if r and k is not None:
+                    return r + (k,)
+        return None
+
+    def walks(fn):
+        # pointer locals: their assignments, steps and constant-offset reads, with the loops around each
+        sets, steps, reads, ptype, pname = {}, {}, {}, {}, {}
+
+        def step_of(e):
+            # `p++` / `++p` / `p += c` / `p = p + c` -> (variable, c)
+            e = plain(e)
+            ops = e.get("inner", ())
+            if e.get("kind") == "UnaryOperator" and e.get("opcode") in ("++", "--") and ops and var_of(ops[0]):
+                return var_of(ops[0]), 1 if e["opcode"] == "++" else -1
+            if e.get("kind") == "CompoundAssignOperator" and e.get("opcode") in ("+=", "-=") and len(ops) == 2 \
+                    and var_of(ops[0]) and literal(ops[1]) is not None:
+                return var_of(ops[0]), literal(ops[1]) * (1 if e["opcode"] == "+=" else -1)
+            if e.get("kind") == "BinaryOperator" and e.get("opcode") == "=" and len(ops) == 2 and var_of(ops[0]):
+                r = plain(ops[1])
+                ro = r.get("inner", ())
+                if r.get("kind") == "BinaryOperator" and r.get("opcode") in ("+", "-") and len(ro) == 2 and \
+                        var_of(ro[0]) == var_of(ops[0]) and literal(ro[1]) is not None:
+                    return var_of(ops[0]), literal(ro[1]) * (1 if r["opcode"] == "+" else -1)
+            return None
+
+        def read(v, k):
+            if v in ptype:
+                reads[v] = None if k is None or reads.get(v, 0) is None else max(reads.get(v, 0), k)
+
+        def rec(n, loops):
+            if isinstance(n, list):
+                for x in n:
+                    rec(x, loops)
+                return
+            if not isinstance(n, dict):
+                return
+            kind, inner = n.get("kind"), n.get("inner", [])
+            if kind == "VarDecl" and "*" in n.get("type", {}).get("qualType", "") and \
+                    n.get("type", {}).get("qualType", "").count("*") == 1 and "(" not in n["type"]["qualType"]:
+                ptype[n["id"]], pname[n["id"]] = pointee(n["type"]["qualType"]).strip(), n.get("name")
+                if inner:
+                    sets.setdefault(n["id"], []).append((walk_base(inner[0]), loops))
+            st = step_of(n)
+            if st and st[0] in ptype:
+                steps.setdefault(st[0], []).append((st[1], loops, nline.get(n.get("id"), 0)))
+                if kind == "UnaryOperator":
+                    return
+            elif kind == "BinaryOperator" and n.get("opcode") == "=" and len(inner) == 2 and var_of(inner[0]) \
+                    and var_of(inner[0]) in ptype:
+                sets.setdefault(var_of(inner[0]), []).append((walk_base(inner[1]), loops))
+                rec(inner[1], loops)
+                return
+            elif kind == "ArraySubscriptExpr" and len(inner) == 2 and var_of(inner[0]):
+                read(var_of(inner[0]), signed_literal(inner[1]))
+            elif kind == "UnaryOperator" and n.get("opcode") == "*" and inner:
+                e = plain(inner[0])
+                eo = e.get("inner", ())
+                if var_of(e):
+                    read(var_of(e), 0)
+                elif e.get("kind") == "UnaryOperator" and e.get("opcode") in ("++", "--") and eo and var_of(eo[0]):
+                    read(var_of(eo[0]), 0 if e.get("isPostfix", True) else 1)
+                elif e.get("kind") == "BinaryOperator" and e.get("opcode") == "+" and len(eo) == 2 and \
+                        var_of(eo[0]):
+                    read(var_of(eo[0]), signed_literal(eo[1]))
+            elif kind == "MemberExpr" and n.get("isArrow") and inner and var_of(inner[0]):
+                read(var_of(inner[0]), 0)
+            if kind == "ForStmt" and len(inner) == 5:
+                rec(inner[0], loops)
+                rec(inner[1:], loops + (n.get("id"),))
+                loopnode[n.get("id")] = n
+            elif kind in ("WhileStmt", "DoStmt"):
+                rec(inner, loops + (None,))
+            else:
+                for k in kids(n):
+                    rec(k, loops)
+        loopnode = {}
+        rec(fn.get("inner", []), ())
+        for v, ss in sets.items():
+            if len(ss) != 1 or ss[0][0] is None or len(steps.get(v, ())) != 1 or reads.get(v) is None:
+                continue
+            (name, etype, k0), aloops = ss[0]
+            c, sloops, line = steps[v][0]
+            if c <= 0 or etype != ptype[v] or sloops[:len(aloops)] != aloops or reads[v] is None:
+                continue
+            n = 1
+            for lp in sloops[len(aloops):]:
+                t = trips(loopnode[lp]) if lp is not None else None
+                if t is None:
+                    n = None
+                    break
+                n *= t
+            if not n or len(sloops) == len(aloops):
+                continue
+            top = k0 + (n - 1) * c + reads[v]
+            bound(name, top, "evidence", f"a pointer walk ({pname[v]} += {c}, {n} times, from [{k0:#x}]) "
+                                         f"that takes it up to [{top:#x}]", ptype[v], line)
+
     for fn in ast.get("inner", ()):
         if fn.get("kind") == "FunctionDecl":
             scan(fn.get("inner", []), [])
-    return f, (defs, sorted(x for x in indexed if x), tdefs, consts, bounds)
+            walks(fn)
+    return f, (defs, sorted(x for x in indexed if x), tdefs, consts, bounds, sentinels)
 
 
 def _record_layouts(f):
@@ -2854,15 +3202,16 @@ def _hidden_tail_evidence(img, o, el, top, hidden):
     subscript variable is compared with) and those elements' bytes are not all zero; (2) the bytes continue its
     elements: a monotonic run of numbers goes on with steps of the same size, every element of a table of
     pointers or of records has one shape of zero / pointer / other words and the next one(s) have it too, or
-    rows of strings go on with another string row."""
+    rows of strings go on with another string row. `top` is (bytes, why, file, line): how far the code reads."""
     if el is None:
         return None
     base, ds, e, _bounds = el
     n = o[1] // e if e else 0
-    if ds and top is not None and top[0] + 1 > ds[0]:
+    if ds and top is not None and top[0] > o[1]:
         row = o[1] // ds[0]
-        if (top[0] + 1) * row - o[1] <= len(hidden):
-            return f"C code indexes it with {top[1]}: {top[0] + 1:#x} elements, {ds[0]:#x} declared"
+        if top[0] - o[1] <= len(hidden) and any(hidden[:top[0] - o[1]]):
+            return (f"C code indexes it with {top[1]} ({top[2].relative_to(ROOT)}:{top[3]}): "
+                    f"{-(-top[0] // row):#x} elements, {ds[0]:#x} declared")
     if not ds or n < 2 or not any(hidden):
         return None
     lo, hi = 0x80010000, 0x80200000
@@ -2949,8 +3298,9 @@ def data_problems(keys, all_images):
         if d is None:
             return False
         lines, i = lines_of(d["file"]), d["line"] - 2
+        phrases = tuple(DATA_EXCEPTIONS[c] for c in (check,) + _DATA_EXCEPTIONS_ALSO.get(check, ()))
         while i >= 0 and lines[i].lstrip().startswith("//"):
-            if lines[i].lstrip().startswith(DATA_EXCEPTIONS[check]):
+            if lines[i].lstrip().startswith(phrases):
                 return True
             i -= 1
         return False
@@ -2978,17 +3328,18 @@ def data_problems(keys, all_images):
             foreign_targets |= {r[5] for r in m.relocs if img.vram <= r[5] < img.vram + img.size}
             # (D_800AF948_mechanismTables holds overlay addresses as plain words)
             foreign_targets |= {w for _a, w in m.data_words() if img.vram <= w < img.vram + img.size}
-        defs, indexed, const_idx, top_idx = {}, set(), {}, {}
+        defs, indexed, const_recs, top_recs, sent_recs = {}, set(), {}, {}, {}
         for f in files[key]:
-            fd, idx, tdefs, consts, tops = facts[f]
+            fd, idx, tdefs, consts, tops, sents = facts[f]
             for name, qt, line in fd:
                 defs[name] = {"file": f, "line": line, "type": qt, "tdefs": tdefs}
             indexed |= set(idx)
-            for n, k in consts.items():
-                const_idx[n] = max(const_idx.get(n, 0), k)
-            for n, t in tops.items():
-                if t[0] > top_idx.get(n, (-1,))[0]:
-                    top_idx[n] = t
+            for n, ks in consts.items():
+                const_recs.setdefault(n, []).extend((k, use, how, f, line) for (k, use, how), line in ks.items())
+            for n, ts in tops.items():
+                top_recs.setdefault(n, []).extend((t[0], kind, t[1], use, f, t[2]) for (kind, use), t in ts.items())
+            for n, ss in sents.items():
+                sent_recs.setdefault(n, []).extend((op, k, use, f, line) for (op, k, use), line in ss.items())
 
         def where(o):
             d = defs.get(o[2])
@@ -3016,6 +3367,72 @@ def data_problems(keys, all_images):
                     layouts[d["file"]] = _record_layouts(d["file"])
                 bounds = _record_bounds(layouts[d["file"]], d["tdefs"], base, e)
             return base, ds, e, bounds
+
+        def use_size(o, use, f):
+            """The size of the element C file f reads object o's subscripts in (`use`: the subscript's type, as a
+            cast or that file's own extern spells it), or o's declared row size when that is the same type."""
+            el = element(o)
+            if el is None or not el[1]:
+                return None
+            base, ds, _e, _b = el
+            row = o[1] // ds[0]
+            ub, uds = _resolve_type(use, facts[f][2]) if use else (base, ds[1:])
+            if (ub, uds) == (base, ds[1:]):
+                return row
+            sz = _scalar_size(ub)
+            if sz is None and ub.startswith(("struct ", "union ")):
+                if f not in layouts:
+                    layouts[f] = _record_layouts(f)
+                sz = layouts[f].get(ub, [0])[0]
+            if not sz:
+                return row
+            for x in uds:
+                sz *= x
+            return sz
+
+        def reach(o, kinds):
+            """(bytes, why, file, line): the furthest the evidence of `kinds` says C code indexes o, or None."""
+            best = None
+            for top, kind, why, use, f, line in top_recs.get(o[2], ()):
+                u = use_size(o, use, f) if kind in kinds else None
+                if u and (best is None or (top + 1) * u > best[0]):
+                    best = ((top + 1) * u, why, f, line)
+            return best
+
+        def at(f, line):
+            return f"{f.relative_to(ROOT)}:{line}" if line else str(f.relative_to(ROOT))
+
+        def names_in(a, b):
+            """The names of the objects and labels that start in [a, b), or that a lies inside."""
+            out, o2 = [], img.inside(a)
+            if o2:
+                out.append(o2[2])
+            j = bisect.bisect_left(img._sorted_starts, a)
+            while j < len(img._sorted_starts) and img._sorted_starts[j] < b and len(out) < 4:
+                x = img._sorted_starts[j]
+                ns = img.names_at.get(x) or ({img.obj_at[x][2]} if x in img.obj_at else {f"{x:08X}"})
+                out.append("/".join(sorted(ns)))
+                j += 1
+            return out
+
+        def overread(o):
+            """Guard, mask or walk evidence that C code indexes o past its end where no hidden run corroborates
+            it: past the file image (.bss), into a named neighbour, or past the first pointer target."""
+            ev = reach(o, ("evidence",))
+            el = element(o)
+            if ev is None or ev[0] <= o[1] or el is None:
+                return False
+            row = o[1] // el[1][0]
+            n = -(-ev[0] // row)
+            into = names_in(o[0] + o[1], o[0] + ev[0])
+            where_ = ("past the file image (.bss)" if o[0] + o[1] >= img.vram + img.size else "")
+            into = f"into {', '.join(into)}" if into else "into bytes nothing names"
+            report(o, "overread", f"C code indexes it with {ev[1]} ({at(ev[2], ev[3])}): {n:#x} elements, "
+                                  f"{el[1][0]:#x} declared; the {ev[0] - o[1]:#x} bytes after its {o[1]:#x} "
+                                  f"{where_ + ', ' if where_ else ''}{into}: a possible over-read -- declare its "
+                                  f"whole extent, prove the bound (`{DATA_EXCEPTIONS['truncated'].strip()} <why>`), "
+                                  f"or state the original over-read")
+            return True
 
         def check_interior(o, tgt, what):
             el = element(o)
@@ -3113,20 +3530,23 @@ def data_problems(keys, all_images):
             wstop = min(wstop, tsorted[j]) if j < len(tsorted) else wstop
             hidden = img.bytes_at(end, wstop - end)
             if wstop <= end or o[2].startswith("L"):
-                return
-            why = _hidden_tail_evidence(img, o, element(o), top_idx.get(o[2]), hidden)
+                return False
+            why = _hidden_tail_evidence(img, o, element(o), reach(o, ("evidence", "bytemask")), hidden)
             if why:
                 labels = ", ".join(sorted(weak_in(end, wstop))[:3])
                 labels = f"carry only the disassembler's labels ({labels})" if labels else "are named by nothing"
                 report(o, "truncated", f"{why}; the {len(hidden):#x} bytes after its {o[1]:#x} (to {wstop:08X}) "
                                        f"{labels}: declare its whole extent, or say what they are")
+                return True
+            return False
         strong_set = set(strong)
         for o in img.objs:
             end = o[0] + o[1]
             if end >= img.vram + img.size or end in strong_set:
+                overread(o)
                 continue
             if end in img.starts:
-                hidden_tail(o, end)
+                hidden_tail(o, end) or overread(o)
                 continue
             nxt = img.next_start(end)
             body, after = img.bytes_at(o[0], o[1]), img.bytes_at(end, nxt - end)
@@ -3154,15 +3574,51 @@ def data_problems(keys, all_images):
                                        f"label or pointer target) are not all zero and nothing else names or points "
                                        f"into them: declare its whole extent, or say what they are")
                 continue
-            hidden_tail(o, end)
+            hidden_tail(o, end) or overread(o)
         # 3. one element, indexed with a variable
         for o in img.objs:
             d = defs.get(o[2])
             dims = _resolve_type(d["type"], d["tdefs"])[1] if d else []
             if d and o[2] in indexed and dims[:1] == [1]:
                 report(o, "one", f"`{d['type']}` has one element, but C code indexes it with a variable")
-            if d and dims and const_idx.get(o[2], 0) >= dims[0]:
-                report(o, "truncated", f"C code indexes it with [{const_idx[o[2]]}], past its {dims[0]} elements")
+            # a constant subscript or offset past its end, or before its start (`X[-1]`, `X - 4`)
+            for k, use, how, f, line in sorted(const_recs.get(o[2], ())) if d and dims else ():
+                u = use_size(o, use, f)
+                if not u:
+                    continue
+                lo = k * u
+                expr = (f"{o[2]}[{'-' if k < 0 else ''}{abs(k):#x}]" if how == "sub"
+                        else f"{o[2]} {'-' if k < 0 else '+'} {abs(k):#x}")
+                if k < 0:
+                    a = o[0] + lo
+                    o2 = img.inside(a) or img.obj_at.get(a)
+                    nm = "/".join(sorted(img.names_at.get(a, ()))) or (o2[2] + (f"+{a - o2[0]:#x}" if a > o2[0] else "")
+                                                                       if o2 else "")
+                    if nm:
+                        report(o, "named", f"C code reaches {nm} as {expr} ({at(f, line)}), {-lo:#x} bytes "
+                                           f"before its start, through this object's name: name that object")
+                    else:
+                        report(o, "truncated", f"C code reaches {-lo:#x} bytes before its start as {expr} "
+                                               f"({at(f, line)})")
+                elif lo + (u if how == "sub" else 0) > o[1]:
+                    report(o, "truncated", f"C code {'indexes it with' if how == 'sub' else 'points at'} {expr} "
+                                           f"({at(f, line)}), past its {o[1] // u:#x} elements of {u:#x} bytes")
+            # a loop that scans it for an element that ends the loop, which none of its elements is
+            body = img.bytes_at(o[0], o[1])
+            for op, k, use, f, line in sent_recs.get(o[2], ()) if d and dims and len(body) == o[1] else ():
+                u = use_size(o, use, f)
+                if u not in (1, 2, 4) or o[1] % u:
+                    continue
+                ub = _resolve_type(use, facts[f][2])[0]
+                fmt = {1: "b", 2: "h", 4: "i"}[u]
+                if "*" in ub or ub.startswith("unsigned"):
+                    fmt = fmt.upper()
+                vals = struct.unpack(f"<{o[1] // u}{fmt}", body)
+                test = {"!=": lambda v: v != k, "==": lambda v: v == k, "<": lambda v: v < k,
+                        "<=": lambda v: v <= k, ">": lambda v: v > k, ">=": lambda v: v >= k}[op]
+                if all(test(v) for v in vals):
+                    report(o, "truncated", f"the loop at {at(f, line)} runs while `{o[2]}[i] {op} {k}`, from [0], "
+                                           f"and none of its {len(vals)} elements stops it")
     return sorted(set(out))
 
 
@@ -3174,7 +3630,8 @@ def cmd_check_data(args):
     if bad:
         sys.exit(f"check-data: {len(bad)} data definitions to fix (see above)")
     print(f"check-data: {len(keys)} image(s): no C data object is pointed into off its elements, runs a string "
-          f"past its end, is a one-element array indexed with a variable, or is reached through another's name")
+          f"past its end, is a one-element array indexed with a variable, is reached through another's name, or is "
+          f"indexed past its end with no reason given")
 
 
 

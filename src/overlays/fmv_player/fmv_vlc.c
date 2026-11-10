@@ -13,6 +13,9 @@
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
 // in FmvPlayer_Decompress's object, right behind its code: a row of 64 codes per leading-zero count (t = count << 8)
+// Named by offset: the decoder reads (u8 *)(D_80137AB0_vlcCodeTable - 1) + t with t = count << 8 and a leading-zero
+// count of at least 1 (the top bit of the bit buffer is clear on that path), so the row before the table, the end of
+// FmvPlayer_Decompress_801379B0's code, is never read: the base is biased by one row, nothing is reached through it.
 u32 D_80137AB0_vlcCodeTable[][64] = {
     {
         0x14000002, 0x14000002, 0x14000002, 0x14000002, 0x14000002, 0x14000002, 0x14000002, 0x14000002, 0x140003FE,

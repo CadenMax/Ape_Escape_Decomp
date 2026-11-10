@@ -173,7 +173,9 @@ extern void FinalGet_BossStartFight_8013F370(void);
 
 // FinalGetCtl.state (FinalGet_SetBossState_8013F398) values watched in the game (verified.tsv bns.0BC000, level game).
 // Round 19 (experiments/runtime/evidence/exp-r19-fg-nat, exp-r19-fg-hit, exp-r19-fg-p2; fight set up as round 4's S4
-// fg-attack): 1 hovers at its tower point (the only state in which a phase-1 hit counts); 2 a glow closes round it;
+// fg-attack: room 0x57 re-entered through code patched to call Game_Transition 0xB on R1, the boss's init patched past
+// its beaten check, and round 4's code and data holds; cookies held at 5 in all three; in -p2 Spike placed 160 from the boss every 24 frames, the
+// Stun Club swung every 8): 1 hovers at its tower point (the only state in which a phase-1 hit counts); 2 a glow closes round it;
 // 3 it is gone (flash and rings, 30 frames) and moves to another point; 4 it glows in at the new point; 12 the camera
 // closes in and the shot leaves the boss in a flare; 13 the shot falls to the floor, the camera following it; 0x12 a
 // hit (forced contact test, hp 4 -> 3): explosion, then back to 1; 0x15 phase 2 on the floor, moving about, its

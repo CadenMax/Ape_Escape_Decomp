@@ -696,7 +696,8 @@ extern struct Panic D_801FFFFF_heapPanic;
 // 80168E38, game). BOXER0_LOST / BOXER1_LOST: Boxing_UpdateBoxers_80108668 marks boxer k the loser with 0x4000 << k and Boxing_RunMatch_801158F8 reads it; in the
 // game 0xAC00 came with the "Winner BRUNO" banner and 0xEC00 (both) with "Draw" (verified.tsv mini2 8012EF4C /
 // 8012EF68, game). The other bits stay numbers.
-// SPLIT_VIEW (round 20, from the round-19 record experiments/runtime/evidence/exp-r19-box-gameflags): set in exactly
+// SPLIT_VIEW (round 20, from the round-19 record experiments/runtime/evidence/exp-r19-box-gameflags, both boxers made CPU
+// by RAM holds, see the phase set below): set in exactly
 // the frames the screen was split in two views (0x2500 the "BRUNO vs FRANK" introduction, 0x2300 the "INTERVAL"),
 // clear in the full-screen fight (0x200) and the round calls (0x600); Boxing_DrawScene_801027E0 draws the second
 // view only while it is set.
@@ -726,7 +727,8 @@ extern struct Panic D_801FFFFF_heapPanic;
 
 // The phase in bits 8-11 of D_80135D08_gameFlags, a value, not separate bits (Boxing_RunMatch_801158F8 writes it as
 // (gameFlags & 0x10FF) | phase). Round 19, a CPU-vs-CPU championship bout with a screenshot at every change
-// (experiments/runtime/evidence/exp-r19-box-gameflags): 0x500 the split-view "BRUNO vs FRANK" introduction, 0x200
+// (experiments/runtime/evidence/exp-r19-box-gameflags; both boxers made CPU by two RAM holds at Boxing_UpdateBoxers_80108668's
+// entry, gameFlags' upper half at 0x1000 and the word at 0x80146AF8): 0x500 the split-view "BRUNO vs FRANK" introduction, 0x200
 // the round being fought (the clock runs; "FIGHT!"), 0x300 the split-view "INTERVAL" between rounds. 0x600 came with
 // both the "ROUND 1" call and the end of the round, 0x100 before the bout (the ladder screen sets it; no screenshot):
 // 0x600 stays a number; 0x100, 0x400 and 0x800 were named in round 23 (below). VERDICT (round 22): Boxing_RunMatch_801158F8 writes 0xC00

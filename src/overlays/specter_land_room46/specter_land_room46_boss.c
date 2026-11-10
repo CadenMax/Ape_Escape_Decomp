@@ -201,6 +201,8 @@ u8 D_801416B4_crashRing[] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0,
     0, 80, 0, 40, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
+// Named by offset: the boss's death burst spawns &D_80141804_deathRings[-1] three times, the 0x54-byte template
+// before this array: the second half of D_8014175C_hitRing (its bytes 0x54-0xA7).
 RingEffect D_80141804_deathRings[] = {
     {
         { 0 }, -256, 0, 0, 16, 120, 80, -398, 0x7C2C, 8, 0, 47, 59, 3299968, { 0 }, 66308, -320, 110, 90, 30, 0, 0,
