@@ -103,7 +103,7 @@ typedef struct Monkey {
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during hit actions 5 / 0x41; never read for a monkey (runtime: written 0 on every frame of a Stun Club hit, evidence/exp-r19-slide-watch)
+    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during hit actions 5 / 0x41; never read for a monkey (runtime: written 0 on each of its 9 updates after a Stun Club hit, evidence/exp-r19-slide-watch)
     s32 moveY;                  // 0x34 a monkey only zeroes it (Monkey_Init); never read for a monkey
     s32 moveZ;                  // 0x38 as moveX
     SVECTOR dirCopy;              // 0x3C Monkey_Think copies dir here on each pass that gets past its early returns (Monkey_Think_800412D0 in monkey.c) and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json.gz)
@@ -135,7 +135,7 @@ typedef struct Monkey {
     s16 hp;                     // 0x8E hit points: 1000 at spawn and fly start; -300/-400/-500 per attack hit (power 0x10/0x20/0x30), -200 when flying; removed below 0 in room 0x46, a flying monkey crashes at <= 400
     u16 catchFlash;         // 0x90 state-3 (caught) countdown; only ever set to 1 (Monkey_Init), so state 3 ends on its first Think
                             //      frame and Monkey_Draw's catchFlash % 3 blink never runs
-    s16 actionTimer;            // 0x92 per-action frame counter: counts up during hit actions 5 / 0x41 (the monkey does not move: a Stun Club hit held posX/posZ for all 30 frames, evidence/exp-r19-slide-m3) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames)
+    s16 actionTimer;            // 0x92 per-action frame counter: counts up during hit actions 5 / 0x41 (the monkey does not move: a Stun Club hit held posX/posZ for all 30 VSyncs of action 5, evidence/exp-r19-slide-m3, Spike placed beside it) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames, from the code)
     s16 turnSteps;              // 0x94 frames left applying the per-frame turn in mat to dir
     s16 actionTime;         // 0x96 frame counter of the current action when it is not clip-timed: 0 at the start, the action ends once it
                             //      passes actionLen (runtime: every monkey jump counted 0 -> actionLen; evidence/exp-monkey-actiontime.json.gz)

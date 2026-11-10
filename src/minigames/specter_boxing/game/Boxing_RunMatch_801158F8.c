@@ -274,7 +274,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         i = cnt;
         D_80135E1E_round = 4;
         D_80135E1C_clockSeconds = 0;
-        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xD0FF) | 0xC00;
+        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xD0FF) | BOXING_PHASE_VERDICT;
 
         for (k = 0; k < 2; k++) {
             if (D_80135D08_gameFlags & (0x4000 << k)) {

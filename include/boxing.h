@@ -715,9 +715,16 @@ extern struct Panic D_801FFFFF_heapPanic;
 // (experiments/runtime/evidence/exp-r19-box-gameflags): 0x500 the split-view "BRUNO vs FRANK" introduction, 0x200
 // the round being fought (the clock runs; "FIGHT!"), 0x300 the split-view "INTERVAL" between rounds. 0x600 came with
 // both the "ROUND 1" call and the end of the round, 0x100 before the bout (the ladder screen sets it; no screenshot):
-// they stay numbers, as do 0x400 (the attract demo), 0x800 and 0xC00.
+// they stay numbers, as do 0x400 (the attract demo) and 0x800. VERDICT (round 22): Boxing_RunMatch_801158F8 writes 0xC00
+// only after all three rounds ran (code); round 12's exp-l-Q0-bx-dec-close, with the round, clock and round scores held
+// to end the bout on points, recorded 0x8C00 then 0xAC00 and the screen showed "Verdict", then "Winner BRUNO" (steps
+// 16-35). A round-22 CPU-vs-CPU bout to reach 0x800 naturally stopped when the emulator died in round 1
+// (exp-r22-box-bout). 0x200 also stood for 2 VSyncs (ticks 514-515)
+// before the introduction: Boxing_RunGame_80116FCC stores gameFlags = 0x200 (its default case) and Boxing_RunMatch_801158F8
+// then writes 0x500 (from the code), so FIGHT is the phase RunMatch sets, not every 0x200 in the record.
 #define BOXING_PHASE_FIGHT 0x200
 #define BOXING_PHASE_INTERVAL 0x300
 #define BOXING_PHASE_INTRO 0x500
+#define BOXING_PHASE_VERDICT 0xC00
 
 #endif // BOXING_H

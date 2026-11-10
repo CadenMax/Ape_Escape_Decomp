@@ -863,7 +863,7 @@ void ZakoAI_Type2C_UpdateBody_8013ECF8(Zako *z) {
     out->x = pos->x;
     out->y = pos->y + 0x19;
     out->z = pos->z;
-    if (z->state == 2 && !((z->flags.w >> 2) & 1)) {
+    if (z->state == ZAKO_T2C_STATE_ATTACK && !((z->flags.w >> 2) & 1)) {
         start = z->animTable[z->anim].start;
         cur = z->animFrame;
         if (start + 0x10 < cur && cur < start + 0x16) {
@@ -980,7 +980,7 @@ void ZakoAI_Type2C_Init_8013F1D0(Zako *z) {
     if (z->type == 0x2C) {
         z->life = 0xC;
         z->size = 0xF;
-        z->state = 1;
+        z->state = ZAKO_T2C_STATE_WAIT;
         z->posY = z->homeY;
     } else {
         z->life = 4;
@@ -1008,12 +1008,12 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
     }
 
     switch(a->state) {
-    case 1:
+    case ZAKO_T2C_STATE_WAIT:
         Zako_TurnToPlayer_8005698C(a);
 
-        if(!ZakoAI_Type2C_CheckSpikeHit_8013EE1C(a) && !Obj_Countdown_800558AC(a,-1) && Player_WithinXZ_80057114(a->homeX,a->homeZ,0x400)) a->state=2;
+        if(!ZakoAI_Type2C_CheckSpikeHit_8013EE1C(a) && !Obj_Countdown_800558AC(a,-1) && Player_WithinXZ_80057114(a->homeX,a->homeZ,0x400)) a->state=ZAKO_T2C_STATE_ATTACK;
         break;
-    case 2:
+    case ZAKO_T2C_STATE_ATTACK:
         if(!a->anim) {
             a->animFrame++;
             if(a->animFrame<a->animTable[a->anim].end) break;
@@ -1025,7 +1025,7 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
             if(a->animFrame==a->animTable[a->anim].start+16) Obj_PlaySE_80055424(a,0x1A);
 
             if(a->animFrame>=a->animTable[a->anim].end) {
-                a->state=1;
+                a->state=ZAKO_T2C_STATE_WAIT;
                 a->anim=0;
                 a->animFrame=a->animTable[0].start;
                 Obj_Countdown_800558AC(a,60);
@@ -1034,7 +1034,7 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
         break;
     case 3:
         if(a->animFrame>=a->animTable[a->anim].end) {
-            a->state=1;
+            a->state=ZAKO_T2C_STATE_WAIT;
             a->anim=0;
             a->animFrame=a->animTable[0].start;
         }
@@ -1075,7 +1075,7 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
         a->posY+=a->velY;
         if(a->posY>a->homeY) {
             a->posY=a->homeY;
-            a->state=1;
+            a->state=ZAKO_T2C_STATE_WAIT;
             a->anim=0;
             a->animFrame=a->animTable[0].start;
             Obj_PlaySE_80055424(a,0xB7);

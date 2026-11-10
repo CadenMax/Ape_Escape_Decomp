@@ -16,9 +16,10 @@
 #define SEIDS_H
 
 // ---- Spike and the stage ----------------------------------------------------------------------------------------
-// Seen: r16-E3-ta-countdown / r16-E3-race-countdown (Transition_StageStartUpdate_80095110, game).
+// Seen: r16-E3-ta-countdown / r16-E3-race-countdown (Transition_StageStartUpdate_80095110, game): 0x06 twice in the
+// Time Attack record and three times in the race record, 60 VSyncs apart, then 0x07 once 60 VSyncs later.
 #define SE_COUNTDOWN_TICK 0x06      // each step of the race / Time Attack start countdown
-#define SE_COUNTDOWN_END 0x07       // the countdown's end (with Countdown_SetDigit_80098410(1))
+#define SE_COUNTDOWN_END 0x07       // the countdown's end (with Countdown_SetDigit_80098410(1), from the code)
 // Seen: r16-E0-ff-buttons, Spike's state script plays it on the jump take-off (state 8); the code site is
 // Monkey_StartJump_80035A9C (stage kinds 3 / 6 / 8 and room 0x46).
 #define SE_JUMP 0x11
@@ -43,7 +44,9 @@
 #define SE_MISSILE_LAUNCH 0x4C      // EnemyShot_Spawn_80059324, enemy shot type 6 (D_800AF8E0_missileLaunchProfiles)
 
 // ---- Gadgets -------------------------------------------------------------------------------------------------------
-// Monkey Radar loops (Radar_UpdateGadget_80099E50, Gadget_StopSounds_8007A1E0). Seen: r16-E3-radar-aim.
+// Monkey Radar loops (Radar_UpdateGadget_80099E50, Gadget_StopSounds_8007A1E0). Seen: r16-E3-radar-aim, radar in hand in
+// Fossil Field: the right stick held up started 0x26, held down stopped it and started 0x25, released stopped 0x25. The
+// signal-strength test and the pitch are from the code (the record has no strength column).
 #define SE_RADAR_SIGNAL 0x26        // aimed with Radar_SignalStrength_8009A284 > 0; its pitch follows the strength
 #define SE_RADAR_NO_SIGNAL 0x25     // aimed with no signal
 #define SE_STUN_CLUB 0x3D           // StunClub_Update_8009A8E0 loop, player states 0x8A-0x8D with the club in hand

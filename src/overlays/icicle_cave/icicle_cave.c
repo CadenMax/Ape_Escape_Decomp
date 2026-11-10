@@ -721,7 +721,7 @@ void ZakoAI_Type26_CheckHit_8013E554(Zako *z) {
 void ZakoAI_Type26_Emerge_8013E5E4(Zako *z) {
     u16 frame;
 
-    z->state = 3;
+    z->state = ZAKO_T26_STATE_EMERGE;
     z->anim = 1;
     frame = z->animTable[1].start;
     z->velZ = 0;
@@ -770,14 +770,14 @@ void ZakoAI_Type26_Update_8013E778(Zako *a) {
 
     if((a->flags.w>>20)&1) {
         a->flags.w&=~ZAKO_FLAG_KB_DONE;
-        a->state=6;
+        a->state=ZAKO_T26_STATE_BURROW;
         a->anim=0;
         a->animFrame=a->animTable[0].start;
         ZakoAI_Type26_BurrowEffect_8013E528((int)a);
     }
 
     switch(a->state) {
-    case 1:
+    case ZAKO_T26_STATE_UNDERGROUND:
         a->animFrame=a->animTable[a->anim].start;
         Zako_FleePlayer_80055C9C(a,60);
         Zako_WalkSnap_80055480(a);
@@ -787,7 +787,7 @@ void ZakoAI_Type26_Update_8013E778(Zako *a) {
             Zako_EnableCollision_80051DEC(a);
         }
         break;
-    case 3:
+    case ZAKO_T26_STATE_EMERGE:
         a->shadowSize+=5;
 
         if(a->animFrame>=a->animTable[a->anim].end) {
@@ -798,7 +798,7 @@ void ZakoAI_Type26_Update_8013E778(Zako *a) {
         break;
     case 2:
         if(Zako_SeesPlayer_800567D8(a,360,-0x1000,0x800)) {
-            a->state=7;
+            a->state=ZAKO_T26_STATE_FIRE_WINDUP;
             a->anim=4;
             a->animFrame=a->animTable[4].start;
             Obj_PlaySE_80055424(a,0x61);
@@ -811,7 +811,7 @@ void ZakoAI_Type26_Update_8013E778(Zako *a) {
             }
 
             if(a->animFrame>=a->animTable[a->anim].end) {
-                a->state=6;
+                a->state=ZAKO_T26_STATE_BURROW;
                 a->anim=0;
                 a->animFrame=a->animTable[0].start;
             }
@@ -821,26 +821,26 @@ void ZakoAI_Type26_Update_8013E778(Zako *a) {
         Zako_TurnToPlayer_8005698C(a);
 
         if(a->animFrame>=a->animTable[a->anim].end) {
-            a->state=6;
+            a->state=ZAKO_T26_STATE_BURROW;
             a->anim=0;
             a->animFrame=a->animTable[0].start;
             ZakoAI_Type26_BurrowEffect_8013E528((int)a);
         }
         break;
-    case 7:
+    case ZAKO_T26_STATE_FIRE_WINDUP:
         Zako_TurnToPlayer_8005698C(a);
 
         if(a->animFrame>=a->animTable[a->anim].end) {
-            a->state=4;
+            a->state=ZAKO_T26_STATE_SHOOT;
             a->anim=3;
             a->animFrame=a->animTable[3].start;
         }
         break;
-    case 4:
+    case ZAKO_T26_STATE_SHOOT:
         Zako_TurnToPlayer_8005698C(a);
 
         if((a->contact>>28)==CONTACT_ATTACK_LANDED || !Zako_SeesPlayer_800567D8(a,180,0,0x800) || Zako_SeesPlayer_800567D8(a,180,0,0x300)) {
-            a->state=6;
+            a->state=ZAKO_T26_STATE_BURROW;
             a->anim=0;
             a->animFrame=a->animTable[0].start;
             ZakoAI_Type26_BurrowEffect_8013E528((int)a);
@@ -849,34 +849,34 @@ void ZakoAI_Type26_Update_8013E778(Zako *a) {
         break;
     case 5:
         if(Zako_SeesPlayer_800567D8(a,180,0,0x300) || !Zako_SeesPlayer_800567D8(a,180,0,0x800) || !Zako_IsSpikeInBoxXZ_80057084(a,(void *)0x600)) {
-            a->state=6;
+            a->state=ZAKO_T26_STATE_BURROW;
             a->anim=0;
             a->animFrame=a->animTable[0].start;
         }
 
         if(a->animFrame>=a->animTable[a->anim].end) {
             if(Zako_SeesPlayer_800567D8(a,180,0,0x800)) {
-                a->state=4;
+                a->state=ZAKO_T26_STATE_SHOOT;
                 a->anim=3;
                 a->animFrame=a->animTable[3].start;
                 Zako_TurnToPlayer_8005698C(a);
             }
             else {
-                a->state=6;
+                a->state=ZAKO_T26_STATE_BURROW;
                 a->anim=0;
                 a->animFrame=a->animTable[0].start;
                 ZakoAI_Type26_BurrowEffect_8013E528((int)a);
             }
         }
         break;
-    case 6:
+    case ZAKO_T26_STATE_BURROW:
         if(a->shadowSize) a->shadowSize-=5;
         Zako_DisableCollision_80051E54(a);
 
         if(a->animFrame>=a->animTable[a->anim].end) {
             a->shadowSize=0;
             Obj_Countdown_800558AC(a,45);
-            a->state=1;
+            a->state=ZAKO_T26_STATE_UNDERGROUND;
             a->anim=1;
             a->animFrame=a->animTable[1].start;
             Zako_SetRandomDir_80055D48(a,60,0);

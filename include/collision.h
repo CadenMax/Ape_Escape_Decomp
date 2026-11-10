@@ -135,7 +135,8 @@ extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
 // only by Items_Update_80083D88 (its case runs Item_CheckPickup_80078918), the rings by Effect_UpdateRings_8006FF48 and
 // the room-53 shockwave (case: Collision_RingVsPlayer_80077D78), and Spike's shots only by PlayerShots_Update_800857CC
 // (case: Collision_SphereVsBodies_80077F48). The rest: seen in the running game (experiments/runtime/verify/2026-11-08-constants-round17;
-// records experiments/runtime/evidence/exp-r17-coll-*.json.gz, each gadget used and Collision_Set logged): COLLISION_NET from the Time Net
+// records experiments/runtime/evidence/exp-r17-coll-*.json.gz, each gadget put in Spike's hand by a RAM write
+// to the held-gadget byte 800EC392, then used, and Collision_Set logged): COLLISION_NET from the Time Net
 // (Spike's shape; the Water Net shot's own Collision_Set is code-proof, WaterNet_ShotUpdate_8007C72C), COLLISION_PUNCH_FIST / _ARM from MagicPunch_Update_8007A574 (at the glove and halfway along the arm;
 // exp-v-m5-magicpunch-reach); COLLISION_NET_TARGET is the only body type the net can touch (code: Collision_UpdateAttack_800780E8,
 // only type 3 stores the 8 contact; Monkey_CollisionOn_80033028, the Time Station bobbing body, the Final Get second phase);
