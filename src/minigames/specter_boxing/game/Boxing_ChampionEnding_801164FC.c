@@ -104,11 +104,11 @@ void Boxing_ChampionEnding_801164FC(s16 digit) {
             u16 f = D_80135D08_gameFlags;
             u16 a = D_80135D00_frameCount;
             u16 b = D_80135D1A_sceneTimer;
-            f &= 0xDFFF;
+            f &= ~BOXING_GAME_SPLIT_VIEW;
             D_80135D08_gameFlags = f;
             D_80135D00_frameCount = a + 1;
             D_80135D1A_sceneTimer = b + 1;
-            D_80135D08_gameFlags = f & 0xDFDF;
+            D_80135D08_gameFlags = f & ~(BOXING_GAME_DOWN_COUNT | BOXING_GAME_SPLIT_VIEW);
         }
 
         Boxing_StepAnimScript_8010A02C(&D_80146380_boxers[0]);

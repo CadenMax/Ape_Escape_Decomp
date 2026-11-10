@@ -626,10 +626,17 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T16_STATE_FLEE 5               // runs from Spike (1,030 -> 1,813 away)
 #define ZAKO_T16_STATE_JUMP_HOME 9          // when it cannot run farther: one leap back toward its home, then ZAKO_T16_STATE_FLEE
 
-// Type 0x26 in Icicle Cave only (ZakoAI_Type26_Update_8013E778, bns.050800; Monkey Hot Springs' type-0x26 handler is
-// other code), round 22 in room 0x1E, slot 3, with Spike placed 700 from it at load and no input
+// Type 0x26 in Icicle Cave (ZakoAI_Type26_Update_8013E778, bns.050800) and, from round 23, Monkey Hot Springs (below),
+// round 22 in room 0x1E, slot 3, with Spike placed 700 from it at load and no input
 // (experiments/runtime/evidence/exp-r22-z26-near; exp-r22-z26-cam has the camera held on it): 1 -> 3 -> 2 -> 7 -> 4 -> 6
 // -> 1, three times in full. 2 (2 VSyncs each time, not told apart on screen), 5 and 8 (not reached) stay numbers.
+// Round 23: the same names also in Monkey Hot Springs' handler (ZakoAI_Type26_Update_8013FAEC / _Emerge_8013F958,
+// bns.056000, a separate copy whose state code reads the same). Seen in room 0x21, slot 0, Spike placed 700 from it at
+// load, no input, camera held on it (experiments/runtime/evidence/exp-r23-z26m-near): 2 -> 7 -> 4 -> 6 -> 1 -> 3 -> 2 ...
+// through the whole 1200-VSync record, with the same pictures on a stone floor: under the floor in 1 (92 VSyncs), rising out of it
+// in a puff of dust in 3 (58), the cannon pointed in 7 (18), a shot flying toward Spike in 4 (it knocked him down,
+// player state 0x1D, at ticks 480, 734 and 1190), a flash as it sank in 6 (22). Three times 4 lasted only 2 VSyncs
+// (ticks 28, 222, 926) and Spike was not knocked down.
 #define ZAKO_T26_STATE_UNDERGROUND 1        // nothing of it in view (19-92 VSyncs); it moves away from Spike under the snow (code)
 #define ZAKO_T26_STATE_EMERGE 3             // a burst of snow at its spot, then it rises out of the snow and turns (58-59 VSyncs)
 #define ZAKO_T26_STATE_FIRE_WINDUP 7        // points its cannon (18 VSyncs; SE 0x61 from the code)
@@ -645,6 +652,47 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T2C_STATE_WAIT 1               // anim 0 for 122 VSyncs; it attacks again only with Spike within 0x400 of its home (code)
 #define ZAKO_T2C_STATE_ATTACK 2             // anim 0, then anim 1 with its hit sphere (code); the second attack struck Spike
                                             // (its contact kind 6, player state 0x1D at tick 409)
+// Round 23, a type-0x70 child in room 0x1B (Time Attack scene, so its type-0x71 parent is not yet beaten), slot 0, Spike
+// placed 1,200 from it on the floor at load, no input (experiments/runtime/evidence/exp-r23-z70-drop): 6 (y -7866) -> 5
+// at tick 95 (y unchanged) -> 7 at 195 -> 1 at 275. The screenshots show nothing of it (dark, far off), so only 7 is named,
+// from the recorded height; 5 and 6 (both held high, code: 6 waits for the parent, 5 is a random delay) stay numbers.
+#define ZAKO_T2C_STATE_DROP 7               // falls from y -7866 to its home height -4746 (195-274; y grows downward), then
+                                            // ZAKO_T2C_STATE_WAIT
+
+// Type 0x1D in Primitive Beach only (ZakoAI_Type1D_* of bns.044800; Primitive Ocean's copy in bns.046800 was not run),
+// round 23 in room 0x14, slot 0, with Spike placed 200 from it at load, the Stun Club put in his hand by a RAM write
+// and swung (right stick up) after placing him beside it facing it (experiments/runtime/evidence/exp-r23-z1d-club: a swing
+// every 30 VSyncs; exp-r23-z1d-flip: one swing, then Spike placed 1,200 away when it first entered 4); camera held on it
+// in 3-5. 1 and 2 (it walks about; 2 also slides sideways in the code) stay numbers.
+#define ZAKO_T1D_STATE_FLIPPED 3        // the swing struck it with a flash (SE 0x67 from the code) and threw it onto its back
+                                        // (46 VSyncs, ticks 49-94 in -z1d-flip)
+#define ZAKO_T1D_STATE_ON_BACK 4        // lies on its back: to the end of -z1d-club (93-503) with Spike kept 200 away, 4 VSyncs
+                                        // in -z1d-flip once he was 1,200 away (code: it stays while he is within 0x200)
+#define ZAKO_T1D_STATE_RIGHT_ITSELF 5   // springs up, turns over in the air and lands on its feet (99-154), then walks again
+
+// Type 0x1E (the Trick Castle boss, the axe knight of room 0x30; ZakoAI_Type1E_* of bns.062800 only), round 23. Three
+// re-runs of round 4's setups (experiments/runtime/evidence/exp-r23-z1e-fight, -z1e-slam, -z1e-defeat; each record's
+// spec lists every RAM write and hold): from room 0x2D the room-change request was written to reach room 0x30, progress
+// byte 1 written 2 (boss not beaten), Spike held at (0, -1536, 1760) at the boss's Update entry, the search radius
+// written 3072 at CheckAppear so the boss wakes at once, the camera held at a wide view from behind Spike, cookies held
+// at 5; screenshots every 10 VSyncs. -z1e-slam also zeroed the boss's contact and hit result each frame so its touch on
+// Spike never counted; -z1e-defeat wrote life 0 and the damage bit at StartWindUp's entry (no camera hold there).
+// 1 -> 11 -> 10 -> 7 -> 3 -> 2 -> 8 -> 2 -> 7 -> 3 -> 8 ... in -z1e-fight. 9 (the flinch after a hit) was not reached.
+#define ZAKO_T1E_STATE_DORMANT 1        // nothing of it in the arena (round 4's exp-l-S1-boss-beaten, progress byte 1 written
+                                        // 5, stayed 1 for the whole run); here 1 until Spike's held position woke it (tick 248)
+#define ZAKO_T1E_STATE_APPEAR 11        // lightning from the ceiling strikes the floor ahead of Spike, then a flash (248-368)
+#define ZAKO_T1E_STATE_GROW_IN 10       // a rainbow column, then a blue-white column with the knight inside it (369-432)
+#define ZAKO_T1E_STATE_WIND_UP 7        // stands with its axe raised (433-519); the later ones began with anim 0, the walk
+                                        // (1108-1141), then anim 6 (StartWindUp_80140088 is the only setter, code)
+#define ZAKO_T1E_STATE_POWER_UP 3       // lightning from the ceiling onto it, its body flickering and sparks on the axe
+                                        // (520-731; the power timer 239 from tick 646, code: D_80145D24)
+#define ZAKO_T1E_STATE_CHASE 2          // walks at Spike: z 2035 -> 1760 from tick 868 to 950 (Spike held at z 1760)
+#define ZAKO_T1E_STATE_TOUCHED_SPIKE 8  // entered at ticks 750, 1234 and 1718, each the VSync Spike was knocked down
+                                        // (player state 0x1D); the power timer cut to 30, then 0; 118 VSyncs (750-867)
+#define ZAKO_T1E_STATE_AXE_SWING 5      // -z1e-slam: when the power timer ran out (tick 1210) it swung its axe in wide arcs
+                                        // around itself, overhead and down to the floor, until tick 1407
+#define ZAKO_T1E_STATE_DEFEATED 4       // -z1e-defeat (life written 0): from tick 435 it sank down in clouds of dust and was
+                                        // gone; the room's boss event started at tick 570 (roomActState 4)
 
 // Zako.monkeySignal values (Zako_SignalBySpawn_80052CC0's second argument), code-proof: each value has one sender, and the name
 // says only who sent it (monkey.c; senders in verified.tsv); what the enemy does with it is per type.

@@ -121,7 +121,7 @@ void Boxing_UpdateBoxers_80108668(void) {
         }
     }
 
-    if (D_80135D08_gameFlags & 0xC0) {
+    if (D_80135D08_gameFlags & (BOXING_GAME_BOXER0_DOWN | BOXING_GAME_BOXER1_DOWN)) {
         if (D_80135D2C_downTimer != 0) {
             D_80135D2C_downTimer--;
         }
@@ -130,7 +130,7 @@ void Boxing_UpdateBoxers_80108668(void) {
         D_80135D2C_downTimer = 0;
     }
 
-    if ((D_80135D08_gameFlags & 0xD20) == 0x20) {
+    if ((D_80135D08_gameFlags & 0xD20) == BOXING_GAME_DOWN_COUNT) {
         c = D_80135D2C_downTimer;
         if (c >= 0) {
             if (c < 0x1C2) {

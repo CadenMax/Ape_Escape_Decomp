@@ -25,7 +25,7 @@ s16 Boxing_RunDemo_80116B00(void) {
     D_80135E34_menuCursor = 0;
     D_80135E36_menuTimer = 0;
     Boxing_StartCameraOrbit_80110364(0x80);
-    D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xFF) | 0x400;
+    D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xFF) | BOXING_PHASE_DEMO_OPENING;
     i = r;
     Boxing_ResetRound_8010A19C();
     D_80135D1A_sceneTimer = 0;

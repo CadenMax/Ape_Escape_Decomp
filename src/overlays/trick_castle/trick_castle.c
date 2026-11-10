@@ -1458,13 +1458,13 @@ void ZakoAI_Type32_Update_8013FF2C(Zako *z) {
 // ---- Zako type 0x1E -------------------------------------------------------
 
 void ZakoAI_Type1E_StartChase_8014006C(Zako *z) {
-    z->state = 2;
+    z->state = ZAKO_T1E_STATE_CHASE;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
 }
 
 void ZakoAI_Type1E_StartWindUp_80140088(Zako *z, s32 setAnim) {
-    z->state = 7;
+    z->state = ZAKO_T1E_STATE_WIND_UP;
 
     if (setAnim != 0) {
         z->anim = 6;
@@ -1506,7 +1506,7 @@ void ZakoAI_Type1E_TakeHit_801401D4(Zako *z) {
 // about 120 ticks; it is no easier to hit then, and Spike is hurt by the touch whether or not this runs.
 int ZakoAI_Type1E_OnTouchSpike_801401F8(Zako *z) {
     if ((z->contact >> 0x1C) == CONTACT_ATTACK_LANDED) {
-        z->state = 8;
+        z->state = ZAKO_T1E_STATE_TOUCHED_SPIKE;
         z->anim = 0xA;
         z->animFrame = z->animTable[10].start;
         Obj_PlaySE_80055424(z, 0xB5);
@@ -1546,7 +1546,7 @@ void ZakoAI_Type1E_OnDamage_801402D8(Zako *e, s32 idx) {
             return;
         }
 
-        e->state = 4;
+        e->state = ZAKO_T1E_STATE_DEFEATED;
         e->anim = 4;
         e->animFrame = e->animTable[4].start;
     }
@@ -1668,11 +1668,11 @@ void ZakoAI_Type1E_UpdatePower_80140778(Zako *z) {
         ZakoAI_Type1E_PowerArcs_80140610(z, D_80145D24_type1EPowerTimer < 0x1E);
         D_80145D24_type1EPowerTimer -= 1;
 
-        if (z->state != 8) {
+        if (z->state != ZAKO_T1E_STATE_TOUCHED_SPIKE) {
             if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
-                if (z->state != 3) {
+                if (z->state != ZAKO_T1E_STATE_POWER_UP) {
                     D_80145D24_type1EPowerTimer = 0x1F;
-                    z->state = 8;
+                    z->state = ZAKO_T1E_STATE_TOUCHED_SPIKE;
                     z->anim = 0xA;
                     z->animFrame = z->animTable[10].start;
                     Obj_PlaySE_80055424(z, 0xB5);
@@ -1684,7 +1684,7 @@ void ZakoAI_Type1E_UpdatePower_80140778(Zako *z) {
 
         if (D_80145D24_type1EPowerTimer != 0) {
             state = z->state;
-            if ((state == 3) || (state == 8)) {
+            if ((state == ZAKO_T1E_STATE_POWER_UP) || (state == ZAKO_T1E_STATE_TOUCHED_SPIKE)) {
                 ZakoAI_Type1E_FlickerModel_80140554((s32)z);
                 return;
             }
@@ -1828,7 +1828,7 @@ void ZakoAI_Type1E_CheckAppear_80140EE0(Zako *z) {
     if (TrickCastle_BossIntroDone_8013D0C8() != 0) {
         if (TrickCastle_BossDefeated_8013D118() == 0) {
             if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {
-                z->state = 0xB;
+                z->state = ZAKO_T1E_STATE_APPEAR;
                 Obj_Countdown_800558AC(z, 0x3C);
                 ZakoAI_Type1E_SetStrikeCentre_80140530(z);
                 D_80145D20_type1EPhase = 2;
@@ -1868,15 +1868,15 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
     ZakoAI_Type1E_OnTouchSpike_801401F8(z);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T1E_STATE_DORMANT:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
         ZakoAI_Type1E_CheckAppear_80140EE0(z);
         break;
-    case 11:
+    case ZAKO_T1E_STATE_APPEAR:
         ZakoAI_Type1E_AppearEffect_80140B40(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 10;
+            z->state = ZAKO_T1E_STATE_GROW_IN;
             z->anim = 6;
             z->animFrame = z->animTable[z->anim].start;
             Obj_Countdown_800558AC(z, 0x1E);
@@ -1887,7 +1887,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
             Sound_PlaySE_800878D0(8);
         }
         break;
-    case 10:
+    case ZAKO_T1E_STATE_GROW_IN:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].start);
         ZakoAI_Type1E_GrowIn_80140C54(z);
 
@@ -1899,7 +1899,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
             Sound_PlaySE_800878D0(0xC);
         }
         break;
-    case 2:
+    case ZAKO_T1E_STATE_CHASE:
         Zako_MoveTowardPlayer_800555F8(z, ((s32 (*)(Zako *))ZakoAI_Type1E_MoveSpeed_80140358)(z));
         ZakoAI_Type1E_StayInArea_801409AC((s32)z, D_80145D24_type1EPowerTimer);
         ZakoAI_Type1E_StepFrames_8014095C(z, 0x17, 0x39);
@@ -1913,7 +1913,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
 
             t = D_80145D24_type1EPowerTimer;
             if (t == 1) {
-                z->state = 5;
+                z->state = ZAKO_T1E_STATE_AXE_SWING;
                 z->anim = 2;
                 z->animFrame = z->animTable[z->anim].start;
                 D_80145D38_type1ECharged = t;
@@ -1925,7 +1925,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
 
         ZakoAI_Type1E_CheckHit_80140244(z);
         break;
-    case 5:
+    case ZAKO_T1E_STATE_AXE_SWING:
         if (z->countdown != 0) {
             z->countdown--;
         }
@@ -1957,7 +1957,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
             }
         }
         break;
-    case 7:
+    case ZAKO_T1E_STATE_WIND_UP:
         if (z->anim == 0) {
             Zako_MoveTowardPlayer_800555F8(z, ((s32 (*)(Zako *))ZakoAI_Type1E_MoveSpeed_80140358)(z));
             ZakoAI_Type1E_StayInArea_801409AC((s32)z, 0);
@@ -1970,7 +1970,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
                     z->anim = 6;
                     z->animFrame = z->animTable[z->anim].start;
                 } else {
-                    z->state = 3;
+                    z->state = ZAKO_T1E_STATE_POWER_UP;
                     z->anim = 7;
                     z->animFrame = z->animTable[z->anim].start;
                     Obj_Countdown_800558AC(z, 0x3C);
@@ -1979,7 +1979,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
             }
         }
         break;
-    case 3:
+    case ZAKO_T1E_STATE_POWER_UP:
         ZakoAI_Type1E_AxeSparks_801403C0(z);
         D_80145D24_type1EPowerTimer = 0xF0;
         D_80145D20_type1EPhase = 1;
@@ -2012,7 +2012,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
             }
         }
         break;
-    case 8:
+    case ZAKO_T1E_STATE_TOUCHED_SPIKE:
         ZakoAI_Type1E_CheckHit_80140244(z);
 
         if (D_80145D24_type1EPowerTimer != 0) {
@@ -2038,7 +2038,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
             ZakoAI_Type1E_StartWindUp_80140088(z, 1);
         }
         break;
-    case 4:
+    case ZAKO_T1E_STATE_DEFEATED:
         if (z->animFrame == z->animTable[z->anim].start + 0x30) {
             Zako_ShakeCamera_800553EC(z, (void *)CAMERA_SHAKE_LARGE);
             Sound_PlaySE_800878D0(0x79);

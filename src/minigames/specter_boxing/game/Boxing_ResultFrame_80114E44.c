@@ -8,10 +8,10 @@ s32 Boxing_ResultFrame_80114E44(void) {
     Boxing_BeginFrame_801135E8(1);
     ClearOTag(D_80135D90_curOt, 0x400);
     ClearOTag(D_80135D94_curOt2, 0x400);
-    D_80135D08_gameFlags &= 0xDFFF;
+    D_80135D08_gameFlags &= ~BOXING_GAME_SPLIT_VIEW;
     D_80135D00_frameCount++;
     D_80135D1A_sceneTimer++;
-    D_80135D08_gameFlags &= 0xDFDF;
+    D_80135D08_gameFlags &= ~(BOXING_GAME_DOWN_COUNT | BOXING_GAME_SPLIT_VIEW);
 
     for (i = 0; i < 2; i++) {
         if (!(D_80135D08_gameFlags & (0x4000 << i))) {

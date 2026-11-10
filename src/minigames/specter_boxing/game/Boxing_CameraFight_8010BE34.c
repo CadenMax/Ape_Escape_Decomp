@@ -28,8 +28,8 @@ void Boxing_CameraFight_8010BE34(void) {
     f = D_80135D08_gameFlags;
     e = D_80146380_boxers;
 
-    if (f & 0x20) {
-        if ((f & 0x10C0) == 0x10C0) {
+    if (f & BOXING_GAME_DOWN_COUNT) {
+        if ((f & (BOXING_GAME_BOXER0_DOWN | BOXING_GAME_BOXER1_DOWN | BOXING_GAME_VS_MODE)) == (BOXING_GAME_BOXER0_DOWN | BOXING_GAME_BOXER1_DOWN | BOXING_GAME_VS_MODE)) {
             cnt = 2;
             k = 0;
             dz = 0x1388;
@@ -39,7 +39,7 @@ void Boxing_CameraFight_8010BE34(void) {
             cnt = 1;
             dz = 0xED8;
             rx = 0x380;
-            k = f & 0x40;
+            k = f & BOXING_GAME_BOXER0_DOWN;
             k = k == 0;
             D_80135D08_gameFlags = f & ~BOXING_GAME_SPLIT_VIEW;
         }

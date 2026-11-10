@@ -218,12 +218,12 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
 
     switch (mode) {
     default:
-        if (D_80135D08_gameFlags & 0x20) {
+        if (D_80135D08_gameFlags & BOXING_GAME_DOWN_COUNT) {
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
             draw0(body, &D_801360E0_camMatrix, D_80135D90_curOt);
 
-            if ((D_80135D08_gameFlags & 0x10C0) != 0x10C0) {
+            if ((D_80135D08_gameFlags & (BOXING_GAME_BOXER0_DOWN | BOXING_GAME_BOXER1_DOWN | BOXING_GAME_VS_MODE)) != (BOXING_GAME_BOXER0_DOWN | BOXING_GAME_BOXER1_DOWN | BOXING_GAME_VS_MODE)) {
                 drawz(MDL(6), &D_801360E0_camMatrix, D_80135D90_curOt, -0x20);
             }
 
@@ -293,12 +293,12 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
         return;
     }
 
-    if (D_80135D08_gameFlags & 0x20) {
+    if (D_80135D08_gameFlags & BOXING_GAME_DOWN_COUNT) {
         if (D_80135D08_gameFlags & 0x800) {
             if ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20) {
                 Boxing_DrawSprite_80101F00((u32 *)(D_80135D50_hudOt + 0xD), -0x7F60, 0x70, 0xE);
             }
-        } else if ((D_80135D08_gameFlags & 0xD20) == 0x20 && D_80135D2C_downTimer > 0) {
+        } else if ((D_80135D08_gameFlags & 0xD20) == BOXING_GAME_DOWN_COUNT && D_80135D2C_downTimer > 0) {
             Boxing_DrawSpriteList_80101D1C((s16 *)D_8012C514_downSpriteLists[0]);
 
             if ((((s16)D_80135D08_gameFlags << 8) & D_80135D0A_playerFlags & 0xC000) && (D_80135D00_frameCount & 0x18)) {
@@ -306,7 +306,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             }
         }
 
-        if ((D_80135D08_gameFlags & 0x520) == 0x20) {
+        if ((D_80135D08_gameFlags & 0x520) == BOXING_GAME_DOWN_COUNT) {
             a = D_80135D2E_downCount;
             if (a != 0) {
                 j = (a >> 8) * 6;

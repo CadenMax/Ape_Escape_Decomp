@@ -83,6 +83,48 @@
 #define MONKEY_FLAG_TURNED_TO_TARGET 0x2000000  // set only by Monkey_TurnToTarget_8003CC5C, cleared by Monkey_Think each frame
 #define MONKEY_FLAG_TARGET_DETECTED 0x10000000  // written only by Monkey_DetectTarget_800405E4: set when it returns 1
 
+// Round 23 (runtime round 23, records experiments/runtime/evidence/exp-r23-mf-*; one record row per VSync, the game
+// updates every second VSync). Each record's note states its forced setups. Bits 20, 22, 23, 26, 27 and 29 stay
+// numbers (verify/2026-11-15-round23/R0-not-named.md).
+// Bit 18. Code-proof: the only reader is Radar_CanTrackMonkey_8009A25C, and Monkey_SetEdge_8003B694 clears it on an
+// edge with MONKEY_EDGE_NO_RADAR and sets it on any other edge (from the code). The records show it clear while a
+// monkey is on such an edge (exp-r23-mf-06-hide from tick 648; exp-r23-mf-4d-near slots 0 and 2); the radar itself
+// was not used in these runs.
+#define MONKEY_FLAG_RADAR_TRACKABLE 0x40000
+// Bit 19. Set only by Monkey_StartLookAtTarget_800363C4. Seen in Fossil Field (exp-r23-mf-ff-guard: Spike placed 900
+// from the monkey at load, camera held on it): set at tick 130 in action 1, when the lamp value became LAMP_YELLOW; the
+// lamp is yellow in the screenshots from tick 138 to 154 while the monkey ran actions 0x10 and 0x11; at tick 152 the
+// notice (action 7) cleared it and the lamp value became LAMP_RED (red in the screenshot at tick 162). An exec watch
+// put the call at tick 129, from Monkey_Think (exp-r23-mf-ff-guard-w).
+#define MONKEY_FLAG_ON_GUARD 0x80000
+// Bit 21. Set when a hit, a fall or a landing plays SE 0x4E (Monkey_TakeHit_80035BF0, Monkey_StartFall_80035D38,
+// Monkey_Land_80035DF8), which they skip while it is set; Monkeys_Update_80042E38 clears it once the hit reaction is
+// over (from the code). Seen with two Stun Club hits in Fossil Field (exp-r23-mf-ff-club3: the club put in Spike's
+// hand by a RAM write, Spike re-placed beside the monkey every 30 VSyncs and the right stick pushed up): each hit
+// played 0x4E once (exec watch, ticks 23 and 143) and set the bit; it stayed set through actions 5, 0x25 and 6 and was
+// cleared at tick 128, 2 VSyncs after the monkey was back in action 1.
+#define MONKEY_FLAG_HIT_SOUND_PLAYED 0x200000
+// Bit 24. Set by MonkeyAct_Fly_8003CDA4 when a flying monkey's hp is 400 or less; cleared by Monkey_StartFly_8003583C
+// (from the code). Seen in Specter Land room 0x4F with the first flying monkey's hp poked to 400 at load
+// (exp-r23-mf-4f-crash, camera held on it): set at tick 4; the saucer flew to a node trailing black smoke, came down
+// and exploded at tick 144 (Monkey_EndFly, action MONKEY_ACTION_FLY_END, hp back to 1000), and the monkey went on on
+// foot with the bit still set to the end of the record (tick 402).
+#define MONKEY_FLAG_FLY_CRASHING 0x1000000
+// Bit 30. Monkey_Hide_80036B44's flag (see the flags comment in Monkey). Seen in room 0x06 in Time Attack
+// (exp-r23-mf-06-hide: the scene started from the level select with START, no RAM writes, no input, camera held on
+// the monkey): it jumped onto a hanging pot, and at tick 648 it took an edge with MONKEY_EDGE_HIDDEN and the bit was
+// set; the screenshots at 648 and 652 still show it at the pot's mouth, from 656 it is not drawn and the pot's lid is
+// open, and it stayed hidden to the end of the record (tick 734).
+#define MONKEY_FLAG_HIDDEN 0x40000000
+
+// Monkey.edgeFlags / MonkeyEdge.flags bits (round 23; the other bits stay numbers, table in docs/monkeys.md).
+// 0x4000: Monkey_Think hides the monkey while it is on the edge and Monkeys_UpdateNear does not draw it (from the
+// code); seen in exp-r23-mf-06-hide (MONKEY_FLAG_HIDDEN above).
+#define MONKEY_EDGE_HIDDEN 0x4000
+// 0x4000000: Monkey_SetEdge_8003B694 clears MONKEY_FLAG_RADAR_TRACKABLE on it (code-proof; the records show the bit
+// clear on such edges, see above).
+#define MONKEY_EDGE_NO_RADAR 0x4000000
+
 
 // An entry of Monkey.animTable, 8 bytes per animation id (Anim_SampleTable_80014E54).
 typedef struct MonkeyAnim {

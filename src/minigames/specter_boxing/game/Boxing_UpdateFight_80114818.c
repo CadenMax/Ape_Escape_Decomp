@@ -13,7 +13,7 @@ void Boxing_UpdateFight_80114818(void) {
     if (D_80135E4A_notPaused != 0) {
         D_80135D00_frameCount++;
         D_80135D1A_sceneTimer++;
-        D_80135D08_gameFlags &= 0xFFDF;
+        D_80135D08_gameFlags &= ~BOXING_GAME_DOWN_COUNT;
         Boxing_ReadStick_80111120(D_8016A3A0_padBufs[0].lx - 0x80, D_8016A3A0_padBufs[0].ly - 0x80);
         D_80135D6C_leftStickX = D_80135D4C_stickX;
         D_80135D70_leftStickY = D_80135D4E_stickY;

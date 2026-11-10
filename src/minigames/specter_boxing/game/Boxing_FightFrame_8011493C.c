@@ -18,7 +18,7 @@ s32 Boxing_FightFrame_8011493C(void) {
     if (D_80135D0A_playerFlags & 0x8000) {
         D_80135D08_gameFlags |= BOXING_GAME_SPLIT_VIEW;
     } else {
-        D_80135D08_gameFlags &= 0xDFFF;
+        D_80135D08_gameFlags &= ~BOXING_GAME_SPLIT_VIEW;
     }
 
     Boxing_UpdateFight_80114818();

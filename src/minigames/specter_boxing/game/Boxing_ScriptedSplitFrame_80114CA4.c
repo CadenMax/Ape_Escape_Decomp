@@ -11,7 +11,7 @@ s32 Boxing_ScriptedSplitFrame_80114CA4(void) {
     D_80135D08_gameFlags |= BOXING_GAME_SPLIT_VIEW;
     D_80135D00_frameCount++;
     D_80135D1A_sceneTimer++;
-    D_80135D08_gameFlags &= 0xFFDF;
+    D_80135D08_gameFlags &= ~BOXING_GAME_DOWN_COUNT;
     Boxing_StepBothAnimScripts_8010A4E8();
     Boxing_UpdateParticles_80110394();
     Boxing_UpdateVibration_80113188();

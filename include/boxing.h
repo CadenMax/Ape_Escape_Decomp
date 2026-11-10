@@ -709,13 +709,26 @@ extern struct Panic D_801FFFFF_heapPanic;
 #define BOXING_GAME_TRAINING 0x10
 #define BOXING_GAME_BOXER0_LOST 0x4000
 #define BOXING_GAME_BOXER1_LOST 0x8000
+// DOWN bits and DOWN_COUNT (round 23): Boxing_UpdateBoxers_80108668 keeps 0x40 << k set while boxer k's downTimer is
+// running and clears it otherwise; Boxing_UpdateBoxer_80108468 sets 0x20 once a downed boxer's downTimer is below 0x1F5;
+// Boxing_DrawScene_801027E0 then draws the count (from the code). Seen in experiments/runtime/evidence/exp-r23-box-ko2
+// (round 12's championship route, the player's boxer BRUNO given no input; forced: the fight clock held at 0, BRUNO's
+// health and maxHealth written to 0x400 once when the fight started, his damageBuildup written to 0x7000 once at his
+// knock-down so he could not get up; the record's note has the addresses): the CPU's punch knocked BRUNO down at tick
+// 1468 and 0x40 was set with the "DOWN" mark on the health bar; 0x20 followed 51 VSyncs later (tick 1519), and the
+// screenshots from tick 1528 (8 VSyncs apart) show "DOWN!" and "Rotate stick!". 0x80 is the same code for boxer 1, not
+// seen. exp-r23-box-ko (same run without the damageBuildup write) shows 0x40 and 0x20 cleared together when BRUNO got
+// up by himself (ticks 1468-1966).
+#define BOXING_GAME_DOWN_COUNT 0x20
+#define BOXING_GAME_BOXER0_DOWN 0x40
+#define BOXING_GAME_BOXER1_DOWN 0x80
 
 // The phase in bits 8-11 of D_80135D08_gameFlags, a value, not separate bits (Boxing_RunMatch_801158F8 writes it as
 // (gameFlags & 0x10FF) | phase). Round 19, a CPU-vs-CPU championship bout with a screenshot at every change
 // (experiments/runtime/evidence/exp-r19-box-gameflags): 0x500 the split-view "BRUNO vs FRANK" introduction, 0x200
 // the round being fought (the clock runs; "FIGHT!"), 0x300 the split-view "INTERVAL" between rounds. 0x600 came with
 // both the "ROUND 1" call and the end of the round, 0x100 before the bout (the ladder screen sets it; no screenshot):
-// they stay numbers, as do 0x400 (the attract demo) and 0x800. VERDICT (round 22): Boxing_RunMatch_801158F8 writes 0xC00
+// 0x600 stays a number; 0x100, 0x400 and 0x800 were named in round 23 (below). VERDICT (round 22): Boxing_RunMatch_801158F8 writes 0xC00
 // only after all three rounds ran (code); round 12's exp-l-Q0-bx-dec-close, with the round, clock and round scores held
 // to end the bout on points, recorded 0x8C00 then 0xAC00 and the screen showed "Verdict", then "Winner BRUNO" (steps
 // 16-35). A round-22 CPU-vs-CPU bout to reach 0x800 naturally stopped when the emulator died in round 1
@@ -726,5 +739,19 @@ extern struct Panic D_801FFFFF_heapPanic;
 #define BOXING_PHASE_INTERVAL 0x300
 #define BOXING_PHASE_INTRO 0x500
 #define BOXING_PHASE_VERDICT 0xC00
+// KO, DEMO_OPENING, MENU (round 23). KO: Boxing_RunMatch_801158F8 writes 0x800 when a boxer was counted out during a
+// round (from the code); seen in exp-r23-box-ko2 (forced setups above): 0x4860 at tick 2018 (BRUNO's LOST bit, KO, the
+// DOWN bits), the screen then showed "KO!" with the count's "10", and "Winner FRANK" from tick 2176 (screenshots 8
+// VSyncs apart). DEMO_OPENING: Boxing_RunDemo_80116B00 writes 0x400 for its first 100 frames and then clears the phase
+// (from the code); seen with the MINI2 title left alone (exp-r23-box-title-idle, no input, no RAM writes): 0x400 at
+// ticks 2824-2923, the attract demo's opening (the title logo over two boxers in the ring, the camera circling them),
+// then 0 while the demo bout ran. MENU: Boxing_ModeSelect_8010F348 and Boxing_LadderScreen_8010EFBC store gameFlags =
+// 0x100 (from the code); seen in exp-r23-box-route-menus (round 12's route, no RAM writes): 0x100 from tick 95 to 513,
+// with the "SELECT MODE", "SELECT BOXER" and "SBC RANKING" screens; the title menu before it was 0. The (gameFlags &
+// 0x500) == 0x100 tests in Boxing_UpdateBoxer_80108468 and Boxing_UpdateBoxers_80108668 also match the interval (0x300),
+// so they keep the number. 0x600 stays a number (both the round call and the end of a round, round 19).
+#define BOXING_PHASE_MENU 0x100
+#define BOXING_PHASE_DEMO_OPENING 0x400
+#define BOXING_PHASE_KO 0x800
 
 #endif // BOXING_H

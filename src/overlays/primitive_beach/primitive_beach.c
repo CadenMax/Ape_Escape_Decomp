@@ -84,7 +84,7 @@ void PrimitiveBeach_CameraHook_8013D000(CameraActor *actor) {
 // ---- Zako type 0x1D -------------------------------------------------------
 
 void ZakoAI_Type1D_EnterHitState_8013D168(Zako *e) {
-    e->state = 3;
+    e->state = ZAKO_T1D_STATE_FLIPPED;
     e->anim = 1;
     e->animFrame = e->animTable[1].start;
     e->unkA8 = 0x14;
@@ -115,9 +115,9 @@ void ZakoAI_Type1D_CheckHits_8013D1BC(Zako *z) {
             ZakoAI_Type1D_EnterHitState_8013D168(z);
         }
         break;
-    case 3:
-    case 4:
-    case 5:
+    case ZAKO_T1D_STATE_FLIPPED:
+    case ZAKO_T1D_STATE_ON_BACK:
+    case ZAKO_T1D_STATE_RIGHT_ITSELF:
         if (((z->contact >> 28) == CONTACT_HIT_BY_ATTACK) && ((z->flags.b[0] >> 7) == 0)) {
             Zako_TakeHit_80052600(z);
             Zako_PlayHitEffect_80052884(z);
@@ -282,25 +282,25 @@ void ZakoAI_Type1D_Update_8013D67C(Zako *z) {
     case 2:
         ZakoAI_Type1D_Strafe_8013D4AC(z);
         break;
-    case 3:
+    case ZAKO_T1D_STATE_FLIPPED:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 4;
+            z->state = ZAKO_T1D_STATE_ON_BACK;
             z->anim = 2;
             z->animFrame = z->animTable[2].start;
         }
         break;
-    case 4:
+    case ZAKO_T1D_STATE_ON_BACK:
         ZakoAI_Type1D_NearSpikeImmune_8013D444(z);
 
         if (Zako_IsSpikeInBoxXYZ_80057014(z, 0x200) == 0) {
-            z->state = 5;
+            z->state = ZAKO_T1D_STATE_RIGHT_ITSELF;
             z->anim = 3;
             z->animFrame = z->animTable[3].start;
             z->flags.w &= ~0x80;
             z->height = 0x3C;
         }
         break;
-    case 5:
+    case ZAKO_T1D_STATE_RIGHT_ITSELF:
         if (z->animFrame >= z->animTable[z->anim].end) {
             z->state = 1;
             z->anim = 0;

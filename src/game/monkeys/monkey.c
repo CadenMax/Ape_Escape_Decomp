@@ -1371,7 +1371,7 @@ s32 Monkey_StartFly_8003583C(void) {
     D_800B4DC8_curMonkey->flyTime = 0;
     D_800B4DC8_curMonkey->flags.w |= 0x80000000;
     D_800B4DC8_curMonkey->collFlags = -0x4000;
-    D_800B4DC8_curMonkey->flags.w &= 0xFEFFFFFF;
+    D_800B4DC8_curMonkey->flags.w &= ~MONKEY_FLAG_FLY_CRASHING;
     // a fourth argument, the monkey, that Monkey_FindEdge does not take: the bytes pass it
     ((s32 (*)())Monkey_FindEdge_8003B8A0)((s16)D_800B4DC8_curMonkey->nodeHistory[1], (s16)D_800B4DC8_curMonkey->nodeHistory[0], len, D_800B4DC8_curMonkey);
 
@@ -1491,7 +1491,7 @@ void Monkey_TakeHit_80035BF0(s16 act) {
         pos.z = D_800B4DC8_curMonkey->posZ;
         Sound_PlaySEAt_80087AF8(0x4E, (Vec3u *)&pos);
         D_800B4DC8_curMonkey->unk158 = 0x32;
-        D_800B4DC8_curMonkey->flags.w |= 0x200000;
+        D_800B4DC8_curMonkey->flags.w |= MONKEY_FLAG_HIT_SOUND_PLAYED;
     }
 
     hitPos.x = D_800B4DC8_curMonkey->posX;
@@ -1518,7 +1518,7 @@ void Monkey_StartFall_80035D38(void) {
         pos.z = D_800B4DC8_curMonkey->posZ;
         Sound_PlaySEAt_80087AF8(0x4E, (Vec3u *)&pos);
         m->unk158 = 0x32;
-        m->flags.w |= 0x200000;
+        m->flags.w |= MONKEY_FLAG_HIT_SOUND_PLAYED;
     }
 }
 
@@ -1535,7 +1535,7 @@ void Monkey_Land_80035DF8(void) {
         pos.z = D_800B4DC8_curMonkey->posZ;
         Sound_PlaySEAt_80087AF8(0x4E, (Vec3u *)&pos);
         m->unk158 = 0x32;
-        m->flags.w |= 0x200000;
+        m->flags.w |= MONKEY_FLAG_HIT_SOUND_PLAYED;
     }
 }
 
@@ -1685,7 +1685,7 @@ void Monkey_StartIdle_80036320(void) {
     val = Monkey_Rand_80032E50();
     p = D_800B4DC8_curMonkey;
     len = D_800B4DB0_monParams[p->id].idleTime;
-    p->flags.w &= 0xFFF7FFFF;
+    p->flags.w &= ~MONKEY_FLAG_ON_GUARD;
     p->idleWait = (len * 2) - ((val * 2) % len);
 }
 
@@ -1696,7 +1696,7 @@ void Monkey_StartLookAtTarget_800363C4(void) {
     m = D_800B4DC8_curMonkey;
     Monkey_SetAction_80033240(MONKEY_ACTION_IDLE);
     m->idleWait = 0;
-    m->flags.w = m->flags.w | 0x80000;
+    m->flags.w = m->flags.w | MONKEY_FLAG_ON_GUARD;
 }
 
 // Randomly starts action 0x16 or 0x26 (both MonkeyAct_InPlace in docs/monkeys.md, variants not identified); used when Monkey_SelectNode fails and on flag-8 nodes when the target is beyond the node's distance.
@@ -1862,7 +1862,7 @@ void Monkey_StartJumpUp_80036A54(void) {
 
 void Monkey_Hide_80036B44(void) {
     D_800B4DC8_curMonkey->popStep = 0;
-    D_800B4DC8_curMonkey->flags.w = (((D_800B4DC8_curMonkey->flags.w | 0x40000000) & 0xFFFCFFFF) | 0x20000);
+    D_800B4DC8_curMonkey->flags.w = (((D_800B4DC8_curMonkey->flags.w | MONKEY_FLAG_HIDDEN) & 0xFFFCFFFF) | 0x20000);
     Monkey_CollisionOff_80033088();
     Monkey_SpawnPuff_800392BC();
 }
@@ -3335,7 +3335,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
 
     D_800B4DC8_curMonkey->unk154 = -1;
     D_800B4DC8_curMonkey->loopSnd0 = -1;
-    D_800B4DC8_curMonkey->flags.w &= ~0x200000;
+    D_800B4DC8_curMonkey->flags.w &= ~MONKEY_FLAG_HIT_SOUND_PLAYED;
     D_800B4DC8_curMonkey->unk158 = 0;
     D_800B4DC8_curMonkey->loopSnd1 = -1;
     D_800B4DC8_curMonkey->speed = 0xC8;
@@ -3428,7 +3428,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     D_800B4DC8_curMonkey->flags.w &= ~MONKEY_FLAG_TARGET_DETECTED;
     D_800B4DC8_curMonkey->flags.w &= ~0x20000000;
     D_800B4DC8_curMonkey->avoidNode = -1;
-    D_800B4DC8_curMonkey->flags.w &= ~0x40000000;
+    D_800B4DC8_curMonkey->flags.w &= ~MONKEY_FLAG_HIDDEN;
     D_800B4DC8_curMonkey->flags.w &= ~0x80000000;
     D_800B4DC8_curMonkey->flags.w &= ~0x30000;
 
@@ -3760,10 +3760,10 @@ void Monkey_SetEdge_8003B694(s16 from, s16 to) {
         D_800B4DC8_curMonkey->flags.w = D_800B4DC8_curMonkey->flags.w | 0x800000;
     }
 
-    if (D_800B4DC8_curMonkey->edgeFlags & 0x4000000) {
-        D_800B4DC8_curMonkey->flags.w = D_800B4DC8_curMonkey->flags.w & 0xFFFBFFFF;
+    if (D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_NO_RADAR) {
+        D_800B4DC8_curMonkey->flags.w = D_800B4DC8_curMonkey->flags.w & ~MONKEY_FLAG_RADAR_TRACKABLE;
     } else {
-        D_800B4DC8_curMonkey->flags.w = D_800B4DC8_curMonkey->flags.w | 0x40000;
+        D_800B4DC8_curMonkey->flags.w = D_800B4DC8_curMonkey->flags.w | MONKEY_FLAG_RADAR_TRACKABLE;
     }
 }
 
@@ -4219,7 +4219,7 @@ void MonkeyAct_Fly_8003CDA4(void) {
     if (D_800B4DC8_curMonkey->hp <= 400) {
         if (!(D_800B4DC8_curMonkey->flags.b[3] & 1)) {
             D_800B4DC8_curMonkey->action = MONKEY_ACTION_FLY;
-            D_800B4DC8_curMonkey->flags.w |= 0x1000000;
+            D_800B4DC8_curMonkey->flags.w |= MONKEY_FLAG_FLY_CRASHING;
             D_800B4DC8_curMonkey->avoidNode = D_800B4DC8_curMonkey->nodeHistory[0];
             k = Monkey_Rand_80032E50() % D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].openLinkCount;
             r = Monkey_NodeLink_8003388C(D_800B4DC8_curMonkey->nodeHistory[0], k);
@@ -5796,7 +5796,7 @@ void Monkey_Think_800412D0(void) {
         Monkey_TurnToTarget_8003CC5C(0x22);
     }
 
-    if ((D_800B4DC8_curMonkey->edgeFlags & 0x4000) || (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10) ||
+    if ((D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_HIDDEN) || (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10) ||
         D_800B4DC8_curMonkey->action == MONKEY_ACTION_HIDDEN_MOVE) {
         if (!((D_800B4DC8_curMonkey->flags.w >> 30) & 1)) {
             Monkey_Hide_80036B44();
@@ -5929,7 +5929,7 @@ void Monkey_Think_800412D0(void) {
     }
 
     if (((D_800B4DC8_curMonkey->flags.w >> 19) & 1) && !Monkey_IsIdleOrLooking_80033B30()) {
-        D_800B4DC8_curMonkey->flags.w &= ~0x80000;
+        D_800B4DC8_curMonkey->flags.w &= ~MONKEY_FLAG_ON_GUARD;
     }
 
     D_800B4DC8_curMonkey->animId = Monkey_AnimId_80032EA4();
@@ -6108,7 +6108,7 @@ void Monkeys_UpdateNear_80042B88(void) {
     for (i = 0; i < 4; i++) {
         D_800B4DC8_curMonkey = m = D_800E55B0_nearMonkeys[i];
         if (((m->flags.w & 0x40030000) == 0x40020000 && (m->popStep > 0 || m->popStep >= m->actionLen)) ||
-            (s32)m->flags.w < 0 || (m->edgeFlags & 0x4000) || m == 0 || m->state == 2 || Monkey_IsOffscreen_80039404() != 0) {
+            (s32)m->flags.w < 0 || (m->edgeFlags & MONKEY_EDGE_HIDDEN) || m == 0 || m->state == 2 || Monkey_IsOffscreen_80039404() != 0) {
             if (D_800F4410_gameHi.room == ROOM_DIMB1 && D_800B4DC8_curMonkey->loopSnd1 != -1) {
                 Sound_StopLoop_800881A8(0x602D, D_800B4DC8_curMonkey->loopSnd1);
                 D_800B4DC8_curMonkey->loopSnd1 = -1;
@@ -6171,7 +6171,7 @@ s32 Monkeys_Update_80042E38(void) {
         if ((u32)((D_800B4DC8_curMonkey->flags.w >> 21) & 1) == 1) {
             if (D_800B4DC8_curMonkey->state != MONKEY_STATE_ACTIVE || Monkey_IsHitReacting_80033CA0() == 0) {
                 D_800B4DC8_curMonkey->unk154 = -1;
-                D_800B4DC8_curMonkey->flags.w &= ~0x200000;
+                D_800B4DC8_curMonkey->flags.w &= ~MONKEY_FLAG_HIT_SOUND_PLAYED;
             }
         }
 

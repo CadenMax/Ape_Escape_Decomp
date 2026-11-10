@@ -102,7 +102,7 @@ s16 Boxing_ModeSelect_8010F348(s16 initial) {
     D_80135D98_bufIdx = 0;
     D_80135D1A_sceneTimer = 0;
     D_80135D00_frameCount = 0;
-    D_80135D08_gameFlags = 0x100;
+    D_80135D08_gameFlags = BOXING_PHASE_MENU;
     SetDispMask(1);
     D_80135D20_padHeld = -1;
     DrawSync(0);

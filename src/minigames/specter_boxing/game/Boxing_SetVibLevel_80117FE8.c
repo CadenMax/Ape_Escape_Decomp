@@ -53,7 +53,7 @@ s32 func_80118140(void) {
     Boxing_BeginFrame_801135E8(1);
     ClearOTag(D_80135D90_curOt, 0x400);
     ClearOTag(D_80135D94_curOt2, 0x400);
-    D_80135D08_gameFlags &= 0xDFFF;
+    D_80135D08_gameFlags &= ~BOXING_GAME_SPLIT_VIEW;
     Boxing_UpdateFight_80114818();
     Boxing_CameraOrbit_8010BC14();
     Boxing_DrawScene_801027E0(D_80135E4A_notPaused, 2);
@@ -73,11 +73,11 @@ s32 func_801181D0(void) {
         u16 f = D_80135D08_gameFlags;
         u16 a = D_80135D00_frameCount;
         u16 b = D_80135D1A_sceneTimer;
-        f &= 0xDFFF;
+        f &= ~BOXING_GAME_SPLIT_VIEW;
         D_80135D08_gameFlags = f;
         D_80135D00_frameCount = a + 1;
         D_80135D1A_sceneTimer = b + 1;
-        D_80135D08_gameFlags = f & 0xDFDF;
+        D_80135D08_gameFlags = f & ~(BOXING_GAME_DOWN_COUNT | BOXING_GAME_SPLIT_VIEW);
     }
 
     Boxing_StepAnimScript_8010A02C(D_80146380_boxers);

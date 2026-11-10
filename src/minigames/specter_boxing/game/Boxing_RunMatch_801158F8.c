@@ -339,7 +339,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         D_80135E32_championKOs++;
         i = 0;
         D_80135D1A_sceneTimer = 0;
-        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xD0FF) | 0x800;
+        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xD0FF) | BOXING_PHASE_KO;
     lp2:
         if (i == 1 || i == 0xC || i == 0x16 || i == 0x21) {
             Boxing_PlaySE_80112038(0xD);

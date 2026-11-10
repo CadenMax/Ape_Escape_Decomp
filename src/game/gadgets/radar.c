@@ -199,7 +199,7 @@ void Radar_UpdateGadget_80099E50(void) {
     }
 }
 
-// Returns bit 18 of the monkey's flags (+0x248; Monkey_SetEdge clears it on 0x4000000 edges) when its state is 4 (active), else 0; Camera_UpdateRadar ends the radar close-up and Radar_UpdateGadget drops its target when it is 0.
+// Returns bit 18 of the monkey's flags (MONKEY_FLAG_RADAR_TRACKABLE, +0x248; Monkey_SetEdge clears it on MONKEY_EDGE_NO_RADAR edges) when its state is 4 (active), else 0; Camera_UpdateRadar ends the radar close-up and Radar_UpdateGadget drops its target when it is 0.
 s32 Radar_CanTrackMonkey_8009A25C(Monkey *m) {
     s32 ok;
 

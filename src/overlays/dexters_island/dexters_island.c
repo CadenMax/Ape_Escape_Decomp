@@ -1056,7 +1056,7 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
         else if(a->scaleX) a->scaleX--;
         else {
             D_8014389C_childrenAway--;
-            a->state=7;
+            a->state=ZAKO_T2C_STATE_DROP;
             a->anim=4;
             a->animFrame=a->animTable[4].start;
             a->size=15;
@@ -1070,7 +1070,7 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
             a->scaleX=(((D_800AE9D0_rand1=D_800AE9D0_rand1*5+1)>>8)*60)/255;
         }
         break;
-    case 7:
+    case ZAKO_T2C_STATE_DROP:
         a->velY+=4;
         a->posY+=a->velY;
         if(a->posY>a->homeY) {

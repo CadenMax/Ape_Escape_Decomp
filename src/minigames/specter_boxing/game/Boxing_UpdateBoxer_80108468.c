@@ -63,7 +63,7 @@ void Boxing_UpdateBoxer_80108468(Boxer *o) {
             if (o->downTimer < 0x1F5) {
                 Boxing_PoseFromAnim_8010A720(o, o->x, 0, o->z, o->facing, o->fallAngle);
                 Boxing_UpdateBodyPoints_8010B960(o);
-                D_80135D08_gameFlags |= 0x20;
+                D_80135D08_gameFlags |= BOXING_GAME_DOWN_COUNT;
                 return;
             }
         }
