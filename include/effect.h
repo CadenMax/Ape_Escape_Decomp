@@ -143,7 +143,7 @@ struct TransMatrixHalves;
 #define EFFECT_FLASH_BLUE 0x112     // blue flash breaking into glowing dots
 #define EFFECT_FLASH_YELLOW_2 0x113
 #define EFFECT_FLASH_PINK 0x114     // pink flash breaking into glowing dots
-#define EFFECT_FLASH_MULTICOLOUR 0x119 // pink flash breaking into yellow, blue and pink dots (round 21; was _PINK_2)
+#define EFFECT_FLASH_MULTICOLOUR 0x119 // a flash breaking into yellow, blue and pink dots (round 21; was _PINK_2)
 extern void Effect_SpawnFrom_8006974C(s32 id, Vec3s *pos, void *scripts, s16 **table);
 extern void Effect_Spawn_80069918(s32 id, void *pos);
 extern void Effects_Init_80069560(void);

@@ -808,9 +808,9 @@ extern SkiTime D_80179D68_fastestLapTimes[];
 // Round 18: seen in the running game (experiments/runtime/evidence/exp-r18-ski-ski-race-start, raceFlags 0xC0): the LAP TIME / FASTEST LAP HUD and no countdown; the code skips the 3-2-1 (Ski_SkipCountdown_80123660).
 #define SKI_RACE_TIME_TRIAL 0x80
 // Round 20: seen in the running game (experiments/runtime/evidence/exp-r20-ski-decided): with the finished flag
-// (SKI_RACER_FINISHED) written once on the four CPU racers, Ski_UpdateRanking_80104280 set 0x8 on the next frame
-// (rank 2 finished), the unfinished player got racer flag 0x2000, the HUD froze with the "5th" banner, and the race
-// left for the GAME MENU about 250 frames later. The ranking stops updating while it is set.
+// (SKI_RACER_FINISHED) written once on the four CPU racers, 0x8 was set in the same sampled VSync as the finished flags
+// (Ski_UpdateRanking_80104280 sets it once the racer in rankOrder[2], third place, has finished), the unfinished player
+// got racer flag 0x2000, the HUD froze with the "5th" banner, and the race left for the GAME MENU 253 VSyncs later. The ranking stops updating while it is set.
 #define SKI_RACE_CALLED 0x8
 #define SKI_RACE_REPLAY_HUD 0x100
 #define SKI_RACE_CAMERA_MODE_CHANGED 0x200

@@ -272,7 +272,7 @@ u8 D_800A85EC_strNowLoading[] = "\035>F\377\033>038=6\254\254\254";
 s8 D_800A85E8_minigameFiles[] = { 85, 86, 0, 0 };
 ExeHeader D_800B7710_exeHeader;
 // 0x3A tracks: the code below sets the start sector of tracks 4 to 0x39 from six XA files.
-// Pointed into: Sony's libgte code (psyq_8002FC40) reaches its sine table as 0x800A8690 + 2 * angle for large
+// Pointed into: Sony's LIBGTE rcos (0x8002FC40, tools/psyq_names.json) reaches its sine table as 0x800A8690 + 2 * angle for large
 // angles, so the dump's label at 0x800A8690, inside this table, is a folded base address, not an object.
 // Ends here: the 0x10 bytes after it (zeros, then 0x00077350, 0x00450000) are not part of it; no name, pointer or relocation in any image reaches them.
 XaTrack D_800A8610_xaTracks[0x3A] = {

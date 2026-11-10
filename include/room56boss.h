@@ -265,8 +265,8 @@ typedef struct Room56BossFloorPiece {
 // and the green-ringed landing marks of the mortars follow. 1 and 2 (both a flash ring at the body), 3 (both arms
 // raised), 8 and 11 (the arm back up) were seen but not told apart and stay numbers.
 // Round 20 (Spike freed from the scene's leave-stage mode, Stun Club swings at the lowered arm's tip): 12 a blast at
-// the struck arm tip, hp 2 -> 1, then back to 0 (evidence/exp-r20-r56-free, both arms); with both arms at hp 1, the
-// last hit drops the arm, 13 the armless body stands with sparks at both shoulder stumps while the arm lands, 14 the
+// the struck arm tip, hp 2 -> 1, then back to 0 (evidence/exp-r20-r56-free, both arms); with both arms at hp 1 (poked
+// 2 -> 1 at the start of exp-r20-r56-hp1, the hp the first real hits leave), the last hit drops the arm, 13 the armless body stands with sparks at both shoulder stumps while the arm lands, 14 the
 // body's outer pieces fly off in a blast, then phase 2 starts (evidence/exp-r20-r56-hp1).
 #define ROOM56_BOSS_STATE_IDLE 0
 #define ROOM56_BOSS_STATE_BEAMS 4
@@ -281,7 +281,8 @@ typedef struct Room56BossFloorPiece {
 // only). Watched in the game, round 20 (camera held on the boss): 2 the body flashes pink and a beam strikes the floor
 // section Spike stands on (evidence/exp-r20-r56-hp1); 5 the chest hatch is open and the white core shows (exp-r20-r56-hp1);
 // 7 a Stun Club hit on the open core: the body flashes red in a ring blast, hp 3 -> 2 (exp-r20-r56-p2, Spike placed at
-// the core's height); from hp 1 the last hit gives 8 blasts over the body while the drones explode, 9 a white screen
+// the core's height); from hp 1 (exp-r20-r56-p2death: the body's hp poked 3 -> 1 on a scene saved at phase 2's start;
+// exp-r20-r56-p2 reaches hp 1 without a poke) the last hit gives 8 blasts over the body while the drones explode, 9 a white screen
 // flash and the body gone, 10 the empty room, where the update returns at once (exp-r20-r56-p2death). 0, 1, 3, 4 and 6
 // (the body standing between attacks) were seen but not told apart and stay numbers.
 #define ROOM56_BOSS_P2_STATE_BEAM 2

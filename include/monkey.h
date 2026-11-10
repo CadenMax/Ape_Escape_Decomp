@@ -20,9 +20,9 @@
 // Monkey.state values watched in PCSX-Redux (docs/monkeys.md, field 0x7A): 4 while the monkey roams, 3 once it is
 // caught (Monkey_Think_800412D0 sets 3 on a net hit). Round 20 (Fossil Field, 4 monkeys, 3 near slots; Spike placed
 // beside each monkey in turn, evidence/exp-r20-mstates-ff): 0 the monkey that has not been in the near set since the
-// scene loaded (it went 0 -> 4 when Spike came near it); 1 the active monkey left out of the near set, the farthest
+// scene loaded (it went 0 -> 4 when a near-set pass took it in, with Spike 3,128 from it); 1 the active monkey left out of the near set, the farthest
 // from Spike, at each Monkeys_SelectNearest_800426E4 pass (4 -> 1, and back to 4 when Spike came near). A netted
-// monkey vanished and stayed 3 for 600 frames: it leaves the near set, so Monkey_Think_800412D0 never runs its
+// monkey vanished and stayed 3 for 600 VSyncs: it leaves the near set, so Monkey_Think_800412D0 never runs its
 // catchFlash -> 2 step; 2 (empty slot, and how Monkeys_SaveStates_800334E8 saves a caught monkey) stays a number.
 #define MONKEY_STATE_NOT_YET_NEAR 0
 #define MONKEY_STATE_FAR 1
@@ -61,18 +61,21 @@
 #define MONKEY_ACTION_DASH 0x3D         // Monkey_StartDash_800360F8
 #define MONKEY_ACTION_DASH_BRAKE 0x3E   // Monkey_StartDashBrake_8003614C
 #define MONKEY_ACTION_DASH_STOP 0x3F    // Monkey_StartDashStop_80036194
-// Round 18, seen in Fossil Field (experiments/runtime/evidence/exp-r18-m8-front2, r18-m8-club, r18-m8-spin): the calm walk
-// (2, alerted 0), the alerted run after the notice (7 -> 3, alerted 1, chasing Spike); a Stun Club hit: 5 for 30 frames
-// (Monkey_TakeHit_80035BF0), 0x25 for 12 frames, 6 and then a new decision.
+// Round 18, seen in Fossil Field with Spike placed near the monkey (experiments/runtime/evidence/exp-r18-m8-front2,
+// r18-m8-club, r18-m8-spin; counts in VSyncs, the records' rows): the calm walk (2, alerted 0), the alerted run after
+// the notice (7 -> 3, alerted 1; it kept 660-860 from Spike); a Stun Club hit: 5 for 30 VSyncs
+// (Monkey_TakeHit_80035BF0), 0x25 for 12, then 6 to the end of each record (after 6 the code starts
+// Monkey_StartLookAtTarget_800363C4 if calm, else Monkey_Decide_800378E0).
 #define MONKEY_ACTION_WALK 0x02
 #define MONKEY_ACTION_RUN 0x03
 #define MONKEY_ACTION_HIT 0x05
 #define MONKEY_ACTION_GET_UP 0x06
 #define MONKEY_ACTION_KNOCKED_DOWN 0x25
-// Round 19, seen in Fossil Field: a Stun Club spin sphere (attack 0x14, hit power 0x10) gave 0x40, hp 1000 -> 700, for 14
-// frames and then a new decision with no knock-down (evidence/exp-r19-m40-spin); a Magic Punch (attack 0x836, power
-// 0x30) gave 0x41, hp 1000 -> 500, for 15 frames and then 0x25 for 40 frames (evidence/exp-r19-m41-punch). 0x40 is also
-// what a hit sets on an action whose hit response is 1. Attack words per club move: evidence/exp-r19-club-attack-words.
+// Round 19, seen in Fossil Field: a Stun Club spin sphere (attack 0x14, hit power 0x10) gave 0x40, hp 1000 -> 700, for 28
+// VSyncs and then a new decision with no knock-down (evidence/exp-r19-m40-spin, Spike placed beside it); a Magic Punch
+// (attack 0x836, power 0x30; the punch put in Spike's hand by poking heldGadget) gave 0x41, hp 1000 -> 500, for 30
+// VSyncs and then 0x25, still running when the record ends 67 VSyncs later (actionTimer 0x28 in the code)
+// (evidence/exp-r19-m41-punch). 0x40 is also what a hit sets on an action whose hit response is 1. Attack words per club move: evidence/exp-r19-club-attack-words.
 #define MONKEY_ACTION_HIT_LIGHT 0x40
 #define MONKEY_ACTION_HIT_STRONG 0x41
 

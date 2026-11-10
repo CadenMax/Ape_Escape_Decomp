@@ -122,7 +122,7 @@ extern void **Save_GetCoinTable_800963C8(void);
 #ifndef DECLARES_Save_ProgressByte_8009648C
 extern u32 Save_ProgressByte_8009648C(u32 idx);
 #endif
-// A progress byte at 5: the boss or story step is finished (backlog item 39, verify/2026-10-09-ingame-tests-round4: beating the boss sets byte 1 2 -> 5 and the boss stays asleep; all 12 bytes read 5 in the 86.3% save, verify/2026-11-10-constants-round18/P0-progress-bytes.json).
+// A progress byte at 5: the boss or story step is finished (backlog item 39, verify/2026-10-09-ingame-tests-round4: beating the boss (the knight forced to die) sets byte 1 2 -> 5 and the boss stays asleep; in the 86.3% save bytes 0-8 and 10-13 read 5 and byte 9 reads 0, verify/2026-11-10-constants-round18/P0-progress-bytes.json).
 #define SAVE_PROGRESS_DONE 5
 #ifndef DECLARES_Room_EntryShowsHud_80097700
 extern s16 Room_EntryShowsHud_80097700(void);

@@ -177,8 +177,11 @@ extern void FinalGet_BossStartFight_8013F370(void);
 // 3 it is gone (flash and rings, 30 frames) and moves to another point; 4 it glows in at the new point; 12 the camera
 // closes in and the shot leaves the boss in a flare; 13 the shot falls to the floor, the camera following it; 0x12 a
 // hit (forced contact test, hp 4 -> 3): explosion, then back to 1; 0x15 phase 2 on the floor, moving about, its
-// shield worn down while Spike stays near; 0x16 a Stun Club hit with the shield down (hp 5 -> 4): explosion, then it
-// stands still through 0x17-0x19 until the shield comes back. 0xA and 0xE (before the charge, after the shot) and
+// shield worn down while Spike stays near (exp-r19-fg-p2 reached phase 2 with phase 1's hp held at 1, the contact test
+// forced and Phase2Init's shield patched 0xF -> 1; the shield came back at 15 and wore down to 0 on its own, ticks
+// 923-1293); 0x16 a Stun Club hit with the shield down (hp 4 -> 3 at tick 1411, after that unpatched shield wore down;
+// the first, hp 5 -> 4, broke the patched one): explosion, then it stands still through 0x17-0x19 until the shield
+// comes back. 0xA and 0xE (before the charge, after the shot) and
 // 0x17-0x19 were seen but not told apart on screen: they stay numbers.
 #define FINALGET_BOSS_STATE_HOVER 0x01        // hovering at a tower point; phase-1 hits count only here
 #define FINALGET_BOSS_STATE_TELEPORT_OUT 0x02 // a glow closes round the boss

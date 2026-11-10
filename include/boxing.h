@@ -703,7 +703,8 @@ extern struct Panic D_801FFFFF_heapPanic;
 #define BOXING_GAME_SPLIT_VIEW 0x2000
 // VS_MODE (round 21, code-proof): Boxing_RunGame_80116FCC sets 0x1000 only for its arguments 0x1000 and 0x3000, and the
 // only callers pass 0x1000 (Boxing_VsMode_80117D7C, the "VS MODE" row), 0, 0x800 and 0x6000; its readers are the fight
-// camera, the particles, Boxing_InitBoxers_801053FC and Boxing_RunMatch_801158F8's ladder update, which it skips.
+// camera, the particles, Boxing_DrawScene_801027E0 and Boxing_PauseMenu_80115728 (with TRAINING), Boxing_InitBoxers_801053FC
+// and Boxing_RunMatch_801158F8's ladder update, which it skips.
 #define BOXING_GAME_VS_MODE 0x1000
 #define BOXING_GAME_TRAINING 0x10
 #define BOXING_GAME_BOXER0_LOST 0x4000

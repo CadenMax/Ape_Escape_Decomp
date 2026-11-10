@@ -185,8 +185,8 @@ typedef struct KakeruParams {
 
 extern Player D_800EC2A0_player;
 // Player modes: Game.playerMode and Player_SetMode_8007B3D4's argument. Player_Update_800607E0 runs each mode's
-// handler before the normal movement code (docs/player.md, "Player modes"; the vehicles: docs/vehicle.md). Modes 4
-// and 9 are never set.
+// handler before the normal movement code (docs/player.md, "Player modes"; the vehicles: docs/vehicle.md). Mode 4
+// is never set.
 #define PLAYER_MODE_NORMAL 0x0      // the normal movement code
 #define PLAYER_MODE_TANK 0x1        // D_800B4E88_tankRiddenCb (vehicle kind 1)
 #define PLAYER_MODE_SPECTER_RIDE 0x2 // SpecterLand_RidePlayerUpdate_80142808 (specter_land_rooms48_4c), seen in room 0x49
@@ -198,7 +198,7 @@ extern Player D_800EC2A0_player;
 #define PLAYER_MODE_IDLE_ANIM 0xA   // Player_UpdateIdleAnim_80068838
 #define PLAYER_MODE_WARP_IN 0xC     // Player_UpdateWarpIn_80068B3C: arriving in a stage
 #define PLAYER_MODE_WARP_OUT 0xD    // Player_UpdateWarpOut_80068B7C: leaving a stage
-#define PLAYER_MODE_LEAVE_STAGE 0x9 // TRANSITION_LEAVE_STAGE -> Player_SetMode(9) -> state 0x48 on the exit pedestal (seen, exp-r18-p7-leave)
+#define PLAYER_MODE_LEAVE_STAGE 0x9 // TRANSITION_LEAVE_STAGE -> Player_SetMode(9) -> state 0x48 (code; state 0x48 seen on the exit pedestal, exp-r18-p7-leave)
 // Two requests Player_SetMode takes but never stores in Game.playerMode: both set Game.inputLock to INPUT_LOCKED
 // and stop Spike; 0xB also pauses the monkeys, ZAKO and room objects (freezeFlags 0xE). Mode 0 ends both.
 #define PLAYER_MODE_LOCK_FREEZE 0xB // e.g. in-game cutscenes (Cutscene_UpdateInGame_8009B8DC)
@@ -208,7 +208,7 @@ extern Player D_800EC2A0_player;
 // docs/player.md ("States that follow from the lists and the code") proves the behaviour from the transition lists
 // read from the savestate, the code, the game's help text or the running game; round 3 (below) adds states from the
 // in-game test rows of experiments/runtime/verified.tsv. The rest stay numbers: 2 (a light stick tilt, moves very slowly, seen), 0xA (9 continued, seen in
-// experiments/runtime/evidence/exp-r18-p7-air), the hip drop's 0x15-0x17, the other climb (0x39, 0x3B, 0x3C) and segment (0x3E-0x41) states, and the held
+// experiments/runtime/evidence/exp-r18-p7-air with Spike held in the air), the hip drop's 0x15-0x17, the other climb (0x39, 0x3B, 0x3C) and segment (0x3E-0x41) states, and the held
 // gadget's own states 0x80 and up (their meaning depends on the gadget).
 #define PLAYER_STATE_IDLE 0x00          // stick ladder 0 -> 2 -> 3 -> 5; 0 -> 5 seen in PCSX-Redux
 #define PLAYER_STATE_IDLE_HOLDING 0x01  // 0 with a Radar, Magic Punch or RC Car in hand (Player_SwapStateForGadget_80067A7C)
@@ -239,14 +239,15 @@ extern Player D_800EC2A0_player;
 #define PLAYER_STATE_SWIM 0x47          // in water, moving
 #define PLAYER_STATE_LAND_HURT 0x4B     // hurt after a long fall (PlayerAct_Land)
 // Seen in the game, round 18 (experiments/runtime/evidence/exp-r18-p7-*): a zako's hit sphere with collision flags kind
-// 0x100 (the zako's collFlags, Player_HandleContact_80067028). Strength (low byte) below 2 gives 0x1C, 2 and up 0x1B with
+// 0x100 (the zako's collFlags, Player_HandleContact_80067028; held at 0x100-0x103 for the test, exp-r18-p7-cf10*: the
+// Fossil Field zako's own hit gives 0x1B, exp-r18-p7-natural). Strength (low byte) below 2 gives 0x1C, 2 and up 0x1B with
 // the extra knocked-back voice (Player_PlaySE 8); both cost the attack's cookies and the sliding-back animation plays
-// (0x1C ends 8 frames sooner, Spike stays on his feet).
+// (0x1C ends 8 VSyncs sooner, Spike stays on his feet).
 #define PLAYER_STATE_KNOCKED_BACK 0x1B
 #define PLAYER_STATE_STAGGER 0x1C
-#define PLAYER_STATE_LAUNCHED 0x2B      // thrown up by kind 0x400 (the arc from contactKnockback's angle / speed), and off a damaging floor (0x4D)
-#define PLAYER_STATE_LEAVE_STAGE 0x48   // on the exit pedestal, spinning glow effect around Spike (exp-r18-p7-leave; PLAYER_MODE_LEAVE_STAGE)
-#define PLAYER_STATE_JUMP_AIR 0x09      // the airborne part of a jump: 8 -> 9 after 6 frames; passes the apex and, if still airborne after 52 frames, -> 0xA (exp-r18-p7-air)
+#define PLAYER_STATE_LAUNCHED 0x2B      // thrown up by kind 0x400 (the zako's collFlags held at 0x400-0x403, exp-r18-p7-cf40*; the arc from contactKnockback's angle / speed), and (code) off a damaging floor (0x4D)
+#define PLAYER_STATE_LEAVE_STAGE 0x48   // on the exit pedestal, spinning glow effect around Spike (exp-r18-p7-leave, which has no setup note: idle with no input, Spike was moved to the pedestal in one VSync; PLAYER_MODE_LEAVE_STAGE)
+#define PLAYER_STATE_JUMP_AIR 0x09      // the airborne part of a jump: 8 -> 9 after 6 VSyncs, then passes the apex and lands (exp-r18-p7-jump); if still airborne after 52 VSyncs, -> 0xA (exp-r18-p7-air, Spike held up by raising his y)
 // Player_HandleContact's hit reaction, Player_StartHurtEffect_8006C348 and Player_UpdateHurtEffect's kind (hurtKind). Seen by
 // calling Player_StartHurtEffect in the running game (verify/2026-11-10-constants-round18/H0-hurt-tint-pixels.json): kind 1
 // blue-white sparkles and a blue light tint, kind 2 flames and dark smoke, kind 3 electric zigzags.

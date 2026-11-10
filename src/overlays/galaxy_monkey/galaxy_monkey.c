@@ -338,7 +338,7 @@ u8 D_8013EBC4_strHowTo[] = "HOW TO";
 u8 D_8013EBCC_strOption[] = "OPTION";
 u8 D_8013EBD4_strExit[] = "EXIT";
 u8 D_8013EBDC_strExitQ[] = "EXIT?";
-// Ends here: the 0x48 bytes after it (to D_8013F088_glyphWidths) look like strings in the overlay's glyph code;
+// Ends here: the 0x44 bytes after it (to D_8013F088_glyphWidths) look like strings in the overlay's glyph code;
 // no name, pointer or relocation in any image reaches them.
 LoadEntry D_8013F024_loadList[] = {
     { 0x124, 2, 0x80146000 }, { 87, 1, 0x80154000 }, { 88, 0, 0x80154000 }, { 0, -1, 0 },
