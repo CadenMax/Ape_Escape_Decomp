@@ -508,7 +508,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         break;
     case ZAKO_T11_STATE_HOLD:
         if ((s16)ZakoAI_Type11_SticksShaken_8013D000() != 0) {
-            z->state = 4;
+            z->state = ZAKO_T11_STATE_STRUGGLE;
             Obj_PlaySE_80055424(z, SE_ZAKO_TYPE11_SHAKE);
         }
 
@@ -519,7 +519,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
             Obj_Countdown_800558AC(z, 2);
         }
         break;
-    case 4:
+    case ZAKO_T11_STATE_STRUGGLE:
         if ((z->animFrame - z->animTable[z->anim].start) % 10 == 0) {
             Obj_PlaySE_80055424(z, SE_ZAKO_TYPE11_SHAKE);
         }

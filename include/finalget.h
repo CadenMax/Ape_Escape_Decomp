@@ -172,7 +172,23 @@ typedef struct FinalGetDebris {
 extern void FinalGet_BossStartFight_8013F370(void);
 
 // FinalGetCtl.state (FinalGet_SetBossState_8013F398) values watched in the game (verified.tsv bns.0BC000, level game).
-// The others stay numbers.
+// Round 19 (experiments/runtime/evidence/exp-r19-fg-nat, exp-r19-fg-hit, exp-r19-fg-p2; fight set up as round 4's S4
+// fg-attack): 1 hovers at its tower point (the only state in which a phase-1 hit counts); 2 a glow closes round it;
+// 3 it is gone (flash and rings, 30 frames) and moves to another point; 4 it glows in at the new point; 12 the camera
+// closes in and the shot leaves the boss in a flare; 13 the shot falls to the floor, the camera following it; 0x12 a
+// hit (forced contact test, hp 4 -> 3): explosion, then back to 1; 0x15 phase 2 on the floor, moving about, its
+// shield worn down while Spike stays near; 0x16 a Stun Club hit with the shield down (hp 5 -> 4): explosion, then it
+// stands still through 0x17-0x19 until the shield comes back. 0xA and 0xE (before the charge, after the shot) and
+// 0x17-0x19 were seen but not told apart on screen: they stay numbers.
+#define FINALGET_BOSS_STATE_HOVER 0x01        // hovering at a tower point; phase-1 hits count only here
+#define FINALGET_BOSS_STATE_TELEPORT_OUT 0x02 // a glow closes round the boss
+#define FINALGET_BOSS_STATE_VANISHED 0x03     // gone (flash and rings), then moved to another point
+#define FINALGET_BOSS_STATE_TELEPORT_IN 0x04  // glows in at the new point
+#define FINALGET_BOSS_STATE_FIRE 0x0C         // camera close-up, the shot leaves the boss
+#define FINALGET_BOSS_STATE_SHOT_FALL 0x0D    // the fired shot falls to the floor
+#define FINALGET_BOSS_STATE_HIT 0x12          // hit in phase 1: explosion, hp - 1
+#define FINALGET_BOSS_STATE_P2_ROAM 0x15      // phase 2: moves about the floor, shield up or worn down
+#define FINALGET_BOSS_STATE_P2_HIT 0x16       // phase 2: hit with the shield down, explosion, hp - 1
 #define FINALGET_BOSS_STATE_CHARGE 0x0B       // the charge lines pulled into the boss (FinalGet_ChargeLinesSpawn)
 #define FINALGET_BOSS_STATE_FALL 0x13         // the hit boss falls and crashes
 #define FINALGET_BOSS_STATE_PHASE2_START 0x14 // phase 2 begins; `state >= 0x14` is the phase-2 test

@@ -257,4 +257,18 @@ typedef struct Room56BossFloorPiece {
 #define ROOM56_DRONE_STATE_CHARGE 5
 #define ROOM56_DRONE_STATE_FIRED 6
 
+// Room56BossCtl.state in phase 1 only (phase 2 reuses the numbers; these names are applied in the phase-1 functions
+// and the phase-1 half of the camera hook). Watched in the game, round 19 (experiments/runtime/evidence/
+// exp-r19-r56-camswing, camera held on the boss; the fight started by calling SpecterLand_Room56Boss_StartFight_80140A20
+// once): 0 the body stands still between attacks; 4 an arm fires pink beams down at the floor; 10 that arm then stays
+// lowered with a ring at its tip; 6 an arm is raised with blue-green zaps round its tip; 7 white shots fly up off it,
+// and the green-ringed landing marks of the mortars follow. 1 and 2 (both a flash ring at the body), 3 (both arms
+// raised), 8 and 11 (the arm back up) were seen but not told apart; 12-14 need arm hits, which this run did not land
+// (Spike stayed in the scene's door state 0x48). They stay numbers.
+#define ROOM56_BOSS_STATE_IDLE 0
+#define ROOM56_BOSS_STATE_BEAMS 4
+#define ROOM56_BOSS_STATE_MORTAR_CHARGE 6
+#define ROOM56_BOSS_STATE_MORTAR_LAUNCH 7
+#define ROOM56_BOSS_STATE_ARM_DOWN 0xA
+
 #endif

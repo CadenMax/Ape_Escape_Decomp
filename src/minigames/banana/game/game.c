@@ -610,17 +610,17 @@ void Banana_GameCheckStep_80106090(BananaGame *o) {
         switch (e2->prev) {
         case BANANA_ARM_INPUT_SHAKE:
             break;
-        case 2:
+        case BANANA_ARM_INPUT_TURN_CCW:
             if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == 2) {
                 o->hi.match[i] |= BANANA_MATCH_MOVE;
             }
             break;
-        case 3:
+        case BANANA_ARM_INPUT_TURN_CW:
             if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == 3) {
                 o->hi.match[i] |= BANANA_MATCH_MOVE;
             }
             break;
-        case 4:
+        case BANANA_ARM_INPUT_MOVE:
             if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == 1) {
                 o->hi.match[i] |= BANANA_MATCH_MOVE;
             }

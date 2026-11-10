@@ -700,4 +700,14 @@ extern struct Panic D_801FFFFF_heapPanic;
 #define BOXING_GAME_BOXER0_LOST 0x4000
 #define BOXING_GAME_BOXER1_LOST 0x8000
 
+// The phase in bits 8-11 of D_80135D08_gameFlags, a value, not separate bits (Boxing_RunMatch_801158F8 writes it as
+// (gameFlags & 0x10FF) | phase). Round 19, a CPU-vs-CPU championship bout with a screenshot at every change
+// (experiments/runtime/evidence/exp-r19-box-gameflags): 0x500 the split-view "BRUNO vs FRANK" introduction, 0x200
+// the round being fought (the clock runs; "FIGHT!"), 0x300 the split-view "INTERVAL" between rounds. 0x600 came with
+// both the "ROUND 1" call and the end of the round, 0x100 before the bout (the ladder screen sets it; no screenshot):
+// they stay numbers, as do 0x400 (the attract demo), 0x800 and 0xC00.
+#define BOXING_PHASE_FIGHT 0x200
+#define BOXING_PHASE_INTERVAL 0x300
+#define BOXING_PHASE_INTRO 0x500
+
 #endif // BOXING_H

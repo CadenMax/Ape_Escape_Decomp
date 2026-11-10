@@ -63,6 +63,12 @@
 #define MONKEY_ACTION_HIT 0x05
 #define MONKEY_ACTION_GET_UP 0x06
 #define MONKEY_ACTION_KNOCKED_DOWN 0x25
+// Round 19, seen in Fossil Field: a Stun Club spin sphere (attack 0x14, hit power 0x10) gave 0x40, hp 1000 -> 700, for 14
+// frames and then a new decision with no knock-down (evidence/exp-r19-m40-spin); a Magic Punch (attack 0x836, power
+// 0x30) gave 0x41, hp 1000 -> 500, for 15 frames and then 0x25 for 40 frames (evidence/exp-r19-m41-punch). 0x40 is also
+// what a hit sets on an action whose hit response is 1. Attack words per club move: evidence/exp-r19-club-attack-words.
+#define MONKEY_ACTION_HIT_LIGHT 0x40
+#define MONKEY_ACTION_HIT_STRONG 0x41
 
 // Monkey.flags.w bits written by one function only, code-proof (monkey.c; names verified): the rest stay numbers.
 #define MONKEY_FLAG_TURNED_TO_TARGET 0x2000000  // set only by Monkey_TurnToTarget_8003CC5C, cleared by Monkey_Think each frame
@@ -88,7 +94,7 @@ typedef struct Monkey {
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during the hit slide; never read for a monkey
+    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during hit actions 5 / 0x41; never read for a monkey (runtime: written 0 on every frame of a Stun Club hit, evidence/exp-r19-slide-watch)
     s32 moveY;                  // 0x34 a monkey only zeroes it (Monkey_Init); never read for a monkey
     s32 moveZ;                  // 0x38 as moveX
     SVECTOR dirCopy;              // 0x3C Monkey_Think copies dir here on each pass that gets past its early returns (Monkey_Think_800412D0 in monkey.c) and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json.gz)
@@ -120,7 +126,7 @@ typedef struct Monkey {
     s16 hp;                     // 0x8E hit points: 1000 at spawn and fly start; -300/-400/-500 per attack hit (power 0x10/0x20/0x30), -200 when flying; removed below 0 in room 0x46, a flying monkey crashes at <= 400
     u16 catchFlash;         // 0x90 state-3 (caught) countdown; only ever set to 1 (Monkey_Init), so state 3 ends on its first Think
                             //      frame and Monkey_Draw's catchFlash % 3 blink never runs
-    s16 actionTimer;            // 0x92 per-action frame counter: counts up in the hit slide (5/0x41) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames)
+    s16 actionTimer;            // 0x92 per-action frame counter: counts up during hit actions 5 / 0x41 (the monkey does not move: a Stun Club hit held posX/posZ for all 30 frames, evidence/exp-r19-slide-m3) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames)
     s16 turnSteps;              // 0x94 frames left applying the per-frame turn in mat to dir
     s16 actionTime;         // 0x96 frame counter of the current action when it is not clip-timed: 0 at the start, the action ends once it
                             //      passes actionLen (runtime: every monkey jump counted 0 -> actionLen; evidence/exp-monkey-actiontime.json.gz)

@@ -608,7 +608,7 @@ void Boxing_UpdateBoxers_80108668(void) {
             }
 
             if (p->downTimer != 0) {
-                if ((D_80135D08_gameFlags & 0xF00) == 0x200) {
+                if ((D_80135D08_gameFlags & 0xF00) == BOXING_PHASE_FIGHT) {
                     p->downTimer--;
                     if (p->downTimer == 0) {
                         D_80135D2E_downCount = 0x932;

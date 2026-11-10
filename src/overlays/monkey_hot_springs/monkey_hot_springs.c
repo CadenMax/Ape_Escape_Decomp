@@ -75,7 +75,7 @@ s32 ZakoAI_Type09_CheckHit_8013D100(Zako *o) {
         return 0;
     }
 
-    o->state = 6;
+    o->state = ZAKO_T09_STATE_KNOCKED_BACK;
     o->anim = 6;
     o->animFrame = o->animTable[6].start;
     o->velY = -0x78;
@@ -522,7 +522,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 6:
+    case ZAKO_T09_STATE_KNOCKED_BACK:
         if (z->animFrame == z->animTable[z->anim].end && z->anim != 7) {
             z->anim = 7;
             z->animFrame = z->animTable[z->anim].start;

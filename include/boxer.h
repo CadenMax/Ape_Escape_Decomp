@@ -101,11 +101,11 @@ typedef struct Boxer {
     s16 hitsTaken;          // 0x048 +1 per hit landed on this boxer
     s32 health;             // 0x04C 0x4000 = full; a knock-down when it or maxHealth goes below 0 (both clamp to 0 unless gameFlags & 0x200)
     s32 maxHealth;          // 0x050 health regenerates up to this; it regenerates toward 0x4000
-    MATRIX bones[14];       // 0x054 bone matrices (Boxing_PoseFromAnim_8010A720, Boxing_PoseFromIK_8010AD80); 2 = the bone of bone2Point (Boxing_ApplyHeadHit_80108280 reads its rotation), 5 / 6 = gloves, 11 / 12 = feet
+    MATRIX bones[14];       // 0x054 bone matrices (Boxing_PoseFromAnim_8010A720, Boxing_PoseFromIK_8010AD80); 2 = the head (runtime: moving bones[2] at draw time moves only the head on both boxers, evidence/exp-r19-boxer-bone-shift, exp-r19-boxer1-bone-shift; Boxing_ApplyHeadHit_80108280 reads its rotation), 5 / 6 = gloves, 11 / 12 = feet
     SVECTOR pose[17];       // 0x214 pose input for Boxing_PoseFromIK_8010AD80 (joint angles and IK targets); pose[0] = root rotation, pose[1] = root offset
     MATRIX bodyMat;         // 0x29C yaw rotation of the body
     MATRIX bodyMatInv;      // 0x2BC its transpose (world to body space)
-    SVECTOR bone2Point[2];  // 0x2DC bones[2] plus D_8012CE34_bodyPointOffsets[0] [this frame, last frame] (Boxing_UpdateBodyPoints_8010B960); the opponent's glove hits on it cost health (named by the bone: that bone 2 is the head has not been seen in the game)
+    SVECTOR bone2Point[2];  // 0x2DC bones[2] plus D_8012CE34_bodyPointOffsets[0] [this frame, last frame] (Boxing_UpdateBodyPoints_8010B960); the opponent's glove hits on it cost health; bone 2 is the head (runtime, see bones)
     SVECTOR glove[2][2];    // 0x2EC glove hit points [left, right][this frame, last frame]
     SVECTOR rootPos;        // 0x30C bones[0] translation
     SVECTOR feet[2];        // 0x314 x / z under bones 11 / 12; the shadows are drawn here
@@ -166,7 +166,7 @@ typedef struct Boxer {
     u8 *anim;               // 0x3B0 current animation (D_80135D84_anims)
     s16 animFrame;          // 0x3B4
     u16 *animScript;        // 0x3B8 animation script (Boxing_StartAnimScript_8010A3CC)
-    s16 altBone2Index;      // 0x3BC set by animScript command 0x80xx; nonzero = 1-based index into D_80135D24_altBoneVerts of alternate vertices that Boxing_DrawBoxer_80101620 draws for bone 2 when its useAltBone2 is set (named by the bone: that bone 2 is the head has not been seen in the game)
+    s16 altBone2Index;      // 0x3BC set by animScript command 0x80xx; nonzero = 1-based index into D_80135D24_altBoneVerts of alternate vertices that Boxing_DrawBoxer_80101620 draws for bone 2, the head (runtime, see bones), when its useAltBone2 is set
     BoxerFT4 shadow[2][8];  // 0x3C0 [buffer][viewport * 4 + foot * 2 + half]
     BoxerDrMode shadowMode[2][4]; // 0x640 [buffer][viewport * 2 + foot]
     BoxerFT4 lowHealthEffect[2][2];   // 0x6A0 [buffer][viewport], drawn at bones[13] when down or health < 0x1800

@@ -96,7 +96,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
                 o->input[idx].cnt = 2;
             }
         } else if (!D_80118CD4_armStill[idx]) {
-            o->input[idx].state = 4;
+            o->input[idx].state = BANANA_ARM_INPUT_MOVE;
             o->input[idx].dir2 = dir;
             o->input[idx].flag = 0;
         }
@@ -104,7 +104,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
         D_80118CD0_armMoved[idx] = 0;
         o->input[idx].dir = dir;
         break;
-    case 4:
+    case BANANA_ARM_INPUT_MOVE:
         D_80118CD0_armMoved[idx] = 1;
 
         if (dir != o->input[idx].dir && mag > 0x1000) {
@@ -114,15 +114,15 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
             next = o->input[idx].dir + 1 < 9 ? o->input[idx].dir + 1 : 1;
 
             if (prev == dir) {
-                o->input[idx].state = 2;
+                o->input[idx].state = BANANA_ARM_INPUT_TURN_CCW;
             } else if (next == dir) {
-                o->input[idx].state = 3;
+                o->input[idx].state = BANANA_ARM_INPUT_TURN_CW;
             }
         }
 
         o->input[idx].dir = dir;
         break;
-    case 2:
+    case BANANA_ARM_INPUT_TURN_CCW:
         {
         Ent *e;
         u8 prev;
@@ -132,7 +132,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
             prev = e->in.dir - 1 > 0 ? e->in.dir - 1 : 8;
             f = mag > 0x1000;
             if (!f || prev != dir) {
-                e->in.state = 4;
+                e->in.state = BANANA_ARM_INPUT_MOVE;
                 e->in.dir2 = dir;
                 e->in.flag = 0;
             } else if (e->in.dir2 == prev) {
@@ -143,7 +143,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
 
         o->input[idx].dir = dir;
         break;
-    case 3:
+    case BANANA_ARM_INPUT_TURN_CW:
         {
         Ent *e;
         u8 next;
@@ -153,7 +153,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
             next = e->in.dir + 1 < 9 ? e->in.dir + 1 : 1;
             f = mag > 0x1000;
             if (!f || next != dir) {
-                e->in.state = 4;
+                e->in.state = BANANA_ARM_INPUT_MOVE;
                 e->in.dir2 = dir;
                 e->in.flag = 0;
             } else if (e->in.dir2 == next) {
@@ -166,7 +166,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
         break;
     case BANANA_ARM_INPUT_SHAKE:
         if (!D_80118CD4_armStill[idx]) {
-            o->input[idx].state = 4;
+            o->input[idx].state = BANANA_ARM_INPUT_MOVE;
             o->input[idx].dir2 = dir;
             o->input[idx].flag = 0;
             o->input[idx].jx = 0;

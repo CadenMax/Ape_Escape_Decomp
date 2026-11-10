@@ -74,7 +74,7 @@ s16 Boxing_RunMatch_801158F8(void) {
     D_80135E4A_notPaused = 1;
     D_80135E34_menuCursor = 0;
     D_80135E36_menuTimer = 0;
-    D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | 0x500;
+    D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | BOXING_PHASE_INTRO;
     i = 0;
     Boxing_ResetBoxerAnims_8010A254();
     r = Boxing_Rand_80111D38() & 0x1FF;
@@ -113,7 +113,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         D_80135E36_menuTimer = 0;
 
         if (D_80135E1E_round != 0) {
-            D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | 0x300;
+            D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | BOXING_PHASE_INTERVAL;
             i = 0;
             Boxing_ResetBoxerAnims_8010A254();
             D_80135D1A_sceneTimer = 0;
@@ -172,7 +172,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         D_80135E1C_clockSeconds = 0;
         D_80135E44_secondFrames = 0x32;
         D_80135D1A_sceneTimer = 0;
-        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | 0x200;
+        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0x10FF) | BOXING_PHASE_FIGHT;
 
         for (;;) {
             if (Boxing_FightFrame_8011493C() == 0) {

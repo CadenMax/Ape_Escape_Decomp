@@ -542,7 +542,7 @@ void FinalGet_BossInit_8013DA10(void) {
         p->height = 0x320;
     }
 
-    FinalGet_SetBossState_8013F398(1);
+    FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_HOVER);
     FinalGet_ShockwaveClear_8013E020();
     FinalGet_ChunksClear_8013D33C();
     FinalGet_FloorDebrisClear_801407BC();
@@ -630,16 +630,16 @@ void FinalGet_BossDrawScaled_8013DDC4(FinalGetBoss *self) {
             scale[0] = 0x1800;
             scale[1] = 0x1800;
             scale[2] = 0x1800;
-        } else if (D_80142320_bossCtl.state == 2) {
+        } else if (D_80142320_bossCtl.state == FINALGET_BOSS_STATE_TELEPORT_OUT) {
             scale[0] = 0x2000 - (D_80142320_bossCtl.timer << 8);
             scale[1] = 0x2000 + (D_80142320_bossCtl.timer << 8);
             scale[2] = 0x2000 - (D_80142320_bossCtl.timer << 8);
-        } else if (D_80142320_bossCtl.state == 4) {
+        } else if (D_80142320_bossCtl.state == FINALGET_BOSS_STATE_TELEPORT_IN) {
             w = (D_80142320_bossCtl.timer << 8) + 0x400;
             scale[0] = w;
             scale[1] = 0x8000 - (D_80142320_bossCtl.timer << 10);
             scale[2] = w;
-        } else if (D_80142320_bossCtl.state == 3) {
+        } else if (D_80142320_bossCtl.state == FINALGET_BOSS_STATE_VANISHED) {
             if (D_80142320_bossCtl.timer >= 8) {
                 return;
             }
@@ -864,7 +864,7 @@ s32 FinalGet_CameraFollow_8013E4B4(s32 cam) {
         sp->x = D_800EC2A0_player.posX - dir[0] / 4;
         sp->z = D_800EC2A0_player.posZ - dir[2] / 4;
 
-        if (D_80142320_bossCtl.state == 0xC) {
+        if (D_80142320_bossCtl.state == FINALGET_BOSS_STATE_FIRE) {
             sp->x = obj->posX - ((dir[0] * 225) >> 10);
             sp->y = obj->posY - 0x5F4;
             sp->z = obj->posZ - ((dir[2] * 225) >> 10);
@@ -1140,7 +1140,7 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
 // the only code that clears that flag (the in-game records forced the boss active with a BossInit patch instead).
 void FinalGet_BossStartFight_8013F370(void) {
     D_80142320_bossCtl.inactive = 0;
-    FinalGet_SetBossState_8013F398(1);
+    FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_HOVER);
 }
 
 void FinalGet_SetBossState_8013F398(s8 state) {
@@ -1207,7 +1207,7 @@ void FinalGet_BossUpdate_8013F464(void) {
     }
 
     switch (D_80142320_bossCtl.state) {
-    case 1:
+    case FINALGET_BOSS_STATE_HOVER:
         FinalGet_SetBossAnim_8013F3A4(o, 0);
 
         if (o->idleMode == 0) {
@@ -1219,7 +1219,7 @@ void FinalGet_BossUpdate_8013F464(void) {
         } else if (o->idleTimer != 0) {
             if (--o->idleTimer == 0) {
                 o->idleMode--;
-                FinalGet_SetBossState_8013F398(2);
+                FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_TELEPORT_OUT);
                 FinalGet_SetBossAnim_8013F3A4(o, 7);
                 o->animHold = 1;
                 D_80142320_bossCtl.timer = 0;
@@ -1238,16 +1238,16 @@ void FinalGet_BossUpdate_8013F464(void) {
             }
         }
         break;
-    case 2:
+    case FINALGET_BOSS_STATE_TELEPORT_OUT:
         if (++D_80142320_bossCtl.timer >= 0xC) {
             FinalGet_EffectBurst_8013DFB0((s32)&D_80142310_bossCenter);
-            FinalGet_SetBossState_8013F398(3);
+            FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_VANISHED);
             Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &D_80142310_bossCenter);
             D_80142320_bossCtl.timer = 0;
             Effect_SpawnRings_800702E4(&D_80142310_bossCenter, (RingEffect *)D_801420AC_burstRing, 2, 6, 0);
         }
         break;
-    case 3:
+    case FINALGET_BOSS_STATE_VANISHED:
         if (++D_80142320_bossCtl.timer >= 0x1E) {
             prev = o->point;
             do {
@@ -1259,13 +1259,13 @@ void FinalGet_BossUpdate_8013F464(void) {
             o->posY = D_80141CC0_teleportPoints[r].vy;
             o->posZ = D_80141CC0_teleportPoints[r].vz;
             D_80142320_bossCtl.timer = 0;
-            FinalGet_SetBossState_8013F398(4);
+            FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_TELEPORT_IN);
             FinalGet_SetBossAnim_8013F3A4(o, 8);
             o->animHold = 1;
             Sound_PlaySE_800878D0(0xAC);
         }
         break;
-    case 4:
+    case FINALGET_BOSS_STATE_TELEPORT_IN:
         if (++D_80142320_bossCtl.timer == 1) {
             Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142310_bossCenter, 1, 0x400, 8);
             Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142310_bossCenter, 1, 0x258, 0);
@@ -1274,7 +1274,7 @@ void FinalGet_BossUpdate_8013F464(void) {
 
         if (D_80142320_bossCtl.timer >= 0x10) {
             FinalGet_EffectBurst_8013DFB0((s32)&D_80142310_bossCenter);
-            FinalGet_SetBossState_8013F398(1);
+            FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_HOVER);
             o->idleMode = 0;
         }
         break;
@@ -1288,7 +1288,7 @@ void FinalGet_BossUpdate_8013F464(void) {
         break;
     case FINALGET_BOSS_STATE_CHARGE:
         if (--D_80142320_bossCtl.timer == 0) {
-            FinalGet_SetBossState_8013F398(0xC);
+            FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_FIRE);
             FinalGet_SetBossAnim_8013F3A4(o, 4);
             D_80142320_bossCtl.timer = 0;
             ((void (*)(s32))FinalGet_LoopSEStop_8013D9E0)(0xAE);
@@ -1296,11 +1296,11 @@ void FinalGet_BossUpdate_8013F464(void) {
             Sound_PlaySE_800878D0(0xB2);
         }
         break;
-    case 12:
+    case FINALGET_BOSS_STATE_FIRE:
         D_80142320_bossCtl.timer++;
 
         if (o->animPlaying == 0) {
-            FinalGet_SetBossState_8013F398(0xD);
+            FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_SHOT_FALL);
             FinalGet_SetBossAnim_8013F3A4(o, 5);
             D_80142320_bossCtl.timer = 0x78;
             Effect_SpawnGlow_8006EDD8((Bytes8 *)&D_80142310_bossCenter, 1, 0x136, 0);
@@ -1311,7 +1311,7 @@ void FinalGet_BossUpdate_8013F464(void) {
             FinalGet_LoopSEStart_8013D9B8(0xB0);
         }
         break;
-    case 13:
+    case FINALGET_BOSS_STATE_SHOT_FALL:
         if (--D_80142320_bossCtl.timer == 0) {
             FinalGet_SetBossState_8013F398(0xE);
             FinalGet_SetBossAnim_8013F3A4(o, 6);
@@ -1320,15 +1320,15 @@ void FinalGet_BossUpdate_8013F464(void) {
         break;
     case 14:
         if (o->animPlaying == 0) {
-            FinalGet_SetBossState_8013F398(1);
+            FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_HOVER);
             FinalGet_SetBossAnim_8013F3A4(o, 0);
             o->idleMode = 1;
             o->idleTimer = ((RND() >> 8) & 0x1F) + 0x3C;
         }
         break;
-    case 18:
+    case FINALGET_BOSS_STATE_HIT:
         if (o->animPlaying == 0) {
-            FinalGet_SetBossState_8013F398(1);
+            FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_HOVER);
             FinalGet_SetBossAnim_8013F3A4(o, 0);
         }
         break;
@@ -1379,7 +1379,7 @@ void FinalGet_BossUpdate_8013F464(void) {
         break;
     }
 
-    if (D_80142320_bossCtl.state == FINALGET_BOSS_STATE_CHARGE || D_80142320_bossCtl.state == 0xC) {
+    if (D_80142320_bossCtl.state == FINALGET_BOSS_STATE_CHARGE || D_80142320_bossCtl.state == FINALGET_BOSS_STATE_FIRE) {
         if (D_80142320_bossCtl.state == FINALGET_BOSS_STATE_CHARGE) {
             if (D_80142320_bossCtl.timer & 1) {
                 vec.vx = (RND() >> 4) & 0xFF0;
@@ -1405,7 +1405,7 @@ void FinalGet_BossUpdate_8013F464(void) {
 
     if ((o->contact >> 28) == CONTACT_HIT_BY_ATTACK) {
         s = D_80142321_bossState;
-        if (s == 1 && o->invuln == 0) {
+        if (s == FINALGET_BOSS_STATE_HOVER && o->invuln == 0) {
             FinalGet_ChunksBurst_8013D364((Vec3u *)&D_80142310_bossCenter);
             Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
 
@@ -1416,7 +1416,7 @@ void FinalGet_BossUpdate_8013F464(void) {
                 o->velY = -0x1E;
             } else {
                 Effect_Explosion_8006B450(D_80142310_bossCenter.vx, D_80142310_bossCenter.vy, D_80142310_bossCenter.vz);
-                FinalGet_SetBossState_8013F398(0x12);
+                FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_HIT);
                 FinalGet_SetBossAnim_8013F3A4(o, 1);
                 o->animHold = s;
                 Sound_PlaySE_800878D0(0x6C);
@@ -1873,7 +1873,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
     }
 
     switch (D_80142321_bossState) {
-    case 0x16:
+    case FINALGET_BOSS_STATE_P2_HIT:
         if (o->animPlaying == 0) {
             FinalGet_SetBossState_8013F398(0x17);
             FinalGet_SetBossAnim_8013F3A4(o, 2);
@@ -1896,7 +1896,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         break;
     case 0x19:
         if (o->animPlaying == 0) {
-            FinalGet_SetBossState_8013F398(0x15);
+            FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_P2_ROAM);
             FinalGet_SetBossAnim_8013F3A4(o, 0);
             FinalGet_ShieldRestore_80140F68(o, &D_80142318_bossCenterP2);
         }
@@ -1910,12 +1910,12 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
 
         if (o->posY >= -0xA00) {
             o->posY = -0xA00;
-            FinalGet_SetBossState_8013F398(0x15);
+            FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_P2_ROAM);
             FinalGet_SetBossAnim_8013F3A4(o, 0);
             o->timer = 0x78;
         }
         break;
-    case 0x15:
+    case FINALGET_BOSS_STATE_P2_ROAM:
         FinalGet_SetBossAnim_8013F3A4(o, 0);
         o->posX += o->knockX;
         o->posZ += o->knockZ;
@@ -1989,7 +1989,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
         break;
     }
 
-    if (o->timer != 0 && D_80142321_bossState == 0x15) {
+    if (o->timer != 0 && D_80142321_bossState == FINALGET_BOSS_STATE_P2_ROAM) {
         if (--o->timer == 0 && o->shield == 0) {
             FinalGet_ShieldRestore_80140F68(o, &D_80142318_bossCenterP2);
         }
@@ -2045,7 +2045,7 @@ void FinalGet_BossPhase2Update_80140FFC(void) {
             FinalGet_ChunksBurst_8013D364((Vec3u *)&D_80142318_bossCenterP2);
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             Effect_Explosion_8006B450(D_80142318_bossCenterP2.vx, D_80142318_bossCenterP2.vy, D_80142318_bossCenterP2.vz);
-            FinalGet_SetBossState_8013F398(0x16);
+            FinalGet_SetBossState_8013F398(FINALGET_BOSS_STATE_P2_HIT);
             FinalGet_SetBossAnim_8013F3A4(o, 1);
             o->animHold = 1;
             D_80142320_bossCtl.timer = 0x1E;

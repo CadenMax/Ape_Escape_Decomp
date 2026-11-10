@@ -498,6 +498,7 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T09_STATE_ATTACK 5         // its two blows (SE 0x6D, hit sphere); Spike seen knocked back (state 0x20)
 #define ZAKO_T09_STATE_ATTACK_END 14
 #define ZAKO_T09_STATE_RUN_WINDUP 18
+#define ZAKO_T09_STATE_KNOCKED_BACK 6  // round 19: a Stun Club hit (contact 0xB) sent it out of view (exp-r19-z-t09-club); 7, 8 follow off screen
 // Type 0x6B (ZakoAI_Type6B_Update_8013FD38, Specter Land room 0x52), seen falling in and attacking (exp-r18-z-t6b-near): 1 -> 2 -> 3 -> 5 -> 4, then 9 -> 11 -> 6 -> 7 -> 11 -> 9 ...
 // Death states (12, 13) and 8, 10 stay numbers.
 #define ZAKO_T6B_STATE_WAIT 1           // until Spike is near its home
@@ -509,7 +510,7 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T6B_STATE_FIRE_MISSILES 7  // ZakoAI_Type6B_FireMissile_8013F390
 #define ZAKO_T6B_STATE_FIRE_SHOTS 9     // ZakoAI_Type6B_FireShots_8013F4C8
 #define ZAKO_T6B_STATE_ATTACK_END 11    // the recover clip, then ZakoAI_Type6B_ChooseAttack
-// Type 0x3C (ZakoAI_Type3C_Update_8013EA4C, Dexter's Island room 0x32), seen in exp-r18-z-t3c-near / t3c-close. Its
+// Type 0x3C (ZakoAI_Type3C_Update_8013EA4C, Trick Castle room 0x32), seen in exp-r18-z-t3c-near / t3c-close. Its
 // sequence is walk the path out (10), approach (3), attack (4), recover (12) and back (7, 8, 9, 1).
 #define ZAKO_T3C_STATE_AT_HOME 1
 #define ZAKO_T3C_STATE_APPROACH 3
@@ -519,14 +520,20 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T3C_STATE_RETURN_END 9     // anim 4 played backwards, then ZAKO_T3C_STATE_AT_HOME
 #define ZAKO_T3C_STATE_WALK_OUT 10
 #define ZAKO_T3C_STATE_ATTACK_END 12
+// Round 19, clubbed (exp-r19-z-t3c-club): facing Spike it takes the club on its guard and swings its sword back (life
+// unchanged, Spike staggered, player state 0x1C), and that state is the contact kind 0xB itself (ZakoAI_Type3C_CheckHit);
+// otherwise the hit lands: life -4, knocked back, then ZAKO_T3C_STATE_APPROACH.
+#define ZAKO_T3C_STATE_HIT 5
+#define ZAKO_T3C_STATE_COUNTER 0xB
 // Type 0x11 (ZakoAI_Type11_Update, Jungle River room 9), seen in exp-r18-z-t11-touch: 1 -> 2 (grabs Spike, player state 0x2E)
-// -> 3 (holds, 60 frames) -> 6 (gives up) -> 5 (release clip) -> 8 -> 1. 4, 7, 9, 10 (shake loose, death) stay numbers.
+// -> 3 (holds, 60 frames) -> 6 (gives up) -> 5 (release clip) -> 8 -> 1. 7, 9, 10 (death) stay numbers.
 #define ZAKO_T11_STATE_NEAR_HOME 1
 #define ZAKO_T11_STATE_GRAB 2
 #define ZAKO_T11_STATE_HOLD 3
 #define ZAKO_T11_STATE_RELEASE 5
 #define ZAKO_T11_STATE_GIVE_UP 6
 #define ZAKO_T11_STATE_AFTER_RELEASE 8
+#define ZAKO_T11_STATE_STRUGGLE 4       // round 19: while it holds Spike, each right-stick push turned 3 into 4 and back (SE_ZAKO_TYPE11_SHAKE; exp-r19-z-t11-club)
 
 // Type 0x10 in Primitive Ocean only (ZakoAI_Type10_Update_80140984; the Specter's Factory handlers are other code), seen in
 // room 0x16 (exp-r18-z-t10-near): 1 -> 2 -> 3 -> 4 -> 1.

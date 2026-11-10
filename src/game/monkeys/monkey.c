@@ -715,7 +715,7 @@ int Monkey_IsHitReacting_80033CA0(void)
     int result = 0;
     int state = D_800B4DC8_curMonkey->action;
 
-    if (state == 0x40 || state == MONKEY_ACTION_HIT || state == 0x41 ||
+    if (state == MONKEY_ACTION_HIT_LIGHT || state == MONKEY_ACTION_HIT || state == MONKEY_ACTION_HIT_STRONG ||
         state == MONKEY_ACTION_KNOCKED_DOWN || state == MONKEY_ACTION_GET_UP) {
         result = 1;
     }
@@ -5702,7 +5702,7 @@ void Monkey_Think_800412D0(void) {
             }
             break;
         case MONKEY_ACTION_HIT:
-        case 65:
+        case MONKEY_ACTION_HIT_STRONG:
             if (Monkey_ActionRunning_80033A5C()) {
                 D_800B4DC8_curMonkey->actionTimer++;
                 D_800B4DC8_curMonkey->vel.vx = D_800B4DC8_curMonkey->vel.vx * D_800B4DC8_curMonkey->velDamp / 0x8000;
@@ -5738,7 +5738,7 @@ void Monkey_Think_800412D0(void) {
             D_800B4DC8_curMonkey->dest = nodePos;
             Monkey_RestartAnim_800331D0();
             break;
-        case 64:
+        case MONKEY_ACTION_HIT_LIGHT:
             if (Monkey_ActionRunning_80033A5C()) {
                 break;
             }
@@ -5862,13 +5862,13 @@ void Monkey_Think_800412D0(void) {
                  !Monkey_IsSwimming_80033C20())) {
                 t = D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags & 3;
                 if (t == 1) {
-                    Monkey_SetAction_80033240(0x40);
+                    Monkey_SetAction_80033240(MONKEY_ACTION_HIT_LIGHT);
                 } else if (t >= 2) {
                     switch (Monkey_HitPower_800412A0()) {
                     case 0x10:
                     default:
                         D_800B4DC8_curMonkey->hp -= 300;
-                        Monkey_TakeHit_80035BF0(0x40);
+                        Monkey_TakeHit_80035BF0(MONKEY_ACTION_HIT_LIGHT);
                         break;
                     case 0x20:
                         D_800B4DC8_curMonkey->hp -= 400;
@@ -5876,7 +5876,7 @@ void Monkey_Think_800412D0(void) {
                         break;
                     case 0x30:
                         D_800B4DC8_curMonkey->hp -= 500;
-                        Monkey_TakeHit_80035BF0(0x41);
+                        Monkey_TakeHit_80035BF0(MONKEY_ACTION_HIT_STRONG);
                         break;
                     }
                 }

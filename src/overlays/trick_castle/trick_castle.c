@@ -723,7 +723,7 @@ void ZakoAI_Type3C_CheckHit_8013E1F4(Zako *z, s32 swinging) {
         }
 
         Zako_PlayHitEffect_80052884(z);
-        z->state = 5;
+        z->state = ZAKO_T3C_STATE_HIT;
         z->anim = 6;
         z->animFrame = z->animTable[6].start;
         ZakoAI_Type3C_TakeHit_8013E1D0(z);
@@ -1003,7 +1003,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
             }
         }
         break;
-    case 11:
+    case ZAKO_T3C_STATE_COUNTER:
         if (z->animFrame < z->animTable[z->anim].start + 3 && z->anim == 8 && !(z->flags.w & 1)) {
             if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
                 z->flags.w |= 1;
@@ -1030,7 +1030,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
             }
         }
         break;
-    case 5:
+    case ZAKO_T3C_STATE_HIT:
         z->state = ZAKO_T3C_STATE_APPROACH;
         z->anim = 0;
         z->animFrame = z->animTable[z->anim].start;

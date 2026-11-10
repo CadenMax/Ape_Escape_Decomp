@@ -57,7 +57,7 @@ s16 Boxing_RunTraining_80116D74(void) {
         D_80135E1C_clockSeconds = 0;
         D_80135E44_secondFrames = 0x32;
         D_80135D1A_sceneTimer = 0;
-        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xFF) | 0x200;
+        D_80135D08_gameFlags = (D_80135D08_gameFlags & 0xFF) | BOXING_PHASE_FIGHT;
 
         for (;;) {
             if (Boxing_FightFrame_8011493C() == 0) {

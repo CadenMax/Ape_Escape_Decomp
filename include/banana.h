@@ -390,7 +390,13 @@ extern void __builtin_delete(void *);
 #define BANANA_MATCH_MOVE 0x4
 
 // BananaArmInput.state / prev: state 1 is the shake (in the game, the pom-pom jitters when the shake timer runs out,
-// verified.tsv mini3 80118CD8 / 80103064, game). 2, 3 and 4 stay numbers.
+// verified.tsv mini3 80118CD8 / 80103064, game). Round 19 drove the left stick (bytes held at Banana_DancerControl
+// entry, experiments/runtime/evidence/exp-r19-mini3-arm): moved off centre it goes to 4, and while it is turned
+// round in a circle the state is 3 for clockwise turns (right, down, left, up; raw y 0 = up) and 2 for
+// counter-clockwise ones; held still it shakes (1) and returns to 0.
 #define BANANA_ARM_INPUT_SHAKE 1
+#define BANANA_ARM_INPUT_TURN_CCW 2
+#define BANANA_ARM_INPUT_TURN_CW 3
+#define BANANA_ARM_INPUT_MOVE 4
 
 #endif // BANANA_H

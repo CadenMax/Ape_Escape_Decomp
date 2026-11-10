@@ -1697,7 +1697,7 @@ void SpecterLand_Room56Boss_FixedPointBurst_8014081C(void) {
 void SpecterLand_Room56Boss_ReturnToIdle_801408AC(s32 base, s32 range) {
     u16 r;
 
-    D_80144BE8_bossCtl.state = 0;
+    D_80144BE8_bossCtl.state = ROOM56_BOSS_STATE_IDLE;
     SpecterLand_Room56Boss_SetAnim_801406F8(0); // SetAnim takes an s32 anim: this is anim 0
     r = (D_800AE9D0_rand1 * 5) + 1;
     D_80144BE8_bossCtl.timer = base + (((r >> 8) * range) >> 8);
@@ -1721,7 +1721,7 @@ void SpecterLand_Room56Boss_StartDroneAttack_8014092C(void) {
 }
 
 void SpecterLand_Room56Boss_ExposeArm_801409AC(void) {
-    D_80144BE8_bossCtl.state = 0xA;
+    D_80144BE8_bossCtl.state = ROOM56_BOSS_STATE_ARM_DOWN;
     D_80144BE8_bossCtl.timer = 0x5A;
     SpecterLand_Room56Boss_SetAnim_801406F8(D_80144BE8_bossCtl.arm + 9);
     Effect_SpawnRings_800702E4(&D_80144BE8_bossCtl.armPart->tip, (RingEffect *)&D_80143F18_facingRing, 1, 0, &D_80144BE8_bossCtl.armPart->dir);
@@ -1791,7 +1791,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
             Sound_PlaySE_800878D0(0x80);
         }
         break;
-    case 0:
+    case ROOM56_BOSS_STATE_IDLE:
         SpecterLand_Room56Boss_SetAnim_801406F8(0);
 
         if (D_80144BE8_bossCtl.dormant == 0 && --D_80144BE8_bossCtl.timer == 0) {
@@ -1818,14 +1818,14 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
             switch (k) {
             case 0:
                 SpecterLand_Room56Boss_SetAnim_801406F8(D_80144BE8_bossCtl.arm + 3);
-                D_80144BE8_bossCtl.state = 4;
+                D_80144BE8_bossCtl.state = ROOM56_BOSS_STATE_BEAMS;
                 Sound_PlaySE_800878D0(0x74);
                 Sound_PlaySE_800878D0(0x8E);
                 break;
             case 1:
                 SpecterLand_Room56Boss_SetAnim_801406F8(D_80144BE8_bossCtl.arm + 5);
                 D_80144BE8_bossCtl.animHold = 1;
-                D_80144BE8_bossCtl.state = 6;
+                D_80144BE8_bossCtl.state = ROOM56_BOSS_STATE_MORTAR_CHARGE;
                 D_80144BE8_bossCtl.timer = 0;
                 Sound_PlaySE_800878D0(0x74);
                 Sound_PlaySE_800878D0(0x8E);
@@ -1908,7 +1908,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
             SpecterLand_Room56Boss_ReturnToIdle_801408AC(0x28, 0x14);
         }
         break;
-    case 4:
+    case ROOM56_BOSS_STATE_BEAMS:
         D_80144BE8_bossCtl.animHold = 1;
 
         if ((u16)RND() >> 8 < 0x20) {
@@ -1919,7 +1919,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
             SpecterLand_Room56Boss_ExposeArm_801409AC();
         }
         break;
-    case 6:
+    case ROOM56_BOSS_STATE_MORTAR_CHARGE:
         arm6 = D_80144BE8_bossCtl.armPart;
         D_80144BE8_bossCtl.timer++;
         pv6 = &arm6->tip;
@@ -1942,11 +1942,11 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
         }
 
         if (D_80144BE8_bossCtl.animPlaying == 0) {
-            D_80144BE8_bossCtl.state = 7;
+            D_80144BE8_bossCtl.state = ROOM56_BOSS_STATE_MORTAR_LAUNCH;
             D_80144BE8_bossCtl.timer = (((RND() >> 8) & 3) + 4) * 4;
         }
         break;
-    case 7:
+    case ROOM56_BOSS_STATE_MORTAR_LAUNCH:
         D_80144BE8_bossCtl.timer--;
         arm7 = D_80144BE8_bossCtl.armPart;
         pv7 = &arm7->tip;
@@ -1974,7 +1974,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
             SpecterLand_Room56Boss_ReturnToIdle_801408AC(0x1E, 0x3C);
         }
         break;
-    case 10:
+    case ROOM56_BOSS_STATE_ARM_DOWN:
         if (--D_80144BE8_bossCtl.timer == 0x43) {
             SpecterLand_Room56Boss_CopyClutRowBD_80140498(0);
         }
@@ -2967,13 +2967,13 @@ s32 SpecterLand_Room56Boss_CameraHook_80143854(CameraActor *a) {
     }
 
     if (D_80144BE8_bossCtl.phase == 0) {
-        if (D_80144BE8_bossCtl.state == 6) {
+        if (D_80144BE8_bossCtl.state == ROOM56_BOSS_STATE_MORTAR_CHARGE) {
             sp->atTargetY = h - 0x3800;
-        } else if (D_80144BE8_bossCtl.state == 7 || D_80144BE8_bossCtl.state == 8) {
+        } else if (D_80144BE8_bossCtl.state == ROOM56_BOSS_STATE_MORTAR_LAUNCH || D_80144BE8_bossCtl.state == 8) {
             d = 0x9C4;
             sp->atTargetY = h - 0x3400;
             sp->eyeTargetY = e - 0x4B0;
-        } else if (D_80144BE8_bossCtl.state == 4) {
+        } else if (D_80144BE8_bossCtl.state == ROOM56_BOSS_STATE_BEAMS) {
             d = 0x898;
             sp->atTargetY = h - 0x3470;
             sp->eyeTargetY = e - 0x200;
