@@ -448,7 +448,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             }
 
             if (timer == 0) {
-                if ((D_801403F8_raceFlags & 0x88) == 8) {
+                if ((D_801403F8_raceFlags & (SKI_RACE_CALLED | SKI_RACE_TIME_TRIAL)) == SKI_RACE_CALLED) {
                     timer = 0xFA;
                 }
                 break;
@@ -466,7 +466,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
                 Ski_FadeOutBGM_8011F490(0x32);
             }
 
-            if ((D_801403F8_raceFlags & 0x88) == 8 && timer > 0x190) {
+            if ((D_801403F8_raceFlags & (SKI_RACE_CALLED | SKI_RACE_TIME_TRIAL)) == SKI_RACE_CALLED && timer > 0x190) {
                 timer = 0xFA;
             }
 

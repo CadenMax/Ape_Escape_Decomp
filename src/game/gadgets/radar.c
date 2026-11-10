@@ -234,7 +234,7 @@ s32 Radar_SignalStrength_8009A284(void) {
 
     for (i = 0; i < 8; i++) {
         m = &D_800E55C0_monkeys[i];
-        if ((u32)(m->state - 2) < 2 || m->state == 0) {
+        if ((u32)(m->state - 2) < 2 || m->state == MONKEY_STATE_NOT_YET_NEAR) {
             continue;
         }
 

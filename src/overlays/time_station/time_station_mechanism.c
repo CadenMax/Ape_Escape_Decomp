@@ -214,7 +214,7 @@ s32 Mechanism_RandomMonkeysInit_8013D5C0(Mechanism *spawn) {
     s32 idx;
 
     for (i = 7; i >= 0; i--) {
-        D_800E55C0_monkeys[i].state = 0;
+        D_800E55C0_monkeys[i].state = MONKEY_STATE_NOT_YET_NEAR;
     }
 
     r = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7;

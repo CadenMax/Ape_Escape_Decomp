@@ -269,7 +269,7 @@ void Boxing_UpdateBoxers_80108668(void) {
 
             for (j = 0; j < 2; j++) {
                 sg = p->glove[j];
-                if (Boxing_Length3_801109D0(q->bone2Point[0].vx - sg[0].vx, q->bone2Point[0].vy - sg[0].vy, q->bone2Point[0].vz - sg[0].vz) < 0x26) {
+                if (Boxing_Length3_801109D0(q->headPoint[0].vx - sg[0].vx, q->headPoint[0].vy - sg[0].vy, q->headPoint[0].vz - sg[0].vz) < 0x26) {
                     s32 dg;
                     s32 e;
                     s32 f;
@@ -277,9 +277,9 @@ void Boxing_UpdateBoxers_80108668(void) {
                     s16 c;
                     SVECTOR *s;
 
-                    u.vx = (q->bone2Point[1].vx - sg[1].vx) + (sg[0].vx - sg[1].vx);
-                    u.vy = (q->bone2Point[1].vy - sg[1].vy) + (sg[0].vy - sg[1].vy);
-                    u.vz = (q->bone2Point[1].vz - sg[1].vz) + (sg[0].vz - sg[1].vz);
+                    u.vx = (q->headPoint[1].vx - sg[1].vx) + (sg[0].vx - sg[1].vx);
+                    u.vy = (q->headPoint[1].vy - sg[1].vy) + (sg[0].vy - sg[1].vy);
+                    u.vz = (q->headPoint[1].vz - sg[1].vz) + (sg[0].vz - sg[1].vz);
 
                     if (j == 0) {
                         e = Boxing_Hypot_80111B30(p->leftGloveX, p->leftGloveZ) >> 8;
@@ -292,7 +292,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                         e = 0x48 - e;
                     }
 
-                    dg = Boxing_Length3_801109D0((q->bone2Point[1].vx - sg[1].vx) >> 1, q->bone2Point[1].vy - sg[1].vy, q->bone2Point[1].vz - sg[1].vz) - Boxing_Length3_801109D0((q->bone2Point[0].vx - sg[0].vx) >> 1, q->bone2Point[0].vy - sg[0].vy, q->bone2Point[0].vz - sg[0].vz);
+                    dg = Boxing_Length3_801109D0((q->headPoint[1].vx - sg[1].vx) >> 1, q->headPoint[1].vy - sg[1].vy, q->headPoint[1].vz - sg[1].vz) - Boxing_Length3_801109D0((q->headPoint[0].vx - sg[0].vx) >> 1, q->headPoint[0].vy - sg[0].vy, q->headPoint[0].vz - sg[0].vz);
                     dg = dg * 5 / 6;
                     {
                         s32 f;
@@ -509,9 +509,9 @@ void Boxing_UpdateBoxers_80108668(void) {
                         Boxing_SetVibLargeTimer_80117FD0(q->padPort, h / 32 + 8);
                         n = (u8)(g >> 4);
                         if (n < 4) {
-                            Boxing_SpawnLightImpactParticles_8010C554((q->bone2Point[0].vx + sg[0].vx) / 2, (q->bone2Point[0].vy + sg[0].vy) / 2, (q->bone2Point[0].vz + sg[0].vz) / 2, &u);
+                            Boxing_SpawnLightImpactParticles_8010C554((q->headPoint[0].vx + sg[0].vx) / 2, (q->headPoint[0].vy + sg[0].vy) / 2, (q->headPoint[0].vz + sg[0].vz) / 2, &u);
                         } else {
-                            Boxing_SpawnHitSparks_8010C88C((q->bone2Point[0].vx + sg[0].vx) / 2, (q->bone2Point[0].vy + sg[0].vy) / 2, (q->bone2Point[0].vz + sg[0].vz) / 2, n, &u);
+                            Boxing_SpawnHitSparks_8010C88C((q->headPoint[0].vx + sg[0].vx) / 2, (q->headPoint[0].vy + sg[0].vy) / 2, (q->headPoint[0].vz + sg[0].vz) / 2, n, &u);
                         }
 
                         {

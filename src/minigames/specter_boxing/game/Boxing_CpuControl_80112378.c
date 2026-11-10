@@ -68,9 +68,9 @@ void Boxing_CpuControl_80112378(Boxer *o) {
         d.vx = p0->vx - p1->vx;
         d.vy = p0->vy - p1->vy;
         d.vz = p0->vz - p1->vz;
-        v.vx = p0->vx + d.vx * 4 - o->bone2Point[0].vx;
-        v.vy = p0->vy + d.vy * 4 - o->bone2Point[0].vy;
-        v.vz = p0->vz + d.vz * 4 - o->bone2Point[0].vz;
+        v.vx = p0->vx + d.vx * 4 - o->headPoint[0].vx;
+        v.vy = p0->vy + d.vy * 4 - o->headPoint[0].vy;
+        v.vz = p0->vz + d.vz * 4 - o->headPoint[0].vz;
         ApplyMatrixSV(&o->bodyMatInv, &v, &d);
 
         if (d.vz < 0x80) {
@@ -179,8 +179,8 @@ void Boxing_CpuControl_80112378(Boxer *o) {
 
             // The zero term preserves sideOfs's reference for register allocation.
             aim = o->facing + Boxing_Atan2_80110B90(
-                t + ((u16)sideOfs >> 16) + (other->bone2Point[0].vx - o->bone2Point[0].vx),
-                sh + (other->bone2Point[0].vz - o->bone2Point[0].vz));
+                t + ((u16)sideOfs >> 16) + (other->headPoint[0].vx - o->headPoint[0].vx),
+                sh + (other->headPoint[0].vz - o->headPoint[0].vz));
 
             if (aim & 0x800) {
                 aim |= 0xF000;
@@ -193,7 +193,7 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                     o->cpuPunchTimer[i] = 0x30;
                 }
 
-                t = (Boxing_Hypot_80111B30(other->bone2Point[0].vx - o->glove[i][0].vx, other->bone2Point[0].vz - o->glove[i][0].vz) - 0x50) >> 4;
+                t = (Boxing_Hypot_80111B30(other->headPoint[0].vx - o->glove[i][0].vx, other->headPoint[0].vz - o->glove[i][0].vz) - 0x50) >> 4;
                 if (t < 0) {
                     t = 0;
                 }
@@ -218,13 +218,13 @@ void Boxing_CpuControl_80112378(Boxer *o) {
                 x1 = D_8012E354_sinTable[(aim + 0x100) & 0x3FF] >> 4;
             } else {
                 if ((s16)(*p5 + *p6 * 4) < -0x2000 || *p5 < -0x3000) {
-                    a.vx = other->bone2Point[0].vx - other->x;
-                    a.vy = other->bone2Point[0].vy - other->y;
-                    a.vz = other->bone2Point[0].vz - other->z;
+                    a.vx = other->headPoint[0].vx - other->x;
+                    a.vy = other->headPoint[0].vy - other->y;
+                    a.vz = other->headPoint[0].vz - other->z;
                     ApplyMatrixSV(&other->bodyMatInv, &a, &a);
-                    b.vx = other->bone2Point[0].vx - other->bone2Point[1].vx;
-                    b.vy = other->bone2Point[0].vy - other->bone2Point[1].vy;
-                    b.vz = other->bone2Point[0].vz - other->bone2Point[1].vz;
+                    b.vx = other->headPoint[0].vx - other->headPoint[1].vx;
+                    b.vy = other->headPoint[0].vy - other->headPoint[1].vy;
+                    b.vz = other->headPoint[0].vz - other->headPoint[1].vz;
                     ApplyMatrixSV(&other->bodyMatInv, &b, &b);
                     //  Keep the full result for multiplication, but compare
                     // its signed low halfword, as the original code does.

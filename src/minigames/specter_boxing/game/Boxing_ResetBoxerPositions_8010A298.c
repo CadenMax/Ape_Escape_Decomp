@@ -51,7 +51,7 @@ s32 Boxing_NextScriptAnim_8010A31C(Boxer *o) {
             o->animScript -= 2;
             return 1;
         case 0x8000:
-            o->altBone2Index = v & 0xFF;
+            o->altHeadIndex = v & 0xFF;
             break;
         }
 

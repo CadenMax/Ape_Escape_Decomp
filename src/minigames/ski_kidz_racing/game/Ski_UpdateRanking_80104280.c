@@ -34,7 +34,7 @@ void Ski_UpdateRanking_80104280(s32 unused) {
     SkiRacer *pi;
     u16 flags;
 
-    if (!(D_801403F8_raceFlags & 0x88)) {
+    if (!(D_801403F8_raceFlags & (SKI_RACE_CALLED | SKI_RACE_TIME_TRIAL))) {
         mypos = 0;
         me = 0;
 
@@ -91,7 +91,7 @@ void Ski_UpdateRanking_80104280(s32 unused) {
 
         k = (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE) ? 0 : 2;
         if (D_80141E30_racers[D_80179D38_rankOrder[k]].flags & SKI_RACER_FINISHED) {
-            D_801403F8_raceFlags |= 8;
+            D_801403F8_raceFlags |= SKI_RACE_CALLED;
 
             for (i = k + 1; i < 5; i++) {
                 if (!(D_80141E30_racers[D_80179D38_rankOrder[i]].flags & SKI_RACER_FINISHED)) {

@@ -263,12 +263,32 @@ typedef struct Room56BossFloorPiece {
 // once): 0 the body stands still between attacks; 4 an arm fires pink beams down at the floor; 10 that arm then stays
 // lowered with a ring at its tip; 6 an arm is raised with blue-green zaps round its tip; 7 white shots fly up off it,
 // and the green-ringed landing marks of the mortars follow. 1 and 2 (both a flash ring at the body), 3 (both arms
-// raised), 8 and 11 (the arm back up) were seen but not told apart; 12-14 need arm hits, which this run did not land
-// (Spike stayed in the scene's door state 0x48). They stay numbers.
+// raised), 8 and 11 (the arm back up) were seen but not told apart and stay numbers.
+// Round 20 (Spike freed from the scene's leave-stage mode, Stun Club swings at the lowered arm's tip): 12 a blast at
+// the struck arm tip, hp 2 -> 1, then back to 0 (evidence/exp-r20-r56-free, both arms); with both arms at hp 1, the
+// last hit drops the arm, 13 the armless body stands with sparks at both shoulder stumps while the arm lands, 14 the
+// body's outer pieces fly off in a blast, then phase 2 starts (evidence/exp-r20-r56-hp1).
 #define ROOM56_BOSS_STATE_IDLE 0
 #define ROOM56_BOSS_STATE_BEAMS 4
 #define ROOM56_BOSS_STATE_MORTAR_CHARGE 6
 #define ROOM56_BOSS_STATE_MORTAR_LAUNCH 7
 #define ROOM56_BOSS_STATE_ARM_DOWN 0xA
+#define ROOM56_BOSS_STATE_ARM_HIT 0xC
+#define ROOM56_BOSS_STATE_ARMS_GONE 0xD
+#define ROOM56_BOSS_STATE_BODY_BREAKS 0xE
+
+// Room56BossCtl.state in phase 2 (SpecterLand_Room56Boss_UpdatePhase2_80142C40 and the phase-2 half of the camera hook
+// only). Watched in the game, round 20 (camera held on the boss): 2 the body flashes pink and a beam strikes the floor
+// section Spike stands on (evidence/exp-r20-r56-hp1); 5 the chest hatch is open and the white core shows (exp-r20-r56-hp1);
+// 7 a Stun Club hit on the open core: the body flashes red in a ring blast, hp 3 -> 2 (exp-r20-r56-p2, Spike placed at
+// the core's height); from hp 1 the last hit gives 8 blasts over the body while the drones explode, 9 a white screen
+// flash and the body gone, 10 the empty room, where the update returns at once (exp-r20-r56-p2death). 0, 1, 3, 4 and 6
+// (the body standing between attacks) were seen but not told apart and stay numbers.
+#define ROOM56_BOSS_P2_STATE_BEAM 2
+#define ROOM56_BOSS_P2_STATE_CORE_OPEN 5
+#define ROOM56_BOSS_P2_STATE_CORE_HIT 7
+#define ROOM56_BOSS_P2_STATE_EXPLODING 8
+#define ROOM56_BOSS_P2_STATE_BODY_GONE 9
+#define ROOM56_BOSS_P2_STATE_DEFEATED 0xA
 
 #endif

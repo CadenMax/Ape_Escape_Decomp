@@ -16,7 +16,7 @@ s32 Boxing_FightFrame_8011493C(void) {
     ClearOTag(D_80135D94_curOt2, 0x400);
 
     if (D_80135D0A_playerFlags & 0x8000) {
-        D_80135D08_gameFlags |= 0x2000;
+        D_80135D08_gameFlags |= BOXING_GAME_SPLIT_VIEW;
     } else {
         D_80135D08_gameFlags &= 0xDFFF;
     }
@@ -32,7 +32,7 @@ s32 Boxing_FightFrame_8011493C(void) {
         Boxing_DrawTrainingHud_8010EAFC(D_80135E4A_notPaused);
     }
 
-    if (!(D_80135D08_gameFlags & 0x2000)) {
+    if (!(D_80135D08_gameFlags & BOXING_GAME_SPLIT_VIEW)) {
         AddPrims(D_80135D50_hudOt + 4, D_80135D90_curOt, D_80135D90_curOt + 0x3FF);
     } else {
         p = D_80135D50_hudOt + 4;

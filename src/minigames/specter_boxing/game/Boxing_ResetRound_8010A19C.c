@@ -39,5 +39,5 @@ void Boxing_ResetBoxerAnim_8010A20C(Boxer *e) {
     e->downTimer = 0;
     e->anim = (u8 *)D_80135D84_anims + *D_80135D84_anims;
     e->animFrame = 0;
-    e->altBone2Index = 0;
+    e->altHeadIndex = 0;
 }

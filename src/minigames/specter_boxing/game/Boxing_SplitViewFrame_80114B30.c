@@ -8,7 +8,7 @@ s32 Boxing_SplitViewFrame_80114B30(void) {
     Boxing_BeginFrame_801135E8(1);
     ClearOTag(D_80135D90_curOt, 0x400);
     ClearOTag(D_80135D94_curOt2, 0x400);
-    D_80135D08_gameFlags |= 0x2000;
+    D_80135D08_gameFlags |= BOXING_GAME_SPLIT_VIEW;
     Boxing_UpdateFight_80114818();
     Boxing_CameraSweep_8010BD58();
     Boxing_DrawScene_801027E0(D_80135E4A_notPaused, 1);

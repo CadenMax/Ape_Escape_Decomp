@@ -542,6 +542,13 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T10_STATE_CHARGE 3         // flies at Spike's locked position (SE 0xA6)
 #define ZAKO_T10_STATE_RETURN 4         // back to its orbit
 
+// Type 0x0F in Cryptic Relics only (ZakoAI_Type0F_Update_8013D714; the Primitive Beach handler is other code), round 20 in
+// room 0x0F with Spike placed below it (experiments/runtime/evidence/exp-r20-z-t0f-under): 1 -> 2 -> 3 -> 4 -> 3.
+#define ZAKO_T0F_STATE_WAIT 1           // hangs above its home until Spike is under it
+#define ZAKO_T0F_STATE_DROP 2           // falls to the floor (y -3328 -> -2560 in the record)
+#define ZAKO_T0F_STATE_CIRCLE 3         // circles its home on the floor (the angle about the centre grew steadily)
+#define ZAKO_T0F_STATE_ATTACK_LANDED 4  // after its hit sphere struck Spike (Spike knocked back, state 0x1D / 0x1F), then 3
+
 // Zako.monkeySignal values (Zako_SignalBySpawn_80052CC0's second argument), code-proof: each value has one sender, and the name
 // says only who sent it (monkey.c; senders in verified.tsv); what the enemy does with it is per type.
 #define ZAKO_SIGNAL_MONKEY_ENTER_NODE 1 // Monkey_EnterNode_80040DB0, at a node with flag 0x4000

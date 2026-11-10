@@ -800,13 +800,18 @@ extern SkiTime D_80179D68_fastestLapTimes[];
 // RACING is the bit of every raced session (a race read 0x40 and showed the 3/2/1/GO banners, game; time trial 0xC0
 // and Match Race 0x440 carry it too); MATCH_RACE is set for every screen behind the title menu's "Match Race" row.
 // Code-proof: REPLAY_HUD is toggled by R2 in a replay and shows the race HUD instead of "REPLAY"; CAMERA_MODE_CHANGED
-// is set only by Ski_UpdateCamera_80117B94 when the camera mode changes and cleared every frame. 0x8, 0x80 and 0x800
-// stay numbers, and so does any mask that holds them.
+// is set only by Ski_UpdateCamera_80117B94 when the camera mode changes and cleared every frame. 0x800 stays a
+// number, and so does any mask that holds it.
 #define SKI_RACE_REPLAY 0x10
 #define SKI_RACE_TITLE 0x20
 #define SKI_RACE_RACING 0x40
 // Round 18: seen in the running game (experiments/runtime/evidence/exp-r18-ski-ski-race-start, raceFlags 0xC0): the LAP TIME / FASTEST LAP HUD and no countdown; the code skips the 3-2-1 (Ski_SkipCountdown_80123660).
 #define SKI_RACE_TIME_TRIAL 0x80
+// Round 20: seen in the running game (experiments/runtime/evidence/exp-r20-ski-decided): with the finished flag
+// (SKI_RACER_FINISHED) written once on the four CPU racers, Ski_UpdateRanking_80104280 set 0x8 on the next frame
+// (rank 2 finished), the unfinished player got racer flag 0x2000, the HUD froze with the "5th" banner, and the race
+// left for the GAME MENU about 250 frames later. The ranking stops updating while it is set.
+#define SKI_RACE_CALLED 0x8
 #define SKI_RACE_REPLAY_HUD 0x100
 #define SKI_RACE_CAMERA_MODE_CHANGED 0x200
 #define SKI_RACE_MATCH_RACE 0x400

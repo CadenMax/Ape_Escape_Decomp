@@ -195,7 +195,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
             Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 0, &D_801360E0_camMatrix, D_80135D90_curOt, 0, 0);
             draw0(body, &D_801360E0_camMatrix, D_80135D90_curOt);
 
-            if (D_80135D08_gameFlags & 0x2000) {
+            if (D_80135D08_gameFlags & BOXING_GAME_SPLIT_VIEW) {
                 Boxing_DrawBoxer_80101620(&D_80146380_boxers[0], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
                 Boxing_DrawBoxer_80101620(&D_80146380_boxers[1], 1, &D_80147450_camMatrix2, D_80135D94_curOt2, 1, 0);
                 draw0(MDL(4), &D_80147450_camMatrix2, D_80135D94_curOt2);

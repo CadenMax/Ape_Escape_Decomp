@@ -33,14 +33,14 @@ void Boxing_CameraFight_8010BE34(void) {
             k = 0;
             dz = 0x1388;
             rx = 0x300;
-            D_80135D08_gameFlags = f | 0x2000;
+            D_80135D08_gameFlags = f | BOXING_GAME_SPLIT_VIEW;
         } else {
             cnt = 1;
             dz = 0xED8;
             rx = 0x380;
             k = f & 0x40;
             k = k == 0;
-            D_80135D08_gameFlags = f & ~0x2000;
+            D_80135D08_gameFlags = f & ~BOXING_GAME_SPLIT_VIEW;
         }
 
         for (i = 0; i < cnt; i++, k++) {

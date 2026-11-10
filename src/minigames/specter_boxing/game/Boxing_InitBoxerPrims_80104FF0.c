@@ -31,7 +31,7 @@ typedef struct TexUV {
 extern TexUV D_80135F20_shadowTexUv; // the uv of D_80135EA0_textures[8]
 extern TexUV D_80135F00_lowHealthEffectTexUv; // the uv of D_80135EA0_textures[6]
 
-// also sets flags to 0x80 and health/maxHealth to 0x4000, and zeroes hitsTaken, gloveGapLevel/Sum, knockdowns, anim, animFrame and altBone2Index
+// also sets flags to 0x80 and health/maxHealth to 0x4000, and zeroes hitsTaken, gloveGapLevel/Sum, knockdowns, anim, animFrame and altHeadIndex
 void Boxing_InitBoxerPrims_80104FF0(Boxer *obj, s32 unusedArg) {
     s16 i;
     s16 j;
@@ -48,7 +48,7 @@ void Boxing_InitBoxerPrims_80104FF0(Boxer *obj, s32 unusedArg) {
     obj->knockdowns = 0;
     obj->anim = 0;
     obj->animFrame = 0;
-    obj->altBone2Index = 0;
+    obj->altHeadIndex = 0;
 
     for (i = 0; i < 2; i++) {
         t = &D_80135F20_shadowTexUv;

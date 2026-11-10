@@ -18,8 +18,14 @@
 #define LAMP_RED 0x380      // alerted
 
 // Monkey.state values watched in PCSX-Redux (docs/monkeys.md, field 0x7A): 4 while the monkey roams, 3 once it is
-// caught (Monkey_Think_800412D0 sets 3 on a net hit). 0 (Monkeys_InitRoom), 1 (outside the near set,
-// Monkeys_SelectNearest) and 2 (what a caught monkey becomes on its next Think, and how it is saved) stay numbers.
+// caught (Monkey_Think_800412D0 sets 3 on a net hit). Round 20 (Fossil Field, 4 monkeys, 3 near slots; Spike placed
+// beside each monkey in turn, evidence/exp-r20-mstates-ff): 0 the monkey that has not been in the near set since the
+// scene loaded (it went 0 -> 4 when Spike came near it); 1 the active monkey left out of the near set, the farthest
+// from Spike, at each Monkeys_SelectNearest_800426E4 pass (4 -> 1, and back to 4 when Spike came near). A netted
+// monkey vanished and stayed 3 for 600 frames: it leaves the near set, so Monkey_Think_800412D0 never runs its
+// catchFlash -> 2 step; 2 (empty slot, and how Monkeys_SaveStates_800334E8 saves a caught monkey) stays a number.
+#define MONKEY_STATE_NOT_YET_NEAR 0
+#define MONKEY_STATE_FAR 1
 #define MONKEY_STATE_CAUGHT 3
 #define MONKEY_STATE_ACTIVE 4
 
@@ -115,7 +121,7 @@ typedef struct Monkey {
     SVECTOR vel;            // 0x70 per-frame velocity added to the position
     u8 action;              // 0x78 current action
     u8 alerted;             // 0x79 1 while chasing Spike (the alerted decision sets it, the calm one clears it)
-    u8 state;               // 0x7A 0 spawned, 1 far, 2 empty/removed, 3 being caught, 4 active
+    u8 state;               // 0x7A 0 not yet in the near set, 1 left out of the near set, 2 empty/removed, 3 caught (stays 3 in the game, round 20), 4 active
     u8 nearSlot;            // 0x7B slot in D_800E55B0_nearMonkeys
     u8 id;                  // 0x7C monkey id
     s16 animStart;          // 0x7E animation start frame

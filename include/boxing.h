@@ -104,7 +104,7 @@ struct SndBankHdr;
 struct Vec;
 
 extern void Boxing_DrawModelPrims_80100CC0(u8 *base, u8 *sxy, u8 *zt, u32 *ot);
-extern void Boxing_DrawBoxer_80101620(struct Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 view, u16 useAltBone2);
+extern void Boxing_DrawBoxer_80101620(struct Boxer *o, s16 idx, MATRIX *mat, s32 otz, u16 view, u16 useAltHead);
 extern void Boxing_DrawSpriteList_80101D1C(s16 *rec);
 #ifndef DECLARES_Boxing_DrawSprite_80101F00
 extern void Boxing_DrawSprite_80101F00(u32 *ot, s16 x, s16 y, s16 idx);
@@ -696,6 +696,11 @@ extern struct Panic D_801FFFFF_heapPanic;
 // 80168E38, game). BOXER0_LOST / BOXER1_LOST: Boxing_UpdateBoxers_80108668 marks boxer k the loser with 0x4000 << k and Boxing_RunMatch_801158F8 reads it; in the
 // game 0xAC00 came with the "Winner BRUNO" banner and 0xEC00 (both) with "Draw" (verified.tsv mini2 8012EF4C /
 // 8012EF68, game). The other bits stay numbers.
+// SPLIT_VIEW (round 20, from the round-19 record experiments/runtime/evidence/exp-r19-box-gameflags): set in exactly
+// the frames the screen was split in two views (0x2500 the "BRUNO vs FRANK" introduction, 0x2300 the "INTERVAL"),
+// clear in the full-screen fight (0x200) and the round calls (0x600); Boxing_DrawScene_801027E0 draws the second
+// view only while it is set.
+#define BOXING_GAME_SPLIT_VIEW 0x2000
 #define BOXING_GAME_TRAINING 0x10
 #define BOXING_GAME_BOXER0_LOST 0x4000
 #define BOXING_GAME_BOXER1_LOST 0x8000

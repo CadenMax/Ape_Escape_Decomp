@@ -16,7 +16,7 @@ static inline void init(Boxer *e) {
     e->downTimer = 0;
     e->anim = (u8 *)D_80135D84_anims + *D_80135D84_anims;
     e->animFrame = 0;
-    e->altBone2Index = 0;
+    e->altHeadIndex = 0;
 }
 
 void Boxing_ResetBoxerAnims_8010A254(void) {

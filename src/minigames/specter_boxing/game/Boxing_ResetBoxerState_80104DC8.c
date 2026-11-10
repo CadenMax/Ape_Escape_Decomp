@@ -24,9 +24,9 @@ void Boxing_ResetBoxerState_80104DC8(Boxer *o, s32 unused) {
     o->bodyMatInv = D_8012CC88_identityMatrix;
 
     for (i = 0; i < 2; i++) {
-        o->bone2Point[i].vx = o->bone2Point[i].vy = o->bone2Point[i].vz = 0;
-        o->glove[0][i] = o->bone2Point[i];
-        o->glove[1][i] = o->bone2Point[i];
+        o->headPoint[i].vx = o->headPoint[i].vy = o->headPoint[i].vz = 0;
+        o->glove[0][i] = o->headPoint[i];
+        o->glove[1][i] = o->headPoint[i];
     }
 
     for (i = 0; i < 17; i++) {

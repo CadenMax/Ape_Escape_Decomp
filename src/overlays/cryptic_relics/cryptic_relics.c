@@ -205,7 +205,7 @@ void ZakoAI_Type0F_Circle_8013D514(Zako *z) {
 
 void ZakoAI_Type0F_ResetWhenFar_8013D5F0(Zako *z) {
     if ((Player_WithinXZ_80057114(z->homeX, z->homeZ, 0xA00) == 0) && (((z->flags.w >> 2) & 1) != 0)) {
-        z->state = 1;
+        z->state = ZAKO_T0F_STATE_WAIT;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
         z->posX = z->homeX;
@@ -216,7 +216,7 @@ void ZakoAI_Type0F_ResetWhenFar_8013D5F0(Zako *z) {
 
 void ZakoAI_Type0F_HitCheck_8013D670(Zako *self) {
     if (Zako_PopHitResult_8005830C(self, 0) == CONTACT_ATTACK_LANDED) {
-        self->state = 4;
+        self->state = ZAKO_T0F_STATE_ATTACK_LANDED;
         self->anim = 3;
         self->animFrame = self->animTable[3].start;
         Obj_PlaySE_80055424(self, 0x51);
@@ -238,7 +238,7 @@ void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
         obj->height = 0x114;
         obj->hitAnim = 4;
         obj->drops = 0;
-        obj->state = 1;
+        obj->state = ZAKO_T0F_STATE_WAIT;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->posY = obj->homeY + 0x100;
@@ -248,18 +248,18 @@ void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
     Zako_EmptyStub_80058154(obj, obj->radius);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T0F_STATE_WAIT:
         if (ZakoAI_Type0F_CheckTrigger_8013D49C(obj)) {
-            obj->state = 2;
+            obj->state = ZAKO_T0F_STATE_DROP;
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
             obj->velY = 4;
             obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 1, obj->posX, obj->posY, obj->posZ, obj->attack, obj->collFlags);
         }
         break;
-    case 2:
+    case ZAKO_T0F_STATE_DROP:
         if (Zako_MoveAboveGround_80056400(obj, 0) == 0) {
-            obj->state = 3;
+            obj->state = ZAKO_T0F_STATE_CIRCLE;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;
             Obj_PlaySE_80055424(obj, 0xA2);
@@ -272,14 +272,14 @@ void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
             obj->animFrame = obj->animTable[2].start;
         }
         break;
-    case 3:
+    case ZAKO_T0F_STATE_CIRCLE:
         ZakoAI_Type0F_HitCheck_8013D670(obj);
         ZakoAI_Type0F_Circle_8013D514(obj);
         ZakoAI_Type0F_ResetWhenFar_8013D5F0(obj);
         break;
-    case 4:
+    case ZAKO_T0F_STATE_ATTACK_LANDED:
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 3;
+            obj->state = ZAKO_T0F_STATE_CIRCLE;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;
         }

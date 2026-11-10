@@ -398,7 +398,7 @@ void Monkeys_RestoreStates_80033318(void) {
         D_800B4DC8_curMonkey = &D_800E55C0_monkeys[i];
 
         if (D_800EC410_game.savedMonkeyStates[i] == 4) {
-            D_800E55C0_monkeys[i].state = 0;
+            D_800E55C0_monkeys[i].state = MONKEY_STATE_NOT_YET_NEAR;
         } else {
             D_800E55C0_monkeys[i].state = D_800EC410_game.savedMonkeyStates[i];
         }
@@ -408,7 +408,7 @@ void Monkeys_RestoreStates_80033318(void) {
                 Zako_SignalBySpawn_80052CC0(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100, ZAKO_SIGNAL_MONKEY_RESTORE);
             } else if (D_800B4DC8_curMonkey->state == 5) {
                 Zako_SignalBySpawn_80052CC0(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100, ZAKO_SIGNAL_MONKEY_RESTORE);
-                D_800B4DC8_curMonkey->state = 0;
+                D_800B4DC8_curMonkey->state = MONKEY_STATE_NOT_YET_NEAR;
                 Zako_GetHomeBySpawn_80052D24(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100, (Vec3i *)&D_800B4DC8_curMonkey->posX);
                 Monkey_SetAction_80033240(0x2B);
             }
@@ -426,7 +426,7 @@ void Monkeys_SaveStates_800334E8(void) {
             D_800EC410_game.savedMonkeyStates[i] = 0;
         } else if (D_800E55C0_monkeys[i].state == MONKEY_STATE_ACTIVE && (D_800B4DC0_monkeyNodes[D_800E55C0_monkeys[i].nodeHistory[1]].flags & 0x400) && D_800E55C0_monkeys[i].action == 0x2B) {
             D_800EC410_game.savedMonkeyStates[i] = 5;
-        } else if (D_800B4DC8_curMonkey->state == 1) {
+        } else if (D_800B4DC8_curMonkey->state == MONKEY_STATE_FAR) {
             D_800EC410_game.savedMonkeyStates[i] = 0;
         } else if (D_800B4DC8_curMonkey->state == MONKEY_STATE_CAUGHT) {
             D_800EC410_game.savedMonkeyStates[i] = 2;
@@ -1134,7 +1134,7 @@ s32 Monkey_VertexPos_80034E5C(u16 bone, u16 vert, Vec3s *out) {
 
     mat = (PoseMatLow *)&D_800F47F0_poseMats[bone];
 
-    if ((D_800B4DC8_curMonkey == 0) || (D_800B4DC8_curMonkey->state == 0)) {
+    if ((D_800B4DC8_curMonkey == 0) || (D_800B4DC8_curMonkey->state == MONKEY_STATE_NOT_YET_NEAR)) {
         return 0;
     }
 
@@ -2899,7 +2899,7 @@ s32 Monkey_IsOffscreen_80039404(void) {
     u8 t;
 
     t = D_800B4DC8_curMonkey->state;
-    if (t == 0 || t == 2) {
+    if (t == MONKEY_STATE_NOT_YET_NEAR || t == 2) {
         return 1;
     }
 
@@ -3308,7 +3308,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     D_800B4DC8_curMonkey->id = monId;
     D_800B4DC8_curMonkey->nearSlot = slot;
 
-    if (D_800B4DC8_curMonkey->state == 1) {
+    if (D_800B4DC8_curMonkey->state == MONKEY_STATE_FAR) {
         D_800B4DC8_curMonkey->state = startState;
 
         if (!((D_800B4DC8_curMonkey->flags.w >> 30) & 1) && startState == 4) {
@@ -5540,7 +5540,7 @@ void Monkey_Think_800412D0(void) {
     flag &= 1;
     D_800B4DC8_curMonkey->flags.w &= ~0x100000;
 
-    if (D_800B4DC8_curMonkey->state == 0 || D_800B4DC8_curMonkey->state == 2) {
+    if (D_800B4DC8_curMonkey->state == MONKEY_STATE_NOT_YET_NEAR || D_800B4DC8_curMonkey->state == 2) {
         return;
     }
 
@@ -6011,7 +6011,7 @@ void Monkeys_SelectNearest_800426E4(void) {
         D_800B4DC8_curMonkey->playerDist = Vec_Distance_800346A4((VECTOR *)&mk->posX, &D_800EC2C4_playerPosX);
 
         if (D_800B4DC8_curMonkey->state == MONKEY_STATE_ACTIVE) {
-            D_800B4DC8_curMonkey->state = 1;
+            D_800B4DC8_curMonkey->state = MONKEY_STATE_FAR;
             Monkey_CollisionOff_80033088();
         }
     }
@@ -6044,8 +6044,8 @@ void Monkeys_SelectNearest_800426E4(void) {
         }
 
         if (!found && D_800B4DC8_curMonkey->playerDist < bestd) {
-            if (D_800E55B0_nearMonkeys[best]->state != 0) {
-                D_800E55B0_nearMonkeys[best]->state = 1;
+            if (D_800E55B0_nearMonkeys[best]->state != MONKEY_STATE_NOT_YET_NEAR) {
+                D_800E55B0_nearMonkeys[best]->state = MONKEY_STATE_FAR;
             }
 
             D_800E55B0_nearMonkeys[best] = D_800B4DC8_curMonkey;
@@ -6059,7 +6059,7 @@ void Monkeys_SelectNearest_800426E4(void) {
             // called with int arguments, as the bytes show (Monkey_Init takes s16, u8, u8)
             ((void (*)(s32, s32, s32))Monkey_Init_8003A434)(D_800B4DC8_curMonkey->id, 4, i);
 
-            if (k == 0) {
+            if (k == MONKEY_STATE_NOT_YET_NEAR) {
                 Monkey_NextGoal_8003ADBC();
             }
         }
