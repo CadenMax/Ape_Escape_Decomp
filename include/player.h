@@ -198,6 +198,7 @@ extern Player D_800EC2A0_player;
 #define PLAYER_MODE_IDLE_ANIM 0xA   // Player_UpdateIdleAnim_80068838
 #define PLAYER_MODE_WARP_IN 0xC     // Player_UpdateWarpIn_80068B3C: arriving in a stage
 #define PLAYER_MODE_WARP_OUT 0xD    // Player_UpdateWarpOut_80068B7C: leaving a stage
+#define PLAYER_MODE_LEAVE_STAGE 0x9 // TRANSITION_LEAVE_STAGE -> Player_SetMode(9) -> state 0x48 on the exit pedestal (seen, exp-r18-p7-leave)
 // Two requests Player_SetMode takes but never stores in Game.playerMode: both set Game.inputLock to INPUT_LOCKED
 // and stop Spike; 0xB also pauses the monkeys, ZAKO and room objects (freezeFlags 0xE). Mode 0 ends both.
 #define PLAYER_MODE_LOCK_FREEZE 0xB // e.g. in-game cutscenes (Cutscene_UpdateInGame_8009B8DC)
@@ -206,8 +207,8 @@ extern Player D_800EC2A0_player;
 // Spike's states: Player.state (D_800EC2FE_playerState), Player_SetState_80064268's argument. Named where
 // docs/player.md ("States that follow from the lists and the code") proves the behaviour from the transition lists
 // read from the savestate, the code, the game's help text or the running game; round 3 (below) adds states from the
-// in-game test rows of experiments/runtime/verified.tsv. The rest stay numbers: 2, 9/0xA, the hip drop's 0x15-0x17,
-// the knockback states 0x1B/0x1C/0x2B, the other climb (0x39, 0x3B, 0x3C) and segment (0x3E-0x41) states, and the held
+// in-game test rows of experiments/runtime/verified.tsv. The rest stay numbers: 2 (a light stick tilt, moves very slowly, seen), 0xA (9 continued, seen in
+// experiments/runtime/evidence/exp-r18-p7-air), the hip drop's 0x15-0x17, the other climb (0x39, 0x3B, 0x3C) and segment (0x3E-0x41) states, and the held
 // gadget's own states 0x80 and up (their meaning depends on the gadget).
 #define PLAYER_STATE_IDLE 0x00          // stick ladder 0 -> 2 -> 3 -> 5; 0 -> 5 seen in PCSX-Redux
 #define PLAYER_STATE_IDLE_HOLDING 0x01  // 0 with a Radar, Magic Punch or RC Car in hand (Player_SwapStateForGadget_80067A7C)
@@ -237,6 +238,21 @@ extern Player D_800EC2A0_player;
 #define PLAYER_STATE_SWIM_STILL 0x46    // in water, no move input (PlayerCond_NoMoveInput); the oxygen meter drains
 #define PLAYER_STATE_SWIM 0x47          // in water, moving
 #define PLAYER_STATE_LAND_HURT 0x4B     // hurt after a long fall (PlayerAct_Land)
+// Seen in the game, round 18 (experiments/runtime/evidence/exp-r18-p7-*): a zako's hit sphere with collision flags kind
+// 0x100 (the zako's collFlags, Player_HandleContact_80067028). Strength (low byte) below 2 gives 0x1C, 2 and up 0x1B with
+// the extra knocked-back voice (Player_PlaySE 8); both cost the attack's cookies and the sliding-back animation plays
+// (0x1C ends 8 frames sooner, Spike stays on his feet).
+#define PLAYER_STATE_KNOCKED_BACK 0x1B
+#define PLAYER_STATE_STAGGER 0x1C
+#define PLAYER_STATE_LAUNCHED 0x2B      // thrown up by kind 0x400 (the arc from contactKnockback's angle / speed), and off a damaging floor (0x4D)
+#define PLAYER_STATE_LEAVE_STAGE 0x48   // on the exit pedestal, spinning glow effect around Spike (exp-r18-p7-leave; PLAYER_MODE_LEAVE_STAGE)
+#define PLAYER_STATE_JUMP_AIR 0x09      // the airborne part of a jump: 8 -> 9 after 6 frames; passes the apex and, if still airborne after 52 frames, -> 0xA (exp-r18-p7-air)
+// Player_HandleContact's hit reaction, Player_StartHurtEffect_8006C348 and Player_UpdateHurtEffect's kind (hurtKind). Seen by
+// calling Player_StartHurtEffect in the running game (verify/2026-11-10-constants-round18/H0-hurt-tint-pixels.json): kind 1
+// blue-white sparkles and a blue light tint, kind 2 flames and dark smoke, kind 3 electric zigzags.
+#define PLAYER_HURT_BLUE_SPARKLES 1
+#define PLAYER_HURT_FLAMES 2
+#define PLAYER_HURT_ZIGZAGS 3
 // Round 3, from the in-game test rows of experiments/runtime/verified.tsv (level game); DEATH_END, DROWN_END and BOUNCE are
 // code-proof (each is entered only from the state or flag named on its line):
 #define PLAYER_STATE_HURT 0x1D          // knocked back by a hit that costs a cookie (cookies 5 -> 4 with state 29, several stage rows)

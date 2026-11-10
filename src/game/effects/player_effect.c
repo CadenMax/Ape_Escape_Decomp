@@ -738,11 +738,11 @@ void Player_StartHurtEffect_8006C348(int kind) {
     p->hurtTimer = 0x32;
 
     switch (kind) {
-    case 2:
-    case 3:
+    case PLAYER_HURT_FLAMES:
+    case PLAYER_HURT_ZIGZAGS:
         D_800EC398_playerColourTarget = 0;
         break;
-    case 1:
+    case PLAYER_HURT_BLUE_SPARKLES:
         D_800EC398_playerColourTarget = 0xFF0000;
         break;
     default:
@@ -766,7 +766,7 @@ void Player_UpdateHurtEffect_8006C394(void) {
     D_800BAE38_playerEffect.hurtTimer--;
 
     switch (D_800BAE38_playerEffect.hurtKind) {
-    case 1:
+    case PLAYER_HURT_BLUE_SPARKLES:
         i = 0;
         p = &D_800EC2A0_player;
 
@@ -781,7 +781,7 @@ void Player_UpdateHurtEffect_8006C394(void) {
             Effect_Spawn_80069918(3, &pos);
         }
         break;
-    case 2:
+    case PLAYER_HURT_FLAMES:
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
         pos.x = (D_800EC2A0_player.posX + ((D_800AE9D0_rand1 >> 8) & 0x3F)) - 0x20;
         D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -801,7 +801,7 @@ void Player_UpdateHurtEffect_8006C394(void) {
             Effect_SpawnPuffSmall_8006D5E8((struct PuffBytes *)&pos);
         }
         break;
-    case 3:
+    case PLAYER_HURT_ZIGZAGS:
         if ((D_800BAE38_playerEffect.hurtTimer & 3) == 0) {
             Effect_SpawnZigzag_80070BD0(D_800B4E40_playerFootPoint, 0, 0, 0x40);
         }

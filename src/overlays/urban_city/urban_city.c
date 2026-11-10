@@ -1929,7 +1929,7 @@ s32 Mechanism_DelayedAppearUpdate_80140ED4(Mechanism *self) {
                 D_800B4E24_roomModels[model].areaMask = 0xFFFF;
             }
 
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         }
         break;
     case 1:

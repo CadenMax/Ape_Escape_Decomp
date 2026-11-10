@@ -333,7 +333,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         Transition_StageStartInit_80095028();
         break;
     case 27:
-        Save_SetProgressByte_80096440(0xA, 5);
+        Save_SetProgressByte_80096440(0xA, SAVE_PROGRESS_DONE);
     case TRANSITION_LEVEL_SELECT:
         Stage_StoreProgress_80096EEC();
     case TRANSITION_ARCADE:
@@ -478,7 +478,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
         Transition_StageClearInit_8009551C();
         break;
     case TRANSITION_LEAVE_STAGE:
-        Player_SetMode_8007B3D4(9);
+        Player_SetMode_8007B3D4(PLAYER_MODE_LEAVE_STAGE);
         Transition_LeaveStageInit_8009554C();
         Cd_PlayXA_80011F6C(0x39);
         break;

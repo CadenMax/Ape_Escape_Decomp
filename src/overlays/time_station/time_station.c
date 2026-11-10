@@ -190,7 +190,7 @@ s32 TimeStation_TrainingPadUpdate_8013E178(Mechanism *spawn) {
     case 0:
         player = &D_800EC2A0_player;
         if (player->floorObj == idx && Training_IsDone_800979C0(spawn->unk8) && spawn->unk6 == 0) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             spawn->state = 1;
             spawn->unk6 = 1;
             spawn->unk14 = player->posX;
@@ -246,7 +246,7 @@ s32 TimeStation_RunOnStandUpdate_8013E334(Mechanism *spawn) {
     switch (spawn->state) {
     case 0:
         if (D_800EC2F8_playerFloorObj == idx && spawn->unk6 == 0) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             spawn->state = 1;
             spawn->unk6 = 1;
         }

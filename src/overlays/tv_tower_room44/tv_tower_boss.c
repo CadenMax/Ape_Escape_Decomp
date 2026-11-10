@@ -493,7 +493,7 @@ void TVTower_Boss_Init_8013DC68(void) {
     st->waiting = 1;
     hdr = D_800EC410_game.zakoData;
 
-    if (Save_ProgressByte_8009648C(0) == 5) {
+    if (Save_ProgressByte_8009648C(0) == SAVE_PROGRESS_DONE) {
         D_800AF920_bossOff = 1;
         return;
     }

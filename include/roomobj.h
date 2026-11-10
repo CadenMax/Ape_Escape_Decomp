@@ -296,9 +296,10 @@ extern s16 D_800AFB04_poweredRideFlag;
 #define ROOMOBJ_FLAG_NO_COLLISION 0x8000
 #define ROOMOBJ_MODE_MASK 0xF
 // RoomObj modes (flags & ROOMOBJ_MODE_MASK): RoomObjs_Update_80088B98 runs only the links in mode 1 and skips the
-// object in mode 3, as Collision_FindObjUnder does. Mode 2 stays a number.
+// object in mode 3, as Collision_FindObjUnder does.
 #define ROOMOBJ_MODE_LINKS_ONLY 1
 #define ROOMOBJ_MODE_OFF 3
+#define ROOMOBJ_MODE_RUN 2     // runs its kind handler and links; code-proof: every mode other than 1 and 3 does (RoomObjs_Update_80088B98), and 60 sites set it when the object should act
 
 // RoomObj.kind (low byte), code-proof: entries of the handler table D_800B3404_roomObjHandlers whose handler names the kind
 // (RoomObjKind01_PushBlock_8008900C, RoomObjKind09_AreaPush_8008A590).

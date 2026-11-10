@@ -157,7 +157,7 @@ void Ski_InitRaceHud_80102018(void) {
         if (++j < 5) goto loop3;
     }
 
-    if (D_801403F8_raceFlags & 0x80) {
+    if (D_801403F8_raceFlags & SKI_RACE_TIME_TRIAL) {
         D_801403B8_lapCount = 4;
     } else {
         D_801403B8_lapCount = D_8014050C_courseLaps;

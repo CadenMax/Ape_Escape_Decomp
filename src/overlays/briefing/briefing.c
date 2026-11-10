@@ -704,7 +704,7 @@ s32 Briefing_Main_8013683C(void) {
     }
 
     if (D_800EC410_game.room == ROOM_JUNGLE1) {
-        if (Save_ProgressByte_8009648C(0xB) != 5) {
+        if (Save_ProgressByte_8009648C(0xB) != SAVE_PROGRESS_DONE) {
             ClearImage(&rect, 0, 0, 0);
             DrawSync(0);
             D_800EC410_game.gameMode = GAME_MODE_CUTSCENE;

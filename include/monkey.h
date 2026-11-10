@@ -55,6 +55,14 @@
 #define MONKEY_ACTION_DASH 0x3D         // Monkey_StartDash_800360F8
 #define MONKEY_ACTION_DASH_BRAKE 0x3E   // Monkey_StartDashBrake_8003614C
 #define MONKEY_ACTION_DASH_STOP 0x3F    // Monkey_StartDashStop_80036194
+// Round 18, seen in Fossil Field (experiments/runtime/evidence/exp-r18-m8-front2, r18-m8-club, r18-m8-spin): the calm walk
+// (2, alerted 0), the alerted run after the notice (7 -> 3, alerted 1, chasing Spike); a Stun Club hit: 5 for 30 frames
+// (Monkey_TakeHit_80035BF0), 0x25 for 12 frames, 6 and then a new decision.
+#define MONKEY_ACTION_WALK 0x02
+#define MONKEY_ACTION_RUN 0x03
+#define MONKEY_ACTION_HIT 0x05
+#define MONKEY_ACTION_GET_UP 0x06
+#define MONKEY_ACTION_KNOCKED_DOWN 0x25
 
 // Monkey.flags.w bits written by one function only, code-proof (monkey.c; names verified): the rest stay numbers.
 #define MONKEY_FLAG_TURNED_TO_TARGET 0x2000000  // set only by Monkey_TurnToTarget_8003CC5C, cleared by Monkey_Think each frame

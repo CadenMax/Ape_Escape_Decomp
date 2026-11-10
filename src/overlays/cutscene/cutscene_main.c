@@ -68,7 +68,7 @@ s32 Cutscene_Main_80137B40(void) {
         D_800EC410_game.gameMode = GAME_MODE_CARD_SAVE_PROMPT;
         break;
     case CUTSCENE_JUNGLE:
-        Save_SetProgressByte_80096440(0xB, 5);
+        Save_SetProgressByte_80096440(0xB, SAVE_PROGRESS_DONE);
         D_800EC410_game.gameMode = GAME_MODE_BRIEFING;
         D_800EC410_game.room = ROOM_JUNGLE1;
         break;

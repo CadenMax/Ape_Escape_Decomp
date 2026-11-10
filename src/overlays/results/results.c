@@ -1668,13 +1668,13 @@ void Results_SelectVoiceAndRank_80138F8C(void) {
 
     if (D_800EC410_game.gameMode == GAME_MODE_RESULTS || D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK_RESULTS) {
         if (Save_StageStatus_80096660(STAGE_TRICK_CASTLE) > 0) {
-            if (Save_ProgressByte_8009648C(4) != 5) {
+            if (Save_ProgressByte_8009648C(4) != SAVE_PROGRESS_DONE) {
                 D_80139B70_scriptCtl.u.results.hideModels |= 1;
             }
         }
 
         if (Save_StageStatus_80096660(STAGE_TRICK_CASTLE) > 0) {
-            if (Save_ProgressByte_8009648C(5) != 5) {
+            if (Save_ProgressByte_8009648C(5) != SAVE_PROGRESS_DONE) {
                 D_80139B70_scriptCtl.u.results.hideModels |= 2;
             }
         }

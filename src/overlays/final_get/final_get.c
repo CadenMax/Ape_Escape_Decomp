@@ -515,7 +515,7 @@ void FinalGet_BossInit_8013DA10(void) {
 
     D_800E6A7E_zako0Status = 0;
 
-    if (Save_ProgressByte_8009648C(0xC) == 5) {
+    if (Save_ProgressByte_8009648C(0xC) == SAVE_PROGRESS_DONE) {
         D_800AF920_bossOff = 1;
         return;
     }

@@ -356,7 +356,7 @@ void ZakoAI_Type11_AddHitSphere_8013D430(Zako *z, s32 back, s16 attack, s16 coll
 // declared int but has no return statement
 int ZakoAI_Type11_CheckGrab_8013D4C8(Zako *z) {
     if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
-        z->state = 2;
+        z->state = ZAKO_T11_STATE_GRAB;
         z->anim = 1;
         z->animFrame = z->animTable[1].start;
         Zako_DisableCollision_80051E54(z);
@@ -368,12 +368,12 @@ int ZakoAI_Type11_CheckGrab_8013D4C8(Zako *z) {
 s32 ZakoAI_Type11_UpdateHitSpheres_8013D520(Zako *obj) {
     if (!((obj->flags.w >> 11) & 1)) {
         switch (obj->state) {
-        case 5:
+        case ZAKO_T11_STATE_RELEASE:
             if (obj->animFrame == obj->animTable[obj->anim].start + 2) {
                 ZakoAI_Type11_AddHitSphere_8013D430(obj, 0x32, 1, 0x203);
             }
             break;
-        case 1:
+        case ZAKO_T11_STATE_NEAR_HOME:
             ZakoAI_Type11_CheckGrab_8013D4C8(obj);
 
             if (Player_WithinXZ_80057114(obj->posX, obj->posZ, 0x400)) {
@@ -381,7 +381,7 @@ s32 ZakoAI_Type11_UpdateHitSpheres_8013D520(Zako *obj) {
             }
             break;
         case 7:
-        case 8:
+        case ZAKO_T11_STATE_AFTER_RELEASE:
         case 9:
         case 10:
             break;
@@ -490,30 +490,30 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
     ZakoAI_Type11_UpdateHitSpheres_8013D520(z);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T11_STATE_NEAR_HOME:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
         ZakoAI_Type11_ChaseNearHome_8013D790(z);
         break;
-    case 2:
+    case ZAKO_T11_STATE_GRAB:
         if (z->animFrame == z->animTable[z->anim].start + 7) {
             Obj_PlaySE_80055424(z, 0x69);
         }
 
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 3;
+            z->state = ZAKO_T11_STATE_HOLD;
             z->anim = 3;
             z->animFrame = z->animTable[z->anim].start;
             Obj_Countdown_800558AC(z, 0x3C);
         }
         break;
-    case 3:
+    case ZAKO_T11_STATE_HOLD:
         if ((s16)ZakoAI_Type11_SticksShaken_8013D000() != 0) {
             z->state = 4;
             Obj_PlaySE_80055424(z, SE_ZAKO_TYPE11_SHAKE);
         }
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 6;
+            z->state = ZAKO_T11_STATE_GIVE_UP;
             z->anim = 3;
             z->animFrame = z->animTable[z->anim].start;
             Obj_Countdown_800558AC(z, 2);
@@ -525,38 +525,38 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
         }
 
         if ((s16)ZakoAI_Type11_SticksShakenHard_8013D040() != 0) {
-            z->state = 5;
+            z->state = ZAKO_T11_STATE_RELEASE;
             z->anim = 2;
             z->animFrame = z->animTable[z->anim].start;
             z->flags.w |= 0x800;
         } else if ((s16)ZakoAI_Type11_SticksShaken_8013D000() == 0) {
-            z->state = 3;
+            z->state = ZAKO_T11_STATE_HOLD;
         }
         break;
-    case 6:
+    case ZAKO_T11_STATE_GIVE_UP:
         if (Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 5;
+            z->state = ZAKO_T11_STATE_RELEASE;
             z->anim = 2;
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 5:
+    case ZAKO_T11_STATE_RELEASE:
         if (z->animFrame >= z->animTable[z->anim].end) {
             if ((z->flags.w >> 11) & 1) {
                 ZakoAI_Type11_StartDeath_8013D608(z);
                 z->flags.w &= ~0x800;
             } else {
                 Zako_EnableCollision_80051DEC(z);
-                z->state = 8;
+                z->state = ZAKO_T11_STATE_AFTER_RELEASE;
                 z->anim = 0;
                 z->animFrame = z->animTable[z->anim].start;
                 Obj_Countdown_800558AC(z, 0x1E);
             }
         }
         break;
-    case 8:
+    case ZAKO_T11_STATE_AFTER_RELEASE:
         if (Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 1;
+            z->state = ZAKO_T11_STATE_NEAR_HOME;
         }
         break;
     case 7:
@@ -605,7 +605,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
             Zako_EnableCollision_80051DEC(z);
             z->height = 0;
             z->size = 0x19;
-            z->state = 1;
+            z->state = ZAKO_T11_STATE_NEAR_HOME;
         }
         break;
     }

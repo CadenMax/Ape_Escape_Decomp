@@ -174,5 +174,12 @@ extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
 // Player_HandleContact_80067028 puts him in PLAYER_MODE_GRABBED and Player_UpdateGrabbed_80068694 holds him at the shape
 // while it stays 0xB00 (player.c; Zako_AddGrabHitSphere_80058344). The other reaction bytes stay numbers.
 #define ATTACK_GRAB 0xB00
+// The reaction bytes that Player_HandleContact_80067028 turns into a hurt effect (Player_StartHurtEffect_8006C348),
+// each seen on Spike with a held zako attack word (experiments/runtime/evidence/exp-r18-p7-at301/at201/at401): the
+// word is shifted into the contact word (0xB0x01xxx) and the matching kind and SE follow; the look is measured in
+// experiments/runtime/verify/2026-11-10-constants-round18/H0-hurt-tint-pixels.json and PLAYER_HURT_* (player.h).
+#define ATTACK_HURT_FLAMES 0x200
+#define ATTACK_HURT_BLUE_SPARKLES 0x300
+#define ATTACK_HURT_ZIGZAGS 0x400
 
 #endif

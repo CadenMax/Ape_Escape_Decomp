@@ -587,7 +587,7 @@ void Player_Update_800607E0(void) {
                 D_800EC2A0_player.posY = v;
                 Player_SetState_80064268(PLAYER_STATE_JUMP);
                 break;
-            case 9:
+            case PLAYER_STATE_JUMP_AIR:
                 v = D_800EC2A0_player.moveY;
                 if (abs(v) < 0x26) {
                     D_800EC2A0_player.moveY = v - 0x14;
@@ -1122,7 +1122,7 @@ void Player_Update_800607E0(void) {
                 }
             }
 
-            if (D_800EC2A0_player.state == 0x48 && D_800EC2A0_player.animFrame % 5 == 0) {
+            if (D_800EC2A0_player.state == PLAYER_STATE_LEAVE_STAGE && D_800EC2A0_player.animFrame % 5 == 0) {
                 SVECTOR b2;
                 SVECTOR c2;
                 memset(&c2, 0, 8);
@@ -1136,7 +1136,7 @@ void Player_Update_800607E0(void) {
             D_800EC2A0_player.surface = surface;
         } else {
             D_800EC2A0_player.surface = -1;
-            Player_LimitVelChangeXZ_800669FC(D_800EC2A0_player.state == 0x2B ? 0x3000 : 0x1000);
+            Player_LimitVelChangeXZ_800669FC(D_800EC2A0_player.state == PLAYER_STATE_LAUNCHED ? 0x3000 : 0x1000);
         }
 
         if (PlayerCond_EnterWater_80065850()) {
@@ -3326,7 +3326,7 @@ s32 Gadget_CanSwitch_80066FB0(void) {
     case PLAYER_MODE_TANK:
     case PLAYER_MODE_SPECTER_RIDE:
     case PLAYER_MODE_BOAT:
-    case 9:
+    case PLAYER_MODE_LEAVE_STAGE:
     case PLAYER_MODE_LOCK_FREEZE:
         return 0;
     }
@@ -3369,7 +3369,7 @@ s32 Player_HandleContact_80067028(void) {
     if (D_800EC2A0_player.state == 0x4D) {
         if (--D_800EC2A0_player.hazardTimer == 0) {
             D_800EC2A0_player.velY = 0xFFF80000;
-            Player_SetState_80064268(0x2B);
+            Player_SetState_80064268(PLAYER_STATE_LAUNCHED);
             Player_PlaySE_800689CC(0xB);
             Player_GroundImpact_8006BFE4();
         }
@@ -3517,18 +3517,18 @@ s32 Player_HandleContact_80067028(void) {
     }
 
     switch (attack & 0xFF00) {
-    case 0x300:
-        Player_StartHurtEffect_8006C348(1);
+    case ATTACK_HURT_BLUE_SPARKLES:
+        Player_StartHurtEffect_8006C348(PLAYER_HURT_BLUE_SPARKLES);
         Player_PlaySE_800689CC(0xB);
         Sound_PlaySE_800878D0(SE_HURT_KIND_1);
         break;
-    case 0x200:
-        Player_StartHurtEffect_8006C348(2);
+    case ATTACK_HURT_FLAMES:
+        Player_StartHurtEffect_8006C348(PLAYER_HURT_FLAMES);
         Player_PlaySE_800689CC(0xB);
         Sound_PlaySE_800878D0(SE_HURT_KIND_2);
         break;
-    case 0x400:
-        Player_StartHurtEffect_8006C348(3);
+    case ATTACK_HURT_ZIGZAGS:
+        Player_StartHurtEffect_8006C348(PLAYER_HURT_ZIGZAGS);
         Sound_PlaySE_800878D0(SE_HURT_KIND_3);
         break;
     }
@@ -3585,9 +3585,9 @@ s32 Player_HandleContact_80067028(void) {
                 }
             } else {
                 if (k2 < 2) {
-                    Player_SetState_80064268(0x1C);
+                    Player_SetState_80064268(PLAYER_STATE_STAGGER);
                 } else {
-                    Player_SetState_80064268(0x1B);
+                    Player_SetState_80064268(PLAYER_STATE_KNOCKED_BACK);
                     Player_PlaySE_800689CC(8);
                 }
 
@@ -3626,7 +3626,7 @@ s32 Player_HandleContact_80067028(void) {
 
             c->prevVelY = a_g4;
             c->velY = a_g4;
-            Player_SetState_80064268(0x2B);
+            Player_SetState_80064268(PLAYER_STATE_LAUNCHED);
             Sound_PlaySE_800878D0(0x5F);
             break;
         default:

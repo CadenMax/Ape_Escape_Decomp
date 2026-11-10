@@ -805,6 +805,8 @@ extern SkiTime D_80179D68_fastestLapTimes[];
 #define SKI_RACE_REPLAY 0x10
 #define SKI_RACE_TITLE 0x20
 #define SKI_RACE_RACING 0x40
+// Round 18: seen in the running game (experiments/runtime/evidence/exp-r18-ski-ski-race-start, raceFlags 0xC0): the LAP TIME / FASTEST LAP HUD and no countdown; the code skips the 3-2-1 (Ski_SkipCountdown_80123660).
+#define SKI_RACE_TIME_TRIAL 0x80
 #define SKI_RACE_REPLAY_HUD 0x100
 #define SKI_RACE_CAMERA_MODE_CHANGED 0x200
 #define SKI_RACE_MATCH_RACE 0x400

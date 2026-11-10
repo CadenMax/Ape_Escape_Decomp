@@ -238,7 +238,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     Ski_LoadCourse_8011FF38(-1, (D_801403F8_raceFlags & SKI_RACE_MATCH_RACE));
     Ski_InitSky_80119E10(D_8014043A_course);
 
-    if (D_801403F8_raceFlags & 0x80) {
+    if (D_801403F8_raceFlags & SKI_RACE_TIME_TRIAL) {
         Ski_SkipCountdown_80123660();
     } else {
         Ski_SetupGrid_80123314();
@@ -253,16 +253,16 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
     D_801404F6_rumbleLargeP2 = 0;
     Ski_ResetRankChange_8010A294();
 
-    switch (D_801403F8_raceFlags & 0xF0) {
+    switch (D_801403F8_raceFlags & (SKI_RACE_REPLAY | SKI_RACE_TITLE | SKI_RACE_RACING | SKI_RACE_TIME_TRIAL)) {
     case SKI_RACE_REPLAY:
-    case 0x90:
+    case (SKI_RACE_REPLAY | SKI_RACE_TIME_TRIAL):
         timer = 0x2C00;
     case SKI_RACE_RACING:
-    case 0xC0:
+    case (SKI_RACE_RACING | SKI_RACE_TIME_TRIAL):
         Ski_InitRaceHud_80102018();
         break;
     case SKI_RACE_TITLE:
-    case 0xA0:
+    case (SKI_RACE_TITLE | SKI_RACE_TIME_TRIAL):
         timer = 0x1194;
         Ski_InitTitleSprite_80104B64();
         break;
@@ -494,7 +494,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             if (D_8014050A_countdown != 0) {
                 D_8014050A_countdown--;
 
-                if ((D_801403F8_raceFlags & 0xC0) == SKI_RACE_RACING) {
+                if ((D_801403F8_raceFlags & (SKI_RACE_RACING | SKI_RACE_TIME_TRIAL)) == SKI_RACE_RACING) {
                     if (D_8014050A_countdown == 0x96) {
                         Ski_ShowBanner_8010A25C((s32)D_80140324_banner3, 0x8014);
                         Ski_PlaySE_8011F2E0(0xA);
@@ -545,7 +545,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             base = 4;
 
             if (!(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
-                base = ((D_801403F8_raceFlags & 0xC0) == SKI_RACE_RACING) * 2;
+                base = ((D_801403F8_raceFlags & (SKI_RACE_RACING | SKI_RACE_TIME_TRIAL)) == SKI_RACE_RACING) * 2;
             }
 
             for (i = 0; i < 2; i++) {
@@ -558,9 +558,9 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             frame++;
         }
 
-        switch (D_801403F8_raceFlags & 0x4F0) {
+        switch (D_801403F8_raceFlags & (SKI_RACE_REPLAY | SKI_RACE_TITLE | SKI_RACE_RACING | SKI_RACE_TIME_TRIAL | SKI_RACE_MATCH_RACE)) {
         case SKI_RACE_REPLAY:
-        case 0x90:
+        case (SKI_RACE_REPLAY | SKI_RACE_TIME_TRIAL):
             Ski_UpdateRanking_80104280(active);
             Ski_UpdateCamera_80117B94(active);
             Ski_DrawRacers_80115D3C(active, 0);
@@ -588,7 +588,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             Ski_DrawTerrain_8011C310(active, 0);
             break;
         case SKI_RACE_RACING:
-        case 0xC0:
+        case (SKI_RACE_RACING | SKI_RACE_TIME_TRIAL):
             Ski_UpdateRanking_80104280(active);
             Ski_UpdateCamera_80117B94(active);
             Ski_DrawRacers_80115D3C(active, 0);
@@ -596,7 +596,7 @@ s16 Ski_RaceLoop_80121BD8(u16 mode) {
             Ski_DrawTerrain_8011C310(active, 0);
             break;
         case SKI_RACE_TITLE:
-        case 0xA0:
+        case (SKI_RACE_TITLE | SKI_RACE_TIME_TRIAL):
             Ski_UpdateCamera_80117B94(active);
             Ski_DrawRacers_80115D3C(active, 0);
             AddPrim(D_801403A4_curOt + 0x43E, &D_8015F228_textDrawModes[D_801403D0_bufIdx]);

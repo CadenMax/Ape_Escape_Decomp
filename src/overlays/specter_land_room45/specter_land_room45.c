@@ -62,7 +62,7 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
     switch (self->state) {
     case 0:
         r = Save_ProgressByte_8009648C(5);
-        if (r != 5) {
+        if (r != SAVE_PROGRESS_DONE) {
             return 0;
         }
 
@@ -98,7 +98,7 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
     case 3:
     case 4:
         r2 = Save_ProgressByte_8009648C(8);
-        if (r2 != 5) {
+        if (r2 != SAVE_PROGRESS_DONE) {
             return 0;
         }
 
@@ -118,7 +118,7 @@ s32 Mechanism_ZoneTypeByProgressInit_8013D2A0(Mechanism *self) {
         return 0;
     }
 
-    if (Save_ProgressByte_8009648C(10) != 5) {
+    if (Save_ProgressByte_8009648C(10) != SAVE_PROGRESS_DONE) {
         ((Zone *)D_800EC410_game.triggerZones)[4].type = 4;
     }
 
@@ -238,7 +238,7 @@ s32 Mechanism_ZapBarrierUpdate_8013D388(Mechanism *self) {
 }
 
 s32 Mechanism_PickRoom46FilesInit_8013D66C(void) {
-    if (Save_ProgressByte_8009648C(8) == 5) {
+    if (Save_ProgressByte_8009648C(8) == SAVE_PROGRESS_DONE) {
         Room_SetRoom46Files_80010CDC(1);
     } else {
         Room_SetRoom46Files_80010CDC(0);

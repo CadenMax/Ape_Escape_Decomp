@@ -350,7 +350,7 @@ s32 TrickCastle_BossIntroDone_8013D0C8(void) {
 
 // Save_ProgressByte(1) == 5; ZakoAI_Type1E_CheckAppear does not wake the boss when it is true. 5 is the final state of Mechanism_BossRoom; byte 1 is "boss already beaten": seen in PCSX-Redux, beating the boss sets byte 1 from 2 to 5 after the stage clear, and with 5 the boss does not wake (in-game tests round 4, 2026-10-09-ingame-tests-round4/S1-verdicts.tsv; backlog check 39).
 s32 TrickCastle_BossDefeated_8013D118(void) {
-    return Save_ProgressByte_8009648C(1) == 5;
+    return Save_ProgressByte_8009648C(1) == SAVE_PROGRESS_DONE;
 }
 
 void TrickCastle_InitEffectSlots_8013D13C(void) {
@@ -766,7 +766,7 @@ void ZakoAI_Type3C_SwordHitSpheres_8013E384(Zako *z, Vec3s *from, Vec3s *to) {
 
 void ZakoAI_Type3C_StartAttack_8013E4C4(Zako *z, u8 anim) {
     z->anim = anim;
-    z->state = 4;
+    z->state = ZAKO_T3C_STATE_ATTACK;
     z->animFrame = z->animTable[z->anim].start;
     z->flags.w = z->flags.w & ~1;
     z->unk8F = 0;
@@ -841,7 +841,7 @@ void ZakoAI_Type3C_Attack_8013E6A4(Zako *e) {
 
 void ZakoAI_Type3C_EndAttack_8013E7A8(Zako *obj) {
     if (obj->anim == 11) {
-        obj->state = 12;
+        obj->state = ZAKO_T3C_STATE_ATTACK_END;
 
         switch (obj->flags.w & 1) {
         case 1:
@@ -853,7 +853,7 @@ void ZakoAI_Type3C_EndAttack_8013E7A8(Zako *obj) {
             obj->animFrame = obj->animTable[13].start;
         }
     } else {
-        obj->state = 3;
+        obj->state = ZAKO_T3C_STATE_APPROACH;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
     }
@@ -880,7 +880,7 @@ s32 ZakoAI_Type3C_PlayerInArea_8013E888(Zako *z) {
 
 void ZakoAI_Type3C_ResumeIfPlayerNear_8013E8EC(Zako *z) {
     if (ZakoAI_Type3C_PlayerInArea_8013E888(z) != 0) {
-        z->state = 3;
+        z->state = ZAKO_T3C_STATE_APPROACH;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
     }
@@ -942,7 +942,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T3C_STATE_AT_HOME:
         if (D_800EC410_game.room == ROOM_CASTLE6 && D_800EC410_game.mechanisms[6].unk14 != 0) {
             Zako_Kill_80051EB8(z, 0);
         } else if (ZakoAI_Type3C_PlayerInArea_8013E888(z) != 0) {
@@ -955,22 +955,22 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         ZakoAI_Type3C_FrameSE_8013E654(z, 0x20, -1);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 10;
+            z->state = ZAKO_T3C_STATE_WALK_OUT;
             z->anim = 0;
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 10:
+    case ZAKO_T3C_STATE_WALK_OUT:
         if (Zako_FollowPath_800585F0(z, ZakoAI_Type3C_MoveSpeed_8013E308((s32)z), 0, 1) != 0) {
-            z->state = 3;
+            z->state = ZAKO_T3C_STATE_APPROACH;
         }
 
         Obj_ApplyVelocity_80055510(z);
         ZakoAI_Type3C_FrameSE_8013E654(z, 0, 0x12);
         break;
-    case 3:
+    case ZAKO_T3C_STATE_APPROACH:
         if (ZakoAI_Type3C_PlayerInArea_8013E888(z) == 0) {
-            z->state = 7;
+            z->state = ZAKO_T3C_STATE_WALK_BACK;
             z->pathIdx = 0;
             z->flags.w |= ZAKO_FLAG_PATH_BACK;
         } else {
@@ -979,20 +979,20 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
 
         ZakoAI_Type3C_CheckHit_8013E1F4(z, 0);
         break;
-    case 4:
+    case ZAKO_T3C_STATE_ATTACK:
         ZakoAI_Type3C_Attack_8013E6A4(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
             ZakoAI_Type3C_EndAttack_8013E7A8(z);
         }
         break;
-    case 12:
+    case ZAKO_T3C_STATE_ATTACK_END:
         ZakoAI_Type3C_CheckHit_8013E1F4(z, 1);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
             switch (z->anim) {
             case 12:
-                z->state = 3;
+                z->state = ZAKO_T3C_STATE_APPROACH;
                 z->anim = 0;
                 z->animFrame = z->animTable[z->anim].start;
                 break;
@@ -1024,14 +1024,14 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
             } else if (z->flags.w & 1) {
                 ZakoAI_Type3C_StartAttack_8013E4C4(z, 2);
             } else {
-                z->state = 3;
+                z->state = ZAKO_T3C_STATE_APPROACH;
                 z->anim = 0;
                 z->animFrame = z->animTable[z->anim].start;
             }
         }
         break;
     case 5:
-        z->state = 3;
+        z->state = ZAKO_T3C_STATE_APPROACH;
         z->anim = 0;
         z->animFrame = z->animTable[z->anim].start;
         break;
@@ -1066,11 +1066,11 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
             Zako_Kill_80051EB8(z, 1);
         }
         break;
-    case 7:
+    case ZAKO_T3C_STATE_WALK_BACK:
         ZakoAI_Type3C_ResumeIfPlayerNear_8013E8EC(z);
 
         if (Zako_FollowPath_800585F0(z, ZakoAI_Type3C_MoveSpeed_8013E308((s32)z), 0, 1) != 0) {
-            z->state = 8;
+            z->state = ZAKO_T3C_STATE_TURN_AT_HOME;
             Obj_TurnToward_8005687C(z, (u16)((SVECTOR *)z->path)[1].vx - z->posX, (u16)((SVECTOR *)z->path)[1].vz - z->posZ, 0, z->turnSpeed);
         }
 
@@ -1078,23 +1078,23 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         ZakoAI_Type3C_FrameSE_8013E654(z, 0, 0x12);
         ZakoAI_Type3C_CheckHit_8013E1F4(z, 0);
         break;
-    case 8:
+    case ZAKO_T3C_STATE_TURN_AT_HOME:
         ZakoAI_Type3C_ResumeIfPlayerNear_8013E8EC(z);
         ZakoAI_Type3C_CheckHit_8013E1F4(z, 0);
 
         if (z->turnLeft == 0) {
-            z->state = 9;
+            z->state = ZAKO_T3C_STATE_RETURN_END;
             z->anim = 4;
             z->animFrame = z->animTable[z->anim].start;
             z->animFrame = z->animTable[z->anim].end - 2;
         }
         break;
-    case 9:
+    case ZAKO_T3C_STATE_RETURN_END:
         z->animFrame -= 2;
         if (z->animFrame <= z->animTable[z->anim].start) {
             z->anim = 3;
             z->animFrame = z->animTable[z->anim].start;
-            z->state = 1;
+            z->state = ZAKO_T3C_STATE_AT_HOME;
         }
         break;
     }
@@ -2656,7 +2656,7 @@ s32 Mechanism_SpinRampUpdate_80142DB0(Mechanism *self) {
                 obj->unk1C = 2;
                 obj->unk36 = 0;
                 obj->kind |= 0x103;
-                obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+                obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
                 angle = obj->phase * 2;
                 obj->phase = angle / 360;
             }
@@ -2807,7 +2807,7 @@ s32 Mechanism_SpinOnFlagInit_80143248(Mechanism *e) {
         obj->unk36 = 0;
         obj->unk2C = speed;
         obj->kind |= 0x103;
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         obj->phase = angle / 360;
     }
 
@@ -2916,7 +2916,7 @@ s32 Mechanism_SpinStartUpdate_80143534(Mechanism *e) {
         obj->unk1C = 2;
         obj->unk36 = 0;
         obj->kind |= 0x103;
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         angle = obj->phase * 2;
         obj->phase = angle / 360;
         break;
@@ -3111,7 +3111,7 @@ s32 Mechanism_StartOnStepInit_80143B14(Mechanism *self) {
     obj = D_800EC410_game.roomObjs + self->roomObj;
     startOn = self->unk14;
     if (startOn == 1) {
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         self->state = startOn;
     } else {
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
@@ -3129,7 +3129,7 @@ s32 Mechanism_StartOnStepUpdate_80143B8C(Mechanism *self) {
     obj = D_800EC410_game.roomObjs + idx;
 
     if ((self->state == 0) && (D_800EC2F8_playerFloorObj == idx)) {
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         self->state = 1;
     }
 
@@ -3486,7 +3486,7 @@ s32 Mechanism_StepLiftUpdate_801446D4(Mechanism *self) {
     switch (state) {
     case 0:
         if (self->unk6 == 0 && ((S16w *)&D_800EC2F8_playerFloorObj)->v == idx) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->unk6 = 1;
             self->state = 1;
             self->unkE = obj->x;

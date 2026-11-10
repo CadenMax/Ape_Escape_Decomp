@@ -514,7 +514,7 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
         break;
     case 1:
         if (c->unk6 == 0 && D_800EC2F8_playerFloorObj == c->roomObj) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             c->unk6 = 1;
             c->state = 2;
             e = &D_800EC410_game.mechanisms[c->unkE];
@@ -772,7 +772,7 @@ s32 Mechanism_SignalMoverInit_8013DF6C(Mechanism *g) {
     e = &D_800EC410_game.mechanisms[g->unk8];
     if (e->state == 2) {
         g->state = 1;
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     } else {
         g->state = 0;
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
@@ -800,7 +800,7 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Mechanism *g) {
         state = e->state;
         if (state == 2) {
             g->state = 1;
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             EventCam_Start_8004D3BC(2);
             g->unk6 = 0;
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
@@ -1232,7 +1232,7 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Mechanism *g) {
                 D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
             }
 
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             g->state = 2;
 
             if (g->unkE > 0) {

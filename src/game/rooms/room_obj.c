@@ -1315,7 +1315,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
         if (D_800EC2A0_player.floorObj == id) {
             u16 st = a->flags;
             if ((st & ROOMOBJ_MODE_MASK) == 1 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x60) {
-                a->flags = (st & ROOMOBJ_FLAG_NO_COLLISION) | 2;
+                a->flags = (st & ROOMOBJ_FLAG_NO_COLLISION) | ROOMOBJ_MODE_RUN;
 
                 if (type == 0) {
                     a->unk1C = 0x20;
@@ -1324,7 +1324,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
                 }
                 break;
             }
-            else if ((a->flags & ROOMOBJ_MODE_MASK) == 2 && a->unk34 == 0 && type == 0) {
+            else if ((a->flags & ROOMOBJ_MODE_MASK) == ROOMOBJ_MODE_RUN && a->unk34 == 0 && type == 0) {
                 a->flags = (a->flags & ROOMOBJ_FLAG_NO_COLLISION) | 1;
                 a->unk1C = 0;
                 a->unk34 = 0;
@@ -1333,7 +1333,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
         }
 
         lo = a->flags & ROOMOBJ_MODE_MASK;
-        if (lo == 2 && (type == 2 || type == 8 || type == 0xC) && a->unk32 == 0) {
+        if (lo == ROOMOBJ_MODE_RUN && (type == 2 || type == 8 || type == 0xC) && a->unk32 == 0) {
             a->flags = (a->flags & ROOMOBJ_FLAG_NO_COLLISION) | 1;
         }
         break;
@@ -1349,7 +1349,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
                 break;
             }
 
-            a->flags = (st & ROOMOBJ_FLAG_NO_COLLISION) | 2;
+            a->flags = (st & ROOMOBJ_FLAG_NO_COLLISION) | ROOMOBJ_MODE_RUN;
 
             if (type == 0) {
                 a->unk1C = 0x20;
@@ -1362,7 +1362,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
         }
 
         lo = a->flags & (ROOMOBJ_MODE_MASK | ROOMOBJ_FLAG_LINK_TRIGGERED);
-        if (lo == 2 && (type == 2 || type == 8 || type == 0xC) && a->unk32 == 0) {
+        if (lo == ROOMOBJ_MODE_RUN && (type == 2 || type == 8 || type == 0xC) && a->unk32 == 0) {
             a->flags = (a->flags & ROOMOBJ_FLAG_NO_COLLISION) | 1;
         }
         break;
@@ -1377,11 +1377,11 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
             break;
         }
 
-        if ((D_800EC410_game.roomObjs[n->unk4].flags & ROOMOBJ_MODE_MASK) != 2) {
+        if ((D_800EC410_game.roomObjs[n->unk4].flags & ROOMOBJ_MODE_MASK) != ROOMOBJ_MODE_RUN) {
             break;
         }
 
-        a->flags = (st & ROOMOBJ_FLAG_NO_COLLISION) | 2;
+        a->flags = (st & ROOMOBJ_FLAG_NO_COLLISION) | ROOMOBJ_MODE_RUN;
 
         if (type != 0) {
             break;
@@ -1392,7 +1392,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
         a->unk34 = st & ROOMOBJ_MODE_MASK;
         break;
     case 'Z':
-        if ((a->flags & ROOMOBJ_MODE_MASK) != 2) {
+        if ((a->flags & ROOMOBJ_MODE_MASK) != ROOMOBJ_MODE_RUN) {
             break;
         }
 

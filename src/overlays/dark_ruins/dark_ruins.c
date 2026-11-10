@@ -1584,7 +1584,7 @@ s32 Mechanism_RidePlatformUpdate_801400E4(Mechanism *g) {
                 Mechanism_RidePlatformStepPath_80140368(obj);
             }
         } else if ((D_800EC2F8_playerFloorObj == g->roomObj) && (g->unk6 == 0)) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             g->unk6 = 1;
             g->state = 1;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);
@@ -1604,7 +1604,7 @@ s32 Mechanism_RidePlatformUpdate_801400E4(Mechanism *g) {
         break;
     case 2:
         if ((D_800EC2F8_playerFloorObj == idx) && (g->unk6 == 0)) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             g->state = 3;
             g->unk6 = 1;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);

@@ -516,7 +516,7 @@ void SpecterLand_Room46Boss_Init_8013DF90(void) {
     s32 i;
     Room46BossBody *p;
 
-    if (Save_ProgressByte_8009648C(8) == 5) {
+    if (Save_ProgressByte_8009648C(8) == SAVE_PROGRESS_DONE) {
         D_800AF920_bossOff = 1;
         return;
     }

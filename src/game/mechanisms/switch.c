@@ -145,7 +145,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
             D_800B4E24_roomModels[e->model].areaMask = 0xFFFF;
         }
 
-        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         break;
     case 10:
         Mechanism_EnableChain_80090310(s);
@@ -174,11 +174,11 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         s->unkE = e->x;
         s->unk10 = e->y;
         s->unk12 = e->z;
-        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         break;
     case 44:
         s->state = 2;
-        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         break;
     case 26:
     case 29:
@@ -210,7 +210,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
     case 40:
         if (other->state == 0 && s->state == 0) {
             s->state = 1;
-            e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         }
         break;
     case 7:
@@ -267,7 +267,7 @@ s32 Mechanism_EnableChain_80090310(Mechanism *e) {
         D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
     }
 
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
 
     if (e->unkE >= 0) {
         Mechanism_EnableChain_80090310(&D_800EC410_game.mechanisms[e->unkE]);

@@ -1098,10 +1098,10 @@ s32 ZakoAI_Type6B_ChooseAttack_8013F318(Zako *z) {
     }
 
     if (z->unk8F != 0) {
-        z->state = 6;
+        z->state = ZAKO_T6B_STATE_MISSILE_WINDUP;
         ZakoAI_Type6B_SetAnim_8013F1F4(z, 9);
     } else {
-        z->state = 9;
+        z->state = ZAKO_T6B_STATE_FIRE_SHOTS;
         ZakoAI_Type6B_SetAnim_8013F1F4(z, 8);
     }
 
@@ -1282,7 +1282,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
                 return 0;
             }
 
-            z->state = 9;
+            z->state = ZAKO_T6B_STATE_FIRE_SHOTS;
             ZakoAI_Type6B_SetAnim_8013F1F4(z, 8);
             z->unkDD = 0;
         } else {
@@ -1312,7 +1312,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
 
 s32 ZakoAI_Type6B_CheckPlayerClose_8013FAD4(Zako *z) {
     if (ZakoAI_Type6B_PlayerDistance_8013F2A4(z) < 0x4E3) {
-        z->state = 0xB;
+        z->state = ZAKO_T6B_STATE_ATTACK_END;
         z->anim = 0xB;
         z->animFrame = z->animTable[11].start;
         return 1;
@@ -1384,7 +1384,7 @@ void ZakoAI_Type6B_Init_8013FBDC(Zako *a) {
 
     ZakoAI_Type6B_ClearPuffs_8013EEDC();
 
-    a->state = 1;
+    a->state = ZAKO_T6B_STATE_WAIT;
     a->unkDE = 0;
     a->unk8F = 0;
     a->posY -= 0xBB8;
@@ -1428,17 +1428,17 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
             ZakoAI_Type6B_Remove_8013F800((s32)z);
         }
         break;
-    case 1:
+    case ZAKO_T6B_STATE_WAIT:
         if (Player_WithinXZ_80057114(z->homeX, z->homeZ, 0x800) != 0) {
             if (((z->homeY - D_800EC2C8_playerPosY) < 0 ? -(z->homeY - D_800EC2C8_playerPosY) : (z->homeY - D_800EC2C8_playerPosY)) < 200) {
                 D_80144650_type6BDropCount++;
-                z->state = 2;
+                z->state = ZAKO_T6B_STATE_WAIT_ALL_READY;
             }
         }
         break;
-    case 2:
+    case ZAKO_T6B_STATE_WAIT_ALL_READY:
         if (D_80144650_type6BDropCount == D_800E7861_zakoGenLive) {
-            z->state = 3;
+            z->state = ZAKO_T6B_STATE_DROP;
             z->anim = 12;
             z->animFrame = z->animTable[z->anim].start;
             z->size = 12;
@@ -1446,47 +1446,47 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
             Zako_EnableCollision_80051DEC(z);
         }
         break;
-    case 3:
+    case ZAKO_T6B_STATE_DROP:
         Zako_TurnToPlayer_8005698C(z);
         z->velY += 7;
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].start + 0x28);
 
         if (Zako_FallToGround_800564AC(z) != 0) {
-            z->state = 5;
+            z->state = ZAKO_T6B_STATE_LAND;
             Obj_PlaySE_80055424(z, 0x4B);
             Obj_PlaySE_80055424(z, 0x8D);
             ZakoAI_Type6B_LandingRing_8013E990(z);
         }
         break;
-    case 5:
+    case ZAKO_T6B_STATE_LAND:
         Zako_TurnToPlayer_8005698C(z);
 
         if (z->animFrame < z->animTable[z->anim].end) {
             break;
         }
 
-        z->state = 4;
+        z->state = ZAKO_T6B_STATE_CHOOSE_ATTACK;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
         break;
-    case 4:
+    case ZAKO_T6B_STATE_CHOOSE_ATTACK:
         ZakoAI_Type6B_ChooseAttack_8013F318(z);
         break;
-    case 11:
+    case ZAKO_T6B_STATE_ATTACK_END:
         if (z->animFrame >= z->animTable[z->anim].end && ZakoAI_Type6B_ChooseAttack_8013F318(z) == 0) {
-            z->state = 4;
+            z->state = ZAKO_T6B_STATE_CHOOSE_ATTACK;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
         }
         break;
-    case 6:
+    case ZAKO_T6B_STATE_MISSILE_WINDUP:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 7;
+            z->state = ZAKO_T6B_STATE_FIRE_MISSILES;
             z->anim = 10;
             z->animFrame = z->animTable[10].start;
         }
         break;
-    case 7:
+    case ZAKO_T6B_STATE_FIRE_MISSILES:
         ZakoAI_Type6B_FireMissile_8013F390(z, 0, 0);
         ZakoAI_Type6B_FireMissile_8013F390(z, 4, 0);
 
@@ -1499,17 +1499,17 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].start);
 
         if (ZakoAI_Type6B_CheckPlayerClose_8013FAD4(z) == 0 && Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 11;
+            z->state = ZAKO_T6B_STATE_ATTACK_END;
             z->anim = 11;
             z->animFrame = z->animTable[11].start;
         }
         break;
-    case 9:
+    case ZAKO_T6B_STATE_FIRE_SHOTS:
         ZakoAI_Type6B_FireShots_8013F4C8(z);
 
         if (z->animFrame >= z->animTable[z->anim].end - 1) {
             z->unkDD = 1;
-            z->state = 11;
+            z->state = ZAKO_T6B_STATE_ATTACK_END;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
         }
@@ -1522,7 +1522,7 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
                 z->anim = 6;
                 z->animFrame = z->animTable[6].start;
             } else {
-                z->state = 11;
+                z->state = ZAKO_T6B_STATE_ATTACK_END;
                 z->anim = 7;
                 z->animFrame = z->animTable[7].start;
                 ZakoAI_Type6B_StopLoopSE_8013F1B0(z);
@@ -2280,7 +2280,7 @@ s32 Mechanism_RevealSeqUpdate_801418DC(Anim801418DC *self) {
             den = self->interval * 2;
             if ((num % den) == 0) {
                 obj = &D_800EC410_game.roomObjs[ids[num / den]];
-                obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+                obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
         }
@@ -2319,7 +2319,7 @@ s32 Mechanism_AppearOnTriggerInit_80141A6C(Mechanism *self) {
                 D_800B4E24_roomModels[mdl].areaMask = 0xFFFF;
             }
 
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->state = st;
             return 0;
         }
@@ -2355,7 +2355,7 @@ s32 Mechanism_AppearOnTriggerUpdate_80141B4C(Mechanism *self) {
                     D_800B4E24_roomModels[mdl].areaMask = 0xFFFF;
                 }
 
-                obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+                obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
                 self->state = st;
             }
         }
@@ -2487,7 +2487,7 @@ s32 Mechanism_RunOnTriggerInit_80141FCC(Mechanism *self) {
     state = e->state;
     if (state == 1) {
         self->state = state;
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     } else {
         self->state = 0;
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
@@ -2513,7 +2513,7 @@ s32 Mechanism_RunOnTriggerUpdate_8014205C(Mechanism *self) {
         state = e->state;
         if (state == 1) {
             self->state = state;
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             // Called through a cast where the bytes need it: calls that pass 2 arguments; calls that pass 3 arguments.
             ((void (*)(s32, Mechanism *, s32))EventCam_Start_8004D3BC)(0, self, 1);
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
@@ -2807,7 +2807,7 @@ s32 Mechanism_PoweredRideUpdate_80142908(Mechanism *self) {
         if (D_800EC2F8_playerFloorObj == self->roomObj) {
             self->state = 4;
             self->unk6 = 0;
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             Sound_PlaySE_800878D0(0x9C);
             Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             D_800EC410_game.freezeFlags = 0;
@@ -2836,7 +2836,7 @@ s32 Mechanism_ShowByFlagInit_80142ACC(Mechanism *self) {
     if (D_800EC410_game.room == ROOM_AMUSEF3) {
         flag = D_800AFB04_poweredRideFlag;
     } else {
-        flag = Save_ProgressByte_8009648C(13) == 5;
+        flag = Save_ProgressByte_8009648C(13) == SAVE_PROGRESS_DONE;
     }
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
@@ -2928,7 +2928,7 @@ s32 Mechanism_EnableOnCrossXInit_80142D9C(Mechanism *self) {
     RoomObj *obj;
 
     e = &D_800EC410_game.mechanisms[self->unk8];
-    if ((e->state == 1) || (Save_ProgressByte_8009648C(0xD) == 5)) {
+    if ((e->state == 1) || (Save_ProgressByte_8009648C(0xD) == SAVE_PROGRESS_DONE)) {
         self->state = 2;
         e = &D_800EC410_game.mechanisms[self->unkC];
         e->state = 0;
@@ -2974,7 +2974,7 @@ s32 Mechanism_StoryStateInit_80142F40(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
 
-    if (Save_ProgressByte_8009648C(0xD) == 5) {
+    if (Save_ProgressByte_8009648C(0xD) == SAVE_PROGRESS_DONE) {
         e->state = 0;
     } else {
         e->state = 3;
@@ -2991,7 +2991,7 @@ s32 Mechanism_StepRideUpdate_80142FB8(Mechanism *self) {
     s16 state;
     RoomObj *obj;
 
-    if (Save_ProgressByte_8009648C(3) == 5) {
+    if (Save_ProgressByte_8009648C(3) == SAVE_PROGRESS_DONE) {
         return 0;
     }
 
@@ -3004,7 +3004,7 @@ s32 Mechanism_StepRideUpdate_80142FB8(Mechanism *self) {
         if (D_800EC2F8_playerFloorObj == idx) {
             self->state = 1;
             self->unk6 = 0;
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             D_800EC410_game.freezeFlags = 0;
         }
@@ -3138,7 +3138,7 @@ s32 Mechanism_SwapModelInit_80143600(Mechanism *self) {
     Mechanism *e;
 
     e = &D_800EC410_game.mechanisms[self->unk8];
-    if (e->state == 1 || Save_ProgressByte_8009648C(0xD) == 5) {
+    if (e->state == 1 || Save_ProgressByte_8009648C(0xD) == SAVE_PROGRESS_DONE) {
         self->state = 2;
         RoomModel_BindFromTable_80015CE8((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5), self->unkE);
     } else {
@@ -3279,7 +3279,7 @@ s32 Mechanism_AmbientSEInit_80143A1C(AmbientSEInitActor *self) {
         self->loopSE91 = Sound_PlayLooped_800879B8(1, 0x91);
     }
 
-    if (Save_ProgressByte_8009648C(0xD) == 5) {
+    if (Save_ProgressByte_8009648C(0xD) == SAVE_PROGRESS_DONE) {
         if (Sound_GetStartedBGMSeq_800864F0() < 0) {
             Sound_StartBGM_80087534();
         }
@@ -3314,7 +3314,7 @@ s32 Mechanism_AmbientSEUpdate_80143AEC(AmbientSEUpdateObj *self) {
         Sound_SetSEPosVolume_80087C0C(0x91, self->loopSE91, 0x1800, pos);
     }
 
-    if (Save_ProgressByte_8009648C(0xD) != 5) {
+    if (Save_ProgressByte_8009648C(0xD) != SAVE_PROGRESS_DONE) {
         Snd_SetSEVolScale_800A3650(self->loopSEB7, 0x1000, 0x1000);
         Snd_SetSEVolScale_800A3650(self->loopSEB8, 0x1000, 0x1000);
     }

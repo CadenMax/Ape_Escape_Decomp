@@ -76,10 +76,10 @@ void Ski_InitRacers_80111CC4(void) {
             }
         }
 
-        if ((D_801403F8_raceFlags & 0x480) != 0x80 || D_80140380_player1Char == i) {
+        if ((D_801403F8_raceFlags & (SKI_RACE_TIME_TRIAL | SKI_RACE_MATCH_RACE)) != SKI_RACE_TIME_TRIAL || D_80140380_player1Char == i) {
             j = 0;
 
-            if (!(D_801403F8_raceFlags & 0x80)) {
+            if (!(D_801403F8_raceFlags & SKI_RACE_TIME_TRIAL)) {
                 for (j = 0; j < 5; j++) {
                     if (D_80179D58_gridOrder[j] == i) {
                         break;

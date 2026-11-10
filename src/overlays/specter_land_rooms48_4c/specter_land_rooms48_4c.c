@@ -1446,7 +1446,7 @@ s32 SpecterLand_RideStopSounds_801402F8(void) {
 //   unk36 (rideMode): kind 13: ride mode; 4 = runs without the player
 s16 SpecterLand_RideRunEmpty_80140374(RoomObj *e) {
     e->unk36 = 4;
-    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
+    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AD);
     D_801434C0_rideLoopSE_50AD.active = 1;
     D_801434C4_rideLoopSE_50AE.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AE);
@@ -1720,7 +1720,7 @@ s32 Mechanism_RideTripUpdate_80140D18(Mechanism *e) {
         if (D_800EC2F8_playerFloorObj == idx) {
             D_800EC410_game.playerMode = PLAYER_MODE_SPECTER_RIDE;
             s->unk36 = 0;
-            s->flags = (s->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            s->flags = (s->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             e->state = 1;
             D_801434C8_boardSE.handle = Sound_PlayLooped_800879B8(0, 0xAC);
             D_801434C8_boardSE.active = 1;
@@ -1776,7 +1776,7 @@ s32 Mechanism_RideArriveInit_80140F30(Mechanism *self) {
 
     if (D_800EC410_game.entrance == 0) {
         self->state = 0;
-        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     } else {
         self->state = 5;
         idx = e->model;
@@ -1869,7 +1869,7 @@ s32 Mechanism_RideMountUpdate_801411E8(Mechanism *self) {
             if (state == 0) {
                 if (D_800EC2F8_playerFloorObj == idx) {
                     D_800EC410_game.playerMode = PLAYER_MODE_SPECTER_RIDE;
-                    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 2;
+                    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
                     self->state = 1;
                     D_801434C8_boardSE.handle = Sound_PlayLooped_800879B8(0, 0xAC);
                     D_801434C8_boardSE.active = 1;
@@ -1924,7 +1924,7 @@ s32 Mechanism_LinkRunInit_8014134C(Mechanism *e) {
             D_800B4E24_roomModels[model].areaMask = 0xFFFF;
         }
 
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         idx = e->unkA;
         e->unkE = obj->x;
         e->unk10 = obj->y;
@@ -1969,7 +1969,7 @@ s32 Mechanism_LinkRunTrigger_801414A0(Mechanism *self) {
         D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
     }
 
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     self->unkE = obj->x;
     idx = self->unkA;
     self->unk10 = obj->y;
@@ -2227,7 +2227,7 @@ s32 Mechanism_CountCutsceneInit_80141D30(Mechanism *self) {
     self->unk6 = 0;
     self->state = self->unk8;
 
-    if (Save_ProgressByte_8009648C(5) == 5) {
+    if (Save_ProgressByte_8009648C(5) == SAVE_PROGRESS_DONE) {
         model = self->unkC;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
@@ -2305,7 +2305,7 @@ s32 Mechanism_ZoneCutsceneInit_80141F08(Mechanism *self) {
     self->unk6 = 0;
     self->state = self->unk8;
 
-    if (Save_ProgressByte_8009648C(5) == 5) {
+    if (Save_ProgressByte_8009648C(5) == SAVE_PROGRESS_DONE) {
         mdl = self->unkC;
         if (mdl >= 0) {
             D_800B4E24_roomModels[mdl].areaMask = 0;
@@ -2520,7 +2520,7 @@ s32 Mechanism_SwingHitUpdate_801420E8(Mechanism *o) {
 s32 Mechanism_HideIfProgressInit_8014277C(Mechanism *e) {
     RoomObj *obj;
 
-    if (Save_ProgressByte_8009648C(5) == 5) {
+    if (Save_ProgressByte_8009648C(5) == SAVE_PROGRESS_DONE) {
         obj = &D_800EC410_game.roomObjs[e->roomObj];
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
 

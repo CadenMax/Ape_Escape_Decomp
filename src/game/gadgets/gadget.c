@@ -1018,9 +1018,9 @@ void Player_SetMode_8007B3D4(s32 mode) {
 
             Player_SetIdleAnim_80032AFC((struct ObjFileHdr *)D_800B4E30_idleAnim->file);
             break;
-        case 9:
+        case PLAYER_MODE_LEAVE_STAGE:
             D_800EC410_game.playerMode = mode;
-            Player_SetState_80064268(0x48);
+            Player_SetState_80064268(PLAYER_STATE_LEAVE_STAGE);
             c10 = &D_800EC2A0_player;
             c10->prevVelZ = 0;
             c10->prevVelX = 0;
@@ -1126,9 +1126,9 @@ void Player_SetMode_8007B3D4(s32 mode) {
                 D_800EC410_game.playerMode = mode;
             }
             break;
-        case 9:
+        case PLAYER_MODE_LEAVE_STAGE:
             D_800EC410_game.playerMode = mode;
-            Player_SetState_80064268(0x48);
+            Player_SetState_80064268(PLAYER_STATE_LEAVE_STAGE);
             c21 = &D_800EC2A0_player;
             c21->prevVelZ = 0;
             c21->prevVelX = 0;

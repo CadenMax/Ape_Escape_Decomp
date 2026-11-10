@@ -1584,7 +1584,7 @@ s32 Mechanism_CarryLinkedInit_801406A0(Mechanism *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     e->state = 1;
     e->unk6 = 0;
     e->unkE = obj->x;

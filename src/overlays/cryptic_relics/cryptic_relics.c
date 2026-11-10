@@ -363,7 +363,7 @@ s32 Mechanism_PathChainInit_8013DA34(Mechanism *e) {
             D_800B4E24_roomModels[model].areaMask = 0xFFFF;
         }
 
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     }
 
     return 0;
@@ -378,7 +378,7 @@ s32 Mechanism_PathChainUpdate_8013DAFC(Mechanism *e) {
     switch (e->state) {
     case 0:
         if (e->unkA == 1 && obj->contact >= 0) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
 
             if (e->unk8 == 0) {
                 model = obj->model;
@@ -426,7 +426,7 @@ s32 Mechanism_PathChainStart_8013DC70(s32 entryIdx, s16 state) {
 
     e = &D_800EC410_game.mechanisms[entryIdx];
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
 
     if (e->unk8 == 0) {
         model = obj->model;

@@ -186,7 +186,7 @@ void Ski_DrawHud_801028BC(s16 active) {
     AddPrim(ot, &D_80142AC8_fastestLapLabelSprites[D_801403D0_bufIdx]);
     text(0x10, 0x48, Ski_FormatTime_8010198C(&D_80179D68_fastestLapTimes[D_8014043A_course]), D_80140366_textClut);
 
-    if (!(D_801403F8_raceFlags & 0x80)) {
+    if (!(D_801403F8_raceFlags & SKI_RACE_TIME_TRIAL)) {
         AddPrim(ot, &D_80145898_totalTimeLabelSprites[D_801403D0_bufIdx]);
         text(0x10, 0x60, Ski_FormatTime_8010198C((SkiTime *)D_80141E86_racerRaceTimes[D_80140380_player1Char]), D_80140366_textClut);
     }
@@ -255,7 +255,7 @@ void Ski_DrawHud_801028BC(s16 active) {
             x += 0x18;
             y += 8;
 
-            if (D_801403F8_raceFlags & 0x80) {
+            if (D_801403F8_raceFlags & SKI_RACE_TIME_TRIAL) {
                 text(x, y, Ski_FormatTime_8010198C(&D_80179BB8_racerTimes[id]), col);
             } else {
                 if (D_80141E30_racers[id].flags & 0x6000) {

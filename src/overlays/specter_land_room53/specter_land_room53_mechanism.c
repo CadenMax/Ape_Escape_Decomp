@@ -327,7 +327,7 @@ s32 Mechanism_StepLiftUpdate_801416D8(Mechanism *self) {
     case 0:
         if (D_800EC2F8_playerFloorObj == idx) {
             if (self->unk6 == 0) {
-                obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+                obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
                 self->unk6 = 1;
                 self->state = 3;
                 Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);

@@ -469,6 +469,72 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T05_STATE_SPIN_DOWN 8
 #define ZAKO_T05_STATE_IDLE 9       // at home, watching the area
 
+// Type 0x3F (ZakoAI_Type3F_Update_8013FB34, the walker with jets, bns.07D000). Seen in room 0x3E, revived (records
+// experiments/runtime/evidence/exp-r18-z-t3f-chase: 1 -> 2 -> 3 -> 4 -> 19 -> 17 -> 18 -> 12 -> 14 -> 13 -> 8; and
+// verify/2026-10-09-ingame-tests-round4/S3-verdicts.tsv for 5, 9-11, 15, 22). 3 and 23 stay numbers (anim-only, not told apart).
+#define ZAKO_T3F_STATE_WAIT 1           // waits until Spike is in the territory
+#define ZAKO_T3F_STATE_DASH 2           // dashes across the room (moved about 2000 units in the record)
+#define ZAKO_T3F_STATE_CHASE 4          // walks toward Spike
+#define ZAKO_T3F_STATE_DEATH 5
+#define ZAKO_T3F_STATE_STOMP_LAND 8     // after state 13: lands from the air (SE 0x95, camera shake)
+#define ZAKO_T3F_STATE_GRAB 9           // the grab sphere; 10 carried, 11 thrown (S3)
+#define ZAKO_T3F_STATE_CARRY 10
+#define ZAKO_T3F_STATE_THROW 11
+#define ZAKO_T3F_STATE_JUMP_WINDUP 12   // the crouch before the jet jump
+#define ZAKO_T3F_STATE_JET_HOVER 13     // at the top of the jump, fires the shell pair (FirePair)
+#define ZAKO_T3F_STATE_JET_RISE 14      // rising on its jets (y -2790 to -3210 in the record)
+#define ZAKO_T3F_STATE_FELL_RISE 15     // ZakoAI_Type3F_FellOff_8013F660: jets back up after falling off (S3)
+#define ZAKO_T3F_STATE_CHARGE 17        // charges at Spike (distance 1044 -> 439 in the record)
+#define ZAKO_T3F_STATE_CHARGE_END 18    // stops after the charge, then the jet jump or walks home (code)
+#define ZAKO_T3F_STATE_CHARGE_WINDUP 19 // turns toward Spike and prepares the charge
+#define ZAKO_T3F_STATE_FIRE_SHELLS 22   // from outside the territory: FirePair every 60 frames (S3, round 4)
+
+// Type 0x09 (ZakoAI_Type09_Update, Monkey Hot Springs), seen in room 0x23 (exp-r18-z-t09-near, t09-box): 1 -> 2 -> 3, then
+// either 5 -> 14 -> 3 or, within 0x600 of Spike, 18 -> 4. Knockback and death states stay numbers.
+#define ZAKO_T09_STATE_WAIT 1           // until Spike enters its box
+#define ZAKO_T09_STATE_WAKE 2           // anim 5 (SE 0xB4), then ZAKO_T09_STATE_WALK
+#define ZAKO_T09_STATE_WALK 3
+#define ZAKO_T09_STATE_RUN 4
+#define ZAKO_T09_STATE_ATTACK 5         // its two blows (SE 0x6D, hit sphere); Spike seen knocked back (state 0x20)
+#define ZAKO_T09_STATE_ATTACK_END 14
+#define ZAKO_T09_STATE_RUN_WINDUP 18
+// Type 0x6B (ZakoAI_Type6B_Update_8013FD38, Specter Land room 0x52), seen falling in and attacking (exp-r18-z-t6b-near): 1 -> 2 -> 3 -> 5 -> 4, then 9 -> 11 -> 6 -> 7 -> 11 -> 9 ...
+// Death states (12, 13) and 8, 10 stay numbers.
+#define ZAKO_T6B_STATE_WAIT 1           // until Spike is near its home
+#define ZAKO_T6B_STATE_WAIT_ALL_READY 2 // until every enemy of its generator has counted itself in (D_80144650_type6BDropCount == D_800E7861_zakoGenLive, code)
+#define ZAKO_T6B_STATE_DROP 3           // falls from y -13240 to the floor
+#define ZAKO_T6B_STATE_CHOOSE_ATTACK 4  // one frame, then the next attack
+#define ZAKO_T6B_STATE_LAND 5           // the landing clip (SE 0x4B, 0x8D, ring effect)
+#define ZAKO_T6B_STATE_MISSILE_WINDUP 6
+#define ZAKO_T6B_STATE_FIRE_MISSILES 7  // ZakoAI_Type6B_FireMissile_8013F390
+#define ZAKO_T6B_STATE_FIRE_SHOTS 9     // ZakoAI_Type6B_FireShots_8013F4C8
+#define ZAKO_T6B_STATE_ATTACK_END 11    // the recover clip, then ZakoAI_Type6B_ChooseAttack
+// Type 0x3C (ZakoAI_Type3C_Update_8013EA4C, Dexter's Island room 0x32), seen in exp-r18-z-t3c-near / t3c-close. Its
+// sequence is walk the path out (10), approach (3), attack (4), recover (12) and back (7, 8, 9, 1).
+#define ZAKO_T3C_STATE_AT_HOME 1
+#define ZAKO_T3C_STATE_APPROACH 3
+#define ZAKO_T3C_STATE_ATTACK 4
+#define ZAKO_T3C_STATE_WALK_BACK 7
+#define ZAKO_T3C_STATE_TURN_AT_HOME 8
+#define ZAKO_T3C_STATE_RETURN_END 9     // anim 4 played backwards, then ZAKO_T3C_STATE_AT_HOME
+#define ZAKO_T3C_STATE_WALK_OUT 10
+#define ZAKO_T3C_STATE_ATTACK_END 12
+// Type 0x11 (ZakoAI_Type11_Update, Jungle River room 9), seen in exp-r18-z-t11-touch: 1 -> 2 (grabs Spike, player state 0x2E)
+// -> 3 (holds, 60 frames) -> 6 (gives up) -> 5 (release clip) -> 8 -> 1. 4, 7, 9, 10 (shake loose, death) stay numbers.
+#define ZAKO_T11_STATE_NEAR_HOME 1
+#define ZAKO_T11_STATE_GRAB 2
+#define ZAKO_T11_STATE_HOLD 3
+#define ZAKO_T11_STATE_RELEASE 5
+#define ZAKO_T11_STATE_GIVE_UP 6
+#define ZAKO_T11_STATE_AFTER_RELEASE 8
+
+// Type 0x10 in Primitive Ocean only (ZakoAI_Type10_Update_80140984; the Specter's Factory handlers are other code), seen in
+// room 0x16 (exp-r18-z-t10-near): 1 -> 2 -> 3 -> 4 -> 1.
+#define ZAKO_T10_STATE_ORBIT 1          // circles its home
+#define ZAKO_T10_STATE_WINDUP 2         // turns to Spike
+#define ZAKO_T10_STATE_CHARGE 3         // flies at Spike's locked position (SE 0xA6)
+#define ZAKO_T10_STATE_RETURN 4         // back to its orbit
+
 // Zako.monkeySignal values (Zako_SignalBySpawn_80052CC0's second argument), code-proof: each value has one sender, and the name
 // says only who sent it (monkey.c; senders in verified.tsv); what the enemy does with it is per type.
 #define ZAKO_SIGNAL_MONKEY_ENTER_NODE 1 // Monkey_EnterNode_80040DB0, at a node with flag 0x4000

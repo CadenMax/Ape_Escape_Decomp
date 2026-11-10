@@ -109,7 +109,7 @@ void Ski_UpdateRanking_80104280(s32 unused) {
     if (flags & 2) {
         D_801403F8_raceFlags = flags & ~2;
 
-        if (flags & 0x80) {
+        if (flags & SKI_RACE_TIME_TRIAL) {
             mine = 0;
 
             for (j = 0; j < 5; j++) {
@@ -179,7 +179,7 @@ void Ski_UpdateRanking_80104280(s32 unused) {
             Ski_PlaySE_8011F2E0(6);
         }
 
-        if (D_801403F8_raceFlags & 0x80) {
+        if (D_801403F8_raceFlags & SKI_RACE_TIME_TRIAL) {
             s16 v;
             Ski_PlaySE_8011F2E0(6);
             v = D_80141E30_racers[D_80140380_player1Char].lap;

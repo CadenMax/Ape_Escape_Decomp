@@ -1069,7 +1069,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
 
     switch (g->stage) {
     case STAGE_TV_TOWER:
-        if (Save_ProgressByte_8009648C(0) != 5) {
+        if (Save_ProgressByte_8009648C(0) != SAVE_PROGRESS_DONE) {
             return 0;
         }
 
@@ -1079,7 +1079,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
 
         return 0;
     case STAGE_TRICK_CASTLE:
-        if (Save_ProgressByte_8009648C(1) != 5) {
+        if (Save_ProgressByte_8009648C(1) != SAVE_PROGRESS_DONE) {
             return 0;
         }
 
@@ -1094,7 +1094,7 @@ s32 Stage_CaptureGoalMet_80097B40(void) {
     case STAGE_SPECTER_LAND_D:
     case STAGE_SPECTER_LAND_E:
     case STAGE_SPECTER_LAND_F:
-        if (Save_ProgressByte_8009648C(3) != 5) {
+        if (Save_ProgressByte_8009648C(3) != SAVE_PROGRESS_DONE) {
             return 0;
         }
 

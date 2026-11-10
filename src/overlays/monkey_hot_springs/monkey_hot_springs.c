@@ -294,7 +294,7 @@ void ZakoAI_Type09_FinishOrRewindToAnim_8013D9EC(Zako *z, s32 nextAnim) {
 
 s32 ZakoAI_Type09_CheckAttack_8013DA9C(Zako *z) {
     if (Zako_SeesPlayer_800567D8(z, 0x5A, 0xB50, 0x300) != 0) {
-        z->state = 5;
+        z->state = ZAKO_T09_STATE_ATTACK;
 
         if (z->animFrame == z->animTable[z->anim].end) {
             z->anim = 3;
@@ -425,13 +425,13 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
     ZakoAI_Type09_MouthPuff_8013D7AC(z, (SVECTOR *)z->attach0);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T09_STATE_WAIT:
         if (z->loopSE == -1) {
             z->loopSE = Sound_AddLoopEntry_8008850C(0x70B3, 0x1000, &z->posX);
         }
 
         if (Zako_IsSpikeInBoxXZ_80057084(z, (void *)z->areaRadius) != 0) {
-            z->state = 2;
+            z->state = ZAKO_T09_STATE_WAKE;
             z->anim = 5;
             z->animFrame = z->animTable[z->anim].start;
 
@@ -443,22 +443,22 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
             Obj_PlaySE_80055424(z, 0xB4);
         }
         break;
-    case 2:
+    case ZAKO_T09_STATE_WAKE:
         z->animFrame++;
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 3;
+            z->state = ZAKO_T09_STATE_WALK;
             z->anim = 0;
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 3:
+    case ZAKO_T09_STATE_WALK:
         ZakoAI_Type09_FootstepShake_8013DD04(z, 0x10, 0x38);
         Zako_ChasePlayer_80055C20(z, 5);
         Obj_ApplyVelocity_80055510(z);
 
         if (ZakoAI_Type09_CheckAttack_8013DA9C(z) == 0 && ZakoAI_Type09_CheckHit_8013D100(z) == 0 && z->animFrame >= z->animTable[z->anim].end) {
             if (Zako_IsSpikeInBoxXZ_80057084(z, (void *)0x600) != 0) {
-                z->state = 18;
+                z->state = ZAKO_T09_STATE_RUN_WINDUP;
                 z->anim = 15;
                 z->animFrame = z->animTable[z->anim].start;
             }
@@ -466,17 +466,17 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
             ZakoAI_Type09_CheckReturnHome_8013D578(z);
         }
         break;
-    case 18:
+    case ZAKO_T09_STATE_RUN_WINDUP:
         Zako_ChasePlayer_80055C20(z, 5);
         Obj_ApplyVelocity_80055510(z);
 
         if (ZakoAI_Type09_CheckAttack_8013DA9C(z) == 0 && ZakoAI_Type09_CheckHit_8013D100(z) == 0 && z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 4;
+            z->state = ZAKO_T09_STATE_RUN;
             z->anim = 2;
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 4:
+    case ZAKO_T09_STATE_RUN:
         ZakoAI_Type09_FootstepShake_8013DD04(z, 9, 0x10);
         Zako_ChasePlayer_80055C20(z, 0x1E);
         Obj_ApplyVelocity_80055510(z);
@@ -484,7 +484,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         ZakoAI_Type09_CheckHit_8013D100(z);
         ZakoAI_Type09_CheckReturnHome_8013D578(z);
         break;
-    case 5:
+    case ZAKO_T09_STATE_ATTACK:
         Zako_TurnToPlayer_8005698C(z);
 
         if (ZakoAI_Type09_CheckHit_8013D100(z) == 0) {
@@ -508,16 +508,16 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
                 }
 
                 if (z->animFrame >= z->animTable[z->anim].end) {
-                    z->state = 14;
+                    z->state = ZAKO_T09_STATE_ATTACK_END;
                     z->anim = 1;
                     z->animFrame = z->animTable[z->anim].start;
                 }
             }
         }
         break;
-    case 14:
+    case ZAKO_T09_STATE_ATTACK_END:
         if (ZakoAI_Type09_CheckHit_8013D100(z) == 0 && z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 3;
+            z->state = ZAKO_T09_STATE_WALK;
             z->anim = 0;
             z->animFrame = z->animTable[z->anim].start;
         }
@@ -552,7 +552,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         break;
     case 10:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 3;
+            z->state = ZAKO_T09_STATE_WALK;
             z->anim = 0;
             z->animFrame = z->animTable[z->anim].start;
         }
@@ -562,7 +562,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
             ZakoAI_Type09_FootstepShake_8013DD04(z, 0x10, 0x38);
 
             if (ZakoAI_Type09_PlayerOutOfRange_8013D520(z) == 0) {
-                z->state = 18;
+                z->state = ZAKO_T09_STATE_RUN_WINDUP;
                 z->anim = 15;
                 z->animFrame = z->animTable[z->anim].start;
             } else {
@@ -591,7 +591,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
                 z->animFrame = z->animTable[z->anim].start;
                 z->animFrame = z->animTable[z->anim].end - 1;
             } else {
-                z->state = 3;
+                z->state = ZAKO_T09_STATE_WALK;
                 z->anim = 0;
                 z->animFrame = z->animTable[z->anim].start;
             }
@@ -600,7 +600,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
     case 19:
         z->animFrame -= 2;
         if (z->animFrame <= z->animTable[z->anim].start) {
-            z->state = 1;
+            z->state = ZAKO_T09_STATE_WAIT;
             z->anim = 4;
             z->animFrame = z->animTable[z->anim].start;
         }

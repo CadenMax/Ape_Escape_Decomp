@@ -532,7 +532,7 @@ void SpecterLand_Room56Boss_Init_8013DAE8(void) {
     D_800E6A7E_zako0Status = 0;
     hdr = D_800EC410_game.zakoData;
 
-    if (Save_ProgressByte_8009648C(3) == 5) {
+    if (Save_ProgressByte_8009648C(3) == SAVE_PROGRESS_DONE) {
         D_800AF920_bossOff = 1;
         return;
     }

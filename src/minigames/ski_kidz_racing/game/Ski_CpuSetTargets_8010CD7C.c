@@ -733,7 +733,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
             k->cpuNode = m1->next;
             m1 = m0;
         }
-    } else if (!(D_801403F8_raceFlags & 0x80) && k->lap >= D_8014050C_courseLaps) {
+    } else if (!(D_801403F8_raceFlags & SKI_RACE_TIME_TRIAL) && k->lap >= D_8014050C_courseLaps) {
         k->cpuPush0 = k->cpuPush1 = 0;
     }
 
@@ -742,7 +742,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
     }
 
     do {
-        if (!(D_801403F8_raceFlags & 0x80) && k->lap >= D_8014050C_courseLaps) {
+        if (!(D_801403F8_raceFlags & SKI_RACE_TIME_TRIAL) && k->lap >= D_8014050C_courseLaps) {
             k->cpuNode = D_801404A4_courseNodeTotal - 2;
         }
     } while (0);

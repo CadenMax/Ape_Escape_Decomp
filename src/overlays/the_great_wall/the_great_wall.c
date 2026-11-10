@@ -1112,7 +1112,7 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Mechanism *self) {
                 D_800B4E24_roomModels[sub].areaMask = 0xFFFF;
             }
 
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         }
 
         idx = self->unkE;
@@ -1125,7 +1125,7 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Mechanism *self) {
                 D_800B4E24_roomModels[sub].areaMask = 0xFFFF;
             }
 
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         }
 
         Camera_SetAllZonesPersistent_8004BD2C();
@@ -1220,7 +1220,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
 
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         }
 
         idx = self->unkE;
@@ -1232,7 +1232,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
 
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         }
 
         idx = self->unkA;
@@ -1469,7 +1469,7 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Mechanism *self) {
         break;
     case 1:
         if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->state = 2;
             Sound_PlaySE_800878D0(0x9C, obj);
             camId = self->unkE;
@@ -1866,7 +1866,7 @@ s32 Mechanism_RevealSeqUpdate_801409C8(Thing *self) {
             interval = (s16)self->interval * 2;
             if ((elapsed % interval) == 0) {
                 obj = &D_800EC410_game.roomObjs[ids[elapsed / interval]];
-                obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+                obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
         }
@@ -2219,7 +2219,7 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
     switch (self->state) {
     case 0:
         if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == PLAYER_MODE_SEGMENT) && (self->unk6 == 0)) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->unk6 = 1;
             self->state = 1;
             self->unk12 = obj->x;
@@ -2242,7 +2242,7 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
         break;
     case 2:
         if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == PLAYER_MODE_SEGMENT) && (self->unk6 == 0)) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->state = 3;
             self->unk6 = 1;
             self->unk12 = obj->x;
@@ -2284,7 +2284,7 @@ s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
     switch (self->state) {
     case 0:
         if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->unk6 = 1;
             self->state = 1;
             self->unk12 = obj->x;
@@ -2312,7 +2312,7 @@ s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
         break;
     case 2:
         if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 2;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->state = 3;
             self->unk6 = 1;
             self->unk12 = obj->x;
