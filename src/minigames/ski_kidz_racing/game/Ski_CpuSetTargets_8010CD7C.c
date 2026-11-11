@@ -737,7 +737,7 @@ void Ski_CpuSetTargets_8010CD7C(SkiRacer *k, s16 type) {
         k->cpuPush0 = k->cpuPush1 = 0;
     }
 
-    if (m1->flags != 0 && (m1->flags & 0xF000) == 0x1000 && (k->flags & 1) && k->wallHitTimer != 0) {
+    if (m1->flags != 0 && (m1->flags & 0xF000) == 0x1000 && (k->flags & SKI_RACER_ON_GROUND) && k->wallHitTimer != 0) {
         k->cpuNode = m1->flags & 0xFFF;
     }
 

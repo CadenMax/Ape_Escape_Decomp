@@ -1106,7 +1106,7 @@ void ZakoAI_Type14_Update_8013EF54(Zako *self) {
 void ZakoAI_Type10_StartReturn_8013F0A0(Zako *self) {
     s32 angle;
 
-    self->state = 4;
+    self->state = ZAKO_T10_STATE_RETURN;
     self->anim = 0;
     self->animFrame = self->animTable[0].start;
     self->flags.w &= ~ZAKO_FLAG_ROT_MODE;
@@ -1115,7 +1115,7 @@ void ZakoAI_Type10_StartReturn_8013F0A0(Zako *self) {
 }
 
 void ZakoAI_Type10_StartWindup_8013F12C(Zako *self) {
-    self->state = 2;
+    self->state = ZAKO_T10_STATE_WINDUP;
     self->anim = 2;
     self->animFrame = self->animTable[2].start;
     Obj_PlaySE_80055424(self, SE_ZAKO_START_ATTACK);
@@ -1135,7 +1135,7 @@ void ZakoAI_Type10_Return_8013F19C(Zako *self) {
     if (((s32 (*)(Zako *, s16, s16, s16, s32))Zako_MoveToPoint_80055738)(self, x, self->posY,
                       (self->homeZ + ((rsin(self->orbitAngle) * self->areaRadius) >> 12)),
                       0x14) != 0) {
-        self->state = 1;
+        self->state = ZAKO_T10_STATE_ORBIT;
         Obj_Countdown_800558AC(self, 0x1E);
     }
 
@@ -1213,7 +1213,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
     if (ZakoAI_Type10_CheckHit_8013F384(actor) == 0) {
         state = actor->state;
         switch (state) {
-        case 1:
+        case ZAKO_T10_STATE_ORBIT:
             Zako_OrbitHome_80055E8C(actor, 8);
             Zako_ReturnToHomeY_80055BBC(actor, 8);
             ZakoAI_Type10_KeepAboveGround_8013F17C((int)actor);
@@ -1224,11 +1224,11 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
                 }
             }
             break;
-        case 2:
+        case ZAKO_T10_STATE_WINDUP:
             Obj_TurnToward_8005687C(actor, (D_800EC2A0_player.posX - actor->posX), (D_800EC2A0_player.posZ - actor->posZ), 0, 0x1000);
 
             if (actor->animFrame >= (actor->animTable[actor->anim].end - 0xA)) {
-                actor->state = 3;
+                actor->state = ZAKO_T10_STATE_CHARGE;
                 actor->unkA8 = 0;
                 actor->flags.w |= 0x10000;
                 actor->unkBC = D_800EC2A0_player.posX;
@@ -1237,7 +1237,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
                 actor->unk8F = 0;
             }
             break;
-        case 3:
+        case ZAKO_T10_STATE_CHARGE:
             count = actor->unk8F;
             if (count < 3) {
                 actor->unk8F = count + 1;
@@ -1261,7 +1261,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
                 }
             }
             break;
-        case 4:
+        case ZAKO_T10_STATE_RETURN:
             ZakoAI_Type10_Return_8013F19C(actor);
             break;
         }

@@ -629,7 +629,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         sn = q0x + e1;
         cs = q0z + e0;
 
-        if (o->flags & 1) {
+        if (o->flags & SKI_RACER_ON_GROUND) {
             s16 lv;
 
             m = ang0;
@@ -782,7 +782,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             m = -0x1000;
         }
 
-        if (o->flags & 1) {
+        if (o->flags & SKI_RACER_ON_GROUND) {
             s32 old = o->heading - (half << 5);
 
             if (D_8014050A_countdown == 0) {
@@ -819,7 +819,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         h10 = D_8015F240_heightMap[((cx) & 0xFF) + (((cz + 1) & 0xFF) << 8)] * 3;
         h11 = D_8015F240_heightMap[((cx + 1) & 0xFF) + (((cz + 1) & 0xFF) << 8)] * 3;
 
-        if (o->flags & 1) {
+        if (o->flags & SKI_RACER_ON_GROUND) {
             o->velX += (h01 - h00) + (h11 - h10);
             o->velZ += (h10 - h00) + (h11 - h01);
         }
@@ -832,7 +832,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         oldv = o->ySpringVel;
 
         if (o->y + o->velY - ground >= -0xBF) {
-            if ((D_801403F8_raceFlags & SKI_RACE_RACING) && pad >= 0 && !(o->flags & 1) && o->velY >= 0x80) {
+            if ((D_801403F8_raceFlags & SKI_RACE_RACING) && pad >= 0 && !(o->flags & SKI_RACER_ON_GROUND) && o->velY >= 0x80) {
                 rumble_large(o, pad, (o->velY + 0x400) >> 4);
             }
 
@@ -842,7 +842,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             }
 
             o->y = ground;
-            o->flags |= 1;
+            o->flags |= SKI_RACER_ON_GROUND;
             o->ySpringVel += -(o->ySpringVel >> 3) + ((o->y - o->ySpring) >> 4);
         } else {
             o->y += o->velY * 6 / 5;
@@ -852,7 +852,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             }
 
             oldv = o->ySpringVel += -(o->ySpringVel >> 2) + ((o->y - o->ySpring) >> 3);
-            o->flags &= ~1;
+            o->flags &= ~SKI_RACER_ON_GROUND;
         }
     }
 
@@ -882,7 +882,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
     {
         s32 dv;
 
-        if (o->flags & 1) {
+        if (o->flags & SKI_RACER_ON_GROUND) {
             s16 rel;
             s32 v;
 
@@ -965,7 +965,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             o->velX = -nx / 4 + (o->velX - nx) * 6 / 16;
             o->velZ = -nz / 4 + (o->velZ - nz) * 6 / 16;
 
-            if ((o->flags & 1) && o->velY < 0x100) {
+            if ((o->flags & SKI_RACER_ON_GROUND) && o->velY < 0x100) {
                 o->velY = 0x200 - o->velY;
             }
 

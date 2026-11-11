@@ -1538,7 +1538,7 @@ void ZakoAI_Type1E_OnDamage_801402D8(Zako *e, s32 idx) {
         e->flags.w = temp & 0xFFEFFFFF;
 
         if (e->life != 0) {
-            e->state = 9;
+            e->state = ZAKO_T1E_STATE_TOOK_DAMAGE;
             e->anim = 1;
             flag = 1;
             e->animFrame = e->animTable[1].start;
@@ -2030,7 +2030,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
             }
         }
         break;
-    case 9:
+    case ZAKO_T1E_STATE_TOOK_DAMAGE:
         z->animFrame++;
         ZakoAI_Type1E_StepFrames_8014095C(z, 0x12, 1);
 

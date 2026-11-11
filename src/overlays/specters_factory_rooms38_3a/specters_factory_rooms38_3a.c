@@ -1227,7 +1227,7 @@ void ZakoAI_Type19_Update_8013FA2C(Zako *z) {
         z->radius = 0xFA;
         z->height = 0x200;
         z->loopSE = -1;
-        z->state = 1;
+        z->state = ZAKO_T19_STATE_IDLE;
         z->shadowSize = 0;
         z->anim = 0;
         z->flags.w &= ~ZAKO_FLAG_HITTABLE;
@@ -1239,7 +1239,7 @@ void ZakoAI_Type19_Update_8013FA2C(Zako *z) {
     }
 
     if (z->monkeySignal == ZAKO_SIGNAL_MONKEY_ENTER_NODE) {
-        z->state = 2;
+        z->state = ZAKO_T19_STATE_OPENING;
         z->anim = 1;
         z->animFrame = z->animTable[1].start;
         Zako_EnableCollision_80051DEC(z);
@@ -1251,11 +1251,11 @@ void ZakoAI_Type19_Update_8013FA2C(Zako *z) {
     Zako_EmptyStub_80058154(z, z->radius);
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T19_STATE_IDLE:
         break;
-    case 2:
+    case ZAKO_T19_STATE_OPENING:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 3;
+            z->state = ZAKO_T19_STATE_LIGHT;
             z->anim = state;
             z->animFrame = z->animTable[2].start;
             z->scaleX = 0x12C;
@@ -1263,20 +1263,20 @@ void ZakoAI_Type19_Update_8013FA2C(Zako *z) {
             ZakoAI_Type19_StartColumnEffect_8013F9B0(z);
         }
         break;
-    case 3:
+    case ZAKO_T19_STATE_LIGHT:
         if (z->scaleX != 0) {
             z->scaleX--;
         } else {
-            z->state = 4;
+            z->state = ZAKO_T19_STATE_CLOSING;
             z->anim = state;
             z->animFrame = z->animTable[3].start;
             ZakoAI_Type19_StopLoopSE_8013F96C(z);
             Obj_PlaySE_80055424(z, 0x5E);
         }
         break;
-    case 4:
+    case ZAKO_T19_STATE_CLOSING:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 1;
+            z->state = ZAKO_T19_STATE_IDLE;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
             Zako_SetTypeModel_80052058(z, 0x19);

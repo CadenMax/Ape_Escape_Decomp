@@ -1061,7 +1061,7 @@ void ZakoAI_Type13_EndKnockback_8013F26C(Zako *obj) {
         obj->anim = 0;
         obj->flags.w &= ~ZAKO_FLAG_KB_DONE;
         obj->animFrame = obj->animTable[0].start;
-        obj->state = 5;
+        obj->state = ZAKO_T13_STATE_AFTER_HIT;
     }
 }
 
@@ -1137,7 +1137,7 @@ void ZakoAI_Type13_Update_8013F2E0(Zako *z) {
     case ZAKO_T13_STATE_RETURN:
         ZakoAI_Type13_ReturnHome_8013F030(z);
         break;
-    case 5:
+    case ZAKO_T13_STATE_AFTER_HIT:
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
 
         if (z->animFrame >= z->animTable[z->anim].end) {

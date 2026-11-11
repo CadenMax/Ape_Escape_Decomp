@@ -86,5 +86,11 @@ typedef struct SkiRacer {
 // first key of Ski_CompareRacers_80101F3C ("finished flag 0x4000 then race time", verified.tsv codeproof). The other
 // bits stay numbers.
 #define SKI_RACER_FINISHED 0x4000
+// Round 26 (experiments/runtime/evidence/exp-r26-ski-idle: the deciding-race scene, no RAM write, no pad input, 1,800
+// VSyncs, one record row per VSync, every racer's flags, y and velY recorded): on each of the four CPU racers, over
+// every two consecutive rows with 0x1 clear (507 pairs) velY grew by exactly 0xC0, the code's in-air gravity step; over
+// rows with it set, 10 of 6,426 pairs. From the code: set when the racer's height meets the ground, which also resets
+// velY. The player's racer, which did not move, read 0x101 throughout. 0x100 and 0x200 stay numbers.
+#define SKI_RACER_ON_GROUND 0x1
 
 #endif

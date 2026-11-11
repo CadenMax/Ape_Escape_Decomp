@@ -11,7 +11,7 @@ void Ski_ResetRacer_80111B78(SkiRacer *o, s16 id) {
     o->velZ = 0;
     o->headingVel = 0;
     o->ySpringVel = 0;
-    o->flags = 1;
+    o->flags = SKI_RACER_ON_GROUND;
     o->push0 = 0;
     o->cpuPush0 = 0;
     o->push1 = 0;

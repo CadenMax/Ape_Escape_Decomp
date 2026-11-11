@@ -1723,7 +1723,7 @@ void ZakoAI_Type28_CheckSpikeHit_80140EB4(Zako *z) {
 }
 
 void ZakoAI_Type28_StartEmerge_80140F44(Zako *z) {
-    z->state = 3;
+    z->state = ZAKO_T28_STATE_EMERGE;
     z->anim = 1;
     z->animFrame = z->animTable[1].start;
     z->velZ = 0;
@@ -1801,7 +1801,7 @@ void ZakoAI_Type28_Update_8014116C(Zako *z) {
     Zako_EmptyStub_80058154(z, z->radius);
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T28_STATE_HIDDEN:
         z->size = 0;
         Shadow_Draw_8001F624(&z->posX, Zako_GetGroundY_80056C78(z, 0, 0, 0), z->shadowSize, z->groundTilt);
 
@@ -1813,7 +1813,7 @@ void ZakoAI_Type28_Update_8014116C(Zako *z) {
             }
         }
         break;
-    case 3:
+    case ZAKO_T28_STATE_EMERGE:
         Zako_TurnToPlayer_8005698C(z);
         anim = z->anim;
         if (z->animFrame >= z->animTable[anim].end) {
@@ -1821,32 +1821,32 @@ void ZakoAI_Type28_Update_8014116C(Zako *z) {
                 z->anim = 4;
                 z->animFrame = z->animTable[4].start;
             } else {
-                z->state = 4;
+                z->state = ZAKO_T28_STATE_FIRE;
                 z->anim = state;
                 z->animFrame = z->animTable[3].start;
                 z->unk8F = 0;
             }
         }
         break;
-    case 4:
+    case ZAKO_T28_STATE_FIRE:
         if (ZakoAI_Type28_CheckAttacked_80141110(z) == 0) {
             if (z->animFrame == z->animTable[z->anim].start + 0x14) {
                 ZakoAI_Type28_Fire_80140FD4(z);
             }
 
             if (z->unk8F >= 3) {
-                z->state = 6;
+                z->state = ZAKO_T28_STATE_SINK;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
                 ZakoAI_Type28_SpawnEffect_80140E88(z);
             }
         }
         break;
-    case 6:
+    case ZAKO_T28_STATE_SINK:
         Zako_DisableCollision_80051E54(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 1;
+            z->state = ZAKO_T28_STATE_HIDDEN;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
             ZakoAI_Type28_SpawnEffect_80140E88(z);
@@ -1863,7 +1863,7 @@ void ZakoAI_Type28_Update_8014116C(Zako *z) {
 void ZakoAI_Type10_StartReturn_801413F8(Zako *z) {
     s32 angle;
 
-    z->state = 4;
+    z->state = ZAKO_T10_STATE_RETURN;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
     z->flags.w = z->flags.w & ~ZAKO_FLAG_ROT_MODE;
@@ -1872,7 +1872,7 @@ void ZakoAI_Type10_StartReturn_801413F8(Zako *z) {
 }
 
 void ZakoAI_Type10_StartAttack_80141484(Zako *obj) {
-    obj->state = 2;
+    obj->state = ZAKO_T10_STATE_WINDUP;
     obj->anim = 2;
     obj->animFrame = obj->animTable[2].start;
     Obj_PlaySE_80055424(obj, SE_ZAKO_START_ATTACK);
@@ -1891,7 +1891,7 @@ void ZakoAI_Type10_ReturnToOrbit_801414F4(Zako *self) {
     x = self->homeX + ((rcos(self->orbitAngle) * self->areaRadius) >> 12);
     z = self->homeZ + ((rsin(self->orbitAngle) * self->areaRadius) >> 12);
     if (Zako_MoveToPoint_80055738(self, x, self->posY, z, 0x14) != 0) {
-        self->state = 1;
+        self->state = ZAKO_T10_STATE_ORBIT;
         Obj_Countdown_800558AC(self, 0x1E);
     }
 
@@ -1969,7 +1969,7 @@ void ZakoAI_Type10_Update_80141760(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T10_STATE_ORBIT:
         Zako_OrbitHome_80055E8C(z, 8);
         Zako_ReturnToHomeY_80055BBC(z, 8);
         ZakoAI_Type10_KeepAboveGround_801414D4((int)z);
@@ -1980,11 +1980,11 @@ void ZakoAI_Type10_Update_80141760(Zako *z) {
             }
         }
         break;
-    case 2:
+    case ZAKO_T10_STATE_WINDUP:
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
 
         if (z->animFrame >= z->animTable[z->anim].end - 0xA) {
-            z->state = 3;
+            z->state = ZAKO_T10_STATE_CHARGE;
             z->unkA8 = 0;
             z->flags.w |= 0x10000;
             z->unkBC = D_800EC2A0_player.posX;
@@ -1993,7 +1993,7 @@ void ZakoAI_Type10_Update_80141760(Zako *z) {
             z->unk8F = 0;
         }
         break;
-    case 3:
+    case ZAKO_T10_STATE_CHARGE:
         if (z->unk8F < 3) {
             z->unk8F++;
             if (z->unk8F == 3) {
@@ -2012,7 +2012,7 @@ void ZakoAI_Type10_Update_80141760(Zako *z) {
             }
         }
         break;
-    case 4:
+    case ZAKO_T10_STATE_RETURN:
         ZakoAI_Type10_ReturnToOrbit_801414F4(z);
         break;
     }

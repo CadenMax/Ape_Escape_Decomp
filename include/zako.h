@@ -560,9 +560,16 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T11_STATE_STRUGGLE 4       // round 19: while it holds Spike, each right-stick push turned 3 into 4 and back (SE_ZAKO_TYPE11_SHAKE; exp-r19-z-t11-club,
                                         // Spike re-placed 130 from it before each swing, every 30 frames, cookies held at 5)
 
-// Type 0x10 in Primitive Ocean only (ZakoAI_Type10_Update_80140984; the type-0x10 handlers of Specter's Factory, Urban City,
-// Dark Ruins, Dexter's Island and Specter Land rooms 0x4E-0x55 are other code), seen in room 0x16 (exp-r18-z-t10-near, Spike placed
-// 700 from it at load, cookies held at 5): 1 -> 2 -> 3 -> 4 -> 1.
+// Type 0x10 in Primitive Ocean (ZakoAI_Type10_Update_80140984) and, from round 26, Dark Ruins and Dexter's Island (below;
+// the type-0x10 handlers of Specter's Factory, Urban City and Specter Land rooms 0x4E-0x55 are other code and stay numbers),
+// seen in room 0x16 (exp-r18-z-t10-near, Spike placed 700 from it at load, cookies held at 5): 1 -> 2 -> 3 -> 4 -> 1.
+// Round 26: ZakoAI_Type10_Update_8013F408 (Dark Ruins, bns.03E000) and the Dexter's Island handler (bns.06B800), whose
+// state code reads the same as Primitive Ocean's. exp-r26-z10dr-under (room 0x0B slot 1, Spike placed at it + (0, 200,
+// 0) at load, 200 below it; y grows downward) and exp-r26-z10di-near (room 0x18 slot 7, Spike placed at it + (700, 0, 0)
+// at load); no pad input, cookies held at 5, camera held at it + (700, -300, 0) in 2-4 (from the chunk after each
+// began). Both 1 -> 2 -> 3 -> 4 -> 1 -> 2: in 3 it came down at Spike (Dark Ruins 136-155, y -3080 to -2954; Dexter's
+// Island 52-81, y -1992 to -1590), and 3 ended the VSync its hit landed (its contact kind 6, Spike knocked back, player
+// state 0x1B); 4 took it back up (156-277, y -2954 to -3080; 82-265, y -1590 to -1992), then 1.
 #define ZAKO_T10_STATE_ORBIT 1          // circles its home
 #define ZAKO_T10_STATE_WINDUP 2         // turns to Spike
 #define ZAKO_T10_STATE_CHARGE 3         // flies at Spike (at the position locked in the windup, and SE 0xA6, from the code)
@@ -695,11 +702,29 @@ extern s8 D_800E78AC_zakoValue2;
 // load (exp-r24-z13-near): 2 -> 3 -> 4 -> 1. In the game a blue bird. Frozen Ocean's copy (bns.04B800) was run too, room
 // 0x1D slot 9, Spike placed at it + (700, 0, 0) at load (exp-r24-z13fo-near): 1 (3-10) -> 2 (11-58, wings spread at
 // 43) -> 3 (59-78, pointing down at 63 and 71; y from -1256 to -1033) -> 4 (79-360) -> 1 (from 361 to the end, 503).
-// Monkey Hot Springs' copy was not run. 5 (after a knock-back, code) was not reached in either.
+// 5 (after a knock-back, code) was not reached in either. Round 26 (below) reached 5 in all three copies and ran
+// Monkey Hot Springs' (bns.056000, whose state code reads the same).
 #define ZAKO_T13_STATE_CIRCLE 1     // glides about (from 310 to the end, 603)
 #define ZAKO_T13_STATE_WIND_UP 2    // hovers facing Spike with its wings spread (4-51)
 #define ZAKO_T13_STATE_DIVE 3       // swoops down at him: y from -3528 to -2002 (52-105; y grows downward)
 #define ZAKO_T13_STATE_RETURN 4     // flies back up, to y -3108 (106-309)
+// Round 26 (one record row per VSync; cookies held at 5): Spike placed at it + (150, 120, 0) at load (beside it, 120
+// below it, in the air), then twice, at VSyncs 20 and 30, re-placed at it + (150, 120, 0), turned to face it, with the
+// Stun Club put in his hand by a RAM write and swung (right stick up for 4 VSyncs); camera held at it + (700, -300, 0)
+// looking at it in 5 (from the chunk after 5 began), screenshots every 4 VSyncs in 5. exp-r26-z13ic-air2 (Icicle Cave,
+// room 0x1E slot 5): a swing hit it at tick 36 (life 6 -> 2, in 2), 5 at 62-161, then 1 to the end (902), with Spike on
+// the floor 2,200 below it (out of its 0x600 height range, code). exp-r26-z13fo-air (Frozen Ocean, room 0x1D slot 9):
+// hit at 33 (life 6 -> 2, in 1), 5 at 59-158, then 2 (159-206) -> 3 (207-222, y -1464 to -1344) -> 4 (223-486) -> 1
+// (from 487 to the end, 902). exp-r26-z13mh-air (Monkey Hot Springs, room 0x21 slot 5): hit at 38 (life 6 -> 2, in 2),
+// 5 at 71-169, then 2 (170-223) -> 3 (224-255, y -4888 to -4327, down to 13 from Spike) -> 4 (256-452, back up to y
+// -4680) -> 1 (453-894) -> 2 (from 895 to the end, 902); its names 1-4 come from these rows (no screenshots outside 5).
+// exp-r26-z13ic-air (the first Icicle Cave run, swings every 10 VSyncs from 20 to the end): 5 from 62; a second hit at
+// 78 took its life to 0 and the state stayed 5 to the end (702).
+#define ZAKO_T13_STATE_AFTER_HIT 5  // entered as the knock-back of a hit ended (code: EndKnockback): hovers in place (x, y, z
+                                    // unchanged in all three); in -z13ic-air2 its facing changed at 66 (code: it turns
+                                    // toward Spike), its wings spread toward the camera (98, 158), drawn pink at 78; 100
+                                    // VSyncs in Icicle Cave and Frozen Ocean, 99 in Monkey Hot Springs, then
+                                    // ZAKO_T13_STATE_CIRCLE (Icicle Cave) or ZAKO_T13_STATE_WIND_UP (the other two)
 // Type 0x12 in Icicle Cave only (ZakoAI_Type12_* of bns.050800), room 0x1F slot 4, Spike placed at it + (400, 0, 0) at
 // load, where the screenshots show him on a wire fence (exp-r24-z12-near): 1 -> 3 -> 4 -> 5 -> 1, then 1 and 3 by
 // turns every 4 VSyncs to the end. In the game a jellyfish. 2 from exp-r24-z12-far (the same slot, Spike placed at it +
@@ -725,13 +750,34 @@ extern s8 D_800E78AC_zakoValue2;
 // slot 0 (exp-r24-z4e-wake): Spike placed at it + (0, -64, 700) at load and its monkeySignal written 1 once at load, as
 // round 4's setup, in place of a monkey entering its node; screenshots every 6 VSyncs with the camera held on it, to
 // the record's end (tick 907). 1 -> 2 -> 3 -> 4 -> 8 -> 4 -> 8. 5, 6, 7 and 9 (part hits, defeat, code) were not
-// reached.
+// reached there; round 26 reached them (below). ZakoAI_Type50_* act on the parent's state (code), so they use the same
+// names.
 #define ZAKO_T4E_STATE_DORMANT 1    // at load, until the signal (code); left 1 VSync after the write
 #define ZAKO_T4E_STATE_WAKE 2       // 4-120: its anim 0 plays, the leaf balls still up by the canopy (43, 103)
 #define ZAKO_T4E_STATE_PRE_BLOW 3   // 121-142: a leaf ball lowered in front of the trunk (127)
 #define ZAKO_T4E_STATE_BLOW 4       // 143-250 and 627-802: Spike's distance from it grew from 700 to 1360 (pushed away)
 #define ZAKO_T4E_STATE_PART_ATTACK 8 // 251-626 and from 803: the leaf balls swing forward (403) and one lies low by the
                                      // roots (565)
+// Round 26 (exp-r26-z4e-hits, room 0x07 slot 0, one record row per VSync): Spike placed at it + (0, -64, 400) at load and
+// its monkeySignal written 1 once at load (as round 24); from VSync 140 every 10 VSyncs Spike re-placed at it + (0, -64,
+// 400), turned to face it, with the Stun Club put in his hand by a RAM write and swung (right stick up for 4 VSyncs); no
+// life poke, no write to the part-hit word; cookies held at 5; camera held at it + (0, -1200, 2500) looking at it in 5,
+// 6, 7 and 9 (from the chunk after each began), screenshots every 4 VSyncs there. Every part and trunk hit came from the
+// swings (D_80143160_type4EPartHits recorded: 1 at 154, 3 at 184, 2 at 496, ...). 1 -> 2 -> 3 -> 4 -> 5 -> 9 -> 7 -> 4
+// -> 5 -> 4 -> 5 -> 9 -> 7 -> 4 -> 5 -> 4 -> 5 -> 9 -> 6.
+#define ZAKO_T4E_STATE_PART_HIT 5   // entered 2 VSyncs after a leaf ball was hit (part-hit word 1 at 154, state 5 at 156; 2
+                                    // at 496, 5 at 498): 156-227, 498-605, 626-697, 968-1075, 1096-1167; one leaf ball
+                                    // low in front of the trunk (559); after one part's hit back to ZAKO_T4E_STATE_BLOW,
+                                    // after both (part-hit word 3) ZAKO_T4E_STATE_TRUNK_HITTABLE
+#define ZAKO_T4E_STATE_TRUNK_HITTABLE 9 // after both leaf balls were hit: 228-349, 698-819, 1168-1275; both leaf balls held
+                                        // out at its sides (241), the trunk drawn red (301); its life fell by 4 at each
+                                        // trunk hit (36 -> 24 in 228-349), in no other state (code: CheckHit runs only here)
+#define ZAKO_T4E_STATE_SWING 7      // when 9's count ran out (code): 350-467 (anim 11) and 820-937 (anim 10); a leaf ball
+                                    // raised at its side, the trunk red (373), then both leaf balls low in front of the
+                                    // trunk (421); then ZAKO_T4E_STATE_BLOW
+#define ZAKO_T4E_STATE_DEFEATED 6   // from 1276, the third trunk hit of the last 9 (life 4 -> 0), to the end (1505): the
+                                    // trunk red with dust about it and no leaf balls (1301), then its eyes closed, no leaf
+                                    // balls (1501)
 
 // Type 0x1E (the Trick Castle boss, the axe knight of room 0x30; ZakoAI_Type1E_* of bns.062800 only), round 23. Three
 // re-runs of round 4's setups (experiments/runtime/evidence/exp-r23-z1e-fight, -z1e-slam, -z1e-defeat; each record's
@@ -741,7 +787,7 @@ extern s8 D_800E78AC_zakoValue2;
 // at 5; screenshots every 10 VSyncs. -z1e-slam also zeroed the boss's contact and hit result each frame so its touch on
 // Spike never counted; -z1e-defeat held Spike at (0, -1700, 1760) at CheckAppear instead and wrote life 0 and the damage
 // bit at StartWindUp's entry (no camera hold there).
-// 1 -> 11 -> 10 -> 7 -> 3 -> 2 -> 8 -> 2 -> 7 -> 3 -> 8 ... in -z1e-fight. 9 (the flinch after a hit) was not reached.
+// 1 -> 11 -> 10 -> 7 -> 3 -> 2 -> 8 -> 2 -> 7 -> 3 -> 8 ... in -z1e-fight. 9 was not reached there; round 26 below.
 #define ZAKO_T1E_STATE_DORMANT 1        // nothing of it in the arena (round 4's exp-l-S1-boss-beaten: progress byte 1 written
                                         // 5, Spike held at (0, -1700, 1760) at CheckAppear with the search radius written
                                         // 3072; 1 from room 0x30's first row, tick 248, to the end, 660); in -z1e-fight it
@@ -760,6 +806,16 @@ extern s8 D_800E78AC_zakoValue2;
                                         // around itself, overhead and down to the floor, until tick 1407
 #define ZAKO_T1E_STATE_DEFEATED 4       // -z1e-defeat (life written 0): from tick 435 it sank down in clouds of dust and was
                                         // gone; the room's boss event started at tick 563 (roomActState 4)
+// Round 26 (exp-r26-z1e-flinch): -z1e-defeat's setup without its life write. Its spec lists every write and hold: from
+// room 0x2D progress byte 1 written 2 and the room-change request written (three words at 801542BC-801542D0) to reach
+// room 0x30, Spike placed at (576, -8192, 6592) at load, Spike held at (0, -1700, 1760) and the search radius written
+// 3072 at each CheckAppear entry, cookies held at 5; the left stick held up for 90 VSyncs (pad input); no camera hold;
+// a screenshot at ticks 120, 210, 300 and then every 10 VSyncs. At each StartWindUp entry only flags byte 2 was
+// written 0x31 (bit 20, the damage bit OnDamage reads; code), with its life left at 20.
+#define ZAKO_T1E_STATE_TOOK_DAMAGE 9    // entered the VSync after each write (OnDamage's life != 0 branch, code): 434-478,
+                                        // then ZAKO_T1E_STATE_WIND_UP for 2 VSyncs and 9 again, 45 VSyncs each time, to the
+                                        // end (900); it stood in place (x 0, z 2560) with anim 1: inside the blue-white
+                                        // column (450, 460), then standing with its axe (470, 490, 500, 520)
 
 // Round 25 (experiments/runtime/evidence/exp-r25-z*; one record row per VSync, the game updates every second VSync;
 // cookies held at 5 in every record; tick ranges below are VSyncs).
@@ -767,7 +823,7 @@ extern s8 D_800E78AC_zakoValue2;
 // the scene has him (13,073 from it), no pad input, its monkeySignal written 1 once at load in place of a monkey
 // entering its node, camera held on it in 2-4 (from the chunk after each state began), screenshots every 20 VSyncs
 // there and at each state change. 1 -> 2 -> 3 -> 4 -> 1. Its other copies (Icicle Cave, Jungle River, Primitive Beach,
-// Specter's Factory, Specter Land) were not run.
+// Specter's Factory, Specter Land) were not run there; round 26 ran them (below the defines).
 #define ZAKO_T19_STATE_IDLE 1       // a red patterned top over its ring (screenshot 647; from 642 to the end, 1402); until
                                     // the signal (from the code)
 #define ZAKO_T19_STATE_OPENING 2    // 4-21; from the code its anim 1 plays and collision goes on. Not on camera: its one
@@ -775,9 +831,20 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T19_STATE_LIGHT 3      // the ring open with nothing above it (27), then white light above it (47-587,
                                     // e.g. 107, 407), none again at 607; 22-623 (a 300-frame count from the code)
 #define ZAKO_T19_STATE_CLOSING 4    // the ring open, no light (627); 624-641, then ZAKO_T19_STATE_IDLE
+// Round 26: the five other copies (ZakoAI_Type19_Update of Icicle Cave bns.050800, Jungle River bns.037800, Primitive
+// Beach bns.044800, Specter's Factory rooms 0x38-0x3A and Specter Land rooms 0x4E-0x55; their state code reads the same
+// as The Great Wall's), each with round 25's setup: Spike where the scene has him, no pad input, its monkeySignal written
+// 1 once at load, camera held at it + (0, -700, -1600) in 2-4 (from the chunk after each state began; the hold also
+// covers the 20-VSync chunk in which it went back to 1), screenshots every 20 VSyncs there. exp-r26-z19jr-sig (room 0x0A
+// slot 0), -z19ic-sig (room 0x1F slot 3), -z19sf-sig (room 0x38 slot 1), -z19sl-sig (room 0x4F slot 0): 2 at 4-21, 3 at
+// 22-623, 4 at 624-641, 1 from 642 to the end (752); -z19pb-sig (room 0x15 slot 0, already 2 on its first row): 2 at
+// 3-20, 3 at 21-622, 4 at 623-640, 1 from 641 to the end (752). In all five the screenshots show the ring open (27; a
+// few faint white streaks above it in Primitive Beach's), white light above it (107), the ring open with no light (627)
+// and the red patterned top (647).
 // Type 0x28 in Raining Lake only (ZakoAI_Type28_* of bns.030000), room 0x02 slot 1 (exp-r25-z28rl-near): Spike placed at
 // it + (800, 0, 0) at load, no pad input, camera held on it in 3, 4 and 6, screenshots every 4 VSyncs there. In the game
-// a green plant. 1 -> 3 -> 4 -> 6 -> 1. Its copies in Dinosaur Valley, Primitive Ocean and Dexter's Island were not run.
+// a green plant. 1 -> 3 -> 4 -> 6 -> 1. Its copies in Dinosaur Valley, Primitive Ocean and Dexter's Island were not run
+// there; round 26 ran Dexter's Island's (below the defines).
 #define ZAKO_T28_STATE_HIDDEN 1     // a dark spot with a small sprout (419); 3-263, and from 416 to the end (904) once its
                                     // shot had knocked Spike away
 #define ZAKO_T28_STATE_EMERGE 3     // grows out of the ground (291), then a larger plant (323); 264-339
@@ -785,12 +852,21 @@ extern s8 D_800E78AC_zakoValue2;
                                     // began, the puffs are still in the air); 340-393
 #define ZAKO_T28_STATE_SINK 6       // shrinks into the ground inside a white flash (403, 415); 394-415, entered the VSync its
                                     // shot hit Spike (its contact kind 6 at 393, player state 0x1D at 394)
+// Round 26: Dexter's Island's copy (bns.06B800, whose state code reads the same as Raining Lake's; code: 4 ends after
+// its third shot or a hit), the Time Attack scene of room 0x18 (the saved scene round 23 captured there) slot 2
+// (exp-r26-z28di-near): Spike placed at it + (800, 0, 0) at load, no pad input, cookies held at 5, camera held at it + (0, -600, -1400) in 3, 4 and 6
+// (from the chunk after each began), screenshots every 4 VSyncs there. 1 (3-86) -> 3 (87-162) -> 4 (163-322) -> 6
+// (323-344) -> 1 (345-466) -> 3 -> 4 -> 6 -> 1 -> 3 (from 847 to the end, 907). In 3 a white flash at its spot (95), a
+// green plant (131), facing right (151); in 4 a line of grey puffs from its mouth toward the right (219), Spike never hit
+// (player state 0 throughout); in 6 a white flash (331), then a small sprout in the ground (343). Here 6 followed 4
+// with no hit. Dinosaur Valley's and Primitive Ocean's copies were not run.
 // Type 0x67 in Dark Ruins only (ZakoAI_Type67_* of bns.03E000, the splitting enemy; a 0x67 splits into 0x68s and a 0x68
 // into 0x69s, from the code), room 0x0D slot 0. exp-r25-z67dr-touch: Spike placed at it + (500, 0, 0) at load, no pad
 // input, camera held on it in 3, screenshots every 4 VSyncs there. exp-r25-z67dr-club: Spike placed at it + (300, 0, 0)
 // at load, then 8 times from VSync 60, every 30 VSyncs, re-placed at it + (300, 0, 0) facing it with the Stun Club put
 // in his hand by a RAM write and swung (right stick up), camera held on it in 2 and 3. In the game a purple blob. Urban
-// City's copy was not run.
+// City's copy (room 0x36 slot 0): round 26 saw it only in 1, wandering, never touching Spike (exp-r26-z67uc-touch,
+// -z67uc-near: Spike placed 500 / 150 from it at load, cookies held at 5, no pad input), so its values stay numbers.
 #define ZAKO_T67_STATE_CHASE 1      // -z67dr-touch 3-171: 500 from Spike at load, 220 at 171
 #define ZAKO_T67_STATE_SPLIT_HOP 2  // -z67dr-club 126-211: after the third swing its life read 20 (a 0x68's, from the code)
                                     // and it bounced (y -4134 to -4584 and back, several times), a pink blob at 151 and
@@ -808,7 +884,13 @@ extern s8 D_800E78AC_zakoValue2;
                                     // update at first (twice the walk), then still while its turnLeft counts down
 // Type 0x26 in Icicle Cave (bns.050800), room 0x1E slot 0 (exp-r25-z26ic-far: Spike where the scene has him, 2,991 from
 // it, no pad input, camera held on it in 2 and 8, screenshots every 2 VSyncs there). Monkey Hot Springs' copy was not
-// run for this value.
+// run for this value in round 25.
+// Round 26: Monkey Hot Springs' copy (bns.056000, ZakoAI_Type26_Update_8013FAEC), room 0x21 slot 0 (exp-r26-z26mh-far):
+// Spike placed at it + (3000, 0, 0) at load (he dropped to y -1024, 4,096 below it, by tick 86), no pad input, cookies
+// held at 5, camera held at it + (0, -600, -1300) in 2 and 8 (from the chunk after each began), screenshots every 2
+// VSyncs there: 2 at 3-157 (already 2 on the first row), 330-487 and 660-817, each followed by ZAKO_T26_STATE_BURROW
+// with no shot fired; standing out of the stone floor, turned different ways (380, 420, 460, 739, 815). 8 was not reached
+// (and cannot be, from the code: R0).
 #define ZAKO_T26_STATE_LOOK_AROUND 2 // standing out of the ground, facing the camera (340), then turned one way (420) and
                                      // the other (460); 3-133, 306-463 and 636-793, each followed by
                                      // ZAKO_T26_STATE_BURROW with no shot fired

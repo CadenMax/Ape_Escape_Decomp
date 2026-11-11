@@ -294,6 +294,12 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Springs, bns.056000, the ice bridge of room 0x21). exp-r25-mech-0e: Spike placed 100 above Dark Ruins entry 13's
 // room object at VSync 150; exp-r25-mech-21: placed above entry 4's at VSync 10 (he landed on entry 5's) and above
 // entry 10's at 300. Ticks: Dark Ruins entry 13, then Monkey Hot Springs entry 5.
+// Round 26 (exp-r26-mech-0e-sink, room 0x0E, one record row per VSync): Spike placed 100 above entry 10's room object
+// at VSync 10 (a Dark Ruins floor with unk10 1, the kind that sinks into water, code), cookies held at 5, no pad input;
+// screenshots every 6 VSyncs (camera not held; they show the room, not the floor). Entry 10: 1 at 25-46 (Spike on it
+// from 23), 2 at 47-77 (its y from -1792 to -532), 3 from 78 to the end (602) with its y -512 throughout and its room
+// object flags 0x1 (not 0x8001 as entry 13's in round 25: no collision-off, code); Spike in the water from 75 (player
+// state 0x46) with the oxygen meter on the HUD from screenshot 84. The same values as the floors that vanish.
 #define MECH_FALLINGFLOOR_WAIT 0        // at load; entry 5 again from 359, the VSync Spike, falling with entry 10, was
                                         // 6,678 from it (past its unkE, 6606: the code's re-arm distance)
 #define MECH_FALLINGFLOOR_STOOD_ON 1    // 164-185 and 54-59, Spike on it (its unk8 + 1 game updates, from the code)
