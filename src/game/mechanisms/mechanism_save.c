@@ -454,7 +454,7 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
     switch (cmd) {
     case 0:
         break;
-    case MECH_SIGNAL_TRIGGER:
+    case MECHANISM_SIGNAL_TRIGGER:
         if (o->type == 0x2B) {
             if (o->state == 4) {
                 o->state = 5;
@@ -471,7 +471,7 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
                 RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[d->model], o->unk10);
         }
         break;
-    case MECH_SIGNAL_SHAKE:
+    case MECHANISM_SIGNAL_SHAKE:
         if (o->state == 0) {
             o->state = 1;
             o->unk6 = o->unkA;
@@ -488,30 +488,30 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         }
         break;
     case 3:
-    case MECH_SIGNAL_ADVANCE:
+    case MECHANISM_SIGNAL_ADVANCE:
         if (o->state == 4)
             o->state = 5;
         else if (o->state == 1)
             o->state = 2;
         break;
-    case MECH_SIGNAL_EVENT_CAM:
+    case MECHANISM_SIGNAL_EVENT_CAM:
         o->state = 1;
         EventCam_Start_8004D3BC(0);
         D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
         break;
-    case MECH_SIGNAL_SET_UNK10:
+    case MECHANISM_SIGNAL_SET_UNK10:
         o->unk10 = 1;
         break;
-    case MECH_SIGNAL_SET_UNKE:
+    case MECHANISM_SIGNAL_SET_UNKE:
         o->unkE = 1;
         break;
-    case MECH_SIGNAL_START:
+    case MECHANISM_SIGNAL_START:
         if (o->state == 0)
             o->state = 1;
         break;
-    case MECH_SIGNAL_SET_STATE:
+    case MECHANISM_SIGNAL_SET_STATE:
         if (arg == 0) {
-    case MECH_SIGNAL_SET_STATE_1:
+    case MECHANISM_SIGNAL_SET_STATE_1:
             o->state = 1;
         } else if (arg == 1)
             o->state = 2;
@@ -520,7 +520,7 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         else if (arg == 3)
             o->state = 4;
         break;
-    case MECH_SIGNAL_COLUMN_GONE:
+    case MECHANISM_SIGNAL_COLUMN_GONE:
     case 13:
     case 15:
         if (o->state == 4)

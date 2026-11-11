@@ -684,7 +684,7 @@ void ZakoAI_Type3C_UpdatePieces_8013DF2C(Zako *obj) {
 
 // Called through a cast where the bytes need it: calls that pass 1 argument.
 void ZakoAI_Type3C_SignalDefeat_8013E134(void) {
-    Mechanism_Signal_8005B8A0(MECH_SIGNAL_SET_STATE_1, 6, 0);
+    Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_SET_STATE_1, 6, 0);
 }
 
 void ZakoAI_Type3C_BreakSE_8013E15C(Zako *entity) {
@@ -1838,7 +1838,7 @@ void ZakoAI_Type1E_CheckAppear_80140EE0(Zako *z) {
 }
 
 void ZakoAI_Type1E_SignalDefeat_80140F5C(void) {
-    Mechanism_Signal_8005B8A0(MECH_SIGNAL_SET_UNK10, 1, 0);
+    Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_SET_UNK10, 1, 0);
 }
 
 // Shared phase flag D_80145D20_type1EPhase (0 from Init and at the end of states 11, 3 and 8; 2 set by CheckAppear; 1 set in state 3 below) is read by the type 0x24 zakos (ZakoAI_Type24_Update_80141AE0 / ArmTimer); D_80145D24_type1EPowerTimer is the power timer, D_80145D28_type1EFlinch the flinch flag, D_80145D38_type1ECharged set to 1 when the power timer reaches 1 in state 2 (only Init clears it).

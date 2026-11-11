@@ -598,8 +598,8 @@ void ZakoAI_Type1A_Die_8013DE6C(Zako *self) {
 // ---- Zako type 0x20 -------------------------------------------------------
 
 void ZakoAI_Type20_SignalCleared_8013DF08(void) {
-    Mechanism_Signal_8005B8A0(MECH_SIGNAL_ADVANCE, 3, 0);
-    Mechanism_Signal_8005B8A0(MECH_SIGNAL_EVENT_CAM, 0x11, 0);
+    Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_ADVANCE, 3, 0);
+    Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_EVENT_CAM, 0x11, 0);
 }
 
 // ---- Zako type 0x1A -------------------------------------------------------
@@ -1931,7 +1931,7 @@ s32 Mechanism_FallingFloorInit_80140CF8(Mechanism *g) {
 
     e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
     e->baseY = e->y;
-    g->state = MECH_FALLINGFLOOR_WAIT;
+    g->state = FALLINGFLOOR_WAIT;
     g->unk6 = 0;
     g->unk14 = 0;
     return 0;
@@ -1952,17 +1952,17 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Mechanism *ctrl) {
     s16 v;
 
     switch (ctrl->state) {
-    case MECH_FALLINGFLOOR_WAIT:
+    case FALLINGFLOOR_WAIT:
         d = Mechanism_FallingFloorMonkeyOn_80141034((s16 *)o);
         if (D_800EC2F8_playerFloorObj == ctrl->roomObj || d != 0) {
-            ctrl->state = MECH_FALLINGFLOOR_STOOD_ON;
+            ctrl->state = FALLINGFLOOR_STOOD_ON;
             ctrl->unk6 = 0;
         }
         break;
-    case MECH_FALLINGFLOOR_STOOD_ON:
+    case FALLINGFLOOR_STOOD_ON:
         ctrl->unk6++;
         if (ctrl->unk8 < ctrl->unk6) {
-            ctrl->state = MECH_FALLINGFLOOR_FALL;
+            ctrl->state = FALLINGFLOOR_FALL;
             ctrl->unk6 = 0;
             ctrl->unk14 = 0;
 
@@ -1974,11 +1974,11 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Mechanism *ctrl) {
             }
         }
         break;
-    case MECH_FALLINGFLOOR_FALL:
+    case FALLINGFLOOR_FALL:
         ctrl->unk6 += ctrl->unkA;
         ctrl->unk14 += ctrl->unk6;
         if (ctrl->unkC < ctrl->unk14) {
-            ctrl->state = MECH_FALLINGFLOOR_GONE;
+            ctrl->state = FALLINGFLOOR_GONE;
             ctrl->unk6 = 0;
 
             if (ctrl->unk10 == 0) {
@@ -1997,13 +1997,13 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Mechanism *ctrl) {
             set_y(o, o->baseY + ctrl->unk14);
         }
         break;
-    case MECH_FALLINGFLOOR_GONE:
+    case FALLINGFLOOR_GONE:
         dx = D_800EC2A0_player.posX - o->x;
         dy = D_800EC2A0_player.posY - o->y;
         dz = D_800EC2A0_player.posZ - o->z;
         d = SquareRoot0(dx * dx + dy * dy + dz * dz);
         if (ctrl->unkE < d) {
-            ctrl->state = MECH_FALLINGFLOOR_WAIT;
+            ctrl->state = FALLINGFLOOR_WAIT;
             ctrl->unk6 = 0;
 
             if (ctrl->unk10 == 0) {

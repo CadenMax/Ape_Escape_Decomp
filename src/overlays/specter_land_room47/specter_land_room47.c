@@ -769,7 +769,7 @@ void ZakoAI_Type56_SatellitesExplodeAll_8013E730(void) {
 // ---- Zako type 0x39 -------------------------------------------------------
 
 void ZakoAI_Type39_SignalFightEnd_8013E7A0(void) {
-    Mechanism_Signal_8005B8A0(MECH_SIGNAL_SET_UNKE, 0, 0);
+    Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_SET_UNKE, 0, 0);
 }
 
 // ---- Zako type 0x56 -------------------------------------------------------
@@ -801,7 +801,7 @@ void ZakoAI_Type56_SpawnType39_8013E83C(Zako *z) {
 }
 
 void ZakoAI_Type56_SignalDefeated_8013E864(void) {
-    Mechanism_Signal_8005B8A0(MECH_SIGNAL_START, 1, 0);
+    Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_START, 1, 0);
 }
 
 void ZakoAI_Type56_Remove_8013E88C(Zako *z) {

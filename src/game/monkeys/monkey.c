@@ -5448,11 +5448,11 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
     }
 
     if (D_800B4DC0_monkeyNodes[node].flags & 0x20000) {
-        Mechanism_Signal_8005B8A0(MECH_SIGNAL_TRIGGER, D_800B4DC0_monkeyNodes[node].param, 0);
+        Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_TRIGGER, D_800B4DC0_monkeyNodes[node].param, 0);
     }
 
     if (D_800B4DC0_monkeyNodes[node].flags & 0x40000) {
-        Mechanism_Signal_8005B8A0(MECH_SIGNAL_SHAKE, D_800B4DC0_monkeyNodes[node].param, 0);
+        Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_SHAKE, D_800B4DC0_monkeyNodes[node].param, 0);
     }
 
     if (D_800B4DC0_monkeyNodes[node].flags & 0x400) {

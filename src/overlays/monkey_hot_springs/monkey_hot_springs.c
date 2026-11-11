@@ -1429,7 +1429,7 @@ s32 Mechanism_FallingFloorInit_801406E0(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     obj->baseY = obj->y;
-    e->state = MECH_FALLINGFLOOR_WAIT;
+    e->state = FALLINGFLOOR_WAIT;
     e->unk6 = 0;
     return 0;
 }
@@ -1454,24 +1454,24 @@ s32 Mechanism_FallingFloorUpdate_80140730(Mechanism *ctrl) {
     u8 unused[8];
 
     switch (ctrl->state) {
-    case MECH_FALLINGFLOOR_WAIT:
+    case FALLINGFLOOR_WAIT:
         if (D_800EC2F8_playerFloorObj == ctrl->roomObj) {
-            ctrl->state = MECH_FALLINGFLOOR_STOOD_ON;
+            ctrl->state = FALLINGFLOOR_STOOD_ON;
             ctrl->unk6 = 0;
         }
         break;
-    case MECH_FALLINGFLOOR_STOOD_ON:
+    case FALLINGFLOOR_STOOD_ON:
         ctrl->unk6++;
         if (ctrl->unk8 < ctrl->unk6) {
-            ctrl->state = MECH_FALLINGFLOOR_FALL;
+            ctrl->state = FALLINGFLOOR_FALL;
             ctrl->unk6 = 0;
             Sound_PlaySEAt_80087AF8(0xB1, (Vec3u *)o);
         }
         break;
-    case MECH_FALLINGFLOOR_FALL:
+    case FALLINGFLOOR_FALL:
         ctrl->unk6 += ctrl->unkA;
         if (ctrl->unkC < ctrl->unk6) {
-            ctrl->state = MECH_FALLINGFLOOR_GONE;
+            ctrl->state = FALLINGFLOOR_GONE;
             ctrl->unk6 = 0;
             o->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             v = o->baseY;
@@ -1489,13 +1489,13 @@ s32 Mechanism_FallingFloorUpdate_80140730(Mechanism *ctrl) {
             }
         }
         break;
-    case MECH_FALLINGFLOOR_GONE:
+    case FALLINGFLOOR_GONE:
         dx = D_800EC2A0_player.posX - o->x;
         dy = D_800EC2A0_player.posY - o->y;
         dz = D_800EC2A0_player.posZ - o->z;
         d = SquareRoot0(dx * dx + dy * dy + dz * dz);
         if (ctrl->unkE < d) {
-            ctrl->state = MECH_FALLINGFLOOR_WAIT;
+            ctrl->state = FALLINGFLOOR_WAIT;
             ctrl->unk6 = 0;
             o->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
 

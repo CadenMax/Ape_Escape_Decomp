@@ -272,15 +272,15 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Commands 0 (an empty case) and 10 (no case) have no effect; 3, 13, 15 and 14 stay numbers: 3 is the same case as 4, and 12/13/15
 // are one case too (state 4 -> 5) with one sender each (13 seen sent every 2 VSyncs, 30 times in 60, by the Type71 handler in room 0x1B, exp-r17-sig-1b).
 // 12 was named in round 29 from its one sender, seen in the game (below).
-#define MECH_SIGNAL_TRIGGER 1       // state 0 -> 1, trigger entry unkC, collision off, SE 0x75, bind mesh unk10 (type 0x2B: state 4 -> 5); sent by Monkey_EnterNode_80040DB0 at a node with flag 0x20000
-#define MECH_SIGNAL_SHAKE 2         // state 0 -> 1, timer unk6 = unkA, Camera_Shake_80048A20, Zako_TriggerGenerator_80052D0C; sent by Monkey_EnterNode_80040DB0 at a node with flag 0x40000
-#define MECH_SIGNAL_ADVANCE 4       // state 4 -> 5 or 1 -> 2; sent when the type 0x20 segments are all gone (dark_ruins)
-#define MECH_SIGNAL_SET_UNK10 5     // Mechanism.unk10 = 1; sent by ZakoAI_Type1E_SignalDefeat_80140F5C
-#define MECH_SIGNAL_SET_UNKE 6      // Mechanism.unkE = 1; sent by ZakoAI_Type39_SignalFightEnd_8013E7A0
-#define MECH_SIGNAL_EVENT_CAM 7     // state = 1, event camera 0 and the game frozen; sent with MECH_SIGNAL_ADVANCE (dark_ruins)
-#define MECH_SIGNAL_SET_STATE_1 8   // state = 1; sent by ZakoAI_Type3C_SignalDefeat_8013E134
-#define MECH_SIGNAL_SET_STATE 9     // state = arg + 1; sent for each floor section by the room 0x56 boss
-#define MECH_SIGNAL_START 11        // state 0 -> 1; sent by ZakoAI_Type56_SignalDefeated_8013E864
+#define MECHANISM_SIGNAL_TRIGGER 1  // state 0 -> 1, trigger entry unkC, collision off, SE 0x75, bind mesh unk10 (type 0x2B: state 4 -> 5); sent by Monkey_EnterNode_80040DB0 at a node with flag 0x20000
+#define MECHANISM_SIGNAL_SHAKE 2    // state 0 -> 1, timer unk6 = unkA, Camera_Shake_80048A20, Zako_TriggerGenerator_80052D0C; sent by Monkey_EnterNode_80040DB0 at a node with flag 0x40000
+#define MECHANISM_SIGNAL_ADVANCE 4  // state 4 -> 5 or 1 -> 2; sent when the type 0x20 segments are all gone (dark_ruins)
+#define MECHANISM_SIGNAL_SET_UNK10 5 // Mechanism.unk10 = 1; sent by ZakoAI_Type1E_SignalDefeat_80140F5C
+#define MECHANISM_SIGNAL_SET_UNKE 6 // Mechanism.unkE = 1; sent by ZakoAI_Type39_SignalFightEnd_8013E7A0
+#define MECHANISM_SIGNAL_EVENT_CAM 7 // state = 1, event camera 0 and the game frozen; sent with MECHANISM_SIGNAL_ADVANCE (dark_ruins)
+#define MECHANISM_SIGNAL_SET_STATE_1 8 // state = 1; sent by ZakoAI_Type3C_SignalDefeat_8013E134
+#define MECHANISM_SIGNAL_SET_STATE 9 // state = arg + 1; sent for each floor section by the room 0x56 boss
+#define MECHANISM_SIGNAL_START 11   // state 0 -> 1; sent by ZakoAI_Type56_SignalDefeated_8013E864
 // Round 29, exp-r29-z2c-sig12 (room 0x1C, the Dexter's Island column, zako slot 2: Spike placed at it + (180, 100, 0) at
 // load and, from VSync 20 every 30 VSyncs, re-placed at its attach point 0 + (180, 100, 0) facing it, the Stun Club put in
 // his hand by a RAM write and swung with the right stick up for 4 VSyncs; cookies held at 5; camera held at it +
@@ -289,7 +289,7 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // 823, with cmd 12, idx 2, arg 0 and ra 0x8013F76C (in ZakoAI_Type2C_Update_8013F2CC); from the next row the column read
 // y -7938 and entry 2 (a Mechanism_RiseUpdate_80142164 entry, type 39) read 5 instead of 4, its unk6 rising by 32
 // every second VSync to 1728, then 1 from 932 to the end (1304).
-#define MECH_SIGNAL_COLUMN_GONE 12  // state 4 -> 5 (the case shared with 13 and 15, from the code); seen sent once, by the
+#define MECHANISM_SIGNAL_COLUMN_GONE 12 // state 4 -> 5 (the case shared with 13 and 15, from the code); seen sent once, by the
                                     // column (ZakoAI_Type2C_Update_8013F2CC) as it rose away; from the code it is sent
                                     // with Zako_Kill_80051EB8 once the column is more than 3,120 above its home (its slot still
                                     // read 10 to the record's end)
@@ -300,8 +300,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // FloorSwitch_Init_80090684 / FloorSwitch_Update_80090740 (main EXE). exp-r25-mech-0e (room 0x0E): Spike placed 100
 // above entry 7's room object at VSync 10, above a falling floor (entry 13) at 150, above entry 10's at 450 (while the
 // room was restarting after his fall, so nothing was seen there) and above entry 8's at 800.
-#define MECH_FLOORSWITCH_UP 0           // at load; entry 7 again at 153, 3 VSyncs after Spike was placed elsewhere
-#define MECH_FLOORSWITCH_PRESSED 1      // entry 7 from 27 (Spike on it from his landing), entry 8 from 814; the code
+#define FLOORSWITCH_UP 0                // at load; entry 7 again at 153, 3 VSyncs after Spike was placed elsewhere
+#define FLOORSWITCH_PRESSED 1           // entry 7 from 27 (Spike on it from his landing), entry 8 from 814; the code
                                         // triggers entry unkC and swaps the mesh on each change
 // Mechanism_FallingFloorUpdate_80140D4C (Dark Ruins, bns.03E000) and Mechanism_FallingFloorUpdate_80140730 (Monkey Hot
 // Springs, bns.056000, the ice bridge of room 0x21). exp-r25-mech-0e: Spike placed 100 above Dark Ruins entry 13's
@@ -313,12 +313,12 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // from 23), 2 at 47-77 (its y from -1792 to -532), 3 from 78 to the end (602) with its y -512 throughout and its room
 // object flags 0x1 (not 0x8001 as entry 13's in round 25: no collision-off, code); Spike in the water from 75 (player
 // state 0x46) with the oxygen meter on the HUD from screenshot 84. The same values as the floors that vanish.
-#define MECH_FALLINGFLOOR_WAIT 0        // at load; entry 5 again from 359, the VSync Spike, falling with entry 10, was
+#define FALLINGFLOOR_WAIT 0             // at load; entry 5 again from 359, the VSync Spike, falling with entry 10, was
                                         // 6,678 from it (past its unkE, 6606: the code's re-arm distance)
-#define MECH_FALLINGFLOOR_STOOD_ON 1    // 164-185 and 54-59, Spike on it (its unk8 + 1 game updates, from the code)
-#define MECH_FALLINGFLOOR_FALL 2        // 186-203 (its y from -2432 to -2000, y grows downward) and 60-96 (a gap in the ice
+#define FALLINGFLOOR_STOOD_ON 1         // 164-185 and 54-59, Spike on it (its unk8 + 1 game updates, from the code)
+#define FALLINGFLOOR_FALL 2             // 186-203 (its y from -2432 to -2000, y grows downward) and 60-96 (a gap in the ice
                                         // bridge and a block below it in the screenshots at 78 and 90)
-#define MECH_FALLINGFLOOR_GONE 3        // from 204 (collision off, flags 0x8001, y back to its base; Spike fell and the room
+#define FALLINGFLOOR_GONE 3             // from 204 (collision off, flags 0x8001, y back to its base; Spike fell and the room
                                         // restarted after 372) and 97-358
 // Round 27: the type-1 entries (the ones that move when an actor is in their unkE/unk10 area, code) of three door pairs,
 // SwingDoor_Init_8008E6A0 / _Update_8008E9EC, RiseOnActor_Init_8008F040 / _Update_8008F19C and SlideDoor_Init_8008F800
@@ -337,12 +337,12 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Ticks below: SlideDoor and RiseOnActor (the same in both), then SwingDoor. From the code, a type-101 entry also
 // passes through 5 and 2 when Mechanism_Trigger_8008FD10 moves it (5 toward its moved end, 2 back), so the shared case
 // labels keep these meanings; round 28 saw one do so (below).
-#define MECH_DOOR_MOVED 0               // 47-402 and 85-402: held at the moved end (unk6 512, y -4096, unk6 1056) while
+#define DOOR_MOVED 0                    // 47-402 and 85-402: held at the moved end (unk6 512, y -4096, unk6 1056) while
                                         // Spike stayed in the area
-#define MECH_DOOR_RETURNING 2           // 403-436 and 403-469: from the first row after Spike was placed outside, back to
+#define DOOR_RETURNING 2                // 403-436 and 403-469: from the first row after Spike was placed outside, back to
                                         // the start
-#define MECH_DOOR_AT_REST 3             // at load, until Spike was placed in the area, and again from 437 / 470 to the end (702)
-#define MECH_DOOR_MOVING 5              // 13-46 and 13-84: from the first row after Spike was placed in the area, unk6 0 -> 512
+#define DOOR_AT_REST 3                  // at load, until Spike was placed in the area, and again from 437 / 470 to the end (702)
+#define DOOR_MOVING 5                   // 13-46 and 13-84: from the first row after Spike was placed in the area, unk6 0 -> 512
                                         // (y -3584 -> -4096) and 0 -> 1024 (1056 on the first row of 0)
 // Round 28: the other types' resting states, seen on a type-101 entry (exp-r28-door0e: room 0x0E, RiseOnActor entry 1,
 // whose unkC-linked floor switch is entry 7; one record row per VSync, rows 3-622 (the run stopped there on a
@@ -353,22 +353,22 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Entry 2 (type 101, its switch never pressed) read 4 and entry 3 (type 101, 1 at load) read 1 throughout. From the code
 // Mechanism_Trigger_8008FD10 (a switch or other entry naming it) moves them on, and so can Mechanism_Signal_8005B8A0's
 // commands 3 / 4 (4 -> 5, 1 -> 2) and 12 / 13 / 15 (4 -> 5); only the switch was seen doing so.
-#define MECH_DOOR_WAIT_AT_REST 4        // at the start position until triggered (entry 1 at y -2048, rows 3-26 and 369-622;
+#define DOOR_WAIT_AT_REST 4             // at the start position until triggered (entry 1 at y -2048, rows 3-26 and 369-622;
                                         // a doorway shut by a stone door in the screenshot at 402)
-#define MECH_DOOR_WAIT_MOVED 1          // at the moved end until triggered again (entry 1 at y -3072, unk6 1024, 96-302; an
+#define DOOR_WAIT_MOVED 1               // at the moved end until triggered again (entry 1 at y -3072, unk6 1024, 96-302; an
                                         // open doorway in the screenshot at 152, and a stone door part way down it at 342,
-                                        // in MECH_DOOR_RETURNING)
+                                        // in DOOR_RETURNING)
 // Bouncer_Update_80093A6C's Mechanism.state, round 29; cookies held at 5, no pad input, the handler's entries read from
 // RAM. exp-r29-bounce32 (room 0x32, entry 0: unkC 0, unk12 1): Spike placed 100 above its room object at VSync 10.
 // exp-r29-bounce19 (room 0x19, entries 0-3: unkC 1, unk12 0): Spike placed 100 above entry 0's room object at VSync 10
 // and on the floor beside it at (-1990, -2048, 5888) at VSync 250. 2 (the side bump of an entry with unkC and unk12 both
 // 0 or less, from the code) stays a number: no saved scene has such an entry.
-#define MECH_BOUNCER_IDLE 0             // at load in both; between bounces for 2 VSyncs each time (bounce32 130-131,
+#define BOUNCER_IDLE 0                  // at load in both; between bounces for 2 VSyncs each time (bounce32 130-131,
                                         // 236-237, 342-343; bounce19 entry 0 153-154, 283-284, 413-414)
-#define MECH_BOUNCER_LANDED 1           // unkC 0: from 27, two rows after Spike's floor became its room object (25); 27-129,
+#define BOUNCER_LANDED 1                // unkC 0: from 27, two rows after Spike's floor became its room object (25); 27-129,
                                         // 132-235, 238-341 (103, 104, 104 VSyncs), 344 to the end (402); Spike's y from
                                         // -1536 up to -2587, -2575 and -2585 in the first three (y grows downward)
-#define MECH_BOUNCER_TOUCHED 3          // unkC 1: entry 0 from 25, two rows after Spike's floor became its room object (23),
+#define BOUNCER_TOUCHED 3               // unkC 1: entry 0 from 25, two rows after Spike's floor became its room object (23),
                                         // 25-152 and 155-282 (128 each): he was thrown up from 26 and 156 (player state
                                         // 0x2C, his y from -3072 up to -3837 and -3836, y grows downward) and stood on it
                                         // 83-155; and from 285 with him on the ground beside it, no floor object (285-412,
