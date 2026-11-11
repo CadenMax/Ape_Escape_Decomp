@@ -165,7 +165,7 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
             }
         }
 
-        z->state = 5;
+        z->state = ZAKO_T04_STATE_CHARGE_END;
         z->anim = 6;
         z->animFrame = z->animTable[6].start;
         ZakoAI_Type04_SmashEffect_8013D040(z);
@@ -173,12 +173,12 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
         break;
     case CONTACT_ATTACK_LANDED:
         if (Zako_IsNearPathPoint_8005848C(z, (Vec3i *)&z->posX, 0x2BC, z->pathIdx) != 0) {
-            z->state = 5;
+            z->state = ZAKO_T04_STATE_CHARGE_END;
             z->anim = 5;
             z->animFrame = z->animTable[5].start;
             D_80141154_type04SmashPending = 1;
             ZakoAI_Type04_SmashEffect_8013D040(z);
-        } else if (z->state == 3) {
+        } else if (z->state == ZAKO_T04_STATE_CHARGE) {
             z->state = 8;
             z->anim = 7;
             z->animFrame = z->animTable[7].start;
@@ -193,7 +193,7 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
         }
         break;
     default:
-        if (z->state == 3) {
+        if (z->state == ZAKO_T04_STATE_CHARGE) {
             ZakoAI_Type04_AddHitSphereLowered_8013D208(z, 0x78);
         } else {
             ZakoAI_Type04_AddHitSphere_8013D1B8(z);
@@ -277,7 +277,7 @@ void ZakoAI_Type04_FacePathPoint_8013D7B4(void) {
 }
 
 void ZakoAI_Type04_StartAlert_8013D7D4(Zako *z) {
-    z->state = 2;
+    z->state = ZAKO_T04_STATE_ALERT;
     z->anim = 2;
     z->animFrame = z->animTable[2].start;
     Obj_PlaySE_80055424(z, 0xAE);
@@ -289,7 +289,7 @@ void ZakoAI_Type04_StartBrake_8013D80C(Zako *p) {
     s32 halfVelX;
 
     n = CAMERA_SHAKE_MEDIUM;
-    p->state = 4;
+    p->state = ZAKO_T04_STATE_BRAKE;
     p->anim = 8;
     temp = p->animTable[8].start;
     halfVelX = p->velX / 2;
@@ -378,7 +378,7 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
     ((void (*)(Zako *))ZakoAI_Type04_Nop_8013D1B0)(obj);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T04_STATE_WALK:
         Zako_FollowPath_800585F0(obj, 0x14, 0, 1);
         Obj_ApplyVelocity_80055510(obj);
 
@@ -396,21 +396,21 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
             ZakoAI_Type04_StartAlert_8013D7D4(obj);
         }
         break;
-    case 2:
+    case ZAKO_T04_STATE_ALERT:
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 3;
+            obj->state = ZAKO_T04_STATE_CHARGE;
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
         }
         break;
-    case 3:
+    case ZAKO_T04_STATE_CHARGE:
         if (ZakoAI_Type04_ChasePath_8013D6C4(obj, 0x3E, 0x12C, 0) != 0 || ZakoAI_Type04_CheckSight_8013D648((s32)obj, 0xA00, 0) == 0) {
             ZakoAI_Type04_StartBrake_8013D80C(obj);
         } else {
             ZakoAI_Type04_HandleHits_8013D260(obj);
         }
         break;
-    case 4:
+    case ZAKO_T04_STATE_BRAKE:
         ZakoAI_Type04_HandleHits_8013D260(obj);
         Obj_ApplyVelocity_80055510(obj);
         Zako_SpawnEffect_80057524(obj, EFFECT_PUFF_LARGE, 0, 0, 0);
@@ -421,7 +421,7 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         }
 
         if (obj->countdown == 0 || --obj->countdown == 0 || Zako_IsNearPathPoint_8005848C(obj, (Vec3i *)&obj->posX, 0x32, obj->pathIdx) != 0) {
-            obj->state = 5;
+            obj->state = ZAKO_T04_STATE_CHARGE_END;
             obj->velZ = 0;
             obj->velY = 0;
             obj->velX = 0;
@@ -429,13 +429,13 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
             obj->animFrame = obj->animTable[9].start;
         }
         break;
-    case 5:
+    case ZAKO_T04_STATE_CHARGE_END:
         if (obj->anim == 9) {
             ZakoAI_Type04_HandleHits_8013D260(obj);
         }
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 1;
+            obj->state = ZAKO_T04_STATE_WALK;
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
 
@@ -449,7 +449,7 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
         ZakoAI_Type04_AttackHit_8013D468(obj);
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 1;
+            obj->state = ZAKO_T04_STATE_WALK;
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
         }

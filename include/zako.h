@@ -584,6 +584,17 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T0F_STATE_DROP 2           // falls to the floor (y -3328 -> -2560 in the record)
 #define ZAKO_T0F_STATE_CIRCLE 3         // circles its home on the floor (the angle about the centre grew steadily)
 #define ZAKO_T0F_STATE_ATTACK_LANDED 4  // after its hit sphere struck Spike (Spike knocked back, state 0x1D / 0x1F), then 3
+// Round 27 ran the other three copies (the same state code as Cryptic Relics', from the code), each with Spike placed
+// at it + (0, 600, 0) at load (under it), no pad input, cookies held at 5, camera held on it in 2-4, screenshots every
+// 6 VSyncs there (records experiments/runtime/evidence/exp-r27-z0fpb-under, -z0fpo-under, -z0ftc-under; one row per
+// VSync, each to its end at 907). All three: 2 -> 3 -> 4 -> 3, 4 entered the VSync after its contact read kind 6 with
+// Spike knocked down (player state 0x1D), then 3 to the end; in the last 3 it went round its home about 3 times (the
+// angle about the centre of its recorded positions turned 3.2, 3.4 and 3.3 turns), y unchanged.
+//  - Primitive Beach (bns.044800), room 0x15 slot 7: 2 3-52 (y -4320 to -2568; a yellow round creature with two large
+//    eyes at 25), 3 53-56, 4 57-99 (Spike's red hair beside it at 61), 3 100-907 (on the floor with its shadow at 133).
+//  - Primitive Ocean (bns.046800), room 0x17 slot 9: 2 3-44 (y -5376 to -4156), 3 45-48, 4 49-86, 3 87-907.
+//  - Trick Castle (bns.062800), room 0x32 slot 1: 1 at 3, 2 4-45 (y -4352 to -3132), 3 46-49, 4 50-87, 3 88-907.
+// In Primitive Beach and Primitive Ocean 1 is not in the record (2 from the first row), so it stays a number there.
 
 // Type 0x56 (ZakoAI_Type56_Update_8013EE4C, the clown on a ball in Specter Land room 0x47), round 21 in
 // room-47-fight-pb3 (experiments/runtime/evidence/exp-r21-z56-near, -z56-club, -z56-cycle; Spike placed 1,500 from it at
@@ -671,7 +682,7 @@ extern s8 D_800E78AC_zakoValue2;
 // (experiments/runtime/evidence/exp-r22-z2c-near): 2 -> 1 -> 2 -> 1. A 0x70 enters 1 when it lands (code). The other
 // states stay numbers: a Stun Club (put in Spike's hand by a RAM write), swung every 30 VSyncs with Spike re-placed each
 // time at the column + (250, 650, 0) facing it (exp-r22-z2c-club), never hit it, so 3 and 8-10
-// were not reached, and 4-7 are the type-0x70 drop cycle, not run.
+// were not reached, and 4-7 are the type-0x70 drop cycle, not run. Round 27 (below) reached 3, 4, 5 and 8-10.
 #define ZAKO_T2C_STATE_WAIT 1               // anim 0 for 122 VSyncs; it attacks again only with Spike within 0x400 of its home (code)
 #define ZAKO_T2C_STATE_ATTACK 2             // anim 0, then anim 1 with its hit sphere (code); the second attack struck Spike
                                             // (its contact kind 6, player state 0x1D at tick 409)
@@ -680,9 +691,53 @@ extern s8 D_800E78AC_zakoValue2;
 // scene reached through the level select with its cursor written and Spike placed in each door zone on the way
 // (experiments/runtime/evidence/exp-r23-z70-drop): 6 (y -7866) -> 5
 // at tick 95 (y unchanged) -> 7 at 195 -> 1 at 275. The screenshots show nothing of it (dark, far off), so only 7 is named,
-// from the recorded height; 5 and 6 (both held high, code: 6 waits for the parent, 5 is a random delay) stay numbers.
+// from the recorded height; 5 and 6 (both held high, code: 6 waits for the parent, 5 is a random delay) stayed numbers
+// (5 is named by round 27, below).
 #define ZAKO_T2C_STATE_DROP 7               // falls from y -7866 to its home height -4746 (195-274; y grows downward), then
                                             // ZAKO_T2C_STATE_WAIT
+// Round 27 (one record row per VSync), with the Stun Club put in Spike's hand by a RAM write and swung (right stick up
+// for 4 VSyncs) every 30 VSyncs, Spike re-placed before each swing at the zako's attach point 0 (the body box's point,
+// from the code) + (180, 100, 0) and turned to face it; Spike placed at the zako + (180, 100, 0) at load; cookies held
+// at 5. exp-r27-z2c-att: the type-0x2C column, room 0x1C slot 2, swings from VSync 20, camera held at it + (900, -600,
+// 0) in 3 and 8-10, which put the camera inside the rock: the screenshots in 8-10 show only the cave wall. 2 -> 3 -> 1 ->
+// 2 -> 1 -> 3 -> 1 -> 8 -> 9 -> 10, to the record's end (1204). exp-r27-z2c-att2 and -att3 (the same setup without the
+// camera hold, ending at 1002 and 2002) went differently: hits at 903 and 1563 only, 3 each time, no 8. exp-r27-z70-att:
+// a type-0x70 child, room 0x1B (the Time Attack scene of round 23), slot 0, swings from VSync 280, no camera hold:
+// 6 3-98 -> 5 99-196 -> 7 197-276 -> 1 -> 2 -> 1 -> 4 535-616 -> 5 617 to the end (1504). 6 (held high at y -7866 at
+// load) stays a number.
+#define ZAKO_T2C_STATE_HIT 3                // -z2c-att 188-211 and 488-511: entered the VSync a club hit took its life 12 -> 8
+                                            // and 8 -> 4, anim 3 for 24 VSyncs, then ZAKO_T2C_STATE_WAIT; -att2 903-926
+                                            // (12 -> 8). Spike beside a brown segmented column at 192 (taken before
+                                            // the camera hold began)
+#define ZAKO_T2C_STATE_KNOCKED_UP 4         // -z70-att 535-616: entered 12 rows after the swing at VSync 520 of the run (record
+                                            // row 523; rows start at 3); rose from y -4746
+                                            // to -7866; its life read 4 before and after (the code resets it to 4
+                                            // when the hit takes it)
+#define ZAKO_T2C_STATE_DROP_WAIT 5          // -z70-att 99-196 at y -7866, then ZAKO_T2C_STATE_DROP (round 23: 95-194, then
+                                            // DROP); after ZAKO_T2C_STATE_KNOCKED_UP held at -7866 from 617 to the end
+                                            // (1504). From the code a count (random after 6, 600 game updates after 4)
+#define ZAKO_T2C_STATE_DEFEATED 8           // -z2c-att 548-629: entered the VSync the third hit took its life 4 -> 0; its anim
+                                            // frame ran from 18 to 58
+#define ZAKO_T2C_STATE_DEFEATED_HOLD 9      // -z2c-att 630-711: anim frame held at 58 (from the code its model swapped to 0xA6,
+                                            // SE 0x3B, debris effects)
+#define ZAKO_T2C_STATE_RISE_AWAY 10         // -z2c-att from 712: rose from y -4746 to -7938 (712-824), then unchanged to the end
+                                            // (1204). From the code it is killed 3120 above home and sends
+                                            // Mechanism_Signal(12, 2); the signal was not recorded
+
+// Type 0x04, the T-Rex of Dinosaur Valley (ZakoAI_Type04_* of bns.033000), round 27 in room 0x04, slot 0
+// (exp-r27-z04-front): Spike placed at it + (1000, 0, 0) at load (in front of it: its facing vector read (4095, 0)), no
+// pad input, cookies held at 5, no camera hold, screenshots every 6 VSyncs in 2-6 and 8. Its life read 0 throughout
+// (the scene's own value). 1 -> 2 -> 3 -> 4 -> 5 -> 1, then 1 to the record's end (1505). 6 (turn about, from
+// the code) and 8 (its attack landed, from the code) were not reached and stay numbers.
+#define ZAKO_T04_STATE_WALK 1           // 3-65: x from 1084 to 1703 toward Spike, anim 0; from 320 it walked away from him
+                                        // (3,072 apart at the end; Spike moved less than 20 after 320)
+#define ZAKO_T04_STATE_ALERT 2          // 66-153: x unchanged, anim 2; the green T-Rex standing upright, head raised (103),
+                                        // then leaning forward (145)
+#define ZAKO_T04_STATE_CHARGE 3         // 154-165: x from 1723 to 2033, velX 20 then 62 from 156; lunging at Spike (157)
+#define ZAKO_T04_STATE_BRAKE 4          // 166-181: velX halved to 31 at 166, x to 2312; its head lowered at Spike (169, 181)
+#define ZAKO_T04_STATE_CHARGE_END 5     // 182-319: velX 0, anim 6; head down with rock chunks and dust about a hole in the
+                                        // ground (199), the chunks and the hole beside Spike (247); then
+                                        // ZAKO_T04_STATE_WALK. From the code also entered after a brake runs out (anim 9)
 
 // Type 0x1D in Primitive Beach only (ZakoAI_Type1D_* of bns.044800; Primitive Ocean's copy in bns.046800 was not run),
 // round 23 in room 0x14, slot 0, with Spike placed 200 from it at load, cookies held at 5, the Stun Club put in his hand

@@ -107,13 +107,13 @@ u8 *D_80140348_replayOt2Buf = 0;
 #define COS(a) D_8013906C_sinTable[((a) + 0x100) & 0x3FF]
 
 static inline void rumble_large(SkiRacer *o, s16 pad, s16 v) {
-    if (!(o->flags & 0x100)) {
+    if (!(o->flags & SKI_RACER_PUSH_IDLE)) {
         Ski_AddRumbleLarge_80123688(pad, v);
     }
 }
 
 static inline void rumble_small(SkiRacer *o, s16 pad, s16 v) {
-    if (!(o->flags & 0x100)) {
+    if (!(o->flags & SKI_RACER_PUSH_IDLE)) {
         Ski_AddRumbleSmall_801236C8(pad, v);
     }
 }
@@ -588,7 +588,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             o->rumbleCounter = 0;
         }
 
-        o->flags &= ~0x100;
+        o->flags &= ~SKI_RACER_PUSH_IDLE;
 
         if (push0 + push1 < 0x10) {
             if (o->rumbleCounter & 0x8000) {
@@ -598,7 +598,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
             if (o->rumbleCounter < 0xFA) {
                 o->rumbleCounter++;
             } else {
-                o->flags |= 0x100;
+                o->flags |= SKI_RACER_PUSH_IDLE;
             }
         } else if (!(o->rumbleCounter & 0x8000)) {
             o->rumbleCounter = 0;

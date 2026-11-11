@@ -92,5 +92,14 @@ typedef struct SkiRacer {
 // rows with it set, 10 of 6,426 pairs. From the code: set when the racer's height meets the ground, which also resets
 // velY. The player's racer, which did not move, read 0x101 throughout. 0x100 and 0x200 stay numbers.
 #define SKI_RACER_ON_GROUND 0x1
+// Round 27 (experiments/runtime/evidence/exp-r27-ski-push: the same scene, one record row per VSync, rows from 6 to
+// 1505): both sticks held up from VSync 30 to 700 of the run (record rows 36-705) by writing 0 to the stick bytes ly and
+// ry of MINI1's own pad buffer (D_80179BD0_padBufs[0]) at pc 0x8011FBA4, inside Ski_StartFrame_8011FADC just before it
+// reads them, each frame; no other input and no other RAM write. The player racer's push0 / push1 read 16 to 64 over rows
+// 36-705 and 0 from 706. 0x100 was set from the first row to 35 (rumbleCounter 250), clear from 36 (the first row with a
+// push) to 955, and set again at 956, after rumbleCounter had counted 1 to 250 over rows 706-955 with no push. From
+// the code it turns off the racer's rumble. 0x200 (set on leaving the current gate segment, code) was not seen on any
+// racer.
+#define SKI_RACER_PUSH_IDLE 0x100
 
 #endif

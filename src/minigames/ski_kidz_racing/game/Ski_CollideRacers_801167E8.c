@@ -115,7 +115,7 @@ void Ski_CollideRacers_801167E8(void) {
                     {
                         s16 v = (m >> 5) + 0x200;
 
-                        if (!(a->flags & 0x100)) {
+                        if (!(a->flags & SKI_RACER_PUSH_IDLE)) {
                             Ski_AddRumbleLarge_80123688(pa, v);
                         }
                     }
@@ -123,7 +123,7 @@ void Ski_CollideRacers_801167E8(void) {
                     {
                         s16 v = (m >> 4) + 0x400;
 
-                        if (!(a->flags & 0x100)) {
+                        if (!(a->flags & SKI_RACER_PUSH_IDLE)) {
                             Ski_AddRumbleSmall_801236C8(pa, v);
                         }
                     }
@@ -145,7 +145,7 @@ void Ski_CollideRacers_801167E8(void) {
                     {
                         s16 v = (m >> 5) + 0x200;
 
-                        if (!(b->flags & 0x100)) {
+                        if (!(b->flags & SKI_RACER_PUSH_IDLE)) {
                             Ski_AddRumbleLarge_80123688(pb, v);
                         }
                     }
@@ -153,7 +153,7 @@ void Ski_CollideRacers_801167E8(void) {
                     {
                         s16 v = (m >> 4) + 0x400;
 
-                        if (!(b->flags & 0x100)) {
+                        if (!(b->flags & SKI_RACER_PUSH_IDLE)) {
                             Ski_AddRumbleSmall_801236C8(pb, v);
                         }
                     }

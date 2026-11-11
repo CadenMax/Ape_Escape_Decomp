@@ -307,6 +307,29 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // bridge and a block below it in the screenshots at 78 and 90)
 #define MECH_FALLINGFLOOR_GONE 3        // from 204 (collision off, flags 0x8001, y back to its base; Spike fell and the room
                                         // restarted after 372) and 97-358
+// Round 27: the type-1 entries (the ones that move when an actor is in their unkE/unk10 area, code) of three door pairs,
+// SwingDoor_Init_8008E6A0 / _Update_8008E9EC, RiseOnActor_Init_8008F040 / _Update_8008F19C and SlideDoor_Init_8008F800
+// / _Update_8008F9B4 (main EXE; all three use the same numbers, from the code). One record row per VSync, cookies held at
+// 5, no pad input, screenshots every 10 VSyncs (camera not held). In each record Spike was placed inside the entries'
+// area at VSync 10 of the run (between record rows 12 and 13) and outside it at VSync 400 (between rows 402 and 403):
+//  - exp-r27-door44, room 0x44, SlideDoor entries 2 and 3: placed at (0, -4096, -7300), then (0, -4096, -6144) (where
+//    the scene has him); unk6 (how far it has slid, code) 0 -> 512 -> 0.
+//  - exp-r27-rise31, room 0x31, RiseOnActor entry 11: placed at (1100, -3584, 7424), then (1792, -3584, 7424) (where the
+//    scene has him); its room object's y -3584 -> -4096 -> -3584 (y grows downward). Entry 10 (type 1, Spike never in
+//    its area) stayed 3, entry 9 (type 101) stayed 4. Screenshots: a grey band across the top of the picture at 412, a
+//    wooden block filling most of it at 432 and 442; the earlier ones do not show it.
+//  - exp-r27-swing3f, room 0x3F, SwingDoor entries 1 and 2: placed at (0, -4096, 5000), then (0, -3072, 2048) (where the
+//    scene has him); unk6 (the swing angle, code) 0 -> 1056 -> 0, the room objects' flags 0x8001 while moving and 0x1
+//    otherwise. The screenshots do not show the doors.
+// Ticks below: SlideDoor and RiseOnActor (the same in both), then SwingDoor. Their other types' 4 and 1 (moved by
+// Mechanism_Trigger_8008FD10, code) stay numbers.
+#define MECH_DOOR_MOVED 0               // 47-402 and 85-402: held at the moved end (unk6 512, y -4096, unk6 1056) while
+                                        // Spike stayed in the area
+#define MECH_DOOR_RETURNING 2           // 403-436 and 403-469: from the first row after Spike was placed outside, back to
+                                        // the start
+#define MECH_DOOR_AT_REST 3             // at load, until Spike was placed in the area, and again from 437 / 470 to the end (702)
+#define MECH_DOOR_MOVING 5              // 13-46 and 13-84: from the first row after Spike was placed in the area, unk6 0 -> 512
+                                        // (y -3584 -> -4096) and 0 -> 1056
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

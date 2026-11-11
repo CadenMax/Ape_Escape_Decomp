@@ -110,15 +110,15 @@ s32 SwingDoor_Init_8008E6A0(Mechanism *e) {
     }
 
     obj->baseY = obj->y;
-    // unk6 is the swing angle (0 .. 0x400); unkE/unk10 are the x/z half-extents of the area Mechanism_ActorInBox_8008EC38 tests (type 1); unkC != 0 starts it swung (unk6 = 0x400)
+    // unk6 is the swing angle (0 .. 0x420: Update stops past 0x400, 1056 in exp-r27-swing3f); unkE/unk10 are the x/z half-extents of the area Mechanism_ActorInBox_8008EC38 tests (type 1); unkC != 0 starts it swung (unk6 = 0x400)
     if (e->type == 1) {
         if (e->unkC != 0) {
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
-            e->state = 0;
+            e->state = MECH_DOOR_MOVED;
             e->unk6 = 0x400;
             SwingDoor_SetModelAngle_8008F3E8(e, obj->model);
         } else {
-            e->state = 3;
+            e->state = MECH_DOOR_AT_REST;
             e->unk6 = 0;
         }
     } else if (e->unkC == 0) {
@@ -140,13 +140,13 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     // type 1 states: 3 at rest, waits for an actor in the unkE/unk10 area; 5 swinging (unk6 += 0x20); 0 swung, waits for the area to empty; 2 swinging back. Other types: 4 at rest, 1 swung; Mechanism_Trigger_8008FD10 type 101 moves them
     switch (e->state) {
-    case 3:
+    case MECH_DOOR_AT_REST:
         if (Mechanism_ActorInBox_8008EC38(obj, 0, &e->unkE) != 0) {
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
-            e->state = 5;
+            e->state = MECH_DOOR_MOVING;
         }
         break;
-    case 5:
+    case MECH_DOOR_MOVING:
         SwingDoor_SetModelAngle_8008F3E8(e, obj->model);
         e->unk6 += 0x20;
         if (e->unk6 == 0xC0) {
@@ -157,19 +157,19 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
             SwingDoor_RotateBox_8008EDDC(obj, e->unk8, 2);
 
             if (e->type == 1) {
-                e->state = 0;
+                e->state = MECH_DOOR_MOVED;
             } else {
                 e->state = 1;
             }
         }
         break;
-    case 0:
+    case MECH_DOOR_MOVED:
         if (Mechanism_ActorInBox_8008EC38(obj, 0, &e->unkE) == 0) {
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
-            e->state = 2;
+            e->state = MECH_DOOR_RETURNING;
         }
         break;
-    case 2:
+    case MECH_DOOR_RETURNING:
         SwingDoor_SetModelAngle_8008F3E8(e, obj->model);
         e->unk6 -= 0x20;
         if (e->unk6 == 0x340) {
@@ -180,7 +180,7 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
             SwingDoor_RotateBox_8008EDDC(obj, e->unk8, 5);
 
             if (e->type == 1) {
-                e->state = 3;
+                e->state = MECH_DOOR_AT_REST;
             } else {
                 e->state = 4;
             }
@@ -365,10 +365,10 @@ s32 RiseOnActor_Init_8008F040(Mechanism *e) {
         }
 
         if (e->unkC != 0) {
-            e->state = 0;
+            e->state = MECH_DOOR_MOVED;
             e->unk6 = obj->sizeY;
         } else {
-            e->state = 3;
+            e->state = MECH_DOOR_AT_REST;
             e->unk6 = 0;
         }
     } else if (e->unkC == 0) {
@@ -399,12 +399,12 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
     // type 1 states: 3 down, waits for an actor in the unkE/unk10 area; 5 rising (y -= 0x20; y grows down); 0 risen and hidden
     // (areaMask 0), waits for the area to empty; 2 lowering (y += 0x20). Other types: 4 down, 1 risen, and this handler never leaves 1/4
     switch (e->state) {
-    case 3:
+    case MECH_DOOR_AT_REST:
         if (Mechanism_ActorInBox_8008EC38(obj, 1, &e->unkE) != 0) {
-            e->state = 5;
+            e->state = MECH_DOOR_MOVING;
         }
         break;
-    case 5:
+    case MECH_DOOR_MOVING:
         e->unk6 += 0x20;
         if (e->unk6 == 0x80) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
@@ -414,7 +414,7 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
             e->unk6 = obj->sizeY;
 
             if (e->type == 1) {
-                e->state = 0;
+                e->state = MECH_DOOR_MOVED;
             } else {
                 e->state = 1;
             }
@@ -430,16 +430,16 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
             }
         }
         break;
-    case 0:
+    case MECH_DOOR_MOVED:
         if (Mechanism_ActorInBox_8008EC38(obj, 1, &e->unkE) == 0) {
-            e->state = 2;
+            e->state = MECH_DOOR_RETURNING;
 
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
         }
         break;
-    case 2:
+    case MECH_DOOR_RETURNING:
         e->unk6 -= 0x20;
         if (e->unk6 == (obj->sizeY / 32 - 4) * 32) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
@@ -449,7 +449,7 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
             e->unk6 = 0;
 
             if (e->type == 1) {
-                e->state = 3;
+                e->state = MECH_DOOR_AT_REST;
             } else {
                 e->state = 4;
             }
@@ -685,7 +685,7 @@ s32 SlideDoor_Init_8008F800(Mechanism *e) {
     }
 
     if (e->type == 1) {
-        e->state = 3;
+        e->state = MECH_DOOR_AT_REST;
         e->unk6 = 0;
     } else if (e->unkC == 0) {
         e->state = 4;
@@ -710,12 +710,12 @@ s32 SlideDoor_Update_8008F9B4(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     // type 1 states: 3 at rest, waits for an actor in the unkE/unk10 area; 5 sliding (unk6 += 0x20 up to unk12); 0 slid, waits for the area to empty; 2 sliding back. Other types: 4 at rest, 1 slid, and this handler never leaves 1/4
     switch (e->state) {
-    case 3:
+    case MECH_DOOR_AT_REST:
         if (Mechanism_ActorInBox_8008EC38(obj, 2, &e->unkE) != 0) {
-            e->state = 5;
+            e->state = MECH_DOOR_MOVING;
         }
         break;
-    case 5:
+    case MECH_DOOR_MOVING:
         e->unk6 += 0x20;
         if (e->unk6 == 0x40) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
@@ -725,7 +725,7 @@ s32 SlideDoor_Update_8008F9B4(Mechanism *e) {
             e->unk6 = e->unk12;
 
             if (e->type == 1) {
-                e->state = 0;
+                e->state = MECH_DOOR_MOVED;
             } else {
                 e->state = 1;
             }
@@ -737,16 +737,16 @@ s32 SlideDoor_Update_8008F9B4(Mechanism *e) {
             SlideDoor_Move_8008FBB0(obj, e->unk8, 0x20);
         }
         break;
-    case 0:
+    case MECH_DOOR_MOVED:
         if (Mechanism_ActorInBox_8008EC38(obj, 2, &e->unkE) == 0) {
-            e->state = 2;
+            e->state = MECH_DOOR_RETURNING;
 
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
         }
         break;
-    case 2:
+    case MECH_DOOR_RETURNING:
         e->unk6 -= 0x20;
         if (e->unk6 == (e->unk12 / 32 - 2) * 32) {
             RoomObj_PlaySurfaceSE_8008EBC4(obj);
@@ -756,7 +756,7 @@ s32 SlideDoor_Update_8008F9B4(Mechanism *e) {
             e->unk6 = 0;
 
             if (e->type == 1) {
-                e->state = 3;
+                e->state = MECH_DOOR_AT_REST;
             } else {
                 e->state = 4;
             }
