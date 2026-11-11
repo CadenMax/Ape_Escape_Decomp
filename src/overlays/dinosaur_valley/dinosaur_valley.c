@@ -316,7 +316,7 @@ void ZakoAI_Type04_LookForSpike_8013D8AC(Zako *z) {
     }
 
     if (sight & 2) {
-        z->state = 6;
+        z->state = ZAKO_T04_STATE_TURN_ABOUT;
         z->anim = 4;
         flags = z->flags.w;
         frame = z->animTable[4].start;
@@ -386,7 +386,7 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
             ZakoAI_Type04_LookForSpike_8013D8AC(obj);
         }
         break;
-    case 6:
+    case ZAKO_T04_STATE_TURN_ABOUT:
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
             t = -obj->dir.vx;
             negVz = -obj->dir.vz;
@@ -1048,7 +1048,7 @@ void ZakoAI_Type00_Circle_8013F144(Zako *z) {
 void ZakoAI_Type00_CheckSwoop_8013F26C(Zako *e) {
     if ((e->state - 2) >= 2U) {
         if (Player_WithinXZ_80057114(e->homeX, e->homeZ, e->areaRadius) != 0) {
-            e->state = 2;
+            e->state = ZAKO_T00_STATE_SWOOP_WINDUP;
             e->anim = 2;
             e->animFrame = e->animTable[2].start;
             Obj_PlaySE_80055424(e, 0xB3);
@@ -1130,11 +1130,11 @@ void ZakoAI_Type00_Swoop_8013F484(Zako *z, s16 unused1, s16 unused2, s16 unused3
     Obj_ApplyVelocity_80055510(z);
 
     if (ZakoAI_Type00_IsSpikeInGrab_8013F3A4(z) != 0) {
-        z->state = 4;
+        z->state = ZAKO_T00_STATE_GRAB;
         z->orbitAngle = 0;
         z->flags.w |= 1;
     } else if (groundY < z->posY - 0x1B4) {
-        z->state = 4;
+        z->state = ZAKO_T00_STATE_GRAB;
         z->flags.w &= ~1;
     }
 
@@ -1143,8 +1143,8 @@ void ZakoAI_Type00_Swoop_8013F484(Zako *z, s16 unused1, s16 unused2, s16 unused3
 
 void ZakoAI_Type00_UpdateCarry_8013F5FC(Zako *z) {
     if (z->flags.w & 1) {
-        if ((z->state == 7) && (ZakoAI_Type00_IsStickShaken_8013D000() != 0)) {
-            z->state = 1;
+        if ((z->state == ZAKO_T00_STATE_CARRY) && (ZakoAI_Type00_IsStickShaken_8013D000() != 0)) {
+            z->state = ZAKO_T00_STATE_CIRCLE;
             z->anim = 0;
             z->flags.w &= ~1;
             z->animFrame = z->animTable[0].start;
@@ -1178,24 +1178,24 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
     }
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T00_STATE_CIRCLE:
         ZakoAI_Type00_Circle_8013F144(obj);
 
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             ZakoAI_Type00_CheckSwoop_8013F26C(obj);
         }
         break;
-    case 2:
+    case ZAKO_T00_STATE_SWOOP_WINDUP:
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 3;
+            obj->state = ZAKO_T00_STATE_SWOOP;
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
         }
         break;
-    case 3:
+    case ZAKO_T00_STATE_SWOOP:
         ((void (*)(Zako *))ZakoAI_Type00_Swoop_8013F484)(obj);
         break;
-    case 4:
+    case ZAKO_T00_STATE_GRAB:
         ZakoAI_Type00_FlapSE_8013F100(obj);
 
         if (ZakoAI_Type00_IsSpikeInGrab_8013F3A4(obj) != 0) {
@@ -1204,20 +1204,20 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
         }
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 5;
+            obj->state = ZAKO_T00_STATE_RISE;
             obj->anim = 4;
             obj->animFrame = obj->animTable[4].start;
         }
         break;
-    case 5:
+    case ZAKO_T00_STATE_RISE:
         obj->posY -= 0x32;
         if (obj->posY - 0x1F4 < obj->homeY - 0x334) {
             if (obj->flags.w & 1) {
-                obj->state = 7;
+                obj->state = ZAKO_T00_STATE_CARRY;
                 obj->anim = 1;
                 obj->animFrame = obj->animTable[1].start;
             } else {
-                obj->state = 6;
+                obj->state = ZAKO_T00_STATE_MISSED;
                 obj->anim = 3;
                 obj->animFrame = obj->animTable[3].start;
             }
@@ -1225,18 +1225,18 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
 
         ZakoAI_Type00_FlapSE_8013F100(obj);
         break;
-    case 6:
+    case ZAKO_T00_STATE_MISSED:
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 1;
+            obj->state = ZAKO_T00_STATE_CIRCLE;
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
         }
         break;
-    case 7:
+    case ZAKO_T00_STATE_CARRY:
         ZakoAI_Type00_FlapSE_8013F100(obj);
 
         if (Zako_MoveToPoint_80055738(obj, -0xEC2, obj->homeY, 0x731, 0x2C) != 0) {
-            obj->state = 8;
+            obj->state = ZAKO_T00_STATE_RELEASE;
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
             obj->flags.w &= ~1;
@@ -1245,12 +1245,12 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
             Obj_ApplyVelocity_80055510(obj);
         }
         break;
-    case 8:
+    case ZAKO_T00_STATE_RELEASE:
         obj->posY += obj->velY;
         obj->velY -= 5;
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 1;
+            obj->state = ZAKO_T00_STATE_CIRCLE;
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
         }

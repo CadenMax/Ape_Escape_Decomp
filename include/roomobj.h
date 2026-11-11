@@ -321,10 +321,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 //  - exp-r27-swing3f, room 0x3F, SwingDoor entries 1 and 2: placed at (0, -4096, 5000), then (0, -3072, 2048) (where the
 //    scene has him); unk6 (the swing angle, code) 0 -> 1056 -> 0, the room objects' flags 0x8001 while moving and 0x1
 //    otherwise. The screenshots do not show the doors.
-// Ticks below: SlideDoor and RiseOnActor (the same in both), then SwingDoor. Their other types' 4 and 1 (moved by
-// Mechanism_Trigger_8008FD10, code) stay numbers. From the code, a type-101 entry also passes through 5 and 2 when
-// Mechanism_Trigger_8008FD10 moves it (5 toward its moved end, 2 back), so the shared case labels keep these meanings;
-// no type-101 entry was seen moving.
+// Ticks below: SlideDoor and RiseOnActor (the same in both), then SwingDoor. From the code, a type-101 entry also
+// passes through 5 and 2 when Mechanism_Trigger_8008FD10 moves it (5 toward its moved end, 2 back), so the shared case
+// labels keep these meanings; round 28 saw one do so (below).
 #define MECH_DOOR_MOVED 0               // 47-402 and 85-402: held at the moved end (unk6 512, y -4096, unk6 1056) while
                                         // Spike stayed in the area
 #define MECH_DOOR_RETURNING 2           // 403-436 and 403-469: from the first row after Spike was placed outside, back to
@@ -332,6 +331,19 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define MECH_DOOR_AT_REST 3             // at load, until Spike was placed in the area, and again from 437 / 470 to the end (702)
 #define MECH_DOOR_MOVING 5              // 13-46 and 13-84: from the first row after Spike was placed in the area, unk6 0 -> 512
                                         // (y -3584 -> -4096) and 0 -> 1024 (1056 on the first row of 0)
+// Round 28: the other types' resting states, seen on a type-101 entry (exp-r28-door0e: room 0x0E, RiseOnActor entry 1,
+// whose unkC-linked floor switch is entry 7; one record row per VSync, rows 3-622 (the run stopped there on a
+// controller timeout); Spike placed 100 above the switch's room object at VSync 10 and 400 to its side (+x) at VSync
+// 300; cookies held at 5, no pad input, screenshots every 10 VSyncs, camera not held). Entry 1: 4 at load to 26; 5 from
+// 27 (the row the switch read 1) to 95, its room object's y from -2048 to -3072 (reached at 94) and unk6 0 -> 1024; 1
+// 96-302; 2 from 303 (the row the switch read 0 again) to 368, y back to -2048 (reached at 367); 4 from 369 to the end.
+// Entry 2 (type 101, its switch never pressed) read 4 and entry 3 (type 101, 1 at load) read 1 throughout. From the code
+// only Mechanism_Trigger_8008FD10 (a switch, signal or other entry naming it) moves them on.
+#define MECH_DOOR_WAIT_AT_REST 4        // at the start position until triggered (entry 1 at y -2048, rows 3-26 and 369-622;
+                                        // a doorway shut by a stone door in the screenshot at 402)
+#define MECH_DOOR_WAIT_MOVED 1          // at the moved end until triggered again (entry 1 at y -3072, unk6 1024, 96-302; an
+                                        // open doorway in the screenshot at 152, and a stone door part way down it at 342,
+                                        // in MECH_DOOR_RETURNING)
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

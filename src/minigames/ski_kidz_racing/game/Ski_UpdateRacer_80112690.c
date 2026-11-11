@@ -1273,13 +1273,13 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
 
                     if (pl >= 0 && !(D_801403F8_raceFlags & SKI_RACE_MATCH_RACE)) {
                         D_80140384_lastLapTime = *(SkiTime *)&o->lapSeconds;
-                        D_801403F8_raceFlags |= 6;
+                        D_801403F8_raceFlags |= (SKI_RACE_LAP_DONE | SKI_RACE_PLAYER_LAP_DONE);
                     } else {
                         if (pl >= 0 && !(o->flags & 0x6000)) {
                             Ski_PlayPlayerSE_8011E8FC(pl, 6);
                         }
 
-                        D_801403F8_raceFlags |= 2;
+                        D_801403F8_raceFlags |= SKI_RACE_LAP_DONE;
                     }
 
                     o->lapTicks = 0;

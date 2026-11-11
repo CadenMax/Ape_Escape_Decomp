@@ -106,8 +106,8 @@ void Ski_UpdateRanking_80104280(s32 unused) {
     }
 
     flags = D_801403F8_raceFlags;
-    if (flags & 2) {
-        D_801403F8_raceFlags = flags & ~2;
+    if (flags & SKI_RACE_LAP_DONE) {
+        D_801403F8_raceFlags = flags & ~SKI_RACE_LAP_DONE;
 
         if (flags & SKI_RACE_TIME_TRIAL) {
             mine = 0;
@@ -158,9 +158,9 @@ void Ski_UpdateRanking_80104280(s32 unused) {
 
     D_80142B18_lapTimes[D_80140346_curLap] = D_80140384_lastLapTime;
 
-    if (D_801403F8_raceFlags & 4) {
+    if (D_801403F8_raceFlags & SKI_RACE_PLAYER_LAP_DONE) {
         D_80140428_lapFlash[D_80140346_curLap] = 0x100;
-        D_801403F8_raceFlags &= ~4;
+        D_801403F8_raceFlags &= ~SKI_RACE_PLAYER_LAP_DONE;
 
         if (!(D_80141E30_racers[D_80140380_player1Char].flags & 0x6000)) {
             if (++D_80140346_curLap >= D_801403B8_lapCount) {

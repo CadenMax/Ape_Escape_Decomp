@@ -812,16 +812,38 @@ extern SkiTime D_80179D68_fastestLapTimes[];
 // (Ski_UpdateRanking_80104280 sets it once the racer in rankOrder[2], third place, has finished), the unfinished player
 // got racer flag 0x2000, the HUD froze with the "5th" banner, and the race left for the GAME MENU 253 VSyncs later. The ranking stops updating while it is set.
 #define SKI_RACE_CALLED 0x8
+// Round 28 (experiments/runtime/evidence/exp-r28-ski-lap5: the deciding-race scene, one record row per VSync, rows 6
+// to 1719; stick input only, written into MINI1's own pad buffer just before Ski_StartFrame_8011FADC reads it, both
+// sticks up and tilted sideways every 4 VSyncs to follow CPU racer 4's path from exp-r27-ski-push; no other RAM write;
+// a write watch on raceFlags). The player's racer crossed the lap line once: the watch logged the store at pc
+// 0x801156C8 (Ski_UpdateRacer_80112690's lap code) writing 0x46 at tick 1466, then Ski_UpdateRanking_80104280 writing
+// 0x44 (pc 0x801046B0) and 0x40 (pc 0x801049D0) in the same tick; the record's first row with the player's lap 1 is
+// 1467, where curLap went 0 -> 1 and lapFlash[0] read 255. Each CPU racer's lap (ticks 562, 611, 703, 789, 1561, 1676,
+// the record's lap counters going up on the next row each time) wrote 0x42 at the same pc and 0x40 at 0x801046B0, and
+// never 0x4. Neither bit was set on any record row (both cleared in the same frame). Screenshots: 1447 the HUD's
+// "LAP TIME" list with one time (39.160) and the player at 1/4; 1487 the list with 39.582 then 0.377, the player at 2/4.
+// From the code: 0x2 is set at every lap a racer completes and makes the ranking re-sort the time-trial times; 0x4 only
+// for the player's racer outside Match Race, and moves the lap list on (lapFlash, curLap).
+#define SKI_RACE_LAP_DONE 0x2
+#define SKI_RACE_PLAYER_LAP_DONE 0x4
 #define SKI_RACE_REPLAY_HUD 0x100
 #define SKI_RACE_CAMERA_MODE_CHANGED 0x200
 #define SKI_RACE_MATCH_RACE 0x400
 
 // D_8014040C_options (MINI1): the option rows toggle these bits, and each row prints the first of its two strings
 // only while the bit is set ("Vibration ON 1P" / "Vibration OFF 1P", "Stereo" / "Monaural", "Vibration ON 2P" /
-// "Vibration OFF 2P"; decoded from MINI1.EXE). 0xF00 stays a number.
+// "Vibration OFF 2P"; decoded from MINI1.EXE). 0x200, 0x400 and 0x800 stay numbers (0x100: round 28, below).
 #define SKI_OPTION_VIBRATION_1P 0x1
 #define SKI_OPTION_STEREO 0x2
 #define SKI_OPTION_VIBRATION_2P 0x80
+// Round 28 (experiments/runtime/evidence/exp-r28-ski-pad: the deciding-race scene, 120 VSyncs, no input and no RAM
+// write; an exec watch at 0x8011F990, right after Ski_UpdatePads_8011F930's PadGetState call, and a write watch on
+// options): in every one of the 120 frames, PadGetState returned 6 (Sony's PadStateStable) for the first pad and the
+// store at 0x8011FA24 then wrote options | 0x100 (0xE183 after the clear to 0xE083); for the second pad it returned 0
+// (PadStateDiscon) and nothing was stored. From the code the bit is cleared every frame and set again only on that
+// return, so it reads "pad 1 is connected and stable"; the matching bits for FindCTP1 (0x200) and for pad 2 (0x400,
+// 0x800) were not seen set.
+#define SKI_OPTION_PAD1_STABLE 0x100
 // Round 25. From the code: Ski_Main_801200C0 (at load) and Ski_RunMode_80121244 (after a race, when the player's racer flags have 0x6000) set
 // 0x4000 and 0x8000 together when every course's best rank (D_801404D0_courseRanks) is under 9, and 0x2000 when every
 // one is 0. A rank is stored | 8 while 0x4000 is clear and Ski_ResetRecords_8012353C starts each at 0xC, so before

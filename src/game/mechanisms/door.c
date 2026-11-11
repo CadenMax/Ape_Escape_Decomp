@@ -122,11 +122,11 @@ s32 SwingDoor_Init_8008E6A0(Mechanism *e) {
             e->unk6 = 0;
         }
     } else if (e->unkC == 0) {
-        e->state = 4;
+        e->state = MECH_DOOR_WAIT_AT_REST;
         e->unk6 = 0;
     } else {
         SwingDoor_RotateBox_8008EDDC(obj, e->unk8, 2);
-        e->state = 1;
+        e->state = MECH_DOOR_WAIT_MOVED;
         e->unk6 = 0x400;
         SwingDoor_SetModelAngle_8008F3E8(e, obj->model);
     }
@@ -159,7 +159,7 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
             if (e->type == 1) {
                 e->state = MECH_DOOR_MOVED;
             } else {
-                e->state = 1;
+                e->state = MECH_DOOR_WAIT_MOVED;
             }
         }
         break;
@@ -182,15 +182,15 @@ s32 SwingDoor_Update_8008E9EC(Mechanism *e) {
             if (e->type == 1) {
                 e->state = MECH_DOOR_AT_REST;
             } else {
-                e->state = 4;
+                e->state = MECH_DOOR_WAIT_AT_REST;
             }
 
             e->unk6 = 0;
             obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
         }
         break;
-    case 1:
-    case 4:
+    case MECH_DOOR_WAIT_MOVED:
+    case MECH_DOOR_WAIT_AT_REST:
         break;
     }
 
@@ -372,10 +372,10 @@ s32 RiseOnActor_Init_8008F040(Mechanism *e) {
             e->unk6 = 0;
         }
     } else if (e->unkC == 0) {
-        e->state = 4;
+        e->state = MECH_DOOR_WAIT_AT_REST;
         e->unk6 = 0;
     } else {
-        e->state = 1;
+        e->state = MECH_DOOR_WAIT_MOVED;
         e->unk6 = obj->sizeY;
 
         if (obj->model >= 0) {
@@ -416,7 +416,7 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
             if (e->type == 1) {
                 e->state = MECH_DOOR_MOVED;
             } else {
-                e->state = 1;
+                e->state = MECH_DOOR_WAIT_MOVED;
             }
 
             if (obj->model >= 0) {
@@ -451,7 +451,7 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
             if (e->type == 1) {
                 e->state = MECH_DOOR_AT_REST;
             } else {
-                e->state = 4;
+                e->state = MECH_DOOR_WAIT_AT_REST;
             }
         } else {
             obj->y += 0x20;
@@ -461,8 +461,8 @@ s32 RiseOnActor_Update_8008F19C(Mechanism *e) {
             }
         }
         break;
-    case 1:
-    case 4:
+    case MECH_DOOR_WAIT_MOVED:
+    case MECH_DOOR_WAIT_AT_REST:
         break;
     }
 
@@ -688,10 +688,10 @@ s32 SlideDoor_Init_8008F800(Mechanism *e) {
         e->state = MECH_DOOR_AT_REST;
         e->unk6 = 0;
     } else if (e->unkC == 0) {
-        e->state = 4;
+        e->state = MECH_DOOR_WAIT_AT_REST;
         e->unk6 = 0;
     } else {
-        e->state = 1;
+        e->state = MECH_DOOR_WAIT_MOVED;
 
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].areaMask = 0;
@@ -727,7 +727,7 @@ s32 SlideDoor_Update_8008F9B4(Mechanism *e) {
             if (e->type == 1) {
                 e->state = MECH_DOOR_MOVED;
             } else {
-                e->state = 1;
+                e->state = MECH_DOOR_WAIT_MOVED;
             }
 
             if (obj->model >= 0) {
@@ -758,14 +758,14 @@ s32 SlideDoor_Update_8008F9B4(Mechanism *e) {
             if (e->type == 1) {
                 e->state = MECH_DOOR_AT_REST;
             } else {
-                e->state = 4;
+                e->state = MECH_DOOR_WAIT_AT_REST;
             }
         } else {
             SlideDoor_Move_8008FBB0(obj, e->unk8, -0x20);
         }
         break;
-    case 1:
-    case 4:
+    case MECH_DOOR_WAIT_MOVED:
+    case MECH_DOOR_WAIT_AT_REST:
         break;
     }
 

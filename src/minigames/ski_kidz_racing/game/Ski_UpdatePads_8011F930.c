@@ -30,7 +30,7 @@ void Ski_UpdatePads_8011F930(void) {
             PadSetAct(k, &D_80179C28_padAct[i].unk1, 3);
             D_801404F8_padState[i] = 2;
         } else if (r == PadStateStable) {
-            D_8014040C_options |= 0x100 << (i * 2);
+            D_8014040C_options |= SKI_OPTION_PAD1_STABLE << (i * 2);
 
             switch (D_801404F8_padState[i]) {
             case 0:
