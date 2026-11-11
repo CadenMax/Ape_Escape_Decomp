@@ -274,7 +274,7 @@ void ZakoAI_Type29_FaceAlongPath_8013D454(Zako *z) {
 void ZakoAI_Type29_Restart_8013D4A8(Zako *z) {
     z->pathIdx = 2;
     z->turnLeft = 0;
-    z->state = 2;
+    z->state = ZAKO_T29_STATE_TO_STOP;
 }
 
 // A path-following carrier. Like 030000's Type 0x0B it writes a ride point to D_800E7860_zakoGen, but at its own x/z and rootTrans y - 0xAA (Type 0x0B's is 150 behind it, y - 0xB4). It waits for the ZAKO generator trigger D_800E78A2_zakoGenTrigger (set by Zako_TriggerGenerator; callers include Mechanism_GeneratorTriggerUpdate), stops on reaching path point 2 (pathIdx then 3) until Spike is aboard, then follows the path to its last point and heads back to point 2.
@@ -293,7 +293,7 @@ void ZakoAI_Type29_Update_8013D4BC(Zako *obj) {
             obj->homeY = obj->posY -= 0x64;
         }
 
-        obj->state = 1;
+        obj->state = ZAKO_T29_STATE_WAIT_TRIGGER;
         obj->flags.w &= ~ZAKO_FLAG_PATH_BACK;
         D_800EC410_game.roomObjs[obj->roomObj].sizeX = 0xFA;
         D_800EC410_game.roomObjs[obj->roomObj].sizeZ = 0xFA;
@@ -303,34 +303,34 @@ void ZakoAI_Type29_Update_8013D4BC(Zako *obj) {
     }
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T29_STATE_WAIT_TRIGGER:
         if (D_800E78A2_zakoGenTrigger == 1) {
-            obj->state = 2;
+            obj->state = ZAKO_T29_STATE_TO_STOP;
             Obj_Countdown_800558AC(obj, 0x28);
         }
         break;
-    case 2:
+    case ZAKO_T29_STATE_TO_STOP:
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             if (Zako_FollowPath_800585F0(obj, ZakoAI_Type29_AnimSineSpeed_8013D2B8(obj, 0x34, 8), 0, 0) != 0 && obj->pathIdx == 3) {
-                obj->state = 3;
+                obj->state = ZAKO_T29_STATE_WAIT_RIDER;
                 ZakoAI_Type29_FaceAlongPath_8013D454(obj);
             }
 
             Obj_ApplyVelocity_80055510(obj);
         }
         break;
-    case 3:
+    case ZAKO_T29_STATE_WAIT_RIDER:
         if (ZakoAI_Type29_IsSpikeAboard_8013D3FC(obj) != 0) {
-            obj->state = 4;
+            obj->state = ZAKO_T29_STATE_BOARDED;
             Obj_Countdown_800558AC(obj, 0x1E);
         }
         break;
-    case 4:
+    case ZAKO_T29_STATE_BOARDED:
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
-            obj->state = 5;
+            obj->state = ZAKO_T29_STATE_CARRY;
         }
         break;
-    case 5:
+    case ZAKO_T29_STATE_CARRY:
         Zako_FollowPath_800585F0(obj, ZakoAI_Type29_AnimSineSpeed_8013D2B8(obj, 0x34, 8), 0, 0);
 
         if (obj->pathIdx == 0) {
@@ -1200,7 +1200,7 @@ void ZakoAI_Type71_Wreck_8013FCB4(Zako *z) {
     Zako_SetTypeModel_80052058(z, 0x82);
     Collision_Remove_80072078((void *)z->hit[0]);
     Target_Remove_8007CE24(&D_801438A8_type71Target);
-    z->state = 6;
+    z->state = ZAKO_T71_STATE_DEFEATED;
     z->velY = 0;
 }
 
@@ -1300,40 +1300,40 @@ void ZakoAI_Type71_Update_8013FFA8(Zako *a) {
         case 1:
             if (Player_WithinXZ_80057114(a->posX, a->posZ, 0x800)) {
                 ZakoAI_Type71_SetCamFlag_8013D0AC();
-                a->state = 5;
+                a->state = ZAKO_T71_STATE_RISE;
             }
             break;
-        case 2:
+        case ZAKO_T71_STATE_WAIT_RAISED:
             if (D_80143898_childrenCleared) {
-                a->state = 3;
+                a->state = ZAKO_T71_STATE_DROP;
                 a->size = 12;
             }
             break;
-        case 3:
+        case ZAKO_T71_STATE_DROP:
             a->velY += 3;
             a->posY += a->velY;
             if (a->posY > a->homeY) {
                 a->posY = a->homeY;
                 a->velY = 0;
-                a->state = 4;
+                a->state = ZAKO_T71_STATE_LOWERED;
                 Obj_Countdown_800558AC(a, 150);
                 Obj_PlaySE_80055424(a, 0xB7);
                 ZakoAI_Type71_SetCamFlag_8013D0AC();
                 Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
             }
             break;
-        case 4:
+        case ZAKO_T71_STATE_LOWERED:
             if (!ZakoAI_Type71_CheckSpikeHit_8013FD00(a) && !Obj_Countdown_800558AC(a, -1)) {
-                a->state = 5;
+                a->state = ZAKO_T71_STATE_RISE;
             }
             break;
-        case 5: {
+        case ZAKO_T71_STATE_RISE: {
             s32 bottom;
             a->velY -= 2;
             a->posY += a->velY;
             bottom = a->homeY - 2000;
             if (a->posY < bottom) {
-                a->state = 2;
+                a->state = ZAKO_T71_STATE_WAIT_RAISED;
                 a->posY = bottom;
                 D_80143898_childrenCleared = 0;
                 a->size = 0;
@@ -1341,7 +1341,7 @@ void ZakoAI_Type71_Update_8013FFA8(Zako *a) {
             }
             break;
         }
-        case 6:
+        case ZAKO_T71_STATE_DEFEATED:
             if (a->posY > a->homeY - 2000) {
                 a->velY -= 2;
                 a->posY += a->velY;
@@ -2354,7 +2354,7 @@ s32 Mechanism_ProximityRiseInit_801422FC(Mechanism *e) {
     obj->baseZ = obj->z;
 
     if (e->unkA == 0) {
-        e->state = 0;
+        e->state = PROXIMITYRISE_WAIT;
         e->unk6 = 0;
         e->unk8 = 0;
         idx = obj->model;
@@ -2365,7 +2365,7 @@ s32 Mechanism_ProximityRiseInit_801422FC(Mechanism *e) {
         e->unkE = obj->sizeX * 2;
         e->unk10 = obj->sizeZ + 0x200;
     } else {
-        e->state = 6;
+        e->state = PROXIMITYRISE_RAISED_FINAL;
         idx = obj->model;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
@@ -2383,14 +2383,14 @@ s32 Mechanism_ProximityRiseUpdate_801423F8(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
     switch (e->state) {
-    case 0:
+    case PROXIMITYRISE_WAIT:
         if (Mechanism_PlayerNearBase_801426D4(obj, (UnkArg1 *)&e->unkE) != 0) {
-            e->state = 1;
+            e->state = PROXIMITYRISE_RISING;
             e->unk6 = 0;
         }
         break;
-    case 1:
-    case 5:
+    case PROXIMITYRISE_RISING:
+    case PROXIMITYRISE_RISING_AGAIN:
         if (e->unk6 == 0) {
             Sound_PlaySEAt_80087AF8(0xAD, (Vec3u *)obj);
         }
@@ -2400,10 +2400,10 @@ s32 Mechanism_ProximityRiseUpdate_801423F8(Mechanism *e) {
             e->unk6 = obj->sizeY;
             e->unk8 = 0x2000;
 
-            if (e->state == 5) {
-                e->state = 6;
+            if (e->state == PROXIMITYRISE_RISING_AGAIN) {
+                e->state = PROXIMITYRISE_RAISED_FINAL;
             } else {
-                e->state = 2;
+                e->state = PROXIMITYRISE_RAISED;
             }
 
             if (obj->model < 0) {
@@ -2423,16 +2423,16 @@ s32 Mechanism_ProximityRiseUpdate_801423F8(Mechanism *e) {
             D_800B4E24_roomModels[obj->model].frame = e->unk8;
         }
         break;
-    case 2:
+    case PROXIMITYRISE_RAISED:
         if (Mechanism_PlayerNearBase_801426D4(obj, (UnkArg1 *)&e->unkE) == 0) {
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
             }
 
-            e->state = 3;
+            e->state = PROXIMITYRISE_LOWERING;
         }
         break;
-    case 3:
+    case PROXIMITYRISE_LOWERING:
         if (e->unk6 == obj->sizeY) {
             Sound_PlaySEAt_80087AF8(0xAD, (Vec3u *)obj);
         }
@@ -2442,9 +2442,9 @@ s32 Mechanism_ProximityRiseUpdate_801423F8(Mechanism *e) {
             e->unk6 = 0;
 
             if (obj->z < D_800EC2CC_playerPosZ) {
-                e->state = 4;
+                e->state = PROXIMITYRISE_PASSED;
             } else {
-                e->state = 0;
+                e->state = PROXIMITYRISE_WAIT;
             }
         } else {
             obj->y += 0x40;
@@ -2458,8 +2458,8 @@ s32 Mechanism_ProximityRiseUpdate_801423F8(Mechanism *e) {
             D_800B4E24_roomModels[obj->model].frame = e->unk8;
         }
         break;
-    case 4:
-    case 6:
+    case PROXIMITYRISE_PASSED:
+    case PROXIMITYRISE_RAISED_FINAL:
         break;
     }
 

@@ -376,6 +376,27 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // went from -1983 to -1090 at 317 and back to -1983 by 349 (again 417-479; from
                                         // the code Player_SetPush_80066F4C); entry 2 from 317, his x then -1090 (317-444,
                                         // 447-502)
+// Mechanism_ProximityRiseUpdate_801423F8's Mechanism.state (Dexter's Island, bns.06B800), round 30
+// (exp-r30-prox1b): room 0x1B, entry 0 (room object 9 at (0, -2560, 2048), size (512, 1024, 64), 0 at load), the
+// handler's entries read from RAM; Spike placed at (0, -2700, 1700) at VSync 20, (0, -2700, -1000) at 300, (0, -2700,
+// 1700) at 600 and (0, -2700, 3500) at 900; cookies held at 5, no pad input, camera not held (the screenshots do not
+// show it clearly). One record row per VSync, 3-1202. y grows downward; unk6 counts the rise, 64 each second VSync.
+#define PROXIMITYRISE_WAIT 0            // y -2560: 3-23 and 337-603 (Spike at z -1000 from 303)
+#define PROXIMITYRISE_RISING 1          // 24-57 and 604-637 (34 each), from the row after Spike was first at z 1700: y
+                                        // -2560 -> -3584, unk6 0 -> 1024
+#define PROXIMITYRISE_RAISED 2          // 58-302 and 638-903 at y -3584, while Spike stayed at z 1700
+#define PROXIMITYRISE_LOWERING 3        // 303-336 and 904-936 (Spike first at z -1000 on 303, at z 3500 on 903): y -3584 ->
+                                        // -2560; then
+                                        // PROXIMITYRISE_WAIT with him at z -1000, PROXIMITYRISE_PASSED with him at z 3500
+                                        // (from the code: whether his z is past its room object's z, 2048)
+#define PROXIMITYRISE_PASSED 4          // 937-938 at y -2560, Spike at z 3500
+#define PROXIMITYRISE_RISING_AGAIN 5    // 939-970: y -2560 -> -3584 as in PROXIMITYRISE_RISING, then
+                                        // PROXIMITYRISE_RAISED_FINAL. The record does not show what moved it from 4; from
+                                        // the code this handler never sets 5, and Mechanism_Signal_8005B8A0's commands
+                                        // 12 / 13 / 15 move the entry they name from 4 to 5 (type 0x71 sends (13, 0, 0),
+                                        // entry 0, each update in its ZAKO_T71_STATE_DEFEATED)
+#define PROXIMITYRISE_RAISED_FINAL 6    // 971 to the end (1202) at y -3584 with Spike at z 3500; from the code nothing in
+                                        // the handler leaves 6, and its init sets 6 when the entry's unkA is not 0
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

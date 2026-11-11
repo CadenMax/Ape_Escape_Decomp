@@ -1448,7 +1448,7 @@ void ZakoAI_Type52_SwitchAnimAtEnd_8013FD9C(Zako *actor, int animation)
 
 void ZakoAI_Type52_CheckPlayerInArea_8013FDF0(Zako *z) {
     if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {
-        z->state = 2;
+        z->state = ZAKO_T52_STATE_CHARGE;
         z->unkA8 = 0x280;
         z->flags.w = z->flags.w & 0xFFFEFFFF;
     }
@@ -1456,7 +1456,7 @@ void ZakoAI_Type52_CheckPlayerInArea_8013FDF0(Zako *z) {
 
 void ZakoAI_Type52_StopZap_8013FE4C(Zako *self) {
     Zako_SetTypeModel_80052058(self, 0x52);
-    self->state = 6;
+    self->state = ZAKO_T52_STATE_ZAP_END;
     self->anim = 3;
     self->animFrame = self->animTable[3].start;
 }
@@ -1497,7 +1497,7 @@ void ZakoAI_Type52_TurnToPlayer_8013FF1C(Zako *self) {
     }
 
     if (Player_WithinXZ_80057114(self->homeX, self->homeZ, self->searchRadius) == 0) {
-        self->state = 7;
+        self->state = ZAKO_T52_STATE_RETURN;
 
         if (self->anim != 0) {
             self->anim = 3;
@@ -1530,7 +1530,7 @@ s32 ZakoAI_Type52_PastPathPoint1_80140044(Zako *self) {
 
 void ZakoAI_Type52_Charge_801400B0(Zako *e) {
     if (Zako_StepSpeedRamp_80056DE4(e, 0x50, 0, -10) != 0 || ZakoAI_Type52_PastPathPoint1_80140044(e) != 0) {
-        e->state = 3;
+        e->state = ZAKO_T52_STATE_TURN_TO_SPIKE;
         e->orbitAngle = e->heading;
         return;
     }
@@ -1558,7 +1558,7 @@ void ZakoAI_Type52_ReturnToStart_80140150(Zako *self) {
         self->flags.w &= ~ZAKO_FLAG_PATH_BACK;
         self->posX = target->vx;
         self->posZ = target->vz;
-        self->state = 1;
+        self->state = ZAKO_T52_STATE_WAIT;
     } else {
         Zako_SetMoveDir_80055544(self, (s16 *)&delta, 0x14, 0x800);
         Obj_ApplyVelocity_80055510(self);
@@ -1586,7 +1586,7 @@ void ZakoAI_Type52_Init_80140214(Zako *self) {
     }
 
     ZakoAI_Type52_ClearBolts_8013F904();
-    self->state = 1;
+    self->state = ZAKO_T52_STATE_WAIT;
     self->anim = 0;
     self->animFrame = self->animTable[0].start;
     ZakoAI_Type52_RegisterCollider_8013F8A4((s32)self);
@@ -1613,20 +1613,20 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
     ZakoAI_Type52_UpdateCollider_8013F844(obj);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T52_STATE_WAIT:
         ZakoAI_Type52_CheckPlayerInArea_8013FDF0(obj);
         break;
-    case 2:
+    case ZAKO_T52_STATE_CHARGE:
         ZakoAI_Type52_Charge_801400B0(obj);
         break;
-    case 3:
+    case ZAKO_T52_STATE_TURN_TO_SPIKE:
         ZakoAI_Type52_TurnToPlayer_8013FF1C(obj);
 
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             ZakoAI_Type52_MuzzlePos_8013FA90(obj, (Vec3s *)&v);
 
             if (Player_WithinXZ_80057114(v.vx, v.vz, 0x400) != 0) {
-                obj->state = 4;
+                obj->state = ZAKO_T52_STATE_ZAP_WINDUP;
                 obj->anim = 2;
                 obj->animFrame = obj->animTable[2].start;
                 obj->turnSpeed = 5;
@@ -1634,16 +1634,16 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
             }
         }
         break;
-    case 4:
+    case ZAKO_T52_STATE_ZAP_WINDUP:
         ZakoAI_Type52_TurnToPlayer_8013FF1C(obj);
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 5;
+            obj->state = ZAKO_T52_STATE_ZAP;
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
         }
         break;
-    case 5:
+    case ZAKO_T52_STATE_ZAP:
         ZakoAI_Type52_ZapIfPlayerNear_8013FE94(obj);
         ZakoAI_Type52_TurnToPlayer_8013FF1C(obj);
 
@@ -1653,15 +1653,15 @@ void ZakoAI_Type52_Update_801402E8(Zako *obj) {
             }
         }
         break;
-    case 6:
+    case ZAKO_T52_STATE_ZAP_END:
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 3;
+            obj->state = ZAKO_T52_STATE_TURN_TO_SPIKE;
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
             Obj_Countdown_800558AC(obj, 0x3C);
         }
         break;
-    case 7:
+    case ZAKO_T52_STATE_RETURN:
         ZakoAI_Type52_SwitchAnimAtEnd_8013FD9C(obj, 0);
         ZakoAI_Type52_ReturnToStart_80140150(obj);
         ZakoAI_Type52_CheckPlayerInArea_8013FDF0(obj);

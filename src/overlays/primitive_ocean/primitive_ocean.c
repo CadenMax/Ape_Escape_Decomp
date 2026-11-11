@@ -707,7 +707,7 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
 // ---- Zako type 0x1D -------------------------------------------------------
 
 void ZakoAI_Type1D_EnterHitState_8013E3A0(Zako *actor) {
-    actor->state = 3;
+    actor->state = ZAKO_T1D_STATE_FLIPPED;
     actor->anim = 1;
     actor->animFrame = actor->animTable[1].start;
     actor->unkA8 = 0x14;
@@ -730,8 +730,8 @@ void ZakoAI_Type1D_CheckHits_8013E3F4(Zako *z) {
 
     state = z->state;
     switch (state) {
-    case 1:
-    case 2:
+    case ZAKO_T1D_STATE_SIDE_WALK:
+    case ZAKO_T1D_STATE_SIDE_DASH:
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, 100, z->posX, z->posY, z->posZ, z->attack, z->collFlags);
         // fall through
     default:
@@ -741,9 +741,9 @@ void ZakoAI_Type1D_CheckHits_8013E3F4(Zako *z) {
             ZakoAI_Type1D_EnterHitState_8013E3A0(z);
         }
         break;
-    case 3:
-    case 4:
-    case 5:
+    case ZAKO_T1D_STATE_FLIPPED:
+    case ZAKO_T1D_STATE_ON_BACK:
+    case ZAKO_T1D_STATE_RIGHT_ITSELF:
         if ((z->contact >> 28) == CONTACT_HIT_BY_ATTACK) {
             if ((z->flags.b[0] >> 7) == 0) {
                 Zako_TakeHit_80052600(z);
@@ -760,7 +760,7 @@ void ZakoAI_Type1D_Wander_8013E518(Zako *z) {
     s16 vx;
 
     if (Zako_Wander_80055DE0((struct Actor *)z, z->unkA8, 0x400) != 0) {
-        z->state = 2;
+        z->state = ZAKO_T1D_STATE_SIDE_DASH;
     }
 
     D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -841,7 +841,7 @@ void ZakoAI_Type1D_Strafe_8013E6E4(Zako *z) {
             z->posY = Zako_GetGroundY_80056C78(z, 0, 0, 0);
         }
     } else {
-        z->state = 1;
+        z->state = ZAKO_T1D_STATE_SIDE_WALK;
     }
 }
 
@@ -890,33 +890,33 @@ void ZakoAI_Type1D_Update_8013E8B4(Zako *z) {
     ZakoAI_Type1D_CheckHits_8013E3F4(z);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T1D_STATE_SIDE_WALK:
         ZakoAI_Type1D_Wander_8013E518(z);
         break;
-    case 2:
+    case ZAKO_T1D_STATE_SIDE_DASH:
         ZakoAI_Type1D_Strafe_8013E6E4(z);
         break;
-    case 3:
+    case ZAKO_T1D_STATE_FLIPPED:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 4;
+            z->state = ZAKO_T1D_STATE_ON_BACK;
             z->anim = 2;
             z->animFrame = z->animTable[2].start;
         }
         break;
-    case 4:
+    case ZAKO_T1D_STATE_ON_BACK:
         ZakoAI_Type1D_NearSpikeImmune_8013E67C(z);
 
         if (Zako_IsSpikeInBoxXYZ_80057014(z, 0x200) == 0) {
-            z->state = 5;
+            z->state = ZAKO_T1D_STATE_RIGHT_ITSELF;
             z->anim = 3;
             z->animFrame = z->animTable[3].start;
             z->flags.w &= ~0x80;
             z->height = 0x3C;
         }
         break;
-    case 5:
+    case ZAKO_T1D_STATE_RIGHT_ITSELF:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 1;
+            z->state = ZAKO_T1D_STATE_SIDE_WALK;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
             Zako_MoveTowardHome_80055694(z, z->unkA8, 0x400);

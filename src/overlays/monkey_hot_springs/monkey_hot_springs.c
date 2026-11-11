@@ -185,7 +185,7 @@ s32 ZakoAI_Type09_PlayerOutOfRange_8013D520(Zako *z) {
 
 void ZakoAI_Type09_CheckReturnHome_8013D578(Zako *z) {
     if (ZakoAI_Type09_PlayerOutOfRange_8013D520(z) != 0) {
-        z->state = 0xB;
+        z->state = ZAKO_T09_STATE_RETURN_HOME;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
     }
@@ -220,7 +220,7 @@ void ZakoAI_Type09_SlideUntilCrash_8013D5BC(Zako *e) {
     Effect_SpawnRings_800702E4(&pos, (RingEffect *)D_800B1DB0_ringTemplate3, 1, 0, (SVECTOR *)&e->dir.vx);
     Effect_SpawnChunks_80070310(&pos, D_80141164_type09CrashChunks);
     Effect_SpawnChunks_80070310(&pos, &D_80141164_type09CrashChunks[1]);
-    e->state = 8;
+    e->state = ZAKO_T09_STATE_CRASHED;
     e->anim = 8;
     e->animFrame = e->animTable[8].start;
     e->unkA8 = 0x118;
@@ -351,7 +351,7 @@ void ZakoAI_Type09_Knockback_8013DB2C(Zako *z) {
         z->velZ = 0;
         z->velY = 0;
         z->velX = 0;
-        z->state = 7;
+        z->state = ZAKO_T09_STATE_SLIDE;
         z->flags.w = z->flags.w & 0xFFFEFFFF;
         Obj_PlaySE_80055424(z, 0x2B);
 
@@ -533,10 +533,10 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
 
         ZakoAI_Type09_Knockback_8013DB2C(z);
         break;
-    case 7:
+    case ZAKO_T09_STATE_SLIDE:
         ZakoAI_Type09_SlideUntilCrash_8013D5BC(z);
         break;
-    case 8:
+    case ZAKO_T09_STATE_CRASHED:
         ZakoAI_Type09_Skid_8013D4B8(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
@@ -560,7 +560,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 11:
+    case ZAKO_T09_STATE_RETURN_HOME:
         if (z->anim == 0) {
             ZakoAI_Type09_FootstepShake_8013DD04(z, 0x10, 0x38);
 
@@ -578,18 +578,18 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         Obj_ApplyVelocity_80055510(z);
 
         if (Math_InSquareXZ_80056E9C(z->homeX - z->posX, z->homeZ - z->posZ, 200) != 0) {
-            z->state = 20;
+            z->state = ZAKO_T09_STATE_AT_HOME;
         }
 
         ZakoAI_Type09_CheckHit_8013D100(z);
         break;
-    case 20:
+    case ZAKO_T09_STATE_AT_HOME:
         Obj_ApplyVelocity_80055510(z);
         ZakoAI_Type09_CheckHit_8013D100(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
             if (ZakoAI_Type09_PlayerOutOfRange_8013D520(z) != 0) {
-                z->state = 19;
+                z->state = ZAKO_T09_STATE_WAKE_REVERSED;
                 z->anim = 5;
                 z->animFrame = z->animTable[z->anim].start;
                 z->animFrame = z->animTable[z->anim].end - 1;
@@ -600,7 +600,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
             }
         }
         break;
-    case 19:
+    case ZAKO_T09_STATE_WAKE_REVERSED:
         z->animFrame -= 2;
         if (z->animFrame <= z->animTable[z->anim].start) {
             z->state = ZAKO_T09_STATE_WAIT;
