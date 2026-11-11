@@ -269,8 +269,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // cmd 1 ran Mechanism_Trigger_8008FD10 with state 0 -> 1 (room 0x55 entry 1); on type 0x2B (room 0x29 entry 11) it set
 // state 4 -> 5 and played SE 0xB0 (Sound_PlaySEAt_80087AF8) with no Mechanism_Trigger_8008FD10 call; and
 // cmd 2 called Camera_Shake_80048A20 and Zako_TriggerGenerator_80052D0C (rooms 0x29 and 0x33).
-// Commands 0 (an empty case) and 10 (no case) have no effect; 3, 12, 13, 15 and 14 stay numbers: 3 is the same case as 4, and 12/13/15
+// Commands 0 (an empty case) and 10 (no case) have no effect; 3, 13, 15 and 14 stay numbers: 3 is the same case as 4, and 12/13/15
 // are one case too (state 4 -> 5) with one sender each (13 seen sent every 2 VSyncs, 30 times in 60, by the Type71 handler in room 0x1B, exp-r17-sig-1b).
+// 12 was named in round 29 from its one sender, seen in the game (below).
 #define MECH_SIGNAL_TRIGGER 1       // state 0 -> 1, trigger entry unkC, collision off, SE 0x75, bind mesh unk10 (type 0x2B: state 4 -> 5); sent by Monkey_EnterNode_80040DB0 at a node with flag 0x20000
 #define MECH_SIGNAL_SHAKE 2         // state 0 -> 1, timer unk6 = unkA, Camera_Shake_80048A20, Zako_TriggerGenerator_80052D0C; sent by Monkey_EnterNode_80040DB0 at a node with flag 0x40000
 #define MECH_SIGNAL_ADVANCE 4       // state 4 -> 5 or 1 -> 2; sent when the type 0x20 segments are all gone (dark_ruins)
@@ -280,6 +281,16 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define MECH_SIGNAL_SET_STATE_1 8   // state = 1; sent by ZakoAI_Type3C_SignalDefeat_8013E134
 #define MECH_SIGNAL_SET_STATE 9     // state = arg + 1; sent for each floor section by the room 0x56 boss
 #define MECH_SIGNAL_START 11        // state 0 -> 1; sent by ZakoAI_Type56_SignalDefeated_8013E864
+// Round 29, exp-r29-z2c-sig12 (room 0x1C, the Dexter's Island column, zako slot 2: Spike placed at it + (180, 100, 0) at
+// load and, from VSync 20 every 30 VSyncs, re-placed at its attach point 0 + (180, 100, 0) facing it, the Stun Club put in
+// his hand by a RAM write and swung with the right stick up for 4 VSyncs; cookies held at 5; camera held at it +
+// (900, -600, 0) while it was in 3 and 8-10; an exec watch on Mechanism_Signal_8005B8A0 and entry 2 recorded): the
+// column's life went 12 -> 8 -> 4 -> 0 (188, 488, 548), and in ZAKO_T2C_STATE_RISE_AWAY the watch logged one call, at
+// 823, with cmd 12, idx 2, arg 0 and ra 0x8013F76C (in ZakoAI_Type2C_Update_8013F2CC); from the next row the column read
+// y -7938 and entry 2 (a Mechanism_RiseUpdate_80142164 entry, type 39) read 5 instead of 4, its unk6 rising by 32
+// every second VSync to 1728, then 1 from 932 to the end (1304).
+#define MECH_SIGNAL_COLUMN_GONE 12  // state 4 -> 5 (the case shared with 13 and 15, from the code); sent once by the column
+                                    // (ZakoAI_Type2C_Update_8013F2CC) as it is removed
 
 // Mechanism.state per handler, round 25 (records experiments/runtime/evidence/exp-r25-mech-*: one row per VSync, the
 // game updates every second VSync; cookies held at 5, no pad input; the handler tables read from RAM). Values of other
@@ -344,6 +355,20 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define MECH_DOOR_WAIT_MOVED 1          // at the moved end until triggered again (entry 1 at y -3072, unk6 1024, 96-302; an
                                         // open doorway in the screenshot at 152, and a stone door part way down it at 342,
                                         // in MECH_DOOR_RETURNING)
+// Bouncer_Update_80093A6C's Mechanism.state, round 29; cookies held at 5, no pad input, the handler's entries read from
+// RAM. exp-r29-bounce32 (room 0x32, entry 0: unkC 0, unk12 1): Spike placed 100 above its room object at VSync 10.
+// exp-r29-bounce19 (room 0x19, entries 0-3: unkC 1, unk12 0): Spike placed 100 above entry 0's room object at VSync 10
+// and on the floor beside it at (-1990, -2048, 5888) at VSync 250. 2 (the side bump of an entry with unkC and unk12 both
+// 0 or less, from the code) stays a number: no saved scene has such an entry.
+#define MECH_BOUNCER_IDLE 0             // at load in both; between bounces for 2 VSyncs each time (bounce32 130-131,
+                                        // 236-237, 342-343; bounce19 entry 0 153-154, 283-284, 413-414)
+#define MECH_BOUNCER_LANDED 1           // unkC 0: from 27, two rows after Spike's floor became its room object (25); 27-129,
+                                        // 132-235, 238-341 (103, 104, 104 VSyncs), 344 to the end (402); Spike's y from
+                                        // -1536 up to -2587, -2575 and -2585 in the first three (y grows downward)
+#define MECH_BOUNCER_TOUCHED 3          // unkC 1: entry 0 from 25 with Spike standing on it (25-152, 155-282; 128 each),
+                                        // and from 285 with him on the ground beside it, no floor object (285-412, 415 to
+                                        // the end, 502);
+                                        // entry 2 from 317, his x then -1090 (317-444, 447-502)
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

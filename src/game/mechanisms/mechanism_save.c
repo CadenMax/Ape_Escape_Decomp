@@ -520,7 +520,7 @@ s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg) {
         else if (arg == 3)
             o->state = 4;
         break;
-    case 12:
+    case MECH_SIGNAL_COLUMN_GONE:
     case 13:
     case 15:
         if (o->state == 4)

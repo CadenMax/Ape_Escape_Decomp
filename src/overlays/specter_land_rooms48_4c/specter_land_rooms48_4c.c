@@ -505,7 +505,7 @@ void ZakoAI_Type6F_SpawnEffect2B_8013DEEC(Zako *z, s32 count) {
 }
 
 void ZakoAI_Type6F_Die_8013DF40(Zako *z) {
-    z->state = 6;
+    z->state = ZAKO_T6F_STATE_HIT;
     z->anim = 1;
     z->animFrame = z->animTable[1].start;
     Obj_TurnToward_8005687C(z, (D_800EC2A0_player.posX - z->posX), (D_800EC2A0_player.posZ - z->posZ), 0, 0x1000);
@@ -576,7 +576,7 @@ void ZakoAI_Type6F_UpdatePlaced_8013E214(Zako *a) {
         a->flags.w &= ~1;
         Zako_DisableCollision_80051E54(a);
         a->anim = 2;
-        a->state = 1;
+        a->state = ZAKO_T6F_STATE_WAIT;
         a->animFrame = a->animTable[2].start;
         a->flags.w |= ZAKO_FLAG_INIT;
     }
@@ -585,7 +585,7 @@ void ZakoAI_Type6F_UpdatePlaced_8013E214(Zako *a) {
     ZakoAI_Type6F_ResetWhenAway_8013E1B4(a);
 
     switch (a->state) {
-    case 1:
+    case ZAKO_T6F_STATE_WAIT:
         Zako_TurnToPlayer_8005698C(a);
 
         if (!(a->flags.w & 1)) {
@@ -613,7 +613,7 @@ void ZakoAI_Type6F_UpdatePlaced_8013E214(Zako *a) {
         a->size = (8 - a->countdown) / 2;
 
         if (Obj_Countdown_800558AC(a, -1) == 0) {
-            a->state = 4;
+            a->state = ZAKO_T6F_STATE_CIRCLE;
             a->size = 4;
             Zako_EnableCollision_80051DEC(a);
             a->unkA8 = 0;
@@ -623,7 +623,7 @@ void ZakoAI_Type6F_UpdatePlaced_8013E214(Zako *a) {
             Obj_Countdown_800558AC(a, 0xF0);
         }
         break;
-    case 4:
+    case ZAKO_T6F_STATE_CIRCLE:
         ZakoAI_Type6F_CirclePlayer_8013E05C(a);
         ZakoAI_Type6F_SpawnEffect2B_8013DEEC(a, 2);
 
@@ -631,7 +631,7 @@ void ZakoAI_Type6F_UpdatePlaced_8013E214(Zako *a) {
             a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0xAA, a->posX, a->posY, a->posZ, 1, 0x201);
 
             if (Obj_Countdown_800558AC(a, -1) == 0) {
-                a->state = 1;
+                a->state = ZAKO_T6F_STATE_WAIT;
                 Obj_Countdown_800558AC(a, 0x28);
                 a->size = 0;
                 a->posX = a->homeX;
@@ -643,7 +643,7 @@ void ZakoAI_Type6F_UpdatePlaced_8013E214(Zako *a) {
         break;
     case 5:
         break;
-    case 6:
+    case ZAKO_T6F_STATE_HIT:
         ZakoAI_Type6F_SpawnEffect2B_8013DEEC(a, 2);
 
         if (a->animFrame >= a->animTable[a->anim].end) {

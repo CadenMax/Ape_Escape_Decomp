@@ -1108,7 +1108,7 @@ void ZakoAI_Type2C_Update_8013F2CC(Zako *a) {
         a->posY+=a->velY;
         if(a->posY<a->homeY-3120) {
             Zako_Kill_80051EB8(a,1);
-            Mechanism_Signal_8005B8A0(12,2,0);
+            Mechanism_Signal_8005B8A0(MECH_SIGNAL_COLUMN_GONE,2,0);
         }
         break;
     }

@@ -340,7 +340,7 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
 // ---- Zako type 0x1F -------------------------------------------------------
 
 void ZakoAI_Type1F_StartReturn_8013D6CC(Zako *self) {
-    self->state = 4;
+    self->state = ZAKO_T1F_STATE_RETURN;
     self->anim = 1;
     self->animFrame = self->animTable[1].start;
 }
@@ -370,7 +370,7 @@ void ZakoAI_Type1F_ReturnToStart_8013D764(Zako *self) {
     if (Zako_MoveToPoint_80055738(self, pt->point0X, pt->point0Y, pt->point0Z, 0xC) != 0) {
         pt = self->path;
         Obj_TurnToward_8005687C(self, (pt->point1X - self->posX), (pt->point1Z - self->posZ), 0, self->turnSpeed);
-        self->state = 5;
+        self->state = ZAKO_T1F_STATE_PAUSE;
     }
 
     ZakoAI_Type1F_Move_8013D738((s32)self);
@@ -445,16 +445,16 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
     ZakoAI_Type1F_HitSE_8013D834(obj);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T1F_STATE_WAIT:
         if (Zako_IsPlayerOutOfRange_8005656C(obj, obj->homeX, obj->posY, obj->homeZ, obj->searchRadius) == 0) {
-            obj->state = 2;
+            obj->state = ZAKO_T1F_STATE_RUN;
             obj->anim = 1;
             obj->animFrame = obj->animTable[obj->anim].start;
             obj->pathIdx = 1;
             obj->flags.w |= ZAKO_FLAG_HITTABLE;
         }
         break;
-    case 2:
+    case ZAKO_T1F_STATE_RUN:
         if (Zako_FollowPath_800585F0(obj, 0x32, 0, 1) != 0) {
             ZakoAI_Type1F_StartReturn_8013D6CC(obj);
         } else {
@@ -462,7 +462,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         }
 
         if (Zako_PopHitResult_8005830C(obj, 0) == CONTACT_ATTACK_LANDED) {
-            obj->state = 3;
+            obj->state = ZAKO_T1F_STATE_HIT_SPIKE;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;
             Obj_PlaySE_80055424(obj, 0xB1);
@@ -470,17 +470,17 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
             obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 0x82, obj->posX, obj->posY - 0x64, obj->posZ, 1, 0x202);
         }
         break;
-    case 3:
+    case ZAKO_T1F_STATE_HIT_SPIKE:
         ZakoAI_Type1F_RandomSE_8013D6EC((s32)obj);
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
             ZakoAI_Type1F_StartReturn_8013D6CC(obj);
         }
         break;
-    case 4:
+    case ZAKO_T1F_STATE_RETURN:
         ZakoAI_Type1F_ReturnToStart_8013D764(obj);
         break;
-    case 5:
+    case ZAKO_T1F_STATE_PAUSE:
         if (obj->turnLeft == 0 && obj->anim != 0) {
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
@@ -489,7 +489,7 @@ void ZakoAI_Type1F_Update_8013D8CC(Zako *obj) {
         }
 
         if (Obj_Countdown_800558AC(obj, -1) == 0 && obj->anim == 0) {
-            obj->state = 1;
+            obj->state = ZAKO_T1F_STATE_WAIT;
         }
         break;
     }
@@ -620,7 +620,7 @@ void ZakoAI_Type1A_Fire_8013DF40(Zako *e) {
 void ZakoAI_Type1A_CheckHit_8013E020(Zako *self) {
     CollisionShape *t;
 
-    if (self->state == 1 || self->state == 2) {
+    if (self->state == ZAKO_T1A_STATE_WAIT || self->state == ZAKO_T1A_STATE_STARTING) {
         return;
     }
 
@@ -665,18 +665,18 @@ void ZakoAI_Type1A_CheckHit_8013E020(Zako *self) {
 void ZakoAI_Type1A_ApplyStackState_8013E1A0(Zako *self) {
     switch (D_801413F0_type20Stack.hitState) {
     case 0:
-        self->state = 3;
+        self->state = ZAKO_T1A_STATE_SPIN;
         self->anim = 2;
         self->animFrame = self->animTable[2].start;
         break;
     case 1:
-        self->state = 4;
+        self->state = ZAKO_T1A_STATE_STACK_HIT;
         self->anim = 3;
         self->animFrame = self->animTable[3].start;
         self->animFrame = self->animFrame + self->unk8F;
         break;
     case 2:
-        self->state = 5;
+        self->state = ZAKO_T1A_STATE_STACK_KNOCKOUT;
         self->anim = 3;
         self->animFrame = self->animTable[3].start;
         self->animFrame = self->animFrame + self->unk8F;
@@ -720,7 +720,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         f |= (obj->unk8F & 1) << 19;
         obj->flags.w = f;
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
-        obj->state = 1;
+        obj->state = ZAKO_T1A_STATE_WAIT;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->flags.w |= ZAKO_FLAG_INIT;
@@ -739,21 +739,21 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
     ZakoAI_Type1A_CheckHit_8013E020(obj);
 
     switch (obj->state) {
-    case 1:
-        if (o->state == 2) {
+    case ZAKO_T1A_STATE_WAIT:
+        if (o->state == ZAKO_T1A_STATE_STARTING) {
             obj->state = o->state;
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
         }
         break;
-    case 2:
-        if (o->state == 3) {
+    case ZAKO_T1A_STATE_STARTING:
+        if (o->state == ZAKO_T1A_STATE_SPIN) {
             obj->state = o->state;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;
         }
         break;
-    case 3:
+    case ZAKO_T1A_STATE_SPIN:
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
         ZakoAI_Type1A_Fire_8013DF40(obj);
 
@@ -761,7 +761,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
             ZakoAI_Type1A_ApplyStackState_8013E1A0(obj);
         }
         break;
-    case 4:
+    case ZAKO_T1A_STATE_STACK_HIT:
         Zako_ClampAnimFrame_800570F4(obj, obj->animTable[obj->anim].end);
         ZakoAI_Type1A_SetHeading_8013E22C(obj, o);
         ZakoAI_Type1A_Fire_8013DF40(obj);
@@ -770,7 +770,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
             ZakoAI_Type1A_ApplyStackState_8013E1A0(obj);
         }
         break;
-    case 5:
+    case ZAKO_T1A_STATE_STACK_KNOCKOUT:
         ZakoAI_Type1A_Fire_8013DF40(obj);
 
         if (D_801413F0_type20Stack.hitSegment < obj->unk8F) {
@@ -778,7 +778,7 @@ void ZakoAI_Type1A_Update_8013E2BC(Zako *obj) {
         }
 
         if (D_801413F0_type20Stack.hitState == 0) {
-            obj->state = 3;
+            obj->state = ZAKO_T1A_STATE_SPIN;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;
         }
@@ -821,13 +821,13 @@ void ZakoAI_Type20_HandleHit_8013E680(Zako *self) {
 
         switch (D_801413F0_type20Stack.hitState) {
         case 1:
-            self->state = 4;
+            self->state = ZAKO_T20_STATE_STACK_HIT;
             Obj_Countdown_800558AC(self, 0x14);
             Obj_PlaySE_80055424(self, 0xB1);
             ZakoAI_Type20_StopLoopSE_8013E5BC(self);
             break;
         case 2:
-            self->state = 5;
+            self->state = ZAKO_T20_STATE_STACK_KNOCKOUT;
 
             if (D_800E7861_zakoGenLive == 0) {
                 Obj_Countdown_800558AC(self, 0x50);
@@ -890,7 +890,7 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
             Zako_FacePathPoint_8005868C(obj, 1);
         }
 
-        obj->state = 1;
+        obj->state = ZAKO_T20_STATE_WAIT;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->flags.w |= ZAKO_FLAG_INIT;
@@ -905,22 +905,22 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
     ZakoAI_Type20_HandleHit_8013E680(obj);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T20_STATE_WAIT:
         if (Zako_IsPlayerOutOfRange_8005656C(obj, obj->posX, obj->posY, obj->posZ, 0x300) == 0) {
-            obj->state = 2;
+            obj->state = ZAKO_T20_STATE_STARTING;
             Obj_Countdown_800558AC(obj, 0x1E);
         }
         break;
-    case 2:
+    case ZAKO_T20_STATE_STARTING:
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
-            obj->state = 3;
+            obj->state = ZAKO_T20_STATE_SPIN;
             ZakoAI_Type20_StartLoopSE_8013E57C(obj);
         }
         break;
-    case 3:
+    case ZAKO_T20_STATE_SPIN:
         ((void (*)(Zako *))ZakoAI_Type20_Spin_8013E810)(obj);
         break;
-    case 4:
+    case ZAKO_T20_STATE_STACK_HIT:
         ((void (*)(Zako *))ZakoAI_Type20_Spin_8013E810)(obj);
 
         if (D_800EC410_game.frame % 5 == 0) {
@@ -932,11 +932,11 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
 
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             D_801413F0_type20Stack.hitState = 0;
-            obj->state = 3;
+            obj->state = ZAKO_T20_STATE_SPIN;
             ZakoAI_Type20_StartLoopSE_8013E57C(obj);
         }
         break;
-    case 5:
+    case ZAKO_T20_STATE_STACK_KNOCKOUT:
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             if (D_800E7860_zakoGen.live != 0) {
                 D_801413F0_type20Stack.dropVel += 4;
@@ -951,7 +951,7 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
 
                     if (obj->unk8F >= 4) {
                         D_801413F0_type20Stack.hitState = 0;
-                        obj->state = 3;
+                        obj->state = ZAKO_T20_STATE_SPIN;
                         D_801413F0_type20Stack.hitCooldown = 2;
                         D_801413F0_type20Stack.spinAdd += 2;
 
@@ -965,7 +965,7 @@ void ZakoAI_Type20_Update_8013E86C(Zako *obj) {
             } else {
                 ZakoAI_Type20_SignalCleared_8013DF08();
                 D_801413F0_type20Stack.hitState = 0;
-                obj->state = 3;
+                obj->state = ZAKO_T20_STATE_SPIN;
             }
         }
         break;

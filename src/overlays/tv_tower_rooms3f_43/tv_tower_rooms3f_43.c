@@ -2113,7 +2113,7 @@ s32 ZakoAI_Type06_PlayerInRange_80140FA0(Zako *z) {
 
 s32 ZakoAI_Type06_CheckAlert_80140FD4(Zako *z) {
     if (ZakoAI_Type06_PlayerInRange_80140FA0(z) != 0) {
-        z->state = 3;
+        z->state = ZAKO_T06_STATE_ALERT;
         z->unk8F = 0;
         Obj_Countdown_800558AC(z, 0x1E);
         Obj_PlaySE_80055424(z, SE_ZAKO_TYPE06_ALERT);
@@ -2182,7 +2182,7 @@ void ZakoAI_Type06_ResetModel_80141290(Zako *z) {
 s32 ZakoAI_Type06_CheckPlayerLeft_801412BC(Zako *z) {
     if (ZakoAI_Type06_PlayerInRange_80140FA0(z) == 0) {
         ZakoAI_Type06_ResetModel_80141290(z);
-        z->state = 1;
+        z->state = ZAKO_T06_STATE_PATROL;
         return 1;
     }
 
@@ -2220,39 +2220,39 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
     Zako_EmptyStub_80058154(self, self->radius);
 
     switch (self->state) {
-    case 1:
+    case ZAKO_T06_STATE_PATROL:
         if (self->countdown != 0) {
             self->countdown--;
         }
 
         if (Zako_FollowPath_800585F0(self, 0x28, 1, 0) != 0 && self->countdown == 0) {
-            self->state = 2;
+            self->state = ZAKO_T06_STATE_STOP;
             Obj_Countdown_800558AC(self, 0x28);
             self->turnLeft = 0;
         } else if (self->turnLeft == 0) {
             Obj_ApplyVelocity_80055510(self);
         }
         break;
-    case 2:
+    case ZAKO_T06_STATE_STOP:
         if (ZakoAI_Type06_CheckAlert_80140FD4(self) == 0 && Obj_Countdown_800558AC(self, -1) == 0) {
-            self->state = 4;
+            self->state = ZAKO_T06_STATE_TURN;
             Obj_TurnToward_8005687C(self, D_800EC2A0_player.posX - self->posX, D_800EC2A0_player.posZ - self->posZ, 0, self->turnSpeed);
         }
         break;
-    case 4:
+    case ZAKO_T06_STATE_TURN:
         if (self->turnLeft == 0) {
-            self->state = 5;
+            self->state = ZAKO_T06_STATE_SWEEP;
             self->orbitAngle = 0;
             self->turnStep = self->heading;
         }
 
         ZakoAI_Type06_CheckAlert_80140FD4(self);
         break;
-    case 5:
+    case ZAKO_T06_STATE_SWEEP:
         self->orbitAngle += 0x5B;
         if (self->orbitAngle > 0x1000) {
             self->orbitAngle = self->orbitAngle % 0x1000;
-            self->state = 6;
+            self->state = ZAKO_T06_STATE_TURN_ON;
             p = &((SVECTOR *)self->path)[self->pathIdx];
             Obj_TurnToward_8005687C(self, (u16)p->vx - self->posX, (u16)p->vz - self->posZ, 0, self->turnSpeed);
         } else {
@@ -2263,30 +2263,30 @@ void ZakoAI_Type06_Update_801412FC(Zako *self) {
             ZakoAI_Type06_CheckAlert_80140FD4(self);
         }
         break;
-    case 6:
+    case ZAKO_T06_STATE_TURN_ON:
         if (self->turnLeft == 0) {
-            self->state = 1;
+            self->state = ZAKO_T06_STATE_PATROL;
         }
 
         ZakoAI_Type06_CheckAlert_80140FD4(self);
         break;
-    case 3:
+    case ZAKO_T06_STATE_ALERT:
         self->unk8F ^= 1;
         ZakoAI_Type06_SetFlashModel_8014102C(self, self->unk8F);
         Obj_TurnToward_8005687C(self, D_800EC2A0_player.posX - self->posX, D_800EC2A0_player.posZ - self->posZ, 0, 0xB6);
 
         if (ZakoAI_Type06_CheckPlayerLeft_801412BC(self) == 0 && Obj_Countdown_800558AC(self, -1) == 0) {
-            self->state = 7;
+            self->state = ZAKO_T06_STATE_SHOT_FIRED;
             ZakoAI_Type06_Fire_80141214(self);
             ZakoAI_Type06_ResetModel_80141290(self);
         }
         break;
-    case 7:
+    case ZAKO_T06_STATE_SHOT_FIRED:
         if ((self->contact >> 28) == CONTACT_ATTACK_LANDED) {
-            self->state = 1;
+            self->state = ZAKO_T06_STATE_PATROL;
             Obj_Countdown_800558AC(self, 0x2D);
         } else if (Zako_FollowPath_800585F0(self, 0x28, 1, 0) != 0) {
-            self->state = 2;
+            self->state = ZAKO_T06_STATE_STOP;
             Obj_Countdown_800558AC(self, 0x28);
             self->turnLeft = 0;
         } else {

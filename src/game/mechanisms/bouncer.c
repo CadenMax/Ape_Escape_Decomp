@@ -92,7 +92,7 @@ s32 Bouncer_Init_800939FC(Mechanism *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    e->state = 0;
+    e->state = MECH_BOUNCER_IDLE;
     e->unk6 = 0;
     // unkC > 0: the bouncer plays the model's animation (state 3 in Bouncer_Update) instead of squashing the model
     if (e->unkC > 0) {
@@ -117,13 +117,13 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     // unk8 is the squash amount (0x300, halved after each wobble), unkA the wobble phase (+0x100 per frame) or animation frame; unk12 > 0 turns the side push off; state 3 steps the frame by unkE up to unk10 frames
     switch (e->state) {
-    case 0:
+    case MECH_BOUNCER_IDLE:
         c = &D_800EC2A0_player;
         if (c->floorObj == e->roomObj) {
             if (e->unkC > 0) {
-                e->state = 3;
+                e->state = MECH_BOUNCER_TOUCHED;
             } else {
-                e->state = 1;
+                e->state = MECH_BOUNCER_LANDED;
             }
 
             e->unk8 = 0x300;
@@ -165,7 +165,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
         }
 
         if (e->unkC > 0) {
-            e->state = 3;
+            e->state = MECH_BOUNCER_TOUCHED;
         } else {
             e->state = 2;
         }
@@ -194,13 +194,13 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
         c2->dir.vz = push.vz;
         Player_SetPush_80066F4C((struct PushDir *)&push, 0x1E);
         break;
-    case 1:
+    case MECH_BOUNCER_LANDED:
         v.vx = 0x1000;
         v.vy = 0x1000;
         v.vz = 0x1000;
 
         if (e->unk8 < 0x80) {
-            e->state = 0;
+            e->state = MECH_BOUNCER_IDLE;
         } else {
             v.vy = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
             e->unkA += 0x100;
@@ -220,7 +220,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
         v.vz = 0x1000;
 
         if (e->unk8 < 0x80) {
-            e->state = 0;
+            e->state = MECH_BOUNCER_IDLE;
         } else {
             v.vx = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
             v.vz = 0x1000 - e->unk8 * rsin(e->unkA) / 4096;
@@ -235,11 +235,11 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             Matrix_FromScale_800147F0((unsigned short *)&v, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
         }
         break;
-    case 3:
+    case MECH_BOUNCER_TOUCHED:
         e->unkA += e->unkE;
         if (e->unkA >= e->unk10 << 12) {
             e->unkA = 0;
-            e->state = 0;
+            e->state = MECH_BOUNCER_IDLE;
         }
 
         D_800B4E24_roomModels[obj->model].frame = e->unkA;
