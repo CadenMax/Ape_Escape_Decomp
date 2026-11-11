@@ -1,0 +1,16 @@
+{
+  "files.associations": {
+    "*.h": "c",
+    "*.inc": "asm",
+    "*.s": "asm"
+  },
+  "C_Cpp.default.cStandard": "gnu89",
+  "files.exclude": {
+    "**/__pycache__": true
+  },
+  "search.exclude": {
+    "build/**": true,
+    "orig/**": true,
+    "asm/**": true
+  }
+}

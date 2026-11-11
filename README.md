@@ -124,7 +124,11 @@ python3 tools/ape.py build-disc
 
 Then open `build/Recomp Ape Escape (Europe)/Recomp Ape Escape (Europe).cue` in an
 emulator such as DuckStation. For the rebuilt disc to play, also put your dump's
-`.sbi` file in the game folder.
+`.sbi` file in the game folder. Or run `bash tools/run.sh`, which rebuilds the disc when the EXE is newer and boots
+it in PCSX-Redux.
+
+In VS Code, <kbd>Cmd/Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> builds every image, the **PS1: Run in PCSX-Redux** task
+plays the build, and <kbd>F5</kbd> starts the source debugger ([docs/debugging.md](docs/debugging.md)).
 
 ## Learn more
 

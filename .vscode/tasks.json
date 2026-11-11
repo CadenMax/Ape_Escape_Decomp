@@ -2,6 +2,108 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "PS1: Build all images",
+      "detail": "./build.sh all -- every image, byte-identical check (Cmd/Ctrl+Shift+B)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "build.sh",
+        "all"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [
+        {
+          "owner": "ape-cc1",
+          "source": "cc1",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "severity": "error",
+          "pattern": {
+            "regexp": "^([^\\s:][^:]*\\.(?:c|h|i|s)):(\\d+):\\s+(?:(warning|error|Warning|Error):\\s+)?(.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          }
+        },
+        {
+          "owner": "ape-check-data",
+          "source": "check-data",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "severity": "error",
+          "pattern": {
+            "regexp": "^check-data: ([^:]+):(\\d+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "message": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "PS1: Build main EXE",
+      "detail": "./build.sh -- the boot EXE only (what the run task needs)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "build.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": [
+        {
+          "owner": "ape-cc1",
+          "source": "cc1",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "severity": "error",
+          "pattern": {
+            "regexp": "^([^\\s:][^:]*\\.(?:c|h|i|s)):(\\d+):\\s+(?:(warning|error|Warning|Error):\\s+)?(.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          }
+        }
+      ]
+    },
+    {
+      "label": "PS1: Run in PCSX-Redux",
+      "detail": "build the main EXE, inject it into a copy of the disc, boot it (no debugger)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "tools/run.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": [
+        "PS1: Build main EXE"
+      ],
+      "problemMatcher": []
+    },
+    {
       "label": "PS1: Build debug symbols",
       "type": "shell",
       "command": "bash",
