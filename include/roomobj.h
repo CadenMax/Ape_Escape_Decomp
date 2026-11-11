@@ -272,15 +272,15 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Commands 0 (an empty case) and 10 (no case) have no effect; 3, 13, 15 and 14 stay numbers: 3 is the same case as 4, and 12/13/15
 // are one case too (state 4 -> 5) with one sender each (13 seen sent every 2 VSyncs, 30 times in 60, by the Type71 handler in room 0x1B, exp-r17-sig-1b).
 // 12 was named in round 29 from its one sender, seen in the game (below).
-#define MECHANISM_SIGNAL_TRIGGER 1  // state 0 -> 1, trigger entry unkC, collision off, SE 0x75, bind mesh unk10 (type 0x2B: state 4 -> 5); sent by Monkey_EnterNode_80040DB0 at a node with flag 0x20000
-#define MECHANISM_SIGNAL_SHAKE 2    // state 0 -> 1, timer unk6 = unkA, Camera_Shake_80048A20, Zako_TriggerGenerator_80052D0C; sent by Monkey_EnterNode_80040DB0 at a node with flag 0x40000
-#define MECHANISM_SIGNAL_ADVANCE 4  // state 4 -> 5 or 1 -> 2; sent when the type 0x20 segments are all gone (dark_ruins)
-#define MECHANISM_SIGNAL_SET_UNK10 5 // Mechanism.unk10 = 1; sent by ZakoAI_Type1E_SignalDefeat_80140F5C
-#define MECHANISM_SIGNAL_SET_UNKE 6 // Mechanism.unkE = 1; sent by ZakoAI_Type39_SignalFightEnd_8013E7A0
-#define MECHANISM_SIGNAL_EVENT_CAM 7 // state = 1, event camera 0 and the game frozen; sent with MECHANISM_SIGNAL_ADVANCE (dark_ruins)
-#define MECHANISM_SIGNAL_SET_STATE_1 8 // state = 1; sent by ZakoAI_Type3C_SignalDefeat_8013E134
-#define MECHANISM_SIGNAL_SET_STATE 9 // state = arg + 1; sent for each floor section by the room 0x56 boss
-#define MECHANISM_SIGNAL_START 11   // state 0 -> 1; sent by ZakoAI_Type56_SignalDefeated_8013E864
+#define MECHANISM_SIGNAL_TRIGGER 1      // state 0 -> 1, trigger entry unkC, collision off, SE 0x75, bind mesh unk10 (type 0x2B: state 4 -> 5); sent by Monkey_EnterNode_80040DB0 at a node with flag 0x20000
+#define MECHANISM_SIGNAL_SHAKE 2        // state 0 -> 1, timer unk6 = unkA, Camera_Shake_80048A20, Zako_TriggerGenerator_80052D0C; sent by Monkey_EnterNode_80040DB0 at a node with flag 0x40000
+#define MECHANISM_SIGNAL_ADVANCE 4      // state 4 -> 5 or 1 -> 2; sent when the type 0x20 segments are all gone (dark_ruins)
+#define MECHANISM_SIGNAL_SET_UNK10 5    // Mechanism.unk10 = 1; sent by ZakoAI_Type1E_SignalDefeat_80140F5C
+#define MECHANISM_SIGNAL_SET_UNKE 6     // Mechanism.unkE = 1; sent by ZakoAI_Type39_SignalFightEnd_8013E7A0
+#define MECHANISM_SIGNAL_EVENT_CAM 7    // state = 1, event camera 0 and the game frozen; sent with MECHANISM_SIGNAL_ADVANCE (dark_ruins)
+#define MECHANISM_SIGNAL_SET_STATE_1 8  // state = 1; sent by ZakoAI_Type3C_SignalDefeat_8013E134
+#define MECHANISM_SIGNAL_SET_STATE 9    // state = arg + 1; sent for each floor section by the room 0x56 boss
+#define MECHANISM_SIGNAL_START 11       // state 0 -> 1; sent by ZakoAI_Type56_SignalDefeated_8013E864
 // Round 29, exp-r29-z2c-sig12 (room 0x1C, the Dexter's Island column, zako slot 2: Spike placed at it + (180, 100, 0) at
 // load and, from VSync 20 every 30 VSyncs, re-placed at its attach point 0 + (180, 100, 0) facing it, the Stun Club put in
 // his hand by a RAM write and swung with the right stick up for 4 VSyncs; cookies held at 5; camera held at it +
@@ -290,9 +290,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // y -7938 and entry 2 (a Mechanism_RiseUpdate_80142164 entry, type 39) read 5 instead of 4, its unk6 rising by 32
 // every second VSync to 1728, then 1 from 932 to the end (1304).
 #define MECHANISM_SIGNAL_COLUMN_GONE 12 // state 4 -> 5 (the case shared with 13 and 15, from the code); seen sent once, by the
-                                    // column (ZakoAI_Type2C_Update_8013F2CC) as it rose away; from the code it is sent
-                                    // with Zako_Kill_80051EB8 once the column is more than 3,120 above its home (its slot still
-                                    // read 10 to the record's end)
+                                        // column (ZakoAI_Type2C_Update_8013F2CC) as it rose away; from the code it is sent
+                                        // with Zako_Kill_80051EB8 once the column is more than 3,120 above its home (its slot still
+                                        // read 10 to the record's end)
 
 // Mechanism.state per handler, round 25 (records experiments/runtime/evidence/exp-r25-mech-*: one row per VSync, the
 // game updates every second VSync; cookies held at 5, no pad input; the handler tables read from RAM). Values of other
@@ -391,10 +391,14 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // (from the code: whether his z is past its room object's z, 2048)
 #define PROXIMITYRISE_PASSED 4          // 937-938 at y -2560, Spike at z 3500
 #define PROXIMITYRISE_RISING_AGAIN 5    // 939-970: y -2560 -> -3584 as in PROXIMITYRISE_RISING, then
-                                        // PROXIMITYRISE_RAISED_FINAL. The record does not show what moved it from 4; from
-                                        // the code this handler never sets 5, and Mechanism_Signal_8005B8A0's commands
-                                        // 12 / 13 / 15 move the entry they name from 4 to 5 (type 0x71 sends (13, 0, 0),
-                                        // entry 0, each update in its ZAKO_T71_STATE_DEFEATED)
+                                        // PROXIMITYRISE_RAISED_FINAL. The record does not show what moved it from 4 (the
+                                        // column's state and the signal calls were not recorded). From the code this
+                                        // handler never sets 5; Mechanism_Signal_8005B8A0's commands 12 / 13 / 15 move the
+                                        // entry they name from 4 to 5, and the only call naming entry 0 in this overlay is
+                                        // type 0x71's (13, 0, 0), each update in its ZAKO_T71_STATE_DEFEATED. In the saved
+                                        // scene of the same name (room-1B) exp-r17-sig-1b (loaded and run 60 VSyncs, no forced setup, an exec
+                                        // watch on Mechanism_Signal_8005B8A0) saw (13, 0, 0) sent every 2 VSyncs, 30 times
+                                        // in 60, from ra 0x801401C8 (in ZakoAI_Type71_Update_8013FFA8)
 #define PROXIMITYRISE_RAISED_FINAL 6    // 971 to the end (1202) at y -3584 with Spike at z 3500; from the code nothing in
                                         // the handler leaves 6, and its init sets 6 when the entry's unkA is not 0
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
