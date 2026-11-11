@@ -658,7 +658,8 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T16_STATE_JUMP_HOME 9          // when it cannot run farther: one leap back toward its home, then ZAKO_T16_STATE_FLEE
 // Round 28, room 0x26, slot 0, cookies held at 5, no camera hold. exp-r28-z16-away: Spike placed at it + (600, 0, 0) at
 // load and, by RAM writes at VSync 300, at (256, -2048, -4352) (where the scene starts him, 5,133 from it); no pad
-// input; screenshots every 6 VSyncs in 1 and 6-8 (they show Spike, not it). Up to 296 as round 21, then 6 297-308 (anim
+// input; screenshots every 6 VSyncs in 1 and 6-8 (those at 300-308, in 6, show it, blue, at the left with Spike in the
+// middle; 314 only its edge at the left; the later ones show Spike, not it). Up to 296 as round 21, then 6 297-308 (anim
 // 9), 7 309-370 (anim 10), 6 371-396 (anims 11, 12), 7 397-458 (anim 13), 6 459-472 (anim 14), 8 473-524 (anim 4), 1
 // from 525 to the end (902); its x/z unchanged from 297. exp-r28-z16-club: Spike placed at it + (180, 0, 0) at load and
 // re-placed there, turned to face it, before each Stun Club swing every 30 VSyncs from VSync 40 (the club put in his
@@ -670,8 +671,10 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T16_STATE_IDLE_ANIM 6          // plays its anims on, one after another: 9 (297-308), 11 and 12 (371-396), 14
                                             // (459-472) in -away
 #define ZAKO_T16_STATE_IDLE_PAUSE 7         // its anim frame alternating 173/174 (309-370, anim 10) and 190/191 (397-458, anim
-                                            // 13), 62 VSyncs each, with Spike 5,133 away; round 21's record left it for 3
-                                            // (the throw) at 45 and 311 with Spike 1,030 and 575 from it
+                                            // 13), 62 VSyncs each, with Spike 5,133 away. Also 27-44 in -away, -club and
+                                            // round 21's record, right after the drop (anim 1 running on, frames 39-47 in
+                                            // -away), each left for 3 (the throw) at 45 with Spike 1,030 / 180 / 1,030 from
+                                            // it; round 21's left it for 3 at 311 too, Spike 575 from it
 #define ZAKO_T16_STATE_HURT 11              // -club 53-172 and 357-476: entered on the row its life went 12 -> 8 and 8 -> 4,
                                             // after contact kind 0xB (CONTACT_HIT_BY_ATTACK) on the row before; y from -3060
                                             // to -2710; 120 VSyncs each, then ZAKO_T16_STATE_WAIT. The screenshots in it do
@@ -775,7 +778,7 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x00, the pterodactyl of Dinosaur Valley (ZakoAI_Type00_* of bns.033000), round 28 in room 0x03, slot 6 (home
 // (-3840, -6880, 5376), area radius 1408, read from RAM at load), no pad input, cookies held at 5, no camera hold, screenshots every 6 VSyncs
-// in 2-8. exp-r28-z00-grab: Spike placed at it + (732, 208, -969) at load (above its home; he dropped to y -5888):
+// in 2-8. exp-r28-z00-grab: Spike placed at it + (732, 208, -969) at load (at its home's x/z, 680 below its home's y, y growing downward; he dropped to y -5888):
 // 2 -> 3 -> 4 -> 5 -> 7 -> 8 -> 1, then 1 to the record's end (1506). exp-r28-z00-home: Spike placed at it + (732,
 // 3408, -969) at load; he stayed at y -3000 (2,438 or more below it at the bottom of each swoop) and his state at 0 throughout, and it ran
 // 2 -> 3 -> 4 -> 5 -> 6 -> 1 three times (1 for 2 VSyncs each time), then 2 -> 3 -> 4 to its end (1206). Its record's zflags column reads a wrong address
@@ -1014,8 +1017,9 @@ extern s8 D_800E78AC_zakoValue2;
 // Round 29. Type 0x20 and its type-0x1A segments, the spinning stack of Dark Ruins (ZakoAI_Type20_* / ZakoAI_Type1A_*
 // of bns.03E000; the 0x1A handler also fills table slot 0x2B, from the code, and no saved scene has a 0x2B), room 0x0E:
 // the 0x20 in slot 0, its four segments in slots 5-8 (segment numbers 0-3, bottom to top). Cookies held at 5, camera
-// held at the 0x20 + (1200, -700, 0) looking at it for the whole run in both records (without the hold the zako's
-// offscreen flag stayed set and it stayed in 1), no pad input but the swings. exp-r29-z20dr-near: Spike placed at the
+// held at the 0x20 + (1200, -700, 0) looking at it for the whole run in both records (in a run without the hold,
+// whose record was not kept, the 0x20 stayed in 1 for 1,500 VSyncs with Spike 200 from it; from the code its offscreen
+// flag makes Zako_IsPlayerOutOfRange_8005656C report him out of range), no pad input but the swings. exp-r29-z20dr-near: Spike placed at the
 // 0x20 + (220, 0, 0) at load. exp-r29-z20dr-club: the same placement, then from VSync 100 every 30 VSyncs Spike re-placed
 // at the lowest segment whose life was not 0 + (220, 170, 0) (on the floor), turned to face it, and the Stun Club (put
 // in his hand by a RAM write) swung with the right stick up for 4 VSyncs; every segment took 4 life per hit (12 -> 8

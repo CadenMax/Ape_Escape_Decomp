@@ -289,8 +289,10 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // 823, with cmd 12, idx 2, arg 0 and ra 0x8013F76C (in ZakoAI_Type2C_Update_8013F2CC); from the next row the column read
 // y -7938 and entry 2 (a Mechanism_RiseUpdate_80142164 entry, type 39) read 5 instead of 4, its unk6 rising by 32
 // every second VSync to 1728, then 1 from 932 to the end (1304).
-#define MECH_SIGNAL_COLUMN_GONE 12  // state 4 -> 5 (the case shared with 13 and 15, from the code); sent once by the column
-                                    // (ZakoAI_Type2C_Update_8013F2CC) as it is removed
+#define MECH_SIGNAL_COLUMN_GONE 12  // state 4 -> 5 (the case shared with 13 and 15, from the code); seen sent once, by the
+                                    // column (ZakoAI_Type2C_Update_8013F2CC) as it rose away; from the code it is sent
+                                    // with Zako_Kill_80051EB8 once the column is more than 3,120 above its home (its slot still
+                                    // read 10 to the record's end)
 
 // Mechanism.state per handler, round 25 (records experiments/runtime/evidence/exp-r25-mech-*: one row per VSync, the
 // game updates every second VSync; cookies held at 5, no pad input; the handler tables read from RAM). Values of other
@@ -349,7 +351,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // 27 (the row the switch read 1) to 95, its room object's y from -2048 to -3072 (reached at 94) and unk6 0 -> 1024; 1
 // 96-302; 2 from 303 (the row the switch read 0 again) to 368, y back to -2048 (reached at 367); 4 from 369 to the end.
 // Entry 2 (type 101, its switch never pressed) read 4 and entry 3 (type 101, 1 at load) read 1 throughout. From the code
-// only Mechanism_Trigger_8008FD10 (a switch, signal or other entry naming it) moves them on.
+// Mechanism_Trigger_8008FD10 (a switch or other entry naming it) moves them on, and so can Mechanism_Signal_8005B8A0's
+// commands 3 / 4 (4 -> 5, 1 -> 2) and 12 / 13 / 15 (4 -> 5); only the switch was seen doing so.
 #define MECH_DOOR_WAIT_AT_REST 4        // at the start position until triggered (entry 1 at y -2048, rows 3-26 and 369-622;
                                         // a doorway shut by a stone door in the screenshot at 402)
 #define MECH_DOOR_WAIT_MOVED 1          // at the moved end until triggered again (entry 1 at y -3072, unk6 1024, 96-302; an
@@ -365,10 +368,14 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define MECH_BOUNCER_LANDED 1           // unkC 0: from 27, two rows after Spike's floor became its room object (25); 27-129,
                                         // 132-235, 238-341 (103, 104, 104 VSyncs), 344 to the end (402); Spike's y from
                                         // -1536 up to -2587, -2575 and -2585 in the first three (y grows downward)
-#define MECH_BOUNCER_TOUCHED 3          // unkC 1: entry 0 from 25 with Spike standing on it (25-152, 155-282; 128 each),
-                                        // and from 285 with him on the ground beside it, no floor object (285-412, 415 to
-                                        // the end, 502);
-                                        // entry 2 from 317, his x then -1090 (317-444, 447-502)
+#define MECH_BOUNCER_TOUCHED 3          // unkC 1: entry 0 from 25, two rows after Spike's floor became its room object (23),
+                                        // 25-152 and 155-282 (128 each): he was thrown up from 26 and 156 (player state
+                                        // 0x2C, his y from -3072 up to -3837 and -3836, y grows downward) and stood on it
+                                        // 83-155; and from 285 with him on the ground beside it, no floor object (285-412,
+                                        // 415 to the end, 502): from 286 his player state read 6 and, with no input, his x
+                                        // went from -1983 to -1090 at 317 and back to -1983 by 349 (again 417-479; from
+                                        // the code Player_SetPush_80066F4C); entry 2 from 317, his x then -1090 (317-444,
+                                        // 447-502)
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);
