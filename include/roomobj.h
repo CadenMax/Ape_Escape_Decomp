@@ -322,14 +322,16 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 //    scene has him); unk6 (the swing angle, code) 0 -> 1056 -> 0, the room objects' flags 0x8001 while moving and 0x1
 //    otherwise. The screenshots do not show the doors.
 // Ticks below: SlideDoor and RiseOnActor (the same in both), then SwingDoor. Their other types' 4 and 1 (moved by
-// Mechanism_Trigger_8008FD10, code) stay numbers.
+// Mechanism_Trigger_8008FD10, code) stay numbers. From the code, a type-101 entry also passes through 5 and 2 when
+// Mechanism_Trigger_8008FD10 moves it (5 toward its moved end, 2 back), so the shared case labels keep these meanings;
+// no type-101 entry was seen moving.
 #define MECH_DOOR_MOVED 0               // 47-402 and 85-402: held at the moved end (unk6 512, y -4096, unk6 1056) while
                                         // Spike stayed in the area
 #define MECH_DOOR_RETURNING 2           // 403-436 and 403-469: from the first row after Spike was placed outside, back to
                                         // the start
 #define MECH_DOOR_AT_REST 3             // at load, until Spike was placed in the area, and again from 437 / 470 to the end (702)
 #define MECH_DOOR_MOVING 5              // 13-46 and 13-84: from the first row after Spike was placed in the area, unk6 0 -> 512
-                                        // (y -3584 -> -4096) and 0 -> 1056
+                                        // (y -3584 -> -4096) and 0 -> 1024 (1056 on the first row of 0)
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

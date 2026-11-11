@@ -90,7 +90,8 @@ typedef struct SkiRacer {
 // VSyncs, one record row per VSync, every racer's flags, y and velY recorded): on each of the four CPU racers, over
 // every two consecutive rows with 0x1 clear (507 pairs) velY grew by exactly 0xC0, the code's in-air gravity step; over
 // rows with it set, 10 of 6,426 pairs. From the code: set when the racer's height meets the ground, which also resets
-// velY. The player's racer, which did not move, read 0x101 throughout. 0x100 and 0x200 stay numbers.
+// velY. The player's racer (no input; its y unchanged) read 0x101 throughout. 0x200 stays a number (0x100: round 27,
+// below).
 #define SKI_RACER_ON_GROUND 0x1
 // Round 27 (experiments/runtime/evidence/exp-r27-ski-push: the same scene, one record row per VSync, rows from 6 to
 // 1505): both sticks held up from VSync 30 to 700 of the run (record rows 36-705) by writing 0 to the stick bytes ly and

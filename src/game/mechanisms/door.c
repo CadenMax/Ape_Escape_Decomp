@@ -34,7 +34,7 @@ s32 SlideDoor_Move_8008FBB0(RoomObj *obj, s16 dir, s16 step);
 // ---- Swing door ----------------------------------------------------------
 
 // Mechanism fields as SwingDoor_Init_8008E6A0, SwingDoor_Update_8008E9EC and SwingDoor_SetModelAngle_8008F3E8 use them:
-//   unk6 (angle): swing angle, 0 .. 0x400
+//   unk6 (angle): swing angle, 0 .. 0x420 (Update stops at the first value past 0x400)
 s32 SwingDoor_Init_8008E6A0(Mechanism *e) {
     RoomObj *obj;
 
