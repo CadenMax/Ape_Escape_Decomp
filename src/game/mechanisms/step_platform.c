@@ -33,12 +33,12 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
     e = &D_800EC410_game.roomObjs[a->roomObj];
 
     switch (a->state) {
-    case 0:
+    case STEPPLATFORM_AT_START:
         if (D_800EC2A0_player.floorObj == a->roomObj || Mechanism_MonkeyOnBox_80094F3C(e) != 0) {
             if (a->unk6 == 0) {
                 e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
                 a->unk6 = 1;
-                a->state = 1;
+                a->state = STEPPLATFORM_TO_END;
                 a->unk12 = e->x;
                 a->unk14 = e->y;
                 a->unk16 = e->z;
@@ -55,7 +55,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
             a->unk6 = 0;
         }
         break;
-    case 1:
+    case STEPPLATFORM_TO_END:
         if (a->unk10 >= 0) {
             Mechanism_CarryLinked_80094C4C(a->unk10, (Vec3s *)e, (Vec3s *)&a->unk12);
         }
@@ -65,15 +65,15 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
         }
 
         e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
-        a->state = 2;
+        a->state = STEPPLATFORM_AT_END;
         Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
         a->unk6 = D_800EC2A0_player.floorObj == a->roomObj;
         break;
-    case 2:
+    case STEPPLATFORM_AT_END:
         if (D_800EC2A0_player.floorObj == a->roomObj || Mechanism_MonkeyOnBox_80094F3C(e) != 0) {
             if (a->unk6 == 0) {
                 e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-                a->state = 3;
+                a->state = STEPPLATFORM_TO_START;
                 a->unk6 = 1;
                 a->unk12 = e->x;
                 a->unk14 = e->y;
@@ -91,7 +91,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
             a->unk6 = 0;
         }
         break;
-    case 3:
+    case STEPPLATFORM_TO_START:
         if (a->unk10 >= 0) {
             Mechanism_CarryLinked_80094C4C(a->unk10, (Vec3s *)e, (Vec3s *)&a->unk12);
         }
@@ -101,7 +101,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
         }
 
         e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
-        a->state = 0;
+        a->state = STEPPLATFORM_AT_START;
         Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
         a->unk6 = D_800EC2A0_player.floorObj == a->roomObj;
         break;

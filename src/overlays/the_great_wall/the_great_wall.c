@@ -2282,11 +2282,11 @@ s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[idx];
 
     switch (self->state) {
-    case 0:
+    case STEPPLATFORM_AT_START:
         if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->unk6 = 1;
-            self->state = 1;
+            self->state = STEPPLATFORM_TO_END;
             self->unk12 = obj->x;
             self->unk14 = obj->y;
             self->unk16 = obj->z;
@@ -2298,22 +2298,22 @@ s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
             self->unk6 = 0;
         }
         break;
-    case 1:
+    case STEPPLATFORM_TO_END:
         if (obj->unk32 == 0xB5) {
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
         }
 
         if (obj->unk32 >= ((self->unkC * 2) + 1)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            self->state = 2;
+            self->state = STEPPLATFORM_AT_END;
             // shares case 3's latch update; a copy here compiles differently -- needed for the byte match
             goto block_24;
         }
         break;
-    case 2:
+    case STEPPLATFORM_AT_END:
         if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-            self->state = 3;
+            self->state = STEPPLATFORM_TO_START;
             self->unk6 = 1;
             self->unk12 = obj->x;
             self->unk14 = obj->y;
@@ -2325,14 +2325,14 @@ s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
             self->unk6 = 0;
         }
         break;
-    case 3:
+    case STEPPLATFORM_TO_START:
         if (obj->unk32 == 0xDD) {
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
         }
 
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            self->state = 0;
+            self->state = STEPPLATFORM_AT_START;
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
 block_24:
             self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);

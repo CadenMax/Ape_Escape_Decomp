@@ -179,7 +179,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         z->size = 0;
         z->attack = 1;
         z->collFlags = -0x7DFD;
-        z->state = 1;
+        z->state = ZAKO_T4A_STATE_WAIT;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
         Zako_DisableCollision_80051E54(z);
@@ -194,24 +194,24 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
     Zako_EmptyStub_80058154(z, z->radius);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T4A_STATE_WAIT:
         if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->searchRadius) != 0) {
-            z->state = 2;
+            z->state = ZAKO_T4A_STATE_FOLLOW_PATH;
             z->size = 6;
             z->unk8F = 0;
             Zako_EnableCollision_80051DEC(z);
         }
         break;
-    case 2:
+    case ZAKO_T4A_STATE_FOLLOW_PATH:
         if (Zako_FollowPath_800585F0(z, 0x28, 0, 0) != 0) {
             z->turnLeft = 0;
             ZakoAI_Type4A_AimHeading_8013D2B0(z);
-            z->state = 3;
+            z->state = ZAKO_T4A_STATE_CHARGE;
         } else {
             Zako_WalkSnap_80055480(z);
         }
         break;
-    case 3:
+    case ZAKO_T4A_STATE_CHARGE:
         if (z->animFrame == z->animTable[z->anim].start) {
             Obj_PlaySE_80055424(z, D_8013F7F4_type4AChargeSe[((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1]);
         }
@@ -220,14 +220,14 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         Zako_WalkSnap_80055480(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0 && Zako_IsOutsideArea_80055390(z, -0x1F4) != 0) {
-            z->state = 4;
+            z->state = ZAKO_T4A_STATE_SKID;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
             Obj_PlaySE_80055424(z, 0x98);
             z->unkA8 = 0x140;
         }
         break;
-    case 4:
+    case ZAKO_T4A_STATE_SKID:
         if (z->unkA8 != 0) {
             z->unkA8 -= 10;
             if (z->unkA8 < 0) {
@@ -239,7 +239,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         }
 
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 3;
+            z->state = ZAKO_T4A_STATE_CHARGE;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
             ZakoAI_Type4A_AimHeading_8013D2B0(z);
@@ -250,7 +250,7 @@ void ZakoAI_Type4A_Update_8013D368(Zako *z) {
         break;
     }
 
-    if (z->state != 1) {
+    if (z->state != ZAKO_T4A_STATE_WAIT) {
         Zako_SpawnEffect_80057524(z, EFFECT_PUFF, -((z->dir.vx * 25) >> 9), 0, -((z->dir.vz * 25) >> 9));
 
         if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
@@ -992,12 +992,12 @@ s32 Mechanism_SlideXInit_8013F330(Mechanism *g) {
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     trigger = &D_800EC410_game.mechanisms[g->unk8];
     if (trigger->state == 0) {
-        g->state = 0;
+        g->state = SLIDEX_WAIT;
         g->unk6 = 0;
         obj->baseX = obj->x;
     } else {
         g->unk6 = 0;
-        g->state = 2;
+        g->state = SLIDEX_DONE;
         x = obj->x + (g->unkA * g->unkE);
         idx = obj->model;
         obj->x = x;
@@ -1023,21 +1023,21 @@ s32 Mechanism_SlideXUpdate_8013F400(Mechanism *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
 
     switch (g->state) {
-    case 0:
+    case SLIDEX_WAIT:
         trigger = &D_800EC410_game.mechanisms[g->unk8];
         if (trigger->state == 1) {
-            g->state = 1;
+            g->state = SLIDEX_SLIDE;
             g->unk6 = 0;
         }
         break;
-    case 1:
+    case SLIDEX_SLIDE:
         if (g->unk6 % (g->unkE / 4) == 0) {
             Sound_PlaySE_800878D0(0xAE);
         }
 
         g->unk6 += g->unkC;
         if (g->unkE < g->unk6) {
-            g->state = 2;
+            g->state = SLIDEX_DONE;
             g->unk6 = g->unkE;
         }
 
@@ -1048,7 +1048,7 @@ s32 Mechanism_SlideXUpdate_8013F400(Mechanism *g) {
             D_800B4E24_roomModels[obj->model].posX = x;
         }
         break;
-    case 2:
+    case SLIDEX_DONE:
         break;
     }
 

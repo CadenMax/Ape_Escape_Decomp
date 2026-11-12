@@ -468,10 +468,10 @@ void ZakoAI_Type01_TakeBombHit_8013DDF8(Zako *z) {
     s32 life;
     u8 left;
 
-    if ((D_80141158_type01BombHit != 0) && (z->state != 2)) {
+    if ((D_80141158_type01BombHit != 0) && (z->state != ZAKO_T01_STATE_REAR)) {
         anims = (Unk88 *)z->animTable;
         life = z->life;
-        z->state = 2;
+        z->state = ZAKO_T01_STATE_REAR;
         z->anim = 2;
         z->animFrame = anims->anim2Start;
         z->status = 2;
@@ -667,37 +667,37 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
     }
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T01_STATE_WALK:
         ZakoAI_Type01_Orbit_8013E284(obj);
 
         if (obj->life == 0 && ABS(obj->orbitAngle - D_80141160_type01StopAngle) < 5) {
             obj->state = 5;
         }
         break;
-    case 2:
+    case ZAKO_T01_STATE_REAR:
         if (obj->animFrame == obj->animTable[obj->anim].start + 0x1E) {
             Obj_PlaySE_80055424(obj, 0xAF);
         }
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 3;
+            obj->state = ZAKO_T01_STATE_RUN;
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
             Obj_Countdown_800558AC(obj, 0xB4);
         }
         break;
-    case 3:
+    case ZAKO_T01_STATE_RUN:
         Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C_type01OrbitRadius, 7);
         ZakoAI_Type01_AddBodyHitSphere_8013E214(obj);
 
         if (Obj_Countdown_800558AC(obj, -1) == 0 && obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 4;
+            obj->state = ZAKO_T01_STATE_SLOW;
             obj->anim = 4;
             obj->animFrame = obj->animTable[4].start;
             obj->unkA8 = 0x38;
         }
         break;
-    case 4:
+    case ZAKO_T01_STATE_SLOW:
         if (obj->unkA8 != 0) {
             obj->unkA8--;
         }
@@ -705,7 +705,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
         Zako_OrbitPoint_80056258(obj, obj->homeX, obj->homeZ, D_8014115C_type01OrbitRadius, obj->unkA8 >> 3);
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 1;
+            obj->state = ZAKO_T01_STATE_WALK;
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
         }

@@ -907,6 +907,51 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T34_STATE_TURN 5           // turns about to face back along the ridge, 186 VSyncs, then
                                         // ZAKO_T34_STATE_WATCH
 
+// Type 0x02 of Jungle River (ZakoAI_Type02_* of bns.037800; a pink hopper), room 0x07: 1 -> 2 -> 3 -> 4 -> 1, three
+// full cycles (seen in game, with the camera held on it and Spike far away; from the code it then faces its home).
+#define ZAKO_T02_STATE_IDLE 1           // on the ground, unmoved, 86 VSyncs
+#define ZAKO_T02_STATE_LEAP_START 2     // unmoved, its leap anim begun, 14 VSyncs (seen in RAM only)
+#define ZAKO_T02_STATE_LEAP 3           // in the air, up to 637 above the ground and 260 in x, 54 VSyncs
+#define ZAKO_T02_STATE_LAND 4           // back on the ground, 70 more in x, 30 VSyncs, then ZAKO_T02_STATE_IDLE
+
+// Type 0x4A of Tranquil Temple (ZakoAI_Type4A_Update_8013D368 of bns.05A800; a dark red creature with white tusks),
+// room 0x25: 1 -> 2 -> 3 -> 4 -> 3 -> 4 ... (seen in game, with Spike placed near its home; he was hurt twice
+// with it beside him). Speeds in x/z.
+#define ZAKO_T4A_STATE_WAIT 1           // until Spike is near its home (from the code: within its search radius in x/z)
+#define ZAKO_T4A_STATE_FOLLOW_PATH 2    // along its path to its home, about 20 per VSync, 152 VSyncs (seen in RAM only)
+#define ZAKO_T4A_STATE_CHARGE 3         // runs straight with dust at its feet, about 20 per VSync, 26 to 68 VSyncs
+#define ZAKO_T4A_STATE_SKID 4           // slows from about 18 to 5 per VSync, 54 VSyncs in each of six runs, then
+                                        // ZAKO_T4A_STATE_CHARGE again (from the code turned to a new heading)
+
+// Type 0x0A of Primitive Ocean (ZakoAI_Type0A_* of bns.046800; a hammerhead shark), room 0x16: 1 -> 2 -> 5 -> 1, and
+// 3 when Spike was placed in front of it in the water (seen in game). From the code the same handler serves type 0x58,
+// which was not run. 4 (from the code the rest of the lunge) was not reached and stays a number. Speeds in x/z.
+#define ZAKO_T0A_STATE_PATROL 1         // swims, 100 to 108 VSyncs when nothing cut it short
+#define ZAKO_T0A_STATE_SLOW 2           // slows from about 15 to 8 per VSync, 70 VSyncs in each of 12 runs
+#define ZAKO_T0A_STATE_ATTACK 3         // opens its jaws at Spike, 48 to 56 VSyncs; twice it lunged about 420 in x/z
+                                        // and Spike was hurt (0x4C) near its end; then ZAKO_T0A_STATE_SLOW
+#define ZAKO_T0A_STATE_BACK_OFF 5       // darts back about 320 in x/z in 8 VSyncs, then ZAKO_T0A_STATE_PATROL the other
+                                        // way
+
+// Type 0x01 of Dinosaur Valley (ZakoAI_Type01_* of bns.033000; the Triceratops), room 0x05: 1 -> 2 -> 3 -> 4 -> 1,
+// three times (seen in game, with its state, anim, life and status set back by hand from the scene's 5, and its
+// bomb-hit flag set by hand in place of a bomb). It circles its home at 1,000 (from the code its orbit radius).
+// 5 (with life 0, the scene's state) was not run and stays a number.
+#define ZAKO_T01_STATE_WALK 1           // walks round the circle, about a sixth of a turn in 180 VSyncs
+#define ZAKO_T01_STATE_REAR 2           // rears its head, unmoved, 158 VSyncs; its life fell by 1 on entering it
+#define ZAKO_T01_STATE_RUN 3            // runs round the circle, 0.92 of a turn in 398 VSyncs
+#define ZAKO_T01_STATE_SLOW 4           // 0.10 of a turn in 64 VSyncs, then ZAKO_T01_STATE_WALK
+
+// Type 0x36 of Primitive Ocean (ZakoAI_Type36_* of bns.046800; a grey armoured boat with a cannon), room 0x17:
+// 4 -> 2 -> 1 -> 4 (seen in game, with its state and status set back by hand from the scene's 3 (wrecked, from the
+// code), and the fire signal its rider sends (from the code) set by hand; the scene has no rider). 3 and 5 stay
+// numbers.
+#define ZAKO_T36_STATE_REST 1           // after firing, 182 VSyncs (from the code its 90-update countdown, then Spike
+                                        // within 0xC00)
+#define ZAKO_T36_STATE_FIRE 2           // a red flash and an orange shot from the cannon, 22 VSyncs
+#define ZAKO_T36_STATE_WAIT_FIRE 4      // until the fire signal: 899 VSyncs without it; left on the row each write
+                                        // of it first showed
+
 // Zako.monkeySignal values (Zako_SignalBySpawn_80052CC0's second argument), from the code: each value has one sender,
 // and the name says only who sent it (monkey.c); what the enemy does with it is per type.
 #define ZAKO_SIGNAL_MONKEY_ENTER_NODE 1 // Monkey_EnterNode_80040DB0, at a node with flag 0x4000

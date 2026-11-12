@@ -462,7 +462,7 @@ void ZakoAI_Type0A_Bob_8013DAD8(Zako *z) {
 }
 
 void ZakoAI_Type0A_StartDecelerate_8013DB6C(Zako *z) {
-    z->state = 2;
+    z->state = ZAKO_T0A_STATE_SLOW;
     z->anim = 3;
     z->animFrame = z->animTable[3].start;
     z->turnLeft = 0;
@@ -645,18 +645,18 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
     }
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T0A_STATE_PATROL:
         if (obj->unkA8 != 0) {
             obj->unkA8 -= 20;
         }
 
         if (ZakoAI_Type0A_Patrol_8013DC34(obj, (obj->unkA8 >> 3) + 0x21) == 0 && ZakoAI_Type0A_CanCharge_8013D8BC(obj) != 0) {
-            obj->state = 3;
+            obj->state = ZAKO_T0A_STATE_ATTACK;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;
         }
         break;
-    case 3:
+    case ZAKO_T0A_STATE_ATTACK:
         d = obj->animTable[obj->anim].end;
         if (obj->animFrame < d - 0x19) {
             if (obj->pathLen == 0) {
@@ -682,21 +682,21 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
     case 4:
         ZakoAI_Type0A_Lunge_8013DDA8(obj, 0x21);
         break;
-    case 2:
+    case ZAKO_T0A_STATE_SLOW:
         ZakoAI_Type0A_Decelerate_8013DF8C(obj);
 
         if (obj->animFrame >= obj->animTable[obj->anim].start + 0x23) {
             ZakoAI_Type0A_FrontEffect_8013DF04(obj);
-            obj->state = 5;
+            obj->state = ZAKO_T0A_STATE_BACK_OFF;
             obj->unkA8 = 0x280;
         }
         break;
-    case 5:
+    case ZAKO_T0A_STATE_BACK_OFF:
         ZakoAI_Type0A_BackOff_8013E004(obj);
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
             ZakoAI_Type0A_TurnAround_8013D850(obj);
-            obj->state = 1;
+            obj->state = ZAKO_T0A_STATE_PATROL;
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
         }
@@ -1364,7 +1364,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         obj->flags.w |= ZAKO_FLAG_HAS_ATTACH;
         obj->attach0 = (s32)Zako_AllocAttachPoint_80057160(obj, 1, 1);
         Zako_SpawnType_80056BE4(0x3B, 0, obj->slot);
-        obj->state = 1;
+        obj->state = ZAKO_T36_STATE_REST;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->unkDE = 0;
@@ -1375,32 +1375,32 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
     ZakoAI_Type36_CheckSignal_8013FB40(obj);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T36_STATE_REST:
         Zako_TurnToPlayer_8005698C(obj);
 
         if (ZakoAI_Type36_CheckSpikeHit_8013FA50(obj) == 0 && Obj_Countdown_800558AC(obj, -1) == 0 &&
             Zako_IsPlayerOutOfRange_8005656C(obj, obj->posX, obj->posY, obj->posZ, 0xC00) == 0) {
-            obj->state = 4;
+            obj->state = ZAKO_T36_STATE_WAIT_FIRE;
             D_80141868_type36FireSignal = 0;
         }
         break;
-    case 4:
+    case ZAKO_T36_STATE_WAIT_FIRE:
         Zako_TurnToPlayer_8005698C(obj);
 
         if (ZakoAI_Type36_CheckSpikeHit_8013FA50(obj) == 0 && D_80141868_type36FireSignal != 0) {
-            obj->state = 2;
+            obj->state = ZAKO_T36_STATE_FIRE;
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
             obj->unk8F = 0;
         }
         break;
-    case 2:
+    case ZAKO_T36_STATE_FIRE:
         Zako_TurnToPlayer_8005698C(obj);
         ZakoAI_Type36_FireShot_8013F878(obj, obj->animFrame - obj->animTable[obj->anim].start - 1);
 
         if (ZakoAI_Type36_CheckSpikeHit_8013FA50(obj) == 0 && obj->animFrame >= obj->animTable[obj->anim].end) {
             if (++obj->unk8F >= 3) {
-                obj->state = 1;
+                obj->state = ZAKO_T36_STATE_REST;
                 obj->anim = 0;
                 obj->animFrame = obj->animTable[0].start;
                 Obj_Countdown_800558AC(obj, 0x5A);
@@ -1419,7 +1419,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
         break;
     case 5:
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 1;
+            obj->state = ZAKO_T36_STATE_REST;
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
         }

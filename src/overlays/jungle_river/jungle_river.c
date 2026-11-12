@@ -2046,7 +2046,7 @@ void ZakoAI_Type02_StartLeap_801412C4(Zako *z) {
     s32 speed;
 
     z->velY = -0x62;
-    z->state = 3;
+    z->state = ZAKO_T02_STATE_LEAP;
 
     if (Player_WithinXZ_80057114(z->homeX, z->homeZ, z->areaRadius) != 0) {
         dx = D_800EC2A0_player.posX - z->posX;
@@ -2120,7 +2120,7 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
         obj->height = 0xA0;
         obj->size = 5;
         obj->drops = 1;
-        obj->state = 1;
+        obj->state = ZAKO_T02_STATE_IDLE;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->animFrame = obj->animTable[obj->anim].start + (obj->slot * 17) % (obj->animTable[obj->anim].end - obj->animTable[obj->anim].start);
@@ -2130,30 +2130,30 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
     Zako_EmptyStub_80058154(obj, obj->radius);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T02_STATE_IDLE:
         ZakoAI_Type02_SnoutPuff_801413F8(obj);
         ZakoAI_Type02_FacePlayerOrHome_80141504(obj);
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 2;
+            obj->state = ZAKO_T02_STATE_LEAP_START;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;
         }
         break;
-    case 2:
+    case ZAKO_T02_STATE_LEAP_START:
         ZakoAI_Type02_FacePlayerOrHome_80141504(obj);
 
         if (obj->animFrame >= obj->animTable[obj->anim].start + 7) {
             ZakoAI_Type02_StartLeap_801412C4(obj);
         }
         break;
-    case 3:
+    case ZAKO_T02_STATE_LEAP:
         if (++obj->unk8F == 2) {
             ZakoAI_Type02_PlaySENear_801413AC(obj, 0x68);
         }
 
         if (Zako_UpdateLeap_800572EC(obj) != 0) {
-            obj->state = 4;
+            obj->state = ZAKO_T02_STATE_LAND;
             obj->velY = 0;
             obj->velX >>= 1;
             obj->velZ >>= 1;
@@ -2164,11 +2164,11 @@ void ZakoAI_Type02_Update_80141588(Zako *obj) {
             Zako_AddHitSphereNear_80058240(obj, 0x6E, obj->posX, obj->posY - 0x50, obj->posZ, 0xA01, 0x203);
         }
         break;
-    case 4:
+    case ZAKO_T02_STATE_LAND:
         Obj_ApplyVelocity_80055510(obj);
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 1;
+            obj->state = ZAKO_T02_STATE_IDLE;
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
         }

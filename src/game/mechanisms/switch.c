@@ -303,11 +303,11 @@ s32 TouchSwitch_Init_80090450(Mechanism *e) {
     if ((id - 0x2A) < 4U) {
         if (e->unkA == 0) {
             cur = e->unkE;
-            e->state = 0;
+            e->state = TOUCHSWITCH_UNHIT;
         } else {
             cur = e->unk10;
             Mechanism_Trigger_8008FD10(e->unkC, e);
-            e->state = 1;
+            e->state = TOUCHSWITCH_HIT;
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         }
 
@@ -316,7 +316,7 @@ s32 TouchSwitch_Init_80090450(Mechanism *e) {
         initState = e->unkA;
         if (initState == 0) {
             cur = e->unkE;
-            e->state = 0;
+            e->state = TOUCHSWITCH_UNHIT;
         } else if (initState == 1) {
             cur = e->unk10;
             Mechanism_Trigger_8008FD10(e->unkC, e);
@@ -344,9 +344,9 @@ s32 TouchSwitch_Update_800905E0(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     // the first touch triggers entry unkC and shows mesh unk10
-    if (e->state == 0 && obj->contact >= 0) {
+    if (e->state == TOUCHSWITCH_UNHIT && obj->contact >= 0) {
         Mechanism_Trigger_8008FD10(e->unkC, e);
-        e->state = 1;
+        e->state = TOUCHSWITCH_HIT;
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         val = e->unk10;
         Mechanism_SwapModel_80090F34(obj->model, val, val, 0);

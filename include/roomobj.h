@@ -480,6 +480,33 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define SWINGPAIR_OPEN 5                // swings open to 110 degrees, 19 VSyncs
 #define SWINGPAIR_HELD_OPEN 6           // held open, 162 or 142 VSyncs (from the code its unk12 timer); skipped after
                                         // the second smaller swing
+// StepPlatform_Update_800944C0 (main EXE) and Mechanism_StepPlatformUpdate_80141874 (The Great Wall, bns.05D800), the
+// same steps, seen in room 0x3B (entries 4 and 5, two platforms; the screenshots show Spike's on a striped pillar; from
+// the code each starts the other, and in RAM one rose while the other went down by the same amount) and The Great
+// Wall room 0x28 (entry 7, a red octagonal platform floating above the clouds), with Spike placed on it, and placed on
+// it again at the end. y grows downward. Rooms 0x44, 0x4F and 0x51 use the main EXE handler too and were not run.
+#define STEPPLATFORM_AT_START 0         // at its start, until Spike lands on it
+#define STEPPLATFORM_TO_END 1           // moves to its end carrying him: room 0x3B's rose 1,120 in 202 VSyncs (seen in
+                                        // RAM only), room 0x28's went 1,664 down and 3,648 in z in 401 VSyncs
+#define STEPPLATFORM_AT_END 2           // at its end until he lands on it again (he stood on it there until he was
+                                        // placed above it a second time)
+#define STEPPLATFORM_TO_START 3         // back to its start carrying him, 200 VSyncs (room 0x3B) and 400 (room 0x28),
+                                        // then STEPPLATFORM_AT_START
+// TouchSwitch_Init_80090450 / TouchSwitch_Update_800905E0 (main EXE), seen in Tranquil Temple room 0x27 (entry 0, sub-
+// type 0x2D, room object 11) with Stun Club swings at it (the club put in Spike's hand by a RAM write, Spike placed in
+// front of it). Seen in RAM only. Sub-types 0x2E-0x31 use 0 and 1 the same way and add 2, from the code; 2 stays a
+// number.
+#define TOUCHSWITCH_UNHIT 0             // until its room object's contact is set: five swings from 300 in front did not
+                                        // set it, the first swing that ran from 150 did
+#define TOUCHSWITCH_HIT 1               // 2 VSyncs after the contact first read 0x24; from the code it then starts
+                                        // entry unkC (-1 in this entry) and swaps its model
+// Mechanism_SlideXInit_8013F330 / _Update_8013F400 (Tranquil Temple, bns.05A800, room 0x27 entry 1, room object 12),
+// seen with the switch it watches (entry 0, TOUCHSWITCH_* above) hit. Seen in RAM only; from the code it moves its
+// room object in x by its counter.
+#define SLIDEX_WAIT 0                   // until the watched entry reads 1 (it left on the row the switch read 1)
+#define SLIDEX_SLIDE 1                  // counter 0 -> 1536, 16 per game update, 194 VSyncs
+#define SLIDEX_DONE 2                   // stays at the end; from the code also the init's state when the watched entry
+                                        // is already set
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);
