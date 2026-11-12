@@ -495,8 +495,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // then STEPPLATFORM_AT_START
 // TouchSwitch_Init_80090450 / TouchSwitch_Update_800905E0 (main EXE), seen in Tranquil Temple room 0x27 (entry 0, sub-
 // type 0x2D, room object 11) with Stun Club swings at it (the club put in Spike's hand by a RAM write, Spike placed in
-// front of it). Seen in RAM only. Sub-types 0x2E-0x31 use 0 and 1 the same way and add 2, from the code; 2 stays a
-// number.
+// front of it and turned to face it). Seen in RAM only. Sub-types 0x2E-0x31 use 0 and 1 the same way and add 2, from
+// the code; 2 stays a number.
 #define TOUCHSWITCH_UNHIT 0             // until its room object's contact is set: five swings from 300 in front did not
                                         // set it, the first swing that ran from 150 did
 #define TOUCHSWITCH_HIT 1               // 2 VSyncs after the contact first read 0x24; from the code it then starts
