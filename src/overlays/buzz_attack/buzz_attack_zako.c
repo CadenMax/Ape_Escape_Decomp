@@ -1,5 +1,5 @@
 // buzz_attack_zako.c: the Buzz Attack races' enemy types 0x59 and 0x2F, 0x8013D770-0x8013DDD4,
-// ZakoAI_Type59_Update_8013D770 .. ZakoAI_Type2F_Update_8013DAEC in address order (3 functions). One of the
+// ZakoAI_Type59to5E_Update_8013D770 .. ZakoAI_Type2F_Update_8013DAEC in address order (3 functions). One of the
 // developers' original files, recovered from the link layout: it starts right after the data of the object before
 // it (0x8013D72C-0x8013D770): this linker places each object's rodata, data and bss right behind its code, as
 // Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code ends an object; it runs to the end of
@@ -36,12 +36,12 @@ RingEffect D_8013DDE0_type2FRingEffect = {
     { 0 }, 0, 0, 0, 32, 30, 0, 0, 0x7C2C, 0, 136, 39, 27, 5263440, { 0 }, 263172, 0, 34, 28, 20, 0, 0, 0, 0, 0,
 };
 
-// ---- Zako type 0x59 -------------------------------------------------------
+// ---- Zako types 0x59-0x5E -------------------------------------------------
 
 // Draws nothing but a shadow: a hit sphere and the shadow sit 797 units from the zako, at an angle that follows the
 // animation frame; plays SE 0x81 every 0x16 frames while Spike is within 0x400 of home.
 // Main's ZakoAI_Type59to5E runs this for types 0x59-0x5E at levels 7 and 14; types 0x59-0x5B take the branch below.
-void ZakoAI_Type59_Update_8013D770(Zako *obj) {
+void ZakoAI_Type59to5E_Update_8013D770(Zako *obj) {
     VECTOR v;
     s32 a;
     s32 s;

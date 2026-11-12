@@ -410,10 +410,10 @@ s32 Mechanism_DebrisUpdate_8013D218(void) {
     return 0;
 }
 
-// ---- Zako type 0x3A -------------------------------------------------------
+// ---- Zako types 0x3A, 0x43 ------------------------------------------------
 
 // Main's handler for types 0x3A and 0x43 (ZakoAI_Type3A_43) calls 0x8013D6B8 in rooms 0x51 and 0x52 and 0x80141418 in other rooms; this overlay's copy runs in room 0x52. bns.0B9000 (room 0x51) has the same function at the same address, and bns.0AB000 has it at 0x80141418.
-void ZakoAI_Type3A_DefeatBurst_8013D6B8(s16 x, s32 y, s16 z) {
+void ZakoAI_Type3A_43_DefeatBurst_8013D6B8(s16 x, s32 y, s16 z) {
     SVECTOR pos;
 
     memset(&pos, 0, 8);
@@ -484,14 +484,14 @@ void ZakoAI_Type6B_DyingBlasts_8013DAC8(Zako *z, u8 unused1, void *unused2) {
     }
 }
 
-// ---- Zako type 0x10 -------------------------------------------------------
+// ---- Zako types 0x10, 0x4B ------------------------------------------------
 
-void ZakoAI_Type10_ChargeStartEffect_8013DB34(Zako *z) {
+void ZakoAI_Type10_4B_ChargeStartEffect_8013DB34(Zako *z) {
     void *attach = (void *)z->attach1;
     Effect_SpawnRings_800702E4(attach, &D_801440C4_chargeStartRing, 1, 0, &z->dir);
 }
 
-void ZakoAI_Type10_ChargeTrailEffect_8013DB70(Zako *self) {
+void ZakoAI_Type10_4B_ChargeTrailEffect_8013DB70(Zako *self) {
     Zako *z = self;
     s32 attach = z->attach1;
 
@@ -500,7 +500,7 @@ void ZakoAI_Type10_ChargeTrailEffect_8013DB70(Zako *self) {
     }
 }
 
-void ZakoAI_Type10_Sparks_8013DBBC(Zako *z) {
+void ZakoAI_Type10_4B_Sparks_8013DBBC(Zako *z) {
     u32 r;
 
     if (((z->flags.w >> 2) & 1) == 0) {
@@ -515,7 +515,7 @@ void ZakoAI_Type10_Sparks_8013DBBC(Zako *z) {
     }
 }
 
-void ZakoAI_Type10_DrawGlow_8013DC3C(Zako *z) {
+void ZakoAI_Type10_4B_DrawGlow_8013DC3C(Zako *z) {
     SVECTOR pos;
     SVECTOR *src;
 
@@ -526,7 +526,7 @@ void ZakoAI_Type10_DrawGlow_8013DC3C(Zako *z) {
     Effect_DrawGlow_8006AC50(&pos, 2, 1);
 }
 
-void ZakoAI_Type10_StartReturn_8013DC88(Zako *z) {
+void ZakoAI_Type10_4B_StartReturn_8013DC88(Zako *z) {
     s32 angle;
 
     z->state = 4;
@@ -537,7 +537,7 @@ void ZakoAI_Type10_StartReturn_8013DC88(Zako *z) {
     z->orbitAngle = angle % 0x1000;
 }
 
-void ZakoAI_Type10_StartWindup_8013DD14(Zako *z) {
+void ZakoAI_Type10_4B_StartWindup_8013DD14(Zako *z) {
     z->state = 2;
     Obj_PlaySE_80055424(z, 0x6F);
     z->flags.w &= ~1;
@@ -546,12 +546,12 @@ void ZakoAI_Type10_StartWindup_8013DD14(Zako *z) {
 
 // The local is never set: the zako passes through in a0 from the caller.
 // Called through a cast where the bytes need it: calls that pass 1 argument.
-void ZakoAI_Type10_KeepAboveGround_8013DD60(void) {
+void ZakoAI_Type10_4B_KeepAboveGround_8013DD60(void) {
     int a;
     Zako_MoveAboveGround_80056400((Zako *)a, 0x14);
 }
 
-void ZakoAI_Type10_Return_8013DD80(Zako *z) {
+void ZakoAI_Type10_4B_Return_8013DD80(Zako *z) {
     s16 tx;
     s16 tz;
 
@@ -563,15 +563,15 @@ void ZakoAI_Type10_Return_8013DD80(Zako *z) {
     }
 
     Zako_ReturnToHomeY_80055BBC(z, 8);
-    ((void (*)(Zako *))ZakoAI_Type10_KeepAboveGround_8013DD60)(z);
+    ((void (*)(Zako *))ZakoAI_Type10_4B_KeepAboveGround_8013DD60)(z);
 }
 
-void ZakoAI_Type10_Charge_8013DE44(Zako *z) {
+void ZakoAI_Type10_4B_Charge_8013DE44(Zako *z) {
     SVECTOR *dir;
 
     if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
         Obj_PlaySE_80055424(z, 0x5F);
-        ZakoAI_Type10_StartReturn_8013DC88(z);
+        ZakoAI_Type10_4B_StartReturn_8013DC88(z);
         return;
     }
 
@@ -580,7 +580,7 @@ void ZakoAI_Type10_Charge_8013DE44(Zako *z) {
     }
 
     if (Zako_MoveToPoint_80055738(z, z->unkBC, z->unkBE, z->unkC0, ((u16) z->unkA8 << 0x10) >> 0x13) != 0) {
-        ZakoAI_Type10_StartReturn_8013DC88(z);
+        ZakoAI_Type10_4B_StartReturn_8013DC88(z);
     } else {
         z->dir.vx = z->velX;
         dir = &z->dir;
@@ -593,11 +593,11 @@ void ZakoAI_Type10_Charge_8013DE44(Zako *z) {
     }
 
     if (Zako_GetGroundY_80056C78(z, 0, 0, 0) < z->posY) {
-        ZakoAI_Type10_StartReturn_8013DC88(z);
+        ZakoAI_Type10_4B_StartReturn_8013DC88(z);
     }
 }
 
-s32 ZakoAI_Type10_CheckHit_8013DFA8(Zako *z) {
+s32 ZakoAI_Type10_4B_CheckHit_8013DFA8(Zako *z) {
     if ((z->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK) {
         z->flags.w &= ~ZAKO_FLAG_ROT_MODE;
         z->prevAnim = z->anim;
@@ -612,7 +612,7 @@ s32 ZakoAI_Type10_CheckHit_8013DFA8(Zako *z) {
 }
 
 // Main's ZakoAI_Type10_4B runs this for types 0x10 and 0x4B at level 29.
-void ZakoAI_Type10_Update_8013E02C(Zako *z) {
+void ZakoAI_Type10_4B_Update_8013E02C(Zako *z) {
     s16 y;
 
     if (z->flags.bits.init == 0) {
@@ -640,7 +640,7 @@ void ZakoAI_Type10_Update_8013E02C(Zako *z) {
 
     Zako_EmptyStub_80058154(z, z->radius);
 
-    if (ZakoAI_Type10_CheckHit_8013DFA8(z) != 0) {
+    if (ZakoAI_Type10_4B_CheckHit_8013DFA8(z) != 0) {
         return;
     }
 
@@ -648,19 +648,19 @@ void ZakoAI_Type10_Update_8013E02C(Zako *z) {
     case 1:
         Zako_OrbitHome_80055E8C(z, 8);
         Zako_ReturnToHomeY_80055BBC(z, 8);
-        ((void (*)(Zako *))ZakoAI_Type10_KeepAboveGround_8013DD60)(z);
+        ((void (*)(Zako *))ZakoAI_Type10_4B_KeepAboveGround_8013DD60)(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             if (Zako_SeesPlayer_800567D8(z, 0x168, -0x1000, 0x400) != 0) {
-                ZakoAI_Type10_StartWindup_8013DD14(z);
+                ZakoAI_Type10_4B_StartWindup_8013DD14(z);
             }
         }
         break;
     case 2:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
-        ZakoAI_Type10_DrawGlow_8013DC3C(z);
-        ZakoAI_Type10_Sparks_8013DBBC(z);
+        ZakoAI_Type10_4B_DrawGlow_8013DC3C(z);
+        ZakoAI_Type10_4B_Sparks_8013DBBC(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = 3;
@@ -670,7 +670,7 @@ void ZakoAI_Type10_Update_8013E02C(Zako *z) {
             z->unkC0 = D_800EC2A0_player.posZ;
             z->unkBE = D_800EC2A0_player.posY - 0xC8;
             z->unk8F = 0;
-            ZakoAI_Type10_ChargeStartEffect_8013DB34(z);
+            ZakoAI_Type10_4B_ChargeStartEffect_8013DB34(z);
         }
         break;
     case 3:
@@ -683,22 +683,22 @@ void ZakoAI_Type10_Update_8013E02C(Zako *z) {
             }
         }
 
-        ZakoAI_Type10_Charge_8013DE44(z);
-        ZakoAI_Type10_DrawGlow_8013DC3C(z);
-        ZakoAI_Type10_Sparks_8013DBBC(z);
-        ZakoAI_Type10_ChargeTrailEffect_8013DB70(z);
+        ZakoAI_Type10_4B_Charge_8013DE44(z);
+        ZakoAI_Type10_4B_DrawGlow_8013DC3C(z);
+        ZakoAI_Type10_4B_Sparks_8013DBBC(z);
+        ZakoAI_Type10_4B_ChargeTrailEffect_8013DB70(z);
         break;
     case 4:
-        ZakoAI_Type10_Return_8013DD80(z);
+        ZakoAI_Type10_4B_Return_8013DD80(z);
         break;
     }
 }
 
-// ---- Zako type 0x59 -------------------------------------------------------
+// ---- Zako types 0x59-0x5E -------------------------------------------------
 
 // The zako model itself is not drawn here: only a hit sphere and a shadow that circle it, 797 units out, in step with its animation.
 // Main's ZakoAI_Type59to5E runs this for types 0x59-0x5E at level 29; types 0x59-0x5B take the branch below.
-void ZakoAI_Type59_Update_8013E340(Zako *obj) {
+void ZakoAI_Type59to5E_Update_8013E340(Zako *obj) {
     VECTOR v;
     s32 a;
     s32 s;

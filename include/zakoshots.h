@@ -10,7 +10,7 @@
 
 // One shot of zako type 0x42 (Specter's Factory 078000 D_80141738_type42Shots,
 // TV Tower 082800 D_80144640_type42Shots), 4 slots of 0x14 bytes.
-// ZakoAI_Type42_FireShot fills a slot, ZakoAI_Type42_UpdateShots moves it.
+// ZakoAI_Type42_4C_FireShot fills a slot, ZakoAI_Type42_4C_UpdateShots moves it.
 typedef struct ZakoType42Shot {
     s16 x;                  // 0x00 position
     s16 y;                  // 0x02

@@ -1,5 +1,5 @@
 // dark_ruins.c: Dark Ruins' room code: its enemies and mechanisms, 0x8013D000-0x80141150,
-// ZakoAI_Type67_InitSize_8013D000 .. Mechanism_StepSE_801410F4 in address order (69 functions). One of the
+// ZakoAI_Type67to69_InitSize_8013D000 .. Mechanism_StepSE_801410F4 in address order (69 functions). One of the
 // developers' original files, recovered from the link layout: it opens the overlay, at its load address; it runs to
 // the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned here,
 // so only 13 of its function starts could begin an object unseen (16-aligned, no padding before them); none of them
@@ -108,9 +108,9 @@ void ZakoAI_Type20_UpdateShots_8013DDD8(void);
 s32 Mechanism_RidePlatformStepPath_80140368(RoomObj *obj);
 s32 Mechanism_FallingFloorMonkeyOn_80141034(s16 *box);
 
-// ---- Zako type 0x67 -------------------------------------------------------
+// ---- Zako types 0x67-0x69 -------------------------------------------------
 
-void ZakoAI_Type67_InitSize_8013D000(Zako *z) {
+void ZakoAI_Type67to69_InitSize_8013D000(Zako *z) {
     s32 type;
 
     Zako_SetTypeModel_80052058(z, 0x69);
@@ -127,7 +127,7 @@ void ZakoAI_Type67_InitSize_8013D000(Zako *z) {
         z->shadowSize = 0x50;
         z->collFlags = -0x7DFD;
         z->life = 0x1E;
-        z->state = ZAKO_T67_STATE_CHASE;
+        z->state = ZAKO_T67to69_STATE_CHASE;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
         break;
@@ -137,7 +137,7 @@ void ZakoAI_Type67_InitSize_8013D000(Zako *z) {
         z->shadowSize = 0x28;
         z->collFlags = -0x7DFE;
         z->life = 0x14;
-        z->state = ZAKO_T67_STATE_SPLIT_HOP;
+        z->state = ZAKO_T67to69_STATE_SPLIT_HOP;
         z->anim = 2;
         z->animFrame = z->animTable[2].start;
         break;
@@ -148,14 +148,14 @@ void ZakoAI_Type67_InitSize_8013D000(Zako *z) {
         z->collFlags = -0x7EFD;
         z->life = 2;
         z->drops = 0;
-        z->state = ZAKO_T67_STATE_SPLIT_HOP;
+        z->state = ZAKO_T67to69_STATE_SPLIT_HOP;
         z->anim = 2;
         z->animFrame = z->animTable[2].start;
         break;
     }
 }
 
-Zako *ZakoAI_Type67_FindTwin_8013D130(Zako *self, s32 type, s32 active) {
+Zako *ZakoAI_Type67to69_FindTwin_8013D130(Zako *self, s32 type, s32 active) {
     s32 i;
     Zako *z;
 
@@ -177,63 +177,63 @@ Zako *ZakoAI_Type67_FindTwin_8013D130(Zako *self, s32 type, s32 active) {
     return 0;
 }
 
-// A type-0x68 slot whose type-0x67 twin at the same home is still active is a reserve slot, so ZakoAI_Type67_Update kills it at init.
+// A type-0x68 slot whose type-0x67 twin at the same home is still active is a reserve slot, so ZakoAI_Type67to69_Update kills it at init.
 // Called through a cast where the bytes need it: calls that pass no arguments.
-s32 ZakoAI_Type67_ParentAlive_8013D1CC(Zako *z) {
+s32 ZakoAI_Type67to69_ParentAlive_8013D1CC(Zako *z) {
     if (z->type == 0x68) {
-        return (s32)ZakoAI_Type67_FindTwin_8013D130(z, 0x67, 1);
+        return (s32)ZakoAI_Type67to69_FindTwin_8013D130(z, 0x67, 1);
     }
 
     return 0;
 }
 
-void ZakoAI_Type67_Launch_8013D200(Zako *z, s16 velX, s16 velZ) {
+void ZakoAI_Type67to69_Launch_8013D200(Zako *z, s16 velX, s16 velZ) {
     z->velY = -0x2D;
     z->velX = velX;
     z->velZ = velZ;
     z->flags.w = (z->flags.w & ~ZAKO_FLAG_KB_WALL) | ZAKO_FLAG_BOUNCED;
 }
 
-void ZakoAI_Type67_SplitInto_8013D228(Zako *z, s32 type) {
+void ZakoAI_Type67to69_SplitInto_8013D228(Zako *z, s32 type) {
     s32 velX;
     s32 velZ;
     Zako *twin;
 
     velX = (z->dir.vz * -15) >> 12;
     velZ = (z->dir.vx * 15) >> 12;
-    twin = ZakoAI_Type67_FindTwin_8013D130(z, type, 0);
+    twin = ZakoAI_Type67to69_FindTwin_8013D130(z, type, 0);
     if (twin != 0) {
         Zako_Respawn_80056B04(twin, (Vec3i *)&z->posX, z->slot);
-        ZakoAI_Type67_Launch_8013D200(twin, velX, velZ);
+        ZakoAI_Type67to69_Launch_8013D200(twin, velX, velZ);
     }
 
     z->type = type;
-    ZakoAI_Type67_Launch_8013D200(z, -velX, -velZ);
-    ZakoAI_Type67_InitSize_8013D000(z);
+    ZakoAI_Type67to69_Launch_8013D200(z, -velX, -velZ);
+    ZakoAI_Type67to69_InitSize_8013D000(z);
 }
 
-void ZakoAI_Type67_Split_8013D2DC(Zako *z) {
+void ZakoAI_Type67to69_Split_8013D2DC(Zako *z) {
     s32 nextType;
     u8 type;
 
     type = z->type;
     if (type == 0x67) {
         nextType = 0x68;
-        ZakoAI_Type67_SplitInto_8013D228(z, nextType);
+        ZakoAI_Type67to69_SplitInto_8013D228(z, nextType);
     } else if (type == 0x68) {
         nextType = 0x69;
-        ZakoAI_Type67_SplitInto_8013D228(z, nextType);
+        ZakoAI_Type67to69_SplitInto_8013D228(z, nextType);
     }
 
     Zako_SpawnHitEffect_800573C0(z, 0, 0, 0);
 }
 
-void ZakoAI_Type67_Die_8013D33C(Zako *z) {
+void ZakoAI_Type67to69_Die_8013D33C(Zako *z) {
     Zako_SpawnHitEffect_800573C0(z, 0, 0, 0);
     Zako_Kill_80051EB8(z, 1);
 }
 
-void ZakoAI_Type67_UpdateHeight_8013D378(Zako *z) {
+void ZakoAI_Type67to69_UpdateHeight_8013D378(Zako *z) {
     s32 base;
 
     if (z->type == 0x67) {
@@ -252,10 +252,10 @@ void ZakoAI_Type67_UpdateHeight_8013D378(Zako *z) {
     z->height = (z->posY - z->rootTrans[1]) * 2 + base;
 }
 
-void ZakoAI_Type67_HopEffects_8013D3D8(Zako *z) {
+void ZakoAI_Type67to69_HopEffects_8013D3D8(Zako *z) {
     s32 frame;
 
-    if (z->state != ZAKO_T67_STATE_SPLIT_HOP) {
+    if (z->state != ZAKO_T67to69_STATE_SPLIT_HOP) {
         frame = z->animFrame - z->animTable[z->anim].start;
         if (frame == 6) {
             if (Player_WithinXZ_80057114(z->posX, z->posZ, 0x800) != 0) {
@@ -270,29 +270,29 @@ void ZakoAI_Type67_HopEffects_8013D3D8(Zako *z) {
     }
 }
 
-// ZAKO types 0x67/0x68/0x69 (level 5): a splitting enemy; when its knockback ends (flags bit 20) a 0x67 becomes a 0x68 and respawns a reserve 0x68 twin, a 0x68 likewise two 0x69 (ZakoAI_Type67_Split_8013D2DC); touching Spike (hit result 6) kills a 0x69 and sends a 0x67/0x68 running from him for 60 frames.
-void ZakoAI_Type67_Update_8013D484(Zako *entity) {
+// ZAKO types 0x67/0x68/0x69 (level 5): a splitting enemy; when its knockback ends (flags bit 20) a 0x67 becomes a 0x68 and respawns a reserve 0x68 twin, a 0x68 likewise two 0x69 (ZakoAI_Type67to69_Split_8013D2DC); touching Spike (hit result 6) kills a 0x69 and sends a 0x67/0x68 running from him for 60 frames.
+void ZakoAI_Type67to69_Update_8013D484(Zako *entity) {
     if (((entity->flags.w >> 3) & 1) == 0) {
-        if (((s32 (*)(void))ZakoAI_Type67_ParentAlive_8013D1CC)() != 0) {
+        if (((s32 (*)(void))ZakoAI_Type67to69_ParentAlive_8013D1CC)() != 0) {
             Zako_Kill_80051EB8(entity, 0);
             return;
         }
 
-        ZakoAI_Type67_InitSize_8013D000(entity);
+        ZakoAI_Type67to69_InitSize_8013D000(entity);
         entity->flags.w |= ZAKO_FLAG_INIT;
     }
 
     Zako_EmptyStub_80058154(entity, entity->radius);
 
     if (((entity->flags.w >> 20) & 1) != 0) {
-        ZakoAI_Type67_Split_8013D2DC(entity);
+        ZakoAI_Type67to69_Split_8013D2DC(entity);
         entity->flags.w &= ~ZAKO_FLAG_KB_DONE;
     }
 
-    ZakoAI_Type67_UpdateHeight_8013D378(entity);
+    ZakoAI_Type67to69_UpdateHeight_8013D378(entity);
 
     switch (entity->state) {
-    case ZAKO_T67_STATE_CHASE:
+    case ZAKO_T67to69_STATE_CHASE:
         if (Zako_IsPlayerOutOfRange_8005656C(entity, entity->homeX, entity->posY, entity->homeZ, entity->searchRadius) == 0) {
             Zako_ChasePlayer_80055C20(entity, 0xE);
         } else {
@@ -303,9 +303,9 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
 
         if (Zako_PopHitResult_8005830C(entity, 0) == CONTACT_ATTACK_LANDED) {
             if (entity->type == 0x69) {
-                ZakoAI_Type67_Die_8013D33C(entity);
+                ZakoAI_Type67to69_Die_8013D33C(entity);
             } else {
-                entity->state = ZAKO_T67_STATE_RUN_AWAY;
+                entity->state = ZAKO_T67to69_STATE_RUN_AWAY;
                 Obj_Countdown_800558AC(entity, 0x3C);
             }
         } else {
@@ -314,27 +314,27 @@ void ZakoAI_Type67_Update_8013D484(Zako *entity) {
                                           entity->attack, entity->collFlags);
         }
         break;
-    case ZAKO_T67_STATE_RUN_AWAY:
+    case ZAKO_T67to69_STATE_RUN_AWAY:
         Zako_RunFromPlayer_80056148(entity, 0xE);
         Zako_WalkSnap_80055480(entity);
 
         if (Obj_Countdown_800558AC(entity, -1) == 0) {
-            entity->state = ZAKO_T67_STATE_CHASE;
+            entity->state = ZAKO_T67to69_STATE_CHASE;
         }
         break;
-    case ZAKO_T67_STATE_SPLIT_HOP:
+    case ZAKO_T67to69_STATE_SPLIT_HOP:
         if (Zako_UpdateLeap_800572EC(entity) != 0) {
             entity->velZ = 0;
             entity->velY = 0;
             entity->velX = 0;
-            entity->state = ZAKO_T67_STATE_CHASE;
+            entity->state = ZAKO_T67to69_STATE_CHASE;
             entity->anim = 0;
             entity->animFrame = entity->animTable[0].start;
         }
         break;
     }
 
-    ZakoAI_Type67_HopEffects_8013D3D8(entity);
+    ZakoAI_Type67to69_HopEffects_8013D3D8(entity);
 }
 
 // ---- Zako type 0x1F -------------------------------------------------------
@@ -1101,12 +1101,12 @@ void ZakoAI_Type14_Update_8013EF54(Zako *self) {
     }
 }
 
-// ---- Zako type 0x10 -------------------------------------------------------
+// ---- Zako types 0x10, 0x4B ------------------------------------------------
 
-void ZakoAI_Type10_StartReturn_8013F0A0(Zako *self) {
+void ZakoAI_Type10_4B_StartReturn_8013F0A0(Zako *self) {
     s32 angle;
 
-    self->state = ZAKO_T10_STATE_RETURN;
+    self->state = ZAKO_T10_4B_STATE_RETURN;
     self->anim = 0;
     self->animFrame = self->animTable[0].start;
     self->flags.w &= ~ZAKO_FLAG_ROT_MODE;
@@ -1114,8 +1114,8 @@ void ZakoAI_Type10_StartReturn_8013F0A0(Zako *self) {
     self->orbitAngle = angle % 0x1000;
 }
 
-void ZakoAI_Type10_StartWindup_8013F12C(Zako *self) {
-    self->state = ZAKO_T10_STATE_WINDUP;
+void ZakoAI_Type10_4B_StartWindup_8013F12C(Zako *self) {
+    self->state = ZAKO_T10_4B_STATE_WINDUP;
     self->anim = 2;
     self->animFrame = self->animTable[2].start;
     Obj_PlaySE_80055424(self, SE_ZAKO_START_ATTACK);
@@ -1123,11 +1123,11 @@ void ZakoAI_Type10_StartWindup_8013F12C(Zako *self) {
 }
 
 // Zako_MoveAboveGround also applies the velocity to the position before the ground clamp
-void ZakoAI_Type10_KeepAboveGround_8013F17C(int self) {
+void ZakoAI_Type10_4B_KeepAboveGround_8013F17C(int self) {
     Zako_MoveAboveGround_80056400((Zako *)self, 0x14);
 }
 
-void ZakoAI_Type10_Return_8013F19C(Zako *self) {
+void ZakoAI_Type10_4B_Return_8013F19C(Zako *self) {
     s16 x;
 
     x = self->homeX + ((rcos(self->orbitAngle) * self->areaRadius) >> 12);
@@ -1135,20 +1135,20 @@ void ZakoAI_Type10_Return_8013F19C(Zako *self) {
     if (((s32 (*)(Zako *, s16, s16, s16, s32))Zako_MoveToPoint_80055738)(self, x, self->posY,
                       (self->homeZ + ((rsin(self->orbitAngle) * self->areaRadius) >> 12)),
                       0x14) != 0) {
-        self->state = ZAKO_T10_STATE_ORBIT;
+        self->state = ZAKO_T10_4B_STATE_ORBIT;
         Obj_Countdown_800558AC(self, 0x1E);
     }
 
     Zako_ReturnToHomeY_80055BBC(self, 8);
-    ZakoAI_Type10_KeepAboveGround_8013F17C((int)self);
+    ZakoAI_Type10_4B_KeepAboveGround_8013F17C((int)self);
 }
 
-void ZakoAI_Type10_Charge_8013F260(Zako *actor) {
+void ZakoAI_Type10_4B_Charge_8013F260(Zako *actor) {
     s16 *ptr;
 
     if (Zako_PopHitResult_8005830C(actor, 0) == CONTACT_ATTACK_LANDED) {
         Obj_PlaySE_80055424(actor, 0x5F);
-        ZakoAI_Type10_StartReturn_8013F0A0(actor);
+        ZakoAI_Type10_4B_StartReturn_8013F0A0(actor);
         return;
     }
 
@@ -1157,7 +1157,7 @@ void ZakoAI_Type10_Charge_8013F260(Zako *actor) {
     }
 
     if (Zako_MoveToPoint_80055738(actor, actor->unkBC, actor->unkBE, actor->unkC0, (actor->unkA8) >> 3) != 0) {
-        ZakoAI_Type10_StartReturn_8013F0A0(actor);
+        ZakoAI_Type10_4B_StartReturn_8013F0A0(actor);
         return;
     }
 
@@ -1170,7 +1170,7 @@ void ZakoAI_Type10_Charge_8013F260(Zako *actor) {
     actor->hit[0] = Zako_AddHitSphereNear_80058240(actor, (actor->radius + 0x32), actor->posX, (actor->posY - 0x1E), actor->posZ, 1, 0x103);
 }
 
-s32 ZakoAI_Type10_CheckHit_8013F384(Zako *self) {
+s32 ZakoAI_Type10_4B_CheckHit_8013F384(Zako *self) {
     if ((self->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK) {
         self->flags.w = self->flags.w & ~ZAKO_FLAG_ROT_MODE;
         self->prevAnim = self->anim;
@@ -1185,7 +1185,7 @@ s32 ZakoAI_Type10_CheckHit_8013F384(Zako *self) {
 }
 
 // ZAKO types 0x10/0x4B (main's ZakoAI_Type10_4B runs this for both at level 5): flier that orbits home, locks Spike's position and charges at a point 200 above his feet.
-void ZakoAI_Type10_Update_8013F408(Zako *actor) {
+void ZakoAI_Type10_4B_Update_8013F408(Zako *actor) {
     u8 state;
     u8 count;
     u8 idx;
@@ -1210,25 +1210,25 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
 
     Zako_EmptyStub_80058154(actor, actor->radius);
 
-    if (ZakoAI_Type10_CheckHit_8013F384(actor) == 0) {
+    if (ZakoAI_Type10_4B_CheckHit_8013F384(actor) == 0) {
         state = actor->state;
         switch (state) {
-        case ZAKO_T10_STATE_ORBIT:
+        case ZAKO_T10_4B_STATE_ORBIT:
             Zako_OrbitHome_80055E8C(actor, 8);
             Zako_ReturnToHomeY_80055BBC(actor, 8);
-            ZakoAI_Type10_KeepAboveGround_8013F17C((int)actor);
+            ZakoAI_Type10_4B_KeepAboveGround_8013F17C((int)actor);
 
             if (Obj_Countdown_800558AC(actor, -1) == 0) {
                 if (Zako_SeesPlayer_800567D8(actor, 0x168, -0x1000, 0x400) != 0) {
-                    ZakoAI_Type10_StartWindup_8013F12C(actor);
+                    ZakoAI_Type10_4B_StartWindup_8013F12C(actor);
                 }
             }
             break;
-        case ZAKO_T10_STATE_WINDUP:
+        case ZAKO_T10_4B_STATE_WINDUP:
             Obj_TurnToward_8005687C(actor, (D_800EC2A0_player.posX - actor->posX), (D_800EC2A0_player.posZ - actor->posZ), 0, 0x1000);
 
             if (actor->animFrame >= (actor->animTable[actor->anim].end - 0xA)) {
-                actor->state = ZAKO_T10_STATE_CHARGE;
+                actor->state = ZAKO_T10_4B_STATE_CHARGE;
                 actor->unkA8 = 0;
                 actor->flags.w |= 0x10000;
                 actor->unkBC = D_800EC2A0_player.posX;
@@ -1237,7 +1237,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
                 actor->unk8F = 0;
             }
             break;
-        case ZAKO_T10_STATE_CHARGE:
+        case ZAKO_T10_4B_STATE_CHARGE:
             count = actor->unk8F;
             if (count < 3) {
                 actor->unk8F = count + 1;
@@ -1247,10 +1247,10 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
                 }
             }
 
-            ZakoAI_Type10_Charge_8013F260(actor);
+            ZakoAI_Type10_4B_Charge_8013F260(actor);
 
             if (Zako_GetGroundY_80056C78(actor, 0, 0, 0) < actor->posY) {
-                ZakoAI_Type10_StartReturn_8013F0A0(actor);
+                ZakoAI_Type10_4B_StartReturn_8013F0A0(actor);
             } else {
                 idx = actor->anim;
                 if (actor->animFrame >= actor->animTable[idx].end) {
@@ -1261,8 +1261,8 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
                 }
             }
             break;
-        case ZAKO_T10_STATE_RETURN:
-            ZakoAI_Type10_Return_8013F19C(actor);
+        case ZAKO_T10_4B_STATE_RETURN:
+            ZakoAI_Type10_4B_Return_8013F19C(actor);
             break;
         }
 

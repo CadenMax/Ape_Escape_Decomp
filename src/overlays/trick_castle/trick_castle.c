@@ -318,7 +318,7 @@ extern s32 (*D_80144950_effectHandlers[])(AddEffectEntry *);
 
 s16 *D_801449D4_effectScripts[1] = { D_80144978_pieceDustScript };
 
-// Reached only from main Cutscene_EndRoomFixup_8005BC30 (room 0x30) after a cutscene; types 0x51/0x64/0x65 all run ZakoAI_Type51_Update_80141C90.
+// Reached only from main Cutscene_EndRoomFixup_8005BC30 (room 0x30) after a cutscene; types 0x51/0x64/0x65 all run ZakoAI_Type51_64_65_Update_80141C90.
 void TrickCastle_RemoveCutsceneActors_8013D000(s32 unused) {
     s32 slot;
 
@@ -2178,9 +2178,10 @@ void ZakoAI_Type24_Update_80141AE0(Zako *z) {
     }
 }
 
-// ---- Zako type 0x51 -------------------------------------------------------
+// ---- Zako types 0x51, 0x64, 0x65 ------------------------------------------
 
-void ZakoAI_Type51_Update_80141C90(Zako *z) {
+// Shared by types 0x51, 0x64 and 0x65 (from the code).
+void ZakoAI_Type51_64_65_Update_80141C90(Zako *z) {
     if (!((z->flags.w >> 3) & 1)) {
         z->shadowSize = 0x64;
         z->turnSpeed = 0x5B;

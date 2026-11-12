@@ -405,10 +405,10 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
     }
 }
 
-// ---- Zako type 0x35 -------------------------------------------------------
+// ---- Zako types 0x35, 0x62 ------------------------------------------------
 
 // ZAKO types 0x35 and 0x62: stands turning toward Spike; removed once progress byte 5 reaches 5, or in room 0x4C once spawn entry 6's state reaches 5.
-void ZakoAI_Type35_Update_8013DC1C(Zako *self) {
+void ZakoAI_Type35_62_Update_8013DC1C(Zako *self) {
     if (((self->flags.w >> 3) & 1) == 0) {
         self->shadowSize = 0x64;
         self->turnSpeed = 0x5B;

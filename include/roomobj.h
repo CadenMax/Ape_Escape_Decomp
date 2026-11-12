@@ -280,8 +280,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define MECHANISM_SIGNAL_SET_STATE_1 8  // state = 1; sent by ZakoAI_Type3C_SignalDefeat_8013E134
 #define MECHANISM_SIGNAL_SET_STATE 9    // state = arg + 1; sent for each floor section by the room 0x56 boss
 #define MECHANISM_SIGNAL_START 11       // state 0 -> 1; sent by ZakoAI_Type56_SignalDefeated_8013E864
-// 12: seen in game sent once, by the Dexter's Island column (room 0x1C, ZakoAI_Type2C_Update_8013F2CC) in
-// ZAKO_T2C_STATE_RISE_AWAY, after Stun Club hits took its life 12 -> 8 -> 4 -> 0; the entry it named (a
+// 12: seen in game sent once, by the Dexter's Island column (room 0x1C, ZakoAI_Type2C_70_Update_8013F2CC) in
+// ZAKO_T2C_70_STATE_RISE_AWAY, after Stun Club hits took its life 12 -> 8 -> 4 -> 0; the entry it named (a
 // Mechanism_RiseUpdate_80142164 entry, type 39) then went 4 -> 5, its unk6 rising by 32 every second VSync to 1728,
 // then 1.
 #define MECHANISM_SIGNAL_COLUMN_GONE 12 // state 4 -> 5 (the case shared with 13 and 15, from the code); sent by the column

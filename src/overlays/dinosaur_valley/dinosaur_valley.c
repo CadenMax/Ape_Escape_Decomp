@@ -932,9 +932,9 @@ void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
     }
 }
 
-// ---- Zako type 0x30 -------------------------------------------------------
+// ---- Zako types 0x30, 0x3B ------------------------------------------------
 
-void ZakoAI_Type30_DrawLampGlow_8013EE34(Zako *z) {
+void ZakoAI_Type30_3B_DrawLampGlow_8013EE34(Zako *z) {
     Vec3s pos;
     Vec3s *att;
 
@@ -945,7 +945,7 @@ void ZakoAI_Type30_DrawLampGlow_8013EE34(Zako *z) {
     Effect_DrawGlow_8006AC50((SVECTOR *)&pos, 2, 0);
 }
 
-void ZakoAI_Type30_CopyMountPose_8013EE80(Zako *destination, Zako *source)
+void ZakoAI_Type30_3B_CopyMountPose_8013EE80(Zako *destination, Zako *source)
 {
     destination->posX = source->posX;
     destination->posY = source->posY;
@@ -960,7 +960,8 @@ void ZakoAI_Type30_CopyMountPose_8013EE80(Zako *destination, Zako *source)
 // rider is a zako, not that catchable monkey: in room 0x05 the Monkey slot does not move with the Triceratops
 // (seen in game). Room 0x05's letter (message 77) and .ZED (types 0x01, 0x30 and
 // three 0x4F) are unverified.
-void ZakoAI_Type30_Update_8013EED0(Zako *e) {
+// Shared by types 0x30 and 0x3B (from the code).
+void ZakoAI_Type30_3B_Update_8013EED0(Zako *e) {
     Zako *other;
 
     other = &D_800E6A20_zako[e->parent];
@@ -968,7 +969,7 @@ void ZakoAI_Type30_Update_8013EED0(Zako *e) {
     if (!((e->flags.w >> 3) & 1)) {
         e->shadowSize = 0x32;
         e->turnSpeed = 0x5B;
-        ZakoAI_Type30_CopyMountPose_8013EE80(e, other);
+        ZakoAI_Type30_3B_CopyMountPose_8013EE80(e, other);
         e->flags.w |= ZAKO_FLAG_HAS_ATTACH;
         e->attach0 = (s32)Zako_AllocAttachPoint_80057160(e, 0x12, -1);
         e->attach1 = (s32)Zako_AllocAttachPoint_80057160(e, 6, 0x45);
@@ -978,8 +979,8 @@ void ZakoAI_Type30_Update_8013EED0(Zako *e) {
         e->flags.w |= ZAKO_FLAG_INIT;
     }
 
-    ZakoAI_Type30_CopyMountPose_8013EE80(e, other);
-    ZakoAI_Type30_DrawLampGlow_8013EE34(e);
+    ZakoAI_Type30_3B_CopyMountPose_8013EE80(e, other);
+    ZakoAI_Type30_3B_DrawLampGlow_8013EE34(e);
 
     if (other->life == 0) {
         Zako_Kill_80051EB8(e, 0);

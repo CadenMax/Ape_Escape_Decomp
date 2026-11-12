@@ -79,17 +79,17 @@
 #define SE_ZAKO_TYPE05_21_31_SPOT 0x63   // ZakoAI_Type05_21_31_SpotPlayer_80053D08 (flags bits 24-25 not 2)
 #define SE_ZAKO_TYPE05_21_31_CHARGE 0xA1 // ZakoAI_Type05_21_31_ChargeSE_800539D4
 #define SE_ZAKO_TYPE06_ALERT 0x9E   // ZakoAI_Type06_CheckAlert_80140FD4 (game)
-#define SE_ZAKO_TYPE0A_FRONT_EFFECT 0xA3 // ZakoAI_Type0A_FrontEffect_8013DF04, with effect 0x100
-#define SE_ZAKO_TYPE11_SHAKE 0x99   // ZakoAI_Type11_Update_8013D914: ZakoAI_Type11_SticksShaken_8013D000, then every 10 frames of state 4
-#define SE_ZAKO_TYPE11_DEATH 0x9A   // ZakoAI_Type11_StartDeath_8013D608 (game)
-#define SE_ZAP_BARRIER 0x66         // the looped sound of the Specter Land zap barriers (Mechanism_ZapBarrier* / FlagZapBarrier*) and the room 0x51 shock fence (Mechanism_ShockFenceUpdate_8013F370), all game
-#define SE_SHUTTLE 0x7D             // Mechanism_ShuttleUpdate_8013EDD0 loop within 0x1800 (The Great Wall)
-#define SE_SHRINK_AWAY 0xAA         // Mechanism_ShrinkAwayUpdate_801421E4, when it starts shrinking
-#define SE_RIDE_CAR_LAND 0x19       // SpecterLand_RideStep_80140430, the ride car landing from a hop (with Camera_Shake)
-#define SE_ROOM46_BOSS_SEEKER 0x97  // SpecterLand_Room46Boss_SeekersUpdate_8013E2BC (game)
-#define SE_TVTOWER_DRONE 0x96       // TVTower_Boss_UpdateDrones_8013F8B8 (game): at random while a drone moves (timer & 0x1F == 0), and when it starts bouncing
-#define SE_TVTOWER_DRONE_BURST 0x90 // TVTower_Boss_UpdateDrones_8013F8B8: with TVTower_Boss_DroneBurst_8013F838 (drone state 3)
-#define SE_GALAXY_GAME_OVER 0x50    // GalaxyMonkey_GameOver_8013E754 loop ("GAME OVER")
-#define SE_GALAXY_MESSAGE_CHAR 0xA4 // GalaxyMonkey_UpdateMessage_80138150, each character typed out
+#define SE_ZAKO_TYPE0A_58_FRONT_EFFECT 0xA3 // ZakoAI_Type0A_58_FrontEffect_8013DF04, with effect 0x100
+#define SE_ZAKO_TYPE11_SHAKE 0x99           // ZakoAI_Type11_Update_8013D914: ZakoAI_Type11_SticksShaken_8013D000, then every 10 frames of state 4
+#define SE_ZAKO_TYPE11_DEATH 0x9A           // ZakoAI_Type11_StartDeath_8013D608 (game)
+#define SE_ZAP_BARRIER 0x66                 // the looped sound of the Specter Land zap barriers (Mechanism_ZapBarrier* / FlagZapBarrier*) and the room 0x51 shock fence (Mechanism_ShockFenceUpdate_8013F370), all game
+#define SE_SHUTTLE 0x7D                     // Mechanism_ShuttleUpdate_8013EDD0 loop within 0x1800 (The Great Wall)
+#define SE_SHRINK_AWAY 0xAA                 // Mechanism_ShrinkAwayUpdate_801421E4, when it starts shrinking
+#define SE_RIDE_CAR_LAND 0x19               // SpecterLand_RideStep_80140430, the ride car landing from a hop (with Camera_Shake)
+#define SE_ROOM46_BOSS_SEEKER 0x97          // SpecterLand_Room46Boss_SeekersUpdate_8013E2BC (game)
+#define SE_TVTOWER_DRONE 0x96               // TVTower_Boss_UpdateDrones_8013F8B8 (game): at random while a drone moves (timer & 0x1F == 0), and when it starts bouncing
+#define SE_TVTOWER_DRONE_BURST 0x90         // TVTower_Boss_UpdateDrones_8013F8B8: with TVTower_Boss_DroneBurst_8013F838 (drone state 3)
+#define SE_GALAXY_GAME_OVER 0x50            // GalaxyMonkey_GameOver_8013E754 loop ("GAME OVER")
+#define SE_GALAXY_MESSAGE_CHAR 0xA4         // GalaxyMonkey_UpdateMessage_80138150, each character typed out
 
 #endif

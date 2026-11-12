@@ -205,11 +205,11 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
     return 0;
 }
 
-// ---- Zako type 0x3A -------------------------------------------------------
+// ---- Zako types 0x3A, 0x43 ------------------------------------------------
 
 // Called from main's handler for types 0x3A and 0x43 (ZakoAI_Type3A_43) in rooms other than 0x51/0x52. Same C as the
 // 0x8013D6B8 burst in bns.0A3000 (DefeatBurst) and bns.0B9000 (BreakBurst); each calls its own overlay's debris spawner.
-void ZakoAI_Type3A_BreakBurst_80141418(s16 x, s16 y, s16 z) {
+void ZakoAI_Type3A_43_BreakBurst_80141418(s16 x, s16 y, s16 z) {
     Vec4s pos;
 
     memset(&pos, 0, 8);

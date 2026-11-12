@@ -124,9 +124,10 @@ void ZakoAI_Type54_Update_8013D04C(Zako *obj) {
     }
 }
 
-// ---- Zako type 0x3B -------------------------------------------------------
+// ---- Zako types 0x30, 0x3B ------------------------------------------------
 
-void ZakoAI_Type3B_Update_8013D1BC(Zako *obj) {
+// Shared by types 0x30 and 0x3B (from the code).
+void ZakoAI_Type30_3B_Update_8013D1BC(Zako *obj) {
     Zako *o = &D_800E6A20_zako[obj->parent];
 
     if (!((obj->flags.w >> 3) & 1)) {

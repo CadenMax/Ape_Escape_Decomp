@@ -865,11 +865,12 @@ void ZakoAI_Type38_Update_8013ECD4(Zako *z) {
     ZakoAI_Type38_CheckHit_8013EC6C(z);
 }
 
-// ---- Zako type 0x59 -------------------------------------------------------
+// ---- Zako types 0x59-0x5E -------------------------------------------------
 
 // Nothing is drawn for the zako itself here: unless flags bit 2 is set it only adds a hit sphere (radius 0x78) and draws a
 // shadow, both circling it at 797 units with the angle taken from its anim frame.
-void ZakoAI_Type59_Update_8013EFBC(Zako *obj) {
+// Shared by types 0x59 to 0x5E (from the code).
+void ZakoAI_Type59to5E_Update_8013EFBC(Zako *obj) {
     VECTOR v;
     s32 a;
     s32 s;

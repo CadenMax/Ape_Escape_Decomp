@@ -204,15 +204,15 @@ void SpecterLand_DropItems_8013D2D0(Src *src) {
     Items_Drop_80083B78(ITEM_ENERGY_CHIP, &dropPos, 3, 0);
 }
 
-// ---- Zako type 0x5F -------------------------------------------------------
+// ---- Zako types 0x5F, 0x61, 0x63 ------------------------------------------
 
-void ZakoAI_Type5F_StartLoopSE_8013D374(Zako *z) {
+void ZakoAI_Type5F_61_63_StartLoopSE_8013D374(Zako *z) {
     if (z->loopSE == -1) {
         z->loopSE = Sound_AddLoopEntry_8008850C(0x70AF, 0x1000, &z->posX);
     }
 }
 
-void ZakoAI_Type5F_StopLoopSE_8013D3B4(Zako *z) {
+void ZakoAI_Type5F_61_63_StopLoopSE_8013D3B4(Zako *z) {
     s8 slot;
 
     slot = z->loopSE;
@@ -221,15 +221,15 @@ void ZakoAI_Type5F_StopLoopSE_8013D3B4(Zako *z) {
     }
 }
 
-void ZakoAI_Type5F_Pop_8013D3E4(Zako *z) {
+void ZakoAI_Type5F_61_63_Pop_8013D3E4(Zako *z) {
     SpecterLand_BurstFlashRings_8013D180(z, 0, 0, 0);
     Obj_PlaySE_80055424(z, 0x5F);
     Sound_PlaySE_800878D0(0x15);
     Zako_Kill_80051EB8(z, 1);
-    ZakoAI_Type5F_StopLoopSE_8013D3B4(z);
+    ZakoAI_Type5F_61_63_StopLoopSE_8013D3B4(z);
 }
 
-void ZakoAI_Type5F_Explode_8013D43C(Zako *z) {
+void ZakoAI_Type5F_61_63_Explode_8013D43C(Zako *z) {
     s16 pos[3];
 
     pos[0] = z->posX;
@@ -239,25 +239,25 @@ void ZakoAI_Type5F_Explode_8013D43C(Zako *z) {
     Obj_PlaySE_80055424(z, 0x6E);
     Zako_AddHitSphere_8005815C(z, 0x12C, z->rootTrans[0], z->rootTrans[1] - 0x64, z->rootTrans[2], 0x201, 0x201);
     Zako_Kill_80051EB8(z, 1);
-    ZakoAI_Type5F_StopLoopSE_8013D3B4(z);
+    ZakoAI_Type5F_61_63_StopLoopSE_8013D3B4(z);
 }
 
-void ZakoAI_Type5F_CheckHit_8013D4D8(Zako *z) {
+void ZakoAI_Type5F_61_63_CheckHit_8013D4D8(Zako *z) {
     u32 hit;
 
     hit = z->contact >> 0x1C;
     if (hit == CONTACT_HIT_BY_ATTACK) {
         SpecterLand_DropItems_8013D2D0((Src *)&z->posX);
-        ZakoAI_Type5F_Pop_8013D3E4(z);
+        ZakoAI_Type5F_61_63_Pop_8013D3E4(z);
         return;
     }
 
     if (hit == CONTACT_PLAYER) {
-        ZakoAI_Type5F_Explode_8013D43C(z);
+        ZakoAI_Type5F_61_63_Explode_8013D43C(z);
     }
 }
 
-void ZakoAI_Type5F_Chase_8013D538(Zako *z) {
+void ZakoAI_Type5F_61_63_Chase_8013D538(Zako *z) {
     s32 diff;
 
     diff = (D_800EC2C8_playerPosY - z->posY) - 0x32;
@@ -274,7 +274,7 @@ void ZakoAI_Type5F_Chase_8013D538(Zako *z) {
     z->posZ = z->posZ + ((z->dir.vz * 35) >> 12);
 }
 
-void ZakoAI_Type5F_Trail_8013D62C(Zako *z) {
+void ZakoAI_Type5F_61_63_Trail_8013D62C(Zako *z) {
     s32 attach;
 
     attach = z->attach0;
@@ -283,7 +283,7 @@ void ZakoAI_Type5F_Trail_8013D62C(Zako *z) {
 }
 
 // Called through a cast where the bytes need it: calls that pass no arguments.
-void ZakoAI_Type5F_Init_8013D684(Zako *z) {
+void ZakoAI_Type5F_61_63_Init_8013D684(Zako *z) {
     z->shadowSize = 0x32;
     z->turnSpeed = 0x5B;
     z->size = 5;
@@ -302,9 +302,9 @@ void ZakoAI_Type5F_Init_8013D684(Zako *z) {
 }
 
 // ZAKO types 0x5F/0x61/0x63: orbiting flier that homes in on Spike with loop SE 0x70AF when he is in range and within 0x200 in y, and explodes when its 0x46 countdown runs out (the 71st frame of the chase) or on contact; shot down it drops items.
-void ZakoAI_Type5F_Update_8013D738(Zako *z) {
+void ZakoAI_Type5F_61_63_Update_8013D738(Zako *z) {
     if (((z->flags.w >> 3) & 1) == 0) {
-        ((void (*)(void))ZakoAI_Type5F_Init_8013D684)(); // takes z; it arrives through a0
+        ((void (*)(void))ZakoAI_Type5F_61_63_Init_8013D684)(); // takes z; it arrives through a0
         z->flags.w |= ZAKO_FLAG_INIT;
     }
 
@@ -318,7 +318,7 @@ void ZakoAI_Type5F_Update_8013D738(Zako *z) {
 
     switch (z->state) {
     case 1:
-        ZakoAI_Type5F_CheckHit_8013D4D8(z);
+        ZakoAI_Type5F_61_63_CheckHit_8013D4D8(z);
         Zako_OrbitPoint_80056258(z, z->homeX, z->homeZ, z->areaRadius, 6);
 
         if (Zako_IsPlayerOutOfRange_8005656C(z, z->posX, z->posY, z->posZ, 0x400) != 0) {
@@ -330,7 +330,7 @@ void ZakoAI_Type5F_Update_8013D738(Zako *z) {
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
             Obj_Countdown_800558AC(z, 0x46);
-            ZakoAI_Type5F_StartLoopSE_8013D374(z);
+            ZakoAI_Type5F_61_63_StartLoopSE_8013D374(z);
             z->flags.w |= ZAKO_FLAG_HAS_ATTACH;
         }
         break;
@@ -340,12 +340,12 @@ void ZakoAI_Type5F_Update_8013D738(Zako *z) {
         if (z->countdown != 0) {
             z->countdown = z->countdown - 1;
         } else {
-            ZakoAI_Type5F_Explode_8013D43C(z);
+            ZakoAI_Type5F_61_63_Explode_8013D43C(z);
         }
 
-        ZakoAI_Type5F_Chase_8013D538(z);
-        ZakoAI_Type5F_Trail_8013D62C(z);
-        ZakoAI_Type5F_CheckHit_8013D4D8(z);
+        ZakoAI_Type5F_61_63_Chase_8013D538(z);
+        ZakoAI_Type5F_61_63_Trail_8013D62C(z);
+        ZakoAI_Type5F_61_63_CheckHit_8013D4D8(z);
         break;
     }
 }
