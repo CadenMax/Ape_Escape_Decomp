@@ -30,7 +30,7 @@ typedef struct RideCar {
     s32 markE;              // 0x30 'E' marker value (0xFFFF = none; no reader found)
     s32 prevDist;           // 0x34 last frame's node-to-node distance (SE 0x50AD pitch)
     s32 dist;               // 0x38 node-to-node distance this frame
-    u8 pad3C[4];            // 0x3C no access in retail or the 1999 prototype
+    u8 pad3C[4];            // 0x3C no access in retail or the prototype
 } RideCar;
 
 #endif

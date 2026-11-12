@@ -154,11 +154,10 @@ $APE cc-config > "$OUT/gen/ccconfig.txt"
 $APE cc-config --assembler > "$OUT/gen/asconfig.txt"
 # src/ has one directory per code image on the disc (src/game is the boot EXE,
 # the overlays sit beside it -- tools/images.json), so the sweep is recursive.
-# Only src/game has units today; a loose .c left directly under src/ by an older
-# Mizuchi worktree is still picked up, so a landing match cannot go missing.
-# an image whose src/ directory does not exist yet is not an error -- it is
-# every image before its first match. set -o pipefail turns find's "no such
-# directory" into a build failure, so create it rather than swallow it.
+# A loose .c placed directly under src/ is picked up too.
+# An image whose src/ directory does not exist is not an error. set -o pipefail
+# turns find's "no such directory" into a build failure, so create it rather
+# than swallow it.
 mkdir -p "$SRC_DIR"
 # handwritten assembly units (src/**/*.s, tools/handwritten_asm.json) ride the
 # same list: no compiler, straight into gen-link as if cc1 had written them

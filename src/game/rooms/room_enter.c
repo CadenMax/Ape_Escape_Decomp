@@ -458,7 +458,6 @@ s32 Room_SetupModels_8003246C(void) {
     return 0;
 }
 
-// Mem_ZeroWords_80032728 - verified byte-identical
 void Mem_ZeroWords_80032728(int *arr, int count) {
     int i = 0;
 

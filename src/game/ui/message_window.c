@@ -62,7 +62,6 @@ void MessageWindow_SetText_8008E000(s32 text) {
     D_800F5AC0_messageWindow.pageStart = (u8 *)text;
 }
 
-// MessageWindow_IsOpen_8008E01C - verified byte-identical
 unsigned char MessageWindow_IsOpen_8008E01C(void)
 {
     return D_800F5AC0_messageWindow.state;

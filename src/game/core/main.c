@@ -64,7 +64,6 @@ s32 Game_Main_8005BDE0(void) {
     } while (1);
 }
 
-// Game_ModeStub04_8005BF04 - verified byte-identical
 int Game_ModeStub04_8005BF04(void) {
     return 0;
 }

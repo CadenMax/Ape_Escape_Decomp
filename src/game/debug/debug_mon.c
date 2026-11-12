@@ -99,7 +99,6 @@ void DebugMenu_SetupMonParams_80043110(s32 idx) {
     DebugMenu_BindValue_8007D240((DebugMenuItem *)(item++), &D_800B4DB0_monParams[m->id].attacks[7].count, DEBUG_VALUE_S8);
 }
 
-// DebugMenu_MonParamsChanged_80043378 - verified byte-identical
 // Menu callback: DebugMenu_Run calls cb(v) with the new value, which goes on as SetupMonParams' idx.
 int DebugMenu_MonParamsChanged_80043378(s32 v)
 {

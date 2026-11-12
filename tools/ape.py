@@ -41,7 +41,7 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       a function spimdisasm's whole-image run
                                       prints as data takes its text from a run
                                       of its own bytes (the layout's "own"
-                                      list, docs/hidden-code.md)
+                                      list)
   asm-layout --image KEY | --all      capture a dump into its layout
   asm-regen --image KEY | --all       rebuild a dump from its layout, dropping
                                       uncaptured edits
@@ -198,10 +198,6 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
   image-hashes [--write]              check orig/ and the disc dump against
                                       tools/image_hashes.json (SHA-1 + SHA-256);
                                       --write regenerates it from them
-                                      (split-funcs, formerly mizuchi-prep, which
-                                      wrote per-function asm, target objects and
-                                      a symbol map for unmatched functions, was
-                                      removed at 100%)
   psyq-match [--image KEY]            identify the Psy-Q lib region against
                                       SDK 4.5 objects with a relink proof;
                                       --image targets an overlay (mini1/2/3,
@@ -232,20 +228,24 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       (a `function` object), which gen-link
                                       and progress then treat as SDK-linked
                                       like any module
-  verified                            README "Names verified" table + docs/images/verified.svg: every
+  verified                            maintainers only (reads the local evidence tree, which is
+                                      not shipped; build.sh skips it without one): the README
+                                      "Names verified" table and its chart: every
                                       function / struct field / global by its strongest name
                                       evidence (proven in game, outside source, seen running,
-                                      code only, unnamed); ledger experiments/runtime/verified.tsv,
-                                      coverage experiments/runtime/coverage/*.tsv; an unnamed
+                                      code only, unnamed), from the name ledger and the scene
+                                      coverage files (VERIFIED_TSV, COVERAGE_DIR); an unnamed
                                       field no code references is counted apart (never referenced)
                                       ; an overlay global in a shared header counts under its users' images
                                       ; functions: every C function by image + address, including one
                                       inside a span the disassembler merged with the one before it
-  field-uses                          experiments/runtime/field-uses.tsv: every (struct, field)
-                                      some C file reads or writes by name, from clang's AST
-                                      (build.sh runs it before verified when clang is installed)
-  progress                            regenerate the README's progress table and docs/progress/
-                                      and docs/progress/<image>.md. Every image
+  field-uses                          maintainers only, like verified: writes FIELD_USES_TSV,
+                                      every (struct, field) some C file reads or writes by name,
+                                      from clang's AST (build.sh runs it before verified when
+                                      clang is installed and the evidence tree exists)
+  progress                            maintainers only (build.sh runs it where the evidence tree
+                                      exists): regenerate the README's progress table and the
+                                      per-image grid pages (GRID_DIR/<image>.md). Every image
                                       is read from its OWN disassembly (asm-sync) and
                                       psyq_link file, so one run draws all five
                                       and the output does not depend on
@@ -261,7 +261,7 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       from the dump". The
                                       per-function grids (hover for name,
                                       matched cells link to their src/ file)
-                                      live under docs/progress/ because five
+                                      live in GRID_DIR because five
                                       grids is ~560 KB of markup and GitHub
                                       stops rendering a file past 512 KB
   build-disc                          playable disc image with the built EXE injected
@@ -548,7 +548,7 @@ def _add_div_mflo_nops(out, div_mf):
     """ASPSX treats the mflo/mfhi that ends its div expansion like a load:
     when the next instruction reads the quotient it inserts a nop. MINI1 and
     MINI2 show the shape in 22 open functions and NO function in either image
-    reads a div result directly (2026-09-16), while main, mini3 and the BNS
+    reads a div result directly, while main, mini3 and the BNS
     overlays do (9 matched main units), so it is per image: images.json
     "div_mflo_nop". GNU as never inserts it, so it is added here, scanning
     past labels and directives the way an assembler's hazard check does."""
@@ -571,7 +571,7 @@ def _add_hilo_nops(out):
     """The R3000 leaves an mflo/mfhi result undefined when a mult/div issues
     within the next two slots, and the game's assembler padded that gap in
     every image: of the 400+ mult/div sites that follow an mflo/mfhi on the
-    disc none is closer than two slots (survey 2026-09-16). GNU as 2.42 pads
+    disc none is closer than two slots. GNU as 2.42 pads
     only the one-apart case (`mflo; x; div` gets its nop) and lets a directly
     following mult/div through untouched, so the back-to-back case is padded
     here. Directives are skipped, a label ends the scan, and nops already in
@@ -607,7 +607,7 @@ def _add_label_load_nops(out):
     consumer the nop lands after the label; GNU as puts it before the label,
     which moves every branch to that label one instruction later (mini2
     func_8010D8FC assembled to the same bytes but for one jump target).
-    Survey 2026-09-16: 33 such sites in MINI1/MINI2, every one nop-after-
+    There are 33 such sites in MINI1/MINI2, every one nop-after-
     label; the 26 in BNS and MINI3 are all nop-before-label, so it is per
     image: images.json "load_nop_after_label". With the nop already in place
     GNU as sees no hazard and adds nothing of its own."""
@@ -680,7 +680,7 @@ def _no_fill_abs(out):
     assembler never did: all 161 such sites on the disc (every image) have a
     nop in the slot, including ones whose preceding instruction is freely
     swappable (bns.09C000 func_801420E8's `lui $3,%hi(D_800EC2C4)`, main
-    func_80049614's `sw`, func_80068C20's `addu`) -- survey 2026-09-24. GNU as
+    func_80049614's `sw`, func_80068C20's `addu`). GNU as
     2.42 swaps that instruction into the slot whenever it legally can, so a
     label is placed on the branch: gas never swaps across one, still inserts
     any hazard nop it needs, and the label is unreferenced. No matched unit
@@ -764,14 +764,14 @@ def _expand_gp_sym_stores(out):
 # the assembler instead (`addiu sp; jr ra; nop` in the target -- ASPSX does not
 # fill it), while agreeing with 2.8.1 everywhere else. Rewriting the block to
 # plain reorder-mode `addu` + `j $31` and assembling with maspsx reproduces
-# those functions byte for byte (mini3 80105014, 80101768, 80105184, 801042A8,
-# 2026-09-22). Pinned per function as `assembler: maspsx-ep`. `gas-ep` is the
+# those functions byte for byte (mini3 80105014, 80101768, 80105184,
+# 801042A8). Pinned per function as `assembler: maspsx-ep`. `gas-ep` is the
 # same rewrite followed by the gas pipeline (expand-macros + GNU as), which
 # fills nothing into a reorder-mode `j $31` either: mini3 80112894 matches only
-# as nosplit + gas-ep -- plain nosplit leaves 2 words off, maspsx-ep 13
-# (2026-09-23). The stack adjust is an immediate up to 32 KB; a bigger frame
+# as nosplit + gas-ep -- plain nosplit leaves 2 words off, maspsx-ep 13.
+# The stack adjust is an immediate up to 32 KB; a bigger frame
 # pops with a register cc1 loaded just above (`addu $sp,$sp,$12`), so the
-# operand may be either (mini3 80101B8C, 2026-09-24).
+# operand may be either (mini3 80101B8C).
 _NOREORDER_EPILOGUE = re.compile(
     r"\t\.set\tnoreorder\n\t\.set\tnomacro\n\tj\t\$31\n"
     r"\t(addu\t\$sp,\$sp,(?:\d+|\$\d+))\n\t\.set\tmacro\n\t\.set\treorder\n")
@@ -792,9 +792,8 @@ def cmd_reorder_epilogue(_args):
 # epilogue down to just above it, keeping their relative order and leaving the
 # rest of the block untouched. It must run on cc1's output, before
 # reorder-epilogue (which removes the pattern it anchors on). Per function
-# only: applied globally it breaks 7 of the 60 mini3 units matched before it
-# existed (2026-09-23; first matches mini3 80105CDC under maspsx-ep and
-# 80112570 under nosplit + gas).
+# only: applied globally it breaks 7 of 60 mini3 units (it is what mini3
+# 80105CDC needs under maspsx-ep and 80112570 under nosplit + gas).
 _RESTORE = re.compile(r"\tlw\t\$(31|16|17|18|19|20|21|22|23|30),\d+\(\$sp\)$")
 _BLOCK_EDGE = re.compile(r"\t(j|jal|jr|b\w*)\t")
 
@@ -826,12 +825,11 @@ def cmd_sink_restores(_args):
 # When a label sits between a load and its consumer, maspsx always writes the
 # load-delay nop AFTER the label (`lw $2,12($17)` / `$L46:` / `nop` / `sll
 # $4,$2,7`). That is MINI1/MINI2's assembler; the one that built BNS, MINI3
-# and main put it BEFORE the label (the 2026-09-16 survey: all 26 BNS/MINI3
-# sites), as GNU as does -- which is why only the gas side needed
+# and main put it BEFORE the label (all 26 BNS/MINI3 sites), as GNU as does -- which is why only the gas side needed
 # images.json "load_nop_after_label". The difference is one word inside the
 # function but moves every jump to that label: bns.021800 func_801375B4 and
 # its siblings bns.02D000 / bns.01D800 func_80136208 match word for word
-# under maspsx except for their `j` targets (2026-09-24). On images without
+# under maspsx except for their `j` targets. On images without
 # load_nop_after_label this filter swaps maspsx's inserted nop (it tags it
 # `# DEBUG: Reuse of`, and comments the label out a line later) back above
 # the label. build.sh runs it after every maspsx family unit; no unit matched
@@ -878,8 +876,7 @@ def cmd_maspsx_label_nop(_args):
 # This filter rewrites that tail back into the delayed-branch form. It is
 # applied to every unit pinned with -fno-delayed-branch (cc-config
 # --assembler prints `dbr-epilogue`), before sink-restores / reorder-epilogue.
-# First match: mini3 80114418 (2.7.2 -O2 -G8 -fno-delayed-branch + GNU as,
-# 2026-09-24).
+# Example: mini3 80114418 (2.7.2 -O2 -G8 -fno-delayed-branch + GNU as).
 _DBR_TAIL = re.compile(
     r"(\tlw\t\$31,-?\d+\(\$sp\)\n)(?:\t#nop\n)?\taddu\t(\$sp,\$sp,\d+)\n\tj\t\$31\n")
 _DBR_OPERAND = r"(?:\$\w+|-?(?:0x[0-9a-fA-F]+|\d+)(?:\(\$\w+\))?)"
@@ -925,7 +922,7 @@ def _fence_after_noreorder_jump(out):
     any unconditional jump, jal included -- so for cc1's
         .set noreorder / jal X / li $4,-1 / .set reorder / sw $2,28($16) / jal Y
     2.42 moves the sw into jal Y's slot where the disc keeps `sw; jal Y; nop`
-    (mini3 func_80110D90, 2026-09-25). The one reorder-mode instruction
+    (mini3 func_80110D90). The one reorder-mode instruction
     between such a block and a reorder-mode branch is fenced in its own
     noreorder block here: gas never moves a noreorder instruction (fixed_p)
     and still pads any hazard it leaves for the branch. A label anywhere in
@@ -933,7 +930,7 @@ def _fence_after_noreorder_jump(out):
     match. Global, not a pin: it rewrites the text of 107 of the 2,765
     matched gas-family units (mostly where the branch reads the instruction's
     result, so 2.42 could not swap it either) and every image -- main,
-    mini1/2/3 and all 43 BNS segments -- stays byte-identical (2026-09-25)."""
+    mini1/2/3 and all 43 BNS segments -- stays byte-identical."""
     def op(line):
         t = line.strip()
         if not t or t.startswith("#") or t.startswith("."):
@@ -989,7 +986,7 @@ def _fence_load_use_before_branch(out):
     anyway, so for cc1's reorder-mode
         lw $13,12($24) / sw $13,84($sp) / jal func_8008C0FC
     2.42 emits `lw; nop; jal; sw` where the disc keeps `lw; nop; sw; jal; nop`
-    (bns.027800 func_8013606C, 2026-09-28). Every other load-use store in a
+    (bns.027800 func_8013606C). Every other load-use store in a
     branch's delay slot on the disc is either cc1's own fill (a .set noreorder
     block, func_800426E4) or SDK code assembled by ASPSX. The instruction is
     fenced in its own noreorder block, as _fence_after_noreorder_jump does:
@@ -1239,8 +1236,7 @@ def src_files():
     the overlays load at 0x80100000, inside no main-EXE span.
 
     For the main EXE, loose .c files sitting directly under src/ are also picked
-    up: a Mizuchi worktree cut before the per-image split writes there, and its
-    match must not silently drop out of the build when the branch lands."""
+    up, so a file placed there is never silently left out of the build."""
     img_dir = ROOT / "src" / image_by_key(IMAGE_KEY)["src"].split("/", 1)[1]
     out = list(img_dir.rglob("*.c")) if img_dir.exists() else []
     if IMAGE_KEY == "main":
@@ -1356,7 +1352,7 @@ def src_funcs_by_addr():
     every unit of the selected image defines. Keyed on the address suffix of
     the DEFINITION, so renaming a function (func_800975E4 ->
     Lamp_CountGlobalMonkeys_800975E4) or merging it into a multi-function file
-    never makes it look unmatched to the grid, psyq-match or the ledger."""
+    never makes it look unmatched to the grid, psyq-match or `verified`."""
     out = {}
     for p in src_files():
         for name in unit_functions(p):
@@ -1395,7 +1391,7 @@ def addr_of(name):
 # gen-link: split asm + per-function C sections + linker script + map
 # ==============================================================================
 
-# ---- data a C unit defines (2026-10-28) --------------------------------------
+# ---- data a C unit defines -------------------------------------------------
 # cc1 writes a file's initialised globals into `.data` (`.rdata` when const,
 # `.sdata` when small under -G8), its string literals into `.rdata` as $LC<n>,
 # and its uninitialised globals as `.comm` / `.lcomm`. A unit's data is placed
@@ -1783,8 +1779,8 @@ def split_c_unit(path, out_path, jtbl_size=None, place=None):
         m = re.match(r"^\s*\.end\s+(\S+)", line)
         if m:
             in_func = False
-        # maspsx rewrites cc1's `.rdata` as `.section .rodata` (its first
-        # switch landed 2026-09-23, mini3 801015A4); both open the table
+        # maspsx rewrites cc1's `.rdata` as `.section .rodata` (mini3
+        # 801015A4); both open the table
         if re.match(r"^\s*(\.rdata\b|\.section\s+\.rodata\s*$)", line):
             if cur_fn is None:
                 sys.exit(f"gen-link: {path.name} emits .rdata outside a function")
@@ -2358,7 +2354,7 @@ def cmd_check_c(args):
 #             nothing else names or points into (the run up to the next label or pointer target: read through
 #             this object, or by nobody); one the code reads past its end by a constant offset or index;
 #             and, past labels only the disassembler made (D_/T_/jtbl_/func_/L + address, which no C file,
-#             header, ledger row or relocation names: they hid MINI1's sinTable behind its 30th entry), one
+#             header, name-ledger entry or relocation names: they hid MINI1's sinTable behind its 30th entry), one
 #             whose following bytes the evidence says it goes on into: a subscript mask or guard larger than
 #             its length (`X[i & 0x3FF]`, `for (i = 0; i < n; ...)`, `if (i >= n) return`, `if (k >= 8) k = 7`),
 #             a last string that runs on, or bytes that continue its elements (a monotonic run of numbers with
@@ -3189,7 +3185,7 @@ def _names_in_sources(key):
 
 
 def _ledger_rows():
-    """The columns of every row of the name ledger (experiments/runtime/verified.tsv)."""
+    """The columns of every row of the local name ledger (VERIFIED_TSV; none in a release clone)."""
     if not VERIFIED_TSV.exists():
         return []
     return [line.split("\t") for line in VERIFIED_TSV.read_text().splitlines()
@@ -3504,7 +3500,7 @@ def data_problems(keys, all_images):
         tsorted = sorted(targets)
         tsorted_set = set(tsorted)
         # a start that is more than the dump's guess: an object or function of the build (not a cut chunk), a
-        # name some C file, header or ledger row uses; a dump label (D_/T_/jtbl_/func_/.L + address) that nothing
+        # name some C file, header or name-ledger entry uses; a dump label (D_/T_/jtbl_/func_/.L + address) that nothing
         # else names is weak (pointer targets stop the run separately)
         named = _names_in_sources(key)
         ledger = {int(r[2], 16) for r in _ledger_rows() if r[0] == "global" and r[1] == key
@@ -3874,8 +3870,8 @@ def cmd_gen_link(args):
         if i in drop_by_start:                       # C-matched: drop the span
             end_line, restart = drop_by_start[i]
             # an assembler-local label inside the span can still be the target
-            # of asm that stays (MINI3's crt0 `j .L80100DB8` into main(), which
-            # the disassembly carried as data until 2026-10-24): keep it as an
+            # of asm that stays (MINI3's crt0 `j .L80100DB8` into main(), code
+            # the whole-image disassembly prints as data): keep it as an
             # alias of the address-named symbol gen-undefined then defines at
             # its address, so the jump assembles unchanged
             for k in range(i, end_line + 1):
@@ -4373,12 +4369,9 @@ def _fold_scratchpad_syms(line):
     `addiu $a3, $a3, %lo(D_1F800004)`. Assembling that emits a RELOCATION; the
     same C (`p++` on a scratchpad pointer) emits a plain immediate. Identical
     words after linking -- `0400E724` either way, and build.sh MATCHes -- but
-    objdiff compares OBJECTS, so it reported an argument mismatch and the batch
-    threw the function away as a failure.
-
-    That cost three functions in one 12-pick batch on 2026-09-08, each already
-    byte-identical: func_80017E7C, func_80017CF4 and func_80051AC4 were scored
-    1, 1 and 2 instructions off, landed unchanged by hand, and hashed clean.
+    objdiff compares OBJECTS, so it reported an argument mismatch for a
+    function that was in fact byte-identical (func_80017E7C, func_80017CF4 and
+    func_80051AC4 were scored 1, 1 and 2 instructions off).
     31 functions in the main EXE and 72 disc-wide carry the rendering.
 
     Safe because the scratchpad is fixed hardware, never relocated: the address
@@ -4485,7 +4478,7 @@ def func_asm_text(lines, f):
 #
 # The heuristic defaulted to 2.7.2 whenever no 2.8.1 fingerprint fired, and a
 # function too small to touch a global or spill a register has none. Measured
-# 2026-09-15 by recompiling every matched unit it routed to 2.7.2 with 2.8.1:
+# by recompiling every matched unit it routed to 2.7.2 with 2.8.1:
 # 273 of 312 still matched byte-for-byte, so small leaf functions come out of
 # both compilers identically. Only 26 need 2.7.2: 15 in mini3 and 6 in
 # bns.0CF000 (both kept on the heuristic), plus 5 strays with explicit
@@ -4502,7 +4495,7 @@ CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     # $gp), so their scalar globals live in the shared .sbss and every access
     # is `lw/sw x, off($gp)`: 82 of mini1's 141 open functions (84% of its
     # instructions) and 87 of mini2's 175 (67%) -- and not one matched
-    # function anywhere, because -G0 can never emit them (2026-09-16). cc1
+    # function anywhere, because -G0 can never emit them. cc1
     # -G8 emits `.extern sym, size` for scalars up to 8 bytes and the
     # ASSEMBLER (also -G8, see _as_flags_for) turns their accesses into
     # %gp_rel; link.ld defines _gp per image (images.json "gp"). The unit
@@ -4510,7 +4503,7 @@ CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     # gen-undefined defines it and ld resolves the offset.
     "gp": ("2.8.1", "-O2 -G8"),
     # first scheduling pass off. Not a compiler camp: 1,923 of the 2,886
-    # matched 2.8.1 units NEED sched1 (audited 2026-09-16), but a handful only
+    # matched 2.8.1 units NEED sched1, but a handful only
     # reproduce without it (our sched1 hoists a load above two stores that
     # the original left in place). Pinned per function in
     # compiler_assignments.json, never routed by heuristic.
@@ -4528,27 +4521,25 @@ CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     # Our cc1 defaults to soft float, which marks the 32 FP registers fixed;
     # -mhard-float un-fixes them and so roughly doubles the threshold. It has
     # no other effect on integer-only code (3,005 of the 3,047 matched 2.8.1
-    # units compile to the same cc1 output either way, audited 2026-09-21).
+    # units compile to the same cc1 output either way).
     # The original hoists in these functions where our default leaves the
     # invariant inside, but NOT everywhere: 42 matched units (37 of them in
     # mini1/mini2) only reproduce with the lower threshold, and sweeping the
     # register count with -ffixed-$fN found no single value that satisfies
     # both sets, so this is a per-function pin, never a default and never
-    # routed. Nine functions landed on it the day it was found, seven of them
-    # drafts that had been abandoned as near-misses (main's sound library).
+    # routed.
     "hoist": ("2.8.1", "-O2 -G0 -mhard-float"),
     # the same split-addresses-off shape outside gp code: mini3's 2.8.1 units
     # (80108764, 80109C1C, 80109CB4 -- the last two twins) keep each global's
     # `lui`/`%lo` pair together where "split" schedules the halves apart.
-    # Pinned per function, never routed (2026-09-22).
+    # Pinned per function, never routed.
     "nosplit": ("2.8.1", "-O2 -G0 -mno-split-addresses"),
     # the hoist pin on the macro camp: 2.7.2 -O2 -G8 with -mhard-float, whose
     # loop.c threshold works the same way. mini3's libcd copy (CdControl,
     # CdControlF, CdControlB at 8010DFDC/8010E118/8010E24C -- the retry loop's
-    # invariants) matches only this way, and under GNU as rather than maspsx:
-    # tryx camp 272+gas+g8+hoist. Their twins in main, mini1 and mini2 are
-    # linked from the SDK's own LIBCD objects. Pinned per function, never
-    # routed (2026-09-23).
+    # invariants) matches only this way, and under GNU as rather than maspsx.
+    # Their twins in main, mini1 and mini2 are linked from the SDK's own LIBCD
+    # objects. Pinned per function, never routed.
     "macro-hoist": ("2.7.2", "-O2 -G8 -mhard-float"),
 }
 MIXED_CAMP_IMAGES = {"mini3", "bns.0CF000"}
@@ -4570,7 +4561,7 @@ MIXED_CAMP_IMAGES = {"mini3", "bns.0CF000"}
 #                         --dont-force-G0, which only a -G8 assembler wants.
 # `cc-config --assembler` prints the two flags as trailing words
 # (`sink-restores`, `expand-div`) after the family and -G; build.sh
-# applies them. Added 2026-09-23.
+# applies them.
 ASSIGNMENT_OPTIONS = ("sink_restores", "expand_div", "assembler_g")
 # cc1 flags an assignment may add to any CC_CONFIG camp's flags. The pinned
 # flags must be a camp's flags plus (at the end) a subset of these.
@@ -4580,7 +4571,7 @@ ASSIGNMENT_OPTIONS = ("sink_restores", "expand_div", "assembler_g")
 #                         also costs reorg's epilogue fill, which the targets
 #                         do have, so such a unit runs through `ape.py
 #                         dbr-epilogue` (cc-config --assembler prints
-#                         `dbr-epilogue`). mini3 80114418, 2026-09-24.
+#                         `dbr-epilogue`). mini3 80114418.
 PIN_CC1_FLAGS = ("-fno-delayed-branch",)
 # cc1 flags a pin under an ORIGINAL PsyQ compiler (psyq4.x, see
 # PINNED_COMPILERS) may add as well, after the camp's flags:
@@ -4589,12 +4580,12 @@ PIN_CC1_FLAGS = ("-fno-delayed-branch",)
 #                         -mno-split-addresses gives; CC1PSX 4.1 rejects that
 #                         flag). mini3's libcd/libpad SDK code was compiled
 #                         this way: mini3 8011295C is byte-identical only as
-#                         psyq4.1 -O2 -G0 -mmips-as + gas. 2026-09-24.
+#                         psyq4.1 -O2 -G0 -mmips-as + gas.
 PSYQ_PIN_CC1_FLAGS = ("-mmips-as",)
 # `assembler` values an assignment may pin. The -ep families run cc1's output
 # through `reorder-epilogue` first (the frame-popping return in reorder form,
-# its delay slot left empty), then the named pipeline; gas-ep added 2026-09-23
-# (mini3 80112894, nosplit).
+# its delay slot left empty), then the named pipeline (gas-ep: mini3 80112894,
+# nosplit).
 ASSEMBLER_FAMILIES = ("gas", "gas-ep", "maspsx", "maspsx-ep")
 # Compilers an assignment may pin besides the two routed ones, each with any
 # CC_CONFIG camp's flags (never routed, so never a camp of its own):
@@ -4610,7 +4601,7 @@ ASSEMBLER_FAMILIES = ("gas", "gas-ep", "maspsx", "maspsx-ep")
 # assembler family (maspsx / gas / -ep). ASPSX.EXE itself writes SN LNK
 # objects, which the ELF link cannot take, and MASPSX is the validated
 # ASPSX 2.79 emulation. The assembler -G rule stays 2.8.1-only, so a gp unit
-# under a pinned compiler pins "assembler_g": "-G8" explicitly. Added 2026-09-24.
+# under a pinned compiler pins "assembler_g": "-G8" explicitly.
 PINNED_COMPILERS = ("2.95.2", "psyq4.1", "psyq4.3", "psyq4.4", "psyq4.6")
 
 
@@ -5102,8 +5093,7 @@ def cmd_disasm(args):
 # printed with (main's 800.s predates the overlays' settings), the rename map,
 # and the dump's sha1. Every token derives from the disc bytes, so a layout
 # carries no instruction or data from the game; asm-regen reproduces each
-# committed dump byte for byte (all 47 checked 2026-09-28 before the dumps
-# left git).
+# dump byte for byte (all 47 checked).
 #
 # Hand edits to structure are still made in asm/<key>.s. asm-sync (run by
 # build.sh) notices an edited dump and captures it into the layout, so the
@@ -6053,7 +6043,7 @@ def _bns_recover(data, segs, main_lo, main_hi):
 
 # Load addresses observed in the running game for overlays too small for the
 # call test to place: with the room loaded in PCSX-Redux, the segment's bytes
-# sit in RAM at this address (docs/backlog.md, "Unplaced BNS segments").
+# sit in RAM at this address.
 # Applied only where the call test returns 'unresolved'; a call-test verdict
 # that disagrees stops bns-segments, as a relink proof does.
 BNS_RUNTIME_LOADS = {
@@ -6419,8 +6409,8 @@ def cmd_psyq_match(args):
     scope = "lib-region" if args.region_only else "candidate"
     print(f"psyq-match: {len(mods)} SDK modules, {len(targets)} {scope} functions")
 
-    # two rounds, largest modules first: round 1 establishes exports and
-    # solved data symbols, round 2 re-tries ambiguous thunks with the richer
+    # two passes, largest modules first: the first establishes exports and
+    # solved data symbols, the second re-tries ambiguous thunks with the richer
     # cross-check table
     mods.sort(key=lambda m: -len(m[4]))
     targetset = set(targets)
@@ -6960,7 +6950,7 @@ def _needs_split_codegen(text):
     # for an `expand_div` pin) adds a register-reuse nop after the final mflo
     # that main's originals lack, so no pipeline reproduces this shape there —
     # proven on func_800A0BEC (see its header comment). mini3's 80104410 DOES
-    # carry that nop and matches under the pin (2026-09-23). func_800A0BEC is
+    # carry that nop and matches under the pin. func_800A0BEC is
     # matched via handwritten asm reproducing the traps verbatim, which is
     # fine here: cmd_progress classifies src/-matched functions before fingerprinting.
     if re.search(r"\bdivu?\s+\$zero, [^\n]*\n"
@@ -6998,7 +6988,7 @@ def src_image_of(rel):
 
 # Where a src/ file belongs, for `src-layout`. Paths an image used before a move
 # are still recognised, so a renamed directory is found and moved too: the
-# minigames' earlier folders, and the layout before 2026-10-16 (src/main, and
+# minigames' earlier folders, and the older layout (src/main, and
 # src/bns/<OFFSET>[_name] with the offset leading every overlay folder).
 _LEGACY_SRC_DIRS = {"src/minigames/ski_kidz_racing": "mini1", "src/minigames/specter_boxing": "mini2",
                     "src/minigames/banana": "mini3", "src/main": "main", "src/bns": "bns"}
@@ -7154,9 +7144,9 @@ def cmd_src_layout(args):
 # with GCC 2.8.1, blue = Psy-Q library code (to be signature-named), amber =
 # handwritten assembly (tools/handwritten_asm.json: crt0 entries and COP0
 # code no compiler emits), which stays asm and counts as done in its own class.
-# docs/images/progress.svg is the DISC chart (a bar per image, weighted by function count);
-# the main EXE's own four-way bar is .github/progress/bar-main.svg, sitting with
-# the grid it describes. Keeping them apart is the point: the README's headline
+# The command writes a DISC chart (a bar per image, weighted by function count)
+# and, under CELL_DIR, the main EXE's own four-way bar, sitting with the grid it
+# describes. Keeping them apart is the point: the README's headline
 # number has to be the disc's, not the one image that happens to be furthest
 # along. The grid itself is inline HTML in README.md between the markers, one <img> per
 # function, so GitHub's renderer gives every cell a hover tooltip (name ·
@@ -7166,9 +7156,8 @@ def cmd_src_layout(args):
 # line-height:0, so row pitch is the 14px cell image height instead of the
 # README's 24px text line-height. GitHub's sanitizer keeps exactly this markup
 # (a/img/sub/br, title attrs, relative hrefs) — verified via the /markdown API.
-# build.sh runs this after every verified build, but only in the main checkout:
-# the AI workflow's (Mizuchi's) worktrees committed with `git add -A`, and
-# per-branch grid deltas collided when match branches were cherry-picked onto main.
+# build.sh runs this after every verified build, but only in the main checkout
+# and only where the maintainers' evidence tree exists.
 #
 # The section is per IMAGE, not just per function: the disc carries the boot EXE
 # plus four overlays (tools/images.json), and the overlays hold twice the code
@@ -7594,7 +7583,7 @@ def _grid_page(s, grids):
 
 
 def cmd_progress(args):
-    """Regenerate docs/images/progress.svg, the per-image bars and the README block.
+    """Regenerate the disc progress chart, the per-image bars and the README block.
 
     Every image is read from its OWN disassembly (asm-sync generates all of
     them) and its committed psyq_link file, not the build map, so
@@ -7672,10 +7661,10 @@ def cmd_progress(args):
 #   unnamed func_ADDR / D_ADDR / unkXX
 # Functions are every C function per image and address: the grid cells plus any function the
 # disassembler merged into the span of the one before it (it has no cell of its own).
-# The ledger is experiments/runtime/verified.tsv (kind, image, key, level,
-# evidence, note). Keys survive renames: a function or global is keyed by
-# address, a struct field by Struct+0xOFFSET (or Struct.name when the header
-# gives no offset). Coverage comes from experiments/runtime/coverage/*.tsv.
+# The name ledger is VERIFIED_TSV (kind, image, key, level, evidence, note),
+# local to the maintainers and not shipped. Keys survive renames: a function or
+# global is keyed by address, a struct field by Struct+0xOFFSET (or Struct.name
+# when the header gives no offset). Coverage comes from COVERAGE_DIR.
 # Each row also names the exact name it vouches for, and `verified` exits 1 when
 # the source no longer carries it (_verified_guard): evidence-backed names --
 # developer strings, SDK, runtime results -- cannot be overridden silently.
@@ -7694,7 +7683,7 @@ V_LABEL = {"game": "proven in game", "source": "outside source", "codeproof": "p
 
 
 def _verified_ledger():
-    """{(kind, image, key): (level, protected name, evidence)} from experiments/runtime/verified.tsv."""
+    """{(kind, image, key): (level, protected name, evidence)} from VERIFIED_TSV."""
     led = {}
     if VERIFIED_TSV.exists():
         for line in VERIFIED_TSV.read_text().splitlines():
@@ -7773,7 +7762,7 @@ def _field_uses_one(f):
 
 
 def cmd_field_uses(args):
-    """Write experiments/runtime/field-uses.tsv: every (struct, field) that some C file reads or writes by
+    """Write FIELD_USES_TSV: every (struct, field) that some C file reads or writes by
     name, from clang's AST of every src/**/*.c (so same-named fields of different structs are kept apart).
     `verified` counts an unnamed field that no code touches as "never used by the code"."""
     import concurrent.futures
@@ -7897,9 +7886,9 @@ def _verified_counts():
 
 
 def _verified_guard():
-    """Every ledger row names the exact name it vouches for (column 6). A name that no longer matches
-    has been overridden without its evidence: list them. Renaming one on purpose means updating its
-    ledger row in the same commit, with the evidence that replaces the old one."""
+    """Every name-ledger entry names the exact name it vouches for (column 6). A name that no longer
+    matches has been overridden without its evidence: list them. Renaming one on purpose means updating
+    its entry in the same commit, with the evidence that replaces the old one."""
     led, bad = _verified_ledger(), []
     fields = {key: f"{st}.{name}" for st, key, name in _header_fields()}
     funcs = {}
@@ -7972,7 +7961,7 @@ def _verified_svg(rows):
 
 
 def cmd_verified(args):
-    """Regenerate docs/images/verified.svg and the README's name-verification table (see the block comment above)."""
+    """Regenerate the name-verification chart and the README's table (see the block comment above)."""
     saved = IMAGE_KEY
     bad = _verified_guard()
     select_image(saved)

@@ -115,7 +115,6 @@ void Game_InitSystem_8005CD70(void) {
     Cd_LoadFileTable_80011CF8();
 }
 
-// Unused_ReturnZero_8005CE1C - verified byte-identical
 // Unreferenced empty stub that returns 0.
 int Unused_ReturnZero_8005CE1C(void) {
     return 0;
@@ -658,7 +657,6 @@ void StageClock_Stop_8005DD58(void) {
     D_800B02A0_clockRunning = 0;
 }
 
-// StageClock_GetFreeze_8005DD64 - verified byte-identical
 short StageClock_GetFreeze_8005DD64(void)
 {
     return D_800B02A2_clockHold;

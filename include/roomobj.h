@@ -102,7 +102,7 @@ typedef struct LinkNode {
     s16 unk6;               // 0x06
     u16 unk8;               // 0x08
     u16 unkA;               // 0x0A
-    s16 unkC;               // 0x0C file data: no code reads it, in retail or the 1999 prototype
+    s16 unkC;               // 0x0C file data: no code reads it, in retail or the prototype
     s16 next;               // 0x0E index of the next link node, < 0 = end of chain
 } LinkNode;
 
@@ -146,7 +146,7 @@ typedef struct MechanismGroup {
     s16 count;              // 0x00 entries in the group
     s16 unk2;               // 0x02 cleared by Mechanisms_StartRoom_8005B558
     s16 first;              // 0x04 index of the first entry in mechanisms
-    s16 unk6;               // 0x06 file data: no code reads it, in retail or the 1999 prototype
+    s16 unk6;               // 0x06 file data: no code reads it, in retail or the prototype
 } MechanismGroup;
 
 // One handler of a room's mechanism table (D_800AF948_mechanismTables[room], ends at init = 0): the main EXE's own table
@@ -167,15 +167,15 @@ typedef struct MessageObjModel {
     MATRIX *boneMats;           // 0x14 per-bone matrices (Matrix_FromDirXZ_80014824 writes the facing into it)
     s32 animData;           // 0x18 animation data (MessageObj_BindModel_8007169C)
     u8 pad1C[8];            // 0x1C the shared object layout's SkinnedModel slot (rootTrans); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     s32 posX;               // 0x24 position (Shadow_Draw_8001F624 takes &posX)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x2C];         // 0x30 the shared object layout's CollisionShape slots (moveX .. floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     s16 animFrame;          // 0x5C
     u8 pad5E[0x12];         // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
 } MessageObjModel;
 
 // MessageObjEntry.type 2: MessageObj_Activate_80071814 drops three item-1 pickups (cookies, Item_Collect_80078A78

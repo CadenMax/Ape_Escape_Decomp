@@ -83,11 +83,11 @@ typedef struct Gadgets {
     } u;
     s16 captureTimer;           // 0x54 capture countdown (0x26 from Player_SetMode(8); Capture_Update)
     u8 pad56[0xA];              // 0x56 only the whole-block clears (Game_ResetActors_80010B50, DemoRoom_Main_80136000 in bns.0D9000) touch it; no other
-                                //      access in retail or the 1999 prototype
+                                //      access in retail or the prototype
     SVECTOR netPos;             // 0x60 Time Net position last frame
     SVECTOR netSwing;           // 0x68 net lag (position change << 6, clamped), bends the net model
     u8 pad70[0x18];             // 0x70 only Game_ResetActors_80010B50's clear of the whole block touches it; no other
-                                //      access in retail or the 1999 prototype
+                                //      access in retail or the prototype
     s8 buttons[4];              // 0x88 gadget on Triangle, Square, Circle, Cross (-1 = none)
     u8 savedButtons[4];         // 0x8C Gadget_SaveLoadout / Gadget_RestoreLoadout
     s32 savedHeld;              // 0x90 held gadget saved with them
@@ -98,7 +98,7 @@ typedef struct Gadgets {
                                 //      else reads it and forcing it changes no pixel (seen in game)
     s16 ammoPanelIn;            // 0x9C 1 slides the ammo panel in
     s16 unk9E;                  // 0x9E only the whole-block clears (Game_ResetActors_80010B50, DemoRoom_Main_80136000 in bns.0D9000) touch it; no other
-                                //      access in retail or the 1999 prototype
+                                //      access in retail or the prototype
     u8 slingAmmoType;           // 0xA0 selected Slingshot ammo row: 0 normal (never used up), 1 flash, 2 guided. The game help text (PAL .bin 0x29860A, game font) lists "normal bullets", "flash bullets", "guided bullets" and says only normal bullets are endless; Slingshot_Fire_8007AAF8 never spends row 0, and only row 2 turns on the lock-ons (Slingshot_UpdateGadget_8009AE40 -> Slingshot_UpdateLockOn_8007A38C, PlayerShot_Spawn mode 3 homes on lockOn). R3 cycles it (Slingshot_UpdateGadget_8009AE40 -> Gadget_Switch_8007ACC4(3, 3): +1 mod 3, ammoCycleTimer 28, SE 3); the help text: change the bullets by pushing the right stick in (PAL .bin 0x29874C)
     u8 slingAmmoFlash;          // 0xA1 flash bullets left (row 1)
     u8 slingAmmoGuided;         // 0xA2 guided bullets left (row 2)

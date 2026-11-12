@@ -182,7 +182,7 @@ typedef struct Game {
     u8 stageName[0x20];             // 0x8108 glyph bytes (ASCII - 0x31): Briefing_Main_8013683C (bns.021800) copies the
                                     //      whole NUL-terminated name here (up to 18 characters plus the NUL, e.g.
                                     //      "Monkey Hot Springs"), Pause_StatusScreen_8008242C draws it from
-                                    //      D_800F4518_stageName. The 1999 prototype's buffer was 16 bytes: its gameMode
+                                    //      D_800F4518_stageName. The prototype's buffer was 16 bytes: its gameMode
                                     //      follows the name directly
     u16 gameMode;                   // 0x8128 docs/game-modes.md
     u16 stageKind;                  // 0x812A Room_Kind_80010CA4(room id) (Room_Enter_80031B80)
@@ -225,14 +225,14 @@ typedef struct Game {
     s16 energyChips;                // 0x8170 Energy Chips collected; items 3/5 add 1/5 (Item_Collect_80078A78), 100 give a life. Named "Energy Chips" in the game help text (PAL .bin 0x2BA44B); seen in game: pickups raise it by 1 and 5 and the HUD chip counter shows it
     s16 coins;                  // 0x8172 coins collected, capped at 60 (Item_Collect item 4). The game's help text: Specter Coins "open up the mini games" (PAL .bin 0x2BB686); the link to this counter is not tied by code
     u8 savedMonkeyStates[8];        // 0x8174 copied back to D_800E55C0_monkeys[i].state
-    u8 pad817C[0x10];               // 0x817C no access in retail; the 1999 prototype has the same 16 bytes between
+    u8 pad817C[0x10];               // 0x817C no access in retail; the prototype has the same 16 bytes between
                                     //      savedMonkeyStates and totalMonkeys and does not touch them either
     s16 totalMonkeys;               // 0x818C developer menu "total monkeys"
     s16 stageMonkeys;           // 0x818E monkeys in the level (Stage_MonkeyCount; 24 for Specter Land); catching them all = clear status 2
     s16 monkeysToCatch;             // 0x8190 HUD monkey heads
     s16 stageCoins;             // 0x8192 coins in the level (level table byte 3; summed over levels 0x18-0x1D)
     struct StageSection2 *unk8194;  // 0x8194 the stage-file section at 0x80154000 + [0x801544CC], stored by Stage_EnterRoom_80096794; no reader
-    s32 unk8198;                    // 0x8198 no access in retail or the 1999 prototype
+    s32 unk8198;                    // 0x8198 no access in retail or the prototype
     struct RoomFileHdr *roomHeader; // 0x819C the current room's header: 0x80154000 + entry 3 of the room file's table, set on every
                                     //        Room_Enter; its flag word differs between rooms of one level (seen in
                                     //        game)
@@ -242,7 +242,7 @@ typedef struct Game {
     s32 monkeyLods[4];              // 0x81AC monkey model per level of detail
     s32 monkeyAnimA;                // 0x81BC monkey animation data
     s32 monkeyAnimB;                // 0x81C0
-    u8 pad81C4[0x40];               // 0x81C4 no access in retail or the 1999 prototype, whose Game has these bytes too
+    u8 pad81C4[0x40];               // 0x81C4 no access in retail or the prototype, whose Game has these bytes too
     u16 *gadgetModels;          // 0x8204 gadget model table in the player data file (count+1, then offsets); bound to D_800EC120_gadgetModels[], the last to the Time Net
     s32 *itemModelTable;            // 0x8208 item model offset table in the player data file (count, then offsets; Player_Init hdr[6]); bound to D_800F4CF0_itemModels[]
     s32 *monkeyAttachModelTable;    // 0x820C monkey-attach model offset table in the player data file (count, then offsets; Player_Init hdr[8]); bound to D_800F46F0_monkeyAttachModels[]
@@ -273,37 +273,37 @@ typedef struct Game {
     SVECTOR cameraEye;              // 0x8260 D_800F4670_cameraEye
     SVECTOR cameraAt;               // 0x8268 D_800F4678_cameraAt
     u16 unk8270;                    // 0x8270 set 0 by Room_Enter_80031B80; nothing reads it
-    u8 pad8272[0x12];               // 0x8272 no access in retail or the 1999 prototype, whose Game has these bytes too
+    u8 pad8272[0x12];               // 0x8272 no access in retail or the prototype, whose Game has these bytes too
     u32 cameraArea;                 // 0x8284 Room_AreaAt_80079858(eye)
     s32 modelCount;                 // 0x8288 D_800B4E24_roomModels entries
     s16 roomObjCount;               // 0x828C
     s32 mechanismGroupCount;          // 0x8290 groups in mechanismGroups (same evidence)
     s32 triggerZoneCount;           // 0x8294
     s16 floorIgnoreObj;         // 0x8298 room object skipped by Ground_FindFloor (the object doing the query), -1 none
-    u16 pad829A;                // 0x829A no access in retail or the 1999 prototype, whose Game has these bytes too
+    u16 pad829A;                // 0x829A no access in retail or the prototype, whose Game has these bytes too
     s16 areaObj;                // 0x829C index of the kind-9 area box found by Room_AreaAt, -1 none
     s16 queryMode;              // 0x829E one-shot collision query mode: 0 normal, 1 probe (shapes that are solid only when queried so), 2 attack/weapon; Ground_FindFloor resets it
     s16 skipAreaFloor;          // 0x82A0 1 = the next Ground_FindFloor skips its Room_AreaAt floor pass; reset after each query
-    u8 pad82A2[6];              // 0x82A2 no access in retail or the 1999 prototype, whose Game has these bytes too
+    u8 pad82A2[6];              // 0x82A2 no access in retail or the prototype, whose Game has these bytes too
     s32 gridW;                      // 0x82A8
     s32 gridH;                      // 0x82AC
     s32 gridHalfX;                  // 0x82B0 << 8
     s32 gridHalfZ;                  // 0x82B4 << 8
     s32 unk82B8;                // 0x82B8 Game_InGame subtracts it from VSync(1) for D_800B9870_frameTime (never read); nothing writes it (reads 0 in play)
-    s32 pad82BC;                // 0x82BC no access in retail or the 1999 prototype, whose Game has these bytes too
+    s32 pad82BC;                // 0x82BC no access in retail or the prototype, whose Game has these bytes too
     u16 unk82C0;                    // 0x82C0 set 0 by Room_Enter_80031B80; nothing reads it
     u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some overlays OR in 2
-    s32 pad82C4;                // 0x82C4 no access in retail or the 1999 prototype, whose Game has these bytes too
+    s32 pad82C4;                // 0x82C4 no access in retail or the prototype, whose Game has these bytes too
     Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4_monColorByRoom[room % 9] (room id) into it; no gameplay reader
     u8 colTest[6];                  // 0x82CC debug "COLTEST" window bytes TYPE/LEVEL/SPEC/DOWN/HBAK/RAD (DebugMenu_SetupColTest, alias D_800F46DC_colTest); no gameplay reader
-    u8 pad82D2[2];                  // 0x82D2 no access in retail or the 1999 prototype, whose Game has these bytes too
+    u8 pad82D2[2];                  // 0x82D2 no access in retail or the prototype, whose Game has these bytes too
     s8 selEra;                      // 0x82D4 level-select row cursor: each row of up to 3 levels has an on-screen title, e.g.
                                     //        "Prehistoric Era", "Ice age", "Dimension" (seen in game with the
                                     //        cursor written)
     s8 selStage;                    // 0x82D5
     u8 selAdvance;              // 0x82D6 1 = level select presses Right once on entry (moves the cursor to the next level), then clears it; set by the results screen
     s32 lastIdleAnim;           // 0x82D8 last idle animation variant (0-7) Spike played; the next pick skips it
-    s32 pad82DC;                // 0x82DC no access in retail or the 1999 prototype, whose Game has these bytes too
+    s32 pad82DC;                // 0x82DC no access in retail or the prototype, whose Game has these bytes too
 } Game;
 
 // D_800F4410_gameHi: the game block seen from its alias symbol at +0x8000 (docs/game-block.md). Only the fields

@@ -265,7 +265,6 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     return 0;
 }
 
-// Str_Nth_800833CC - verified byte-identical
 unsigned char *Str_Nth_800833CC(unsigned char *s, int n) {
     int count = 0;
 

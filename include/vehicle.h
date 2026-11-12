@@ -30,7 +30,7 @@ typedef struct PadSampleBytes {
 
 // 0x90-0xAB: kind 1 keeps a second model there, kind 2 its paddling state.
 typedef struct VehicleOars {
-    u8 pad00[0x10];         // 0x00 no access in retail or the 1999 prototype
+    u8 pad00[0x10];         // 0x00 no access in retail or the prototype
     PadSampleBytes sticks;  // 0xA0 D_800E5480_padStick each frame, then overwritten with the rowing sweep; poses the oars
     s16 rightHold;          // 0xA4 frames the right stick is held up (+) / down (-), clamped to +-0xF
     s16 leftHold;           // 0xA6 same for the left stick
@@ -56,30 +56,30 @@ typedef struct Vehicle {
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     s32 unk30;                  // 0x30 player-header slot (Player.moveX); no access with the tank or boat idle or
-                                //      ridden (seen in game); none in the 1999 prototype
+                                //      ridden (seen in game); none in the prototype
                                 //      either
-    s32 unk34;                  // 0x34 same evidence as unk30; none in the 1999 prototype either
-    s32 unk38;                  // 0x38 same evidence as unk30; none in the 1999 prototype either
-    SVECTOR unk3C;              // 0x3C same evidence as unk30; none in the 1999 prototype either
+    s32 unk34;                  // 0x34 same evidence as unk30; none in the prototype either
+    s32 unk38;                  // 0x38 same evidence as unk30; none in the prototype either
+    SVECTOR unk3C;              // 0x3C same evidence as unk30; none in the prototype either
     s16 unk44;                  // 0x44 collision-radius slot in Player / RCCar; same evidence as unk30; none in the
-                                //      1999 prototype either
-    s16 unk46;                  // 0x46 same evidence as unk30; none in the 1999 prototype either
-    s16 unk48;              // 0x48 the shared object layout's CollisionShape slot (attack); no access in retail or the
-                            //      1999 prototype
-    s16 unk4A;                  // 0x4A same evidence as unk30; none in the 1999 prototype either
-    s16 unk4C;                  // 0x4C same evidence as unk30; none in the 1999 prototype either
-    s16 unk4E;              // 0x4E the shared object layout's CollisionShape slot (life); no access in retail or the
-                            //      1999 prototype
-    u32 unk50;                  // 0x50 same evidence as unk30 (the tank's damage reads D_800EC2A0_player.contact); none
-                                //      in the 1999 prototype either
-    u8 pad54[4];                // 0x54 the shared object layout's CollisionShape slot (unk30); no access in retail or
-                                //      the 1999 prototype
-    s16 unk58;                  // 0x58 floor-object slot in Player / RCCar; same evidence as unk30; none in the 1999
                                 //      prototype either
-    u16 pad5A;                  // 0x5A no access in retail or the 1999 prototype
-    u16 unk5C;                  // 0x5C same evidence as unk30; none in the 1999 prototype either
+    s16 unk46;                  // 0x46 same evidence as unk30; none in the prototype either
+    s16 unk48;              // 0x48 the shared object layout's CollisionShape slot (attack); no access in retail or the
+                            //      prototype
+    s16 unk4A;                  // 0x4A same evidence as unk30; none in the prototype either
+    s16 unk4C;                  // 0x4C same evidence as unk30; none in the prototype either
+    s16 unk4E;              // 0x4E the shared object layout's CollisionShape slot (life); no access in retail or the
+                            //      prototype
+    u32 unk50;                  // 0x50 same evidence as unk30 (the tank's damage reads D_800EC2A0_player.contact); none
+                                //      in the prototype either
+    u8 pad54[4];                // 0x54 the shared object layout's CollisionShape slot (unk30); no access in retail or
+                                //      the prototype
+    s16 unk58;                  // 0x58 floor-object slot in Player / RCCar; same evidence as unk30; none in the
+                                //      prototype either
+    u16 pad5A;                  // 0x5A no access in retail or the prototype
+    u16 unk5C;                  // 0x5C same evidence as unk30; none in the prototype either
     u16 pad5E;                  // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or
-                                //      the 1999 prototype
+                                //      the prototype
     SVECTOR dir;            // 0x60 facing direction (sin, 0, cos of the spawn angle; Spike takes it when boarding)
     SVECTOR yAxis;             // 0x68 the model's Y axis ((0, 0x1000, 0) at spawn = world down; Matrix_FromDirYAxis_80014AA4(dir, yAxis))
     RoomObj *roomObj;       // 0x70 &D_800EC410_game.roomObjs[roomObjIdx]: its position follows the object, flags bit 15 while ridden
@@ -87,7 +87,7 @@ typedef struct Vehicle {
     s16 savedX;             // 0x78 restore position: the spawn position; the boat updates it while in water
     s16 savedY;             // 0x7A   (area kind 1) and returns there when it grounds, the tank's reset
     s16 savedZ;             // 0x7C   callback returns there
-    s16 pad7E;              // 0x7E no access in retail or the 1999 prototype
+    s16 pad7E;              // 0x7E no access in retail or the prototype
     SVECTOR savedDir;       // 0x80 spawn facing, restored into dir by the tank's reset callback
     s32 kind;               // 0x88 1 or 2 (Vehicle_Place_8009B658 kind; sets D_800F51E0_gadgets.vehicleFlags bit 4 / 8)
     union {                 // per kind (seen in game)

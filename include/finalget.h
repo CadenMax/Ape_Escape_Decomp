@@ -39,12 +39,12 @@ typedef struct FinalGetBoss {
     MATRIX *boneMats;       // 0x14 matrix per bone (BossDraw)
     u16 *animData;          // 0x18 animation data (BindModel)
     u8 pad1C[8];            // 0x1C the shared object layout's SkinnedModel slot (rootTrans); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x14];         // 0x30 the shared object layout's CollisionShape slots (moveX .. dir); no access in retail
-                            //      or the 1999 prototype
+                            //      or the prototype
     s16 radius;             // 0x44 collision radius (0xB4; phase 2 0x80, the shield's size while it is up)
     s16 height;             // 0x46 collision height (0x320; phase 2 0x100)
     s16 hitWord;             // 0x48 1 at Init, 0 once caught-able; not read in this overlay
@@ -53,22 +53,21 @@ typedef struct FinalGetBoss {
                             //      CollisionOwner.collNode (Collision_Set_80071EA4 gets it as the shape's owner)
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack), low 12 bits collider index
     u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     u16 animFrame;          // 0x5C
     u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     SVECTOR dir;            // 0x60 facing ((0, 0, 0x1000) at Init): toward Spike in phase 1, toward (velX, velZ) in phase 2;
                             //      BossDraw spins it during the capture
-    u8 pad68[0xC];          // 0x68 no access in retail or the 1999 prototype
+    u8 pad68[0xC];          // 0x68 no access in retail or the prototype
     FinalGetAnim *anims;    // 0x74 anim table (BindModel)
     u16 anim;               // 0x78 current animation (SetBossAnim)
     u8 animPlaying;         // 0x7A 1 on SetBossAnim, 0 once the frame reaches the anim's end (states wait on it)
     u8 animHold;            // 0x7B 1: stop on the last frame instead of looping
     u8 undefeated;          // 0x7C 1; 0 at phase-2 hp 0: beaten (catchable, still drawn), not dead
-    u8 pad7D;               // 0x7D unused in retail. The 1999 prototype used it as a hit cooldown (its Final Get
-                            //      overlay, KKIIDDZZ.BNS +0x90000: 0x8013EFC4 and 0x8013FEF8 count it down each frame,
-                            //      a contact of kind 0xD only counts while it is 0, and a hit sets it to 0x5A); retail
-                            //      does this with invuln (0x90)
+    u8 pad7D;               // 0x7D unused in retail. The prototype used it as a hit cooldown (its Final Get
+                            //      overlay counts it down each frame, a contact of kind 0xD only counts while it is 0,
+                            //      and a hit sets it to 0x5A); retail does this with invuln (0x90)
     u8 hp;                  // 0x7E hits left: 4, then 5 in phase 2
     s16 velX;               // 0x80 velocity (the phase-1 fall, the phase-2 wander)
     s16 velY;               // 0x82
@@ -84,7 +83,7 @@ typedef struct FinalGetBoss {
     s16 targetX;            // 0x94 phase-2 wander target around (-0x100, -0x100)
     s16 targetY;            // 0x96 0; never read
     s16 targetZ;            // 0x98
-    s16 pad9A;              // 0x9A no access in retail or the 1999 prototype
+    s16 pad9A;              // 0x9A no access in retail or the prototype
     s16 knockX;             // 0x9C phase-2 knock-back velocity, * 7 / 8 per frame
     s16 knockZ;             // 0x9E
 } FinalGetBoss;

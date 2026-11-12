@@ -845,7 +845,6 @@ s32 Collision_ClampFallToGround_80072D88(CollisionShape *shape) {
     }
 }
 
-// Collision_ReturnZero_80072E24 - verified byte-identical
 // Empty stub returning 0, called with the shape for types 1 and 2 by Collision_Update.
 int Collision_ReturnZero_80072E24(CollisionShape *shape) {
     return 0;

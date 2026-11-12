@@ -40,13 +40,13 @@ typedef struct GalaxyBody {
     s32 posZ;               // 0x2C depth: 0xA40 for enemies, 0x3D8 for a respawned ship
     s32 moveX;              // 0x30 enemy velocity, clamped to +-0x10 by types 1-3
     s32 moveY;              // 0x34
-    s32 unk38;              // 0x38 player.h's moveZ slot; never read or written in this overlay; none in the 1999
+    s32 unk38;              // 0x38 player.h's moveZ slot; never read or written in this overlay; none in the
                             //      prototype either
     u8 pad3C[8];            // 0x3C the shared object layout's CollisionShape slot (dir); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     s16 radius;             // 0x44 hit radius: GalaxyMonkey_CheckEnemyHits_8013A308; types 1-3 set it from their scale
     s16 pad46;              // 0x46 the shared object layout's CollisionShape slot (height); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     s16 hits;               // 0x48 hit points (D_8013F188_enemyHitsAndRadius per type); type 1 grows as it drops
     u8 hit;                 // 0x4A set by a player shot (CheckEnemyHits); the white flash (DrawModelFlash) is drawn that same frame unless flashed
     u8 flashed;             // 0x4B the flash was drawn last frame
@@ -55,7 +55,7 @@ typedef struct GalaxyBody {
     s32 drawKind;           // 0x50 0 = skinned (Model_Draw_80017CF4), 1 = static (RoomModel_Draw_80017F1C)
     s32 power;              // 0x54 ship: 0 single shot, 1 twin, 2 3-way
     u8 pad58[4];            // 0x58 the shared object layout's CollisionShape slot (floorObj); no access in retail or
-                            //      the 1999 prototype
+                            //      the prototype
     u16 animFrame;          // 0x5C
     u16 anim;               // 0x5E index into ranges
     SVECTOR dir;            // 0x60 facing direction (Matrix_FromDirYAxis_80014AA4); types 4 / 5 move by dir.vx / dir.vy >> 8
@@ -78,7 +78,7 @@ typedef struct GalaxyPlayer {
     u8 padFlags;            // 0x0C bit 0 main mode switched to id 7 (libpad PadSetMainMode), bit 1 actuator alignment accepted (PadSetActAlign); GalaxyMonkey_SetupPadActuators_8013628C, PollPadState tests != 3
     u8 state;               // 0x0D 0 out, 1 respawn, 2 fly-in, 3+ playing; joined when non-zero
     u8 flyIn;               // 0x0E fly-in phase (GalaxyMonkey_ShipFlyIn_8013B000): 0 slide to x 0, 1 turn and move to depth 0xA40
-    u8 pad0F;               // 0x0F no access in retail or the 1999 prototype
+    u8 pad0F;               // 0x0F no access in retail or the prototype
     s8 stick[4];            // 0x10 right X, right Y, left X, left Y (GalaxyMonkey_ReadSticks_80138A24), scaled to 0..0x7F magnitude
     SVECTOR moveDir;        // 0x14 left stick direction
     SVECTOR aimDir;         // 0x1C right stick direction: the shot direction
@@ -114,7 +114,7 @@ typedef struct GalaxyPlayState {
     s16 spawnDirX;          // 0x04 dir.vx / dir.vy given to new enemies (script b / c << 6; alias D_8013F424_spawnDir as a word)
     s16 spawnDirY;          // 0x06 0x1000 at reset
     s16 unk08;              // 0x08 set 0 by GalaxyMonkey_ResetWaveScript_8013B4F4; nothing reads it
-    s16 unk0A;              // 0x0A no access in retail or the 1999 prototype
+    s16 unk0A;              // 0x0A no access in retail or the prototype
     s32 wait;               // 0x0C script wait counter
     s32 level;              // 0x10 level counter (alias D_8013F430_level): enemy slots level / 10 + 2, enemy shots level * 32 / 100
     u8 *text;               // 0x14 the "LEVEL nnn" string (D_8013EF20_strLevel000)
@@ -167,7 +167,7 @@ typedef struct GalaxyPopup {
 // D_8013FCC0_text: the text palette, the typewriter message and the score popups, 0x60 bytes.
 typedef struct GalaxyText {
     u16 clut;               // 0x00 palette for GalaxyMonkey_DrawText_801383A8 / DrawSmallText (GalaxyMonkey_SetTextPalette_80138390)
-    s32 unk04;              // 0x04 no access in retail or the 1999 prototype
+    s32 unk04;              // 0x04 no access in retail or the prototype
     u8 *text;               // 0x08 message (GalaxyMonkey_ShowMessage_80138120)
     s16 x;                  // 0x0C
     s16 y;                  // 0x0E
@@ -182,9 +182,9 @@ typedef struct GalaxyText {
 typedef struct GalaxyTargets {
     s32 *target[2];         // 0x00 &posX of a joined ship, else &centre (GalaxyMonkey_SetEnemyTargets_8013A70C)
     s32 centre[3];          // 0x08 (0, 0, 0xA40), alias D_8013FC20_targetCentre
-    s32 unk14;              // 0x14 no access in retail or the 1999 prototype
+    s32 unk14;              // 0x14 no access in retail or the prototype
     u32 kills;              // 0x18 enemies destroyed; the 1st, 9th, 17th... kill drops a power-up ((kills++ & 7) == 0)
-    s32 unk1C;              // 0x1C no access in retail or the 1999 prototype
+    s32 unk1C;              // 0x1C no access in retail or the prototype
 } GalaxyTargets;
 
 // A background star: D_8013FCB8_stars points to 64 of them (GalaxyMonkey_InitStars_801378B4).

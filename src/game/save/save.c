@@ -7,8 +7,8 @@
 // boundary with D_800B38B0_briefingStageByKind, after the 8 zero bytes that end stage_transition.c's data, and ends in
 // 8 zero bytes before snd.c's D_800B3990_sndPitchTable; its rodata (jtbl_800A6890 .. jtbl_800A68D0) starts on a 16-byte
 // boundary and ends in 8 zero bytes before the 16-byte-aligned D_800A6910_timeNetHeadOffset of time_net.c. Retail pads no start (the cut
-// could be at 0x800959A0 or 0x80095A40); the Feb 1999 prototype (STAGE0.EXE) places it at Save_NewGame: 3 nop words pad
-// its copy (0x8009EBB0) after its copy of stage_transition.c's Hud_DrawChipCounter_80095A04, the padding to a 16-byte
+// could be at 0x800959A0 or 0x80095A40); the prototype's link layout places it at Save_NewGame: 3 nop words pad its
+// copy after its copy of stage_transition.c's Hud_DrawChipCounter_80095A04, the padding to a 16-byte
 // object start that marks every padded edge in retail, and no object starts at its copy of Hud_ShowChipCounter_800959A0
 // (see stage_transition.c). Inside, the data and the bss (the save state D_800DF8E0_roomMonkeyStates ..
 // D_800E00D8_save) the functions use interleave across every 16-byte-aligned start from Save_Load to Training_Pending;

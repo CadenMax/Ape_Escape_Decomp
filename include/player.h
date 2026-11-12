@@ -35,11 +35,11 @@ typedef struct Player {
     u32 contact;            // 0x50 bits 28-31 kind of object touching (8 = a monkey in the net)
     u8 pad54[4];            // 0x54 inside the collision shape (CollisionShape.unk30, the shape starts at posX): read
                             //      only by Collision_Update_800724DC's whole-shape copy for Spike (type 1); none in the
-                            //      1999 prototype either
+                            //      prototype either
     s16 floorObj;               // 0x58 room object under Spike (-1 = none; Collision_FindObjUnder), or the pole / segment he holds (alias D_800EC2F8_playerFloorObj)
     u16 pad5A;                  // 0x5A inside the collision shape (CollisionShape bytes 0x36-0x37, the padding after floorObj; the shape starts at posX):
                                 //      read only by Collision_Update_800724DC's whole-shape copy for Spike (type 1);
-                                //      none in the 1999 prototype either
+                                //      none in the prototype either
     u16 animFrame;          // 0x5C
     u16 state;              // 0x5E Player_SetState (D_800EC2FE_playerState)
     SVECTOR dir;            // 0x60 facing direction
@@ -111,7 +111,7 @@ typedef struct Player {
     s16 waterY;                 // 0x13C water surface height: top of the water area box (box y - sizeY), updated while in an area of kind 1
     s16 waterBoxY;                 // 0x13E bottom of the water area box (box y), written with waterY, never read
     u8 pad140[8];                  // 0x140 only Game_ResetActors_80010B50's clear of the whole object touches it; no
-                                   //      other access in retail or the 1999 prototype
+                                   //      other access in retail or the prototype
     u16 idleTimer;              // 0x148 counts up while idle; at 0x385 an idle animation (one of 8 from disc file 0x13) is loaded and played in mode 10
     u8 idleAnimQueued;          // 0x14A 1 once the idle animation's disc load is queued
     u8 idleAnimReady;           // 0x14B load-done flag for the idle animation (Cd_Queue writes it); when set Spike enters mode 10
@@ -132,10 +132,10 @@ typedef struct SwimState {
     s16 boostEffectTimer;           // 0x14 effects timer of a swim boost: 0x1E on an R1/R2 press in the swim states, counts down in Player_Update
                                 //      (rumble, SE 0x3E at 0x1C, wake while >= 0xB). The speed burst comes from the press itself: with this
                                 //      held at 0 the press still adds ~8% distance, and forcing it alone adds none (seen in game)
-    s16 pad16;                  // 0x16 no access in retail or the 1999 prototype
+    s16 pad16;                  // 0x16 no access in retail or the prototype
     s16 voice;                  // 0x18 looping swim SE voice (Sound_PlayLooped), -1 = none
     s16 voiceSe;                // 0x1A SE id playing on voice, -1 = none
-    u8 pad1C[4];                // 0x1C no access in retail or the 1999 prototype
+    u8 pad1C[4];                // 0x1C no access in retail or the prototype
 } SwimState;
 
 // One entry of a player state table: frame range and behaviour word of one state.

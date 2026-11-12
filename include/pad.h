@@ -95,7 +95,7 @@ typedef struct Pad {
     s16 rightTravel;        // 0x1BC sum of |change| of the right stick over the ring (shaking)
     s16 leftTravel;         // 0x1BE same for the left stick
     s32 actionStickMode;    // 0x1C0 debug OPTION MENU "Action Stick": 0 Objective, 1 Subjective (alias D_800E55A0_padActionStickMode)
-    u8 pad1C4[0xC];         // 0x1C4 no access in retail or the 1999 prototype
+    u8 pad1C4[0xC];         // 0x1C4 no access in retail or the prototype
 } Pad;
 
 // Pad_Vibrate_8001418C / Pad_StopVibrate_8001422C motor numbers, Pad.motor[0] and [1]: motor 0 is only switched on

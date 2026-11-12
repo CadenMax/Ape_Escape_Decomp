@@ -6,10 +6,9 @@
 // between its own items (GCC aligns strings and tables to 4 or 8 bytes): first the ZAKO menu labels (0x800A52F0, the
 // strings of D_800AF670_zakoMenuItems, whose data also starts on a 16-byte boundary after 8 zero bytes), then
 // Zako_DebugDrawAreas' own strings (D_800A53D8_strFmtBracketD ..). Retail pads no start: Zako_KillAllWithCollider
-// begins on a 16-byte boundary right after zako_util.c's Zako_FacePathPoint_8005868C. The Feb 1999 prototype
-// (STAGE0.EXE) shows the edge: its copy of Zako_FacePathPoint ends at 0x8006373C and 1 nop word pads to its copy of
-// Zako_KillAllWithCollider at 0x80063740, the padding to a 16-byte object start that marks every padded edge in retail;
-// the two functions are next to each other in both builds. One setting builds the whole file: GCC 2.8.1 -O2 -G0
+// begins on a 16-byte boundary right after zako_util.c's Zako_FacePathPoint_8005868C. The prototype's link layout
+// shows the edge: there 1 nop word pads its copy of Zako_FacePathPoint to its copy of Zako_KillAllWithCollider, the
+// padding to a 16-byte object start that marks every padded edge in retail; the two functions are next to each other in both builds. One setting builds the whole file: GCC 2.8.1 -O2 -G0
 // -mhard-float (the loop-invariant hoisting pin, which Zako_DebugDrawAreas needs) with GNU as
 // (tools/compiler_assignments.json).
 // These are declared below as this file's shipped code needs them, not from their headers.

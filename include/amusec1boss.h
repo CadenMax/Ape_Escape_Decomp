@@ -29,7 +29,7 @@ typedef struct Type56Satellite {
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x14];         // 0x30 the shared object layout's CollisionShape slots (moveX .. dir); no access in retail
-                            //      or the 1999 prototype
+                            //      or the prototype
     s16 radius;             // 0x44 collision radius (0x50)
     s16 height;             // 0x46 collision height (0x82): its only readers are Collision_GetCenter (centre = posY - height / 2)
                             //      and Collision_PushBodies, as for Zako.height (seen in game)
@@ -39,24 +39,24 @@ typedef struct Type56Satellite {
                             //      CollisionOwner.collNode (Collision_Set_80071EA4 gets it as the shape's owner)
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack shape, include/collision.h: shot down; 1 = touching Spike: explodes)
     u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     u16 animFrame;          // 0x5C
     u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     SVECTOR dir;            // 0x60 facing: type 0x56's while orbiting, turned toward Spike once launched; .pad (0x66) = 3 at Init
-    u8 pad68[8];            // 0x68 no access in retail or the 1999 prototype
+    u8 pad68[8];            // 0x68 no access in retail or the prototype
     u8 id;                  // 0x70 index (orbit slot, SatelliteLaunchNext)
     u8 anim;                // 0x71 animation (0 orbit, 1 launched)
     u8 state;               // 0x72 1 orbiting type 0x56, 2 launched at Spike
     u8 size;                // 0x73 drawn scale in tenths (SatelliteDraw); SatelliteEmerge sets 5 - (frames left % 5), 5 adds the collision; 0 = gone
     Type56AnimRange *anims; // 0x74 anim table (Zako_GetAnimTable_800520C8)
-    u8 pad78[2];            // 0x78 no access in retail or the 1999 prototype
+    u8 pad78[2];            // 0x78 no access in retail or the prototype
     s8 hasColl;             // 0x7A collision shape and target registered (SatelliteAddCollision)
-    u8 pad7B;               // 0x7B no access in retail or the 1999 prototype
+    u8 pad7B;               // 0x7B no access in retail or the prototype
     s8 unk7C;               // 0x7C SatelliteDraw: while nonzero, counts down with a pulsing tint and a scale; never set in this overlay
     u8 timer;               // 0x7D orbiting: launch delay (id * 0x33); launched: frames until it explodes (0x46)
     s8 loopSE;              // 0x7E looping sound slot (SE 0x70AF; -1 = none)
-    u8 pad7F[5];            // 0x7F no access in retail or the 1999 prototype
+    u8 pad7F[5];            // 0x7F no access in retail or the prototype
 } Type56Satellite;
 
 #endif

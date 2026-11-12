@@ -27,7 +27,7 @@ typedef struct Room46BossBody {
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C -0x1B40 at rest, -0xE80 at the wall
     u8 pad30[0x14];         // 0x30 the shared object layout's CollisionShape slots (moveX .. dir); no access in retail
-                            //      or the 1999 prototype
+                            //      or the prototype
     s16 radius;             // 0x44 collision radius (0x1C2)
     s16 height;             // 0x46 collision height (0x168)
     s16 attack;             // 0x48 attack word (1)
@@ -36,12 +36,12 @@ typedef struct Room46BossBody {
                             //      CollisionOwner.collNode (Collision_Set_80071EA4 gets it as the shape's owner)
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack shape, include/collision.h), low 12 bits collider index
     u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     u16 animFrame;          // 0x5C current frame (StepAnim)
     u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     SVECTOR dir;            // 0x60 facing ((0, 0, 0x1000) at rest), turned by spin every frame
-    u8 pad68[0xC];          // 0x68 no access in retail or the 1999 prototype
+    u8 pad68[0xC];          // 0x68 no access in retail or the prototype
     Room46BossAnimRange *anims; // 0x74 anim table written by BindModel
     u16 animIdx;            // 0x78 current animation (SetAnim)
     u8 animPlaying;         // 0x7A 1 on SetAnim, 0 once the frame reaches the anim's end (states wait on it)
@@ -49,7 +49,7 @@ typedef struct Room46BossBody {
     s32 spin;               // 0x7C turn per frame applied to dir (+-0x2D backing off, 0x44 on the way back)
     s32 savedSpin;          // 0x80 spin of the first back-off turn, reused by the second
     u8 active;              // 0x84 1 from Init; 0 at the end of the explosion (Update returns, the camera lets go)
-    u8 pad85;               // 0x85 no access in retail or the 1999 prototype
+    u8 pad85;               // 0x85 no access in retail or the prototype
     u8 hp;                  // 0x86 5 at Init, -1 per weak-point hit in state 0xE/0x10, 0 = death (state 0x19); effect-7 puffs at 1-3, Effect_SpawnPuff below 3; BossDraw pulses the tint at 2/1, flickers at 0
     u8 unk87;               // 0x87 5 at Init, never read here
     s16 velX;               // 0x88 charge / knock-back x step (the camera shakes by it in state 0x18)
@@ -66,12 +66,12 @@ typedef struct Room46BossBody {
 // the body + (0, -0x80, -0x200) every frame. D_8014231C_weakPointShape is its posX.
 typedef struct Room46BossWeakPoint {
     u8 pad00[0x24];         // 0x00 the shared object layout's SkinnedModel slots (model .. rootTrans); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     s32 posX;               // 0x24 position (collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x14];         // 0x30 the shared object layout's CollisionShape slots (moveX .. dir); no access in retail
-                            //      or the 1999 prototype
+                            //      or the prototype
     s16 radius;             // 0x44 0x50
     s16 height;             // 0x46 0x80
     s16 attack;             // 0x48 0
@@ -80,7 +80,7 @@ typedef struct Room46BossWeakPoint {
                             //      CollisionOwner.collNode (Collision_Set_80071EA4 gets it as the shape's owner)
     u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by an attack shape, include/collision.h)
     u8 pad54[0x1C];         // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
 } Room46BossWeakPoint;
 
 // The boss controller: D_80141880_bossCtl, 0x20 bytes. Absolute aliases of its
@@ -127,7 +127,7 @@ typedef struct Room46BossSeeker {
                             //      its model)
     VECTOR pos;             // 0x24 position (ZAKO collider, type 4)
     u8 pad34[0x10];         // 0x34 the shared object layout's CollisionShape slots (moveY/moveZ/dir); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     s16 radius;             // 0x44 0x60
     s16 height;             // 0x46 0x40
     s16 attack;             // 0x48 1
@@ -135,18 +135,18 @@ typedef struct Room46BossSeeker {
     u8 pad4C[4];            // 0x4C same bytes as CollisionShape.life (Collision_Set_80071EA4 gets the shape at posX)
     u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by an attack shape, include/collision.h)
     u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     u16 animFrame;          // 0x5C
     u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     SVECTOR dir;            // 0x60 facing (follows vel)
-    u8 pad68[8];            // 0x68 no access in retail or the 1999 prototype
+    u8 pad68[8];            // 0x68 no access in retail or the prototype
     void *shape;            // 0x70 type-7 hit shape (AddHitSphere), 0 when Spike is out of range
     Room46BossVec3 cur;         // 0x74 its centre (copy of pos as shorts); seekers also register it with Target_Add
     u8 knockTimer;          // 0x7A knock-away frames left (0x20 after the first hit)
     u8 modeTimer;           // 0x7B modes 1-3 counter
     Room46BossAnimRange *anims; // 0x7C written by BindModel
-    u8 pad80[2];                // 0x80 no access in retail or the 1999 prototype
+    u8 pad80[2];                // 0x80 no access in retail or the prototype
     u8 delay;               // 0x82 frames before it appears (slot * 0x20)
     u8 mode;                // 0x83 0 homes, 1 aims, 2 dashes, 3 slows down (back to 1), 4 weaves (SeekerSpawn type)
     u8 state;               // 0x84 0 free, 1 appearing, 2 flying, 3 exploding, 4 knocked away
@@ -166,18 +166,18 @@ typedef struct Room46BossMissile {
     s32 posY;               // 0x28 lands at -0xA20
     s32 posZ;               // 0x2C
     u8 pad30[0x2C];         // 0x30 the shared object layout's CollisionShape slots (moveX .. floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     s16 animFrame;          // 0x5C 0 while drawn
     u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     SVECTOR dir;            // 0x60 facing (normalised vel)
-    u8 pad68[8];            // 0x68 no access in retail or the 1999 prototype
+    u8 pad68[8];            // 0x68 no access in retail or the prototype
     void *shape;            // 0x70 type-7 hit shape (AddHitSphere), 0 when Spike is out of range
     Room46BossVec3 cur;         // 0x74 its centre (copy of pos as shorts)
     Room46BossAnimRange *anims; // 0x7C written by BindModel
-    u8 pad80[4];                // 0x80 no access in retail or the 1999 prototype
+    u8 pad80[4];                // 0x80 no access in retail or the prototype
     u8 active;              // 0x84 0 free
-    u8 pad85[3];            // 0x85 no access in retail or the 1999 prototype
+    u8 pad85[3];            // 0x85 no access in retail or the prototype
     s16 velX;               // 0x88 velocity (x also drifts toward Spike)
     s16 velY;               // 0x8A -0x10 at the throw, +1 per frame
     s16 velZ;               // 0x8C 30-45 at the throw, +3 per frame
@@ -192,17 +192,17 @@ typedef struct Room46BossFlungDriver {
                             //      its model)
     VECTOR pos;             // 0x24 position
     u8 pad34[0x28];         // 0x34 the shared object layout's CollisionShape slots (moveY .. floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     u16 animFrame;          // 0x5C
     u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     SVECTOR dir;            // 0x60 spun by timer
-    u8 pad68[8];            // 0x68 no access in retail or the 1999 prototype
+    u8 pad68[8];            // 0x68 no access in retail or the prototype
     Room46BossAnimRange *anims; // 0x70 written by BindModel (a single looping range)
-    u8 pad74[4];                // 0x74 no access in retail or the 1999 prototype
+    u8 pad74[4];                // 0x74 no access in retail or the prototype
     u8 timer;               // 0x78 flight frames left (0x14)
     s16 velY;               // 0x7A -0x5A at launch, +2 per frame
-    u8 pad7C[4];            // 0x7C no access in retail or the 1999 prototype; the object ends at 0x80, where
+    u8 pad7C[4];            // 0x7C no access in retail or the prototype; the object ends at 0x80, where
                             //      D_80142240_actorModels starts
 } Room46BossFlungDriver;
 

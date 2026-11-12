@@ -23,7 +23,7 @@ typedef struct RoomFileHdr {
     s32 modelTableOfs;                  // word offset of the model table
     s32 modelPlacementsOfs;             // word offset of the model count word, placements follow
     s32 offsetTableOfs;                 // word offset of a table of 5 byte offsets: floor grid, floor nodes, room objects, path nodes, links (Room_Enter)
-    u16 unk14;                          // 0x14 file data: no code reads it, in retail or the 1999 prototype
+    u16 unk14;                          // 0x14 file data: no code reads it, in retail or the prototype
     u16 unk16;                          // RoomGrid_Draw_80043AAC's lim
     CVECTOR bgBottomColour;             // colour of Hud_Draw_8005E120's full-width tile at the back of the OT, from the split
                                         //      y = 0x80 - D_800E798E_viewMatrixM21 / 16 down

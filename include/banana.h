@@ -32,7 +32,7 @@ typedef struct BananaStick {
 // Banana_GameDestroy_801050A4 calls a dancer's through it with this + delta.
 typedef struct BananaVtableSlot {
     s16 delta;              // 0x0 added to this before the call
-    s16 unk2;               // 0x02 no access in retail or the 1999 prototype
+    s16 unk2;               // 0x02 no access in retail or the prototype
     void (*fn)(void *, s32); // 0x4
 } BananaVtableSlot;
 
@@ -61,7 +61,7 @@ typedef struct BananaArmMove {
     u8 dst;                 // 0x2 target pose index
     s8 posX;                // 0x3 pom-pom offset X x4, the output of the move
     s8 posY;                // 0x4 pom-pom offset Y x4
-    u8 unk5;                // 0x05 no access in retail or the 1999 prototype
+    u8 unk5;                // 0x05 no access in retail or the prototype
     union {
         struct {
             s8 tx, ty;      // 0x6 target position

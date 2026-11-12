@@ -97,12 +97,12 @@ static __inline__ s16 menu_step(u16 *tbl, s16 flag) {
 //  The two-digit counter draw shipped standalone as Boxing_PrintTrainingTime_80118450 and inlined
 // by Boxing_RunTraining_80116D74.
 typedef struct {
-    u8 pad0[6];                 // 0x00 file data: no code reads it, in retail or the 1999 prototype
+    u8 pad0[6];                 // 0x00 file data: no code reads it, in retail or the prototype
     s16 secTensChar;            // tens digit character of the seconds (n / 10 + 0x30) in D_8012EED4_trainingTimeText
     s16 secOnesChar;            // ones digit character (n % 10 + 0x30)
-    u8 padA[2];                 // 0x0A file data: no code reads it, in retail or the 1999 prototype
-    s16 unkC;                   // 0x0C file data: no code reads it, in retail or the 1999 prototype
-    s16 unkE;                   // 0x0E file data: no code reads it, in retail or the 1999 prototype
+    u8 padA[2];                 // 0x0A file data: no code reads it, in retail or the prototype
+    s16 unkC;                   // 0x0C file data: no code reads it, in retail or the prototype
+    s16 unkE;                   // 0x0E file data: no code reads it, in retail or the prototype
 } MenuTxt;
 
 extern MenuTxt D_8012EED4_trainingTimeText;

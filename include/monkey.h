@@ -173,7 +173,7 @@ typedef struct Monkey {
     s32 contact;            // 0x50 bits 28-31 kind of object touching, low 12 bits collider index
     u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); only
                             //      Game_ResetActors_80010B50's clear of the whole slot touches it; no other access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     u16 animFrame;          // 0x5C
     s16 animId;                 // 0x5E current animation id (index into animTable)
     SVECTOR dir;            // 0x60 facing direction
@@ -201,7 +201,7 @@ typedef struct Monkey {
     MATRIX mat;                 // 0x9C per-frame turn step (rotation by +-step about Y, Monkey_PlanTurn), applied to dir while turnSteps > 0
     VECTOR dest;            // 0xBC destination position
     u8 padCC[8];            // 0xCC only Game_ResetActors_80010B50's clear of the whole slot touches it; no other access
-                            //      in retail or the 1999 prototype
+                            //      in retail or the prototype
     s8 ignoreTargetCount;       // 0xD4 calls of Monkey_IgnoreTargetDir left (4 after its 3% roll); while > 0 that returns true and Monkey_AttackChance returns attack 7's chance * 100 (other attacks fall off the end with no return value)
     u8 lod;                 // 0xD5 level of detail
     u8 startNodeCount;      // 0xD6 candidate start nodes
@@ -235,7 +235,7 @@ typedef struct Monkey {
     s32 loopSnd0;           // 0x15C looping-sound handle (sound 0x6050)
     s32 loopSnd1;           // 0x160 looping-sound handle (sound 0x602D)
     u16 pad164;             // 0x164 only Game_ResetActors_80010B50's clear of the whole slot touches it; no other
-                            //      access in retail or the 1999 prototype
+                            //      access in retail or the prototype
     s16 velDamp;            // 0x166 velocity damping
     s16 shadowSize;         // 0x168
     struct MonkeyAnim *animTable; // 0x16C 8 bytes per animation id: {start, end, framesPerKey, firstKey} (Anim_SampleTable_80014E54)
@@ -314,7 +314,7 @@ typedef struct MonParams {
     u16 variant;            // 0x00 0/0x40/0xC0/0x140: CLUT offset (added to lampClut in Monkey_Draw_80039EF4), voice set and attached model (>> 6)
     s16 speed1;             // 0x02 "Speed1": move speed (Monkey_UpdateSpeed; both speeds 0 = a monkey that stays in place)
     s16 speed2;             // 0x04 "Speed2": move speed, most Monkey_UpdateSpeed cases; 0 = no foot effects, no walk animation for actions 3/8
-    s16 unk06;              // 0x06 file data: no code reads it, in retail or the 1999 prototype
+    s16 unk06;              // 0x06 file data: no code reads it, in retail or the prototype
     s16 idleChance;         // 0x08 percent chance of idling after a look (Monkey_DecideCalm)
     s16 idleTime;           // 0x0A idle length base (Monkey_StartIdle: idleWait = 2t - (2 * rand) % t)
     s16 sight[8];           // 0x0C sight distance per target posture: "TO-MEI" "RUN" "WALK" "SEISHI" "HAI+FURI" "HAI" "FUSE" "MARU"

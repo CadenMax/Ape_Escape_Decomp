@@ -18,7 +18,7 @@ typedef struct ScanlineG2 {
     u32 c1;                     // 0x0C colour of the right end
     s16 x1;                     // 0x10
     s16 y1;                     // 0x12
-    u8 pad14[0x64];             // 0x14 the rest of the packet's fixed buffer slot: never written, in retail or the 1999
+    u8 pad14[0x64];             // 0x14 the rest of the packet's fixed buffer slot: never written, in retail or the
                                 //      prototype
 } ScanlineG2;
 
@@ -26,7 +26,7 @@ typedef struct ScanlineMode {
     u8 tag[3];                  // 0x00 OT link (setaddr24)
     u8 len;                     // 0x03 packet length: 1
     u32 mode;                   // 0x04 draw-mode word (0xE1000240)
-    u8 pad8[0x28];              // 0x08 the rest of the packet's fixed buffer slot: never written, in retail or the 1999
+    u8 pad8[0x28];              // 0x08 the rest of the packet's fixed buffer slot: never written, in retail or the
                                 //      prototype
 } ScanlineMode;
 

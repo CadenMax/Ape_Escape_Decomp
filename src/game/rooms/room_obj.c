@@ -152,7 +152,6 @@ s32 RoomObjs_Init_80088750(void) {
 }
 
 // Returns D_800B3444_kind13Obj, the index of the kind-13 room object RoomObjs_Init handed to the stage overlay.
-// RoomObj_Kind13Index_80088A84 - verified byte-identical
 int RoomObj_Kind13Index_80088A84(void) {
     return D_800B3444_kind13Obj;
 }
@@ -647,7 +646,6 @@ s32 RoomObjKind06_Turntable_80089BF0(RoomObj *obj, s16 id) {
     return 0;
 }
 
-// RoomObjKind07_None_80089E44 - verified byte-identical
 // D_800B3404_roomObjHandlers[7] room-object handler: stub that returns 0.
 int RoomObjKind07_None_80089E44(void) {
     return 0;
@@ -896,7 +894,6 @@ s32 RoomObjKind0A_External_8008A9FC(RoomObj *obj, s16 id) {
     return 0;
 }
 
-// RoomObjKind0B_None_8008AB44 - verified byte-identical
 // D_800B3404_roomObjHandlers[11] room-object handler: stub that returns 0.
 int RoomObjKind0B_None_8008AB44(void) {
     return 0;

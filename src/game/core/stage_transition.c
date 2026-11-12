@@ -6,10 +6,10 @@
 // D_800B38A0_leaveStageTimer. Its data ends in 8 zero bytes before the 16-byte-aligned D_800B38B0_briefingStageByKind, read only by save.c,
 // so an object ends there; Hud_DrawLivesPanel's jump table follows Hud_DrawMonkeyPanel's with only a 4-byte .align
 // between them, so the file runs at least to Hud_DrawLivesPanel. Retail pads no end (the cut could be at 0x800959A0 or
-// 0x80095A40); the Feb 1999 prototype (STAGE0.EXE) places it: its copy of Hud_DrawChipCounter ends at 0x8009EBA4 and 3
-// nop words pad to its copy of Save_NewGame_80095A40 at 0x8009EBB0, the padding to a 16-byte object start that marks
-// every padded edge in retail, while its copy of Hud_ShowChipCounter starts at 0x8009EB04, right after its copy of
-// Hud_DrawLivesPanel and off a 16-byte boundary, so no object starts there. Inside, the leave-stage timer and state lie
+// 0x80095A40); the prototype's link layout places it: there 3 nop words pad its copy of Hud_DrawChipCounter to its copy
+// of Save_NewGame_80095A40, the padding to a 16-byte object start that marks every padded edge in retail, while its
+// copy of Hud_ShowChipCounter starts right after its copy of Hud_DrawLivesPanel and off a 16-byte boundary, so no
+// object starts there. Inside, the leave-stage timer and state lie
 // below the stage-start state and timer, so Transition_StageStartInit .. Transition_LeaveStageUpdate are one object;
 // the aligned starts 0x80095020 and 0x80095110 have no data of their own to test, and nothing marks a boundary at
 // either. func_80095668 at 0x80095668 stays its own file: a frozen legacy source, tools/legacy_asm.json. The file name

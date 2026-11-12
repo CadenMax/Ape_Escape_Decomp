@@ -68,11 +68,11 @@ typedef struct CardSlot {
     s32 seenCutscenes;      // 0x718 D_800DFEBC_seenCutscenes
     u8 pad71C[0x78];        // 0x71C saved and loaded with the rest of the slot (Card_StoreSave_8001078C copies the
                             //      whole CardSlot into the card file); no code reads or writes it by name, in retail or
-                            //      the 1999 prototype
+                            //      the prototype
     s32 unk794;             // 0x794 cleared by Save_NewGame_80095A40
     u8 pad798[8];           // 0x798 saved and loaded with the rest of the slot (Card_StoreSave_8001078C copies the
                             //      whole CardSlot into the card file); no code reads or writes it by name, in retail or
-                            //      the 1999 prototype
+                            //      the prototype
 } CardSlot;
 
 // The word at CardSlot+0x710 (gameOvers + pad712) seen as one s32. Save_NewGame_80095A40
@@ -95,7 +95,7 @@ typedef struct CardFile {
 // D_800E3948_cardRetries = retries, D_800E394C_cardPocketImage = pktData. Evidence: docs/memory-card.md.
 typedef struct CardState {
     s16 status;             // 0x00 1 busy, 0 done; -1 retries exhausted, -2 failed, -4 full, -5 no file, -6 file exists (create), -7 no card, -8 unformatted
-    u16 pad02;              // 0x02 no access in retail or the 1999 prototype
+    u16 pad02;              // 0x02 no access in retail or the prototype
     s16 op;                 // 0x04 last op passed to Card_Request_80010000 (0 accept, 1 read SYS, 4 exist, 5 create, 13 write PKT, ...)
     s16 slot;               // 0x06 selected save slot (0-3)
     s16 retries;            // 0x08 Card_Retry_800106C4 gives up (status -1) after 6

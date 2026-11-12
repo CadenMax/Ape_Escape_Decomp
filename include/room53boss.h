@@ -24,12 +24,12 @@ typedef struct Room53BossPart {
     MATRIX *boneMats;       // 0x14 matrix per bone (DrawPart)
     void *animData;         // 0x18 animation data (BindPartModel)
     u8 pad1C[8];            // 0x1C the shared object layout's SkinnedModel slot (rootTrans); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     s32 posX;               // 0x24 position ((0, -0x3600, 0x12B8) for every part)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x14];         // 0x30 the shared object layout's CollisionShape slots (moveX .. dir); no access in retail
-                            //      or the 1999 prototype
+                            //      or the prototype
     s16 radius;             // 0x44 collision radius (0x230)
     s16 height;             // 0x46 collision height (0x384)
     s16 hitWord;            // 0x48 CollisionShape.attack of this body: copied into the contact of whatever hits it (Collision_SphereVsBodies); Init writes 0, nothing here reads it
@@ -38,15 +38,15 @@ typedef struct Room53BossPart {
                             //      CollisionOwner.collNode (Collision_Set_80071EA4 gets it as the shape's owner)
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack; Update ignores hit kinds 0xD/0xF and RC Car type 2), low 12 bits collider index
     u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     u16 animFrame;          // 0x5C
     u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     SVECTOR dir;            // 0x60 facing ((0, 0, -0x1000) at Init)
-    u8 pad68[8];            // 0x68 no access in retail or the 1999 prototype
+    u8 pad68[8];            // 0x68 no access in retail or the prototype
     void *anims;            // 0x70 anim table (BindPartModel)
     s32 unk74;              // 0x74 0 at Init
-    u8 pad78[8];            // 0x78 no access in retail or the 1999 prototype
+    u8 pad78[8];            // 0x78 no access in retail or the prototype
 } Room53BossPart;
 
 // The boss controller: D_801408C0_bossCtl, 0x40 bytes. Absolute aliases of its fields:
@@ -65,7 +65,7 @@ typedef struct Room53BossCtl {
     s16 knockX;             // 0x1C knockback step, * 7 / 8 per frame
     s16 knockY;             // 0x1E
     s16 knockZ;             // 0x20
-    s16 pad22;              // 0x22 no access in retail or the 1999 prototype
+    s16 pad22;              // 0x22 no access in retail or the prototype
     SVECTOR muzzle;         // 0x24 part 0 + (toward Spike) / 22, y part 0 + eyeOfs: the missiles start here
     SVECTOR zapPoint;       // 0x2C Spike's position - 0x80 in y, the zaps' end point
     s32 dist;               // 0x34 Spike's distance from part 0 (knockback inside 0x300, HUD panel inside 0x47C)
@@ -110,7 +110,7 @@ typedef struct Room53BossMissile {
     s16 pad52;              // 0x52 the pad of vx/vy/vz seen as an SVECTOR: &vx goes to Effect_SpawnRings_800702E4 as
                             //      one
     u8 state;               // 0x54 0 free, 1 launch flash, 2 homing, 3 exploded (timer frames)
-    u8 pad55;               // 0x55 no access in retail or the 1999 prototype
+    u8 pad55;               // 0x55 no access in retail or the prototype
     s8 size;                // 0x56 strip width (grows by 2 to 0x14)
     u16 timer;              // 0x58 state 1: 1 at spawn, flash size; state 3: frames left
     u16 count;              // 0x5A frames homing (explodes at 0x40)
@@ -137,7 +137,7 @@ typedef struct Room53BossLockOn {
     u8 active;              // 0x6
     u8 timer;               // 0x7 0x1B at start; a missile fires at 0
     u8 size;                // 0x8 0x40, * 3 / 4 per frame
-    u8 pad9[3];             // 0x09 no access in retail or the 1999 prototype
+    u8 pad9[3];             // 0x09 no access in retail or the prototype
 } Room53BossLockOn;
 
 // The typed-out readout: D_80140D30_readout, 0x2C bytes, 18 rows of random glyphs.

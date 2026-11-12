@@ -142,7 +142,7 @@ class Emu:
     @staticmethod
     def host_path(p):
         """Windows path -> host path, Wibo/Wine style: drive Z:\\ is the host
-        root "/", so Z:\\Users\\x.s is /Users/x.s (other drive letters are
+        root "/", so Z:\\tmp\\x.s is /tmp/x.s (other drive letters are
         treated the same). A bare root-level name that does not exist (the
         CRT's tmpnam() "\\ctaNNNN") goes to the host temp dir instead."""
         p = p.replace("\\", "/")

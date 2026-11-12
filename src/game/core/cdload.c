@@ -1124,7 +1124,6 @@ s32 Cd_StopXA_8001231C(void) {
     return 0;
 }
 
-// Unused_ReturnZero_80012358 - verified byte-identical
 // Empty (returns 0); no callers.
 int Unused_ReturnZero_80012358(void) { return 0; }
 

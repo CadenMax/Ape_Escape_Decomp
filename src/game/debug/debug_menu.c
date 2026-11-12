@@ -82,7 +82,6 @@ void DebugMenu_Reset_8007D150(void) {
     D_800BF024_debugRepeatTimer = 1;
 }
 
-// DebugMenu_NoCallback_8007D170 - verified byte-identical
 void DebugMenu_NoCallback_8007D170(void) {
 }
 
@@ -137,23 +136,19 @@ void DebugMenu_BindToggle_8007D29C(DebugMenuItem *item, void *addr, s32 type) {
     item->max = 1;
 }
 
-// DebugMenu_SetRange_8007D2F0 - verified byte-identical
 void DebugMenu_SetRange_8007D2F0(DebugMenuItem *item, s32 min, s32 max) {
     item->min = min;
     item->max = max;
 }
 
-// DebugMenu_SetCallback_8007D2FC - verified byte-identical
 void DebugMenu_SetCallback_8007D2FC(DebugMenuItem *item, s32 (*cb)(s32)) {
     item->cb = cb;
 }
 
-// DebugMenu_SetStep_8007D304 - verified byte-identical
 void DebugMenu_SetStep_8007D304(DebugMenuItem *item, s32 step) {
     item->step = step;
 }
 
-// DebugMenu_TextLen_8007D30C - verified byte-identical
 // Returns length + 1 (p ends one past the NUL); a leading 0x60 code is not counted (its 2 bytes are skipped).
 int DebugMenu_TextLen_8007D30C(unsigned char *str) {
     unsigned char *p = str;

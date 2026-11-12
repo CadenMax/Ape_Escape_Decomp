@@ -49,36 +49,36 @@ typedef struct SndSeq {
     u8 runStatus;           // 0x01 last status seen, reused for running status (Snd_ReadEvent_800A049C)
     u8 data1;               // 0x02 first data byte: note or controller number
     u8 data2;               // 0x03 second data byte: velocity or controller value
-    u8 pad04;               // 0x04 no access in retail or the 1999 prototype
+    u8 pad04;               // 0x04 no access in retail or the prototype
     u8 data3;               // 0x05 third data byte (SE events: voice tag, copied to SndVoice.tag)
-    u8 pad06[6];            // 0x06 no access in retail or the 1999 prototype
+    u8 pad06[6];            // 0x06 no access in retail or the prototype
     s32 pos;                // 0x0C read offset into data; 0x110 = first event of an SSsq file
     u8 *data;               // 0x10 sequence data: +0 master volume, +0x10 16 x 16-byte channel records
-    u8 pad14[4];            // 0x14 no access in retail or the 1999 prototype
+    u8 pad14[4];            // 0x14 no access in retail or the prototype
     s32 stopped;            // 0x18 1 after a stop (Snd_StopOrPauseSeq_800A2C4C); pause/resume refuse to restart it
-    u8 pad1C;               // 0x1C no access in retail or the 1999 prototype
+    u8 pad1C;               // 0x1C no access in retail or the prototype
     u8 seProg;              // 0x1D SE program (Snd_StartSE_8009EA20 prog)
-    u8 pad1E;               // 0x1E no access in retail or the 1999 prototype
+    u8 pad1E;               // 0x1E no access in retail or the prototype
     u8 seKey;               // 0x1F SE key within the program (Snd_StartSE_8009EA20 key)
     u8 bank;                // 0x20 index into the bank table D_800E1240_sndBanks
     u8 toneLo;              // 0x21 first tone tried for a note on (Snd_EvNoteOn_8009C85C)
-    u8 pad22;               // 0x22 no access in retail or the 1999 prototype
+    u8 pad22;               // 0x22 no access in retail or the prototype
     u8 toneHi;              // 0x23 last tone tried
     u8 loaded;              // 0x24 a BGM sequence is open (Snd_OpenSeq_800A1E90); read as one word with 0x25-0x27
     u8 playing;             // 0x25 BGM is playing (Snd_PlaySeq_800A2BAC)
     u8 seActive;            // 0x26 slot holds a sound effect (Snd_StartSE_8009EA20)
     u8 sePlaying;           // 0x27 the sound effect is still reading events
     s32 loopPos;            // 0x28 pos to jump back to
-    u8 pad2C[5];            // 0x2C no access in retail or the 1999 prototype
+    u8 pad2C[5];            // 0x2C no access in retail or the prototype
     u8 loopCount;           // 0x31 loops done so far
-    u8 pad32;               // 0x32 no access in retail or the 1999 prototype
+    u8 pad32;               // 0x32 no access in retail or the prototype
     u8 loopJump;            // 0x33 jump to loopPos after this tick (Snd_Tick_8009BB70)
-    u8 pad34;               // 0x34 no access in retail or the 1999 prototype
+    u8 pad34;               // 0x34 no access in retail or the prototype
     u8 loopStatus;          // 0x35 status byte at loopPos
     u8 fadeStop;            // 0x36 stop the sequence when the fade ends (Snd_FadeSeqTo_800A3034 with volume 0)
-    u8 pad37;               // 0x37 no access in retail or the 1999 prototype
+    u8 pad37;               // 0x37 no access in retail or the prototype
     u8 fading;              // 0x38 some fade row is active
-    u8 pad39;               // 0x39 no access in retail or the 1999 prototype
+    u8 pad39;               // 0x39 no access in retail or the prototype
     SndFade fade;           // 0x3A
     u16 keyOnLo;            // 0xDA voices to key on this tick, bits 0-15 (Snd_SetKeyOnBit_8009E514)
     u16 keyOnHi;            // 0xDC voices 16-23
@@ -92,13 +92,13 @@ typedef struct SndSeq {
     u16 pitchScale;         // 0xE8 pitch multiplier, 0x1000 = 1.0 (Snd_SetSEPitchScale_800A36DC)
     u16 volScaleL;          // 0xEA volume multipliers, 0x1000 = 1.0 (Snd_SetSEVolScale_800A3650)
     u16 volScaleR;          // 0xEC
-    u8 padEE[0x12];         // 0xEE no access in retail or the 1999 prototype
+    u8 padEE[0x12];         // 0xEE no access in retail or the prototype
     u8 pitchScaleOn;        // 0x100 Snd_UpdateVoices_8009CEF8 re-applies pitchScale every tick
     u8 volScaleOn;          // 0x101 Snd_UpdateVoices_8009CEF8 re-applies volScaleL/R every tick
-    u8 pad102[2];           // 0x102 unused in retail. In the 1999 prototype byte 0x102 was a third SE flag: its SE
-                            //      start (STAGE0.EXE 0x8002B190) sets it when the SE data's byte 2 is 0, its
-                            //      end-of-track event clears it with pitchScaleOn and volScaleOn (0x8002B318, the clear
-                            //      retail's Snd_EvEndOfTrack_8009EB8C dropped), and its SE note-off (0x8002A978) then
+    u8 pad102[2];           // 0x102 unused in retail. In the prototype byte 0x102 was a third SE flag: its SE start
+                            //      sets it when the SE data's byte 2 is 0, its end-of-track event clears it with
+                            //      pitchScaleOn and volScaleOn (the clear retail's Snd_EvEndOfTrack_8009EB8C dropped),
+                            //      and its SE note-off then
                             //      keys a voice off without checking the voice's sequence byte. MINI1/MINI2's prototype
                             //      drivers do the same
     u16 tempo;              // 0x104 SSsq +4, meta 0x51 (Snd_EvTempo_8009EC64); 60 for an SE
@@ -176,13 +176,13 @@ typedef struct SndVoice {
 typedef struct SndCtl {
     u8 voices;              // 0x00 voices in use (+1 per note on, -1 per free)
     u8 curSeq;              // 0x01 slot being ticked (Snd_Tick_8009BB70)
-    u8 pad02;               // 0x02 no access in retail or the 1999 prototype
+    u8 pad02;               // 0x02 no access in retail or the prototype
     u8 seVoiceMax;          // 0x03 voices sound effects may use (8; Snd_SetSEVoiceLimit_800A206C)
     u8 eventOk;             // 0x04 the current event was read (not skipped)
     u8 *bank;               // 0x08 current bank header ("SShd"; Snd_FindSEData_8009E90C)
     u8 singleTone;          // 0x0C stop after the first matching tone (Snd_EvNoteOn_8009C85C)
     u8 seVoices;            // 0x0D voices sound effects use now
-    u8 pad0E;               // 0x0E no access in retail or the 1999 prototype
+    u8 pad0E;               // 0x0E no access in retail or the prototype
     u8 allocCursor;         // 0x0F round-robin voice search start (Snd_AllocVoice_8009DB94)
     u16 reverbOnLo;         // 0x10 written to SPU EON (0x1F801D98)
     u16 reverbOnHi;         // 0x12
@@ -218,29 +218,29 @@ typedef struct SndCtl {
 // the current record (main D_800B4EA0_sndChannel, MINI1 D_8018070C_sndChannel, MINI2 D_80170F4C_sndChannel),
 // set by Snd_LookupProgram_8009D950 for each event and by the loops that step all 16.
 typedef struct SndChannel {
-    u8 unk00;               // 0x00 file data: no code reads it, in retail or the 1999 prototype
-    u8 unk01;               // 0x01 file data: no code reads it, in retail or the 1999 prototype
+    u8 unk00;               // 0x00 file data: no code reads it, in retail or the prototype
+    u8 unk01;               // 0x01 file data: no code reads it, in retail or the prototype
     u8 program;             // 0x02 program number (0xC0, Snd_EvProgramChange_8009ECB0)
     u8 volume;              // 0x03 channel volume (controller 7, Snd_CtlVolume_8009F2F8); faded by Snd_StepFades_800A0C44
     u8 pan;                 // 0x04 0x40 = centre (controller 10, Snd_CtlPan_8009F648); copied to SndVoice.pan
-    u8 pad05[4];            // 0x05 file data: no code reads it, in retail or the 1999 prototype
+    u8 pad05[4];            // 0x05 file data: no code reads it, in retail or the prototype
     u8 modulation;          // 0x09 controller 1 (Snd_CtlModulation_8009ED28); SndVoice.vibDepth, 0 = no vibrato
     u8 bend;                // 0x0A pitch bend, 0x40 = centre (0xE0, Snd_EvPitchBend_800A0130); reset by a program change
     u8 damper;              // 0x0B controller 64 (Snd_CtlDamper_8009F988): 0 releases the sustained notes; a note on sets damperHeld only when 0x7F; reset to 0x40 by a program change
     u8 vibRate;             // 0x0C controller 2 (Snd_CtlVibratoRate_8009EF08); SndVoice.vibRate
-    u8 pad0D;               // 0x0D file data: no code reads it, in retail or the 1999 prototype
+    u8 pad0D;               // 0x0D file data: no code reads it, in retail or the prototype
     u8 outVol;              // 0x0E volume x master volume (data +0) >> 7 (>> 8 in Snd_OpenSeq_800A1E90); SndVoice.volChan
-    u8 pad0F;               // 0x0F file data: no code reads it, in retail or the 1999 prototype
+    u8 pad0F;               // 0x0F file data: no code reads it, in retail or the prototype
 } SndChannel;
 
 // A sequence file ("SSsq") as SndSeq.data holds it (Snd_OpenSeq_800A1E90): a 16-byte header, the
 // 16 channel records, then the events.
 typedef struct SndSeqFile {
     u8 masterVol;           // 0x00 master volume (SndChannel.outVol = volume x this >> 7)
-    u8 unk01;               // 0x01 file data: no code reads it, in retail or the 1999 prototype
+    u8 unk01;               // 0x01 file data: no code reads it, in retail or the prototype
     u16 resolution;         // 0x02 SndSeq.resolution
     u16 tempo;              // 0x04 SndSeq.tempo
-    u8 unk06[6];            // 0x06 file data: no code reads it, in retail or the 1999 prototype
+    u8 unk06[6];            // 0x06 file data: no code reads it, in retail or the prototype
     s32 magic;              // 0x0C "SSsq" (0x71735353)
     SndChannel ch[16];      // 0x10
     u8 events[1];           // 0x110 first event (SndSeq.pos starts here)
@@ -251,7 +251,7 @@ typedef struct SndSeqFile {
 // entries are offsets into (Snd_LookupProgram_8009D950).
 typedef struct SndSeData {
     u8 masterVol;           // 0x00 SE master volume (SndChannel.outVol = volume x this >> 7, Snd_SetBankSEVolume_800A2720)
-    u8 unk01[0xF];          // 0x01 file data: no code reads it, in retail or the 1999 prototype
+    u8 unk01[0xF];          // 0x01 file data: no code reads it, in retail or the prototype
     SndChannel ch[24];      // 0x10
     u8 programs[1];         // 0x190
 } SndSeData;
@@ -309,9 +309,9 @@ typedef struct SpuRegs {
 // MINI1 D_8017EBB0_sndBankHeader, MINI2 D_8016F3F0_sndBankHeader (Snd_SelectSlot_8009D8A8,
 // Snd_FindSEData_8009E90C) and in SndCtl.bank.
 typedef struct SndBankHdr {
-    s32 unk00;              // 0x00 file data: no code reads it, in retail or the 1999 prototype
+    s32 unk00;              // 0x00 file data: no code reads it, in retail or the prototype
     s32 sampleSize;         // 0x04 bytes of sample data DMA'd to the SPU (Snd_OpenBank_800A1B3C)
-    s32 unk08;              // 0x08 file data: no code reads it, in retail or the 1999 prototype
+    s32 unk08;              // 0x08 file data: no code reads it, in retail or the prototype
     s32 magic;              // 0x0C "SShd" (0x64685353)
     s32 progOff;            // 0x10 program table for BGM sequences; -1 = none (Snd_LookupProgram_8009D950)
     s32 velOff;             // 0x14 velocity curve (D_800E1920_sndVelocityTable)

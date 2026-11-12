@@ -259,7 +259,6 @@ s32 Sound_Init_80086110(void) {
     return 0;
 }
 
-// Sound_Reset_80086220 - verified byte-identical
 int Sound_Reset_80086220(void)
 {
     Sound_ClearLoops_8008826C();
@@ -375,7 +374,6 @@ s32 Sound_SetBGMVolume_80086488(s32 mode, s32 vol) {
     return 0;
 }
 
-// Sound_GetBGMSeq_800864E0 - verified byte-identical
 short Sound_GetBGMSeq_800864E0(void)
 {
     return D_800BF736_soundBgmSeq;
@@ -672,7 +670,6 @@ s32 Sound_UpdateLoops_80086944(void) {
     return 0;
 }
 
-// Unused_ReturnZero_80086D7C - verified byte-identical
 // Stub that returns 0; no callers.
 int Unused_ReturnZero_80086D7C(void) {
     return 0;

@@ -13,7 +13,7 @@ typedef struct MinigamePadAct {
     u8 largeMotor;          // 0x3 a level (0x60..0xC0 in MINI1, up to 0xFF in MINI2)
     u8 unk4;                // 0x4 0 at start (MINI1 clears 4 and 5 as one halfword)
     u8 unk5;                // 0x5 0 at start
-    u8 pad6[2];             // 0x06 the end of the actuator buffer PadSetAct gets; neither the game nor the 1999
+    u8 pad6[2];             // 0x06 the end of the actuator buffer PadSetAct gets; neither the game nor the
                             //      prototype touches it by name
 } MinigamePadAct;
 

@@ -25,12 +25,12 @@ typedef struct TVBossActor {
     MATRIX *boneMats;       // 0x14 matrix per bone (DrawActorModel)
     void *animData;         // 0x18 written by BindActorModel: the data after the anim table
     u8 pad1C[8];            // 0x1C the shared object layout's SkinnedModel slot (rootTrans); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x14];         // 0x30 the shared object layout's CollisionShape slots (moveX .. dir); no access in retail
-                            //      or the 1999 prototype
+                            //      or the prototype
     s16 radius;             // 0x44 collision radius (0x4E2)
     s16 height;             // 0x46 collision height (0x300)
     s16 hitWord;             // 0x48 attack word (1)
@@ -39,19 +39,19 @@ typedef struct TVBossActor {
                             //      CollisionOwner.collNode (Collision_Set_80071EA4 gets it as the shape's owner)
     u32 contact;            // 0x50 bits 28-31 kind of object touching (0xB = hit by an attack shape), low 12 bits collider index
     u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     u16 animFrame;          // 0x5C current frame
     u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     SVECTOR dir;            // 0x60 facing ((0x1000, 0, 0) at Init); .vy = sin(pitch)
-    u8 pad68[8];            // 0x68 no access in retail or the 1999 prototype
+    u8 pad68[8];            // 0x68 no access in retail or the prototype
     u8 unk70;               // 0x70 never read or stored by name: the word test (word & 0xFF00FF00) != 0x900 (state 9 with turning 0 skips the turn) masks this byte out
     u8 state;               // 0x71 docs/tv-tower.md "States" (0 landed ... 23 exploding)
     u8 divePoint;           // 0x72 index into D_80143AC4_divePoints picked for the dive (state 9 -> 10)
     u8 turning;             // 0x73 1 while still turning toward lookAt; cleared once dir is within 2 * turnRate of it
     TVBossAnimRange *anims; // 0x74 anim table written by BindActorModel
     u16 animIdx;            // 0x78 current animation (SetActorAnim)
-    u8 pad7A;               // 0x7A no access in retail or the 1999 prototype
+    u8 pad7A;               // 0x7A no access in retail or the prototype
     u8 missiles;            // 0x7B missiles left in the volley (3 at a time, one every 4 frames: LaunchMissile)
     s32 orbitAngle;         // 0x7C state 9 orbit angle around (0, 0x400) (0x400 at takeoff)
     s32 orbitStep;          // 0x80 +-0x16 per frame
@@ -62,7 +62,7 @@ typedef struct TVBossActor {
     s32 pitch;              // 0xA0 nose pitch angle (dir.vy = sin(pitch))
     s32 roll;               // 0xA4 bank angle (clamped to +-0xE4); DrawActorModel rotates the boss by it
     s32 turnRate;           // 0xA8 turn angle per frame (4 .. 0x44)
-    u8 padAC;               // 0xAC no access in retail or the 1999 prototype
+    u8 padAC;               // 0xAC no access in retail or the prototype
     u8 dead;                // 0xAD 1 at the end of the explosion: Update returns at once
     u8 hitCooldown;         // 0xAE no hits while > 0 (0x18 after a damaging hit, 0xC after a hit that did no damage: anim not 1/3/6/8, or hitter kind 0xD/0xF)
     u8 hp;                  // 0xAF 6 at Init; Draw blinks it red at 2 and below
@@ -104,14 +104,14 @@ typedef struct TVBossBomb {
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x2C];         // 0x30 the shared object layout's CollisionShape slots (moveX .. floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     s16 animFrame;          // 0x5C 0 while drawn
     u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     SVECTOR dir;            // 0x60 (0, 0, 0x1000) while drawn
-    u8 pad68[0xC];          // 0x68 no access in retail or the 1999 prototype
+    u8 pad68[0xC];          // 0x68 no access in retail or the prototype
     TVBossAnimRange *anims; // 0x74 written by BindActorModel
-    u8 pad78[2];            // 0x78 no access in retail or the 1999 prototype
+    u8 pad78[2];            // 0x78 no access in retail or the prototype
     s16 velX;               // 0x7A velocity
     s16 velY;               // 0x7C +3 / +5 per frame (gravity)
     s16 velZ;               // 0x7E
@@ -165,7 +165,7 @@ typedef struct TVBossDrone {
                             //      its model)
     VECTOR pos;             // 0x24 position (collision shape, Shadow_Draw)
     u8 pad34[0x10];         // 0x34 the shared object layout's CollisionShape slots (moveY/moveZ/dir); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     s16 radius;             // 0x44 collision radius (0x80)
     s16 height;             // 0x46 (0x80)
     s16 hitWord;             // 0x48 (1)
@@ -174,16 +174,16 @@ typedef struct TVBossDrone {
                             //      CollisionOwner.collNode (Collision_Set_80071EA4 gets it as the shape's owner)
     u32 contact;            // 0x50 bits 28-31 kind touching (0xB = hit by an attack shape)
     u8 pad54[8];            // 0x54 the shared object layout's CollisionShape slots (unk30/floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     u16 animFrame;          // 0x5C
     u16 pad5E;              // 0x5E the shared object layout's SkinnedModel slot (animId); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     SVECTOR dir;            // 0x60 facing (follows vel)
-    u8 pad68[8];            // 0x68 no access in retail or the 1999 prototype
+    u8 pad68[8];            // 0x68 no access in retail or the prototype
     TVBossShape *shape;     // 0x70 attack shape from TVTower_AddAttackShapeNoAttack_8013D500 (emitter at +0x70; its contact at +0x2C: 6 destroys the drone)
     SVECTOR cur;            // 0x74 position as shorts (emitter position, lock-on target)
     TVBossAnimRange *anims; // 0x7C written by BindActorModel
-    u8 pad80[2];            // 0x80 no access in retail or the 1999 prototype
+    u8 pad80[2];            // 0x80 no access in retail or the prototype
     u8 bouncing;            // 0x82 mode 1: set once z drops below 0xA8C (or vel.pad is 1); from then it also bounces inside x +-0x600, z -0x200..0xA00
     u8 mode;                // 0x83 0 homes on Spike (the first drone), 1 circles then bounces
     u8 state;               // 0x84 0 free, 1 launched, 2 flying, 3 bursting, 4 knocked away
@@ -208,7 +208,7 @@ typedef struct TVBossGroundWave {
     s16 vx;                 // 0x0C velocity (from D_80143AA4_groundWaveParams)
     s16 vy;                 // 0x0E
     s16 vz;                 // 0x10
-    s16 unk12;              // 0x12 no access in retail or the 1999 prototype
+    s16 unk12;              // 0x12 no access in retail or the prototype
 } TVBossGroundWave;
 
 // A charge streak: D_80144370_chargeStreaks[32], 0x10 bytes (StartChargeEffect

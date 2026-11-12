@@ -1958,12 +1958,10 @@ void Player_CheckTransitions_80064A38(PlayerTransition *list) {
 
 // ---- Transition conditions -----------------------------------------------
 
-// PlayerCond_Never_80064B50 - verified byte-identical
 int PlayerCond_Never_80064B50(void) {
     return 0;
 }
 
-// PlayerCond_JumpHeld_80064B58 - verified byte-identical
 // Player condition 25: R1 or R2 held (held buttons at scratchpad 0x1F800054, mask 0xA).
 int PlayerCond_JumpHeld_80064B58(void)
 {
@@ -2232,7 +2230,6 @@ s32 PlayerCond_R3Held_80065108(void) {
     return ret;
 }
 
-// PlayerCond_RightSpinning_80065138 - verified byte-identical
 short PlayerCond_RightSpinning_80065138(void)
 {
     return (*(unsigned short *)0x1F80005E) & 0x30;
@@ -2284,31 +2281,26 @@ s32 PlayerCond_SlingshotPullBack_800651D8(void) {
     return ret;
 }
 
-// PlayerCond_RightSpinPos_80065224 - verified byte-identical
 int PlayerCond_RightSpinPos_80065224(void) {
     int bit = (*(unsigned short*)0x1F80005E) & 0x10;
     return bit;
 }
 
-// PlayerCond_RightSpinNeg_80065234 - verified byte-identical
 short PlayerCond_RightSpinNeg_80065234(void)
 {
     return (*(unsigned short *)0x1F80005E) & 0x20;
 }
 
-// PlayerCond_RightStickNeutral_80065244 - verified byte-identical
 short PlayerCond_RightStickNeutral_80065244(void)
 {
     return (*(unsigned short *)0x1F80005E) < 1;
 }
 
-// PlayerCond_RightFlickSlow_80065254 - verified byte-identical
 short PlayerCond_RightFlickSlow_80065254(void)
 {
     return (*(unsigned short *)0x1F800062) & 0x4;
 }
 
-// PlayerCond_RightFlickFast_80065264 - verified byte-identical
 short PlayerCond_RightFlickFast_80065264(void)
 {
     return (*(unsigned short *)0x1F800062) & 0x8;
@@ -2332,7 +2324,6 @@ int PlayerCond_L3Held_80065274(void)
     return result;
 }
 
-// PlayerCond_StickNeutral_800652A4 - verified byte-identical
 // Player condition 12: stick class (scratchpad 0x1F80005C) is 0, stick
 // neutral. In the loaded player transition table (set 0, read from RAM) state 5 -> 0 uses it.
 short PlayerCond_StickNeutral_800652A4(void)
@@ -2340,21 +2331,18 @@ short PlayerCond_StickNeutral_800652A4(void)
     return (*(unsigned short *)0x1F80005C) < 1;
 }
 
-// PlayerCond_StickSlight_800652B4 - verified byte-identical
 // Player condition 55: stick class (0x1F80005C) bit 2, a light tilt. Idle (0)
 // goes to state 2 on it (and the Dash Hoop's 0x8C).
 int PlayerCond_StickSlight_800652B4(void) {
     return D_1F800000_scratchpad.leftState& 2;
 }
 
-// PlayerCond_StickMid_800652C4 - verified byte-identical
 // Player condition 13: stick class bit 4, a medium tilt (0 -> 3, 1 -> 4, 2 -> 3; Dash Hoop 0x8C -> 3).
 short PlayerCond_StickMid_800652C4(void)
 {
     return (*(unsigned short *)0x1F80005C) & 0x4;
 }
 
-// PlayerCond_StickFull_800652D4 - verified byte-identical
 // Player condition 14: stick class bit 8, stick pushed fully. Idle (0) starts
 // running (5) on it (seen in game).
 short PlayerCond_StickFull_800652D4(void)
@@ -2362,24 +2350,20 @@ short PlayerCond_StickFull_800652D4(void)
     return (*(unsigned short *)0x1F80005C) & 0x8;
 }
 
-// PlayerCond_StickHard_800652E4 - verified byte-identical
 // Player condition 15: left stick magnitude (scratchpad 0x1F800064, leftMag) >= 125. Used by state 3 -> 5 and 4 -> 7 in the loaded player transition table (set 0, read from RAM).
 int PlayerCond_StickHard_800652E4(void) {
     return !(D_1F800000_scratchpad.leftMag< 0x7D);
 }
 
-// PlayerCond_RightStickHard_800652FC - verified byte-identical
 int PlayerCond_RightStickHard_800652FC(void) {
     return D_1F800000_scratchpad.rightMag>= 0x7D;
 }
 
-// PlayerCond_StickPartial_80065314 - verified byte-identical
 // Player condition 17: left stick magnitude (scratchpad 0x1F800064, leftMag) 1..123. Used by state 5 -> 3 and 7 -> 4 in the loaded player transition table (set 0, read from RAM).
 int PlayerCond_StickPartial_80065314(void) {
     return ((unsigned int)(D_1F800000_scratchpad.leftMag- 1)) < 0x7B;
 }
 
-// PlayerCond_RightStickPartial_8006532C - verified byte-identical
 int PlayerCond_RightStickPartial_8006532C(void) {
     return ((unsigned int)(D_1F800000_scratchpad.rightMag- 1)) < 0x7B;
 }
@@ -2553,17 +2537,14 @@ s32 PlayerCond_TwoStepJumpPressed_8006573C(void) {
     return 0;
 }
 
-// PlayerCond_StickSidePos_800657A8 - verified byte-identical
 int PlayerCond_StickSidePos_800657A8(void) {
     return *(short *)0x1F800076 >= 0xB51;
 }
 
-// PlayerCond_StickSideNeg_800657C0 - verified byte-identical
 int PlayerCond_StickSideNeg_800657C0(void) {
     return (*(short *)0x1F800076) < -0xB50;
 }
 
-// PlayerCond_StickSide_800657D0 - verified byte-identical
 int PlayerCond_StickSide_800657D0(void) {
     return (unsigned int)(unsigned short)(D_1F800000_scratchpad.leftSide+ 0xB50) >= 0x16A1;
 }
@@ -2584,7 +2565,6 @@ s32 PlayerCond_NeutralWhileMoving_800657F0(void) {
     return ret;
 }
 
-// PlayerCond_RightFlickAny_80065840 - verified byte-identical
 unsigned int PlayerCond_RightFlickAny_80065840(void) {
     return D_1F800000_scratchpad.rightFlick& 0xC;
 }
@@ -2750,7 +2730,6 @@ s32 PlayerCond_AnimDone_80065BCC(void) {
     return end < (frame + hasFrac);
 }
 
-// PlayerCond_AlwaysFalse_80065C08 - verified byte-identical
 // Player condition 31: always 0 (the 5/7 -> 0x2F edges are disabled).
 int PlayerCond_AlwaysFalse_80065C08(void) {
     return 0;
@@ -2936,7 +2915,6 @@ void PlayerAct_TurnAroundJump_800661C8(void) {
     PlayerAct_Jump_80065C80();
 }
 
-// PlayerAct_Empty_800661F0 - verified byte-identical
 // Player action 14: empty.
 void PlayerAct_Empty_800661F0(void) {
 }

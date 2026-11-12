@@ -57,7 +57,7 @@ typedef struct ScriptCtl {
                             //      the rank-time table's first entry, 5-7 = this run's rank 1-3 when it beats the best time's
                             //      rank, else 3 = new best time, 8 = not; script op 0x400 copies it into models[n].unk70, the
                             //      animation entry Results_UpdateModels_80137F48 loops back to
-    u8 pad54[4];            // 0x54 no access in retail or the 1999 prototype
+    u8 pad54[4];            // 0x54 no access in retail or the prototype
     u32 counterFlags;       // 0x58 bit 0 = `counter` running (op 0x300), bit 1 = it passed the last `counterLimits` entry
                             //      (new gadget; results and briefing set bit 1 on every counted frame)
     s32 counter;            // 0x5C frame counter for ops 0x340 / 0x380
@@ -73,18 +73,18 @@ typedef struct ScriptModel {
     MATRIX *boneMats;           // 0x14 MATRIX * per bone
     u32 *animData;          // 0x18 animation data (after the anim table)
     u8 pad1C[8];            // 0x1C the shared object layout's SkinnedModel slot (rootTrans); no access in retail or the
-                            //      1999 prototype
+                            //      prototype
     s32 posX;               // 0x24 position
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     u8 pad30[0x2C];         // 0x30 the shared object layout's CollisionShape slots (moveX .. floorObj); no access in
-                            //      retail or the 1999 prototype
+                            //      retail or the prototype
     u16 animFrame;          // 0x5C current animation frame
     s16 anim;               // 0x5E current animation (index into anims)
     s16 dirX;               // 0x60 facing direction
     s16 dirY;               // 0x62
     s16 dirZ;               // 0x64
-    u8 pad66[0xA];          // 0x66 no access in retail or the 1999 prototype
+    u8 pad66[0xA];          // 0x66 no access in retail or the prototype
     s16 loopAnim;           // 0x70 animation started when the current one passes its end; -1 holds the last frame
     u16 flags;              // 0x72 bit 0 = active (updated and drawn), bit 1 = drawn half solid / half wireframe
     struct AnimRange *anims; // 0x74 {start, end} per animation

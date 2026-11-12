@@ -71,13 +71,11 @@ s32 GrowBox_Apply_80091BD0(RoomObj *obj, Mechanism *e);
 
 // ---- Simple handlers -----------------------------------------------------
 
-// Mechanism_EmptyInit_80090F90 - verified byte-identical
 // Empty mechanism handler; the no-op init of 18 {init, update} pairs in the BNS mechanism tables (with Mechanism_EmptyUpdate_80090F98 x4, HazardBox_Update_80091DD8 x2, HazardSphere_Update_800936D0 x3 and stage-overlay updates x9).
 int Mechanism_EmptyInit_80090F90(void) {
     return 0;
 }
 
-// Mechanism_EmptyUpdate_80090F98 - verified byte-identical
 // Empty mechanism handler; the no-op update of 11 {init, update} pairs in bns 03E000/078000/092000/0A3000/0C3000, with Mechanism_EmptyInit_80090F90 (4), Mechanism_DefaultInit_80090FA0 (1) or a stage-overlay init (6).
 int Mechanism_EmptyUpdate_80090F98(void) {
     return 0;
@@ -360,7 +358,6 @@ s32 Mechanism_HideIfUnk8ZeroInit_80091768(Mechanism *e) {
     return 0;
 }
 
-// Mechanism_EmptyUpdate_800917DC - verified byte-identical
 // Empty mechanism update paired with Mechanism_HideIfUnk8ZeroInit_80091768.
 int Mechanism_EmptyUpdate_800917DC(void) {
     return 0;
@@ -1230,7 +1227,6 @@ s32 CamOnTrigger_Update_800931F0(Mechanism *e) {
 
 // ---- Spin bar and hazard sphere ------------------------------------------
 
-// SpinBar_Init_8009329C - verified byte-identical
 // e is the Mechanism
 int SpinBar_Init_8009329C(short *e) {
     e[3] = 0;

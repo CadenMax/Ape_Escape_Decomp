@@ -450,7 +450,6 @@ void DebugMenu_Open_8005C9D4(void) {
     DebugMenu_AddWindow_8007D338(&win);
 }
 
-// DebugMenu_SoundTestPlay_8005CA34 - verified byte-identical
 // Menu callback: DebugMenu_Run calls cb(v); the new value is Sound_PlaySE's id.
 int DebugMenu_SoundTestPlay_8005CA34(s32 id)
 {

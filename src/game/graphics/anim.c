@@ -59,7 +59,6 @@ void Matrix_RotateY_80014770(s32 angle, MATRIX *out) {
     MulMatrix(out, &mtx);
 }
 
-// Matrix_FromScale_800147F0 - verified byte-identical
 void Matrix_FromScale_800147F0(unsigned short *in, unsigned short *out) {
     out[0] = in[0];
     out[1] = 0;
@@ -281,7 +280,6 @@ void Anim_BlendFrames_80014FC0(SkinnedModel *anim, s32 frameA, s32 frameB, s32 t
     anim->bones->y = (p1[1].y * (0x1000 - t) + p2[1].y * t) / 0x1000;
 }
 
-// Anim_FramePtr_80015260 - verified byte-identical
 int *Anim_FramePtr_80015260(void **obj, int i) {
     unsigned short *p = obj[0];
     return (int *)obj[6] + (p[2] + 2) * i;
@@ -605,7 +603,6 @@ void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b) {
     }
 }
 
-// Matrix_Copy_80015F44 - verified byte-identical
 void Matrix_Copy_80015F44(void *dst, void *src) {
     s32 *d = dst;
     s32 *s = src;

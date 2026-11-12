@@ -20,14 +20,14 @@ typedef struct RoomModelHdr {
     u32 flags;                  // 0x00 low byte = model type; 0x100000 colour-animated, 0x200000 morphing, 0x2000 frame set by code
     u16 nframes;                // 0x04 colour frames (RoomModel_Draw_80017F1C)
     u16 nkeys;                  // 0x06 morph keys (RoomModel_ProjectMorph_800168E8)
-    u16 unk8;                   // 0x08 file data: no code reads it, in retail or the 1999 prototype
-    u16 unkA;                   // 0x0A file data: no code reads it, in retail or the 1999 prototype
+    u16 unk8;                   // 0x08 file data: no code reads it, in retail or the prototype
+    u16 unkA;                   // 0x0A file data: no code reads it, in retail or the prototype
     u16 tblofs;                 // 0x0C word offset of the frame table (its first u16 is the frame count)
     u16 count;                  // 0x0E colour words per frame
     u16 vertsOfs;               // 0x10 word offset of the vertex array from the header
     u16 nverts;                 // 0x12 vertex count
     u16 primsOfs;               // 0x14 word offset of the primitive list from the header
-    u16 unk16;                  // 0x16 file data: no code reads it, in retail or the 1999 prototype
+    u16 unk16;                  // 0x16 file data: no code reads it, in retail or the prototype
     u32 colours[0];             // 0x18 the vertex colours follow the header
 } RoomModelHdr;
 
@@ -62,7 +62,7 @@ extern void RoomModels_Draw_80016F54(void);
 // A model header (the zako, player, gadget and object models of the model files): the bone count (for a rigid model,
 // the bone it hangs on), the vertex and colour counts, then the colour words.
 typedef struct ModelHdr {
-    s32 unk0;               // 0x0 file data: no code reads it, in retail or the 1999 prototype
+    s32 unk0;               // 0x0 file data: no code reads it, in retail or the prototype
     u16 boneCount;          // 0x4 bone count (bone records, boneAngles, matrices); Model_BindRigid_80015D30: the bone the model hangs on
     u16 vertCount;          // 0x6 vertex count (8-byte verts; 16-byte in Model_BindWide / BindAuto with +0xA set)
     u16 colourCount;        // 0x8 CVECTOR colour words after the header (+0xC)
@@ -102,9 +102,9 @@ typedef struct PackedXYZ {
 // A key of a pose animation (Model_PoseBones_800157A0): which bone and what it sets.
 typedef struct PoseKey {
     u8 bone;                // 0x0
-    u8 pad1;                // 0x01 file data: no code reads it, in retail or the 1999 prototype
+    u8 pad1;                // 0x01 file data: no code reads it, in retail or the prototype
     u8 type;                // 0x2 1 rotation, 2 translation, 3 scale
-    u8 pad3;                // 0x03 file data: no code reads it, in retail or the 1999 prototype
+    u8 pad3;                // 0x03 file data: no code reads it, in retail or the prototype
 } PoseKey;
 
 // A pose animation: count keys, then count PackedXYZ words per frame.
@@ -133,7 +133,7 @@ typedef struct SkinnedModel {
     s32 posX;               // 0x24 position (bone 0's matrix translation)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    u8 pad30[0x2C];         // 0x30 no access in retail or the 1999 prototype
+    u8 pad30[0x2C];         // 0x30 no access in retail or the prototype
     u16 animFrame;          // 0x5C current animation frame
     u16 animId;             // 0x5E animation id (Player.state for the player)
 } SkinnedModel;
@@ -145,13 +145,13 @@ typedef struct ModelPlacement {
     u16 x;                  // 0x4 position, copied into RoomModel.posX
     u16 y;                  // 0x6
     u16 z;                  // 0x8
-    u16 padA;               // 0x0A file data: no code reads it, in retail or the 1999 prototype
+    u16 padA;               // 0x0A file data: no code reads it, in retail or the prototype
 } ModelPlacement;
 
 // An entry of D_800EC410_game.modelTable as RoomModel_BindFromTable_80015CE8 and Room_SetupModels_8003246C read
 // it: they step the table by entry * 4 and read the halfword 4 bytes on, past the table's first word.
 typedef struct ModelTableEntry {
-    u8 pad0[4];             // 0x00 file data: no code reads it, in retail or the 1999 prototype
+    u8 pad0[4];             // 0x00 file data: no code reads it, in retail or the prototype
     u16 hdrOfs;             // 0x4 word offset of the model header in Game.modelTable
 } ModelTableEntry;
 
