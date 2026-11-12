@@ -607,7 +607,7 @@ s32 Mechanism_AutoTiltInit_8013E1E4(Mechanism *e) {
     obj->unk32 = obj->sizeX;
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
-    e->state = 0;
+    e->state = AUTOTILT_RETURN;
     e->unk6 = 0;
     e->unk16 = e->unkA;
     obj->shape = (s32)TiltPanel_UpdateBox_80092404(e, obj);
@@ -620,29 +620,29 @@ s32 Mechanism_AutoTiltUpdate_8013E278(Mechanism *e) {
     obj = D_800EC410_game.roomObjs + e->roomObj;
 
     switch (e->state) {
-    case 0:
+    case AUTOTILT_RETURN:
         e->unk16 -= e->unk14;
         if (e->unk16 < 0) {
             e->unk16 = 0;
-            e->state = 1;
+            e->state = AUTOTILT_FLAT;
             e->unk6 = 0;
         }
         break;
-    case 1:
+    case AUTOTILT_FLAT:
         e->unk6++;
         if (e->unk12 < e->unk6) {
-            e->state = 2;
+            e->state = AUTOTILT_TILT;
 
             if (D_800EC2A0_player.posX >= 0 || D_800EC2A0_player.posZ < -0x7FF) {
                 Sound_PlaySEAt_80087AF8(0xB2, (Vec3u *)obj);
             }
         }
         break;
-    case 2:
+    case AUTOTILT_TILT:
         e->unk16 += e->unkE;
         if (e->unkA < e->unk16) {
             e->unk16 = e->unkA;
-            e->state = 0;
+            e->state = AUTOTILT_RETURN;
         }
         break;
     }

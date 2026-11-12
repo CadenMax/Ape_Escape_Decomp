@@ -1813,7 +1813,7 @@ s32 Mechanism_FlipPoleInit_80140C78(Mechanism *pole) {
     RoomObj *obj;
 
     if (pole->unkA == 0) {
-        pole->state = 0;
+        pole->state = FLIPPOLE_UP;
         idx = pole->unkC;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
@@ -1840,7 +1840,7 @@ s32 Mechanism_FlipPoleInit_80140C78(Mechanism *pole) {
 
         pole->unk6 = 0;
     } else {
-        pole->state = 2;
+        pole->state = FLIPPOLE_DOWN;
         idx = pole->unkC;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
@@ -1886,10 +1886,10 @@ s32 Mechanism_FlipPoleUpdate_80140EF8(Mechanism *ctrl) {
     RoomObj *obj;
 
     switch (ctrl->state) {
-    case 0:
+    case FLIPPOLE_UP:
         obj = &D_800EC410_game.roomObjs[ctrl->unk10];
         if (obj->contact >= 0) {
-            ctrl->state = 1;
+            ctrl->state = FLIPPOLE_SWING_DOWN;
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             obj = &D_800EC410_game.roomObjs[ctrl->unkC];
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
@@ -1897,22 +1897,22 @@ s32 Mechanism_FlipPoleUpdate_80140EF8(Mechanism *ctrl) {
             Sound_PlaySE_800878D0(0x80);
         }
         break;
-    case 1:
+    case FLIPPOLE_SWING_DOWN:
         RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk14, ctrl->unk6);
         RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk16, ctrl->unk6);
         ctrl->unk6 += 0x20;
         if (ctrl->unk6 >= 0x401) {
-            ctrl->state = 2;
+            ctrl->state = FLIPPOLE_DOWN;
             obj = &D_800EC410_game.roomObjs[ctrl->unkE];
             obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
             obj = &D_800EC410_game.roomObjs[ctrl->unk12];
             obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
         }
         break;
-    case 2:
+    case FLIPPOLE_DOWN:
         obj = &D_800EC410_game.roomObjs[ctrl->unk12];
         if (obj->contact >= 0) {
-            ctrl->state = 3;
+            ctrl->state = FLIPPOLE_SWING_UP;
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             obj = &D_800EC410_game.roomObjs[ctrl->unkE];
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
@@ -1920,12 +1920,12 @@ s32 Mechanism_FlipPoleUpdate_80140EF8(Mechanism *ctrl) {
             Sound_PlaySE_800878D0(0x80);
         }
         break;
-    case 3:
+    case FLIPPOLE_SWING_UP:
         RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk14, ctrl->unk6);
         RoomModel_RotateByDir_80091CE4(ctrl->unk8, ctrl->unk16, ctrl->unk6);
         ctrl->unk6 -= 0x20;
         if (ctrl->unk6 < 0) {
-            ctrl->state = 0;
+            ctrl->state = FLIPPOLE_UP;
             obj = &D_800EC410_game.roomObjs[ctrl->unkC];
             obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
             obj = &D_800EC410_game.roomObjs[ctrl->unk10];

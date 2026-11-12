@@ -413,6 +413,67 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define FAN_FULL 2                      // full speed, 123 VSyncs (from the code its count restarts while a switch is
                                         // down; the switch was down for its first 6)
 #define FAN_SPIN_DOWN 3                 // spins down, 62 VSyncs, then FAN_OFF
+// Mechanism_GeyserInit_80140968 / _Update_801409B0 (Monkey Hot Springs, bns.056000, room 0x21 entries 17-23: the
+// geysers; no room object, the base point is unk8 / unkA / unkC), on their own timers; Spike was placed on one.
+#define GEYSER_IDLE 0                   // quiet; 2 to 422 VSyncs between eruptions (from the code a random 0-7 times 30
+                                        // updates, drawn when GEYSER_SUBSIDE ends)
+#define GEYSER_BUBBLE 1                 // a small white puff at its base, 42 VSyncs each time
+#define GEYSER_ERUPT 2                  // white steam around Spike standing on it, 26 VSyncs (once 27); it knocked him
+                                        // back 3 VSyncs after it began
+#define GEYSER_SUBSIDE 3                // a tall white column at its start, 14 VSyncs each time, then GEYSER_IDLE
+// Mechanism_CycleTiltInit_801406D4 / _Update_80140768 (Dark Ruins, bns.03E000, room 0x0D entries 0-1: two
+// X-marked floor panels) and Mechanism_AutoTiltInit_8013E1E4 / _Update_8013E278 (Primitive Beach, bns.044800, room
+// 0x15 entries 7-8; the screenshots show a section of the grated walkway over the water tilting), the same steps:
+// panels that tilt to 60 degrees and settle flat, on their own timers, nothing placed. Seen through the room models' matrices in RAM and in the
+// screenshots; unk16 is the tilt (682 = 60 degrees). The two Dark Ruins panels tilt opposite ways.
+#define CYCLETILT_RETURN 0              // tilts back to flat, 114 VSyncs each time
+#define CYCLETILT_FLAT 1                // flat, 122 VSyncs each time
+#define CYCLETILT_TILT 2                // tilts to 60 degrees, opening a dark gap between the panels, 30 VSyncs each
+                                        // time, then CYCLETILT_RETURN
+#define AUTOTILT_RETURN 0               // tilts back to flat: 114 VSyncs (entry 7) and 172 (entry 8) each time
+#define AUTOTILT_FLAT 1                 // flat: 182 VSyncs (entry 7) and 122 (entry 8) each time
+#define AUTOTILT_TILT 2                 // tilts up to 60 degrees: 38 VSyncs (entry 7) and 58 (entry 8) each time, then
+                                        // AUTOTILT_RETURN
+// Mechanism_FlipPoleInit_80140C78 / _Update_80140EF8 (Primitive Ocean, bns.046800, room 0x17 entry 2: a pole that
+// swings down to the lower floor), seen with Stun Club swings at its two red end blocks (the club put in Spike's hand
+// by a RAM write, Spike placed beside each block). Spike standing on the upper block did not move it; a hit did, 2
+// VSyncs after the block's contact first read 0x24. From the code it turns 90 degrees each way, and the init sets
+// FLIPPOLE_DOWN when the entry's unkA is not 0.
+#define FLIPPOLE_UP 0                   // at load, until its upper block (room object 39) is hit; out of the shot after
+                                        // swinging back up
+#define FLIPPOLE_SWING_DOWN 1           // swings down, 66 VSyncs
+#define FLIPPOLE_DOWN 2                 // hangs down to the lower floor with a red block (room object 40) at its end,
+                                        // until that block is hit
+#define FLIPPOLE_SWING_UP 3             // swings back up, 66 VSyncs, then FLIPPOLE_UP
+// Mechanism_RidePlatformInit_80140098 / _Update_801400E4 (Dark Ruins, bns.03E000, room 0x0E entry 0: a square stone
+// lift set in the floor), seen with Spike placed on it, and placed on it again at the bottom. y grows downward.
+#define RIDEPLATFORM_TOP 0              // at the top, until Spike lands on it
+#define RIDEPLATFORM_DESCEND 1          // goes down 6,263 carrying Spike, 397 VSyncs
+#define RIDEPLATFORM_BOTTOM 2           // at the bottom, until Spike lands on it again (he stood on it there until he
+                                        // was placed above it a second time)
+#define RIDEPLATFORM_ASCEND 3           // back up to the top carrying him, 404 VSyncs, then RIDEPLATFORM_TOP. From the
+                                        // code RIDEPLATFORM_TOP also jumps to RIDEPLATFORM_BOTTOM when Spike is below y
+                                        // -0xBFF at z -0x1FFF or more
+// TiltPanel_Init_80092090 / TiltPanel_Update_8009218C (main EXE), seen in room 0x16 (entry 1: a stone slab with
+// monkey faces, lowered like a drawbridge by the paddle wheel next to it, entry 0) with Stun Club swings at the wheel
+// (the club put in Spike's hand by a RAM write, Spike placed beside it). unk16 is its tilt, half the wheel's count
+// (from the code); 1024 = 90 degrees, the slab level.
+#define TILTPANEL_FOLLOW 0              // follows the wheel's count down toward level
+#define TILTPANEL_HELD 1                // level (1024), 242 VSyncs (from the code its 120-update timer); hits on the
+                                        // wheel during it changed nothing
+#define TILTPANEL_RETURN 2              // rises back 2 per game update; also entered for 4 to 8 VSyncs each time the
+                                        // wheel's count fell between swings, until the next hit
+// Mechanism_SwingPairInit_8013D000 / _Update_8013D020 (Specter Land, bns.0A2800, room 0x4D entries 0-3, each a pair
+// of room models turned opposite ways; entry 0 is the hotel's upper-left window shutters, entry 3 its front doors),
+// seen with its state set by hand to 5, as the signal does (from the code Mechanism_Signal_8005B8A0's
+// MECHANISM_SIGNAL_TRIGGER, sent by a monkey entering its node). Seen through the models' matrices in RAM and in the
+// screenshots. 1 and 3 do nothing and stay numbers.
+#define SWINGPAIR_CLOSE 2               // swings shut, 20 VSyncs, then a second smaller swing (37 degrees): open 8 VSyncs,
+                                        // close 8, then SWINGPAIR_SHUT
+#define SWINGPAIR_SHUT 4                // shut, at load
+#define SWINGPAIR_OPEN 5                // swings open to 110 degrees, 19 VSyncs
+#define SWINGPAIR_HELD_OPEN 6           // held open, 162 or 142 VSyncs (from the code its unk12 timer); skipped after the
+                                        // second smaller swing
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

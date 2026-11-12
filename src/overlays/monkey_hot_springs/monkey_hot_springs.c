@@ -1519,7 +1519,7 @@ s32 Mechanism_FallingFloorUpdate_80140730(Mechanism *ctrl) {
 s32 Mechanism_GeyserInit_80140968(Mechanism *ent) {
     u16 rnd;
 
-    ent->state = 0;
+    ent->state = GEYSER_IDLE;
     ent->unk6 = 0;
     ent->unk12 = -1;
     rnd = (D_800AE9D0_rand1 * 5) + 1;
@@ -1545,18 +1545,18 @@ s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
     CollisionShape *obj;
 
     switch (ent->state) {
-    case 0:
+    case GEYSER_IDLE:
         ent->unk6++;
         if (ent->unk14 < ent->unk6) {
             ent->unk6 = 0;
-            ent->state = 1;
+            ent->state = GEYSER_BUBBLE;
         }
         break;
-    case 1:
+    case GEYSER_BUBBLE:
         ent->unk6++;
         if (ent->unk6 >= 0x15) {
             ent->unk6 = 0;
-            ent->state = 2;
+            ent->state = GEYSER_ERUPT;
             ent->unk12 = Sound_PlayLooped_800879B8(1, 0xB2);
         }
 
@@ -1565,10 +1565,10 @@ s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
         pos.vz = ent->unkC + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F);
         Effect_Spawn_80069918(EFFECT_PUFF, &pos);
         break;
-    case 2:
+    case GEYSER_ERUPT:
         ent->unk6++;
         if (ent->unk6 >= 0xD) {
-            ent->state = 3;
+            ent->state = GEYSER_SUBSIDE;
             break;
         }
 
@@ -1606,11 +1606,11 @@ s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
             }
         }
         break;
-    case 3:
+    case GEYSER_SUBSIDE:
         ent->unk6 -= 2;
         if (ent->unk6 < 0) {
             ent->unk6 = 0;
-            ent->state = 0;
+            ent->state = GEYSER_IDLE;
             ent->unk14 = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 7) * 30;
             Sound_StopSE_80088144(0xB2, ent->unk12);
             break;

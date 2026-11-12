@@ -16,7 +16,7 @@
 s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self);
 
 s32 Mechanism_SwingPairInit_8013D000(Mechanism *self) {
-    self->state = 4;
+    self->state = SWINGPAIR_SHUT;
     self->unk10 = 0x4E3;
     self->unk6 = 0;
     self->unk14 = 0;
@@ -31,7 +31,7 @@ s32 Mechanism_SwingPairUpdate_8013D020(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
     switch (self->state) {
-    case 5:
+    case SWINGPAIR_OPEN:
         if (self->unk10 > 0x200 && self->unk6 == 0) {
             Sound_PlaySEAt_80087AF8(0x77, (Vec3u *)obj);
         }
@@ -42,24 +42,24 @@ s32 Mechanism_SwingPairUpdate_8013D020(Mechanism *self) {
 
             if (self->unk10 >= 0x200) {
                 self->unk14 = 0;
-                self->state = 6;
+                self->state = SWINGPAIR_HELD_OPEN;
             } else {
-                self->state = 2;
+                self->state = SWINGPAIR_CLOSE;
             }
         }
 
         Mechanism_SwingPairApply_8013D1C4(self);
         break;
-    case 2:
+    case SWINGPAIR_CLOSE:
         self->unk6 -= self->unkE;
         if (self->unk6 < 0) {
             self->unk6 = 0;
             t = self->unk10;
             if (t < 0x200) {
-                self->state = 4;
+                self->state = SWINGPAIR_SHUT;
                 u = 0x4E3;
             } else {
-                self->state = 5;
+                self->state = SWINGPAIR_OPEN;
                 u = t / 3;
             }
 
@@ -68,9 +68,9 @@ s32 Mechanism_SwingPairUpdate_8013D020(Mechanism *self) {
 
         Mechanism_SwingPairApply_8013D1C4(self);
         break;
-    case 6:
+    case SWINGPAIR_HELD_OPEN:
         if (self->unk12 < ++self->unk14) {
-            self->state = 2;
+            self->state = SWINGPAIR_CLOSE;
         }
 
         Mechanism_SwingPairApply_8013D1C4(self);
@@ -78,7 +78,7 @@ s32 Mechanism_SwingPairUpdate_8013D020(Mechanism *self) {
     // the explicit cases 1, 3 and 4 make the jump table start at state 1
     case 1:
     case 3:
-    case 4:
+    case SWINGPAIR_SHUT:
         break;
     }
 

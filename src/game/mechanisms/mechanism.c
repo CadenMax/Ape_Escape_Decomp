@@ -687,7 +687,7 @@ s32 TiltPanel_Init_80092090(Mechanism *panel) {
     obj->unk32 = obj->sizeX;
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
-    panel->state = 0;
+    panel->state = TILTPANEL_FOLLOW;
     panel->unk6 = 0;
     panel->unk16 = 0;
 
@@ -731,11 +731,11 @@ s32 TiltPanel_Update_8009218C(Mechanism *panel) {
     }
 
     switch (panel->state) {
-    case 0:
+    case TILTPANEL_FOLLOW:
         cur = panel->unk16;
 
         if (weight < panel->unk16) {
-            panel->state = 2;
+            panel->state = TILTPANEL_RETURN;
             panel->unk16 = cur - panel->unk12;
         } else {
             panel->unk16 = weight;
@@ -743,17 +743,17 @@ s32 TiltPanel_Update_8009218C(Mechanism *panel) {
             if ((s16)weight >= panel->unkE) {
                 panel->unk16 = panel->unkE;
                 panel->unk6 = 0;
-                panel->state = 1;
+                panel->state = TILTPANEL_HELD;
             }
         }
         break;
-    case 1:
+    case TILTPANEL_HELD:
         panel->unk6 = panel->unk6 + 1;
         if (panel->unk14 < panel->unk6) {
-            panel->state = 2;
+            panel->state = TILTPANEL_RETURN;
         }
         break;
-    case 2:
+    case TILTPANEL_RETURN:
         tmp = panel->unk16 - panel->unk12;
         panel->unk16 = tmp;
 
@@ -763,13 +763,13 @@ s32 TiltPanel_Update_8009218C(Mechanism *panel) {
             if (panel->unkE < (s16)weight) {
                 panel->unk16 = panel->unkE;
                 panel->unk6 = 0;
-                panel->state = 1;
+                panel->state = TILTPANEL_HELD;
             } else {
-                panel->state = 0;
+                panel->state = TILTPANEL_FOLLOW;
             }
         } else if (tmp < 0) {
             panel->unk16 = 0;
-            panel->state = 0;
+            panel->state = TILTPANEL_FOLLOW;
         }
         break;
     }

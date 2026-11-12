@@ -1558,7 +1558,7 @@ s32 Mechanism_RidePlatformInit_80140098(Mechanism *g) {
     e = &D_800EC410_game.roomObjs[g->roomObj];
     e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
     g->unk6 = 0;
-    g->state = 0;
+    g->state = RIDEPLATFORM_TOP;
     return 0;
 }
 
@@ -1576,9 +1576,9 @@ s32 Mechanism_RidePlatformUpdate_801400E4(Mechanism *g) {
     obj = &D_800EC410_game.roomObjs[idx];
 
     switch (g->state) {
-    case 0:
+    case RIDEPLATFORM_TOP:
         if (D_800EC2A0_player.posY >= -0xBFF && D_800EC2A0_player.posZ >= -0x1FFF) {
-            g->state = 2;
+            g->state = RIDEPLATFORM_BOTTOM;
 
             while (obj->unk32 < g->unkC * 2 + 1) {
                 Mechanism_RidePlatformStepPath_80140368(obj);
@@ -1586,26 +1586,26 @@ s32 Mechanism_RidePlatformUpdate_801400E4(Mechanism *g) {
         } else if ((D_800EC2F8_playerFloorObj == g->roomObj) && (g->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             g->unk6 = 1;
-            g->state = 1;
+            g->state = RIDEPLATFORM_DESCEND;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);
             g->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
         } else if ((D_800EC2F8_playerFloorObj < 0) && (g->unk6 != 0)) {
             g->unk6 = 0;
         }
         break;
-    case 1:
+    case RIDEPLATFORM_DESCEND:
         if (obj->unk32 >= g->unkC * 2 + 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            g->state = 2;
+            g->state = RIDEPLATFORM_BOTTOM;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);
             Sound_StopSE_80088144(0x7C, g->unk16);
             g->unk6 = (D_800EC2F8_playerFloorObj == g->roomObj);
         }
         break;
-    case 2:
+    case RIDEPLATFORM_BOTTOM:
         if ((D_800EC2F8_playerFloorObj == idx) && (g->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-            g->state = 3;
+            g->state = RIDEPLATFORM_ASCEND;
             g->unk6 = 1;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);
             g->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
@@ -1613,10 +1613,10 @@ s32 Mechanism_RidePlatformUpdate_801400E4(Mechanism *g) {
             g->unk6 = 0;
         }
         break;
-    case 3:
+    case RIDEPLATFORM_ASCEND:
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            g->state = 0;
+            g->state = RIDEPLATFORM_TOP;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);
             Sound_StopSE_80088144(0x7C, g->unk16);
             g->unk6 = (D_800EC2F8_playerFloorObj == g->roomObj);
@@ -1739,7 +1739,7 @@ s32 Mechanism_CycleTiltInit_801406D4(Mechanism *g) {
     obj->unk32 = obj->sizeX;
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
-    g->state = 0;
+    g->state = CYCLETILT_RETURN;
     g->unk6 = 0;
     g->unk16 = g->unkA;
     obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
@@ -1752,26 +1752,26 @@ s32 Mechanism_CycleTiltUpdate_80140768(Mechanism *g) {
     obj = D_800EC410_game.roomObjs + g->roomObj;
 
     switch (g->state) {
-    case 0:
+    case CYCLETILT_RETURN:
         g->unk16 -= g->unk14;
         if (g->unk16 < 0) {
             g->unk16 = 0;
-            g->state = 1;
+            g->state = CYCLETILT_FLAT;
             g->unk6 = 0;
         }
         break;
-    case 1:
+    case CYCLETILT_FLAT:
         g->unk6++;
         if (g->unk12 < g->unk6) {
-            g->state = 2;
+            g->state = CYCLETILT_TILT;
             Sound_PlaySEAt_80087AF8(0xAF, (Vec3u *)obj);
         }
         break;
-    case 2:
+    case CYCLETILT_TILT:
         g->unk16 += g->unkE;
         if (g->unkA < g->unk16) {
             g->unk16 = g->unkA;
-            g->state = 0;
+            g->state = CYCLETILT_RETURN;
         }
         break;
     }
