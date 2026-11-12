@@ -506,7 +506,7 @@ void ZakoAI_Type34_Patrol_8013DF50(Zako *z) {
             idx = z->pathIdx;
             if ((idx & 0xFF) == 0) {
                 z->pathIdx = idx + 1;
-                z->state = 4;
+                z->state = ZAKO_T34_STATE_PATH_END;
                 z->anim = 3;
                 z->flags.w &= ~ZAKO_FLAG_PATH_BACK;
                 z->animFrame = z->animTable[3].start;
@@ -519,7 +519,7 @@ void ZakoAI_Type34_Patrol_8013DF50(Zako *z) {
             cur = z->pathIdx;
             if (cur == len - 1) {
                 z->pathIdx = len - 2;
-                z->state = 4;
+                z->state = ZAKO_T34_STATE_PATH_END;
                 z->anim = 3;
                 z->flags.w |= ZAKO_FLAG_PATH_BACK;
                 z->animFrame = z->animTable[3].start;
@@ -571,21 +571,21 @@ void ZakoAI_Type34_Update_8013E0D0(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T34_STATE_WATCH:
         if (ZakoAI_Type34_SeesPlayer_8013E044(z)) {
-            z->state = 2;
+            z->state = ZAKO_T34_STATE_NOTICE;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
         }
         break;
-    case 2:
+    case ZAKO_T34_STATE_NOTICE:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 3;
+            z->state = ZAKO_T34_STATE_MOVE;
             z->anim = 2;
             z->animFrame = z->animTable[2].start;
         }
         break;
-    case 3:
+    case ZAKO_T34_STATE_MOVE:
         ZakoAI_Type34_AttackNear_8013DE8C(z);
         ZakoAI_Type34_Patrol_8013DF50(z);
 
@@ -595,17 +595,17 @@ void ZakoAI_Type34_Update_8013E0D0(Zako *z) {
             Obj_Countdown_800558AC(z, (D_800AE9D0_rand1 >> 11) + 0x1E);
         }
         break;
-    case 4:
+    case ZAKO_T34_STATE_PATH_END:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 5;
+            z->state = ZAKO_T34_STATE_TURN;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
             Obj_TurnToward_8005687C(z, -z->dir.vx, -z->dir.vz, 0, z->turnSpeed);
         }
         break;
-    case 5:
+    case ZAKO_T34_STATE_TURN:
         if (z->turnLeft == 0) {
-            z->state = 1;
+            z->state = ZAKO_T34_STATE_WATCH;
         }
         break;
     }
@@ -1724,10 +1724,10 @@ s32 Mechanism_SinkRiseInit_801405C4(Mechanism *se) {
     obj->unk36 = obj->sizeZ;
 
     if (se->unk8 == 0) {
-        se->state = 0;
+        se->state = SINKRISE_SINKING;
         se->unk6 = 0;
     } else {
-        se->state = 2;
+        se->state = SINKRISE_RISING;
         se->unk6 = 0x1000;
     }
 
@@ -1740,11 +1740,11 @@ s32 Mechanism_SinkRiseUpdate_8014066C(Mechanism *se) {
     obj = &D_800EC410_game.roomObjs[se->roomObj];
 
     switch (se->state) {
-    case 0:
+    case SINKRISE_SINKING:
         se->unk6 = se->unk6 + se->unkA;
         if (se->unk6 > 0x1000) {
             se->unk6 = 0;
-            se->state = 1;
+            se->state = SINKRISE_SUNK;
         } else {
             obj->sizeY = obj->unk34 - ((obj->unk34 * se->unk6) / 0x1000);
 
@@ -1753,11 +1753,11 @@ s32 Mechanism_SinkRiseUpdate_8014066C(Mechanism *se) {
             }
         }
         break;
-    case 1:
+    case SINKRISE_SUNK:
         se->unk6 = se->unk6 + 1;
         if (se->unkC < se->unk6) {
             se->unk6 = 0x1000;
-            se->state = 2;
+            se->state = SINKRISE_RISING;
             Sound_PlaySEAt_80087AF8(0xAE, (Vec3u *)obj);
         }
 
@@ -1767,11 +1767,11 @@ s32 Mechanism_SinkRiseUpdate_8014066C(Mechanism *se) {
             D_800B4E24_roomModels[obj->model].frame = 0x1000;
         }
         break;
-    case 2:
+    case SINKRISE_RISING:
         se->unk6 = se->unk6 - se->unkE;
         if (se->unk6 < 0) {
             se->unk6 = 0;
-            se->state = 3;
+            se->state = SINKRISE_RAISED;
         } else {
             obj->sizeY = obj->unk34 - ((obj->unk34 * se->unk6) / 0x1000);
 
@@ -1780,11 +1780,11 @@ s32 Mechanism_SinkRiseUpdate_8014066C(Mechanism *se) {
             }
         }
         break;
-    case 3:
+    case SINKRISE_RAISED:
         se->unk6 = se->unk6 + 1;
         if (se->unk10 < se->unk6) {
             se->unk6 = 0;
-            se->state = 0;
+            se->state = SINKRISE_SINKING;
             Sound_PlaySEAt_80087AF8(0xAF, (Vec3u *)obj);
         }
 

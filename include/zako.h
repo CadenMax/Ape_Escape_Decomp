@@ -896,6 +896,17 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T29_STATE_BOARDED 4        // unmoved, Spike on its shell (68 VSyncs)
 #define ZAKO_T29_STATE_CARRY 5          // along its path, carrying Spike on its shell
 
+// Type 0x34 of The Great Wall (ZakoAI_Type34_* of bns.05D800; a black bird on a roof ridge), room 0x2C: 1 ->
+// 2 -> 3 -> 4 -> 5 -> 1 (seen in game, with Spike's position held in the air beside the roof; placed on his own near
+// it, he fell each time).
+#define ZAKO_T34_STATE_WATCH 1          // until it sees Spike (from the code: within 0x1200 of it in x/z and in its
+                                        // view cone); it stayed 1 with him 4,696 from it in x/z
+#define ZAKO_T34_STATE_NOTICE 2         // unmoved, anim 1, 46 VSyncs
+#define ZAKO_T34_STATE_MOVE 3           // moves along its path on the roof ridge to its end, 330 VSyncs
+#define ZAKO_T34_STATE_PATH_END 4       // unmoved at the end, anim 3, 58 VSyncs
+#define ZAKO_T34_STATE_TURN 5           // turns about to face back along the ridge, 186 VSyncs, then
+                                        // ZAKO_T34_STATE_WATCH
+
 // Zako.monkeySignal values (Zako_SignalBySpawn_80052CC0's second argument), from the code: each value has one sender,
 // and the name says only who sent it (monkey.c); what the enemy does with it is per type.
 #define ZAKO_SIGNAL_MONKEY_ENTER_NODE 1 // Monkey_EnterNode_80040DB0, at a node with flag 0x4000

@@ -1052,7 +1052,7 @@ void ZakoAI_Type6A_DamagePuffs_8013F084(Zako *z) {
 void ZakoAI_Type6A_DamageEffects_8013F184(Zako *z) {
     u8 life;
 
-    if (z->state == 0xD) {
+    if (z->state == ZAKO_T6A_STATE_EXPLODED) {
         return;
     }
 
@@ -1124,7 +1124,7 @@ void ZakoAI_Type6A_Init_8013F3D0(Zako *z) {
     }
 
     z->loopSE = -1;
-    z->state = 8;
+    z->state = ZAKO_T6A_STATE_WAIT;
     z->anim = 0xA;
     z->posY = z->posY - 0xBB8;
     z->animFrame = z->animTable[10].start;

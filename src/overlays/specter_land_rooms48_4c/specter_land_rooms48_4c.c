@@ -2366,7 +2366,7 @@ int Mechanism_SwingHitInit_80142054(Mechanism *task)
     SVECTOR rotation;
 
     if (task->unkC >= 0) {
-        task->state = 0;
+        task->state = SWINGHIT_REST;
         task->unk6 = 0;
         rotation.vy = 0;
         rotation.vx = 0;
@@ -2405,9 +2405,9 @@ s32 Mechanism_SwingHitUpdate_801420E8(Mechanism *o) {
     rot.vx = 0;
 
     switch (o->state) {
-    case 0:
+    case SWINGHIT_REST:
         if (ABS(D_800EC2CC_playerPosZ - D_800B4E24_roomModels[o->unkC].posZ) < o->unk8 && D_800EC2C4_playerPosX < -0x200) {
-            o->state = 1;
+            o->state = SWINGHIT_SWING_OUT;
             o->unk6 = 0;
             Sound_PlaySE_800878D0(0x1A);
         }
@@ -2418,11 +2418,11 @@ s32 Mechanism_SwingHitUpdate_801420E8(Mechanism *o) {
         rot.vz = a;
         RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[o->unkC].rotOrMtx);
         break;
-    case 1:
+    case SWINGHIT_SWING_OUT:
         if (++o->unk6 > o->unk12) {
             a = ((-o->unk10) << 12) / 360;
             o->unk6 = 0;
-            o->state = 2;
+            o->state = SWINGHIT_HELD;
             Sound_PlaySE_800878D0(0x60);
         } else {
             s = rsin((o->unk6 << 10) / o->unk12);
@@ -2434,9 +2434,9 @@ s32 Mechanism_SwingHitUpdate_801420E8(Mechanism *o) {
         rot.vz = a;
         RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[o->unkC].rotOrMtx);
         break;
-    case 2:
+    case SWINGHIT_HELD:
         if (++o->unk6 > o->unk14) {
-            o->state = 3;
+            o->state = SWINGHIT_SWING_BACK;
             o->unk6 = o->unk12;
         }
 
@@ -2446,10 +2446,10 @@ s32 Mechanism_SwingHitUpdate_801420E8(Mechanism *o) {
         rot.vz = a;
         RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[o->unkC].rotOrMtx);
         break;
-    case 3:
+    case SWINGHIT_SWING_BACK:
         if (--o->unk6 <= 0) {
             a = ((-o->unkE) << 12) / 360;
-            o->state = 0;
+            o->state = SWINGHIT_REST;
             o->unk6 = 0;
         } else {
             base = ((-o->unkE) << 12) / 360;

@@ -1688,10 +1688,10 @@ s32 Mechanism_SinkRiseInit_80140864(Mechanism *e) {
     obj->unk36 = obj->sizeZ;
 
     if (e->unk8 == 0) {
-        e->state = 0;
+        e->state = SINKRISE_SINKING;
         e->unk6 = 0;
     } else {
-        e->state = 2;
+        e->state = SINKRISE_RISING;
         e->unk6 = 0x1000;
     }
 
@@ -1704,11 +1704,11 @@ s32 Mechanism_SinkRiseUpdate_8014090C(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
     switch (e->state) {
-    case 0:
+    case SINKRISE_SINKING:
         e->unk6 = e->unk6 + e->unkA;
         if (e->unk6 > 0x1000) {
             e->unk6 = 0;
-            e->state = 1;
+            e->state = SINKRISE_SUNK;
         } else {
             obj->sizeY = obj->unk34 - ((obj->unk34 * e->unk6) / 0x1000);
 
@@ -1717,11 +1717,11 @@ s32 Mechanism_SinkRiseUpdate_8014090C(Mechanism *e) {
             }
         }
         break;
-    case 1:
+    case SINKRISE_SUNK:
         e->unk6 = e->unk6 + 1;
         if (e->unkC < e->unk6) {
             e->unk6 = 0x1000;
-            e->state = 2;
+            e->state = SINKRISE_RISING;
             Sound_PlaySEAt_80087AF8(0xB4, (Vec3u *)obj);
         }
 
@@ -1731,11 +1731,11 @@ s32 Mechanism_SinkRiseUpdate_8014090C(Mechanism *e) {
             D_800B4E24_roomModels[obj->model].frame = 0x1000;
         }
         break;
-    case 2:
+    case SINKRISE_RISING:
         e->unk6 = e->unk6 - e->unkE;
         if (e->unk6 < 0) {
             e->unk6 = 0;
-            e->state = 3;
+            e->state = SINKRISE_RAISED;
         } else {
             obj->sizeY = obj->unk34 - ((obj->unk34 * e->unk6) / 0x1000);
 
@@ -1744,11 +1744,11 @@ s32 Mechanism_SinkRiseUpdate_8014090C(Mechanism *e) {
             }
         }
         break;
-    case 3:
+    case SINKRISE_RAISED:
         e->unk6 = e->unk6 + 1;
         if (e->unk10 < e->unk6) {
             e->unk6 = 0;
-            e->state = 0;
+            e->state = SINKRISE_SINKING;
             Sound_PlaySEAt_80087AF8(0xB5, (Vec3u *)obj);
         }
 

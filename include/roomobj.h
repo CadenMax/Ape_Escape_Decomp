@@ -355,6 +355,64 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // this room
 #define PROXIMITYRISE_RAISED_FINAL 6    // raised (y -3584) with Spike past it; from the code nothing in the handler leaves
                                         // 6, and its init sets 6 when the entry's unkA is not 0
+// Mechanism_SinkRiseInit_80140864 / _Update_8014090C (Icicle Cave, bns.050800, room 0x20 entries 0-2) and
+// Mechanism_SinkRiseInit_801405C4 / _Update_8014066C (The Great Wall, bns.05D800, room 0x28 entries 4-6), the same
+// code in both: steps that rise out of a slope and sink back flush with it, on their own timers, nothing placed.
+// sizeY is the room object's height (0 flush, 512 raised). From the code the init sets SINKRISE_SINKING, or
+// SINKRISE_RISING when the entry's unk8 is not 0; Icicle Cave's case 4 does nothing and nothing sets it.
+#define SINKRISE_SINKING 0              // 10 VSyncs each time: sizeY 512 -> 0
+#define SINKRISE_SUNK 1                 // flush with the slope, 181 or 182 VSyncs
+#define SINKRISE_RISING 2               // 66 or 67 VSyncs: sizeY 0 -> 512
+#define SINKRISE_RAISED 3               // a raised step, 92 VSyncs each time
+// Mechanism_RideSinkInit_8013E704 / _Update_8013E774 (TV Tower, bns.082800, room 0x43 entry 1: the grated lift),
+// seen with Spike placed on it, off it, and on the floor switch that rides on it (entry 9, its unk16). y grows
+// downward. It stayed RIDESINK_IDLE with Spike on it while entry 18 read 1 (the handler returns at once then, from
+// the code).
+#define RIDESINK_IDLE 0                 // at load, until first ridden
+#define RIDESINK_SWITCH_RISE 1          // from two VSyncs after the switch read 1: rises 16 per game update back to its
+                                        // top, and stays 1 there while the switch is down
+#define RIDESINK_RIDDEN 2               // Spike on it: sinks 10 per game update, carrying him
+#define RIDESINK_LEFT 3                 // Spike off it: unmoved, 60 or 61 VSyncs (its 30-update timer, from the code);
+                                        // once cut short when the switch went down
+#define RIDESINK_RISE 4                 // then rises 8 per game update back to its top, and stays 4 there
+// Mechanism_SwingHitInit_80142054 / _Update_801420E8 (Specter Land, bns.09C000, room 0x4B entry 20, room model 57),
+// seen with Spike placed within its range (from the code: within unk8 of the model in z, at x < -0x200) and then
+// away. Seen only as the model's rotation matrix read from RAM; the screenshots do not show the model. From the code
+// its two angles are the entry's unkE / unk10 (-73 and -107 degrees here).
+#define SWINGHIT_REST 0                 // at its rest angle until Spike is in range; 2 VSyncs between swings while he
+                                        // stayed there
+#define SWINGHIT_SWING_OUT 1            // swings to its other angle, 31 to 33 VSyncs
+#define SWINGHIT_HELD 2                 // held there, 61 or 62 VSyncs
+#define SWINGHIT_SWING_BACK 3           // back to rest, 30 VSyncs each time
+// Mechanism_SquashPairInit_8013E424 / _Update_8013E52C (Primitive Beach, bns.044800, room 0x14 entry 0: a
+// sandcastle), seen with Stun Club swings at it from beside (the club put in Spike's hand by a RAM write, Spike placed
+// beside it). Each hit's change came 2 or 3 VSyncs after its room object's contact first read 0x24. sizeY is its
+// height.
+#define SQUASHPAIR_WHOLE 0              // whole (sizeY 224) until a hit lands
+#define SQUASHPAIR_SINK_HALF 1          // squashed to half height, 349 to 351 VSyncs (sizeY 224 -> 112); hits that
+                                        // landed during it changed nothing (seen twice)
+#define SQUASHPAIR_HALF 2               // half height until the next hit
+#define SQUASHPAIR_SINK_FLAT 3          // squashed flat, 352 VSyncs (sizeY 112 -> 0); hits during it changed nothing
+                                        // (seen twice)
+#define SQUASHPAIR_FLAT 4               // a flat patch of sand, collision off (flags 0x8001); from the code the init
+                                        // also sets it when the entry's unk14 is not 0
+// MessageObj_Init_80091140 / MessageObj_Update_80091258 (main EXE: the letters that open a hint window), seen on
+// Raining Lake's (room 0x02) with Spike placed beside them, and a Stun Club swing (the club put in his hand by a RAM
+// write). 3 (rooms 0x5C-0x62 only, from the code) stays a number: no saved scene is in those rooms.
+#define MESSAGEOBJ_OPEN_ON_NEAR 0       // opens its hint window when Spike comes near (from the code within unkE, 512
+                                        // there), then MESSAGEOBJ_OPEN_ON_HIT
+#define MESSAGEOBJ_OPEN_ON_HIT 1        // Spike standing near did not open it; a Stun Club swing at it did. Two of them
+                                        // read 1 at load (from the code, an entry whose unk8 is not 0)
+#define MESSAGEOBJ_OFF 2                // in a time-attack run of it all four read 2 from load, collision off (flags
+                                        // 0x8001); from the code the init sets it when the stage is timed
+// Mechanism_FanInit_8013FC18 / _Update_8013FC64 (Dark Ruins, bns.03E000, room 0x0C entry 2), seen with Spike placed
+// on its floor switch (entry 0) and then away. Seen as the fan model's rotation matrix read from RAM; the screenshots
+// do not show the fan clearly.
+#define FAN_OFF 0                       // still
+#define FAN_SPIN_UP 1                   // from the VSync the switch read 1: spins up, 60 VSyncs
+#define FAN_FULL 2                      // full speed, 123 VSyncs (from the code its count restarts while a switch is
+                                        // down; the switch was down for its first 6)
+#define FAN_SPIN_DOWN 3                 // spins down, 62 VSyncs, then FAN_OFF
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

@@ -675,10 +675,10 @@ s32 Mechanism_SquashPairInit_8013E424(Mechanism *e) {
     }
 
     if (e->unk14 == 0) {
-        e->state = 0;
+        e->state = SQUASHPAIR_WHOLE;
         e->unk6 = 0;
     } else {
-        e->state = 4;
+        e->state = SQUASHPAIR_FLAT;
         e->unk6 = 0;
         model = p1->model;
         if (model >= 0) {
@@ -699,35 +699,35 @@ s32 Mechanism_SquashPairUpdate_8013E52C(Mechanism *e) {
     RoomObj *b = &D_800EC410_game.roomObjs[e->unkA];
 
     switch (e->state) {
-    case 0:
+    case SQUASHPAIR_WHOLE:
         if (a->contact >= 0 || b->contact >= 0) {
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
-            e->state = 1;
+            e->state = SQUASHPAIR_SINK_HALF;
             e->unk6 = 0;
         }
         break;
-    case 1:
+    case SQUASHPAIR_SINK_HALF:
         e->unk6 += e->unkC;
         if (e->unk6 > 0x1000) {
             e->unk6 = 0x1000;
-            e->state = 2;
+            e->state = SQUASHPAIR_HALF;
         }
 
         // goto common: case 1 joins case 2's shared tail; a copy of the tail changes the code; needed for the byte match
         goto common;
-    case 2:
+    case SQUASHPAIR_HALF:
         if (a->contact >= 0 || b->contact >= 0) {
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
-            e->state = 3;
+            e->state = SQUASHPAIR_SINK_FLAT;
         }
         break;
-    case 3:
+    case SQUASHPAIR_SINK_FLAT:
         e->unk6 += e->unkC;
         if (e->unk6 > 0x2000) {
             e->unk6 = 0x2000;
-            e->state = 4;
+            e->state = SQUASHPAIR_FLAT;
             a->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             a = &D_800EC410_game.roomObjs[e->unkA];
             a->flags |= ROOMOBJ_FLAG_NO_COLLISION;
@@ -741,7 +741,7 @@ s32 Mechanism_SquashPairUpdate_8013E52C(Mechanism *e) {
         a->sizeY = ((0x2000 - e->unk6) * a->baseY) / 0x2000;
         b->sizeY = ((0x2000 - e->unk6) * b->baseY) / 0x2000;
         break;
-    case 4:
+    case SQUASHPAIR_FLAT:
         break;
     }
 

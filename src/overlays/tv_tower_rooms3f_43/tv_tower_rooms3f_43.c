@@ -1025,7 +1025,7 @@ s32 Mechanism_RideSinkInit_8013E704(Mechanism *g) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + g->roomObj;
-    g->state = 0;
+    g->state = RIDESINK_IDLE;
     g->unk6 = 0;
     g->unk10 = obj->x;
     g->unk12 = obj->y;
@@ -1060,19 +1060,19 @@ s32 Mechanism_RideSinkUpdate_8013E774(Mechanism *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     e = &D_800EC410_game.mechanisms[g->unk16];
     if (e->state == 1) {
-        g->state = 1;
+        g->state = RIDESINK_SWITCH_RISE;
 
         if (D_80144630_liftLoopSE < 0) {
             D_80144630_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         }
     } else if (D_800EC2F8_playerFloorObj == g->roomObj || Mechanism_ChainRidden_80094B28(g->unk8) != 0) {
-        g->state = 2;
+        g->state = RIDESINK_RIDDEN;
 
         if (D_80144630_liftLoopSE < 0) {
             D_80144630_liftLoopSE = Sound_PlayLooped_800879B8(0, 0xB1);
         }
-    } else if (g->state != 4) {
-        g->state = 3;
+    } else if (g->state != RIDESINK_RISE) {
+        g->state = RIDESINK_LEFT;
 
         if (D_80144630_liftLoopSE >= 0) {
             Sound_StopSE_80088144(0xB1, D_80144630_liftLoopSE);
@@ -1081,9 +1081,9 @@ s32 Mechanism_RideSinkUpdate_8013E774(Mechanism *g) {
     }
 
     switch (g->state) {
-    case 0:
+    case RIDESINK_IDLE:
         break;
-    case 1:
+    case RIDESINK_SWITCH_RISE:
         g->unk6 = 0x1E;
         obj->y -= g->unkC;
         if (obj->y < obj->baseY) {
@@ -1095,7 +1095,7 @@ s32 Mechanism_RideSinkUpdate_8013E774(Mechanism *g) {
             }
         }
         break;
-    case 2:
+    case RIDESINK_RIDDEN:
         g->unk6 = 0x1E;
         D_800EC2A0_player.moveY += g->unkE;
         obj->y += g->unkE;
@@ -1108,13 +1108,13 @@ s32 Mechanism_RideSinkUpdate_8013E774(Mechanism *g) {
             }
         }
         break;
-    case 3:
+    case RIDESINK_LEFT:
         g->unk6--;
         if (g->unk6 < 0) {
-            g->state = 4;
+            g->state = RIDESINK_RISE;
         }
         break;
-    case 4:
+    case RIDESINK_RISE:
         obj->y -= g->unkC / 2;
         if (obj->y < obj->baseY) {
             obj->y = obj->baseY;
@@ -1127,7 +1127,7 @@ s32 Mechanism_RideSinkUpdate_8013E774(Mechanism *g) {
         break;
     }
 
-    if (g->state == 0) {
+    if (g->state == RIDESINK_IDLE) {
         return 0;
     }
 

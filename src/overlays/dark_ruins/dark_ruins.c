@@ -1434,7 +1434,7 @@ s32 Mechanism_FanInit_8013FC18(Mechanism *g) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[g->roomObj];
-    g->state = 0;
+    g->state = FAN_OFF;
     g->unk6 = 0;
     g->unk14 = 0;
     D_801413E8_fanSe = -1;
@@ -1478,10 +1478,10 @@ s32 Mechanism_FanUpdate_8013FC64(Mechanism *c) {
     }
 
     if (a == 1 || b == 1) {
-        if (c->state == 2) {
+        if (c->state == FAN_FULL) {
             c->unk6 = 0;
         } else {
-            c->state = 1;
+            c->state = FAN_SPIN_UP;
 
             if (D_801413E8_fanSe < 0) {
                 D_801413E8_fanSe = Sound_PlayLooped_800879B8(1, 0xAD);
@@ -1494,14 +1494,14 @@ s32 Mechanism_FanUpdate_8013FC64(Mechanism *c) {
     pos.vy = (RAND0() - 0x80) * 3 - 0xC00;
 
     switch (c->state) {
-    case 0:
+    case FAN_OFF:
         spd = 0;
         break;
-    case 1:
+    case FAN_SPIN_UP:
         if (c->unk10 < ++c->unk6) {
             spd = c->unkE;
             c->unk6 = 0;
-            c->state = 2;
+            c->state = FAN_FULL;
             break;
         }
 
@@ -1509,21 +1509,21 @@ s32 Mechanism_FanUpdate_8013FC64(Mechanism *c) {
         Sound_SetSEPosVolume_80087C0C(0xAD, D_801413E8_fanSe, 0x1000, &D_800B4E24_roomModels[c->unkC].posX);
         Effect_SpawnFrom_8006974C(0xC9, (Vec3s *)&pos, D_80141240_fanPuffEffect, 0);
         break;
-    case 2:
+    case FAN_FULL:
         spd = c->unkE;
 
         if (c->unk12 < ++c->unk6) {
-            c->state = 3;
+            c->state = FAN_SPIN_DOWN;
             c->unk6 = c->unk10;
         }
 
         Effect_SpawnFrom_8006974C(0xC8, (Vec3s *)&pos, D_80141240_fanPuffEffect, 0);
         break;
-    case 3:
+    case FAN_SPIN_DOWN:
         if (--c->unk6 < 0) {
             spd = 0;
             c->unk6 = 0;
-            c->state = 0;
+            c->state = FAN_OFF;
             Sound_StopSE_80088144(0xAD, D_801413E8_fanSe);
             D_801413E8_fanSe = -1;
             break;

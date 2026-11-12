@@ -149,7 +149,7 @@ s32 MessageObj_Init_80091140(Mechanism *e) {
     ent->flags = (ent->flags & ~ROOMOBJ_MODE_MASK) | 1;
 
     if (Stage_IsTimed_80097758() != 0) {
-        e->state = 2;
+        e->state = MESSAGEOBJ_OFF;
         ent->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     } else {
         ent->sizeZ = 0x50;
@@ -163,9 +163,9 @@ s32 MessageObj_Init_80091140(Mechanism *e) {
         e->unk6 = 0;
 
         if (((D_800EC410_game.room - 0x5C) < 7U) || (e->unk8 == 0)) {
-            e->state = 0;
+            e->state = MESSAGEOBJ_OPEN_ON_NEAR;
         } else {
-            e->state = 1;
+            e->state = MESSAGEOBJ_OPEN_ON_HIT;
         }
 
         e->unk10 = 0;
@@ -188,28 +188,28 @@ s32 MessageObj_Update_80091258(Mechanism *e) {
     dist = Vec_Length_80046638(D_800EC2A0_player.posX - ent->x, D_800EC2A0_player.posY - ent->y, D_800EC2A0_player.posZ - ent->z);
     // unkE is the distance that activates it, unk12 the message number, unk14 the message object index; in state 1 it reopens only when hit (contact) and unk10 is 0
     switch (e->state) {
-    case 0:
+    case MESSAGEOBJ_OPEN_ON_NEAR:
         if (dist < e->unkE) {
             MessageObj_Activate_80071814(e->unk14, e->unk12);
 
             if ((D_800EC410_game.room - 0x5C) < 7U) {
                 e->state = 3;
             } else {
-                e->state = 1;
+                e->state = MESSAGEOBJ_OPEN_ON_HIT;
             }
         }
         break;
-    case 1:
+    case MESSAGEOBJ_OPEN_ON_HIT:
         if (dist < e->unkE && ent->contact >= 0 && e->unk10 == 0) {
             MessageObj_Activate_80071814(e->unk14, e->unk12);
             Effect_SpawnXYZ_80069944(EFFECT_FLASH_BLUE, ent->x, ent->y - 0xBE, ent->z);
         }
         break;
-    case 2:
+    case MESSAGEOBJ_OFF:
         break;
     case 3:
         if (e->unkE < dist) {
-            e->state = 0;
+            e->state = MESSAGEOBJ_OPEN_ON_NEAR;
         } else if (ent->contact >= 0) {
             MessageObj_Activate_80071814(e->unk14, e->unk12);
             Effect_SpawnXYZ_80069944(EFFECT_FLASH_BLUE, ent->x, ent->y - 0xBE, ent->z);
