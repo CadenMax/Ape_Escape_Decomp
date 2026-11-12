@@ -120,16 +120,13 @@ struct TransMatrixHalves;
 // id looks like. The id selects a fixed script or composite (D_800B183C_effectScripts, D_800B1908_effectComposites), so
 // it is the same effect at every call site; Effect_SpawnFrom_8006974C with a stage's own tables is a different table
 // and stays numbers. Seen in the running game: each id was spawned alone 260 above Spike by a direct call of
-// Effect_SpawnXYZ in Fossil Field and Specter Land room 0x4B (experiments/runtime/verify/2026-11-08-constants-round17/,
-// E0-gallery.md; its sheets were re-checked in round 22). The looks are the Fossil Field pictures; room 0x4B showed the
-// same except that the puffs 0x04-0x07 were barely visible against its background and 0x119's flash was pink-white
+// Effect_SpawnXYZ in Fossil Field and Specter Land room 0x4B. The looks are the Fossil Field pictures; room 0x4B showed
+// the same except that the puffs 0x04-0x07 were barely visible against its background and 0x119's flash was pink-white
 // there but white in Fossil Field. A numbered name (_2) is a near-identical look told apart only by the id. Colours
-// are the picture's. Other ids stay numbers (docs/engine.md "Effects"). Round 21 compared the flash look-alikes frame by frame
-// in Fossil Field and room 0x4B (experiments/runtime/evidence/exp-r21-fx-flash, exp-r21-fx-flash-sl; each id spawned
-// once by a direct call of Effect_SpawnXYZ_80069944 260 above Spike right after the scene loaded): 0x119 is not pink
-// like 0x114. Its dots were pale yellow-green over the grass in Fossil Field (a few pink) and pink and blue in room
+// are the picture's. Other ids stay numbers (docs/engine.md "Effects"). 0x119 is not pink like 0x114 (compared frame
+// by frame): its dots were pale yellow-green over the grass in Fossil Field (a few pink) and pink and blue in room
 // 0x4B; in the code its composite D_800B1808 spawns the parts of 0x105, 0x112 and 0x114 (the yellow, blue and pink
-// looks of those ids), so the round-17 name EFFECT_FLASH_PINK_2 was wrong.
+// looks of those ids).
 #define EFFECT_PUFF_SMALL 0x04      // small white puff
 #define EFFECT_PUFF 0x05            // white puff, wider
 #define EFFECT_PUFF_LARGE 0x06      // very large soft white cloud
@@ -149,8 +146,7 @@ struct TransMatrixHalves;
 #define EFFECT_FLASH_PINK 0x114     // pink flash breaking into glowing dots
 #define EFFECT_FLASH_MULTICOLOUR 0x119 // a flash (white in Fossil Field, pink-white in room 0x4B) breaking into dots: seen
                                        // pale yellow-green in Fossil Field, pink and blue in room 0x4B; its composite
-                                       // spawns the yellow, blue and pink parts 0x105 / 0x112 / 0x114 (code) (round 21;
-                                       // was _PINK_2)
+                                       // spawns the yellow, blue and pink parts 0x105 / 0x112 / 0x114 (from the code)
 extern void Effect_SpawnFrom_8006974C(s32 id, Vec3s *pos, void *scripts, s16 **table);
 extern void Effect_Spawn_80069918(s32 id, void *pos);
 extern void Effects_Init_80069560(void);

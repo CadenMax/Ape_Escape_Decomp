@@ -2797,7 +2797,7 @@ void Monkey_SpawnFootEffect_80038F20(void) {
     Effect_Spawn_80069918(9, &pos);
 }
 
-// Spawns 6 smoke puffs (effect 7: a dense dark cloud in the running game, in-game tests round 4, S0 flysparks) at random offsets around the monkey (x/z -99..+100, y -149..+50); MonkeyAct_Fly while damaged (hp <= 400) and in action 0x20.
+// Spawns 6 smoke puffs (effect 7: a dense dark cloud in the running game) at random offsets around the monkey (x/z -99..+100, y -149..+50); MonkeyAct_Fly while damaged (hp <= 400) and in action 0x20.
 void Monkey_SpawnSmokeBurst_80038FF8(void) {
     Vec3s pos;
     Vec3s at;
@@ -2815,7 +2815,7 @@ void Monkey_SpawnSmokeBurst_80038FF8(void) {
     }
 }
 
-// Spawns one smoke puff (effect 7: dark smoke in the running game, in-game tests round 4, S0 flyspark) at a random offset around the monkey; MonkeyAct_Fly while hp < 1000.
+// Spawns one smoke puff (effect 7: dark smoke in the running game) at a random offset around the monkey; MonkeyAct_Fly while hp < 1000.
 void Monkey_SpawnSmoke_80039118(void) {
     Vec3s pos;
     Vec3s at;
@@ -2829,7 +2829,7 @@ void Monkey_SpawnSmoke_80039118(void) {
     Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &at);
 }
 
-// Spawns small bubbles (effect 0x14, seen rising from the underwater monkey in the running game, in-game tests round 4, S0 wake) at the monkey; Monkey_Think in swim actions 0xC/0x24 for 10 of every 50 frames.
+// Spawns small bubbles (effect 0x14, seen rising from the underwater monkey in the running game) at the monkey; Monkey_Think in swim actions 0xC/0x24 for 10 of every 50 frames.
 void Monkey_SpawnSwimBubbles_80039220(void) {
     u16 pos[3];
 

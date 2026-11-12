@@ -41,7 +41,7 @@ typedef struct CardSlot {
     s16 room;               // 0x000 first room of the saved level (Save_Commit_80095C1C, Stage_FirstRoom_8009772C); negative = empty slot;
                             //       Save_Load_80095F60 does not read it
     u16 livesChipsPacked;       // 0x002 low byte Game.lives, high byte Game.energyChips (Save_PackHeader_80095E24, split by Save_Load_80095F60);
-                                //       86% save: 0x3139 = 57 lives, 49 chips, as loaded (runtime evidence/exp-card-packed-words.json.gz)
+                                //       86% save: 0x3139 = 57 lives, 49 chips, as loaded (seen in game)
     s32 gadgetsOwned;       // 0x004 Gadgets.owned
     s32 gadgetButtons;      // 0x008 Gadgets.buttons (4 bytes)
     u32 heldGadgetAmmoPacked;     // 0x00C held gadget << 16 | slingAmmoFlash << 8 | slingAmmoGuided; 86% save: 0x030406 = Slingshot held,
@@ -57,7 +57,7 @@ typedef struct CardSlot {
     s32 flags[0x20];        // 0x5E4 D_800DFD80_saveFlags
     s32 trainingDone;       // 0x664 D_800DFE8C_trainingDone
     s32 raceFlags;          // 0x668 D_800DFE90_raceFlags; 86% save 0x1919: the code's bits for rooms 0x13 and 0x24, and the level select titles
-                                //       room 0x13 "Buzz Attack Part 1" and room 0x24 "Buzz Attack Part 2" (the races; evidence/exp-card-packed-words.json.gz, exp-levelselect-row-titles.json.gz)
+                                //       room 0x13 "Buzz Attack Part 1" and room 0x24 "Buzz Attack Part 2" (the races; seen in game)
     s32 progressBytes[8];   // 0x66C D_800DFE98_progressBytes
     s32 briefedEras;        // 0x68C D_800DFEB8_briefedEras
     s32 bestTimes[0x20];    // 0x690 D_800DFE00_bestTimes
@@ -122,7 +122,7 @@ extern void **Save_GetCoinTable_800963C8(void);
 #ifndef DECLARES_Save_ProgressByte_8009648C
 extern u32 Save_ProgressByte_8009648C(u32 idx);
 #endif
-// A progress byte at 5: the boss or story step is finished (backlog item 39, verify/2026-10-09-ingame-tests-round4: beating the boss (the knight forced to die) sets byte 1 2 -> 5 and the boss stays asleep; in the 86.3% save bytes 0-8 and 10-13 read 5 and byte 9 reads 0, verify/2026-11-10-constants-round18/P0-progress-bytes.json).
+// A progress byte at 5: the boss or story step is finished (seen in game: beating the boss (the knight forced to die) sets byte 1 2 -> 5 and the boss stays asleep; in the 86.3% save bytes 0-8 and 10-13 read 5 and byte 9 reads 0).
 #define SAVE_PROGRESS_DONE 5
 #ifndef DECLARES_Room_EntryShowsHud_80097700
 extern s16 Room_EntryShowsHud_80097700(void);
@@ -197,8 +197,8 @@ extern CardFile D_800E1940_cardFile;
 extern s16 D_800E3944_cardOp;
 extern s16 D_800E3946_cardSlot;
 
-// Card_Request_80010000's request codes (CardState.op, D_800E3944_cardOp). Code-proof: each is one case of
-// Card_Request that issues one Sony libmcrd call (card.c; verified.tsv 80010000), and Card_Callback_800104E0 chains
+// Card_Request_80010000's request codes (CardState.op, D_800E3944_cardOp). From the code: each is one case of
+// Card_Request that issues one Sony libmcrd call (card.c), and Card_Callback_800104E0 chains
 // the accept / exist / read requests on a new card (to READ_SYS, READ_PKT, ACCEPT_SYS, ACCEPT_PKT or ACCEPT). SYS is the save
 // file "BESCES-01564SYS", PKT the PocketStation file "BESCES-01564PKT".
 #define CARD_OP_ACCEPT_SYS 0x00     // MemCardAccept; on a new card the callback reads SYS (CARD_OP_READ_SYS)
@@ -233,7 +233,7 @@ extern s16 D_800E3946_cardSlot;
 #define CARD_STATUS_UNFORMATTED -8  // McErrNotFormat
 
 // One race's byte of the Buzz Attack race flags: Save_RaceFlags_80096590(room)'s result (room ROOM_DIMA1 is the low
-// byte of D_800DFE90_raceFlags, ROOM_DIMB1 the high byte). In-game (verified.tsv 800964BC / 80096590, level game):
+// byte of D_800DFE90_raceFlags, ROOM_DIMB1 the high byte). Seen in game:
 // a lost race leaves 0x01 ("Buzz wins!"), the first win leaves 0x19 and pays the 5 coins ("Spike wins!", coins 10 ->
 // 15). Save_SetRaceResult_800964BC sets FIRST_WIN only on the win that pays the coins and clears it on the next run.
 #define RACE_FLAG_RAN 0x01

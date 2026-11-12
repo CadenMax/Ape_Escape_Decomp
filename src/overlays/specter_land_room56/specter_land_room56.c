@@ -254,7 +254,7 @@ char D_801443B0_floorPieceHomes[12][8];
 extern Room56BossFloorPiece D_80145458_floorPieces[12];
 extern s16 D_800E6A7C_zako0AnimFrame[];
 extern RingEffect D_801442B4_deathRings[2];
-extern u8 D_80144308_deathRings1[]; // not used by the code: declared for the name of this address (docs/naming.md)
+extern u8 D_80144308_deathRings1[]; // not used by the code: declared for the name of this address
 
 void SpecterLand_Room56Boss_BindPartModel_8013D000(s32 idx, AnimTarget *mdl, u32 **outAnim) {
     AnimEntry *tbl;

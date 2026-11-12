@@ -1247,8 +1247,8 @@ s16 Zako_UpdateKnockback_80052A44(Zako *obj) {
     }
 }
 
-// Each frame: an attack hit (contact kind 0xB; the Stun Club gives 0xB, walking into Spike gives 6, runtime
-// evidence/exp-zako-attacklatch.json.gz) sets status = 2 when flags bit 15 is set and the latch is not (flags&0x28000 == 0x8000)
+// Each frame: an attack hit (contact kind 0xB; the Stun Club gives 0xB, walking into Spike gives 6, seen in game)
+// sets status = 2 when flags bit 15 is set and the latch is not (flags&0x28000 == 0x8000)
 // else 0, clears the contact if already latched, and latches flags bit 17 (attackLatch); no contact or another kind
 // clears status and the latch
 void Zako_UpdateAttackLatch_80052BE8(Zako *z) {

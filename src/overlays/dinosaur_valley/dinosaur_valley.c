@@ -353,8 +353,8 @@ void ZakoAI_Type04_Init_8013D95C(Zako *obj) {
 
 // A path walker (life 4) that charges Spike on sight. The help text says the T-Rex "won't be hurt by your
 // weapons" (PAL .bin 0x2AB55B), and here only hit result 0xA takes a life (ZakoAI_Type04_HandleHits_8013D260).
-// This type is the T-Rex: seen in PCSX-Redux in room 0x04, where it charges and rams its head into the rock step,
-// and HandleHits plays the smash (in-game tests round 4, 2026-10-09-ingame-tests-round4/S3-verdicts.tsv). The room data agrees: the
+// This type is the T-Rex: in room 0x04 it charges and rams its head into the rock step, and HandleHits plays the
+// smash (seen in game). The room data agrees: the
 // T-Rex letter (message 37) is room 0x04's MessageObj and room 0x04's .ZED places only type 0x04 plus three type 0x2F.
 // At life 0 it sets status 1.
 void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
@@ -643,11 +643,11 @@ void ZakoAI_Type01_Init_8013E320(Zako *z) {
 
 // Type 0x01 orbits its home and carries a Collision_Set(5) body box. It spawns a type 0x30 rider, and the rider throws type 0x4F bombs. A bomb that Spike knocks back into the box (contact 5) damages it (life 3).
 // The game's help text says to hit the bombs back at "that Triceratops" to knock the monkey off his back
-// (PAL .bin 0x2C24D5 / 0x2C24F4). This type is that Triceratops: seen in PCSX-Redux in room 0x05, where a poked bomb hit
-// makes it rear (in-game tests round 4, 2026-10-09-ingame-tests-round4/S3-verdicts.tsv). The room data agrees: the letter (message 77)
+// (PAL .bin 0x2C24D5 / 0x2C24F4). This type is that Triceratops: in room 0x05 a bomb hit (the
+// hit forced) makes it rear (seen in game). The room data agrees: the letter (message 77)
 // is room 0x05's MessageObj and room 0x05's .ZED places exactly types 0x01, 0x30 and three 0x4F.
 // Type 0x30 is a helmeted monkey riding this Triceratops, but a zako, not the catchable monkey: in room 0x05 the
-// Monkey slot does not move with the Triceratops (seen in PCSX-Redux, in-game tests round 14).
+// Monkey slot does not move with the Triceratops (seen in game).
 void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
     u16 t;
 
@@ -869,8 +869,8 @@ s32 ZakoAI_Type4F_KillUnlessMountState1_8013EBE8(Zako *z, Zako *thrower) {
 
 // The bomb the type 0x30 rider throws; Spike can knock it back (contact kind 0xB) into the type 0x01 mount's body box
 // (contact kind 5). The help text (PAL .bin 0x2C24D5) says to hit the bombs back at the Triceratops; type 0x01 is that
-// Triceratops: seen in PCSX-Redux in room 0x05, with this bomb as a black round bomb with a lit fuse that explodes
-// (in-game tests round 4, 2026-10-09-ingame-tests-round4/S3-verdicts.tsv; room 0x05's .ZED is 01 30 4F 4F 4F).
+// Triceratops, with this bomb as a black round bomb with a lit fuse that explodes (seen in game in room 0x05; room
+// 0x05's .ZED is 01 30 4F 4F 4F).
 void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
     Zako *thrower;
     s16 ang;
@@ -958,7 +958,7 @@ void ZakoAI_Type30_CopyMountPose_8013EE80(Zako *destination, Zako *source)
 // (tested on the mount's animFrame 0) it spawns a type 0x4F bomb at its hand (SE 0x53); it is killed (not knocked off)
 // when the mount's life reaches 0. The help text (PAL .bin 0x2C24F4) puts a monkey on the Triceratops's back; this
 // rider is a zako, not that catchable monkey: in room 0x05 the Monkey slot does not move with the Triceratops
-// (seen in PCSX-Redux, in-game tests round 14). Room 0x05's letter (message 77) and .ZED (types 0x01, 0x30 and
+// (seen in game). Room 0x05's letter (message 77) and .ZED (types 0x01, 0x30 and
 // three 0x4F) are unverified.
 void ZakoAI_Type30_Update_8013EED0(Zako *e) {
     Zako *other;
@@ -1336,7 +1336,7 @@ void Unused_EmptyStub_8013FC90(void) {
 
 }
 
-// Type 0x2F is an endless projectile. It is launched upward from near home, lands with emitters, effect 0xCA and SE 0x94/0x43 (played only near Spike), and relaunches at once from a random point around home (the 30-frame countdown only skips the landing test). main's ZakoAI_Type2F_80054C7C calls this address for levels 3 and 33; level 33 (attract demo 0, room 0x63) loads this overlay, bns.033000, and calls it (seen in PCSX-Redux, in-game tests round 14).
+// Type 0x2F is an endless projectile. It is launched upward from near home, lands with emitters, effect 0xCA and SE 0x94/0x43 (played only near Spike), and relaunches at once from a random point around home (the 30-frame countdown only skips the landing test). main's ZakoAI_Type2F_80054C7C calls this address for levels 3 and 33; level 33 (attract demo 0, room 0x63) loads this overlay, bns.033000, and calls it (seen in game).
 void ZakoAI_Type2F_Update_8013FC98(Zako *z) {
     SVECTOR pos;
     s32 groundY;

@@ -1216,9 +1216,9 @@ draw:
             // address (0x800F46E4 / 0x800F46E5) the next time it opens
             D_800EC410_game.selEra = D_80139BA4_selEra;
             D_800EC410_game.selStage = D_80139BAC_selStage;
-            // kind 1 -> -4 (mode 0xA, the briefing; seen in the running game for Circle,
-            // ledger LevelSelect_EntryKind), kind 3 -> -8 (mode 0x12, the Time Attack
-            // briefing); both load bns.021800 (seen in PCSX-Redux, in-game tests round 14)
+            // kind 1 -> -4 (mode 0xA, the briefing; seen in game for Circle),
+            // kind 3 -> -8 (mode 0x12, the Time Attack
+            // briefing); both load bns.021800 (seen in game)
             if (r == 0) {
                 return -3;
             }
@@ -1330,7 +1330,7 @@ s32 LevelSelect_IsUnlocked_801382B4(s32 era, s32 level) {
 // draws a badge above the level for 1 (texture v 0..0xF) and, blinking every 15 frames, for 2
 // (v 0x10..0x1F); for the cursor level at 2 it also alternates two bottom-left sprites, one with
 // the best time and rank icon. The badge is a steady 'Clear' for 1 and a blinking 'All Clear' for 2
-// (seen in PCSX-Redux, in-game tests round 14).
+// (seen in game).
 // Declared void, but Save_StageStatus's v0 passes through and LevelSelect_Main reads it.
 void LevelSelect_ClearStatus_801383C8(s32 era, s32 level) {
     Save_StageStatus_80096660(Room_Stage_80010CC0(D_80138A00_eraTable[era].roomIds[D_801398F4_eraStages[era].pairs[level].firstRoom]));

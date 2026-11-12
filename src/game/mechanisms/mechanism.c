@@ -268,7 +268,7 @@ s32 Breakable_Update_800914CC(MechanismList *e) {
         // unk8[0] = 1: only contact codes with (& 0xFF00) == 0x800 count. Attack words 0x8xx in C include the
         // Magic Punch's 0x836 (MagicPunch_Update_8007A574, also PlayerShot_Spawn_80085324 case 5) and the zako crash sphere
         // 0x800 (Zako_AddHitSphereAttack800_8005838C). Room 0x5F's help text reads "Walls that look strange may be breakable
-        // with the Magic Punch" (PAL .bin 0x2B1B23), and its three Breakables all have unk8[0] = 1 (seen in PCSX-Redux, in-game tests round 14).
+        // with the Magic Punch" (PAL .bin 0x2B1B23), and its three Breakables all have unk8[0] = 1 (seen in game).
         if (e->list[0] == 1 && (hit & 0xFF00) != 0x800) {
             return 0;
         }
@@ -366,7 +366,7 @@ int Mechanism_EmptyUpdate_800917DC(void) {
     return 0;
 }
 
-// Mechanism init paired with Mechanism_MoveStepsUpdate_8009184C (bns 042800, 05D800, 0C3000): room object mode 1 (links only), model hidden (areaMask 0), state 0. Mechanism_Trigger_8008FD10's type 6/22 case shows the model, sets state 1 and mode 2; room 0x0F's entries are type 22 and a TouchSwitch trigger extends them (seen in PCSX-Redux, in-game tests round 14) (room 0x29's are type 0 in its save RAM).
+// Mechanism init paired with Mechanism_MoveStepsUpdate_8009184C (bns 042800, 05D800, 0C3000): room object mode 1 (links only), model hidden (areaMask 0), state 0. Mechanism_Trigger_8008FD10's type 6/22 case shows the model, sets state 1 and mode 2; room 0x0F's entries are type 22 and a TouchSwitch trigger extends them (seen in game) (room 0x29's are type 0 in its save RAM).
 s32 Mechanism_MoveStepsInit_800917E4(Mechanism *e) {
     RoomObj *obj;
     s32 model;
@@ -1094,9 +1094,9 @@ s32 Pendulum_Update_80092BEC(Mechanism *p) {
 // ---- Count display and camera triggers -----------------------------------
 
 // Of the modelCount models from firstModel, rebinds the first mechanisms[watchEntry].unk16 to mesh `mesh`. In room
-// 0x14 it watches CaughtTrigger entry 4 with 3 models and mesh 0x61 (seen in the running game, 2026-10-08-dossier-experiments-judged
-// v-m5-room14-caught). The 3 models are icon panels stacked in a box beside the door; mesh 0x61 shows a time-net
-// picture on blue on each (unbound: a monkey head on red) (seen in PCSX-Redux, in-game tests round 14).
+// 0x14 it watches CaughtTrigger entry 4 with 3 models and mesh 0x61 (seen in the running game). The 3 models are icon
+// panels stacked in a box beside the door; mesh 0x61 shows a time-net picture on blue on each (unbound: a monkey head
+// on red) (seen in game).
 // Mechanism fields as CountDisplay_Update_80092F54 uses them:
 //   unk8 (modelCount): models in the display
 //   unkA (watchEntry): mechanism whose count is shown

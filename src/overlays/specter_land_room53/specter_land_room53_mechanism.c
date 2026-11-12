@@ -3,9 +3,8 @@
 // functions). One of the developers' original files, recovered from the link layout: it starts right after the data of
 // the object before it (0x80140274-0x80140D60, specter_land_room53_boss.c's); it runs to the end of the overlay's code,
 // where the data begins (build/tu-map/bns.tsv). None of its other function starts is 16-aligned, and every object
-// starts 16-aligned here, so nothing inside can begin another object. Mechanism_DebrisInit was data words in the
-// disassembly until 2026-10-24 (docs/hidden-code.md); it is the same code as bns.0B9000's and bns.0A3000's
-// Mechanism_DebrisInit. The file name is ours: no string in the overlay names a source file. One setting builds the
+// starts 16-aligned here, so nothing inside can begin another object. Mechanism_DebrisInit is the same code as
+// bns.0B9000's and bns.0A3000's Mechanism_DebrisInit. The file name is ours: no string in the overlay names a source file. One setting builds the
 // whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
 #include "ctx.h"

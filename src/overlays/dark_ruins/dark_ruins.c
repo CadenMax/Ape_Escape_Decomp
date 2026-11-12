@@ -1056,7 +1056,7 @@ void ZakoAI_Type14_Circle_8013EE70(Zako *actor) {
     actor->rotX = actor->orbitAngle;
 }
 
-// ZAKO type 0x14 (level 5: D_800A8290_rooms gives level 5 for rooms 0x0B-0x0E; the explosion was run in the game in Dark Ruins, ledger 2026-10-08-ingame-tests-round2 L8): circles home; once velY > 0 during knockback it runs StartExplode, then each time its
+// ZAKO type 0x14 (level 5: D_800A8290_rooms gives level 5 for rooms 0x0B-0x0E; the explosion seen in game in Dark Ruins): circles home; once velY > 0 during knockback it runs StartExplode, then each time its
 // animation reaches the last frame (it is put back one frame) runs one ExplosionStep, a hit sphere of radius
 // step * 0x118 / 8; after step 8 it is killed and drops its items.
 void ZakoAI_Type14_Update_8013EF54(Zako *self) {
@@ -1276,7 +1276,7 @@ void ZakoAI_Type10_Update_8013F408(Zako *actor) {
 // last x / z move) become non-zero, and re-lays the collision box on its side. It always tips in direction 7 (it sets
 // unk8 = 7 when it starts; cases 2, 3 and 6 are reached only if something else writes unk8). It is the pushable
 // block of room 0x0B's letter (message 79, PAL .bin 0x2C3735 / 0x2C3777, "Try pushing a block that looks out of
-// place"): Spike pushing the green hand-print block starts it and it tips the block over (seen in PCSX-Redux, in-game tests round 14). In room 0x0B its box (object 0x50) is kind 1, 0x100 x 0x200 x 0x100, and the BreakOnContact
+// place"): Spike pushing the green hand-print block starts it and it tips the block over (seen in game). In room 0x0B its box (object 0x50) is kind 1, 0x100 x 0x200 x 0x100, and the BreakOnContact
 // entry (box 0x3C, unkA = 0x50) breaks when that object enters its box.
 s32 Mechanism_ToppleUpdate_8013F6FC(Mechanism *g) {
     RoomObj *e;
@@ -1374,7 +1374,7 @@ s32 Mechanism_BreakOnContactInit_8013F9C0(Mechanism *g) {
 
 // Breaks two room objects once room object roomObj2 comes within roomObj's x/z half-sizes and sizeY + 0x80 in y (state 1, camera shake, pad vibration; both get flags 0x8000, their models hidden and Effect_Break).
 // Seen in the running game in room 0x0B: the block with the green hand print and the floor panel it sits in burst apart
-// and leave a hole (experiments/runtime/verify/2026-10-09-ingame-tests-round4/S5-verdicts.tsv; ledger bns.03E000 8013FA8C). It gets there by falling off the walkway's end after Spike pushes it: Mechanism_ToppleUpdate_8013F6FC tips it over the edge first, but with Topple stubbed the pushed block still slides off upright, falls onto the panel and breaks it (seen in PCSX-Redux, in-game tests round 14).
+// and leave a hole. It gets there by falling off the walkway's end after Spike pushes it: Mechanism_ToppleUpdate_8013F6FC tips it over the edge first, but with Topple stubbed the pushed block still slides off upright, falls onto the panel and breaks it (seen in game).
 // Mechanism fields as Mechanism_BreakOnContactUpdate_8013FA8C uses them:
 //   state: 0 armed, 1 broken
 //   unkA (roomObj2): the second room object: both break when it comes within roomObj's x/z half-sizes and within sizeY + 0x80 in y (-1 = none)
@@ -1442,7 +1442,7 @@ s32 Mechanism_FanInit_8013FC18(Mechanism *g) {
     return 0;
 }
 
-// A fan: while either linked entry (watchEntry / watchEntry2; in room 0x0C floor switches: in the game Spike landing on switch 0 started it, ledger 2026-10-09-ingame-tests-round4 S5 dr-fan-cam) is in state 1 it
+// A fan: while either linked entry (watchEntry / watchEntry2; in room 0x0C floor switches: Spike landing on switch 0 starts it, seen in game) is in state 1 it
 // ramps the spin up over rampFrames, holds topSpeed for holdFrames and ramps down, spinning room model `model` about z
 // with loop SE 0xAD and puff effects. Room object unk1C = spd * pushAtTop / topSpeed is the push strength that
 // RoomObjKind09_AreaPush_8008A590 multiplies: in room 0x0C's data the fan box (object 0x16) is a kind-9 area box, kind word

@@ -1000,7 +1000,7 @@ s32 Mechanism_ShockFenceInit_8013F360(Unk8013F360 *self) {
     return 0;
 }
 
-// Draws 6 rows of 2 bolts and calls Mechanism_ShockFenceHit with the box (object y + 0x100). Seen in the running game (ledger: 2026-10-08-ingame-tests-round2 L6, fence-walk / fence-in): stacked rows of jagged lightning across a gap; Spike inside the box is pushed out and hurt. Looped SE 0x66 plays while Spike (or the camera, in transition 0x18 or radar view) is within 0x1000 of (x, y - sizeY/2, z), 0x100 above the box middle.
+// Draws 6 rows of 2 bolts and calls Mechanism_ShockFenceHit with the box (object y + 0x100). Seen in the running game: stacked rows of jagged lightning across a gap; Spike inside the box is pushed out and hurt. Looped SE 0x66 plays while Spike (or the camera, in transition 0x18 or radar view) is within 0x1000 of (x, y - sizeY/2, z), 0x100 above the box middle.
 // Mechanism fields as Mechanism_ShockFenceUpdate_8013F370 uses them:
 //   unk8 (mode): push direction mode for Mechanism_ShockFenceHit (0-3 fixed, 4 away from the centre, 5/6 by side)
 //   unkA (sizeX): fence half-width (box sizeX, bolts span x +- this)

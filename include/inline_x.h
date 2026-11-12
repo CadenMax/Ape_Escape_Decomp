@@ -2,8 +2,7 @@
  * inline_x.h — PSY-Q SDK inline GTE macros, extension set.
  *
  * Vendored verbatim from FoxdieTeam/mgs_reversing (source/include/inline_x.h) —
- * a reproduction of Sony's official PSYQ SDK header. Companion to inline_n.h;
- * added 2026-07-09.
+ * a reproduction of Sony's official PSYQ SDK header. Companion to inline_n.h.
  */
 
 /* additional functions */

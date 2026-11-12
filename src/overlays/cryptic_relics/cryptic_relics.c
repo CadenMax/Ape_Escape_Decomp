@@ -340,7 +340,7 @@ s32 Mechanism_CamOnTriggerUpdate_8013D9A4(Mechanism *e) {
 
 // Mechanism fields as Mechanism_PathChainInit_8013DA34 uses them:
 //   unk8: 0 hides the room model (areaMask 0) until the chain starts it (PathChainStart / PathChainUpdate show it only when this is 0)
-//   unk14: start state: copied to state at init; 1 shows the model and puts the box in mode 2 (running); Mechanisms_RestoreStates_8005AF6C writes it from the saved state (1 if the chain was in state 3 when Spike left) (seen in PCSX-Redux, in-game tests round 14)
+//   unk14: start state: copied to state at init; 1 shows the model and puts the box in mode 2 (running); Mechanisms_RestoreStates_8005AF6C writes it from the saved state (1 if the chain was in state 3 when Spike left) (seen in game)
 s32 Mechanism_PathChainInit_8013DA34(Mechanism *e) {
     RoomObj *obj;
     s16 model;

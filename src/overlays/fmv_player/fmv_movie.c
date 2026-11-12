@@ -7,8 +7,7 @@
 // 4.4), adapted: the same functions in the same order (main replaced by the mode handler), the same messages ("file
 // not found\n", "time out in strNext()", "time out in strNext() %d\n", "time out in decoding !\n"), its DECENV and
 // timeouts (MOVIE_WAIT 2000, WAIT_TIME 0x800000), RGB24 decoding; so the functions keep the sample's names. The
-// disassembly carried every function here as data words until 2026-10-24 (docs/hidden-code.md). The file name is
-// ours. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
+// file name is ours. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json; anim alone needs -mhard-float, the others also build without it).
 #include "ctx.h"
 #include "game.h"

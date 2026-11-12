@@ -35,7 +35,7 @@ typedef struct HudPanels {
     s16 livesPhase;         // 0x0E lives panel phase, as monkeyPhase
     s16 livesFlash;         // 0x10 extra-life flash timer (0x34 from Hud_ShowLivesPanel_800956E0 flash)
     u8 pad12[2];            // 0x12 no access in retail or the 1999 prototype
-    s16 lastDamage;                  // 0x14 the n (cookies taken) of the last Player_Damage_8005E720 call, nothing reads it (runtime evidence/exp-hud-cookieloss-readers.json.gz); alias D_800F4E84_hudLastDamage
+    s16 lastDamage;                  // 0x14 the n (cookies taken) of the last Player_Damage_8005E720 call, nothing reads it (seen in game); alias D_800F4E84_hudLastDamage
     s16 unk16;                  // 0x16 set to 12 by Player_Damage_8005E720 together with lastDamage, never read or counted down (same evidence)
     s16 oxygen;             // 0x18 oxygen meter, 0..600 (Player_Update_800607E0; alias D_800F4E88_hudOxygen). The game's help text calls it the "oxygen meter" (PAL .bin 0x29FDB3); at 0 Spike takes Player_Damage(5)
     s16 oxygenDraining;     // 0x1A 1 while oxygen drains, 0 while it refills
@@ -123,8 +123,8 @@ extern s16 D_800F4E88_hudOxygen;
 extern s32 D_800F4E90_hudPanelFlags;
 #endif
 
-// Pause menu states (PauseState.state in pause.c, Pause_Open_8007F5CC's argument), read in PCSX-Redux after each
-// press (docs/pause-menu.md, 2026-09-29). 0 by the code: Pause_Update_80082268 runs nothing while 0 and Pause_Run's
+// Pause menu states (PauseState.state in pause.c, Pause_Open_8007F5CC's argument), seen in game after each press
+// (docs/pause-menu.md). 0 from the code: Pause_Update_80082268 runs nothing while 0 and Pause_Run's
 // loop ends when the state returns to 0.
 #define PAUSE_STATE_CLOSED 0
 #define PAUSE_STATE_RING_OPENING 1  // the ring spinning in
@@ -135,7 +135,7 @@ extern s32 D_800F4E90_hudPanelFlags;
 #define PAUSE_STATE_STATUS 11       // "STATUS"
 #define PAUSE_STATE_OPTIONS 12      // "OPTIONS"
 
-// Pause_SetLabelLayout_80081C30's layouts, code-proof (pause.c): 1 puts the four labels on the ring, 2-5 move one label to the title
+// Pause_SetLabelLayout_80081C30's layouts, from the code (pause.c): 1 puts the four labels on the ring, 2-5 move one label to the title
 // position (0x78, 0x1E). Each is set with its state (pause.c): GADGETS with PAUSE_STATE_GADGETS, STATUS with
 // PAUSE_STATE_STATUS, QUIT with PAUSE_STATE_QUIT, OPTIONS with PAUSE_STATE_OPTIONS. 0 stays a number.
 #define PAUSE_LAYOUT_RING 1
@@ -144,12 +144,12 @@ extern s32 D_800F4E90_hudPanelFlags;
 #define PAUSE_LAYOUT_QUIT 4
 #define PAUSE_LAYOUT_OPTIONS 5
 
-// Pause_Update_80082268's results that ingame.c acts on (code-proof, and the QUIT screen was seen): QUIT -> Yes returns 3 (-> TRANSITION_LEVEL_SELECT) and
-// Retry returns 2 (-> TRANSITION_RETRY); docs/pause-menu.md (the QUIT screen in PCSX-Redux).
+// Pause_Update_80082268's results that ingame.c acts on (from the code, and the QUIT screen was seen in game): QUIT ->
+// Yes returns 3 (-> TRANSITION_LEVEL_SELECT) and Retry returns 2 (-> TRANSITION_RETRY); docs/pause-menu.md.
 #define PAUSE_RESULT_RETRY 2
 #define PAUSE_RESULT_QUIT 3
 
-// The message window's states (MessageWindow.state, message_window.c; its functions are in verified.tsv). Code-proof:
+// The message window's states (MessageWindow.state, message_window.c). From the code:
 // Reset stores 0 and Update does nothing while 0; Open stores 1 and the frame slides in; 2 when the slide-in ends with
 // text, or after a page; the text's 0x0F glyph stops a page (3, waits for a button) and its 0x00 glyph ends it (4,
 // draws the prompt and waits); a button at the end starts the slide-out (5), which ends in 0.

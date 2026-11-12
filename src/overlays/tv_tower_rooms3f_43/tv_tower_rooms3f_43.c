@@ -624,7 +624,7 @@ s32 Mechanism_MoverPathStep_8013D94C(RoomObj *obj) {
 
 // Mechanism fields as Mechanism_TriggerCamSEInit_8013DBF0 uses them:
 //   unk8 (watchEntry): spawn entry whose state 1 starts the camera
-//   unk14: nonzero starts in state 2 (done); Mechanisms_RestoreStates_8005AF6C writes it from the saved state on room re-entry (the entry's type is 42; 7 was the table index), so a finished camera stays done (seen in PCSX-Redux, in-game tests round 14)
+//   unk14: nonzero starts in state 2 (done); Mechanisms_RestoreStates_8005AF6C writes it from the saved state on room re-entry (the entry's type is 42; 7 was the table index), so a finished camera stays done (seen in game)
 s32 Mechanism_TriggerCamSEInit_8013DBF0(Mechanism *g) {
     Mechanism *e;
     s32 state;

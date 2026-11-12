@@ -1444,7 +1444,7 @@ void SpecterFactory_TankShellImpact_8014022C(void *pos, void *dir) {
 // Mechanism fields as Mechanism_ShiftSwitchInit_801402A0 and Mechanism_CountEventUpdate_80140590 use them:
 //   state: Mechanism.state: 0 waiting, 1 count passed while playerMode was 8 (capture), 2 fired (or passed already at Init)
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold; 0x08
-//   unkA (startState): start state: 0 = state 0 (mesh0 bound); nonzero = state 1 (target triggered, mesh1 bound); it is the restored saved state (Mechanisms_RestoreStates_8005AF6C writes it on re-entry) (seen in PCSX-Redux, in-game tests round 14); the count must exceed this; also read as threshold
+//   unkA (startState): start state: 0 = state 0 (mesh0 bound); nonzero = state 1 (target triggered, mesh1 bound); it is the restored saved state (Mechanisms_RestoreStates_8005AF6C writes it on re-entry) (seen in game); the count must exceed this; also read as threshold
 //   unkC (target): entry triggered by the first touch; event camera number + 1 (0 = none); also read as eventCam
 //   unkE (mesh0): mesh bound in state 0 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0; first spawn entry triggered; also read as target1
 //   unk10 (mesh1): mesh bound in state 1 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0; second spawn entry triggered; also read as target2

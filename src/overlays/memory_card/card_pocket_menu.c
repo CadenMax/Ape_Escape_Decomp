@@ -5,8 +5,7 @@
 // its code, as Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code ends an object; its own
 // data (0x8013FB38-0x8013FB60) follows and closes it (build/tu-map/bns.tsv). None of its other function starts is
 // 16-aligned, and every object starts 16-aligned here, so nothing inside can begin another object.
-// CardMenu_PocketDrawCursor was data words in the disassembly until 2026-10-24 (docs/hidden-code.md). The file name
-// is ours: no string in the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with
+// The file name is ours: no string in the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with
 // gas.
 #include "ctx.h"
 #include "game.h"

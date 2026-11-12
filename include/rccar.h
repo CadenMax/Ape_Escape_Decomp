@@ -7,13 +7,13 @@
 // RCCar_Draw_80099BC0 draws it and RCCar_Remove_8009954C removes it. The first 0x60
 // bytes are the object header shared with the player (include/player.h) and
 // the monkeys (include/monkey.h); the names there match where the car uses the slot, and the
-// slots it never uses are unkXX (runtime: experiments/runtime/evidence/exp-rccar-header-slots*.json). Several fields are
+// slots it never uses are unkXX (seen in game). Several fields are
 // also reached through absolute aliases, which stay as they are:
 // D_800F5B04_rcCarPosX = posX, D_800F5B10_rcCarMoveX = moveX, D_800F5B18_rcCarMoveZ = moveZ, D_800F5B38_rcCarFloorObj = floorObj,
 // D_800F5B40_rcCarDir = dir, D_800F5B50_rcCarActive = active. Evidence: docs/rc-car.md.
 typedef struct RCCar {
     s32 unk00;                  // 0x00 player-header slot, unused by the car: no access while it spawns and drives
-                                //      (runtime evidence/exp-rccar-header-slots*.json); none in the 1999 prototype
+                                //      (seen in game); none in the 1999 prototype
                                 //      either
     u8 pad04[0xC];              // 0x04 the shared object layout's SkinnedModel slots (colours/prims/bones); no access
                                 //      in retail or the 1999 prototype
@@ -28,7 +28,7 @@ typedef struct RCCar {
     s32 moveY;              // 0x34 +7 per frame (gravity), floored at -0xE
     s32 moveZ;              // 0x38 (alias D_800F5B18_rcCarMoveZ)
     SVECTOR unk3C;              // 0x3C never written; only read inside Collision_Update's whole-shape copy to
-                                //      D_800B2198_collisionPrev (runtime evidence/exp-rccar-header-slots*.json); none
+                                //      D_800B2198_collisionPrev (seen in game); none
                                 //      in the 1999 prototype either
     s16 radius;                 // 0x44 collision radius (0x40 at spawn)
     s16 height;             // 0x46 collision height (0x40 at spawn); RCCar_Update places its attack collision shape at posY - height / 2

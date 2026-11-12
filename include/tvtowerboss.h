@@ -240,14 +240,14 @@ typedef struct TVBossDebris {
 // src/overlays/tv_tower_room44/tv_tower_boss.c
 extern void TVTower_Boss_Start_80140760(void);
 
-// TVBossBomb.state, watched in the game (verified.tsv bns.08A800 8013F240 / 8013F1B4, level game): 1 as the bomb drops
+// TVBossBomb.state, seen in game: 1 as the bomb drops
 // out of the machine, 2 when it hits the deck and bounces, 3 while it sits flashing, 4 the blast that knocks Spike down.
 #define TVBOSS_BOMB_STATE_FALL 1
 #define TVBOSS_BOMB_STATE_BOUNCE 2
 #define TVBOSS_BOMB_STATE_FUSE 3
 #define TVBOSS_BOMB_STATE_EXPLODE 4
 
-// TVBossActor.state values watched in the game (verified.tsv bns.08A800, level game). The others stay numbers.
+// TVBossActor.state values, seen in game. The others stay numbers.
 #define TVBOSS_STATE_TAKEOFF 0x08   // TVTower_Boss_StartTakeoff_8014097C: lifts off the floor
 #define TVBOSS_STATE_ORBIT 0x09     // circles over Spike and fires the missiles
 #define TVBOSS_STATE_RETREAT 0x0F   // TVTower_Boss_StartRetreat_80140A18: up and back to the far end of the deck

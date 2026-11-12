@@ -431,7 +431,7 @@ void Hud_DebugStateBar_8005E624(void) {
 // ---- Player damage and cookies -------------------------------------------
 
 // Takes `n` cookies from Spike (the halfword D_800EC388_playerCookies). Traced on an enemy hit
-// in PCSX-Redux (docs/function-identification.md), and PlayerAct_Land calls it
+// in the running game, and PlayerAct_Land calls it
 // with 1 for fall damage.
 void Player_Damage_8005E720(s32 n) {
     s32 left;
@@ -864,7 +864,7 @@ void Hud_DrawRankIcon_8005F6BC(s32 x, s32 y, u32 v, s16 *arr) {
     }
 }
 
-// One 24x24 HUD digit at (x, y); -1 draws cell 10, which the lives panel puts before the count (the "x" of "x4", seen in PCSX-Redux, in-game tests round 14).
+// One 24x24 HUD digit at (x, y); -1 draws cell 10, which the lives panel puts before the count (the "x" of "x4", seen in game).
 void Hud_DrawDigit_8005F7A0(s32 x, s32 y, s32 digit) {
     u32 u, v;
     ModeSprtUVClut *p = D_800EC410_game.prim;
@@ -985,7 +985,7 @@ void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
 
 // Animated 16x16 alarm-clock icon (frame >> 3 picks one of 8 cells) that
 // Hud_Draw and Pause_Run draw next to the stage clock (Hud_DrawTime) in timed
-// stages (seen in PCSX-Redux, in-game tests round 14).
+// stages (seen in game).
 void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame) {
     ModeSprt *p = D_800EC410_game.prim;
     u32 *ot = &D_800EC410_game.db[D_800EC410_game.bufIdx].otTerm;

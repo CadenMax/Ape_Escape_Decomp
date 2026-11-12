@@ -690,7 +690,7 @@ void Pause_BlurStep_8007FA30(void) {
 // ---- Pause screen --------------------------------------------------------
 
 // The in-game pause screens. Runs its own frame loop until state returns to 0.
-// D_800BF034_pause.state (screens checked in PCSX-Redux, 2026-09-29):
+// D_800BF034_pause.state (screens checked in game):
 //   1  ring of four buttons spins in      2  ring idle, pick a button
 //   3  ring spins out, then exits          4  QUIT: "Exit this stage?" Yes / No
 //                                             (+ Retry when Stage_IsTimed_80097758())

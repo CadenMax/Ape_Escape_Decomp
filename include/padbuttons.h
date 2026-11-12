@@ -10,7 +10,7 @@
 // the d-pad (Pad_StickToDpad_800140D8 maps the left stick onto 0x1000-0x8000, menus step
 // rows on 0x1000/0x4000), START 0x800 and SELECT 0x100 (Pause_Run_8007FAB0),
 // the shoulders 1/2/4/8 (LevelSelect_Update_8013792C). The face buttons follow
-// the libpad order and were checked in PCSX-Redux (docs/pause-menu.md). The layout is Sony's
+// the libpad order and were checked in the running game (docs/pause-menu.md). The layout is Sony's
 // PadRead one (Psy-Q LIBETC.H: PADLup = 1 << 12 ... PADRdown = 1 << 6, PADL2 = 1 << 0).
 #define PAD_L2       0x0001
 #define PAD_R2       0x0002

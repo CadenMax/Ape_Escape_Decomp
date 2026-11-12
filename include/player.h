@@ -43,7 +43,7 @@ typedef struct Player {
     u16 animFrame;          // 0x5C
     u16 state;              // 0x5E Player_SetState (D_800EC2FE_playerState)
     SVECTOR dir;            // 0x60 facing direction
-    SVECTOR yAxis;                 // 0x68 the model's Y axis, which points from head to feet (world down: y grows down; holding it at (0,-0x1000,0) draws Spike upside down, in-game check 2026-10-08): (0, 0x1000, 0) at spawn, else the ground normal (-slopeX, 0x200, -slopeZ) normalised and blended per state; second vector of Matrix_FromDirYAxis
+    SVECTOR yAxis;                 // 0x68 the model's Y axis, which points from head to feet (world down: y grows down; holding it at (0,-0x1000,0) draws Spike upside down, seen in game): (0, 0x1000, 0) at spawn, else the ground normal (-slopeX, 0x200, -slopeZ) normalised and blended per state; second vector of Matrix_FromDirYAxis
     s32 stateFlags;         // 0x70
     SVECTOR targetDir;          // 0x74 direction dir turns toward (Vec_TurnTowardXZ, 0x155 per step) in turn mode 7 and while climbing; set from the stick by the aim / jump-off actions
     s32 swimPitch;              // 0x7C swim pitch angle: steps by 0x20 toward a target (Player_Update_800607E0): 0x300 while L3 is held, -0x300 with R1/R2 and no left stick, 0 with neither, else leftMag * 6 - 0x300; 0 on entering water. The help text: dive by pushing the left stick in (PAL .bin 0x29FD88 / 0x2A9A0A)
@@ -76,7 +76,7 @@ typedef struct Player {
     s16 hurtTimer;          // 0xEA 60 after a hit (Player_Damage), counted down by Player_HandleContact; no damage check reads it,
                             //      the Monkey_Pick*Attack functions hold their attacks while it runs
     s16 surface;                // 0xEC ground surface kind ((ground cell flags >> 1) & 7), index into the D_800AF040_surfaceGrip grip table; -1 in the air
-    u8 velSettled;              // 0xEE 1 once the velocity has settled on the current surface (Player_LimitVelChangeXZ_800669FC did not clamp); while 0 the slope keeps adding to the velocity. Verified in PCSX-Redux: 0 while Spike speeds up or slows down, 1 when running steadily or standing
+    u8 velSettled;              // 0xEE 1 once the velocity has settled on the current surface (Player_LimitVelChangeXZ_800669FC did not clamp); while 0 the slope keeps adding to the velocity. Seen in game: 0 while Spike speeds up or slows down, 1 when running steadily or standing
     u8 knockbackHits;           // 0xEF hits taken while already in knockback states 0x1B/0x1C (Player_HandleContact); on the 7th the contact becomes 0x202, a launch into state 0x1D with D_800B0330_contactKnockback[2]; cleared only by the next hit taken outside 0x1B/0x1C (alias D_800EC38F_playerKnockbackHits)
     u8 hurtLatch;               // 0xF0 1 after Player_Damage; Player_HandleContact skips Player_Damage while set and clears it when nothing touches Spike (or contacts are ignored)
     u8 hazardTimer;             // 0xF1 frames on a damaging floor (0xF when state 0x4D starts); at 0 Spike is bounced off (velY -0x80000, state 0x2B)
@@ -87,8 +87,8 @@ typedef struct Player {
     u16 fallFrames;             // 0xFC frames falling at the terminal speed (velY clamped at 0x80000); >= 6 on landing costs a cookie
     s16 squashTimer;            // 0xFE 0x3C after a hard landing or a crush hit (0xA00); while > 0 the model is squashed vertically
     s16 flyWarpTimer;       // 0x100 frame counter shared by flying (compared with the KAKERU FLY_T) and the warp-in / warp-out modes
-                            //       12 / 13 (runtime: 0x1E at a stage arrival, counting down to 0 as play starts;
-                            //       evidence/exp-player-flywarptimer.json.gz)
+                            //       12 / 13 (seen in game: 0x1E at a stage arrival, counting down to 0 as play
+                            //       starts)
     s16 envMapDraw;                 // 0x102 nonzero makes Player_Draw draw Spike env-mapped with a textured sphere 0xC0 above his position (posY - 0xC0; y grows down), and Player_Update keeps only stateFlags' high nibble; only the reset at Player_PlaceAtEntrance writes it
     s16 slopeX;                 // 0x104 ground slope along x (height change per 0x200; Ground_GetHeight nrm[0])
     s16 slopeZ;                 // 0x106 ground slope along z (Ground_GetHeight nrm[1])
@@ -105,7 +105,7 @@ typedef struct Player {
     s16 lastPos[3];         // 0x130 position last frame (idle test)
     s16 notInPit;           // 0x136 1, or 0 once Spike reaches the floor of a ground cell whose colFlags low nibble is 1 (the
                             //       bottomless pit: all cookies lost, state 0x2D); stays 1 in mid-air. Gates the shadow and
-                            //       PlayerCond_OnGround (runtime evidence/exp-player-onground-pit.json.gz, exp-player-onground-hold0-atdraw.json.gz)
+                            //       PlayerCond_OnGround (seen in game)
     u16 area;                   // 0x138 Room_AreaAt(pos); area kind (>> 12) 1 = water, low nibble = depth class (same as RCCar.area; alias D_800EC3D8_playerArea)
     u16 prevArea;               // 0x13A last frame's area
     s16 waterY;                 // 0x13C water surface height: top of the water area box (box y - sizeY), updated while in an area of kind 1
@@ -131,7 +131,7 @@ typedef struct SwimState {
     s32 shotTimer;              // 0x10 Water Net shot frame counter: 1 at the start, 0 = no shot (cleared on entering water and after frame 0x15); the hit radius is shotTimer << 4
     s16 boostEffectTimer;           // 0x14 effects timer of a swim boost: 0x1E on an R1/R2 press in the swim states, counts down in Player_Update
                                 //      (rumble, SE 0x3E at 0x1C, wake while >= 0xB). The speed burst comes from the press itself: with this
-                                //      held at 0 the press still adds ~8% distance, and forcing it alone adds none (evidence/exp-swim-boostfxtimer.json.gz)
+                                //      held at 0 the press still adds ~8% distance, and forcing it alone adds none (seen in game)
     s16 pad16;                  // 0x16 no access in retail or the 1999 prototype
     s16 voice;                  // 0x18 looping swim SE voice (Sound_PlayLooped), -1 = none
     s16 voiceSe;                // 0x1A SE id playing on voice, -1 = none
@@ -198,7 +198,7 @@ extern Player D_800EC2A0_player;
 #define PLAYER_MODE_IDLE_ANIM 0xA   // Player_UpdateIdleAnim_80068838
 #define PLAYER_MODE_WARP_IN 0xC     // Player_UpdateWarpIn_80068B3C: arriving in a stage
 #define PLAYER_MODE_WARP_OUT 0xD    // Player_UpdateWarpOut_80068B7C: leaving a stage
-#define PLAYER_MODE_LEAVE_STAGE 0x9 // TRANSITION_LEAVE_STAGE -> Player_SetMode(9) -> state 0x48 (code; state 0x48 seen on the exit pedestal, exp-r18-p7-leave)
+#define PLAYER_MODE_LEAVE_STAGE 0x9 // TRANSITION_LEAVE_STAGE -> Player_SetMode(9) -> state 0x48 (from the code; state 0x48 seen in game on the exit pedestal)
 // Two requests Player_SetMode takes but never stores in Game.playerMode: both set Game.inputLock to INPUT_LOCKED
 // and stop Spike; 0xB also pauses the monkeys, ZAKO and room objects (freezeFlags 0xE). Mode 0 ends both.
 #define PLAYER_MODE_LOCK_FREEZE 0xB // e.g. in-game cutscenes (Cutscene_UpdateInGame_8009B8DC)
@@ -206,69 +206,68 @@ extern Player D_800EC2A0_player;
 
 // Spike's states: Player.state (D_800EC2FE_playerState), Player_SetState_80064268's argument. Named where
 // docs/player.md ("States that follow from the lists and the code") proves the behaviour from the transition lists
-// read from the savestate, the code, the game's help text or the running game; round 3 (below) adds states from the
-// in-game test rows of experiments/runtime/verified.tsv. The rest stay numbers: 2 (a light stick tilt, moves very slowly, seen), 0xA (9 continued, seen in
-// experiments/runtime/evidence/exp-r18-p7-air with Spike held in the air), the hip drop's 0x15-0x17, the other climb (0x39, 0x3B, 0x3C) and segment (0x3E-0x41) states, and the held
-// gadget's own states 0x80 and up (their meaning depends on the gadget).
-#define PLAYER_STATE_IDLE 0x00          // stick ladder 0 -> 2 -> 3 -> 5; 0 -> 5 seen in PCSX-Redux
+// read from the savestate, the code, the game's help text or the running game; the block further below adds states
+// seen in game. The rest stay numbers: 2 (a light stick tilt, moves very slowly, seen), 0xA (9 continued, seen with
+// Spike held in the air), the hip drop's 0x15-0x17, the other climb (0x39, 0x3B, 0x3C) and segment (0x3E-0x41)
+// states, and the held gadget's own states 0x80 and up (their meaning depends on the gadget).
+#define PLAYER_STATE_IDLE 0x00          // stick ladder 0 -> 2 -> 3 -> 5; 0 -> 5 seen in game
 #define PLAYER_STATE_IDLE_HOLDING 0x01  // 0 with a Radar, Magic Punch or RC Car in hand (Player_SwapStateForGadget_80067A7C)
 #define PLAYER_STATE_WALK 0x03
 #define PLAYER_STATE_WALK_HOLDING 0x04  // 3 with a gadget in hand (Player_SwapStateForGadget_80067A7C)
 #define PLAYER_STATE_RUN 0x05
 #define PLAYER_STATE_PUSHED 0x06        // Player_SetPush_80066F4C (flags & 8); ends on PlayerCond_PushTimerDone
 #define PLAYER_STATE_RUN_HOLDING 0x07   // 5 with a gadget in hand (Player_SwapStateForGadget_80067A7C)
-#define PLAYER_STATE_JUMP 0x08          // jump take-off (PCSX-Redux); PlayerAct_JumpBoost fires on 8 -> 9
+#define PLAYER_STATE_JUMP 0x08          // jump take-off (seen in game); PlayerAct_JumpBoost fires on 8 -> 9
 #define PLAYER_STATE_LEDGE_HANG 0x0E    // Player_TryLedgeGrab_80063F24, the top of a climb
 #define PLAYER_STATE_LEDGE_CLIMB 0x0F   // 0xE -> 0xF: climbing up from the ledge
 #define PLAYER_STATE_TAKE_COVER 0x10    // L3 from standing; the help text's "take cover"
 #define PLAYER_STATE_COVER 0x11         // lying under cover: stick input -> 0x13, L3 released -> 0x12
-#define PLAYER_STATE_COVER_GET_UP 0x12  // rising from cover (PCSX-Redux, in-game tests round 14)
+#define PLAYER_STATE_COVER_GET_UP 0x12  // rising from cover (seen in game)
 #define PLAYER_STATE_CRAWL 0x13         // the help text's "you can crawl"
 #define PLAYER_STATE_CRAWL_HOLDING 0x14 // 0x13 with a gadget in hand (Player_SwapStateForGadget_80067A7C)
 #define PLAYER_STATE_FALL 0x24          // PlayerCond_Falling, ledge let-go; lands with PlayerAct_Land
-#define PLAYER_STATE_PIT_FALL 0x2D      // dropped into a pit cell: falls out of view (PCSX-Redux, Player.notInPit)
+#define PLAYER_STATE_PIT_FALL 0x2D      // dropped into a pit cell: falls out of view (seen in game, Player.notInPit)
 #define PLAYER_STATE_GRABBED 0x2E       // Player_SetMode(PLAYER_MODE_GRABBED)
 #define PLAYER_STATE_SLIDE_FORWARD 0x2F // Player_StartSlide_80066900: the slope runs along the facing (speed / 4)
 #define PLAYER_STATE_PRETEND 0x31       // R3 under cover: the help text's "pretend you're not there"
 #define PLAYER_STATE_PRETEND_HOLD 0x32  // held while R3 is held
 #define PLAYER_STATE_PRETEND_END 0x33   // back to 0x11
-#define PLAYER_STATE_TWO_STEP_JUMP 0x35 // the help text's "2-step jump"; 9 -> 0x35 -> 0x36 seen in PCSX-Redux
+#define PLAYER_STATE_TWO_STEP_JUMP 0x35 // the help text's "2-step jump"; 9 -> 0x35 -> 0x36 seen in game
 #define PLAYER_STATE_SLIDE_BACKWARD 0x42 // Player_StartSlide_80066900: the slope runs against the facing (speed / 2)
 #define PLAYER_STATE_HIP_DROP_LAND 0x45 // the Hip Drop Attack's landing (PlayerAct_Land)
 #define PLAYER_STATE_SWIM_STILL 0x46    // in water, no move input (PlayerCond_NoMoveInput); the oxygen meter drains
 #define PLAYER_STATE_SWIM 0x47          // in water, moving
 #define PLAYER_STATE_LAND_HURT 0x4B     // hurt after a long fall (PlayerAct_Land)
-// Seen in the game, round 18 (experiments/runtime/evidence/exp-r18-p7-*): a zako's hit sphere with collision flags kind
-// 0x100 (the zako's collFlags, Player_HandleContact_80067028; held at 0x100-0x103 for the test, exp-r18-p7-cf10*: the
-// Fossil Field zako's own hit gives 0x1B, exp-r18-p7-natural). Strength (low byte) below 2 gives 0x1C, 2 and up 0x1B with
-// the extra knocked-back voice (Player_PlaySE 8); both cost the attack's cookies and the sliding-back animation plays
-// (0x1C ends 8 VSyncs sooner, Spike stays on his feet).
+// Seen in game: a zako's hit sphere with collision flags kind 0x100 (the zako's collFlags,
+// Player_HandleContact_80067028; the Fossil Field zako's own hit gives 0x1B). Strength (low byte) below 2 gives 0x1C,
+// 2 and up 0x1B with the extra knocked-back voice (Player_PlaySE 8); both cost the attack's cookies and the
+// sliding-back animation plays (0x1C ends 8 VSyncs sooner, Spike stays on his feet).
 #define PLAYER_STATE_KNOCKED_BACK 0x1B
 #define PLAYER_STATE_STAGGER 0x1C
-#define PLAYER_STATE_LAUNCHED 0x2B      // thrown up by kind 0x400 (the zako's collFlags held at 0x400-0x403, exp-r18-p7-cf40*; the arc from contactKnockback's angle / speed), and (code) off a damaging floor (0x4D)
-#define PLAYER_STATE_LEAVE_STAGE 0x48   // on the exit pedestal, spinning glow effect around Spike (exp-r18-p7-leave, which has no setup note: idle with no input, Spike was moved to the pedestal in one VSync; PLAYER_MODE_LEAVE_STAGE)
-#define PLAYER_STATE_JUMP_AIR 0x09      // the airborne part of a jump: 8 -> 9 after 6 VSyncs, then passes the apex and lands (exp-r18-p7-jump); if still airborne after 52 VSyncs, -> 0xA (exp-r18-p7-air, Spike held up by raising his y)
+#define PLAYER_STATE_LAUNCHED 0x2B      // thrown up by kind 0x400 (seen in game; the arc from contactKnockback's angle / speed), and (from the code) off a damaging floor (0x4D)
+#define PLAYER_STATE_LEAVE_STAGE 0x48   // on the exit pedestal, spinning glow effect around Spike (seen in game; PLAYER_MODE_LEAVE_STAGE)
+#define PLAYER_STATE_JUMP_AIR 0x09      // the airborne part of a jump: 8 -> 9 after 6 VSyncs, then passes the apex and lands; if still airborne after 52 VSyncs, -> 0xA (seen in game)
 // Player_HandleContact's hit reaction, Player_StartHurtEffect_8006C348 and Player_UpdateHurtEffect's kind (hurtKind). Seen by
-// calling Player_StartHurtEffect in the running game (verify/2026-11-10-constants-round18/H0-hurt-tint-pixels.json): kind 1
-// blue-white sparkles and a blue light tint, kind 2 flames and dark smoke, kind 3 electric zigzags.
+// calling Player_StartHurtEffect in the running game: kind 1 blue-white sparkles and a blue light tint, kind 2 flames
+// and dark smoke, kind 3 electric zigzags.
 #define PLAYER_HURT_BLUE_SPARKLES 1
 #define PLAYER_HURT_FLAMES 2
 #define PLAYER_HURT_ZIGZAGS 3
-// Round 3, from the in-game test rows of experiments/runtime/verified.tsv (level game); DEATH_END, DROWN_END and BOUNCE are
-// code-proof (each is entered only from the state or flag named on its line):
-#define PLAYER_STATE_HURT 0x1D          // knocked back by a hit that costs a cookie (cookies 5 -> 4 with state 29, several stage rows)
-#define PLAYER_STATE_DEATH 0x22         // cookies 0: 0x46 -> 0x22 (Player_Update), verified 800660F4
+// Seen in game; DEATH_END, DROWN_END and BOUNCE are from the code (each is entered only from the state or flag named on
+// its line):
+#define PLAYER_STATE_HURT 0x1D          // knocked back by a hit that costs a cookie (cookies 5 -> 4 with state 29, in several stages)
+#define PLAYER_STATE_DEATH 0x22         // cookies 0: 0x46 -> 0x22 (Player_Update)
 #define PLAYER_STATE_DEATH_END 0x23     // 0x22 ends in it and holds; Game_UpdateExit starts TRANSITION_DEATH here
 #define PLAYER_STATE_BOUNCE 0x2C        // set only on Player.flags PLAYER_FLAG_BOUNCE (Player_SetBounce; Bouncer_Update in game)
-#define PLAYER_STATE_CLIMB_START 0x38   // Player_SetMode(PLAYER_MODE_CLIMB) enters it; 0x38-0x3A seen on a palm trunk (800B21AA)
-#define PLAYER_STATE_CLIMB_UP 0x3A      // the climb state that tops out; posY rises to the top in game (80067D0C)
-#define PLAYER_STATE_SEGMENT_START 0x3D // Player_SetMode(PLAYER_MODE_SEGMENT) enters it; Spike catches the beam in it (80066494)
-#define PLAYER_STATE_DROWN 0x49         // PlayerAct_DeathInWater with cookies 0: Spike sinks (800660F4)
+#define PLAYER_STATE_CLIMB_START 0x38   // Player_SetMode(PLAYER_MODE_CLIMB) enters it; 0x38-0x3A seen on a palm trunk
+#define PLAYER_STATE_CLIMB_UP 0x3A      // the climb state that tops out; posY rises to the top in game
+#define PLAYER_STATE_SEGMENT_START 0x3D // Player_SetMode(PLAYER_MODE_SEGMENT) enters it; Spike catches the beam in it
+#define PLAYER_STATE_DROWN 0x49         // PlayerAct_DeathInWater with cookies 0: Spike sinks
 #define PLAYER_STATE_DROWN_END 0x4A     // 0x49 ends in it and holds; Game_UpdateExit starts TRANSITION_DEATH here
-#define PLAYER_STATE_SWIM_HURT 0x4C     // hit while swimming: 0x46 -> 0x4C, cookies 5 -> 4 (8006C264, bns.0B9000 8013F904)
+#define PLAYER_STATE_SWIM_HURT 0x4C     // hit while swimming: 0x46 -> 0x4C, cookies 5 -> 4
 
 // Player.flags / prevFlags: requests to Player_Update, each bit set by one function (docs/player.md, field 0xE0).
-// Code-proof from the setters (verified.tsv); BOARD was watched in the game (Vehicle_RequestBoard_8009B490).
+// From the code (the setters); BOARD was seen in game (Vehicle_RequestBoard_8009B490).
 #define PLAYER_FLAG_ROOT_MATRIX 0x1     // Player_SetRootMatrix_80066E0C
 #define PLAYER_FLAG_CLIMB 0x2           // Player_SetClimb_80066E88 -> PLAYER_MODE_CLIMB
 #define PLAYER_FLAG_SEGMENT 0x4         // Player_SetSegment_80066EEC -> PLAYER_MODE_SEGMENT

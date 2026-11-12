@@ -65,8 +65,8 @@ typedef struct SkiRacer {
     s16 cpuNode;            // 0x5A the CPU planner's course node (D_801404A8_courseNodes, advanced to ->next by Ski_CpuSetTargets_8010CD7C); set at the start (the last node on the grid, else the next node)
     s16 gate;               // 0x5C last gate line passed: index into D_80140474_gates (D_80140470_gateCount lines across the course),
                             //      +1 as the racer crosses the next line, -1 when back behind the current one; whose byte +0xA gives the
-                            //      camera point (Ski_UpdateCamera); second rank key. Runtime: all 268 forward steps in a race were line crossings
-                            //      (evidence/exp-ski-gates.json.gz)
+                            //      camera point (Ski_UpdateCamera); second rank key. Seen in game: every forward step in a race was a line
+                            //      crossing
     u16 gateDist;               // 0x5E signed distance past the current gate line: (pos - gate) cross gate direction >> 10, set when the node search moves; third rank key (Ski_CompareRacers_80101F3C)
     s16 gateSearchOfs;          // 0x60 0 while inside the current gate's extent, else the gate offset being tried (+1, -1, +2, -2 ...); setting it sets flags 0x200; reset to 0 when a gate is found
     s16 angleTarget0;       // 0x62 target of angle0
@@ -82,25 +82,16 @@ typedef struct SkiRacer {
     SkiLoopSound *loopSounds[2]; // 0x78 the racer's loop-sound sources; both point at the same entry except for the two grid-order racers when raceFlags & 0x400 (Ski_AssignLoopSounds_80112214)
 } SkiRacer;
 
-// SkiRacer.flags, code-proof: set only when the racer's lap count reaches the course laps (Ski_UpdateRacer_80112690), and the
-// first key of Ski_CompareRacers_80101F3C ("finished flag 0x4000 then race time", verified.tsv codeproof). The other
-// bits stay numbers.
+// SkiRacer.flags, from the code: set only when the racer's lap count reaches the course laps (Ski_UpdateRacer_80112690),
+// and the first key of Ski_CompareRacers_80101F3C ("finished flag 0x4000 then race time"). The other bits stay numbers.
 #define SKI_RACER_FINISHED 0x4000
-// Round 26 (experiments/runtime/evidence/exp-r26-ski-idle: the deciding-race scene, no RAM write, no pad input, 1,800
-// VSyncs, one record row per VSync, every racer's flags, y and velY recorded): on each of the four CPU racers, over
-// every two consecutive rows with 0x1 clear (507 pairs) velY grew by exactly 0xC0, the code's in-air gravity step; over
-// rows with it set, 10 of 6,426 pairs. From the code: set when the racer's height meets the ground, which also resets
-// velY. The player's racer (no input; its y unchanged) read 0x101 throughout. 0x200 stays a number (0x100: round 27,
-// below).
+// From the code: set when the racer's height meets the ground, which also resets velY. Seen in game: on the four CPU
+// racers velY grew by exactly 0xC0 a frame (the code's in-air gravity step) while it was clear, and almost never while
+// it was set; the player's racer, standing still, read 0x101 throughout. 0x200 stays a number (0x100: below).
 #define SKI_RACER_ON_GROUND 0x1
-// Round 27 (experiments/runtime/evidence/exp-r27-ski-push: the same scene, one record row per VSync, rows from 6 to
-// 1505): both sticks held up from VSync 30 to 700 of the run (record rows 36-705) by writing 0 to the stick bytes ly and
-// ry of MINI1's own pad buffer (D_80179BD0_padBufs[0]) at pc 0x8011FBA4, inside Ski_StartFrame_8011FADC just before it
-// reads them, each frame; no other input and no other RAM write. The player racer's push0 / push1 read 16 to 64 over rows
-// 36-705 and 0 from 706. 0x100 was set from the first row to 35 (rumbleCounter 250), clear from 36 (the first row with a
-// push) to 955, and set again at 956, after rumbleCounter had counted 1 to 250 over rows 706-955 with no push. From
-// the code it turns off the racer's rumble. 0x200 (set on leaving the current gate segment, code) was not seen on any
-// racer.
+// From the code it turns off the racer's rumble. Seen in game: with both sticks held up the player's racer pushed and
+// 0x100 was clear; it was set before the first push and again once rumbleCounter had counted 1 to 250 with no push.
+// 0x200 (set on leaving the current gate segment, from the code) was not seen on any racer.
 #define SKI_RACER_PUSH_IDLE 0x100
 
 #endif

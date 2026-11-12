@@ -101,7 +101,7 @@ typedef struct Boxer {
     s16 hitsTaken;          // 0x048 +1 per hit landed on this boxer
     s32 health;             // 0x04C 0x4000 = full; a knock-down when it or maxHealth goes below 0 (both clamp to 0 unless gameFlags & 0x200)
     s32 maxHealth;          // 0x050 health regenerates up to this; it regenerates toward 0x4000
-    MATRIX bones[14];       // 0x054 bone matrices (Boxing_PoseFromAnim_8010A720, Boxing_PoseFromIK_8010AD80); 2 = the head (runtime: moving bones[2] at draw time moves only the head on both boxers, evidence/exp-r19-boxer-bone-shift, exp-r19-boxer1-bone-shift; Boxing_ApplyHeadHit_80108280 reads its rotation), 5 / 6 = gloves, 11 / 12 = feet
+    MATRIX bones[14];       // 0x054 bone matrices (Boxing_PoseFromAnim_8010A720, Boxing_PoseFromIK_8010AD80); 2 = the head (seen in game: moving bones[2] at draw time moves only the head on both boxers; Boxing_ApplyHeadHit_80108280 reads its rotation), 5 / 6 = gloves, 11 / 12 = feet
     SVECTOR pose[17];       // 0x214 pose input for Boxing_PoseFromIK_8010AD80 (joint angles and IK targets); pose[0] = root rotation, pose[1] = root offset
     MATRIX bodyMat;         // 0x29C yaw rotation of the body
     MATRIX bodyMatInv;      // 0x2BC its transpose (world to body space)
@@ -180,9 +180,8 @@ typedef struct Boxer {
     BoxerTile healthBar[5][2]; // 0x788 [bar][buffer]: health, regenerable, lost, and the two blend pixels
 } Boxer; // 0x828
 
-// Boxer.id: the index into the boxers' name table D_8012F044_boxerNames (decoded from MINI2.EXE; verified.tsv mini2
-// 8012F044). 0x14 has no name; it is the training target, set by Boxing_RunGame_80116FCC for training and seen there
-// in the game (verified.tsv mini2 80168E38).
+// Boxer.id: the index into the boxers' name table D_8012F044_boxerNames (decoded from MINI2.EXE). 0x14 has no name; it
+// is the training target, set by Boxing_RunGame_80116FCC for training and seen there in the game.
 #define BOXER_ID_BRUNO 0x00
 #define BOXER_ID_FUMP 0x01
 #define BOXER_ID_DON 0x02

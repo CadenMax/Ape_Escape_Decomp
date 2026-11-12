@@ -26,7 +26,7 @@ extern PadRecv D_800E53B2_padBufPort2;
 extern s32 D_800E5554_padFlags;
 extern u8 D_800E5528_padMotor0;
 extern u8 D_800E5529_padMotor1;
-extern u8 D_800E5564_padLeftDir[]; // not used by the code: declared for the name of this address (docs/naming.md)
+extern u8 D_800E5564_padLeftDir[]; // not used by the code: declared for the name of this address
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 s32 D_800A8B34_demoInputIdx = 0;

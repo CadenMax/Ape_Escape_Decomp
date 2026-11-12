@@ -81,7 +81,7 @@ char D_80100070_bxtimName[] = "BXTIM.BIN;1";
 char D_8010007C_bxsndfName[] = "BXSNDF.BIN;1";
 char D_8010008C_bxsndName[] = "BXSND.BIN;1";
 char D_80100098_bxfixName[] = "BXFIX.BIN;1";
-extern s16 D_80135D06_optionsHigh; // not used by the code: declared for the name of this address (docs/naming.md)
+extern s16 D_80135D06_optionsHigh; // not used by the code: declared for the name of this address
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 char D_8012EE60_bxsaruPackEntry[] = "..BXSARU.BIN;1";

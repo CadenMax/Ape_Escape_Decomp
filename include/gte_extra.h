@@ -2,7 +2,7 @@
 // inline_n.h / inline_x.h (PSYQ SDK's own full C library, libgte.c, sets these through
 // a higher-level init routine rather than a raw inline macro). These are NOT from Sony's
 // SDK — written locally in the same style, only for registers this project actually
-// touches. Added 2026-07-09.
+// touches.
 //
 
 //  ZSF4 (Z scale factor 4) and ZSF3 (Z scale factor 3) — used alongside AVSZ4/AVSZ3 for
@@ -30,8 +30,8 @@
 // lwc2/swc2 with $12-$14 as scratch -- and inline_x.h's register-taking family stops
 // at VXY0..VZ2 (data regs 0-5). Game code that hands the GTE values already in
 // registers therefore had no macro to compile to `mtc2 a0, $9`, and a decompile of it
-// could only spill to the stack and emit lwc2/swc2 instead: a 13-function batch of
-// GTE code failed 13/13 that way on 2026-09-08 before these existed. Added then.
+// could only spill to the stack and emit lwc2/swc2 instead, which the original code
+// does not.
 #define gte_ldir1( r0 ) __asm__ volatile ( \
         "mtc2   %0, $9"                    \
         :                                  \
@@ -93,7 +93,7 @@
 
 //  SZ3 (data reg 19) and SXY2 (data reg 14) read into a general-purpose register after
 // an rtps: the vendored headers only store them to memory (gte_stsz3 / gte_stsxy2).
-// MINI2's Boxing_DrawParticle_8010C1C8 sizes a billboard from them (2026-09-16).
+// MINI2's Boxing_DrawParticle_8010C1C8 sizes a billboard from them.
 #define gte_ReadSZ3( r0 ) __asm__ volatile ( \
         "mfc2   %0, $19"                     \
         : "=r"( r0 ) )
@@ -122,7 +122,7 @@
 // pointer in a register and always emit a 0 offset, so the compiler has to
 // materialise the element address first; the original folds it into the
 // instruction (`lwc2 $0, 0x20(s0)`, `swc2 $14, 0xA(a2)` -- bns.0C4800's
-// 80139AB4 / 801398C8 / 8013B96C / 8013D07C, 2026-09-23). Written locally in
+// 80139AB4 / 801398C8 / 8013B96C / 8013D07C). Written locally in
 // the same style, not from Sony's SDK. r0 is an SVECTOR * (ldv0) or any
 // pointer to the 32-bit SXY destination (stsxy).
 #define gte_ldv0_m( r0 ) __asm__ volatile (                     \
@@ -137,8 +137,8 @@
 
 
 //  ---------------------------------------------------------------------------
-// Promoted 2026-09-24 from the matched files that defined them locally (hand
-// matches of 2026-09-22/23). Each is copied VERBATIM from its first definer and
+// Collected from the matched files that defined them locally. Each is copied
+// VERBATIM from its first definer and
 // wrapped in #ifndef: those files still carry their own #define after ctx.h,
 // and a token-identical redefinition is silent, so they are left untouched.
 // Written locally in the vendored headers' style, not from Sony's SDK.
@@ -694,8 +694,7 @@
         : "$12", "$13", "$14" )
 //  LZCR (data reg 31), the leading-zero count of the value last written to LZCS ($30, gte_ldlzc), read
 // into a general-purpose register. The vendored inline_n.h only stores it to memory (gte_stlzc). The FMV
-// player's VLC decoder (bns.0CF000 FmvPlayer_DecodeVlc_80137720) counts a code's leading zeros this way
-// (2026-10-24).
+// player's VLC decoder (bns.0CF000 FmvPlayer_DecodeVlc_80137720) counts a code's leading zeros this way.
 #define gte_ReadLzcr( r0 ) __asm__ volatile ( \
         "mfc2   %0, $31"                      \
         : "=r"( r0 ) )

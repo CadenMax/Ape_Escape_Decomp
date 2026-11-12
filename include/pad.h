@@ -88,7 +88,7 @@ typedef struct Pad {
     s16 rightSide;          // 0x1AE right stick across the player's facing
     s16 leftFwd;            // 0x1B0 left stick along the player's facing
     s16 leftSide;           // 0x1B2 left stick across the player's facing
-    u16 rightSpin;          // 0x1B4 spin score over 30 samples, signed: >7 = 0x10 (clockwise), <-7 = 0x20 (counter-clockwise), verified in PCSX-Redux (alias D_800E5594_padRightSpin; s16 in Pad_Update_80013254)
+    u16 rightSpin;          // 0x1B4 spin score over 30 samples, signed: >7 = 0x10 (clockwise), <-7 = 0x20 (counter-clockwise), seen in game (alias D_800E5594_padRightSpin; s16 in Pad_Update_80013254)
     u16 unk1B6;             // 0x1B6 only copied to the scratchpad by Player_Update
     s16 repeatTimer;        // 0x1B8 frames without a new press; past 16, repeat = held & 0xF000 every 4th frame
     s16 repeatTimer2;       // 0x1BA port 2

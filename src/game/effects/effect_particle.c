@@ -231,7 +231,7 @@ void Effect_SpawnPuffSmall_8006D5E8(PuffBytes *pos) {
     Effect_AddPuff_8006D520(pos, 2);
 }
 
-// Ages and draws the D_800BAE60_puffs puffs as three screen-aligned textured FT4s each, modulated by a near-grey colour (red = c + 8, green = blue = c) and additively blended (5 texture frames: the texture sets the look; seen in the running game as soft pale yellow-white puffs, and in room 0x0C as an orange-white plume trailing a small creature (ledger: 2026-10-08-ingame-tests-round1 q0, puff-held / puff-room0C)); variants other than 1 jitter and rise, variant 2 is drawn smaller. Called by Effects_UpdatePools_8006AA58.
+// Ages and draws the D_800BAE60_puffs puffs as three screen-aligned textured FT4s each, modulated by a near-grey colour (red = c + 8, green = blue = c) and additively blended (5 texture frames: the texture sets the look; seen in the running game as soft pale yellow-white puffs, and in room 0x0C as an orange-white plume trailing a small creature); variants other than 1 jitter and rise, variant 2 is drawn smaller. Called by Effects_UpdatePools_8006AA58.
 void Effect_UpdatePuffs_8006D608(void) {
     PuffScratch *scr = (PuffScratch *)0x1F800000;
     Puff *e;
@@ -343,7 +343,7 @@ void DashHoop_ClearRingGlow_8006DB28(void)
     } while (--count >= 0);
 }
 
-// Dash Hoop ring glow: with gadget 4 held and the player in control, counts down and draws the 40 D_800F4F90_hoopRingGlow particles; while u.dashHoop.dashing == 1 it respawns expired ones on a circle of radius u.dashHoop.charge/6 + 0x5A around Spike. Seen in the running game as a white-cyan glow band on the hoop's ring (ledger: 2026-10-09-ingame-tests-round3 R0, hoop vs hoop-stub). Called by Effects_UpdatePools_8006AA58.
+// Dash Hoop ring glow: with gadget 4 held and the player in control, counts down and draws the 40 D_800F4F90_hoopRingGlow particles; while u.dashHoop.dashing == 1 it respawns expired ones on a circle of radius u.dashHoop.charge/6 + 0x5A around Spike. Seen in the running game as a white-cyan glow band on the hoop's ring. Called by Effects_UpdatePools_8006AA58.
 void DashHoop_UpdateRingGlow_8006DB58(void) {
     HoopGlowScratch *scr = (HoopGlowScratch *)0x1F800000;
     HoopGlow *p;
@@ -856,7 +856,7 @@ void Effect_SpawnWaterGlow_8006EF68(Vec3s *pos) {
 }
 
 // Draws the D_800F4F50_waterGlows slots as flat textured quads: in game a soft pale patch of light on the water
-// (under the boat; with this stubbed the patch goes and the ring effects stay; in-game check 2026-10-09). Was DrawRipples; the half-size (t*12 + 0x18) and the colour both shrink as the life t counts down. Called by Player_UpdateEffects_8006B860.
+// (under the boat; with this stubbed the patch goes and the ring effects stay; seen in game). Was DrawRipples; the half-size (t*12 + 0x18) and the colour both shrink as the life t counts down. Called by Player_UpdateEffects_8006B860.
 void Effect_DrawWaterGlows_8006EFE8(void) {
     WaterGlowScratch *scr;
     PolyFT4Words *p;

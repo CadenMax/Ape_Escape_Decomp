@@ -360,7 +360,7 @@ typedef struct SoundState {
     s16 savedBgmVol;        // 0x12 Sound_SaveVolume_800865B4 / Sound_RestoreVolume_800865D4
     s16 savedSeVol;         // 0x14
     s16 startedBgmSeq;      // 0x16 sequence Sound_StartBGM_80087534 started, -1 = none; -1 already while a fade-out runs
-                            //      (runtime evidence/exp-exitpending-startedbgm-debugtext.json.gz); alias D_800BF746_soundStartedBgm
+                            //      (seen in game); alias D_800BF746_soundStartedBgm
 } SoundState;
 
 extern s32 Sound_FreeLoopSlot_800881F8(s32);
@@ -474,12 +474,12 @@ extern u8 Snd_LerpU8_800A0BEC(u8 arg0, u8 arg1, s32 arg2, u8 arg3);
 // Reverb modes: Sony's SPU_REV_MODE_* (LIBSPU.H), the Snd_SetReverbType_800A2110 argument (also in the MINI1 and MINI2
 // driver copies). The game's 33-halfword table D_800B4290_sndReverbTable holds, row for row, Sony's libspu presets in
 // mode order: halfwords 1-32 of the nine rows are in Psy-Q 4.5 LIBSPU.LIB, 68 bytes apart (ROOM .. PIPE; Snd_SetReverbType
-// uses row mode - 1; experiments/runtime/verify/2026-11-08-constants-round17/R0-reverb-table.txt). Only the modes the code names here.
+// uses row mode - 1). Only the modes the code names here. (Sony header)
 #define SPU_REV_MODE_STUDIO_C 4     // the mode the game sets (Sound_Init_80086110 and the minigame mains)
 #define SPU_REV_MODE_ECHO 7         // Snd_SetReverbDelay_800A2264 / Snd_SetReverbFeedback_800A230C act only with mode ECHO or DELAY
 #define SPU_REV_MODE_DELAY 8
 
-// Sound_StopAndUnload_800870A8's modes. Code-proof (sound.c; verified.tsv 800870A8): every mode stops the BGM
+// Sound_StopAndUnload_800870A8's modes, from the code (sound.c): every mode stops the BGM
 // sequence first; 0 then closes it, clears the loop table, stops every SE and closes sound banks 0-2; 1 does the same
 // but keeps bank 0; 2 does nothing more; 3 only closes the sequence.
 #define SOUND_UNLOAD_ALL 0

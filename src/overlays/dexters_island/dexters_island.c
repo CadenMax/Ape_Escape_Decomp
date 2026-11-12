@@ -181,7 +181,7 @@ void ZakoAI_Type71_ClearCamFlag_8013D0BC(void) {
 
 // ---- Dexters Island -------------------------------------------------------
 
-// D_800AF220_camMotionHooks[13] (062800 also has a function at 0x8013D0C8). This one belongs with ZakoAI_Type71 because it reads the D_80142A60_type71CamFlag flag that Type71 sets. While that flag is set and zako slot 5 (D_800E6E94_zako5) is active it follows slot 5's posY. Slot 5 holds the type 0x30 rider, which rises with the type 0x71 machine (room 0x1B) (seen in PCSX-Redux, in-game tests round 14).
+// D_800AF220_camMotionHooks[13] (062800 also has a function at 0x8013D0C8). This one belongs with ZakoAI_Type71 because it reads the D_80142A60_type71CamFlag flag that Type71 sets. While that flag is set and zako slot 5 (D_800E6E94_zako5) is active it follows slot 5's posY. Slot 5 holds the type 0x30 rider, which rises with the type 0x71 machine (room 0x1B) (seen in game).
 void DextersIsland_CameraFixedXZ_8013D0C8(CameraActor *cam) {
     s16 rel[3];
     Zako *p;
@@ -2189,7 +2189,7 @@ s32 Mechanism_RiseLowerInit_80141DB8(Mechanism *self) {
     return 0;
 }
 
-// Mechanism_Signal cmds 12 and 13 move an entry from state 4 to 5; Type 0x71 sends (13, 0, 0) and Type 0x2C (12, 2, 0). Neither reaches this handler: in room 0x1C entry 2 is Mechanism_Rise, in 0x1B the signal leaves entry 0 alone, and room 0x1A (RiseLower) has no sender (seen in PCSX-Redux, in-game tests round 14).
+// Mechanism_Signal cmds 12 and 13 move an entry from state 4 to 5; Type 0x71 sends (13, 0, 0) and Type 0x2C (12, 2, 0). Neither reaches this handler: in room 0x1C entry 2 is Mechanism_Rise, in 0x1B the signal leaves entry 0 alone, and room 0x1A (RiseLower) has no sender (seen in game).
 s32 Mechanism_RiseLowerUpdate_80141E44(Mechanism *e) {
     RoomObj *obj;
     s16 val;
@@ -2263,7 +2263,7 @@ end:
 // Mechanism fields as Mechanism_RiseInit_80142088 uses them:
 //   unk6 (raised): how far above baseY it has risen (0 .. sizeY)
 //   unkA (frame): model frame written to RoomModel.frame (0 .. 0x2000)
-//   unk14 (startState): 4: start in state 4 (waiting; model header flag 0x2000 = frame set by code); anything else: start in the end state 1 (model hidden, collision off). on room re-entry Mechanisms_RestoreStates_8005AF6C writes the room's saved state here, so a risen entry stays risen (seen in PCSX-Redux, in-game tests round 14)
+//   unk14 (startState): 4: start in state 4 (waiting; model header flag 0x2000 = frame set by code); anything else: start in the end state 1 (model hidden, collision off). on room re-entry Mechanisms_RestoreStates_8005AF6C writes the room's saved state here, so a risen entry stays risen (seen in game)
 s32 Mechanism_RiseInit_80142088(Mechanism *self) {
     RoomObj *obj;
     int mode;

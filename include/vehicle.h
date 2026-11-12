@@ -13,8 +13,8 @@
 // and is paddled with both sticks (bns 037800 / 050800, the boat).
 // The first 0x60 bytes are the object header shared with the player
 // (include/player.h); the names there match where the object uses the slot. 0x30-0x5E are
-// unkXX: watched in PCSX-Redux with the tank and the boat idle and ridden, nothing read or wrote them
-// (experiments/runtime/evidence/exp-stageobj-slots-*.json). Local types in the stage overlays
+// unkXX: seen in game with the tank and the boat idle and ridden, nothing read or wrote them.
+// Local types in the stage overlays
 // ran to 0x140 bytes, but no code touches anything past 0xAB: the extra fields
 // were copied from the player's layout and are really D_800EC2A0_player's.
 // Evidence: docs/vehicle.md.
@@ -56,7 +56,7 @@ typedef struct Vehicle {
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
     s32 unk30;                  // 0x30 player-header slot (Player.moveX); no access with the tank or boat idle or
-                                //      ridden (runtime evidence/exp-stageobj-slots-*.json); none in the 1999 prototype
+                                //      ridden (seen in game); none in the 1999 prototype
                                 //      either
     s32 unk34;                  // 0x34 same evidence as unk30; none in the 1999 prototype either
     s32 unk38;                  // 0x38 same evidence as unk30; none in the 1999 prototype either
@@ -90,7 +90,7 @@ typedef struct Vehicle {
     s16 pad7E;              // 0x7E no access in retail or the 1999 prototype
     SVECTOR savedDir;       // 0x80 spawn facing, restored into dir by the tank's reset callback
     s32 kind;               // 0x88 1 or 2 (Vehicle_Place_8009B658 kind; sets D_800F51E0_gadgets.vehicleFlags bit 4 / 8)
-    union {                 // per kind (runtime: experiments/runtime/evidence/exp-r15-V0-*.json.gz)
+    union {                 // per kind (seen in game)
         struct {            // kind 1, the tank
             u8 cannonReload;        // 0x8C game frames since the last shell, +1 a frame (u8, wraps at 256); R3 fires
                                     //      SHOT_CANNON once it is >= 0x1F and zeroes it: one shell every 32 frames

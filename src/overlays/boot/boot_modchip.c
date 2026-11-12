@@ -5,8 +5,7 @@
 // data (0x801383CC-0x801384B0) follows, and this linker puts each object's data right behind its code, so the data
 // closes the object (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 2 of its function starts
 // could begin an object unseen (16-aligned, no padding before them); none of them shows anything either way, so it is
-// one file as far as the layout shows. Boot_CheckModchip was data words in the disassembly until 2026-10-24
-// (docs/hidden-code.md). The file name is ours: no string in the overlay names a source file. It builds in 3 parts
+// one file as far as the layout shows. The file name is ours: no string in the overlay names a source file. It builds in 3 parts
 // (docs/build.md), because no single setting of this build reproduces the whole file: most of it with PsyQ 4.1 CC1PSX
 // -O2 -G0 -mmips-as and gas; Boot_ShowModchipWarning_80137F48, Boot_DrawProhibitionSign_80138244: GCC 2.7.2 -O2 -G8
 // with gas; Boot_DrawKanjiText_80138090: GCC 2.8.1 -O2 -G0 -mhard-float with gas.

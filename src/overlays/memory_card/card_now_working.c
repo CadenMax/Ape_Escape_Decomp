@@ -3,8 +3,7 @@
 // data of the object before it (0x8013C4FC-0x8013C600): this linker places each object's rodata, data and bss right
 // behind its code, as Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code ends an object; its
 // own data (the clear rectangle and its two strings, 0x8013C7D8-0x8013C810) follows it and closes it
-// (build/tu-map/bns.tsv). The disassembly carried the function as data words until 2026-10-24
-// (docs/hidden-code.md). The file name is ours: no string in the overlay names a source file. One setting builds
+// (build/tu-map/bns.tsv). The file name is ours: no string in the overlay names a source file. One setting builds
 // the whole file: GCC 2.8.1 -O2 -G0 with maspsx, pinned (tools/compiler_assignments.json).
 #include "ctx.h"
 #include "game.h"

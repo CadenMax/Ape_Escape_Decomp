@@ -1801,7 +1801,7 @@ void ZakoAI_Type10_Update_80140984(Zako *z) {
 //   state: 0 at angle 0 (waits for touchBox0), 1 turning to 0x400, 2 at 0x400 (waits for touchBox400), 3 turning back to 0
 //   unk6 (angle): rotation of both models (RoomModel_RotateByDir angle): Init sets 0 or 0x400; state 1 applies it then adds 0x20 per frame until it passes 0x400 (left at 0x420), state 3 applies it then subtracts 0x20 until it goes below 0 (left at -0x20); a touch resets it to 0 / 0x400
 //   unk8 (dir): direction for RoomModel_RotateByDir (picks the rotation axis/sign)
-//   unkA: start position: 0 = state 0 at angle 0, else state 2 at angle 0x400; it is the saved state that Mechanisms_RestoreStates_8005AF6C writes back on re-entry (seen in PCSX-Redux, in-game tests round 14)
+//   unkA: start position: 0 = state 0 at angle 0, else state 2 at angle 0x400; it is the saved state that Mechanisms_RestoreStates_8005AF6C writes back on re-entry (seen in game)
 //   unkC (box0): room object with collision on only at angle 0 (state 0; Init mode 1); collision off (flags bit 15) from the start of the turn to 0x400 until the turn back ends
 //   unkE (box400): room object with collision on only at angle 0x400 (state 2); collision off (flags bit 15) at angle 0 and during both turns
 //   unk10 (touchBox0): room object whose contact (RoomObj.contact >= 0) in state 0 starts the turn to 0x400 (SE 0x80); collision on only at angle 0, like box0

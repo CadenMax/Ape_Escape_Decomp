@@ -6,7 +6,7 @@
 // One monkey: an entry of D_800E55C0_monkeys[8] (stride 0x250, cleared as 0x94
 // words by Game_ResetActors_80010B50). The first 0x60 bytes are the object header shared
 // with the player and the RC car (model, position, collision shape).
-// Fields are named only where the code or a PCSX-Redux check proves the
+// Fields are named only where the code or an in-game check proves the
 // meaning (see docs/monkeys.md); the rest keep their offset name, with a
 // comment on what the code does with them.
 // Monkey.lampClut values (Monkey_LampColour_80039BB0). Monkey_UpdateLamp_80039C58 maps them to glow
@@ -17,23 +17,21 @@
 #define LAMP_YELLOW 0x1C0   // on guard: flags bit 19, or alerted with the lost-sight count flags.b[1] within 1 of Monkey_LostSightLimit (limit - b[1] < 2; the limit is always 2, so at least one lost-sight check)
 #define LAMP_RED 0x380      // alerted
 
-// Monkey.state values watched in PCSX-Redux (docs/monkeys.md, field 0x7A): 4 while the monkey roams, 3 once it is
-// caught (Monkey_Think_800412D0 sets 3 on a net hit). Round 20 (Fossil Field, 4 monkeys, 3 near slots; Spike placed
-// 400 from each monkey in turn, then the Time Net put in his hand by RAM writes, evidence/exp-r20-mstates-ff): 0 the monkey that has not been in the near set since the
-// scene loaded (it went 0 -> 4 when a near-set pass took it in, with Spike 3,128 from it); 1 the active monkey left out of the near set, the farthest
-// from Spike, at each Monkeys_SelectNearest_800426E4 pass (4 -> 1, and back to 4 when Spike came near). A netted
-// monkey vanished and stayed 3 for 600 VSyncs: it leaves the near set, so Monkey_Think_800412D0 never runs its
-// catchFlash -> 2 step; 2 (empty slot, and how Monkeys_SaveStates_800334E8 saves a caught monkey) stays a number.
+// Monkey.state values (field 0x7A, see docs/monkeys.md): 4 while the monkey roams; 3 once it is caught
+// (Monkey_Think_800412D0 sets 3 on a net hit); 0 a monkey that has not been in the near set since the scene loaded
+// (it goes 0 -> 4 when a near-set pass takes it in); 1 the active monkey left out of the near set, the farthest from
+// Spike, at each Monkeys_SelectNearest_800426E4 pass (back to 4 when Spike comes near). A netted monkey vanishes and
+// stays 3: it leaves the near set, so Monkey_Think_800412D0 never runs its catchFlash -> 2 step; 2 (empty slot, and
+// how Monkeys_SaveStates_800334E8 saves a caught monkey) stays a number. (seen in game)
 #define MONKEY_STATE_NOT_YET_NEAR 0
 #define MONKEY_STATE_FAR 1
 #define MONKEY_STATE_CAUGHT 3
 #define MONKEY_STATE_ACTIVE 4
 
 // Monkey.action values (Monkey_SetAction_80033240, D_800AEA20_monkeyActionInfo index), docs/monkeys.md "Action
-// numbers". Action 4 is the edge jump (MonkeyAct_Jump_8003F550, run in action 4 and watched in PCSX-Redux:
-// experiments/runtime/verified.tsv, exp-v-m7-monkey-jump). The attack actions are named after the developers' "MON PRM"
-// debug window labels of their attack slots (D_800AEC94_monkeyAttackSlots[slot].action; slots 5 and 6, actions 0x38
-// and 0x39, have no label). Round 3 (below) adds the actions that one verified function sets.
+// numbers". Action 4 is the edge jump (MonkeyAct_Jump_8003F550, seen in game). The attack actions are named after the
+// developers' "MON PRM" debug window labels of their attack slots (D_800AEC94_monkeyAttackSlots[slot].action; slots 5
+// and 6, actions 0x38 and 0x39, have no label) (game text).
 #define MONKEY_ACTION_JUMP 0x04
 #define MONKEY_ACTION_COCONUT 0x1B      // slot 3 "Coconut"
 #define MONKEY_ACTION_STONE 0x1C        // slot 4 "Stone"
@@ -41,8 +39,8 @@
 #define MONKEY_ACTION_MISSILE 0x22      // slot 1 "Missile"
 #define MONKEY_ACTION_BANANA 0x23       // slot 2 "Banana"
 #define MONKEY_ACTION_SCRATCH 0x37      // slot 7 "Scratch"
-// Round 3: actions set by one function whose name is verified (experiments/runtime/verified.tsv): code-proof, or
-// watched in PCSX-Redux where the line says (game). The rest stay numbers.
+// Actions set by one named function only (from the code), or seen in game where the line says (game). The rest stay
+// numbers.
 #define MONKEY_ACTION_IDLE 0x01         // Monkey_StartIdle_80036320
 #define MONKEY_ACTION_NOTICE 0x07       // Monkey_StartNotice_80035800
 #define MONKEY_ACTION_RUN_ATTACK 0x08   // the run in which Monkey_PickRunAttack_80037440 throws (game)
@@ -61,121 +59,85 @@
 #define MONKEY_ACTION_DASH 0x3D         // Monkey_StartDash_800360F8
 #define MONKEY_ACTION_DASH_BRAKE 0x3E   // Monkey_StartDashBrake_8003614C
 #define MONKEY_ACTION_DASH_STOP 0x3F    // Monkey_StartDashStop_80036194
-// Round 18, seen in Fossil Field with Spike placed near the monkey (experiments/runtime/evidence/exp-r18-m8-front2,
-// r18-m8-club, r18-m8-spin; counts in VSyncs, the records' rows): the calm walk (2, alerted 0), the alerted run after
-// the notice (7 -> 3, alerted 1; it kept 660-860 from Spike); a Stun Club hit: 5 for 30 VSyncs
-// (Monkey_TakeHit_80035BF0), 0x25 for 12, then 6 to the end of each record (after 6 the code starts
+// Seen in game (times in VSyncs): the calm walk (2, alerted 0); the alerted run after the notice (7 -> 3, alerted 1);
+// a Stun Club hit: 5 for 30 VSyncs (Monkey_TakeHit_80035BF0), 0x25 for 12, then 6 (after 6 the code starts
 // Monkey_StartLookAtTarget_800363C4 if calm, else Monkey_Decide_800378E0).
 #define MONKEY_ACTION_WALK 0x02
 #define MONKEY_ACTION_RUN 0x03
 #define MONKEY_ACTION_HIT 0x05
 #define MONKEY_ACTION_GET_UP 0x06
 #define MONKEY_ACTION_KNOCKED_DOWN 0x25
-// Round 19, seen in Fossil Field: a Stun Club spin sphere (attack 0x14, hit power 0x10) gave 0x40, hp 1000 -> 700, for 28
-// VSyncs and then a new decision with no knock-down (evidence/exp-r19-m40-spin, Spike placed beside it); a Magic Punch
-// (attack 0x836, power 0x30; the punch put in Spike's hand by poking heldGadget) gave 0x41, hp 1000 -> 500, for 30
-// VSyncs and then 0x25, still running when the record ends 67 VSyncs later (actionTimer 0x28 in the code)
-// (evidence/exp-r19-m41-punch, thrown from Spike placed 250 from it on each of four sides). 0x40 is also what a hit sets on an action whose hit response is 1. Attack words per club move: evidence/exp-r19-club-attack-words.
+// Seen in game: a Stun Club spin (attack 0x14, hit power 0x10) gives 0x40, hp 1000 -> 700, for 28 VSyncs and then a
+// new decision with no knock-down; a Magic Punch (attack 0x836, power 0x30) gives 0x41, hp 1000 -> 500, for 30 VSyncs
+// and then 0x25 (actionTimer 0x28 in the code). 0x40 is also what a hit sets on an action whose hit response is 1.
 #define MONKEY_ACTION_HIT_LIGHT 0x40
 #define MONKEY_ACTION_HIT_STRONG 0x41
 
-// Monkey.flags.w bits written by one function only, code-proof (monkey.c; names verified): the rest stay numbers.
+// Monkey.flags.w bits written by one function only, from the code (monkey.c): the rest stay numbers.
 #define MONKEY_FLAG_TURNED_TO_TARGET 0x2000000  // set only by Monkey_TurnToTarget_8003CC5C, cleared by Monkey_Think each frame
 #define MONKEY_FLAG_TARGET_DETECTED 0x10000000  // written only by Monkey_DetectTarget_800405E4: set when it returns 1
 
-// Round 23 (runtime round 23, records experiments/runtime/evidence/exp-r23-mf-*; one record row per VSync, the game
-// updates every second VSync). Each record's note states its forced setups. Bits 20, 22, 23, 26, 27 and 29 stay
-// numbers (verify/2026-11-15-round23/R0-not-named.md).
-// Bit 18. Code-proof: the only reader is Radar_CanTrackMonkey_8009A25C, and Monkey_SetEdge_8003B694 clears it on an
-// edge with MONKEY_EDGE_NO_RADAR and sets it on any other edge (from the code). The records show it clear while a
-// monkey is on such an edge (exp-r23-mf-06-hide from tick 648; exp-r23-mf-4d-near slots 0 and 2); the radar itself
-// was not used in these runs.
+// Bit 18. The only reader is Radar_CanTrackMonkey_8009A25C; Monkey_SetEdge_8003B694 clears it on an edge with
+// MONKEY_EDGE_NO_RADAR and sets it on any other edge (from the code; seen clear in game while a monkey is on such an
+// edge, the radar itself not used).
 #define MONKEY_FLAG_RADAR_TRACKABLE 0x40000
-// Bit 19. Set only by Monkey_StartLookAtTarget_800363C4. Seen in Fossil Field (exp-r23-mf-ff-guard: Spike placed 900
-// from the monkey at load, camera held on it, cookies held at 5): set at tick 130 in action 1, when the lamp value became LAMP_YELLOW; the
-// lamp is yellow in the screenshots from tick 138 to 154 while the monkey ran actions 0x10 and 0x11; at tick 152 the
-// notice (action 7) cleared it and the lamp value became LAMP_RED (red in the screenshot at tick 162). An exec watch
-// put the call at tick 129, from Monkey_Think (exp-r23-mf-ff-guard-w).
+// Bit 19. Set only by Monkey_StartLookAtTarget_800363C4 (called from Monkey_Think). Seen in game: when it was set the
+// lamp value became LAMP_YELLOW and the lamp showed yellow; the notice (action 7) cleared it and the lamp value became
+// LAMP_RED (red on screen).
 #define MONKEY_FLAG_ON_GUARD 0x80000
 // Bit 21. Set when a hit, a fall or a landing plays SE 0x4E (Monkey_TakeHit_80035BF0, Monkey_StartFall_80035D38,
 // Monkey_Land_80035DF8), which they skip while it is set; Monkeys_Update_80042E38 clears it once the hit reaction is
-// over (from the code). Seen with two Stun Club hits in Fossil Field (exp-r23-mf-ff-club3: the club put in Spike's
-// hand by a RAM write, Spike re-placed beside the monkey every 30 VSyncs and the right stick pushed up, cookies held at
-// 5): each hit
-// played 0x4E once (exec watch, ticks 23 and 143) and set the bit; it stayed set through actions 5, 0x25 and 6 and was
-// cleared at tick 128, 2 VSyncs after the monkey was back in action 1.
+// over (from the code). Seen in game: each Stun Club hit played 0x4E once and set the bit; it stayed set through
+// actions 5, 0x25 and 6 and was cleared 2 VSyncs after the monkey was back in action 1.
 #define MONKEY_FLAG_HIT_SOUND_PLAYED 0x200000
 // Bit 24. Set by MonkeyAct_Fly_8003CDA4 when a flying monkey's hp is 400 or less; cleared by Monkey_StartFly_8003583C
-// (from the code). Seen in Specter Land room 0x4F with the first flying monkey's hp poked to 400 at load
-// (exp-r23-mf-4f-crash, camera held on it, cookies held at 5): set at tick 4; the saucer flew to a node trailing black smoke, came down
-// and exploded at tick 144 (Monkey_EndFly, action MONKEY_ACTION_FLY_END, hp back to 1000), and the monkey went on on
-// foot with the bit still set to the end of the record (tick 402).
+// (from the code). Seen in game with a flying monkey at hp 400: the saucer flew to a node trailing black smoke, came
+// down and exploded (Monkey_EndFly, action MONKEY_ACTION_FLY_END, hp back to 1000), and the monkey went on on foot with
+// the bit still set.
 #define MONKEY_FLAG_FLY_CRASHING 0x1000000
-// Bit 30. Monkey_Hide_80036B44's flag (see the flags comment in Monkey). Seen in room 0x06 in Time Attack
-// (exp-r23-mf-06-hide: the scene made from the level select by writing its cursor (era 1, level 0) and pressing START;
-// cookies held at 5, no other RAM writes, no input, camera held on the monkey from tick 570): it jumped onto a hanging pot, and at tick 648 it took an edge with MONKEY_EDGE_HIDDEN and the bit was
-// set; the screenshots at 648 and 652 still show it at the pot's mouth, from 656 it is not drawn and the pot's lid is
-// open, and it stayed hidden to the end of the record (tick 734).
+// Bit 30. Monkey_Hide_80036B44's flag (see the flags comment in Monkey). Seen in game: a monkey that jumped onto a
+// hanging pot took an edge with MONKEY_EDGE_HIDDEN and the bit was set; it was then no longer drawn, the pot's lid was
+// open, and it stayed hidden.
 #define MONKEY_FLAG_HIDDEN 0x40000000
-// Round 24 (records experiments/runtime/evidence/exp-r24-mw-*: one row per VSync with a write watch on one monkey's
-// flags.w and edgeFlags, the pc and ra of every store logged). Bits 26 and 29 stayed numbers
-// (verify/2026-11-16-round24/R0-not-named.md); round 25 named 26 (below).
 // Bit 20. Set by Monkey_EnterNode_80040DB0 whenever one of its node triggers started an action, cleared by
 // Monkey_Think_800412D0 each update; while set, the alerted and calm decisions return at once (from the code). Seen in
-// exp-r24-mw-06 (scene build/runtime/r23-ta-room06.state, made from the level select by writing its cursor and pressing START; cookies held
-// at 5, camera held on monkey slot 0 for the whole run): set at tick 689 by EnterNode's store at 0x80041278 (ra in
-// Monkey_SelectNode_8003B094, which calls it for nodeHistory[1], here node 18, with node 30 pushed next) as the monkey
-// in the hanging pot stopped in action 0, cleared 2 VSyncs later by Monkey_Think; the screenshot at tick 690 shows
-// the pot with its lid open and no monkey drawn.
+// game: set by EnterNode (called from Monkey_SelectNode_8003B094) as the monkey in a hanging pot stopped in action 0,
+// cleared 2 VSyncs later by Monkey_Think.
 #define MONKEY_FLAG_NODE_ACTION_STARTED 0x100000
 // Bit 22. Cleared on every node arrival and set by the branches of Monkey_EnterNode_80040DB0 for the four wait flags
 // (node flags 4, 8, 0x8000, 0x10000, see docs/monkeys.md); while set, Monkey_StartEdgeAction_80036CF0 starts no edge
-// action (from the code). Seen in exp-r24-mw-06 (setups above): set at tick 689 by the store at 0x80041248, the
-// node-flag-0x10000 branch (from the code; node 18's flags read 0x110000 from RAM at load), as the monkey stopped in
-// action 0 inside the pot, and still set when the record ends (tick 762).
+// action (from the code). Seen in game: set as the monkey stopped in action 0 inside a hanging pot, at a node with
+// flag 0x10000 (the branch from the code).
 #define MONKEY_FLAG_NODE_WAIT 0x400000
-// Bit 23. Code-proof: Monkey_SetEdge_8003B694 clears it on an edge with MONKEY_EDGE_NO_ATTACKS and sets it on any
-// other edge, and it gates every attack pick (Monkey_PickAttack_800373AC, Monkey_PickRunAttack_80037440,
-// Monkey_PickFlyAttack_800374D8). exp-r24-mw-4d1 (scene sl-room4d, Spike placed at monkey slot 0 + (900, 0, 0) at load,
-// cookies held at 5) shows only the bit following the edge: slot 1, alerted, was cleared at tick 620 by SetEdge's
-// stores on an edge 0x2002 and set again at 682 on an edge 0x2. No attack was looked for.
+// Bit 23. Monkey_SetEdge_8003B694 clears it on an edge with MONKEY_EDGE_NO_ATTACKS and sets it on any other edge, and
+// it gates every attack pick (Monkey_PickAttack_800373AC, Monkey_PickRunAttack_80037440, Monkey_PickFlyAttack_800374D8)
+// (from the code; in game only the bit following the edge was seen, no attack pick).
 #define MONKEY_FLAG_ATTACKS_ALLOWED 0x800000
-// Bit 27. Code-proof: set by Monkey_SpreadGoalField_8004088C when a spread step reached no new node, cleared by
-// Monkey_ClearGoalField_80040810 and by the spread and routing code once the field is used. exp-r24-mw-ff3 (scene
-// fossil-field-start, Spike placed at monkey slot 0 + (900, 0, 0) at load, cookies held at 5) shows those writers only:
-// slot 3's bit set at ticks 366 and 894 by SpreadGoalField's store at 0x80040B88, cleared at 322 and 1102 by
-// ClearGoalField called from Monkeys_SelectNearest_800426E4 and at 846 from Monkey_NextGoal_8003ADBC. Nothing on screen
-// shows it.
+// Bit 27. Set by Monkey_SpreadGoalField_8004088C when a spread step reached no new node, cleared by
+// Monkey_ClearGoalField_80040810 and by the spread and routing code once the field is used (from the code; in game only
+// those writers were seen, and nothing on screen shows it).
 #define MONKEY_FLAG_GOAL_FIELD_DONE 0x8000000
-// Round 25 (records experiments/runtime/evidence/exp-r25-mw-*: the same write watch, no camera hold; scene
-// fossil-field-start, Spike placed at the watched monkey + (800, 0, 0) at load, cookies held at 5, no pad input).
 // Bit 26. Monkey_EnterNode_80040DB0 sets it on arrival at a node with node flag 0x20 and clears it at any other node;
 // with it set, the alerted decision picks MonkeyAct_InPlace (action 0xB) when Spike is 300-1500 away, and the routing
-// cone narrows to rcos(0x38) (from the code). exp-r25-mw-ff3-near: slot 3, at node 191 with the bit set at load (as in
-// exp-r24-mw-ff3), noticed Spike at tick 33 (action 7) and from tick 57 to the end of the record (702) stayed in
-// action 0xB, its position unchanged, 800 from him. exp-r25-mw-ff0-near, the same setup on slot 0 (bit clear): after
-// its notice at tick 158 it ran (actions 3, 8, 4, 3) and was 1,350 from him at tick 474. The screenshots, with no
-// camera hold, do not show either monkey.
+// cone narrows to rcos(0x38) (from the code). Seen in game: a monkey with the bit set noticed Spike 800 away (action 7)
+// and then stayed in action 0xB, its position unchanged; the same setup with the bit clear ran after its notice.
 #define MONKEY_FLAG_HOLD_NODE 0x4000000
-// Bit 29 stays a number: both round-25 records show it set with MONKEY_FLAG_TARGET_DETECTED at the notice (ticks 33
-// and 158) by Monkey_DetectTarget_800405E4's line-of-sight store (pc +0x1CC, ra +0x190), and nothing reads it in C.
+// Bit 29 stays a number: seen set in game with MONKEY_FLAG_TARGET_DETECTED at the notice, by
+// Monkey_DetectTarget_800405E4's line-of-sight store, and nothing reads it in C.
 
-// Monkey.edgeFlags / MonkeyEdge.flags bits (round 23; the other bits stay numbers, table in docs/monkeys.md).
+// Monkey.edgeFlags / MonkeyEdge.flags bits (the other bits stay numbers, table in docs/monkeys.md).
 // 0x4000: Monkey_Think hides the monkey while it is on the edge and Monkeys_UpdateNear does not draw it (from the
-// code); seen in exp-r23-mf-06-hide (MONKEY_FLAG_HIDDEN above).
+// code; seen in game, see MONKEY_FLAG_HIDDEN above).
 #define MONKEY_EDGE_HIDDEN 0x4000
-// 0x4000000: Monkey_SetEdge_8003B694 clears MONKEY_FLAG_RADAR_TRACKABLE on it (code-proof; the records show the bit
-// clear on such edges, see above).
+// 0x4000000: Monkey_SetEdge_8003B694 clears MONKEY_FLAG_RADAR_TRACKABLE on it (from the code; seen clear on such edges
+// in game).
 #define MONKEY_EDGE_NO_RADAR 0x4000000
-// 0x200 (round 24, code-proof): Monkey_SetEdge_8003B694 sets Monkey.avoidNode to the node the edge starts from,
-// Monkey_PushNode_800350A0 sets it to the previous node on arrival, and Monkey_StartEdgeAction_80036CF0,
-// Monkey_DecideAlert_80037570 and Monkey_DecideCalm_80037928 leave it instead of resetting it to -1. The records show only
-// SetEdge writing it: set at tick 642 of exp-r24-mw-06 (setups above) on an edge 0x80203 from node 26 to 29, cleared at
-// 228 of exp-r24-mw-ff0 (scene fossil-field-start, Spike placed at the monkey + (900, 0, 0) at load, cookies held at 5,
-// camera held on the monkey).
+// 0x200: Monkey_SetEdge_8003B694 sets Monkey.avoidNode to the node the edge starts from, Monkey_PushNode_800350A0 sets
+// it to the previous node on arrival, and Monkey_StartEdgeAction_80036CF0, Monkey_DecideAlert_80037570 and
+// Monkey_DecideCalm_80037928 leave it instead of resetting it to -1 (from the code; in game only SetEdge was seen
+// writing it).
 #define MONKEY_EDGE_AVOID_FROM_NODE 0x200
-// 0x2000 (round 24, code-proof): the only reader is Monkey_SetEdge_8003B694, which clears MONKEY_FLAG_ATTACKS_ALLOWED
-// on it (see above, exp-r24-mw-4d1).
+// 0x2000: the only reader is Monkey_SetEdge_8003B694, which clears MONKEY_FLAG_ATTACKS_ALLOWED on it (from the code).
 #define MONKEY_EDGE_NO_ATTACKS 0x2000
 
 
@@ -198,10 +160,10 @@ typedef struct Monkey {
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during hit actions 5 / 0x41; never read for a monkey (runtime: after a Stun Club hit Monkey_Think wrote it on each of the 9 updates of a 30-VSync record that ends mid-hit, evidence/exp-r19-slide-watch; the value was 0 on every row of evidence/exp-r19-slide-m3; both with Spike placed 120 beside the monkey and the club put in his hand by RAM writes)
+    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during hit actions 5 / 0x41; never read for a monkey (seen in game; written on each update of a Stun Club hit, the value seen was 0)
     s32 moveY;                  // 0x34 a monkey only zeroes it (Monkey_Init); never read for a monkey
     s32 moveZ;                  // 0x38 as moveX
-    SVECTOR dirCopy;              // 0x3C Monkey_Think copies dir here on each pass that gets past its early returns (Monkey_Think_800412D0 in monkey.c) and nothing reads it (runtime evidence/exp-monkey-prevdir-readers.json.gz)
+    SVECTOR dirCopy;              // 0x3C Monkey_Think copies dir here on each pass that gets past its early returns (Monkey_Think_800412D0 in monkey.c) and nothing reads it (seen in game)
     s16 radius;                 // 0x44 collision radius (0x40), shape+0x20
     s16 height;                 // 0x46 collision height (0x100); the shape centre is posY - height/2, so -0x100 (actions with info bit 4) hangs the body below the position
     s16 attack;                  // 0x48 the collision shape's attack word (shape+0x24, CollisionShape.attack); a monkey only zeroes it
@@ -219,7 +181,7 @@ typedef struct Monkey {
     SVECTOR vel;            // 0x70 per-frame velocity added to the position
     u8 action;              // 0x78 current action
     u8 alerted;             // 0x79 1 while chasing Spike (the alerted decision sets it, the calm one clears it)
-    u8 state;               // 0x7A 0 not yet in the near set, 1 left out of the near set, 2 empty/removed, 3 caught (stays 3 in the game, round 20), 4 active
+    u8 state;               // 0x7A 0 not yet in the near set, 1 left out of the near set, 2 empty/removed, 3 caught (stays 3 in the game), 4 active
     u8 nearSlot;            // 0x7B slot in D_800E55B0_nearMonkeys
     u8 id;                  // 0x7C monkey id
     s16 animStart;          // 0x7E animation start frame
@@ -230,10 +192,10 @@ typedef struct Monkey {
     s16 hp;                     // 0x8E hit points: 1000 at spawn and fly start; -300/-400/-500 per attack hit (power 0x10/0x20/0x30), -200 when flying; removed below 0 in room 0x46, a flying monkey crashes at <= 400
     u16 catchFlash;         // 0x90 state-3 (caught) countdown; only ever set to 1 (Monkey_Init), so state 3 ends on its first Think
                             //      frame and Monkey_Draw's catchFlash % 3 blink never runs
-    s16 actionTimer;            // 0x92 per-action frame counter: counts up during hit actions 5 / 0x41 (the monkey does not move: a Stun Club hit held posX/posZ for all 30 VSyncs of action 5, evidence/exp-r19-slide-m3, Spike placed beside it) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames, from the code)
+    s16 actionTimer;            // 0x92 per-action frame counter: counts up during hit actions 5 / 0x41 (the monkey does not move: a Stun Club hit held posX/posZ for all 30 VSyncs of action 5, seen in game) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames, from the code)
     s16 turnSteps;              // 0x94 frames left applying the per-frame turn in mat to dir
     s16 actionTime;         // 0x96 frame counter of the current action when it is not clip-timed: 0 at the start, the action ends once it
-                            //      passes actionLen (runtime: every monkey jump counted 0 -> actionLen; evidence/exp-monkey-actiontime.json.gz)
+                            //      passes actionLen (seen in game: every monkey jump counted 0 -> actionLen)
     s16 lookTime;               // 0x98 frames left in a look hold (10-29); target checked every 8 frames
     s16 idleWait;               // 0x9A frames of idle (action 1) before the next look
     MATRIX mat;                 // 0x9C per-frame turn step (rotation by +-step about Y, Monkey_PlanTurn), applied to dir while turnSteps > 0
@@ -243,10 +205,10 @@ typedef struct Monkey {
     s8 ignoreTargetCount;       // 0xD4 calls of Monkey_IgnoreTargetDir left (4 after its 3% roll); while > 0 that returns true and Monkey_AttackChance returns attack 7's chance * 100 (other attacks fall off the end with no return value)
     u8 lod;                 // 0xD5 level of detail
     u8 startNodeCount;      // 0xD6 candidate start nodes
-    u8 goalGroupCount;      // 0xD7 goal groups in this monkey's table (the -1-terminated rows of goalNodes[id]) (runtime evidence/exp-monkey-goal-groups.json.gz)
+    u8 goalGroupCount;      // 0xD7 goal groups in this monkey's table (the -1-terminated rows of goalNodes[id]) (seen in game)
     u8 goalGroup;           // 0xD8 current goal group; the developers' goal debug printf calls it 'grp'
     u8 groupGoalsTaken;      // 0xD9 goals taken from the current group; at groupGoalCount[goalGroup] the group advances
-    u8 groupGoalCount[8];    // 0xDA goal nodes in each group: the goal is picked at random among them (runtime evidence/exp-monkey-goal-groups.json.gz)
+    u8 groupGoalCount[8];    // 0xDA goal nodes in each group: the goal is picked at random among them (seen in game)
     u8 hitCooldown;             // 0xE2 frames an attack hit (contact 0xB) is ignored after a hit or fall (30, 90 for action 0x30)
     u8 hopFrame;            // 0xE3
     s16 hopBaseY;               // 0xE4 hop base height; also the fall start height (posY + 0x80, action 0x2F)
@@ -282,12 +244,12 @@ typedef struct Monkey {
     u16 missileCooldown;        // 0x174 frames before the next missile attack (90 after one)
     s16 linkTargetDot[50];  // 0x176 per link slot i of the current node (i < openLinkCount): XZ dot(to target, to link i)
                             //       (Monkey_ScoreLinks); not per node id: rooms have up to ~200 nodes (Ancient Plain goal node 197,
-                            //       runtime evidence/exp-monkey-goal-groups.json.gz)
+                            //       seen in game)
     u8 linkBlocked[50];     // 0x1DA per link slot: 1 when link i fails Monkey_CanTakeLink (Monkey_MarkBlockedLinks)
     s32 targetDist;         // 0x20C distance to the chase target (D_800B4DB8_monkeyTarget)
     s32 playerDist;         // 0x210 distance to Spike
-    s32 destDist;               // 0x214 XZ distance to dest (runtime evidence/exp-monkey-destdist.json.gz)
-    s32 destDist3D;             // 0x218 3D distance to dest (Vec_Distance), next to the XZ destDist (runtime evidence/exp-monkey-destdist.json.gz)
+    s32 destDist;               // 0x214 XZ distance to dest (seen in game)
+    s32 destDist3D;             // 0x218 3D distance to dest (Vec_Distance), next to the XZ destDist (seen in game)
     s32 targetAngle;        // 0x21C angle from facing to the target
     s16 speed;                  // 0x220 current move speed (200 at spawn; 50 while jumping); arrival radius
     s8 shotsLeft;               // 0x222 attack repeats left (slot count x MON PRM count); the attack action ends at <= 0
@@ -310,8 +272,8 @@ typedef struct Monkey {
                             // bit 31: the first 30 frames of a fly (Monkey_StartFly_8003583C, MonkeyAct_Fly_8003CDA4);
                             // while set Monkeys_UpdateNear_80042B88 skips the monkey's near-monkey update
         u16 h[2];
-        u8 b[4];            // b[0] node-animation loop count (code only), b[1] lost-sight count (runtime: counts to
-                            // Monkey_LostSightLimit during an alerted search, then 0; evidence/exp-monkey-flags-bytes.json.gz).
+        u8 b[4];            // b[0] node-animation loop count (from the code), b[1] lost-sight count (seen in game:
+                            // counts to Monkey_LostSightLimit during an alerted search, then 0).
                             // One union because the flag bits (>= 0x10000) are read and written as the whole word
     } flags;                // 0x248
 

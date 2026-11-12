@@ -1,6 +1,6 @@
 // roomids.h: room ids (Game.room, the index into D_800A8290_rooms's file lists) under the developers' room codes,
 // the strings of the level select's era table (bns.027800, docs/level-select.md); ids and codes as listed in
-// docs/game-modes.md ("Stage overlays"), read from the room file lists in PCSX-Redux. Rooms 0x34 and 0x59 have no
+// docs/game-modes.md ("Stage overlays"), read from the room file lists in the running game. Rooms 0x34 and 0x59 have no
 // code and no list; 0x63-0x67 are the attract demo rooms (0x63 + Game.demoIdx), which reuse stage overlays.
 // Keep this header C89 and GCC 2.7.2-clean, like ctx.h.
 #ifndef ROOMIDS_H

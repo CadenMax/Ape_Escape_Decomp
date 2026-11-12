@@ -52,7 +52,7 @@
 // Stage kinds: D_800A8290_rooms[room].kind. The rooms of kinds 1-5, 7 and 10-12 are exactly one era of the level
 // select's era table (bns.027800 D_80138A00_eraTable, docs/level-select.md), named here after that era's code; kind 3 covers
 // both Buzz Attack races (DSPACE1 and DSPACE2, rooms DIMA1 and DIMB1), the kind Stage_IsTimed_80097758 tests (a
-// timed race in PCSX-Redux). Kinds 13-15 are named after their rooms as the stage ids above. Not named: 6 and 8
+// timed race in game). Kinds 13-15 are named after their rooms as the stage ids above. Not named: 6 and 8
 // (no room has them), 9 (room 0x34 only).
 #define STAGE_KIND_MESOZOIC 1           // Ancient Plain, Raining Lake, Dinosaur Valley
 #define STAGE_KIND_CENOZOIC 2           // Jungle River, Dark Ruins, Cryptic Relics

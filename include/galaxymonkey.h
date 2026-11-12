@@ -223,12 +223,12 @@ typedef struct GalaxyGameOver {
     s16 timer;              // 0x0 frames since game over: "GAME OVER" slides in
     s16 unk2;               // 0x2 set 0 by GalaxyMonkey_ResetGameOver_8013E738; nothing reads it
     s32 loopHandle;         // 0x4 handle of the looped SE 0x50 from Sound_PlayLooped_800879B8 (GalaxyMonkey_GameOver_8013E754), -1 = none;
-                                //     runtime: 2 through the whole game-over screen, never the SE id (evidence/exp-galaxy-gameover-loop.json.gz)
+                                //     seen in game: 2 through the whole game-over screen, never the SE id
 } GalaxyGameOver;
 
-// GalaxyPlayer.state, code-proof: 1 runs GalaxyMonkey_RespawnShip_8013AEA4 then falls into 2, which runs
+// GalaxyPlayer.state, from the code: 1 runs GalaxyMonkey_RespawnShip_8013AEA4 then falls into 2, which runs
 // GalaxyMonkey_ShipFlyIn_8013B000; RespawnShip sets 2 and the fly-in sets 3 at its end, and `state >= 3` is the
-// playing branch (galaxy_monkey.c). Both functions were checked in the game (verified.tsv bns.0C4800).
+// playing branch (galaxy_monkey.c). Both functions were checked in the game.
 #define GALAXY_PLAYER_STATE_RESPAWN 1
 #define GALAXY_PLAYER_STATE_FLY_IN 2
 #define GALAXY_PLAYER_STATE_PLAYING 3

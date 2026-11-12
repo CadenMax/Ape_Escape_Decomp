@@ -692,17 +692,15 @@ extern struct Panic D_801FFFFF_heapPanic;
 #endif
 
 // D_80135D08_gameFlags (MINI2). TRAINING: the mode-select row "TRAINING" runs Boxing_RunGame with 0x800, the only case of
-// its switch that sets 0x10 (Boxing_AdviceScreen_8010FAD8 also stores 0x210), and the game then showed the training gauge with the training target (verified.tsv mini2
-// 80168E38, game). BOXER0_LOST / BOXER1_LOST: Boxing_UpdateBoxers_80108668 marks boxer k the loser with 0x4000 << k and Boxing_RunMatch_801158F8 reads it; in the
-// game 0xAC00 came with the "Winner BRUNO" banner and 0xEC00 (both) with "Draw" (verified.tsv mini2 8012EF4C /
-// 8012EF68, game). The other bits stay numbers.
-// SPLIT_VIEW (round 20, from the round-19 record experiments/runtime/evidence/exp-r19-box-gameflags, both boxers made CPU
-// by RAM holds, see the phase set below): set in exactly
-// the frames the screen was split in two views (0x2500 the "BRUNO vs FRANK" introduction, 0x2300 the "INTERVAL"),
-// clear in the full-screen fight (0x200) and the round calls (0x600); Boxing_DrawScene_801027E0 draws the second
-// view only while it is set.
+// its switch that sets 0x10 (Boxing_AdviceScreen_8010FAD8 also stores 0x210), and the game then showed the training
+// gauge with the training target (seen in game). BOXER0_LOST / BOXER1_LOST: Boxing_UpdateBoxers_80108668 marks boxer k
+// the loser with 0x4000 << k and Boxing_RunMatch_801158F8 reads it; in the game 0xAC00 came with the "Winner BRUNO"
+// banner and 0xEC00 (both) with "Draw" (seen in game). The other bits stay numbers.
+// SPLIT_VIEW: set in exactly the frames the screen was split in two views (0x2500 the "BRUNO vs FRANK" introduction,
+// 0x2300 the "INTERVAL"), clear in the full-screen fight (0x200) and the round calls (0x600) (seen in game);
+// Boxing_DrawScene_801027E0 draws the second view only while it is set.
 #define BOXING_GAME_SPLIT_VIEW 0x2000
-// VS_MODE (round 21, code-proof): Boxing_RunGame_80116FCC sets 0x1000 only for its arguments 0x1000 and 0x3000, and the
+// VS_MODE (from the code): Boxing_RunGame_80116FCC sets 0x1000 only for its arguments 0x1000 and 0x3000, and the
 // only callers pass 0x1000 (Boxing_VsMode_80117D7C, the "VS MODE" row), 0, 0x800 and 0x6000; its readers are the fight
 // camera, the particles, Boxing_DrawScene_801027E0 and Boxing_PauseMenu_80115728 (with TRAINING), Boxing_InitBoxers_801053FC
 // and Boxing_RunMatch_801158F8's ladder update, which it skips.
@@ -710,63 +708,47 @@ extern struct Panic D_801FFFFF_heapPanic;
 #define BOXING_GAME_TRAINING 0x10
 #define BOXING_GAME_BOXER0_LOST 0x4000
 #define BOXING_GAME_BOXER1_LOST 0x8000
-// DOWN bits and DOWN_COUNT (round 23): Boxing_UpdateBoxers_80108668 keeps 0x40 << k set while boxer k's downTimer is
-// running and clears it otherwise; Boxing_UpdateBoxer_80108468 sets 0x20 once a downed boxer's downTimer is below 0x1F5;
-// Boxing_DrawScene_801027E0 then draws the count (from the code). Seen in experiments/runtime/evidence/exp-r23-box-ko2
-// (round 12's championship route, the player's boxer BRUNO given no input; forced: the fight clock held at 0, BRUNO's
-// health and maxHealth written to 0x400 once when the fight started, his damageBuildup written to 0x7000 once at his
-// knock-down so he could not get up; the record's note has the addresses): the CPU's punch knocked BRUNO down at tick
-// 1468 and 0x40 was set (the "DOWN" box under the health bars is on screen before and after the knock-down, so it does
-// not show this bit); 0x20 followed 51 VSyncs later (tick 1519), and the screenshots (8 VSyncs apart) show "DOWN!" from
-// tick 1528 and the blinking "Rotate stick!" from 1536. 0x80 is the same code for boxer 1, seen in round 25
-// (exp-r25-box-b1down: the same route, both boxers made CPU by round 19's two RAM holds, the fight clock held at 0,
-// boxer 1's health and maxHealth written to 0x400 once when the fight started): set at tick 1559 when boxer 1's health
-// fell to -696, 0x20 followed at 1610 ("DOWN!" in the screenshot at 1616), and both cleared at 2045 as he got up.
-// exp-r23-box-ko (same run without the damageBuildup write) shows 0x40 and 0x20 cleared together when BRUNO got up by
-// himself (ticks 1468-1966).
+// DOWN bits and DOWN_COUNT: Boxing_UpdateBoxers_80108668 keeps 0x40 << k set while boxer k's downTimer is running and
+// clears it otherwise; Boxing_UpdateBoxer_80108468 sets 0x20 once a downed boxer's downTimer is below 0x1F5;
+// Boxing_DrawScene_801027E0 then draws the count (from the code). Seen in game: a CPU punch knocked BRUNO down and 0x40
+// was set (the "DOWN" box under the health bars is on screen before and after the knock-down, so it does not show this
+// bit); 0x20 followed 51 VSyncs later, then "DOWN!" and the blinking "Rotate stick!" were on screen. 0x80, the same
+// code for boxer 1, was seen set when boxer 1's health fell below 0, with 0x20 following and "DOWN!" on screen, and
+// both cleared as he got up; 0x40 and 0x20 likewise cleared together when BRUNO got up by himself.
 #define BOXING_GAME_DOWN_COUNT 0x20
 #define BOXING_GAME_BOXER0_DOWN 0x40
 #define BOXING_GAME_BOXER1_DOWN 0x80
 
 // The phase in bits 8-11 of D_80135D08_gameFlags, a value, not separate bits (Boxing_RunMatch_801158F8 writes it as
-// (gameFlags & 0x10FF) | phase). Round 19, a CPU-vs-CPU championship bout with a screenshot at every change
-// (experiments/runtime/evidence/exp-r19-box-gameflags; both boxers made CPU by two RAM holds at Boxing_UpdateBoxers_80108668's
-// entry, gameFlags' upper half at 0x1000 and the word at 0x80146AF8): 0x500 the split-view "BRUNO vs FRANK" introduction, 0x200
-// the round being fought (the clock runs; "FIGHT!"), 0x300 the split-view "INTERVAL" between rounds. 0x600 came with
-// both the "ROUND 1" call and the end of the round, 0x100 before the bout (the ladder screen sets it; no screenshot):
-// 0x600 was named in round 24 and 0x100, 0x400 and 0x800 in round 23 (below). VERDICT (round 22): Boxing_RunMatch_801158F8 writes 0xC00
-// only after all three rounds ran (code); round 12's exp-l-Q0-bx-dec-close, with the round, clock and round scores held
-// to end the bout on points, recorded 0x8C00 then 0xAC00 and the screen showed "Verdict", then "Winner BRUNO" (steps
-// 16-35). A round-22 CPU-vs-CPU bout to reach 0x800 naturally stopped when the emulator died in round 1
-// (exp-r22-box-bout). 0x200 also stood for 2 VSyncs (ticks 514-515)
-// before the introduction: Boxing_RunGame_80116FCC stores gameFlags = 0x200 (its default case) and Boxing_RunMatch_801158F8
-// then writes 0x500 (from the code), so FIGHT is the phase RunMatch sets, not every 0x200 in the record.
+// (gameFlags & 0x10FF) | phase). Seen in game in a CPU-vs-CPU championship bout: 0x500 the split-view "BRUNO vs FRANK"
+// introduction, 0x200 the round being fought (the clock runs; "FIGHT!"), 0x300 the split-view "INTERVAL" between
+// rounds; 0x600 came with both the "ROUND 1" call and the end of the round, 0x100 before the bout (the ladder screen
+// sets it) (0x600, 0x100, 0x400 and 0x800 below). VERDICT: Boxing_RunMatch_801158F8 writes 0xC00 only after all three
+// rounds ran (from the code); a bout held to end on points read 0x8C00 then 0xAC00 and the screen showed "Verdict",
+// then "Winner BRUNO" (seen in game). 0x200 also stands for 2 VSyncs before the introduction:
+// Boxing_RunGame_80116FCC stores gameFlags = 0x200 (its default case) and Boxing_RunMatch_801158F8 then writes 0x500
+// (from the code), so FIGHT is the phase RunMatch sets, not every 0x200.
 #define BOXING_PHASE_FIGHT 0x200
 #define BOXING_PHASE_INTERVAL 0x300
 #define BOXING_PHASE_INTRO 0x500
 #define BOXING_PHASE_VERDICT 0xC00
-// KO, DEMO_OPENING, MENU (round 23). KO: Boxing_RunMatch_801158F8 writes 0x800 when a boxer was counted out during a
-// round (from the code); seen in exp-r23-box-ko2 (forced setups above): 0x4860 at tick 2018 (BRUNO's LOST bit, KO, the
-// DOWN bits), the screen then showed "KO!" with the count's "10", and "Winner FRANK" from tick 2168 (screenshots 8
-// VSyncs apart). DEMO_OPENING: Boxing_RunDemo_80116B00 writes 0x400 for its first 100 frames and then clears the phase
-// (from the code); seen with the MINI2 title left alone (exp-r23-box-title-idle, no input, no RAM writes): 0x400 at
-// ticks 2824-2923, the attract demo's opening (the title logo over two boxers in the ring, the camera circling them),
-// then 0 while the demo bout ran. MENU: Boxing_ModeSelect_8010F348 and Boxing_LadderScreen_8010EFBC store gameFlags =
-// 0x100 (from the code); seen in exp-r23-box-route-menus (round 12's route, no RAM writes): 0x100 from tick 95 to 513,
+// KO: Boxing_RunMatch_801158F8 writes 0x800 when a boxer was counted out during a round (from the code); seen in game
+// as 0x4860 (BRUNO's LOST bit, KO, the DOWN bits), the screen then showing "KO!" with the count's "10", then "Winner
+// FRANK". DEMO_OPENING: Boxing_RunDemo_80116B00 writes 0x400 for its first 100 frames and then clears the phase (from
+// the code); seen in game with the MINI2 title left alone: 0x400 during the attract demo's opening (the title logo
+// over two boxers in the ring, the camera circling them), then 0 while the demo bout ran. MENU:
+// Boxing_ModeSelect_8010F348 and Boxing_LadderScreen_8010EFBC store gameFlags = 0x100 (from the code); seen in game
 // with the "SELECT MODE", "SELECT BOXER" and "SBC RANKING" screens; the title menu before it was 0. The (gameFlags &
-// 0x500) == 0x100 tests in Boxing_UpdateBoxer_80108468 and Boxing_UpdateBoxers_80108668 also match the interval (0x300),
-// so they keep the number.
+// 0x500) == 0x100 tests in Boxing_UpdateBoxer_80108468 and Boxing_UpdateBoxers_80108668 also match the interval
+// (0x300), so they keep the number.
 #define BOXING_PHASE_MENU 0x100
 #define BOXING_PHASE_DEMO_OPENING 0x400
 #define BOXING_PHASE_KO 0x800
-// ROUND_HOLD (round 24): Boxing_RunMatch_801158F8 writes 0x600 for the 100 frames before each round's fight (the round
-// banner, then "FIGHT!") and for the 100 frames after it ends, with the fight clock not counting (from the code).
-// Seen in experiments/runtime/evidence/exp-r24-box-600 (round 12's championship route, both boxers made CPU by round
-// 19's two RAM holds at Boxing_UpdateBoxers_80108668 entry; at tick 1024, when the fight started, the fight clock
-// written once to 57 and boxer 1's health and maxHealth once to 0x40; screenshots every 8 VSyncs in 0x600): 0x600 at
-// ticks 917-1016 with "ROUND 1" on screen (920-1008) and then "FIGHT!" (1016), and at ticks 1170-1269 after the clock
-// reached 60, the two boxers standing with no banner and no clock text (1176-1264); 0x300 (the interval) followed.
-// Boxing_RunTraining_80116D74 writes the same value (code) but training was not run, so its two sites keep the number.
+// ROUND_HOLD: Boxing_RunMatch_801158F8 writes 0x600 for the 100 frames before each round's fight (the round banner,
+// then "FIGHT!") and for the 100 frames after it ends, with the fight clock not counting (from the code). Seen in game:
+// 0x600 with "ROUND 1" on screen and then "FIGHT!", and again after the clock reached 60, the two boxers standing with
+// no banner and no clock text; 0x300 (the interval) followed. Boxing_RunTraining_80116D74 writes the same value (from
+// the code) but training was not run, so its two sites keep the number.
 #define BOXING_PHASE_ROUND_HOLD 0x600
 
 #endif // BOXING_H

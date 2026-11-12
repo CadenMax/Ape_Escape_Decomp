@@ -215,8 +215,8 @@ AreaBoxList D_800B4DF0_areaBoxes = { 0 };
 // Three uv tables, 8 { uv0/uv1, uv2/uv3 } pairs each, picked by ((cell >> 7) & 0xF) * 2; each table ends where the
 // next begins.
 // Reads past its end: RoomGrid_Draw_80043AAC indexes all three with ((cell >> 7) & 0xF) * 2 (+ 1), up to [0x1F], and
-// the room data sets that field to 8-0xF on drawn cells (bit 0 set, textured or not) in 25 of the 82 room save states
-// in build/runtime/room-*.state, so drawing such a cell reads 8 more pairs: this table's go on into
+// the room data sets that field to 8-0xF on drawn cells (bit 0 set, textured or not) in 25 of the 82 saved room
+// scenes, so drawing such a cell reads 8 more pairs: this table's go on into
 // D_800AF100_gridNearUVs1, gridNearUVs1's into D_800AF140_gridFarUVs, gridFarUVs' into D_800AF180_aspectMatrix and
 // the words after it.
 u32 D_800AF0C0_gridNearUVs0[16] = {
@@ -239,7 +239,7 @@ RoomGrid D_800EC060_roomGrid;
 
 // Installs the room's area boxes (room-file section type 8, via Room_Enter): count and pointer in
 // D_800B4DF0_areaBoxes. NULL clears it (Room_Enter first, and the results, briefing and new-gadget overlays). Their only reader is Room_AreaMaskAt_8004628C, which ORs the flags
-// of the boxes containing a point; no ground code reads them (runtime evidence/exp-v-m1-roomenter.json.gz).
+// of the boxes containing a point; no ground code reads them (seen in game).
 void Room_SetAreaBoxes_800433A0(s32 *data) {
     s32 count;
 
@@ -913,7 +913,7 @@ void RoomGrid_Draw_80043AAC(void) {
 // both halves -> a GT4 (0x3C) with raw vertex colours; in the fog range it first links a depth-cued G4 (0x3A)
 // and then the GT4 as semi-transparent 0x3E with dpcs-cued colours, both in the same OT slot (G4 ahead of the GT4).
 // One half only -> that half as a GT3 (0x34). Quads past the d0/d1 limits (5000) go through Model_SubdivGT4_8001DB94.
-// Called only by RoomGrid_Draw_80043AAC (also seen in PCSX-Redux).
+// Called only by RoomGrid_Draw_80043AAC (also seen in game).
 void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
     DepthCuedGT4Scratch *s = (DepthCuedGT4Scratch *)0x1F800000;
     s32 m;

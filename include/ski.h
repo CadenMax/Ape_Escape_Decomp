@@ -72,10 +72,10 @@ typedef struct SkiRacerRender {
     s32 z;                  // 0x04 racer z
     s32 y;                  // 0x08 racer y << 2
     s32 groundY;            // 0x0C terrain height under the racer (<< 2), bilinear from the height map; equal to y while
-                            //      on the snow (runtime: evidence/exp-r15-K0-ski-render-copies.json.gz, 1,100 frames)
-    s32 ySpringOffset;      // 0x10 racer ySpring - y (the spring-follower offset; same evidence, every frame)
+                            //      on the snow (seen in game)
+    s32 ySpringOffset;      // 0x10 racer ySpring - y (the spring-follower offset; seen in game, every frame)
     u16 heading;            // 0x14 racer heading >> 8
-    s16 skiSpread;          // 0x16 racer skiSpread + 0x60 (same evidence)
+    s16 skiSpread;          // 0x16 racer skiSpread + 0x60 (seen in game)
     s16 angleSmooth0;       // 0x18 racer angleSmooth0 (wrapped to +-0x200)
     s16 angleSmooth1;       // 0x1A racer angleSmooth1 (wrapped to +-0x200)
     s16 angleAvg;           // 0x1C (angle0 + angle1) / 2
@@ -795,35 +795,27 @@ extern s16 D_80179D58_gridOrder[];
 extern SkiTime D_80179D68_fastestLapTimes[];
 
 // D_801403F8_raceFlags (MINI1): the session Ski_RaceLoop_80121BD8 runs (its argument) plus per-frame bits. From the
-// game's own strings and the earlier in-game tests (experiments/runtime/verified.tsv, mini1): REPLAY draws the
-// blinking "REPLAY" string; TITLE draws "Press Start button" and the title logo (Ski_DrawTitleSprite_8010A2A0, game);
-// RACING is the bit of every raced session (a race read 0x40 and showed the 3/2/1/GO banners, game; time trial 0xC0
-// and Match Race 0x440 carry it too); MATCH_RACE is set for every screen behind the title menu's "Match Race" row.
-// Code-proof: REPLAY_HUD is toggled by R2 in a replay and shows the race HUD instead of "REPLAY"; CAMERA_MODE_CHANGED
-// is set only by Ski_UpdateCamera_80117B94 when the camera mode changes and cleared every frame. 0x800 stays a
-// number, and so does any mask that holds it.
+// game's own strings and in-game tests: REPLAY draws the blinking "REPLAY" string; TITLE draws "Press Start button" and
+// the title logo (Ski_DrawTitleSprite_8010A2A0, seen in game); RACING is the bit of every raced session (a race read
+// 0x40 and showed the 3/2/1/GO banners, seen in game; time trial 0xC0 and Match Race 0x440 carry it too); MATCH_RACE is
+// set for every screen behind the title menu's "Match Race" row. From the code: REPLAY_HUD is toggled by R2 in a replay
+// and shows the race HUD instead of "REPLAY"; CAMERA_MODE_CHANGED is set only by Ski_UpdateCamera_80117B94 when the
+// camera mode changes and cleared every frame. 0x800 stays a number, and so does any mask that holds it.
 #define SKI_RACE_REPLAY 0x10
 #define SKI_RACE_TITLE 0x20
 #define SKI_RACE_RACING 0x40
-// Round 18: seen in the running game (experiments/runtime/evidence/exp-r18-ski-ski-race-start, raceFlags 0xC0): the LAP TIME / FASTEST LAP HUD and no countdown; the code skips the 3-2-1 (Ski_SkipCountdown_80123660).
+// Time trial: the LAP TIME / FASTEST LAP HUD and no countdown (seen in game, raceFlags 0xC0); the code skips the 3-2-1 (Ski_SkipCountdown_80123660).
 #define SKI_RACE_TIME_TRIAL 0x80
-// Round 20: seen in the running game (experiments/runtime/evidence/exp-r20-ski-decided): with the finished flag
-// (SKI_RACER_FINISHED) written once on the four CPU racers, 0x8 was set in the same sampled VSync as the finished flags
-// (Ski_UpdateRanking_80104280 sets it once the racer in rankOrder[2], third place, has finished), the unfinished player
-// got racer flag 0x2000, the HUD froze with the "5th" banner, and the race left for the GAME MENU 253 VSyncs later. The ranking stops updating while it is set.
+// Set once the racer in rankOrder[2], third place, has finished (Ski_UpdateRanking_80104280): seen in game set in the
+// same VSync as the CPU racers' finished flags (SKI_RACER_FINISHED); the unfinished player got racer flag 0x2000, the
+// HUD froze with the "5th" banner, and the race left for the GAME MENU 253 VSyncs later. The ranking stops updating
+// while it is set.
 #define SKI_RACE_CALLED 0x8
-// Round 28 (experiments/runtime/evidence/exp-r28-ski-lap5: the deciding-race scene, one record row per VSync, rows 6
-// to 1719; stick input only, written into MINI1's own pad buffer just before Ski_StartFrame_8011FADC reads it, both
-// sticks up and tilted sideways every 4 VSyncs to follow CPU racer 4's path from exp-r27-ski-push; no other RAM write;
-// a write watch on raceFlags). The player's racer crossed the lap line once: the watch logged the store at pc
-// 0x801156C8 (Ski_UpdateRacer_80112690's lap code) writing 0x46 at tick 1466, then Ski_UpdateRanking_80104280 writing
-// 0x44 (pc 0x801046B0) and 0x40 (pc 0x801049D0) in the same tick; the record's first row with the player's lap 1 is
-// 1467, where curLap went 0 -> 1 and lapFlash[0] read 255. Each CPU racer's lap (ticks 562, 611, 703, 789, 1561, 1676,
-// the record's lap counters going up on the next row each time) wrote 0x42 at the same pc and 0x40 at 0x801046B0, and
-// never 0x4. Neither bit was set on any record row (both cleared in the same frame). Screenshots: 1447 the HUD's
-// "LAP TIME" list with one time (39.160) and the player at 1/4; 1487 the list with 39.582 then 0.377, the player at 2/4.
-// From the code: 0x2 is set at every lap a racer completes and makes the ranking re-sort the time-trial times; 0x4 only
-// for the player's racer outside Match Race, and moves the lap list on (lapFlash, curLap).
+// Lap bits: 0x2 is set at every lap a racer completes and makes the ranking re-sort the time-trial times; 0x4 only for
+// the player's racer outside Match Race, and moves the lap list on (lapFlash, curLap) (from the code). Seen in game:
+// the player's lap wrote 0x46 from Ski_UpdateRacer_80112690's lap code, then Ski_UpdateRanking_80104280 wrote 0x44 and
+// 0x40 in the same frame, and the HUD's "LAP TIME" list gained a time (curLap 0 -> 1); each CPU racer's lap wrote 0x42
+// and then 0x40, never 0x4. Both bits are cleared in the frame that sets them.
 #define SKI_RACE_LAP_DONE 0x2
 #define SKI_RACE_PLAYER_LAP_DONE 0x4
 #define SKI_RACE_REPLAY_HUD 0x100
@@ -832,30 +824,24 @@ extern SkiTime D_80179D68_fastestLapTimes[];
 
 // D_8014040C_options (MINI1): the option rows toggle these bits, and each row prints the first of its two strings
 // only while the bit is set ("Vibration ON 1P" / "Vibration OFF 1P", "Stereo" / "Monaural", "Vibration ON 2P" /
-// "Vibration OFF 2P"; decoded from MINI1.EXE). 0x200, 0x400 and 0x800 stay numbers (0x100: round 28, below).
+// "Vibration OFF 2P"; decoded from MINI1.EXE). 0x200, 0x400 and 0x800 stay numbers (0x100: below).
 #define SKI_OPTION_VIBRATION_1P 0x1
 #define SKI_OPTION_STEREO 0x2
 #define SKI_OPTION_VIBRATION_2P 0x80
-// Round 28 (experiments/runtime/evidence/exp-r28-ski-pad: the deciding-race scene, 120 VSyncs, no input and no RAM
-// write; an exec watch at 0x8011F990, right after Ski_UpdatePads_8011F930's PadGetState call, and a write watch on
-// options): in every one of the 120 frames, PadGetState returned 6 (Sony's PadStateStable) for the first pad and the
-// store at 0x8011FA24 then wrote options | 0x100 (0xE183 after the clear to 0xE083); for the second pad it returned 0
-// (PadStateDiscon) and nothing was stored. From the code the bit is cleared every frame and set again only on that
-// return, so it reads "pad 1 is connected and stable"; the matching bits for FindCTP1 (0x200) and for pad 2 (0x400,
-// 0x800) were not seen set.
+// Set again every frame only when Ski_UpdatePads_8011F930's PadGetState returns 6 (Sony's PadStateStable) for the first
+// pad; the bit is cleared every frame (from the code), so it reads "pad 1 is connected and stable". Seen in game: set
+// on every frame with pad 1 stable, and nothing stored for a disconnected pad 2 (PadStateDiscon). The matching bits for
+// FindCTP1 (0x200) and for pad 2 (0x400, 0x800) were not seen set.
 #define SKI_OPTION_PAD1_STABLE 0x100
-// Round 25. From the code: Ski_Main_801200C0 (at load) and Ski_RunMode_80121244 (after a race, when the player's racer flags have 0x6000) set
-// 0x4000 and 0x8000 together when every course's best rank (D_801404D0_courseRanks) is under 9, and 0x2000 when every
-// one is 0. A rank is stored | 8 while 0x4000 is clear and Ski_ResetRecords_8012353C starts each at 0xC, so before
-// 0x4000 only a first place (8) is under 9, and after it a first place is stored as 0. 0x4000 picks the unlocked CPU
-// rival table and the menu background colours; the save stores both (mask 0xC080) but reads back only 0x8000 (mask
-// 0x8080), and Ski_ResetRecords_8012353C clears 0x4000 and keeps 0x8000, which nothing else reads; 0x2000
-// with SELECT held at the character select sets D_801403B6_sameCharMode. Seen in the deciding-race scene, whose
-// options already had 0xE000 and every rank 0 (exp-r25-ski-ranks0): with the three bits cleared by a RAM write at load
-// and the three ranks written 0, the race called by writing SKI_RACER_FINISHED once on every CPU racer (as round 20),
-// all three were set again at tick 289 as the game returned to its menu, and the menu was drawn on purple stripes
-// (exp-r25-ski-clr-r0, screenshots 305-695); with the ranks written 9 instead they stayed clear and the same menu was
-// drawn on teal stripes (exp-r25-ski-clr-r9). Neither run used the rivals or SELECT.
+// From the code: Ski_Main_801200C0 (at load) and Ski_RunMode_80121244 (after a race, when the player's racer flags have
+// 0x6000) set 0x4000 and 0x8000 together when every course's best rank (D_801404D0_courseRanks) is under 9, and 0x2000
+// when every one is 0. A rank is stored | 8 while 0x4000 is clear and Ski_ResetRecords_8012353C starts each at 0xC, so
+// before 0x4000 only a first place (8) is under 9, and after it a first place is stored as 0. 0x4000 picks the unlocked
+// CPU rival table and the menu background colours; the save stores both (mask 0xC080) but reads back only 0x8000 (mask
+// 0x8080), and Ski_ResetRecords_8012353C clears 0x4000 and keeps 0x8000, which nothing else reads; 0x2000 with SELECT
+// held at the character select sets D_801403B6_sameCharMode. Seen in game: with every rank 0, all three were set again
+// after a race as the game returned to its menu, drawn on purple stripes; with every rank 9 they stayed clear and the
+// menu was drawn on teal stripes. The rivals and SELECT were not tried.
 #define SKI_OPTION_EVERY_COURSE_WON 0x4000
 #define SKI_OPTION_EVERY_COURSE_WON_KEPT 0x8000
 #define SKI_OPTION_EVERY_COURSE_WON_AGAIN 0x2000

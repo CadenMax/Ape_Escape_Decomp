@@ -154,12 +154,12 @@ s32 Title_Fade_801374FC(void);
 s32 Title_DrawFade_801375DC(void);
 
 // Title screen (game mode 3, overlay bns.009800): LOAD GAME / NEW GAME.
-// Exits, checked in PCSX-Redux 2026-09-29 where marked (*):
+// Exits, seen in game where marked (*):
 //   -6  LOAD GAME   -> mode 0xE  (memory card screen, bns.00E000) (*)
 //   -3  NEW GAME    -> mode 0x1A (opening cutscene, bns.000000), fades to white (*)
 //   -9  idle for 0x709 loop passes (each is 2 VSyncs) -> mode 0x24 with the next
 //       of 5 rooms 0x63..0x67 (the attract demo: a level plays itself under a
-//       'DEMO' label, seen in PCSX-Redux, in-game tests round 14)
+//       'DEMO' label, seen in game)
 //   -4/-5/-8/-10 -> modes 6 / 5 (Sound Test) / 0x1B / 0x22, reachable only from
 //       sub-states nothing in this overlay sets (debug leftovers).
 //   -1/-2 -> modes 0xD / 0xB are never returned: Title_Update returns -1 only
@@ -322,7 +322,7 @@ s32 Title_Main_80136000(void) {
 
 // Scrolling ground: a 16x16 grid of the ground model in the y=0 plane, every
 // tile's z moved by 0x40 per frame (wrapping at 0x400), plus one 384x128 sprite
-// (the sky: the blue, cloudy band above the horizon, seen in PCSX-Redux, in-game tests round 14) at the back of the ordering table whose y follows the
+// (the sky: the blue, cloudy band above the horizon, seen in game) at the back of the ordering table whose y follows the
 // view matrix and whose u scrolls with the frame counter.
 void Title_DrawBackground_8013654C(void) {
     SVECTOR *v;
@@ -377,7 +377,7 @@ void Title_DrawBackground_8013654C(void) {
 
 // Sways the camera, then animates and draws the title's two characters at
 // z 0x200 and -0x200 (Spike with his net, and a monkey in a red siren helmet;
-// seen in PCSX-Redux, in-game tests round 14), each with
+// seen in game), each with
 // an attached rigid model and a shadow, a glow near the second one's pose
 // matrix 6, and the background.
 void Title_DrawScene_8013674C(void) {

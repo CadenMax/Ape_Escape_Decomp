@@ -53,7 +53,7 @@ typedef struct RoomModel {
     u16 areaMask;           // 0x16 areas it is drawn in (Room_AreaMaskAt_8004628C); 0 = hidden, 0xFFFF = always
     u16 frame;                  // 0x18 animation frame: RoomModels_Draw_80016F54 steps it each frame (RoomModel_StepFrame) unless the header has 0x2000, in which case the code writes it directly as 4.12 (key << 12 | blend)
     u16 animFlags;              // 0x1A bit 0 (header 0x4000) = frame not stepped, bit 1 (header 0x8000) = hold the last frame instead of wrapping to 1
-    s32 rotOrMtx;               // 0x1C MATRIX * for model type 3, else the placement's rotation word (an angle, 0x1000 = full turn; runtime evidence/exp-roommodel-rot-and-msgobj-dir.json.gz)
+    s32 rotOrMtx;               // 0x1C MATRIX * for model type 3, else the placement's rotation word (an angle, 0x1000 = full turn; seen in game)
 } RoomModel;
 
 extern RoomModel *D_800B4E24_roomModels;

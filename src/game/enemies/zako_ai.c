@@ -1008,7 +1008,7 @@ void Zako_UnmarkParentKills_80054A28(s32 *killMask) {
     }
 }
 
-// The handler for zako types 0x67, 0x68, 0x69: D_800AF430_zakoHandlers[0x67], [0x68], [0x69] all point here. Runtime: slots of types 0x67 and 0x68 both ran it in room 0x0D (exp-v-m3-types-room0D).
+// The handler for zako types 0x67, 0x68, 0x69: D_800AF430_zakoHandlers[0x67], [0x68], [0x69] all point here. Seen in game: slots of types 0x67 and 0x68 both ran it in room 0x0D.
 void ZakoAI_Type67to69_80054ADC(void) {
     switch (D_800EC410_game.stage) {
     case STAGE_DARK_RUINS:
@@ -1021,7 +1021,7 @@ void ZakoAI_Type67to69_80054ADC(void) {
     }
 }
 
-// The handler for zako types 0x59, 0x5A, 0x5B, 0x5C, 0x5D, 0x5E: D_800AF430_zakoHandlers[0x59], [0x5A], [0x5B], [0x5C], [0x5D], [0x5E] all point here. Runtime: slots of types 0x59 and 0x5C both ran it in room 0x13 (exp-v-m3-types-room13).
+// The handler for zako types 0x59, 0x5A, 0x5B, 0x5C, 0x5D, 0x5E: D_800AF430_zakoHandlers[0x59], [0x5A], [0x5B], [0x5C], [0x5D], [0x5E] all point here. Seen in game: slots of types 0x59 and 0x5C both ran it in room 0x13.
 void ZakoAI_Type59to5E_80054B58(void) {
     switch (D_800EC410_game.stage) {
     case STAGE_MONKEY_HOT_SPRINGS:

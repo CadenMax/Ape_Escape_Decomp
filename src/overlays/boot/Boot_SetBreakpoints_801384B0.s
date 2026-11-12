@@ -5,8 +5,7 @@
  * delay slot is left empty. BPC ($3) = 0x1F000000, BPCM ($11) and BDA ($5)
  * = 0x1FFC0000, BDAM ($9) = 0x801384E0 (the sector list that follows this
  * routine, read by Boot_ReadLibCryptKey_80138520), DCIC ($7) = 0xE1800000.
- * Called from Boot_CheckLibCrypt_80136920 (docs/boot.md). The disassembly
- * carried it as data words until 2026-10-24 (docs/hidden-code.md). Listed in
+ * Called from Boot_CheckLibCrypt_80136920 (docs/boot.md). Listed in
  * tools/handwritten_asm.json.
  */
 

@@ -248,7 +248,7 @@ void DashHoop_Update_800987C0(void) {
 
 // Draws the Dash Hoop (called from DashHoop_Update_800987C0): model 4 on the right-stick
 // offset while idle, model 12 spun by the frame counter and scaled by the charge while dashing. While dashing a green
-// ring is seen round Spike; it stays when DashHoop_UpdateRingGlow is stubbed (2026-10-09-ingame-tests-round3 R0, hoop-stub), so it is this model's; the help text calls it a shield: "Spin the Dash Hoop round and round to create a shield" (PAL .bin 0xC9E20).
+// ring is seen round Spike; it stays when DashHoop_UpdateRingGlow is stubbed, so it is this model's; the help text calls it a shield: "Spin the Dash Hoop round and round to create a shield" (PAL .bin 0xC9E20).
 void DashHoop_Draw_80098EAC(void) {
     HoopDrawScratch *sc = (HoopDrawScratch *)0x1F800000;
     Gadgets *g = &D_800F51E0_gadgets;

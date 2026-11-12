@@ -1974,7 +1974,7 @@ int PlayerCond_JumpHeld_80064B58(void)
 }
 
 // Player condition 26: R1 or R2 newly pressed. Idle (0) goes to jump take-off
-// (8) with PlayerAct_Jump on it (seen in PCSX-Redux).
+// (8) with PlayerAct_Jump on it (seen in game).
 s32 PlayerCond_JumpPressed_80064B68(void) {
     u32 *p = (u32 *)0x1F800000;
     return (p[0x16] & p[0x15]) & 0xA;
@@ -2356,7 +2356,7 @@ short PlayerCond_StickMid_800652C4(void)
 
 // PlayerCond_StickFull_800652D4 - verified byte-identical
 // Player condition 14: stick class bit 8, stick pushed fully. Idle (0) starts
-// running (5) on it (seen in PCSX-Redux).
+// running (5) on it (seen in game).
 short PlayerCond_StickFull_800652D4(void)
 {
     return (*(unsigned short *)0x1F80005C) & 0x8;
@@ -2398,7 +2398,7 @@ s32 PlayerCond_OnGround_80065344(void) {
     return ret;
 }
 
-// Player condition 20: not in a pit (notInPit) and the ground height one velY step ahead is above posY + (velY / 4096) * 3 (divided first, then multiplied). Not used by the player-data lists seen in play: no call or table read over ground, air, swim, tank and RC car play (seen in PCSX-Redux, in-game tests round 14).
+// Player condition 20: not in a pit (notInPit) and the ground height one velY step ahead is above posY + (velY / 4096) * 3 (divided first, then multiplied). Not used by the player-data lists seen in play: no call or table read over ground, air, swim, tank and RC car play (seen in game).
 s32 PlayerCond_GroundWithin3VelSteps_80065378(void) {
     s32 ret;
     s16 groundY;
@@ -2531,7 +2531,7 @@ s32 PlayerCond_HoldsRadarPunchOrCar_800656F4(void) {
 
 // Player condition 38: R1/R2 pressed again while |D_800EC2D4_playerMoveY| (player +0x34) < 0x26,
 // near the top of a jump; it then calls Player_TwoStepJumpBurst. Airborne 9 / 0xA / 0xC / 0xD go to 0x35 (53) with action 19 on it; a
-// second R1 at the apex did exactly that in PCSX-Redux (9 -> 53 -> 54). The game's help text calls this
+// second R1 at the apex did exactly that in game (9 -> 53 -> 54). The game's help text calls this
 // the "2-step jump", done by pressing jump again in the air (PAL .bin 0x2A0733 / 0x2A075F).
 s32 PlayerCond_TwoStepJumpPressed_8006573C(void) {
     s32 temp;
@@ -2650,7 +2650,7 @@ s32 PlayerCond_StandInWater_80065964(void) {
 // Player condition 47: contact kind 0xA with low byte 0x3B. Not used by the lists in the player data.
 // Was PlayerCond_TouchingPole. Tests contact kind 0xA (set by Collision_PushOut with the obstacle's surface
 // value) with surface 0x3B; against room 0x02's climbable trunk (shape 0x3B) the contact read 0xA0000000
-// (surface 0), so 0x3B here is not that object (in-game check, 2026-10-08-ingame-tests-round1/q2-verdicts.tsv). Nothing calls it.
+// (surface 0), so 0x3B here is not that object (seen in game). Nothing calls it.
 s32 PlayerCond_ContactSurface3B_800659E0(void) {
     s32 ret;
     u32 sub;
@@ -2886,7 +2886,7 @@ void PlayerAct_StartBlink_80066078(void) {
 // Player action 38: while the right stick spins (cond 5) and D_800F51E0_gadgets+0x28 < 8192, adds |rightSpin| to +0x2A and sets +0x2C = -64.
 // Never reached in the retail game: its action number is in no transition, per-frame or state-script entry of any
 // of the 10 animation sets (dumped from RAM, identical in 14 scenes) and its only callers, actions 31/32, are unreferenced too, so what it looks like
-// in game cannot be checked (2026-10-09-ingame-tests-round3/R0-verdicts.tsv).
+// in game cannot be checked.
 void PlayerAct_ClubSpinBoost_80066088(void) {
     if (((s32 (*)(void))PlayerCond_RightSpinning_80065138)() && D_800F51E0_gadgets.u.stunClub.stretch < 8192) {
         s16 value = *(s16 *)0x1F800078;
@@ -3042,14 +3042,14 @@ void PlayerAct_AimTurn30Pos_800665C8(void) {
 
 // Never reached in the retail game: its action number is in no transition, per-frame or state-script entry of any
 // of the 10 animation sets (dumped from RAM, identical in 14 scenes) and nothing calls it, so what it looks like
-// in game cannot be checked (2026-10-09-ingame-tests-round3/R0-verdicts.tsv).
+// in game cannot be checked.
 void PlayerAct_SlingshotAimStart_80066600(void) {
     Camera_StartSlingshotAim_8004B4D8();
 }
 
 // Never reached in the retail game: its action number is in no transition, per-frame or state-script entry of any
 // of the 10 animation sets (dumped from RAM, identical in 14 scenes) and nothing calls it, so what it looks like
-// in game cannot be checked (2026-10-09-ingame-tests-round3/R0-verdicts.tsv).
+// in game cannot be checked.
 void PlayerAct_SlingshotAimEnd_80066620(void) {
     Camera_EndSlingshotAim_8004B530();
 }
@@ -3063,7 +3063,7 @@ void PlayerAct_ResetOxygen_80066640(void) {
 // Player action 31: targetDir = the right stick's world direction turned 90 degrees (-z, x), then action 38 (PlayerAct_ClubSpinBoost_80066088).
 // Never reached in the retail game: its action number is in no transition, per-frame or state-script entry of any
 // of the 10 animation sets (dumped from RAM, identical in 14 scenes) and nothing calls it, so what it looks like
-// in game cannot be checked (2026-10-09-ingame-tests-round3/R0-verdicts.tsv).
+// in game cannot be checked.
 void PlayerAct_ClubSpinTurn90Neg_80066658(void) {
     D_800EC2A0_player.targetDir.vy = 0;
     D_800EC2A0_player.targetDir.vx = -D_800E53E0_pad.rightWorld.vz;
@@ -3075,7 +3075,7 @@ void PlayerAct_ClubSpinTurn90Neg_80066658(void) {
 // Player action 32: targetDir = the right stick's world direction turned 90 degrees the other way (z, -x), then action 38.
 // Never reached in the retail game: its action number is in no transition, per-frame or state-script entry of any
 // of the 10 animation sets (dumped from RAM, identical in 14 scenes) and nothing calls it, so what it looks like
-// in game cannot be checked (2026-10-09-ingame-tests-round3/R0-verdicts.tsv).
+// in game cannot be checked.
 void PlayerAct_ClubSpinTurn90Pos_8006669C(void) {
     u32 t;
     D_800EC2A0_player.targetDir.vy = 0;

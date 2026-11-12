@@ -55,8 +55,8 @@ typedef struct CameraCtl {
     u8 lookCam;             // 0x19 type-2 camera for lookMode / slingshotAim
     u8 radarCam;            // 0x1A type-3 camera for radarView
     u8 scriptCam;           // 0x1B the active script camera, 0xFF = none: set by Camera_UpdateZone for a camera zone and by
-                                //      Camera_StartScript when the started script takes the view (keepCur 0) (runtime: the stage-exit sequence sets 4 with no zone;
-                                //      evidence/exp-camera-scriptcam.json.gz) (D_800E69AB_camScriptCam)
+                                //      Camera_StartScript when the started script takes the view (keepCur 0) (seen in game: the stage-exit sequence sets 4 with no zone)
+                                //      (D_800E69AB_camScriptCam)
     SVECTOR fromEye;        // 0x1C eye when the camera switched (blend start)
     SVECTOR fromAt;         // 0x24 at when the camera switched
     s16 geomScreen;             // 0x2C passed to SetGeomScreen (Camera_SetGeomScreen_80046DA0; 0x148)
@@ -116,7 +116,7 @@ typedef struct CameraActor {
     SVECTOR at;             // 0x12 look-at point
     s16 lastFocusX;             // 0x1A focus x at the last follow step; stillFrames counts while unchanged
     s16 lastPosY;             // 0x1C Spike's (or the radar target's) y at the last follow step, not the focus point's (that is 0x80 higher):
-                                //      equal to Spike's posY on every frame of a walk and two jumps (runtime evidence/exp-camera-lastposy.json.gz)
+                                //      equal to Spike's posY on every frame of a walk and two jumps (seen in game)
     s16 lastFocusZ;             // 0x1E focus z at the last follow step
     u8 pad20[0xC];              // 0x20 no access in retail or the 1999 prototype
     s32 roll;                   // 0x2C view roll passed to Camera_LookAt_80046690 each frame (rotation about the view Z axis when nonzero); 0 from Camera_InitActor, written by bns.0AB000's room 0x53 boss camera hook (bossCtl.roll degrees * 4096 / 360) and bns.09C000's ride follow camera (eased turn term, clamped +-0x2BC)
@@ -133,7 +133,7 @@ typedef struct CameraActor {
     s32 yaw;                // 0x40 heading around the focus (Math_AngleXZ)
     s32 prevYaw;                // 0x44 yaw at the end of the last follow step; a blocked second probe restores it
     s32 behindYaw;              // 0x48 the yaw that puts the camera behind the focus direction (Camera_TrackFocus_80048DF0); the L1 Back
-                                //      Camera swings yaw onto it (runtime evidence/exp-camera-behindyaw.json.gz)
+                                //      Camera swings yaw onto it (seen in game)
     s32 yawDiff;            // 0x4C yaw - facing, wrapped to +-0x800
     u8 pad50[2];            // 0x50 no access in retail or the 1999 prototype
     s16 eyeNudgeY;              // 0x52 eye y added each follow step, decaying 7/8 (set from Spike's step up/down, or 8 when pulled in close)
@@ -160,7 +160,7 @@ typedef struct CameraActor {
     u8 unk92;                   // 0x92 script op 14 = 0, op 15 = 1; Camera_InitScripted clears; nothing reads it
     u8 zoneIdx;             // 0x93 zone that owns this camera, 0xFF = none
     SVECTOR lookDir;        // 0x94 a unit look direction for script modes 7-9 (eye -> aim point, or toward Spike); in the
-                            //      stage-exit script it stays length 0x1000 while it turns (runtime evidence/exp-camera-lookdir.json.gz)
+                            //      stage-exit script it stays length 0x1000 while it turns (seen in game)
     SVECTOR vel;            // 0x9C per-frame step (mode 7; mode 5 uses vx for dist, vy for height)
     s16 aimFwd;                 // 0xA4 aim distance ahead of Spike (Camera_GetAimPoint_8004B914; script op 13)
     s16 aimOfsY;              // 0xA6 y offset added to the aim point (y grows down)
@@ -322,9 +322,9 @@ extern SVECTOR D_800F4670_cameraEye[2];
 #endif
 extern u8 D_800F4678_cameraAt[];
 
-// Camera_Shake_80048A20's level (also Zako_ShakeCamera_800553EC's, passed straight on). Code-proof (camera.c): level 0
+// Camera_Shake_80048A20's level (also Zako_ShakeCamera_800553EC's, passed straight on). From the code (camera.c): level 0
 // shakes 10 frames by +-2 (x/z) / +-4 (y), level 1 11 frames by +-4 / +-8, level 2 12 frames by +-8 / +-16, and a
-// higher level replaces a running lower one. Level 0 at a hit was watched in the game (verified.tsv 80048A20).
+// higher level replaces a running lower one. Level 0 at a hit was seen in game.
 #define CAMERA_SHAKE_SMALL 0
 #define CAMERA_SHAKE_MEDIUM 1
 #define CAMERA_SHAKE_LARGE 2

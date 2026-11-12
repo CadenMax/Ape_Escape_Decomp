@@ -242,7 +242,7 @@ u8 *NewGadget_NthString_801361D8(u8 *p, s32 n) {
 // other), loads room 0x62 / 0x5C / 0x5D / 0x5E / 0x60 / 0x61 / 0x5F. Reached
 // from the level select when LevelSelect_EntryKind_80097798 returns 2. Seen in
 // the running game: a level-select pick went mode 9 -> 0x10 -> 0x11 in room
-// 0x5F, the training room (ledger Training_Pending_8009789C).
+// 0x5F, the training room.
 s32 NewGadget_Main_80136208(void) {
     RECT rect;
     s32 k;

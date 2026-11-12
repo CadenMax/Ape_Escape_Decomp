@@ -916,13 +916,11 @@ s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pu
     return 0;
 }
 
-//  PAL runtime evidence (Ancient Plain, 2026-09-10): a write watchpoint at
-// 0x800EC2C8 reached this function with s0=0x800EC2C4. The idle control hit
-// 0x80072EE0 (the shape->y = scratch->unkC store); an R1 jump also hit 0x80072EEC
-// (the y + dy + pushY assignment). This supports a vertical-position role
-// for this invocation, not a name for the whole function or every caller.
-// See docs/experiments.md and its recorded jump evidence.
-//
+// Seen in game (Ancient Plain): a write watchpoint at 0x800EC2C8 reached this
+// function with s0=0x800EC2C4. The idle control hit 0x80072EE0 (the
+// shape->y = scratch->unkC store); an R1 jump also hit 0x80072EEC (the
+// y + dy + pushY assignment). This supports a vertical-position role for this
+// invocation, not a name for the whole function or every caller.
 
 s32 Collision_GatherNearby_800730AC(s16 ownerType, CollisionShape *pos) {
     s16 i;

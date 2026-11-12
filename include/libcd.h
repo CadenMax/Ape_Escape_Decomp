@@ -134,7 +134,7 @@ typedef struct {
 // LIBCD.H declares them the same way), for the ones the game calls. Sony's long / u_long / u_short / u_char /
 // short are spelled s32 / u32 / u16 / u8 / s16 (same sizes and signedness). A file whose shipped code calls
 // one with another type declares it itself, and its prototype here is wrapped in #ifndef DECLARES_<name>
-// (docs/naming.md, Code style).
+// (docs/tools.md, check-c).
 void StSetRing(u32 *ring_addr, u32 ring_size);
 void StUnSetRing(void);
 void StSetStream(u32 mode, u32 start_frame, u32 end_frame, void (*func1)(), void (*func2)());

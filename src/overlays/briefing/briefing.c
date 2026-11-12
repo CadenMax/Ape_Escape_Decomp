@@ -1141,8 +1141,8 @@ s32 Briefing_IntroUpdate_80137198(void) {
     return 0;
 }
 
-// The briefing screen loop (Natalie in the running game: 2026-10-08-ingame-tests-round1/q4-verdicts.tsv). Runs for every briefing
-// mode; PCSX-Redux showed "This stage has been COMPLETED" with monkey and coin
+// The briefing screen loop (Natalie, seen in game). Runs for every briefing
+// mode; the game shows "This stage has been COMPLETED" with monkey and coin
 // counts (mode 0xA), "TIME ATTACK! Capture N monkeys, Beat the best time"
 // (0x12) and "-RULE- First to goal wins." (race). Per-frame work is
 // Briefing_ScreenUpdate_80137C88.

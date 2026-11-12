@@ -130,18 +130,18 @@ extern void RoomGrid_Draw_80043AAC(void);
 extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
 
 // Collision node types (CollisionNode.type, Collision_Set_80071EA4's first argument) that have one registrant and one
-// case in Collision_Update_800724DC (collision.c; verified.tsv 800724DC, level game). Code-proof from the callers:
-// the player is registered only by Player_PlaceAtEntrance_80032BDC, the RC Car only by RCCar_Spawn_80099440, items
-// only by Items_Update_80083D88 (its case runs Item_CheckPickup_80078918), the rings by Effect_UpdateRings_8006FF48 and
-// the room-53 shockwave (case: Collision_RingVsPlayer_80077D78), and Spike's shots only by PlayerShots_Update_800857CC
-// (case: Collision_SphereVsBodies_80077F48). The rest: seen in the running game (experiments/runtime/verify/2026-11-08-constants-round17;
-// records experiments/runtime/evidence/exp-r17-coll-*.json.gz, each gadget put in Spike's hand by a RAM write
-// to the held-gadget byte 800EC392, then used, and Collision_Set logged): COLLISION_NET from the Time Net
-// (Spike's shape; the Water Net shot's own Collision_Set is code-proof, WaterNet_ShotUpdate_8007C72C), COLLISION_PUNCH_FIST / _ARM from MagicPunch_Update_8007A574 (at the glove and halfway along the arm;
-// exp-v-m5-magicpunch-reach); COLLISION_NET_TARGET is the only body type the net can touch (code: Collision_UpdateAttack_800780E8,
-// only type 3 stores the 8 contact; Monkey_CollisionOn_80033028, the Time Station bobbing body, the Final Get second phase);
-// the two race goal types from Mechanism_RaceGoalUpdate_8013D010 only (code-proof). 4 and 5 (Zako and boss bodies, 5
-// pushes 4), 6 and 7 (attack shapes of many owners; 7 is also the Slingshot's Projectiles_Move_80084D64), 10 and 11 stay numbers.
+// case in Collision_Update_800724DC (collision.c). From the callers' code: the player is registered only by
+// Player_PlaceAtEntrance_80032BDC, the RC Car only by RCCar_Spawn_80099440, items only by Items_Update_80083D88 (its
+// case runs Item_CheckPickup_80078918), the rings by Effect_UpdateRings_8006FF48 and the room-53 shockwave (case:
+// Collision_RingVsPlayer_80077D78), and Spike's shots only by PlayerShots_Update_800857CC (case:
+// Collision_SphereVsBodies_80077F48). The rest were seen in game with each gadget used and Collision_Set logged:
+// COLLISION_NET from the Time Net (Spike's shape; the Water Net shot's own Collision_Set is from the code,
+// WaterNet_ShotUpdate_8007C72C), COLLISION_PUNCH_FIST / _ARM from MagicPunch_Update_8007A574 (at the glove and halfway
+// along the arm); COLLISION_NET_TARGET is the only body type the net can touch (from the code:
+// Collision_UpdateAttack_800780E8, only type 3 stores the 8 contact; Monkey_CollisionOn_80033028, the Time Station
+// bobbing body, the Final Get second phase); the two race goal types from Mechanism_RaceGoalUpdate_8013D010 only (from
+// the code). 4 and 5 (Zako and boss bodies, 5 pushes 4), 6 and 7 (attack shapes of many owners; 7 is also the
+// Slingshot's Projectiles_Move_80084D64), 10 and 11 stay numbers.
 #define COLLISION_FREE -1           // Collision_Init / Collision_Remove; Collision_AllocNode takes a node below 0
 #define COLLISION_PLAYER 1
 #define COLLISION_RC_CAR 2
@@ -156,9 +156,9 @@ extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
 #define COLLISION_PLAYER_SHOT 0x11
 
 // The contact kind: the top nibble of a contact word (CollisionShape.contact >> 28, the same word in Zako, Player and
-// Monkey), written by the collision code each frame. Proven in the game: a Stun Club hit gives the enemy 0xB
-// (Zako_IsHitBySpike_80052660 / Zako_UpdateAttackLatch_80052BE8, verified.tsv level game, exp-zako-attacklatch), and
-// Spike walking into an enemy's hit sphere gives 6 (Zako_PopHitResult_8005830C, verified.tsv level game). In the code
+// Monkey), written by the collision code each frame. Seen in game: a Stun Club hit gives the enemy 0xB
+// (Zako_IsHitBySpike_80052660 / Zako_UpdateAttackLatch_80052BE8), and Spike walking into an enemy's hit sphere gives 6
+// (Zako_PopHitResult_8005830C). In the code
 // 0xB is written on whatever an attack shape touches and 6 on the attack shape (and its owner) whose attack reached a
 // body (Collision_UpdateAttack_800780E8, Collision_SphereVsBodies_80077F48). Collision_PushBodies_8007780C and the item
 // pickup write the touching node's type instead, and type 1 is only ever Spike (COLLISION_PLAYER). The other kinds
@@ -166,7 +166,7 @@ extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
 #define CONTACT_PLAYER 1            // touched by Spike's body
 #define CONTACT_ATTACK_LANDED 6     // this attack shape reached a body
 #define CONTACT_HIT_BY_ATTACK 0xB   // hit by an attack shape
-#define CONTACT_NET 8               // a type-8 net shape touched a net target (or an item); code-proof, every writer and reader is net-related (Item pickup too)
+#define CONTACT_NET 8               // a type-8 net shape touched a net target (or an item); from the code, every writer and reader is net-related (Item pickup too)
 // The contact word's low 12 bits: the other node's index, stored as `id & 0xFFF` (three writers in collision.c store the plain id) and passed to
 // Collision_GetShape_800721D0 by the readers (collision.c).
 #define CONTACT_NODE_MASK 0xFFF
@@ -176,9 +176,8 @@ extern s32 Room_AreaMaskAt_8004628C(s32 x, s32 y, s32 z, s32 defaultAll);
 // while it stays 0xB00 (player.c; Zako_AddGrabHitSphere_80058344). The other reaction bytes stay numbers.
 #define ATTACK_GRAB 0xB00
 // The reaction bytes that Player_HandleContact_80067028 turns into a hurt effect (Player_StartHurtEffect_8006C348),
-// each seen on Spike with a held zako attack word (experiments/runtime/evidence/exp-r18-p7-at301/at201/at401): the
-// word is shifted into the contact word (0xB0x01xxx) and the matching kind and SE follow; the look is measured in
-// experiments/runtime/verify/2026-11-10-constants-round18/H0-hurt-tint-pixels.json and PLAYER_HURT_* (player.h).
+// each seen in game on Spike with a held zako attack word: the word is shifted into the contact word (0xB0x01xxx) and
+// the matching kind and SE follow; the looks are PLAYER_HURT_* (player.h).
 #define ATTACK_HURT_FLAMES 0x200
 #define ATTACK_HURT_BLUE_SPARKLES 0x300
 #define ATTACK_HURT_ZIGZAGS 0x400

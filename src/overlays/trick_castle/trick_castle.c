@@ -348,7 +348,7 @@ s32 TrickCastle_BossIntroDone_8013D0C8(void) {
     return ret;
 }
 
-// Save_ProgressByte(1) == 5; ZakoAI_Type1E_CheckAppear does not wake the boss when it is true. 5 is the final state of Mechanism_BossRoom; byte 1 is "boss already beaten": seen in PCSX-Redux, beating the boss sets byte 1 from 2 to 5 after the stage clear, and with 5 the boss does not wake (in-game tests round 4, 2026-10-09-ingame-tests-round4/S1-verdicts.tsv; backlog check 39).
+// Save_ProgressByte(1) == 5; ZakoAI_Type1E_CheckAppear does not wake the boss when it is true. 5 is the final state of Mechanism_BossRoom; byte 1 is "boss already beaten": beating the boss sets byte 1 from 2 to 5 after the stage clear, and with 5 the boss does not wake (seen in game).
 s32 TrickCastle_BossDefeated_8013D118(void) {
     return Save_ProgressByte_8009648C(1) == SAVE_PROGRESS_DONE;
 }
@@ -1503,7 +1503,7 @@ void ZakoAI_Type1E_TakeHit_801401D4(Zako *z) {
 }
 
 // Touching Spike (contact kind 6): state 8, anim 0xA, SE 0xB5. In game the knight stands still flashing for
-// 118 VSyncs (exp-r23-z1e-fight, ticks 750-867); it is no easier to hit then, and Spike is hurt by the touch whether or not this runs.
+// 118 VSyncs; it is no easier to hit then, and Spike is hurt by the touch whether or not this runs.
 int ZakoAI_Type1E_OnTouchSpike_801401F8(Zako *z) {
     if ((z->contact >> 0x1C) == CONTACT_ATTACK_LANDED) {
         z->state = ZAKO_T1E_STATE_TOUCHED_SPIKE;

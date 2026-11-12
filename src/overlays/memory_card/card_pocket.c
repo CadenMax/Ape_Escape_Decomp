@@ -6,8 +6,7 @@
 // ends an object; its object's data (0x8013EF10-0x8013F660) follows and closes it (build/tu-map/bns.tsv). Every
 // object starts 16-aligned here, so only 6 of its function starts could begin an object unseen (16-aligned, no
 // padding before them); the rodata order ties 1 of them to the functions before it and the other 5 show nothing
-// either way, so it is one file as far as the layout shows. CardMenu_PocketDrawDownloadProgress was data words in
-// the disassembly until 2026-10-24 (docs/hidden-code.md). The file name is ours: no string in the overlay names a
+// either way, so it is one file as far as the layout shows. The file name is ours: no string in the overlay names a
 // source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its
 // functions (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.

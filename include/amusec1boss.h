@@ -32,7 +32,7 @@ typedef struct Type56Satellite {
                             //      or the 1999 prototype
     s16 radius;             // 0x44 collision radius (0x50)
     s16 height;             // 0x46 collision height (0x82): its only readers are Collision_GetCenter (centre = posY - height / 2)
-                            //      and Collision_PushBodies, as for Zako.height (runtime evidence/exp-type56sat-height-readers.json.gz)
+                            //      and Collision_PushBodies, as for Zako.height (seen in game)
     s16 attack;             // 0x48 attack word (1)
     s16 collFlags;          // 0x4A collision flags (-0x7EFD)
     u8 pad4C[4];            // 0x4C same bytes as CollisionShape.life (Collision_Set_80071EA4 gets the shape at posX);

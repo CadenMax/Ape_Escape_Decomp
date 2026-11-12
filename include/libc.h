@@ -8,7 +8,7 @@
 
 // Functions, with Sony's prototypes (MINI3 links Psy-Q 4.1, whose headers declare them the same way), for the
 // ones the game calls. A file whose shipped code calls one with another type declares it itself, and its
-// prototype here is wrapped in #ifndef DECLARES_<name> (docs/naming.md, Code style).
+// prototype here is wrapped in #ifndef DECLARES_<name> (docs/tools.md, check-c).
 #ifndef DECLARES_memcpy
 void *memcpy(); // no prototype in Sony's header either
 #endif

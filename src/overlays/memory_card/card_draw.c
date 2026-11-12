@@ -7,8 +7,7 @@
 // switch table at 0x801403E0, then the message lines and labels, 0x801403D4-0x80141A40) follows, and closes it
 // (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 3 of its function starts could begin an
 // object unseen (16-aligned, no padding before them); the rodata order ties 2 of them to the functions before it and
-// the other one shows nothing either way, so it is one file as far as the layout shows. CardMenu_DrawStateMessages
-// was data words in the disassembly until 2026-10-24 (docs/hidden-code.md). The file name is ours: no string in the
+// the other one shows nothing either way, so it is one file as far as the layout shows. The file name is ours: no string in the
 // overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned
 // for each of its functions (tools/compiler_assignments.json).
 #include "ctx.h"

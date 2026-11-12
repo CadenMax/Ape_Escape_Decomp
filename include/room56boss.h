@@ -247,7 +247,7 @@ typedef struct Room56BossFloorPiece {
     s16 home[4];            // 0x24 start position (InitFloorPieces copies 8 bytes from D_801443B0_floorPieceHomes)
 } Room56BossFloorPiece;
 
-// Room56BossDrone.state. Watched in the game (2026-10-09 round 3 R2): DronesAppear, then 1 -> 2 -> 3 and the drones
+// Room56BossDrone.state. Seen in game: DronesAppear, then 1 -> 2 -> 3 and the drones
 // hover at the room sides; DronesAttack, then 4 -> 5 -> 6 with a beam aimed at Spike. Code-proof: 1 is set only by
 // SpecterLand_Room56Boss_DronesAppear_8013F930 and 4 only by DronesAttack_8013F964, 5 spawns zaps for 0x50 frames
 // and leaves through FireBeam into 6, which returns to 3. 2 stays a number.
@@ -258,19 +258,13 @@ typedef struct Room56BossFloorPiece {
 #define ROOM56_DRONE_STATE_FIRED 6
 
 // Room56BossCtl.state in phase 1 only (phase 2 reuses the numbers; these names are applied in the phase-1 functions
-// and the phase-1 half of the camera hook). Watched in the game, round 19 (experiments/runtime/evidence/
-// exp-r19-r56-camswing, camera held on the boss; the fight started by calling SpecterLand_Room56Boss_StartFight_80140A20
-// once; Spike placed at (0, -12288, 2560) and, in states 10 / 11, 160 in front of the lowered arm's tip every 20 frames
-// with a Stun Club swing every 8; cookies held at 5): 0 the body stands still between attacks; 4 an arm fires pink beams down at the floor; 10 that arm then stays
-// lowered with a ring at its tip; 6 an arm is raised with blue-green zaps round its tip; 7 white shots fly up off it,
-// and the green-ringed landing marks of the mortars follow. 1 and 2 (both a flash ring at the body), 3 (both arms
-// raised), 8 and 11 (the arm back up) were seen but not told apart and stay numbers.
-// Round 20 (Spike freed from the scene's leave-stage mode by RAM writes: Game.playerMode, inputLock and freezeFlags 0,
-// Player.state 0; placed at (0, -12288, 2560), StartFight called once, then in states 10 / 11 Spike placed 200 in front
-// of the lowered arm's tip every 12 frames with a Stun Club swing every 8; camera held on the boss, cookies held at 5): 12 a blast at
-// the struck arm tip, hp 2 -> 1, then back to 0 (evidence/exp-r20-r56-free, both arms); with both arms at hp 1 (poked
-// 2 -> 1 at the start of exp-r20-r56-hp1, the hp the first real hits leave), the last hit drops the arm, 13 the armless body stands with sparks at both shoulder stumps while the arm lands, 14 the
-// body's outer pieces fly off in a blast, then phase 2 starts (evidence/exp-r20-r56-hp1).
+// and the phase-1 half of the camera hook). Seen in game: 0 the body stands still between attacks; 4 an arm fires pink
+// beams down at the floor; 10 that arm then stays lowered with a ring at its tip; 6 an arm is raised with blue-green
+// zaps round its tip; 7 white shots fly up off it, and the green-ringed landing marks of the mortars follow. 1 and 2
+// (both a flash ring at the body), 3 (both arms raised), 8 and 11 (the arm back up) were seen but not told apart and
+// stay numbers. Hitting the lowered arm's tip with the Stun Club: 12 a blast at the struck arm tip, hp 2 -> 1, then
+// back to 0; with both arms at hp 1 the last hit drops the arm, 13 the armless body stands with sparks at both shoulder
+// stumps while the arm lands, 14 the body's outer pieces fly off in a blast, then phase 2 starts.
 #define ROOM56_BOSS_STATE_IDLE 0
 #define ROOM56_BOSS_STATE_BEAMS 4
 #define ROOM56_BOSS_STATE_MORTAR_CHARGE 6
@@ -281,15 +275,11 @@ typedef struct Room56BossFloorPiece {
 #define ROOM56_BOSS_STATE_BODY_BREAKS 0xE
 
 // Room56BossCtl.state in phase 2 (SpecterLand_Room56Boss_UpdatePhase2_80142C40 and the phase-2 half of the camera hook
-// only). Watched in the game, round 20 (set up as phase 1's round 20 above; in state 5 Spike placed 200 in front of the
-// core every 12 frames with a Stun Club swing every 8; camera held on the boss, cookies held at 5): 2 the body flashes pink and a beam strikes the floor
-// section Spike stands on (evidence/exp-r20-r56-hp1); 5 the chest hatch is open and the white core shows (exp-r20-r56-hp1);
-// 7 a Stun Club hit on the open core: the body flashes red in a ring blast, hp 3 -> 2 (exp-r20-r56-p2, Spike placed at
-// the core's height); from hp 1 (exp-r20-r56-p2death: the body's hp poked 3 -> 1 on a scene saved at phase 2's start,
-// StartFight not called, Spike moved to the centre of an intact floor section whenever his own broke;
-// exp-r20-r56-p2 reaches hp 1 without a poke of the body's hp, its arms poked 2 -> 1 in phase 1 as in -hp1) the last hit gives 8 blasts over the body while the drones explode, 9 a white screen
-// flash and the body gone, 10 the empty room, where the update returns at once (exp-r20-r56-p2death). 0, 1, 3, 4 and 6
-// (the body standing between attacks) were seen but not told apart and stay numbers.
+// only). Seen in game: 2 the body flashes pink and a beam strikes the floor section Spike stands on; 5 the chest hatch
+// is open and the white core shows; 7 a Stun Club hit on the open core: the body flashes red in a ring blast, hp 3 -> 2;
+// from hp 1 the last hit gives 8 blasts over the body while the drones explode, 9 a white screen flash and the body
+// gone, 10 the empty room, where the update returns at once. 0, 1, 3, 4 and 6 (the body standing between attacks) were
+// seen but not told apart and stay numbers.
 #define ROOM56_BOSS_P2_STATE_BEAM 2
 #define ROOM56_BOSS_P2_STATE_CORE_OPEN 5
 #define ROOM56_BOSS_P2_STATE_CORE_HIT 7

@@ -234,7 +234,7 @@ s32 Gfx_InitBuffers_8005D00C(void) {
 // Starts a transition: stores `mode` as the exit reason D_800EC410_game+0x8134 and
 // runs its setup. The in-game loop (Game_InGame_8005BF90) keeps running until
 // the transition completes, then maps the reason to the next game mode.
-// Reasons seen in PCSX-Redux or followed through the code (docs/game-modes.md):
+// Reasons seen in game or followed through the code (docs/game-modes.md):
 //   1 enter a room, 3 playing, 7 leave to the level select (Time Station pad,
 //   pause QUIT), 0x13 -> 0x14 -> 8 reached the stage exit/goal, 10 death
 //   (takes a life; at 0 lives -> 9, game over), 0xB respawn, 0x18/0x19 stage

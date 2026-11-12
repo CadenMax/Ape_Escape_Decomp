@@ -23,8 +23,8 @@ s32 RoomObj_ContainsPointMargin_80094410(RoomObj *b, Vec3i *p, s16 mx, s16 mz);
 
 // ---- Push box ------------------------------------------------------------
 
-// Was Bumper_Init. In game (in-game check 2026-10-08) the paired update (PushBox_Update_80093868 below) carries Spike
-// along through its box at about twice walking speed with the stick released (in the stub run he stops), so
+// Was Bumper_Init. In game the paired update (PushBox_Update_80093868 below) carries Spike along through its box at
+// about twice walking speed with the stick released (with the update stubbed he stops), so
 // the object pushes, it does not bounce him back.
 // Mechanism fields as PushBox_Init_80093820 and PushBox_Update_80093868 use them:
 //   state: 0 waiting, 1 pushed
@@ -86,7 +86,7 @@ s32 Mechanism_PushDirInBox_80093928(s16 axis, RoomObj *box, SVECTOR *dir) {
 
 // ---- Bouncer -------------------------------------------------------------
 
-// Was Trampoline_Init. In game (room 0x07, in-game check 2026-10-08) the object is a red shelf-shaped mushroom
+// Was Trampoline_Init. In game (room 0x07) the object is a red shelf-shaped mushroom
 // on a tree trunk; landing on it throws Spike up (y -512 -> -1567) and he bounces again on the next landing.
 s32 Bouncer_Init_800939FC(Mechanism *e) {
     RoomObj *obj;

@@ -9,8 +9,7 @@
 // main(): Crt0_Start_801075F4 jumps here, and like any GCC main it first calls __main (Gcc_main_80107628). The three
 // game objects are locals of this frame (pad at sp+0x30, display at sp+0xA8, the 0x85F4-byte game at sp+0x218). It
 // runs the frame loop until pad 1 holds START or SELECT (0x900), then destroys the objects (flag 2), stops the four
-// root counters and the callbacks (docs/banana.md). The disassembly carried it as data words until 2026-10-24
-// (docs/hidden-code.md).
+// root counters and the callbacks (docs/banana.md).
 s32 Banana_Main_80100DB8(void) {
     BananaPad pad;
     BananaDisp disp;

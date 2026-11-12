@@ -378,7 +378,7 @@ extern void __builtin_delete(void *);
 #endif
 
 // BananaDancer.move (Banana_DancerSetMove_80104234): in the game, moves 1, 2, 3 lifted the left foot, lifted the right
-// foot and jumped (verified.tsv mini3 80104234, game; foot 0 / foot 1 are the foot0 / foot1 fields).
+// foot and jumped (seen in game; foot 0 / foot 1 are the foot0 / foot1 fields).
 #define BANANA_MOVE_LIFT_FOOT0 1
 #define BANANA_MOVE_LIFT_FOOT1 2
 #define BANANA_MOVE_JUMP 3
@@ -388,24 +388,20 @@ extern void __builtin_delete(void *);
 #define BANANA_MATCH_POS 0x1
 #define BANANA_MATCH_MOVE 0x4
 
-// BananaArmInput.state / prev: state 1 is the shake (in the game, the pom-pom jitters when the shake timer runs out,
-// verified.tsv mini3 80118CD8 / 80103064, game). Round 19 drove the left stick (bytes held at Banana_DancerControl
-// entry, experiments/runtime/evidence/exp-r19-mini3-arm): moved off centre it goes to 4, and while it is turned
-// round in a circle the state is 3 for clockwise turns (right, down, left, up; raw y 0 = up) and 2 for
-// counter-clockwise ones; held still it shakes (1) and returns to 0.
+// BananaArmInput.state / prev: state 1 is the shake (in the game, the pom-pom jitters when the shake timer runs out).
+// Seen in game with the left stick driven: moved off centre it goes to 4, and while it is turned round in a circle the
+// state is 3 for clockwise turns (right, down, left, up; raw y 0 = up) and 2 for counter-clockwise ones; held still it
+// shakes (1) and returns to 0.
 #define BANANA_ARM_INPUT_SHAKE 1
 #define BANANA_ARM_INPUT_TURN_CCW 2
 #define BANANA_ARM_INPUT_TURN_CW 3
 #define BANANA_ARM_INPUT_MOVE 4
 
-// BananaGameHi.subState in Banana_GamePlay_8010572C (round 24): 1 picks a pattern, 2 drives dancers 0 and 1 through
-// it, 3 sets up the pad turn and 4 scores the player's dancer step by step with Banana_GameScoreStep_80105DC0 (from the
-// code; 0 runs case 1's code). Recorded once per VSync from the mini3-play scene (saved in round 6's setup: main's file
-// table pointed at MINI3.EXE and Banana_ReadFile patched to hand back stand-in textures, docs/banana.md), with no pad
-// input and no RAM writes in the run (experiments/runtime/evidence/exp-r24-ban-play, ticks 1-1600): 1 and 3 last 1 VSync each, 2 and 4 192 VSyncs each
-// (four steps, stepIndex 0-3, 48 VSyncs apart), in the order 4, 1, 2, 3, 4, 1, 2, ...; the recorded sum rose only at
-// the end of a step of 4 (340 to 440, 520, 600, 680 at ticks 820, 868, 916, 964), and the debug overlay on screen read
-// "SUM: 600" at 964.
+// BananaGameHi.subState in Banana_GamePlay_8010572C: 1 picks a pattern, 2 drives dancers 0 and 1 through it, 3 sets up
+// the pad turn and 4 scores the player's dancer step by step with Banana_GameScoreStep_80105DC0 (from the code; 0 runs
+// case 1's code). Seen in game with no pad input: 1 and 3 last 1 VSync each, 2 and 4 192 VSyncs each (four steps,
+// stepIndex 0-3, 48 VSyncs apart), in the order 4, 1, 2, 3, 4, 1, 2, ...; the sum rose only at the end of a step of 4,
+// matching the debug overlay's "SUM:".
 #define BANANA_PLAY_PICK_PATTERN 1
 #define BANANA_PLAY_SHOW_STEPS 2
 #define BANANA_PLAY_START_TURN 3

@@ -29,8 +29,8 @@ typedef struct Gadgets {
             s16 pad2E;
             u8 pad30[4];
             SVECTOR outer;          // 0x34 club point from model 9 vertex 8: the end farther from Spike, sweeping ~1.8x wider in a swing
-                                    //      (runtime evidence/exp-stunclub-ends.json.gz); trail lo point, hit spheres (Trail_Push, Gadget_SpawnHitSpheres)
-            SVECTOR inner;          // 0x3C club point from model 9 vertex 9: the end nearer Spike (same evidence); trail hi point
+                                    //      (seen in game); trail lo point, hit spheres (Trail_Push, Gadget_SpawnHitSpheres)
+            SVECTOR inner;          // 0x3C club point from model 9 vertex 9: the end nearer Spike (seen in game); trail hi point
             s16 spinHold;           // 0x44 5 at spin start (PlayerAct_ClubSpinStart), counts down; the spin continues while nonzero
             s16 unk46;
             s16 voice;              // 0x48 SE 0x3D voice while spinning (-1 = none)
@@ -95,7 +95,7 @@ typedef struct Gadgets {
     s16 cursorY;                // 0x96
     s16 ammoPanelX;             // 0x98 Slingshot ammo panel x: slides in by 10 a frame to 300, out as 2x + 10 until past 400 (Hud_DrawSlingshotAmmo_8008146C)
     s16 ammoCycleTimer;          // 0x9A 28 when the Slingshot ammo type cycles (Gadget_Switch), counted down by Hud_DrawSlingshotAmmo; nothing
-                                //      else reads it and forcing it changes no pixel (runtime evidence/exp-gadgets-ammocycletimer.json.gz)
+                                //      else reads it and forcing it changes no pixel (seen in game)
     s16 ammoPanelIn;            // 0x9C 1 slides the ammo panel in
     s16 unk9E;                  // 0x9E only the whole-block clears (Game_ResetActors_80010B50, DemoRoom_Main_80136000 in bns.0D9000) touch it; no other
                                 //      access in retail or the 1999 prototype

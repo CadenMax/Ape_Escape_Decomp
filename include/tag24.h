@@ -14,7 +14,7 @@
 // toolchain (native GCC 2.7.2 / 2.8.1, original PsyQ 4.1 / 4.3 / 4.4 CC1PSX) emits
 // lwl/swl for the SDK's `addr:24` bitfield -- that compiles to and/or masks, which
 // is what Screen_Darken_800469B0 (src/game/camera/camera.c) matches -- so the original code used some
-// hand-written form (a macro is assumed), and this is the form that reproduces it. Added 2026-09-15.
+// hand-written form (a macro is assumed), and this is the form that reproduces it.
 //
 // The operand kinds are fixed by two functions and cannot be changed freely:
 //   - getaddr24 takes the pointer in a REGISTER. With a memory operand GCC folds
@@ -31,11 +31,11 @@
 // primitive being linked in front of it; getaddr24 returns the address left-shifted
 // by 8, which is the representation setaddr24 stores.
 //
-// All three are `__asm__ volatile`. The stores were plain `__asm__` until
-// 2026-09-24, and that let sched2 move the NEXT statement's arithmetic (a call's
-// argument setup) up above the swl pair: bns.00E000 CardMenu_DrawSlotInfo_80138DD8 (202 words off)
-// and CardMenu_DrawSlotCursor_80139588 (200+) match only with volatile stores, and every function
-// already matched with this header rebuilt byte-identical with them (all images).
+// All three are `__asm__ volatile`. With plain `__asm__` stores sched2 moves the
+// NEXT statement's arithmetic (a call's argument setup) up above the swl pair:
+// bns.00E000 CardMenu_DrawSlotInfo_80138DD8 and CardMenu_DrawSlotCursor_80139588
+// match only with volatile stores, and every other user of this header is
+// byte-identical with them (all images).
 //
 #define getaddr24(p) ({ u32 _v; __asm__ volatile ("lwl %0, 2(%1)" : "=r"(_v) : "r"(p)); _v; })
 #define setaddr24(p, addr) __asm__ volatile ("swl %1, %0" : "=m"(((u8 *)(p))[2]) : "r"(addr), "r"(p))

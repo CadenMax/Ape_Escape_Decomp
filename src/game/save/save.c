@@ -843,7 +843,7 @@ s32 Room_RestoreStateOnEnter_800973C0(s32 room) {
 // Writes to *outCount how many of this room's monkeys (D_800E55C0_monkeys[8]) are in
 // state 2 or 3, and returns whether that count reaches the room's monkey count
 // D_800E00A0_roomMonkeyCounts[room - level's first room] (Archipelago labels this area "local lamp"). State 3 was seen
-// at the moment of a capture in PCSX-Redux (roaming monkeys read 4).
+// at the moment of a capture in game (roaming monkeys read 4).
 s32 Monkey_RoomCaughtCheck_80097534(s32 *outCount) {
     s32 count;
     s32 i;
@@ -864,7 +864,7 @@ s32 Monkey_RoomCaughtCheck_80097534(s32 *outCount) {
 
 // Was globalLamp_MonkeyDetect, after the Archipelago randomiser's labels for the two addresses it
 // patches inside this function (globalLamp_MonkeyDetect2/1 at +92 and +96: USA 0x80097560/64, PAL 0x80097640/44).
-// Renamed by the 2026-10-08 code audit for what the body does.
+// Renamed for what the body does.
 //
 // Loops every room in the level (D_800EC410_game.roomCount) x 8 monkey slots and counts those whose
 // state byte satisfies (u32)(state - 2) < 2, i.e. state 2 or 3: the live slots D_800E55C0_monkeys for
@@ -926,7 +926,7 @@ s16 Stage_EntryClearStatus_80097748(void) {
 }
 
 // True in timed stages: game mode 0x13 (time attack) or stage kind
-// D_800EC410_game+0x812A == 3 (Buzz Attack race; seen in PCSX-Redux, where the race
+// D_800EC410_game+0x812A == 3 (Buzz Attack race; seen in game, where the race
 // exited to results mode 0x19 and showed its clock). Callers include pause Retry,
 // the HUD clock, best-time saving and the results-mode choice in Game_InGame.
 s32 Stage_IsTimed_80097758(void) {

@@ -970,7 +970,7 @@ s32 Mechanism_WobbleOnHitInit_8013EFA0(Mechanism *self) {
     return 0;
 }
 
-// Zako_TriggerGenerator_80052D0C(1) arms the ZAKO generator (D_800E78A2_zakoGenTrigger); this overlay's types 0x3D and 0x45 decrement D_800E7860_zakoGen.live when they remove themselves (0x3D at the end of its emerge animation, 0x45 after its path); in room 0x29 (generator mode 3) the hit triggers Zako_Generator3, which spawns type 0x3D in pairs (seen in PCSX-Redux, in-game tests round 14).
+// Zako_TriggerGenerator_80052D0C(1) arms the ZAKO generator (D_800E78A2_zakoGenTrigger); this overlay's types 0x3D and 0x45 decrement D_800E7860_zakoGen.live when they remove themselves (0x3D at the end of its emerge animation, 0x45 after its path); in room 0x29 (generator mode 3) the hit triggers Zako_Generator3, which spawns type 0x3D in pairs (seen in game).
 s32 Mechanism_WobbleOnHitUpdate_8013EFB0(Mechanism *se) {
     MATRIX mtx;
     SVECTOR rot;
@@ -1426,7 +1426,7 @@ s32 Mechanism_BreakOnTriggerAltUpdate_8013FDC8(Mechanism *a) {
 //   unk8 (steps): the run ends when the box's unk32 step counter reaches steps * 2 + 1
 //   unkA (watchEntry): spawn entry whose count is compared with threshold
 //   unkC (threshold): count that starts the lowering
-//   unk14: non-zero starts it in state 2 (already lowered); room 0x2C's entry 3 is type 10, so Mechanism_SaveState_8005B150 saves it on exit and Mechanisms_RestoreStates_8005AF6C writes 1 here on re-entry before this init (seen in PCSX-Redux, in-game tests round 14)
+//   unk14: non-zero starts it in state 2 (already lowered); room 0x2C's entry 3 is type 10, so Mechanism_SaveState_8005B150 saves it on exit and Mechanisms_RestoreStates_8005AF6C writes 1 here on re-entry before this init (seen in game)
 int Mechanism_LowerOnCountInit_8013FEA4(Mechanism *task)
 {
     RoomObj *object = &D_800EC410_game.roomObjs[task->roomObj];
@@ -1557,7 +1557,7 @@ s32 GreatWall_RaiseTiltApply_8014019C(Mechanism *self) {
 // Mechanism fields as Mechanism_CountGrowInit_80140224 uses them:
 //   unk6 (holdTimer): hold countdown (state 1), zeroed at init
 //   unk8 (watchEntry): spawn entry whose count drives the growth
-//   unkA (threshold): count at which the scale stops and holds (the scale is clamped to it); Init also writes it into the watched entry's unk6, the slot Mechanism_TouchTurnerUpdate_80090ADC uses as its turn cap (turnMax); in room 0x2B the watched entries 6/7 are the TouchTurners, and entry 6's turn drives CountGrow 8 (seen in PCSX-Redux, in-game tests round 14)
+//   unkA (threshold): count at which the scale stops and holds (the scale is clamped to it); Init also writes it into the watched entry's unk6, the slot Mechanism_TouchTurnerUpdate_80090ADC uses as its turn cap (turnMax); in room 0x2B the watched entries 6/7 are the TouchTurners, and entry 6's turn drives CountGrow 8 (seen in game)
 //   unk12 (scale): current scale value passed to GreatWall_CountGrowApply
 //   unk14 (loopSE): Sound_PlayLooped handle for SE 0x7F, -1 = none
 int Mechanism_CountGrowInit_80140224(Mechanism *task)
@@ -1878,7 +1878,7 @@ s32 Mechanism_RevealSeqUpdate_801409C8(Thing *self) {
 // Mechanism fields as Mechanism_RotateBarInit_80140B58 uses them:
 //   unk6 (angle): model rotation, 0 / 0x400 / 0x800, +0x20 per frame while turning
 //   unk8 (dir): direction for RoomModel_RotateByDir (picks the rotation axis/sign)
-//   unkA: non-zero starts it already turned (state 2, angle 0x400); Mechanisms_RestoreStates_8005AF6C writes the saved state into it on re-entry (room 0x2B) (seen in PCSX-Redux, in-game tests round 14)
+//   unkA: non-zero starts it already turned (state 2, angle 0x400); Mechanisms_RestoreStates_8005AF6C writes the saved state into it on re-entry (room 0x2B) (seen in game)
 //   unkC (boxIds): room objects solid at angle 0 (high byte) and at 0x400 (low byte)
 //   unkE (touchIds1): pair of room objects (high/low byte) whose attack-shape hit (RoomObj.contact) starts the turn 0 -> 0x400
 //   unk10 (touchIds2): pair of room objects whose attack-shape hit starts the turn 0x400 -> 0x800

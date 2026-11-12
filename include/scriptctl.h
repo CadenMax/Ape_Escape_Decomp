@@ -36,7 +36,7 @@ typedef struct ScriptCtl {
     s16 targetToZ;          // 0x40
     s16 targetSteps;        // 0x42 ... and the frames left
     s32 wait;               // 0x44 script wait count (op 0x1C0 sets it, op 0x200 counts it down)
-    union {                 // per screen (runtime: experiments/runtime/evidence/exp-r15-S*.json.gz)
+    union {                 // per screen (seen in game)
         struct {
             s32 hideModels;     // 0x48 bit i: Results_UpdateModels skips model i (Results_SelectVoiceAndRank sets bits 0/1 in
                                 //      modes 0xC / 0x14 from progress bytes 4 / 5; with both set the girl and the professor

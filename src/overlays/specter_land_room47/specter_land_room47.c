@@ -1224,7 +1224,7 @@ void ZakoAI_Type39_CheckHit_8013F64C(Zako *actor)
 }
 
 // Was Exhaust. Called only in states 1 and 2, while the clown lies on its back (anim 3, when Spike can hit it): in
-// the running game it draws small yellow twinkles above its head, nothing from its rear (2026-10-09-ingame-tests-round4/S5-verdicts.tsv).
+// the running game it draws small yellow twinkles above its head, nothing from its rear.
 void ZakoAI_Type39_DownedSparkles_8013F6FC(Zako *z) {
     Vec3s pos;
     s32 phase;
@@ -1520,7 +1520,7 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
 // ---- Mechanisms -----------------------------------------------------------
 
 // Mechanism fields as Mechanism_FightCutscenesInit_80140264 uses them:
-//   unk8: start state: Init copies it to state; on room load Mechanisms_LoadSaveProgress_8005B338 writes it last, from progress byte 4 (seen in PCSX-Redux, in-game tests round 14)
+//   unk8: start state: Init copies it to state; on room load Mechanisms_LoadSaveProgress_8005B338 writes it last, from progress byte 4 (seen in game)
 s32 Mechanism_FightCutscenesInit_80140264(Mechanism *e) {
     e->unk6 = 0;
     e->state = e->unk8;
@@ -1593,7 +1593,7 @@ s32 Mechanism_BreakAwayInit_801403CC(Mechanism *e) {
     return 0;
 }
 
-// Breaks its room object away (debris, shake, rumble) when its entry is set to state 1; in the running game that happens when type 0x56 is defeated (ledger: 2026-10-08-ingame-tests-round2 L3, defeat56 records). Does nothing while entry 0 is in state 5 or gameMode is 0x13.
+// Breaks its room object away (debris, shake, rumble) when its entry is set to state 1; that happens when type 0x56 is defeated (seen in game). Does nothing while entry 0 is in state 5 or gameMode is 0x13.
 // State 2 instead restores its collision and model once Spike is near (0, -0xA00, 0xD00) at y >= -0xC2F.
 s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
     RoomObj *obj;

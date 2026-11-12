@@ -62,8 +62,8 @@ Bytes8 D_800A48D0_fadeTexSrcRect = { { 112, 3, 128, 0, 16, 0, 128, 0 } };
 MATRIX D_800E79C0_roomModelMats[32];
 u8 D_800A49C0_strRtModelOver[] = "RT Model Over!!\n";
 extern s16 D_800F4E84_hudLastDamage;
-extern s32 D_80154240_stageTriggerZoneCount; // not used by the code: declared for the name of this address (docs/naming.md)
-extern s32 D_80154000_loadBuf; // not used by the code: declared for the name of this address (docs/naming.md)
+extern s32 D_80154240_stageTriggerZoneCount; // not used by the code: declared for the name of this address
+extern s32 D_80154000_loadBuf; // not used by the code: declared for the name of this address
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 // Named by offset: specters_factory_rooms3b_3e (bns.07D000) reads D_800AE9D2_rand2 as (&D_800AE9D0_rand1)[1], the

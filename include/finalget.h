@@ -171,20 +171,14 @@ typedef struct FinalGetDebris {
 // src/overlays/final_get/final_get.c
 extern void FinalGet_BossStartFight_8013F370(void);
 
-// FinalGetCtl.state (FinalGet_SetBossState_8013F398) values watched in the game (verified.tsv bns.0BC000, level game).
-// Round 19 (experiments/runtime/evidence/exp-r19-fg-nat, exp-r19-fg-hit, exp-r19-fg-p2; fight set up as round 4's S4
-// fg-attack: room 0x57 re-entered through code patched to call Game_Transition 0xB on R1, the boss's init patched past
-// its beaten check, and round 4's code and data holds; cookies held at 5 in all three; in -p2 Spike placed 160 from the boss every 24 frames, the
-// Stun Club swung every 8): 1 hovers at its tower point (the only state in which a phase-1 hit counts); 2 a glow closes round it;
-// 3 it is gone (flash and rings, 30 frames) and moves to another point; 4 it glows in at the new point; 12 the camera
-// closes in and the shot leaves the boss in a flare; 13 the shot falls to the floor, the camera following it; 0x12 a
-// hit (forced contact test, hp 4 -> 3): explosion, then back to 1; 0x15 phase 2 on the floor, moving about, its
-// shield worn down while Spike stays near (exp-r19-fg-p2 reached phase 2 with phase 1's hp held at 1, the contact test
-// forced and Phase2Init's shield patched 0xF -> 1; the shield came back at 15 and wore down to 0 on its own, ticks
-// 923-1293); 0x16 a Stun Club hit with the shield down (hp 4 -> 3 at tick 1411, after that unpatched shield wore down;
-// the first, hp 5 -> 4, broke the patched one): explosion, then it stands still through 0x17-0x19 until the shield
-// comes back. 0xA and 0xE (before the charge, after the shot) and
-// 0x17-0x19 were seen but not told apart on screen: they stay numbers.
+// FinalGetCtl.state (FinalGet_SetBossState_8013F398) values, seen in game: 1 hovers at its tower point (the only state
+// in which a phase-1 hit counts); 2 a glow closes round it; 3 it is gone (flash and rings, 30 frames) and moves to
+// another point; 4 it glows in at the new point; 12 the camera closes in and the shot leaves the boss in a flare; 13
+// the shot falls to the floor, the camera following it; 0x12 a hit (seen with the contact test forced, hp 4 -> 3):
+// explosion, then back to 1; 0x15 phase 2 on the floor, moving about, its shield worn down while Spike stays near (the
+// shield comes back at 15 and wears down to 0 on its own); 0x16 a Stun Club hit with the shield down (hp 4 -> 3):
+// explosion, then it stands still through 0x17-0x19 until the shield comes back. 0xA and 0xE (before the charge, after
+// the shot) and 0x17-0x19 were seen but not told apart on screen: they stay numbers.
 #define FINALGET_BOSS_STATE_HOVER 0x01        // hovering at a tower point; phase-1 hits count only here
 #define FINALGET_BOSS_STATE_TELEPORT_OUT 0x02 // a glow closes round the boss
 #define FINALGET_BOSS_STATE_VANISHED 0x03     // gone (flash and rings), then moved to another point

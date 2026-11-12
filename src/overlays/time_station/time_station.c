@@ -68,7 +68,7 @@ s32 TimeStation_PadInit_8013DDDC(Mechanism *spawn) {
     return 0;
 }
 
-// Room 0x58 (SELECT1) pad (room object 0x15: Spike lands on floorObj 21 in PCSX-Redux, in-game tests round 11 Z0): standing on it while game.inputLock (0x815A) is not 0xB starts exit reason 7 (level select) and pins Spike in place during the fade.
+// Room 0x58 (SELECT1) pad (room object 0x15: Spike lands on floorObj 21, seen in game): standing on it while game.inputLock (0x815A) is not 0xB starts exit reason 7 (level select) and pins Spike in place during the fade.
 s32 TimeStation_LevelSelectPadUpdate_8013DE28(Mechanism *spawn) {
     u32 base = (u32)(&D_800EC410_game);
     Extra *hi = (Extra *)(base + 0x8000);

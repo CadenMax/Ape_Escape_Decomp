@@ -403,7 +403,7 @@ void ZakoAI_Type09_Init_8013DD5C(Zako *obj) {
 }
 
 // Lead, not proof: room 0x23's letter (message 28, PAL .bin 0x2A62AA / 0x2A62DE) says an ice column breaks if
-// something heavy is launched into it. Room 0x23 has three type 0x09 (zako slots 0-2 in build/runtime/room-23.state); its
+// something heavy is launched into it. Room 0x23 has three type 0x09 (zako slots 0-2, seen in game); its
 // five Breakables (objects 0x12-0x16, 0x400 tall) have unk8[0] = 1, so only contact codes (& 0xFF00) == 0x800
 // break them, and the crash sphere of ZakoAI_Type09_SlideUntilCrash_8013D5BC (Zako_AddHitSphereAttack800_8005838C) is attack 0x800.
 // It waits with a loop SE (0x70B3) until Spike is inside its area box, then chases him; state 5 swings a hit sphere ahead of it on anim 3 frames 24 and 37. A hit puts it into knockback (state 6), then SlideUntilCrash (state 7) until the ground 200 units ahead differs from homeY by more than 200 (a step up or a drop) or it leaves its area. Nothing in this overlay sets state 12, so 12, 13 and 17 (a 120-frame down time that resets life to 3) are not reached from here. In the punch state, a kind-6 contact on frames 25 and 38 (outside player states 0x1D0-0x210) spawns chunks, effect 0x112 and rings at D_800B4E48_playerBodyPoint.
@@ -1439,7 +1439,7 @@ s32 Mechanism_FallingFloorInit_801406E0(Mechanism *e) {
 // further than resetDist away (3D distance). In room 0x21 its 17 entries (delayFrames = 2, resetDist = 0x19CE-0x1D52, read
 // from a PCSX-Redux save state of room 0x21) sit in the room that has the letter at PAL .bin 0x2B9AF5 / 0x2B9B42 ("a bridge made of
 // ice ahead ... before the ice breaks under your feet"; message 62 = room 0x21's MessageObj entry 24); these entries
-// are that bridge: ice blocks over the water that drop away under Spike (seen in PCSX-Redux, in-game tests round 14).
+// are that bridge: ice blocks over the water that drop away under Spike (seen in game).
 // Mechanism fields as Mechanism_FallingFloorUpdate_80140730 uses them:
 //   unk8 (delayFrames): state 1 (stood on) lasts delayFrames + 1 frames before the drop
 //   unkA (fallAccel): added to the fall speed (unk6) per frame
@@ -1593,7 +1593,7 @@ s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
                 obj = Collision_AllocShape_80072280();
                 if (obj != 0) {
                     // the unit vector from the geyser base to Spike; nothing reads it during the eruption, which pushes
-                    // Spike without it, so it looks write-only (seen in PCSX-Redux, in-game tests round 14)
+                    // Spike without it, so it looks write-only (seen in game)
                     obj->dir = dir;
                     obj->x = ent->unk8;
                     obj->y = ent->unkA;

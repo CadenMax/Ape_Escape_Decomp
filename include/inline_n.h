@@ -7,7 +7,7 @@
  * original Ape Escape, almost certainly) used for GTE access, since GCC 2.7.2
  * has no built-in support for the GTE coprocessor. Used here so GTE-touching
  * functions read as named operations (gte_ldv0(...), gte_avsz3(), ...) instead
- * of bare-register inline asm. Added 2026-07-09.
+ * of bare-register inline asm.
  */
 
 /*

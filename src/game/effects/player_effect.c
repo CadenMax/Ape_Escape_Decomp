@@ -336,7 +336,7 @@ void Effect_UpdateLightColumn_8006B1C8(void) {
 }
 
 // Was Effect_BigBurst. Starts the light column at a point (in game, Jungle River: a tall blue-white column of
-// light rises from the type-0x19 platform for 0x10F frames; in-game check 2026-10-08, round 1 q4): 40 x effect 0x29, effect 0x112, 2 copies of ring template D_800B1D08_ringTemplate1, starts Effect_UpdateLightColumn_8006B1C8's 0x10F-frame timer, Camera_Shake(1), SE 0xA7.
+// light rises from the type-0x19 platform for 0x10F frames; seen in game): 40 x effect 0x29, effect 0x112, 2 copies of ring template D_800B1D08_ringTemplate1, starts Effect_UpdateLightColumn_8006B1C8's 0x10F-frame timer, Camera_Shake(1), SE 0xA7.
 void Effect_StartLightColumn_8006B37C(Bytes8 *pos) {
     s32 i;
 
@@ -432,7 +432,7 @@ void Player_SpawnGroundEffect_8006B710(void) {
 void PlayerScript_Empty_8006B764(void) {
 }
 
-// Script callback D_800B035C_playerScriptCallbacks[3] (also Player_Update): every other frame, effect 4 (the generic puff BNS overlays also use for shot trails and debris) behind the body centre (pos - move * 2, y - 0x20); in room 2 calls func_8013F0C0 instead. Player_Update calls it only while velSettled is 0, i.e. while Spike's speed is changing: in PCSX-Redux (run --watch exec:0x8006B76C) a run from standing in `fossil-field-idle` calls it at ticks 5 and 9 and never after, so it is a kick-up puff on acceleration, not footstep dust.
+// Script callback D_800B035C_playerScriptCallbacks[3] (also Player_Update): every other frame, effect 4 (the generic puff BNS overlays also use for shot trails and debris) behind the body centre (pos - move * 2, y - 0x20); in room 2 calls func_8013F0C0 instead. Player_Update calls it only while velSettled is 0, i.e. while Spike's speed is changing: in the running game a run from standing calls it twice early on and never after, so it is a kick-up puff on acceleration, not footstep dust.
 void Player_SpawnPuff_8006B76C(void) {
     SVECTOR effectPos;
     SVECTOR pos;
@@ -716,7 +716,7 @@ void Boat_UpdateSplashes_8006C018(void) {
 
 // ---- Hurt, jump, capture and warp ----------------------------------------
 
-// Ten effect 0x12 (the water effect of Player_UpdateWaterEffects and WaterNet_ShotUpdate_8007C72C) around Spike's body (random x/z within +-0x40, y - 0x80); in game a large pale white-blue cloud round Spike, not discrete bubbles (2026-10-09-ingame-tests-round3/R1-verdicts.tsv). Player_HandleContact, for the knockback in stateFlags class 0xC0 (state 0x4C; the ledger's swimhit run hit Spike while swimming, state 0x46 -> 0x4C).
+// Ten effect 0x12 (the water effect of Player_UpdateWaterEffects and WaterNet_ShotUpdate_8007C72C) around Spike's body (random x/z within +-0x40, y - 0x80); in game a large pale white-blue cloud round Spike, not discrete bubbles. Player_HandleContact, for the knockback in stateFlags class 0xC0 (state 0x4C; seen in game when Spike was hit while swimming, state 0x46 -> 0x4C).
 void Player_SpawnSwimKnockbackEffect_8006C264(void) {
     s32 i;
     Player *p;
@@ -736,7 +736,7 @@ void Player_SpawnSwimKnockbackEffect_8006C264(void) {
 }
 
 // Effect 0x10C at Spike's body point D_800B4E48_playerBodyPoint (posY - 0x80). Called only by Player_HandleContact, on a kind-11 hit (shape unk24 high byte not 0x6/0xA/0xB) whose shape flags & 0x3FFF are not 0x100.
-// Was Player_HitBurst. In game (in-game check, 2026-10-08-ingame-tests-round1/q2-verdicts.tsv) a bright white-yellow ball of light on Spike's back
+// Was Player_HitBurst. In game a bright white-yellow ball of light on Spike's back
 // that fades out over a few screenshots when he is hit; stubbed, it is gone.
 void Player_HitFlash_8006C320(void) {
     Effect_Spawn_80069918(0x10C, &D_800B4E48_playerBodyPoint);
@@ -1031,7 +1031,7 @@ void Player_WarpOutEffects_8006CC88(void) {
 // ---- Gadgets -------------------------------------------------------------
 
 // Effect 0x115 at Spike's body point D_800B4E48_playerBodyPoint pushed ahead by facing and motion, skipped in look / slingshot views. Gadget_Switch after a switch, and Gadget_SetShown_8007CD6C when the gadget's shown flag changes.
-// Was Player_GadgetPuff. In game (in-game check, 2026-10-08-ingame-tests-round1/q2-verdicts.tsv) it draws a soft white-green
+// Was Player_GadgetPuff. In game it draws a soft white-green
 // glow around Spike's whole body on a gadget switch; stubbed, the glow is gone and nothing else changes.
 void Player_GadgetSwitchGlow_8006CE40(void) {
     s16 pos[3];

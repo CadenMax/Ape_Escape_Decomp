@@ -47,13 +47,13 @@ typedef struct OtTagBuf {
 // for 1 and "COMPLETED" for 2 (PAL .bin 0x40E50AA / 0x40E50BF); the help text says a stage is
 // "completely cleared" when every monkey is caught (0x2BBFB7).
 // Game.arcadeGame values; each pad in Time Station room 0x5B sets one, and the game that
-// opens shows its own title screen (PCSX-Redux, 2026-10-01)
+// opens shows its own title screen (seen in game)
 #define ARCADE_SKI_KIDZ_RACING 0    // MINI1, exit reason 21, "SKI KIDZ RACING" title
 #define ARCADE_SPECTER_BOXING 1     // MINI2, exit reason 21, "SPECTER BOXING" title
 #define ARCADE_GALAXY_MONKEY 2      // bns.0C4800, exit reason 30 -> game mode 0x21, "GALAXY MONKEY" title
 
 // Game modes: Game.gameMode, the index into D_800AFB10_modeTable {handler, overlay file} that Game_Main_8005BDE0
-// runs. Names from the mode table's handlers and what each mode was seen doing in PCSX-Redux (docs/game-modes.md,
+// runs. Names from the mode table's handlers and what each mode was seen doing in game (docs/game-modes.md,
 // the rows marked there). Modes 1 (a second boot entry), 4 (an empty stub) and 0x22 (in-game, reached only from the
 // title's dead debug exit) have no name.
 #define GAME_MODE_BOOT 0x00                 // Boot_Main_80136000 (bns.007000), the mode after reset
@@ -144,14 +144,12 @@ typedef struct OtTagBuf {
                                         //      in its stage 0x21 -> cutscene 2 (TITLE)
 #define TRANSITION_DEMO_ABORT 0x22      // a button pressed during the attract demo -> GAME_MODE_TITLE
 
-// Game.transitionKind. 1 was watched in PCSX-Redux (docs/backlog.md, 2026-09-30): a stage started from the level
-// select runs kind 1, its timer 0x30 counting down while the picture fades in from black. 0 by the code: Transition_Update
-// does nothing for it and every finished transition stores it. 2, 3 and 4 seen on 2026-11-08 (Game.transitionKind recorded,
-// experiments/runtime/verify/2026-11-08-constants-round17/T0-transition-kinds.json): 4 after a door, with Spike placed and
-// held on a door zone (TRANSITION_DOOR_ENTERED; the timer went 23 -> 1 over 45 VSyncs, then kind 0; the wipe,
-// Transition_DrawWipe_80079F2C, is from the code); 2 going to the level select and 3 going to a respawn, both started by a
-// direct call of Game_Transition_8005D130 (7 and 0xB): the timer counted 1 -> 47 over 94 VSyncs, then kind 0 (no
-// screenshots; the fade is from the code, and so is 3 unloading the sound before the screen is cleared).
+// Game.transitionKind. 1 seen in game: a stage started from the level select runs kind 1, its timer 0x30 counting down
+// while the picture fades in from black. 0 from the code: Transition_Update does nothing for it and every finished
+// transition stores it. 2, 3 and 4 seen in game: 4 after a door (TRANSITION_DOOR_ENTERED; the timer went 23 -> 1 over
+// 45 VSyncs, then kind 0; the wipe, Transition_DrawWipe_80079F2C, is from the code); 2 going to the level select and 3
+// going to a respawn (Game_Transition_8005D130 codes 7 and 0xB): the timer counted 1 -> 47 over 94 VSyncs, then kind 0
+// (the fade is from the code, and so is 3 unloading the sound before the screen is cleared).
 #define TRANSITION_KIND_NONE 0
 #define TRANSITION_KIND_FADE_IN 1
 #define TRANSITION_KIND_FADE_OUT 2
@@ -198,12 +196,12 @@ typedef struct Game {
     } transitionReq;                // 0x8134 the last Game_Transition_8005D130 request code, which Game_InGame then acts on: entry codes
 
                                     //        (1 stage start, 2 room entered), 3 playing, door/exit/death codes. Only Game_Transition writes it
-                                    //        (runtime evidence/exp-game-exitreason-writers.json.gz). Read as a byte or a halfword
+                                    //        (seen in game). Read as a byte or a halfword
     u16 clearStatus;            // 0x8136 level clear status (CLEAR_STATUS_*): 0 not cleared, 1 CLEARED, 2 COMPLETED (D_800DFD30_stageStatus[level]). In Stage_UpdateClearStatus_80097CDC's default case 1 = required monkeys caught and 2 = every monkey caught; levels 0x11, 0x16 and 0x18-0x1D give 1 without the required monkeys, and level 0x1E always gives 2
-    u16 transitionKind;             // 0x8138 transition kind (1-4), set by Game_Transition, run by Transition_Update. Verified in PCSX-Redux: kind 1 = fade in from black when a stage starts (timer 0x30 counting down one per game frame)
+    u16 transitionKind;             // 0x8138 transition kind (1-4), set by Game_Transition, run by Transition_Update. Seen in game: kind 1 = fade in from black when a stage starts (timer 0x30 counting down one per game frame)
     s16 transitionTimer;            // 0x813A transition timer
     u16 savedBufIdx;                // 0x813C bufIdx saved during a transition
-    u16 showCurBufOnce;                    // 0x813E Game_Transition reason 6 sets 1 with savedBufIdx = bufIdx; Game_InGame shows db[bufIdx] once and clears it, then db[savedBufIdx] (backlog #11)
+    u16 showCurBufOnce;                    // 0x813E Game_Transition reason 6 sets 1 with savedBufIdx = bufIdx; Game_InGame shows db[bufIdx] once and clears it, then db[savedBufIdx]
     u8 vibration;               // 0x8140 vibration option (1 = on)
     u8 remoteVib;               // 0x8141 debug OPTION MENU "Remote VIB" toggle; nothing else reads it
     u16 stereo;                 // 0x8142 sound output option (1 = stereo, 0 = mono)
@@ -219,12 +217,12 @@ typedef struct Game {
     u16 gameOvers;              // 0x8160 game-over count, saturating at 0xFF, kept in the save
     u16 cutscene;                   // 0x8162 scene for mode 0x1A
     u16 demoIdx;                    // 0x8164 attract demo
-    u16 arcadeGame;                 // 0x8166 arcade game (ARCADE_*): set by the room 0x5B pads in the Time Station overlay (bns.0C3000), which also start exit reason 21 (0 / 1) or 30 (2). Verified in PCSX-Redux 2026-10-01 from the title screens each pad opens
+    u16 arcadeGame;                 // 0x8166 arcade game (ARCADE_*): set by the room 0x5B pads in the Time Station overlay (bns.0C3000), which also start exit reason 21 (0 / 1) or 30 (2). Seen in game from the title screens each pad opens
     u16 zakoKills;              // 0x8168 ZAKO kills in the level (read by Mechanism_ZakoKillTriggerUpdate_8013D8A8)
     s16 monkeyBookStageIdx;     // 0x816A the Monkey Book's level index (D_801391BA_stageIdx, into its D_80139200_stageOrder) stored when the book closes; 0 on a new game; no reader found
     s16 libCryptFailed;         // 0x816C 1 when the LibCrypt key-sector check fails; the title menu then ignores input
     s16 monkeysCaught;              // 0x816E this stage
-    s16 energyChips;                // 0x8170 Energy Chips collected; items 3/5 add 1/5 (Item_Collect_80078A78), 100 give a life. Named "Energy Chips" in the game help text (PAL .bin 0x2BA44B); verified in PCSX-Redux: pickups raise it by 1 and 5 and the HUD chip counter shows it
+    s16 energyChips;                // 0x8170 Energy Chips collected; items 3/5 add 1/5 (Item_Collect_80078A78), 100 give a life. Named "Energy Chips" in the game help text (PAL .bin 0x2BA44B); seen in game: pickups raise it by 1 and 5 and the HUD chip counter shows it
     s16 coins;                  // 0x8172 coins collected, capped at 60 (Item_Collect item 4). The game's help text: Specter Coins "open up the mini games" (PAL .bin 0x2BB686); the link to this counter is not tied by code
     u8 savedMonkeyStates[8];        // 0x8174 copied back to D_800E55C0_monkeys[i].state
     u8 pad817C[0x10];               // 0x817C no access in retail; the 1999 prototype has the same 16 bytes between
@@ -236,8 +234,8 @@ typedef struct Game {
     struct StageSection2 *unk8194;  // 0x8194 the stage-file section at 0x80154000 + [0x801544CC], stored by Stage_EnterRoom_80096794; no reader
     s32 unk8198;                    // 0x8198 no access in retail or the 1999 prototype
     struct RoomFileHdr *roomHeader; // 0x819C the current room's header: 0x80154000 + entry 3 of the room file's table, set on every
-                                    //        Room_Enter; its flag word differs between rooms of one level (runtime
-                                    //        evidence/exp-game-levelheader-per-room.json.gz)
+                                    //        Room_Enter; its flag word differs between rooms of one level (seen in
+                                    //        game)
     void *roomMap;                  // 0x81A0 room map header (w, h, n, data)
     u8 *playerModel;            // 0x81A4 Spike's model in the player data file (0x80103000)
     s32 playerAnim;                 // 0x81A8 Spike's animation data
@@ -250,12 +248,12 @@ typedef struct Game {
     s32 *monkeyAttachModelTable;    // 0x820C monkey-attach model offset table in the player data file (count, then offsets; Player_Init hdr[8]); bound to D_800F46F0_monkeyAttachModels[]
     void *floorNodes;           // 0x8210 floor nodes of the room map (20 bytes: y, height, box, next, shape), chained from floorGrid cells
     struct RoomObj *roomObjs;       // 0x8214 roomObjCount entries
-    s16 *floorGrid;             // 0x8218 grid of starting floor-node indices; read only by Ground_FindFloor_8004D8E0 and Ground_FindNode_8004F708 (runtime: experiments/runtime/evidence/audit-runtime-a.tsv)
+    s16 *floorGrid;             // 0x8218 grid of starting floor-node indices; read only by Ground_FindFloor_8004D8E0 and Ground_FindNode_8004F708 (seen in game)
     struct PathNode *pathNodes;     // 0x821C
     struct LinkNode *links;         // 0x8220
     void *mechanismGroups;            // 0x8224 room-file section 4: groups of the room's mechanism table, {count, unk2, first}; read only by
-                                    //        the Mechanisms_* functions, written by Room_Enter (runtime evidence/exp-game-spawngroups-readers.json.gz)
-    struct Mechanism *mechanisms; // 0x8228 the entries the groups index; each is passed to its mechanism's init and update fn (same evidence)
+                                    //        the Mechanisms_* functions, written by Room_Enter (seen in game)
+    struct Mechanism *mechanisms; // 0x8228 the entries the groups index; each is passed to its mechanism's init and update fn (seen in game)
     void *modelTable;               // 0x822C
     struct ModelPlacement *modelPlacements; // 0x8230 {u16 model, rot, x, y, z, pad} x modelCount
     void *soundFile;            // 0x8234 the stage sound file at 0x80146000 (its offsets +0x14-+0x24 are relocated; +0x20/+0x14 and +0x24/+0x18 are opened as banks, +0x1C is bgmSeq)
@@ -269,7 +267,7 @@ typedef struct Game {
     void *itemData;                 // 0x8250 the room's .ITM file
     void *effData;                  // 0x8254 room-file section 9 (Room_Enter): when present a list tagged ".EFF" (count, then 16-byte
                                     //        {x, y, z, reload} points) that the drip/drop mechanism inits read; otherwise it points at the file base
-                                    //        (runtime evidence/exp-game-effdata.json.gz)
+                                    //        (seen in game)
     void *cameraData;               // 0x8258 -> D_800E6990_cameraCtl
     struct CameraTable *cameraTable; // 0x825C 0x80102800
     SVECTOR cameraEye;              // 0x8260 D_800F4670_cameraEye
@@ -296,12 +294,12 @@ typedef struct Game {
     u16 unk82C0;                    // 0x82C0 set 0 by Room_Enter_80031B80; nothing reads it
     u16 debugText;              // 0x82C2 debug text enable: DebugText_Printf is silent while 0; DebugText_PrintfForced / DebugMenu_Run force 1; some overlays OR in 2
     s32 pad82C4;                // 0x82C4 no access in retail or the 1999 prototype, whose Game has these bytes too
-    Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4_monColorByRoom[room % 9] (room id) into it; no gameplay reader (backlog #22)
-    u8 colTest[6];                  // 0x82CC debug "COLTEST" window bytes TYPE/LEVEL/SPEC/DOWN/HBAK/RAD (DebugMenu_SetupColTest, alias D_800F46DC_colTest); no gameplay reader (backlog #22)
+    Bytes4 monColor;                // 0x82C8 debug "MON COL" window R/G/B (DebugMenu_SetupMonColor, alias D_800F46D8_monColor; DebugMenu_DrawColorSwatch draws it); Room_Enter copies D_800AE9F4_monColorByRoom[room % 9] (room id) into it; no gameplay reader
+    u8 colTest[6];                  // 0x82CC debug "COLTEST" window bytes TYPE/LEVEL/SPEC/DOWN/HBAK/RAD (DebugMenu_SetupColTest, alias D_800F46DC_colTest); no gameplay reader
     u8 pad82D2[2];                  // 0x82D2 no access in retail or the 1999 prototype, whose Game has these bytes too
     s8 selEra;                      // 0x82D4 level-select row cursor: each row of up to 3 levels has an on-screen title, e.g.
-                                    //        "Prehistoric Era", "Ice age", "Dimension" (PCSX-Redux screenshots with the cursor
-                                    //        written; experiments/runtime/evidence/exp-levelselect-row-titles.json.gz)
+                                    //        "Prehistoric Era", "Ice age", "Dimension" (seen in game with the
+                                    //        cursor written)
     s8 selStage;                    // 0x82D5
     u8 selAdvance;              // 0x82D6 1 = level select presses Right once on entry (moves the cursor to the next level), then clears it; set by the results screen
     s32 lastIdleAnim;           // 0x82D8 last idle animation variant (0-7) Spike played; the next pick skips it

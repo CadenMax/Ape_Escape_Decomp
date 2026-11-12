@@ -492,11 +492,11 @@ s32 Mechanism_TouchTurnerInit_80090A88(MechanismList *e) {
 
 // Mechanism update paired with Mechanism_TouchTurnerInit_80090A88: while the box is touched (contact >= 0) raises the rate by 0x60 (max 0xB4), else lets it fall back; accumulates it into turn (+0x16, capped at turnMax; readers include Mechanism_CountRiseUpdate_8008F61C (seen in room 0x15) and the Frozen Ocean and Specter's factory Mechanism_CountMoveUpdate (seen in rooms 0x1D, 0x3B, 0x3C), all in the running game) and turns up to four models unk8[1..4], 0x100 apart, about x or z by sub-type 0x37-0x3A.
 // It builds turn speed only while something touches its box; when released it keeps turning briefly, then winds
-// turn back to 0. Was TouchWheel. In game (room 0x2A, in-game check 2026-10-08) what moves as turn rises is a tall
+// turn back to 0. Was TouchWheel. In game (room 0x2A) what moves as turn rises is a tall
 // wooden structure that tips from upright to flat; the round spoked object beside it does not move. A help letter speaks
 // of a "round handle that looks like a big cogwheel" turned with the Stun Club and the right stick (PAL .bin 0x2BF6EC /
-// 0x2BF71D); it is room 0x2A's letter, message 72 (seen in PCSX-Redux, in-game tests round 14). Room 0x2A's entry turns models 0x2E-0x31 (46-49 in
-// the in-game run). Room 0x08's two (sub-types 0x37 / 0x3A) beside its "strange device ... Use the Stun Club to hit" letter (message 41, PAL .bin 0x2ADA08) are the room data's (entry 0: object 47, models 66-69; entry 1: object 48, models 62-65), updated every frame; touching object 47 turns only its own device (seen in PCSX-Redux, in-game tests round 14).
+// 0x2BF71D); it is room 0x2A's letter, message 72 (seen in game). Room 0x2A's entry turns models 0x2E-0x31 (46-49 in
+// the running game). Room 0x08's two (sub-types 0x37 / 0x3A) beside its "strange device ... Use the Stun Club to hit" letter (message 41, PAL .bin 0x2ADA08) are the room data's (entry 0: object 47, models 66-69; entry 1: object 48, models 62-65), updated every frame; touching object 47 turns only its own device (seen in game).
 s32 Mechanism_TouchTurnerUpdate_80090ADC(MechanismList *e) {
     SVECTOR rot;
     RoomObj *obj;

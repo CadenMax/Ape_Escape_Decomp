@@ -4,10 +4,9 @@
 // Common Test range); 0xAC-0xC5 are the stage bank (bank 2), whose sounds change with the stage, so they stay numbers.
 //
 // No string or table names a sound, so an id is named after the one event that plays it, never after how it sounds.
-// An id is named only when every code site of it is in functions whose verified names agree on that event
-// (experiments/runtime/verified.tsv), and the name says only that; where it was also seen played by that event in the
-// running game the comment says so and cites the record (experiments/runtime/verify/2026-11-05-se-ids-round16/); a
-// bare "(game)" or "game" after a function is that function's own ledger level, not a sighting of the sound.
+// An id is named only when every code site of it is in functions whose names agree on that event, and the name says
+// only that; where it was also seen played by that event in the running game the comment says so. A bare "(game)"
+// or "game" after a function means that function's name was proven in the running game, not a sighting of the sound.
 // Ids played from unrelated places (the menu sounds 0x00-0x03, the hit, explosion and debris sounds) stay numbers;
 // docs/sound.md "Sound effect ids" lists what stays and why. The numbered names (SE_CAPTURE_n, SE_PROPELLER_n ...)
 // are sounds of one event told apart only by when they play.
@@ -16,11 +15,11 @@
 #define SEIDS_H
 
 // ---- Spike and the stage ----------------------------------------------------------------------------------------
-// Seen: r16-E3-ta-countdown / r16-E3-race-countdown (Transition_StageStartUpdate_80095110, game): 0x06 twice in the
-// Time Attack record and three times in the race record, 60 VSyncs apart, then 0x07 once 60 VSyncs later.
+// Seen in game (Transition_StageStartUpdate_80095110, game): 0x06 twice at the Time Attack start and three times at
+// the race start, 60 VSyncs apart, then 0x07 once 60 VSyncs later.
 #define SE_COUNTDOWN_TICK 0x06      // each step of the race / Time Attack start countdown
 #define SE_COUNTDOWN_END 0x07       // the countdown's end (with Countdown_SetDigit_80098410(1), from the code)
-// Seen: r16-E0-ff-buttons, Spike's state script plays it on the jump take-off (state 8); the code site is
+// Seen in game: Spike's state script plays it on the jump take-off (state 8); the code site is
 // Monkey_StartJump_80035A9C (stage kinds 3 / 6 / 8 and room 0x46).
 #define SE_JUMP 0x11
 // PlayerAct_Land_800667D0 (a landing with moveY >= 0x21) and Monkey_StartJump_80035A9C (queued for the last frame
@@ -44,9 +43,9 @@
 #define SE_MISSILE_LAUNCH 0x4C      // EnemyShot_Spawn_80059324, enemy shot type 6 (D_800AF8E0_missileLaunchProfiles)
 
 // ---- Gadgets -------------------------------------------------------------------------------------------------------
-// Monkey Radar loops (Radar_UpdateGadget_80099E50, Gadget_StopSounds_8007A1E0). Seen: r16-E3-radar-aim, radar in hand in
-// Fossil Field: the right stick held up started 0x26, held down stopped it and started 0x25, released stopped 0x25. The
-// signal-strength test and the pitch are from the code (the record has no strength column).
+// Monkey Radar loops (Radar_UpdateGadget_80099E50, Gadget_StopSounds_8007A1E0). Seen in game, radar in hand in Fossil
+// Field: the right stick held up started 0x26, held down stopped it and started 0x25, released stopped 0x25. The
+// signal-strength test and the pitch are from the code.
 #define SE_RADAR_SIGNAL 0x26        // aimed with Radar_SignalStrength_8009A284 > 0; its pitch follows the strength
 #define SE_RADAR_NO_SIGNAL 0x25     // aimed with no signal
 #define SE_STUN_CLUB 0x3D           // StunClub_Update_8009A8E0 loop, player states 0x8A-0x8D with the club in hand
@@ -58,10 +57,10 @@
 #define SE_RC_CAR_ENGINE_STOP 0x17  // RCCar_EngineSound_80072A74, when the car stands still and the engine loop is stopped
 
 // ---- Monkeys -----------------------------------------------------------------------------------------------------
-// Seen: r16-E1-radar-buttons, Monkey_StartJump queues it and Monkeys_UpdateVoiceQueue_800337E4 plays it (Fossil Field).
+// Seen in game: Monkey_StartJump queues it and Monkeys_UpdateVoiceQueue_800337E4 plays it (Fossil Field).
 #define SE_MONKEY_JUMP 0x44         // Monkey_StartJump_80035A9C (outside stage kinds 3 / 6 / 8 and room 0x46), Monkey_StartJumpPhased_80036984
 #define SE_MONKEY_THROW 0x49        // Monkey_ThrowRunning_800342BC, Monkey_ThrowCoconut_8003442C
-// Monkey_LookVoice_80035770 (game; 0x56 seen queued and played, 2026-10-08-ingame-tests-round1/q1-verdicts.tsv), by
+// Monkey_LookVoice_80035770 (game; 0x56 seen queued and played), by
 // MonParams.variant.
 #define SE_MONKEY_LOOK_40 0x55      // variants 0x40 and 0xC0
 #define SE_MONKEY_LOOK 0x56         // the other variants

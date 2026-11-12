@@ -55,8 +55,8 @@ extern s32 D_8013F2B0_pocketScreen;
 // Memory card menu states: D_8013AF7E_state, CardMenu_SetState_8013784C and CardMenu_PocketSetState_8013CD3C.
 // Each state selects its own message rows: CardMenu_DrawStateMessages_8014019C draws
 // D_801404A0_messages[D_80141970_stateMessages[state]] (card_draw.c), so a state is named after the text it shows,
-// decoded from the overlay (glyph byte + 0x31). Where two states share a message, or show none, the name is code-proof:
-// it comes from the handler the state runs (names in experiments/runtime/verified.tsv, bns.00E000): CHECKING / FILE_SCREEN /
+// decoded from the overlay (glyph byte + 0x31). Where two states share a message, or show none, the name is from the
+// code: it comes from the handler the state runs (bns.00E000): CHECKING / FILE_SCREEN /
 // NAME_ENTRY / POCKET_CHECKING / POCKET_TRANSFER_SCREEN / POCKET_LOAD_DONE draw a screen instead of a message;
 // SAVE_CHECK / SAVE_WRITE / RENAME_WRITE all show "Saving..." and run CardMenu_OnSaveCheck / OnSaveWrite /
 // OnRenameWrite; POCKET_NO_CARD and POCKET_NOT_POCKETSTATION show the same rows and differ by the PocketStation type

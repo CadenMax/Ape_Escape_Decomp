@@ -1336,7 +1336,7 @@ s32 Mechanism_HitBreakInit_8013FC2C(MechanismList *self) {
 // Breaking it winds down the linked Mechanism_SpinBar entry (mechanisms[targetEntry].unkA is the bar's speed) over 90 frames.
 // In room 0x1D this entry (4) has targetEntry = 5, the SpinBar entry; there the machine's panels tumble apart and the
 // bar's speed drops 10 -> 5 -> 4 -> 3 (seen in the running game). A letter's text at PAL .bin 0x2A7508 / 0x2A753D reads
-// "this machine is moving the Propeller", "destroy this hazardous thing"; it is room 0x1D's letter, message 30 (seen in PCSX-Redux, in-game tests round 14).
+// "this machine is moving the Propeller", "destroy this hazardous thing"; it is room 0x1D's letter, message 30 (seen in game).
 // MechanismList fields as Mechanism_HitBreakUpdate_8013FD2C uses them:
 //   unk6 (counter): state 0: frames touched (RoomObj.contact >= 0; not reset when contact stops), breaks when it exceeds contactLimit; state 1: frames since breaking, state 2 at 0x5B
 //   list[6] (targetEntry): spawn entry whose unkA (Mechanism_SpinBar speed) this drives: each frame of state 1 it is set to targetEntry - targetEntry * counter / 90 (the formula uses this index itself as the start value), then 0 when broken
@@ -1455,7 +1455,7 @@ s32 Mechanism_CountMoveInit_80140048(Mechanism *self) {
 //   unk10 (levelStepY): y offset per level: y = restY + levelStepY * level (added to y, which grows down; the sign is room data: +1 in room 0x1D, where the platforms go down, seen in the running game)
 //   unk12 (level): current level (follows the watched count, clamped to threshold, 0 = rest)
 //   unk14 (restY): the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
-//   unk16 (carryEntry): spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; Mechanism_SpinBarInit stores its model's posY in unk8 and its model in unkC, the layout read here; in room 0x1D entry 6 (platform object 33, model 73) carries entry 5, the SpinBar (model 74), and entries 7 / 8 carry nothing (seen in PCSX-Redux, in-game tests round 14)
+//   unk16 (carryEntry): spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; Mechanism_SpinBarInit stores its model's posY in unk8 and its model in unkC, the layout read here; in room 0x1D entry 6 (platform object 33, model 73) carries entry 5, the SpinBar (model 74), and entries 7 / 8 carry nothing (seen in game)
 s32 Mechanism_CountMoveUpdate_801400C4(Mechanism *p) {
     RoomObj *sp;
     Mechanism *ep;
@@ -1584,8 +1584,8 @@ s32 Mechanism_SpinBarInit_8014039C(Mechanism *self) {
 }
 
 // In room 0x1D this is entry 5, which the HitBreak machine (entry 4, targetEntry = 5) winds down when broken
-// (in-game record, verified.tsv 8013FD2C); it is the "Propeller" of the letter text at PAL .bin 0x2A7508, a long
-// blade on a hub around the column that slows and breaks apart once the machine breaks (seen in PCSX-Redux, in-game tests round 14). Its bar hits Spike through Collision_Set(6, ...).
+// (seen in game); it is the "Propeller" of the letter text at PAL .bin 0x2A7508, a long
+// blade on a hub around the column that slows and breaks apart once the machine breaks (seen in game). Its bar hits Spike through Collision_Set(6, ...).
 // Mechanism fields as Mechanism_SpinBarUpdate_80140484 uses them:
 //   unk6 (angle): bar angle (4096 = 360 deg), + speed per frame, wrapped to 0..0x1000
 //   unk8 (initY): the model's posY at init; SpinBar never reads it (Mechanism_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
