@@ -1093,7 +1093,7 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Mechanism *self) {
 
     sub = self->unk8;
     flag = 0;
-    self->state = 0;
+    self->state = PASSCAPTURE_WAIT;
     self->unk6 = 0;
 
     if (sub >= 0) {
@@ -1129,7 +1129,7 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Mechanism *self) {
         }
 
         Camera_SetAllZonesPersistent_8004BD2C();
-        self->state = 3;
+        self->state = PASSCAPTURE_DONE;
     }
 
     return 0;
@@ -1153,7 +1153,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
     s16 r;
 
     switch (self->state) {
-    case 0:
+    case PASSCAPTURE_WAIT:
         idx = self->unkA;
         if (idx < 0) {
             break;
@@ -1181,14 +1181,14 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
                         D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
                     }
 
-                    self->state = 1;
+                    self->state = PASSCAPTURE_PASSED;
                 }
 
                 self->unk6 = 0;
             }
         }
         break;
-    case 1:
+    case PASSCAPTURE_PASSED:
         idx = self->unk8;
         if (idx < 0) {
             break;
@@ -1203,10 +1203,10 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
             break;
         }
 
-        self->state = 2;
+        self->state = PASSCAPTURE_REACHED;
         self->unk6 = 0;
         break;
-    case 2:
+    case PASSCAPTURE_REACHED:
         if (D_800EC410_game.playerMode != PLAYER_MODE_NORMAL) {
             break;
         }
@@ -1242,7 +1242,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
         }
 
         Camera_SetAllZonesPersistent_8004BD2C();
-        self->state = 3;
+        self->state = PASSCAPTURE_DONE;
 
         if (D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
             EventCam_Start_8004D3BC(0);
@@ -1436,13 +1436,13 @@ int Mechanism_LowerOnCountInit_8013FEA4(Mechanism *task)
         entry = &D_800EC410_game.mechanisms[task->unkA];
         if (entry->unk16 < task->unkC) {
             object->flags = (object->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            task->state = 0;
+            task->state = LOWERONCOUNT_WAIT;
             task->unk6 = 0;
         } else {
-            task->state = 2;
+            task->state = LOWERONCOUNT_LOWER;
         }
     } else {
-        task->state = 2;
+        task->state = LOWERONCOUNT_LOWER;
     }
 
     return 0;
@@ -1461,16 +1461,16 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Mechanism *self) {
     obj = D_800EC410_game.roomObjs + self->roomObj;
 
     switch (self->state) {
-    case 0:
+    case LOWERONCOUNT_WAIT:
         counter = D_800EC410_game.mechanisms + self->unkA;
         if ((counter->unk16 >= self->unkC) && (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE)) {
-            self->state = 1;
+            self->state = LOWERONCOUNT_REACHED;
         }
         break;
-    case 1:
+    case LOWERONCOUNT_REACHED:
         if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-            self->state = 2;
+            self->state = LOWERONCOUNT_LOWER;
             Sound_PlaySE_800878D0(0x9C, obj);
             camId = self->unkE;
             if (camId > 0) {
@@ -1479,10 +1479,10 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Mechanism *self) {
             }
         }
         break;
-    case 2:
+    case LOWERONCOUNT_LOWER:
         if (obj->unk32 >= ((self->unk8 * 2) + 1)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            self->state = 3;
+            self->state = LOWERONCOUNT_LOWERED;
         }
         break;
     }
@@ -2146,7 +2146,7 @@ s32 Mechanism_RiseOnSignalInit_8014146C(Mechanism *self) {
     obj->baseZ = obj->z;
     signal = &D_800EC410_game.mechanisms[self->unk8];
     if (signal->state == 3) {
-        self->state = 2;
+        self->state = RISEONSIGNAL_RAISED;
 
         if (obj->model >= 0) {
             D_800B4E24_roomModels[obj->model].posY -= obj->sizeY;
@@ -2154,7 +2154,7 @@ s32 Mechanism_RiseOnSignalInit_8014146C(Mechanism *self) {
 
         obj->y -= obj->sizeY;
     } else {
-        self->state = 0;
+        self->state = RISEONSIGNAL_WAIT;
         self->unk6 = 0;
     }
 
@@ -2172,18 +2172,18 @@ s32 Mechanism_RiseOnSignalUpdate_80141538(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
     switch (self->state) {
-    case 0:
+    case RISEONSIGNAL_WAIT:
         signal = &D_800EC410_game.mechanisms[self->unk8];
         if (signal->state == 2) {
-            self->state = 1;
+            self->state = RISEONSIGNAL_RISE;
             self->unk6 = 0;
         }
         break;
-    case 1:
+    case RISEONSIGNAL_RISE:
         self->unk6 += 0x20;
         if (obj->sizeY < self->unk6) {
             self->unk6 = obj->sizeY;
-            self->state = 2;
+            self->state = RISEONSIGNAL_RAISED;
             // Called through a cast where the bytes need it: calls that pass 1 argument.
             ((void (*)(s32))Sound_PlaySE_800878D0)(0x81);
         }
@@ -2195,7 +2195,7 @@ s32 Mechanism_RiseOnSignalUpdate_80141538(Mechanism *self) {
             D_800B4E24_roomModels[obj->model].posY = newY;
         }
         break;
-    case 2:
+    case RISEONSIGNAL_RAISED:
         break;
     }
 

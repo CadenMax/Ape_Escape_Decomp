@@ -270,9 +270,9 @@ s32 Mechanism_CountEventInit_8013D000(Mechanism *g) {
     if (e->unk16 > g->unkA) {
         Mechanism_Trigger_8008FD10(g->unkE, g);
         Mechanism_Trigger_8008FD10(g->unk10, g);
-        g->state = 2;
+        g->state = COUNTEVENT_DONE;
     } else {
-        g->state = 0;
+        g->state = COUNTEVENT_WAIT;
     }
 
     return 0;
@@ -284,17 +284,17 @@ s32 Mechanism_CountEventUpdate_8013D08C(Mechanism *g) {
     Mechanism *p;
 
     switch (g->state) {
-    case 0:
+    case COUNTEVENT_WAIT:
         p = (Mechanism *)((char *)D_800EC410_game.mechanisms + g->unk8 * 0x18);
         if (p->unk16 > g->unkA && D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
-            g->state = 1;
+            g->state = COUNTEVENT_REACHED;
         }
         break;
-    case 1:
+    case COUNTEVENT_REACHED:
         if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             Mechanism_Trigger_8008FD10(g->unkE, g);
             Mechanism_Trigger_8008FD10(g->unk10, g);
-            g->state = 2;
+            g->state = COUNTEVENT_DONE;
 
             if (D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
                 if (g->unkC > 0) {
@@ -304,7 +304,7 @@ s32 Mechanism_CountEventUpdate_8013D08C(Mechanism *g) {
             }
         }
         break;
-    case 2:
+    case COUNTEVENT_DONE:
         break;
     }
 

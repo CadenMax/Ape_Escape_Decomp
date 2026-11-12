@@ -1532,9 +1532,9 @@ s32 Mechanism_CountEventInit_80140538(Mechanism *e) {
 
     list = (ActorList *)D_800EC410_game.mechanisms;
     if (list->entries[e->unk8].unk16 > e->unkA) {
-        e->state = 2;
+        e->state = COUNTEVENT_DONE;
     } else {
-        e->state = 0;
+        e->state = COUNTEVENT_WAIT;
     }
 
     return 0;
@@ -1547,19 +1547,19 @@ s32 Mechanism_CountEventUpdate_80140590(Mechanism *e)
     s16 cam;
 
     switch (e->state) {
-    case 0:
+    case COUNTEVENT_WAIT:
         counter = &D_800EC410_game.mechanisms[e->unk8];
         if (counter->unk16 > e->unkA) {
             if (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
-                e->state = 1;
+                e->state = COUNTEVENT_REACHED;
             }
         }
         break;
-    case 1:
+    case COUNTEVENT_REACHED:
         if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             Mechanism_Trigger_8008FD10(e->unkE, e);
             Mechanism_Trigger_8008FD10(e->unk10, e);
-            e->state = 2;
+            e->state = COUNTEVENT_DONE;
 
             if (D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
                 cam = e->unkC;
@@ -1571,7 +1571,7 @@ s32 Mechanism_CountEventUpdate_80140590(Mechanism *e)
             }
         }
         break;
-    case 2:
+    case COUNTEVENT_DONE:
         break;
     }
 

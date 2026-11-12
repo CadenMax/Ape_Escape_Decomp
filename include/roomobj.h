@@ -556,6 +556,59 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define COUNTRISE_DOWN 3                // at its base, the sum 0: at load and after the counts ran down
 #define COUNTRISE_RAISED 5              // risen by the sum, up to its height: 16 VSyncs going up, 66 coming down, and 2
                                         // between the two runs of COUNTRISE_FULLY_RAISED
+// The capture-count mechanisms below were seen with monkeys caught with the Time Net: the net put in Spike's hand by a
+// RAM write, and before each swing Spike placed 120 from a monkey and turned to face it by a RAM write. From the code
+// their count tests pass only while the player mode is 8 (a capture), and they finish when it is back to 0;
+// RiseOnSignal follows PassCapture's state instead.
+// CamOnCount_Init_80093030 / CamOnCount_Update_8009309C (main EXE), seen in Urban City room 0x35 in Time Attack (entry
+// 2, watching the room's caught count in entry 0, threshold 3; the Time Attack's monkey target written 20 by hand, so
+// that it did not end at its second capture).
+#define CAMONCOUNT_WAIT 0               // the count below 3, through the first two captures
+#define CAMONCOUNT_REACHED 1            // from the third capture to its end, 74 VSyncs
+#define CAMONCOUNT_DONE 2               // after the capture: the event camera on a hatch in the ground that opened
+                                        // (seen in game), freeze flags 7 for 181 VSyncs
+// Mechanism_CountUnlockInit_80141A54 / _Update_80141AD0 (Dexter's Island, bns.06B800), seen in room 0x1A in Time
+// Attack (entry 6, watching the stage's caught count in entry 4, threshold 5; the monkey target written 20 by hand).
+#define COUNTUNLOCK_WAIT 0              // the count below 5, through the first four captures
+#define COUNTUNLOCK_REACHED 1           // from the fifth capture to its end, 75 VSyncs
+#define COUNTUNLOCK_DONE 2              // after the capture: entry 3 set to 5, and the event camera on an octagonal
+                                        // doorway whose barrier went up (seen in game), freeze flags 7 for 181 VSyncs
+// Mechanism_CountEventInit_80140538 / _Update_80140590 (Specter's Factory, bns.078000) and
+// Mechanism_CountEventInit_8013D000 / _Update_8013D08C (TV Tower, bns.082800), the same steps, seen in Time Attack in
+// rooms 0x39 (entry 21) and 0x41 (entry 25), each watching the stage's caught count, which must exceed 2. Earlier
+// captures of the stage were made in rooms 0x38 and 0x42 (in 0x38 the monkey target was written 20 by hand). From the
+// code in Time Attack DONE starts no camera and no freeze; the freeze flags stayed 0. Seen in RAM only.
+#define COUNTEVENT_WAIT 0               // through counts 0 to 2 (room 0x38's entry 12 stayed here through that
+                                        // room's two captures)
+#define COUNTEVENT_REACHED 1            // from the stage's third capture to its end, 73 and 74 VSyncs
+#define COUNTEVENT_DONE 2               // after the capture; room 0x41's then set its entries 4 and 5 to 5
+// Mechanism_PassCaptureInit_8013F3F8 / _Update_8013F584 (The Great Wall, bns.05D800), seen in room 0x29 (entry 9).
+// The scene had every monkey caught: before Spike entered the room, the room's three saved monkey states and the
+// stage's caught count were written 0 by hand. Spike was placed 500 before entry 6's room object in z, then 1,612
+// past it.
+#define PASSCAPTURE_WAIT 0              // until the second placement; from the code until Spike has been within unk10
+                                        // (1,024 here) of that object in x/z and leaves it with a larger z than its
+#define PASSCAPTURE_PASSED 1            // from the pass, 364 VSyncs, through the first two captures
+#define PASSCAPTURE_REACHED 2           // the room's last monkey caught: to the capture's end, 74 VSyncs
+#define PASSCAPTURE_DONE 3              // after it: entries 7 and 8 started (two crates marked with red arrows, shown
+                                        // by the event camera; seen in game), entry 6 set to 5, freeze flags 7 for
+                                        // 321 VSyncs
+// Mechanism_RiseOnSignalInit_8014146C / _Update_80141538 (The Great Wall, bns.05D800), seen in room 0x29 (entry 14,
+// watching PassCapture entry 9 above, the same record). Seen in RAM only. y grows down.
+#define RISEONSIGNAL_WAIT 0             // until entry 9 read 2
+#define RISEONSIGNAL_RISE 1             // 137 VSyncs: still during the capture, then up 32 per game update, from y
+                                        // -1280 to -2304 (its height, 1,024)
+#define RISEONSIGNAL_RAISED 2           // stays risen
+// Mechanism_LowerOnCountInit_8013FEA4 / _Update_8013FF40 (The Great Wall, bns.05D800), seen in room 0x2C (entry 3,
+// watching the room's caught count in entry 2, threshold 1). The scene had every monkey caught: before Spike entered
+// the room, the room's two saved monkey states and the stage's caught count were written 0 by hand.
+#define LOWERONCOUNT_WAIT 0             // until the first capture
+#define LOWERONCOUNT_REACHED 1          // from the first capture to its end, 74 VSyncs
+#define LOWERONCOUNT_LOWER 2            // 310 VSyncs (from the code its box runs its path): a red square floor panel
+                                        // that sank, shown by the event camera (seen in game); y -7680 to -6532, then
+                                        // back to -6671, held during the second capture. From the code it ends
+                                        // when the box's step counter reaches unk8 * 2 + 1
+#define LOWERONCOUNT_LOWERED 3          // stays there
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

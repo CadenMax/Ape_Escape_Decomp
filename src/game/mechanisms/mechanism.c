@@ -1133,12 +1133,12 @@ s32 CamOnCount_Init_80093030(Mechanism *e) {
     if (e->unk14 == 0) {
         target = D_800EC410_game.mechanisms + e->unk8;
         if (target->unk16 < e->unkA) {
-            e->state = 0;
+            e->state = CAMONCOUNT_WAIT;
         } else {
-            e->state = 2;
+            e->state = CAMONCOUNT_DONE;
         }
     } else {
-        e->state = 2;
+        e->state = CAMONCOUNT_DONE;
     }
 
     return 0;
@@ -1154,20 +1154,20 @@ s32 CamOnCount_Update_8009309C(Mechanism *e) {
     }
 
     switch (e->state) {
-    case 0:
+    case CAMONCOUNT_WAIT:
         target = &D_800EC410_game.mechanisms[idx];
         if ((target->unk16 >= e->unkA) && (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE)) {
-            e->state = 1;
+            e->state = CAMONCOUNT_REACHED;
         }
         break;
-    case 1:
+    case CAMONCOUNT_REACHED:
         if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             EventCam_Start_8004D3BC(e->unkC - 1);
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
-            e->state = 2;
+            e->state = CAMONCOUNT_DONE;
         }
         break;
-    case 2:
+    case CAMONCOUNT_DONE:
         break;
     }
 

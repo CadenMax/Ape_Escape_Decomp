@@ -2036,11 +2036,11 @@ int Mechanism_CountUnlockInit_80141A54(Mechanism *task)
     task->unk6 = 0;
     entry = &D_800EC410_game.mechanisms[task->unk8];
     if (entry->unk16 >= task->unkA) {
-        task->state = 2;
+        task->state = COUNTUNLOCK_DONE;
         entry = &D_800EC410_game.mechanisms[task->unkE];
         entry->state = 5;
     } else {
-        task->state = 0;
+        task->state = COUNTUNLOCK_WAIT;
     }
 
     return 0;
@@ -2061,23 +2061,23 @@ s32 Mechanism_CountUnlockUpdate_80141AD0(Mechanism *self) {
     }
 
     switch (self->state) {
-    case 0:
+    case COUNTUNLOCK_WAIT:
         sp = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + idx * sizeof(Mechanism));
         if ((sp->unk16 >= self->unkA) && (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE)) {
-            self->state = 1;
+            self->state = COUNTUNLOCK_REACHED;
         }
         break;
-    case 1:
+    case COUNTUNLOCK_REACHED:
         if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             sp = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + self->unkE * sizeof(Mechanism));
             sp->state = 5;
             EventCam_Start_8004D3BC(self->unkC - 1);
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
-            self->state = 2;
+            self->state = COUNTUNLOCK_DONE;
             Sound_PlaySE_800878D0(0x80);
         }
         break;
-    case 2:
+    case COUNTUNLOCK_DONE:
         break;
     }
 
