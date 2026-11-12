@@ -897,8 +897,8 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T29_STATE_CARRY 5          // along its path, carrying Spike on its shell
 
 // Type 0x34 of The Great Wall (ZakoAI_Type34_* of bns.05D800; a black bird on a roof ridge), room 0x2C: 1 ->
-// 2 -> 3 -> 4 -> 5 -> 1 (seen in game, with Spike's position held in the air beside the roof; placed on his own near
-// it, he fell each time).
+// 2 -> 3 -> 4 -> 5 -> 1 (seen in game, with Spike's position held in the air beside the roof; placed near it without
+// the hold, he fell each of three times).
 #define ZAKO_T34_STATE_WATCH 1          // until it sees Spike (from the code: within 0x1200 of it in x/z and in its
                                         // view cone); it stayed 1 with him 4,696 from it in x/z
 #define ZAKO_T34_STATE_NOTICE 2         // unmoved, anim 1, 46 VSyncs

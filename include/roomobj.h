@@ -359,7 +359,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_SinkRiseInit_801405C4 / _Update_8014066C (The Great Wall, bns.05D800, room 0x28 entries 4-6), the same
 // code in both: steps that rise out of a slope and sink back flush with it, on their own timers, nothing placed.
 // sizeY is the room object's height (0 flush, 512 raised). From the code the init sets SINKRISE_SINKING, or
-// SINKRISE_RISING when the entry's unk8 is not 0; Icicle Cave's case 4 does nothing and nothing sets it.
+// SINKRISE_RISING when the entry's unk8 is not 0; Icicle Cave's case 4 does nothing and nothing in the overlay sets
+// it.
 #define SINKRISE_SINKING 0              // 10 VSyncs each time: sizeY 512 -> 0
 #define SINKRISE_SUNK 1                 // flush with the slope, 181 or 182 VSyncs
 #define SINKRISE_RISING 2               // 66 or 67 VSyncs: sizeY 0 -> 512
@@ -396,36 +397,40 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // (seen twice)
 #define SQUASHPAIR_FLAT 4               // a flat patch of sand, collision off (flags 0x8001); from the code the init
                                         // also sets it when the entry's unk14 is not 0
-// MessageObj_Init_80091140 / MessageObj_Update_80091258 (main EXE: the letters that open a hint window), seen on
-// Raining Lake's (room 0x02) with Spike placed beside them, and a Stun Club swing (the club put in his hand by a RAM
+// MessageObj_Init_80091140 / MessageObj_Update_80091258 (main EXE: the letters that open a hint window), seen in
+// Raining Lake (room 0x02) with Spike placed beside them, and a Stun Club swing (the club put in his hand by a RAM
 // write). 3 (rooms 0x5C-0x62 only, from the code) stays a number: no saved scene is in those rooms.
-#define MESSAGEOBJ_OPEN_ON_NEAR 0       // opens its hint window when Spike comes near (from the code within unkE, 512
-                                        // there), then MESSAGEOBJ_OPEN_ON_HIT
-#define MESSAGEOBJ_OPEN_ON_HIT 1        // Spike standing near did not open it; a Stun Club swing at it did. Two of them
-                                        // read 1 at load (from the code, an entry whose unk8 is not 0)
+#define MESSAGEOBJ_OPEN_ON_NEAR 0       // opens its hint window when Spike comes near (from the code within unkE in 3D,
+                                        // 512 there), then MESSAGEOBJ_OPEN_ON_HIT
+#define MESSAGEOBJ_OPEN_ON_HIT 1        // Spike standing near did not open it; a Stun Club swing at it did (from the
+                                        // code the test is its room object's contact, which was not recorded). Two of
+                                        // them read 1 at load (from the code, an entry whose unk8 is not 0)
 #define MESSAGEOBJ_OFF 2                // in a time-attack run of it all four read 2 from load, collision off (flags
                                         // 0x8001); from the code the init sets it when the stage is timed
 // Mechanism_FanInit_8013FC18 / _Update_8013FC64 (Dark Ruins, bns.03E000, room 0x0C entry 2), seen with Spike placed
-// on its floor switch (entry 0) and then away. Seen as the fan model's rotation matrix read from RAM; the screenshots
-// do not show the fan clearly.
+// on its floor switch (entry 0); he was hurt there as FAN_FULL began (the cause not looked into) and moved off it, and
+// the switch went up before he was placed away. Seen as the fan model's rotation matrix read from RAM; the
+// screenshots do not show the fan clearly.
 #define FAN_OFF 0                       // still
 #define FAN_SPIN_UP 1                   // from the VSync the switch read 1: spins up, 60 VSyncs
 #define FAN_FULL 2                      // full speed, 123 VSyncs (from the code its count restarts while a switch is
                                         // down; the switch was down for its first 6)
 #define FAN_SPIN_DOWN 3                 // spins down, 62 VSyncs, then FAN_OFF
 // Mechanism_GeyserInit_80140968 / _Update_801409B0 (Monkey Hot Springs, bns.056000, room 0x21 entries 17-23: the
-// geysers; no room object, the base point is unk8 / unkA / unkC), on their own timers; Spike was placed on one.
+// geysers; no room object, the base point is unk8 / unkA / unkC from the code), on their own timers; Spike was
+// placed on one.
 #define GEYSER_IDLE 0                   // quiet; 2 to 422 VSyncs between eruptions (from the code a random 0-7 times 30
                                         // updates, drawn when GEYSER_SUBSIDE ends)
 #define GEYSER_BUBBLE 1                 // a small white puff at its base, 42 VSyncs each time
-#define GEYSER_ERUPT 2                  // white steam around Spike standing on it, 26 VSyncs (once 27); it knocked him
-                                        // back 3 VSyncs after it began
+#define GEYSER_ERUPT 2                  // a white cloud around Spike, who had been standing on it, 26 VSyncs (once
+                                        // 27); it knocked him back 3 VSyncs after it began
 #define GEYSER_SUBSIDE 3                // a tall white column at its start, 14 VSyncs each time, then GEYSER_IDLE
 // Mechanism_CycleTiltInit_801406D4 / _Update_80140768 (Dark Ruins, bns.03E000, room 0x0D entries 0-1: two
 // X-marked floor panels) and Mechanism_AutoTiltInit_8013E1E4 / _Update_8013E278 (Primitive Beach, bns.044800, room
 // 0x15 entries 7-8; the screenshots show a section of the grated walkway over the water tilting), the same steps:
-// panels that tilt to 60 degrees and settle flat, on their own timers, nothing placed. Seen through the room models' matrices in RAM and in the
-// screenshots; unk16 is the tilt (682 = 60 degrees). The two Dark Ruins panels tilt opposite ways.
+// panels that tilt to 60 degrees and settle flat, on their own timers, nothing placed. Seen through the room models'
+// matrices in RAM and in the screenshots; unk16 is the tilt (682 = 60 degrees). The two Dark Ruins panels tilt
+// opposite ways.
 #define CYCLETILT_RETURN 0              // tilts back to flat, 114 VSyncs each time
 #define CYCLETILT_FLAT 1                // flat, 122 VSyncs each time
 #define CYCLETILT_TILT 2                // tilts to 60 degrees, opening a dark gap between the panels, 30 VSyncs each
@@ -441,7 +446,7 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // FLIPPOLE_DOWN when the entry's unkA is not 0.
 #define FLIPPOLE_UP 0                   // at load, until its upper block (room object 39) is hit; out of the shot after
                                         // swinging back up
-#define FLIPPOLE_SWING_DOWN 1           // swings down, 66 VSyncs
+#define FLIPPOLE_SWING_DOWN 1           // swings down, 66 VSyncs (seen as unk6 0 -> 1024; the screenshots are too dark)
 #define FLIPPOLE_DOWN 2                 // hangs down to the lower floor with a red block (room object 40) at its end,
                                         // until that block is hit
 #define FLIPPOLE_SWING_UP 3             // swings back up, 66 VSyncs, then FLIPPOLE_UP
@@ -461,19 +466,20 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define TILTPANEL_FOLLOW 0              // follows the wheel's count down toward level
 #define TILTPANEL_HELD 1                // level (1024), 242 VSyncs (from the code its 120-update timer); hits on the
                                         // wheel during it changed nothing
-#define TILTPANEL_RETURN 2              // rises back 2 per game update; also entered for 4 to 8 VSyncs each time the
-                                        // wheel's count fell between swings, until the next hit
+#define TILTPANEL_RETURN 2              // rises back 2 per game update; also entered four times for 4 to 8 VSyncs, when
+                                        // the wheel's count fell between swings, until the next hit
 // Mechanism_SwingPairInit_8013D000 / _Update_8013D020 (Specter Land, bns.0A2800, room 0x4D entries 0-3, each a pair
-// of room models turned opposite ways; entry 0 is the hotel's upper-left window shutters, entry 3 its front doors),
+// of room models turned opposite ways, from the code; entry 0 is a building's upper-left window shutters, entry 3 its
+// front doors),
 // seen with its state set by hand to 5, as the signal does (from the code Mechanism_Signal_8005B8A0's
 // MECHANISM_SIGNAL_TRIGGER, sent by a monkey entering its node). Seen through the models' matrices in RAM and in the
-// screenshots. 1 and 3 do nothing and stay numbers.
-#define SWINGPAIR_CLOSE 2               // swings shut, 20 VSyncs, then a second smaller swing (37 degrees): open 8 VSyncs,
-                                        // close 8, then SWINGPAIR_SHUT
+// screenshots. 1 and 3 stay numbers: from the code they do nothing and nothing in the overlay sets them.
+#define SWINGPAIR_CLOSE 2               // swings shut, 20 VSyncs; then a second, smaller swing (37 degrees): 8 VSyncs in
+                                        // SWINGPAIR_OPEN, 8 more in this, then SWINGPAIR_SHUT
 #define SWINGPAIR_SHUT 4                // shut, at load
 #define SWINGPAIR_OPEN 5                // swings open to 110 degrees, 19 VSyncs
-#define SWINGPAIR_HELD_OPEN 6           // held open, 162 or 142 VSyncs (from the code its unk12 timer); skipped after the
-                                        // second smaller swing
+#define SWINGPAIR_HELD_OPEN 6           // held open, 162 or 142 VSyncs (from the code its unk12 timer); skipped after
+                                        // the second smaller swing
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);
