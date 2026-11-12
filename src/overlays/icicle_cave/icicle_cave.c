@@ -540,13 +540,13 @@ void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
     Zako_EmptyStub_80058154(obj, obj->radius);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T40_STATE_DROP:
         if (obj->pathIdx == 2) {
             obj->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &obj->posX);
-            obj->state = 2;
+            obj->state = ZAKO_T40_STATE_ROLL;
             obj->unk8F = 0x11;
         }
-    case 2:
+    case ZAKO_T40_STATE_ROLL:
         if (obj->unk8F != 0) {
             obj->unk8F--;
         }
@@ -554,7 +554,7 @@ void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
         Zako_FollowPath_800585F0(obj, obj->pathIdx == 1 ? 0x6E : 0x28, 0, 1);
 
         if (Zako_IsNearPathPoint_8005848C(obj, (Vec3i *)&obj->posX, 0x64, (u8)(obj->pathLen - 1)) != 0) {
-            obj->state = 3;
+            obj->state = ZAKO_T40_STATE_BURST;
             break;
         }
 
@@ -562,7 +562,7 @@ void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
         Zako_AddHitSphereNear_80058240(obj, 0x190, obj->posX, (obj->posY - 0x190), obj->posZ, 0xA01, 0x200);
         obj->turnLeft = 0;
         break;
-    case 3:
+    case ZAKO_T40_STATE_BURST:
         ZakoAI_Type40_BurstDebris_8013D89C(obj);
         Sound_FreeLoopSlot_800881F8(obj->loopSE);
         Obj_PlaySE_80055424(obj, 0xBD);

@@ -1019,6 +1019,67 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T47_STATE_CHASE 2          // after Spike, 80 VSyncs
 #define ZAKO_T47_STATE_RETURN 3         // back to its home, about 8 per VSync, 62 VSyncs, then ZAKO_T47_STATE_WAIT
 
+// Type 0x2E of Jungle River (ZakoAI_Type2E_Update_80140BC8 of bns.037800; a grey boulder), room 0x0A: 1 -> 2 -> 3,
+// three times (seen in game, with Spike far from it and never hurt). It moved in y and z only.
+#define ZAKO_T2E_STATE_DESCEND 1        // comes 1,281 down from its start while moving 2,125 in z, 86 VSyncs in two
+                                        // runs (from the code until its second path point)
+#define ZAKO_T2E_STATE_ROLL 2           // rolls on at that height, about 30 per VSync in z, 83 and 84 VSyncs
+#define ZAKO_T2E_STATE_BURST 3          // grey chunks where it stopped; the slot then reads 3, unmoved, for 84 and 110
+                                        // VSyncs (531 in a second slot), then ZAKO_T2E_STATE_DESCEND from its start
+                                        // (from the code it is killed at its path's end)
+
+// Type 0x40 of Icicle Cave (ZakoAI_Type40_Update_8013DD40 of bns.050800; a large ice block), room 0x20: 2 -> 3 -> 1
+// -> 2, twice (seen in game, with Spike far from it and never hurt). It moved in x and y only.
+#define ZAKO_T40_STATE_DROP 1           // drops 1,503 from its start while moving 782 in x, 34 VSyncs in two runs (from
+                                        // the code until its second path point)
+#define ZAKO_T40_STATE_ROLL 2           // rolls along its path, about 18 per VSync in x, 392 VSyncs in the one whole
+                                        // run
+#define ZAKO_T40_STATE_BURST 3          // at its path's end, 4 VSyncs in two runs (seen in RAM only; from the code it
+                                        // bursts and is killed), then ZAKO_T40_STATE_DROP from its start
+
+// Type 0x32 of Jungle River (ZakoAI_Type32_Update_801411B8 of bns.037800, room 0x06) and Primitive Ocean
+// (ZakoAI_Type32_Update_8013EAF8 of bns.046800, room 0x16), the same steps in two copies; small green fish in the
+// water: 1 -> 2 -> 1, twice in each (seen in game, with Spike placed at it twice; he swam, never hurt). Speeds in
+// x/z. Its Trick Castle copy keeps its numbers.
+#define ZAKO_T32_STATE_CIRCLE 1         // circles its home (477 from it in Jungle River, 384 in Primitive Ocean), about
+                                        // 3 to 4 per VSync
+#define ZAKO_T32_STATE_DART 2           // from the row Spike was placed at it, the same circle at 10.8 to 14.4 per
+                                        // VSync, 60 to 64 VSyncs (from the code a speed ramp up and down), then
+                                        // ZAKO_T32_STATE_CIRCLE
+
+// Type 0x37 of Jungle River (ZakoAI_Type37_Update_8013D300 of bns.037800), room 0x06: 1 -> 2 -> 1, three times,
+// unmoved (seen in game, with Spike placed at it once; the shots show a large brown pot-like shape there). Spike fell
+// beside it from there, and was later knocked back beside it (0x1B), the cause not recorded.
+#define ZAKO_T37_STATE_IDLE 1           // holds its pose (anim 2 here)
+#define ZAKO_T37_STATE_ANIM 2           // plays one animation to its end (anim 3 here), 30 VSyncs in each of three
+                                        // runs, each begun when Spike's body touched it (contact kind 1), then
+                                        // ZAKO_T37_STATE_IDLE (from the code hits, monkey signals and Spike leaving
+                                        // 0x400 of its home start it too)
+
+// Type 0x41 of Dinosaur Valley (ZakoAI_Type41_Update_8013FA24 of bns.033000; a speckled egg in a nest), room 0x03:
+// 1 -> 2 -> 1, unmoved (seen in game, with one Stun Club swing at it: the club put in Spike's hand by a RAM write,
+// Spike placed 300 from it and turned to face it by a RAM write). Spike was then grabbed (0x2E) and carried off by a
+// large grey flier, never hurt.
+#define ZAKO_T41_STATE_IDLE 1           // holds its pose: whole before the hit, broken open after it (anim 5)
+#define ZAKO_T41_STATE_ANIM 2           // plays one animation to its end: from the row after the hit, the egg's top
+                                        // coming off (anim 4), 100 VSyncs (from the code monkey signals start other
+                                        // animations here)
+
+// Type 0x54 of Tranquil Temple (ZakoAI_Type54_Update_8013D04C of bns.05A800), room 0x25: 1 -> 2 -> 1, unmoved (seen
+// in RAM only, with one Stun Club swing at it: the club put in Spike's hand by a RAM write, Spike placed on the floor
+// 300 from it and about 700 below it, turned to face it by a RAM write; never hurt).
+#define ZAKO_T54_STATE_IDLE 1           // until a hit
+#define ZAKO_T54_STATE_HIT 2            // from the row after the club's hit, 178 VSyncs (from the code its hit
+                                        // animation, with status 1), then ZAKO_T54_STATE_IDLE
+
+// Type 0x07 of Frozen Ocean (ZakoAI_Type07_* of bns.04B800; the mammoth), room 0x1D: 1 -> 3 -> 1 (seen in game, with
+// Spike's position held 650 behind it by hand, re-set every 4 VSyncs, turned to face it by a RAM write, and one Stun
+// Club swing at its body, the club put in his hand by a RAM write). Spike was hurt (0x1D) during the stomp. 4 (from
+// the code after a hit on the target on its back) was not reached and keeps its number.
+#define ZAKO_T07_STATE_WALK 1           // walks its path, about 5 per VSync in x/z
+#define ZAKO_T07_STATE_STOMP 3          // from the row after the hit: rears up and stomps, a white ring spreading from
+                                        // its feet, 210 VSyncs, moving 63 in x/z in all, then ZAKO_T07_STATE_WALK
+
 // Zako.monkeySignal values (Zako_SignalBySpawn_80052CC0's second argument), from the code: each value has one sender,
 // and the name says only who sent it (monkey.c); what the enemy does with it is per type.
 #define ZAKO_SIGNAL_MONKEY_ENTER_NODE 1 // Monkey_EnterNode_80040DB0, at a node with flag 0x4000

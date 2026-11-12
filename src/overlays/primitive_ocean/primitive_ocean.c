@@ -946,15 +946,15 @@ void ZakoAI_Type32_Update_8013EAF8(Zako *z) {
     Zako_OrbitPoint_80056258(z, z->homeX, z->homeZ, z->areaRadius, (z->unkA8 >> 3) + 4);
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T32_STATE_CIRCLE:
         if (Zako_IsSpikeInBoxXYZ_80057014(z, 0x15E) != 0) {
-            z->state = 2;
+            z->state = ZAKO_T32_STATE_DART;
         }
         break;
-    case 2:
+    case ZAKO_T32_STATE_DART:
         if (Zako_StepSpeedRamp_80056DE4(z, 0x14, D_800E7890_zakoCtl.value1 + 0x50, -6 - D_800E7890_zakoCtl.value2) != 0) {
             z->unkA8 = 0;
-            z->state = 1;
+            z->state = ZAKO_T32_STATE_CIRCLE;
         }
         break;
     }

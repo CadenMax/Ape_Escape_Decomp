@@ -1288,7 +1288,7 @@ void ZakoAI_Type41_Update_8013FA24(Zako *obj) {
         Obj_PlaySE_80055424(obj, 0x15);
     }
 
-    if (obj->state == 1) {
+    if (obj->state == ZAKO_T41_STATE_IDLE) {
         switch (obj->monkeySignal) {
         case ZAKO_SIGNAL_MONKEY_ENTER_NODE:
             if (!(obj->flags.w & 1)) {
@@ -1309,9 +1309,9 @@ void ZakoAI_Type41_Update_8013FA24(Zako *obj) {
 
     obj->monkeySignal = 0;
 
-    if (obj->state == 2) {
+    if (obj->state == ZAKO_T41_STATE_ANIM) {
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 1;
+            obj->state = ZAKO_T41_STATE_IDLE;
 
             if (obj->anim == 4) {
                 obj->anim = 5;

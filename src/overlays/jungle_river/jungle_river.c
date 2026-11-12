@@ -255,7 +255,7 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
         }
     }
 
-    if ((e->state == 1) && ((e->contact >> 28) == CONTACT_PLAYER)) {
+    if ((e->state == ZAKO_T37_STATE_IDLE) && ((e->contact >> 28) == CONTACT_PLAYER)) {
         sel = (e->anim == 0) ? 6 : 3;
         ZakoAI_Type37_SetAnim_8013D080(e, sel);
         e->monkeySignal = 0;
@@ -320,16 +320,16 @@ void ZakoAI_Type37_Update_8013D300(Zako *z) {
     ZakoAI_Type37_HandleSignals_8013D0EC(z);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T37_STATE_IDLE:
         if (z->anim == 0) {
             if (Player_WithinXZ_80057114(z->homeX, z->homeZ, 0x400) == 0) {
                 ZakoAI_Type37_SetAnim_8013D080(z, 1);
             }
         }
         break;
-    case 2:
+    case ZAKO_T37_STATE_ANIM:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 1;
+            z->state = ZAKO_T37_STATE_IDLE;
             animId = z->anim;
             if (animId == 5 || animId == 7 || animId == 6) {
                 z->anim = 0;
@@ -1860,12 +1860,12 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
     Zako_EmptyStub_80058154(obj, obj->radius);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T2E_STATE_DESCEND:
         if (obj->pathIdx == 2) {
             obj->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &obj->posX);
-            obj->state = 2;
+            obj->state = ZAKO_T2E_STATE_ROLL;
         }
-    case 2:
+    case ZAKO_T2E_STATE_ROLL:
         Zako_FollowPath_800585F0(obj, 0x3C, 0, 1);
 
         if (obj->pathIdx >= 2 && obj->anim == 0 && obj->animFrame == obj->animTable[obj->anim].end) {
@@ -1874,7 +1874,7 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         }
 
         if (obj->pathIdx == 0) {
-            obj->state = 3;
+            obj->state = ZAKO_T2E_STATE_BURST;
             break;
         }
 
@@ -1885,7 +1885,7 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
             ((void (*)(Zako *))ZakoAI_Type2E_SpawnTrail_80140A70)(obj);
         }
         break;
-    case 3:
+    case ZAKO_T2E_STATE_BURST:
         memset(&a, 0, 8);
         a.vx = obj->posX;
         a.vy = obj->posY;
@@ -2024,15 +2024,15 @@ void ZakoAI_Type32_Update_801411B8(Zako *z) {
                   (((u16) z->unkA8 << 16) >> 19) + 4);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T32_STATE_CIRCLE:
         if (Zako_IsSpikeInBoxXYZ_80057014(z, 0x15E) != 0) {
-            z->state = 2;
+            z->state = ZAKO_T32_STATE_DART;
         }
         break;
-    case 2:
+    case ZAKO_T32_STATE_DART:
         if (Zako_StepSpeedRamp_80056DE4(z, 0x14, 0x50, -6) != 0) {
             z->unkA8 = 0;
-            z->state = 1;
+            z->state = ZAKO_T32_STATE_CIRCLE;
         }
         break;
     }

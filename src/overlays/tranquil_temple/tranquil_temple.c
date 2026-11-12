@@ -105,10 +105,10 @@ void ZakoAI_Type54_Update_8013D04C(Zako *obj) {
     Zako_EmptyStub_80058154(obj, obj->radius);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T54_STATE_IDLE:
         ZakoAI_Type54_CheckHit_8013D000(obj);
         break;
-    case 2:
+    case ZAKO_T54_STATE_HIT:
         obj->status = 1;
 
         if (obj->animTable[obj->anim].start + 0x14 < obj->animFrame) {
@@ -116,7 +116,7 @@ void ZakoAI_Type54_Update_8013D04C(Zako *obj) {
         }
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 1;
+            obj->state = ZAKO_T54_STATE_IDLE;
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
         }

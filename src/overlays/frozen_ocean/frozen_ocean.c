@@ -376,7 +376,7 @@ void ZakoAI_Type07_Init_8013DA40(Zako *z) {
     z->flags.w = (z->flags.w & ~ZAKO_FLAG_HITTABLE) | ZAKO_FLAG_WIDE_CULL;
     Zako_WarpToPathPoint_80058658((int)z, 0);
     Zako_FacePathPoint_8005868C(z, 1);
-    z->state = 1;
+    z->state = ZAKO_T07_STATE_WALK;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
     z->flags.w |= ZAKO_FLAG_HAS_ATTACH;
@@ -471,15 +471,15 @@ void ZakoAI_Type07_Update_8013DCA0(Zako *e) {
     }
 
     switch (e->state) {
-    case 1:
+    case ZAKO_T07_STATE_WALK:
         ZakoAI_Type07_CheckBackHit_8013D870(e);
         ZakoAI_Type07_Walk_8013DC58(e);
 
         if ((e->contact >> 28) == CONTACT_HIT_BY_ATTACK) {
-            e->state = 3;
+            e->state = ZAKO_T07_STATE_STOMP;
         }
         break;
-    case 3:
+    case ZAKO_T07_STATE_STOMP:
         if (e->anim == 0) {
             e->animFrame = e->animFrame + 1;
             ZakoAI_Type07_Walk_8013DC58(e);
@@ -499,7 +499,7 @@ void ZakoAI_Type07_Update_8013DCA0(Zako *e) {
                 e->anim = 2;
                 e->animFrame = e->animTable[2].start;
             } else {
-                e->state = 1;
+                e->state = ZAKO_T07_STATE_WALK;
                 e->anim = 0;
                 e->animFrame = e->animTable[0].start;
             }
@@ -516,7 +516,7 @@ void ZakoAI_Type07_Update_8013DCA0(Zako *e) {
 
         if (Obj_Countdown_800558AC(e, -1) == 0) {
             Zako_SetTypeModel_80052058(e, 7);
-            e->state = 1;
+            e->state = ZAKO_T07_STATE_WALK;
         }
         break;
     }
