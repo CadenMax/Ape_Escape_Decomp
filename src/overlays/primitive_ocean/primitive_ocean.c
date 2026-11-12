@@ -674,12 +674,12 @@ void ZakoAI_Type0A_Update_8013E068(Zako *obj) {
         ZakoAI_Type0A_AttackSE_8013DEA8(obj);
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 4;
+            obj->state = ZAKO_T0A_STATE_SWIM_ON;
             obj->anim = 0;
             obj->animFrame = obj->animTable[0].start;
         }
         break;
-    case 4:
+    case ZAKO_T0A_STATE_SWIM_ON:
         ZakoAI_Type0A_Lunge_8013DDA8(obj, 0x21);
         break;
     case ZAKO_T0A_STATE_SLOW:

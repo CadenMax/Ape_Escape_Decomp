@@ -524,21 +524,21 @@ void ZakoAI_Type3E_Update_8013DA5C(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T3E_STATE_CIRCLE:
         Zako_OrbitHome_80055E8C(z, 0x32);
         z->velY = 0;
         Obj_ApplyVelocity_80055510(z);
 
         if ((z->homeY < D_800EC2C8_playerPosY) && ((D_800EC2C8_playerPosY - z->homeY) < 0x800) &&
             (Zako_SeesPlayer_800567D8(z, 0x168, -0x1000, 0x400) != 0)) {
-            z->state = 2;
+            z->state = ZAKO_T3E_STATE_CHASE;
             z->turnSpeed = 0x71;
             rnd = (D_800AE9D2_rand2 * 5) + 1;
             D_800AE9D2_rand2 = rnd;
             Obj_Countdown_800558AC(z, ((((u32) rnd >> 8) * 5) >> 6) + 0x28);
         }
         break;
-    case 2:
+    case ZAKO_T3E_STATE_CHASE:
         ZakoAI_Type3E_ChasePlayer_8013D8E8(z);
 
         if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
@@ -550,17 +550,17 @@ void ZakoAI_Type3E_Update_8013DA5C(Zako *z) {
                                     z->posZ, z->attack, z->collFlags);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 3;
+            z->state = ZAKO_T3E_STATE_RETURN;
         }
         break;
-    case 3:
+    case ZAKO_T3E_STATE_RETURN:
         ZakoAI_Type3E_ReturnHome_8013D93C(z);
 
         if (Math_InSquareXZ_80056E9C(z->homeX - z->posX, z->homeZ - z->posZ, z->areaRadius) != 0) {
             dy = z->homeY - z->posY;
             if (dy >= 0 ? dy < 0x14 : (z->posY - z->homeY) < 0x14) {
                 z->orbitAngle = (Math_AngleXZ_80046360(z->posX - z->homeX, z->posZ - z->homeZ) + 0x1400) % 0x1000;
-                z->state = 1;
+                z->state = ZAKO_T3E_STATE_CIRCLE;
                 z->velY = 0;
                 z->turnSpeed = 0x7D;
                 z->posY = z->homeY;

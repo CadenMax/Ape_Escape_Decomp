@@ -370,7 +370,7 @@ void ZakoAI_Type15_CheckSpikeHit_8013D7FC(Zako *z) {
     if ((((CollisionShape *)&D_80142CA0_type15BodyShape)->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK) {
         Collision_Remove_80072078((CollisionShape *)&D_80142CA0_type15BodyShape);
         Target_Remove_8007CE24(&D_80142CD8_type15Target);
-        z->state = 2;
+        z->state = ZAKO_T15_STATE_OPENING;
         z->anim = 1;
         z->animFrame = z->animTable[1].start;
         Sound_PlaySE_800878D0(0xAC);
@@ -399,21 +399,21 @@ void ZakoAI_Type15_Update_8013D884(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T15_STATE_CLOSED:
         ZakoAI_Type15_CheckSpikeHit_8013D7FC(z);
         break;
-    case 2:
+    case ZAKO_T15_STATE_OPENING:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 3;
+            z->state = ZAKO_T15_STATE_OPEN;
             z->anim = 2;
             z->animFrame = z->animTable[2].start;
             Obj_Countdown_800558AC(z, 0xF0);
         }
         break;
-    case 3:
+    case ZAKO_T15_STATE_OPEN:
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             if (Player_WithinXZ_80057114(D_80142CA0_type15BodyShape[0], D_80142CA0_type15BodyShape[2], 0x600) == 0) {
-                z->state = 4;
+                z->state = ZAKO_T15_STATE_CLOSING;
                 z->anim = 1;
                 z->animFrame = z->animTable[1].end - 2;
                 ZakoAI_Type15_AddBodyBox_8013D72C(z);
@@ -421,12 +421,12 @@ void ZakoAI_Type15_Update_8013D884(Zako *z) {
             }
         }
         break;
-    case 4:
+    case ZAKO_T15_STATE_CLOSING:
         frame = z->animFrame - 2;
         z->animFrame = frame;
 
         if (z->animTable[z->anim].start >= frame) {
-            z->state = 1;
+            z->state = ZAKO_T15_STATE_CLOSED;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
             z->loopSE = Sound_AddLoopEntry_8008850C(0x70B5, 0x1F40, D_80142CA0_type15BodyShape);
@@ -738,7 +738,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
     Zako_EmptyStub_80058154(a, a->radius);
 
     switch (a->state) {
-    case 1:
+    case ZAKO_T27_STATE_CIRCLE:
         Zako_OrbitHome_80055E8C(a, 0x32);
         a->velY = 0;
         Obj_ApplyVelocity_80055510(a);
@@ -746,7 +746,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         if (a->homeY < D_800EC2A0_player.posY && D_800EC2A0_player.posY - a->homeY < 0x800) {
             if (Zako_GetGroundY_80056C78(a, 0, 0, 0) >= D_800EC2A0_player.posY) {
                 if (Zako_SeesPlayer_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
-                    a->state = 2;
+                    a->state = ZAKO_T27_STATE_CHASE;
                     a->turnSpeed = 0x71;
                     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
                     Obj_Countdown_800558AC(a, ((u32)(((D_800AE9D2_rand2 & 0xFFFF) >> 8) * 5) >> 6) + 0x28);
@@ -754,7 +754,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
             }
         }
         break;
-    case 2: {
+    case ZAKO_T27_STATE_CHASE: {
         s32 d;
         Zako_ChasePlayer_80055C20(a, 0x12);
         a->orbitAngle = (a->orbitAngle + 0xAA) % 0x1000;
@@ -778,15 +778,15 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         a->hit[0] = Zako_AddHitSphereNear_80058240(a, 0x32, a->posX, a->posY, a->posZ, a->attack, a->collFlags);
 
         if (Zako_GetGroundY_80056C78(a, 0, 0, 0) < a->posY) {
-            a->state = 3;
+            a->state = ZAKO_T27_STATE_RETURN;
         }
 
         if (Obj_Countdown_800558AC(a, -1) == 0) {
-            a->state = 3;
+            a->state = ZAKO_T27_STATE_RETURN;
         }
         break;
     }
-    case 3: {
+    case ZAKO_T27_STATE_RETURN: {
         s32 d;
         Obj_TurnToward_8005687C(a, a->homeX - a->posX, a->homeZ - a->posZ, 0, a->turnSpeed);
         Zako_SetForwardVel_80056220(a, 0x12);
@@ -802,7 +802,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         if (Math_InSquareXZ_80056E9C(a->homeX - a->posX, a->homeZ - a->posZ, a->areaRadius) != 0) {
             if (ABS(a->homeY - a->posY) < 0x14) {
                 a->orbitAngle = (Math_AngleXZ_80046360(a->posX - a->homeX, a->posZ - a->homeZ) + 0x1400) % 0x1000;
-                a->state = 1;
+                a->state = ZAKO_T27_STATE_CIRCLE;
                 a->velY = 0;
                 a->turnSpeed = 0x7D;
                 a->posY = a->homeY;
@@ -1453,7 +1453,7 @@ void ZakoAI_Type1C_CheckHit_8014045C(Zako *z) {
 
     kind = z->contact >> 0x1C;
     if ((kind == CONTACT_HIT_BY_ATTACK) || (kind == CONTACT_PLAYER) || (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED)) {
-        z->state = 3;
+        z->state = ZAKO_T1C_STATE_SHATTER;
         Zako_DisableCollision_80051E54(z);
     }
 
@@ -1478,7 +1478,7 @@ void ZakoAI_Type1C_Respawn_80140590(Zako *ent) {
     u16 temp;
     s32 val;
 
-    ent->state = 1;
+    ent->state = ZAKO_T1C_STATE_DROP;
     ent->velZ = 0;
     ent->velY = 0;
     ent->velX = 0;
@@ -1518,7 +1518,7 @@ void ZakoAI_Type1C_Update_80140624(Zako *z) {
     Zako_EmptyStub_80058154(z, z->radius);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T1C_STATE_DROP:
         z->animFrame = z->animTable[z->anim].start;
         z->velY += 0xE;
         z->posY += z->velY;
@@ -1528,7 +1528,7 @@ void ZakoAI_Type1C_Update_80140624(Zako *z) {
             Obj_PlaySE_80055424(z, 0x4D);
 
             if (z->unk8F >= 4) {
-                z->state = 2;
+                z->state = ZAKO_T1C_STATE_ROLL;
                 z->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &z->posX);
                 return;
             }
@@ -1536,20 +1536,20 @@ void ZakoAI_Type1C_Update_80140624(Zako *z) {
             z->velY = z->velY / -3;
         }
         break;
-    case 2:
+    case ZAKO_T1C_STATE_ROLL:
         Zako_FollowPath_800585F0(z, 0x28, 1, 1);
         Obj_ApplyVelocity_80055510(z);
         ZakoAI_Type1C_CheckHit_8014045C(z);
         break;
-    case 3:
+    case ZAKO_T1C_STATE_SHATTER:
         D_800E7860_zakoGen.live--;
         ZakoAI_Type1C_Shatter_801404FC(z);
-        z->state = 4;
+        z->state = ZAKO_T1C_STATE_BROKEN;
         Obj_Countdown_800558AC(z, 0xF0);
         Zako_DisableCollision_80051E54(z);
         z->size = 0;
         break;
-    case 4:
+    case ZAKO_T1C_STATE_BROKEN:
         z->status = 1;
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {

@@ -484,7 +484,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // same steps, seen in room 0x3B (entries 4 and 5, two platforms; the screenshots show Spike's on a striped pillar; from
 // the code each starts the other, and in RAM one rose while the other went down by the same amount) and The Great
 // Wall room 0x28 (entry 7, a red octagonal platform floating above the clouds), with Spike placed on it, and placed on
-// it again at the end. y grows downward. Rooms 0x44, 0x4F and 0x51 use the main EXE handler too and were not run.
+// it again at the end. y grows downward. The main EXE handler went 0 -> 1 -> 2 -> 3 -> 0 the same way in rooms 0x44,
+// 0x4F and 0x51 too (seen in RAM only; 1 182 to 253 VSyncs, 3 180 to 243).
 #define STEPPLATFORM_AT_START 0         // at its start, until Spike lands on it
 #define STEPPLATFORM_TO_END 1           // moves to its end carrying him: room 0x3B's rose 1,120 in 202 VSyncs (seen in
                                         // RAM only), room 0x28's went 1,664 down and 3,648 in z in 401 VSyncs

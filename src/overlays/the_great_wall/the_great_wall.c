@@ -674,7 +674,7 @@ void ZakoAI_Type25_BobToY_8013E51C(Zako* self, s32 targetY) {
 }
 
 void ZakoAI_Type25_StartOrbit_8013E5C4(Zako *z) {
-    z->state = 1;
+    z->state = ZAKO_T25_STATE_WAIT;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
     z->turnSpeed = 0x5B;
@@ -721,8 +721,8 @@ void ZakoAI_Type25_Chase_8013E6F8(Zako *z) {
     if (((dx * dx) + (dz * dz)) <= limit) {
         ZakoAI_Type25_RampSpeed_8013E6A8(&z->scaleZ, 0x14, 0);
 
-        if (z->state != 5) {
-            z->state = 5;
+        if (z->state != ZAKO_T25_STATE_ATTACK) {
+            z->state = ZAKO_T25_STATE_ATTACK;
             Obj_Countdown_800558AC(z, 0x3C);
         }
     } else {
@@ -755,7 +755,7 @@ void ZakoAI_Type25_Update_8013E7E8(Zako *actor) {
     ZakoAI_Type25_BuzzSE_8013E358(actor);
 
     switch (actor->state) {
-    case 1:
+    case ZAKO_T25_STATE_WAIT:
         Zako_OrbitHome_80055E8C(actor, 0xC);
         ZakoAI_Type25_BobToY_8013E51C(actor, actor->homeY);
         Obj_ApplyVelocity_80055510(actor);
@@ -765,20 +765,20 @@ void ZakoAI_Type25_Update_8013E7E8(Zako *actor) {
                 ptr = &D_800EC2A0_player;
                 if (Zako_GetGroundY_80056C78(actor, 0, 0, 0) >= ptr->posY) {
                     if (actor->posY < ptr->posY) {
-                        actor->state = 2;
+                        actor->state = ZAKO_T25_STATE_CHASE;
                         actor->scaleZ = 0;
                     }
                 }
             }
         }
         break;
-    case 2:
+    case ZAKO_T25_STATE_CHASE:
         ZakoAI_Type25_Chase_8013E6F8(actor);
         ZakoAI_Type25_BobToY_8013E51C(actor, D_800EC2C8_playerPosY - 0x200);
         Obj_ApplyVelocity_80055510(actor);
         ZakoAI_Type25_CheckGiveUp_8013E604(actor);
         break;
-    case 5:
+    case ZAKO_T25_STATE_ATTACK:
         ZakoAI_Type25_Chase_8013E6F8(actor);
         ZakoAI_Type25_BobToY_8013E51C(actor, D_800EC2C8_playerPosY - 0x200);
         Obj_ApplyVelocity_80055510(actor);

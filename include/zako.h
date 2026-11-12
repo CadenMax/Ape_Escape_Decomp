@@ -924,14 +924,18 @@ extern s8 D_800E78AC_zakoValue2;
                                         // ZAKO_T4A_STATE_CHARGE again (from the code turned to a new heading)
 
 // Type 0x0A of Primitive Ocean (ZakoAI_Type0A_* of bns.046800; a hammerhead shark), room 0x16: 1 -> 2 -> 5 -> 1, and
-// 3 when Spike was placed in front of it in the water (seen in game). From the code the same handler serves type 0x58,
-// which was not run. 4 (from the code the rest of the lunge) was not reached and stays a number. Speeds in x/z.
+// 3 when Spike was placed in front of it in the water (seen in game). From the code the same handler serves type 0x58
+// (a dark blue shark, room 0x16), seen too: 2 -> 5 -> 1 -> 3 -> 4 -> 2, twice, with Spike placed in front of it in the
+// water (its 3 ran 98 VSyncs, and he was hurt (0x4C) both times). Speeds in x/z.
 #define ZAKO_T0A_STATE_PATROL 1         // swims, 100 to 108 VSyncs when nothing cut it short
 #define ZAKO_T0A_STATE_SLOW 2           // slows from about 15 to 8 per VSync, 70 VSyncs in each of 12 runs
 #define ZAKO_T0A_STATE_ATTACK 3         // opens its jaws at Spike, 48 to 56 VSyncs; twice it lunged about 420 in x/z
                                         // and Spike was hurt (0x4C) near its end; then ZAKO_T0A_STATE_SLOW
 #define ZAKO_T0A_STATE_BACK_OFF 5       // darts back about 320 in x/z in 8 VSyncs, then ZAKO_T0A_STATE_PATROL the other
                                         // way
+#define ZAKO_T0A_STATE_SWIM_ON 4        // seen with type 0x58 only: after ZAKO_T0A_STATE_ATTACK swims on at about 16
+                                        // per VSync, 34 and 84 VSyncs (from the code until its target or area edge),
+                                        // then ZAKO_T0A_STATE_SLOW
 
 // Type 0x01 of Dinosaur Valley (ZakoAI_Type01_* of bns.033000; the Triceratops), room 0x05: 1 -> 2 -> 3 -> 4 -> 1,
 // three times (seen in game, with its state, anim, life and status set back by hand from the scene's 5, and its
@@ -951,6 +955,60 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T36_STATE_FIRE 2           // a red flash and an orange shot from the cannon, 22 VSyncs
 #define ZAKO_T36_STATE_WAIT_FIRE 4      // until the fire signal: 899 VSyncs without it; left on the row each write
                                         // of it first showed
+
+// Type 0x1C of Dexter's Island (ZakoAI_Type1C_* of bns.06B800; a grey cratered ball), room 0x1A: 2 -> 3 -> 4 -> 1 ->
+// 2 -> 3 -> 4 (seen in game, with Spike placed at it once). Speeds in z, the only axis it moved in.
+#define ZAKO_T1C_STATE_DROP 1           // falls from 3,780 above its home height and bounces (twice on the rows), 86
+                                        // VSyncs, then ZAKO_T1C_STATE_ROLL (from the code on its 4th landing)
+#define ZAKO_T1C_STATE_ROLL 2           // rolls along its path, about 14 to 17 per VSync
+#define ZAKO_T1C_STATE_SHATTER 3        // 2 VSyncs (seen in RAM only): once the row after Spike's body touched it, once
+                                        // the row after it rolled into him where he stood (from the code a hit does it
+                                        // too)
+#define ZAKO_T1C_STATE_BROKEN 4         // in grey chunks, then gone, 482 VSyncs (from the code its 240-update
+                                        // countdown), then ZAKO_T1C_STATE_DROP
+
+// Type 0x15 of Dexter's Island (ZakoAI_Type15_* of bns.06B800; a large red creature whose jaws open), room 0x18:
+// 1 -> 2 -> 3 -> 4 -> 1, unmoved (seen in game, with one Stun Club swing at it (the club put in Spike's hand by a RAM
+// write, Spike placed in front of it) and Spike placed away again).
+#define ZAKO_T15_STATE_CLOSED 1         // jaws closed (from the code until a hit on its body box)
+#define ZAKO_T15_STATE_OPENING 2        // the jaws opening, 96 VSyncs; entered during the swing
+#define ZAKO_T15_STATE_OPEN 3           // wide open, 628 VSyncs, left on the row Spike was placed away (from the code
+                                        // a 240-update countdown, then Spike not within 0x600 of its body box in x/z)
+#define ZAKO_T15_STATE_CLOSING 4        // closing, 92 VSyncs, then ZAKO_T15_STATE_CLOSED
+
+// Type 0x25 of The Great Wall (ZakoAI_Type25_* of bns.05D800; a flying brown pot with a red rim), room 0x28:
+// 1 -> 2 -> 5 -> 1, twice, then 2 (seen in game, with Spike held in the air under it by hand). Speeds in x/z.
+#define ZAKO_T25_STATE_WAIT 1           // 122 VSyncs each time, moving about 6 per VSync (from the code it circles its
+                                        // home for a 60-update count, then looks for Spike below it)
+#define ZAKO_T25_STATE_CHASE 2          // flies to about 512 above Spike, about 6.6 per VSync, 54 VSyncs each time
+#define ZAKO_T25_STATE_ATTACK 5         // hovers over him (within 166 in x/z), 270 and 242 VSyncs, the stick on its top
+                                        // turning for the last 60; Spike was hurt once, at the end of the second (from
+                                        // the code it fires during that turn)
+
+// Type 0x3E of Jungle River (ZakoAI_Type3E_* of bns.037800, room 0x06) and Urban City (ZakoAI_Type3E_* of bns.073000,
+// room 0x35), the same steps in two copies; a small yellow-and-black striped flier: 1 -> 2 -> 3 -> 1 (seen in game,
+// with Spike placed under it and then placed away). Speeds in x/z.
+#define ZAKO_T3E_STATE_CIRCLE 1         // circles its home, about 25 per VSync, 2.6 to 7.4 turns in 420 to 581 VSyncs
+#define ZAKO_T3E_STATE_CHASE 2          // after Spike, 94 to 114 VSyncs (from the code a countdown); twice in Jungle
+                                        // River it reached him, he was knocked back and it stopped moving (from the
+                                        // code killed)
+#define ZAKO_T3E_STATE_RETURN 3         // back to its home and height, about 9 per VSync, 146 and 122 VSyncs (4 when it
+                                        // was near), then ZAKO_T3E_STATE_CIRCLE
+
+// Type 0x27 of Dexter's Island (ZakoAI_Type27_Update_8013E6BC of bns.06B800; a small many-coloured crystal-like
+// creature), room 0x19: 1 -> 2 -> 3 -> 1 (seen in game, with Spike placed under it and then placed away). Speeds in
+// x/z.
+#define ZAKO_T27_STATE_CIRCLE 1         // circles its home, about 25 per VSync, 6.3 turns in 471 VSyncs
+#define ZAKO_T27_STATE_CHASE 2          // after Spike, 112 VSyncs, rising 1,120 toward his height
+#define ZAKO_T27_STATE_RETURN 3         // back to its home and height, about 9 per VSync, 96 VSyncs, then
+                                        // ZAKO_T27_STATE_CIRCLE
+
+// Type 0x47 of Trick Castle (ZakoAI_Type47_Update_8013FB20 of bns.062800; a small purple winged flier), room 0x2F:
+// 1 -> 2 -> 3 -> 1 (seen in game, with Spike placed under it and then placed away). Speeds in x/z. Its Specter Land
+// copies were not run.
+#define ZAKO_T47_STATE_WAIT 1           // unmoved at its home
+#define ZAKO_T47_STATE_CHASE 2          // after Spike, 80 VSyncs
+#define ZAKO_T47_STATE_RETURN 3         // back to its home, about 8 per VSync, 62 VSyncs, then ZAKO_T47_STATE_WAIT
 
 // Zako.monkeySignal values (Zako_SignalBySpawn_80052CC0's second argument), from the code: each value has one sender,
 // and the name says only who sent it (monkey.c); what the enemy does with it is per type.
