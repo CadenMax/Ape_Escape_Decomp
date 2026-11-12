@@ -1431,7 +1431,7 @@ s32 Mechanism_CountMoveInit_80140048(Mechanism *self) {
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     obj->phase = 0;
-    self->state = 0;
+    self->state = COUNTMOVE_FOLLOW;
     self->unk6 = 0;
     self->unk12 = 0;
     D_80141B3C_countMoveSe = -1;
@@ -1472,11 +1472,11 @@ s32 Mechanism_CountMoveUpdate_801400C4(Mechanism *p) {
     }
 
     switch (p->state) {
-    case 0:
+    case COUNTMOVE_FOLLOW:
         t = p->unk12;
 
         if (val < p->unk12) {
-            p->state = 2;
+            p->state = COUNTMOVE_RETURN;
             p->unk12 = t - p->unkE;
         } else {
             p->unk12 = val;
@@ -1486,32 +1486,32 @@ s32 Mechanism_CountMoveUpdate_801400C4(Mechanism *p) {
             }
 
             p->unk12 = p->unkA;
-            p->state = 1;
+            p->state = COUNTMOVE_HELD;
             p->unk6 = p->unkC;
         }
         break;
-    case 1:
+    case COUNTMOVE_HELD:
         p->unk6--;
         if (p->unk6 < 0) {
-            p->state = 2;
+            p->state = COUNTMOVE_RETURN;
         }
         break;
-    case 2:
+    case COUNTMOVE_RETURN:
         p->unk12 -= p->unkE;
         if (p->unk12 < val) {
             p->unk12 = val;
 
             if (val < p->unkA) {
-                p->state = 0;
+                p->state = COUNTMOVE_FOLLOW;
                 break;
             }
 
             p->unk12 = p->unkA;
-            p->state = 1;
+            p->state = COUNTMOVE_HELD;
             p->unk6 = p->unkC;
         } else if (p->unk12 < 0) {
             p->unk12 = 0;
-            p->state = 0;
+            p->state = COUNTMOVE_FOLLOW;
         }
         break;
     }

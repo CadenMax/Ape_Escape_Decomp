@@ -1075,10 +1075,14 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x07 of Frozen Ocean (ZakoAI_Type07_* of bns.04B800; the mammoth), room 0x1D: 1 -> 3 -> 1 (seen in game, with
 // Spike's position held 650 behind it by hand, re-set every 4 VSyncs, turned to face it by a RAM write, and one Stun
 // Club swing at its body, the club put in his hand by a RAM write). Spike was hurt (0x1D) during the stomp. 4 (from
-// the code after a hit on the target on its back) was not reached and keeps its number.
+// the code after a hit on the target on its back) was not reached and keeps its number: with Spike's position held
+// by hand 200 behind that target's collision shape, at three heights from about 100 below it to about 150 above, and
+// 12 swings in each with his facing written toward the shape, its contact was never set (from the lowest height the
+// swings hit the body instead, and it entered ZAKO_T07_STATE_STOMP twice; Spike was not hurt in those runs).
 #define ZAKO_T07_STATE_WALK 1           // walks its path, about 5 per VSync in x/z
-#define ZAKO_T07_STATE_STOMP 3          // from the row after the hit: rears up and stomps, a white ring spreading from
-                                        // its feet, 210 VSyncs, moving 63 in x/z in all, then ZAKO_T07_STATE_WALK
+#define ZAKO_T07_STATE_STOMP 3          // from the row after the hit: ends its walking step (8 to 62 VSyncs), then
+                                        // rears up and stomps (a white ring spreading from its feet, seen once); 206 to
+                                        // 260 VSyncs in three runs, moving 43 to 325 in x/z, then ZAKO_T07_STATE_WALK
 
 // Zako.monkeySignal values (Zako_SignalBySpawn_80052CC0's second argument), from the code: each value has one sender,
 // and the name says only who sent it (monkey.c); what the enemy does with it is per type.

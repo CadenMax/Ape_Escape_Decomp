@@ -1569,7 +1569,7 @@ int Mechanism_CountGrowInit_80140224(Mechanism *task)
     Mechanism *entry;
 
     object->flags = (object->flags & ~ROOMOBJ_MODE_MASK) | 1;
-    task->state = 0;
+    task->state = COUNTGROW_FOLLOW;
     task->unk6 = 0;
     task->unk12 = 0;
     task->unk14 = -1;
@@ -1612,43 +1612,43 @@ s32 Mechanism_CountGrowUpdate_801402C0(Mechanism *self) {
     }
 
     switch (self->state) {
-    case 0:
+    case COUNTGROW_FOLLOW:
         prev = self->unk12;
 
         if (count < self->unk12) {
-            self->state = 2;
+            self->state = COUNTGROW_RETURN;
             self->unk12 = prev - self->unkE;
         } else {
             self->unk12 = count;
 
             if (count >= self->unkA) {
                 self->unk12 = self->unkA;
-                self->state = 1;
+                self->state = COUNTGROW_HELD;
                 self->unk6 = self->unkC;
             }
         }
         break;
-    case 1:
+    case COUNTGROW_HELD:
         self->unk6 = self->unk6 - 1;
         if (self->unk6 < 0) {
-            self->state = 2;
+            self->state = COUNTGROW_RETURN;
         }
         break;
-    case 2:
+    case COUNTGROW_RETURN:
         self->unk12 = self->unk12 - self->unkE;
         if (self->unk12 < count) {
             self->unk12 = count;
 
             if (count >= self->unkA) {
                 self->unk12 = self->unkA;
-                self->state = 1;
+                self->state = COUNTGROW_HELD;
                 self->unk6 = self->unkC;
             } else {
-                self->state = 0;
+                self->state = COUNTGROW_FOLLOW;
             }
         } else if (self->unk12 < 0) {
             self->unk12 = 0;
-            self->state = 0;
+            self->state = COUNTGROW_FOLLOW;
         }
         break;
     }

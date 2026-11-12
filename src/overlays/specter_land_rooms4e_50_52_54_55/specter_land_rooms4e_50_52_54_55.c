@@ -2098,7 +2098,7 @@ s32 Mechanism_CountStretchInit_8014143C(Mechanism *self) {
     s32 size;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
-    self->state = 0;
+    self->state = COUNTSTRETCH_FOLLOW;
     self->unk6 = 0;
     self->unk12 = self->unkC;
     self->unk14 = obj->sizeZ;
@@ -2154,40 +2154,40 @@ s32 Mechanism_CountStretchUpdate_8014153C(Mechanism *self) {
     }
 
     switch (self->state) {
-    case 0:
+    case COUNTSTRETCH_FOLLOW:
         if (count < self->unk12) {
-            self->state = 2;
+            self->state = COUNTSTRETCH_RETURN;
         } else {
             self->unk12 = count;
 
             if (count >= self->unkA) {
                 self->unk12 = self->unkA;
-                self->state = 1;
+                self->state = COUNTSTRETCH_HELD;
                 self->unk6 = self->unk10;
             }
         }
         break;
-    case 1:
+    case COUNTSTRETCH_HELD:
         self->unk6 -= 1;
         if (self->unk6 < 0) {
-            self->state = 2;
+            self->state = COUNTSTRETCH_RETURN;
         }
         break;
-    case 2:
+    case COUNTSTRETCH_RETURN:
         self->unk12 -= self->unkE;
         if (self->unk12 < count) {
             self->unk12 = count;
 
             if (count >= self->unkA) {
                 self->unk12 = self->unkA;
-                self->state = 1;
+                self->state = COUNTSTRETCH_HELD;
                 self->unk6 = self->unkC; // scaleMin, not holdFrames (true to the bytes)
             } else {
-                self->state = 0;
+                self->state = COUNTSTRETCH_FOLLOW;
             }
         } else if (self->unk12 < self->unkC) {
             self->unk12 = self->unkC;
-            self->state = 0;
+            self->state = COUNTSTRETCH_FOLLOW;
         }
         break;
     }

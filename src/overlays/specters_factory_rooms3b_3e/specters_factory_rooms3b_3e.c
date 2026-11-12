@@ -1706,7 +1706,7 @@ int Mechanism_CountMoveInit_80140CDC(Mechanism *task)
     object->baseX = x;
     object->baseY = y;
     object->baseZ = z;
-    task->state = 0;
+    task->state = COUNTMOVE_FOLLOW;
     task->unk6 = 0;
     task->unk12 = 0;
     task->unk16 = -1;
@@ -1745,43 +1745,43 @@ s32 Mechanism_CountMoveUpdate_80140D60(Mechanism *e) {
     }
 
     switch (e->state) {
-    case 0:
+    case COUNTMOVE_FOLLOW:
         level = e->unk12;
 
         if (count < e->unk12) {
-            e->state = 2;
+            e->state = COUNTMOVE_RETURN;
             e->unk12 = level - e->unkE;
         } else {
             e->unk12 = count;
 
             if (count >= e->unkA) {
                 e->unk12 = e->unkA;
-                e->state = 1;
+                e->state = COUNTMOVE_HELD;
                 e->unk6 = e->unkC;
             }
         }
         break;
-    case 1:
+    case COUNTMOVE_HELD:
         e->unk6 = e->unk6 - 1;
         if (e->unk6 < 0) {
-            e->state = 2;
+            e->state = COUNTMOVE_RETURN;
         }
         break;
-    case 2:
+    case COUNTMOVE_RETURN:
         e->unk12 = e->unk12 - e->unkE;
         if (e->unk12 < count) {
             e->unk12 = count;
 
             if (count >= e->unkA) {
                 e->unk12 = e->unkA;
-                e->state = 1;
+                e->state = COUNTMOVE_HELD;
                 e->unk6 = e->unkC;
             } else {
-                e->state = 0;
+                e->state = COUNTMOVE_FOLLOW;
             }
         } else if (e->unk12 < 0) {
             e->unk12 = 0;
-            e->state = 0;
+            e->state = COUNTMOVE_FOLLOW;
         }
         break;
     }

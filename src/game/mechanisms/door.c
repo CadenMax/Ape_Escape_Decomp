@@ -558,10 +558,10 @@ int Mechanism_CountRiseInit_8008F548(Mechanism *task)
     }
 
     if (task->unkC == 0) {
-        task->state = 3;
+        task->state = COUNTRISE_DOWN;
         task->unk6 = 0;
     } else {
-        task->state = 0;
+        task->state = COUNTRISE_FULLY_RAISED;
         task->unk6 = object->sizeY;
     }
 
@@ -601,23 +601,23 @@ s32 Mechanism_CountRiseUpdate_8008F61C(Mechanism *entry) {
             D_800B4E24_roomModels[idx2].areaMask = 0;
         }
 
-        entry->state = 0;
+        entry->state = COUNTRISE_FULLY_RAISED;
     } else if (sum <= 0) {
-        if (entry->state == 5) {
+        if (entry->state == COUNTRISE_RAISED) {
             sfx = RoomObj_SurfaceSoundId_8005BBB8(obj->surface);
             if (sfx >= 0) {
                 Sound_PlaySEAt_80087AF8(sfx, (Vec3u *)obj);
             }
         }
 
-        entry->state = 3;
+        entry->state = COUNTRISE_DOWN;
     } else {
         idx3 = obj->model;
         if (idx3 >= 0) {
             D_800B4E24_roomModels[idx3].areaMask = 0xFFFF;
         }
 
-        entry->state = 5;
+        entry->state = COUNTRISE_RAISED;
     }
 
     if (sum > 0) {

@@ -3148,7 +3148,7 @@ s32 Mechanism_CountGrowInit_80143BF8(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-    e->state = 0;
+    e->state = COUNTGROW_FOLLOW;
     e->unk12 = 0;
     e->unk14 = -1;
     e->unk6 = e->unk10;
@@ -3191,32 +3191,32 @@ s32 Mechanism_CountGrowUpdate_80143CC0(Mechanism *self, s32 count) {
     }
 
     switch (self->state) {
-    case 0:
+    case COUNTGROW_FOLLOW:
         if (cur < self->unk6) {
-            self->state = 2;
+            self->state = COUNTGROW_RETURN;
         } else {
             self->unk6 = cur;
 
             if (cur >= 0x1000) {
                 self->unk6 = 0x1000;
-                self->state = 1;
+                self->state = COUNTGROW_HELD;
                 self->unk12 = self->unkC;
             }
         }
         break;
-    case 1:
+    case COUNTGROW_HELD:
         if (--self->unk12 < 0) {
-            self->state = 2;
+            self->state = COUNTGROW_RETURN;
         }
         break;
-    case 2:
+    case COUNTGROW_RETURN:
         self->unk6 -= self->unkE;
         if (self->unk6 < cur) {
             self->unk6 = cur;
-            self->state = 0;
+            self->state = COUNTGROW_FOLLOW;
         } else if (self->unk6 < self->unk10) {
             self->unk6 = self->unk10;
-            self->state = 0;
+            self->state = COUNTGROW_FOLLOW;
         }
         break;
     }
