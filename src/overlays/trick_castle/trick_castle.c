@@ -348,7 +348,7 @@ s32 TrickCastle_BossIntroDone_8013D0C8(void) {
     return ret;
 }
 
-// Save_ProgressByte(1) == 5; ZakoAI_Type1E_CheckAppear does not wake the boss when it is true. 5 is the final state of Mechanism_BossRoom; byte 1 is "boss already beaten": beating the boss sets byte 1 from 2 to 5 after the stage clear, and with 5 the boss does not wake (seen in game).
+// Save_ProgressByte(1) == 5; ZakoAI_Type1E_CheckAppear does not wake the boss when it is true. 5 is the final state of Mechanism_BossRoom; byte 1 is "boss already beaten": beating the boss sets byte 1 from 2 to 5 after the stage clear, and with 5 the boss does not wake (seen in game, with the boss's defeat forced and, for the second part, byte 1 set to 5 by hand).
 s32 TrickCastle_BossDefeated_8013D118(void) {
     return Save_ProgressByte_8009648C(1) == SAVE_PROGRESS_DONE;
 }

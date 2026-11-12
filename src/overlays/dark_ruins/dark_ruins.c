@@ -1056,7 +1056,7 @@ void ZakoAI_Type14_Circle_8013EE70(Zako *actor) {
     actor->rotX = actor->orbitAngle;
 }
 
-// ZAKO type 0x14 (level 5: D_800A8290_rooms gives level 5 for rooms 0x0B-0x0E; the explosion seen in game in Dark Ruins): circles home; once velY > 0 during knockback it runs StartExplode, then each time its
+// ZAKO type 0x14 (level 5: D_800A8290_rooms gives level 5 for rooms 0x0B-0x0E; the explosion seen in game in Dark Ruins, with the knockback forced): circles home; once velY > 0 during knockback it runs StartExplode, then each time its
 // animation reaches the last frame (it is put back one frame) runs one ExplosionStep, a hit sphere of radius
 // step * 0x118 / 8; after step 8 it is killed and drops its items.
 void ZakoAI_Type14_Update_8013EF54(Zako *self) {

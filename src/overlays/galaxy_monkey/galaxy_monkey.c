@@ -1157,7 +1157,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
 }
 
 // Galaxy Monkey, the arcade shooter built into KKIIDDZZ (game mode 0x21, overlay
-// bns.0C4800). PCSX-Redux: stepping on the pad under the "GALAXY MONKEY" screen in
+// bns.0C4800). Seen in game: stepping on the pad under the "GALAXY MONKEY" screen in
 // the Time Station arcade (room 0x5B) gives exit reason 30 -> mode 0x21, title menu
 // NORMAL PLAY / 3 MINUTE TIME ATTACK / HOW TO / OPTION / EXIT. Returns to 0xD.
 // The debug MINI GAME menu has a row that would load file 0x1AB and call this, but its cursor never reaches it.

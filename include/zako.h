@@ -450,7 +450,7 @@ extern s8 D_800E78AC_zakoValue2;
 // behaviour in the running game unless its comment says from the code or not seen (docs/zako.md); a type's own code
 // uses its own set only. Durations are in VSyncs; the game updates every second VSync.
 // Types 0x03 / 0x0E / 0x49 (ZakoAI_Type03_0E_49_80053570), Fossil Field: Spike walking at it gives 1 -> 2 -> 3 -> 6 ->
-// 7 -> 1, contact alone 3 -> 6 -> 7 -> 1 (seen in game). 4 lasts one frame only, at the area edge (from the code, not
+// 7 -> 1, contact alone 3 -> 6 -> 7 -> 1, and 5 in another slot (seen in game). 4 lasts one frame only, at the area edge (from the code, not
 // seen). 10-12 are type 0x49 only: 10 -> 11 -> 12 -> 5 (seen in game with state 10 forced).
 #define ZAKO_T03_STATE_WANDER 1
 #define ZAKO_T03_STATE_HOP 2        // the hop on spotting Spike
@@ -579,7 +579,7 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x56 (ZakoAI_Type56_Update_8013EE4C, the clown on a ball in Specter Land room 0x47): with no input 8 -> 9 -> 6
 // <-> 7; a Stun Club hit outside 4-7 starts 2 -> 3 -> 4 -> 5 -> 3 ... (seen in game). 9 (anims 12, 13, 2, 3; the clown
-// was always off screen) and 1 stay numbers.
+// was off screen each time it was watched) and 1 stay numbers.
 #define ZAKO_T56_STATE_JUGGLE 2             // stands on its ball and juggles, then ZAKO_T56_STATE_SUMMON
 #define ZAKO_T56_STATE_SUMMON 3             // jumps up out of view off the ball and comes back down with the balloons (satellites)
 #define ZAKO_T56_STATE_SUMMON_END 4         // back on the ball, the balloons circling it (18-21 VSyncs)
@@ -616,8 +616,9 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T6A_STATE_WAIT 8               // above the room until Spike is near its home and within 200 of its home's height,
                                             // the floor (it dropped when Spike fell to y -2154, not while he was at its own height)
 #define ZAKO_T6A_STATE_DROP 9               // falls to the floor
-#define ZAKO_T6A_STATE_DYING 12             // after the hit that took its last life: burns and sparks
-#define ZAKO_T6A_STATE_EXPLODED 13          // blows apart into its parts, then the slot is freed
+#define ZAKO_T6A_STATE_DYING 12             // after the hit that took its last life: burns and sparks (seen with its life
+                                            // forced to 4)
+#define ZAKO_T6A_STATE_EXPLODED 13          // blows apart into its parts, then the slot is freed (same forced run)
 
 // Type 0x16 (ZakoAI_Type16_Update_8013E134, the blue shot thrower of Tranquil Temple, room 0x26). Spike near: 2 -> 7 ->
 // 3 -> 4 -> 3 -> 5 -> 9 -> 5 -> 6 ...; Spike far: 6 -> 7 -> 6 -> 7 -> 6 -> 8 -> 1; Stun Club hits: 11, then 1 (seen in
@@ -647,7 +648,8 @@ extern s8 D_800E78AC_zakoValue2;
                                             // in Monkey Hot Springs a puff of dust from the stone floor
 #define ZAKO_T26_STATE_FIRE_WINDUP 7        // points its cannon (18 VSyncs; SE 0x61 from the code)
 #define ZAKO_T26_STATE_SHOOT 4              // fires a dark shot toward Spike (one seen in flight); Spike was knocked down
-                                            // (player state 0x1D) as each ended
+                                            // (player state 0x1D) as each ended, except a few that lasted only 2
+                                            // VSyncs in Monkey Hot Springs
 #define ZAKO_T26_STATE_BURROW 6             // rears up with snow spraying at its base and sinks out of view (22 VSyncs);
                                             // in Monkey Hot Springs a flash as it sank
 
@@ -671,8 +673,8 @@ extern s8 D_800E78AC_zakoValue2;
                                             // and sends Mechanism_Signal(12, 2); the signal was not seen
 
 // Type 0x04, the T-Rex of Dinosaur Valley (ZakoAI_Type04_* of bns.033000), room 0x04. Spike in front of it: 1 -> 2 -> 3
-// -> 4 -> 5 -> 1; with Spike behind it, 6 -> 2 (seen in game). 8 (its attack landed, from the code) was not reached and
-// stays a number.
+// -> 4 -> 5 -> 1; with Spike behind it after it walked past him, 6 -> 2 (seen in game; placed behind it at the start,
+// it stayed 1). 8 (its attack landed, from the code) was not reached and stays a number.
 #define ZAKO_T04_STATE_WALK 1           // walks toward Spike, later a rectangular route (anim 0)
 #define ZAKO_T04_STATE_ALERT 2          // stands upright, head raised, then leans forward (anim 2)
 #define ZAKO_T04_STATE_CHARGE 3         // lunges at Spike, speeding up
@@ -685,7 +687,7 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x00, the pterodactyl of Dinosaur Valley (ZakoAI_Type00_* of bns.033000), room 0x03. Spike under its home: 2 ->
 // 3 -> 4 -> 5 -> 7 -> 8 -> 1; Spike out of its reach: 2 -> 3 -> 4 -> 5 -> 6 -> 1, over and over (seen in game).
-#define ZAKO_T00_STATE_CIRCLE 1         // circles its home, about 1,200-1,400 from it
+#define ZAKO_T00_STATE_CIRCLE 1         // goes round its home, about 1,200-1,400 from it (most of one turn seen)
 #define ZAKO_T00_STATE_SWOOP_WINDUP 2   // unmoved, anim 2; then ZAKO_T00_STATE_SWOOP. From the code entered when Spike is
                                         // inside its area, with his position stored as the target
 #define ZAKO_T00_STATE_SWOOP 3          // swoops down toward where Spike stood
@@ -727,7 +729,7 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T38_STATE_BURIED 1     // only the bucket and two blue hands on the snow
 #define ZAKO_T38_STATE_RISE 2       // rises out of the snow into a snowman
 #define ZAKO_T38_STATE_HOP 3        // hops at Spike
-#define ZAKO_T38_STATE_RETREAT 4    // after reaching him; Spike knocked down onto the snow
+#define ZAKO_T38_STATE_RETREAT 4    // after reaching him; Spike seen lying on the snow
 #define ZAKO_T38_STATE_SINK 5       // shrinks back into the snow, leaving the bucket
 // Type 0x4E in Jungle River (ZakoAI_Type4E_* of bns.037800, the tree with two leaf-ball parts of type 0x50), room 0x07,
 // woken by its monkeySignal (written by hand in place of a monkey entering its node): 1 -> 2 -> 3 -> 4 -> 8 -> 4 -> 8;
@@ -752,8 +754,8 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x1E (the Trick Castle boss, the axe knight of room 0x30; ZakoAI_Type1E_* of bns.062800 only), with the boss
 // not yet beaten and its search radius forced so it wakes at once: 1 -> 11 -> 10 -> 7 -> 3 -> 2 -> 8 -> 2 -> 7 -> 3 ->
 // 8 ... (seen in game).
-#define ZAKO_T1E_STATE_DORMANT 1        // nothing of it in the arena; it stays 1 once the boss is beaten (progress byte 1 =
-                                        // 5)
+#define ZAKO_T1E_STATE_DORMANT 1        // nothing of it in the arena; it stays 1 once the boss is beaten (seen with
+                                        // progress byte 1 forced to 5)
 #define ZAKO_T1E_STATE_APPEAR 11        // lightning from above strikes the floor ahead of Spike
 #define ZAKO_T1E_STATE_GROW_IN 10       // a flash on the floor, then a rainbow column that takes the knight's shape
 #define ZAKO_T1E_STATE_WIND_UP 7        // first inside a blue-white column, then stands with its axe raised; the later ones
@@ -879,7 +881,7 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T71_STATE_WAIT_RAISED 2    // raised, until D_80143898_childrenCleared is set. What sets it in play (its four
                                         // type-0x70 children all knocked away) is from the code
 #define ZAKO_T71_STATE_DROP 3           // comes back down, 154 VSyncs
-#define ZAKO_T71_STATE_LOWERED 4        // lowered, the only state in which Stun Club hits take its life (4 per hit); back
+#define ZAKO_T71_STATE_LOWERED 4        // lowered; Stun Club hits take 4 life each (only tried in this state); back
                                         // to ZAKO_T71_STATE_RISE when its 150-update countdown runs out (from the
                                         // code), ZAKO_T71_STATE_DEFEATED at life 0
 #define ZAKO_T71_STATE_DEFEATED 6       // life 0: rises and stays risen, not broken up. The wreck model and the

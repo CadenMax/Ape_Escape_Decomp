@@ -388,7 +388,7 @@ int LevelSelect_ClearScreen_80136000(void)
 // 0x80154000, restores the cursor from Game.selEra / selStage, then each update reads the pad, swaps buffers, draws
 // the rotating room model and side models, the era's level models on a ring, badges, the level name and a band of
 // random-brightness horizontal lines (y 0x20-0x5B), and calls LevelSelect_Update_8013792C until it returns a negative code, which is
-// turned into the next Game.gameMode. PCSX-Redux: LevelSelect_Update returns to 0x80137360, inside this loop.
+// turned into the next Game.gameMode. Seen in game: LevelSelect_Update returns to 0x80137360, inside this loop.
 s32 LevelSelect_Main_8013606C(void) {
     MATRIX m;
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match

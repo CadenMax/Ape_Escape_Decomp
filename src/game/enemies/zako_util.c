@@ -5,7 +5,8 @@
 // developers' original files, recovered from the link layout of the prototype: retail pads neither edge (both starts
 // are 16-byte aligned, so the files before and after happened to end on 16-byte boundaries), but the prototype puts 2
 // nop words before its copy of Zako_IsOutsideArea (after its copy of ZakoAI_SetupOnly_80055348) and 1 before its copy
-// of Zako_KillAllWithCollider_80058720 (after its copy of Zako_FacePathPoint), the same padding to a 16-byte object start that marks every padded edge in retail. The functions
+// of Zako_KillAllWithCollider_80058720 (after its copy of Zako_FacePathPoint), the same padding to a 16-byte object
+// start that marks every padded edge in retail. The functions
 // on each side of the two edges are next to each other in both builds, so the edges carry over. Its data sits between
 // zako_ai.c's and zako_debug.c's: D_800AF600_deflectRingEffect (read by Zako_SpawnDeflectRing) and
 // D_800AF654_zakoGenHandlers (the generator table: zako.c reads it, but its entries are this file's generators), up to

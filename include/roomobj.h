@@ -290,7 +290,7 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 
 // Mechanism.state per handler (seen in game unless marked from the code). Values of other handlers stay numbers.
 // FloorSwitch_Init_80090684 / FloorSwitch_Update_80090740 (main EXE), seen with Spike placed on the switches.
-#define FLOORSWITCH_UP 0                // at load, and again 3 VSyncs after Spike leaves it
+#define FLOORSWITCH_UP 0                // at load, and again after Spike leaves it (3 VSyncs later, one sample)
 #define FLOORSWITCH_PRESSED 1           // while Spike stands on it; the code triggers entry unkC and swaps the mesh on each
                                         // change
 // Mechanism_FallingFloorUpdate_80140D4C (Dark Ruins, bns.03E000) and Mechanism_FallingFloorUpdate_80140730 (Monkey Hot
@@ -351,7 +351,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // Mechanism_Signal_8005B8A0's commands 12 / 13 / 15 move the entry they name from
                                         // 4 to 5, and the only call naming entry 0 in this overlay is type 0x71's
                                         // (13, 0, 0), each update in its ZAKO_T71_STATE_DEFEATED; that call was seen sent
-                                        // every 2 VSyncs (from ZakoAI_Type71_Update_8013FFA8)
+                                        // every 2 VSyncs (from ZakoAI_Type71_Update_8013FFA8) in a separate run of
+                                        // this room
 #define PROXIMITYRISE_RAISED_FINAL 6    // raised (y -3584) with Spike past it; from the code nothing in the handler leaves
                                         // 6, and its init sets 6 when the entry's unkA is not 0
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);

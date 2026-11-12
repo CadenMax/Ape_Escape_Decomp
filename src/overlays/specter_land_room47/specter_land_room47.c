@@ -1593,7 +1593,7 @@ s32 Mechanism_BreakAwayInit_801403CC(Mechanism *e) {
     return 0;
 }
 
-// Breaks its room object away (debris, shake, rumble) when its entry is set to state 1; that happens when type 0x56 is defeated (seen in game). Does nothing while entry 0 is in state 5 or gameMode is 0x13.
+// Breaks its room object away (debris, shake, rumble) when its entry is set to state 1; that happens when type 0x56 is defeated (from the code: ZakoAI_Type56_SignalDefeated_8013E864 signals it; the break seen in game with the defeat and state 1 both forced). Does nothing while entry 0 is in state 5 or gameMode is 0x13.
 // State 2 instead restores its collision and model once Spike is near (0, -0xA00, 0xD00) at y >= -0xC2F.
 s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
     RoomObj *obj;

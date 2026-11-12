@@ -792,8 +792,9 @@ def cmd_reorder_epilogue(_args):
 # epilogue down to just above it, keeping their relative order and leaving the
 # rest of the block untouched. It must run on cc1's output, before
 # reorder-epilogue (which removes the pattern it anchors on). Per function
-# only: applied globally it breaks 7 of 60 mini3 units (it is what mini3
-# 80105CDC needs under maspsx-ep and 80112570 under nosplit + gas).
+# only: applied globally it breaks 7 of the 60 mini3 units matched before it
+# was added (it is what mini3 80105CDC needs under maspsx-ep and 80112570
+# under nosplit + gas).
 _RESTORE = re.compile(r"\tlw\t\$(31|16|17|18|19|20|21|22|23|30),\d+\(\$sp\)$")
 _BLOCK_EDGE = re.compile(r"\t(j|jal|jr|b\w*)\t")
 
@@ -825,7 +826,8 @@ def cmd_sink_restores(_args):
 # When a label sits between a load and its consumer, maspsx always writes the
 # load-delay nop AFTER the label (`lw $2,12($17)` / `$L46:` / `nop` / `sll
 # $4,$2,7`). That is MINI1/MINI2's assembler; the one that built BNS, MINI3
-# and main put it BEFORE the label (all 26 BNS/MINI3 sites), as GNU as does -- which is why only the gas side needed
+# and main put it BEFORE the label (all 26 BNS/MINI3 sites), as GNU as does --
+# which is why only the gas side needed
 # images.json "load_nop_after_label". The difference is one word inside the
 # function but moves every jump to that label: bns.021800 func_801375B4 and
 # its siblings bns.02D000 / bns.01D800 func_80136208 match word for word

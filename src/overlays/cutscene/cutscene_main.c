@@ -12,7 +12,7 @@
 
 // Story cutscenes (mode 0x1A; overlay bns.000000). Plays scene D_800EC410_game+0x8162
 // with Cutscene_PlayScene_80136074, then routes by scene: 0 -> mode 8 room 1 (NEW GAME
-// intro, then the Ancient Plain briefing; checked in PCSX-Redux), 1 / 5 ->
+// intro, then the Ancient Plain briefing; seen in game), 1 / 5 ->
 // Time Station, 2 -> title (set by the boot sequence), 3 -> play room 0x4E,
 // 4 -> mode 0x1D, 6 -> mode 0x23 (memory card), 7 -> mode 0xA room 6 (Jungle
 // River), 8 -> play room 0x56.

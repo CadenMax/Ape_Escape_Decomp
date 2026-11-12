@@ -148,8 +148,9 @@ typedef struct OtTagBuf {
 // while the picture fades in from black. 0 from the code: Transition_Update does nothing for it and every finished
 // transition stores it. 2, 3 and 4 seen in game: 4 after a door (TRANSITION_DOOR_ENTERED; the timer went 23 -> 1 over
 // 45 VSyncs, then kind 0; the wipe, Transition_DrawWipe_80079F2C, is from the code); 2 going to the level select and 3
-// going to a respawn (Game_Transition_8005D130 codes 7 and 0xB): the timer counted 1 -> 47 over 94 VSyncs, then kind 0
-// (the fade is from the code, and so is 3 unloading the sound before the screen is cleared).
+// going to a respawn, both started by calling Game_Transition_8005D130 by hand (codes 7 and 0xB): the timer counted
+// 1 -> 47 over 94 VSyncs, then kind 0 (not on screen: the fade is from the code, and so is 3 unloading the sound
+// before the screen is cleared).
 #define TRANSITION_KIND_NONE 0
 #define TRANSITION_KIND_FADE_IN 1
 #define TRANSITION_KIND_FADE_OUT 2
@@ -277,7 +278,7 @@ typedef struct Game {
     u32 cameraArea;                 // 0x8284 Room_AreaAt_80079858(eye)
     s32 modelCount;                 // 0x8288 D_800B4E24_roomModels entries
     s16 roomObjCount;               // 0x828C
-    s32 mechanismGroupCount;          // 0x8290 groups in mechanismGroups (same evidence)
+    s32 mechanismGroupCount;          // 0x8290 groups in mechanismGroups (seen in game)
     s32 triggerZoneCount;           // 0x8294
     s16 floorIgnoreObj;         // 0x8298 room object skipped by Ground_FindFloor (the object doing the query), -1 none
     u16 pad829A;                // 0x829A no access in retail or the prototype, whose Game has these bytes too

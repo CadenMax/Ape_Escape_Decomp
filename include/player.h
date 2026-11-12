@@ -239,14 +239,15 @@ extern Player D_800EC2A0_player;
 #define PLAYER_STATE_SWIM 0x47          // in water, moving
 #define PLAYER_STATE_LAND_HURT 0x4B     // hurt after a long fall (PlayerAct_Land)
 // Seen in game: a zako's hit sphere with collision flags kind 0x100 (the zako's collFlags,
-// Player_HandleContact_80067028; the Fossil Field zako's own hit gives 0x1B). Strength (low byte) below 2 gives 0x1C,
+// Player_HandleContact_80067028; written by hand as 0x100-0x103 for the check; the Fossil Field zako's own hit gives
+// 0x1B). Strength (low byte) below 2 gives 0x1C,
 // 2 and up 0x1B with the extra knocked-back voice (Player_PlaySE 8); both cost the attack's cookies and the
 // sliding-back animation plays (0x1C ends 8 VSyncs sooner, Spike stays on his feet).
 #define PLAYER_STATE_KNOCKED_BACK 0x1B
 #define PLAYER_STATE_STAGGER 0x1C
-#define PLAYER_STATE_LAUNCHED 0x2B      // thrown up by kind 0x400 (seen in game; the arc from contactKnockback's angle / speed), and (from the code) off a damaging floor (0x4D)
+#define PLAYER_STATE_LAUNCHED 0x2B      // thrown up by kind 0x400 (seen in game with the zako's collFlags written by hand as 0x400-0x403; the arc from contactKnockback's angle / speed), and (from the code) off a damaging floor (0x4D)
 #define PLAYER_STATE_LEAVE_STAGE 0x48   // on the exit pedestal, spinning glow effect around Spike (seen in game; PLAYER_MODE_LEAVE_STAGE)
-#define PLAYER_STATE_JUMP_AIR 0x09      // the airborne part of a jump: 8 -> 9 after 6 VSyncs, then passes the apex and lands; if still airborne after 52 VSyncs, -> 0xA (seen in game)
+#define PLAYER_STATE_JUMP_AIR 0x09      // the airborne part of a jump: 8 -> 9 after 6 VSyncs, then passes the apex and lands; if still airborne after 52 VSyncs, -> 0xA (seen in game; 0xA with Spike held in the air by hand)
 // Player_HandleContact's hit reaction, Player_StartHurtEffect_8006C348 and Player_UpdateHurtEffect's kind (hurtKind). Seen by
 // calling Player_StartHurtEffect in the running game: kind 1 blue-white sparkles and a blue light tint, kind 2 flames
 // and dark smoke, kind 3 electric zigzags.

@@ -41,7 +41,7 @@ LoadEntry D_80136300_room67LoadList[] = {
     { 0x135, 0, 0x80154000 },
 };
 
-// Entry of overlay file 0x1B0, which no mode-table row loads (forced in PCSX-Redux: room 0x63 gameplay). Plays
+// Entry of overlay file 0x1B0, which no mode-table row loads (forced in the running game: room 0x63 gameplay). Plays
 // demo room 0x63 + game.cutscene (+0x8162, not demoIdx) with this overlay's own load lists, allocating the
 // recorded-input buffer like Game_ResetActors; Room_Enter starts input replay for rooms 0x63-0x67. Returns to
 // the title (mode 3).

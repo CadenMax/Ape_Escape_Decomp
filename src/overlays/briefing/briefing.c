@@ -694,7 +694,7 @@ s32 Briefing_DrawBoxWipe_80136588(s16 d) {
 // ---- Main loop, intro and the briefing screen -----------------------------
 
 // Stage briefing before a stage (modes 8, 0xA, 0x12, 0x17; overlay bns.021800).
-// Seen in PCSX-Redux: 0xA "This stage has been COMPLETED" with monkeys and coin
+// Seen in game: 0xA "This stage has been COMPLETED" with monkeys and coin
 // counts, 0x12 "TIME ATTACK! Capture N monkeys, Beat the best time", and mode 8
 // after the NEW GAME intro (room 1). Mode 8 (first visit) first runs
 // Briefing_Intro_80136A1C, then carries on as 0xA. Next mode: 0x12 -> 0x13 (time attack

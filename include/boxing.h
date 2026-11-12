@@ -710,7 +710,8 @@ extern struct Panic D_801FFFFF_heapPanic;
 #define BOXING_GAME_BOXER1_LOST 0x8000
 // DOWN bits and DOWN_COUNT: Boxing_UpdateBoxers_80108668 keeps 0x40 << k set while boxer k's downTimer is running and
 // clears it otherwise; Boxing_UpdateBoxer_80108468 sets 0x20 once a downed boxer's downTimer is below 0x1F5;
-// Boxing_DrawScene_801027E0 then draws the count (from the code). Seen in game: a CPU punch knocked BRUNO down and 0x40
+// Boxing_DrawScene_801027E0 then draws the count (from the code). Seen in game, with the boxers' health set low by hand:
+// a CPU punch knocked BRUNO down and 0x40
 // was set (the "DOWN" box under the health bars is on screen before and after the knock-down, so it does not show this
 // bit); 0x20 followed 51 VSyncs later, then "DOWN!" and the blinking "Rotate stick!" were on screen. 0x80, the same
 // code for boxer 1, was seen set when boxer 1's health fell below 0, with 0x20 following and "DOWN!" on screen, and
@@ -725,7 +726,7 @@ extern struct Panic D_801FFFFF_heapPanic;
 // rounds; 0x600 came with both the "ROUND 1" call and the end of the round, 0x100 before the bout (the ladder screen
 // sets it) (0x600, 0x100, 0x400 and 0x800 below). VERDICT: Boxing_RunMatch_801158F8 writes 0xC00 only after all three
 // rounds ran (from the code); a bout held to end on points read 0x8C00 then 0xAC00 and the screen showed "Verdict",
-// then "Winner BRUNO" (seen in game). 0x200 also stands for 2 VSyncs before the introduction:
+// then "Winner BRUNO" (seen in game). 0x200 was also seen for 2 VSyncs before the introduction:
 // Boxing_RunGame_80116FCC stores gameFlags = 0x200 (its default case) and Boxing_RunMatch_801158F8 then writes 0x500
 // (from the code), so FIGHT is the phase RunMatch sets, not every 0x200.
 #define BOXING_PHASE_FIGHT 0x200
@@ -733,7 +734,7 @@ extern struct Panic D_801FFFFF_heapPanic;
 #define BOXING_PHASE_INTRO 0x500
 #define BOXING_PHASE_VERDICT 0xC00
 // KO: Boxing_RunMatch_801158F8 writes 0x800 when a boxer was counted out during a round (from the code); seen in game
-// as 0x4860 (BRUNO's LOST bit, KO, the DOWN bits), the screen then showing "KO!" with the count's "10", then "Winner
+// (BRUNO's health set low and him kept down by hand) as 0x4860 (BRUNO's LOST bit, KO, the DOWN bits), the screen then showing "KO!" with the count's "10", then "Winner
 // FRANK". DEMO_OPENING: Boxing_RunDemo_80116B00 writes 0x400 for its first 100 frames and then clears the phase (from
 // the code); seen in game with the MINI2 title left alone: 0x400 during the attract demo's opening (the title logo
 // over two boxers in the ring, the camera circling them), then 0 while the demo bout ran. MENU:

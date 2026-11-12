@@ -461,7 +461,7 @@ s32 Card_BuildHeader_8001088C(void) {
     return 0;
 }
 
-// Builds a 3-block card file header in D_800E1940_cardFile ('S','C', 0x11, 3, title D_800A39F0_cardKidzTitle = SJIS "ＫＩＤＺ（仮）", "KIDZ (provisional)", the project codename; same icon data as Card_BuildHeader). No callers. The title is the second save-title string in retail (after "Ape Escape") and in the prototype alike, so this is not the prototype's header.
+// Builds a 3-block card file header in D_800E1940_cardFile ('S','C', 0x11, 3, title D_800A39F0_cardKidzTitle = SJIS "ＫＩＤＺ（仮）", "KIDZ (provisional)", the project codename; same icon data as Card_BuildHeader). No callers. The title is the second save-title string in retail (after "Ape Escape").
 s32 Card_BuildKidzHeader_80010A10(void) {
     D_800E1940_cardFile.hdr.magic[0] = 0x53;
     D_800E1940_cardFile.hdr.magic[1] = 0x43;

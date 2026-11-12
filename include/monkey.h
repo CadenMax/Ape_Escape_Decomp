@@ -20,9 +20,10 @@
 // Monkey.state values (field 0x7A, see docs/monkeys.md): 4 while the monkey roams; 3 once it is caught
 // (Monkey_Think_800412D0 sets 3 on a net hit); 0 a monkey that has not been in the near set since the scene loaded
 // (it goes 0 -> 4 when a near-set pass takes it in); 1 the active monkey left out of the near set, the farthest from
-// Spike, at each Monkeys_SelectNearest_800426E4 pass (back to 4 when Spike comes near). A netted monkey vanishes and
-// stays 3: it leaves the near set, so Monkey_Think_800412D0 never runs its catchFlash -> 2 step; 2 (empty slot, and
-// how Monkeys_SaveStates_800334E8 saves a caught monkey) stays a number. (seen in game)
+// Spike, at each Monkeys_SelectNearest_800426E4 pass (back to 4 when Spike comes near). A netted monkey vanished and
+// stayed 3 for the 600 VSyncs watched: it leaves the near set, so Monkey_Think_800412D0 never runs its catchFlash -> 2
+// step; 2 (empty slot, and how Monkeys_SaveStates_800334E8 saves a caught monkey) stays a number. (seen in game; the
+// net-hit write, the near-set reason and state 2 from the code)
 #define MONKEY_STATE_NOT_YET_NEAR 0
 #define MONKEY_STATE_FAR 1
 #define MONKEY_STATE_CAUGHT 3
@@ -91,7 +92,7 @@
 // actions 5, 0x25 and 6 and was cleared 2 VSyncs after the monkey was back in action 1.
 #define MONKEY_FLAG_HIT_SOUND_PLAYED 0x200000
 // Bit 24. Set by MonkeyAct_Fly_8003CDA4 when a flying monkey's hp is 400 or less; cleared by Monkey_StartFly_8003583C
-// (from the code). Seen in game with a flying monkey at hp 400: the saucer flew to a node trailing black smoke, came
+// (from the code). Seen in game with a flying monkey's hp set to 400 by hand: the saucer flew to a node trailing black smoke, came
 // down and exploded (Monkey_EndFly, action MONKEY_ACTION_FLY_END, hp back to 1000), and the monkey went on on foot with
 // the bit still set.
 #define MONKEY_FLAG_FLY_CRASHING 0x1000000
@@ -160,7 +161,7 @@ typedef struct Monkey {
     s32 posX;               // 0x24 position (also the start of the collision shape)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C
-    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during hit actions 5 / 0x41; never read for a monkey (seen in game; written on each update of a Stun Club hit, the value seen was 0)
+    s32 moveX;                  // 0x30 this frame's displacement (shared header, as Player/RCCar); a monkey writes -vel * k during hit actions 5 / 0x41; never read for a monkey (from the code; seen in game written on each update of a Stun Club hit, the value seen was 0)
     s32 moveY;                  // 0x34 a monkey only zeroes it (Monkey_Init); never read for a monkey
     s32 moveZ;                  // 0x38 as moveX
     SVECTOR dirCopy;              // 0x3C Monkey_Think copies dir here on each pass that gets past its early returns (Monkey_Think_800412D0 in monkey.c) and nothing reads it (seen in game)

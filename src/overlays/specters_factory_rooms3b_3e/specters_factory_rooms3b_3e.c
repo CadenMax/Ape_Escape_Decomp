@@ -1232,7 +1232,7 @@ void ZakoAI_Type3F_Init_8013FA24(Zako *z) {
     ZakoAI_Type3F_LoadShotModel_8013F9F4(z);
 }
 
-// ZAKO type 0x3F (level 21, rooms 0x3B-0x3E): 20 life, hurt only from behind; dashes (SE 0xA8), grabs Spike (attack 0xB00) and carries him toward home, then throws him and he lands hurt (seen in game), jumps on jets (loop SE 0x7065) and stomps (SE 0x95), fires shell pairs; dies in 6 debris pieces.
+// ZAKO type 0x3F (level 21, rooms 0x3B-0x3E): 20 life, hurt only from behind; dashes (SE 0xA8), grabs Spike (attack 0xB00) and carries him toward home, then throws him and he lands hurt (seen in game, with its chase state forced), jumps on jets (loop SE 0x7065) and stomps (SE 0x95), fires shell pairs; dies in 6 debris pieces.
 void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
     s32 t;
     s32 y;

@@ -7,7 +7,8 @@
 // bytes after zako.c's string. Retail pads no end: Zako_IsOutsideArea_80055390, the next file's first function
 // (zako_util.c), starts on a 16-byte boundary. The prototype's link layout shows the edge: there 2 nop words pad its
 // copy of ZakoAI_SetupOnly to its copy of Zako_IsOutsideArea, the padding to a 16-byte object start that marks every
-// padded edge in retail; the two functions are next to each other in both builds. Its last jump table is jtbl_800A5280 (ZakoAI_Type19_80054D00); its data, D_800AF430_zakoHandlers (whose
+// padded edge in retail; the two functions are next to each other in both builds. Its last jump table is jtbl_800A5280
+// (ZakoAI_Type19_80054D00); its data, D_800AF430_zakoHandlers (whose
 // entries are this file's handlers and the overlays'), is followed by zako_util.c's D_800AF600_deflectRingEffect.
 // Inside the file, 11 aligned starts have no data on one side to test (0x800530F0, 0x80053460, 0x80053570, 0x80053AE0,
 // 0x800547A0, 0x80054810, 0x80054870, 0x80054D00, 0x80054F40, 0x80054F80, 0x80055020); the prototype has no padding

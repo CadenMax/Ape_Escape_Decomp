@@ -15,8 +15,8 @@
 #define SEIDS_H
 
 // ---- Spike and the stage ----------------------------------------------------------------------------------------
-// Seen in game (Transition_StageStartUpdate_80095110, game): 0x06 twice at the Time Attack start and three times at
-// the race start, 60 VSyncs apart, then 0x07 once 60 VSyncs later.
+// Seen in game (Transition_StageStartUpdate_80095110, game): 0x06 recorded twice at a Time Attack start and three
+// times at a race start, 60 VSyncs apart, then 0x07 once 60 VSyncs later.
 #define SE_COUNTDOWN_TICK 0x06      // each step of the race / Time Attack start countdown
 #define SE_COUNTDOWN_END 0x07       // the countdown's end (with Countdown_SetDigit_80098410(1), from the code)
 // Seen in game: Spike's state script plays it on the jump take-off (state 8); the code site is

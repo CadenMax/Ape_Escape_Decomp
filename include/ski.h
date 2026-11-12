@@ -806,10 +806,10 @@ extern SkiTime D_80179D68_fastestLapTimes[];
 #define SKI_RACE_RACING 0x40
 // Time trial: the LAP TIME / FASTEST LAP HUD and no countdown (seen in game, raceFlags 0xC0); the code skips the 3-2-1 (Ski_SkipCountdown_80123660).
 #define SKI_RACE_TIME_TRIAL 0x80
-// Set once the racer in rankOrder[2], third place, has finished (Ski_UpdateRanking_80104280): seen in game set in the
-// same VSync as the CPU racers' finished flags (SKI_RACER_FINISHED); the unfinished player got racer flag 0x2000, the
-// HUD froze with the "5th" banner, and the race left for the GAME MENU 253 VSyncs later. The ranking stops updating
-// while it is set.
+// Set once the racer in rankOrder[2], third place, has finished (Ski_UpdateRanking_80104280, from the code): seen in
+// game set in the same VSync as the CPU racers' finished flags (SKI_RACER_FINISHED, written on them by hand); the
+// unfinished player got racer flag 0x2000, the HUD froze with the "5th" banner, and the race left for the GAME MENU
+// 253 VSyncs later. The ranking stops updating while it is set.
 #define SKI_RACE_CALLED 0x8
 // Lap bits: 0x2 is set at every lap a racer completes and makes the ranking re-sort the time-trial times; 0x4 only for
 // the player's racer outside Match Race, and moves the lap list on (lapFlash, curLap) (from the code). Seen in game:
@@ -839,9 +839,10 @@ extern SkiTime D_80179D68_fastestLapTimes[];
 // before 0x4000 only a first place (8) is under 9, and after it a first place is stored as 0. 0x4000 picks the unlocked
 // CPU rival table and the menu background colours; the save stores both (mask 0xC080) but reads back only 0x8000 (mask
 // 0x8080), and Ski_ResetRecords_8012353C clears 0x4000 and keeps 0x8000, which nothing else reads; 0x2000 with SELECT
-// held at the character select sets D_801403B6_sameCharMode. Seen in game: with every rank 0, all three were set again
-// after a race as the game returned to its menu, drawn on purple stripes; with every rank 9 they stayed clear and the
-// menu was drawn on teal stripes. The rivals and SELECT were not tried.
+// held at the character select sets D_801403B6_sameCharMode. Seen in game, with the three bits cleared and the ranks
+// written by hand: with every rank 0, all three were set again after a race (called by hand) as the game returned to
+// its menu, drawn on purple stripes; with every rank 9 they stayed clear and the menu was drawn on teal stripes. The
+// rivals and SELECT were not tried.
 #define SKI_OPTION_EVERY_COURSE_WON 0x4000
 #define SKI_OPTION_EVERY_COURSE_WON_KEPT 0x8000
 #define SKI_OPTION_EVERY_COURSE_WON_AGAIN 0x2000

@@ -343,7 +343,7 @@ u8 *Results_NthString_801361D8(u8 *s, s32 n) {
 
 // Stage results (modes 0xC, 0x14, 0x19; overlay bns.01D800). Identified from
 // its text ("Monkeys Captured", "Clear Time", "Best Time", "Your time ranked",
-// "New Record.", "Spike wins." / "Buzz wins."). Seen in PCSX-Redux: leaving
+// "New Record.", "Spike wins." / "Buzz wins."). Seen in game: leaving
 // Raining Lake gave mode 0xC and "ALL CLEAR!" (docs/game-modes.md), with
 // bns.030000 also loaded in the second slot (0x8013D000).
 // Afterwards: when allCleared is set it sets room 0xFF and keeps the mode,
@@ -1345,7 +1345,7 @@ void Results_DrawBanner_80138368(void) {
     Results_DrawFrame_80138254(0x18, 0x16, 0x110, 0x30);
 }
 
-// Time-attack block of the results screen (seen in PCSX-Redux): "Clear Time"
+// Time-attack block of the results screen (seen in game): "Clear Time"
 // (D_800EC410_game+0x8148), "Best Time" (+0x814C), "New Record." when faster, and
 // "Your time ranked" Gold / Silver / Bronze from TimeAttack_RankTimes.
 void Results_DrawTimeAttack_8013849C(void) {

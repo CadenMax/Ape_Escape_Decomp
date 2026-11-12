@@ -170,7 +170,7 @@ typedef struct FinalGetDebris {
 // src/overlays/final_get/final_get.c
 extern void FinalGet_BossStartFight_8013F370(void);
 
-// FinalGetCtl.state (FinalGet_SetBossState_8013F398) values, seen in game: 1 hovers at its tower point (the only state
+// FinalGetCtl.state (FinalGet_SetBossState_8013F398) values, seen in game (the fight set up by hand): 1 hovers at its tower point (the only state
 // in which a phase-1 hit counts); 2 a glow closes round it; 3 it is gone (flash and rings, 30 frames) and moves to
 // another point; 4 it glows in at the new point; 12 the camera closes in and the shot leaves the boss in a flare; 13
 // the shot falls to the floor, the camera following it; 0x12 a hit (seen with the contact test forced, hp 4 -> 3):
