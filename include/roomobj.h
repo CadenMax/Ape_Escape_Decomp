@@ -511,8 +511,10 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_CountMoveInit_80140048 / _Update_801400C4 (Frozen Ocean, bns.04B800, room 0x1D entries 6-8) and
 // Mechanism_CountMoveInit_80140CDC / _Update_80140D60 (Specter's Factory, bns.07D000, room 0x3B entries 9-11), the
 // same steps, seen with Stun Club swings at the cogwheel each watches (the TouchTurner entry 1 / entry 8; the club put
-// in Spike's hand by a RAM write, Spike placed beside it). unk12 is the level and y = rest y + level (y grows down):
-// both rooms' platforms went down, room 0x1D's out of the shot and back up (seen in game), room 0x3B's in RAM only.
+// in Spike's hand by a RAM write, Spike placed beside it and turned to face it by a RAM write before each swing). unk12
+// is the level; y = rest y + level in both rooms (from the code rest y + unk10 * level, and unk10 is 1 there; y grows
+// down): both rooms' platforms went down, room 0x1D's out of the shot and back up (seen in game), room 0x3B's in RAM
+// only.
 #define COUNTMOVE_FOLLOW 0              // the level follows the cogwheel's count, up to its cap (2,048 in room 0x1D,
                                         // 2,816 in 0x3B); at rest again after COUNTMOVE_RETURN
 #define COUNTMOVE_HELD 1                // at the cap: 122 VSyncs (room 0x1D, three times) and 182 (0x3B, twice), from
@@ -523,9 +525,10 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_CountGrowInit_80140224 / _Update_801402C0 (The Great Wall, bns.05D800, room 0x2B entries 9-10, watching
 // the cogwheel entry 7) and Mechanism_CountGrowInit_80143BF8 / _Update_80143CC0 (Trick Castle, bns.062800, room 0x33
 // entry 1, watching entry 0), the same steps, seen with Stun Club swings at the cogwheel (the club put in Spike's hand
-// by a RAM write, Spike placed beside it; in room 0x33 his position held there by a RAM hold). The scale follows the
-// count up to 4096 (full size). Room 0x2B's in RAM only (from the code it grows along x); room 0x33's is a stone
-// pillar beside the path that grew up, 896 -> 3,584 high, and shrank again (seen in game).
+// by a RAM write, Spike placed beside it and turned to face it by a RAM write before each swing; in room 0x33 his
+// position held there by a RAM hold). The scale follows the count up to 4096 (from the code the box's full size).
+// Room 0x2B's in RAM only (from the code it grows along x); room 0x33's is a stone pillar beside the path that grew
+// up, 896 -> 3,584 high, and shrank again (seen in game).
 #define COUNTGROW_FOLLOW 0              // the scale follows the count; at rest room 0x33's switched between this and
                                         // COUNTGROW_RETURN every 2 VSyncs (it read COUNTGROW_RETURN at load)
 #define COUNTGROW_HELD 1                // at 4096: 122 VSyncs (0x2B, once) and 62 (0x33, four times, with 2 VSyncs of
@@ -536,8 +539,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // time the count fell between swings
 // Mechanism_CountStretchInit_8014143C / _Update_8014153C (Specter Land, bns.0A3000, room 0x54 entries 1-2, watching
 // the cogwheel entry 0), seen with Stun Club swings at the cogwheel (the club put in Spike's hand by a RAM write,
-// Spike placed beside it). Seen in RAM only: unk12 is the z scale, 1024 at rest and 4096 at the cap (from the code the
-// model's and the box's z size follow it).
+// Spike placed beside it and turned to face it by a RAM write before each swing). Seen in RAM only: unk12, 1024 at rest
+// and 4096 at the cap (from the code the z scale: the model's and the box's z size follow it).
 #define COUNTSTRETCH_FOLLOW 0           // follows the count; at rest it switched between this and COUNTSTRETCH_RETURN
                                         // every 2 VSyncs (both entries read COUNTSTRETCH_RETURN at load)
 #define COUNTSTRETCH_HELD 1             // at 4096: 122 VSyncs
@@ -545,8 +548,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // VSyncs each time the count fell between swings
 // Mechanism_CountRiseInit_8008F548 / Mechanism_CountRiseUpdate_8008F61C (main EXE), seen in room 0x07 (entry 4, room
 // object 0, watching the two cogwheels entries 2 and 3) with Stun Club swings at the two cogwheels in turn (the club
-// put in Spike's hand by a RAM write, Spike placed beside each before its swing). Seen in RAM only: the box rises by
-// the sum of the two counts (y = base y - sum; y grows down), its height 1024.
+// put in Spike's hand by a RAM write, Spike placed beside each and turned to face it by a RAM write before its swing).
+// Seen in RAM only: the box rises by the sum of the two counts (y = base y - sum; y grows down), its height 1024.
 #define COUNTRISE_FULLY_RAISED 0        // the sum above its height: risen 1,032 to 2,048, 161 and 386 VSyncs; from the
                                         // code its model is hidden, and the init sets this when the entry's unkC is
                                         // not 0

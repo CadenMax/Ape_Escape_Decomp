@@ -1053,8 +1053,8 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T37_STATE_IDLE 1           // holds its pose (anim 2 here)
 #define ZAKO_T37_STATE_ANIM 2           // plays one animation to its end (anim 3 here), 30 VSyncs in each of three
                                         // runs, each begun when Spike's body touched it (contact kind 1), then
-                                        // ZAKO_T37_STATE_IDLE (from the code hits, monkey signals and Spike leaving
-                                        // 0x400 of its home start it too)
+                                        // ZAKO_T37_STATE_IDLE (from the code hits and monkey signals start it too,
+                                        // and so does Spike outside 0x400 of its home while it is in anim 0)
 
 // Type 0x41 of Dinosaur Valley (ZakoAI_Type41_Update_8013FA24 of bns.033000; a speckled egg in a nest), room 0x03:
 // 1 -> 2 -> 1, unmoved (seen in game, with one Stun Club swing at it: the club put in Spike's hand by a RAM write,
