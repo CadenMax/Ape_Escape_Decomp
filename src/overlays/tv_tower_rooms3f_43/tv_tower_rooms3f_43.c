@@ -723,10 +723,10 @@ s32 Mechanism_CamZonesPersistentInit_8013DE4C(Mechanism *g) {
     slot = g->unk8;
     p = (Mechanism *)((s8 *)D_800EC410_game.mechanisms + slot * 0x18);
     cond = p->unk16 < g->unkA;
-    g->state = 0;
+    g->state = CAMZONESPERSISTENT_WAIT;
 
     if (!cond) {
-        g->state = 2;
+        g->state = CAMZONESPERSISTENT_DONE;
         ((s32 (*)(s32, Mechanism *))Camera_SetAllZonesPersistent_8004BD2C)(slot, g);
     }
 
@@ -743,21 +743,21 @@ s32 Mechanism_CamZonesPersistentUpdate_8013DEB4(Mechanism *p) {
     Mechanism *e;
 
     switch (p->state) {
-    case 0:
+    case CAMZONESPERSISTENT_WAIT:
         e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + p->unk8 * 0x18);
         if (e->unk16 >= p->unkA) {
             if (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
-                p->state = 1;
+                p->state = CAMZONESPERSISTENT_REACHED;
             }
         }
         break;
-    case 1:
+    case CAMZONESPERSISTENT_REACHED:
         if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
-            p->state = 2;
+            p->state = CAMZONESPERSISTENT_DONE;
             Camera_SetAllZonesPersistent_8004BD2C();
         }
         break;
-    case 2:
+    case CAMZONESPERSISTENT_DONE:
         break;
     }
 
@@ -774,10 +774,10 @@ s32 Mechanism_SignalMoverInit_8013DF6C(Mechanism *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     e = &D_800EC410_game.mechanisms[g->unk8];
     if (e->state == 2) {
-        g->state = 1;
+        g->state = SIGNALMOVER_MOVE;
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     } else {
-        g->state = 0;
+        g->state = SIGNALMOVER_WAIT;
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     }
 
@@ -798,11 +798,11 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Mechanism *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
 
     switch (g->state) {
-    case 0:
+    case SIGNALMOVER_WAIT:
         e = &D_800EC410_game.mechanisms[g->unk8];
         state = e->state;
         if (state == 2) {
-            g->state = 1;
+            g->state = SIGNALMOVER_MOVE;
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             EventCam_Start_8004D3BC(2);
             g->unk6 = 0;
@@ -810,15 +810,15 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Mechanism *g) {
             g->unk16 = Sound_PlayLooped_800879B8(0, 0xB1);
         }
         break;
-    case 1:
+    case SIGNALMOVER_MOVE:
         if (obj->unk32 >= g->unkC * 2) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            g->state = 2;
+            g->state = SIGNALMOVER_DONE;
             Sound_StopSE_80088144(0xB1, g->unk16);
             D_800EC410_game.freezeFlags = 0;
         }
         break;
-    case 2:
+    case SIGNALMOVER_DONE:
         break;
     }
 
@@ -837,7 +837,7 @@ s32 Mechanism_AppearOnSignalInit_8013E120(Mechanism *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     ent = &D_800EC410_game.mechanisms[g->unk8];
     if (ent->state != 0) {
-        g->state = 1;
+        g->state = APPEARONSIGNAL_DONE;
 
         if (obj->flags & ROOMOBJ_FLAG_NO_COLLISION) {
             i = obj->model;
@@ -852,7 +852,7 @@ s32 Mechanism_AppearOnSignalInit_8013E120(Mechanism *g) {
             }
         }
     } else {
-        g->state = 0;
+        g->state = APPEARONSIGNAL_WAIT;
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         k = obj->model;
         if (k >= 0) {
@@ -871,10 +871,10 @@ s32 Mechanism_AppearOnSignalUpdate_8013E20C(Mechanism *g) {
 
     obj = D_800EC410_game.roomObjs + g->roomObj;
 
-    if (g->state == 0) {
+    if (g->state == APPEARONSIGNAL_WAIT) {
         e = D_800EC410_game.mechanisms + g->unk8;
         if (e->state != 0) {
-            g->state = 1;
+            g->state = APPEARONSIGNAL_DONE;
             idx = obj->model;
             obj->flags = obj->flags & ~ROOMOBJ_FLAG_NO_COLLISION;
 
@@ -898,13 +898,13 @@ s32 Mechanism_SpinEaseInit_8013E2A8(Mechanism *g) {
     RoomObj *obj;
 
     if (e->state != 0) {
-        g->state = 2;
+        g->state = SPINEASE_DONE;
         obj = &D_800EC410_game.roomObjs[g->roomObj];
         obj->unk2A = g->unkA;
         obj = &D_800EC410_game.roomObjs[g->roomObj + 1];
         obj->unk2A = g->unkA;
     } else {
-        g->state = 0;
+        g->state = SPINEASE_WAIT;
         obj = &D_800EC410_game.roomObjs[g->roomObj];
         g->unk14 = obj->unk2A;
         g->unk16 = D_800EC410_game.roomObjs[g->roomObj + 1].unk2A;
@@ -927,13 +927,13 @@ s32 Mechanism_SpinEaseUpdate_8013E3A4(Mechanism *g) {
     Mechanism *e;
     s16 slot;
 
-    if (g->state != 1) {
+    if (g->state != SPINEASE_EASE) {
         if (g->state < 2) {
-            if (g->state == 0) {
+            if (g->state == SPINEASE_WAIT) {
                 slot = g->unk8;
                 e = D_800EC410_game.mechanisms + slot;
                 if (e->state != 0) {
-                    g->state = 1;
+                    g->state = SPINEASE_EASE;
                     g->unk6 = 0;
                 }
 
@@ -943,7 +943,7 @@ s32 Mechanism_SpinEaseUpdate_8013E3A4(Mechanism *g) {
     } else {
         g->unk6++;
         if (g->unk6 >= 30) {
-            g->state = 2;
+            g->state = SPINEASE_DONE;
             Sound_StopSE_80088144(0xB4, g->unk12);
             obj = D_800EC410_game.roomObjs + g->roomObj;
             obj->unk2A = g->unkA;
@@ -974,7 +974,7 @@ int Mechanism_LinkValueOnSignalInit_8013E59C(Mechanism *task)
     LinkNode *link;
 
     if (entry->state != 0) {
-        task->state = 1;
+        task->state = LINKVALUEONSIGNAL_DONE;
         object = &D_800EC410_game.roomObjs[task->roomObj];
         if (object->link >= 0) {
             link = &(D_800EC410_game.links)[object->link];
@@ -983,7 +983,7 @@ int Mechanism_LinkValueOnSignalInit_8013E59C(Mechanism *task)
             }
         }
     } else {
-        task->state = 0;
+        task->state = LINKVALUEONSIGNAL_WAIT;
     }
 
     task->unk6 = 0;
@@ -999,10 +999,10 @@ int Mechanism_LinkValueOnSignalUpdate_8013E64C(Mechanism *task)
     LinkNode *link;
     engine = (Engine *)(base + 0x8000);
 
-    if (task->state == 0) {
+    if (task->state == LINKVALUEONSIGNAL_WAIT) {
         entry = &engine->entries[task->unk8];
         if (entry->state != 0) {
-            task->state = 1;
+            task->state = LINKVALUEONSIGNAL_DONE;
             object = &engine->objects[task->roomObj];
             if (object->link >= 0) {
                 link = &engine->links[object->link];
@@ -1287,9 +1287,9 @@ s32 Mechanism_TriggerOnCountInit_8013EDA0(Mechanism *g) {
     if (e->unk16 > g->unkA) {
         Mechanism_Trigger_8008FD10(g->unkE, g);
         Mechanism_Trigger_8008FD10(g->unk10, g);
-        g->state = 2;
+        g->state = TRIGGERONCOUNT_DONE;
     } else {
-        g->state = 0;
+        g->state = TRIGGERONCOUNT_WAIT;
     }
 
     return 0;
@@ -1307,7 +1307,7 @@ s32 Mechanism_TriggerOnCountUpdate_8013EE2C(Mechanism *g) {
                 e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + g->unk8 * sizeof(Mechanism));
                 if (e->unk16 > g->unkA) {
                     if (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
-                        g->state = 1;
+                        g->state = TRIGGERONCOUNT_REACHED;
                     }
                 }
             }
@@ -1322,7 +1322,7 @@ s32 Mechanism_TriggerOnCountUpdate_8013EE2C(Mechanism *g) {
                 D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             }
 
-            g->state = 2;
+            g->state = TRIGGERONCOUNT_DONE;
         }
     }
 

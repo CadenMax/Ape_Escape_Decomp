@@ -609,6 +609,49 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // back to -6671, held during the second capture. From the code it ends
                                         // when the box's step counter reaches unk8 * 2 + 1
 #define LOWERONCOUNT_LOWERED 3          // stays there
+// TV Tower (bns.082800) room 0x43, in normal play. The first four blocks were seen in two runs with monkeys caught
+// with the Time Net as above (the net put in Spike's hand by a RAM write; before each swing Spike placed 120 from a
+// monkey and turned to face it by a RAM write). The scene was made from room 0x42 with every monkey caught: before
+// Spike entered room 0x43, the saved monkey states of rooms 0x3F, 0x40 and 0x43 were written 0 and the stage's caught
+// count 5 by hand, so that the stage count was 5 and room 0x43's monkeys were back. In one run Spike was placed back
+// where he entered after each capture; in the other he fell twice after placements and the room restarted twice.
+// Mechanism_TriggerOnCountInit_8013EDA0 / _Update_8013EE2C, entry 27, watching the stage's caught count in entry 24,
+// which must exceed 5.
+#define TRIGGERONCOUNT_WAIT 0           // the count 5, before the first capture
+#define TRIGGERONCOUNT_REACHED 1        // from the capture that made the count 6 to its end, 73 VSyncs in both runs
+#define TRIGGERONCOUNT_DONE 2           // after it: entries 25 and 26 (sliding doors) set to 5, then 1, and the event
+                                        // camera on a doorway whose two doors opened (seen in game), freeze flags 7
+                                        // for 181 VSyncs. Read 2 again once the room was back after each restart
+                                        // (count 7; from the code the init sets it when the count is already past)
+// Mechanism_CamZonesPersistentInit_8013DE4C / _Update_8013DEB4, entry 17, watching the room's caught count in entry
+// 16, threshold 2. What it does when done (every camera zone made persistent) is from the code. Seen in RAM only.
+#define CAMZONESPERSISTENT_WAIT 0       // through the room's first capture
+#define CAMZONESPERSISTENT_REACHED 1    // from the room's second capture to its end, 74 and 75 VSyncs
+#define CAMZONESPERSISTENT_DONE 2       // after it; read 2 again once the room was back after each restart (count 2;
+                                        // from the code the init sets it when the count is already reached)
+// Mechanism_SignalMoverInit_8013DF6C / _Update_8013E004, entry 18, watching entry 17 above. y grows down.
+#define SIGNALMOVER_WAIT 0              // until entry 17 read 2
+#define SIGNALMOVER_MOVE 1              // 276 and 275 VSyncs: its room object's path run, a slatted panel in a wall
+                                        // opening that sank, shown by the event camera (seen in game); y -4096 to
+                                        // -3090 (from 71 VSyncs in), step counter 0 to 137; freeze flags 7 for the
+                                        // first 151 VSyncs. Read 1 again once the room was back after each restart
+                                        // (entry 17 at 2; from the code the init sets it then)
+#define SIGNALMOVER_DONE 2              // once the step counter read 138 (from the code, unkC * 2): y -3086, stopped
+// Mechanism_AppearOnSignalInit_8013E120 / _Update_8013E20C, entry 19, watching entry 17 above. Seen in RAM only.
+#define APPEARONSIGNAL_WAIT 0           // entry 17 at 0; its room object flagged ROOMOBJ_FLAG_NO_COLLISION
+#define APPEARONSIGNAL_DONE 1           // from entry 17's 1: the flag cleared (from the code its model shown too)
+// Mechanism_SpinEaseInit_8013E2A8 / _Update_8013E3A4, entry 20, watching Breakable entry 12; seen in one run with the
+// room's monkeys all caught: the Stun Club put in Spike's hand by a RAM write, Spike placed 250 from that Breakable's
+// room object in x and turned to face it by a RAM write before each of three swings; the first broke it (its state 1,
+// seen in RAM). Seen in RAM only: the camera did not show the two spinning objects.
+#define SPINEASE_WAIT 0                 // until the Breakable broke
+#define SPINEASE_EASE 1                 // 60 VSyncs: the two room objects' spin periods (unk2A) eased from -80 and
+                                        // -40, reaching 287 and 288 on its last rows
+#define SPINEASE_DONE 2                 // both set to 300 (unkA)
+// Mechanism_LinkValueOnSignalInit_8013E59C / _Update_8013E64C, entries 21 to 23, watching the same Breakable (the
+// same run). Seen in RAM only.
+#define LINKVALUEONSIGNAL_WAIT 0        // until the Breakable broke
+#define LINKVALUEONSIGNAL_DONE 1        // from then on, all three (from the code its link value written then)
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);
