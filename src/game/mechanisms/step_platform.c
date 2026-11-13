@@ -120,14 +120,14 @@ s32 Mechanism_RiddenLinkRunUpdate_8009476C(Mechanism *a) {
     e = &D_800EC410_game.roomObjs[a->roomObj];
 
     switch (a->state) {
-    case 0:
+    case RIDDENLINKRUN_WAIT:
         r = Mechanism_ChainRidden_80094B28(a->unkA);
 
         if (a->unk6 == 0) {
             if (D_800EC2A0_player.floorObj == a->roomObj || Mechanism_MonkeyOnBox_80094F3C(e) != 0 || r != 0) {
                 e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
                 a->unk6 = 1;
-                a->state = 1;
+                a->state = RIDDENLINKRUN_RUN;
                 a->unkE = e->x;
                 a->unk10 = e->y;
                 a->unk12 = e->z;
@@ -140,7 +140,7 @@ s32 Mechanism_RiddenLinkRunUpdate_8009476C(Mechanism *a) {
             a->unk6 = 0;
         }
         break;
-    case 1:
+    case RIDDENLINKRUN_RUN:
         Mechanism_CarryLinked_80094C4C(a->unkA, (Vec3s *)e, (Vec3s *)&a->unkE);
 
         if (e->unk32 < a->unkC * 2 + 1) {
@@ -148,7 +148,7 @@ s32 Mechanism_RiddenLinkRunUpdate_8009476C(Mechanism *a) {
         }
 
         e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
-        a->state = 0;
+        a->state = RIDDENLINKRUN_WAIT;
         Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
 
         if (a->unkA >= 0) {

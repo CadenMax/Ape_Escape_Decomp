@@ -416,7 +416,7 @@ s32 GrowBox_Init_80091950(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-    e->state = 0;
+    e->state = GROWBOX_IDLE;
     e->unk6 = 0;
     obj->unk32 = obj->sizeX;
     obj->unk34 = obj->sizeY;
@@ -437,9 +437,9 @@ s32 GrowBox_Update_800919DC(Mechanism *e) {
     state = e->state;
     // unk6 is the scale (0 .. 0x1000), unkA the grow step and unkE the shrink step per frame; state 1 grows, 2 shrinks back
     switch (state) {
-    case 0:
+    case GROWBOX_IDLE:
         break;
-    case 1:
+    case GROWBOX_GROW:
         if (e->unk6 == 0) {
             Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *)obj);
         }
@@ -447,20 +447,20 @@ s32 GrowBox_Update_800919DC(Mechanism *e) {
         e->unk6 += e->unkA;
         if (e->unk6 > 0x1000) {
             e->unk6 = 0x1000;
-            e->state = 2;
+            e->state = GROWBOX_SHRINK;
             Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *)obj);
         }
         break;
-    case 2:
+    case GROWBOX_SHRINK:
         e->unk6 -= e->unkE;
         if (e->unk6 < 0) {
             e->unk6 = 0;
-            e->state = 0;
+            e->state = GROWBOX_IDLE;
         }
         break;
     }
 
-    if (e->state != 0) {
+    if (e->state != GROWBOX_IDLE) {
         GrowBox_Apply_80091BD0(obj, e);
     }
 
@@ -1001,7 +1001,7 @@ s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t) {
 int Pendulum_Init_80092B48(Mechanism *task)
 {
     SVECTOR rotation;
-    task->state = 0;
+    task->state = PENDULUM_SWING_POS;
     task->unk6 = 0;
 
     if (task->unkC >= 0) {
@@ -1031,20 +1031,20 @@ s32 Pendulum_Update_80092BEC(Mechanism *p) {
     sv.vx = 0;
 
     switch (p->state) {
-    case 0:
+    case PENDULUM_SWING_POS:
         p->unk6++;
         if (p->unkA < p->unk6) {
-            p->state = 1;
+            p->state = PENDULUM_SWING_NEG;
             p->unk6 = 0;
             angle = p->unkE / 2;
         } else {
             angle = (-p->unkE / 2) * rcos((p->unk6 << 11) / p->unkA) / 4096;
         }
         break;
-    case 1:
+    case PENDULUM_SWING_NEG:
         p->unk6++;
         if (p->unkA < p->unk6) {
-            p->state = 0;
+            p->state = PENDULUM_SWING_POS;
             p->unk6 = 0;
             angle = -p->unkE / 2;
         } else {

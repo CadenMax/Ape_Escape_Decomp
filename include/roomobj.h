@@ -493,6 +493,43 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // placed above it a second time)
 #define STEPPLATFORM_TO_START 3         // back to its start carrying him, 200 VSyncs (room 0x3B) and 400 (room 0x28),
                                         // then STEPPLATFORM_AT_START
+// Mechanism_DefaultInit_80090FA0 / Mechanism_RiddenLinkRunUpdate_8009476C (main EXE), seen in Dark Ruins room 0x0D
+// (entry 5, room object 21) with Spike placed 100 above it (he dropped onto it and stayed on it to the end). The shots
+// show him on a cyan carved stone block; its rise and return are seen in RAM only. y grows down.
+#define RIDDENLINKRUN_WAIT 0            // until he landed on it; again after the run, 240 VSyncs to the end with him
+                                        // still on it (from the code it runs again only after he leaves it)
+#define RIDDENLINKRUN_RUN 1             // 719 VSyncs carrying him: y -896 to -3968 (3,072 up, held there 242 VSyncs),
+                                        // then back down to -983 on its last rows, step counter 0 to 358; it ends when
+                                        // the counter reaches unkC * 2 + 1 (359, from the code), y -954 from then
+// Pendulum_Init_80092B48 / Pendulum_Update_80092BEC (main EXE), seen in RAM only in Primitive Ocean room 0x17 (entries
+// 0 and 1, both about z), with no setup. From the code each state is one swing across, the angle running between minus
+// and plus half of unkE (768 of 4,096 here) over unkA game updates; the models' matrices did so.
+#define PENDULUM_SWING_POS 0            // from -unkE / 2 to +unkE / 2: entry 0 102 VSyncs (unkA 50) each of two times,
+                                        // entry 1 83 and 82 (unkA 40)
+#define PENDULUM_SWING_NEG 1            // back from +unkE / 2 to -unkE / 2: entry 0 102 VSyncs, entry 1 82 each of two
+                                        // times
+// PushBox_Init_80093820 / PushBox_Update_80093868 (main EXE), seen in RAM only in Primitive Beach room 0x15 (entry 5,
+// room object 9, collision off; its axis z from the code) with Spike placed inside its box, 60 before its centre in z.
+#define PUSHBOX_WAIT 0                  // until Spike was inside its box; again after its counter ran out
+#define PUSHBOX_PUSHING 1               // 62 VSyncs from the row after he was in it: its counter (unk6) 30 down to 0;
+                                        // he was pushed (player state 6) along z away from its centre, from z -60 to
+                                        // 1,636 before the ReflectWall below took him over
+// ReflectWall_Init_80093F54 / ReflectWall_Update_80093FE4 (main EXE), seen in RAM only in the same room (entry 6, room
+// object 11, unk8 5, a diagonal face from the code) twice: Spike pushed into its area by the PushBox above, and then
+// placed at its centre.
+#define REFLECTWALL_WAIT 0              // until he was in its area (box plus margins, from the code)
+#define REFLECTWALL_HIT 1               // 30 VSyncs both times: he was pushed away (player state 6), its counter unk6 0
+                                        // to 28 (its model's frame, from the code)
+#define REFLECTWALL_RETURN 2            // 30 VSyncs both times: unk6 29 down to 1, then REFLECTWALL_WAIT
+// GrowBox_Init_80091950 / GrowBox_Update_800919DC (main EXE), seen in RAM only in Dark Ruins room 0x0E (entries 4 to 6)
+// with Spike placed 100 above FloorSwitch entry 9 (he dropped onto it and stayed). All three left 0 on the row the
+// switch read 1; from the code the switch triggers entry 4 and each triggers the next through unkC. unk6 is the scale.
+#define GROWBOX_IDLE 0                  // at load, and again once shrunk (entry 4, 1,026 VSyncs after it began
+                                        // shrinking)
+#define GROWBOX_GROW 1                  // 104, 131 and 181 VSyncs (entries 4 to 6, unkA 80, 64 and 46 per game update):
+                                        // unk6 0 up to 4,080, 4,096 and 4,094 on their last rows
+#define GROWBOX_SHRINK 2                // from 4,096 down by unkE per game update (8, 6 and 4): entry 4 to 0 in 1,026
+                                        // VSyncs; entries 5 and 6 still shrinking at the record's end
 // TouchSwitch_Init_80090450 / TouchSwitch_Update_800905E0 (main EXE), seen in Tranquil Temple room 0x27 (entry 0, sub-
 // type 0x2D, room object 11) with Stun Club swings at it (the club put in Spike's hand by a RAM write, Spike placed in
 // front of it and turned to face it). Seen in RAM only. Sub-types 0x2E-0x31 use 0 and 1 the same way and add 2, from
@@ -653,6 +690,77 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // same run). Seen in RAM only.
 #define LINKVALUEONSIGNAL_WAIT 0        // until the Breakable broke
 #define LINKVALUEONSIGNAL_DONE 1        // from then on, all three (from the code its link value written then)
+// Mechanism_StepPathLiftInit_8013D620 / _InitReady_8013D8D8 / _Update_8013D6D0 (TV Tower, bns.082800), seen in room
+// 0x42: entry 9 (the InitReady init, room object 65) with Spike placed 100 above it (he dropped onto it and rode it),
+// and entry 7 (the plain init), left alone. y grows down.
+#define STEPPATHLIFT_IDLE 0             // entry 7 throughout; from the code nothing in its handler moves it on
+#define STEPPATHLIFT_READY 1            // entry 9 at load and again after its run, until he landed on it
+#define STEPPATHLIFT_RUN 2              // 804 VSyncs: a yellow square lift carrying him up a shaft (seen in game), y
+                                        // 256 to -2304 (2,560 up, held there 167 VSyncs), then back down to 256, step
+                                        // counter 0 to 398; entry 5 (unkE, a RiseOnActor door) set to 2 on its first
+                                        // row, and to 5 on the row it went back to 1 (the end test unkC * 2 + 1 is the
+                                        // code's)
+// Mechanism_TriggerCamSEInit_8013DBF0 / _Update_8013DC5C (TV Tower, bns.082800), seen in room 0x41 (entry 23, watching
+// TouchSwitch entry 12) with the Stun Club put in Spike's hand by a RAM write, Spike placed 150 from the switch's room
+// object in z (80 above the floor; he dropped to it), and three swings at it, his facing written toward it before each;
+// the first hit it, the other two came during the freeze.
+#define TRIGGERCAMSE_WAIT 0             // until the switch read 1
+#define TRIGGERCAMSE_RUN 1              // 122 VSyncs from that row, its counter 0 to 60 (61 game updates; 0x3D in the
+                                        // code): the event camera on a square pool whose water went down (seen in
+                                        // game), freeze flags 7 for 181 VSyncs
+#define TRIGGERCAMSE_DONE 2             // after it (the freeze ended 59 VSyncs later); from the code also the init's
+                                        // state when unk14 is set
+// Mechanism_PathAppearInit_8013EA44 / _Update_8013EB94 (TV Tower, bns.082800), seen in room 0x43 (entries 8, 14 and 15,
+// watching TouchSwitch entry 6, whose room object is 384 above the floor) in two runs: the Stun Club put in Spike's
+// hand by a RAM write, Spike placed 170 from the switch's room object in x and 30 above the floor, a jump, and a swing
+// 10 VSyncs into it with his facing written toward the switch; the first jump swing hit it in both runs (Spike 360 and
+// 216 above the floor; in one run he was placed again before two more tries, after the hit).
+#define PATHAPPEAR_WAIT 0               // until the switch read 1
+#define PATHAPPEAR_DELAY 1              // 21 VSyncs in both runs (11 game updates in the code)
+#define PATHAPPEAR_RUN 2                // 241 and 240 VSyncs: its room object's path run, step counter 0 to 118, with
+                                        // grated floor panels appearing one after another (seen in game); from the code
+                                        // its model shown as it starts
+#define PATHAPPEAR_DONE 3               // at step 119 (unkC); from the code also the init's state when the switch is 1
+// Mechanism_ToppleUpdate_8013F6FC (Dark Ruins, bns.03E000), seen in room 0x0B (entry 9, room object 80, the stone block
+// with the green hand print on the walkway's end) with Spike placed 54 above the walkway, 816 behind it in z, the
+// camera held behind him, and the left stick held up for 130 VSyncs: he pushed it. After it he walked off the end (the
+// stick still held), fell (0x24), and hung from a ledge below (0x0E) to the record's end.
+#define TOPPLE_WAIT 0                   // until his push moved it (its unk36 -12 on the row it left)
+#define TOPPLE_TIP 1                    // 16 VSyncs: its angle (unk6) 0 to 896 by 128 per game update, the block
+                                        // tipping away over the walkway's end (seen in game)
+#define TOPPLE_TIPPED 2                 // angle 1,024: on its side (its box re-laid, from the code); it then dropped
+                                        // 2,816 (y -3840 to -1024) and was gone from the walkway
+// Mechanism_BreakOnContactInit_8013F9C0 / _Update_8013FA8C (Dark Ruins), the same run (entry 6, room object 60, the
+// floor panel below the walkway's end, watching the block above). Seen in RAM only.
+#define BREAKONCONTACT_ARMED 0          // until the falling block reached its box (block y -2640 on that row)
+#define BREAKONCONTACT_BROKEN 1         // from 20 VSyncs after the block tipped over: the panel's flags 0x8001 (no
+                                        // collision); from the code also the init's state when unk8 is set
+// Mechanism_ZTriggerInit_8014060C / _Update_8014061C (Dark Ruins, bns.03E000), seen in RAM only in room 0x0E (entry 16,
+// unk8 8,192, unkA 3) with Spike placed at (0, -4200, 8700), past unk8 in z (he dropped 1,128 to a lower floor,
+// player states 0x24 then 0x25, and stood; not hurt).
+#define ZTRIGGER_WAIT 0                 // until his z was past unk8
+#define ZTRIGGER_DONE 1                 // from the row the placement showed: entry 3 (unkA, a RiseOnActor door, in its
+                                        // 1) set to 2 the same row, its room object going 768 down (y grows down) and
+                                        // the door to 4; from the code only an entry in its 1 is set
+// Mechanism_ShuttleInit_8013EDB8 / _Update_8013EDD0 (The Great Wall, bns.05D800), seen in RAM only in room 0x28 (entry
+// 3, room object 62, unkA 99) with no setup. Its room object went back and forth in z on a 400-step path, x and y
+// fixed.
+#define SHUTTLE_OUT 0                   // steps 1 to 198, z 5632 to 7677: 396 VSyncs (the one full run); unk2A 180
+#define SHUTTLE_BACK 2                  // from step 199 (unkA * 2 + 1, from the code), unk2A negated to -180: z on to
+                                        // 7680 in 3 game updates, then back to 5635 at steps 399 and 0: 404 VSyncs (the
+                                        // one full run), then SHUTTLE_OUT
+// Mechanism_DefaultInit_80090FA0 / Mechanism_RidePlatformUpdate_80141494 (Specter's Factory, bns.07D000), the steps of
+// STEPPLATFORM_* above, seen in room 0x3C (entry 21, room object 56, a riveted metal platform above an orange floor)
+// with Spike placed 100 above it, and again at its far end (he dropped onto it both times). Its partner (unkA,
+// entry 22) ran the same states on the same rows (from the code it starts it). In both rides Spike was hurt (0x1D),
+// hung from a ledge, was hurt again and ended on the damaging floor below (player states 0x4D and 0x2B to the end of
+// each ride).
+#define RIDEPLATFORM_AT_START 0         // until he landed on it; again after RIDEPLATFORM_TO_START
+#define RIDEPLATFORM_TO_END 1           // 602 VSyncs: z -5120 to 1024, x and y fixed, step counter 0 to 301; he was
+                                        // hurt 173 VSyncs in and off it for good 45 VSyncs later
+#define RIDEPLATFORM_AT_END 2           // until he was placed above it again, 157 VSyncs
+#define RIDEPLATFORM_TO_START 3         // 600 VSyncs back to z -5098 (step counter 301 to 599, then 0), -5120 at
+                                        // RIDEPLATFORM_AT_START; he was hurt 78 VSyncs in and off it for good 47 later
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

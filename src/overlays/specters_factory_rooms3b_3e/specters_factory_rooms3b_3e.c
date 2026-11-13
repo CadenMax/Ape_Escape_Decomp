@@ -1972,11 +1972,11 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[idx];
 
     switch (e->state) {
-    case 0:
+    case RIDEPLATFORM_AT_START:
         if ((D_800EC2F8_playerFloorObj == idx) && (e->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             e->unk6 = 1;
-            e->state = 1;
+            e->state = RIDEPLATFORM_TO_END;
             e->unk12 = obj->x;
             e->unk14 = obj->y;
             e->unk16 = obj->z;
@@ -1990,14 +1990,14 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
             e->unk6 = 0;
         }
         break;
-    case 1:
+    case RIDEPLATFORM_TO_END:
         if (e->unk10 >= 0) {
             Mechanism_CarryLinked_80094C4C(e->unk10, (Vec3s *)obj, (Vec3s *)&e->unk12);
         }
 
         if (obj->unk32 >= ((e->unkC * 2) + 1)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            e->state = 2;
+            e->state = RIDEPLATFORM_AT_END;
 
             if (e->unk8 >= 0) {
                 Sound_PlaySEAt_80087AF8(e->unk8, (Vec3u *)obj);
@@ -2009,10 +2009,10 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
             Sound_SetSEPosVolume_80087C0C(0xB3, D_80142320_platformLoopSE, 0x1000, obj);
         }
         break;
-    case 2:
+    case RIDEPLATFORM_AT_END:
         if ((D_800EC2F8_playerFloorObj == idx) && (e->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-            e->state = 3;
+            e->state = RIDEPLATFORM_TO_START;
             e->unk6 = 1;
             e->unk12 = obj->x;
             e->unk14 = obj->y;
@@ -2027,14 +2027,14 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
             e->unk6 = 0;
         }
         break;
-    case 3:
+    case RIDEPLATFORM_TO_START:
         if (e->unk10 >= 0) {
             Mechanism_CarryLinked_80094C4C(e->unk10, (Vec3s *)obj, (Vec3s *)&e->unk12);
         }
 
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            e->state = 0;
+            e->state = RIDEPLATFORM_AT_START;
 
             if (e->unk8 >= 0) {
                 Sound_PlaySEAt_80087AF8(e->unk8, (Vec3u *)obj);

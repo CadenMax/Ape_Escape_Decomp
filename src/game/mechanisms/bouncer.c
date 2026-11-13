@@ -35,7 +35,7 @@ s32 PushBox_Init_80093820(Mechanism *o) {
 
     e = &D_800EC410_game.roomObjs[o->roomObj];
     e->flags |= ROOMOBJ_FLAG_NO_COLLISION;
-    o->state = 0;
+    o->state = PUSHBOX_WAIT;
     o->unk6 = 0;
     return 0;
 }
@@ -47,16 +47,16 @@ s32 PushBox_Update_80093868(Mechanism *o) {
     e = &D_800EC410_game.roomObjs[o->roomObj];
 
     switch (o->state) {
-    case 0:
+    case PUSHBOX_WAIT:
         if (Mechanism_PushDirInBox_80093928(o->unk8, e, &v) != 0) {
-            o->state = 1;
+            o->state = PUSHBOX_PUSHING;
             o->unk6 = 0x1E;
             Player_SetPush_80066F4C((struct PushDir *)&v, 0x1E);
         }
         break;
-    case 1:
+    case PUSHBOX_PUSHING:
         if (--o->unk6 < 0) {
-            o->state = 0;
+            o->state = PUSHBOX_WAIT;
         }
         break;
     }
@@ -264,7 +264,7 @@ s32 ReflectWall_Init_80093F54(Mechanism *e) {
         D_800B4E24_roomModels[item->model].model->flags |= 0x2000;
     }
 
-    e->state = 0;
+    e->state = REFLECTWALL_WAIT;
     e->unk6 = 0;
     return 0;
 }
@@ -280,7 +280,7 @@ s32 ReflectWall_Update_80093FE4(Mechanism *ent) {
     item = &D_800EC410_game.roomObjs[ent->roomObj];
     // unkC/unkE are the x/z margins around the box (unkC also the largest diagonal distance), unkA the push frames and animation length, unk6 the animation counter, unk10 + 1 the model's frame count
     switch (ent->state) {
-    case 0:
+    case REFLECTWALL_WAIT:
         if (RoomObj_ContainsPointMargin_80094410(item, (Vec3i *)&D_800EC2A0_player.posX, ent->unkC, ent->unkE) == 0) {
             return 0;
         }
@@ -348,7 +348,7 @@ s32 ReflectWall_Update_80093FE4(Mechanism *ent) {
         VectorNormalSS(&push, &push);
         D_800EC2A0_player.dir.vx = push.vx;
         D_800EC2A0_player.dir.vz = push.vz;
-        ent->state = 1;
+        ent->state = REFLECTWALL_HIT;
 
         if (D_800EC410_game.room == ROOM_KAIGAN2) {
             Sound_PlaySE_800878D0(0xB3);
@@ -358,17 +358,17 @@ s32 ReflectWall_Update_80093FE4(Mechanism *ent) {
 
         Player_SetPush_80066F4C((struct PushDir *)&push, ent->unkA);
         return 0;
-    case 1:
+    case REFLECTWALL_HIT:
         ent->unk6 += 2;
         if (ent->unk6 >= ent->unkA) {
-            ent->state = 2;
+            ent->state = REFLECTWALL_RETURN;
             ent->unk6 = ent->unkA - 1;
         }
         break;
-    case 2:
+    case REFLECTWALL_RETURN:
         ent->unk6 -= 2;
         if (ent->unk6 < 0) {
-            ent->state = 0;
+            ent->state = REFLECTWALL_WAIT;
             ent->unk6 = 0;
         }
         break;

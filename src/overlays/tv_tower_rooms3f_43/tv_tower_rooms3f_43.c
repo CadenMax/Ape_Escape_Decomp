@@ -492,7 +492,7 @@ s32 Mechanism_StepPathLiftInit_8013D620(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-    e->state = 0;
+    e->state = STEPPATHLIFT_IDLE;
     e->unk6 = 0;
 
     if (obj->unk32 < ((e->unkA * 2) + 1)) {
@@ -513,13 +513,13 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
     Mechanism *e;
 
     switch (c->state) {
-    case 0:
+    case STEPPATHLIFT_IDLE:
         break;
-    case 1:
+    case STEPPATHLIFT_READY:
         if (c->unk6 == 0 && D_800EC2F8_playerFloorObj == c->roomObj) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             c->unk6 = 1;
-            c->state = 2;
+            c->state = STEPPATHLIFT_RUN;
             e = &D_800EC410_game.mechanisms[c->unkE];
             e->state = 2;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
@@ -532,7 +532,7 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
             c->unk6 = 0;
         }
         break;
-    case 2:
+    case STEPPATHLIFT_RUN:
         if (obj->unk32 == ((c->unkC / 2) * 2 | 1)) {
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
         }
@@ -541,7 +541,7 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
             e = &D_800EC410_game.mechanisms[c->unkE];
             e->state = 5;
-            c->state = 1;
+            c->state = STEPPATHLIFT_READY;
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
             c->unk6 = (D_800EC2F8_playerFloorObj == c->roomObj);
         }
@@ -562,7 +562,7 @@ s32 Mechanism_StepPathLiftInitReady_8013D8D8(Mechanism *g) {
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     e = &D_800EC410_game.mechanisms[g->unkE];
     e->state = 5;
-    g->state = 1;
+    g->state = STEPPATHLIFT_READY;
     g->unk6 = 0;
     return 0;
 }
@@ -637,10 +637,10 @@ s32 Mechanism_TriggerCamSEInit_8013DBF0(Mechanism *g) {
         if (state == 1) {
             g->state = state;
         } else {
-            g->state = 0;
+            g->state = TRIGGERCAMSE_WAIT;
         }
     } else {
-        g->state = 2;
+        g->state = TRIGGERCAMSE_DONE;
     }
 
     return 0;
@@ -662,7 +662,7 @@ s32 Mechanism_TriggerCamSEUpdate_8013DC5C(Mechanism *g) {
     }
 
     switch (g->state) {
-    case 0:
+    case TRIGGERCAMSE_WAIT:
         e = D_800EC410_game.mechanisms;
         e += slot;
         state = e->state;
@@ -675,14 +675,14 @@ s32 Mechanism_TriggerCamSEUpdate_8013DC5C(Mechanism *g) {
             g->unk6 = 0;
         }
         break;
-    case 1:
+    case TRIGGERCAMSE_RUN:
         g->unk6 += 1;
         if (g->unk6 >= 0x3D) {
             Sound_StopSE_80088144(0xB9, g->unk12);
-            g->state = 2;
+            g->state = TRIGGERCAMSE_DONE;
         }
         break;
-    case 2:
+    case TRIGGERCAMSE_DONE:
         break;
     }
 
@@ -1179,7 +1179,7 @@ s32 Mechanism_PathAppearInit_8013EA44(Mechanism *g) {
         D_800B4E24_roomModels[idx].areaMask = 0xFFFF;
     }
 
-    g->state = 3;
+    g->state = PATHAPPEAR_DONE;
     // tested at the top on every pass (a plain while loop gets rotated); needed for the byte match
     while (1) {
         if (obj->unk32 >= g->unkC) {
@@ -1198,7 +1198,7 @@ s32 Mechanism_PathAppearInit_8013EA44(Mechanism *g) {
 
     return 0;
 fail:
-    g->state = 0;
+    g->state = PATHAPPEAR_WAIT;
     return 0;
 }
 
@@ -1217,7 +1217,7 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Mechanism *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
 
     switch (g->state) {
-    case 0:
+    case PATHAPPEAR_WAIT:
         if (g->unkA >= 0) {
             e = &D_800EC410_game.mechanisms[g->unkA];
             state = e->state;
@@ -1227,7 +1227,7 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Mechanism *g) {
             }
         }
         break;
-    case 1:
+    case PATHAPPEAR_DELAY:
         g->unk6 = g->unk6 + 1;
         if (g->unk6 >= 0xB) {
             idx = obj->model;
@@ -1236,7 +1236,7 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Mechanism *g) {
             }
 
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-            g->state = 2;
+            g->state = PATHAPPEAR_RUN;
 
             if (g->unkE > 0) {
                 g->unk14 = Sound_PlayLooped_800879B8(0, 0xB1);
@@ -1244,10 +1244,10 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Mechanism *g) {
             }
         }
         break;
-    case 2:
+    case PATHAPPEAR_RUN:
         if (obj->unk32 >= g->unkC) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            g->state = 3;
+            g->state = PATHAPPEAR_DONE;
 
             if (g->unkE > 0) {
                 Sound_StopSE_80088144(0xB1, g->unk14);

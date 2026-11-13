@@ -1285,20 +1285,20 @@ s32 Mechanism_ToppleUpdate_8013F6FC(Mechanism *g) {
     e = &D_800EC410_game.roomObjs[g->roomObj];
 
     switch (g->state) {
-    case 0:
+    case TOPPLE_WAIT:
         if ((e->unk34 != 0) || (e->unk36 != 0)) {
-            g->state = 1;
+            g->state = TOPPLE_TIP;
             g->unk6 = 0;
             e->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             e->z -= e->sizeZ / 2;
             g->unk8 = 7;
         }
         break;
-    case 1:
+    case TOPPLE_TIP:
         g->unk6 += 0x80;
         if (g->unk6 >= 0x400) {
             g->unk6 = 0x400;
-            g->state = 2;
+            g->state = TOPPLE_TIPPED;
 
             switch (g->unk8) {
             case 6:
@@ -1333,7 +1333,7 @@ s32 Mechanism_ToppleUpdate_8013F6FC(Mechanism *g) {
 
             e->unk1C = 0x20;
         }
-    case 2:
+    case TOPPLE_TIPPED:
         RoomModel_RotateByDir_80091CE4(g->unk8, e->model, g->unk6);
         break;
     }
@@ -1348,10 +1348,10 @@ s32 Mechanism_BreakOnContactInit_8013F9C0(Mechanism *g) {
     e = &D_800EC410_game.roomObjs[g->roomObj];
 
     if (g->unk8 == 0) {
-        g->state = 0;
+        g->state = BREAKONCONTACT_ARMED;
         g->unk6 = 0;
     } else {
-        g->state = 1;
+        g->state = BREAKONCONTACT_BROKEN;
 
         if (e->model >= 0) {
             D_800B4E24_roomModels[e->model].areaMask = 0;
@@ -1390,7 +1390,7 @@ s32 Mechanism_BreakOnContactUpdate_8013FA8C(Mechanism *g) {
     if (idx >= 0 &&
         (a = D_800EC410_game.roomObjs + g->roomObj,
          b = D_800EC410_game.roomObjs + idx,
-         g->state == 0)) {
+         g->state == BREAKONCONTACT_ARMED)) {
         dx = b->x - a->x;
         if (((dx < 0) ? -dx : dx) >= a->sizeX) {
             return 0;
@@ -1406,7 +1406,7 @@ s32 Mechanism_BreakOnContactUpdate_8013FA8C(Mechanism *g) {
             return 0;
         }
 
-        g->state = 1;
+        g->state = BREAKONCONTACT_BROKEN;
         Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
 
@@ -1684,7 +1684,7 @@ s32 Mechanism_RidePlatformStepPath_80140368(RoomObj *obj) {
 
 s32 Mechanism_ZTriggerInit_8014060C(Mechanism *g) {
     g->unk6 = 0;
-    g->state = 0;
+    g->state = ZTRIGGER_WAIT;
     return 0;
 }
 
@@ -1694,9 +1694,9 @@ s32 Mechanism_ZTriggerUpdate_8014061C(Mechanism *g) {
     s32 targetIdx;
     s32 modelIdx;
 
-    if (g->state == 0 && g->unk8 < D_800EC2CC_playerPosZ) {
+    if (g->state == ZTRIGGER_WAIT && g->unk8 < D_800EC2CC_playerPosZ) {
         targetIdx = g->unkA;
-        g->state = 1;
+        g->state = ZTRIGGER_DONE;
 
         if (targetIdx >= 0) {
             target = &D_800EC410_game.mechanisms[targetIdx];

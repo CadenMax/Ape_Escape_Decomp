@@ -908,7 +908,7 @@ void ZakoAI_Type19_Update_8013EB9C(Zako *z) {
 //   unk16 (loopSE): Sound_PlayLooped handle for SE 0x7D, -1 = none
 s32 Mechanism_ShuttleInit_8013EDB8(Mechanism *self) {
     self->unk16 = -1;
-    self->state = 0;
+    self->state = SHUTTLE_OUT;
     self->unk6 = 0;
     return 0;
 }
@@ -924,18 +924,18 @@ s32 Mechanism_ShuttleUpdate_8013EDD0(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
     switch (self->state) {
-    case 0:
+    case SHUTTLE_OUT:
         if (obj->unk32 >= self->unkA * 2 + 1) {
             t = -obj->unk2A;
             obj->unk2A = t;
-            self->state = 2;
+            self->state = SHUTTLE_BACK;
         }
         break;
-    case 2:
+    case SHUTTLE_BACK:
         if (obj->unk32 == 1) {
             t = -obj->unk2A;
             obj->unk2A = t;
-            self->state = 0;
+            self->state = SHUTTLE_OUT;
         }
         break;
     }
