@@ -585,7 +585,7 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_PassCaptureInit_8013F3F8 / _Update_8013F584 (The Great Wall, bns.05D800), seen in room 0x29 (entry 9).
 // The scene had every monkey caught: before Spike entered the room, the room's three saved monkey states and the
 // stage's caught count were written 0 by hand. Spike was placed 500 before entry 6's room object in z, then 1,612
-// past it.
+// past it and 100 above the floor (he dropped to it).
 #define PASSCAPTURE_WAIT 0              // until the second placement; from the code until Spike has been within unk10
                                         // (1,024 here) of that object in x/z and leaves it with a larger z than its
 #define PASSCAPTURE_PASSED 1            // from the pass, 364 VSyncs, through the first two captures
@@ -605,16 +605,17 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define LOWERONCOUNT_WAIT 0             // until the first capture
 #define LOWERONCOUNT_REACHED 1          // from the first capture to its end, 74 VSyncs
 #define LOWERONCOUNT_LOWER 2            // 310 VSyncs (from the code its box runs its path): a red square floor panel
-                                        // that sank, shown by the event camera (seen in game); y -7680 to -6532, then
-                                        // back to -6671, held during the second capture. From the code it ends
-                                        // when the box's step counter reaches unk8 * 2 + 1
+                                        // that sank, shown by the event camera (seen in game); y -7680 to -6532 (held
+                                        // at -6886 during the second capture), then back to -6671. From the code it
+                                        // ends when the box's step counter reaches unk8 * 2 + 1
 #define LOWERONCOUNT_LOWERED 3          // stays there
 // TV Tower (bns.082800) room 0x43, in normal play. The first four blocks were seen in two runs with monkeys caught
 // with the Time Net as above (the net put in Spike's hand by a RAM write; before each swing Spike placed 120 from a
 // monkey and turned to face it by a RAM write). The scene was made from room 0x42 with every monkey caught: before
 // Spike entered room 0x43, the saved monkey states of rooms 0x3F, 0x40 and 0x43 were written 0 and the stage's caught
 // count 5 by hand, so that the stage count was 5 and room 0x43's monkeys were back. In one run Spike was placed back
-// where he entered after each capture; in the other he fell twice after placements and the room restarted twice.
+// at his load position after each capture; in the other he fell three times after placements (the first while
+// SignalMover below ran, the third at the record's end) and the room restarted after the first two.
 // Mechanism_TriggerOnCountInit_8013EDA0 / _Update_8013EE2C, entry 27, watching the stage's caught count in entry 24,
 // which must exceed 5.
 #define TRIGGERONCOUNT_WAIT 0           // the count 5, before the first capture
@@ -641,9 +642,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define APPEARONSIGNAL_WAIT 0           // entry 17 at 0; its room object flagged ROOMOBJ_FLAG_NO_COLLISION
 #define APPEARONSIGNAL_DONE 1           // from entry 17's 1: the flag cleared (from the code its model shown too)
 // Mechanism_SpinEaseInit_8013E2A8 / _Update_8013E3A4, entry 20, watching Breakable entry 12; seen in one run with the
-// room's monkeys all caught: the Stun Club put in Spike's hand by a RAM write, Spike placed 250 from that Breakable's
-// room object in x and turned to face it by a RAM write before each of three swings; the first broke it (its state 1,
-// seen in RAM). Seen in RAM only: the camera did not show the two spinning objects.
+// room's monkeys all caught: the Stun Club put in Spike's hand by a RAM write, Spike placed once 250 from that
+// Breakable's room object in x and turned to face it by a RAM write before each of three swings; the first broke it
+// (its state 1, seen in RAM). Seen in RAM only: the camera did not show the two spinning objects.
 #define SPINEASE_WAIT 0                 // until the Breakable broke
 #define SPINEASE_EASE 1                 // 60 VSyncs: the two room objects' spin periods (unk2A) eased from -80 and
                                         // -40, reaching 287 and 288 on its last rows
