@@ -794,11 +794,13 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x28 in Raining Lake (ZakoAI_Type28_* of bns.030000), Dexter's Island (bns.06B800), Primitive Ocean
 // (bns.046800) and Dinosaur Valley (bns.033000), whose state code reads the same (from the code): a green plant. Spike
 // near (in Primitive Ocean room 0x17 and Dinosaur Valley room 0x03 placed 700 from it in x): 1 -> 3 -> 4 -> 6 -> 1 in
-// all four (seen in game; Dinosaur Valley's 6 in RAM only), three times in Primitive Ocean. 6 follows 4 with or without
-// a hit on Spike (from the code 4 ends after its third shot or a hit): in Primitive Ocean two of its 6s began the row
-// after its shot hit him (contact kind 6; he was knocked down, player states 0x1D-0x21); in Dinosaur Valley its 4 ended
-// after 160 VSyncs with its contact still 0, and Spike was knocked down twice while its contact stayed 0 (another type
-// 0x28 stood 909 from him in x/z, not recorded, so what hit him is not shown).
+// all four (seen in game; Dinosaur Valley's 6 in RAM only), twice in Primitive Ocean and once in Dinosaur Valley, the
+// last 1 then going 3 -> 4 to the record's end in both. 6 follows 4 with or without a hit on Spike (from the code 4
+// ends on its third attack, only the first of which fires a shot, or once its contact reads kind 6): in Primitive
+// Ocean two of its 6s began the row after its shot hit him (contact kind 6; he was knocked down, player states
+// 0x1D-0x21); in Dinosaur Valley its 4 ended after 160 VSyncs with its contact still 0, and Spike was knocked down
+// twice while its contact stayed 0 (another type 0x28 stood 909 from him in x/z, not recorded, so what hit him is not
+// shown).
 #define ZAKO_T28_STATE_HIDDEN 1     // a dark spot with a small sprout
 #define ZAKO_T28_STATE_EMERGE 3     // grows out of the ground into a larger plant
 #define ZAKO_T28_STATE_FIRE 4       // fires a line of puffs from it toward Spike
