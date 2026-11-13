@@ -450,14 +450,14 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define FLIPPOLE_DOWN 2                 // hangs down to the lower floor with a red block (room object 40) at its end,
                                         // until that block is hit
 #define FLIPPOLE_SWING_UP 3             // swings back up, 66 VSyncs, then FLIPPOLE_UP
-// Mechanism_RidePlatformInit_80140098 / _Update_801400E4 (Dark Ruins, bns.03E000, room 0x0E entry 0: a square stone
+// Mechanism_RideLiftInit_80140098 / _Update_801400E4 (Dark Ruins, bns.03E000, room 0x0E entry 0: a square stone
 // lift set in the floor), seen with Spike placed on it, and placed on it again at the bottom. y grows downward.
-#define RIDEPLATFORM_TOP 0              // at the top, until Spike lands on it
-#define RIDEPLATFORM_DESCEND 1          // goes down 6,263 carrying Spike, 397 VSyncs
-#define RIDEPLATFORM_BOTTOM 2           // at the bottom, until Spike lands on it again (he stood on it there until he
+#define RIDELIFT_TOP 0              // at the top, until Spike lands on it
+#define RIDELIFT_DESCEND 1          // goes down 6,263 carrying Spike, 397 VSyncs
+#define RIDELIFT_BOTTOM 2           // at the bottom, until Spike lands on it again (he stood on it there until he
                                         // was placed above it a second time)
-#define RIDEPLATFORM_ASCEND 3           // back up to the top carrying him, 404 VSyncs, then RIDEPLATFORM_TOP. From the
-                                        // code RIDEPLATFORM_TOP also jumps to RIDEPLATFORM_BOTTOM when Spike is below y
+#define RIDELIFT_ASCEND 3           // back up to the top carrying him, 404 VSyncs, then RIDELIFT_TOP. From the
+                                        // code RIDELIFT_TOP also jumps to RIDELIFT_BOTTOM when Spike is below y
                                         // -0xBFF at z -0x1FFF or more
 // TiltPanel_Init_80092090 / TiltPanel_Update_8009218C (main EXE), seen in room 0x16 (entry 1: a stone slab with
 // monkey faces, lowered like a drawbridge by the paddle wheel next to it, entry 0) with Stun Club swings at the wheel

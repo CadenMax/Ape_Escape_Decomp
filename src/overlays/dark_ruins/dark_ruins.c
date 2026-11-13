@@ -105,7 +105,7 @@ static inline void set_y(RoomObj *o, s16 y) {
 }
 
 void ZakoAI_Type20_UpdateShots_8013DDD8(void);
-s32 Mechanism_RidePlatformStepPath_80140368(RoomObj *obj);
+s32 Mechanism_RideLiftStepPath_80140368(RoomObj *obj);
 s32 Mechanism_FallingFloorMonkeyOn_80141034(s16 *box);
 
 // ---- Zako types 0x67-0x69 -------------------------------------------------
@@ -1552,23 +1552,23 @@ s32 Mechanism_FanUpdate_8013FC64(Mechanism *c) {
     return 0;
 }
 
-s32 Mechanism_RidePlatformInit_80140098(Mechanism *g) {
+s32 Mechanism_RideLiftInit_80140098(Mechanism *g) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[g->roomObj];
     e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
     g->unk6 = 0;
-    g->state = RIDEPLATFORM_TOP;
+    g->state = RIDELIFT_TOP;
     return 0;
 }
 
 // D_800EC2F8_playerFloorObj is player.floorObj (+0x58), the room object Spike stands on. In state 0, if Spike is at
 // posY >= -0xBFF and posZ >= -0x1FFF, the platform is stepped straight to the end of its outbound run (state 2).
-// Mechanism fields as Mechanism_RidePlatformUpdate_801400E4 uses them:
+// Mechanism fields as Mechanism_RideLiftUpdate_801400E4 uses them:
 //   unk6 (steppedOn): 1 once Spike has stood on it; cleared when he stands on no room object; a run starts only from 0
 //   unkC (endStep): the outbound run stops when RoomObj.unk32 reaches endStep * 2 + 1
 //   unk16 (loopSE): handle of loop SE 0x7C while it moves
-s32 Mechanism_RidePlatformUpdate_801400E4(Mechanism *g) {
+s32 Mechanism_RideLiftUpdate_801400E4(Mechanism *g) {
     RoomObj *obj;
     s16 idx;
 
@@ -1576,36 +1576,36 @@ s32 Mechanism_RidePlatformUpdate_801400E4(Mechanism *g) {
     obj = &D_800EC410_game.roomObjs[idx];
 
     switch (g->state) {
-    case RIDEPLATFORM_TOP:
+    case RIDELIFT_TOP:
         if (D_800EC2A0_player.posY >= -0xBFF && D_800EC2A0_player.posZ >= -0x1FFF) {
-            g->state = RIDEPLATFORM_BOTTOM;
+            g->state = RIDELIFT_BOTTOM;
 
             while (obj->unk32 < g->unkC * 2 + 1) {
-                Mechanism_RidePlatformStepPath_80140368(obj);
+                Mechanism_RideLiftStepPath_80140368(obj);
             }
         } else if ((D_800EC2F8_playerFloorObj == g->roomObj) && (g->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             g->unk6 = 1;
-            g->state = RIDEPLATFORM_DESCEND;
+            g->state = RIDELIFT_DESCEND;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);
             g->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
         } else if ((D_800EC2F8_playerFloorObj < 0) && (g->unk6 != 0)) {
             g->unk6 = 0;
         }
         break;
-    case RIDEPLATFORM_DESCEND:
+    case RIDELIFT_DESCEND:
         if (obj->unk32 >= g->unkC * 2 + 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            g->state = RIDEPLATFORM_BOTTOM;
+            g->state = RIDELIFT_BOTTOM;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);
             Sound_StopSE_80088144(0x7C, g->unk16);
             g->unk6 = (D_800EC2F8_playerFloorObj == g->roomObj);
         }
         break;
-    case RIDEPLATFORM_BOTTOM:
+    case RIDELIFT_BOTTOM:
         if ((D_800EC2F8_playerFloorObj == idx) && (g->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-            g->state = RIDEPLATFORM_ASCEND;
+            g->state = RIDELIFT_ASCEND;
             g->unk6 = 1;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);
             g->unk16 = Sound_PlayLooped_800879B8(0, 0x7C);
@@ -1613,10 +1613,10 @@ s32 Mechanism_RidePlatformUpdate_801400E4(Mechanism *g) {
             g->unk6 = 0;
         }
         break;
-    case RIDEPLATFORM_ASCEND:
+    case RIDELIFT_ASCEND:
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            g->state = RIDEPLATFORM_TOP;
+            g->state = RIDELIFT_TOP;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);
             Sound_StopSE_80088144(0x7C, g->unk16);
             g->unk6 = (D_800EC2F8_playerFloorObj == g->roomObj);
@@ -1627,7 +1627,7 @@ s32 Mechanism_RidePlatformUpdate_801400E4(Mechanism *g) {
     return 0;
 }
 
-s32 Mechanism_RidePlatformStepPath_80140368(RoomObj *obj) {
+s32 Mechanism_RideLiftStepPath_80140368(RoomObj *obj) {
     PathNode *anim;
     RoomModel *node;
     s16 t;
@@ -2101,7 +2101,7 @@ MechanismHandler D_80141310[] = {
 
 // Room 0xE (D_800AF948_mechanismTables).
 MechanismHandler D_80141370[] = {
-    { Mechanism_RidePlatformInit_80140098, Mechanism_RidePlatformUpdate_801400E4, 0 },
+    { Mechanism_RideLiftInit_80140098, Mechanism_RideLiftUpdate_801400E4, 0 },
     { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
     { GrowBox_Init_80091950, GrowBox_Update_800919DC, 0 },
     { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
