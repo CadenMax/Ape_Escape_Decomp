@@ -2551,9 +2551,9 @@ s32 Mechanism_ShrinkAwayInit_80142154(Mechanism *e) {
         }
 
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
-        e->state = 2;
+        e->state = SHRINKAWAY_GONE;
     } else {
-        e->state = 0;
+        e->state = SHRINKAWAY_WAIT;
     }
 
     return 0;
@@ -2571,11 +2571,11 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
     switch (self->state) {
-    case 0:
+    case SHRINKAWAY_WAIT:
         if (self->unk8 >= 0) {
             e = &D_800EC410_game.mechanisms[self->unk8];
             if (e->state == 1) {
-                self->state = 1;
+                self->state = SHRINKAWAY_SHRINK;
                 self->unk6 = 0;
                 Sound_PlaySE_800878D0(SE_SHRINK_AWAY);
                 EventCam_Start_8004D3BC(0);
@@ -2583,7 +2583,7 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Mechanism *self) {
             }
         }
         break;
-    case 1:
+    case SHRINKAWAY_SHRINK:
         self->unk6++;
         if (self->unk6 >= self->unkC) {
             if (obj->model >= 0) {
@@ -2591,7 +2591,7 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Mechanism *self) {
             }
 
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
-            self->state = 2;
+            self->state = SHRINKAWAY_GONE;
         } else {
             scale.vz = 0x1000;
             scale.vx = 0x1000;
@@ -2603,7 +2603,7 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Mechanism *self) {
             }
         }
         break;
-    case 2:
+    case SHRINKAWAY_GONE:
         break;
     }
 

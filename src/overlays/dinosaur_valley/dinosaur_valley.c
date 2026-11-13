@@ -1568,7 +1568,7 @@ void ZakoAI_Type28_CheckSpikeHit_801405C8(Zako *z) {
 }
 
 void ZakoAI_Type28_StartEmerge_80140658(Zako *z) {
-    z->state = 3;
+    z->state = ZAKO_T28_STATE_EMERGE;
     z->anim = 1;
     z->animFrame = z->animTable[1].start;
     z->velZ = 0;
@@ -1663,7 +1663,7 @@ void ZakoAI_Type28_Update_80140880(Zako *z) {
                 z->anim = 4;
                 z->animFrame = z->animTable[4].start;
             } else {
-                z->state = 4;
+                z->state = ZAKO_T28_STATE_FIRE;
                 z->anim = state;
                 z->animFrame = z->animTable[state].start;
                 z->unk8F = 0;
@@ -1677,7 +1677,7 @@ void ZakoAI_Type28_Update_80140880(Zako *z) {
             }
 
             if (z->unk8F >= 3) {
-                z->state = 6;
+                z->state = ZAKO_T28_STATE_SINK;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
                 ZakoAI_Type28_SpawnEffect_8014059C(z);
@@ -1688,7 +1688,7 @@ void ZakoAI_Type28_Update_80140880(Zako *z) {
         Zako_DisableCollision_80051E54(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 1;
+            z->state = ZAKO_T28_STATE_HIDDEN;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
             ZakoAI_Type28_SpawnEffect_8014059C(z);

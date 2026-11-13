@@ -571,8 +571,13 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x0F: ZakoAI_Type0F_Update_8013D714 of Cryptic Relics and the copies of Primitive Beach (bns.044800), Primitive
 // Ocean (bns.046800) and Trick Castle (bns.062800), whose state code reads the same (from the code); Specter Land rooms
 // 0x48-0x4C's type-0x0F handler is other code. With Spike under it, 2 -> 3 -> 4 -> 3 in all four (seen in game); 4
-// begins right after its hit knocks Spike down. 1 was seen in Cryptic Relics and Trick Castle only, so in Primitive
-// Beach and Primitive Ocean it stays a number. Primitive Beach's is a yellow round creature with two large eyes.
+// begins right after its hit knocks Spike down. 1 in Primitive Beach (room 0x15) and Primitive Ocean (room 0x17) was
+// seen in RAM only: at load with Spike far from it, it held 1 at its home's y + 256 (from the code); with him then
+// placed 600 below it (he fell 1,160 and 680 to the floor) it went 2 on that row (in Primitive Ocean its hit then
+// knocked him down, 0x1D); and once he was placed back at his load position (13,895 and 6,239 from it in x/z; from the
+// code beyond 0xA00 of its home) it went from 3 to 1 again, on that row in Primitive Beach and 34 VSyncs later in
+// Primitive Ocean (from the code also only with its flag bit 2 set). Primitive Beach's is a yellow round creature with
+// two large eyes.
 #define ZAKO_T0F_STATE_WAIT 1           // hangs above its home until Spike is under it
 #define ZAKO_T0F_STATE_DROP 2           // falls to the floor
 #define ZAKO_T0F_STATE_CIRCLE 3         // circles its home on the floor
@@ -786,10 +791,14 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T19_STATE_LIGHT 3      // the ring open, then white light above it, none again at the end; about 600 VSyncs
                                     // (a 300-frame count from the code)
 #define ZAKO_T19_STATE_CLOSING 4    // the ring open, no light; then ZAKO_T19_STATE_IDLE
-// Type 0x28 in Raining Lake (ZakoAI_Type28_* of bns.030000) and Dexter's Island (bns.06B800, whose state code reads
-// the same): a green plant. Spike near: 1 -> 3 -> 4 -> 6 -> 1 in both (seen in game); 6 follows 4 with or without a hit
-// on Spike (from the code 4 ends after its third shot or a hit). The copies in Dinosaur Valley and Primitive Ocean
-// were not seen.
+// Type 0x28 in Raining Lake (ZakoAI_Type28_* of bns.030000), Dexter's Island (bns.06B800), Primitive Ocean
+// (bns.046800) and Dinosaur Valley (bns.033000), whose state code reads the same (from the code): a green plant. Spike
+// near (in Primitive Ocean room 0x17 and Dinosaur Valley room 0x03 placed 700 from it in x): 1 -> 3 -> 4 -> 6 -> 1 in
+// all four (seen in game; Dinosaur Valley's 6 in RAM only), three times in Primitive Ocean. 6 follows 4 with or without
+// a hit on Spike (from the code 4 ends after its third shot or a hit): in Primitive Ocean two of its 6s began the row
+// after its shot hit him (contact kind 6; he was knocked down, player states 0x1D-0x21); in Dinosaur Valley its 4 ended
+// after 160 VSyncs with its contact still 0, and Spike was knocked down twice while its contact stayed 0 (another type
+// 0x28 stood 909 from him in x/z, not recorded, so what hit him is not shown).
 #define ZAKO_T28_STATE_HIDDEN 1     // a dark spot with a small sprout
 #define ZAKO_T28_STATE_EMERGE 3     // grows out of the ground into a larger plant
 #define ZAKO_T28_STATE_FIRE 4       // fires a line of puffs from it toward Spike

@@ -350,7 +350,7 @@ void ZakoAI_Type0F_Circle_8013D938(Zako *z) {
 void ZakoAI_Type0F_ResetWhenFar_8013DA14(Zako *e) {
     if (Player_WithinXZ_80057114(e->homeX, e->homeZ, 0xA00) == 0) {
         if ((e->flags.w >> 2) & 1) {
-            e->state = 1;
+            e->state = ZAKO_T0F_STATE_WAIT;
             e->anim = 0;
             e->animFrame = e->animTable[0].start;
             e->posX = e->homeX;
@@ -382,7 +382,7 @@ void ZakoAI_Type0F_Update_8013DB38(Zako *obj) {
         obj->height = 0x114;
         obj->hitAnim = 4;
         obj->drops = 0;
-        obj->state = 1;
+        obj->state = ZAKO_T0F_STATE_WAIT;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->posY = obj->homeY + 0x100;
@@ -392,7 +392,7 @@ void ZakoAI_Type0F_Update_8013DB38(Zako *obj) {
     Zako_EmptyStub_80058154(obj, obj->radius);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T0F_STATE_WAIT:
         if (ZakoAI_Type0F_CheckTrigger_8013D8C0(obj)) {
             obj->state = ZAKO_T0F_STATE_DROP;
             obj->anim = 1;

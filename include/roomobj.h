@@ -761,6 +761,119 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define RIDEPLATFORM_AT_END 2           // until he was placed above it again, 157 VSyncs
 #define RIDEPLATFORM_TO_START 3         // 600 VSyncs back to z -5098 (step counter 301 to 599, then 0), -5120 at
                                         // RIDEPLATFORM_AT_START; he was hurt 78 VSyncs in and off it for good 47 later
+// Trick Castle (bns.062800) room 0x31, one run for the five handlers below: the Stun Club put in Spike's hand by a RAM
+// write, Spike placed 150 from TouchSwitch entry 0's room object in x and 80 above the floor (he dropped to it), and
+// three swings at it, his facing written toward it before each; the first hit it, the other two came during the freeze.
+// Spike was never hurt or fallen.
+// Mechanism_SlidePairInit_80142840 / _Update_8014296C (entry 1, room objects 34 and 35, watching the switch). Seen in
+// RAM only.
+#define SLIDEPAIR_WAIT 0                // until the switch read 1
+#define SLIDEPAIR_SLIDE 1               // 122 VSyncs from that row: both objects 512 along z (5,824 to 6,336 and 5,376
+                                        // to 5,888), its counter 0 to 60 (it ends past unkA, 60, from the code)
+#define SLIDEPAIR_RAMP 2                // 42 VSyncs: both objects' unk2E 0 on its first two rows, then 348 down to 120
+                                        // (unkE), its counter 0 to 20 (unk10)
+#define SLIDEPAIR_DONE 3                // from then on, unk2E 120; from the code also the init's state when the switch
+                                        // already reads 1
+// Mechanism_SpinRampInit_80142CCC / _Update_80142DB0 (entries 2-4, room objects 29, 25 and 22, watching SlidePair entry
+// 1). Seen in RAM only.
+#define SPINRAMP_WAIT 0                 // until SlidePair entry 1 went to SLIDEPAIR_RAMP
+#define SPINRAMP_RAMP 1                 // 42 VSyncs from that row: unk2E (entries 2 and 3) or unk2C (entry 4, its
+                                        // object set running) 0 on the first two rows, then -348 to -120 (unkC -120;
+                                        // the sign from the code), its counter 0 to 20 (unkE)
+#define SPINRAMP_DONE 2                 // from then on, at -120; from the code also the init's state when the watched
+                                        // entry reads 3
+// Mechanism_SlideZInit_80142FD8 / _Update_80143068 (entries 5 and 6, room objects 8 and 9, watching the switch). Seen
+// in RAM only.
+#define SLIDEZ_WAIT 0                   // until the switch read 1
+#define SLIDEZ_SLIDE 1                  // 122 VSyncs from that row: z 5,376 to 5,888 (512, unkC), its counter 0 to 60
+#define SLIDEZ_DONE 2                   // from then on; from the code also the init's state when the switch reads 1
+// Mechanism_EventSeqInit_801432F0 / _Update_80143344 (entry 12, watching the switch).
+#define EVENTSEQ_WAIT 0                 // until the switch read 1
+#define EVENTSEQ_FIRST_CAM 1            // 240 VSyncs from that row, its counter 0 to 119 (unkA 120): an event camera
+                                        // view (seen in game), freeze flags 7
+#define EVENTSEQ_SECOND_CAM 2           // 139 VSyncs, its counter 0 to 69 (unkC 70): from its first row SpinStart
+                                        // entries 7 and 8 set to 1, the view on a grey carved block on a wooden
+                                        // pillar, the block moving along it (seen in game)
+#define EVENTSEQ_DONE 3                 // from then on: RiseOnActor entry 9 set 4 -> 5 that row (back to 1 66 VSyncs
+                                        // later), the view on a round stone tower outside whose wooden door rose out of
+                                        // sight (seen in game); the freeze ended 222 VSyncs later. From the code also
+                                        // the init's state when the switch reads 1
+// Mechanism_SpinStartInit_80143524 / _Update_80143534 (entries 7 and 8, room objects 23 and 24), started by EventSeq
+// above. Seen in RAM only.
+#define SPINSTART_IDLE 0                // until EventSeq set it to 1
+#define SPINSTART_START 1               // that one row: it moves on at the next update (from the code its object set
+                                        // running)
+#define SPINSTART_RAMP 2                // 42 VSyncs: unk2C 0 on the first two rows, then -348 to -120 (unk8 -120), its
+                                        // counter 0 to 20 (unkA)
+#define SPINSTART_DONE 3                // from then on, at -120
+// Mechanism_StepLiftUpdate_801446D4 (Trick Castle, bns.062800; init Mechanism_DefaultInit_80090FA0), seen in room 0x32
+// (entry 5, room object 7) with Spike placed 100 above it (he dropped onto it and stayed on it to the end, never hurt).
+// The shots show him on a stone slab; its motion is seen in RAM only. y grows down.
+#define STEPLIFT_IDLE 0                 // until he landed on it; again after the run, 319 VSyncs to the end with him
+                                        // still on it (from the code it runs again only after he leaves it)
+#define STEPLIFT_RUN 1                  // 958 VSyncs carrying him: y -256 to -4864 (4,608 up, held there 42 VSyncs; his
+                                        // x 1,792 to -768), then back down to -319 on its last row, step counter 0 to
+                                        // 478; it ends when the counter reaches unkC * 2 + 1 (479, from the code), y
+                                        // -298 from then
+// Mechanism_StartOnStepInit_80143B14 / _Update_80143B8C (Trick Castle, bns.062800), seen in room 0x2E (entry 8, room
+// object 32) with Spike placed 100 above it (he dropped onto it and stayed on it to the end, never hurt). y grows down.
+#define STARTONSTEP_WAIT 0              // until he landed on it
+#define STARTONSTEP_STARTED 1           // from 2 VSyncs after he landed to the record's end (875 VSyncs): its path run,
+                                        // a wooden octagonal platform on chains carrying him (seen in game), y -9728
+                                        // down to -6656 (3,072, held 34 VSyncs) and back up, step counter 0 to 359,
+                                        // then 0 and round again; from the code nothing in its handler sets it back
+// Mechanism_GrowInInit_80144438 / _Update_801444E4 (Trick Castle, bns.062800), seen in room 0x2D (entries 8-10, room
+// objects 17-19, watching TouchSwitch entry 7) with the Stun Club put in Spike's hand by a RAM write, Spike placed 150
+// from the switch's room object in z and 80 above the floor (he dropped to it), and three swings at it, his facing
+// written toward it before each; the first hit it, the other two came during the freeze. Never hurt or fallen.
+#define GROWIN_HIDDEN 0                 // until the switch read 1, collision off (flags 0x8001; the model hidden, from
+                                        // the code)
+#define GROWIN_GROW 1                   // 62 VSyncs from that row, all three: sizeZ 128 on the first row, then 4 up to
+                                        // 128, counter 0 to 30 (unkA), collision on; the event camera on three pale
+                                        // steps sticking further out of a stone wall (seen in game), freeze flags 7 for
+                                        // 181 VSyncs
+#define GROWIN_DONE 2                   // from then on, sizeZ 128; from the code also the init's state when the switch
+                                        // reads 1
+// Mechanism_BreakableInit_8013E170 / _Update_8013E208 (Cryptic Relics, bns.042800), seen in room 0x12 (entries 0-2,
+// room objects 15-17: three blocks stacked, a stack of cracked teal stone (seen in game)) with the Stun Club put in
+// Spike's hand by a RAM write, Spike placed 662 from the blocks' centre in z and 80 above the floor (he dropped to
+// it), and thirteen swings 30 VSyncs apart, his facing written toward the stack before each. Never hurt or fallen.
+// The main EXE's Breakable breaks to 1; this copy to 2.
+#define RELICBREAKABLE_INTACT 0         // each block until its third hit, its counter unk6 3 to 4 to 5 on the first two
+                                        // (its mesh stepped, from the code)
+#define RELICBREAKABLE_BROKEN 2         // on the third hit (the bottom block on row 105, the next 195, the top 285):
+                                        // collision off, a white flash and dark pieces flying (seen in game);
+                                        // the block above dropped 512 to the floor in 20 VSyncs
+// Cryptic Relics (bns.042800) room 0x10, one run for the three handlers below: the Stun Club put in Spike's hand by a
+// RAM write, Spike placed 150 from TouchSwitch entry 0's room object in x and 80 above the floor (he dropped to it),
+// and three swings at it, his facing written toward it before each; the first hit it. Never hurt or fallen. y grows
+// down. From the code the switch triggers SinkBlock entry 3, each SinkBlock the next through unkC, the last (entry 6)
+// TriggerRelay entry 2 once sunk, and that one PathChain entry 1.
+// Mechanism_SinkBlockInit_8013DE90 / _Update_8013DFAC (entries 3-6, room objects 10-13).
+#define SINKBLOCK_WAIT 0                // until the switch read 1 (all four on that row)
+#define SINKBLOCK_SINK 1                // 119 VSyncs: y 32 on the first row to 1,920 (down), 32 per game update; green
+                                        // crystal spikes sinking out of view (seen in game)
+#define SINKBLOCK_SUNK 2                // from then on (unk6 1,952, past unk10 1,920; the model hidden, from the code)
+// Mechanism_TriggerRelayInit_8013DD08 / _Update_8013DDD8 (entry 2, room object 14). Seen in RAM only.
+#define TRIGGERRELAY_WAIT 0             // until SinkBlock entry 6 went to SINKBLOCK_SUNK
+#define TRIGGERRELAY_DONE 2             // from that row, with no 1 between (from the code the trigger sets its
+                                        // collision and 2 at once and triggers PathChain entry 1)
+// Mechanism_PathChainInit_8013DA34 / _Update_8013DAFC / _Start_8013DC70 (entry 1, room object 9).
+#define PATHCHAIN_WAIT 0                // until TriggerRelay went to 2 (its own start needs unkA 1 and a hit, from the
+                                        // code; unkA is 0 here)
+#define PATHCHAIN_DELAY 1               // 2 VSyncs (until the step counter reaches unkC * 2, from the code; unkC 0)
+#define PATHCHAIN_RUN 2                 // 118 VSyncs: step counter 1 to 59, y -128 to -1612 (up); a platform coming up
+                                        // from below (seen in game)
+#define PATHCHAIN_DONE 3                // at step 60 (unk10 * 2), y -1638 from then
+// Mechanism_ShrinkAwayInit_80142154 / _Update_801421E4 (Specter Land, bns.0A3000), seen in room 0x4E (entry 1, room
+// object 18, watching FloorSwitch entry 0) with Spike placed inside the switch's box, 30 above the floor (the freeze
+// held him there, then he dropped to it). Never hurt or fallen.
+#define SHRINKAWAY_WAIT 0               // until the switch read 1 (the row after the placement showed)
+#define SHRINKAWAY_SHRINK 1             // 91 VSyncs: sizeY 576 down to 13 (unkC 44 game updates, from the code); the
+                                        // event camera on a grey hexagonal block under a green cap shrinking down into
+                                        // its base (seen in game), freeze flags 7 for 185 VSyncs
+#define SHRINKAWAY_GONE 2               // from then on: collision off (flags 0x8001), only the base and a green light
+                                        // left (seen in game); from the code also the init's state when unk14 is set
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

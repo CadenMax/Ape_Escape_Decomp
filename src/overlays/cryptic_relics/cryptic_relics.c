@@ -376,7 +376,7 @@ s32 Mechanism_PathChainUpdate_8013DAFC(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
     switch (e->state) {
-    case 0:
+    case PATHCHAIN_WAIT:
         if (e->unkA == 1 && obj->contact >= 0) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
 
@@ -387,23 +387,23 @@ s32 Mechanism_PathChainUpdate_8013DAFC(Mechanism *e) {
                 }
             }
 
-            e->state = 2;
+            e->state = PATHCHAIN_RUN;
 
             if (e->unkE >= 0) {
                 Mechanism_PathChainStart_8013DC70(e->unkE, 1);
             }
         }
         break;
-    case 1:
+    case PATHCHAIN_DELAY:
         if (obj->unk32 >= e->unkC * 2) {
-            e->state = 2;
+            e->state = PATHCHAIN_RUN;
 
             if (e->unkE >= 0) {
                 Mechanism_PathChainStart_8013DC70(e->unkE, 1);
             }
         }
         break;
-    case 2:
+    case PATHCHAIN_RUN:
         if (obj->unk32 >= e->unk10 * 2) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
 
@@ -411,7 +411,7 @@ s32 Mechanism_PathChainUpdate_8013DAFC(Mechanism *e) {
                 Sound_PlaySEAt_80087AF8(e->unk12, (Vec3u *)obj);
             }
 
-            e->state = 3;
+            e->state = PATHCHAIN_DONE;
         }
         break;
     }
@@ -448,7 +448,7 @@ s32 Mechanism_TriggerRelayInit_8013DD08(Mechanism *e) {
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
 
     if (e->unk8 == 0) {
-        e->state = 0;
+        e->state = TRIGGERRELAY_WAIT;
         obj->colFlags = 0;
         obj->kind = obj->kind & 0xF0FF;
     } else {
@@ -463,7 +463,7 @@ s32 Mechanism_TriggerRelayInit_8013DD08(Mechanism *e) {
         }
 
         Mechanism_Trigger_8008FD10(e->unkC, e);
-        e->state = 2;
+        e->state = TRIGGERRELAY_DONE;
     }
 
     e->unk6 = 0;
@@ -501,7 +501,7 @@ s32 Mechanism_TriggerRelayUpdate_8013DDD8(Mechanism *e) {
 
         obj->kind = v;
         Mechanism_Trigger_8008FD10(e->unkC, e);
-        e->state = 2;
+        e->state = TRIGGERRELAY_DONE;
     }
 
     return 0;
@@ -516,12 +516,12 @@ s32 Mechanism_SinkBlockInit_8013DE90(Mechanism *e) {
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
 
     if (e->unk8 == 0) {
-        e->state = 0;
+        e->state = SINKBLOCK_WAIT;
         e->unk6 = 0;
         obj->colFlags = 1;
         obj->kind = (obj->kind & 0xF0FF) | 0x500;
     } else {
-        e->state = 2;
+        e->state = SINKBLOCK_SUNK;
         Mechanism_Trigger_8008FD10(e->unkC, e);
         model = obj->model;
         if (model >= 0) {
@@ -551,7 +551,7 @@ s32 Mechanism_SinkBlockUpdate_8013DFAC(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
     switch (e->state) {
-    case 0:
+    case SINKBLOCK_WAIT:
         if (D_800EC2A0_player.posX >= obj->x - obj->sizeX &&
             obj->x + obj->sizeX >= D_800EC2A0_player.posX &&
             D_800EC2A0_player.posZ >= obj->z - obj->sizeZ &&
@@ -564,7 +564,7 @@ s32 Mechanism_SinkBlockUpdate_8013DFAC(Mechanism *e) {
             }
         }
         break;
-    case 1:
+    case SINKBLOCK_SINK:
         if (e->unk6 >= e->unkE) {
             Mechanism_Trigger_8008FD10(e->unkC, e);
         }
@@ -573,7 +573,7 @@ s32 Mechanism_SinkBlockUpdate_8013DFAC(Mechanism *e) {
         e->unk6 = depth;
 
         if (e->unk10 < depth) {
-            e->state = 2;
+            e->state = SINKBLOCK_SUNK;
             model = obj->model;
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0;
@@ -589,7 +589,7 @@ s32 Mechanism_SinkBlockUpdate_8013DFAC(Mechanism *e) {
             }
         }
         break;
-    case 2:
+    case SINKBLOCK_SUNK:
         break;
     }
 
@@ -603,12 +603,12 @@ s32 Mechanism_BreakableInit_8013E170(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
     if ((e->unk8 >> 8) == 0) {
-        e->state = 0;
+        e->state = RELICBREAKABLE_INTACT;
         e->unk6 = 3;
         e->unkA = 0;
         e->unk16 = 0;
     } else {
-        e->state = 2;
+        e->state = RELICBREAKABLE_BROKEN;
         model = obj->model;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
@@ -628,7 +628,7 @@ s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
-    if (e->state == 0) {
+    if (e->state == RELICBREAKABLE_INTACT) {
         contact = obj->contact;
         if (contact >= 0) {
             Effect_SpawnAtPlayer_8006AB70();
@@ -638,7 +638,7 @@ s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
                 stage = (u8) e->unk6;
                 // unk8..count read as an s16[8] list; the array view is what matches (plain pointer indexing swaps an addu)
                 if (stage >= 8 || (v = ((struct { s16 a[8]; } *)&e->unk8)->a[stage]) < 0) {
-                    e->state = 2;
+                    e->state = RELICBREAKABLE_BROKEN;
                     obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
 
                     if (obj->model >= 0) {

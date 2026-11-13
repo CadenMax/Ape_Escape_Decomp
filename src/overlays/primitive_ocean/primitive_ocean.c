@@ -1122,7 +1122,7 @@ void ZakoAI_Type28_HitReaction_8013F24C(Zako *e) {
 void ZakoAI_Type28_Emerge_8013F2DC(Zako *z) {
     u16 frame;
 
-    z->state = 3;
+    z->state = ZAKO_T28_STATE_EMERGE;
     z->anim = 1;
     frame = z->animTable[1].start;
     z->velZ = 0;
@@ -1196,7 +1196,7 @@ void ZakoAI_Type28_Update_8013F504(Zako *z) {
     Zako_EmptyStub_80058154(z, z->radius);
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T28_STATE_HIDDEN:
         z->size = 0;
         Shadow_Draw_8001F624(&z->posX, Zako_GetGroundY_80056C78(z, 0, 0, 0), z->shadowSize, z->groundTilt);
 
@@ -1207,7 +1207,7 @@ void ZakoAI_Type28_Update_8013F504(Zako *z) {
             Zako_EnableCollision_80051DEC(z);
         }
         break;
-    case 3:
+    case ZAKO_T28_STATE_EMERGE:
         Zako_TurnToPlayer_8005698C(z);
         anim = z->anim;
         if (z->animFrame >= z->animTable[anim].end) {
@@ -1215,32 +1215,32 @@ void ZakoAI_Type28_Update_8013F504(Zako *z) {
                 z->anim = 4;
                 z->animFrame = z->animTable[4].start;
             } else {
-                z->state = 4;
+                z->state = ZAKO_T28_STATE_FIRE;
                 z->anim = state;
                 z->animFrame = z->animTable[3].start;
                 z->unk8F = 0;
             }
         }
         break;
-    case 4:
+    case ZAKO_T28_STATE_FIRE:
         if (ZakoAI_Type28_CheckHide_8013F4A8(z) == 0) {
             if (z->animFrame == z->animTable[z->anim].start + 0x14) {
                 ZakoAI_Type28_Attack_8013F36C(z);
             }
 
             if (z->unk8F >= 3) {
-                z->state = 6;
+                z->state = ZAKO_T28_STATE_SINK;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
                 ZakoAI_Type28_SpawnEffect_8013F220((int)z);
             }
         }
         break;
-    case 6:
+    case ZAKO_T28_STATE_SINK:
         Zako_DisableCollision_80051E54(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 1;
+            z->state = ZAKO_T28_STATE_HIDDEN;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
             ZakoAI_Type28_SpawnEffect_8013F220((int)z);
@@ -1540,7 +1540,7 @@ void ZakoAI_Type0F_ResetWhenFar_801402BC(Zako *e) {
         if ((e->flags.w >> 2) & 1) {
             u16 tmp;
 
-            e->state = 1;
+            e->state = ZAKO_T0F_STATE_WAIT;
             e->anim = 0;
             tmp = e->animTable[0].start;
             e->posX = e->homeX;
@@ -1575,7 +1575,7 @@ void ZakoAI_Type0F_Update_801403E0(Zako *obj) {
         obj->height = 0x114;
         obj->hitAnim = 4;
         obj->drops = 0;
-        obj->state = 1;
+        obj->state = ZAKO_T0F_STATE_WAIT;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->posY = obj->homeY + 0x100;
@@ -1585,7 +1585,7 @@ void ZakoAI_Type0F_Update_801403E0(Zako *obj) {
     Zako_EmptyStub_80058154(obj, obj->radius);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T0F_STATE_WAIT:
         if (ZakoAI_Type0F_CheckTrigger_80140168(obj)) {
             obj->state = ZAKO_T0F_STATE_DROP;
             obj->anim = 1;

@@ -2500,7 +2500,7 @@ int Mechanism_SlidePairInit_80142840(Task *task)
     RoomObj *object = &D_800EC410_game.roomObjs[task->object];
     Mechanism *entry = &D_800EC410_game.mechanisms[task->entry];
     if (entry->state == 1) {
-        task->state = 3;
+        task->state = SLIDEPAIR_DONE;
         object->z += task->offsetZ;
         object->unk2E = task->value;
         object->baseZ = object->z;
@@ -2513,7 +2513,7 @@ int Mechanism_SlidePairInit_80142840(Task *task)
             D_800B4E24_roomModels[object->model].posZ = object->z;
         }
     } else {
-        task->state = 0;
+        task->state = SLIDEPAIR_WAIT;
         task->counter = 0;
         object->baseZ = object->z;
         object = &D_800EC410_game.roomObjs[task->object + 1];
@@ -2545,7 +2545,7 @@ s32 Mechanism_SlidePairUpdate_8014296C(Mechanism *p) {
     ent = &D_800EC410_game.roomObjs[p->roomObj];
 
     switch (p->state) {
-    case 0:
+    case SLIDEPAIR_WAIT:
         sb = &D_800EC410_game.mechanisms[p->unk8];
         state = sb->state;
         if (state == 1) {
@@ -2554,11 +2554,11 @@ s32 Mechanism_SlidePairUpdate_8014296C(Mechanism *p) {
             p->unk14 = Sound_PlayLooped_800879B8(0, 0x7F);
         }
         break;
-    case 1:
+    case SLIDEPAIR_SLIDE:
         lim = p->unkA;
         p->unk6 = p->unk6 + 1;
         if (lim < p->unk6) {
-            p->state = 2;
+            p->state = SLIDEPAIR_RAMP;
             p->unk6 = 0;
             Sound_StopSE_80088144(0x7F, p->unk14);
             Sound_PlaySE_800878D0(0x6B);
@@ -2586,10 +2586,10 @@ s32 Mechanism_SlidePairUpdate_8014296C(Mechanism *p) {
             }
         }
         break;
-    case 2:
+    case SLIDEPAIR_RAMP:
         p->unk6 = p->unk6 + 1;
         if (p->unk10 < p->unk6) {
-            p->state = 3;
+            p->state = SLIDEPAIR_DONE;
             p->unk6 = p->unk10;
         }
 
@@ -2609,7 +2609,7 @@ s32 Mechanism_SpinRampInit_80142CCC(SpinRampInitTask *task) {
     Channel *channel = extra->channels + task->channel;
 
     if (channel->state == 3) {
-        task->state = 2;
+        task->state = SPINRAMP_DONE;
 
         if (task->kind == 1) {
             entry->unk2E = task->value;
@@ -2624,7 +2624,7 @@ s32 Mechanism_SpinRampInit_80142CCC(SpinRampInitTask *task) {
             entry->scale = scale / 360;
         }
     } else {
-        task->state = 0;
+        task->state = SPINRAMP_WAIT;
         task->counter = 0;
     }
 
@@ -2647,10 +2647,10 @@ s32 Mechanism_SpinRampUpdate_80142DB0(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
     switch (self->state) {
-    case 0:
+    case SPINRAMP_WAIT:
         trigger = &D_800EC410_game.mechanisms[self->unk8];
         if (trigger->state == 2) {
-            self->state = 1;
+            self->state = SPINRAMP_RAMP;
             self->unk6 = 0;
 
             if (self->unkA == 2) {
@@ -2663,10 +2663,10 @@ s32 Mechanism_SpinRampUpdate_80142DB0(Mechanism *self) {
             }
         }
         break;
-    case 1:
+    case SPINRAMP_RAMP:
         self->unk6++;
         if (self->unkE < self->unk6) {
-            self->state = 2;
+            self->state = SPINRAMP_DONE;
             self->unk6 = self->unkE;
         }
 
@@ -2686,7 +2686,7 @@ s32 Mechanism_SpinRampUpdate_80142DB0(Mechanism *self) {
             }
         }
         break;
-    case 2:
+    case SPINRAMP_DONE:
         break;
     }
 
@@ -2704,10 +2704,10 @@ s32 Mechanism_SlideZInit_80142FD8(Mechanism *self) {
     obj = D_800EC410_game.roomObjs + self->roomObj;
     trigger = D_800EC410_game.mechanisms + self->unk8;
     if (trigger->state == 1) {
-        self->state = 2;
+        self->state = SLIDEZ_DONE;
         obj->z = obj->z + self->unkC;
     } else {
-        self->state = 0;
+        self->state = SLIDEZ_WAIT;
         self->unk6 = 0;
         obj->baseZ = obj->z;
     }
@@ -2749,7 +2749,7 @@ s32 Mechanism_SlideZUpdate_80143068(Mechanism *self) {
         self->unk6 = self->unk6 + 1;
         timer = self->unk6;
         if (duration < timer) {
-            self->state = 2;
+            self->state = SLIDEZ_DONE;
             self->unk6 = 0;
             obj->z = obj->baseZ + self->unkC;
         } else {
@@ -2825,9 +2825,9 @@ s32 Mechanism_EventSeqInit_801432F0(Mechanism *self) {
     self->unk6 = 0;
     e = D_800EC410_game.mechanisms + self->unk8;
     if (e->state == 1) {
-        self->state = 3;
+        self->state = EVENTSEQ_DONE;
     } else {
-        self->state = 0;
+        self->state = EVENTSEQ_WAIT;
     }
 
     return 0;
@@ -2848,7 +2848,7 @@ s32 Mechanism_EventSeqUpdate_80143344(Mechanism *self) {
 
     if (self->unk8 >= 0) {
         switch (self->state) {
-        case 0:
+        case EVENTSEQ_WAIT:
             sub = &D_800EC410_game.mechanisms[self->unk8];
             state = sub->state;
             if (state == 1) {
@@ -2860,12 +2860,12 @@ s32 Mechanism_EventSeqUpdate_80143344(Mechanism *self) {
             }
 
             return 0;
-        case 1:
+        case EVENTSEQ_FIRST_CAM:
             self->unk6++;
             if (self->unk6 >= self->unkA) {
                 EventCam_Start_8004D3BC(1);
                 D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
-                self->state = 2;
+                self->state = EVENTSEQ_SECOND_CAM;
                 self->unk6 = 0;
                 sub = &D_800EC410_game.mechanisms[self->unkE];
                 sub->state = 1;
@@ -2874,12 +2874,12 @@ s32 Mechanism_EventSeqUpdate_80143344(Mechanism *self) {
             }
 
             return 0;
-        case 2:
+        case EVENTSEQ_SECOND_CAM:
             self->unk6++;
             if (self->unk6 >= self->unkC) {
                 EventCam_Start_8004D3BC(2);
                 D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
-                self->state = 3;
+                self->state = EVENTSEQ_DONE;
                 self->unk6 = 0;
                 sub = &D_800EC410_game.mechanisms[self->unk12];
                 sub->state = 5;
@@ -2896,7 +2896,7 @@ s32 Mechanism_EventSeqUpdate_80143344(Mechanism *self) {
 // Mechanism fields as Mechanism_SpinStartInit_80143524 uses them:
 //   unk6 (timer): ramp frame counter (Mechanism_SpinStartUpdate counts it up to unkA)
 s32 Mechanism_SpinStartInit_80143524(Mechanism *self) {
-    self->state = 0;
+    self->state = SPINSTART_IDLE;
     self->unk6 = 0;
     return 0;
 }
@@ -2909,10 +2909,10 @@ s32 Mechanism_SpinStartUpdate_80143534(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
     switch (e->state) {
-    case 0:
+    case SPINSTART_IDLE:
         break;
-    case 1:
-        e->state = 2;
+    case SPINSTART_START:
+        e->state = SPINSTART_RAMP;
         e->unk6 = 0;
         obj->unk1C = 2;
         obj->unk36 = 0;
@@ -2921,10 +2921,10 @@ s32 Mechanism_SpinStartUpdate_80143534(Mechanism *e) {
         angle = obj->phase * 2;
         obj->phase = angle / 360;
         break;
-    case 2:
+    case SPINSTART_RAMP:
         e->unk6++;
         if (e->unkA < e->unk6) {
-            e->state = 3;
+            e->state = SPINSTART_DONE;
             e->unk6 = e->unkA;
         }
 
@@ -3116,7 +3116,7 @@ s32 Mechanism_StartOnStepInit_80143B14(Mechanism *self) {
         self->state = startOn;
     } else {
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-        self->state = 0;
+        self->state = STARTONSTEP_WAIT;
     }
 
     return 0;
@@ -3129,9 +3129,9 @@ s32 Mechanism_StartOnStepUpdate_80143B8C(Mechanism *self) {
     idx = self->roomObj;
     obj = D_800EC410_game.roomObjs + idx;
 
-    if ((self->state == 0) && (D_800EC2F8_playerFloorObj == idx)) {
+    if ((self->state == STARTONSTEP_WAIT) && (D_800EC2F8_playerFloorObj == idx)) {
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-        self->state = 1;
+        self->state = STARTONSTEP_STARTED;
     }
 
     return 0;
@@ -3389,7 +3389,7 @@ s32 Mechanism_GrowInInit_80144438(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     trigger = &D_800EC410_game.mechanisms[self->unk8];
     if (trigger->state == 1) {
-        self->state = 2;
+        self->state = GROWIN_DONE;
     } else {
         model = obj->model;
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
@@ -3398,7 +3398,7 @@ s32 Mechanism_GrowInInit_80144438(Mechanism *self) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
 
-        self->state = 0;
+        self->state = GROWIN_HIDDEN;
         self->unk6 = 0;
         obj->unk32 = obj->sizeX;
         obj->unk34 = obj->sizeY;
@@ -3429,7 +3429,7 @@ s32 Mechanism_GrowInUpdate_801444E4(Mechanism *self) {
             if (state == 0) {
                 trigger = &D_800EC410_game.mechanisms[self->unk8];
                 if (trigger->state == 1) {
-                    self->state = 1;
+                    self->state = GROWIN_GROW;
                     self->unk6 = 0;
                     model = obj->model;
                     if (model >= 0) {
@@ -3449,7 +3449,7 @@ s32 Mechanism_GrowInUpdate_801444E4(Mechanism *self) {
         self->unk6 = timer;
 
         if (duration < timer) {
-            self->state = 2;
+            self->state = GROWIN_DONE;
             Sound_PlaySE_800878D0(0x9C);
             obj->sizeZ = obj->unk36;
         } else {
@@ -3485,11 +3485,11 @@ s32 Mechanism_StepLiftUpdate_801446D4(Mechanism *self) {
     obj = D_800EC410_game.roomObjs + idx;
 
     switch (state) {
-    case 0:
+    case STEPLIFT_IDLE:
         if (self->unk6 == 0 && ((S16w *)&D_800EC2F8_playerFloorObj)->v == idx) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->unk6 = 1;
-            self->state = 1;
+            self->state = STEPLIFT_RUN;
             self->unkE = obj->x;
             self->unk10 = obj->y;
             self->unk12 = obj->z;
@@ -3498,10 +3498,10 @@ s32 Mechanism_StepLiftUpdate_801446D4(Mechanism *self) {
             self->unk6 = 0;
         }
         break;
-    case 1:
+    case STEPLIFT_RUN:
         if (obj->unk32 >= self->unkC * 2 + 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            self->state = 0;
+            self->state = STEPLIFT_IDLE;
             self->unk6 = (((S16w *)&D_800EC2F8_playerFloorObj)->v == self->roomObj);
             Sound_StopSE_80088144(0xAE, self->unk8);
         } else {
