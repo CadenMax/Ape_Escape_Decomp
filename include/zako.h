@@ -500,8 +500,8 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x09 (ZakoAI_Type09_Update, Monkey Hot Springs; a white bear), room 0x23: 1 -> 2 -> 3, then either 5 -> 14 -> 3
 // or, within 0x600 of Spike, 18 -> 4; a Stun Club hit sends it into 6 -> 7 -> 8, and with Spike far from its home it
 // later went 11 -> 20 -> 19 -> 1 (seen in game); after 8 it went 9 -> 10 -> 3 (seen in game, three runs with a Stun
-// Club hit: the club put in Spike's hand by a RAM write, Spike placed beside it and turned to face it before the swing;
-// the camera held on it). 12, 13, 17 and the death states stay numbers.
+// Club hit: the club put in Spike's hand by a RAM write, Spike placed beside it and turned to face it before each
+// swing, every 30 VSyncs until the hit; the camera held on it). 12, 13, 17 and the death states stay numbers.
 #define ZAKO_T09_STATE_WAIT 1           // until Spike enters its box
 #define ZAKO_T09_STATE_WAKE 2           // anim 5 (SE 0xB4 from the code), then ZAKO_T09_STATE_WALK
 #define ZAKO_T09_STATE_WALK 3
@@ -656,12 +656,13 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x6A (ZakoAI_Type6A_Update_8013F4F4, the olive walker with two hammers and a cannon, Urban City room 0x35): 8 ->
 // 9 -> 10 -> 1, then 4 (Spike within 0x400) or 5 -> 6 -> 7 (farther), back to 1; after a beam hit 7 -> 2 -> 3 -> 1 ->
 // 11 -> 10 -> 1 (seen in game). Spike was placed near it by hand at load, cookies held at 5, the camera held on it,
-// no input. From the code the ball moves only in x: in four runs (Spike 1,000 to 1,100 from it in x) it passed 193
-// to 463 from him in z, and in two earlier runs it never reached him; with him placed 1,020 in x and 160 in z from it,
-// it reached him twice in each of two runs.
+// no input. From the code the ball, once it leaves the cannon, moves only in x: in four runs (Spike placed 1,000 to
+// 1,100 from it in x; in one the hammer swing first knocked him back to 1,320 in x) it passed 193 to 463 from him in
+// z (the 463 after that knock-back), and in two earlier runs it never reached him; with him placed 1,020 in x and 160
+// in z from it, it reached him twice in each of two runs.
 #define ZAKO_T6A_STATE_BEAM_HOLD 2          // 84 and 148 VSyncs: Spike held on the bolt (player state 0x2E;
-                                            // pulled 160 in z and lifted 130) while it walked to him, 473 and
-                                            // 1,036 in x (seen in game)
+                                            // pulled 160 and 96 in z and lifted 130) while it walked to him, 473
+                                            // and 1,036 in x (seen in game)
 #define ZAKO_T6A_STATE_HAMMER_SLAM 3        // 52 VSyncs, from within 0x200 of him (the code's test): it raised
                                             // a hammer over him and brought it down (seen in game); he was
                                             // knocked down 30 VSyncs in (player states 0x1D, then 0x1E-0x21)
@@ -1213,13 +1214,13 @@ extern s8 D_800E78AC_zakoValue2;
                                         // it was (seen in game); the state read 2 to the record's end
 
 // Type 0x0D (ZakoAI_Type0D_*; the same code in Cryptic Relics bns.042800, The Great Wall bns.05D800 and Trick Castle
-// bns.0C3000), one run in each of rooms 0x11 (behind bars), 0x2A and 0x32 (a red winged creature, behind bars in 0x32;
-// seen in game): Spike placed 600 from it in z by hand at load (in room 0x2A 424 below it, on the floor; in room 0x32
-// at its height, in the air: he fell to a slope and slid away down it, player states 0x24, 0x42, 0x43), the camera
-// held on it, no input, cookies held at 5. 1 -> 2 -> 1 (room 0x2A: twice). In room 0x11 its fire knocked him down
-// (0x1D, then 0x1E-0x21); in room 0x2A he was knocked down in each attack (what hit him was not recorded) and, standing
-// with no input, his z changed by 757 in the first attack and by up to 872 between the two (what moved him was not
-// recorded). The Specter Land copy was not run and keeps its numbers.
+// bns.0C3000), one run in each of rooms 0x11 (behind bars), 0x2A and 0x32 (a red winged creature, in 0x32 in front of
+// a barred window; seen in game): Spike placed 600 from it in z by hand at load (in room 0x2A 424 below it, on the
+// floor; in room 0x32 at its height, in the air: he fell to a slope and slid away down it, player states 0x24, 0x42,
+// 0x43), the camera held on it, no input, cookies held at 5. 1 -> 2 -> 1 (room 0x2A: twice). In room 0x11 its fire
+// knocked him down (0x1D, then 0x1E-0x21); in room 0x2A he was knocked down in each attack (what hit him was not
+// recorded) and, standing with no input, his z changed by 757 in the first attack and by up to 872 between the two
+// (what moved him was not recorded). The Specter Land copy was not run and keeps its numbers.
 #define ZAKO_T0D_STATE_WAIT 1           // until Spike was in range (the range test is the code's); after the attack
                                         // it stayed 1 to the record's end in rooms 0x11 (he knocked 849 away in x/z)
                                         // and 0x32 (he slid away), and 380 VSyncs in room 0x2A before its second attack

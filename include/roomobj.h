@@ -1197,7 +1197,7 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_SegmentLiftUpdate_8014164C (The Great Wall room 0x2C, bns.05D800), entry 4, a grip on a slanted beam, seen
 // in three runs with Spike placed 100 above it by hand: he caught it and hung from it (player mode 6, player states
 // 0x3D and 0x3E). Cookies held at 5, never hurt. Two runs had no input (in the second, two later placements did not
-// free him: each time he was drawn back to the grip over the next 26 VSyncs). In the third the jump button was
+// free him: he was drawn back to the grip over the next 26 and 16 VSyncs). In the third the jump button was
 // pressed five times from the top: the first let him go, and he jumped and caught the grip again; the second let him
 // go and he dropped to a walkway (player states 0x35, 0x36, 0x37); the last three were jumps on the walkway.
 #define SEGMENTLIFT_WAIT 0              // until he hung from it (one row after player mode 6); in the third run again
@@ -1248,10 +1248,10 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define TILTONCE_TILTED 2               // the angle 682 (unkA, about 60 degrees) to the record's end
 // Mechanism_BreakOnTriggerInit_80141240 / _Update_801412C4 (The Great Wall room 0x2A, bns.05D800), entry 10, room
 // object 23, watching entry 1 (a TouchSwitch). Seen in two runs: the Stun Club put in Spike's hand by a RAM write,
-// Spike placed 100 above the switch's room object, 150 from it in x (he dropped to the floor; not hurt), turned to
-// face it before each swing (five swings 30 VSyncs apart from VSync 60, and three from 90), the second run with the
-// camera held on room object 23; cookies held at 5. The swing at VSync 90 hit the switch in both. From the code init
-// sets 1 when unkA is not 0.
+// Spike placed 100 above the switch's room object, 150 from it in x (he dropped 612 to the floor; not hurt), turned
+// to face it before each swing (swings 30 VSyncs apart: five from VSync 60, of which the first came while he was
+// still landing and did not run, and three from 90), the second run with the camera held on room object 23; cookies
+// held at 5. The swing at VSync 90 hit the switch in both. From the code init sets 1 when unkA is not 0.
 #define BREAKONTRIGGER_WHOLE 0          // until the switch read 1
 #define BREAKONTRIGGER_BROKEN 1         // from the switch's row to the record's end: no collision, model hidden; a
                                         // brown block at the end of a rope bridge burst into pieces that fell away and
