@@ -949,7 +949,8 @@ void Effect_Break_8006AAC0(void *pos, s32 model, s32 variant) {
     }
 }
 
-// Effects 0x105 and 0x108 0x80 above Spike's position (y grows down), offset by his dir / 12. Only caller Mechanism_Room12BreakableUpdate_8013E208 (Cryptic Relics).
+// Effects 0x105 and 0x108 0x80 above Spike's position (y grows down), offset by his dir / 12.
+// Only caller Mechanism_Room12BreakableUpdate_8013E208 (Cryptic Relics).
 void Effect_SpawnAtPlayer_8006AB70(void) {
     SVECTOR pos;
     SVECTOR v;

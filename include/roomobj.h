@@ -480,19 +480,27 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define SWINGPAIR_OPEN 5                // swings open to 110 degrees, 19 VSyncs
 #define SWINGPAIR_HELD_OPEN 6           // held open, 162 or 142 VSyncs (from the code its unk12 timer); skipped after
                                         // the second smaller swing
-// StepPlatform_Update_800944C0 (main EXE) and Mechanism_StepPlatformUpdate_80141874 (The Great Wall, bns.05D800), the
-// same steps, seen in room 0x3B (entries 4 and 5, two platforms; the screenshots show Spike's on a striped pillar; from
-// the code each starts the other, and in RAM one rose while the other went down by the same amount) and The Great
-// Wall room 0x28 (entry 7, a red octagonal platform floating above the clouds), with Spike placed on it, and placed on
-// it again at the end. y grows downward. The main EXE handler went 0 -> 1 -> 2 -> 3 -> 0 the same way in rooms 0x44,
-// 0x4F and 0x51 too (seen in RAM only; 1 182 to 253 VSyncs, 3 180 to 243).
+// StepPlatform_Update_800944C0 (main EXE), seen in room 0x3B (entries 4 and 5, two platforms; the screenshots show
+// Spike's on a striped pillar; from the code each starts the other, and in RAM one rose while the other went down by
+// the same amount) with Spike placed on it, and placed on it again at the end. y grows downward. From the code Spike
+// or a monkey on it starts a run. It went 0 -> 1 -> 2 -> 3 -> 0 the same way in rooms 0x44, 0x4F and 0x51 too (seen
+// in RAM only; 1 182 to 253 VSyncs, 3 180 to 243).
 #define STEPPLATFORM_AT_START 0         // at its start, until Spike lands on it
 #define STEPPLATFORM_TO_END 1           // moves to its end carrying him: room 0x3B's rose 1,120 in 202 VSyncs (seen in
-                                        // RAM only), room 0x28's went 1,664 down and 3,648 in z in 401 VSyncs
+                                        // RAM only)
 #define STEPPLATFORM_AT_END 2           // at its end until he lands on it again (he stood on it there until he was
                                         // placed above it a second time)
-#define STEPPLATFORM_TO_START 3         // back to its start carrying him, 200 VSyncs (room 0x3B) and 400 (room 0x28),
-                                        // then STEPPLATFORM_AT_START
+#define STEPPLATFORM_TO_START 3         // back to its start carrying him, 200 VSyncs, then STEPPLATFORM_AT_START
+// Mechanism_Room28StepPlatformUpdate_80141874 (The Great Wall room 0x28, bns.05D800), entry 7, a red octagonal
+// platform floating above the clouds (seen in game), with Spike placed on it, and placed on it again at the end. The
+// same four steps as StepPlatform_Update above, but other code (from the code only Spike starts a run, and it carries
+// and starts no linked entry). y grows downward.
+#define ROOM28STEPPLATFORM_AT_START 0   // at its start, until Spike lands on it
+#define ROOM28STEPPLATFORM_TO_END 1     // moves to its end carrying him, 1,664 down and 3,648 in z in 401 VSyncs (the
+                                        // distances in RAM; him on it in the shots)
+#define ROOM28STEPPLATFORM_AT_END 2     // at its end until he lands on it again (he stood on it there until he was
+                                        // placed above it a second time)
+#define ROOM28STEPPLATFORM_TO_START 3   // back to its start carrying him, 400 VSyncs, then ROOM28STEPPLATFORM_AT_START
 // Mechanism_DefaultInit_80090FA0 / Mechanism_RiddenLinkRunUpdate_8009476C (main EXE), seen in Dark Ruins room 0x0D
 // (entry 5, room object 21) with Spike placed 100 above it (he dropped onto it and stayed on it to the end). The shots
 // show him on a cyan carved stone block; its rise and return are seen in RAM only. y grows down.
@@ -554,9 +562,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // 16; from the code any contact counts, one hit a mesh step, two meshes) with the Stun Club put in Spike's hand by a
 // RAM write, Spike placed 328 from its centre in z and 100 above the floor (he dropped to it; not hurt), turned to
 // face it before each of six swings 30 VSyncs apart from VSync 80. The first three hit it (its counter unk6 3 to 4 to
-// 5 on the first two; the mesh steps are from the code); the fourth and fifth ran after it broke; the sixth came as
-// the fifth ended and did not run, and 2 VSyncs later he was knocked down (what hit him was not recorded). Cookies
-// held at 5, camera not held.
+// 5 on the first two; the mesh steps are from the code); the fourth and fifth ran after it broke; the sixth did not
+// run: he was knocked down just before it could start (what hit him was not recorded). Cookies held at 5, camera not
+// held.
 #define BREAKABLE_INTACT 0              // until the third hit
 #define BREAKABLE_BROKEN 1              // from two rows after the third hit's contact first read 0x24, to the record's
                                         // end: collision off (flags 0x8001); a brick wall that filled the lower part
@@ -1037,7 +1045,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // (player state 0x46) in blue water, rising 311 in 80 VSyncs (seen in game)
 #define STOPONTRIGGER_STOPPED 1         // from the switch's row to the record's end: on that row its box's kind 0x109
                                         // became 9 (from the code the motion bits cleared) and entries 13 and 14's room
-                                        // objects lost collision (flag 0x8000 set, flags 0x8002). Placed at the same
+                                        // objects lost collision (flag 0x8000 set; flags 0x8002 with the run mode those
+                                        // two entries started on the same row). Placed at the same
                                         // point again, Spike fell 1,164 to a metal grating, no water in the shots (seen
                                         // in game). In the event view after the hit the pool's water went down, none
                                         // in the shot 127 rows after the switch's row (which entry lowers it was not
@@ -1174,9 +1183,10 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // 106 and 146 VSyncs to the record's end (from the code it runs again only
                                         // after he leaves it)
 #define ROOM53STEPLIFT_RUN 3            // 1,562 VSyncs (entry 1) and 2,522 (entry 0), from 1 or 2 rows after he
-                                        // landed: up 1,536 and 1,024, held at the top 602 VSyncs in both, then back
-                                        // down, carrying him (seen in RAM only); its step counter to 780 and 1,260 on
-                                        // its rows, and on the next state's first row 781 and 1,261 (unkE * 2 + 1).
+                                        // landed: up 1,536 and 1,024 (and across, 1,843 and 5,056 in x / z), held at
+                                        // the top 602 VSyncs in both, then back, carrying him (seen in RAM only); its
+                                        // step counter to 780 and 1,260 on its rows, and on the next state's first row
+                                        // 781 and 1,261 (unkE * 2 + 1).
                                         // The shots show him on a round platform with a green-lit rim, far from the
                                         // view (entry 1), and on an octagonal platform with a red top (entry 0)
 // Mechanism_FightCutscenesInit_80140264 / _Update_80140278 (Specter Land room 0x47, bns.098000), entry 0. Story byte 4
@@ -1197,8 +1207,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_BreakAwayInit_801403CC / _Update_801403DC (Specter Land room 0x47, bns.098000), entry 1 (room object 0,
 // under type 0x56), seen in two runs of a fight scene (entry 0 in FIGHTCUTSCENES_FIGHT) with its state written by
 // hand, not by the fight: 1 at VSync 60 (from the code type 0x56's defeat sends it), and in one run 2 at VSync 400,
-// Spike placed by hand the same VSync 1,528 from the point its code tests (he dropped 100 to the floor). The camera
-// held at a fixed point looking at it, no input, cookies held at 5; never hurt.
+// Spike placed by hand the same VSync 1,531 from the point its code tests (1,528 in z; he dropped 100 to the floor).
+// The camera held at a fixed point looking at it, no input, cookies held at 5; never hurt.
 #define BREAKAWAY_WAIT 0                // until the write, 60 VSyncs
 #define BREAKAWAY_BREAK 1               // written by hand: on one row in one run (in the other the update had already
                                         // run), then BREAKAWAY_DONE with its room object's collision off and its
@@ -1346,13 +1356,13 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_Room18TriggerCamInit_80141BE4 / _Update_80141C38 (Dexter's Island room 0x18, bns.06B800), entry 7, watching
 // TouchSwitch entry 2, seen once: the Stun Club put in Spike's hand by a RAM write, Spike placed 250 from the switch in
 // x and 100 above its base (he dropped 452 to the floor; not hurt), turned to face it before each of four swings 30
-// VSyncs apart from VSync 80. The first hit the switch; the other three came while the game was frozen and did not
+// VSyncs apart from VSync 80. The first hit the switch; the other three came while Spike was frozen and did not
 // run. Cookies held at 5. A different handler from TV Tower's TriggerCamSE.
 #define ROOM18TRIGGERCAM_WAIT 0         // until the switch read 1 (the same row)
-#define ROOM18TRIGGERCAM_RUN 1          // 176 VSyncs, the game frozen (freeze flags 3), its counter 0 to 88 on its
-                                        // rows: an event view of a water channel, a green grate over it rising, and a
-                                        // brown dome-shaped creature with a pale face floating out under it toward the
-                                        // view (seen in game); from the code SE 0x74 and loop SE 0x7C
+#define ROOM18TRIGGERCAM_RUN 1          // 176 VSyncs, Spike and the monkeys frozen (freeze flags 3), its counter 0 to
+                                        // 88 on its rows: an event view of a water channel, a green grate over it
+                                        // rising, and a brown dome-shaped creature with a pale face floating out under
+                                        // it toward the view (seen in game); from the code SE 0x74 and loop SE 0x7C
 #define ROOM18TRIGGERCAM_DONE 2         // from the row the counter read 89 to the record's end; the freeze ended 3 rows
                                         // later, and the next shots show the view back near Spike, through a wooden
                                         // lattice (seen in game)

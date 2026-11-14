@@ -1,7 +1,7 @@
 // the_great_wall.c: The Great Wall's room code: its enemies, mechanisms and camera hooks, 0x8013D000-0x80141AC0,
-// GreatWall_CameraArcHook_8013D000 .. Mechanism_StepPlatformUpdate_80141874 in address order (64 functions). One of
-// the developers' original files, recovered from the link layout: it opens the overlay, at its load address; it runs
-// to the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned
+// GreatWall_CameraArcHook_8013D000 .. Mechanism_Room28StepPlatformUpdate_80141874 in address order (64 functions).
+// One of the developers' original files, recovered from the link layout: it opens the overlay, at its load address; it
+// runs to the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned
 // here, so only 16 of its function starts could begin an object unseen (16-aligned, no padding before them); none
 // of them shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string
 // in the overlay names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
@@ -2268,13 +2268,16 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_StepPlatformUpdate_80141874 uses them:
+// Room 0x28's step platform (in that room's table only). The same four steps as main's StepPlatform_Update_800944C0,
+// but other code: only Spike starts it (no monkey test), it carries no linked entry and starts none, and it plays
+// SE 0x9C at the start, at step count 0xB5 of the run out, at 0xDD of the run back and at the end of the run back.
+// Mechanism fields as Mechanism_Room28StepPlatformUpdate_80141874 uses them:
 //   unk6 (riderLatch): set 1 when a run starts; a run starts only while 0; cleared when the player floorObj < 0; at the end of a run = whether the player stands on it
 //   unkC (steps): run ends when the box's unk32 step counter reaches steps * 2 + 1
 //   unk12: the box's x when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
 //   unk14: the box's y when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
 //   unk16: the box's z when a run starts; this handler only writes it (main's StepPlatform_Update_800944C0 passes the same slots to Mechanism_CarryLinked_80094C4C as the box's last position)
-s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
+s32 Mechanism_Room28StepPlatformUpdate_80141874(Mechanism *self) {
     RoomObj *obj;
     s16 idx;
 
@@ -2282,11 +2285,11 @@ s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[idx];
 
     switch (self->state) {
-    case STEPPLATFORM_AT_START:
+    case ROOM28STEPPLATFORM_AT_START:
         if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->unk6 = 1;
-            self->state = STEPPLATFORM_TO_END;
+            self->state = ROOM28STEPPLATFORM_TO_END;
             self->unk12 = obj->x;
             self->unk14 = obj->y;
             self->unk16 = obj->z;
@@ -2298,22 +2301,22 @@ s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
             self->unk6 = 0;
         }
         break;
-    case STEPPLATFORM_TO_END:
+    case ROOM28STEPPLATFORM_TO_END:
         if (obj->unk32 == 0xB5) {
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
         }
 
         if (obj->unk32 >= ((self->unkC * 2) + 1)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            self->state = STEPPLATFORM_AT_END;
+            self->state = ROOM28STEPPLATFORM_AT_END;
             // shares case 3's latch update; a copy here compiles differently -- needed for the byte match
             goto block_24;
         }
         break;
-    case STEPPLATFORM_AT_END:
+    case ROOM28STEPPLATFORM_AT_END:
         if ((D_800EC2F8_playerFloorObj == idx) && (self->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-            self->state = STEPPLATFORM_TO_START;
+            self->state = ROOM28STEPPLATFORM_TO_START;
             self->unk6 = 1;
             self->unk12 = obj->x;
             self->unk14 = obj->y;
@@ -2325,14 +2328,14 @@ s32 Mechanism_StepPlatformUpdate_80141874(Mechanism *self) {
             self->unk6 = 0;
         }
         break;
-    case STEPPLATFORM_TO_START:
+    case ROOM28STEPPLATFORM_TO_START:
         if (obj->unk32 == 0xDD) {
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
         }
 
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            self->state = STEPPLATFORM_AT_START;
+            self->state = ROOM28STEPPLATFORM_AT_START;
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
 block_24:
             self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
@@ -2357,7 +2360,7 @@ MechanismHandler D_80141BD0[] = {
     { Mechanism_ExtendPairInit_8013F8D4, (s32 (*)(Mechanism *))Mechanism_ExtendPairUpdate_8013F8FC, 0 },
     { Mechanism_ShuttleInit_8013EDB8, Mechanism_ShuttleUpdate_8013EDD0, 0 },
     { Mechanism_SinkRiseInit_801405C4, Mechanism_SinkRiseUpdate_8014066C, 0 },
-    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_StepPlatformUpdate_80141874, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_Room28StepPlatformUpdate_80141874, 0 },
     { 0 },
 };
 

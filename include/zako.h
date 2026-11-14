@@ -578,7 +578,8 @@ extern s8 D_800E78AC_zakoValue2;
 // at load (207 from it on the first row), cookies held at 5, the camera held on it; while it held him (3 and 4) the
 // right stick was pushed up and down in turn, 2 VSyncs each, 14 VSyncs each time (the stick travel, Pad.rightTravel,
 // about 250 a push, up to 1,754 and 1,760; the code's test for 5 with the death flag is 0x641). He was let go, not
-// hurt. It regrew at its home, grabbed him again (he still stood where it had let him go) and the same followed.
+// hurt. It regrew at its home, grabbed him again (he still stood where it had let him go) and the same followed as far
+// as ZAKO_T11_STATE_GONE, to the record's end.
 #define ZAKO_T11_STATE_NEAR_HOME 1
 #define ZAKO_T11_STATE_GRAB 2
 #define ZAKO_T11_STATE_HOLD 3
@@ -657,7 +658,8 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x6C (ZakoAI_Type6C_Update_8013EDBC, the red jet robot of Specter Land room 0x51), Spike held in the air above
 // its first path point: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 4 ... (seen in game). 3 was seen in a later run with
-// Spike's position held 700 above it and 700 from it in x, the camera held on it, cookies held at 5 (never hurt).
+// Spike's position held 700 above its load position and 700 from it in x, the camera held on it, cookies held at 5
+// (never hurt).
 // 5 (two VSyncs in both runs) stays a number.
 #define ZAKO_T6C_STATE_WAIT 1               // until Spike is within 0x800 and above it
 #define ZAKO_T6C_STATE_RISE 2               // rises (32 VSyncs)
@@ -1086,7 +1088,7 @@ extern s8 D_800E78AC_zakoValue2;
 // three times (seen in game, with its state, anim, life and status set back by hand from the scene's 5, and its
 // bomb-hit flag set by hand in place of a bomb). It circles its home at 1,000 (from the code its orbit radius).
 // 5 (with life 0) is the saved scene's state; it was seen with nothing written, Spike left where the scene has him
-// (2,994 from it), no input, cookies held at 5, the camera held on it.
+// (2,995 from it), no input, cookies held at 5, the camera held on it.
 #define ZAKO_T01_STATE_WALK 1           // walks round the circle, 0.14 of a turn in 180 VSyncs (0.17 in the first
                                         // run, 200 VSyncs)
 #define ZAKO_T01_STATE_REAR 2           // rears its head, unmoved, 158 VSyncs; its life fell by 1 on entering it
