@@ -1009,7 +1009,7 @@ void ZakoAI_Type14_Init_8013ED0C(Zako *obj) {
     obj->collFlags = -0x7DFD;
     obj->hitAnim = 1;
     obj->drops = 2;
-    obj->state = 1;
+    obj->state = ZAKO_T14_STATE_CIRCLE;
     obj->height = 0;
     obj->unkA8 = 0;
     obj->anim = 0;
@@ -1021,7 +1021,7 @@ void ZakoAI_Type14_StartExplode_8013ED7C(Zako *self) {
     Vec3u pos;
     u32 temp;
 
-    self->state = 2;
+    self->state = ZAKO_T14_STATE_EXPLODE;
     self->anim = 3;
     self->animFrame = self->animTable[3].start;
     self->kbMode = 0;
@@ -1082,10 +1082,10 @@ void ZakoAI_Type14_Update_8013EF54(Zako *self) {
     }
 
     switch (self->state) {
-    case 1:
+    case ZAKO_T14_STATE_CIRCLE:
         ZakoAI_Type14_Circle_8013EE70(self);
         return;
-    case 2:
+    case ZAKO_T14_STATE_EXPLODE:
         endFrame = self->animTable[self->anim].end;
         if (self->animFrame == endFrame) {
             self->unk8F++;

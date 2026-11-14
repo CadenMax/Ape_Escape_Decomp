@@ -934,7 +934,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         z->flags.w &= ~ZAKO_FLAG_KB_DONE;
 
         if (z->life == 0) {
-            z->state = 6;
+            z->state = ZAKO_T3C_STATE_COLLAPSE;
             z->anim = 14;
             z->animFrame = z->animTable[z->anim].start;
             Obj_PlaySE_80055424(z, 0x3B);
@@ -1035,7 +1035,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         z->anim = 0;
         z->animFrame = z->animTable[z->anim].start;
         break;
-    case 6:
+    case ZAKO_T3C_STATE_COLLAPSE:
         if (z->anim == 14) {
             if (!(D_800EC410_game.frame & 1)) {
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;

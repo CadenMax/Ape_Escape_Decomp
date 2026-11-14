@@ -1937,7 +1937,7 @@ s32 Mechanism_DriftPlatformInit_80140E1C(Mechanism *self) {
     ent->baseX = ent->x;
     ent->baseY = ent->y;
     ent->baseZ = ent->z;
-    self->state = 0;
+    self->state = DRIFTPLATFORM_DRIFT;
     self->unk6 = 0;
 
     if (self->unk8 >= 0) {
@@ -1982,7 +1982,7 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Mechanism *p) {
     e = &D_800EC410_game.roomObjs[p->roomObj];
 
     switch (p->state) {
-    case 0:
+    case DRIFTPLATFORM_DRIFT:
         p->unk6 += p->unkC;
         e->x = e->baseX - p->unk6;
         e->z = e->baseZ - (p->unk6 * p->unk14) / (e->baseX - p->unk10);
@@ -2011,7 +2011,7 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Mechanism *p) {
                         p->unk14 = p->unkC;
                     }
 
-                    p->state = 2;
+                    p->state = DRIFTPLATFORM_RETURN;
                 }
 
                 Sound_PlaySEAt_80087AF8(0xB6, (Vec3u *)e);
@@ -2037,11 +2037,11 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Mechanism *p) {
         break;
     case 1:
         if (++p->unk6 >= 0x1F) {
-            p->state = 2;
+            p->state = DRIFTPLATFORM_RETURN;
             p->unk6 = 0;
         }
         break;
-    case 2:
+    case DRIFTPLATFORM_RETURN:
         ox = e->x;
         oz = e->z;
         e->x += p->unk16;
@@ -2073,7 +2073,7 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Mechanism *p) {
                 p->unk14 = v - 0x220;
             }
 
-            p->state = 0;
+            p->state = DRIFTPLATFORM_DRIFT;
             p->unk14 += 0x80;
             Sound_PlaySEAt_80087AF8(0xB5, (Vec3u *)&e->baseX);
         }
@@ -2392,7 +2392,7 @@ s32 Mechanism_GrowOnStepInit_80141C3C(Mechanism *e) {
     }
 
     e->unkE = -1;
-    e->state = 0;
+    e->state = GROWONSTEP_IDLE;
     e->unk6 = 0;
     e->unk12 = 0;
     e->unk14 = 0;
@@ -2411,9 +2411,9 @@ s32 Mechanism_GrowOnStepUpdate_80141CB4(Anim *self) {
     obj = &bank->roomObjs[id];
 
     switch (self->state) {
-    case 0:
+    case GROWONSTEP_IDLE:
         if (D_800EC2F8_playerFloorObj == id && self->blocked == 0) {
-            self->state = 1;
+            self->state = GROWONSTEP_GROW;
             self->blocked = 0;
 
             if (obj->model >= 0) {
@@ -2425,26 +2425,26 @@ s32 Mechanism_GrowOnStepUpdate_80141CB4(Anim *self) {
             self->blocked = 0;
         }
         break;
-    case 1:
+    case GROWONSTEP_GROW:
         self->growFrame++;
         if (self->growFrames < self->growFrame) {
-            self->state = 2;
+            self->state = GROWONSTEP_HOLD;
             self->holdTimer = 0;
             self->growFrame = self->growFrames;
         }
         break;
-    case 2:
+    case GROWONSTEP_HOLD:
         self->holdTimer++;
         if (self->holdFrames < self->holdTimer) {
-            self->state = 3;
+            self->state = GROWONSTEP_SHRINK;
             self->holdTimer = 0;
             Sound_PlaySE_800878D0(0xB2);
         }
         break;
-    case 3:
+    case GROWONSTEP_SHRINK:
         self->growFrame--;
         if (self->growFrame < 0) {
-            self->state = 0;
+            self->state = GROWONSTEP_IDLE;
             self->growFrame = 0;
 
             if (obj->model >= 0) {
@@ -2493,7 +2493,7 @@ s32 Mechanism_RunOnTriggerInit_80141FCC(Mechanism *self) {
         self->state = state;
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     } else {
-        self->state = 0;
+        self->state = RUNONTRIGGER_WAIT;
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     }
 
@@ -2512,7 +2512,7 @@ s32 Mechanism_RunOnTriggerUpdate_8014205C(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
     switch (self->state) {
-    case 0:
+    case RUNONTRIGGER_WAIT:
         e = &D_800EC410_game.mechanisms[self->unk8];
         state = e->state;
         if (state == 1) {
@@ -2523,13 +2523,13 @@ s32 Mechanism_RunOnTriggerUpdate_8014205C(Mechanism *self) {
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
         }
         break;
-    case 1:
+    case RUNONTRIGGER_RUN:
         if (obj->unk32 >= self->unkC * 2) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            self->state = 2;
+            self->state = RUNONTRIGGER_STOPPED;
         }
         break;
-    case 2:
+    case RUNONTRIGGER_STOPPED:
         break;
     }
 
@@ -2622,7 +2622,7 @@ s32 Mechanism_BarrierFlagInit_801423C8(Mechanism *self) {
         self->state = st;
         D_800AFB02_barrierFlag = st;
     } else {
-        self->state = 0;
+        self->state = BARRIERFLAG_WAIT;
         D_800AFB02_barrierFlag = 0;
     }
 
@@ -2635,7 +2635,7 @@ s32 Mechanism_BarrierFlagUpdate_80142424(Mechanism *self) {
     Mechanism *e;
     s32 st;
 
-    if (p->state == 0) {
+    if (p->state == BARRIERFLAG_WAIT) {
         e = D_800EC410_game.mechanisms + p->unk8;
         st = e->state;
         if (st == 1) {
@@ -2752,7 +2752,7 @@ s32 Mechanism_PoweredRideInit_8014281C(Mechanism *self) {
     e = &D_800EC410_game.mechanisms[self->unk8];
     state = e->state;
     if (state == 1) {
-        self->state = 3;
+        self->state = POWEREDRIDE_READY;
         D_800AFB04_poweredRideFlag = state;
         e = &D_800EC410_game.mechanisms[self->unk10];
         switchObj = &D_800EC410_game.roomObjs[e->roomObj];
@@ -2763,7 +2763,7 @@ s32 Mechanism_PoweredRideInit_8014281C(Mechanism *self) {
             D_800B4E24_roomModels[idx].areaMask = 0;
         }
     } else {
-        self->state = 0;
+        self->state = POWEREDRIDE_OFF;
         D_800AFB04_poweredRideFlag = 0;
     }
 
@@ -2786,7 +2786,7 @@ s32 Mechanism_PoweredRideUpdate_80142908(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
     switch (self->state) {
-    case 0:
+    case POWEREDRIDE_OFF:
         e = &D_800EC410_game.mechanisms[self->unk8];
         state = e->state;
         if (state == 1) {
@@ -2799,17 +2799,17 @@ s32 Mechanism_PoweredRideUpdate_80142908(Mechanism *self) {
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
         }
         break;
-    case 1:
+    case POWEREDRIDE_POWER_UP:
         self->unk6++;
         if (self->unkA < self->unk6) {
-            self->state = 3;
+            self->state = POWEREDRIDE_READY;
             self->unk6 = 0;
             Sound_StopSE_80088144(0xC0, self->unk16);
         }
         break;
-    case 3:
+    case POWEREDRIDE_READY:
         if (D_800EC2F8_playerFloorObj == self->roomObj) {
-            self->state = 4;
+            self->state = POWEREDRIDE_RIDE;
             self->unk6 = 0;
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             Sound_PlaySE_800878D0(0x9C);
@@ -2818,7 +2818,7 @@ s32 Mechanism_PoweredRideUpdate_80142908(Mechanism *self) {
         }
         break;
     case 2:
-    case 4:
+    case POWEREDRIDE_RIDE:
         self->unk6++;
         if (self->unk6 >= self->unkE) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
@@ -3038,9 +3038,9 @@ s32 Mechanism_ZapBarrierInit_801430B0(Mechanism *self) {
     obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     e = &D_800EC410_game.mechanisms[self->unk8];
     if (e->state == 1) {
-        self->state = 2;
+        self->state = ZAPBARRIER_OFF;
     } else {
-        self->state = 0;
+        self->state = ZAPBARRIER_ON;
         self->unk16 = Sound_PlayLooped_800879B8(1, SE_ZAP_BARRIER);
     }
 
@@ -3064,10 +3064,10 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Mechanism *p) {
     sp = &D_800EC410_game.roomObjs[p->roomObj];
 
     switch (p->state) {
-    case 0:
+    case ZAPBARRIER_ON:
         u = &D_800EC410_game.mechanisms[p->unk8];
         if (u->state == 1) {
-            p->state = 1;
+            p->state = ZAPBARRIER_FADE;
             p->unk6 = 0;
             EventCam_Start_8004D3BC(0);
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
@@ -3106,10 +3106,10 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Mechanism *p) {
             }
         }
         break;
-    case 1:
+    case ZAPBARRIER_FADE:
         if (++p->unk6 > 0x48) {
             p->unk6 = 0;
-            p->state = 2;
+            p->state = ZAPBARRIER_OFF;
             break;
         }
 
@@ -3127,7 +3127,7 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Mechanism *p) {
             Effect_DrawBolt_8006F2D4(&a, &b, (u8)D_800EC410_game.frame * ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8));
         }
         break;
-    case 2:
+    case ZAPBARRIER_OFF:
         break;
     }
 
@@ -3212,7 +3212,7 @@ s32 Mechanism_ModelOnTriggerInit_801437B4(Mechanism *self, s32 unused, RoomObj *
     e = D_800EC410_game.mechanisms + self->unk8;
     if ((e->state == 1) || (D_800AFB04_poweredRideFlag == 1)) {
         mode = self->unkA;
-        self->state = 1;
+        self->state = MODELONTRIGGER_APPLIED;
 
         if (mode == 0) {
             D_800B4E24_roomModels[self->unkC].areaMask = 0;
@@ -3225,7 +3225,7 @@ s32 Mechanism_ModelOnTriggerInit_801437B4(Mechanism *self, s32 unused, RoomObj *
             ((void (*)(RoomModel *, s16, RoomObj *))RoomModel_BindFromTable_80015CE8)(&D_800B4E24_roomModels[self->unkC], self->unkE, obj);
         }
     } else {
-        self->state = 0;
+        self->state = MODELONTRIGGER_WAIT;
 
         if (self->unkA == 1) {
             D_800B4E24_roomModels[self->unkC].areaMask = 0;
@@ -3249,11 +3249,11 @@ s32 Mechanism_ModelOnTriggerUpdate_801438E8(Mechanism *self, s32 unused, RoomObj
         obj = &D_800EC410_game.roomObjs[self->roomObj];
     }
 
-    if (self->state == 0) {
+    if (self->state == MODELONTRIGGER_WAIT) {
         e = &D_800EC410_game.mechanisms[self->unk8];
         if ((e->state == 1) || (D_800AFB04_poweredRideFlag == 1)) {
             mode = self->unkA;
-            self->state = 1;
+            self->state = MODELONTRIGGER_APPLIED;
 
             if (mode == 0) {
                 D_800B4E24_roomModels[self->unkC].areaMask = 0;
@@ -3368,7 +3368,7 @@ s32 Mechanism_EventCamOnTriggerInit_80143CB8(Mechanism *self) {
     if (state == 1) {
         self->state = state;
     } else {
-        self->state = 0;
+        self->state = EVENTCAMONTRIGGER_WAIT;
     }
 
     return 0;
@@ -3379,11 +3379,11 @@ s32 Mechanism_EventCamOnTriggerInit_80143CB8(Mechanism *self) {
 s32 Mechanism_EventCamOnTriggerUpdate_80143D08(Mechanism *self) {
     Mechanism *e;
 
-    if (self->state == 0) {
+    if (self->state == EVENTCAMONTRIGGER_WAIT) {
         e = D_800EC410_game.mechanisms;
         e += self->unk8;
         if (e->state == 1) {
-            self->state = 1;
+            self->state = EVENTCAMONTRIGGER_STARTED;
             // Called through a cast where the bytes need it: calls that pass 2 arguments; calls that pass 3 arguments.
             ((void (*)(s32, Mechanism *))EventCam_Start_8004D3BC)(0, self);
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);

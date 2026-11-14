@@ -670,7 +670,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
         if (z->animFrame >= z->animTable[z->anim].end) {
             next = z->anim + 1;
             if (next >= 15) {
-                z->state = 8;
+                z->state = ZAKO_T16_STATE_LEAP_UP;
                 z->anim = 4;
                 z->animFrame = z->animTable[z->anim].start;
                 Zako_DisableCollision_80051E54(z);
@@ -694,7 +694,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 8:
+    case ZAKO_T16_STATE_LEAP_UP:
         if (z->animFrame >= z->animTable[z->anim].end - 0x17) {
             ZakoAI_Type16_BurstEffect_8013DC70(z->posX, z->posY, z->posZ);
             z->state = ZAKO_T16_STATE_WAIT;
