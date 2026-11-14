@@ -1307,7 +1307,7 @@ void ZakoAI_Type67to69_InitSize_8013FA08(Zako *z) {
         z->shadowSize = 0x50;
         z->collFlags = -0x7DFD;
         z->life = 0x1E;
-        z->state = 1;
+        z->state = ZAKO_T67to69_STATE_CHASE;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
         break;
@@ -1317,7 +1317,7 @@ void ZakoAI_Type67to69_InitSize_8013FA08(Zako *z) {
         z->shadowSize = 0x28;
         z->collFlags = -0x7DFE;
         z->life = 0x14;
-        z->state = 2;
+        z->state = ZAKO_T67to69_STATE_SPLIT_HOP;
         z->anim = 2;
         z->animFrame = z->animTable[2].start;
         break;
@@ -1328,7 +1328,7 @@ void ZakoAI_Type67to69_InitSize_8013FA08(Zako *z) {
         z->collFlags = -0x7EFD;
         z->life = 2;
         z->drops = 0;
-        z->state = 2;
+        z->state = ZAKO_T67to69_STATE_SPLIT_HOP;
         z->anim = 2;
         z->animFrame = z->animTable[2].start;
         break;
@@ -1430,7 +1430,7 @@ void ZakoAI_Type67to69_UpdateHeight_8013FD80(Zako *obj) {
 void ZakoAI_Type67to69_StepEffects_8013FDE0(Zako *z) {
     s32 frame;
 
-    if (z->state != 2) {
+    if (z->state != ZAKO_T67to69_STATE_SPLIT_HOP) {
         frame = z->animFrame - z->animTable[z->anim].start;
         if (frame == 6) {
             if (Player_WithinXZ_80057114(z->posX, z->posZ, 0x800) != 0) {
@@ -1469,7 +1469,7 @@ void ZakoAI_Type67to69_Update_8013FE8C(Zako *z) {
     ZakoAI_Type67to69_UpdateHeight_8013FD80(z);
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T67to69_STATE_CHASE:
         if (Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->searchRadius) == 0) {
             Zako_ChasePlayer_80055C20(z, 0xE);
         } else {
@@ -1482,7 +1482,7 @@ void ZakoAI_Type67to69_Update_8013FE8C(Zako *z) {
             if (z->type == 0x69) {
                 ZakoAI_Type67to69_Die_8013FD44(z);
             } else {
-                z->state = 3;
+                z->state = ZAKO_T67to69_STATE_RUN_AWAY;
                 Obj_Countdown_800558AC(z, 0x3C);
             }
         } else {
@@ -1491,20 +1491,20 @@ void ZakoAI_Type67to69_Update_8013FE8C(Zako *z) {
                                         z->posZ, z->attack, z->collFlags);
         }
         break;
-    case 3:
+    case ZAKO_T67to69_STATE_RUN_AWAY:
         Zako_RunFromPlayer_80056148(z, 0xE);
         Zako_WalkSnap_80055480(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 1;
+            z->state = ZAKO_T67to69_STATE_CHASE;
         }
         break;
-    case 2:
+    case ZAKO_T67to69_STATE_SPLIT_HOP:
         if (Zako_UpdateLeap_800572EC(z) != 0) {
             z->velZ = 0;
             z->velY = 0;
             z->velX = 0;
-            z->state = 1;
+            z->state = ZAKO_T67to69_STATE_CHASE;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
         }
@@ -1899,7 +1899,7 @@ s32 Mechanism_DelayedAppearInit_80140E68(Mechanism *e) {
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-    e->state = 0;
+    e->state = DELAYEDAPPEAR_WAIT;
     e->unk6 = 0;
     model = obj->model;
     if (model >= 0) {
@@ -1925,12 +1925,12 @@ s32 Mechanism_DelayedAppearUpdate_80140ED4(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[msg->roomObj];
 
     switch (msg->state) {
-    case 0:
+    case DELAYEDAPPEAR_WAIT:
         timer = msg->unk6 + 1;
         msg->unk6 = timer;
 
         if (msg->unk8 < (s16)timer) {
-            msg->state = 1;
+            msg->state = DELAYEDAPPEAR_SHOWN;
             model = obj->model;
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0xFFFF;
@@ -1939,7 +1939,7 @@ s32 Mechanism_DelayedAppearUpdate_80140ED4(Mechanism *self) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         }
         break;
-    case 1:
+    case DELAYEDAPPEAR_SHOWN:
         if (obj->unk32 == ((msg->unkC * 2) + 1)) {
             Effect_SpawnChunks_80070310((SVECTOR *)obj, (ChunkParams *)&D_801414C8_boxChunks[msg->unkA]);
             Sound_PlaySEAt_80087AF8(0x4D, (Vec3u *)obj);

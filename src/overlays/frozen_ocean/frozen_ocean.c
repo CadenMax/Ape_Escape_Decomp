@@ -1293,7 +1293,7 @@ void FrozenOcean_SetSnowWind_8013FC18(s16 dx, s16 dz) {
 //   state: 0 intact, 1 breaking (90 frames), 2 broken
 //   unk6 (counter): state 0: frames touched (RoomObj.contact >= 0; not reset when contact stops), breaks when it exceeds contactLimit; state 1: frames since breaking, state 2 at 0x5B
 //   list: [0] nonzero at init = start broken (state 2, model hidden); [1..3] room objects switched to flag mode 1 when broken
-//   list[6] (targetEntry): spawn entry whose unkA (Mechanism_SpinBar speed) this drives: each frame of state 1 it is set to targetEntry - targetEntry * counter / 90 (the formula uses this index itself as the start value), then 0 when broken
+//   list[6] (targetEntry): spawn entry whose unkA (Mechanism_Room1DSpinBar speed) this drives: each frame of state 1 it is set to targetEntry - targetEntry * counter / 90 (the formula uses this index itself as the start value), then 0 when broken
 s32 Mechanism_HitBreakInit_8013FC2C(MechanismList *self) {
     RoomObj *obj;
     RoomObj *link;
@@ -1304,10 +1304,10 @@ s32 Mechanism_HitBreakInit_8013FC2C(MechanismList *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
     if (self->list[0] == 0) {
-        self->state = 0;
+        self->state = HITBREAK_INTACT;
         self->unk6 = 0;
     } else {
-        self->state = 2;
+        self->state = HITBREAK_BROKEN;
         tmp = obj->model;
         if (tmp >= 0) {
             D_800B4E24_roomModels[tmp].areaMask = 0;
@@ -1333,13 +1333,13 @@ s32 Mechanism_HitBreakInit_8013FC2C(MechanismList *self) {
     return 0;
 }
 
-// Breaking it winds down the linked Mechanism_SpinBar entry (mechanisms[targetEntry].unkA is the bar's speed) over 90 frames.
-// In room 0x1D this entry (4) has targetEntry = 5, the SpinBar entry; there the machine's panels tumble apart and the
+// Breaking it winds down the linked Mechanism_Room1DSpinBar entry (mechanisms[targetEntry].unkA is the bar's speed) over 90 frames.
+// In room 0x1D this entry (4) has targetEntry = 5, the Room1DSpinBar entry; there the machine's panels tumble apart and the
 // bar's speed drops 10 -> 5 -> 4 -> 3 (seen in the running game). A letter's text at PAL .bin 0x2A7508 / 0x2A753D reads
 // "this machine is moving the Propeller", "destroy this hazardous thing"; it is room 0x1D's letter, message 30 (seen in game).
 // MechanismList fields as Mechanism_HitBreakUpdate_8013FD2C uses them:
 //   unk6 (counter): state 0: frames touched (RoomObj.contact >= 0; not reset when contact stops), breaks when it exceeds contactLimit; state 1: frames since breaking, state 2 at 0x5B
-//   list[6] (targetEntry): spawn entry whose unkA (Mechanism_SpinBar speed) this drives: each frame of state 1 it is set to targetEntry - targetEntry * counter / 90 (the formula uses this index itself as the start value), then 0 when broken
+//   list[6] (targetEntry): spawn entry whose unkA (Mechanism_Room1DSpinBar speed) this drives: each frame of state 1 it is set to targetEntry - targetEntry * counter / 90 (the formula uses this index itself as the start value), then 0 when broken
 //   list[7] (contactLimit): frames touched needed: it breaks when counter exceeds this
 s32 Mechanism_HitBreakUpdate_8013FD2C(MechanismList *c) {
     RoomObj *obj;
@@ -1350,13 +1350,13 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(MechanismList *c) {
     obj = &D_800EC410_game.roomObjs[c->roomObj];
 
     switch (c->state) {
-    case 0:
+    case HITBREAK_INTACT:
         if (obj->contact >= 0) {
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
 
             if (c->list[7] < ++c->unk6) {
                 obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
-                c->state = 1;
+                c->state = HITBREAK_BREAKING;
                 c->unk6 = 0;
                 Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
                 EventCam_Start_8004D3BC(0);
@@ -1373,9 +1373,9 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(MechanismList *c) {
             Sound_PlaySEAt_80087AF8(((D_800AE9D0_rand1 >> 8) & 3) + 0xB5, (Vec3u *)obj);
         }
         break;
-    case 1:
+    case HITBREAK_BREAKING:
         if (++c->unk6 >= 0x5B) {
-            c->state = 2;
+            c->state = HITBREAK_BROKEN;
 
             for (i = 1; i < 4; i++) {
                 if (c->list[i] >= 0) {
@@ -1410,7 +1410,7 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(MechanismList *c) {
             }
         }
         break;
-    case 2:
+    case HITBREAK_BROKEN:
         break;
     }
 
@@ -1455,7 +1455,7 @@ s32 Mechanism_CountMoveInit_80140048(Mechanism *self) {
 //   unk10 (levelStepY): y offset per level: y = restY + levelStepY * level (added to y, which grows down; the sign is room data: +1 in room 0x1D, where the platforms go down, seen in the running game)
 //   unk12 (level): current level (follows the watched count, clamped to threshold, 0 = rest)
 //   unk14 (restY): the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
-//   unk16 (carryEntry): spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; Mechanism_SpinBarInit stores its model's posY in unk8 and its model in unkC, the layout read here; in room 0x1D entry 6 (platform object 33, model 73) carries entry 5, the SpinBar (model 74), and entries 7 / 8 carry nothing (seen in game)
+//   unk16 (carryEntry): spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; Mechanism_Room1DSpinBarInit stores its model's posY in unk8 and its model in unkC, the layout read here; in room 0x1D entry 6 (platform object 33, model 73) carries entry 5, the SpinBar (model 74), and entries 7 / 8 carry nothing (seen in game)
 s32 Mechanism_CountMoveUpdate_801400C4(Mechanism *p) {
     RoomObj *sp;
     Mechanism *ep;
@@ -1547,21 +1547,21 @@ s32 Mechanism_CountMoveUpdate_801400C4(Mechanism *p) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_SpinBarInit_8014039C uses them:
+// Mechanism fields as Mechanism_Room1DSpinBarInit_8014039C uses them:
 //   state: 0 spinning, 1 broken
 //   unk6 (angle): bar angle (4096 = 360 deg), + speed per frame, wrapped to 0..0x1000
-//   unk8 (initY): the model's posY at init; SpinBar never reads it (Mechanism_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
+//   unk8 (initY): the model's posY at init; Room1DSpinBar never reads it (Mechanism_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
 //   unkA (speed): angle step per frame; 0 = stopped (breaks into debris); wound down by the HitBreak entry
 //   unkC (model): index into D_800B4E24_roomModels (the bar's model); < 0 = no update
 //   unk14 (loopSEB1): Sound_PlayLooped handle of the SE 0xB1 loop (holds 0 when the bar starts stopped: Init copies speed here first)
 //   unk16 (loopSEB2): Sound_PlayLooped handle of the SE 0xB2 loop
-s32 Mechanism_SpinBarInit_8014039C(Mechanism *self) {
+s32 Mechanism_Room1DSpinBarInit_8014039C(Mechanism *self) {
     s32 model;
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
     model = self->unkC;
-    self->state = 0;
+    self->state = ROOM1DSPINBAR_SPIN;
     self->unk6 = 0;
 
     if (model >= 0) {
@@ -1571,7 +1571,7 @@ s32 Mechanism_SpinBarInit_8014039C(Mechanism *self) {
     self->unk14 = self->unkA;
 
     if (self->unkA == 0) {
-        self->state = 1;
+        self->state = ROOM1DSPINBAR_BROKEN;
         D_800B4E24_roomModels[self->unkC].areaMask = 0;
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         Camera_SetAllZonesPersistent_8004BD2C(obj);
@@ -1586,16 +1586,16 @@ s32 Mechanism_SpinBarInit_8014039C(Mechanism *self) {
 // In room 0x1D this is entry 5, which the HitBreak machine (entry 4, targetEntry = 5) winds down when broken
 // (seen in game); it is the "Propeller" of the letter text at PAL .bin 0x2A7508, a long
 // blade on a hub around the column that slows and breaks apart once the machine breaks (seen in game). Its bar hits Spike through Collision_Set(6, ...).
-// Mechanism fields as Mechanism_SpinBarUpdate_80140484 uses them:
+// Mechanism fields as Mechanism_Room1DSpinBarUpdate_80140484 uses them:
 //   unk6 (angle): bar angle (4096 = 360 deg), + speed per frame, wrapped to 0..0x1000
-//   unk8 (initY): the model's posY at init; SpinBar never reads it (Mechanism_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
+//   unk8 (initY): the model's posY at init; Room1DSpinBar never reads it (Mechanism_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
 //   unkA (speed): angle step per frame; 0 = stopped (breaks into debris); wound down by the HitBreak entry
 //   unkC (model): index into D_800B4E24_roomModels (the bar's model); < 0 = no update
 //   unkE (hitRadius): hit when Spike's perpendicular XZ distance from the bar's line is below this; also the hit shape's radius
 //   unk10 (length): bar length: the two debris points are the centre +- (length/2) along the angle; no hit when Spike's foot point is more than length (not length/2) from the centre
 //   unk14 (loopSEB1): Sound_PlayLooped handle of the SE 0xB1 loop (holds 0 when the bar starts stopped: Init copies speed here first)
 //   unk16 (loopSEB2): Sound_PlayLooped handle of the SE 0xB2 loop
-s32 Mechanism_SpinBarUpdate_80140484(Mechanism *c) {
+s32 Mechanism_Room1DSpinBarUpdate_80140484(Mechanism *c) {
     SVECTOR v;
     VECTOR w;
     XZ a;
@@ -1610,7 +1610,7 @@ s32 Mechanism_SpinBarUpdate_80140484(Mechanism *c) {
         return 0;
     }
 
-    if (c->state != 0) {
+    if (c->state != ROOM1DSPINBAR_SPIN) {
         return 0;
     }
 
@@ -1622,7 +1622,7 @@ s32 Mechanism_SpinBarUpdate_80140484(Mechanism *c) {
         Sound_PlaySE_800878D0(0xB3);
         Sound_PlaySE_800878D0(0xB4);
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
-        c->state = 1;
+        c->state = ROOM1DSPINBAR_BROKEN;
         D_800B4E24_roomModels[c->unkC].areaMask = 0;
         dx = c->unk10 / 2 * rsin(c->unk6) / 4096;
         dz = c->unk10 / 2 * rcos(c->unk6) / 4096;

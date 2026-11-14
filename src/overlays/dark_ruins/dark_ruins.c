@@ -1812,7 +1812,7 @@ s32 Mechanism_TriggeredTiltInit_8014090C(Mechanism *g) {
     obj->unk32 = tmp6;
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
-    g->state = 0;
+    g->state = TRIGGEREDTILT_WAIT;
     g->unk6 = 0;
     g->unk16 = 0;
     // Called through a cast where the bytes need it: calls that pass 4 arguments.
@@ -1834,9 +1834,9 @@ s32 Mechanism_TriggeredTiltUpdate_801409D8(Mechanism *g) {
     obj = D_800EC410_game.roomObjs + g->roomObj;
     state = g->state;
     switch (state) {
-    case 0:
+    case TRIGGEREDTILT_WAIT:
         break;
-    case 1:
+    case TRIGGEREDTILT_TILT:
         if (g->unk16 == g->unkE) {
             Sound_PlaySEAt_80087AF8(0xAF, (Vec3u *)obj);
         }
@@ -1844,14 +1844,14 @@ s32 Mechanism_TriggeredTiltUpdate_801409D8(Mechanism *g) {
         g->unk16 += g->unkE;
         if (g->unkA < g->unk16) {
             g->unk16 = g->unkA;
-            g->state = 3;
+            g->state = TRIGGEREDTILT_RETURN;
         }
         break;
-    case 3:
+    case TRIGGEREDTILT_RETURN:
         g->unk16 -= g->unk14;
         if (g->unk16 < 0) {
             g->unk16 = 0;
-            g->state = 0;
+            g->state = TRIGGEREDTILT_WAIT;
             g->unk6 = 0;
         }
         break;

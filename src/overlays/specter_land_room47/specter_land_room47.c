@@ -296,7 +296,7 @@ void ZakoAI_Type5F_61_63_Init_8013D684(Zako *z) {
     z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 7, 0x5E);
     z->loopSE = -1;
     Zako_InitOrbit_80055F3C(z, 6);
-    z->state = 1;
+    z->state = ZAKO_T5F_61_63_STATE_ORBIT;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
 }
@@ -317,7 +317,7 @@ void ZakoAI_Type5F_61_63_Update_8013D738(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T5F_61_63_STATE_ORBIT:
         ZakoAI_Type5F_61_63_CheckHit_8013D4D8(z);
         Zako_OrbitPoint_80056258(z, z->homeX, z->homeZ, z->areaRadius, 6);
 
@@ -326,7 +326,7 @@ void ZakoAI_Type5F_61_63_Update_8013D738(Zako *z) {
         }
 
         if ((((D_800EC2C8_playerPosY - z->posY) < 0) ? (z->posY - D_800EC2C8_playerPosY) : (D_800EC2C8_playerPosY - z->posY)) < 0x200) {
-            z->state = 2;
+            z->state = ZAKO_T5F_61_63_STATE_CHASE;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
             Obj_Countdown_800558AC(z, 0x46);
@@ -334,7 +334,7 @@ void ZakoAI_Type5F_61_63_Update_8013D738(Zako *z) {
             z->flags.w |= ZAKO_FLAG_HAS_ATTACH;
         }
         break;
-    case 2:
+    case ZAKO_T5F_61_63_STATE_CHASE:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
 
         if (z->countdown != 0) {
@@ -1011,11 +1011,11 @@ void ZakoAI_Type56_Update_8013EE4C(Zako *z) {
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].start + 1);
 
         if (Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->searchRadius) == 0) {
-            z->state = 9;
+            z->state = ZAKO_T56_STATE_ENTRANCE;
             Obj_PlaySE_80055424(z, 0xAC);
         }
         break;
-    case 9:
+    case ZAKO_T56_STATE_ENTRANCE:
         if (z->animFrame >= z->animTable[z->anim].end) {
             switch (z->anim) {
             case 3:

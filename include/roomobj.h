@@ -55,7 +55,7 @@ typedef struct RoomObj {
                             //   10: facing copied to the player's dir.vx/vy/vz while he stands on it (if any is non-zero)
                             //   12/14 with model type 3: per-axis divisor in the model scale (node.unk6/8/A << 12) / unk2A/2C/2E
                             //   Zako_PlaceRoomObjAtRidePoint_80051760 writes (cos, 0, sin) here and moves x/y/z itself
-                            //   mechanisms: bns/062800 SpinRamp/SpinStart/SpinOnFlag/SlidePair, bns/082800 SpinEase, bns/04B800 SpinBar rewrite the spin periods
+                            //   mechanisms: bns/062800 SpinRamp/SpinStart/SpinOnFlag/SlidePair, bns/082800 SpinEase, bns/04B800 Room1DSpinBar rewrite the spin periods
     s16 unk2C;              // 0x2C
     s16 unk2E;              // 0x2E
     s16 link;               // 0x30 first node in D_800EC410_game.links (RoomObj_RunLinks_8008B8D8), -1 = none
@@ -1003,6 +1003,54 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define OPENPAIR_OPENED 2               // on that row its two SwingDoor entries (3 and 4) went DOOR_WAIT_AT_REST to
                                         // DOOR_MOVING, and 66 VSyncs later DOOR_WAIT_MOVED; the two doors opened
                                         // (seen in game)
+// Mechanism_TriggeredTiltInit_8014090C / _Update_801409D8 (Dark Ruins, bns.03E000), seen in room 0x0D (entries 2 and
+// 3, which ran on the same rows; from the code a type-36 trigger starts the entry and the next one), started by
+// FloorSwitch entry 4. Spike was placed 100 above the switch (he dropped onto it: player state 0x24 for 6 VSyncs, then
+// 0x25 for 22), placed back at his load point by hand, then placed above the switch again (the same drop). Never hurt.
+#define TRIGGEREDTILT_WAIT 0            // flat until the switch was pressed; it stayed 0 when Spike was moved off the
+                                        // switch (from the code only a press starts it)
+#define TRIGGEREDTILT_TILT 1            // from the switch's row, 31 and 30 VSyncs: its angle 0 up to 672, 48 per update
+                                        // (seen in RAM only); 682 (unkA) written on the row it went
+                                        // TRIGGEREDTILT_RETURN
+#define TRIGGEREDTILT_RETURN 3          // 113 and 114 VSyncs: back down to 10, 12 per update; 0 written on the row it
+                                        // went TRIGGEREDTILT_WAIT (seen in RAM only)
+// Mechanism_HitBreakInit_8013FC2C / _Update_8013FD2C (Frozen Ocean, bns.04B800), seen in room 0x1D (entry 4, the
+// machine), hit with the Stun Club (put in Spike's hand by a RAM write; Spike placed 72 from its box in x and 100
+// above the platform, dropping to it; facing written toward it before each of four swings, the last three made while
+// the freeze below was on and showing no swing of their own). Never hurt.
+#define HITBREAK_INTACT 0               // until a contact on its object, during the first swing
+#define HITBREAK_BREAKING 1             // 183 VSyncs from that row: freeze flags 7 for 302 VSyncs; the view on the
+                                        // machine's panels tumbling apart (seen in game); its linked entry's speed
+                                        // (Room1DSpinBar, below) 10, then 5 from its fourth row and 1 less every 34 to
+                                        // 36 VSyncs, 0 two rows before HITBREAK_BROKEN (seen in RAM only)
+#define HITBREAK_BROKEN 2               // to the record's end
+// Mechanism_Room1DSpinBarInit_8014039C / _Update_80140484 (Frozen Ocean, bns.04B800; only in room 0x1D's handler
+// table), entry 5, the HitBreak machine's linked entry, in the same run.
+#define ROOM1DSPINBAR_SPIN 0            // a long blade turning on the column (seen in game) until its speed read 0
+#define ROOM1DSPINBAR_BROKEN 1          // from that row to the record's end: its model hidden (area mask 0, seen in RAM
+                                        // only); the blade in pieces flying apart, none left in view 88 VSyncs later
+                                        // (seen in game)
+// Mechanism_RiseLowerInit_80141DB8 / _Update_80141E44 (Dexter's Island, bns.06B800), seen in room 0x1A (entry 0, a
+// box 1,536 high), driven by FloorSwitch entry 1: from the code Mechanism_Trigger moves it 4 -> 5 on a press and to
+// 2 on a release. Spike was placed 100 above the switch (he dropped onto it: player state 0x24 for 12 VSyncs, then 0x25
+// for 21), placed back at his load point by hand 290 VSyncs later, then above the switch again (0x24 for 8, 0x25 for
+// 22). Never hurt. All four seen in RAM only.
+#define RISELOWER_DOWN 4                // at rest, until the switch was pressed
+#define RISELOWER_RISE 5                // from the switch's row, 96 and 98 VSyncs: its object 1,536 up, 32 per update
+#define RISELOWER_UP 1                  // up while Spike stayed on the switch (180 VSyncs; the second run to the
+                                        // record's end); its model hidden (area mask 0) on the row it was entered
+#define RISELOWER_LOWER 2               // from the row Spike was moved off the switch, 98 VSyncs: back down 1,536, its
+                                        // model shown (area mask 0xFFFF) on that row; then RISELOWER_DOWN
+// Mechanism_DelayedAppearInit_80140E68 / _Update_80140ED4 (Urban City, bns.073000), seen in room 0x37 (seven of its
+// eighteen entries recorded), with Spike left where the scene has him (swimming, never hurt), no input and the camera
+// held by hand on a conveyor near them.
+#define DELAYEDAPPEAR_WAIT 0            // model hidden (area mask 0); in the five that started in it, 20 to 900 VSyncs
+                                        // (each its own delay, unk8, from the code)
+#define DELAYEDAPPEAR_SHOWN 1           // to the record's end: on the row it was entered its model shown (area mask
+                                        // 0xFFFF) and its box set running (flags 2), the box then moving down its path
+                                        // (seen in RAM only); in view, an empty conveyor, then barrels arriving on it
+                                        // one after another (seen in game; which barrel is which entry was not told
+                                        // apart)
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

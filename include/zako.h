@@ -602,8 +602,8 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T0F_STATE_ATTACK_LANDED 4  // after its hit sphere struck Spike (Spike knocked back, state 0x1D / 0x1F), then 3
 
 // Type 0x56 (ZakoAI_Type56_Update_8013EE4C, the clown on a ball in Specter Land room 0x47): with no input 8 -> 9 -> 6
-// <-> 7; a Stun Club hit outside 4-7 starts 2 -> 3 -> 4 -> 5 -> 3 ... (seen in game). 9 (anims 12, 13, 2, 3; the clown
-// was off screen each time it was watched) and 1 stay numbers.
+// <-> 7; a Stun Club hit outside 4-7 starts 2 -> 3 -> 4 -> 5 -> 3 ... (seen in game). 1 keeps its number (nothing in
+// the handler sets it, from the code).
 #define ZAKO_T56_STATE_JUGGLE 2             // stands on its ball and juggles, then ZAKO_T56_STATE_SUMMON
 #define ZAKO_T56_STATE_SUMMON 3             // jumps up out of view off the ball and comes back down with the balloons (satellites)
 #define ZAKO_T56_STATE_SUMMON_END 4         // back on the ball, the balloons circling it (18-21 VSyncs)
@@ -614,6 +614,25 @@ extern s8 D_800E78AC_zakoValue2;
                                             // hit Spike (player state 0x1D) and, Spike untouched, on rolling about 1,520
                                             // from its home (the area radius is 0x600 in the code)
 #define ZAKO_T56_STATE_WAIT 8               // until Spike is near its home
+#define ZAKO_T56_STATE_ENTRANCE 9           // entered 3 VSyncs after Spike was placed 600 from it, the camera held
+                                            // on it by hand, no input: 358 VSyncs without moving: the clown standing
+                                            // behind its ball (anim 12), a flip up through the air onto the ball (13),
+                                            // then standing on the ball juggling (2, then 3) (seen in game); then
+                                            // ZAKO_T56_STATE_CHASE (Spike knocked down 76 VSyncs later, to the
+                                            // record's end)
+
+// Types 0x5F, 0x61 and 0x63 (ZakoAI_Type5F_61_63_Update_8013D738, one handler for all three, Specter Land room 0x47),
+// seen as a type 0x5F in the clown fight's saved scene, no input, the camera held on it by hand.
+#define ZAKO_T5F_61_63_STATE_ORBIT 1    // with Spike left where the scene has him (9,056 from it in x/z): all 405
+                                        // VSyncs on a circle of radius 319 to 321 in x/z at one height, about 300
+                                        // degrees of it (seen in RAM only; it did not show in the shots)
+#define ZAKO_T5F_61_63_STATE_CHASE 2    // with Spike placed 600 from it in x at its home height (he dropped 122 to the
+                                        // floor): from 3 VSyncs in, an orange clown-face balloon flying at him (seen in
+                                        // game), 600 to 112 from him in x/z and 288 lower in 48 VSyncs; its attack
+                                        // landed (contact kind 6) and he was knocked down (player states 0x1D-0x21) in
+                                        // a burst of light (seen in game). From 2 VSyncs before the knock-down its
+                                        // position and countdown did not change while the slot still read 2 (from the
+                                        // code it explodes on contact)
 
 // Type 0x6C (ZakoAI_Type6C_Update_8013EDBC, the red jet robot of Specter Land room 0x51), Spike held in the air above
 // its first path point: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 4 ... (seen in game). 3 (before the first shots) and 5
@@ -832,7 +851,13 @@ extern s8 D_800E78AC_zakoValue2;
                                     // Spike (its contact kind 6, player state 0x1D)
 // Types 0x67-0x69 in Dark Ruins (ZakoAI_Type67to69_* of bns.03E000, one handler for all three: the splitting enemy;
 // a 0x67 splits into 0x68s and a 0x68 into 0x69s, from the code), room 0x0D: a purple blob (seen in game). Urban City's
-// copy (room 0x36) was seen only in 1, wandering, and never hurt Spike, so its values stay numbers.
+// copy (bns.073000, room 0x36) uses the same names. With Spike held 120 in front of it by hand (a RAM hold) it went
+// 3 on each row it knocked him down (player states 0x1D-0x21), seven times: 4 VSyncs into the record and 4 after each
+// 3 ended (122 VSyncs each, the seventh cut by the record's end). With Spike placed 180 from it at load (knocked down
+// the same way) and again before each Stun Club swing (the club put in his hand by a RAM write; facing written toward
+// it), two hits split it into 0x68s (pink blobs, 2) and those into 0x69s (small purple blobs); in 1 again it moved
+// toward him (565 to 152 in x/z) and he was knocked back twice (0x1B, the second running to the record's end; what hit
+// him the first time was not recorded).
 #define ZAKO_T67to69_STATE_CHASE 1      // moves toward Spike
 #define ZAKO_T67to69_STATE_SPLIT_HOP 2  // after a Stun Club hit (its life then read 20, a 0x68's, from the code): bounces up
                                         // and down several times, a pink blob; then ZAKO_T67to69_STATE_CHASE
