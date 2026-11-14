@@ -738,7 +738,7 @@ void ZakoAI_Type6A_UpdateBeam_8013E49C(Zako *z, void *from) {
     }
 
     if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
-        z->state = 2;
+        z->state = ZAKO_T6A_STATE_BEAM_HOLD;
         z->flags.w |= 1;
     }
 
@@ -936,7 +936,7 @@ void ZakoAI_Type6A_Chase_8013EBD4(Zako *z) {
     }
 
     if (Zako_IsPlayerOutOfRange_8005656C(z, z->posX, z->posY, z->posZ, 0x200) == 0) {
-        z->state = 3;
+        z->state = ZAKO_T6A_STATE_HAMMER_SLAM;
         z->anim = 3;
         z->animFrame = z->animTable[3].start + 0x23;
     }
@@ -1134,7 +1134,7 @@ void ZakoAI_Type6A_Init_8013F3D0(Zako *z) {
 // Life 20; waits 0xBB8 above its path start and drops when Spike comes near. Within 0x400 it
 // swings (0xC8 hit spheres on attach0 and attach1 and at the x/z midpoints between the body and each); within 0x800 it fires the beam
 // (states 5-7). A beam hit sends it to the chase (state 2), where the bolt stays drawn while the
-// hit holds and no stick has travelled >= 0x641; from the chase it stomps (0x258 sphere) once
+// hit holds and no stick has travelled >= 0x641; from the chase it slams a hammer down (0x258 sphere) once
 // Spike is within 0x200. Below life 20 it spawns more sparks, puffs and zigzags as life falls;
 // on death it scatters 7 parts (models 0x8F-0x95).
 void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
@@ -1215,7 +1215,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
         break;
     case ZAKO_T6A_STATE_IDLE:
         if (((s32 (*)(Zako *))ZakoAI_Type6A_IsAtHome_8013EABC)(z) == 0) {
-            z->state = 11;
+            z->state = ZAKO_T6A_STATE_WALK_HOME;
             z->anim = 2;
             z->animFrame = z->animTable[z->anim].start;
         } else {
@@ -1223,7 +1223,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
             ZakoAI_Type6A_ChooseAttack_8013E99C(z);
         }
         break;
-    case 11:
+    case ZAKO_T6A_STATE_WALK_HOME:
         ZakoAI_Type6A_WalkHome_8013EAF4(z);
         break;
     case ZAKO_T6A_STATE_BEAM_WINDUP:
@@ -1255,7 +1255,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
             ZakoAI_Type6A_StopLoopSE_8013E260(z);
         }
         break;
-    case 2:
+    case ZAKO_T6A_STATE_BEAM_HOLD:
         ZakoAI_Type6A_Beam_8013E580(z);
         ZakoAI_Type6A_Chase_8013EBD4(z);
 
@@ -1267,7 +1267,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
             ZakoAI_Type6A_NextChaseAnim_8013EB58(z);
         }
         break;
-    case 3:
+    case ZAKO_T6A_STATE_HAMMER_SLAM:
         z->animFrame++;
         ZakoAI_Type6A_HammerSlam_8013E6F4(z);
         ZakoAI_Type6A_Beam_8013E580(z);
@@ -1975,7 +1975,7 @@ s32 Mechanism_TiltOnceInit_80140FF4(Mechanism *g) {
     obj->unk32 = sizeX;
     obj->unk34 = sizeY;
     obj->unk36 = obj->sizeZ;
-    g->state = 0;
+    g->state = TILTONCE_WAIT;
     g->unk6 = 0;
     g->unk16 = 0;
     // Called through a cast where the bytes need it: calls that pass 4 arguments; calls that read the return value as s32.
@@ -1988,7 +1988,7 @@ s32 Mechanism_TiltOnceUpdate_80141084(Mechanism *a) {
 
     s = &D_800EC410_game.roomObjs[a->roomObj];
 
-    if (a->state == 1) {
+    if (a->state == TILTONCE_TILT) {
         if (a->unk16 == 0) {
             Sound_PlaySE_800878D0(0xB8);
         }
@@ -1996,7 +1996,7 @@ s32 Mechanism_TiltOnceUpdate_80141084(Mechanism *a) {
         a->unk16 += a->unkE;
         if (a->unkA < a->unk16) {
             a->unk16 = a->unkA;
-            a->state = 2;
+            a->state = TILTONCE_TILTED;
         }
     }
 

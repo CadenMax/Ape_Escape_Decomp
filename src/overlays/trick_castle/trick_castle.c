@@ -2368,7 +2368,7 @@ s32 ZakoAI_Type0D_PlayerInRange_801423E4(Zako *z) {
 
 void ZakoAI_Type0D_StartAttack_80142418(Zako *z) {
     if (ZakoAI_Type0D_PlayerInRange_801423E4(z) != 0) {
-        z->state = 2;
+        z->state = ZAKO_T0D_STATE_ATTACK;
         z->anim = 1;
         z->animFrame = z->animTable[1].start;
         Obj_PlaySE_80055424(z, SE_ZAKO_START_ATTACK);
@@ -2412,7 +2412,7 @@ void ZakoAI_Type0D_Update_801424D4(Zako *z) {
     ZakoAI_Type0D_AimAtPlayer_8014246C(z);
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T0D_STATE_WAIT:
         if (z->countdown == 0) {
             ZakoAI_Type0D_StartAttack_80142418(z);
         }
@@ -2424,12 +2424,12 @@ void ZakoAI_Type0D_Update_801424D4(Zako *z) {
             }
         }
         break;
-    case 2:
+    case ZAKO_T0D_STATE_ATTACK:
         ZakoAI_Type0D_FireShot_801422E8(z);
         anim = z->anim;
         if (z->animFrame >= z->animTable[anim].end) {
             if (anim == state) {
-                z->state = 1;
+                z->state = ZAKO_T0D_STATE_WAIT;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
                 z->countdown = 5;

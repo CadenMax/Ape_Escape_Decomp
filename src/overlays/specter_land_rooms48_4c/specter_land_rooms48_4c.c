@@ -1746,7 +1746,7 @@ s32 Mechanism_RideTripUpdate_80140D18(Mechanism *e) {
         break;
     case RIDETRIP_RIDING:
         if (s->unk22 == e->unkA + e->unkC) {
-            e->state = 3;
+            e->state = RIDETRIP_STOPPED;
             ((void (*)(RoomObj *))SpecterLand_RideStop_801402D8)(s);
             SpecterLand_RideStopSounds_801402F8();
             Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
@@ -1758,7 +1758,7 @@ s32 Mechanism_RideTripUpdate_80140D18(Mechanism *e) {
             D_800EC2A0_player.moveZ = 0;
         }
         break;
-    case 3:
+    case RIDETRIP_STOPPED:
         if (D_800EC2F8_playerFloorObj != idx) {
             e->state = RIDETRIP_WAIT;
         }
@@ -1847,7 +1847,7 @@ s32 Mechanism_RideMountInit_8014119C(Mechanism *self) {
     obj = D_800EC410_game.roomObjs + self->roomObj;
     self->unk6 = 0;
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-    self->state = 0;
+    self->state = RIDEMOUNT_WAIT;
     return 0;
 }
 
@@ -1870,7 +1870,7 @@ s32 Mechanism_RideMountUpdate_801411E8(Mechanism *self) {
                 if (D_800EC2F8_playerFloorObj == idx) {
                     D_800EC410_game.playerMode = PLAYER_MODE_SPECTER_RIDE;
                     e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-                    self->state = 1;
+                    self->state = RIDEMOUNT_BOARDING;
                     D_801434C8_boardSE.handle = Sound_PlayLooped_800879B8(0, 0xAC);
                     D_801434C8_boardSE.active = 1;
                     D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AD);
@@ -1893,7 +1893,7 @@ s32 Mechanism_RideMountUpdate_801411E8(Mechanism *self) {
             Sound_StopSE_80088144(0xAC, D_801434C8_boardSE.handle);
             D_801434C8_boardSE.active = 0;
             D_801434C8_boardSE.handle = -1;
-            self->state = 2;
+            self->state = RIDEMOUNT_RIDING;
         }
     }
 
@@ -2005,14 +2005,14 @@ s32 Mechanism_RideObstacleUpdate_801415E0(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
     switch (self->state) {
-    case 0:
+    case RIDEOBSTACLE_ACTIVE:
         if ((obj->unk32 == self->unk8) && (D_800E7948_rideCarOffY >= -0xFF) && (Game_PlayerInControl_8005DCA8(&D_800EC410_game) != 0)) {
             Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
             Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
             Player_Damage_8005E720(1);
 
             if (D_800EC388_playerCookies <= 0) {
-                self->state = 1;
+                self->state = RIDEOBSTACLE_CRASH;
                 self->unk6 = 0;
                 Game_Transition_8005D130(TRANSITION_DEATH, D_800EC410_game.room, D_800EC410_game.entrance);
 
@@ -2056,7 +2056,7 @@ s32 Mechanism_RideObstacleUpdate_801415E0(Mechanism *self) {
             }
         }
         break;
-    case 1:
+    case RIDEOBSTACLE_CRASH:
         if ((++self->unk6 % 10) == 0) {
             Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
 
@@ -2068,7 +2068,7 @@ s32 Mechanism_RideObstacleUpdate_801415E0(Mechanism *self) {
         }
 
         if (self->unk6 >= 0x1F) {
-            self->state = 2;
+            self->state = RIDEOBSTACLE_AFTER_CRASH;
         }
 
         if (D_800E7940_rideCar.offY == 0) {
@@ -2086,7 +2086,7 @@ s32 Mechanism_RideObstacleUpdate_801415E0(Mechanism *self) {
             }
         }
         break;
-    case 2:
+    case RIDEOBSTACLE_AFTER_CRASH:
         if ((++self->unk6 % 10) == 0) {
             Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
 
@@ -2142,7 +2142,7 @@ s32 Mechanism_RandomObstaclesInit_801419AC(Mechanism *p) {
     for (i = 0; i < p->unk8; i++) {
         a[i] = i + 1;
         e = &D_800F4410_gameHi.mechanisms[b[i]];
-        e->state = 0;
+        e->state = RIDEOBSTACLE_ACTIVE;
     }
 
     for (i = 0; i < p->unk8 - p->unkA; i++) {
@@ -2167,7 +2167,7 @@ s32 Mechanism_RandomObstaclesInit_801419AC(Mechanism *p) {
     for (i = 0; i < p->unk8 - p->unkA; i++) {
         if (b[i] >= 0) {
             e = &D_800F4410_gameHi.mechanisms[b[i]];
-            e->state = 3;
+            e->state = RIDEOBSTACLE_REMOVED;
 
             if (e->unkA >= 0) {
                 t = &D_800F4410_gameHi.roomObjs[e->unkA];

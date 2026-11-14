@@ -543,8 +543,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // (342 VSyncs), then held at 0 (170 VSyncs, until the switch was pressed again)
 // TouchSwitch_Init_80090450 / TouchSwitch_Update_800905E0 (main EXE), seen in Tranquil Temple room 0x27 (entry 0, sub-
 // type 0x2D, room object 11) with Stun Club swings at it (the club put in Spike's hand by a RAM write, Spike placed in
-// front of it and turned to face it). Seen in RAM only. Sub-types 0x2E-0x31 use 0 and 1 the same way and add 2, from
-// the code; 2 stays a number.
+// front of it and turned to face it), seen in RAM only there; and in The Great Wall room 0x2A (entry 1, sub-type
+// 0x2B, room object 21) in two runs set up the same way, 150 from it, where its red light turned green on the hit
+// (seen in game). Sub-types 0x2E-0x31 use 0 and 1 the same way and add 2, from the code; 2 stays a number.
 #define TOUCHSWITCH_UNHIT 0             // until its room object's contact is set: five swings from 300 in front did not
                                         // set it, the first swing that ran from 150 did
 #define TOUCHSWITCH_HIT 1               // 2 VSyncs after the contact first read 0x24; from the code it then starts
@@ -1178,22 +1179,36 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define RACEGOAL_LOST 3                 // the row Spike's placement showed, to the record's end: the screen black, then
                                         // Buzz alone and the words "Buzz wins!" (seen in game)
 // Mechanism_RideTripInit_80140AC4 / _Update_80140D18 (Specter Land room 0x48, bns.09C000), entry 0, the ride's car,
-// seen once with Spike placed 100 above it by hand (he dropped onto it; not hurt); no input, cookies held at 5.
-#define RIDETRIP_WAIT 0                 // until he stood on the car
+// seen twice. Once boarded in this room: Spike placed 100 above it by hand (he dropped onto it; not hurt); no input,
+// cookies held at 5. Once arriving: the ride from room 0x4C (see RIDEMOUNT_*) entered this room by entrance 3 (from
+// the code its init then starts the car already riding); Spike there walked off the car with the stick, no other
+// input, and dropped 224 to the floor (not hurt); cookies held at 5.
+#define RIDETRIP_WAIT 0                 // until he stood on the car; arriving, from two rows after he left the car to
+                                        // the record's end
 #define RIDETRIP_BOARDING 1             // 66 VSyncs from two rows after he landed on it (player mode 2 from its first
                                         // row): its counter 0 to 32, one a game update, 33 on the next state's first
                                         // row (seen in RAM only)
-#define RIDETRIP_RIDING 2               // Spike in the car on its rails (seen in game) for 194 VSyncs, until the room
-                                        // changed (its tables then read other data). 3 (from the code the stop at the
-                                        // end node) was not reached
+#define RIDETRIP_RIDING 2               // Spike in the car on its rails (seen in game): boarded, 194 VSyncs until the
+                                        // room changed (its tables then read other data); arriving, from the room's
+                                        // first row, 262 VSyncs, the car 4,236 along z and 575 in x
+#define RIDETRIP_STOPPED 3              // the car at its end node (path node 158; from the code start node + unkA),
+                                        // Spike out of ride mode (player mode 0) standing in it at a platform (seen in
+                                        // game): 116 VSyncs; RIDETRIP_WAIT from two rows after he stepped off
 // Mechanism_SegmentLiftUpdate_8014164C (The Great Wall room 0x2C, bns.05D800), entry 4, a grip on a slanted beam, seen
-// twice with Spike placed 100 above it by hand: he caught it and hung from it (player mode 6, player states 0x3D and
-// 0x3E). No input, cookies held at 5, never hurt. 3 was not reached: two later placements in the second run did not
-// free him (each time he was drawn back to the grip over the next 26 VSyncs, still hanging from it).
-#define SEGMENTLIFT_WAIT 0              // until he hung from it (one row after player mode 6)
-#define SEGMENTLIFT_RUN 1               // 802 VSyncs in both runs: it carried him up the beam (seen in game); it rose
-                                        // 2,848, he 2,789, and he moved 5,685 along z
-#define SEGMENTLIFT_AT_END 2            // at the top, he still hanging from it, to the record's end
+// in three runs with Spike placed 100 above it by hand: he caught it and hung from it (player mode 6, player states
+// 0x3D and 0x3E). Cookies held at 5, never hurt. Two runs had no input (in the second, two later placements did not
+// free him: each time he was drawn back to the grip over the next 26 VSyncs). In the third the jump button was
+// pressed five times from the top: the first let him go, and he jumped and caught the grip again; the second let him
+// go and he dropped to a walkway (player states 0x35, 0x36, 0x37); the last three were jumps on the walkway.
+#define SEGMENTLIFT_WAIT 0              // until he hung from it (one row after player mode 6); in the third run again
+                                        // from the end of SEGMENTLIFT_RUN_BACK to the record's end
+#define SEGMENTLIFT_RUN 1               // 802 VSyncs in all three runs: it carried him up the beam (seen in game); it
+                                        // rose 2,848, he 2,789, and he moved 5,685 along z
+#define SEGMENTLIFT_AT_END 2            // at the top, he still hanging from it, to the record's end in two runs; in the
+                                        // third 106 VSyncs, until the row after he caught it again
+#define SEGMENTLIFT_RUN_BACK 3          // 800 VSyncs: back down the beam, 2,784 in y (to 64 short of its start); he
+                                        // hung from it for its first 53 VSyncs (seen in game), then it went on
+                                        // without him (seen in RAM only)
 // Mechanism_ZoneChainOffInit_80140564 / _Update_80140574 (Specter Land room 0x47, bns.098000), entry 2, a zone 2,512
 // round its centre in x and z, seen in RAM only with Spike placed 1,500 from its centre (he dropped 140 to the floor)
 // and 300 VSyncs later placed back at his start; no input, cookies held at 5, not hurt.
@@ -1213,6 +1228,61 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // event view a golden block in an alcove coming forward (seen in game)
 #define ROOM0ESLIDEZ_DONE 2             // offset 512 (sizeZ * 2, from the code), to the record's end (257 VSyncs); the
                                         // view went dark from 126 VSyncs in and was black from 146
+// Mechanism_RideMountInit_8014119C / _Update_801411E8 (Specter Land room 0x4C, bns.09C000), entry 0, the ride's car,
+// seen in two runs with Spike placed 100 above it by hand (he dropped onto it; not hurt); no input in this room,
+// cookies held at 5. From the code it has no stop: the ride left the room by a trigger zone into room 0x48 (see
+// RIDETRIP_*).
+#define RIDEMOUNT_WAIT 0                // until he stood on the car
+#define RIDEMOUNT_BOARDING 1            // 65 VSyncs in both runs, from two rows after he landed on it (player mode 2
+                                        // from its first row): its counter 0 to 32, one a game update, 33 on the next
+                                        // state's first row (seen in RAM only)
+#define RIDEMOUNT_RIDING 2              // Spike in the car before a red door (seen in game), 102 VSyncs in both runs,
+                                        // until the room's data was replaced on the way to room 0x48
+// Mechanism_TiltOnceInit_80140FF4 / _Update_80141084 (Urban City room 0x36, bns.073000), entry 5, seen once with
+// Spike placed 100 above floor switch entry 6 by hand (he dropped onto it; not hurt); no input, cookies held at 5.
+// From the code the switch (Mechanism_Trigger, type 31) sets it 1 when both read 0. Seen in RAM only: room model 76's
+// matrix (the shots do not show the tilt).
+#define TILTONCE_WAIT 0                 // until the switch went down (the same row)
+#define TILTONCE_TILT 1                 // 64 VSyncs: the angle 0 to 672 by 24 a game update (one 9-row pause at 288),
+                                        // the model turning about x
+#define TILTONCE_TILTED 2               // the angle 682 (unkA, about 60 degrees) to the record's end
+// Mechanism_BreakOnTriggerInit_80141240 / _Update_801412C4 (The Great Wall room 0x2A, bns.05D800), entry 10, room
+// object 23, watching entry 1 (a TouchSwitch). Seen in two runs: the Stun Club put in Spike's hand by a RAM write,
+// Spike placed 100 above the switch's room object, 150 from it in x (he dropped to the floor; not hurt), turned to
+// face it before each swing (five swings 30 VSyncs apart from VSync 60, and three from 90), the second run with the
+// camera held on room object 23; cookies held at 5. The swing at VSync 90 hit the switch in both. From the code init
+// sets 1 when unkA is not 0.
+#define BREAKONTRIGGER_WHOLE 0          // until the switch read 1
+#define BREAKONTRIGGER_BROKEN 1         // from the switch's row to the record's end: no collision, model hidden; a
+                                        // brown block at the end of a rope bridge burst into pieces that fell away and
+                                        // was gone (seen in game)
+// Mechanism_RideObstacleInit_801415D4 / _Update_801415E0 (Specter Land rooms 0x49 and 0x4A, bns.09C000), one entry an
+// obstacle on the ride's track. Seen in both rooms with no input and no setup (cookies not held): Spike rode from the
+// load and the car hit each obstacle it reached. In room 0x49 (all seven recorded) he had 5 cookies, each hit took
+// one and the entry stayed 0, and the fifth hit took the last; in room 0x4A the crash also came at the fifth obstacle
+// left in place (cookies not recorded there).
+#define RIDEOBSTACLE_ACTIVE 0           // on the track
+#define RIDEOBSTACLE_CRASH 1            // from the hit that took the last cookie: 62 and 63 VSyncs, the car tumbling
+                                        // over and upside down in explosions (seen in game in room 0x49)
+#define RIDEOBSTACLE_AFTER_CRASH 2      // 303 and 309 VSyncs, the explosions going on as the screen went black (seen in
+                                        // game in room 0x49), until the room restarted
+#define RIDEOBSTACLE_REMOVED 3          // room 0x4A only, set at the room's load for four of its 14 obstacles (from the
+                                        // code at random; entries 1, 4, 9 and 14 both times the room loaded); seen in
+                                        // RAM only
+// Mechanism_RaiseTiltInit_801400A4 / _Update_801400B8 (The Great Wall room 0x29, bns.05D800), entries 10-13, each
+// turning a room model about z, not told apart in the shots: seen in RAM only, in one run in which the room's monkeys
+// ran about (a scene made with the room's saved monkey states and the stage's caught count written 0 by hand; the Time
+// Net put in Spike's hand by a RAM write, Spike placed twice at fixed points and six times beside a monkey, turned to
+// face it, with a net swing each time; none caught). After the first placement he went into
+// player state 0x22, the death state, and the room restarted (he was back at his start 359 VSyncs later); he was hurt
+// three times later on (player state 0x4B, 128 VSyncs each; what hurt him was not recorded); cookies held at 5. All
+// cycles came after the restart: 15 full and one cut by the record's end, each begun with a monkey 76 to 381 from the
+// model in x/z (from the code a monkey path node signals it, Mechanism_Signal command 1).
+#define RAISETILT_LOWER 2               // 20 VSyncs every time: from 1194 (0x4AA, about 105 degrees) back down by 128 a
+                                        // game update to 42
+#define RAISETILT_REST 4                // at the room's load and between cycles, the angle 0
+#define RAISETILT_RAISE 5               // 19 VSyncs every full cycle: the angle up from 0 by 128 a game update to 1152
+                                        // (clamped to 1194 on RAISETILT_LOWER's first row)
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

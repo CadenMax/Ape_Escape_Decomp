@@ -256,7 +256,7 @@ s32 ZakoAI_Type0D_PlayerInRange_8013D6BC(Zako *z) {
 
 void ZakoAI_Type0D_StartAttack_8013D6F0(Zako *z) {
     if (ZakoAI_Type0D_PlayerInRange_8013D6BC(z) != 0) {
-        z->state = 2;
+        z->state = ZAKO_T0D_STATE_ATTACK;
         z->anim = 1;
         z->animFrame = z->animTable[1].start;
         Obj_PlaySE_80055424(z, SE_ZAKO_START_ATTACK);
@@ -302,7 +302,7 @@ void ZakoAI_Type0D_Update_8013D7AC(Zako *z) {
     ZakoAI_Type0D_AimAtPlayer_8013D744(z);
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T0D_STATE_WAIT:
         if (z->countdown == 0) {
             ZakoAI_Type0D_StartAttack_8013D6F0(z);
         }
@@ -313,12 +313,12 @@ void ZakoAI_Type0D_Update_8013D7AC(Zako *z) {
             }
         }
         break;
-    case 2:
+    case ZAKO_T0D_STATE_ATTACK:
         ZakoAI_Type0D_FireShot_8013D5C0(z);
         anim = z->anim;
         if (z->animFrame >= z->animTable[anim].end) {
             if (anim == state) {
-                z->state = 1;
+                z->state = ZAKO_T0D_STATE_WAIT;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
                 z->countdown = 5;
@@ -1493,7 +1493,7 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Mechanism *self) {
 // Mechanism fields as Mechanism_RaiseTiltInit_801400A4 uses them:
 //   unk6 (angle): tilt, 0 .. 0x4AA; the z rotation is angle * angleScale
 s32 Mechanism_RaiseTiltInit_801400A4(Mechanism *self) {
-    self->state = 4;
+    self->state = RAISETILT_REST;
     self->unk6 = 0;
     return 0;
 }
@@ -1519,7 +1519,7 @@ s32 Mechanism_RaiseTiltUpdate_801400B8(Mechanism *self) {
         self->unk6 += self->unkA;
         if (self->unk6 >= 0x4AB) {
             self->unk6 = 0x4AA;
-            self->state = 2;
+            self->state = RAISETILT_LOWER;
             // Called through a cast where the bytes need it: calls that pass 3 arguments.
             ((void (*)(s32, void *, s32))Sound_PlaySEAt_80087AF8)(0xB1, obj, 2);
         }
@@ -1527,7 +1527,7 @@ s32 Mechanism_RaiseTiltUpdate_801400B8(Mechanism *self) {
         self->unk6 -= self->unkE;
         if (self->unk6 < 0) {
             self->unk6 = 0;
-            self->state = 4;
+            self->state = RAISETILT_REST;
         }
     }
 
@@ -2070,9 +2070,9 @@ s32 Mechanism_BreakOnTriggerInit_80141240(Mechanism *se) {
     obj = &D_800EC410_game.roomObjs[se->roomObj];
 
     if (se->unkA == 0) {
-        se->state = 0;
+        se->state = BREAKONTRIGGER_WHOLE;
     } else {
-        se->state = 1;
+        se->state = BREAKONTRIGGER_BROKEN;
         idx = obj->model;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
@@ -2093,7 +2093,7 @@ s32 Mechanism_BreakOnTriggerUpdate_801412C4(Mechanism *self) {
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
 
-    if (self->state == 0) {
+    if (self->state == BREAKONTRIGGER_WHOLE) {
         trigger = &D_800EC410_game.mechanisms[self->unk8];
         trigState = trigger->state;
         if (trigState == 1) {
@@ -2243,7 +2243,7 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
     case SEGMENTLIFT_AT_END:
         if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == PLAYER_MODE_SEGMENT) && (self->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-            self->state = 3;
+            self->state = SEGMENTLIFT_RUN_BACK;
             self->unk6 = 1;
             self->unk12 = obj->x;
             self->unk14 = obj->y;
@@ -2253,7 +2253,7 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
             self->unk6 = 0;
         }
         break;
-    case 3:
+    case SEGMENTLIFT_RUN_BACK:
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
             self->state = SEGMENTLIFT_WAIT;
