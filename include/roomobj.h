@@ -605,6 +605,15 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define CAMONCOUNT_REACHED 1            // from the third capture to its end, 74 VSyncs
 #define CAMONCOUNT_DONE 2               // after the capture: the event camera on a hatch in the ground that opened
                                         // (seen in game), freeze flags 7 for 181 VSyncs
+// CamOnTrigger_Init_80093184 / CamOnTrigger_Update_800931F0 (main EXE), seen in TV Tower room 0x43 (entry 13, watching
+// TouchSwitch entry 6). The switch was hit with the Stun Club (put in Spike's hand by a RAM write); Spike placed 150
+// from it in x and 80 above the floor (he dropped to it), his facing written toward it before each of three swings.
+// Never hurt. The TV Tower and Cryptic Relics overlays' Mechanism_CamOnTrigger handlers are other code and keep their
+// numbers.
+#define CAMONTRIGGER_WAIT 0             // until the switch read 1
+#define CAMONTRIGGER_STARTED 1          // from the switch's row to the record's end: the view on a tiled floor in a
+                                        // dark metal room, red arrows on it in later shots (seen in game); freeze
+                                        // flags 7 for 29 VSyncs. From the code also the init's state when unk14 is set
 // Mechanism_CountUnlockInit_80141A54 / _Update_80141AD0 (Dexter's Island, bns.06B800), seen in room 0x1A in Time
 // Attack (entry 6, watching the stage's caught count in entry 4, threshold 5; the monkey target written 20 by hand).
 #define COUNTUNLOCK_WAIT 0              // the count below 5, through the first four captures
@@ -916,8 +925,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_ZapBarrierInit_801430B0 / _Update_80143158 (entry 10) and Mechanism_BarrierFlagInit_801423C8 /
 // _Update_80142424 (entry 9), Specter Land room 0x54, both watching TouchSwitch entry 8. The switch was hit with the
 // Stun Club (put in Spike's hand by a RAM write); Spike placed 150 from it in z and 80 above the floor (he dropped to
-// it), his facing written toward it before each of three swings. Never hurt. Room 0x45's ZapBarrier is other code and
-// keeps its numbers.
+// it), his facing written toward it before each of three swings. Never hurt. Room 0x45's barrier is other code
+// (Mechanism_Room45ZapBarrier) and keeps its numbers.
 #define ZAPBARRIER_ON 0                 // until the switch read 1
 #define ZAPBARRIER_FADE 1               // 146 VSyncs (unk6 0 to 72, the 0x48 end test from the code): the view on a
                                         // pink room crossed by an electric barrier of bolts, fewer bolts in the later
@@ -950,6 +959,44 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define EVENTCAMONTRIGGER_STARTED 1     // from the switch's row to the record's end: the view on a door in a dark green
                                         // room, open by the shot 168 VSyncs later (seen in game); freeze flags 7 for
                                         // 241 VSyncs
+// Mechanism_SinkAndHideInit_8013D19C / _Update_8013D210 (entries 21-22) and Mechanism_ModelSwapInit_8013D31C /
+// _Update_8013D3C4 (entries 16-20), TV Tower (bns.082800), seen in room 0x41, all watching TouchSwitch entry 12.
+// The switch was hit with the Stun Club (put in Spike's hand by a RAM write); Spike placed 150 from it in z and 80
+// above the floor (he dropped to it), his facing written toward it before each of three swings. Never hurt.
+#define SINKANDHIDE_WAIT 0              // until the switch read 1
+#define SINKANDHIDE_SINK 1              // 172 VSyncs from the switch's row: both room models 1,548 down, 18 per update
+                                        // (the view on a tiled pool, cyan water in it in the earlier shots and none
+                                        // 138 VSyncs in, seen in game; that the models are the water was not told
+                                        // apart)
+#define SINKANDHIDE_HIDDEN 2            // both models hidden (area mask 0, seen in RAM only) to the record's end
+#define MODELSWAP_WAIT 0                // until the switch read 1
+#define MODELSWAP_SWAPPED 1             // all five from the switch's row to the record's end; the two with no mesh
+                                        // hid their models on that row (seen in RAM only; what each change looks like
+                                        // was not told apart). Freeze flags 7 for 181 VSyncs from the same row (which
+                                        // entry set them is not shown)
+// Mechanism_PathMoverInit_8013E3A4 / _Update_8013E4A8 (Cryptic Relics, bns.042800), seen in room 0x0F (entries
+// 11-21), started by TouchSwitch entry 9. The switch was hit with the Stun Club (put in Spike's hand by a RAM write);
+// Spike placed 150 from it in z and 80 above the floor (he dropped to it), his facing written toward it before each
+// of three swings. Never hurt.
+#define PATHMOVER_RUN 1                 // all eleven from the switch's row, 416 VSyncs, flags 2 (running): the two
+                                        // blocks recorded each went 3,712 down along their paths in 39 VSyncs, one from
+                                        // 45 VSyncs after the switch's row and one 200 VSyncs later (seen in RAM only);
+                                        // it ends when the path step reaches unkC * 2 (208), from the code
+#define PATHMOVER_STOPPED 2             // flags 1 from then on to the record's end; from the code also the init's state
+                                        // when unk14 is 1
+// Mechanism_ShiftSwitchInit_801402A0 / _Update_80140350 (Specter's Factory, bns.078000), seen in room 0x39 (entry
+// 15), hit with the Stun Club (put in Spike's hand by a RAM write; Spike placed 150 from it in z and 80 above the
+// floor, dropping to it; facing written toward it before each of three swings). Never hurt.
+#define SHIFTSWITCH_WAIT 0              // until a contact on its object (on 2 rows, during the first swing)
+#define SHIFTSWITCH_SHIFTED 1           // from the row after: its object 256 along x and entry 12 triggered (0 to 1) on
+                                        // that row, both to the record's end (seen in RAM only)
+// Mechanism_OpenPairUpdate_80143A64 (Trick Castle, bns.062800), seen in room 0x32 (entry 6) in the knight fight under
+// ZAKO_T3C_STATE_BREAK_APART (zako.h): it read 0 until 182 VSyncs into that state (from the code the knight's defeat
+// signal), then 2 to the record's end. 1 (set by that signal and turned into 2 in the same frame, from the code) was
+// never read and keeps its number.
+#define OPENPAIR_OPENED 2               // on that row its two SwingDoor entries (3 and 4) went DOOR_WAIT_AT_REST to
+                                        // DOOR_MOVING, and 66 VSyncs later DOOR_WAIT_MOVED; the two doors opened
+                                        // (seen in game)
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

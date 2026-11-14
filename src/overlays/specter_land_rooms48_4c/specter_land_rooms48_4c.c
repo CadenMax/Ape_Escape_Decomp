@@ -452,7 +452,7 @@ void ZakoAI_Type55_Update_8013DCE4(Zako *z) {
 
     switch (z->monkeySignal) {
     case ZAKO_SIGNAL_MONKEY_ENTER_NODE:
-        if (z->state == 1) {
+        if (z->state == ZAKO_T55_STATE_CLOSED) {
             pos[0] = z->posX + ((z->dir.vx * 25) >> 9);
             pos[1] = z->posY - 0x190;
             pos[2] = z->posZ + ((z->dir.vz * 25) >> 9);
@@ -463,7 +463,7 @@ void ZakoAI_Type55_Update_8013DCE4(Zako *z) {
         Obj_PlaySE_80055424(z, 0x77);
         break;
     case ZAKO_SIGNAL_MONKEY_IN_PLACE:
-        if (z->state != 1) {
+        if (z->state != ZAKO_T55_STATE_CLOSED) {
             Zako_SetStateAnim_80056E70(z, 2, 3);
         }
         break;
@@ -471,13 +471,13 @@ void ZakoAI_Type55_Update_8013DCE4(Zako *z) {
 
     z->monkeySignal = 0;
 
-    if (z->state == 2) {
+    if (z->state == ZAKO_T55_STATE_OPEN) {
         anim = z->anim;
         if (z->animFrame >= z->animTable[anim].end) {
             switch (anim) {
             case 1:
             case 3:
-                z->state = 1;
+                z->state = ZAKO_T55_STATE_CLOSED;
                 z->anim = 2;
                 z->animFrame = z->animTable[2].start;
                 break;
@@ -1162,25 +1162,25 @@ void ZakoAI_Type60_Update_8013F894(Zako *z) {
     Zako_EmptyStub_80058154(z, z->radius);
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T60_STATE_WAIT:
         if (Player_WithinXZ_80057114(z->posX, z->posZ, 0x600) != 0) {
-            z->state = 2;
+            z->state = ZAKO_T60_STATE_SPAWN;
             z->anim = state;
             z->animFrame = z->animTable[1].start;
         }
         break;
-    case 2:
+    case ZAKO_T60_STATE_SPAWN:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 3;
+            z->state = ZAKO_T60_STATE_SPAWNED;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
             Zako_SpawnType_80056BE4(0x18, 0, z->slot);
             z->flags.w &= ~1;
         }
         break;
-    case 3:
+    case ZAKO_T60_STATE_SPAWNED:
         if (z->flags.w & 1) {
-            z->state = 1;
+            z->state = ZAKO_T60_STATE_WAIT;
         }
         break;
     }

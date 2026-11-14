@@ -1190,10 +1190,10 @@ s32 CamOnTrigger_Init_80093184(Mechanism *e) {
         if (st == 1) {
             e->state = st;
         } else {
-            e->state = 0;
+            e->state = CAMONTRIGGER_WAIT;
         }
     } else {
-        e->state = 1;
+        e->state = CAMONTRIGGER_STARTED;
     }
 
     return 0;
@@ -1209,7 +1209,7 @@ s32 CamOnTrigger_Update_800931F0(Mechanism *e) {
         return 0;
     }
 
-    if (e->state != 0) {
+    if (e->state != CAMONTRIGGER_WAIT) {
         return 0;
     }
 

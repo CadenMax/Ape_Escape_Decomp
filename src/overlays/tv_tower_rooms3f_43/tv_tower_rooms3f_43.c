@@ -322,9 +322,9 @@ s32 Mechanism_SinkAndHideInit_8013D19C(Mechanism *g) {
     g->unk6 = 0;
     e = &D_800EC410_game.mechanisms[g->unk8];
     if (e->state == 0) {
-        g->state = 0;
+        g->state = SINKANDHIDE_WAIT;
     } else {
-        g->state = 2;
+        g->state = SINKANDHIDE_HIDDEN;
         model = g->unkC;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
@@ -364,7 +364,7 @@ s32 Mechanism_SinkAndHideUpdate_8013D210(Mechanism *actor) {
     } else {
         actor->unk6 = actor->unk6 + actor->unkE;
         if (actor->unk10 < actor->unk6) {
-            actor->state = 2;
+            actor->state = SINKANDHIDE_HIDDEN;
 
             if (actor->unkC >= 0) {
                 D_800B4E24_roomModels[actor->unkC].areaMask = 0;
@@ -389,10 +389,10 @@ s32 Mechanism_ModelSwapInit_8013D31C(Mechanism *g) {
     g->unk6 = 0;
     e = &D_800EC410_game.mechanisms[g->unk8];
     if (e->state == 0) {
-        g->state = 0;
+        g->state = MODELSWAP_WAIT;
     } else {
         idx = g->unkC;
-        g->state = 1;
+        g->state = MODELSWAP_SWAPPED;
 
         if (idx >= 0) {
             sub = g->unkE;
@@ -415,7 +415,7 @@ s32 Mechanism_ModelSwapUpdate_8013D3C4(Mechanism *g) {
 
     entry = &D_800EC410_game.mechanisms[g->unk8];
 
-    if (g->state == 0) {
+    if (g->state == MODELSWAP_WAIT) {
         state = entry->state;
         if (state == 1) {
             g->state = state;

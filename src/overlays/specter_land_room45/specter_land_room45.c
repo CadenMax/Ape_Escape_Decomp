@@ -129,7 +129,7 @@ s32 Mechanism_EmptyUpdate_8013D300(void) {
     return 0;
 }
 
-s32 Mechanism_ZapBarrierInit_8013D308(Mechanism *self) {
+s32 Mechanism_Room45ZapBarrierInit_8013D308(Mechanism *self) {
     Mechanism *ent;
 
     ent = &D_800EC410_game.mechanisms[self->unk8];
@@ -145,7 +145,7 @@ s32 Mechanism_ZapBarrierInit_8013D308(Mechanism *self) {
     return 0;
 }
 
-s32 Mechanism_ZapBarrierUpdate_8013D388(Mechanism *self) {
+s32 Mechanism_Room45ZapBarrierUpdate_8013D388(Mechanism *self) {
     SVECTOR p0;
     SVECTOR p1;
     SVECTOR rot;

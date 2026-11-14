@@ -693,7 +693,7 @@ void ZakoAI_Type3C_BreakSE_8013E15C(Zako *entity) {
 
 void ZakoAI_Type3C_StartBreakApart_8013E17C(Zako *z) {
     ZakoAI_Type3C_BreakSE_8013E15C(z);
-    z->state = 0xD;
+    z->state = ZAKO_T3C_STATE_BREAK_APART;
     z->size = 0;
     Obj_Countdown_800558AC(z, 0x5A);
     ZakoAI_Type3C_InitPieces_8013DD64(z);
@@ -946,12 +946,12 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
         if (D_800EC410_game.room == ROOM_CASTLE6 && D_800EC410_game.mechanisms[6].unk14 != 0) {
             Zako_Kill_80051EB8(z, 0);
         } else if (ZakoAI_Type3C_PlayerInArea_8013E888(z) != 0) {
-            z->state = 2;
+            z->state = ZAKO_T3C_STATE_WAKE;
             z->anim = 4;
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 2:
+    case ZAKO_T3C_STATE_WAKE:
         ZakoAI_Type3C_FrameSE_8013E654(z, 0x20, -1);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
@@ -1058,7 +1058,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
             ZakoAI_Type3C_StartBreakApart_8013E17C(z);
         }
         break;
-    case 13:
+    case ZAKO_T3C_STATE_BREAK_APART:
         ZakoAI_Type3C_UpdatePieces_8013DF2C(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
@@ -3087,15 +3087,15 @@ s32 Mechanism_OpenPairUpdate_80143A64(Mechanism *self) {
     Mechanism *e;
 
     if (self->state == 1) {
-        self->state = 2;
+        self->state = OPENPAIR_OPENED;
         e = &g->mechanisms[self->unk8];
-        if (e->state == 4) {
-            e->state = 5;
+        if (e->state == DOOR_WAIT_AT_REST) {
+            e->state = DOOR_MOVING;
         }
 
         e = &g->mechanisms[self->unkA];
-        if (e->state == 4) {
-            e->state = 5;
+        if (e->state == DOOR_WAIT_AT_REST) {
+            e->state = DOOR_MOVING;
         }
 
         EventCam_Start_8004D3BC(0);

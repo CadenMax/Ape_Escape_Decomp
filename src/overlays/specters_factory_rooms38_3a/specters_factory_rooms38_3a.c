@@ -1459,11 +1459,11 @@ s32 Mechanism_ShiftSwitchInit_801402A0(Mechanism *e) {
 
     if (e->unkA == 0) {
         idx = e->unkE;
-        e->state = 0;
+        e->state = SHIFTSWITCH_WAIT;
     } else {
         idx = e->unk10;
         Mechanism_Trigger_8008FD10(e->unkC, e);
-        e->state = 1;
+        e->state = SHIFTSWITCH_SHIFTED;
     }
 
     Mechanism_SwitchSetModel_80140404(obj->model, idx, e->unkE, e->unk10);
@@ -1476,9 +1476,9 @@ s32 Mechanism_ShiftSwitchUpdate_80140350(Mechanism *e) {
     s16 model;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    if ((e->state == 0) && (obj->contact >= 0)) {
+    if ((e->state == SHIFTSWITCH_WAIT) && (obj->contact >= 0)) {
         Mechanism_Trigger_8008FD10(e->unkC, e);
-        e->state = 1;
+        e->state = SHIFTSWITCH_SHIFTED;
         Mechanism_SwitchOffsetPos_80140454(e, obj, 0x100);
         Sound_PlaySEAt_80087AF8(0x75, (Vec3u *)obj);
         model = e->unk10;

@@ -82,7 +82,7 @@
 #define SE_ZAKO_TYPE0A_58_FRONT_EFFECT 0xA3 // ZakoAI_Type0A_58_FrontEffect_8013DF04, with effect 0x100
 #define SE_ZAKO_TYPE11_SHAKE 0x99           // ZakoAI_Type11_Update_8013D914: ZakoAI_Type11_SticksShaken_8013D000, then every 10 frames of state 4
 #define SE_ZAKO_TYPE11_DEATH 0x9A           // ZakoAI_Type11_StartDeath_8013D608 (game)
-#define SE_ZAP_BARRIER 0x66                 // the looped sound of the Specter Land zap barriers (Mechanism_ZapBarrier* / FlagZapBarrier*) and the room 0x51 shock fence (Mechanism_ShockFenceUpdate_8013F370), all game
+#define SE_ZAP_BARRIER 0x66                 // the looped sound of the Specter Land zap barriers (Mechanism_ZapBarrier* / Room45ZapBarrier* / FlagZapBarrier*) and the room 0x51 shock fence (Mechanism_ShockFenceUpdate_8013F370), all game
 #define SE_SHUTTLE 0x7D                     // Mechanism_ShuttleUpdate_8013EDD0 loop within 0x1800 (The Great Wall)
 #define SE_SHRINK_AWAY 0xAA                 // Mechanism_ShrinkAwayUpdate_801421E4, when it starts shrinking
 #define SE_RIDE_CAR_LAND 0x19               // SpecterLand_RideStep_80140430, the ride car landing from a hop (with Camera_Shake)

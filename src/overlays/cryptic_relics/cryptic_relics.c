@@ -692,7 +692,7 @@ s32 Mechanism_PathMoverInit_8013E3A4(Mechanism *e) {
             D_800B4E24_roomModels[model].areaMask = 0xFFFF;
         }
 
-        e->state = 2;
+        e->state = PATHMOVER_STOPPED;
 
         while (obj->unk32 < e->unkC * 2 + 1) {
             CrypticRelics_PathLerp_8013E54C(obj);
@@ -710,10 +710,10 @@ s32 Mechanism_PathMoverUpdate_8013E4A8(Mechanism *e) {
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
 
-    if (e->state == 1) {
+    if (e->state == PATHMOVER_RUN) {
         if (obj->unk32 >= (e->unkC * 2)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            e->state = 2;
+            e->state = PATHMOVER_STOPPED;
         }
 
         if (obj->unk32 == (e->unk16 * 2)) {
