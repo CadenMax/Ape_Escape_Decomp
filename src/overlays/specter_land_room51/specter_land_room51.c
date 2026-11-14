@@ -833,7 +833,7 @@ void ZakoAI_Type6C_Init_8013ECE8(Zako *z) {
     Zako_WarpToPathPoint_80058658((int)z, 0);
     z->posY = z->posY + 0x2B8;
     ZakoAI_Type6C_InitBonePoints_8013E1C4();
-    z->state = 1;
+    z->state = ZAKO_T6C_STATE_WAIT;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
     ZakoAI_Type6C_ClearBeams_8013DC3C();
@@ -872,14 +872,14 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
         z->posY += z->velY;
         z->velY += 7;
         if (z->velY >= 0) {
-            z->state = 3;
+            z->state = ZAKO_T6C_STATE_WIND_UP;
             z->anim = 1;
             z->animFrame = z->animTable[z->anim].start;
             ZakoAI_Type6C_StopLoopSE_8013E26C(z);
             Obj_PlaySE_80055424(z, 0x9F);
         }
         break;
-    case 3:
+    case ZAKO_T6C_STATE_WIND_UP:
         ZakoAI_Type6C_Hover_8013E948(z);
         ZakoAI_Type6C_Emitters_8013E2B0(z, 1);
         Zako_TurnToPlayer_8005698C(z);

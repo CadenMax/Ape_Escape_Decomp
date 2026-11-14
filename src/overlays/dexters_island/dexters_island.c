@@ -1277,7 +1277,7 @@ void ZakoAI_Type71_Init_8013FE88(Zako *z) {
     }
 
     Zako_SpawnType_80056BE4(0x30, 0, z->slot);
-    z->state = 1;
+    z->state = ZAKO_T71_STATE_WAIT;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
 }
@@ -1297,7 +1297,7 @@ void ZakoAI_Type71_Update_8013FFA8(Zako *a) {
         a->monkeySignal = 0;
     } else {
         switch (a->state) {
-        case 1:
+        case ZAKO_T71_STATE_WAIT:
             if (Player_WithinXZ_80057114(a->posX, a->posZ, 0x800)) {
                 ZakoAI_Type71_SetCamFlag_8013D0AC();
                 a->state = ZAKO_T71_STATE_RISE;

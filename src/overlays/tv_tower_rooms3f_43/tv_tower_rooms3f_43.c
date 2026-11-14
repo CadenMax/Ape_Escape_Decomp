@@ -447,9 +447,9 @@ int Mechanism_StopOnTriggerInit_8013D46C(MechanismList *task)
     object += task->roomObj;
 
     if (entry->state == 0) {
-        task->state = 0;
+        task->state = STOPONTRIGGER_WAIT;
     } else {
-        task->state = 1;
+        task->state = STOPONTRIGGER_STOPPED;
         object->kind &= 0xFF;
 
         for (i = 0; i < 2; i++) {
@@ -471,8 +471,8 @@ int Mechanism_StopOnTriggerUpdate_8013D548(MechanismList *task)
     Mechanism *entry = &D_800EC410_game.mechanisms[task->list[0]];
     int i;
 
-    if (task->state == 0 && entry->state == 1) {
-        task->state = 1;
+    if (task->state == STOPONTRIGGER_WAIT && entry->state == 1) {
+        task->state = STOPONTRIGGER_STOPPED;
         object->kind &= 0xFF;
 
         for (i = 0; i < 2; i++) {

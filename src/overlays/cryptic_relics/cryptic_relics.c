@@ -596,19 +596,19 @@ s32 Mechanism_SinkBlockUpdate_8013DFAC(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_BreakableInit_8013E170(Mechanism *e) {
+s32 Mechanism_Room12BreakableInit_8013E170(Mechanism *e) {
     RoomObj *obj;
     s16 model;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
     if ((e->unk8 >> 8) == 0) {
-        e->state = RELICBREAKABLE_INTACT;
+        e->state = ROOM12BREAKABLE_INTACT;
         e->unk6 = 3;
         e->unkA = 0;
         e->unk16 = 0;
     } else {
-        e->state = RELICBREAKABLE_BROKEN;
+        e->state = ROOM12BREAKABLE_BROKEN;
         model = obj->model;
         if (model >= 0) {
             D_800B4E24_roomModels[model].areaMask = 0;
@@ -620,7 +620,7 @@ s32 Mechanism_BreakableInit_8013E170(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
+s32 Mechanism_Room12BreakableUpdate_8013E208(Mechanism *e) {
     RoomObj *obj;
     s16 contact;
     s16 v;
@@ -628,7 +628,7 @@ s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
-    if (e->state == RELICBREAKABLE_INTACT) {
+    if (e->state == ROOM12BREAKABLE_INTACT) {
         contact = obj->contact;
         if (contact >= 0) {
             Effect_SpawnAtPlayer_8006AB70();
@@ -638,7 +638,7 @@ s32 Mechanism_BreakableUpdate_8013E208(Mechanism *e) {
                 stage = (u8) e->unk6;
                 // unk8..count read as an s16[8] list; the array view is what matches (plain pointer indexing swaps an addu)
                 if (stage >= 8 || (v = ((struct { s16 a[8]; } *)&e->unk8)->a[stage]) < 0) {
-                    e->state = RELICBREAKABLE_BROKEN;
+                    e->state = ROOM12BREAKABLE_BROKEN;
                     obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
 
                     if (obj->model >= 0) {
@@ -824,7 +824,7 @@ MechanismHandler D_8013E8FC[] = {
 
 // Room 0x12 (D_800AF948_mechanismTables).
 MechanismHandler D_8013E95C[] = {
-    { Mechanism_BreakableInit_8013E170, Mechanism_BreakableUpdate_8013E208, 0 },
+    { Mechanism_Room12BreakableInit_8013E170, Mechanism_Room12BreakableUpdate_8013E208, 0 },
     { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
     { 0 },
 };

@@ -608,7 +608,7 @@ void ZakoAI_Type01_Orbit_8013E284(Zako *z) {
 
 void ZakoAI_Type01_CheckRiderCaught_8013E2D8(Zako *z) {
     if (z->monkeySignal == ZAKO_SIGNAL_MONKEY_RESTORE) {
-        z->state = 5;
+        z->state = ZAKO_T01_STATE_STOPPED;
         z->anim = 5;
         z->animFrame = z->animTable[5].start;
         z->life = 0;
@@ -671,7 +671,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
         ZakoAI_Type01_Orbit_8013E284(obj);
 
         if (obj->life == 0 && ABS(obj->orbitAngle - D_80141160_type01StopAngle) < 5) {
-            obj->state = 5;
+            obj->state = ZAKO_T01_STATE_STOPPED;
         }
         break;
     case ZAKO_T01_STATE_REAR:
@@ -710,7 +710,7 @@ void ZakoAI_Type01_Update_8013E40C(Zako *obj) {
             obj->animFrame = obj->animTable[0].start;
         }
         break;
-    case 5:
+    case ZAKO_T01_STATE_STOPPED:
         switch (obj->anim) {
         case 0:
             ZakoAI_Type01_Orbit_8013E284(obj);

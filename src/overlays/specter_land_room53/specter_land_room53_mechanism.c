@@ -1,5 +1,5 @@
 // specter_land_room53_mechanism.c: Specter Land room 0x53's mechanisms (debris, the boss trigger, the step lift),
-// 0x80140D60-0x80141830, Mechanism_DebrisInit_80140D60 .. Mechanism_StepLiftUpdate_801416D8 in address order (7
+// 0x80140D60-0x80141830, Mechanism_DebrisInit_80140D60 .. Mechanism_Room53StepLiftUpdate_801416D8 in address order (7
 // functions). One of the developers' original files, recovered from the link layout: it starts right after the data of
 // the object before it (0x80140274-0x80140D60, specter_land_room53_boss.c's); it runs to the end of the overlay's code,
 // where the data begins (build/tu-map/bns.tsv). None of its other function starts is 16-aligned, and every object
@@ -307,12 +307,12 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Mechanism *self) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_StepLiftUpdate_801416D8 uses them:
+// Mechanism fields as Mechanism_Room53StepLiftUpdate_801416D8 uses them:
 //   unk6 (riderLatch): set 1 when a run starts; a run starts only while 0; cleared whenever Spike is not standing on it (state 0); at the end of a run = whether he stands on it
 //   unkE (stopStep): the run ends (flags mode 1, state 0, SE 0x9C) when RoomObj.unk32 reaches stopStep * 2 + 1
 //   unk10 (seStep1): SE 0x9C also plays when RoomObj.unk32 equals seStep1 * 2 + 1 (state 3)
 //   unk12 (seStep2): second step that plays SE 0x9C (see seStep1)
-s32 Mechanism_StepLiftUpdate_801416D8(Mechanism *self) {
+s32 Mechanism_Room53StepLiftUpdate_801416D8(Mechanism *self) {
     RoomObj *obj;
     s16 state;
     s16 idx;
@@ -323,19 +323,19 @@ s32 Mechanism_StepLiftUpdate_801416D8(Mechanism *self) {
     obj = D_800EC410_game.roomObjs + idx;
 
     switch (state) {
-    case 0:
+    case ROOM53STEPLIFT_WAIT:
         if (D_800EC2F8_playerFloorObj == idx) {
             if (self->unk6 == 0) {
                 obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
                 self->unk6 = 1;
-                self->state = 3;
+                self->state = ROOM53STEPLIFT_RUN;
                 Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
             }
         } else {
             self->unk6 = 0;
         }
         break;
-    case 3:
+    case ROOM53STEPLIFT_RUN:
         frame = obj->unk32;
         if ((frame == (self->unk10 * 2) + 1) || (frame == (self->unk12 * 2) + 1)) {
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
@@ -343,7 +343,7 @@ s32 Mechanism_StepLiftUpdate_801416D8(Mechanism *self) {
 
         if (obj->unk32 >= (self->unkE * 2) + 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            self->state = 0;
+            self->state = ROOM53STEPLIFT_WAIT;
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
             self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
         }

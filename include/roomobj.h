@@ -895,14 +895,15 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // 7 for 181 VSyncs
 #define GROWIN_DONE 2                   // from then on, sizeZ 128; from the code also the init's state when the switch
                                         // reads 1
-// Mechanism_BreakableInit_8013E170 / _Update_8013E208 (Cryptic Relics, bns.042800), seen in room 0x12 (entries 0-2,
-// room objects 15-17: three blocks stacked, a stack of cracked teal stone (seen in game)) with the Stun Club put in
-// Spike's hand by a RAM write, Spike placed 662 from the blocks' centre in z and 80 above the floor (he dropped to
-// it), and thirteen swings 30 VSyncs apart, his facing written toward the stack before each. Never hurt or fallen.
-// The main EXE's Breakable breaks to 1 (BREAKABLE_BROKEN; seen in game in Specter Land room 0x4B); this copy to 2.
-#define RELICBREAKABLE_INTACT 0         // each block until its third hit, its counter unk6 3 to 4 to 5 on the first two
+// Mechanism_Room12BreakableInit_8013E170 / _Update_8013E208 (Cryptic Relics, bns.042800, in room 0x12's table only),
+// seen in room 0x12 (entries 0-2, room objects 15-17: three blocks stacked, a stack of cracked teal stone (seen in
+// game)) with the Stun Club put in Spike's hand by a RAM write, Spike placed 662 from the blocks' centre in z and 80
+// above the floor (he dropped to it), and thirteen swings 30 VSyncs apart, his facing written toward the stack before
+// each. Never hurt or fallen. Other code than the main EXE's Breakable (from the code: no attack-word test, its own
+// chunks and explosion; it breaks to 2, the main EXE's to 1, BREAKABLE_BROKEN), so it takes the room.
+#define ROOM12BREAKABLE_INTACT 0        // each block until its third hit, its counter unk6 3 to 4 to 5 on the first two
                                         // (its mesh stepped, from the code)
-#define RELICBREAKABLE_BROKEN 2         // on the third hit (the bottom block on row 105, the next 195, the top 285):
+#define ROOM12BREAKABLE_BROKEN 2        // on the third hit (the bottom block on row 105, the next 195, the top 285):
                                         // collision off, a white flash and dark pieces flying (seen in game);
                                         // the block above dropped 512 to the floor in 20 VSyncs
 // Cryptic Relics (bns.042800) room 0x10, one run for the three handlers below: the Stun Club put in Spike's hand by a
@@ -1025,6 +1026,22 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // hid their models on that row (seen in RAM only; what each change looks like
                                         // was not told apart). Freeze flags 7 for 181 VSyncs from the same row (which
                                         // entry set them is not shown)
+// Mechanism_StopOnTriggerInit_8013D46C / _Update_8013D548 (TV Tower room 0x41, bns.082800), entry 15 (room object 37,
+// an area box, kind 9), watching TouchSwitch entry 12, seen in two runs: the Stun Club put in Spike's hand by a RAM
+// write, Spike placed 150 from the switch in z and 80 above the floor (he dropped to it) and turned to face it before
+// each swing (three in the first run, one in the second); the first swing of each run hit, the other two came while
+// the game was frozen and did not run. In the second run he was first placed in its box (at its centre in x / z, 140
+// above its y) and, after the hit, placed at the same point again. Never hurt. No other input, cookies held at 5,
+// camera not held.
+#define STOPONTRIGGER_WAIT 0            // until the switch read 1 (the same row): placed in its box, Spike swam
+                                        // (player state 0x46) in blue water, rising 311 in 80 VSyncs (seen in game)
+#define STOPONTRIGGER_STOPPED 1         // from the switch's row to the record's end: on that row its box's kind 0x109
+                                        // became 9 (from the code the motion bits cleared) and entries 13 and 14's room
+                                        // objects lost collision (flag 0x8000 set, flags 0x8002). Placed at the same
+                                        // point again, Spike fell 1,164 to a metal grating, no water in the shots (seen
+                                        // in game). In the event view after the hit the pool's water went down, none
+                                        // in the shot 127 rows after the switch's row (which entry lowers it was not
+                                        // told apart)
 // Mechanism_PathMoverInit_8013E3A4 / _Update_8013E4A8 (Cryptic Relics, bns.042800), seen in room 0x0F (entries
 // 11-21), started by TouchSwitch entry 9. The switch was hit with the Stun Club (put in Spike's hand by a RAM write);
 // Spike placed 150 from it in z and 80 above the floor (he dropped to it), his facing written toward it before each
@@ -1148,6 +1165,20 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // 98 VSyncs after it began, a story scene (game mode 0x1A) took over (from the
                                         // code the fight's end requests it). From 4: 91 VSyncs, then other data
                                         // while room 0x56 loaded
+// Mechanism_Room53StepLiftUpdate_801416D8 (Specter Land room 0x53, bns.0AB000; init Mechanism_DefaultInit_80090FA0),
+// entries 0 and 1 (room objects 3 and 8), each seen once with Spike placed 100 above its room object by hand (he
+// dropped onto it and stayed on it to the end; not hurt); no input, cookies held at 5. Other code than Trick Castle's
+// StepLift (from the code: its run state is 3, and SE 0x9C plays at the start, at two steps and at the end), so it
+// takes the room. y grows down.
+#define ROOM53STEPLIFT_WAIT 0           // until he landed on it (32 VSyncs); again after the run with him still on it,
+                                        // 106 and 146 VSyncs to the record's end (from the code it runs again only
+                                        // after he leaves it)
+#define ROOM53STEPLIFT_RUN 3            // 1,562 VSyncs (entry 1) and 2,522 (entry 0), from 1 or 2 rows after he
+                                        // landed: up 1,536 and 1,024, held at the top 602 VSyncs in both, then back
+                                        // down, carrying him (seen in RAM only); its step counter to 780 and 1,260 on
+                                        // its rows, and on the next state's first row 781 and 1,261 (unkE * 2 + 1).
+                                        // The shots show him on a round platform with a green-lit rim, far from the
+                                        // view (entry 1), and on an octagonal platform with a red top (entry 0)
 // Mechanism_FightCutscenesInit_80140264 / _Update_80140278 (Specter Land room 0x47, bns.098000), entry 0. Story byte 4
 // written 0 (or 2) by hand; Spike placed past z -0x7FF. Never hurt.
 #define FIGHTCUTSCENES_WAIT 0           // until Spike's z passed -0x7FF: 20 VSyncs, ended by the placement
@@ -1163,6 +1194,22 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define FIGHTCUTSCENES_OUTRO 4          // cutscene 3, the professor (seen in game); START pressed 148 VSyncs in, 183
                                         // VSyncs in all
 #define FIGHTCUTSCENES_DONE 5           // to the record's end
+// Mechanism_BreakAwayInit_801403CC / _Update_801403DC (Specter Land room 0x47, bns.098000), entry 1 (room object 0,
+// under type 0x56), seen in two runs of a fight scene (entry 0 in FIGHTCUTSCENES_FIGHT) with its state written by
+// hand, not by the fight: 1 at VSync 60 (from the code type 0x56's defeat sends it), and in one run 2 at VSync 400,
+// Spike placed by hand the same VSync 1,528 from the point its code tests (he dropped 100 to the floor). The camera
+// held at a fixed point looking at it, no input, cookies held at 5; never hurt.
+#define BREAKAWAY_WAIT 0                // until the write, 60 VSyncs
+#define BREAKAWAY_BREAK 1               // written by hand: on one row in one run (in the other the update had already
+                                        // run), then BREAKAWAY_DONE with its room object's collision off and its
+                                        // model hidden (seen in RAM only); grey panels with red markings tumbled
+                                        // through the view in the shots from 23 to 79 rows after the write showed
+                                        // (seen in game)
+#define BREAKAWAY_RESTORE 2             // written by hand, never on a row: with Spike near (from the code within 0x9D0
+                                        // of (0, -0xA00, 0xD00) and no higher than y -0xC2F), on the row it showed its
+                                        // room object's collision was back on, its model shown (area mask 0xFFFF) and
+                                        // the state BREAKAWAY_DONE (seen in RAM only)
+#define BREAKAWAY_DONE 3                // to the record's end in both runs
 // Mechanism_BossEventInit_8013D000 / _Update_8013D014 (TV Tower room 0x44, bns.08A800), entry 1. Story byte 0 written
 // 0 (or 2) by hand; Spike placed past z -0x7FF, 100 above the deck. Never hurt.
 #define BOSSEVENT_WAIT 0                // until Spike's z passed -0x7FF: 21 VSyncs, ended by the placement

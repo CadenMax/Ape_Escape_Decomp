@@ -656,10 +656,14 @@ extern s8 D_800E78AC_zakoValue2;
                                         // while the slot still read 2 (from the code it explodes on contact)
 
 // Type 0x6C (ZakoAI_Type6C_Update_8013EDBC, the red jet robot of Specter Land room 0x51), Spike held in the air above
-// its first path point: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 4 ... (seen in game). 3 (before the first shots) and 5
-// (two VSyncs) stay numbers.
+// its first path point: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 4 ... (seen in game). 3 was seen in a later run with
+// Spike's position held 700 above it and 700 from it in x, the camera held on it, cookies held at 5 (never hurt).
+// 5 (two VSyncs in both runs) stays a number.
 #define ZAKO_T6C_STATE_WAIT 1               // until Spike is within 0x800 and above it
 #define ZAKO_T6C_STATE_RISE 2               // rises (32 VSyncs)
+#define ZAKO_T6C_STATE_WIND_UP 3            // 98 VSyncs, hovering on its jets: it raised both arms over its head, then
+                                            // brought them down, pointing toward Spike (seen in game); from the code
+                                            // ZAKO_T6C_STATE_SHOOT at the end of that animation
 #define ZAKO_T6C_STATE_SHOOT 4              // fires its pair of beams at Spike
 #define ZAKO_T6C_STATE_MOVE_START 6         // flies off toward another path point on its jets
 #define ZAKO_T6C_STATE_MOVE 7               // still flying, until it reaches the point
@@ -1009,9 +1013,14 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T52_STATE_RETURN 7         // once Spike is far from its home: back to where it waited, then
                                         // ZAKO_T52_STATE_WAIT
 
-// Type 0x71 of Dexter's Island (ZakoAI_Type71_* of bns.06B800; a column with a six-sided top), room 0x1B: 5 -> 2 -> 3
-// -> 4 -> 5 ..., and 4 -> 6 at life 0 (seen in game, with D_80143898_childrenCleared written by hand). 1 (from the
-// code it leaves 1 once Spike is within 0x800 of it) stays a number. Its type-0x70 children were not watched.
+// Type 0x71 of Dexter's Island (ZakoAI_Type71_* of bns.06B800; a column with a six-sided top), room 0x1B: 1 -> 5 -> 2
+// -> 3 -> 4 -> 5 ..., and 4 -> 6 at life 0 (seen in game, with D_80143898_childrenCleared written by hand). Its 1 was
+// seen in a Time Attack scene with Spike left where it loads him (8,960 from it in x / z) and the camera held on it,
+// then placed beside it by hand (he fell 2,036 and landed hurt). Its type-0x70 children were not watched.
+#define ZAKO_T71_STATE_WAIT 1           // 300 VSyncs, at its home height, unmoved: a tall pink-brown column below a
+                                        // purple column coming down from the top of the view (seen in game); from the
+                                        // code it leaves 1 once Spike is within 0x800 of it in x / z:
+                                        // ZAKO_T71_STATE_RISE on the row his placement showed
 #define ZAKO_T71_STATE_RISE 5           // rises 2000 (y grows downward), 90 VSyncs
 #define ZAKO_T71_STATE_WAIT_RAISED 2    // raised, until D_80143898_childrenCleared is set. What sets it in play (its four
                                         // type-0x70 children all knocked away) is from the code
@@ -1076,12 +1085,18 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x01 of Dinosaur Valley (ZakoAI_Type01_* of bns.033000; the Triceratops), room 0x05: 1 -> 2 -> 3 -> 4 -> 1,
 // three times (seen in game, with its state, anim, life and status set back by hand from the scene's 5, and its
 // bomb-hit flag set by hand in place of a bomb). It circles its home at 1,000 (from the code its orbit radius).
-// 5 (with life 0, the scene's state) was not run and stays a number.
+// 5 (with life 0) is the saved scene's state; it was seen with nothing written, Spike left where the scene has him
+// (2,994 from it), no input, cookies held at 5, the camera held on it.
 #define ZAKO_T01_STATE_WALK 1           // walks round the circle, 0.14 of a turn in 180 VSyncs (0.17 in the first
                                         // run, 200 VSyncs)
 #define ZAKO_T01_STATE_REAR 2           // rears its head, unmoved, 158 VSyncs; its life fell by 1 on entering it
 #define ZAKO_T01_STATE_RUN 3            // runs round the circle, 0.92 of a turn in 398 VSyncs
 #define ZAKO_T01_STATE_SLOW 4           // 0.10 of a turn in 64 VSyncs, then ZAKO_T01_STATE_WALK
+#define ZAKO_T01_STATE_STOPPED 5        // 605 VSyncs to the record's end, unmoved (x 1,000, z 7): the Triceratops
+                                        // standing on the grass, from 201 VSyncs in (anim 7) its head raised with its
+                                        // mouth open in some shots (seen in game). From the code entered at life 0
+                                        // near its stop angle, or when its monkeySignal reads
+                                        // ZAKO_SIGNAL_MONKEY_RESTORE (ZakoAI_Type01_CheckRiderCaught)
 
 // Type 0x36 of Primitive Ocean (ZakoAI_Type36_* of bns.046800; a grey armoured boat with a cannon), room 0x17:
 // 4 -> 2 -> 1 -> 4 (seen in game, with its state and status set back by hand from the scene's 3 (wrecked, from the

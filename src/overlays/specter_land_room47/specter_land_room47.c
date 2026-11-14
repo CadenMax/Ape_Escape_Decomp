@@ -1588,7 +1588,7 @@ s32 Mechanism_EmptyUpdate_801403C4(void) {
 }
 
 s32 Mechanism_BreakAwayInit_801403CC(Mechanism *e) {
-    e->state = 0;
+    e->state = BREAKAWAY_WAIT;
     e->unk6 = 0;
     return 0;
 }
@@ -1611,10 +1611,10 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
     switch (e->state) {
-    case 0:
+    case BREAKAWAY_WAIT:
         break;
-    case 1:
-        e->state = 3;
+    case BREAKAWAY_BREAK:
+        e->state = BREAKAWAY_DONE;
         Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
@@ -1624,7 +1624,7 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
             Effect_Break_8006AAC0(obj, obj->model, 1);
         }
         break;
-    case 2:
+    case BREAKAWAY_RESTORE:
         if (Vec_Length_80046638(D_800EC2A0_player.posX, D_800EC2A0_player.posY + 0xA00, D_800EC2A0_player.posZ - 0xD00) < 0x9D0) {
             if (D_800EC2A0_player.posY >= -0xC2F) {
                 obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
@@ -1633,7 +1633,7 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
                     D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
                 }
 
-                e->state = 3;
+                e->state = BREAKAWAY_DONE;
             }
         }
         break;
