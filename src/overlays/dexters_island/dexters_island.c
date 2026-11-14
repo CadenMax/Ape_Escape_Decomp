@@ -2084,10 +2084,10 @@ s32 Mechanism_CountUnlockUpdate_80141AD0(Mechanism *self) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_TriggerCamInit_80141BE4 uses them:
+// Mechanism fields as Mechanism_Room18TriggerCamInit_80141BE4 uses them:
 //   unk6 (timer): frames since the camera started; the SE stops at 0x59
 //   unk8 (watchEntry): spawn entry whose state 1 starts the camera (< 0 = disabled)
-s32 Mechanism_TriggerCamInit_80141BE4(Mechanism *self) {
+s32 Mechanism_Room18TriggerCamInit_80141BE4(Mechanism *self) {
     s32 state;
     Mechanism *target;
 
@@ -2097,18 +2097,18 @@ s32 Mechanism_TriggerCamInit_80141BE4(Mechanism *self) {
     if (state == 1) {
         self->state = state;
     } else {
-        self->state = 0;
+        self->state = ROOM18TRIGGERCAM_WAIT;
     }
 
     return 0;
 }
 
-// Mechanism fields as Mechanism_TriggerCamUpdate_80141C38 uses them:
+// Mechanism fields as Mechanism_Room18TriggerCamUpdate_80141C38 uses them:
 //   unk6 (timer): frames since the camera started; the SE stops at 0x59
 //   unk8 (watchEntry): spawn entry whose state 1 starts the camera (< 0 = disabled)
 //   unkA (eventCam): event camera number + 1
 //   unk16 (loopSE): loop SE 0x7C handle
-s32 Mechanism_TriggerCamUpdate_80141C38(Mechanism *p) {
+s32 Mechanism_Room18TriggerCamUpdate_80141C38(Mechanism *p) {
     s16 idx;
     s16 st;
     s32 tmp;
@@ -2142,7 +2142,7 @@ s32 Mechanism_TriggerCamUpdate_80141C38(Mechanism *p) {
 
         if (tmr >= 0x59) {
             Sound_StopSE_80088144(0x7C, p->unk16);
-            p->state = 2;
+            p->state = ROOM18TRIGGERCAM_DONE;
         }
     }
 
@@ -2560,7 +2560,7 @@ MechanismHandler D_80142B10[] = {
     { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
     { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
     { Mechanism_CountUnlockInit_80141A54, Mechanism_CountUnlockUpdate_80141AD0, 0 },
-    { Mechanism_TriggerCamInit_80141BE4, Mechanism_TriggerCamUpdate_80141C38, 0 },
+    { Mechanism_Room18TriggerCamInit_80141BE4, Mechanism_Room18TriggerCamUpdate_80141C38, 0 },
     { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
     { 0 },
 };

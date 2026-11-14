@@ -380,10 +380,10 @@ s32 ZakoAI_Type11_UpdateHitSpheres_8013D520(Zako *obj) {
                 ZakoAI_Type11_AddHitSphere_8013D430(obj, 0, 0xB01, 0x200);
             }
             break;
-        case 7:
+        case ZAKO_T11_STATE_SHRINK:
         case ZAKO_T11_STATE_AFTER_RELEASE:
-        case 9:
-        case 10:
+        case ZAKO_T11_STATE_GONE:
+        case ZAKO_T11_STATE_REGROW:
             break;
         default:
             ZakoAI_Type11_AddHitSphere_8013D430(obj, 0, 0xB01, 0x200);
@@ -393,7 +393,7 @@ s32 ZakoAI_Type11_UpdateHitSpheres_8013D520(Zako *obj) {
 }
 
 void ZakoAI_Type11_StartDeath_8013D608(Zako *z) {
-    z->state = 7;
+    z->state = ZAKO_T11_STATE_SHRINK;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
     Zako_DisableCollision_80051E54(z);
@@ -559,7 +559,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
             z->state = ZAKO_T11_STATE_NEAR_HOME;
         }
         break;
-    case 7:
+    case ZAKO_T11_STATE_SHRINK:
         z->heading = (z->heading + 0xB6) % 0x1000;
         z->dir.vx = rcos(z->heading);
         z->dir.vz = rsin(z->heading);
@@ -575,11 +575,11 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
             ZakoAI_Type11_SpawnDeathGlow_8013D660(z, z->countdown >= 6);
         } else {
             z->size = 0;
-            z->state = 9;
+            z->state = ZAKO_T11_STATE_GONE;
             z->unk8F = 0;
         }
         break;
-    case 9:
+    case ZAKO_T11_STATE_GONE:
         if (z->shadowSize != 0) {
             z->shadowSize -= 10;
             Shadow_Draw_8001F624(&z->posX, Zako_GetGroundY_80056C78(z, 0, 0, 0), z->shadowSize, z->groundTilt);
@@ -587,7 +587,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             if (++z->unk8F == 5) {
-                z->state = 10;
+                z->state = ZAKO_T11_STATE_REGROW;
                 Obj_Countdown_800558AC(z, 0x19);
                 z->posX = z->homeX;
                 z->posY = z->homeY;
@@ -597,7 +597,7 @@ void ZakoAI_Type11_Update_8013D914(Zako *z) {
             }
         }
         break;
-    case 10:
+    case ZAKO_T11_STATE_REGROW:
         z->size = 0x19 - z->countdown;
         z->shadowSize = (0x19 - z->countdown) * 8;
 

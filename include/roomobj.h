@@ -550,6 +550,41 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // set it, the first swing that ran from 150 did
 #define TOUCHSWITCH_HIT 1               // 2 VSyncs after the contact first read 0x24; from the code it then starts
                                         // entry unkC (-1 in this entry) and swaps its model
+// Breakable_Init_80091438 / Breakable_Update_800914CC (main EXE), seen in Specter Land room 0x4B (entry 14, room object
+// 16; from the code any contact counts, one hit a mesh step, two meshes) with the Stun Club put in Spike's hand by a
+// RAM write, Spike placed 328 from its centre in z and 100 above the floor (he dropped to it; not hurt), turned to
+// face it before each of six swings 30 VSyncs apart from VSync 80. The first three hit it (its counter unk6 3 to 4 to
+// 5 on the first two; the mesh steps are from the code); the fourth and fifth ran after it broke; the sixth came as
+// the fifth ended and did not run, and 2 VSyncs later he was knocked down (what hit him was not recorded). Cookies
+// held at 5, camera not held.
+#define BREAKABLE_INTACT 0              // until the third hit
+#define BREAKABLE_BROKEN 1              // from two rows after the third hit's contact first read 0x24, to the record's
+                                        // end: collision off (flags 0x8001); a brick wall that filled the lower part
+                                        // of the view was gone from the shots, a red-floored room beyond it (seen in
+                                        // game; Spike not in view in any shot)
+// Mechanism_LinkRunUpdate_800949F8 (main EXE; with Mechanism_LinkRunInit_8014134C in Specter Land, bns.09C000), seen
+// in room 0x4B (entry 17, room object 58, its chain entries 15 and 16) with Spike placed 100 above FloorSwitch entry 11
+// by hand (he dropped 132 onto it; not hurt). From the code the switch starts it through Mechanism_Trigger (type 41,
+// Mechanism_LinkRunTrigger_801414A0: event camera 0, the game frozen, the chain shown). No input, cookies held at 5.
+#define LINKRUN_WAIT 0                  // until the switch read 1 (the same row)
+#define LINKRUN_RUN 1                   // 156 VSyncs, the game frozen (freeze flags 7): room object 58's y 0 to -1,344
+                                        // (1,344 up; seen in RAM only); in the event view, behind bars, blocks with
+                                        // green tops rose from below (seen in game; which block is which entry was not
+                                        // told apart)
+#define LINKRUN_STOPPED 2               // to the record's end, its y -1,328 from its first row; the game stayed
+                                        // frozen 5 more rows, then the view went black and came back on Spike on the
+                                        // switch (seen in game)
+// Mechanism_MoveStepsInit_800917E4 / _Update_8009184C (main EXE), seen in RAM only in Cryptic Relics room 0x0F (entry
+// 0, room object 56, unkC 104), started by TouchSwitch entry 7 (Mechanism_Trigger type 22: from the code its model
+// shown and its room object set running; the init hides the model): the Stun Club put in Spike's hand by a RAM
+// write, Spike placed 194 from the switch in x and 260 above the floor (he dropped to it), turned to face it before
+// each of four swings 30 VSyncs apart from VSync 80; the first hit. He was later knocked down twice (the shots show
+// a red winged creature's flame at him the first time; the second cause was not recorded). Cookies held at 5.
+#define MOVESTEPS_WAIT 0                // until the switch read 1 (the same row)
+#define MOVESTEPS_RUN 1                 // 210 VSyncs: its room object running (mode 2), its step counter 0 to 103 on
+                                        // its rows
+#define MOVESTEPS_STOPPED 2             // from the row the counter read 104 (unkC) to the record's end: its room object
+                                        // stopped (mode 1)
 // Mechanism_SlideXInit_8013F330 / _Update_8013F400 (Tranquil Temple, bns.05A800, room 0x27 entry 1, room object 12),
 // seen with the switch it watches (entry 0, TOUCHSWITCH_* above) hit. Seen in RAM only; from the code it moves its
 // room object in x by its counter.
@@ -864,7 +899,7 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // room objects 15-17: three blocks stacked, a stack of cracked teal stone (seen in game)) with the Stun Club put in
 // Spike's hand by a RAM write, Spike placed 662 from the blocks' centre in z and 80 above the floor (he dropped to
 // it), and thirteen swings 30 VSyncs apart, his facing written toward the stack before each. Never hurt or fallen.
-// The main EXE's Breakable breaks to 1 (seen in RAM only, in TV Tower room 0x43); this copy to 2.
+// The main EXE's Breakable breaks to 1 (BREAKABLE_BROKEN; seen in game in Specter Land room 0x4B); this copy to 2.
 #define RELICBREAKABLE_INTACT 0         // each block until its third hit, its counter unk6 3 to 4 to 5 on the first two
                                         // (its mesh stepped, from the code)
 #define RELICBREAKABLE_BROKEN 2         // on the third hit (the bottom block on row 105, the next 195, the top 285):
@@ -1238,6 +1273,42 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // state's first row (seen in RAM only)
 #define RIDEMOUNT_RIDING 2              // Spike in the car before a red door (seen in game), 102 VSyncs in both runs,
                                         // until the room's data was replaced on the way to room 0x48
+// Mechanism_RideArriveInit_80140F30 / _Update_80140FE0 (Specter Land room 0x4B, bns.09C000), entry 13, the ride's car
+// (room object 57), seen once in a saved scene that loads with the car stopped and Spike standing in it. No placement;
+// the left stick held up for 60 VSyncs: he stepped off, was back on the car's rear as it started, then walked off it
+// and dropped 640 to a walkway beside the track (not hurt). Cookies held at 5. 0 (from the code the car arriving: it
+// stops at counter unk8 and puts Spike in it) and 2 stay numbers.
+#define RIDEARRIVE_STOPPED 1            // at load, a white cart with red and blue stripes stopped on a red track, Spike
+                                        // standing in it (seen in game), until two rows after he stepped off: 57 VSyncs
+#define RIDEARRIVE_RUN_EMPTY 3          // 139 VSyncs, its room object running (mode 2), its counter 79 to 148 on its
+                                        // rows: the cart went on along the track and out of view (seen in game)
+#define RIDEARRIVE_FADE 4               // from the row the counter read 149 (unkA): 120 VSyncs, its timer 60 to 1, one
+                                        // a game update; from the code its model hidden and its loop sounds fading;
+                                        // seen in RAM only
+#define RIDEARRIVE_DONE 5               // to the record's end; from the code also the init's state at a non-zero
+                                        // entrance
+// Mechanism_ZoneModelSwapUpdate_8013D2A0 (Specter Land room 0x46, bns.092800), entries 1 and 2 (room models 128 and
+// 118), a box 928 either side of x 1,568, 256 of y -2,560 and 448 of z -3,520 (from the code), seen once: Spike placed
+// by hand at the box's centre in x and z, 140 above its centre (he dropped to the floor; not hurt), and 270 VSyncs
+// later placed back at his start. No input, cookies held at 5. Both entries changed on the same rows.
+#define ZONEMODELSWAP_OUTSIDE 0         // until the placement showed, and again from the row he was placed back; after
+                                        // that, a red floor pad, the upper row of three lights lit red and the lower
+                                        // row dark (seen in game)
+#define ZONEMODELSWAP_INSIDE 1          // 270 VSyncs: Spike standing on the pad, now green, the lower row lit green and
+                                        // the upper dark (seen in game)
+// Mechanism_Room18TriggerCamInit_80141BE4 / _Update_80141C38 (Dexter's Island room 0x18, bns.06B800), entry 7, watching
+// TouchSwitch entry 2, seen once: the Stun Club put in Spike's hand by a RAM write, Spike placed 250 from the switch in
+// x and 100 above its base (he dropped 452 to the floor; not hurt), turned to face it before each of four swings 30
+// VSyncs apart from VSync 80. The first hit the switch; the other three came while the game was frozen and did not
+// run. Cookies held at 5. A different handler from TV Tower's TriggerCamSE.
+#define ROOM18TRIGGERCAM_WAIT 0         // until the switch read 1 (the same row)
+#define ROOM18TRIGGERCAM_RUN 1          // 176 VSyncs, the game frozen (freeze flags 3), its counter 0 to 88 on its
+                                        // rows: an event view of a water channel, a green grate over it rising, and a
+                                        // brown dome-shaped creature with a pale face floating out under it toward the
+                                        // view (seen in game); from the code SE 0x74 and loop SE 0x7C
+#define ROOM18TRIGGERCAM_DONE 2         // from the row the counter read 89 to the record's end; the freeze ended 3 rows
+                                        // later, and the next shots show the view back near Spike, through a wooden
+                                        // lattice (seen in game)
 // Mechanism_TiltOnceInit_80140FF4 / _Update_80141084 (Urban City room 0x36, bns.073000), entry 5, seen once with
 // Spike placed 100 above floor switch entry 6 by hand (he dropped onto it; not hurt); no input, cookies held at 5.
 // From the code the switch (Mechanism_Trigger, type 31) sets it 1 when both read 0. Seen in RAM only: room model 76's

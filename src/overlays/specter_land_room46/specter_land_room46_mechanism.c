@@ -109,7 +109,7 @@ s32 Mechanism_ZoneModelSwapUpdate_8013D2A0(Mechanism *self) {
 
     state = self->state;
     switch (state) {
-    case 0:
+    case ZONEMODELSWAP_OUTSIDE:
         x = D_800EC2A0_player.posX - 0x620;
         if (x < 0) {
             x = -x;
@@ -128,13 +128,13 @@ s32 Mechanism_ZoneModelSwapUpdate_8013D2A0(Mechanism *self) {
                 }
 
                 if (z < 0x1C0) {
-                    self->state = 1;
+                    self->state = ZONEMODELSWAP_INSIDE;
                     RoomModel_BindFromTable_80015CE8((RoomModel *)((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5)), self->unkE);
                 }
             }
         }
         break;
-    case 1:
+    case ZONEMODELSWAP_INSIDE:
         x = D_800EC2A0_player.posX - 0x620;
         if (x < 0) {
             x = -x;
@@ -158,7 +158,7 @@ s32 Mechanism_ZoneModelSwapUpdate_8013D2A0(Mechanism *self) {
             }
         }
 
-        self->state = 0;
+        self->state = ZONEMODELSWAP_OUTSIDE;
         RoomModel_BindFromTable_80015CE8((RoomModel *)((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5)), self->unk10);
         break;
     }

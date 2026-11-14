@@ -227,12 +227,12 @@ s32 Breakable_Init_80091438(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     // unkA != 0 at room start: start broken (model hidden, collision off); otherwise it is the hit counter (Breakable_Update's unk8[1]) and unk6 = 3 the first mesh slot
     if (e->unkA == 0) {
-        e->state = 0;
+        e->state = BREAKABLE_INTACT;
         e->unk6 = 3;
         e->unkA = 0;
         e->unk16 = 0;
     } else {
-        e->state = 1;
+        e->state = BREAKABLE_BROKEN;
         idx = obj->model;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
@@ -257,7 +257,7 @@ s32 Breakable_Update_800914CC(MechanismList *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
-    if (e->state != 0) {
+    if (e->state != BREAKABLE_INTACT) {
         return 0;
     }
 
@@ -278,7 +278,7 @@ s32 Breakable_Update_800914CC(MechanismList *e) {
             e->list[1] = 0;
             idx = (u8) e->unk6;
             if (idx >= 8 || (v = e->list[idx]) < 0) {
-                e->state = 1;
+                e->state = BREAKABLE_BROKEN;
                 obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
                 Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3);
 
@@ -376,7 +376,7 @@ s32 Mechanism_MoveStepsInit_800917E4(Mechanism *e) {
         D_800B4E24_roomModels[model].areaMask = 0;
     }
 
-    e->state = 0;
+    e->state = MOVESTEPS_WAIT;
     e->unk6 = 0;
     return 0;
 }
@@ -388,7 +388,7 @@ s32 Mechanism_MoveStepsUpdate_8009184C(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     state = e->state;
-    if (state == 1) {
+    if (state == MOVESTEPS_RUN) {
         if (obj->unk32 == state) {
             if ((D_800EC410_game.stage != STAGE_CRYPTIC_RELICS) && (D_800EC410_game.room != 0x65)) {
                 Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *) obj);
@@ -397,7 +397,7 @@ s32 Mechanism_MoveStepsUpdate_8009184C(Mechanism *e) {
 
         if (obj->unk32 >= e->unkC) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            e->state = 2;
+            e->state = MOVESTEPS_STOPPED;
 
             if ((D_800EC410_game.stage != STAGE_CRYPTIC_RELICS) && (D_800EC410_game.room != 0x65)) {
                 Sound_PlaySEAt_80087AF8(0x9B, (Vec3u *) obj);

@@ -242,7 +242,7 @@ s32 Mechanism_Trigger_8008FD10(s16 idx, Mechanism *other) {
         { Mechanism *t = &D_800EC410_game.mechanisms[s->unkA]; t->state = 5; }
         break;
     case 41:
-        if (s->state == 0) {
+        if (s->state == LINKRUN_WAIT) {
             func_801414A0(s);
         }
         break;

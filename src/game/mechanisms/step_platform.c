@@ -199,12 +199,12 @@ s32 Mechanism_LinkRunUpdate_800949F8(Mechanism *a) {
 
     e = &D_800EC410_game.roomObjs[a->roomObj];
 
-    if (a->state == 1) {
+    if (a->state == LINKRUN_RUN) {
         Mechanism_CarryLinked_80094C4C(a->unkA, (Vec3s *)e, (Vec3s *)&a->unkE);
 
         if (e->unk32 >= a->unkC * 2) {
             e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            a->state = 2;
+            a->state = LINKRUN_STOPPED;
         }
     }
 

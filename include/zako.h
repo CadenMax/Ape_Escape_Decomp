@@ -573,7 +573,12 @@ extern s8 D_800E78AC_zakoValue2;
                                         // countdown, then the defeat signal and the kill; the slot read 13 to the
                                         // record's end
 // Type 0x11 (ZakoAI_Type11_Update, Jungle River room 9), Spike close: 1 -> 2 (grabs Spike, player state 0x2E) -> 3
-// (holds, 60 frames) -> 6 (gives up) -> 5 (release clip) -> 8 -> 1 (seen in game). 7, 9, 10 (death) stay numbers.
+// (holds, 60 frames) -> 6 (gives up) -> 5 (release clip) -> 8 -> 1 (seen in game). Its death (the code's
+// StartDeath), 3 -> 4 -> 5 -> 7 -> 9 -> 10 -> 1, was seen in game in one run: Spike placed 100 from it in x by hand
+// at load (207 from it on the first row), cookies held at 5, the camera held on it; while it held him (3 and 4) the
+// right stick was pushed up and down in turn, 2 VSyncs each, 14 VSyncs each time (the stick travel, Pad.rightTravel,
+// about 250 a push, up to 1,754 and 1,760; the code's test for 5 with the death flag is 0x641). He was let go, not
+// hurt. It regrew at its home, grabbed him again (he still stood where it had let him go) and the same followed.
 #define ZAKO_T11_STATE_NEAR_HOME 1
 #define ZAKO_T11_STATE_GRAB 2
 #define ZAKO_T11_STATE_HOLD 3
@@ -581,6 +586,15 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T11_STATE_GIVE_UP 6
 #define ZAKO_T11_STATE_AFTER_RELEASE 8
 #define ZAKO_T11_STATE_STRUGGLE 4       // while it holds Spike, each right-stick push turns 3 into 4 and back (SE_ZAKO_TYPE11_SHAKE)
+#define ZAKO_T11_STATE_SHRINK 7         // 26 VSyncs both times, its size 25 to 0: open red petals round Spike
+                                        // shrinking, then an orange glow about him with pieces flying (seen in game)
+#define ZAKO_T11_STATE_GONE 9           // 490 VSyncs (the second time to the record's end): the glow and pieces in its
+                                        // first shots, then nothing of it in view (seen in game); from the code one
+                                        // step and four 60-update waits, its counter 0 to 4 on its rows (5 on the next
+                                        // state's first row)
+#define ZAKO_T11_STATE_REGROW 10        // 52 VSyncs, back at its home: its size 0 to 24 on its rows (25 on the next
+                                        // state's first row), a small red flower with leaves growing at Spike's feet
+                                        // (seen in game), then ZAKO_T11_STATE_NEAR_HOME
 
 // Types 0x10 / 0x4B (one handler for both, from the code; these three stages place only 0x10) in Primitive Ocean
 // (ZakoAI_Type10_4B_Update_80140984), Dark Ruins (ZakoAI_Type10_4B_Update_8013F408, bns.03E000) and Dexter's Island

@@ -1778,7 +1778,7 @@ s32 Mechanism_RideArriveInit_80140F30(Mechanism *self) {
         self->state = 0;
         e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     } else {
-        self->state = 5;
+        self->state = RIDEARRIVE_DONE;
         idx = e->model;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
@@ -1798,7 +1798,7 @@ s32 Mechanism_RideArriveUpdate_80140FE0(Actor* actor) {
     switch (actor->state) {
     case 0:
         if (actor->start != entry->unk32) break;
-        actor->state=1;
+        actor->state=RIDEARRIVE_STOPPED;
         ((void (*)(RoomObj*))SpecterLand_RideStop_801402D8)(entry);
         SpecterLand_RideStopSounds_801402F8();
         Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
@@ -1809,31 +1809,31 @@ s32 Mechanism_RideArriveUpdate_80140FE0(Actor* actor) {
         D_800EC2A0_player.moveY=0;
         D_800EC2A0_player.moveZ=0;
         break;
-    case 1:
+    case RIDEARRIVE_STOPPED:
         if (D_800EC2F8_playerFloorObj == actor->index) break;
-        actor->state=3;
+        actor->state=RIDEARRIVE_RUN_EMPTY;
         actor->timer=0;
         actor->value=SpecterLand_RideRunEmpty_80140374(entry);
         break;
-    case 3:
+    case RIDEARRIVE_RUN_EMPTY:
         if (actor->end != entry->unk32) break;
-        actor->state=4;
+        actor->state=RIDEARRIVE_FADE;
 
         if (entry->model >= 0) D_800B4E24_roomModels[entry->model].areaMask=0;
         ((void (*)(RoomObj*))SpecterLand_RideStop_801402D8)(entry);
         actor->timer=60;
         break;
-    case 4:
+    case RIDEARRIVE_FADE:
         Sound_ScaleSEVolume_80087C7C(0xAD,D_801434C0_rideLoopSE_50AD.handle,actor->timer,60);
         Sound_ScaleSEVolume_80087C7C(0xAE,D_801434C4_rideLoopSE_50AE.handle,actor->timer,60);
 
         if (--actor->timer <= 0) {
-            actor->state=5;
+            actor->state=RIDEARRIVE_DONE;
             SpecterLand_RideStopSounds_801402F8();
         }
         break;
     case 2:
-    case 5: break;
+    case RIDEARRIVE_DONE: break;
     }
 
     return 0;
@@ -1963,7 +1963,7 @@ s32 Mechanism_LinkRunTrigger_801414A0(Mechanism *self) {
 
     D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
     obj = &D_800EC410_game.roomObjs[self->roomObj];
-    self->state = 1;
+    self->state = LINKRUN_RUN;
 
     if (obj->model >= 0) {
         D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
