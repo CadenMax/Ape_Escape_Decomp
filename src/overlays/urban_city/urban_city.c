@@ -1812,7 +1812,7 @@ s32 Mechanism_TipUpUpdate_801409F8(Mechanism *g) {
 }
 
 // Rooms 0x37 and 0x67's two-bar spinner (their shared handler table, D_80141480). Not main's SpinBar_Init / Update,
-// which turns one bar about y.
+// which turns one bar about y (from the code).
 s32 Mechanism_Room37_67SpinBarXInit_80140B78(Unk80140B78 *bar) {
     bar->angle = 0;
     return 0;

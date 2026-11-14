@@ -184,7 +184,8 @@ typedef struct Room46BossMissile {
 } Room46BossMissile;
 
 // A flung driver: D_801421C0_flungDriver, 0x80 bytes (D_80142240_actorModels follows at +0x80; model 3, FlungDriverLaunch at the death from the body's
-// position - 0x100 in y). In the running game it is the driver (Specter), shot up out of the wrecked car at the death.
+// position - 0x100 in y). In the running game it is a person in dark trousers and brown shoes thrown up out of the
+// wrecked car at the death (seen in game, with the death forced by hand; who it is was not shown).
 typedef struct Room46BossFlungDriver {
     s32 model;              // 0x00 model header
     u8 pad04[0x20];         // 0x04 same bytes as the model slots SkinnedModel.anim/boneMats/bones/colours/prims/verts

@@ -626,13 +626,13 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T5F_61_63_STATE_ORBIT 1    // with Spike left where the scene has him (9,056 from it in x/z): all 405
                                         // VSyncs on a circle of radius 319 to 321 in x/z at one height, about 300
                                         // degrees of it (seen in RAM only; it did not show in the shots)
-#define ZAKO_T5F_61_63_STATE_CHASE 2    // with Spike placed 600 from it in x at its home height (he dropped 122 to the
-                                        // floor): from 3 VSyncs in, an orange clown-face balloon flying at him (seen in
-                                        // game), 600 to 112 from him in x/z and 288 lower in 48 VSyncs; its attack
-                                        // landed (contact kind 6) and he was knocked down (player states 0x1D-0x21) in
-                                        // a burst of light (seen in game). From 2 VSyncs before the knock-down its
-                                        // position and countdown did not change while the slot still read 2 (from the
-                                        // code it explodes on contact)
+#define ZAKO_T5F_61_63_STATE_CHASE 2    // with Spike placed 600 from it in x and 300 below it (its home height, from
+                                        // the code; he dropped 122 to the floor): from 3 VSyncs in, an orange
+                                        // clown-face balloon flying at him (seen in game), 600 to 112 from him in x/z
+                                        // and 288 lower in 48 VSyncs; its attack landed (contact kind 6) and he was
+                                        // knocked down (player states 0x1D-0x21) in a burst of light (seen in game).
+                                        // From 2 VSyncs before the knock-down its position and countdown did not change
+                                        // while the slot still read 2 (from the code it explodes on contact)
 
 // Type 0x6C (ZakoAI_Type6C_Update_8013EDBC, the red jet robot of Specter Land room 0x51), Spike held in the air above
 // its first path point: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 4 ... (seen in game). 3 (before the first shots) and 5
@@ -854,10 +854,11 @@ extern s8 D_800E78AC_zakoValue2;
 // copy (bns.073000, room 0x36) uses the same names. With Spike held 120 in front of it by hand (a RAM hold) it went
 // 3 on each row it knocked him down (player states 0x1D-0x21), seven times: 4 VSyncs into the record and 4 after each
 // 3 ended (122 VSyncs each, the seventh cut by the record's end). With Spike placed 180 from it at load (knocked down
-// the same way) and again before each Stun Club swing (the club put in his hand by a RAM write; facing written toward
-// it), two hits split it into 0x68s (pink blobs, 2) and those into 0x69s (small purple blobs); in 1 again it moved
-// toward him (565 to 152 in x/z) and he was knocked back twice (0x1B, the second running to the record's end; what hit
-// him the first time was not recorded).
+// the same way) and placed there again every 30 VSyncs, six times, each with his facing written toward it and a Stun
+// Club swing (the club put in his hand by a RAM write; the first three fell in the knock-down and showed no swing),
+// two hits split it into 0x68s (pink blobs, 2) and those into 0x69s (small purple blobs); in 1 again it moved toward
+// him (579 to 122 in x/z, then unmoved to the record's end) and he was knocked back twice (0x1B, the second running
+// to the record's end; what hit him the first time was not recorded).
 #define ZAKO_T67to69_STATE_CHASE 1      // moves toward Spike
 #define ZAKO_T67to69_STATE_SPLIT_HOP 2  // after a Stun Club hit (its life then read 20, a 0x68's, from the code): bounces up
                                         // and down several times, a pink blob; then ZAKO_T67to69_STATE_CHASE
