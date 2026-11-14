@@ -34,7 +34,7 @@ s32 Mechanism_ProgressCutsceneInit_8013D000(Mechanism *self) {
         return 0;
     }
 
-    if (self->state == 5) {
+    if (self->state == PROGRESSCUTSCENE_DONE) {
         obj = &D_800EC410_game.roomObjs[self->roomObj];
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         ent = &D_800EC410_game.mechanisms[self->unkE];
@@ -60,7 +60,7 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
     }
 
     switch (self->state) {
-    case 0:
+    case PROGRESSCUTSCENE_WAIT:
         r = Save_ProgressByte_8009648C(5);
         if (r != SAVE_PROGRESS_DONE) {
             return 0;
@@ -79,23 +79,23 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
             return 0;
         }
 
-        self->state = 1;
+        self->state = PROGRESSCUTSCENE_CUTSCENE;
         self->unk6 = 0;
         obj = &D_800EC410_game.roomObjs[self->roomObj];
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         Sound_SetBGMVolume_80086488(2, 0x28);
         Cutscene_Request_8009B890(6);
         return 0;
-    case 1:
+    case PROGRESSCUTSCENE_CUTSCENE:
         if (Cutscene_IsActive_8009B880() != 0) {
             return 0;
         }
 
         Sound_SetBGMVolume_80086488(0, 0);
-        self->state = 3;
+        self->state = PROGRESSCUTSCENE_WAIT_STORY;
         break;
     case 2:
-    case 3:
+    case PROGRESSCUTSCENE_WAIT_STORY:
     case 4:
         r2 = Save_ProgressByte_8009648C(8);
         if (r2 != SAVE_PROGRESS_DONE) {
@@ -106,7 +106,7 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
         Mechanism_Trigger_8008FD10(self->unkE, self);
         Mechanism_Trigger_8008FD10(self->unk10, self);
         break;
-    case 5:
+    case PROGRESSCUTSCENE_DONE:
         break;
     }
 

@@ -2217,11 +2217,11 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[idx];
 
     switch (self->state) {
-    case 0:
+    case SEGMENTLIFT_WAIT:
         if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == PLAYER_MODE_SEGMENT) && (self->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->unk6 = 1;
-            self->state = 1;
+            self->state = SEGMENTLIFT_RUN;
             self->unk12 = obj->x;
             self->unk14 = obj->y;
             self->unk16 = obj->z;
@@ -2230,17 +2230,17 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
             self->unk6 = 0;
         }
         break;
-    case 1:
+    case SEGMENTLIFT_RUN:
         if (obj->unk32 >= ((self->unkC * 2) + 1)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            self->state = 2;
+            self->state = SEGMENTLIFT_AT_END;
             Sound_StopSE_80088144(0xB5, self->unk8);
             self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
         } else {
             Sound_SetSEPosVolume_80087C0C(0xB5, self->unk8, 0x1000, obj);
         }
         break;
-    case 2:
+    case SEGMENTLIFT_AT_END:
         if ((D_800EC2F8_playerFloorObj == idx) && (D_800EC410_game.playerMode == PLAYER_MODE_SEGMENT) && (self->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             self->state = 3;
@@ -2256,7 +2256,7 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
     case 3:
         if (obj->unk32 == 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            self->state = 0;
+            self->state = SEGMENTLIFT_WAIT;
             Sound_StopSE_80088144(0xB5, self->unk8);
             self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
         } else {

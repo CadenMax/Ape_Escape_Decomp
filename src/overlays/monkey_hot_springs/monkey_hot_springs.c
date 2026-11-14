@@ -541,19 +541,19 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
 
         if (z->animFrame >= z->animTable[z->anim].end) {
             z->radius = 0x118;
-            z->state = 9;
+            z->state = ZAKO_T09_STATE_BLINK;
             z->anim = 10;
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 9:
+    case ZAKO_T09_STATE_BLINK:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 10;
+            z->state = ZAKO_T09_STATE_AFTER_BLINK;
             z->anim = 9;
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 10:
+    case ZAKO_T09_STATE_AFTER_BLINK:
         if (z->animFrame >= z->animTable[z->anim].end) {
             z->state = ZAKO_T09_STATE_WALK;
             z->anim = 0;
@@ -628,7 +628,7 @@ void ZakoAI_Type09_Update_8013DE5C(Zako *z) {
         break;
     case 17:
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 9;
+            z->state = ZAKO_T09_STATE_BLINK;
             z->anim = 10;
             z->animFrame = z->animTable[z->anim].start;
         }

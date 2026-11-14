@@ -73,7 +73,7 @@ s32 BuzzAttack_AddMonkeyHitShapes_8013D290(s32 kind, s32 idx);
 
 // Race finish-line mechanism init (room 0x13 table entry 1, room 0x24 entry 0): zeroes state and unk16.
 s32 Mechanism_RaceGoalInit_8013D000(Mechanism *spawn) {
-    spawn->state = 0;
+    spawn->state = RACEGOAL_WAIT;
     spawn->unk16 = 0;
     return 0;
 }
@@ -88,9 +88,9 @@ s32 Mechanism_RaceGoalUpdate_8013D010(Mechanism *s) {
     s32 i;
 
     switch (s->state) {
-    case 0:
+    case RACEGOAL_WAIT:
         if (ABS(D_800EC2CC_playerPosZ - s->unkC) < s->unk10 && ABS(D_800EC2C4_playerPosX - s->unk8) < s->unkE) {
-            s->state = 1;
+            s->state = RACEGOAL_WON;
             D_800EC410_game.entrance = 2;
             Game_Transition_8005D130(TRANSITION_STAGE_CLEAR, D_800EC410_game.room, 2);
             BuzzAttack_AddMonkeyHitShapes_8013D290(COLLISION_RACE_GOAL_SPIKE, -1);
@@ -100,22 +100,22 @@ s32 Mechanism_RaceGoalUpdate_8013D010(Mechanism *s) {
         for (i = 0; i < 8; i++) {
             m = &D_800E55C0_monkeys[i];
             if (m->state == MONKEY_STATE_ACTIVE && ABS(m->posZ - s->unkC) < s->unk10 && ABS(m->posX - s->unk8) < s->unkE) {
-                s->state = 2;
+                s->state = RACEGOAL_RIVAL_FIRST;
                 s->unk14 = i;
                 ((s32 (*)(s32, s16))BuzzAttack_AddMonkeyHitShapes_8013D290)(COLLISION_RACE_GOAL_MONKEY, i);
                 break;
             }
         }
         break;
-    case 1:
+    case RACEGOAL_WON:
         BuzzAttack_AddMonkeyHitShapes_8013D290(COLLISION_RACE_GOAL_SPIKE, -1);
         break;
-    case 2:
+    case RACEGOAL_RIVAL_FIRST:
         if (ABS(D_800EC2CC_playerPosZ - s->unkC) < s->unk10 && ABS(D_800EC2C4_playerPosX - s->unk8) < s->unkE) {
-            s->state = 3;
+            s->state = RACEGOAL_LOST;
             Game_Transition_8005D130(0x1A, D_800EC410_game.room, D_800EC410_game.entrance);
         }
-    case 3:
+    case RACEGOAL_LOST:
         BuzzAttack_AddMonkeyHitShapes_8013D290(COLLISION_RACE_GOAL_MONKEY, s->unk14);
         break;
     }

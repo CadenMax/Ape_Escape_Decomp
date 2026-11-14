@@ -1663,7 +1663,7 @@ s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
         D_801434C4_rideLoopSE_50AE.handle = -1;
         D_801434C4_rideLoopSE_50AE.active = 0;
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-        self->state = 0;
+        self->state = RIDETRIP_WAIT;
         i = 0;
         self->unkC = obj->unk22;
 
@@ -1686,7 +1686,7 @@ s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
         rot.vz = -(node->unkA << 12) / 36000;
         RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[obj->model].rotOrMtx);
     } else {
-        self->state = 2;
+        self->state = RIDETRIP_RIDING;
         obj->unk22 = self->unkC;
         D_800EC410_game.playerMode = PLAYER_MODE_SPECTER_RIDE;
 
@@ -1716,12 +1716,12 @@ s32 Mechanism_RideTripUpdate_80140D18(Mechanism *e) {
     s = &D_800EC410_game.roomObjs[idx];
 
     switch (e->state) {
-    case 0:
+    case RIDETRIP_WAIT:
         if (D_800EC2F8_playerFloorObj == idx) {
             D_800EC410_game.playerMode = PLAYER_MODE_SPECTER_RIDE;
             s->unk36 = 0;
             s->flags = (s->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-            e->state = 1;
+            e->state = RIDETRIP_BOARDING;
             D_801434C8_boardSE.handle = Sound_PlayLooped_800879B8(0, 0xAC);
             D_801434C8_boardSE.active = 1;
             D_801434C0_rideLoopSE_50AD.handle = Sound_PlayLoopedAddSlot_80088590(0, 0x50AD);
@@ -1735,16 +1735,16 @@ s32 Mechanism_RideTripUpdate_80140D18(Mechanism *e) {
             e->unk6 = 0;
         }
         break;
-    case 1:
+    case RIDETRIP_BOARDING:
         e->unk6 = e->unk6 + 1;
         if (e->unk6 >= 0x21) {
             Sound_StopSE_80088144(0xAC, D_801434C8_boardSE.handle);
             D_801434C8_boardSE.active = 0;
             D_801434C8_boardSE.handle = -1;
-            e->state = 2;
+            e->state = RIDETRIP_RIDING;
         }
         break;
-    case 2:
+    case RIDETRIP_RIDING:
         if (s->unk22 == e->unkA + e->unkC) {
             e->state = 3;
             ((void (*)(RoomObj *))SpecterLand_RideStop_801402D8)(s);
@@ -1760,7 +1760,7 @@ s32 Mechanism_RideTripUpdate_80140D18(Mechanism *e) {
         break;
     case 3:
         if (D_800EC2F8_playerFloorObj != idx) {
-            e->state = 0;
+            e->state = RIDETRIP_WAIT;
         }
         break;
     }

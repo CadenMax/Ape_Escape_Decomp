@@ -1643,7 +1643,7 @@ s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
 }
 
 s32 Mechanism_ZoneChainOffInit_80140564(Mechanism *e) {
-    e->state = 0;
+    e->state = ZONECHAINOFF_OUTSIDE;
     e->unk6 = 0;
     return 0;
 }
@@ -1653,24 +1653,24 @@ s32 Mechanism_ZoneChainOffUpdate_80140574(Mechanism *e) {
     s32 dx, dz;
 
     switch (e->state) {
-    case 0:
+    case ZONECHAINOFF_OUTSIDE:
         obj = &D_800EC410_game.roomObjs[e->roomObj];
         dx = D_800EC2A0_player.posX - obj->x;
         dz = D_800EC2A0_player.posZ - obj->z;
         if (SquareRoot0(dx * dx + dz * dz) < obj->sizeX) {
             if (D_800EC2A0_player.posY - D_800EC2A0_player.height > obj->y - obj->sizeY) {
                 Mechanism_ChainCollisionOff_80140710(e->unk8, e->unkA);
-                e->state = 1;
+                e->state = ZONECHAINOFF_INSIDE;
             }
         }
         break;
-    case 1:
+    case ZONECHAINOFF_INSIDE:
         obj = &D_800EC410_game.roomObjs[e->roomObj];
         dx = D_800EC2A0_player.posX - obj->x;
         dz = D_800EC2A0_player.posZ - obj->z;
         if (SquareRoot0(dx * dx + dz * dz) > obj->sizeX) {
             Mechanism_ChainCollisionOn_801407AC(e->unk8, e->unkA);
-            e->state = 0;
+            e->state = ZONECHAINOFF_OUTSIDE;
         }
         break;
     }

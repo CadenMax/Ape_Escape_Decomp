@@ -499,8 +499,9 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x09 (ZakoAI_Type09_Update, Monkey Hot Springs; a white bear), room 0x23: 1 -> 2 -> 3, then either 5 -> 14 -> 3
 // or, within 0x600 of Spike, 18 -> 4; a Stun Club hit sends it into 6 -> 7 -> 8, and with Spike far from its home it
-// later went 11 -> 20 -> 19 -> 1 (seen in game). 9 and 10 (both unmoved, head down), 12, 13, 17 and the death states
-// stay numbers.
+// later went 11 -> 20 -> 19 -> 1 (seen in game); after 8 it went 9 -> 10 -> 3 (seen in game, three runs with a Stun
+// Club hit: the club put in Spike's hand by a RAM write, Spike placed beside it and turned to face it before the swing;
+// the camera held on it). 12, 13, 17 and the death states stay numbers.
 #define ZAKO_T09_STATE_WAIT 1           // until Spike enters its box
 #define ZAKO_T09_STATE_WAKE 2           // anim 5 (SE 0xB4 from the code), then ZAKO_T09_STATE_WALK
 #define ZAKO_T09_STATE_WALK 3
@@ -520,6 +521,12 @@ extern s8 D_800E78AC_zakoValue2;
                                         // in x and z)
 #define ZAKO_T09_STATE_WAKE_REVERSED 19 // unmoved: anim 5 played backwards (ZAKO_T09_STATE_WAKE plays it forwards), then
                                         // ZAKO_T09_STATE_WAIT
+#define ZAKO_T09_STATE_BLINK 9          // 96 VSyncs in all three runs, unmoved on all fours, head low. In the run with
+                                        // its model recorded, from 42 VSyncs in its eyes turned white and back to red
+                                        // slits in turn, every 6 VSyncs (the first white spell 4; seen in game): its
+                                        // model 0x9D and 9 in turn (every 3 game frames, from the code)
+#define ZAKO_T09_STATE_AFTER_BLINK 10   // 26 VSyncs in all three runs, the same pose, its eyes red slits throughout
+                                        // (model 9), then ZAKO_T09_STATE_WALK
 // Type 0x6B (ZakoAI_Type6B_Update_8013FD38, Specter Land room 0x52), falling in and attacking: 1 -> 2 -> 3 -> 5 -> 4,
 // then 9 -> 11 -> 6 -> 7 -> 11 -> 9 ... (seen in game). Death states (12, 13) and 8, 10 stay numbers.
 #define ZAKO_T6B_STATE_WAIT 1           // until Spike is near its home
@@ -648,7 +655,8 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x6A (ZakoAI_Type6A_Update_8013F4F4, the olive walker with two hammers and a cannon, Urban City room 0x35): 8 ->
 // 9 -> 10 -> 1, then 4 (Spike within 0x400) or 5 -> 6 -> 7 (farther), back to 1 (seen in game). 2, 3 (after a beam
-// hit), 10 (also entered on reaching home from 11, from the code) and 11 stay numbers.
+// hit) and 11 stay numbers: in two runs with Spike placed 1,100 and 1,040 from it by hand at load (cookies held at
+// 5, the camera held on it, no input) the beam never reached him.
 #define ZAKO_T6A_STATE_IDLE 1               // at home, turning to Spike, briefly, before the next attack
 #define ZAKO_T6A_STATE_SWING 4              // spins its two hammers round (Spike knocked back, player state 0x1D, then 0x1E-0x21)
 #define ZAKO_T6A_STATE_BEAM_WINDUP 5        // raises its cannon
@@ -659,6 +667,11 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T6A_STATE_WAIT 8               // above the room until Spike is near its home and within 200 of its home's height,
                                             // the floor (it dropped when Spike fell to y -2154, not while he was at its own height)
 #define ZAKO_T6A_STATE_DROP 9               // falls to the floor
+#define ZAKO_T6A_STATE_LANDED 10            // 42 VSyncs in both runs after the drop: crouched on the floor, a white
+                                            // ring spreading round it (seen in game), then ZAKO_T6A_STATE_IDLE; from
+                                            // the code also entered when it reaches home from 11. In one run Spike was
+                                            // placed at its height in the air: he fell 2,995 and landed hurt (player
+                                            // state 0x4B)
 #define ZAKO_T6A_STATE_DYING 12             // after the hit that took its last life: burns and sparks (seen with its life
                                             // forced to 4)
 #define ZAKO_T6A_STATE_EXPLODED 13          // blows apart into its parts, then the slot is freed (same forced run)

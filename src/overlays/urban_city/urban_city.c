@@ -908,7 +908,7 @@ void ZakoAI_Type6A_WalkHome_8013EAF4(Zako *z) {
     ZakoAI_Type6A_StepSE_8013EA38(z);
 
     if (((s32 (*)(Zako *))ZakoAI_Type6A_IsAtHome_8013EABC)(z) != 0) {
-        z->state = 0xA;
+        z->state = ZAKO_T6A_STATE_LANDED;
     }
 }
 
@@ -1200,13 +1200,13 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].start + 0x28);
 
         if (Zako_FallToGround_800564AC(z) != 0) {
-            z->state = 10;
+            z->state = ZAKO_T6A_STATE_LANDED;
             Obj_PlaySE_80055424(z, 0x4B);
             Obj_PlaySE_80055424(z, 0x8D);
             ZakoAI_Type6A_LandingRing_8013DCD4(z);
         }
         break;
-    case 10:
+    case ZAKO_T6A_STATE_LANDED:
         Zako_TurnToPlayer_8005698C(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {

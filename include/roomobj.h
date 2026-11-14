@@ -531,6 +531,16 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // unk6 0 up to 4,080, 4,096 and 4,094 on their last rows
 #define GROWBOX_SHRINK 2                // from 4,096 down by unkE per game update (8, 6 and 4): entry 4 to 0 in 1,026
                                         // VSyncs; entries 5 and 6 still shrinking at the record's end
+// GrowBox_UpdateHold_80091AF8 (main EXE, with GrowBox_Init_80091950), seen in RAM only in Primitive Beach room 0x15
+// (entry 3, room object 10, growing in z; unkA 32, unkE 24), driven by FloorSwitch entry 4: Spike placed 100 above the
+// switch by hand (he dropped onto it, not hurt), 380 VSyncs later placed back at his start, and on it again 500 VSyncs
+// after that. No input, cookies held at 5. On screen only the switch: blue while he stood on it, red after.
+#define GROWBOXHOLD_IDLE 0              // at load, until the switch first read pressed (the same row)
+#define GROWBOXHOLD_GROW 1              // the switch pressed (from the code its trigger): the scale 0 to 4,096 by unkA
+                                        // a game update (256 VSyncs both times; its z size 0 to 2,048), then held at
+                                        // 4,096 while he stayed (112 VSyncs, and 131 to the record's end)
+#define GROWBOXHOLD_SHRINK 2            // from the row the switch read up: the scale down by unkE a game update to 0
+                                        // (342 VSyncs), then held at 0 (170 VSyncs, until the switch was pressed again)
 // TouchSwitch_Init_80090450 / TouchSwitch_Update_800905E0 (main EXE), seen in Tranquil Temple room 0x27 (entry 0, sub-
 // type 0x2D, room object 11) with Stun Club swings at it (the club put in Spike's hand by a RAM write, Spike placed in
 // front of it and turned to face it). Seen in RAM only. Sub-types 0x2E-0x31 use 0 and 1 the same way and add 2, from
@@ -1143,6 +1153,66 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // boss is off once story byte 12 is 5, as it was here)
 #define BOSSSTART_DONE 5                // to the record's end, from the row after zako 0's status (held by hand)
                                         // first read 1. 4 shares 5's code and stays a number
+// Mechanism_ProgressCutsceneInit_8013D000 / _Update_8013D0FC (Specter Land room 0x45, bns.092000), entry 0, seen once
+// with its state written 0 by hand at load (it loads in 5, its unk8; story bytes 4, 5 and 8 read 5). Spike not moved,
+// never hurt; cookies held at 5. 2 and 4 share 3's code and stay numbers.
+#define PROGRESSCUTSCENE_WAIT 0         // one row: from the code it waits for story bytes 4 and 5 and for Spike's
+                                        // state flags, then requests cutscene 6
+#define PROGRESSCUTSCENE_CUTSCENE 1     // cutscene 6, 1,587 VSyncs, no input: Spike in the park, a door, a fountain
+                                        // with a stone figure, an open double door (seen in game)
+#define PROGRESSCUTSCENE_WAIT_STORY 3   // two rows: from the code it waits for story byte 8, then triggers entries
+                                        // unkE and unk10
+#define PROGRESSCUTSCENE_DONE 5         // to the record's end (8 VSyncs); from the code also the init's state when
+                                        // unk8 is 5
+// Mechanism_RaceGoalInit_8013D000 / _Update_8013D010 (Buzz Attack, bns.0C2000; rooms 0x13 and 0x24), seen in room
+// 0x13 (entry 2, a box 768 either side of its centre in x and z) in two runs: Spike placed at its centre by hand once
+// during the start countdown, and once after the rival, Buzz (the game's text at the end), had run into it with Spike
+// left at the start. Spike not hurt; cookies held at 5.
+#define RACEGOAL_WAIT 0                 // until Spike or a racer (monkey slot in state 4) is in the box
+#define RACEGOAL_WON 1                  // from the row after the placement to the record's end: Spike in a pose with
+                                        // sparkles, then he leapt up out of view (player modes 9 then 13; seen in game;
+                                        // from the code a stage-clear transition). He was placed there before the race
+                                        // started
+#define RACEGOAL_RIVAL_FIRST 2          // Buzz (monkey slot 0) ran into the box first, 3,788 VSyncs after the start:
+                                        // 48 VSyncs, ended by the placement
+#define RACEGOAL_LOST 3                 // the row Spike's placement showed, to the record's end: the screen black, then
+                                        // Buzz alone and the words "Buzz wins!" (seen in game)
+// Mechanism_RideTripInit_80140AC4 / _Update_80140D18 (Specter Land room 0x48, bns.09C000), entry 0, the ride's car,
+// seen once with Spike placed 100 above it by hand (he dropped onto it; not hurt); no input, cookies held at 5.
+#define RIDETRIP_WAIT 0                 // until he stood on the car
+#define RIDETRIP_BOARDING 1             // 66 VSyncs from two rows after he landed on it (player mode 2 from its first
+                                        // row): its counter 0 to 32, one a game update, 33 on the next state's first
+                                        // row (seen in RAM only)
+#define RIDETRIP_RIDING 2               // Spike in the car on its rails (seen in game) for 194 VSyncs, until the room
+                                        // changed (its tables then read other data). 3 (from the code the stop at the
+                                        // end node) was not reached
+// Mechanism_SegmentLiftUpdate_8014164C (The Great Wall room 0x2C, bns.05D800), entry 4, a grip on a slanted beam, seen
+// twice with Spike placed 100 above it by hand: he caught it and hung from it (player mode 6, player states 0x3D and
+// 0x3E). No input, cookies held at 5, never hurt. 3 was not reached: two later placements in the second run did not
+// free him (each time he was drawn back to the grip over the next 26 VSyncs, still hanging from it).
+#define SEGMENTLIFT_WAIT 0              // until he hung from it (one row after player mode 6)
+#define SEGMENTLIFT_RUN 1               // 802 VSyncs in both runs: it carried him up the beam (seen in game); it rose
+                                        // 2,848, he 2,789, and he moved 5,685 along z
+#define SEGMENTLIFT_AT_END 2            // at the top, he still hanging from it, to the record's end
+// Mechanism_ZoneChainOffInit_80140564 / _Update_80140574 (Specter Land room 0x47, bns.098000), entry 2, a zone 2,512
+// round its centre in x and z, seen in RAM only with Spike placed 1,500 from its centre (he dropped 140 to the floor)
+// and 300 VSyncs later placed back at his start; no input, cookies held at 5, not hurt.
+#define ZONECHAINOFF_OUTSIDE 0          // he outside the zone; the chain's room objects with collision
+#define ZONECHAINOFF_INSIDE 1           // from the row the placement showed: five of the chain's room objects (from the
+                                        // code all of them) set without collision (flags 0x8001) on that row, and back
+                                        // to 0x1 with ZONECHAINOFF_OUTSIDE on the row he was placed outside
+// Mechanism_Room0ESlideZInit_80140B50 / _Update_80140BF4 (Dark Ruins room 0x0E, bns.03E000), entry 17, seen once while
+// Spike cleared the type-0x20 stack: the Stun Club put in his hand by a RAM write, Spike placed beside the lowest live
+// segment and turned to face it before each swing (every 30 VSyncs; swings stopped with the hold), the camera held on
+// the stack until 6 VSyncs after this entry left 0; cookies held at 5. He was knocked down seven times and was in
+// player state 0x24 for 2 VSyncs three times (what hit him was not recorded). From the code the 0x20 starts it, with
+// an event camera, once no segment is left.
+#define ROOM0ESLIDEZ_WAIT 0             // 1,683 VSyncs; it left 0 on the row the 0x20 left
+                                        // ZAKO_T20_STATE_STACK_KNOCKOUT
+#define ROOM0ESLIDEZ_SLIDE 1            // 60 VSyncs: its offset in z 17 to 510 on its rows, 17 a game update; in the
+                                        // event view a golden block in an alcove coming forward (seen in game)
+#define ROOM0ESLIDEZ_DONE 2             // offset 512 (sizeZ * 2, from the code), to the record's end (257 VSyncs); the
+                                        // view went dark from 126 VSyncs in and was black from 146
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

@@ -1874,7 +1874,10 @@ s32 Mechanism_TriggeredTiltUpdate_801409D8(Mechanism *g) {
     return 0;
 }
 
-s32 Mechanism_SlideZInit_80140B50(Mechanism *g) {
+// Room 0x0E's z slide (only that room's table holds it): set to 1 by the type 0x20's signal once its stack is cleared
+// (ZakoAI_Type20_SignalCleared_8013DF08, MECHANISM_SIGNAL_EVENT_CAM), it moves its object sizeZ * 2 in z. Trick
+// Castle's Mechanism_SlideZ is other code (it watches an entry's state), hence the room in the name.
+s32 Mechanism_Room0ESlideZInit_80140B50(Mechanism *g) {
     RoomObj *obj;
     s16 offset;
     u16 newZ;
@@ -1884,10 +1887,10 @@ s32 Mechanism_SlideZInit_80140B50(Mechanism *g) {
     obj->baseZ = obj->z;
 
     if (g->unk14 == 0) {
-        g->state = 0;
+        g->state = ROOM0ESLIDEZ_WAIT;
         g->unk6 = 0;
     } else {
-        g->state = 2;
+        g->state = ROOM0ESLIDEZ_DONE;
         offset = obj->sizeZ * 2;
         g->unk6 = offset;
         newZ = obj->baseZ + offset;
@@ -1901,17 +1904,17 @@ s32 Mechanism_SlideZInit_80140B50(Mechanism *g) {
     return 0;
 }
 
-s32 Mechanism_SlideZUpdate_80140BF4(Mechanism *g) {
+s32 Mechanism_Room0ESlideZUpdate_80140BF4(Mechanism *g) {
     RoomObj *obj;
     s16 newZ;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
 
-    if (g->state == 1) {
+    if (g->state == ROOM0ESLIDEZ_SLIDE) {
         g->unk6 += (obj->sizeZ * 2) / g->unkC;
         if (g->unk6 > obj->sizeZ * 2) {
             g->unk6 = obj->sizeZ * 2;
-            g->state = 2;
+            g->state = ROOM0ESLIDEZ_DONE;
             Sound_PlaySE_800878D0(0x80);
         }
 
@@ -2107,7 +2110,7 @@ MechanismHandler D_80141370[] = {
     { FloorSwitch_Init_80090684, FloorSwitch_Update_80090740, 0 },
     { Mechanism_FallingFloorInit_80140CF8, Mechanism_FallingFloorUpdate_80140D4C, 0 },
     { Mechanism_ZTriggerInit_8014060C, Mechanism_ZTriggerUpdate_8014061C, 0 },
-    { Mechanism_SlideZInit_80140B50, Mechanism_SlideZUpdate_80140BF4, 0 },
+    { Mechanism_Room0ESlideZInit_80140B50, Mechanism_Room0ESlideZUpdate_80140BF4, 0 },
     { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
     { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, Mechanism_StepSE_801410F4, 0 },
     { 0 },
