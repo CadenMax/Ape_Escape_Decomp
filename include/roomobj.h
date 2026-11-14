@@ -607,13 +607,14 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // (seen in game), freeze flags 7 for 181 VSyncs
 // CamOnTrigger_Init_80093184 / CamOnTrigger_Update_800931F0 (main EXE), seen in TV Tower room 0x43 (entry 13, watching
 // TouchSwitch entry 6). The switch was hit with the Stun Club (put in Spike's hand by a RAM write); Spike placed 150
-// from it in x and 80 above the floor (he dropped to it), his facing written toward it before each of three swings.
-// Never hurt. The TV Tower and Cryptic Relics overlays' Mechanism_CamOnTrigger handlers are other code and keep their
-// numbers.
+// from it in x and 80 above the floor (he dropped to it, moving 86 in z as he landed), his facing written toward it
+// before each of three swings. Never hurt. The TV Tower overlay's Mechanism_Cam3OnTrigger and the Cryptic Relics
+// overlay's Mechanism_Room11CamOnTrigger are other code and keep their numbers.
 #define CAMONTRIGGER_WAIT 0             // until the switch read 1
-#define CAMONTRIGGER_STARTED 1          // from the switch's row to the record's end: the view on a tiled floor in a
-                                        // dark metal room, red arrows on it in later shots (seen in game); freeze
-                                        // flags 7 for 29 VSyncs. From the code also the init's state when unk14 is set
+#define CAMONTRIGGER_STARTED 1          // from the switch's row to the record's end; freeze flags 7 for 29 VSyncs. The
+                                        // view on a tiled floor in a dark metal room, red arrows on it in later shots,
+                                        // then back behind Spike by 228 VSyncs after the switch's row (seen in game).
+                                        // From the code also the init's state when unk14 is set
 // Mechanism_CountUnlockInit_80141A54 / _Update_80141AD0 (Dexter's Island, bns.06B800), seen in room 0x1A in Time
 // Attack (entry 6, watching the stage's caught count in entry 4, threshold 5; the monkey target written 20 by hand).
 #define COUNTUNLOCK_WAIT 0              // the count below 5, through the first four captures
@@ -890,9 +891,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // still above the base with a green light between them (seen in game); from
                                         // the code also the init's state when unk14 is set
 // Mechanism_DriftPlatformInit_80140E1C / _Update_80140F24 (Specter Land, bns.0A3000), seen in room 0x52 (entry 23,
-// room object 46) with no input and the camera held on it by hand; Spike never moved, hurt or fell. In 1,800 VSyncs it
-// went 2, 0, 2, 0 ... (six runs of 2, five of 0). 1 (from the code a pause after meeting the block near its centre)
-// was not seen and keeps its number.
+// room object 46) with no input and the camera held by hand on its path; Spike never moved, hurt or fell. In 1,800
+// VSyncs it went 2, 0, 2, 0 ... (six runs of 2, five of 0). 1 (from the code a pause after meeting the block near its
+// centre) was not seen and keeps its number.
 #define DRIFTPLATFORM_DRIFT 0           // x down from 5,696 (four runs of 150 VSyncs ending at x 896; one of 320 that
                                         // passed x 256, started again from 5,568 and ended at 896), its z moving too;
                                         // ended by meeting the block (room object 45) off its centre, from the code; a
@@ -911,13 +912,15 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // view on a framed portrait, then on a doorway with steps (seen in game);
                                         // freeze flags 7 for 401 VSyncs
 #define POWEREDRIDE_READY 3             // 3 VSyncs only: Spike's floor object still read the ride's from before his
-                                        // placement (the freeze stops his update), and it went POWEREDRIDE_RIDE on the
-                                        // row the freeze ended; from the code it waits for his floor object to be the
-                                        // ride's. 2 (nothing in the handler sets it, from the code) keeps its number
+                                        // placement (the freeze stops his update), and it went POWEREDRIDE_RIDE one
+                                        // row after the freeze ended; from the code it waits for his floor object to
+                                        // be the ride's. 2 (nothing in the handler sets it, from the code) keeps its
+                                        // number
 #define POWEREDRIDE_RIDE 4              // the ride running (flags 2): still for 44 VSyncs, then 10,028 down in 623
-                                        // VSyncs, carrying Spike once he was on it; an octagonal gold platform with a
-                                        // green top over the clouds (seen in game); the room changed (an iris wipe)
-                                        // while he rode it, so its end was not seen
+                                        // VSyncs, carrying Spike once he was on it, then still at the bottom with him
+                                        // on it for 45 VSyncs; an octagonal gold platform with a green top over the
+                                        // clouds (seen in game); then the room changed (an iris wipe), so its end was
+                                        // not seen
 #define MODELONTRIGGER_WAIT 0           // until the switch read 1
 #define MODELONTRIGGER_APPLIED 1        // all three from the switch's row; entry 38 (mode 0) set its room object's
                                         // no-collision flag on that row (seen in RAM only; what each model change
@@ -936,14 +939,15 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // D_800AFB02_barrierFlag 1 on the same row (seen in RAM only)
 // Mechanism_RunOnTriggerInit_80141FCC / _Update_8014205C (entry 6, room object 40), Specter Land room 0x55, watching
 // TouchSwitch entry 0. The switch was hit by one Stun Club swing (the club put in Spike's hand by a RAM write) with
-// Spike's position held by hand 150 from it in z at its height (a RAM hold for 35 VSyncs; player state 0x24 for 10
+// Spike's position held by hand 150 from it in z at its height (a RAM hold for 36 VSyncs; player state 0x24 for 10
 // VSyncs of it), his facing written toward it; then he was placed back at his load position. Never hurt.
 #define RUNONTRIGGER_WAIT 0             // until the switch read 1
 #define RUNONTRIGGER_RUN 1              // 236 VSyncs: flags 2 (running), its y 128 down; the view on a metal floor with
                                         // a plate moving in it (seen in game); freeze flags 7 for 181 VSyncs
 #define RUNONTRIGGER_STOPPED 2          // flags 1 from then on to the record's end (the stop test is the code's)
 // Mechanism_GrowOnStepInit_80141C3C / _Update_80141CB4 (entry 15, room object 76), Specter Land room 0x50, with Spike
-// placed 100 above its object (he dropped to it). Never hurt.
+// placed 100 above its object (he dropped to it), after the switch swings of the EventCamOnTrigger run below. Never
+// hurt.
 #define GROWONSTEP_IDLE 0               // until 2 VSyncs after he landed on it; after the shrink it stayed 0 with him
                                         // still on it for 501 VSyncs, until he was moved off by hand (from the code it
                                         // does not start again until he has left it)
@@ -956,19 +960,20 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // TouchSwitch entry 9, hit with the Stun Club (put in Spike's hand by a RAM write; Spike placed 150 from it in x and 80
 // above the floor, dropping to it; facing written toward it before each of three swings).
 #define EVENTCAMONTRIGGER_WAIT 0        // until the switch read 1
-#define EVENTCAMONTRIGGER_STARTED 1     // from the switch's row to the record's end: the view on a door in a dark green
-                                        // room, open by the shot 168 VSyncs later (seen in game); freeze flags 7 for
-                                        // 241 VSyncs
+#define EVENTCAMONTRIGGER_STARTED 1     // from the switch's row to the record's end; freeze flags 7 for 241 VSyncs. The
+                                        // view on a door in a dark green room, open by the shot 168 VSyncs later, then
+                                        // back on Spike by 248 VSyncs after the switch's row (seen in game)
 // Mechanism_SinkAndHideInit_8013D19C / _Update_8013D210 (entries 21-22) and Mechanism_ModelSwapInit_8013D31C /
 // _Update_8013D3C4 (entries 16-20), TV Tower (bns.082800), seen in room 0x41, all watching TouchSwitch entry 12.
 // The switch was hit with the Stun Club (put in Spike's hand by a RAM write); Spike placed 150 from it in z and 80
 // above the floor (he dropped to it), his facing written toward it before each of three swings. Never hurt.
 #define SINKANDHIDE_WAIT 0              // until the switch read 1
-#define SINKANDHIDE_SINK 1              // 172 VSyncs from the switch's row: both room models 1,548 down, 18 per update
-                                        // (the view on a tiled pool, cyan water in it in the earlier shots and none
-                                        // 138 VSyncs in, seen in game; that the models are the water was not told
-                                        // apart)
-#define SINKANDHIDE_HIDDEN 2            // both models hidden (area mask 0, seen in RAM only) to the record's end
+#define SINKANDHIDE_SINK 1              // 172 VSyncs from the switch's row: both room models 1,530 down by its last
+                                        // row, 18 per update (the view on a tiled pool, cyan water in it in the earlier
+                                        // shots and none 138 VSyncs in, seen in game; that the models are the water
+                                        // was not told apart)
+#define SINKANDHIDE_HIDDEN 2            // both models hidden (area mask 0, seen in RAM only) to the record's end, moved
+                                        // a last 18 (1,548 in all) on the row it was entered
 #define MODELSWAP_WAIT 0                // until the switch read 1
 #define MODELSWAP_SWAPPED 1             // all five from the switch's row to the record's end; the two with no mesh
                                         // hid their models on that row (seen in RAM only; what each change looks like
@@ -978,10 +983,11 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // 11-21), started by TouchSwitch entry 9. The switch was hit with the Stun Club (put in Spike's hand by a RAM write);
 // Spike placed 150 from it in z and 80 above the floor (he dropped to it), his facing written toward it before each
 // of three swings. Never hurt.
-#define PATHMOVER_RUN 1                 // all eleven from the switch's row, 416 VSyncs, flags 2 (running): the two
-                                        // blocks recorded each went 3,712 down along their paths in 39 VSyncs, one from
-                                        // 45 VSyncs after the switch's row and one 200 VSyncs later (seen in RAM only);
-                                        // it ends when the path step reaches unkC * 2 (208), from the code
+#define PATHMOVER_RUN 1                 // all eleven from the switch's row, 416 VSyncs, flags 2 (running): their
+                                        // eleven blocks each went 3,712 down along their paths in 39 VSyncs, one after
+                                        // another 20 VSyncs apart, the first from 44 VSyncs after the switch's row and
+                                        // the last 200 VSyncs later (seen in RAM only); it ends when the path step
+                                        // reaches unkC * 2 (208), from the code
 #define PATHMOVER_STOPPED 2             // flags 1 from then on to the record's end; from the code also the init's state
                                         // when unk14 is 1
 // Mechanism_ShiftSwitchInit_801402A0 / _Update_80140350 (Specter's Factory, bns.078000), seen in room 0x39 (entry

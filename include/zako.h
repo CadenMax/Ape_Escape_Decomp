@@ -550,14 +550,16 @@ extern s8 D_800E78AC_zakoValue2;
 // Clubbed from behind, with its life 16 (Spike's position held 230 behind it along its facing by hand, re-set every
 // 4 to 6 VSyncs; a swing about every 24 to 50 VSyncs, his facing written toward it before each, the club put in his
 // hand by a RAM write): four hits each took 4 life; 100 VSyncs after the fourth (life 0) it entered 6, in each of two
-// runs. In the second, Spike was first held by hand 1,500 above his load point (out of its area) until it had walked
-// back home and read ZAKO_T3C_STATE_AT_HOME, then placed back on the floor: he landed hurt (player state 0x4B, 128
-// VSyncs) and it entered 2; three times, held behind it, he went up to 68 above the floor with it and fell back
-// (player states 0x24 / 0x25) as it was knocked back.
+// runs. In both runs, held behind it, Spike went up to 68 above the floor with it as each hit knocked it back, and
+// after the first three he fell back (player state 0x24, and 0x25 in the second run); after the fourth he was in his
+// swing. In the second, Spike was first held by hand 1,500 above his load point (out of its area, from the code) until
+// it had walked back home and read ZAKO_T3C_STATE_AT_HOME, then placed back on the floor: he landed hurt (player state
+// 0x4B, 128 VSyncs) and 30 VSyncs after the placement it entered 2.
 #define ZAKO_T3C_STATE_COLLAPSE 6       // life 0: staggers in a blue glow (anim 14, 158 VSyncs), then starts to topple
                                         // forward (anim 5) (seen in game); 250 VSyncs in the second run
-#define ZAKO_T3C_STATE_WAKE 2           // 66 VSyncs (anim 4) from Spike entering its area at home: it stood up and
-                                        // raised its sword (seen in game), then ZAKO_T3C_STATE_WALK_OUT
+#define ZAKO_T3C_STATE_WAKE 2           // 66 VSyncs (anim 4), entered at home with Spike in its area (from the code the
+                                        // test): it stood up and raised its sword (seen in game), then
+                                        // ZAKO_T3C_STATE_WALK_OUT
 #define ZAKO_T3C_STATE_BREAK_APART 13   // from the end of ZAKO_T3C_STATE_COLLAPSE: a flash and armour pieces flying,
                                         // gone 137 VSyncs in (seen in game); 182 VSyncs in, room 0x32's OpenPair went
                                         // OPENPAIR_OPENED and its doors opened (roomobj.h). From the code a 90-update
@@ -904,8 +906,9 @@ extern s8 D_800E78AC_zakoValue2;
                                         // the end
 #define ZAKO_T60_STATE_SPAWNED 3        // 234 to 270 VSyncs: a white ghost appeared above it and flew at Spike (seen
                                         // in game); Spike was knocked down (player states 0x1D to 0x21) once in each
-                                        // (what hit him was not recorded); it went ZAKO_T60_STATE_WAIT 58 VSyncs after
-                                        // each knock-down (from the code when the 0x18 re-arms it)
+                                        // (what hit him was not recorded; the last knock-down still running at the
+                                        // record's end); it went ZAKO_T60_STATE_WAIT 58 VSyncs after each knock-down
+                                        // (from the code when the 0x18 re-arms it)
 
 // Type 0x55 of Specter Land (ZakoAI_Type55_Update_8013DCE4 of bns.09C000), room 0x4C slot 0, its monkeySignal written
 // 1 by hand at load (as a monkey entering its node would), Spike left where the scene has him (3,434 from it in x/z),
@@ -1141,11 +1144,12 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x14 of Dark Ruins (ZakoAI_Type14_* of bns.03E000), room 0x0C, a red creature circling its home: 1 -> 2 after
 // one Stun Club hit (the club put in Spike's hand by a RAM write; his position held 220 behind it along its facing by
 // hand, re-set every 10 VSyncs, his facing written toward it before each swing every 30 VSyncs; the third swing hit).
-// Spike was hurt as it exploded (0x1D, then 0x1E to the record's end, the hold keeping him in place).
+// At first the hold point was in the air (player state 0x24 for 19 VSyncs). Spike was hurt as it exploded (0x1D, then
+// 0x1E to the record's end, the hold keeping him in place).
 #define ZAKO_T14_STATE_CIRCLE 1         // circles its home
-#define ZAKO_T14_STATE_EXPLODE 2        // from 16 VSyncs after the hit (life 0, thrown up 364): a white sphere
-                                        // spreading round it, then a "50" and sparkles where it was (seen in
-                                        // game); the state read 2 to the record's end
+#define ZAKO_T14_STATE_EXPLODE 2        // from 16 VSyncs after the hit (life 0, thrown up 364 by then, 368 from that
+                                        // row on): a white sphere spreading round it, then a "50" and sparkles where
+                                        // it was (seen in game); the state read 2 to the record's end
 
 // Type 0x0D of Cryptic Relics (ZakoAI_Type0D_* of bns.042800), room 0x11, behind bars, with Spike placed on a floor
 // 600 from it in z at load (no input): 1 -> 2 -> 1. Its fire knocked him down (0x1D, then 0x1E-0x21). The copies in

@@ -289,9 +289,9 @@ void ZakoAI_Type0F_Update_8013D714(Zako *obj) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-// Mechanism fields as Mechanism_CamOnTriggerInit_8013D950 uses them:
+// Mechanism fields as Mechanism_Room11CamOnTriggerInit_8013D950 uses them:
 //   unk8 (watchEntry): spawn entry whose state 1 starts the event camera
-s32 Mechanism_CamOnTriggerInit_8013D950(Mechanism *e) {
+s32 Mechanism_Room11CamOnTriggerInit_8013D950(Mechanism *e) {
     s32 state;
     Mechanism *trigger;
 
@@ -307,10 +307,10 @@ s32 Mechanism_CamOnTriggerInit_8013D950(Mechanism *e) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_CamOnTriggerUpdate_8013D9A4 uses them:
+// Mechanism fields as Mechanism_Room11CamOnTriggerUpdate_8013D9A4 uses them:
 //   unk8 (watchEntry): spawn entry whose state 1 starts the event camera (< 0 = none)
 //   unkA (eventCam): event camera number + 1
-s32 Mechanism_CamOnTriggerUpdate_8013D9A4(Mechanism *e) {
+s32 Mechanism_Room11CamOnTriggerUpdate_8013D9A4(Mechanism *e) {
     s16 trigIdx;
     s32 state;
     s32 offset;
@@ -817,7 +817,7 @@ MechanismHandler D_8013E8FC[] = {
     { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
     { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
     { Mechanism_CountRiseInit_8008F548, Mechanism_CountRiseUpdate_8008F61C, 0 },
-    { Mechanism_CamOnTriggerInit_8013D950, Mechanism_CamOnTriggerUpdate_8013D9A4, 0 },
+    { Mechanism_Room11CamOnTriggerInit_8013D950, Mechanism_Room11CamOnTriggerUpdate_8013D9A4, 0 },
     { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
     { 0 },
 };
