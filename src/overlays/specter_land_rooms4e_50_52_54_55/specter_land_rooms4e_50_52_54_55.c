@@ -2933,11 +2933,11 @@ s32 Mechanism_EnableOnCrossXInit_80142D9C(Mechanism *self) {
 
     e = &D_800EC410_game.mechanisms[self->unk8];
     if ((e->state == 1) || (Save_ProgressByte_8009648C(0xD) == SAVE_PROGRESS_DONE)) {
-        self->state = 2;
+        self->state = ENABLEONCROSSX_DONE;
         e = &D_800EC410_game.mechanisms[self->unkC];
         e->state = 0;
     } else {
-        self->state = 0;
+        self->state = ENABLEONCROSSX_WAIT;
         e = &D_800EC410_game.mechanisms[self->unkC];
         e->state = 3;
     }
@@ -2955,9 +2955,9 @@ s32 Mechanism_EnableOnCrossXUpdate_80142EA0(Mechanism *self) {
     s32 cam;
     Mechanism *e;
 
-    if ((self->state == 0) && (D_800EC2C4_playerPosX > 0)) {
+    if ((self->state == ENABLEONCROSSX_WAIT) && (D_800EC2C4_playerPosX > 0)) {
         cam = self->unkA;
-        self->state = 2;
+        self->state = ENABLEONCROSSX_DONE;
         self->unk6 = 0;
 
         if (cam > 0) {
@@ -3134,31 +3134,31 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Mechanism *p) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_SwapModelInit_80143600 uses them:
+// Mechanism fields as Mechanism_Room55SwapModelInit_80143600 uses them:
 //   unk8 (watchEntry): spawn entry whose state 1 swaps the model
 //   unkC (model): index into D_800B4E24_roomModels
 //   unkE (mesh): mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
-s32 Mechanism_SwapModelInit_80143600(Mechanism *self) {
+s32 Mechanism_Room55SwapModelInit_80143600(Mechanism *self) {
     Mechanism *e;
 
     e = &D_800EC410_game.mechanisms[self->unk8];
     if (e->state == 1 || Save_ProgressByte_8009648C(0xD) == SAVE_PROGRESS_DONE) {
-        self->state = 2;
+        self->state = ROOM55SWAPMODEL_DONE;
         RoomModel_BindFromTable_80015CE8((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5), self->unkE);
     } else {
-        self->state = 0;
+        self->state = ROOM55SWAPMODEL_WAIT;
     }
 
     return 0;
 }
 
-// Mechanism fields as Mechanism_SwapModelUpdate_8014369C uses them:
+// Mechanism fields as Mechanism_Room55SwapModelUpdate_8014369C uses them:
 //   unk6 (timer): countdown from 300 after the swap: the BGM starts at 90 and SE 0xB9 fades below it
 //   unk8 (watchEntry): spawn entry whose state 1 swaps the model
 //   unkC (model): index into D_800B4E24_roomModels
 //   unkE (mesh): mesh bound to the model (RoomModel_BindFromTable_80015CE8 second argument, an index into Game.modelTable)
 //   unk14 (loopSE): handle of loop SE 0xB9
-s32 Mechanism_SwapModelUpdate_8014369C(Mechanism *self) {
+s32 Mechanism_Room55SwapModelUpdate_8014369C(Mechanism *self) {
     Mechanism *e;
     s32 trig;
     s16 timer;
@@ -3166,7 +3166,7 @@ s32 Mechanism_SwapModelUpdate_8014369C(Mechanism *self) {
 
     state = self->state;
     switch (state) {
-    case 0:
+    case ROOM55SWAPMODEL_WAIT:
         e = D_800EC410_game.mechanisms + self->unk8;
         trig = e->state;
         if (trig == 1) {
@@ -3177,20 +3177,20 @@ s32 Mechanism_SwapModelUpdate_8014369C(Mechanism *self) {
             self->unk14 = Sound_PlayLooped_800879B8(0, 0xB9);
         }
         break;
-    case 1:
+    case ROOM55SWAPMODEL_COUNTDOWN:
         timer = self->unk6 - 1;
         self->unk6 = timer;
 
         if (timer < 0) {
             Sound_StopSE_80088144(0xB9, self->unk14);
-            self->state = 2;
+            self->state = ROOM55SWAPMODEL_DONE;
         } else if (timer == 0x5A) {
             Sound_StartBGM_80087534();
         } else if (timer < 0x5A) {
             Sound_ScaleSEVolume_80087C7C(0xB9, self->unk14, timer, 0x5A);
         }
         break;
-    case 2:
+    case ROOM55SWAPMODEL_DONE:
         break;
     }
 
@@ -3408,10 +3408,10 @@ s32 Mechanism_FinishOnTriggerUpdate_80143D94(Mechanism *self) {
     Mechanism *actor = self;
     Mechanism *e;
 
-    if (actor->state == 0) {
+    if (actor->state == FINISHONTRIGGER_WAIT) {
         e = D_800EC410_game.mechanisms + actor->unkC;
         if (e->state == 1) {
-            actor->state = 5;
+            actor->state = FINISHONTRIGGER_DONE;
         }
     }
 

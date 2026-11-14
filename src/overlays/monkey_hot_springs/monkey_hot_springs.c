@@ -1,5 +1,5 @@
 // monkey_hot_springs.c: Monkey Hot Springs' room code: its enemies and mechanisms, 0x8013D000-0x80141008,
-// ZakoAI_Type09_HitEffect_8013D000 .. Mechanism_AmbientSEUpdate_80140F94 in address order (57 functions). One of
+// ZakoAI_Type09_HitEffect_8013D000 .. Mechanism_RandomSEUpdate_80140F94 in address order (57 functions). One of
 // the developers' original files, recovered from the link layout: it opens the overlay, at its load address; it runs
 // to the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned
 // here, so only 8 of its function starts could begin an object unseen (16-aligned, no padding before them); the
@@ -1424,13 +1424,13 @@ void ZakoAI_Type13_Update_80140348(Zako *z) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-s32 Mechanism_FallingFloorInit_801406E0(Mechanism *e) {
+s32 Mechanism_Room21FallingFloorInit_801406E0(Mechanism *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
     obj->baseY = obj->y;
-    e->state = FALLINGFLOOR_WAIT;
+    e->state = ROOM21FALLINGFLOOR_WAIT;
     e->unk6 = 0;
     return 0;
 }
@@ -1441,12 +1441,12 @@ s32 Mechanism_FallingFloorInit_801406E0(Mechanism *e) {
 // from a saved state of room 0x21) sit in the room that has the letter at PAL .bin 0x2B9AF5 / 0x2B9B42 ("a bridge made of
 // ice ahead ... before the ice breaks under your feet"; message 62 = room 0x21's MessageObj entry 24); these entries
 // are that bridge: ice blocks over the water that drop away under Spike (seen in game).
-// Mechanism fields as Mechanism_FallingFloorUpdate_80140730 uses them:
+// Mechanism fields as Mechanism_Room21FallingFloorUpdate_80140730 uses them:
 //   unk8 (delayFrames): state 1 (stood on) lasts delayFrames + 1 frames before the drop
 //   unkA (fallAccel): added to the fall speed (unk6) per frame
 //   unkC (fallEndSpeed): state 2 ends once the per-frame drop unk6 (added to y each frame) passes this: collision off (flags bit 15), y back to baseY, model areaMask 0
 //   unkE (resetDist): the floor re-arms (state 0) once the player is farther than this from it (SquareRoot0 of the squared 3D distance)
-s32 Mechanism_FallingFloorUpdate_80140730(Mechanism *ctrl) {
+s32 Mechanism_Room21FallingFloorUpdate_80140730(Mechanism *ctrl) {
     RoomObj *o = &D_800EC410_game.roomObjs[ctrl->roomObj];
     s32 dx, dy, dz;
     s32 d;
@@ -1455,24 +1455,24 @@ s32 Mechanism_FallingFloorUpdate_80140730(Mechanism *ctrl) {
     u8 unused[8];
 
     switch (ctrl->state) {
-    case FALLINGFLOOR_WAIT:
+    case ROOM21FALLINGFLOOR_WAIT:
         if (D_800EC2F8_playerFloorObj == ctrl->roomObj) {
-            ctrl->state = FALLINGFLOOR_STOOD_ON;
+            ctrl->state = ROOM21FALLINGFLOOR_STOOD_ON;
             ctrl->unk6 = 0;
         }
         break;
-    case FALLINGFLOOR_STOOD_ON:
+    case ROOM21FALLINGFLOOR_STOOD_ON:
         ctrl->unk6++;
         if (ctrl->unk8 < ctrl->unk6) {
-            ctrl->state = FALLINGFLOOR_FALL;
+            ctrl->state = ROOM21FALLINGFLOOR_FALL;
             ctrl->unk6 = 0;
             Sound_PlaySEAt_80087AF8(0xB1, (Vec3u *)o);
         }
         break;
-    case FALLINGFLOOR_FALL:
+    case ROOM21FALLINGFLOOR_FALL:
         ctrl->unk6 += ctrl->unkA;
         if (ctrl->unkC < ctrl->unk6) {
-            ctrl->state = FALLINGFLOOR_GONE;
+            ctrl->state = ROOM21FALLINGFLOOR_GONE;
             ctrl->unk6 = 0;
             o->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             v = o->baseY;
@@ -1490,13 +1490,13 @@ s32 Mechanism_FallingFloorUpdate_80140730(Mechanism *ctrl) {
             }
         }
         break;
-    case FALLINGFLOOR_GONE:
+    case ROOM21FALLINGFLOOR_GONE:
         dx = D_800EC2A0_player.posX - o->x;
         dy = D_800EC2A0_player.posY - o->y;
         dz = D_800EC2A0_player.posZ - o->z;
         d = SquareRoot0(dx * dx + dy * dy + dz * dz);
         if (ctrl->unkE < d) {
-            ctrl->state = FALLINGFLOOR_WAIT;
+            ctrl->state = ROOM21FALLINGFLOOR_WAIT;
             ctrl->unk6 = 0;
             o->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
 
@@ -1655,7 +1655,7 @@ s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
 }
 
 // Runs from the room 0x23 table entry whose init is the empty Mechanism_EmptyInit_80090F90.
-s32 Mechanism_AmbientSEUpdate_80140F94(s32 ent) {
+s32 Mechanism_RandomSEUpdate_80140F94(s32 ent) {
     u32 rnd;
 
     if (D_800EC410_game.frame % 10 == 0) {
@@ -1677,7 +1677,7 @@ s32 Mechanism_AmbientSEUpdate_80140F94(s32 ent) {
 
 // Room 0x21 (D_800AF948_mechanismTables).
 MechanismHandler D_80141240[] = {
-    { Mechanism_FallingFloorInit_801406E0, Mechanism_FallingFloorUpdate_80140730, 0 },
+    { Mechanism_Room21FallingFloorInit_801406E0, Mechanism_Room21FallingFloorUpdate_80140730, 0 },
     { Mechanism_GeyserInit_80140968, Mechanism_GeyserUpdate_801409B0, 0 },
     { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
     { 0 },
@@ -1696,7 +1696,7 @@ MechanismHandler D_80141288[] = {
     { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
     { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
     { TouchSwitch_Init_80090450, TouchSwitch_Update_800905E0, 0 },
-    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, (s32 (*)(Mechanism *))Mechanism_AmbientSEUpdate_80140F94, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, (s32 (*)(Mechanism *))Mechanism_RandomSEUpdate_80140F94, 0 },
     { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
     { 0 },
 };

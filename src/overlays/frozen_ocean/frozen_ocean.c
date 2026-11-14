@@ -165,7 +165,7 @@ u8 D_80140A74_type38LandRings[] = {
 ChunkParams D_80140AC8_type23Chunks[1] = { { 16, 63, 31, 176, 0x3C77, 24, 1077936128 } };
 extern Wind D_80141B38_snowWind;
 extern Drop D_80141408_snowFlakes[];
-s16 D_80141B3C_countMoveSe;
+s16 D_80141B3C_room1DCountMoveSe;
 
 // Stage camera motion hook at 0x8013D000 (D_800AF220_camMotionHooks entries 1/4/5/6/10/12, run by Camera_CallMotionHook_8004D8A0 when a camera script sets motionHook): eases the target 0x190 above Spike and the eye 0x400 above him, behind the aim point (Camera_GetAimPoint_8004B914) rotated by 0x111.
 void FrozenOcean_CameraHook_8013D000(MyActor *cam) {
@@ -1417,24 +1417,24 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(MechanismList *c) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_CountMoveInit_80140048 uses them:
+// Mechanism fields as Mechanism_Room1DCountMoveInit_80140048 uses them:
 //   state: zeroed at init
 //   unk6 (holdTimer): frames left holding at threshold (state 1); state 2 when < 0
 //   unk8 (watchEntry): spawn entry whose count the platform's level follows (-1 = none, count 0)
 //   unkA (threshold): count at which the level stops and holds; Init writes it into the watched entry's unk6
 //   unk12 (level): current level (follows the watched count, clamped to threshold, 0 = rest)
 //   unk14 (restY): the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
-s32 Mechanism_CountMoveInit_80140048(Mechanism *self) {
+s32 Mechanism_Room1DCountMoveInit_80140048(Mechanism *self) {
     RoomObj *obj;
     Mechanism *e;
     s32 idx;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     obj->phase = 0;
-    self->state = COUNTMOVE_FOLLOW;
+    self->state = ROOM1DCOUNTMOVE_FOLLOW;
     self->unk6 = 0;
     self->unk12 = 0;
-    D_80141B3C_countMoveSe = -1;
+    D_80141B3C_room1DCountMoveSe = -1;
     self->unk14 = obj->y;
     idx = self->unk8;
     if (idx >= 0) {
@@ -1445,7 +1445,7 @@ s32 Mechanism_CountMoveInit_80140048(Mechanism *self) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_CountMoveUpdate_801400C4 uses them:
+// Mechanism fields as Mechanism_Room1DCountMoveUpdate_801400C4 uses them:
 //   state: 0 follow the count, 1 hold at threshold, 2 level decays toward the count / 0
 //   unk6 (holdTimer): frames left holding at threshold (state 1); state 2 when < 0
 //   unk8 (watchEntry): spawn entry whose count the platform's level follows (-1 = none, count 0)
@@ -1456,7 +1456,7 @@ s32 Mechanism_CountMoveInit_80140048(Mechanism *self) {
 //   unk12 (level): current level (follows the watched count, clamped to threshold, 0 = rest)
 //   unk14 (restY): the room object's y at init; y = restY + levelStepY * level, so the y at level 0 (state 2 decays level to 0)
 //   unk16 (carryEntry): spawn entry whose model moves with the platform (-1 = none): that entry's model (its unkC) gets posY = its unk8 + levelStepY * level; Mechanism_Room1DSpinBarInit stores its model's posY in unk8 and its model in unkC, the layout read here; in room 0x1D entry 6 (platform object 33, model 73) carries entry 5, the SpinBar (model 74), and entries 7 / 8 carry nothing (seen in game)
-s32 Mechanism_CountMoveUpdate_801400C4(Mechanism *p) {
+s32 Mechanism_Room1DCountMoveUpdate_801400C4(Mechanism *p) {
     RoomObj *sp;
     Mechanism *ep;
     s32 val;
@@ -1472,11 +1472,11 @@ s32 Mechanism_CountMoveUpdate_801400C4(Mechanism *p) {
     }
 
     switch (p->state) {
-    case COUNTMOVE_FOLLOW:
+    case ROOM1DCOUNTMOVE_FOLLOW:
         t = p->unk12;
 
         if (val < p->unk12) {
-            p->state = COUNTMOVE_RETURN;
+            p->state = ROOM1DCOUNTMOVE_RETURN;
             p->unk12 = t - p->unkE;
         } else {
             p->unk12 = val;
@@ -1486,45 +1486,45 @@ s32 Mechanism_CountMoveUpdate_801400C4(Mechanism *p) {
             }
 
             p->unk12 = p->unkA;
-            p->state = COUNTMOVE_HELD;
+            p->state = ROOM1DCOUNTMOVE_HELD;
             p->unk6 = p->unkC;
         }
         break;
-    case COUNTMOVE_HELD:
+    case ROOM1DCOUNTMOVE_HELD:
         p->unk6--;
         if (p->unk6 < 0) {
-            p->state = COUNTMOVE_RETURN;
+            p->state = ROOM1DCOUNTMOVE_RETURN;
         }
         break;
-    case COUNTMOVE_RETURN:
+    case ROOM1DCOUNTMOVE_RETURN:
         p->unk12 -= p->unkE;
         if (p->unk12 < val) {
             p->unk12 = val;
 
             if (val < p->unkA) {
-                p->state = COUNTMOVE_FOLLOW;
+                p->state = ROOM1DCOUNTMOVE_FOLLOW;
                 break;
             }
 
             p->unk12 = p->unkA;
-            p->state = COUNTMOVE_HELD;
+            p->state = ROOM1DCOUNTMOVE_HELD;
             p->unk6 = p->unkC;
         } else if (p->unk12 < 0) {
             p->unk12 = 0;
-            p->state = COUNTMOVE_FOLLOW;
+            p->state = ROOM1DCOUNTMOVE_FOLLOW;
         }
         break;
     }
 
     if (p->unk12 > 0) {
-        if (D_80141B3C_countMoveSe < 0) {
-            D_80141B3C_countMoveSe = Sound_PlayLooped_800879B8(1, 0x7F);
+        if (D_80141B3C_room1DCountMoveSe < 0) {
+            D_80141B3C_room1DCountMoveSe = Sound_PlayLooped_800879B8(1, 0x7F);
         } else {
-            Sound_SetSEPosVolume_80087C0C(0x7F, D_80141B3C_countMoveSe, 0x2000, sp);
+            Sound_SetSEPosVolume_80087C0C(0x7F, D_80141B3C_room1DCountMoveSe, 0x2000, sp);
         }
-    } else if (D_80141B3C_countMoveSe >= 0) {
-        Sound_StopSE_80088144(0x7F, D_80141B3C_countMoveSe);
-        D_80141B3C_countMoveSe = -1;
+    } else if (D_80141B3C_room1DCountMoveSe >= 0) {
+        Sound_StopSE_80088144(0x7F, D_80141B3C_room1DCountMoveSe);
+        D_80141B3C_room1DCountMoveSe = -1;
     }
 
     sp->y = p->unk14 + p->unk10 * p->unk12;
@@ -1550,7 +1550,7 @@ s32 Mechanism_CountMoveUpdate_801400C4(Mechanism *p) {
 // Mechanism fields as Mechanism_Room1DSpinBarInit_8014039C uses them:
 //   state: 0 spinning, 1 broken
 //   unk6 (angle): bar angle (4096 = 360 deg), + speed per frame, wrapped to 0..0x1000
-//   unk8 (initY): the model's posY at init; Room1DSpinBar never reads it (Mechanism_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
+//   unk8 (initY): the model's posY at init; Room1DSpinBar never reads it (Mechanism_Room1DCountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
 //   unkA (speed): angle step per frame; 0 = stopped (breaks into debris); wound down by the HitBreak entry
 //   unkC (model): index into D_800B4E24_roomModels (the bar's model); < 0 = no update
 //   unk14 (loopSEB1): Sound_PlayLooped handle of the SE 0xB1 loop (holds 0 when the bar starts stopped: Init copies speed here first)
@@ -1588,7 +1588,7 @@ s32 Mechanism_Room1DSpinBarInit_8014039C(Mechanism *self) {
 // blade on a hub around the column that slows and breaks apart once the machine breaks (seen in game). Its bar hits Spike through Collision_Set(6, ...).
 // Mechanism fields as Mechanism_Room1DSpinBarUpdate_80140484 uses them:
 //   unk6 (angle): bar angle (4096 = 360 deg), + speed per frame, wrapped to 0..0x1000
-//   unk8 (initY): the model's posY at init; Room1DSpinBar never reads it (Mechanism_CountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
+//   unk8 (initY): the model's posY at init; Room1DSpinBar never reads it (Mechanism_Room1DCountMoveUpdate_801400C4 reads an entry's unk8 as the base y of the model it carries)
 //   unkA (speed): angle step per frame; 0 = stopped (breaks into debris); wound down by the HitBreak entry
 //   unkC (model): index into D_800B4E24_roomModels (the bar's model); < 0 = no update
 //   unkE (hitRadius): hit when Spike's perpendicular XZ distance from the bar's line is below this; also the hit shape's radius

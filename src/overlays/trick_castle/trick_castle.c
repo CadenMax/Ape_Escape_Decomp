@@ -239,7 +239,7 @@ typedef struct Cmd {
     s16 axis;                           // 0 x, 1 z, else y
 } Cmd;
 
-typedef struct WobbleOnHitUpdateActor {
+typedef struct Room33WobbleOnHitUpdateActor {
     s16 unk0;
     s16 state;
     s16 idx;
@@ -248,7 +248,7 @@ typedef struct WobbleOnHitUpdateActor {
     s16 unkA;                           // used both as the wobble length in frames (timer start and divisor, :40/:55) and as the first room model index (rotated by +angle, :60-65)
     s16 model2;                         // room model wobbled the opposite way (-angle), < 0 = none
     s16 unkE;
-} WobbleOnHitUpdateActor;
+} Room33WobbleOnHitUpdateActor;
 
 typedef struct { s16 v; } S16w;
 
@@ -3137,18 +3137,18 @@ s32 Mechanism_StartOnStepUpdate_80143B8C(Mechanism *self) {
     return 0;
 }
 
-// RoomObj fields as Mechanism_CountGrowInit_80143BF8, Mechanism_CountGrowUpdate_80143CC0 and TrickCastle_CountGrowApply_80143E94 use them:
+// RoomObj fields as Mechanism_Room33CountGrowInit_80143BF8, Mechanism_Room33CountGrowUpdate_80143CC0 and TrickCastle_CountGrowApply_80143E94 use them:
 //   unk32 (baseSizeX): sizeX at scale 1 (Mechanism_CountGrowInit copies sizeX here)
 //   unk34 (baseSizeY): sizeY at scale 1
 //   unk36 (baseSizeZ): sizeZ at scale 1
-s32 Mechanism_CountGrowInit_80143BF8(Mechanism *e) {
+s32 Mechanism_Room33CountGrowInit_80143BF8(Mechanism *e) {
     RoomObj *obj;
     Mechanism *target;
     s16 targetIdx;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-    e->state = COUNTGROW_FOLLOW;
+    e->state = ROOM33COUNTGROW_FOLLOW;
     e->unk12 = 0;
     e->unk14 = -1;
     e->unk6 = e->unk10;
@@ -3168,7 +3168,7 @@ s32 Mechanism_CountGrowInit_80143BF8(Mechanism *e) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_CountGrowUpdate_80143CC0 uses them:
+// Mechanism fields as Mechanism_Room33CountGrowUpdate_80143CC0 uses them:
 //   unk6 (scale): current scale, 0x1000 = full size; passed to the apply function
 //   unk8 (axis): 0 scales x (sizeX), 1 z (sizeZ), else y (sizeY)
 //   unkA (countEntry): spawn entry whose count drives the scale (< 0 = use the count argument)
@@ -3177,7 +3177,7 @@ s32 Mechanism_CountGrowInit_80143BF8(Mechanism *e) {
 //   unk10 (scaleMin): smallest (rest) scale; the loop SE runs while scale != scaleMin
 //   unk12 (timer): hold countdown in state 1
 //   unk14 (loopSE): handle of loop SE 0x7F, -1 = none
-s32 Mechanism_CountGrowUpdate_80143CC0(Mechanism *self, s32 count) {
+s32 Mechanism_Room33CountGrowUpdate_80143CC0(Mechanism *self, s32 count) {
     s32 cur;
     RoomObj *obj;
     Mechanism *ent;
@@ -3191,32 +3191,32 @@ s32 Mechanism_CountGrowUpdate_80143CC0(Mechanism *self, s32 count) {
     }
 
     switch (self->state) {
-    case COUNTGROW_FOLLOW:
+    case ROOM33COUNTGROW_FOLLOW:
         if (cur < self->unk6) {
-            self->state = COUNTGROW_RETURN;
+            self->state = ROOM33COUNTGROW_RETURN;
         } else {
             self->unk6 = cur;
 
             if (cur >= 0x1000) {
                 self->unk6 = 0x1000;
-                self->state = COUNTGROW_HELD;
+                self->state = ROOM33COUNTGROW_HELD;
                 self->unk12 = self->unkC;
             }
         }
         break;
-    case COUNTGROW_HELD:
+    case ROOM33COUNTGROW_HELD:
         if (--self->unk12 < 0) {
-            self->state = COUNTGROW_RETURN;
+            self->state = ROOM33COUNTGROW_RETURN;
         }
         break;
-    case COUNTGROW_RETURN:
+    case ROOM33COUNTGROW_RETURN:
         self->unk6 -= self->unkE;
         if (self->unk6 < cur) {
             self->unk6 = cur;
-            self->state = COUNTGROW_FOLLOW;
+            self->state = ROOM33COUNTGROW_FOLLOW;
         } else if (self->unk6 < self->unk10) {
             self->unk6 = self->unk10;
-            self->state = COUNTGROW_FOLLOW;
+            self->state = ROOM33COUNTGROW_FOLLOW;
         }
         break;
     }
@@ -3272,7 +3272,7 @@ s32 TrickCastle_CountGrowApply_80143E94(RoomObj *obj, Cmd *cmd) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-s32 Mechanism_WobbleOnHitUpdate_80143FA8(WobbleOnHitUpdateActor *self) {
+s32 Mechanism_Room33WobbleOnHitUpdate_80143FA8(Room33WobbleOnHitUpdateActor *self) {
     MATRIX mtx;
     SVECTOR rot;
     RoomObj *obj;
@@ -3283,19 +3283,19 @@ s32 Mechanism_WobbleOnHitUpdate_80143FA8(WobbleOnHitUpdateActor *self) {
     obj = &D_800EC410_game.roomObjs[self->idx];
 
     switch (self->state) {
-    case 0:
+    case ROOM33WOBBLEONHIT_STILL:
         if (obj->contact >= 0) {
-            self->state = 1;
+            self->state = ROOM33WOBBLEONHIT_WOBBLE;
             self->timer = self->unkA;
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             Zako_TriggerGenerator_80052D0C(1);
             Sound_PlaySEAt_80087AF8(0xAF, (Vec3u *)obj);
         }
         break;
-    case 1:
+    case ROOM33WOBBLEONHIT_WOBBLE:
         self->timer = self->timer - 1;
         if (self->timer < 0) {
-            self->state = 0;
+            self->state = ROOM33WOBBLEONHIT_STILL;
             self->timer = 0;
         }
 

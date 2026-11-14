@@ -293,17 +293,24 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define FLOORSWITCH_UP 0                // at load, and again after Spike leaves it (3 VSyncs later, one sample)
 #define FLOORSWITCH_PRESSED 1           // while Spike stands on it; the code triggers entry unkC and swaps the mesh on each
                                         // change
-// Mechanism_FallingFloorUpdate_80140D4C (Dark Ruins, bns.03E000) and Mechanism_FallingFloorUpdate_80140730 (Monkey Hot
-// Springs, bns.056000, the ice bridge of room 0x21), seen with Spike placed on the floors. A Dark Ruins floor with
-// unk10 1 (the kind that sinks into water, from the code) goes through the same values: 1 while he stands on it, 2 as
-// it sinks, then 3 held at y -512 with its room object flags 0x1 (no collision-off, from the code) and Spike in the
-// water.
-#define FALLINGFLOOR_WAIT 0             // at load, and again once Spike is farther than its unkE (the code's re-arm
-                                        // distance)
+// Mechanism_FallingFloorUpdate_80140D4C (Dark Ruins, bns.03E000), seen with Spike placed on the floors, cookies held
+// at 5, no input. A floor with unk10 1 (the kind that sinks into water, from the code) goes through the same values:
+// 1 while he stands on it, 2 as it sinks, then 3 held at y -512 with its room object flags 0x1 (no collision-off, from
+// the code) and Spike in the water. From the code it also starts when a monkey stands on it. Monkey Hot Springs'
+// falling floor is other code (ROOM21FALLINGFLOOR_* below).
+#define FALLINGFLOOR_WAIT 0             // at load; from the code again once Spike is farther than its unkE
 #define FALLINGFLOOR_STOOD_ON 1         // Spike on it (its unk8 + 1 game updates, from the code)
-#define FALLINGFLOOR_FALL 2             // falling (y grows downward; a gap in the ice bridge and a block below it on
-                                        // screen)
+#define FALLINGFLOOR_FALL 2             // falling (y grows downward)
 #define FALLINGFLOOR_GONE 3             // collision off (flags 0x8001), y back to its base
+// Mechanism_Room21FallingFloorUpdate_80140730 (Monkey Hot Springs room 0x21, the ice bridge, bns.056000), seen with
+// Spike placed on the floors, cookies held at 5, no input. Other code than Dark Ruins' FallingFloor: from the code it
+// starts on Spike only, has no sinking kind and plays SE 0xB1 as it starts to fall.
+#define ROOM21FALLINGFLOOR_WAIT 0       // at load, and again once Spike was farther than its unkE (the code's re-arm
+                                        // distance)
+#define ROOM21FALLINGFLOOR_STOOD_ON 1   // Spike on it (its unk8 + 1 game updates, from the code)
+#define ROOM21FALLINGFLOOR_FALL 2       // falling (y grows downward; a gap in the ice bridge and a block below it on
+                                        // screen)
+#define ROOM21FALLINGFLOOR_GONE 3       // collision off (from the code), y back to its base
 // The type-1 entries (the ones that move when an actor is in their unkE/unk10 area, from the code) of three door
 // pairs, SwingDoor_Init_8008E6A0 / _Update_8008E9EC, RiseOnActor_Init_8008F040 / _Update_8008F19C and
 // SlideDoor_Init_8008F800 / _Update_8008F9B4 (main EXE; all three use the same numbers, from the code), seen with Spike
@@ -600,35 +607,54 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define SLIDEX_SLIDE 1                  // counter 0 -> 1536, 16 per game update, 194 VSyncs
 #define SLIDEX_DONE 2                   // stays at the end; from the code also the init's state when the watched entry
                                         // is already set
-// Mechanism_CountMoveInit_80140048 / _Update_801400C4 (Frozen Ocean, bns.04B800, room 0x1D entries 6-8) and
-// Mechanism_CountMoveInit_80140CDC / _Update_80140D60 (Specter's Factory, bns.07D000, room 0x3B entries 9-11), the
-// same steps, seen with Stun Club swings at the cogwheel each watches (the TouchTurner entry 1 / entry 8; the club put
-// in Spike's hand by a RAM write, Spike placed beside it and turned to face it by a RAM write before each swing). unk12
-// is the level; y = rest y + level in both rooms (from the code rest y + unk10 * level, and unk10 is 1 there; y grows
-// down): both rooms' platforms went down, room 0x1D's out of the shot and back up (seen in game), room 0x3B's in RAM
-// only.
-#define COUNTMOVE_FOLLOW 0              // the level follows the cogwheel's count, up to its cap (2,048 in room 0x1D,
-                                        // 2,816 in 0x3B); at rest again after COUNTMOVE_RETURN
-#define COUNTMOVE_HELD 1                // at the cap: 122 VSyncs (room 0x1D, three times) and 182 (0x3B, twice), from
-                                        // the code its unkC timer; while the swings kept the count at the cap, 2 VSyncs
-                                        // of COUNTMOVE_RETURN came between the holds
-#define COUNTMOVE_RETURN 2              // goes back 6 per game update: 684 VSyncs (0x1D) and 940 (0x3B) to rest; also 4
-                                        // to 8 VSyncs each time the count fell between swings
+// Mechanism_CountMoveInit_80140CDC / _Update_80140D60 (Specter's Factory, bns.07D000, room 0x3B entries 9-11), seen
+// with Stun Club swings at the cogwheel it watches (entry 8; the club put in Spike's hand by a RAM write, Spike placed
+// beside it and turned to face it by a RAM write before each swing, cookies held at 5). unk12 is the level; from the
+// code y = rest y + unk10 * level, and unk10 is 1 there (y grows down): the platforms went down 2,816 and back, seen in
+// RAM only. Frozen Ocean's CountMove is other code (ROOM1DCOUNTMOVE_* below).
+#define COUNTMOVE_FOLLOW 0              // the level follows the cogwheel's count, up to its cap (2,816); at rest again
+                                        // after COUNTMOVE_RETURN
+#define COUNTMOVE_HELD 1                // at the cap: 182 VSyncs (twice), from the code its unkC timer; while the
+                                        // swings kept the count at the cap, 2 VSyncs of COUNTMOVE_RETURN came between
+                                        // the holds
+#define COUNTMOVE_RETURN 2              // goes back 6 per game update: 940 VSyncs to rest; also 4 to 8 VSyncs each time
+                                        // the count fell between swings
+// Mechanism_Room1DCountMoveInit_80140048 / _Update_801400C4 (Frozen Ocean room 0x1D entries 6-8, bns.04B800), seen
+// with Stun Club swings at the cogwheel it watches (entry 1; the club put in Spike's hand by a RAM write, Spike placed
+// beside it and turned to face it by a RAM write before each swing, cookies held at 5, the camera held). Other code
+// than Specter's Factory's CountMove: from the code it also moves the room model that entry unk16's unkC names, and
+// keeps its loop SE in a global. unk12 is the level; y = rest y + unk10 * level (from the code; unk10 is 1 there, y
+// grows down): the platforms went down out of the shot and back up (seen in game).
+#define ROOM1DCOUNTMOVE_FOLLOW 0        // the level follows the cogwheel's count, up to its cap (2,048); at rest again
+                                        // after ROOM1DCOUNTMOVE_RETURN
+#define ROOM1DCOUNTMOVE_HELD 1          // at the cap: 122 VSyncs (three times), from the code its unkC timer; while the
+                                        // swings kept the count at the cap, 2 VSyncs of ROOM1DCOUNTMOVE_RETURN came
+                                        // between the holds
+#define ROOM1DCOUNTMOVE_RETURN 2        // goes back 6 per game update: 684 VSyncs to rest; also 4 to 8 VSyncs each time
+                                        // the count fell between swings
 // Mechanism_CountGrowInit_80140224 / _Update_801402C0 (The Great Wall, bns.05D800, room 0x2B entries 9-10, watching
-// the cogwheel entry 7) and Mechanism_CountGrowInit_80143BF8 / _Update_80143CC0 (Trick Castle, bns.062800, room 0x33
-// entry 1, watching entry 0), the same steps, seen with Stun Club swings at the cogwheel (the club put in Spike's hand
-// by a RAM write, Spike placed beside it and turned to face it by a RAM write before each swing; in room 0x33 his
-// position held there by a RAM hold). The scale follows the count up to 4096 (from the code the box's full size).
-// Room 0x2B's in RAM only (from the code it grows along x); room 0x33's is a stone pillar beside the path that grew
-// up, 896 -> 3,584 high, and shrank again (seen in game).
-#define COUNTGROW_FOLLOW 0              // the scale follows the count; at rest room 0x33's switched between this and
-                                        // COUNTGROW_RETURN every 2 VSyncs (it read COUNTGROW_RETURN at load)
-#define COUNTGROW_HELD 1                // at 4096: 122 VSyncs (0x2B, once) and 62 (0x33, four times, with 2 VSyncs of
-                                        // COUNTGROW_RETURN and 2 of COUNTGROW_FOLLOW between them while the swings kept
-                                        // the count at 4096)
-#define COUNTGROW_RETURN 2              // shrinks back, 16 per game update in 0x2B (514 VSyncs to 0) and 6 in 0x33
-                                        // (4096 -> 1744 when the record ended, 786 VSyncs); also 4 to 8 VSyncs each
+// the cogwheel entry 7), seen with Stun Club swings at the cogwheel (the club put in Spike's hand by a RAM write, Spike
+// placed beside it and turned to face it by a RAM write before each swing, cookies held at 5). The scale follows the
+// count up to 4096 (from the code the box's full size); seen in RAM only (from the code it grows along x). Trick
+// Castle's CountGrow is other code (ROOM33COUNTGROW_* below).
+#define COUNTGROW_FOLLOW 0              // the scale follows the count; at rest after COUNTGROW_RETURN
+#define COUNTGROW_HELD 1                // at 4096: 122 VSyncs (once)
+#define COUNTGROW_RETURN 2              // shrinks back, 16 per game update (514 VSyncs to 0); also 4 to 8 VSyncs each
                                         // time the count fell between swings
+// Mechanism_Room33CountGrowInit_80143BF8 / _Update_80143CC0 (Trick Castle room 0x33 entry 1, watching entry 0,
+// bns.062800), seen with Stun Club swings at the cogwheel (the club put in Spike's hand by a RAM write, Spike placed
+// beside it, his position held there by a RAM hold, and turned to face it by a RAM write before each swing; cookies
+// held at 5, the camera held). Other code than The Great Wall's CountGrow: from the code its scale rests at a smallest
+// value (unk10) instead of 0, its return always ends in ROOM33COUNTGROW_FOLLOW, and the count may come as an argument.
+// A stone pillar beside the path grew up, 896 -> 3,584 high, and shrank again (seen in game).
+#define ROOM33COUNTGROW_FOLLOW 0        // the scale follows the count; at rest it switched between this and
+                                        // ROOM33COUNTGROW_RETURN every 2 VSyncs (it read ROOM33COUNTGROW_RETURN at
+                                        // load)
+#define ROOM33COUNTGROW_HELD 1          // at 4096: 62 VSyncs (four times, with 2 VSyncs of ROOM33COUNTGROW_RETURN and
+                                        // 2 of ROOM33COUNTGROW_FOLLOW between them while the swings kept the count at
+                                        // 4096)
+#define ROOM33COUNTGROW_RETURN 2        // shrinks back, 6 per game update (4096 -> 1744 when the record ended, 786
+                                        // VSyncs); also 4 to 8 VSyncs each time the count fell between swings
 // Mechanism_CountStretchInit_8014143C / _Update_8014153C (Specter Land, bns.0A3000, room 0x54 entries 1-2, watching
 // the cogwheel entry 0), seen with Stun Club swings at the cogwheel (the club put in Spike's hand by a RAM write,
 // Spike placed beside it and turned to face it by a RAM write before each swing). Seen in RAM only: unk12, 1024 at rest
@@ -1220,6 +1246,57 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // room object's collision was back on, its model shown (area mask 0xFFFF) and
                                         // the state BREAKAWAY_DONE (seen in RAM only)
 #define BREAKAWAY_DONE 3                // to the record's end in both runs
+// Mechanism_Room55SwapModelInit_80143600 / _Update_8014369C (Specter Land room 0x55, bns.0A3000), entries 9-14, each
+// watching TouchSwitch entry 1. The saved scene has story byte 13 at 5, so the init leaves them in
+// ROOM55SWAPMODEL_DONE; their states were written 0 by hand. The Stun Club was put in Spike's hand by a RAM write; he
+// was placed 150 from the switch in x (he dropped 80 to the floor) and turned to face it by a RAM write before each of
+// three swings, the first of which hit; cookies held at 5, the camera held. Never hurt. From the code, entering
+// ROOM55SWAPMODEL_COUNTDOWN binds a model to another mesh and starts loop SE 0xB9 for 300 game updates, fading it over
+// the last 90 with the BGM started at 90; here the models already had those meshes (the init's done path), so no change
+// showed, and the shots show only a red panel behind a grey lattice frame turning blue between the shots before and
+// after the hit.
+#define ROOM55SWAPMODEL_WAIT 0          // written by hand: held until the switch read 1, 61 VSyncs
+#define ROOM55SWAPMODEL_COUNTDOWN 1     // on the switch's row: 602 VSyncs, its timer (unk6) 300 down to 0, one per game
+                                        // update (seen in RAM only)
+#define ROOM55SWAPMODEL_DONE 2          // on the row the timer read -1, to the record's end; also the init's state when
+                                        // the switch is already set or story byte 13 is 5 (from the code)
+// Mechanism_StateFromArgInit_80143D80 / Mechanism_FinishOnTriggerUpdate_80143D94 (Specter Land room 0x55, bns.0A3000),
+// entry 15, watching TouchSwitch entry 1. It starts in the state its room data gives (5 here); in the same run as
+// ROOM55SWAPMODEL_* its state was written 0 by hand. Seen in RAM only.
+#define FINISHONTRIGGER_WAIT 0          // written by hand: held until the switch read 1, 61 VSyncs
+#define FINISHONTRIGGER_DONE 5          // on the switch's row, to the record's end; its state at load in the saved
+                                        // scene
+// Mechanism_EnableOnCrossXInit_80142D9C / _Update_80142EA0 (Specter Land room 0x55, bns.0A3000), entry 7. The saved
+// scene has story byte 13 at 5, so the init leaves it in ENABLEONCROSSX_DONE; its state was written 0 by hand with
+// Spike at his load point (x -3072), and 190 VSyncs later he was placed at (2358, -3664, 1024) by hand; no input,
+// cookies held at 5, the camera not held. Never hurt. From the code it then sets entry unkC to 0 (entry 8, already 0
+// here) and starts event camera unkA - 1.
+#define ENABLEONCROSSX_WAIT 0           // written by hand: held while Spike's x was below 0, 191 VSyncs
+#define ENABLEONCROSSX_DONE 2           // on the row after the placement showed, to the record's end: freeze flags 5
+                                        // (Spike and the zako, from the code) for 513 VSyncs, Spike held in the air
+                                        // where he was placed (he dropped 80 to the floor after), other views of the
+                                        // room (seen)
+// Mechanism_WobbleOnHitInit_8013EFA0 / _Update_8013EFB0 (The Great Wall room 0x29, bns.05D800), entry 0 (room object
+// 10, model 28). The Stun Club was put in Spike's hand by a RAM write; his position was held by a RAM hold 376 from the
+// object's centre in z, at three heights in turn (338, 284 and 394 below its y), each for 60 VSyncs, with one swing
+// facing it (facing written) in each hold; all three swings hit. After the last hold he fell (0x24) and landed (0x25).
+// Cookies held at 5, the camera held. Never hurt.
+#define WOBBLEONHIT_STILL 0             // at load and between the hits
+#define WOBBLEONHIT_WOBBLE 1            // from 2 VSyncs after each hit: 62 VSyncs (from the code its unkA timer,
+                                        // 30), the model turning back and forth about x up to about 39 degrees, less
+                                        // each swing (its matrix, seen in RAM); a white flash and a pale ring at a
+                                        // round disc in a frame (seen)
+// Mechanism_DefaultInit_80090FA0 / Mechanism_Room33WobbleOnHitUpdate_80143FA8 (Trick Castle room 0x33, bns.062800),
+// entry 8 (room object 12, models 91 and 92). The Stun Club was put in Spike's hand by a RAM write; he was placed 376
+// from the object's centre in z, 100 above the floor (he dropped to it), and jumped (R1) with a swing facing it
+// (facing written) 2 VSyncs later, three times: the first jump did not run (he was still landing; its swing ran on the
+// floor, no contact), the second hit, the third did not run (he was staggered, 0x1C, cause not looked into). Cookies
+// held at 5, the camera held. Never hurt.
+#define ROOM33WOBBLEONHIT_STILL 0       // at load, and again after the wobble to the record's end
+#define ROOM33WOBBLEONHIT_WOBBLE 1      // from 2 VSyncs after the hit: 184 VSyncs (from the code its unkA timer,
+                                        // 91), two golden bell-shaped objects swinging (seen), each model up to
+                                        // about 40 degrees about x (its matrix, seen in RAM), the two the opposite way
+                                        // (from the code)
 // Mechanism_BossEventInit_8013D000 / _Update_8013D014 (TV Tower room 0x44, bns.08A800), entry 1. Story byte 0 written
 // 0 (or 2) by hand; Spike placed past z -0x7FF, 100 above the deck. Never hurt.
 #define BOSSEVENT_WAIT 0                // until Spike's z passed -0x7FF: 21 VSyncs, ended by the placement

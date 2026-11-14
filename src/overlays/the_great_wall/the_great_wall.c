@@ -965,7 +965,7 @@ s32 Mechanism_ShuttleUpdate_8013EDD0(Mechanism *self) {
 // Mechanism fields as Mechanism_WobbleOnHitInit_8013EFA0 uses them:
 //   unk6 (timer): wobble countdown, loaded from unkA on a hit
 s32 Mechanism_WobbleOnHitInit_8013EFA0(Mechanism *self) {
-    self->state = 0;
+    self->state = WOBBLEONHIT_STILL;
     self->unk6 = 0;
     return 0;
 }
@@ -981,9 +981,9 @@ s32 Mechanism_WobbleOnHitUpdate_8013EFB0(Mechanism *se) {
     obj = &D_800EC410_game.roomObjs[se->roomObj];
 
     switch (se->state) {
-    case 0:
+    case WOBBLEONHIT_STILL:
         if (obj->contact >= 0) {
-            se->state = 1;
+            se->state = WOBBLEONHIT_WOBBLE;
             se->unk6 = se->unkA;
             Sound_PlaySEAt_80087AF8(0xAC, (Vec3u *)obj);
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
@@ -991,10 +991,10 @@ s32 Mechanism_WobbleOnHitUpdate_8013EFB0(Mechanism *se) {
             Zako_TriggerGenerator_80052D0C(1);
         }
         break;
-    case 1:
+    case WOBBLEONHIT_WOBBLE:
         se->unk6 = se->unk6 - 1;
         if (se->unk6 < 0) {
-            se->state = 0;
+            se->state = WOBBLEONHIT_STILL;
             se->unk6 = 0;
         }
 
