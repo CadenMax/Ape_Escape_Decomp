@@ -231,9 +231,9 @@ s32 Mechanism_BossTriggerInit_8014149C(Mechanism *self) {
     self->state = self->unk8;
     self->unk6 = 0;
     mode = self->state;
-    if (mode == 5) {
+    if (mode == BOSSTRIGGER_DONE) {
         if (Save_ProgressByte_8009648C(3) != mode) {
-            self->state = 2;
+            self->state = BOSSTRIGGER_WAIT_NO_INTRO;
         }
     }
 
@@ -247,36 +247,36 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Mechanism *self) {
     Effect *list;
 
     switch (self->state) {
-    case 0:
+    case BOSSTRIGGER_WAIT:
         if (D_800EC2F8_playerFloorObj == self->roomObj) {
-            self->state = 1;
+            self->state = BOSSTRIGGER_INTRO;
             Sound_SetBGMVolume_80086488(2, 0x28);
             Cutscene_Request_8009B890(9);
         }
         break;
-    case 1:
+    case BOSSTRIGGER_INTRO:
         if (Cutscene_IsActive_8009B880() == 0) {
             Sound_SetBGMVolume_80086488(0, 0);
-            self->state = 3;
+            self->state = BOSSTRIGGER_FIGHT;
             SpecterLand_Room53Boss_Activate_8013FC74();
         }
         break;
-    case 2:
+    case BOSSTRIGGER_WAIT_NO_INTRO:
         if (D_800EC2F8_playerFloorObj == self->roomObj) {
-            self->state = 3;
+            self->state = BOSSTRIGGER_FIGHT;
             SpecterLand_Room53Boss_Activate_8013FC74();
         }
         break;
-    case 3:
+    case BOSSTRIGGER_FIGHT:
         if (D_800E6A7E_zako0Status == 1) {
-            self->state = 5;
+            self->state = BOSSTRIGGER_DONE;
             Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             Game_Transition_8005D130(0x1F, D_800EC410_game.room, D_800EC410_game.entrance);
         }
         break;
-    case 4:
+    case BOSSTRIGGER_OPEN_EXIT:
         if (Cutscene_IsActive_8009B880() == 0) {
-            self->state = 5;
+            self->state = BOSSTRIGGER_DONE;
             Sound_SetBGMVolume_80086488(0, 0);
             Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
             n = D_800EC410_game.triggerZoneCount;
@@ -300,7 +300,7 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Mechanism *self) {
             }
         }
         break;
-    case 5:
+    case BOSSTRIGGER_DONE:
         break;
     }
 

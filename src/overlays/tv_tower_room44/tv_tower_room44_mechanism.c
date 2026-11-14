@@ -28,41 +28,41 @@ s32 Mechanism_BossEventUpdate_8013D014(Mechanism *ev) {
     }
 
     switch (ev->state) {
-    case 0:
+    case BOSSEVENT_WAIT:
         if (D_800EC2CC_playerPosZ >= -0x7FF) {
             Cutscene_Request_8009B890(0);
-            ev->state = 1;
+            ev->state = BOSSEVENT_INTRO;
             Sound_StopAndUnload_800870A8(SOUND_UNLOAD_NONE);
         }
         break;
-    case 1:
+    case BOSSEVENT_INTRO:
         if (Cutscene_IsActive_8009B880() == 0) {
-            ev->state = 3;
+            ev->state = BOSSEVENT_FIGHT;
             TVTower_Boss_Start_80140760();
             Sound_StartBGM_80087534();
         }
         break;
-    case 2:
+    case BOSSEVENT_WAIT_NO_INTRO:
         if (D_800EC2CC_playerPosZ >= -0x7FF) {
-            ev->state = 3;
+            ev->state = BOSSEVENT_FIGHT;
             TVTower_Boss_Start_80140760();
         }
         break;
-    case 3:
+    case BOSSEVENT_FIGHT:
         if (D_800E6A7E_zako0Status == 1) {
             Cutscene_Request_8009B890(1);
-            ev->state = 4;
+            ev->state = BOSSEVENT_OUTRO;
             Sound_StopAndUnload_800870A8(SOUND_UNLOAD_NONE);
         }
         break;
-    case 4:
+    case BOSSEVENT_OUTRO:
         if (Cutscene_IsActive_8009B880() == 0) {
-            ev->state = 5;
+            ev->state = BOSSEVENT_DONE;
             Sound_StartBGM_80087534();
             Game_Transition_8005D130(TRANSITION_STAGE_CLEAR, D_800EC410_game.room, D_800EC410_game.entrance);
         }
         break;
-    case 5:
+    case BOSSEVENT_DONE:
         break;
     }
 

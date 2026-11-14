@@ -1051,6 +1051,83 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // (seen in RAM only); in view, an empty conveyor, then barrels arriving on it
                                         // one after another (seen in game; which barrel is which entry was not told
                                         // apart)
+// The boss-room handlers below follow one pattern (from the code): wait for Spike, an intro cutscene, the fight (until
+// zako 0's status reads 1; room 0x47: until the entry's fight-over flag is set), then an outro cutscene (room 0x53: an
+// exit instead; room 0x57: nothing) and done. A start state of 2 skips the intro. Each was seen with its start
+// state set by hand (a story byte written before Spike was moved through the door into the room, or the entry's state
+// written at load), and each fight ended by hand: zako 0's status was written 1, or held at 1 for 10 VSyncs (room
+// 0x47: the entry's fight-over flag written 1), so no boss was beaten. Cookies held at 5 throughout.
+// Mechanism_BossGateInit_8013D000 / _Update_8013D06C (Specter Land room 0x46, bns.092800), entry 0, the gate across
+// the arena's entrance. Story byte 8 written 0 (or 2) by hand; Spike placed past the gate line, 140 above the floor
+// (he dropped to it: player state 0x24 for 6 VSyncs, then 0x25 for 1,400 while the cutscene ran; 8 and 22 in the run
+// with no cutscene).
+#define BOSSGATE_WAIT 0                 // until Spike's x passed -0x1BF: 20 VSyncs, ended by the placement
+#define BOSSGATE_INTRO 1                // 1,432 VSyncs in both runs: on its first row the gate shown (collision on,
+                                        // model shown; seen in RAM only), then cutscene 7: a blue-haired boy on a
+                                        // craft in space, then facing Spike in the arena (seen in game)
+#define BOSSGATE_WAIT_NO_INTRO 2        // story byte 8 written 2: 20 VSyncs, then on the placement the gate shown and
+                                        // BOSSGATE_FIGHT, no cutscene
+#define BOSSGATE_FIGHT 3                // 302 VSyncs in both runs, ended by hand: a big blue car in the arena (seen in
+                                        // game)
+#define BOSSGATE_OUTRO 4                // on its first row the gate hidden again (seen in RAM only), then cutscene 8:
+                                        // the boy lying beside Spike, then the two face to face (seen in game). With
+                                        // no input it still ran at the record's end, 5,746 VSyncs in; with START
+                                        // pressed 148 VSyncs in, it ended 35 VSyncs later
+#define BOSSGATE_DONE 5                 // to the record's end. With the boss not beaten, the car went on attacking:
+                                        // Spike was knocked down four times, the first in BOSSGATE_OUTRO
+// Mechanism_BossTriggerInit_8014149C / _Update_801414F8 (Specter Land room 0x53, bns.0AB000), entry 2, the arena
+// floor. Story byte 2 written 0 (or 4) by hand, or a saved scene that loads it in 2; Spike placed 100 above the floor
+// (he dropped onto it).
+#define BOSSTRIGGER_WAIT 0              // until Spike stood on the floor: 32 and 33 VSyncs, ended by the placement
+#define BOSSTRIGGER_INTRO 1             // cutscene 9: Specter talking on his throne (seen in game). With no input it
+                                        // still ran at the record's end, 3,168 VSyncs in; with START pressed 616
+                                        // VSyncs in, 651 VSyncs in all
+#define BOSSTRIGGER_WAIT_NO_INTRO 2     // the saved scene's start (its story byte 3 read 2; from the code a saved
+                                        // BOSSTRIGGER_DONE becomes 2 unless that byte is 5): 32 VSyncs, then on the
+                                        // placement BOSSTRIGGER_FIGHT, no cutscene
+#define BOSSTRIGGER_FIGHT 3             // 302 and 203 VSyncs, ended by hand: the fight's targeting view, lock-on marks
+                                        // and missiles (seen in game); Spike knocked down twice and once
+#define BOSSTRIGGER_OPEN_EXIT 4         // story byte 2 written 4: never seen in RAM (BOSSTRIGGER_DONE on the first
+                                        // row), but on that row trigger zone 0 had become a zone at Spike's position,
+                                        // radius 2,048, leading to room 0x56 (the code's writes here), and with Spike
+                                        // left standing there room 0x56 loaded 229 VSyncs after that row
+#define BOSSTRIGGER_DONE 5              // to the record's end; 98 VSyncs after it began, a story scene (game mode
+                                        // 0x1A) took over, in both runs
+// Mechanism_FightCutscenesInit_80140264 / _Update_80140278 (Specter Land room 0x47, bns.098000), entry 0. Story byte 4
+// written 0 (or 2) by hand; Spike placed past z -0x7FF. Never hurt.
+#define FIGHTCUTSCENES_WAIT 0           // until Spike's z passed -0x7FF: 20 VSyncs, ended by the placement
+#define FIGHTCUTSCENES_INTRO 1          // 1,866 VSyncs, no input in it: cutscene 2, a padlocked cage, the professor,
+                                        // Spike at the cage (seen in game); after it Spike stood at another spot (the
+                                        // room's entrance 1, from the code)
+#define FIGHTCUTSCENES_WAIT_NO_INTRO 2  // story byte 4 written 2: 21 VSyncs, then on the placement
+                                        // FIGHTCUTSCENES_FIGHT, no cutscene
+#define FIGHTCUTSCENES_FIGHT 3          // 302 VSyncs, ended by hand: Spike standing in a fenced arena (seen in game)
+                                        // until the entry's fight-over flag (unkE) was written 1, 300 VSyncs in
+#define FIGHTCUTSCENES_OUTRO 4          // cutscene 3, the professor (seen in game); START pressed 148 VSyncs in, 183
+                                        // VSyncs in all
+#define FIGHTCUTSCENES_DONE 5           // to the record's end
+// Mechanism_BossEventInit_8013D000 / _Update_8013D014 (TV Tower room 0x44, bns.08A800), entry 1. Story byte 0 written
+// 0 (or 2) by hand; Spike placed past z -0x7FF, 100 above the deck. Never hurt.
+#define BOSSEVENT_WAIT 0                // until Spike's z passed -0x7FF: 21 VSyncs, ended by the placement
+#define BOSSEVENT_INTRO 1               // cutscene 0: the professor and a girl tied up, a blue-haired boy, Specter on
+                                        // a throne (seen in game). With no input it still ran at the record's end,
+                                        // 2,179 VSyncs in; with START pressed 628 VSyncs in, 664 VSyncs in all
+#define BOSSEVENT_WAIT_NO_INTRO 2       // story byte 0 written 2: 21 VSyncs, then on the placement BOSSEVENT_FIGHT, no
+                                        // cutscene
+#define BOSSEVENT_FIGHT 3               // 302 VSyncs, ended by hand: a flying machine above the deck (seen in game)
+#define BOSSEVENT_OUTRO 4               // cutscene 1 (seen in game); START pressed 128 VSyncs in, 163 VSyncs in all
+#define BOSSEVENT_DONE 5                // to the record's end: from 41 VSyncs in, player modes 9 then 13, and Spike in
+                                        // a pose with sparkles (seen in game; from the code a stage-clear transition)
+// Mechanism_BossStartInit_80142B40 / _Update_80142B54 (Final Get room 0x57, bns.0BC000), entry 0, with its state
+// written 0 (or 2) by hand at load (the scene's story byte 12 read 5). Spike not moved, never hurt.
+#define BOSSSTART_WAIT 0                // one row (from the code it waits for play to have started and for Spike's
+                                        // state flags; both already held)
+#define BOSSSTART_INTRO 1               // cutscene 0xD: Specter on a throne in space, then Spike (seen in game); START
+                                        // pressed 628 VSyncs in, 663 VSyncs in all
+#define BOSSSTART_WAIT_NO_INTRO 2       // written 2: one row, then BOSSSTART_FIGHT, no cutscene
+#define BOSSSTART_FIGHT 3               // 302 VSyncs, ended by hand; from the code it starts the boss, but none was
+                                        // seen (Spike alone on the deck)
+#define BOSSSTART_DONE 5                // to the record's end. 4 shares 5's code and stays a number
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

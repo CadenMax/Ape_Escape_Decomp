@@ -1811,20 +1811,22 @@ s32 Mechanism_TipUpUpdate_801409F8(Mechanism *g) {
     return 0;
 }
 
-s32 Mechanism_SpinBarXInit_80140B78(Unk80140B78 *bar) {
+// Rooms 0x37 and 0x67's two-bar spinner (their shared handler table, D_80141480). Not main's SpinBar_Init / Update,
+// which turns one bar about y.
+s32 Mechanism_Room37_67SpinBarXInit_80140B78(Unk80140B78 *bar) {
     bar->angle = 0;
     return 0;
 }
 
 // SVECTOR (now SVECTOR): vx = SVECTOR vx; vy = SVECTOR vy; vz = SVECTOR vz
-// Mechanism fields as Mechanism_SpinBarXUpdate_80140B84 uses them:
+// Mechanism fields as Mechanism_Room37_67SpinBarXUpdate_80140B84 uses them:
 //   unk6 (angle): bar angle about x, 0 .. 0x1000
 //   unkA (speed): added to the angle each frame (sign = direction)
 //   unkC (model): room model turned (-1 = off)
 //   unkE (hitRadius): distance from a bar that hits Spike, and the hit sphere's radius
 //   unk10 (length): reach of a bar from its centre
 //   unk12 (rangeX): the hit test is skipped while |model posX - player posX| exceeds this
-s32 Mechanism_SpinBarXUpdate_80140B84(Mechanism *bar) {
+s32 Mechanism_Room37_67SpinBarXUpdate_80140B84(Mechanism *bar) {
     SVECTOR rot;
     Vec3l hit;
     PointXZPad barPos;
@@ -2039,7 +2041,7 @@ MechanismHandler D_80141438[] = {
 
 // Rooms 0x37, 0x67 (D_800AF948_mechanismTables).
 MechanismHandler D_80141480[] = {
-    { (s32 (*)(Mechanism *))Mechanism_SpinBarXInit_80140B78, Mechanism_SpinBarXUpdate_80140B84, 0 },
+    { (s32 (*)(Mechanism *))Mechanism_Room37_67SpinBarXInit_80140B78, Mechanism_Room37_67SpinBarXUpdate_80140B84, 0 },
     { Mechanism_DelayedAppearInit_80140E68, Mechanism_DelayedAppearUpdate_80140ED4, 0 },
     { (s32 (*)(Mechanism *))Mechanism_DefaultInit_80090FA0, Mechanism_RiddenLinkRunUpdate_8009476C, 0 },
     { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },

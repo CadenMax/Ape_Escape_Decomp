@@ -913,11 +913,22 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T06_STATE_SHOT_FIRED 7     // 6 VSyncs; its contact read kind 6 on the last and Spike's state 0x1D from the
                                         // next, the first of ZAKO_T06_STATE_PATROL (the shot itself is from the code)
 
-// Type 0x6F of Specter Land, placed form only (ZakoAI_Type6F_UpdatePlaced_8013E214 and ZakoAI_Type6F_Die_8013DF40 of
-// bns.09C000; room 0x4C's spawned form was not seen), room 0x4B, Spike near: 1 -> 2 -> 3 -> 4 -> 1 (seen in game). 2,
-// 3 (both unmoved) and 5 stay numbers.
+// Type 0x6F of Specter Land (ZakoAI_Type6F_UpdatePlaced_8013E214, _UpdateSpawned_8013E52C and _Die_8013DF40 of
+// bns.09C000). Placed form, room 0x4B, Spike placed 600 from it in x at load, the camera held near it by hand: 1 ->
+// 2 -> 3 -> 4 -> 1 (seen in game). Spawned form, room 0x4C, after a coffin's (type 0x55) signal was written 1 by
+// hand, Spike left 2,306 from it in x/z, the camera held on the coffin: 1 -> 4, never hurting him. The placed form's
+// 5 stays a number (nothing sets it, from the code).
 #define ZAKO_T6F_STATE_WAIT 1           // back where it was at load
-#define ZAKO_T6F_STATE_CIRCLE 4         // circles round Spike, about 2.6 times; Spike was knocked down during it
+#define ZAKO_T6F_STATE_SPAWN_WAIT 1     // spawned form: 40 VSyncs unmoved where it was spawned, at the open coffin, in
+                                        // which a white glow shows (seen in game); then ZAKO_T6F_STATE_CIRCLE
+#define ZAKO_T6F_STATE_PRE_GROW 2       // placed form: 78 VSyncs, unmoved, its size 0 (seen in RAM only)
+#define ZAKO_T6F_STATE_GROW 3           // placed form: 18 VSyncs, unmoved, its size 0 up to 3, one step every 4 VSyncs;
+                                        // 4 on ZAKO_T6F_STATE_CIRCLE's first row (seen in RAM only)
+#define ZAKO_T6F_STATE_CIRCLE 4         // circles round Spike, about 2.6 times; Spike was knocked down during it. The
+                                        // spawned form flew from the coffin to him and round him (1.7 turns once it was
+                                        // within 1,000 in x/z, 293 to 994 from him), then stopped when its countdown
+                                        // ran out, 480 VSyncs in, still reading 4 (seen in RAM only; from the code it
+                                        // is removed then)
 #define ZAKO_T6F_STATE_HIT 6            // after a Stun Club hit (contact kind 0xB, hit by an attack): anim 1, unmoved, its
                                         // frame running on and then held; it stayed in 6. From the code also entered
                                         // when its own hit sphere lands

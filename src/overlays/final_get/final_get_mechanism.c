@@ -35,7 +35,7 @@ s32 Mechanism_BossStartUpdate_80142B54(Mechanism *self) {
     }
 
     switch (self->state) {
-    case 0:
+    case BOSSSTART_WAIT:
         if (D_800EC410_game.transitionReq.b != TRANSITION_PLAYING) {
             return 0;
         }
@@ -45,17 +45,17 @@ s32 Mechanism_BossStartUpdate_80142B54(Mechanism *self) {
             return 0;
         }
 
-        self->state = 1;
+        self->state = BOSSSTART_INTRO;
         Cutscene_Request_8009B890(0xD);
         return 0;
-    case 1:
+    case BOSSSTART_INTRO:
         if (Cutscene_IsActive_8009B880() == 0) {
-            self->state = 3;
+            self->state = BOSSSTART_FIGHT;
             FinalGet_BossStartFight_8013F370();
             Sound_StartBGM_80087534();
         }
         break;
-    case 2:
+    case BOSSSTART_WAIT_NO_INTRO:
         if (D_800EC410_game.transitionReq.b != TRANSITION_PLAYING) {
             return 0;
         }
@@ -65,19 +65,19 @@ s32 Mechanism_BossStartUpdate_80142B54(Mechanism *self) {
             return 0;
         }
 
-        self->state = 3;
+        self->state = BOSSSTART_FIGHT;
         FinalGet_BossStartFight_8013F370();
         Sound_StartBGM_80087534();
         break;
-    case 3:
+    case BOSSSTART_FIGHT:
         if (D_800E6A7E_zako0Status != 1) {
             return 0;
         }
 
-        self->state = 5;
+        self->state = BOSSSTART_DONE;
         break;
     case 4:
-    case 5:
+    case BOSSSTART_DONE:
         break;
     }
 

@@ -1536,41 +1536,41 @@ s32 Mechanism_FightCutscenesUpdate_80140278(Mechanism *e) {
     }
 
     switch (e->state) {
-    case 0:
+    case FIGHTCUTSCENES_WAIT:
         if (D_800EC2CC_playerPosZ >= -0x7FF) {
-            e->state = 1;
+            e->state = FIGHTCUTSCENES_INTRO;
             e->unk6 = 0;
             Sound_SetBGMVolume_80086488(2, 0x28);
             Cutscene_Request_8009B890(2);
         }
         break;
-    case 1:
+    case FIGHTCUTSCENES_INTRO:
         if (Cutscene_IsActive_8009B880() == 0) {
             Sound_SetBGMVolume_80086488(0, 0);
-            e->state = 3;
+            e->state = FIGHTCUTSCENES_FIGHT;
             e->unkE = 0;
         }
         break;
-    case 2:
+    case FIGHTCUTSCENES_WAIT_NO_INTRO:
         if (D_800EC2CC_playerPosZ >= -0x7FF) {
-            e->state = 3;
+            e->state = FIGHTCUTSCENES_FIGHT;
             e->unkE = 0;
         }
         break;
-    case 3:
+    case FIGHTCUTSCENES_FIGHT:
         if (e->unkE != 0) {
-            e->state = 4;
+            e->state = FIGHTCUTSCENES_OUTRO;
             Sound_StopAndUnload_800870A8(SOUND_UNLOAD_NONE);
             Cutscene_Request_8009B890(3);
         }
         break;
-    case 4:
+    case FIGHTCUTSCENES_OUTRO:
         if (Cutscene_IsActive_8009B880() == 0) {
-            e->state = 5;
+            e->state = FIGHTCUTSCENES_DONE;
             Sound_StartBGM_80087534();
         }
         break;
-    case 5:
+    case FIGHTCUTSCENES_DONE:
         break;
     }
 

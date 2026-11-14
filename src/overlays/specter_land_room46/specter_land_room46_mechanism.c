@@ -36,9 +36,9 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
     RoomObj *obj;
 
     switch (e->state) {
-    case 0:
+    case BOSSGATE_WAIT:
         if (D_800EC2C4_playerPosX >= -0x1BF) {
-            e->state = 1;
+            e->state = BOSSGATE_INTRO;
             e->unk6 = 0;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
             obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
@@ -51,16 +51,16 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
             Cutscene_Request_8009B890(7);
         }
         break;
-    case 1:
+    case BOSSGATE_INTRO:
         if (Cutscene_IsActive_8009B880() == 0) {
             Sound_SetBGMVolume_80086488(0, 0);
-            e->state = 3;
+            e->state = BOSSGATE_FIGHT;
             SpecterLand_Room46Boss_StartFight_8013EEB8();
         }
         break;
-    case 2:
+    case BOSSGATE_WAIT_NO_INTRO:
         if (D_800EC2C4_playerPosX >= -0x1BF) {
-            e->state = 3;
+            e->state = BOSSGATE_FIGHT;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
             obj->flags &= ~ROOMOBJ_FLAG_NO_COLLISION;
 
@@ -71,9 +71,9 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
             SpecterLand_Room46Boss_StartFight_8013EEB8();
         }
         break;
-    case 3:
+    case BOSSGATE_FIGHT:
         if (D_800E6A7E_zako0Status == 1) {
-            e->state = 4;
+            e->state = BOSSGATE_OUTRO;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
 
@@ -85,12 +85,12 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
             Cutscene_Request_8009B890(8);
         }
         break;
-    case 4:
+    case BOSSGATE_OUTRO:
         if (Cutscene_IsActive_8009B880() == 0) {
-            e->state = 5;
+            e->state = BOSSGATE_DONE;
         }
         break;
-    case 5:
+    case BOSSGATE_DONE:
         break;
     }
 
