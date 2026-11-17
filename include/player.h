@@ -208,8 +208,8 @@ extern Player D_800EC2A0_player;
 // docs/player.md ("States that follow from the lists and the code") proves the behaviour from the transition lists
 // read from the savestate, the code, the game's help text or the running game; the block further below adds states
 // seen in game. The rest stay numbers: 2 (a light stick tilt, moves very slowly, seen), 0xA (9 continued, seen with
-// Spike held in the air), the hip drop's 0x15-0x17, the other climb (0x39, 0x3B, 0x3C) and segment (0x3E-0x41)
-// states, and the held gadget's own states 0x80 and up (their meaning depends on the gadget).
+// Spike held in the air), the hip drop's 0x15-0x17, the segment states 0x3E-0x41, and the held gadget's own states
+// 0x80 and up (their meaning depends on the gadget; a few are named per gadget below, in that gadget's own code only).
 #define PLAYER_STATE_IDLE 0x00          // stick ladder 0 -> 2 -> 3 -> 5; 0 -> 5 seen in game
 #define PLAYER_STATE_IDLE_HOLDING 0x01  // 0 with a Radar, Magic Punch or RC Car in hand (Player_SwapStateForGadget_80067A7C)
 #define PLAYER_STATE_WALK 0x03
@@ -267,6 +267,37 @@ extern Player D_800EC2A0_player;
 #define PLAYER_STATE_DROWN_END 0x4A     // 0x49 ends in it and holds; Game_UpdateExit starts TRANSITION_DEATH here
 #define PLAYER_STATE_SWIM_HURT 0x4C     // hit while swimming: 0x46 -> 0x4C, cookies 5 -> 4
 
+// Seen on Raining Lake room 0x02's palm trunk: Spike placed by hand against it, R1 with the left stick up, then the
+// stick up, at rest and down; camera held by hand, cookies held at 5 by hand. y grows downward. After he left the trunk
+// at its foot he ran on with the stick still down, fell (PLAYER_STATE_FALL) and swam; never hurt.
+#define PLAYER_STATE_CLIMB_HOLD 0x39   // the stick at rest: y unchanged for 28 and 30 VSyncs (seen in RAM), the red
+                                       // figure still part way up the brown trunk (seen in game)
+#define PLAYER_STATE_CLIMB_DOWN_START 0x3B // the stick down: y -2869 on its first row to -2689 on its 14th, then
+                                           // CLIMB_DOWN at the table's anim end (seen in RAM)
+#define PLAYER_STATE_CLIMB_DOWN 0x3C   // still down: y -2659 to -2569 in 8 VSyncs, then at the trunk's base y (-2560)
+                                       // he left the climb (seen in RAM); the figure near the trunk's foot (seen in
+                                       // game)
+
+// Player.state values of one held gadget, named only in that gadget's own code (its table in D_800F4EA0_playerAnimSets,
+// read from RAM; docs/player.md). Seen in RAM in Fossil Field room 0x01: the gadget put in Spike's hand by a RAM write,
+// his facing written by hand, the right stick held 60 (Slingshot) or 40 (Magic Punch) VSyncs standing, then 40 or 30
+// with L3 held (cover), cookies held at 5 by hand; never hurt. The Slingshot (Slingshot_UpdateGadget_8009AE40), after
+// the raise 0x80:
+#define PLAYER_SLING_PULL_START 0x81 // 2 VSyncs; letting the stick go in it returns to idle with no shot (the table)
+#define PLAYER_SLING_PULL 0x82       // 12 VSyncs, then PLAYER_SLING_AIM at the table's anim end
+#define PLAYER_SLING_AIM 0x83        // 38 VSyncs with the stick held, then 0x84 (the table's fire) 2 VSyncs after it
+                                     // was let go; thin pale lines up from his hand in the shot (seen in game)
+#define PLAYER_SLING_COVER_PULL 0x85 // under cover: 20 VSyncs, then PLAYER_SLING_COVER_AIM
+#define PLAYER_SLING_COVER_AIM 0x86  // under cover: 20 VSyncs with the stick held, then 0x87 (the table's fire) 2
+                                     // VSyncs after it was let go, then back to PLAYER_STATE_COVER
+// The Magic Punch (MagicPunch_Update_8007A574). 0x82 stays a number: on two rows only, after a punch's end with the
+// stick at rest.
+#define PLAYER_PUNCH_THROW 0x80       // a fast flick from PLAYER_STATE_IDLE_HOLDING: 38 VSyncs; the first row after the
+                                      // stick was let go read IDLE_HOLDING; the fist MAGICPUNCH_PUNCHING for 4, then
+                                      // _HIT_SURFACE (what it touched not told apart)
+#define PLAYER_PUNCH_COVER_THROW 0x81 // the same flick under cover: 54 VSyncs, then PLAYER_STATE_COVER; the fist's hit
+                                      // shapes 0x40 higher than in THROW (from the code)
+
 // Player.stateFlags: the state table's flags byte 3 (Player_SetState_80064268, Player_Update_800607E0): its high
 // nibble is a class shared by several states, kept in bits 4-7; its low nibble goes to bits 0-3 (from the code). Seen
 // in the running game for the common states (set 0 of the state table), in Fossil Field room 0x01, Jungle River room
@@ -274,7 +305,8 @@ extern Player D_800EC2A0_player;
 // river (he was already swimming in it) and above room 0x0D's slope (he dropped after each placement and once ran
 // into the river), cookies held at 5 by hand, no camera hold; he was knocked back once (PLAYER_STATE_KNOCKED_BACK) in
 // room 0x01, what hit him not told apart. The states each class holds are the state table's, read from RAM. 0x10
-// (standing), 0x50, 0x60, 0x70, 0x90, 0xB0, 0xD0 and 0xE0 stay numbers; the low nibble is not named. The same names
+// (standing), 0x50 (the Propeller's flight), 0x90 (climbing) and 0xB0 (the hip drop) stay numbers: no compare reads
+// 0x90 or 0xB0, and 0x50 was on no recorded row; the low nibble is not named. The same names
 // are used where the code reads the word through its own symbol, D_800EC310_playerStateFlags (Spike's Player + 0x70,
 // the same word; from the code), on whole-nibble compares only.
 #define PLAYER_CLASS_MASK 0xF0      // the class nibble (from the code)
@@ -295,6 +327,24 @@ extern Player D_800EC2A0_player;
 #define PLAYER_CLASS_SWIM 0xC0      // PLAYER_STATE_SWIM_STILL / _SWIM in room 0x08's river: Spike in the water, a
                                     // ring round him in one shot (seen in game); the table also gives
                                     // PLAYER_STATE_SWIM_HURT
+// The next four classes: LEDGE seen at the top of Raining Lake room 0x02's palm trunk climbed with the stick up (Spike
+// placed against it by hand, camera held by hand); PUSH in room 0x0F, Spike placed by hand beside the push block with
+// his facing written toward it by hand and the left stick held toward it, camera held by hand; NO_HIT in room 0x46's
+// boss fight with Spike's position held in the air by hand; DEATH in room 0x05, Spike placed by hand on a spot that
+// killed him (what killed him not told apart). Cookies held at 5 by hand in each.
+#define PLAYER_CLASS_LEDGE 0x60     // PLAYER_STATE_LEDGE_HANG / _LEDGE_CLIMB at the trunk's top (seen in RAM); read by
+                                    // the area box's height offset, the jump when the ground is lower than him after an
+                                    // area-box move, the 'M' link (no start) and the collision centre (below his
+                                    // position, not above) (from the code)
+#define PLAYER_CLASS_PUSH 0x70      // state 0x2A, set 0's one state in it: the block moved 769 in x on those rows (seen
+                                    // in RAM); the push block follows Spike's move only in this class (from the code)
+#define PLAYER_CLASS_NO_HIT 0xD0    // set 0's hurt states 0x1D-0x21, PLAYER_STATE_LEAVE_STAGE, _LAND_HURT and 0x4D;
+                                    // both its readers, in the contact handling, return before any hurt (from the
+                                    // code); seen in RAM with PLAYER_STATE_HURT and 0x1E only
+#define PLAYER_CLASS_DEATH 0xE0     // PLAYER_STATE_DEATH / _DEATH_END (seen in RAM); set 0 also gives _PIT_FALL, _DROWN
+                                    // and _DROWN_END; its six readers: not in control, no water entry, no second death,
+                                    // the no-cookies test false, no floor-shape contact, no mode-1 collision query
+                                    // (from the code)
 
 // Player.flags / prevFlags: requests to Player_Update, each bit set by one function (docs/player.md, field 0xE0).
 // From the code (the setters); BOARD was seen in game (Vehicle_RequestBoard_8009B490).

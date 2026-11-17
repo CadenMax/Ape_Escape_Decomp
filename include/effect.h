@@ -29,7 +29,7 @@ typedef union EffectColor {
 // sprite of w x h. The script is a halfword bytecode (the switch in Effects_Update).
 typedef struct EffectParticle {
     u8 type;                // 0x00 script id, 0 = free slot (Effect_Alloc_800695A8); "Type[%d] Illegal command" prints it
-    u8 mode;                // 0x01 0 = moves by its velocity every frame, 1 = holds still from a wait of ops 10/11 until op 12/13/14
+    u8 mode;                // 0x01 EFFECT_PARTICLE_*: ops 10/11 write STILL, ops 12-14 and the spawn MOVING
     u8 noEvict;                    // 0x02 script ops 25/26/27 set 0/1/2 (Effects_Update_80069C4C); when no slot is free,
                             //      Effect_Alloc_800695A8 takes the next one with noEvict == 0, so nonzero keeps a live effect
                             //      from being reused (slot 0 is returned if every slot is nonzero). Nothing tells 1 from 2
@@ -52,6 +52,17 @@ typedef struct EffectParticle {
     EffectUV uv3;           // 0x2E
     EffectColor color;      // 0x30 FT4 colour + code (0x2C000000 at spawn; bit 1 of the code = semi-transparent, bit 0 = raw texture)
 } EffectParticle;
+
+// EffectParticle.mode. Its one reader, Effects_Update_80069C4C, adds the velocity to the position only in MOVING (from
+// the code). Seen in RAM in Fossil Field room 0x01 with three particles spawned by a direct call of
+// Effect_SpawnXYZ_80069944 by hand (script ids 0xF, 0x13 and 0x1A; each call took the place of one buffer swap),
+// cookies held at 5 by hand, no input. The game updates every second VSync.
+#define EFFECT_PARTICLE_MOVING 0 // ids 0xF and 0x13 after their still rows: the position changed by the velocity on
+                                 // each game update (seen in RAM); Effect_SpawnOne_8006968C starts every particle in it
+#define EFFECT_PARTICLE_STILL 1  // ids 0xF and 0x13 for 8 and 6 VSyncs from the row after their first, id 0x1A on all
+                                 // 30 rows from its second to its free: the position unchanged with a nonzero velocity
+                                 // (seen in RAM; id 0x1A's velocity was the slot's earlier particle's, which the spawn
+                                 // does not clear)
 
 // D_800BAE38_playerEffect: the player's splash and hurt effect state (8 bytes; D_800BAE40_captureEffect follows).
 // Player_ResetEffects_8006B83C clears it. Aliases kept as they are: D_800BAE3B_playerInWater = inWater,

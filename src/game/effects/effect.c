@@ -374,7 +374,7 @@ void Effect_SpawnOne_8006968C(s32 id, EffectPosBytes *pos, s32 *scripts) {
 
     p->sp = -1;
     p->color = 0x2C000000;
-    p->mode = 0;
+    p->mode = EFFECT_PARTICLE_MOVING;
     p->wait = 0;
     p->w = 0;
     p->h = 0;
@@ -604,27 +604,27 @@ void Effects_Update_80069C4C(void) {
                 break;
             case 12:
                 run = 0;
-                p->mode = 0;
+                p->mode = EFFECT_PARTICLE_MOVING;
                 p->wait = 0;
                 break;
             case 13:
-                p->mode = 0;
+                p->mode = EFFECT_PARTICLE_MOVING;
                 p->wait = *pc++ - 1;
                 run = 0;
                 break;
             case 14:
-                p->mode = 0;
+                p->mode = EFFECT_PARTICLE_MOVING;
                 p->wait = *pc++;
                 p->wait += RAND(*pc++) + 0xFFFF;
                 run = 0;
                 break;
             case 10:
-                p->mode = 1;
+                p->mode = EFFECT_PARTICLE_STILL;
                 p->wait = *pc++ - 1;
                 run = 0;
                 break;
             case 11:
-                p->mode = 1;
+                p->mode = EFFECT_PARTICLE_STILL;
                 p->wait = *pc++;
                 p->wait += RAND(*pc++) + 0xFFFF;
                 run = 0;
@@ -870,7 +870,7 @@ void Effects_Update_80069C4C(void) {
             continue;
         }
 
-        if (p->mode == 0) {
+        if (p->mode == EFFECT_PARTICLE_MOVING) {
             p->pos.vx += p->vx;
             p->pos.vy += p->vy;
             p->pos.vz += p->vz;

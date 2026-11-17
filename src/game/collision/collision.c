@@ -886,7 +886,7 @@ s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pu
                 surface = groundInfo->shape & 0xFF;
             }
 
-            if (shape->contact != 0 && (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != 0xE0 &&
+            if (shape->contact != 0 && (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != PLAYER_CLASS_DEATH &&
                 D_800EC2A0_player.state != PLAYER_STATE_DEATH_END && D_800EC2A0_player.state != PLAYER_STATE_DROWN_END &&
                 D_800EC2A0_player.state != PLAYER_STATE_PIT_FALL && surface != 0x24 && surface != 0x25 &&
                 D_800EC410_game.room != ROOM_BUILDC2) {
@@ -2521,7 +2521,7 @@ s32 Collision_GetCenter_80077C88(s16 type, u16 *src, u16 *dst) {
         dst[1] = src[2] - (s16)src[0x11] / 2;
         dst[2] = src[4];
 
-        if (type == COLLISION_PLAYER && (D_800EC310_playerStateFlags & PLAYER_CLASS_MASK) == 0x60) {
+        if (type == COLLISION_PLAYER && (D_800EC310_playerStateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_LEDGE) {
             dst[1] = src[2] + (s16)src[0x11] / 2;
         }
     }
@@ -3146,7 +3146,7 @@ s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
     s32 k;
 
     if (mode == 1) {
-        if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0xE0) {
+        if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_DEATH) {
             return 0;
         }
 

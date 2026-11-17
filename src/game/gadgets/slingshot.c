@@ -60,7 +60,7 @@ void Slingshot_UpdateGadget_8009AE40(void) {
         Gadget_Switch_8007ACC4(GADGET_SLINGSHOT, GADGET_SLINGSHOT);
     }
 
-    if (D_800EC2FE_playerState == 0x83) {
+    if (D_800EC2FE_playerState == PLAYER_SLING_AIM) {
         if (D_800F51E0_gadgets.slingAmmoType + 1 == 3 && D_800F51E0_gadgets.slingAmmoGuided != 0) {
             Slingshot_UpdateLockOn_8007A38C();
         }
@@ -101,11 +101,11 @@ void Slingshot_UpdateGadget_8009AE40(void) {
         D_800F51E0_gadgets.u.slingshot.pouch.vx = (D_800F51E0_gadgets.u.slingshot.forkL.vx + D_800F51E0_gadgets.u.slingshot.forkR.vx) >> one;
     } else {
         switch (D_800EC2A0_player.state) {
-        case 0x81:
-        case 0x82:
-        case 0x83:
-        case 0x85:
-        case 0x86:
+        case PLAYER_SLING_PULL_START:
+        case PLAYER_SLING_PULL:
+        case PLAYER_SLING_AIM:
+        case PLAYER_SLING_COVER_PULL:
+        case PLAYER_SLING_COVER_AIM:
             SetRotMatrix(&D_800F49D0_gadgetPoseMat[1]);
             SetTransMatrix(&D_800F49D0_gadgetPoseMat[1]);
             gte_ldv0(&D_800EC2A0_player.verts[325]);

@@ -378,7 +378,7 @@ void MagicPunch_Update_8007A574(void) {
         }
     } else {
         switch (D_800EC2A0_player.state) {
-        case 0x80:
+        case PLAYER_PUNCH_THROW:
             switch (D_800EC2A0_player.animFrame) {
             case 0:
                 if (D_800E53E0_pad.rightMag < 0x79) {
@@ -406,7 +406,7 @@ void MagicPunch_Update_8007A574(void) {
             pa->u.magicPunch.state = MAGICPUNCH_IDLE;
             pa->u.magicPunch.reachTarget = (D_800E5562_padRightMag << 3) + 0x400;
             break;
-        case 0x81:
+        case PLAYER_PUNCH_COVER_THROW:
             t = D_800EC2A0_player.animFrame - 0x13;
             if (t == 0) {
                 pa->u.magicPunch.state = MAGICPUNCH_PUNCHING;
@@ -463,10 +463,10 @@ void MagicPunch_Update_8007A574(void) {
     case PLAYER_STATE_PRETEND_HOLD:
     case PLAYER_STATE_PRETEND_END:
     case PLAYER_STATE_CLIMB_START:
-    case 0x39:
+    case PLAYER_STATE_CLIMB_HOLD:
     case PLAYER_STATE_CLIMB_UP:
-    case 0x3B:
-    case 0x3C:
+    case PLAYER_STATE_CLIMB_DOWN_START:
+    case PLAYER_STATE_CLIMB_DOWN:
     case PLAYER_STATE_SEGMENT_START:
     case 0x3E:
     case 0x3F:
@@ -498,7 +498,7 @@ void MagicPunch_Update_8007A574(void) {
             o->x = p->u.magicPunch.fist.vx;
             y = p->u.magicPunch.fist.vy;
 
-            if (D_800EC2A0_player.state == 0x81) {
+            if (D_800EC2A0_player.state == PLAYER_PUNCH_COVER_THROW) {
                 y -= 0x40;
             }
 
@@ -518,7 +518,7 @@ void MagicPunch_Update_8007A574(void) {
             o->x = (D_800EC2A0_player.posX + D_800F51E0_gadgets.u.magicPunch.fist.vx) >> 1;
             y = D_800F51E0_gadgets.u.magicPunch.fist.vy;
 
-            if (D_800EC2A0_player.state == 0x81) {
+            if (D_800EC2A0_player.state == PLAYER_PUNCH_COVER_THROW) {
                 y -= 0x40;
             }
 

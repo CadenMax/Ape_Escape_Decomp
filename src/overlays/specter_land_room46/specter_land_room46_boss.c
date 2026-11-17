@@ -1050,16 +1050,16 @@ s32 SpecterLand_Room46Boss_Camera_8013F1AC(s32 cam) {
     scr->atTarget.vx = (D_800EC2A0_player.posX - 0x600) / 2 + 0x600;
     scr->atTarget.vz = scr->eyeTarget.vz + 0xBB8;
 
-    if (D_80141880_bossCtl.state == 0xD) {
+    if (D_80141880_bossCtl.state == ROOM46_BOSS_STATE_CHARGE) {
         scr->eyeTarget.vz = scr->eyeTarget.vz + 0x320;
     } else if (((D_80141880_bossCtl.state == ROOM46_BOSS_STATE_MISSILES) || (D_80141880_bossCtl.state == ROOM46_BOSS_STATE_SEEKERS)) &&
                (ctx->posZ < D_800EC2A0_player.posZ)) {
         scr->eyeTarget.vz = scr->eyeTarget.vz + 0x400;
         scr->atTarget.vz = scr->atTarget.vz + 0x400;
         scr->atTarget.vy = scr->atTarget.vy + 0x258;
-    } else if (D_80141880_bossCtl.state == 0x14) {
+    } else if (D_80141880_bossCtl.state == ROOM46_BOSS_STATE_RETURN) {
         scr->eyeTarget.vz = scr->eyeTarget.vz - 0x400;
-    } else if (D_80141880_bossCtl.state == 0x18) {
+    } else if (D_80141880_bossCtl.state == ROOM46_BOSS_STATE_HIT) {
         ofs = -0x258;
 
         if (ctx->posX < D_800EC2C4_playerPosX) {
@@ -1260,7 +1260,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
     }
 
     if (D_80141880_bossCtl.dormant == 0 && D_800EC2A0_player.posZ >= -0x11F7 && D_800EC2A0_player.posX >= -0x180
-        && (D_80141880_bossCtl.state == ROOM46_BOSS_STATE_IDLE || D_80141880_bossCtl.state == 0xC)) {
+        && (D_80141880_bossCtl.state == ROOM46_BOSS_STATE_IDLE || D_80141880_bossCtl.state == ROOM46_BOSS_STATE_CHARGE_WINDUP)) {
         D_80141880_bossCtl.farTimer++;
     } else {
         D_80141890_farTimer = 0;
@@ -1277,7 +1277,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
         o->posZ = -0x1B40;
 
         if (D_80141880_bossCtl.farTimer >= 0x32 && D_80141880_bossCtl.attacks > 0) {
-            SpecterLand_Room46Boss_SetState_8013EF00(0xC);
+            SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_CHARGE_WINDUP);
             D_80141880_bossCtl.stateTimer = 0x3C;
             SpecterLand_Room46Boss_SetAnim_8013EF0C(o, 1);
             o->animHold = 1;
@@ -1391,7 +1391,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             SpecterLand_Room46Boss_ToIdle_8013EE74();
         }
         break;
-    case 12:
+    case ROOM46_BOSS_STATE_CHARGE_WINDUP:
         if (D_80141880_bossCtl.farTimer == 0) {
             SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_IDLE);
             SpecterLand_Room46Boss_SetAnim_8013EF0C(o, 3);
@@ -1410,7 +1410,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
                 glowPos.vx += 0x100;
             }
 
-            SpecterLand_Room46Boss_SetState_8013EF00(0xD);
+            SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_CHARGE);
             o->velX = 0;
             o->velZ = 0x20;
             Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
@@ -1433,7 +1433,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
 
         Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
         break;
-    case 13:
+    case ROOM46_BOSS_STATE_CHARGE:
         D_80141880_bossCtl.stateTimer++;
         VectorNormalSS((SVECTOR *)&o->velX, &o->dir);
         jetRingDir.vx = 0;
@@ -1487,7 +1487,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
         if (o->posZ >= -0xE7F) {
             o->posZ = -0xE80;
             Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
-            SpecterLand_Room46Boss_SetState_8013EF00(0xE);
+            SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_CRASHED);
             D_8014188C_stateTimer = 0x28;
             crashPos.vx = o->posX;
             crashPos.vy = o->posY - 0x80;
@@ -1516,19 +1516,19 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
         D_80142730_chargeHitPoint.z = o->posZ + 0x200;
         SpecterLand_AddHitSphere_8013D890((int)&D_80142730_chargeHitPoint, (int)o, 0x200, 0x200);
         break;
-    case 14:
+    case ROOM46_BOSS_STATE_CRASHED:
         if (--D_80141880_bossCtl.stateTimer == 0) {
-            SpecterLand_Room46Boss_SetState_8013EF00(0x10);
+            SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_AT_WALL);
             SpecterLand_Room46Boss_SetAnim_8013EF0C(o, 3);
             o->animHold = 1;
             D_80141880_bossCtl.stateTimer = 0x1E;
         }
         break;
-    case 16:
+    case ROOM46_BOSS_STATE_AT_WALL:
         if (--D_80141880_bossCtl.stateTimer == 0) {
             SpecterLand_Room46Boss_LoopSEStop_8013DF60((Unk8013E034 *)0xB1);
             SpecterLand_Room46Boss_LoopSEStart_8013DF38(0xB2);
-            SpecterLand_Room46Boss_SetState_8013EF00(0x11);
+            SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_REVERSE);
 
             if (o->posX > 0x600) {
                 o->spin = 0x2D;
@@ -1545,13 +1545,13 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             Sound_PlaySE_800878D0(0xAF);
         }
         break;
-    case 17:
+    case ROOM46_BOSS_STATE_REVERSE:
         if (o->animPlaying == 0) {
             SpecterLand_Room46Boss_SetAnim_8013EF0C(o, o->animIdx + 2);
         }
 
         if (--D_80141880_bossCtl.stateTimer == 0) {
-            SpecterLand_Room46Boss_SetState_8013EF00(0x12);
+            SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_PAUSE);
             SpecterLand_Room46Boss_SetAnim_8013EF0C(o, o->animIdx + 2);
             o->animHold = 1;
             D_80141880_bossCtl.stateTimer = 0xF;
@@ -1571,11 +1571,11 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
         fx6Pos.vz = o->posZ + o->dir.vz / 8 + (((u16)RND_ROOM46BOSSUPDATE() >> 8) - 0x80) * 2;
         Effect_Spawn_80069918(EFFECT_PUFF_LARGE, &fx6Pos);
         break;
-    case 18:
+    case ROOM46_BOSS_STATE_PAUSE:
         o->spin = 0;
 
         if (--D_80141880_bossCtl.stateTimer == 0) {
-            SpecterLand_Room46Boss_SetState_8013EF00(0x13);
+            SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_DRIVE_OFF);
             D_80141880_bossCtl.stateTimer = 0x16;
             o->speed = 0x10;
 
@@ -1591,9 +1591,9 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             SpecterLand_Room46Boss_LoopSEStart_8013DF38(0xB2);
         }
         break;
-    case 19:
+    case ROOM46_BOSS_STATE_DRIVE_OFF:
         if (--D_80141880_bossCtl.stateTimer == 0) {
-            SpecterLand_Room46Boss_SetState_8013EF00(0x14);
+            SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_RETURN);
             SpecterLand_Room46Boss_SetAnim_8013EF0C(o, 4);
             o->velX = (0x600 - o->posX) / 32;
             o->velZ = -0x20;
@@ -1607,7 +1607,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             o->speed += 4;
         }
         break;
-    case 20:
+    case ROOM46_BOSS_STATE_RETURN:
         o->posX += o->velX;
         o->posZ += o->velZ;
         if (o->posZ < -0x15D8) {
@@ -1634,7 +1634,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
         if (o->posZ < -0x1CB0) {
             o->velZ = 0;
             o->velX = 0;
-            SpecterLand_Room46Boss_SetState_8013EF00(0x15);
+            SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_SETTLE);
             o->spin = 0;
             crashRingPos.vx = o->posX;
             crashRingPos.vy = o->posY - 0x60;
@@ -1643,7 +1643,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             Sound_PlaySE_800878D0(0xAF);
         }
         break;
-    case 21:
+    case ROOM46_BOSS_STATE_SETTLE:
         o->posX += o->velX;
         o->posZ += o->velZ;
         o->velZ++;
@@ -1661,7 +1661,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
         o->posX += o->dir.vx >> 8;
         o->posZ += o->dir.vz >> 8;
         break;
-    case 24:
+    case ROOM46_BOSS_STATE_HIT:
         o->posX += o->velX;
         o->velX = o->velX * 3 / 4;
         if (o->velX != 0) {
@@ -1669,7 +1669,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
         }
 
         if (--D_80141880_bossCtl.stateTimer == 0) {
-            SpecterLand_Room46Boss_SetState_8013EF00(0x10);
+            SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_AT_WALL);
             D_80141880_bossCtl.stateTimer = 0x14;
             SpecterLand_Room46Boss_LoopSEStop_8013DF60((Unk8013E034 *)0xB1);
         }
@@ -1841,12 +1841,12 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
             weakFxPos.vy = q->posY - 0x80;
             weakFxPos.vz = q->posZ - 0x80;
 
-            if ((D_80141880_bossCtl.state == 0xE || D_80141880_bossCtl.state == 0x10) && (hh->attack & 0xFF00) != 0xD00 && (hh->attack & 0xFF00) != 0xF00) {
+            if ((D_80141880_bossCtl.state == ROOM46_BOSS_STATE_CRASHED || D_80141880_bossCtl.state == ROOM46_BOSS_STATE_AT_WALL) && (hh->attack & 0xFF00) != 0xD00 && (hh->attack & 0xFF00) != 0xF00) {
                 SpecterLand_Room46Boss_DebrisBurst_8013D8E4((Vec3u *)&weakFxPos);
                 Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
                 Effect_Spawn_80069918(EFFECT_EXPLOSION, &weakFxPos);
                 Effect_SpawnGlow_8006EDD8((Bytes8 *)&weakFxPos, 0, 0x300, 0);
-                SpecterLand_Room46Boss_SetState_8013EF00(0x18);
+                SpecterLand_Room46Boss_SetState_8013EF00(ROOM46_BOSS_STATE_HIT);
                 SpecterLand_Room46Boss_SetAnim_8013EF0C(o, 3);
                 o->animHold = 1;
                 D_80141880_bossCtl.stateTimer = 0x14;
@@ -1878,7 +1878,7 @@ void SpecterLand_Room46Boss_Update_8013FA2C(void) {
         }
 
         if (D_80141880_bossCtl.state != ROOM46_BOSS_STATE_DEFEATED && (o->contact >> 28) == CONTACT_HIT_BY_ATTACK && (*(u32 *)&o->recoil & 0xFFFF0000) == 0
-            && D_80141880_bossCtl.state != 0xE && D_80141880_bossCtl.state != 0x18) {
+            && D_80141880_bossCtl.state != ROOM46_BOSS_STATE_CRASHED && D_80141880_bossCtl.state != ROOM46_BOSS_STATE_HIT) {
             h = Collision_GetShape_800721D0((u16)o->contact & 0xFFF);
             k = Collision_GetType_80072214((u16)o->contact & 0xFFF);
             burstPos.vy = -0xA00;

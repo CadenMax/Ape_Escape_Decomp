@@ -222,12 +222,36 @@ typedef struct Room46BossDebris {
 extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
 
 // Room46BossCtl.state (D_80141881_bossState, SpecterLand_Room46Boss_SetState_8013EF00). Seen in game and tied to the
-// one function each state runs. The others stay numbers.
+// one function each state runs. 0 and the volley and seeker steps 2, 3, 5-7 and 9 stay numbers.
 #define ROOM46_BOSS_STATE_IDLE 0x01     // SpecterLand_Room46Boss_ToIdle_8013EE74's only value
 #define ROOM46_BOSS_STATE_MISSILES 0x04 // the only caller of SpecterLand_Room46Boss_MissileFire_8013F5A8 (the pods fire)
 #define ROOM46_BOSS_STATE_SEEKERS 0x08  // the only caller of SpecterLand_Room46Boss_SeekerSpawn_8013E1D0 (the seekers:
                                         // small purple shapes low over the arena near Spike, seen in game)
 #define ROOM46_BOSS_STATE_DEFEATED 0x19 // hp 0: it blows up and the outro follows
+// The charge and what follows it, seen in RAM in two runs of the fight set up by hand: story byte 8 written 2, Spike
+// placed into room 0x45's door zone, then his position held at the arena's far end 140 above the floor (z -4200, z >=
+// -0x11F7) and the boss's attacks-since-the-last-charge word written 1 at the charge test's read of it (from the code;
+// it read 0 until the windup's first row); cookies held at 5, no input. The weak point's contact word was written
+// 0xB0000000 by hand at the start of CRASHED's update code for 4 VSyncs: in the first run from the VSync after
+// AT_WALL's first row (that code did not run then; no hit), in the second from the VSync after CRASHED's first row (a
+// hit by hand). Spike, held in the air, was hurt during the charge (PLAYER_STATE_HURT, then 0x1E to the end of both
+// runs; what hit him not told apart); no defeat. Positions are the boss's x / z; each is the same in both runs unless
+// given twice.
+#define ROOM46_BOSS_STATE_CHARGE_WINDUP 0x0C // 120 VSyncs in place once the far-end count reached 50 with the attacks
+                                             // word above 0 (from the code); a pale blue glow at the car's rear in the
+                                             // shot (seen in game)
+#define ROOM46_BOSS_STATE_CHARGE 0x0D   // z -6976 to -3812 and x 1536 to 213 in 70 VSyncs, toward the far end
+#define ROOM46_BOSS_STATE_CRASHED 0x0E  // at z -3712, the tyre wall, for 80 VSyncs (2 in the hit run); the weak point
+                                        // takes hits in it and in AT_WALL only (from the code)
+#define ROOM46_BOSS_STATE_AT_WALL 0x10  // still at the wall: 60 VSyncs after CRASHED, 40 after HIT
+#define ROOM46_BOSS_STATE_REVERSE 0x11  // backs off the wall, turning: x +762 and z -588 in 44 VSyncs
+#define ROOM46_BOSS_STATE_PAUSE 0x12    // stands for 30 VSyncs
+#define ROOM46_BOSS_STATE_DRIVE_OFF 0x13 // drives on, turning: x -593 and z -779 in 44 VSyncs
+#define ROOM46_BOSS_STATE_RETURN 0x14   // z -5146 to -7335 in 76 VSyncs
+#define ROOM46_BOSS_STATE_SETTLE 0x15   // z -7347 to -6971 in 34 VSyncs, then ROOM46_BOSS_STATE_IDLE
+#define ROOM46_BOSS_STATE_HIT 0x18      // the hit by hand: hp 5 -> 4 on its first row, x -30 to the arena's x limit
+                                        // 0x80, 40 VSyncs, then AT_WALL; an orange blast and a pale glow at the car in
+                                        // the shot (seen in game)
 
 
 // Room46BossSeeker.state, seen in Specter Land room 0x46's fight. Forced setups: story byte 8 written 2 by hand before

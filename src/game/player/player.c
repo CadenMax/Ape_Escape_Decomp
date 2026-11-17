@@ -1160,7 +1160,7 @@ void Player_Update_800607E0(void) {
                 break;
             }
         }
-    } else if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != 0xE0) {
+    } else if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != PLAYER_CLASS_DEATH) {
         Player_SetState_80064268(PLAYER_STATE_DEATH);
         PlayerAct_DeathInWater_800660F4();
         Cd_PlayXA_80011F6C((D_800EC410_game.frame & 1) ? 0xD : 0xF);
@@ -2572,7 +2572,7 @@ unsigned int PlayerCond_RightFlickAny_80065840(void) {
 
 s32 PlayerCond_EnterWater_80065850(void) {
     if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_SWIM ||
-        (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0xE0)
+        (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_DEATH)
         return 0;
 
     if ((D_800EC2A0_player.area >> 12) == 1 && !(D_800EC2A0_player.area & 15)) {
@@ -2702,7 +2702,7 @@ s32 PlayerCond_NoCookies_80065B80(void) {
     ret = 0;
 
     if (D_800EC2A0_player.cookies <= 0) {
-        ret = ret < ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) ^ 0xE0);
+        ret = ret < ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) ^ PLAYER_CLASS_DEATH);
     }
 
     return ret;
@@ -3359,7 +3359,7 @@ s32 Player_HandleContact_80067028(void) {
         return 0;
     }
 
-    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0xD0 || D_800EC2A0_player.state == PLAYER_STATE_SWIM_HURT || D_800EC2A0_player.state == PLAYER_STATE_DEATH || D_800F4E8E_playerBlink > 0) {
+    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_NO_HIT || D_800EC2A0_player.state == PLAYER_STATE_SWIM_HURT || D_800EC2A0_player.state == PLAYER_STATE_DEATH || D_800F4E8E_playerBlink > 0) {
         D_800EC390_playerHurtLatch = 0;
         return 0;
     }
@@ -3439,7 +3439,7 @@ s32 Player_HandleContact_80067028(void) {
         Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 5);
         goto r2;
     case 0xA00:
-        if ((c->stateFlags & PLAYER_CLASS_MASK) == 0xD0 || c->state == PLAYER_STATE_SWIM_HURT) {
+        if ((c->stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_NO_HIT || c->state == PLAYER_STATE_SWIM_HURT) {
             return 1;
         }
 
@@ -3828,8 +3828,8 @@ void Player_UpdateClimb_80067D0C(void) {
     switch (D_800EC2A0_player.state) {
     case PLAYER_STATE_CLIMB_START:
         break;
-    case 0x3B:
-    case 0x3C:
+    case PLAYER_STATE_CLIMB_DOWN_START:
+    case PLAYER_STATE_CLIMB_DOWN:
         p = &D_800EC2A0_player;
         if (p->climbY < p->posY) {
             Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL);
@@ -3839,19 +3839,19 @@ void Player_UpdateClimb_80067D0C(void) {
             p->velZ = -p->dir.vz * 16;
             Player_SetState_80064268(PLAYER_STATE_IDLE);
         } else if (dy <= 0) {
-            Player_SetState_80064268(0x39);
+            Player_SetState_80064268(PLAYER_STATE_CLIMB_HOLD);
         }
         break;
-    case 0x39:
+    case PLAYER_STATE_CLIMB_HOLD:
         if (dy > 0) {
-            Player_SetState_80064268(0x3B);
+            Player_SetState_80064268(PLAYER_STATE_CLIMB_DOWN_START);
         } else if (dy < 0) {
             Player_SetState_80064268(PLAYER_STATE_CLIMB_UP);
         }
         break;
     case PLAYER_STATE_CLIMB_UP:
         if (dy > 0) {
-            Player_SetState_80064268(0x3B);
+            Player_SetState_80064268(PLAYER_STATE_CLIMB_DOWN_START);
             break;
         }
 
@@ -3873,7 +3873,7 @@ void Player_UpdateClimb_80067D0C(void) {
         if (dy == 0) {
             v = D_800EC2A0_player.animFrame - sc->states[D_800EC2A0_player.state].start;
             if (v == 5 || v == 0xF) {
-                Player_SetState_80064268(0x39);
+                Player_SetState_80064268(PLAYER_STATE_CLIMB_HOLD);
             }
         }
         break;

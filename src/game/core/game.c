@@ -627,7 +627,7 @@ s32 Game_PlayerInControl_8005DCA8(void) {
     if ((D_800EC410_game.transitionReq.b - 3) < 3U) {
         if ((D_800EC2A0_player.state != PLAYER_STATE_DEATH_END) && (D_800EC2A0_player.state != PLAYER_STATE_DROWN_END) &&
             (D_800EC2A0_player.state != PLAYER_STATE_PIT_FALL) &&
-            ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != 0xE0)) {
+            ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != PLAYER_CLASS_DEATH)) {
             return 1;
         }
     }
