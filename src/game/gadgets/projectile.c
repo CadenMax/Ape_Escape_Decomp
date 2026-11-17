@@ -18,7 +18,7 @@ extern void VectorNormalSS(void *, void *);
 // A projectile: D_800F5440_projectiles[32], 0x34 bytes each.
 typedef struct Projectile {
     u8 state;                           // PROJECTILE_*
-    u8 flags;                           // low nibble motion (1 = gravity added to velY); & 0x60 surface response (0 = step back and end, 0x20 = velY * -7/8, else velY / -2 and velX/velZ halved); 0x10 trail on (Projectile_SetTrail)
+    u8 flags;                           // PROJECTILE_MOTION_MASK / _SURFACE_MASK / _FLAG_TRAIL (below)
     u8 life;                            // frames left; 0 ends the projectile with reason 2
     u8 unk3;
     void (*onEnd)(struct Projectile *, s32); // end callback (p, reason): 0 hit (contact 6 or 0xB), 1 room surface (contact 0xA, written by Collision_UpdateAttack after Collision_QuerySurface), 2 life ran out
@@ -55,6 +55,24 @@ typedef struct Projectile {
 #define PROJECTILE_TIMED_OUT 2          // 2 VSyncs, then PROJECTILE_FREE: shot 2, on the row its life counter (29 at
                                         // the first flying row, one less each update) reached 0, after 58 VSyncs
 #define PROJECTILE_FLYING 3             // from Projectile_Alloc: 56, 58 and 52 VSyncs
+
+// Projectile.flags, given by Projectile_Set_80084C18's caller (0 from Projectile_Alloc_80084B98); Projectiles_Move is
+// the only reader (from the code).
+#define PROJECTILE_MOTION_MASK 0xF      // the motion mode Projectiles_Move switches on (from the code)
+#define PROJECTILE_MOTION_GRAVITY 1     // motion mode 1: gravity is added to velY each update (from the code); only
+                                        // the enemy shots of kind 10 are given it (0x21 / 0x41, from the code)
+#define PROJECTILE_SURFACE_MASK 0x60    // the response to a room-surface contact: 0 steps back and ends; otherwise,
+                                        // when moving down, 0x20 turns velY to -7/8 of itself and any other value
+                                        // halves velX / velZ and turns velY to -1/2, then a velY above -gravity ends
+                                        // it (from the code)
+#define PROJECTILE_FLAG_TRAIL 0x10      // set only by Projectile_SetTrail_80084C44; the trail strip is drawn while it
+                                        // is set (from the code). Seen in RAM in Fossil Field room 0x01 on a Slingshot
+                                        // shot (the Slingshot put in Spike's hand by a RAM write, his facing written by
+                                        // hand, the right stick held back 12 VSyncs and let go): flags read 0x10 from
+                                        // the shot's first row (PROJECTILE_FLYING for 6 VSyncs) on, and stayed 0x10
+                                        // after it was freed; no gravity, velY 0. An earlier stick hold made no shot
+                                        // (Spike's state 0x80, then 0x81 for 2 VSyncs, the second after the hold
+                                        // ended); never hurt.
 
 // A trail style: D_800B2A10_trailStyles[], 3 bytes each (Projectile_SetTrail_80084C44).
 typedef struct TrailStyle {
@@ -128,7 +146,7 @@ void Projectile_Set_80084C18(Projectile *p, SVECTOR *pos, s16 *vel, u8 flags) {
 }
 
 void Projectile_SetTrail_80084C44(Projectile *p, s32 trail) {
-    p->flags |= 0x10;
+    p->flags |= PROJECTILE_FLAG_TRAIL;
     p->trailTexture = D_800B2A10_trailStyles[trail].texture;
     p->trailWidth = D_800B2A10_trailStyles[trail].width;
     p->trailLength = D_800B2A10_trailStyles[trail].length;
@@ -214,7 +232,7 @@ void Projectiles_Move_80084D64(void) {
             }
 
             if (type == 0xA) {
-                mode = p->flags & 0x60;
+                mode = p->flags & PROJECTILE_SURFACE_MASK;
                 if (mode == 0) {
                     p->pos->vx -= p->velX;
                     p->pos->vy -= p->velY;
@@ -263,14 +281,14 @@ void Projectiles_Move_80084D64(void) {
 
         p->area = res;
 
-        switch (p->flags & 0xF) {
+        switch (p->flags & PROJECTILE_MOTION_MASK) {
         case 0:
         default:
             pos->vx += p->velX;
             pos->vy += p->velY;
             pos->vz += p->velZ;
             break;
-        case 1:
+        case PROJECTILE_MOTION_GRAVITY:
             pos->vx += p->velX;
             pos->vy += p->velY;
             pos->vz += p->velZ;
@@ -295,7 +313,7 @@ void Projectiles_Move_80084D64(void) {
             Collision_Set_80071EA4(7, p->shape, (CollisionOwner *)p->owner);
         }
 
-        if (p->flags & 0x10) {
+        if (p->flags & PROJECTILE_FLAG_TRAIL) {
             // prevPos is never read, but the original performs this copy; needed for the byte match
             prevPos = *pos;
             VectorNormalSS(&p->velX, &trailEnd);

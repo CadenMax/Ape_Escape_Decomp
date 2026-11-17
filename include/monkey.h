@@ -173,9 +173,36 @@
 // into PLAYER_STATE_DEATH 4 VSyncs after the first placement, then PLAYER_STATE_DEATH_END to the end of the record,
 // and no swing ran, cause not told apart.
 #define MONKEY_EDGE_NET_SKIPS 0x2000000
+// 0x1: Monkey_StartEdgeAction_80036CF0 starts the jump (Monkey_StartJump_80035A9C, MONKEY_ACTION_JUMP) on such an edge
+// when MONKEY_FLAG_NODE_WAIT is clear and none of the bits it tests first (0x100, 0x800 with a 0x200 node, 0x20,
+// 0x20000, 8, 4, 0x10) is set; Monkey_PushNode_800350A0 sets Monkey.avoidNode to the node left when a jumping monkey
+// arrives on such an edge, one of the cases it does so in (from the code). A running monkey also jumps on an edge
+// without the bit, at random (10 in 100, with the next node 300 to 800 away; from the code): seen in RAM in Dexter's
+// Island room 0x1A, one monkey jumped twice so after Spike was placed by hand near it (he then fell, slid and was
+// knocked back with no input, causes not told apart). Seen in RAM in Jungle River room 0x06: a monkey leaving its
+// waiting node (MONKEY_NODE_WAIT_ZAKO below; the zako's status written by hand) took two such edges in a row, in action
+// 4 for 36 VSyncs on each: 21 up then 492 down in y, 320 in x and 128 in z on the first; 184 up and 200 back down in y,
+// 688 in x and 240 in z on the second (y grows down). No input; Spike never hurt.
+#define MONKEY_EDGE_JUMP 0x1
+// 0x20000: Monkey_StartEdgeAction_80036CF0 starts action 0x35 on such an edge (Monkey_StartEdgeMove35_80035FAC) when
+// MONKEY_FLAG_NODE_WAIT is clear and 0x100, the 0x800 fly start and 0x20 are not tested true first;
+// Monkey_Think_800412D0 puts a hit-reacting monkey on a MONKEY_EDGE_3D edge with this bit or 0x20 0x100 below the
+// edge's height, when it is not jumping, not on a 0x40 or MONKEY_NODE_ON_ZAKO node's path, not in actions 0x1E, 0x20,
+// 0x2F or 0x30, and not in action 0x1A in the room-0x46 / stage-kind mode (from the code). Seen in game in TV Tower
+// room 0x43 with the camera held by hand and no input: in action 0x35 a brown figure with a yellow middle was under a
+// horizontal brown bar with one or both arms up at it, further along the bar in each shot (in RAM x unchanged, z 1234
+// -> 312 in 226 VSyncs, y within 127). Seen in RAM in another run with no input: two monkeys in action 0x35 on such
+// edges for 227 and 312 VSyncs, x unchanged, y within 127 and 171. In a third run (the Stun Club put in Spike's hand by
+// hand, Spike placed by hand 150 beside the monkey with his facing written by hand, the right stick held up 4 VSyncs,
+// three times 30 VSyncs apart) the first swing's contact (hitKind 0xB for 2 VSyncs) started MONKEY_ACTION_HIT_LIGHT,
+// and from the next update its y read 256 lower (-5856 -> -5600); the edge also had MONKEY_EDGE_FALL_OFF, and the fall
+// action 0x2F followed 28 VSyncs later (5,894 down in y). Spike fell after each placement, then read PLAYER_STATE_FALL
+// for 60 VSyncs and PLAYER_STATE_PIT_FALL to the end of the record, with no input after the third swing, causes not
+// told apart. Bit 0x20 (action 0x1A) stays a number.
+#define MONKEY_EDGE_HANG 0x20000
 
 // MonkeyNode.flags bits (docs/monkeys.md, "Route graph nodes"); Monkey_EnterNode_80040DB0 acts on most of them when a
-// monkey arrives at the node. Bits 1, 8, 0x40, 0x200, 0x800, 0x8000, 0x10000 and 0x100000 stay numbers.
+// monkey arrives at the node. Bits 1, 8, 0x40, 0x200, 0x800, 0x8000 and 0x100000 stay numbers.
 // 4: the monkey stops at the node in action 0x42 for param updates (Monkey.nodeWait), with MONKEY_FLAG_NODE_WAIT set
 // (from the code). Seen in RAM in Dexter's Island room 0x1A with no input: an alerted monkey arriving at such nodes
 // (param 60) stood still in action 0x42 six times, nodeWait 59 on the first row and counted down to 0, 120 VSyncs each
@@ -203,6 +230,17 @@
 #define MONKEY_NODE_SIGNAL_ZAKO 0x4000
 #define MONKEY_NODE_SIGNAL_TRIGGER 0x20000
 #define MONKEY_NODE_SIGNAL_SHAKE 0x40000
+// 0x10000: the monkey waits at the node on a zako (from the code): Monkey_EnterNode_80040DB0 stops it in action 0 with
+// MONKEY_FLAG_NODE_WAIT unless the zako of spawn (nodeHistory[1]'s param / 100) reads status 2;
+// MonkeyAct_InPlace_8003DC9C, at such a node, alerts it (Monkey_DecideAlert_80037570) when the zako of spawn param
+// reads status 2 or 1 while its action runs (otherwise, one update in 20 at random, it sends that zako
+// ZAKO_SIGNAL_MONKEY_IN_PLACE), and when that zako reads 2 once the action has ended. Seen in RAM in Jungle River room
+// 0x06 with no input: a monkey (MONKEY_FLAG_HIDDEN set) stood in action 0 at such a node (param 0; spawn 0 is a type
+// 0x37 at the node's spot) for 198 rows while that zako's monkeySignal read 3 eight times; with the zako's status
+// written 2 by hand each time MonkeyAct_InPlace started (from VSync 200 for 20 VSyncs) the monkey was alerted (action
+// 3) on row 201 and left the node on 203. In a run where the status was written by hand once per VSync instead (the
+// zako's own update clears it every frame, from the code) the monkey stayed on every row. Spike never hurt.
+#define MONKEY_NODE_WAIT_ZAKO 0x10000
 // 0x80000: a calm monkey arriving plays the node animation (actions 0x32-0x34, Monkey_StartNodeAnim_80035938), looping
 // param2 % 100 times, the loops counted in Monkey.flags.b[0] (from the code). Seen in RAM in room 0x35 with no input,
 // both monkeys already looping (action 0x33) at the first row: one at a node with param2 510 counted its loops up to

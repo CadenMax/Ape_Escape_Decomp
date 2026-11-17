@@ -121,9 +121,18 @@ typedef struct {
     s32 length;                         // sectors played before it stops / loops
     u8 file;                            // CdlFILTER.file
     u8 chan;                            // CdlFILTER.chan
-    u8 flags;                           // bit 0 double speed, bit 1 loop, bits 2-3 CD volume
+    u8 flags;                           // XA_TRACK_* (below)
     u8 unkB;
 } XaTrack;
+
+// XaTrack.flags (from the code; D_800A8610_xaTracks gives 2 to tracks 0-3, 1 to tracks 4-56 and 5 to track 57).
+#define XA_TRACK_DOUBLE_SPEED 1         // Cd_PlayXA_80011F6C sets the CD mode 0xC8 instead of 0x48 (the 0x80 bit,
+                                        // CdlModeSpeed)
+#define XA_TRACK_LOOP 2                 // Cd_XAManage_80012110 plays the track again when it has passed its length,
+                                        // and after a disk error while streaming
+#define XA_TRACK_VOLUME_MASK 0xC        // the CD volume Cd_PlayXA sets through Sound_SetCDVolume_80086320:
+#define XA_TRACK_VOLUME_BGM 4           // mode 0, D_800BF73E_soundBgmVolume * 127 / 75;
+#define XA_TRACK_VOLUME_SFX 8           // mode 1, D_800BF740_soundSfxVolume (no track has it); neither, 127
 
 // An entry of the HED file table D_800B7F10_fileTable (KKIIDDZZ.HED, made absolute by Cd_LoadFileTable_80011CF8).
 typedef struct {
@@ -1020,11 +1029,11 @@ s32 Cd_PlayXA_80011F6C(s32 track) {
     s32 vol;
     CdManager *c;
 
-    switch (D_800A8610_xaTracks[track].flags & 0xC) {
-    case 4:
+    switch (D_800A8610_xaTracks[track].flags & XA_TRACK_VOLUME_MASK) {
+    case XA_TRACK_VOLUME_BGM:
         vol = 0;
         break;
-    case 8:
+    case XA_TRACK_VOLUME_SFX:
         vol = 1;
         break;
     default:
@@ -1039,7 +1048,7 @@ s32 Cd_PlayXA_80011F6C(s32 track) {
     Cd_Queue_80012360(CdlSetfilter, filter, D_800E3994_cdResult, 0);
     mode[0] = 0x48;
 
-    if (D_800A8610_xaTracks[track].flags & 1) {
+    if (D_800A8610_xaTracks[track].flags & XA_TRACK_DOUBLE_SPEED) {
         mode[0] = 0xC8;
     }
 
@@ -1075,7 +1084,7 @@ s32 Cd_XAManage_80012110(void) {
                     D_800E3950_cd.xaSector = sector;
 
                     if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].length < sector - D_800A8610_xaTracks[D_800E3950_cd.xaTrack].start) {
-                        if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & 2) {
+                        if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & XA_TRACK_LOOP) {
                             Cd_PlayXA_80011F6C(D_800E3950_cd.xaTrack);
                         }
 
@@ -1105,7 +1114,7 @@ s32 Cd_XAManage_80012110(void) {
         if (D_800E3950_cd.state & 0x10000) {
             D_800E3950_cd.state = CD_STATE_DISK_ERROR;
 
-            if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & 2) {
+            if (D_800A8610_xaTracks[D_800E3950_cd.xaTrack].flags & XA_TRACK_LOOP) {
                 Cd_PlayXA_80011F6C(D_800E3950_cd.xaTrack);
             }
         }

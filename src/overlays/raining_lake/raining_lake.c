@@ -144,9 +144,21 @@ typedef struct {
     s16 x;
     s16 y;
     s16 z;
-    s8 flag;
+    s8 flag;                            // DROP_*; 3-5 the splash sprite's frame
     u8 speed;
 } Drop;
+
+// Drop.flag, a rain drop's state (Mechanism_RainUpdate_8013E950). Seen in RAM in room 0x02 with no input (eight of the
+// 230 drops over 200 VSyncs, cookies held at 5 by hand).
+#define DROP_FREE 0     // set falling again on the next update, 0x258 above a point a quarter of the way from the
+                        // camera eye to its target (from the code); 2 to 16 VSyncs between falls (seen in RAM)
+#define DROP_FALLING 1  // y grows by the drop's speed each update and it is drawn as a streak (from the code); one drop
+                        // fell 136 per update; falls of 6 to 13 VSyncs, 74 ending at 0 (from the code, below the
+                        // splash height outside the splash box) and 30 in a splash (seen in RAM)
+#define DROP_SPLASH 2   // written where a drop reaches the splash height within 0x400 of the camera in x and z (from
+                        // the code); the same update's draw steps it to 3 when it is in view, so no row read 2: the
+                        // 30 splashes read 3, 4 and 5 (the sprite's frames, a count; 2 VSyncs each but for one 4 of 1
+                        // and one 5 of 5 VSyncs), then 0; one more read 5 on the first row (seen in RAM)
 
 typedef union { u16 u; s16 s; } H16;
 
@@ -881,8 +893,8 @@ s32 Mechanism_RainUpdate_8013E950(void) {
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     d = D_8013F7B8_rainDrops;
     for (; i >= 0; i--, d++) {
-        if (d->flag == 0) {
-            d->flag = 1;
+        if (d->flag == DROP_FREE) {
+            d->flag = DROP_FALLING;
             r0 = sp->seed0 * 5 + 1;
             r1 = sp->seed1 * 5 + 1;
             sp->seed0 = r0;
@@ -899,7 +911,7 @@ s32 Mechanism_RainUpdate_8013E950(void) {
             d->speed = ((r0 >> 8) & 0x3F) + 0x80;
         }
 
-        if (d->flag == 1) {
+        if (d->flag == DROP_FALLING) {
             d->x += wx;
             d->y += d->speed;
             d->z += wz;
@@ -907,11 +919,11 @@ s32 Mechanism_RainUpdate_8013E950(void) {
             if (lim < sp->cam.vy + d->y) {
                 if ((u16)(d->x + 0x3FF) < 0x7FF && d->z >= -0x3FF && d->z < 0x400) {
                     d->y = lim - sp->cam.vy;
-                    d->flag = 2;
+                    d->flag = DROP_SPLASH;
                     sp->seed0 = sp->seed0 * 5 + 1;
                     sp->seed1 = sp->seed1 * 5 + 1;
                 } else {
-                    d->flag = 0;
+                    d->flag = DROP_FREE;
                     continue;
                 }
             }
@@ -932,7 +944,7 @@ s32 Mechanism_RainUpdate_8013E950(void) {
         sp->sx = tx;
         if ((u32)(sp->sx + 0xC0) < 0x301 && sp->otz > 0 && sp->otz < 0x800) {
             f = d->flag;
-            if (f == 1) {
+            if (f == DROP_FALLING) {
                 LineG2M *l = (LineG2M *)p;
                 sp->pos.vx -= wx;
                 sp->pos.vy -= (d->speed * 3) >> 1;
@@ -950,7 +962,7 @@ s32 Mechanism_RainUpdate_8013E950(void) {
                 p = (PolyFT4Words *)(l + 1);
             } else if (f >= 5) {
 kill:
-                d->flag = 0;
+                d->flag = DROP_FREE;
             } else {
                 d->flag = d->flag + 1;
                 w = 0xA40 / sp->otz;

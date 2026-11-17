@@ -1088,7 +1088,7 @@ s32 Monkey_NodeTriggered_80034A4C(s16 node) {
         ((D_800B4DC0_monkeyNodes[node].flags & 8) && Monkey_StageKind368OrRoom46_80033A0C() == 0 &&
          D_800B4DC8_curMonkey->targetDist < D_800B4DC0_monkeyNodes[node].param) ||
         ((D_800B4DC0_monkeyNodes[node].flags & 0x8000) && D_800B4DC8_curMonkey->targetDist >= 0x5DD) ||
-        ((D_800B4DC0_monkeyNodes[node].flags & 0x10000) &&
+        ((D_800B4DC0_monkeyNodes[node].flags & MONKEY_NODE_WAIT_ZAKO) &&
          Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[node].param) == 2)) {
         ret = 1;
     }
@@ -1195,7 +1195,7 @@ void Monkey_PushNode_800350A0(s16 node) {
     D_800B4DC8_curMonkey->nodeHistory[0] = node;
     Monkey_RefreshNodeDest_800355FC();
 
-    if ((Monkey_IsJumping_80033C54() == 0) || ((D_800B4DC8_curMonkey->edgeFlags & 1) == 0)) {
+    if ((Monkey_IsJumping_80033C54() == 0) || ((D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_JUMP) == 0)) {
         act = D_800B4DC8_curMonkey->action;
         if ((act != 9) && (act != 0x1A) && (act != 0x35)) {
             if ((D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_AVOID_FROM_NODE) == 0) {
@@ -1939,7 +1939,7 @@ s32 Monkey_StartEdgeAction_80036CF0(void) {
         flags = p->edgeFlags;
         if (flags & 0x20) {
             Monkey_StartEdgeMove1A_80035FDC();
-        } else if (flags & 0x20000) {
+        } else if (flags & MONKEY_EDGE_HANG) {
             Monkey_StartEdgeMove35_80035FAC();
         } else if (flags & 8) {
             Monkey_SetAction_80033240(10);
@@ -1956,7 +1956,7 @@ s32 Monkey_StartEdgeAction_80036CF0(void) {
             } else {
                 Monkey_StartSwimTurning_80035F74();
             }
-        } else if (flags & 1) {
+        } else if (flags & MONKEY_EDGE_JUMP) {
             Monkey_StartJump_80035A9C();
         } else if (flags & 0x10000) {
             Monkey_StartJumpPhased_80036984();
@@ -3615,8 +3615,8 @@ s32 Monkey_SelectNode_8003B094(s16 force, s16 forceStep) {
         if (Monkey_RouteGoal_80038A3C(force, forceStep) != 0 ||
             (Monkey_StageKind368OrRoom46_80033A0C() == 0 && D_800B4DC8_curMonkey->action != MONKEY_ACTION_DASH &&
              Monkey_RouteAway_80038ABC(force, 1) != 0)) {
-            if (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && forceStep != 1 &&
-                Monkey_IsNodeLooping_80035624() != 0) {
+            if (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & MONKEY_NODE_WAIT_ZAKO) &&
+                forceStep != 1 && Monkey_IsNodeLooping_80035624() != 0) {
                 bestVal = 0x40000000;
                 Monkey_ScoreLinks_8003AC74(D_800B4DC8_curMonkey->nodeHistory[1]);
                 best = -1;
@@ -4629,10 +4629,10 @@ void MonkeyAct_InPlace_8003DC9C(void) {
         }
 
         fl5 = D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags;
-        if (fl5 & 0x10000) {
+        if (fl5 & MONKEY_NODE_WAIT_ZAKO) {
             if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param) == 2 || Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param) == 1) {
                 Monkey_DecideAlert_80037570();
-            } else if ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && (Monkey_Rand_80032E50() % 20) == 0) {
+            } else if ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & MONKEY_NODE_WAIT_ZAKO) && (Monkey_Rand_80032E50() % 20) == 0) {
                 Zako_SignalBySpawn_80052CC0(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param, ZAKO_SIGNAL_MONKEY_IN_PLACE);
             }
         } else if ((fl5 & 0x400) || FLAG3(D_800B4DC8_curMonkey->action)) {
@@ -4690,7 +4690,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                 ps = &D_800B4DC0_monkeyNodes;
                 pq = *pp;
                 fl8 = (*ps)[pq->nodeHistory[1]].flags;
-                if (fl8 & 0x10000) {
+                if (fl8 & MONKEY_NODE_WAIT_ZAKO) {
                     if (Zako_GetStatusBySpawn_80052C6C((*ps)[pq->nodeHistory[1]].param) == 2) {
                         Monkey_DecideAlert_80037570();
                     }
@@ -4717,10 +4717,10 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                         (((*ps)[(*pp)->nodeHistory[1]].flags & 8) && Monkey_StageKind368OrRoom46_80033A0C() == 0 &&
                          (*pp)->targetDist < (*ps)[(*pp)->nodeHistory[1]].param) ||
                         ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x8000) && D_800B4DC8_curMonkey->targetDist >= 0x5DD) ||
-                        ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param) == 2) ||
+                        ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & MONKEY_NODE_WAIT_ZAKO) && Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param) == 2) ||
                         (D_800B4DC8_curMonkey->alerted == 1 && !FLAG3(D_800B4DC8_curMonkey->action) && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0) ||
                         (D_800B4DC8_curMonkey->action != MONKEY_ACTION_SCRATCH &&
-                         ((!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x10000) && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0 &&
+                         ((!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & MONKEY_NODE_WAIT_ZAKO) && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0 &&
                            (D_800AEC40_monkeyClock + D_800B4DC8_curMonkey->id + 3) % 150 == 0 && Monkey_DetectTarget_800405E4(1) == 0) ||
                           (D_800B4DC8_curMonkey->action != MONKEY_ACTION_SCRATCH && Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) == 0 && D_800B4DC8_curMonkey->targetDist < 200)))) {
                         if (D_800B4DC8_curMonkey->action == 0xB && (u32)(D_800B4DC8_curMonkey->targetDist - 300) >= 0x4B1) {
@@ -5501,7 +5501,7 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
         Monkey_SetAction_80033240(0x42);
         ret = 1;
         D_800B4DC8_curMonkey->alerted = 0;
-    } else if (D_800B4DC0_monkeyNodes[node].flags & 0x10000) {
+    } else if (D_800B4DC0_monkeyNodes[node].flags & MONKEY_NODE_WAIT_ZAKO) {
         if (Zako_GetStatusBySpawn_80052C6C(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100) != 2) {
             D_800B4DC8_curMonkey->flags.w |= MONKEY_FLAG_NODE_WAIT;
             Monkey_SetAction_80033240(0);
@@ -5820,7 +5820,8 @@ void Monkey_Think_800412D0(void) {
         if (D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_3D) {
             if (Monkey_StageKind368OrRoom46_80033A0C() && D_800B4DC8_curMonkey->action == 0x1A) {
                 D_800B4DC8_curMonkey->posY = Monkey_EdgeY_80040D1C(1);
-            } else if ((D_800B4DC8_curMonkey->edgeFlags & 0x20020) && Monkey_IsHitReacting_80033CA0()) {
+            } else if ((D_800B4DC8_curMonkey->edgeFlags & (MONKEY_EDGE_HANG | 0x20)) &&
+                       Monkey_IsHitReacting_80033CA0()) {
                 D_800B4DC8_curMonkey->posY = Monkey_EdgeY_80040D1C(0) + 0x100;
             } else {
                 D_800B4DC8_curMonkey->posY = Monkey_EdgeY_80040D1C(0);

@@ -109,9 +109,17 @@ typedef struct {
     s16 x;
     s16 y;
     s16 z;
-    s8 flag;
+    s8 flag;                            // DROP_*
     u8 speed;
 } Drop;
+
+// Drop.flag of a snowflake (FrozenOcean_DrawSnow_8013F678); the snow uses only these two of Raining Lake's rain-drop
+// values. Seen in RAM in room 0x1D with no input (eight of the 230 flakes over 200 VSyncs, cookies held at 5 by hand).
+#define DROP_FREE 0     // set when a flake is more than 0x200 below the camera, or on screen at a depth out of range
+                        // (from the code); 9 times, 2 VSyncs each, then falling again higher up (one flake's y 520 ->
+                        // -1103 relative to the camera; y grows down) (seen in RAM)
+#define DROP_FALLING 1  // y grows by its speed plus the fall step each update (from the code); one flake 12 per update
+                        // (seen in RAM)
 
 typedef union { u16 u; s16 s; } H16;
 
@@ -1213,8 +1221,8 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
     oz = (s16)wz << 3;
 
     for (; i >= 0; i--, d++) {
-        if (d->flag == 0) {
-            d->flag = 1;
+        if (d->flag == DROP_FREE) {
+            d->flag = DROP_FALLING;
             r0 = sp->seed0 * 5 + 1;
             r1 = sp->seed1 * 5 + 1;
             sp->seed0 = r0;
@@ -1236,7 +1244,7 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
         d->z += wz;
         {
         s16 lim; s32 yy; lim = sp->cam.vy + 0x200; yy = sp->cam.vy + d->y; if (lim < yy) {
-            d->flag = 0;
+            d->flag = DROP_FREE;
             continue;
         }
         }
@@ -1256,7 +1264,7 @@ s32 FrozenOcean_DrawSnow_8013F678(void) {
         sp->sx = tx;
         if ((u32)(sp->sx + 0x20) < 0x1C1 && sp->sy >= -0x20 && sp->sy < 0x121) {
             if ((u32)(sp->otz - 1) >= 0xFFF) {
-                d->flag = 0;
+                d->flag = DROP_FREE;
             } else {
                 w = 0x11F0 / sp->otz;
                 h = 0xF60 / sp->otz;
