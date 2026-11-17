@@ -1194,14 +1194,14 @@ void ZakoAI_Type39_Init_8013F528(Zako *z) {
     D_80140D48_type39Spawned = 1;
     z->flags.w = z->flags.w & ~ZAKO_FLAG_HITTABLE;
     ZakoAI_Type39_SetLoopSE_8013F4D4(z, 0xB1);
-    z->state = 1;
+    z->state = ZAKO_T39_STATE_WAIT_ON_BACK;
     z->anim = 3;
     D_80140D4C_type39 = z;
     z->animFrame = z->animTable[3].start;
 }
 
 void ZakoAI_Type39_StartTurn_8013F5F8(Zako *z) {
-    z->state = 3;
+    z->state = ZAKO_T39_STATE_TURN;
     z->anim = 4;
     D_80140D40_hittable = 0;
     z->animFrame = z->animTable[4].start;
@@ -1255,7 +1255,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
     ZakoAI_Type39_BodyHitSphere_8013F37C(z);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T39_STATE_WAIT_ON_BACK:
         ZakoAI_Type39_DownedSparkles_8013F6FC(z);
 
         if (((D_800EC2C8_playerPosY - z->posY) < 0 ? -(D_800EC2C8_playerPosY - z->posY) : (D_800EC2C8_playerPosY - z->posY)) < 30 &&
@@ -1265,7 +1265,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             ZakoAI_Type39_CheckHit_8013F64C(z);
         }
         break;
-    case 2:
+    case ZAKO_T39_STATE_ON_BACK:
         ZakoAI_Type39_DownedSparkles_8013F6FC(z);
         ZakoAI_Type39_CheckHit_8013F64C(z);
 
@@ -1273,12 +1273,12 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             ZakoAI_Type39_StartTurn_8013F5F8(z);
         }
         break;
-    case 3:
+    case ZAKO_T39_STATE_TURN:
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
             if (z->life != 0) {
-                z->state = 4;
+                z->state = ZAKO_T39_STATE_CHARGE;
                 z->anim = 0;
                 z->animFrame = z->animTable[z->anim].start;
                 Obj_Countdown_800558AC(z, 0x1E);
@@ -1290,7 +1290,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             }
         }
         break;
-    case 4:
+    case ZAKO_T39_STATE_CHARGE:
         if (z->countdown != 0) {
             z->countdown--;
             Zako_TurnToPlayer_8005698C(z);
@@ -1299,7 +1299,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
         Zako_SetForwardVel_80056220(z, 0x2D);
 
         if (Zako_IsOutsideArea_80055390(z, 0) != 0) {
-            z->state = 5;
+            z->state = ZAKO_T39_STATE_BOUNCE;
             z->anim = 2;
             z->animFrame = z->animTable[2].start;
             z->velX /= -2;
@@ -1340,11 +1340,11 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             ZakoAI_Type39_SetLoopSE_8013F4D4(z, 0x7C);
         }
         break;
-    case 5:
+    case ZAKO_T39_STATE_BOUNCE:
         Obj_ApplyVelocity_80055510(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 2;
+            z->state = ZAKO_T39_STATE_ON_BACK;
             z->anim = 3;
             z->animFrame = z->animTable[z->anim].start;
             Obj_Countdown_800558AC(z, 0x3C);
@@ -1440,7 +1440,7 @@ void ZakoAI_Type22_JoinOrbit_8013FF58(Zako *z) {
     ZakoAI_Type22_PickOrbitSide_8013FEF0(z);
     angle = Math_AngleXZ_80046360(z->posX - D_80140D4C_type39->homeX, z->posZ - D_80140D4C_type39->homeZ);
     z->orbitAngle = angle % 0x1000;
-    z->state = 2;
+    z->state = ZAKO_T22_STATE_JOIN;
     z->anim = 3;
     z->animFrame = z->animTable[3].start;
     Obj_Countdown_800558AC(z, 0x14);
@@ -1462,7 +1462,7 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
     if (!((obj->flags.w >> 3) & 1)) {
         obj->shadowSize = 100;
         obj->turnSpeed = 0xB6;
-        obj->state = 1;
+        obj->state = ZAKO_T22_STATE_WAIT;
         obj->anim = 0;
         obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
         D_80140D50_joinOrbitFlag = 0;
@@ -1486,25 +1486,25 @@ void ZakoAI_Type22_Update_80140070(Zako *obj) {
     ZakoAI_Type22_CheckJoinOrbit_8014001C(obj);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T22_STATE_WAIT:
         Zako_TurnToPlayer_8005698C(obj);
 
         if (D_80140D48_type39Spawned != 0) {
             ZakoAI_Type22_JoinOrbit_8013FF58(obj);
         }
         break;
-    case 2:
+    case ZAKO_T22_STATE_JOIN:
         Zako_TurnToPlayer_8005698C(obj);
 
         if (Obj_Countdown_800558AC(obj, -1) == 0) {
             if (ZakoAI_Type22_NearType39_8013FE5C(obj, 0) != 0) {
-                obj->state = 3;
+                obj->state = ZAKO_T22_STATE_ORBIT;
                 obj->anim = 2;
                 obj->animFrame = obj->animTable[2].start;
             }
         }
         break;
-    case 3:
+    case ZAKO_T22_STATE_ORBIT:
         if (ZakoAI_Type22_NearType39_8013FE5C(obj, 0x12C) != 0) {
             ZakoAI_Type22_PickOrbitSide_8013FEF0(obj);
             Zako_OrbitHome_80055E8C(obj, 0x28);

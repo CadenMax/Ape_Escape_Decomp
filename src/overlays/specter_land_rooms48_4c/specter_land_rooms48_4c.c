@@ -883,14 +883,14 @@ void ZakoAI_Type18_CheckRange_8013EE30(Zako *z, Zako *parent) {
     dz = pl->posZ - z->posZ;
     d = dx * dx + dz * dz;
     if (d > 0x240000 || parent->life == 0) {
-        z->state = 5;
+        z->state = ZAKO_T18_STATE_VANISH;
         z->unk8F = 0;
         return;
     }
 
     near = 0x40000;
-    if (z->state != 6 && d < near) {
-        z->state = 6;
+    if (z->state != ZAKO_T18_STATE_ATTACK && d < near) {
+        z->state = ZAKO_T18_STATE_ATTACK;
         z->anim = 2;
         z->animFrame = z->animTable[2].start;
         z->flags.w &= ~1;
@@ -942,7 +942,7 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
     if (!((actor->flags.w >> 3) & 1)) {
         actor->shadowSize = 0x32;
         actor->turnSpeed = 0x44;
-        actor->state = 1;
+        actor->state = ZAKO_T18_STATE_EMERGE;
         actor->anim = 0;
         actor->animFrame = actor->animTable[0].start;
         Zako_SetTypeModel_80052058(actor, 0xB2);
@@ -961,7 +961,7 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
 
     state = actor->state;
     switch (state) {
-    case 1:
+    case ZAKO_T18_STATE_EMERGE:
         Zako_TurnToPlayer_8005698C(actor);
         tmp = actor->unk8F;
         actor->unk8F = tmp + 2;
@@ -969,7 +969,7 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
         ZakoAI_Type18_EmergeModels_8013EF94(actor);
 
         if (actor->animFrame >= actor->animTable[actor->anim].end) {
-            actor->state = 4;
+            actor->state = ZAKO_T18_STATE_CHASE;
             actor->anim = state;
             frame = actor->animTable[1].start;
             actor->unkA8 = 0;
@@ -979,11 +979,11 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
             Zako_SetTypeModel_80052058(actor, 0xB0);
         }
         break;
-    case 4:
+    case ZAKO_T18_STATE_CHASE:
         ZakoAI_Type18_Fly_8013EEF4(actor, 1, 1);
         ZakoAI_Type18_CheckRange_8013EE30(actor, other);
         break;
-    case 6:
+    case ZAKO_T18_STATE_ATTACK:
         if (actor->unkA8 != 0) {
             ZakoAI_Type18_Fly_8013EEF4(actor, 0,
                           actor->animFrame < actor->animTable[actor->anim].start + 0x2A);
@@ -995,12 +995,12 @@ void ZakoAI_Type18_Update_8013EFF8(Zako *actor) {
         ZakoAI_Type18_CheckRange_8013EE30(actor, other);
 
         if (actor->animFrame >= actor->animTable[actor->anim].end) {
-            actor->state = 5;
+            actor->state = ZAKO_T18_STATE_VANISH;
             actor->anim = 1;
             actor->animFrame = actor->animTable[1].start;
         }
         break;
-    case 5:
+    case ZAKO_T18_STATE_VANISH:
         phase = (actor->unk8F + 1) % 4;
         actor->unk8F = phase;
 

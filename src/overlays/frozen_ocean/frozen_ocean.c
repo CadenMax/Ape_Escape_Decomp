@@ -592,7 +592,7 @@ void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 unused1, s32 unused2) {
         z->turnSpeed = 0x1000;
         z->flags.w |= ZAKO_FLAG_HAS_ATTACH;
         z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 6, 0x47);
-        z->state = 1;
+        z->state = ZAKO_T1B_STATE_WAIT;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
         z->flags.w |= ZAKO_FLAG_INIT;
@@ -606,35 +606,35 @@ void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 unused1, s32 unused2) {
     ZakoAI_Type1B_RideHost_8013DED0(z);
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T1B_STATE_WAIT:
         Obj_TurnToward_8005687C(z, host->dir.vx, host->dir.vz, 0, z->turnSpeed);
         ZakoAI_Type1B_DrawLight_8013DEFC(z, 0);
 
         if (host->state == 4) {
-            z->state = 2;
+            z->state = ZAKO_T1B_STATE_AIM;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
             Zako_TurnToPlayer_8005698C(z);
             Obj_PlaySE_80055424(z, 0x54);
         }
         break;
-    case 2:
+    case ZAKO_T1B_STATE_AIM:
         ZakoAI_Type1B_DrawLight_8013DEFC(z, 1);
 
         if (host->state != 4) {
-            z->state = 3;
+            z->state = ZAKO_T1B_STATE_SHOOT;
             z->anim = state;
             z->animFrame = z->animTable[2].start;
             Obj_Countdown_800558AC(z, 0x1E);
         }
         break;
-    case 3:
+    case ZAKO_T1B_STATE_SHOOT:
         Zako_TurnToPlayer_8005698C(z);
         ZakoAI_Type1B_Shoot_8013DF80(z);
         ZakoAI_Type1B_DrawLight_8013DEFC(z, 1);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 1;
+            z->state = ZAKO_T1B_STATE_WAIT;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
         }

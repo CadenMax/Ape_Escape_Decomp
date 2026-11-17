@@ -643,6 +643,38 @@ extern s8 D_800E78AC_zakoValue2;
                                             // ZAKO_T56_STATE_CHASE (Spike knocked down 76 VSyncs later, to the
                                             // record's end)
 
+// Type 0x39 of Specter Land (ZakoAI_Type39_* of bns.098000), room 0x47: the clown's second form. Seen in the fight's
+// saved scene with the type 0x56's life written 4 by hand (a Stun Club hit takes 4; the club put in Spike's hand by a
+// RAM write, Spike placed 300 from the 0x56 and 100 above it, facing written toward it, before each of six swings 30
+// VSyncs apart; the first hit, life 0). The 0x39 appeared at its home 140 VSyncs later (from the code when the 0x56's
+// knock-back ends). Spike fell from where the 0x56 had been (player state 0x24) and was placed by hand on the floor,
+// 1,800 from the 0x39 in x and 100 above the floor (he landed hurt, 0x4B), cookies held at 5, the camera held on the
+// 0x39: 1 -> 3 -> 4 -> 5 -> 2 -> 3 ... (three charges in full, a fourth cut by the end), never hit. Spike was in 0x4B
+// three more times, each with it charging 160 to 205 from him in x/z (what hurt him was not told apart). 6 (from the
+// code its death at life 0) was not reached and keeps its number.
+#define ZAKO_T39_STATE_WAIT_ON_BACK 1   // 55 VSyncs from its spawn, unmoved, open to hits (its hittable flag 1), until
+                                        // Spike was placed level with it 1,800 away (seen in RAM only); from the code
+                                        // it leaves on a hit, or with Spike level with it and beyond 1,536
+#define ZAKO_T39_STATE_ON_BACK 2        // 122 VSyncs, three times, unmoved, open to hits: a figure in red and white
+                                        // lying on its back on the red floor (seen in game); then ZAKO_T39_STATE_TURN
+#define ZAKO_T39_STATE_TURN 3           // 61, then 62 three times, unmoved (from the code turning to Spike)
+#define ZAKO_T39_STATE_CHARGE 4         // 113, 170 and 182 VSyncs, running 2,429, 3,863 and 3,901 in x/z toward Spike
+                                        // (seen in game: the figure facing the view, Spike in front of it), to its
+                                        // area's edge (from the code)
+#define ZAKO_T39_STATE_BOUNCE 5         // 57 to 59 VSyncs, thrown back 601 to 626 in x/z, in a white ring (seen in
+                                        // game); from the code a camera shake, SE 0xB2 and the 0x22's join flag (which
+                                        // read 1 on each one's first two rows)
+
+// Type 0x22 of Specter Land (ZakoAI_Type22_* of bns.098000), room 0x47 slot 0, in the same run: 1 -> 2 -> 3 -> 2 -> 3
+// -> 2 (seen in RAM only).
+#define ZAKO_T22_STATE_WAIT 1           // from load to 2 VSyncs after the 0x39 appeared (187 VSyncs), unmoved; from the
+                                        // code until the 0x39 exists
+#define ZAKO_T22_STATE_JOIN 2           // unmoved: 512 VSyncs; then 40, from 2 VSyncs after the 0x39's join flag rose;
+                                        // then 507 to the record's end, from a row it was 2,352 from the 0x39 in x/z.
+                                        // From the code a 20-update countdown, then until within 2,048 of the 0x39
+#define ZAKO_T22_STATE_ORBIT 3          // 128 and 126 VSyncs, from (0, 848) to (-1554, 2573) and on to (-1098, 3972) in
+                                        // x/z round the 0x39's home (from the code while within 2,348 of the 0x39)
+
 // Types 0x5F, 0x61 and 0x63 (ZakoAI_Type5F_61_63_Update_8013D738, one handler for all three, Specter Land room 0x47),
 // seen as a type 0x5F in the clown fight's saved scene, no input, the camera held on it by hand.
 #define ZAKO_T5F_61_63_STATE_ORBIT 1    // with Spike left where the scene has him (9,056 from it in x/z): all 405
@@ -992,6 +1024,24 @@ extern s8 D_800E78AC_zakoValue2;
                                         // record's end); it went ZAKO_T60_STATE_WAIT 58 VSyncs after each knock-down
                                         // (from the code when the 0x18 re-arms it)
 
+// Type 0x18 of Specter Land (ZakoAI_Type18_* of bns.09C000), room 0x4B: the ghost a type-0x60 vase lets out. Seen in
+// one of the room's six dormant 0x18 slots (from the code the vase's spawn takes a random one), with Spike placed 1,000
+// from the vase in x and 100 above the floor (he dropped to it), cookies held at 5, the camera held on the 0x18, no
+// input: 1 -> 4 -> 6 -> 5, twice in full (seen in game). Spike was hurt (PLAYER_STATE_HURT, then 0x1E-0x21; the second
+// time cut by the end at 0x20) 98 VSyncs into each 6, on the row its own hit flag rose; he had been hurt once before,
+// during a ghost's run in another slot (not recorded; the cause not told apart).
+#define ZAKO_T18_STATE_EMERGE 1         // 58 VSyncs both times, 150 above the vase, unmoved: a pale glow above it, then
+                                        // a small white face, then a white ghost with a grinning face (seen in game)
+#define ZAKO_T18_STATE_CHASE 4          // 22 and 20 VSyncs, flying at Spike (141 and 138 down, 62 and 53 in +x) until
+                                        // within 512 of him (from the code)
+#define ZAKO_T18_STATE_ATTACK 6         // 148 VSyncs both times, reaching over him (seen in game), moving 501 and 876
+                                        // in +x; from the code it leaves at its animation's end, or for
+                                        // ZAKO_T18_STATE_VANISH early when Spike is beyond 1,536 or the vase's life
+                                        // is 0
+#define ZAKO_T18_STATE_VANISH 5         // 6 VSyncs, then its slot killed (seen in RAM only); the vase went
+                                        // ZAKO_T60_STATE_WAIT 2 VSyncs later. From the code it steps its model each
+                                        // update, and the step that reaches 3 kills it and re-arms the vase
+
 // Type 0x55 of Specter Land (ZakoAI_Type55_Update_8013DCE4 of bns.09C000), room 0x4C slot 0, its monkeySignal written
 // 1 by hand at load (as a monkey entering its node would), Spike left where the scene has him (3,434 from it in x/z),
 // the camera held on it by hand, no input. An upright wooden coffin (seen in game).
@@ -1100,6 +1150,30 @@ extern s8 D_800E78AC_zakoValue2;
                                         // near its stop angle, or when its monkeySignal reads
                                         // ZAKO_SIGNAL_MONKEY_RESTORE (ZakoAI_Type01_CheckRiderCaught)
 
+// Types 0x30 / 0x3B of Dinosaur Valley (ZakoAI_Type30_3B_Update_8013EED0 of bns.033000, one handler for both, from the
+// code; room 0x05 places only 0x30): the Triceratops's rider, in Dinosaur Valley only (the 0x30 / 0x3B handlers of
+// Primitive Ocean, Tranquil Temple and Dexter's Island are other code and keep their numbers). Seen in room 0x05 with
+// the rider revived by hand (the scene has it killed, the Triceratops at life 0) and the Triceratops's state, anim,
+// life and status written back by hand (1, 0, 3, 0), Spike's position held by hand 1,000 ahead of the rider along its
+// facing (re-set every 10 VSyncs), cookies held at 5, the camera held on it, no input. Spike was never hurt.
+#define ZAKO_T30_3B_STATE_RIDE 1        // 118 VSyncs at the start, then 1 or 2 between throws: a small figure in a red
+                                        // helmet on the Triceratops's back (seen in game); from the code it throws when
+                                        // the mount's animation frame is 0 and Spike is within 1,536 and in its view
+#define ZAKO_T30_3B_STATE_THROW 2       // six times in full, 115 to 128 VSyncs, and a seventh cut by the end, each from
+                                        // the row a type-0x4F slot went live: a black round object with a lit spark
+                                        // held above its head (seen in game); from the code back to the mount's state
+                                        // at its animation's end
+
+// Type 0x4F of Dinosaur Valley (ZakoAI_Type4F_* of bns.033000), the rider's bomb, in the same run: seven bombs in the
+// room's three dormant 0x4F slots, six of them to their end, the seventh cut by the end. Spike was never hurt.
+#define ZAKO_T4F_STATE_THROW 1          // 139 to 154 VSyncs: at the rider's hand (571 above the floor; seen in game, as
+                                        // ZAKO_T30_3B_STATE_THROW), then thrown up to 218 above the hand and down to
+                                        // the floor, landing three times (seen in RAM only; from the code 35 updates
+                                        // at the hand)
+#define ZAKO_T4F_STATE_LANDED 2         // 81 to 91 VSyncs on the floor, unmoved: a black round bomb with a lit fuse on
+                                        // the grass beside Spike (seen in game); then its slot killed (from the code it
+                                        // explodes when a 40-update countdown ends)
+
 // Type 0x36 of Primitive Ocean (ZakoAI_Type36_* of bns.046800; a grey armoured boat with a cannon), room 0x17:
 // 4 -> 2 -> 1 -> 4 (seen in game, with its state and status set back by hand from the scene's 3 (wrecked, from the
 // code), and the fire signal its rider sends (from the code) set by hand; the scene has no rider). 3 and 5 stay
@@ -1141,6 +1215,23 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T25_STATE_ATTACK 5         // hovers over him (within 166 in x/z), 270 and 242 VSyncs, the stick on its top
                                         // turning for the last 60; Spike was hurt once, at the end of the second (from
                                         // the code it fires during that turn)
+
+// Type 0x45 of The Great Wall (ZakoAI_Type45_* of bns.05D800), room 0x2A, where its one slot is also the generator's
+// (mode 2: from the code it spawns while Spike is between 256 and 2,816 from the generator's home and fewer than three
+// are live). Spike placed 1,560 from that home in z, 100 above the floor (he dropped to it), cookies held at 5, the
+// camera held on it, no input: 1 -> 2 -> 3 -> 4, then killed and spawned again (1 -> 2 -> 3, cut by the end). Never
+// hurt; it came no nearer than 1,824 to him in x/z. A cylinder with a dark rim and a pale speckled face (seen in game).
+#define ZAKO_T45_STATE_RISE 1           // 70 VSyncs both times at its path's first point, rising from below (from the
+                                        // code it starts 1,000 below its home height): y -2491, down to -1919, up to
+                                        // -3494; -3584 on the next state's row (seen in RAM only)
+#define ZAKO_T45_STATE_WAIT 2           // 48 VSyncs both times, unmoved at its home height, anim 1: on the walkway
+                                        // behind a red banner (seen in game)
+#define ZAKO_T45_STATE_FOLLOW_PATH 3    // 618 VSyncs along its path: 3,584 in +x and 3,584 in -z (z up to 4,352 on the
+                                        // way), its y 3,574 lower by the end; along the walkway in the shots (seen in
+                                        // game)
+#define ZAKO_T45_STATE_FALL 4           // 42 VSyncs, dropping 1,680 (y -10 to 1,670): below the walkway over clouds in
+                                        // the shots (seen in game); its slot killed on the next row, the generator's
+                                        // live count 1 to 0, and it was spawned again 2 VSyncs later
 
 // Type 0x3E of Jungle River (ZakoAI_Type3E_* of bns.037800, room 0x06) and Urban City (ZakoAI_Type3E_* of bns.073000,
 // room 0x35), the same steps in two copies; a small yellow-and-black striped flier: 1 -> 2 -> 3 -> 1 (seen in game,
@@ -1228,11 +1319,30 @@ extern s8 D_800E78AC_zakoValue2;
 // the code after a hit on the target on its back) was not reached and keeps its number: with Spike's position held
 // by hand 200 behind that target's collision shape, at three heights from about 100 below it to about 150 above, and
 // 12 swings in each with his facing written toward the shape, its contact was never set (from the lowest height the
-// swings hit the body instead, and it entered ZAKO_T07_STATE_STOMP twice; Spike was not hurt in those runs).
+// swings hit the body instead, and it entered ZAKO_T07_STATE_STOMP twice; Spike was not hurt in those runs). In the
+// room's saved scene that target is off (D_80140BC0_type07BackTargetOn 0, in RAM; from the code its collision removed).
+// 4 was later written by hand for the type 0x1B's run (below) and keeps its number.
 #define ZAKO_T07_STATE_WALK 1           // walks its path, about 5 per VSync in x/z
 #define ZAKO_T07_STATE_STOMP 3          // from the row after the hit: ends its walking step (8 to 62 VSyncs), then
                                         // rears up and stomps (a white ring spreading from its feet, seen once); 206 to
                                         // 260 VSyncs in three runs, moving 43 to 325 in x/z, then ZAKO_T07_STATE_WALK
+
+// Type 0x1B of Frozen Ocean (ZakoAI_Type1B_Update_8013E174 of bns.04B800), room 0x1D: the mammoth's rider. In the
+// room's saved scene the mammoth's back target is off and the rider killed (in RAM); the mammoth's ZAKO_FLAG_INIT was
+// cleared and its status written 0 by hand, so its init ran again (from the code: back target on, rider spawned; both
+// in RAM from the first row). The mammoth's state was then written 4 by hand twice, with the 30-update countdown its
+// back-hit code sets (a back-target hit that leaves it in 4 was not got). Spike placed 1,500 from the rider's load
+// point in x, 100 above the floor (he dropped to it), cookies held at 5, the camera held on it, no input: 1 -> 2 -> 3
+// -> 1, twice. Never hurt.
+#define ZAKO_T1B_STATE_WAIT 1           // 200 VSyncs at the start, 278 after the first 3, and from the second 3 to the
+                                        // record's end: a round woven basket shape on the mammoth's back, its top dark
+                                        // (seen in game); from the code it turns with the mammoth until that reads 4
+#define ZAKO_T1B_STATE_AIM 2            // 60 VSyncs both times, from the row the mammoth's 4 showed to the row it left
+                                        // it: the basket's top light with a small green patch, drawn red in one shot
+                                        // (seen in game); from the code its light on, turned to Spike, SE 0x54
+#define ZAKO_T1B_STATE_SHOOT 3          // 62 VSyncs both times, looking as in ZAKO_T1B_STATE_AIM (seen in game); from
+                                        // the code it fires at Spike (SE 0x58, a shot when its 30-update countdown is a
+                                        // multiple of 5); no shot showed in the screenshots viewed
 
 // Type 0x14 of Dark Ruins (ZakoAI_Type14_* of bns.03E000), room 0x0C, a red creature circling its home: 1 -> 2 after
 // one Stun Club hit (the club put in Spike's hand by a RAM write; his position held 220 behind it along its facing by

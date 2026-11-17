@@ -360,7 +360,7 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
         obj->velY = 0x64;
         obj->homeY = obj->posY;
         obj->posY += 0x3E8;
-        obj->state = 1;
+        obj->state = ZAKO_T45_STATE_RISE;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->flags.w |= ZAKO_FLAG_INIT;
@@ -369,33 +369,33 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
     Zako_EmptyStub_80058154(obj, obj->radius);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T45_STATE_RISE:
         obj->velY -= 7;
         obj->posY += obj->velY;
         if (obj->homeY >= obj->posY) {
             obj->posY = obj->homeY;
-            obj->state = 2;
+            obj->state = ZAKO_T45_STATE_WAIT;
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
         }
 
         ZakoAI_Type45_AddHitSphere_8013D98C(obj);
         break;
-    case 2:
+    case ZAKO_T45_STATE_WAIT:
         ZakoAI_Type45_AddHitSphere_8013D98C(obj);
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
             obj->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &obj->posX);
-            obj->state = 3;
+            obj->state = ZAKO_T45_STATE_FOLLOW_PATH;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;
         }
         break;
-    case 3:
+    case ZAKO_T45_STATE_FOLLOW_PATH:
         Zako_FollowPath_800585F0(obj, 0x28, 0, 1);
 
         if (obj->pathIdx == 0) {
-            obj->state = 4;
+            obj->state = ZAKO_T45_STATE_FALL;
             obj->velY = 0;
             obj->turnLeft = 0;
             Obj_Countdown_800558AC(obj, 0x14);
@@ -405,7 +405,7 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
 
         ZakoAI_Type45_AddHitSphere_8013D98C(obj);
         break;
-    case 4:
+    case ZAKO_T45_STATE_FALL:
         obj->velY += 8;
         Obj_ApplyVelocity_80055510(obj);
 

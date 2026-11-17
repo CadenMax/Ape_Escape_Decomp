@@ -776,7 +776,7 @@ void ZakoAI_Type4F_Bounce_8013E82C(Zako *z) {
         z->posY = groundY;
 
         if (z->unk8F == 2) {
-            z->state = 2;
+            z->state = ZAKO_T4F_STATE_LANDED;
             z->velY = 0;
             Obj_Countdown_800558AC(z, 0x28);
         } else {
@@ -818,8 +818,8 @@ void ZakoAI_Type4F_CheckHitMount_8013EA38(Zako *z) {
         return;
     }
 
-    if (z->state == 1) {
-        z->state = 2;
+    if (z->state == ZAKO_T4F_STATE_THROW) {
+        z->state = ZAKO_T4F_STATE_LANDED;
     }
 }
 
@@ -842,7 +842,7 @@ void ZakoAI_Type4F_Init_8013EA8C(Zako *z) {
     z->dir = thrower->dir;
     z->size = 0;
     Obj_Countdown_800558AC(z, 0x23);
-    z->state = 1;
+    z->state = ZAKO_T4F_STATE_THROW;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
 }
@@ -859,7 +859,7 @@ s32 ZakoAI_Type4F_KillUnlessMountState1_8013EBE8(Zako *z, Zako *thrower) {
     Zako *p;
 
     p = &D_800E6A20_zako[thrower->parent];
-    if (p->state == 1 && p->life != 0) {
+    if (p->state == ZAKO_T01_STATE_WALK && p->life != 0) {
         return 0;
     }
 
@@ -901,12 +901,12 @@ void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
     ZakoAI_Type4F_KnockBack_8013EB8C(z);
 
     switch (z->state) {
-    case 2:
+    case ZAKO_T4F_STATE_LANDED:
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             ZakoAI_Type4F_Explode_8013E994(z);
         }
         break;
-    case 1:
+    case ZAKO_T4F_STATE_THROW:
         if (ZakoAI_Type4F_KillUnlessMountState1_8013EBE8(z, thrower) == 0) {
             if (z->countdown != 0) {
                 ZakoAI_Type4F_PlaceAtThrower_8013E934(z, thrower);
@@ -973,7 +973,7 @@ void ZakoAI_Type30_3B_Update_8013EED0(Zako *e) {
         e->flags.w |= ZAKO_FLAG_HAS_ATTACH;
         e->attach0 = (s32)Zako_AllocAttachPoint_80057160(e, 0x12, -1);
         e->attach1 = (s32)Zako_AllocAttachPoint_80057160(e, 6, 0x45);
-        e->state = 1;
+        e->state = ZAKO_T30_3B_STATE_RIDE;
         e->anim = 4;
         e->animFrame = e->animTable[4].start;
         e->flags.w |= ZAKO_FLAG_INIT;
@@ -987,7 +987,7 @@ void ZakoAI_Type30_3B_Update_8013EED0(Zako *e) {
     }
 
     switch (e->state) {
-    case 1:
+    case ZAKO_T30_3B_STATE_RIDE:
         if (e->anim != other->anim + 4) {
             e->anim = other->anim + 4;
             e->animFrame = e->animTable[e->anim].start;
@@ -996,16 +996,16 @@ void ZakoAI_Type30_3B_Update_8013EED0(Zako *e) {
         if (other->animFrame == 0) {
             if (Zako_SeesPlayer_800567D8(e, 0x5A, 0xB50, 0x600) != 0) {
                 ZakoAI_Type4F_PlaceAtThrower_8013E934((Zako *)(Zako_SpawnType_80056BE4(0x4F, 0, e->slot)), e);
-                e->state = 2;
+                e->state = ZAKO_T30_3B_STATE_THROW;
                 e->anim = 9;
                 e->animFrame = e->animTable[e->anim].start;
                 Obj_PlaySE_80055424(e, 0x53);
             }
         }
         break;
-    case 2:
-        if (other->state != 1) {
-            e->state = 1;
+    case ZAKO_T30_3B_STATE_THROW:
+        if (other->state != ZAKO_T01_STATE_WALK) {
+            e->state = ZAKO_T30_3B_STATE_RIDE;
         } else if (e->animFrame >= e->animTable[e->anim].end) {
             e->state = other->state;
         } else {
