@@ -437,8 +437,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Raining Lake (room 0x02) with Spike placed beside them, and a Stun Club swing (the club put in his hand by a RAM
 // write). 3 (rooms 0x5C-0x62 only, from the code) seen in the Time Station room 0x5C (entry 22) with Spike placed
 // 150 from its room object in x and 100 above the floor (no fall state), placed away (640 from it in x/z) and back,
-// the Stun Club put in his hand and his facing written toward it for one swing, START pressed twice to close the
-// window; cookies held at 5.
+// the Stun Club put in his hand by a RAM write and his facing written toward it by hand for one swing, START
+// pressed twice to close the window; cookies held at 5 by hand.
 #define MESSAGEOBJ_OPEN_ON_NEAR 0       // opens its hint window when Spike comes near (from the code within unkE in 3D,
                                         // 512 there), then MESSAGEOBJ_OPEN_ON_HIT
 #define MESSAGEOBJ_OPEN_ON_HIT 1        // Spike standing near did not open it; a Stun Club swing at it did (from the
@@ -1702,13 +1702,13 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 
 // Mechanism_ExtendPairInit_8013F8D4 / _Update_8013F8FC (The Great Wall room 0x28, bns.05D800), entry 2: two models
 // at its room object's sides (from the code the first at +z, the second at -z), each stretched in z by a scale
-// (unkE for the first, unk10 for the second, 256 at rest). No setup but the camera, held looking at the box from +x
-// the whole run; Spike where the scene has him (7,611 from the box in x/z), cookies held at 5, no input; never hurt.
-// Each state's length was the same in every whole run of it (two to five; the first 6 and the last 4 cut). The two
-// models took turns (seen in RAM): a pulse, a
-// pause, a thrust, a rest, then the other model. In the shots a row of grey spikes on one side of the box pushed out
-// a little in a pulse and reached across the box's red top in a thrust (seen in game); the box itself moved between
-// shots (from the code this handler only places its models at its object; what moved it was not looked into).
+// (unkE for the first, unk10 for the second, 256 at rest). No setup but the camera, held by hand looking at the box
+// from +x the whole run; Spike where the scene has him (7,611 from the box in x/z), cookies held at 5 by hand, no
+// input; never hurt. Each state's length was the same in every whole run of it (two to five; the first 6 and the
+// last 4 cut). The two models took turns (seen in RAM): a pulse, a pause, a thrust, a rest, then the other model.
+// In the shots a row of grey spikes on one side of the box pushed out a little in a pulse and reached across the
+// box's red top in a thrust (seen in game); the box itself moved between shots (from the code this handler only
+// places its models at its object; what moved it was not looked into).
 #define EXTENDPAIR_START 0              // 2 VSyncs: from the code sets the pulse (target 682, step 42) and picks the
                                         // model whose turn it is
 #define EXTENDPAIR_FIRST_OUT 1          // the first model's scale up from 256: by 42 per update for 22 VSyncs (pulse,

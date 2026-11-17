@@ -63,9 +63,9 @@ typedef struct Item {
 } Item;
 
 // Item.state, seen on energy chips in Fossil Field room 0x01: two dropped by a type 0x03's defeat (its life written 1
-// by hand, then one Stun Club hit, the club put in Spike's hand by a RAM write, cookies held at 5), and three placed
-// ones (two single chips, one 5-chip) that Spike was placed 100 above by hand, one at a time (he dropped onto each:
-// PLAYER_STATE_FALL, then 0x25). Seen in RAM only; the chip counter showed on screen after the first.
+// by hand, then one Stun Club hit, the club put in Spike's hand by a RAM write, cookies held at 5 by hand), and three
+// placed ones (two single chips, one 5-chip) that Spike was placed 100 above by hand, one at a time (he dropped onto
+// each: PLAYER_STATE_FALL, then 0x25). Seen in RAM only; the chip counter showed on screen after the first.
 #define ITEM_STATE_FALLING 0            // dropped: from the defeat's row, 34 and 32 VSyncs: each rose 80 and 58 in y,
                                         // fell, bounced and moved 48 and 286 in x/z; from the code it lands when its
                                         // bounce is small or after 90 updates. Placed items skip it (from the code)

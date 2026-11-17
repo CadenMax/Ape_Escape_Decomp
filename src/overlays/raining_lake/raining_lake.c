@@ -104,7 +104,8 @@ typedef struct {
 // phase 1 was 6 VSyncs in every whole run. Primitive Ocean's and Urban City's copies are the same code (from the
 // code); Icicle Cave's adds a sound at the landing and is left as numbers.
 #define DRIP_PHASE_FALL 0               // from the source's start: 78, 126, 94 and 118 VSyncs. Source 0 hung 68 VSyncs,
-                                        // then fell 310 in y in 10 VSyncs to the ground height read at load; in the
+                                        // then fell 225 in y in its last 10 VSyncs (the rest of the 310 to the ground
+                                        // height on DRIP_PHASE_LANDED's first row); in the
                                         // shots a small blue drop at the top of the view, lower in each shot from 84
                                         // to 92 (seen in game; the shots trail the rows by a few VSyncs)
 #define DRIP_PHASE_LANDED 1             // from the row the drop reached the ground height, 6 VSyncs, then the source

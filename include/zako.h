@@ -446,16 +446,16 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Zako.kbMode, the knock-back a hit starts (Zako_ApplyKnockback_8005242C / Zako_UpdateKnockback_80052A44), seen on a
 // type 0x03 in Fossil Field room 0x01 hit once by a Stun Club swing (the club put in Spike's hand by a RAM write), its
-// life written 1 by hand, Spike placed 150 from it in x and his facing written toward it; cookies held at 5. 5
+// life written 1 by hand, Spike placed 150 from it in x and his facing written toward it; cookies held at 5 by hand. 5
 // (from the code a hit whose shape's knock-back kind is not 0x200) stays a number: the club's hit gave 4, and no
 // other hit landed.
 #define ZAKO_KB_NONE 0                  // before the hit, and again from the knock-back's end
 #define ZAKO_KB_AIRBORNE 4              // from the club's hit (the same row), 52 and 53 VSyncs in two runs: it rose
                                         // 368 in y, came down, bounced up 88 and settled, 311 from its start in z
                                         // (seen in RAM; the same in both); 19 VSyncs in, an orange shape above Spike
-                                        // (seen in game). With its life at 0 its defeat came on the row this ended
-                                        // (status 1, two items dropped: seen in RAM in one run; from the code the end
-                                        // calls Zako_Defeat_80051F3C)
+                                        // (seen in game). With its life at 0 its defeat came on the row it went
+                                        // back to ZAKO_KB_NONE (status 1, two items dropped: seen in RAM in one run;
+                                        // from the code the end calls Zako_Defeat_80051F3C)
 #define ZAKO_FLAG_RAINBOW 0x4000000
 #define ZAKO_FLAG_LOCK_ON 0x8000000
 

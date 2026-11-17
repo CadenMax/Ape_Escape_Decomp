@@ -46,7 +46,8 @@ typedef struct HudPanels {
 
 // HudPanels.monkeyPhase and livesPhase (the same values in Hud_DrawMonkeyPanel_8009537C and
 // Hud_DrawLivesPanel_80095770), seen at a stage start in Fossil Field room 0x01, both panels shown together on the
-// row Spike's start ended; the Time Net put in his hand and cookies held at 5 by hand, no input before the panels
+// row the stage start's player mode ended (Spike still in the stage start's own drop: PLAYER_STATE_FALL, then 0x25;
+// never hurt); the Time Net put in his hand by a RAM write and cookies held at 5 by hand, no input before the panels
 // were gone. 0 stays a number: from the code Hud_Show* sets it and the same frame's draw moves it to 1, so no row
 // had it while the panel was drawn.
 #define HUDPANEL_SLIDE_IN 1             // from the show, 42 VSyncs: the panels rose into view from below the bottom

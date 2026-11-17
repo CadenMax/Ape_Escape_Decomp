@@ -120,8 +120,10 @@ typedef struct Gadgets {
                                         // frame read 12 on that row) and went to MAGICPUNCH_IDLE
 #define MAGICPUNCH_HIT_SURFACE 2        // the fist touched a surface (contact kind 0xA, which from the code is a room
                                         // surface's), 26 and 20 VSyncs, until the stick was let go; the arm
-                                        // drawn back (seen in game). At the grey block the shots show the fist at its
-                                        // side, then a white-yellow flash there; the other run's surface not told apart
+                                        // drawn back (seen in game). At the grey block the shots show the fist reaching
+                                        // across its top toward a small figure standing there, then a white-yellow
+                                        // flash where the figure had been (what the fist touched not told apart);
+                                        // the other run's surface not told apart
 
 // Model header of a rigid model (Model_BindRigid_80015D30).
 typedef struct RigidModelHdr {

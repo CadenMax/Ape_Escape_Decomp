@@ -64,8 +64,10 @@ typedef struct ScriptCtl {
 } ScriptCtl;
 
 // ScriptCtl.wipePhase, seen on the results screen after Raining Lake (room 0x02), cookies held at 5 by hand, Cross
-// pressed once with the picture shown. The briefing's and the new-gadget screen's copies run the same steps (from the
-// code). Each step of the screen loop is two VSyncs.
+// pressed once with the picture shown. The new-gadget screen's copy and Briefing_Screen_801375B4's run the same steps
+// (from the code); Briefing_Intro_80136A1C uses the same values, but its one wipe block serves both ways and its
+// closing ends the screen at the last step without SCRIPT_WIPE_DONE (from the code). Each step of the screen loop is
+// two VSyncs.
 #define SCRIPT_WIPE_START 0             // the wipe's first step: one row at the closing's start; before opening it read
                                         // 0 from the overlay's load on, 153 VSyncs, the last of them the opening's
                                         // start (from the code it sets 0 there) (seen in RAM)
