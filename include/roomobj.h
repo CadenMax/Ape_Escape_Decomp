@@ -1541,6 +1541,60 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define RAISETILT_REST 4                // at the room's load and between cycles, the angle 0
 #define RAISETILT_RAISE 5               // 19 VSyncs every full cycle: the angle up from 0 by 128 a game update to 1152
                                         // (clamped to 1194 on RAISETILT_LOWER's first row)
+
+// Mechanism_BossRoomInit_801436A8 / _Update_801437E8 (Trick Castle room 0x30, bns.062800), entry 1: the boss room's
+// event. Room 0x30 reached by the game's own room change from room 0x2D, its scripted exit zone written open by hand
+// (type 0, what the room's own code writes once its slide is done) and Spike placed in it, with progress byte 1
+// written 0 by hand (the save had the stage cleared); in room 0x30 Spike placed 100 above the floor past z 0x40 (he
+// dropped to it), START
+// pressed twice during the cutscene, and the boss's defeat forced (its life written 0 and its damage bit set by hand
+// as it began its wind-up); cookies held at 5; the camera not held. Spike was never hurt. Its state at load came from
+// its unk8 (from the code), which read as progress byte 1 in the runs (0 here, 2 in the run for BOSSROOM_INTRO_SEEN).
+// Not run in Time Attack (from the code).
+#define BOSSROOM_WAIT 0                 // from the arrival until Spike was past z 0x40 (the game update after his
+                                        // placement)
+#define BOSSROOM_CUTSCENE 1             // 93 VSyncs: cutscene 0xC (a red-and-grey craft with two rotors over the
+                                        // walkway, seen in game), Spike moved by it to z 576; from the code the BGM
+                                        // stopped. Left the game update after the cutscene ended
+#define BOSSROOM_INTRO_SEEN 2           // one VSync, seen in RAM only, in another run (from room 0x2D progress byte 1
+                                        // written 2 and the room change requested by RAM writes, Spike's position
+                                        // held at (0, -1536, 1760) and the boss's search radius written 3,072 by hand,
+                                        // the camera held, cookies held at 5); from the code it waits for Spike past
+                                        // z 0x40 without the cutscene
+#define BOSSROOM_FIGHT 3                // 319 VSyncs: the boss appeared on the next VSync (from the code its intro is
+                                        // done once this state is 2 or more) and was beaten (forced); left on the row
+                                        // its ready flag read 1 (from the code the boss's defeat signal). From the code
+                                        // Spike kept at z 0 or more
+#define BOSSROOM_DEFEATED 4             // 182 VSyncs, its timer 0 to 90 (91, past its limit of 90, on the next row):
+                                        // freeze flags 7 (0 on its last row), an event view of a doorway by the
+                                        // walkway (seen in game); from the code event camera 0, SE 0xB3 and entry unkC
+                                        // moved from 4 to 5
+#define BOSSROOM_DONE 5                 // from then on: exit reason 0x12 (the stage clear) on that row, Spike's
+                                        // stage-clear sequence (PLAYER_STATE_LEAVE_STAGE ...), then the room gone (seen
+                                        // in game: sparkles round Spike on a tiled floor). From the code also the
+                                        // init's state in Time Attack
+
+// TimeStation_RunOnStandUpdate_8013E334 (Time Station rooms 0x58 and 0x5B, bns.0C3000; init Mechanism_DefaultInit),
+// seen in room 0x58 on entry 6 (room object 21, the pad that TimeStation_LevelSelectPadUpdate's entry 7 also watches):
+// Spike placed 100 above it (he dropped onto it), cookies held at 5, no input. Never hurt. Its moves are seen in RAM
+// only (the pad far from the view).
+#define RUNONSTAND_WAIT 0               // until the game update after he landed on it
+#define RUNONSTAND_RUN 1                // 10 VSyncs: its room object running (mode 2), 42 down with Spike on it (y
+                                        // grows down); the level-select exit started on the same row (from the code
+                                        // the other entry's)
+#define RUNONSTAND_DONE 2               // from the row its path step reached 5 (unkC * 2 + 1) to the room's last row
+                                        // (145 VSyncs): mode 1 again; from the code SE unk8 (none here, -1)
+
+// TimeStation_TrainingPadInit_8013E0E8 / _Update_8013E178 (Time Station room 0x5A, bns.0C3000), entry 0 (room object
+// 11, training 0; the save had all seven trainings done): Spike placed 100 above it (he dropped onto it, landing),
+// cookies held at 5, no input. Never hurt. The placement point was also in a door zone, and the room changed to
+// room 0x62 by the zone's own exit (which of the two started it was not told apart; from the code the pad has no
+// exit of its own). Seen in RAM only (the camera showed a wall, then the change's closing circle).
+#define TRAININGPAD_WAIT 0              // until the game update after he landed on it; from the code only once the
+                                        // training is done
+#define TRAININGPAD_RUN 1               // from then to the room's last row (92 VSyncs): its room object running (mode
+                                        // 2), 42 down within its first 11 VSyncs, then still; Spike's x and z held by
+                                        // it (from the code) and carried down 42
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

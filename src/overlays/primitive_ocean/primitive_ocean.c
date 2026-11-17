@@ -1298,7 +1298,7 @@ void ZakoAI_Type36_FireShot_8013F878(Zako *z, s32 phase) {
 }
 
 void ZakoAI_Type36_Wreck_8013F984(Zako *z) {
-    z->state = 3;
+    z->state = ZAKO_T36_STATE_WRECKED;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
     Zako_SetTypeModel_80052058(z, 0x9F);
@@ -1408,7 +1408,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
             }
         }
         break;
-    case 3:
+    case ZAKO_T36_STATE_WRECKED:
         obj->status = 1;
 
         if (D_800EC410_game.frame % 40 < 5) {
@@ -1465,13 +1465,13 @@ void ZakoAI_Type30_3B_Update_8013FF9C(Zako *z) {
         z->shadowSize = 0;
         z->flags.w |= (ZAKO_FLAG_HAS_ATTACH | ZAKO_FLAG_NO_FALL_KILL);
         z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 6, 0x45);
-        z->state = 1;
+        z->state = ZAKO_T30_3B_ROOM17_STATE_WAIT;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
         z->flags.w |= ZAKO_FLAG_INIT;
     }
 
-    if (parent->state == 3) {
+    if (parent->state == ZAKO_T36_STATE_WRECKED) {
         Zako_Kill_80051EB8(z, 0);
     }
 
@@ -1479,25 +1479,25 @@ void ZakoAI_Type30_3B_Update_8013FF9C(Zako *z) {
     ZakoAI_Type30_3B_AttachEffect_8013FEF8(z);
 
     switch (z->state) {
-    case 1:
-        if (parent->state == 4) {
-            z->state = 2;
+    case ZAKO_T30_3B_ROOM17_STATE_WAIT:
+        if (parent->state == ZAKO_T36_STATE_WAIT_FIRE) {
+            z->state = ZAKO_T30_3B_ROOM17_STATE_SIGNAL;
             z->anim = 2;
             z->animFrame = z->animTable[2].start;
             Obj_PlaySE_80055424(z, 0x52);
         }
         break;
-    case 2:
+    case ZAKO_T30_3B_ROOM17_STATE_SIGNAL:
         if (z->animFrame >= z->animTable[z->anim].end) {
             D_80141868_type36FireSignal = 1;
-            z->state = 3;
+            z->state = ZAKO_T30_3B_ROOM17_STATE_FIRING;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
         }
         break;
-    case 3:
-        if (parent->state != 2) {
-            z->state = 1;
+    case ZAKO_T30_3B_ROOM17_STATE_FIRING:
+        if (parent->state != ZAKO_T36_STATE_FIRE) {
+            z->state = ZAKO_T30_3B_ROOM17_STATE_WAIT;
             z->anim = 0;
             z->animFrame = z->animTable[0].start;
         }

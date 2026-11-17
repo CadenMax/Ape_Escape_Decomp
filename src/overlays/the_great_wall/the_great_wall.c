@@ -440,9 +440,9 @@ void ZakoAI_Type3D_Update_8013DC64(Zako *e) {
     Zako_EmptyStub_80058154(e, e->radius);
     state = e->state;
     switch (state) {
-    case 1:
+    case ZAKO_T3D_STATE_LOWER:
         if (e->animFrame >= e->animTable[e->anim].end) {
-            e->state = 2;
+            e->state = ZAKO_T3D_STATE_DOWN;
             e->anim = state;
             e->animFrame = e->animTable[1].start;
             Obj_PlaySE_80055424(e, 0x79);
@@ -451,7 +451,7 @@ void ZakoAI_Type3D_Update_8013DC64(Zako *e) {
             ZakoAI_Type3D_LandDust_8013D3BC(e->posX, e->posY, e->posZ);
         }
         break;
-    case 2:
+    case ZAKO_T3D_STATE_DOWN:
         if (Zako_PopHitResult_8005830C(e, 0) == CONTACT_ATTACK_LANDED) {
             e->flags.w |= 1;
         }
@@ -970,7 +970,7 @@ s32 Mechanism_WobbleOnHitInit_8013EFA0(Mechanism *self) {
     return 0;
 }
 
-// Zako_TriggerGenerator_80052D0C(1) arms the ZAKO generator (D_800E78A2_zakoGenTrigger); this overlay's types 0x3D and 0x45 decrement D_800E7860_zakoGen.live when they remove themselves (0x3D at the end of its emerge animation, 0x45 after its path); in room 0x29 (generator mode 3) the hit triggers Zako_Generator3, which spawns type 0x3D in pairs (seen in game).
+// Zako_TriggerGenerator_80052D0C(1) arms the ZAKO generator (D_800E78A2_zakoGenTrigger); this overlay's types 0x3D and 0x45 decrement D_800E7860_zakoGen.live when they remove themselves (0x3D at the end of its ZAKO_T3D_STATE_DOWN animation, 0x45 after its path); in room 0x29 (generator mode 3) the hit triggers Zako_Generator3, which spawns type 0x3D in pairs (seen in game).
 s32 Mechanism_WobbleOnHitUpdate_8013EFB0(Mechanism *se) {
     MATRIX mtx;
     SVECTOR rot;

@@ -2114,7 +2114,7 @@ void ZakoAI_Type24_InitPoint_801419DC(Zako *z) {
 void ZakoAI_Type24_ArmTimer_80141A38(Zako *z) {
     u16 rnd;
 
-    z->state = 2;
+    z->state = ZAKO_T24_STATE_SPARK;
 
     if (D_80145D20_type1EPhase == 2) {
         rnd = (D_800AE9D0_rand1 * 5) + 1;
@@ -2138,12 +2138,12 @@ void ZakoAI_Type24_Update_80141AE0(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T24_STATE_IDLE:
         if (D_80145D20_type1EPhase != 0) {
             ZakoAI_Type24_ArmTimer_80141A38(z);
         }
         break;
-    case 2:
+    case ZAKO_T24_STATE_SPARK:
         rnd = (D_800AE9D0_rand1 * 5) + 1;
         D_800AE9D0_rand1 = rnd;
 
@@ -2152,17 +2152,17 @@ void ZakoAI_Type24_Update_80141AE0(Zako *z) {
         }
 
         if (D_80145D20_type1EPhase == 0) {
-            z->state = 1;
+            z->state = ZAKO_T24_STATE_IDLE;
         }
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 3;
+            z->state = ZAKO_T24_STATE_BOLT;
             Obj_Countdown_800558AC(z, 4);
             Obj_PlaySE_80055424(z, 0x78);
             ZakoAI_Type24_PickStrikePoint_8014183C(z);
         }
         break;
-    case 3:
+    case ZAKO_T24_STATE_BOLT:
         if (z->countdown != 0) {
             ZakoAI_Type24_DrawBolt_8014194C(z);
             z->countdown--;
@@ -2172,7 +2172,7 @@ void ZakoAI_Type24_Update_80141AE0(Zako *z) {
         }
 
         if (D_80145D20_type1EPhase == 0) {
-            z->state = 1;
+            z->state = ZAKO_T24_STATE_IDLE;
         }
         break;
     }
@@ -2966,7 +2966,7 @@ s32 Mechanism_BossRoomInit_801436A8(Mechanism *self) {
             D_800B4E24_roomModels[model].areaMask = 0;
         }
 
-        self->state = 5;
+        self->state = BOSSROOM_DONE;
         return 0;
     }
 
@@ -2974,7 +2974,7 @@ s32 Mechanism_BossRoomInit_801436A8(Mechanism *self) {
     self->unk6 = 0;
     self->state = raw;
     state = (s16) raw;
-    if (state == 5) {
+    if (state == BOSSROOM_DONE) {
         ent = &D_800EC410_game.mechanisms[self->unkC];
         if (ent->state == 4) {
             ent->state = state;
@@ -2996,26 +2996,26 @@ s32 Mechanism_BossRoomUpdate_801437E8(BossRoomUpdateActor* actor) {
     if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) return 0;
 
     switch (actor->state) {
-    case 0:
+    case BOSSROOM_WAIT:
         if (D_800EC2CC_playerPosZ <= 0x40) return 0;
-        actor->state=1;
+        actor->state=BOSSROOM_CUTSCENE;
         Sound_StopAndUnload_800870A8(SOUND_UNLOAD_NONE);
         Cutscene_Request_8009B890(0xC);
         return 0;
-    case 1:
+    case BOSSROOM_CUTSCENE:
         if (Cutscene_IsActive_8009B880() != 0) return 0;
-        actor->state=3;
+        actor->state=BOSSROOM_FIGHT;
         actor->ready=0;
         Sound_StartBGM_80087534();
         return 0;
-    case 2:
+    case BOSSROOM_INTRO_SEEN:
         if (D_800EC2CC_playerPosZ <= 0x40) return 0;
-        actor->state=3;
+        actor->state=BOSSROOM_FIGHT;
         break;
-    case 3:
+    case BOSSROOM_FIGHT:
         if (actor->ready != 0) {
             Mechanism* entry;
-            actor->state=4;
+            actor->state=BOSSROOM_DEFEATED;
             entry=&D_800EC410_game.mechanisms[actor->index];
             if (entry->state == 4) {
                 entry->state=5;
@@ -3034,16 +3034,16 @@ s32 Mechanism_BossRoomUpdate_801437E8(BossRoomUpdateActor* actor) {
         }
 
         return 0;
-    case 4:
+    case BOSSROOM_DEFEATED:
         actor->timer++;
         D_800EC410_game.freezeFlags=(FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
 
         if (actor->timer > actor->limit) {
-            actor->state=5;
+            actor->state=BOSSROOM_DONE;
             Game_Transition_8005D130(TRANSITION_STAGE_CLEAR,D_800EC410_game.room,D_800EC410_game.entrance);
         }
         break;
-    case 5: break;
+    case BOSSROOM_DONE: break;
     }
 
     return 0;

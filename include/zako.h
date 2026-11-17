@@ -901,6 +901,24 @@ extern s8 D_800E78AC_zakoValue2;
                                         // (anim 1) inside the blue-white column, then with its axe, 45-46 VSyncs, then
                                         // ZAKO_T1E_STATE_WIND_UP (seen with the damage bit forced)
 
+// Type 0x24 of Trick Castle (ZakoAI_Type24_* of bns.062800), room 0x30: the boss's four lightning emitters. Room 0x30
+// reached by the game's own room change from room 0x2D, its scripted exit zone written open by hand (type 0, what the
+// room's own code writes once its slide is done) and Spike placed in it; in room 0x30 progress byte 1 written 2 by hand
+// (the boss not beaten; the save had it beaten) and Spike placed 100 above the floor within the boss's range (he
+// dropped to it), cookies held at 5, the camera held below one emitter looking up at it, no input. Spike was never
+// hurt (player state 0 throughout); while the boss walked at him he was moved 1,463 in x/z (what moved him was not
+// told apart). A small fixture with a dark cap over a glowing blue coil, under the wooden ceiling beams, 2,048 above
+// the floor (seen in game). Driven by the boss's phase (D_80145D20_type1EPhase, from the code): 2 while the boss
+// appears, 1 while it powers up, 0 otherwise.
+#define ZAKO_T24_STATE_IDLE 1           // 152 VSyncs between the boss's appearance and its power-up, and from the
+                                        // power-up's end to the run's end (217, cut), while the phase read 0
+#define ZAKO_T24_STATE_SPARK 2          // 2 to 20 VSyncs while the boss appeared, 26 to 40 while it powered up (from
+                                        // the code a random countdown), sparking at random (from the code)
+#define ZAKO_T24_STATE_BOLT 3           // 8 VSyncs ten times, an eleventh cut to 2 when the phase went 0; then
+                                        // ZAKO_T24_STATE_SPARK; from the code SE 0x78 and a bolt to a random point near
+                                        // the boss's strike point. Blue-white bolts were in view on some of its rows,
+                                        // not on others; which emitter each came from was not told apart
+
 // Type 0x19 in The Great Wall (ZakoAI_Type19_* of bns.05D800) and its five copies (ZakoAI_Type19_Update of Icicle Cave
 // bns.050800, Jungle River bns.037800, Primitive Beach bns.044800, Specter's Factory rooms 0x38-0x3A and Specter Land
 // rooms 0x4E-0x55), whose state code reads the same. Woken by its monkeySignal (written by hand in place of a monkey
@@ -1152,7 +1170,8 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Types 0x30 / 0x3B of Dinosaur Valley (ZakoAI_Type30_3B_Update_8013EED0 of bns.033000, one handler for both, from the
 // code; room 0x05 places only 0x30): the Triceratops's rider, in Dinosaur Valley only (the 0x30 / 0x3B handlers of
-// Primitive Ocean, Tranquil Temple and Dexter's Island are other code and keep their numbers). Seen in room 0x05 with
+// Primitive Ocean, Tranquil Temple and Dexter's Island are other code: Primitive Ocean's has its own
+// ZAKO_T30_3B_ROOM17_STATE_*, the other two read only their parent's state). Seen in room 0x05 with
 // the rider revived by hand (the scene has it killed, the Triceratops at life 0) and the Triceratops's state, anim,
 // life and status written back by hand (1, 0, 3, 0), Spike's position held by hand 1,000 ahead of the rider along its
 // facing (re-set every 10 VSyncs), cookies held at 5, the camera held on it, no input. Spike was never hurt.
@@ -1176,13 +1195,36 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x36 of Primitive Ocean (ZakoAI_Type36_* of bns.046800; a grey armoured boat with a cannon), room 0x17:
 // 4 -> 2 -> 1 -> 4 (seen in game, with its state and status set back by hand from the scene's 3 (wrecked, from the
-// code), and the fire signal its rider sends (from the code) set by hand; the scene has no rider). 3 and 5 stay
-// numbers.
+// code), and the fire signal its rider sends (from the code) set by hand; the scene has no rider). Seen again with its
+// init run again by hand (ZAKO_FLAG_INIT cleared and status written 0 at load), which spawned its rider (type 0x3B;
+// that run's placement, cookies and camera hold are in the rider's block below): the same cycle with the rider's own
+// fire signal, four times. 5 stays a number.
 #define ZAKO_T36_STATE_REST 1           // after firing, 182 VSyncs (from the code its 90-update countdown, then Spike
                                         // within 0xC00)
 #define ZAKO_T36_STATE_FIRE 2           // a red flash and an orange shot from the cannon, 22 VSyncs
+#define ZAKO_T36_STATE_WRECKED 3        // in the scene at load; with the init run again by hand and its monkeySignal
+                                        // written ZAKO_SIGNAL_MONKEY_RESTORE by hand, from the next game update to the
+                                        // run's end (300 VSyncs), status 1, its rider killed the same VSync: the
+                                        // figure gone from the cannon (seen in game). From the code its model swapped,
+                                        // its collision off and dark smoke
 #define ZAKO_T36_STATE_WAIT_FIRE 4      // until the fire signal: 899 VSyncs without it; left on the row each write
-                                        // of it first showed
+                                        // of it first showed; with the rider, 26 VSyncs each time
+
+// Types 0x30 / 0x3B of Primitive Ocean (ZakoAI_Type30_3B_Update_8013FF9C of bns.046800; other code than Dinosaur
+// Valley's ZAKO_T30_3B_STATE_*, so its own prefix): the 0x36 boat's rider, which the boat's init spawns as type 0x3B
+// (from the code; room 0x17 has the only boat). Seen in room 0x17 with the boat's init run again by hand (the scene has
+// the boat wrecked and the rider killed), Spike placed 1,500 from the boat in x and 200 above it (he fell into the
+// water and swam still, never hurt), cookies held at 5, the camera held on the rider, no input: 1 -> 2 -> 3 -> 1, four
+// times (the last 1 cut by the end). A small figure in a grey helmet with a red top and yellow shorts, on the boat's
+// black cannon (seen in game).
+#define ZAKO_T30_3B_ROOM17_STATE_WAIT 1     // 182 VSyncs three times (2 at the start, 165 cut by the end), until
+                                            // the boat goes ZAKO_T36_STATE_WAIT_FIRE
+#define ZAKO_T30_3B_ROOM17_STATE_SIGNAL 2   // 24 VSyncs four times, from the VSync the boat went
+                                            // ZAKO_T36_STATE_WAIT_FIRE: its arms out or one arm raised (seen in game);
+                                            // from the code SE 0x52, and the boat's fire signal set at its animation's
+                                            // end (it read 1 from ZAKO_T30_3B_ROOM17_STATE_FIRING's first VSync)
+#define ZAKO_T30_3B_ROOM17_STATE_FIRING 3   // 24 VSyncs four times, while the boat fired, until the VSync it left
+                                            // ZAKO_T36_STATE_FIRE: its arms lowered (seen in game)
 
 // Type 0x1C of Dexter's Island (ZakoAI_Type1C_* of bns.06B800; a grey cratered ball), room 0x1A: 2 -> 3 -> 4 -> 1 ->
 // 2 -> 3 -> 4 (seen in game, with Spike placed at it once; he was hurt landing from there (0x4B), and again when its
@@ -1232,6 +1274,19 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T45_STATE_FALL 4           // 42 VSyncs, dropping 1,680 (y -10 to 1,670): below the walkway over clouds in
                                         // the shots (seen in game); its slot killed on the next row, the generator's
                                         // live count 1 to 0, and it was spawned again 2 VSyncs later
+
+// Type 0x3D of The Great Wall (ZakoAI_Type3D_Update_8013DC64 of bns.05D800), room 0x29, whose generator is mode 3
+// (from the code a trigger spawns two, 10 updates apart; on the rows each spawned 1,022 to 1,054 from the generator's
+// home in x/z, 20 VSyncs apart). Seen with the
+// generator's trigger (zakoCtl.genTrigger) written 1 by hand twice, 280 VSyncs apart (in the game a hit on the room's
+// WobbleOnHit object sets it, from the code), Spike where the scene has him (never hurt), cookies held at 5, the
+// camera held on one 0x3D, no input: four spawns in the room's two slots, each 1 -> 2, then its slot killed and the
+// generator's live count 1 lower. A black weight on a gold chain (seen in game).
+#define ZAKO_T3D_STATE_LOWER 1          // 38 VSyncs each time: its shadow on the floor, then the weight coming down
+                                        // above it (seen in game)
+#define ZAKO_T3D_STATE_DOWN 2           // 118 VSyncs each time: on the floor in a white ring of dust, later raised off
+                                        // it again (seen in game); from the code SE 0x79, its hit sphere on for 0x2A
+                                        // frames of its animation, and its slot killed at the animation's end
 
 // Type 0x3E of Jungle River (ZakoAI_Type3E_* of bns.037800, room 0x06) and Urban City (ZakoAI_Type3E_* of bns.073000,
 // room 0x35), the same steps in two copies; a small yellow-and-black striped flier: 1 -> 2 -> 3 -> 1 (seen in game,

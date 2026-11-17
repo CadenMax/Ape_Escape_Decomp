@@ -167,7 +167,7 @@ s32 TimeStation_TrainingPadInit_8013E0E8(Mechanism *spawn) {
 
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-    spawn->state = 0;
+    spawn->state = TRAININGPAD_WAIT;
     spawn->unk6 = 0;
 
     if (Training_IsDone_800979C0(spawn->unk8)) {
@@ -187,17 +187,17 @@ s32 TimeStation_TrainingPadUpdate_8013E178(Mechanism *spawn) {
     obj = &D_800EC410_game.roomObjs[idx];
 
     switch (spawn->state) {
-    case 0:
+    case TRAININGPAD_WAIT:
         player = &D_800EC2A0_player;
         if (player->floorObj == idx && Training_IsDone_800979C0(spawn->unk8) && spawn->unk6 == 0) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-            spawn->state = 1;
+            spawn->state = TRAININGPAD_RUN;
             spawn->unk6 = 1;
             spawn->unk14 = player->posX;
             spawn->unk16 = player->posZ;
         }
         break;
-    case 1:
+    case TRAININGPAD_RUN:
         D_800EC2A0_player.posX = spawn->unk14;
         D_800EC2A0_player.posZ = spawn->unk16;
         D_800EC2A0_player.moveZ = 0;
@@ -244,24 +244,24 @@ s32 TimeStation_RunOnStandUpdate_8013E334(Mechanism *spawn) {
     obj = &D_800EC410_game.roomObjs[idx];
 
     switch (spawn->state) {
-    case 0:
+    case RUNONSTAND_WAIT:
         if (D_800EC2F8_playerFloorObj == idx && spawn->unk6 == 0) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-            spawn->state = 1;
+            spawn->state = RUNONSTAND_RUN;
             spawn->unk6 = 1;
         }
         break;
-    case 1:
+    case RUNONSTAND_RUN:
         if (obj->unk32 >= spawn->unkC * 2 + 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            spawn->state = 2;
+            spawn->state = RUNONSTAND_DONE;
 
             if (spawn->unk8 >= 0) {
                 Sound_PlaySEAt_80087AF8(spawn->unk8, (Vec3u *)obj);
             }
         }
         break;
-    case 2:
+    case RUNONSTAND_DONE:
         break;
     }
 
