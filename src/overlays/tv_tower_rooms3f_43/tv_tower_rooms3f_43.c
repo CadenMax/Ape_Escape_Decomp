@@ -2095,7 +2095,7 @@ void ZakoAI_Type48_Update_80140E94(Zako *z) {
 
     Zako_EmptyStub_80058154(z, z->radius);
 
-    if (z->state == 1) {
+    if (z->state == ZAKO_T48_STATE_PATROL) {
         Zako_FollowPath_800585F0(z, Zako_AnimPhaseWave_80056030(z, 0x12, 2, 0), 0, 0);
 
         if (z->turnLeft == 0) {

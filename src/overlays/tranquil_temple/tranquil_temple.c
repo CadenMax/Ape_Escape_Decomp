@@ -152,7 +152,7 @@ void ZakoAI_Type30_3B_Update_8013D1BC(Zako *obj) {
         obj->flags.w = (obj->flags.w & ~1) | ((obj->flags.w & 1) ^ 1);
     }
 
-    if (o->state == 2) {
+    if (o->state == ZAKO_T54_STATE_HIT) {
         obj->size = 0;
     }
 }

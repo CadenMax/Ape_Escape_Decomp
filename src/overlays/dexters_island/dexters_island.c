@@ -1405,7 +1405,7 @@ void ZakoAI_Type30_3B_Update_80140264(Zako *z) {
         z->size = 0;
     }
 
-    if (parent->state == 6) {
+    if (parent->state == ZAKO_T71_STATE_DEFEATED) {
         Zako_Kill_80051EB8(z, 0);
     }
 

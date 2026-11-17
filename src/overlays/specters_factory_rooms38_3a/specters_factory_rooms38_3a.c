@@ -1449,7 +1449,7 @@ void SpecterFactory_TankShellImpact_8014022C(void *pos, void *dir) {
 //   unkE (mesh0): mesh bound in state 0 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0; first spawn entry triggered; also read as target1
 //   unk10 (mesh1): mesh bound in state 1 (RoomModel_BindFromTable index); no bind unless mesh0 and mesh1 are both >= 0; second spawn entry triggered; also read as target2
 // Mechanism fields as Mechanism_ShiftSwitchInit_801402A0, Mechanism_ShiftSwitchUpdate_80140350 and Mechanism_SwitchOffsetPos_80140454 use them:
-//   state: 0 moves -delta, else +delta
+//   state: the ShiftSwitch's own (its Init and Update are the only callers): SHIFTSWITCH_WAIT moves -delta, else +delta
 //   unk8 (subType): Mechanism sub-type: 0x28 moves z, 0x29 x, 0x33 y
 s32 Mechanism_ShiftSwitchInit_801402A0(Mechanism *e) {
     RoomObj *obj;
@@ -1499,21 +1499,21 @@ s32 Mechanism_SwapModel_80140404(s16 model, s16 idx, s16 offModel, s16 onModel) 
 s32 Mechanism_SwitchOffsetPos_80140454(Mechanism *e, RoomObj *pos, s32 delta) {
     switch (e->unk8) {
     case 0x28:
-        if (e->state == 0) {
+        if (e->state == SHIFTSWITCH_WAIT) {
             pos->z -= delta;
         } else {
             pos->z += delta;
         }
         break;
     case 0x29:
-        if (e->state == 0) {
+        if (e->state == SHIFTSWITCH_WAIT) {
             pos->x -= delta;
         } else {
             pos->x += delta;
         }
         break;
     case 0x33:
-        pos->y = (e->state == 0) ? pos->y - delta : pos->y + delta;
+        pos->y = (e->state == SHIFTSWITCH_WAIT) ? pos->y - delta : pos->y + delta;
         break;
     default:
         return 0;

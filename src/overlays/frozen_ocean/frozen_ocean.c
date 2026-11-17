@@ -681,9 +681,9 @@ void ZakoAI_Type44_Update_8013E38C(Zako *e) {
     temp = e->state;
     e->monkeySignal = 0;
 
-    if (temp == 2) {
+    if (temp == ZAKO_T44_STATE_RAISE_OR_LOWER) {
         if (e->animFrame >= e->animTable[e->anim].end) {
-            e->state = 1;
+            e->state = ZAKO_T44_STATE_HOLD;
 
             if (e->anim == 3) {
                 e->anim = 0;

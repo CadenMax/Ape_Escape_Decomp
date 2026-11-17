@@ -631,7 +631,7 @@ void ZakoAI_Type2D_ApproachY_8013DE24(Zako *z, s16 targetY, s16 maxSpeed) {
     }
 }
 
-// ZAKO type 0x2D (D_800AF430_zakoHandlers[0x2D]): circles its home and eases to home height.
+// ZAKO type 0x2D (D_800AF430_zakoHandlers[0x2D]): follows a point that circles its home and eases to home height.
 void ZakoAI_Type2D_Update_8013DE78(Zako *actor) {
     if (((actor->flags.w >> 3) & 1) == 0) {
         actor->shadowSize = 0x32;
@@ -649,7 +649,7 @@ void ZakoAI_Type2D_Update_8013DE78(Zako *actor) {
 
     Zako_EmptyStub_80058154(actor, actor->radius);
 
-    if (actor->state == 1) {
+    if (actor->state == ZAKO_T2D_STATE_SWIM) {
         Zako_OrbitHome_80055E8C(actor, 0x13);
         ZakoAI_Type2D_ApproachY_8013DE24(actor, actor->homeY, 0x1C);
         Obj_ApplyVelocity_80055510(actor);

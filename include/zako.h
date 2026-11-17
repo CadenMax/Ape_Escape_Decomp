@@ -616,14 +616,20 @@ extern s8 D_800E78AC_zakoValue2;
 // on it, cookies held at 5, no input: 1 -> 2 -> 3 -> 4 -> 1 once; its hit knocked Spike back
 // (PLAYER_STATE_KNOCKED_BACK) on 4's first row. With the camera not held it stayed in 1 for a whole 902-VSync run
 // (from the code its sight test fails while it is off screen). A grey machine with thin legs, flying (seen in game).
-#define ZAKO_T10_4B_GLOW_STATE_ORBIT 1     // circles its home (526 VSyncs from load, the camera held on it)
-#define ZAKO_T10_4B_GLOW_STATE_WINDUP 2    // 22 VSyncs, 1,021 from Spike in x/z: a red glow on it (seen in game);
-                                           // from the code it turns to him
-#define ZAKO_T10_4B_GLOW_STATE_CHARGE 3    // 36 VSyncs: flies down at him, 330 in y, to 139 from him in x/z, an orange
-                                           // streak and a pale ring behind it (seen in game); from the code it ends
-                                           // when its hit lands
-#define ZAKO_T10_4B_GLOW_STATE_RETURN 4    // 168 VSyncs, back up 330 to its orbit height, then
-                                           // ZAKO_T10_4B_GLOW_STATE_ORBIT
+// Also seen in Specter Land room 0x52 (a 0x4B, bns.0A3000) with Spike placed 768 from its home in z, 100 above the
+// floor (no fall state), the camera held on it, cookies held at 5, no input: 1 -> 2 -> 3 -> 4 -> 1 twice, flying
+// level (Spike 200 below its height), each hit knocking him back on 4's first row.
+#define ZAKO_T10_4B_GLOW_STATE_ORBIT 1     // circles its home (room 0x3B: 526 VSyncs from load, the camera held on it;
+                                           // room 0x52: 272 VSyncs between its two attacks)
+#define ZAKO_T10_4B_GLOW_STATE_WINDUP 2    // 22 VSyncs every time, 1,021 from Spike in x/z in room 0x3B (597 and
+                                           // 1,019 in room 0x52): a red glow on it (seen in game); from the code it
+                                           // turns to him
+#define ZAKO_T10_4B_GLOW_STATE_CHARGE 3    // room 0x3B: 36 VSyncs, flies down at him, 330 in y, to 139 from him in
+                                           // x/z, an orange streak and a pale ring behind it (seen in game); room
+                                           // 0x52: 24 and 34 VSyncs, level, to 149 and 165 from him in x/z; from the
+                                           // code it ends when its hit lands
+#define ZAKO_T10_4B_GLOW_STATE_RETURN 4    // room 0x3B: 168 VSyncs, back up 330 to its orbit height (room 0x52: 130
+                                           // and 146 VSyncs), then ZAKO_T10_4B_GLOW_STATE_ORBIT
 
 // Type 0x0F: ZakoAI_Type0F_Update_8013D714 of Cryptic Relics and the copies of Primitive Beach (bns.044800), Primitive
 // Ocean (bns.046800) and Trick Castle (bns.062800), whose state code reads the same (from the code); Specter Land rooms
@@ -1133,6 +1139,9 @@ extern s8 D_800E78AC_zakoValue2;
                                         // code), ZAKO_T71_STATE_DEFEATED at life 0
 #define ZAKO_T71_STATE_DEFEATED 6       // life 0: rises and stays risen, not broken up. The wreck model and the
                                         // Mechanism_Signal_8005B8A0(13, 0, 0) sent each update are from the code
+// Dexter's Island's type-0x30 handler (ZakoAI_Type30_3B_Update_80140264) kills its slot once its parent reads
+// ZAKO_T71_STATE_DEFEATED (from the code). Room 0x1B's only 0x30 has the 0x71 for its parent (seen in RAM: both
+// already defeated and killed in the scene when it loaded).
 
 // Type 0x29 of Dexter's Island (ZakoAI_Type29_* of bns.06B800; a sea turtle), room 0x18: 1 -> 2 -> 3 -> 4 -> 5 (seen
 // in game, with D_800E78A2_zakoGenTrigger written by hand).
@@ -1204,7 +1213,8 @@ extern s8 D_800E78AC_zakoValue2;
 // Types 0x30 / 0x3B of Dinosaur Valley (ZakoAI_Type30_3B_Update_8013EED0 of bns.033000, one handler for both, from the
 // code; room 0x05 places only 0x30): the Triceratops's rider, in Dinosaur Valley only (the 0x30 / 0x3B handlers of
 // Primitive Ocean, Tranquil Temple and Dexter's Island are other code: Primitive Ocean's has its own
-// ZAKO_T30_3B_ROOM17_STATE_*, the other two read only their parent's state). Seen in room 0x05 with
+// ZAKO_T30_3B_ROOM17_STATE_*, the other two read only their parent's state: ZAKO_T54_STATE_HIT and
+// ZAKO_T71_STATE_DEFEATED, noted under those types). Seen in room 0x05 with
 // the rider revived by hand (the scene has it killed, the Triceratops at life 0) and the Triceratops's state, anim,
 // life and status written back by hand (1, 0, 3, 0), Spike's position held by hand 1,000 ahead of the rider along its
 // facing (re-set every 10 VSyncs), cookies held at 5, the camera held on it, no input. Spike was never hurt.
@@ -1353,6 +1363,38 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T42_4C_STATE_WRECKED 7        // from then to the run's end (512 VSyncs, cut): 108 below its raised
                                            // height, broken open on its base (seen in game); from the code dark smoke
 
+// Type 0x2D of Jungle River (ZakoAI_Type2D_Update_8013DE78 of bns.037800), seen in room 0x09 with Spike left where
+// the scene has him, cookies held at 5, the camera held on it, no input: 1 for the whole 605-VSync run. A large brown
+// fish with fins, in the water (seen in game).
+#define ZAKO_T2D_STATE_SWIM 1           // swims about its home at its home height, 13 to 1,191 from it in x/z (seen in
+                                        // RAM); from the code it follows a point circling its home at its area
+                                        // radius (512)
+
+// Type 0x44 of Frozen Ocean (ZakoAI_Type44_Update_8013E38C of bns.04B800) and Icicle Cave (bns.050800), whose code
+// reads the same: it never moved (seen in RAM); its monkeySignal (from the code a monkey reaching a flagged path node
+// writes it) plays a raise, and a 50-update countdown then plays a lower. Seen in Frozen Ocean room 0x1D and Icicle
+// Cave room 0x1F with the signal written 1 by hand at load (in room 0x1D again 400 VSyncs later), Spike left where the
+// scene has him, cookies held at 5, the camera held on it, no input: 2 -> 1 -> 2 -> 1 for each signal. In room 0x1F a
+// flat board with a face painted on it, on a post (seen in game); in room 0x1D a small blue-and-orange object (seen in
+// game).
+#define ZAKO_T44_STATE_HOLD 1           // still: raised and in view for 70 VSyncs after a raise; after a lower, down
+                                        // with at most a speck of it showing (seen in game); from the code its
+                                        // animation loops
+#define ZAKO_T44_STATE_RAISE_OR_LOWER 2 // 28 VSyncs each whole time: raised into view from each signal, or lowered
+                                        // when the countdown ends (seen in game); then ZAKO_T44_STATE_HOLD at the
+                                        // animation's end (from the code)
+
+// Type 0x46 of Primitive Beach (ZakoAI_Type46_Update_8013E090 of bns.044800), seen in room 0x14 with Spike left where
+// the scene has him, cookies held at 5, the camera held on it, no input: 1 for the whole 305-VSync run. A small blue,
+// white and red striped thing in the water (seen in game). From the code its handler only sets it up.
+#define ZAKO_T46_STATE_IDLE 1           // unmoved (seen in RAM), its pose changing between the shots (seen in game)
+
+// Type 0x48 of TV Tower (ZakoAI_Type48_Update_80140E94 of bns.082800), seen in room 0x42 with Spike left where the
+// scene has him, cookies held at 5, the camera held on it, no input: 1 for the whole 605-VSync run. A red dome with
+// white spots on a track, eyes under its rim (seen in game).
+#define ZAKO_T48_STATE_PATROL 1         // goes to and fro: one whole leg 764 in x/z between turns 330 VSyncs apart
+                                        // (seen in RAM); from the code it follows its path
+
 // Type 0x3E of Jungle River (ZakoAI_Type3E_* of bns.037800, room 0x06) and Urban City (ZakoAI_Type3E_* of bns.073000,
 // room 0x35), the same steps in two copies; a small yellow-and-black striped flier: 1 -> 2 -> 3 -> 1 (seen in game,
 // with Spike placed under it and then placed away). Speeds in x/z.
@@ -1432,6 +1474,8 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T54_STATE_IDLE 1           // until a hit
 #define ZAKO_T54_STATE_HIT 2            // from the row after the club's hit, 178 VSyncs (from the code its hit
                                         // animation, with status 1), then ZAKO_T54_STATE_IDLE
+// Tranquil Temple's type-0x30 / 0x3B handler (ZakoAI_Type30_3B_Update_8013D1BC) sets its size to 0 while its parent
+// reads ZAKO_T54_STATE_HIT (from the code). Room 0x25's only 0x3B has the 0x54 for its parent (seen in RAM).
 
 // Type 0x07 of Frozen Ocean (ZakoAI_Type07_* of bns.04B800; the mammoth), room 0x1D: 1 -> 3 -> 1 (seen in game, with
 // Spike's position held 650 behind it by hand, re-set every 4 VSyncs, turned to face it by a RAM write, and one Stun

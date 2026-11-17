@@ -537,7 +537,7 @@ void ZakoAI_Type46_Update_8013E090(Zako *obj) {
         obj->size = 7;
         obj->attack = 1;
         obj->collFlags = 0x103;
-        obj->state = 1;
+        obj->state = ZAKO_T46_STATE_IDLE;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->flags.w |= ZAKO_FLAG_INIT;

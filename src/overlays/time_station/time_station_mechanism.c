@@ -80,7 +80,7 @@ s32 Mechanism_HideOnTriggerUpdate_8013D0B4(Mechanism *spawn) {
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
     e = &D_800EC410_game.mechanisms[idx];
 
-    if (spawn->state == 0) {
+    if (spawn->state == HIDEONTRIGGER_WAIT) {
         s32 state = e->state;
         if (state == 1) {
             spawn->state = state;

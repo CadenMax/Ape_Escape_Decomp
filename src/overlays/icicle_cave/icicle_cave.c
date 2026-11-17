@@ -1025,8 +1025,8 @@ void ZakoAI_Type44_Update_8013EF7C(Zako *z) {
     state = z->state;
     z->monkeySignal = 0;
 
-    if ((state == 2) && (z->animFrame >= z->animTable[z->anim].end)) {
-        z->state = 1;
+    if ((state == ZAKO_T44_STATE_RAISE_OR_LOWER) && (z->animFrame >= z->animTable[z->anim].end)) {
+        z->state = ZAKO_T44_STATE_HOLD;
 
         if (z->anim == 3) {
             z->anim = 0;

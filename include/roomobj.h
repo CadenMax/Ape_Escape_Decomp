@@ -700,13 +700,25 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // TouchSwitch entry 6). The switch was hit with the Stun Club (put in Spike's hand by a RAM write); Spike placed 150
 // from it in x and 80 above the floor (he dropped to it, moving 86 in z as he landed), his facing written toward it
 // before each of three swings. Never hurt. The TV Tower overlay's Mechanism_EventCamOnTrigger is other code, with its
-// own EVENTCAMONTRIGGER_* states; the Cryptic Relics overlay's Mechanism_Room11CamOnTrigger is other code and keeps its
-// numbers.
+// own EVENTCAMONTRIGGER_* states; the Cryptic Relics overlay's Mechanism_Room11CamOnTrigger is other code, with its own
+// ROOM11CAMONTRIGGER_* states.
 #define CAMONTRIGGER_WAIT 0             // until the switch read 1
 #define CAMONTRIGGER_STARTED 1          // from the switch's row to the record's end; freeze flags 7 for 29 VSyncs. The
                                         // view on a tiled floor in a dark metal room, red arrows on it in later shots,
                                         // then back behind Spike by 228 VSyncs after the switch's row (seen in game).
                                         // From the code also the init's state when unk14 is set
+// Mechanism_Room11CamOnTriggerInit_8013D950 / _Update_8013D9A4 (Cryptic Relics room 0x11, bns.042800), entry 11,
+// watching TouchSwitch entry 7 (a switch on a wall), seen once: the Stun Club put in Spike's hand by a RAM write, Spike
+// placed 150 from the switch in z and 100 above the floor (no fall state), his facing written toward it before one
+// swing, which hit it. Cookies held at 5, the camera not held. Never hurt. Its init's code is the same as Dexter's
+// Island's Mechanism_Room18TriggerCamInit (ROOM18TRIGGERCAM_*); its update is its own.
+#define ROOM11CAMONTRIGGER_WAIT 0       // until the switch read 1 (the same row)
+#define ROOM11CAMONTRIGGER_STARTED 1    // from the switch's row to the record's end; freeze flags 3 for 181 VSyncs
+                                        // (Spike's swing state held through it). The view on bars before water and
+                                        // a full moon, the bars rising out of view; behind Spike again in the shot
+                                        // 197 VSyncs after the switch's row (seen in game); what raised the bars was
+                                        // not told apart. From the code it starts event camera unkA - 1; also the
+                                        // init's state when the switch already reads 1
 // Mechanism_CountUnlockInit_80141A54 / _Update_80141AD0 (Dexter's Island, bns.06B800), seen in room 0x1A in Time
 // Attack (entry 6, watching the stage's caught count in entry 4, threshold 5; the monkey target written 20 by hand).
 #define COUNTUNLOCK_WAIT 0              // the count below 5, through the first four captures
@@ -1613,6 +1625,17 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // PLAYER_STATE_DEATH with cookies held at 5, then PLAYER_STATE_DEATH_END and
                                         // the room started again; from the code explosions, SE 0x4D / 0x5F and an XA
 #define SHOWONTRIGGER_DONE 3            // from then until the room started again
+
+// Mechanism_DefaultInit_80090FA0 / Mechanism_HideOnTriggerUpdate_8013D0B4 (Time Station room 0x5C, bns.0C3000): six
+// entries, each watching one of the room's six floor switches. Room 0x5C reached by the game's own room change from
+// room 0x5A, Spike placed 100 above the pad there inside the door zone to room 0x5C. In room 0x5C Spike placed 100
+// above one switch (he dropped 164 onto it: PLAYER_STATE_FALL, then 0x25), cookies held at 5, the camera held on the
+// watching entry's object, no input. Never hurt.
+#define HIDEONTRIGGER_WAIT 0            // until its switch read 1 (the same row); the other five stayed 0
+#define HIDEONTRIGGER_HIDDEN 1          // from the switch's row to the record's end: its room object's collision off
+                                        // and its model hidden on that row (seen in RAM); an orange-framed box
+                                        // behind the switch, still in the shot 6 VSyncs after, gone from the shot 16
+                                        // VSyncs after and on, the switch now cyan (seen in game)
 
 // Mechanism_BobbingBodyInit_8013D8F8 / _Update_8013D9D4 (Time Station room 0x62, bns.0C3000): a net target on room
 // model unkC. Room 0x62 reached by the game's own room change from room 0x5A, Spike placed 100 above the room's

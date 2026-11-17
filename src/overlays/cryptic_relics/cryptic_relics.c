@@ -301,7 +301,7 @@ s32 Mechanism_Room11CamOnTriggerInit_8013D950(Mechanism *e) {
     if (state == 1) {
         e->state = state;
     } else {
-        e->state = 0;
+        e->state = ROOM11CAMONTRIGGER_WAIT;
     }
 
     return 0;
@@ -321,7 +321,7 @@ s32 Mechanism_Room11CamOnTriggerUpdate_8013D9A4(Mechanism *e) {
         return 0;
     }
 
-    if (e->state != 0) {
+    if (e->state != ROOM11CAMONTRIGGER_WAIT) {
         return 0;
     }
 
