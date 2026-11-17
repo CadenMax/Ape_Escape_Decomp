@@ -742,7 +742,7 @@ void ZakoAI_Type26_Init_8013E698(Zako *actor)
     actor->hitAnim = 5;
     actor->radius = 200;
     actor->turnSpeed = 91;
-    actor->collFlags = 0x8103;
+    actor->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x103;
     actor->weight = 8;
     actor->size = 14;
     actor->anim = 1;

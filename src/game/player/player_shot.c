@@ -158,20 +158,20 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
             }
 
             o->unk2A = 0xD04;
-            o->collFlags = 0x201;
+            o->collFlags = COLLSHAPE_KNOCK_AIRBORNE | 1;
             Projectile_SetHitEffect_80084D48((struct Projectile *)o, 0x111, 0x5F, 0x22);
             Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x6E, 4);
             break;
         default:
         case SHOT_NORMAL:
             o->unk2A = 0xD02;
-            o->collFlags = 0x201;
+            o->collFlags = COLLSHAPE_KNOCK_AIRBORNE | 1;
             Projectile_SetHitEffect_80084D48((struct Projectile *)o, 0x111, 0x5F, 0x22);
             Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x6E, 4);
             break;
         case SHOT_CANNON:
             o->unk2A = 0x836;
-            o->collFlags = 0x203;
+            o->collFlags = COLLSHAPE_KNOCK_AIRBORNE | 3;
             Sound_PlaySE_800878D0(0x77);
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xF0, 5);
@@ -181,13 +181,13 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
             break;
         case SHOT_FLASH:
             o->unk2A = 0xE36;
-            o->collFlags = 0x203;
+            o->collFlags = COLLSHAPE_KNOCK_AIRBORNE | 3;
             Projectile_SetHitEffect_80084D48((struct Projectile *)o, 4, 0x79, 0x79);
             Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x6E, 4);
             break;
         case SHOT_GUIDED:
             o->unk2A = 0xF24;
-            o->collFlags = 0x202;
+            o->collFlags = COLLSHAPE_KNOCK_AIRBORNE | 2;
             Projectile_SetHitEffect_80084D48((struct Projectile *)o, 0x112, 0x4F, 0x4F);
 
             if (lockOn != 0) {
@@ -199,7 +199,7 @@ s32 PlayerShot_Spawn_80085324(SVECTOR *pos, void *dir, s32 kind, s32 lockOn) {
             break;
         case 6:
             o->unk2A = 0xE36;
-            o->collFlags = 0x203;
+            o->collFlags = COLLSHAPE_KNOCK_AIRBORNE | 3;
             Projectile_SetHitEffect_80084D48((struct Projectile *)o, 0, 0xFF, 0xFF);
             e->timer = 0;
             Effect_SpawnGlow_8006EDD8((Bytes8 *)pos, 0, 0x1D6, 0);

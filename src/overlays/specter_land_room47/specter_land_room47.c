@@ -953,7 +953,7 @@ void ZakoAI_Type56_Init_8013ED4C(Zako *actor)
 {
     actor->shadowSize = 180;
     actor->attack = 1;
-    actor->collFlags = 0x8103;
+    actor->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x103;
     actor->radius = 220;
     actor->height = 40;
     actor->turnSpeed = 56;

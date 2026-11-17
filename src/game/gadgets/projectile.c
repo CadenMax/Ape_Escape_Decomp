@@ -108,7 +108,7 @@ Projectile *Projectile_Alloc_80084B98(void) {
             p->owner = 0;
             p->shape = 0;
             p->unk2A = 1;
-            p->collFlags = 0x200;
+            p->collFlags = COLLSHAPE_KNOCK_AIRBORNE;
             p->radius = 0x40;
             p->surfaceSE = 0xFF;
             p->hitSE = 0xFF;

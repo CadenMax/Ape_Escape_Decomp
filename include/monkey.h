@@ -145,6 +145,66 @@
 // its y from the edge (Monkey_EdgeY_80040D1C) instead of the ground, and Monkey_Init_8003A434 /
 // MonkeyAct_InPlace_8003DC9C do not put it on the ground (from the code; not watched in the running game).
 #define MONKEY_EDGE_3D 0x2
+// 0x8000: when a hit or knock-down action ends on such an edge the monkey falls (Monkey_StartFall_80035D38), and on it
+// any action can take an attack hit or a type-3 body's touch (from the code). Seen in RAM in Dexter's Island room 0x1A,
+// with the Stun Club put in Spike's hand by hand, Spike placed by hand 150 beside a calm monkey on such an edge (facing
+// written by hand toward it) and the right stick held up 4 VSyncs, twice: the first swing's hit took its hp 1000 -> 600
+// (action 5), then action 0x25, then the fall action 0x2F for 31 VSyncs, 1,142 down in y with no x or z change, then
+// the landing action 0x30 for 56. Spike fell from both placements; after the second he read PLAYER_STATE_SLIDE_FORWARD
+// for 47 VSyncs, state 0x30 for 6 and PLAYER_STATE_KNOCKED_BACK for 42, with no input, causes not told apart.
+#define MONKEY_EDGE_FALL_OFF 0x8000
+// 0x80000: an attack contact (Monkey.hitKind 0xB) is not taken as a hit on such an edge (from the code). Seen in RAM in
+// TV Tower room 0x3F: three Stun Club swings set up as above at a monkey on such an edge each read hitKind 0xB for 2
+// VSyncs; its hp stayed 1000 and no hit action started.
+#define MONKEY_EDGE_IGNORE_ATTACKS 0x80000
+// 0x2000000: on such an edge Monkey_Init_8003A434 and Monkey_SetEdge_8003B694 give the monkey's shape
+// COLLSHAPE_FLAG_NET_SKIPS as well as COLLSHAPE_FLAG_PUSHES_PLAYER, so the Time Net passes it by (from the code). Seen
+// in RAM in room 0x3F, with the Time Net put in Spike's hand by hand and Spike placed by hand 150 beside the monkey
+// (facing written by hand, the right stick held up 14 VSyncs, three times 30 VSyncs apart): collFlags read 0xC000 on
+// every row, two swings ran (the third placement came during the second), no contact and no capture; in room 0x42 a
+// monkey on an edge without the bit (collFlags 0x8000) was caught by the first swing set up the same way, Spike's state
+// 0x80 lasting 96 VSyncs with the stick held for 14 of them. In another room-0x3F run set up the same way Spike went
+// into PLAYER_STATE_DEATH 4 VSyncs after the first placement (then PLAYER_STATE_DEATH_END) and no swing ran, cause not
+// told apart.
+#define MONKEY_EDGE_NET_SKIPS 0x2000000
+
+// MonkeyNode.flags bits (docs/monkeys.md, "Route graph nodes"); Monkey_EnterNode_80040DB0 acts on most of them when a
+// monkey arrives at the node. Bits 1, 8, 0x40, 0x200, 0x800, 0x8000, 0x10000 and 0x100000 stay numbers.
+// 4: the monkey stops at the node in action 0x42 for param updates (Monkey.nodeWait), with MONKEY_FLAG_NODE_WAIT set
+// (from the code). Seen in RAM in Dexter's Island room 0x1A with no input: an alerted monkey arriving at such nodes
+// (param 60) stood still in action 0x42 six times, nodeWait 59 on the first row and counted down to 0, 120 VSyncs each
+// (the first 118).
+#define MONKEY_NODE_WAIT 0x4
+// 0x10: Monkey_Think_800412D0 hides the monkey while this node is nodeHistory[1] (from the code).
+#define MONKEY_NODE_HIDE 0x10
+// 0x20: arriving sets MONKEY_FLAG_HOLD_NODE, arriving at any other node clears it (from the code). Seen in RAM in Urban
+// City room 0x35 with no input: set while a calm monkey's last node was such a node, cleared on the row it reached a
+// node without the bit.
+#define MONKEY_NODE_HOLD 0x20
+// 0x100: the node can only be entered as the monkey's goal node (Monkey_CanTakeLink_80037EAC, from the code).
+#define MONKEY_NODE_GOAL_ONLY 0x100
+// 0x400: the node rides a vertex of a zako's model (param = zako * 100 + bone, param2 the vertex); arriving starts
+// action 0x29 (from the code).
+#define MONKEY_NODE_ON_ZAKO 0x400
+// 0x1000: an alerted monkey arriving gets a speed burst (Monkey.flags2 bit 0) and voice 0x27 (from the code).
+#define MONKEY_NODE_SPEED_BURST 0x1000
+// 0x2000: after a fall the monkey rejoins the graph at the nearest such node (MonkeyAct_AfterFall_8004004C, from the
+// code). Seen in RAM after the room 0x1A fall above: its next node became the nearest of the room's 20 such nodes
+// (about 170 away) as it took action 8.
+#define MONKEY_NODE_FALL_REENTRY 0x2000
+// 0x4000, 0x20000, 0x40000: arriving sends Zako_SignalBySpawn_80052CC0(param, ZAKO_SIGNAL_MONKEY_ENTER_NODE),
+// Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_TRIGGER, param) and (MECHANISM_SIGNAL_SHAKE, param) (from the code).
+#define MONKEY_NODE_SIGNAL_ZAKO 0x4000
+#define MONKEY_NODE_SIGNAL_TRIGGER 0x20000
+#define MONKEY_NODE_SIGNAL_SHAKE 0x40000
+// 0x80000: a calm monkey arriving plays the node animation (actions 0x32-0x34, Monkey_StartNodeAnim_80035938), looping
+// param2 % 100 times, the loops counted in Monkey.flags.b[0] (from the code). Seen in RAM in room 0x35 with no input,
+// both monkeys already looping (action 0x33) at the first row: one at a node with param2 510 counted its loops up to
+// 10 on the row it took action 0x34; one at a node with param2 9999 had counted to 15 with no end when the record ended
+// (cut).
+// In room 0x3F a monkey's loop at such a node ended on the row after Spike was placed by hand 150 beside it (from the
+// code: it loops only while the target is far).
+#define MONKEY_NODE_ANIM 0x80000
 
 
 // An entry of Monkey.animTable, 8 bytes per animation id (Anim_SampleTable_80014E54).
@@ -291,7 +351,7 @@ typedef struct Monkey {
 // points the table at the room's route block + 0x488 and fills in the link
 // list pointers. See docs/monkeys.md.
 typedef struct MonkeyNode {
-    u32 flags;              // 0x00 arrival triggers and routing rules, table in docs/monkeys.md (4 wait, 0x400 rides a zako vertex, 0x2000 re-entry after a fall, ...)
+    u32 flags;              // 0x00 arrival triggers and routing rules (MONKEY_NODE_*; table in docs/monkeys.md)
     s16 x;                  // 0x04 position (an offset from the room object with flag 1)
     s16 y;                  // 0x06
     s16 z;                  // 0x08

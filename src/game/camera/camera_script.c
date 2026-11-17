@@ -346,7 +346,7 @@ void Camera_UpdateZone_8004BF40(void) {
                 cam->at = D_800EC410_game.cameraAt;
             }
         } else {
-            if ((nodes[next].flags & CAMZONE_MODE_MASK) == 0x4000) {
+            if ((nodes[next].flags & CAMZONE_MODE_MASK) == CAMZONE_MODE_KEEP_VIEW) {
                 camIdx = Camera_StartScript_8004BB88(nodes[next].script, 1, 1);
             } else {
                 camIdx = Camera_StartScript_8004BB88(nodes[next].script, 0, 1);

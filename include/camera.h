@@ -31,8 +31,7 @@ typedef struct CameraZone {
 // stood; after the second drop PLAYER_STATE_LAND_HURT 0x4B, cut at the end) and Raining Lake room 0x02 (he fell into
 // water twice, PLAYER_STATE_SWIM_STILL; after the placement back, jump states 8 / 9 with no button, cause not told
 // apart). Every entry and leaving below was made by a placement unless it says otherwise. Bits 8-9 (from the code
-// Camera_FindZone_8004BDB8 skips a zone whose bits 8, 9 and 15 read 1, 0 and 1) and mode 2 (0x4000: entered in room
-// 0x02 with no camera actor seen) stay numbers.
+// Camera_FindZone_8004BDB8 skips a zone whose bits 8, 9 and 15 read 1, 0 and 1) stay numbers.
 #define CAMZONE_CAMERA_MASK 0xF         // the camera actor the zone runs, 0 = none (from the code)
 #define CAMZONE_MODE_MASK 0x6000        // bits 13-14, the zone's mode (from the code)
 #define CAMZONE_MODE_ON_ENTRY 0x0000    // a camera actor made each time Spike enters (it becomes the view's script
@@ -44,6 +43,17 @@ typedef struct CameraZone {
 #define CAMZONE_MODE_AT_LOAD 0x2000     // a type-5 camera actor made for it when the room loads (Camera_InitRoom,
                                         // from the code); each of the 63 such zones in 32 of 59 room scenes read
                                         // a type-5 actor in its low bits at load (load printouts)
+#define CAMZONE_MODE_KEEP_VIEW 0x4000   // on each entry its script starts on a new camera actor that does not take the
+                                        // view (Camera_StartScript_8004BB88 keepCur 1, from the code). Seen in RAM in
+                                        // room 0x02 (placed by hand into zone 0 twice; he fell into water each time,
+                                        // and after the placement back took jump states 8 / 9 with no button, cause
+                                        // not told apart): the zone's script (load printout: op 3 eye height -1490,
+                                        // op 4 distance 1360, op 2 end) made its actor and freed it in the same
+                                        // VSync (exec watches on
+                                        // Camera_Create_80047204 and Camera_Free_800472B0, called from the script
+                                        // runner), so the camera count stayed 3; the follow camera's eye-height and
+                                        // distance overrides read on (-1490, 1360) for the 12 rows he was inside and
+                                        // off from the leaving row
 #define CAMZONE_MODE_OFF 0x6000         // never found by the zone search (from the code): room 0x29's zone 0 read
                                         // 0x6000 and the zone in use read none on all 280 rows Spike was inside it
 #define CAMZONE_FLAG_ENTERED 0x8000     // set the first time Spike enters, kept after he leaves: from the entry

@@ -628,7 +628,7 @@ s32 Player_PlaceAtEntrance_80032BDC(void) {
     D_800EC2A0_player.prevVelZ = 0;
     D_800EC2A0_player.accelX = 0;
     D_800EC2A0_player.accelZ = 0;
-    D_800EC2A0_player.collFlags = 0x200;
+    D_800EC2A0_player.collFlags = COLLSHAPE_KNOCK_AIRBORNE;
     D_800EC2A0_player.floorObj = -1;
     D_800EC2A0_player.envMapDraw = 0;
     D_800EC2A0_player.animData = D_800EC410_game.playerAnim;

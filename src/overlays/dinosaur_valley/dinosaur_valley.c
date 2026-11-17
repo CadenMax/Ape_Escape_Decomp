@@ -828,7 +828,7 @@ void ZakoAI_Type4F_Init_8013EA8C(Zako *z) {
 
     z->shadowSize = 0x64;
     z->attack = 0x800;
-    z->collFlags = 0xC101;
+    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_FLAG_NET_SKIPS | 0x101;
     z->kbForce = 4;
     z->kbIndex = 2;
     z->radius = 0x50;

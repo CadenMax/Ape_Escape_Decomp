@@ -854,7 +854,7 @@ void ZakoAI_Type1D_InitStats_8013E834(Zako *obj) {
     obj->shadowSize = 50;
     obj->turnSpeed = 91;
     obj->radius = 50;
-    obj->collFlags = 0x8204;
+    obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_AIRBORNE | 4;
     obj->attack = 0x600;
     obj->height = 60;
     obj->flags.w &= ~0x10000;
