@@ -658,7 +658,7 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T39_STATE_ON_BACK 2        // 122 VSyncs, three times, unmoved, open to hits: a figure in red and white
                                         // lying on its back on the red floor (seen in game); then ZAKO_T39_STATE_TURN
 #define ZAKO_T39_STATE_TURN 3           // 61, then 62 three times, unmoved (from the code turning to Spike)
-#define ZAKO_T39_STATE_CHARGE 4         // 113, 170 and 182 VSyncs, running 2,429, 3,863 and 3,901 in x/z toward Spike
+#define ZAKO_T39_STATE_CHARGE 4         // 113, 170 and 182 VSyncs, running 2,429, 3,864 and 3,901 in x/z toward Spike
                                         // (seen in game: the figure facing the view, Spike in front of it), to its
                                         // area's edge (from the code)
 #define ZAKO_T39_STATE_BOUNCE 5         // 57 to 59 VSyncs, thrown back 601 to 626 in x/z, in a white ring (seen in
@@ -906,10 +906,10 @@ extern s8 D_800E78AC_zakoValue2;
 // room's own code writes once its slide is done) and Spike placed in it; in room 0x30 progress byte 1 written 2 by hand
 // (the boss not beaten; the save had it beaten) and Spike placed 100 above the floor within the boss's range (he
 // dropped to it), cookies held at 5, the camera held below one emitter looking up at it, no input. Spike was never
-// hurt (player state 0 throughout); while the boss walked at him he was moved 1,463 in x/z (what moved him was not
-// told apart). A small fixture with a dark cap over a glowing blue coil, under the wooden ceiling beams, 2,048 above
-// the floor (seen in game). Driven by the boss's phase (D_80145D20_type1EPhase, from the code): 2 while the boss
-// appears, 1 while it powers up, 0 otherwise.
+// hurt (player state 0 throughout); while the boss walked at him he was moved 1,462 in x/z (what moved him was not
+// told apart). A small fixture with a dark cap over a glowing blue coil, under the wooden ceiling beams (seen in
+// game), 2,048 above the floor (in RAM). Driven by the boss's phase (D_80145D20_type1EPhase, from the code): 2 while
+// the boss appears, 1 while it powers up, 0 otherwise.
 #define ZAKO_T24_STATE_IDLE 1           // 152 VSyncs between the boss's appearance and its power-up, and from the
                                         // power-up's end to the run's end (217, cut), while the phase read 0
 #define ZAKO_T24_STATE_SPARK 2          // 2 to 20 VSyncs while the boss appeared, 26 to 40 while it powered up (from
@@ -1184,7 +1184,8 @@ extern s8 D_800E78AC_zakoValue2;
                                         // at its animation's end
 
 // Type 0x4F of Dinosaur Valley (ZakoAI_Type4F_* of bns.033000), the rider's bomb, in the same run: seven bombs in the
-// room's three dormant 0x4F slots, six of them to their end, the seventh cut by the end. Spike was never hurt.
+// room's three dormant 0x4F slots, five of them to their end, the sixth cut by the end on the floor and the seventh
+// in the air. Spike was never hurt.
 #define ZAKO_T4F_STATE_THROW 1          // 139 to 154 VSyncs: at the rider's hand (571 above the floor; seen in game, as
                                         // ZAKO_T30_3B_STATE_THROW), then thrown up to 218 above the hand and down to
                                         // the floor, landing three times (seen in RAM only; from the code 35 updates
@@ -1195,10 +1196,10 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x36 of Primitive Ocean (ZakoAI_Type36_* of bns.046800; a grey armoured boat with a cannon), room 0x17:
 // 4 -> 2 -> 1 -> 4 (seen in game, with its state and status set back by hand from the scene's 3 (wrecked, from the
-// code), and the fire signal its rider sends (from the code) set by hand; the scene has no rider). Seen again with its
-// init run again by hand (ZAKO_FLAG_INIT cleared and status written 0 at load), which spawned its rider (type 0x3B;
-// that run's placement, cookies and camera hold are in the rider's block below): the same cycle with the rider's own
-// fire signal, four times. 5 stays a number.
+// code), and the fire signal its rider sends (from the code) set by hand; the scene's rider slot is dead). Seen again
+// with its init run again by hand (ZAKO_FLAG_INIT cleared and status written 0 at load), which spawned its rider (type
+// 0x3B; that run's placement, cookies and camera hold are in the rider's block below): the same cycle with the rider's
+// own fire signal, four times. 5 stays a number.
 #define ZAKO_T36_STATE_REST 1           // after firing, 182 VSyncs (from the code its 90-update countdown, then Spike
                                         // within 0xC00)
 #define ZAKO_T36_STATE_FIRE 2           // a red flash and an orange shot from the cannon, 22 VSyncs
@@ -1277,12 +1278,12 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x3D of The Great Wall (ZakoAI_Type3D_Update_8013DC64 of bns.05D800), room 0x29, whose generator is mode 3
 // (from the code a trigger spawns two, 10 updates apart; on the rows each spawned 1,022 to 1,054 from the generator's
-// home in x/z, 20 VSyncs apart). Seen with the
-// generator's trigger (zakoCtl.genTrigger) written 1 by hand twice, 280 VSyncs apart (in the game a hit on the room's
-// WobbleOnHit object sets it, from the code), Spike where the scene has him (never hurt), cookies held at 5, the
-// camera held on one 0x3D, no input: four spawns in the room's two slots, each 1 -> 2, then its slot killed and the
-// generator's live count 1 lower. A black weight on a gold chain (seen in game).
-#define ZAKO_T3D_STATE_LOWER 1          // 38 VSyncs each time: its shadow on the floor, then the weight coming down
+// home in x/z, 20 VSyncs apart). Seen with the generator's trigger (zakoCtl.genTrigger) written 1 by hand twice, 280
+// VSyncs apart (in the game a hit on the room's WobbleOnHit object sets it, from the code), Spike where the scene has
+// him (never hurt), cookies held at 5, the camera held on one 0x3D, no input: four spawns in the room's two slots, each
+// 1 -> 2, then its slot killed and the generator's live count 1 lower. A black dome hanging on a gold chain (seen in
+// game).
+#define ZAKO_T3D_STATE_LOWER 1          // 38 VSyncs each time: its shadow on the floor, then the dome coming down
                                         // above it (seen in game)
 #define ZAKO_T3D_STATE_DOWN 2           // 118 VSyncs each time: on the floor in a white ring of dust, later raised off
                                         // it again (seen in game); from the code SE 0x79, its hit sphere on for 0x2A

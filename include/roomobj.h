@@ -1546,29 +1546,31 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // event. Room 0x30 reached by the game's own room change from room 0x2D, its scripted exit zone written open by hand
 // (type 0, what the room's own code writes once its slide is done) and Spike placed in it, with progress byte 1
 // written 0 by hand (the save had the stage cleared); in room 0x30 Spike placed 100 above the floor past z 0x40 (he
-// dropped to it), START
-// pressed twice during the cutscene, and the boss's defeat forced (its life written 0 and its damage bit set by hand
-// as it began its wind-up); cookies held at 5; the camera not held. Spike was never hurt. Its state at load came from
-// its unk8 (from the code), which read as progress byte 1 in the runs (0 here, 2 in the run for BOSSROOM_INTRO_SEEN).
-// Not run in Time Attack (from the code).
+// dropped to it), START pressed twice during the cutscene, and the boss's defeat forced (its life written 0 and its
+// damage bit set by hand as it began its wind-up); cookies held at 5; the camera not held. Spike was never hurt. Its
+// state at load is its unk8, which the room's load fills from progress byte 1 (from the code; 0 here, 2 in the run for
+// BOSSROOM_INTRO_SEEN). Not run in Time Attack (from the code).
 #define BOSSROOM_WAIT 0                 // from the arrival until Spike was past z 0x40 (the game update after his
                                         // placement)
 #define BOSSROOM_CUTSCENE 1             // 93 VSyncs: cutscene 0xC (a red-and-grey craft with two rotors over the
-                                        // walkway, seen in game), Spike moved by it to z 576; from the code the BGM
-                                        // stopped. Left the game update after the cutscene ended
+                                        // walkway, seen in game); Spike's z went from 1,760 to 576 in one VSync, just
+                                        // after the second START (what set it was not told apart); from the code the
+                                        // BGM stopped. Left the game update after the cutscene ended
 #define BOSSROOM_INTRO_SEEN 2           // one VSync, seen in RAM only, in another run (from room 0x2D progress byte 1
                                         // written 2 and the room change requested by RAM writes, Spike's position
                                         // held at (0, -1536, 1760) and the boss's search radius written 3,072 by hand,
-                                        // the camera held, cookies held at 5); from the code it waits for Spike past
-                                        // z 0x40 without the cutscene
+                                        // the camera held, cookies held at 5): on the room's first row, the boss
+                                        // appearing on the same row, then BOSSROOM_FIGHT; no cutscene ran in that run.
+                                        // From the code it waits for Spike past z 0x40 without the cutscene, and
+                                        // leaving the room in states 1 to 3 saves the entry as 2 for its next load
 #define BOSSROOM_FIGHT 3                // 319 VSyncs: the boss appeared on the next VSync (from the code its intro is
-                                        // done once this state is 2 or more) and was beaten (forced); left on the row
-                                        // its ready flag read 1 (from the code the boss's defeat signal). From the code
-                                        // Spike kept at z 0 or more
+                                        // done once this state is 2 or more) and was beaten (forced); left the game
+                                        // update after its ready flag read 1 (from the code the boss's defeat signal).
+                                        // From the code Spike kept at z 0 or more
 #define BOSSROOM_DEFEATED 4             // 182 VSyncs, its timer 0 to 90 (91, past its limit of 90, on the next row):
                                         // freeze flags 7 (0 on its last row), an event view of a doorway by the
                                         // walkway (seen in game); from the code event camera 0, SE 0xB3 and entry unkC
-                                        // moved from 4 to 5
+                                        // moved from 4 to 5 if it read 4
 #define BOSSROOM_DONE 5                 // from then on: exit reason 0x12 (the stage clear) on that row, Spike's
                                         // stage-clear sequence (PLAYER_STATE_LEAVE_STAGE ...), then the room gone (seen
                                         // in game: sparkles round Spike on a tiled floor). From the code also the
