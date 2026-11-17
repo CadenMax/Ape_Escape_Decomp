@@ -22,10 +22,23 @@
 // (it goes 0 -> 4 when a near-set pass takes it in); 1 the active monkey left out of the near set, the farthest from
 // Spike, at each Monkeys_SelectNearest_800426E4 pass (back to 4 when Spike comes near). A netted monkey vanished and
 // stayed 3 for the 600 VSyncs watched: it leaves the near set, so Monkey_Think_800412D0 never runs its catchFlash -> 2
-// step; 2 (empty slot, and how Monkeys_SaveStates_800334E8 saves a caught monkey) stays a number. (seen in game; the
-// net-hit write, the near-set reason and state 2 from the code)
+// step. (seen in game; the net-hit write and the near-set reason from the code)
+// GONE (2), out of play. Its readers, from the code: Monkey_Think_800412D0 returns at once (as for NOT_YET_NEAR),
+// Monkeys_ThinkNear_800424F4 and Monkeys_UpdateNear_80042B88 skip the slot, Monkey_RoomCaughtCheck_80097534 counts it
+// with CAUGHT, and Monkeys_RestoreStates_80033318 signals the zako a monkey on MONKEY_NODE_ON_ZAKO rides. Its writers:
+// Monkeys_SaveStates_800334E8 saves a CAUGHT monkey as 2 when the room is left and RestoreStates writes it back when
+// the room is entered again; Monkey_Think at the catchFlash's end and in room 0x46 at hp below 0; Time Station's
+// random-monkey mechanism; Monkeys_InitRoom_800395AC's start value for all eight slots (in a room with monkeys
+// RestoreStates then copies every slot's saved byte, 0 for a slot the room does not use). Seen in RAM in Time Attack
+// in Jungle River room 0x06: monkey 0 netted (4 -> 3), out through a door to room 0x07 (the slot then room 0x07's
+// monkey, 4) and back: it read 2 from the first row in room 0x06 to the record's end, 265 VSyncs, monkeys 1 and 2 read
+// 4. Set-up: the Time Net put in Spike's hand by a RAM write; Spike placed by hand 120 beside the monkey (+x) before
+// each of three right-stick swings (14 VSyncs each) and at each door zone's centre every 5 VSyncs until the room
+// changed; cookies held at 5 by hand. After the catch Spike read the net's state 0x81 for 66 VSyncs and 0x83 for 168
+// with no input, to the first door (what held them not told apart); no hurt, fall or death.
 #define MONKEY_STATE_NOT_YET_NEAR 0
 #define MONKEY_STATE_FAR 1
+#define MONKEY_STATE_GONE 2
 #define MONKEY_STATE_CAUGHT 3
 #define MONKEY_STATE_ACTIVE 4
 
@@ -293,7 +306,8 @@ typedef struct Monkey {
     SVECTOR vel;            // 0x70 per-frame velocity added to the position
     u8 action;              // 0x78 current action
     u8 alerted;             // 0x79 1 while chasing Spike (the alerted decision sets it, the calm one clears it)
-    u8 state;               // 0x7A 0 not yet in the near set, 1 left out of the near set, 2 empty/removed, 3 caught (stays 3 in the game), 4 active
+    u8 state;               // 0x7A MONKEY_STATE_*: 0 not yet in the near set, 1 left out of the near set, 2 out of
+                            //      play, 3 caught (stays 3 in the game), 4 active
     u8 nearSlot;            // 0x7B slot in D_800E55B0_nearMonkeys
     u8 id;                  // 0x7C monkey id
     s16 animStart;          // 0x7E animation start frame

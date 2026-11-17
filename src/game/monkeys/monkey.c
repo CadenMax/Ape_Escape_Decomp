@@ -413,7 +413,7 @@ void Monkeys_RestoreStates_80033318(void) {
         }
 
         if (D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & MONKEY_NODE_ON_ZAKO) {
-            if (D_800B4DC8_curMonkey->state == 2) {
+            if (D_800B4DC8_curMonkey->state == MONKEY_STATE_GONE) {
                 Zako_SignalBySpawn_80052CC0(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100, ZAKO_SIGNAL_MONKEY_RESTORE);
             } else if (D_800B4DC8_curMonkey->state == 5) {
                 Zako_SignalBySpawn_80052CC0(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param / 100, ZAKO_SIGNAL_MONKEY_RESTORE);
@@ -438,7 +438,7 @@ void Monkeys_SaveStates_800334E8(void) {
         } else if (D_800B4DC8_curMonkey->state == MONKEY_STATE_FAR) {
             D_800EC410_game.savedMonkeyStates[i] = 0;
         } else if (D_800B4DC8_curMonkey->state == MONKEY_STATE_CAUGHT) {
-            D_800EC410_game.savedMonkeyStates[i] = 2;
+            D_800EC410_game.savedMonkeyStates[i] = MONKEY_STATE_GONE;
         } else {
             D_800EC410_game.savedMonkeyStates[i] = D_800E55C0_monkeys[i].state;
         }
@@ -2980,7 +2980,7 @@ void Monkeys_InitRoom_800395AC(void) {
     D_800B4DB0_monParams = D_800B4DD4_monkeyHeader->params;
 
     for (i = 0; i < 8; i++) {
-        D_800E55C0_monkeys[i].state = 2;
+        D_800E55C0_monkeys[i].state = MONKEY_STATE_GONE;
     }
 
     if (D_800B4DD4_monkeyHeader->unk0 != 0x11) {
@@ -3027,7 +3027,7 @@ void Monkeys_InitRoom_800395AC(void) {
     D_800AEC48_roomMonkeyCount = n;
 
     for (i = 0; i < 8; i++) {
-        D_800E55C0_monkeys[i].state = 2;
+        D_800E55C0_monkeys[i].state = MONKEY_STATE_GONE;
     }
 
     for (i = 0; i < D_800AEC48_roomMonkeyCount; i++) {
@@ -5550,7 +5550,7 @@ void Monkey_Think_800412D0(void) {
     flag &= 1;
     D_800B4DC8_curMonkey->flags.w &= ~MONKEY_FLAG_NODE_ACTION_STARTED;
 
-    if (D_800B4DC8_curMonkey->state == MONKEY_STATE_NOT_YET_NEAR || D_800B4DC8_curMonkey->state == 2) {
+    if (D_800B4DC8_curMonkey->state == MONKEY_STATE_NOT_YET_NEAR || D_800B4DC8_curMonkey->state == MONKEY_STATE_GONE) {
         return;
     }
 
@@ -5898,13 +5898,13 @@ void Monkey_Think_800412D0(void) {
 
     if (D_800EC410_game.room == ROOM_AMUSEB1 && D_800B4DC8_curMonkey->hp < 0) {
         Mechanism_Signal_8005B8A0(10, 0, 0);
-        D_800B4DC8_curMonkey->state = 2;
+        D_800B4DC8_curMonkey->state = MONKEY_STATE_GONE;
         Monkeys_SelectNearest_800426E4();
         return;
     }
 
     if (D_800B4DC8_curMonkey->catchFlash == 0) {
-        D_800B4DC8_curMonkey->state = 2;
+        D_800B4DC8_curMonkey->state = MONKEY_STATE_GONE;
         Monkeys_SelectNearest_800426E4();
     }
 
@@ -5970,7 +5970,7 @@ s32 Monkeys_ThinkNear_800424F4(void) {
                 D_800B4DB8_monkeyTarget = (MonkeyTarget *)&D_800EC2A0_player;
             }
 
-            if (D_800B4DC8_curMonkey != 0 && D_800B4DC8_curMonkey->state != 2) {
+            if (D_800B4DC8_curMonkey != 0 && D_800B4DC8_curMonkey->state != MONKEY_STATE_GONE) {
                 if ((u16)D_800B4DC8_curMonkey->goalAge > 0xA8C) {
                     Monkey_NextGoal_8003ADBC();
                 } else if (D_800AEC40_monkeyClock % D_800AEC46_aliveMonkeys == D_800B4DC8_curMonkey->nearSlot % D_800AEC46_aliveMonkeys && Monkey_StageKind368OrRoom46_80033A0C() == 0) {
@@ -6111,7 +6111,8 @@ void Monkeys_UpdateNear_80042B88(void) {
     for (i = 0; i < 4; i++) {
         D_800B4DC8_curMonkey = m = D_800E55B0_nearMonkeys[i];
         if (((m->flags.w & 0x40030000) == 0x40020000 && (m->popStep > 0 || m->popStep >= m->actionLen)) ||
-            (s32)m->flags.w < 0 || (m->edgeFlags & MONKEY_EDGE_HIDDEN) || m == 0 || m->state == 2 || Monkey_IsOffscreen_80039404() != 0) {
+            (s32)m->flags.w < 0 || (m->edgeFlags & MONKEY_EDGE_HIDDEN) || m == 0 || m->state == MONKEY_STATE_GONE ||
+            Monkey_IsOffscreen_80039404() != 0) {
             if (D_800F4410_gameHi.room == ROOM_DIMB1 && D_800B4DC8_curMonkey->loopSnd1 != -1) {
                 Sound_StopLoop_800881A8(0x602D, D_800B4DC8_curMonkey->loopSnd1);
                 D_800B4DC8_curMonkey->loopSnd1 = -1;

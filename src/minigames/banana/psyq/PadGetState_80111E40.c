@@ -7,11 +7,11 @@ s32 PadGetState_80111E40(s32 port) {
 
     if ((*(u32 *)&p->actLen & 0xFFFF0000) || (p != p->unk10 && p->unk38 != 0) || *p->recvBuf != 0) {
         switch (p->state) {
-        case 2:
+        case PadStateFindCTP1:
             return PadStateFindPad;
-        case 3:
+        case PadStateFindCTP2:
             return PadStateFindPad;
-        case 6:
+        case PadStateStable:
             return PadStateReqInfo;
         }
     }

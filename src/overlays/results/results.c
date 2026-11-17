@@ -940,7 +940,7 @@ void Results_RunScript_801374C4(void) {
     s = &D_80139B70_scriptCtl;
     pc = s->pc;
 
-    if (s->counterFlags & 1) {
+    if (s->counterFlags & SCRIPT_COUNTER_RUN) {
         v = s->counter;
         if (v < 0xFFFF) {
             v++;
@@ -1071,7 +1071,7 @@ void Results_RunScript_801374C4(void) {
             Results_PlayXA_80138660();
             continue;
         case 0x300:
-            D_80139B70_scriptCtl.counterFlags = 1;
+            D_80139B70_scriptCtl.counterFlags = SCRIPT_COUNTER_RUN;
             break;
         }
 

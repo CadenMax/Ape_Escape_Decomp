@@ -3013,7 +3013,8 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
             continue;
         }
 
-        if (Collision_ShapeFilter_80079A88((s16)D_800B2190_collisionProbes[i].node->shape, D_800B2190_collisionProbes[i].node->colFlags & 0x8000) == 0) {
+        if (Collision_ShapeFilter_80079A88((s16)D_800B2190_collisionProbes[i].node->shape,
+                                           D_800B2190_collisionProbes[i].node->colFlags & COLFLAG_SHAPE_FILTER) == 0) {
             continue;
         }
 
@@ -3049,7 +3050,8 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
             continue;
         }
 
-        if (Collision_ShapeFilter_80079A88(((s16)D_800B219C_collisionObj->shape), D_800B219C_collisionObj->colFlags & 0x8000) == 0) {
+        if (Collision_ShapeFilter_80079A88(((s16)D_800B219C_collisionObj->shape),
+                                           D_800B219C_collisionObj->colFlags & COLFLAG_SHAPE_FILTER) == 0) {
             continue;
         }
 

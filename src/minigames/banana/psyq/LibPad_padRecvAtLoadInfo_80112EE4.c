@@ -2,6 +2,7 @@
 #define DECLARES_LibPad_padGetActSize_80113030
 #include "ctx.h"
 #include "mini3_libpad.h"
+#include "libpad.h"
 
 // Kept view of PadPort (include/mini3_libpad.h): here rxRaw is volatile, which the bytes need (it is loaded again
 // after every store); PadPort's is not.
@@ -12,7 +13,7 @@ typedef struct Pad {
     u8 step;                            // command-sequence step: 0 waiting for a pad (curId == 0), 1 start, 2-4 load steps, 0xFE done, 0xFF finished
     u8 entryIndex;                      // index of the table entry being loaded within the current step (idTable / actInfo / combInfo); reset to 0 between steps
     u8 unk48;
-    u8 state;                           // port state; PadGetState returns it, but reports 2 and 3 as 1 and 6 as 4 in some cases
+    u8 state;                           // port state, PadState* (PadGetState returns it; mini3_libpad.h)
     u8 pad4A[0x63 - 0x4A];
     u8 unk63[0xE3 - 0x63];
     u8 idCount;                         // entries in idTable (PadInfoMode InfoModeIdTable, b < 0)
@@ -59,7 +60,7 @@ s32 LibPad_padRecvAtLoadInfo_80112EE4(Pad *p) {
 
         if (LibPad_padGetActSize_80113030(p) > 0x80) {
             p->step = 0xFE;
-            p->state = 2;
+            p->state = PadStateFindCTP1;
         } else {
             p->step = 0xFF;
             _padLoadActInfo(p, p->unk63);

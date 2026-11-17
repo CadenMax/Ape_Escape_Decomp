@@ -42,8 +42,7 @@ typedef struct RoomModelHdr {
 // RoomModel_Bind_80015C54's two animFlags sources, after the bind); COLOR_ANIM blends two colour frames
 // (RoomModel_Draw) and MORPH projects the vertices as morph keys (RoomModels_Draw_80016F54); either one makes the model
 // animated (stepped unless FRAME_BY_CODE, and in the type-3 draw only with COLOR_ANIM; the bind resets its frame when
-// the 0xF0 bits are clear). Types 4 / 5 (drawn in every area), the 0xF00 / 0x1000 / 0xF0000 fields and the clears stay
-// numbers.
+// the 0xF0 bits are clear). The 0xF00 / 0x1000 / 0xF0000 fields and the clears stay numbers.
 #define ROOMMODEL_TYPE_OWN_MATRIX 3
 #define ROOMMODEL_FRAME_BY_CODE 0x2000
 #define ROOMMODEL_COLOR_ANIM 0x100000
@@ -58,6 +57,15 @@ typedef struct RoomModelHdr {
 #define ROOMMODEL_TYPE_MASK 0xFF
 #define ROOMMODEL_MATRIX_TYPE_MASK 0xF
 
+// Model types 4 and 5, from the code (both readers: Room_SetupModels_8003246C gives them every area, areaMask -1;
+// RoomModels_Draw_80016F54 draws a run of them in one loop). The draw sets the translation to 0 under the view
+// rotation and adds an offset vector instead of the placed position, so the vertices are measured from the camera:
+// CAMERA (5) with the offset 0 is drawn round the camera's eye, CAMERA_XZ (4) with the offset's y -eye.y round its x
+// and z at the vertices' own height. Both with the fog scale 0, into the OT's last entry (ot + 0xFFF). In the saved
+// room library (seen in RAM at load): 67 type-4 and 5 type-5 models.
+#define ROOMMODEL_TYPE_CAMERA_XZ 4
+#define ROOMMODEL_TYPE_CAMERA 5
+
 // A room model vertex, or the two words it makes (RoomModel_Project_8001610C loads them that way).
 typedef union RoomVert {
     SVECTOR v;
@@ -70,7 +78,8 @@ typedef union RoomVert {
 // are the same model words the object header starts with (include/player.h).
 // Evidence: docs/room-models.md.
 typedef struct RoomModel {
-    RoomModelHdr *model;        // 0x00 model header; flags low byte = model type (3 = own matrix, 4/5 = drawn in every area); flags 0x2000 = frame set by code, not stepped (Room_SetupModels clears 0xE000)
+    RoomModelHdr *model;        // 0x00 model header; flags low byte = model type (ROOMMODEL_TYPE_*); flags 0x2000 =
+                                //      frame set by code, not stepped (Room_SetupModels clears 0xE000)
     u32 *colors;                // 0x04 vertex colours (model + 0x18), header count words per frame; RoomModel_Draw blends two frames of them for colour-animated (0x100000) headers
     PrimHead *prims;            // 0x08 primitive list (model + primsOfs words), passed to Model_EmitPrims
     RoomVert *verts;            // 0x0C vertex array (model + vertsOfs words), 8 bytes per vertex; the morph keys for 0x200000 headers

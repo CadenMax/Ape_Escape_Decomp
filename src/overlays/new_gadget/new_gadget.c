@@ -815,7 +815,7 @@ void NewGadget_RunScript_801374CC(void) {
     pc = s->pc;
     found = 0;
 
-    if (s->counterFlags & 1) {
+    if (s->counterFlags & SCRIPT_COUNTER_RUN) {
         v = s->counter;
         cnt = ((TTab *)s->counterLimits)->count;
         t = ((TTab *)s->counterLimits)->ents;
@@ -833,7 +833,7 @@ void NewGadget_RunScript_801374CC(void) {
         D_80138CE0_scriptCtl.counter = v;
 
         if (!found) {
-            D_80138CE0_scriptCtl.counterFlags |= 2;
+            D_80138CE0_scriptCtl.counterFlags |= SCRIPT_COUNTER_RELEASE;
         }
     }
     while ((s16)*pc != 0x3FC0) {
@@ -945,10 +945,10 @@ void NewGadget_RunScript_801374CC(void) {
             NewGadget_CopyVramTile_80137D48((s16)*pc++);
             continue;
         case 0x300:
-            D_80138CE0_scriptCtl.counterFlags = 1;
+            D_80138CE0_scriptCtl.counterFlags = SCRIPT_COUNTER_RUN;
             break;
         case 0x340:
-            if (!(D_80138CE0_scriptCtl.counterFlags & 2)) {
+            if (!(D_80138CE0_scriptCtl.counterFlags & SCRIPT_COUNTER_RELEASE)) {
                 D_80138CE0_scriptCtl.wait--;
                 goto done;
             }

@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
+#include "libpad.h"
 
 // Psy-Q LIBPAD padseqd.obj internal, a variant of main's LIBPAD_PADSEQD_144 (0.78 op match, not the same code): direct-mode sequence step.
 void LibPad_dirRecvAuto_801144EC(PadPort *p) {
@@ -37,7 +38,7 @@ void LibPad_dirRecvAuto_801144EC(PadPort *p) {
                 break;
             }
 
-            p->state = 1;
+            p->state = PadStateFindPad;
             p->step++;
             break;
         case 1:

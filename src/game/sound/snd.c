@@ -1931,11 +1931,11 @@ void Snd_CtlNrpnLsb_8009FF94(s32 seq) {
     p += (seq & 0xFF);
 
     switch (p->nrpnState) {
-    case 0:
+    case SNDSEQ_NRPN_DATA:
         p->nrpnParam = 0;
         p->dataEntry = p->data2;
         break;
-    case 1:
+    case SNDSEQ_NRPN_SELECT:
         p->nrpnParam = p->data2;
         break;
     case 2:
@@ -1954,7 +1954,7 @@ void Snd_CtlNrpnMsb_800A0018(u8 seq) {
     p += seq;
     switch (p->data2) {
     case 0x14:
-        p->nrpnState = 0;
+        p->nrpnState = SNDSEQ_NRPN_DATA;
         p->nrpnParam = 0;
         p->loopStatus = p->status;
         p->loopPos = p->pos;
@@ -1972,10 +1972,10 @@ void Snd_CtlNrpnMsb_800A0018(u8 seq) {
             p->loopJump = 1;
         }
 
-        p->nrpnState = 0;
+        p->nrpnState = SNDSEQ_NRPN_DATA;
         break;
     case 0x10:
-        p->nrpnState = 1;
+        p->nrpnState = SNDSEQ_NRPN_SELECT;
         break;
     case 0x7F:
         p->nrpnState = 2;

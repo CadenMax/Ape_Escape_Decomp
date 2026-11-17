@@ -13,7 +13,7 @@ void Banana_PadUpdate_801018A8(BananaPad *ps) {
 
         Banana_PadCheckPort_801015A4(ps, i);
 
-        if (ps->connected[i] != 0 && ps->rx[i].status == 0) {
+        if (ps->connected[i] != 0 && ps->rx[i].status == PADRECV_OK) {
             j = 0;
             // ps->motor[i] and ps->motorTimer[i] as byte offsets: the bytes add the offset after the index, which
             // the array forms do not compile to

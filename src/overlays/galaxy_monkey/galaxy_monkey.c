@@ -562,7 +562,7 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
         D_8013FC38_players.pl[i].recv = &D_800E5390_padBufs[i];
 
         if (D_800E5390_padBufs[i].id != 0x73) {
-            D_800E5390_padBufs[i].status = 0xFF;
+            D_800E5390_padBufs[i].status = PADRECV_NONE;
             D_800E5390_padBufs[i].btn[0] = 0xFF;
             D_800E5390_padBufs[i].btn[1] = 0xFF;
         }
@@ -571,7 +571,7 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
     p0 = D_8013FC48_playersPl[0].recv;
     val0 = ~((p0->btn[0] << 8) | p0->btn[1]);
 
-    if (p0->status != 0xFF) {
+    if (p0->status != PADRECV_NONE) {
         stick0 = p0->lx - 0x80;
         if (stick0 >= 0x79) {
             val0 |= 0x2000;
@@ -594,7 +594,7 @@ void GalaxyMonkey_ReadPads_801360F0(void) {
     p1 = D_8013FC38_players.pl[1].recv;
     val1 = ~((p1->btn[0] << 8) | p1->btn[1]);
 
-    if (p1->status != 0xFF) {
+    if (p1->status != PADRECV_NONE) {
         stick1 = p1->lx - 0x80;
         if (stick1 >= 0x79) {
             val1 |= 0x2000;
@@ -690,7 +690,7 @@ void GalaxyMonkey_PollPadState_801364EC(void) {
             break;
         case PadStateFindCTP1:
             if (D_800E5390_padBufs[i].id != 0x73) {
-                D_800E5390_padBufs[i].status = 0xFF;
+                D_800E5390_padBufs[i].status = PADRECV_NONE;
                 D_800E5390_padBufs[i].id = 0;
             }
             break;
@@ -1753,7 +1753,7 @@ void GalaxyMonkey_ReadSticks_80138A24(void) {
 
         p = &D_8013FC48_playersPl[i];
         d = p->recv;
-        if (d->status != 0xFF) {
+        if (d->status != PADRECV_NONE) {
             p->stick[0] = d->rx + 0x80;
             p->stick[1] = d->ry + 0x80;
             p->stick[2] = d->lx + 0x80;

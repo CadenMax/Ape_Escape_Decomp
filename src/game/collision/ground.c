@@ -330,7 +330,7 @@ s32 Ground_RoomObjHeight_8004DF58(RoomObj *o, s32 x, s32 y, s32 z) {
     s16 k;
     s32 r;
 
-    if (Collision_ShapeFilter_80079A88(o->shape, o->colFlags & 0x8000) == 0) {
+    if (Collision_ShapeFilter_80079A88(o->shape, o->colFlags & COLFLAG_SHAPE_FILTER) == 0) {
         return 0;
     }
 

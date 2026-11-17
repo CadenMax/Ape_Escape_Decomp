@@ -119,7 +119,7 @@ s32 Boot_Main_80136000(void) {
         return 0;
     }
 
-    if (D_800E5390_padBufs[0].status != 0 || (D_800E5390_padBufs[0].id >> 4) != 7) {
+    if (D_800E5390_padBufs[0].status != PADRECV_OK || (D_800E5390_padBufs[0].id >> 4) != 7) {
         if (Boot_ShowPadNotice_801366FC() < 0) {
             return 0;
         }

@@ -1,12 +1,13 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
+#include "libpad.h"
 // Psy-Q LIBPAD padportd.obj internal, same code as main's LIBPAD_PADPORTD_160: direct-port helper.
 void LibPad_clrInfo_80113EE4(PadPort *p) {
     s32 i;
     u8 *q;
 
-    if (p->state) {
-        p->state = 0;
+    if (p->state != PadStateDiscon) {
+        p->state = PadStateDiscon;
         p->step = 0;
         p->curExId = 0;
         p->sendFunc = 0;

@@ -685,7 +685,7 @@ void Player_Update_800607E0(void) {
 
         D_800EC2A0_player.moveY = D_800EC2A0_player.moveY < -0x10 ? -0x10 : (D_800EC2A0_player.moveY > 0x10 ? 0x10 : D_800EC2A0_player.moveY);
         break;
-    case 0x4D:
+    case PLAYER_STATE_FLOOR_HURT:
         D_800EC2A0_player.moveX = 0;
         D_800EC2A0_player.moveY = 0;
         D_800EC2A0_player.moveZ = 0;
@@ -1011,8 +1011,8 @@ void Player_Update_800607E0(void) {
 
             if (q->colFlags & 1) {
                 if (surface != 0) {
-                    if (surface < 4 && D_800EC2A0_player.state != 0x4D) {
-                        Player_SetState_80064268(0x4D);
+                    if (surface < 4 && D_800EC2A0_player.state != PLAYER_STATE_FLOOR_HURT) {
+                        Player_SetState_80064268(PLAYER_STATE_FLOOR_HURT);
                         Player_StartHurtEffect_8006C348(surface);
                         Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0x96, 0xC);
                         D_800EC2A0_player.hazardTimer = 0xF;
@@ -1313,7 +1313,8 @@ L62CC8:
     }
 
     {
-        if (D_800EC2A0_player.heldGadget == GADGET_PROPELLER && D_800EC2A0_player.state == 0x84 && D_800EC2A0_player.moveY < -7) {
+        if (D_800EC2A0_player.heldGadget == GADGET_PROPELLER && D_800EC2A0_player.state == PLAYER_PROP_FLY &&
+            D_800EC2A0_player.moveY < -7) {
             CollisionShape *f = Collision_AllocShape_80072280();
             if (f) {
                 f->dir.vx = 0;
@@ -3348,7 +3349,7 @@ s32 Player_HandleContact_80067028(void) {
 
     D_800EC2A0_player.hurtTimer = n;
 
-    if (D_800EC2A0_player.state == 0x4D) {
+    if (D_800EC2A0_player.state == PLAYER_STATE_FLOOR_HURT) {
         if (--D_800EC2A0_player.hazardTimer == 0) {
             D_800EC2A0_player.velY = 0xFFF80000;
             Player_SetState_80064268(PLAYER_STATE_LAUNCHED);

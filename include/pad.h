@@ -23,13 +23,23 @@ struct PadSampleBytes;
 // Game_InitSystem_8005CD70 and CardMenu_Main_80136AB8 pass &[0] / &[1] to PadInitDirect,
 // Boot_Main_80136000 shows the pad notice unless status is 0 and id >> 4 == 7 (an analog pad).
 typedef struct PadRecv {
-    u8 status;              // 0x00 0xFF = no controller (Pad_FixRecv_800130D8)
+    u8 status;              // 0x00 PADRECV_*
     u8 id;                  // 0x01 terminal type, 0x73 = analog (Pad_ReadSticks_8001300C)
     u8 btn[2];              // 0x02 active-low button bytes
     u8 rx, ry, lx, ly;      // 0x04 analog sticks, 0x80 = centre
     u8 pad08[0x1A];         // 0x08 the rest of libpad's receive buffer: PadInitDirect gets the whole buffer and the pad
                             //      driver fills it
 } PadRecv;
+
+// PadRecv.status, from the code. NONE: every reader takes nothing from the buffer: Pad_FixRecv_800130D8 forces the
+// button bytes released, the attract demo's abort test and Galaxy Monkey's pad and stick reads skip it; libpad writes
+// it after a failed exchange, Pad_Update_80013254 and Galaxy Monkey's pad poll write it for a pad libpad reports as
+// PadStateFindCTP1 whose id is not 0x73 (not analog), and Galaxy Monkey's pad read for any id but 0x73. OK: the readers
+// that test for it read the buffer: MINI3's pad update takes the buttons and sticks, and the boot screen skips its pad
+// notice when it is OK and the id's high nibble is 7 (an analog pad). MINI1 and MINI2 test it in one halfword with the
+// id, left as numbers.
+#define PADRECV_OK 0
+#define PADRECV_NONE 0xFF
 
 // One stick sample, written by Pad_ReadSticks_8001300C from the receive buffer:
 // b[0] right X, b[1] right Y, b[2] left X, b[3] left Y, signed around 0,

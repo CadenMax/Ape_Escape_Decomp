@@ -2009,7 +2009,7 @@ s32 Mechanism_TiltOnceUpdate_80141084(Mechanism *a) {
     if (a->unkA / 2 >= a->unk16) {
         s->colFlags = 6;
     } else {
-        s->colFlags = 0xE;
+        s->colFlags = COLFLAG_SLIDE;
     }
 
     RoomModel_RotateByDir_80091CE4(7, a->unkC, a->unk16);

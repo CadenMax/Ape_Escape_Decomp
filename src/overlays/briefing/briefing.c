@@ -1577,14 +1577,14 @@ void Briefing_RunScript_801385B0(void) {
     s = &D_8013B9D8_scriptCtl;
     pc = s->pc;
 
-    if (s->counterFlags & 1) {
+    if (s->counterFlags & SCRIPT_COUNTER_RUN) {
         v = s->counter;
         if (v < 0xFFFF) {
             v++;
         }
 
         s->counter = v;
-        s->counterFlags |= 2;
+        s->counterFlags |= SCRIPT_COUNTER_RELEASE;
     }
     while ((s16)*pc != 0x3FC0) {
         op = *pc;
@@ -1687,10 +1687,10 @@ void Briefing_RunScript_801385B0(void) {
             pc = D_8013B9D8_scriptCtl.loopPc;
             goto done;
         case 0x300:
-            D_8013B9D8_scriptCtl.counterFlags = 1;
+            D_8013B9D8_scriptCtl.counterFlags = SCRIPT_COUNTER_RUN;
             break;
         case 0x340:
-            if (!(D_8013B9D8_scriptCtl.counterFlags & 2)) {
+            if (!(D_8013B9D8_scriptCtl.counterFlags & SCRIPT_COUNTER_RELEASE)) {
                 D_8013B9D8_scriptCtl.wait--;
                 goto done;
             }

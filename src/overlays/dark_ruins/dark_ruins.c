@@ -1780,7 +1780,7 @@ done:
     obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
 
     if (g->unkA / 2 < g->unk16) {
-        obj->colFlags = 0xE;
+        obj->colFlags = COLFLAG_SLIDE;
     } else {
         obj->colFlags = 6;
     }
@@ -1860,7 +1860,7 @@ s32 Mechanism_TriggeredTiltUpdate_801409D8(Mechanism *g) {
     obj->shape = TiltPanel_UpdateBox_80092404(g, obj);
 
     if (g->unkA / 2 < g->unk16) {
-        obj->colFlags = 0xE;
+        obj->colFlags = COLFLAG_SLIDE;
     } else {
         obj->colFlags = 6;
     }

@@ -1016,12 +1016,12 @@ void RoomModels_Draw_80016F54(void) {
         }
 
         switch (w & ROOMMODEL_TYPE_MASK) {
-        case 4:
-        case 5:
+        case ROOMMODEL_TYPE_CAMERA_XZ:
+        case ROOMMODEL_TYPE_CAMERA:
             {
             void *cam45;
             s32 four;
-            four = 4;
+            four = ROOMMODEL_TYPE_CAMERA_XZ;
             st = &D_800F4410_gameHi;
             // the do/while(0) nest only shifts loop.c's hoisting thresholds; needed for the byte match
             do { do { cam45 = &D_800E7980_viewMatrix + VIEW_MATRIX_BLOCK_LEN; } while (0); } while (0);
@@ -1049,7 +1049,7 @@ void RoomModels_Draw_80016F54(void) {
                 }
 
                 w = D_800B4E24_roomModels[i].model->flags;
-            } while ((w & ROOMMODEL_TYPE_MASK) - 4 < 2);
+            } while ((w & ROOMMODEL_TYPE_MASK) - ROOMMODEL_TYPE_CAMERA_XZ < 2);
 
             sc->fogScale = D_800EC084_fogScale;
             }

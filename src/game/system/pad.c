@@ -199,7 +199,7 @@ void Pad_FixRecv_800130D8(u8 *buf) {
     s32 status;
 
     status = buf[0];
-    if (status == 0xFF) {
+    if (status == PADRECV_NONE) {
         buf[2] = status;
         buf[3] = status;
     }
@@ -232,7 +232,7 @@ s32 Demo_NextInput_80013120(void) {
     p = &D_800E53E0_pad.samples[idx].w;
     n = D_800A8B34_demoInputIdx;
     pad = &D_800E5390_padBufs[0];
-    if (pad->status != 0xFF && (~((pad->btn[0] << 8) | pad->btn[1]) & (PAD_FACE | PAD_SELECT | PAD_START))) {
+    if (pad->status != PADRECV_NONE && (~((pad->btn[0] << 8) | pad->btn[1]) & (PAD_FACE | PAD_SELECT | PAD_START))) {
         D_800A8B38_demoPlaying = 0;
         D_800A8B34_demoInputIdx = 0;
         return TRANSITION_DEMO_ABORT;
@@ -319,7 +319,7 @@ void Pad_Update_80013254(s32 mode) {
         break;
     case PadStateFindCTP1:
         if (D_800E5390_padBufs[0].id != 0x73) {
-            D_800E5390_padBufs[0].status = 0xFF;
+            D_800E5390_padBufs[0].status = PADRECV_NONE;
             D_800E5390_padBufs[0].id = 0;
         }
         break;

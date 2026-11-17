@@ -66,7 +66,13 @@ typedef struct PadPort {
     u8 step;                // 0x46 command-sequence step: 0 waiting for a pad (curId == 0), 1 start, 2-4 load steps, 0xFE done, 0xFF finished
     u8 entryIndex;          // 0x47 index of the table entry being loaded within the current step (idTable / actInfo / combInfo); reset to 0 between steps
     u8 combBytesLeft;       // 0x48 bytes of the current combination entry still to copy (step 4 of LibPad_recvAtLoadAct_801131E4)
-    u8 state;               // 0x49 port state; PadGetState returns it, but reports 2 and 3 as 1 and 6 as 4 in some cases
+    u8 state;               // 0x49 port state, libpad.h's PadState* values (from the code: PadGetState returns it, but
+                            //      FindCTP1 / FindCTP2 as FindPad and Stable as ReqInfo while cmd or lastCmd is
+                            //      nonzero, the receive buffer's first byte is not 0, or unk38 is set in a block that
+                            //      is not unk10's); the writers: Discon
+                            //      when the port info is cleared, FindPad once a pad id is read, FindCTP1 when the
+                            //      sequence's step 1 fails a third time or the actuator data needs over 0x80 bytes,
+                            //      Stable once the combination lists are loaded
     u8 failCount;           // 0x4A consecutive failed exchanges
     u8 pad4B;               // 0x4B libpad's own state block (MINI3 links Sony's libpad); the linked code never touches
                             //      these bytes by name

@@ -881,7 +881,7 @@ s32 TiltPanel_UpdateBox_80092404(Mechanism *a, RoomObj *t) {
     }
 
     if (a->unk16 < 0x200 && hit == 0 && ret == 0x2000) {
-        t->colFlags = 0xE;
+        t->colFlags = COLFLAG_SLIDE;
     } else {
         t->colFlags = 6;
     }

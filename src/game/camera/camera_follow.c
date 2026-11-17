@@ -662,7 +662,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         m = dz;
     }
 
-    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0x50 && (r = sc->moveY) > 0) {
+    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_FLY && (r = sc->moveY) > 0) {
         sc->atTargetY += r << 6;
     }
 
@@ -719,7 +719,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         sc->eyeTargetZ += sc->moveZ * 3 / 2;
     }
 
-    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0x50 && (r = sc->moveY) > 0) {
+    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_FLY && (r = sc->moveY) > 0) {
         sc->eyeTargetY -= r << 6;
     }
 
@@ -747,7 +747,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         cam->at.vy = ((s16)sc->atTargetY + cam->at.vy * 15) / 16;
     }
 
-    if (sc->screenY < ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0x50 ? 0x30 : 0x20)) {
+    if (sc->screenY < ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_FLY ? 0x30 : 0x20)) {
         if (sc->moveY < 0) {
             cam->atNudgeY = sc->moveY - 8;
         }

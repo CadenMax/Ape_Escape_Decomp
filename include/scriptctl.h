@@ -26,7 +26,7 @@ typedef struct ScriptCtl {
     void *counterLimits;            // 0x30 a section of the file at 0x80154000 (results: entry 12, Results_Update_801368FC; new gadget:
                             //      the section at +0x1C, NewGadget_SetCounterLimits_801383B4). Only NewGadget_RunScript_801374CC reads it, as
                             //      {count; {u16, u16} ents[]}: once `counter` passes every entry's second halfword it sets
-                            //      counterFlags bit 1. What the entries mean is not known
+                            //      SCRIPT_COUNTER_RELEASE. What the entries mean is not known
     s16 eyeToX;             // 0x34 camera eye lerp destination (op 0x40 n=19) ...
     s16 eyeToY;             // 0x36
     s16 eyeToZ;             // 0x38
@@ -58,10 +58,18 @@ typedef struct ScriptCtl {
                             //      rank, else 3 = new best time, 8 = not; script op 0x400 copies it into models[n].unk70, the
                             //      animation entry Results_UpdateModels_80137F48 loops back to
     u8 pad54[4];            // 0x54 no access in retail or the prototype
-    u32 counterFlags;       // 0x58 bit 0 = `counter` running (op 0x300), bit 1 = it passed the last `counterLimits` entry
-                            //      (new gadget; results and briefing set bit 1 on every counted frame)
+    u32 counterFlags;       // 0x58 SCRIPT_COUNTER_*
     s32 counter;            // 0x5C frame counter for ops 0x340 / 0x380
 } ScriptCtl;
+
+// ScriptCtl.counterFlags, from the code, per screen (the results, briefing and new-gadget overlays each have a copy of
+// the script runner). RUN: op 0x300 writes it alone (RELEASE cleared); while it is set the runner adds 1 to `counter`
+// before each pass (up to 0xFFFF). RELEASE: read only by op 0x340, in the briefing and new-gadget runners: until it is
+// set the op holds the script there and counts `wait` down. The new-gadget runner sets it once `counter` is past the
+// second halfword of every `counterLimits` entry; the briefing and results runners on every counted pass (the results
+// runner has no op 0x340, so nothing reads it there and its write stays a number).
+#define SCRIPT_COUNTER_RUN 0x1
+#define SCRIPT_COUNTER_RELEASE 0x2
 
 // ScriptCtl.wipePhase, seen on the results screen after Raining Lake (room 0x02), cookies held at 5 by hand, Cross
 // pressed once with the picture shown. The new-gadget screen's copy and Briefing_Screen_801375B4's run the same steps

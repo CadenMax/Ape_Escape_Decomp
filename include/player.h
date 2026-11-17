@@ -245,7 +245,17 @@ extern Player D_800EC2A0_player;
 // sliding-back animation plays (0x1C ends 8 VSyncs sooner, Spike stays on his feet).
 #define PLAYER_STATE_KNOCKED_BACK 0x1B
 #define PLAYER_STATE_STAGGER 0x1C
-#define PLAYER_STATE_LAUNCHED 0x2B      // thrown up by kind 0x400 (seen in game with the zako's collFlags written by hand as 0x400-0x403; the arc from contactKnockback's angle / speed), and (from the code) off a damaging floor (0x4D)
+#define PLAYER_STATE_LAUNCHED 0x2B      // thrown up by kind 0x400 (seen in game with the zako's collFlags written by
+                                        // hand as 0x400-0x403; the arc from contactKnockback's angle / speed), and
+                                        // (from the code) off a damaging floor (PLAYER_STATE_FLOOR_HURT)
+// FLOOR_HURT, from the code: Player_Update_800607E0's only write, on a floor whose colFlags have bit 0 set and the
+// surface field ((colFlags >> 1) & 7) 1-3, with Player_Damage_8005E720(1) (one cookie, not in the training stage or the
+// Time Station), the surface's hurt sound and the pad's vibration; Spike's move is 0 in it and
+// Player_HandleContact_80067028 ignores contacts, counting hazardTimer (0xF at the write) down once per update, then
+// PLAYER_STATE_LAUNCHED. Seen in RAM in room 0x56's boss fight, Spike freed from the scene's leave-stage mode by RAM
+// writes and placed by hand, cookies held at 5 by hand, the camera held by hand: six runs of 28 VSyncs, each followed
+// by LAUNCHED (what set it not a column; the floor not told apart).
+#define PLAYER_STATE_FLOOR_HURT 0x4D
 #define PLAYER_STATE_LEAVE_STAGE 0x48   // on the exit pedestal, spinning glow effect around Spike (seen in game; PLAYER_MODE_LEAVE_STAGE)
 #define PLAYER_STATE_JUMP_AIR 0x09      // the airborne part of a jump: 8 -> 9 after 6 VSyncs, then passes the apex and lands; if still airborne after 52 VSyncs, -> 0xA (seen in game; 0xA with Spike held in the air by hand)
 // Player_HandleContact's hit reaction, Player_StartHurtEffect_8006C348 and Player_UpdateHurtEffect's kind (hurtKind). Seen by
@@ -292,6 +302,16 @@ extern Player D_800EC2A0_player;
 #define PLAYER_SLING_COVER_PULL 0x85 // under cover: 20 VSyncs, then PLAYER_SLING_COVER_AIM
 #define PLAYER_SLING_COVER_AIM 0x86  // under cover: 20 VSyncs with the stick held, then 0x87 (the table's fire) 2
                                      // VSyncs after it was let go, then back to PLAYER_STATE_COVER
+// The Propeller (heldGadget 6), seen in RAM in the PLAYER_CLASS_FLY record above, after the raise 0x80 (4 and 2
+// VSyncs). Spike's y (y grows down) from the columns:
+#define PLAYER_PROP_TAKE_OFF 0x83 // 10 VSyncs each time: up 278 (-1536 on its first row, -1814 on its last), then
+                                  // PLAYER_PROP_FLY
+#define PLAYER_PROP_FLY 0x84      // first run 184 VSyncs with the stick still turning: up to -2613 (1,077 above the
+                                  // floor) on its 62nd row, then down to the floor (-1536) on its last; then 0x85 for
+                                  // 22 VSyncs. Second run 34 VSyncs, the stick let go after its second row: up to -2449
+                                  // on its last, then PLAYER_STATE_FALL for 46 VSyncs with no input (up to -2491, then
+                                  // down to the floor) and 0x25 for 22. From the code: while it rises faster than 7 per
+                                  // update, an attack shape (type 6, attack 0x12, knocks airborne) sits 0x100 above him
 // The Magic Punch (MagicPunch_Update_8007A574). 0x82 stays a number: on two rows only, after a punch's end with the
 // stick at rest.
 #define PLAYER_PUNCH_THROW 0x80       // a fast flick from PLAYER_STATE_IDLE_HOLDING: 38 VSyncs, then IDLE_HOLDING
@@ -307,8 +327,8 @@ extern Player D_800EC2A0_player;
 // was already swimming in it) and above room 0x0D's slope (he dropped after each placement and once ran into the
 // river), cookies held at 5 by hand, no camera hold; he was knocked back once (PLAYER_STATE_KNOCKED_BACK) in room 0x01,
 // what hit him not told apart. The states each class holds are the state table's, read from RAM at load. 0x10
-// (standing), 0x50 (the Propeller's flight), 0x90 (climbing) and 0xB0 (the hip drop) stay numbers: no compare reads
-// 0x90 or 0xB0, and 0x50 was on no recorded row; the low nibble is not named. The same names are used where the code
+// (standing), 0x90 (climbing) and 0xB0 (the hip drop) stay numbers: no compare reads 0x90 or 0xB0 (PLAYER_CLASS_FLY
+// is below); the low nibble is not named. The same names are used where the code
 // reads the word through its own symbol, D_800EC310_playerStateFlags (Spike's Player + 0x70, the same word; from the
 // code), on whole-nibble compares only.
 #define PLAYER_CLASS_MASK 0xF0      // the class nibble (from the code)
@@ -347,6 +367,12 @@ extern Player D_800EC2A0_player;
                                     // and _DROWN_END; its six readers: not in control, no water entry, no second death,
                                     // the no-cookies test false, no floor-shape contact, no mode-1 collision query
                                     // (from the code)
+// FLY, seen in RAM in Fossil Field room 0x01: heldGadget written 6 (the Propeller) by hand, the right stick then turned
+// by hand round eight points, 2 VSyncs each, for 240 VSyncs, cookies held at 5 by hand. The state table gives it only
+// the Propeller set's PLAYER_PROP_TAKE_OFF / _FLY; stateFlags read 0x51 on those rows (0x13 standing). Its readers,
+// from the code: the camera follow's three tests: in this class, while the camera's moveY is above 0, it moves its
+// target down and its eye up by moveY << 6, and its screen-y limit is 0x30 instead of 0x20.
+#define PLAYER_CLASS_FLY 0x50
 
 // Player.flags / prevFlags: requests to Player_Update, each bit set by one function (docs/player.md, field 0xE0).
 // From the code (the setters); BOARD was seen in game (Vehicle_RequestBoard_8009B490).

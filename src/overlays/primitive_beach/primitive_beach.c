@@ -652,7 +652,7 @@ done:
     obj->shape = TiltPanel_UpdateBox_80092404(e, obj);
 
     if (e->unkA / 2 < e->unk16) {
-        obj->colFlags = 0xE;
+        obj->colFlags = COLFLAG_SLIDE;
     } else {
         obj->colFlags = 6;
     }

@@ -109,11 +109,19 @@ typedef struct SndSeq {
     s32 wait;               // 0x114 driver ticks until the next event (delta time; SndCtl.rate ticks per second)
     u8 portaNote;           // 0x118 current note of a running portamento, written every tick (Snd_UpdateVoices_8009CEF8)
     u8 dataEntry;           // 0x119 last data entry (controller 6) or controller 98 value (the NRPN 30 loop count)
-    u8 nrpnState;           // 0x11A 0 none, 1 after NRPN 0x10, 2 after a tone select
+    u8 nrpnState;           // 0x11A SNDSEQ_NRPN_*; 2 after a tone select (read as 1)
     u8 nrpnParam;           // 0x11B parameter data entry (controller 6) edits: 4-11 ADSR, 15-19 reverb
     u8 nrpnTone;            // 0x11C tone whose ADSR is edited, 0xFF = all
     u16 susDir;             // 0x11E 0x4000 or 0: sustain-direction bit ORed into ADSR2 (NRPN param 12)
 } SndSeq;
+
+// SndSeq.nrpnState, from the code: read only by the NRPN LSB handler (controller 98, Snd_CtlNrpnLsb, the same in the
+// main EXE, MINI1 and MINI2). DATA: the LSB value is kept as the data value (dataEntry, the NRPN 30 loop count) and
+// nrpnParam cleared; the MSB handler (controller 99) writes it for NRPN 20 (loop start) and 30 (loop end). SELECT: the
+// LSB value becomes nrpnParam, the parameter the next data entry (controller 6) edits; written for NRPN 16. 2 (written
+// for NRPN 0-15 and 127, which also set nrpnTone) is read exactly as SELECT, so it keeps its number.
+#define SNDSEQ_NRPN_DATA 0
+#define SNDSEQ_NRPN_SELECT 1
 
 // A voice: voice[24], 0x66 bytes each; index = SPU voice number.
 // Snd_FreeVoices_800A056C frees a voice (0x33 halfwords cleared) when its envelope has

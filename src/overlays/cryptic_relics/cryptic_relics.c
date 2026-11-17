@@ -518,7 +518,7 @@ s32 Mechanism_SinkBlockInit_8013DE90(Mechanism *e) {
     if (e->unk8 == 0) {
         e->state = SINKBLOCK_WAIT;
         e->unk6 = 0;
-        obj->colFlags = 1;
+        obj->colFlags = COLFLAG_PIT;
         obj->kind = (obj->kind & 0xF0FF) | 0x500;
     } else {
         e->state = SINKBLOCK_SUNK;

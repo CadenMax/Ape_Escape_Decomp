@@ -430,8 +430,8 @@ s32 Room_SetupModels_8003246C(void) {
         z = D_800B4E24_roomModels[i].posZ = D_800EC410_game.modelPlacements[i].z;
 
         switch (D_800B4E24_roomModels[i].model->flags & ROOMMODEL_TYPE_MASK) {
-        case 4:
-        case 5:
+        case ROOMMODEL_TYPE_CAMERA_XZ:
+        case ROOMMODEL_TYPE_CAMERA:
             D_800B4E24_roomModels[i].areaMask = -1;
             break;
         default:

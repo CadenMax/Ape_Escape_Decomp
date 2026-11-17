@@ -1,5 +1,6 @@
 #include "ctx.h"
 #include "mini3_libpad.h"
+#include "libpad.h"
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
 // lives in the image's disassembly.
@@ -75,7 +76,7 @@ s32 LibPad_recvAtLoadAct_801131E4(PadPort *p) {
         }
 
         if (++p->entryIndex >= p->combCount) {
-            p->state = 6;
+            p->state = PadStateStable;
             p->step = 0xFE;
             return 0;
         }
