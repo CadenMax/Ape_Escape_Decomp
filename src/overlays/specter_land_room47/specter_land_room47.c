@@ -968,7 +968,7 @@ void ZakoAI_Type56_Init_8013ED4C(Zako *actor)
     D_80140D00_upperCollider.radius = 160;
     D_80140D00_upperCollider.height = 360;
     D_80140D00_upperCollider.attack = 1;
-    (&D_80140D00_upperCollider)->flags = 0x8103;
+    (&D_80140D00_upperCollider)->flags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x103;
     ZakoAI_Type56_PlaceUpperCollider_8013EC24(actor);
     Collision_Set_80071EA4(4, &D_80140D00_upperCollider, (CollisionOwner *)actor);
     Target_Add_8007CDE8(&D_80140D38_upperTarget);

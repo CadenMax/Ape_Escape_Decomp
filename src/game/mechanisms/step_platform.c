@@ -64,7 +64,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
             break;
         }
 
-        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
         a->state = STEPPLATFORM_AT_END;
         Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
         a->unk6 = D_800EC2A0_player.floorObj == a->roomObj;
@@ -100,7 +100,7 @@ s32 StepPlatform_Update_800944C0(Mechanism *a) {
             break;
         }
 
-        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
         a->state = STEPPLATFORM_AT_START;
         Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
         a->unk6 = D_800EC2A0_player.floorObj == a->roomObj;
@@ -147,7 +147,7 @@ s32 Mechanism_RiddenLinkRunUpdate_8009476C(Mechanism *a) {
             break;
         }
 
-        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
+        e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
         a->state = RIDDENLINKRUN_WAIT;
         Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)e);
 
@@ -173,7 +173,7 @@ s32 Mechanism_LinkRunInit_80094930(Mechanism *a) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[a->roomObj];
-    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     a->unk6 = 0;
     a->state = a->unk14;
 
@@ -203,7 +203,7 @@ s32 Mechanism_LinkRunUpdate_800949F8(Mechanism *a) {
         Mechanism_CarryLinked_80094C4C(a->unkA, (Vec3s *)e, (Vec3s *)&a->unkE);
 
         if (e->unk32 >= a->unkC * 2) {
-            e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             a->state = LINKRUN_STOPPED;
         }
     }

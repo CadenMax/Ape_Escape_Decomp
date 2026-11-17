@@ -497,9 +497,9 @@ void Player_Update_800607E0(void) {
                 if (s->remountDelay >= 2) {
                     s->remountDelay--;
                 } else if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
-                    if (D_800F51E0_gadgets.vehicleFlags & 8) {
+                    if (D_800F51E0_gadgets.vehicleFlags & VEHICLE_FLAG_BOAT_PLACED) {
                         Player_SetMode_8007B3D4(PLAYER_MODE_BOAT);
-                    } else if ((D_800F51E0_gadgets.vehicleFlags & 4) && s->hp > 0) {
+                    } else if ((D_800F51E0_gadgets.vehicleFlags & VEHICLE_FLAG_TANK_PLACED) && s->hp > 0) {
                         Player_SetMode_8007B3D4(PLAYER_MODE_TANK);
                     }
                 }
@@ -1325,7 +1325,7 @@ L62CC8:
                 f->radius = 0x80;
                 Collision_Set_80071EA4(6, f, (CollisionOwner *)&D_800EC2A0_player);
                 f->attack = 0x12;
-                f->flags = 0x201;
+                f->flags = COLLSHAPE_KNOCK_AIRBORNE | 1;
             }
         }
     }

@@ -1428,7 +1428,7 @@ s32 Mechanism_Room21FallingFloorInit_801406E0(Mechanism *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     obj->baseY = obj->y;
     e->state = ROOM21FALLINGFLOOR_WAIT;
     e->unk6 = 0;
@@ -1601,7 +1601,7 @@ s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
                     obj->z = ent->unkC;
                     obj->radius = 0x80;
                     obj->attack = 1;
-                    obj->flags = 0x202;
+                    obj->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
                     Collision_Set_80071EA4(6, obj, 0);
                 }
             }
@@ -1643,7 +1643,7 @@ s32 Mechanism_GeyserUpdate_801409B0(Mechanism *ent) {
                     obj->z = ent->unkC;
                     obj->radius = 0xC4;
                     obj->attack = 1;
-                    obj->flags = 0x202;
+                    obj->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
                     Collision_Set_80071EA4(6, obj, 0);
                 }
             }

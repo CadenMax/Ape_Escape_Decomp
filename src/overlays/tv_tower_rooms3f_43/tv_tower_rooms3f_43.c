@@ -491,7 +491,7 @@ s32 Mechanism_StepPathLiftInit_8013D620(Mechanism *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e->state = STEPPATHLIFT_IDLE;
     e->unk6 = 0;
 
@@ -538,7 +538,7 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
         }
 
         if (obj->unk32 >= c->unkC * 2 + 1) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             e = &D_800EC410_game.mechanisms[c->unkE];
             e->state = 5;
             c->state = STEPPATHLIFT_READY;
@@ -559,7 +559,7 @@ s32 Mechanism_StepPathLiftInitReady_8013D8D8(Mechanism *g) {
     Mechanism *e;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e = &D_800EC410_game.mechanisms[g->unkE];
     e->state = 5;
     g->state = STEPPATHLIFT_READY;
@@ -778,7 +778,7 @@ s32 Mechanism_SignalMoverInit_8013DF6C(Mechanism *g) {
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     } else {
         g->state = SIGNALMOVER_WAIT;
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     }
 
     g->unk16 = -1;
@@ -812,7 +812,7 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Mechanism *g) {
         break;
     case SIGNALMOVER_MOVE:
         if (obj->unk32 >= g->unkC * 2) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             g->state = SIGNALMOVER_DONE;
             Sound_StopSE_80088144(0xB1, g->unk16);
             D_800EC410_game.freezeFlags = 0;
@@ -1155,7 +1155,7 @@ s32 Mechanism_PathAppearInit_8013EA44(Mechanism *g) {
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     idx = obj->model;
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
 
     if (idx >= 0) {
         D_800B4E24_roomModels[idx].areaMask = 0;
@@ -1246,7 +1246,7 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Mechanism *g) {
         break;
     case PATHAPPEAR_RUN:
         if (obj->unk32 >= g->unkC) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             g->state = PATHAPPEAR_DONE;
 
             if (g->unkE > 0) {

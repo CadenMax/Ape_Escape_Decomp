@@ -373,7 +373,7 @@ void PlayerShots_Update_800857CC(void) {
                 e->shape->z = e->posZ;
                 e->shape->radius = e->timer * 48;
                 e->shape->attack = 0xE36;
-                e->shape->flags = 0x203;
+                e->shape->flags = COLLSHAPE_KNOCK_AIRBORNE | 3;
                 Collision_Set_80071EA4(COLLISION_PLAYER_SHOT, e->shape, (CollisionOwner *)&D_800EC2A0_player);
             }
             break;

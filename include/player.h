@@ -273,9 +273,10 @@ extern Player D_800EC2A0_player;
 // 0x08 and Dark Ruins room 0x0D: the left stick held, CROSS, R1 and L3 pressed, Spike placed by hand above room 0x08's
 // river (he was already swimming in it) and above room 0x0D's slope (he dropped after each placement and once ran
 // into the river), cookies held at 5 by hand, no camera hold; he was knocked back once (PLAYER_STATE_KNOCKED_BACK) in
-// room 0x01, what hit him not told apart. The
-// states each class holds are the state table's, read from RAM. 0x10 (standing), 0x50, 0x60, 0x70, 0x90, 0xB0, 0xD0
-// and 0xE0 stay numbers; the low nibble is not named.
+// room 0x01, what hit him not told apart. The states each class holds are the state table's, read from RAM. 0x10
+// (standing), 0x50, 0x60, 0x70, 0x90, 0xB0, 0xD0 and 0xE0 stay numbers; the low nibble is not named. The same names
+// are used where the code reads the word through its own symbol, D_800EC310_playerStateFlags (Spike's Player + 0x70,
+// the same word; from the code), on whole-nibble compares only.
 #define PLAYER_CLASS_MASK 0xF0      // the class nibble (from the code)
 #define PLAYER_CLASS_WALK 0x20      // with the light stick tilt's state 2: 195 and 39 in z in 80 VSyncs (seen in
                                     // RAM); the table also gives PLAYER_STATE_WALK / _WALK_HOLDING

@@ -66,7 +66,7 @@ static inline CollisionShape *spawn(s32 ang) {
         o->z = D_800EC2A0_player.posZ + ((sn * m) >> 14);
         o->radius = 0x80;
         o->attack = 0x12;
-        o->flags = 0x201;
+        o->flags = COLLSHAPE_KNOCK_AIRBORNE | 1;
         Collision_Set_80071EA4(6, o, (CollisionOwner *)&D_800EC2A0_player);
     }
 

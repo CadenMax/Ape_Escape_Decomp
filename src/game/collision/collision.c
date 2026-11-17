@@ -290,7 +290,7 @@ s32 Collision_Set_80071EA4(s32 bodyType, CollisionShape *shape, CollisionOwner *
     }
 
     if (node->type == COLLISION_NET_TARGET) {
-        node->shape->flags |= 0x8000;
+        node->shape->flags |= COLLSHAPE_FLAG_PUSHES_PLAYER;
     }
 
     if (node->type == COLLISION_RC_CAR) {
@@ -2482,7 +2482,7 @@ s32 Collision_PushBodies_8007780C(CollisionNode *self) {
                                 z = (z < 0) ? -4 : 4;
                             }
 
-                            if ((((s16)self->shape->flags & 0x8000) && (u16)(node->type - 1) < 2) || (self->type == 5 && node->type == 4)) {
+                            if ((((s16)self->shape->flags & COLLSHAPE_FLAG_PUSHES_PLAYER) && (u16)(node->type - 1) < 2) || (self->type == 5 && node->type == 4)) {
                                 node->shape->x += x;
                                 node->shape->z += z;
                                 Collision_GetCenter_80077C88(node->type, (u16 *)node->shape, (u16 *)pb);
@@ -2521,7 +2521,7 @@ s32 Collision_GetCenter_80077C88(s16 type, u16 *src, u16 *dst) {
         dst[1] = src[2] - (s16)src[0x11] / 2;
         dst[2] = src[4];
 
-        if (type == COLLISION_PLAYER && (D_800EC310_playerStateFlags & 0xF0) == 0x60) {
+        if (type == COLLISION_PLAYER && (D_800EC310_playerStateFlags & PLAYER_CLASS_MASK) == 0x60) {
             dst[1] = src[2] + (s16)src[0x11] / 2;
         }
     }
@@ -2730,7 +2730,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
                 do { if (type != COLLISION_NET) goto cont; } while (0);
                 // the dead dy store is needed for the byte match
                 if (node->type == COLLISION_NET_TARGET) {
-                    if (node->shape->flags & 0x4000) continue;
+                    if (node->shape->flags & COLLSHAPE_FLAG_NET_SKIPS) continue;
                 } else {
                     dy = 0;
                 }

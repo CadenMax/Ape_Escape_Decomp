@@ -17,11 +17,38 @@
 // Spike standing inside it (Camera_FindZone_8004BDB8) starts its camera script (Camera_UpdateZone_8004BF40).
 typedef struct CameraZone {
     s16 script;             // 0x00 index into the script list whose name matches (Camera_InitRoom_80047774)
-    u16 flags;              // 0x02 bits 0-3 camera actor running it, 13-14 mode (3 = disabled), 15 entered
+    u16 flags;              // 0x02 bits 0-3 camera actor running it, 13-14 mode, 15 entered (CAMZONE_*)
     s16 x, y, z;            // 0x04 box centre
     s16 w, h, d;            // 0x0A box size
     s32 name[8];            // 0x10 32-byte name, matched against CameraScriptRef.name
 } CameraZone;
+
+// CameraZone.flags. Seen in RAM in four rooms with Spike placed by hand into and out of zones (the zone search tests
+// his position 0x80 above his feet, from the code), cookies held at 5 by hand, no input, camera not held: Dinosaur
+// Valley room 0x05 (he went into PLAYER_STATE_DEATH 0x22 / 0x23 where he was placed, cookies held, cause not told
+// apart, and the room restarted), Specter's Factory room 0x3C (placed above an orange floor: PLAYER_STATE_HURT, then
+// thrown up and down, PLAYER_STATE_LAUNCHED, cause not told apart), The Great Wall room 0x29 (he fell, landed and
+// stood; after the second drop PLAYER_STATE_LAND_HURT 0x4B, cut at the end) and Raining Lake room 0x02 (he fell into
+// water twice, PLAYER_STATE_SWIM_STILL; after the placement back, jump states 8 / 9 with no button, cause not told
+// apart). Every entry and leaving below was made by a placement unless it says otherwise. Bits 8-9 (from the code
+// Camera_FindZone_8004BDB8 skips a zone whose bits 8, 9 and 15 read 1, 0 and 1) and mode 2 (0x4000: entered in room
+// 0x02 with no camera actor seen) stay numbers.
+#define CAMZONE_CAMERA_MASK 0xF         // the camera actor the zone runs, 0 = none (from the code)
+#define CAMZONE_MODE_MASK 0x6000        // bits 13-14, the zone's mode (from the code)
+#define CAMZONE_MODE_ON_ENTRY 0x0000    // a camera actor made each time Spike enters (it becomes the view's script
+                                        // camera) and freed each time he leaves (from the code): room 0x3C's zone
+                                        // 1 read 0x8004 (actor 4, camera count 4 -> 5) from each of four entries'
+                                        // rows (two of them when he was thrown up into it) and 0x8000 (count back
+                                        // to 4) from each of four leaving rows (three when he dropped below it);
+                                        // room 0x05's zone 1 the same once
+#define CAMZONE_MODE_AT_LOAD 0x2000     // a type-5 camera actor made for it when the room loads (Camera_InitRoom,
+                                        // from the code); each of the 63 such zones in 32 of 59 room scenes read
+                                        // a type-5 actor in its low bits at load (load printouts)
+#define CAMZONE_MODE_OFF 0x6000         // never found by the zone search (from the code): room 0x29's zone 0 read
+                                        // 0x6000 and the zone in use read none on all 280 rows Spike was inside it
+#define CAMZONE_FLAG_ENTERED 0x8000     // set the first time Spike enters, kept after he leaves: from the entry
+                                        // row in rooms 0x3C, 0x05 and 0x02 (0x4000 -> 0xC000); cleared again by
+                                        // room 0x05's restart
 
 // A camera script list entry (0x28 bytes). A script's address is the list's
 // base plus `offset` (Camera_SetScript_8004BAF8).

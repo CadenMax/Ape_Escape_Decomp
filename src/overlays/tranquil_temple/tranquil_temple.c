@@ -990,7 +990,7 @@ s32 Mechanism_SlideXInit_8013F330(Mechanism *g) {
     u16 x;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     trigger = &D_800EC410_game.mechanisms[g->unk8];
     if (trigger->state == 0) {
         g->state = SLIDEX_WAIT;

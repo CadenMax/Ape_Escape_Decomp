@@ -346,7 +346,7 @@ s32 Mechanism_PathChainInit_8013DA34(Mechanism *e) {
     s16 model;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e->unk6 = 0;
     e->state = e->unk14;
 
@@ -405,7 +405,7 @@ s32 Mechanism_PathChainUpdate_8013DAFC(Mechanism *e) {
         break;
     case PATHCHAIN_RUN:
         if (obj->unk32 >= e->unk10 * 2) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
 
             if (e->unk12 >= 0) {
                 Sound_PlaySEAt_80087AF8(e->unk12, (Vec3u *)obj);
@@ -445,7 +445,7 @@ s32 Mechanism_TriggerRelayInit_8013DD08(Mechanism *e) {
     u16 kind;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
 
     if (e->unk8 == 0) {
         e->state = TRIGGERRELAY_WAIT;
@@ -513,7 +513,7 @@ s32 Mechanism_SinkBlockInit_8013DE90(Mechanism *e) {
     s32 model2;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
 
     if (e->unk8 == 0) {
         e->state = SINKBLOCK_WAIT;
@@ -675,7 +675,7 @@ s32 Mechanism_PathMoverInit_8013E3A4(Mechanism *e) {
     s16 model;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e->unk6 = 0;
     e->state = e->unk14;
 
@@ -712,7 +712,7 @@ s32 Mechanism_PathMoverUpdate_8013E4A8(Mechanism *e) {
 
     if (e->state == PATHMOVER_RUN) {
         if (obj->unk32 >= (e->unkC * 2)) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             e->state = PATHMOVER_STOPPED;
         }
 

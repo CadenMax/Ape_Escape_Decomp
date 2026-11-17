@@ -481,7 +481,7 @@ void SpecterLand_Room53Boss_AddHitSphere_8013D708(Thing *part, s32 owner, s16 ra
         part->obj->z = part->z;
         part->obj->radius = radius;
         part->obj->attack = 1;
-        part->obj->flags = 0x200;
+        part->obj->flags = COLLSHAPE_KNOCK_AIRBORNE;
         Collision_Set_80071EA4(7, part->obj, (CollisionOwner *)owner);
     }
 }

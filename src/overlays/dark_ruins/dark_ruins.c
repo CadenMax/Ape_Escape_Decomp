@@ -1556,7 +1556,7 @@ s32 Mechanism_RideLiftInit_80140098(Mechanism *g) {
     RoomObj *e;
 
     e = &D_800EC410_game.roomObjs[g->roomObj];
-    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     g->unk6 = 0;
     g->state = RIDELIFT_TOP;
     return 0;
@@ -1595,7 +1595,7 @@ s32 Mechanism_RideLiftUpdate_801400E4(Mechanism *g) {
         break;
     case RIDELIFT_DESCEND:
         if (obj->unk32 >= g->unkC * 2 + 1) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             g->state = RIDELIFT_BOTTOM;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);
             Sound_StopSE_80088144(0x7C, g->unk16);
@@ -1615,7 +1615,7 @@ s32 Mechanism_RideLiftUpdate_801400E4(Mechanism *g) {
         break;
     case RIDELIFT_ASCEND:
         if (obj->unk32 == 1) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             g->state = RIDELIFT_TOP;
             Sound_PlaySEAt_80087AF8(0x80, (Vec3u *)obj);
             Sound_StopSE_80088144(0x7C, g->unk16);
@@ -1883,7 +1883,7 @@ s32 Mechanism_Room0ESlideZInit_80140B50(Mechanism *g) {
     u16 newZ;
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     obj->baseZ = obj->z;
 
     if (g->unk14 == 0) {
@@ -1932,7 +1932,7 @@ s32 Mechanism_Room0ESlideZUpdate_80140BF4(Mechanism *g) {
 s32 Mechanism_FallingFloorInit_80140CF8(Mechanism *g) {
     RoomObj *e = &D_800EC410_game.roomObjs[g->roomObj];
 
-    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e->baseY = e->y;
     g->state = FALLINGFLOOR_WAIT;
     g->unk6 = 0;

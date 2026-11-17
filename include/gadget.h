@@ -18,7 +18,7 @@ struct CaptureModel;
 struct Monkey;
 
 typedef struct Gadgets {
-    u32 vehicleFlags;           // 0x00 1/2: the room has a vehicle of kind 1/2 (Room_Enter); 4/8: one was placed (Vehicle_Place); Player_Update mounts on 8 -> mode 3, 4 -> mode 1
+    u32 vehicleFlags;           // 0x00 VEHICLE_FLAG_*: the room's vehicle (Room_Enter), the one placed (Vehicle_Place)
     union {
         struct {                // gadget 0
             MATRIX mat;             // 0x04 club matrix; its points are transformed into outer/inner
@@ -105,6 +105,16 @@ typedef struct Gadgets {
     u8 shown;                   // 0xA3 held gadget shown (Gadget_SetShown)
     s32 owned;                  // 0xA4 owned-gadget mask, bit per id
 } Gadgets;
+
+// Gadgets.vehicleFlags. From the code: Room_Enter_80031B80 sets bit 0 for a room-file section 64 (Vehicle_Init kind 1)
+// and bit 1 for a section 65 (kind 2); Vehicle_Place_8009B658 sets bit 2 for kind 1 and bit 3 for kind 2; with bit 3
+// Player_Update_800607E0 puts Spike in PLAYER_MODE_BOAT, else with bit 2 in PLAYER_MODE_TANK. Read at load (no
+// record, no input): Jungle River room 0x08 0xA (Spike in PLAYER_MODE_BOAT in a scene saved riding there),
+// Specter's Factory room 0x38 0x5 (PLAYER_MODE_TANK in a scene saved riding there), rooms 0x01, 0x0F, 0x2A and 0x37 0.
+#define VEHICLE_FLAG_TANK_IN_ROOM 0x1
+#define VEHICLE_FLAG_BOAT_IN_ROOM 0x2
+#define VEHICLE_FLAG_TANK_PLACED 0x4
+#define VEHICLE_FLAG_BOAT_PLACED 0x8
 
 // Gadgets.u.magicPunch.state, seen in Fossil Field room 0x01 in two runs, the Magic Punch put in Spike's hand by a
 // RAM write and cookies held at 5 by hand, each punch the right stick held 30 VSyncs. First run: Spike placed 100

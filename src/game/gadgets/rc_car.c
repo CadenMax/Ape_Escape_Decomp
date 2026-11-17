@@ -184,7 +184,7 @@ void RCCar_Update_80099588(void) {
                 p->radius = 0x50;
                 p->dir = D_800F5AE0_rcCar.dir;
                 p->attack = 0x22;
-                p->flags = 0x201;
+                p->flags = COLLSHAPE_KNOCK_AIRBORNE | 1;
                 Collision_Set_80071EA4(6, p, (CollisionOwner *)&D_800F5AE0_rcCar);
             }
         }

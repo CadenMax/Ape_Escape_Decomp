@@ -62,7 +62,7 @@ s32 Mechanism_DefaultInit_8013DDDC(Mechanism *spawn) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     spawn->state = 0;
     spawn->unk6 = 0;
     return 0;
@@ -166,7 +166,7 @@ s32 TimeStation_TrainingPadInit_8013E0E8(Mechanism *spawn) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     spawn->state = TRAININGPAD_WAIT;
     spawn->unk6 = 0;
 
@@ -253,7 +253,7 @@ s32 TimeStation_RunOnStandUpdate_8013E334(Mechanism *spawn) {
         break;
     case RUNONSTAND_RUN:
         if (obj->unk32 >= spawn->unkC * 2 + 1) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             spawn->state = RUNONSTAND_DONE;
 
             if (spawn->unk8 >= 0) {

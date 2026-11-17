@@ -88,7 +88,7 @@ s32 Mechanism_DefaultInit_80090FA0(void *entry) {
 
     idx = arg0s[2];
     obj = &D_800EC410_game.roomObjs[idx];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     arg0s[1] = 0;
     arg0s[3] = 0;
     return 0;
@@ -99,7 +99,7 @@ s32 Mechanism_VehiclePlaceInit_80090FEC(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->areaMask = 0x1111;
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e->state = 0;
     e->unk6 = 0;
     Vehicle_Place_8009B658(e->unk8, e->roomObj, e->unkA, e);
@@ -146,7 +146,7 @@ s32 MessageObj_Init_80091140(Mechanism *e) {
     RoomObj *ent;
 
     ent = &D_800EC410_game.roomObjs[e->roomObj];
-    ent->flags = (ent->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    ent->flags = (ent->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
 
     if (Stage_IsTimed_80097758() != 0) {
         e->state = MESSAGEOBJ_OFF;
@@ -344,7 +344,7 @@ s32 Mechanism_HideIfUnk8ZeroInit_80091768(Mechanism *e) {
     s32 model;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e->state = 0;
     e->unk6 = 0;
 
@@ -370,7 +370,7 @@ s32 Mechanism_MoveStepsInit_800917E4(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     model = obj->model;
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
 
     if (model >= 0) {
         D_800B4E24_roomModels[model].areaMask = 0;
@@ -396,7 +396,7 @@ s32 Mechanism_MoveStepsUpdate_8009184C(Mechanism *e) {
         }
 
         if (obj->unk32 >= e->unkC) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             e->state = MOVESTEPS_STOPPED;
 
             if ((D_800EC410_game.stage != STAGE_CRYPTIC_RELICS) && (D_800EC410_game.room != 0x65)) {
@@ -415,7 +415,7 @@ s32 GrowBox_Init_80091950(Mechanism *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e->state = GROWBOX_IDLE;
     e->unk6 = 0;
     obj->unk32 = obj->sizeX;
@@ -653,7 +653,7 @@ s32 Mechanism_HazardBox_80091E04(s16 dirMode, HazardArea *box, s16 radius) {
             shape->z = pos.vz;
             shape->attack = 1;
             shape->radius = size;
-            shape->flags = 0x202;
+            shape->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
             Collision_Set_80071EA4(6, shape, 0);
         }
     }
@@ -1295,7 +1295,7 @@ s32 SpinBar_Update_800932A8(Mechanism *bar) {
             p->z = hit.z;
             p->radius = bar->unkE;
             p->attack = 1;
-            p->flags = 0x203;
+            p->flags = COLLSHAPE_KNOCK_AIRBORNE | 3;
             Collision_Set_80071EA4(6, p, 0);
         }
     }
@@ -1358,7 +1358,7 @@ s32 HazardSphere_Update_800936D0(HazardSphereMech *t) {
         e->z = t->z;
         e->radius = t->radius;
         e->attack = k;
-        e->flags = 0x202;
+        e->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
         Collision_Set_80071EA4(6, e, 0);
     }
 

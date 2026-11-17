@@ -1379,7 +1379,7 @@ s32 GreatWall_ExtendPairHit_8013FC68(s16 targetScale, Vec3s *pos, s32 side, s32 
                     shape->z = D_800EC2A0_player.posZ - (side << 7);
                     shape->radius = 0x80;
                     shape->attack = 1;
-                    shape->flags = 0x202;
+                    shape->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
                     Collision_Set_80071EA4(6, shape, 0);
                     return 0;
                 }
@@ -1435,7 +1435,7 @@ int Mechanism_LowerOnCountInit_8013FEA4(Mechanism *task)
     if (task->unk14 == 0) {
         entry = &D_800EC410_game.mechanisms[task->unkA];
         if (entry->unk16 < task->unkC) {
-            object->flags = (object->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            object->flags = (object->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             task->state = LOWERONCOUNT_WAIT;
             task->unk6 = 0;
         } else {
@@ -1481,7 +1481,7 @@ s32 Mechanism_LowerOnCountUpdate_8013FF40(Mechanism *self) {
         break;
     case LOWERONCOUNT_LOWER:
         if (obj->unk32 >= ((self->unk8 * 2) + 1)) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             self->state = LOWERONCOUNT_LOWERED;
         }
         break;
@@ -1568,7 +1568,7 @@ int Mechanism_CountGrowInit_80140224(Mechanism *task)
     short z;
     Mechanism *entry;
 
-    object->flags = (object->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    object->flags = (object->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     task->state = COUNTGROW_FOLLOW;
     task->unk6 = 0;
     task->unk12 = 0;
@@ -1832,7 +1832,7 @@ s32 Mechanism_RevealSeqInit_8014087C(Mechanism *self) {
         if (idx >= 0 && idx != 0xFF) {
             e = D_800F4410_gameHi.roomObjs + idx;
             count++;
-            e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             model = (u16)e->model + i;
             e->model = model;
             D_800B4E24_roomModels[model].areaMask = 0;
@@ -2124,7 +2124,7 @@ s32 Mechanism_TriggeredMoveUpdate_801413AC(Mechanism *se) {
         }
 
         if (obj->unk32 >= (se->unkC * 2) + 1) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             se->state = TRIGGEREDMOVE_DONE;
             Sound_StopSE_80088144(0x7C, se->unk8);
         }
@@ -2232,7 +2232,7 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
         break;
     case SEGMENTLIFT_RUN:
         if (obj->unk32 >= ((self->unkC * 2) + 1)) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             self->state = SEGMENTLIFT_AT_END;
             Sound_StopSE_80088144(0xB5, self->unk8);
             self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
@@ -2255,7 +2255,7 @@ s32 Mechanism_SegmentLiftUpdate_8014164C(Mechanism *self) {
         break;
     case SEGMENTLIFT_RUN_BACK:
         if (obj->unk32 == 1) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             self->state = SEGMENTLIFT_WAIT;
             Sound_StopSE_80088144(0xB5, self->unk8);
             self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);
@@ -2307,7 +2307,7 @@ s32 Mechanism_Room28StepPlatformUpdate_80141874(Mechanism *self) {
         }
 
         if (obj->unk32 >= ((self->unkC * 2) + 1)) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             self->state = ROOM28STEPPLATFORM_AT_END;
             // shares case 3's latch update; a copy here compiles differently -- needed for the byte match
             goto block_24;
@@ -2334,7 +2334,7 @@ s32 Mechanism_Room28StepPlatformUpdate_80141874(Mechanism *self) {
         }
 
         if (obj->unk32 == 1) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             self->state = ROOM28STEPPLATFORM_AT_START;
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
 block_24:

@@ -821,7 +821,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // for 181 VSyncs. Read 2 again once the room was back after each restart
                                         // (count 7; from the code the init sets it when the count is already past)
 // Mechanism_CamZonesPersistentInit_8013DE4C / _Update_8013DEB4, entry 17, watching the room's caught count in entry
-// 16, threshold 2. What it does when done (every camera zone made persistent) is from the code. Seen in RAM only.
+// 16, threshold 2. What it does when done (every camera zone set to CAMZONE_MODE_OFF, camera.h, by
+// Camera_SetAllZonesPersistent_8004BD2C) is from the code. Seen in RAM only.
 #define CAMZONESPERSISTENT_WAIT 0       // through the room's first capture
 #define CAMZONESPERSISTENT_REACHED 1    // from the room's second capture to its end, 74 and 75 VSyncs
 #define CAMZONESPERSISTENT_DONE 2       // after it; read 2 again once the room was back after each restart (count 2;
@@ -1813,10 +1814,15 @@ extern s16 D_800AFB04_poweredRideFlag;
 #define ROOMOBJ_FLAG_NO_COLLISION 0x8000
 #define ROOMOBJ_MODE_MASK 0xF
 // RoomObj modes (flags & ROOMOBJ_MODE_MASK): RoomObjs_Update_80088B98 runs only the links in mode 1 and skips the
-// object in mode 3, as Collision_FindObjUnder does.
+// object in mode 3, as Collision_FindObjUnder does. Seen in RAM with a step platform in Specter's Factory room 0x3B
+// (StepPlatform_Update_800944C0; Spike placed by hand 100 above it twice, dropping 100 onto it, cookies held at 5 by
+// hand, no input, camera not held, never hurt): each run began once he stood on it after a placement; its mode read 2
+// for 202 and then 200 VSyncs, in which it moved 1,120 in y
+// (up, then back down; each move began 23 and 22 VSyncs into the run and ended 19 before its end), and 1 while it
+// stood at either end; it never moved on a row after a mode-1 row (seen in RAM).
 #define ROOMOBJ_MODE_LINKS_ONLY 1
 #define ROOMOBJ_MODE_OFF 3
-#define ROOMOBJ_MODE_RUN 2     // runs its kind handler and links; code-proof: every mode other than 1 and 3 does (RoomObjs_Update_80088B98), and 60 sites set it when the object should act
+#define ROOMOBJ_MODE_RUN 2     // runs its kind handler and links; code-proof: every mode other than 1 and 3 does (RoomObjs_Update_80088B98), and 60 sites set it when the object should act; the step platform above moved only in it (seen in RAM)
 
 // RoomObj.kind (low byte), code-proof: entries of the handler table D_800B3404_roomObjHandlers whose handler names the kind
 // (RoomObjKind01_PushBlock_8008900C, RoomObjKind09_AreaPush_8008A590).

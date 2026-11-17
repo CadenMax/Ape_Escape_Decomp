@@ -1031,7 +1031,7 @@ void Zako_ApplyKnockback_8005242C(Zako *z, CollisionShape *shape) {
         } else {
             z->kbIndex = shape->flags;
 
-            if ((shape->flags & 0x3F00) == 0x200) {
+            if ((shape->flags & COLLSHAPE_KNOCK_MASK) == COLLSHAPE_KNOCK_AIRBORNE) {
                 z->kbMode = ZAKO_KB_AIRBORNE;
             } else {
                 z->kbMode = 5;

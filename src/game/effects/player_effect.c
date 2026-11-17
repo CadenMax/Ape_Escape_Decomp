@@ -593,7 +593,8 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
     if (D_800BAE38_playerEffect.dripTimer != 0) {
         n = 3;
 
-        if ((D_800EC310_playerStateFlags & 0xF0) == 0x40 || D_800BAE38_playerEffect.dripTimer < 10) {
+        if ((D_800EC310_playerStateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_JUMP ||
+            D_800BAE38_playerEffect.dripTimer < 10) {
             n = 1;
         }
 

@@ -182,7 +182,7 @@ void Camera_SetAllZonesPersistent_8004BD2C(void) {
     if (D_800E6990_cameraCtl.zoneCount != 0) {
         do {
             i += 1;
-            p->flags |= 0x6000;
+            p->flags |= CAMZONE_MODE_OFF;
             p++;
         } while (i < D_800E6990_cameraCtl.zoneCount);
     }
@@ -191,7 +191,7 @@ void Camera_SetAllZonesPersistent_8004BD2C(void) {
 void Camera_SetZonePersistent_8004BD74(s32 zone) {
     // >= lets zone == zoneCount through (one past the last zone)
     if (D_800E6990_cameraCtl.zoneCount >= zone) {
-        D_800E6990_cameraCtl.zones[zone].flags |= 0x6000;
+        D_800E6990_cameraCtl.zones[zone].flags |= CAMZONE_MODE_OFF;
     }
 }
 
@@ -210,7 +210,7 @@ s32 Camera_FindZone_8004BDB8(SVECTOR *p) {
     }
 
     for (i = 0; i < D_800E6990_cameraCtl.zoneCount; i++) {
-        if ((e[i].flags & 0x6000) == 0x6000) {
+        if ((e[i].flags & CAMZONE_MODE_MASK) == CAMZONE_MODE_OFF) {
             continue;
         }
 
@@ -295,9 +295,10 @@ void Camera_UpdateZone_8004BF40(void) {
         if (D_800E6990_cameraCtl.zone != 0xFF) {
             prev = &nodes[D_800E6990_cameraCtl.zone];
             flags = prev->flags;
-            if ((flags & 0xF) != 0) {
-                if (((flags & 0x6000) == 0) || ((flags & 0x6000) == 0x6000)) {
-                    Camera_Free_800472B0(flags & 0xF);
+            if ((flags & CAMZONE_CAMERA_MASK) != 0) {
+                if (((flags & CAMZONE_MODE_MASK) == CAMZONE_MODE_ON_ENTRY) ||
+                    ((flags & CAMZONE_MODE_MASK) == CAMZONE_MODE_OFF)) {
+                    Camera_Free_800472B0(flags & CAMZONE_CAMERA_MASK);
                 }
             }
 
@@ -311,8 +312,8 @@ void Camera_UpdateZone_8004BF40(void) {
         if (D_800E6990_cameraCtl.zone != 0xFF) {
             prev = &nodes[D_800E6990_cameraCtl.zone];
             flags = prev->flags;
-            if (((flags & 0xF) != 0) && ((flags & 0x6000) == 0)) {
-                Camera_Free_800472B0(flags & 0xF);
+            if (((flags & CAMZONE_CAMERA_MASK) != 0) && ((flags & CAMZONE_MODE_MASK) == CAMZONE_MODE_ON_ENTRY)) {
+                Camera_Free_800472B0(flags & CAMZONE_CAMERA_MASK);
             }
         }
 
@@ -330,28 +331,28 @@ void Camera_UpdateZone_8004BF40(void) {
             D_800E6980_camZoneBox.half.vz = nodes[next].d / 2;
         }
 
-        if ((nodes[next].flags & 0x8000) == 0) {
-            nodes[next].flags |= 0x8000;
+        if ((nodes[next].flags & CAMZONE_FLAG_ENTERED) == 0) {
+            nodes[next].flags |= CAMZONE_FLAG_ENTERED;
         }
 
-        idx = nodes[next].flags & 0xF;
+        idx = nodes[next].flags & CAMZONE_CAMERA_MASK;
         if (idx != 0) {
             D_800E6990_cameraCtl.scriptCam = idx;
             cam = &D_800B4E00_cameras[D_800E6990_cameraCtl.scriptCam];
             cam->timer = cam->duration;
 
-            if ((nodes[next].flags & 0x6000) == 0) {
+            if ((nodes[next].flags & CAMZONE_MODE_MASK) == CAMZONE_MODE_ON_ENTRY) {
                 cam->eye = D_800EC410_game.cameraEye;
                 cam->at = D_800EC410_game.cameraAt;
             }
         } else {
-            if ((nodes[next].flags & 0x6000) == 0x4000) {
+            if ((nodes[next].flags & CAMZONE_MODE_MASK) == 0x4000) {
                 camIdx = Camera_StartScript_8004BB88(nodes[next].script, 1, 1);
             } else {
                 camIdx = Camera_StartScript_8004BB88(nodes[next].script, 0, 1);
             }
 
-            nodes[next].flags = (nodes[next].flags & 0xFFF0) | (camIdx & 0xF);
+            nodes[next].flags = (nodes[next].flags & ~CAMZONE_CAMERA_MASK) | (camIdx & 0xF);
             D_800B4E00_cameras[camIdx].zoneIdx = next;
         }
     }

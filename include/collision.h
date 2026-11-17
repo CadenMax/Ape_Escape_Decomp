@@ -39,6 +39,17 @@ typedef struct CollisionShape {
     s16 floorObj;           // 0x34 room object under it (Collision_FindObjUnder_80079328); -1 each frame for types 1/2
 } CollisionShape;
 
+// CollisionShape.flags, from the code only (not watched in the running game). The low byte is a row of
+// D_800AF410_knockbackTable for a zako the shape knocks back (Zako_ApplyKnockback_8005242C: Zako.kbIndex), a number.
+#define COLLSHAPE_KNOCK_MASK 0x3F00         // the knock-back class Zako_ApplyKnockback_8005242C tests
+#define COLLSHAPE_KNOCK_AIRBORNE 0x0200     // the hit zako gets ZAKO_KB_AIRBORNE (any other class: kbMode 5, the
+                                            // slide), when no knock-back is forced (kbForce, zakoCtl.kbMode)
+#define COLLSHAPE_FLAG_NET_SKIPS 0x4000     // on a COLLISION_NET_TARGET body: Collision_UpdateAttack_800780E8 lets a
+                                            // COLLISION_NET attack pass it by
+#define COLLSHAPE_FLAG_PUSHES_PLAYER 0x8000 // Collision_PushBodies_8007780C moves a COLLISION_PLAYER or
+                                            // COLLISION_RC_CAR body it overlaps; Collision_Set_80071EA4 sets it on
+                                            // every COLLISION_NET_TARGET body
+
 // The head of an object that keeps one hit sphere near the player (the twin AddHitSphere functions of the boss
 // overlays: TVTower_AddAttackShape_8013D3EC, FinalGet_AddHitSphere_8013D1FC, SpecterLand_Room56Boss_AddHitSphere_8013D33C,
 // ZakoAI_Type6C_BeamHitSphere_8013DB34): the shape, 0 while the player is far, and the position it is placed at.

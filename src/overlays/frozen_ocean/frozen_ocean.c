@@ -1319,7 +1319,7 @@ s32 Mechanism_HitBreakInit_8013FC2C(MechanismList *self) {
             tmp = self->list[i];
             if (tmp >= 0) {
                 link = &D_800EC410_game.roomObjs[tmp];
-                link->flags = (link->flags & ~ROOMOBJ_MODE_MASK) | 1;
+                link->flags = (link->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             }
         }
 
@@ -1380,7 +1380,7 @@ s32 Mechanism_HitBreakUpdate_8013FD2C(MechanismList *c) {
             for (i = 1; i < 4; i++) {
                 if (c->list[i] >= 0) {
                     o2 = &D_800EC410_game.roomObjs[c->list[i]];
-                    o2->flags = (o2->flags & ~ROOMOBJ_MODE_MASK) | 1;
+                    o2->flags = (o2->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
                 }
             }
 
@@ -1689,7 +1689,7 @@ s32 Mechanism_Room1DSpinBarUpdate_80140484(Mechanism *c) {
             sp->z = w.vy;
             sp->radius = c->unkE;
             sp->attack = 1;
-            sp->flags = 0x202;
+            sp->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
             Collision_Set_80071EA4(6, sp, 0);
         }
     }

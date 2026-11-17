@@ -140,6 +140,11 @@
 #define MONKEY_EDGE_AVOID_FROM_NODE 0x200
 // 0x2000: the only reader is Monkey_SetEdge_8003B694, which clears MONKEY_FLAG_ATTACKS_ALLOWED on it (from the code).
 #define MONKEY_EDGE_NO_ATTACKS 0x2000
+// 0x2: on such an edge the move actions (MonkeyAct_MoveCalm, _MoveAlert, _Dash, _DashBrake) add the velocity's y to
+// the monkey's y, Monkey_ReachedDest_8003518C measures the distance in 3D (destDist3D), Monkey_Think_800412D0 takes
+// its y from the edge (Monkey_EdgeY_80040D1C) instead of the ground, and Monkey_Init_8003A434 /
+// MonkeyAct_InPlace_8003DC9C do not put it on the ground (from the code; not watched in the running game).
+#define MONKEY_EDGE_3D 0x2
 
 
 // An entry of Monkey.animTable, 8 bytes per animation id (Anim_SampleTable_80014E54).

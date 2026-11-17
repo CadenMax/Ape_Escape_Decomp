@@ -565,7 +565,7 @@ void Camera_Free_800472B0(s32 idx) {
     }
 
     if (cam->zoneIdx != 0xFF) {
-        D_800E6990_cameraCtl.zones[cam->zoneIdx].flags &= 0xFFF0;
+        D_800E6990_cameraCtl.zones[cam->zoneIdx].flags &= ~CAMZONE_CAMERA_MASK;
     }
 
     D_800E6990_cameraCtl.camCount--;
@@ -781,12 +781,12 @@ void Camera_InitRoom_80047774(void) {
 
     for (k = 0; k < D_800E6990_cameraCtl.zoneCount; k++) {
         f = e2[k].flags;
-        e2[k].flags = f & 0xFFF0;
+        e2[k].flags = f & ~CAMZONE_CAMERA_MASK;
 
-        if ((f & 0x6000) == 0x2000) {
+        if ((f & CAMZONE_MODE_MASK) == CAMZONE_MODE_AT_LOAD) {
             r = Camera_Create_80047204(5, (SVECTOR *)&e2[k].x);
             off = r & 0xF;
-            e2[k].flags = (e2[k].flags & 0xFFF0) | off;
+            e2[k].flags = (e2[k].flags & ~CAMZONE_CAMERA_MASK) | off;
             Camera_SetScript_8004BAF8(r, e2[k].script, (e2[k].flags >> 13) & 3, 1);
         }
     }

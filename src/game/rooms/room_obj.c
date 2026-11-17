@@ -312,7 +312,7 @@ s32 RoomObjKind01_PushBlock_8008900C(RoomObj *obj, s16 id) {
             D_800B4E24_roomModels[obj->model].areaMask = 0;
         }
 
-        obj->flags = (obj->flags & ROOMOBJ_FLAG_NO_COLLISION) | 1;
+        obj->flags = (obj->flags & ROOMOBJ_FLAG_NO_COLLISION) | ROOMOBJ_MODE_LINKS_ONLY;
         return 0;
     }
 
@@ -1322,7 +1322,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
                 break;
             }
             else if ((a->flags & ROOMOBJ_MODE_MASK) == ROOMOBJ_MODE_RUN && a->unk34 == 0 && type == 0) {
-                a->flags = (a->flags & ROOMOBJ_FLAG_NO_COLLISION) | 1;
+                a->flags = (a->flags & ROOMOBJ_FLAG_NO_COLLISION) | ROOMOBJ_MODE_LINKS_ONLY;
                 a->unk1C = 0;
                 a->unk34 = 0;
             }
@@ -1331,7 +1331,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
 
         lo = a->flags & ROOMOBJ_MODE_MASK;
         if (lo == ROOMOBJ_MODE_RUN && (type == 2 || type == 8 || type == 0xC) && a->unk32 == 0) {
-            a->flags = (a->flags & ROOMOBJ_FLAG_NO_COLLISION) | 1;
+            a->flags = (a->flags & ROOMOBJ_FLAG_NO_COLLISION) | ROOMOBJ_MODE_LINKS_ONLY;
         }
         break;
     case 'T':
@@ -1360,7 +1360,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
 
         lo = a->flags & (ROOMOBJ_MODE_MASK | ROOMOBJ_FLAG_LINK_TRIGGERED);
         if (lo == ROOMOBJ_MODE_RUN && (type == 2 || type == 8 || type == 0xC) && a->unk32 == 0) {
-            a->flags = (a->flags & ROOMOBJ_FLAG_NO_COLLISION) | 1;
+            a->flags = (a->flags & ROOMOBJ_FLAG_NO_COLLISION) | ROOMOBJ_MODE_LINKS_ONLY;
         }
         break;
     case 'C':
@@ -1440,7 +1440,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
 s32 RoomObj_ResetToBase_8008BE94(RoomObj *obj) {
     s32 idx;
 
-    obj->flags = (obj->flags & ROOMOBJ_FLAG_NO_COLLISION) | 1;
+    obj->flags = (obj->flags & ROOMOBJ_FLAG_NO_COLLISION) | ROOMOBJ_MODE_LINKS_ONLY;
     obj->x = obj->baseX;
     obj->y = obj->baseY;
     obj->z = obj->baseZ;

@@ -1823,7 +1823,7 @@ s32 Mechanism_FlipPoleInit_80140C78(Mechanism *pole) {
         idx = pole->unkC;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
         }
 
         idx = pole->unkE;
@@ -1835,7 +1835,7 @@ s32 Mechanism_FlipPoleInit_80140C78(Mechanism *pole) {
         idx = pole->unk10;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
         }
 
         idx = pole->unk12;
@@ -1856,7 +1856,7 @@ s32 Mechanism_FlipPoleInit_80140C78(Mechanism *pole) {
         idx = pole->unkE;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
         }
 
         idx = pole->unk10;
@@ -1868,7 +1868,7 @@ s32 Mechanism_FlipPoleInit_80140C78(Mechanism *pole) {
         idx = pole->unk12;
         if (idx >= 0) {
             obj = (RoomObj *)((u8 *)D_800EC410_game.roomObjs + idx * 0x38);
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
         }
 
         pole->unk6 = 0x400;

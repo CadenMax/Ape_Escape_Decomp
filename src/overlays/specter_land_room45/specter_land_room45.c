@@ -74,8 +74,8 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
             return 0;
         }
 
-        f = D_800EC310_playerStateFlags & 0xF0;
-        if (f != 0x10 && f != 0x20 && f != 0x30) {
+        f = D_800EC310_playerStateFlags & PLAYER_CLASS_MASK;
+        if (f != 0x10 && f != PLAYER_CLASS_WALK && f != PLAYER_CLASS_RUN) {
             return 0;
         }
 
@@ -226,7 +226,7 @@ s32 Mechanism_Room45ZapBarrierUpdate_8013D388(Mechanism *self) {
                         e->z = pos.vz;
                         e->radius = 0x80;
                         e->attack = 0x401;
-                        e->flags = 0x202;
+                        e->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
                         Collision_Set_80071EA4(6, e, 0);
                     }
                 }

@@ -3115,7 +3115,7 @@ s32 Mechanism_StartOnStepInit_80143B14(Mechanism *self) {
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
         self->state = startOn;
     } else {
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
         self->state = STARTONSTEP_WAIT;
     }
 
@@ -3147,7 +3147,7 @@ s32 Mechanism_Room33CountGrowInit_80143BF8(Mechanism *e) {
     s16 targetIdx;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e->state = ROOM33COUNTGROW_FOLLOW;
     e->unk12 = 0;
     e->unk14 = -1;
@@ -3368,7 +3368,7 @@ s32 Mechanism_SideHazardUpdate_80144280(Mechanism *e) {
                     shape->z = pos.vz;
                     shape->radius = 0x80;
                     shape->attack = 1;
-                    shape->flags = 0x202;
+                    shape->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
                     Collision_Set_80071EA4(6, shape, 0);
                 }
             }
@@ -3500,7 +3500,7 @@ s32 Mechanism_StepLiftUpdate_801446D4(Mechanism *self) {
         break;
     case STEPLIFT_RUN:
         if (obj->unk32 >= self->unkC * 2 + 1) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             self->state = STEPLIFT_IDLE;
             self->unk6 = (((S16w *)&D_800EC2F8_playerFloorObj)->v == self->roomObj);
             Sound_StopSE_80088144(0xAE, self->unk8);

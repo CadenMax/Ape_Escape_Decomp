@@ -342,7 +342,7 @@ s32 Mechanism_Room53StepLiftUpdate_801416D8(Mechanism *self) {
         }
 
         if (obj->unk32 >= (self->unkE * 2) + 1) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             self->state = ROOM53STEPLIFT_WAIT;
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
             self->unk6 = (D_800EC2F8_playerFloorObj == self->roomObj);

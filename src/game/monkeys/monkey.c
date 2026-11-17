@@ -1227,7 +1227,7 @@ s32 Monkey_ReachedDest_8003518C(void) {
 
     ret = 0;
 
-    if ((D_800B4DC8_curMonkey->edgeFlags & 2) ? D_800B4DC8_curMonkey->destDist3D < x : D_800B4DC8_curMonkey->destDist < x) {
+    if ((D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_3D) ? D_800B4DC8_curMonkey->destDist3D < x : D_800B4DC8_curMonkey->destDist < x) {
         ret = 1;
     }
 
@@ -1269,7 +1269,7 @@ void Monkey_UpdateDest_80035494(void) {
             pos.vy = D_800B4DC8_curMonkey->posY;
             pos.vz = D_800B4DC8_curMonkey->posZ;
 
-            if ((D_800B4DC8_curMonkey->edgeFlags & 2) && D_800B4DC8_curMonkey->action == 9 && D_800B4DC8_curMonkey->climbDir == 1) {
+            if ((D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_3D) && D_800B4DC8_curMonkey->action == 9 && D_800B4DC8_curMonkey->climbDir == 1) {
                 pos.vy -= 0xC8;
             }
         }
@@ -3465,7 +3465,7 @@ void Monkey_Init_8003A434(s16 monId, u8 startState, u8 slot) {
     Monkey_SetEdge_8003B694(D_800B4DC8_curMonkey->nodeHistory[1], D_800B4DC8_curMonkey->nodeHistory[0]);
     Monkey_DecideCalm_80037928();
 
-    if (!(D_800B4DC8_curMonkey->edgeFlags & 2) && !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x400)) {
+    if (!(D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_3D) && !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x400)) {
         D_800B4DC8_curMonkey->posY = Ground_GetHeight_80043420(D_800B4DC8_curMonkey->posX, D_800B4DC8_curMonkey->posY - 0xC8, D_800B4DC8_curMonkey->posZ);
     }
 
@@ -4121,7 +4121,7 @@ void MonkeyAct_MoveAlert_8003C6F4(void) {
             }
         }
 
-        if (D_800B4DC8_curMonkey->edgeFlags & 2) {
+        if (D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_3D) {
             D_800B4DC8_curMonkey->posY += D_800B4DC8_curMonkey->vel.vy;
         }
 
@@ -4423,7 +4423,7 @@ void MonkeyAct_MoveCalm_8003D9F4(void) {
             D_800B4DC8_curMonkey->turnSteps--;
         }
 
-        if (D_800B4DC8_curMonkey->edgeFlags & 2) {
+        if (D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_3D) {
             D_800B4DC8_curMonkey->posY += D_800B4DC8_curMonkey->vel.vy;
         }
 
@@ -4507,7 +4507,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                 p5->posY = pos1.vy + 0x32;
                 p5->posZ = pos1.vz;
 
-                if (!(p5->edgeFlags & 2) && !(D_800B4DC0_monkeyNodes[p5->nodeHistory[0]].flags & 0x400)) {
+                if (!(p5->edgeFlags & MONKEY_EDGE_3D) && !(D_800B4DC0_monkeyNodes[p5->nodeHistory[0]].flags & 0x400)) {
                     D_800B4DC8_curMonkey->posY = Ground_GetHeight_80043420(p5->posY, p5->posY - 0x32, p5->posZ);
                 }
             }
@@ -4975,7 +4975,7 @@ s32 MonkeyAct_Dash_8003FB64(void) {
         Monkey_SelectNode_8003B094(1, 1);
         Monkey_Decide_800378E0();
     } else {
-        if (D_800B4DC8_curMonkey->edgeFlags & 2) {
+        if (D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_3D) {
             D_800B4DC8_curMonkey->posY += D_800B4DC8_curMonkey->vel.vy;
         }
 
@@ -4991,7 +4991,7 @@ s32 MonkeyAct_Dash_8003FB64(void) {
 void MonkeyAct_DashBrake_8003FC28(void) {
     D_800B4DC8_curMonkey->actionTime++;
     if (D_800B4DC8_curMonkey->actionTime < D_800B4DC8_curMonkey->actionLen) {
-        if (D_800B4DC8_curMonkey->edgeFlags & 2) {
+        if (D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_3D) {
             D_800B4DC8_curMonkey->posY += D_800B4DC8_curMonkey->vel.vy;
         }
 
@@ -5815,7 +5815,7 @@ void Monkey_Think_800412D0(void) {
 
     if (!Monkey_IsJumping_80033C54() && !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 0x400) &&
         !(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & 0x40) && (act = D_800B4DC8_curMonkey->action, act != 0x1E) && act != 0x20 && (act < 0x2F || act > 0x30)) {
-        if (D_800B4DC8_curMonkey->edgeFlags & 2) {
+        if (D_800B4DC8_curMonkey->edgeFlags & MONKEY_EDGE_3D) {
             if (Monkey_StageKind368OrRoom46_80033A0C() && D_800B4DC8_curMonkey->action == 0x1A) {
                 D_800B4DC8_curMonkey->posY = Monkey_EdgeY_80040D1C(1);
             } else if ((D_800B4DC8_curMonkey->edgeFlags & 0x20020) && Monkey_IsHitReacting_80033CA0()) {

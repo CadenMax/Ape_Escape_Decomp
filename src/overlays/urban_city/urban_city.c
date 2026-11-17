@@ -1887,7 +1887,7 @@ s32 Mechanism_Room37_67SpinBarXUpdate_80140B84(Mechanism *bar) {
             shape->z = D_800EC2A0_player.posZ;
             shape->radius = bar->unkE;
             shape->attack = 1;
-            shape->flags = 0x203;
+            shape->flags = COLLSHAPE_KNOCK_AIRBORNE | 3;
             Collision_Set_80071EA4(6, shape, 0);
         }
         break;
@@ -1904,7 +1904,7 @@ s32 Mechanism_DelayedAppearInit_80140E68(Mechanism *e) {
     s16 model;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e->state = DELAYEDAPPEAR_WAIT;
     e->unk6 = 0;
     model = obj->model;

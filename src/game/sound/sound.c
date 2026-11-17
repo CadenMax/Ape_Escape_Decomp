@@ -993,7 +993,7 @@ s32 Sound_UpdateBGMLayers_8008772C(void) {
     }
 
     if (D_800BF730_sound.layered == 0) {
-        if ((D_800EC310_playerStateFlags & 0xF0) != 0x80) {
+        if ((D_800EC310_playerStateFlags & PLAYER_CLASS_MASK) != PLAYER_CLASS_COVER) {
             return 0;
         }
 
@@ -1011,7 +1011,7 @@ s32 Sound_UpdateBGMLayers_8008772C(void) {
         return 0;
     }
 
-    if ((D_800EC310_playerStateFlags & 0xF0) != 0x80) {
+    if ((D_800EC310_playerStateFlags & PLAYER_CLASS_MASK) != PLAYER_CLASS_COVER) {
         D_800BF730_sound.layered = 0;
 
         for (i = 0; i < 0x10; i++) {
@@ -1273,7 +1273,7 @@ s32 Sound_CalcLoopVolume_80087FB8(SoundLoop *loop, VolPair *out) {
     mode = (s16)(loop->id & 0xF000);
     h = loop->posY - loop->offsetY;
 
-    if ((D_800EC310_playerStateFlags & 0xF0) == 0xC0) {
+    if ((D_800EC310_playerStateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_SWIM) {
         return 0;
     }
 

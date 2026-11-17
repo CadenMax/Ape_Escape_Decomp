@@ -40,8 +40,8 @@ s32 Mechanism_BossStartUpdate_80142B54(Mechanism *self) {
             return 0;
         }
 
-        f = D_800EC310_playerStateFlags & 0xF0;
-        if (f != 0x10 && f != 0x20 && f != 0x30) {
+        f = D_800EC310_playerStateFlags & PLAYER_CLASS_MASK;
+        if (f != 0x10 && f != PLAYER_CLASS_WALK && f != PLAYER_CLASS_RUN) {
             return 0;
         }
 
@@ -60,8 +60,8 @@ s32 Mechanism_BossStartUpdate_80142B54(Mechanism *self) {
             return 0;
         }
 
-        f = D_800EC310_playerStateFlags & 0xF0;
-        if (f != 0x10 && f != 0x20 && f != 0x30) {
+        f = D_800EC310_playerStateFlags & PLAYER_CLASS_MASK;
+        if (f != 0x10 && f != PLAYER_CLASS_WALK && f != PLAYER_CLASS_RUN) {
             return 0;
         }
 

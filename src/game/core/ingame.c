@@ -173,8 +173,8 @@ s32 Game_InGame_8005BF90(void) {
                 Player_Update_800607E0();
             }
 
-            if (D_800F51E0_gadgets.vehicleFlags & 0xC) {
-                if (D_800F51E0_gadgets.vehicleFlags & 8) {
+            if (D_800F51E0_gadgets.vehicleFlags & (VEHICLE_FLAG_TANK_PLACED | VEHICLE_FLAG_BOAT_PLACED)) {
+                if (D_800F51E0_gadgets.vehicleFlags & VEHICLE_FLAG_BOAT_PLACED) {
                     if (D_800EC410_game.playerMode != PLAYER_MODE_BOAT) {
                         D_800B4E8C_boatIdleCb(0);
                         Vehicle_UpdateRemount_8009B7A8();

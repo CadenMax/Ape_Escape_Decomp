@@ -130,7 +130,7 @@ s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self) {
     e->z = D_800B4E24_roomModels[self->unkA].posZ;
     e->radius = 0x100;
     e->attack = 1;
-    e->flags = 0x203;
+    e->flags = COLLSHAPE_KNOCK_AIRBORNE | 3;
     Collision_Set_80071EA4(6, e, 0);
     return 0;
 }

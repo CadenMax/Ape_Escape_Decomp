@@ -1422,7 +1422,7 @@ s32 SpecterLand_RideUpdate_8013FE4C(RoomObj *o) {
 //   unk36 (rideMode): kind 13: ride mode; 3 = stopped
 s32 SpecterLand_RideStop_801402D8(RoomObj *e, s32 unused) {
     e->unk36 = 3;
-    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     return 0;
 }
 
@@ -1662,7 +1662,7 @@ s32 Mechanism_RideTripInit_80140AC4(Mechanism *self) {
         D_801434C0_rideLoopSE_50AD.active = 0;
         D_801434C4_rideLoopSE_50AE.handle = -1;
         D_801434C4_rideLoopSE_50AE.active = 0;
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
         self->state = RIDETRIP_WAIT;
         i = 0;
         self->unkC = obj->unk22;
@@ -1846,7 +1846,7 @@ s32 Mechanism_RideMountInit_8014119C(Mechanism *self) {
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
     self->unk6 = 0;
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     self->state = RIDEMOUNT_WAIT;
     return 0;
 }
@@ -1907,7 +1907,7 @@ s32 Mechanism_LinkRunInit_8014134C(Mechanism *e) {
     s16 model;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e->unk6 = 0;
     e->state = e->unk14;
 
@@ -2508,7 +2508,7 @@ s32 Mechanism_SwingHitUpdate_801420E8(Mechanism *o) {
                 e->z = D_800EC2A0_player.posZ + off;
                 e->radius = 0x100;
                 e->attack = 1;
-                e->flags = 0x202;
+                e->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
                 Collision_Set_80071EA4(6, e, 0);
             }
         }

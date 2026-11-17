@@ -239,11 +239,11 @@ s32 Room_Enter_80031B80(s32 room, s32 entrance) {
         switch (t) {
         case 64:
             Vehicle_Init_8009B4AC(a, 1);
-            D_800F51E0_gadgets.vehicleFlags |= 1;
+            D_800F51E0_gadgets.vehicleFlags |= VEHICLE_FLAG_TANK_IN_ROOM;
             break;
         case 65:
             Vehicle_Init_8009B4AC(a, 2);
-            D_800F51E0_gadgets.vehicleFlags |= 2;
+            D_800F51E0_gadgets.vehicleFlags |= VEHICLE_FLAG_BOAT_IN_ROOM;
             break;
         case 32:
             Vram_MoveList_80069148(a);

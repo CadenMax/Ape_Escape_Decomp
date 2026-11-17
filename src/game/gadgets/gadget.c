@@ -480,7 +480,7 @@ void MagicPunch_Update_8007A574(void) {
 
     mm = &sc->m;
 
-    if ((D_800EC310_playerStateFlags & 0xF0) == 0x80) {
+    if ((D_800EC310_playerStateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_COVER) {
         Matrix_Identity_8004639C(mm);
         sc->m.t[2] = -0x30;
         sc->m.t[1] = 0x20;
@@ -507,7 +507,7 @@ void MagicPunch_Update_8007A574(void) {
             o->z = t;
             o->radius = 0x96;
             o->attack = 0x836;
-            o->flags = 0x202;
+            o->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
             p->u.magicPunch.fistShape = o;
             Collision_Set_80071EA4(COLLISION_PUNCH_FIST, o, (CollisionOwner *)&D_800EC2A0_player);
         }
@@ -526,7 +526,7 @@ void MagicPunch_Update_8007A574(void) {
             o->z = (D_800EC2A0_player.posZ + D_800F51E0_gadgets.u.magicPunch.fist.vz) >> 1;
             o->radius = 0x96;
             o->attack = 0x836;
-            o->flags = 0x202;
+            o->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
             D_800F51E0_gadgets.u.magicPunch.armShape = o;
             Collision_Set_80071EA4(COLLISION_PUNCH_ARM, o, (CollisionOwner *)&D_800EC2A0_player);
         }

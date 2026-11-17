@@ -864,7 +864,7 @@ s32 Mechanism_RainUpdate_8013E950(void) {
     sp->cam.vy += sp->pos.vy >> 2;
     sp->cam.vz += sp->pos.vz >> 2;
     k = Room_AreaAt_80079858(sp->cam.vx, sp->cam.vy + 0x1F4, sp->cam.vz) >> 12;
-    if ((D_800E69C8_camRadarView == 1 && k != 0) || (D_800EC310_playerStateFlags & 0xF0) == 0xC0 || ((D_800EC310_playerStateFlags & 0xF0) == 0x40 && k != 0)) {
+    if ((D_800E69C8_camRadarView == 1 && k != 0) || (D_800EC310_playerStateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_SWIM || ((D_800EC310_playerStateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_JUMP && k != 0)) {
         lim = -0x80D;
     } else {
         lim = -0xA0D;

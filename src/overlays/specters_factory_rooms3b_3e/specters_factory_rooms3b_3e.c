@@ -1819,7 +1819,7 @@ s32 Mechanism_DelayedMoverInit_80140F9C(Mechanism *e) {
     s16 model;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     model = e->unkC;
     e->state = 0;
     e->unk6 = 0;
@@ -1944,7 +1944,7 @@ s32 Mechanism_StepHideUpdate_801413D8(MechanismList *e) {
                 D_800B4E24_roomModels[c->model].areaMask = 0;
             }
 
-            c->flags = (c->flags & 0xFFF1) | 0x8001;
+            c->flags = (c->flags & 0xFFF1) | ROOMOBJ_FLAG_NO_COLLISION | ROOMOBJ_MODE_LINKS_ONLY;
         }
 
         e->state = 1;
@@ -1996,7 +1996,7 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
         }
 
         if (obj->unk32 >= ((e->unkC * 2) + 1)) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             e->state = RIDEPLATFORM_AT_END;
 
             if (e->unk8 >= 0) {
@@ -2033,7 +2033,7 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
         }
 
         if (obj->unk32 == 1) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             e->state = RIDEPLATFORM_AT_START;
 
             if (e->unk8 >= 0) {

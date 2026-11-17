@@ -2250,7 +2250,7 @@ s32 Mechanism_RevealSeqInit_80141790(Mechanism *self) {
         if (id >= 0 && id != 0xFF) {
             e = D_800F4410_gameHi.roomObjs + id;
             count++;
-            e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             t = e->model + i;
             e->model = t;
             D_800B4E24_roomModels[(s16)t].areaMask = 0;
@@ -2305,7 +2305,7 @@ s32 Mechanism_AppearOnTriggerInit_80141A6C(Mechanism *self) {
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
     mdl = obj->model;
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
 
     if (mdl >= 0) {
         D_800B4E24_roomModels[mdl].areaMask = 0;
@@ -2494,7 +2494,7 @@ s32 Mechanism_RunOnTriggerInit_80141FCC(Mechanism *self) {
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     } else {
         self->state = RUNONTRIGGER_WAIT;
-        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+        obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     }
 
     self->unk6 = 0;
@@ -2525,7 +2525,7 @@ s32 Mechanism_RunOnTriggerUpdate_8014205C(Mechanism *self) {
         break;
     case RUNONTRIGGER_RUN:
         if (obj->unk32 >= self->unkC * 2) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             self->state = RUNONTRIGGER_STOPPED;
         }
         break;
@@ -2724,7 +2724,7 @@ s32 Mechanism_FlagZapBarrierUpdate_80142508(Mechanism *self) {
                             e->z = pos.vz;
                             e->radius = 0x80;
                             e->attack = 0x401;
-                            e->flags = 0x202;
+                            e->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
                             Collision_Set_80071EA4(6, e, 0);
                         }
                     }
@@ -2748,7 +2748,7 @@ s32 Mechanism_PoweredRideInit_8014281C(Mechanism *self) {
     s32 idx;
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
-    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+    obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e = &D_800EC410_game.mechanisms[self->unk8];
     state = e->state;
     if (state == 1) {
@@ -2821,7 +2821,7 @@ s32 Mechanism_PoweredRideUpdate_80142908(Mechanism *self) {
     case POWEREDRIDE_RIDE:
         self->unk6++;
         if (self->unk6 >= self->unkE) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
         }
         break;
     }
@@ -3017,7 +3017,7 @@ s32 Mechanism_StepRideUpdate_80142FB8(Mechanism *self) {
     case 1:
         self->unk6 = self->unk6 + 1;
         if (self->unk6 >= self->unk8) {
-            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
+            obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
         }
 
         return 0;
@@ -3101,7 +3101,7 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Mechanism *p) {
                 e->z = s.z;
                 e->radius = 0x80;
                 e->attack = 0x401;
-                e->flags = 0x202;
+                e->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
                 Collision_Set_80071EA4(6, e, 0);
             }
         }

@@ -134,13 +134,13 @@ void Vehicle_Place_8009B658(s32 kind, s32 objIdx, s32 angle, Mechanism *entry) {
 
     switch (kind) {
     case 1:
-        D_800F51E0_gadgets.vehicleFlags |= 4;
+        D_800F51E0_gadgets.vehicleFlags |= VEHICLE_FLAG_TANK_PLACED;
         so->roomObj->sizeX = 0x80;
         so->roomObj->sizeY = 0xC0;
         so->roomObj->sizeZ = 0x80;
         break;
     case 2:
-        D_800F51E0_gadgets.vehicleFlags |= 8;
+        D_800F51E0_gadgets.vehicleFlags |= VEHICLE_FLAG_BOAT_PLACED;
         so->roomObj->sizeX = 0x80;
         so->roomObj->sizeY = 0x80;
         so->roomObj->sizeZ = 0x80;

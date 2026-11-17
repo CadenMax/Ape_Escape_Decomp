@@ -1125,7 +1125,7 @@ s32 Mechanism_ShockFenceHit_8013F6BC(s16 kind, Box *box, s16 radius) {
             shape->z = pos.vz;
             shape->attack = 0x401;
             shape->radius = size;
-            shape->flags = 0x202;
+            shape->flags = COLLSHAPE_KNOCK_AIRBORNE | 2;
             Collision_Set_80071EA4(6, shape, 0);
         }
     }
