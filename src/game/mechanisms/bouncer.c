@@ -96,7 +96,7 @@ s32 Bouncer_Init_800939FC(Mechanism *e) {
     e->unk6 = 0;
     // unkC > 0: the bouncer plays the model's animation (state 3 in Bouncer_Update) instead of squashing the model
     if (e->unkC > 0) {
-        D_800B4E24_roomModels[obj->model].model->flags |= 0x2000;
+        D_800B4E24_roomModels[obj->model].model->flags |= ROOMMODEL_FRAME_BY_CODE;
     }
 
     return 0;
@@ -210,7 +210,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             }
         }
 
-        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == 3) {
+        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == ROOMMODEL_TYPE_OWN_MATRIX) {
             Matrix_FromScale_800147F0((unsigned short *)&v, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
         }
         break;
@@ -231,7 +231,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             }
         }
 
-        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == 3) {
+        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == ROOMMODEL_TYPE_OWN_MATRIX) {
             Matrix_FromScale_800147F0((unsigned short *)&v, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
         }
         break;
@@ -261,7 +261,7 @@ s32 ReflectWall_Init_80093F54(Mechanism *e) {
     }
 
     if (item->model >= 0) {
-        D_800B4E24_roomModels[item->model].model->flags |= 0x2000;
+        D_800B4E24_roomModels[item->model].model->flags |= ROOMMODEL_FRAME_BY_CODE;
     }
 
     e->state = REFLECTWALL_WAIT;

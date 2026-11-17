@@ -92,9 +92,9 @@ void Ski_DrawTerrainLod3_8010BFC0(s16 x, s16 y, s16 left, s16 right, s16 top, s1
 
             if ((u16)e->sx >= 0x141) {
                 if (e->sx < 0) {
-                    e->flag = 1;
+                    e->flag = SKI_CLIP_LEFT;
                 } else {
-                    e->flag = 2;
+                    e->flag = SKI_CLIP_RIGHT;
                 }
             }
 

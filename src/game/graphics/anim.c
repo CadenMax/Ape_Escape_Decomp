@@ -513,7 +513,7 @@ void RoomModel_Bind_80015C54(RoomModel *rm, RoomModelHdr *hdr) {
         rm->verts = (RoomVert *)((u32 *)rm->model + rm->model->vertsOfs);
         rm->prims = (PrimHead *)((u32 *)rm->model + rm->model->primsOfs);
 
-        if (f & 0x300000) {
+        if (f & (ROOMMODEL_COLOR_ANIM | ROOMMODEL_MORPH)) {
             rm->frame = 0;
             rm->animFlags = 0;
 

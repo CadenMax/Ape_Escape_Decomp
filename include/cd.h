@@ -31,7 +31,7 @@ typedef struct CdCommand {
 } CdCommand;
 
 typedef struct CdManager {
-    u32 state;              // 0x00 0 idle, 0x10000 XA streaming, 0x20000 seek, 0x40000 data read,
+    u32 state;              // 0x00 CD_STATE_*: 0 idle, 0x10000 XA streaming, 0x20000 seek, 0x40000 data read,
                             //      0x50000 commands pending, 0xE0000 / 0xF0000 retry
     s32 exitPending;        // 0x04 Game_UpdateExit_8005D8C0: -1 no exit pending, 0 transition started; only ever -1 or 0
                             //      (seen in game)
@@ -123,14 +123,23 @@ extern u8 D_800E3994_cdResult[];
 // sectors to data[1] (cdload.c).
 #define CD_QUEUE_READ 0x20
 
-// CdManager.state values whose meaning the code shows (Cd_Manage_800125B8 / Cd_Issue_80012A0C, cdload.c). From the code,
-// and the two error states print cdload.c's own strings. 0x10000 and 0x50000 stay numbers: the code also tests
-// `state & 0x10000`, which holds for 0x10000, 0x50000 and 0xF0000, so they double as bit patterns whose bit is unproven.
+// CdManager.state values whose meaning the code shows (Cd_Manage_800125B8 / Cd_Issue_80012A0C, cdload.c). From the
+// code, and the two error states print cdload.c's own strings. XA_STREAM and PENDING were also seen in RAM in a boss
+// room loaded from a saved scene (Spike freed and placed by RAM writes, a boss fight started by a direct call, cookies
+// held at 5, the camera held, no input): XA_STREAM on the first 402 recorded VSyncs (from the third after the load)
+// while the XA sector rose from 38627 to 39952, PENDING for 6 VSyncs once the track had passed its length
+// (Cd_XAManage_80012110's write), then IDLE; later PENDING for 6 VSyncs, READING for 17 and PENDING for 3 around a data
+// read, then IDLE. XA_STREAM is written only after CdlReadS, and Cd_Manage runs Cd_XAManage on every 5th tick in it;
+// PENDING is written when a read or the XA track ends, when a command is queued while IDLE, at init and in the stop and
+// flush paths, and Cd_Manage's default case then issues the next queued command or goes IDLE (from the code). The
+// `state & 0x10000` tests (stop XA and flush) also hold for PENDING and DISK_ERROR, so that bit stays a number.
 #define CD_STATE_IDLE 0             // the queue is empty (after CdlComplete); Cd_Sync waits for it
+#define CD_STATE_XA_STREAM 0x10000  // after CdlReadS: XA streaming
 #define CD_STATE_SEEKING 0x20000    // after a CdlSeekL / CdlSeekP is issued; on completion pos = setlocPos
 #define CD_STATE_READING 0x40000    // after CdlReadN and the ready callback
 #define CD_STATE_READ_RETRY 0xE0000 // CdlDiskError or the 0x259-VSync timeout while reading; its case prints "CdManage: Read Retry"
 #define CD_STATE_DISK_ERROR 0xF0000 // CdlDiskError otherwise, after the "CdManage: DiskError" string
+#define CD_STATE_PENDING 0x50000    // a command ended or was queued: Cd_Manage issues the next or goes IDLE
 
 // CdManager.loadPhase, seen in RAM through a door in Jungle River (room 0x09 to room 0x08): Spike placed inside the
 // door's trigger zone by hand, cookies held at 5 by hand, no input. 1 is never written (from the code) and stays a

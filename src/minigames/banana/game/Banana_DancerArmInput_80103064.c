@@ -85,7 +85,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
     }
 
     switch (o->input[idx].state) {
-    case 0:
+    case BANANA_ARM_INPUT_IDLE:
         if (dir == 0) {
             if (o->input[idx].dir) {
                 o->input[idx].prev = o->input[idx].state;
@@ -176,7 +176,7 @@ void Banana_DancerArmInput_80103064(BananaDancer *o, BananaPad *pad, s32 idx, s3
         } else {
             e = E(o, idx);
             if (e->in.cnt < 0) {
-                e->in.state = 0;
+                e->in.state = BANANA_ARM_INPUT_IDLE;
                 e->in.jx = 0;
                 e->in.jy = 0;
                 SETUV(&o->prims[0][tbl[idx]], 0, 0x64, 0x1E, 0x1E);

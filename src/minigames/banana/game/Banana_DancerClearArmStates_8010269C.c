@@ -7,6 +7,6 @@ void Banana_DancerClearArmStates_8010269C(BananaDancer *p) {
 
     for (i = 0; i < 2; i++) {
         p->input[i].prev = 0;
-        p->input[i].state = 0;
+        p->input[i].state = BANANA_ARM_INPUT_IDLE;
     }
 }

@@ -71,13 +71,13 @@ done:
 
     switch (o->move) {
     case 0:
-        if ((D_80118CF0_dancerButtons & PAD_L1) && o->lift[0].mode == 0 && D_80118CCC_l1Held != 1) {
-            o->lift[0].mode = 1;
+        if ((D_80118CF0_dancerButtons & PAD_L1) && o->lift[0].mode == BANANA_LIFT_IDLE && D_80118CCC_l1Held != 1) {
+            o->lift[0].mode = BANANA_LIFT_START;
             o->move = BANANA_MOVE_LIFT_FOOT0;
         }
 
-        if ((D_80118CF0_dancerButtons & PAD_R1) && o->lift[1].mode == 0 && D_80118CCD_r1Held != 1) {
-            o->lift[1].mode = 1;
+        if ((D_80118CF0_dancerButtons & PAD_R1) && o->lift[1].mode == BANANA_LIFT_IDLE && D_80118CCD_r1Held != 1) {
+            o->lift[1].mode = BANANA_LIFT_START;
             o->move = BANANA_MOVE_LIFT_FOOT1;
         }
 
@@ -88,8 +88,8 @@ done:
         for (i = 0; i < 2; i++) {
             if (o->lift[i].mode) {
                 if (o->lift[i].pos < 4 && flag) {
-                    o->lift[i].mode = 0;
-                    o->jumpMode = 1;
+                    o->lift[i].mode = BANANA_LIFT_IDLE;
+                    o->jumpMode = BANANA_JUMP_START;
                     o->move = BANANA_MOVE_JUMP;
                 } else {
                     o->move = Banana_DancerLiftFoot_8010415C(o, i, buf);

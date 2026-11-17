@@ -73,7 +73,7 @@ typedef struct BoxerTile {
 } BoxerTile;
 
 typedef struct Boxer {
-    u16 flags;              // 0x000 0x80 set at init (Boxing_InitBoxerPrims), 0x10 counted out (downTimer expired, Boxing_UpdateBoxers), 0x40 first count-out anim done, 0x20 second count-out anim done (SE 0xC once; Boxing_UpdateDowned)
+    u16 flags;              // 0x000 BOXER_FLAG_*; 0x80 set at init (Boxing_InitBoxerPrims)
     s16 x;                  // 0x002 position
     s16 y;                  // 0x004
     s16 z;                  // 0x006
@@ -179,6 +179,21 @@ typedef struct Boxer {
     s16 padPort;            // 0x786
     BoxerTile healthBar[5][2]; // 0x788 [bar][buffer]: health, regenerable, lost, and the two blend pixels
 } Boxer; // 0x828
+
+// Boxer.flags, seen in RAM in a championship bout reached from the title by its menus (an analog pad; the player's
+// boxer given no input, the fight clock held at 0 by hand at Boxing_FightFrame_8011493C's entry on each call, that
+// boxer's health and maxHealth written 0x400 by hand once at the fight's start and his damageBuildup written 0x7000 by
+// hand once 5 VSyncs into his first knock-down); MINI2 updates once per VSync. COUNTED_OUT on the row his downTimer ran
+// out (the game's BOXING_GAME_BOXER0_LOST and the KO phase on the same row); KO_LIE 6 VSyncs later, when the fall
+// animation reached its end and a new animation started at frame 0; KO_STILL 2 VSyncs after that, at that animation's
+// end (from the code it then holds its last frame). From the code: Boxing_UpdateDowned_8010559C runs the count-out
+// animations only with COUNTED_OUT, sets KO_LIE at the first animation end and KO_STILL at the next, playing SE 0xC
+// once; with KO_STILL on either boxer the KO phase draws a sprite (red letters "KO!" over the boxer in the shots from 6
+// VSyncs after it was set, not in the shot of KO_LIE's first row, seen in game) and Boxing_RunMatch_801158F8 skips its
+// KO wait ahead. 0x80, set at init (Boxing_InitBoxerPrims_80104FF0), has no reader and stays a number.
+#define BOXER_FLAG_COUNTED_OUT 0x10
+#define BOXER_FLAG_KO_LIE 0x40
+#define BOXER_FLAG_KO_STILL 0x20
 
 // Boxer.id: the index into the boxers' name table D_8012F044_boxerNames (decoded from MINI2.EXE). 0x14 has no name; it
 // is the training target, set by Boxing_RunGame_80116FCC for training and seen there in the game.

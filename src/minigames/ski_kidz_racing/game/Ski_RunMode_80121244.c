@@ -210,7 +210,7 @@ s16 Ski_RunMode_80121244(s16 mode) {
                 Ski_ClearFrameBuffers_8011EB8C();
                 k = 5;
 
-                if (D_80141E30_racers[(s16)D_80140380_player1Char].flags & 0x6000) {
+                if (D_80141E30_racers[(s16)D_80140380_player1Char].flags & (SKI_RACER_FINISHED | SKI_RACER_CALLED)) {
                     for (cur = 0; cur < 5; cur++) {
                         if (D_80179D38_rankOrder[cur] == (s16)D_80140380_player1Char) {
                             break;

@@ -12,7 +12,7 @@ void Banana_CaptionSetText_801069D8(BananaCaption *self, s8 *text) {
         self->glyphCount = strlen(buf) >> 1;
         Banana_CaptionLayout_80106920(self);
         Banana_CaptionBuildGlyphs_80106DF0(self);
-        self->mode = 0;
+        self->mode = BANANA_CAPTION_REVEAL;
         self->shown = 0;
         self->highlighted = 0;
         self->timer = 0;

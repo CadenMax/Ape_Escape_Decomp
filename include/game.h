@@ -157,6 +157,18 @@ typedef struct OtTagBuf {
 #define TRANSITION_KIND_FADE_OUT_RESPAWN 3
 #define TRANSITION_KIND_WIPE_IN 4
 
+// Game.queryMode, from the code: a collision query's shape filter. PROBE: Collision_ShapeFilter_80079A88 accepts every
+// shape, and the probe-only ground shapes (Ground_ShapeProbeStrip_8004E464, _StripOffset_8004E65C, _Diagonal_8004E918)
+// give a height only in it; Player_TryLedgeGrab_80063F24 and RoomObj_ProbeGround_8008B484 set it before their ground
+// reads, and Collision_UpdateAttack_800780E8 around its surface query for every attack type but 7. NORMAL: the filter
+// takes a shape that needs the query's flag only when the flag is set, and the probe-only shapes give no height;
+// Ground_FindFloor_8004D8E0 writes it at its end and on its out-of-grid return, and UpdateAttack after its query. 2
+// (attack type 7, and one enemy-shot step) stays a number: the filter gives it its own rule (shape and flag must pair),
+// while the probe-only shapes treat it as they treat NORMAL. Collision_Init's write of 0 (one statement with another
+// field) stays a number too.
+#define GAME_QUERY_NORMAL 0
+#define GAME_QUERY_PROBE 1
+
 
 #define CLEAR_STATUS_NONE 0
 #define CLEAR_STATUS_CLEARED 1
@@ -283,7 +295,7 @@ typedef struct Game {
     s16 floorIgnoreObj;         // 0x8298 room object skipped by Ground_FindFloor (the object doing the query), -1 none
     u16 pad829A;                // 0x829A no access in retail or the prototype, whose Game has these bytes too
     s16 areaObj;                // 0x829C index of the kind-9 area box found by Room_AreaAt, -1 none
-    s16 queryMode;              // 0x829E one-shot collision query mode: 0 normal, 1 probe (shapes that are solid only when queried so), 2 attack/weapon; Ground_FindFloor resets it
+    s16 queryMode;              // 0x829E collision query mode: GAME_QUERY_*, 2 attack; Ground_FindFloor resets it
     s16 skipAreaFloor;          // 0x82A0 1 = the next Ground_FindFloor skips its Room_AreaAt floor pass; reset after each query
     u8 pad82A2[6];              // 0x82A2 no access in retail or the prototype, whose Game has these bytes too
     s32 gridW;                      // 0x82A8

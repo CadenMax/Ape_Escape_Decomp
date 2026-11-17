@@ -1681,7 +1681,7 @@ s32 Mechanism_SinkRiseInit_80140864(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     idx = obj->model;
     if (idx >= 0) {
-        D_800B4E24_roomModels[idx].model->flags |= 0x2000;
+        D_800B4E24_roomModels[idx].model->flags |= ROOMMODEL_FRAME_BY_CODE;
     }
 
     obj->unk32 = obj->sizeX;

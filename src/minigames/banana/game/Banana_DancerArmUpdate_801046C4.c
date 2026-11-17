@@ -8,9 +8,9 @@ void Banana_DancerArmUpdate_801046C4(BananaDancer *o, s32 i) {
     s32 st;
 
     st = o->arm[i].state;
-    if (st == 1) {
+    if (st == BANANA_ARM_MOVE_LINE) {
         Banana_DancerArmMove_80104F30(o, i);
-    } else if (st >= 2) {
+    } else if (st >= BANANA_ARM_MOVE_TURN) {
         if (st < 4) {
             Banana_DancerArmRotate_80104DD4(o, i);
         }
@@ -18,7 +18,7 @@ void Banana_DancerArmUpdate_801046C4(BananaDancer *o, s32 i) {
 
     if (o->input[i].state == BANANA_ARM_INPUT_SHAKE) {
         if (o->input[i].cnt < 0) {
-            o->input[i].state = 0;
+            o->input[i].state = BANANA_ARM_INPUT_IDLE;
             o->input[i].jx = 0;
             o->input[i].jy = 0;
             (o->prims[0] + *(tbl + i))->u0 = 0;

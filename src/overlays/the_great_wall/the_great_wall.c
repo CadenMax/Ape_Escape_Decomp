@@ -1541,7 +1541,7 @@ end:
 s32 GreatWall_RaiseTiltApply_8014019C(Mechanism *self) {
     Vec3s rot;
 
-    if ((D_800B4E24_roomModels[self->unkC].model->flags & 0xF) == 3) {
+    if ((D_800B4E24_roomModels[self->unkC].model->flags & 0xF) == ROOMMODEL_TYPE_OWN_MATRIX) {
         rot.y = 0;
         rot.x = 0;
         rot.z = self->unk6 * self->unk8;
@@ -1716,7 +1716,7 @@ s32 Mechanism_SinkRiseInit_801405C4(Mechanism *se) {
     obj = &D_800EC410_game.roomObjs[se->roomObj];
     idx = obj->model;
     if (idx >= 0) {
-        D_800B4E24_roomModels[idx].model->flags |= 0x2000;
+        D_800B4E24_roomModels[idx].model->flags |= ROOMMODEL_FRAME_BY_CODE;
     }
 
     obj->unk32 = obj->sizeX;

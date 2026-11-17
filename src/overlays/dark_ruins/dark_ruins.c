@@ -1544,7 +1544,7 @@ s32 Mechanism_FanUpdate_8013FC64(Mechanism *c) {
     rot.vx = 0;
     rot.vz = (c->unk14 << 12) / 360;
     node = (RoomModel *)((c->unkC << 5) + (u32)D_800B4E24_roomModels);
-    if ((node->model->flags & 0xF) == 3) {
+    if ((node->model->flags & 0xF) == ROOMMODEL_TYPE_OWN_MATRIX) {
         RotMatrixZYX(&rot, node->rotOrMtx);
     }
 

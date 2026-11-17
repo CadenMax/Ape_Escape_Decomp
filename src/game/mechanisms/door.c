@@ -476,7 +476,7 @@ s32 SwingDoor_SetModelAngle_8008F3E8(Mechanism *e, s32 modelIdx) {
     s32 val;
 
     kind = D_800B4E24_roomModels[modelIdx].model->flags & 0xF;
-    if (kind != 3) {
+    if (kind != ROOMMODEL_TYPE_OWN_MATRIX) {
         return 0;
     }
 

@@ -95,7 +95,7 @@ void Ski_UpdateRanking_80104280(s32 unused) {
 
             for (i = k + 1; i < 5; i++) {
                 if (!(D_80141E30_racers[D_80179D38_rankOrder[i]].flags & SKI_RACER_FINISHED)) {
-                    D_80141E30_racers[D_80179D38_rankOrder[i]].flags |= 0x2000;
+                    D_80141E30_racers[D_80179D38_rankOrder[i]].flags |= SKI_RACER_CALLED;
 
                     if (k != 0 && D_80179D38_rankOrder[i] == D_80140380_player1Char) {
                         Ski_PlaySE_8011F2E0(9);
@@ -162,7 +162,7 @@ void Ski_UpdateRanking_80104280(s32 unused) {
         D_80140428_lapFlash[D_80140346_curLap] = 0x100;
         D_801403F8_raceFlags &= ~SKI_RACE_PLAYER_LAP_DONE;
 
-        if (!(D_80141E30_racers[D_80140380_player1Char].flags & 0x6000)) {
+        if (!(D_80141E30_racers[D_80140380_player1Char].flags & (SKI_RACER_FINISHED | SKI_RACER_CALLED))) {
             if (++D_80140346_curLap >= D_801403B8_lapCount) {
                 D_80140346_curLap = D_801403B8_lapCount - 1;
 

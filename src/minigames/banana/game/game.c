@@ -505,28 +505,28 @@ void Banana_GameScoreStep_80105DC0(BananaGame *o) {
         }
 
         switch (o->hi.pattern[o->hi.stepIndex].arm[i].mode) {
-        case 0:
+        case BANANA_STEP_ARM_HOLD:
             if (o->hi.match[i] & 3) {
                 break;
             }
 
             // goto penalty / c3: cases share the penalty tails; copying them into each case changes the code; needed for the byte match
             goto penalty;
-        case 1:
+        case BANANA_STEP_ARM_MOVE:
             if (!(o->hi.match[i] & BANANA_MATCH_MOVE) || o->hi.pattern[o->hi.stepIndex].arm[i].dst == 0) {
                 goto penalty;
             }
 
             o->hi.pointLast -= D_801163B0_posePenalty[Banana_GameArmDirDistance_80105FE8(o, i, 1)];
             break;
-        case 2:
+        case BANANA_STEP_ARM_TURN_CCW:
             if (!(o->hi.match[i] & BANANA_MATCH_MOVE)) {
                 goto penalty;
             }
 
             o->hi.pointLast -= D_801163BC_turnPenalty[Banana_GameArmDirDistance_80105FE8(o, i, -1)];
             break;
-        case 3:
+        case BANANA_STEP_ARM_TURN_CW:
             if (o->hi.match[i] & BANANA_MATCH_MOVE) {
                 goto c3;
             }
@@ -615,17 +615,17 @@ void Banana_GameCheckStep_80106090(BananaGame *o) {
         case BANANA_ARM_INPUT_SHAKE:
             break;
         case BANANA_ARM_INPUT_TURN_CCW:
-            if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == 2) {
+            if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == BANANA_STEP_ARM_TURN_CCW) {
                 o->hi.match[i] |= BANANA_MATCH_MOVE;
             }
             break;
         case BANANA_ARM_INPUT_TURN_CW:
-            if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == 3) {
+            if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == BANANA_STEP_ARM_TURN_CW) {
                 o->hi.match[i] |= BANANA_MATCH_MOVE;
             }
             break;
         case BANANA_ARM_INPUT_MOVE:
-            if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == 1) {
+            if (o->hi.pattern[o->hi.stepIndex].arm[i].mode == BANANA_STEP_ARM_MOVE) {
                 o->hi.match[i] |= BANANA_MATCH_MOVE;
             }
             break;

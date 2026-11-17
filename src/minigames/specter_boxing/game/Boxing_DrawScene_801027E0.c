@@ -295,7 +295,7 @@ void Boxing_DrawScene_801027E0(s32 notPaused, s16 mode) {
 
     if (D_80135D08_gameFlags & BOXING_GAME_DOWN_COUNT) {
         if (D_80135D08_gameFlags & 0x800) {
-            if ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20) {
+            if ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & BOXER_FLAG_KO_STILL) {
                 Boxing_DrawSprite_80101F00((u32 *)(D_80135D50_hudOt + 0xD), -0x7F60, 0x70, 0xE);
             }
         } else if ((D_80135D08_gameFlags & 0xD20) == BOXING_GAME_DOWN_COUNT && D_80135D2C_downTimer > 0) {

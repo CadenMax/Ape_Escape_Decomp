@@ -672,7 +672,7 @@ s32 Mechanism_SquashPairInit_8013E424(Mechanism *e) {
     p2->baseY = p2->sizeY;
     model = p1->model;
     if (model >= 0) {
-        D_800B4E24_roomModels[model].model->flags |= 0x2000;
+        D_800B4E24_roomModels[model].model->flags |= ROOMMODEL_FRAME_BY_CODE;
     }
 
     if (e->unk14 == 0) {

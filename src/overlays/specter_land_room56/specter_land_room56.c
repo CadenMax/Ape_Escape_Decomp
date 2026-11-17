@@ -600,7 +600,7 @@ void SpecterLand_Room56Boss_Init_8013DAE8(void) {
     D_80144BE8_bossCtl.lastAttack = 3;
     D_80144BE8_bossCtl.recoil = 0;
     D_80144BE8_bossCtl.hitTimer = 0;
-    D_80144BE8_bossCtl.state = 0;
+    D_80144BE8_bossCtl.state = ROOM56_BOSS_STATE_IDLE;
     D_80144BE8_bossCtl.flashTimer = 0;
     D_80144BE8_bossCtl.dormant = 1;
     D_80144BE8_bossCtl.phase = ROOM56_BOSS_PHASE_FIRST;
@@ -1722,7 +1722,7 @@ void SpecterLand_Room56Boss_StartDroneAttack_8014092C(void) {
     Room56BossPart *p;
 
     p = D_80144460_bossParts;
-    D_80144BF4_bossState = 2;
+    D_80144BF4_bossState = ROOM56_BOSS_STATE_DRONE_ATTACK;
     SpecterLand_Room56Boss_SetAnim_801406F8(1);
     SpecterLand_Room56Boss_FixedPointBurst_8014081C();
     sp[1] = -0x3300;
@@ -1745,7 +1745,7 @@ void SpecterLand_Room56Boss_ExposeArm_801409AC(void) {
 // Only caller is in segment 0B7000 (loaded at 0x80144000 with this overlay), room 0x56's mechanism 0 update.
 void SpecterLand_Room56Boss_StartFight_80140A20(void) {
     SpecterLand_Room56Boss_StartDroneAttack_8014092C();
-    D_80144BE8_bossCtl.state = 1;
+    D_80144BE8_bossCtl.state = ROOM56_BOSS_STATE_START;
     D_80144BE8_bossCtl.timer = 0;
     D_80144BE8_bossCtl.dormant = 0;
     SpecterLand_Room56Boss_SetPaletteFlash_80140630(0x32);
@@ -1788,7 +1788,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
     }
 
     switch (D_80144BE8_bossCtl.state) {
-    case 1:
+    case ROOM56_BOSS_STATE_START:
         if (++D_80144BE8_bossCtl.timer < 0x30 && (D_80144BE8_bossCtl.timer % 8) == 0) {
             Sound_PlaySE_800878D0(0x6A);
         }
@@ -1845,7 +1845,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
                 break;
             case 2:
                 SpecterLand_Room56Boss_SetAnim_801406F8(2);
-                D_80144BE8_bossCtl.state = 3;
+                D_80144BE8_bossCtl.state = ROOM56_BOSS_STATE_SLAM;
                 Sound_PlaySE_800878D0(0x82);
                 break;
             case 3:
@@ -1861,7 +1861,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
             SpecterLand_Room56Boss_CopyClutRowBD_80140498(2);
         }
         break;
-    case 2:
+    case ROOM56_BOSS_STATE_DRONE_ATTACK:
         D_80144BE8_bossCtl.timer++;
 
         if (D_80144BE8_bossCtl.animPlaying == 0) {
@@ -1876,7 +1876,7 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
             SpecterLand_Room56Boss_DronesAttack_8013F964();
         }
         break;
-    case 3:
+    case ROOM56_BOSS_STATE_SLAM:
         if (++D_80144BE8_bossCtl.timer < 0x2D) {
             for (i = 0; i < 2; i++) {
                 *v = D_80144460_bossParts[i + 3].tip;
@@ -1977,12 +1977,12 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
         }
 
         if (D_80144BE8_bossCtl.timer == 0) {
-            D_80144BE8_bossCtl.state = 8;
+            D_80144BE8_bossCtl.state = ROOM56_BOSS_STATE_MORTAR_RECOVER;
             SpecterLand_Room56Boss_SetAnim_801406F8(D_80144BE8_bossCtl.arm + 7);
             D_80144BE8_bossCtl.animHold = 1;
         }
         break;
-    case 8:
+    case ROOM56_BOSS_STATE_MORTAR_RECOVER:
         if (D_80144BEE_animBusy == 0) {
             SpecterLand_Room56Boss_ReturnToIdle_801408AC(0x1E, 0x3C);
         }
@@ -1998,11 +1998,11 @@ void SpecterLand_Room56Boss_Update_80140A60(void) {
 
         if (D_80144BE8_bossCtl.timer == 0) {
             SpecterLand_Room56Boss_SetAnim_801406F8(D_80144BE8_bossCtl.arm + 0xD);
-            D_80144BE8_bossCtl.state = 0xB;
+            D_80144BE8_bossCtl.state = ROOM56_BOSS_STATE_ARM_RAISE;
             SpecterLand_Room56Boss_CopyClutRowBD_80140498(1);
         }
         break;
-    case 11:
+    case ROOM56_BOSS_STATE_ARM_RAISE:
         if (D_80144BEE_animBusy == 0) {
             SpecterLand_Room56Boss_ReturnToIdle_801408AC(0x1E, 0x3C);
         }
@@ -2285,7 +2285,7 @@ void SpecterLand_Room56Boss_StartPhase2_80141F70(void) {
     s = &D_80144BE8_bossCtl;
     s->phase = ROOM56_BOSS_PHASE_SECOND;
     s->animTable = a->animTable;
-    s->state = 0;
+    s->state = ROOM56_BOSS_P2_STATE_IDLE;
     SpecterLand_Room56Boss_SetAnim_801406F8(0);
     s->recoil = 0;
     s->hitTimer = 0;
@@ -2634,11 +2634,11 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
     }
 
     switch (D_80144BE8_bossCtl.state) {
-    case 0:
+    case ROOM56_BOSS_P2_STATE_IDLE:
         SpecterLand_Room56Boss_SetAnim_801406F8(0);
 
         if (D_80144BE8_bossCtl.timer == 0 || --D_80144BE8_bossCtl.timer == 0) {
-            D_80144BE8_bossCtl.state = 1;
+            D_80144BE8_bossCtl.state = ROOM56_BOSS_P2_STATE_CHARGE;
             SpecterLand_Room56Boss_SetAnim_801406F8(1);
             D_80144BE8_bossCtl.timer = 0x40;
             D_80144BE8_bossCtl.beamsLeft = (o->hp < 2) ? 2 : 1;
@@ -2647,7 +2647,7 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
             Sound_PlaySE_800878D0(0x92);
         }
         break;
-    case 1:
+    case ROOM56_BOSS_P2_STATE_CHARGE:
         if (D_80144BE8_bossCtl.timer != 0) {
             Effect_DrawTexturedSphere_8006E614(&o->tip, D_80144BE8_bossCtl.timer * 24, 3, RGB(0x40 - D_80144BE8_bossCtl.timer));
 
@@ -2680,7 +2680,7 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
                 Sound_PlaySE_800878D0(0x81);
                 Sound_PlaySE_800878D0(0x82);
             } else {
-                D_80144BE8_bossCtl.state = 0;
+                D_80144BE8_bossCtl.state = ROOM56_BOSS_P2_STATE_IDLE;
                 D_80144BE8_bossCtl.timer = 0x5A;
             }
         }
@@ -2692,24 +2692,24 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
 
         if (D_80144BE8_bossCtl.animPlaying == 0) {
             if (--D_80144BE8_bossCtl.beamsLeft != 0) {
-                D_80144BE8_bossCtl.state = 1;
+                D_80144BE8_bossCtl.state = ROOM56_BOSS_P2_STATE_CHARGE;
                 SpecterLand_Room56Boss_SetAnim_801406F8(1);
                 D_80144BE8_bossCtl.timer = 0x40;
                 SpecterLand_Room56Boss_FixedPointBurst_8014081C();
             } else {
                 D_80144BE8_bossCtl.timer = 0x1E;
-                D_80144BE8_bossCtl.state = 3;
+                D_80144BE8_bossCtl.state = ROOM56_BOSS_P2_STATE_PAUSE;
                 SpecterLand_Room56Boss_SetAnim_801406F8(0);
             }
         }
         break;
-    case 3:
+    case ROOM56_BOSS_P2_STATE_PAUSE:
         if (--D_80144BE8_bossCtl.timer == 0) {
-            D_80144BE8_bossCtl.state = 4;
+            D_80144BE8_bossCtl.state = ROOM56_BOSS_P2_STATE_CORE_OPENING;
             SpecterLand_Room56Boss_SetAnim_801406F8(7);
         }
         break;
-    case 4:
+    case ROOM56_BOSS_P2_STATE_CORE_OPENING:
         if (D_80144BE8_bossCtl.animPlaying == 0) {
             facingRingPos.vx = 0;
             facingRingPos.vy = -0x3300;
@@ -2723,7 +2723,7 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
         break;
     case ROOM56_BOSS_P2_STATE_CORE_OPEN:
         if (++D_80144BE8_bossCtl.timer == 0x96) {
-            D_80144BE8_bossCtl.state = 6;
+            D_80144BE8_bossCtl.state = ROOM56_BOSS_P2_STATE_CORE_CLOSING;
             SpecterLand_Room56Boss_SetAnim_801406F8(6);
         }
 
@@ -2733,16 +2733,16 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
             }
         }
         break;
-    case 6:
+    case ROOM56_BOSS_P2_STATE_CORE_CLOSING:
         if (D_80144BE8_bossCtl.animPlaying == 0) {
-            D_80144BE8_bossCtl.state = 0;
+            D_80144BE8_bossCtl.state = ROOM56_BOSS_P2_STATE_IDLE;
             SpecterLand_Room56Boss_SetAnim_801406F8(0);
             D_80144BE8_bossCtl.timer = 0x78;
         }
         break;
     case ROOM56_BOSS_P2_STATE_CORE_HIT:
         if (D_80144BE8_bossCtl.animPlaying == 0) {
-            D_80144BE8_bossCtl.state = 6;
+            D_80144BE8_bossCtl.state = ROOM56_BOSS_P2_STATE_CORE_CLOSING;
             SpecterLand_Room56Boss_SetAnim_801406F8(6);
         }
         break;
@@ -2982,7 +2982,8 @@ s32 SpecterLand_Room56Boss_CameraHook_80143854(CameraActor *a) {
     if (D_80144BE8_bossCtl.phase == ROOM56_BOSS_PHASE_FIRST) {
         if (D_80144BE8_bossCtl.state == ROOM56_BOSS_STATE_MORTAR_CHARGE) {
             sp->atTargetY = h - 0x3800;
-        } else if (D_80144BE8_bossCtl.state == ROOM56_BOSS_STATE_MORTAR_LAUNCH || D_80144BE8_bossCtl.state == 8) {
+        } else if (D_80144BE8_bossCtl.state == ROOM56_BOSS_STATE_MORTAR_LAUNCH
+                   || D_80144BE8_bossCtl.state == ROOM56_BOSS_STATE_MORTAR_RECOVER) {
             d = 0x9C4;
             sp->atTargetY = h - 0x3400;
             sp->eyeTargetY = e - 0x4B0;
@@ -2990,7 +2991,8 @@ s32 SpecterLand_Room56Boss_CameraHook_80143854(CameraActor *a) {
             d = 0x898;
             sp->atTargetY = h - 0x3470;
             sp->eyeTargetY = e - 0x200;
-        } else if (D_80144BE8_bossCtl.state == 1 || D_80144BE8_bossCtl.state == 2) {
+        } else if (D_80144BE8_bossCtl.state == ROOM56_BOSS_STATE_START
+                   || D_80144BE8_bossCtl.state == ROOM56_BOSS_STATE_DRONE_ATTACK) {
             sp->atTargetY = h - 0x3680;
             d = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x7F) * 3 + 0x6A4;
             // the (u16) casts: dropping either one changes GCC 2.8.1's code (clang treats the inner one as a no-op); needed for the byte match

@@ -13,7 +13,7 @@ s32 Banana_CaptionUpdate_80106BC8(BananaCaption *o) {
     switch (o->mode) {
     default:
         return 1;
-    case 0:
+    case BANANA_CAPTION_REVEAL:
         if (--o->timer > 0) {
             return 1;
         }
@@ -26,7 +26,7 @@ s32 Banana_CaptionUpdate_80106BC8(BananaCaption *o) {
         o->shown += *o->listPtr;
         o->listPtr++;
         break;
-    case 1:
+    case BANANA_CAPTION_HIGHLIGHT:
         if (--o->timer > 0) {
             return 1;
         }

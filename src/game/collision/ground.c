@@ -144,7 +144,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
     bestNode = -1;
     hx = D_800EC410_game.gridHalfX;
     if (!(-hx < x && x < hx && -(hz = D_800EC410_game.gridHalfZ) < z && z < hz)) {
-        D_800EC410_game.queryMode = 0;
+        D_800EC410_game.queryMode = GAME_QUERY_NORMAL;
         D_800EC410_game.skipAreaFloor = 0;
         return 0x7FFF;
     }
@@ -283,7 +283,7 @@ s32 Ground_FindFloor_8004D8E0(s32 x, s32 y, s32 z) {
         }
     }
 
-    D_800EC410_game.queryMode = 0;
+    D_800EC410_game.queryMode = GAME_QUERY_NORMAL;
     D_800EC410_game.skipAreaFloor = 0;
 
     if (best < floor && bestObj >= 0) {
@@ -510,7 +510,7 @@ s32 Ground_ShapeProbeStrip_8004E464(s16 shape, GroundBox *size, Vec3i *pos, s32 
 
     *out = 0;
 
-    if (D_800EC410_game.queryMode != 1) {
+    if (D_800EC410_game.queryMode != GAME_QUERY_PROBE) {
         return 0;
     }
 
@@ -574,7 +574,7 @@ s32 Ground_ShapeProbeStripOffset_8004E65C(s16 shape, GroundBox *box, Vec3i *pos,
 
     *height = 0;
 
-    if (D_800EC410_game.queryMode != 1) {
+    if (D_800EC410_game.queryMode != GAME_QUERY_PROBE) {
         return 0;
     }
 
@@ -657,7 +657,7 @@ s32 Ground_ShapeProbeDiagonal_8004E918(s16 shape, GroundBox *box, VECTOR *pos, s
     p = (u8 *)orients;
     *height = 0;
 
-    if (D_800EC410_game.queryMode == 1) {
+    if (D_800EC410_game.queryMode == GAME_QUERY_PROBE) {
         if (pos->vx < -box->sizeX) {
             return 0;
         }

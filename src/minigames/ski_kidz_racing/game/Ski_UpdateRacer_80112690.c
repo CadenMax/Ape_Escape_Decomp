@@ -1066,14 +1066,15 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         if (SIN(o->heading >> 8) * sg->dz - cs * sg->dx < 0) {
             o->wrongWayTimer++;
             if (o->wrongWayTimer >= 0x79) {
-                if (!(o->flags & 0x6000)) {
+                if (!(o->flags & (SKI_RACER_FINISHED | SKI_RACER_CALLED))) {
                     Ski_ShowMessage_80101A6C(pl, D_801398C8_strWrongWay, 0x40, 2);
                 }
 
                 o->wrongWayTimer = 0x38;
             }
 
-            if (!(o->flags & 0x6000) && (o->wrongWayTimer == 0x78 || o->wrongWayTimer == 0x68)) {
+            if (!(o->flags & (SKI_RACER_FINISHED | SKI_RACER_CALLED))
+                && (o->wrongWayTimer == 0x78 || o->wrongWayTimer == 0x68)) {
                 Ski_PlayPlayerSE_8011E8FC(pl, 7);
             }
         } else {
@@ -1167,7 +1168,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                 }
             }
 
-            if (D_8014050A_countdown == 0 && !(o->flags & 0x6000)) {
+            if (D_8014050A_countdown == 0 && !(o->flags & (SKI_RACER_FINISHED | SKI_RACER_CALLED))) {
                 if (k != fwd) {
                     fr = -fwd * 0x20 / (k - fwd);
                 } else {
@@ -1211,7 +1212,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                                 *q = id;
                             }
 
-                            if (pl >= 0 && !(o->flags & 0x2000) && !(D_801403F8_raceFlags & SKI_RACE_TITLE)) {
+                            if (pl >= 0 && !(o->flags & SKI_RACER_CALLED) && !(D_801403F8_raceFlags & SKI_RACE_TITLE)) {
                                 Ski_PlayPlayerSE_8011E8FC(pl + 2, 8);
                             }
                         }
@@ -1275,7 +1276,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                         D_80140384_lastLapTime = *(SkiTime *)&o->lapSeconds;
                         D_801403F8_raceFlags |= (SKI_RACE_LAP_DONE | SKI_RACE_PLAYER_LAP_DONE);
                     } else {
-                        if (pl >= 0 && !(o->flags & 0x6000)) {
+                        if (pl >= 0 && !(o->flags & (SKI_RACER_FINISHED | SKI_RACER_CALLED))) {
                             Ski_PlayPlayerSE_8011E8FC(pl, 6);
                         }
 
@@ -1302,7 +1303,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
                 }
             }
         }
-    } else if (D_8014050A_countdown == 0 && !(o->flags & 0x6000)) {
+    } else if (D_8014050A_countdown == 0 && !(o->flags & (SKI_RACER_FINISHED | SKI_RACER_CALLED))) {
         o->lapTicks += 0x20;
         if (o->lapTicks >= 0x640) {
             o->lapTicks -= 0x640;
@@ -1313,7 +1314,7 @@ void Ski_UpdateRacer_80112690(SkiRacer *o, s16 id) {
         }
     }
 
-    if (D_8014050A_countdown == 0 && !(o->flags & 0x6000)) {
+    if (D_8014050A_countdown == 0 && !(o->flags & (SKI_RACER_FINISHED | SKI_RACER_CALLED))) {
         o->raceTime[1] += 0x20;
         if (o->raceTime[1] >= 0x640) {
             o->raceTime[1] -= 0x640;

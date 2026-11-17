@@ -17,7 +17,7 @@ typedef struct PrimIdx {
 
 // A room model header: the model data RoomModel.model points at.
 typedef struct RoomModelHdr {
-    u32 flags;                  // 0x00 low byte = model type; 0x100000 colour-animated, 0x200000 morphing, 0x2000 frame set by code
+    u32 flags;                  // 0x00 low byte = model type; ROOMMODEL_* bits
     u16 nframes;                // 0x04 colour frames (RoomModel_Draw_80017F1C)
     u16 nkeys;                  // 0x06 morph keys (RoomModel_ProjectMorph_800168E8)
     u16 unk8;                   // 0x08 file data: no code reads it, in retail or the prototype
@@ -30,6 +30,23 @@ typedef struct RoomModelHdr {
     u16 unk16;                  // 0x16 file data: no code reads it, in retail or the prototype
     u32 colours[0];             // 0x18 the vertex colours follow the header
 } RoomModelHdr;
+
+// RoomModelHdr.flags. TYPE_OWN_MATRIX is a value of the model type (the low byte; the matrix readers test only its low
+// nibble): such a model gets its own MATRIX, which Room_SetupModels_8003246C builds from the placement's rotation, and
+// every reader that rotates, scales or tilts a model returns or skips unless the type is 3 (from the code: the draw
+// loop's case 3, the room objects' path and spin steps, the swing door, the bouncers, the fans, the ride and the swing
+// pair). Seen in RAM across the room library at load: every type-3 model's rotOrMtx held a pointer and every other
+// model's an angle. The other bits, from the code: FRAME_BY_CODE stops the draw loop stepping the frame, and
+// RoomModel_Draw_80017F1C and RoomModel_ProjectMorph_800168E8 then read RoomModel.frame directly as 4.12 instead of
+// through the frame table (every mechanism that sets it also writes the frame; Room_SetupModels clears it with 0xC000,
+// RoomModel_Bind_80015C54's two animFlags sources, after the bind); COLOR_ANIM blends two colour frames
+// (RoomModel_Draw) and MORPH projects the vertices as morph keys (RoomModels_Draw_80016F54); either one makes the model
+// animated (stepped unless FRAME_BY_CODE; the bind resets its frame). Types 4 / 5 (drawn in every area), the 0xF00 /
+// 0x1000 / 0xF0000 fields and the clears stay numbers.
+#define ROOMMODEL_TYPE_OWN_MATRIX 3
+#define ROOMMODEL_FRAME_BY_CODE 0x2000
+#define ROOMMODEL_COLOR_ANIM 0x100000
+#define ROOMMODEL_MORPH 0x200000
 
 // A room model vertex, or the two words it makes (RoomModel_Project_8001610C loads them that way).
 typedef union RoomVert {

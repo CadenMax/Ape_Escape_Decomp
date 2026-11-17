@@ -2770,7 +2770,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
         if (type == 7) {
             D_800EC410_game.queryMode = 2;
         } else {
-            D_800EC410_game.queryMode = 1;
+            D_800EC410_game.queryMode = GAME_QUERY_PROBE;
         }
 
         sv.vx = x = self->shape->x;
@@ -2796,7 +2796,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
             }
         }
 
-        D_800EC410_game.queryMode = 0;
+        D_800EC410_game.queryMode = GAME_QUERY_NORMAL;
     }
 
     return 0;
@@ -3398,7 +3398,7 @@ s32 Collision_ShapeFilter_80079A88(s32 shape, s16 flagged) {
 
     needsFlag = 0;
 
-    if (D_800EC410_game.queryMode == 1) {
+    if (D_800EC410_game.queryMode == GAME_QUERY_PROBE) {
         return 1;
     }
 
@@ -3410,7 +3410,7 @@ s32 Collision_ShapeFilter_80079A88(s32 shape, s16 flagged) {
         needsFlag = 1;
     }
 
-    if (D_800EC410_game.queryMode == 0) {
+    if (D_800EC410_game.queryMode == GAME_QUERY_NORMAL) {
         if (needsFlag != 0 && flagged == 0) return 0;
     } else if ((needsFlag != 0 && flagged == 0) || (needsFlag == 0 && flagged != 0)) {
         return 0;

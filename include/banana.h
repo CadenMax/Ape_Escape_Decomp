@@ -56,7 +56,7 @@ typedef struct BananaPad {
 // steps it each frame, as a linear move (state 1, Banana_DancerArmMove_80104F30) or a turn (state 2,
 // Banana_DancerArmRotate_80104DD4).
 typedef struct BananaArmMove {
-    u8 state;               // 0x0 0 idle, 1 linear move, 2 turn (ArmUpdate also sends 3 to ArmRotate, but nothing sets it)
+    u8 state;               // 0x0 BANANA_ARM_MOVE_* (ArmUpdate also sends 3 to ArmRotate, but nothing sets it)
     u8 cur;                 // 0x1 current pose index (D_80115E40_armPoses / D_80115E54_armAngles)
     u8 dst;                 // 0x2 target pose index
     s8 posX;                // 0x3 pom-pom offset X x4, the output of the move
@@ -96,7 +96,7 @@ typedef struct BananaArmInput {
 // A foot lift in progress (BananaDancer.lift[2]; Banana_DancerLiftFoot_8010415C).
 typedef struct BananaFootLift {
     u8 pos;                 // 0x0 index into D_80115DDC_footLiftTable
-    u8 mode;                // 0x1 1 start, 2 stepping the table, 0 done
+    u8 mode;                // 0x1 BANANA_LIFT_*
 } BananaFootLift;
 
 // A dancer (0x250 bytes, Banana_DancerCreate_801022EC; BananaGame holds three). Its six parts, in prims / pos / off
@@ -108,10 +108,10 @@ typedef struct BananaDancer {
     BananaArmMove arm[2];   // 0x210 per pom-pom
     BananaArmInput input[2]; // 0x22C per pom-pom
     u8 jumpPos;             // 0x242 index into the jump tables
-    u8 jumpMode;            // 0x243 0 idle, 1 start, 2 running (Banana_DancerJump_80103F58)
+    u8 jumpMode;            // 0x243 BANANA_JUMP_* (Banana_DancerJump_80103F58)
     BananaFootLift lift[2]; // 0x244 per foot
     u8 move;                // 0x248 0 none, 1 lift foot 0, 2 lift foot 1, 3 jump (Banana_DancerSetMove_80104234)
-    u8 bounceState;         // 0x249 0/1 wait for bob frame 0, 2 bobbing (Banana_DancerBounce_80103E5C)
+    u8 bounceState;         // 0x249 BANANA_BOUNCE_*; 1 is read like WAIT, never written (Banana_DancerBounce_80103E5C)
     BananaVtableSlot *vtable; // 0x24C C++ vtable pointer (D_801000B8_dancerVtable)
 } BananaDancer;
 
@@ -142,7 +142,7 @@ typedef struct BananaCaption {
     s8 *data;               // 0x2C54 caption data: count list, text at +9 (0 = none)
     s8 *listPtr;            // 0x2C58 cursor into the count list (-1 = end); mode 0 reveals that many glyphs, mode 1
                             //        highlights them
-    u8 mode;                // 0x2C5C 0 reveal, 1 highlight (Banana_CaptionSetMode_80106BA0)
+    u8 mode;                // 0x2C5C BANANA_CAPTION_* (Banana_CaptionSetMode_80106BA0)
     u8 shown;               // 0x2C5D glyphs revealed so far
     u8 highlighted;         // 0x2C5E glyphs recoloured so far
     u8 glyphCount;          // 0x2C5F glyphs in the text
@@ -165,7 +165,8 @@ typedef struct BananaDebugText {
 // A pom-pom's part of a dance step (Banana_DancerSetArms_80104390's arguments).
 typedef struct BananaDanceArm {
     u8 dst;                 // 0x0 pom-pom target direction (Banana_GameCheckStep_80106090 compares the arm input's direction)
-    u8 mode;                // 0x1 pom-pom move mode (how Banana_GameScoreStep_80105DC0 scores it)
+    u8 mode;                // 0x1 BANANA_STEP_ARM_*: how the CPU dancers move the pom-pom and how
+                            //     Banana_GameScoreStep_80105DC0 scores the player's
     u8 dur;                 // 0x2 pom-pom move duration
 } BananaDanceArm;
 
@@ -391,7 +392,8 @@ extern void __builtin_delete(void *);
 // BananaArmInput.state / prev: state 1 is the shake (in the game, the pom-pom jitters when the shake timer runs out).
 // Seen in game with the left stick driven: moved off centre it goes to 4, and while it is turned round in a circle the
 // state is 3 for clockwise turns (right, down, left, up; raw y 0 = up) and 2 for counter-clockwise ones; held still it
-// shakes (1) and returns to 0.
+// shakes (1) and returns to 0 (IDLE).
+#define BANANA_ARM_INPUT_IDLE 0
 #define BANANA_ARM_INPUT_SHAKE 1
 #define BANANA_ARM_INPUT_TURN_CCW 2
 #define BANANA_ARM_INPUT_TURN_CW 3
@@ -406,5 +408,48 @@ extern void __builtin_delete(void *);
 #define BANANA_PLAY_SHOW_STEPS 2
 #define BANANA_PLAY_START_TURN 3
 #define BANANA_PLAY_PLAYER_TURN 4
+
+// The dancers' moves in MINI3. MINI3 updates once per VSync (bobFrame steps by one on every record row). Seen in RAM in
+// a scene saved with MINI3 started by hand (main's file table pointed at MINI3.EXE) and given stand-in textures by a
+// patched Banana_ReadFile (the disc has none of its TIM files), with BananaGameHi.level written 2 by hand once at the
+// start and the player's buttons word written by hand at Banana_DancerControl_80102C50's entry on each call for three
+// short spans (L1, then R1, then L1 | R1); no other input. The dancers' look is the stand-ins'. BananaFootLift.mode: L1
+// gave the player's left lift START for 1 VSync, STEP for 21 and IDLE again (R1 the same on the right lift); the lift's
+// table runs only in STEP (Banana_DancerLiftFoot_8010415C, from the code).
+#define BANANA_LIFT_IDLE 0
+#define BANANA_LIFT_START 1
+#define BANANA_LIFT_STEP 2
+// BananaDancer.jumpMode: L1 | R1 held lifted both feet for 1 VSync, then START for 1 VSync and RUN for 36, then IDLE;
+// the CPU dancers' jump step went to RUN on the step's first VSync for 37 VSyncs (the step's set and first update fall
+// in one VSync).
+#define BANANA_JUMP_IDLE 0
+#define BANANA_JUMP_START 1
+#define BANANA_JUMP_RUN 2
+// BananaDancer.bounceState: after the player's jump WAIT for 20 VSyncs, then BOB from the VSync after bobFrame read 0;
+// the bob offsets are added only in BOB (from the code).
+#define BANANA_BOUNCE_WAIT 0
+#define BANANA_BOUNCE_BOB 2
+// BananaArmMove.state, on the CPU dancers: LINE for 9 VSyncs after a step whose arm mode is HOLD or MOVE (duration 10),
+// TURN for 29 after TURN_CCW or TURN_CW, then IDLE. LINE moves posX / posY in a straight line (or keeps them, for
+// HOLD), TURN by a turning angle (Banana_DancerArmMove_80104F30 / _ArmRotate_80104DD4, from the code).
+#define BANANA_ARM_MOVE_IDLE 0
+#define BANANA_ARM_MOVE_LINE 1
+#define BANANA_ARM_MOVE_TURN 2
+// BananaDanceArm.mode, a pattern step's pom-pom move. On the CPU dancers (posX / posY, y grows downward): HOLD kept the
+// pom-pom where the step before left it (it moves to the target in a line like MOVE if they differ, from the code);
+// MOVE moved it in a line to the target pose, (0, 0) to (0, -91) in 10 VSyncs; TURN_CCW turned it counter-clockwise on
+// screen (from the top through the left, from the bottom through the right) and TURN_CW clockwise (from the top through
+// the right), a full turn when the target was the pose it started from. Scoring (from the code): HOLD passes on the
+// right position or a shake, MOVE needs a stick move to a nonzero target, TURN_CCW / TURN_CW need
+// BANANA_ARM_INPUT_TURN_CCW / _TURN_CW.
+#define BANANA_STEP_ARM_HOLD 0
+#define BANANA_STEP_ARM_MOVE 1
+#define BANANA_STEP_ARM_TURN_CCW 2
+#define BANANA_STEP_ARM_TURN_CW 3
+// BananaCaption.mode: REVEAL while the CPU dancers show the steps (glyphs shown 0, 2, 5, 9, 14, one group per beat: the
+// count-in's digits drawn white on the black bar, seen in game), HIGHLIGHT in the player's turn (glyphs recoloured 2,
+// 5, 9, 14 per beat: the digits turn red from the left, seen in game).
+#define BANANA_CAPTION_REVEAL 0
+#define BANANA_CAPTION_HIGHLIGHT 1
 
 #endif // BANANA_H

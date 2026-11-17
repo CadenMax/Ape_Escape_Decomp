@@ -89,9 +89,15 @@ typedef struct SkiRacer {
 // racers velY grew by exactly 0xC0 a frame (the code's in-air gravity step) while it was clear, and almost never while
 // it was set; the player's racer, standing still, read 0x101 throughout. 0x200 stays a number (0x100: below).
 #define SKI_RACER_ON_GROUND 0x1
+// Set on every racer not yet finished once the racer ranked third (first in Match Race) has finished
+// (Ski_UpdateRanking_80104280, from the code). Seen in RAM with SKI_RACER_FINISHED written by hand once on the four CPU
+// racers: the unfinished player's racer got it on the same row as the race's SKI_RACE_CALLED. Its readers, from the
+// code: with FINISHED or CALLED set the race and lap clocks stop and the wrong-way message, lap sounds and lap list are
+// skipped, and the result screen ranks the player; CALLED alone skips the finish sound.
+#define SKI_RACER_CALLED 0x2000
 // From the code it turns off the racer's rumble. Seen in game: with both sticks held up the player's racer pushed and
 // 0x100 was clear; it was set before the first push and again once rumbleCounter had counted 1 to 250 with no push.
-// 0x200 (set on leaving the current gate segment, from the code) was not seen on any racer.
+// 0x200 (set on leaving the current gate segment, from the code) was not seen on any racer and stays a number.
 #define SKI_RACER_PUSH_IDLE 0x100
 
 #endif

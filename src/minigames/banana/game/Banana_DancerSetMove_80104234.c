@@ -9,9 +9,9 @@ void Banana_DancerSetMove_80104234(BananaDancer *d, u8 move) {
     *(volatile u8 *)&d->move = move;
     switch (d->move) {
     case 0:
-        d->lift[0].mode = 0;
-        d->lift[1].mode = 0;
-        d->jumpMode = 0;
+        d->lift[0].mode = BANANA_LIFT_IDLE;
+        d->lift[1].mode = BANANA_LIFT_IDLE;
+        d->jumpMode = BANANA_JUMP_IDLE;
         return;
     case BANANA_MOVE_LIFT_FOOT0:
         d->lift[0].mode = one;

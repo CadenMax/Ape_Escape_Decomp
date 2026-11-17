@@ -265,14 +265,14 @@ typedef struct Room56BossFloorPiece {
 #define ROOM56_DRONE_STATE_CHARGE 5
 #define ROOM56_DRONE_STATE_FIRED 6
 
-// Room56BossCtl.state in phase 1 only (phase 2 reuses the numbers; these names are applied in the phase-1 functions
-// and the phase-1 half of the camera hook). Seen in game, with the fight started by hand: 0 the body stands still between attacks; 4 an arm fires pink
-// beams down at the floor; 10 that arm then stays lowered with a ring at its tip; 6 an arm is raised with blue-green
-// zaps round its tip; 7 white shots fly up off it, and the green-ringed landing marks of the mortars follow. 1 and 2
-// (both a flash ring at the body), 3 (both arms raised), 8 and 11 (the arm back up) were seen but not told apart and
-// stay numbers. Hitting the lowered arm's tip with the Stun Club: 12 a blast at the struck arm tip, hp 2 -> 1, then
-// back to 0; with both arms set to hp 1 by hand (the hp the first hits leave) the last hit drops the arm, 13 the armless body stands with sparks at both shoulder
-// stumps while the arm lands, 14 the body's outer pieces fly off in a blast, then phase 2 starts.
+// Room56BossCtl.state in phase 1 only (phase 2 reuses the numbers; these names are applied in the phase-1 functions and
+// the phase-1 half of the camera hook). Seen in game, with the fight started by hand: 0 the body stands still between
+// attacks; 4 an arm fires pink beams down at the floor; 10 that arm then stays lowered with a ring at its tip; 6 an arm
+// is raised with blue-green zaps round its tip; 7 white shots fly up off it, and the green-ringed landing marks of the
+// mortars follow. 1 and 2 (both a flash ring at the body), 3, 8 and 11: below. Hitting the lowered arm's tip with the
+// Stun Club: 12 a blast at the struck arm tip, hp 2 -> 1, then back to 0; with both arms set to hp 1 by hand (the hp
+// the first hits leave) the last hit drops the arm, 13 the armless body stands with sparks at both shoulder stumps
+// while the arm lands, 14 the body's outer pieces fly off in a blast, then phase 2 starts.
 #define ROOM56_BOSS_STATE_IDLE 0
 #define ROOM56_BOSS_STATE_BEAMS 4
 #define ROOM56_BOSS_STATE_MORTAR_CHARGE 6
@@ -281,19 +281,53 @@ typedef struct Room56BossFloorPiece {
 #define ROOM56_BOSS_STATE_ARM_HIT 0xC
 #define ROOM56_BOSS_STATE_ARMS_GONE 0xD
 #define ROOM56_BOSS_STATE_BODY_BREAKS 0xE
+// The other phase-1 states, seen in RAM in one fight started by hand (StartFight called directly 40 VSyncs after the
+// load; Spike freed from the scene's leave-stage mode by RAM writes and placed by hand at (0, -12288, 2560), cookies
+// held at 5, the camera held, no input; the game updates every second VSync): START from StartFight for 138 VSyncs, the
+// drones' state leaving 0 on the update its timer reached 50 (from the code:
+// SpecterLand_Room56Boss_DronesAppear_8013F930 there), then IDLE when its animation ends; DRONE_ATTACK for 138 VSyncs,
+// the drones' state moving on on the update its timer reached 30 (from the code: _DronesAttack_8013F964); SLAM for 160
+// and 161 VSyncs, both arms raised high, then brought down to the floor and a red ring spreading over it (seen in game;
+// from the code the slam lands at timer 45, with a large camera shake); MORTAR_RECOVER for 72 and 87 VSyncs after
+// MORTAR_LAUNCH, the raised arm brought back down to the body's side (seen in game); ARM_RAISE for 58 VSyncs after
+// ARM_DOWN, then IDLE (from the code its arm still takes the real hit, as in ARM_DOWN). Spike was hurt five times in
+// the run (PLAYER_STATE_HURT, then 0x1E-0x21; in SLAM twice) and read 0x80 for 61 VSyncs with no input before the last
+// hurt; what hit him or set 0x80 was not told apart; no defeat.
+#define ROOM56_BOSS_STATE_START 1
+#define ROOM56_BOSS_STATE_DRONE_ATTACK 2
+#define ROOM56_BOSS_STATE_SLAM 3
+#define ROOM56_BOSS_STATE_MORTAR_RECOVER 8
+#define ROOM56_BOSS_STATE_ARM_RAISE 0xB
 
 // Room56BossCtl.state in phase 2 (SpecterLand_Room56Boss_UpdatePhase2_80142C40 and the phase-2 half of the camera hook
 // only). Seen in game: 2 the body flashes pink and a beam strikes the floor section Spike stands on; 5 the chest hatch
 // is open and the white core shows; 7 a Stun Club hit on the open core: the body flashes red in a ring blast, hp 3 -> 2;
 // from hp 1 (set by hand) the last hit gives 8 blasts over the body while the drones explode, 9 a white screen flash and the body
-// gone, 10 the empty room, where the update returns at once. 0, 1, 3, 4 and 6 (the body standing between attacks) were
-// seen but not told apart and stay numbers.
+// gone, 10 the empty room, where the update returns at once. 0, 1, 3, 4 and 6: below.
 #define ROOM56_BOSS_P2_STATE_BEAM 2
 #define ROOM56_BOSS_P2_STATE_CORE_OPEN 5
 #define ROOM56_BOSS_P2_STATE_CORE_HIT 7
 #define ROOM56_BOSS_P2_STATE_EXPLODING 8
 #define ROOM56_BOSS_P2_STATE_BODY_GONE 9
 #define ROOM56_BOSS_P2_STATE_DEFEATED 0xA
+// The other phase-2 states, seen in RAM in a scene saved in phase 2 of a fight started by hand (Spike freed from the
+// leave-stage mode by RAM writes and placed by hand at (0, -12288, 2560), cookies held at 5, the camera held on the
+// body, no input; the game updates every second VSync), two attack cycles (the second cut in CORE_OPEN): IDLE while the
+// timer counts down (240 VSyncs after CORE_CLOSING), then CHARGE for 98 VSyncs, the timer counting down from 64, with a
+// pink glow over the body's head in the shots, then BEAM; PAUSE for 60 VSyncs after the last beam; CORE_OPENING for 38
+// VSyncs, the round port in the chest dark on its first rows and the white core in it on its last (seen in game), then
+// CORE_OPEN (300 VSyncs); CORE_CLOSING for 78 VSyncs, the white core in the port on its first rows and a dark disc over
+// it by its end (seen in game), then IDLE. From the code: CHARGE draws a shrinking sphere at the body's tip and, at its
+// animation's end, aims at Spike's floor section if intact (else IDLE); CORE_OPENING and CORE_CLOSING wait for their
+// animations (7 and 6), and CORE_CLOSING also follows CORE_HIT. Spike fell twice, each time about 80 VSyncs after a
+// boss beam ended (PLAYER_STATE_FALL for 2 VSyncs, then 0x4D and 0x2B by turns: for 498 VSyncs the first time, to the
+// record's end the second; the floor sections were not recorded and what made him fall was not told apart); no
+// PLAYER_STATE_HURT; no defeat.
+#define ROOM56_BOSS_P2_STATE_IDLE 0
+#define ROOM56_BOSS_P2_STATE_CHARGE 1
+#define ROOM56_BOSS_P2_STATE_PAUSE 3
+#define ROOM56_BOSS_P2_STATE_CORE_OPENING 4
+#define ROOM56_BOSS_P2_STATE_CORE_CLOSING 6
 
 // Room56BossCtl.phase, which body runs, seen across the change in a fight started by hand: Spike freed from the
 // scene's leave-stage mode and placed by RAM writes, StartFight called once, both arms' hp written 2 -> 1 by hand, the

@@ -22,10 +22,10 @@ s32 Banana_DancerLiftFoot_8010415C(BananaDancer *o, s32 i, u8 *out) {
     map[1] = 1;
 
     switch (o->lift[i].mode) {
-    case 1:
+    case BANANA_LIFT_START:
         o->lift[i].pos = 0;
-        o->lift[i].mode = 2;
-    case 2:
+        o->lift[i].mode = BANANA_LIFT_STEP;
+    case BANANA_LIFT_STEP:
         c = D_80115DDC_footLiftTable[o->lift[i].pos];
         if (c != 99) {
             o->off[map[i]].y = c;
@@ -35,7 +35,7 @@ s32 Banana_DancerLiftFoot_8010415C(BananaDancer *o, s32 i, u8 *out) {
         } else {
             ret = 0;
             o->lift[i].pos = 0;
-            o->lift[i].mode = 0;
+            o->lift[i].mode = BANANA_LIFT_IDLE;
         }
         break;
     }

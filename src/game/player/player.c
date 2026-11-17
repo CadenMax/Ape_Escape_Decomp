@@ -1655,7 +1655,7 @@ void Player_TryLedgeGrab_80063F24(void) {
         return;
     }
 
-    D_800EC410_game.queryMode = 1;
+    D_800EC410_game.queryMode = GAME_QUERY_PROBE;
     h = Ground_HeightAt_800433D0(D_800EC2A0_player.posX + dir.vx / 32, D_800EC2A0_player.posY - 0x100,
                       D_800EC2A0_player.posZ + dir.vz / 32, (struct GroundSlope *)&D_800EC2A0_player.slopeX);
     box.x = D_800EC2A0_player.posX + dir.vx / 32;

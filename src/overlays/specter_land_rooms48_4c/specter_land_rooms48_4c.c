@@ -1343,7 +1343,7 @@ s32 SpecterLand_RideUpdate_8013FE4C(RoomObj *o) {
         D_800B4E24_roomModels[o->model].posY = y;
         D_800B4E24_roomModels[o->model].posZ = z;
 
-        if ((D_800B4E24_roomModels[o->model].model->flags & 0xF) == 3) {
+        if ((D_800B4E24_roomModels[o->model].model->flags & 0xF) == ROOMMODEL_TYPE_OWN_MATRIX) {
             if (o->unk36 != 4) {
                 D_800EC2A0_player.posX = (s16)x;
                 D_800EC2A0_player.posY = (s16)y;

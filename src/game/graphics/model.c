@@ -618,7 +618,7 @@ void RoomModel_ProjectMorph_800168E8(RoomModel *a, s32 *out) {
     h = a->model;
     n = h->nverts;
 
-    if (h->flags & 0x2000) {
+    if (h->flags & ROOMMODEL_FRAME_BY_CODE) {
         frame = a->frame;
         key = frame >> 12;
         p0 = &a->verts[key * n].v;
@@ -1067,11 +1067,11 @@ void RoomModels_Draw_80016F54(void) {
                     d = z + t;
                     if (d >= 0 && d >= sc->p.vx * 2 && d >= -sc->p.vx * 2 && d >= sc->p.vy * 3 &&
                         d >= -sc->p.vy * 3 && (far >= z - r || (w & 0xF00) == 0xF00)) {
-                        if ((w & 0x300000) && !(w & 0x2000)) {
+                        if ((w & (ROOMMODEL_COLOR_ANIM | ROOMMODEL_MORPH)) && !(w & ROOMMODEL_FRAME_BY_CODE)) {
                             RoomModel_StepFrame_80016E88(&D_800B4E24_roomModels[i]);
                         }
 
-                        if (w & 0x200000) {
+                        if (w & ROOMMODEL_MORPH) {
                             RoomModel_ProjectMorph_800168E8(&D_800B4E24_roomModels[i], camL);
                         } else {
                             RoomModel_ProjectTurned_800162B4(&D_800B4E24_roomModels[i], camL);
@@ -1226,7 +1226,7 @@ void RoomModels_Draw_80016F54(void) {
             } while ((w & 0xFF) == 8);
             }
             break;
-        case 3:
+        case ROOMMODEL_TYPE_OWN_MATRIX:
             pv = &sc->m;
             { s32 off = i << 5;
             do {
@@ -1248,7 +1248,7 @@ void RoomModels_Draw_80016F54(void) {
                         sc->m.t[2] = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).posZ;
                         CompMatrix(&D_800E7980_viewMatrix, pv, pv);
 
-                        if ((w & 0x102000) == 0x100000) {
+                        if ((w & (ROOMMODEL_COLOR_ANIM | ROOMMODEL_FRAME_BY_CODE)) == ROOMMODEL_COLOR_ANIM) {
                             RoomModel_StepFrame_80016E88((RoomModel *)((u8 *)D_800B4E24_roomModels + off));
                         }
 
@@ -1273,7 +1273,7 @@ void RoomModels_Draw_80016F54(void) {
                 }
 
                 w = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model->flags;
-            } while ((w & 0xFF) == 3);
+            } while ((w & 0xFF) == ROOMMODEL_TYPE_OWN_MATRIX);
             }
             break;
         case 16:
@@ -1414,11 +1414,11 @@ void RoomModel_Draw_80017F1C(void *ot, void *verts, RoomModel *m, s32 emitFlags)
     s->unk3C6 = 0;
     s->unk3C4 = 0;
 
-    if (h->flags & 0x100000) {
+    if (h->flags & ROOMMODEL_COLOR_ANIM) {
         u16 *tbl = (u16 *)((u32 *)h + h->tblofs);
         u32 fr = m->frame;
 
-        if (h->flags & 0x2000) {
+        if (h->flags & ROOMMODEL_FRAME_BY_CODE) {
             k = fr;
         } else {
             k = tbl[fr + 1];

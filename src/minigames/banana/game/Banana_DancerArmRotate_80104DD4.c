@@ -6,7 +6,7 @@ void Banana_DancerArmRotate_80104DD4(BananaDancer *o, s32 i) {
     s16 a;
 
     if (--o->arm[i].count <= 0) {
-        o->arm[i].state = 0;
+        o->arm[i].state = BANANA_ARM_MOVE_IDLE;
         o->input[i].state = BANANA_ARM_INPUT_SHAKE;
         o->input[i].timer = 0;
         o->input[i].cnt = 2;

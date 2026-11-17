@@ -216,7 +216,7 @@ void Ski_DrawHud_801028BC(s16 active) {
         id = D_80179D38_rankOrder[k];
         pd = D_801558DC_rankSpritesUv;
 
-        if (id == D_80140490_camRacer && (D_80141E30_racers[id].flags & 0x6000)) {
+        if (id == D_80140490_camRacer && (D_80141E30_racers[id].flags & (SKI_RACER_FINISHED | SKI_RACER_CALLED))) {
             SprtWords *pv = D_801558D0_rankSprites;
             *(u16 *)((u8 *)pd + D_801403D0_bufIdx * 20) = D_8013838C_rankSpriteUV[k];
             pv[D_801403D0_bufIdx].clut = D_80138398_rankSpriteClut[k];
@@ -258,7 +258,7 @@ void Ski_DrawHud_801028BC(s16 active) {
             if (D_801403F8_raceFlags & SKI_RACE_TIME_TRIAL) {
                 text(x, y, Ski_FormatTime_8010198C(&D_80179BB8_racerTimes[id]), col);
             } else {
-                if (D_80141E30_racers[id].flags & 0x6000) {
+                if (D_80141E30_racers[id].flags & (SKI_RACER_FINISHED | SKI_RACER_CALLED)) {
                     if (D_80141E30_racers[id].flags & SKI_RACER_FINISHED) {
                         text(x, y, Ski_FormatTime_8010198C((SkiTime *)((u8 *)((id << 7) + (u32)pn))), col);
                     } else {

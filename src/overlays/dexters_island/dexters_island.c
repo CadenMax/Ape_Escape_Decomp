@@ -2185,7 +2185,7 @@ s32 Mechanism_RiseLowerInit_80141DB8(Mechanism *self) {
     self->unkA = 0;
     idx = obj->model;
     if (idx >= 0) {
-        D_800B4E24_roomModels[idx].model->flags |= 0x2000;
+        D_800B4E24_roomModels[idx].model->flags |= ROOMMODEL_FRAME_BY_CODE;
     }
 
     return 0;
@@ -2285,7 +2285,7 @@ s32 Mechanism_RiseInit_80142088(Mechanism *self) {
         self->unkA = 0;
         idx = obj->model;
         if (idx >= 0) {
-            D_800B4E24_roomModels[idx].model->flags |= 0x2000;
+            D_800B4E24_roomModels[idx].model->flags |= ROOMMODEL_FRAME_BY_CODE;
         }
     } else {
         self->state = RISE_RISEN;
@@ -2364,7 +2364,7 @@ s32 Mechanism_ProximityRiseInit_801422FC(Mechanism *e) {
         e->unk8 = 0;
         idx = obj->model;
         if (idx >= 0) {
-            D_800B4E24_roomModels[idx].model->flags |= 0x2000;
+            D_800B4E24_roomModels[idx].model->flags |= ROOMMODEL_FRAME_BY_CODE;
         }
 
         e->unkE = obj->sizeX * 2;

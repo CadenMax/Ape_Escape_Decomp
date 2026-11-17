@@ -99,11 +99,11 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
         o->phaseStep += (s - o->phaseStep) >> 4;
         o->pose[16].vz = o->phase += o->phaseStep;
 
-        if (o->flags & 0x10) {
+        if (o->flags & BOXER_FLAG_COUNTED_OUT) {
             k = *(s16 *)o->anim << 7;
             o->animFrame += 0x73;
             if (o->animFrame >= k) {
-                if (!(o->flags & 0x40)) {
+                if (!(o->flags & BOXER_FLAG_KO_LIE)) {
                     if (o->anim == D_80135D84_anims + ((s32 *)D_80135D84_anims)[4] || o->anim == D_80135D84_anims + ((s32 *)D_80135D84_anims)[5]) {
                         o->anim = D_80135D84_anims + ((s32 *)D_80135D84_anims)[7];
                     } else if (o->anim == D_80135D84_anims + ((s32 *)D_80135D84_anims)[6]) {
@@ -113,14 +113,14 @@ void Boxing_UpdateDowned_8010559C(Boxer *o) {
                     }
 
                     o->animFrame = 0;
-                    o->flags |= 0x40;
+                    o->flags |= BOXER_FLAG_KO_LIE;
                 } else {
-                    if (!(o->flags & 0x20)) {
+                    if (!(o->flags & BOXER_FLAG_KO_STILL)) {
                         Boxing_PlaySE_80112038(0xC);
                     }
 
                     o->animFrame = k - 0x80;
-                    o->flags |= 0x20;
+                    o->flags |= BOXER_FLAG_KO_STILL;
                 }
             }
         } else {

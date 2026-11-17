@@ -702,7 +702,7 @@ s32 RoomObjKind08_PathStep_80089E4C(RoomObj *obj, s16 id) {
         D_800B4E24_roomModels[obj->model].posY = y;
         D_800B4E24_roomModels[obj->model].posZ = z;
 
-        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == 3) {
+        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == ROOMMODEL_TYPE_OWN_MATRIX) {
             if (type == 8) {
                 r.vx = (-node->unk6 / 100 << 12) / 360;
                 r.vy = (-node->unk8 / 100 << 12) / 360;
@@ -1050,7 +1050,7 @@ s32 RoomObj_SpinModel_8008B140(RoomObj *a) {
     RoomModel *n;
 
     n = D_800B4E24_roomModels;
-    if ((n[a->model].model->flags & 0xF) != 3) {
+    if ((n[a->model].model->flags & 0xF) != ROOMMODEL_TYPE_OWN_MATRIX) {
         return -1;
     }
 
@@ -1157,7 +1157,7 @@ s32 RoomObj_ProbeGround_8008B484(RoomObj *box, s16 offX, s16 offZ, u16 *outY) {
 
     dx = box->sizeX - 2;
     dz = box->sizeZ - 2;
-    D_800EC410_game.queryMode = 1;
+    D_800EC410_game.queryMode = GAME_QUERY_PROBE;
 
     t = Ground_GetHeight_80043420(box->x + offX - dx, box->y, box->z + offZ + dz);
     scr[0] = t;
@@ -1171,7 +1171,7 @@ s32 RoomObj_ProbeGround_8008B484(RoomObj *box, s16 offX, s16 offZ, u16 *outY) {
         scr[0] = 0x7FFF;
     }
 
-    D_800EC410_game.queryMode = 1;
+    D_800EC410_game.queryMode = GAME_QUERY_PROBE;
     t = Ground_GetHeight_80043420(box->x + offX + dx, box->y, box->z + offZ + dz);
     scr[1] = t;
 
@@ -1184,7 +1184,7 @@ s32 RoomObj_ProbeGround_8008B484(RoomObj *box, s16 offX, s16 offZ, u16 *outY) {
         scr[1] = 0x7FFF;
     }
 
-    D_800EC410_game.queryMode = 1;
+    D_800EC410_game.queryMode = GAME_QUERY_PROBE;
     t = Ground_GetHeight_80043420(box->x + offX - dx, box->y, box->z + offZ - dz);
     scr[2] = t;
 
@@ -1197,7 +1197,7 @@ s32 RoomObj_ProbeGround_8008B484(RoomObj *box, s16 offX, s16 offZ, u16 *outY) {
         scr[2] = 0x7FFF;
     }
 
-    D_800EC410_game.queryMode = 1;
+    D_800EC410_game.queryMode = GAME_QUERY_PROBE;
     t = Ground_GetHeight_80043420(box->x + offX + dx, box->y, box->z + offZ - dz);
     scr[3] = t;
 
@@ -1210,7 +1210,7 @@ s32 RoomObj_ProbeGround_8008B484(RoomObj *box, s16 offX, s16 offZ, u16 *outY) {
         scr[3] = 0x7FFF;
     }
 
-    D_800EC410_game.queryMode = 1;
+    D_800EC410_game.queryMode = GAME_QUERY_PROBE;
     scr[4] = Ground_GetHeight_80043420(box->x + offX, box->y, box->z + offZ);
     if (scr[3] < box->y) {
         *outY = box->y;

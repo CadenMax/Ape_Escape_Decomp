@@ -24,8 +24,8 @@ u8 Banana_DancerJump_80103F58(BananaDancer *o, u8 flag, u8 *pkt) {
     s32 v;
 
     switch (o->jumpMode) {
-    case 1:
-        o->jumpMode = 2;
+    case BANANA_JUMP_START:
+        o->jumpMode = BANANA_JUMP_RUN;
         k = D_80115E0C_bobTable[D_80118CC8_bobFrame];
         i = 0;
         while (D_80115D8C_jumpBodyTable[i] < k) {
@@ -33,7 +33,7 @@ u8 Banana_DancerJump_80103F58(BananaDancer *o, u8 flag, u8 *pkt) {
         }
 
         o->jumpPos = i;
-    case 2:
+    case BANANA_JUMP_RUN:
         for (k = 2; k < 4; k++) {
             o->off[k].y = D_80115D8C_jumpBodyTable[o->jumpPos];
         }
@@ -58,7 +58,7 @@ u8 Banana_DancerJump_80103F58(BananaDancer *o, u8 flag, u8 *pkt) {
 
         if (D_80115D8C_jumpBodyTable[o->jumpPos] == 99 || D_80115D64_jumpFeetTable[o->jumpPos] == 99) {
             o->jumpPos = 0;
-            o->jumpMode = 0;
+            o->jumpMode = BANANA_JUMP_IDLE;
 
             for (v = 0; v < 2; v++) {
                 o->input[v].state = BANANA_ARM_INPUT_SHAKE;
@@ -66,7 +66,7 @@ u8 Banana_DancerJump_80103F58(BananaDancer *o, u8 flag, u8 *pkt) {
                 o->input[v].cnt = 2;
             }
 
-            o->bounceState = 0;
+            o->bounceState = BANANA_BOUNCE_WAIT;
             ret = 0;
         }
         break;

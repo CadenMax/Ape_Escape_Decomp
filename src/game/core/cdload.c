@@ -570,7 +570,7 @@ s32 Room_CheckTriggerZones_80010D80(s32 mode) {
 // ---- Load lists and file reads -------------------------------------------
 
 s32 Cd_InitManager_800110B0(void) {
-    D_800E3950_cd.state = 0x50000;
+    D_800E3950_cd.state = CD_STATE_PENDING;
     D_800E3950_cd.exitPending = -1;
     D_800E3950_cd.seekSector = -1;
     D_800E3950_cd.exitZone = -1;
@@ -620,7 +620,7 @@ s32 Load_StartTable_80011104(s32 kind, s32 n) {
 // (LoadEntry); finish it by polling Load_Poll_800116C0.
 s32 Load_StartList_80011194(LoadEntry *list) {
     if (D_800E3950_cd.state & 0x10000) {
-        D_800E3950_cd.state = 0x50000;
+        D_800E3950_cd.state = CD_STATE_PENDING;
         Cd_Flush_80012964(0);
     }
 
@@ -1088,7 +1088,7 @@ s32 Cd_XAManage_80012110(void) {
                             Cd_PlayXA_80011F6C(D_800E3950_cd.xaTrack);
                         }
 
-                        D_800E3950_cd.state = 0x50000;
+                        D_800E3950_cd.state = CD_STATE_PENDING;
                     }
                 } else {
                     printf(D_800A41C0_strGetLocPError);
@@ -1126,7 +1126,7 @@ s32 Cd_XAManage_80012110(void) {
 
 s32 Cd_StopXA_8001231C(void) {
     if (D_800E3950_cd.state & 0x10000) {
-        D_800E3950_cd.state = 0x50000;
+        D_800E3950_cd.state = CD_STATE_PENDING;
         Cd_Flush_80012964(0);
     }
 
@@ -1174,7 +1174,7 @@ s32 Cd_Queue_80012360(u8 cmd, void *args, void *result, u8 *flag) {
     }
 
     if (D_800E3950_cd.state == CD_STATE_IDLE) {
-        D_800E3950_cd.state = 0x50000;
+        D_800E3950_cd.state = CD_STATE_PENDING;
     }
 
     return 1;
@@ -1201,7 +1201,7 @@ void Cd_Manage_800125B8(void) {
     p->ticks++;
 
     switch (D_800E3950_cd.state) {
-    case 0x10000:
+    case CD_STATE_XA_STREAM:
         if (p->ticks % 5 == 0) {
             Cd_XAManage_80012110();
         }
@@ -1234,7 +1234,7 @@ void Cd_Manage_800125B8(void) {
             if (f & 0x10) {
                 CdControl(CdlNop, 0, D_800E3950_cd.result);
             } else if (f & 2) {
-                D_800E3950_cd.state = 0x50000;
+                D_800E3950_cd.state = CD_STATE_PENDING;
             } else {
                 while (CdControlB(CdlStandby, 0, D_800E3950_cd.result) == 0) {
                 }
@@ -1292,7 +1292,7 @@ void Cd_ReadyCallback_800128C8(s32 status) {
                 *D_800E3950_cd.readFlag = mode;
             }
 
-            D_800E3950_cd.state = 0x50000;
+            D_800E3950_cd.state = CD_STATE_PENDING;
         }
     } else {
         printf(D_800A42B0_strCdGetSectorError);
@@ -1309,7 +1309,7 @@ void Cd_Flush_80012964(s32 mode) {
             Cd_Manage_800125B8();
 
             if (D_800E3950_cd.state & 0x10000) {
-                D_800E3950_cd.state = 0x50000;
+                D_800E3950_cd.state = CD_STATE_PENDING;
             }
 
             VSync(2);
@@ -1347,12 +1347,12 @@ s32 Cd_Issue_80012A0C(CdCommand *c) {
                 D_800E3950_cd.wait = 2;
                 break;
             case CdlReadS:
-                D_800E3950_cd.state = 0x10000;
+                D_800E3950_cd.state = CD_STATE_XA_STREAM;
                 D_800E3950_cd.wait = 0x14;
                 D_800E3950_cd.ticks = 0;
                 break;
             case CdlPause:
-                D_800E3950_cd.state = 0x50000;
+                D_800E3950_cd.state = CD_STATE_PENDING;
                 break;
             case CdlSeekL:
             case CdlSeekP:

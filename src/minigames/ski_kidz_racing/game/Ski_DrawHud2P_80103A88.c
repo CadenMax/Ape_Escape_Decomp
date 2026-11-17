@@ -177,7 +177,7 @@ void Ski_DrawHud2P_80103A88(s16 active) {
         f = D_80179D38_rankOrder[j] != D_80179D58_gridOrder[0];
         b = &D_801558D0_rankSprites[D_801403D0_bufIdx + j * 2];
 
-        if (pl->flags & 0x6000) {
+        if (pl->flags & (SKI_RACER_FINISHED | SKI_RACER_CALLED)) {
             b->x0 = 0x80;
             b->y0 = y + 0x30;
             b->uv = D_80140278_rankSpriteUV2P[f];

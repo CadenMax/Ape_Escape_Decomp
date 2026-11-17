@@ -847,4 +847,13 @@ extern SkiTime D_80179D68_fastestLapTimes[];
 #define SKI_OPTION_EVERY_COURSE_WON_KEPT 0x8000
 #define SKI_OPTION_EVERY_COURSE_WON_AGAIN 0x2000
 
+// The clip bits of a projected screen vertex (SPEnt.flag, the scratchpad entries of Ski_DrawTerrainLod0-3 and
+// Ski_DrawCellShape_8011A454), from the code: LEFT / RIGHT when the screen x is off that side; a terrain cell or a
+// shape is skipped when the AND of its corners' flags is not 0. The terrain's "behind the camera" value 0xF (Lod3:
+// nearer than 0x40) is every edge bit and stays a number; BEHIND is the cell drawer's own bit (its word 0x1F0000 when
+// the depth is negative), read alone for a one-vertex shape. Ski_DrawTerrainLod4's SPEnt uses the opposite sense.
+#define SKI_CLIP_LEFT 0x1
+#define SKI_CLIP_RIGHT 0x2
+#define SKI_CLIP_BEHIND 0x10
+
 #endif // SKI_H

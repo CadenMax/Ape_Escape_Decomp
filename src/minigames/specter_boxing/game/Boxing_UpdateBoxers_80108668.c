@@ -614,7 +614,7 @@ void Boxing_UpdateBoxers_80108668(void) {
                         D_80135D2E_downCount = 0x932;
                         D_80135D08_gameFlags |= 0x4000 << i;
                         p->downTimer = -1;
-                        p->flags |= 0x10;
+                        p->flags |= BOXER_FLAG_COUNTED_OUT;
                     }
                 }
 

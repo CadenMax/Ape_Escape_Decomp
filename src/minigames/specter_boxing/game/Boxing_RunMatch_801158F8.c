@@ -351,7 +351,7 @@ s16 Boxing_RunMatch_801158F8(void) {
         text[7] = D_80135E1C_clockSeconds % 10 + '0';
         Boxing_PrintText_80104BA4(text);
 
-        if (i > 0x28 && i < 0x64 && ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & 0x20)) {
+        if (i > 0x28 && i < 0x64 && ((D_80146380_boxers[0].flags | D_80146380_boxers[1].flags) & BOXER_FLAG_KO_STILL)) {
             i = 0x64;
             // empty do/while (0): lets the branch delay slot take the ++i from the loop tail; needed for the byte match
             do {} while (0);

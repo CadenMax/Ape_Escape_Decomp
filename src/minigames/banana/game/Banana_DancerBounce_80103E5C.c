@@ -5,13 +5,13 @@ void Banana_DancerBounce_80103E5C(BananaDancer *o) {
     s32 i, j;
 
     switch (o->bounceState) {
-    case 0:
+    case BANANA_BOUNCE_WAIT:
     case 1:
         if (D_80118CC8_bobFrame == 0) {
-            o->bounceState = 2;
+            o->bounceState = BANANA_BOUNCE_BOB;
         }
         break;
-    case 2:
+    case BANANA_BOUNCE_BOB:
         if (D_80118CC8_bobFrame == 0) {
             for (i = 0; i < 2; i++) {
                 o->input[i].state = BANANA_ARM_INPUT_SHAKE;

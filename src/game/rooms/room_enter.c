@@ -439,7 +439,7 @@ s32 Room_SetupModels_8003246C(void) {
             break;
         }
 
-        if ((D_800B4E24_roomModels[i].model->flags & 0xF) != 3) {
+        if ((D_800B4E24_roomModels[i].model->flags & 0xF) != ROOMMODEL_TYPE_OWN_MATRIX) {
             D_800B4E24_roomModels[i].rotOrMtx = D_800EC410_game.modelPlacements[i].rot;
         } else {
             D_800B4E24_roomModels[i].rotOrMtx = (s32)&D_800E79C0_roomModelMats[cnt];

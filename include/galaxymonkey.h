@@ -75,8 +75,8 @@ typedef struct GalaxyPlayer {
     PadRecv *recv;          // 0x00 libpad receive buffer (&D_800E5390_padBufs[i], GalaxyMonkey_ReadPads_801360F0)
     u8 actAlign[6];         // 0x04 DualShock actuator alignment (PadSetActAlign), 0xFF = unused
     u8 motor[2];            // 0x0A actuator values: small / large motor (GalaxyMonkey_Vibrate_8013E8AC)
-    u8 padFlags;            // 0x0C bit 0 main mode switched to id 7 (libpad PadSetMainMode), bit 1 actuator alignment accepted (PadSetActAlign); GalaxyMonkey_SetupPadActuators_8013628C, PollPadState tests != 3
-    u8 state;               // 0x0D 0 out, 1 respawn, 2 fly-in, 3+ playing; joined when non-zero
+    u8 padFlags;            // 0x0C GALAXY_PAD_* (GalaxyMonkey_SetupPadActuators_8013628C)
+    u8 state;               // 0x0D GALAXY_PLAYER_STATE_* (3+ playing); joined when non-zero
     u8 flyIn;               // 0x0E fly-in phase (GalaxyMonkey_ShipFlyIn_8013B000): 0 slide to x 0, 1 turn and move to depth 0xA40
     u8 pad0F;               // 0x0F no access in retail or the prototype
     s8 stick[4];            // 0x10 right X, right Y, left X, left Y (GalaxyMonkey_ReadSticks_80138A24), scaled to 0..0x7F magnitude
@@ -121,7 +121,7 @@ typedef struct GalaxyPlayState {
     s32 clock;              // 0x18 time-attack clock in frames, 9000 at start, -1 when out
     s32 delay;              // 0x1C frames before the script runs (300 at reset); the play loop tests 0xF0 / 0x78
     s16 paused;             // 0x20 set by START in the play loop, cleared by the pause menu
-    s16 mode;               // 0x22 1 how-to demo, 2 NORMAL PLAY, 3 TIME ATTACK, 4 EXIT from pause (alias D_8013F442_playMode)
+    s16 mode;               // 0x22 GALAXY_MODE_* (alias D_8013F442_playMode)
     s32 joined;             // 0x24 bit 0 player 1, bit 1 player 2 (GalaxyMonkey_JoinScreen_80136744)
     s32 hiScore;            // 0x28 the high score shown in the HUD (the current mode's)
     s32 hiNormal;           // 0x2C NORMAL PLAY high score (save word 1)
@@ -173,7 +173,7 @@ typedef struct GalaxyText {
     s16 y;                  // 0x0E
     s16 time;               // 0x10 frames to type before erasing
     s16 frame;              // 0x12 characters shown = frame >> 3
-    s16 state;              // 0x14 1 typing out, -1 erasing (frame -= 4), 0 off
+    s16 state;              // 0x14 GALAXY_TEXT_*
     s16 msgClut;            // 0x16 clut at ShowMessage time
     GalaxyPopup popups[6];  // 0x18 alias D_8013FCD8_scorePopups
 } GalaxyText;
@@ -232,5 +232,39 @@ typedef struct GalaxyGameOver {
 #define GALAXY_PLAYER_STATE_RESPAWN 1
 #define GALAXY_PLAYER_STATE_FLY_IN 2
 #define GALAXY_PLAYER_STATE_PLAYING 3
+
+// Seen in RAM in Galaxy Monkey run from its title screen with the emulator's pad 1 set to an analog pad (the game reads
+// only analog pads) and pad 2 empty, button presses only (no RAM write); the game updates once per VSync here.
+// GalaxyPlayer.state OUT: player 2 read OUT on every row and the join screen drew "PRESS START BUTTON" under 2P only
+// (seen in game); player 1 read OUT until START on the title's NORMAL PLAY row (then RESPAWN) and again from the row
+// after the mode first read EXIT (below). From the code every reader takes OUT as "not in the game": the join text, the
+// ship update (skipped) and the enemies' targets; GalaxyMonkey_RespawnShip_8013AEA4 writes it when no life is left, and
+// the time-attack clock's end writes it on both players after giving each joined one a life.
+#define GALAXY_PLAYER_STATE_OUT 0
+// GalaxyPlayState.mode: the title menu writes NORMAL or TIME_ATTACK while its cursor rests on the "NORMAL PLAY" / "3
+// MINUTE TIME ATTACK" row (from the code; each row drawn bright in the shot while the mode read that value, seen in
+// game); HOWTO when the title ran the how-to demo after 601 frames with no new button press (from the code; labels
+// "LEFT STICK MOVE" / "RIGHT STICK SHOOT" in the shot, player 1 PLAYING); EXIT for 2 VSyncs from the row after the
+// pause menu's EXIT was confirmed, then the title's NORMAL again. From the code: four of the five enemy updates draw
+// their enemies at another scale in HOWTO, and each runs its moving, aiming or shooting only outside it, and the ship
+// update clamps the ship's position only outside it; the join screen shows NORMAL's high score in NORMAL and
+// TIME_ATTACK's otherwise, and after a game the main loop keeps the high score for NORMAL or TIME_ATTACK; no reader
+// compares EXIT.
+#define GALAXY_MODE_HOWTO 1
+#define GALAXY_MODE_NORMAL 2
+#define GALAXY_MODE_TIME_ATTACK 3
+#define GALAXY_MODE_EXIT 4
+// GalaxyPlayer.padFlags, from the code: MAIN_MODE_SET once libpad accepted PadSetMainMode (analog), ACT_ALIGNED once it
+// accepted PadSetActAlign; GalaxyMonkey_PollPadState_801364EC sets the pad up again until both are set. Seen in RAM:
+// both set on every row for the analog pad 1, 0 for the empty port 2.
+#define GALAXY_PAD_MAIN_MODE_SET 0x1
+#define GALAXY_PAD_ACT_ALIGNED 0x2
+// GalaxyText.state, the typewriter message: OFF from the play loop's start until "READY", which was TYPING for 100
+// VSyncs (frame 1 to 101, one character per 8) and ERASING from the row frame passed its time (100); "GO" replaced it
+// 20 VSyncs later; one message ran ERASING until frame fell to -3 and the state read OFF (seen in RAM; ERASING takes 4
+// off frame per update, from the code). The "READY" text shown typed in the shot (seen in game).
+#define GALAXY_TEXT_OFF 0
+#define GALAXY_TEXT_TYPING 1
+#define GALAXY_TEXT_ERASING (-1)
 
 #endif

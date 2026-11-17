@@ -92,7 +92,7 @@ s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self) {
     s32 x;
 
     type = D_800B4E24_roomModels[self->unkA].model->flags & 0xF;
-    if (type != 3) {
+    if (type != ROOMMODEL_TYPE_OWN_MATRIX) {
         return 0;
     }
 

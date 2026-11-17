@@ -470,7 +470,7 @@ void Ski_DrawCellShape_8011A454(s32 x, s32 z) {
 
             r = r * (D_8014039E_geomScreen << 1) / (D_8014039E_geomScreen + az);
 
-            if (a->f.flag & 0x10) {
+            if (a->f.flag & SKI_CLIP_BEHIND) {
                 break;
             }
 
