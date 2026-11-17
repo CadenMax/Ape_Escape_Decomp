@@ -237,7 +237,7 @@ void Effect_UpdateRings_8006FF48(void) {
         p->shape->radius = (p->r1 + p->r2) / 2;
         p->shape->height = r;
         p->shape->attack = p->unk4C | 1;
-        p->shape->flags = COLLSHAPE_KNOCK_AIRBORNE;
+        p->shape->flags = 0x200; // a ring only hits Spike: the class stays a number (collision.h)
         Collision_Set_80071EA4(COLLISION_RING, p->shape, 0);
     }
 }

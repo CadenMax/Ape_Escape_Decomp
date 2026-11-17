@@ -107,10 +107,11 @@ typedef struct Gadgets {
 } Gadgets;
 
 // Gadgets.vehicleFlags. From the code: Room_Enter_80031B80 sets bit 0 for a room-file section 64 (Vehicle_Init kind 1)
-// and bit 1 for a section 65 (kind 2); Vehicle_Place_8009B658 sets bit 2 for kind 1 and bit 3 for kind 2; with bit 3
-// Player_Update_800607E0 puts Spike in PLAYER_MODE_BOAT, else with bit 2 in PLAYER_MODE_TANK. Read at load (no
-// record, no input): Jungle River room 0x08 0xA (Spike in PLAYER_MODE_BOAT in a scene saved riding there),
-// Specter's Factory room 0x38 0x5 (PLAYER_MODE_TANK in a scene saved riding there), rooms 0x01, 0x0F, 0x2A and 0x37 0.
+// and bit 1 for a section 65 (kind 2); Vehicle_Place_8009B658 sets bit 2 for kind 1 and bit 3 for kind 2; when Spike
+// boards (PLAYER_FLAG_BOARD, in the normal player mode) Player_Update_800607E0 puts him in PLAYER_MODE_BOAT with bit 3,
+// else in PLAYER_MODE_TANK with bit 2 while the tank's hp is above 0. Load printouts (no record, no input): Jungle
+// River room 0x08 0xA (Spike in PLAYER_MODE_BOAT in a scene saved riding there), Specter's Factory room 0x38 0x5
+// (PLAYER_MODE_TANK in a scene saved riding there), rooms 0x01, 0x0F, 0x2A and 0x37 0.
 #define VEHICLE_FLAG_TANK_IN_ROOM 0x1
 #define VEHICLE_FLAG_BOAT_IN_ROOM 0x2
 #define VEHICLE_FLAG_TANK_PLACED 0x4

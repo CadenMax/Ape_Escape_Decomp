@@ -555,7 +555,8 @@ void SpecterLand_Room46Boss_Init_8013DF90(void) {
     D_80141880_bossCtl.bodyGone = 0;
     D_80141880_bossCtl.camReleased = 0;
     Collision_Set_80071EA4(5, (CollisionShape *)&D_801422F8_weakPoint.posX, (CollisionOwner *)&D_801422F8_weakPoint);
-    D_801422F8_weakPoint.collFlags = COLLSHAPE_FLAG_NET_SKIPS;
+    // 0x4000 stays a number: the weak point is not a net target, so nothing reads it (collision.h)
+    D_801422F8_weakPoint.collFlags = 0x4000;
     D_801422F8_weakPoint.radius = 0x50;
     D_801422F8_weakPoint.attack = 0;
     D_801422F8_weakPoint.height = 0x80;
@@ -673,7 +674,7 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
             o->state = ROOM46_SEEKER_FLYING;
             Collision_Set_80071EA4(4, (CollisionShape *)&o->pos, (CollisionOwner *)&D_80142260_bossBody);
             o->attack = 1;
-            o->collFlags = COLLSHAPE_KNOCK_AIRBORNE;
+            o->collFlags = 0x200; // a body only Spike touches: the class stays a number (collision.h)
             o->radius = 0x60;
             o->height = 0x40;
             Target_Add_8007CDE8(&o->cur);

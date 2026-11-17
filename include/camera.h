@@ -26,12 +26,12 @@ typedef struct CameraZone {
 // CameraZone.flags. Seen in RAM in four rooms with Spike placed by hand into and out of zones (the zone search tests
 // his position 0x80 above his feet, from the code), cookies held at 5 by hand, no input, camera not held: Dinosaur
 // Valley room 0x05 (he went into PLAYER_STATE_DEATH 0x22 / 0x23 where he was placed, cookies held, cause not told
-// apart, and the room restarted), Specter's Factory room 0x3C (placed above an orange floor: PLAYER_STATE_HURT, then
-// thrown up and down, PLAYER_STATE_LAUNCHED, cause not told apart), The Great Wall room 0x29 (he fell, landed and
-// stood; after the second drop PLAYER_STATE_LAND_HURT 0x4B, cut at the end) and Raining Lake room 0x02 (he fell into
-// water twice, PLAYER_STATE_SWIM_STILL; after the placement back, jump states 8 / 9 with no button, cause not told
-// apart). Every entry and leaving below was made by a placement unless it says otherwise. Bits 8-9 (from the code
-// Camera_FindZone_8004BDB8 skips a zone whose bits 8, 9 and 15 read 1, 0 and 1) stay numbers.
+// apart, and the room restarted), Specter's Factory room 0x3C (placed above an orange floor: PLAYER_STATE_HURT twice
+// and PLAYER_STATE_LAUNCHED three times, thrown up and down, cause not told apart), The Great Wall room 0x29 (he
+// fell, landed and stood; after the second drop PLAYER_STATE_LAND_HURT 0x4B, cut at the end) and Raining Lake room
+// 0x02 (he fell into water twice, PLAYER_STATE_SWIM_STILL; after the placement back, jump states 8 / 9 with no button,
+// cause not told apart). Every entry and leaving below was made by a placement unless it says otherwise. Bits 8-9
+// (from the code Camera_FindZone_8004BDB8 skips a zone whose bits 8, 9 and 15 read 1, 0 and 1) stay numbers.
 #define CAMZONE_CAMERA_MASK 0xF         // the camera actor the zone runs, 0 = none (from the code)
 #define CAMZONE_MODE_MASK 0x6000        // bits 13-14, the zone's mode (from the code)
 #define CAMZONE_MODE_ON_ENTRY 0x0000    // a camera actor made each time Spike enters (it becomes the view's script
@@ -57,8 +57,8 @@ typedef struct CameraZone {
 #define CAMZONE_MODE_OFF 0x6000         // never found by the zone search (from the code): room 0x29's zone 0 read
                                         // 0x6000 and the zone in use read none on all 280 rows Spike was inside it
 #define CAMZONE_FLAG_ENTERED 0x8000     // set the first time Spike enters, kept after he leaves: from the entry
-                                        // row in rooms 0x3C, 0x05 and 0x02 (0x4000 -> 0xC000); cleared again by
-                                        // room 0x05's restart
+                                        // row in rooms 0x3C, 0x05 and 0x02 (room 0x02's zone 0x4000 -> 0xC000);
+                                        // clear again after room 0x05's restart (the room's zones reloaded)
 
 // A camera script list entry (0x28 bytes). A script's address is the list's
 // base plus `offset` (Camera_SetScript_8004BAF8).

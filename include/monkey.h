@@ -143,29 +143,35 @@
 // 0x2: on such an edge the move actions (MonkeyAct_MoveCalm, _MoveAlert, _Dash, _DashBrake) add the velocity's y to
 // the monkey's y, Monkey_ReachedDest_8003518C measures the distance in 3D (destDist3D), Monkey_Think_800412D0 takes
 // its y from the edge (Monkey_EdgeY_80040D1C) instead of the ground, and Monkey_Init_8003A434 /
-// MonkeyAct_InPlace_8003DC9C do not put it on the ground (from the code; not watched in the running game).
+// MonkeyAct_InPlace_8003DC9C do not put it on the ground, and Monkey_UpdateDest_80035494 measures a climbing
+// monkey's distance from 0xC8 above it (from the code; not watched in the running game).
 #define MONKEY_EDGE_3D 0x2
-// 0x8000: when a hit or knock-down action ends on such an edge the monkey falls (Monkey_StartFall_80035D38), and on it
-// any action can take an attack hit or a type-3 body's touch (from the code). Seen in RAM in Dexter's Island room 0x1A,
+// 0x8000: when a hit or knock-down action ends on such an edge the monkey falls (Monkey_StartFall_80035D38); on it an
+// attack hit skips the on-zako, action 0x1A / 0x35 / 9 and swimming tests (the action's own hit response still
+// applies) and a type-3 body's touch counts in any action (from the code). Seen in RAM in Dexter's Island room 0x1A,
 // with the Stun Club put in Spike's hand by hand, Spike placed by hand 150 beside a calm monkey on such an edge (facing
 // written by hand toward it) and the right stick held up 4 VSyncs, twice: the first swing's hit took its hp 1000 -> 600
 // (action 5), then action 0x25, then the fall action 0x2F for 31 VSyncs, 1,142 down in y with no x or z change, then
 // the landing action 0x30 for 56. Spike fell from both placements; after the second he read PLAYER_STATE_SLIDE_FORWARD
 // for 47 VSyncs, state 0x30 for 6 and PLAYER_STATE_KNOCKED_BACK for 42, with no input, causes not told apart.
 #define MONKEY_EDGE_FALL_OFF 0x8000
-// 0x80000: an attack contact (Monkey.hitKind 0xB) is not taken as a hit on such an edge (from the code). Seen in RAM in
-// TV Tower room 0x3F: three Stun Club swings set up as above at a monkey on such an edge each read hitKind 0xB for 2
-// VSyncs; its hp stayed 1000 and no hit action started.
+// 0x80000: Monkey_Think_800412D0's hit branch does not take an attack contact (Monkey.hitKind 0xB) on such an edge;
+// the fly hit, tested before it, still does (from the code). Seen in RAM in TV Tower room 0x3F: three Stun Club swings
+// set up as above at a monkey on such an edge each read hitKind 0xB for 2 VSyncs; its hp stayed 1000 and no hit action
+// started, where from the code its action (0x34), node and hitCooldown 0 would have let the hit through; Spike was
+// never hurt.
 #define MONKEY_EDGE_IGNORE_ATTACKS 0x80000
 // 0x2000000: on such an edge Monkey_Init_8003A434 and Monkey_SetEdge_8003B694 give the monkey's shape
 // COLLSHAPE_FLAG_NET_SKIPS as well as COLLSHAPE_FLAG_PUSHES_PLAYER, so the Time Net passes it by (from the code). Seen
 // in RAM in room 0x3F, with the Time Net put in Spike's hand by hand and Spike placed by hand 150 beside the monkey
 // (facing written by hand, the right stick held up 14 VSyncs, three times 30 VSyncs apart): collFlags read 0xC000 on
 // every row, two swings ran (the third placement came during the second), no contact and no capture; in room 0x42 a
-// monkey on an edge without the bit (collFlags 0x8000) was caught by the first swing set up the same way, Spike's state
-// 0x80 lasting 96 VSyncs with the stick held for 14 of them. In another room-0x3F run set up the same way Spike went
-// into PLAYER_STATE_DEATH 4 VSyncs after the first placement (then PLAYER_STATE_DEATH_END) and no swing ran, cause not
-// told apart.
+// monkey on an edge without the bit (collFlags 0x8000; like the room-0x3F monkey, in its node animation) was caught by
+// the first swing set up the same way, Spike's state 0x80 lasting 96 VSyncs; all three placements and their 14-VSync
+// stick holds fell inside it, the second and third during the capture. The room-0x3F edge also had bits 0x80000, 0x2000
+// and 0x4000000, none read on the net's path (from the code). In another room-0x3F run set up the same way Spike went
+// into PLAYER_STATE_DEATH 4 VSyncs after the first placement, then PLAYER_STATE_DEATH_END to the end of the record,
+// and no swing ran, cause not told apart.
 #define MONKEY_EDGE_NET_SKIPS 0x2000000
 
 // MonkeyNode.flags bits (docs/monkeys.md, "Route graph nodes"); Monkey_EnterNode_80040DB0 acts on most of them when a
@@ -190,7 +196,7 @@
 #define MONKEY_NODE_SPEED_BURST 0x1000
 // 0x2000: after a fall the monkey rejoins the graph at the nearest such node (MonkeyAct_AfterFall_8004004C, from the
 // code). Seen in RAM after the room 0x1A fall above: its next node became the nearest of the room's 20 such nodes
-// (about 170 away) as it took action 8.
+// (about 180 away from where it landed) as it took action 8.
 #define MONKEY_NODE_FALL_REENTRY 0x2000
 // 0x4000, 0x20000, 0x40000: arriving sends Zako_SignalBySpawn_80052CC0(param, ZAKO_SIGNAL_MONKEY_ENTER_NODE),
 // Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_TRIGGER, param) and (MECHANISM_SIGNAL_SHAKE, param) (from the code).

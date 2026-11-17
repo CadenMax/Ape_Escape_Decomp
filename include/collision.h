@@ -39,16 +39,23 @@ typedef struct CollisionShape {
     s16 floorObj;           // 0x34 room object under it (Collision_FindObjUnder_80079328); -1 each frame for types 1/2
 } CollisionShape;
 
-// CollisionShape.flags, from the code only (not watched in the running game). The low byte is a row of
-// D_800AF410_knockbackTable for a zako the shape knocks back (Zako_ApplyKnockback_8005242C: Zako.kbIndex), a number.
-#define COLLSHAPE_KNOCK_MASK 0x3F00         // the knock-back class Zako_ApplyKnockback_8005242C tests
+// CollisionShape.flags, from the code only (not watched in the running game). The class and the low byte are read
+// from the shape that hit: by Zako_ApplyKnockback_8005242C for a hit zako (the low byte a row of
+// D_800AF410_knockbackTable, Zako.kbIndex) and by Player_HandleContact_80067028 for Spike (the low byte a row of
+// D_800B0330_contactKnockback; in the normal player mode class 0x100 gives PLAYER_STATE_STAGGER or _KNOCKED_BACK, 0x400
+// PLAYER_STATE_LAUNCHED, any other class, 0x200 included, PLAYER_STATE_HURT; swimming, 0x100 and the others give
+// PLAYER_STATE_SWIM_HURT). The names are used on shapes that can hit a zako; on Spike's own shape (nothing reads
+// its class), the rings and the type-4 / type-5 bodies only Spike touches the class stays a number, and so does bit 14
+// on a body that is not a COLLISION_NET_TARGET (nothing reads it there).
+#define COLLSHAPE_KNOCK_MASK 0x3F00         // the knock-back class both readers test
 #define COLLSHAPE_KNOCK_AIRBORNE 0x0200     // the hit zako gets ZAKO_KB_AIRBORNE (any other class: kbMode 5, the
                                             // slide), when no knock-back is forced (kbForce, zakoCtl.kbMode)
 #define COLLSHAPE_FLAG_NET_SKIPS 0x4000     // on a COLLISION_NET_TARGET body: Collision_UpdateAttack_800780E8 lets a
                                             // COLLISION_NET attack pass it by
 #define COLLSHAPE_FLAG_PUSHES_PLAYER 0x8000 // Collision_PushBodies_8007780C moves a COLLISION_PLAYER or
-                                            // COLLISION_RC_CAR body it overlaps; Collision_Set_80071EA4 sets it on
-                                            // every COLLISION_NET_TARGET body
+                                            // COLLISION_RC_CAR body a type-3, -4 or -5 body with it overlaps
+                                            // (without it the body itself is moved back); Collision_Set_80071EA4
+                                            // sets it on every COLLISION_NET_TARGET body
 
 // The head of an object that keeps one hit sphere near the player (the twin AddHitSphere functions of the boss
 // overlays: TVTower_AddAttackShape_8013D3EC, FinalGet_AddHitSphere_8013D1FC, SpecterLand_Room56Boss_AddHitSphere_8013D33C,

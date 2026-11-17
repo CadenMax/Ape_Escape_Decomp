@@ -828,7 +828,8 @@ void ZakoAI_Type4F_Init_8013EA8C(Zako *z) {
 
     z->shadowSize = 0x64;
     z->attack = 0x800;
-    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_FLAG_NET_SKIPS | 0x101;
+    // bit 14 stays a number: this zako is not a net target, so nothing reads it (collision.h)
+    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4101;
     z->kbForce = 4;
     z->kbIndex = 2;
     z->radius = 0x50;

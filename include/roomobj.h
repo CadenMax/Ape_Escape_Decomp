@@ -1819,7 +1819,8 @@ extern s16 D_800AFB04_poweredRideFlag;
 // hand, no input, camera not held, never hurt): each run began once he stood on it after a placement; its mode read 2
 // for 202 and then 200 VSyncs, in which it moved 1,120 in y
 // (up, then back down; each move began 23 and 22 VSyncs into the run and ended 19 before its end), and 1 while it
-// stood at either end; it never moved on a row after a mode-1 row (seen in RAM).
+// stood at either end; it never moved on a row after a mode-1 row (seen in RAM). That shows its handler not running in
+// mode 1; that the links still run there is from the code (the record does not show its links).
 #define ROOMOBJ_MODE_LINKS_ONLY 1
 #define ROOMOBJ_MODE_OFF 3
 #define ROOMOBJ_MODE_RUN 2     // runs its kind handler and links; code-proof: every mode other than 1 and 3 does (RoomObjs_Update_80088B98), and 60 sites set it when the object should act; the step platform above moved only in it (seen in RAM)

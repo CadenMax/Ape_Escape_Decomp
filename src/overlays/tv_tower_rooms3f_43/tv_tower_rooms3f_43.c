@@ -712,7 +712,7 @@ s32 Mechanism_CountModels_8013DD64(Unk8013DD64_Obj *obj) {
 
 // Mechanism fields as Mechanism_CamZonesPersistentInit_8013DE4C uses them:
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold
-//   unkA (threshold): count at which the camera zones are made persistent
+//   unkA (threshold): count at which every camera zone is set to CAMZONE_MODE_OFF
 // Mechanism fields as Mechanism_CamZonesPersistentInit_8013DE4C uses them:
 //   unk16 (count)
 s32 Mechanism_CamZonesPersistentInit_8013DE4C(Mechanism *g) {
@@ -738,7 +738,7 @@ s32 Mechanism_CamZonesPersistentInit_8013DE4C(Mechanism *g) {
 // Mechanism fields as Mechanism_CamZonesPersistentUpdate_8013DEB4 uses them:
 //   state: 0 waiting, 1 count reached, 2 done
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold
-//   unkA (threshold): count at which the camera zones are made persistent
+//   unkA (threshold): count at which every camera zone is set to CAMZONE_MODE_OFF
 s32 Mechanism_CamZonesPersistentUpdate_8013DEB4(Mechanism *p) {
     Mechanism *e;
 

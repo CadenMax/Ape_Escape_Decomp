@@ -854,7 +854,8 @@ void ZakoAI_Type1D_InitStats_8013E834(Zako *obj) {
     obj->shadowSize = 50;
     obj->turnSpeed = 91;
     obj->radius = 50;
-    obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_AIRBORNE | 4;
+    // class 0x200 stays a number on a body only Spike touches (collision.h)
+    obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x204;
     obj->attack = 0x600;
     obj->height = 60;
     obj->flags.w &= ~0x10000;
