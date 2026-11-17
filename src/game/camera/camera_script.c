@@ -592,13 +592,13 @@ void CameraScript_Run_8004C338(CameraActor *o) {
         case 20:
         case 25:
             mode8Dur = *pc;
-            o->mode = 8;
+            o->mode = CAMERA_SCRIPT_MODE_QUARTER_FOLLOW;
             o->duration = mode8Dur;
             o->timer = mode8Dur;
             pc++;
 
             if (op != 20) {
-                o->mode = 9;
+                o->mode = CAMERA_SCRIPT_MODE_FIXED_EYE;
             }
 
             o->eye.vx = *pc++;
@@ -664,7 +664,7 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
         b.vy += o->vel.vy;
         o->dist += o->vel.vx;
         break;
-    case 8:
+    case CAMERA_SCRIPT_MODE_QUARTER_FOLLOW:
         h = b.vy + 0x80;
         a.vx = D_800EC2A0_player.posX - b.vx;
         a.vy = D_800EC2A0_player.posY - h;
@@ -676,7 +676,7 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
         a.vy = b.vy + (a.vy + o->lookDir.vy) / 2;
         a.vz = b.vz + (a.vz + o->lookDir.vz) / 2;
         break;
-    case 9:
+    case CAMERA_SCRIPT_MODE_FIXED_EYE:
         h = b.vy + 0x80;
         a.vx = D_800EC2A0_player.posX - b.vx;
         a.vy = D_800EC2A0_player.posY - h;

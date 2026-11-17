@@ -148,7 +148,7 @@ typedef struct Room46BossSeeker {
     Room46BossAnimRange *anims; // 0x7C written by BindModel
     u8 pad80[2];                // 0x80 no access in retail or the prototype
     u8 delay;               // 0x82 frames before it appears (slot * 0x20)
-    u8 mode;                // 0x83 0 homes, 1 aims, 2 dashes, 3 slows down (back to 1), 4 weaves (SeekerSpawn type)
+    u8 mode;                // 0x83 ROOM46_SEEKER_MODE_* (SeekerSpawn's type, then SeekersUpdate's)
     u8 state;               // 0x84 ROOM46_SEEKER_*
     u8 timer;               // 0x85 frames alive
     u16 limit;              // 0x86 explodes after this many frames (0xFFFF, 0xF0 once near Spike)
@@ -225,7 +225,8 @@ extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
 // one function each state runs. The others stay numbers.
 #define ROOM46_BOSS_STATE_IDLE 0x01     // SpecterLand_Room46Boss_ToIdle_8013EE74's only value
 #define ROOM46_BOSS_STATE_MISSILES 0x04 // the only caller of SpecterLand_Room46Boss_MissileFire_8013F5A8 (the pods fire)
-#define ROOM46_BOSS_STATE_SEEKERS 0x08  // the only caller of SpecterLand_Room46Boss_SeekerSpawn_8013E1D0 (rockets curve onto Spike)
+#define ROOM46_BOSS_STATE_SEEKERS 0x08  // the only caller of SpecterLand_Room46Boss_SeekerSpawn_8013E1D0 (the seekers:
+                                        // small purple shapes low over the arena near Spike, seen in game)
 #define ROOM46_BOSS_STATE_DEFEATED 0x19 // hp 0: it blows up and the outro follows
 
 
@@ -245,5 +246,24 @@ extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
                                      // timeout or the z limit, not told apart
 #define ROOM46_SEEKER_KNOCKED_AWAY 4 // 62 VSyncs from the row a club hit took its hp from 2 to 1 (twice), then
                                      // ROOM46_SEEKER_FLYING (seen in RAM)
+
+// Room46BossSeeker.mode, how a flying seeker steers, seen in RAM in the same fight set up the same way (story byte 8
+// written 2 by hand, Spike placed into the door zone and then 140 above the arena floor, the Stun Club put in his
+// hand by a RAM write, Spike placed by hand 150 from the first flying seeker in x with his facing written and a swing
+// pressed, 21 times (9 swings started, 3 hits), cookies held at 5 by hand; no defeat; Spike knocked down four times,
+// what hit him not told apart).
+// Speeds are the x / z length of vel; "toward Spike" = vel within 45 degrees of the direction to him, while he was
+// moved by hand. The value stays in a slot while it is ROOM46_SEEKER_FREE.
+#define ROOM46_SEEKER_MODE_HOMING 0  // up to 32-37, toward Spike on 256 of 368 and 139 of 256 rows: one seeker from
+                                     // its launch (370 VSyncs), two after a club hit (from the code mode 0 or 1 is
+                                     // picked there)
+#define ROOM46_SEEKER_MODE_CREEP 1   // slow: at most 22, 5-6 at its end, toward Spike on 31-32 of 32-34 rows; 32-34
+                                     // VSyncs, then ROOM46_SEEKER_MODE_DASH (four times)
+#define ROOM46_SEEKER_MODE_DASH 2    // 49, toward Spike, for 2 VSyncs (one update, four times), then
+                                     // ROOM46_SEEKER_MODE_BRAKE (from the code when near Spike or after 31 updates)
+#define ROOM46_SEEKER_MODE_BRAKE 3   // from 49 down to 24-29: 20 VSyncs (twice, then ROOM46_SEEKER_MODE_CREEP); two
+                                     // more cut at 16, by a club hit and by ROOM46_SEEKER_EXPLODING
+#define ROOM46_SEEKER_MODE_DRIFT 4   // up to 64, never toward Spike: two seekers from their launch moved 3,045 and
+                                     // 2,568 in +z and 1,236 and 1,920 in -x (361 and 422 VSyncs)
 
 #endif

@@ -46,7 +46,7 @@ typedef struct TVBossActor {
     SVECTOR dir;            // 0x60 facing ((0x1000, 0, 0) at Init); .vy = sin(pitch)
     u8 pad68[8];            // 0x68 no access in retail or the prototype
     u8 unk70;               // 0x70 never read or stored by name: the word test (word & 0xFF00FF00) != 0x900 (state 9 with turning 0 skips the turn) masks this byte out
-    u8 state;               // 0x71 docs/tv-tower.md "States" (0 landed ... 23 exploding)
+    u8 state;               // 0x71 TVBOSS_STATE_*; docs/tv-tower.md "States" (0 landed ... 23 exploding)
     u8 divePoint;           // 0x72 index into D_80143AC4_divePoints picked for the dive (state 9 -> 10)
     u8 turning;             // 0x73 1 while still turning toward lookAt; cleared once dir is within 2 * turnRate of it
     TVBossAnimRange *anims; // 0x74 anim table written by BindActorModel
@@ -186,7 +186,7 @@ typedef struct TVBossDrone {
     u8 pad80[2];            // 0x80 no access in retail or the prototype
     u8 bouncing;            // 0x82 mode 1: set once z drops below 0xA8C (or vel.pad is 1); from then it also bounces inside x +-0x600, z -0x200..0xA00
     u8 mode;                // 0x83 0 homes on Spike (the first drone), 1 circles then bounces
-    u8 state;               // 0x84 0 free, 1 launched, 2 flying, 3 bursting, 4 knocked away
+    u8 state;               // 0x84 TVBOSS_DRONE_*
     u8 timer;               // 0x85 frames since launch (compared with limit), then frames into the burst (state 3 ends at 8)
     u8 limit;               // 0x86 bursts after this many frames (0xFF, 0xF0)
     u8 delay;               // 0x87 frames before it appears (i * 30)
@@ -253,5 +253,53 @@ extern void TVTower_Boss_Start_80140760(void);
 #define TVBOSS_STATE_RETREAT 0x0F   // TVTower_Boss_StartRetreat_80140A18: up and back to the far end of the deck
 #define TVBOSS_STATE_DESCEND 0x10   // straight down to the floor
 #define TVBOSS_STATE_EXPLODE 0x17   // the boss model is gone (D_801437A8_explodeRings)
+
+// More TVBossActor.state values, seen in the fight with no intro: story byte 0 written 2 by hand before the door from
+// room 0x42 (the fight starts on arrival), Spike placed into the door zone and then 100 above the deck, cookies held at
+// 5 by hand, the camera not held; no defeat. In one of the two runs the boss's hp was written 4 by hand 20 VSyncs after
+// arrival (from the code dives come only below 5 hp), the Stun Club put in Spike's hand by a RAM write, and he was
+// placed by hand 1,400 in front of the landed boss, or 150 from a flying drone, with his facing written and a swing
+// pressed (41 times, 34 swings started). Spike was knocked down three times in each run, while missiles or drones flew;
+// what hit him was not told apart. 4 (40 VSyncs before the takeoff, from the code waiting for its animation) and 11 (12
+// VSyncs before the hover, x and z unchanged; its turn is from the code) stay numbers, and so do 21-22 (not reached).
+#define TVBOSS_STATE_LANDED 0x00        // on the deck at (0, -4096, 5120): 20-21 VSyncs as the fight starts (then
+                                        // TVBOSS_STATE_TAKEOFF) and 160 after TVBOSS_STATE_DESCEND (then
+                                        // TVBOSS_STATE_GROUND_ATTACK); the machine at the far end of the deck
+                                        // (seen in game)
+#define TVBOSS_STATE_GROUND_ATTACK 0x02 // still on the deck: two charge-ups, each followed by the drones (attack 0)
+                                        // or the ground waves (attack 1): 638 VSyncs (waves twice) and 1,358
+                                        // (drones twice); a glow at its front, then white-orange flame shapes sliding
+                                        // along the deck toward Spike or pink-topped cyan saucer shapes round him
+                                        // (seen in game)
+#define TVBOSS_STATE_EXPOSED 0x03       // still on the deck with a green hexagon at its front (seen in game): 504
+                                        // VSyncs at hp 6; at hp 4 (written by hand) 150 until a club swing's hit
+                                        // took its hp to 3, the row TVBOSS_STATE_HIT began (four swings before it
+                                        // took nothing)
+#define TVBOSS_STATE_DIVE_APPROACH 0x0A // once (hp 4, written by hand): from the orbit to (0, -6144, -2952), 1,452
+                                        // past Spike along -z, as high as y -6591, in 144 VSyncs (seen in RAM)
+#define TVBOSS_STATE_DIVE_HOVER 0x0C    // once: x and z unchanged at (0, -3016) for 156 VSyncs while it sank 616
+                                        // (seen in RAM)
+#define TVBOSS_STATE_DIVE 0x0D          // once: down 814 and 1,516 in +z, to Spike's x and z, in 76 VSyncs
+                                        // (seen in RAM); the machine low over Spike in the shots (seen in game)
+#define TVBOSS_STATE_DROP_BOMB 0x0E     // once: 2 VSyncs at y -4696, 600 above the deck; the bomb read
+                                        // TVBOSS_BOMB_STATE_FALL from the first of them (seen in RAM; from the
+                                        // code TVTower_Boss_DropBomb), then TVBOSS_STATE_RETREAT
+#define TVBOSS_STATE_HIT 0x14           // once: 46 VSyncs from the row the club hit took its hp from 4 to 3 (hp
+                                        // written by hand), pushed 743 in +z and up 176 (seen in RAM); an
+                                        // orange-white flash at its front, then a large pink-white burst with the
+                                        // machine tilted (seen in game); then TVBOSS_STATE_TAKEOFF
+
+// TVBossDrone.state, seen in the same run (the drones' attack came twice; each time all four came out): drone 0 left
+// TVBOSS_DRONE_APPEARING on the next row, drones 1-3 after 61 / 121 / 181 VSyncs (their delays, from the code).
+#define TVBOSS_DRONE_FREE 0
+#define TVBOSS_DRONE_APPEARING 1
+#define TVBOSS_DRONE_FLYING 2           // pink-topped cyan saucer shapes over the deck round Spike (seen in game)
+#define TVBOSS_DRONE_BURSTING 3         // 15-16 VSyncs, then TVBOSS_DRONE_FREE (seen in RAM), eight times: four from
+                                        // the row a club hit took a drone's hp from 1 to 0 (a white and blue flash
+                                        // in the shot during one), four with hp 2 (from the code a timeout or the
+                                        // drone's hit shape touching Spike, not told apart; three came one or two
+                                        // rows after Spike was knocked down)
+#define TVBOSS_DRONE_KNOCKED_AWAY 4     // 37-38 VSyncs from the row a club hit took a drone's hp from 2 to 1 (four
+                                        // times), then TVBOSS_DRONE_FLYING (seen in RAM)
 
 #endif

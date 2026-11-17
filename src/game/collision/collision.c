@@ -886,7 +886,7 @@ s32 Collision_MoveVertical_80072E2C(CollisionShape *shape, s32 ownerType, s32 pu
                 surface = groundInfo->shape & 0xFF;
             }
 
-            if (shape->contact != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0xE0 &&
+            if (shape->contact != 0 && (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != 0xE0 &&
                 D_800EC2A0_player.state != PLAYER_STATE_DEATH_END && D_800EC2A0_player.state != PLAYER_STATE_DROWN_END &&
                 D_800EC2A0_player.state != PLAYER_STATE_PIT_FALL && surface != 0x24 && surface != 0x25 &&
                 D_800EC410_game.room != ROOM_BUILDC2) {
@@ -2687,7 +2687,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
             dist = Vec_Length_80046638(d->vx, 0, d->vz);
             h = obj->height;
             // sh is overwritten unread below; the store shapes register use, needed for the byte match
-            if ((sh = node->type) == 1 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x80) {
+            if ((sh = node->type) == 1 && (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_COVER) {
                 h = h / 3;
             }
 
@@ -3146,7 +3146,7 @@ s32 Collision_FindObjUnder_80079328(FindPos *pos, s16 mode) {
     s32 k;
 
     if (mode == 1) {
-        if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xE0) {
+        if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0xE0) {
             return 0;
         }
 

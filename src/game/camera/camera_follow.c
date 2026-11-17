@@ -437,7 +437,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
             dist = D_800E6990_cameraCtl.distOverride;
         }
 
-        if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x80) {
+        if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_COVER) {
             ofsB = -0xDC;
             dist = 0x26C;
         }
@@ -516,7 +516,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         }
     }
 
-    if (cam->recenterTimer != 0 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x80) {
+    if (cam->recenterTimer != 0 && (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != PLAYER_CLASS_COVER) {
         cam->dist += dist - 0x80;
         cam->dist /= 2;
     } else if (D_800EC410_game.playerMode == PLAYER_MODE_IDLE_ANIM) {
@@ -624,8 +624,10 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     if (flg == 0) {
         s16 e = sc->posY - cam->lastPosY;
         if (e != 0 && abs(e) < 0x60 &&
-            ((D_800EC2A0_player.stateFlags & 0xF0) == 0x20 || (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 ||
-             (D_800EC2A0_player.stateFlags & 0xF0) == 0xA0 || D_800EC2A0_player.state == PLAYER_STATE_PUSHED)) {
+            ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_WALK ||
+             (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_RUN ||
+             (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_SLIDE ||
+             D_800EC2A0_player.state == PLAYER_STATE_PUSHED)) {
             if (sc->focusDirDot > 0 && e < 0) {
                 e = -e * 4;
             }
@@ -660,11 +662,11 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         m = dz;
     }
 
-    if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x50 && (r = sc->moveY) > 0) {
+    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0x50 && (r = sc->moveY) > 0) {
         sc->atTargetY += r << 6;
     }
 
-    if (sc->screenY > 0xE0 && sc->moveY > 0x20 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x40 && sc->focusDirDot < 0) {
+    if (sc->screenY > 0xE0 && sc->moveY > 0x20 && (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != PLAYER_CLASS_JUMP && sc->focusDirDot < 0) {
         cam->dist = cam->dist * 7 / 8;
         if (cam->dist < 0x200) {
             cam->dist = 0x200;
@@ -717,7 +719,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         sc->eyeTargetZ += sc->moveZ * 3 / 2;
     }
 
-    if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x50 && (r = sc->moveY) > 0) {
+    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0x50 && (r = sc->moveY) > 0) {
         sc->eyeTargetY -= r << 6;
     }
 
@@ -739,13 +741,13 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
     cam->at.vx = ((s16)sc->atTargetX + cam->at.vx * 31) / 32;
     cam->at.vz = ((s16)sc->atTargetZ + cam->at.vz * 31) / 32;
 
-    if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40) {
+    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_JUMP) {
         cam->at.vy = ((s16)sc->atTargetY + cam->at.vy * 31) / 32;
     } else {
         cam->at.vy = ((s16)sc->atTargetY + cam->at.vy * 15) / 16;
     }
 
-    if (sc->screenY < ((D_800EC2A0_player.stateFlags & 0xF0) == 0x50 ? 0x30 : 0x20)) {
+    if (sc->screenY < ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0x50 ? 0x30 : 0x20)) {
         if (sc->moveY < 0) {
             cam->atNudgeY = sc->moveY - 8;
         }
@@ -772,7 +774,7 @@ void Camera_FollowStep_80049614(CameraActor *cam, s32 mode) {
         cam->eye.vx = ((s16)sc->eyeTargetX + cam->eye.vx) / 2;
         cam->eye.vz = ((s16)sc->eyeTargetZ + cam->eye.vz) / 2;
 
-        if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40) {
+        if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_JUMP) {
             cam->eye.vy = ((s16)sc->eyeTargetY + cam->eye.vy * 63) / 64;
         } else {
             cam->eye.vy = ((s16)sc->eyeTargetY + cam->eye.vy * 31) / 32;
@@ -934,7 +936,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
 
     yOfs = 0;
 
-    if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x80) {
+    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_COVER) {
         yOfs = 0x50;
     }
 

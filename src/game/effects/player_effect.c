@@ -611,7 +611,7 @@ void Player_UpdateWaterEffects_8006BA8C(void) {
         flag2 = (D_800EC2A0_player.moveX != 0) | (D_800EC2A0_player.moveZ != 0);
 
         if (D_800EC2A0_player.posY - 0x100 < D_800EC2A0_player.waterY && D_800EC2A0_player.waterY < D_800EC2A0_player.posY - 0x40) {
-            if ((D_800EC2A0_player.stateFlags & 0xF0) == 0x40 && D_800EC2A0_player.moveY < 0 && D_800BAE38_playerEffect.dripTimer == 0 &&
+            if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_JUMP && D_800EC2A0_player.moveY < 0 && D_800BAE38_playerEffect.dripTimer == 0 &&
                 D_800EC2A0_player.posY - D_800EC2A0_player.waterY < 0xC8) {
                 Player_SplashOut_8006B9B0();
             }

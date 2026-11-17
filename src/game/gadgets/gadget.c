@@ -676,7 +676,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         }
         break;
     case GADGET_RC_CAR:
-        if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xC0 && b == a) {
+        if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != PLAYER_CLASS_SWIM && b == a) {
             RCCar_Spawn_80099440(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
             Camera_AimAtRCCar_8004AA44();
             Sound_PlaySE_800878D0(0x2E);

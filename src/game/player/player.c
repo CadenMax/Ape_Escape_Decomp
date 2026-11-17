@@ -1053,7 +1053,7 @@ void Player_Update_800607E0(void) {
                 if (surface >= 6) {
                     Player_LimitVelChangeXZ_800669FC(0);
 
-                    if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xA0) {
+                    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != PLAYER_CLASS_SLIDE) {
                         Player_StartSlide_80066900(&sv10);
                     }
 
@@ -1080,8 +1080,8 @@ void Player_Update_800607E0(void) {
                 }
 
                 if ((D_800EC2A0_player.flags & PLAYER_FLAG_LANDED) || D_800EC2A0_player.surface == -1) {
-                    s32 t = D_800EC2A0_player.stateFlags & 0xF0;
-                    if (t != 0xA0 && t != 0xC0) {
+                    s32 t = D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK;
+                    if (t != PLAYER_CLASS_SLIDE && t != PLAYER_CLASS_SWIM) {
                         lim = D_800AF040_surfaceGrip[surface].slideSlope;
                         if (lim < abs(D_800EC2A0_player.slopeX) || lim < abs(D_800EC2A0_player.slopeZ)) {
                             Player_StartSlide_80066900(&sv10);
@@ -1093,14 +1093,15 @@ void Player_Update_800607E0(void) {
                     if (Player_LimitVelChangeXZ_800669FC(D_800AF040_surfaceGrip[surface].maxDeltaSettled)) {
                         D_800EC2A0_player.velSettled = 0;
 
-                        if (surface == 5 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x30 && (D_800EC410_game.frame & 0x20)) {
+                        if (surface == 5 && (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_RUN && (D_800EC410_game.frame & 0x20)) {
                             Sound_PlaySE_800878D0(0x83);
                         }
                     }
                 } else {
                     Player_SpawnPuff_8006B76C();
 
-                    if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xA0 && D_800EC2A0_player.moveY < 0) {
+                    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_SLIDE &&
+                        D_800EC2A0_player.moveY < 0) {
                         D_800EC2A0_player.prevVelX = D_800EC2A0_player.velX >> 1;
                         D_800EC2A0_player.prevVelZ = D_800EC2A0_player.velZ >> 1;
                     }
@@ -1159,7 +1160,7 @@ void Player_Update_800607E0(void) {
                 break;
             }
         }
-    } else if ((D_800EC2A0_player.stateFlags & 0xF0) != 0xE0) {
+    } else if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != 0xE0) {
         Player_SetState_80064268(PLAYER_STATE_DEATH);
         PlayerAct_DeathInWater_800660F4();
         Cd_PlayXA_80011F6C((D_800EC410_game.frame & 1) ? 0xD : 0xF);
@@ -1185,7 +1186,7 @@ L62CC8:
     }
 
     if (D_800EC2A0_player.envMapDraw != 0) {
-        D_800EC2A0_player.stateFlags &= 0xF0;
+        D_800EC2A0_player.stateFlags &= PLAYER_CLASS_MASK;
     }
 
     v = sc->states[D_800EC2A0_player.state & 0x7F].flags.b[0];
@@ -1446,7 +1447,7 @@ void Player_Draw_80063688(void) {
     }
 
     p = &D_800EC2A0_player;
-    if ((p->stateFlags & 0xF0) == 0x20 || p->blendTimer == 0xFFFF) {
+    if ((p->stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_WALK || p->blendTimer == 0xFFFF) {
         p->blendFrame = p->animFrame + 1;
         Anim_BlendFrames_80014FC0((SkinnedModel *)p, p->animFrame, p->blendFrame, p->animFrac);
     } else if (p->blendTimer == 0xFFFE) {
@@ -1650,7 +1651,7 @@ void Player_TryLedgeGrab_80063F24(void) {
         return;
     }
 
-    if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xC0) {
+    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_SWIM) {
         return;
     }
 
@@ -2570,8 +2571,8 @@ unsigned int PlayerCond_RightFlickAny_80065840(void) {
 }
 
 s32 PlayerCond_EnterWater_80065850(void) {
-    if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xC0 ||
-        (D_800EC2A0_player.stateFlags & 0xF0) == 0xE0)
+    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_SWIM ||
+        (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0xE0)
         return 0;
 
     if ((D_800EC2A0_player.area >> 12) == 1 && !(D_800EC2A0_player.area & 15)) {
@@ -2701,7 +2702,7 @@ s32 PlayerCond_NoCookies_80065B80(void) {
     ret = 0;
 
     if (D_800EC2A0_player.cookies <= 0) {
-        ret = ret < ((D_800EC2A0_player.stateFlags & 0xF0) ^ 0xE0);
+        ret = ret < ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) ^ 0xE0);
     }
 
     return ret;
@@ -3358,7 +3359,7 @@ s32 Player_HandleContact_80067028(void) {
         return 0;
     }
 
-    if ((D_800EC2A0_player.stateFlags & 0xF0) == 0xD0 || D_800EC2A0_player.state == PLAYER_STATE_SWIM_HURT || D_800EC2A0_player.state == PLAYER_STATE_DEATH || D_800F4E8E_playerBlink > 0) {
+    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0xD0 || D_800EC2A0_player.state == PLAYER_STATE_SWIM_HURT || D_800EC2A0_player.state == PLAYER_STATE_DEATH || D_800F4E8E_playerBlink > 0) {
         D_800EC390_playerHurtLatch = 0;
         return 0;
     }
@@ -3438,7 +3439,7 @@ s32 Player_HandleContact_80067028(void) {
         Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 5);
         goto r2;
     case 0xA00:
-        if ((c->stateFlags & 0xF0) == 0xD0 || c->state == PLAYER_STATE_SWIM_HURT) {
+        if ((c->stateFlags & PLAYER_CLASS_MASK) == 0xD0 || c->state == PLAYER_STATE_SWIM_HURT) {
             return 1;
         }
 
@@ -3550,7 +3551,7 @@ s32 Player_HandleContact_80067028(void) {
             k2 = flags & 0xFF;
             velScale = t[k2]; }
             cc = &D_800EC2A0_player;
-            if ((cc->stateFlags & 0xF0) == 0xC0) {
+            if ((cc->stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_SWIM) {
                 Player_SetState_80064268(PLAYER_STATE_SWIM_HURT);
                 Player_SpawnSwimKnockbackEffect_8006C264();
                 a_g2 = -(scr->unk10.vx << 4);
@@ -3612,7 +3613,7 @@ s32 Player_HandleContact_80067028(void) {
             break;
         default:
             c = &D_800EC2A0_player;
-            if ((c->stateFlags & 0xF0) == 0xC0) {
+            if ((c->stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_SWIM) {
                 Player_SetState_80064268(PLAYER_STATE_SWIM_HURT);
                 Player_SpawnSwimKnockbackEffect_8006C264();
                 a_g5 = -(scr->unk10.vx << 4);

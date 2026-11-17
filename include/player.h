@@ -44,7 +44,7 @@ typedef struct Player {
     u16 state;              // 0x5E Player_SetState (D_800EC2FE_playerState)
     SVECTOR dir;            // 0x60 facing direction
     SVECTOR yAxis;                 // 0x68 the model's Y axis, which points from head to feet (world down: y grows down; holding it at (0,-0x1000,0) draws Spike upside down, seen in game): (0, 0x1000, 0) at spawn, else the ground normal (-slopeX, 0x200, -slopeZ) normalised and blended per state; second vector of Matrix_FromDirYAxis
-    s32 stateFlags;         // 0x70
+    s32 stateFlags;         // 0x70 class (PLAYER_CLASS_*, bits 4-7) and low nibble of the state table's entry
     SVECTOR targetDir;          // 0x74 direction dir turns toward (Vec_TurnTowardXZ, 0x155 per step) in turn mode 7 and while climbing; set from the stick by the aim / jump-off actions
     s32 swimPitch;              // 0x7C swim pitch angle: steps by 0x20 toward a target (Player_Update_800607E0): 0x300 while L3 is held, -0x300 with R1/R2 and no left stick, 0 with neither, else leftMag * 6 - 0x300; 0 on entering water. The help text: dive by pushing the left stick in (PAL .bin 0x29FD88 / 0x2A9A0A)
     SVECTOR swimDir;            // 0x80 3D swim direction (dir pitched by swimPitch): the velocity in swim states and the model facing in states 0x46/0x47/0x4C
@@ -266,6 +266,31 @@ extern Player D_800EC2A0_player;
 #define PLAYER_STATE_DROWN 0x49         // PlayerAct_DeathInWater with cookies 0: Spike sinks
 #define PLAYER_STATE_DROWN_END 0x4A     // 0x49 ends in it and holds; Game_UpdateExit starts TRANSITION_DEATH here
 #define PLAYER_STATE_SWIM_HURT 0x4C     // hit while swimming: 0x46 -> 0x4C, cookies 5 -> 4
+
+// Player.stateFlags: the state table's flags byte 3 (Player_SetState_80064268, Player_Update_800607E0): its high
+// nibble is a class shared by several states, kept in bits 4-7; its low nibble goes to bits 0-3 (from the code). Seen
+// in game for the common states (set 0 of the state table), in Fossil Field room 0x01, Jungle River room 0x08 and
+// Dark Ruins room 0x0D: the left stick held, R1 and L3 pressed, Spike placed by hand into room 0x08's river and above
+// room 0x0D's slope (he dropped after each placement and once ran into the river), cookies held at 5 by hand, no
+// camera hold; he was knocked back once (PLAYER_STATE_KNOCKED_BACK) in room 0x01, what hit him not told apart. The
+// states each class holds are the state table's, read from RAM. 0x10 (standing), 0x50, 0x60, 0x70, 0x90, 0xB0, 0xD0
+// and 0xE0 stay numbers; the low nibble is not named.
+#define PLAYER_CLASS_MASK 0xF0      // the class nibble (from the code)
+#define PLAYER_CLASS_WALK 0x20      // with the light stick tilt's state 2: 195 and 39 in z in 80 VSyncs (seen in
+                                    // RAM); the table also gives PLAYER_STATE_WALK / _WALK_HOLDING
+#define PLAYER_CLASS_RUN 0x30       // PLAYER_STATE_RUN, the stick held all the way: 838 in z in 60 VSyncs (seen in
+                                    // RAM); the table also gives PLAYER_STATE_PUSHED / _RUN_HOLDING
+#define PLAYER_CLASS_JUMP 0x40      // PLAYER_STATE_JUMP / _JUMP_AIR after an R1 press: up 216 and back in 38 VSyncs
+                                    // (seen in RAM), Spike in the air in the shot (seen in game); the table also gives
+                                    // 0xA-0xD, 0x19, 0x1A, PLAYER_STATE_TWO_STEP_JUMP and 0x36
+#define PLAYER_CLASS_COVER 0x80     // PLAYER_STATE_TAKE_COVER, _COVER and _COVER_GET_UP after L3 was held: Spike lying
+                                    // flat in the grass (seen in game); the table also gives the crawl and pretend
+                                    // states
+#define PLAYER_CLASS_SLIDE 0xA0     // PLAYER_STATE_SLIDE_FORWARD down room 0x0D's slope: 2,802 in x and 1,152 down in
+                                    // 120 VSyncs (seen in RAM); the table also gives PLAYER_STATE_SLIDE_BACKWARD
+#define PLAYER_CLASS_SWIM 0xC0      // PLAYER_STATE_SWIM_STILL / _SWIM in room 0x08's river: Spike in the water, a
+                                    // ring round him in one shot (seen in game); the table also gives
+                                    // PLAYER_STATE_SWIM_HURT
 
 // Player.flags / prevFlags: requests to Player_Update, each bit set by one function (docs/player.md, field 0xE0).
 // From the code (the setters); BOARD was seen in game (Vehicle_RequestBoard_8009B490).

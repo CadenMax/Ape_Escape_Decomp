@@ -581,7 +581,7 @@ void TVTower_Boss_Init_8013DC68(void) {
         o->dir.vz = 0;
 
         if (src[i].type == 0xC8) {
-            o->state = 0;
+            o->state = TVBOSS_STATE_LANDED;
             TVTower_SetActorAnim_80140948(o, 2);
             o->dead = 0;
             o->hitCooldown = 0;
@@ -1245,7 +1245,7 @@ void TVTower_Boss_InitDrones_8013F68C(void) {
     p = D_80143AF0_drones;
     do {
         TVTower_BindActorModel_8013D1F0(2, (Obj *)p, (void **)&p->anims);
-        p->state = 0;
+        p->state = TVBOSS_DRONE_FREE;
         i--;
         p++;
     } while (i >= 0);
@@ -1259,7 +1259,7 @@ void TVTower_Boss_LaunchDrones_8013F6EC(SVECTOR *pos) {
     type = 0;
     p = D_80143AF0_drones;
     for (i = 0; i < 4; i++, p++) {
-        p->state = 1;
+        p->state = TVBOSS_DRONE_APPEARING;
         p->delay = i * 30;
         p->shape = 0;
         p->pos.vx = pos->vx;
@@ -1320,7 +1320,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
     u16 t;
 
     for (i = 3, o = D_80143AF0_drones; i >= 0; i--, o++) {
-        if (o->state == 0) {
+        if (o->state == TVBOSS_DRONE_FREE) {
             continue;
         }
 
@@ -1336,25 +1336,25 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
         sc.vy = 0x1000;
         sc.vz = 0x1000;
 
-        if (o->state == 1) {
+        if (o->state == TVBOSS_DRONE_APPEARING) {
             TVTower_Boss_DroneBurst_8013F838((s32)&v);
             Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
             Sound_PlaySE_800878D0(0x8F);
-            o->state = 2;
+            o->state = TVBOSS_DRONE_FLYING;
             Collision_Set_80071EA4(5, (CollisionShape *)&o->pos, (CollisionOwner *)o);
             o->collFlags = 0x200;
             o->hitWord = 1;
             o->radius = 0x80;
             o->height = 0x80;
             Target_Add_8007CDE8(&o->cur);
-        } else if (o->state == 3) {
+        } else if (o->state == TVBOSS_DRONE_BURSTING) {
             sc.vx = 0x1000 - o->timer * 512;
             sc.vy = o->timer * 2048 + 0x1000;
             sc.vz = 0x1000 - o->timer * 512;
             o->pos.vy += 0x40;
 
             if (o->timer >= 8) {
-                o->state = 0;
+                o->state = TVBOSS_DRONE_FREE;
                 Collision_Remove_80072078((CollisionShape *)&o->pos);
                 Target_Remove_8007CE24(&o->cur);
             }
@@ -1366,15 +1366,15 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
             if (o->timer > o->limit || (o->shape != 0 && (o->shape->contact >> 28) == CONTACT_ATTACK_LANDED)) {
                 TVTower_Boss_DroneBurst_8013F838((s32)&v);
                 o->timer = 0;
-                o->state = 3;
+                o->state = TVBOSS_DRONE_BURSTING;
                 Sound_PlaySE_800878D0(SE_TVTOWER_DRONE_BURST);
-            } else if (o->state == 2 && (o->contact >> 28) == CONTACT_HIT_BY_ATTACK) {
+            } else if (o->state == TVBOSS_DRONE_FLYING && (o->contact >> 28) == CONTACT_HIT_BY_ATTACK) {
                 Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &v);
 
                 if (--o->hp == 0) {
                     TVTower_Boss_DroneBurst_8013F838((s32)&v);
                     o->timer = 0;
-                    o->state = 3;
+                    o->state = TVBOSS_DRONE_BURSTING;
                     Sound_PlaySE_800878D0(SE_TVTOWER_DRONE_BURST);
                     Sound_PlaySE_800878D0(0x6E);
 
@@ -1383,7 +1383,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
                         D_80143EF8_bossCtl.itemDropped = 1;
                     }
                 } else {
-                    o->state = 4;
+                    o->state = TVBOSS_DRONE_KNOCKED_AWAY;
                     Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &v);
                     o->vel.pad = 0x14;
                     o->vel.vx = o->pos.vx - D_800EC2A0_player.posX;
@@ -1399,13 +1399,13 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
 
             Effect_SpawnFrom_8006974C(0xD3, (Vec3s *)&v, D_80143718_effectScripts, 0);
 
-            if (o->state == 4) {
+            if (o->state == TVBOSS_DRONE_KNOCKED_AWAY) {
                 o->vel.vx = o->vel.vx * 7 / 8;
                 o->vel.vy = o->vel.vy * 7 / 8;
                 o->vel.vz = o->vel.vz * 7 / 8;
 
                 if (--o->vel.pad == 0) {
-                    o->state = 2;
+                    o->state = TVBOSS_DRONE_FLYING;
                 }
             } else {
                 o->pos.vy += rsin(o->bobAngle) >> 8;
@@ -1479,7 +1479,7 @@ void TVTower_Boss_UpdateDrones_8013F8B8(void) {
         o->cur.vy = o->pos.vy;
         o->cur.vz = o->pos.vz;
 
-        if (o->state == 2) {
+        if (o->state == TVBOSS_DRONE_FLYING) {
             if (ABS(D_800EC2A0_player.posX - o->pos.vx) < 0x200 && ABS(D_800EC2A0_player.posZ - o->pos.vz) < 0x200) {
                 TVTower_AddAttackShapeNoAttack_8013D500((int)&o->shape, (int)o, 0x50, 0x200);
             }
@@ -1835,7 +1835,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->velX = -fxPos.vx / 16;
             o->velY = 0;
             o->velZ = -fxPos.vz / 16;
-            o->state = 0x14;
+            o->state = TVBOSS_STATE_HIT;
             o->hitCooldown = 0x18;
             o->timer = 0x18;
             o->missiles = 0;
@@ -1857,7 +1857,7 @@ void TVTower_Boss_Update_80140D60(void) {
     }
 
     switch (o->state) {
-    case 20:
+    case TVBOSS_STATE_HIT:
         o->posX += o->velX;
         o->posY -= 8;
         o->posZ += o->velZ;
@@ -2048,7 +2048,7 @@ void TVTower_Boss_Update_80140D60(void) {
             (*D_800E6A7E_zako0Status) = 1;
         }
         break;
-    case 0:
+    case TVBOSS_STATE_LANDED:
         o->posX = 0;
         kk = -0x1000;
         o->posY = kk;
@@ -2071,18 +2071,18 @@ void TVTower_Boss_Update_80140D60(void) {
         }
 
         if (--o->timer == 0) {
-            o->state = 2;
+            o->state = TVBOSS_STATE_GROUND_ATTACK;
             D_80143EF8_bossCtl.timer = 0x14;
             D_80143EF8_bossCtl.charges = 2;
         }
 
         TVTower_Boss_PushBack_80140BF0(o, 3, 1);
         break;
-    case 2:
+    case TVBOSS_STATE_GROUND_ATTACK:
         {
             TVBossCtl *e1 = &D_80143EF8_bossCtl;
             if (e1->charges == 0 && e1->timer == 0) {
-                o->state = 3;
+                o->state = TVBOSS_STATE_EXPOSED;
                 o->timer = o->hp * 30 + 0x48;
                 TVTower_SetActorAnim_80140948(o, 6);
                 ((void (*)(TVBossActor *))TVTower_Boss_RingEffects_80140A90)(o);
@@ -2139,7 +2139,7 @@ void TVTower_Boss_Update_80140D60(void) {
 
         TVTower_Boss_PushBack_80140BF0(o, 3, 1);
         break;
-    case 3:
+    case TVBOSS_STATE_EXPOSED:
         if (--o->timer == 0) {
             o->state = 4;
             TVTower_SetActorAnim_80140948(o, 7);
@@ -2268,7 +2268,7 @@ void TVTower_Boss_Update_80140D60(void) {
                 }
             }
 
-            o->state = 0xA;
+            o->state = TVBOSS_STATE_DIVE_APPROACH;
             o->turning = 1;
             o->timer = 0xA;
             o->velY = 0x32;
@@ -2282,7 +2282,7 @@ void TVTower_Boss_Update_80140D60(void) {
             Sound_PlaySE_800878D0(0xAC);
         }
         break;
-    case 10:
+    case TVBOSS_STATE_DIVE_APPROACH:
         if (o->turning != 0) {
             o->posY += 6;
             break;
@@ -2344,13 +2344,13 @@ void TVTower_Boss_Update_80140D60(void) {
         o->posY -= 0xE;
 
         if (o->turning == 0) {
-            o->state = 0xC;
+            o->state = TVBOSS_STATE_DIVE_HOVER;
             o->timer = 0x4E;
             Sound_PlaySE_800878D0(0x81);
             Sound_PlaySE_800878D0(0x80);
         }
         break;
-    case 12:
+    case TVBOSS_STATE_DIVE_HOVER:
         pl = &D_800EC2A0_player;
         o->turnRate = 4;
         o->target.vx = pl->posX;
@@ -2366,7 +2366,7 @@ void TVTower_Boss_Update_80140D60(void) {
 
         if (o->timer == 0) {
             TVTower_SetActorAnim_80140948(o, 1);
-            o->state = 0xD;
+            o->state = TVBOSS_STATE_DIVE;
             o->velY = -0x32;
             o->turnRate = 0xB;
             o->target.vy = -0x1258;
@@ -2376,7 +2376,7 @@ void TVTower_Boss_Update_80140D60(void) {
             Sound_PlaySE_800878D0(0x8C);
         }
         break;
-    case 13:
+    case TVBOSS_STATE_DIVE:
         TVTower_Boss_StepToTarget_801407FC(o, 0x50, 0, 0x50);
         o->turnRate = 0xB;
         o->posY += o->velY;
@@ -2384,7 +2384,7 @@ void TVTower_Boss_Update_80140D60(void) {
 
         if (o->posY >= -0x1257) {
             o->velY = 0x14;
-            o->state = 0xE;
+            o->state = TVBOSS_STATE_DROP_BOMB;
             o->posY = -0x1258;
             o->effectC8Frames = 0x7530;
             o->target.vy = -0x1258;
@@ -2402,7 +2402,7 @@ void TVTower_Boss_Update_80140D60(void) {
 
         Camera_Shake_80048A20(CAMERA_SHAKE_MEDIUM);
         break;
-    case 14:
+    case TVBOSS_STATE_DROP_BOMB:
         TVTower_Boss_StepToTarget_801407FC(o, 0x50, 0, 0x50);
         o->posY += o->velY;
         o->velY -= 4;
@@ -2486,7 +2486,7 @@ void TVTower_Boss_Update_80140D60(void) {
             bodyVec = spawnPos;
             Effect_SpawnRings_800702E4(&bodyVec, (RingEffect *)D_80143754_shakeRing, 2, 0, 0);
             o->timer = 0x50;
-            o->state = 0;
+            o->state = TVBOSS_STATE_LANDED;
             TVTower_SetActorAnim_80140948(o, 4);
             TVTower_LoopSEBStop_8013DC38(0xBB);
             TVTower_LoopSEAStop_8013DBD0(0xBC);
@@ -2525,7 +2525,7 @@ void TVTower_Boss_Update_80140D60(void) {
         }
     }
 
-    if (o->state != 0x14) {
+    if (o->state != TVBOSS_STATE_HIT) {
         if (o->lookAt.vy < o->posY) {
             o->pitch = (o->pitch + 0xFF5) % 0x1000;
             if ((u32)(o->pitch - 0x801) < 0x6A9) {
@@ -2605,7 +2605,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->missiles--;
         }
 
-        if (o->state != TVBOSS_STATE_EXPLODE && (o->hp < 5 || o->state == 0x14)) {
+        if (o->state != TVBOSS_STATE_EXPLODE && (o->hp < 5 || o->state == TVBOSS_STATE_HIT)) {
             memset(&scriptFxPos, 0, 8);
             scriptFxPos.vx = o->posX + (((u16)RND() >> 8) - 0x80) * 8;
             scriptFxPos.vy = o->posY - (((RND() >> 6) & 0x3FC) + 0x100);

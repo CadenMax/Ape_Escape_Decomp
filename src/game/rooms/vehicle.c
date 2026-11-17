@@ -184,7 +184,7 @@ void Vehicle_UpdateRemount_8009B7A8(void) {
         return;
     }
 
-    if ((D_800EC2A0_player.stateFlags & 0xF0) != 0x40) {
+    if ((D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != PLAYER_CLASS_JUMP) {
         return;
     }
 

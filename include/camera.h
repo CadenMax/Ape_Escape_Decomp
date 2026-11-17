@@ -164,7 +164,7 @@ typedef struct CameraActor {
     s16 orbitSpeed;         // 0x8C angle step in script mode 5
     u8 zoneMode;                // 0x8E zone flags bits 13-14 (Camera_SetScript_8004BAF8); 1 = kind 5
     u8 unk8F;               // 0x8F no access in retail or the prototype
-    u8 mode;                    // 0x90 script motion mode (Camera_MoveScripted_8004CA90: 2, 5, 7, 8, 9)
+    u8 mode;                    // 0x90 script motion mode (Camera_MoveScripted_8004CA90: 2, 5, 7, CAMERA_SCRIPT_MODE_*)
     u8 aim;                     // 0x91 focus source for Camera_GetAimPoint_8004B914 (0 Spike, 1 none, 2 zone point)
     u8 unk92;                   // 0x92 script op 14 = 0, op 15 = 1; Camera_InitScripted clears; nothing reads it
     u8 zoneIdx;             // 0x93 zone that owns this camera, 0xFF = none
@@ -175,6 +175,22 @@ typedef struct CameraActor {
     s16 aimOfsY;              // 0xA6 y offset added to the aim point (y grows down)
     SVECTOR anchor;         // 0xA8 fixed point for modes 8/9
 } CameraActor;
+
+// CameraActor.mode values seen in game. From the code script ops 20 and 25 write them (CameraScript_Run_8004C338) and
+// Camera_MoveScripted_8004CA90 moves by them; a room's zone cameras (type 5) run their scripts as the room loads and
+// keep the mode with timer -1. Load printouts of 81 saved room scenes: 63 rooms have camera zones; 33 of them have
+// mode-8 zone cameras (63 cameras) and 6 have mode-9 ones (8 cameras); no other mode was on a zone camera. Seen with
+// Spike in the zone (the zone's camera the active script camera, CameraCtl.scriptCam), no camera hold, cookies held
+// at 5 by hand. The follow, look and radar cameras read 238, 223, 173, 51 or 255 there. 0-3, 5 and 7 stay numbers.
+#define CAMERA_SCRIPT_MODE_QUARTER_FOLLOW 8 // Urban City room 0x36's zones 2 and 3 (Spike placed by hand in one,
+                                            // the stick held in both): the view's eye moved about a quarter of
+                                            // Spike's x / z movement (40 of 151 and 243 of 967; 236 of 970 and 144
+                                            // of 595), its y unchanged (seen in RAM); Spike small in the view from
+                                            // high above in zone 3 (seen in game)
+#define CAMERA_SCRIPT_MODE_FIXED_EYE 9      // Dark Ruins room 0x0D's zone 0 (Spike placed by hand above its slope;
+                                            // he dropped onto it and slid, 1,836 down in y in the zone): the view's
+                                            // eye unchanged for the 110 VSyncs he was in it (seen in RAM); Spike far
+                                            // down a lit corridor (seen in game)
 
 // A vehicle camera hook of the stage overlays (D_80141390_specterFactoryTankCams, D_8014440C_tvTowerTankCams).
 typedef void (*VehicleCamFn)(int);

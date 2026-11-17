@@ -320,7 +320,7 @@ s32 RoomObjKind01_PushBlock_8008900C(RoomObj *obj, s16 id) {
         D_800B3448_pushBlockSeTimer--;
     }
 
-    if (obj->unk32 < 0 || (D_800EC2A0_player.stateFlags & 0xF0) != 0x70) {
+    if (obj->unk32 < 0 || (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != 0x70) {
         RoomObj_ProbeGround_8008B484(obj, 0, 0, (u16 *)&groundY);
 
         if ((obj->unk34 != 0 || obj->unk36 != 0) &&
@@ -796,7 +796,7 @@ s32 RoomObjKind09_AreaPush_8008A590(RoomObj *a) {
 
     off = 0;
 
-    if (kind == 0x300 && (D_800EC2A0_player.stateFlags & 0xF0) == 0x60) {
+    if (kind == 0x300 && (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) == 0x60) {
         off = D_800EC2A0_player.height;
     }
 
@@ -813,7 +813,7 @@ s32 RoomObjKind09_AreaPush_8008A590(RoomObj *a) {
                 func_8013FC18(dx, dz);
             }
 
-            if ((p->stateFlags & 0xF0) == 0x80) {
+            if ((p->stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_COVER) {
                 p->moveX += dx / 2;
                 p->moveY += dy / 2;
                 p->moveZ += dz / 2;
@@ -825,14 +825,14 @@ s32 RoomObjKind09_AreaPush_8008A590(RoomObj *a) {
 
             Camera_MoveCurrent_800476B0(dx, 0, dz);
             p = &D_800EC2A0_player;
-            if ((p->stateFlags & 0xF0) == 0x60) {
+            if ((p->stateFlags & PLAYER_CLASS_MASK) == 0x60) {
                 if (Ground_GetHeight_80043420(p->posX + p->moveX, p->posY + p->moveY, p->posZ + p->moveZ) > p->posY + p->moveY) {
                     Player_SetState_80064268(PLAYER_STATE_JUMP);
                 }
             }
             break;
         case 0x100:
-            if ((p->stateFlags & 0xF0) != 0xC0) {
+            if ((p->stateFlags & PLAYER_CLASS_MASK) != PLAYER_CLASS_SWIM) {
                 break;
             }
         default:
@@ -1311,7 +1311,7 @@ s32 RoomObj_LinkTrigger_8008BA60(RoomObj *a, LinkNode *n, s32 dist, s16 id) {
     case 'M':
         if (D_800EC2A0_player.floorObj == id) {
             u16 st = a->flags;
-            if ((st & ROOMOBJ_MODE_MASK) == 1 && (D_800EC2A0_player.stateFlags & 0xF0) != 0x60) {
+            if ((st & ROOMOBJ_MODE_MASK) == 1 && (D_800EC2A0_player.stateFlags & PLAYER_CLASS_MASK) != 0x60) {
                 a->flags = (st & ROOMOBJ_FLAG_NO_COLLISION) | ROOMOBJ_MODE_RUN;
 
                 if (type == 0) {

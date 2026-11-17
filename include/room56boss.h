@@ -130,7 +130,7 @@ typedef struct Room56BossCtl {
     u8 state;               // 0x0C phase 1: 0 idle (picks the attack), 1 intro, 2 drone attack, 3 slam, 4 beams, 6 mortar charge, 7 launch, 8 recover, 10/11 arm exposed, 12 arm hit, 13/14 body explodes; phase 2 has its own (5 core open, 7 core hit, 8-10 death)
     u8 hitTimer;            // 0x0D no hits count while > 0 (phase 1: 0xC blocked / 0x1E real; phase 2: 0x1E blocked / 0x3C real)
     u8 dormant;             // 0x0E 1 from Init until SpecterLand_Room56Boss_StartFight clears it (caller: Mechanism_Room56BossEventUpdate_80145684 in bns.0B7000, room 0x56's mechanism overlay); the camera hook is off meanwhile
-    u8 phase;               // 0x0F 0 = seven-part body, 1 = phase-2 body (StartPhase2)
+    u8 phase;               // 0x0F ROOM56_BOSS_PHASE_FIRST seven-part body, _SECOND phase-2 body (StartPhase2)
     s16 timer;              // 0x10 state timer
     u16 frameCount;         // 0x12 +1 per frame, drives the blinks
     s8 recoil;               // 0x14 body recoil offset: subtracted from every part's z (recoilAxis 0) or y (1), eases back to 0
@@ -287,6 +287,17 @@ typedef struct Room56BossFloorPiece {
 #define ROOM56_BOSS_P2_STATE_EXPLODING 8
 #define ROOM56_BOSS_P2_STATE_BODY_GONE 9
 #define ROOM56_BOSS_P2_STATE_DEFEATED 0xA
+
+// Room56BossCtl.phase, which body runs, seen across the change in a fight started by hand: Spike freed from the
+// scene's leave-stage mode and placed by RAM writes, StartFight called once, both arms' hp written 2 -> 1 by hand, the
+// Stun Club put in his hand by a RAM write, and Spike placed by hand 200 in front of the lowered arm's tip with his
+// facing written for the swings (14); the camera held and cookies held at 5 by hand; no defeat; Spike never hurt.
+#define ROOM56_BOSS_PHASE_FIRST 0  // 2,043 VSyncs: the wide body with a red shape at each side (the arms, from the
+                                   // code) until that arm's last hit (seen in game), then states 13 and 14 with both
+                                   // arms gone
+#define ROOM56_BOSS_PHASE_SECOND 1 // from the row after ROOM56_BOSS_STATE_BODY_BREAKS' last (state 0 and the phase-2
+                                   // body's hp 3 on the same row): a narrower grey-and-red figure on the pedestal
+                                   // (seen in game); 361 VSyncs (cut)
 
 
 // Room56BossBeam.state and Room56BossMortar.state, seen in phase 1 of the fight with the fight started by hand

@@ -741,7 +741,7 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
 
             if (o->knockTimer == 0) {
                 switch (o->mode) {
-                case 0:
+                case ROOM46_SEEKER_MODE_HOMING:
                     if (len <= 0x3FFFF && o->limit == 0xFFFF) {
                         o->limit = 0xF0;
                     }
@@ -755,7 +755,7 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
                         Sound_PlaySE_800878D0(SE_ROOM46_BOSS_SEEKER);
                     }
                     break;
-                case 1:
+                case ROOM46_SEEKER_MODE_CREEP:
                     o->vel.vx = d.vx >> 9;
                     o->vel.vz = d.vz >> 9;
 
@@ -763,30 +763,30 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
                         o->modeTimer = 0;
                         o->vel.vx = d.vx >> 6;
                         o->vel.vz = d.vz >> 6;
-                        o->mode = 2;
+                        o->mode = ROOM46_SEEKER_MODE_DASH;
                         Sound_PlaySE_800878D0(SE_ROOM46_BOSS_SEEKER);
                     }
                     break;
-                case 2:
+                case ROOM46_SEEKER_MODE_DASH:
                     if (len <= 0x3FFFF && o->limit == 0xFFFF) {
                         o->limit = 0xF0;
                     }
 
                     if (++o->modeTimer >= 0x1F || len <= 0x9C3F) {
                         o->modeTimer = 10;
-                        o->mode = 3;
+                        o->mode = ROOM46_SEEKER_MODE_BRAKE;
                     }
                     break;
-                case 3:
+                case ROOM46_SEEKER_MODE_BRAKE:
                     o->vel.vx = o->vel.vx * 15 / 16;
                     o->vel.vz = o->vel.vz * 15 / 16;
 
                     if (--o->modeTimer == 0) {
                         o->modeTimer = 0;
-                        o->mode = 1;
+                        o->mode = ROOM46_SEEKER_MODE_CREEP;
                     }
                     break;
-                case 4:
+                case ROOM46_SEEKER_MODE_DRIFT:
                     if (o->vel.dashWait != 0 && o->vel.dash == 0) {
                         if (--o->vel.dashWait == 0) {
                             r = RAND_ROOM46BOSSSEEKERSUPDATE();
