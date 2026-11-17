@@ -32,7 +32,8 @@ typedef struct PadRecv {
 } PadRecv;
 
 // PadRecv.status, from the code. NONE: every reader takes nothing from the buffer: Pad_FixRecv_800130D8 forces the
-// button bytes released, the attract demo's abort test and Galaxy Monkey's pad and stick reads skip it; libpad writes
+// button bytes released, the attract demo's abort test skips it, Galaxy Monkey's pad read takes no stick directions
+// from it and its stick read skips it; libpad writes
 // it after a failed exchange, Pad_Update_80013254 and Galaxy Monkey's pad poll write it for a pad libpad reports as
 // PadStateFindCTP1 whose id is not 0x73 (not analog), and Galaxy Monkey's pad read for any id but 0x73. OK: the readers
 // that test for it read the buffer: MINI3's pad update takes the buttons and sticks, and the boot screen skips its pad

@@ -248,8 +248,9 @@ extern Player D_800EC2A0_player;
 #define PLAYER_STATE_LAUNCHED 0x2B      // thrown up by kind 0x400 (seen in game with the zako's collFlags written by
                                         // hand as 0x400-0x403; the arc from contactKnockback's angle / speed), and
                                         // (from the code) off a damaging floor (PLAYER_STATE_FLOOR_HURT)
-// FLOOR_HURT, from the code: Player_Update_800607E0's only write, on a floor whose colFlags have bit 0 set and the
-// surface field ((colFlags >> 1) & 7) 1-3, with Player_Damage_8005E720(1) (one cookie, not in the training stage or the
+// FLOOR_HURT, from the code: Player_Update_800607E0's only write, while Spike has cookies and stands on a floor whose
+// colFlags have bit 0 set and the surface field ((colFlags >> 1) & 7) 1-3, not already in it, with
+// Player_Damage_8005E720(1) (one cookie, not in the training stage or the
 // Time Station), the surface's hurt sound and the pad's vibration; Spike's move is 0 in it and
 // Player_HandleContact_80067028 ignores contacts, counting hazardTimer (0xF at the write) down once per update, then
 // PLAYER_STATE_LAUNCHED. Seen in RAM in room 0x56's boss fight, Spike freed from the scene's leave-stage mode by RAM
@@ -302,7 +303,8 @@ extern Player D_800EC2A0_player;
 #define PLAYER_SLING_COVER_PULL 0x85 // under cover: 20 VSyncs, then PLAYER_SLING_COVER_AIM
 #define PLAYER_SLING_COVER_AIM 0x86  // under cover: 20 VSyncs with the stick held, then 0x87 (the table's fire) 2
                                      // VSyncs after it was let go, then back to PLAYER_STATE_COVER
-// The Propeller (heldGadget 6), seen in RAM in the PLAYER_CLASS_FLY record above, after the raise 0x80 (4 and 2
+// The Propeller (heldGadget 6), seen in RAM in Fossil Field with heldGadget written 6 by hand and the right stick
+// turned round by hand, cookies held at 5 by hand (the run under PLAYER_CLASS_FLY below), after the raise 0x80 (4 and 2
 // VSyncs). Spike's y (y grows down) from the columns:
 #define PLAYER_PROP_TAKE_OFF 0x83 // 10 VSyncs each time: up 278 (-1536 on its first row, -1814 on its last), then
                                   // PLAYER_PROP_FLY

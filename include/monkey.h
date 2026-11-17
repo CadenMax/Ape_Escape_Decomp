@@ -24,8 +24,9 @@
 // stayed 3 for the 600 VSyncs watched: it leaves the near set, so Monkey_Think_800412D0 never runs its catchFlash -> 2
 // step. (seen in game; the net-hit write and the near-set reason from the code)
 // GONE (2), out of play. Its readers, from the code: Monkey_Think_800412D0 returns at once (as for NOT_YET_NEAR),
-// Monkeys_ThinkNear_800424F4 and Monkeys_UpdateNear_80042B88 skip the slot, Monkey_RoomCaughtCheck_80097534 counts it
-// with CAUGHT, and Monkeys_RestoreStates_80033318 signals the zako a monkey on MONKEY_NODE_ON_ZAKO rides. Its writers:
+// Monkeys_ThinkNear_800424F4 and Monkeys_UpdateNear_80042B88 skip the slot (Monkey_IsOffscreen_80039404 reports it
+// off screen), Monkey_RoomCaughtCheck_80097534 counts it with CAUGHT, and Monkeys_RestoreStates_80033318 signals the
+// zako a monkey on MONKEY_NODE_ON_ZAKO rides. Its writers:
 // Monkeys_SaveStates_800334E8 saves a CAUGHT monkey as 2 when the room is left and RestoreStates writes it back when
 // the room is entered again; Monkey_Think at the catchFlash's end and in room 0x46 at hp below 0; Time Station's
 // random-monkey mechanism; Monkeys_InitRoom_800395AC's start value for all eight slots (in a room with monkeys
@@ -316,8 +317,10 @@ typedef struct Monkey {
     SVECTOR angVel;         // 0x84 turn per frame (RotMatrix'd into dir)
     s16 unk8C;              // 0x8C set 0x64 by Monkey_Init_8003A434; nothing reads it
     s16 hp;                     // 0x8E hit points: 1000 at spawn and fly start; -300/-400/-500 per attack hit (power 0x10/0x20/0x30), -200 when flying; removed below 0 in room 0x46, a flying monkey crashes at <= 400
-    u16 catchFlash;         // 0x90 state-3 (caught) countdown; only ever set to 1 (Monkey_Init), so state 3 ends on its first Think
-                            //      frame and Monkey_Draw's catchFlash % 3 blink never runs
+    u16 catchFlash;         // 0x90 state-3 (caught) countdown; only ever set to 1 (Monkey_Init), so a Think in state 3
+                            //      would end it, but the caught monkey leaves the near set and its Think does not run
+                            //      again (it stays 3 until the room is left); Monkey_Draw's catchFlash % 3 blink never
+                            //      runs
     s16 actionTimer;            // 0x92 per-action frame counter: counts up during hit actions 5 / 0x41 (the monkey does not move: a Stun Club hit held posX/posZ for all 30 VSyncs of action 5, seen in game) and the fall (0x2F: y = hopBaseY + 6t^2), counts down the knock-down (0x25: 5 or 40 frames, from the code)
     s16 turnSteps;              // 0x94 frames left applying the per-frame turn in mat to dir
     s16 actionTime;         // 0x96 frame counter of the current action when it is not clip-timed: 0 at the start, the action ends once it

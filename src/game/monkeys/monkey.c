@@ -2908,7 +2908,7 @@ s32 Monkey_IsOffscreen_80039404(void) {
     u8 t;
 
     t = D_800B4DC8_curMonkey->state;
-    if (t == MONKEY_STATE_NOT_YET_NEAR || t == 2) {
+    if (t == MONKEY_STATE_NOT_YET_NEAR || t == MONKEY_STATE_GONE) {
         return 1;
     }
 

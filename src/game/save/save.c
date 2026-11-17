@@ -869,7 +869,9 @@ s32 Monkey_RoomCaughtCheck_80097534(s32 *outCount) {
 // Loops every room in the level (D_800EC410_game.roomCount) x 8 monkey slots and counts those whose
 // state byte satisfies (u32)(state - 2) < 2, i.e. state 2 or 3: the live slots D_800E55C0_monkeys for
 // the current room, Room_MonkeyStates_80097F68 for the others. In the live slots Monkey_Think sets 3 on
-// a net hit and 2 when the monkey is removed; a net catch was seen going 4 -> 3 -> 2 in the running game.
+// a net hit (and 2 at the catchFlash's end, which a netted monkey does not reach: it leaves the near set);
+// Monkeys_SaveStates_800334E8 saves a caught monkey as 2 when the room is left. Seen in the running game: a
+// netted monkey read 3 until its room was left and 2 once the room was entered again.
 s32 Stage_CountCaughtMonkeys_800975E4(void) {
     s32 monkeyCount[2];
     s32 count;

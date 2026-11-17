@@ -23,16 +23,16 @@ typedef struct DebugMenuItem {
 // only readers), with the editor opened by a direct call of DebugMenu_Open_8005C9D4 during play (by hand: nothing calls
 // it in the retail game) and seen in game for the rows named "seen". SELECTABLE: the cursor stops on the row (up / down
 // skip rows without it; the first such row is where the cursor starts); a SELECTABLE row with no value prints in
-// another colour. NUMBER_MASK: a row with either bit prints a number after its name, and the window is 5 characters
-// wider for it. The whole values are the row kinds: LABEL a plain line (seen: "PAUSE", and the main window's "~~~~~~"
-// row, drawn as a thin line above RESET); SUBWINDOW / SUBWINDOW_LINKED open the row's value as a new window beside this
-// one on Circle, Square or Start (an empty value plays two sounds instead), LINKED also a one-row number window under
-// it (seen: KAKERU opened its window and a number window showing 0, then 173 after Down); RESET (the developers'
-// "RESET" row) starts the transition to the level select; VALUE prints its bound value and Left / Right step it (R1 ten
-// steps), wrapping at min / max, then call its callback (seen: the KAKERU rows' values); VALUE_CALL the same without
-// the callback on a step, which Circle, Square or Start calls with the value instead; CALL only that call;
-// LINKED_NUMBER prints the number window's shownValue. Circle, Square or Start on any other row (VALUE among them)
-// leaves the editor.
+// another colour. NUMBER_MASK: read only by AddWindow's width test, the window 5 characters wider for a row with either
+// bit (the room for the number that the VALUE, VALUE_CALL and LINKED_NUMBER rows print). The whole values are the row
+// kinds: LABEL a plain line (seen: "PAUSE", and the main window's "~~~~~~" row, drawn as a thin line above RESET);
+// SUBWINDOW / SUBWINDOW_LINKED open the row's value as a new window beside this one on Circle, Square or Start (an
+// empty value plays two sounds instead), LINKED also a one-row number window under it (seen: KAKERU opened its window
+// and a number window showing 0, then 173 after Down); RESET (the developers' "RESET" row) starts the transition to the
+// level select; VALUE prints its bound value and Left / Right step it (R1 ten steps), wrapping at min / max, then call
+// its callback (seen: the KAKERU rows' values); VALUE_CALL the same without the callback on a step, which Circle,
+// Square or Start calls with the value instead; CALL only that call; LINKED_NUMBER prints the number window's
+// shownValue. Circle, Square or Start on any other row (VALUE among them) leaves the editor.
 #define DEBUG_ITEM_SELECTABLE 0x8000
 #define DEBUG_ITEM_NUMBER_MASK 0x6000
 #define DEBUG_ITEM_LABEL 0x0001
