@@ -516,7 +516,7 @@ void EnemyShots_Update_80059FC4(void) {
             continue;
         case 6:
             p->timer++;
-            D_800EC410_game.queryMode = 2;
+            D_800EC410_game.queryMode = GAME_QUERY_PAIRED;
 
             if (p->timer & 1) {
                 p->ground = Ground_GetHeight_80043420(p->x, p->y, p->z);

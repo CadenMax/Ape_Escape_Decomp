@@ -27,7 +27,7 @@ typedef struct RoomObj {
     s16 model;              // 0x0E index into D_800B4E24_roomModels (RoomModel), -1 = none
     u16 shape;              // 0x10 collision shape: bits 12-15 pick the D_800B21E8_objShapeFns test, low byte the sub-shape
     u16 kind;               // 0x12 low byte indexes D_800B3404_roomObjHandlers: 0 fall, 1 push block, 2 path lerp, 3-5 orbit, 6 turntable, 7/11 none, 8/12/14 path step, 9 area box (pushes by unk2A..2E*unk1C and feeds Room_AreaAt), 10 externally moved, 13 stage-overlay handler (0x8013FE4C, an overlay-slot address overlays share; in bns.09C000 it is SpecterLand_RideUpdate_8013FE4C, the Specter Land ride; other users unverified); bits 8-11 motion axis/mode, bits 12-15 direction
-    u16 colFlags;           // 0x14 collision flags, COLFLAG_* (0x2000 = not for query mode 2)
+    u16 colFlags;           // 0x14 collision flags, COLFLAG_*
     u16 surface;            // 0x16 surface code the collision query returns (Collision_QuerySurface_80078CFC); RoomObj_SurfaceSoundId_8005BBB8 maps it to a sound
     u16 flags;                  // 0x18 low nibble mode (1 = links only, 2 = running, 3 = off), bit 8 link latch, bit 15 collision off (skipped by the collision/floor queries, areaMask 0 at room start; doors set it while they move, hidden boxes keep it)
     s16 radius;             // 0x1A orbit radius (kinds 3-5, RoomObjKind03_Orbit_800896D0); no other user found
@@ -89,11 +89,15 @@ typedef struct RoomObj {
 // (surfaces 6 and 7 do) and the slide-jump test reads the grip table's entry 7; the other readers take nothing from it.
 // SHAPE_FILTER is the flag Collision_QuerySurface_80078CFC and Ground_RoomObjHeight_8004DF58 pass to
 // Collision_ShapeFilter_80079A88: with GAME_QUERY_NORMAL a shape of kind 1 / 5-8 or cylinder sub-type 0x36 / 0x4E-0x51
-// counts only with it, in query mode 2 such shapes only with it and the others only without it, and GAME_QUERY_PROBE
-// ignores it. 0x2000 (skipped in query mode 2), 0x4000 (the ledge grab returns) and the other surface values stay
-// numbers: bit 0 with surfaces 1-3 is a hurt in the player's reader but a removal in the RC car's.
+// counts only with it, in GAME_QUERY_PAIRED such shapes only with it and the others only without it, and
+// GAME_QUERY_PROBE ignores it. NO_NET_TARGET_ATTACK: Collision_QuerySurface_80078CFC (its only reader, for ground nodes
+// and room objects alike) skips a shape with it when the query code's high half is 2, which only
+// Collision_UpdateAttack_800780E8 passes: for an attack shape of type 7 whose owner's node is COLLISION_NET_TARGET.
+// 0x4000 (the ledge grab returns) and the other surface values stay numbers: bit 0 with surfaces 1-3 is a hurt in the
+// player's reader but a removal in the RC car's.
 #define COLFLAG_PIT 0x1
 #define COLFLAG_SLIDE 0xE
+#define COLFLAG_NO_NET_TARGET_ATTACK 0x2000
 #define COLFLAG_SHAPE_FILTER 0x8000
 
 // A path node, D_800EC410_game.pathNodes[i] (a room-file section, set by Room_Enter_80031B80): the points room objects

@@ -533,7 +533,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             break;
         case 19:
             orbitDur = *pc++;
-            o->mode = 5;
+            o->mode = CAMERA_SCRIPT_MODE_ORBIT;
             o->duration = orbitDur;
             o->timer = orbitDur;
             done = 1;
@@ -543,7 +543,7 @@ void CameraScript_Run_8004C338(CameraActor *o) {
             break;
         case 18:
             moveDur = *pc;
-            o->mode = 7;
+            o->mode = CAMERA_SCRIPT_MODE_GLIDE;
             o->duration = moveDur;
             o->timer = moveDur;
             Camera_GetAimPoint_8004B914(o, o->aim, &p38);
@@ -652,12 +652,12 @@ void Camera_MoveScripted_8004CA90(CameraActor *o) {
     case 2:
         Camera_GetAimPoint_8004B914(o, o->aim, &b);
         break;
-    case 7:
+    case CAMERA_SCRIPT_MODE_GLIDE:
         b.vx += o->vel.vx;
         b.vy += o->vel.vy;
         b.vz += o->vel.vz;
         break;
-    case 5:
+    case CAMERA_SCRIPT_MODE_ORBIT:
         b.vx = a.vx + ((rcos(o->yaw) * o->dist) >> 12);
         b.vz = a.vz + ((rsin(o->yaw) * o->dist) >> 12);
         t = o->orbitSpeed + 0x1000;

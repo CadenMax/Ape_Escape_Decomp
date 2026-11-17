@@ -18,7 +18,7 @@ typedef union {
 
 // The room file header (Room_Enter_80031B80 walks its sections), also the current room's header Game.roomHeader.
 typedef struct RoomFileHdr {
-    s32 flags;                          // bit 0: RoomGrid_Draw returns at once; bit 1: no ground grid (Room_SetupModels and Ground_GetHeight skip it); bit 2: passed into RoomModel_Draw's emit flags by RoomModels_Draw
+    s32 flags;                          // ROOMFILE_*
     s32 roomMapOfs;                     // word offset of the room map
     s32 modelTableOfs;                  // word offset of the model table
     s32 modelPlacementsOfs;             // word offset of the model count word, placements follow
@@ -41,6 +41,17 @@ typedef struct RoomFileHdr {
     u16 fadeDepthEnd;                   // OT depth of the last fade layer
     SectionWord sections[8];            // 8 section words: low byte type, >> 8 word offset
 } RoomFileHdr;
+
+// RoomFileHdr.flags (Game.roomHeader->flags), from the code; each bit's readers below are all of them. NO_GRID_DRAW:
+// RoomGrid_Draw_80043AAC returns at once, so the ground grid is not drawn. NO_GROUND_GRID: Room_SetupModels_8003246C
+// still sets the grid's w and d from the room map but not its colourCount, cells, colours, colourIndices and heights,
+// and Ground_GetHeight_80043420 skips the grid (no height from it; the floors Ground_FindFloor_8004D8E0 finds still
+// count); RoomGrid_Draw does not test it. NO_FOG_BLEND: RoomModels_Draw_80016F54 passes it in the emit flags of every
+// RoomModel_Draw_80017F1C call (alone, or ORed with the model's bits 24-27), where it is EMIT_FLAG_NO_FOG_BLEND; the
+// camera-relative model types (drawn by Model_DrawFlags7_8001A434 with flags 7) and the ground grid do not take it.
+#define ROOMFILE_NO_GRID_DRAW 0x1
+#define ROOMFILE_NO_GROUND_GRID 0x2
+#define ROOMFILE_NO_FOG_BLEND 0x4
 
 // The current room's ground grid and render settings: the single object
 // D_800EC060_roomGrid, 0x30 bytes (the next symbol, D_800EC090_viewCameraRotMatrix, starts at +0x30;

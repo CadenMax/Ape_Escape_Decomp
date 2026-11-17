@@ -1060,7 +1060,7 @@ void NewGadget_UpdateModels_80137DEC(ScriptModel *arr) {
 
     for (i = 0; i < 5; i++) {
         p = &arr[i];
-        if (!(p->flags & 1)) {
+        if (!(p->flags & SCRIPT_MODEL_ACTIVE)) {
             continue;
         }
 

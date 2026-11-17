@@ -86,7 +86,7 @@ s32 Pad_Setup_80012CA0(s32 mode) {
     }
 
     p = &D_800E53E0_pad;
-    if (!(p->flags & 1)) {
+    if (!(p->flags & PADSETUP_MAIN_MODE_SET)) {
         if (PadInfoMode(0, InfoModeCurID, 0) != 7) {
             n = PadInfoMode(0, InfoModeIdTable, -1);
             for (i = 0; i < n; i++) {
@@ -97,7 +97,7 @@ s32 Pad_Setup_80012CA0(s32 mode) {
                         }
                     }
 
-                    p->flags = 1;
+                    p->flags = PADSETUP_MAIN_MODE_SET;
                     // goto next skips the not-found return; a break plus an i >= n test changes the code; needed for the byte match
                     goto next;
                 }
@@ -111,7 +111,7 @@ s32 Pad_Setup_80012CA0(s32 mode) {
             }
         }
 
-        D_800E53E0_pad.flags = 1;
+        D_800E53E0_pad.flags = PADSETUP_MAIN_MODE_SET;
     }
 next:
     if (Pad_WaitStable_80012FA4() == -1) {
@@ -144,7 +144,7 @@ next:
             }
         }
 
-        D_800E53E0_pad.flags |= 2;
+        D_800E53E0_pad.flags |= PADSETUP_ACT_ALIGNED;
         D_800E53E0_pad.actAligned = 1;
     }
 
@@ -313,7 +313,7 @@ void Pad_Update_80013254(s32 mode) {
         Pad_Setup_80012CA0(0);
         break;
     case PadStateFindPad:
-        if (!(D_800E5554_padFlags & 1)) {
+        if (!(D_800E5554_padFlags & PADSETUP_MAIN_MODE_SET)) {
             Pad_Setup_80012CA0(0);
         }
         break;
@@ -324,7 +324,7 @@ void Pad_Update_80013254(s32 mode) {
         }
         break;
     case PadStateStable:
-        if (D_800E5554_padFlags != 3) {
+        if (D_800E5554_padFlags != (PADSETUP_MAIN_MODE_SET | PADSETUP_ACT_ALIGNED)) {
             Pad_Setup_80012CA0(1);
         } else if (PadInfoMode(0, InfoModeCurID, 0) != 7) {
             Pad_Setup_80012CA0(0);

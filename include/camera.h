@@ -97,7 +97,7 @@ typedef struct CameraCtl {
     SVECTOR fromEye;        // 0x1C eye when the camera switched (blend start)
     SVECTOR fromAt;         // 0x24 at when the camera switched
     s16 geomScreen;             // 0x2C passed to SetGeomScreen (Camera_SetGeomScreen_80046DA0; 0x148)
-    u8 blendMode;               // 0x2E how blend decays (Camera_Blend_80048010: 0 linear, 1 7/8, 2 3/4, 3 cut)
+    u8 blendMode;               // 0x2E CAMERA_BLEND_*: how blend decays (Camera_Blend_80048010)
     u8 denyBlink;           // 0x2F 12 when a view change is refused; HUD blinks while it counts down
     u16 blend;                  // 0x30 0x80 = all fromEye/fromAt, 0 = all the camera (Camera_Blend_80048010)
     u8 lookMode;                // 0x32 CAMERA_LOOK_*: CAMERA_LOOK_ON = look view (Camera_EnterLook_800483B8, L2; D_800E69C2_camLookMode). The game's help text calls it the "Moveable Camera" / "Look Around camera" (PAL .bin 0x2A0FF9 / 0x2ABEF1), and the follow camera the "Normal Camera" (0x2A1077)
@@ -145,6 +145,25 @@ typedef struct CameraCtl {
 #define CAMERA_LOOK_ON 1                // the help text's "Look Around camera": rows 44-163 and 224-303 (the L2
                                         // presses at 40 and 220), 120 and 80 VSyncs; Spike not in the shots and the
                                         // white box ahead of him nearer in the view (seen in game)
+
+// CameraCtl.blendMode: how Camera_Blend_80048010 steps `blend` (0x80 all the old view, 0 all the new camera's) down
+// on each update after Camera_Select_80046E08 switched cameras, from the code; STEP_EASE and EASE also seen in RAM (one
+// row per VSync, the game updating every second VSync). Camera_Select writes only when the chosen camera changes: EASE
+// when lookCam (the look view's and the Slingshot aim's camera) is taken or left, CUT when the radar camera is taken
+// or left or a zone camera of kind 5 with `snap` set is taken, STEP_EASE when the follow camera is taken from a zone
+// camera (kind 4 / 5), else STEP; a kind-5 camera without `snap` is not taken while its lookDir points away from Spike
+// as seen from the old camera's eye, and a forced script camera gets blend 0 at once. Camera_InitRoom_80047774 writes
+// STEP.
+#define CAMERA_BLEND_STEP 0      // 3 a step from 0x20 up, 1 below (from the code)
+#define CAMERA_BLEND_STEP_EASE 1 // 8 a step from 0x30 up, then 7/8 a step: seen in Urban City room 0x36 as Spike,
+                                 // placed by hand in a camera zone (where he fell 428 in y with no input), walked out
+                                 // of it with the left stick held (also held for 120 VSyncs before the placement),
+                                 // cookies held at 5 by hand: 120 on its first row, 0 from the 57th VSync on
+#define CAMERA_BLEND_EASE 2      // 3/4 a step: seen in Fossil Field room 0x01 when L2 took the look camera, Spike
+                                 // standing, cookies held at 5 by hand (an L2 press 80 VSyncs earlier was not taken;
+                                 // later the Radar was written into his hand by hand and the record stopped at the
+                                 // next L2 press): 96 on its first row, 0 from the 29th VSync on
+#define CAMERA_BLEND_CUT 3       // blend 0 at once (from the code)
 
 // A camera actor: D_800B4E00_cameras points at 12 of them (0x840 bytes from Camera_InitRoom_80047774), 0xB0 bytes each.
 // Types: 1 follow (Camera_UpdateFollow_800482E0), 2 look/aim (Camera_UpdateLook_80048474), 3 radar close-up
@@ -213,12 +232,21 @@ typedef struct CameraActor {
     SVECTOR anchor;         // 0xA8 fixed point for modes 8/9
 } CameraActor;
 
-// CameraActor.mode values seen in game. From the code script ops 20 and 25 write them (CameraScript_Run_8004C338) and
-// Camera_MoveScripted_8004CA90 moves by them; a room's zone cameras (type 5) run their scripts as the room loads and
-// keep the mode with timer -1. Load printouts of 81 saved room scenes: 63 rooms have camera zones; 33 of them have
-// mode-8 zone cameras (63 cameras) and 6 have mode-9 ones (8 cameras); no other mode was on a zone camera. Seen with
-// Spike in the zone (the zone's camera the active script camera, CameraCtl.scriptCam), no camera hold, cookies held
-// at 5 by hand. The follow, look and radar cameras read 238, 223, 173, 51 or 255 there. 0-3, 5 and 7 stay numbers.
+// CameraActor.mode values; 8 and 9 seen in game. From the code script ops 20 and 25 write them
+// (CameraScript_Run_8004C338) and Camera_MoveScripted_8004CA90 moves by them; a room's zone cameras (type 5) run their
+// scripts as the room loads and keep the mode with timer -1. Load printouts of 81 saved room scenes: 63 rooms have
+// camera zones; 33 of them have mode-8 zone cameras (63 cameras) and 6 have mode-9 ones (8 cameras); no other mode was
+// on a zone camera. Seen with Spike in the zone (the zone's camera the active script camera, CameraCtl.scriptCam), no
+// camera hold, cookies held at 5 by hand. The follow, look and radar cameras read 238, 223, 173, 51 or 255 there. ORBIT
+// and GLIDE from the code (Camera_MoveScripted_8004CA90 is the only reader; it returns while the camera's timer is 0,
+// and with a motion hook set it calls the hook instead of reading the mode): ORBIT (script op 19) puts the eye on a
+// circle round the aim point, the angle stepping by orbitSpeed and dist and the eye's y changing by vel's x and y on
+// each update; GLIDE (op 18) adds vel, a speed along the unit eye-to-aim direction taken at the op, to the eye on each
+// update. GLIDE also seen in RAM: the leave-stage camera script, started in Fossil Field room 0x01 by a call made by
+// hand (CameraScript_Event_8004BA2C(2), the call an exit's script makes), cookies held at 5 by hand, read it for 28
+// VSyncs, then 3 to the record's end; the eye moved in both (what moved it not told apart: the motion hook was not
+// read). 0, 1 and 3 have no case there (the switch leaves the eye where it is) and stay numbers, as does 2 (the eye set
+// to the aim point, as the look-at is).
 #define CAMERA_SCRIPT_MODE_QUARTER_FOLLOW 8 // Urban City room 0x36's zones 2 and 3 (Spike placed by hand in one,
                                             // the stick held in both): the view's eye moved about a quarter of
                                             // Spike's x / z movement (40 of 151 and 243 of 967; 236 of 970 and 144
@@ -230,6 +258,8 @@ typedef struct CameraActor {
                                             // eye unchanged for the 110 VSyncs he was in it (seen in RAM); Spike far
                                             // down a lit corridor (seen in game). From the code the eye is held at
                                             // the script's point for as long as the mode runs
+#define CAMERA_SCRIPT_MODE_ORBIT 5
+#define CAMERA_SCRIPT_MODE_GLIDE 7
 
 // A vehicle camera hook of the stage overlays (D_80141390_specterFactoryTankCams, D_8014440C_tvTowerTankCams).
 typedef void (*VehicleCamFn)(int);

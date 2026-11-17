@@ -412,7 +412,7 @@ s32 Room_SetupModels_8003246C(void) {
     D_800EC060_roomGrid.w = ((RoomMapHdr *)D_800EC410_game.roomMap)->w;
     D_800EC060_roomGrid.d = ((RoomMapHdr *)D_800EC410_game.roomMap)->h;
 
-    if (!(D_800EC410_game.roomHeader->flags & 2)) {
+    if (!(D_800EC410_game.roomHeader->flags & ROOMFILE_NO_GROUND_GRID)) {
         D_800EC060_roomGrid.colourCount = ((RoomMapHdr *)D_800EC410_game.roomMap)->n;
         D_800EC060_roomGrid.cells = ((RoomMapHdr *)D_800EC410_game.roomMap)->data;
         D_800EC060_roomGrid.colours = &((RoomMapHdr *)D_800EC410_game.roomMap)->data[D_800EC060_roomGrid.w * D_800EC060_roomGrid.d];

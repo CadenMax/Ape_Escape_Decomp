@@ -468,17 +468,17 @@ void Camera_Select_80046E08(void) {
         return;
     }
 
-    mode = 0;
+    mode = CAMERA_BLEND_STEP;
 
     if (cur == D_800E6990_cameraCtl.lookCam || idx == D_800E6990_cameraCtl.lookCam) {
-        mode = 2;
+        mode = CAMERA_BLEND_EASE;
     } else if (kind == 3 || D_800E6990_cameraCtl.selKind == 3) {
-        mode = 3;
+        mode = CAMERA_BLEND_CUT;
     } else if (kind == 5) {
         from = &D_800B4E00_cameras[cur];
         to = &D_800B4E00_cameras[idx];
         if (to->snap != 0) {
-            mode = 3;
+            mode = CAMERA_BLEND_CUT;
         } else {
             dir.vx = D_800EC2A0_player.posX - from->eye.vx;
             dir.vy = 0;
@@ -490,7 +490,7 @@ void Camera_Select_80046E08(void) {
             }
         }
     } else if (kind == 1 && (u8)(D_800E6990_cameraCtl.selKind - 4) < 2) {
-        mode = 1;
+        mode = CAMERA_BLEND_STEP_EASE;
         Camera_ResetFollowToEye_80049534();
     }
 
@@ -692,7 +692,7 @@ void Camera_InitRoom_80047774(void) {
     D_800E6990_cameraCtl.geomScreen = 0x148;
     Camera_SetGeomScreen_80046DA0(0x148);
     D_800E6990_cameraCtl.blend = 0;
-    D_800E6990_cameraCtl.blendMode = 0;
+    D_800E6990_cameraCtl.blendMode = CAMERA_BLEND_STEP;
     Camera_EndSlingshotAim_8004B530();
     hdr = D_800EC410_game.cameraData;
     D_800E6990_cameraCtl.tblBase = (s32)D_800EC410_game.cameraTable;
@@ -950,7 +950,7 @@ void Camera_Blend_80048010(void) {
     }
 
     switch (D_800E6990_cameraCtl.blendMode) {
-    case 0:
+    case CAMERA_BLEND_STEP:
     default:
         if (D_800E6990_cameraCtl.blend < 0x20) {
             D_800E6990_cameraCtl.blend -= 1;
@@ -958,17 +958,17 @@ void Camera_Blend_80048010(void) {
             D_800E6990_cameraCtl.blend -= 3;
         }
         break;
-    case 1:
+    case CAMERA_BLEND_STEP_EASE:
         if (D_800E6990_cameraCtl.blend < 0x30) {
             D_800E6990_cameraCtl.blend = D_800E6990_cameraCtl.blend * 7 / 8;
         } else {
             D_800E6990_cameraCtl.blend -= 8;
         }
         break;
-    case 2:
+    case CAMERA_BLEND_EASE:
         D_800E6990_cameraCtl.blend = D_800E6990_cameraCtl.blend * 3 / 4;
         break;
-    case 3:
+    case CAMERA_BLEND_CUT:
         D_800E6990_cameraCtl.blend = 0;
         break;
     }

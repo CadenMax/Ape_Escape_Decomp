@@ -41,7 +41,7 @@ typedef struct GroundNode {
     s16 y;                              // 0x02 y in 512-unit cells (the node's level)
     s16 z;                              // 0x04 z in 512-unit cells
     GroundBox box;                      // 0x06 the shape's half-size and height
-    s16 colFlags;                       // 0x0C collision flags (0x2000 not for query mode 2, 0x8000 to Collision_ShapeFilter)
+    s16 colFlags;                       // 0x0C collision flags, COLFLAG_* (roomobj.h)
     s16 surface;                        // 0x0E surface code
     s16 next;                           // 0x10 the next node up in the cell, < 0 = none
     u8 type;                            // 0x12 low byte of the shape word: the groundShapes index

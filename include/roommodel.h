@@ -237,12 +237,12 @@ extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 // The prim emitters' flags byte (scratchpad 0x1F8003F4), set by each draw before Model_EmitPrims_800180D8 and read by
 // Model_EmitG3 / G4 / F3 / F4 / FT3 / GT3 / FT4 / GT4 and the subdividers; for the room's models
 // RoomModels_Draw_80016F54 passes RoomModel_Draw_80017F1C bits 24-27 of RoomModelHdr.flags ORed with the room header's
-// flags & 4 (one of its branches the room header bit alone). Two bits named from the code, each with one meaning in
-// every reader: NO_SUBDIV (read by Model_EmitFT4 and Model_EmitGT4 only): when clear, a quad that is not in the fog
-// band and not semi-transparent, whose first GTE NCLIP value is above 0 and second below 0 and whose difference is
-// 0x1388 or more, is split by Model_SubdivFT4_8001E848 / Model_SubdivGT4_8001DB94 (one level, two from an opz of
-// 0x4E21); when set it is drawn as one prim. Those are the emitters' only calls into the subdividers. NO_FOG_BLEND
-// (read by the G3 / G4 / FT3 / GT3 / FT4 / GT4 emitters): when clear, a face past the fog start is made
+// ROOMFILE_NO_FOG_BLEND (roomgrid.h; one of its branches the room header bit alone). Two bits named from the code, each
+// with one meaning in every reader: NO_SUBDIV (read by Model_EmitFT4 and Model_EmitGT4 only): when clear, a quad that
+// is not in the fog band and not semi-transparent, whose first GTE NCLIP value is above 0 and second below 0 and whose
+// difference is 0x1388 or more, is split by Model_SubdivFT4_8001E848 / Model_SubdivGT4_8001DB94 (one level, two from an
+// opz of 0x4E21); when set it is drawn as one prim. Those are the emitters' only calls into the subdividers.
+// NO_FOG_BLEND (read by the G3 / G4 / FT3 / GT3 / FT4 / GT4 emitters): when clear, a face past the fog start is made
 // semi-transparent (G3 / G4: past fogStart, with the blend bits from the face's data byte; FT3 / GT3 / FT4 / GT4: in
 // the fog band, with blend mode 1 when that byte is nonzero and 0 when it is zero, FT3 instead choosing 0 with bit 8
 // set and 1 without), and FT3 / GT3 / FT4 / GT4 also draw a fog polygon over a fog-band face that was not already

@@ -2768,7 +2768,7 @@ s32 Collision_UpdateAttack_800780E8(s32 type, CollisionNode *self) {
 
     if (mode != 0) {
         if (type == 7) {
-            D_800EC410_game.queryMode = 2;
+            D_800EC410_game.queryMode = GAME_QUERY_PAIRED;
         } else {
             D_800EC410_game.queryMode = GAME_QUERY_PROBE;
         }
@@ -3009,7 +3009,7 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
             continue;
         }
 
-        if (mode == 2 && (D_800B2190_collisionProbes[i].node->colFlags & 0x2000)) {
+        if (mode == 2 && (D_800B2190_collisionProbes[i].node->colFlags & COLFLAG_NO_NET_TARGET_ATTACK)) {
             continue;
         }
 
@@ -3055,7 +3055,7 @@ s32 Collision_QuerySurface_80078CFC(u32 queryCode, s32 *pos, s16 *hit) {
             continue;
         }
 
-        if (mode == 2 && (D_800B219C_collisionObj->colFlags & 0x2000)) {
+        if (mode == 2 && (D_800B219C_collisionObj->colFlags & COLFLAG_NO_NET_TARGET_ATTACK)) {
             continue;
         }
 
@@ -3392,7 +3392,9 @@ s32 Room_AreaAt_80079858(s32 x, s32 y, s32 z) {
     return ret;
 }
 
-// Shape filter for Collision_QuerySurface_80078CFC and Ground_RoomObjHeight_8004DF58 by Game.queryMode and colFlags & 0x8000: shapes 1/5-8 and cylinder sub-types 0x36/0x4E-0x51 count only when flagged (mode 0), or only flagged/unflagged pairs match (mode 2); mode 1 accepts all.
+// Shape filter for Collision_QuerySurface_80078CFC and Ground_RoomObjHeight_8004DF58 by Game.queryMode and
+// colFlags & 0x8000: shapes 1/5-8 and cylinder sub-types 0x36/0x4E-0x51 count only when flagged (mode 0), or only
+// flagged/unflagged pairs match (GAME_QUERY_PAIRED); GAME_QUERY_PROBE accepts all.
 s32 Collision_ShapeFilter_80079A88(s32 shape, s16 flagged) {
     u16 needsFlag;
     u16 lo;

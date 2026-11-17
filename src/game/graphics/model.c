@@ -1003,7 +1003,7 @@ void RoomModels_Draw_80016F54(void) {
     sc->fogStart = D_800EC060_roomGrid.fogStart;
     mask = Room_AreaMaskAt_8004628C(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ, 1);
     mask |= Room_AreaMaskAt_8004628C(D_800EC410_game.cameraEye.vx, D_800EC410_game.cameraEye.vy, D_800EC410_game.cameraEye.vz, 1);
-    fl = D_800EC410_game.roomHeader->flags & 4;
+    fl = D_800EC410_game.roomHeader->flags & ROOMFILE_NO_FOG_BLEND;
 
     while (i >= 0) {
         // set per model so loop.c hoists its %hi first (the case 3 %hi then merges into it)

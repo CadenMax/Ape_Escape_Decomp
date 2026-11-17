@@ -109,7 +109,7 @@ typedef struct ScriptModel {
     s16 dirZ;               // 0x64
     u8 pad66[0xA];          // 0x66 no access in retail or the prototype
     s16 loopAnim;           // 0x70 animation started when the current one passes its end; -1 holds the last frame
-    u16 flags;              // 0x72 bit 0 = active (updated and drawn), bit 1 = drawn half solid / half wireframe
+    u16 flags;              // 0x72 SCRIPT_MODEL_*
     struct AnimRange *anims; // 0x74 {start, end} per animation
     s16 dirToX;             // 0x78 facing lerp destination
     s16 dirToY;             // 0x7A
@@ -120,5 +120,15 @@ typedef struct ScriptModel {
     s16 posToZ;             // 0x84
     s16 posSteps;           // 0x86 frames left in the position lerp
 } ScriptModel;
+
+// ScriptModel.flags, from the code: written whole by script op 0x000 + n (the value from the script) and cleared as
+// each screen binds its models. ACTIVE: Results_UpdateModels_80137F48, Briefing_UpdateModels_801399DC and
+// NewGadget_UpdateModels_80137DEC skip a model without it (no facing or position lerp, no animation step, no draw).
+// SPLIT_DRAW, read by the briefing's only: the model is drawn solid above a screen row (Briefing_ClampVertsY_80139F18
+// mode 1) and as a wireframe below it (mode 0), the row moving with a sine of the frame counter, and
+// Briefing_CopySplitRow_80139E44 copies that row; in GAME_MODE_RACE_BRIEFING such a model is posed but not drawn. The
+// results and new-gadget screens test bit 0 only; the game-over screen only clears the field.
+#define SCRIPT_MODEL_ACTIVE 0x1
+#define SCRIPT_MODEL_SPLIT_DRAW 0x2
 
 #endif

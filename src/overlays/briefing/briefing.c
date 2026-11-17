@@ -2115,7 +2115,7 @@ void Briefing_UpdateModels_801399DC(ScriptModel *arr) {
 
     for (i = 0; i < 5; i++) {
         p = &arr[i];
-        if (!(p->flags & 1)) {
+        if (!(p->flags & SCRIPT_MODEL_ACTIVE)) {
             continue;
         }
 
@@ -2152,7 +2152,7 @@ void Briefing_UpdateModels_801399DC(ScriptModel *arr) {
         Model_PoseBones_800157A0((SkinnedModel *)p, 1);
         Model_ProjectVerts_80016A80((SkinnedModel *)p);
 
-        if (p->flags & 2) {
+        if (p->flags & SCRIPT_MODEL_SPLIT_DRAW) {
             if (D_800EC410_game.gameMode == GAME_MODE_RACE_BRIEFING) {
                 continue;
             }

@@ -42,6 +42,17 @@ typedef struct PadRecv {
 #define PADRECV_OK 0
 #define PADRECV_NONE 0xFF
 
+// Pad.flags, from the code: how far Pad_Setup_80012CA0 got. MAIN_MODE_SET: written alone (ACT_ALIGNED cleared) once
+// libpad accepted PadSetMainMode with lock 3 for id 7 (the current mode's offset when the current id is 7, else the
+// id-table entry that is 7; Pad_Setup returns -1 when there is none); while it is set Pad_Setup skips that step.
+// ACT_ALIGNED: ORed in once libpad accepted PadSetActAlign (that step itself is gated by actAligned, not by this bit).
+// Pad_Setup(0) clears the whole word (through its word pointer into the motor buffer). Pad_Update_80013254 reads it
+// through the alias: with libpad's PadStateFindPad it calls Pad_Setup(0) unless MAIN_MODE_SET is set, with
+// PadStateStable it calls Pad_Setup(1) unless both bits are set, and with both set Pad_Setup(0) when the current id is
+// not 7. Galaxy Monkey keeps the same two steps per player in its own byte (GALAXY_PAD_).
+#define PADSETUP_MAIN_MODE_SET 0x1
+#define PADSETUP_ACT_ALIGNED 0x2
+
 // One stick sample, written by Pad_ReadSticks_8001300C from the receive buffer:
 // b[0] right X, b[1] right Y, b[2] left X, b[3] left Y, signed around 0,
 // + = right / up (x = raw - 0x80, y = 0x7F - raw). Demos record whole words.
@@ -83,7 +94,7 @@ typedef struct Pad {
     s32 repeat;             // 0x168 newly pressed, plus d-pad auto-repeat after 16 frames (alias D_800E5548_padRepeat)
     s32 repeat2;            // 0x16C port 2
     u32 head;               // 0x170 index of the newest sample (0-39); unsigned: `(head + i) % 40`
-    s32 flags;              // 0x174 bit 0 analog mode locked, bit 1 actuators aligned (alias D_800E5554_padFlags)
+    s32 flags;              // 0x174 PADSETUP_* (alias D_800E5554_padFlags)
     PadStickState state;    // 0x178 stick classes (alias D_800E5558_padLeftState)
     u16 unk17C;             // 0x17C only copied to the scratchpad by Player_Update
     u16 rightFlick;         // 0x17E bits raised this frame when the stick reaches full deflection: 8 after a fast jump, 4 otherwise (alias D_800E555E_padRightFlick)

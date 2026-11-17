@@ -599,7 +599,7 @@ void Player_Update_800607E0(void) {
                     Player_SetState_80064268(PLAYER_STATE_TWO_STEP_JUMP);
                 }
                 break;
-            case 0x36:
+            case PLAYER_STATE_TWO_STEP_JUMP_AIR:
                 Player_SetMode_8007B3D4(PLAYER_MODE_WARP_OUT);
                 break;
             }

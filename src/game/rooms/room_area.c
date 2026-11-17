@@ -294,7 +294,7 @@ s32 Ground_GetHeight_80043420(s32 x, s32 y, s32 z) {
     p->slopeZ = 0;
     p->slopeX = 0;
 
-    if (!(D_800EC410_game.roomHeader->flags & 2)) {
+    if (!(D_800EC410_game.roomHeader->flags & ROOMFILE_NO_GROUND_GRID)) {
         w = D_800EC060_roomGrid.w;
         d = D_800EC060_roomGrid.d;
         ax = x + (w << 8);
@@ -436,7 +436,7 @@ void RoomGrid_Draw_80043AAC(void) {
     src = D_800EC060_roomGrid.colours;
     s = (GridDrawScratch *)0x1F800000;
 
-    if (D_800EC410_game.roomHeader->flags & 1) {
+    if (D_800EC410_game.roomHeader->flags & ROOMFILE_NO_GRID_DRAW) {
         return;
     }
 

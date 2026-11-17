@@ -233,6 +233,14 @@ extern Player D_800EC2A0_player;
 #define PLAYER_STATE_PRETEND_HOLD 0x32  // held while R3 is held
 #define PLAYER_STATE_PRETEND_END 0x33   // back to 0x11
 #define PLAYER_STATE_TWO_STEP_JUMP 0x35 // the help text's "2-step jump"; 9 -> 0x35 -> 0x36 seen in game
+// TWO_STEP_JUMP_AIR: the 2-step jump's airborne part. From the state table it loops until Spike lands (0x37) or L3 is
+// held (0x15, the hip drop); its one code reader, Player_Update_800607E0's leave-stage path, sets PLAYER_MODE_WARP_OUT
+// in it. Seen in RAM after the leave-stage camera event was started by a call made by hand
+// (CameraScript_Event_8004BA2C(2) in Fossil Field room 0x01), no input, cookies held at 5 by hand: after
+// PLAYER_STATE_LEAVE_STAGE (y -1792 on all its rows), JUMP 5 VSyncs, JUMP_AIR 4, TWO_STEP_JUMP 17 (y -1973 to -2221, y
+// grows down), then this from the next row (-2235) to the record's end, WARP_OUT 2 VSyncs later and y held at -2243
+// (451 above LEAVE_STAGE's) from then on.
+#define PLAYER_STATE_TWO_STEP_JUMP_AIR 0x36
 #define PLAYER_STATE_SLIDE_BACKWARD 0x42 // Player_StartSlide_80066900: the slope runs against the facing (speed / 2)
 #define PLAYER_STATE_HIP_DROP_LAND 0x45 // the Hip Drop Attack's landing (PlayerAct_Land)
 #define PLAYER_STATE_SWIM_STILL 0x46    // in water, no move input (PlayerCond_NoMoveInput); the oxygen meter drains
@@ -342,7 +350,7 @@ extern Player D_800EC2A0_player;
                                     // (seen in RAM), Spike in the air in the shot (seen in game); the same states once
                                     // with no button, after the placement above the river (what started them not
                                     // told apart); the table also gives 0xA-0xD, 0x19, 0x1A,
-                                    // PLAYER_STATE_TWO_STEP_JUMP and 0x36
+                                    // PLAYER_STATE_TWO_STEP_JUMP and _TWO_STEP_JUMP_AIR
 #define PLAYER_CLASS_COVER 0x80     // PLAYER_STATE_TAKE_COVER, _COVER and _COVER_GET_UP after L3 was held: Spike lying
                                     // flat in the grass (seen in game); the table also gives the crawl and pretend
                                     // states
