@@ -100,7 +100,7 @@ s32 Mechanism_ShowOnTriggerInit_8013D158(Mechanism *spawn) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[spawn->roomObj];
-    spawn->state = 0;
+    spawn->state = SHOWONTRIGGER_WAIT;
     spawn->unk6 = 0;
 
     if (obj->model >= 0) {
@@ -135,7 +135,7 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
     e = &D_800EC410_game.mechanisms[spawn->unkC];
 
     switch (spawn->state) {
-    case 0:
+    case SHOWONTRIGGER_WAIT:
         state = e->state;
         if (state != 1) {
             break;
@@ -152,7 +152,7 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
         pos.vz = obj->z;
 
         if (spawn->unk8 == 0) {
-            spawn->state = 2;
+            spawn->state = SHOWONTRIGGER_TRAP;
             spawn->unk6 = 0x28;
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             break;
@@ -163,9 +163,9 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
         Sound_PlaySE_800878D0(0x7A);
         Effect_Spawn_80069918(EFFECT_STAR_BURST, &pos);
         break;
-    case 1:
+    case SHOWONTRIGGER_MONKEY:
         if (--spawn->unk6 < 0) {
-            spawn->state = 3;
+            spawn->state = SHOWONTRIGGER_DONE;
             break;
         }
 
@@ -177,9 +177,9 @@ s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
             Effect_Spawn_80069918(EFFECT_STAR_BURST, &pos);
         }
         break;
-    case 2:
+    case SHOWONTRIGGER_TRAP:
         if (--spawn->unk6 < 0) {
-            spawn->state = 3;
+            spawn->state = SHOWONTRIGGER_DONE;
             break;
         }
 
@@ -319,7 +319,7 @@ s32 Mechanism_BobbingBodyInit_8013D8F8(Mechanism *spawn) {
     d->shape.y = D_800B4E24_roomModels[spawn->unkC].posY;
     d->shape.z = D_800B4E24_roomModels[spawn->unkC].posZ;
     Collision_Set_80071EA4(COLLISION_NET_TARGET, &d->shape, (CollisionOwner *)d);
-    spawn->state = 0;
+    spawn->state = BOBBINGBODY_BOBBING;
     spawn->unk6 = 0;
     spawn->unkA = 0;
     spawn->unkE = d->shape.y;
@@ -337,12 +337,12 @@ s32 Mechanism_BobbingBodyUpdate_8013D9D4(Mechanism *spawn) {
     c->pos.y = d->shape.y;
     c->pos.z = d->shape.z;
 
-    if (spawn->state == 0) {
+    if (spawn->state == BOBBINGBODY_BOBBING) {
         if ((d->shape.contact >> 28) == CONTACT_NET) {
             Mechanism_Trigger_8008FD10(spawn->unk8, spawn);
             Collision_Remove_80072078(&d->shape);
             D_800B4E24_roomModels[spawn->unkC].areaMask = 0;
-            spawn->state = 1;
+            spawn->state = BOBBINGBODY_CAUGHT;
         } else {
             if (spawn->unkA == 0) {
                 spawn->unk6 += 4;

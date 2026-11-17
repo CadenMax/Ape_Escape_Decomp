@@ -495,7 +495,7 @@ void ZakoAI_Type10_4B_DrawGlow_8013DD60(Zako *self) {
 void ZakoAI_Type10_4B_StartReturn_8013DDAC(Zako *z, Zako *unused) {
     s32 temp;
 
-    z->state = 4;
+    z->state = ZAKO_T10_4B_GLOW_STATE_RETURN;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
     z->flags.w = z->flags.w & ~ZAKO_FLAG_ROT_MODE;
@@ -504,7 +504,7 @@ void ZakoAI_Type10_4B_StartReturn_8013DDAC(Zako *z, Zako *unused) {
 }
 
 void ZakoAI_Type10_4B_StartWindup_8013DE38(Zako *z) {
-    z->state = 2;
+    z->state = ZAKO_T10_4B_GLOW_STATE_WINDUP;
     Obj_PlaySE_80055424(z, 0x6F);
     z->flags.w &= ~1;
     Obj_Countdown_800558AC(z, 0xA);
@@ -521,7 +521,7 @@ void ZakoAI_Type10_4B_Return_8013DEA4(Zako *z) {
     if (Zako_MoveToPoint_80055738(z, x, z->posY,
                       (z->homeZ + ((rsin(z->orbitAngle) * z->areaRadius) >> 12)),
                       0x14) != 0) {
-        z->state = 1;
+        z->state = ZAKO_T10_4B_GLOW_STATE_ORBIT;
         Obj_Countdown_800558AC(z, 0x1E);
     }
 
@@ -612,7 +612,7 @@ void ZakoAI_Type10_4B_Update_8013E150(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T10_4B_GLOW_STATE_ORBIT:
         Zako_OrbitHome_80055E8C(z, 8);
         Zako_ReturnToHomeY_80055BBC(z, 8);
         ZakoAI_Type10_4B_KeepAboveGround_8013DE84((int)z);
@@ -623,14 +623,14 @@ void ZakoAI_Type10_4B_Update_8013E150(Zako *z) {
             }
         }
         break;
-    case 2:
+    case ZAKO_T10_4B_GLOW_STATE_WINDUP:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
         ZakoAI_Type10_4B_DrawGlow_8013DD60(z);
         ZakoAI_Type10_4B_Sparks_8013DCE0(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 3;
+            z->state = ZAKO_T10_4B_GLOW_STATE_CHARGE;
             z->unkA8 = 0;
             z->flags.bits.b16 = 1;
             z->unkBC = D_800EC2A0_player.posX;
@@ -640,7 +640,7 @@ void ZakoAI_Type10_4B_Update_8013E150(Zako *z) {
             ZakoAI_Type10_4B_ChargeStartEffect_8013DC58(z);
         }
         break;
-    case 3:
+    case ZAKO_T10_4B_GLOW_STATE_CHARGE:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
 
         if (z->unk8F < 3) {
@@ -655,7 +655,7 @@ void ZakoAI_Type10_4B_Update_8013E150(Zako *z) {
         ZakoAI_Type10_4B_Sparks_8013DCE0(z);
         ZakoAI_Type10_4B_ChargeTrailEffect_8013DC94(z);
         break;
-    case 4:
+    case ZAKO_T10_4B_GLOW_STATE_RETURN:
         ZakoAI_Type10_4B_Return_8013DEA4(z);
         break;
     }
@@ -760,7 +760,7 @@ void ZakoAI_Type42_4C_DrawAnimPart_8013E77C(Zako *z) {
         next = frame + 1;
         p->animFrame = next;
 
-        if (z->state == 5) {
+        if (z->state == ZAKO_T42_4C_STATE_HIT) {
             if ((u16)(frame - 2) >= 0x10) {
                 p->animFrame = 4;
             }
@@ -793,12 +793,12 @@ void ZakoAI_Type42_4C_HandleSignal_8013E8E4(Zako *z) {
         if (z->monkeySignal == ZAKO_SIGNAL_MONKEY_ENTER_NODE) {
             if (!(z->flags.w & 1)) {
                 z->flags.w |= 1;
-                z->state = 2;
+                z->state = ZAKO_T42_4C_STATE_RISE_OR_HIDE;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
             } else {
                 z->flags.w &= ~1;
-                z->state = 2;
+                z->state = ZAKO_T42_4C_STATE_RISE_OR_HIDE;
                 z->anim = 1;
                 z->animFrame = z->animTable[1].start;
             }
@@ -813,7 +813,7 @@ s32 ZakoAI_Type42_4C_TakeHit_8013E970(Zako *e) {
     SVECTOR v;
 
     // CheckValidHit takes the zako; e reaches it through a0
-    if (e->state != 5 && e->state != 2 && ((s32 (*)(void))ZakoAI_Type42_4C_CheckValidHit_8013E864)() != 0) {
+    if (e->state != ZAKO_T42_4C_STATE_HIT && e->state != ZAKO_T42_4C_STATE_RISE_OR_HIDE && ((s32 (*)(void))ZakoAI_Type42_4C_CheckValidHit_8013E864)() != 0) {
         memset(&v, 0, 8);
         v.vx = e->posX;
         v.vy = e->posY;
@@ -827,7 +827,7 @@ s32 ZakoAI_Type42_4C_TakeHit_8013E970(Zako *e) {
         if (e->life != 0) {
             e->life--;
             if (e->life != 0 && (e->flags.w & 1)) {
-                e->state = 5;
+                e->state = ZAKO_T42_4C_STATE_HIT;
                 e->anim = 4;
                 e->animFrame = e->animTable[4].start;
                 Obj_PlaySE_80055424(e, 0x78);
@@ -837,7 +837,7 @@ s32 ZakoAI_Type42_4C_TakeHit_8013E970(Zako *e) {
                 Obj_PlaySE_80055424(e, 0x79);
                 e->status = 2;
                 e->velY = -0x5A;
-                e->state = 6;
+                e->state = ZAKO_T42_4C_STATE_BLOWN_UP;
                 e->rotZ = 0;
                 e->rotX = 0;
                 e->flags.w &= ~1;
@@ -886,7 +886,7 @@ s32 ZakoAI_Type42_4C_ReloadTime_8013EBC4(Zako *z) {
 void ZakoAI_Type42_4C_AddBodyHitSphere_8013EC50(Zako *z) {
     u8 cooldown;
 
-    if ((z->size != 0) && (z->state != 7)) {
+    if ((z->size != 0) && (z->state != ZAKO_T42_4C_STATE_WRECKED)) {
         cooldown = z->unkDE;
         if (cooldown != 0) {
             z->unkDE = cooldown - 1;
@@ -966,15 +966,15 @@ void ZakoAI_Type42_4C_Update_8013EEB4(Zako *z) {
         z->monkeySignal = 0;
 
         switch (z->state) {
-        case 5:
+        case ZAKO_T42_4C_STATE_HIT:
             if (z->animFrame >= z->animTable[z->anim].end) {
-                z->state = 3;
+                z->state = ZAKO_T42_4C_STATE_AIM;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
                 Obj_Countdown_800558AC(z, 0);
             }
             break;
-        case 6:
+        case ZAKO_T42_4C_STATE_BLOWN_UP:
             z->status = 2;
             z->velY += 7;
             z->posY += z->velY;
@@ -985,12 +985,12 @@ void ZakoAI_Type42_4C_Update_8013EEB4(Zako *z) {
 
             if (z->homeY + 100 < z->posY) {
                 z->posY = z->homeY + 100;
-                z->state = 7;
+                z->state = ZAKO_T42_4C_STATE_WRECKED;
                 Obj_PlaySE_80055424(z, 0x4D);
                 Effect_Explosion_8006B450(z->posX, z->posY, z->posZ);
             }
             break;
-        case 7:
+        case ZAKO_T42_4C_STATE_WRECKED:
             z->status = 2;
             Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
 
@@ -1009,7 +1009,7 @@ void ZakoAI_Type42_4C_Update_8013EEB4(Zako *z) {
                 }
             }
             break;
-        case 2:
+        case ZAKO_T42_4C_STATE_RISE_OR_HIDE:
             if (!(z->flags.w & 1)) {
                 z->size = 0;
                 z->posY = z->homeY + 0x68;
@@ -1023,23 +1023,23 @@ void ZakoAI_Type42_4C_Update_8013EEB4(Zako *z) {
 
                 z->loopSE = -1;
             } else if (ZakoAI_Type42_4C_Emerge_8013E5C0(z) != 0) {
-                z->state = 3;
+                z->state = ZAKO_T42_4C_STATE_AIM;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
                 Obj_Countdown_800558AC(z, 0xF);
             }
             break;
-        case 3:
+        case ZAKO_T42_4C_STATE_AIM:
             Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, z->turnSpeed);
             ZakoAI_Type42_4C_DrawGlow_8013EB7C(z, 0);
 
             if (Obj_Countdown_800558AC(z, -1) == 0 && Zako_SeesPlayer_800567D8(z, 0x5A, 0xB50, 0x1200) != 0) {
-                z->state = 4;
+                z->state = ZAKO_T42_4C_STATE_FIRE;
                 z->anim = 3;
                 z->animFrame = z->animTable[3].start;
             }
             break;
-        case 4:
+        case ZAKO_T42_4C_STATE_FIRE:
             Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, z->turnSpeed);
 
             if (z->animFrame == z->animTable[z->anim].start + 0xF) {
@@ -1049,7 +1049,7 @@ void ZakoAI_Type42_4C_Update_8013EEB4(Zako *z) {
             ZakoAI_Type42_4C_DrawGlow_8013EB7C(z, 1);
 
             if (z->animFrame >= z->animTable[z->anim].end) {
-                z->state = 3;
+                z->state = ZAKO_T42_4C_STATE_AIM;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
                 Obj_Countdown_800558AC(z, ZakoAI_Type42_4C_ReloadTime_8013EBC4(z));

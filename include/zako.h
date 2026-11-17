@@ -600,13 +600,30 @@ extern s8 D_800E78AC_zakoValue2;
 // Types 0x10 / 0x4B (one handler for both, from the code; these three stages place only 0x10) in Primitive Ocean
 // (ZakoAI_Type10_4B_Update_80140984), Dark Ruins (ZakoAI_Type10_4B_Update_8013F408, bns.03E000) and Dexter's Island
 // (bns.06B800), whose state code reads the same; the 0x10 / 0x4B handlers of Specter's Factory, Urban City and Specter
-// Land rooms 0x4E-0x55 are other code and stay numbers. 1 -> 2 -> 3 -> 4 -> 1 in all three (seen in
+// Land rooms 0x4E-0x55 are other code (ZAKO_T10_4B_GLOW_STATE_*, below). 1 -> 2 -> 3 -> 4 -> 1 in all three (seen in
 // game): in 3 it comes down at Spike, and 3 ends as its hit lands (contact kind 6, Spike knocked back, player state
 // 0x1B); 4 takes it back up, then 1.
 #define ZAKO_T10_4B_STATE_ORBIT 1          // circles its home
 #define ZAKO_T10_4B_STATE_WINDUP 2         // turns to Spike
 #define ZAKO_T10_4B_STATE_CHARGE 3         // flies at Spike (at the position locked in the windup, and SE 0xA6, from the code)
 #define ZAKO_T10_4B_STATE_RETURN 4         // back to its orbit
+
+// Types 0x10 / 0x4B (one handler for both, from the code) of Specter's Factory (ZakoAI_Type10_4B_* of bns.078000 and
+// bns.07D000), Specter Land rooms 0x4E-0x55 (bns.0A3000) and Urban City (bns.073000, which places neither type), whose
+// state code reads the same in all four: other code than ZAKO_T10_4B_STATE_'s (from the code a timed windup with SE
+// 0x6F, and a glow, sparks and a trail drawn in the windup and charge), so its own prefix. Seen in Specter's Factory
+// room 0x3B (a 0x4B) with Spike placed 768 from its home in z, 100 above the floor (he dropped to it), the camera held
+// on it, cookies held at 5, no input: 1 -> 2 -> 3 -> 4 -> 1 once; its hit knocked Spike back
+// (PLAYER_STATE_KNOCKED_BACK) on 4's first row. With the camera not held it stayed in 1 for a whole 902-VSync run
+// (from the code its sight test fails while it is off screen). A grey machine with thin legs, flying (seen in game).
+#define ZAKO_T10_4B_GLOW_STATE_ORBIT 1     // circles its home (526 VSyncs from load, the camera held on it)
+#define ZAKO_T10_4B_GLOW_STATE_WINDUP 2    // 22 VSyncs, 1,021 from Spike in x/z: a red glow on it (seen in game);
+                                           // from the code it turns to him
+#define ZAKO_T10_4B_GLOW_STATE_CHARGE 3    // 36 VSyncs: flies down at him, 330 in y, to 139 from him in x/z, an orange
+                                           // streak and a pale ring behind it (seen in game); from the code it ends
+                                           // when its hit lands
+#define ZAKO_T10_4B_GLOW_STATE_RETURN 4    // 168 VSyncs, back up 330 to its orbit height, then
+                                           // ZAKO_T10_4B_GLOW_STATE_ORBIT
 
 // Type 0x0F: ZakoAI_Type0F_Update_8013D714 of Cryptic Relics and the copies of Primitive Beach (bns.044800), Primitive
 // Ocean (bns.046800) and Trick Castle (bns.062800), whose state code reads the same (from the code); Specter Land rooms
@@ -850,6 +867,22 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T12_17_STATE_CHASE 3      // drifts toward Spike
 #define ZAKO_T12_17_STATE_ZAP 4        // beside him with thin blue-white zigzag lines around it
 #define ZAKO_T12_17_STATE_REST 5       // floats near him with no lines
+// Types 0x12 / 0x17 of TV Tower (ZakoAI_Type12_17_* of bns.082800, one handler for both, from the code): other code
+// than Icicle Cave's ZAKO_T12_17_STATE_* (from the code it starts a chase on sight, and a chase that loses Spike goes
+// to 5 rather than 1), so its own prefix; room 0x40 holds the overlay's only 0x17s (three). Seen in room 0x40 (one
+// of the three) with Spike placed 500 from it in x at y -1000 (he fell into the pool and swam), then back at his load
+// position on the deck, 6,613 from it in x/z (a jump state for 8 VSyncs after that placement), cookies held at 5, the
+// camera not held, no input: 1 -> 3 -> 4 -> 5 -> 1 -> 2 -> 1, then far from him 1 -> 2 -> 1. Spike was hurt while
+// swimming (PLAYER_STATE_SWIM_HURT) from 4 VSyncs into its 4 and pushed away (cause not told apart). Seen in RAM only
+// (the shots show round grey machines in the pool, this one not told apart from the other two).
+#define ZAKO_T12_17_ROOM40_STATE_IDLE 1    // at its home: 50 VSyncs before the chase, 170 and 302 between the others,
+                                           // 192 at the end (cut)
+#define ZAKO_T12_17_ROOM40_STATE_SPARK 2   // 32 VSyncs both times, whether Spike was 1,086 or 6,613 away in x/z; from
+                                           // the code its model swapped and zigzag sparks
+#define ZAKO_T12_17_ROOM40_STATE_CHASE 3   // 38 VSyncs: moved at Spike, from 500 to 129 from him in x/z; from the code
+                                           // only while he is at or below y -869
+#define ZAKO_T12_17_ROOM40_STATE_ZAP 4     // 62 VSyncs beside him; from the code zigzag sparks and its hit sphere
+#define ZAKO_T12_17_ROOM40_STATE_REST 5    // 122 VSyncs, then ZAKO_T12_17_ROOM40_STATE_IDLE
 // Type 0x38 in Frozen Ocean (ZakoAI_Type38_* of bns.04B800) and Monkey Hot Springs (bns.056000): a snowman with a
 // bucket for a hat. Spike near: 2 -> 3 -> 4 -> 3 -> 5 -> 1 in both (seen in game). Icicle Cave's copy is in no slot of
 // the room 0x1E-0x20 scenes and was not seen.
@@ -1288,6 +1321,37 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T3D_STATE_DOWN 2           // 118 VSyncs each time: on the floor in a white ring of dust, later raised off
                                         // it again (seen in game); from the code SE 0x79, its hit sphere on for 0x2A
                                         // frames of its animation, and its slot killed at the animation's end
+
+// Types 0x42 / 0x4C (one handler for both, from the code; both rooms place only 0x4C) of Specter's Factory room 0x38
+// (ZakoAI_Type42_4C_* of bns.078000) and TV Tower room 0x42 (bns.082800), whose code reads the same: a machine
+// that waits hidden in the floor, raised and lowered by its monkeySignal (from the code a monkey reaching a flagged
+// path node writes it). Seen in room 0x38 with Spike in the tank (the scene has him riding it), he and the tank
+// placed 2,000 from the machine in x at load and his facing written toward it, its monkeySignal written 1 by hand at
+// load, cookies held at 5, the camera not held, R3 (the tank's cannon) pressed at times: 2 -> 3 -> 4 -> 3 -> 4 ...,
+// each cannon hit with life left 5 then 3 -> 4, and the hit that took its last life 6 -> 7; in one run the signal
+// written again by hand twice (lowered, then raised again). In that run the tank was lost after the machine's third
+// hit (Spike off it, then hurt on foot while it fired; causes not told apart). A green-and-grey machine with a square
+// dark barrel, red lights and a pink-faced figure under a blue canopy, on a round base (seen in game). Seen in room
+// 0x42 in RAM only (the held camera showed a wall), with the signal written by hand and Spike on foot
+// placed 1,500 from it in x, 100 above the floor (no fall state): 2 -> 3 -> 4 -> 3 ...; Spike hurt three times
+// while it fired (cause not told apart).
+#define ZAKO_T42_4C_STATE_RISE_OR_HIDE 2   // from each signal: with its raised flag set, 138 VSyncs, a pale green light
+                                           // column over its base, then the machine rising 112 in it (seen in game);
+                                           // with the flag cleared (the second write), back down on its first row and
+                                           // only its base in view (seen in game) until the next signal, 100 VSyncs
+#define ZAKO_T42_4C_STATE_AIM 3            // 32 VSyncs after rising, 46 to 60 between shots, 2 after a hit; from the
+                                           // code it turns to Spike and waits out a reload countdown set from his
+                                           // distance
+#define ZAKO_T42_4C_STATE_FIRE 4           // 58 VSyncs most times (59 and 63 once each), 34 to 50 when a hit cut it: a
+                                           // red flash on its top (seen in game); from the code one shell at its
+                                           // animation's frame 15
+#define ZAKO_T42_4C_STATE_HIT 5            // 28 to 33 VSyncs from each cannon hit with life left, its life 1 lower on
+                                           // its first row: a white flash on it (seen in game); hits are not counted in
+                                           // this state or in 2 (from the code)
+#define ZAKO_T42_4C_STATE_BLOWN_UP 6       // 57 VSyncs from the hit that took its last life: thrown up 534 and down
+                                           // again, seen in the air among explosions (seen in game)
+#define ZAKO_T42_4C_STATE_WRECKED 7        // from then to the run's end (512 VSyncs, cut): 108 below its raised
+                                           // height, broken open on its base (seen in game); from the code dark smoke
 
 // Type 0x3E of Jungle River (ZakoAI_Type3E_* of bns.037800, room 0x06) and Urban City (ZakoAI_Type3E_* of bns.073000,
 // room 0x35), the same steps in two copies; a small yellow-and-black striped flier: 1 -> 2 -> 3 -> 1 (seen in game,

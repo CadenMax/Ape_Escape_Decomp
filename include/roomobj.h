@@ -1597,6 +1597,46 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define TRAININGPAD_RUN 1               // from then to the room's last row (92 VSyncs): its room object running (mode
                                         // 2), 42 down within its first 11 VSyncs, then still; Spike's x and z held by
                                         // it (from the code) and carried down 42
+
+// Mechanism_ShowOnTriggerInit_8013D158 / _Update_8013D208 (Time Station room 0x5C, bns.0C3000): six entries, each
+// watching one of the room's six floor switches; three have unk8 1-3 (from the code the room's random-monkey init
+// writes a monkey's number + 1 there; at load the room's monkey 0 stood at such an entry's object), three have 0.
+// Room 0x5C reached by the game's own room change from room 0x5A, Spike placed 100 above the pad there inside the door
+// zone to room 0x5C. In room 0x5C Spike placed 100 above one switch (he dropped onto it), later above another,
+// cookies held at 5, no input. Seen in RAM only; after the first switch the third of three red panels above the door
+// turned cyan between 7 and 17 VSyncs after its entry went 1 (seen in game; what turned it was not told apart).
+#define SHOWONTRIGGER_WAIT 0            // until its switch reads pressed (on that row)
+#define SHOWONTRIGGER_MONKEY 1          // unk8 not 0: 42 VSyncs, its count 20 to 0 (-1 on the next state's first
+                                        // row); from the code its model shown and star bursts with SE 0x7A
+#define SHOWONTRIGGER_TRAP 2            // unk8 0: 83 VSyncs, its count 40 to 0 (-1 on the next state's first row),
+                                        // its collision off; on the row its count read 20 Spike's state went
+                                        // PLAYER_STATE_DEATH with cookies held at 5, then PLAYER_STATE_DEATH_END and
+                                        // the room started again; from the code explosions, SE 0x4D / 0x5F and an XA
+#define SHOWONTRIGGER_DONE 3            // from then until the room started again
+
+// Mechanism_BobbingBodyInit_8013D8F8 / _Update_8013D9D4 (Time Station room 0x62, bns.0C3000): a net target on room
+// model unkC. Room 0x62 reached by the game's own room change from room 0x5A, Spike placed 100 above the room's
+// training pad there (inside the door zone to room 0x62). In room 0x62 Spike placed 300 from the target in x, in the
+// water, his facing and swim direction written toward it and R3 pressed (from the code the Water Net's shot), cookies
+// held at 5. Seen in RAM only, but for a white flash with a pink star in the capture.
+#define BOBBINGBODY_BOBBING 0           // moving 4 a game update between 256 above and 256 below its base height
+                                        // (258 VSyncs from one end to the other)
+#define BOBBINGBODY_CAUGHT 1            // from the shot's catch to the run's end (391 VSyncs, cut): monkeys caught 0
+                                        // to 1 and Spike's capture mode on the row before, its model hidden, the
+                                        // room's door entry (unk8) triggered: DOOR_WAIT_AT_REST to DOOR_MOVING, then
+                                        // DOOR_WAIT_MOVED 138 VSyncs later
+
+// Mechanism_TriggeredMoveUpdate_801413AC (The Great Wall room 0x2A, bns.05D800; init Mechanism_DefaultInit), entry 0,
+// triggered by the room's TouchSwitch. Seen with the Stun Club put in Spike's hand by a RAM write, Spike placed 302
+// above the floor beside the switch, turned to face it (facing written) and swung as he dropped (the switch hit; no
+// fall state), the camera held looking at the entry's room object, cookies held at 5. A grey carved stone slab (seen
+// in game).
+#define TRIGGEREDMOVE_MOVING 1          // from the switch's hit (the same row), 318 VSyncs: its object's step
+                                        // (unk32) 0 to 158 (159 on the next state's first row), the slab sinking
+                                        // 1,527 into the floor and opening the way to a walkway (seen in game); from
+                                        // the code loop SE 0x7C
+#define TRIGGEREDMOVE_DONE 2            // from the step 159 (unkC * 2 + 1) to the run's end (349 VSyncs, cut): the
+                                        // slab still, 1,530 below its start; its object's mode 1
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

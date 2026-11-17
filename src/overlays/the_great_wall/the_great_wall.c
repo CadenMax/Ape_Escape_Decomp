@@ -2118,14 +2118,14 @@ s32 Mechanism_TriggeredMoveUpdate_801413AC(Mechanism *se) {
 
     obj = &D_800EC410_game.roomObjs[se->roomObj];
     state = se->state;
-    if (state == 1) {
+    if (state == TRIGGEREDMOVE_MOVING) {
         if (obj->unk32 == state) {
             se->unk8 = Sound_PlayLooped_800879B8(0, 0x7C);
         }
 
         if (obj->unk32 >= (se->unkC * 2) + 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | 1;
-            se->state = 2;
+            se->state = TRIGGEREDMOVE_DONE;
             Sound_StopSE_80088144(0x7C, se->unk8);
         }
     }

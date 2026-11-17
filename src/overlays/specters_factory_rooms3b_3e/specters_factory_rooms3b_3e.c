@@ -528,7 +528,7 @@ void ZakoAI_Type10_4B_DrawGlow_8013DC84(Zako *z) {
 void ZakoAI_Type10_4B_StartReturn_8013DCD0(Zako *z) {
     s32 angle;
 
-    z->state = 4;
+    z->state = ZAKO_T10_4B_GLOW_STATE_RETURN;
     z->anim = 0;
     z->animFrame = z->animTable[0].start;
     z->flags.w &= ~ZAKO_FLAG_ROT_MODE;
@@ -537,7 +537,7 @@ void ZakoAI_Type10_4B_StartReturn_8013DCD0(Zako *z) {
 }
 
 void ZakoAI_Type10_4B_StartWindup_8013DD5C(Zako *z) {
-    z->state = 2;
+    z->state = ZAKO_T10_4B_GLOW_STATE_WINDUP;
     Obj_PlaySE_80055424(z, 0x6F);
     z->flags.w &= ~1;
     Obj_Countdown_800558AC(z, 0xA);
@@ -554,7 +554,7 @@ void ZakoAI_Type10_4B_Return_8013DDC8(Zako *z) {
     tx = z->homeX + ((rcos(z->orbitAngle) * z->areaRadius) >> 12);
     tz = z->homeZ + ((rsin(z->orbitAngle) * z->areaRadius) >> 12);
     if (Zako_MoveToPoint_80055738(z, tx, z->posY, tz, 0x14) != 0) {
-        z->state = 1;
+        z->state = ZAKO_T10_4B_GLOW_STATE_ORBIT;
         Obj_Countdown_800558AC(z, 0x1E);
     }
 
@@ -641,7 +641,7 @@ void ZakoAI_Type10_4B_Update_8013E074(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T10_4B_GLOW_STATE_ORBIT:
         Zako_OrbitHome_80055E8C(z, 8);
         Zako_ReturnToHomeY_80055BBC(z, 8);
         ZakoAI_Type10_4B_KeepAboveGround_8013DDA8((int)z);
@@ -652,14 +652,14 @@ void ZakoAI_Type10_4B_Update_8013E074(Zako *z) {
             }
         }
         break;
-    case 2:
+    case ZAKO_T10_4B_GLOW_STATE_WINDUP:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
         ZakoAI_Type10_4B_DrawGlow_8013DC84(z);
         ZakoAI_Type10_4B_Sparks_8013DC04(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
-            z->state = 3;
+            z->state = ZAKO_T10_4B_GLOW_STATE_CHARGE;
             z->unkA8 = 0;
             z->flags.bits.b16 = 1;
             z->unkBC = D_800EC2A0_player.posX;
@@ -669,7 +669,7 @@ void ZakoAI_Type10_4B_Update_8013E074(Zako *z) {
             ZakoAI_Type10_4B_ChargeStartEffect_8013DB7C(z);
         }
         break;
-    case 3:
+    case ZAKO_T10_4B_GLOW_STATE_CHARGE:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
 
         if (z->unk8F < 3) {
@@ -684,7 +684,7 @@ void ZakoAI_Type10_4B_Update_8013E074(Zako *z) {
         ZakoAI_Type10_4B_Sparks_8013DC04(z);
         ZakoAI_Type10_4B_ChargeTrailEffect_8013DBB8(z);
         break;
-    case 4:
+    case ZAKO_T10_4B_GLOW_STATE_RETURN:
         ZakoAI_Type10_4B_Return_8013DDC8(z);
         break;
     }
