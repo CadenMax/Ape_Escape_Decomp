@@ -253,17 +253,23 @@ extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
 // pressed, 21 times (9 swings started, 3 hits), cookies held at 5 by hand; no defeat; Spike knocked down four times,
 // what hit him not told apart).
 // Speeds are the x / z length of vel; "toward Spike" = vel within 45 degrees of the direction to him, while he was
-// moved by hand. The value stays in a slot while it is ROOM46_SEEKER_FREE.
+// moved by hand. The value stays in a slot while it is ROOM46_SEEKER_FREE. A mode's first row can still show the
+// speed the previous mode's last update left.
 #define ROOM46_SEEKER_MODE_HOMING 0  // up to 32-37, toward Spike on 256 of 368 and 139 of 256 rows: one seeker from
                                      // its launch (370 VSyncs), two after a club hit (from the code mode 0 or 1 is
                                      // picked there)
-#define ROOM46_SEEKER_MODE_CREEP 1   // slow: at most 22, 5-6 at its end, toward Spike on 31-32 of 32-34 rows; 32-34
-                                     // VSyncs, then ROOM46_SEEKER_MODE_DASH (four times)
-#define ROOM46_SEEKER_MODE_DASH 2    // 49, toward Spike, for 2 VSyncs (one update, four times), then
-                                     // ROOM46_SEEKER_MODE_BRAKE (from the code when near Spike or after 31 updates)
-#define ROOM46_SEEKER_MODE_BRAKE 3   // from 49 down to 24-29: 20 VSyncs (twice, then ROOM46_SEEKER_MODE_CREEP); two
-                                     // more cut at 16, by a club hit and by ROOM46_SEEKER_EXPLODING
+#define ROOM46_SEEKER_MODE_CREEP 1   // slow: at most 8 from its first update (up to 22 on the first rows, left by
+                                     // ROOM46_SEEKER_MODE_BRAKE), 5-6 at its end, toward Spike on 31-32 of 32-34 rows;
+                                     // 32-34 VSyncs, then ROOM46_SEEKER_MODE_DASH (four times)
+#define ROOM46_SEEKER_MODE_DASH 2    // 49, toward Spike, for 2 VSyncs (one update, four times; Spike, placed by hand,
+                                     // 156-159 from it each time), then ROOM46_SEEKER_MODE_BRAKE (from the code when
+                                     // within 200 of Spike or after 31 updates)
+#define ROOM46_SEEKER_MODE_BRAKE 3   // from 49 down to 22 (the last step on ROOM46_SEEKER_MODE_CREEP's first row): 20
+                                     // VSyncs (twice, then ROOM46_SEEKER_MODE_CREEP); two more cut at 16, by a club
+                                     // hit and by ROOM46_SEEKER_EXPLODING
 #define ROOM46_SEEKER_MODE_DRIFT 4   // up to 64, never toward Spike: two seekers from their launch moved 3,045 and
-                                     // 2,568 in +z and 1,236 and 1,920 in -x (361 and 422 VSyncs)
+                                     // 2,568 in +z and 1,236 and 1,920 in -x (361 and 422 VSyncs), each in four
+                                     // sideways dashes (x speed up to 32 and back to 0; from the code to a random
+                                     // side)
 
 #endif

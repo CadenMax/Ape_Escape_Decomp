@@ -186,11 +186,13 @@ typedef struct CameraActor {
                                             // the stick held in both): the view's eye moved about a quarter of
                                             // Spike's x / z movement (40 of 151 and 243 of 967; 236 of 970 and 144
                                             // of 595), its y unchanged (seen in RAM); Spike small in the view from
-                                            // high above in zone 3 (seen in game)
+                                            // high above in zone 3 (seen in game). From the code the eye is the
+                                            // script's point plus a quarter of Spike's x / z offset from it
 #define CAMERA_SCRIPT_MODE_FIXED_EYE 9      // Dark Ruins room 0x0D's zone 0 (Spike placed by hand above its slope;
                                             // he dropped onto it and slid, 1,836 down in y in the zone): the view's
                                             // eye unchanged for the 110 VSyncs he was in it (seen in RAM); Spike far
-                                            // down a lit corridor (seen in game)
+                                            // down a lit corridor (seen in game). From the code the eye is held at
+                                            // the script's point for as long as the mode runs
 
 // A vehicle camera hook of the stage overlays (D_80141390_specterFactoryTankCams, D_8014440C_tvTowerTankCams).
 typedef void (*VehicleCamFn)(int);

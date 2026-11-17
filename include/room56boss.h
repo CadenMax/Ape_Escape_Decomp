@@ -304,10 +304,11 @@ typedef struct Room56BossFloorPiece {
 // (SpecterLand_Room56Boss_StartFight_80140A20 called once), Spike freed from the scene's leave-stage mode and placed on
 // the arena floor by RAM writes, cookies held at 5 by hand, the camera held on the boss by hand, no input; the record
 // ends with the fight running, no defeat. Spike was knocked down (PLAYER_STATE_HURT) once; what hit him was not told
-// apart. In the shots pink glows at the arms' hands and pink beams down to the floor while beams read 1-3, a white-blue
-// column of light above a raised arm while mortars read 1, and green-white rings and puffs on the floor while they read
-// 2 and 3; which shape was which slot or value was not told apart. The beam values were run by the boss's arms (26
-// whole runs) and twice by the drones (their beams go through the same function, from the code).
+// apart. Later he went into player state 0x80 and then 0x81 with no input, the second to the record's end; what set
+// them was not told apart. In the shots pink glows at the arms' hands and pink beams down to the floor while beams read
+// 1-3, a white-blue column of light above a raised arm while mortars read 1, and green-white rings and puffs on the
+// floor while they read 2 and 3; which shape was which slot or value was not told apart. The beam values were run by
+// the boss's arms (26 whole runs) and twice by the drones (their beams go through the same function, from the code).
 #define ROOM56_BEAM_FREE 0     // (seen in RAM)
 #define ROOM56_BEAM_CHARGING 1 // 24-30 VSyncs (seen in RAM)
 #define ROOM56_BEAM_FLYING 2   // 10-26 VSyncs (seen in RAM)
@@ -323,15 +324,17 @@ typedef struct Room56BossFloorPiece {
 // Room56BossFloorSection.state, seen in phase 2 from a scene saved in phase 2 of a fight started by hand in an earlier
 // record (StartFight not called), Spike freed and placed on the centre section by RAM writes, cookies held at 5 by
 // hand, the camera held on the boss by hand, no input; the record ends with the fight running, no defeat. Only the
-// centre section (0) changed; sections 1 and 2 read ROOM56_FLOOR_INTACT on every row. When it broke Spike fell
-// (PLAYER_STATE_FALL), then 0x4D and PLAYER_STATE_LAUNCHED in turn (twice; the second cut by the record's end).
+// centre section (0) changed; sections 1 and 2 read ROOM56_FLOOR_INTACT on every row. Each time it broke Spike, on
+// it, fell (PLAYER_STATE_FALL), then went 0x4D and PLAYER_STATE_LAUNCHED in turn, thrown up as high as 1,469 above the
+// floor's height (seen in RAM): four times after the first break, twice after the second (the last cut by the
+// record's end); what threw him up was not told apart.
 #define ROOM56_FLOOR_BROKEN 0    // 360 VSyncs (seen in RAM): a red swirl where the grating was (seen in game); from the
                                  // code its floor pieces drop
 #define ROOM56_FLOOR_INTACT 1    // the red grating (seen in game)
 #define ROOM56_FLOOR_BREAKING 2  // 98 VSyncs (both times), from the row the body's beam ended on it (seen in RAM): the
                                  // grating gone, a red swirl in its place (seen in game); from the code it blinks
 #define ROOM56_FLOOR_RESTORING 3 // 60 VSyncs, then ROOM56_FLOOR_INTACT (seen in RAM): the red swirl still in its shots
-                                 // and in the first one after it, the grating back 21 VSyncs after its end (seen in
-                                 // game); from the code it blinks
+                                 // and in the first one after it, the grating back in the next, 22 VSyncs after its
+                                 // last row (seen in game); from the code it blinks
 
 #endif

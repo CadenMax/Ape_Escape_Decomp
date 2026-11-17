@@ -269,10 +269,11 @@ extern Player D_800EC2A0_player;
 
 // Player.stateFlags: the state table's flags byte 3 (Player_SetState_80064268, Player_Update_800607E0): its high
 // nibble is a class shared by several states, kept in bits 4-7; its low nibble goes to bits 0-3 (from the code). Seen
-// in game for the common states (set 0 of the state table), in Fossil Field room 0x01, Jungle River room 0x08 and
-// Dark Ruins room 0x0D: the left stick held, R1 and L3 pressed, Spike placed by hand into room 0x08's river and above
-// room 0x0D's slope (he dropped after each placement and once ran into the river), cookies held at 5 by hand, no
-// camera hold; he was knocked back once (PLAYER_STATE_KNOCKED_BACK) in room 0x01, what hit him not told apart. The
+// in the running game for the common states (set 0 of the state table), in Fossil Field room 0x01, Jungle River room
+// 0x08 and Dark Ruins room 0x0D: the left stick held, CROSS, R1 and L3 pressed, Spike placed by hand above room 0x08's
+// river (he was already swimming in it) and above room 0x0D's slope (he dropped after each placement and once ran
+// into the river), cookies held at 5 by hand, no camera hold; he was knocked back once (PLAYER_STATE_KNOCKED_BACK) in
+// room 0x01, what hit him not told apart. The
 // states each class holds are the state table's, read from RAM. 0x10 (standing), 0x50, 0x60, 0x70, 0x90, 0xB0, 0xD0
 // and 0xE0 stay numbers; the low nibble is not named.
 #define PLAYER_CLASS_MASK 0xF0      // the class nibble (from the code)
@@ -281,8 +282,10 @@ extern Player D_800EC2A0_player;
 #define PLAYER_CLASS_RUN 0x30       // PLAYER_STATE_RUN, the stick held all the way: 838 in z in 60 VSyncs (seen in
                                     // RAM); the table also gives PLAYER_STATE_PUSHED / _RUN_HOLDING
 #define PLAYER_CLASS_JUMP 0x40      // PLAYER_STATE_JUMP / _JUMP_AIR after an R1 press: up 216 and back in 38 VSyncs
-                                    // (seen in RAM), Spike in the air in the shot (seen in game); the table also gives
-                                    // 0xA-0xD, 0x19, 0x1A, PLAYER_STATE_TWO_STEP_JUMP and 0x36
+                                    // (seen in RAM), Spike in the air in the shot (seen in game); the same states once
+                                    // with no button, after the placement above the river (what started them not
+                                    // told apart); the table also gives 0xA-0xD, 0x19, 0x1A,
+                                    // PLAYER_STATE_TWO_STEP_JUMP and 0x36
 #define PLAYER_CLASS_COVER 0x80     // PLAYER_STATE_TAKE_COVER, _COVER and _COVER_GET_UP after L3 was held: Spike lying
                                     // flat in the grass (seen in game); the table also gives the crawl and pretend
                                     // states

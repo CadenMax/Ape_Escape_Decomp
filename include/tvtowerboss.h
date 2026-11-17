@@ -260,8 +260,11 @@ extern void TVTower_Boss_Start_80140760(void);
 // arrival (from the code dives come only below 5 hp), the Stun Club put in Spike's hand by a RAM write, and he was
 // placed by hand 1,400 in front of the landed boss, or 150 from a flying drone, with his facing written and a swing
 // pressed (41 times, 34 swings started). Spike was knocked down three times in each run, while missiles or drones flew;
-// what hit him was not told apart. 4 (40 VSyncs before the takeoff, from the code waiting for its animation) and 11 (12
-// VSyncs before the hover, x and z unchanged; its turn is from the code) stay numbers, and so do 21-22 (not reached).
+// what hit him was not told apart. In the run with no swings he also went into player state 0x80 and then 0x81 with
+// no input, the second to the record's end; what set them was not told apart. 4 (40 VSyncs before the takeoff, from
+// the code waiting for its animation) and 11 (12 VSyncs before the hover, x and z unchanged; its turn is from the code)
+// stay numbers, and so do 21-22 (not reached). Moves are given from where the state's own updates took the machine:
+// the move of the update that ends a state shows on the next state's first row.
 #define TVBOSS_STATE_LANDED 0x00        // on the deck at (0, -4096, 5120): 20-21 VSyncs as the fight starts (then
                                         // TVBOSS_STATE_TAKEOFF) and 160 after TVBOSS_STATE_DESCEND (then
                                         // TVBOSS_STATE_GROUND_ATTACK); the machine at the far end of the deck
@@ -274,20 +277,24 @@ extern void TVTower_Boss_Start_80140760(void);
 #define TVBOSS_STATE_EXPOSED 0x03       // still on the deck with a green hexagon at its front (seen in game): 504
                                         // VSyncs at hp 6; at hp 4 (written by hand) 150 until a club swing's hit
                                         // took its hp to 3, the row TVBOSS_STATE_HIT began (four swings before it
-                                        // took nothing)
-#define TVBOSS_STATE_DIVE_APPROACH 0x0A // once (hp 4, written by hand): from the orbit to (0, -6144, -2952), 1,452
-                                        // past Spike along -z, as high as y -6591, in 144 VSyncs (seen in RAM)
-#define TVBOSS_STATE_DIVE_HOVER 0x0C    // once: x and z unchanged at (0, -3016) for 156 VSyncs while it sank 616
-                                        // (seen in RAM)
-#define TVBOSS_STATE_DIVE 0x0D          // once: down 814 and 1,516 in +z, to Spike's x and z, in 76 VSyncs
-                                        // (seen in RAM); the machine low over Spike in the shots (seen in game)
+                                        // took nothing); from the code it plays one of the four animations a hit
+                                        // can hurt in
+#define TVBOSS_STATE_DIVE_APPROACH 0x0A // once (hp 4, written by hand): from the orbit to (0, -6144, -3016) next to
+                                        // its dive point, 1,516 past Spike along -z, as high as y -6591, in 144
+                                        // VSyncs (seen in RAM)
+#define TVBOSS_STATE_DIVE_HOVER 0x0C    // once: x and z unchanged at (0, -3016) for 156 VSyncs while it sank 624,
+                                        // 8 per update (seen in RAM)
+#define TVBOSS_STATE_DIVE 0x0D          // once, 76 VSyncs: up 338, then down to y -4696, 600 above the deck (908
+                                        // below where it began), and 1,516 in +z to Spike's x and z (seen in RAM);
+                                        // the machine low over Spike in the shots (seen in game)
 #define TVBOSS_STATE_DROP_BOMB 0x0E     // once: 2 VSyncs at y -4696, 600 above the deck; the bomb read
-                                        // TVBOSS_BOMB_STATE_FALL from the first of them (seen in RAM; from the
-                                        // code TVTower_Boss_DropBomb), then TVBOSS_STATE_RETREAT
+                                        // TVBOSS_BOMB_STATE_FALL from the first of them (seen in RAM; from the code
+                                        // TVTower_Boss_DropBomb runs on the update that sets this state), then
+                                        // TVBOSS_STATE_RETREAT
 #define TVBOSS_STATE_HIT 0x14           // once: 46 VSyncs from the row the club hit took its hp from 4 to 3 (hp
-                                        // written by hand), pushed 743 in +z and up 176 (seen in RAM); an
-                                        // orange-white flash at its front, then a large pink-white burst with the
-                                        // machine tilted (seen in game); then TVBOSS_STATE_TAKEOFF
+                                        // written by hand), pushed 999 in +z and up 192 from where it stood (seen
+                                        // in RAM); an orange-white flash at its front, then a large pink-white
+                                        // burst with the machine tilted (seen in game); then TVBOSS_STATE_TAKEOFF
 
 // TVBossDrone.state, seen in the same run (the drones' attack came twice; each time all four came out): drone 0 left
 // TVBOSS_DRONE_APPEARING on the next row, drones 1-3 after 61 / 121 / 181 VSyncs (their delays, from the code).
