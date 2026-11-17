@@ -366,9 +366,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // object 14) with Spike at his load position (no input), cookies held at 5 and the camera held by hand on it; its
 // state written 5 by hand (in the game the type-0x2C column's signal when it is gone sets it, from the code). Seen in
 // RAM only; y grows down.
-#define RISE_RISEN 1                    // from the row it reached its height to the record's end: its no-collision flag
-                                        // set on that row; from the code its model hidden, and the init's state when
-                                        // unk14 is not RISE_DOWN
+#define RISE_RISEN 1                    // from the game update after it reached its height (2 VSyncs later) to the
+                                        // record's end: its no-collision flag set on that row; from the code its model
+                                        // hidden, and the init's state when unk14 is not RISE_DOWN
 #define RISE_DOWN 4                     // at load (unk14 4), y -2560
 #define RISE_RISING 5                   // 108 VSyncs from the write: y -2560 to -4288 (its height, 1,728), 32 per game
                                         // update; from the code SE 0xAD as it starts
@@ -699,8 +699,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // CamOnTrigger_Init_80093184 / CamOnTrigger_Update_800931F0 (main EXE), seen in TV Tower room 0x43 (entry 13, watching
 // TouchSwitch entry 6). The switch was hit with the Stun Club (put in Spike's hand by a RAM write); Spike placed 150
 // from it in x and 80 above the floor (he dropped to it, moving 86 in z as he landed), his facing written toward it
-// before each of three swings. Never hurt. The TV Tower overlay's Mechanism_EventCamOnTrigger and the Cryptic Relics
-// overlay's Mechanism_Room11CamOnTrigger are other code and keep their numbers.
+// before each of three swings. Never hurt. The TV Tower overlay's Mechanism_EventCamOnTrigger is other code, with its
+// own EVENTCAMONTRIGGER_* states; the Cryptic Relics overlay's Mechanism_Room11CamOnTrigger is other code and keeps its
+// numbers.
 #define CAMONTRIGGER_WAIT 0             // until the switch read 1
 #define CAMONTRIGGER_STARTED 1          // from the switch's row to the record's end; freeze flags 7 for 29 VSyncs. The
                                         // view on a tiled floor in a dark metal room, red arrows on it in later shots,
@@ -1341,8 +1342,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // entry 8 (room object 12, models 91 and 92). The Stun Club was put in Spike's hand by a RAM write; he was placed 376
 // from the object's centre in z, 100 above the floor (he dropped to it), and jumped (R1) with a swing facing it
 // (facing written) 2 VSyncs later, three times: the first jump did not run (he was still landing; its swing ran on the
-// floor, no contact), the second hit, the third did not run (he was staggered, 0x1C, cause not looked into). Cookies
-// held at 5, the camera held. Never hurt.
+// floor, no contact), the second hit, the third did not run: he had been hit and staggered (PLAYER_STATE_STAGGER, 44
+// VSyncs, pushed 259 across the floor; what hit him was not told apart). Cookies held at 5, the camera held. No other
+// hurt.
 #define ROOM33WOBBLEONHIT_STILL 0       // at load, and again after the wobble to the record's end
 #define ROOM33WOBBLEONHIT_WOBBLE 1      // from 2 VSyncs after the hit: 184 VSyncs (from the code its unkA timer,
                                         // 91), two golden bell-shaped objects swinging (seen), each model up to
