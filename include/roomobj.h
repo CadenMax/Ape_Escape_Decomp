@@ -715,9 +715,10 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define ROOM11CAMONTRIGGER_WAIT 0       // until the switch read 1 (the same row)
 #define ROOM11CAMONTRIGGER_STARTED 1    // from the switch's row to the record's end; freeze flags 3 for 181 VSyncs
                                         // (Spike's swing state held through it). The view on bars before water and
-                                        // a full moon, the bars rising out of view; behind Spike again in the shot
-                                        // 197 VSyncs after the switch's row (seen in game); what raised the bars was
-                                        // not told apart. From the code it starts event camera unkA - 1; also the
+                                        // a full moon, the bars rising out of view; from the shot 197 VSyncs after
+                                        // the switch's row to the end a stone corridor, Spike not in view (seen in
+                                        // game); what raised the bars was not told apart. From the code it starts
+                                        // event camera unkA - 1; also the
                                         // init's state when the switch already reads 1
 // Mechanism_CountUnlockInit_80141A54 / _Update_80141AD0 (Dexter's Island, bns.06B800), seen in room 0x1A in Time
 // Attack (entry 6, watching the stage's caught count in entry 4, threshold 5; the monkey target written 20 by hand).
@@ -1614,21 +1615,23 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // watching one of the room's six floor switches; three have unk8 1-3 (from the code the room's random-monkey init
 // writes a monkey's number + 1 there; at load the room's monkey 0 stood at such an entry's object), three have 0.
 // Room 0x5C reached by the game's own room change from room 0x5A, Spike placed 100 above the pad there inside the door
-// zone to room 0x5C. In room 0x5C Spike placed 100 above one switch (he dropped onto it), later above another,
+// zone to room 0x5C. In room 0x5C Spike placed above one switch (he dropped 164 onto it), later above another,
 // cookies held at 5, no input. Seen in RAM only; after the first switch the third of three red panels above the door
 // turned cyan between 7 and 17 VSyncs after its entry went 1 (seen in game; what turned it was not told apart).
-#define SHOWONTRIGGER_WAIT 0            // until its switch reads pressed (on that row)
+#define SHOWONTRIGGER_WAIT 0            // until its switch reads pressed (on that row); from the code its model is
+                                        // then shown, with a camera shake, on either path
 #define SHOWONTRIGGER_MONKEY 1          // unk8 not 0: 42 VSyncs, its count 20 to 0 (-1 on the next state's first
-                                        // row); from the code its model shown and star bursts with SE 0x7A
+                                        // row); from the code star bursts with SE 0x7A
 #define SHOWONTRIGGER_TRAP 2            // unk8 0: 83 VSyncs, its count 40 to 0 (-1 on the next state's first row),
                                         // its collision off; on the row its count read 20 Spike's state went
-                                        // PLAYER_STATE_DEATH with cookies held at 5, then PLAYER_STATE_DEATH_END and
-                                        // the room started again; from the code explosions, SE 0x4D / 0x5F and an XA
+                                        // PLAYER_STATE_DEATH with cookies held at 5 (from the code the trap sets it
+                                        // then, and hides its model again), then PLAYER_STATE_DEATH_END and the room
+                                        // started again; from the code explosions, SE 0x4D / 0x5F and an XA
 #define SHOWONTRIGGER_DONE 3            // from then until the room started again
 
 // Mechanism_DefaultInit_80090FA0 / Mechanism_HideOnTriggerUpdate_8013D0B4 (Time Station room 0x5C, bns.0C3000): six
 // entries, each watching one of the room's six floor switches. Room 0x5C reached by the game's own room change from
-// room 0x5A, Spike placed 100 above the pad there inside the door zone to room 0x5C. In room 0x5C Spike placed 100
+// room 0x5A, Spike placed 100 above the pad there inside the door zone to room 0x5C. In room 0x5C Spike placed
 // above one switch (he dropped 164 onto it: PLAYER_STATE_FALL, then 0x25), cookies held at 5, the camera held on the
 // watching entry's object, no input. Never hurt.
 #define HIDEONTRIGGER_WAIT 0            // until its switch read 1 (the same row); the other five stayed 0
@@ -1652,8 +1655,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_TriggeredMoveUpdate_801413AC (The Great Wall room 0x2A, bns.05D800; init Mechanism_DefaultInit), entry 0,
 // triggered by the room's TouchSwitch. Seen with the Stun Club put in Spike's hand by a RAM write, Spike placed 302
 // above the floor beside the switch, turned to face it (facing written) and swung as he dropped (the switch hit; no
-// fall state), the camera held looking at the entry's room object, cookies held at 5. A grey carved stone slab (seen
-// in game).
+// fall state), the camera held looking at the entry's room object, cookies held at 5. A grey slab with a carved
+// pattern (seen in game).
 #define TRIGGEREDMOVE_MOVING 1          // from the switch's hit (the same row), 318 VSyncs: its object's step
                                         // (unk32) 0 to 158 (159 on the next state's first row), the slab sinking
                                         // 1,527 into the floor and opening the way to a walkway (seen in game); from

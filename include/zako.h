@@ -619,15 +619,17 @@ extern s8 D_800E78AC_zakoValue2;
 // Also seen in Specter Land room 0x52 (a 0x4B, bns.0A3000) with Spike placed 768 from its home in z, 100 above the
 // floor (no fall state), the camera held on it, cookies held at 5, no input: 1 -> 2 -> 3 -> 4 -> 1 twice, flying
 // level (Spike 200 below its height), each hit knocking him back on 4's first row.
-#define ZAKO_T10_4B_GLOW_STATE_ORBIT 1     // circles its home (room 0x3B: 526 VSyncs from load, the camera held on it;
-                                           // room 0x52: 272 VSyncs between its two attacks)
+#define ZAKO_T10_4B_GLOW_STATE_ORBIT 1     // moves round its home, 479 to 1,078 from it in x/z and never a whole turn
+                                           // in a run (seen in RAM); from the code it follows a point circling its
+                                           // home (room 0x3B: 526 VSyncs from load, the camera held on it; room 0x52:
+                                           // 272 VSyncs between its two attacks)
 #define ZAKO_T10_4B_GLOW_STATE_WINDUP 2    // 22 VSyncs every time, 1,021 from Spike in x/z in room 0x3B (597 and
-                                           // 1,019 in room 0x52): a red glow on it (seen in game); from the code it
-                                           // turns to him
-#define ZAKO_T10_4B_GLOW_STATE_CHARGE 3    // room 0x3B: 36 VSyncs, flies down at him, 330 in y, to 139 from him in
-                                           // x/z, an orange streak and a pale ring behind it (seen in game); room
-                                           // 0x52: 24 and 34 VSyncs, level, to 149 and 165 from him in x/z; from the
-                                           // code it ends when its hit lands
+                                           // 1,019 in room 0x52): a glow on it, red in room 0x3B and pink in room
+                                           // 0x52 (seen in game); from the code it turns to him
+#define ZAKO_T10_4B_GLOW_STATE_CHARGE 3    // room 0x3B: 36 VSyncs, down at him 330 in y to 139 from him in x/z (seen
+                                           // in RAM), an orange streak and a pale ring behind it (seen in game); room
+                                           // 0x52: 24 and 34 VSyncs, level, to 149 and 165 from him in x/z (seen in
+                                           // RAM); from the code it ends when its hit lands
 #define ZAKO_T10_4B_GLOW_STATE_RETURN 4    // room 0x3B: 168 VSyncs, back up 330 to its orbit height (room 0x52: 130
                                            // and 146 VSyncs), then ZAKO_T10_4B_GLOW_STATE_ORBIT
 
@@ -877,7 +879,7 @@ extern s8 D_800E78AC_zakoValue2;
 // than Icicle Cave's ZAKO_T12_17_STATE_* (from the code it starts a chase on sight, and a chase that loses Spike goes
 // to 5 rather than 1), so its own prefix; room 0x40 holds the overlay's only 0x17s (three). Seen in room 0x40 (one
 // of the three) with Spike placed 500 from it in x at y -1000 (he fell into the pool and swam), then back at his load
-// position on the deck, 6,613 from it in x/z (a jump state for 8 VSyncs after that placement), cookies held at 5, the
+// position on the deck, 6,613 from it in x/z (jump states for 8 VSyncs after that placement), cookies held at 5, the
 // camera not held, no input: 1 -> 3 -> 4 -> 5 -> 1 -> 2 -> 1, then far from him 1 -> 2 -> 1. Spike was hurt while
 // swimming (PLAYER_STATE_SWIM_HURT) from 4 VSyncs into its 4 and pushed away (cause not told apart). Seen in RAM only
 // (the shots show round grey machines in the pool, this one not told apart from the other two).
@@ -885,8 +887,8 @@ extern s8 D_800E78AC_zakoValue2;
                                            // 192 at the end (cut)
 #define ZAKO_T12_17_ROOM40_STATE_SPARK 2   // 32 VSyncs both times, whether Spike was 1,086 or 6,613 away in x/z; from
                                            // the code its model swapped and zigzag sparks
-#define ZAKO_T12_17_ROOM40_STATE_CHASE 3   // 38 VSyncs: moved at Spike, from 500 to 129 from him in x/z; from the code
-                                           // only while he is at or below y -869
+#define ZAKO_T12_17_ROOM40_STATE_CHASE 3   // 38 VSyncs: moved at Spike, from 500 to 156 from him in x/z (129 on 4's
+                                           // first row); from the code only while he is at or below y -869
 #define ZAKO_T12_17_ROOM40_STATE_ZAP 4     // 62 VSyncs beside him; from the code zigzag sparks and its hit sphere
 #define ZAKO_T12_17_ROOM40_STATE_REST 5    // 122 VSyncs, then ZAKO_T12_17_ROOM40_STATE_IDLE
 // Type 0x38 in Frozen Ocean (ZakoAI_Type38_* of bns.04B800) and Monkey Hot Springs (bns.056000): a snowman with a
@@ -1140,8 +1142,8 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T71_STATE_DEFEATED 6       // life 0: rises and stays risen, not broken up. The wreck model and the
                                         // Mechanism_Signal_8005B8A0(13, 0, 0) sent each update are from the code
 // Dexter's Island's type-0x30 handler (ZakoAI_Type30_3B_Update_80140264) kills its slot once its parent reads
-// ZAKO_T71_STATE_DEFEATED (from the code). Room 0x1B's only 0x30 has the 0x71 for its parent (seen in RAM: both
-// already defeated and killed in the scene when it loaded).
+// ZAKO_T71_STATE_DEFEATED (from the code). Room 0x1B's only 0x30 has the 0x71 for its parent (seen in RAM; in the
+// scene, as it loaded, the 0x71 already read ZAKO_T71_STATE_DEFEATED and both slots were killed).
 
 // Type 0x29 of Dexter's Island (ZakoAI_Type29_* of bns.06B800; a sea turtle), room 0x18: 1 -> 2 -> 3 -> 4 -> 5 (seen
 // in game, with D_800E78A2_zakoGenTrigger written by hand).
@@ -1340,11 +1342,11 @@ extern s8 D_800E78AC_zakoValue2;
 // load, cookies held at 5, the camera not held, R3 (the tank's cannon) pressed at times: 2 -> 3 -> 4 -> 3 -> 4 ...,
 // each cannon hit with life left 5 then 3 -> 4, and the hit that took its last life 6 -> 7; in one run the signal
 // written again by hand twice (lowered, then raised again). In that run the tank was lost after the machine's third
-// hit (Spike off it, then hurt on foot while it fired; causes not told apart). A green-and-grey machine with a square
-// dark barrel, red lights and a pink-faced figure under a blue canopy, on a round base (seen in game). Seen in room
-// 0x42 in RAM only (the held camera showed a wall), with the signal written by hand and Spike on foot
-// placed 1,500 from it in x, 100 above the floor (no fall state): 2 -> 3 -> 4 -> 3 ...; Spike hurt three times
-// while it fired (cause not told apart).
+// hit (Spike off it, then hurt on foot while it aimed and fired by turns; causes not told apart). A green-and-grey
+// machine with red lights, a square dark opening on its front and a pink face behind a blue window, on a round base
+// (seen in game). Seen in room 0x42 in RAM only (the held camera showed a wall), with the signal written by hand and
+// Spike on foot placed 1,500 from it in x, 100 above the floor (no fall state): 2 -> 3 -> 4 -> 3 ...; Spike hurt
+// three times while it aimed and fired by turns (cause not told apart).
 #define ZAKO_T42_4C_STATE_RISE_OR_HIDE 2   // from each signal: with its raised flag set, 138 VSyncs, a pale green light
                                            // column over its base, then the machine rising 112 in it (seen in game);
                                            // with the flag cleared (the second write), back down on its first row and
@@ -1364,8 +1366,8 @@ extern s8 D_800E78AC_zakoValue2;
                                            // height, broken open on its base (seen in game); from the code dark smoke
 
 // Type 0x2D of Jungle River (ZakoAI_Type2D_Update_8013DE78 of bns.037800), seen in room 0x09 with Spike left where
-// the scene has him, cookies held at 5, the camera held on it, no input: 1 for the whole 605-VSync run. A large brown
-// fish with fins, in the water (seen in game).
+// the scene has him, cookies held at 5, the camera held on it, no input: 1 for the whole 605-VSync run. A brown fish
+// with fins, in the water (seen in game).
 #define ZAKO_T2D_STATE_SWIM 1           // swims about its home at its home height, 13 to 1,191 from it in x/z (seen in
                                         // RAM); from the code it follows a point circling its home at its area
                                         // radius (512)
@@ -1375,8 +1377,7 @@ extern s8 D_800E78AC_zakoValue2;
 // writes it) plays a raise, and a 50-update countdown then plays a lower. Seen in Frozen Ocean room 0x1D and Icicle
 // Cave room 0x1F with the signal written 1 by hand at load (in room 0x1D again 400 VSyncs later), Spike left where the
 // scene has him, cookies held at 5, the camera held on it, no input: 2 -> 1 -> 2 -> 1 for each signal. In room 0x1F a
-// flat board with a face painted on it, on a post (seen in game); in room 0x1D a small blue-and-orange object (seen in
-// game).
+// flat board with a face on it, on a post (seen in game); in room 0x1D a small blue-and-orange object (seen in game).
 #define ZAKO_T44_STATE_HOLD 1           // still: raised and in view for 70 VSyncs after a raise; after a lower, down
                                         // with at most a speck of it showing (seen in game); from the code its
                                         // animation loops
