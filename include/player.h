@@ -271,7 +271,9 @@ extern Player D_800EC2A0_player;
 // stick up, at rest and down; camera held by hand, cookies held at 5 by hand. y grows downward. After he left the trunk
 // at its foot he ran on with the stick still down, fell (PLAYER_STATE_FALL) and swam; never hurt.
 #define PLAYER_STATE_CLIMB_HOLD 0x39   // the stick at rest: y unchanged for 28 and 30 VSyncs (seen in RAM), the red
-                                       // figure still part way up the brown trunk (seen in game)
+                                       // figure still part way up the brown trunk (seen in game); also 2 VSyncs
+                                       // between the grab and the climb up with the stick held up (from the code it
+                                       // leads to CLIMB_UP or CLIMB_DOWN_START)
 #define PLAYER_STATE_CLIMB_DOWN_START 0x3B // the stick down: y -2869 on its first row to -2689 on its 14th, then
                                            // CLIMB_DOWN at the table's anim end (seen in RAM)
 #define PLAYER_STATE_CLIMB_DOWN 0x3C   // still down: y -2659 to -2569 in 8 VSyncs, then at the trunk's base y (-2560)
@@ -292,23 +294,23 @@ extern Player D_800EC2A0_player;
                                      // VSyncs after it was let go, then back to PLAYER_STATE_COVER
 // The Magic Punch (MagicPunch_Update_8007A574). 0x82 stays a number: on two rows only, after a punch's end with the
 // stick at rest.
-#define PLAYER_PUNCH_THROW 0x80       // a fast flick from PLAYER_STATE_IDLE_HOLDING: 38 VSyncs; the first row after the
-                                      // stick was let go read IDLE_HOLDING; the fist MAGICPUNCH_PUNCHING for 4, then
+#define PLAYER_PUNCH_THROW 0x80       // a fast flick from PLAYER_STATE_IDLE_HOLDING: 38 VSyncs, then IDLE_HOLDING
+                                      // again (the stick was held 40); the fist MAGICPUNCH_PUNCHING for 4, then
                                       // _HIT_SURFACE (what it touched not told apart)
 #define PLAYER_PUNCH_COVER_THROW 0x81 // the same flick under cover: 54 VSyncs, then PLAYER_STATE_COVER; the fist's hit
                                       // shapes 0x40 higher than in THROW (from the code)
 
-// Player.stateFlags: the state table's flags byte 3 (Player_SetState_80064268, Player_Update_800607E0): its high
-// nibble is a class shared by several states, kept in bits 4-7; its low nibble goes to bits 0-3 (from the code). Seen
-// in the running game for the common states (set 0 of the state table), in Fossil Field room 0x01, Jungle River room
-// 0x08 and Dark Ruins room 0x0D: the left stick held, CROSS, R1 and L3 pressed, Spike placed by hand above room 0x08's
-// river (he was already swimming in it) and above room 0x0D's slope (he dropped after each placement and once ran
-// into the river), cookies held at 5 by hand, no camera hold; he was knocked back once (PLAYER_STATE_KNOCKED_BACK) in
-// room 0x01, what hit him not told apart. The states each class holds are the state table's, read from RAM. 0x10
+// Player.stateFlags: the state table's flags byte 3 (Player_SetState_80064268, Player_Update_800607E0): its high nibble
+// is a class shared by several states, kept in bits 4-7; its low nibble goes to bits 0-3 (from the code). Seen in the
+// running game for the common states (set 0 of the state table), in Fossil Field room 0x01, Jungle River room 0x08 and
+// Dark Ruins room 0x0D: the left stick held, CROSS, R1 and L3 pressed, Spike placed by hand above room 0x08's river (he
+// was already swimming in it) and above room 0x0D's slope (he dropped after each placement and once ran into the
+// river), cookies held at 5 by hand, no camera hold; he was knocked back once (PLAYER_STATE_KNOCKED_BACK) in room 0x01,
+// what hit him not told apart. The states each class holds are the state table's, read from RAM at load. 0x10
 // (standing), 0x50 (the Propeller's flight), 0x90 (climbing) and 0xB0 (the hip drop) stay numbers: no compare reads
-// 0x90 or 0xB0, and 0x50 was on no recorded row; the low nibble is not named. The same names
-// are used where the code reads the word through its own symbol, D_800EC310_playerStateFlags (Spike's Player + 0x70,
-// the same word; from the code), on whole-nibble compares only.
+// 0x90 or 0xB0, and 0x50 was on no recorded row; the low nibble is not named. The same names are used where the code
+// reads the word through its own symbol, D_800EC310_playerStateFlags (Spike's Player + 0x70, the same word; from the
+// code), on whole-nibble compares only.
 #define PLAYER_CLASS_MASK 0xF0      // the class nibble (from the code)
 #define PLAYER_CLASS_WALK 0x20      // with the light stick tilt's state 2: 195 and 39 in z in 80 VSyncs (seen in
                                     // RAM); the table also gives PLAYER_STATE_WALK / _WALK_HOLDING

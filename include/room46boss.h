@@ -230,13 +230,13 @@ extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
 #define ROOM46_BOSS_STATE_DEFEATED 0x19 // hp 0: it blows up and the outro follows
 // The charge and what follows it, seen in RAM in two runs of the fight set up by hand: story byte 8 written 2, Spike
 // placed into room 0x45's door zone, then his position held at the arena's far end 140 above the floor (z -4200, z >=
-// -0x11F7) and the boss's attacks-since-the-last-charge word written 1 at the charge test's read of it (from the code;
-// it read 0 until the windup's first row); cookies held at 5, no input. The weak point's contact word was written
+// -0x11F7) and the boss's attacks-since-the-last-charge word written 1 each time the charge test read it (from the
+// code; it read 0 until the windup's first row); cookies held at 5, no input. The weak point's contact word was written
 // 0xB0000000 by hand at the start of CRASHED's update code for 4 VSyncs: in the first run from the VSync after
 // AT_WALL's first row (that code did not run then; no hit), in the second from the VSync after CRASHED's first row (a
-// hit by hand). Spike, held in the air, was hurt during the charge (PLAYER_STATE_HURT, then 0x1E to the end of both
-// runs; what hit him not told apart); no defeat. Positions are the boss's x / z; each is the same in both runs unless
-// given twice.
+// hit by hand). Spike, held in the air, read PLAYER_STATE_FALL soon after the arrival, then was hurt during the charge
+// (PLAYER_STATE_HURT, then 0x1E to the end of both runs; what hit him not told apart); no defeat. Positions are the
+// boss's x / z; each is the same in both runs unless given twice.
 #define ROOM46_BOSS_STATE_CHARGE_WINDUP 0x0C // 120 VSyncs in place once the far-end count reached 50 with the attacks
                                              // word above 0 (from the code); a pale blue glow at the car's rear in the
                                              // shot (seen in game)

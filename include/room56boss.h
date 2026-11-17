@@ -290,9 +290,10 @@ typedef struct Room56BossFloorPiece {
 // and 161 VSyncs, both arms raised high, then brought down to the floor and a red ring spreading over it (seen in game;
 // from the code the slam lands at timer 45, with a large camera shake); MORTAR_RECOVER for 72 and 87 VSyncs after
 // MORTAR_LAUNCH, the raised arm brought back down to the body's side (seen in game); ARM_RAISE for 58 VSyncs after
-// ARM_DOWN, then IDLE (from the code its arm still takes the real hit, as in ARM_DOWN). Spike was hurt five times in
-// the run (PLAYER_STATE_HURT, then 0x1E-0x21; in SLAM twice) and read 0x80 for 61 VSyncs with no input before the last
-// hurt; what hit him or set 0x80 was not told apart; no defeat.
+// ARM_DOWN, the arm low with its tip glowing green at the start and back at the body's side by the end (seen in game),
+// then IDLE (from the code its arm still takes the real hit, as in ARM_DOWN). Spike was hurt five times in the run
+// (PLAYER_STATE_HURT, then 0x1E-0x21; in SLAM twice) and read 0x80 for 61 VSyncs with no input before the last hurt;
+// what hit him or set 0x80 was not told apart; no defeat.
 #define ROOM56_BOSS_STATE_START 1
 #define ROOM56_BOSS_STATE_DRONE_ATTACK 2
 #define ROOM56_BOSS_STATE_SLAM 3

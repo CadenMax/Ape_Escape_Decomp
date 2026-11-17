@@ -58,11 +58,13 @@ typedef struct EffectParticle {
 // Effect_SpawnXYZ_80069944 by hand (script ids 0xF, 0x13 and 0x1A; each call took the place of one buffer swap),
 // cookies held at 5 by hand, no input. The game updates every second VSync.
 #define EFFECT_PARTICLE_MOVING 0 // ids 0xF and 0x13 after their still rows: the position changed by the velocity on
-                                 // each game update (seen in RAM); Effect_SpawnOne_8006968C starts every particle in it
+                                 // each game update (seen in RAM; id 0x13's first moving row also moved 7 in x and 3
+                                 // in z, which its velocity does not give); Effect_SpawnOne_8006968C starts every
+                                 // particle in it
 #define EFFECT_PARTICLE_STILL 1  // ids 0xF and 0x13 for 8 and 6 VSyncs from the row after their first, id 0x1A on all
                                  // 30 rows from its second to its free: the position unchanged with a nonzero velocity
-                                 // (seen in RAM; id 0x1A's velocity was the slot's earlier particle's, which the spawn
-                                 // does not clear)
+                                 // (seen in RAM; each velocity was the slot's earlier particle's, which the spawn does
+                                 // not clear)
 
 // D_800BAE38_playerEffect: the player's splash and hurt effect state (8 bytes; D_800BAE40_captureEffect follows).
 // Player_ResetEffects_8006B83C clears it. Aliases kept as they are: D_800BAE3B_playerInWater = inWater,

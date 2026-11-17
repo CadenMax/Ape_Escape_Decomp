@@ -127,12 +127,13 @@ extern u8 D_800E3994_cdResult[];
 // code, and the two error states print cdload.c's own strings. XA_STREAM and PENDING were also seen in RAM in a boss
 // room loaded from a saved scene (Spike freed and placed by RAM writes, a boss fight started by a direct call, cookies
 // held at 5, the camera held, no input): XA_STREAM on the first 402 recorded VSyncs (from the third after the load)
-// while the XA sector rose from 38627 to 39952, PENDING for 6 VSyncs once the track had passed its length
-// (Cd_XAManage_80012110's write), then IDLE; later PENDING for 6 VSyncs, READING for 17 and PENDING for 3 around a data
-// read, then IDLE. XA_STREAM is written only after CdlReadS, and Cd_Manage runs Cd_XAManage on every 5th tick in it;
-// PENDING is written when a read or the XA track ends, when a command is queued while IDLE, at init and in the stop and
-// flush paths, and Cd_Manage's default case then issues the next queued command or goes IDLE (from the code). The
-// `state & 0x10000` tests (stop XA and flush) also hold for PENDING and DISK_ERROR, so that bit stays a number.
+// while the XA sector rose from 38627 to 39896 (39952 from PENDING's first row), PENDING for 6 VSyncs once the track
+// had passed its length (Cd_XAManage_80012110's write), then IDLE; later PENDING for 6 VSyncs, READING for 17 and
+// PENDING for 3 around a data read, then IDLE. XA_STREAM is written only after CdlReadS, and Cd_Manage runs Cd_XAManage
+// on every 5th tick in it; PENDING is written when a read or the XA track ends, when a command is queued while IDLE, at
+// init and in the stop and flush paths, and Cd_Manage's default case then issues the next queued command or goes IDLE
+// (from the code). The `state & 0x10000` tests (stop XA and flush) also hold for PENDING and DISK_ERROR, so that bit
+// stays a number.
 #define CD_STATE_IDLE 0             // the queue is empty (after CdlComplete); Cd_Sync waits for it
 #define CD_STATE_XA_STREAM 0x10000  // after CdlReadS: XA streaming
 #define CD_STATE_SEEKING 0x20000    // after a CdlSeekL / CdlSeekP is issued; on completion pos = setlocPos

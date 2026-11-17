@@ -409,24 +409,25 @@ extern void __builtin_delete(void *);
 #define BANANA_PLAY_START_TURN 3
 #define BANANA_PLAY_PLAYER_TURN 4
 
-// The dancers' moves in MINI3. MINI3 updates once per VSync (bobFrame steps by one on every record row). Seen in RAM in
-// a scene saved with MINI3 started by hand (main's file table pointed at MINI3.EXE) and given stand-in textures by a
-// patched Banana_ReadFile (the disc has none of its TIM files), with BananaGameHi.level written 2 by hand once at the
-// start and the player's buttons word written by hand at Banana_DancerControl_80102C50's entry on each call for three
-// short spans (L1, then R1, then L1 | R1); no other input. The dancers' look is the stand-ins'. BananaFootLift.mode: L1
-// gave the player's left lift START for 1 VSync, STEP for 21 and IDLE again (R1 the same on the right lift); the lift's
-// table runs only in STEP (Banana_DancerLiftFoot_8010415C, from the code).
+// The dancers' moves in MINI3. MINI3 updates once per VSync (bobFrame steps by one a VSync, back to 0 as each show and
+// turn begins). Seen in RAM in a scene saved with MINI3 started by hand (main's file table pointed at MINI3.EXE) and
+// given stand-in textures by a patched Banana_ReadFile (the disc has none of its TIM files), with BananaGameHi.level
+// written 2 by hand once at the start and the player's buttons word written by hand at Banana_DancerControl_80102C50's
+// entry on each call for three short spans (L1, then R1, then L1 | R1); no other input. The dancers' look is the
+// stand-ins'. BananaFootLift.mode: L1 gave the player's lift 0 START for 1 VSync, STEP for 21 and IDLE again (R1 the
+// same on lift 1); the lift's table runs only in STEP (Banana_DancerLiftFoot_8010415C, from the code).
 #define BANANA_LIFT_IDLE 0
 #define BANANA_LIFT_START 1
 #define BANANA_LIFT_STEP 2
-// BananaDancer.jumpMode: L1 | R1 held lifted both feet for 1 VSync, then START for 1 VSync and RUN for 36, then IDLE;
-// the CPU dancers' jump step went to RUN on the step's first VSync for 37 VSyncs (the step's set and first update fall
-// in one VSync).
+// BananaDancer.jumpMode: L1 | R1 held set both lifts to START for 1 VSync, then the jump START for 1 VSync and RUN for
+// 36, then IDLE; the CPU dancers' jump step went to RUN on the step's first VSync for 37 VSyncs (the step's set and
+// first update fall in one VSync).
 #define BANANA_JUMP_IDLE 0
 #define BANANA_JUMP_START 1
 #define BANANA_JUMP_RUN 2
-// BananaDancer.bounceState: after the player's jump WAIT for 20 VSyncs, then BOB from the VSync after bobFrame read 0;
-// the bob offsets are added only in BOB (from the code).
+// BananaDancer.bounceState: after the player's jump WAIT for 20 VSyncs, then BOB from the VSync bobFrame read 0; the
+// bob offsets are added only in BOB, and the bob does not run while a jump is set (from the code: the CPU dancers
+// stayed in WAIT through their jump steps).
 #define BANANA_BOUNCE_WAIT 0
 #define BANANA_BOUNCE_BOB 2
 // BananaArmMove.state, on the CPU dancers: LINE for 9 VSyncs after a step whose arm mode is HOLD or MOVE (duration 10),

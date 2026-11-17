@@ -256,13 +256,14 @@ typedef struct GalaxyGameOver {
 #define GALAXY_MODE_EXIT 4
 // GalaxyPlayer.padFlags, from the code: MAIN_MODE_SET once libpad accepted PadSetMainMode (analog), ACT_ALIGNED once it
 // accepted PadSetActAlign; GalaxyMonkey_PollPadState_801364EC sets the pad up again until both are set. Seen in RAM:
-// both set on every row for the analog pad 1, 0 for the empty port 2.
+// both set on every row for pad 1 already from the first row (the saved scene's value, also with the emulator's digital
+// pad, whose presses were not read), 0 for the empty port 2; no set-up was seen, so the bits rest on the code.
 #define GALAXY_PAD_MAIN_MODE_SET 0x1
 #define GALAXY_PAD_ACT_ALIGNED 0x2
 // GalaxyText.state, the typewriter message: OFF from the play loop's start until "READY", which was TYPING for 100
-// VSyncs (frame 1 to 101, one character per 8) and ERASING from the row frame passed its time (100); "GO" replaced it
+// VSyncs (frame 1 to 100, one character per 8) and ERASING from the row frame passed its time (100); "GO!" replaced it
 // 20 VSyncs later; one message ran ERASING until frame fell to -3 and the state read OFF (seen in RAM; ERASING takes 4
-// off frame per update, from the code). The "READY" text shown typed in the shot (seen in game).
+// off frame per update, from the code). The "READY" and "GO!" texts shown typed in the shots (seen in game).
 #define GALAXY_TEXT_OFF 0
 #define GALAXY_TEXT_TYPING 1
 #define GALAXY_TEXT_ERASING (-1)

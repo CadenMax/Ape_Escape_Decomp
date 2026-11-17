@@ -41,8 +41,9 @@ typedef struct RoomModelHdr {
 // through the frame table (every mechanism that sets it also writes the frame; Room_SetupModels clears it with 0xC000,
 // RoomModel_Bind_80015C54's two animFlags sources, after the bind); COLOR_ANIM blends two colour frames
 // (RoomModel_Draw) and MORPH projects the vertices as morph keys (RoomModels_Draw_80016F54); either one makes the model
-// animated (stepped unless FRAME_BY_CODE; the bind resets its frame). Types 4 / 5 (drawn in every area), the 0xF00 /
-// 0x1000 / 0xF0000 fields and the clears stay numbers.
+// animated (stepped unless FRAME_BY_CODE, and in the type-3 draw only with COLOR_ANIM; the bind resets its frame when
+// the 0xF0 bits are clear). Types 4 / 5 (drawn in every area), the 0xF00 / 0x1000 / 0xF0000 fields and the clears stay
+// numbers.
 #define ROOMMODEL_TYPE_OWN_MATRIX 3
 #define ROOMMODEL_FRAME_BY_CODE 0x2000
 #define ROOMMODEL_COLOR_ANIM 0x100000
