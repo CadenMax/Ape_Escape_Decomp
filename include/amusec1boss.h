@@ -62,13 +62,13 @@ typedef struct Type56Satellite {
 // Type56Satellite.state, read only while size is not 0 (from the code; a gone satellite keeps its state with size 0).
 // Seen in this room's fight scene with the Stun Club put in Spike's hand by a RAM write, Spike placed by hand 300 from
 // the clown at load and one swing pressed 30 VSyncs later, then no input, cookies held at 5 by hand, the camera not
-// held (three satellites in use). 1 while it circles the clown, 299-301 from it in x / z (93-271 VSyncs before its
-// launch, and again after it came back), round blue, green and orange shapes with strings round the clown in the shots;
-// 2 from its launch for 122-132 VSyncs, from 457-606 away from Spike down to 144-147 from him, then size 0 with its
-// timer not run out (from the code it bursts on touching Spike), one shape coming down beside Spike's small figure in
-// the shots (seen in game). Spike was hurt (player state 0x1D, then 0x1E-0x21) one row after the first launched
-// satellite was gone and two rows after the third; the second was gone while he was still in 0x21. What hit him was not
-// told apart.
+// held (three satellites in use). 1 while it circles the clown, 299-301 from it in x / z (93-271 VSyncs from its
+// emergence to its launch, and again after it came back), round blue, green and orange shapes with strings round the
+// clown in the shots; 2 from its launch for 122-132 VSyncs, from 457-606 away from Spike in x / z down to 144-147 from
+// him, then size 0 with its timer not run out (from the code it bursts on touching Spike, and is removed when an attack
+// hits it; Spike swung only before the launches), one shape coming down beside Spike's small figure in the shots (seen
+// in game). Spike was hurt (player state 0x1D, then 0x1E-0x21) one row after the first launched satellite was gone and
+// two rows after the third; the second was gone while he was still in 0x21. What hit him was not told apart.
 #define ZAKO_T56_SAT_ORBIT 1
 #define ZAKO_T56_SAT_LAUNCHED 2
 

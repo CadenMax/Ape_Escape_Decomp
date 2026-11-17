@@ -29,7 +29,8 @@ typedef struct CountdownBanner {
 // shots (before it the shots show the digit 2 in pale cyan for 3, 1 in red for 2, and "START!" in pale cyan letters for
 // the wide cell), then 0 for 12 VSyncs with nothing drawn until the next value, and 0 to the record's end after the
 // last (seen in game). Spike was in player state 0x24 and then 0x25 for the first 95 VSyncs, from the scene. The other
-// values are the digit or image shown (SetDigit's argument, SetCoin's 1).
+// values pick the cell shown: SetDigit's argument, one more than the digit (3 showed 2 and 2 showed 1 in the shots;
+// 4's digit was covered by a glow), 1 the wide START! cell, and SetCoin's 1 the coin.
 #define COUNTDOWN_HIDDEN 0
 #define COUNTDOWN_CLOSING 5
 

@@ -193,25 +193,28 @@ extern void FinalGet_BossStartFight_8013F370(void);
 
 // FinalGetShockwave.state (the phase-1 shot), seen in a run of the fight set up by hand with no hit forced: room 0x57
 // re-entered through code written by hand to call Game_Transition 0xB on R1 (R1 pressed once, which also made Spike
-// jump), the boss's init held past its beaten check and its inactive byte held 0 by code and RAM holds, cookies held at
-// 5 by hand, the camera not held, no other input. 1 from the row FINALGET_BOSS_STATE_SHOT_FALL began, for 56 VSyncs:
-// 1,161 down and 2,295 along each of x and z toward the floor's centre, a blue-white glow coming down in the shots
-// (from the code it starts at the boss); 2 for 130 VSyncs (timer 65 down to 1) on the floor at y -2688, a white sphere
-// over the floor's centre round Spike, smaller in the last shots, cyan rings spreading out; then 0 (seen in game).
-// Spike, standing at the floor's centre, was hurt 4 VSyncs after it landed (player state 0x1D, then 0x1E-0x21 to 96
-// VSyncs); what hit him was not told apart.
+// jump), the boss's init patched past its beaten check and its inactive byte written 0 each time the init ran (code and
+// RAM writes by hand), cookies held at 5 by hand, the camera not held, no other input. 1 from the row
+// FINALGET_BOSS_STATE_SHOT_FALL began, for 56 VSyncs: 1,161 down and 2,295 along each of x and z toward the floor's
+// centre, a blue-white glow coming down in the shots (from the code it starts at the boss); 2 for 130 VSyncs (timer 65
+// down to 1) on the floor at y -2688, a white sphere over the floor's centre round Spike, smaller in the last shots,
+// cyan rings spreading out; then 0 (seen in game). Spike, standing at the floor's centre, was hurt 4 VSyncs after it
+// landed (player state 0x1D, then 0x1E-0x21 to 96 VSyncs); what hit him was not told apart.
 #define FINALGET_SHOCKWAVE_FREE 0
 #define FINALGET_SHOCKWAVE_FALLING 1
 #define FINALGET_SHOCKWAVE_LANDED 2
 
 // FinalGetOrb.state, seen in a run with phase 2 reached by hand: the same writes, holds and R1 press (Spike jumped)
-// plus the phase-1 contact test forced true, the boss's invuln word held and its hp set 1 by code holds, so that the
-// first phase-1 hit started phase 2; on the first row of FINALGET_BOSS_STATE_P2_ROAM Spike was placed by hand 800 from
-// the boss in x, then no input. Four orbs came out 40-41 VSyncs apart. 1 for 276-291 VSyncs, circling within 191-363 of
-// the boss (small pink and white glow shapes close round a blue-white shape on the far side of the floor in the shots);
-// 2 for 53-75 VSyncs, coming from 1,317-1,948 away from Spike to 223-396 from him, green-white glow shapes crossing the
-// floor toward his small red figure in the shots; then 0 at about the floor's height (seen in game). Spike was never
-// hurt in that run.
+// plus, each time the boss's init ran, code written by hand forcing the phase-1 contact test true, the boss's invuln
+// word 0xFFFF and its hp 1: no hit counted in its first hover (the invuln word counting down), and the first that did,
+// as it glowed in at its next point, started phase 2. On the first row of FINALGET_BOSS_STATE_P2_ROAM Spike was placed
+// by hand 800 from the boss in x, then no input. Four orbs came out 40-41 VSyncs apart. 1 for 276-291 VSyncs (from the
+// code until its timer, one step per game update, passes 0x80: 130 updates; some of those updates took 3 VSyncs instead
+// of 2), circling 238-404 from the boss in x / z (from the code 256-376 round the boss's position of that update),
+// small pink and white glow shapes close round a blue-white shape on the far side of the floor in the shots; 2 for
+// 53-75 VSyncs, coming from 1,317-1,948 away from Spike in x / z to 223-396 from him, green-white glow shapes crossing
+// the floor toward his small red figure in the shots; then 0 at about the floor's height (seen in game). Spike was
+// never hurt in that run.
 #define FINALGET_ORB_FREE 0
 #define FINALGET_ORB_CIRCLING 1
 #define FINALGET_ORB_HOMING 2

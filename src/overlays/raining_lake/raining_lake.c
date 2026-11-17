@@ -151,14 +151,16 @@ typedef struct {
 // Drop.flag, a rain drop's state (Mechanism_RainUpdate_8013E950). Seen in RAM in room 0x02 with no input (eight of the
 // 230 drops over 200 VSyncs, cookies held at 5 by hand).
 #define DROP_FREE 0     // set falling again on the next update, 0x258 above a point a quarter of the way from the
-                        // camera eye to its target (from the code); 2 to 16 VSyncs between falls (seen in RAM)
+                        // camera eye to its target, and freed again in that same update if it is out of view (from
+                        // the code); 2 to 16 VSyncs between falls (seen in RAM)
 #define DROP_FALLING 1  // y grows by the drop's speed each update and it is drawn as a streak (from the code); one drop
                         // fell 136 per update; falls of 6 to 13 VSyncs, 74 ending at 0 (from the code, below the
-                        // splash height outside the splash box) and 30 in a splash (seen in RAM)
+                        // splash height outside the splash box, or out of view) and 30 in a splash (seen in RAM)
 #define DROP_SPLASH 2   // written where a drop reaches the splash height within 0x400 of the camera in x and z (from
-                        // the code); the same update's draw steps it to 3 when it is in view, so no row read 2: the
-                        // 30 splashes read 3, 4 and 5 (the sprite's frames, a count; 2 VSyncs each but for one 4 of 1
-                        // and one 5 of 5 VSyncs), then 0; one more read 5 on the first row (seen in RAM)
+                        // the code); the same update's draw steps it to 3 when it is in view and frees it when it is
+                        // not, so no row read 2: the 30 splashes read 3, 4 and 5 (the sprite's frames, a count; 2
+                        // VSyncs each but for one 4 of 1 and one 5 of 5 VSyncs), then 0; one more read 5 on the first
+                        // row (seen in RAM)
 
 typedef union { u16 u; s16 s; } H16;
 
