@@ -1545,7 +1545,7 @@ s32 Mechanism_FightCutscenesUpdate_80140278(Mechanism *e) {
         }
         break;
     case FIGHTCUTSCENES_INTRO:
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             Sound_SetBGMVolume_80086488(0, 0);
             e->state = FIGHTCUTSCENES_FIGHT;
             e->unkE = 0;
@@ -1565,7 +1565,7 @@ s32 Mechanism_FightCutscenesUpdate_80140278(Mechanism *e) {
         }
         break;
     case FIGHTCUTSCENES_OUTRO:
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             e->state = FIGHTCUTSCENES_DONE;
             Sound_StartBGM_80087534();
         }

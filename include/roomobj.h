@@ -832,7 +832,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // at his load position after each capture; in the other he fell three times after placements (the first while
 // SignalMover below ran, the third at the record's end) and the room restarted after the first two.
 // Mechanism_TriggerOnCountInit_8013EDA0 / _Update_8013EE2C, entry 27, watching the stage's caught count in entry 24,
-// which must exceed 5.
+// which must exceed 5. The copies in Specter Land (bns.0A3000, room 0x4F) and Trick Castle (bns.062800, rooms 0x2D and
+// 0x2E) take the same three states in the same steps, from the code (not run); Trick Castle's sets the freeze
+// flags even with no event camera.
 #define TRIGGERONCOUNT_WAIT 0           // the count 5, before the first capture
 #define TRIGGERONCOUNT_REACHED 1        // from the capture that made the count 6 to its end, 73 VSyncs in both runs
 #define TRIGGERONCOUNT_DONE 2           // after it: entries 25 and 26 (sliding doors) set to 5, then 1, and the event
@@ -1460,6 +1462,18 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // unkE and unk10
 #define PROGRESSCUTSCENE_DONE 5         // to the record's end (8 VSyncs); from the code also the init's state when
                                         // unk8 is 5
+// Mechanism_Room45ZapBarrierInit_8013D308 / _Update_8013D388 (Specter Land room 0x45, bns.092000), entry 3, watching
+// entry 0 (the ProgressCutscene above). Seen in RAM once in the same scene: at load entry 0's state written 0 by hand
+// (it read 5), the barrier's state written 0 by hand (it read 1) and its unk16 (the loop SE's handle) written -1 by
+// hand, so that no SE was started or stopped (from the code both SE calls return at once for a negative handle).
+// Spike not moved, never hurt; no input; cookies held at 5. From the code the init picks 1 when entry unk8 is already
+// in state 2 or above, else 0 and starts the loop SE.
+#define ROOM45ZAPBARRIER_ACTIVE 0       // written by hand; held 1,589 VSyncs while entry 0 read below 2 (seen in RAM;
+                                        // entry 0 ran its cutscene). From the code: bolts drawn at x 0xD80 between z
+                                        // -0x300 and -0x700, the SE placed there, and a shape that pushes Spike away
+                                        // (attack 0x401) while he is within 0x100 of x 0xD80 and 0x200 of z -0x500
+#define ROOM45ZAPBARRIER_OFF 1          // on the row entry 0 read 3, to the record's end (seen in RAM); from the code
+                                        // it stops the SE and does nothing more
 // Mechanism_RaceGoalInit_8013D000 / _Update_8013D010 (Buzz Attack, bns.0C2000; rooms 0x13 and 0x24), seen in room
 // 0x13 (entry 2, a box 768 either side of its centre in x and z) in two runs: Spike placed at its centre by hand once
 // during the start countdown, and once after the rival, Buzz (the game's text at the end), had run into it with Spike

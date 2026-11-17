@@ -49,7 +49,7 @@ s32 Mechanism_BossStartUpdate_80142B54(Mechanism *self) {
         Cutscene_Request_8009B890(0xD);
         return 0;
     case BOSSSTART_INTRO:
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             self->state = BOSSSTART_FIGHT;
             FinalGet_BossStartFight_8013F370();
             Sound_StartBGM_80087534();

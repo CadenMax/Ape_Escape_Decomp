@@ -52,7 +52,7 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
         }
         break;
     case BOSSGATE_INTRO:
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             Sound_SetBGMVolume_80086488(0, 0);
             e->state = BOSSGATE_FIGHT;
             SpecterLand_Room46Boss_StartFight_8013EEB8();
@@ -86,7 +86,7 @@ s32 Mechanism_BossGateUpdate_8013D06C(Mechanism *e) {
         }
         break;
     case BOSSGATE_OUTRO:
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             e->state = BOSSGATE_DONE;
         }
         break;

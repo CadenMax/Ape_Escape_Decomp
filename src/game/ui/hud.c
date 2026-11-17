@@ -273,7 +273,7 @@ void Hud_Draw_8005E120(void) {
     p++;
     D_800EC410_game.prim = p;
 
-    if (Cutscene_IsActive_8009B880() != 0) {
+    if (Cutscene_IsActive_8009B880() != CUTSCENEREQ_NONE) {
         return;
     }
 

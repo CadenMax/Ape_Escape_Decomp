@@ -255,7 +255,7 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Mechanism *self) {
         }
         break;
     case BOSSTRIGGER_INTRO:
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             Sound_SetBGMVolume_80086488(0, 0);
             self->state = BOSSTRIGGER_FIGHT;
             SpecterLand_Room53Boss_Activate_8013FC74();
@@ -275,7 +275,7 @@ s32 Mechanism_BossTriggerUpdate_801414F8(Mechanism *self) {
         }
         break;
     case BOSSTRIGGER_OPEN_EXIT:
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             self->state = BOSSTRIGGER_DONE;
             Sound_SetBGMVolume_80086488(0, 0);
             Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);

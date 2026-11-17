@@ -1921,8 +1921,13 @@ s32 Mechanism_MoverPathStep_80141134(RoomObj *obj) {
 }
 
 // MechanismList fields as Mechanism_StepHideUpdate_801413D8 uses them:
-//   state: 0 armed, 1 done
+//   state: STEPHIDE_* (Mechanism_DefaultInit_80090FA0 writes 0)
 //   list (hideEntries): up to 7 spawn entries whose room objects are hidden (model areaMask 0, collision off) on the first step; -1 ends the list
+// Its states, from the code only (not run: its one room, 0x3C, has no saved scene):
+#define STEPHIDE_ARMED 0                // until Spike stands on its own room object (Player's floor object)
+#define STEPHIDE_DONE 1                 // after that step hid up to 7 listed entries' objects (each one's
+                                        // model areaMask 0 when it has a model; its flags' mode bits set to links
+                                        // only and collision off): nothing more
 s32 Mechanism_StepHideUpdate_801413D8(MechanismList *e) {
     s32 i;
     RoomObj *c;
@@ -1931,7 +1936,7 @@ s32 Mechanism_StepHideUpdate_801413D8(MechanismList *e) {
     s32 id;
 
     id = e->roomObj;
-    if ((e->state == 0) && (D_800EC2F8_playerFloorObj == id)) {
+    if ((e->state == STEPHIDE_ARMED) && (D_800EC2F8_playerFloorObj == id)) {
         for (i = 0; i < 7; i++) {
             idx = e->list[i];
             if (idx < 0) {
@@ -1947,7 +1952,7 @@ s32 Mechanism_StepHideUpdate_801413D8(MechanismList *e) {
             c->flags = (c->flags & 0xFFF1) | ROOMOBJ_FLAG_NO_COLLISION | ROOMOBJ_MODE_LINKS_ONLY;
         }
 
-        e->state = 1;
+        e->state = STEPHIDE_DONE;
     }
 
     return 0;

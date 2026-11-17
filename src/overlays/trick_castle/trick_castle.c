@@ -2454,9 +2454,9 @@ s32 Mechanism_TriggerOnCountInit_801426B4(Actor *self) {
     if (counter->unk16 > self->unk0A) {
         Mechanism_Trigger_8008FD10(self->unk0E, (Mechanism *)self);
         Mechanism_Trigger_8008FD10(self->unk10, (Mechanism *)self);
-        self->unk02 = 2;
+        self->unk02 = TRIGGERONCOUNT_DONE;
     } else {
-        self->unk02 = 0;
+        self->unk02 = TRIGGERONCOUNT_WAIT;
     }
 
     return 0;
@@ -2467,15 +2467,15 @@ s32 Mechanism_TriggerOnCountUpdate_80142740(Actor *self) {
     s16 cam;
 
     switch (self->unk02) {
-    case 0:
+    case TRIGGERONCOUNT_WAIT:
         counter = D_800EC410_game.mechanisms + self->unk08;
         if (counter->unk16 > self->unk0A) {
             if (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
-                self->unk02 = 1;
+                self->unk02 = TRIGGERONCOUNT_REACHED;
             }
         }
         break;
-    case 1:
+    case TRIGGERONCOUNT_REACHED:
         if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             Mechanism_Trigger_8008FD10(self->unk0E, (Mechanism *)self);
             Mechanism_Trigger_8008FD10(self->unk10, (Mechanism *)self);
@@ -2485,10 +2485,10 @@ s32 Mechanism_TriggerOnCountUpdate_80142740(Actor *self) {
             }
 
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
-            self->unk02 = 2;
+            self->unk02 = TRIGGERONCOUNT_DONE;
         }
         break;
-    case 2:
+    case TRIGGERONCOUNT_DONE:
         break;
     }
 
@@ -3003,7 +3003,7 @@ s32 Mechanism_BossRoomUpdate_801437E8(BossRoomUpdateActor* actor) {
         Cutscene_Request_8009B890(0xC);
         return 0;
     case BOSSROOM_CUTSCENE:
-        if (Cutscene_IsActive_8009B880() != 0) return 0;
+        if (Cutscene_IsActive_8009B880() != CUTSCENEREQ_NONE) return 0;
         actor->state=BOSSROOM_FIGHT;
         actor->ready=0;
         Sound_StartBGM_80087534();

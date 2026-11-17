@@ -36,7 +36,7 @@ s32 Mechanism_BossEventUpdate_8013D014(Mechanism *ev) {
         }
         break;
     case BOSSEVENT_INTRO:
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             ev->state = BOSSEVENT_FIGHT;
             TVTower_Boss_Start_80140760();
             Sound_StartBGM_80087534();
@@ -56,7 +56,7 @@ s32 Mechanism_BossEventUpdate_8013D014(Mechanism *ev) {
         }
         break;
     case BOSSEVENT_OUTRO:
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             ev->state = BOSSEVENT_DONE;
             Sound_StartBGM_80087534();
             Game_Transition_8005D130(TRANSITION_STAGE_CLEAR, D_800EC410_game.room, D_800EC410_game.entrance);

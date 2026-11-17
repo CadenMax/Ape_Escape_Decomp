@@ -1189,7 +1189,7 @@ void ZakoAI_Type6B_EmitPuff_8013F630(Zako *z) {
 void ZakoAI_Type6B_DamageEffects_8013F718(Zako *z) {
     u8 life;
 
-    if ((z->state != 0xD) && (D_800EC410_game.frame & 1)) {
+    if ((z->state != ZAKO_T6B_STATE_EXPLODED) && (D_800EC410_game.frame & 1)) {
         life = z->life;
         if (life < 5U) {
             ZakoAI_Type6B_DamageSmoke_8013D73C(z);
@@ -1236,7 +1236,7 @@ void ZakoAI_Type6B_Remove_8013F800(s32 z) {
 }
 
 void ZakoAI_Type6B_Explode_8013F850(Zako *z) {
-    z->state = 0xD;
+    z->state = ZAKO_T6B_STATE_EXPLODED;
     ((void (*)(void))ZakoAI_Type6B_ScatterParts_8013E9E0)(); // takes z; it arrives through a0
     Obj_Countdown_800558AC(z, 0x3C);
     z->size = 0;
@@ -1293,7 +1293,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
             ZakoAI_Type6B_SetAnim_8013F1F4(z, 8);
             z->unkDD = 0;
         } else {
-            z->state = 0xC;
+            z->state = ZAKO_T6B_STATE_DYING;
             z->anim = 9;
             z->animFrame = z->animTable[9].start;
             Obj_Countdown_800558AC(z, 0x1E);
@@ -1337,11 +1337,11 @@ void ZakoAI_Type6B_AddBodyHitSphere_8013FB24(Zako *z) {
     }
 
     state = z->state;
-    if (state == 0xC) {
+    if (state == ZAKO_T6B_STATE_DYING) {
         return;
     }
 
-    if (state == 0xD) {
+    if (state == ZAKO_T6B_STATE_EXPLODED) {
         return;
     }
 
@@ -1417,7 +1417,7 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
     Zako_TurnToPlayer_8005698C(z);
 
     switch (z->state) {
-    case 12:
+    case ZAKO_T6B_STATE_DYING:
         if (z->animTable[z->anim].start + 3 < z->animFrame) {
             z->animFrame = z->animTable[z->anim].start;
         }
@@ -1428,7 +1428,7 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
             ZakoAI_Type6B_Explode_8013F850(z);
         }
         break;
-    case 13:
+    case ZAKO_T6B_STATE_EXPLODED:
         ZakoAI_Type6B_UpdateParts_8013ECCC(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
@@ -1498,11 +1498,11 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
         ZakoAI_Type6B_FireMissile_8013F390(z, 4, 0);
 
         if (z->animFrame >= z->animTable[z->anim].end && ZakoAI_Type6B_CheckPlayerClose_8013FAD4(z) == 0) {
-            z->state = 8;
+            z->state = ZAKO_T6B_STATE_MISSILE_WAIT;
             Obj_Countdown_800558AC(z, 0x14);
         }
         break;
-    case 8:
+    case ZAKO_T6B_STATE_MISSILE_WAIT:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].start);
 
         if (ZakoAI_Type6B_CheckPlayerClose_8013FAD4(z) == 0 && Obj_Countdown_800558AC(z, -1) == 0) {
@@ -2887,9 +2887,9 @@ s32 Mechanism_TriggerOnCountInit_80142C10(Mechanism *self) {
     if (((Mechanism *)((u8 *)base + off))->unk16 > self->unkA) {
         Mechanism_Trigger_8008FD10(self->unkE, self);
         Mechanism_Trigger_8008FD10(self->unk10, self);
-        self->state = 2;
+        self->state = TRIGGERONCOUNT_DONE;
     } else {
-        self->state = 0;
+        self->state = TRIGGERONCOUNT_WAIT;
     }
 
     return 0;
@@ -2899,13 +2899,13 @@ s32 Mechanism_TriggerOnCountUpdate_80142C9C(Mechanism *self) {
     Mechanism *e;
     s16 cam;
 
-    if (self->state != 1) {
-        if (self->state < 2) {
-            if (self->state == 0) {
+    if (self->state != TRIGGERONCOUNT_REACHED) {
+        if (self->state < TRIGGERONCOUNT_DONE) {
+            if (self->state == TRIGGERONCOUNT_WAIT) {
                 e = &D_800EC410_game.mechanisms[self->unk8];
                 if (e->unk16 > self->unkA) {
                     if (D_800EC410_game.playerMode == PLAYER_MODE_CAPTURE) {
-                        self->state = 1;
+                        self->state = TRIGGERONCOUNT_REACHED;
                     }
                 }
             }
@@ -2920,7 +2920,7 @@ s32 Mechanism_TriggerOnCountUpdate_80142C9C(Mechanism *self) {
                 D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             }
 
-            self->state = 2;
+            self->state = TRIGGERONCOUNT_DONE;
         }
     }
 

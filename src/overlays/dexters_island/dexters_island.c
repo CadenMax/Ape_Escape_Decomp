@@ -2506,13 +2506,16 @@ s32 Unused_MechanismSetFlag8000_8014277C(Mechanism *spawn) {
 }
 
 // Shaped like a mechanism update. In state 1 it counts unk6 up to unkA, then goes back to state 0. No pointer to it was found in the overlay or the main EXE.
+// Its states, from the code only (never run):
+#define UNUSEDCOUNTER_IDLE 0            // nothing; also where the count ends
+#define UNUSEDCOUNTER_COUNTING 1        // counter + 1 per call; past limit, back to UNUSEDCOUNTER_IDLE with counter 0
 int Unused_MechanismCounter_801427C4(CounterState *object)
 {
-    if (object->state != 0) {
-        if (object->state == 1) {
+    if (object->state != UNUSEDCOUNTER_IDLE) {
+        if (object->state == UNUSEDCOUNTER_COUNTING) {
             object->counter++;
             if (object->counter > object->limit) {
-                object->state = 0;
+                object->state = UNUSEDCOUNTER_IDLE;
                 object->counter = 0;
             }
         }

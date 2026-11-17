@@ -30,7 +30,7 @@ typedef struct HudPanels {
     s16 hintsOffsetY;       // 0x04 y shift of the button hints while the lives panel slides (0; slide y - 0x1C in Hud_DrawLivesPanel, -0x14 in Hud_ShowLivesPanel, -0x1C in Pause_Run)
     u8 pad06[2];            // 0x06 no access in retail or the prototype
     s16 monkeyTimer;        // 0x08 monkey panel slide/hold timer (0x28 per phase)
-    s16 monkeyPhase;        // 0x0A monkey panel phase: 0 start, 1 slide in, 2 hold, 3 slide out, 4 done
+    s16 monkeyPhase;        // 0x0A monkey panel phase: HUDPANEL_*
     s16 livesTimer;         // 0x0C lives panel slide/hold timer (0x28 per phase)
     s16 livesPhase;         // 0x0E lives panel phase, as monkeyPhase
     s16 livesFlash;         // 0x10 extra-life flash timer (0x34 from Hud_ShowLivesPanel_800956E0 flash)
@@ -48,8 +48,12 @@ typedef struct HudPanels {
 // Hud_DrawLivesPanel_80095770), seen at a stage start in Fossil Field room 0x01, both panels shown together on the
 // row the stage start's player mode ended (Spike still in the stage start's own drop: PLAYER_STATE_FALL, then 0x25;
 // never hurt); the Time Net put in his hand by a RAM write and cookies held at 5 by hand, no input before the panels
-// were gone. 0 stays a number: from the code Hud_Show* sets it and the same frame's draw moves it to 1, so no row
-// had it while the panel was drawn.
+// were gone.
+#define HUDPANEL_START 0                // from the code only: Hud_Show* writes it when not asked to hold (and sets
+                                        // the panel's HUD flags bit); the panel's next draw sets the timer and moves
+                                        // it to HUDPANEL_SLIDE_IN. Hud_Draw_8005E120 draws a panel only while its bit
+                                        // is set and no cutscene is requested, and the monkey panel's draw returns at
+                                        // once in Time Station, leaving it here. No row had it while a panel was drawn
 #define HUDPANEL_SLIDE_IN 1             // from the show, 42 VSyncs: the panels rose into view from below the bottom
                                         // edge (a red shirt with "x 4" at the left, three heads with grey helmets at
                                         // the right) (seen in game)

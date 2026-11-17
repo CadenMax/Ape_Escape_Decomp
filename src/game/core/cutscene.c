@@ -46,10 +46,10 @@ s32 Cutscene_IsActive_8009B880(void) {
     return D_800F5B60_cutsceneReq.state;
 }
 
-// Requests in-stage cutscene `scene`: D_800F5B60_cutsceneReq.state = 1 (loading / fading in), .scene = scene. Callers
+// Requests in-stage cutscene `scene`: D_800F5B60_cutsceneReq.state = CUTSCENEREQ_PLAY, .scene = scene. Callers
 // pass cutscene ids: stage mechanisms in the bns overlays (ids 0-9, 0xB, 0xC) and the cutscene viewer's selected entry.
 void Cutscene_Request_8009B890(u8 scene) {
-    D_800F5B60_cutsceneReq.state = 1;
+    D_800F5B60_cutsceneReq.state = CUTSCENEREQ_PLAY;
     D_800F5B60_cutsceneReq.scene = scene;
 }
 
@@ -79,9 +79,9 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
 
     state = D_800F5B60_cutsceneReq.state;
     switch (state) {
-    case 0:
+    case CUTSCENEREQ_NONE:
         break;
-    case 1:
+    case CUTSCENEREQ_PLAY:
         D_800F4E90_hudPanelFlags = 0;
 
         if (D_800F5B60_cutsceneReq.loading == 0) {
@@ -109,13 +109,13 @@ void Cutscene_UpdateInGame_8009B8DC(void) {
 
             if (D_800F5B60_cutsceneReq.loaded != 0) {
                 func_801372A8(D_800F5B60_cutsceneReq.scene);
-                D_800F5B60_cutsceneReq.state = 2;
+                D_800F5B60_cutsceneReq.state = CUTSCENEREQ_BARS_OUT;
                 D_800F5B60_cutsceneReq.barShade = 0xF0;
                 Cutscene_DrawBars_8009BAA8(0x1E, 0x1E, 0xF0);
             }
         }
         break;
-    case 2:
+    case CUTSCENEREQ_BARS_OUT:
         h2 = D_800F5B60_cutsceneReq.barShade;
         if (h2 > 0) {
             h2 -= 0x10;

@@ -250,7 +250,7 @@ s32 CutsceneViewer_Play_80146500(void) {
         D_800EC410_game.frame++;
         Gfx_SwapBuffers_8005DF78();
 
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             break;
         }
 

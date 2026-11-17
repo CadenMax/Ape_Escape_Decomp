@@ -40,16 +40,25 @@ typedef struct {
     u32 wh;
 } TextPrim;
 
+// The credits state's phase, from the code: Credits_Init_80136590 writes CREDITS_PHASE_SCROLL; Credits_Update_80136730
+// writes CREDITS_PHASE_ENDING when its draw of the staff text reaches the text's end above y 0x99, and its one test is
+// "== CREDITS_PHASE_ENDING" (any other value scrolls on). Not seen at work.
+#define CREDITS_PHASE_ENDING 1          // the scroll stops; endTimer counts: 0x21C starts the fade, 0x258 fades the
+                                        // BGM, 0x30D ends the overlay
+#define CREDITS_PHASE_SCROLL 2          // the text scrolls up one pixel per update
+
 typedef struct {
-    u8 phase;                           // 2 at Credits_Init; 1 once the end of the staff text is above y 0x99: the scroll stops and the ending runs (endTimer, fadeOut)
-    s16 scroll;                         // text scroll: the first line is drawn at y 0xF0 - scroll; +1 per frame until phase 1
+    u8 phase;                           // CREDITS_PHASE_*
+    s16 scroll;                         // text scroll: the first line is drawn at y 0xF0 - scroll; +1 per frame until
+                                        // CREDITS_PHASE_ENDING
     s32 unk4;
     s32 pictureTimer;                   // frames until the next picture: reloaded 0x26C (docs/credits.md "cross-faded every 0x26C frames"), 0x3C at init, 0x249F00 after the last
     s32 unkC;
     s32 pictureFade;                    // cross-fade counter: 0x10 when a picture changes, counted down to 0; sets the sprite brightness
     s32 nextPicture;                    // index of the next picture for Credits_LoadPicture_80136494 (0-5), +1 after each; 6 starts the last fade, 7 = done
     s32 pictureSlot;                    // VRAM slot 0/1 of the picture shown: toggled before each load, passed as LoadPicture slot, indexes D_80137988_pictureTpages / D_8013798C_pictureCluts
-    s32 endTimer;                       // frames since phase 1: 0x21C starts fadeOut, 0x258 fades the BGM, 0x30D ends the overlay
+    s32 endTimer;                       // frames since CREDITS_PHASE_ENDING: 0x21C starts fadeOut, 0x258 fades the BGM,
+                                        // 0x30D ends the overlay
     s32 fadeOut;                        // screen fade to black: 0x3C at endTimer 0x21C, counted down to 1; a subtractive full-screen tile of 0xFF - fadeOut*4
 } Struct801380C0;
 
@@ -62,16 +71,18 @@ typedef struct {
 } TilePrim;
 
 typedef struct {
-    u8 phase;                           // 2 at Credits_Init; 1 once the end of the staff text is above y 0x99: the scroll stops and the ending runs (endTimer, fadeOut)
+    u8 phase;                           // CREDITS_PHASE_*
     u8 pad1;
-    u16 scroll;                         // text scroll: the first line is drawn at y 0xF0 - scroll; +1 per frame until phase 1
+    u16 scroll;                         // text scroll: the first line is drawn at y 0xF0 - scroll; +1 per frame until
+                                        // CREDITS_PHASE_ENDING
     s32 unk4;
     s32 pictureTimer;                   // frames until the next picture: reloaded 0x26C (docs/credits.md "cross-faded every 0x26C frames"), 0x3C at init, 0x249F00 after the last
     s32 padC;
     s32 pictureFade;                    // cross-fade counter: 0x10 when a picture changes, counted down to 0; sets the sprite brightness
     s32 nextPicture;                    // index of the next picture for Credits_LoadPicture_80136494 (0-5), +1 after each; 6 starts the last fade, 7 = done
     s32 pictureSlot;                    // VRAM slot 0/1 of the picture shown: toggled before each load, passed as LoadPicture slot, indexes D_80137988_pictureTpages / D_8013798C_pictureCluts
-    s32 endTimer;                       // frames since phase 1: 0x21C starts fadeOut, 0x258 fades the BGM, 0x30D ends the overlay
+    s32 endTimer;                       // frames since CREDITS_PHASE_ENDING: 0x21C starts fadeOut, 0x258 fades the BGM,
+                                        // 0x30D ends the overlay
     s32 fadeOut;                        // screen fade to black: 0x3C at endTimer 0x21C, counted down to 1; a subtractive full-screen tile of 0xFF - fadeOut*4
 } Credits;
 
@@ -359,7 +370,7 @@ void Credits_LoadPicture_80136494(s32 index, s32 slot) {
 void Credits_Init_80136590(void) {
     RECT rect;
 
-    (&D_801380C0_creditsState)->phase = 2;
+    (&D_801380C0_creditsState)->phase = CREDITS_PHASE_SCROLL;
     D_801380C0_creditsState.unk4 = 0;
     D_801380C0_creditsState.pictureTimer = 0x3C;
     D_801380C0_creditsState.padC = 0;
@@ -429,7 +440,7 @@ s32 Credits_Update_80136730(void) {
     while (1) {
         if (*s == 0) {
             if (y < 0x99) {
-                D_801380C0_creditsState.phase = 1;
+                D_801380C0_creditsState.phase = CREDITS_PHASE_ENDING;
             }
             break;
         }
@@ -558,7 +569,7 @@ s32 Credits_Update_80136730(void) {
 
     D_800EC410_game.prim = p;
 
-    if (D_801380C0_creditsState.phase == 1) {
+    if (D_801380C0_creditsState.phase == CREDITS_PHASE_ENDING) {
         if (++D_801380C0_creditsState.endTimer >= 0x30D) {
             return 1;
         }

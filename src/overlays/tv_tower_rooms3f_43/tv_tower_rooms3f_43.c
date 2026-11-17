@@ -1299,9 +1299,9 @@ s32 Mechanism_TriggerOnCountUpdate_8013EE2C(Mechanism *g) {
     s16 t;
 
     t = g->state;
-    if (t != 1) {
-        if (t < 2) {
-            if (t == 0) {
+    if (t != TRIGGERONCOUNT_REACHED) {
+        if (t < TRIGGERONCOUNT_DONE) {
+            if (t == TRIGGERONCOUNT_WAIT) {
                 Mechanism *e;
 
                 e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + g->unk8 * sizeof(Mechanism));

@@ -49,7 +49,7 @@ s32 Unused_WaitThenCutscene_8013DD64(Mechanism *spawn) {
         }
         break;
     case 1:
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             spawn->state = 5;
         }
         break;

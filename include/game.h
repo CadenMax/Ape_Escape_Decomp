@@ -394,8 +394,21 @@ typedef struct RoomDef {
 // Cutscene_Request_8009B890 starts one, Cutscene_UpdateInGame_8009B8DC loads the overlay and runs
 // Cutscene_PlayInGame_801372A8(scene). Evidence: docs/game-modes.md. Aliases kept as they are:
 // D_800F5B63_cutsceneScene = scene, D_800F5B6C_cutsceneRoomData49 = text, D_800F5B70_cutsceneRoomData50 = text50.
+// CutsceneReq.state (Cutscene_IsActive_8009B880 returns it; its callers test it against CUTSCENEREQ_NONE, Spike's eye
+// choice against CUTSCENEREQ_PLAY). Seen in RAM in two runs of Specter Land room 0x45's cutscene 6 with the same hand
+// set-up (the scene's ProgressCutscene entry 0 written to state 0 by hand at load, so that it asked for the cutscene;
+// in one run also the room's barrier entry written as in roomobj.h), Spike not moved, no input, cookies held at 5.
+#define CUTSCENEREQ_NONE 0              // no request; Cutscene_UpdateInGame_8009B8DC does nothing
+#define CUTSCENEREQ_PLAY 1              // from the request, 1,556 and 1,557 VSyncs: from the code the HUD flags
+                                        // cleared, Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE) (input locked,
+                                        // freeze flags 0xE), the letterbox bars darkened while the cutscene overlay
+                                        // loads, then the scene played inside the call made when the load ends
+#define CUTSCENEREQ_BARS_OUT 2          // 30 VSyncs in both runs, then CUTSCENEREQ_NONE: from the code the bars
+                                        // lightened 0x10 per update, then the request cleared, the HUD flags back
+                                        // and Player_SetMode_8007B3D4(PLAYER_MODE_NORMAL). The freeze flags read 0xE
+                                        // from the row after the request to this state's last row in both runs
 typedef struct CutsceneReq {
-    u8 state;               // 0x00 0 none, 1 loading / fading in, 2 fading out (Cutscene_IsActive_8009B880 returns it)
+    u8 state;               // 0x00 CUTSCENEREQ_* (Cutscene_IsActive_8009B880 returns it)
     u8 loading;             // 0x01 the overlay read is queued
     u8 loaded;              // 0x02 the read's done flag (Cd_Queue_80012360's last argument)
     u8 scene;               // 0x03 scene id for Cutscene_PlayInGame_801372A8 (alias D_800F5B63_cutsceneScene)

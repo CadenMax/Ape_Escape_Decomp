@@ -2286,7 +2286,7 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(Mechanism *self) {
             }
         }
     } else {
-        if (Cutscene_IsActive_8009B880() == 0) {
+        if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
             self->state = 5;
             Camera_SetAllZonesPersistent_8004BD2C();
             Sound_SetBGMVolume_80086488(0, 0);
@@ -2345,7 +2345,7 @@ s32 Mechanism_ZoneCutsceneUpdate_80141F6C(Mechanism *self) {
                 return 0;
             }
         } else {
-            if (Cutscene_IsActive_8009B880() != 0) {
+            if (Cutscene_IsActive_8009B880() != CUTSCENEREQ_NONE) {
                 return 0;
             }
 

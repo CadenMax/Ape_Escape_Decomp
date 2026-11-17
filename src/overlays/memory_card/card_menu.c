@@ -1017,7 +1017,7 @@ s32 CardMenu_RunFileScreen_8013758C(s32 caller) {
     return 0;
 }
 
-// Coin-table entries plus 5 for each of race flags 0x10 and 0x1000.
+// Coin-table entries plus 5 for each race won (RACE_FLAG_WON in either race's byte).
 int CardMenu_SlotCoinCount_801377F8(u16 *entry, int flags)
 {
     int count = 0;
@@ -1030,10 +1030,10 @@ int CardMenu_SlotCoinCount_801377F8(u16 *entry, int flags)
         count++;
     }
 
-    if (flags & 0x10)
+    if (flags & RACE_FLAG_WON)
         count += 5;
 
-    if (flags & 0x1000)
+    if (flags & (RACE_FLAG_WON << 8))
         count += 5;
     return count;
 }

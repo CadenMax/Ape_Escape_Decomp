@@ -1884,7 +1884,7 @@ void Briefing_DrawStageInfo_80139248(void) {
     switch (D_800EC410_game.gameMode) {
     case GAME_MODE_BRIEFING:
         switch ((s16)sc->clearStatus) {
-        case 0:
+        case CLEAR_STATUS_NONE:
             if (lvl == 0x11 || (u32)(lvl - 0x16) < 9) {
                 Briefing_DrawLines_8013912C(D_8013B5D2_linesCatchSpecter, 2);
             } else if ((s16)sc->monkeysCaught > 0) {
@@ -1897,10 +1897,10 @@ void Briefing_DrawStageInfo_80139248(void) {
                 Briefing_DrawBigNumber_8013982C(0x80, 0x58, v);
             }
             break;
-        case 1:
+        case CLEAR_STATUS_CLEARED:
             Stage_GetInfo_80097DEC(STAGE_SPECTER_LAND_A, (struct StageInfo *)sc->stage18);
 
-            if ((s16)sc->stage18Status > 0) {
+            if ((s16)sc->stage18Status > CLEAR_STATUS_NONE) {
                 v = (s16)sc->stageMonkeys - (s16)sc->monkeysCaught;
                 Briefing_DrawLines_8013912C(D_8013B5AE_linesCaptureMore, 3);
                 Briefing_DrawBigNumber_8013982C(0x90, 0x58, v);
@@ -1909,7 +1909,7 @@ void Briefing_DrawStageInfo_80139248(void) {
                 D_8013B82A_model1Flags = 0;
             }
             break;
-        case 2:
+        case CLEAR_STATUS_COMPLETED:
             Briefing_DrawLines_8013912C(D_8013B5C0_linesCompleted, 2);
             D_8013B82A_model1Flags = 0;
             break;

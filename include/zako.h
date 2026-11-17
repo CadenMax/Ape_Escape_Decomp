@@ -588,16 +588,40 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T09_STATE_AFTER_BLINK 10   // 26 VSyncs in all three runs, the same pose, its eyes red slits throughout
                                         // (model 9), then ZAKO_T09_STATE_WALK
 // Type 0x6B (ZakoAI_Type6B_Update_8013FD38, Specter Land room 0x52), falling in and attacking: 1 -> 2 -> 3 -> 5 -> 4,
-// then 9 -> 11 -> 6 -> 7 -> 11 -> 9 ... (seen in game). Death states (12, 13) and 8, 10 stay numbers.
+// then 9 -> 11 -> 6 -> 7 -> 11 -> 9 ... (seen in game). 8, 12 and 13 were seen in RAM in two runs in room 0x52's saved
+// scene, its life written by hand at load (2 in one run, 4 in the other; it reads 20 in the scene), cookies held at 5
+// by hand, the camera not held: Spike placed 150 from it in x at load, then his position held by hand at the floor's
+// height 1,400 from its home in x until it entered 8 (one run) or the 11 after 8 (the other), then placed 150 from it
+// in x; from then, at every 30th VSync that found it in 6, 7 or 11, Spike placed 150 from it in x, turned to face it by
+// a RAM write and swinging the Stun Club (put in his hand by a RAM write at load) with the right stick up for 4 VSyncs.
+// In both runs one club hit took its life to 0. Its shots knocked Spike down in both runs (states 0x1D-0x21, twice in
+// each), he staggered (0x1C) after the placement beside it, and in one run a swing placement at its height while it was
+// knocked up left him falling (0x24) and landing (0x25); what started each was not told apart. 10 (from the code: a
+// knock-back that ends with life left and Spike within 1000) stays a number: no run reached it.
 #define ZAKO_T6B_STATE_WAIT 1           // until Spike is near its home
 #define ZAKO_T6B_STATE_WAIT_ALL_READY 2 // until every enemy of its generator has counted itself in (D_80144650_type6BDropCount == D_800E7861_zakoGenLive, code)
 #define ZAKO_T6B_STATE_DROP 3           // falls from y -13240 to the floor
-#define ZAKO_T6B_STATE_CHOOSE_ATTACK 4  // one frame, then the next attack
+#define ZAKO_T6B_STATE_CHOOSE_ATTACK 4  // one frame, then the next attack; 98 VSyncs in both runs above, to two rows
+                                        // after it came on screen (from the code an off-screen zako counts as out of
+                                        // Spike's range)
 #define ZAKO_T6B_STATE_LAND 5           // the landing clip (SE 0x4B, 0x8D and the ring effect from the code)
 #define ZAKO_T6B_STATE_MISSILE_WINDUP 6
 #define ZAKO_T6B_STATE_FIRE_MISSILES 7  // ZakoAI_Type6B_FireMissile_8013F390
+#define ZAKO_T6B_STATE_MISSILE_WAIT 8   // after the missiles while Spike is not "close" (from the code: 1251 (0x4E3)
+                                        // to 5120 from it in x and z, within 0x600 in y, it on screen): 44 VSyncs
+                                        // (seen in RAM, his position held 1,400 from it), then
+                                        // ZAKO_T6B_STATE_ATTACK_END; from the code a 20-frame count, cut short once
+                                        // he is close (in the other run, after 7 VSyncs: the hand placement beside it)
 #define ZAKO_T6B_STATE_FIRE_SHOTS 9     // ZakoAI_Type6B_FireShots_8013F4C8
 #define ZAKO_T6B_STATE_ATTACK_END 11    // the recover clip, then ZakoAI_Type6B_ChooseAttack
+#define ZAKO_T6B_STATE_DYING 12         // two and three rows after its knock-back ended with life 0: 66 and 70 VSyncs
+                                        // (seen in RAM), then ZAKO_T6B_STATE_EXPLODED; from the code blasts about it
+                                        // and a 30-frame count, no body hit sphere
+#define ZAKO_T6B_STATE_EXPLODED 13      // from ZakoAI_Type6B_Explode_8013F850 (collision off, items dropped,
+                                        // Effect_Explosion, from the code): 134 and 139 VSyncs, then removed (status
+                                        // 1, D_80144650_type6BDropCount 1 -> 0; seen in RAM); the slot reads 13 to the
+                                        // record's end. From the code its parts fly, no damage smoke, and a
+                                        // 60-frame count ends it
 // Type 0x3C (ZakoAI_Type3C_Update_8013EA4C, Trick Castle room 0x32): it walks the path out (10), approaches (3),
 // attacks (4), recovers (12) and goes back (7, 8, 9, 1) (seen in game).
 #define ZAKO_T3C_STATE_AT_HOME 1

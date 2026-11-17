@@ -236,6 +236,8 @@ extern s16 D_800E3946_cardSlot;
 // byte of D_800DFE90_raceFlags, ROOM_DIMB1 the high byte). Seen in game:
 // a lost race leaves 0x01 ("Buzz wins!"), the first win leaves 0x19 and pays the 5 coins ("Spike wins!", coins 10 ->
 // 15). Save_SetRaceResult_800964BC sets FIRST_WIN only on the win that pays the coins and clears it on the next run.
+// The word's code (save.c, card_menu.c) reaches the high byte's bits as RACE_FLAG_* << 8; from the code each WON adds
+// 5 coins at a load and in the memory card menu's coin count, and 15 to Save_CompletionScore_8009824C's score.
 #define RACE_FLAG_RAN 0x01
 #define RACE_FLAG_FIRST_WIN 0x08
 #define RACE_FLAG_WON 0x10

@@ -377,11 +377,11 @@ s32 Save_Load_80095F60(void) {
     D_800DFEBC_seenCutscenes = D_800E00D8_save.seenCutscenes;
     D_800EC410_game.coins = Save_CountCoins_80084AD4();
 
-    if (D_800DFE90_raceFlags & 0x10) {
+    if (D_800DFE90_raceFlags & RACE_FLAG_WON) {
         D_800EC410_game.coins += 5;
     }
 
-    if (D_800DFE90_raceFlags & 0x1000) {
+    if (D_800DFE90_raceFlags & (RACE_FLAG_WON << 8)) {
         D_800EC410_game.coins += 5;
     }
 
@@ -482,28 +482,28 @@ s32 Save_SetRaceResult_800964BC(s32 room, s32 result) {
     u16 flags;
 
     if (room == ROOM_DIMA1) {
-        flags = 1;
+        flags = RACE_FLAG_RAN;
 
         if (result == TRANSITION_RESULTS) {
-            if (!(D_800DFE90_raceFlags & 0x10)) {
+            if (!(D_800DFE90_raceFlags & RACE_FLAG_WON)) {
                 D_800EC410_game.coins = D_800EC410_game.coins + 5;
-                flags = 9;
+                flags = RACE_FLAG_RAN | RACE_FLAG_FIRST_WIN;
             }
 
-            flags |= 0x10;
+            flags |= RACE_FLAG_WON;
         }
 
         D_800DFE90_raceFlags &= 0xFFF7;
     } else {
-        flags = 0x100;
+        flags = RACE_FLAG_RAN << 8;
 
         if (result == TRANSITION_RESULTS) {
-            if (!(D_800DFE90_raceFlags & 0x1000)) {
+            if (!(D_800DFE90_raceFlags & (RACE_FLAG_WON << 8))) {
                 D_800EC410_game.coins = D_800EC410_game.coins + 5;
-                flags = 0x900;
+                flags = (RACE_FLAG_RAN | RACE_FLAG_FIRST_WIN) << 8;
             }
 
-            flags |= 0x1000;
+            flags |= RACE_FLAG_WON << 8;
         }
 
         D_800DFE90_raceFlags &= 0xF7FF;
@@ -514,8 +514,9 @@ s32 Save_SetRaceResult_800964BC(s32 room, s32 result) {
 }
 
 // Race flags of `room` (callers pass 0x13 or 0x24): 0x13 -> low byte of
-// D_800DFE90_raceFlags, otherwise the high byte. Save_SetRaceResult_800964BC sets 1 on any result and
-// 0x10 on result 8; 8 marks the first result-8 run (the one that adds 5 coins) and is cleared by the next run.
+// D_800DFE90_raceFlags, otherwise the high byte (RACE_FLAG_*, card.h). Save_SetRaceResult_800964BC sets RACE_FLAG_RAN
+// on any result and RACE_FLAG_WON on result 8; RACE_FLAG_FIRST_WIN marks the first result-8 run (the one that adds 5
+// coins) and is cleared by the next run.
 s32 Save_RaceFlags_80096590(s32 room) {
  if(room==ROOM_DIMA1)return (u8)D_800DFE90_raceFlags;
  return (D_800DFE90_raceFlags&0xFF00)>>8;
@@ -1352,11 +1353,11 @@ s32 Save_CompletionScore_8009824C(CardSlotScore *save) {
         score += 15;
     }
 
-    if (save->raceFlags & 0x10) {
+    if (save->raceFlags & RACE_FLAG_WON) {
         score += 15;
     }
 
-    if (save->raceFlags & 0x1000) {
+    if (save->raceFlags & (RACE_FLAG_WON << 8)) {
         score += 15;
     }
 

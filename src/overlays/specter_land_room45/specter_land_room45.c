@@ -87,7 +87,7 @@ s32 Mechanism_ProgressCutsceneUpdate_8013D0FC(Mechanism *self) {
         Cutscene_Request_8009B890(6);
         return 0;
     case PROGRESSCUTSCENE_CUTSCENE:
-        if (Cutscene_IsActive_8009B880() != 0) {
+        if (Cutscene_IsActive_8009B880() != CUTSCENEREQ_NONE) {
             return 0;
         }
 
@@ -136,9 +136,9 @@ s32 Mechanism_Room45ZapBarrierInit_8013D308(Mechanism *self) {
     self->unk6 = 0;
 
     if (ent->state >= 2) {
-        self->state = 1;
+        self->state = ROOM45ZAPBARRIER_OFF;
     } else {
-        self->state = 0;
+        self->state = ROOM45ZAPBARRIER_ACTIVE;
         self->unk16 = Sound_PlayLooped_800879B8(1, SE_ZAP_BARRIER);
     }
 
@@ -163,10 +163,10 @@ s32 Mechanism_Room45ZapBarrierUpdate_8013D388(Mechanism *self) {
     s32 x;
     s32 z;
 
-    if (self->state == 0) {
+    if (self->state == ROOM45ZAPBARRIER_ACTIVE) {
         ent = &D_800EC410_game.mechanisms[self->unk8];
         if (ent->state >= 2) {
-            self->state = 1;
+            self->state = ROOM45ZAPBARRIER_OFF;
             Sound_StopSE_80088144(SE_ZAP_BARRIER, self->unk16);
         } else {
             for (i = 0; i < 5; i++) {
