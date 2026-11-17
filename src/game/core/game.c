@@ -253,7 +253,7 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
     switch (mode & 0xFF) {
     case TRANSITION_STAGE_ENTER:
         D_800E3950_cd.exitPending = -1;
-        D_800E3950_cd.loadPhase = 0;
+        D_800E3950_cd.loadPhase = CD_LOAD_PHASE_WAIT;
         D_800E3950_cd.seekSector = -1;
         StageClock_Stop_8005DD58();
         D_800B02A2_clockHold = 0;
@@ -449,13 +449,13 @@ s32 Game_Transition_8005D130(s32 mode, s32 room, s32 entrance) {
             break;
         }
 
-        D_800E3958_cdLoadPhase = 0;
+        D_800E3958_cdLoadPhase = CD_LOAD_PHASE_WAIT;
         Game_Transition_8005D130(TRANSITION_RESPAWN, D_800EC410_game.room, D_800EC410_game.entrance);
         break;
     case TRANSITION_RESPAWN:
         StageClock_Stop_8005DD58();
         D_800E3950_cd.exitPending = -1;
-        D_800E3950_cd.loadPhase = 0;
+        D_800E3950_cd.loadPhase = CD_LOAD_PHASE_WAIT;
         D_800E3950_cd.seekSector = -1;
         Room_StoreStateOnExit_8009708C(room);
         Sound_FadeOutBGM_800876E4();
@@ -514,7 +514,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
     if ((st & 0xC000) && D_800E3950_cd.state == CD_STATE_IDLE) {
         D_800E3950_cd.exitPending = -1;
         D_800E3950_cd.seekSector = -1;
-        D_800E3950_cd.loadPhase = 0;
+        D_800E3950_cd.loadPhase = CD_LOAD_PHASE_WAIT;
         D_800EC410_game.transitionReq.h = st & 0x7FFF;
     }
 
@@ -556,7 +556,7 @@ s32 Game_UpdateExit_8005D8C0(void) {
             break;
 
         if (D_800E3950_cd.pos == D_800E3950_cd.seekPos) {
-            D_800E3950_cd.loadPhase = 0;
+            D_800E3950_cd.loadPhase = CD_LOAD_PHASE_WAIT;
             D_800E3950_cd.seekSector = Load_RoomStartSector_80010D04(r >> 8);
             Game_Transition_8005D130(flags | TRANSITION_DOOR_READY, r >> 8, r & 0xFF);
         } else {
@@ -583,16 +583,16 @@ s32 Game_UpdateExit_8005D8C0(void) {
         Transition_SwapAndWipe_8007A1AC();
 
         switch (D_800E3950_cd.loadPhase) {
-        case 0:
+        case CD_LOAD_PHASE_WAIT:
         case 1:
             if (Load_Poll_800116C0() < 0)
-                D_800E3950_cd.loadPhase = 2;
+                D_800E3950_cd.loadPhase = CD_LOAD_PHASE_DONE;
             break;
-        case 2:
+        case CD_LOAD_PHASE_DONE:
             t = D_800E3950_cd.exitDest;
             Game_Transition_8005D130(TRANSITION_DOOR_ENTERED, t >> 8, t & 0xFF);
             D_800E3950_cd.exitPending = -1;
-            D_800E3950_cd.loadPhase = 0;
+            D_800E3950_cd.loadPhase = CD_LOAD_PHASE_WAIT;
             D_800E3950_cd.seekSector = -1;
             break;
         }

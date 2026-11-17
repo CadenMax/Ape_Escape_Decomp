@@ -494,8 +494,8 @@ void SpecterLand_Room53Boss_ResetShockwave_8013D804(void) {
 
 // ZakoAI_Type47_80054810 case 0x1B also calls an 0x8013D810; that is level 27 (bns.09C000), not this overlay.
 void SpecterLand_Room53Boss_StartShockwave_8013D810(Bytes8 *pos) {
-    if (D_80140900_shockwave.state == 0) {
-        D_80140900_shockwave.state = 1;
+    if (D_80140900_shockwave.state == ROOM53_SHOCKWAVE_OFF) {
+        D_80140900_shockwave.state = ROOM53_SHOCKWAVE_WAIT;
         D_80140900_shockwave.timer = 0x32;
         *(Bytes8 *)&D_80140900_shockwave.pos = *pos;
     }
@@ -513,18 +513,18 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
     u32 sc;
 
     b = &D_80140900_shockwave;
-    if (b->state == 1) {
+    if (b->state == ROOM53_SHOCKWAVE_WAIT) {
         if (--b->timer == 0) {
-            b->state = 2;
+            b->state = ROOM53_SHOCKWAVE_CHARGE;
             Sound_PlaySE_800878D0(0x8E);
             Sound_PlaySE_800878D0(0x92);
             Sound_PlaySE_800878D0(0x95);
         }
     }
 
-    if (b->state == 2) {
+    if (b->state == ROOM53_SHOCKWAVE_CHARGE) {
         if (++b->timer >= 0x1F) {
-            b->state = 3;
+            b->state = ROOM53_SHOCKWAVE_RING;
             b->addShape = 1;
             b->n = 0x20;
             b->angle = 0x38E;
@@ -552,7 +552,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
         }
     }
 
-    if (b->state == 3) {
+    if (b->state == ROOM53_SHOCKWAVE_RING) {
         b->outerZ = -0x200;
         b->r1 = b->timer * 96 + 0x100 + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
         b->r2 = b->timer * 96 + (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) / 2;
@@ -603,7 +603,7 @@ void SpecterLand_Room53Boss_UpdateShockwave_8013D860(void) {
         }
 
         if (++b->timer >= 0x29) {
-            b->state = 0;
+            b->state = ROOM53_SHOCKWAVE_OFF;
         }
     }
 }
@@ -617,7 +617,7 @@ void SpecterLand_Room53Boss_ClearMissiles_8013DE14(void) {
     i = 3;
     p = D_80140948_missiles;
     do {
-        p->state = 0;
+        p->state = ROOM53_MISSILE_FREE;
         i--;
         p++;
     } while (i >= 0);
@@ -631,7 +631,7 @@ void SpecterLand_Room53Boss_SpawnMissile_8013DE38(s32 unused, SVECTOR *src) {
     n = 3;
     p = D_80140948_missiles;
     do {
-        if (p->state == 0) {
+        if (p->state == ROOM53_MISSILE_FREE) {
             p->state = 1;
             p->timer = 1;
             p->target = *src;
@@ -660,7 +660,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
     u8 c;
 
     for (i = 3, q = D_80140948_missiles; i >= 0; i--, q++) {
-        if (q->state == 0) {
+        if (q->state == ROOM53_MISSILE_FREE) {
             continue;
         }
 
@@ -679,7 +679,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
                 q->vy = -((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 11) - 0x18;
                 q->vx = n / 3;
                 q->vz = -((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) / 4;
-                q->state = 2;
+                q->state = ROOM53_MISSILE_FLYING;
                 q->count = 0;
                 Effect_SpawnRings_800702E4(&q->trail[0], (RingEffect *)D_801403A0_missileTrailRing, 1, 0, (SVECTOR *)&q->vx);
                 Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
@@ -693,7 +693,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
                 Sound_PlaySE_800878D0(0x77);
             }
             break;
-        case 2:
+        case ROOM53_MISSILE_FLYING:
             q->count++;
 
             if (q->size < 0x14) {
@@ -707,7 +707,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
             if (VectorNormalSS(&d, &d) <= 0x960F || q->count >= 0x40 ||
                 (q->shape != 0 && (q->shape->contact >> 28) == CONTACT_ATTACK_LANDED)) {
                 q->trail[0].vy = -0x3620;
-                q->state = 3;
+                q->state = ROOM53_MISSILE_ENDED;
                 q->timer = q->count;
                 Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &q->trail[0]);
                 Effect_SpawnRings_800702E4(&q->trail[0], (RingEffect *)D_801403A0_missileTrailRing, 1, 0, 0);
@@ -738,9 +738,9 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
             v2 = v;
             Shadow_Draw_8001F624((s32 *)&v2, -0x3610, 0x40, 0);
             break;
-        case 3:
+        case ROOM53_MISSILE_ENDED:
             if (--q->timer == 0) {
-                q->state = 0;
+                q->state = ROOM53_MISSILE_FREE;
 
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0xF) == 0) {
                     SpecterLand_Room53Boss_DropItem_8013D078((s32)&q->trail[0]);
@@ -751,7 +751,7 @@ void SpecterLand_Room53Boss_UpdateMissiles_8013DEEC(void) {
     }
 
     for (i = 3, q = D_80140948_missiles; i >= 0; i--, q++) {
-        if (q->state != 0) {
+        if (q->state != ROOM53_MISSILE_FREE) {
             Effect_DrawStrip_8006F430(&q->trail[0], 7, (struct TexInfo *)D_80140448_missileTrailTexture, q->size);
         }
     }
@@ -1096,7 +1096,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     col = D_801408CC_hitTimer;
     col = ((0xAA - col * 4) << 16) | ((0x3C - col * 2) << 8) | (col * 6 + 0x28);
 
-    if (D_80140900_shockwave.state == 2) {
+    if (D_80140900_shockwave.state == ROOM53_SHOCKWAVE_CHARGE) {
         col = D_80140900_shockwave.timer & 0xF;
         if (col >= 8) {
             col = 15 - col;

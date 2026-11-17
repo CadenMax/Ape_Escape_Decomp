@@ -193,15 +193,25 @@ typedef struct MessageObjEntry {
     u16 state;              // 0x16 MSGOBJ_STATE_* (MessageObj_Activate_80071814 sets ACTIVATED)
 } MessageObjEntry;
 
-// MessageObjEntry.state of a message (type 0), seen in Fossil Field room 0x01 when Spike ran up to one with the left
-// stick held up (PLAYER_STATE_RUN, no fall), cookies held at 5 by hand. The cookie jar's (type 2) path is left as
-// numbers: not run.
-#define MSGOBJ_STATE_IDLE 0             // its animation looping over 29 frames: a white box with a red top above a blue
-                                        // base (seen in game); back after the activation's 120 VSyncs (seen in RAM)
-#define MSGOBJ_STATE_ACTIVATED 1        // from the last row of Spike's run (511 from it in x/z), 120 VSyncs (animation
-                                        // frames 29 to 88), then MSGOBJ_STATE_IDLE: the box showed a tall narrow
-                                        // shape, then the box shape again (seen in game); the game's freeze flags read
-                                        // 14 from the same row
+// MessageObjEntry.state of a message (type 0) and of the cookie jar (type 2): from the code
+// MessageObj_Activate_80071814 sets 1 on both paths and MessageObj_DrawAll_80071A58 sets 0 again when the activation's
+// animation ends. The message: seen in Fossil Field room 0x01 when Spike ran up to one with the left stick held up
+// (PLAYER_STATE_RUN, no fall), cookies held at 5 by hand. The cookie jar: seen in Jungle River room 0x09 in two
+// records, the Stun Club put in Spike's hand by a RAM write, Spike placed 250 from the jar in x and turned toward it by
+// hand for two swings (each hit), cookies not held (they read 5 throughout), the camera held on the jar by hand in the
+// second record; never hurt, no fall.
+#define MSGOBJ_STATE_IDLE 0             // message: its animation looping over 29 frames: a white box with a red top
+                                        // above a blue base (seen in game); back after the activation's 120 VSyncs
+                                        // (seen in RAM). Cookie jar: its 58-frame loop (seen in RAM), a red and grey
+                                        // upright shape (seen in game); back after each activation (seen in RAM)
+#define MSGOBJ_STATE_ACTIVATED 1        // message: from the last row of Spike's run (511 from it in x/z), 120 VSyncs
+                                        // (animation frames 29 to 88), then MSGOBJ_STATE_IDLE: the box showed a tall
+                                        // narrow shape, then the box shape again (seen in game); the game's freeze
+                                        // flags read 14 from the same row. Cookie jar: from the row after its
+                                        // contact rows, 59 and 59 VSyncs in the first record, 63 and 65 in the second
+                                        // (animation frames 58 to 87), then MSGOBJ_STATE_IDLE: a white-blue flash at
+                                        // the jar, then round brown shapes round it (seen in game); from the code
+                                        // three cookies drop
 
 // D_800BBD10_messageObjs: the message objects of the room (0x14C bytes; D_800BBE60_collisionNodes
 // follows at +0x150). MessageObj_ClearAll_80071600 empties it on Room_Enter, MessageObj_DrawAll_80071A58

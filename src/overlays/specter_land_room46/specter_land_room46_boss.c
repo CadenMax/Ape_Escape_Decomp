@@ -576,7 +576,7 @@ void SpecterLand_Room46Boss_SeekersInit_8013E14C(void) {
     p = D_80141D20_seekers;
     do {
         SpecterLand_BindModel_8013D440(2, (AnimObj *)p, &p->anims);
-        p->state = 0;
+        p->state = ROOM46_SEEKER_FREE;
         i--;
         p++;
     } while (i >= 0);
@@ -589,7 +589,7 @@ void SpecterLand_Room46Boss_SeekersClear_8013E1AC(void) {
     i = 7;
     p = D_80141D20_seekers;
     do {
-        p->state = 0;
+        p->state = ROOM46_SEEKER_FREE;
         i--;
         p++;
     } while (i >= 0);
@@ -602,8 +602,8 @@ void SpecterLand_Room46Boss_SeekerSpawn_8013E1D0(s16 *pos, s32 type) {
 
     p = D_80141D20_seekers;
     for (i = 0; i < 8; i++, p++) {
-        if (p->state == 0) {
-            p->state = 1;
+        if (p->state == ROOM46_SEEKER_FREE) {
+            p->state = ROOM46_SEEKER_APPEARING;
             p->delay = i << 5;
             p->shape = 0;
             p->timer = 0;
@@ -651,7 +651,7 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
     u16 r;
 
     for (i = 7, o = D_80141D20_seekers; i >= 0; i--, o++) {
-        if (o->state == 0) {
+        if (o->state == ROOM46_SEEKER_FREE) {
             continue;
         }
 
@@ -667,18 +667,18 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
         sc.vy = 0x1800;
         sc.vz = 0x1800;
 
-        if (o->state == 1) {
+        if (o->state == ROOM46_SEEKER_APPEARING) {
             Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &v);
             Sound_PlaySE_800878D0(0x18);
-            o->state = 2;
+            o->state = ROOM46_SEEKER_FLYING;
             Collision_Set_80071EA4(4, (CollisionShape *)&o->pos, (CollisionOwner *)&D_80142260_bossBody);
             o->attack = 1;
             o->collFlags = 0x200;
             o->radius = 0x60;
             o->height = 0x40;
             Target_Add_8007CDE8(&o->cur);
-        } else if (o->state == 3) {
-            o->state = 0;
+        } else if (o->state == ROOM46_SEEKER_EXPLODING) {
+            o->state = ROOM46_SEEKER_FREE;
             Collision_Remove_80072078((CollisionShape *)&o->pos);
             Target_Remove_8007CE24(&o->cur);
         } else {
@@ -694,20 +694,20 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
                 Effect_Spawn_80069918(EFFECT_EXPLOSION, &v);
                 Sound_PlaySE_800878D0(0x4D);
                 o->timer = 0;
-                o->state = 3;
-            } else if (o->state == 2 && (o->contact >> 28) == CONTACT_HIT_BY_ATTACK) {
+                o->state = ROOM46_SEEKER_EXPLODING;
+            } else if (o->state == ROOM46_SEEKER_FLYING && (o->contact >> 28) == CONTACT_HIT_BY_ATTACK) {
                 if (--o->hp == 0) {
                     Effect_Spawn_80069918(EFFECT_EXPLOSION, &v);
                     Sound_PlaySE_800878D0(0x4D);
                     o->timer = 0;
-                    o->state = 3;
+                    o->state = ROOM46_SEEKER_EXPLODING;
 
                     if (D_80141880_bossCtl.itemDropped == 0 && !((RAND_ROOM46BOSSSEEKERSUPDATE() >> 8) & 1)) {
                         SpecterLand_SeekerDropItem_8013DE94((int)&v);
                         D_80141880_bossCtl.itemDropped = 1;
                     }
                 } else {
-                    o->state = 4;
+                    o->state = ROOM46_SEEKER_KNOCKED_AWAY;
                     Effect_Spawn_80069918(EFFECT_FLASH_YELLOW_2, &v);
                     o->knockTimer = 0x20;
                     o->vel.vx = o->pos.vx - D_800EC2A0_player.posX;
@@ -721,12 +721,12 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
                 }
             }
 
-            if (o->state == 4) {
+            if (o->state == ROOM46_SEEKER_KNOCKED_AWAY) {
                 o->vel.vx = o->vel.vx * 3 / 4;
                 o->vel.vz = o->vel.vz * 3 / 4;
 
                 if (--o->knockTimer == 0) {
-                    o->state = 2;
+                    o->state = ROOM46_SEEKER_FLYING;
                 }
 
                 if ((o->timer & 3) == 0) {
@@ -833,7 +833,7 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
         o->cur.vy = o->pos.vy;
         o->cur.vz = o->pos.vz;
 
-        if (o->state == 2) {
+        if (o->state == ROOM46_SEEKER_FLYING) {
             if (ABS(D_800EC2A0_player.posX - o->pos.vx) < 0x200 && ABS(D_800EC2A0_player.posZ - o->pos.vz) < 0x200) {
                 SpecterLand_AddHitSphere_8013D890((int)&o->shape, (int)&D_80142260_bossBody, 0x50, 0x200);
             }
@@ -848,7 +848,7 @@ void SpecterLand_Room46Boss_SeekersUpdate_8013E2BC(void) {
 
         c = 0;
 
-        if (o->state == 4) {
+        if (o->state == ROOM46_SEEKER_KNOCKED_AWAY) {
             if (o->timer & 1) {
                 c = 0x141E80;
             }

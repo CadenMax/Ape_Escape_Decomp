@@ -566,7 +566,7 @@ s32 Cd_InitManager_800110B0(void) {
     D_800E3950_cd.seekSector = -1;
     D_800E3950_cd.exitZone = -1;
     D_800E3950_cd.room = -1;
-    D_800E3950_cd.loadPhase = 0;
+    D_800E3950_cd.loadPhase = CD_LOAD_PHASE_WAIT;
     D_800E3950_cd.exitDest = 0;
     D_800E3950_cd.list = 0;
     D_800E3950_cd.listIdx = 0;

@@ -93,7 +93,7 @@ typedef struct Room53BossShockwave {
     u32 color;              // 0x1C 0x909090, darkening
     MATRIX m;               // 0x20 identity each frame
     Room53BossShape *shape;      // 0x40 type-0x10 collision shape (the ring's band)
-    u8 state;               // 0x44 0 off, 1 wait (0x32 frames), 2 charge (0x1F frames), 3 ring (0x29 frames)
+    u8 state;               // 0x44 ROOM53_SHOCKWAVE_* (1 for 0x32 frames, 2 for 0x1F, 3 for 0x29)
     u8 addShape;            // 0x45 1: register the collision shape each frame; 0 once the shape itself touched a body or Spike (contact kind 6 on its own shape)
     s16 timer;              // 0x46
 } Room53BossShockwave;
@@ -109,7 +109,7 @@ typedef struct Room53BossMissile {
     s16 vz;                 // 0x50
     s16 pad52;              // 0x52 the pad of vx/vy/vz seen as an SVECTOR: &vx goes to Effect_SpawnRings_800702E4 as
                             //      one
-    u8 state;               // 0x54 0 free, 1 launch flash, 2 homing, 3 exploded (timer frames)
+    u8 state;               // 0x54 ROOM53_MISSILE_* (1 the launch flash, from the code; 3 for timer frames)
     u8 pad55;               // 0x55 no access in retail or the prototype
     s8 size;                // 0x56 strip width (grows by 2 to 0x14)
     u16 timer;              // 0x58 state 1: 1 at spawn, flash size; state 3: frames left
@@ -162,5 +162,23 @@ typedef struct Room53BossDebris {
 
 // src/overlays/specter_land_room53/specter_land_room53_boss.c
 extern void SpecterLand_Room53Boss_Activate_8013FC74(void);
+
+// Room53BossMissile.state and Room53BossShockwave.state, seen in Specter Land room 0x53's fight from a saved scene (the
+// fight's start the scene's own). Spike placed 100 above the arena floor by hand (no fall state recorded), cookies held
+// at 5 by hand, no input; the record ends with the fight running, no defeat. Spike was knocked down (PLAYER_STATE_HURT)
+// ten times; what hit him was not told apart. In the shots white streaks flew toward a pink mark on Spike; which streak
+// was which slot or value was not told apart.
+#define ROOM53_MISSILE_FREE 0   // a free slot (seen in RAM)
+#define ROOM53_MISSILE_FLYING 2 // 46-54 VSyncs (46 flights over the four slots; seen in RAM); from the code it steers
+                                // to the spot locked on
+#define ROOM53_MISSILE_ENDED 3  // as many VSyncs as its flight, in every run, then ROOM53_MISSILE_FREE (seen in RAM);
+                                // from the code it ended at the spot, after 0x40 updates or on a contact
+// 1 (the launch) is set and left on the same update (from the code) and was on no row: it stays a number.
+#define ROOM53_SHOCKWAVE_OFF 0    // (seen in RAM)
+#define ROOM53_SHOCKWAVE_WAIT 1   // 98 VSyncs (both times), from the row the lock-on count went back to 0 (after 18 and
+                                  // 21 lock-ons; seen in RAM)
+#define ROOM53_SHOCKWAVE_CHARGE 2 // 60 VSyncs (both times): the view tinted purple, pink sparks (seen in game)
+#define ROOM53_SHOCKWAVE_RING 3   // 80 VSyncs (both times), then ROOM53_SHOCKWAVE_OFF: a pink-white band across the
+                                  // arena (seen in game)
 
 #endif

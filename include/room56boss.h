@@ -160,7 +160,8 @@ typedef struct Room56BossBeam {
     void *shape;            // 0x00 collision shape from AddHitSphere (its contact at +0x2C ends the beam on an attack hit)
     SVECTOR pos;            // 0x04 head, moves by vel
     SVECTOR tail;           // 0x0C tail: the muzzle while charging, then follows the head
-    u8 state;               // 0x14 0 free, 1 charging, 2 flying, 3 ended (reached the floor, flight 0x20, or shape contact type 6), fades out
+    u8 state;               // 0x14 ROOM56_BEAM_* (3: reached the floor, flight 0x20, or shape contact type 6;
+                            //      fades out)
     u8 kind;                // 0x15 0 boss (arm or core), 1 drone: picks the rings, effects, sounds and width
     s8 width;               // 0x16 strip width
     u16 timer;              // 0x18 charge time (0x40, * 3 / 4 per frame), then the fade frames
@@ -177,7 +178,7 @@ typedef struct Room56BossMortar {
     s16 x;                  // 0x04 position
     s16 y;                  // 0x06
     s16 z;                  // 0x08
-    u8 state;               // 0x0A 0 free, 1 rising, 2 falling on a random spot, 3 landed (hit sphere stays for timer 0x28 frames)
+    u8 state;               // 0x0A ROOM56_MORTAR_* (3: the hit sphere stays for timer 0x28 frames)
     s16 vx;                 // 0x0C velocity
     s16 vy;                 // 0x0E
     s16 vz;                 // 0x10
@@ -227,7 +228,7 @@ typedef struct Room56BossFloorSection {
     s16 y;                  // 0x2
     s16 z;                  // 0x4
     s16 pad6;               // 0x06 no access in retail or the prototype
-    u8 state;               // 0x8 0 broken, 1 intact, 2 breaking (blinks), 3 restoring (blinks)
+    u8 state;               // 0x8 ROOM56_FLOOR_* (2 and 3 blink, from the code)
     u8 blink;               // 0x9 frames of state 2 (0x32) or 3 (0x1E)
     u8 brokenTimer;         // 0xA frames of state 0 (0xB4)
 } Room56BossFloorSection;
@@ -286,5 +287,40 @@ typedef struct Room56BossFloorPiece {
 #define ROOM56_BOSS_P2_STATE_EXPLODING 8
 #define ROOM56_BOSS_P2_STATE_BODY_GONE 9
 #define ROOM56_BOSS_P2_STATE_DEFEATED 0xA
+
+
+// Room56BossBeam.state and Room56BossMortar.state, seen in phase 1 of the fight with the fight started by hand
+// (SpecterLand_Room56Boss_StartFight_80140A20 called once), Spike freed from the scene's leave-stage mode and placed on
+// the arena floor by RAM writes, cookies held at 5 by hand, the camera held on the boss by hand, no input; the record
+// ends with the fight running, no defeat. Spike was knocked down (PLAYER_STATE_HURT) once; what hit him was not told
+// apart. In the shots pink glows at the arms' hands and pink beams down to the floor while beams read 1-3, a white-blue
+// column of light above a raised arm while mortars read 1, and green-white rings and puffs on the floor while they read
+// 2 and 3; which shape was which slot or value was not told apart. The beam values were run by the boss's arms (26
+// whole runs) and twice by the drones (their beams go through the same function, from the code).
+#define ROOM56_BEAM_FREE 0     // (seen in RAM)
+#define ROOM56_BEAM_CHARGING 1 // 24-30 VSyncs (seen in RAM)
+#define ROOM56_BEAM_FLYING 2   // 10-26 VSyncs (seen in RAM)
+#define ROOM56_BEAM_ENDED 3    // 12-26 VSyncs with its head at the floor height on every row, then ROOM56_BEAM_FREE
+                               // (seen in RAM); from the code it ended at the floor, after 0x20 updates or on a contact
+#define ROOM56_MORTAR_FREE 0    // (seen in RAM)
+#define ROOM56_MORTAR_RISING 1  // 51-71 VSyncs, its y falling on every row of slots 0-3 (it went up; y grows downward;
+                                // seen in RAM)
+#define ROOM56_MORTAR_FALLING 2 // 115-137 VSyncs coming back down (seen in RAM); from the code at a random spot
+#define ROOM56_MORTAR_LANDED 3  // 81-93 VSyncs, at the floor height in slots 0-3 (the y of slots 4-5 not recorded),
+                                // then ROOM56_MORTAR_FREE (seen in RAM)
+
+// Room56BossFloorSection.state, seen in phase 2 from a scene saved in phase 2 of a fight started by hand in an earlier
+// record (StartFight not called), Spike freed and placed on the centre section by RAM writes, cookies held at 5 by
+// hand, the camera held on the boss by hand, no input; the record ends with the fight running, no defeat. Only the
+// centre section (0) changed; sections 1 and 2 read ROOM56_FLOOR_INTACT on every row. When it broke Spike fell
+// (PLAYER_STATE_FALL), then 0x4D and PLAYER_STATE_LAUNCHED in turn (twice; the second cut by the record's end).
+#define ROOM56_FLOOR_BROKEN 0    // 360 VSyncs (seen in RAM): a red swirl where the grating was (seen in game); from the
+                                 // code its floor pieces drop
+#define ROOM56_FLOOR_INTACT 1    // the red grating (seen in game)
+#define ROOM56_FLOOR_BREAKING 2  // 98 VSyncs (both times), from the row the body's beam ended on it (seen in RAM): the
+                                 // grating gone, a red swirl in its place (seen in game); from the code it blinks
+#define ROOM56_FLOOR_RESTORING 3 // 60 VSyncs, then ROOM56_FLOOR_INTACT (seen in RAM): the red swirl still in its shots
+                                 // and in the first one after it, the grating back 21 VSyncs after its end (seen in
+                                 // game); from the code it blinks
 
 #endif

@@ -35,7 +35,8 @@ typedef struct CdManager {
                             //      0x50000 commands pending, 0xE0000 / 0xF0000 retry
     s32 exitPending;        // 0x04 Game_UpdateExit_8005D8C0: -1 no exit pending, 0 transition started; only ever -1 or 0
                             //      (seen in game)
-    s32 loadPhase;          // 0x08 Game_UpdateExit transition 6: 0 loading (case 1 shares it, but 1 is never written), 2 done (alias D_800E3958_cdLoadPhase)
+    s32 loadPhase;          // 0x08 CD_LOAD_PHASE_* (Game_UpdateExit transition 6; case 1 shares WAIT's code, but 1 is
+                            //      never written) (alias D_800E3958_cdLoadPhase)
     s32 exitDest;           // 0x0C Game_UpdateExit: trigger zone (room << 8 | entrance) of transition 6
     s32 seekSector;         // 0x10 Load_RoomStartSector_80010D04 of the room last sought; -1 = none (alias D_800E3960_cdSeekSector)
     s32 exitZone;           // 0x14 Game_UpdateExit: trigger zone of the pending exit
@@ -130,5 +131,15 @@ extern u8 D_800E3994_cdResult[];
 #define CD_STATE_READING 0x40000    // after CdlReadN and the ready callback
 #define CD_STATE_READ_RETRY 0xE0000 // CdlDiskError or the 0x259-VSync timeout while reading; its case prints "CdManage: Read Retry"
 #define CD_STATE_DISK_ERROR 0xF0000 // CdlDiskError otherwise, after the "CdManage: DiskError" string
+
+// CdManager.loadPhase, seen in RAM through a door in Jungle River (room 0x09 to room 0x08): Spike placed inside the
+// door's trigger zone by hand, cookies held at 5 by hand, no input. 1 is never written (from the code) and stays a
+// number.
+#define CD_LOAD_PHASE_WAIT 0 // every row of the door load but its last update (159 VSyncs: a circle wipe closed the
+                             // view to black, still black at its end; seen in game), and every row outside the load;
+                             // from the code Game_UpdateExit polls Load_Poll in it
+#define CD_LOAD_PHASE_DONE 2 // 2 VSyncs (one update), the last rows before the new room (seen in RAM); from the code
+                             // set when Load_Poll returns below 0, and the next update enters the room and sets it back
+                             // to 0
 
 #endif

@@ -893,7 +893,7 @@ void SpecterLand_Room56Boss_ClearBeams_8013E7F8(void) {
     i = 3;
     p = D_801452E0_beams;
     do {
-        p->state = 0;
+        p->state = ROOM56_BEAM_FREE;
         p++;
     } while (--i >= 0);
 }
@@ -904,8 +904,8 @@ void SpecterLand_Room56Boss_FireBeam_8013E81C(u8 *self, u8 kind) {
 
     s = D_801452E0_beams;
     for (i = 3; i >= 0; i--, s++) {
-        if (s->state == 0) {
-            s->state = 1;
+        if (s->state == ROOM56_BEAM_FREE) {
+            s->state = ROOM56_BEAM_CHARGING;
             s->kind = kind;
             s->timer = 0x40;
             s->from = (SVECTOR *)(self + offsetof(Room56BossPart, base));
@@ -932,14 +932,14 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
 
   for (i = 3, s = D_801452E0_beams; i >= 0; i--, s++)
   {
-    if (s->state == 0)
+    if (s->state == ROOM56_BEAM_FREE)
     {
       continue;
     }
 
     switch (s->state)
     {
-      case 1:
+      case ROOM56_BEAM_CHARGING:
         s->tail = *s->muzzle;
         s->pos = s->tail;
         s->width = 0x50;
@@ -958,7 +958,7 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
         s->vel.vx = s->vel.vx / 24;
         s->vel.vy = s->vel.vy / 24;
         s->vel.vz = s->vel.vz / 24;
-        s->state = 2;
+        s->state = ROOM56_BEAM_FLYING;
         s->flight = 0;
         s->width = 0x16;
 
@@ -986,7 +986,7 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
       }
         break;
 
-      case 2:
+      case ROOM56_BEAM_FLYING:
         s->flight++;
 
         if (s->kind == 0)
@@ -1028,7 +1028,7 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
           s->pos.vy = -0x3020;
         }
 
-        s->state = 3;
+        s->state = ROOM56_BEAM_ENDED;
         s->timer = s->flight;
         Effect_Spawn_80069918(0x114 - s->kind, &s->pos);
         Effect_SpawnRings_800702E4(&s->pos, (RingEffect *)D_80143F6C_beamRings[s->kind], 1, 0, 0);
@@ -1059,7 +1059,7 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
       }
         break;
 
-      case 3:
+      case ROOM56_BEAM_ENDED:
         s->tail.vx += s->vel.vx;
         s->tail.vy += s->vel.vy;
         s->tail.vz += s->vel.vz;
@@ -1071,7 +1071,7 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
 
         if ((--s->timer) == 0)
       {
-        s->state = 0;
+        s->state = ROOM56_BEAM_FREE;
       }
         break;
 
@@ -1081,7 +1081,7 @@ void SpecterLand_Room56Boss_UpdateBeams_8013E8D4(void)
 
   for (i = 3, s = D_801452E0_beams; i >= 0; i--, s++)
   {
-    if (s->state != 0)
+    if (s->state != ROOM56_BEAM_FREE)
     {
       pt = pts;
       *pt = s->tail;
@@ -1107,7 +1107,7 @@ void SpecterLand_Room56Boss_ClearMortars_8013F080(void) {
     i = 7;
     ptr = D_80145390_mortars;
     do {
-        ptr->state = 0;
+        ptr->state = ROOM56_MORTAR_FREE;
         i--;
         ptr++;
     } while (i >= 0);
@@ -1122,10 +1122,10 @@ void SpecterLand_Room56Boss_LaunchMortar_8013F0A4(Room56BossPart *self) {
 
     p = D_80145390_mortars;
     i = 7;
-    val = 1;
+    val = ROOM56_MORTAR_RISING;
 
     for (; i >= 0; i--, p++) {
-        if (p->state == 0) {
+        if (p->state == ROOM56_MORTAR_FREE) {
             p->state = val;
             r = D_800AE9D0_rand1 * 5 + 1;
             D_800AE9D0_rand1 = r;
@@ -1155,18 +1155,18 @@ void SpecterLand_Room56Boss_UpdateMortars_8013F198(void) {
     SVECTOR markPos;
 
     for (i = 7, p = D_80145390_mortars; i >= 0; i--, p++) {
-        if (p->state == 0) {
+        if (p->state == ROOM56_MORTAR_FREE) {
             continue;
         }
 
         switch (p->state) {
-        case 1:
+        case ROOM56_MORTAR_RISING:
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
 
             if (p->y < -0x4200) {
-                p->state = 2;
+                p->state = ROOM56_MORTAR_FALLING;
                 p->vy = 0;
                 p->x = (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) - 0x80) * 12;
                 p->z = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) * 4 + 0x6CD;
@@ -1178,7 +1178,7 @@ void SpecterLand_Room56Boss_UpdateMortars_8013F198(void) {
                 Effect_SpawnRings_800702E4(&ringPos, (RingEffect *)D_80144260_mortarMarkRing, 2, 0x14, 0);
             }
             break;
-        case 2:
+        case ROOM56_MORTAR_FALLING:
             p->x += p->vx;
             p->y += p->vy;
             t = p->vy;
@@ -1192,7 +1192,7 @@ void SpecterLand_Room56Boss_UpdateMortars_8013F198(void) {
 
             if (p->y >= -0x3000) {
                 p->y = -0x3020;
-                p->state = 3;
+                p->state = ROOM56_MORTAR_LANDED;
                 p->timer = 0x28;
                 Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &p->x);
                 Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
@@ -1201,9 +1201,9 @@ void SpecterLand_Room56Boss_UpdateMortars_8013F198(void) {
 
             SpecterLand_Room56Boss_AddHitSphereNoAttack_8013D450((int)p, (int)D_80144460_bossParts, 0x80, 0x200);
             break;
-        case 3:
+        case ROOM56_MORTAR_LANDED:
             if (--p->timer == 0) {
-                p->state = 0;
+                p->state = ROOM56_MORTAR_FREE;
 
                 if ((((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 1) && D_80144BE8_bossCtl.itemDropped == 0) {
                     D_80144BE8_bossCtl.itemDropped = 1;
@@ -1217,7 +1217,7 @@ void SpecterLand_Room56Boss_UpdateMortars_8013F198(void) {
             break;
         }
 
-        if (p->state != 3) {
+        if (p->state != ROOM56_MORTAR_LANDED) {
             Effect_DrawTexturedSphere_8006E614((SVECTOR *)&p->x, (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x7F) + 0x40, 5, 0x404040);
             Effect_DrawTexturedSphere_8006E614((SVECTOR *)&p->x, (((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x3F) + 0x30, 1, 0x404040);
 
@@ -2401,7 +2401,7 @@ void SpecterLand_Room56Boss_RestoreFloor_801423E8(void) {
     Room56BossFloorSection *p2;
 
     for (i = 0; i < 3; i++) {
-        D_80145430_floorSections[i].state = 1;
+        D_80145430_floorSections[i].state = ROOM56_FLOOR_INTACT;
         Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_SET_STATE, i + 1, 0);
     }
 
@@ -2458,7 +2458,7 @@ void SpecterLand_Room56Boss_BreakFloorAt_80142528(s16 *pos) {
         idx = 2;
     }
 
-    SpecterLand_Room56Boss_SetFloorSectionState_80142508(idx, 2);
+    SpecterLand_Room56Boss_SetFloorSectionState_80142508(idx, ROOM56_FLOOR_BREAKING);
     D_80145430_floorSections[idx].blink = 0x32;
     Effect_SpawnRings_800702E4((SVECTOR *)pos, (RingEffect *)D_801441B8_breakFloorRing, 1, 0, 0);
     SpecterLand_Room56Boss_SpawnShardBurst_8013D4A4(pos);
@@ -2476,18 +2476,18 @@ void SpecterLand_Room56Boss_UpdateFloorSections_801425EC(void) {
 
     for (i = 0, e = D_80145430_floorSections; i < 3; i++, e++) {
         switch (e->state) {
-        case 0:
+        case ROOM56_FLOOR_BROKEN:
             if (--e->brokenTimer == 0) {
-                e->state = 3;
+                e->state = ROOM56_FLOOR_RESTORING;
                 e->blink = 0x1E;
             }
             break;
-        case 1:
+        case ROOM56_FLOOR_INTACT:
             break;
-        case 2:
+        case ROOM56_FLOOR_BREAKING:
             if (--e->blink == 0) {
                 Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_SET_STATE, i + 1, 3);
-                e->state = 0;
+                e->state = ROOM56_FLOOR_BROKEN;
                 e->brokenTimer = 0xB4;
 
                 switch (i) {
@@ -2522,10 +2522,10 @@ void SpecterLand_Room56Boss_UpdateFloorSections_801425EC(void) {
                 }
             }
             break;
-        case 3:
+        case ROOM56_FLOOR_RESTORING:
             if (--e->blink == 0) {
                 Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_SET_STATE, i + 1, 0);
-                e->state = 1;
+                e->state = ROOM56_FLOOR_INTACT;
             } else {
                 Mechanism_Signal_8005B8A0(MECHANISM_SIGNAL_SET_STATE, i + 1, (e->blink & 1) | 2);
             }
@@ -2660,7 +2660,7 @@ void SpecterLand_Room56Boss_UpdatePhase2_80142C40(void) {
 
         if (D_80144BE8_bossCtl.animPlaying == 0) {
             r = ((s32 (*)(s16, s16))SpecterLand_Room56Boss_FloorSectionAt_801424A0)(D_800EC2A0_player.posX, D_800EC2A0_player.posZ);
-            if (D_80145430_floorSections[r].state == 1) {
+            if (D_80145430_floorSections[r].state == ROOM56_FLOOR_INTACT) {
                 switch (r) {
                 default:
                     SpecterLand_Room56Boss_SetAnim_801406F8(2);

@@ -1040,6 +1040,19 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T1A_STATE_STACK_HIT 4      // every live segment, not only the one hit, 42 VSyncs
 #define ZAKO_T1A_STATE_STACK_KNOCKOUT 5 // every live segment on a hit that takes one to 0: the segments above it back to
                                         // ZAKO_T1A_STATE_SPIN after 48 VSyncs, the knocked-out one in 5 from then on
+// Type20Stack.hitState (dark_ruins.c), the stack's hit being handled, in room 0x0E with the Stun Club put in Spike's
+// hand by a RAM write, Spike placed 220 from the 0x20 in x at load and then every 30 VSyncs beside the lowest segment
+// with life left and turned toward it by hand (nine swings started, five hits), cookies held at 5 by hand and the
+// camera held on the 0x20 by hand. Spike was knocked down (PLAYER_STATE_HURT) four times; what hit him was not told
+// apart.
+#define ZAKO_T20_STACK_NONE 0     // no hit being handled (seen in RAM)
+#define ZAKO_T20_STACK_HIT 1      // 42 VSyncs from each hit that left the segment some life (three whole runs, the
+                                  // fourth cut by the record's end): a white-yellow flash at the stack's base in the
+                                  // first shot after each hit, the hit segment red (seen in game); back to 0 on the row
+                                  // the 0x20 left ZAKO_T20_STATE_STACK_HIT
+#define ZAKO_T20_STACK_KNOCKOUT 2 // 48 VSyncs from the third hit on segment 0 (its life 0, from the code): the segments
+                                  // above it dropped 280 in y within it (seen in RAM); back to 0 on the row the 0x20
+                                  // left ZAKO_T20_STATE_STACK_KNOCKOUT, the stack's extra spin step raised from 0 to 2
 
 // Type 0x1F of Dark Ruins (ZakoAI_Type1F_* of bns.03E000), room 0x0E: it runs along z and back, 1 -> 2 -> 4 -> 5 -> 1,
 // and 2 -> 3 -> 4 when it runs into Spike (seen in game).

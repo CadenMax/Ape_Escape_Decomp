@@ -149,7 +149,7 @@ typedef struct Room46BossSeeker {
     u8 pad80[2];                // 0x80 no access in retail or the prototype
     u8 delay;               // 0x82 frames before it appears (slot * 0x20)
     u8 mode;                // 0x83 0 homes, 1 aims, 2 dashes, 3 slows down (back to 1), 4 weaves (SeekerSpawn type)
-    u8 state;               // 0x84 0 free, 1 appearing, 2 flying, 3 exploding, 4 knocked away
+    u8 state;               // 0x84 ROOM46_SEEKER_*
     u8 timer;               // 0x85 frames alive
     u16 limit;              // 0x86 explodes after this many frames (0xFFFF, 0xF0 once near Spike)
     Room46BossSeekerVel vel;    // 0x88 velocity
@@ -227,5 +227,23 @@ extern void SpecterLand_Room46Boss_StartFight_8013EEB8(void);
 #define ROOM46_BOSS_STATE_MISSILES 0x04 // the only caller of SpecterLand_Room46Boss_MissileFire_8013F5A8 (the pods fire)
 #define ROOM46_BOSS_STATE_SEEKERS 0x08  // the only caller of SpecterLand_Room46Boss_SeekerSpawn_8013E1D0 (rockets curve onto Spike)
 #define ROOM46_BOSS_STATE_DEFEATED 0x19 // hp 0: it blows up and the outro follows
+
+
+// Room46BossSeeker.state, seen in Specter Land room 0x46's fight. Forced setups: story byte 8 written 2 by hand before
+// the door (the fight starts with no intro), Spike placed into room 0x45's door zone, then 140 above the arena floor
+// (PLAYER_STATE_FALL, then 0x25), the Stun Club put in his hand by a RAM write, and every 30 VSyncs Spike placed 150
+// from the first seeker reading 2 in x and turned toward it by hand (20 placements, 8 swings started, 2 hits); cookies
+// held at 5 by hand; the record ends with the fight running, no defeat. Spike was knocked down (PLAYER_STATE_HURT) five
+// times; what hit him was not told apart. Four seekers came out; slots 4-7 stayed 0.
+#define ROOM46_SEEKER_FREE 0         // (seen in RAM)
+#define ROOM46_SEEKER_APPEARING 1    // slots 1-3 for 64 / 128 / 192 VSyncs (seen in RAM; their delays, from the code);
+                                     // slot 0 was on no row in it (from the code it leaves 1 on the update that sets
+                                     // it)
+#define ROOM46_SEEKER_FLYING 2       // small purple shapes low over the arena near Spike (seen in game)
+#define ROOM46_SEEKER_EXPLODING 3    // 2 VSyncs (one update, four times), then ROOM46_SEEKER_FREE (seen in RAM); none
+                                     // of the four after a second hit (their hp stayed above 0), so from the code a
+                                     // timeout or the z limit, not told apart
+#define ROOM46_SEEKER_KNOCKED_AWAY 4 // 62 VSyncs from the row a club hit took its hp from 2 to 1 (twice), then
+                                     // ROOM46_SEEKER_FLYING (seen in RAM)
 
 #endif

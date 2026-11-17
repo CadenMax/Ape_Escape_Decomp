@@ -372,7 +372,7 @@ void Player_Update_800607E0(void) {
                     Cd_Queue_80012360(CD_QUEUE_READ, &req, D_800E3950_cd.result, &D_800EC2A0_player.idleAnimReady);
                     D_800EC2A0_player.idleAnimQueued = 1;
                     Game_Transition_8005D130(TRANSITION_PLAYING, 0, 0);
-                    D_800E3950_cd.loadPhase = 0;
+                    D_800E3950_cd.loadPhase = CD_LOAD_PHASE_WAIT;
                     D_800E3950_cd.seekSector = -1;
                 }
             }

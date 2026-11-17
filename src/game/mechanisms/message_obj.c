@@ -194,7 +194,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         g->readState = MSGOBJ_READ_LOADING;
         Game_Transition_8005D130(TRANSITION_PLAYING, 0, 0);
         h = (CdManager *)(D_800E3994_cdResult - offsetof(CdManager, result));
-        h->loadPhase = 0;
+        h->loadPhase = CD_LOAD_PHASE_WAIT;
         h->seekSector = -1;
         Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
         D_800F4E70_hudPanels.flags &= ~HUD_COOKIES;
@@ -202,7 +202,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         Camera_EndRadarView_80048768();
         break;
     case 2:
-        if (e->state != 0) {
+        if (e->state != MSGOBJ_STATE_IDLE) {
             return;
         }
 
@@ -210,7 +210,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
             return;
         }
 
-        e->state = 1;
+        e->state = MSGOBJ_STATE_ACTIVATED;
         e->timer = 0x3A;
         e->dropCooldown = 0x5A;
         dropPos.x = e->posX;
@@ -276,15 +276,15 @@ void MessageObj_DrawAll_80071A58(void) {
             break;
         case 2:
             switch (e->state) {
-            case 0:
+            case MSGOBJ_STATE_IDLE:
                 if (t >= 0x3A) {
                     t = 0;
                 }
                 break;
-            case 1:
+            case MSGOBJ_STATE_ACTIVATED:
                 if (t >= 0x58) {
                     t = 0;
-                    e->state = 0;
+                    e->state = MSGOBJ_STATE_IDLE;
                 }
                 break;
             }
