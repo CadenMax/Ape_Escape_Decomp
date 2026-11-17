@@ -551,7 +551,7 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_StepPathLiftInitReady_8013D8D8, Mechanism_AppearOnSignalUpdate_8013E20C and Mechanism_Cam3OnTriggerUpdate_8013EF7C use them:
+// Mechanism fields as Mechanism_StepPathLiftInitReady_8013D8D8, Mechanism_AppearOnSignalUpdate_8013E20C and Mechanism_EventCamOnTriggerUpdate_8013EF7C use them:
 //   unk8 (watchEntry): spawn entry whose nonzero state shows the object; spawn entry whose state 1 starts event camera 3
 //   unkE (targetEntry): spawn entry whose state this sets: 5 here; the Update sets 2 when a run starts (showing its room object's model) and 5 when it ends
 s32 Mechanism_StepPathLiftInitReady_8013D8D8(Mechanism *g) {
@@ -1329,9 +1329,9 @@ s32 Mechanism_TriggerOnCountUpdate_8013EE2C(Mechanism *g) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_Cam3OnTriggerInit_8013EF2C uses them:
+// Mechanism fields as Mechanism_EventCamOnTriggerInit_8013EF2C uses them:
 //   unk8 (watchEntry): spawn entry whose state 1 starts event camera 3
-s32 Mechanism_Cam3OnTriggerInit_8013EF2C(Mechanism *g) {
+s32 Mechanism_EventCamOnTriggerInit_8013EF2C(Mechanism *g) {
     Mechanism *e;
     s32 state;
 
@@ -1340,17 +1340,17 @@ s32 Mechanism_Cam3OnTriggerInit_8013EF2C(Mechanism *g) {
     if (state == 1) {
         g->state = state;
     } else {
-        g->state = 0;
+        g->state = EVENTCAMONTRIGGER_WAIT;
     }
 
     return 0;
 }
 
-s32 Mechanism_Cam3OnTriggerUpdate_8013EF7C(Mechanism *g) {
+s32 Mechanism_EventCamOnTriggerUpdate_8013EF7C(Mechanism *g) {
     s32 state;
     Mechanism *e;
 
-    if (g->state == 0) {
+    if (g->state == EVENTCAMONTRIGGER_WAIT) {
         e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + g->unk8 * sizeof(Mechanism));
         state = e->state;
         if (state == 1) {
@@ -3374,6 +3374,6 @@ MechanismHandler D_8014431C[] = {
     { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
     { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
     { Mechanism_TriggerOnCountInit_8013EDA0, Mechanism_TriggerOnCountUpdate_8013EE2C, 0 },
-    { Mechanism_Cam3OnTriggerInit_8013EF2C, Mechanism_Cam3OnTriggerUpdate_8013EF7C, 0 },
+    { Mechanism_EventCamOnTriggerInit_8013EF2C, Mechanism_EventCamOnTriggerUpdate_8013EF7C, 0 },
     { 0 },
 };

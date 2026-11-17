@@ -112,13 +112,13 @@ typedef struct {
     u16 y;                              // 0x04
     u16 z;                              // 0x06
     u16 unk8;
-    u16 reload;                         // 0x0A wait in frames before the next drop (copied to the slot's reload); UpdateDrops counts it down only while no drop is falling or splashing, so it runs from the end of one drop to the start of the next
+    u16 reload;                         // 0x0A wait in frames before the next drop (copied to the slot's reload); DripsUpdate counts it down only while no drop is falling or splashing, so it runs from the end of one drop to the start of the next
     u16 unkC;
     u16 unkE;
 } EfEntry;
 
 typedef struct {
-    u16 x;                              // 0x00 current position (UpdateDrops Puff.x)
+    u16 x;                              // 0x00 current position (DripsUpdate Puff.x)
     u16 y;                              // 0x02 (Puff.y)
     u16 z;                              // 0x04 (Puff.z)
     s16 gy;                             // 0x06 ground height under the source (Ground_GetHeight); the drop lands there (Puff.gy)
@@ -1439,7 +1439,7 @@ void ZakoAI_Type12_17_Update_8013FCE0(Zako *z) {
 // ---- Icicle Cave ----------------------------------------------------------
 
 // Room 0x20 only (SNOWYB3). Room 0x1E has no handler table and room 0x1F only the vehicle placer.
-s32 IcicleCave_InitDrops_8013FFC8(void) {
+s32 Mechanism_DripsInit_8013FFC8(void) {
     EfHdr *hdr;
     EfEntry *entries;
     EfEntry *e;
@@ -1488,7 +1488,7 @@ s32 IcicleCave_InitDrops_8013FFC8(void) {
     return 0;
 }
 
-s32 IcicleCave_UpdateDrops_80140124(void) {
+s32 Mechanism_DripsUpdate_80140124(void) {
     Scr *scr;
     Puff *e;
     PolyFT4Words *p;

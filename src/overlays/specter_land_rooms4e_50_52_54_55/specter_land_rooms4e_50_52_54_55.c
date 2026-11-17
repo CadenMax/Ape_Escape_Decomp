@@ -1795,10 +1795,10 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
 //   unk10 (target2): second spawn entry triggered
 s32 Mechanism_AllOnTriggerInit_80140AA0(Mechanism *self) {
     if (self->unkA == 0) {
-        self->state = 0;
+        self->state = ALLONTRIGGER_WAIT;
     } else {
         Mechanism_Trigger_8008FD10(self->unkC, self);
-        self->state = 1;
+        self->state = ALLONTRIGGER_ALL_ON;
     }
 
     return 0;
@@ -1806,16 +1806,16 @@ s32 Mechanism_AllOnTriggerInit_80140AA0(Mechanism *self) {
 
 s32 Mechanism_AllOnTriggerUpdate_80140AF0(Mechanism *self) {
     switch (self->state) {
-    case 0:
+    case ALLONTRIGGER_WAIT:
         if (Mechanism_AllListedOn_80140B7C((AllListedOnObj *)self) != 0) {
             Mechanism_Trigger_8008FD10(self->unkC, self);
-            self->state = 1;
+            self->state = ALLONTRIGGER_ALL_ON;
         }
         break;
-    case 1:
+    case ALLONTRIGGER_ALL_ON:
         if (Mechanism_AllListedOn_80140B7C((AllListedOnObj *)self) == 0) {
             Mechanism_Trigger_8008FD10(self->unkC, self);
-            self->state = 0;
+            self->state = ALLONTRIGGER_WAIT;
         }
         break;
     }
@@ -2001,7 +2001,7 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Mechanism *p) {
                 if ((e->z - f->z < 0 ? -(e->z - f->z) : (e->z - f->z)) < half) {
                     p->unk14 = (e->baseZ - e->z) / ((e->baseX - f->x) / p->unkE);
                     p->unk16 = p->unkE;
-                    p->state = 1;
+                    p->state = DRIFTPLATFORM_PAUSE;
                 } else {
                     p->unk16 = p->unkC;
 
@@ -2035,7 +2035,7 @@ s32 Mechanism_DriftPlatformUpdate_80140F24(Mechanism *p) {
             Sound_PlaySEAt_80087AF8(0xB5, (Vec3u *)&e->baseX);
         }
         break;
-    case 1:
+    case DRIFTPLATFORM_PAUSE:
         if (++p->unk6 >= 0x1F) {
             p->state = DRIFTPLATFORM_RETURN;
             p->unk6 = 0;
@@ -2657,7 +2657,7 @@ s32 Mechanism_FlagZapBarrierInit_8014247C(Mechanism *e) {
         obj = &D_800EC410_game.roomObjs[e->roomObj];
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     } else {
-        e->state = 0;
+        e->state = FLAGZAPBARRIER_ON;
         e->unk16 = Sound_PlayLooped_800879B8(1, SE_ZAP_BARRIER);
     }
 
@@ -2678,10 +2678,10 @@ s32 Mechanism_FlagZapBarrierUpdate_80142508(Mechanism *self) {
     SVECTOR *pp;
     u16 t;
 
-    if (self->state == 0) {
+    if (self->state == FLAGZAPBARRIER_ON) {
         if (D_800AFB02_barrierFlag == 1) {
             RoomObj *e;
-            self->state = 1;
+            self->state = FLAGZAPBARRIER_OFF;
             e = &D_800EC410_game.roomObjs[self->roomObj];
             e->flags |= ROOMOBJ_FLAG_NO_COLLISION;
             Sound_StopSE_80088144(SE_ZAP_BARRIER, self->unk16);

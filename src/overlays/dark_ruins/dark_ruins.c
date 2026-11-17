@@ -105,8 +105,8 @@ static inline void set_y(RoomObj *o, s16 y) {
 }
 
 void ZakoAI_Type20_UpdateShots_8013DDD8(void);
-s32 Mechanism_RideLiftStepPath_80140368(RoomObj *obj);
-s32 Mechanism_FallingFloorMonkeyOn_80141034(s16 *box);
+s32 Mechanism_MoverPathStep_80140368(RoomObj *obj);
+s32 Mechanism_MonkeyOnBox_80141034(s16 *box);
 
 // ---- Zako types 0x67-0x69 -------------------------------------------------
 
@@ -1581,7 +1581,7 @@ s32 Mechanism_RideLiftUpdate_801400E4(Mechanism *g) {
             g->state = RIDELIFT_BOTTOM;
 
             while (obj->unk32 < g->unkC * 2 + 1) {
-                Mechanism_RideLiftStepPath_80140368(obj);
+                Mechanism_MoverPathStep_80140368(obj);
             }
         } else if ((D_800EC2F8_playerFloorObj == g->roomObj) && (g->unk6 == 0)) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
@@ -1627,7 +1627,7 @@ s32 Mechanism_RideLiftUpdate_801400E4(Mechanism *g) {
     return 0;
 }
 
-s32 Mechanism_RideLiftStepPath_80140368(RoomObj *obj) {
+s32 Mechanism_MoverPathStep_80140368(RoomObj *obj) {
     PathNode *anim;
     RoomModel *node;
     s16 t;
@@ -1956,7 +1956,7 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Mechanism *ctrl) {
 
     switch (ctrl->state) {
     case FALLINGFLOOR_WAIT:
-        d = Mechanism_FallingFloorMonkeyOn_80141034((s16 *)o);
+        d = Mechanism_MonkeyOnBox_80141034((s16 *)o);
         if (D_800EC2F8_playerFloorObj == ctrl->roomObj || d != 0) {
             ctrl->state = FALLINGFLOOR_STOOD_ON;
             ctrl->unk6 = 0;
@@ -2025,7 +2025,7 @@ s32 Mechanism_FallingFloorUpdate_80140D4C(Mechanism *ctrl) {
     return 0;
 }
 
-s32 Mechanism_FallingFloorMonkeyOn_80141034(s16 *box) {
+s32 Mechanism_MonkeyOnBox_80141034(s16 *box) {
     s32 i;
     s16 top;
     s32 y;

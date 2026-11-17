@@ -583,7 +583,7 @@ s32 PrimitiveBeach_AmbientSE_8013E0F4(void) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-// Mechanism fields as Mechanism_AutoTiltInit_8013E1E4 and Mechanism_AutoTiltUpdate_8013E278 use them:
+// Mechanism fields as Mechanism_CycleTiltInit_8013E1E4 and Mechanism_CycleTiltUpdate_8013E278 use them:
 //   state: 0 falls, 1 holds at 0, 2 rises
 //   unk6 (holdTimer): frames held at angle 0 (state 1)
 //   unk8 (dir): TiltPanel_UpdateBox_80092404 dir, 0-7 (it shapes the box differently for 0-3 / 4-7 and switches on all eight); not read in this file, which always rotates with RotateByDir dir 3
@@ -593,11 +593,11 @@ s32 PrimitiveBeach_AmbientSE_8013E0F4(void) {
 //   unk12 (holdFrames): frames held at angle 0
 //   unk14 (angleDownStep): subtracted from angle per frame while it falls
 //   unk16 (angle): here the tilt angle (RoomModel_RotateByDir angle)
-// Mechanism fields as Mechanism_AutoTiltInit_8013E1E4 uses them:
+// Mechanism fields as Mechanism_CycleTiltInit_8013E1E4 uses them:
 //   unk6 (holdTimer): frames held at angle 0 (state 1)
 //   unkA (angleMax): largest tilt angle
 //   unk16 (angle): here the tilt angle (RoomModel_RotateByDir angle)
-s32 Mechanism_AutoTiltInit_8013E1E4(Mechanism *e) {
+s32 Mechanism_CycleTiltInit_8013E1E4(Mechanism *e) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
@@ -607,42 +607,42 @@ s32 Mechanism_AutoTiltInit_8013E1E4(Mechanism *e) {
     obj->unk32 = obj->sizeX;
     obj->unk34 = obj->sizeY;
     obj->unk36 = obj->sizeZ;
-    e->state = AUTOTILT_RETURN;
+    e->state = CYCLETILT_RETURN;
     e->unk6 = 0;
     e->unk16 = e->unkA;
     obj->shape = (s32)TiltPanel_UpdateBox_80092404(e, obj);
     return 0;
 }
 
-s32 Mechanism_AutoTiltUpdate_8013E278(Mechanism *e) {
+s32 Mechanism_CycleTiltUpdate_8013E278(Mechanism *e) {
     RoomObj *obj;
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
 
     switch (e->state) {
-    case AUTOTILT_RETURN:
+    case CYCLETILT_RETURN:
         e->unk16 -= e->unk14;
         if (e->unk16 < 0) {
             e->unk16 = 0;
-            e->state = AUTOTILT_FLAT;
+            e->state = CYCLETILT_FLAT;
             e->unk6 = 0;
         }
         break;
-    case AUTOTILT_FLAT:
+    case CYCLETILT_FLAT:
         e->unk6++;
         if (e->unk12 < e->unk6) {
-            e->state = AUTOTILT_TILT;
+            e->state = CYCLETILT_TILT;
 
             if (D_800EC2A0_player.posX >= 0 || D_800EC2A0_player.posZ < -0x7FF) {
                 Sound_PlaySEAt_80087AF8(0xB2, (Vec3u *)obj);
             }
         }
         break;
-    case AUTOTILT_TILT:
+    case CYCLETILT_TILT:
         e->unk16 += e->unkE;
         if (e->unkA < e->unk16) {
             e->unk16 = e->unkA;
-            e->state = AUTOTILT_RETURN;
+            e->state = CYCLETILT_RETURN;
         }
         break;
     }

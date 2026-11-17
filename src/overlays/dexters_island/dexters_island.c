@@ -2279,7 +2279,7 @@ s32 Mechanism_RiseInit_80142088(Mechanism *self) {
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
     mode = self->unk14;
-    if (mode == 4) {
+    if (mode == RISE_DOWN) {
         self->state = mode;
         self->unk6 = 0;
         self->unkA = 0;
@@ -2288,7 +2288,7 @@ s32 Mechanism_RiseInit_80142088(Mechanism *self) {
             D_800B4E24_roomModels[idx].model->flags |= 0x2000;
         }
     } else {
-        self->state = 1;
+        self->state = RISE_RISEN;
         idx = obj->model;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
@@ -2311,9 +2311,9 @@ s32 Mechanism_RiseUpdate_80142164(Mechanism *e) {
     switch (state) {
     // states 2 and 4 do nothing here; listing them shapes the compare tree (needed for the byte match)
     case 2:
-    case 4:
+    case RISE_DOWN:
         break;
-    case 5:
+    case RISE_RISING:
         if (e->unk6 == 0) {
             ((void (*)(s32, RoomObj *))Sound_PlaySE_800878D0)(0xAD, obj);
         }
@@ -2323,7 +2323,7 @@ s32 Mechanism_RiseUpdate_80142164(Mechanism *e) {
 
         if (obj->sizeY < val) {
             e->unk6 = obj->sizeY;
-            e->state = 1;
+            e->state = RISE_RISEN;
             e->unkA = 0x2000;
 
             if (obj->model >= 0) {

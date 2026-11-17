@@ -1,5 +1,5 @@
 // primitive_ocean.c: Primitive Ocean's room code: its enemies and mechanisms, 0x8013D000-0x801411A8,
-// PrimitiveOcean_InitDrips_8013D000 .. Mechanism_FlipPoleUpdate_80140EF8 in address order (67 functions). One of
+// Mechanism_DripsInit_8013D000 .. Mechanism_FlipPoleUpdate_80140EF8 in address order (67 functions). One of
 // the developers' original files, recovered from the link layout: it opens the overlay, at its load address; it runs
 // to the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned
 // here, so only 13 of its function starts could begin an object unseen (16-aligned, no padding before them); none
@@ -58,7 +58,7 @@ typedef struct {
 } EfEntry;
 
 typedef struct {
-    u16 x;                              // 0x00 current position (UpdateDrips Puff.x)
+    u16 x;                              // 0x00 current position (DripsUpdate Puff.x)
     u16 y;                              // 0x02 (Puff.y)
     u16 z;                              // 0x04 (Puff.z)
     s16 gy;                             // 0x06 ground height under the source; the drip lands there (Puff.gy)
@@ -142,7 +142,7 @@ void ZakoAI_Type28_UpdateShots_8013F044(void);
 
 // ---- Primitive Ocean ------------------------------------------------------
 
-s32 PrimitiveOcean_InitDrips_8013D000(void) {
+s32 Mechanism_DripsInit_8013D000(void) {
     EfHdr *hdr;
     EfEntry *ent;
     EfEntry *e;
@@ -191,7 +191,7 @@ s32 PrimitiveOcean_InitDrips_8013D000(void) {
     return 0;
 }
 
-s32 PrimitiveOcean_UpdateDrips_8013D15C(void) {
+s32 Mechanism_DripsUpdate_8013D15C(void) {
     Scr *scr;
     Puff *e;
     PolyFT4Words *p;

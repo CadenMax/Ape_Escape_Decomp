@@ -362,6 +362,16 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // this room
 #define PROXIMITYRISE_RAISED_FINAL 6    // raised (y -3584) with Spike past it; from the code nothing in the handler leaves
                                         // 6, and its init sets 6 when the entry's unkA is not 0
+// Mechanism_RiseInit_80142088 / _Update_80142164 (Dexter's Island, bns.06B800), seen in room 0x1C (entry 2, room
+// object 14) with Spike at his load position (no input), cookies held at 5 and the camera held by hand on it; its
+// state written 5 by hand (in the game the type-0x2C column's signal when it is gone sets it, from the code). Seen in
+// RAM only; y grows down.
+#define RISE_RISEN 1                    // from the row it reached its height to the record's end: its no-collision flag
+                                        // set on that row; from the code its model hidden, and the init's state when
+                                        // unk14 is not RISE_DOWN
+#define RISE_DOWN 4                     // at load (unk14 4), y -2560
+#define RISE_RISING 5                   // 108 VSyncs from the write: y -2560 to -4288 (its height, 1,728), 32 per game
+                                        // update; from the code SE 0xAD as it starts
 // Mechanism_SinkRiseInit_80140864 / _Update_8014090C (Icicle Cave, bns.050800, room 0x20 entries 0-2) and
 // Mechanism_SinkRiseInit_801405C4 / _Update_8014066C (The Great Wall, bns.05D800, room 0x28 entries 4-6), the same
 // code in both: steps that rise out of a slope and sink back flush with it, on their own timers, nothing placed.
@@ -433,19 +443,20 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // 27); it knocked him back 3 VSyncs after it began
 #define GEYSER_SUBSIDE 3                // a tall white column at its start, 14 VSyncs each time, then GEYSER_IDLE
 // Mechanism_CycleTiltInit_801406D4 / _Update_80140768 (Dark Ruins, bns.03E000, room 0x0D entries 0-1: two
-// X-marked floor panels) and Mechanism_AutoTiltInit_8013E1E4 / _Update_8013E278 (Primitive Beach, bns.044800, room
-// 0x15 entries 7-8; the screenshots show a section of the grated walkway over the water tilting), the same steps:
-// panels that tilt to 60 degrees and settle flat, on their own timers, nothing placed. Seen through the room models'
-// matrices in RAM and in the screenshots; unk16 is the tilt (682 = 60 degrees). The two Dark Ruins panels tilt
-// opposite ways.
-#define CYCLETILT_RETURN 0              // tilts back to flat, 114 VSyncs each time
-#define CYCLETILT_FLAT 1                // flat, 122 VSyncs each time
-#define CYCLETILT_TILT 2                // tilts to 60 degrees, opening a dark gap between the panels, 30 VSyncs each
-                                        // time, then CYCLETILT_RETURN
-#define AUTOTILT_RETURN 0               // tilts back to flat: 114 VSyncs (entry 7) and 172 (entry 8) each time
-#define AUTOTILT_FLAT 1                 // flat: 182 VSyncs (entry 7) and 122 (entry 8) each time
-#define AUTOTILT_TILT 2                 // tilts up to 60 degrees: 38 VSyncs (entry 7) and 58 (entry 8) each time, then
-                                        // AUTOTILT_RETURN
+// X-marked floor panels) and Mechanism_CycleTiltInit_8013E1E4 / _Update_8013E278 (Primitive Beach, bns.044800, room
+// 0x15 entries 7-8; the screenshots show a section of the grated walkway over the water tilting), one handler: the
+// inits are the same code, and from the code the updates differ only in the SE at a tilt's start (Dark Ruins' 0xAF;
+// Primitive Beach's 0xB2, only while Spike's x is 0 or more or his z below -2047) and in Dark Ruins' choice of
+// rotation axis. Panels that tilt to 60 degrees and settle flat, on their own timers, nothing placed. Seen through the
+// room models' matrices in RAM and in the screenshots; unk16 is the tilt (682 = 60 degrees). The two Dark Ruins panels
+// tilt opposite ways.
+#define CYCLETILT_RETURN 0              // tilts back to flat: 114 VSyncs each time in room 0x0D; 114 (entry 7) and
+                                        // 172 (entry 8) each time in room 0x15
+#define CYCLETILT_FLAT 1                // flat: 122 VSyncs each time in room 0x0D; 182 (entry 7) and 122 (entry 8)
+                                        // each time in room 0x15
+#define CYCLETILT_TILT 2                // tilts up to 60 degrees: 30 VSyncs each time in room 0x0D, opening a dark gap
+                                        // between the panels; 38 (entry 7) and 58 (entry 8) each time in room 0x15;
+                                        // then CYCLETILT_RETURN
 // Mechanism_FlipPoleInit_80140C78 / _Update_80140EF8 (Primitive Ocean, bns.046800, room 0x17 entry 2: a pole that
 // swings down to the lower floor), seen with Stun Club swings at its two red end blocks (the club put in Spike's hand
 // by a RAM write, Spike placed beside each block). Spike standing on the upper block did not move it; a hit did, 2
@@ -688,7 +699,7 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // CamOnTrigger_Init_80093184 / CamOnTrigger_Update_800931F0 (main EXE), seen in TV Tower room 0x43 (entry 13, watching
 // TouchSwitch entry 6). The switch was hit with the Stun Club (put in Spike's hand by a RAM write); Spike placed 150
 // from it in x and 80 above the floor (he dropped to it, moving 86 in z as he landed), his facing written toward it
-// before each of three swings. Never hurt. The TV Tower overlay's Mechanism_Cam3OnTrigger and the Cryptic Relics
+// before each of three swings. Never hurt. The TV Tower overlay's Mechanism_EventCamOnTrigger and the Cryptic Relics
 // overlay's Mechanism_Room11CamOnTrigger are other code and keep their numbers.
 #define CAMONTRIGGER_WAIT 0             // until the switch read 1
 #define CAMONTRIGGER_STARTED 1          // from the switch's row to the record's end; freeze flags 7 for 29 VSyncs. The
@@ -702,13 +713,16 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define COUNTUNLOCK_DONE 2              // after the capture: entry 3 set to 5, and the event camera on an octagonal
                                         // doorway whose barrier went up (seen in game), freeze flags 7 for 181 VSyncs
 // Mechanism_CountEventInit_80140538 / _Update_80140590 (Specter's Factory, bns.078000) and
-// Mechanism_CountEventInit_8013D000 / _Update_8013D08C (TV Tower, bns.082800), the same steps, seen in Time Attack in
-// rooms 0x39 (entry 21) and 0x41 (entry 25), each watching the stage's caught count, which must exceed 2. Earlier
-// captures of the stage were made in rooms 0x38 and 0x42 (in 0x38 the monkey target was written 20 by hand). From the
-// code in Time Attack DONE starts no camera and no freeze; the freeze flags stayed 0. Seen in RAM only.
+// Mechanism_CountEventInit_8013D000 / _Update_8013D08C (TV Tower, bns.082800), the same states; from the code TV
+// Tower's init also fires its two triggers when the count is already past, and its update sets the freeze only with a
+// camera. Seen in Time Attack in rooms 0x39 (entry 21) and 0x41 (entry 25), each watching the stage's caught count,
+// which must exceed 2. Earlier captures of the stage were made in rooms 0x38 and 0x42 (in 0x38 the monkey target was
+// written 20 by hand). Cookies held at 5. From the code in Time Attack DONE starts no camera and no freeze; after each
+// capture the freeze flags read 0. Seen in RAM only.
 #define COUNTEVENT_WAIT 0               // through counts 0 to 2 (room 0x38's entry 12 stayed here through that
                                         // room's two captures)
-#define COUNTEVENT_REACHED 1            // from the stage's third capture to its end, 73 and 74 VSyncs
+#define COUNTEVENT_REACHED 1            // from the stage's third capture to its end, 73 VSyncs (room 0x39) and 74
+                                        // (room 0x41)
 #define COUNTEVENT_DONE 2               // after the capture; room 0x41's then set its entries 4 and 5 to 5
 // Mechanism_PassCaptureInit_8013F3F8 / _Update_8013F584 (The Great Wall, bns.05D800), seen in room 0x29 (entry 9).
 // The scene had every monkey caught: before Spike entered the room, the room's three saved monkey states and the
@@ -973,12 +987,17 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // the code also the init's state when unk14 is set
 // Mechanism_DriftPlatformInit_80140E1C / _Update_80140F24 (Specter Land, bns.0A3000), seen in room 0x52 (entry 23,
 // room object 46) with no input and the camera held by hand on its path; Spike never moved, hurt or fell. In 1,800
-// VSyncs it went 2, 0, 2, 0 ... (six runs of 2, five of 0). 1 (from the code a pause after meeting the block near its
-// centre) was not seen and keeps its number.
+// VSyncs it went 2, 0, 2, 0 ... (six runs of 2, five of 0). DRIFTPLATFORM_PAUSE was seen in a second run with the
+// same camera hold, no input, cookies held at 5, and its z slope (unk14) written by hand during a drift so that its
+// path met the block at the block's centre in z.
 #define DRIFTPLATFORM_DRIFT 0           // x down from 5,696 (four runs of 150 VSyncs ending at x 896; one of 320 that
                                         // passed x 256, started again from 5,568 and ended at 896), its z moving too;
                                         // ended by meeting the block (room object 45) off its centre, from the code; a
                                         // cyan octagonal platform over the clouds (seen in game)
+#define DRIFTPLATFORM_PAUSE 1           // after meeting the block at its centre in z: 62 VSyncs at x 832, z -3071
+                                        // (seen in RAM; the shots show at most a faint cyan patch by the block's
+                                        // near end); then DRIFTPLATFORM_RETURN at 16 per game update (unkE, from the
+                                        // code), x 832 to 2,768 when the record ended (cut)
 #define DRIFTPLATFORM_RETURN 2          // x back up to 5,632 (from 832 in 152 VSyncs in each of four full runs; the
                                         // first from 1,024 at load, 146; the last cut by the record's end), then
                                         // DRIFTPLATFORM_DRIFT; the platform seen in this state too
@@ -1026,6 +1045,30 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define RUNONTRIGGER_RUN 1              // 236 VSyncs: flags 2 (running), its y 128 down; the view on a metal floor with
                                         // a plate moving in it (seen in game); freeze flags 7 for 181 VSyncs
 #define RUNONTRIGGER_STOPPED 2          // flags 1 from then on to the record's end (the stop test is the code's)
+// Mechanism_AllOnTriggerInit_80140AA0 / _Update_80140AF0 (entry 10), Specter Land room 0x50, listing FloorSwitch
+// entries 5 and 6 (room objects 34 and 35, 1,024 apart in x) and triggering entry 1 (a RiseOnActor). The RC Car was put
+// in Spike's hand by a RAM write; Spike was placed 150 short of switch 6 in z and 100 above the floor (he dropped to
+// it), R3 pressed by hand called the car out there, and it rolled 184 in +z onto the switch and stopped; Spike was then
+// placed 132 above the floor at switch 5 (100 above its top; he fell 132 to it), back at his load position later, and
+// above switch 5 again (the same fall). Cookies held at 5. Never hurt, knocked back or grabbed.
+#define ALLONTRIGGER_WAIT 0             // until both switches read 1 (switch 6 alone, under the car, for 12 VSyncs);
+                                        // again from the row switch 5 read 0 after he was moved off, 163 VSyncs, with
+                                        // entry 1 triggered again on that row (back down in 98 VSyncs)
+#define ALLONTRIGGER_ALL_ON 1           // from the row both read 1, 241 VSyncs, and 237 to the record's end the second
+                                        // time; entry 1 triggered on that row each time: up 1,536 in 98 VSyncs (RAM);
+                                        // a patterned panel at the back of the view gone, a dark doorway in its place
+                                        // (seen in game; that the panel is entry 1 was not told apart)
+// Mechanism_FlagZapBarrierInit_8014247C / _Update_80142508 (entry 16), Specter Land room 0x50, with Spike at his load
+// position (no input), cookies held at 5 and the camera held by hand on the barrier's doorway. D_800AFB02_barrierFlag
+// (from the code set in the game by room 0x54's Mechanism_BarrierFlag) was written 1 by hand.
+#define FLAGZAPBARRIER_ON 0             // until the flag write: a doorway in a purple corridor crossed by jagged
+                                        // blue-white lines (seen in game); from the code it puts an attack on Spike
+                                        // near it and plays the loop SE_ZAP_BARRIER; in another run, with the flag
+                                        // 0, Spike placed by hand at it was hurt at once and pushed back (seen in
+                                        // game)
+#define FLAGZAPBARRIER_OFF 1            // from the write's row to the record's end: no lines in the doorway (seen in
+                                        // game) and room object 29's no-collision flag set on that row; from the code
+                                        // the loop SE stopped, and the init's state when the flag is already 1
 // Mechanism_GrowOnStepInit_80141C3C / _Update_80141CB4 (entry 15, room object 76), Specter Land room 0x50, with Spike
 // placed 100 above its object (he dropped to it), after the switch swings of the EventCamOnTrigger run below. Never
 // hurt.
@@ -1037,9 +1080,17 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define GROWONSTEP_HOLD 2               // 62 VSyncs at 3,104
 #define GROWONSTEP_SHRINK 3             // 62 VSyncs back down to 32, him with it, then GROWONSTEP_IDLE (a low green pad
                                         // under him, seen in game)
-// Mechanism_EventCamOnTriggerInit_80143CB8 / _Update_80143D08 (entry 24), the same room 0x50 run, watching
-// TouchSwitch entry 9, hit with the Stun Club (put in Spike's hand by a RAM write; Spike placed 150 from it in x and 80
-// above the floor, dropping to it; facing written toward it before each of three swings).
+// Mechanism_EventCamOnTriggerInit_80143CB8 / _Update_80143D08 (entry 24), the same room 0x50 run, watching TouchSwitch
+// entry 9, hit with the Stun Club (put in Spike's hand by a RAM write; Spike placed 150 from it in x and 80 above the
+// floor, dropping to it; facing written toward it before each of three swings). TV Tower's
+// Mechanism_EventCamOnTriggerInit_8013EF2C / _Update_8013EF7C (room 0x43) is the same handler: the same init, and from
+// the code an update that starts event camera 3 (this one: 0) and clears unk6. Seen in room 0x43 (entry 28, watching
+// TouchSwitch entry 7): the switch hit by one Stun Club swing (the club put in Spike's hand by a RAM write; Spike
+// placed 150 from it in x and 80 above the floor, dropping to it and moving 86 in +z as he landed; facing written
+// toward it before each of three swings, the second and third, during the freeze, never started; cookies held at 5):
+// WAIT until the switch read 1, then 1 to the record's end, freeze flags 7 for 151 VSyncs, the view on a metal room
+// with a tiled floor, back behind Spike by 158 VSyncs after the switch's row (seen in game). Its 1 is written from the
+// watched entry's state (no literal).
 #define EVENTCAMONTRIGGER_WAIT 0        // until the switch read 1
 #define EVENTCAMONTRIGGER_STARTED 1     // from the switch's row to the record's end; freeze flags 7 for 241 VSyncs. The
                                         // view on a door in a dark green room, open by the shot 168 VSyncs later, then

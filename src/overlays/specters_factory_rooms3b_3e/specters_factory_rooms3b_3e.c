@@ -210,7 +210,7 @@ typedef struct Actor801417DC {
 
 s32 Mechanism_DelayedMoverUpdate_80141090(Mechanism *e);
 s32 Mechanism_MoverPathStep_80141134(RoomObj *obj);
-s32 Mechanism_StartLinked_8014173C(s16 idx, s16 state);
+s32 Mechanism_StartMove_8014173C(s16 idx, s16 state);
 
 // ---- Specter Factory ------------------------------------------------------
 
@@ -1958,7 +1958,7 @@ s32 Mechanism_StepHideUpdate_801413D8(MechanismList *e) {
 //   state: 0 at start, 1 outward trip, 2 at the far end, 3 return trip
 //   unk6 (riderLatch): set 1 when a trip starts, and a trip starts only while it is 0; cleared when the player stands on no room object; at the end of a trip set to whether he stands on it
 //   unk8 (endSE): SE id played at the room object when a trip ends (-1 = none)
-//   unkA (linked): spawn entry started with the platform (-1 = none): Mechanism_StartLinked(linked, 1 or 3)
+//   unkA (linked): spawn entry started with the platform (-1 = none): Mechanism_StartMove(linked, 1 or 3)
 //   unkC (steps): the outward trip ends when the room object's path step counter (unk32) reaches steps * 2 + 1
 //   unk10 (carryEntry): spawn entry moved along with the platform (-1 = none), via Mechanism_CarryLinked
 //   unk12 (prevX): the room object's position at the last carry step (CarryLinked's prevPos)
@@ -1982,7 +1982,7 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
             e->unk16 = obj->z;
 
             if (e->unkA >= 0) {
-                Mechanism_StartLinked_8014173C(e->unkA, 1);
+                Mechanism_StartMove_8014173C(e->unkA, 1);
             }
 
             D_80142320_platformLoopSE = (void *)Sound_PlayLooped_800879B8(0, 0xB3);
@@ -2019,7 +2019,7 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
             e->unk16 = obj->z;
 
             if (e->unkA >= 0) {
-                Mechanism_StartLinked_8014173C(e->unkA, 3);
+                Mechanism_StartMove_8014173C(e->unkA, 3);
             }
 
             D_80142320_platformLoopSE = (void *)Sound_PlayLooped_800879B8(0, 0xB3);
@@ -2051,7 +2051,7 @@ s32 Mechanism_RidePlatformUpdate_80141494(Mechanism *e) {
     return 0;
 }
 
-s32 Mechanism_StartLinked_8014173C(s16 idx, s16 state) {
+s32 Mechanism_StartMove_8014173C(s16 idx, s16 state) {
     Mechanism *e;
     RoomObj *obj;
 

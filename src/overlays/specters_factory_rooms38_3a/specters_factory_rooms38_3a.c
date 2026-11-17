@@ -149,7 +149,7 @@ typedef struct ActorList {
 
 typedef struct { u16 a : 1; u16 b : 3; } Bits;
 
-s32 Mechanism_SwitchSetModel_80140404(s16 model, s16 idx, s16 offModel, s16 onModel);
+s32 Mechanism_SwapModel_80140404(s16 model, s16 idx, s16 offModel, s16 onModel);
 s32 Mechanism_SwitchOffsetPos_80140454(Mechanism *e, RoomObj *pos, s32 delta);
 
 // ---- Specter Factory ------------------------------------------------------
@@ -1466,7 +1466,7 @@ s32 Mechanism_ShiftSwitchInit_801402A0(Mechanism *e) {
         e->state = SHIFTSWITCH_SHIFTED;
     }
 
-    Mechanism_SwitchSetModel_80140404(obj->model, idx, e->unkE, e->unk10);
+    Mechanism_SwapModel_80140404(obj->model, idx, e->unkE, e->unk10);
     Mechanism_SwitchOffsetPos_80140454(e, obj, 0x80);
     return 0;
 }
@@ -1482,13 +1482,13 @@ s32 Mechanism_ShiftSwitchUpdate_80140350(Mechanism *e) {
         Mechanism_SwitchOffsetPos_80140454(e, obj, 0x100);
         Sound_PlaySEAt_80087AF8(0x75, (Vec3u *)obj);
         model = e->unk10;
-        Mechanism_SwitchSetModel_80140404(obj->model, model, e->unkE, model);
+        Mechanism_SwapModel_80140404(obj->model, model, e->unkE, model);
     }
 
     return 0;
 }
 
-s32 Mechanism_SwitchSetModel_80140404(s16 model, s16 idx, s16 offModel, s16 onModel) {
+s32 Mechanism_SwapModel_80140404(s16 model, s16 idx, s16 offModel, s16 onModel) {
     if ((offModel >= 0) && (onModel >= 0) && (model >= 0)) {
         RoomModel_BindFromTable_80015CE8(&D_800B4E24_roomModels[model], idx);
     }
