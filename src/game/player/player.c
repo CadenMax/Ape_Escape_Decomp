@@ -387,13 +387,13 @@ void Player_Update_800607E0(void) {
         }
     }
 
-    if (D_800E6990_cameraCtl.lookMode == 1 || D_800E6990_cameraCtl.radarView == 1 || D_800E6990_cameraCtl.slingshotAim == 1 ||
+    if (D_800E6990_cameraCtl.lookMode == CAMERA_LOOK_ON || D_800E6990_cameraCtl.radarView == 1 || D_800E6990_cameraCtl.slingshotAim == 1 ||
         D_800EC410_game.inputLock == INPUT_LOCKED || D_800EC2A0_player.cookies == 0) {
         if (D_800EC410_game.inputLock == INPUT_LOCKED || D_800EC2A0_player.cookies == 0) {
             sc->held = 0;
             sc->changed = 0;
         } else {
-            if (D_800E6990_cameraCtl.lookMode == 1) {
+            if (D_800E6990_cameraCtl.lookMode == CAMERA_LOOK_ON) {
                 sc->held = D_800E53E0_pad.held & (PAD_R2 | PAD_R1 | PAD_FACE);
                 sc->changed = D_800E53E0_pad.changed;
             }
@@ -1018,7 +1018,7 @@ void Player_Update_800607E0(void) {
                         D_800EC2A0_player.hazardTimer = 0xF;
                         Player_Damage_8005E720(1);
 
-                        if (D_800E6990_cameraCtl.lookMode == 1) {
+                        if (D_800E6990_cameraCtl.lookMode == CAMERA_LOOK_ON) {
                             Camera_ExitLook_80048450();
                         }
 
@@ -1503,7 +1503,7 @@ void Player_Draw_80063688(void) {
     w = &D_800EC2A0_player;
     if (w->envMapDraw != 0) {
         shadow(w, sc);
-    } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1) {
+    } else if (D_800E6990_cameraCtl.lookMode != CAMERA_LOOK_ON && D_800E6990_cameraCtl.slingshotAim != 1) {
         if (D_800F4E8E_playerBlink <= 0 || !(D_800F4E8E_playerBlink & 1)) {
             Light_SetMode_80015D78(2, w->colour[0] << 4, w->colour[1] << 4, w->colour[2] << 4);
 
@@ -1518,7 +1518,7 @@ void Player_Draw_80063688(void) {
         }
     }
 
-    if (D_800E6990_cameraCtl.lookMode == 1) {
+    if (D_800E6990_cameraCtl.lookMode == CAMERA_LOOK_ON) {
         if (D_800EC392_heldGadget == GADGET_DASH_HOOP && D_800F51E0_gadgets.u.dashHoop.dashing == 1) {
             D_800F51E0_gadgets.u.dashHoop.dashing = 0;
             D_800F51E0_gadgets.u.dashHoop.charge = 0;
@@ -1528,7 +1528,7 @@ void Player_Draw_80063688(void) {
         Model_ProjectRigid_800161E0(&D_800EC1A0_waterNetModel, &D_800E9F00_gadgetBoneMat, D_800E7DC0_projVerts);
         Model_Draw_80017CF4(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, D_800E7DC0_projVerts, (BoundModel *)&D_800EC1A0_waterNetModel);
 
-        if (D_800E6990_cameraCtl.lookMode != 1 && (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_R3) &&
+        if (D_800E6990_cameraCtl.lookMode != CAMERA_LOOK_ON && (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_R3) &&
             D_800EC388_playerCookies > 0 && D_800F52A0_swimShotTimer == 0) {
             WaterNet_ShotStart_8007C678();
         }
@@ -1593,7 +1593,7 @@ void Player_Draw_80063688(void) {
         sc->shadowZ -= u->dir.vz >> 8;
     }
 
-    if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1 && u->notInPit != 0) {
+    if (D_800E6990_cameraCtl.lookMode != CAMERA_LOOK_ON && D_800E6990_cameraCtl.slingshotAim != 1 && u->notInPit != 0) {
         Shadow_Draw_8001F624(&sc->shadowX, u->groundY, 0x54, *(s32 *)&u->slopeX);
     }
 }
@@ -3427,7 +3427,7 @@ s32 Player_HandleContact_80067028(void) {
         Camera_EndSlingshotAim_8004B530();
     }
 
-    if (m->lookMode == 1) {
+    if (m->lookMode == CAMERA_LOOK_ON) {
         Camera_ExitLook_80048450();
     }
 

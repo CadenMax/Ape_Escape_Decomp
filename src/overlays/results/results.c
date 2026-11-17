@@ -443,18 +443,18 @@ s32 Results_Main_80136208(void) {
         switch (D_80139590_state) {
         case 1:
             k = D_80139B70_scriptCtl.wipePhase;
-            if (k == 0) {
+            if (k == SCRIPT_WIPE_START) {
                 Results_AddDrawStp_80137CA4();
                 PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
                 PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
-                D_80139B70_scriptCtl.wipePhase = 1;
+                D_80139B70_scriptCtl.wipePhase = SCRIPT_WIPE_RUNNING;
                 D_80139B70_scriptCtl.wipeBuf = D_800EC410_game.bufIdx;
-            } else if (k == 1) {
+            } else if (k == SCRIPT_WIPE_RUNNING) {
                 D_800EC410_game.db[1].draw.isbg = 0;
                 D_800EC410_game.db[0].draw.isbg = 0;
                 PutDispEnv(&D_800EC410_game.db[D_80139B70_scriptCtl.wipeBuf].disp);
                 PutDrawEnv(&D_800EC410_game.db[(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
-            } else if (k == 2) {
+            } else if (k == SCRIPT_WIPE_DONE) {
                 PutDispEnv(&D_800EC410_game.db[D_80139B70_scriptCtl.wipeBuf].disp);
                 PutDrawEnv(&D_800EC410_game.db[(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
                 D_800EC410_game.db[1].draw.isbg = 1;
@@ -464,17 +464,17 @@ s32 Results_Main_80136208(void) {
             break;
         case 3:
             j = D_80139B70_scriptCtl.wipePhase;
-            if (j == 0) {
+            if (j == SCRIPT_WIPE_START) {
                 PutDispEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].disp);
                 PutDrawEnv(&D_800EC410_game.db[D_800EC410_game.bufIdx].draw);
                 D_800EC410_game.db[1].draw.isbg = 0;
                 D_800EC410_game.db[0].draw.isbg = 0;
-                D_80139B70_scriptCtl.wipePhase = 1;
+                D_80139B70_scriptCtl.wipePhase = SCRIPT_WIPE_RUNNING;
                 D_80139B70_scriptCtl.wipeBuf = D_800EC410_game.bufIdx;
-            } else if (j == 1) {
+            } else if (j == SCRIPT_WIPE_RUNNING) {
                 PutDispEnv(&D_800EC410_game.db[D_80139B70_scriptCtl.wipeBuf].disp);
                 PutDrawEnv(&D_800EC410_game.db[(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
-            } else if (j == 2) {
+            } else if (j == SCRIPT_WIPE_DONE) {
                 PutDispEnv(&D_800EC410_game.db[D_80139B70_scriptCtl.wipeBuf].disp);
                 PutDrawEnv(&D_800EC410_game.db[(D_80139B70_scriptCtl.wipeBuf ^ 1)].draw);
                 D_80139590_state = 4;
@@ -647,7 +647,7 @@ s32 Results_Update_801368FC(void) {
         RoomModels_Draw_80016F54();
         Results_UpdateModels_80137F48(D_80139BD0_models);
         D_80139590_state = 1;
-        D_80139B70_scriptCtl.wipePhase = 0;
+        D_80139B70_scriptCtl.wipePhase = SCRIPT_WIPE_START;
         D_80139B70_scriptCtl.wipeStep = 0;
         Sound_PlaySE_800878D0(0xAC);
         return 0;
@@ -720,7 +720,7 @@ s32 Results_Update_801368FC(void) {
         D_800EC410_game.prim = p;
 
         if (++D_80139B70_scriptCtl.wipeStep >= 0xB) {
-            D_80139B70_scriptCtl.wipePhase = 2;
+            D_80139B70_scriptCtl.wipePhase = SCRIPT_WIPE_DONE;
         }
 
         return 0;
@@ -740,7 +740,7 @@ s32 Results_Update_801368FC(void) {
         if ((D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_CIRCLE | PAD_CROSS | PAD_START)) || (s16)*D_80139B70_scriptCtl.pc == 0x3FC0) {
             Sound_PlaySE_800878D0(0xAD);
             D_80139590_state = 3;
-            D_80139B70_scriptCtl.wipePhase = 0;
+            D_80139B70_scriptCtl.wipePhase = SCRIPT_WIPE_START;
             D_80139B70_scriptCtl.wipeStep = 10;
         }
 
@@ -849,7 +849,7 @@ s32 Results_Update_801368FC(void) {
         D_800EC410_game.prim = p;
 
         if (--D_80139B70_scriptCtl.wipeStep < 0) {
-            D_80139B70_scriptCtl.wipePhase = 2;
+            D_80139B70_scriptCtl.wipePhase = SCRIPT_WIPE_DONE;
         }
         break;
         }

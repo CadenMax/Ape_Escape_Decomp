@@ -1035,7 +1035,7 @@ void Player_WarpOutEffects_8006CC88(void) {
 void Player_GadgetSwitchGlow_8006CE40(void) {
     s16 pos[3];
 
-    if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.slingshotAim != 1) {
+    if (D_800E6990_cameraCtl.lookMode != CAMERA_LOOK_ON && D_800E6990_cameraCtl.slingshotAim != 1) {
         pos[0] = D_800B4E48_playerBodyPoint.vx + D_800EC2A0_player.dir.vx / 64 + D_800EC2A0_player.moveX * 4;
         pos[1] = D_800B4E48_playerBodyPoint.vy + D_800EC2A0_player.moveY * 4;
         pos[2] = D_800B4E48_playerBodyPoint.vz + D_800EC2A0_player.dir.vz / 64 + D_800EC2A0_player.moveZ * 4;

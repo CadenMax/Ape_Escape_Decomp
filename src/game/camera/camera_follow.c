@@ -921,7 +921,7 @@ void Camera_FirstPerson_8004ACA4(CameraActor *actor) {
     s16 temp;
 
     if (D_800E6990_cameraCtl.slingshotAim == 1) {
-        D_800E6990_cameraCtl.lookMode = 0;
+        D_800E6990_cameraCtl.lookMode = CAMERA_LOOK_OFF;
     }
 
     if (D_800E6990_cameraCtl.curType != 2) {

@@ -95,13 +95,13 @@ extern MessageObjModel D_800BBD84_messageModel2;
 // Room_Enter: D_800BBD10_messageObjs.count = 0 and D_800BBD10_messageObjs.readState = 0 (the up-to-4-entry animated-object list drawn by MessageObj_DrawAll_80071A58).
 void MessageObj_ClearAll_80071600(void) {
     D_800BBD10_messageObjs.count = 0;
-    D_800BBD10_messageObjs.readState = 0;
+    D_800BBD10_messageObjs.readState = MSGOBJ_READ_IDLE;
 }
 
 // Frees the 0x800 message text buffer D_800BBD10_messageObjs.text (Mem_Sfree), clears readState and sets D_800F4E70_hudPanels.flags bit 0x10 again; MessageObj_DrawAll_80071A58 runs it when the message window closes.
 void MessageObj_FreeText_80071614(void) {
     Mem_Sfree_8008C144((void *)D_800BBD10_messageObjs.text);
-    D_800BBD10_messageObjs.readState = 0;
+    D_800BBD10_messageObjs.readState = MSGOBJ_READ_IDLE;
     D_800F4E70_hudPanels.flags = D_800F4E70_hudPanels.flags | HUD_COOKIES;
 }
 
@@ -146,7 +146,7 @@ s32 MessageObj_Add_8007174C(s32 type, SVECTOR *pos, s32 angle) {
     entry->angle = angle;
     entry->pos = *pos;
     entry->timer = 0;
-    entry->state = 0;
+    entry->state = MSGOBJ_STATE_IDLE;
     entry->dir.vx = rsin(angle);
     entry->dir.vy = 0;
     entry->dir.vz = rcos(angle);
@@ -169,7 +169,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
     switch (e->type) {
     case 0:
     case 1:
-        if (e->state == 1) {
+        if (e->state == MSGOBJ_STATE_ACTIVATED) {
             return;
         }
 
@@ -179,7 +179,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
 
         g = (MessageObjs *)((u8 *)D_800BBDF4_messageEntries - offsetof(MessageObjs, entries));
         MessageWindow_Open_8008DFCC();
-        e->state = 1;
+        e->state = MSGOBJ_STATE_ACTIVATED;
         e->timer = 0x1D;
         g->text = (s32)Mem_Smalloc_8008C17C(0x800);
         g->textLoaded = 0;
@@ -191,7 +191,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         readReq.count = 1;
         Cd_Queue_80012360(CdlSetloc, &readReq, D_800E3994_cdResult, 0);
         Cd_Queue_80012360(CD_QUEUE_READ, &readReq, D_800E3994_cdResult, &g->textLoaded);
-        g->readState = 1;
+        g->readState = MSGOBJ_READ_LOADING;
         Game_Transition_8005D130(TRANSITION_PLAYING, 0, 0);
         h = (CdManager *)(D_800E3994_cdResult - offsetof(CdManager, result));
         h->loadPhase = 0;
@@ -259,15 +259,15 @@ void MessageObj_DrawAll_80071A58(void) {
         case 0:
         case 1:
             switch (e->state) {
-            case 0:
+            case MSGOBJ_STATE_IDLE:
                 if (t >= 0x1D) {
                     t = 0;
                 }
                 break;
-            case 1:
+            case MSGOBJ_STATE_ACTIVATED:
                 if (t >= 0x59) {
                     t = 0;
-                    e->state = 0;
+                    e->state = MSGOBJ_STATE_IDLE;
                 }
                 break;
             }
@@ -330,7 +330,7 @@ void MessageObj_DrawAll_80071A58(void) {
         }
     }
 
-    if (D_800BBD10_messageObjs.readState == 2 && MessageObj_IsReadDone_8007165C() == 1) {
+    if (D_800BBD10_messageObjs.readState == MSGOBJ_READ_SHOWN && MessageObj_IsReadDone_8007165C() == 1) {
         Player_EndFreeze_8007BCFC();
         MessageObj_FreeText_80071614();
         D_800EC410_game.freezeFlags = 0;
@@ -339,6 +339,6 @@ void MessageObj_DrawAll_80071A58(void) {
     b = &D_800BBD10_messageObjs;
     if ((*(u32 *)&b->unk148 & 0xFFFF00) == 0x10100) {
         MessageWindow_SetText_8008E000(b->text);
-        b->readState = 2;
+        b->readState = MSGOBJ_READ_SHOWN;
     }
 }

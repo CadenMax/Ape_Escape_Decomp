@@ -69,7 +69,7 @@ typedef struct Gadgets {
         struct {                // gadget 5
             s16 reachTarget;        // 0x04 arm extension target (0x400 rest .. 0x1000)
             s16 reach;              // 0x06 eased toward reachTarget; drawn by MagicPunch_Draw
-            s16 state;              // 0x08 0 idle, 1 punching, 2 hit something
+            s16 state;              // 0x08 MAGICPUNCH_*
             s16 padA;
             SVECTOR fist;           // 0x0C fist position (MagicPunch_Draw)
             void *fistShape;        // 0x14 collision shape 0xD
@@ -105,6 +105,23 @@ typedef struct Gadgets {
     u8 shown;                   // 0xA3 held gadget shown (Gadget_SetShown)
     s32 owned;                  // 0xA4 owned-gadget mask, bit per id
 } Gadgets;
+
+// Gadgets.u.magicPunch.state, seen in Fossil Field room 0x01 in two runs, the Magic Punch put in Spike's hand by a
+// RAM write and cookies held at 5 by hand, each punch the right stick held 30 VSyncs. First run: Spike placed 100
+// above the floor 150 in x from a grey block's side (he dropped 100: PLAYER_STATE_FALL, then 0x25) and his facing
+// written toward it; the stick's first hold came while he landed and started no punch. Second run: no placement.
+// Spike turned with the stick in two of the three punches. In the shots the fist is a red rounded shape at the end
+// of a yellow coiled strip.
+#define MAGICPUNCH_IDLE 0               // no punch; back at the punch's end, or 3 and 4 rows after the stick was let go
+#define MAGICPUNCH_PUNCHING 1           // from the punch's first row (Player.state 0x80): 4, 10 and 26 VSyncs; the arm
+                                        // out (seen in game); from the code the fist's two hit shapes are made while
+                                        // it is 1 (and in Player.state 0x82 with the stick pushed). With nothing
+                                        // touched it ended at the punch animation's frame 13 (from the code; the
+                                        // frame read 12 on that row) and went to MAGICPUNCH_IDLE
+#define MAGICPUNCH_HIT_SURFACE 2        // the fist touched a surface (contact kind 0xA, which from the code is a room
+                                        // surface's), 26 and 20 VSyncs, until the stick was let go; the arm
+                                        // drawn back (seen in game). At the grey block the shots show the fist at its
+                                        // side, then a white-yellow flash there; the other run's surface not told apart
 
 // Model header of a rigid model (Model_BindRigid_80015D30).
 typedef struct RigidModelHdr {

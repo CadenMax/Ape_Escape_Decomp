@@ -86,13 +86,17 @@ typedef struct {
     s16 u10;
     s16 size;
     s16 u14;
-    u8 phase;
+    u8 phase;               // DRIP_PHASE_*
     u8 pad17;
     s16 timer;
     s16 reload;
     u8 u, v;
     u8 pad1E, pad1F;
 } Puff;
+
+// Puff.phase of a drip source: the same code as Raining Lake's copy, named and described there.
+#define DRIP_PHASE_FALL 0
+#define DRIP_PHASE_LANDED 1
 
 typedef struct {
     s32 otz;
@@ -222,7 +226,7 @@ s32 Mechanism_DripsUpdate_8013D15C(void) {
                 e->size = 0;
                 e->y = e->sy;
                 e->z = e->sz;
-                e->phase = 0;
+                e->phase = DRIP_PHASE_FALL;
                 *(u32 *)&D_80141350_dripSources[i].u = 0x170F60C0;
             }
         }
@@ -232,7 +236,7 @@ s32 Mechanism_DripsUpdate_8013D15C(void) {
     for (i = 0; i < D_80141750_dripCount; i++, e++) {
         if (e->active != 0) {
             switch (e->phase) {
-            case 0:
+            case DRIP_PHASE_FALL:
                 if (e->tick == 10) {
                     e->u += 0x10;
                 }
@@ -256,7 +260,7 @@ s32 Mechanism_DripsUpdate_8013D15C(void) {
                     }
                 }
                 break;
-            case 1:
+            case DRIP_PHASE_LANDED:
                 e->v += 8;
 
                 if (e->tick >= 3) {
@@ -310,7 +314,7 @@ s32 Mechanism_DripsUpdate_8013D15C(void) {
         y0 = sy - h / 2;
 
         switch (e->phase) {
-        case 0:
+        case DRIP_PHASE_FALL:
             setlen(p, 9);
             p->c0 = 0x2E5A3728;
             setquad(p, x0, y0, w, h);
@@ -321,7 +325,7 @@ s32 Mechanism_DripsUpdate_8013D15C(void) {
             addPrim(&ot[scr->otz], p);
             p++;
             break;
-        case 1:
+        case DRIP_PHASE_LANDED:
             setlen(p, 9);
             p->c0 = 0x2E6E4B3C;
             setquad(p, x0, y0, w, h);

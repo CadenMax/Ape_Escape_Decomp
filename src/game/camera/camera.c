@@ -382,7 +382,7 @@ void Hud_DrawButtonHints_80046BE4(void) {
     markX = 0x18;
     aiming = 0;
 
-    if (D_800E6990_cameraCtl.slingshotAim == 1 || D_800E6990_cameraCtl.lookMode == 1) {
+    if (D_800E6990_cameraCtl.slingshotAim == 1 || D_800E6990_cameraCtl.lookMode == CAMERA_LOOK_ON) {
         markX = 0x2D;
         aiming = 1;
     }
@@ -453,7 +453,7 @@ void Camera_Select_80046E08(void) {
         kind = 3;
     }
 
-    if ((D_800E6990_cameraCtl.lookMode == 1 || D_800E6990_cameraCtl.slingshotAim == 1) && Camera_IsSpecterLandRide_8004A960() == 0) {
+    if ((D_800E6990_cameraCtl.lookMode == CAMERA_LOOK_ON || D_800E6990_cameraCtl.slingshotAim == 1) && Camera_IsSpecterLandRide_8004A960() == 0) {
         idx = D_800E6990_cameraCtl.lookCam;
         kind = 2;
     }
@@ -679,7 +679,7 @@ void Camera_InitRoom_80047774(void) {
     D_800E6990_cameraCtl.zone = 0xFF;
     D_800E6990_cameraCtl.unk43 = 0;
     D_800E6990_cameraCtl.unk44 = 0;
-    D_800E6990_cameraCtl.lookMode = 0;
+    D_800E6990_cameraCtl.lookMode = CAMERA_LOOK_OFF;
     D_800E6990_cameraCtl.unk33 = 0;
     D_800E6990_cameraCtl.locked = 0;
     D_800E6990_cameraCtl.forced = 0;
@@ -1012,20 +1012,20 @@ void Camera_UpdateFollow_800482E0(CameraActor *cam) {
 }
 
 void Camera_EnterLook_800483B8(void) {
-    if ((D_800E6990_cameraCtl.lookMode != 1) && (Game_PlayerInControl_8005DCA8() != 0) && (D_800E6990_cameraCtl.locked == 0) && (D_800E6990_cameraCtl.forced == 0)) {
+    if ((D_800E6990_cameraCtl.lookMode != CAMERA_LOOK_ON) && (Game_PlayerInControl_8005DCA8() != 0) && (D_800E6990_cameraCtl.locked == 0) && (D_800E6990_cameraCtl.forced == 0)) {
         if (Boss_RoomId_8005AB20() != BOSS_NONE) {
             Camera_DenyViewChange_800489AC();
             return;
         }
 
-        D_800E6990_cameraCtl.lookMode = 1;
+        D_800E6990_cameraCtl.lookMode = CAMERA_LOOK_ON;
         Sound_PlaySE_800878D0(4);
     }
 }
 
 void Camera_ExitLook_80048450(void) {
-    if (D_800E6990_cameraCtl.lookMode == 1) {
-        D_800E6990_cameraCtl.lookMode = 0;
+    if (D_800E6990_cameraCtl.lookMode == CAMERA_LOOK_ON) {
+        D_800E6990_cameraCtl.lookMode = CAMERA_LOOK_OFF;
     }
 }
 
@@ -1034,7 +1034,7 @@ void Camera_UpdateLook_80048474(CameraActor *cam) {
     s32 mode;
     s32 pstate;
 
-    if (D_800E69C2_camLookMode == 1) {
+    if (D_800E69C2_camLookMode == CAMERA_LOOK_ON) {
         if (D_800E53E0_pad.held & D_800E53E0_pad.changed & (PAD_L2 | PAD_L1)) {
             Camera_ExitLook_80048450();
             cam->dist = cam->baseDist;
@@ -1094,7 +1094,7 @@ void Camera_UpdateLook_80048474(CameraActor *cam) {
         if (D_800E53E0_pad.held & D_800E53E0_pad.changed & PAD_L1) {
             if (D_800E6990_cameraCtl.slingshotAim == 1) {
                 Camera_EndSlingshotAim_8004B530();
-            } else if (D_800E6990_cameraCtl.lookMode != 1 && D_800E6990_cameraCtl.locked == 0 &&
+            } else if (D_800E6990_cameraCtl.lookMode != CAMERA_LOOK_ON && D_800E6990_cameraCtl.locked == 0 &&
                        D_800E6990_cameraCtl.forced == 0 && D_800EC410_game.playerMode != PLAYER_MODE_TANK &&
                        Game_PlayerInControl_8005DCA8() != 0) {
                 follow = &D_800B4E00_cameras[D_800E6990_cameraCtl.followCam];
@@ -1135,7 +1135,7 @@ void Camera_UpdateRadar_8004877C(CameraActor *cam) {
             if (D_800B4E04_radarTarget != 0) {
                 D_800E6990_cameraCtl.radarView = 1;
                 Camera_EndSlingshotAim_8004B530();
-                D_800E6990_cameraCtl.lookMode = 0;
+                D_800E6990_cameraCtl.lookMode = CAMERA_LOOK_OFF;
                 Camera_StartDarkenFade_80046998(3, 0xC8, -0x3C);
                 Sound_PlaySE_800878D0(4);
                 Camera_FocusRadarTarget_80047F00();

@@ -63,7 +63,7 @@ typedef struct CameraCtl {
     u8 blendMode;               // 0x2E how blend decays (Camera_Blend_80048010: 0 linear, 1 7/8, 2 3/4, 3 cut)
     u8 denyBlink;           // 0x2F 12 when a view change is refused; HUD blinks while it counts down
     u16 blend;                  // 0x30 0x80 = all fromEye/fromAt, 0 = all the camera (Camera_Blend_80048010)
-    u8 lookMode;                // 0x32 1 = look view (Camera_EnterLook_800483B8, L2; D_800E69C2_camLookMode). The game's help text calls it the "Moveable Camera" / "Look Around camera" (PAL .bin 0x2A0FF9 / 0x2ABEF1), and the follow camera the "Normal Camera" (0x2A1077)
+    u8 lookMode;                // 0x32 CAMERA_LOOK_*: CAMERA_LOOK_ON = look view (Camera_EnterLook_800483B8, L2; D_800E69C2_camLookMode). The game's help text calls it the "Moveable Camera" / "Look Around camera" (PAL .bin 0x2A0FF9 / 0x2ABEF1), and the follow camera the "Normal Camera" (0x2A1077)
     u8 unk33;                   // 0x33 cleared by Camera_InitRoom and every frame by Camera_FirstPerson; nothing reads it
     s16 eyeYOverride;       // 0x34 replaces the follow camera's eyeOfsY when useEyeY
     s16 distOverride;       // 0x36 replaces the follow camera's baseDist when useDist
@@ -99,6 +99,15 @@ typedef struct CameraCtl {
     SVECTOR focus;              // 0x6C point the cameras track (Spike, or the radar target: Camera_FocusSpike / Camera_FocusRadarTarget)
     SVECTOR focusDir;       // 0x74 facing of that point
 } CameraCtl;                // 0x7C: Game_ResetActors_80010B50 clears 0x1F words; D_800E6A10_camShake is at +0x80
+
+// CameraCtl.lookMode, seen in Fossil Field room 0x01 with Spike standing (PLAYER_STATE_IDLE) and cookies held at 5 by
+// hand: L2 pressed at VSyncs 40, 160 and 220, L1 at 300. From the code L2 enters it only with Spike standing or
+// swimming still and neither the Radar nor the Slingshot in his hand, and L2 or L1 ends it.
+#define CAMERA_LOOK_OFF 0               // the camera behind Spike, Spike in the shots (seen in game); back on row 164
+                                        // (the L2 press at 160) and row 304 (the L1 press at 300)
+#define CAMERA_LOOK_ON 1                // the help text's "Look Around camera": rows 44-163 and 224-303 (the L2
+                                        // presses at 40 and 220), 120 and 80 VSyncs; Spike not in the shots and the
+                                        // white box ahead of him nearer in the view (seen in game)
 
 // A camera actor: D_800B4E00_cameras points at 12 of them (0x840 bytes from Camera_InitRoom_80047774), 0xB0 bytes each.
 // Types: 1 follow (Camera_UpdateFollow_800482E0), 2 look/aim (Camera_UpdateLook_80048474), 3 radar close-up

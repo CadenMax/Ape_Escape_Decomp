@@ -17,7 +17,7 @@ extern void VectorNormalSS(void *, void *);
 
 // A projectile: D_800F5440_projectiles[32], 0x34 bytes each.
 typedef struct Projectile {
-    u8 state;                           // 0 free, 3 flying, 1 ended (Projectile_End), 2 timed out; 1 and 2 are freed next frame
+    u8 state;                           // PROJECTILE_*
     u8 flags;                           // low nibble motion (1 = gravity added to velY); & 0x60 surface response (0 = step back and end, 0x20 = velY * -7/8, else velY / -2 and velX/velZ halved); 0x10 trail on (Projectile_SetTrail)
     u8 life;                            // frames left; 0 ends the projectile with reason 2
     u8 unk3;
@@ -42,6 +42,19 @@ typedef struct Projectile {
     s16 radius;                         // collision radius (0x40 by default)
     s16 endEffect;                      // Effect_Spawn id at pos when the projectile ends with reason 0 or 1 (Projectile_HitEffect; Projectile_SetHitEffect's first argument)
 } Projectile;
+
+// Projectile.state, seen in Fossil Field room 0x01 on three Slingshot shots at a type 0x03 (Spike placed 900 from it
+// in x and turned to face it by hand before each, the Slingshot put in his hand by a RAM write, the right stick pulled
+// back 12 VSyncs and let go, cookies held at 5 by hand). Every shot used slot 0. Seen in RAM only: no shot made out
+// on screen.
+#define PROJECTILE_FREE 0               // unused (between the shots); from the code PROJECTILE_ENDED and _TIMED_OUT
+                                        // are freed the next update
+#define PROJECTILE_ENDED 1              // 2 VSyncs, then PROJECTILE_FREE: shots 1 and 3, after 56 and 52 VSyncs flying;
+                                        // the 0x03's life did not change (from the code a hit or a room surface ends
+                                        // it, and which one was not told apart)
+#define PROJECTILE_TIMED_OUT 2          // 2 VSyncs, then PROJECTILE_FREE: shot 2, on the row its life counter (29 at
+                                        // the first flying row, one less each update) reached 0, after 58 VSyncs
+#define PROJECTILE_FLYING 3             // from Projectile_Alloc: 56, 58 and 52 VSyncs
 
 // A trail style: D_800B2A10_trailStyles[], 3 bytes each (Projectile_SetTrail_80084C44).
 typedef struct TrailStyle {
@@ -69,7 +82,7 @@ void Projectiles_Init_80084B30(void) {
     s32 i;
 
     for (i = 31; i >= 0; i--) {
-        D_800F5440_projectiles[i].state = 0;
+        D_800F5440_projectiles[i].state = PROJECTILE_FREE;
     }
 
     PlayerShots_Clear_80085300();
@@ -86,12 +99,12 @@ Projectile *Projectile_Alloc_80084B98(void) {
 
     for (i = 0; i < 0x20; i++) {
         p = &D_800F5440_projectiles[i];
-        if (p->state == 0) {
+        if (p->state == PROJECTILE_FREE) {
             p->onEnd = 0;
             p->flags = 0;
             p->life = 0x80;
             p->unk3 = 0;
-            p->state = 3;
+            p->state = PROJECTILE_FLYING;
             p->owner = 0;
             p->shape = 0;
             p->unk2A = 1;
@@ -131,7 +144,7 @@ void Projectile_End_80084C90(Projectile *p, s32 reason) {
         p->onEnd(p, reason);
     }
 
-    p->state = 1;
+    p->state = PROJECTILE_ENDED;
     p->shape = 0;
 }
 
@@ -177,19 +190,19 @@ void Projectiles_Move_80084D64(void) {
 
     for (; i < 32; i++) {
         p = &D_800F5440_projectiles[i];
-        if (p->state == 0) {
+        if (p->state == PROJECTILE_FREE) {
             continue;
         }
 
         if ((u32)(p->state - 1) < 2) {
-            p->state = 0;
+            p->state = PROJECTILE_FREE;
             continue;
         }
 
         p->life = p->life - 1;
         if (p->life == 0) {
             Projectile_End_80084C90(p, 2);
-            p->state = 2;
+            p->state = PROJECTILE_TIMED_OUT;
             continue;
         }
 

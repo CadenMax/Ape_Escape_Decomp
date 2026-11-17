@@ -90,13 +90,27 @@ typedef struct {
     s16 u10;
     s16 size;
     s16 u14;
-    u8 phase;
+    u8 phase;               // DRIP_PHASE_*
     u8 pad17;
     s16 timer;
     s16 reload;
     u8 u, v;
     u8 pad1E, pad1F;
 } Puff;
+
+// Puff.phase of a drip source (Mechanism_DripsUpdate), seen in Raining Lake room 0x02 with the camera eye held by hand
+// at a fixed point 500 from source 0 in x, looking at the point midway between it and the ground below it, and
+// cookies held at 5 by hand. Four of the room's 21 sources read: each phase 0 run and its drop differ by source, and
+// phase 1 was 6 VSyncs in every whole run. Primitive Ocean's and Urban City's copies are the same code (from the
+// code); Icicle Cave's adds a sound at the landing and is left as numbers.
+#define DRIP_PHASE_FALL 0               // from the source's start: 78, 126, 94 and 118 VSyncs. Source 0 hung 68 VSyncs,
+                                        // then fell 310 in y in 10 VSyncs to the ground height read at load; in the
+                                        // shots a small blue drop at the top of the view, lower in each shot from 84
+                                        // to 92 (seen in game; the shots trail the rows by a few VSyncs)
+#define DRIP_PHASE_LANDED 1             // from the row the drop reached the ground height, 6 VSyncs, then the source
+                                        // went inactive (the value left at 1 until its next start); a spray of pale
+                                        // blue dots on the ground below in shots 94-96, rows where the source was
+                                        // already inactive (seen in game; the shots trail the rows)
 
 typedef struct {
     s32 otz;
@@ -702,7 +716,7 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
                 e->size = 0;
                 e->y = e->sy;
                 e->z = e->sz;
-                e->phase = 0;
+                e->phase = DRIP_PHASE_FALL;
                 *(u32 *)&D_8013F3B0_dripSources[i].u = 0x170F60C0;
             }
         }
@@ -712,7 +726,7 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
     for (i = 0; i < (*D_8013F7B0_dripCount); i++, e++) {
         if (e->active != 0) {
             switch (e->phase) {
-            case 0:
+            case DRIP_PHASE_FALL:
                 if (e->tick == 10) {
                     e->u += 0x10;
                 }
@@ -736,7 +750,7 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
                     }
                 }
                 break;
-            case 1:
+            case DRIP_PHASE_LANDED:
                 e->v += 8;
 
                 if (e->tick >= 3) {
@@ -790,7 +804,7 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
         y0 = sy - h / 2;
 
         switch (e->phase) {
-        case 0:
+        case DRIP_PHASE_FALL:
             setlen(p, 9);
             p->c0 = 0x2E5A3728;
             setquad(p, x0, y0, w, h);
@@ -801,7 +815,7 @@ s32 Mechanism_DripsUpdate_8013E33C(void) {
             addPrim(&ot[scr->otz], p);
             p++;
             break;
-        case 1:
+        case DRIP_PHASE_LANDED:
             setlen(p, 9);
             p->c0 = 0x2E6E4B3C;
             setquad(p, x0, y0, w, h);

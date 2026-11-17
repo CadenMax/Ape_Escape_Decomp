@@ -366,11 +366,11 @@ void MagicPunch_Update_8007A574(void) {
 
     pa = &D_800F51E0_gadgets;
     st = pa->u.magicPunch.state;
-    if (st == 2) {
+    if (st == MAGICPUNCH_HIT_SURFACE) {
         pa->u.magicPunch.reachTarget = 0x400;
 
         if (D_800E555A_padRightState == 0) {
-            pa->u.magicPunch.state = 0;
+            pa->u.magicPunch.state = MAGICPUNCH_IDLE;
         }
 
         if (D_800EC2FE_playerState == 0x82) {
@@ -382,17 +382,17 @@ void MagicPunch_Update_8007A574(void) {
             switch (D_800EC2A0_player.animFrame) {
             case 0:
                 if (D_800E53E0_pad.rightMag < 0x79) {
-                    pa->u.magicPunch.state = 0;
+                    pa->u.magicPunch.state = MAGICPUNCH_IDLE;
                     pa->u.magicPunch.reachTarget = 0x400;
                 } else {
-                    pa->u.magicPunch.state = 1;
+                    pa->u.magicPunch.state = MAGICPUNCH_PUNCHING;
                     // volatile: forces the reload of rightMag after the compare; needed for the byte match
                     pa->u.magicPunch.reachTarget = *(volatile u16 *)&D_800E53E0_pad.rightMag << 5;
                 }
                 break;
             case 0xD:
-                if (st != 0) {
-                    pa->u.magicPunch.state = 0;
+                if (st != MAGICPUNCH_IDLE) {
+                    pa->u.magicPunch.state = MAGICPUNCH_IDLE;
                     pa->u.magicPunch.reachTarget = (D_800E53E0_pad.rightMag << 3) + 0x400;
 
                     if (D_800E53E0_pad.state.s.right != 0) {
@@ -403,22 +403,22 @@ void MagicPunch_Update_8007A574(void) {
             }
             break;
         case 0x82:
-            pa->u.magicPunch.state = 0;
+            pa->u.magicPunch.state = MAGICPUNCH_IDLE;
             pa->u.magicPunch.reachTarget = (D_800E5562_padRightMag << 3) + 0x400;
             break;
         case 0x81:
             t = D_800EC2A0_player.animFrame - 0x13;
             if (t == 0) {
-                pa->u.magicPunch.state = 1;
+                pa->u.magicPunch.state = MAGICPUNCH_PUNCHING;
                 pa->u.magicPunch.reachTarget = 0x1000;
             } else if (t >= 0xE) {
-                pa->u.magicPunch.state = 0;
+                pa->u.magicPunch.state = MAGICPUNCH_IDLE;
                 pa->u.magicPunch.reachTarget = 0x400;
             }
             break;
         default:
             D_800F51E0_gadgets.u.magicPunch.reachTarget = 0x400;
-            D_800F51E0_gadgets.u.magicPunch.state = 0;
+            D_800F51E0_gadgets.u.magicPunch.state = MAGICPUNCH_IDLE;
             D_800F51E0_gadgets.u.magicPunch.fistShape = 0;
             break;
         }
@@ -431,7 +431,7 @@ void MagicPunch_Update_8007A574(void) {
         if ((((CollisionShape *)pb->u.magicPunch.fistShape)->contact >> 28) == 0xA) {
             snd = 0x1C;
             pb->u.magicPunch.reachTarget = 0x400;
-            pb->u.magicPunch.state = 2;
+            pb->u.magicPunch.state = MAGICPUNCH_HIT_SURFACE;
             Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 4);
         }
 
@@ -443,7 +443,7 @@ void MagicPunch_Update_8007A574(void) {
         if ((((CollisionShape *)pc->u.magicPunch.fistShape)->contact >> 28) == 0xA) {
             snd = 0x1C;
             pc->u.magicPunch.reachTarget = 0x400;
-            pc->u.magicPunch.state = 2;
+            pc->u.magicPunch.state = MAGICPUNCH_HIT_SURFACE;
             Pad_Vibrate_8001418C(PAD_MOTOR_LEVEL, 0xC8, 4);
         }
 
@@ -491,7 +491,7 @@ void MagicPunch_Update_8007A574(void) {
     }
 
     p = &D_800F51E0_gadgets;
-    if (p->u.magicPunch.state == 1 || (D_800EC2FE_playerState == 0x82 && D_800E53E0_pad.rightMag >= 0x79 && D_800E53E0_pad.rightFwd < 0xE10)) {
+    if (p->u.magicPunch.state == MAGICPUNCH_PUNCHING || (D_800EC2FE_playerState == 0x82 && D_800E53E0_pad.rightMag >= 0x79 && D_800E53E0_pad.rightFwd < 0xE10)) {
         o = Collision_AllocShape_80072280();
         if (o != 0) {
             o->dir = D_800EC2A0_player.dir;
@@ -703,7 +703,7 @@ s32 Gadget_Switch_8007ACC4(s32 a, s32 b) {
         break;
     case GADGET_MAGIC_PUNCH:
         D_800F51E0_gadgets.u.magicPunch.reachTarget = 0x400;
-        D_800F51E0_gadgets.u.magicPunch.state = 0;
+        D_800F51E0_gadgets.u.magicPunch.state = MAGICPUNCH_IDLE;
         D_800F51E0_gadgets.u.magicPunch.fistShape = 0;
         D_800F51E0_gadgets.u.magicPunch.armShape = 0;
         D_800F51E0_gadgets.u.magicPunch.reach = 0x400;
@@ -1014,8 +1014,8 @@ void Player_SetMode_8007B3D4(s32 mode) {
                 Camera_EndSlingshotAim_8004B530();
             }
 
-            if (D_800E6990_cameraCtl.lookMode == 1) {
-                D_800E6990_cameraCtl.lookMode = 0;
+            if (D_800E6990_cameraCtl.lookMode == CAMERA_LOOK_ON) {
+                D_800E6990_cameraCtl.lookMode = CAMERA_LOOK_OFF;
             }
 
             Player_SetIdleAnim_80032AFC((struct ObjFileHdr *)D_800B4E30_idleAnim->file);

@@ -20,7 +20,7 @@ typedef struct ScriptCtl {
     SVECTOR target;         // 0x18 camera target (script op 0x40 n=16), second argument of *_LookAt
     u16 *pc;                // 0x20 script program counter; *pc == 0x3FC0 is the end
     u16 *loopPc;            // 0x24 loop mark (op 0x240 sets it, op 0x280 jumps back)
-    s16 wipePhase;          // 0x28 open/close wipe: 0 = start, 1 = running, 2 = done
+    s16 wipePhase;          // 0x28 open/close wipe, SCRIPT_WIPE_*
     s16 wipeStep;           // 0x2A wipe frame, 0..11 opening, 10..0 closing
     s16 wipeBuf;            // 0x2C draw buffer frozen on screen during the wipe; picks tpage 0x180/0x190
     void *counterLimits;            // 0x30 a section of the file at 0x80154000 (results: entry 12, Results_Update_801368FC; new gadget:
@@ -62,6 +62,19 @@ typedef struct ScriptCtl {
                             //      (new gadget; results and briefing set bit 1 on every counted frame)
     s32 counter;            // 0x5C frame counter for ops 0x340 / 0x380
 } ScriptCtl;
+
+// ScriptCtl.wipePhase, seen on the results screen after Raining Lake (room 0x02), cookies held at 5 by hand, Cross
+// pressed once with the picture shown. The briefing's and the new-gadget screen's copies run the same steps (from the
+// code). Each step of the screen loop is two VSyncs.
+#define SCRIPT_WIPE_START 0             // the wipe's first step: one row at the closing's start; before opening it read
+                                        // 0 from the overlay's load on, 153 VSyncs, the last of them the opening's
+                                        // start (from the code it sets 0 there) (seen in RAM)
+#define SCRIPT_WIPE_RUNNING 1           // 20 VSyncs each way (wipeStep 1 to 10 opening, 9 to 0 closing): opening, a
+                                        // band of the picture grew up and down from a thin line across the middle;
+                                        // closing, the picture shrank to a band, then to a short line (seen in game)
+#define SCRIPT_WIPE_DONE 2              // opened: the whole picture shown until the Cross press, 175 VSyncs; closed:
+                                        // black but for a short line on the first shot, 22 VSyncs, then the block read
+                                        // 0 (seen in game)
 
 // One of the scripted screens' five animated models (0x88 bytes): D_80139BD0_models (results), D_8013B730_models
 // (briefing), D_80138D40_models (new gadget). The head is a model object's (the Zako layout, include/zako.h);
