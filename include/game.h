@@ -166,9 +166,9 @@ typedef struct OtTagBuf {
 // PAIRED: the filter takes a shape that needs the flag only with the flag and any other shape only without it, and the
 // probe-only shapes give no height (as in NORMAL); UpdateAttack writes it around its surface query for attack type 7
 // (that query runs only for some owner kinds: the player's and kind 5's types 6 / 7 / the punch, a net target's type 7,
-// a kind-4 owner's attack with bits 0xC00), and EnemyShots_Update_80059FC4 on every update of a shot's step 6, before
-// the ground read it makes on every second one. Collision_Init's write of 0 (one statement with another field) stays a
-// number.
+// a kind-4 owner's attack with bits 0xC00, and only when the attack shape has made no contact first), and
+// EnemyShots_Update_80059FC4 on every update of a shot's step 6, before the ground read it makes on every second one.
+// Collision_Init's write of 0 (one statement with another field) stays a number.
 #define GAME_QUERY_NORMAL 0
 #define GAME_QUERY_PROBE 1
 #define GAME_QUERY_PAIRED 2

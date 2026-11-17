@@ -185,6 +185,7 @@ typedef struct ZakoGen {
 #define ZAKO_GEN_DROP 1     // type 0x23: with fewer than 3 live and Spike inside the areaRadius square round its home,
                             // a 1-in-16 roll spawns a type 0x23 0xFA0 above Spike's y (y grows down), 400-655 from him
                             // in x / z when he is inside the searchRadius square, else on the searchRadius circle
+                            // round its home
 #define ZAKO_GEN_COPY 2     // types 0x2E, 0x40, 0x45: with fewer than 3 live and the spawn timer at 0, its own type;
                             // 0x2E with no distance test (timer 30-59), the others (and 0x2E when that spawn fails)
                             // only with Spike between areaRadius and searchRadius from its home (timer 0, 240-495 in
@@ -479,22 +480,24 @@ extern s8 D_800E78AC_zakoValue2;
                                         // (seen in game). With its life at 0 its defeat came on the row it went
                                         // back to ZAKO_KB_NONE (status 1, two items dropped: seen in RAM in one run;
                                         // from the code the end calls Zako_Defeat_80051F3C)
-#define ZAKO_KB_SLIDE 5                 // pushed along the ground, kept at the ground height, at the slide speed
-                                        // (Zako.kbSlide, >> 3 per update) less kbSlideDecel each update, until it is
-                                        // under 11 or the ground changes by more than 0x80 (from the code). Seen in
-                                        // RAM on the same type 0x03 and set-up as above (its life not written; the
-                                        // hit took it from 2 to 0), with ZakoCtl.kbMode written ZAKO_DEBUG_KB_SLIDE,
-                                        // value 1 written 35 and value 2 written 20 by hand at load: from the hit's
-                                        // row, 28 VSyncs; put down 101 in y onto the ground on its third row, then
-                                        // 63 in x and 11 in z up to its 15th row, where the slide speed went below
-                                        // 11; back to ZAKO_KB_NONE 14 VSyncs later with its defeat (status 1)
+#define ZAKO_KB_SLIDE 5                 // pushed back along the ground and kept at the ground height, moving
+                                        // Zako.kbSlide >> 3 each update while kbSlide falls by kbSlideDecel, until
+                                        // kbSlide is under 11 or the ground changes by more than 0x80 (from the
+                                        // code). Seen in RAM on the same type 0x03 and set-up as above (its life not
+                                        // written; the hit took it from 2 to 0), with ZakoCtl.kbMode written
+                                        // ZAKO_DEBUG_KB_SLIDE, value 1 written 35 and value 2 written 20 by hand at
+                                        // load: from the hit's row, 28 VSyncs; put down 101 in y onto the ground on
+                                        // its third row (17 in z on that row); by its 15th row, where kbSlide went
+                                        // below 11, 63 in x and 11 in z from its start; back to ZAKO_KB_NONE 14
+                                        // VSyncs later with its defeat (status 1)
 
 // ZakoCtl.kbMode, the ZAKO debug menu's override of the knock-back kind (its row is labelled "dwn,hbk,jmp", but
 // nothing in the menu ties a label to a value: the row prints a number). From the code: Zako_ApplyKnockback_8005242C
 // gives every hit zako ZAKO_KB_AIRBORNE with the menu's value 1 as the speed and value 2 as the angle in degrees for
 // 1, ZAKO_KB_SLIDE with value 1 as the speed and value 2 as the slowing for 2, and the hit's own kind for any other
-// value; Zako_UpdateKnockback_80052A44 adds value 3 instead of the table's gravity while it is 1. Seen in RAM, each
-// written by hand at load in Fossil Field room 0x01 (the type-0x03 set-up of ZAKO_KB_SLIDE above):
+// value (the speed then scaled by the zako's weight, as every knock-back speed is: 35 gave 17 on this type);
+// Zako_UpdateKnockback_80052A44 adds value 3 instead of the table's gravity while it is 1. Seen in RAM, each written
+// by hand at load with its values in Fossil Field room 0x01 (the type-0x03 set-up of ZAKO_KB_SLIDE above):
 #define ZAKO_DEBUG_KB_AIRBORNE 1        // with values 35, 45 and 4 written: ZAKO_KB_AIRBORNE from the hit's row, 44
                                         // VSyncs; up 84 in y, its y speed -24 growing by 4 each update, down 131,
                                         // a bounce up 24; 432 in z; life 2 to 0 by the hit, back to ZAKO_KB_NONE

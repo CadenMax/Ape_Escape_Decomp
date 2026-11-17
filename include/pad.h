@@ -123,8 +123,9 @@ typedef struct Pad {
 // Pad.actionStickMode, named from the debug OPTION MENU's text (bns.009800 Title_DebugOptionMenu_80136F6C): its
 // "%c Action Stick" row toggles the word between 0 and 1 and prints "Objective" for 0 and "Subjective" for any other
 // value. Game_InitSystem_8005CD70 and the memory card screen's two pad set-ups write OBJECTIVE. From the code, its one
-// other reader, Pad_Update_80013254, takes the right stick's side / forward values from the stick turned by the camera
-// and measured against Spike's facing for OBJECTIVE, and from the stick as it is (side = -x, forward = z) otherwise.
+// other reader, Pad_Update_80013254 (when its mode argument has bit 0 set), takes the right stick's side / forward
+// values from the stick turned by the camera and measured against Spike's facing for OBJECTIVE, and from the stick as
+// it is (side = -x, forward = z) otherwise.
 // The menu is never opened in the game (its sub-state is never set), so SUBJECTIVE was not seen at work.
 #define PAD_ACTION_STICK_OBJECTIVE 0
 #define PAD_ACTION_STICK_SUBJECTIVE 1

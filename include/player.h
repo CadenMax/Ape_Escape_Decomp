@@ -233,13 +233,13 @@ extern Player D_800EC2A0_player;
 #define PLAYER_STATE_PRETEND_HOLD 0x32  // held while R3 is held
 #define PLAYER_STATE_PRETEND_END 0x33   // back to 0x11
 #define PLAYER_STATE_TWO_STEP_JUMP 0x35 // the help text's "2-step jump"; 9 -> 0x35 -> 0x36 seen in game
-// TWO_STEP_JUMP_AIR: the 2-step jump's airborne part. From the state table it loops until Spike lands (0x37) or L3 is
-// held (0x15, the hip drop); its one code reader, Player_Update_800607E0's leave-stage path, sets PLAYER_MODE_WARP_OUT
-// in it. Seen in RAM after the leave-stage camera event was started by a call made by hand
-// (CameraScript_Event_8004BA2C(2) in Fossil Field room 0x01), no input, cookies held at 5 by hand: after
-// PLAYER_STATE_LEAVE_STAGE (y -1792 on all its rows), JUMP 5 VSyncs, JUMP_AIR 4, TWO_STEP_JUMP 17 (y -1973 to -2221, y
-// grows down), then this from the next row (-2235) to the record's end, WARP_OUT 2 VSyncs later and y held at -2243
-// (451 above LEAVE_STAGE's) from then on.
+// TWO_STEP_JUMP_AIR: the 2-step jump's airborne part. From the state table's shared list it loops until Spike lands
+// (0x37) or L3 is held (0x15, the hip drop); a held gadget's own list also leaves it on a right-stick input. Its one
+// code reader, Player_Update_800607E0's leave-stage path, sets PLAYER_MODE_WARP_OUT in it. Seen in RAM after the
+// leave-stage camera event was started by a call made by hand (CameraScript_Event_8004BA2C(2) in Fossil Field room
+// 0x01), no input, cookies held at 5 by hand: after PLAYER_STATE_LEAVE_STAGE (y -1792 on all its rows), JUMP 5 VSyncs,
+// JUMP_AIR 4, TWO_STEP_JUMP 17 (y -1973 to -2221, y grows down), then this from the next row (-2235) to the record's
+// end, WARP_OUT 2 VSyncs later and y held at -2243 (451 above LEAVE_STAGE's) from then on.
 #define PLAYER_STATE_TWO_STEP_JUMP_AIR 0x36
 #define PLAYER_STATE_SLIDE_BACKWARD 0x42 // Player_StartSlide_80066900: the slope runs against the facing (speed / 2)
 #define PLAYER_STATE_HIP_DROP_LAND 0x45 // the Hip Drop Attack's landing (PlayerAct_Land)
@@ -387,14 +387,14 @@ extern Player D_800EC2A0_player;
 // Player.stateFlags' low nibble, named from the debug menu's text: the row of the monkeys' sight table
 // (MonParams.sight[8], a sight distance per row) that Spike's state picks. The MON PRM page binds its eight rows
 // labelled TO-MEI, RUN, WALK, SEISHI, HAI+FURI, HAI, FUSE and MARU to sight[0] .. sight[7] in that order (the loop in
-// DebugMenu_SetupMonParams_80043110), and both readers index sight[] with this nibble, so the value k is the row
-// labelled k: Monkey_DetectTarget_800405E4 (RUN's row for the RC car; MARU's row also read on its own, and a target
-// in MARU within range detected without the facing-angle test) and Monkey_TargetNear_800361D4 (only a nibble below
-// WALK, then RUN's row; MARU's row also read, for action 0x33 and as its last test). Written with a class nibble: by
-// the state table, the ridden boats (RUN, class 0: no reader takes class 0), the tanks (WALK, class 0) and the
-// idle-anim player mode (WALK, class 0x10). The HUD's unused debug bar also reads it, as a length ((8 - k) * 32). The
-// same names index fixed rows elsewhere in the monkey code (Monkey_DecideCalm_80037928 the SEISHI and RUN rows,
-// Monkey_Think_800412D0 the MARU row). Only these rows have code sites; nothing was recorded for them.
+// DebugMenu_SetupMonParams_80043110). Monkey_DetectTarget_800405E4 indexes sight[] with this nibble, so the value k is
+// the row labelled k (RUN's row for the RC car; MARU's row also read on its own, and a target in MARU within range
+// detected without the facing-angle and line-of-sight tests); Monkey_TargetNear_800361D4 only tests whether the nibble
+// is below WALK and then reads RUN's row (MARU's row also read, for action 0x33 and as its last test). Written with a
+// class nibble: by the state table, the ridden boats (RUN, class 0: no reader takes class 0), the tanks (WALK, class 0)
+// and the idle-anim player mode (WALK, class 0x10). The HUD's unused debug bar also reads it, as a length ((8 - k) *
+// 32). The same names index fixed rows elsewhere in the monkey code (Monkey_DecideCalm_80037928 the SEISHI and RUN
+// rows, Monkey_Think_800412D0 the MARU row). Only these rows have code sites; nothing was recorded for them.
 #define PLAYER_SIGHT_MASK 0xF
 #define PLAYER_SIGHT_RUN 1
 #define PLAYER_SIGHT_WALK 2

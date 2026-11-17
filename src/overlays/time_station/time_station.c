@@ -19,8 +19,9 @@
 typedef struct {
     u8 pad0[0x100];
     s32 freezeFlags;                    // 0x8100 Game.freezeFlags (FREEZE_*): each pad below writes FREEZE_MONKEYS |
-                                        //        FREEZE_ZAKO right after Player_SetMode's 0xE, so the room objects
-                                        //        and mechanisms run on during the fade (from the code)
+                                        //        FREEZE_ZAKO right after Player_SetMode(PLAYER_MODE_LOCK_FREEZE)
+                                        //        wrote those two and FREEZE_ROOM_OBJS, so the room objects and
+                                        //        mechanisms keep running (from the code)
     u8 pad104[0x2A];
     u16 room;                           // 0x812E
     u16 pad130;

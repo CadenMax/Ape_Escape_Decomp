@@ -246,13 +246,13 @@ typedef struct CameraActor {
 // camera hold, cookies held at 5 by hand. The follow, look and radar cameras read 238, 223, 173, 51 or 255 there. ORBIT
 // and GLIDE from the code (Camera_MoveScripted_8004CA90 is the only reader; it returns while the camera's timer is 0,
 // and with a motion hook set it calls the hook instead of reading the mode): ORBIT (script op 19) puts the eye on a
-// circle round the aim point, the angle stepping by orbitSpeed and dist and the eye's y changing by vel's x and y on
+// circle round the aim point, the angle stepping by orbitSpeed, dist changing by vel's x and the eye's y by vel's y on
 // each update; GLIDE (op 18) adds vel, a speed along the unit eye-to-aim direction taken at the op, to the eye on each
 // update. GLIDE also seen in RAM: the leave-stage camera script, started in Fossil Field room 0x01 by a call made by
-// hand (CameraScript_Event_8004BA2C(2), the call an exit's script makes), cookies held at 5 by hand, read it for 28
-// VSyncs, then 3 to the record's end; the eye moved in both (what moved it not told apart: the motion hook was not
-// read). 0, 1 and 3 have no case there (the switch leaves the eye where it is) and stay numbers, as does 2 (the eye set
-// to the aim point, as the look-at is).
+// hand (CameraScript_Event_8004BA2C(2), the call a camera script's op 22 with 2 makes), cookies held at 5 by hand,
+// read it for 28 VSyncs, then 3 to the record's end; the view's eye (read in one of the two records) moved in both
+// modes (what moved it not told apart: the motion hook was not read). 0, 1 and 3 have no case there (the switch leaves
+// the eye where it is) and stay numbers, as does 2 (the eye set to the aim point, as the look-at is).
 #define CAMERA_SCRIPT_MODE_QUARTER_FOLLOW 8 // Urban City room 0x36's zones 2 and 3 (Spike placed by hand in one,
                                             // the stick held in both): the view's eye moved about a quarter of
                                             // Spike's x / z movement (40 of 151 and 243 of 967; 236 of 970 and 144
