@@ -218,6 +218,12 @@ typedef struct GalaxyPointer {
     } powerUp;              // 0x8 state 3: the power-up's projected screen position (+2 in y)
 } GalaxyPointer;
 
+// GalaxyPointer.state 0, from the code: GalaxyMonkey_HowToDrawLabels_8013D228 draws the pointer (three line loops round
+// its position) only when the state is not HIDDEN; the move / shoot labels and their lines are drawn either way (while
+// the game frame is at most 0x680). HowToMovePointer writes HIDDEN for a state-0 call and when state 3's power-up slot
+// is empty. States 1-3 stay numbers (each only the target it steps toward).
+#define GALAXY_POINTER_HIDDEN 0
+
 // D_8013FD98_gameOverState (GalaxyMonkey_GameOver_8013E754), 8 bytes.
 typedef struct GalaxyGameOver {
     s16 timer;              // 0x0 frames since game over: "GAME OVER" slides in

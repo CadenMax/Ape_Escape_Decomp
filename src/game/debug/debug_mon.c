@@ -36,20 +36,29 @@ extern u8 D_800F459C_totalMonkeys[];
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 DebugMenuItem D_800AED00_monCountMenuItems[3] = {
-    { 0xC005, 0, (u8 *)"total monkeys :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"alive monkeys :", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"total monkeys :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"alive monkeys :", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
 };
 DebugMenuItem D_800AED6C_monParamMenuItems[20] = {
-    { 0xC005, 0, (u8 *)"Param ID:", 0, 0, 0, 0, 0, 0, 0 }, { 1, 0, (u8 *)"~~~~~~~~~", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"TO-MEI  :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"RUN     :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"WALK    :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"SEISHI  :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"HAI+FURI:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"HAI     :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"FUSE    :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"MARU    :", 0, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, (u8 *)"~~~~~~~~~", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"Speed1  :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"Speed2  :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"Mgun    :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"Missile :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"Banana  :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"Stone   :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"Coconut :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"Scratch :", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Param ID:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_LABEL, 0, (u8 *)"~~~~~~~~~", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"TO-MEI  :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"RUN     :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"WALK    :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"SEISHI  :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"HAI+FURI:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"HAI     :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"FUSE    :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"MARU    :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_LABEL, 0, (u8 *)"~~~~~~~~~", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Speed1  :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Speed2  :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Mgun    :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Missile :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Banana  :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Stone   :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Coconut :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Scratch :", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
 };
 
 // Declared as `DebugMenuMain D_800B00EC_debugMenuMain` (debug.h declares `DebugMenuItem D_800B00EC_debugMenuMain[10]`): the shipped

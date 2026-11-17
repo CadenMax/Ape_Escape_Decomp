@@ -42,8 +42,8 @@ typedef struct {
     DebugMenuItem *items;
     s16 w;
     s16 h;
-    u8 mode;                            // 0 skipped, 1 has a selectable row and takes input, 2 no selectable row (display only)
-    u8 drawState;                       // 2 = draw the background and border next pass, then 1; while nonzero the window rect (openH rows) is copied in VRAM from the drawing area to the display area (SetDrawMove) and the row names redrawn; 0 once openH reaches h; an item callback returning 1 sets it back to 1
+    u8 mode;                            // DEBUG_WIN_INPUT / _DISPLAY; 0 skipped (nothing in the file writes 0)
+    u8 drawState;                       // DEBUG_WIN_DRAW_*
     s8 itemCount;                       // rows up to the 0-flag terminator
     s8 cursor;                          // selected row index, -1 if none is selectable
     u16 frame;                          // counts up every pass, drives the animations
@@ -62,6 +62,26 @@ typedef struct {
     s32 shownValue;                     // the number a 0x2006 row prints; copied from items[0].initValue (on open) or items[cursor].initValue (d-pad repeat) of the window whose linkedWindow is this one
 } Win;
 
+// Win.mode, from the code, and seen in RAM in the running game with DebugMenu_Open_8005C9D4 called by hand during play
+// (nothing calls it in the retail game): DebugMenu_AddWindow_8007D338 writes INPUT when the window has a
+// DEBUG_ITEM_SELECTABLE row (its cursor starts on the first, and the window takes the focus) and DISPLAY when it has
+// none; DebugMenu_Run_8007D590 reads the d-pad and the buttons and draws the cursor only for an INPUT window, and only
+// when it has redraw set or is the focused window with drawState DONE (mode and drawState read as one halfword, 1).
+// Seen: the main window and the KAKERU window read INPUT, the PAUSE window and the number window DISPLAY, each from the
+// first row after its window was added.
+#define DEBUG_WIN_INPUT 1
+#define DEBUG_WIN_DISPLAY 2
+
+// Win.drawState, from the code: AddWindow writes FRAME; Run's next pass draws the background and border and writes
+// ROWS; while not DONE each pass copies the opened part of the window (openH rows) from the drawing area to the display
+// area and redraws the row names; DONE once openH reaches h (it grows by openSpeed each pass), and an item callback
+// that returns 1 sets ROWS again. Seen in RAM: ROWS on the first rows after each window was added (6 VSyncs for the
+// main window, 2 for the PAUSE window, 5 for the KAKERU window, 2 for the number window), then DONE; FRAME never on a
+// row (it lasts from the add to the next pass).
+#define DEBUG_WIN_DRAW_DONE 0
+#define DEBUG_WIN_DRAW_ROWS 1
+#define DEBUG_WIN_DRAW_FRAME 2
+
 // ---- Values and items ----------------------------------------------------
 
 // Data only this file uses. A definition here is placed at its original address; what is still extern
@@ -73,7 +93,10 @@ Win D_800F5330_debugWindows[6];
 s8 D_800A6194_strFmtColour3SNl[] = "`3%s\n";
 s8 D_800A619C_strFmtSNl[] = "%s\n";
 s8 D_800A61A0_strFmtS5DNl[] = "%s%5d\n";
-DebugMenuItem D_800B22B0_linkedWindowItems[2] = { { 0x2006, 0, (u8 *)"", 0, 0, 0, 0, 0, 0, 0 }, { 0 } };
+DebugMenuItem D_800B22B0_linkedWindowItems[2] = {
+    { DEBUG_ITEM_LINKED_NUMBER, 0, (u8 *)"", 0, 0, 0, 0, 0, 0, 0 },
+    { 0 },
+};
 extern s32 D_800F4D10_itemModel2[];
 
 void DebugMenu_Reset_8007D150(void) {
@@ -180,8 +203,8 @@ s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def) {
 
     win = &D_800F5330_debugWindows[D_800BF020_debugWindowCount];
     *(MenuWindowDef *)win = *def;
-    win->mode = 1;
-    win->drawState = 2;
+    win->mode = DEBUG_WIN_INPUT;
+    win->drawState = DEBUG_WIN_DRAW_FRAME;
     win->textX = 0x11;
     win->textY = 0xF;
     win->linkedWindow = -1;
@@ -195,7 +218,7 @@ s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def) {
     while (item->flags != 0) {
         w = DebugMenu_TextLen_8007D30C(item->name);
 
-        if (item->flags & 0x6000) {
+        if (item->flags & DEBUG_ITEM_NUMBER_MASK) {
             w += 5;
         }
 
@@ -203,7 +226,7 @@ s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def) {
             max = w;
         }
 
-        if (win->cursor == -1 && (item->flags & 0x8000)) {
+        if (win->cursor == -1 && (item->flags & DEBUG_ITEM_SELECTABLE)) {
             win->cursor = win->itemCount;
         }
 
@@ -212,7 +235,7 @@ s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def) {
     }
 
     if (win->cursor == -1) {
-        win->mode = 2;
+        win->mode = DEBUG_WIN_DISPLAY;
     } else {
         win->textX += 0x12;
         D_800BF022_debugFocusWindow = D_800BF020_debugWindowCount;
@@ -244,8 +267,8 @@ s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def) {
 // (D_800BF020_debugWindowCount). Then it runs its own loop until Cross or Select,
 // a transition 7 request, or a confirm on a row with no action:
 // items {flags, name, value, callback, min, max, initValue, step, type} are edited with
-// the d-pad; flags 0x8002 / 0x8003 open a sub-window (0x8003 also a value window),
-// 0x8004 ("RESET") starts exit reason 7.
+// the d-pad; DEBUG_ITEM_SUBWINDOW / _SUBWINDOW_LINKED open a sub-window (the second also a number window),
+// DEBUG_ITEM_RESET ("RESET") starts exit reason 7.
 void DebugMenu_Run_8007D590(void) {
     s32 st;
     Win *win;
@@ -312,11 +335,11 @@ void DebugMenu_Run_8007D590(void) {
                 win->age = 0xFFFE;
             }
 
-            if (win->drawState == 2) {
+            if (win->drawState == DEBUG_WIN_DRAW_FRAME) {
                 s32 y;
                 s32 tp;
                 s32 cl;
-                win->drawState = 1;
+                win->drawState = DEBUG_WIN_DRAW_ROWS;
                 r.x = 0;
                 r.y = 0;
                 r.w = 0x180;
@@ -430,7 +453,7 @@ void DebugMenu_Run_8007D590(void) {
                 }
             }
 
-            if (win->redraw == 0 && i != D_800BF022_debugFocusWindow && win->drawState == 0 &&
+            if (win->redraw == 0 && i != D_800BF022_debugFocusWindow && win->drawState == DEBUG_WIN_DRAW_DONE &&
                 win->age >= 0x15) {
                 continue;
             }
@@ -464,7 +487,7 @@ void DebugMenu_Run_8007D590(void) {
                 win->openH = win->h;
             }
 
-            if (win->drawState != 0) {
+            if (win->drawState != DEBUG_WIN_DRAW_DONE) {
                 r.x = win->x;
                 r.y = win->y + cy;
                 r.w = win->w;
@@ -477,7 +500,7 @@ void DebugMenu_Run_8007D590(void) {
                     DebugText_SetPos_8008C4A0(win->x + win->textX,
                                   win->y + (win->textY + j * 10) * win->openH / win->h);
 
-                    if (win->items[j].value == 0 && (win->items[j].flags & 0x8000)) {
+                    if (win->items[j].value == 0 && (win->items[j].flags & DEBUG_ITEM_SELECTABLE)) {
                         DebugText_Printf_8008C7D0(D_800A6194_strFmtColour3SNl, win->items[j].name);
                     } else {
                         DebugText_Printf_8008C7D0(D_800A619C_strFmtSNl, win->items[j].name);
@@ -486,7 +509,7 @@ void DebugMenu_Run_8007D590(void) {
             }
 
             if (win->openH == win->h) {
-                win->drawState = 0;
+                win->drawState = DEBUG_WIN_DRAW_DONE;
             }
 
             {
@@ -506,7 +529,7 @@ void DebugMenu_Run_8007D590(void) {
                 SP->y0 = win->y + b;
                 SP->w = 0x12;
                 SP->h = 0x12;
-                SP->u0 = (win->age < 0x15 && win->drawState == 0) ? (win->frame & 3) * 24 : 0;
+                SP->u0 = (win->age < 0x15 && win->drawState == DEBUG_WIN_DRAW_DONE) ? (win->frame & 3) * 24 : 0;
                 SP->v0 = 0xA8;
                 SP->clut = 0x7D2C;
                 ADDP(0xFF6);
@@ -538,16 +561,16 @@ void DebugMenu_Run_8007D590(void) {
                 DebugText_SetPos_8008C4A0(win->x + win->textX, win->y + win->textY + j * 10);
 
                 switch (it->flags) {
-                case 0xC005:
-                case 0xC008:
+                case DEBUG_ITEM_VALUE:
+                case DEBUG_ITEM_VALUE_CALL:
                     DebugText_Printf_8008C7D0(D_800A61A0_strFmtS5DNl, it->name,
                                   DebugMenu_ReadValue_8007D178(it->value, it->type));
                     break;
-                case 0x2006:
+                case DEBUG_ITEM_LINKED_NUMBER:
                     DebugText_Printf_8008C7D0(D_800A61A0_strFmtS5DNl, it->name, win->shownValue);
                     break;
                 default:
-                    if (it->value == 0 && (it->flags & 0x8000)) {
+                    if (it->value == 0 && (it->flags & DEBUG_ITEM_SELECTABLE)) {
                         DebugText_Printf_8008C7D0(D_800A6194_strFmtColour3SNl, it->name);
                     } else {
                         DebugText_Printf_8008C7D0(D_800A619C_strFmtSNl, it->name);
@@ -556,11 +579,11 @@ void DebugMenu_Run_8007D590(void) {
                 }
             }
 
-            if (win->drawState == 0) {
+            if (win->drawState == DEBUG_WIN_DRAW_DONE) {
                 win->redraw = 0;
             }
 
-            if (win->mode != 1) {
+            if (win->mode != DEBUG_WIN_INPUT) {
                 continue;
             }
 
@@ -582,16 +605,17 @@ void DebugMenu_Run_8007D590(void) {
                         if (--win->cursor < 0) {
                             win->cursor += win->itemCount;
                         }
-                    } while (!(win->items[win->cursor].flags & 0x8000));
+                    } while (!(win->items[win->cursor].flags & DEBUG_ITEM_SELECTABLE));
                 } else if (b & PAD_DOWN) {
                     st = win->itemCount;
                     do {
                         if (st < ++win->cursor) {
                             win->cursor = 0;
                         }
-                    } while (!(win->items[win->cursor].flags & 0x8000));
+                    } while (!(win->items[win->cursor].flags & DEBUG_ITEM_SELECTABLE));
                 } else if (b & (PAD_RIGHT | PAD_LEFT)) {
-                    if (win->items[win->cursor].flags == 0xC005 || win->items[win->cursor].flags == 0xC008) {
+                    if (win->items[win->cursor].flags == DEBUG_ITEM_VALUE ||
+                        win->items[win->cursor].flags == DEBUG_ITEM_VALUE_CALL) {
                         st = win->items[win->cursor].step;
 
                         if (b & PAD_R1) {
@@ -614,10 +638,10 @@ void DebugMenu_Run_8007D590(void) {
                         DebugMenu_WriteValue_8007D1E8(win->items[win->cursor].value, v,
                                       win->items[win->cursor].type);
 
-                        if (win->items[win->cursor].flags != 0xC008) {
+                        if (win->items[win->cursor].flags != DEBUG_ITEM_VALUE_CALL) {
                             if (win->items[win->cursor].cb(v) == 1) {
                                 win->redraw = 1;
-                                win->drawState = 1;
+                                win->drawState = DEBUG_WIN_DRAW_ROWS;
                             }
                         }
                     }
@@ -637,17 +661,17 @@ void DebugMenu_Run_8007D590(void) {
 
             if (D_800E53E0_pad.changed & D_800E53E0_pad.held & (PAD_CIRCLE | PAD_SQUARE | PAD_START)) {
                 switch (win->items[win->cursor].flags) {
-                case 0x8004:
+                case DEBUG_ITEM_RESET:
                     Game_Transition_8005D130(TRANSITION_LEVEL_SELECT, D_800EC410_game.room, D_800EC410_game.entrance);
                     Sound_PlaySE_800878D0(3);
                     break;
-                case 0x8007:
-                case 0xC008:
+                case DEBUG_ITEM_CALL:
+                case DEBUG_ITEM_VALUE_CALL:
                     if (win->items[win->cursor].cb != 0) {
                         DebugMenuItem *p = &win->items[win->cursor];
                         if (win->items[win->cursor].cb(DebugMenu_ReadValue_8007D178(p->value, p->type)) == 1) {
                             win->redraw = 1;
-                            win->drawState = 1;
+                            win->drawState = DEBUG_WIN_DRAW_ROWS;
                         }
 
                         if (!(D_800E53E0_pad.held & PAD_SQUARE)) {
@@ -655,8 +679,8 @@ void DebugMenu_Run_8007D590(void) {
                         }
                     }
                     break;
-                case 0x8002:
-                case 0x8003:
+                case DEBUG_ITEM_SUBWINDOW:
+                case DEBUG_ITEM_SUBWINDOW_LINKED:
                     if (win->items[win->cursor].value == 0) {
                         Sound_PlaySE_800878D0(0x24);
                         Sound_PlaySE_800878D0(0x21);
@@ -668,7 +692,7 @@ void DebugMenu_Run_8007D590(void) {
                         h.items = win->items[win->cursor].value;
                         n = DebugMenu_AddWindow_8007D338(&h);
 
-                        if (win->items[win->cursor].flags == 0x8003) {
+                        if (win->items[win->cursor].flags == DEBUG_ITEM_SUBWINDOW_LINKED) {
                             h.x = win->x + 4;
                             h.y = win->y + win->h + 8;
                             h.items = D_800B22B0_linkedWindowItems;

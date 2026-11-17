@@ -543,7 +543,7 @@ s32 RoomModel_RotateByDir_80091CE4(s16 dir, s16 idx, s16 angle) {
         return 0;
     }
 
-    if ((D_800B4E24_roomModels[idx].model->flags & 0xF) != ROOMMODEL_TYPE_OWN_MATRIX) {
+    if ((D_800B4E24_roomModels[idx].model->flags & ROOMMODEL_MATRIX_TYPE_MASK) != ROOMMODEL_TYPE_OWN_MATRIX) {
         return 0;
     }
 

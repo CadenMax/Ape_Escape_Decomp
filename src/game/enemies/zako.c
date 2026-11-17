@@ -772,7 +772,7 @@ void Zako_DrawModel_80051AC4(s32 *ot, s32 *verts, BoundModel *obj, s32 tint) {
 
     sp->unk3C6 = 0;
     sp->clutOffset = 0;
-    sp->emitFlags = 2;
+    sp->emitFlags = EMIT_FLAG_NO_SUBDIV;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
     Model_EmitPrims_800180D8(ot, temp, verts);

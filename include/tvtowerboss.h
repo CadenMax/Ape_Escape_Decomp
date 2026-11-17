@@ -284,11 +284,10 @@ extern void TVTower_Boss_Start_80140760(void);
 // arrival (from the code dives come only below 5 hp), the Stun Club put in Spike's hand by a RAM write, and he was
 // placed by hand 1,400 in front of the landed boss, or 150 from a flying drone, with his facing written and a swing
 // pressed (41 times, 34 swings started). Spike was knocked down three times in each run, while missiles or drones flew;
-// what hit him was not told apart. In the run with no swings he also went into player state 0x80 and then 0x81 with
-// no input, the second to the record's end; what set them was not told apart. 4 (40 VSyncs before the takeoff, from
-// the code waiting for its animation) and 11 (12 VSyncs before the hover, x and z unchanged; its turn is from the code)
-// stay numbers, and so do 21-22 (not reached). Moves are given from where the state's own updates took the machine:
-// the move of the update that ends a state shows on the next state's first row.
+// what hit him was not told apart. In the run with no swings he also went into player state 0x80 and then 0x81 with no
+// input, the second to the record's end; what set them was not told apart. 4, 11, 21 and 22 are named in the block
+// after this one. Moves are given from where the state's own updates took the machine: the move of the update that ends
+// a state shows on the next state's first row.
 #define TVBOSS_STATE_LANDED 0x00        // on the deck at (0, -4096, 5120): 20-21 VSyncs as the fight starts (then
                                         // TVBOSS_STATE_TAKEOFF) and 160 after TVBOSS_STATE_DESCEND (then
                                         // TVBOSS_STATE_GROUND_ATTACK); the machine at the far end of the deck
@@ -319,6 +318,31 @@ extern void TVTower_Boss_Start_80140760(void);
                                         // written by hand), pushed 999 in +z and up 192 from where it stood (seen
                                         // in RAM); an orange-white flash at its front, then a large pink-white
                                         // burst with the machine tilted (seen in game); then TVBOSS_STATE_TAKEOFF
+
+// Four more TVBossActor.state values. TAKEOFF_WAIT, from the code: set when TVBOSS_STATE_EXPOSED's timer runs out, it
+// starts animation 7 and calls the takeoff when that animation ends; seen in RAM in the no-swing run above: 40 VSyncs
+// with animation 7 from its first row, then TVBOSS_STATE_TAKEOFF with animation 5. The other three were seen in RAM in
+// a third run with the same start (story byte, placements, cookies held at 5, camera not held) in which the boss's hp
+// was written 1 by hand 20 VSyncs after arrival (a defeat set up by hand), the Stun Club put in Spike's hand by a RAM
+// write, and, while the boss read TVBOSS_STATE_EXPOSED, Spike placed by hand 1,400 in front of it with his facing
+// written and a swing pressed every 30 VSyncs; the fifth swing's hit took its hp to 0. Before the first placement he
+// was in player state 0x80 for 242 VSyncs with no input, to the row of that placement (what set it not told apart); no
+// other hurt, fall or death in that run. DIVE_TURN (seen in RAM in that run and in a fourth with the same setup that
+// ended before its first swing ran, where Spike was in 0x80 for 56 VSyncs with no input and then hurt, cause not told
+// apart): 12 VSyncs in each between TVBOSS_STATE_DIVE_APPROACH and TVBOSS_STATE_DIVE_HOVER, x and z unchanged, rising
+// 14 per update (70 in all), its facing (x, z) turning toward +z, Spike's side, from (2148, 3494) to (122, 4098) in one
+// run and from (-2217, 3470) to (-626, 4070) in the other, its turn flag set until the last update. DEFEAT_FLY: after
+// TVBOSS_STATE_HIT at hp 0, 404 VSyncs: up 1,472 in y (to -5760, reached 120 VSyncs in) and from z 6119 to 1110 in -z
+// toward (0, -5760, 1024), with x 0 throughout (the machine high over the deck in the shots 1, 97 and 337 VSyncs into
+// it, seen in game; out of frame in the one at 217). DEFEAT_FALL: 36 VSyncs: down 1,664 in y onto the deck in 20, up
+// 280 again and back down, its pitch and roll turning each update; on that second landing (from the code its second;
+// its move shows on the next state's first row) TVBOSS_STATE_EXPLODE (the machine lower and more tilted in each shot,
+// lying tilted on the deck at the end, seen in game; the screen orange-white in the shots that follow). y grows
+// downward.
+#define TVBOSS_STATE_TAKEOFF_WAIT 0x04
+#define TVBOSS_STATE_DIVE_TURN 0x0B
+#define TVBOSS_STATE_DEFEAT_FLY 0x15
+#define TVBOSS_STATE_DEFEAT_FALL 0x16
 
 // TVBossDrone.state, seen in the same run (the drones' attack came twice; each time all four came out): drone 0 left
 // TVBOSS_DRONE_APPEARING on the next row, drones 1-3 after 61 / 121 / 181 VSyncs (their delays, from the code).

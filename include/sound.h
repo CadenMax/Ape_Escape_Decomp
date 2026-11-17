@@ -344,8 +344,23 @@ typedef struct SndTone {
     u8 pan;                 // 0x0C 0x40 = centre (Snd_CalcPan_8009E864)
     u8 bendRange;           // 0x0D SndVoice.bendRange
     u8 vibWave;             // 0x0E SndVoice.vibWave
-    u8 flags;               // 0x0F 0x01 sustain, 0x02 noise, 0x10 program bend range, 0x20 vibrato, 0x40 program vibrato wave, 0x80 reverb
+    u8 flags;               // 0x0F SNDTONE_*
 } SndTone;
+
+// SndTone.flags, from the code: read only by the note-on handlers (Snd_EvNoteOn and Snd_EvSENoteOn, the same in the
+// main EXE, MINI1 and MINI2), each bit with one meaning there. SUSTAIN: the voice waits for a note off
+// (SndVoice.sustain 1, released 0); without it the voice is marked released at once, free to be stolen. NOISE (SE note
+// on only): the voice plays the SPU noise source, its clock from the tone's root byte; without it the voice's noise bit
+// is cleared. PROG_BEND_RANGE: the pitch bend range comes from the program (byte 4) instead of the tone. VIBRATO:
+// vibrato on (a music note also needs the channel's modulation; an SE note gets depth 0x7F); PROG_VIB_WAVE: its wave
+// from the program (byte 5) instead of the tone. REVERB: the voice's reverb bit is set (an SE note that asks for reverb
+// itself gets it either way); without it cleared.
+#define SNDTONE_SUSTAIN 0x01
+#define SNDTONE_NOISE 0x02
+#define SNDTONE_PROG_BEND_RANGE 0x10
+#define SNDTONE_VIBRATO 0x20
+#define SNDTONE_PROG_VIB_WAVE 0x40
+#define SNDTONE_REVERB 0x80
 
 // Game-side sound state, main D_800BF730_sound (0x18 bytes). Aliases inside it:
 // D_800BF732_soundBgmBank = bank[1], D_800BF734_soundStageBank = bank[2].

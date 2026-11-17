@@ -67,7 +67,7 @@ extern s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def);
 RECT D_800A5820_resetClearRect = { 0, 0, 384, 512 };
 u8 D_800AFC40_strDemo[] = "\023\024\034\036";
 s32 D_800B9870_frameTime;
-DebugMenuItem D_800B0254_debugMenuPause[2] = { { 1, 0, (u8 *)"PAUSE", 0, 0, 0, 0, 0, 0, 0 }, { 0 } };
+DebugMenuItem D_800B0254_debugMenuPause[2] = { { DEBUG_ITEM_LABEL, 0, (u8 *)"PAUSE", 0, 0, 0, 0, 0, 0, 0 }, { 0 } };
 s16 D_800B029C_soundTestId[1] = { 0 };
 extern void *D_800B01A8_debugMenuSoundValue; // the SOUND row's value in D_800B00EC_debugMenuMain
 extern u32 D_800F46D8_monColor;
@@ -77,25 +77,44 @@ extern u8 D_800F46DC_colTest[6];
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 DebugMenuItem D_800AFC48_monColorItems[5] = {
-    { 0xC005, 0, (u8 *)"R:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"G:", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"B:", 0, 0, 0, 0, 0, 0, 0 }, { 1, 0, (u8 *)" ", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"R:", 0, 0, 0, 0, 0, 0, 0 }, { DEBUG_ITEM_VALUE, 0, (u8 *)"G:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"B:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_LABEL, 0, (u8 *)" ", 0, 0, 0, 0, 0, 0, 0 },
+    { 0 },
 };
 DebugMenuItem D_800AFCFC_kakeruMenuItems[19] = {
-    { 0xC005, 0, (u8 *)"VRSN.:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"GRAVT:", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"JUMP1:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"JUMP2:", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"JUMP3:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"JUMP4:", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"FLY_T:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"TOBIM:", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"JUMPM:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"RUNSP:", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"JUSP1:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"JUSP2:", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"JUSP3:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"TOBUP:", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"TOBJP:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"TOBNP:", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"TOBDM:", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"TOBLT:", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"VRSN.:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"GRAVT:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"JUMP1:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"JUMP2:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"JUMP3:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"JUMP4:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"FLY_T:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"TOBIM:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"JUMPM:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"RUNSP:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"JUSP1:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"JUSP2:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"JUSP3:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"TOBUP:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"TOBJP:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"TOBNP:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"TOBDM:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"TOBLT:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0 },
 };
-DebugMenuItem D_800AFFA8_soundMenuItems[2] = { { 0xC008, 0, (u8 *)"TEST:", 0, 0, 0, 0, 0, 0, 0 }, { 0 } };
+DebugMenuItem D_800AFFA8_soundMenuItems[2] = {
+    { DEBUG_ITEM_VALUE_CALL, 0, (u8 *)"TEST:", 0, 0, 0, 0, 0, 0, 0 },
+    { 0 },
+};
 DebugMenuItem D_800AFFF0_colTestMenuItems[7] = {
-    { 0xC005, 0, (u8 *)"TYPE :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"LEVEL:", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"SPEC :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"DOWN :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"HBAK :", 0, 0, 0, 0, 0, 0, 0 }, { 0xC005, 0, (u8 *)"RAD  :", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"TYPE :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"LEVEL:", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"SPEC :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"DOWN :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"HBAK :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"RAD  :", 0, 0, 0, 0, 0, 0, 0 },
+    { 0 },
 };
 
 
@@ -556,13 +575,15 @@ void DebugMenu_SetupColTest_8005CCFC(void) {
     }
 }
 DebugMenuItem D_800B00EC_debugMenuMain[10] = {
-    { 0x8003, 0, (u8 *)"KAKERU", D_800AFCFC_kakeruMenuItems, 0, 0, 0, 0, 0, 0 },
-    { 0x8003, 0, (u8 *)"MON xN", D_800AED00_monCountMenuItems, 0, 0, 0, 0, 0, 0 },
-    { 0x8003, 0, (u8 *)"MON PRM", D_800AED6C_monParamMenuItems, 0, 0, 0, 0, 0, 0 },
-    { 0x8003, 0, (u8 *)"MON COL", D_800AFC48_monColorItems, 0, 0, 0, 0, 0, 0 },
-    { 0x8003, 0, (u8 *)"ZAKO", D_800AF670_zakoMenuItems, 0, 0, 0, 0, 0, 0 },
-    { 0x8003, 0, (u8 *)"SOUND", D_800AFFA8_soundMenuItems, 0, 0, 0, 0, 0, 0 },
-    { 0x8003, 0, (u8 *)"COLTEST", D_800AFFF0_colTestMenuItems, 0, 0, 0, 0, 0, 0 },
-    { 1, 0, (u8 *)"~~~~~~", 0, 0, 0, 0, 0, 0, 0 }, { 0x8004, 0, (u8 *)"`1RESET", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+    { DEBUG_ITEM_SUBWINDOW_LINKED, 0, (u8 *)"KAKERU", D_800AFCFC_kakeruMenuItems, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_SUBWINDOW_LINKED, 0, (u8 *)"MON xN", D_800AED00_monCountMenuItems, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_SUBWINDOW_LINKED, 0, (u8 *)"MON PRM", D_800AED6C_monParamMenuItems, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_SUBWINDOW_LINKED, 0, (u8 *)"MON COL", D_800AFC48_monColorItems, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_SUBWINDOW_LINKED, 0, (u8 *)"ZAKO", D_800AF670_zakoMenuItems, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_SUBWINDOW_LINKED, 0, (u8 *)"SOUND", D_800AFFA8_soundMenuItems, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_SUBWINDOW_LINKED, 0, (u8 *)"COLTEST", D_800AFFF0_colTestMenuItems, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_LABEL, 0, (u8 *)"~~~~~~", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_RESET, 0, (u8 *)"`1RESET", 0, 0, 0, 0, 0, 0, 0 },
+    { 0 },
 };
 

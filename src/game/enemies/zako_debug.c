@@ -57,20 +57,22 @@ char D_800A53E8_strFmtD[] = "%d";
 
 // Data other files use too (declared in their headers), defined in the file that owns it.
 DebugMenuItem D_800AF670_zakoMenuItems[17] = {
-    { 0xC005, 0, (u8 *)"Mask        :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"AreaDisp    :", 0, 0, 0, 0, 0, 0, 0 }, { 1, 0, (u8 *)"~~~~~~", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"Walk  spd   :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"Chase spd   :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"Search len  :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"Homing      :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"Life        :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"Size(1/10)  :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"time        :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"Weight   5+ :", 0, 0, 0, 0, 0, 0, 0 }, { 1, 0, (u8 *)"~~~~~~", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"dwn,hbk,jmp :", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"value 1 (+v):", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"value 2 (-v):", 0, 0, 0, 0, 0, 0, 0 },
-    { 0xC005, 0, (u8 *)"value 3(act):", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Mask        :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"AreaDisp    :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_LABEL, 0, (u8 *)"~~~~~~", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Walk  spd   :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Chase spd   :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Search len  :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Homing      :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Life        :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Size(1/10)  :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"time        :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"Weight   5+ :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_LABEL, 0, (u8 *)"~~~~~~", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"dwn,hbk,jmp :", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"value 1 (+v):", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"value 2 (-v):", 0, 0, 0, 0, 0, 0, 0 },
+    { DEBUG_ITEM_VALUE, 0, (u8 *)"value 3(act):", 0, 0, 0, 0, 0, 0, 0 }, { 0 },
 };
 
 

@@ -291,7 +291,7 @@ void FinalGet_DrawModelTinted_8013D0A0(s32 *ot, s32 *out, BoundModel *actor, s32
 
     sp->uvOffset = 0;
     sp->clutOffset = 0;
-    sp->emitFlags = 6;
+    sp->emitFlags = EMIT_FLAG_NO_SUBDIV | EMIT_FLAG_NO_FOG_BLEND;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
     Model_EmitPrims_800180D8(ot, model, out);

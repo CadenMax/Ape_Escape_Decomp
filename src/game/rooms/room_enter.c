@@ -429,7 +429,7 @@ s32 Room_SetupModels_8003246C(void) {
         y = D_800B4E24_roomModels[i].posY = D_800EC410_game.modelPlacements[i].y;
         z = D_800B4E24_roomModels[i].posZ = D_800EC410_game.modelPlacements[i].z;
 
-        switch (D_800B4E24_roomModels[i].model->flags & 0xFF) {
+        switch (D_800B4E24_roomModels[i].model->flags & ROOMMODEL_TYPE_MASK) {
         case 4:
         case 5:
             D_800B4E24_roomModels[i].areaMask = -1;
@@ -439,7 +439,7 @@ s32 Room_SetupModels_8003246C(void) {
             break;
         }
 
-        if ((D_800B4E24_roomModels[i].model->flags & 0xF) != ROOMMODEL_TYPE_OWN_MATRIX) {
+        if ((D_800B4E24_roomModels[i].model->flags & ROOMMODEL_MATRIX_TYPE_MASK) != ROOMMODEL_TYPE_OWN_MATRIX) {
             D_800B4E24_roomModels[i].rotOrMtx = D_800EC410_game.modelPlacements[i].rot;
         } else {
             D_800B4E24_roomModels[i].rotOrMtx = (s32)&D_800E79C0_roomModelMats[cnt];

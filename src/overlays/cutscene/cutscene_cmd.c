@@ -254,7 +254,7 @@ void Cutscene_CmdDrawBonedScaled_80137FE4(CutCmdHead *cmd, void *args) {
     Cutscene_SetBoneMatrices_801397B8(args, (SetBoneMatricesArg1 *)obj, 1);
     D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = 0;
-    D_8013C5C8_drawParams.emitFlags = 2;
+    D_8013C5C8_drawParams.emitFlags = EMIT_FLAG_NO_SUBDIV;
     D_8013C5C8_drawParams.unk6 = 0;
     Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)obj, (struct UnkBA20Arg3 *)&D_8013C5C8_drawParams);
 }
@@ -317,7 +317,7 @@ void Cutscene_CmdDrawBoned_801382D4(CutCmdHead *cmd, s32 args) {
     Cutscene_SetBoneMatrices_801397B8((s16 *)args, (SetBoneMatricesArg1 *)obj, 0);
     D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = 0;
-    D_8013C5C8_drawParams.emitFlags = 2;
+    D_8013C5C8_drawParams.emitFlags = EMIT_FLAG_NO_SUBDIV;
     D_8013C5C8_drawParams.unk6 = 0;
     Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)obj, (struct UnkBA20Arg3 *)&D_8013C5C8_drawParams);
 }
@@ -390,7 +390,7 @@ void Cutscene_CmdDrawBonedMatrix_8013864C(CutCmdHead *cmd, void *args) {
     Cutscene_ComposeBoneMatrices_80139888(args, (SetBoneMatricesArg1 *)obj);
     D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = 0;
-    D_8013C5C8_drawParams.emitFlags = 2;
+    D_8013C5C8_drawParams.emitFlags = EMIT_FLAG_NO_SUBDIV;
     D_8013C5C8_drawParams.unk6 = 0;
     Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)obj, (struct UnkBA20Arg3 *)&D_8013C5C8_drawParams);
 }
@@ -630,7 +630,7 @@ void Cutscene_CmdDrawBonedScaledClut_80138DDC(CutCmdHead *cmd, u16 *packet) {
     Cutscene_SetBoneMatrices_801397B8(bones, (SetBoneMatricesArg1 *)obj, 1);
     D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = *packet << 6;
-    D_8013C5C8_drawParams.emitFlags = 2;
+    D_8013C5C8_drawParams.emitFlags = EMIT_FLAG_NO_SUBDIV;
     D_8013C5C8_drawParams.unk6 = 0;
     Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)obj, (struct UnkBA20Arg3 *)&D_8013C5C8_drawParams);
 }
@@ -648,7 +648,7 @@ void Cutscene_CmdDrawBonedClut_80138E98(CutCmdHead *cmd, u16 *packet) {
     Cutscene_SetBoneMatrices_801397B8(bones, (SetBoneMatricesArg1 *)obj, 0);
     D_8013C5C8_drawParams.uvOffset = 0;
     v = packet[0];
-    D_8013C5C8_drawParams.emitFlags = 2;
+    D_8013C5C8_drawParams.emitFlags = EMIT_FLAG_NO_SUBDIV;
     D_8013C5C8_drawParams.unk6 = 0;
     D_8013C5C8_drawParams.clutOffset = v << 6;
     Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)obj, (struct UnkBA20Arg3 *)&D_8013C5C8_drawParams);
@@ -666,7 +666,7 @@ void Cutscene_CmdDrawBonedMatrixClut_80138F54(CutCmdHead *cmd, u16 *packet) {
     Cutscene_ComposeBoneMatrices_80139888(bones, (SetBoneMatricesArg1 *)obj);
     D_8013C5C8_drawParams.uvOffset = 0;
     D_8013C5C8_drawParams.clutOffset = *packet << 6;
-    D_8013C5C8_drawParams.emitFlags = 2;
+    D_8013C5C8_drawParams.emitFlags = EMIT_FLAG_NO_SUBDIV;
     D_8013C5C8_drawParams.unk6 = 0;
     Cutscene_DrawModel_8013BA20(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, &D_800E7DC0_projVerts, (BoundModel *)obj, (struct UnkBA20Arg3 *)&D_8013C5C8_drawParams);
 }

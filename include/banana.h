@@ -184,7 +184,7 @@ typedef struct BananaDanceStep {
 typedef struct BananaGameHi {
     u8 pad0[0x5D4];         // 0x000 the end of the caption bar (BananaGame.caption); this view only reaches the fields
                             //      from 0x5D4
-    u8 state;               // 0x5D4 0 demo, 1 play (Banana_GameUpdate_8010527C also has an empty case 2)
+    u8 state;               // 0x5D4 BANANA_GAME_* (Banana_GameUpdate_8010527C also has an empty case 2)
     s8 beatTimer;           // 0x5D5 frames left in the 0x30-frame beat; the demo reloads it to 0x30 below 0 (a new random
                             //       move every 49 frames)
     u8 debugOn;             // 0x5D6 debug overlay shown
@@ -207,6 +207,18 @@ typedef struct BananaGameHi {
     BananaDanceStep *pattern; // 0x5EC current dance pattern (array of 8-byte steps)
     void *vtable;           // 0x5F0 C++ vtable pointer (D_80100174_gameVtable)
 } BananaGameHi;
+
+// BananaGameHi.state, from the code: Banana_GameUpdate_8010527C runs Banana_GameDemo_80105378 for DEMO (the three
+// dancers given random moves every 49 frames) and Banana_GamePlay_8010572C for PLAY; GameDemo writes PLAY when the
+// buttons word holds Start, GamePlay writes DEMO when it holds Select, each resetting the three dancers;
+// Banana_GameInit writes PLAY. Its case 2 does nothing and nothing writes 2. Banana_Main_80100DB8's loop ends MINI3 in
+// the same frame whenever that word holds Start or Select, so play never reaches DEMO. Seen in RAM in a scene saved
+// with the state written 0 by hand (MINI3 also started by hand, with stand-in textures): 0 until PAD_START was written
+// by hand into the buttons word at GameDemo's entry, PLAY from the first row of that write; MINI3 then ended (the word
+// kept the Start value to the end, subState stayed 0; the screenshots up to 179 VSyncs after it still show the dancers
+// as before, those from 199 VSyncs after it black or "Now Loading..." in white), so the play itself is from the code.
+#define BANANA_GAME_DEMO 0
+#define BANANA_GAME_PLAY 1
 
 // The game object (0x85F4 bytes, Banana_GameCreate_80105014; a local of Banana_Main_80100DB8).
 typedef struct BananaGame {

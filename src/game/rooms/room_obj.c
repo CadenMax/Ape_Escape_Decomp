@@ -702,7 +702,8 @@ s32 RoomObjKind08_PathStep_80089E4C(RoomObj *obj, s16 id) {
         D_800B4E24_roomModels[obj->model].posY = y;
         D_800B4E24_roomModels[obj->model].posZ = z;
 
-        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == ROOMMODEL_TYPE_OWN_MATRIX) {
+        if ((D_800B4E24_roomModels[obj->model].model->flags & ROOMMODEL_MATRIX_TYPE_MASK) ==
+            ROOMMODEL_TYPE_OWN_MATRIX) {
             if (type == 8) {
                 r.vx = (-node->unk6 / 100 << 12) / 360;
                 r.vy = (-node->unk8 / 100 << 12) / 360;
@@ -1050,7 +1051,7 @@ s32 RoomObj_SpinModel_8008B140(RoomObj *a) {
     RoomModel *n;
 
     n = D_800B4E24_roomModels;
-    if ((n[a->model].model->flags & 0xF) != ROOMMODEL_TYPE_OWN_MATRIX) {
+    if ((n[a->model].model->flags & ROOMMODEL_MATRIX_TYPE_MASK) != ROOMMODEL_TYPE_OWN_MATRIX) {
         return -1;
     }
 

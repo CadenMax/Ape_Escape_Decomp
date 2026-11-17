@@ -233,7 +233,7 @@ void Banana_GameInit_80105184(BananaGame *obj) {
     Banana_DancerInit_80102334(&obj->dancers[2], 0x84, 0x5E);
     Banana_DebugTextInit_801070E4(&obj->debugText, 0x280, 0, 0x300, 0x1F0);
     Banana_CaptionInit_80106648((BananaCaption *)obj->caption, 0xA, 0xD2, 0x2C0, 0);
-    h->state = 1;
+    h->state = BANANA_GAME_PLAY;
     h->subState = 0;
 }
 
@@ -245,10 +245,10 @@ void Banana_GameResetPhase_80105268(BananaGame *o) {
 
 void Banana_GameUpdate_8010527C(BananaGame *o, BananaPad *pad, s32 disp) {
     switch (o->hi.state) {
-    case 0:
+    case BANANA_GAME_DEMO:
         Banana_GameDemo_80105378(o, pad, disp);
         break;
-    case 1:
+    case BANANA_GAME_PLAY:
         Banana_GamePlay_8010572C(o, pad, disp);
         break;
     case 2:
@@ -264,7 +264,7 @@ void Banana_DancersSetRandomMove_801052D4(BananaGame *o) {
 
 void Banana_GameDemo_80105378(BananaGame *o, BananaPad *pad, s32 disp) {
     if (pad->held[0] & PAD_START) {
-        o->hi.state = 1;
+        o->hi.state = BANANA_GAME_PLAY;
         o->hi.subState = 0;
         Banana_DancerReset_801026C0(&o->dancers[0]);
         Banana_DancerReset_801026C0(&o->dancers[1]);
@@ -347,7 +347,7 @@ static inline void check_level_up(BananaGame *o) {
 void Banana_GamePlay_8010572C(BananaGame *obj, BananaPad *pad, s32 disp) {
 
     if (pad->held[0] & PAD_SELECT) {
-        H->state = 0;
+        H->state = BANANA_GAME_DEMO;
         Banana_DancerReset_801026C0(&obj->dancers[0]);
         Banana_DancerReset_801026C0(&obj->dancers[1]);
         Banana_DancerReset_801026C0(&obj->dancers[2]);

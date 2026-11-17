@@ -1541,7 +1541,7 @@ end:
 s32 GreatWall_RaiseTiltApply_8014019C(Mechanism *self) {
     Vec3s rot;
 
-    if ((D_800B4E24_roomModels[self->unkC].model->flags & 0xF) == ROOMMODEL_TYPE_OWN_MATRIX) {
+    if ((D_800B4E24_roomModels[self->unkC].model->flags & ROOMMODEL_MATRIX_TYPE_MASK) == ROOMMODEL_TYPE_OWN_MATRIX) {
         rot.y = 0;
         rot.x = 0;
         rot.z = self->unk6 * self->unk8;

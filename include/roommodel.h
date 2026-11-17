@@ -49,6 +49,15 @@ typedef struct RoomModelHdr {
 #define ROOMMODEL_COLOR_ANIM 0x100000
 #define ROOMMODEL_MORPH 0x200000
 
+// The two type masks, from the code. TYPE_MASK (the low byte) is the type as Room_SetupModels_8003246C's area switch (4
+// and 5 get every area) and RoomModels_Draw_80016F54's per-type draw loops read it (cases 4 / 5, 0 and default, 7, 1,
+// 8, 3, 16). MATRIX_TYPE_MASK (the low nibble) is the type as every matrix reader reads it: each compares it with
+// ROOMMODEL_TYPE_OWN_MATRIX, or the swing pair compares one model's with the other's after that test (the setup's
+// matrix build, the room objects' path and spin steps, the swing door, the bouncers, RotateByDir, Dark Ruins' fan, the
+// ride, the Great Wall's raise-tilt, the swing pair).
+#define ROOMMODEL_TYPE_MASK 0xFF
+#define ROOMMODEL_MATRIX_TYPE_MASK 0xF
+
 // A room model vertex, or the two words it makes (RoomModel_Project_8001610C loads them that way).
 typedef union RoomVert {
     SVECTOR v;
@@ -215,6 +224,24 @@ extern void Model_BindRigid_80015D30(struct GadgetModel *out, struct RigidModelH
 #ifndef DECLARES_Light_SetMode_80015D78
 extern void Light_SetMode_80015D78(s32 mode, s16 r, s16 g, s16 b);
 #endif
+
+// The prim emitters' flags byte (scratchpad 0x1F8003F4), set by each draw before Model_EmitPrims_800180D8 and read by
+// Model_EmitG3 / G4 / F3 / F4 / FT3 / GT3 / FT4 / GT4 and the subdividers; for the room's models
+// RoomModels_Draw_80016F54 passes RoomModel_Draw_80017F1C bits 24-27 of RoomModelHdr.flags ORed with the room header's
+// flags & 4 (one of its branches the room header bit alone). Two bits named from the code, each with one meaning in
+// every reader: NO_SUBDIV (read by Model_EmitFT4 and Model_EmitGT4 only): when clear, a quad that is not in the fog
+// band and not semi-transparent, whose first GTE NCLIP value is above 0 and second below 0 and whose difference is
+// 0x1388 or more, is split by Model_SubdivFT4_8001E848 / Model_SubdivGT4_8001DB94 (one level, two from an opz of
+// 0x4E21); when set it is drawn as one prim. Those are the emitters' only calls into the subdividers. NO_FOG_BLEND
+// (read by the G3 / G4 / FT3 / GT3 / FT4 / GT4 emitters): when clear, a face past the fog start is made
+// semi-transparent (G3 / G4: past fogStart, with the blend bits from the face's data byte; FT3 / GT3 / FT4 / GT4: in
+// the fog band, with blend mode 1 when that byte is nonzero and 0 when it is zero, FT3 instead choosing 0 with bit 8
+// set and 1 without), and FT3 / GT3 / FT4 / GT4 also draw a fog polygon over a fog-band face that was not already
+// semi-transparent and has a nonzero data byte (EMIT_FOG_OVERLAY); when set, neither happens. Bit 1 stays a number: it
+// has several effects, a different set per emitter (the OT entry, the cull past the fog, the fog band); bit 8 (FT3's
+// blend choice, set only through the room model bits) stays a number too.
+#define EMIT_FLAG_NO_SUBDIV 0x2
+#define EMIT_FLAG_NO_FOG_BLEND 0x4
 
 // src/game/graphics/model.c
 extern void RoomModel_Project_8001610C(RoomModel *model, MATRIX *m, s32 *out);

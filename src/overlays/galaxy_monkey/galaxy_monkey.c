@@ -3819,7 +3819,7 @@ void GalaxyMonkey_HowToMovePointer_8013D07C(s32 state) {
         break;
     case 3:
         if (D_8013FD30_powerUps[0].kind == 0) {
-            D_8013FD70_howToPointer.state = 0;
+            D_8013FD70_howToPointer.state = GALAXY_POINTER_HIDDEN;
             return;
         }
 
@@ -3854,7 +3854,7 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
 
     prim.b = D_800EC410_game.prim;
 
-    if (D_8013FD70_howToPointer.state != 0) {
+    if (D_8013FD70_howToPointer.state != GALAXY_POINTER_HIDDEN) {
         x = D_8013FD70_howToPointer.x;
         y = D_8013FD70_howToPointer.y;
 

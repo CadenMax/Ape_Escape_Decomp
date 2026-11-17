@@ -91,7 +91,7 @@ s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self) {
     s32 type;
     s32 x;
 
-    type = D_800B4E24_roomModels[self->unkA].model->flags & 0xF;
+    type = D_800B4E24_roomModels[self->unkA].model->flags & ROOMMODEL_MATRIX_TYPE_MASK;
     if (type != ROOMMODEL_TYPE_OWN_MATRIX) {
         return 0;
     }
@@ -101,7 +101,7 @@ s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self) {
     rot.vy = self->unk6;
     RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[self->unkA].rotOrMtx);
 
-    if ((D_800B4E24_roomModels[self->unkC].model->flags & 0xF) != type) {
+    if ((D_800B4E24_roomModels[self->unkC].model->flags & ROOMMODEL_MATRIX_TYPE_MASK) != type) {
         return 0;
     }
 

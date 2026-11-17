@@ -484,7 +484,7 @@ void Snd_EvSENoteOn_80121CE4(u8 seq) {
         return;
     }
 
-    if (D_80170F44_sndTone->flags & 1) {
+    if (D_80170F44_sndTone->flags & SNDTONE_SUSTAIN) {
         D_8016E370_sndVoices.v[id].released = 0;
         D_8016E370_sndVoices.v[id].sustain = 1;
     } else {
@@ -534,8 +534,8 @@ void Snd_EvSENoteOn_80121CE4(u8 seq) {
     v->portaLeft = 0;
     g->voices += g->voices < 0x18;
 
-    if (D_80170F44_sndTone->flags & 0x20) {
-        if (D_80170F44_sndTone->flags & 0x40) {
+    if (D_80170F44_sndTone->flags & SNDTONE_VIBRATO) {
+        if (D_80170F44_sndTone->flags & SNDTONE_PROG_VIB_WAVE) {
             v->vibWave = D_80170F40_sndProgram[5];
         } else {
             v->vibWave = D_80170F44_sndTone->vibWave;
@@ -550,7 +550,7 @@ void Snd_EvSENoteOn_80121CE4(u8 seq) {
     a = Snd_CalcNoteVolume_80124368(seq, Snd_CalcPan_80124438(4, 0), 0);
     b = Snd_CalcNoteVolume_80124368(seq, Snd_CalcPan_80124438(4, 0), 1);
 
-    if (D_80170F44_sndTone->flags & 0x10) {
+    if (D_80170F44_sndTone->flags & SNDTONE_PROG_BEND_RANGE) {
         t = D_80170F40_sndProgram[4];
     } else {
         t = D_80170F44_sndTone->bendRange;
@@ -591,7 +591,7 @@ void Snd_EvSENoteOn_80121CE4(u8 seq) {
         } else {
             g->reverbOnHi |= 1 << (k - 0x10);
         }
-    } else if (D_80170F44_sndTone->flags & 0x80) {
+    } else if (D_80170F44_sndTone->flags & SNDTONE_REVERB) {
         if (k < 0x10) {
             g->reverbOnLo |= 1 << k;
         } else {
@@ -605,7 +605,7 @@ void Snd_EvSENoteOn_80121CE4(u8 seq) {
         }
     }
 
-    if (D_80170F44_sndTone->flags & 2) {
+    if (D_80170F44_sndTone->flags & SNDTONE_NOISE) {
         Snd_SetNoiseBit_80124144(seq, id);
         D_8016F3F4_spuRegs->ctrl = (D_8016F3F4_spuRegs->ctrl & 0xC0FF) | (D_80170F44_sndTone->root << 8);
     } else {
@@ -671,7 +671,7 @@ void Snd_EvNoteOn_80122464(u8 seq) {
             }
 
             D_80170F44_sndTone += i;
-            if (D_80170F44_sndTone->flags & 1) {
+            if (D_80170F44_sndTone->flags & SNDTONE_SUSTAIN) {
                 D_8016E370_sndVoices.v[id].released = 0;
                 D_8016E370_sndVoices.v[id].sustain = 1;
             } else {
@@ -717,8 +717,8 @@ void Snd_EvNoteOn_80122464(u8 seq) {
                 v->damperHeld = 1;
             }
 
-            if ((D_80170F44_sndTone->flags & 0x20) && D_80170F4C_sndChannel->modulation) {
-                if (D_80170F44_sndTone->flags & 0x40) {
+            if ((D_80170F44_sndTone->flags & SNDTONE_VIBRATO) && D_80170F4C_sndChannel->modulation) {
+                if (D_80170F44_sndTone->flags & SNDTONE_PROG_VIB_WAVE) {
                     v->vibWave = D_80170F40_sndProgram[5];
                 } else {
                     v->vibWave = D_80170F44_sndTone->vibWave;
@@ -731,7 +731,7 @@ void Snd_EvNoteOn_80122464(u8 seq) {
                 D_8016E370_sndVoices.v[id].vibDepth = 0;
             }
 
-            if (D_80170F44_sndTone->flags & 0x10) {
+            if (D_80170F44_sndTone->flags & SNDTONE_PROG_BEND_RANGE) {
                 t = D_80170F40_sndProgram[4];
             } else {
                 t = D_80170F44_sndTone->bendRange;
@@ -754,7 +754,7 @@ void Snd_EvNoteOn_80122464(u8 seq) {
             o->adsr2 = D_80170F44_sndTone->adsr2;
             Snd_SetKeyOnBit_801240E8(seq, id);
 
-            if (D_80170F44_sndTone->flags & 0x80) {
+            if (D_80170F44_sndTone->flags & SNDTONE_REVERB) {
                 if (k < 0x10) {
                     g->reverbOnLo |= 1 << k;
                 } else {

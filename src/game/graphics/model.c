@@ -908,6 +908,18 @@ typedef struct {
     u8 unk3F4;                          // emit flags the prim emitters test (arg3 here)
 } RoomColourScratch;
 
+// A face's fog treatment, from the code: EmitTex3Scratch.mode in Model_EmitFT3 / GT3 and the clip byte of the G4 / FT4
+// / GT4 scratch. NONE: drawn as a plain prim; it is NONE when every vertex z is at or before the fog start, when every
+// one is fully fogged, or when emit bit 1 is set, and while bit 1 is clear a NONE face past fogStart is not drawn.
+// SHADE: in the fog band, drawn as a depth-cued gouraud prim (FT3 / GT3 / FT4 / GT4 also make it semi-transparent
+// unless EMIT_FLAG_NO_FOG_BLEND is set or the face already is). OVERLAY (tested as & 2, never set alone): a
+// semi-transparent depth-cued fog polygon is also drawn over it; FT3 / GT3 / FT4 / GT4 set it with SHADE only when
+// EMIT_FLAG_NO_FOG_BLEND is clear, the face is not semi-transparent and its data byte (the one that picks its blend
+// mode) is nonzero. Model_EmitG4 sets only NONE and SHADE.
+#define EMIT_FOG_NONE 0
+#define EMIT_FOG_SHADE 1
+#define EMIT_FOG_OVERLAY 2
+
 // The scratchpad (0x1F800000) as Model_EmitG3_80018270 uses it.
 typedef struct {
     CVECTOR cols[0xF0];
@@ -942,7 +954,7 @@ typedef struct {
     ByteWord w0;
     union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
-    u8 clip;
+    u8 clip;                            // EMIT_FOG_* (the face's fog treatment)
 } EmitG4Scratch;
 
 // EmitG4Scratch's address, kept as a pointer or an integer.
@@ -1003,7 +1015,7 @@ void RoomModels_Draw_80016F54(void) {
             continue;
         }
 
-        switch (w & 0xFF) {
+        switch (w & ROOMMODEL_TYPE_MASK) {
         case 4:
         case 5:
             {
@@ -1020,7 +1032,7 @@ void RoomModels_Draw_80016F54(void) {
                 sc->v.s.vy = 0;
                 sc->v.s.vx = 0;
 
-                if ((w & 0xFF) == four) {
+                if ((w & ROOMMODEL_TYPE_MASK) == four) {
                     sc->v.s.vy = -(u16)st->cameraEye.vy;
                 } else {
                     sc->v.s.vy = 0;
@@ -1037,7 +1049,7 @@ void RoomModels_Draw_80016F54(void) {
                 }
 
                 w = D_800B4E24_roomModels[i].model->flags;
-            } while ((w & 0xFF) - 4 < 2);
+            } while ((w & ROOMMODEL_TYPE_MASK) - 4 < 2);
 
             sc->fogScale = D_800EC084_fogScale;
             }
@@ -1088,7 +1100,7 @@ void RoomModels_Draw_80016F54(void) {
                 }
 
                 w = D_800B4E24_roomModels[i].model->flags;
-            } while ((w & 0xFF) == 0);
+            } while ((w & ROOMMODEL_TYPE_MASK) == 0);
             break;
         case 7: {
             s32 off = i << 5;
@@ -1133,7 +1145,7 @@ void RoomModels_Draw_80016F54(void) {
                 }
 
                 w = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model->flags;
-            } while ((w & 0xFF) == 0);
+            } while ((w & ROOMMODEL_TYPE_MASK) == 0);
             }
             break;
         case 1:
@@ -1177,7 +1189,7 @@ void RoomModels_Draw_80016F54(void) {
                 }
 
                 w = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model->flags;
-            } while ((w & 0xFF) == 1);
+            } while ((w & ROOMMODEL_TYPE_MASK) == 1);
             }
             break;
         case 8:
@@ -1223,7 +1235,7 @@ void RoomModels_Draw_80016F54(void) {
                 }
 
                 w = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model->flags;
-            } while ((w & 0xFF) == 8);
+            } while ((w & ROOMMODEL_TYPE_MASK) == 8);
             }
             break;
         case ROOMMODEL_TYPE_OWN_MATRIX:
@@ -1273,7 +1285,7 @@ void RoomModels_Draw_80016F54(void) {
                 }
 
                 w = (*(RoomModel *)(off + (u32)D_800B4E24_roomModels)).model->flags;
-            } while ((w & 0xFF) == ROOMMODEL_TYPE_OWN_MATRIX);
+            } while ((w & ROOMMODEL_TYPE_MASK) == ROOMMODEL_TYPE_OWN_MATRIX);
             }
             break;
         case 16:
@@ -1299,7 +1311,7 @@ void RoomModels_Draw_80016F54(void) {
                 }
 
                 w = D_800B4E24_roomModels[i].model->flags;
-            } while ((w & 0xFF) == 16);
+            } while ((w & ROOMMODEL_TYPE_MASK) == 16);
             break;
         }
     }
@@ -1332,7 +1344,7 @@ void Model_Draw_80017CF4(void *ot, void *verts, BoundModel *mdl) {
 
     s->uvOffset = 0;
     s->clutOffset = 0;
-    s->emitFlags = 2;
+    s->emitFlags = EMIT_FLAG_NO_SUBDIV;
     s->fogScale = D_800EC060_roomGrid.fogScale;
     s->fogStart = D_800EC060_roomGrid.fogStart;
     Model_EmitPrims_800180D8(ot, p, verts);
@@ -1350,7 +1362,7 @@ void Model_DrawWithClut_80017DB4(void *ot, void *verts, BoundModel *mdl, s32 clu
     p.h = mdl->prims;
     s->uvOffset = 0;
     s->clutOffset = clut;
-    s->emitFlags = 6;
+    s->emitFlags = EMIT_FLAG_NO_SUBDIV | EMIT_FLAG_NO_FOG_BLEND;
     s->fogScale = D_800EC060_roomGrid.fogScale;
     s->fogStart = D_800EC060_roomGrid.fogStart;
     n = mdl->model->colourCount;
@@ -1626,7 +1638,7 @@ loop:
         gte_ldrgb1_m(&s->cols[c1]);
         gte_ldrgb2_m(&s->cols[c2]);
 
-        if (!(s->emitFlags & 4) && s->fogStart < s->otz) {
+        if (!(s->emitFlags & EMIT_FLAG_NO_FOG_BLEND) && s->fogStart < s->otz) {
             s->w0.b[3] |= 2;
             s->w0.b[2] &= 0x60;
         }
@@ -1815,9 +1827,9 @@ loop:
         if (!(z0 != 0 || z1 != 0 || z2 != 0 || z3 != 0)
             || !(z0 < 0x1001 || z1 < 0x1001 || z2 < 0x1001 || z3 < 0x1001)
             || (s->emitFlags & 1)) {
-            s->clip = 0;
+            s->clip = EMIT_FOG_NONE;
         } else {
-            s->clip = 1;
+            s->clip = EMIT_FOG_SHADE;
         }
 
         if (!(s->emitFlags & 1) && s->fogStart < s->otz && !s->clip) goto skip;
@@ -1828,7 +1840,7 @@ loop:
 
         s->w0.w = p->h.w0.w;
 
-        if (!(s->emitFlags & 4) && s->fogStart < s->otz) {
+        if (!(s->emitFlags & EMIT_FLAG_NO_FOG_BLEND) && s->fogStart < s->otz) {
             s->w0.b[3] |= 2;
             s->w0.b[2] &= 0x60;
         }
@@ -2119,7 +2131,7 @@ typedef struct {
     ByteWord w0;
     union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
-    u8 mode;
+    u8 mode;                            // EMIT_FOG_* (the face's fog treatment)
     u16 tpage;
 } EmitF4Scratch;
 
@@ -2142,7 +2154,7 @@ typedef struct {
     ByteWord w0;
     union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
-    u8 mode;
+    u8 mode;                            // EMIT_FOG_* (the face's fog treatment)
     u16 tpage;
 } EmitTex3Scratch;
 
@@ -2212,7 +2224,7 @@ typedef struct {
     ByteWord w0;
     union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
-    u8 clip;
+    u8 clip;                            // EMIT_FOG_* (the face's fog treatment)
     u16 tpage;
 } EmitFT4Scratch;
 
@@ -2244,7 +2256,7 @@ typedef struct {
     ByteWord w0;
     union { volatile u16 h[4]; u32 w[2]; } idx; // volatile: each read is a fresh lhu sign-extended with sll/sra (combine cannot fold a volatile load into lh); needed for the byte match
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
-    u8 clip;
+    u8 clip;                            // EMIT_FOG_* (the face's fog treatment)
     u16 tpage;
 } EmitGT4Scratch;
 
@@ -3005,14 +3017,14 @@ PrimTex *Model_EmitFT3_8001980C(u32 *ot, PrimTex *p, ProjVert *v) {
         gte_ldsz3r(zc);
 
         if ((x0 == 0 && zb == 0 && zc == 0) || (x0 > 0x1000 && zb > 0x1000 && zc > 0x1000) || ((fl = s->emitFlags) & 1)) {
-            s->mode = 0;
-        } else if ((fl & 4) || (s->w0.b[3] & 2) || !s->w0.b[2]) {
-            s->mode = 1;
+            s->mode = EMIT_FOG_NONE;
+        } else if ((fl & EMIT_FLAG_NO_FOG_BLEND) || (s->w0.b[3] & 2) || !s->w0.b[2]) {
+            s->mode = EMIT_FOG_SHADE;
         } else {
-            s->mode = 3;
+            s->mode = EMIT_FOG_SHADE | EMIT_FOG_OVERLAY;
         }
 
-        if (!(s->emitFlags & 1) && s->fogStart < s->otz && s->mode == 0) {
+        if (!(s->emitFlags & 1) && s->fogStart < s->otz && s->mode == EMIT_FOG_NONE) {
             p++;
             continue;
         }
@@ -3024,8 +3036,8 @@ PrimTex *Model_EmitFT3_8001980C(u32 *ot, PrimTex *p, ProjVert *v) {
         s->tpage = p->unk10.h[1];
         s->ci.w = p->unk18.w;
 
-        if (s->mode != 0) {
-            if (!(s->emitFlags & 4)) {
+        if (s->mode != EMIT_FOG_NONE) {
+            if (!(s->emitFlags & EMIT_FLAG_NO_FOG_BLEND)) {
                 x0 = s->w0.b[3];
                 if (!(x0 & 2)) {
                     s->w0.b[3] = x0 | 2;
@@ -3062,7 +3074,7 @@ PrimTex *Model_EmitFT3_8001980C(u32 *ot, PrimTex *p, ProjVert *v) {
             addp((u32 *)((u32)ot + (s->otz << 2)), prim.b);
             prim.gt3w++;
 
-            if (s->mode & 2) {
+            if (s->mode & EMIT_FOG_OVERLAY) {
                 gte_ldRGB(-1);
                 gte_ReadSZ1(t);
                 gte_lddp(t);
@@ -3232,14 +3244,14 @@ PrimTex *Model_EmitGT3_80019DFC(u32 *ot, PrimTex *p, ProjVert *v) {
         gte_ldsz3r(zc);
 
         if ((x0 == 0 && zb == 0 && zc == 0) || (x0 > 0x1000 && zb > 0x1000 && zc > 0x1000) || ((fl = s->emitFlags) & 1)) {
-            s->mode = 0;
-        } else if ((fl & 4) || (s->w0.b[3] & 2) || !s->w0.b[2]) {
-            s->mode = 1;
+            s->mode = EMIT_FOG_NONE;
+        } else if ((fl & EMIT_FLAG_NO_FOG_BLEND) || (s->w0.b[3] & 2) || !s->w0.b[2]) {
+            s->mode = EMIT_FOG_SHADE;
         } else {
-            s->mode = 3;
+            s->mode = EMIT_FOG_SHADE | EMIT_FOG_OVERLAY;
         }
 
-        if (!(s->emitFlags & 1) && s->fogStart < s->otz && s->mode == 0) {
+        if (!(s->emitFlags & 1) && s->fogStart < s->otz && s->mode == EMIT_FOG_NONE) {
             p++;
             continue;
         }
@@ -3250,8 +3262,8 @@ PrimTex *Model_EmitGT3_80019DFC(u32 *ot, PrimTex *p, ProjVert *v) {
             s->otz = 0xFBF;
         }
 
-        if (s->mode != 0) {
-            if (!(s->emitFlags & 4)) {
+        if (s->mode != EMIT_FOG_NONE) {
+            if (!(s->emitFlags & EMIT_FLAG_NO_FOG_BLEND)) {
                 x0 = s->w0.b[3];
                 if (!(x0 & 2)) {
                     s->w0.b[3] = x0 | 2;
@@ -3308,7 +3320,7 @@ PrimTex *Model_EmitGT3_80019DFC(u32 *ot, PrimTex *p, ProjVert *v) {
             addp((u32 *)((u32)ot + (s->otz << 2)), prim.b);
             prim.gt3w++;
 
-            if (s->mode & 2) {
+            if (s->mode & EMIT_FOG_OVERLAY) {
                 s32 t_;
                 gte_ldRGB(-1);
                 gte_ReadSZ1(t_);
@@ -3583,15 +3595,15 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
         if (!(z0 != 0 || z1 != 0 || z2 != 0 || z3 != 0)
             || !(z0 < 0x1001 || z1 < 0x1001 || z2 < 0x1001 || z3 < 0x1001)
             || (s->emitFlags & 1)) {
-            s->clip = 0;
-        } else if (s->emitFlags & 4) {
-            s->clip = 1;
+            s->clip = EMIT_FOG_NONE;
+        } else if (s->emitFlags & EMIT_FLAG_NO_FOG_BLEND) {
+            s->clip = EMIT_FOG_SHADE;
         } else if (s->w0.b[3] & 2) {
-            s->clip = 1;
+            s->clip = EMIT_FOG_SHADE;
         } else if (s->w0.b[2] != 0) {
-            s->clip = 3;
+            s->clip = EMIT_FOG_SHADE | EMIT_FOG_OVERLAY;
         } else {
-            s->clip = 1;
+            s->clip = EMIT_FOG_SHADE;
         }
 
         if (!(s->emitFlags & 1) && s->fogStart < s->otz && !s->clip) { p++; continue; }
@@ -3603,7 +3615,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
         if (s->opz > 0) {
             if (s->opz2 < 0) {
                 if (s->clip) {
-                    if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+                    if (!(s->emitFlags & EMIT_FLAG_NO_FOG_BLEND) && !(s->w0.b[3] & 2)) {
                         s->w0.b[3] |= 2;
                         if (s->w0.b[2]) {
                             s->tpage = (s->tpage & 0xFF9F) | 0x20;
@@ -3648,7 +3660,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
                     addp(ot + s->otz, prim.b);
                     prim.gt4w++;
 
-                    if (!(s->clip & 2)) { p++; continue; }
+                    if (!(s->clip & EMIT_FOG_OVERLAY)) { p++; continue; }
                     {
                         s32 zz;
                         gte_ldRGB(-1);
@@ -3686,7 +3698,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
                     { p++; continue; }
                 }
 
-                if (s->opz - s->opz2 < 0x1388 || (s->w0.b[3] & 2) || (s->emitFlags & 2)) {
+                if (s->opz - s->opz2 < 0x1388 || (s->w0.b[3] & 2) || (s->emitFlags & EMIT_FLAG_NO_SUBDIV)) {
                     prim.ft4h->rc.w = *(u32 *)&s->cols[p->unk18.b[0]];
                     prim.ft4h->xy0 = s->sxy[0].w;
                     gte_stsxy_mm(12, &prim.ft4h->xy3);
@@ -3754,7 +3766,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
             }
 
             if (s->clip) {
-                if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+                if (!(s->emitFlags & EMIT_FLAG_NO_FOG_BLEND) && !(s->w0.b[3] & 2)) {
                     s->w0.b[3] |= 2;
                     if (s->w0.b[2]) {
                         s->tpage = (s->tpage & 0xFF9F) | 0x20;
@@ -3792,7 +3804,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
                 addp(ot + s->otz, prim.b);
                 prim.gt3w++;
 
-                if (!(s->clip & 2)) { p++; continue; }
+                if (!(s->clip & EMIT_FOG_OVERLAY)) { p++; continue; }
                 {
                     s32 zz;
                     gte_ldRGB(-1);
@@ -3844,7 +3856,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
         if (s->opz2 >= 0) { p++; continue; }
 
         if (s->clip) {
-            if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+            if (!(s->emitFlags & EMIT_FLAG_NO_FOG_BLEND) && !(s->w0.b[3] & 2)) {
                 s->w0.b[3] |= 2;
                 if (s->w0.b[2]) {
                     s->tpage = (s->tpage & 0xFF9F) | 0x20;
@@ -3889,7 +3901,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
             addp(ot + s->otz, prim.b);
             prim.gt3w++;
 
-            if (!(s->clip & 2)) { p++; continue; }
+            if (!(s->clip & EMIT_FOG_OVERLAY)) { p++; continue; }
             {
                 s32 zz;
                 gte_ldRGB(-1);
@@ -4088,15 +4100,15 @@ PrimTex *Model_EmitGT4_8001B3EC(u32 *ot, PrimTex *p, ProjVertZ *v) {
         if (!(z0 != 0 || z1 != 0 || z2 != 0 || z3 != 0)
             || !(z0 < 0x1001 || z1 < 0x1001 || z2 < 0x1001 || z3 < 0x1001)
             || (s->emitFlags & 1)) {
-            s->clip = 0;
-        } else if (s->emitFlags & 4) {
-            s->clip = 1;
+            s->clip = EMIT_FOG_NONE;
+        } else if (s->emitFlags & EMIT_FLAG_NO_FOG_BLEND) {
+            s->clip = EMIT_FOG_SHADE;
         } else if (s->w0.b[3] & 2) {
-            s->clip = 1;
+            s->clip = EMIT_FOG_SHADE;
         } else if (s->w0.b[2] != 0) {
-            s->clip = 3;
+            s->clip = EMIT_FOG_SHADE | EMIT_FOG_OVERLAY;
         } else {
-            s->clip = 1;
+            s->clip = EMIT_FOG_SHADE;
         }
 
         if (!(s->emitFlags & 1) && s->fogStart < s->otz && !s->clip) { p++; continue; }
@@ -4110,7 +4122,7 @@ PrimTex *Model_EmitGT4_8001B3EC(u32 *ot, PrimTex *p, ProjVertZ *v) {
         if (s->opz > 0) {
             if (s->opz2 < 0) {
                 if (s->clip) {
-                    if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+                    if (!(s->emitFlags & EMIT_FLAG_NO_FOG_BLEND) && !(s->w0.b[3] & 2)) {
                         s->w0.b[3] |= 2;
                         if (s->w0.b[2]) {
                             s->tpage = (s->tpage & 0xFF9F) | 0x20;
@@ -4173,7 +4185,7 @@ PrimTex *Model_EmitGT4_8001B3EC(u32 *ot, PrimTex *p, ProjVertZ *v) {
                     gte_stsxy_mm(14, &prim.gt4w->xy2);
                     prim.gt4w++;
 
-                    if (!(s->clip & 2)) { p++; continue; }
+                    if (!(s->clip & EMIT_FOG_OVERLAY)) { p++; continue; }
                     {
                         s32 zz; u32 q1;
                         gte_ldRGB(-1);
@@ -4213,7 +4225,7 @@ PrimTex *Model_EmitGT4_8001B3EC(u32 *ot, PrimTex *p, ProjVertZ *v) {
                     { p++; continue; }
                 }
 
-                if (s->opz - s->opz2 < 0x1388 || (s->w0.b[3] & 2) || (s->emitFlags & 2)) {
+                if (s->opz - s->opz2 < 0x1388 || (s->w0.b[3] & 2) || (s->emitFlags & EMIT_FLAG_NO_SUBDIV)) {
                     {
 u32 k0,k1; u32 ca, cb;
 k0 = s->ci.b[0]; k1 = s->ci.b[1];
@@ -4340,7 +4352,7 @@ prim.gt4w->rgb3 = cb;
             }
 
             if (s->clip) {
-                if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+                if (!(s->emitFlags & EMIT_FLAG_NO_FOG_BLEND) && !(s->w0.b[3] & 2)) {
                     s->w0.b[3] |= 2;
                     if (s->w0.b[2]) {
                         s->tpage = (s->tpage & 0xFF9F) | 0x20;
@@ -4395,7 +4407,7 @@ prim.gt4w->rgb3 = cb;
                 addp(ot + s->otz, prim.b);
                 prim.gt3w++;
 
-                if (!(s->clip & 2)) { p++; continue; }
+                if (!(s->clip & EMIT_FOG_OVERLAY)) { p++; continue; }
                 {
                     s32 zz; u32 q1, q2;
                     gte_ldRGB(-1);
@@ -4471,7 +4483,7 @@ prim.gt4w->rgb3 = cb;
         if (s->opz2 >= 0) { p++; continue; }
 
         if (s->clip) {
-            if (!(s->emitFlags & 4) && !(s->w0.b[3] & 2)) {
+            if (!(s->emitFlags & EMIT_FLAG_NO_FOG_BLEND) && !(s->w0.b[3] & 2)) {
                 s->w0.b[3] |= 2;
                 if (s->w0.b[2]) {
                     s->tpage = (s->tpage & 0xFF9F) | 0x20;
@@ -4525,7 +4537,7 @@ prim.gt4w->rgb3 = cb;
             gte_strgb_m(&prim.gt3w->rgb2);
             prim.gt3w++;
 
-            if (!(s->clip & 2)) { p++; continue; }
+            if (!(s->clip & EMIT_FOG_OVERLAY)) { p++; continue; }
             {
                 s32 zz; u32 q1;
                 gte_ldRGB(-1);

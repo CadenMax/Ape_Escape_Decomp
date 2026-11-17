@@ -210,7 +210,8 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             }
         }
 
-        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == ROOMMODEL_TYPE_OWN_MATRIX) {
+        if ((D_800B4E24_roomModels[obj->model].model->flags & ROOMMODEL_MATRIX_TYPE_MASK) ==
+            ROOMMODEL_TYPE_OWN_MATRIX) {
             Matrix_FromScale_800147F0((unsigned short *)&v, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
         }
         break;
@@ -231,7 +232,8 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             }
         }
 
-        if ((D_800B4E24_roomModels[obj->model].model->flags & 0xF) == ROOMMODEL_TYPE_OWN_MATRIX) {
+        if ((D_800B4E24_roomModels[obj->model].model->flags & ROOMMODEL_MATRIX_TYPE_MASK) ==
+            ROOMMODEL_TYPE_OWN_MATRIX) {
             Matrix_FromScale_800147F0((unsigned short *)&v, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
         }
         break;

@@ -310,7 +310,7 @@ void TVTower_EmitModelTinted_8013D290(s32 *ot, s32 *verts, BoundModel *actor, s3
 
     sp->uvOffset = 0;
     sp->clutOffset = 0;
-    sp->emitFlags = 6;
+    sp->emitFlags = EMIT_FLAG_NO_SUBDIV | EMIT_FLAG_NO_FOG_BLEND;
     sp->fogScale = D_800EC060_roomGrid.fogScale;
     sp->fogStart = D_800EC060_roomGrid.fogStart;
     Model_EmitPrims_800180D8(ot, temp, verts);
@@ -1880,7 +1880,7 @@ void TVTower_Boss_Update_80140D60(void) {
             Sound_PlaySE_800878D0(0xBA);
 
             if (o->hp == 0) {
-                o->state = 0x15;
+                o->state = TVBOSS_STATE_DEFEAT_FLY;
                 o->target.vy = -0x1680;
                 o->target.vx = 0;
                 o->target.vz = 0x400;
@@ -1890,14 +1890,14 @@ void TVTower_Boss_Update_80140D60(void) {
             }
         }
         break;
-    case 21:
+    case TVBOSS_STATE_DEFEAT_FLY:
         Camera_EndSlingshotAim_8004B530();
         TVTower_Boss_StepToTarget_801407FC(o, 0x18, 0x18, 0x18);
         { s32 k = ((RND() >> 8) & 7) + 0x1000; o->pitch = (o->pitch + k - 3) % 0x1000; }
         { s32 k = ((RND() >> 8) & 7) + 0x1000; o->roll = (o->roll + k - 3) % 0x1000; }
 
         if (TVTower_Boss_NearTarget_80140794(o, 0x40)) {
-            o->state = 0x16;
+            o->state = TVBOSS_STATE_DEFEAT_FALL;
             o->lookAt.vy = -0x1000;
             o->velY = -0xA;
             o->timer = 2;
@@ -1916,7 +1916,7 @@ void TVTower_Boss_Update_80140D60(void) {
             Sound_PlaySE_800878D0(0x4D);
         }
         break;
-    case 22:
+    case TVBOSS_STATE_DEFEAT_FALL:
         Camera_EndSlingshotAim_8004B530();
         { s32 k = o->spinOrTint + 0x1000; o->pitch = (o->pitch + k) % 0x1000; }
         { s32 k = o->spinOrTint + 0x1000; o->roll = (o->roll + k) % 0x1000; }
@@ -2141,7 +2141,7 @@ void TVTower_Boss_Update_80140D60(void) {
         break;
     case TVBOSS_STATE_EXPOSED:
         if (--o->timer == 0) {
-            o->state = 4;
+            o->state = TVBOSS_STATE_TAKEOFF_WAIT;
             TVTower_SetActorAnim_80140948(o, 7);
             Sound_PlaySE_800878D0(0x27);
             Sound_PlaySE_800878D0(0x28);
@@ -2153,7 +2153,7 @@ void TVTower_Boss_Update_80140D60(void) {
             TVTower_Boss_PushBack_80140BF0(o, e->timer >> 4, 1);
         }
         break;
-    case 4:
+    case TVBOSS_STATE_TAKEOFF_WAIT:
         if (o->animPlaying == 0) {
             TVTower_Boss_StartTakeoff_8014097C(o);
         }
@@ -2332,7 +2332,7 @@ void TVTower_Boss_Update_80140D60(void) {
         }
 
         if (TVTower_Boss_NearTarget_80140794(o, 0x60)) {
-            o->state = 0xB;
+            o->state = TVBOSS_STATE_DIVE_TURN;
             o->turning = 1;
             o->effectC8Frames = 8;
             o->target.vx = D_800EC2A0_player.posX;
@@ -2340,7 +2340,7 @@ void TVTower_Boss_Update_80140D60(void) {
             o->target.vz = D_800EC2A0_player.posZ;
         }
         break;
-    case 11:
+    case TVBOSS_STATE_DIVE_TURN:
         o->posY -= 0xE;
 
         if (o->turning == 0) {
