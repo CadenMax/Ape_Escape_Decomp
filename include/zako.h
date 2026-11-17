@@ -65,7 +65,7 @@ typedef struct Zako {
     u8 anim;                // 0x7F animation index into animTable
     u8 state;               // 0x80 AI state (per type)
     u8 life;                // 0x81 hit points, minus hit damage
-    u8 kbMode;              // 0x82 knockback mode (0 none, 4 airborne, 5 slide)
+    u8 kbMode;              // 0x82 knockback mode (ZAKO_KB_*; 5 a slide, from the code)
     u8 kbIndex;             // 0x83 index into the D_800AF410_knockbackTable knockback table
     u8 hitFlash;            // 0x84 0x14 on a hit
     u8 kbFrames;                // 0x85 frames since the knockback started; never read
@@ -443,6 +443,19 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_FLAG_DEFEAT_EXPLOSION 0x2000000
 #define ZAKO_FLAG_HIT_KIND_MASK 0x3000000
 #define ZAKO_FLAG_ROT_MODE 0xC00000     // the 2-bit rotMode field, read as one value by Zako_CalcMatrix_800518CC
+
+// Zako.kbMode, the knock-back a hit starts (Zako_ApplyKnockback_8005242C / Zako_UpdateKnockback_80052A44), seen on a
+// type 0x03 in Fossil Field room 0x01 hit once by a Stun Club swing (the club put in Spike's hand by a RAM write), its
+// life written 1 by hand, Spike placed 150 from it in x and his facing written toward it; cookies held at 5. 5
+// (from the code a hit whose shape's knock-back kind is not 0x200) stays a number: the club's hit gave 4, and no
+// other hit landed.
+#define ZAKO_KB_NONE 0                  // before the hit, and again from the knock-back's end
+#define ZAKO_KB_AIRBORNE 4              // from the club's hit (the same row), 52 and 53 VSyncs in two runs: it rose
+                                        // 368 in y, came down, bounced up 88 and settled, 311 from its start in z
+                                        // (seen in RAM; the same in both); 19 VSyncs in, an orange shape above Spike
+                                        // (seen in game). With its life at 0 its defeat came on the row this ended
+                                        // (status 1, two items dropped: seen in RAM in one run; from the code the end
+                                        // calls Zako_Defeat_80051F3C)
 #define ZAKO_FLAG_RAINBOW 0x4000000
 #define ZAKO_FLAG_LOCK_ON 0x8000000
 

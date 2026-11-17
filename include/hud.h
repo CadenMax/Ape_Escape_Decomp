@@ -44,6 +44,19 @@ typedef struct HudPanels {
     s32 flags;              // 0x20 HUD_* panel bits; 0x32 on room entry (alias D_800F4E90_hudPanelFlags)
 } HudPanels;
 
+// HudPanels.monkeyPhase and livesPhase (the same values in Hud_DrawMonkeyPanel_8009537C and
+// Hud_DrawLivesPanel_80095770), seen at a stage start in Fossil Field room 0x01, both panels shown together on the
+// row Spike's start ended; the Time Net put in his hand and cookies held at 5 by hand, no input before the panels
+// were gone. 0 stays a number: from the code Hud_Show* sets it and the same frame's draw moves it to 1, so no row
+// had it while the panel was drawn.
+#define HUDPANEL_SLIDE_IN 1             // from the show, 42 VSyncs: the panels rose into view from below the bottom
+                                        // edge (a red shirt with "x 4" at the left, three heads with grey helmets at
+                                        // the right) (seen in game)
+#define HUDPANEL_SHOWN 2                // 82 VSyncs, still (seen in game); from the code Hud_Show* starts here when
+                                        // asked to hold (the pause screen)
+#define HUDPANEL_SLIDE_OUT 3            // 42 VSyncs: the panels sank below the bottom edge (seen in game)
+#define HUDPANEL_DONE 4                 // not drawn; the panel's flags bit cleared two VSyncs after it began
+
 // defined elsewhere; declared here for the prototypes below
 struct RoomColour;
 struct XStep24;

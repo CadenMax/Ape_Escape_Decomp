@@ -119,8 +119,10 @@ s32 Mechanism_ShowOnTriggerInit_8013D158(Mechanism *spawn) {
 // Once entry unkC reaches state 1: shows the object model, shakes the camera and the pad, then either (unk8 != 0)
 // throws effect 0x103 with sound 0x7A every 5 frames for 20 frames, or (unk8 == 0) turns collision off and, over
 // 40 frames, hides the model at frame 20 (Player_SetState 0x22 and XA 0xD / 0xF) and throws effect 0x102 with
-// sounds 0x4D / 0x5F every 5 frames from there. Ends in state 3. In game (Time Station, room 0x5C) the shown models
-// are the three panels above the door turning from red to cyan, with flashes and sparkles by the cages.
+// sounds 0x4D / 0x5F every 5 frames from there. Ends in state 3. In room 0x5C each entry's room object stands at
+// the centre of one of the six boxes that Mechanism_HideOnTriggerUpdate_8013D0B4 hides on the same switch, so the
+// model shown takes the box's place (seen in game for an entry with unk8 1: a small brown figure with a
+// red-and-white top, white flashes round it). A panel above the door that turned cyan was not tied to them.
 s32 Mechanism_ShowOnTriggerUpdate_8013D208(Mechanism *spawn) {
     RoomObj *obj;
     Mechanism *e;

@@ -1111,7 +1111,7 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
         } else {
             z->state = ZAKO_T3F_STATE_DEATH;
             Obj_Countdown_800558AC(z, 0x1E);
-            z->kbMode = 0;
+            z->kbMode = ZAKO_KB_NONE;
         }
 
         Obj_TurnToward_8005687C(z, (z->posX - D_800EC2A0_player.posX), (z->posZ - D_800EC2A0_player.posZ), 0, 0x1000);
@@ -1131,7 +1131,7 @@ void ZakoAI_Type3F_FellOff_8013F660(Zako *z) {
         z->velY = 0;
         z->velX = 0;
         Zako_SetTypeModel_80052058(z, 0x3F);
-        z->kbMode = 0;
+        z->kbMode = ZAKO_KB_NONE;
         z->turnSpeed = 0x5B;
         z->posY = z->homeY + 0x538;
         ZakoAI_Type3F_StartJump_8013EB94(z, 5);
@@ -1255,7 +1255,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
         return;
     }
 
-    if (a->kbMode != 0) {
+    if (a->kbMode != ZAKO_KB_NONE) {
         ZakoAI_Type3F_KnockbackBlink_8013F010(a);
         return;
     }

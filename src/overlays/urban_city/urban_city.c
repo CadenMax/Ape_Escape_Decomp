@@ -1146,7 +1146,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
     Zako_EmptyStub_80058154(z, z->radius);
     ZakoAI_Type6A_DamageEffects_8013F184(z);
 
-    if (z->kbMode != 0) {
+    if (z->kbMode != ZAKO_KB_NONE) {
         ZakoAI_Type6A_StopLoopSE_8013E260(z);
         ZakoAI_Type6A_SetPostKnockbackAnim_8013E824(z);
         return;

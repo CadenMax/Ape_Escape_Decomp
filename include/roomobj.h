@@ -416,7 +416,10 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // also sets it when the entry's unk14 is not 0
 // MessageObj_Init_80091140 / MessageObj_Update_80091258 (main EXE: the letters that open a hint window), seen in
 // Raining Lake (room 0x02) with Spike placed beside them, and a Stun Club swing (the club put in his hand by a RAM
-// write). 3 (rooms 0x5C-0x62 only, from the code) stays a number: no saved scene is in those rooms.
+// write). 3 (rooms 0x5C-0x62 only, from the code) seen in the Time Station room 0x5C (entry 22) with Spike placed
+// 150 from its room object in x and 100 above the floor (no fall state), placed away (640 from it in x/z) and back,
+// the Stun Club put in his hand and his facing written toward it for one swing, START pressed twice to close the
+// window; cookies held at 5.
 #define MESSAGEOBJ_OPEN_ON_NEAR 0       // opens its hint window when Spike comes near (from the code within unkE in 3D,
                                         // 512 there), then MESSAGEOBJ_OPEN_ON_HIT
 #define MESSAGEOBJ_OPEN_ON_HIT 1        // Spike standing near did not open it; a Stun Club swing at it did (from the
@@ -424,6 +427,14 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // them read 1 at load (from the code, an entry whose unk8 is not 0)
 #define MESSAGEOBJ_OFF 2                // in a time-attack run of it all four read 2 from load, collision off (flags
                                         // 0x8001); from the code the init sets it when the stage is timed
+#define MESSAGEOBJ_OPENED_NEAR 3        // from the row after Spike's placement near it first showed (180 from it in
+                                        // 3D; from the code within unkE, 512, and instead of MESSAGEOBJ_OPEN_ON_HIT in
+                                        // rooms 0x5C-0x62) while he stayed near; its hint window opened on that row
+                                        // (seen in game; from the code MESSAGEOBJ_OPEN_ON_NEAR's exit opens it),
+                                        // freeze flags 14 while it was up; two rows after the club's hit on its object
+                                        // first read (contact 36) the window opened again, still in this state; back
+                                        // to MESSAGEOBJ_OPEN_ON_NEAR on the row after he was placed away first showed,
+                                        // and here again when placed near. Never hurt
 // Mechanism_FanInit_8013FC18 / _Update_8013FC64 (Dark Ruins, bns.03E000, room 0x0C entry 2), seen with Spike placed
 // on its floor switch (entry 0); he was hurt there as FAN_FULL began (the cause not looked into) and moved off it, and
 // the switch went up before he was placed away. Seen as the fan model's rotation matrix read from RAM; the
@@ -1618,6 +1629,12 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // zone to room 0x5C. In room 0x5C Spike placed above one switch (he dropped 164 onto it), later above another,
 // cookies held at 5, no input. Seen in RAM only; after the first switch the third of three red panels above the door
 // turned cyan between 7 and 17 VSyncs after its entry went 1 (seen in game; what turned it was not told apart).
+// Each entry's room object stands at the centre of one of the six boxes that the HideOnTrigger entries (below) hide,
+// at the same x/z. Seen again with the camera held on one box from 1,500 to its side, Spike placed above its switch
+// (he dropped 164 onto it: PLAYER_STATE_FALL, then 0x25), no input, never hurt: on the switch's row the box's model
+// was hidden and this entry's (unk8 1) shown at its place (seen in RAM); in the shot 6 VSyncs after the box was
+// still drawn, from the shot 16 after a small brown figure with a red-and-white top stood where it had been, with
+// white flashes round it until the shot 66 after (seen in game).
 #define SHOWONTRIGGER_WAIT 0            // until its switch reads pressed (on that row); from the code its model is
                                         // then shown, with a camera shake, on either path
 #define SHOWONTRIGGER_MONKEY 1          // unk8 not 0: 42 VSyncs, its count 20 to 0 (-1 on the next state's first
@@ -1663,6 +1680,28 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // the code loop SE 0x7C
 #define TRIGGEREDMOVE_DONE 2            // from the step 159 (unkC * 2 + 1) to the run's end (349 VSyncs, cut): the
                                         // slab still, 1,530 below its start; its object's mode 1
+
+// Mechanism_ExtendPairInit_8013F8D4 / _Update_8013F8FC (The Great Wall room 0x28, bns.05D800), entry 2: two models
+// at its room object's sides (from the code the first at +z, the second at -z), each stretched in z by a scale
+// (unkE for the first, unk10 for the second, 256 at rest). No setup but the camera, held looking at the box from +x
+// the whole run; Spike where the scene has him (7,611 from the box in x/z), cookies held at 5, no input; never hurt.
+// Each state's length was the same in every whole run of it (two to five; the first 6 and the last 4 cut). The two
+// models took turns (seen in RAM): a pulse, a
+// pause, a thrust, a rest, then the other model. In the shots a row of grey spikes on one side of the box pushed out
+// a little in a pulse and reached across the box's red top in a thrust (seen in game); the box itself moved between
+// shots (from the code this handler only places its models at its object; what moved it was not looked into).
+#define EXTENDPAIR_START 0              // 2 VSyncs: from the code sets the pulse (target 682, step 42) and picks the
+                                        // model whose turn it is
+#define EXTENDPAIR_FIRST_OUT 1          // the first model's scale up from 256: by 42 per update for 22 VSyncs (pulse,
+                                        // to 676), by 409 for 20 (thrust, to 3937; from the code with SE 0xAD as it
+                                        // starts); its target (682, 4096) on the next state's first row
+#define EXTENDPAIR_FIRST_BACK 2         // back down: 22 VSyncs after a pulse (to 262), 20 after a thrust (to 415);
+                                        // 256 on the next state's first row
+#define EXTENDPAIR_SECOND_OUT 3         // as EXTENDPAIR_FIRST_OUT for the second model (unk10)
+#define EXTENDPAIR_SECOND_BACK 4        // as EXTENDPAIR_FIRST_BACK for the second model
+#define EXTENDPAIR_PAUSE 5              // after a pulse, 42 VSyncs (its count 20 to 0), then the same model's thrust
+#define EXTENDPAIR_REST 6               // after a thrust, 72 VSyncs (its count 35 to 0), then EXTENDPAIR_START for
+                                        // the other model
 extern s32 Mechanism_Signal_8005B8A0(s32 cmd, s32 idx, s32 arg);
 #ifndef DECLARES_Mechanism_GetState_8005BB7C
 extern s16 Mechanism_GetState_8005BB7C(s32 idx);

@@ -144,7 +144,7 @@ s32 Hud_ShowMonkeyPanel_80095324(s32 hold) {
     p = &D_800F4E70_hudPanels;
 
     if (hold != 0) {
-        p->monkeyPhase = 2;
+        p->monkeyPhase = HUDPANEL_SHOWN;
     } else {
         p->monkeyPhase = 0;
     }
@@ -167,34 +167,34 @@ s32 Hud_DrawMonkeyPanel_8009537C(void) {
     switch (D_800F4E70_hudPanels.monkeyPhase) {
     case 0:
         t = 0x28;
-        D_800F4E70_hudPanels.monkeyPhase = 1;
+        D_800F4E70_hudPanels.monkeyPhase = HUDPANEL_SLIDE_IN;
         D_800F4E70_hudPanels.monkeyTimer = t;
         slideY = t;
         break;
-    case 1:
+    case HUDPANEL_SLIDE_IN:
         t = D_800F4E70_hudPanels.monkeyTimer - 2;
         D_800F4E70_hudPanels.monkeyTimer = t;
 
         if (t < 0) {
-            D_800F4E70_hudPanels.monkeyPhase = 2;
+            D_800F4E70_hudPanels.monkeyPhase = HUDPANEL_SHOWN;
             D_800F4E70_hudPanels.monkeyTimer = 0x28;
         } else {
             slideY = t;
         }
         break;
-    case 2:
+    case HUDPANEL_SHOWN:
         D_800F4E70_hudPanels.monkeyTimer -= 1;
         if (D_800F4E70_hudPanels.monkeyTimer < 0) {
-            D_800F4E70_hudPanels.monkeyPhase = 3;
+            D_800F4E70_hudPanels.monkeyPhase = HUDPANEL_SLIDE_OUT;
             D_800F4E70_hudPanels.monkeyTimer = 0x28;
         }
         break;
-    case 3:
+    case HUDPANEL_SLIDE_OUT:
         t = D_800F4E70_hudPanels.monkeyTimer - 2;
         D_800F4E70_hudPanels.monkeyTimer = t;
 
         if (t < 0) {
-            D_800F4E70_hudPanels.monkeyPhase = 4;
+            D_800F4E70_hudPanels.monkeyPhase = HUDPANEL_DONE;
             slideY = 0x28 - t;
             w = slideY;
         } else {
@@ -204,7 +204,7 @@ s32 Hud_DrawMonkeyPanel_8009537C(void) {
 
         if (w < 0) slideY = 0;
         break;
-    case 4:
+    case HUDPANEL_DONE:
         D_800F4E70_hudPanels.flags &= ~HUD_MONKEYS;
         return 0;
     }
@@ -287,7 +287,7 @@ s32 Hud_ShowLivesPanel_800956E0(s32 hold, s32 flash) {
     p = &D_800F4E70_hudPanels;
 
     if (hold != 0) {
-        p->livesPhase = 2;
+        p->livesPhase = HUDPANEL_SHOWN;
     } else {
         p->livesPhase = 0;
     }
@@ -329,34 +329,34 @@ s32 Hud_DrawLivesPanel_80095770(void) {
     switch (D_800F4E70_hudPanels.livesPhase) {
     case 0:
         t = 0x28;
-        D_800F4E70_hudPanels.livesPhase = 1;
+        D_800F4E70_hudPanels.livesPhase = HUDPANEL_SLIDE_IN;
         D_800F4E70_hudPanels.livesTimer = t;
         slideY = t;
         break;
-    case 1:
+    case HUDPANEL_SLIDE_IN:
         t = D_800F4E70_hudPanels.livesTimer - 2;
         D_800F4E70_hudPanels.livesTimer = t;
 
         if (t < 0) {
-            D_800F4E70_hudPanels.livesPhase = 2;
+            D_800F4E70_hudPanels.livesPhase = HUDPANEL_SHOWN;
             D_800F4E70_hudPanels.livesTimer = 0x28;
         } else {
             slideY = t;
         }
         break;
-    case 2:
+    case HUDPANEL_SHOWN:
         D_800F4E70_hudPanels.livesTimer -= 1;
         if (D_800F4E70_hudPanels.livesTimer < 0) {
-            D_800F4E70_hudPanels.livesPhase = 3;
+            D_800F4E70_hudPanels.livesPhase = HUDPANEL_SLIDE_OUT;
             D_800F4E70_hudPanels.livesTimer = 0x28;
         }
         break;
-    case 3:
+    case HUDPANEL_SLIDE_OUT:
         timer = (u16)D_800F4E70_hudPanels.livesTimer - 2;
         D_800F4E70_hudPanels.livesTimer = timer;
 
         if ((s16)timer < 0) {
-            D_800F4E70_hudPanels.livesPhase = 4;
+            D_800F4E70_hudPanels.livesPhase = HUDPANEL_DONE;
         }
 
         w = 0x28 - timer;
@@ -366,7 +366,7 @@ s32 Hud_DrawLivesPanel_80095770(void) {
             slideY = 0;
         }
         break;
-    case 4:
+    case HUDPANEL_DONE:
         D_800F4E70_hudPanels.flags &= ~HUD_LIVES;
         return 0;
     }

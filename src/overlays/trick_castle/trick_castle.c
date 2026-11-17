@@ -926,7 +926,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
 
     Zako_EmptyStub_80058154(z, z->radius);
 
-    if (z->kbMode != 0) {
+    if (z->kbMode != ZAKO_KB_NONE) {
         return;
     }
 
@@ -1855,7 +1855,7 @@ void ZakoAI_Type1E_Update_80140F84(Zako *z) {
 
     Zako_EmptyStub_80058154(z, z->radius);
 
-    if (z->kbMode != 0) {
+    if (z->kbMode != ZAKO_KB_NONE) {
         if (Zako_IsOutsideArea_80055390(z, 0) != 0) {
             z->velZ = 0;
             z->velX = 0;

@@ -924,7 +924,7 @@ s32 ZakoAI_Type56_UpdateKnockback_8013EC70(Zako *z) {
         return 1;
     }
 
-    if (z->kbMode != 0) {
+    if (z->kbMode != ZAKO_KB_NONE) {
         frame = z->animFrame - z->animTable[z->anim].start;
 
         if (Zako_IsOutsideArea_80055390(z, 0) != 0) {

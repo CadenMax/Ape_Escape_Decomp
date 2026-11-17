@@ -1322,7 +1322,7 @@ void ZakoAI_Type13_EndKnockback_801402D4(Zako *obj) {
     if (obj->life == 0) {
         obj->flags.w &= ~ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     } else if (obj->velY >= 0x39) {
-        obj->kbMode = 0;
+        obj->kbMode = ZAKO_KB_NONE;
         obj->unk8F = 0;
         obj->anim = 0;
         obj->flags.w &= ~ZAKO_FLAG_KB_DONE;
@@ -1356,7 +1356,7 @@ void ZakoAI_Type13_Update_80140348(Zako *z) {
 
     Zako_EmptyStub_80058154(z, z->radius);
 
-    if (z->kbMode != 0) {
+    if (z->kbMode != ZAKO_KB_NONE) {
         z->flags.w &= ~ZAKO_FLAG_ROT_MODE;
         ZakoAI_Type13_EndKnockback_801402D4(z);
         return;

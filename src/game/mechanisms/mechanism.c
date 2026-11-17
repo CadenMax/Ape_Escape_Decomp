@@ -193,7 +193,7 @@ s32 MessageObj_Update_80091258(Mechanism *e) {
             MessageObj_Activate_80071814(e->unk14, e->unk12);
 
             if ((D_800EC410_game.room - 0x5C) < 7U) {
-                e->state = 3;
+                e->state = MESSAGEOBJ_OPENED_NEAR;
             } else {
                 e->state = MESSAGEOBJ_OPEN_ON_HIT;
             }
@@ -207,7 +207,7 @@ s32 MessageObj_Update_80091258(Mechanism *e) {
         break;
     case MESSAGEOBJ_OFF:
         break;
-    case 3:
+    case MESSAGEOBJ_OPENED_NEAR:
         if (e->unkE < dist) {
             e->state = MESSAGEOBJ_OPEN_ON_NEAR;
         } else if (ent->contact >= 0) {

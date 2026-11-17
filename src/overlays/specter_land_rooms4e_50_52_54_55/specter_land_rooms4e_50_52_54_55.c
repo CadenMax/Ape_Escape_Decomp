@@ -1248,7 +1248,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
     CollisionShape *obj;
     s32 kind;
 
-    if (z->kbMode != 0) {
+    if (z->kbMode != ZAKO_KB_NONE) {
         ((void (*)())ZakoAI_Type6B_StopLoopSE_8013F1B0)();
 
         if (z->life != 0) {

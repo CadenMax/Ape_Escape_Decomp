@@ -525,7 +525,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
 
     Zako_EmptyStub_80058154(z, z->radius);
 
-    if (z->kbMode != 0) {
+    if (z->kbMode != ZAKO_KB_NONE) {
         if (z->life == 0 && z->anim == 2 && z->animFrame == z->animTable[z->anim].start + 5) {
             z->anim = 3;
             z->animFrame = z->animTable[z->anim].start;
@@ -854,7 +854,7 @@ void ZakoAI_Type14_StartExplode_8013EEF0(Zako *z) {
     z->state = 2;
     z->anim = 3;
     frame = z->animTable[3].start;
-    z->kbMode = 0;
+    z->kbMode = ZAKO_KB_NONE;
     z->flags.w &= ~ZAKO_FLAG_KB_DONE;
     z->flags.w &= ~ZAKO_FLAG_HITTABLE;
     z->unk8F = 0;
@@ -901,7 +901,7 @@ void ZakoAI_Type14_Update_8013F08C(Zako *z) {
         ZakoAI_Type14_AddHitSphere_8013ED30(z, z->rootTrans[0], z->rootTrans[1], z->rootTrans[2]);
     }
 
-    if (z->kbMode != 0) {
+    if (z->kbMode != ZAKO_KB_NONE) {
         if (z->velY > 0) {
             ZakoAI_Type14_StartExplode_8013EEF0(z);
         }

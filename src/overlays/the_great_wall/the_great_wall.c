@@ -1264,7 +1264,7 @@ s32 Mechanism_ExtendPairInit_8013F8D4(Mechanism *self) {
     self->unkE = 0x100;
     self->unk10 = 0x100;
     self->unk14 = 1;
-    self->state = 0;
+    self->state = EXTENDPAIR_START;
     self->unk6 = 0;
     self->unk12 = 0;
     return 0;
@@ -1288,54 +1288,54 @@ s32 Mechanism_ExtendPairUpdate_8013F8FC(MechanismList *c) {
     D_800B4E24_roomModels[c->list[2]].posZ = obj->z - obj->sizeX;
 
     switch (c->state) {
-    case 0:
+    case EXTENDPAIR_START:
         c->unk6 = 0x2AA;
         c->list[5] = 0x2A;
         c->state = c->list[6];
         break;
-    case 1:
-    case 3:
-        k = (c->state == 1) ? 3 : 4;
+    case EXTENDPAIR_FIRST_OUT:
+    case EXTENDPAIR_SECOND_OUT:
+        k = (c->state == EXTENDPAIR_FIRST_OUT) ? 3 : 4;
         c->list[k] += c->list[5];
         if (c->list[k] >= c->unk6) {
             c->list[k] = c->unk6;
 
             if (k == 3) {
-                c->state = 2;
+                c->state = EXTENDPAIR_FIRST_BACK;
             } else {
-                c->state = 4;
+                c->state = EXTENDPAIR_SECOND_BACK;
             }
         }
         break;
-    case 2:
-    case 4:
-        k = (c->state == 2) ? 3 : 4;
+    case EXTENDPAIR_FIRST_BACK:
+    case EXTENDPAIR_SECOND_BACK:
+        k = (c->state == EXTENDPAIR_FIRST_BACK) ? 3 : 4;
         c->list[k] -= c->list[5];
         if (c->list[k] <= 0x100) {
             c->list[k] = 0x100;
 
             if (c->unk6 == 0x2AA) {
-                c->state = 5;
+                c->state = EXTENDPAIR_PAUSE;
                 c->unk6 = 0x14;
                 c->list[6] = k;
             } else {
-                c->state = 6;
+                c->state = EXTENDPAIR_REST;
                 c->unk6 = 0x23;
                 c->list[6] = (k == 3) ? 3 : 1;
             }
         }
         break;
-    case 5:
+    case EXTENDPAIR_PAUSE:
         if (--c->unk6 < 0) {
-            c->state = (c->list[6] == 3) ? 1 : 3;
+            c->state = (c->list[6] == 3) ? EXTENDPAIR_FIRST_OUT : EXTENDPAIR_SECOND_OUT;
             c->unk6 = 0x1000;
             c->list[5] = 0x199;
             Sound_PlaySEAt_80087AF8(0xAD, (Vec3u *)obj);
         }
         break;
-    case 6:
+    case EXTENDPAIR_REST:
         if (--c->unk6 < 0) {
-            c->state = 0;
+            c->state = EXTENDPAIR_START;
             c->unk6 = 0;
         }
         break;

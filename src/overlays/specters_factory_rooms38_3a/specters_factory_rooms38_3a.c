@@ -1115,7 +1115,7 @@ void ZakoAI_Type14_StartExplode_8013F644(Zako *self) {
     self->state = 2;
     self->anim = 3;
     self->animFrame = self->animTable[3].start;
-    self->kbMode = 0;
+    self->kbMode = ZAKO_KB_NONE;
     self->flags.w &= ~ZAKO_FLAG_KB_DONE;
     self->flags.w &= ~ZAKO_FLAG_HITTABLE;
     self->unk8F = 0;
@@ -1161,7 +1161,7 @@ void ZakoAI_Type14_Update_8013F7E0(Zako *z) {
         ZakoAI_Type14_AddBodyHitSphere_8013F484(z, z->rootTrans[0], z->rootTrans[1], z->rootTrans[2]);
     }
 
-    if (z->kbMode != 0) {
+    if (z->kbMode != ZAKO_KB_NONE) {
         if (z->velY > 0) {
             ZakoAI_Type14_StartExplode_8013F644(z);
         }

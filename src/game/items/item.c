@@ -55,12 +55,25 @@ typedef struct Item {
     s16 vx;                             // 0x0C
     s16 vy;                             // 0x0E
     s16 vz;                             // 0x10
-    s16 gy;                             // 0x12 ground height under it (Ground_GetHeight - 0x40) while it falls (state 0)
+    s16 gy;                             // 0x12 ground height under it (Ground_GetHeight - 0x40) in ITEM_STATE_FALLING
     u8 state;                           // 0x14
     u8 age;                             // 0x15 frames since spawn
-    u8 count;                           // 0x16 countdown of states 2 and 3 (after collection)
-    u8 timer;                           // 0x17 counts down from 0xF0 in state 1; the item is removed at 0 (Items_Update_80083D88); blinks while 1..45
+    u8 count;                           // 0x16 countdown of ITEM_STATE_COLLECTED and ITEM_STATE_VANISHING
+    u8 timer;                           // 0x17 counts down from 0xF0 in ITEM_STATE_ON_GROUND; the item is removed at 0; blinks while 1..45
 } Item;
+
+// Item.state, seen on energy chips in Fossil Field room 0x01: two dropped by a type 0x03's defeat (its life written 1
+// by hand, then one Stun Club hit, the club put in Spike's hand by a RAM write, cookies held at 5), and three placed
+// ones (two single chips, one 5-chip) that Spike was placed 100 above by hand, one at a time (he dropped onto each:
+// PLAYER_STATE_FALL, then 0x25). Seen in RAM only; the chip counter showed on screen after the first.
+#define ITEM_STATE_FALLING 0            // dropped: from the defeat's row, 34 and 32 VSyncs: each rose 80 and 58 in y,
+                                        // fell, bounced and moved 48 and 286 in x/z; from the code it lands when its
+                                        // bounce is small or after 90 updates. Placed items skip it (from the code)
+#define ITEM_STATE_ON_GROUND 1          // still; the dropped ones' timer 240 to 0, the slot freed 480 VSyncs after
+                                        // they landed; the placed ones' timer stayed 0 (no time-out, from the code)
+#define ITEM_STATE_COLLECTED 2          // from one or two rows after the chip counter rose, 18 VSyncs each: rose 308
+                                        // in y and came back 20
+#define ITEM_STATE_VANISHING 3          // 16 VSyncs each, unmoved (from the code it spins); then the slot freed
 
 void Items_Spawn_80083914(s32 type, SVECTOR *pos, s32 mode, s32 slot);
 void Items_DrawModel_800846B0(s32 model, Item *item);
@@ -259,7 +272,7 @@ void Items_Spawn_80083914(s32 type, SVECTOR *pos, s32 mode, s32 slot) {
         e->age = 0;
         e->obj = 0;
         e->rotY = ((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 8) & 0x1F;
-        e->state = 0;
+        e->state = ITEM_STATE_FALLING;
         e->timer = 0;
 
         switch (mode) {
@@ -271,7 +284,7 @@ void Items_Spawn_80083914(s32 type, SVECTOR *pos, s32 mode, s32 slot) {
             e->vz = 0;
             e->vy = 0;
             e->vx = 0;
-            e->state = 1;
+            e->state = ITEM_STATE_ON_GROUND;
             break;
         case 1:
             e->x = pos->vx + rcos(((D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1) >> 4) & 0xFF0) / 16;
@@ -397,7 +410,7 @@ void Items_Update_80083D88(void) {
             continue;
         }
 
-        if (e->state < 2) {
+        if (e->state < ITEM_STATE_COLLECTED) {
             near = 0;
 
             if (ABSLT(pl->posX, e->x) && ABSLT(pl->posZ, e->z) && ABSLT(pl->posY, (yy = e->y + 0x80))) {
@@ -444,7 +457,7 @@ void Items_Update_80083D88(void) {
                 Collision_Remove_80072078(e->obj);
                 e->obj = 0;
                 t = e->type;
-                e->state = 2;
+                e->state = ITEM_STATE_COLLECTED;
                 e->vy = -0x50;
                 e->count = 10;
                 e->timer = 0;
@@ -475,7 +488,7 @@ void Items_Update_80083D88(void) {
         }
 
         switch (e->state) {
-        case 0:
+        case ITEM_STATE_FALLING:
             e->x += e->vx;
             e->y += e->vy;
             e->z += e->vz;
@@ -491,7 +504,7 @@ void Items_Update_80083D88(void) {
                     e->y = e->gy;
                     e->vy = -e->vy / 3;
                     if (e->vy >= -0xE) {
-                        e->state = 1;
+                        e->state = ITEM_STATE_ON_GROUND;
                         e->timer = 0xF0;
                     }
                 }
@@ -500,11 +513,11 @@ void Items_Update_80083D88(void) {
             }
 
             if (e->age >= 0x5A) {
-                e->state = 1;
+                e->state = ITEM_STATE_ON_GROUND;
                 e->timer = 0xF0;
             }
             break;
-        case 1:
+        case ITEM_STATE_ON_GROUND:
             if (e->timer != 0) {
                 if (--e->timer == 0) {
                     e->type = 0;
@@ -517,16 +530,16 @@ void Items_Update_80083D88(void) {
                 }
             }
             break;
-        case 2:
+        case ITEM_STATE_COLLECTED:
             e->y += e->vy;
             e->vy += 0xC;
 
             if (--e->count == 0) {
-                e->state = 3;
+                e->state = ITEM_STATE_VANISHING;
                 e->count = 8;
             }
             break;
-        case 3:
+        case ITEM_STATE_VANISHING:
             e->rotY += e->count;
 
             if (--e->count == 0) {
@@ -540,7 +553,7 @@ void Items_Update_80083D88(void) {
             continue;
         }
 
-        if (e->state < 2 && e->obj != 0) {
+        if (e->state < ITEM_STATE_COLLECTED && e->obj != 0) {
             e->obj->x = e->x;
             e->obj->y = e->y;
             e->obj->z = e->z;

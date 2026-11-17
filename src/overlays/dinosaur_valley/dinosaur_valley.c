@@ -805,7 +805,7 @@ void ZakoAI_Type4F_Explode_8013E994(Zako *z) {
     pos[2] = z->posZ;
     Effect_Spawn_80069918(EFFECT_EXPLOSION, pos);
     Zako_Kill_80051EB8(z, 0);
-    z->kbMode = 0;
+    z->kbMode = ZAKO_KB_NONE;
     z->flags.w = z->flags.w & ~ZAKO_FLAG_KB_DONE;
     Obj_PlaySE_80055424(z, 0x6E);
     Zako_AddHitSphereNear_80058240(z, 0x12C, z->posX, z->posY, z->posZ, 0x201, 0x202);
@@ -886,7 +886,7 @@ void ZakoAI_Type4F_Update_8013EC54(Zako *z) {
 
     Zako_EmptyStub_80058154(z, z->radius);
 
-    if (z->kbMode != 0) {
+    if (z->kbMode != ZAKO_KB_NONE) {
         ZakoAI_Type4F_CheckHitMount_8013EA38(z);
         z->hitFlash = 0;
         return;
