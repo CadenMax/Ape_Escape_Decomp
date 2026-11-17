@@ -705,7 +705,7 @@ void FinalGet_ShockwaveClear_8013E020(void) {
     i = 0;
     p = D_801427A0_shockwave;
     do {
-        p->state = 0;
+        p->state = FINALGET_SHOCKWAVE_FREE;
         i--;
         p++;
     } while (i >= 0);
@@ -724,7 +724,7 @@ void FinalGet_ShockwaveFire_8013E044(UnkVec *pos) {
     offY = -0xA00;
     wave = D_801427A0_shockwave;
     for (; i >= 0; i--, wave++) {
-        if (wave->state == 0) {
+        if (wave->state == FINALGET_SHOCKWAVE_FREE) {
             wave->state = flag;
             wave->timer = 0;
             wave->ring = 0;
@@ -749,12 +749,12 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
     i = 0;
     e = D_801427A0_shockwave;
     for (; i >= 0; i--, e++) {
-        if (e->state == 0) {
+        if (e->state == FINALGET_SHOCKWAVE_FREE) {
             continue;
         }
 
         switch (e->state) {
-        case 1:
+        case FINALGET_SHOCKWAVE_FALLING:
             e->pos.vx += e->vx / 32;
             e->pos.vy += e->vy / 32;
             e->pos.vz += e->vz / 32;
@@ -770,7 +770,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
 
             if (e->pos.vy >= -0xA00) {
                 e->pos.vy = -0xA80;
-                e->state = 2;
+                e->state = FINALGET_SHOCKWAVE_LANDED;
                 e->timer = 0x41;
                 Effect_SpawnGlow_8006EDD8((Bytes8 *)&e->pos, 1, 0x400, 0);
                 Camera_Shake_80048A20(CAMERA_SHAKE_LARGE);
@@ -781,7 +781,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
                 FinalGet_RumbleStrong_8013D89C();
             }
             break;
-        case 2:
+        case FINALGET_SHOCKWAVE_LANDED:
             s = 400;
 
             if (e->timer < 20) {
@@ -793,7 +793,7 @@ void FinalGet_ShockwaveUpdate_8013E120(void) {
             FinalGet_AddHitSphere_8013D1FC((HitSphereObj *)e, (s32)&D_80142338_boss, s, 0x400, 0x200);
             e->timer--;
             if (e->timer == 0) {
-                e->state = 0;
+                e->state = FINALGET_SHOCKWAVE_FREE;
                 Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &e->pos);
             } else if ((e->timer % 16) == 0) {
                 for (k = 16; k > 0; k--) {
@@ -1458,7 +1458,7 @@ void FinalGet_OrbsClear_8013FFFC(void) {
     i = 3;
     p = D_80142940_orbs;
     do {
-        p->state = 0;
+        p->state = FINALGET_ORB_FREE;
         i--;
         p++;
     } while (i >= 0);
@@ -1474,7 +1474,7 @@ s32 FinalGet_OrbSpawn_80140020(void) {
     flag = 1;
 
     for (; i >= 0; i--, orb++) {
-        if (orb->state == 0) {
+        if (orb->state == FINALGET_ORB_FREE) {
             orb->state = flag;
             orb->timer = 0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -1504,12 +1504,12 @@ void FinalGet_OrbsUpdate_801400F4(void) {
     s32 n;
 
     for (i = 3, p = D_80142940_orbs; i >= 0; i--, p++) {
-        if (p->state == 0) {
+        if (p->state == FINALGET_ORB_FREE) {
             continue;
         }
 
         switch (p->state) {
-        case 1:
+        case FINALGET_ORB_CIRCLING:
             p->angB = (p->angB + p->dAngB) % 0x1000;
             p->angA = (p->angA + 0xAA) % 0x1000;
             r = p->timer & 0x1F;
@@ -1525,7 +1525,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             Effect_SpawnFrom_8006974C(0xCB, (Vec3s *)&p->pos, D_80141F88_effectScripts, 0);
 
             if (p->timer > 0x80) {
-                p->state = 2;
+                p->state = FINALGET_ORB_HOMING;
                 p->vx = (p->pos.vx - o->posX) / 8;
                 p->vy = (p->pos.vy - o->posY) / 8 - 0x30;
                 p->vz = (p->pos.vz - o->posZ) / 8;
@@ -1551,7 +1551,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
                 }
             }
             break;
-        case 2:
+        case FINALGET_ORB_HOMING:
             p->pos.vx += p->vx;
             p->pos.vy += p->vy;
             p->pos.vz += p->vz;
@@ -1577,7 +1577,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
             Effect_SpawnFrom_8006974C(0xCC, (Vec3s *)&p->pos, D_80141F88_effectScripts, 0);
 
             if (p->pos.vy >= -0xA20 || (p->shape != 0 && (p->shape->contact >> 28) == CONTACT_ATTACK_LANDED)) {
-                p->state = 0;
+                p->state = FINALGET_ORB_FREE;
                 p->pos.vy = -0xA20;
                 Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
                 Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &p->pos);
@@ -1603,7 +1603,7 @@ void FinalGet_OrbsUpdate_801400F4(void) {
         n = 3;
         r = (p->bright << 16) | (p->bright << 8) | p->bright;
 
-        if (p->state == 2) {
+        if (p->state == FINALGET_ORB_HOMING) {
             n = 5;
         }
 

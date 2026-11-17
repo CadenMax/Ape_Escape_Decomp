@@ -248,11 +248,18 @@ typedef struct Room56BossFloorPiece {
     s16 home[4];            // 0x24 start position (InitFloorPieces copies 8 bytes from D_801443B0_floorPieceHomes)
 } Room56BossFloorPiece;
 
-// Room56BossDrone.state. Seen in game: DronesAppear, then 1 -> 2 -> 3 and the drones
-// hover at the room sides; DronesAttack, then 4 -> 5 -> 6 with a beam aimed at Spike. Code-proof: 1 is set only by
-// SpecterLand_Room56Boss_DronesAppear_8013F930 and 4 only by DronesAttack_8013F964, 5 spawns zaps for 0x50 frames
-// and leaves through FireBeam into 6, which returns to 3. 2 stays a number.
+// Room56BossDrone.state. Seen in game: DronesAppear, then 1 -> 2 -> 3 and the drones hover at the room sides;
+// DronesAttack, then 4 -> 5 -> 6 with a beam aimed at Spike. Code-proof: 1 is set only by
+// SpecterLand_Room56Boss_DronesAppear_8013F930 and 4 only by DronesAttack_8013F964, 5 spawns zaps for 0x50 frames and
+// leaves through FireBeam into 6, which returns to 3. 0 and 2 seen in a fight started by hand (StartFight called
+// directly, Spike freed from the scene's leave-stage mode by RAM writes and placed by hand, cookies held at 5 by hand,
+// the camera held by hand, no input): both drones 0 for the first 98 rows, nothing drawn at their two places low in
+// front of the boss; 1 for 19 VSyncs with blue-white sparks and lines there; 2 for 62 VSyncs, two large white flashes
+// and then two dark round shapes forming there (seen in game); then 3. Spike was hurt late in that run (player state
+// 0x1D, then 0x1E and 0x1F to the record's end) while the drones were in 6; what hit him was not told apart.
+#define ROOM56_DRONE_STATE_HIDDEN 0
 #define ROOM56_DRONE_STATE_APPEAR 1
+#define ROOM56_DRONE_STATE_MATERIALISE 2
 #define ROOM56_DRONE_STATE_HOVER 3
 #define ROOM56_DRONE_STATE_ATTACK 4
 #define ROOM56_DRONE_STATE_CHARGE 5

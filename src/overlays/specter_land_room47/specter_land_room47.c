@@ -384,7 +384,7 @@ void ZakoAI_Type56_SatellitesInit_8013D910(void) {
         D_80140A60_satellites[i].attack = 1;
         D_80140A60_satellites[i].id = i;
         D_80140A60_satellites[i].size = 0;
-        D_80140A60_satellites[i].state = 1;
+        D_80140A60_satellites[i].state = ZAKO_T56_SAT_ORBIT;
         D_80140A60_satellites[i].hasColl = 0;
         D_80140A60_satellites[i].timer = i * 0x33;
         D_80140A60_satellites[i].loopSE = -1;
@@ -518,7 +518,7 @@ s32 ZakoAI_Type56_SatelliteAtLaunchAngle_8013DF60(Type56Satellite *sat, Zako *bo
 }
 
 void ZakoAI_Type56_SatelliteLaunch_8013DFF4(Type56Satellite *sat) {
-    sat->state = 2;
+    sat->state = ZAKO_T56_SAT_LAUNCHED;
     sat->timer = 0x46;
     ZakoAI_Type56_SatelliteSetAnim_8013D8F0(sat, 1);
     ZakoAI_Type56_SatelliteStartLoopSE_8013DA44(sat);
@@ -640,7 +640,7 @@ void ZakoAI_Type56_SatelliteLaunchNext_8013E310(s32 satelliteId) {
     cnt = last;
     while (id < cnt) {
         p = &D_80140A60_satellites[idx];
-        if (p->size != 0 && p->state == 1) {
+        if (p->size != 0 && p->state == ZAKO_T56_SAT_ORBIT) {
             p->timer = 0;
             return;
         }
@@ -696,12 +696,12 @@ void ZakoAI_Type56_SatellitesUpdate_8013E4E0(void *boss) {
         sat = &D_80140A60_satellites[i];
         if (sat->size != 0) {
             switch (sat->state) {
-            case 1:
+            case ZAKO_T56_SAT_ORBIT:
                 ZakoAI_Type56_SatelliteFollow_8013DF10(sat, boss);
                 ZakoAI_Type56_SatelliteCheckHit_8013E44C(sat);
                 ((void (*)(Type56Satellite *, void *))ZakoAI_Type56_SatelliteCheckLaunch_8013E034)(sat, boss);
                 break;
-            case 2:
+            case ZAKO_T56_SAT_LAUNCHED:
                 if (sat->timer != 0) {
                     sat->timer = sat->timer - 1;
                 } else {
@@ -724,7 +724,7 @@ void ZakoAI_Type56_SatellitesUpdate_8013E4E0(void *boss) {
                 if (Obj_IsOffscreen_80051430((VECTOR *)&sat->posX, 0, 0) == 0) {
                     ZakoAI_Type56_SatelliteDraw_8013DAC8(sat, sat->size, &sat->unk7C);
 
-                    if (sat->state == 2) {
+                    if (sat->state == ZAKO_T56_SAT_LAUNCHED) {
                         ZakoAI_Type56_SatelliteTrail_8013DCC4(sat);
                     }
                 }
@@ -743,7 +743,7 @@ void ZakoAI_Type56_SatelliteEmerge_8013E650(Zako *boss, s32 framesLeft) {
     framesLeft = 5 - (framesLeft % 5);
     p = &D_80140A60_satellites[idx];
     p->size = framesLeft;
-    p->state = 1;
+    p->state = ZAKO_T56_SAT_ORBIT;
     ZakoAI_Type56_SatelliteSetAnim_8013D8F0(p, 0);
 
     if (framesLeft == 5) {

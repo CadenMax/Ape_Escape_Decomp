@@ -1324,7 +1324,7 @@ void SpecterLand_Room56Boss_InitDrones_8013F86C(void) {
         SpecterLand_Room56Boss_BindPartModel_8013D000(8, (AnimTarget *)p, (u32 **)&p->anims);
         SpecterLand_Room56Boss_SetDroneAnim_8013F75C(p, 0);
         p->vel.pad = i * 0x41C - 0x20E;
-        p->state = 0;
+        p->state = ROOM56_DRONE_STATE_HIDDEN;
         p->posX = (s16)(i * 0x41C - 0x20E);
         p->posY = a;
         p->posZ = b;
@@ -1419,7 +1419,7 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
         }
 
         switch (o->state) {
-        case 0:
+        case ROOM56_DRONE_STATE_HIDDEN:
             break;
         case ROOM56_DRONE_STATE_APPEAR:
             if ((o->timer & 3) == 0) {
@@ -1440,12 +1440,12 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
 
                 Effect_Spawn_80069918(EFFECT_FLASH_BLUE, &o->cur);
                 Effect_SpawnRings_800702E4(&o->cur, (RingEffect *)D_80144014_blastRing, 1, 0, &o->dir);
-                o->state = 2;
+                o->state = ROOM56_DRONE_STATE_MATERIALISE;
                 o->timer = 0;
                 Sound_PlaySE_800878D0(0x74);
             }
             break;
-        case 2:
+        case ROOM56_DRONE_STATE_MATERIALISE:
             if ((o->timer & 3) == 0) {
                 Sound_PlaySE_800878D0(0x5B);
             }
@@ -1559,14 +1559,14 @@ void SpecterLand_Room56Boss_UpdateDrones_8013FAA4(void) {
         }
 
         switch (o->state) {
-        case 0:
+        case ROOM56_DRONE_STATE_HIDDEN:
         case ROOM56_DRONE_STATE_APPEAR:
             break;
         default:
             o->culled = SpecterLand_Room56Boss_DrawPart_8013D1FC((Room56BossDrawPartActor *)o, &D_80144384_droneScale, 0);
             Shadow_Draw_8001F624(&o->posX, -0x3010, 0x80, 0);
             break;
-        case 2:
+        case ROOM56_DRONE_STATE_MATERIALISE:
             c = (o->timer & 1) * 255;
             t = D_80143C50;
 

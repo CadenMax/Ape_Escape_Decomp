@@ -80,6 +80,19 @@ typedef struct {
     s32 se;                             // SE id played when it fires
 } Beam;
 
+// Beam.state (the type 0x6C robot's beams, D_8013FB90_beams[4], also read through the Entry and Unk8013FB90 views),
+// seen in RAM in this room with Spike's position held by hand in the air beside the robot, the camera held on the robot
+// by hand, cookies held at 5 by hand and no input (Spike in player state 0x24 from the seventh row to the record's end,
+// never hurt). The robot fired ten beams, two at a time; two were cut by the record's end. 1 was never on a row: from
+// the code FireBeam sets it and the same frame's update spawns the glow and rings and turns it into 2. 2 for 9-34
+// VSyncs: the head moving away from the robot toward Spike while the tail stays, 770-3,851 long at its end, the width
+// 12 growing to 24-36; 3 for 9-31 VSyncs: the head stopped and the tail following it, the width down to 4, 243-256 long
+// at its end; then 0. Pink and white streaks between the robot and Spike's small figure in the shots (seen in game).
+#define ROOM51_BEAM_FREE 0
+#define ROOM51_BEAM_FIRED 1 // from the code only (never on a row)
+#define ROOM51_BEAM_EXTEND 2
+#define ROOM51_BEAM_RETRACT 3
+
 typedef struct Type6CUpdateBonePointsEntry {
     s32 unk0;
     s32 unk4;
@@ -396,7 +409,7 @@ void ZakoAI_Type6C_ClearBeams_8013DC3C(void) {
     i = 3;
     p = ((Unk8013FB90 *)&D_8013FB90_beams);
     do {
-        p->state = 0;
+        p->state = ROOM51_BEAM_FREE;
         i--;
         p++;
     } while (i >= 0);
@@ -407,8 +420,8 @@ void ZakoAI_Type6C_FireBeam_8013DC60(s32 src, SVECTOR *vel, s32 owner, s32 se) {
     Entry *entry = ((Entry *)&D_8013FB90_beams);
 
     for (i = 3; i >= 0; i--, entry++) {
-        if (entry->state == 0) {
-            entry->state = 1;
+        if (entry->state == ROOM51_BEAM_FREE) {
+            entry->state = ROOM51_BEAM_FIRED;
             entry->src = src;
             entry->vel = *vel;
             entry->owner = owner;
@@ -427,16 +440,16 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
     SVECTOR *q;
 
     for (i = 3, e = D_8013FB90_beams; i >= 0; i--, e++) {
-        if (e->state == 0) {
+        if (e->state == ROOM51_BEAM_FREE) {
             continue;
         }
 
         switch (e->state) {
-        case 1:
+        case ROOM51_BEAM_FIRED:
             e->b = *e->src;
             e->a = e->b;
             Effect_SpawnGlow_8006EDD8((Bytes8 *)&e->b, 3, 0x300, 0);
-            e->state = 2;
+            e->state = ROOM51_BEAM_EXTEND;
             e->elapsed = 0;
             e->width = 0xC;
             Effect_Spawn_80069918(EFFECT_FLASH_PINK, &e->b);
@@ -444,7 +457,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
             Obj_PlaySE_80055424(e->owner, e->se);
             break;
-        case 2:
+        case ROOM51_BEAM_EXTEND:
             e->elapsed++;
 
             if (e->width < 0x24) {
@@ -461,7 +474,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
                     e->a.vy = r - 0x20;
                 }
 
-                e->state = 3;
+                e->state = ROOM51_BEAM_RETRACT;
                 e->timer = e->elapsed;
                 Effect_Spawn_80069918(EFFECT_FLASH_PINK, &e->a);
                 Effect_SpawnRings_800702E4(&e->a, (RingEffect *)D_800B1D08_ringTemplate1, 1, 0, 0);
@@ -469,7 +482,7 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
                 ZakoAI_Type6C_BeamHitSphere_8013DB34((HitSphereObj *)e, (s32)e->owner, 0x80, 0x200);
             }
             break;
-        case 3:
+        case ROOM51_BEAM_RETRACT:
             e->b.vx += e->vel[0];
             e->b.vy += e->vel[1];
             e->b.vz += e->vel[2];
@@ -479,14 +492,14 @@ void ZakoAI_Type6C_UpdateBeams_8013DCC8(void) {
             }
 
             if (--e->timer == 0) {
-                e->state = 0;
+                e->state = ROOM51_BEAM_FREE;
             }
             break;
         }
     }
 
     for (i = 3, e = D_8013FB90_beams; i >= 0; i--, e++) {
-        if (e->state >= 2) {
+        if (e->state >= ROOM51_BEAM_EXTEND) {
             q = pts;
             pts[0] = e->b;
 

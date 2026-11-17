@@ -624,7 +624,7 @@ void TVTower_Boss_LaunchMissile_8013DE7C(TVBossMissilePos *src) {
             { TVBossMissilePos *d = &D_801442D0_missiles[i].pos; *d = *src; }
             p->pos.active = 1;
             p->pos.timer = 0x10;
-            p->state = 0;
+            p->state = TVBOSS_MISSILE_LAUNCHED;
             p->shape = 0;
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
             p->vel.vx = ((D_800AE9D0_rand1 >> 8) - 0x80) * 2;
@@ -655,24 +655,24 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
         p->pos.timer--;
 
         switch (p->state) {
-        case 0:
+        case TVBOSS_MISSILE_LAUNCHED:
             p->vel.vx = p->vel.vx * 7 / 8;
             p->vel.vy = p->vel.vy * 3 / 4;
             p->vel.vz = p->vel.vz * 7 / 8;
 
             if (p->pos.timer == 0) {
-                p->state = 1;
+                p->state = TVBOSS_MISSILE_TRACKING;
                 p->pos.timer = 0x12;
             }
             break;
-        case 1:
+        case TVBOSS_MISSILE_TRACKING:
             d.vx = D_800EC2A0_player.posX - p->pos.vx;
             d.vy = D_800EC2A0_player.posY - p->pos.vy;
             d.vz = D_800EC2A0_player.posZ - p->pos.vz;
             VectorNormalSS(&d, &d);
 
             if (p->pos.timer == 0) {
-                p->state = 2;
+                p->state = TVBOSS_MISSILE_STRAIGHT;
                 p->pos.timer = 0xB4;
                 p->vel.vx = d.vx / 128;
                 p->vel.vy = d.vy / 128;
@@ -684,7 +684,7 @@ void TVTower_Boss_UpdateMissiles_8013DF68(void *owner) {
                 p->vel.vz = d.vz / 256;
             }
             break;
-        case 2:
+        case TVBOSS_MISSILE_STRAIGHT:
             if (p->pos.timer == 0 || p->pos.vy >= -0x1020 ||
                 (p->shape != 0 && ((t = p->shape->contact >> 28) == 6 || t == 10 || t == CONTACT_HIT_BY_ATTACK))) {
                 p->pos.active = 0;
@@ -955,7 +955,7 @@ void TVTower_Boss_ClearGroundWaves_8013ECF4(void) {
     p = D_80144570_groundWaves;
 
     while (i >= 0) {
-        p->state = 0;
+        p->state = TVBOSS_WAVE_FREE;
         i--;
         p++;
     }
@@ -967,14 +967,14 @@ void TVTower_Boss_StartGroundWaves_8013ED18(s16 *pos) {
     s32 i;
     u16 r;
 
-    if (D_80144570_groundWaves[0].state == 0) {
+    if (D_80144570_groundWaves[0].state == TVBOSS_WAVE_FREE) {
         i = 1;
         e = D_80144570_groundWaves;
         D_800AE9D0_rand1 = (D_800AE9D0_rand1 * 5) + 1;
         r = D_800AE9D0_rand1 >> 8;
         t = &D_80143AA4_groundWaveParams[(r * 3) >> 8];
         do {
-            e->state = 1;
+            e->state = TVBOSS_WAVE_FALLING;
             e->x = pos[0];
             e->y = pos[1];
             e->z = pos[2];
@@ -1006,7 +1006,7 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *owner) {
     i = 1;
     p = D_80144570_groundWaves;
     for (; i >= 0; i--, p++) {
-        if (p->state == 0) {
+        if (p->state == TVBOSS_WAVE_FREE) {
             continue;
         }
 
@@ -1015,7 +1015,7 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *owner) {
         p->z += p->vz;
 
         switch (p->state) {
-        case 1:
+        case TVBOSS_WAVE_FALLING:
             p->vx = p->vx * 31 / 32;
             p->vy += 5;
 
@@ -1025,18 +1025,18 @@ void TVTower_Boss_UpdateGroundWaves_8013EE1C(void *owner) {
                 p->vy = 0;
                 D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
                 p->vz = -0x30 - ((D_800AE9D0_rand1 >> 8) & 0x1F);
-                p->state = 2;
+                p->state = TVBOSS_WAVE_ROLLING;
                 Sound_PlaySE_800878D0(0x94);
             }
 
             Effect_SpawnFrom_8006974C(0xCF, (Vec3s *)&p->x, D_80143718_effectScripts, 0);
             Effect_SpawnPuff_8006D5A8((struct PuffBytes *)&p->x);
             break;
-        case 2:
+        case TVBOSS_WAVE_ROLLING:
             Camera_Shake_80048A20(CAMERA_SHAKE_SMALL);
 
             if (p->z < -0x200) {
-                p->state = 0;
+                p->state = TVBOSS_WAVE_FREE;
             }
 
             D_800AE9D0_rand1 = D_800AE9D0_rand1 * 5 + 1;
@@ -1078,7 +1078,7 @@ void TVTower_Boss_InitBomb_8013F130(void) {
 
     while (i < 1) {
         TVTower_BindActorModel_8013D1F0(3, (Obj *)e, (void **)&e->anims);
-        e->state = 0;
+        e->state = TVBOSS_BOMB_STATE_FREE;
         i++;
         e++;
     }
@@ -1090,7 +1090,7 @@ TVBossBomb *TVTower_Boss_ClearBomb_8013F190(void)
     s32 i;
 
     for (i = 0; i < 1; i++, entry++) {
-        entry->state = 0;
+        entry->state = TVBOSS_BOMB_STATE_FREE;
     }
 
     return entry;
@@ -1103,7 +1103,7 @@ void TVTower_Boss_DropBomb_8013F1B4(SVECTOR *pos) {
     p = D_80144598_bomb;
 
     for (i = 0; i < 1; i++) {
-        if (p->state == 0) {
+        if (p->state == TVBOSS_BOMB_STATE_FREE) {
             p->state = TVBOSS_BOMB_STATE_FALL;
             p->posX = pos->vx;
             p->posY = pos->vy;
@@ -1131,7 +1131,7 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
     i = 0;
     e = D_80144598_bomb;
     for (; i <= 0; i++, e++) {
-        if (e->state == 0) {
+        if (e->state == TVBOSS_BOMB_STATE_FREE) {
             continue;
         }
 
@@ -1210,7 +1210,7 @@ void TVTower_Boss_UpdateBomb_8013F240(void) {
             break;
         case TVBOSS_BOMB_STATE_EXPLODE:
             if (e->timer >= 0x29) {
-                e->state = 0;
+                e->state = TVBOSS_BOMB_STATE_FREE;
             }
             break;
         }
@@ -1576,7 +1576,7 @@ void TVTower_Boss_Camera_801402D8(void *cam) {
     }
 
     p = D_80144598_bomb;
-    if (p->state != 0) {
+    if (p->state != TVBOSS_BOMB_STATE_FREE) {
         v.vy = 0;
         v.vx = p->posX - e->px;
         v.vz = p->posZ - e->pz;

@@ -23,6 +23,16 @@ typedef struct CountdownBanner {
     u16 tpage;                          // tpage word of the POLY_FT4
 } CountdownBanner;
 
+// CountdownBanner.state 0 and 5, seen at a Time Attack start from a saved scene with no input and no RAM write (the
+// camera not held): the state read 4 (already showing on the first row), then 3, 2 and 1 (the wide cell), each of these
+// three shown for 32 VSyncs; after each of the four, 5 for 16-17 VSyncs, a thin white line across the screen in the
+// shots (before it the shots show the digit 2 in pale cyan for 3, 1 in red for 2, and "START!" in pale cyan letters for
+// the wide cell), then 0 for 12 VSyncs with nothing drawn until the next value, and 0 to the record's end after the
+// last (seen in game). Spike was in player state 0x24 and then 0x25 for the first 95 VSyncs, from the scene. The other
+// values are the digit or image shown (SetDigit's argument, SetCoin's 1).
+#define COUNTDOWN_HIDDEN 0
+#define COUNTDOWN_CLOSING 5
+
 // An ordering-table entry (or a primitive's tag word): the next pointer's low 24 bits and a length;
 // read and written as libgpu.h's P_TAG.
 
@@ -85,17 +95,17 @@ void Countdown_Draw_800984C8(void) {
         return;
     }
 
-    if (D_800E0880_countdown.state == 0) {
+    if (D_800E0880_countdown.state == COUNTDOWN_HIDDEN) {
         return;
     }
 
     if (--D_800E0880_countdown.timer == 0) {
-        if (D_800E0880_countdown.state == 5) {
-            D_800E0880_countdown.state = 0;
+        if (D_800E0880_countdown.state == COUNTDOWN_CLOSING) {
+            D_800E0880_countdown.state = COUNTDOWN_HIDDEN;
             return;
         }
 
-        D_800E0880_countdown.state = 5;
+        D_800E0880_countdown.state = COUNTDOWN_CLOSING;
         D_800E0880_countdown.timer = 8;
         D_800E0880_countdown.extraSize = 0xFF;
     }
@@ -108,7 +118,7 @@ void Countdown_Draw_800984C8(void) {
     do {
         f = &D_800E0880_countdown;
 
-        if (D_800E0880_countdown.state == 5) {
+        if (D_800E0880_countdown.state == COUNTDOWN_CLOSING) {
             w = (0xFF - sz) * 2 + 0x100;
             col = f->timer * 8 + 0x40;
             n = 0;

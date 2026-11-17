@@ -246,6 +246,30 @@ extern void TVTower_Boss_Start_80140760(void);
 #define TVBOSS_BOMB_STATE_BOUNCE 2
 #define TVBOSS_BOMB_STATE_FUSE 3
 #define TVBOSS_BOMB_STATE_EXPLODE 4
+// 0, no bomb out: seen in RAM in the run below with the boss's hp written 4 by hand (before any of its placements or
+// swings): 0 until the drop, then 1 to 4, and 0 again from the row after the blast's 82 VSyncs to the record's end.
+// From the code DropBomb takes the slot only at 0, and the boss camera aims at the bomb while it is not 0.
+#define TVBOSS_BOMB_STATE_FREE 0
+
+// TVBossGroundWave.state, seen in RAM in a third run with no intro and no input (the setup below, the boss's hp not
+// written): two pairs of waves, both waves of a pair starting on the same row. 1 for 46-52 VSyncs: the wave rose 30 to
+// 75, then dropped 855 to 950 toward the deck while moving 1,320 to 1,600 toward -z; 2 for 82-118 VSyncs: on the deck
+// (y -4128) with x unchanged, sliding toward -z until z passed -512; then 0. The earlier run's shots show the waves as
+// white-orange flame shapes sliding along the deck toward Spike (TVBOSS_STATE_GROUND_ATTACK).
+#define TVBOSS_WAVE_FREE 0
+#define TVBOSS_WAVE_FALLING 1
+#define TVBOSS_WAVE_ROLLING 2
+
+// TVBossMissile.state, read only while the slot's active byte is 1 (from the code); a spent missile keeps 2 with active
+// 0. Seen in RAM in the same third run (nine launches in seven slots): 0 for 30-31 VSyncs from the launch, then 1 for
+// 35-36, then 2 for 76-324 until active went to 0. From the code 0 slows the missile down, 1 turns it toward Spike, and
+// 2 flies it straight until the deck, a touch or 0xB4 updates. Spike was knocked down four times in that run (player
+// state 0x1D, then 0x1E-0x21), each on the row a missile's active byte went to 0; what hit him was not told apart.
+// 1,859 VSyncs after the arrival he also went into player state 0x80 for 270 VSyncs and then 0x81 with no input, the
+// second to the record's end; what set them was not told apart.
+#define TVBOSS_MISSILE_LAUNCHED 0
+#define TVBOSS_MISSILE_TRACKING 1
+#define TVBOSS_MISSILE_STRAIGHT 2
 
 // TVBossActor.state values, seen in game. The others stay numbers.
 #define TVBOSS_STATE_TAKEOFF 0x08   // TVTower_Boss_StartTakeoff_8014097C: lifts off the floor
