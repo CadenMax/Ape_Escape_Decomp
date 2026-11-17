@@ -338,7 +338,7 @@ extern Player D_800EC2A0_player;
 // river), cookies held at 5 by hand, no camera hold; he was knocked back once (PLAYER_STATE_KNOCKED_BACK) in room 0x01,
 // what hit him not told apart. The states each class holds are the state table's, read from RAM at load. 0x10
 // (standing), 0x90 (climbing) and 0xB0 (the hip drop) stay numbers: no compare reads 0x90 or 0xB0 (PLAYER_CLASS_FLY
-// is below); the low nibble is not named. The same names are used where the code
+// is below); the low nibble is PLAYER_SIGHT_* (below). The same names are used where the code
 // reads the word through its own symbol, D_800EC310_playerStateFlags (Spike's Player + 0x70, the same word; from the
 // code), on whole-nibble compares only.
 #define PLAYER_CLASS_MASK 0xF0      // the class nibble (from the code)
@@ -383,6 +383,23 @@ extern Player D_800EC2A0_player;
 // from the code: the camera follow's three tests: in this class, while the camera's moveY is above 0, it moves its
 // target down and its eye up by moveY << 6, and its screen-y limit is 0x30 instead of 0x20.
 #define PLAYER_CLASS_FLY 0x50
+
+// Player.stateFlags' low nibble, named from the debug menu's text: the row of the monkeys' sight table
+// (MonParams.sight[8], a sight distance per row) that Spike's state picks. The MON PRM page binds its eight rows
+// labelled TO-MEI, RUN, WALK, SEISHI, HAI+FURI, HAI, FUSE and MARU to sight[0] .. sight[7] in that order (the loop in
+// DebugMenu_SetupMonParams_80043110), and both readers index sight[] with this nibble, so the value k is the row
+// labelled k: Monkey_DetectTarget_800405E4 (RUN's row for the RC car; MARU's row also read on its own, and a target
+// in MARU within range detected without the facing-angle test) and Monkey_TargetNear_800361D4 (only a nibble below
+// WALK, then RUN's row; MARU's row also read, for action 0x33 and as its last test). Written with a class nibble: by
+// the state table, the ridden boats (RUN, class 0: no reader takes class 0), the tanks (WALK, class 0) and the
+// idle-anim player mode (WALK, class 0x10). The HUD's unused debug bar also reads it, as a length ((8 - k) * 32). The
+// same names index fixed rows elsewhere in the monkey code (Monkey_DecideCalm_80037928 the SEISHI and RUN rows,
+// Monkey_Think_800412D0 the MARU row). Only these rows have code sites; nothing was recorded for them.
+#define PLAYER_SIGHT_MASK 0xF
+#define PLAYER_SIGHT_RUN 1
+#define PLAYER_SIGHT_WALK 2
+#define PLAYER_SIGHT_SEISHI 3
+#define PLAYER_SIGHT_MARU 7
 
 // Player.flags / prevFlags: requests to Player_Update, each bit set by one function (docs/player.md, field 0xE0).
 // From the code (the setters); BOARD was seen in game (Vehicle_RequestBoard_8009B490).

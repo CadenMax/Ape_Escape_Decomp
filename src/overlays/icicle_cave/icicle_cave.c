@@ -146,13 +146,24 @@ typedef struct {
     s16 u10;
     s16 size;
     s16 u14;
-    u8 phase;
+    u8 phase;               // DRIP_PHASE_*
     u8 pad17;
     s16 timer;
     s16 reload;
     u8 u, v;
     u8 pad1E, pad1F;
 } Puff;
+
+// Puff.phase of a drip source (Mechanism_DripsUpdate_80140124; room 0x20's 31 sources at load, room 0x1E none): the
+// same two phases as Raining Lake's copy, with a sound at the landing (from the code). Seen in RAM in room 0x20 with no
+// input, cookies held at 5 by hand and the camera not held; sources 0-3 read, y grows down.
+#define DRIP_PHASE_FALL 0               // from the source's start, 118, 83 and 82, 95 and 94, 130 VSyncs in whole runs
+                                        // (sources 0-3); source 0 hung 68 VSyncs, then fell, 2,160 down in y to the
+                                        // ground height on DRIP_PHASE_LANDED's first row (sources 1-3: 496, 1,008,
+                                        // 2,800)
+#define DRIP_PHASE_LANDED 1             // from the row the drop reached the ground height, 6 VSyncs in each of six
+                                        // whole runs, then the source went inactive (the value left at 1 until its
+                                        // next start)
 
 typedef struct {
     s32 otz;
@@ -1104,7 +1115,7 @@ void ZakoAI_Type13_Charge_8013F278(Zako *z) {
     dst[0] = z->velX;
     dst[1] = z->velY;
     dst[2] = z->velZ;
-    z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x800000;
+    z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
     Obj_ApplyVelocity_80055510(z);
     z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 1, 0x103);
 }
@@ -1368,7 +1379,7 @@ void ZakoAI_Type12_17_Update_8013FCE0(Zako *z) {
         D_801422E0_type12ChaseMinY = -0x764;
         z->shadowSize = 0;
         z->anim = 0;
-        z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x400000;
+        z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_EULER;
         z->animFrame = z->animTable[0].start;
         z->animFrame = (z->animTable[z->anim].end * (RND() >> 8)) / 255;
         Obj_Countdown_800558AC(z, (RND() >> 9) + 0x40);
@@ -1519,7 +1530,7 @@ s32 Mechanism_DripsUpdate_80140124(void) {
                 e->size = 0;
                 e->y = e->sy;
                 e->z = e->sz;
-                e->phase = 0;
+                e->phase = DRIP_PHASE_FALL;
                 *(u32 *)&D_801422E8_dripSources[i].u = 0x170F60C0;
             }
         }
@@ -1529,7 +1540,7 @@ s32 Mechanism_DripsUpdate_80140124(void) {
     for (i = 0; i < D_801426E8_dripCount; i++, e++) {
         if (e->active != 0) {
             switch (e->phase) {
-            case 0:
+            case DRIP_PHASE_FALL:
                 if (e->tick == 10) {
                     e->u += 0x10;
                 }
@@ -1554,7 +1565,7 @@ s32 Mechanism_DripsUpdate_80140124(void) {
                     }
                 }
                 break;
-            case 1:
+            case DRIP_PHASE_LANDED:
                 e->v += 8;
 
                 if (e->tick >= 3) {
@@ -1608,7 +1619,7 @@ s32 Mechanism_DripsUpdate_80140124(void) {
         y0 = sy - h / 2;
 
         switch (e->phase) {
-        case 0:
+        case DRIP_PHASE_FALL:
             setlen(p, 9);
             p->c0 = 0x2E5A3728;
             setquad(p, x0, y0, w, h);
@@ -1619,7 +1630,7 @@ s32 Mechanism_DripsUpdate_80140124(void) {
             addPrim(&ot[scr->otz], p);
             p++;
             break;
-        case 1:
+        case DRIP_PHASE_LANDED:
             setlen(p, 9);
             p->c0 = 0x2E6E4B3C;
             setquad(p, x0, y0, w, h);
@@ -1787,7 +1798,7 @@ void IcicleCave_BoatRidden_80140AFC(void) {
     D_800EC2A0_player.area = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     D_800EC2A0_player.velZ = 0;
     D_800EC2A0_player.velX = 0;
-    D_800EC2A0_player.stateFlags = 1;
+    D_800EC2A0_player.stateFlags = PLAYER_SIGHT_RUN;
 
     if ((D_800EC2A0_player.area >> 12) == 1) {
         D_800EC2A0_player.waterBoxY = ((HwBlk *)0x1F8003D4)->y;

@@ -802,11 +802,11 @@ void RoomModel_StepFrame_80016E88(RoomModel *rm) {
     ptr = (u16 *)((u32 *)inner + inner->tblofs);
     next = frame + 1;
 
-    if (!(flags & 1)) {
+    if (!(flags & ROOMMODEL_ANIM_NO_STEP)) {
         if (*ptr < next) {
             next = 1;
 
-            if (flags & 2) {
+            if (flags & ROOMMODEL_ANIM_HOLD_LAST) {
                 next = frame;
             }
         }

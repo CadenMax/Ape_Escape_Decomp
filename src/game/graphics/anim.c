@@ -517,12 +517,12 @@ void RoomModel_Bind_80015C54(RoomModel *rm, RoomModelHdr *hdr) {
             rm->frame = 0;
             rm->animFlags = 0;
 
-            if (f & 0x4000) {
-                rm->animFlags = 1;
+            if (f & ROOMMODEL_BIND_NO_STEP) {
+                rm->animFlags = ROOMMODEL_ANIM_NO_STEP;
             }
 
-            if (f & 0x8000) {
-                rm->animFlags |= 2;
+            if (f & ROOMMODEL_BIND_HOLD_LAST) {
+                rm->animFlags |= ROOMMODEL_ANIM_HOLD_LAST;
             }
         }
     }

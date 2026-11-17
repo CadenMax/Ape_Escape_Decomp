@@ -47,11 +47,20 @@ typedef struct Scene {
 // One entry of the scene's object table (Cutscene_BindObjects_8013998C); D_8013C5D0_objectEntries
 // points at the first. The low 24 bits of the whole word are the object's data offset in words.
 typedef struct CutObjEntry {
-    u16 flags;              // 0x00 bit 0: set prim byte-3 bit 1 and prim byte-2 bits 3-4 = flags bits 1-2; bit 3: clear prim byte-3 bit 0;
-                            //      bit 4: private copy of the colour buffers (colours +0x4, srcColours +0x18) (Cutscene_BindObjects_8013998C via Cutscene_SetPrimFlags_8013B940)
+    u16 flags;              // 0x00 CUTOBJ_COPY_* (bits 1-2: the semi-transparency rate for CUTOBJ_COPY_SEMI_TRANS)
     u8 ref;                 // 0x02 type 4: the object it copies
     u8 type;                // 0x03 2 = room-format model, 3 = boned model, 4 = copy of object ref (Cutscene_GetObjectType)
 } CutObjEntry;
+
+// CutObjEntry.flags, from the code only (not seen at work): read only for a type-4 entry (a copy of object ref), by
+// Cutscene_BindObjects_8013998C after it copies the source's primitive list. SEMI_TRANS makes every copied prim
+// semi-transparent at the rate in bits 1-2 (GPU code bit 1, and the rate into the prim's byte 2 and, for a
+// textured prim, its tpage); TEX_SHADED clears every copied prim's raw-texture bit (setShadeTex 0: its texture is
+// lit by the prim's colour); OWN_COLOURS gives the copy its own two colour buffers (colours and the depth-cue source
+// srcColours), each a copy of the source's colours (through Cutscene_SetPrimFlags_8013B940 for the first two).
+#define CUTOBJ_COPY_SEMI_TRANS 0x1
+#define CUTOBJ_COPY_TEX_SHADED 0x8
+#define CUTOBJ_COPY_OWN_COLOURS 0x10
 
 // The head of a command packet in a scene's command list: Cutscene_Play* runs each through
 // D_8013C21C_cmdHandlers[cmd] with the data after the head, then steps to the next packet by len halfwords.

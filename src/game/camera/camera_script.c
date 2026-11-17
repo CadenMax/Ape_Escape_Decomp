@@ -214,7 +214,8 @@ s32 Camera_FindZone_8004BDB8(SVECTOR *p) {
             continue;
         }
 
-        if ((e[i].flags & 0x8300) == 0x8100) {
+        if ((e[i].flags & (CAMZONE_FLAG_ENTERED | CAMZONE_FLAG_ONCE_OFF | CAMZONE_FLAG_ONCE)) ==
+            (CAMZONE_FLAG_ENTERED | CAMZONE_FLAG_ONCE)) {
             continue;
         }
 

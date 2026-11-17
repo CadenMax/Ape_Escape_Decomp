@@ -1062,7 +1062,7 @@ s32 Hud_DrawChipCount_8005FDA0(void) {
     pos.vy = y0 + 0x16;
     pos.vz = 0x148;
     memset(&rot, 0, 8);
-    *(s32 *)0x1F8003C8 = 2;
+    *(s32 *)0x1F8003C8 = SCREEN_DRAW_ENV_MAP;
     rot.vy = D_800EC410_game.frame << 5;
     drawRot = rot;
     scale = D_800A5AF0_itemCountModelScale;
@@ -1131,7 +1131,7 @@ void Hud_DrawFreezeGauge_8005FFF4(s32 t) {
     D_800EC410_game.prim = l.lineF3;
     a = D_800A5B00_freezeGaugeModelPos;
     memset(&c, 0, 8);
-    *(s32 *)0x1F8003C8 = 2;
+    *(s32 *)0x1F8003C8 = SCREEN_DRAW_ENV_MAP;
     c.vy = D_800EC410_game.frame << 6;
     b = c;
     d = D_800A5B08_freezeGaugeModelScale;

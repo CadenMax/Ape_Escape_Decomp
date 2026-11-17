@@ -878,7 +878,7 @@ void ZakoAI_Type1D_Update_8013E8B4(Zako *z) {
 
     if (z->kbMode != ZAKO_KB_NONE) {
         if (((z->flags.w >> 10) & 1) == 0) {
-            z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x400000;
+            z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_EULER;
             z->rotX = (z->rotX + 0x1B8) % 0x1000;
         } else {
             z->flags.w &= ~ZAKO_FLAG_ROT_MODE;
@@ -1701,7 +1701,7 @@ void ZakoAI_Type10_4B_Charge_801407DC(Zako *entity) {
     dst[0] = entity->velX;
     dst[1] = entity->velY;
     dst[2] = entity->velZ;
-    entity->flags.w = (entity->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x800000;
+    entity->flags.w = (entity->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
     Obj_ApplyVelocity_80055510(entity);
     entity->hit[0] = Zako_AddHitSphereNear_80058240(entity, (entity->radius + 0x32), entity->posX,
                                   (entity->posY - 0x1E), entity->posZ, 1, 0x103);

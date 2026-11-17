@@ -259,7 +259,7 @@ void ZakoAI_Type1D_Update_8013D67C(Zako *z) {
 
     if (z->kbMode != ZAKO_KB_NONE) {
         if (((z->flags.w >> 10) & 1) == 0) {
-            z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x400000;
+            z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_EULER;
             z->rotX = (z->rotX + 0x1B8) % 0x1000;
         } else {
             z->flags.w &= ~ZAKO_FLAG_ROT_MODE;

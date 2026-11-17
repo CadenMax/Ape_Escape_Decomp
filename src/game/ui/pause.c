@@ -73,7 +73,7 @@ typedef struct PauseState {
 // The scratchpad (0x1F800000) as Pause_DrawRingButton reads it: Model_DrawScreen_800207D4's draw mode word.
 typedef struct {
     s32 pad[242];
-    s32 drawMode;                       // Model_DrawScreen mode: 0 model colours, 1 colours / 4 (greyed out)
+    s32 drawMode;                       // Model_DrawScreen mode (SCREEN_DRAW_*; DIM for a disabled button)
 } ScratchDrawMode;
 
 // The background blur D_800BF038_pauseBlur.
@@ -583,9 +583,9 @@ u8 *Pause_DrawRingButton_8007F644(s32 x, s32 y, s32 button, s32 mode, u8 *prim, 
     }
 
     if (Pause_ButtonEnabled_800820C4(button) != 0) {
-        scr->drawMode = 0;
+        scr->drawMode = SCREEN_DRAW_COLOURS;
     } else {
-        scr->drawMode = 1;
+        scr->drawMode = SCREEN_DRAW_DIM;
         rot.x = 0;
         rot.y = 0;
         rot.z = 0;

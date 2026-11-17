@@ -2198,7 +2198,7 @@ void JungleRiver_BoatRiddenUpdate_8014186C(void) {
     D_800EC2A0_player.area = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     D_800EC2A0_player.velZ = 0;
     D_800EC2A0_player.velX = 0;
-    D_800EC2A0_player.stateFlags = 1;
+    D_800EC2A0_player.stateFlags = PLAYER_SIGHT_RUN;
 
     if ((D_800EC2A0_player.area >> 12) == 1) {
         D_800EC2A0_player.waterBoxY = ((HwBlk *)0x1F8003D4)->y;

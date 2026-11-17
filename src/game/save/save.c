@@ -102,7 +102,7 @@ typedef struct CoinEntry {
 // A save slot (CardSlot) as Save_CompletionScore_8009824C reads it.
 typedef struct CardSlotScore {
     u8 pad0[0x28];
-    u8 stageStatus[0x19];               // CardSlot.stageStatus
+    u8 stageStatus[0x19];               // CardSlot.stageStatus (CLEAR_STATUS_*)
     u8 pad41[0x5];
     u8 stageStatus1E;                   // stageStatus[0x1E] (outside the local 0x19-entry stageStatus)
     u8 pad47;
@@ -192,7 +192,7 @@ s32 Save_NewGame_80095A40(void) {
     }
 
     for (i = 0; i < 0x20; i++) {
-        D_800E00D8_save.stageStatus[i] = 0;
+        D_800E00D8_save.stageStatus[i] = CLEAR_STATUS_NONE;
         D_800E00D8_save.monkeysCaught[i] = 0;
         D_800E00D8_save.bestTimes[i] = -1;
     }
@@ -1332,9 +1332,9 @@ s32 Save_CompletionScore_8009824C(CardSlotScore *save) {
 
     for (i = 0; i < 25; i++) {
         if (i != 0 && i != 7 && i != 14 && i != 18 && i != 19 && i != 23) {
-            if (save->stageStatus[i] == 1) {
+            if (save->stageStatus[i] == CLEAR_STATUS_CLEARED) {
                 score += 15;
-            } else if (save->stageStatus[i] == 2) {
+            } else if (save->stageStatus[i] == CLEAR_STATUS_COMPLETED) {
                 score += 25;
             }
 
@@ -1348,7 +1348,7 @@ s32 Save_CompletionScore_8009824C(CardSlotScore *save) {
         }
     }
 
-    if (save->stageStatus1E == 2) {
+    if (save->stageStatus1E == CLEAR_STATUS_COMPLETED) {
         score += 15;
     }
 

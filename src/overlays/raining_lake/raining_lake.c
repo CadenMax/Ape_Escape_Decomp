@@ -102,7 +102,7 @@ typedef struct {
 // at a fixed point 500 from source 0 in x, looking at the point midway between it and the ground below it, and
 // cookies held at 5 by hand. Four of the room's 21 sources read: each phase 0 run and its drop differ by source, and
 // phase 1 was 6 VSyncs in every whole run. Primitive Ocean's and Urban City's copies are the same code (from the
-// code); Icicle Cave's adds a sound at the landing and is left as numbers.
+// code); Icicle Cave's adds a sound at the landing and was seen in its own room (icicle_cave.c).
 #define DRIP_PHASE_FALL 0               // from the source's start: 78, 126, 94 and 118 VSyncs. Source 0 hung 68 VSyncs,
                                         // then fell 225 in y in its last 10 VSyncs (the rest of the 310 to the ground
                                         // height on DRIP_PHASE_LANDED's first row); in the

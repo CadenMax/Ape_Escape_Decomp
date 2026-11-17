@@ -49,7 +49,7 @@ typedef struct CardSlot {
     s32 slingMaxPacked;         // 0x010 Game.slingFlashMax << 8 | Game.slingGuidedMax
     u32 options;            // 0x014 bit 0 stereo, bit 1 vibration, bits 16-23 / 24-31 the two volumes
     u8 name[0x10];          // 0x018 slot name ("File1" ... by default)
-    u8 stageStatus[0x20];   // 0x028 D_800DFD30_stageStatus (+0x40 = level 0x18)
+    u8 stageStatus[0x20];   // 0x028 D_800DFD30_stageStatus (CLEAR_STATUS_*; +0x40 = level 0x18)
     u8 monkeysCaught[0x20]; // 0x048 D_800DFD58_stageMonkeysCaught
     u16 coinTable[0x80];    // 0x068 D_800DFC30_coinTable
     s32 minigameData[0x63];     // 0x168 mini-game save data, 0x84 bytes per mini-game id (Save_MinigameData_800119F4; Minigame_Run_80011A2C passes 0x40 halfwords to the game); room for three

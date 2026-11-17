@@ -111,7 +111,7 @@ void Game_InitSystem_8005CD70(void) {
     Gte_SetProjection_80020AA8();
     DrawSyncCallback(Game_DrawSyncCallback_8005CFE0);
     VSyncCallback(Game_VSyncCallback_8005CF54);
-    D_800E55A0_padActionStickMode = 0;
+    D_800E55A0_padActionStickMode = PAD_ACTION_STICK_OBJECTIVE;
     Cd_LoadFileTable_80011CF8();
 }
 

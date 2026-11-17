@@ -17,7 +17,7 @@
 // Spike standing inside it (Camera_FindZone_8004BDB8) starts its camera script (Camera_UpdateZone_8004BF40).
 typedef struct CameraZone {
     s16 script;             // 0x00 index into the script list whose name matches (Camera_InitRoom_80047774)
-    u16 flags;              // 0x02 bits 0-3 camera actor running it, 13-14 mode, 15 entered (CAMZONE_*)
+    u16 flags;              // 0x02 bits 0-3 camera actor, 8-9 once / once off, 13-14 mode, 15 entered (CAMZONE_*)
     s16 x, y, z;            // 0x04 box centre
     s16 w, h, d;            // 0x0A box size
     s32 name[8];            // 0x10 32-byte name, matched against CameraScriptRef.name
@@ -30,9 +30,15 @@ typedef struct CameraZone {
 // and PLAYER_STATE_LAUNCHED three times, thrown up and down, cause not told apart), The Great Wall room 0x29 (he
 // fell, landed and stood; after the second drop PLAYER_STATE_LAND_HURT 0x4B, cut at the end) and Raining Lake room
 // 0x02 (he fell into water twice, PLAYER_STATE_SWIM_STILL; after the placement back, jump states 8 / 9 with no button,
-// cause not told apart). Every entry and leaving below was made by a placement unless it says otherwise. Bits 8-9
-// (from the code Camera_FindZone_8004BDB8 skips a zone whose bits 8, 9 and 15 read 1, 0 and 1) stay numbers.
+// cause not told apart). Every entry and leaving below was made by a placement unless it says otherwise.
 #define CAMZONE_CAMERA_MASK 0xF         // the camera actor the zone runs, 0 = none (from the code)
+// Bits 8 and 9, from the code only: they come from the room file (the script list entry's flags, copied by
+// Camera_InitRoom_80047774) and their one reader is Camera_FindZone_8004BDB8, which skips a zone whose bits 15, 9 and
+// 8 read 1, 0 and 1: with ONCE and without ONCE_OFF the zone is found only until Spike has entered it once
+// (CAMZONE_FLAG_ENTERED); ONCE_OFF does nothing without ONCE. No zone in the room scenes' load printouts had either
+// bit (190 zones in 59 scenes), so neither was seen at work.
+#define CAMZONE_FLAG_ONCE 0x0100
+#define CAMZONE_FLAG_ONCE_OFF 0x0200
 #define CAMZONE_MODE_MASK 0x6000        // bits 13-14, the zone's mode (from the code)
 #define CAMZONE_MODE_ON_ENTRY 0x0000    // a camera actor made each time Spike enters (it becomes the view's script
                                         // camera) and freed each time he leaves (from the code): room 0x3C's zone

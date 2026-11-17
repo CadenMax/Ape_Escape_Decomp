@@ -105,9 +105,12 @@ typedef struct Type6BScatterPartsObj {
     s32 z;
 } Type6BScatterPartsObj;
 
+// An attach point record as ZakoAI_Type6B_SetAnim_8013F1F4 writes it through attach0 / attach1: the record
+// Zako_AllocAttachPoint_80057160 hands out (+8 bone, +0xA vertex, -1 = the bone's origin), whose bone point
+// Zako_UpdateAttachPoints_800516F8 refreshes (from the code). A bone and a vertex index, not modes.
 typedef struct {
     u8 pad[8];
-    s16 mode, id;
+    s16 bone, vertex;
 } Type6BSetAnimEntry;
 
 typedef struct Part {
@@ -586,7 +589,7 @@ void ZakoAI_Type10_4B_Charge_8013DE44(Zako *z) {
         dir = &z->dir;
         dir->vy = z->velY;
         dir->vz = z->velZ;
-        z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x800000;
+        z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
         VectorNormalSS(dir, dir);
         Obj_ApplyVelocity_80055510(z);
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 0x401, 0x103);
@@ -1061,22 +1064,22 @@ void ZakoAI_Type6B_SetAnim_8013F1F4(Zako *obj, s32 animation) {
 
     switch (animation) {
     case 9:
-        att1->mode = 7;
-        att0->mode = 7;
-        att0->id = 0x5D;
-        att1->id = 0x5E;
+        att1->bone = 7;
+        att0->bone = 7;
+        att0->vertex = 0x5D;
+        att1->vertex = 0x5E;
         return;
     case 8:
-        att1->mode = 0x11;
-        att0->mode = 0x11;
-        att0->id = 0xE5;
-        att1->id = -1;
+        att1->bone = 0x11;
+        att0->bone = 0x11;
+        att0->vertex = 0xE5;
+        att1->vertex = -1;
         return;
     case 5:
-        att1->mode = 0x10;
-        att0->mode = 0x10;
-        att0->id = 0xCB;
-        att1->id = 0xC5;
+        att1->bone = 0x10;
+        att0->bone = 0x10;
+        att0->vertex = 0xCB;
+        att1->vertex = 0xC5;
         return;
     }
 }
@@ -1711,7 +1714,7 @@ void ZakoAI_Type08_Update_80140800(Zako *obj) {
         obj->turnSpeed = 0x5B;
         obj->radius = 0xC8;
         obj->height = 0xC8;
-        obj->flags.w = (obj->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x800000;
+        obj->flags.w = (obj->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
         obj->drops = 4;
         obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
         obj->size = 6;

@@ -974,7 +974,7 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
         }
         break;
     case ZAKO_T6C_STATE_DEFEATED:
-        z->flags.bits.rotMode = 1;
+        z->flags.bits.rotMode = ZAKO_ROT_MODE_EULER;
         z->rotX = (z->rotX + 3) % 0x1000;
         z->rotZ = (z->rotZ + 5) % 0x1000;
 

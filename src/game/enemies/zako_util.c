@@ -1146,21 +1146,21 @@ void Zako_InitGenerator_80057FF0(Zako *z, s32 type, s32 param) {
         break;
     case 0x23:
         D_800E7860_zakoGen.slot = param;
-        D_800E7860_zakoGen.mode = 1;
+        D_800E7860_zakoGen.mode = ZAKO_GEN_DROP;
         break;
     case 0x57:
         D_800E7860_zakoGen.slot = param;
-        D_800E7860_zakoGen.mode = 4;
+        D_800E7860_zakoGen.mode = ZAKO_GEN_STREAM;
         break;
     case 0x2E:
     case 0x40:
     case 0x45:
         D_800E7860_zakoGen.slot = param;
-        D_800E7860_zakoGen.mode = 2;
+        D_800E7860_zakoGen.mode = ZAKO_GEN_COPY;
         break;
     case 0x3D:
         D_800E7860_zakoGen.slot = param;
-        D_800E7860_zakoGen.mode = 3;
+        D_800E7860_zakoGen.mode = ZAKO_GEN_BURST;
         break;
     case 0x1A:
         D_800E7860_zakoGen.live++;

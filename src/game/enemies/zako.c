@@ -180,7 +180,7 @@ void Zako_InitRoom_800505E8(void) {
     D_800E7890_zakoCtl.pathCount = 0;
     D_800E7890_zakoCtl.count = 0;
     D_800E7890_zakoCtl.attachCount = 0;
-    D_800E7860_zakoGen.mode = 0;
+    D_800E7860_zakoGen.mode = ZAKO_GEN_NONE;
     D_800E7860_zakoGen.live = 0;
     D_800E7860_zakoGen.burstLeft = 0;
     D_800E7860_zakoGen.altPlaceBurstLeft = 0;
@@ -685,9 +685,9 @@ void Zako_CalcMatrix_800518CC(Zako *z) {
     u8 size;
 
     mode = (z->flags.w >> 22) & 3;
-    if (mode == 0) {
+    if (mode == ZAKO_ROT_MODE_YAW) {
         Matrix_FromDirXZ_80014824((u16 *)&z->dir, (u16 *)z->boneMats);
-    } else if (mode == 1) {
+    } else if (mode == ZAKO_ROT_MODE_EULER) {
         rot.vx = z->rotX;
         rot.vy = (0x1C00 - z->heading) % 4096;
         rot.vz = z->rotZ;
@@ -990,7 +990,7 @@ void Zako_StartKnockback_800522C8(Zako *z, SVECTOR *dir, s32 speed, s16 angleOrD
         z->velY = -((rsin(angleOrDecel) * (s16)speed * 2) >> 12);
         z->velZ = -((rcos(angleOrDecel) * (s16)speed * 2) >> 12);
         break;
-    case 5:
+    case ZAKO_KB_SLIDE:
         z->velZ = -speed;
         z->velY = 0;
         z->velX = 0;
@@ -1015,15 +1015,15 @@ void Zako_ApplyKnockback_8005242C(Zako *z, CollisionShape *shape) {
     KnockbackKind *entry;
 
     switch (D_800E7890_zakoCtl.kbMode) {
-    case 1:
+    case ZAKO_DEBUG_KB_AIRBORNE:
         speed = D_800E7890_zakoCtl.value1;
         angleOrDecel = (D_800E7890_zakoCtl.value2 << 12) / 360;
         z->kbMode = ZAKO_KB_AIRBORNE;
         break;
-    case 2:
+    case ZAKO_DEBUG_KB_SLIDE:
         speed = D_800E7890_zakoCtl.value1;
         angleOrDecel = D_800E7890_zakoCtl.value2;
-        z->kbMode = 5;
+        z->kbMode = ZAKO_KB_SLIDE;
         break;
     default:
         if (z->kbForce != 0) {
@@ -1034,7 +1034,7 @@ void Zako_ApplyKnockback_8005242C(Zako *z, CollisionShape *shape) {
             if ((shape->flags & COLLSHAPE_KNOCK_MASK) == COLLSHAPE_KNOCK_AIRBORNE) {
                 z->kbMode = ZAKO_KB_AIRBORNE;
             } else {
-                z->kbMode = 5;
+                z->kbMode = ZAKO_KB_SLIDE;
             }
         }
 
@@ -1227,13 +1227,13 @@ s16 Zako_UpdateKnockback_80052A44(Zako *obj) {
                 obj->flags.w |= ZAKO_FLAG_KB_DONE;
             v = obj->velY;
 
-            if (D_800E7890_zakoCtl.kbMode == 1)
+            if (D_800E7890_zakoCtl.kbMode == ZAKO_DEBUG_KB_AIRBORNE)
                 t = v + D_800E7890_zakoCtl.value3;
             else
                 t = v + D_800AF410_knockbackTable[obj->kbIndex].gravity;
             obj->velY = t;
             break;
-        case 5:
+        case ZAKO_KB_SLIDE:
             if (Zako_KnockbackSlide_80052820(obj) != 0 || ABSDIFF(obj->posY, ground) > 0x80)
                 obj->flags.w |= ZAKO_FLAG_KB_DONE;
             obj->posY = ground;

@@ -587,7 +587,7 @@ typedef struct DebrisInit {
     s16 velX;                           // 0x36
     s16 velY;                           // 0x38
     s16 velZ;                           // 0x3A
-    u8 state;                           // 0x3C 3 at spawn, -1 per ground bounce, 0 = free (Debris.state)
+    u8 state;                           // 0x3C 3 at spawn, -1 per ground bounce, DEBRIS_FREE = free (Debris.state)
     u8 timer;                           // 0x3D
     s16 groundY;                        // 0x3E Ground_GetHeight_80043420 at spawn
     s16 index;                          // 0x40 room model index
@@ -611,11 +611,17 @@ typedef struct {
     SVECTOR rotVel;                     // 0x28
     Vec3s pos;                        // 0x30
     Vec3s vel;                        // 0x36
-    s8 state;                           // 0x3C
+    s8 state;                           // 0x3C ground bounces left, DEBRIS_FREE = slot free
     u8 timer;                           // 0x3D
     s16 groundY;                        // 0x3E
     s16 index;                          // 0x40
 } Debris;
+
+// Debris.state 0, from the code: a free slot (Effect_ClearDebris_80071158 writes it; Effect_UpdateDebris_800713D0 skips
+// it and frees a piece when its count reaches it at a landing). Any other value is a count, not a state: 3 at spawn,
+// one less at each landing (a puff; it bounces back up at a third of its speed while any is left), and with fewer than
+// 2 left the piece moves and is drawn only on every second update. Not seen at work.
+#define DEBRIS_FREE 0
 
 DebrisPiece D_800B2140_debrisPieces[] = {
     { 0, 0, -256, 4096, 4096, 409 }, { 256, 0, 0, 409, 4096, 4096 }, { 0, -512, 0, 4096, 409, 4096 },
@@ -687,7 +693,7 @@ void Effect_ClearDebris_80071158(void) {
     base = D_800BB9E0_debris;
     p = base + 11;
     do {
-        p->state = 0;
+        p->state = DEBRIS_FREE;
         i += -1;
         p--;
     } while (i >= 0);
@@ -741,7 +747,7 @@ void Effect_UpdateDebris_800713D0(void) {
     s16 vy;
 
     for (i = 11, d = D_800BB9E0_debris; i >= 0; i--, d++) {
-        if (d->state == 0) {
+        if (d->state == DEBRIS_FREE) {
             continue;
         }
 
@@ -772,7 +778,7 @@ void Effect_UpdateDebris_800713D0(void) {
             d->pos.y = d->groundY;
             Effect_Spawn_80069918(EFFECT_PUFF, &d->pos);
             d->state--;
-            if (d->state != 0) {
+            if (d->state != DEBRIS_FREE) {
                 d->vel.y = -d->vel.y / 3;
             }
         }

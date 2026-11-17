@@ -1180,7 +1180,7 @@ L62CC8:
     Player_HandleContact_80067028();
 
     if (D_800EC410_game.playerMode == PLAYER_MODE_IDLE_ANIM) {
-        D_800EC2A0_player.stateFlags = 0x12;
+        D_800EC2A0_player.stateFlags = 0x10 | PLAYER_SIGHT_WALK;
     } else {
         u32 w = sc->states[D_800EC2A0_player.state & 0x7F].flags.w;
         D_800EC2A0_player.stateFlags = ((w >> 24) & 0xF) | ((w >> 28) << 4);

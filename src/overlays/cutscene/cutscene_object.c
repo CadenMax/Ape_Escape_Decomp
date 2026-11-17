@@ -235,20 +235,20 @@ void Cutscene_BindObjects_8013998C(u32 *data) {
             memcpy(d, b, len);
             buf += len;
 
-            if (f->flags & 1) {
+            if (f->flags & CUTOBJ_COPY_SEMI_TRANS) {
                 ps.mask = 3;
                 ps.semiTrans = 1;
                 ps.abr = (f->flags >> 1) & 3;
                 Cutscene_SetPrimFlags_8013B940((struct Prim *)d, m, (struct PrimSet *)&ps);
             }
 
-            if (f->flags & 8) {
+            if (f->flags & CUTOBJ_COPY_TEX_SHADED) {
                 ps.mask = 4;
                 ps.shadeTex = 0;
                 Cutscene_SetPrimFlags_8013B940((struct Prim *)d, m, (struct PrimSet *)&ps);
             }
 
-            if (f->flags & 0x10) {
+            if (f->flags & CUTOBJ_COPY_OWN_COLOURS) {
                 f = (CutObjEntry *)(*(Obj ***)&D_8013C5D4_objects)[i];
                 ((Obj *)f)->colours = buf;
                 memcpy(buf, a, c * 4);

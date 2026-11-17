@@ -643,10 +643,10 @@ s32 Title_DebugOptionMenu_80136F6C(void) {
         if (PRESSED((PAD_RIGHT | PAD_LEFT))) {
             Sound_PlaySE_800878D0(1);
 
-            if (D_800E53E0_pad.actionStickMode == 0) {
-                D_800E53E0_pad.actionStickMode = 1;
+            if (D_800E53E0_pad.actionStickMode == PAD_ACTION_STICK_OBJECTIVE) {
+                D_800E53E0_pad.actionStickMode = PAD_ACTION_STICK_SUBJECTIVE;
             } else {
-                D_800E53E0_pad.actionStickMode = 0;
+                D_800E53E0_pad.actionStickMode = PAD_ACTION_STICK_OBJECTIVE;
             }
         }
         break;

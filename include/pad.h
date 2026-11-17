@@ -116,9 +116,18 @@ typedef struct Pad {
     s16 repeatTimer2;       // 0x1BA port 2
     s16 rightTravel;        // 0x1BC sum of |change| of the right stick over the ring (shaking)
     s16 leftTravel;         // 0x1BE same for the left stick
-    s32 actionStickMode;    // 0x1C0 debug OPTION MENU "Action Stick": 0 Objective, 1 Subjective (alias D_800E55A0_padActionStickMode)
+    s32 actionStickMode;    // 0x1C0 PAD_ACTION_STICK_* (alias D_800E55A0_padActionStickMode)
     u8 pad1C4[0xC];         // 0x1C4 no access in retail or the prototype
 } Pad;
+
+// Pad.actionStickMode, named from the debug OPTION MENU's text (bns.009800 Title_DebugOptionMenu_80136F6C): its
+// "%c Action Stick" row toggles the word between 0 and 1 and prints "Objective" for 0 and "Subjective" for any other
+// value. Game_InitSystem_8005CD70 and the memory card screen's two pad set-ups write OBJECTIVE. From the code, its one
+// other reader, Pad_Update_80013254, takes the right stick's side / forward values from the stick turned by the camera
+// and measured against Spike's facing for OBJECTIVE, and from the stick as it is (side = -x, forward = z) otherwise.
+// The menu is never opened in the game (its sub-state is never set), so SUBJECTIVE was not seen at work.
+#define PAD_ACTION_STICK_OBJECTIVE 0
+#define PAD_ACTION_STICK_SUBJECTIVE 1
 
 // Pad_Vibrate_8001418C / Pad_StopVibrate_8001422C motor numbers, Pad.motor[0] and [1]: motor 0 is only switched on
 // or off (every Pad_Vibrate call for it passes power 1), motor 1 takes a power level (0x3C-0xB4 in the calls). Which

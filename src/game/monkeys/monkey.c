@@ -1660,7 +1660,7 @@ s32 Monkey_TargetNear_800361D4(void) {
         }
     }
 
-    flag = (D_800B4DB8_monkeyTarget->stateFlags & 0xF) < 2U;
+    flag = (D_800B4DB8_monkeyTarget->stateFlags & PLAYER_SIGHT_MASK) < (u32)PLAYER_SIGHT_WALK;
     if (flag != 0) {
         if (D_800B4DC8_curMonkey->targetDist < D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[flag]) {
             return 1;
@@ -1668,12 +1668,13 @@ s32 Monkey_TargetNear_800361D4(void) {
     }
 
     if (D_800B4DC8_curMonkey->action == 0x33) {
-        if (D_800B4DC8_curMonkey->targetDist < D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[7] * 3) {
+        if (D_800B4DC8_curMonkey->targetDist <
+            D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[PLAYER_SIGHT_MARU] * 3) {
             return 1;
         }
     }
 
-    return D_800B4DC8_curMonkey->targetDist < D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[7];
+    return D_800B4DC8_curMonkey->targetDist < D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[PLAYER_SIGHT_MARU];
 }
 
 void Monkey_StartIdle_80036320(void) {
@@ -2252,7 +2253,7 @@ void Monkey_DecideCalm_80037928(void) {
     } else if (Monkey_StartEdgeAction_80036CF0() == 0) {
         p = D_800B4DC8_curMonkey;
         if (D_800B4DB0_monParams[p->id].speed1 == 0 && D_800B4DB0_monParams[p->id].speed2 == 0) {
-            if (D_800B4DB0_monParams[p->id].sight[3] < p->targetDist &&
+            if (D_800B4DB0_monParams[p->id].sight[PLAYER_SIGHT_SEISHI] < p->targetDist &&
                 (Monkey_Rand_80032E50() % 100) >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].idleChance) {
                 Monkey_SetAction_80033240(0);
             } else {
@@ -2275,7 +2276,8 @@ void Monkey_DecideCalm_80037928(void) {
                     Monkey_SetAction_80033240(0x28);
                 }
             } else if (cond != 0) {
-                if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[1] < D_800B4DC8_curMonkey->targetDist) {
+                if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[PLAYER_SIGHT_RUN] <
+                    D_800B4DC8_curMonkey->targetDist) {
                     Monkey_SetAction_80033240(0x18);
                 } else {
                     Monkey_SetAction_80033240(0x19);
@@ -5222,20 +5224,21 @@ s32 Monkey_DetectTarget_800405E4(u32 sector) {
         return 1;
     }
 
-    k = 1;
+    k = PLAYER_SIGHT_RUN;
 
     if (D_800B4DC4_monkeyTargetIsRcCar == 0) {
-        k = D_800B4DB8_monkeyTarget->stateFlags & 0xF;
+        k = D_800B4DB8_monkeyTarget->stateFlags & PLAYER_SIGHT_MASK;
     }
 
-    if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[k] > D_800B4DC8_curMonkey->targetDist || D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[7] > D_800B4DC8_curMonkey->targetDist) {
+    if (D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[k] > D_800B4DC8_curMonkey->targetDist ||
+        D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[PLAYER_SIGHT_MARU] > D_800B4DC8_curMonkey->targetDist) {
         if (D_800B4DC8_curMonkey->action == MONKEY_ACTION_RUN || D_800B4DC8_curMonkey->action == MONKEY_ACTION_RUN_ATTACK) {
             D_800B4DC8_curMonkey->flags.w |= 0x20000000;
             D_800B4DC8_curMonkey->flags.w |= MONKEY_FLAG_TARGET_DETECTED;
             return 1;
         }
 
-        if (k == 7) {
+        if (k == PLAYER_SIGHT_MARU) {
             D_800B4DC8_curMonkey->flags.w |= MONKEY_FLAG_TARGET_DETECTED;
         return 1;
         }
@@ -5677,7 +5680,8 @@ void Monkey_Think_800412D0(void) {
                 Effect_Spawn_80069918(0x110, &sv2);
             }
 
-            if (D_800B4DC8_curMonkey->targetDist >= D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[7] * 3) {
+            if (D_800B4DC8_curMonkey->targetDist >=
+                D_800B4DB0_monParams[D_800B4DC8_curMonkey->id].sight[PLAYER_SIGHT_MARU] * 3) {
                 if (Monkey_ActionRunning_80033A5C()) {
                     break;
                 }

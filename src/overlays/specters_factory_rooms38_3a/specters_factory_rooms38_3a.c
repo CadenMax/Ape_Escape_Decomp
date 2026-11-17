@@ -549,7 +549,7 @@ void ZakoAI_Type10_4B_Charge_8013DF68(Zako *z) {
         dir = (u16 *)&z->dir;
         dir[1] = z->velY;
         dir[2] = z->velZ;
-        z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x800000;
+        z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
         VectorNormalSS((SVECTOR *)dir, (SVECTOR *)dir);
         Obj_ApplyVelocity_80055510(z);
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 0x401, 0x103);
@@ -842,7 +842,7 @@ s32 ZakoAI_Type42_4C_TakeHit_8013E970(Zako *e) {
                 e->rotX = 0;
                 e->flags.w &= ~1;
                 e->anim = 1;
-                e->flags.w = (e->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x400000;
+                e->flags.w = (e->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_EULER;
                 e->animFrame = e->animTable[1].start;
                 Zako_SetTypeModel_80052058(e, 0x8D);
             }
@@ -1650,7 +1650,7 @@ void SpecterFactory_TankRidden_8014085C(void) {
     D_800EC2A0_player.area = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     D_800EC2A0_player.velZ = 0;
     D_800EC2A0_player.velX = 0;
-    D_800EC2A0_player.stateFlags = 2;
+    D_800EC2A0_player.stateFlags = PLAYER_SIGHT_WALK;
     D_800EC2A0_player.accelY += 0x7000;
     D_800EC2A0_player.velY = D_800EC2A0_player.prevVelY = (D_800EC2A0_player.moveY << 12) + D_800EC2A0_player.accelY;
     D_800EC2A0_player.accelZ = 0;

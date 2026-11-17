@@ -1922,7 +1922,7 @@ void ZakoAI_Type10_4B_Charge_801415B8(Zako *z) {
     dir[0] = z->velX;
     dir[1] = z->velY;
     dir[2] = z->velZ;
-    z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x800000;
+    z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
     Obj_ApplyVelocity_80055510(z);
     z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 1, 0x103);
 }

@@ -1165,7 +1165,7 @@ void ZakoAI_Type10_4B_Charge_8013F260(Zako *actor) {
     actor->dir.vx = actor->velX;
     ptr[1] = actor->velY;
     ptr[2] = actor->velZ;
-    actor->flags.w = (actor->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x800000;
+    actor->flags.w = (actor->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
     Obj_ApplyVelocity_80055510(actor);
     actor->hit[0] = Zako_AddHitSphereNear_80058240(actor, (actor->radius + 0x32), actor->posX, (actor->posY - 0x1E), actor->posZ, 1, 0x103);
 }

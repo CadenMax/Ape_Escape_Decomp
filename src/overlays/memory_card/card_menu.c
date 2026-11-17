@@ -594,7 +594,7 @@ s32 CardMenu_Main_80136AB8(void) {
     PadStartCom();
     ChangeClearPAD(0);
     Pad_Setup_80012CA0(0);
-    D_800E55A0_padActionStickMode = 0;
+    D_800E55A0_padActionStickMode = PAD_ACTION_STICK_OBJECTIVE;
 
     if (Sound_GetBGMSeq_800864E0() < 0) {
         Load_StartList_80011194(D_8013AFA4_loadListBgm);
@@ -644,7 +644,7 @@ end:
     PadStartCom();
     ChangeClearPAD(0);
     Pad_Setup_80012CA0(0);
-    D_800E55A0_padActionStickMode = 0;
+    D_800E55A0_padActionStickMode = PAD_ACTION_STICK_OBJECTIVE;
 if (D_800EC410_game.gameMode != GAME_MODE_MONKEY_BOOK) { if (D_800EC410_game.gameMode == GAME_MODE_BOOT) Sound_StopAndUnload_800870A8(SOUND_UNLOAD_ALL); else Sound_StopAndUnload_800870A8(SOUND_UNLOAD_KEEP_BANK0); }
     VSyncCallback(D_8013B230_savedVSyncCallback);
     ClearImage(&rect, 0, 0, 0);
@@ -1114,7 +1114,7 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
             CardMenu_FormatNumber_80137C9C(D_8013B238_slotInfo[i].monkeysCaught, D_8013B238_slotInfo[i].monkeysLine);
             D_8013B238_slotInfo[i].monkeysLine[3] = 0x8D;
 
-            if (D_800E1940_cardFile.slot[i].stageStatus[STAGE_SPECTER_LAND_A] != 0) {
+            if (D_800E1940_cardFile.slot[i].stageStatus[STAGE_SPECTER_LAND_A] != CLEAR_STATUS_NONE) {
                 D_8013B238_slotInfo[i].monkeysLine[4] = D_8013B238_slotInfo[i].monkeyTotalText[0];
                 D_8013B238_slotInfo[i].monkeysLine[5] = D_8013B238_slotInfo[i].monkeyTotalText[1];
                 D_8013B238_slotInfo[i].monkeysLine[6] = D_8013B238_slotInfo[i].monkeyTotalText[2];
@@ -1128,7 +1128,7 @@ s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
             CardMenu_FormatNumber_80137C9C(D_8013B238_slotInfo[i].coins, D_8013B238_slotInfo[i].coinsLine);
             D_8013B238_slotInfo[i].coinsLine[3] = 0x8D;
 
-            if (D_800E1940_cardFile.slot[i].stageStatus[STAGE_SPECTER_LAND_A] != 0) {
+            if (D_800E1940_cardFile.slot[i].stageStatus[STAGE_SPECTER_LAND_A] != CLEAR_STATUS_NONE) {
                 D_8013B238_slotInfo[i].coinsLine[4] = D_8013B238_slotInfo[i].coinTotalText[0];
                 D_8013B238_slotInfo[i].coinsLine[5] = D_8013B238_slotInfo[i].coinTotalText[1];
                 D_8013B238_slotInfo[i].coinsLine[6] = D_8013B238_slotInfo[i].coinTotalText[2];
@@ -2032,7 +2032,7 @@ s32 CardMenu_SlotLastStage_801399FC(s32 slot) {
     ret = 1;
 
     for (i = 0; i < 0x19; i++) {
-        if (D_800E1940_cardFile.slot[slot].stageStatus[i] != 0) {
+        if (D_800E1940_cardFile.slot[slot].stageStatus[i] != CLEAR_STATUS_NONE) {
             ret = i;
         }
     }

@@ -460,7 +460,7 @@ void ZakoAI_Type16_StartHurt_8013DF60(Zako *z) {
     z->rotX = 0xC00;
     z->size = 0;
     z->velY = 0;
-    z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x400000;
+    z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_EULER;
     z->posY -= 0x1F4;
 }
 

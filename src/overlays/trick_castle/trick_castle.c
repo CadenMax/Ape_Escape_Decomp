@@ -2403,7 +2403,7 @@ void ZakoAI_Type0D_Update_801424D4(Zako *z) {
         homeY = z->homeY - 0xC8;
         z->homeY = homeY;
         z->posY = homeY;
-        z->flags.bits.rotMode = 2;
+        z->flags.bits.rotMode = ZAKO_ROT_MODE_DIR;
         z->animFrame = z->animTable[0].start;
         z->flags.bits.init = 1;
     }

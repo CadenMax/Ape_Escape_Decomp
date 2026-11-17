@@ -38,15 +38,27 @@ typedef struct RoomModelHdr {
 // pair). Seen in RAM across the room library at load: every type-3 model's rotOrMtx held a pointer and every other
 // model's an angle. The other bits, from the code: FRAME_BY_CODE stops the draw loop stepping the frame, and
 // RoomModel_Draw_80017F1C and RoomModel_ProjectMorph_800168E8 then read RoomModel.frame directly as 4.12 instead of
-// through the frame table (every mechanism that sets it also writes the frame; Room_SetupModels clears it with 0xC000,
-// RoomModel_Bind_80015C54's two animFlags sources, after the bind); COLOR_ANIM blends two colour frames
-// (RoomModel_Draw) and MORPH projects the vertices as morph keys (RoomModels_Draw_80016F54); either one makes the model
-// animated (stepped unless FRAME_BY_CODE, and in the type-3 draw only with COLOR_ANIM; the bind resets its frame when
-// the 0xF0 bits are clear). The 0xF00 / 0x1000 / 0xF0000 fields and the clears stay numbers.
+// through the frame table (every mechanism that sets it also writes the frame; Room_SetupModels and the briefing, new
+// gadget and results screens clear it after each bind, with the two BIND_ bits below); COLOR_ANIM blends two colour
+// frames (RoomModel_Draw) and MORPH projects the vertices as morph keys (RoomModels_Draw_80016F54); either one makes
+// the model animated (stepped unless FRAME_BY_CODE, and in the type-3 draw only with COLOR_ANIM; the bind resets its
+// frame when the 0xF0 bits are clear). The 0xF00 / 0x1000 / 0xF0000 fields stay numbers.
 #define ROOMMODEL_TYPE_OWN_MATRIX 3
 #define ROOMMODEL_FRAME_BY_CODE 0x2000
 #define ROOMMODEL_COLOR_ANIM 0x100000
 #define ROOMMODEL_MORPH 0x200000
+
+// The header's two bind bits and RoomModel.animFlags, from the code only. RoomModel_Bind_80015C54 reads the header
+// bits only when the 0xF0 bits are clear and the model is COLOR_ANIM or MORPH: it then sets frame 0 and copies them
+// into animFlags (0x4000 -> NO_STEP, 0x8000 -> HOLD_LAST). Room_SetupModels_8003246C and the briefing, new gadget and
+// results screens clear both (with FRAME_BY_CODE) in the header after each bind, so a later bind of the same header
+// reads them clear. animFlags' one reader is RoomModel_StepFrame_80016E88, called by the draw loops: NO_STEP leaves
+// the frame where it is; HOLD_LAST keeps the last frame when the next one would pass the frame table's count, where the
+// frame otherwise goes back to 1. Not seen at work.
+#define ROOMMODEL_BIND_NO_STEP 0x4000
+#define ROOMMODEL_BIND_HOLD_LAST 0x8000
+#define ROOMMODEL_ANIM_NO_STEP 0x1
+#define ROOMMODEL_ANIM_HOLD_LAST 0x2
 
 // The two type masks, from the code. TYPE_MASK (the low byte) is the type as Room_SetupModels_8003246C's area switch (4
 // and 5 get every area) and RoomModels_Draw_80016F54's per-type draw loops read it (cases 4 / 5, 0 and default, 7, 1,
@@ -88,7 +100,7 @@ typedef struct RoomModel {
     s16 posZ;               // 0x14
     u16 areaMask;           // 0x16 areas it is drawn in (Room_AreaMaskAt_8004628C); 0 = hidden, 0xFFFF = always
     u16 frame;                  // 0x18 animation frame: RoomModels_Draw_80016F54 steps it each frame (RoomModel_StepFrame) unless the header has 0x2000, in which case the code writes it directly as 4.12 (key << 12 | blend)
-    u16 animFlags;              // 0x1A bit 0 (header 0x4000) = frame not stepped, bit 1 (header 0x8000) = hold the last frame instead of wrapping to 1
+    u16 animFlags;              // 0x1A ROOMMODEL_ANIM_* (from the header's ROOMMODEL_BIND_* bits at the bind)
     s32 rotOrMtx;               // 0x1C MATRIX * for model type 3, else the placement's rotation word (an angle, 0x1000 = full turn; seen in game)
 } RoomModel;
 
@@ -285,6 +297,14 @@ extern void Model_WobbleBelowWater_8001F454(struct ScreenVert *verts, s32 count,
 extern void Shadow_Draw_8001F624(s32 *pos, s32 floorY, s32 size, s32 rot);
 extern void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color);
 extern void Model_DrawScreen_800207D4(struct GadgetModel *m, SVECTOR *pos, SVECTOR *rot, VECTOR *scale);
+// Model_DrawScreen_800207D4's draw mode, the scratchpad word its callers write before the call (from the code; its
+// switch is the one reader). COLOURS copies the model's colours; DIM copies each one at a quarter (masked 0xFCFCFC,
+// then >> 2), written by Pause_DrawRingButton for a button Pause_ButtonEnabled reports disabled; ENV_MAP draws the
+// model env-mapped instead (Model_DrawEnvMap_8001CE74), written by the HUD's chip count and freeze gauge models. Not
+// seen at work.
+#define SCREEN_DRAW_COLOURS 0
+#define SCREEN_DRAW_DIM 1
+#define SCREEN_DRAW_ENV_MAP 2
 #ifndef DECLARES_Model_SetFlatColour_80020A40
 extern void Model_SetFlatColour_80020A40(ModelHdr **mdl, u16 uvOffset, u16 clut, u8 flags, u32 colour);
 #endif

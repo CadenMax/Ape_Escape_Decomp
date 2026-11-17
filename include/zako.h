@@ -165,7 +165,7 @@ typedef struct Zako {
 // D_800AF654_zakoGenHandlers[mode]() every frame. Stage overlays also write a "ride point" here
 // (types 0x0B and 0x29). Evidence: docs/zako.md.
 typedef struct ZakoGen {
-    u8 mode;                // 0x00 generator mode, indexes D_800AF654_zakoGenHandlers (0 none, 1-4 = Zako_Generator1..4; set by Zako_InitGenerator)
+    u8 mode;                // 0x00 ZAKO_GEN_*, indexes D_800AF654_zakoGenHandlers (set by Zako_InitGenerator)
     u8 live;                // 0x01 live count of generated zako (++ on spawn, -- when one dies); some stage types use it as a running index instead (0x24, 0x50, 0x6B, 0x20 segment count). Alias D_800E7861_zakoGenLive
     u8 slot;                // 0x02 D_800E6A20_zako slot of the generator zako (its home/searchRadius/areaRadius set the spawn area)
     u8 altPlaceBurstLeft;       // 0x03 burstLeft value whose spawn uses the alternative placement (Zako_Generator3: rand % 2 at burst start, so 1 = the 2nd spawn, 0 = none). That placement is areaRadius from home if Spike is inside areaRadius, else 0x64+rand from Spike if inside searchRadius, else searchRadius/2 from home; other spawns go 0x320+rand from home
@@ -177,6 +177,21 @@ typedef struct ZakoGen {
     s16 rideZ;              // 0x0C
     u16 pad0E;              // 0x0E no access in retail or the prototype
 } ZakoGen;
+
+// ZakoGen.mode, from the code only (not seen at work): the generator Zako_UpdateAll_800511C4 runs every update, the
+// one reader (D_800AF654_zakoGenHandlers[mode]); Zako_InitRoom_800505E8 writes NONE, Zako_InitGenerator_80057FF0 the
+// others from the generator zako's type. Counts are per update.
+#define ZAKO_GEN_NONE 0     // Zako_GeneratorNone_800576A0, which does nothing
+#define ZAKO_GEN_DROP 1     // type 0x23: with fewer than 3 live and Spike inside the areaRadius square round its home,
+                            // a 1-in-16 roll spawns a type 0x23 0xFA0 above Spike's y (y grows down), 400-655 from him
+                            // in x / z when he is inside the searchRadius square, else on the searchRadius circle
+#define ZAKO_GEN_COPY 2     // types 0x2E, 0x40, 0x45: with fewer than 3 live and the spawn timer at 0, its own type;
+                            // 0x2E with no distance test (timer 30-59), the others (and 0x2E when that spawn fails)
+                            // only with Spike between areaRadius and searchRadius from its home (timer 0, 240-495 in
+                            // room 0x2C)
+#define ZAKO_GEN_BURST 3    // type 0x3D: when ZakoCtl.genTrigger reads 1 and no burst runs, two type-0x3D spawns 10
+                            // apart round its home or Spike
+#define ZAKO_GEN_STREAM 4   // type 0x57: its own type each time the timer runs out (40-79), with no live limit
 
 // One spawn entry of the room's .ZED enemy file (0x20 bytes), in the list at
 // ZakoCtl.spawns. Zako_Spawn_800508D8 fills a slot from it (type, position, radii,
@@ -443,12 +458,20 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_FLAG_DEFEAT_EXPLOSION 0x2000000
 #define ZAKO_FLAG_HIT_KIND_MASK 0x3000000
 #define ZAKO_FLAG_ROT_MODE 0xC00000     // the 2-bit rotMode field, read as one value by Zako_CalcMatrix_800518CC
+// The rotMode field's values (bitfield stores) and the same values in the word, from the code: the field's one reader,
+// Zako_CalcMatrix_800518CC, builds the body matrix from the facing in x / z only for YAW, from rotX, the heading and
+// rotZ (RotMatrixYXZ) for EULER, and from the whole facing vector for DIR (3 reads as DIR). Not seen at work.
+#define ZAKO_ROT_MODE_YAW 0
+#define ZAKO_ROT_MODE_EULER 1
+#define ZAKO_ROT_MODE_DIR 2
+#define ZAKO_FLAG_ROT_EULER 0x400000
+#define ZAKO_FLAG_ROT_DIR 0x800000
 
 // Zako.kbMode, the knock-back a hit starts (Zako_ApplyKnockback_8005242C / Zako_UpdateKnockback_80052A44), seen on a
 // type 0x03 in Fossil Field room 0x01 hit once by a Stun Club swing (the club put in Spike's hand by a RAM write), its
-// life written 1 by hand, Spike placed 150 from it in x and his facing written toward it; cookies held at 5 by hand. 5
-// (from the code a hit whose shape's knock-back kind is not 0x200) stays a number: the club's hit gave 4, and no
-// other hit landed.
+// life written 1 by hand, Spike placed 150 from it in x and his facing written toward it; cookies held at 5 by hand.
+// SLIDE (from the code: a hit whose shape's knock-back class is not COLLSHAPE_KNOCK_AIRBORNE when kbForce is 0, or
+// the debug override below) was seen only with that override written by hand.
 #define ZAKO_KB_NONE 0                  // before the hit, and again from the knock-back's end
 #define ZAKO_KB_AIRBORNE 4              // from the club's hit (the same row), 52 and 53 VSyncs in two runs: it rose
                                         // 368 in y, came down, bounced up 88 and settled, 311 from its start in z
@@ -456,6 +479,27 @@ extern s8 D_800E78AC_zakoValue2;
                                         // (seen in game). With its life at 0 its defeat came on the row it went
                                         // back to ZAKO_KB_NONE (status 1, two items dropped: seen in RAM in one run;
                                         // from the code the end calls Zako_Defeat_80051F3C)
+#define ZAKO_KB_SLIDE 5                 // pushed along the ground, kept at the ground height, at the slide speed
+                                        // (Zako.kbSlide, >> 3 per update) less kbSlideDecel each update, until it is
+                                        // under 11 or the ground changes by more than 0x80 (from the code). Seen in
+                                        // RAM on the same type 0x03 and set-up as above (its life not written; the
+                                        // hit took it from 2 to 0), with ZakoCtl.kbMode written ZAKO_DEBUG_KB_SLIDE,
+                                        // value 1 written 35 and value 2 written 20 by hand at load: from the hit's
+                                        // row, 28 VSyncs; put down 101 in y onto the ground on its third row, then
+                                        // 63 in x and 11 in z up to its 15th row, where the slide speed went below
+                                        // 11; back to ZAKO_KB_NONE 14 VSyncs later with its defeat (status 1)
+
+// ZakoCtl.kbMode, the ZAKO debug menu's override of the knock-back kind (its row is labelled "dwn,hbk,jmp", but
+// nothing in the menu ties a label to a value: the row prints a number). From the code: Zako_ApplyKnockback_8005242C
+// gives every hit zako ZAKO_KB_AIRBORNE with the menu's value 1 as the speed and value 2 as the angle in degrees for
+// 1, ZAKO_KB_SLIDE with value 1 as the speed and value 2 as the slowing for 2, and the hit's own kind for any other
+// value; Zako_UpdateKnockback_80052A44 adds value 3 instead of the table's gravity while it is 1. Seen in RAM, each
+// written by hand at load in Fossil Field room 0x01 (the type-0x03 set-up of ZAKO_KB_SLIDE above):
+#define ZAKO_DEBUG_KB_AIRBORNE 1        // with values 35, 45 and 4 written: ZAKO_KB_AIRBORNE from the hit's row, 44
+                                        // VSyncs; up 84 in y, its y speed -24 growing by 4 each update, down 131,
+                                        // a bounce up 24; 432 in z; life 2 to 0 by the hit, back to ZAKO_KB_NONE
+                                        // with its defeat (status 1)
+#define ZAKO_DEBUG_KB_SLIDE 2           // ZAKO_KB_SLIDE (above)
 #define ZAKO_FLAG_RAINBOW 0x4000000
 #define ZAKO_FLAG_LOCK_ON 0x8000000
 

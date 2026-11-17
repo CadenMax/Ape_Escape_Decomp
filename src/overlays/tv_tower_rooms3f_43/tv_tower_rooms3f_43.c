@@ -1831,7 +1831,7 @@ s32 ZakoAI_Type42_4C_TakeHit_80140298(Zako *self) {
                 self->rotX = 0;
                 self->flags.w &= ~1;
                 self->anim = 1;
-                self->flags.w = (self->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x400000;
+                self->flags.w = (self->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_EULER;
                 self->animFrame = self->animTable[1].start;
                 Zako_SetTypeModel_80052058(self, 0x8D);
             }
@@ -2476,7 +2476,7 @@ void ZakoAI_Type12_17_Update_80141CFC(Zako *z) {
         z->scaleX = 0;
         z->unkA8 = 0;
         z->anim = 0;
-        z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x400000;
+        z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_EULER;
         z->animFrame = z->animTable[0].start;
         z->animFrame = (z->animTable[z->anim].end * (RND() >> 8)) / 255;
         Zako_SetTypeModel_80052058(z, 0xA9);
@@ -2766,7 +2766,7 @@ void TVTower_TankRidden_801428E4(void) {
     D_800EC2A0_player.area = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     D_800EC2A0_player.velZ = 0;
     D_800EC2A0_player.velX = 0;
-    D_800EC2A0_player.stateFlags = 2;
+    D_800EC2A0_player.stateFlags = PLAYER_SIGHT_WALK;
     D_800EC2A0_player.accelY += 0x7000;
     D_800EC2A0_player.velY = D_800EC2A0_player.prevVelY = (D_800EC2A0_player.moveY << 12) + D_800EC2A0_player.accelY;
     D_800EC2A0_player.accelZ = 0;
@@ -3022,7 +3022,7 @@ void TVTower_BoatRidden_801433F0(void) {
     D_800EC2A0_player.area = Room_AreaAt_80079858(D_800EC2A0_player.posX, D_800EC2A0_player.posY, D_800EC2A0_player.posZ);
     D_800EC2A0_player.velZ = 0;
     D_800EC2A0_player.velX = 0;
-    D_800EC2A0_player.stateFlags = 1;
+    D_800EC2A0_player.stateFlags = PLAYER_SIGHT_RUN;
 
     if ((D_800EC2A0_player.area >> 12) == 1) {
         D_800EC2A0_player.waterBoxY = ((HwBlk *)0x1F8003D4)->y;

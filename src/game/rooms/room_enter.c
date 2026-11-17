@@ -452,7 +452,8 @@ s32 Room_SetupModels_8003246C(void) {
             }
         }
 
-        D_800B4E24_roomModels[i].model->flags &= 0xFFFF1FFF;
+        D_800B4E24_roomModels[i].model->flags &=
+            ~(ROOMMODEL_FRAME_BY_CODE | ROOMMODEL_BIND_NO_STEP | ROOMMODEL_BIND_HOLD_LAST);
     }
 
     return 0;

@@ -468,7 +468,7 @@ s32 NewGadget_Update_80136954(void) {
             RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], D_800EC410_game.modelTable + ((u16 *)D_800EC410_game.modelTable)[D_800EC410_game.modelPlacements[i].model * 2 + 2] * 4);
             D_800B4E24_roomModels[i].rotOrMtx = D_800EC410_game.modelPlacements[i].rot;
             o = &D_800B4E24_roomModels[i];
-            o->model->flags &= 0xFFFF1FFF;
+            o->model->flags &= ~(ROOMMODEL_FRAME_BY_CODE | ROOMMODEL_BIND_NO_STEP | ROOMMODEL_BIND_HOLD_LAST);
             o->areaMask = 0xFFFF;
         }
 

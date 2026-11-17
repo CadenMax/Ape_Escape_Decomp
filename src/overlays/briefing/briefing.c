@@ -1480,7 +1480,7 @@ s32 Briefing_LoadModels_80138138(s32 n) {
         RoomModel_Bind_80015C54(&D_800B4E24_roomModels[i], (RoomModelHdr *)((u32 *)D_800EC410_game.modelTable + (u16)((u32 *)D_800EC410_game.modelTable)[D_800EC410_game.modelPlacements[i].model + 1]));
         nd = (RoomModel *)((i << 5) + (u32)D_800B4E24_roomModels);
         nd->rotOrMtx = D_800EC410_game.modelPlacements[i].rot;
-        nd->model->flags &= 0xFFFF1FFF;
+        nd->model->flags &= ~(ROOMMODEL_FRAME_BY_CODE | ROOMMODEL_BIND_NO_STEP | ROOMMODEL_BIND_HOLD_LAST);
         nd->areaMask = 0xFFFF;
     }
 

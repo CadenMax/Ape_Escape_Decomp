@@ -18,7 +18,9 @@
 // D_800EC410_game from 0x8000 on: the handler addresses these fields off one base+0x8000 register
 typedef struct {
     u8 pad0[0x100];
-    s32 freezeFlags;                    // 0x8100
+    s32 freezeFlags;                    // 0x8100 Game.freezeFlags (FREEZE_*): each pad below writes FREEZE_MONKEYS |
+                                        //        FREEZE_ZAKO right after Player_SetMode's 0xE, so the room objects
+                                        //        and mechanisms run on during the fade (from the code)
     u8 pad104[0x2A];
     u16 room;                           // 0x812E
     u16 pad130;
@@ -81,7 +83,7 @@ s32 TimeStation_LevelSelectPadUpdate_8013DE28(Mechanism *spawn) {
         player = &D_800EC2A0_player;
         if (player->floorObj == idx && hi->unk815A != 0xB) {
             Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
-            hi->freezeFlags = 6;
+            hi->freezeFlags = FREEZE_MONKEYS | FREEZE_ZAKO;
             Game_Transition_8005D130(TRANSITION_LEVEL_SELECT, hi->room, hi->entrance);
             spawn->unk6 = 1;
             spawn->unkA = player->posX;
@@ -109,7 +111,7 @@ s32 TimeStation_ArcadePadUpdate_8013DEFC(Mechanism *spawn) {
     if (spawn->unk6 == 0) {
         if (D_800EC2F8_playerFloorObj == idx && TimeStation_CoinCount_8013E2DC() >= spawn->unk8) {
             Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
-            hi->freezeFlags = 6;
+            hi->freezeFlags = FREEZE_MONKEYS | FREEZE_ZAKO;
 
             if (spawn->unkA == 2) {
                 Game_Transition_8005D130(TRANSITION_GALAXY_MONKEY, hi->room, hi->entrance);
@@ -145,7 +147,7 @@ s32 TimeStation_MemCardPadUpdate_8013E014(Mechanism *spawn) {
         player = &D_800EC2A0_player;
         if (player->floorObj == idx && hi->unk815A != 0xB) {
             Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
-            hi->freezeFlags = 6;
+            hi->freezeFlags = FREEZE_MONKEYS | FREEZE_ZAKO;
             Game_Transition_8005D130(TRANSITION_CARD_MENU, hi->room, hi->entrance);
             spawn->unk6 = 1;
             spawn->unkA = player->posX;

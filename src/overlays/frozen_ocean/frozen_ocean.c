@@ -390,7 +390,7 @@ void ZakoAI_Type07_Init_8013DA40(Zako *z) {
     z->flags.w |= ZAKO_FLAG_HAS_ATTACH;
     z->attach0 = (s32)Zako_AllocAttachPoint_80057160(z, 3, 0x2A);
     z->attach1 = (s32)Zako_AllocAttachPoint_80057160(z, 3, 0x2D);
-    z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x400000;
+    z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_EULER;
     z->unkBE = z->posY;
     D_80140B80_type07BackCollider.radius = 0x96;
     D_80140B80_type07BackCollider.height = 0x12C;
@@ -1045,7 +1045,7 @@ void ZakoAI_Type13_Charge_8013F0F8(Zako *e) {
     p->vx = e->velX;
     p->vy = e->velY;
     p->vz = e->velZ;
-    e->flags.w = (e->flags.w & ~ZAKO_FLAG_ROT_MODE) | 0x800000;
+    e->flags.w = (e->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
     Obj_ApplyVelocity_80055510(e);
     e->hit[0] = Zako_AddHitSphereNear_80058240(e, (e->radius + 0x32), e->posX, (e->posY - 0x1E), e->posZ, 1, 0x103);
 }

@@ -211,7 +211,7 @@ typedef struct {
     u16 fogStart;                       // depth-cue start: copied from D_800EC060_roomGrid.fogStart; the emitters subtract it from otz (and fogStart * 4 from each SZ)
     u16 clutOffset;                     // added into each textured prim's clut (clutOffset << 16 onto the u0/v0/clut word) by the emitters
     u16 uvOffset;                       // added to each vertex's u/v halfword by Model_EmitGT4 (low byte u, high byte v; Radar_UpdateGadget scrolls v by the frame counter)
-    s32 drawMode;                       // Model_DrawScreen mode: 0 model colours, 1 colours / 4, 2 env-mapped
+    s32 drawMode;                       // Model_DrawScreen mode (SCREEN_DRAW_*)
     s8 pad3CC[0x3F4 - 0x3CC];
     u8 emitFlags;                       // emitter flags byte: bit 1 tested by every Model_Emit* and Model_Subdiv*, bit 4 by the FT3/G3/GT3/FT4/G4/GT4 emitters, bit 2 by FT4/GT4, bit 8 by FT3
 } ScreenDrawScratch;
@@ -819,21 +819,21 @@ void Model_DrawScreen_800207D4(GadgetModel *m, SVECTOR *pos, SVECTOR *rot, VECTO
     gte_SetGeomScreen(h);
 
     switch (s->drawMode) {
-    case 0:
+    case SCREEN_DRAW_COLOURS:
         src = m->model->colours;
 
         for (i = 0; i < m->model->colourCount; i++) {
             s->cols[i] = src[i];
         }
         break;
-    case 1:
+    case SCREEN_DRAW_DIM:
         src = m->model->colours;
 
         for (i = 0; i < m->model->colourCount; i++) {
             s->cols[i] = (src[i] & 0xFCFCFC) >> 2;
         }
         break;
-    case 2:
+    case SCREEN_DRAW_ENV_MAP:
         MatrixNormal(&mt, &mt);
         SetRotMatrix(&mt);
         Model_EnvMapUVsRigid_80016D80(m);
