@@ -322,13 +322,34 @@ extern Player D_800EC2A0_player;
                                   // on its last, then PLAYER_STATE_FALL for 46 VSyncs with no input (up to -2491, then
                                   // down to the floor) and 0x25 for 22. From the code: while it rises faster than 7 per
                                   // update, an attack shape (type 6, attack 0x12, knocks airborne) sits 0x100 above him
-// The Magic Punch (MagicPunch_Update_8007A574). 0x82 stays a number: on two rows only, after a punch's end with the
-// stick at rest.
+// The Magic Punch (MagicPunch_Update_8007A574).
 #define PLAYER_PUNCH_THROW 0x80       // a fast flick from PLAYER_STATE_IDLE_HOLDING: 38 VSyncs, then IDLE_HOLDING
                                       // again (the stick was held 40); the fist MAGICPUNCH_PUNCHING for 4, then
                                       // _HIT_SURFACE (what it touched not told apart)
 #define PLAYER_PUNCH_COVER_THROW 0x81 // the same flick under cover: 54 VSyncs, then PLAYER_STATE_COVER; the fist's hit
                                       // shapes 0x40 higher than in THROW (from the code)
+#define PLAYER_PUNCH_HOLD 0x82        // after PLAYER_PUNCH_THROW with the stick still held: in a Fossil Field run (the
+                                      // punch put in his hand by a RAM write at load, the right stick held up 90
+                                      // VSyncs from VSync 20, cookies held at 5 by hand, never hurt) THROW 40 VSyncs,
+                                      // then this 50, until the pad's stick read at rest, then IDLE_HOLDING (seen in
+                                      // RAM). From the state table it loops while the stick is off centre; from the
+                                      // code the fist rests, its reach target follows the stick ((rightMag << 3) +
+                                      // 0x400: 2024 at 125), with rightMag 0x79 or more and rightFwd below 0xE10 its
+                                      // hit shapes are made, and a touched surface ends it. Earlier runs with the
+                                      // stick let go saw it on two rows only
+// The Time Net (heldGadget 1), a second Fossil Field run set up the same way, the net put in his hand and the stick
+// held up 60 VSyncs from VSync 20: 0x80 22 VSyncs, then
+#define PLAYER_NET_HOLD 0x81          // 38 VSyncs, until the pad's stick read at rest, then 0x83 14 VSyncs and idle
+                                      // (seen in RAM). From the state table it loops while the stick is off centre;
+                                      // from the code (Player_Update) the blend frame is held on the table's state-2
+                                      // pose, its start or end by the stick's side (it read 42 from this state's
+                                      // first row to the record's end, rightSide 0 on every row)
+// The idle animation (Player_SetMode(PLAYER_MODE_IDLE_ANIM) switches to heldGadget 9's table, the animation loaded
+// from disc), in a Fossil Field run with no input, cookies held at 5 by hand, never hurt: the idle timer reached 901
+// (0x385) and the load's queued flag read 1 on row 1,588, its done flag on 1,610, and on 1,612 the mode read 10,
+// heldGadget 9, with
+#define PLAYER_IDLE_ANIM_START 0x80   // its one writer's state: 270 VSyncs, then 0x81 and 0x82 by turns to the
+                                      // record's end (seen in RAM)
 
 // Player.stateFlags: the state table's flags byte 3 (Player_SetState_80064268, Player_Update_800607E0): its high nibble
 // is a class shared by several states, kept in bits 4-7; its low nibble goes to bits 0-3 (from the code). Seen in the

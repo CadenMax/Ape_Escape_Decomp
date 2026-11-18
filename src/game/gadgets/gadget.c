@@ -373,7 +373,7 @@ void MagicPunch_Update_8007A574(void) {
             pa->u.magicPunch.state = MAGICPUNCH_IDLE;
         }
 
-        if (D_800EC2FE_playerState == 0x82) {
+        if (D_800EC2FE_playerState == PLAYER_PUNCH_HOLD) {
             Player_SetState_80064268(PLAYER_STATE_IDLE_HOLDING);
         }
     } else {
@@ -402,7 +402,7 @@ void MagicPunch_Update_8007A574(void) {
                 break;
             }
             break;
-        case 0x82:
+        case PLAYER_PUNCH_HOLD:
             pa->u.magicPunch.state = MAGICPUNCH_IDLE;
             pa->u.magicPunch.reachTarget = (D_800E5562_padRightMag << 3) + 0x400;
             break;
@@ -491,7 +491,9 @@ void MagicPunch_Update_8007A574(void) {
     }
 
     p = &D_800F51E0_gadgets;
-    if (p->u.magicPunch.state == MAGICPUNCH_PUNCHING || (D_800EC2FE_playerState == 0x82 && D_800E53E0_pad.rightMag >= 0x79 && D_800E53E0_pad.rightFwd < 0xE10)) {
+    if (p->u.magicPunch.state == MAGICPUNCH_PUNCHING ||
+        (D_800EC2FE_playerState == PLAYER_PUNCH_HOLD && D_800E53E0_pad.rightMag >= 0x79 &&
+         D_800E53E0_pad.rightFwd < 0xE10)) {
         o = Collision_AllocShape_80072280();
         if (o != 0) {
             o->dir = D_800EC2A0_player.dir;
@@ -1007,7 +1009,7 @@ void Player_SetMode_8007B3D4(s32 mode) {
             c9 = &D_800EC2A0_player;
             D_800B4E30_idleAnim->savedGadget = c9->heldGadget;
             Gadget_Switch_8007ACC4(9, c9->heldGadget);
-            c9->state = 0x80;
+            c9->state = PLAYER_IDLE_ANIM_START;
             c9->animFrame = 0;
 
             if (D_800E6990_cameraCtl.slingshotAim == 1) {

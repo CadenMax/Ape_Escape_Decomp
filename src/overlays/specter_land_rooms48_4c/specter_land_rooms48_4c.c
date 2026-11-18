@@ -334,11 +334,11 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
     Zako_EmptyStub_80058154(a, a->radius);
 
     switch (a->state) {
-    case 1:
+    case ZAKO_T47_STATE_WAIT:
         if (D_800EC410_game.room != ROOM_CASTLE7 || D_800E78A2_zakoGenTrigger == 1) {
             if (a->homeY < D_800EC2C8_playerPosY && D_800EC2C8_playerPosY - a->homeY < 0x800) {
                 if (Zako_SeesPlayer_800567D8(a, 0x168, -0x1000, 0x400) != 0) {
-                    a->state = 2;
+                    a->state = ZAKO_T47_STATE_CHASE;
                     a->anim = 0;
                     a->animFrame = a->animTable[0].start;
                     D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
@@ -347,7 +347,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
             }
         }
         break;
-    case 2:
+    case ZAKO_T47_STATE_CHASE:
         Zako_ChasePlayer_80055C20(a, 0x12);
         a->orbitAngle = (a->orbitAngle + 0xAA) % 0x1000;
         {
@@ -379,12 +379,12 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
             }
         }
 
-        a->state = 3;
+        a->state = ZAKO_T47_STATE_RETURN;
         break;
-    case 3:
+    case ZAKO_T47_STATE_RETURN:
         d = (a->homeY - a->posY) >> 2;
         if (Math_InSquareXZ_80056E9C(a->homeX - a->posX, a->homeZ - a->posZ, 0x32) != 0 && ABS(d) < 0x14) {
-            a->state = 1;
+            a->state = ZAKO_T47_STATE_WAIT;
             a->anim = 1;
             a->velY = 0;
             a->posY = a->homeY + 0x32;
@@ -760,7 +760,7 @@ void ZakoAI_Type0F_ResetWhenAway_8013E948(Zako *z) {
     u16 frame;
 
     if ((Player_WithinXZ_80057114(z->homeX, z->homeZ, 0xA00) == 0) && ((z->flags.w >> 2) & 1)) {
-        z->state = 1;
+        z->state = ZAKO_T0F_STATE_WAIT;
         z->anim = 0;
         frame = z->animTable[0].start;
         z->posX = z->homeX;
@@ -772,7 +772,7 @@ void ZakoAI_Type0F_ResetWhenAway_8013E948(Zako *z) {
 
 void ZakoAI_Type0F_CheckHit_8013E9C8(Zako *z) {
     if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
-        z->state = 4;
+        z->state = ZAKO_T0F_STATE_ATTACK_LANDED;
         z->anim = 3;
         z->animFrame = z->animTable[3].start;
         Obj_PlaySE_80055424(z, 0x51);
@@ -794,7 +794,7 @@ void ZakoAI_Type0F_Update_8013EA6C(Zako *obj) {
         obj->height = 0x114;
         obj->hitAnim = 4;
         obj->drops = 0;
-        obj->state = 1;
+        obj->state = ZAKO_T0F_STATE_WAIT;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;
         obj->posY = obj->homeY + 0x100;
@@ -804,18 +804,18 @@ void ZakoAI_Type0F_Update_8013EA6C(Zako *obj) {
     Zako_EmptyStub_80058154(obj, obj->radius);
 
     switch (obj->state) {
-    case 1:
+    case ZAKO_T0F_STATE_WAIT:
         if (ZakoAI_Type0F_CanDrop_8013E7F4(obj)) {
-            obj->state = 2;
+            obj->state = ZAKO_T0F_STATE_DROP;
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;
             obj->velY = 4;
             obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 1, obj->posX, obj->posY, obj->posZ, obj->attack, obj->collFlags);
         }
         break;
-    case 2:
+    case ZAKO_T0F_STATE_DROP:
         if (Zako_MoveAboveGround_80056400(obj, 0) == 0) {
-            obj->state = 3;
+            obj->state = ZAKO_T0F_STATE_CIRCLE;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;
             Obj_PlaySE_80055424(obj, 0xA2);
@@ -828,14 +828,14 @@ void ZakoAI_Type0F_Update_8013EA6C(Zako *obj) {
             obj->animFrame = obj->animTable[2].start;
         }
         break;
-    case 3:
+    case ZAKO_T0F_STATE_CIRCLE:
         ZakoAI_Type0F_CheckHit_8013E9C8(obj);
         ZakoAI_Type0F_CircleHome_8013E86C(obj);
         ZakoAI_Type0F_ResetWhenAway_8013E948(obj);
         break;
-    case 4:
+    case ZAKO_T0F_STATE_ATTACK_LANDED:
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
-            obj->state = 3;
+            obj->state = ZAKO_T0F_STATE_CIRCLE;
             obj->anim = 2;
             obj->animFrame = obj->animTable[2].start;
         }

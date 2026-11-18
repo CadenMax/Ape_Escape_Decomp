@@ -41,16 +41,21 @@ s32 Unused_MechanismInitFromUnk8_8013DD50(Mechanism *spawn) {
 
 // Waits for func_8009800C (1 when stageStatus == 2 on all 19 of the 25 level slots it checks, skipping 0, 7, 14, 18, 19, 23),
 // then for the cutscene to end (state 1 -> 5). No mechanism table in this overlay lists it.
+// Its states, from the code only (never run; 2 is a case that does nothing and nothing writes it, so it keeps its
+// number):
+#define WAITTHENCUTSCENE_WAIT 0         // until func_8009800C returns nonzero
+#define WAITTHENCUTSCENE_CUTSCENE_WAIT 1 // until Cutscene_IsActive reads CUTSCENEREQ_NONE (it requests none itself)
+#define WAITTHENCUTSCENE_DONE 5         // nothing more
 s32 Unused_WaitThenCutscene_8013DD64(Mechanism *spawn) {
     switch (spawn->state) {
-    case 0:
+    case WAITTHENCUTSCENE_WAIT:
         if (func_8009800C()) {
-            spawn->state = 1;
+            spawn->state = WAITTHENCUTSCENE_CUTSCENE_WAIT;
         }
         break;
-    case 1:
+    case WAITTHENCUTSCENE_CUTSCENE_WAIT:
         if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
-            spawn->state = 5;
+            spawn->state = WAITTHENCUTSCENE_DONE;
         }
         break;
     case 2:

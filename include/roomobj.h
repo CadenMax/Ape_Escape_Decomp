@@ -983,6 +983,12 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // later), the view on a round stone tower outside whose wooden door rose out of
                                         // sight (seen in game); the freeze ended 222 VSyncs later. From the code also
                                         // the init's state when the switch reads 1
+// The values these room-0x31 handlers read or write on another entry carry that entry's names (from the code; which
+// entry each one names is from a load printout of the saved scene, the only room whose table lists them): the inits of
+// SlidePair, SlideZ and EventSeq test TouchSwitch entry 0 for TOUCHSWITCH_HIT, SpinRamp tests SlidePair entry 1 for
+// SLIDEPAIR_RAMP (update) and SLIDEPAIR_DONE (init), and EventSeq writes SPINSTART_START to entries 7 and 8 and
+// DOOR_MOVING to RiseOnActor entry 9 (type 101). The updates' own `== 1` tests on a local that is also written to
+// their own state keep the number.
 // Mechanism_SpinStartInit_80143524 / _Update_80143534 (entries 7 and 8, room objects 23 and 24), started by EventSeq
 // above. Seen in RAM only.
 #define SPINSTART_IDLE 0                // until EventSeq set it to 1
@@ -1224,7 +1230,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_OpenPairUpdate_80143A64 (Trick Castle, bns.062800), seen in room 0x32 (entry 6) in the knight fight under
 // ZAKO_T3C_STATE_BREAK_APART (zako.h): it read 0 until 182 VSyncs into that state (from the code the knight's defeat
 // signal), then 2 to the record's end. 1 (set by that signal and turned into 2 in the same frame, from the code) was
-// never read and keeps its number.
+// never read and keeps its number. From the code its init, with unk14 set, moves the same two entries (unk8 / unkA: 3
+// and 4 in a load printout of the saved scene) from DOOR_WAIT_AT_REST to DOOR_MOVING and starts in OPENPAIR_OPENED.
 #define OPENPAIR_OPENED 2               // on that row its two SwingDoor entries (3 and 4) went DOOR_WAIT_AT_REST to
                                         // DOOR_MOVING, and 66 VSyncs later DOOR_WAIT_MOVED; the two doors opened
                                         // (seen in game)
@@ -1636,7 +1643,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // dropped to it), START pressed twice during the cutscene, and the boss's defeat forced (its life written 0 and its
 // damage bit set by hand as it began its wind-up); cookies held at 5; the camera not held. Spike was never hurt. Its
 // state at load is its unk8, which the room's load fills from progress byte 1 (from the code; 0 here, 2 in the run for
-// BOSSROOM_INTRO_SEEN). Not run in Time Attack (from the code).
+// BOSSROOM_INTRO_SEEN). Not run in Time Attack (from the code). Entry unkC is RiseOnActor entry 0 (type 101; a load
+// printout of the saved scene), so the 4 and 5 it tests and writes there are DOOR_WAIT_AT_REST and DOOR_MOVING (from
+// the code; an init that starts in BOSSROOM_DONE writes its own 5 there, the same value).
 #define BOSSROOM_WAIT 0                 // from the arrival until Spike was past z 0x40 (the game update after his
                                         // placement)
 #define BOSSROOM_CUTSCENE 1             // 93 VSyncs: cutscene 0xC (a red-and-grey craft with two rotors over the

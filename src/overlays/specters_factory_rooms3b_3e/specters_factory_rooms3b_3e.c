@@ -1274,7 +1274,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
         break;
     case ZAKO_T3F_STATE_DASH:
         if (ZakoAI_Type3F_Dash_8013F760(a, -0xA) != 0) {
-            a->state = 3;
+            a->state = ZAKO_T3F_STATE_DASH_END;
             a->anim = 0xA;
             a->animFrame = a->animTable[0xA].start;
             a->flags.w &= ~1;
@@ -1282,7 +1282,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             ZakoAI_Type3F_DashHitSphere_8013EEA8(a);
         }
         break;
-    case 3:
+    case ZAKO_T3F_STATE_DASH_END:
         ZakoAI_Type3F_SideEffectAnim_8013ED7C(a);
         Zako_ChasePlayer_80055C20(a, 8);
         Zako_WalkSnap_80055480(a);
@@ -1597,11 +1597,11 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
 
             if (a->posY < a->homeY - 0x400) {
                 Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 0x50);
-                a->state = 0x10;
+                a->state = ZAKO_T3F_STATE_FELL_DROP;
             }
         }
         break;
-    case 16:
+    case ZAKO_T3F_STATE_FELL_DROP:
         Zako_ClampAnimFrame_800570F4(a, a->animTable[a->anim].end);
 
         if (Obj_Countdown_800558AC(a, -1) == 0) {

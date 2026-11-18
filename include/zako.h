@@ -533,10 +533,20 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x3F (ZakoAI_Type3F_Update_8013FB34, the walker with jets, bns.07D000), room 0x3E: 1 -> 2 -> 3 -> 4 -> 19 -> 17
 // -> 18 -> 12 -> 14 -> 13 -> 8 (seen in game). 5, 9-11 and 15 were seen with a forced setup (life 0, the grab, a fall
-// below the kill line); 22 was also reached on its own. 3 (anim only, not told apart) and 0x14 (hit from behind, not
-// reached) stay numbers.
+// below the kill line); 22 was also reached on its own. 0x14 / 20 (a hit from behind with life left), 6 and 7 (the
+// jump it starts), and 21 (after DEATH's explosion) stay numbers: in two runs (the slot revived, its life written 2,
+// the Stun Club put in Spike's hand and Spike placed 1,000 from it in x, all by RAM writes at load; from a few rows
+// into its first 18 Spike's position held behind it along its facing by hand, 250 from it in the first run and 120 in
+// the second, his facing written toward it before a swing every 30 VSyncs; cookies held at 5) no swing made a hit
+// contact on it. Held there he hung from and climbed a
+// ledge and fell as it jumped, and in the second run he was knocked down (0x1D-0x21) as it landed.
 #define ZAKO_T3F_STATE_WAIT 1           // waits until Spike is in the territory
 #define ZAKO_T3F_STATE_DASH 2           // dashes across the room, away from Spike
+#define ZAKO_T3F_STATE_DASH_END 3       // after the dash: 68 VSyncs in two runs (the slot revived and Spike placed
+                                        // 1,000 from it in x by RAM writes at load, cookies held at 5, no input; in one
+                                        // the camera held on it in states 12-14 only), 127 in x and 58 in z from its
+                                        // first row to its last (net; seen in RAM); from the code its anim 10 plays to
+                                        // its end as it walks toward Spike, then ZAKO_T3F_STATE_CHASE
 #define ZAKO_T3F_STATE_CHASE 4          // walks toward Spike
 #define ZAKO_T3F_STATE_DEATH 5
 #define ZAKO_T3F_STATE_STOMP_LAND 8     // after state 13: lands from the air (SE 0x95 and the camera shake from the code)
@@ -548,6 +558,14 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T3F_STATE_JET_HOVER 13     // at the top of the jump; fires the shell pair once
 #define ZAKO_T3F_STATE_JET_RISE 14      // rising on its jets
 #define ZAKO_T3F_STATE_FELL_RISE 15     // ZakoAI_Type3F_FellOff_8013F660: jets back up after falling off
+#define ZAKO_T3F_STATE_FELL_DROP 16     // after FELL_RISE: one run, its y written 2,304 below its home y by hand at
+                                        // VSync 40 (the slot revived and Spike placed 1,000 from it in x by RAM writes
+                                        // at load, cookies held at 5, no input): FELL_RISE from row 43 (y 1,336 below
+                                        // home for 42 VSyncs, then up), this from row 121 (1,039 above home) for 84
+                                        // VSyncs, up to 2,093 above home and down to the floor, 1,024 in z (net), then
+                                        // ZAKO_T3F_STATE_STOMP_LAND (seen in RAM); from the code it walks to its home's
+                                        // x / z as it falls. Later in that run it grabbed Spike (0x2E on rows 593-594,
+                                        // then from 613 to the record's end, carried and thrown)
 #define ZAKO_T3F_STATE_CHARGE 17        // charges at Spike
 #define ZAKO_T3F_STATE_CHARGE_END 18    // stops after the charge, then the jet jump if Spike is in the territory, else
                                         // ZAKO_T3F_STATE_FIRE_SHELLS (code)
@@ -718,8 +736,9 @@ extern s8 D_800E78AC_zakoValue2;
                                            // and 146 VSyncs), then ZAKO_T10_4B_GLOW_STATE_ORBIT
 
 // Type 0x0F: ZakoAI_Type0F_Update_8013D714 of Cryptic Relics and the copies of Primitive Beach (bns.044800), Primitive
-// Ocean (bns.046800) and Trick Castle (bns.062800), whose state code reads the same (from the code); Specter Land rooms
-// 0x48-0x4C's type-0x0F handler is other code. With Spike under it, 2 -> 3 -> 4 -> 3 in all four (seen in game); 4
+// Ocean (bns.046800), Trick Castle (bns.062800) and Specter Land rooms 0x48-0x4C (bns.09C000), whose state code reads
+// the same (from the code; the Specter Land copy was not run: no slot of its rooms' saved scenes holds type 0x0F, a
+// load printout). With Spike under it, 2 -> 3 -> 4 -> 3 in the four that ran (seen in game); 4
 // begins right after its hit knocks Spike down. 1 in Primitive Beach (room 0x15) and Primitive Ocean (room 0x17) was
 // seen in RAM only: at load with Spike far from it, it held 1 at its home's y + 256 (from the code); with him then
 // placed 600 below it (he fell 1,160 and 680 to the floor) it went 2 on that row (in Primitive Ocean its hit then
@@ -976,8 +995,9 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_T12_17_ROOM40_STATE_ZAP 4     // 62 VSyncs beside him; from the code zigzag sparks and its hit sphere
 #define ZAKO_T12_17_ROOM40_STATE_REST 5    // 122 VSyncs, then ZAKO_T12_17_ROOM40_STATE_IDLE
 // Type 0x38 in Frozen Ocean (ZakoAI_Type38_* of bns.04B800) and Monkey Hot Springs (bns.056000): a snowman with a
-// bucket for a hat. Spike near: 2 -> 3 -> 4 -> 3 -> 5 -> 1 in both (seen in game). Icicle Cave's copy is in no slot of
-// the room 0x1E-0x20 scenes and was not seen.
+// bucket for a hat. Spike near: 2 -> 3 -> 4 -> 3 -> 5 -> 1 in both (seen in game). Icicle Cave's copy (bns.050800)
+// takes the same steps (from the code) and carries the names; it was not run: no slot of the room 0x1E-0x20 scenes
+// holds type 0x38 (a load printout).
 #define ZAKO_T38_STATE_BURIED 1     // only the bucket and two blue hands on the snow
 #define ZAKO_T38_STATE_RISE 2       // rises out of the snow into a snowman
 #define ZAKO_T38_STATE_HOP 3        // hops at Spike
@@ -1515,7 +1535,8 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x47 of Trick Castle (ZakoAI_Type47_Update_8013FB20 of bns.062800; a small purple winged flier), room 0x2F:
 // 1 -> 2 -> 3 -> 1 (seen in game, with Spike placed under it and then placed away). Speeds in x/z. Its Specter Land
-// copies were not run.
+// copy (ZakoAI_Type47_Update_8013D810 of bns.09C000) is the same C and carries the names (from the code); it was not
+// run: no slot of the room 0x48-0x4C scenes holds type 0x47 (a load printout).
 #define ZAKO_T47_STATE_WAIT 1           // unmoved at its home
 #define ZAKO_T47_STATE_CHASE 2          // after Spike, 80 VSyncs
 #define ZAKO_T47_STATE_RETURN 3         // back to its home, about 8 per VSync, 62 VSyncs, then ZAKO_T47_STATE_WAIT
@@ -1541,7 +1562,8 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x32 of Jungle River (ZakoAI_Type32_Update_801411B8 of bns.037800, room 0x06) and Primitive Ocean
 // (ZakoAI_Type32_Update_8013EAF8 of bns.046800, room 0x16), the same steps in two copies; small green fish in the
 // water: 1 -> 2 -> 1, twice in each (seen in game, with Spike placed at it twice; he swam, never hurt). Speeds in
-// x/z. Its Trick Castle copy keeps its numbers.
+// x/z. Its Trick Castle copy (ZakoAI_Type32_Update_8013FF2C of bns.062800) takes Primitive Ocean's steps and carries
+// the names (from the code); it was not run: no slot of the room 0x2D-0x33 scenes holds type 0x32 (a load printout).
 #define ZAKO_T32_STATE_CIRCLE 1         // circles its home (477 from it in Jungle River, 384 in Primitive Ocean), about
                                         // 3 to 4 per VSync
 #define ZAKO_T32_STATE_DART 2           // from the row Spike was placed at it, the same circle at 10.8 to 14.4 per
@@ -1610,7 +1632,10 @@ extern s8 D_800E78AC_zakoValue2;
 // one Stun Club hit (the club put in Spike's hand by a RAM write; his position held 220 behind it along its facing by
 // hand, re-set every 10 VSyncs, his facing written toward it before each swing every 30 VSyncs; the third swing hit).
 // At first the hold point was in the air (player state 0x24 for 19 VSyncs). Spike was hurt as it exploded (0x1D, then
-// 0x1E to the record's end, the hold keeping him in place).
+// 0x1E to the record's end, the hold keeping him in place). The copies of Specter's Factory (bns.078000) and Tranquil
+// Temple (bns.05A800) take the same states and carry the names (from the code; their circling helper plays no SE
+// 0x2B); they were not run: no slot of the rooms 0x38-0x3A and 0x25 scenes holds type 0x14 (a load printout), and
+// the enemy files of rooms 0x26 and 0x27 place none.
 #define ZAKO_T14_STATE_CIRCLE 1         // circles its home
 #define ZAKO_T14_STATE_EXPLODE 2        // from 16 VSyncs after the hit (life 0, thrown up 364 by then, 368 from that
                                         // row on): a white sphere spreading round it, then a "50" and sparkles where

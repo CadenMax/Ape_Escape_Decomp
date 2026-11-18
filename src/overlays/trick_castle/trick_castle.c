@@ -1441,15 +1441,15 @@ void ZakoAI_Type32_Update_8013FF2C(Zako *z) {
     Zako_OrbitPoint_80056258(z, z->homeX, z->homeZ, z->areaRadius, (z->unkA8 >> 3) + 4);
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T32_STATE_CIRCLE:
         if (Zako_IsSpikeInBoxXYZ_80057014(z, 0x15E) != 0) {
-            z->state = 2;
+            z->state = ZAKO_T32_STATE_DART;
         }
         break;
-    case 2:
+    case ZAKO_T32_STATE_DART:
         if (Zako_StepSpeedRamp_80056DE4(z, 0x14, (D_800E7890_zakoCtl.value1 + 0x50), (-6 - D_800E7890_zakoCtl.value2)) != 0) {
             z->unkA8 = 0;
-            z->state = 1;
+            z->state = ZAKO_T32_STATE_CIRCLE;
         }
         break;
     }
@@ -2499,7 +2499,7 @@ int Mechanism_SlidePairInit_80142840(Task *task)
 {
     RoomObj *object = &D_800EC410_game.roomObjs[task->object];
     Mechanism *entry = &D_800EC410_game.mechanisms[task->entry];
-    if (entry->state == 1) {
+    if (entry->state == TOUCHSWITCH_HIT) {
         task->state = SLIDEPAIR_DONE;
         object->z += task->offsetZ;
         object->unk2E = task->value;
@@ -2608,7 +2608,7 @@ s32 Mechanism_SpinRampInit_80142CCC(SpinRampInitTask *task) {
     SpinRampInitEntry *entry = &extra->entries[task->index];
     Channel *channel = extra->channels + task->channel;
 
-    if (channel->state == 3) {
+    if (channel->state == SLIDEPAIR_DONE) {
         task->state = SPINRAMP_DONE;
 
         if (task->kind == 1) {
@@ -2649,7 +2649,7 @@ s32 Mechanism_SpinRampUpdate_80142DB0(Mechanism *self) {
     switch (self->state) {
     case SPINRAMP_WAIT:
         trigger = &D_800EC410_game.mechanisms[self->unk8];
-        if (trigger->state == 2) {
+        if (trigger->state == SLIDEPAIR_RAMP) {
             self->state = SPINRAMP_RAMP;
             self->unk6 = 0;
 
@@ -2703,7 +2703,7 @@ s32 Mechanism_SlideZInit_80142FD8(Mechanism *self) {
 
     obj = D_800EC410_game.roomObjs + self->roomObj;
     trigger = D_800EC410_game.mechanisms + self->unk8;
-    if (trigger->state == 1) {
+    if (trigger->state == TOUCHSWITCH_HIT) {
         self->state = SLIDEZ_DONE;
         obj->z = obj->z + self->unkC;
     } else {
@@ -2824,7 +2824,7 @@ s32 Mechanism_EventSeqInit_801432F0(Mechanism *self) {
     Mechanism *e;
     self->unk6 = 0;
     e = D_800EC410_game.mechanisms + self->unk8;
-    if (e->state == 1) {
+    if (e->state == TOUCHSWITCH_HIT) {
         self->state = EVENTSEQ_DONE;
     } else {
         self->state = EVENTSEQ_WAIT;
@@ -2868,9 +2868,9 @@ s32 Mechanism_EventSeqUpdate_80143344(Mechanism *self) {
                 self->state = EVENTSEQ_SECOND_CAM;
                 self->unk6 = 0;
                 sub = &D_800EC410_game.mechanisms[self->unkE];
-                sub->state = 1;
+                sub->state = SPINSTART_START;
                 sub = &D_800EC410_game.mechanisms[self->unk10];
-                sub->state = 1;
+                sub->state = SPINSTART_START;
             }
 
             return 0;
@@ -2882,7 +2882,7 @@ s32 Mechanism_EventSeqUpdate_80143344(Mechanism *self) {
                 self->state = EVENTSEQ_DONE;
                 self->unk6 = 0;
                 sub = &D_800EC410_game.mechanisms[self->unk12];
-                sub->state = 5;
+                sub->state = DOOR_MOVING;
                 Sound_PlaySE_800878D0(0xB3);
             }
 
@@ -2954,8 +2954,8 @@ s32 Mechanism_BossRoomInit_801436A8(Mechanism *self) {
 
     if (D_800EC410_game.gameMode == GAME_MODE_TIME_ATTACK) {
         ent = &D_800EC410_game.mechanisms[self->unkC];
-        if (ent->state == 4) {
-            ent->state = 5;
+        if (ent->state == DOOR_WAIT_AT_REST) {
+            ent->state = DOOR_MOVING;
         }
 
         obj = &D_800EC410_game.roomObjs[ent->roomObj];
@@ -2976,7 +2976,7 @@ s32 Mechanism_BossRoomInit_801436A8(Mechanism *self) {
     state = (s16) raw;
     if (state == BOSSROOM_DONE) {
         ent = &D_800EC410_game.mechanisms[self->unkC];
-        if (ent->state == 4) {
+        if (ent->state == DOOR_WAIT_AT_REST) {
             ent->state = state;
         }
 
@@ -3017,8 +3017,8 @@ s32 Mechanism_BossRoomUpdate_801437E8(BossRoomUpdateActor* actor) {
             Mechanism* entry;
             actor->state=BOSSROOM_DEFEATED;
             entry=&D_800EC410_game.mechanisms[actor->index];
-            if (entry->state == 4) {
-                entry->state=5;
+            if (entry->state == DOOR_WAIT_AT_REST) {
+                entry->state=DOOR_MOVING;
                 Sound_PlaySE_800878D0(0xB3);
             }
 
@@ -3060,16 +3060,16 @@ s32 Mechanism_OpenPairInit_801439C8(Object *obj) {
         obj->state = 0;
     } else {
         entry = ctx->entries + obj->index1;
-        if (entry->state == 4) {
-            entry->state = 5;
+        if (entry->state == DOOR_WAIT_AT_REST) {
+            entry->state = DOOR_MOVING;
         }
 
         entry = ctx->entries + obj->index2;
-        if (entry->state == 4) {
-            entry->state = 5;
+        if (entry->state == DOOR_WAIT_AT_REST) {
+            entry->state = DOOR_MOVING;
         }
 
-        obj->state = 2;
+        obj->state = OPENPAIR_OPENED;
     }
 
     return 0;

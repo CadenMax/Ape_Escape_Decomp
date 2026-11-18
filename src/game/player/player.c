@@ -1256,7 +1256,7 @@ L62CC8:
 
     D_800EC2A0_player.prevDir = D_800EC2A0_player.dir;
 
-    if (D_800EC2A0_player.heldGadget == GADGET_TIME_NET && D_800EC2A0_player.state == 0x81) {
+    if (D_800EC2A0_player.heldGadget == GADGET_TIME_NET && D_800EC2A0_player.state == PLAYER_NET_HOLD) {
         u16 t;
         D_800EC2A0_player.blendTimer = 0xFFFE;
 

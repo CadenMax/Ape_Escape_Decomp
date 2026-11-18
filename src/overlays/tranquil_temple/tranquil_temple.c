@@ -839,7 +839,7 @@ void ZakoAI_Type14_Init_8013EE80(Zako *obj) {
     obj->collFlags = -0x7DFD;
     obj->hitAnim = 1;
     obj->drops = 2;
-    obj->state = 1;
+    obj->state = ZAKO_T14_STATE_CIRCLE;
     obj->height = 0;
     obj->unkA8 = 0;
     obj->anim = 0;
@@ -851,7 +851,7 @@ void ZakoAI_Type14_StartExplode_8013EEF0(Zako *z) {
     Vec3u pos;
     u16 frame;
 
-    z->state = 2;
+    z->state = ZAKO_T14_STATE_EXPLODE;
     z->anim = 3;
     frame = z->animTable[3].start;
     z->kbMode = ZAKO_KB_NONE;
@@ -910,10 +910,10 @@ void ZakoAI_Type14_Update_8013F08C(Zako *z) {
     }
 
     switch (z->state) {
-    case 1:
+    case ZAKO_T14_STATE_CIRCLE:
         ZakoAI_Type14_Orbit_8013EFE4(z);
         return;
-    case 2:
+    case ZAKO_T14_STATE_EXPLODE:
         end = z->animTable[z->anim].end;
         if (z->animFrame == end) {
             z->unk8F = z->unk8F + 1;
@@ -1057,6 +1057,10 @@ s32 Mechanism_SlideXUpdate_8013F400(Mechanism *g) {
 }
 
 // Unreferenced: no handler table in this overlay or in main points here.
+// Its own states, from the code only (never run; the 1 it tests and the 5 it writes are other entries' values and keep
+// their numbers):
+#define ANDGATE_WAIT 0                  // until both watched entries read 1
+#define ANDGATE_FIRED 1                 // the target written 5, then nothing (also the init's state with unk14 set)
 // Mechanism fields as Mechanism_AndGateInit_8013F574 uses them:
 //   state: 0 waiting, 1 fired
 //   unk8 (target): spawn entry set to state 5 when it fires
@@ -1066,10 +1070,10 @@ s32 Mechanism_AndGateInit_8013F574(Mechanism *g) {
     Mechanism *p;
 
     if (e->unk14 == 0) {
-        e->state = 0;
+        e->state = ANDGATE_WAIT;
         e->unk14 = 0;
     } else {
-        e->state = 1;
+        e->state = ANDGATE_FIRED;
         p = &D_800EC410_game.mechanisms[e->unk8];
         p->state = 5;
     }
@@ -1089,7 +1093,7 @@ s32 Mechanism_AndGateUpdate_8013F5D4(Mechanism *g) {
     s32 stateA;
     s32 stateB;
 
-    if (g->state == 0) {
+    if (g->state == ANDGATE_WAIT) {
         entries = (u8 *)D_800EC410_game.mechanisms;
         p = (Mechanism *)(entries + g->unkA * 24);
         stateA = p->state;
