@@ -1284,7 +1284,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
                 Obj_Countdown_800558AC(z, 0x1E);
                 ZakoAI_Type39_Dust_8013F450(z);
             } else {
-                z->state = 6;
+                z->state = ZAKO_T39_STATE_DEFEATED;
                 z->anim = 5;
                 z->animFrame = z->animTable[z->anim].start;
             }
@@ -1352,7 +1352,7 @@ void ZakoAI_Type39_Update_8013F7A8(Zako *z) {
             ZakoAI_Type39_SetLoopSE_8013F4D4(z, 0xB1);
         }
         break;
-    case 6:
+    case ZAKO_T39_STATE_DEFEATED:
         if (z->animFrame == z->animTable[z->anim].end - 10) {
             Zako_ShakeCamera_800553EC(z, (void *)CAMERA_SHAKE_LARGE);
 
@@ -1593,14 +1593,17 @@ s32 Mechanism_BreakAwayInit_801403CC(Mechanism *e) {
     return 0;
 }
 
-// Breaks its room object away (debris, shake, rumble) when its entry is set to state 1; that happens when type 0x56 is defeated (from the code: ZakoAI_Type56_SignalDefeated_8013E864 signals it; the break seen in game with the defeat and state 1 both forced). Does nothing while entry 0 is in state 5 or gameMode is 0x13.
+// Breaks its room object away (debris, shake, rumble) when its entry is set to state 1; that happens when type 0x56 is
+// defeated (from the code: ZakoAI_Type56_SignalDefeated_8013E864 signals it; the break seen in game with the defeat and
+// state 1 both forced). Does nothing while entry 0 (the room's FightCutscenes entry) reads FIGHTCUTSCENES_DONE or
+// gameMode is 0x13.
 // State 2 instead restores its collision and model once Spike is near (0, -0xA00, 0xD00) at y >= -0xC2F.
 s32 Mechanism_BreakAwayUpdate_801403DC(Mechanism *e) {
     RoomObj *obj;
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     s32 unused[2];
 
-    if (D_800EC410_game.mechanisms->state == 5) {
+    if (D_800EC410_game.mechanisms->state == FIGHTCUTSCENES_DONE) {
         return 0;
     }
 

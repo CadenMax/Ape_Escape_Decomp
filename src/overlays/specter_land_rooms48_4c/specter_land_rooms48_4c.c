@@ -229,7 +229,7 @@ s32 ZakoAI_Type0D_PlayerInRange_8013D540(Zako *z) {
 
 void ZakoAI_Type0D_StartAttack_8013D574(Zako *z) {
     if (((int (*)(void))ZakoAI_Type0D_PlayerInRange_8013D540)() != 0) {
-        z->state = 2;
+        z->state = ZAKO_T0D_STATE_ATTACK;
         z->anim = 1;
         z->animFrame = z->animTable[1].start;
         Obj_PlaySE_80055424(z, SE_ZAKO_START_ATTACK);
@@ -277,7 +277,7 @@ void ZakoAI_Type0D_Update_8013D630(Zako *z) {
     ZakoAI_Type0D_AimAtPlayer_8013D5C8(z);
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T0D_STATE_WAIT:
         if (z->countdown == 0) {
             ZakoAI_Type0D_StartAttack_8013D574(z);
         }
@@ -289,12 +289,12 @@ void ZakoAI_Type0D_Update_8013D630(Zako *z) {
             }
         }
         break;
-    case 2:
+    case ZAKO_T0D_STATE_ATTACK:
         ZakoAI_Type0D_FireShot_8013D444(z);
         anim = z->anim;
         if (z->animFrame >= z->animTable[anim].end) {
             if (anim == state) {
-                z->state = 1;
+                z->state = ZAKO_T0D_STATE_WAIT;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
                 z->countdown = 5;
@@ -1775,7 +1775,7 @@ s32 Mechanism_RideArriveInit_80140F30(Mechanism *self) {
     e = &D_800EC410_game.roomObjs[self->roomObj];
 
     if (D_800EC410_game.entrance == 0) {
-        self->state = 0;
+        self->state = RIDEARRIVE_ARRIVING;
         e->flags = (e->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     } else {
         self->state = RIDEARRIVE_DONE;
@@ -1796,7 +1796,7 @@ s32 Mechanism_RideArriveUpdate_80140FE0(Actor* actor) {
     RoomObj* entry = &D_800EC410_game.roomObjs[actor->index];
 
     switch (actor->state) {
-    case 0:
+    case RIDEARRIVE_ARRIVING:
         if (actor->start != entry->unk32) break;
         actor->state=RIDEARRIVE_STOPPED;
         ((void (*)(RoomObj*))SpecterLand_RideStop_801402D8)(entry);

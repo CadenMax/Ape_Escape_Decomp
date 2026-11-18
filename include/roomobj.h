@@ -1332,6 +1332,14 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // signal), then 2 to the record's end. 1 (set by that signal and turned into 2 in the same frame, from the code) was
 // never read and keeps its number. From the code its init, with unk14 set, moves the same two entries (unk8 / unkA: 3
 // and 4 in a load printout of the saved scene) from DOOR_WAIT_AT_REST to DOOR_MOVING and starts in OPENPAIR_OPENED.
+// That run's setups: the Stun Club put in Spike's hand by a RAM write at load; his position held by hand 1,500 above
+// his load point (player state 0x24) until the knight first entered 1, then at VSync 182 placed back at his load
+// point (0x4B, PLAYER_STATE_LAND_HURT, for 128 VSyncs) and held 230 behind the knight along its facing at its y,
+// re-set every 5 or 6 VSyncs (0x24 then 0x25 after three of the hits, the hold point following the knight's y up),
+// his facing written toward it and the club swung (right stick up, 4 VSyncs) every 24 VSyncs until VSync 1,045; the
+// camera held on the knight in its states 2, 6 and 13; cookies held at 5.
+#define OPENPAIR_WAIT 0                 // 1,219 VSyncs from load, until the row it went OPENPAIR_OPENED (seen in RAM);
+                                        // from the code also the init's state when unk14 is 0
 #define OPENPAIR_OPENED 2               // on that row its two SwingDoor entries (3 and 4) went DOOR_WAIT_AT_REST to
                                         // DOOR_MOVING, and 66 VSyncs later DOOR_WAIT_MOVED; the two doors opened
                                         // (seen in game)
@@ -1480,6 +1488,10 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // room object's collision was back on, its model shown (area mask 0xFFFF) and
                                         // the state BREAKAWAY_DONE (seen in RAM only)
 #define BREAKAWAY_DONE 3                // to the record's end in both runs
+// From the code the update does nothing while the room's entry 0 reads FIGHTCUTSCENES_DONE (room 0x47's entry 0 is the
+// FightCutscenes entry) or in game mode 0x13. In the type 0x39 death run (zako.h; lives written
+// by hand, no state written) it went BREAKAWAY_WAIT -> BREAKAWAY_BREAK (one row, 64 VSyncs after the
+// 0x56's life read 0) -> BREAKAWAY_DONE (seen in RAM only).
 // Mechanism_Room55SwapModelInit_80143600 / _Update_8014369C (Specter Land room 0x55, bns.0A3000), entries 9-14, each
 // watching TouchSwitch entry 1. The saved scene has story byte 13 at 5, so the init leaves them in
 // ROOM55SWAPMODEL_DONE; their states were written 0 by hand. The Stun Club was put in Spike's hand by a RAM write; he
@@ -1661,8 +1673,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_RideArriveInit_80140F30 / _Update_80140FE0 (Specter Land room 0x4B, bns.09C000), entry 13, the ride's car
 // (room object 57), seen once in a saved scene that loads with the car stopped and Spike standing in it. No placement;
 // the left stick held up for 60 VSyncs: he stepped off, was back on the car's rear as it started, then walked off it
-// and dropped 640 to a walkway beside the track (not hurt). Cookies held at 5. 0 (from the code the car arriving: it
-// stops at counter unk8 and puts Spike in it) and 2 stay numbers.
+// and dropped 640 to a walkway beside the track (not hurt). Cookies held at 5. 0 is named from a second run (below);
+// 2 (an empty case; nothing in the overlay sets it, from the code) stays a number.
 #define RIDEARRIVE_STOPPED 1            // at load, a white cart with red and blue stripes stopped on a red track, Spike
                                         // standing in it (seen in game), until two rows after he stepped off: 57 VSyncs
 #define RIDEARRIVE_RUN_EMPTY 3          // 139 VSyncs, its room object running (mode 2), its counter 79 to 148 on its
@@ -1672,6 +1684,17 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // seen in RAM only
 #define RIDEARRIVE_DONE 5               // to the record's end; from the code also the init's state at a non-zero
                                         // entrance
+// A second run of the same scene: at VSync 10, written by hand, the entry's state 0 and the car's room object's counter
+// (unk32) 59 (it read 79), ride mode (unk36) 0 (it read 3) and flags' mode 2 (it read 1). No input, cookies held at 5,
+// camera not held, Spike not placed by hand. Never hurt (player state 0 and player mode 0 on every row).
+#define RIDEARRIVE_ARRIVING 0           // 37 VSyncs: the car ran on along its path from its stop (its node and
+                                        // counter +1 a game update, the counter 60 to 78 on these rows), 1,227 in +x
+                                        // (net), y and z unchanged, Spike carried with no input (his x the car's on
+                                        // every row, his y the car's y, his z 320 off its z on most rows); then
+                                        // RIDEARRIVE_STOPPED on the row the counter read 79 (unk8), the car 61
+                                        // further in +x, its ride mode 3 and flags' mode 1, and Spike at its x / z
+                                        // and its y less its height (seen in RAM only). From the code also the init's
+                                        // state at entrance 0
 // Mechanism_ZoneModelSwapUpdate_8013D2A0 (Specter Land room 0x46, bns.092800), entries 1 and 2 (room models 128 and
 // 118), a box 928 either side of x 1,568, 256 of y -2,560 and 448 of z -3,520 (from the code), seen once: Spike placed
 // by hand at the box's centre in x and z, 140 above its centre (he dropped to the floor; not hurt), and 270 VSyncs
@@ -1681,6 +1704,15 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // row dark (seen in game)
 #define ZONEMODELSWAP_INSIDE 1          // 270 VSyncs: Spike standing on the pad, now green, the lower row lit green and
                                         // the upper dark (seen in game)
+// Mechanism_GeneratorTriggerUpdate_80141D38 (Dexter's Island room 0x18, bns.06B800; init Mechanism_DefaultInit), entry
+// 3, watching TouchSwitch entry 2, seen once: the Stun Club put in Spike's hand by a RAM write at load; Spike placed
+// 250 from the switch in x and 100 above its base at VSync 20 (player state 0x24 for 27 VSyncs, 0x25 for 26, dropping
+// 446 to the floor; not hurt); his facing written toward the switch before each of four swings 30 VSyncs apart from
+// VSync 80 (right stick up, 4 VSyncs). The first hit the switch; the other three came while Spike was frozen and
+// started no new swing state. Cookies held at 5; camera not held.
+#define GENERATORTRIGGER_WAIT 0         // until the switch read TOUCHSWITCH_HIT: 96 VSyncs from load; on that row it
+                                        // read 1 (the switch's value, copied), to the record's end, and the zako
+                                        // generator trigger (D_800E78A2_zakoGenTrigger) went 0 -> 1 (seen in RAM only)
 // Mechanism_Room18TriggerCamInit_80141BE4 / _Update_80141C38 (Dexter's Island room 0x18, bns.06B800), entry 7, watching
 // TouchSwitch entry 2, seen once: the Stun Club put in Spike's hand by a RAM write, Spike placed 250 from the switch in
 // x and 100 above its base (he dropped 452 to the floor; not hurt), turned to face it before each of four swings 30

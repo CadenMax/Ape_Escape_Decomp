@@ -334,7 +334,7 @@ void ZakoAI_Type07_CheckBackHit_8013D870(Zako *z) {
                 return;
             }
 
-            z->state = 4;
+            z->state = ZAKO_T07_STATE_BACK_HIT;
             Obj_Countdown_800558AC(z, 0x1E);
             Obj_PlaySE_80055424(z, 0x6A);
         }
@@ -455,7 +455,10 @@ void ZakoAI_Type07_Walk_8013DC58(Zako *z) {
     ((int (*)())ZakoAI_Type07_TiltOnSlope_8013DBC4)(z);
 }
 
-// A large path walker (a mammoth with the rider's basket on its back, seen in the running game) with a collision shape and a target shape on its back (D_80140B80_type07BackCollider / D_80140BB8_type07BackTarget). Only hits on the back shape take life. The rider (type 0x1B) turns to Spike when this enters state 4 and shoots for 0x1E frames after it leaves state 4.
+// A large path walker (a mammoth with the rider's basket on its back, seen in the running game) with a collision shape
+// and a target shape on its back (D_80140B80_type07BackCollider / D_80140BB8_type07BackTarget). Only hits on the back
+// shape take life. The rider (type 0x1B) turns to Spike when this enters ZAKO_T07_STATE_BACK_HIT and shoots for 0x1E
+// frames after it leaves it.
 void ZakoAI_Type07_Update_8013DCA0(Zako *e) {
     s32 frame;
     s32 start;
@@ -513,7 +516,7 @@ void ZakoAI_Type07_Update_8013DCA0(Zako *e) {
             }
         }
         break;
-    case 4:
+    case ZAKO_T07_STATE_BACK_HIT:
         if (e->countdown & 1) {
             Zako_SetTypeModel_80052058(e, 7);
         } else {
@@ -618,7 +621,7 @@ void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 unused1, s32 unused2) {
         Obj_TurnToward_8005687C(z, host->dir.vx, host->dir.vz, 0, z->turnSpeed);
         ZakoAI_Type1B_DrawLight_8013DEFC(z, 0);
 
-        if (host->state == 4) {
+        if (host->state == ZAKO_T07_STATE_BACK_HIT) {
             z->state = ZAKO_T1B_STATE_AIM;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
@@ -629,7 +632,7 @@ void ZakoAI_Type1B_Update_8013E174(Zako *z, s32 unused1, s32 unused2) {
     case ZAKO_T1B_STATE_AIM:
         ZakoAI_Type1B_DrawLight_8013DEFC(z, 1);
 
-        if (host->state != 4) {
+        if (host->state != ZAKO_T07_STATE_BACK_HIT) {
             z->state = ZAKO_T1B_STATE_SHOOT;
             z->anim = state;
             z->animFrame = z->animTable[2].start;

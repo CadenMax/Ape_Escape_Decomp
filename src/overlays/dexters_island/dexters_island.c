@@ -2160,7 +2160,7 @@ s32 Mechanism_GeneratorTriggerUpdate_80141D38(Mechanism *obj) {
 
     ctx = (Context *)(base + 0x8000);
 
-    if (obj->state == 0) {
+    if (obj->state == GENERATORTRIGGER_WAIT) {
         Mechanism *entry = ctx->entries + obj->unk8;
         s32 state = entry->state;
         if (state == TOUCHSWITCH_HIT) {

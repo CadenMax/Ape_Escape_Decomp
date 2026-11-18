@@ -179,7 +179,7 @@ void ZakoAI_Type04_HandleHits_8013D260(Zako *z) {
             D_80141154_type04SmashPending = 1;
             ZakoAI_Type04_SmashEffect_8013D040(z);
         } else if (z->state == ZAKO_T04_STATE_CHARGE) {
-            z->state = 8;
+            z->state = ZAKO_T04_STATE_GRAB;
             z->anim = 7;
             z->animFrame = z->animTable[7].start;
             ZakoAI_Type04_AddHitSphereLowered_8013D208(z, 0x78);
@@ -445,7 +445,7 @@ void ZakoAI_Type04_Update_8013DA44(Zako *obj) {
             }
         }
         break;
-    case 8:
+    case ZAKO_T04_STATE_GRAB:
         ZakoAI_Type04_AttackHit_8013D468(obj);
 
         if (obj->animFrame >= obj->animTable[obj->anim].end) {

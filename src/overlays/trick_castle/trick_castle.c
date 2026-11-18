@@ -3057,7 +3057,7 @@ s32 Mechanism_OpenPairInit_801439C8(Object *obj) {
     obj->timer = 0;
 
     if (obj->active == 0) {
-        obj->state = 0;
+        obj->state = OPENPAIR_WAIT;
     } else {
         entry = ctx->entries + obj->index1;
         if (entry->state == DOOR_WAIT_AT_REST) {
