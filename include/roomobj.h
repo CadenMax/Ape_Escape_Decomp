@@ -1325,8 +1325,28 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // 15), hit with the Stun Club (put in Spike's hand by a RAM write; Spike placed 150 from it in z and 80 above the
 // floor, dropping to it; facing written toward it before each of three swings). Never hurt.
 #define SHIFTSWITCH_WAIT 0              // until a contact on its object (on 2 rows, during the first swing)
-#define SHIFTSWITCH_SHIFTED 1           // from the row after: its object 256 along x and entry 12 triggered (0 to 1) on
-                                        // that row, both to the record's end (seen in RAM only)
+#define SHIFTSWITCH_SHIFTED 1           // from the row after: its object 256 along x and entry 12 triggered (0 to 1:
+                                        // CARRYLINKED_WAIT to _CARRY) on that row, both to the record's end (seen in
+                                        // RAM only)
+// Mechanism_CarryLinkedUpdate_80140714 (Specter's Factory, bns.078000; init Mechanism_DefaultInit, so the state starts
+// at 0), seen in room 0x39 (entry 12, room object 63, a 512 x 288 x 512 box; unkA 13, the entry it carries, room object
+// 62), triggered by the ShiftSwitch above (entry 15). Set up as that run: the Stun Club put in Spike's hand by a RAM
+// write at load; Spike placed by hand at VSync 10, 150 from the switch in z and 80 above the floor (he dropped to it in
+// 12 VSyncs, player state 0); his facing written toward it and a swing (right stick up, 4 VSyncs) at VSyncs 30, 60 and
+// 90, the first swing hitting it. Cookies held at 5; camera not held; player mode 0 on every row. From the code the
+// trigger (Mechanism_Trigger_8008FD10, type 25) keeps the object's x / y / z and sets its mode to run, and in
+// CARRYLINKED_CARRY the update moves entry unkA's object by the object's move each update (riders too) and plays SE
+// 0x9C at steps 0x55 and 0xBD of its counter. Spike was knocked back (PLAYER_STATE_KNOCKED_BACK) once, for 42 VSyncs,
+// long after the swings, with no input, the cause not told apart; no other hurt state and no fall.
+#define CARRYLINKED_WAIT 0              // until the switch's row (42 VSyncs from load), the object's mode 1, unmoved
+#define CARRYLINKED_CARRY 1             // from that row to the record's end (858 VSyncs): the object's mode 2, its
+                                        // counter +1 a game update from 0 to 199, then 0 again (a 400-VSync cycle);
+                                        // in each cycle the object went down to y -1,666 (1,630 below its load y;
+                                        // y grows down), stayed there 56 VSyncs and came back up to -3,295, 1 short
+                                        // of its load y (x and z unchanged); room object 62 moved with it, the same
+                                        // y offset (2,272) on every row (seen in RAM only).
+                                        // From the code also the state the unreferenced Mechanism_CarryLinkedInit
+                                        // sets
 // Mechanism_OpenPairUpdate_80143A64 (Trick Castle, bns.062800), seen in room 0x32 (entry 6) in the knight fight under
 // ZAKO_T3C_STATE_BREAK_APART (zako.h): it read 0 until 182 VSyncs into that state (from the code the knight's defeat
 // signal), then 2 to the record's end. 1 (set by that signal and turned into 2 in the same frame, from the code) was

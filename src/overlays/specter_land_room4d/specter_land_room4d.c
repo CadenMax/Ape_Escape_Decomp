@@ -111,7 +111,7 @@ s32 Mechanism_SwingPairApply_8013D1C4(Mechanism *self) {
     rot.vy = self->unk6 * -1;
     RotMatrixZYX(&rot, (MATRIX *)D_800B4E24_roomModels[self->unkC].rotOrMtx);
 
-    if (self->state == 6) {
+    if (self->state == SWINGPAIR_HELD_OPEN) {
         return 0;
     }
 

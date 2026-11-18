@@ -200,9 +200,11 @@
 // grows down). No input; Spike never hurt.
 #define MONKEY_EDGE_JUMP 0x1
 // 0x20000: Monkey_StartEdgeAction_80036CF0 starts action 0x35 on such an edge (Monkey_StartEdgeMove35_80035FAC) when
-// MONKEY_FLAG_NODE_WAIT is clear and 0x100, the 0x800 fly start and 0x20 are not tested true first;
+// MONKEY_FLAG_NODE_WAIT is clear and MONKEY_EDGE_HIDDEN_MOVE, the MONKEY_EDGE_FLY start and 0x20 are not tested true
+// first;
 // Monkey_Think_800412D0 puts a hit-reacting monkey on a MONKEY_EDGE_3D edge with this bit or 0x20 0x100 below the
-// edge's height, when it is not jumping, the node it heads for is not 0x40 and the one it left not MONKEY_NODE_ON_ZAKO,
+// edge's height, when it is not jumping, the node it heads for is not MONKEY_NODE_AT_OBJECT and the one it left not
+// MONKEY_NODE_ON_ZAKO,
 // not in actions 0x1E, 0x20, 0x2F or 0x30, and not in action 0x1A in the room-0x46 / stage-kind mode (from the code).
 // Seen in game in TV Tower room 0x43 with the camera held by hand and no input: in action 0x35 a brown figure with a
 // yellow middle was under a horizontal brown bar with one or both arms up at it, further along the bar in each shot (in
@@ -215,9 +217,24 @@
 // placement, then read PLAYER_STATE_FALL for 60 VSyncs and PLAYER_STATE_PIT_FALL to the end of the record, with no
 // input after the third swing, causes not told apart. Bit 0x20 (action 0x1A) stays a number.
 #define MONKEY_EDGE_HANG 0x20000
+// The next five bits, from the code: each has one reader, Monkey_StartEdgeAction_80036CF0, which starts one action on
+// such an edge (when MONKEY_FLAG_NODE_WAIT is clear and no bit it tests first is set). None was watched in the game.
+// Bits 4, 8, 0x20 and 0x10000 start actions with no name (9, 10, 0x1A, 0x2C) and stay numbers.
+// 0x100: Monkey_StartHiddenMove_80035A10, MONKEY_ACTION_HIDDEN_MOVE, the monkey hidden (Monkey_Hide_80036B44).
+#define MONKEY_EDGE_HIDDEN_MOVE 0x100
+// 0x800: Monkey_StartFly_8003583C, MONKEY_ACTION_FLY, only when the node it leaves has MONKEY_NODE_FLY_START.
+#define MONKEY_EDGE_FLY 0x800
+// 0x10: Monkey_StartSwim_80035F3C (MONKEY_ACTION_SWIM), or Monkey_StartSwimTurning_80035F74
+// (MONKEY_ACTION_SWIM_TURNING) while Monkey.turnSteps is above 0.
+#define MONKEY_EDGE_SWIM 0x10
+// 0x800000: Monkey_StartDash_800360F8, MONKEY_ACTION_DASH.
+#define MONKEY_EDGE_DASH 0x800000
+// 0x1000000: Monkey_StartDashBrake_8003614C, MONKEY_ACTION_DASH_BRAKE, only while the action is MONKEY_ACTION_DASH.
+#define MONKEY_EDGE_DASH_BRAKE 0x1000000
 
 // MonkeyNode.flags bits (docs/monkeys.md, "Route graph nodes"); Monkey_EnterNode_80040DB0 acts on most of them when a
-// monkey arrives at the node. Bits 1, 8, 0x40, 0x200, 0x800, 0x8000 and 0x100000 stay numbers.
+// monkey arrives at the node. Bits 8 (a wait outside the room-0x46 / stage-kind mode, a hit reaction in it: two
+// meanings) and 0x800 (Mechanism_Signal command 0, which has no name) stay numbers, and so does the mask 0x1800C.
 // 4: the monkey stops at the node in action 0x42 for param updates (Monkey.nodeWait), with MONKEY_FLAG_NODE_WAIT set
 // (from the code). Seen in RAM in Dexter's Island room 0x1A with no input: an alerted monkey arriving at such nodes
 // (param 60) stood still in action 0x42 six times, nodeWait 59 on the first row and counted down to 0, 120 VSyncs each
@@ -265,6 +282,28 @@
 // In room 0x3F a monkey's loop at such a node ended on the row after Spike was placed by hand 150 beside it (from the
 // code: it loops only while the target is far).
 #define MONKEY_NODE_ANIM 0x80000
+// The next five bits are named from the code, every reader of the bit read at each site; none was watched in the game.
+// 1: the node's x / y / z are an offset from room object param, on its top (Monkey_NodePos_80034F18 adds the object's
+// x / z and its y less its sizeY), so the node moves with the object; Monkey_StartEdgeAction_80036CF0's random jump
+// of a running monkey is not taken between two such nodes. A load printout of a saved scene of Specter's Factory room
+// 0x3B (every monkey slot reading state 0 or 2) has 12 such nodes, on room objects 72 and 73, y offset 0, x and z
+// offsets within 448.
+#define MONKEY_NODE_ON_OBJECT 0x1
+// 0x40: while it is the node the monkey heads for (nodeHistory[0]), the monkey stays at room object param:
+// MonkeyAct_InPlace_8003DC9C puts it at that object's x / z (y on the ground below it) and restarts its animation
+// instead of choosing a new action, Monkey_UpdateDest_80035494 points it at the target instead of the node,
+// Monkey_Init_8003A434 starts it in action 0xB (the in-place action) aimed 500 off in x and z, and
+// Monkey_Think_800412D0 leaves its height alone.
+#define MONKEY_NODE_AT_OBJECT 0x40
+// 0x200: the fly start, read only with MONKEY_EDGE_FLY on the edge leaving the node (Monkey_StartEdgeAction_80036CF0).
+#define MONKEY_NODE_FLY_START 0x200
+// 0x8000: a monkey arriving while the target is nearer than 0x5DC stops in action 0x42 with MONKEY_FLAG_NODE_WAIT
+// (Monkey_EnterNode_80040DB0); MonkeyAct_InPlace_8003DC9C moves it on (a new decision) once the target is 0x5DD or
+// more away, the same test as the unreferenced Monkey_NodeTriggered_80034A4C's.
+#define MONKEY_NODE_WAIT_WHILE_NEAR 0x8000
+// 0x100000: Monkey_IgnoreTargetDir_80032F44 returns 1 while it is the node the monkey heads for, so routing
+// (Monkey_StepTowardGoal, Monkey_CheckTurnBack) skips the test of the target's direction.
+#define MONKEY_NODE_IGNORE_TARGET_DIR 0x100000
 
 
 // An entry of Monkey.animTable, 8 bytes per animation id (Anim_SampleTable_80014E54).

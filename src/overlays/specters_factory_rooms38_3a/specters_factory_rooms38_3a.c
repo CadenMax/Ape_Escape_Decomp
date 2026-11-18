@@ -1587,7 +1587,7 @@ s32 Mechanism_CarryLinkedInit_801406A0(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
-    e->state = 1;
+    e->state = CARRYLINKED_CARRY;
     e->unk6 = 0;
     e->unkE = obj->x;
     e->unk10 = obj->y;
@@ -1602,8 +1602,8 @@ s32 Mechanism_CarryLinkedUpdate_80140714(Mechanism *e) {
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     state = e->state;
-    if (state != 0) {
-        if (state == 1) {
+    if (state != CARRYLINKED_WAIT) {
+        if (state == CARRYLINKED_CARRY) {
             unk32 = obj->unk32;
             if (unk32 == 0x55 || unk32 == 0xBD) {
                 Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);

@@ -3333,6 +3333,8 @@ s32 Mechanism_AmbientSEUpdate_80143AEC(AmbientSEUpdateObj *self) {
     return 0;
 }
 
+// Its update is main's RiseOnActor_Update_8008F19C. Started risen it takes RiseOnActor_Init_8008F040's risen start
+// (box and model up by sizeY), so its 1 is that update's DOOR_WAIT_MOVED (from the code); unkA 4 starts it in 4.
 s32 Mechanism_RiseOnActorAltInit_80143BE4(Mechanism *e) {
     RoomObj *obj;
     int state;
@@ -3348,7 +3350,7 @@ s32 Mechanism_RiseOnActorAltInit_80143BE4(Mechanism *e) {
         e->state = state;
         e->unk6 = 0;
     } else {
-        e->state = 1;
+        e->state = DOOR_WAIT_MOVED;
         e->unk6 = obj->sizeY;
         idx = obj->model;
         if (idx >= 0) {

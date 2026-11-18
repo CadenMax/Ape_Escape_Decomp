@@ -1075,6 +1075,12 @@ extern s8 D_800E78AC_zakoValue2;
                                     // turning toward Spike (code), about 100 VSyncs, then ZAKO_T13_STATE_CIRCLE (Icicle
                                     // Cave) or ZAKO_T13_STATE_WIND_UP (the other two); a hit that takes its last life
                                     // here leaves it in 5
+// Type 0x4D (ZakoAI_Type4D_800542E0, main), from the code only: the one room whose zako table places it (two) is the
+// Time Station's room 0x5D, which no saved scene holds, so it was not run. Its update reads one state, the 1 every
+// slot starts in (Zako_InitSlot_80050D24, Zako_Respawn_80056B04), and sets none.
+#define ZAKO_T4D_STATE_CIRCLE 1     // goes round its home (Zako_OrbitHome_80055E8C), back to its home height and kept
+                                    // above the ground: the same three calls, with the same speeds, as
+                                    // ZAKO_T13_STATE_CIRCLE
 // Types 0x12 / 0x17 (one handler for both, from the code; Icicle Cave places only 0x12) in Icicle Cave only
 // (ZakoAI_Type12_17_* of bns.050800), room 0x1F: a jellyfish. Spike near: 1 -> 3 -> 4 -> 5
 // -> 1, then 1 and 3 by turns; Spike far: 1 -> 2 -> 1 -> 2 (seen in game).

@@ -789,7 +789,7 @@ void ZakoAI_Type4D_800542E0(Zako *z) {
 
     Zako_EmptyStub_80058154(z, z->radius);
 
-    if (z->state == 1) {
+    if (z->state == ZAKO_T4D_STATE_CIRCLE) {
         Zako_OrbitHome_80055E8C(z, 8);
         Zako_ReturnToHomeY_80055BBC(z, 8);
         Zako_MoveAboveGround_80056400(z, 0x14);

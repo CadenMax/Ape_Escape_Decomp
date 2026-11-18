@@ -583,7 +583,7 @@ s32 Cd_InitManager_800110B0(void) {
     D_800E3950_cd.head = 0;
     D_800E3950_cd.ticks = 0;
     D_800E3950_cd.wait = 0;
-    D_800E3950_cd.mode = 0x80;
+    D_800E3950_cd.mode = CdlModeSpeed;
     return 0;
 }
 

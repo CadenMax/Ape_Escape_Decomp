@@ -185,7 +185,7 @@ void MessageObj_Activate_80071814(s32 idx, s32 msgNo) {
         g->textLoaded = 0;
         Cd_FilePos_80012C0C(&file, 0x14);
         CdIntToPos(CdPosToInt(&file.pos) + msgNo, &readReq.loc);
-        cdMode.mode = 0x80;
+        cdMode.mode = CdlModeSpeed;
         Cd_Queue_80012360(CdlSetmode, &cdMode, D_800E3994_cdResult, 0);
         readReq.dest = g->text;
         readReq.count = 1;
