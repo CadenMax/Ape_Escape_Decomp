@@ -1087,13 +1087,48 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_ShrinkAwayInit_80142154 / _Update_801421E4 (Specter Land, bns.0A3000), seen in room 0x4E (entry 1, room
 // object 18, watching FloorSwitch entry 0) with Spike placed inside the switch's box, 30 above the floor (the freeze
 // held him there, then he dropped to it). Never hurt or fallen.
-#define SHRINKAWAY_WAIT 0               // until the switch read 1 (the row after the placement showed)
+#define SHRINKAWAY_WAIT 0               // until the switch read FLOORSWITCH_PRESSED (the row after the placement
+                                        // showed)
 #define SHRINKAWAY_SHRINK 1             // 91 VSyncs: sizeY 576 down to 13 (unkC 44 game updates, from the code); the
                                         // event camera on a grey hexagonal block under a green cap shrinking down into
                                         // its base (seen in game), freeze flags 7 for 185 VSyncs
 #define SHRINKAWAY_GONE 2               // from then on: collision off (flags 0x8001), the block gone, the green cap
                                         // still above the base with a green light between them (seen in game); from
                                         // the code also the init's state when unk14 is set
+// Mechanism_TriggerLiftInit_80143DE8 / _Update_80143E54 (Specter Land, bns.0A3000), seen in room 0x52 (entry 2, room
+// object 6; FloorSwitch entry 15 sits on it and triggers it) with Spike placed by hand inside the switch's box, 16
+// above it, at VSync 10 and placed back at his load position by hand at VSync 600; cookies held at 5, no input, never
+// hurt. Seen in RAM only;
+// y grows down. From the code main's Mechanism_Trigger_8008FD10 sets 1 when the switch triggers it while reading
+// FLOORSWITCH_UP (its press) and 2 otherwise (its release).
+#define TRIGGERLIFT_IDLE 0              // at load, unmoved
+#define TRIGGERLIFT_RAISE 1             // from the switch's row: up 12 per game update from 2 VSyncs later, 1,536 (y
+                                        // -2304 to -3840) in 255 VSyncs, carrying the switch and Spike, then held there
+                                        // until he left the switch
+#define TRIGGERLIFT_LOWER 2             // from the row the switch read FLOORSWITCH_UP again: down 8 per game update
+                                        // from 2 VSyncs later, 1,192 down by the run's end (cut there)
+// Mechanism_DefaultInit_80090FA0 / Mechanism_StepRideUpdate_80142FB8 (Specter Land, bns.0A3000), seen in room 0x50
+// (entry 22, room object 75) with story byte 3 written 0 by hand at load (it read 5; from the code the update does
+// nothing while it is 5) and Spike placed by hand 100 above the object at VSync 10 (he dropped to it); cookies held at
+// 5, no input, never hurt, player mode 0 throughout. Seen in RAM only; y grows down.
+#define STEPRIDE_WAIT 0                 // until 2 VSyncs after Spike landed on its object
+#define STEPRIDE_RIDE 1                 // from then: the object running; from 52 VSyncs in it rose 1,475 (y -3072 to
+                                        // -4547) with Spike on it over 155 VSyncs, then its y and the entry's counter
+                                        // (at 103) held, and 222 VSyncs later the room changed (what started the change
+                                        // not told apart). From the code the object goes back to links only once the
+                                        // counter reaches unk8 (239 here), which was not reached
+// Mechanism_AppearOnTriggerInit_80141A6C / _Update_80141B4C (Specter Land, bns.0A3000), seen in room 0x52 (entries
+// 25-27, room objects 70-72, each watching TouchSwitch entry 24) with the Stun Club put in Spike's hand by hand at
+// load, his position held by hand in the air at the switch's y, 150 from it in -x from VSync 10 to 60 and in +x from
+// 70 to 120 (held in the air he was in 0x24 at times; between and after the holds he dropped), his facing written
+// toward it and the right stick held up 4 VSyncs at VSyncs 30 and 90 (the second swing hit it), then Spike placed
+// back at his load position by hand at VSync 125, where he landed hurt (0x4B for 128 VSyncs; what hurt him not told
+// apart); cookies held at 5. Seen in RAM only. 2 keeps its number: no write of 2 found (its case is empty).
+#define APPEARONTRIGGER_WAIT 0          // hidden (its model's areaMask 0, the object links only) until the switch read
+                                        // TOUCHSWITCH_HIT
+#define APPEARONTRIGGER_SHOWN 1         // all three from the switch's row: the model's areaMask 0xFFFF and the object
+                                        // running; from the code also the init's state when the switch already reads
+                                        // TOUCHSWITCH_HIT, and SE 0x9B plays when the object's step reaches unkE
 // Mechanism_DriftPlatformInit_80140E1C / _Update_80140F24 (Specter Land, bns.0A3000), seen in room 0x52 (entry 23,
 // room object 46) with no input and the camera held by hand on its path; Spike never moved, hurt or fell. In 1,800
 // VSyncs it went 2, 0, 2, 0 ... (six runs of 2, five of 0). DRIFTPLATFORM_PAUSE was seen in a second run with the

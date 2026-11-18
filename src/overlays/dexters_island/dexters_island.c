@@ -629,7 +629,7 @@ void ZakoAI_Type57_Update_8013E200(Zako *z) {
 
     state = z->state;
     switch (state) {
-    case 1:
+    case ZAKO_T57_STATE_DROP:
         hitFlags = 0;
         z->velY = z->velY + 7;
         Obj_ApplyVelocity_80055510(z);
@@ -644,7 +644,7 @@ void ZakoAI_Type57_Update_8013E200(Zako *z) {
                 z->velZ = 0;
                 z->velY = 0;
                 z->velX = 0;
-                z->state = 2;
+                z->state = ZAKO_T57_STATE_FOLLOW_PATH;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
                 break;
@@ -657,7 +657,7 @@ void ZakoAI_Type57_Update_8013E200(Zako *z) {
                     z->velZ = 0;
                     z->velY = 0;
                     z->velX = 0;
-                    z->state = 2;
+                    z->state = ZAKO_T57_STATE_FOLLOW_PATH;
                     z->anim = mode;
                     z->animFrame = z->animTable[1].start;
                     z->loopSE = Sound_AddLoopEntry_8008850C(0x707C, 0x1000, &z->posX);
@@ -672,7 +672,7 @@ void ZakoAI_Type57_Update_8013E200(Zako *z) {
 
         Zako_AddHitSphereNear_80058240(z, 0xC8, z->rootTrans[0], z->rootTrans[1], z->rootTrans[2], hitFlags | 1, 0x201);
         break;
-    case 2:
+    case ZAKO_T57_STATE_FOLLOW_PATH:
         Zako_FollowPath_800585F0(z, 0x31, 0, 1);
 
         if (Zako_IsNearPathPoint_8005848C(z, (Vec3i *)&z->posX, 0xC8, (u8)(z->pathLen - 1)) != 0) {

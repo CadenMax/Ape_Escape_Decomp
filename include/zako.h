@@ -1435,7 +1435,15 @@ extern s8 D_800E78AC_zakoValue2;
 // code), and the fire signal its rider sends (from the code) set by hand; the scene's rider slot is dead). Seen again
 // with its init run again by hand (ZAKO_FLAG_INIT cleared and status written 0 at load), which spawned its rider (type
 // 0x3B; that run's placement, cookies and camera hold are in the rider's block below): the same cycle with the rider's
-// own fire signal, four times. 5 stays a number.
+// own fire signal, four times. ZAKO_T36_STATE_HIT seen in RAM only in a third run, set up by hand at load: the slot's
+// active flag set, monkeySignal and status written 0 and life 20 (it read 20), Zako_EnableCollision_80051DEC called
+// once (from the code its wreck turns its collision off), the Stun Club put in Spike's hand; its state written 1 at
+// VSync 0; Spike's position held 320 in front of it along its facing and 100 above its y for the whole run (re-set
+// every 5 VSyncs); at VSyncs 40, 100, 160 and 220 his facing written toward it and the right stick held up 4 VSyncs;
+// cookies held at 5. The first swing hit it; after that swing and 14 VSyncs in state 0 Spike staggered (0x1C) for 169
+// VSyncs and was then knocked down (0x1D, then 0x1E to the run's end), so the other three swings made no swing, while
+// its contact read kind 6 on 2 rows every 23 to 25 VSyncs from his first stagger row to the end; what hit him was not
+// told apart. 1 -> 5 -> 1 -> 4, the last 4 to the run's end (no fire signal).
 #define ZAKO_T36_STATE_REST 1           // after firing, 182 VSyncs (from the code its 90-update countdown, then Spike
                                         // within 0xC00)
 #define ZAKO_T36_STATE_FIRE 2           // a red flash and an orange shot from the cannon, 22 VSyncs
@@ -1446,6 +1454,9 @@ extern s8 D_800E78AC_zakoValue2;
                                         // its collision off and dark smoke
 #define ZAKO_T36_STATE_WAIT_FIRE 4      // until the fire signal: 899 VSyncs without it; left on the row each write
                                         // of it first showed; with the rider, 26 VSyncs each time
+#define ZAKO_T36_STATE_HIT 5            // 18 VSyncs from the row after its contact read a hit by an attack (life 20
+                                        // to 16, anim 2), then ZAKO_T36_STATE_REST; from the code its animation's end
+                                        // ends it, and a hit that takes its last life wrecks it instead
 
 // Types 0x30 / 0x3B of Primitive Ocean (ZakoAI_Type30_3B_Update_8013FF9C of bns.046800; other code than Dinosaur
 // Valley's ZAKO_T30_3B_STATE_*, so its own prefix): the 0x36 boat's rider, which the boat's init spawns as type 0x3B
@@ -1474,6 +1485,24 @@ extern s8 D_800E78AC_zakoValue2;
                                         // from him in x/z (from the code its hit sphere; a hit on it does it too)
 #define ZAKO_T1C_STATE_BROKEN 4         // in grey chunks, then gone, 482 VSyncs (from the code its 240-update
                                         // countdown), then ZAKO_T1C_STATE_DROP
+
+// Type 0x57 of Dexter's Island (ZakoAI_Type57_Update_8013E200 of bns.06B800), room 0x19, and of Trick Castle
+// (ZakoAI_Type57_Update_8013F740 of bns.062800), room 0x33: the same steps in two copies. From the code Trick
+// Castle's copy moves slower in its drop and along its path, lands 2 times in mode 1 instead of 5 and bounces back a
+// quarter of its speed instead of half, has no sideways sway in mode 0, plays SE 0xB2 instead of 0xAF on its landings
+// and steps, and its burst's pieces fly out faster and do not bounce (other helper code).
+// Each spawn picks a mode (unkDD) at random: 0 lands once, 1 bounces (from the code). Seen in RAM only, Spike at his
+// load position, no input, cookies held at 5, never hurt: 1 -> 2, then the slot killed (its active flag cleared; the
+// state column kept 2) and spawned again in 1, in both rooms.
+#define ZAKO_T57_STATE_DROP 1           // mode 0, net first row to last: 52 VSyncs in room 0x19 (four runs on three
+                                        // slots), down 2,450 (y -6793 to -4343) and 1,200 in x; 48 VSyncs in room 0x33
+                                        // (three runs), down 2,093, 414 in -x and 69 in -z. Mode 1 (one run, in it
+                                        // at load, room 0x19): its 3rd and 4th landings; the 5th came on the first row
+                                        // of ZAKO_T57_STATE_FOLLOW_PATH
+#define ZAKO_T57_STATE_FOLLOW_PATH 2    // mode 0, net first row to last: 218 VSyncs twice in room 0x19 (198 on
+                                        // another slot's path), 4,680 in x and 2,268 down; 264 VSyncs twice in room
+                                        // 0x33, 2,979 in -x, 2,558 in -z and 1,757 down; then the slot killed (from
+                                        // the code it bursts into 20 pieces at its path's end)
 
 // Type 0x15 of Dexter's Island (ZakoAI_Type15_* of bns.06B800; a large red creature whose jaws open), room 0x18:
 // 1 -> 2 -> 3 -> 4 -> 1, unmoved (seen in game, with one Stun Club swing at it (the club put in Spike's hand by a RAM

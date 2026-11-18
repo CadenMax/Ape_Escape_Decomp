@@ -1262,7 +1262,7 @@ void ZakoAI_Type28_Update_8013F504(Zako *z) {
 void ZakoAI_Type36_PushSphere_8013F790(Zako *z) {
     u8 cooldown;
 
-    if (z->state == 3) {
+    if (z->state == ZAKO_T36_STATE_WRECKED) {
         return;
     }
 
@@ -1337,7 +1337,7 @@ s32 ZakoAI_Type36_CheckSpikeHit_8013FA50(Zako *z) {
 
     if (z->life != 0) {
         z->hitFlash = 0x14;
-        z->state = 5;
+        z->state = ZAKO_T36_STATE_HIT;
         z->anim = 2;
         z->animFrame = z->animTable[2].start;
     } else {
@@ -1423,7 +1423,7 @@ void ZakoAI_Type36_Update_8013FB7C(Zako *obj) {
             Effect_Spawn_80069918(EFFECT_SMOKE_DARK, &v);
         }
         break;
-    case 5:
+    case ZAKO_T36_STATE_HIT:
         if (obj->animFrame >= obj->animTable[obj->anim].end) {
             obj->state = ZAKO_T36_STATE_REST;
             obj->anim = 0;

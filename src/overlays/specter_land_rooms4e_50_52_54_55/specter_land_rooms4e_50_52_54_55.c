@@ -2334,7 +2334,7 @@ s32 Mechanism_AppearOnTriggerInit_80141A6C(Mechanism *self) {
         }
     }
 
-    self->state = 0;
+    self->state = APPEARONTRIGGER_WAIT;
     self->unk16 = -1;
     return 0;
 }
@@ -2353,7 +2353,7 @@ s32 Mechanism_AppearOnTriggerUpdate_80141B4C(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     mode = self->state;
     switch (mode) {
-    case 0:
+    case APPEARONTRIGGER_WAIT:
         idx = self->unkA;
         if (idx >= 0) {
             slot = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + idx * 24);
@@ -2369,7 +2369,7 @@ s32 Mechanism_AppearOnTriggerUpdate_80141B4C(Mechanism *self) {
             }
         }
         break;
-    case 1:
+    case APPEARONTRIGGER_SHOWN:
         if (obj->unk32 == self->unkE) {
             // Called through a cast where the bytes need it: calls that pass 1 argument.
             ((void (*)(s32))Sound_PlaySEAt_80087AF8)(0x9B);
@@ -2579,7 +2579,7 @@ s32 Mechanism_ShrinkAwayUpdate_801421E4(Mechanism *self) {
     case SHRINKAWAY_WAIT:
         if (self->unk8 >= 0) {
             e = &D_800EC410_game.mechanisms[self->unk8];
-            if (e->state == 1) {
+            if (e->state == FLOORSWITCH_PRESSED) {
                 self->state = SHRINKAWAY_SHRINK;
                 self->unk6 = 0;
                 Sound_PlaySE_800878D0(SE_SHRINK_AWAY);
@@ -3009,9 +3009,9 @@ s32 Mechanism_StepRideUpdate_80142FB8(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[idx];
 
     switch (state) {
-    case 0:
+    case STEPRIDE_WAIT:
         if (D_800EC2F8_playerFloorObj == idx) {
-            self->state = 1;
+            self->state = STEPRIDE_RIDE;
             self->unk6 = 0;
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             Player_SetMode_8007B3D4(PLAYER_MODE_LOCK_FREEZE);
@@ -3019,7 +3019,7 @@ s32 Mechanism_StepRideUpdate_80142FB8(Mechanism *self) {
         }
 
         return 0;
-    case 1:
+    case STEPRIDE_RIDE:
         self->unk6 = self->unk6 + 1;
         if (self->unk6 >= self->unk8) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
@@ -3427,7 +3427,7 @@ s32 Mechanism_TriggerLiftInit_80143DE8(Mechanism *e) {
     RoomObj *obj;
 
     obj = &D_800EC410_game.roomObjs[e->roomObj];
-    e->state = 0;
+    e->state = TRIGGERLIFT_IDLE;
     e->unk6 = 0;
     e->unk10 = obj->x;
     e->unk12 = obj->y;
@@ -3445,9 +3445,9 @@ s32 Mechanism_TriggerLiftUpdate_80143E54(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     mode = e->state;
     switch (mode) {
-    case 0:
+    case TRIGGERLIFT_IDLE:
         break;
-    case 1:
+    case TRIGGERLIFT_RAISE:
         obj->y -= e->unkC;
         if (obj->y < obj->baseY + e->unkA) {
             obj->y = obj->baseY + e->unkA;
@@ -3469,7 +3469,7 @@ s32 Mechanism_TriggerLiftUpdate_80143E54(Mechanism *e) {
             Mechanism_CarryLinked_80094C4C(e->unk8, (Vec3s *)obj, (Vec3s *)&e->unk10);
         }
         break;
-    case 2:
+    case TRIGGERLIFT_LOWER:
         obj->y += e->unkE;
         if (obj->baseY < obj->y) {
             obj->y = obj->baseY;
