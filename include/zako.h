@@ -538,13 +538,13 @@ extern s8 D_800E78AC_zakoValue2;
 // the Stun Club put in Spike's hand and Spike placed 1,000 from it in x, all by RAM writes at load; from a few rows
 // into its first 18 Spike's position held behind it along its facing by hand, 250 from it in the first run and 120 in
 // the second, his facing written toward it before a swing every 30 VSyncs; cookies held at 5) no swing made a hit
-// contact on it. Held there he hung from and climbed a
-// ledge and fell as it jumped, and in the second run he was knocked down (0x1D-0x21) as it landed.
+// contact on it. Held there he hung from and climbed a ledge and fell as it jumped, and in the second run he was
+// knocked down (0x1D-0x21) while it hovered, 12 VSyncs before it landed; causes not told apart.
 #define ZAKO_T3F_STATE_WAIT 1           // waits until Spike is in the territory
 #define ZAKO_T3F_STATE_DASH 2           // dashes across the room, away from Spike
 #define ZAKO_T3F_STATE_DASH_END 3       // after the dash: 68 VSyncs in two runs (the slot revived and Spike placed
                                         // 1,000 from it in x by RAM writes at load, cookies held at 5, no input; in one
-                                        // the camera held on it in states 12-14 only), 127 in x and 58 in z from its
+                                        // the camera held on it in states 12-14 only), 125 in x and 51 in z from its
                                         // first row to its last (net; seen in RAM); from the code its anim 10 plays to
                                         // its end as it walks toward Spike, then ZAKO_T3F_STATE_CHASE
 #define ZAKO_T3F_STATE_CHASE 4          // walks toward Spike
@@ -562,10 +562,11 @@ extern s8 D_800E78AC_zakoValue2;
                                         // VSync 40 (the slot revived and Spike placed 1,000 from it in x by RAM writes
                                         // at load, cookies held at 5, no input): FELL_RISE from row 43 (y 1,336 below
                                         // home for 42 VSyncs, then up), this from row 121 (1,039 above home) for 84
-                                        // VSyncs, up to 2,093 above home and down to the floor, 1,024 in z (net), then
-                                        // ZAKO_T3F_STATE_STOMP_LAND (seen in RAM); from the code it walks to its home's
-                                        // x / z as it falls. Later in that run it grabbed Spike (0x2E on rows 593-594,
-                                        // then from 613 to the record's end, carried and thrown)
+                                        // VSyncs, up to 2,093 above home and back down to 137 above it, 1,024 in z
+                                        // (net), then ZAKO_T3F_STATE_STOMP_LAND on the floor (seen in RAM); from the
+                                        // code it walks to its home's x / z as it falls. Later in that run it grabbed
+                                        // Spike (0x2E on rows 593-594, then from 613 to the record's end: carried, and
+                                        // still in its throw, 11, at the end)
 #define ZAKO_T3F_STATE_CHARGE 17        // charges at Spike
 #define ZAKO_T3F_STATE_CHARGE_END 18    // stops after the charge, then the jet jump if Spike is in the territory, else
                                         // ZAKO_T3F_STATE_FIRE_SHELLS (code)
@@ -612,9 +613,10 @@ extern s8 D_800E78AC_zakoValue2;
 // height 1,400 from its home in x until it entered 8 (one run) or the 11 after 8 (the other), then placed 150 from it
 // in x; from then, at every 30th VSync that found it in 6, 7 or 11, Spike placed 150 from it in x, turned to face it by
 // a RAM write and swinging the Stun Club (put in his hand by a RAM write at load) with the right stick up for 4 VSyncs.
-// In both runs one club hit took its life to 0. Its shots knocked Spike down in both runs (states 0x1D-0x21, twice in
-// each), he staggered (0x1C) after the placement beside it, and in one run a swing placement at its height while it was
-// knocked up left him falling (0x24) and landing (0x25); what started each was not told apart. 10 (from the code: a
+// In both runs one club hit took its life to 0. Spike was knocked down twice in each run (states 0x1D-0x21), each time
+// while it was in ZAKO_T6B_STATE_FIRE_SHOTS, he staggered (0x1C) after the placement beside it, and in one run a swing
+// placement at its height while it was knocked up left him falling (0x24) and landing (0x25); what started each was
+// not told apart. 10 (from the code: a
 // knock-back that ends with life left and Spike within 1000) stays a number: no run reached it.
 #define ZAKO_T6B_STATE_WAIT 1           // until Spike is near its home
 #define ZAKO_T6B_STATE_WAIT_ALL_READY 2 // until every enemy of its generator has counted itself in (D_80144650_type6BDropCount == D_800E7861_zakoGenLive, code)

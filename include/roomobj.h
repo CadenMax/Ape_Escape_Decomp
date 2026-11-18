@@ -1475,10 +1475,11 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // hand, so that no SE was started or stopped (from the code both SE calls return at once for a negative handle).
 // Spike not moved, never hurt; no input; cookies held at 5. From the code the init picks 1 when entry unk8 is already
 // in state 2 or above, else 0 and starts the loop SE.
-#define ROOM45ZAPBARRIER_ACTIVE 0       // written by hand; held 1,589 VSyncs while entry 0 read below 2 (seen in RAM;
-                                        // entry 0 ran its cutscene). From the code: bolts drawn at x 0xD80 between z
-                                        // -0x300 and -0x700, the SE placed there, and a shape that pushes Spike away
-                                        // (attack 0x401) while he is within 0x100 of x 0xD80 and 0x200 of z -0x500
+#define ROOM45ZAPBARRIER_ACTIVE 0       // written by hand once; it read 0 for 1,589 VSyncs while entry 0 read below 2
+                                        // (seen in RAM; entry 0 ran its cutscene). From the code: bolts drawn at x
+                                        // 0xD80 between z -0x300 and -0x700, the SE placed there, and a shape that
+                                        // pushes Spike away (attack 0x401) while he is within 0x100 of x 0xD80 and
+                                        // 0x200 of z -0x500
 #define ROOM45ZAPBARRIER_OFF 1          // on the row entry 0 read 3, to the record's end (seen in RAM); from the code
                                         // it stops the SE and does nothing more
 // Mechanism_RaceGoalInit_8013D000 / _Update_8013D010 (Buzz Attack, bns.0C2000; rooms 0x13 and 0x24), seen in room
@@ -1643,9 +1644,10 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // dropped to it), START pressed twice during the cutscene, and the boss's defeat forced (its life written 0 and its
 // damage bit set by hand as it began its wind-up); cookies held at 5; the camera not held. Spike was never hurt. Its
 // state at load is its unk8, which the room's load fills from progress byte 1 (from the code; 0 here, 2 in the run for
-// BOSSROOM_INTRO_SEEN). Not run in Time Attack (from the code). Entry unkC is RiseOnActor entry 0 (type 101; a load
-// printout of the saved scene), so the 4 and 5 it tests and writes there are DOOR_WAIT_AT_REST and DOOR_MOVING (from
-// the code; an init that starts in BOSSROOM_DONE writes its own 5 there, the same value).
+// BOSSROOM_INTRO_SEEN). In Time Attack (from the code) the update does nothing and the init opens entry unkC (4 to 5),
+// hides its object and starts in BOSSROOM_DONE. Entry unkC is RiseOnActor entry 0 (type 101; a load printout of the
+// saved scene), so the 4 and 5 it tests and writes there are DOOR_WAIT_AT_REST and DOOR_MOVING (from the code; an init
+// that starts in BOSSROOM_DONE writes its own 5 there, the same value).
 #define BOSSROOM_WAIT 0                 // from the arrival until Spike was past z 0x40 (the game update after his
                                         // placement)
 #define BOSSROOM_CUTSCENE 1             // 93 VSyncs: cutscene 0xC (a red-and-grey craft with two rotors over the

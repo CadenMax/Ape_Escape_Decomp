@@ -343,7 +343,9 @@ extern Player D_800EC2A0_player;
                                       // (seen in RAM). From the state table it loops while the stick is off centre;
                                       // from the code (Player_Update) the blend frame is held on the table's state-2
                                       // pose, its start or end by the stick's side (it read 42 from this state's
-                                      // first row to the record's end, rightSide 0 on every row)
+                                      // first row to the record's end, rightSide 0 on every row), and, with the input
+                                      // not locked, cookies left and Spike in the air or the stick's travel 0x29 or
+                                      // more, a COLLISION_NET shape (radius 0x80) is set at the net
 // The idle animation (Player_SetMode(PLAYER_MODE_IDLE_ANIM) switches to heldGadget 9's table, the animation loaded
 // from disc), in a Fossil Field run with no input, cookies held at 5 by hand, never hurt: the idle timer reached 901
 // (0x385) and the load's queued flag read 1 on row 1,588, its done flag on 1,610, and on 1,612 the mode read 10,
