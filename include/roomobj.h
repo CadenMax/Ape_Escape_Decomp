@@ -399,8 +399,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // and Spike placed in the air beside it, 600 from its centre in x, four times
                                         // 250 VSyncs apart (no input, cookies held at 5): from 1 or 2 rows after the
                                         // placement showed, 103 and 104 VSyncs each, unk8 768 -> 384 -> 192 -> 96; each
-                                        // time he was pushed (player state 0x06, 58 VSyncs, then 0x05 for 2) 1,702 in x
-                                        // and 64 in z and fell 1,100 to the floor (net from the placement; not hurt)
+                                        // time he was pushed (player state 0x06, 58 VSyncs, then 0x05 for 2) and fell
+                                        // 1,100 to the floor: 1,702 in x and 64 in z from the placement (net; the 64
+                                        // in z came on the row the bump began, before the push; not hurt)
 // Mechanism_ProximityRiseUpdate_801423F8's Mechanism.state (Dexter's Island, bns.06B800), seen on room 0x1B entry 0
 // (its room object at z 2048) with Spike placed in front of it (z 1700), before it (z -1000) and past it (z 3500).
 // y grows downward; unk6 counts the rise, 64 each second VSync.

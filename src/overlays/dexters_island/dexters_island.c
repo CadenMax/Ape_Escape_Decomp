@@ -491,8 +491,8 @@ void ZakoAI_Type57_ScatterDebris_8013DB44(Zako *obj) {
     }
 }
 
-// Other code than Trick Castle's ZakoAI_Type57_UpdateDebris (from the code; its own debris layout). Room 0x19 places
-// this overlay's 0x57.
+// Other code than Trick Castle's ZakoAI_Type57_UpdateDebris (from the code: each piece bounces on its floorY, its velY
+// halved and reversed). Room 0x19 places this overlay's 0x57.
 void ZakoAI_Type57_Room19UpdateDebris_8013DE2C(void) {
     VECTOR scale;
     SVECTOR pos;

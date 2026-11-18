@@ -534,7 +534,8 @@ extern s8 D_800E78AC_zakoValue2;
 // Type 0x3F (ZakoAI_Type3F_Update_8013FB34, the walker with jets, bns.07D000), room 0x3E: 1 -> 2 -> 3 -> 4 -> 19 -> 17
 // -> 18 -> 12 -> 14 -> 13 -> 8 (seen in game). 5, 9-11 and 15 were seen with a forced setup (life 0, the grab, a fall
 // below the kill line); 22 was also reached on its own. A slot revived by RAM writes keeps its collision off
-// (Zako_Kill_80051EB8 removed its body shape and this handler never adds it back, from the code), so in three runs made
+// (its body shape is removed when it dies: Zako_Kill_80051EB8 and the type's own explosion turn collision off; this
+// handler never adds it back, from the code), so in three runs made
 // that way no swing or punch made a hit contact on it: the slot revived, its life written 2 (first two runs) or left
 // at 20, the Stun Club (first two) or the Magic Punch put in Spike's hand and Spike placed 1,000 from it in x, all by
 // RAM writes at load; Spike's position then held behind it along its facing by hand, 250 and 120 from it from a few

@@ -1449,7 +1449,7 @@ void ZakoAI_Type30_3B_AttachEffect_8013FEF8(Zako *z) {
 }
 
 // From the code: copies the parent's attach point, dir and heading; Dexter's Island's ZakoAI_Type30_3B_FollowParent
-// copies only the point, 0xBE higher. Room 0x17 places this overlay's 0x3B.
+// copies only the point, 0xBE lower (y + 0xBE; y grows down). Room 0x17 places this overlay's 0x3B.
 void ZakoAI_Type30_3B_Room17FollowParent_8013FF44(Zako *destination, Zako *source)
 {
     SVECTOR *position = (SVECTOR *)source->attach0;
