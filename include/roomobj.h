@@ -422,7 +422,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // update; from the code SE 0xAD as it starts
 // Mechanism_SinkRiseInit_80140864 / _Update_8014090C (Icicle Cave, bns.050800, room 0x20 entries 0-2) and
 // Mechanism_SinkRiseInit_801405C4 / _Update_8014066C (The Great Wall, bns.05D800, room 0x28 entries 4-6), the same
-// code in both: steps that rise out of a slope and sink back flush with it, on their own timers, nothing placed.
+// steps in both (from the code the updates differ in their SEs, 0xB4 / 0xB5 against 0xAE / 0xAF, and Icicle Cave's
+// empty case 4): steps that rise out of a slope and sink back flush with it, on their own timers, nothing placed.
 // sizeY is the room object's height (0 flush, 512 raised). From the code the init sets SINKRISE_SINKING, or
 // SINKRISE_RISING when the entry's unk8 is not 0; Icicle Cave's case 4 does nothing and nothing in the overlay sets
 // it.
@@ -797,17 +798,23 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define COUNTEVENT_REACHED 1            // from the stage's third capture to its end, 73 VSyncs (room 0x39) and 74
                                         // (room 0x41)
 #define COUNTEVENT_DONE 2               // after the capture; room 0x41's then set its entries 4 and 5 to 5
-// Mechanism_PassCaptureInit_8013F3F8 / _Update_8013F584 (The Great Wall, bns.05D800), seen in room 0x29 (entry 9).
-// The scene had every monkey caught: before Spike entered the room, the room's three saved monkey states and the
-// stage's caught count were written 0 by hand. Spike was placed 500 before entry 6's room object in z, then 1,612
-// past it and 100 above the floor (he dropped to it).
+// Mechanism_PassCaptureInit_8013F3F8 / _Update_8013F584 (The Great Wall, bns.05D800), seen in room 0x29 (entry 9). The
+// scene had every monkey caught: before Spike entered the room, the room's three saved monkey states and the stage's
+// caught count were written 0 by hand. Spike was placed 500 before entry 6's room object in z, then 1,612 past it and
+// 100 above the floor (he dropped to it). The Time Net was put in his hand by a RAM write at load; for six net tries he
+// was placed 120 from a monkey, turned to face it by a RAM write, with the right stick up for 14 VSyncs; cookies held
+// at 5; the camera not held. The entries it moves run other handlers (room 0x29's entries, a load printout; its table
+// is that room's only): its pass entry (unkA, entry 6) a type-101 RiseOnActor, set DOOR_RETURNING at the pass and
+// DOOR_MOVING at the end (in RAM: 2 for 66 VSyncs, then its own 4; 5 for 65 VSyncs, then its own 1), and its unkC /
+// unkE entries 7 and 8 MoveSteps, set MOVESTEPS_RUN at the end (in RAM: 1 for 179 VSyncs, then 2); the init sets the
+// same MOVESTEPS_RUN when the watched entry's flag is already set (from the code).
 #define PASSCAPTURE_WAIT 0              // until the second placement; from the code until Spike has been within unk10
                                         // (1,024 here) of that object in x/z and leaves it with a larger z than its
 #define PASSCAPTURE_PASSED 1            // from the pass, 364 VSyncs, through the first two captures
 #define PASSCAPTURE_REACHED 2           // the room's last monkey caught: to the capture's end, 74 VSyncs
 #define PASSCAPTURE_DONE 3              // after it: entries 7 and 8 started (two crates marked with red arrows, shown
-                                        // by the event camera; seen in game), entry 6 set to 5, freeze flags 7 for
-                                        // 321 VSyncs
+                                        // by the event camera; seen in game), entry 6 set to 5, freeze flags 7 for 321
+                                        // VSyncs
 // Mechanism_RiseOnSignalInit_8014146C / _Update_80141538 (The Great Wall, bns.05D800), seen in room 0x29 (entry 14,
 // watching PassCapture entry 9 above, the same record). Seen in RAM only. y grows down.
 #define RISEONSIGNAL_WAIT 0             // until entry 9 read 2
@@ -1410,6 +1417,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // (Spike and the zako, from the code) for 513 VSyncs, Spike held in the air
                                         // where he was placed (he dropped 80 to the floor after), other views of the
                                         // room (seen)
+// Its watched entry (unk8) is room 0x55's TouchSwitch entry 1, tested for TOUCHSWITCH_HIT (a load printout; its table
+// is that room's only). Its unkC entry 8 runs the empty handler (EmptyInit / EmptyUpdate), which reads no state, so
+// the 3 and 0 it writes there stay numbers.
 // Mechanism_WobbleOnHitInit_8013EFA0 / _Update_8013EFB0 (The Great Wall room 0x29, bns.05D800), entry 0 (room object
 // 10, model 28). The Stun Club was put in Spike's hand by a RAM write; his position was held by a RAM hold 376 from the
 // object's centre in z, at three heights in turn (338, 284 and 394 below its y), each for 60 VSyncs, with one swing

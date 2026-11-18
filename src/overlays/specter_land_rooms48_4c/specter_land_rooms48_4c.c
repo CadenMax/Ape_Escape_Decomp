@@ -227,7 +227,7 @@ s32 ZakoAI_Type0D_PlayerInRange_8013D540(Zako *z) {
     return Zako_IsPlayerOutOfRange_8005656C(z, z->homeX, z->posY, z->homeZ, z->searchRadius) == 0;
 }
 
-void ZakoAI_Type0D_CheckAttack_8013D574(Zako *z) {
+void ZakoAI_Type0D_StartAttack_8013D574(Zako *z) {
     if (((int (*)(void))ZakoAI_Type0D_PlayerInRange_8013D540)() != 0) {
         z->state = 2;
         z->anim = 1;
@@ -279,7 +279,7 @@ void ZakoAI_Type0D_Update_8013D630(Zako *z) {
     switch (state) {
     case 1:
         if (z->countdown == 0) {
-            ZakoAI_Type0D_CheckAttack_8013D574(z);
+            ZakoAI_Type0D_StartAttack_8013D574(z);
         }
 
         if (z->animFrame >= z->animTable[z->anim].end) {
@@ -740,7 +740,7 @@ s32 ZakoAI_Type0F_CanDrop_8013E7F4(Zako *z) {
     return ret;
 }
 
-void ZakoAI_Type0F_CircleHome_8013E86C(Zako *z) {
+void ZakoAI_Type0F_Circle_8013E86C(Zako *z) {
     s16 angle;
     s32 s;
     s32 c;
@@ -756,7 +756,7 @@ void ZakoAI_Type0F_CircleHome_8013E86C(Zako *z) {
     Zako_WalkOnGround_80056364(z, 0x40);
 }
 
-void ZakoAI_Type0F_ResetWhenAway_8013E948(Zako *z) {
+void ZakoAI_Type0F_ResetWhenFar_8013E948(Zako *z) {
     u16 frame;
 
     if ((Player_WithinXZ_80057114(z->homeX, z->homeZ, 0xA00) == 0) && ((z->flags.w >> 2) & 1)) {
@@ -770,7 +770,7 @@ void ZakoAI_Type0F_ResetWhenAway_8013E948(Zako *z) {
     }
 }
 
-void ZakoAI_Type0F_CheckHit_8013E9C8(Zako *z) {
+void ZakoAI_Type0F_HitCheck_8013E9C8(Zako *z) {
     if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
         z->state = ZAKO_T0F_STATE_ATTACK_LANDED;
         z->anim = 3;
@@ -829,9 +829,9 @@ void ZakoAI_Type0F_Update_8013EA6C(Zako *obj) {
         }
         break;
     case ZAKO_T0F_STATE_CIRCLE:
-        ZakoAI_Type0F_CheckHit_8013E9C8(obj);
-        ZakoAI_Type0F_CircleHome_8013E86C(obj);
-        ZakoAI_Type0F_ResetWhenAway_8013E948(obj);
+        ZakoAI_Type0F_HitCheck_8013E9C8(obj);
+        ZakoAI_Type0F_Circle_8013E86C(obj);
+        ZakoAI_Type0F_ResetWhenFar_8013E948(obj);
         break;
     case ZAKO_T0F_STATE_ATTACK_LANDED:
         if (obj->animFrame >= obj->animTable[obj->anim].end) {

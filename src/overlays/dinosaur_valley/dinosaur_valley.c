@@ -1327,7 +1327,7 @@ void ZakoAI_Type41_Update_8013FA24(Zako *obj) {
 
 // ---- Zako type 0x2F -------------------------------------------------------
 
-void ZakoAI_Type2F_PlaySENearSpike_8013FC44(Zako *z, s32 se) {
+void ZakoAI_Type2F_PlaySENear_8013FC44(Zako *z, s32 se) {
     if (Player_WithinXZ_80057114(z->posX, z->posZ, 0xA00) != 0) {
         Obj_PlaySE_80055424(z, se);
     }
@@ -1391,8 +1391,8 @@ void ZakoAI_Type2F_Update_8013FC98(Zako *z) {
             z->posY = z->homeY;
             z->velY = -0x78 - (s32)((((D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1) >> 8) * 5U) >> 5);
             Obj_Countdown_800558AC(z, 0x1E);
-            ZakoAI_Type2F_PlaySENearSpike_8013FC44(z, 0x94);
-            ZakoAI_Type2F_PlaySENearSpike_8013FC44(z, 0x43);
+            ZakoAI_Type2F_PlaySENear_8013FC44(z, 0x94);
+            ZakoAI_Type2F_PlaySENear_8013FC44(z, 0x43);
         }
     } else {
         z->countdown--;
@@ -1488,7 +1488,9 @@ void ZakoAI_Type28_ShotTrail_801402F8(ZakoType28Shot *shot) {
     Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &pos);
 }
 
-void ZakoAI_Type28_ShotBurst_80140338(u16 *shot) {
+// The same code as Raining Lake's ZakoAI_Type28_ShotBurstRays (16 effect-0xA spawns, an effect 0x16 on every other
+// one, then EFFECT_PUFF and EFFECT_RAYS), other code than Primitive Ocean's ZakoAI_Type28_ShotBurst.
+void ZakoAI_Type28_ShotBurstRays_80140338(u16 *shot) {
     u16 pos[3];
     s32 i;
 
@@ -1529,14 +1531,14 @@ void ZakoAI_Type28_UpdateShots_801403C0(void) {
 
             if (Zako_PopHitResult_8005830C(owner, 0) == CONTACT_ATTACK_LANDED) {
                 p->timer = 0;
-                ZakoAI_Type28_ShotBurst_80140338((u16 *)p);
+                ZakoAI_Type28_ShotBurstRays_80140338((u16 *)p);
                 Obj_PlaySE_80055424(owner, 0x6B);
                 continue;
             }
 
             if (ZakoAI_Type28_ShotHitGround_801402B4(p) != 0 || owner->posY + 0x600 < p->y) {
                 p->timer = 0;
-                ZakoAI_Type28_ShotBurst_80140338((u16 *)p);
+                ZakoAI_Type28_ShotBurstRays_80140338((u16 *)p);
                 continue;
             }
 
@@ -1553,7 +1555,7 @@ void ZakoAI_Type28_UpdateShots_801403C0(void) {
     }
 }
 
-void ZakoAI_Type28_SpawnEffect_8014059C(Zako *z) {
+void ZakoAI_Type28_BurrowEffect_8014059C(Zako *z) {
     Zako_SpawnEffect_80057524(z, EFFECT_FLASH_WHITE, 0, 0, 0);
 }
 
@@ -1575,7 +1577,7 @@ void ZakoAI_Type28_StartEmerge_80140658(Zako *z) {
     z->velZ = 0;
     z->velY = 0;
     z->velX = 0;
-    ZakoAI_Type28_SpawnEffect_8014059C(z);
+    ZakoAI_Type28_BurrowEffect_8014059C(z);
     Obj_TurnToward_8005687C(z, (D_800EC2A0_player.posX - z->posX), (D_800EC2A0_player.posZ - z->posZ), 0, 0x1000);
 }
 
@@ -1619,7 +1621,7 @@ s32 ZakoAI_Type28_CheckShotHit_80140824(Zako *z) {
         z->state = hit;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
-        ZakoAI_Type28_SpawnEffect_8014059C(z);
+        ZakoAI_Type28_BurrowEffect_8014059C(z);
     } else {
         return 0;
     }
@@ -1681,7 +1683,7 @@ void ZakoAI_Type28_Update_80140880(Zako *z) {
                 z->state = ZAKO_T28_STATE_SINK;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
-                ZakoAI_Type28_SpawnEffect_8014059C(z);
+                ZakoAI_Type28_BurrowEffect_8014059C(z);
             }
         }
         break;
@@ -1692,7 +1694,7 @@ void ZakoAI_Type28_Update_80140880(Zako *z) {
             z->state = ZAKO_T28_STATE_HIDDEN;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
-            ZakoAI_Type28_SpawnEffect_8014059C(z);
+            ZakoAI_Type28_BurrowEffect_8014059C(z);
             Obj_Countdown_800558AC(z, 0x3C);
         }
         break;

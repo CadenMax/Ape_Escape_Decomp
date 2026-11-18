@@ -50,7 +50,7 @@ typedef struct Type40InitDebrisUnk88 {
     s16 unk60;                          // 0x60, where a Zako keeps SVECTOR dir (zako.h); InitDebris sets 0x60-0x66 to (0, 0, 0x1000, 3), but UpdateDebris turns the pieces with rotX..rotZ (RotMatrixYXZ) and nothing in this overlay reads 0x60-0x66
     s16 unk62;
     s16 unk64;                          // 0x64 (dir.vz in a Zako): 0x1000; the local passed is called scale but nothing in this overlay reads the field
-    s16 unk66;                          // 0x66 (dir.pad in a Zako): 3; ZakoAI_Type26_BindShotModel also writes 3 there but then overwrites 0x60-0x67 with the source's dir (u60.blk copy)
+    s16 unk66;                          // 0x66 (dir.pad in a Zako): 3; ZakoAI_Type26_LoadShotModel also writes 3 there but then overwrites 0x60-0x67 with the source's dir (u60.blk copy)
     u8 pad68[0x20];
 } Type40InitDebrisUnk88;
 
@@ -585,7 +585,7 @@ void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
 
 // ---- Zako type 0x26 -------------------------------------------------------
 
-void ZakoAI_Type26_BindShotModel_8013DF78(Obj *src, Obj *dst, void *modelId) {
+void ZakoAI_Type26_LoadShotModel_8013DF78(Obj *src, Obj *dst, void *modelId) {
     Zako_SetTypeModel_80052058((Zako *)dst, (s32)modelId);
     Zako_GetAnimTable_800520C8((Zako *)dst, (s32)modelId);
     dst->animFrame = 0;
@@ -614,7 +614,7 @@ void ZakoAI_Type26_DrawShot_8013E018(s32 idx, s32 scale) {
 void ZakoAI_Type26_InitShots_8013E0E0(Zako *z) {
     s32 i;
 
-    ZakoAI_Type26_BindShotModel_8013DF78((Obj *)z, (Obj *)D_80142270_type26ShotModel, (void *)0x83);
+    ZakoAI_Type26_LoadShotModel_8013DF78((Obj *)z, (Obj *)D_80142270_type26ShotModel, (void *)0x83);
 
     for (i = 7; i >= 0; i--) {
         D_801421D0_type26Shots[i].timer = 0;
@@ -660,7 +660,7 @@ s32 ZakoAI_Type26_ShotInGround_8013E2A4(ZakoType26Shot *pos) {
     return Ground_GetHeight_80043420(pos->x, pos->y, pos->z) < pos->y;
 }
 
-void ZakoAI_Type26_ShotSpawnEffect4_8013E2E0(SVECTOR *pos) {
+void ZakoAI_Type26_ShotTrail_8013E2E0(SVECTOR *pos) {
     SVECTOR v;
 
     v.vx = pos->vx;
@@ -669,7 +669,7 @@ void ZakoAI_Type26_ShotSpawnEffect4_8013E2E0(SVECTOR *pos) {
     Effect_Spawn_80069918(EFFECT_PUFF_SMALL, &v);
 }
 
-void ZakoAI_Type26_ShotBurstEffect_8013E320(SVECTOR *pos) {
+void ZakoAI_Type26_ShotBurst_8013E320(SVECTOR *pos) {
     SVECTOR v;
 
     v.vx = pos->vx;
@@ -688,14 +688,14 @@ void ZakoAI_Type26_UpdateShots_8013E360(Zako *self) {
         if (p->timer != 0 && p->owner == self->slot) {
             p->timer++;
             p->vy += 4;
-            ZakoAI_Type26_ShotSpawnEffect4_8013E2E0((SVECTOR *)p);
+            ZakoAI_Type26_ShotTrail_8013E2E0((SVECTOR *)p);
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
             res = Zako_PopHitResult_8005830C(self, 0);
             if (ZakoAI_Type26_ShotInGround_8013E2A4(p) != 0 || self->posY + 0x600 < p->y || res == CONTACT_ATTACK_LANDED) {
                 p->timer = 0;
-                ZakoAI_Type26_ShotBurstEffect_8013E320((SVECTOR *)p);
+                ZakoAI_Type26_ShotBurst_8013E320((SVECTOR *)p);
                 Obj_PlaySE_80055424(self, 0x4D);
             } else {
                 D_80142270_type26ShotModel[0].posX = p->x;
@@ -716,7 +716,7 @@ void ZakoAI_Type26_BurrowEffect_8013E528(int z) {
     Zako_SpawnEffect_80057524((Zako *)z, EFFECT_FLASH_WHITE, 0, 0, 0);
 }
 
-void ZakoAI_Type26_CheckHit_8013E554(Zako *z) {
+void ZakoAI_Type26_CheckSpikeHit_8013E554(Zako *z) {
     if ((z->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK) {
         if (((z->flags.w >> 1) & 1) == 0) {
             z->prevAnim = z->anim;
@@ -729,7 +729,7 @@ void ZakoAI_Type26_CheckHit_8013E554(Zako *z) {
     }
 }
 
-void ZakoAI_Type26_Emerge_8013E5E4(Zako *z) {
+void ZakoAI_Type26_StartEmerge_8013E5E4(Zako *z) {
     u16 frame;
 
     z->state = ZAKO_T26_STATE_EMERGE;
@@ -794,7 +794,7 @@ void ZakoAI_Type26_Update_8013E778(Zako *a) {
         Zako_WalkSnap_80055480(a);
 
         if(!Obj_Countdown_800558AC(a,-1)) {
-            ZakoAI_Type26_Emerge_8013E5E4(a);
+            ZakoAI_Type26_StartEmerge_8013E5E4(a);
             Zako_EnableCollision_80051DEC(a);
         }
         break;
@@ -896,7 +896,7 @@ void ZakoAI_Type26_Update_8013E778(Zako *a) {
         break;
     }
 
-    ZakoAI_Type26_CheckHit_8013E554(a);
+    ZakoAI_Type26_CheckSpikeHit_8013E554(a);
     ZakoAI_Type26_UpdateShots_8013E360(a);
 }
 
@@ -919,7 +919,7 @@ void ZakoAI_Type19_StopLoopSE_8013ECA0(Zako *z) {
     z->loopSE = -1;
 }
 
-void ZakoAI_Type19_StartColumnEffect_8013ECE4(Zako *z) {
+void ZakoAI_Type19_StartLightColumn_8013ECE4(Zako *z) {
     SVECTOR pos;
     SVECTOR v;
 
@@ -931,7 +931,7 @@ void ZakoAI_Type19_StartColumnEffect_8013ECE4(Zako *z) {
     Effect_StartLightColumn_8006B37C((Bytes8 *)&pos);
 }
 
-// Woken by a monkey entering its node (monkeySignal == 1): collision on, model 0x84, SE 0x5C, anim 1. At the end of anim 1 it starts the light column (ZakoAI_Type19_StartColumnEffect; the column's own timer is 0x10F frames) and loop SE 0x705D; about 300 frames later (scaleX counts 0x12C down) it stops the loop, plays SE 0x5E and anim 3, then goes dormant again (model 0x19, collision off).
+// Woken by a monkey entering its node (monkeySignal == 1): collision on, model 0x84, SE 0x5C, anim 1. At the end of anim 1 it starts the light column (ZakoAI_Type19_StartLightColumn; the column's own timer is 0x10F frames) and loop SE 0x705D; about 300 frames later (scaleX counts 0x12C down) it stops the loop, plays SE 0x5E and anim 3, then goes dormant again (model 0x19, collision off).
 void ZakoAI_Type19_Update_8013ED60(Zako *z) {
     s32 state;
 
@@ -972,7 +972,7 @@ void ZakoAI_Type19_Update_8013ED60(Zako *z) {
             z->animFrame = z->animTable[2].start;
             z->scaleX = 0x12C;
             ZakoAI_Type19_StartLoopSE_8013EC60(z);
-            ZakoAI_Type19_StartColumnEffect_8013ECE4(z);
+            ZakoAI_Type19_StartLightColumn_8013ECE4(z);
         }
         break;
     case ZAKO_T19_STATE_LIGHT:

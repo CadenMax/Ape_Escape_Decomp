@@ -114,7 +114,7 @@ extern void func_8013EEB4(void);
 extern void func_801412FC(void);
 // two overlay entry points that share one load address (Game.room 0x51 / 0x52)
 extern void D_8013D6B8_room51BreakBurst(s32, s32, s32);
-extern void D_8013D6B8_room52DefeatBurst(s32, s32, s32);
+extern void D_8013D6B8_room52BreakBurst(s32, s32, s32);
 extern void D_80141418_type3A_43BreakBurst(s32, s32, s32);
 
 // ---- Types 0x03, 0x0E, 0x49 ----------------------------------------------
@@ -1225,7 +1225,7 @@ void ZakoAI_Type3A_43_80055194(Zako *o) {
         if (D_800EC410_game.room == ROOM_AMUSEF4) {
             fn = D_8013D6B8_room51BreakBurst;
         } else if (D_800EC410_game.room == ROOM_AMUSEF5) {
-            fn = D_8013D6B8_room52DefeatBurst;
+            fn = D_8013D6B8_room52BreakBurst;
         } else {
             fn = D_80141418_type3A_43BreakBurst;
         }

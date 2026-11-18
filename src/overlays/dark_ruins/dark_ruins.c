@@ -1037,7 +1037,9 @@ void ZakoAI_Type14_StartExplode_8013ED7C(Zako *self) {
     Effect_SpawnRings_800702E4((SVECTOR *)&pos, (RingEffect *)D_800B1D08_ringTemplate1, 1, 0xC, 0);
 }
 
-void ZakoAI_Type14_Circle_8013EE70(Zako *actor) {
+// Circles home (Zako_OrbitPoint) and plays SE 0x2B when orbitAngle has moved more than 0x800 since the last update
+// (its wrap), from the code; the Specter's Factory and Tranquil Temple ZakoAI_Type14_Circle plays no SE.
+void ZakoAI_Type14_CircleSE_8013EE70(Zako *actor) {
     s16 hx;
     s16 range;
     s32 dist;
@@ -1083,7 +1085,7 @@ void ZakoAI_Type14_Update_8013EF54(Zako *self) {
 
     switch (self->state) {
     case ZAKO_T14_STATE_CIRCLE:
-        ZakoAI_Type14_Circle_8013EE70(self);
+        ZakoAI_Type14_CircleSE_8013EE70(self);
         return;
     case ZAKO_T14_STATE_EXPLODE:
         endFrame = self->animTable[self->anim].end;
@@ -1114,7 +1116,7 @@ void ZakoAI_Type10_4B_StartReturn_8013F0A0(Zako *self) {
     self->orbitAngle = angle % 0x1000;
 }
 
-void ZakoAI_Type10_4B_StartWindup_8013F12C(Zako *self) {
+void ZakoAI_Type10_4B_StartAttack_8013F12C(Zako *self) {
     self->state = ZAKO_T10_4B_STATE_WINDUP;
     self->anim = 2;
     self->animFrame = self->animTable[2].start;
@@ -1170,7 +1172,7 @@ void ZakoAI_Type10_4B_Charge_8013F260(Zako *actor) {
     actor->hit[0] = Zako_AddHitSphereNear_80058240(actor, (actor->radius + 0x32), actor->posX, (actor->posY - 0x1E), actor->posZ, 1, 0x103);
 }
 
-s32 ZakoAI_Type10_4B_CheckHit_8013F384(Zako *self) {
+s32 ZakoAI_Type10_4B_CheckSpikeHit_8013F384(Zako *self) {
     if ((self->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK) {
         self->flags.w = self->flags.w & ~ZAKO_FLAG_ROT_MODE;
         self->prevAnim = self->anim;
@@ -1210,7 +1212,7 @@ void ZakoAI_Type10_4B_Update_8013F408(Zako *actor) {
 
     Zako_EmptyStub_80058154(actor, actor->radius);
 
-    if (ZakoAI_Type10_4B_CheckHit_8013F384(actor) == 0) {
+    if (ZakoAI_Type10_4B_CheckSpikeHit_8013F384(actor) == 0) {
         state = actor->state;
         switch (state) {
         case ZAKO_T10_4B_STATE_ORBIT:
@@ -1220,7 +1222,7 @@ void ZakoAI_Type10_4B_Update_8013F408(Zako *actor) {
 
             if (Obj_Countdown_800558AC(actor, -1) == 0) {
                 if (Zako_SeesPlayer_800567D8(actor, 0x168, -0x1000, 0x400) != 0) {
-                    ZakoAI_Type10_4B_StartWindup_8013F12C(actor);
+                    ZakoAI_Type10_4B_StartAttack_8013F12C(actor);
                 }
             }
             break;

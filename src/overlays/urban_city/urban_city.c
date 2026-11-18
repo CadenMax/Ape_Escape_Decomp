@@ -436,7 +436,7 @@ s32 Mechanism_DripsUpdate_8013D15C(void) {
 
 // ---- Zako type 0x6A -------------------------------------------------------
 
-s32 ZakoAI_Type6A_IsStickShaken_8013D770(void) {
+s32 ZakoAI_Type6A_SticksShakenHard_8013D770(void) {
     if ((D_800E53E0_pad.rightTravel >= 0x641) || (D_800E53E0_pad.leftTravel >= 0x641)) {
         return 1;
     }
@@ -771,7 +771,7 @@ void ZakoAI_Type6A_Beam_8013E580(Zako *o) {
         break;
     default:
         if (o->flags.w & 1) {
-            if (Zako_PopHitResult_8005830C(o, 0) == CONTACT_ATTACK_LANDED && (s16)ZakoAI_Type6A_IsStickShaken_8013D770() == 0) {
+            if (Zako_PopHitResult_8005830C(o, 0) == CONTACT_ATTACK_LANDED && (s16)ZakoAI_Type6A_SticksShakenHard_8013D770() == 0) {
                 ZakoAI_Type6A_BeamGlow_8013E310(o, (Sprite *)D_801418F8_type6ABeam, 0x78, 0x78);
                 Effect_DrawBolt_8006F2D4(&v, (SVECTOR *)D_801418F8_type6ABeam, (u16)D_800EC410_game.frame);
                 break;
@@ -1085,7 +1085,7 @@ void ZakoAI_Type6A_DamageEffects_8013F184(Zako *z) {
     }
 }
 
-void ZakoAI_Type6A_DyingBlasts_8013F264(Zako *z) {
+void ZakoAI_Type6A_DeathBursts_8013F264(Zako *z) {
     Vec3s pos;
     s32 base;
     s32 ang;
@@ -1166,7 +1166,7 @@ void ZakoAI_Type6A_Update_8013F4F4(Zako *z) {
             z->animFrame = z->animTable[z->anim].start;
         }
 
-        ZakoAI_Type6A_DyingBlasts_8013F264(z);
+        ZakoAI_Type6A_DeathBursts_8013F264(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             z->state = ZAKO_T6A_STATE_EXPLODED;
@@ -1431,7 +1431,7 @@ void ZakoAI_Type67to69_UpdateHeight_8013FD80(Zako *obj) {
     }
 }
 
-void ZakoAI_Type67to69_StepEffects_8013FDE0(Zako *z) {
+void ZakoAI_Type67to69_HopEffects_8013FDE0(Zako *z) {
     s32 frame;
 
     if (z->state != ZAKO_T67to69_STATE_SPLIT_HOP) {
@@ -1515,18 +1515,18 @@ void ZakoAI_Type67to69_Update_8013FE8C(Zako *z) {
         break;
     }
 
-    ZakoAI_Type67to69_StepEffects_8013FDE0(z);
+    ZakoAI_Type67to69_HopEffects_8013FDE0(z);
 }
 
 // ---- Zako types 0x10, 0x4B ------------------------------------------------
 
-void ZakoAI_Type10_4B_ChargeBurst_801400D4(Zako *z) {
+void ZakoAI_Type10_4B_ChargeStartEffect_801400D4(Zako *z) {
     int attach;
     attach = z->attach1;
     Effect_SpawnRings_800702E4((SVECTOR *)attach, (RingEffect *)D_80141278_chargeBurstRing, 1, 0, &z->dir);
 }
 
-void ZakoAI_Type10_4B_ChargeTrail_80140110(Zako *z) {
+void ZakoAI_Type10_4B_ChargeTrailEffect_80140110(Zako *z) {
     Zako *p = z;
     int attach = p->attach1;
 
@@ -1550,7 +1550,7 @@ void ZakoAI_Type10_4B_Sparks_8014015C(Zako *z) {
     }
 }
 
-void ZakoAI_Type10_4B_AttachEffect_801401DC(Zako *z) {
+void ZakoAI_Type10_4B_DrawGlow_801401DC(Zako *z) {
     Vec3s pos;
     Vec3s *attach;
 
@@ -1581,7 +1581,7 @@ void ZakoAI_Type10_4B_StartReturn_80140228(Zako *z) {
     z->orbitAngle = wrapped - ((rounded >> 12) << 12);
 }
 
-void ZakoAI_Type10_4B_StartAttack_801402B4(Zako *z) {
+void ZakoAI_Type10_4B_StartWindup_801402B4(Zako *z) {
     z->state = ZAKO_T10_4B_GLOW_STATE_WINDUP;
     Obj_PlaySE_80055424(z, 0x6F);
     z->flags.w &= ~1;
@@ -1592,7 +1592,7 @@ void ZakoAI_Type10_4B_KeepAboveGround_80140300(int z) {
     Zako_MoveAboveGround_80056400((Zako *)z, 0x14); // also adds the velocity to the position
 }
 
-void ZakoAI_Type10_4B_ReturnToOrbit_80140320(Zako *self) {
+void ZakoAI_Type10_4B_Return_80140320(Zako *self) {
     s16 x;
     s16 z;
 
@@ -1607,7 +1607,9 @@ void ZakoAI_Type10_4B_ReturnToOrbit_80140320(Zako *self) {
     ZakoAI_Type10_4B_KeepAboveGround_80140300((int)self);
 }
 
-void ZakoAI_Type10_4B_Charge_801403E4(Zako *z) {
+// Other code than the ZakoAI_Type10_4B_Charge of Dark Ruins, Primitive Ocean and Dexter's Island (from the code), so
+// its own name, as the glow handler's states have their own prefix.
+void ZakoAI_Type10_4B_GlowCharge_801403E4(Zako *z) {
     SVECTOR *dir;
 
     if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
@@ -1693,14 +1695,14 @@ void ZakoAI_Type10_4B_Update_801405CC(Zako *z) {
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
             if (Zako_SeesPlayer_800567D8(z, 0x168, -0x1000, 0x400) != 0) {
-                ZakoAI_Type10_4B_StartAttack_801402B4(z);
+                ZakoAI_Type10_4B_StartWindup_801402B4(z);
             }
         }
         break;
     case ZAKO_T10_4B_GLOW_STATE_WINDUP:
         Zako_ClampAnimFrame_800570F4(z, z->animTable[z->anim].end);
         Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
-        ZakoAI_Type10_4B_AttachEffect_801401DC(z);
+        ZakoAI_Type10_4B_DrawGlow_801401DC(z);
         ZakoAI_Type10_4B_Sparks_8014015C(z);
 
         if (Obj_Countdown_800558AC(z, -1) == 0) {
@@ -1711,7 +1713,7 @@ void ZakoAI_Type10_4B_Update_801405CC(Zako *z) {
             z->unkC0 = D_800EC2A0_player.posZ;
             z->unkBE = D_800EC2A0_player.posY - 0xC8;
             z->unk8F = 0;
-            ZakoAI_Type10_4B_ChargeBurst_801400D4(z);
+            ZakoAI_Type10_4B_ChargeStartEffect_801400D4(z);
         }
         break;
     case ZAKO_T10_4B_GLOW_STATE_CHARGE:
@@ -1724,13 +1726,13 @@ void ZakoAI_Type10_4B_Update_801405CC(Zako *z) {
             }
         }
 
-        ZakoAI_Type10_4B_Charge_801403E4(z);
-        ZakoAI_Type10_4B_AttachEffect_801401DC(z);
+        ZakoAI_Type10_4B_GlowCharge_801403E4(z);
+        ZakoAI_Type10_4B_DrawGlow_801401DC(z);
         ZakoAI_Type10_4B_Sparks_8014015C(z);
-        ZakoAI_Type10_4B_ChargeTrail_80140110(z);
+        ZakoAI_Type10_4B_ChargeTrailEffect_80140110(z);
         break;
     case ZAKO_T10_4B_GLOW_STATE_RETURN:
-        ZakoAI_Type10_4B_ReturnToOrbit_80140320(z);
+        ZakoAI_Type10_4B_Return_80140320(z);
         break;
     }
 }

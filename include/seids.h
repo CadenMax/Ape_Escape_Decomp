@@ -75,7 +75,7 @@
 #define SE_CAPTURE_7 0x3C           // timer 1, the end
 
 // ---- Enemies, mechanisms and bosses (one handler or one handler family each) --------------------------------------
-#define SE_ZAKO_START_ATTACK 0x62   // ZAKO types 0x0D, 0x10, 0x13 entering their attack (state 2): the StartAttack / StartWindup / CheckAttack copies that play it (four other type 0x10 copies play 0x6F)
+#define SE_ZAKO_START_ATTACK 0x62   // ZAKO types 0x0D, 0x10, 0x13 entering their attack (state 2): the StartAttack copies that play it (the four other type 0x10 copies' StartWindup plays 0x6F)
 #define SE_ZAKO_TYPE05_21_31_SPOT 0x63   // ZakoAI_Type05_21_31_SpotPlayer_80053D08 (flags bits 24-25 not 2)
 #define SE_ZAKO_TYPE05_21_31_CHARGE 0xA1 // ZakoAI_Type05_21_31_ChargeSE_800539D4
 #define SE_ZAKO_TYPE06_ALERT 0x9E   // ZakoAI_Type06_CheckAlert_80140FD4 (game)

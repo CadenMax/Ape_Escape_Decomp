@@ -938,7 +938,7 @@ void ZakoAI_Type59to5E_Update_8013EFBC(Zako *obj) {
 
 // ---- Zako type 0x26 -------------------------------------------------------
 
-void ZakoAI_Type26_BindShotModel_8013F2EC(Zako *src, ShotModel *dst, void *asset) {
+void ZakoAI_Type26_LoadShotModel_8013F2EC(Zako *src, ShotModel *dst, void *asset) {
     Zako_SetTypeModel_80052058((Zako *)dst, (s32)asset);
     Zako_GetAnimTable_800520C8((Zako *)dst, (s32)asset);
     dst->animFrame = 0;
@@ -971,7 +971,7 @@ void ZakoAI_Type26_DrawShot_8013F38C(s32 idx, s32 scale) {
 void ZakoAI_Type26_InitShots_8013F454(void *z) {
     s32 i;
 
-    ZakoAI_Type26_BindShotModel_8013F2EC(z, D_80141380_type26ShotModel, (void *)0x83);
+    ZakoAI_Type26_LoadShotModel_8013F2EC(z, D_80141380_type26ShotModel, (void *)0x83);
 
     for (i = 7; i >= 0; i--) {
         D_801412E0_type26Shots[i].timer = 0;
@@ -1017,7 +1017,7 @@ s32 ZakoAI_Type26_ShotInGround_8013F618(ZakoType26Shot *shot) {
     return Ground_GetHeight_80043420(shot->x, shot->y, shot->z) < shot->y;
 }
 
-void ZakoAI_Type26_ShotSpawnEffect4_8013F654(ZakoType26Shot *shot) {
+void ZakoAI_Type26_ShotTrail_8013F654(ZakoType26Shot *shot) {
     Vec3s pos;
 
     pos.x = shot->x;
@@ -1027,7 +1027,7 @@ void ZakoAI_Type26_ShotSpawnEffect4_8013F654(ZakoType26Shot *shot) {
 }
 
 // D_800AF430_zakoHandlers[0] also holds 0x8013F694; that entry belongs to Dinosaur Valley (bns.033000), not to this helper.
-void ZakoAI_Type26_ShotBurstEffect_8013F694(ZakoType26Shot *shot) {
+void ZakoAI_Type26_ShotBurst_8013F694(ZakoType26Shot *shot) {
     Vec3s pos;
 
     pos.x = shot->x;
@@ -1046,14 +1046,14 @@ void ZakoAI_Type26_UpdateShots_8013F6D4(Zako *self) {
         if (p->timer != 0 && p->owner == self->slot) {
             p->timer++;
             p->vy += 4;
-            ZakoAI_Type26_ShotSpawnEffect4_8013F654(p);
+            ZakoAI_Type26_ShotTrail_8013F654(p);
             p->x += p->vx;
             p->y += p->vy;
             p->z += p->vz;
             res = Zako_PopHitResult_8005830C(self, 0);
             if (ZakoAI_Type26_ShotInGround_8013F618(p) != 0 || self->posY + 0x600 < p->y || res == CONTACT_ATTACK_LANDED) {
                 p->timer = 0;
-                ZakoAI_Type26_ShotBurstEffect_8013F694(p);
+                ZakoAI_Type26_ShotBurst_8013F694(p);
                 Obj_PlaySE_80055424(self, 0x4D);
             } else {
                 D_80141380_type26ShotModel[0].posX = p->x;
@@ -1074,7 +1074,7 @@ void ZakoAI_Type26_BurrowEffect_8013F89C(int z) {
     Zako_SpawnEffect_80057524((Zako *)z, EFFECT_FLASH_WHITE, 0, 0, 0);
 }
 
-void ZakoAI_Type26_CheckHit_8013F8C8(Zako *a) {
+void ZakoAI_Type26_CheckSpikeHit_8013F8C8(Zako *a) {
     if (((a->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK) && !((a->flags.w >> 1) & 1)) {
         a->prevAnim = a->anim;
         a->anim = a->hitAnim;
@@ -1085,7 +1085,7 @@ void ZakoAI_Type26_CheckHit_8013F8C8(Zako *a) {
     }
 }
 
-void ZakoAI_Type26_Emerge_8013F958(Zako *z) {
+void ZakoAI_Type26_StartEmerge_8013F958(Zako *z) {
     z->state = ZAKO_T26_STATE_EMERGE;
     z->anim = 1;
     z->animFrame = z->animTable[1].start;
@@ -1143,7 +1143,7 @@ void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
         Zako_WalkSnap_80055480(a);
 
         if(!Obj_Countdown_800558AC(a,-1)) {
-            ZakoAI_Type26_Emerge_8013F958(a);
+            ZakoAI_Type26_StartEmerge_8013F958(a);
             Zako_EnableCollision_80051DEC(a);
         }
         break;
@@ -1245,7 +1245,7 @@ void ZakoAI_Type26_Update_8013FAEC(Zako *a) {
         break;
     }
 
-    ZakoAI_Type26_CheckHit_8013F8C8(a);
+    ZakoAI_Type26_CheckSpikeHit_8013F8C8(a);
     ZakoAI_Type26_UpdateShots_8013F6D4(a);
 }
 

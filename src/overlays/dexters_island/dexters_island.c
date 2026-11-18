@@ -123,7 +123,7 @@ typedef struct ScratchVec {
     s16 vz; // 0x14
 } ScratchVec;
 
-void ZakoAI_Type57_UpdateDebris_8013DE2C(void);
+void ZakoAI_Type57_Room19UpdateDebris_8013DE2C(void);
 void ZakoAI_Type71_UpdateDebris_8013FAB8(void);
 void ZakoAI_Type28_UpdateShots_80140CAC(void);
 s32 Mechanism_PlayerNearBase_801426D4(RoomObj *obj, UnkArg1 *range);
@@ -166,7 +166,7 @@ void DextersIsland_CameraHook_8013D000(s32 actor) {
 
 // ---- Zako type 0x71 -------------------------------------------------------
 
-void ZakoAI_Type71_ResetCamFlag_8013D0A0(void) {
+void ZakoAI_Type71_ClearCamFlag_8013D0A0(void) {
     D_80142A60_type71CamFlag = 0;
 }
 
@@ -174,7 +174,7 @@ void ZakoAI_Type71_SetCamFlag_8013D0AC(void) {
     D_80142A60_type71CamFlag = 1;
 }
 
-// identical to ZakoAI_Type71_ResetCamFlag_8013D0A0
+// identical to ZakoAI_Type71_ClearCamFlag_8013D0A0
 void ZakoAI_Type71_ClearCamFlag_8013D0BC(void) {
     D_80142A60_type71CamFlag = 0;
 }
@@ -444,7 +444,7 @@ void ZakoAI_Type57_InitDebris_8013DA9C(void) {
     s32 scale;
     s32 mode;
 
-    if (Zako_AddFrameHook_800575A8(ZakoAI_Type57_UpdateDebris_8013DE2C) == 1) {
+    if (Zako_AddFrameHook_800575A8(ZakoAI_Type57_Room19UpdateDebris_8013DE2C) == 1) {
         i = 0;
         scale = 0x1000;
         mode = 3;
@@ -491,7 +491,9 @@ void ZakoAI_Type57_ScatterDebris_8013DB44(Zako *obj) {
     }
 }
 
-void ZakoAI_Type57_UpdateDebris_8013DE2C(void) {
+// Other code than Trick Castle's ZakoAI_Type57_UpdateDebris (from the code; its own debris layout). Room 0x19 places
+// this overlay's 0x57.
+void ZakoAI_Type57_Room19UpdateDebris_8013DE2C(void) {
     VECTOR scale;
     SVECTOR pos;
     ZakoType57Debris *e;
@@ -1286,7 +1288,7 @@ void ZakoAI_Type71_Init_8013FE88(Zako *z) {
 void ZakoAI_Type71_Update_8013FFA8(Zako *a) {
     if (!((a->flags.w >> 3) & 1)) {
         ZakoAI_Type71_Init_8013FE88(a);
-        ZakoAI_Type71_ResetCamFlag_8013D0A0();
+        ZakoAI_Type71_ClearCamFlag_8013D0A0();
         a->flags.w |= ZAKO_FLAG_INIT;
     }
 
@@ -1708,7 +1710,7 @@ void ZakoAI_Type28_UpdateShots_80140CAC(void) {
     }
 }
 
-void ZakoAI_Type28_SpawnEffect_80140E88(Zako *z) {
+void ZakoAI_Type28_BurrowEffect_80140E88(Zako *z) {
     Zako_SpawnEffect_80057524(z, EFFECT_FLASH_WHITE, 0, 0, 0);
 }
 
@@ -1730,7 +1732,7 @@ void ZakoAI_Type28_StartEmerge_80140F44(Zako *z) {
     z->velZ = 0;
     z->velY = 0;
     z->velX = 0;
-    ZakoAI_Type28_SpawnEffect_80140E88(z);
+    ZakoAI_Type28_BurrowEffect_80140E88(z);
     Obj_TurnToward_8005687C(z, D_800EC2A0_player.posX - z->posX, D_800EC2A0_player.posZ - z->posZ, 0, 0x1000);
 }
 
@@ -1769,7 +1771,7 @@ void ZakoAI_Type28_InitStats_80141038(Zako *z) {
     Zako_DisableCollision_80051E54(z);
 }
 
-s32 ZakoAI_Type28_CheckAttacked_80141110(Zako *z) {
+s32 ZakoAI_Type28_CheckShotHit_80141110(Zako *z) {
     u32 kind;
 
     Zako_TurnToPlayer_8005698C(z);
@@ -1778,7 +1780,7 @@ s32 ZakoAI_Type28_CheckAttacked_80141110(Zako *z) {
         z->state = kind;
         z->anim = 0;
         z->animFrame = z->animTable[0].start;
-        ZakoAI_Type28_SpawnEffect_80140E88(z);
+        ZakoAI_Type28_BurrowEffect_80140E88(z);
         return 1;
     }
 
@@ -1830,7 +1832,7 @@ void ZakoAI_Type28_Update_8014116C(Zako *z) {
         }
         break;
     case ZAKO_T28_STATE_FIRE:
-        if (ZakoAI_Type28_CheckAttacked_80141110(z) == 0) {
+        if (ZakoAI_Type28_CheckShotHit_80141110(z) == 0) {
             if (z->animFrame == z->animTable[z->anim].start + 0x14) {
                 ZakoAI_Type28_Fire_80140FD4(z);
             }
@@ -1839,7 +1841,7 @@ void ZakoAI_Type28_Update_8014116C(Zako *z) {
                 z->state = ZAKO_T28_STATE_SINK;
                 z->anim = 0;
                 z->animFrame = z->animTable[0].start;
-                ZakoAI_Type28_SpawnEffect_80140E88(z);
+                ZakoAI_Type28_BurrowEffect_80140E88(z);
             }
         }
         break;
@@ -1850,7 +1852,7 @@ void ZakoAI_Type28_Update_8014116C(Zako *z) {
             z->state = ZAKO_T28_STATE_HIDDEN;
             z->anim = 1;
             z->animFrame = z->animTable[1].start;
-            ZakoAI_Type28_SpawnEffect_80140E88(z);
+            ZakoAI_Type28_BurrowEffect_80140E88(z);
             Obj_Countdown_800558AC(z, 0x3C);
         }
         break;
@@ -1885,7 +1887,7 @@ void ZakoAI_Type10_4B_KeepAboveGround_801414D4(int z) {
     Zako_MoveAboveGround_80056400((Zako *)z, 0x14);
 }
 
-void ZakoAI_Type10_4B_ReturnToOrbit_801414F4(Zako *self) {
+void ZakoAI_Type10_4B_Return_801414F4(Zako *self) {
     s16 x;
     s16 z;
 
@@ -2015,7 +2017,7 @@ void ZakoAI_Type10_4B_Update_80141760(Zako *z) {
         }
         break;
     case ZAKO_T10_4B_STATE_RETURN:
-        ZakoAI_Type10_4B_ReturnToOrbit_801414F4(z);
+        ZakoAI_Type10_4B_Return_801414F4(z);
         break;
     }
 

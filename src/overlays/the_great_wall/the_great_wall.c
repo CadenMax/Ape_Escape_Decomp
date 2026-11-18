@@ -824,7 +824,7 @@ void ZakoAI_Type19_StopLoopSE_8013EADC(Zako *z) {
     z->loopSE = -1;
 }
 
-void ZakoAI_Type19_StartColumnEffect_8013EB20(Zako *z) {
+void ZakoAI_Type19_StartLightColumn_8013EB20(Zako *z) {
     SVECTOR fxPos;
     SVECTOR pos;
 
@@ -876,7 +876,7 @@ void ZakoAI_Type19_Update_8013EB9C(Zako *z) {
             z->animFrame = z->animTable[2].start;
             z->scaleX = 0x12C;
             ZakoAI_Type19_StartLoopSE_8013EA9C(z);
-            ZakoAI_Type19_StartColumnEffect_8013EB20(z);
+            ZakoAI_Type19_StartLightColumn_8013EB20(z);
         }
         break;
     case ZAKO_T19_STATE_LIGHT:
@@ -1105,7 +1105,7 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Mechanism *self) {
         idx = self->unkC;
         if (idx >= 0) {
             entry = &D_800EC410_game.mechanisms[idx];
-            entry->state = 1;
+            entry->state = MOVESTEPS_RUN;
             obj = &D_800EC410_game.roomObjs[entry->roomObj];
             sub = obj->model;
             if (sub >= 0) {
@@ -1118,7 +1118,7 @@ s32 Mechanism_PassCaptureInit_8013F3F8(Mechanism *self) {
         idx = self->unkE;
         if (idx >= 0) {
             entry = &D_800EC410_game.mechanisms[idx];
-            entry->state = 1;
+            entry->state = MOVESTEPS_RUN;
             obj = &D_800EC410_game.roomObjs[entry->roomObj];
             sub = obj->model;
             if (sub >= 0) {
@@ -1175,7 +1175,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
             r = self->unk10;
             if ((r * r) < dist) {
                 if (objZ < D_800EC2A0_player.posZ) {
-                    entry->state = 2;
+                    entry->state = DOOR_RETURNING;
 
                     if (obj->model >= 0) {
                         D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
@@ -1214,7 +1214,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
         idx = self->unkC;
         if (idx >= 0) {
             entry = &D_800EC410_game.mechanisms[idx];
-            entry->state = 1;
+            entry->state = MOVESTEPS_RUN;
             obj = &D_800EC410_game.roomObjs[entry->roomObj];
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
@@ -1226,7 +1226,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
         idx = self->unkE;
         if (idx >= 0) {
             entry = &D_800EC410_game.mechanisms[idx];
-            entry->state = 1;
+            entry->state = MOVESTEPS_RUN;
             obj = &D_800EC410_game.roomObjs[entry->roomObj];
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
@@ -1238,7 +1238,7 @@ s32 Mechanism_PassCaptureUpdate_8013F584(Mechanism *self) {
         idx = self->unkA;
         if (idx >= 0) {
             entry = &D_800EC410_game.mechanisms[idx];
-            entry->state = 5;
+            entry->state = DOOR_MOVING;
         }
 
         Camera_SetAllZonesPersistent_8004BD2C();

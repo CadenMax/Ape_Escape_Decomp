@@ -529,7 +529,9 @@ void ZakoAI_Type10_4B_Return_8013DEA4(Zako *z) {
     ZakoAI_Type10_4B_KeepAboveGround_8013DE84((int)z);
 }
 
-void ZakoAI_Type10_4B_Charge_8013DF68(Zako *z) {
+// Other code than the ZakoAI_Type10_4B_Charge of Dark Ruins, Primitive Ocean and Dexter's Island (from the code), so
+// its own name, as the glow handler's states have their own prefix.
+void ZakoAI_Type10_4B_GlowCharge_8013DF68(Zako *z) {
     u16 *dir;
 
     if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
@@ -560,7 +562,7 @@ void ZakoAI_Type10_4B_Charge_8013DF68(Zako *z) {
     }
 }
 
-s32 ZakoAI_Type10_4B_CheckHit_8013E0CC(Zako *z) {
+s32 ZakoAI_Type10_4B_CheckSpikeHit_8013E0CC(Zako *z) {
     s32 ret;
 
     if ((z->contact >> 0x1C) != CONTACT_HIT_BY_ATTACK) {
@@ -607,7 +609,7 @@ void ZakoAI_Type10_4B_Update_8013E150(Zako *z) {
 
     Zako_EmptyStub_80058154(z, z->radius);
 
-    if (ZakoAI_Type10_4B_CheckHit_8013E0CC(z) != 0) {
+    if (ZakoAI_Type10_4B_CheckSpikeHit_8013E0CC(z) != 0) {
         return;
     }
 
@@ -650,7 +652,7 @@ void ZakoAI_Type10_4B_Update_8013E150(Zako *z) {
             }
         }
 
-        ZakoAI_Type10_4B_Charge_8013DF68(z);
+        ZakoAI_Type10_4B_GlowCharge_8013DF68(z);
         ZakoAI_Type10_4B_DrawGlow_8013DD60(z);
         ZakoAI_Type10_4B_Sparks_8013DCE0(z);
         ZakoAI_Type10_4B_ChargeTrailEffect_8013DC94(z);
@@ -1208,7 +1210,7 @@ void ZakoAI_Type19_StopLoopSE_8013F96C(Zako *z) {
     z->loopSE = -1;
 }
 
-void ZakoAI_Type19_StartColumnEffect_8013F9B0(Zako *self) {
+void ZakoAI_Type19_StartLightColumn_8013F9B0(Zako *self) {
     SVECTOR b;
     SVECTOR a;
 
@@ -1260,7 +1262,7 @@ void ZakoAI_Type19_Update_8013FA2C(Zako *z) {
             z->animFrame = z->animTable[2].start;
             z->scaleX = 0x12C;
             ZakoAI_Type19_StartLoopSE_8013F92C(z);
-            ZakoAI_Type19_StartColumnEffect_8013F9B0(z);
+            ZakoAI_Type19_StartLightColumn_8013F9B0(z);
         }
         break;
     case ZAKO_T19_STATE_LIGHT:

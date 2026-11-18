@@ -2211,7 +2211,7 @@ void ZakoAI_Type51_64_65_Update_80141C90(Zako *z) {
 
 // ---- Zako type 0x0F -------------------------------------------------------
 
-s32 ZakoAI_Type0F_CheckTrigger_80141D64(Zako *z) {
+s32 ZakoAI_Type0F_CanDrop_80141D64(Zako *z) {
     s32 hit;
     s32 playerY;
     s16 groundY;
@@ -2285,7 +2285,7 @@ void ZakoAI_Type0F_Update_80141FDC(Zako *obj) {
 
     switch (obj->state) {
     case ZAKO_T0F_STATE_WAIT:
-        if (ZakoAI_Type0F_CheckTrigger_80141D64(obj)) {
+        if (ZakoAI_Type0F_CanDrop_80141D64(obj)) {
             obj->state = ZAKO_T0F_STATE_DROP;
             obj->anim = 1;
             obj->animFrame = obj->animTable[1].start;

@@ -416,7 +416,7 @@ s32 Mechanism_DebrisUpdate_8013D218(void) {
 // ---- Zako types 0x3A, 0x43 ------------------------------------------------
 
 // Main's handler for types 0x3A and 0x43 (ZakoAI_Type3A_43) calls 0x8013D6B8 in rooms 0x51 and 0x52 and 0x80141418 in other rooms; this overlay's copy runs in room 0x52. bns.0B9000 (room 0x51) has the same function at the same address, and bns.0AB000 has it at 0x80141418.
-void ZakoAI_Type3A_43_DefeatBurst_8013D6B8(s16 x, s32 y, s16 z) {
+void ZakoAI_Type3A_43_BreakBurst_8013D6B8(s16 x, s32 y, s16 z) {
     SVECTOR pos;
 
     memset(&pos, 0, 8);
@@ -569,7 +569,9 @@ void ZakoAI_Type10_4B_Return_8013DD80(Zako *z) {
     ((void (*)(Zako *))ZakoAI_Type10_4B_KeepAboveGround_8013DD60)(z);
 }
 
-void ZakoAI_Type10_4B_Charge_8013DE44(Zako *z) {
+// Other code than the ZakoAI_Type10_4B_Charge of Dark Ruins, Primitive Ocean and Dexter's Island (from the code), so
+// its own name, as the glow handler's states have their own prefix.
+void ZakoAI_Type10_4B_GlowCharge_8013DE44(Zako *z) {
     SVECTOR *dir;
 
     if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
@@ -600,7 +602,7 @@ void ZakoAI_Type10_4B_Charge_8013DE44(Zako *z) {
     }
 }
 
-s32 ZakoAI_Type10_4B_CheckHit_8013DFA8(Zako *z) {
+s32 ZakoAI_Type10_4B_CheckSpikeHit_8013DFA8(Zako *z) {
     if ((z->contact >> 0x1C) == CONTACT_HIT_BY_ATTACK) {
         z->flags.w &= ~ZAKO_FLAG_ROT_MODE;
         z->prevAnim = z->anim;
@@ -643,7 +645,7 @@ void ZakoAI_Type10_4B_Update_8013E02C(Zako *z) {
 
     Zako_EmptyStub_80058154(z, z->radius);
 
-    if (ZakoAI_Type10_4B_CheckHit_8013DFA8(z) != 0) {
+    if (ZakoAI_Type10_4B_CheckSpikeHit_8013DFA8(z) != 0) {
         return;
     }
 
@@ -686,7 +688,7 @@ void ZakoAI_Type10_4B_Update_8013E02C(Zako *z) {
             }
         }
 
-        ZakoAI_Type10_4B_Charge_8013DE44(z);
+        ZakoAI_Type10_4B_GlowCharge_8013DE44(z);
         ZakoAI_Type10_4B_DrawGlow_8013DC3C(z);
         ZakoAI_Type10_4B_Sparks_8013DBBC(z);
         ZakoAI_Type10_4B_ChargeTrailEffect_8013DB70(z);
@@ -786,7 +788,7 @@ void ZakoAI_Type19_StopLoopSE_8013E6B4(Zako *z) {
     z->loopSE = -1;
 }
 
-void ZakoAI_Type19_StartColumnEffect_8013E6F8(Zako *z) {
+void ZakoAI_Type19_StartLightColumn_8013E6F8(Zako *z) {
     SVECTOR pos;
     SVECTOR base;
 
@@ -838,7 +840,7 @@ void ZakoAI_Type19_Update_8013E774(Zako *z) {
             z->animFrame = z->animTable[2].start;
             z->scaleX = 0x12C;
             ZakoAI_Type19_StartLoopSE_8013E674(z);
-            ZakoAI_Type19_StartColumnEffect_8013E6F8(z);
+            ZakoAI_Type19_StartLightColumn_8013E6F8(z);
         }
         break;
     case ZAKO_T19_STATE_LIGHT:
@@ -1283,7 +1285,7 @@ s32 ZakoAI_Type6B_CheckHit_8013F8BC(Zako *z) {
 
         if (z->life != 0) {
             if (Player_WithinXZ_80057114(z->posX, z->posZ, 1000) != 0) {
-                z->state = 0xA;
+                z->state = ZAKO_T6B_STATE_EMIT_PUFFS;
                 ZakoAI_Type6B_SetAnim_8013F1F4(z, 5);
                 ZakoAI_Type6B_StartLoopSE_8013F170(z, 0x65);
                 return 0;
@@ -1521,7 +1523,7 @@ void ZakoAI_Type6B_Update_8013FD38(Zako *z) {
             z->animFrame = z->animTable[0].start;
         }
         break;
-    case 10:
+    case ZAKO_T6B_STATE_EMIT_PUFFS:
         ZakoAI_Type6B_EmitPuff_8013F630(z);
 
         if (z->animFrame >= z->animTable[z->anim].end) {
@@ -2935,7 +2937,7 @@ s32 Mechanism_EnableOnCrossXInit_80142D9C(Mechanism *self) {
     RoomObj *obj;
 
     e = &D_800EC410_game.mechanisms[self->unk8];
-    if ((e->state == 1) || (Save_ProgressByte_8009648C(0xD) == SAVE_PROGRESS_DONE)) {
+    if ((e->state == TOUCHSWITCH_HIT) || (Save_ProgressByte_8009648C(0xD) == SAVE_PROGRESS_DONE)) {
         self->state = ENABLEONCROSSX_DONE;
         e = &D_800EC410_game.mechanisms[self->unkC];
         e->state = 0;

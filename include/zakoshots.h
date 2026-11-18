@@ -160,11 +160,11 @@ typedef struct ZakoType07Collider {
 typedef struct ShotModel {
     u8 pad00[0x14];         // 0x00 same bytes as Zako.model/verts (Zako_SetTypeModel_80052058 gets it as a Zako); the
                             //      model slots SkinnedModel.bones/colours/model/prims/verts
-                            //      (Model_DrawEnvOrLit_80016EDC, ZakoAI_Type26_BindShotModel_8013DF78 get this object
+                            //      (Model_DrawEnvOrLit_80016EDC, ZakoAI_Type26_LoadShotModel_8013DF78 get this object
                             //      as its model)
     MATRIX *boneMats;           // 0x14 MATRIX * per bone (Zako.boneMats)
     u8 pad18[0xC];          // 0x18 same bytes as Zako.animData (Zako_GetAnimTable_800520C8 gets it as a Zako); the
-                            //      model slot SkinnedModel.anim (ZakoAI_Type26_BindShotModel_8013DF78 gets this object
+                            //      model slot SkinnedModel.anim (ZakoAI_Type26_LoadShotModel_8013DF78 gets this object
                             //      as its model)
     s32 posX;               // 0x24 position (Zako.posX)
     s32 posY;               // 0x28

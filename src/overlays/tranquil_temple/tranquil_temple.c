@@ -374,7 +374,7 @@ void ZakoAI_Type16_UpdateShots_8013DAFC(void) {
 s32 ZakoAI_Type16_CheckAttack_8013DBF4(Zako *z) {
     if ((Zako_IsPlayerOutOfRange_8005656C(z, z->posX, z->posY, z->posZ, 0x300) == 0) ||
         (Zako_SeesPlayer_800567D8(z, 0x5A, 0xB50, 0x600) != 0)) {
-        z->state = 3;
+        z->state = ZAKO_T16_STATE_PLAY_ANIM;
         z->anim = 4;
         z->animFrame = z->animTable[4].start;
         return 1;
@@ -427,7 +427,7 @@ void ZakoAI_Type16_PlaceNearPlayer_8013DD94(Zako *z) {
 // is set, and the thrower stayed in state 4. What sets kind 6 here is unknown.
 void ZakoAI_Type16_EndThrowOnContact_8013DE4C(Zako *z) {
     if ((z->contact >> 0x1C) == CONTACT_ATTACK_LANDED) {
-        z->state = 3;
+        z->state = ZAKO_T16_STATE_PLAY_ANIM;
         z->anim = 7;
         z->animFrame = z->animTable[7].start;
     }
@@ -569,7 +569,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
             }
         }
         break;
-    case 3:
+    case ZAKO_T16_STATE_PLAY_ANIM:
         if (z->anim == 4) {
             if (z->animFrame == z->animTable[z->anim].start + 14) {
                 Obj_PlaySE_80055424(z, 0x68);
@@ -614,7 +614,7 @@ void ZakoAI_Type16_Update_8013E134(Zako *z) {
                 break;
             }
 
-            z->state = 3;
+            z->state = ZAKO_T16_STATE_PLAY_ANIM;
             z->anim = 7;
             z->animFrame = z->animTable[z->anim].start;
         }
@@ -805,7 +805,7 @@ void ZakoAI_Type2F_Update_8013EA38(Zako *z) {
 
 // ---- Zako type 0x14 -------------------------------------------------------
 
-void ZakoAI_Type14_AddHitSphere_8013ED30(Zako *z, s16 px, s16 py, s16 pz) {
+void ZakoAI_Type14_AddBodyHitSphere_8013ED30(Zako *z, s16 px, s16 py, s16 pz) {
     SVECTOR pos;
 
     pos.vx = px;
@@ -868,7 +868,7 @@ void ZakoAI_Type14_StartExplode_8013EEF0(Zako *z) {
     Effect_SpawnRings_800702E4((SVECTOR *)&pos, (RingEffect *)D_800B1D08_ringTemplate1, 1, 0xC, 0);
 }
 
-void ZakoAI_Type14_Orbit_8013EFE4(Zako *z) {
+void ZakoAI_Type14_Circle_8013EFE4(Zako *z) {
     s32 dist;
     s16 h;
     s16 speed;
@@ -898,7 +898,7 @@ void ZakoAI_Type14_Update_8013F08C(Zako *z) {
     Zako_EmptyStub_80058154(z, z->radius);
 
     if (((z->flags.w >> 2) & 1) == 0) {
-        ZakoAI_Type14_AddHitSphere_8013ED30(z, z->rootTrans[0], z->rootTrans[1], z->rootTrans[2]);
+        ZakoAI_Type14_AddBodyHitSphere_8013ED30(z, z->rootTrans[0], z->rootTrans[1], z->rootTrans[2]);
     }
 
     if (z->kbMode != ZAKO_KB_NONE) {
@@ -911,7 +911,7 @@ void ZakoAI_Type14_Update_8013F08C(Zako *z) {
 
     switch (z->state) {
     case ZAKO_T14_STATE_CIRCLE:
-        ZakoAI_Type14_Orbit_8013EFE4(z);
+        ZakoAI_Type14_Circle_8013EFE4(z);
         return;
     case ZAKO_T14_STATE_EXPLODE:
         end = z->animTable[z->anim].end;
@@ -932,6 +932,12 @@ void ZakoAI_Type14_Update_8013F08C(Zako *z) {
 // ---- Mechanisms -----------------------------------------------------------
 
 // Unreferenced: no handler table in this overlay or in main points here.
+// Its own states, from the code only (never run): the init's unkA picks the start; the update breaks it on a contact
+// whose code has (contact & 0x700) == 0x700 (contact not negative), only while armed.
+#define BREAKONHIT_ARMED 0              // waits for that contact (the init's start when unkA is 0)
+#define BREAKONHIT_BROKEN 1             // collision off and, with a model, the model hidden (the init's start when
+                                        // unkA is not 0; the update also vibrates the pad and, with a model, breaks it
+                                        // into debris and shakes the camera small)
 s32 Mechanism_BreakOnHitInit_8013F1D8(Mechanism *e) {
     RoomObj *obj;
     s16 idx;
@@ -939,10 +945,10 @@ s32 Mechanism_BreakOnHitInit_8013F1D8(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
 
     if (e->unkA == 0) {
-        e->state = 0;
+        e->state = BREAKONHIT_ARMED;
         e->unkA = 0;
     } else {
-        e->state = 1;
+        e->state = BREAKONHIT_BROKEN;
         idx = obj->model;
         if (idx >= 0) {
             D_800B4E24_roomModels[idx].areaMask = 0;
@@ -956,15 +962,15 @@ s32 Mechanism_BreakOnHitInit_8013F1D8(Mechanism *e) {
 }
 
 // Mechanism fields as Mechanism_BreakOnHitUpdate_8013F264 uses them:
-//   state: 0 armed, 1 broken
+//   state: BREAKONHIT_*
 s32 Mechanism_BreakOnHitUpdate_8013F264(Mechanism *g) {
     RoomObj *obj;
     s16 idx;
 
     obj = D_800EC410_game.roomObjs + g->roomObj;
-    if (g->state == 0 && obj->contact >= 0 && (obj->contact & 0x700) == 0x700) {
+    if (g->state == BREAKONHIT_ARMED && obj->contact >= 0 && (obj->contact & 0x700) == 0x700) {
         obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
-        g->state = 1;
+        g->state = BREAKONHIT_BROKEN;
         Pad_Vibrate_8001418C(PAD_MOTOR_ON_OFF, 1, 3, g);
         idx = obj->model;
         if (idx >= 0) {
