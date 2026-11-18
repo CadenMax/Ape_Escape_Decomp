@@ -498,10 +498,16 @@ typedef struct MonParams {
 // entries, up to D_800AEC38_monkeyIdDebug). Evidence: docs/monkeys.md.
 typedef struct MonkeyActionInfo {
     s32 anim;               // 0x00 animation clip for the action (Monkey_AnimId_80032EA4)
-    u32 flags;              // 0x04 bits 0-1 hit response (1 = a hit sets action 0x40, 2+ = damage + Monkey_TakeHit);
+    u32 flags;              // 0x04 bits 0-1 hit response, MONKEY_ACTINFO_HIT_MASK (1 = a hit sets action 0x40,
+                            //      2+ = damage + Monkey_TakeHit);
                             //      bit 2 ends when the clip ends; bit 3 attack; bit 4 body below the position
                             //      (height -0x100); bit 5 collision registered; bit 6 can react to Spike
 } MonkeyActionInfo;
+
+// The hit-response field of MonkeyActionInfo.flags, from the code: its one reader, Monkey_Think_800412D0, takes 0 as
+// no response to the hit, 1 as the light hit action alone and 2 or more as damage with Monkey_TakeHit_80035BF0. The
+// values stay numbers.
+#define MONKEY_ACTINFO_HIT_MASK 3
 
 // One attack slot: D_800AEC94_monkeyAttackSlots[8], 8 bytes each (the table in docs/monkeys.md).
 // MonParams.attacks[slot] holds the per-monkey count, chance and range of the same slot.

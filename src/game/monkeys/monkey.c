@@ -5882,7 +5882,7 @@ void Monkey_Think_800412D0(void) {
                 (!(D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[0]].flags & MONKEY_NODE_ON_ZAKO) &&
                  D_800B4DC8_curMonkey->action != 0x1A && D_800B4DC8_curMonkey->action != 0x35 && D_800B4DC8_curMonkey->action != 9 &&
                  !Monkey_IsSwimming_80033C20())) {
-                t = D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags & 3;
+                t = D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags & MONKEY_ACTINFO_HIT_MASK;
                 if (t == 1) {
                     Monkey_SetAction_80033240(MONKEY_ACTION_HIT_LIGHT);
                 } else if (t >= 2) {

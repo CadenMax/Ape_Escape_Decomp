@@ -438,7 +438,7 @@ void Camera_Select_80046E08(void) {
         idx = D_800E6990_cameraCtl.scriptCam;
         kind = 4;
 
-        if (D_800B4E00_cameras[idx].zoneMode == 1) {
+        if (D_800B4E00_cameras[idx].zoneMode == CAMERA_ZONEMODE_AT_LOAD) {
             kind = 5;
         }
     }

@@ -121,7 +121,8 @@ void Radar_UpdateGadget_80099E50(void) {
         return;
     }
 
-    if (Gadget_CanUse_8007CAA8(2) != 0 && D_800E53E0_pad.state.s.right != 0 && D_800EC388_playerCookies > 0) {
+    if (Gadget_CanUse_8007CAA8(2) != 0 && D_800E53E0_pad.state.s.right != PAD_RIGHT_IDLE &&
+        D_800EC388_playerCookies > 0) {
         Vec_TurnTowardXZ_80066CF0(&D_800E53E0_pad.rightWorld, &D_800F51E0_gadgets.u.radar.dir, 0x155);
         n = Radar_SignalStrength_8009A284();
         Radar_DrawGadget_8009A5C8(&D_800E9F00_gadgetBoneMat, D_800F49D0_gadgetPoseMat, &D_800F51E0_gadgets.u.radar.dir, D_800EC410_game.frame << 7);

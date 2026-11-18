@@ -103,7 +103,7 @@ void Ski_InitRacers_80111CC4(void) {
                         break;
                     }
                 }
-            } while ((D_801404A8_courseNodes[r].flags & 0xF000) == 0x1000 || j != i || r == 0);
+            } while ((D_801404A8_courseNodes[r].flags & SKI_NODE_KIND_MASK) == SKI_NODE_LINK || j != i || r == 0);
 
             n = &D_801404A8_courseNodes[r];
             nx = n->next;

@@ -267,7 +267,7 @@ s32 EnemyShot_Spawn_80059324(SVECTOR *pos, void *owner, s32 type, s32 param) {
             default:
                 t.vx /= 128;
                 t.vz /= 128;
-                k = 0x21;
+                k = PROJECTILE_SURFACE_BOUNCE | PROJECTILE_MOTION_GRAVITY;
                 t.vy = 0x2E;
                 break;
             case 1:

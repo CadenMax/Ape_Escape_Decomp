@@ -125,13 +125,13 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     default:
         p = &tmp;
         p->dx = D_8013906C_sinTable[(obj->heading >> 8) & 0x3FF];
-        mode = 8;
+        mode = SKI_CAM_CHASE;
         p->dz = D_8013906C_sinTable[((obj->heading >> 8) + 0x100) & 0x3FF];
         break;
     case SKI_RACE_TITLE:
         tbl = D_80140474_gates;
         p = &D_801404A0_camPoints[(u8)tbl[obj->gate].camIdx];
-        mode = p->flags & 0xF;
+        mode = p->flags & SKI_CAMPOINT_MODE_MASK;
         cmp = D_8014048C_camMode;
         if (cmp != mode) {
             D_8014049E_camCutCount++;
@@ -148,7 +148,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                     obj = (SkiRacer *)((D_80140490_camRacer << 7) + (s32)lb);
                     // volatile: forces D_801404A0_camPoints to be reloaded inside the loop (without it 4 insns go); needed for the byte match
                     p = &(*(SkiCamPoint * volatile *)&D_801404A0_camPoints)[(u8)lt[obj->gate].camIdx];
-                    mode = p->flags & 0xF;
+                    mode = p->flags & SKI_CAMPOINT_MODE_MASK;
                     if (lc != mode) {
                         break;
                     }
@@ -163,7 +163,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         break;
     case SKI_RACE_REPLAY:
         p = &D_801404A0_camPoints[(u8)D_80140474_gates[obj->gate].camIdx];
-        mode = p->flags & 0xF;
+        mode = p->flags & SKI_CAMPOINT_MODE_MASK;
         break;
     }
 
@@ -182,7 +182,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             oz = obj->z;
             ox = obj->x;
             p->z = oz >> 10;
-            mode = 9;
+            mode = SKI_CAM_CHASE_FRONT;
             p->dx = D_8013906C_sinTable[(obj->heading >> 8) & 0x3FF];
             d = D_8013906C_sinTable[((obj->heading >> 8) + 0x100) & 0x3FF];
             tmp.x = (ox >> 10) + 0x400;
@@ -191,14 +191,14 @@ void Ski_UpdateCamera_80117B94(s32 active) {
     }
 
     if ((D_801403F8_raceFlags & 0xC70) == 0x810) {
-        mode = 7;
+        mode = SKI_CAM_OVERHEAD;
     }
 
     switch (mode) {
     default:
     case 5:
-    case 8:
-    case 9:
+    case SKI_CAM_CHASE:
+    case SKI_CAM_CHASE_FRONT:
         h = D_8014050A_countdown - 0x78;
         if (h < 0) {
             h = 0;
@@ -220,7 +220,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         y = obj->y * 4;
         z = obj->z;
 
-        if (mode == 8) {
+        if (mode == SKI_CAM_CHASE) {
             D_801403CC_camDist = (h << 5) + 0x200;
         } else {
             D_801403CC_camDist = (Ski_Dist2D_8011EDE0(p->dx, p->dz) >> 1) + (Ski_Dist2D_8011EDE0((x >> 10) - p->x, (z >> 10) - p->z) >> 3) - 0x80;
@@ -237,7 +237,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             r.vy = (D_80140448_camHeading >> 6) & 0xFFF;
             // ten nested do/while (0): loop depth weights mode/r for register allocation (fewer levels do not match); needed for the byte match
             do { do { do { do { do { do { do { do { do { do { 
-            if (mode & 1) {
+            if (mode & SKI_CAM_FRONT_BIT) {
                 r.vy ^= 0x800;
             }
             } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); 
@@ -280,18 +280,18 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         r.vx = a + (h << 3);
         r.vy = (h << 4) - b; }
 
-        if (mode & 1) {
+        if (mode & SKI_CAM_FRONT_BIT) {
             r.vy ^= 0x800;
         }
 
         RotMatrix(&r, &D_80142C08_viewMatrix);
         break;
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 6:
+    case SKI_CAM_FIXED:
+    case SKI_CAM_HALFWAY:
+    case SKI_CAM_PULLED_BACK:
+    case SKI_CAM_FIXED_ZOOM:
+    case SKI_CAM_FIXED_AIM:
+    case SKI_CAM_FIXED_NARROW:
         ex = p->x << 10;
         ez = p->z << 10;
         ey = Ski_GetTerrainHeight_80117324(p->x, p->z) - ((p->heights & 0xFF) << 12);
@@ -302,7 +302,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             y = obj->y * 4 - 0x8000;
             z = obj->z;
             break;
-        case 1:
+        case SKI_CAM_HALFWAY:
             x = obj->x;
             y = obj->y * 4 - 0x8000;
             z = obj->z;
@@ -318,7 +318,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                 }
             }
             break;
-        case 2:
+        case SKI_CAM_PULLED_BACK:
             x = obj->x;
             y = obj->y * 4 - 0x8000;
             z = obj->z;
@@ -333,7 +333,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                 }
             }
             break;
-        case 4:
+        case SKI_CAM_FIXED_AIM:
             x = ex + (p->dx << 10);
             z = ez + (p->dz << 10);
             y = Ski_GetTerrainHeight_80117324((x >> 10), (z >> 10)) - ((p->heights & 0xFF00) << 4);
@@ -371,15 +371,15 @@ void Ski_UpdateCamera_80117B94(s32 active) {
         D_80142C08_viewMatrix.m[2][2] = v.vz;
 
         switch (mode) {
-        case 0:
-        case 1:
-        case 2:
+        case SKI_CAM_FIXED:
+        case SKI_CAM_HALFWAY:
+        case SKI_CAM_PULLED_BACK:
             ApplyMatrixLV(&D_80142C08_viewMatrix, &fullDelta, &v);
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
             D_8014039E_geomScreen = 0x1C0;
             break;
-        case 6:
+        case SKI_CAM_FIXED_NARROW:
             fullDelta.vx = vn.vx << 9;
             fullDelta.vy = vn.vy << 9;
             fullDelta.vz = vn.vz << 9;
@@ -388,7 +388,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             D_801403CC_camDist = v.vz / 1024;
             D_8014039E_geomScreen = 0x800;
             break;
-        case 3:
+        case SKI_CAM_FIXED_ZOOM:
             ApplyMatrixLV(&D_80142C08_viewMatrix, &fullDelta, &v);
             D_801403C8_camHeight = v.vy / 1024;
             D_801403CC_camDist = v.vz / 1024;
@@ -403,7 +403,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
                 D_8014039E_geomScreen = 0x1000;
             }
             break;
-        case 4: {
+        case SKI_CAM_FIXED_AIM: {
             s32 t;
             s32 k;
 
@@ -431,7 +431,7 @@ void Ski_UpdateCamera_80117B94(s32 active) {
             break;
         }
         break;
-    case 7:
+    case SKI_CAM_OVERHEAD:
         if (mode != D_8014048C_camMode) {
             // do/while (0): keeps the camPitch store ahead of the p->dx/p->dz loads; needed for the byte match
             do { D_80140368_camPitch = 0x3000; } while (0);

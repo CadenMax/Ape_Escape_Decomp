@@ -1756,7 +1756,7 @@ s32 Mechanism_TipUpInit_801408E0(Mechanism *g) {
     spawn = D_800EC410_game.mechanisms + g->unk12;
     if (spawn->unk6 != 0) {
         g->unk6 = 0x400;
-        g->state = 1;
+        g->state = TIPUP_UP;
         obj->x = obj->baseX - obj->sizeX + 0x40;
         obj->sizeY = obj->sizeY + obj->sizeX * 2;
         obj->sizeX = 0x40;
@@ -1767,7 +1767,7 @@ s32 Mechanism_TipUpInit_801408E0(Mechanism *g) {
             RotMatrixZYX(&rot, D_800B4E24_roomModels[g->unkC].rotOrMtx);
         }
     } else {
-        g->state = 4;
+        g->state = TIPUP_WAIT;
         g->unk6 = 0;
     }
 
@@ -1782,13 +1782,13 @@ s32 Mechanism_TipUpUpdate_801409F8(Mechanism *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
 
     switch (g->state) {
-    case 4:
+    case TIPUP_WAIT:
         spawn = D_800EC410_game.mechanisms + g->unk12;
         if (spawn->unk6 != 0) {
-            g->state = 5;
+            g->state = TIPUP_TURN;
         }
         break;
-    case 5:
+    case TIPUP_TURN:
         g->unk6 += g->unk8;
         if (g->unk6 == g->unk8 * 3) {
             Sound_PlaySE_800878D0(0xB7);
@@ -1796,7 +1796,7 @@ s32 Mechanism_TipUpUpdate_801409F8(Mechanism *g) {
 
         if (g->unk6 > 0x400) {
             g->unk6 = 0x400;
-            g->state = 1;
+            g->state = TIPUP_UP;
             obj->x = obj->baseX - obj->sizeX + 0x40;
             obj->sizeY = obj->sizeY + obj->sizeX * 2;
             obj->sizeX = 0x40;

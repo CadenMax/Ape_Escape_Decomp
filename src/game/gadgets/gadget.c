@@ -395,7 +395,7 @@ void MagicPunch_Update_8007A574(void) {
                     pa->u.magicPunch.state = MAGICPUNCH_IDLE;
                     pa->u.magicPunch.reachTarget = (D_800E53E0_pad.rightMag << 3) + 0x400;
 
-                    if (D_800E53E0_pad.state.s.right != 0) {
+                    if (D_800E53E0_pad.state.s.right != PAD_RIGHT_IDLE) {
                         D_800EC2A0_player.animFrame--;
                     }
                 }

@@ -1794,6 +1794,22 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define RAISETILT_RAISE 5               // 19 VSyncs every full cycle: the angle up from 0 by 128 a game update to 1152
                                         // (clamped to 1194 on RAISETILT_LOWER's first row)
 
+// Mechanism_TipUpInit_801408E0 / _Update_801409F8 (Urban City room 0x35, bns.073000), entry 3: a round disc (a monkey
+// face on it) lying over a dark round hole turns up on edge (seen in game, with the camera held on it by hand) once
+// the entry it watches (unk12: entry 0, a CaughtTrigger) has fired. Its saved scene loads it already up, so it was
+// set back by hand at load: its state 4 and angle 0, its room object's x / sizeX / sizeY put back to the init's
+// starting values (from the code), and the CaughtTrigger's fired flag 0 with its threshold 5 (above its count of 4);
+// 60 VSyncs later the threshold was written back to 3 by hand and the trigger fired by its own code. The disc was
+// drawn standing until the turn began (its matrix is left from the load; state 4 does not set it). Cookies 5 (not
+// held); no input; Spike not placed, not hurt, player mode 0 on every row.
+#define TIPUP_UP 1                      // from the code also the init's value when the watched entry has already fired:
+                                        // after the turn, the angle 1024 and the object a wall 128 wide and 896 tall,
+                                        // to the record's end; the disc drawn standing (seen in game)
+#define TIPUP_WAIT 4                    // the init's value while the watched entry has not fired; 61 VSyncs here, until
+                                        // the trigger fired (the same row)
+#define TIPUP_TURN 5                    // 66 VSyncs: the angle 0 to 1024 by 32 a game update; the disc drawn rising
+                                        // from flat over the hole (seen in game); from the code SE 0xB7 at angle 96
+
 // Mechanism_BossRoomInit_801436A8 / _Update_801437E8 (Trick Castle room 0x30, bns.062800), entry 1: the boss room's
 // event. Room 0x30 reached by the game's own room change from room 0x2D, its scripted exit zone written open by hand
 // (type 0, what the room's own code writes once its slide is done) and Spike placed in it, with progress byte 1

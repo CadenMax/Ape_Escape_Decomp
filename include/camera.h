@@ -66,6 +66,12 @@ typedef struct CameraZone {
                                         // row in rooms 0x3C, 0x05 and 0x02 (room 0x02's zone 0x4000 -> 0xC000);
                                         // clear again after room 0x05's restart (the room's zones reloaded)
 
+// CameraActor.zoneMode, from the code. Only Camera_SetScript_8004BAF8 writes it: Camera_InitRoom_80047774 passes the
+// zone's mode bits >> 13 for a CAMZONE_MODE_AT_LOAD zone only, so its camera reads 1, and Camera_StartScript_8004BB88
+// passes 0. Its one reader, Camera_Select_80046E08, takes a zone camera reading 1 as kind 5 (a camera made at load:
+// cut to when its snap is set, else not taken while its lookDir points away from Spike as seen from the current eye).
+#define CAMERA_ZONEMODE_AT_LOAD 1
+
 // A camera script list entry (0x28 bytes). A script's address is the list's
 // base plus `offset` (Camera_SetScript_8004BAF8).
 typedef struct CameraScriptRef {
@@ -224,7 +230,7 @@ typedef struct CameraActor {
     s16 timer;              // 0x88 frames left; nonzero pauses the script
     s16 duration;           // 0x8A timer's start value
     s16 orbitSpeed;         // 0x8C angle step in script mode 5
-    u8 zoneMode;                // 0x8E zone flags bits 13-14 (Camera_SetScript_8004BAF8); 1 = kind 5
+    u8 zoneMode;                // 0x8E zone flags bits 13-14 (Camera_SetScript_8004BAF8); CAMERA_ZONEMODE_*
     u8 unk8F;               // 0x8F no access in retail or the prototype
     u8 mode;                    // 0x90 script motion mode (Camera_MoveScripted_8004CA90: 2, 5, 7, CAMERA_SCRIPT_MODE_*)
     u8 aim;                     // 0x91 focus source for Camera_GetAimPoint_8004B914 (0 Spike, 1 none, 2 zone point)

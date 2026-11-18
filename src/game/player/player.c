@@ -100,8 +100,9 @@ typedef struct PlayerScratch {
     s32 script;                         // 0x50 held gadget's state script (PlayerAnimSet.script)
     u32 held;                           // 0x54 copy of Pad.held (0 or masked while input is blocked)
     u32 changed;                        // 0x58 copy of Pad.changed; held & changed = newly pressed
-    u16 leftState;                      // 0x5C copy of Pad.state.s.left: 0 idle, 2 / 4 / 8 by leftMag
-    u16 rightState;                     // 0x5E copy of Pad.state.s.right: 0 idle, 4 / 8 flick, 0x80 held, 0x10 / 0x20 spinning
+    u16 leftState;                      // 0x5C copy of Pad.state.s.left: PAD_LEFT_IDLE, 2 / 4 / 8 by leftMag
+    u16 rightState;                     // 0x5E copy of Pad.state.s.right: PAD_RIGHT_IDLE, 4 / 8 flick, 0x80 held,
+                                        //      0x10 / 0x20 spinning
     u16 unk60;
     u16 rightFlick;                     // 0x62 copy of Pad.rightFlick (flick bits 4 / 8 raised this frame)
     u16 leftMag;                        // 0x64 copy of Pad.leftMag (0-127)
@@ -405,14 +406,14 @@ void Player_Update_800607E0(void) {
             }
         }
 
-        sc->leftState = 0;
+        sc->leftState = PAD_LEFT_IDLE;
         sc->leftMag = 0;
 
         if (D_800E6990_cameraCtl.slingshotAim == 1 && D_800EC410_game.inputLock != INPUT_LOCKED) {
             sc->rightState = D_800E53E0_pad.state.s.right;
             sc->rightMag = D_800E53E0_pad.rightMag;
         } else {
-            sc->rightState = 0;
+            sc->rightState = PAD_RIGHT_IDLE;
             sc->rightMag = 0;
         }
 
@@ -575,7 +576,7 @@ void Player_Update_800607E0(void) {
         Player_SetState_80064268(PLAYER_STATE_BOUNCE);
         Player_GroundImpact_8006BFE4();
 
-        if (D_800E53E0_pad.state.s.left != 0) {
+        if (D_800E53E0_pad.state.s.left != PAD_LEFT_IDLE) {
             D_800EC2A0_player.prevVelX = D_800E53E0_pad.leftWorld.vx * D_800E53E0_pad.leftMag >> 2;
             D_800EC2A0_player.prevVelZ = D_800E53E0_pad.leftWorld.vz * D_800E53E0_pad.leftMag >> 2;
             D_800EC2A0_player.targetDir = D_800E53E0_pad.leftWorld;
@@ -744,7 +745,7 @@ void Player_Update_800607E0(void) {
             s32 t;
             t = 0;
 
-            if (D_800E53E0_pad.state.s.left == 0) {
+            if (D_800E53E0_pad.state.s.left == PAD_LEFT_IDLE) {
                 if (D_800E53E0_pad.held & PAD_L3) {
                     t = 0x300;
                 } else if (D_800E53E0_pad.held & (PAD_R2 | PAD_R1)) {
@@ -843,7 +844,7 @@ void Player_Update_800607E0(void) {
             D_800EC2A0_player.animFrame++;
             break;
         case 3:
-            if (D_800E53E0_pad.state.s.left != 0) {
+            if (D_800E53E0_pad.state.s.left != PAD_LEFT_IDLE) {
                 if (D_800E53E0_pad.leftFwd > 0) {
                     D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx * sc->leftMag / 8;
                     D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz * sc->leftMag / 8;
@@ -904,7 +905,7 @@ void Player_Update_800607E0(void) {
             D_800EC2A0_player.animFrame++;
             break;
         case 11:
-            if (D_800E53E0_pad.state.s.left != 0) {
+            if (D_800E53E0_pad.state.s.left != PAD_LEFT_IDLE) {
                 D_800EC2A0_player.velX = D_800EC2A0_player.dir.vx * sc->leftMag / 8;
                 D_800EC2A0_player.velZ = D_800EC2A0_player.dir.vz * sc->leftMag / 8;
             } else {
@@ -2148,7 +2149,7 @@ int PlayerCond_NoMoveInput_80064F58(void)
     unsigned int result = 0;
     unsigned int flags;
 
-    if (scratch->leftState == 0) {
+    if (scratch->leftState == PAD_LEFT_IDLE) {
         flags = scratch->held;
         flags &= 0x20A;
         result = flags < 1;
@@ -2177,7 +2178,7 @@ s32 PlayerCond_StickBack_80064FBC(void) {
     ret = 0;
 
     if ((s16) D_1F800000_scratchpad.leftFwd < -0xB50) {
-        ret = D_1F800000_scratchpad.leftState != 0;
+        ret = D_1F800000_scratchpad.leftState != PAD_LEFT_IDLE;
     }
 
     return ret;
@@ -2226,7 +2227,7 @@ s32 PlayerCond_R3Held_80065108(void) {
     p = &D_1F800000_scratchpad;
     ret = 0;
 
-    if (p->rightState == 0) {
+    if (p->rightState == PAD_RIGHT_IDLE) {
         ret = ret < (p->held & PAD_R3);
     }
 
@@ -2320,7 +2321,7 @@ int PlayerCond_L3Held_80065274(void)
     PlayerScratch *scratch = &D_1F800000_scratchpad;
     unsigned int result = 0;
 
-    if (scratch->leftState == 0) {
+    if (scratch->leftState == PAD_LEFT_IDLE) {
         result = result < (scratch->held & PAD_L3);
     }
 
@@ -2558,7 +2559,7 @@ s32 PlayerCond_NeutralWhileMoving_800657F0(void) {
 
     ret = 0;
 
-    if (D_1F800000_scratchpad.leftState== 0) {
+    if (D_1F800000_scratchpad.leftState == PAD_LEFT_IDLE) {
         s32 dist;
 
         dist = (D_800EC2A0_player.moveX * D_800EC2A0_player.moveX) + (D_800EC2A0_player.moveZ * D_800EC2A0_player.moveZ);
@@ -2691,7 +2692,7 @@ s32 PlayerCond_L3Pressed_80065B48(void) {
     p = &D_1F800000_scratchpad;
     ret = 0;
 
-    if (D_1F800000_scratchpad.leftState== 0) {
+    if (D_1F800000_scratchpad.leftState == PAD_LEFT_IDLE) {
         ret = ret < (p->held & p->changed & PAD_L3);
     }
 

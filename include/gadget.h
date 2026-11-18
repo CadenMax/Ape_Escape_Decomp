@@ -185,6 +185,42 @@ typedef struct GadgetModel {
 #define SHOT_MACHINE_GUN 4
 #define SHOT_CANNON 5
 
+// Projectile.state, seen in Fossil Field room 0x01 on three Slingshot shots at a type 0x03 (Spike placed 900 from it
+// in x and turned to face it by hand before each, the Slingshot put in his hand by a RAM write, the right stick pulled
+// back 12 VSyncs and let go, cookies held at 5 by hand). Every shot used slot 0. Seen in RAM only: no shot made out
+// on screen.
+#define PROJECTILE_FREE 0               // unused (between the shots); from the code PROJECTILE_ENDED and _TIMED_OUT
+                                        // are freed the next update
+#define PROJECTILE_ENDED 1              // 2 VSyncs, then PROJECTILE_FREE: shots 1 and 3, after 56 and 52 VSyncs flying;
+                                        // the 0x03's life did not change (from the code a hit or a room surface ends
+                                        // it, and which one was not told apart)
+#define PROJECTILE_TIMED_OUT 2          // 2 VSyncs, then PROJECTILE_FREE: shot 2, on the row its life counter (29 at
+                                        // the first flying row, one less each update) reached 0, after 58 VSyncs
+#define PROJECTILE_FLYING 3             // from Projectile_Alloc: 56, 58 and 52 VSyncs
+
+// Projectile.flags, given by Projectile_Set_80084C18's caller (0 from Projectile_Alloc_80084B98); Projectiles_Move is
+// the only reader (from the code).
+#define PROJECTILE_MOTION_MASK 0xF      // the motion mode Projectiles_Move switches on (from the code)
+#define PROJECTILE_MOTION_GRAVITY 1     // motion mode 1: gravity is added to velY each update (from the code); only
+                                        // the enemy shots of kind 10 are given it (0x21 / 0x41, from the code)
+#define PROJECTILE_SURFACE_MASK 0x60    // the response to a room-surface contact: 0 steps back and ends; otherwise,
+                                        // when moving down, 0x20 turns velY to -7/8 of itself and any other value
+                                        // halves velX / velZ and turns velY to -1/2, then a velY above -gravity ends
+                                        // it (from the code)
+// One value of the surface response, from the code: Projectiles_Move_80084D64, its one reader, turns velY to -7/8 of
+// itself on a room-surface contact while moving down (x / z kept), where any other non-zero value halves velX / velZ
+// and turns velY to -1/2. Written with PROJECTILE_MOTION_GRAVITY by the enemy shots of kind 10 (param 0); param 1 gives
+// 0x40 there, which stays a number.
+#define PROJECTILE_SURFACE_BOUNCE 0x20
+#define PROJECTILE_FLAG_TRAIL 0x10      // set only by Projectile_SetTrail_80084C44; the trail strip is drawn while it
+                                        // is set (from the code). Seen in RAM in Fossil Field room 0x01 on a Slingshot
+                                        // shot (the Slingshot put in Spike's hand by a RAM write, his facing written by
+                                        // hand, the right stick held back 12 VSyncs and let go): flags read 0x10 from
+                                        // the shot's first row (PROJECTILE_FLYING for 6 VSyncs) on, and stayed 0x10
+                                        // after it was freed; no gravity, velY 0. An earlier stick hold made no shot
+                                        // (Spike's state 0x80, then 0x81 for 2 VSyncs, the second after the hold
+                                        // ended); never hurt.
+
 // A slingshot lock-on: D_800F5150_slingLockOns[3], 8 bytes each. Slingshot_UpdateLockOn_8007A38C adds the target
 // the aim ray finds (Slingshot_AddLockOn_8007A4EC) and draws a ring on each one (Slingshot_DrawLockOnRing_80085ED8);
 // PlayerShot_Fire_80085700 kind 3 fires one shot at each (the three rounds of one guided bullet: the game's help

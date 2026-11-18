@@ -47,11 +47,12 @@ typedef struct Scratch {
     u16 eyeToFocusZ;                    // see eyeToFocusX; eyeTargetZ = focusZ - eyeToFocusZ / 3
 } Scratch;
 
+// The part of Game (from 0x8000) PrimitiveBeach_AmbientSE_8013E0F4 reads, through a pointer it builds.
 typedef struct {
     u8 pad0[0x134];
-    u8 mode;
+    u8 transitionReq;                   // Game.transitionReq's low byte (TRANSITION_*)
     u8 pad135[0x12B];
-    s16 x;
+    s16 cameraEyeX;                     // Game.cameraEye.vx
 } Extra;
 
 // ---- Primitive Beach ------------------------------------------------------
@@ -553,8 +554,8 @@ s32 PrimitiveBeach_AmbientSE_8013E0F4(void) {
     Extra *extra;
 
     extra = (Extra *)(base + 0x8000);
-    if (extra->mode == 24 || D_800E69C8_camRadarView == 1) {
-        pos.vx = extra->x;
+    if (extra->transitionReq == TRANSITION_ARRIVAL || D_800E69C8_camRadarView == 1) {
+        pos.vx = extra->cameraEyeX;
     } else {
         pos.vx = D_800EC2C4_playerPosX;
     }

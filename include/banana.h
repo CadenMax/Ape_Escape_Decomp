@@ -39,8 +39,8 @@ typedef struct BananaVtableSlot {
 // The pad object (0x74 bytes, Banana_PadCreate_80101450): both controller ports through libpad, read once a frame by
 // Banana_PadUpdate_801018A8.
 typedef struct BananaPad {
-    s32 state[2];           // 0x00 per port: 0 none, 1 found (PadGetState 2), 2 stable (PadGetState 6), 3 main mode set
-                            //      (Banana_PadCheckPort_801015A4)
+    s32 state[2];           // 0x00 per port: BANANA_PAD_NONE, 1 found (PadGetState 2), BANANA_PAD_STABLE
+                            //      (PadGetState 6), 3 main mode set (Banana_PadCheckPort_801015A4)
     PadRecv rx[2];          // 0x08 PadInitDirect receive buffers, port 0 and 1
     u8 connected[2];        // 0x4C per port (Banana_PadSetConnected_8010180C)
     u8 actAlignPending[2];  // 0x4E 1 = PadSetActAlign still to be sent for this port
@@ -51,6 +51,14 @@ typedef struct BananaPad {
     BananaStick rightStick[2]; // 0x6C right stick per port (receive bytes 4/5)
     void *vtable;           // 0x70 C++ vtable pointer (D_80100010_padVtable)
 } BananaPad;
+
+// BananaPad.state, from the code: its one reader is Banana_PadCheckPort_801015A4. NONE: no pad seen on the port yet
+// (written at creation and when PadGetState reports PadStateDiscon); only a port read as NONE is moved on by
+// PadStateFindCTP1 (to 1) or PadStateStable (to STABLE), and on a disconnect a port not NONE is marked unconnected.
+// STABLE: read as "set the main mode now" (the port then goes to 3). 1 and 3 are only read as not NONE and stay
+// numbers.
+#define BANANA_PAD_NONE 0
+#define BANANA_PAD_STABLE 2
 
 // A pom-pom's move (0xE bytes, BananaDancer.arm[2]): Banana_DancerArmStart_80104410 starts it, Banana_DancerArmUpdate_801046C4
 // steps it each frame, as a linear move (state 1, Banana_DancerArmMove_80104F30) or a turn (state 2,

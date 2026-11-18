@@ -68,10 +68,19 @@ typedef union PadSample {
 typedef union PadStickState {
     s32 any;                // both at once
     struct {
-        u16 left;           // 0x178 left stick: 0 idle, 2 / 4 / 8 by leftMag
-        u16 right;          // 0x17A right stick: 0 idle, 4 / 8 flick, 0x80 held, 0x10 / 0x20 spinning
+        u16 left;           // 0x178 left stick: PAD_LEFT_IDLE, 2 / 4 / 8 by leftMag
+        u16 right;          // 0x17A right stick: PAD_RIGHT_IDLE, 4 / 8 flick, 0x80 held, 0x10 / 0x20 spinning
     } s;
 } PadStickState;
+
+// The idle stick classes, from the code. Pad_Update_80013254 writes left 0 while leftMag is 0 (inside the dead
+// zone), and right 0 until the stick reaches full deflection (rightMag 125) and again once a held stick drops under
+// |x| + |y| 70; both also for a class it does not know. Every reader takes 0 as no input from that stick: the
+// PlayerCond tests (the player's scratchpad copies, which Player_Update_800607E0 also sets to 0 while the pad is
+// masked), the player's own state code, and the gadget and Radar tests of the right stick. 2 / 4 / 8 and the right
+// stick's 4 / 8 / 0x10 / 0x20 / 0x80 stay numbers.
+#define PAD_LEFT_IDLE 0
+#define PAD_RIGHT_IDLE 0
 
 typedef struct Pad {
     PadSample samples[40];  // 0x000 ring of stick samples, newest at [head]

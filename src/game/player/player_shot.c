@@ -38,7 +38,7 @@ typedef struct {
 // A shot's projectile: the fields of a D_800F5440_projectiles slot (projectile.c's Projectile, 0x34
 // bytes) that this file touches.
 typedef struct ShotProjectile {
-    u8 state;                           // 0x00 projectile state: 0 free, 3 flying, 1 ended by Projectile_End, 2 timed out (life 0); 1 and 2 are freed the next frame
+    u8 state;                           // 0x00 Projectile.state, PROJECTILE_* (include/gadget.h)
     u8 pad1[2];
     u8 unk3;
     u8 pad4[4];
@@ -296,7 +296,7 @@ void PlayerShots_Update_800857CC(void) {
                 e->kind = 0;
                 break;
             case 1:
-                if (e->proj->state == 2) {
+                if (e->proj->state == PROJECTILE_TIMED_OUT) {
                     e->kind = 0;
                     break;
                 }

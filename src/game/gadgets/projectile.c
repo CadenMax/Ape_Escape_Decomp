@@ -17,8 +17,8 @@ extern void VectorNormalSS(void *, void *);
 
 // A projectile: D_800F5440_projectiles[32], 0x34 bytes each.
 typedef struct Projectile {
-    u8 state;                           // PROJECTILE_*
-    u8 flags;                           // PROJECTILE_MOTION_MASK / _SURFACE_MASK / _FLAG_TRAIL (below)
+    u8 state;                           // PROJECTILE_* (include/gadget.h)
+    u8 flags;                           // PROJECTILE_MOTION_MASK / _SURFACE_MASK / _FLAG_TRAIL (include/gadget.h)
     u8 life;                            // frames left; 0 ends the projectile with reason 2
     u8 unk3;
     void (*onEnd)(struct Projectile *, s32); // end callback (p, reason): 0 hit (contact 6 or 0xB), 1 room surface (contact 0xA, written by Collision_UpdateAttack after Collision_QuerySurface), 2 life ran out
@@ -42,37 +42,6 @@ typedef struct Projectile {
     s16 radius;                         // collision radius (0x40 by default)
     s16 endEffect;                      // Effect_Spawn id at pos when the projectile ends with reason 0 or 1 (Projectile_HitEffect; Projectile_SetHitEffect's first argument)
 } Projectile;
-
-// Projectile.state, seen in Fossil Field room 0x01 on three Slingshot shots at a type 0x03 (Spike placed 900 from it
-// in x and turned to face it by hand before each, the Slingshot put in his hand by a RAM write, the right stick pulled
-// back 12 VSyncs and let go, cookies held at 5 by hand). Every shot used slot 0. Seen in RAM only: no shot made out
-// on screen.
-#define PROJECTILE_FREE 0               // unused (between the shots); from the code PROJECTILE_ENDED and _TIMED_OUT
-                                        // are freed the next update
-#define PROJECTILE_ENDED 1              // 2 VSyncs, then PROJECTILE_FREE: shots 1 and 3, after 56 and 52 VSyncs flying;
-                                        // the 0x03's life did not change (from the code a hit or a room surface ends
-                                        // it, and which one was not told apart)
-#define PROJECTILE_TIMED_OUT 2          // 2 VSyncs, then PROJECTILE_FREE: shot 2, on the row its life counter (29 at
-                                        // the first flying row, one less each update) reached 0, after 58 VSyncs
-#define PROJECTILE_FLYING 3             // from Projectile_Alloc: 56, 58 and 52 VSyncs
-
-// Projectile.flags, given by Projectile_Set_80084C18's caller (0 from Projectile_Alloc_80084B98); Projectiles_Move is
-// the only reader (from the code).
-#define PROJECTILE_MOTION_MASK 0xF      // the motion mode Projectiles_Move switches on (from the code)
-#define PROJECTILE_MOTION_GRAVITY 1     // motion mode 1: gravity is added to velY each update (from the code); only
-                                        // the enemy shots of kind 10 are given it (0x21 / 0x41, from the code)
-#define PROJECTILE_SURFACE_MASK 0x60    // the response to a room-surface contact: 0 steps back and ends; otherwise,
-                                        // when moving down, 0x20 turns velY to -7/8 of itself and any other value
-                                        // halves velX / velZ and turns velY to -1/2, then a velY above -gravity ends
-                                        // it (from the code)
-#define PROJECTILE_FLAG_TRAIL 0x10      // set only by Projectile_SetTrail_80084C44; the trail strip is drawn while it
-                                        // is set (from the code). Seen in RAM in Fossil Field room 0x01 on a Slingshot
-                                        // shot (the Slingshot put in Spike's hand by a RAM write, his facing written by
-                                        // hand, the right stick held back 12 VSyncs and let go): flags read 0x10 from
-                                        // the shot's first row (PROJECTILE_FLYING for 6 VSyncs) on, and stayed 0x10
-                                        // after it was freed; no gravity, velY 0. An earlier stick hold made no shot
-                                        // (Spike's state 0x80, then 0x81 for 2 VSyncs, the second after the hold
-                                        // ended); never hurt.
 
 // A trail style: D_800B2A10_trailStyles[], 3 bytes each (Projectile_SetTrail_80084C44).
 typedef struct TrailStyle {
@@ -242,7 +211,7 @@ void Projectiles_Move_80084D64(void) {
                 }
 
                 if (p->velY > 0) {
-                    if (mode == 0x20) {
+                    if (mode == PROJECTILE_SURFACE_BOUNCE) {
                         p->velY = p->velY * -7 / 8;
                     } else {
                         p->velY = -p->velY / 2;

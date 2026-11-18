@@ -259,7 +259,7 @@ s32 Ski_Main_801200C0(void) {
             D_801404FC_recordTimeHolders[i] = (rc->w[5] >> 12) & 7;
         }
 
-        D_8014040C_options |= s->flags & 0x8080;
+        D_8014040C_options |= s->flags & (SKI_OPTION_VIBRATION_2P | SKI_OPTION_EVERY_COURSE_WON_KEPT);
 
         for (i = 0; i < 3; i++) {
             if (D_801404D0_courseRanks[i] >= 9) {

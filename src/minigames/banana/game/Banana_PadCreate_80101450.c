@@ -16,12 +16,12 @@ BananaPad *Banana_PadCreate_80101450(BananaPad *obj) {
     r->motorTimer[1][0] = 0;
     r->motorTimer[0][1] = 0;
     r->motorTimer[0][0] = 0;
-    r->state[0] = 0;
+    r->state[0] = BANANA_PAD_NONE;
 
     if (r) {
-        r->state[1] = 0;
+        r->state[1] = BANANA_PAD_NONE;
     } else {
-        r->state[1] = 0;
+        r->state[1] = BANANA_PAD_NONE;
     }
 
     return r;
