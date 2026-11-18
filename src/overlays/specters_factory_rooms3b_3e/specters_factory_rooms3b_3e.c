@@ -841,7 +841,7 @@ void ZakoAI_Type3F_Explode_8013EADC(Zako *z) {
     Effect_SpawnChunks_80070310(&pos, &D_80141AF8_explodeChunks[1]);
     Obj_PlaySE_80055424(z, 0x4D);
     Effect_Explosion_8006B450(z->posX, z->posY, z->posZ);
-    z->state = 0x15;
+    z->state = ZAKO_T3F_STATE_EXPLODED;
     z->size = 0;
     z->status = 1;
     Obj_Countdown_800558AC(z, 0x3C);
@@ -1048,7 +1048,7 @@ void ZakoAI_Type3F_DamagePuffs_8013F240(Zako *z, s32 behind) {
 void ZakoAI_Type3F_DamageEffect_8013F3A4(Zako *z) {
     u8 life;
 
-    if ((z->state != 0x15) && (D_800EC410_game.frame & 1)) {
+    if ((z->state != ZAKO_T3F_STATE_EXPLODED) && (D_800EC410_game.frame & 1)) {
         life = z->life;
         if (life < 5U) {
             ZakoAI_Type3F_DamageEffect7_8013F058(z, 1);
@@ -1092,7 +1092,7 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
         return;
     }
 
-    if (z->state == 6) {
+    if (z->state == ZAKO_T3F_STATE_HIT_TAKEOFF) {
         return;
     }
 
@@ -1106,7 +1106,7 @@ void ZakoAI_Type3F_CheckHit_8013F4B4(Zako *z) {
         ZakoAI_Type3F_StopLoopSE_8013E8C4(z);
 
         if (z->life != 0) {
-            z->state = 0x14;
+            z->state = ZAKO_T3F_STATE_HIT;
             z->anim = z->hitAnim;
             z->animFrame = z->animTable[z->anim].start;
             z->prevAnim = z->anim;
@@ -1482,27 +1482,27 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             }
         }
         break;
-    case 20:
+    case ZAKO_T3F_STATE_HIT:
         Zako_SetTypeModel_80052058(a, 0x3F);
         ZakoAI_Type3F_StartJump_8013EB94(a, 5);
-        a->state = 6;
+        a->state = ZAKO_T3F_STATE_HIT_TAKEOFF;
         a->contact = 0;
         break;
-    case 6:
+    case ZAKO_T3F_STATE_HIT_TAKEOFF:
         if (a->animTable[a->anim].end - 5 < a->animFrame) {
             a->posY += a->velY;
             a->velY += 5;
         }
 
         if (a->animFrame >= a->animTable[a->anim].end) {
-            a->state = 7;
+            a->state = ZAKO_T3F_STATE_HIT_LEAP_HOME;
             a->anim = 4;
             a->animFrame = a->animTable[4].start;
             Obj_PlaySE_80055424(a, 0x8D);
             a->radius = 1;
         }
         break;
-    case 7:
+    case ZAKO_T3F_STATE_HIT_LEAP_HOME:
         Zako_WalkToXZ_80055AC0(a, a->homeX, a->homeZ, 0x1E);
         Obj_ApplyVelocity_80055510(a);
         a->velY += 5;
@@ -1642,7 +1642,7 @@ void ZakoAI_Type3F_Update_8013FB34(Zako *a) {
             ZakoAI_Type3F_Explode_8013EADC(a);
         }
         break;
-    case 21:
+    case ZAKO_T3F_STATE_EXPLODED:
         ZakoAI_Type3F_UpdateDebris_8013E674(a);
 
         if (Obj_Countdown_800558AC(a, -1) == 0) {

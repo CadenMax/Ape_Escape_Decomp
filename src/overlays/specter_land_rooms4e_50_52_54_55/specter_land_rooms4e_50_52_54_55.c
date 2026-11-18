@@ -2322,7 +2322,7 @@ s32 Mechanism_AppearOnTriggerInit_80141A6C(Mechanism *self) {
     if (idx >= 0) {
         trig = D_800EC410_game.mechanisms + idx;
         st = trig->state;
-        if (st == 1) {
+        if (st == TOUCHSWITCH_HIT) {
             mdl = obj->model;
             if (mdl >= 0) {
                 D_800B4E24_roomModels[mdl].areaMask = 0xFFFF;
@@ -2358,7 +2358,7 @@ s32 Mechanism_AppearOnTriggerUpdate_80141B4C(Mechanism *self) {
         if (idx >= 0) {
             slot = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + idx * 24);
             st = slot->state;
-            if (st == 1) {
+            if (st == TOUCHSWITCH_HIT) {
                 mdl = obj->model;
                 if (mdl >= 0) {
                     D_800B4E24_roomModels[mdl].areaMask = 0xFFFF;
@@ -2494,7 +2494,7 @@ s32 Mechanism_RunOnTriggerInit_80141FCC(Mechanism *self) {
     obj = D_800EC410_game.roomObjs + self->roomObj;
     e = D_800EC410_game.mechanisms + self->unk8;
     state = e->state;
-    if (state == 1) {
+    if (state == TOUCHSWITCH_HIT) {
         self->state = state;
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     } else {
@@ -2520,7 +2520,7 @@ s32 Mechanism_RunOnTriggerUpdate_8014205C(Mechanism *self) {
     case RUNONTRIGGER_WAIT:
         e = &D_800EC410_game.mechanisms[self->unk8];
         state = e->state;
-        if (state == 1) {
+        if (state == TOUCHSWITCH_HIT) {
             self->state = state;
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             // Called through a cast where the bytes need it: calls that pass 2 arguments; calls that pass 3 arguments.
@@ -2623,7 +2623,7 @@ s32 Mechanism_BarrierFlagInit_801423C8(Mechanism *self) {
 
     e = (Mechanism *)((u32)D_800EC410_game.mechanisms + self->unk8 * sizeof(Mechanism));
     st = e->state;
-    if (st == 1) {
+    if (st == TOUCHSWITCH_HIT) {
         self->state = st;
         D_800AFB02_barrierFlag = st;
     } else {
@@ -2643,7 +2643,7 @@ s32 Mechanism_BarrierFlagUpdate_80142424(Mechanism *self) {
     if (p->state == BARRIERFLAG_WAIT) {
         e = D_800EC410_game.mechanisms + p->unk8;
         st = e->state;
-        if (st == 1) {
+        if (st == TOUCHSWITCH_HIT) {
             p->state = st;
             D_800AFB02_barrierFlag = st;
         }
@@ -2756,7 +2756,7 @@ s32 Mechanism_PoweredRideInit_8014281C(Mechanism *self) {
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e = &D_800EC410_game.mechanisms[self->unk8];
     state = e->state;
-    if (state == 1) {
+    if (state == TOUCHSWITCH_HIT) {
         self->state = POWEREDRIDE_READY;
         D_800AFB04_poweredRideFlag = state;
         e = &D_800EC410_game.mechanisms[self->unk10];
@@ -2794,7 +2794,7 @@ s32 Mechanism_PoweredRideUpdate_80142908(Mechanism *self) {
     case POWEREDRIDE_OFF:
         e = &D_800EC410_game.mechanisms[self->unk8];
         state = e->state;
-        if (state == 1) {
+        if (state == TOUCHSWITCH_HIT) {
             self->state = state;
             self->unk6 = 0;
             D_800AFB04_poweredRideFlag = state;
@@ -3042,7 +3042,7 @@ s32 Mechanism_ZapBarrierInit_801430B0(Mechanism *self) {
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
     e = &D_800EC410_game.mechanisms[self->unk8];
-    if (e->state == 1) {
+    if (e->state == TOUCHSWITCH_HIT) {
         self->state = ZAPBARRIER_OFF;
     } else {
         self->state = ZAPBARRIER_ON;
@@ -3071,7 +3071,7 @@ s32 Mechanism_ZapBarrierUpdate_80143158(Mechanism *p) {
     switch (p->state) {
     case ZAPBARRIER_ON:
         u = &D_800EC410_game.mechanisms[p->unk8];
-        if (u->state == 1) {
+        if (u->state == TOUCHSWITCH_HIT) {
             p->state = ZAPBARRIER_FADE;
             p->unk6 = 0;
             EventCam_Start_8004D3BC(0);
@@ -3147,7 +3147,7 @@ s32 Mechanism_Room55SwapModelInit_80143600(Mechanism *self) {
     Mechanism *e;
 
     e = &D_800EC410_game.mechanisms[self->unk8];
-    if (e->state == 1 || Save_ProgressByte_8009648C(0xD) == SAVE_PROGRESS_DONE) {
+    if (e->state == TOUCHSWITCH_HIT || Save_ProgressByte_8009648C(0xD) == SAVE_PROGRESS_DONE) {
         self->state = ROOM55SWAPMODEL_DONE;
         RoomModel_BindFromTable_80015CE8((*(u8 **)&D_800B4E24_roomModels) + (self->unkC << 5), self->unkE);
     } else {
@@ -3174,7 +3174,7 @@ s32 Mechanism_Room55SwapModelUpdate_8014369C(Mechanism *self) {
     case ROOM55SWAPMODEL_WAIT:
         e = D_800EC410_game.mechanisms + self->unk8;
         trig = e->state;
-        if (trig == 1) {
+        if (trig == TOUCHSWITCH_HIT) {
             self->state = trig;
             self->unk6 = 0x12C;
             // Called through a cast where the bytes need it: calls that pass 2 arguments.
@@ -3215,7 +3215,7 @@ s32 Mechanism_ModelOnTriggerInit_801437B4(Mechanism *self, s32 unused, RoomObj *
     }
 
     e = D_800EC410_game.mechanisms + self->unk8;
-    if ((e->state == 1) || (D_800AFB04_poweredRideFlag == 1)) {
+    if ((e->state == TOUCHSWITCH_HIT) || (D_800AFB04_poweredRideFlag == 1)) {
         mode = self->unkA;
         self->state = MODELONTRIGGER_APPLIED;
 
@@ -3256,7 +3256,7 @@ s32 Mechanism_ModelOnTriggerUpdate_801438E8(Mechanism *self, s32 unused, RoomObj
 
     if (self->state == MODELONTRIGGER_WAIT) {
         e = &D_800EC410_game.mechanisms[self->unk8];
-        if ((e->state == 1) || (D_800AFB04_poweredRideFlag == 1)) {
+        if ((e->state == TOUCHSWITCH_HIT) || (D_800AFB04_poweredRideFlag == 1)) {
             mode = self->unkA;
             self->state = MODELONTRIGGER_APPLIED;
 
@@ -3370,7 +3370,7 @@ s32 Mechanism_EventCamOnTriggerInit_80143CB8(Mechanism *self) {
 
     e = D_800EC410_game.mechanisms + self->unk8;
     state = e->state;
-    if (state == 1) {
+    if (state == TOUCHSWITCH_HIT) {
         self->state = state;
     } else {
         self->state = EVENTCAMONTRIGGER_WAIT;
@@ -3387,7 +3387,7 @@ s32 Mechanism_EventCamOnTriggerUpdate_80143D08(Mechanism *self) {
     if (self->state == EVENTCAMONTRIGGER_WAIT) {
         e = D_800EC410_game.mechanisms;
         e += self->unk8;
-        if (e->state == 1) {
+        if (e->state == TOUCHSWITCH_HIT) {
             self->state = EVENTCAMONTRIGGER_STARTED;
             // Called through a cast where the bytes need it: calls that pass 2 arguments; calls that pass 3 arguments.
             ((void (*)(s32, Mechanism *))EventCam_Start_8004D3BC)(0, self);
@@ -3415,7 +3415,7 @@ s32 Mechanism_FinishOnTriggerUpdate_80143D94(Mechanism *self) {
 
     if (actor->state == FINISHONTRIGGER_WAIT) {
         e = D_800EC410_game.mechanisms + actor->unkC;
-        if (e->state == 1) {
+        if (e->state == TOUCHSWITCH_HIT) {
             actor->state = FINISHONTRIGGER_DONE;
         }
     }

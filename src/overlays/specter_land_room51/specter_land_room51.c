@@ -909,12 +909,12 @@ void ZakoAI_Type6C_Update_8013EDBC(Zako *z) {
         ZakoAI_Type6C_Shoot_8013E994(z);
 
         if ((Obj_Countdown_800558AC)(z, -1) == 0 && z->animFrame >= z->animTable[z->anim].end) {
-            z->state = 5;
+            z->state = ZAKO_T6C_STATE_CHOOSE_MOVE;
             z->anim = 3;
             z->animFrame = z->animTable[z->anim].start;
         }
         break;
-    case 5:
+    case ZAKO_T6C_STATE_CHOOSE_MOVE:
         ZakoAI_Type6C_Hover_8013E948(z);
         ZakoAI_Type6C_Emitters_8013E2B0(z, 1);
         Zako_TurnToPlayer_8005698C(z);

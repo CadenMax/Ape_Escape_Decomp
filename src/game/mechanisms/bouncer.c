@@ -167,7 +167,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
         if (e->unkC > 0) {
             e->state = BOUNCER_TOUCHED;
         } else {
-            e->state = 2;
+            e->state = BOUNCER_SIDE_BUMP;
         }
 
         if (D_800EC410_game.room == ROOM_WORMHL2) {
@@ -215,7 +215,7 @@ s32 Bouncer_Update_80093A6C(Mechanism *e) {
             Matrix_FromScale_800147F0((unsigned short *)&v, (unsigned short *)D_800B4E24_roomModels[obj->model].rotOrMtx);
         }
         break;
-    case 2:
+    case BOUNCER_SIDE_BUMP:
         v.vx = 0x1000;
         v.vy = 0x1000;
         v.vz = 0x1000;

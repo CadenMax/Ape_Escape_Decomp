@@ -987,7 +987,7 @@ void ZakoAI_Type2C_70_Init_8013F1D0(Zako *z) {
     } else {
         z->life = 4;
         z->size = 0;
-        z->state = 6;
+        z->state = ZAKO_T2C_70_STATE_WAIT_PARENT_RAISED;
         z->posY = z->homeY - 0xC30;
     }
 
@@ -1054,7 +1054,7 @@ void ZakoAI_Type2C_70_Update_8013F2CC(Zako *a) {
         else a->posY+=a->velY;
         break;
     case ZAKO_T2C_70_STATE_DROP_WAIT:
-        if(D_80143898_childrenCleared) a->state=6;
+        if(D_80143898_childrenCleared) a->state=ZAKO_T2C_70_STATE_WAIT_PARENT_RAISED;
         else if(a->scaleX) a->scaleX--;
         else {
             D_8014389C_childrenAway--;
@@ -1066,7 +1066,7 @@ void ZakoAI_Type2C_70_Update_8013F2CC(Zako *a) {
             ZakoAI_Type2C_70_RandomizeFacing_8013F010(a);
         }
         break;
-    case 6:
+    case ZAKO_T2C_70_STATE_WAIT_PARENT_RAISED:
         if(!D_80143898_childrenCleared) {
             a->state=ZAKO_T2C_70_STATE_DROP_WAIT;
             a->scaleX=(((D_800AE9D0_rand1=D_800AE9D0_rand1*5+1)>>8)*60)/255;
@@ -2096,7 +2096,7 @@ s32 Mechanism_Room18TriggerCamInit_80141BE4(Mechanism *self) {
     self->unk6 = 0;
     target = D_800EC410_game.mechanisms + self->unk8;
     state = target->state;
-    if (state == 1) {
+    if (state == TOUCHSWITCH_HIT) {
         self->state = state;
     } else {
         self->state = ROOM18TRIGGERCAM_WAIT;
@@ -2128,7 +2128,7 @@ s32 Mechanism_Room18TriggerCamUpdate_80141C38(Mechanism *p) {
             if (st == 0) {
                 e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + idx * 24);
                 tmp = e->state;
-                if (tmp == 1) {
+                if (tmp == TOUCHSWITCH_HIT) {
                     p->state = tmp;
                     EventCam_Start_8004D3BC(p->unkA - 1);
                     D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS);
@@ -2162,7 +2162,7 @@ s32 Mechanism_GeneratorTriggerUpdate_80141D38(Mechanism *obj) {
     if (obj->state == 0) {
         Mechanism *entry = ctx->entries + obj->unk8;
         s32 state = entry->state;
-        if (state == 1) {
+        if (state == TOUCHSWITCH_HIT) {
             Zako_TriggerGenerator_80052D0C(1);
             obj->state = state;
         }

@@ -2548,7 +2548,7 @@ s32 Mechanism_SlidePairUpdate_8014296C(Mechanism *p) {
     case SLIDEPAIR_WAIT:
         sb = &D_800EC410_game.mechanisms[p->unk8];
         state = sb->state;
-        if (state == 1) {
+        if (state == TOUCHSWITCH_HIT) {
             p->state = state;
             p->unk6 = 0;
             p->unk14 = Sound_PlayLooped_800879B8(0, 0x7F);
@@ -2737,7 +2737,7 @@ s32 Mechanism_SlideZUpdate_80143068(Mechanism *self) {
             if (phase == 0) {
                 trigger = &D_800EC410_game.mechanisms[self->unk8];
                 state = trigger->state;
-                if (state == 1) {
+                if (state == TOUCHSWITCH_HIT) {
                     self->state = state;
                     self->unk6 = 0;
                     D_800AFB00_slideZFlag = state;
@@ -2851,7 +2851,7 @@ s32 Mechanism_EventSeqUpdate_80143344(Mechanism *self) {
         case EVENTSEQ_WAIT:
             sub = &D_800EC410_game.mechanisms[self->unk8];
             state = sub->state;
-            if (state == 1) {
+            if (state == TOUCHSWITCH_HIT) {
                 EventCam_Start_8004D3BC(0);
                 D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
                 D_800EC2F8_playerFloorObj = -1;
@@ -3388,7 +3388,7 @@ s32 Mechanism_GrowInInit_80144438(Mechanism *self) {
 
     obj = &D_800EC410_game.roomObjs[self->roomObj];
     trigger = &D_800EC410_game.mechanisms[self->unk8];
-    if (trigger->state == 1) {
+    if (trigger->state == TOUCHSWITCH_HIT) {
         self->state = GROWIN_DONE;
     } else {
         model = obj->model;
@@ -3428,7 +3428,7 @@ s32 Mechanism_GrowInUpdate_801444E4(Mechanism *self) {
         if (state < 2) {
             if (state == 0) {
                 trigger = &D_800EC410_game.mechanisms[self->unk8];
-                if (trigger->state == 1) {
+                if (trigger->state == TOUCHSWITCH_HIT) {
                     self->state = GROWIN_GROW;
                     self->unk6 = 0;
                     model = obj->model;

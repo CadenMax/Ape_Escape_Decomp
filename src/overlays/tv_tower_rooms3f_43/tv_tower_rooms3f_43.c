@@ -321,7 +321,7 @@ s32 Mechanism_SinkAndHideInit_8013D19C(Mechanism *g) {
 
     g->unk6 = 0;
     e = &D_800EC410_game.mechanisms[g->unk8];
-    if (e->state == 0) {
+    if (e->state == TOUCHSWITCH_UNHIT) {
         g->state = SINKANDHIDE_WAIT;
     } else {
         g->state = SINKANDHIDE_HIDDEN;
@@ -354,7 +354,7 @@ s32 Mechanism_SinkAndHideUpdate_8013D210(Mechanism *actor) {
         if (state < 2) {
             if (state == 0) {
                 next = entry->state;
-                if (next == 1) {
+                if (next == TOUCHSWITCH_HIT) {
                     actor->state = next;
                     actor->unk6 = 0;
                     actor->unkA = D_800B4E24_roomModels[actor->unkC].posY;
@@ -388,7 +388,7 @@ s32 Mechanism_ModelSwapInit_8013D31C(Mechanism *g) {
 
     g->unk6 = 0;
     e = &D_800EC410_game.mechanisms[g->unk8];
-    if (e->state == 0) {
+    if (e->state == TOUCHSWITCH_UNHIT) {
         g->state = MODELSWAP_WAIT;
     } else {
         idx = g->unkC;
@@ -417,7 +417,7 @@ s32 Mechanism_ModelSwapUpdate_8013D3C4(Mechanism *g) {
 
     if (g->state == MODELSWAP_WAIT) {
         state = entry->state;
-        if (state == 1) {
+        if (state == TOUCHSWITCH_HIT) {
             g->state = state;
             idx = g->unkC;
             if (idx >= 0) {
@@ -446,7 +446,7 @@ int Mechanism_StopOnTriggerInit_8013D46C(MechanismList *task)
     entry = &D_800EC410_game.mechanisms[task->list[0]];
     object += task->roomObj;
 
-    if (entry->state == 0) {
+    if (entry->state == TOUCHSWITCH_UNHIT) {
         task->state = STOPONTRIGGER_WAIT;
     } else {
         task->state = STOPONTRIGGER_STOPPED;
@@ -471,7 +471,7 @@ int Mechanism_StopOnTriggerUpdate_8013D548(MechanismList *task)
     Mechanism *entry = &D_800EC410_game.mechanisms[task->list[0]];
     int i;
 
-    if (task->state == STOPONTRIGGER_WAIT && entry->state == 1) {
+    if (task->state == STOPONTRIGGER_WAIT && entry->state == TOUCHSWITCH_HIT) {
         task->state = STOPONTRIGGER_STOPPED;
         object->kind &= 0xFF;
 
@@ -634,7 +634,7 @@ s32 Mechanism_TriggerCamSEInit_8013DBF0(Mechanism *g) {
     if (g->unk14 == 0) {
         e = &D_800EC410_game.mechanisms[g->unk8];
         state = e->state;
-        if (state == 1) {
+        if (state == TOUCHSWITCH_HIT) {
             g->state = state;
         } else {
             g->state = TRIGGERCAMSE_WAIT;
@@ -666,7 +666,7 @@ s32 Mechanism_TriggerCamSEUpdate_8013DC5C(Mechanism *g) {
         e = D_800EC410_game.mechanisms;
         e += slot;
         state = e->state;
-        if (state == 1) {
+        if (state == TOUCHSWITCH_HIT) {
             g->unk12 = Sound_PlayLooped_800879B8(0, 0xB9);
             EventCam_Start_8004D3BC(g->unkC - 1);
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
@@ -773,7 +773,7 @@ s32 Mechanism_SignalMoverInit_8013DF6C(Mechanism *g) {
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     e = &D_800EC410_game.mechanisms[g->unk8];
-    if (e->state == 2) {
+    if (e->state == CAMZONESPERSISTENT_DONE) {
         g->state = SIGNALMOVER_MOVE;
         obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
     } else {
@@ -801,7 +801,7 @@ s32 Mechanism_SignalMoverUpdate_8013E004(Mechanism *g) {
     case SIGNALMOVER_WAIT:
         e = &D_800EC410_game.mechanisms[g->unk8];
         state = e->state;
-        if (state == 2) {
+        if (state == CAMZONESPERSISTENT_DONE) {
             g->state = SIGNALMOVER_MOVE;
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_RUN;
             EventCam_Start_8004D3BC(2);
@@ -836,7 +836,7 @@ s32 Mechanism_AppearOnSignalInit_8013E120(Mechanism *g) {
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     ent = &D_800EC410_game.mechanisms[g->unk8];
-    if (ent->state != 0) {
+    if (ent->state != CAMZONESPERSISTENT_WAIT) {
         g->state = APPEARONSIGNAL_DONE;
 
         if (obj->flags & ROOMOBJ_FLAG_NO_COLLISION) {
@@ -873,7 +873,7 @@ s32 Mechanism_AppearOnSignalUpdate_8013E20C(Mechanism *g) {
 
     if (g->state == APPEARONSIGNAL_WAIT) {
         e = D_800EC410_game.mechanisms + g->unk8;
-        if (e->state != 0) {
+        if (e->state != CAMZONESPERSISTENT_WAIT) {
             g->state = APPEARONSIGNAL_DONE;
             idx = obj->model;
             obj->flags = obj->flags & ~ROOMOBJ_FLAG_NO_COLLISION;
@@ -897,7 +897,7 @@ s32 Mechanism_SpinEaseInit_8013E2A8(Mechanism *g) {
     Mechanism *e = &D_800EC410_game.mechanisms[g->unk8];
     RoomObj *obj;
 
-    if (e->state != 0) {
+    if (e->state != BREAKABLE_INTACT) {
         g->state = SPINEASE_DONE;
         obj = &D_800EC410_game.roomObjs[g->roomObj];
         obj->unk2A = g->unkA;
@@ -932,7 +932,7 @@ s32 Mechanism_SpinEaseUpdate_8013E3A4(Mechanism *g) {
             if (g->state == SPINEASE_WAIT) {
                 slot = g->unk8;
                 e = D_800EC410_game.mechanisms + slot;
-                if (e->state != 0) {
+                if (e->state != BREAKABLE_INTACT) {
                     g->state = SPINEASE_EASE;
                     g->unk6 = 0;
                 }
@@ -973,7 +973,7 @@ int Mechanism_LinkValueOnSignalInit_8013E59C(Mechanism *task)
     RoomObj *object;
     LinkNode *link;
 
-    if (entry->state != 0) {
+    if (entry->state != BREAKABLE_INTACT) {
         task->state = LINKVALUEONSIGNAL_DONE;
         object = &D_800EC410_game.roomObjs[task->roomObj];
         if (object->link >= 0) {
@@ -1001,7 +1001,7 @@ int Mechanism_LinkValueOnSignalUpdate_8013E64C(Mechanism *task)
 
     if (task->state == LINKVALUEONSIGNAL_WAIT) {
         entry = &engine->entries[task->unk8];
-        if (entry->state != 0) {
+        if (entry->state != BREAKABLE_INTACT) {
             task->state = LINKVALUEONSIGNAL_DONE;
             object = &engine->objects[task->roomObj];
             if (object->link >= 0) {
@@ -1053,13 +1053,13 @@ s32 Mechanism_RideSinkUpdate_8013E774(Mechanism *g) {
         return 0;
     }
 
-    if (D_800EC410_game.mechanisms[18].state == 1) {
+    if (D_800EC410_game.mechanisms[18].state == SIGNALMOVER_MOVE) {
         return 0;
     }
 
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     e = &D_800EC410_game.mechanisms[g->unk16];
-    if (e->state == 1) {
+    if (e->state == FLOORSWITCH_PRESSED) {
         g->state = RIDESINK_SWITCH_RISE;
 
         if (D_80144630_liftLoopSE < 0) {
@@ -1170,7 +1170,7 @@ s32 Mechanism_PathAppearInit_8013EA44(Mechanism *g) {
     }
 
     e = &D_800EC410_game.mechanisms[slot];
-    if (e->state != 1) {
+    if (e->state != TOUCHSWITCH_HIT) {
         goto fail;
     }
 
@@ -1221,7 +1221,7 @@ s32 Mechanism_PathAppearUpdate_8013EB94(Mechanism *g) {
         if (g->unkA >= 0) {
             e = &D_800EC410_game.mechanisms[g->unkA];
             state = e->state;
-            if (state == 1) {
+            if (state == TOUCHSWITCH_HIT) {
                 g->state = state;
                 g->unk6 = 0;
             }
@@ -1337,7 +1337,7 @@ s32 Mechanism_EventCamOnTriggerInit_8013EF2C(Mechanism *g) {
 
     e = D_800EC410_game.mechanisms + g->unk8;
     state = e->state;
-    if (state == 1) {
+    if (state == TOUCHSWITCH_HIT) {
         g->state = state;
     } else {
         g->state = EVENTCAMONTRIGGER_WAIT;
@@ -1353,7 +1353,7 @@ s32 Mechanism_EventCamOnTriggerUpdate_8013EF7C(Mechanism *g) {
     if (g->state == EVENTCAMONTRIGGER_WAIT) {
         e = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + g->unk8 * sizeof(Mechanism));
         state = e->state;
-        if (state == 1) {
+        if (state == TOUCHSWITCH_HIT) {
             g->state = state;
             EventCam_Start_8004D3BC(3);
             g->unk6 = 0;

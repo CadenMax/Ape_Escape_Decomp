@@ -422,9 +422,14 @@ void ZakoAI_Type16_PlaceNearPlayer_8013DD94(Zako *z) {
     z->velX = 0;
 }
 
-// Type 0x16 state 4 (throwing): a contact of kind 6 (hit sphere, game-state.md collision types) sends it to state 3 with anim 7.
-// In the running game Spike bumping into it does not end the throw: Update skips this handler while the contact
-// is set, and the thrower stayed in state 4. What sets kind 6 here is unknown.
+// Type 0x16 in ZAKO_T16_STATE_THROW: a contact of kind 6 (CONTACT_ATTACK_LANDED) would send it to
+// ZAKO_T16_STATE_PLAY_ANIM with anim 7. From the code that test can only pass on an update where its life reads 0:
+// ZakoAI_Type16_CheckHit_8013E058 returns the contact kind itself for any kind but 0xB, so Update returns before its
+// switch whenever the kind is not 0, and this runs only with the kind 0. Seen in RAM in room 0x26 (Spike placed 600
+// from it in x at load, cookies held at 5, no input): its contact read kind 6 in four throws and it stayed in THROW;
+// through each of the four kind-6 spans before its third shot its countdown held, and after two later spans the
+// throw's end (to PLAY_ANIM, anim 7) came the row after the kind went 0. Spike was knocked down in four of the five
+// throws (what hit him not told apart).
 void ZakoAI_Type16_EndThrowOnContact_8013DE4C(Zako *z) {
     if ((z->contact >> 0x1C) == CONTACT_ATTACK_LANDED) {
         z->state = ZAKO_T16_STATE_PLAY_ANIM;
@@ -473,6 +478,8 @@ void ZakoAI_Type16_StepSE_8013E004(Zako *z) {
     }
 }
 
+// Returns 0 at life 0 and in ZAKO_T16_STATE_WAIT / _HURT. Otherwise, for any contact kind but 0xB it falls off its
+// end, and the compiled code returns the kind (contact >> 28) left in v0: 0 with no contact, else the kind.
 s32 ZakoAI_Type16_CheckHit_8013E058(Zako *z) {
     s32 shape;
 

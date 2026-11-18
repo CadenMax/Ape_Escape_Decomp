@@ -381,8 +381,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define DOOR_WAIT_MOVED 1               // at the moved end until triggered again (an open doorway on screen, and a stone
                                         // door part way down it in DOOR_RETURNING)
 // Bouncer_Update_80093A6C's Mechanism.state, seen with Spike placed on entries with unkC 0 / unk12 1 and with unkC 1 /
-// unk12 0. 2 (the side bump of an entry with unkC and unk12 both 0 or less, from the code) stays a number: no saved
-// scene has such an entry.
+// unk12 0. No saved scene has an entry with unkC and unk12 both 0 or less; BOUNCER_SIDE_BUMP was seen on room 0x32's
+// entry 0 (unkC 0) with its unk12 written 0 by hand at load.
 #define BOUNCER_IDLE 0                  // at load; between bounces for 2 VSyncs each time
 #define BOUNCER_LANDED 1                // unkC 0: from two VSyncs after Spike's floor became its room object, about 104
                                         // VSyncs per bounce, Spike rising about 1,050 each time (y grows downward)
@@ -391,6 +391,16 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // with him on the ground beside it, no floor object: his player state read 6 and,
                                         // with no input, he was pushed about 900 along x and back (from the code
                                         // Player_SetPush_80066F4C)
+#define BOUNCER_SIDE_BUMP 2             // unkC 0 or less and unk12 0 or less: Spike within its x/z reach and its height
+                                        // band, not standing on it. From the code the model squashed in x and z (not y)
+                                        // by unk8 * sin(unkA), unkA up 0x100 a game update, unk8 (0x300) halved at each
+                                        // turn, until unk8 is below 0x80, then BOUNCER_IDLE; and Spike pushed away
+                                        // (Player_SetPush_80066F4C). Seen in RAM with unk12 written 0 by hand at load
+                                        // and Spike placed in the air beside it, 600 from its centre in x, four times
+                                        // 250 VSyncs apart (no input, cookies held at 5): from 1 or 2 rows after the
+                                        // placement showed, 103 and 104 VSyncs each, unk8 768 -> 384 -> 192 -> 96; each
+                                        // time he was pushed (player state 0x06, 58 VSyncs, then 0x05 for 2) 1,702 in x
+                                        // and 64 in z and fell 1,100 to the floor (net from the placement; not hurt)
 // Mechanism_ProximityRiseUpdate_801423F8's Mechanism.state (Dexter's Island, bns.06B800), seen on room 0x1B entry 0
 // (its room object at z 2048) with Spike placed in front of it (z 1700), before it (z -1000) and past it (z 3500).
 // y grows downward; unk6 counts the rise, 64 each second VSync.
@@ -433,8 +443,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define SINKRISE_RAISED 3               // a raised step, 92 VSyncs each time
 // Mechanism_RideSinkInit_8013E704 / _Update_8013E774 (TV Tower, bns.082800, room 0x43 entry 1: the grated lift),
 // seen with Spike placed on it, off it, and on the floor switch that rides on it (entry 9, its unk16). y grows
-// downward. It stayed RIDESINK_IDLE with Spike on it while entry 18 read 1 (the handler returns at once then, from
-// the code).
+// downward. It stayed RIDESINK_IDLE with Spike on it while entry 18 (a SignalMover, from the load printout) read
+// SIGNALMOVER_MOVE (the handler returns at once then, from the code); the switch's 1 is FLOORSWITCH_PRESSED.
 #define RIDESINK_IDLE 0                 // at load, until first ridden
 #define RIDESINK_SWITCH_RISE 1          // from two VSyncs after the switch read 1: rises 16 per game update back to its
                                         // top, and stays 1 there while the switch is down
@@ -629,13 +639,22 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // (342 VSyncs), then held at 0 (170 VSyncs, until the switch was pressed again)
 // TouchSwitch_Init_80090450 / TouchSwitch_Update_800905E0 (main EXE), seen in Tranquil Temple room 0x27 (entry 0, sub-
 // type 0x2D, room object 11) with Stun Club swings at it (the club put in Spike's hand by a RAM write, Spike placed in
-// front of it and turned to face it), seen in RAM only there; and in The Great Wall room 0x2A (entry 1, sub-type
-// 0x2B, room object 21) in two runs set up the same way, 150 from it, where its red light turned green on the hit
-// (seen in game). Sub-types 0x2E-0x31 use 0 and 1 the same way and add 2, from the code; 2 stays a number.
+// front of it and turned to face it), seen in RAM only there; and in The Great Wall room 0x2A (entry 1, sub-type 0x2B,
+// room object 21) in two runs set up the same way, 150 from it, where its red light turned green on the hit (seen in
+// game). Sub-types 0x2E-0x31 use 0 and 1 the same way and add 2, from the code; 2 stays a number.
 #define TOUCHSWITCH_UNHIT 0             // until its room object's contact is set: five swings from 300 in front did not
                                         // set it, the first swing that ran from 150 did
 #define TOUCHSWITCH_HIT 1               // 2 VSyncs after the contact first read 0x24; from the code it then starts
                                         // entry unkC (-1 in this entry) and swaps its model
+// Stage handlers that watch a TouchSwitch entry test its state for these two values (from the code; which entry each
+// watches is from load printouts of the saved scene, the one room whose handler table lists the handler): Dexter's
+// Island room 0x18 (GeneratorTrigger, Room18TriggerCam: entry 2), TV Tower room 0x41 (ModelSwap, SinkAndHide,
+// StopOnTrigger, TriggerCamSE: entry 12) and room 0x43 (PathAppear: entry 6; EventCamOnTrigger: entry 7), Specter Land
+// room 0x50 (EventCamOnTrigger: entry 9), 0x52 (AppearOnTrigger: entry 24; PoweredRide, ModelOnTrigger: entry 31), 0x54
+// (BarrierFlag, ZapBarrier: entry 8) and 0x55 (RunOnTrigger: entry 0; Room55SwapModel, FinishOnTrigger: entry 1), and
+// Trick Castle rooms 0x2D (GrowIn: entry 7, read from RAM in a recorded run, not a load printout) and 0x31 (below).
+// Where a handler reads the switch's state into a local and then stores that local as its own state, the store keeps
+// the switch's 1 as its own 1.
 // Breakable_Init_80091438 / Breakable_Update_800914CC (main EXE), seen in Specter Land room 0x4B (entry 14, room object
 // 16; from the code any contact counts, one hit a mesh step, two meshes) with the Stun Club put in Spike's hand by a
 // RAM write, Spike placed 328 from its centre in z and 100 above the floor (he dropped to it; not hurt), turned to
@@ -994,8 +1013,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // entry each one names is from a load printout of the saved scene, the only room whose table lists them): the inits of
 // SlidePair, SlideZ and EventSeq test TouchSwitch entry 0 for TOUCHSWITCH_HIT, SpinRamp tests SlidePair entry 1 for
 // SLIDEPAIR_RAMP (update) and SLIDEPAIR_DONE (init), and EventSeq writes SPINSTART_START to entries 7 and 8 and
-// DOOR_MOVING to RiseOnActor entry 9 (type 101). The updates' own `== 1` tests on a local that is also written to
-// their own state keep the number.
+// DOOR_MOVING to RiseOnActor entry 9 (type 101). The updates' tests read the switch's state into a local, test it for
+// TOUCHSWITCH_HIT and then store that local as their own state (their own 1).
 // Mechanism_SpinStartInit_80143524 / _Update_80143534 (entries 7 and 8, room objects 23 and 24), started by EventSeq
 // above. Seen in RAM only.
 #define SPINSTART_IDLE 0                // until EventSeq set it to 1
