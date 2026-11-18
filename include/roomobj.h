@@ -470,7 +470,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // the code x >= -0xEFF, y < -0x5DC, z >= -0x13FF): his y went from -2003 on the placement's first row to -1710 (293
 // down; y grows down) and stayed there, player state 0x24 from 9 VSyncs after the placement showed; 1,903 VSyncs after
 // it his position read (-512, -1536, -2560) (the cutscene still in CUTSCENEREQ_PLAY), 0x24 for 2 more VSyncs, 0x25
-// for 19, then state 0 (standing) for 1,832, then player states 0x80 to 0x83 with no input for the last 414 VSyncs;
+// for 19, then state 0 (standing) for 1,832, then player states 0x80 to 0x83 with no input for the last 414 VSyncs,
+// the player mode 10 (PLAYER_MODE_IDLE_ANIM, the idle animation) on the same VSyncs;
 // CountCutscene's watched CaughtTrigger entry 4 read 3 (its threshold) at load, Spike left where the scene has him
 // (player state 0 throughout). Never hurt in either. 0-3 wait (from the code).
 #define ZONECUTSCENE_CUTSCENE 4         // from the row the placement showed, 1,934 VSyncs: cutscene 4 requested
@@ -1156,8 +1157,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_AppearOnTriggerInit_80141A6C / _Update_80141B4C (Specter Land, bns.0A3000), seen in room 0x52 (entries
 // 25-27, room objects 70-72, each watching TouchSwitch entry 24) with the Stun Club put in Spike's hand by hand at
 // load, his position held by hand in the air at the switch's y, 150 from it in -x from VSync 10 to 60 and in +x from
-// 70 to 120 (held in the air he was in 0x24 at times; between and after the holds he dropped), his facing written
-// toward it and the right stick held up 4 VSyncs at VSyncs 30 and 90 (the second swing hit it), then Spike placed
+// 70 to 120 (held in the air he was in 0x24 at times and in 0x25 for 22 VSyncs from VSync 27; between and after the
+// holds he dropped), his facing written toward it and the right stick held up 4 VSyncs at VSyncs 30 and 90 (the first
+// made no swing, the second swing hit it), then Spike placed
 // back at his load position by hand at VSync 125, where he landed hurt (0x4B for 128 VSyncs; what hurt him not told
 // apart); cookies held at 5. Seen in RAM only. 2 keeps its number: no write of 2 found (its case is empty).
 #define APPEARONTRIGGER_WAIT 0          // hidden (its model's areaMask 0, the object links only) until the switch read

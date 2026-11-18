@@ -1440,14 +1440,16 @@ extern s8 D_800E78AC_zakoValue2;
 // once (from the code its wreck turns its collision off), the Stun Club put in Spike's hand; its state written 1 at
 // VSync 0; Spike's position held 320 in front of it along its facing and 100 above its y for the whole run (re-set
 // every 5 VSyncs); at VSyncs 40, 100, 160 and 220 his facing written toward it and the right stick held up 4 VSyncs;
-// cookies held at 5. The first swing hit it; after that swing and 14 VSyncs in state 0 Spike staggered (0x1C) for 169
+// cookies held at 5. Held there he was in 0x24 (PLAYER_STATE_FALL) from 6 VSyncs in until the first swing's state.
+// The first swing hit it; after that swing and 14 VSyncs in state 0 Spike staggered (0x1C) for 169
 // VSyncs and was then knocked down (0x1D, then 0x1E to the run's end), so the other three swings made no swing, while
 // its contact read kind 6 on 2 rows every 23 to 25 VSyncs from his first stagger row to the end; what hit him was not
 // told apart from the record. 1 -> 5 -> 1 -> 4, the last 4 to the run's end (no fire signal, so no shot). From the code
 // its push sphere (ZakoAI_Type36_PushSphere_8013F790, attack 0, collision flags 0x100) takes no cookie, shows no hit
 // flash and gives Spike on foot PLAYER_STATE_STAGGER, and the seventh such contact while he is still in 0x1B / 0x1C
-// gives PLAYER_STATE_HURT with no cookie (Player_HandleContact_80067028); the run fits it (0x1D on the second row of
-// the seventh 2-row kind-6 span taken in the stagger; other objects in the room were not recorded).
+// gives PLAYER_STATE_HURT with no cookie (Player_HandleContact_80067028); the run fits it (the stagger began on the
+// first row of the first 2-row kind-6 span, and 0x1D came on the second row of the eighth, the seventh taken while
+// already in the stagger; other objects in the room were not recorded).
 #define ZAKO_T36_STATE_REST 1           // after firing, 182 VSyncs (from the code its 90-update countdown, then Spike
                                         // within 0xC00)
 #define ZAKO_T36_STATE_FIRE 2           // a red flash and an orange shot from the cannon, 22 VSyncs
@@ -1492,12 +1494,14 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Type 0x57 of Dexter's Island (ZakoAI_Type57_Update_8013E200 of bns.06B800), room 0x19, and of Trick Castle
 // (ZakoAI_Type57_Update_8013F740 of bns.062800), room 0x33: the same steps in two copies. From the code Trick
-// Castle's copy moves slower in its drop and along its path, lands 2 times in mode 1 instead of 5 and bounces back a
-// quarter of its speed instead of half, has no sideways sway in mode 0, plays SE 0xB2 instead of 0xAF on its landings
-// and steps, and its burst's pieces fly out faster and do not bounce (other helper code).
-// Each spawn picks a mode (unkDD) at random: 0 lands once, 1 bounces (from the code). Seen in RAM only, Spike at his
-// load position, no input, cookies held at 5, never hurt: 1 -> 2, then the slot killed (its active flag cleared; the
-// state column kept 2) and spawned again in 1, in both rooms.
+// Castle's copy drifts slower in x / z in its drop (its fall the same) and moves slower along its path, lands 2 times
+// in mode 1 instead of 5 and bounces back a quarter of its speed instead of half, has no sideways sway in mode 0, plays
+// SE 0xB2 instead of 0xAF on its landings and steps, and its burst's pieces fly out faster along its facing and do not
+// bounce (other helper code).
+// Each spawn picks a mode (unkDD) at random: 0 lands once, 1 bounces (from the code). Seen in RAM only, Spike not moved
+// by hand (in room 0x19 he moved 160 in +z over the first 20 VSyncs with no input, then stood), no input, cookies held
+// at 5, never hurt: 1 -> 2, then the slot killed (its active flag cleared; the state column kept 2) and spawned again
+// in 1, in both rooms.
 #define ZAKO_T57_STATE_DROP 1           // mode 0, net first row to last: 52 VSyncs in room 0x19 (four runs on three
                                         // slots), down 2,450 (y -6793 to -4343) and 1,200 in x; 48 VSyncs in room 0x33
                                         // (three runs), down 2,093, 414 in -x and 69 in -z. Mode 1 (one run, in it
