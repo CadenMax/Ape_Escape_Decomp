@@ -1706,7 +1706,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // entrance
 // A second run of the same scene: at VSync 10, written by hand, the entry's state 0 and the car's room object's counter
 // (unk32) 59 (it read 79), ride mode (unk36) 0 (it read 3) and flags' mode 2 (it read 1). No input, cookies held at 5,
-// camera not held, Spike not placed by hand. Never hurt (player state 0 and player mode 0 on every row).
+// camera not held, Spike not placed by hand. Never hurt (player state 0 and player mode 0 on every row). The path node
+// (unk22) was not written back, so the car ran on from node 79, where it had stopped at load, and stopped at node 99:
+// 20 path nodes past the game's own stop point.
 #define RIDEARRIVE_ARRIVING 0           // 37 VSyncs: the car ran on along its path from its stop (its node and
                                         // counter +1 a game update, the counter 60 to 78 on these rows), 1,227 in +x
                                         // (net), y and z unchanged, Spike carried with no input (his x the car's on

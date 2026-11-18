@@ -290,16 +290,18 @@
 // offsets within 448.
 #define MONKEY_NODE_ON_OBJECT 0x1
 // 0x40: while it is the node the monkey heads for (nodeHistory[0]), the monkey stays at room object param:
-// MonkeyAct_InPlace_8003DC9C puts it at that object's x / z (y on the ground below it) and restarts its animation
-// instead of choosing a new action, Monkey_UpdateDest_80035494 points it at the target instead of the node,
+// MonkeyAct_InPlace_8003DC9C, when the node it left is not MONKEY_NODE_ON_ZAKO, puts it at that object's x / z (y on
+// the ground below it) and, on one of its later paths, restarts its animation instead of choosing a new action,
+// Monkey_UpdateDest_80035494 points it at the target instead of the node,
 // Monkey_Init_8003A434 starts it in action 0xB (the in-place action) aimed 500 off in x and z, and
 // Monkey_Think_800412D0 leaves its height alone.
 #define MONKEY_NODE_AT_OBJECT 0x40
 // 0x200: the fly start, read only with MONKEY_EDGE_FLY on the edge leaving the node (Monkey_StartEdgeAction_80036CF0).
 #define MONKEY_NODE_FLY_START 0x200
 // 0x8000: a monkey arriving while the target is nearer than 0x5DC stops in action 0x42 with MONKEY_FLAG_NODE_WAIT
-// (Monkey_EnterNode_80040DB0); MonkeyAct_InPlace_8003DC9C moves it on (a new decision) once the target is 0x5DD or
-// more away, the same test as the unreferenced Monkey_NodeTriggered_80034A4C's.
+// (Monkey_EnterNode_80040DB0, when the node's MONKEY_NODE_WAIT and 8 tests do not act first);
+// MonkeyAct_InPlace_8003DC9C moves it on (a new decision) once the target is 0x5DD or more away, the same test as the
+// unreferenced Monkey_NodeTriggered_80034A4C's.
 #define MONKEY_NODE_WAIT_WHILE_NEAR 0x8000
 // 0x100000: Monkey_IgnoreTargetDir_80032F44 returns 1 while it is the node the monkey heads for, so routing
 // (Monkey_StepTowardGoal, Monkey_CheckTurnBack) skips the test of the target's direction.

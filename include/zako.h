@@ -842,9 +842,10 @@ extern s8 D_800E78AC_zakoValue2;
 // 6. The 0x39's life written 1 by hand at VSync 200 (the first swing at it had taken 14 to 10). Camera held on the
 // 0x39, cookies held at 5. 1 -> 3 -> 4 -> 5 -> 2 -> 3 -> 6. Spike: player state 0x24 for 6 VSyncs and 0x25 for 22
 // after the load placement; 0x24 for 2, then 12 VSyncs after re-placements 100 above the floor; 0x4B
-// (PLAYER_STATE_LAND_HURT) for 130 VSyncs from the row after the 0x39's contact first read kind 6 in its charge, his
-// x/z moving 2,256 (net) and his y 396 up with no input over those rows (player mode 0 throughout: what hurt and
-// moved him not told apart).
+// (PLAYER_STATE_LAND_HURT) for 130 VSyncs from the row after the 0x39's contact first read kind 6 in its charge
+// (player mode 0 throughout: what hurt him not told apart). The re-placements and swing presses went on over those
+// rows (four, no swing state), so his moves there are the hand's; after the last one he moved 462 in x/z and 490 down
+// (y grows down) with no input, what moved him not told apart.
 #define ZAKO_T39_STATE_DEFEATED 6       // from the end of the turn that began on the row a hit took its last life
                                         // (65 VSyncs): to the record's end, 574 VSyncs (anim 5). A figure in red and
                                         // white lying on the red floor of a mesh cage 33 VSyncs in, none in view 83
