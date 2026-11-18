@@ -212,7 +212,9 @@ typedef struct AmbientSEInitActor {
     s16 loopSE91;                       // handle of loop SE 0x91, -1 = none
     s16 loopSEB7;                       // handle of loop SE 0xB7
     s16 loopSEB8;                       // handle of loop SE 0xB8
-    s16 watchEntry;                     // spawn entry whose state gates SE 0x91 in room 0x4E
+    s16 watchEntry;                     // spawn entry whose state gates SE 0x91 in room 0x4E: there its ShrinkAway
+                                        // entry 1 (load printout; the room's only AmbientSE entry), SE 0x91 looped
+                                        // once it has left SHRINKAWAY_WAIT (from the code)
 } AmbientSEInitActor;
 
 typedef struct AmbientSEUpdateObj {
@@ -3284,7 +3286,7 @@ s32 Mechanism_AmbientSEInit_80143A1C(AmbientSEInitActor *self) {
     if ((D_800EC410_game.room != ROOM_AMUSEF1) ||
         (self->loopSE91 = -1,
          p = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + self->watchEntry * sizeof(Mechanism)),
-         p->state != 0)) {
+         p->state != SHRINKAWAY_WAIT)) {
         self->loopSE91 = Sound_PlayLooped_800879B8(1, 0x91);
     }
 
@@ -3306,7 +3308,7 @@ s32 Mechanism_AmbientSEUpdate_80143AEC(AmbientSEUpdateObj *self) {
 
     if (D_800EC410_game.room == ROOM_AMUSEF1) {
         p = (Mechanism *)((s32)D_800EC410_game.mechanisms + self->watchEntry * sizeof(Mechanism));
-        if (p->state != 0) {
+        if (p->state != SHRINKAWAY_WAIT) {
             if (self->loopSE91 < 0) {
                 self->loopSE91 = Sound_PlayLooped_800879B8(1, 0x91);
             } else {

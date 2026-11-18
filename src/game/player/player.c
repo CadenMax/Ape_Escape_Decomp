@@ -3479,7 +3479,7 @@ s32 Player_HandleContact_80067028(void) {
         return 1;
     }
 
-    if ((flags & 0x3FFF) != 0x100) {
+    if ((flags & (COLLSHAPE_KNOCK_MASK | COLLSHAPE_KNOCK_ROW_MASK)) != 0x100) {
         Player_HitFlash_8006C320();
     }
 
@@ -3546,11 +3546,11 @@ s32 Player_HandleContact_80067028(void) {
         Player_PlaySE_800689CC(8);
         break;
     default:
-        switch (flags & 0x3F00) {
+        switch (flags & COLLSHAPE_KNOCK_MASK) {
         case 0x100: {
             Player *cc;
             { s32 *t = D_800B0344_contactVelScale;
-            k2 = flags & 0xFF;
+            k2 = flags & COLLSHAPE_KNOCK_ROW_MASK;
             velScale = t[k2]; }
             cc = &D_800EC2A0_player;
             if ((cc->stateFlags & PLAYER_CLASS_MASK) == PLAYER_CLASS_SWIM) {
@@ -3592,8 +3592,8 @@ s32 Player_HandleContact_80067028(void) {
             break;
         }
         case 0x400:
-            angle = D_800B0330_contactKnockback[flags & 0xFF].angle;
-            speed = D_800B0330_contactKnockback[flags & 0xFF].speed;
+            angle = D_800B0330_contactKnockback[flags & COLLSHAPE_KNOCK_ROW_MASK].angle;
+            speed = D_800B0330_contactKnockback[flags & COLLSHAPE_KNOCK_ROW_MASK].speed;
             a = scr->unk10.vx * rcos(angle);
             c = &D_800EC2A0_player;
             c->prevVelX = -(a / 4096) * speed;
@@ -3626,8 +3626,8 @@ s32 Player_HandleContact_80067028(void) {
                 c->velZ = b_g5;
                 PlayerAct_StartBlink_80066078();
             } else {
-                angle = D_800B0330_contactKnockback[flags & 0xFF].angle;
-                speed = D_800B0330_contactKnockback[flags & 0xFF].speed;
+                angle = D_800B0330_contactKnockback[flags & COLLSHAPE_KNOCK_ROW_MASK].angle;
+                speed = D_800B0330_contactKnockback[flags & COLLSHAPE_KNOCK_ROW_MASK].speed;
                 c->prevVelX = -(scr->unk10.vx * rcos(angle) / 4096) * speed;
                 c->prevVelZ = -(scr->unk10.vz * rcos(angle) / 4096) * speed;
                 a_g6 = -speed * rsin(angle);

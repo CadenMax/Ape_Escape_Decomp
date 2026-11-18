@@ -2255,13 +2255,13 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(Mechanism *self) {
     }
 
     state = self->state;
-    if (state != 4) {
+    if (state != COUNTCUTSCENE_CUTSCENE) {
         if (state < 5) {
             if (state >= 0) {
                 e = &D_800EC410_game.mechanisms[self->unk12];
                 if (e->unk16 >= self->unkE && D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
                     link = self->unk10;
-                    self->state = 4;
+                    self->state = COUNTCUTSCENE_CUTSCENE;
                     self->unk6 = 0;
 
                     if (link >= 0) {
@@ -2287,7 +2287,7 @@ s32 Mechanism_CountCutsceneUpdate_80141D94(Mechanism *self) {
         }
     } else {
         if (Cutscene_IsActive_8009B880() == CUTSCENEREQ_NONE) {
-            self->state = 5;
+            self->state = COUNTCUTSCENE_DONE;
             Camera_SetAllZonesPersistent_8004BD2C();
             Sound_SetBGMVolume_80086488(0, 0);
         }
@@ -2320,7 +2320,7 @@ s32 Mechanism_ZoneCutsceneUpdate_80141F6C(Mechanism *self) {
 
     if (D_800EC410_game.gameMode != GAME_MODE_TIME_ATTACK) {
         state = self->state;
-        if (state != 4) {
+        if (state != ZONECUTSCENE_CUTSCENE) {
             if (state >= 5) {
                 return 0;
             }
@@ -2338,7 +2338,7 @@ s32 Mechanism_ZoneCutsceneUpdate_80141F6C(Mechanism *self) {
                     return 0;
                 }
 
-                self->state = 4;
+                self->state = ZONECUTSCENE_CUTSCENE;
                 self->unk6 = 0;
                 Sound_SetBGMVolume_80086488(2, 0x28);
                 Cutscene_Request_8009B890(4);
@@ -2349,7 +2349,7 @@ s32 Mechanism_ZoneCutsceneUpdate_80141F6C(Mechanism *self) {
                 return 0;
             }
 
-            self->state = 5;
+            self->state = ZONECUTSCENE_DONE;
             Sound_SetBGMVolume_80086488(0, 0);
         }
     }

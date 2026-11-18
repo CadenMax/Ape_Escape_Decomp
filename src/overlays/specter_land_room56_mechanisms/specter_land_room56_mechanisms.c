@@ -41,6 +41,13 @@ extern void SpecterLand_Room56Boss_StartFight_80140A20(void);
                                         // of its return), then the 2-row spells above until it was whole: models
                                         // hidden and collision off (room object flags bit 15)
 
+// The ModelOnState and CollisionByState entries' own state, from the code: their inits write 0 and their updates act
+// only in it. Nothing else writes these entries' state: the boss's Mechanism_Signal command 9 writes only the
+// mirror entries 1-3, and in the load printouts of the room's three saved scenes (its only placement) no entry names
+// entries 4-35 in a field it uses as an entry index (entry 0's unk8, 4 or 5, is its start state).
+#define MODELONSTATE_FOLLOW 0           // shows or hides its room model as its watched mirror entry says
+#define COLLISIONBYSTATE_FOLLOW 0       // turns its room object's collision off or on as its watched mirror entry says
+
 s32 Mechanism_Room56BossEventInit_80145670(Mechanism *e) {
     e->unk6 = 0;
     e->state = e->unk8;
@@ -87,7 +94,7 @@ s32 Mechanism_EmptyUpdate_80145760(void) {
 }
 
 s32 Mechanism_ModelOnStateInit_80145768(Mechanism *e) {
-    e->state = 0;
+    e->state = MODELONSTATE_FOLLOW;
     e->unk6 = 0;
     return 0;
 }
@@ -97,7 +104,7 @@ s32 Mechanism_ModelOnStateInit_80145768(Mechanism *e) {
 s32 Mechanism_ModelOnStateUpdate_80145778(Mechanism *e) {
     Mechanism *src = &D_800EC410_game.mechanisms[e->unk8];
 
-    if (e->state == 0) {
+    if (e->state == MODELONSTATE_FOLLOW) {
         if (src->state == ROOM56_FLOORMIRROR_HIDDEN || src->state == ROOM56_FLOORMIRROR_GONE) {
             if (e->unkC >= 0) {
                 D_800B4E24_roomModels[e->unkC].areaMask = 0;
@@ -122,7 +129,7 @@ s32 Mechanism_ModelOnStateUpdate_80145778(Mechanism *e) {
 }
 
 s32 Mechanism_CollisionByStateInit_801458C4(Mechanism *e) {
-    e->state = 0;
+    e->state = COLLISIONBYSTATE_FOLLOW;
     e->unk6 = 0;
     return 0;
 }
@@ -132,7 +139,7 @@ s32 Mechanism_CollisionByStateUpdate_801458D4(Mechanism *e) {
     Mechanism *src = &D_800EC410_game.mechanisms[e->unk8];
     RoomObj *obj = &D_800EC410_game.roomObjs[e->roomObj];
 
-    if (e->state == 0) {
+    if (e->state == COLLISIONBYSTATE_FOLLOW) {
         if (src->state == ROOM56_FLOORMIRROR_NO_COLLISION || src->state == ROOM56_FLOORMIRROR_GONE) {
             obj->flags |= ROOMOBJ_FLAG_NO_COLLISION;
         } else {

@@ -1443,7 +1443,11 @@ extern s8 D_800E78AC_zakoValue2;
 // cookies held at 5. The first swing hit it; after that swing and 14 VSyncs in state 0 Spike staggered (0x1C) for 169
 // VSyncs and was then knocked down (0x1D, then 0x1E to the run's end), so the other three swings made no swing, while
 // its contact read kind 6 on 2 rows every 23 to 25 VSyncs from his first stagger row to the end; what hit him was not
-// told apart. 1 -> 5 -> 1 -> 4, the last 4 to the run's end (no fire signal).
+// told apart from the record. 1 -> 5 -> 1 -> 4, the last 4 to the run's end (no fire signal, so no shot). From the code
+// its push sphere (ZakoAI_Type36_PushSphere_8013F790, attack 0, collision flags 0x100) takes no cookie, shows no hit
+// flash and gives Spike on foot PLAYER_STATE_STAGGER, and the seventh such contact while he is still in 0x1B / 0x1C
+// gives PLAYER_STATE_HURT with no cookie (Player_HandleContact_80067028); the run fits it (0x1D on the second row of
+// the seventh 2-row kind-6 span taken in the stagger; other objects in the room were not recorded).
 #define ZAKO_T36_STATE_REST 1           // after firing, 182 VSyncs (from the code its 90-update countdown, then Spike
                                         // within 0xC00)
 #define ZAKO_T36_STATE_FIRE 2           // a red flash and an orange shot from the cannon, 22 VSyncs

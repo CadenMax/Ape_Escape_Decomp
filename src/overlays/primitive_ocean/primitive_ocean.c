@@ -1259,6 +1259,11 @@ void ZakoAI_Type28_Update_8013F504(Zako *z) {
 
 // ---- Zako type 0x36 -------------------------------------------------------
 
+// From the code: a sphere of radius 0x96 in front of the boat, an attack shape with attack 0 and collision flags 0x100.
+// Player_HandleContact_80067028 takes no cookie for it (Player_Damage_8005E720 gets 0), shows no hit flash and, Spike
+// on foot (not swimming, climbing or on a segment), puts him in PLAYER_STATE_STAGGER, knocked back; the seventh contact
+// taken while he is still in 0x1B / 0x1C becomes class 0x200, row 2: PLAYER_STATE_HURT. After a contact lands
+// (CONTACT_ATTACK_LANDED) no sphere for 10 updates (unkDE).
 void ZakoAI_Type36_PushSphere_8013F790(Zako *z) {
     u8 cooldown;
 

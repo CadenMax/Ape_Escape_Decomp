@@ -1812,7 +1812,7 @@ s32 Mechanism_CountMoveUpdate_80140D60(Mechanism *e) {
 }
 
 // Mechanism fields as Mechanism_DelayedMoverInit_80140F9C and Mechanism_DelayedMoverUpdate_80141090 use them:
-//   state: 0 waiting, 1 shown and moving
+//   state: DELAYEDMOVER_WAIT, then DELAYEDMOVER_RUN (shown and moving)
 //   unk6 (timer): frames counted up in state 0; past delay the model is shown and the object runs
 //   unk8 (delay): frames before the model appears (areaMask 0xFFFF) and the room object switches to mode 2 (running)
 s32 Mechanism_DelayedMoverInit_80140F9C(Mechanism *e) {
@@ -1823,7 +1823,7 @@ s32 Mechanism_DelayedMoverInit_80140F9C(Mechanism *e) {
     obj = &D_800EC410_game.roomObjs[e->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     model = e->unkC;
-    e->state = 0;
+    e->state = DELAYEDMOVER_WAIT;
     e->unk6 = 0;
     obj->model = model;
     if (model >= 0) {
@@ -1848,12 +1848,12 @@ s32 Mechanism_DelayedMoverUpdate_80141090(Mechanism *e) {
 
     obj = D_800EC410_game.roomObjs + e->roomObj;
 
-    if (e->state == 0) {
+    if (e->state == DELAYEDMOVER_WAIT) {
         count = e->unk6 + 1;
         e->unk6 = count;
 
         if (e->unk8 < (s16)count) {
-            e->state = 1;
+            e->state = DELAYEDMOVER_RUN;
             model = obj->model;
             if (model >= 0) {
                 D_800B4E24_roomModels[model].areaMask = 0xFFFFU;

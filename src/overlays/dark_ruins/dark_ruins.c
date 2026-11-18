@@ -1704,8 +1704,8 @@ s32 Mechanism_ZTriggerUpdate_8014061C(Mechanism *g) {
             target = &D_800EC410_game.mechanisms[targetIdx];
             obj = &D_800EC410_game.roomObjs[target->roomObj];
 
-            if (target->state == 1) {
-                target->state = 2;
+            if (target->state == DOOR_WAIT_MOVED) {
+                target->state = DOOR_RETURNING;
                 modelIdx = obj->model;
                 if (modelIdx >= 0) {
                     D_800B4E24_roomModels[modelIdx].areaMask = 0xFFFF;

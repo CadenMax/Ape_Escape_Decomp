@@ -507,7 +507,9 @@ s32 Mechanism_StepPathLiftInit_8013D620(Mechanism *e) {
 // Mechanism fields as Mechanism_StepPathLiftUpdate_8013D6D0 uses them:
 //   unk6 (steppedOn): 1 once the player has stood on it (playerFloorObj == the room object); cleared when he stands on no room object; a run starts only from 0
 //   unkC (endStep): the run stops when RoomObj.unk32 reaches endStep * 2 + 1 (SE 0x9C when the run starts, at the halfway step and when it stops)
-//   unkE (targetEntry): spawn entry whose state this sets: 2 when a run starts (its room object's model is shown), 5 when it ends
+//   unkE (targetEntry): spawn entry whose state this sets: DOOR_RETURNING when a run starts (its room object's model is
+//   shown), DOOR_MOVING when it ends; in room 0x42, the only room that places it, both targets are type-101
+//   RiseOnActor doors (load printout)
 s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
     RoomObj *obj = &D_800EC410_game.roomObjs[c->roomObj];
     Mechanism *e;
@@ -521,7 +523,7 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
             c->unk6 = 1;
             c->state = STEPPATHLIFT_RUN;
             e = &D_800EC410_game.mechanisms[c->unkE];
-            e->state = 2;
+            e->state = DOOR_RETURNING;
             obj = &D_800EC410_game.roomObjs[e->roomObj];
             if (obj->model >= 0) {
                 D_800B4E24_roomModels[obj->model].areaMask = 0xFFFF;
@@ -540,7 +542,7 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
         if (obj->unk32 >= c->unkC * 2 + 1) {
             obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
             e = &D_800EC410_game.mechanisms[c->unkE];
-            e->state = 5;
+            e->state = DOOR_MOVING;
             c->state = STEPPATHLIFT_READY;
             Sound_PlaySEAt_80087AF8(0x9C, (Vec3u *)obj);
             c->unk6 = (D_800EC2F8_playerFloorObj == c->roomObj);
@@ -553,7 +555,9 @@ s32 Mechanism_StepPathLiftUpdate_8013D6D0(Mechanism *c) {
 
 // Mechanism fields as Mechanism_StepPathLiftInitReady_8013D8D8, Mechanism_AppearOnSignalUpdate_8013E20C and Mechanism_EventCamOnTriggerUpdate_8013EF7C use them:
 //   unk8 (watchEntry): spawn entry whose nonzero state shows the object; spawn entry whose state 1 starts event camera 3
-//   unkE (targetEntry): spawn entry whose state this sets: 5 here; the Update sets 2 when a run starts (showing its room object's model) and 5 when it ends
+//   unkE (targetEntry): spawn entry whose state this sets: DOOR_MOVING here (StepPathLift only; in room 0x42 its
+//   target is a type-101 RiseOnActor door, load printout); the Update sets DOOR_RETURNING when a run starts (showing
+//   its room object's model) and DOOR_MOVING when it ends
 s32 Mechanism_StepPathLiftInitReady_8013D8D8(Mechanism *g) {
     RoomObj *obj;
     Mechanism *e;
@@ -561,7 +565,7 @@ s32 Mechanism_StepPathLiftInitReady_8013D8D8(Mechanism *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     e = &D_800EC410_game.mechanisms[g->unkE];
-    e->state = 5;
+    e->state = DOOR_MOVING;
     g->state = STEPPATHLIFT_READY;
     g->unk6 = 0;
     return 0;

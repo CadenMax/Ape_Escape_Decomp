@@ -276,6 +276,10 @@ extern Player D_800EC2A0_player;
 // Seen in game; DEATH_END, DROWN_END and BOUNCE are from the code (each is entered only from the state or flag named on
 // its line):
 #define PLAYER_STATE_HURT 0x1D          // knocked back by a hit that costs a cookie (cookies 5 -> 4 with state 29, in several stages)
+                                        // From the code the cookie cost is the hit's attack & 0xF (none while the
+                                        // hurt latch is set), and the seventh contact taken in 0x1B / 0x1C also gives
+                                        // this state (not swimming, climbing or on a segment), with no cookie when its
+                                        // attack is 0 (Player_HandleContact_80067028)
 #define PLAYER_STATE_DEATH 0x22         // cookies 0: 0x46 -> 0x22 (Player_Update)
 #define PLAYER_STATE_DEATH_END 0x23     // 0x22 ends in it and holds; Game_UpdateExit starts TRANSITION_DEATH here
 #define PLAYER_STATE_BOUNCE 0x2C        // set only on Player.flags PLAYER_FLAG_BOUNCE (Player_SetBounce; Bouncer_Update in game)

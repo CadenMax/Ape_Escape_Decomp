@@ -366,7 +366,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // swing angle (0 -> 1056 -> 0) (from the code); a RiseOnActor's room object rises 512 and back (y grows downward). A
 // SwingDoor's room objects read flags 0x8001 while moving and 0x1 otherwise. From the code, a type-101 entry also
 // passes through 5 and 2 when Mechanism_Trigger_8008FD10 moves it (5 toward its moved end, 2 back), so the shared case
-// labels keep these meanings; one was seen doing so (below).
+// labels keep these meanings; one was seen doing so (below). ZTrigger, StepPathLift, CountUnlock and PassCapture write
+// the same 5 and 2 straight into their type-101 targets (from the code; the targets from the rooms' load printouts).
 #define DOOR_MOVED 0                    // held at the moved end while Spike stays in the area
 #define DOOR_RETURNING 2                // from Spike leaving the area, back to the start
 #define DOOR_AT_REST 3                  // at load, until Spike is in the area, and again once back at the start
@@ -462,6 +463,26 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 #define SWINGHIT_SWING_OUT 1            // swings to its other angle, 31 to 33 VSyncs
 #define SWINGHIT_HELD 2                 // held there, 61 or 62 VSyncs
 #define SWINGHIT_SWING_BACK 3           // back to rest, 30 VSyncs each time
+// Mechanism_ZoneCutsceneInit_80141F08 / _Update_80141F6C (Specter Land, bns.09C000, room 0x4B entry 19, its only
+// placement) and Mechanism_CountCutsceneInit_80141D30 / _Update_80141D94 (room 0x4C entry 6, its only placement). In
+// the saved scenes both start in 5 (their start state unk8). Seen in RAM with the state written 0 by hand at VSync 10,
+// cookies held at 5, no input; for ZoneCutscene Spike placed at (-3757, -2009, 3648) at VSync 30 (inside its zone, from
+// the code x >= -0xEFF, y < -0x5DC, z >= -0x13FF): his y went from -2003 on the placement's first row to -1710 (293
+// down; y grows down) and stayed there, player state 0x24 from 9 VSyncs after the placement showed; 1,903 VSyncs after
+// it his position read (-512, -1536, -2560) (the cutscene still in CUTSCENEREQ_PLAY), 0x24 for 2 more VSyncs, 0x25
+// for 19, then state 0 (standing) for 1,832, then player states 0x80 to 0x83 with no input for the last 414 VSyncs;
+// CountCutscene's watched CaughtTrigger entry 4 read 3 (its threshold) at load, Spike left where the scene has him
+// (player state 0 throughout). Never hurt in either. 0-3 wait (from the code).
+#define ZONECUTSCENE_CUTSCENE 4         // from the row the placement showed, 1,934 VSyncs: cutscene 4 requested
+                                        // (CUTSCENEREQ_PLAY 1,905 VSyncs, then CUTSCENEREQ_BARS_OUT 29), freeze flags
+                                        // 0xE from its second row to its last
+#define ZONECUTSCENE_DONE 5             // from the row the request cleared to the record's end (2,236 VSyncs)
+#define COUNTCUTSCENE_CUTSCENE 4        // from the row after the write showed, 2,832 VSyncs: cutscene 5 requested
+                                        // (CUTSCENEREQ_PLAY 2,801 VSyncs, then CUTSCENEREQ_BARS_OUT 30), freeze flags
+                                        // 0xE from its second row to its second-last; from the code also hides entry
+                                        // unk10's room object and model unkC (both already hidden at load here)
+#define COUNTCUTSCENE_DONE 5            // from the row after the request cleared to the record's end (1,357 VSyncs);
+                                        // from the code also turns every camera zone persistent
 // Mechanism_SquashPairInit_8013E424 / _Update_8013E52C (Primitive Beach, bns.044800, room 0x14 entry 0: a
 // sandcastle), seen with Stun Club swings at it from beside (the club put in Spike's hand by a RAM write, Spike placed
 // beside it). Each hit's change came 2 or 3 VSyncs after its room object's contact first read 0x24. sizeY is its
@@ -694,10 +715,21 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Mechanism_SlideXInit_8013F330 / _Update_8013F400 (Tranquil Temple, bns.05A800, room 0x27 entry 1, room object 12),
 // seen with the switch it watches (entry 0, TOUCHSWITCH_* above) hit. Seen in RAM only; from the code it moves its
 // room object in x by its counter.
-#define SLIDEX_WAIT 0                   // until the watched entry reads 1 (it left on the row the switch read 1)
+#define SLIDEX_WAIT 0                   // until the watched entry reads TOUCHSWITCH_HIT (it left on the row the switch
+                                        // read 1)
 #define SLIDEX_SLIDE 1                  // counter 0 -> 1536, 16 per game update, 194 VSyncs
 #define SLIDEX_DONE 2                   // stays at the end; from the code also the init's state when the watched entry
                                         // is already set
+// Mechanism_DelayedMoverInit_80140F9C / _Update_80141090 (Specter's Factory, bns.07D000, room 0x3D entries 0-41, its
+// only placement). From the code the init hides the model, sets WAIT and runs the update unkA times (384 here), so
+// every entry is past its delay (unk8, 0 to 320 here) by load (load printout: all in RUN). Seen in RAM only on entry 1
+// (delay 64, room object 44) with its state and counter (unk6) written 0 by hand at VSync 10, cookies held at 5, no
+// input, Spike never hurt:
+#define DELAYEDMOVER_WAIT 0             // 130 VSyncs, the counter 0 to 64 by 1 per game update (from the code until it
+                                        // passes the delay)
+#define DELAYEDMOVER_RUN 1              // from the row the counter read 65 to the record's end (260 VSyncs); from the
+                                        // code its model shown and its room object running (mode 2), both already so
+                                        // from load
 // Mechanism_CountMoveInit_80140CDC / _Update_80140D60 (Specter's Factory, bns.07D000, room 0x3B entries 9-11), seen
 // with Stun Club swings at the cogwheel it watches (entry 8; the club put in Spike's hand by a RAM write, Spike placed
 // beside it and turned to face it by a RAM write before each swing, cookies held at 5). unk12 is the level; from the
@@ -804,8 +836,10 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // Attack (entry 6, watching the stage's caught count in entry 4, threshold 5; the monkey target written 20 by hand).
 #define COUNTUNLOCK_WAIT 0              // the count below 5, through the first four captures
 #define COUNTUNLOCK_REACHED 1           // from the fifth capture to its end, 75 VSyncs
-#define COUNTUNLOCK_DONE 2              // after the capture: entry 3 set to 5, and the event camera on an octagonal
-                                        // doorway whose barrier went up (seen in game), freeze flags 7 for 181 VSyncs
+#define COUNTUNLOCK_DONE 2              // after the capture: entry 3 set to DOOR_MOVING (rooms 0x18-0x1A, the only
+                                        // rooms that place it, each target a RiseOnActor door, load printout), and
+                                        // the event camera on an octagonal doorway whose barrier went up (seen in
+                                        // game), freeze flags 7 for 181 VSyncs
 // Mechanism_CountEventInit_80140538 / _Update_80140590 (Specter's Factory, bns.078000) and
 // Mechanism_CountEventInit_8013D000 / _Update_8013D08C (TV Tower, bns.082800), the same states; from the code TV
 // Tower's init also fires its two triggers when the count is already past, and its update sets the freeze only with a
@@ -837,7 +871,7 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // VSyncs
 // Mechanism_RiseOnSignalInit_8014146C / _Update_80141538 (The Great Wall, bns.05D800), seen in room 0x29 (entry 14,
 // watching PassCapture entry 9 above, the same record). Seen in RAM only. y grows down.
-#define RISEONSIGNAL_WAIT 0             // until entry 9 read 2
+#define RISEONSIGNAL_WAIT 0             // until entry 9 read PASSCAPTURE_REACHED
 #define RISEONSIGNAL_RISE 1             // 137 VSyncs: still during the capture, then up 32 per game update, from y
                                         // -1280 to -2304 (its height, 1,024)
 #define RISEONSIGNAL_RAISED 2           // stays risen
@@ -906,9 +940,9 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // to the end with him still on it
 #define STEPPATHLIFT_RUN 2              // 804 VSyncs: a yellow square lift carrying him up a shaft (seen in game), y
                                         // 256 to -2304 (2,560 up, held there 167 VSyncs), then back down to 256, step
-                                        // counter 0 to 398; entry 5 (unkE, a RiseOnActor door) set to 2 on its first
-                                        // row, and to 5 on the row it went back to 1 (the end test unkC * 2 + 1 is the
-                                        // code's)
+                                        // counter 0 to 398; entry 5 (unkE, a RiseOnActor door) set to DOOR_RETURNING
+                                        // on its first row, and to DOOR_MOVING on the row it went back to 1 (the end
+                                        // test unkC * 2 + 1 is the code's)
 // Mechanism_TriggerCamSEInit_8013DBF0 / _Update_8013DC5C (TV Tower, bns.082800), seen in room 0x41 (entry 23, watching
 // TouchSwitch entry 12) with the Stun Club put in Spike's hand by a RAM write, Spike placed 150 from the switch's room
 // object in z (80 above the floor; he dropped to it), and three swings at it, his facing written toward it before each;
@@ -952,8 +986,10 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
 // player states 0x24 then 0x25, and stood; not hurt).
 #define ZTRIGGER_WAIT 0                 // until his z was past unk8
 #define ZTRIGGER_DONE 1                 // from the row the placement showed: entry 3 (unkA, a RiseOnActor door, in its
-                                        // 1) set to 2 the same row, its room object going 768 down (y grows down) and
-                                        // the door to 4; from the code only an entry in its 1 is set
+                                        // DOOR_WAIT_MOVED) set to DOOR_RETURNING the same row, its room object going
+                                        // 768 down (y grows down) and the door to DOOR_WAIT_AT_REST; from the code only
+                                        // an entry in its DOOR_WAIT_MOVED is set (room 0x0E is the only room that
+                                        // places it, load printout)
 // Mechanism_ShuttleInit_8013EDB8 / _Update_8013EDD0 (The Great Wall, bns.05D800), seen in RAM only in room 0x28 (entry
 // 3, room object 62, unkA 99) with no setup. Its room object went back and forth in z on a 400-step path, x and y
 // fixed.

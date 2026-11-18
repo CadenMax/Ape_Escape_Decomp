@@ -2030,7 +2030,8 @@ void ZakoAI_Type10_4B_Update_80141760(Zako *z) {
 //   unk6: zeroed here; nothing in this file reads it
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold
 //   unkA (threshold): count at which it fires
-//   unkE (target): spawn entry set to state 5 when the count is already reached here
+//   unkE (target): spawn entry set to DOOR_MOVING when the count is already reached here (rooms 0x18-0x1A, the only
+//   rooms that place it: a type-101 RiseOnActor door each, load printout)
 int Mechanism_CountUnlockInit_80141A54(Mechanism *task)
 {
     Mechanism *entry;
@@ -2040,7 +2041,7 @@ int Mechanism_CountUnlockInit_80141A54(Mechanism *task)
     if (entry->unk16 >= task->unkA) {
         task->state = COUNTUNLOCK_DONE;
         entry = &D_800EC410_game.mechanisms[task->unkE];
-        entry->state = 5;
+        entry->state = DOOR_MOVING;
     } else {
         task->state = COUNTUNLOCK_WAIT;
     }
@@ -2052,7 +2053,7 @@ int Mechanism_CountUnlockInit_80141A54(Mechanism *task)
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold (< 0 = disabled)
 //   unkA (threshold): count at which it fires (while Game.playerMode is 8)
 //   unkC (eventCam): event camera number + 1
-//   unkE (target): spawn entry set to state 5 when it fires
+//   unkE (target): spawn entry set to DOOR_MOVING when it fires
 s32 Mechanism_CountUnlockUpdate_80141AD0(Mechanism *self) {
     s16 idx;
     Mechanism *sp;
@@ -2072,7 +2073,7 @@ s32 Mechanism_CountUnlockUpdate_80141AD0(Mechanism *self) {
     case COUNTUNLOCK_REACHED:
         if (D_800EC410_game.playerMode == PLAYER_MODE_NORMAL) {
             sp = (Mechanism *)((u8 *)D_800EC410_game.mechanisms + self->unkE * sizeof(Mechanism));
-            sp->state = 5;
+            sp->state = DOOR_MOVING;
             EventCam_Start_8004D3BC(self->unkC - 1);
             D_800EC410_game.freezeFlags = (FREEZE_PLAYER | FREEZE_MONKEYS | FREEZE_ZAKO);
             self->state = COUNTUNLOCK_DONE;

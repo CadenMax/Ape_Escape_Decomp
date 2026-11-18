@@ -2135,7 +2135,8 @@ s32 Mechanism_TriggeredMoveUpdate_801413AC(Mechanism *se) {
 
 // Mechanism fields as Mechanism_RiseOnSignalInit_8014146C uses them:
 //   unk6 (raised): how far above baseY it has risen (y grows down: y = baseY - raised)
-//   unk8 (watchEntry): spawn entry whose state 2 raises it (state 3 at init: already raised)
+//   unk8 (watchEntry): spawn entry whose PASSCAPTURE_REACHED raises it (PASSCAPTURE_DONE at init: already raised); room
+//   0x29 is the only room that places it, watching its PassCapture entry 9 (load printout)
 s32 Mechanism_RiseOnSignalInit_8014146C(Mechanism *self) {
     RoomObj *obj;
     Mechanism *signal;
@@ -2145,7 +2146,7 @@ s32 Mechanism_RiseOnSignalInit_8014146C(Mechanism *self) {
     obj->baseY = obj->y;
     obj->baseZ = obj->z;
     signal = &D_800EC410_game.mechanisms[self->unk8];
-    if (signal->state == 3) {
+    if (signal->state == PASSCAPTURE_DONE) {
         self->state = RISEONSIGNAL_RAISED;
 
         if (obj->model >= 0) {
@@ -2163,7 +2164,7 @@ s32 Mechanism_RiseOnSignalInit_8014146C(Mechanism *self) {
 
 // Mechanism fields as Mechanism_RiseOnSignalUpdate_80141538 uses them:
 //   unk6 (raised): how far above baseY it has risen (y grows down: y = baseY - raised)
-//   unk8 (watchEntry): spawn entry whose state 2 raises it (y grows down)
+//   unk8 (watchEntry): spawn entry whose PASSCAPTURE_REACHED raises it (y grows down)
 s32 Mechanism_RiseOnSignalUpdate_80141538(Mechanism *self) {
     RoomObj *obj;
     Mechanism *signal;
@@ -2174,7 +2175,7 @@ s32 Mechanism_RiseOnSignalUpdate_80141538(Mechanism *self) {
     switch (self->state) {
     case RISEONSIGNAL_WAIT:
         signal = &D_800EC410_game.mechanisms[self->unk8];
-        if (signal->state == 2) {
+        if (signal->state == PASSCAPTURE_REACHED) {
             self->state = RISEONSIGNAL_RISE;
             self->unk6 = 0;
         }

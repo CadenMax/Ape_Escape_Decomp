@@ -48,6 +48,9 @@ typedef struct CollisionShape {
 // its class), the rings and the type-4 / type-5 bodies only Spike touches the class stays a number, and so does bit 14
 // on a body that is not a COLLISION_NET_TARGET (nothing reads it there).
 #define COLLSHAPE_KNOCK_MASK 0x3F00         // the knock-back class both readers test
+#define COLLSHAPE_KNOCK_ROW_MASK 0x00FF     // the low byte both readers take as a table row: Zako.kbIndex (a u8) for
+                                            // D_800AF410_knockbackTable; Player_HandleContact_80067028 for
+                                            // D_800B0330_contactKnockback, or D_800B0344_contactVelScale in class 0x100
 #define COLLSHAPE_KNOCK_AIRBORNE 0x0200     // the hit zako gets ZAKO_KB_AIRBORNE (any other class: kbMode 5, the
                                             // slide), when no knock-back is forced (kbForce, zakoCtl.kbMode)
 #define COLLSHAPE_FLAG_NET_SKIPS 0x4000     // on a COLLISION_NET_TARGET body: Collision_UpdateAttack_800780E8 lets a

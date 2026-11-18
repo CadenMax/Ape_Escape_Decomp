@@ -992,7 +992,8 @@ s32 Mechanism_BreakOnHitUpdate_8013F264(Mechanism *g) {
 
 // Mechanism fields as Mechanism_SlideXInit_8013F330 uses them:
 //   state: 0 waiting, 1 sliding, 2 done
-//   unk8 (watchEntry): spawn entry whose state 1 starts the slide
+//   unk8 (watchEntry): spawn entry whose TOUCHSWITCH_HIT starts the slide (room 0x27, the only room that places it:
+//   its TouchSwitch entry 0, load printout)
 //   unkA (scale): x per unit of the slide counter
 //   unkC (step): slide counter increase per frame
 //   unkE (limit): slide counter end value
@@ -1005,7 +1006,7 @@ s32 Mechanism_SlideXInit_8013F330(Mechanism *g) {
     obj = &D_800EC410_game.roomObjs[g->roomObj];
     obj->flags = (obj->flags & ~ROOMOBJ_MODE_MASK) | ROOMOBJ_MODE_LINKS_ONLY;
     trigger = &D_800EC410_game.mechanisms[g->unk8];
-    if (trigger->state == 0) {
+    if (trigger->state == TOUCHSWITCH_UNHIT) {
         g->state = SLIDEX_WAIT;
         g->unk6 = 0;
         obj->baseX = obj->x;
@@ -1025,7 +1026,8 @@ s32 Mechanism_SlideXInit_8013F330(Mechanism *g) {
 }
 
 // Mechanism fields as Mechanism_SlideXUpdate_8013F400 uses them:
-//   unk8 (watchEntry): spawn entry whose state 1 starts the slide
+//   unk8 (watchEntry): spawn entry whose TOUCHSWITCH_HIT starts the slide (room 0x27, the only room that places it:
+//   its TouchSwitch entry 0, load printout)
 //   unkA (scale)
 //   unkC (step)
 //   unkE (limit)
@@ -1039,7 +1041,7 @@ s32 Mechanism_SlideXUpdate_8013F400(Mechanism *g) {
     switch (g->state) {
     case SLIDEX_WAIT:
         trigger = &D_800EC410_game.mechanisms[g->unk8];
-        if (trigger->state == 1) {
+        if (trigger->state == TOUCHSWITCH_HIT) {
             g->state = SLIDEX_SLIDE;
             g->unk6 = 0;
         }
