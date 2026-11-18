@@ -127,10 +127,11 @@ typedef struct SkiCamPoint {
 // SKI_CAM_CHASE, or SKI_CAM_CHASE_FRONT while L1 and R1 are held; SKI_CAM_OVERHEAD comes from raceFlags. Seen in RAM in
 // the title demo of all three courses, run from the title with no input (the courses loaded one after another by the
 // game; the title reached from a saved time trial by menu presses, with the emulator's port-1 pad set to an analog pad,
-// as MINI1 read no press from the digital one): the first course's camera points use modes 0-4 and 9, the second's 0-3
-// and 6, the third's 0-3, 6 and 9, and the mode read each of those values in its course's demo. Mode 5 is handled as
-// CHASE_FRONT is (no course point uses it) and stays a number. In split screen Ski_UpdateChaseCamera_801175C8 keeps its
-// own 0 / 1 per player in the same variable (L1 and R1 held), not these values.
+// as MINI1 read no press from the digital one): the mode read 0-4 and 9 in the first course's demo, 0-3 and 6 in the
+// second's, 0-3, 6 and 9 in the third's, and RAM printouts of each course's camera points held those modes and no
+// others. Mode 5 is handled as CHASE_FRONT is (no course point uses it) and stays a number. In split screen
+// Ski_UpdateChaseCamera_801175C8 keeps its own 0 / 1 per player (1 while L1 and R1 are held) in this variable and the
+// s16 after it, not these values.
 #define SKI_CAMPOINT_MODE_MASK 0xF
 #define SKI_CAM_FIXED 0         // eye at the camera point (its height above the terrain from the point), looking at
                                 // the racer
@@ -144,8 +145,9 @@ typedef struct SkiCamPoint {
                                 // the racer moves along that direction
 #define SKI_CAM_FIXED_NARROW 6  // as SKI_CAM_FIXED with projection distance 0x800, against the chase's 0x1C0; seen in
                                 // game as a close view of one racer
-#define SKI_CAM_OVERHEAD 7      // eye straight above the racer, projection distance 0x140; only in a replay (not
-                                // split screen) with raceFlags 0x800 (not seen)
+#define SKI_CAM_OVERHEAD 7      // eye straight above the racer, projection distance 0x140; only in a replay outside
+                                // Match Race with raceFlags bit 0x800 set (R1 toggles it in a replay, from the code;
+                                // not seen)
 #define SKI_CAM_CHASE 8         // along the racer's heading at distance 0x200, more while the start countdown is above
                                 // 120; seen in game as Spike from behind in a time trial
 #define SKI_CAM_CHASE_FRONT 9   // the chase turned half a circle (SKI_CAM_FRONT_BIT), its distance from the point's
@@ -166,8 +168,9 @@ typedef struct SkiCourseNode {
 
 // SkiCourseNode.flags, from the code: Ski_CpuSetTargets_8010CD7C sends a grounded CPU racer that hit a wall from a
 // node whose kind is SKI_NODE_LINK to the node in its low 12 bits, and Ski_InitRacers_80111CC4 never starts a
-// time-trial rival on such a node. Seen in RAM: the third course's nodes 43 and 44 (of 93) read 0x105D and 0x100F;
-// the first two courses have no node with flags set. No racer was watched taking a link.
+// time-trial rival on such a node. In RAM printouts of each course's nodes during the title demo, the third course's
+// nodes 43 and 44 (of 93) read 0x105D and 0x100F; the first two courses have no node with flags set. No racer was
+// watched taking a link.
 #define SKI_NODE_KIND_MASK 0xF000
 #define SKI_NODE_LINK 0x1000
 #define SKI_NODE_INDEX_MASK 0xFFF
