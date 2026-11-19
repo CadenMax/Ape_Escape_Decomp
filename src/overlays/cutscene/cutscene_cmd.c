@@ -43,8 +43,6 @@ extern void DpqColor(s32 *, s32, s32 *);
 // it.
 extern u16 D_800AE9D0_rand1[];
 
-#define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
-
 typedef struct StructInner {
     s16 unk0;
     u16 flagsHi;                        // bits 16-31 of the model header word (the word RoomModel_Bind_80015C54 calls flags); bits 0-3 pick the OT entry (n * 4), as RoomModels_Draw_80016F54 does with (w >> 12) & 0xF0
@@ -338,7 +336,7 @@ void Cutscene_CmdNop_801383CC(void) {
 void Cutscene_CmdFadeTile_801383D4(s32 cmd, u8 *args) {
     u8 *p = D_800EC410_game.prim;
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p);
-    ((DR_TPAGE *)p)->code[0] = 0xE1000000 | ((args[3] & 3) << 5);
+    ((DR_TPAGE *)p)->code[0] = _get_mode(0, 0, getTPage(0, args[3], 0, 0));
     setlen(p, 4);
     // one 5-word packet: past its tag, the draw-mode word stands where the Tile's own tag would be
     p += sizeof(u32);

@@ -39,8 +39,6 @@ RECT D_8013C820_savedVramRects[] = {
 };
 RECT D_8013C810_vramStripRect = { 0, 0, 64, 256 };
 
-#define _get_mode(dfe, dtd, tpage) ((0xe1000000)|((dtd)?0x0200:0)|((dfe)?0x0400:0)|((tpage)&0x9ff))
-
 typedef struct UnkBA20Arg3 {
     u16 uvOffset;                       // see CutDrawParams.uvOffset
     u16 clutOffset;                     // see CutDrawParams.clutOffset

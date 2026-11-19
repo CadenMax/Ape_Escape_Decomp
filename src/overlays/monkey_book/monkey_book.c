@@ -1384,7 +1384,7 @@ s32 MonkeyBook_UpdateFade_80138AEC(void) {
 
 s32 MonkeyBook_DrawFade_80138C44(void) {
     PacketCursor p;
- s32 tp = 0x40;
+ s32 tp = getTPage(0, 2, 0, 0);
 
     p.b = D_800EC414_gamePrim;
 
@@ -1408,8 +1408,7 @@ s32 MonkeyBook_DrawFade_80138C44(void) {
     }
 
     p.tile++;
-    setlen(p.b, 1);
-    p.tpage->code[0] = 0xE1000200 | tp;
+    setDrawTPage(p.tpage, 0, 1, tp);
     {
         u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);

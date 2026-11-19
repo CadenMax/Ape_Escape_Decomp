@@ -164,8 +164,8 @@ typedef struct ShotModel {
                             //      as its model)
     MATRIX *boneMats;           // 0x14 MATRIX * per bone (Zako.boneMats)
     u8 pad18[0xC];          // 0x18 same bytes as Zako.animData (Zako_GetAnimTable_800520C8 gets it as a Zako); the
-                            //      model slot SkinnedModel.anim (ZakoAI_Type26_LoadModelAtZako_8013DF78 gets this object
-                            //      as its model)
+                            //      model slot SkinnedModel.anim (ZakoAI_Type26_LoadModelAtZako_8013DF78 gets this
+                            //      object as its model)
     s32 posX;               // 0x24 position (Zako.posX)
     s32 posY;               // 0x28
     s32 posZ;               // 0x2C

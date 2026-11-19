@@ -3324,8 +3324,8 @@ s32 Gadget_CanSwitch_80066FB0(void) {
 #define PLAYER_CONTACT_PUSH 0x100   // pushed back along the ground with no lift: PLAYER_STATE_STAGGER below row 2,
                                     // PLAYER_STATE_KNOCKED_BACK from row 2 (D_800B0344_contactVelScale); row 0 skips
                                     // the hit flash; swimming, PLAYER_STATE_SWIM_HURT
-#define PLAYER_CONTACT_LAUNCH 0x400 // thrown up on D_800B0330_contactKnockback's angle and speed: PLAYER_STATE_LAUNCHED,
-                                    // swimming too
+#define PLAYER_CONTACT_LAUNCH 0x400 // thrown up on D_800B0330_contactKnockback's angle and speed:
+                                    // PLAYER_STATE_LAUNCHED, swimming too
 #define PLAYER_CONTACT_HURT 0x200   // any other class: knocked back and up on D_800B0330_contactKnockback's angle and
                                     // speed, PLAYER_STATE_HURT (swimming, PLAYER_STATE_SWIM_HURT)
 
@@ -3502,7 +3502,7 @@ s32 Player_HandleContact_80067028(void) {
     if ((k = c->state) < 0x1D) {
         if (k >= 0x1B) {
             if (c->knockbackHits++ >= 6) {
-                flags = PLAYER_CONTACT_HURT | 2; // a seventh hit while still pushed back is a hurt, row 2
+                flags = PLAYER_CONTACT_HURT | 2; // a seventh hit while pushed back is a hurt, row 2 (from the code)
             }
         } else {
             D_800EC38F_playerKnockbackHits = 0;

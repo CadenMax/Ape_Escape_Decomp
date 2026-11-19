@@ -1442,7 +1442,8 @@ void SpecterFactory_TankShellImpact_8014022C(void *pos, void *dir) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-// Mechanism fields as Mechanism_ShiftSwitchInit_801402A0 and Mechanism_SpecterFactoryCountEventUpdate_80140590 use them:
+// Mechanism fields as Mechanism_ShiftSwitchInit_801402A0 and Mechanism_SpecterFactoryCountEventUpdate_80140590 use
+// them:
 //   state: Mechanism.state: 0 waiting, 1 count passed while playerMode was 8 (capture), 2 fired (or passed already at Init)
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold; 0x08
 //   unkA (startState): start state: 0 = state 0 (mesh0 bound); nonzero = state 1 (target triggered, mesh1 bound); it is the restored saved state (Mechanisms_RestoreStates_8005AF6C writes it on re-entry) (seen in game); the count must exceed this; also read as threshold
@@ -1528,7 +1529,8 @@ s32 Mechanism_SwitchOffsetPos_80140454(Mechanism *e, RoomObj *pos, s32 delta) {
 //   unkA (threshold): the count must exceed this
 // Mechanism fields as Mechanism_SpecterFactoryCountEventInit_80140538 uses them:
 //   unk16 (count)
-// Specter's Factory's count event (rooms 0x38-0x3A); TV Tower's is other code, so each has its stage name.
+// Specter's Factory's count event (rooms 0x38-0x3A); TV Tower's is other code, so each has its stage name (from
+// the code).
 s32 Mechanism_SpecterFactoryCountEventInit_80140538(Mechanism *e) {
     ActorList *list;
 

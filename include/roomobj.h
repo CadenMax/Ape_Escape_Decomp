@@ -690,10 +690,11 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // end: collision off (flags 0x8001); a brick wall that filled the lower part
                                         // of the view was gone from the shots, a red-floored room beyond it (seen in
                                         // game; Spike not in view in any shot)
-// Mechanism_LinkRunUpdate_800949F8 (main EXE; with Mechanism_SpecterLandLinkRunInit_8014134C in Specter Land, bns.09C000), seen
-// in room 0x4B (entry 17, room object 58, its chain entries 15 and 16) with Spike placed 100 above FloorSwitch entry 11
-// by hand (he dropped 132 onto it; not hurt). From the code the switch starts it through Mechanism_Trigger (type 41,
-// Mechanism_LinkRunTrigger_801414A0: event camera 0, the game frozen, the chain shown). No input, cookies held at 5.
+// Mechanism_LinkRunUpdate_800949F8 (main EXE; with Mechanism_SpecterLandLinkRunInit_8014134C in Specter Land,
+// bns.09C000), seen in room 0x4B (entry 17, room object 58, its chain entries 15 and 16) with Spike placed 100 above
+// FloorSwitch entry 11 by hand (he dropped 132 onto it; not hurt). From the code the switch starts it through
+// Mechanism_Trigger (type 41, Mechanism_LinkRunTrigger_801414A0: event camera 0, the game frozen, the chain shown). No
+// input, cookies held at 5.
 #define LINKRUN_WAIT 0                  // until the switch read 1 (the same row)
 #define LINKRUN_RUN 1                   // 156 VSyncs, the game frozen (freeze flags 7): room object 58's y 0 to -1,344
                                         // (1,344 up; seen in RAM only); in the event view, behind bars, blocks with

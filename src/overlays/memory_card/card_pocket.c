@@ -1297,9 +1297,7 @@ s32 CardMenu_PocketDrawIcons_8013E458(void) {
         }
 
         p.sprt++;
-        setlen(p.b, 1);
-        t = D_8013F2CC_pocketIcons[i].tpageY & 0x100;
-        p.tpage->code[0] = (t >> 4) | ((D_8013F2CC_pocketIcons[i].tpageX & 0x3FF) >> 6) | ((D_8013F2CC_pocketIcons[i].tpageY & 0x200) << 2) | 0xE1000200;
+        setDrawTPage(p.tpage, 0, 1, getTPage(0, 0, D_8013F2CC_pocketIcons[i].tpageX, D_8013F2CC_pocketIcons[i].tpageY));
         {
             u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
