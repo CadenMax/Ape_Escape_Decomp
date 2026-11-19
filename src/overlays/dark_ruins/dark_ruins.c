@@ -145,7 +145,7 @@ void ZakoAI_Type67to69_InitSize_8013D000(Zako *z) {
         z->size = 7;
         z->radius = 0x1B;
         z->shadowSize = 0x14;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->life = 2;
         z->drops = 0;
         z->state = ZAKO_T67to69_STATE_SPLIT_HOP;
@@ -1169,7 +1169,7 @@ void ZakoAI_Type10_4B_Charge_8013F260(Zako *actor) {
     ptr[2] = actor->velZ;
     actor->flags.w = (actor->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
     Obj_ApplyVelocity_80055510(actor);
-    actor->hit[0] = Zako_AddHitSphereNear_80058240(actor, (actor->radius + 0x32), actor->posX, (actor->posY - 0x1E), actor->posZ, 1, 0x103);
+    actor->hit[0] = Zako_AddHitSphereNear_80058240(actor, (actor->radius + 0x32), actor->posX, (actor->posY - 0x1E), actor->posZ, 1, COLLSHAPE_KNOCK_SLIDE | 3);
 }
 
 s32 ZakoAI_Type10_4B_CheckSpikeHit_8013F384(Zako *self) {
@@ -1197,7 +1197,7 @@ void ZakoAI_Type10_4B_Update_8013F408(Zako *actor) {
         actor->turnSpeed = 0x5B;
         actor->radius = 0x3C;
         actor->attack = 0x201;
-        actor->collFlags = -0x7EFD;
+        actor->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         actor->height = 0x64;
         actor->hitAnim = 1;
         actor->drops = 1;

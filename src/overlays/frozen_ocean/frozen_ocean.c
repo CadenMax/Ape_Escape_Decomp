@@ -395,7 +395,7 @@ void ZakoAI_Type07_Init_8013DA40(Zako *z) {
     D_80140B80_type07BackCollider.radius = 0x96;
     D_80140B80_type07BackCollider.height = 0x12C;
     D_80140B80_type07BackCollider.attack = 0;
-    D_80140B80_type07BackCollider.collFlags = -0x7EFD;
+    D_80140B80_type07BackCollider.collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     D_80140BB8_type07BackTarget.vx = z->posX;
     D_80140B80_type07BackCollider.x = D_80140BB8_type07BackTarget.vx;
     D_80140BB8_type07BackTarget.vy = z->posY - 0x4B0;
@@ -966,7 +966,7 @@ void ZakoAI_Type23_Update_8013ED00(Zako *obj) {
         if (Zako_IsSpikeInBoxXYZ_80057014(obj, 0x1F4) != 0) {
             Zako_AddHitSphereNear_80058240(obj, 0x190, obj->posX, obj->posY + 0x64, obj->posZ, 0xA01, 0x203);
         } else if (obj->posY < y - 0x2BC) {
-            Zako_AddHitSphereNear_80058240(obj, 0x190, obj->posX, obj->posY, obj->posZ, 1, 0x101);
+            Zako_AddHitSphereNear_80058240(obj, 0x190, obj->posX, obj->posY, obj->posZ, 1, COLLSHAPE_KNOCK_SLIDE | 1);
         }
         break;
     case 3:
@@ -1050,7 +1050,7 @@ void ZakoAI_Type13_Charge_8013F0F8(Zako *e) {
     p->vz = e->velZ;
     e->flags.w = (e->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
     Obj_ApplyVelocity_80055510(e);
-    e->hit[0] = Zako_AddHitSphereNear_80058240(e, (e->radius + 0x32), e->posX, (e->posY - 0x1E), e->posZ, 1, 0x103);
+    e->hit[0] = Zako_AddHitSphereNear_80058240(e, (e->radius + 0x32), e->posX, (e->posY - 0x1E), e->posZ, 1, COLLSHAPE_KNOCK_SLIDE | 3);
 }
 
 void ZakoAI_Type13_StartCharge_8013F21C(Zako *z) {
@@ -1084,7 +1084,7 @@ void ZakoAI_Type13_Update_8013F2E0(Zako *z) {
         z->turnSpeed = 0x5B;
         z->radius = 0x3C;
         z->attack = 0x201;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->height = 0x64;
         z->hitAnim = 1;
         z->life = 6;

@@ -591,7 +591,7 @@ void ZakoAI_Type57_Update_8013E200(Zako *z) {
         z->radius = 1;
         z->height = 0x320;
         z->attack = 1;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->pathIdx = 1;
         z->flags.w = z->flags.w & ~ZAKO_FLAG_PATH_BACK;
         Zako_WarpToPathPoint_80058658((int)z, 0);
@@ -724,7 +724,7 @@ void ZakoAI_Type27_Update_8013E6BC(Zako *a) {
         a->shadowSize = 0x32;
         a->turnSpeed = 0x7D;
         a->attack = 1;
-        a->collFlags = -0x7EFD;
+        a->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         a->size = 4;
         a->height = 0x64;
         a->orbitAngle = 0;
@@ -1503,7 +1503,7 @@ void ZakoAI_Type1C_Update_80140624(Zako *z) {
         z->radius = 0x118;
         z->height = 0x2BC;
         z->attack = 1;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->size = 0xA;
         z->flags.w &= ~ZAKO_FLAG_HITTABLE;
         z->velZ = 0;
@@ -1757,7 +1757,7 @@ void ZakoAI_Type28_InitStats_80141038(Zako *z) {
     seed = z->homeX;
     z->radius = 0xC8;
     z->turnSpeed = 0x5B;
-    z->collFlags = -0x7EFD;
+    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     z->hitAnim = 5;
     z->weight = 8;
     z->size = 0xE;
@@ -1926,7 +1926,7 @@ void ZakoAI_Type10_4B_Charge_801415B8(Zako *z) {
     dir[2] = z->velZ;
     z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
     Obj_ApplyVelocity_80055510(z);
-    z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 1, 0x103);
+    z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 1, COLLSHAPE_KNOCK_SLIDE | 3);
 }
 
 s32 ZakoAI_Type10_4B_CheckSpikeHit_801416DC(Zako *z) {
@@ -1952,7 +1952,7 @@ void ZakoAI_Type10_4B_Update_80141760(Zako *z) {
         z->turnSpeed = 0x5B;
         z->radius = 0x3C;
         z->attack = 0x201;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->height = 0x64;
         z->hitAnim = 1;
         z->drops = 1;

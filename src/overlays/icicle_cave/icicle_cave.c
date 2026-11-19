@@ -530,7 +530,7 @@ void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
         obj->shadowSize = 0x190;
         obj->height = 0x320;
         obj->radius = 1;
-        obj->collFlags = -0x7EFD;
+        obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         obj->attack = 1;
         obj->velZ = 0;
         obj->velY = 0;
@@ -753,7 +753,7 @@ void ZakoAI_Type26_Init_8013E698(Zako *actor)
     actor->hitAnim = 5;
     actor->radius = 200;
     actor->turnSpeed = 91;
-    actor->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x103;
+    actor->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     actor->weight = 8;
     actor->size = 14;
     actor->anim = 1;
@@ -1117,7 +1117,7 @@ void ZakoAI_Type13_Charge_8013F278(Zako *z) {
     dst[2] = z->velZ;
     z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
     Obj_ApplyVelocity_80055510(z);
-    z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 1, 0x103);
+    z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 1, COLLSHAPE_KNOCK_SLIDE | 3);
 }
 
 void ZakoAI_Type13_StartCharge_8013F39C(Zako *z) {
@@ -1151,7 +1151,7 @@ void ZakoAI_Type13_Update_8013F460(Zako *z) {
         z->turnSpeed = 0x5B;
         z->radius = 0x3C;
         z->attack = 0x201;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->height = 0x64;
         z->hitAnim = 1;
         z->life = 6;

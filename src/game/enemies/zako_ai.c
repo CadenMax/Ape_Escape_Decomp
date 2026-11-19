@@ -298,7 +298,8 @@ void ZakoAI_Type03_0E_49_Init_8005339C(Zako *z) {
     z->unkA8 = 8;
     z->turnSpeed = 0x5B;
     z->attack = 1;
-    z->collFlags = -0x3EFD;
+    // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE | 3;
     z->radius = 0x5A;
     z->height = 0xE4;
     type = z->type;
@@ -308,7 +309,7 @@ void ZakoAI_Type03_0E_49_Init_8005339C(Zako *z) {
     switch (type) {
     case 0xE:
         z->attack = 0;
-        z->collFlags = -0x3EFF;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE | 1;
         break;
     case 0x49:
         z->size = 5;
@@ -776,7 +777,7 @@ void ZakoAI_Type4D_800542E0(Zako *z) {
         z->turnSpeed = 0x5B;
         z->radius = 0x5A;
         z->attack = 0x201;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->height = 0x1C;
         z->hitAnim = 3;
         z->anim = 0;

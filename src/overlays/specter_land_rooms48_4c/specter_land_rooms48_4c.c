@@ -319,7 +319,7 @@ void ZakoAI_Type47_Update_8013D810(Zako *a) {
     if (((a->flags.w >> 3) & 1) == 0) {
         a->shadowSize = 0x32;
         a->turnSpeed = 0x71;
-        a->collFlags = -0x7EFF;
+        a->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 1;
         a->orbitAngle = 0;
         a->attack = 0;
         a->size = 6;
@@ -435,7 +435,8 @@ void ZakoAI_Type55_Update_8013DCE4(Zako *z) {
 
     if (!((z->flags.w >> 3) & 1)) {
         z->attack = 0;
-        z->collFlags = -0x3EFF;
+        // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE | 1;
         z->shadowSize = 0;
 
         if (z->pathLen != 0) {

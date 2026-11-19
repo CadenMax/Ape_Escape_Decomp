@@ -587,7 +587,7 @@ void ZakoAI_Type10_4B_GlowCharge_8013DE8C(Zako *e) {
         e->flags.w = (e->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
         VectorNormalSS((SVECTOR *)v, (SVECTOR *)v);
         Obj_ApplyVelocity_80055510(e);
-        e->hit[0] = Zako_AddHitSphereNear_80058240(e, (e->radius + 0x32), e->posX, (e->posY - 0x1E), e->posZ, 0x401, 0x103);
+        e->hit[0] = Zako_AddHitSphereNear_80058240(e, (e->radius + 0x32), e->posX, (e->posY - 0x1E), e->posZ, 0x401, COLLSHAPE_KNOCK_SLIDE | 3);
     }
 
     if (Zako_GetGroundY_80056C78(e, 0, 0, 0) < e->posY) {
@@ -623,7 +623,7 @@ void ZakoAI_Type10_4B_Update_8013E074(Zako *z) {
         z->flags.bits.b24 = 2;
         z->radius = 0x3C;
         z->attack = 0x201;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->height = 0x64;
         z->anim = 0;
         z->hitAnim = 1;
@@ -956,7 +956,7 @@ void ZakoAI_Type3F_AddBodyHitSphere_8013EF34(Zako *z) {
         return;
     }
 
-    collFlags = 0x101;
+    collFlags = COLLSHAPE_KNOCK_SLIDE | 1;
 
     if (z->state == ZAKO_T3F_STATE_CHARGE) {
         collFlags = 0x203;
@@ -1211,7 +1211,8 @@ void ZakoAI_Type3F_Init_8013FA24(Zako *z) {
     z->weight = 0xA;
     z->height = 0x2BC;
     z->attack = 0x800;
-    z->collFlags = -0x3EFF;
+    // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE | 1;
     z->hitAnim = 1;
     z->flags.w |= ZAKO_FLAG_HANDLER_IN_KNOCKBACK;
     z->drops = 6;

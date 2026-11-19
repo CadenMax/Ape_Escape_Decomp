@@ -219,7 +219,7 @@ void ZakoAI_Type04_AttackHit_8013D468(Zako *z) {
                       (s16) (D_800EC2A0_player.posX - ((rcos(angle) * 100) >> 12)),
                       (s16) (D_800EC2A0_player.posY + 100),
                       (s16) (D_800EC2A0_player.posZ - ((rsin(angle) * 100) >> 12)),
-                      0, 0x100);
+                      0, COLLSHAPE_KNOCK_SLIDE);
     }
 }
 
@@ -633,7 +633,7 @@ void ZakoAI_Type01_Init_8013E320(Zako *z) {
     D_80141168_type01BodyBox.radius = 0xA0;
     D_80141168_type01BodyBox.height = 0x118;
     D_80141168_type01BodyBox.attack = 1;
-    D_80141168_type01BodyBox.flags = -0x7EFD;
+    D_80141168_type01BodyBox.flags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     ZakoAI_Type01_PlaceBodyBox_8013DE98(z);
     Collision_Set_80071EA4(5, &D_80141168_type01BodyBox, (CollisionOwner *)z);
     z->anim = 0;
@@ -828,8 +828,8 @@ void ZakoAI_Type4F_Init_8013EA8C(Zako *z) {
 
     z->shadowSize = 0x64;
     z->attack = 0x800;
-    // bit 14 stays a number: this zako is not a net target, so nothing reads it (collision.h)
-    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4101;
+    // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE | 1;
     z->kbForce = 4;
     z->kbIndex = 2;
     z->radius = 0x50;
@@ -1168,7 +1168,8 @@ void ZakoAI_Type00_Update_8013F694(Zako *obj) {
         t = D_800AE9D0_rand1 * 5 + 1;
         D_800AE9D0_rand1 = t;
         obj->orbitAngle = (((t >> 8) * 3 << 12) / 360) % 0x1000;
-        obj->collFlags = -0x3F00;
+        // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+        obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE;
         obj->attack = 0;
         obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
         obj->size = 0x1E;
@@ -1268,7 +1269,8 @@ void ZakoAI_Type41_Update_8013FA24(Zako *obj) {
     u16 t;
 
     if (!((obj->flags.w >> 3) & 1)) {
-        obj->collFlags = -0x3EFF;
+        // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+        obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE | 1;
         obj->height = 0xDC;
         obj->radius = 0x78;
         obj->shadowSize = 0x96;
@@ -1598,7 +1600,7 @@ void ZakoAI_Type28_InitStats_8014074C(Zako *obj) {
     temp = obj->homeX;
     obj->radius = 0xC8;
     obj->turnSpeed = 0x5B;
-    obj->collFlags = -0x7EFD;
+    obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     obj->hitAnim = 5;
     obj->weight = 8;
     obj->size = 0xE;

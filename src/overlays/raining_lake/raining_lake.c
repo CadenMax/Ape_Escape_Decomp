@@ -545,7 +545,7 @@ void ZakoAI_Type28_InitStats_8013DE20(Zako *z) {
     temp = z->homeX;
     z->radius = 0xC8;
     z->turnSpeed = 0x5B;
-    z->collFlags = -0x7EFD;
+    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     z->hitAnim = 5;
     z->weight = 8;
     z->size = 0xE;

@@ -1329,7 +1329,7 @@ void ZakoAI_Type67to69_InitSize_8013FA08(Zako *z) {
         z->size = 7;
         z->radius = 0x1B;
         z->shadowSize = 0x14;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->life = 2;
         z->drops = 0;
         z->state = ZAKO_T67to69_STATE_SPLIT_HOP;
@@ -1632,7 +1632,7 @@ void ZakoAI_Type10_4B_GlowCharge_801403E4(Zako *z) {
         z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
         VectorNormalSS(dir, dir);
         Obj_ApplyVelocity_80055510(z);
-        z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 0x401, 0x103);
+        z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 0x401, COLLSHAPE_KNOCK_SLIDE | 3);
     }
 
     if (Zako_GetGroundY_80056C78(z, 0, 0, 0) < z->posY) {
@@ -1668,7 +1668,7 @@ void ZakoAI_Type10_4B_Update_801405CC(Zako *z) {
         z->flags.bits.b24 = 2;
         z->radius = 0x3C;
         z->attack = 0x201;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->height = 0x64;
         z->anim = 0;
         z->hitAnim = 1;

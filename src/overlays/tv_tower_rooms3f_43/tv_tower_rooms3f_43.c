@@ -1899,7 +1899,7 @@ void ZakoAI_Type42_4C_AddBodyHitSphere_80140578(Zako *z) {
                 (z->posX + ((z->dir.vx * 0x7D) >> 0xB)),
                 (z->posY - 0xC8),
                 (z->posZ + ((z->dir.vz * 0x7D) >> 0xB)),
-                0, 0x100);
+                0, COLLSHAPE_KNOCK_SLIDE);
         }
     }
 }
@@ -1926,7 +1926,8 @@ void ZakoAI_Type42_4C_Update_801407DC(Zako *a) {
     Vec3s v;
 
     if (((a->flags.w >> 3) & 1) == 0) {
-        a->collFlags = -0x3EFF;
+        // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+        a->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE | 1;
         a->life = 5;
         a->flags.bits.hittable = 0;
         a->flags.bits.b24 = 1;
@@ -2091,7 +2092,7 @@ void ZakoAI_Type48_Update_80140E94(Zako *z) {
         z->life = 0x1E;
         z->hitAnim = 1;
         z->drops = 1;
-        z->collFlags = -0x7EFF;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 1;
         z->weight = 0xA;
         z->attack = 0;
         z->anim = 0;

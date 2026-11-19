@@ -881,7 +881,8 @@ void ZakoAI_Type59to5E_Update_8013EFBC(Zako *obj) {
         obj->shadowSize = 0x3C;
         obj->turnSpeed = 0x5B;
         obj->radius = 100;
-        obj->collFlags = -0x3EFF;
+        // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+        obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE | 1;
         obj->attack = 0;
         obj->posY = obj->homeY - 0xD7;
         obj->flags.w |= ZAKO_FLAG_WIDE_CULL;
@@ -1106,7 +1107,7 @@ void ZakoAI_Type26_Init_8013FA0C(Zako *actor)
     actor->hitAnim = 5;
     actor->radius = 200;
     actor->turnSpeed = 91;
-    actor->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x103;
+    actor->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     actor->weight = 8;
     actor->size = 14;
     actor->anim = 1;
@@ -1305,7 +1306,7 @@ void ZakoAI_Type13_Charge_80140160(Zako *z) {
     dst->z = z->velZ;
     z->flags.w = (z->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
     Obj_ApplyVelocity_80055510(z);
-    z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 1, 0x103);
+    z->hit[0] = Zako_AddHitSphereNear_80058240(z, (z->radius + 0x32), z->posX, (z->posY - 0x1E), z->posZ, 1, COLLSHAPE_KNOCK_SLIDE | 3);
 }
 
 void ZakoAI_Type13_StartCharge_80140284(Zako *z) {
@@ -1339,7 +1340,7 @@ void ZakoAI_Type13_Update_80140348(Zako *z) {
         z->turnSpeed = 0x5B;
         z->radius = 0x3C;
         z->attack = 0x201;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->height = 0x64;
         z->hitAnim = 1;
         z->life = 6;

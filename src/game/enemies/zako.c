@@ -446,7 +446,7 @@ void Zako_InitSlot_80050D24(Zako *z, s32 type) {
     z->dir.vy = 0;
     z->attack = 1;
     z->dir.vz = 0x1000;
-    z->collFlags = -0x7EFD;
+    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     z->kbMode = ZAKO_KB_NONE;
     z->kbIndex = 0;
     z->radius = 0x30;

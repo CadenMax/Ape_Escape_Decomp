@@ -1006,7 +1006,7 @@ void ZakoAI_Type3C_Update_8013EA4C(Zako *z) {
             if (Zako_PopHitResult_8005830C(z, 0) == CONTACT_ATTACK_LANDED) {
                 z->flags.w |= 1;
             } else {
-                z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x1F4, z->posX, z->posY, z->posZ, 0, 0x100);
+                z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0x1F4, z->posX, z->posY, z->posZ, 0, COLLSHAPE_KNOCK_SLIDE);
             }
         }
 
@@ -1226,7 +1226,7 @@ void ZakoAI_Type57_Update_8013F740(Zako *z) {
         z->radius = 1;
         z->height = 0x320;
         z->attack = 1;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->pathIdx = 1;
         z->flags.w = z->flags.w & ~ZAKO_FLAG_PATH_BACK;
         Zako_WarpToPathPoint_80058658((int)z, 0);
@@ -1335,7 +1335,7 @@ void ZakoAI_Type47_Update_8013FB20(Zako *a) {
     if (((a->flags.w >> 3) & 1) == 0) {
         a->shadowSize = 0x32;
         a->turnSpeed = 0x71;
-        a->collFlags = -0x7EFF;
+        a->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 1;
         a->orbitAngle = 0;
         a->attack = 0;
         a->size = 6;

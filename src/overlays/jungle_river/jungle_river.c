@@ -291,7 +291,8 @@ void ZakoAI_Type37_HandleSignals_8013D0EC(Zako *e) {
 // Called through a cast where the bytes need it: calls that pass no arguments.
 void ZakoAI_Type37_Init_8013D274(Zako *obj) {
     obj->height = -0x12C;
-    obj->collFlags = -0x3EFF;
+    // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+    obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE | 1;
     obj->shadowSize = 0xA0;
     obj->height = -0x14A;
     obj->radius = 0xA0;
@@ -932,7 +933,8 @@ void ZakoAI_Type4E_Init_8013E8A8(Zako *z) {
     z->shadowSize = 0x15E;
     z->radius = 0x12C;
     z->height = 0x30C;
-    z->collFlags = -0x3F00;
+    // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE;
     z->attack = 0;
     z->flags.w &= ~ZAKO_FLAG_HITTABLE;
     z->life = 0x24;
@@ -1432,6 +1434,8 @@ void ZakoAI_Type52_Zap_8013FAF4(Zako *obj, SVECTOR *pos) {
             obj->flags.w |= 1;
             Obj_Countdown_800558AC(obj, 0x1E);
         } else {
+            // class 0x100 stays a number: the zap hurts Spike only while he swims, where Player_HandleContact_80067028
+            // reads it as the swim hurt, the same as class 0x200 (from the code)
             obj->hit[0] = Zako_AddHitSphereNear_80058240(obj, 0x400, pos->vx, pos->vy, pos->vz, 0x401, 0x103);
         }
     }
@@ -1570,7 +1574,8 @@ void ZakoAI_Type52_Init_80140214(Zako *self) {
     self->turnSpeed = 0x16;
     self->size = 0x1B;
     self->attack = 0x400;
-    self->collFlags = -0x3EFF;
+    // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+    self->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE | 1;
     self->height = 0x12C;
     self->radius = 0x10E;
     self->flags.w |= 0x10000;
@@ -1842,7 +1847,7 @@ void ZakoAI_Type2E_Update_80140BC8(Zako *obj) {
         obj->turnSpeed = 0x5B;
         obj->height = 0x320;
         obj->radius = 1;
-        obj->collFlags = -0x7EFD;
+        obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         obj->attack = 1;
         obj->velZ = 0;
         obj->velY = 0;

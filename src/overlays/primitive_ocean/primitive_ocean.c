@@ -626,6 +626,8 @@ void ZakoAI_Type0A_58_Update_8013E068(Zako *obj) {
         obj->shadowSize = 0x64;
         obj->radius = 0xC8;
         obj->attack = 1;
+        // class 0x100 stays a number: the shark's hit spheres copy this word and meet Spike only in the water, where
+        // Player_HandleContact_80067028 reads it as the swim hurt, the same as class 0x200 (from the code)
         obj->collFlags = -0x7EFF;
         obj->height = 0;
         obj->heading = 0;
@@ -1154,7 +1156,7 @@ void ZakoAI_Type28_InitStats_8013F3D0(Zako *z) {
     hx = z->homeX;
     z->radius = 0xC8;
     z->turnSpeed = 0x5B;
-    z->collFlags = -0x7EFD;
+    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     z->hitAnim = 5;
     z->weight = 8;
     z->size = 0xE;
@@ -1286,7 +1288,7 @@ void ZakoAI_Type36_PushSphere_8013F790(Zako *z) {
         (z->posX + ((z->dir.vx * 25) >> 9)),
         (z->posY - 0xBE),
         (z->posZ + ((z->dir.vz * 25) >> 9)),
-        0, 0x100);
+        0, COLLSHAPE_KNOCK_SLIDE);
 }
 
 void ZakoAI_Type36_FireShot_8013F878(Zako *z, s32 phase) {
@@ -1711,7 +1713,7 @@ void ZakoAI_Type10_4B_Charge_801407DC(Zako *entity) {
     entity->flags.w = (entity->flags.w & ~ZAKO_FLAG_ROT_MODE) | ZAKO_FLAG_ROT_DIR;
     Obj_ApplyVelocity_80055510(entity);
     entity->hit[0] = Zako_AddHitSphereNear_80058240(entity, (entity->radius + 0x32), entity->posX,
-                                  (entity->posY - 0x1E), entity->posZ, 1, 0x103);
+                                  (entity->posY - 0x1E), entity->posZ, 1, COLLSHAPE_KNOCK_SLIDE | 3);
 }
 
 s32 ZakoAI_Type10_4B_CheckSpikeHit_80140900(Zako *e) {
@@ -1738,7 +1740,7 @@ void ZakoAI_Type10_4B_Update_80140984(Zako *z) {
         z->turnSpeed = 0x5B;
         z->radius = 0x3C;
         z->attack = 0x201;
-        z->collFlags = -0x7EFD;
+        z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         z->height = 0x64;
         z->hitAnim = 1;
         z->drops = 1;

@@ -52,7 +52,8 @@ void ZakoAI_Type59to5E_Update_8013D770(Zako *obj) {
         obj->shadowSize = 0x3C;
         obj->turnSpeed = 0x5B;
         obj->radius = 100;
-        obj->collFlags = -0x3EFF;
+        // bit 14 stays a number: a zako is not a net target, so nothing reads it (from the code)
+        obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x4000 | COLLSHAPE_KNOCK_SLIDE | 1;
         obj->attack = 0;
         obj->posY = obj->homeY - 0xD7;
         obj->flags.w |= ZAKO_FLAG_WIDE_CULL;

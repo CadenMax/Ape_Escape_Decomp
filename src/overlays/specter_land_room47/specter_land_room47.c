@@ -380,7 +380,7 @@ void ZakoAI_Type56_SatellitesInit_8013D910(void) {
         D_80140A60_satellites[i].radius = 0x50;
         D_80140A60_satellites[i].height = 0x82;
         D_80140A60_satellites[i].dir.pad = 3;
-        D_80140A60_satellites[i].collFlags = -0x7EFD;
+        D_80140A60_satellites[i].collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         D_80140A60_satellites[i].attack = 1;
         D_80140A60_satellites[i].id = i;
         D_80140A60_satellites[i].size = 0;
@@ -953,7 +953,7 @@ void ZakoAI_Type56_Init_8013ED4C(Zako *actor)
 {
     actor->shadowSize = 180;
     actor->attack = 1;
-    actor->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x103;
+    actor->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     actor->radius = 220;
     actor->height = 40;
     actor->turnSpeed = 56;
@@ -968,7 +968,7 @@ void ZakoAI_Type56_Init_8013ED4C(Zako *actor)
     D_80140D00_upperCollider.radius = 160;
     D_80140D00_upperCollider.height = 360;
     D_80140D00_upperCollider.attack = 1;
-    (&D_80140D00_upperCollider)->flags = COLLSHAPE_FLAG_PUSHES_PLAYER | 0x103;
+    (&D_80140D00_upperCollider)->flags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     ZakoAI_Type56_PlaceUpperCollider_8013EC24(actor);
     Collision_Set_80071EA4(4, &D_80140D00_upperCollider, (CollisionOwner *)actor);
     Target_Add_8007CDE8(&D_80140D38_upperTarget);
@@ -1145,6 +1145,8 @@ void ZakoAI_Type39_BodyHitSphere_8013F37C(Zako *z) {
     }
 
     if (z->anim == 1) {
+        // class 0x100 stays a number: for attack 0xA00 Player_HandleContact_80067028 returns before it reads the class
+        // (from the code)
         z->hit[0] = Zako_AddHitSphereNear_80058240(z, 0xC8, z->posX, (z->posY - 0xA0), z->posZ, 0xA01, 0x101);
     }
 }
@@ -1182,7 +1184,7 @@ void ZakoAI_Type39_Init_8013F528(Zako *z) {
     z->shadowSize = 0xB4;
     z->turnSpeed = 0x2D;
     z->attack = 1;
-    z->collFlags = -0x7EFD;
+    z->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
     z->radius = 0x8C;
     z->height = 0x168;
     z->weight = 0xA;

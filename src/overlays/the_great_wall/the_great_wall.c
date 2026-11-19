@@ -349,7 +349,7 @@ void ZakoAI_Type45_Update_8013D9D8(Zako *obj) {
         obj->unk8F = 0;
         obj->radius = 1;
         obj->height = 0x320;
-        obj->collFlags = -0x7EFD;
+        obj->collFlags = COLLSHAPE_FLAG_PUSHES_PLAYER | COLLSHAPE_KNOCK_SLIDE | 3;
         obj->attack = 1;
         obj->orbitAngle = 0;
         obj->flags.w &= ~ZAKO_FLAG_HITTABLE;
