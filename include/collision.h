@@ -53,6 +53,11 @@ typedef struct CollisionShape {
                                             // D_800B0330_contactKnockback, or D_800B0344_contactVelScale in class 0x100
 #define COLLSHAPE_KNOCK_AIRBORNE 0x0200     // the hit zako gets ZAKO_KB_AIRBORNE (any other class: kbMode 5, the
                                             // slide), when no knock-back is forced (kbForce, zakoCtl.kbMode)
+#define COLLSHAPE_KNOCK_SLIDE 0x0100        // written on a zako's own shape; each reader slides the one it touches
+                                            // back along the ground: a hit zako gets ZAKO_KB_SLIDE (as for every
+                                            // class but COLLSHAPE_KNOCK_AIRBORNE), Spike PLAYER_CONTACT_PUSH
+                                            // (player.c: a stagger or knock-back, no lift) (from the code; seen in
+                                            // game on Spike)
 #define COLLSHAPE_FLAG_NET_SKIPS 0x4000     // on a COLLISION_NET_TARGET body: Collision_UpdateAttack_800780E8 lets a
                                             // COLLISION_NET attack pass it by
 #define COLLSHAPE_FLAG_PUSHES_PLAYER 0x8000 // Collision_PushBodies_8007780C moves a COLLISION_PLAYER or

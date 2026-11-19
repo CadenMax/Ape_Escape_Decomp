@@ -362,7 +362,7 @@ void Hud_DrawCookies_8005E4D8(void) {
 
     for (i = D_800EC388_playerCookies - 1; i >= 0; i--) {
         p->len = 5;
-        p->mode = 0xE100020F;
+        p->mode = _get_mode(0, 1, getTPage(0, 0, 960, 0));
         p->color.b[3] = 0x67;
         p->clut = 0x367F;
         p->x = D_800B02C0_cookiePos[i].x;
@@ -383,7 +383,7 @@ void Hud_DrawCookies_8005E4D8(void) {
     p->h = 0x3F;
     p->x = 0x18;
     p->y = 0x26;
-    p->mode = 0xE100021A;
+    p->mode = _get_mode(0, 1, getTPage(0, 0, 640, 256));
     p->clut = 0x7A2B;
     addPrim24m(ot, p);
     p++;
@@ -398,7 +398,7 @@ void Hud_DebugStateBar_8005E624(void) {
 
     p->len = 9;
     p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
-    p->mode = 0xE1000200;
+    p->mode = _get_mode(0, 1, getTPage(0, 0, 0, 0));
     k = D_800EC310_playerStateFlags[0] & 0xF;
     if (k != 0)
         k = 8 - k;
@@ -675,7 +675,7 @@ void Pad_DebugSticks_8005EF58(void) {
     QUAD(x1 + 0xFB, y1 + 0x19, 0x80);
 
     ((ModePolyF4 *)p)->len = 6;
-    ((ModePolyF4 *)p)->mode = 0xE1000200;
+    ((ModePolyF4 *)p)->mode = _get_mode(0, 1, getTPage(0, 0, 0, 0));
     ((ModePolyF4 *)p)->code = (GPU_CODE_POLY_F4 | GPU_CODE_SEMI_TRANS);
     ((ModePolyF4 *)p)->r = 0;
     ((ModePolyF4 *)p)->g = 0xFF;
@@ -691,7 +691,7 @@ void Pad_DebugSticks_8005EF58(void) {
     addpOtM(ot, p);
     p = (POLY_F4 *)((ModePolyF4 *)p + 1);
     ((ModePolyF4 *)p)->len = 6;
-    ((ModePolyF4 *)p)->mode = 0xE1000200;
+    ((ModePolyF4 *)p)->mode = _get_mode(0, 1, getTPage(0, 0, 0, 0));
     ((ModePolyF4 *)p)->code = (GPU_CODE_POLY_F4 | GPU_CODE_SEMI_TRANS);
     ((ModePolyF4 *)p)->r = 0;
     ((ModePolyF4 *)p)->g = g;
@@ -807,8 +807,7 @@ void Hud_DrawMonkeyIcons_8005F310(s32 x, s32 y) {
         }
     }
 
-    setlen(p.sprt, 1);
-    p.tpage->code[0] = 0xE100020F;
+    setDrawTPage(p.tpage, 0, 1, getTPage(0, 0, 960, 0));
     addpOtM(ot, p.sprt);
     p.sprt = (SPRT *)(p.tpage + 1);
     D_800EC414_gamePrim = p.sprt;
@@ -830,7 +829,7 @@ void Hud_DrawLivesIcon_8005F62C(s32 x, s32 y) {
     p->w = 32;
     p->h = 32;
     p->x = x;
-    p->mode = 0xE100024F;
+    p->mode = _get_mode(0, 1, getTPage(0, 2, 960, 0));
     p->y = y;
     addp(ot, p);
     p++;
@@ -852,7 +851,7 @@ void Hud_DrawRankIcon_8005F6BC(s32 x, s32 y, u32 v, s16 *arr) {
         n--;
     if (n != 0) {
         p->clut = (n << 6) | 0x37;
-        p->mode = 0xE100023D;
+        p->mode = _get_mode(0, 1, getTPage(0, 1, 832, 256));
         p->len = 5;
         p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->xy = (y << 16) | x;
@@ -878,7 +877,7 @@ void Hud_DrawDigit_8005F7A0(s32 x, s32 y, s32 digit) {
     p->color.b[3] = 0x67;
     p->w = 24;
     p->h = 24;
-    p->mode = 0xE100021D;
+    p->mode = _get_mode(0, 1, getTPage(0, 0, 832, 256));
     p->x = x;
     p->y = y;
     v = ((digit / 3) * 24 + 160) << 8;
@@ -943,7 +942,7 @@ void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
         }
 
         p->len = 5;
-        p->mode = 0xE100025D;
+        p->mode = _get_mode(0, 1, getTPage(0, 2, 832, 256));
         p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->x0 = x;
         p->y0 = y;
@@ -954,7 +953,7 @@ void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
         p++;
         x += 8;
         p->len = 5;
-        p->mode = 0xE100025D;
+        p->mode = _get_mode(0, 1, getTPage(0, 2, 832, 256));
         p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->x0 = x;
         p->y0 = y;
@@ -967,7 +966,7 @@ void Hud_DrawTime_8005F9A8(s32 x, s32 y, u32 t) {
 
         if (d2 != 0) {
             p->len = 5;
-            p->mode = 0xE100025D;
+            p->mode = _get_mode(0, 1, getTPage(0, 2, 832, 256));
             p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             p->x0 = x;
             p->y0 = y;
@@ -994,7 +993,7 @@ void Hud_DrawClockIcon_8005FCC4(s32 x, s32 y, s32 frame) {
     p->len = 5;
     p->color.b[3] = 0x65;
     p->x = x;
-    p->mode = 0xE100021D;
+    p->mode = _get_mode(0, 1, getTPage(0, 0, 832, 256));
     p->y = y;
     p->u = (frame % 4) * 16 + 80;
     p->v = ((frame % 8) / 4) * 16 - 32;
@@ -1214,8 +1213,7 @@ void Radar_DrawFrame_80060354(s32 x, s32 y, s32 w, s32 h) {
         }
     }
 
-    setlen(p.sprt8, 1);
-    p.tpage->code[0] = 0xE100025A;
+    setDrawTPage(p.tpage, 0, 1, getTPage(0, 2, 640, 256));
     addPrim24m(ot, p.sprt8);
     p.sprt8 = (SPRT_8 *)(p.tpage + 1);
     D_800EC410_game.prim = p.sprt8;
@@ -1262,7 +1260,7 @@ void Radar_DrawMonkeyInfo_80060468(Monkey *a) {
     p = D_800EC410_game.prim;
     ot = &((OtBuf *)D_800EC410_game.db[0].ot)[D_800EC410_game.bufIdx].ot[4096];
     p->len = 5;
-    p->mode = 0xE100023A;
+    p->mode = _get_mode(0, 1, getTPage(0, 1, 640, 256));
     p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
     p->wh = 0x180018;
     p->xy = 0x100020;

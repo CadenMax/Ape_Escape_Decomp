@@ -233,13 +233,22 @@
 #define MONKEY_EDGE_DASH_BRAKE 0x1000000
 
 // MonkeyNode.flags bits (docs/monkeys.md, "Route graph nodes"); Monkey_EnterNode_80040DB0 acts on most of them when a
-// monkey arrives at the node. Bits 8 (a wait outside the room-0x46 / stage-kind mode, a hit reaction in it: two
-// meanings) and 0x800 (Mechanism_Signal command 0, which has no name) stay numbers, and so does the mask 0x1800C.
+// monkey arrives at the node. Bit 0x800 (Mechanism_Signal command 0, which has no name) stays a number, and so does the
+// mask 0x1800C. Bit 8 has two names, one per mode of Monkey_StageKind368OrRoom46_80033A0C, because every test of it
+// tests the mode too.
 // 4: the monkey stops at the node in action 0x42 for param updates (Monkey.nodeWait), with MONKEY_FLAG_NODE_WAIT set
 // (from the code). Seen in RAM in Dexter's Island room 0x1A with no input: an alerted monkey arriving at such nodes
 // (param 60) stood still in action 0x42 six times, nodeWait 59 on the first row and counted down to 0, 120 VSyncs each
 // (the first 118).
 #define MONKEY_NODE_WAIT 0x4
+// 8 outside the Monkey_StageKind368OrRoom46_80033A0C mode: the monkey waits at the node until the target is nearer
+// than param. Monkey_EnterNode_80040DB0 stops it in a random in-place action with MONKEY_FLAG_NODE_WAIT while the
+// target is farther; MonkeyAct_InPlace_8003DC9C and Monkey_Think_800412D0 move it on once the target is nearer, the
+// same test as the unreferenced Monkey_NodeTriggered_80034A4C's (from the code).
+#define MONKEY_NODE_WAIT_UNTIL_NEAR 0x8
+// 8 in that mode: Monkey_EnterNode_80040DB0 stops the monkey at the node in in-place action 0x26 (when its hitKind is
+// Obj_ContactKind_80039304's kind) or 0x16, with MONKEY_FLAG_NODE_WAIT, calm (from the code).
+#define MONKEY_NODE_STOP_IN_PLACE 0x8
 // 0x10: Monkey_Think_800412D0 hides the monkey while this node is nodeHistory[1] (from the code).
 #define MONKEY_NODE_HIDE 0x10
 // 0x20: arriving sets MONKEY_FLAG_HOLD_NODE, arriving at any other node clears it (from the code). Seen in RAM in Urban

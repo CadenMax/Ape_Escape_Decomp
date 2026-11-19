@@ -984,7 +984,7 @@ void SpecterLand_Room53Boss_UpdateLockOns_8013E97C(void) {
         if (e->timer < 20 && (e->timer & 1)) {
             SprM *s = p.sprM;
             setlen(s, 5);
-            s->mode = 0xE1000208;
+            s->mode = _get_mode(0, 1, getTPage(0, 0, 512, 0));
             s->rgbc = 0x67000000;
             s->xy = ((sy << 16) + 0xFFE00000) | ((sx - 0x40) & 0xFFFF);
             s->wh = 0x100030;
@@ -1059,7 +1059,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     for (i = 0; i >= 0; i--) {
         if ((D_801408C0_bossCtl.lockOnWait & 7) < 5) {
             setlen(p.b, 5);
-            p.room53BossDrawHudSprM->mode = 0xE1000208;
+            p.room53BossDrawHudSprM->mode = _get_mode(0, 1, getTPage(0, 0, 512, 0));
             p.room53BossDrawHudSprM->rgbc = 0x67000000;
             p.room53BossDrawHudSprM->xy = (D_80140450_hudSprites[i].y << 16) | (u16)D_80140450_hudSprites[i].x;
             p.room53BossDrawHudSprM->wh = (D_80140450_hudSprites[i].h << 16) | D_80140450_hudSprites[i].w;
@@ -1070,7 +1070,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     }
 
     setlen(p.b, 5);
-    p.room53BossDrawHudSprM->mode = 0xE1000208;
+    p.room53BossDrawHudSprM->mode = _get_mode(0, 1, getTPage(0, 0, 512, 0));
     p.room53BossDrawHudSprM->rgbc = 0x67000000;
     p.room53BossDrawHudSprM->xy = ((D_801408C0_bossCtl.spikeSY - 0x20) << 16) | ((D_801408C0_bossCtl.spikeSX - 0x40) & 0xFFFF);
     p.room53BossDrawHudSprM->wh = 0x100030;
@@ -1116,8 +1116,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     p.polyG4->xy3 = 0x1000180;
     ADDP(p.b);
     p.polyG4++;
-    setlen(p.b, 1);
-    p.tpage->code[0] = 0xE1000220;
+    setDrawTPage(p.tpage, 0, 1, getTPage(0, 1, 0, 0));
     ADDP(p.b);
     p.tpage++;
     gte_ldv0(&D_801408E4_muzzlePoint);
@@ -1131,7 +1130,7 @@ void SpecterLand_Room53Boss_DrawHud_8013EE04(void) {
     }
 
     setlen(p.b, 5);
-    p.room53BossDrawHudSprM->mode = 0xE1000286;
+    p.room53BossDrawHudSprM->mode = _get_mode(0, 1, getTPage(1, 0, 384, 0));
     p.room53BossDrawHudSprM->rgbc = 0x65000000;
     p.room53BossDrawHudSprM->xy = ((y + D_801408C0_bossCtl.roll + D_801408C0_bossCtl.recoil) << 16) | (((s16)sx - 0x2E + D_801408C0_bossCtl.roll * 4) & 0xFFFF);
     p.room53BossDrawHudSprM->wh = 0x71005C;
@@ -1260,7 +1259,7 @@ void SpecterLand_Room53Boss_DrawReadout_8013F848(void) {
         for (j = 0; j < D_80140D30_readout.len[i]; j++) {
             r = r * 5 + 1;
             p.b[3] = 5;
-            p.tSprt->tpage = 0xE1000228;
+            p.tSprt->tpage = _get_mode(0, 1, getTPage(0, 1, 512, 0));
             p.tSprt->code = 0x660C280A;
             p.tSprt->xy = ((i * 6 + 0x58) << 16) | (u16)(j * 3 + 0xFC);
             p.tSprt->wh = 0x50002;

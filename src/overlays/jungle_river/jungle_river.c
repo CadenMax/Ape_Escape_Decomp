@@ -637,7 +637,7 @@ void ZakoAI_Type2D_Update_8013DE78(Zako *actor) {
         actor->shadowSize = 0x32;
         actor->turnSpeed = 0x5B;
         actor->attack = 2;
-        actor->collFlags = 0x103;
+        actor->collFlags = COLLSHAPE_KNOCK_SLIDE | 3;
         actor->turnSpeed = 0x16;
         actor->radius = 0xDC;
         actor->height = 0xA0;
@@ -1736,7 +1736,7 @@ void ZakoAI_Type3E_Init_80140760(Zako *obj) {
 
     obj->turnSpeed = 0x7D;
     obj->attack = 1;
-    obj->collFlags = 0x103;
+    obj->collFlags = COLLSHAPE_KNOCK_SLIDE | 3;
     obj->size = 4;
     obj->radius = 0x1E;
     obj->weight = 0xA;

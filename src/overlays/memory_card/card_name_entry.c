@@ -441,8 +441,7 @@ s32 CardMenu_DrawNameEntry_8013BC84(void) {
     CardMenu_DrawIcon_80139484(5, 0x9C, D_8013C5F0_buttonPressTimers[3] + 0xD0);
     CardMenu_DrawIcon_80139484(6, 0x10F, 0xD0);
 
-    setlen(D_800EC410_game.prim, 1);
-    ((DR_TPAGE *)D_800EC410_game.prim)->code[0] = 0xE1000217;
+    setDrawTPage(D_800EC410_game.prim, 0, 1, getTPage(0, 0, 448, 256));
     LINK_PRIM();
     D_800EC410_game.prim += sizeof(DR_TPAGE);
 

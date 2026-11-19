@@ -254,7 +254,8 @@ void Boot_ShowModchipWarning_80137F48(void) {
     PutDrawEnv(&draw);
     PutDispEnv(&disp);
     prim[0] = 0x2000000;
-    prim[1] = 0xE6000002;
+    prim[1] = 0xE6000002; // mask command with bit 1 (draw only over pixels whose mask bit is clear): Sony's
+                          // header has no macro for it, its setDrawStp sets only bit 0
     prim[2] = 0;
     DrawPrim(prim);
     D_801384A0_glyphColor = 0xFFFF;

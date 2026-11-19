@@ -1020,7 +1020,7 @@ void Gfx_EmitDepthCuedGT4_80044F14(s32 mask) {
                 a = s->v[1].sxy.w;
                 gte_dpcs();
                 f->len = 9;
-                f->mode = 0xE1000240;
+                f->mode = _get_mode(0, 1, getTPage(0, 2, 0, 0));
                 f->rgb0.b[3] = 0x3A;
                 f->xy1 = a;
                 gte_strgbn_mm(22, &f->rgb1);

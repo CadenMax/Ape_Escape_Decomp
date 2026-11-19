@@ -204,7 +204,7 @@ void SpecterFactory_TankFirstPersonSprite_8013D058(void) {
     p = D_800EC410_game.prim;
     ot = (OtBuf8013 *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     setlen(p, 5);
-    p->tpage = 0xE100021B;
+    p->tpage = _get_mode(0, 1, getTPage(0, 0, 704, 256));
     p->rgbc = (t << 16) | (t << 8) | t | 0x66000000;
     p->xy = 0x7000A4;
     p->wh = 0x200038;
@@ -258,7 +258,7 @@ void SpecterFactory_TankCamFollow_8013D148(CameraActor *a) {
 
 // ---- Zako types 0x42, 0x4C ------------------------------------------------
 
-void ZakoAI_Type42_4C_InitPart_8013D37C(Zako *src, UnkDst *dst, s32 id)
+void ZakoAI_Type42_4C_LoadModelAtZako_8013D37C(Zako *src, UnkDst *dst, s32 id)
 {
     Zako_SetTypeModel_80052058((Zako *)dst, id);
     Zako_GetAnimTable_800520C8((Zako *)dst, id);
@@ -666,10 +666,10 @@ void ZakoAI_Type10_4B_Update_8013E150(Zako *z) {
 // ---- Zako types 0x42, 0x4C ------------------------------------------------
 
 void ZakoAI_Type42_4C_LoadParts_8013E464(Zako *z) {
-    ZakoAI_Type42_4C_InitPart_8013D37C(z, (UnkDst *)&D_80141788_type42Parts[0], 0x85);
-    ZakoAI_Type42_4C_InitPart_8013D37C(z, (UnkDst *)&D_80141788_type42Parts[1], 0x86);
-    ZakoAI_Type42_4C_InitPart_8013D37C(z, (UnkDst *)&D_80141788_type42Parts[2], 0xB4);
-    ZakoAI_Type42_4C_InitPart_8013D37C(z, (UnkDst *)&D_80141788_type42Parts[3], 0x87);
+    ZakoAI_Type42_4C_LoadModelAtZako_8013D37C(z, (UnkDst *)&D_80141788_type42Parts[0], 0x85);
+    ZakoAI_Type42_4C_LoadModelAtZako_8013D37C(z, (UnkDst *)&D_80141788_type42Parts[1], 0x86);
+    ZakoAI_Type42_4C_LoadModelAtZako_8013D37C(z, (UnkDst *)&D_80141788_type42Parts[2], 0xB4);
+    ZakoAI_Type42_4C_LoadModelAtZako_8013D37C(z, (UnkDst *)&D_80141788_type42Parts[3], 0x87);
     z->unk8F = 0;
     ZakoAI_Type42_4C_InitShots_8013DC14();
 }
@@ -1421,8 +1421,7 @@ s32 Mechanism_ShellShardsUpdate_8013FDF0(void) {
                 prim.polyG3->xy2 = sp->sxy[2];
                 addPrim(&ot[sp->otz], prim.polyG3);
                 prim.polyG3++;
-                setlen(prim.polyG3, 1);
-                prim.tpage->code[0] = 0xE1000220;
+                setDrawTPage(prim.tpage, 0, 1, getTPage(0, 1, 0, 0));
                 addPrim(&ot[sp->otz], prim.polyG3);
                 prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
             }
@@ -1443,7 +1442,7 @@ void SpecterFactory_TankShellImpact_8014022C(void *pos, void *dir) {
 
 // ---- Mechanisms -----------------------------------------------------------
 
-// Mechanism fields as Mechanism_ShiftSwitchInit_801402A0 and Mechanism_CountEventUpdate_80140590 use them:
+// Mechanism fields as Mechanism_ShiftSwitchInit_801402A0 and Mechanism_SpecterFactoryCountEventUpdate_80140590 use them:
 //   state: Mechanism.state: 0 waiting, 1 count passed while playerMode was 8 (capture), 2 fired (or passed already at Init)
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold; 0x08
 //   unkA (startState): start state: 0 = state 0 (mesh0 bound); nonzero = state 1 (target triggered, mesh1 bound); it is the restored saved state (Mechanisms_RestoreStates_8005AF6C writes it on re-entry) (seen in game); the count must exceed this; also read as threshold
@@ -1524,12 +1523,13 @@ s32 Mechanism_SwitchOffsetPos_80140454(Mechanism *e, RoomObj *pos, s32 delta) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_CountEventInit_80140538 uses them:
+// Mechanism fields as Mechanism_SpecterFactoryCountEventInit_80140538 uses them:
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold
 //   unkA (threshold): the count must exceed this
-// Mechanism fields as Mechanism_CountEventInit_80140538 uses them:
+// Mechanism fields as Mechanism_SpecterFactoryCountEventInit_80140538 uses them:
 //   unk16 (count)
-s32 Mechanism_CountEventInit_80140538(Mechanism *e) {
+// Specter's Factory's count event (rooms 0x38-0x3A); TV Tower's is other code, so each has its stage name.
+s32 Mechanism_SpecterFactoryCountEventInit_80140538(Mechanism *e) {
     ActorList *list;
 
     list = (ActorList *)D_800EC410_game.mechanisms;
@@ -1543,7 +1543,7 @@ s32 Mechanism_CountEventInit_80140538(Mechanism *e) {
 }
 
 // Like CamOnCount_Update_8009309C, but the count must exceed threshold (CamOnCount: reach it), there is no negative-watchEntry check, it also triggers target1 / target2 (unkE / unk10), eventCam 0 starts no camera, and in gameMode 0x13 it skips the camera and the freeze.
-s32 Mechanism_CountEventUpdate_80140590(Mechanism *e)
+s32 Mechanism_SpecterFactoryCountEventUpdate_80140590(Mechanism *e)
 {
     Mechanism *counter;
     s16 cam;
@@ -1902,7 +1902,7 @@ MechanismHandler D_801415D4[] = {
     { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
     { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
     { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
-    { Mechanism_CountEventInit_80140538, Mechanism_CountEventUpdate_80140590, 0 },
+    { Mechanism_SpecterFactoryCountEventInit_80140538, Mechanism_SpecterFactoryCountEventUpdate_80140590, 0 },
     { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
     { (s32 (*)(Mechanism *))Mechanism_ShellShardsInit_8013FC48, (s32 (*)(Mechanism *))Mechanism_ShellShardsUpdate_8013FDF0, 0 },
     { 0 },
@@ -1919,7 +1919,7 @@ MechanismHandler D_80141634[] = {
     { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
     { CountDisplay_Update_80092F54, CountDisplay_Update_80092F54, 0 },
     { (s32 (*)(Mechanism *))Mechanism_EmptyInit_80090F90, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_80090F98, 0 },
-    { Mechanism_CountEventInit_80140538, Mechanism_CountEventUpdate_80140590, 0 },
+    { Mechanism_SpecterFactoryCountEventInit_80140538, Mechanism_SpecterFactoryCountEventUpdate_80140590, 0 },
     { 0 },
 };
 
@@ -1930,7 +1930,7 @@ MechanismHandler D_801416B8[] = {
     { RiseOnActor_Init_8008F040, RiseOnActor_Update_8008F19C, 0 },
     { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
     { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
-    { Mechanism_CountEventInit_80140538, Mechanism_CountEventUpdate_80140590, 0 },
+    { Mechanism_SpecterFactoryCountEventInit_80140538, Mechanism_SpecterFactoryCountEventUpdate_80140590, 0 },
     { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
     { 0 },
 };

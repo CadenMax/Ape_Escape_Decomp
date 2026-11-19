@@ -487,7 +487,7 @@ void Effect_UpdateChunks_800705C0(void) {
             }
 
             p->tag.len = 9;
-            p->c0 = (tpg & 0x9FF) | 0xE1000200;
+            p->c0 = _get_mode(0, 1, tpg);
             p->c0 = mk(flag, D_800B20E4_chunkVertColors[f->i0] | 0x34000000);
             p->xy0 = scr->sxy[f->i0];
             p->uv0 = (vv << 8) | (u16)uu | (cl << 16);

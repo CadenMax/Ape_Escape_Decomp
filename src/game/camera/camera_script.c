@@ -718,9 +718,7 @@ void Camera_DrawZoomBlur_8004CED4(void) {
         ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         y = D_800EC410_game.db[D_800EC410_game.bufIdx].draw.clip.y ^ 0x100;
 
-        setlen(p, 2);
-        p[1] = 0xE6000000;
-        p[2] = 0;
+        setDrawStp(p, 0);
         addPrim(ot, p);
         p += 3;
 
@@ -750,9 +748,7 @@ void Camera_DrawZoomBlur_8004CED4(void) {
         addPrim(ot, p);
         p += 10;
 
-        setlen(p, 2);
-        p[1] = 0xE6000001;
-        p[2] = 0;
+        setDrawStp(p, 1);
         addPrim(ot, p);
         p += 3;
 

@@ -538,7 +538,7 @@ void ZakoAI_Type46_Update_8013E090(Zako *obj) {
         obj->turnSpeed = 91;
         obj->size = 7;
         obj->attack = 1;
-        obj->collFlags = 0x103;
+        obj->collFlags = COLLSHAPE_KNOCK_SLIDE | 3;
         obj->state = ZAKO_T46_STATE_IDLE;
         obj->anim = 0;
         obj->animFrame = obj->animTable[0].start;

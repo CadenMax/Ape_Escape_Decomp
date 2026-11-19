@@ -197,7 +197,7 @@ void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
     }
 
     p->len = 5;
-    p->mode = 0xE1000226;
+    p->mode = _get_mode(0, 1, getTPage(0, 1, 384, 0));
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->wh = 0x80008;
     p->uv = 0xF860;
@@ -207,7 +207,7 @@ void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
     addp(ot, p);
     p++;
     p->len = 5;
-    p->mode = 0xE1000226;
+    p->mode = _get_mode(0, 1, getTPage(0, 1, 384, 0));
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->wh = 0x80008;
     p->uv = 0xF868;
@@ -218,7 +218,7 @@ void BuzzAttack_DrawMinimap_8013D424(s32 mode) {
     p++;
     p->xy.w = (my << 16) | mx;
     p->len = 5;
-    p->mode = 0xE1000226;
+    p->mode = _get_mode(0, 1, getTPage(0, 1, 384, 0));
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->clut = 0x3FDB;
 

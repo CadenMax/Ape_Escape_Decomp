@@ -193,8 +193,7 @@ s32 Mechanism_DebrisUpdate_80140F78(void) {
                 prim.polyG3->xy2 = sp->sxy[2];
                 addPrim(&ot[sp->otz], prim.polyG3);
                 prim.polyG3++;
-                setlen(prim.polyG3, 1);
-                prim.tpage->code[0] = 0xE1000220;
+                setDrawTPage(prim.tpage, 0, 1, getTPage(0, 1, 0, 0));
                 addPrim(&ot[sp->otz], prim.polyG3);
                 prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
             }

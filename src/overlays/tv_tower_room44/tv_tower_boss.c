@@ -463,8 +463,7 @@ void TVTower_UpdateDebris_8013D6BC(void) {
         }
     }
 
-    setlen(prim.polyG3, 1);
-    prim.tpage->code[0] = 0xE1000200;
+    setDrawTPage(prim.tpage, 0, 1, getTPage(0, 0, 0, 0));
     addPrim(ot, prim.polyG3);
     prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
     D_800EC410_game.prim = prim.polyG3;
@@ -750,8 +749,7 @@ void TVTower_ScreenTint_8013E464(u32 color) {
     ((MY_TILE *)p)->xy = 0;
     addPrim(ot, p);
     p += sizeof(MY_TILE);
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE1000220;
+    setDrawTPage(p, 0, 1, getTPage(0, 1, 0, 0));
     addPrim(ot, p);
     p += sizeof(DR_TPAGE);
     D_800EC410_game.prim = p;
@@ -836,7 +834,7 @@ void TVTower_Boss_UpdateChargeEffect_8013E6E4(void) {
                 gte_rtps();
                 gte_stsxy(sxy1);
                 setlen(prim, 5);
-                prim->tpage = 0xE100023C;
+                prim->tpage = _get_mode(0, 1, getTPage(0, 1, 768, 256));
                 prim->c0 = D_80143A9C_chargeStreakColors[p->color] | 0x52000000;
                 prim->xy0 = sxy0[0];
                 prim->c1 = 0;

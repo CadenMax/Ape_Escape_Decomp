@@ -3319,6 +3319,16 @@ s32 Gadget_CanSwitch_80066FB0(void) {
     return Player_IsSwimming_80068BDC() == 0;
 }
 
+// The knock-back class (COLLSHAPE_KNOCK_MASK) of the shape that touched Spike, as Player_HandleContact_80067028 reads
+// it in the normal player mode; the low byte is a table row (from the code; the push and launch seen in game).
+#define PLAYER_CONTACT_PUSH 0x100   // pushed back along the ground with no lift: PLAYER_STATE_STAGGER below row 2,
+                                    // PLAYER_STATE_KNOCKED_BACK from row 2 (D_800B0344_contactVelScale); row 0 skips
+                                    // the hit flash; swimming, PLAYER_STATE_SWIM_HURT
+#define PLAYER_CONTACT_LAUNCH 0x400 // thrown up on D_800B0330_contactKnockback's angle and speed: PLAYER_STATE_LAUNCHED,
+                                    // swimming too
+#define PLAYER_CONTACT_HURT 0x200   // any other class: knocked back and up on D_800B0330_contactKnockback's angle and
+                                    // speed, PLAYER_STATE_HURT (swimming, PLAYER_STATE_SWIM_HURT)
+
 s32 Player_HandleContact_80067028(void) {
     PlayerScratch *scr = &D_1F800000_scratchpad;
     Player *c;
@@ -3480,7 +3490,7 @@ s32 Player_HandleContact_80067028(void) {
         return 1;
     }
 
-    if ((flags & (COLLSHAPE_KNOCK_MASK | COLLSHAPE_KNOCK_ROW_MASK)) != 0x100) {
+    if ((flags & (COLLSHAPE_KNOCK_MASK | COLLSHAPE_KNOCK_ROW_MASK)) != PLAYER_CONTACT_PUSH) {
         Player_HitFlash_8006C320();
     }
 
@@ -3492,7 +3502,7 @@ s32 Player_HandleContact_80067028(void) {
     if ((k = c->state) < 0x1D) {
         if (k >= 0x1B) {
             if (c->knockbackHits++ >= 6) {
-                flags = 0x202;
+                flags = PLAYER_CONTACT_HURT | 2; // a seventh hit while still pushed back is a hurt, row 2
             }
         } else {
             D_800EC38F_playerKnockbackHits = 0;
@@ -3548,7 +3558,7 @@ s32 Player_HandleContact_80067028(void) {
         break;
     default:
         switch (flags & COLLSHAPE_KNOCK_MASK) {
-        case 0x100: {
+        case PLAYER_CONTACT_PUSH: {
             Player *cc;
             { s32 *t = D_800B0344_contactVelScale;
             k2 = flags & COLLSHAPE_KNOCK_ROW_MASK;
@@ -3592,7 +3602,7 @@ s32 Player_HandleContact_80067028(void) {
             }
             break;
         }
-        case 0x400:
+        case PLAYER_CONTACT_LAUNCH:
             angle = D_800B0330_contactKnockback[flags & COLLSHAPE_KNOCK_ROW_MASK].angle;
             speed = D_800B0330_contactKnockback[flags & COLLSHAPE_KNOCK_ROW_MASK].speed;
             a = scr->unk10.vx * rcos(angle);

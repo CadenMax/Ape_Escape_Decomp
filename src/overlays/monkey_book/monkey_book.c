@@ -228,7 +228,7 @@ void MonkeyBook_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
     for (c = *str; c != 0; c = *str) {
         sprt = prim.sprtT;
         setlen(sprt, 5);
-        sprt->tpage = 0xE1000226;
+        sprt->tpage = _get_mode(0, 1, getTPage(0, 1, 384, 0));
         sprt->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         sprt->x0 = x;
         sprt->y0 = y;
@@ -994,8 +994,7 @@ s32 MonkeyBook_DrawButtonIcons_80137C04(void) {
     t->v0 = 0x80;
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t++;
-    setlen(t, 1);
-    ((DR_TPAGE *)t)->code[0] = 0xE1000217;
+    setDrawTPage(t, 0, 1, getTPage(0, 0, 448, 256));
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     D_800EC410_game.prim = t;
@@ -1041,8 +1040,7 @@ s32 MonkeyBook_DrawClearMarks_80137D40(void) {
         t->v0 = 0;
         addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
         t++;
-        setlen(t, 1);
-        ((DR_TPAGE *)t)->code[0] = 0xE1000207;
+        setDrawTPage(t, 0, 1, getTPage(0, 0, 448, 0));
         addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
         t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
         D_800EC410_game.prim = t;
@@ -1129,7 +1127,7 @@ s32 MonkeyBook_DrawMonkeyGrid_80137EF8(void) {
     }
 done:
     p.b[3] = 1;
-    p.tpage->code[0] = 0xE1000287;
+    p.tpage->code[0] = _get_mode(0, 1, getTPage(1, 0, 448, 0));
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p.b);
     p.tpage++;
 
@@ -1179,7 +1177,7 @@ done:
     }
 
     p.b[3] = 1;
-    p.tpage->code[0] = 0xE1000207;
+    p.tpage->code[0] = _get_mode(0, 1, getTPage(0, 0, 448, 0));
     addp(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, p.b);
     p.tpage++;
     D_800EC410_game.prim = p.b;
@@ -1294,8 +1292,7 @@ s32 MonkeyBook_DrawPortrait_801388A4(void) {
     t->v0 = 0;
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t = (SPRT *)((u8 *)t + sizeof(SPRT));
-    setlen(t, 1);
-    ((DR_TPAGE *)t)->code[0] = 0xE1000289;
+    setDrawTPage(t, 0, 1, getTPage(1, 0, 576, 0));
     addpDrawButtonIcons(D_800EC410_game.db[D_800EC410_game.bufIdx].ot, t);
     t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     D_800EC410_game.prim = t;

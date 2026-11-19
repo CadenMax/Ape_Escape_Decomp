@@ -511,7 +511,7 @@ void Trail_Draw_8001F974(void) {
         gte_ldv0_m(&n->b);
         gte_rtps();
         setlen(p, 9);
-        p->tpage = 0xE1000220;
+        p->tpage = _get_mode(0, 1, getTPage(0, 1, 0, 0));
         p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
         addPrim(ot, p);
         gte_stsxy_m(&p->xy3);
@@ -690,7 +690,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     *(u32 *)&p->r0 = color;
     p->rgb2 = color;
     setlen(p, 9);
-    p->tpage = 0xE1000220;
+    p->tpage = _get_mode(0, 1, getTPage(0, 1, 0, 0));
     p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x0 = *(u32 *)a;
     *(u32 *)&p->x2 = *(u32 *)b;
@@ -710,7 +710,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     *(u32 *)&p->r0 = color;
     p->rgb2 = color;
     setlen(p, 9);
-    p->tpage = 0xE1000220;
+    p->tpage = _get_mode(0, 1, getTPage(0, 1, 0, 0));
     p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x0 = *(u32 *)a;
     *(u32 *)&p->x2 = *(u32 *)b;
@@ -726,7 +726,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     *(u32 *)&p->r0 = 0;
     p->rgb2 = color;
     setlen(p, 9);
-    p->tpage = 0xE1000220;
+    p->tpage = _get_mode(0, 1, getTPage(0, 1, 0, 0));
     p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x2 = *(u32 *)a;
     ax >>= 15;
@@ -745,7 +745,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     *(u32 *)&p->r0 = 0;
     p->rgb2 = color;
     setlen(p, 9);
-    p->tpage = 0xE1000220;
+    p->tpage = _get_mode(0, 1, getTPage(0, 1, 0, 0));
     p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x2 = *(u32 *)a;
     p->x0 = a->vx - ax;
@@ -762,7 +762,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     *(u32 *)&p->r0 = 0;
     p->rgb2 = 0;
     setlen(p, 9);
-    p->tpage = 0xE1000220;
+    p->tpage = _get_mode(0, 1, getTPage(0, 1, 0, 0));
     p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x1 = *(u32 *)b;
     p->x0 = b->vx + by12;
@@ -781,7 +781,7 @@ void Effect_DrawGlowLine_8002022C(SVECTOR *a, SVECTOR *b, s32 w, u32 color) {
     *(u32 *)&p->r0 = 0;
     p->rgb2 = 0;
     setlen(p, 9);
-    p->tpage = 0xE1000220;
+    p->tpage = _get_mode(0, 1, getTPage(0, 1, 0, 0));
     p->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
     *(u32 *)&p->x1 = *(u32 *)b;
     p->x0 = b->vx - by12;

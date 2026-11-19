@@ -329,7 +329,7 @@ void CardMenu_DrawText_80136000(u8 *str, s32 x, s32 y, s32 clutY) {
     for (c = *str; c != 0; c = *str) {
         sprt = prim.sprtT;
         setlen(sprt, 5);
-        sprt->tpage = 0xE1000226;
+        sprt->tpage = _get_mode(0, 1, getTPage(0, 1, 384, 0));
         sprt->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         sprt->x0 = x;
         sprt->y0 = y;
@@ -1720,8 +1720,7 @@ s32 CardMenu_DrawFileScreen_801388A4(void) {
         CardMenu_DrawIcon_80139484(5, 0x32, 0xAA);
     }
 
-    setlen(D_800EC410_game.prim, 1);
-    ((DR_TPAGE *)D_800EC410_game.prim)->code[0] = 0xE1000217;
+    setDrawTPage(D_800EC410_game.prim, 0, 1, getTPage(0, 0, 448, 256));
     OTADD();
     D_800EC410_game.prim += sizeof(DR_TPAGE);
 
@@ -1806,7 +1805,7 @@ s32 CardMenu_DrawSlotInfo_80138DD8(s32 single, s32 idx) {
         CardMenu_DrawIcon_80139484(0x11, x - 0x24, y);
         CardMenu_DrawIcon_80139484(0x10, x - 0x24, y + 0x10);
         setlen(D_800EC410_game.prim, mode);
-        ((DR_TPAGE *)D_800EC410_game.prim)->code[0] = 0xE1000208;
+        ((DR_TPAGE *)D_800EC410_game.prim)->code[0] = _get_mode(0, 1, getTPage(0, 0, 512, 0));
         {
             u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
@@ -1853,8 +1852,7 @@ s32 CardMenu_DrawSlotInfo_80138DD8(s32 single, s32 idx) {
             CardMenu_DrawIcon_80139484(0xA, x + 0x5A, y);
         }
 
-        setlen(D_800EC410_game.prim, 1);
-        ((DR_TPAGE *)D_800EC410_game.prim)->code[0] = 0xE1000208;
+        setDrawTPage(D_800EC410_game.prim, 0, 1, getTPage(0, 0, 512, 0));
         {
             u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
             u32 t = getaddr24(ot);
@@ -2451,8 +2449,7 @@ s32 CardMenu_DrawFade_8013A724(void) {
     }
 
     prim += sizeof(TILE);
-    setlen(prim, 1);
-    ((DR_TPAGE *)prim)->code[0] = 0xE1000240;
+    setDrawTPage(prim, 0, 1, getTPage(0, 2, 0, 0));
     {
         u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);

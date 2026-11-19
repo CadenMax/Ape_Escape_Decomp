@@ -738,7 +738,7 @@ void ZakoAI_Type25_Update_8013E7E8(Zako *actor) {
 
     if (((actor->flags.w >> 3) & 1) == 0) {
         actor->attack = 1;
-        actor->collFlags = 0x103;
+        actor->collFlags = COLLSHAPE_KNOCK_SLIDE | 3;
         actor->shadowSize = 0x32;
         actor->radius = 0x96;
         actor->height = 0x82;
@@ -1734,6 +1734,7 @@ s32 Mechanism_SinkRiseInit_801405C4(Mechanism *se) {
     return 0;
 }
 
+// The same steps as Icicle Cave's SinkRise; this copy plays SEs 0xAE / 0xAF (from the code).
 s32 Mechanism_SinkRiseUpdate_8014066C(Mechanism *se) {
     RoomObj *obj;
 

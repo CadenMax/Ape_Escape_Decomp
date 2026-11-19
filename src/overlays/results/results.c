@@ -1199,8 +1199,7 @@ void Results_DrawMonkeyIcons_80137DC0(void) {
         p.sprt++;
     }
 
-    setlen(p.sprt, 1);
-    p.tpage->code[0] = 0xE100024F;
+    setDrawTPage(p.tpage, 0, 1, getTPage(0, 2, 960, 0));
     addpDrawMonkeyIcons(ot, p.sprt);
     p.sprt++;
     (*(SPRT **)&D_800EC414_gamePrim) = p.sprt;
@@ -1294,8 +1293,7 @@ void Results_DrawFrame_80138254(s32 x, s32 y, s32 w, s32 h) {
         }
     }
 
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE100025A;
+    setDrawTPage(p, 0, 1, getTPage(0, 2, 640, 256));
     addPrim24m(ot, p);
     p = (SPRT_8 *)((DR_TPAGE *)p + 1);
     (*(SPRT_8 **)&D_800EC414_gamePrim) = p;
@@ -1320,7 +1318,7 @@ void Results_DrawBanner_80138368(void) {
     p->y = 0x1E;
     p->w = 0x100;
     p->h = 0x20;
-    p->mode = 0xE1000238;
+    p->mode = _get_mode(0, 1, getTPage(0, 1, 512, 256));
     switch (mode) {
     case GAME_MODE_RESULTS:
         if (r >= 2) {
@@ -1447,8 +1445,7 @@ void Results_DrawScanlines_801386B8(void) {
         ((ScanlineG2 *)p)->y1 = i;
         addpDrawScanlines(ot, p);
         p += sizeof(ScanlineG2);
-        ((ScanlineMode *)p)->len = 1;
-        ((ScanlineMode *)p)->mode = 0xE1000240;
+        setDrawTPage(p, 0, 1, getTPage(0, 2, 0, 0));
         addpDrawScanlines(ot, p);
         p += sizeof(ScanlineMode);
     }

@@ -1720,7 +1720,7 @@ PrimHeadCI *Model_EmitG4_80018624(u32 *ot, PrimHeadCI *p, ProjVert *v) {
     u8 k7;
 
     prim.b = D_800EC414_gamePrim;
-    ec = 0xE1000200;
+    ec = _get_mode(0, 1, getTPage(0, 0, 0, 0));
     k7 = 7;
     cp = &prim.g4->code;
 loop:
@@ -2756,7 +2756,7 @@ PrimHeadCI *Model_EmitF4_800191F8(u32 *ot, PrimHeadCI *p, ProjVert *v) {
             }
 
             if (p->h.w0.b.code & 2) {
-                prim.w[1] = ((p->h.w0.b.b2 << 2) & 0x9FF) | 0xE1000200;
+                prim.w[1] = _get_mode(0, 1, p->h.w0.b.b2 << 2);
                 setlen(prim.f4w, 6);
                 prim.w++;
             } else {
@@ -2803,7 +2803,7 @@ PrimHeadCI *Model_EmitF4_800191F8(u32 *ot, PrimHeadCI *p, ProjVert *v) {
             }
 
             if (s->w0.b[3] & 2) {
-                prim.w[1] = ((s->w0.b[2] << 2) & 0x9FF) | 0xE1000200;
+                prim.w[1] = _get_mode(0, 1, s->w0.b[2] << 2);
                 setlen(prim.f4w, 5);
                 prim.w++;
             } else {
@@ -2855,7 +2855,7 @@ PrimHeadCI *Model_EmitF4_800191F8(u32 *ot, PrimHeadCI *p, ProjVert *v) {
             }
 
             if (s->w0.b[3] & 2) {
-                prim.w[1] = ((s->w0.b[2] << 2) & 0x9FF) | 0xE1000200;
+                prim.w[1] = _get_mode(0, 1, s->w0.b[2] << 2);
                 setlen(prim.f4w, 5);
                 prim.w++;
             } else {
@@ -3086,7 +3086,7 @@ PrimTex *Model_EmitFT3_8001980C(u32 *ot, PrimTex *p, ProjVert *v) {
                 gte_lddp(t);
                 t = s->sxy[1].w;
                 gte_dpcs();
-                prim.g3m->mode = 0xE1000240;
+                prim.g3m->mode = _get_mode(0, 1, getTPage(0, 2, 0, 0));
                 setlen(prim.g3m, 7);
                 prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
                 prim.g3m->xy1 = t;
@@ -3334,7 +3334,7 @@ PrimTex *Model_EmitGT3_80019DFC(u32 *ot, PrimTex *p, ProjVert *v) {
                 t_ = s->sxy[1].w;
                 gte_dpcs();
                 prim.g3m->len = 7;
-                prim.g3m->mode = 0xE1000240;
+                prim.g3m->mode = _get_mode(0, 1, getTPage(0, 2, 0, 0));
                 prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
                 prim.g3m->xy1 = t_;
                 gte_strgb_m(&prim.g3m->rgb1);
@@ -3674,7 +3674,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
                         gte_lddp_n(zz);
                         zz = s->sxy[1].w;
                         gte_dpcs();
-                        prim.g4m->mode = 0xE1000240;
+                        prim.g4m->mode = _get_mode(0, 1, getTPage(0, 2, 0, 0));
                         prim.g4m->len = 9;
                         prim.g4m->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
                         prim.g4m->xy1 = zz;
@@ -3818,7 +3818,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
                     gte_lddp_n(zz);
                     zz = s->sxy[1].w;
                     gte_dpcs();
-                    prim.g3m->mode = 0xE1000240;
+                    prim.g3m->mode = _get_mode(0, 1, getTPage(0, 2, 0, 0));
                     prim.g3m->len = 7;
                     prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
                     prim.g3m->xy1 = zz;
@@ -3915,7 +3915,7 @@ PrimTex *Model_EmitFT4_8001A5B8(u32 *ot, PrimTex *p, ProjVertZ *v) {
                 gte_lddp_n(zz);
                 zz = s->sxy[2].w;
                 gte_dpcs();
-                prim.g3m->mode = 0xE1000240;
+                prim.g3m->mode = _get_mode(0, 1, getTPage(0, 2, 0, 0));
                 prim.g3m->len = 7;
                 prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
                 prim.g3m->xy1 = zz;
@@ -4204,7 +4204,7 @@ PrimTex *Model_EmitGT4_8001B3EC(u32 *ot, PrimTex *p, ProjVertZ *v) {
                         q1 = s->sxy[3].w;
                         gte_nop();
                         gte_dpcs_b();
-                        prim.g4m->mode = 0xE1000240;
+                        prim.g4m->mode = _get_mode(0, 1, getTPage(0, 2, 0, 0));
                         prim.g4m->len = 9;
                         prim.g4m->code = (GPU_CODE_POLY_G4 | GPU_CODE_SEMI_TRANS);
                         prim.g4m->xy2 = zz;
@@ -4426,7 +4426,7 @@ prim.gt4w->rgb3 = cb;
                     gte_lddp_n(zz);
                     gte_dpcs();
                     prim.g3m->len = 7;
-                    prim.g3m->mode = 0xE1000240;
+                    prim.g3m->mode = _get_mode(0, 1, getTPage(0, 2, 0, 0));
                     prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
                     gte_strgb_m(&prim.g3m->rgb1);
                     gte_stszn_r(18, zz);
@@ -4555,7 +4555,7 @@ prim.gt4w->rgb3 = cb;
                 zz = s->sxy[3].w;
                 gte_dpcs();
 prim.g3m->len = 7;
-prim.g3m->mode = 0xE1000240;
+prim.g3m->mode = _get_mode(0, 1, getTPage(0, 2, 0, 0));
 prim.g3m->code = (GPU_CODE_POLY_G3 | GPU_CODE_SEMI_TRANS);
 prim.g3m->xy2 = zz;
                 gte_strgb_m(&prim.g3m->rgb1);

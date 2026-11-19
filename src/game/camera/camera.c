@@ -308,7 +308,7 @@ void Screen_Darken_800469B0(s32 shade) {
     b->ot[0].addr = (u32)p;
     p++;
     p->len = 1;
-    p->code = 0xE1000240;
+    p->code = _get_mode(0, 1, getTPage(0, 2, 0, 0));
     p->addr = b->ot[0].addr;
     b->ot[0].addr = (u32)p;
     D_800EC410_game.prim = &p->xy;     // the draw-mode packet is two words long
@@ -329,7 +329,7 @@ void Hud_DrawIcon_80046AEC(s32 icon, s32 x, s32 y, s32 semi) {
     u32 code;
     u32 xy;
     s32 buf;
-    u32 tp = 0xE1000200;
+    u32 tp = _get_mode(0, 1, getTPage(0, 0, 0, 0));
     u32 mk = 0xFFFFFF;
 
     d = &D_800AF1C0_hudIconSprites[icon];

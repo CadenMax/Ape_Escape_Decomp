@@ -451,8 +451,7 @@ void SpecterLand_Room46Boss_DebrisUpdate_8013DA4C(void) {
         }
     }
 
-    setlen(prim.polyG3, 1);
-    prim.tpage->code[0] = 0xE1000200;
+    setDrawTPage(prim.tpage, 0, 1, getTPage(0, 0, 0, 0));
     addPrim(ot, prim.polyG3);
     prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
     D_800EC410_game.prim = prim.polyG3;
@@ -1218,7 +1217,7 @@ void SpecterLand_ScreenFlash_8013F954(u32 color) {
 
     p += 4;
     setlen(p, 1);
-    p[1] = 0xE1000220;
+    p[1] = _get_mode(0, 1, getTPage(0, 1, 0, 0));
     addPrim(ot, p);
 
     D_800EC410_game.prim = p + 2;

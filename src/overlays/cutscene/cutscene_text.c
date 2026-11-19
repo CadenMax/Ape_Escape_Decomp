@@ -349,8 +349,7 @@ void Cutscene_CmdTvScanlines_8013AFC0(void) {
         ((ScanlineG2 *)p)->y1 = i;
         addp(ot, p);
         p += sizeof(ScanlineG2);
-        ((ScanlineMode *)p)->len = 1;
-        ((ScanlineMode *)p)->mode = 0xE1000240;
+        setDrawTPage(p, 0, 1, getTPage(0, 2, 0, 0));
         addp(ot, p);
         p += sizeof(ScanlineMode);
     }

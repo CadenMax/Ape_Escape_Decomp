@@ -144,7 +144,7 @@ void Radar_UpdateGadget_80099E50(void) {
 
             if (D_800EC410_game.frame % (0x28 - n) < 10) {
                 p->len = 5;
-                p->code = 0xE100023D;
+                p->code = _get_mode(0, 1, getTPage(0, 1, 832, 256));
                 p->code2 = 0x67;
                 p->x = ((ProjVertsView *)D_800E7DC0_projVerts)->unk140 - 0xF;
                 p->y = ((ProjVertsView *)D_800E7DC0_projVerts)->unk142 - 0x22;

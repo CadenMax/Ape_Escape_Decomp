@@ -50,7 +50,7 @@ typedef struct Type40InitDebrisUnk88 {
     s16 unk60;                          // 0x60, where a Zako keeps SVECTOR dir (zako.h); InitDebris sets 0x60-0x66 to (0, 0, 0x1000, 3), but UpdateDebris turns the pieces with rotX..rotZ (RotMatrixYXZ) and nothing in this overlay reads 0x60-0x66
     s16 unk62;
     s16 unk64;                          // 0x64 (dir.vz in a Zako): 0x1000; the local passed is called scale but nothing in this overlay reads the field
-    s16 unk66;                          // 0x66 (dir.pad in a Zako): 3; ZakoAI_Type26_LoadShotModel also writes 3 there but then overwrites 0x60-0x67 with the source's dir (u60.blk copy)
+    s16 unk66;                          // 0x66 (dir.pad in a Zako): 3; ZakoAI_Type26_LoadModelAtZako_8013DF78 also writes 3 there but then overwrites 0x60-0x67 with the source's dir (u60.blk copy)
     u8 pad68[0x20];
 } Type40InitDebrisUnk88;
 
@@ -585,7 +585,7 @@ void ZakoAI_Type40_Update_8013DD40(Zako *obj) {
 
 // ---- Zako type 0x26 -------------------------------------------------------
 
-void ZakoAI_Type26_LoadShotModel_8013DF78(Obj *src, Obj *dst, void *modelId) {
+void ZakoAI_Type26_LoadModelAtZako_8013DF78(Obj *src, Obj *dst, void *modelId) {
     Zako_SetTypeModel_80052058((Zako *)dst, (s32)modelId);
     Zako_GetAnimTable_800520C8((Zako *)dst, (s32)modelId);
     dst->animFrame = 0;
@@ -614,7 +614,7 @@ void ZakoAI_Type26_DrawShot_8013E018(s32 idx, s32 scale) {
 void ZakoAI_Type26_InitShots_8013E0E0(Zako *z) {
     s32 i;
 
-    ZakoAI_Type26_LoadShotModel_8013DF78((Obj *)z, (Obj *)D_80142270_type26ShotModel, (void *)0x83);
+    ZakoAI_Type26_LoadModelAtZako_8013DF78((Obj *)z, (Obj *)D_80142270_type26ShotModel, (void *)0x83);
 
     for (i = 7; i >= 0; i--) {
         D_801421D0_type26Shots[i].timer = 0;
@@ -1710,6 +1710,8 @@ s32 Mechanism_SinkRiseInit_80140864(Mechanism *e) {
     return 0;
 }
 
+// The same steps as The Great Wall's SinkRise; this copy plays SEs 0xB4 / 0xB5 and has an empty case 4 (from the
+// code).
 s32 Mechanism_SinkRiseUpdate_8014090C(Mechanism *e) {
     RoomObj *obj;
 

@@ -444,8 +444,7 @@ void FinalGet_ChunksUpdate_8013D4CC(void) {
         }
     }
 
-    setlen(prim.polyG3, 1);
-    prim.tpage->code[0] = 0xE1000200;
+    setDrawTPage(prim.tpage, 0, 1, getTPage(0, 0, 0, 0));
     addPrim(ot, prim.polyG3);
     prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
     D_800EC410_game.prim = prim.polyG3;
@@ -1115,7 +1114,7 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
                 gte_ldv0(&v);
                 gte_rtps();
                 gte_stsxy(sxy1);
-                tpage = 0xE1000220;
+                tpage = _get_mode(0, 1, getTPage(0, 1, 0, 0));
                 setlen(prim, 5);
                 prim->c0 = 0x52A05A28;
                 t = sxy0[0];
@@ -1127,8 +1126,8 @@ void FinalGet_ChargeLinesUpdate_8013F06C(FinalGetBoss *o) {
                 addPrim(&ot[otz], prim);
                 prim++;
             } else {
-                // tpage is never read here; setting it on both paths keeps 0xE1000220 from being hoisted out of the loop, needed for the byte match
-                tpage = 0xE1000220;
+                // tpage is never read here; setting it on both paths keeps the draw-mode word from being hoisted out of the loop, needed for the byte match
+                tpage = _get_mode(0, 1, getTPage(0, 1, 0, 0));
                 Effect_SpawnFrom_8006974C(0xCF, (Vec3s *)p, D_80141F88_effectScripts, 0);
             }
         }
@@ -1761,8 +1760,7 @@ void FinalGet_FloorDebrisUpdate_801409D4(void) {
                 prim.polyG3->xy2 = sp->sxy[2];
                 addPrim(&ot[sp->otz], prim.polyG3);
                 prim.polyG3++;
-                setlen(prim.polyG3, 1);
-                prim.tpage->code[0] = 0xE1000220;
+                setDrawTPage(prim.tpage, 0, 1, getTPage(0, 1, 0, 0));
                 addPrim(&ot[sp->otz], prim.polyG3);
                 prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
             }

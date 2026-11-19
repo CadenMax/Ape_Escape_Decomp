@@ -1566,7 +1566,7 @@ void ZakoAI_Type1C_Update_80140624(Zako *z) {
 
 // ---- Zako type 0x28 -------------------------------------------------------
 
-void ZakoAI_Type28_LoadShotModel_80140898(Zako *src, ShotModel *dst, s32 id) {
+void ZakoAI_Type28_LoadModelAtZako_80140898(Zako *src, ShotModel *dst, s32 id) {
     Zako_SetTypeModel_80052058((Zako *)dst, id);
     Zako_GetAnimTable_800520C8((Zako *)dst, id);
     dst->animFrame = 0;
@@ -1597,7 +1597,7 @@ void ZakoAI_Type28_DrawShot_80140938(s32 idx, s32 scale) {
 void ZakoAI_Type28_InitShots_80140A00(Zako *z) {
     s32 i;
 
-    ZakoAI_Type28_LoadShotModel_80140898(z, D_80144190_type28ShotModel, 0x83);
+    ZakoAI_Type28_LoadModelAtZako_80140898(z, D_80144190_type28ShotModel, 0x83);
 
     for (i = 7; i >= 0; i--) {
         D_801440F0_type28Shots[i].timer = 0;

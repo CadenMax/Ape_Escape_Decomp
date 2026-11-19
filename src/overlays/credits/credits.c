@@ -321,7 +321,7 @@ u8 *Credits_DrawLine_8013626C(u8 *str, s32 x, s16 ypos, s32 flags) {
             }
 
             v = v < 0 ? 0 : (v > 0xFF ? 0xFF : v);
-            p->mode = 0xE1000226;
+            p->mode = _get_mode(0, 1, getTPage(0, 1, 384, 0));
             c2 = (v << 16) | (v << 8) | v | 0x64000000;
             p->code = semi | c2;
             p->xy = (y << 16) | (x & 0xFFFF);
@@ -396,7 +396,7 @@ void Credits_DrawSonyCaption_80136624(s32 y) {
     ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
 
     setlen(p, 5);
-    p->mode = 0xE1000207;
+    p->mode = _get_mode(0, 1, getTPage(0, 0, 448, 0));
     p->code = 0x65000000;
     p->xy = (y << 16) | 0x20;
     p->wh = 0x180100;
@@ -405,7 +405,7 @@ void Credits_DrawSonyCaption_80136624(s32 y) {
     p++;
 
     setlen(p, 5);
-    p->mode = 0xE1000208;
+    p->mode = _get_mode(0, 1, getTPage(0, 0, 512, 0));
     p->code = 0x65000000;
     p->xy = (y << 16) | 0x120;
     p->wh = 0x180040;
@@ -519,7 +519,7 @@ s32 Credits_Update_80136730(void) {
     if (fade != 0 && D_801380C0_creditsState.nextPicture == 7) {
         c = fade << 2;
         setlen(p, 5);
-        p->mode = (D_80137988_pictureTpages[slot] & 0x9FF) | 0xE1000200;
+        p->mode = _get_mode(0, 1, D_80137988_pictureTpages[slot]);
         p->code = (c << 16) | (c << 8) | c | 0x66000000;
         p->xy = 0x7000B0;
         p->wh = 0x8000C0;
@@ -529,7 +529,7 @@ s32 Credits_Update_80136730(void) {
     } else if (fade == 0) {
         if ((u32)(D_801380C0_creditsState.nextPicture - 1) < 6) {
             setlen(p, 5);
-            p->mode = (D_80137988_pictureTpages[slot] & 0x9FF) | 0xE1000200;
+            p->mode = _get_mode(0, 1, D_80137988_pictureTpages[slot]);
             p->code = 0x65000000;
             p->xy = 0x7000B0;
             p->wh = 0x8000C0;
@@ -548,7 +548,7 @@ s32 Credits_Update_80136730(void) {
             s32 k = slot << 1;
             slot ^= 1;
             setlen(p, 5);
-            p->mode = (*(u16 *)((u8 *)D_80137988_pictureTpages + k) & 0x9FF) | 0xE1000200;
+            p->mode = _get_mode(0, 1, *(u16 *)((u8 *)D_80137988_pictureTpages + k));
             p->code = (shade << 16) | (shade << 8) | shade | 0x66000000;
             shade ^= 0x7F;
             p->xy = 0x7000B0;
@@ -600,8 +600,7 @@ s32 Credits_Update_80136730(void) {
             q->wh = 0x1000180;
             addPrim(&o[1], q);
             q++;
-            setlen(q, 1);
-            ((DR_TPAGE *)q)->code[0] = 0xE1000240;
+            setDrawTPage(q, 0, 1, getTPage(0, 2, 0, 0));
             addPrim(&o[1], q);
             q = (TilePrim *)((DR_TPAGE *)q + 1);
             D_800EC410_game.prim = q;

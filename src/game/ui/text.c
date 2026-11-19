@@ -116,7 +116,7 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused) {
         { u32 lm, hm, hh; s32 ty;
         ty = yy;
         p->len = 5;
-        p->mode = 0xE1000217;
+        p->mode = _get_mode(0, 1, getTPage(0, 0, 448, 256));
         // ((u16)yy >> 16) is always 0. cse cannot see that, so it cannot fold
         // n | 0xFFFF into one 0xFFFFFF constant; combine can, and leaves
         // n = 0xFF0000 here as its own lui, with the ori below as a separate insn
@@ -146,7 +146,7 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused) {
         }
 
         p->len = 5;
-        p->mode = 0xE1000217;
+        p->mode = _get_mode(0, 1, getTPage(0, 0, 448, 256));
         p->code = 0x65000000;
         p->xy = ((y << 16) + 0xFFFF0000) | ((x - 4) & 0xFFFF);
         p->wh = *(u32 *)&e->w;
@@ -158,7 +158,7 @@ void Text_DrawGlyph_8008DAB0(u16 ch, s32 pal, s32 unused) {
     } else {
         for (i = 0; i < 2; i++) {
             p->len = 5;
-            p->mode = 0xE1000257;
+            p->mode = _get_mode(0, 1, getTPage(0, 2, 448, 256));
             p->code = 0x67000000;
             p->xy = (y << 16) | ((x + i) & 0xFFFF);
             p->wh = D_800B3700_textWidths[ch] | 0x100000;

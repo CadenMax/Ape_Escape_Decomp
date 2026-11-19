@@ -1125,7 +1125,7 @@ void Slingshot_AimMarker_8004AF98(CameraActor *o) {
                 addPrim(&ot[2], pp);
                 pp += sizeof(LineF2);
                 pp[3] = 1;
-                ((DR_TPAGE *)pp)->code[0] = 0xE1000200;
+                ((DR_TPAGE *)pp)->code[0] = _get_mode(0, 1, getTPage(0, 0, 0, 0));
                 addPrim(&ot[2], pp);
             }
 

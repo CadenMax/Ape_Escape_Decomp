@@ -97,8 +97,7 @@ s32 CardMenu_PocketMenuUpdate_8013F838(void) {
     CardMenu_PocketDrawMenu_8013FE14(D_8013FB50_pocketMenuCursor, (short *)D_8013FB54_pocketMenuEnabled);
     CardMenu_DrawIcon_80139484(0, 0xFE, 0xD8);
     CardMenu_DrawIcon_80139484(1, 0x112, 0xD8);
-    setlen(D_800EC410_game.prim, 1);
-    ((DR_TPAGE *)D_800EC410_game.prim)->code[0] = 0xE1000217;
+    setDrawTPage(D_800EC410_game.prim, 0, 1, getTPage(0, 0, 448, 256));
     {
         u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);
@@ -172,8 +171,7 @@ s32 CardMenu_PocketDrawCursor_8013FA28(s32 row) {
     }
 
     t++;
-    setlen(t, 1);
-    ((DR_TPAGE *)t)->code[0] = 0xE100023A;
+    setDrawTPage(t, 0, 1, getTPage(0, 1, 640, 256));
     {
         u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 a = getaddr24(ot);

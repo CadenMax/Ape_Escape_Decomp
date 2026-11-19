@@ -1,5 +1,5 @@
 // tv_tower_rooms3f_43.c: TV Tower rooms 0x3F-0x43: their enemies, mechanisms and the tank, 0x8013D000-0x801440C4,
-// Mechanism_CountEventInit_8013D000 .. TVTower_BoatIdle_80143F38 in address order (93 functions). One of the
+// Mechanism_TVTowerCountEventInit_8013D000 .. TVTower_BoatIdle_80143F38 in address order (93 functions). One of the
 // developers' original files, recovered from the link layout: it opens the overlay, at its load address; it runs to
 // the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned here,
 // so only 27 of its function starts could begin an object unseen (16-aligned, no padding before them); none of them
@@ -258,13 +258,16 @@ s32 D_80144610_shellMuzzle[] = { -10682432, 65388 };
 s32 D_80144618_gunMuzzle[] = { -10747840, 65388 };
 SVECTOR D_80144620_shotDir = { 0, 0, -4096, 0 };
 
-// Mechanism fields as Mechanism_CountEventInit_8013D000, Mechanism_CountEventUpdate_8013D08C, Mechanism_TriggerOnCountInit_8013EDA0 and Mechanism_TriggerOnCountUpdate_8013EE2C use them:
+// Mechanism fields as Mechanism_TVTowerCountEventInit_8013D000, Mechanism_TVTowerCountEventUpdate_8013D08C, Mechanism_TriggerOnCountInit_8013EDA0 and Mechanism_TriggerOnCountUpdate_8013EE2C use them:
 //   unk8 (watchEntry): spawn entry whose count is compared with threshold
 //   unkA (threshold): the count must exceed this
 //   unkC (eventCam): event camera number + 1 (0 = none); event camera number + 1 (0 = none); started by the Update
 //   unkE (target1): first spawn entry triggered
 //   unk10 (target2): second spawn entry triggered
-s32 Mechanism_CountEventInit_8013D000(Mechanism *g) {
+// TV Tower's count event (rooms 0x40-0x42), a hybrid: the init is TriggerOnCount's (it fires both targets at once
+// when the count is already past), the update Specter's Factory's count event but for setting the freeze only with a
+// camera (from the code).
+s32 Mechanism_TVTowerCountEventInit_8013D000(Mechanism *g) {
     Mechanism *e = &D_800EC410_game.mechanisms[g->unk8];
 
     if (e->unk16 > g->unkA) {
@@ -278,9 +281,9 @@ s32 Mechanism_CountEventInit_8013D000(Mechanism *g) {
     return 0;
 }
 
-// Mechanism fields as Mechanism_CountEventUpdate_8013D08C uses them:
+// Mechanism fields as Mechanism_TVTowerCountEventUpdate_8013D08C uses them:
 //   unk16 (count)
-s32 Mechanism_CountEventUpdate_8013D08C(Mechanism *g) {
+s32 Mechanism_TVTowerCountEventUpdate_8013D08C(Mechanism *g) {
     Mechanism *p;
 
     switch (g->state) {
@@ -1394,7 +1397,7 @@ void TVTower_TankFirstPersonSprite_8013F058(void) {
     p = D_800EC410_game.prim;
     e = (OtBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
     setlen(p, 5);
-    p->code[0] = 0xE100021B;
+    p->code[0] = _get_mode(0, 1, getTPage(0, 0, 704, 256));
     p->code[1] = (idx << 16) | (idx << 8) | idx | 0x66000000;
     p->code[2] = 0x7000A4;
     p->code[4] = 0x200038;
@@ -1469,7 +1472,7 @@ void TVTower_CameraHook_8013F37C(s32 cam) {
 
 // ---- Zako types 0x42, 0x4C ------------------------------------------------
 
-void ZakoAI_Type42_4C_InitPart_8013F4B0(Zako *z, UnkD80144690 *part, s32 model) {
+void ZakoAI_Type42_4C_LoadModelAtZako_8013F4B0(Zako *z, UnkD80144690 *part, s32 model) {
     Zako_SetTypeModel_80052058((Zako *)part, model);
     Zako_GetAnimTable_800520C8((Zako *)part, model);
     part->animFrame = 0;
@@ -1657,10 +1660,10 @@ void ZakoAI_Type42_4C_InitShots_8013FD48(void) {
 }
 
 void ZakoAI_Type42_4C_LoadParts_8013FD8C(Zako *z) {
-    ZakoAI_Type42_4C_InitPart_8013F4B0(z, (UnkD80144690 *)&D_80144690_type42Parts[0], 0x85);
-    ZakoAI_Type42_4C_InitPart_8013F4B0(z, (UnkD80144690 *)&D_80144690_type42Parts[1], 0x86);
-    ZakoAI_Type42_4C_InitPart_8013F4B0(z, (UnkD80144690 *)&D_80144690_type42Parts[2], 0xB4);
-    ZakoAI_Type42_4C_InitPart_8013F4B0(z, (UnkD80144690 *)&D_80144690_type42Parts[3], 0x87);
+    ZakoAI_Type42_4C_LoadModelAtZako_8013F4B0(z, (UnkD80144690 *)&D_80144690_type42Parts[0], 0x85);
+    ZakoAI_Type42_4C_LoadModelAtZako_8013F4B0(z, (UnkD80144690 *)&D_80144690_type42Parts[1], 0x86);
+    ZakoAI_Type42_4C_LoadModelAtZako_8013F4B0(z, (UnkD80144690 *)&D_80144690_type42Parts[2], 0xB4);
+    ZakoAI_Type42_4C_LoadModelAtZako_8013F4B0(z, (UnkD80144690 *)&D_80144690_type42Parts[3], 0x87);
     z->unk8F = 0;
     ZakoAI_Type42_4C_InitShots_8013FD48();
 }
@@ -2692,8 +2695,7 @@ s32 Mechanism_ShellShardsUpdate_80142200(void) {
                 prim.polyG3->xy2 = sp->sxy[2];
                 addPrim(&ot[sp->otz], prim.polyG3);
                 prim.polyG3++;
-                setlen(prim.polyG3, 1);
-                prim.tpage->code[0] = 0xE1000220;
+                setDrawTPage(prim.tpage, 0, 1, getTPage(0, 1, 0, 0));
                 addPrim(&ot[sp->otz], prim.polyG3);
                 prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
             }
@@ -3323,7 +3325,7 @@ MechanismHandler D_801441B4[] = {
     { Mechanism_VehiclePlaceInit_80090FEC, Mechanism_VehiclePlaceUpdate_80091060, 0 },
     { SlideDoor_Init_8008F800, SlideDoor_Update_8008F9B4, 0 },
     { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
-    { Mechanism_CountEventInit_8013D000, Mechanism_CountEventUpdate_8013D08C, 0 },
+    { Mechanism_TVTowerCountEventInit_8013D000, Mechanism_TVTowerCountEventUpdate_8013D08C, 0 },
     { 0 },
 };
 
@@ -3338,7 +3340,7 @@ MechanismHandler D_801441F0[] = {
     { Mechanism_SinkAndHideInit_8013D19C, Mechanism_SinkAndHideUpdate_8013D210, 0 },
     { Mechanism_TriggerCamSEInit_8013DBF0, Mechanism_TriggerCamSEUpdate_8013DC5C, 0 },
     { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
-    { Mechanism_CountEventInit_8013D000, Mechanism_CountEventUpdate_8013D08C, 0 },
+    { Mechanism_TVTowerCountEventInit_8013D000, Mechanism_TVTowerCountEventUpdate_8013D08C, 0 },
     { CountDisplay_Update_80092F54, CountDisplay_Update_80092F54, 0 },
     { 0 },
 };
@@ -3353,7 +3355,7 @@ MechanismHandler D_80144280[] = {
     { Mechanism_StepPathLiftInitReady_8013D8D8, Mechanism_StepPathLiftUpdate_8013D6D0, 0 },
     { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
     { CaughtTrigger_Init_80090E4C, CaughtTrigger_Update_80090E74, 0 },
-    { Mechanism_CountEventInit_8013D000, Mechanism_CountEventUpdate_8013D08C, 0 },
+    { Mechanism_TVTowerCountEventInit_8013D000, Mechanism_TVTowerCountEventUpdate_8013D08C, 0 },
     { (s32 (*)(Mechanism *))Mechanism_CountModels_8013DD64, (s32 (*)(Mechanism *))Mechanism_CountModels_8013DD64, 0 },
     { MessageObj_Init_80091140, MessageObj_Update_80091258, 0 },
     { (s32 (*)(Mechanism *))Mechanism_ShellShardsInit_80142058, (s32 (*)(Mechanism *))Mechanism_ShellShardsUpdate_80142200, 0 },

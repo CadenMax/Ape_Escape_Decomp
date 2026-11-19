@@ -492,8 +492,7 @@ void SpecterLand_Room56Boss_UpdateShards_8013D60C(void) {
         }
     }
 
-    setlen(prim.polyG3, 1);
-    prim.tpage->code[0] = 0xE1000200;
+    setDrawTPage(prim.tpage, 0, 1, getTPage(0, 0, 0, 0));
     addPrim(ot, prim.polyG3);
     prim.polyG3 = (PolyG3Words *)(prim.tpage + 1);
     D_800EC410_game.prim = prim.polyG3;
@@ -785,7 +784,7 @@ void SpecterLand_Room56Boss_UpdateChargeSparks_8013E22C(void) {
             gte_stsxy(sxy1);
             c = (-0x80 - p->life * 8) & 0xFF;
             setlen(prim, 5);
-            tp = 0xE100023C;
+            tp = _get_mode(0, 1, getTPage(0, 1, 768, 256));
             prim->c0 = (c << 16) | (c << 7) | c | 0x52000000;
             prim->xy0 = sxy0[0];
             prim->c1 = 0;
@@ -2385,8 +2384,7 @@ void SpecterLand_Room56Boss_DrawScreenFlash_80142310(u32 rgb) {
     p += sizeof(TILE_T);
 
     tp = (DR_TPAGE *)p;
-    setlen(tp, 1);
-    tp->code[0] = 0xE1000220;
+    setDrawTPage(tp, 0, 1, getTPage(0, 1, 0, 0));
     addPrim(ot, tp);
     p += sizeof(DR_TPAGE);
 

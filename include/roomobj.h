@@ -690,7 +690,7 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // end: collision off (flags 0x8001); a brick wall that filled the lower part
                                         // of the view was gone from the shots, a red-floored room beyond it (seen in
                                         // game; Spike not in view in any shot)
-// Mechanism_LinkRunUpdate_800949F8 (main EXE; with Mechanism_LinkRunInit_8014134C in Specter Land, bns.09C000), seen
+// Mechanism_LinkRunUpdate_800949F8 (main EXE; with Mechanism_SpecterLandLinkRunInit_8014134C in Specter Land, bns.09C000), seen
 // in room 0x4B (entry 17, room object 58, its chain entries 15 and 16) with Spike placed 100 above FloorSwitch entry 11
 // by hand (he dropped 132 onto it; not hurt). From the code the switch starts it through Mechanism_Trigger (type 41,
 // Mechanism_LinkRunTrigger_801414A0: event camera 0, the game frozen, the chain shown). No input, cookies held at 5.
@@ -841,8 +841,8 @@ extern s32 Mechanism_GetInfo_8005B7DC(s16 idx, Mechanism *out);
                                         // rooms that place it, each target a RiseOnActor door, load printout), and
                                         // the event camera on an octagonal doorway whose barrier went up (seen in
                                         // game), freeze flags 7 for 181 VSyncs
-// Mechanism_CountEventInit_80140538 / _Update_80140590 (Specter's Factory, bns.078000) and
-// Mechanism_CountEventInit_8013D000 / _Update_8013D08C (TV Tower, bns.082800), the same states; from the code TV
+// Mechanism_SpecterFactoryCountEventInit_80140538 / _Update_80140590 (Specter's Factory, bns.078000) and
+// Mechanism_TVTowerCountEventInit_8013D000 / _Update_8013D08C (TV Tower, bns.082800), the same states; from the code TV
 // Tower's init also fires its two triggers when the count is already past, and its update sets the freeze only with a
 // camera. Seen in Time Attack in rooms 0x39 (entry 21) and 0x41 (entry 25), each watching the stage's caught count,
 // which must exceed 2. Earlier captures of the stage were made in rooms 0x38 and 0x42 (in 0x38 the monkey target was

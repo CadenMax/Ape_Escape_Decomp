@@ -503,7 +503,7 @@ void ZakoAI_Type3E_Init_8013D9C4(Zako *obj) {
 
     obj->turnSpeed = 0x7D;
     obj->attack = 1;
-    obj->collFlags = 0x103;
+    obj->collFlags = COLLSHAPE_KNOCK_SLIDE | 3;
     obj->size = 4;
     obj->radius = 0x1E;
     obj->weight = 0xA;

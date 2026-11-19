@@ -192,8 +192,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
         t->v0 = 0;
         addp2(D_800EC410_game.ot, t);
         t++;
-        setlen(t, 1);
-        ((DR_TPAGE *)t)->code[0] = 0xE1000286;
+        setDrawTPage(t, 0, 1, getTPage(1, 0, 384, 0));
         addp2(D_800EC410_game.ot, t);
         t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     } else {
@@ -209,8 +208,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
         t->v0 = 0;
         addp(D_800EC410_game.ot, t);
         t++;
-        setlen(t, 1);
-        ((DR_TPAGE *)t)->code[0] = 0xE1000288;
+        setDrawTPage(t, 0, 1, getTPage(1, 0, 512, 0));
         addp(D_800EC410_game.ot, t);
         t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
         *(u32 *)&t->r0 = 0x808080;
@@ -225,8 +223,7 @@ s32 NoticeScreen_DrawNoticePages_801362B8(void) {
         t->v0 = 0;
         addp(D_800EC410_game.ot, t);
         t++;
-        setlen(t, 1);
-        ((DR_TPAGE *)t)->code[0] = 0xE100028A;
+        setDrawTPage(t, 0, 1, getTPage(1, 0, 640, 0));
         addp(D_800EC410_game.ot, t);
         t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     }
@@ -320,8 +317,7 @@ s32 NoticeScreen_DrawPicture_8013690C(void) {
     t->v0 = 0;
     addp(D_800EC410_game.ot, t);
     t++;
-    setlen(t, 1);
-    ((DR_TPAGE *)t)->code[0] = 0xE1000306;
+    setDrawTPage(t, 0, 1, getTPage(2, 0, 384, 0));
     addp(D_800EC410_game.ot, t);
     t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     *(u32 *)&t->r0 = 0x808080;
@@ -336,8 +332,7 @@ s32 NoticeScreen_DrawPicture_8013690C(void) {
     t->v0 = 0;
     addp(D_800EC410_game.ot, t);
     t++;
-    setlen(t, 1);
-    ((DR_TPAGE *)t)->code[0] = 0xE100030A;
+    setDrawTPage(t, 0, 1, getTPage(2, 0, 640, 0));
     addp(D_800EC410_game.ot, t);
     t = (SPRT *)((u8 *)t + sizeof(DR_TPAGE));
     D_800EC410_game.prim = t;
@@ -389,8 +384,7 @@ s32 NoticeScreen_DrawFade_80136B00(void) {
     }
 
     prim += sizeof(TILE);
-    setlen(prim, 1);
-    ((DR_TPAGE *)prim)->code[0] = 0xE1000240;
+    setDrawTPage(prim, 0, 1, getTPage(0, 2, 0, 0));
     {
         u32 *ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         u32 t = getaddr24(ot);

@@ -1006,7 +1006,7 @@ s32 Pause_Run_8007FAB0(void) {
 
                         for (u = 0; u <= 16; u += 16) {
                             d->len = 5;
-                            d->mode = 0xE100023D;
+                            d->mode = _get_mode(0, 1, getTPage(0, 1, 832, 256));
                             d->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
                             *(u32 *)&d->x = (y << 16) | x;
                             t = (u + 0x80) | 0x70F70000;
@@ -1371,7 +1371,7 @@ void Hud_DrawOxygenMeter_80081214(void) {
     p.modeSprt->w = 0x40;
     p.modeSprt->h = 0x40;
     p.modeSprt->clut = 0x766B;
-    p.modeSprt->mode = 0xE100023A;
+    p.modeSprt->mode = _get_mode(0, 1, getTPage(0, 1, 640, 256));
     p.modeSprt->u = 0;
     addpBothM(ot, p.polyF4);
     n = D_800F4E88_hudOxygen;
@@ -1427,7 +1427,7 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
     for (i = 0, y = 0x5A; i < 3; i++, y += 12) {
         p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->len = 5;
-        p->mode = 0xE100021A;
+        p->mode = _get_mode(0, 1, getTPage(0, 0, 640, 256));
         p->x = x + 0x15;
         p->y = y;
         *(u32 *)&p->uv = D_800B27F4_slingAmmoIconUVs[i];
@@ -1452,7 +1452,7 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
         if (i == D_800F51E0_gadgets.slingAmmoType) {
             p->uv = 0xA040;
             p->len = 5;
-            p->mode = 0xE100021A;
+            p->mode = _get_mode(0, 1, getTPage(0, 0, 640, 256));
             p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
             p->x = x + 0xE;
             p->y = y;
@@ -1460,7 +1460,7 @@ void Hud_DrawSlingshotAmmo_8008146C(void) {
             p->clut = 0x786B;
             addPrim24(ot, p);
             p++;
-            p->mode = 0xE100025A;
+            p->mode = _get_mode(0, 1, getTPage(0, 2, 640, 256));
             p->uv = 0xB040;
             p->len = 5;
             p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
@@ -1532,7 +1532,7 @@ void Hud_DrawGadgets_800816F8(void) {
 
     for (i = 0; i < 4; i++) {
         if (D_800F51E0_gadgets.buttons[i] != -1) {
-            p->mode = 0xE100021E;
+            p->mode = _get_mode(0, 1, getTPage(0, 0, 896, 256));
             p->len = 5;
             p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             p->clut = D_800B2334_gadgetIcons[D_800F51E0_gadgets.buttons[i]].clut;
@@ -1552,7 +1552,7 @@ void Hud_DrawGadgets_800816F8(void) {
             p++;
         }
 
-        p->mode = 0xE100021D;
+        p->mode = _get_mode(0, 1, getTPage(0, 0, 832, 256));
         p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         p->len = 5;
         p->clut = ((i + 0x1E1) << 6) | 0x37;
@@ -1581,7 +1581,7 @@ void Hud_DrawGadgets_800816F8(void) {
         cx = (D_800F51E0_gadgets.cursorX + cx) >> 1;
         cy = (D_800F51E0_gadgets.cursorY + cy) >> 1;
         p->len = 5;
-        p->mode = 0xE100023D;
+        p->mode = _get_mode(0, 1, getTPage(0, 1, 832, 256));
         p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         p->x = cx;
         p->y = cy;
@@ -1628,7 +1628,7 @@ ModeSprt *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, ModeSprt *p) {
         p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->u = 0x10;
         p->v = 0x96;
-        p->mode = 0xE100021A;
+        p->mode = _get_mode(0, 1, getTPage(0, 0, 640, 256));
         p->x = x;
         p->y = y;
         p->clut = 0x756B;
@@ -1639,7 +1639,7 @@ ModeSprt *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, ModeSprt *p) {
 
     q = n / 10;
     p->len = 5;
-    p->mode = 0xE100021A;
+    p->mode = _get_mode(0, 1, getTPage(0, 0, 640, 256));
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->x = x;
     p->y = y;
@@ -1650,7 +1650,7 @@ ModeSprt *Hud_DrawTwoDigits_80081A7C(s32 x, s32 y, s32 n, ModeSprt *p) {
     addPrim24(ot, p);
     p++;
     p->len = 5;
-    p->mode = 0xE100021A;
+    p->mode = _get_mode(0, 1, getTPage(0, 0, 640, 256));
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->x = x + 8;
     p->y = y;
@@ -1757,8 +1757,7 @@ void Pause_DrawLabels_80081DE8(void) {
         p.sprtWords++;
     }
 
-    setlen(p.b, 1);
-    p.tpage->code[0] = 0xE100021A;
+    setDrawTPage(p.tpage, 0, 1, getTPage(0, 0, 640, 256));
     addpOtM(ot, p.b);
     p.tpage++;
     D_800EC410_game.prim = p.b;
@@ -1799,8 +1798,7 @@ void Pause_DrawWindow_80081FAC(s32 x, s32 y, s32 w, s32 h) {
         }
     }
 
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE100025A;
+    setDrawTPage(p, 0, 1, getTPage(0, 2, 640, 256));
     addPrim24m(ot, p);
     p = (SPRT_8 *)((DR_TPAGE *)p + 1);
     D_800EC414_gamePrim = p;
@@ -1852,8 +1850,7 @@ u8 *Pause_DrawCursor_800821B0(s32 x, s32 y, s32 width) {
     p.sprt8UVClut->uvclut = 0x7F2BC0F0;
     addPrim24(ot, p.b);
     p.sprt8UVClut++;
-    setlen(p.b, 1);
-    p.tpage->code[0] = 0xE100021A;
+    setDrawTPage(p.tpage, 0, 1, getTPage(0, 0, 640, 256));
     addPrim24(ot, p.b);
     p.tpage++;
     return D_800EC410_game.prim = p.b;
@@ -1992,8 +1989,7 @@ void Pause_StatusScreen_8008242C(void) {
         sp++;
     }
 
-    setlen(sp, 1);
-    ((DR_TPAGE *)sp)->code[0] = 0xE100020F;
+    setDrawTPage(sp, 0, 1, getTPage(0, 0, 960, 0));
     addpOtM(ot, sp);
     sp = (SPRT *)((u8 *)sp + sizeof(DR_TPAGE));
     D_800EC410_game.prim = sp;

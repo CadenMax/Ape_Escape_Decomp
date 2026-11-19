@@ -779,7 +779,7 @@ s32 LevelSelect_Main_8013606C(void) {
             }
 
             sprt = D_800EC410_game.prim;
-            sprt->mode = 0xE1000207;
+            sprt->mode = _get_mode(0, 1, getTPage(0, 0, 448, 0));
             setlen(sprt, 5);
             sprt->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
             sprt->x = 0xCA;
@@ -791,7 +791,7 @@ s32 LevelSelect_Main_8013606C(void) {
             sprt->clut = 0x7F27;
             addPrim24MM(D_800EC410_game.ot, sprt);
             sprt++;
-            sprt->mode = 0xE1000219;
+            sprt->mode = _get_mode(0, 1, getTPage(0, 0, 576, 256));
             sprt->x = 0xBC;
             sprt->v = 0xC0;
             sprt->w = 0xC0;
@@ -812,7 +812,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 if (((*(u32 *)&D_80139BC0_statusBlinkTimer)++ >> 6) & 1) {
                     Sprt *sp;
                     sp = D_800EC410_game.prim;
-                    sp->mode = 0xE1000227;
+                    sp->mode = _get_mode(0, 1, getTPage(0, 1, 448, 0));
                     sp->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
                     sp->y = 0xAC;
                     sp->x = 0x10;
@@ -828,7 +828,7 @@ s32 LevelSelect_Main_8013606C(void) {
                 } else {
                     Sprt *sp;
                     sp = D_800EC410_game.prim;
-                    sp->mode = 0xE1000227;
+                    sp->mode = _get_mode(0, 1, getTPage(0, 1, 448, 0));
                     sp->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
                     sp->x = 0x28;
                     sp->y = 0xBA;
@@ -1420,7 +1420,7 @@ void LevelSelect_DrawText_801386DC(u8 *text) {
         u32 random, mode;
 
         setlen(p, 5);
-        mode = (D_80139CD0_textCursor.tpage & 0x9FF) | 0xE1000200;
+        mode = _get_mode(0, 1, D_80139CD0_textCursor.tpage);
         p->color.b[3] = 0x67;
         random = (D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1);
         p->mode = mode;

@@ -415,8 +415,7 @@ void TrickCastle_DrawFadeQuad_8013D230(Bytes8 *v, s32 a, s32 b, s32 n) {
         p++;
         D_800EC410_game.prim = p;
         t = (DR_TPAGE *)p;
-        setlen(t, 1);
-        t->code[0] = 0xE1000220;
+        setDrawTPage(t, 0, 1, getTPage(0, 1, 0, 0));
         { OtTag *q = (OtTag *)((otz[0] * 4) + (u32)ot); addPrim(q, t); }
         t++;
         D_800EC410_game.prim = t;
@@ -563,8 +562,7 @@ void TrickCastle_EffectRing_8013D794(Ring *r) {
         { u32 *o2 = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         D_800EC410_game.prim = p;
         t = D_800EC410_game.prim;
-        setlen(t, 1);
-        t->code[0] = 0xE1000240;
+        setDrawTPage(t, 0, 1, getTPage(0, 2, 0, 0));
         addPrim(&o2[otz], t); }
         D_800EC410_game.prim = t + 1;
     }
@@ -2462,6 +2460,8 @@ s32 Mechanism_TriggerOnCountInit_801426B4(Actor *self) {
     return 0;
 }
 
+// The same steps as TV Tower's and Specter Land's TriggerOnCount, but this copy sets the freeze even when there is no
+// event camera (from the code).
 s32 Mechanism_TriggerOnCountUpdate_80142740(Actor *self) {
     Mechanism *counter;
     s16 cam;

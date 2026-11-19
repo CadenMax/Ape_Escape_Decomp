@@ -856,7 +856,7 @@ void GalaxyMonkey_OptionMenu_80136A34(void) {
         p->y = 0x18;
         p->w = 0x100;
         p->h = 0x6E;
-        p->tpage = 0xE1000239;
+        p->tpage = _get_mode(0, 1, getTPage(0, 1, 576, 256));
         p->uv = 0;
         p->clut = 0x3A37;
         addpm(D_800EC410_game.ot, p);
@@ -1012,7 +1012,7 @@ s32 GalaxyMonkey_TitleMenu_80136F70(void) {
         p->y = 0x18;
         p->w = 0x100;
         p->h = 0x6E;
-        p->tpage = 0xE1000239;
+        p->tpage = _get_mode(0, 1, getTPage(0, 1, 576, 256));
         p->uv = 0;
         p->clut = 0x3A37;
         addpm(D_800EC410_game.ot, p);
@@ -1263,8 +1263,8 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
     x = sc >> 4;
     if (x > -0x100 && x < 0x100) {
         y = x + 0x80;
-        TPS(0xE10002AB, 0, y, 0, 0x3FA0, 0x800100);
-        TPS(0xE10002AD, 0x100, y, 0, 0x3FA0, 0x800080);
+        TPS(_get_mode(0, 1, getTPage(1, 1, 704, 0)), 0, y, 0, 0x3FA0, 0x800100);
+        TPS(_get_mode(0, 1, getTPage(1, 1, 832, 0)), 0x100, y, 0, 0x3FA0, 0x800080);
     }
 
     if (x - 0x200 > 0) {
@@ -1273,45 +1273,45 @@ void GalaxyMonkey_DrawBackground_80137974(void) {
             y = 0;
         }
 
-        TPS(0xE10002A8, 0, y, 0, 0x3FE0, 0x800100);
-        TPS(0xE10002AA, 0x100, y, 0, 0x3FE0, 0x800080);
+        TPS(_get_mode(0, 1, getTPage(1, 1, 512, 0)), 0, y, 0, 0x3FE0, 0x800100);
+        TPS(_get_mode(0, 1, getTPage(1, 1, 640, 0)), 0x100, y, 0, 0x3FE0, 0x800080);
     }
 
     z = sc >> 3;
     w1 = z - 0x40;
 
     if (z > 0 && z < 0x180) {
-        TPS(0xE1000229, 0x100, w1, 0x8040, 0x36B7, 0x400040);
+        TPS(_get_mode(0, 1, getTPage(0, 1, 576, 0)), 0x100, w1, 0x8040, 0x36B7, 0x400040);
     }
 
     w2 = z - 0x130;
 
     if (z > 0xF0 && z < 0x270) {
-        TPS(0xE1000229, 0x20, w2, 0x8000, 0x3677, 0x400040);
+        TPS(_get_mode(0, 1, getTPage(0, 1, 576, 0)), 0x20, w2, 0x8000, 0x3677, 0x400040);
     }
 
     w3 = z - 0x220;
 
     if (z > 0x1D0 && z < 0x370) {
-        TPS(0xE100022A, 0x100, w3, 0x8000, 0x3737, 0x500050);
+        TPS(_get_mode(0, 1, getTPage(0, 1, 640, 0)), 0x100, w3, 0x8000, 0x3737, 0x500050);
     }
 
     w4 = z - 0x2C0;
 
     if (z > 0x280 && z < 0x400) {
-        TPS(0xE1000228, 0xC4, w4, 0x8060, 0x3777, 0x400040);
+        TPS(_get_mode(0, 1, getTPage(0, 1, 512, 0)), 0xC4, w4, 0x8060, 0x3777, 0x400040);
     }
 
     w5 = z - 0x360;
 
     if (z > 0x320 && z < 0x4A0) {
-        TPS(0xE1000228, 0x20, w5, 0x80A0, 0x37B7, 0x400050);
+        TPS(_get_mode(0, 1, getTPage(0, 1, 512, 0)), 0x20, w5, 0x80A0, 0x37B7, 0x400050);
     }
 
     w6 = z - 0x420;
 
     if (z > 0x3C0 && z < 0x580) {
-        TPS(0xE1000228, 0x100, w6, 0x8000, 0x37F7, 0x600060);
+        TPS(_get_mode(0, 1, getTPage(0, 1, 512, 0)), 0x100, w6, 0x8000, 0x37F7, 0x600060);
     }
 
     for (i = 0; i < 0x40; i++, s++) {
@@ -1365,7 +1365,7 @@ void GalaxyMonkey_DrawShadowGlyphText_80137F90(s32 x, s32 y, u8 *text, s32 clutY
 
     while ((c = *text) != 0) {
         setlen(&p[0], 5);
-        p[0].mode = 0xE1000226;
+        p[0].mode = _get_mode(0, 1, getTPage(0, 1, 384, 0));
         p[0].color.b[3] = 0x67;
         p[0].x = x;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
@@ -1382,7 +1382,7 @@ void GalaxyMonkey_DrawShadowGlyphText_80137F90(s32 x, s32 y, u8 *text, s32 clutY
         p++;
         setlen(&p[0], 5);
         p[0].color.b[3] = 0x67;
-        p[0].mode = 0xE1000246;
+        p[0].mode = _get_mode(0, 1, getTPage(0, 2, 384, 0));
         p[0].x = x + 2;
         D_800AE9D2_rand2 = D_800AE9D2_rand2 * 5 + 1;
         p[0].y = y - (((D_800AE9D2_rand2 >> 8) & 1) - 2);
@@ -1540,7 +1540,7 @@ void GalaxyMonkey_DrawText_801383A8(s32 x, s32 y, u8 *text, s32 color) {
 
         p->color.w = color;
         setlen(p, 5);
-        p->mode = 0xE1000239;
+        p->mode = _get_mode(0, 1, getTPage(0, 1, 576, 256));
         p->color.b[3] = 0x64;
         p->x = x;
         p->y = y;
@@ -1590,7 +1590,7 @@ void GalaxyMonkey_DrawSmallText_8013850C(s32 x, s32 y, u8 *text, s32 color) {
 
         p->color.w = color;
         setlen(p, 5);
-        p->mode = 0xE1000239;
+        p->mode = _get_mode(0, 1, getTPage(0, 1, 576, 256));
         p->color.b[3] = 0x64;
         p->x = x;
         p->y = y;
@@ -2257,7 +2257,7 @@ void GalaxyMonkey_UpdateEnemyShots_80139AB4(void) {
             gte_ldv0_m(&v);
             gte_rtps();
             setlen(p, 5);
-            p->mode = 0xE1000227;
+            p->mode = _get_mode(0, 1, getTPage(0, 1, 448, 0));
             p->color.b[3] = 0x65;
             p->uv = (((frame + i) & 3) << 4) + 0xC0;
             p->wh = 0x100010;
@@ -3010,7 +3010,7 @@ DrawLifeIconPacket *GalaxyMonkey_DrawLifeIcon_8013B484(s32 x, s32 y) {
     setlen(p, 5);
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->uv = 0x40A0;
-    p->mode = 0xE100020F;
+    p->mode = _get_mode(0, 1, getTPage(0, 0, 960, 0));
     p->clut = 0x3A7F;
     p->x = x;
     p->y = y;
@@ -3191,7 +3191,7 @@ void GalaxyMonkey_UpdatePowerUps_8013B96C(void) {
             D_8013FD30_powerUps[i].x = x;
             D_8013FD30_powerUps[i].y = y;
             setlen(p, 5);
-            p->mode = 0xE1000238;
+            p->mode = _get_mode(0, 1, getTPage(0, 1, 512, 256));
             p->color.b[3] = 0x65;
             f = (D_800EC410_game.frame >> 2) & 0x1F;
             if (f >= 7) {
@@ -3586,7 +3586,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
         for (i = 0; i < 0x180; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             setlen(p, 5);
-            p->mode = 0xE1000238;
+            p->mode = _get_mode(0, 1, getTPage(0, 1, 512, 256));
             p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS);
             p->xy = i | (8 << 16);
             p->uv = 0x2000;
@@ -3604,7 +3604,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
         for (i = 0; i < 0x180; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             setlen(p, 5);
-            p->mode = 0xE1000238;
+            p->mode = _get_mode(0, 1, getTPage(0, 1, 512, 256));
             p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS);
             p->xy = i | (0xC8 << 16);
             p->uv = 0x2000;
@@ -3622,7 +3622,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
         for (i = 8; i < 0xE0; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             setlen(p, 5);
-            p->mode = 0xE1000238;
+            p->mode = _get_mode(0, 1, getTPage(0, 1, 512, 256));
             p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS);
             p->xy = i << 16;
             p->uv = 0x2000;
@@ -3640,7 +3640,7 @@ void GalaxyMonkey_DrawEdgeWarnings_8013C850(void) {
         for (i = 8; i < 0xE0; i += 0x20) {
             *(u32 *)&p->r = 0x606060;
             setlen(p, 5);
-            p->mode = 0xE1000238;
+            p->mode = _get_mode(0, 1, getTPage(0, 1, 512, 256));
             p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS);
             p->xy = (i << 16) | 0x160;
             p->uv = 0x2000;
@@ -3681,8 +3681,7 @@ void GalaxyMonkey_DrawSegmentDigit_8013CAD4(s32 digit, s32 x, s32 y, s32 shift) 
         }
     }
 
-    setlen(p.drawSegmentDigitPolyF4, 1);
-    p.tpage->code[0] = 0xE1000220;
+    setDrawTPage(p.tpage, 0, 1, getTPage(0, 1, 0, 0));
     addp(ot, p.drawSegmentDigitPolyF4);
     p.drawSegmentDigitPolyF4 = (DrawSegmentDigitPolyF4 *)(p.tpage + 1);
     D_800EC410_game.prim = p.drawSegmentDigitPolyF4;
@@ -3918,8 +3917,7 @@ void GalaxyMonkey_HowToDrawLabels_8013D228(void) {
             prim.lineF2++;
         }
 
-        setlen(prim.b, 1);
-        prim.tpage->code[0] = 0xE1000220;
+        setDrawTPage(prim.tpage, 0, 1, getTPage(0, 1, 0, 0));
         addp(D_800EC410_game.ot, prim.b);
         prim.tpage++;
         D_800EC410_game.prim = prim.b;

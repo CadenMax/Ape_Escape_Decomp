@@ -153,8 +153,7 @@ void Cutscene_DrawBars_8009BAA8(s32 a, s32 b, s32 c) {
     ((TilePrim *)p)->wh = (b << 16) | 0x180;
     addp(ot, p);
     p += sizeof(TilePrim);
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE1000240;
+    setDrawTPage(p, 0, 1, getTPage(0, 2, 0, 0));
     addp(ot, p);
     p += sizeof(DR_TPAGE);
     D_800EC410_game.prim = p;

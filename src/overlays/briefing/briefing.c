@@ -523,8 +523,7 @@ s32 Briefing_DrawBackgroundImage_80136208(void) {
     ((SPRT *)p)->clut = 0x3C5C;
     { OtBuf *bb = (OtBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[4095]; addPrim24(ot, p); }
     q = p + sizeof(SPRT); p = 0;
-    setlen(q, 1);
-    ((DR_TPAGE *)q)->code[0] = 0xE1000307;
+    setDrawTPage(q, 0, 1, getTPage(2, 0, 448, 0));
     { OtBuf *bb = (OtBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[4095]; addPrim24(ot, q); }
     p = q + sizeof(DR_TPAGE); q = 0;
     *(u32 *)&((SPRT *)p)->r0 = 0x808080;
@@ -539,8 +538,7 @@ s32 Briefing_DrawBackgroundImage_80136208(void) {
     ((SPRT *)p)->clut = 0x3C5C;
     { OtBuf *bb = (OtBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[4095]; addPrim24(ot, p); }
     q = p + sizeof(SPRT); p = 0;
-    setlen(q, 1);
-    ((DR_TPAGE *)q)->code[0] = 0xE100030B;
+    setDrawTPage(q, 0, 1, getTPage(2, 0, 704, 0));
     { OtBuf *bb = (OtBuf *)g->db[0].ot; u32 *ot = &bb[g->bufIdx].ot[4095]; addPrim24(ot, q); }
     p = q + sizeof(DR_TPAGE); q = 0;
     g->prim = p;
@@ -1549,8 +1547,7 @@ s32 Briefing_DrawBlinkSprite_80138370(void) {
     }
 
     p += sizeof(SPRT);
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE100020D;
+    setDrawTPage(p, 0, 1, getTPage(0, 0, 832, 0));
     {
         OtTagBuf *buf = (OtTagBuf *)D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         OtTag *ot = buf->ot;
@@ -1811,7 +1808,7 @@ void Briefing_DrawCounts_80138E04(void) {
     p = D_800EC410_game.prim;
     setlen(p, 5);
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
-    p->mode = 0xE100023D;
+    p->mode = _get_mode(0, 1, getTPage(0, 1, 832, 256));
     p->x = 0x94;
     p->u = 0x80;
     p->y = 0xC0;
@@ -1821,7 +1818,7 @@ void Briefing_DrawCounts_80138E04(void) {
     p->h = 0x20;
     addp(D_8013B9D8_scriptCtl.ot, p);
     p++;
-    p->mode = 0xE100022F;
+    p->mode = _get_mode(0, 1, getTPage(0, 1, 960, 0));
     p->u = 0xA0;
     p->v = 0x40;
     setlen(p, 5);
@@ -1950,7 +1947,7 @@ void Briefing_DrawBanner_80139508(void) {
         p->xy = 0x1E003E;
         setlen(p, 5);
         p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
-        p->mode = 0xE100022A;
+        p->mode = _get_mode(0, 1, getTPage(0, 1, 640, 0));
         p->uv = 0;
         p->clut = 0x3C2B;
         p->wh = 0x3000C0;
@@ -1960,13 +1957,13 @@ void Briefing_DrawBanner_80139508(void) {
         setlen(p, 5);
         p->code = (GPU_CODE_SPRT | GPU_CODE_SEMI_TRANS | GPU_CODE_SHADE_TEX);
         p->uv = 0x4000;
-        p->mode = 0xE100022A;
+        p->mode = _get_mode(0, 1, getTPage(0, 1, 640, 0));
         p->clut = 0x3C6B;
         p->wh = 0x3000C0;
         break;
     default:
         setlen(p, 5);
-        p->mode = 0xE100022B;
+        p->mode = _get_mode(0, 1, getTPage(0, 1, 704, 0));
         p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->wh = 0x200100;
         p->xy = 0x1E001E;
@@ -2001,7 +1998,7 @@ void Briefing_DrawText_80139660(u8 *text) {
 
         p->color.w = 0x404040;
         setlen(p, 5);
-        p->mode = (D_8013B9D8_scriptCtl.tpage & 0x9FF) | 0xE1000200;
+        p->mode = _get_mode(0, 1, D_8013B9D8_scriptCtl.tpage);
         p->color.b[3] = 0x66;
         p->x = x;
         p->y = y;
@@ -2068,7 +2065,7 @@ void Briefing_DrawBigNumber_8013982C(s32 x, s32 y, s32 n) {
     p = D_800EC410_game.prim;
     ot = D_800EC410_game.ot;
     setlen(p, 5);
-    p->mode = 0xE100024B;
+    p->mode = _get_mode(0, 1, getTPage(0, 2, 704, 0));
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->x = x;
     p->y = y;
@@ -2083,7 +2080,7 @@ void Briefing_DrawBigNumber_8013982C(s32 x, s32 y, s32 n) {
     p++;
     x += 0x18;
     setlen(p, 5);
-    p->mode = 0xE100024B;
+    p->mode = _get_mode(0, 1, getTPage(0, 2, 704, 0));
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->x = x;
     p->y = y;
@@ -2440,8 +2437,7 @@ void Briefing_DrawScanlines_8013A3F4(void) {
         ((ScanlineG2 *)p)->y1 = i;
         addpDrawIconRow(ot, p);
         p += sizeof(ScanlineG2);
-        ((ScanlineMode *)p)->len = 1;
-        ((ScanlineMode *)p)->mode = 0xE1000240;
+        setDrawTPage(p, 0, 1, getTPage(0, 2, 0, 0));
         addpDrawIconRow(ot, p);
         p += sizeof(ScanlineMode);
     }

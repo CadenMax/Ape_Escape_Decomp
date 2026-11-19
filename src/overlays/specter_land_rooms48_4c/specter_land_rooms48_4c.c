@@ -1900,7 +1900,9 @@ s32 Mechanism_RideMountUpdate_801411E8(Mechanism *self) {
     return 0;
 }
 
-s32 Mechanism_LinkRunInit_8014134C(Mechanism *e) {
+// Specter Land's link-run init: main's Mechanism_LinkRunInit_80094930 plus showing the linked chain when it starts
+// triggered (other code, so the stage name; from the code).
+s32 Mechanism_SpecterLandLinkRunInit_8014134C(Mechanism *e) {
     RoomObj *obj;
     Mechanism *n;
     s32 idx;
@@ -2613,7 +2615,7 @@ MechanismHandler D_80142B64[] = {
     { Mechanism_RideArriveInit_80140F30, (s32 (*)(Mechanism *))Mechanism_RideArriveUpdate_80140FE0, 0 },
     { Breakable_Init_80091438, (s32 (*)(Mechanism *))Breakable_Update_800914CC, 0 },
     { Mechanism_HideIfUnk8ZeroInit_80091768, (s32 (*)(Mechanism *))Mechanism_EmptyUpdate_800917DC, 0 },
-    { Mechanism_LinkRunInit_8014134C, Mechanism_LinkRunUpdate_800949F8, 0 },
+    { Mechanism_SpecterLandLinkRunInit_8014134C, Mechanism_LinkRunUpdate_800949F8, 0 },
     { Mechanism_RideNoHopZone_80141C70, Mechanism_RideNoHopZone_80141C70, 0 },
     { Mechanism_ZoneCutsceneInit_80141F08, Mechanism_ZoneCutsceneUpdate_80141F6C, 0 },
     { Mechanism_SwingHitInit_80142054, Mechanism_SwingHitUpdate_801420E8, 0 },

@@ -1086,7 +1086,7 @@ s32 Monkey_NodeTriggered_80034A4C(s16 node) {
     ret = 0;
 
     if (((D_800B4DC0_monkeyNodes[node].flags & MONKEY_NODE_WAIT) && D_800B4DC8_curMonkey->nodeWait == 0) ||
-        ((D_800B4DC0_monkeyNodes[node].flags & 8) && Monkey_StageKind368OrRoom46_80033A0C() == 0 &&
+        ((D_800B4DC0_monkeyNodes[node].flags & MONKEY_NODE_WAIT_UNTIL_NEAR) && Monkey_StageKind368OrRoom46_80033A0C() == 0 &&
          D_800B4DC8_curMonkey->targetDist < D_800B4DC0_monkeyNodes[node].param) ||
         ((D_800B4DC0_monkeyNodes[node].flags & MONKEY_NODE_WAIT_WHILE_NEAR) &&
          D_800B4DC8_curMonkey->targetDist >= 0x5DD) ||
@@ -4718,7 +4718,7 @@ void MonkeyAct_InPlace_8003DC9C(void) {
                         (pq->action == 0x38 && pq->shotsLeft <= 0) ||
                         (pq->action == MONKEY_ACTION_COCONUT && pq->shotsLeft <= 0) ||
                         ((fl8 & MONKEY_NODE_WAIT) && pq->nodeWait == 0) ||
-                        (((*ps)[(*pp)->nodeHistory[1]].flags & 8) && Monkey_StageKind368OrRoom46_80033A0C() == 0 &&
+                        (((*ps)[(*pp)->nodeHistory[1]].flags & MONKEY_NODE_WAIT_UNTIL_NEAR) && Monkey_StageKind368OrRoom46_80033A0C() == 0 &&
                          (*pp)->targetDist < (*ps)[(*pp)->nodeHistory[1]].param) ||
                         ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags &
                           MONKEY_NODE_WAIT_WHILE_NEAR) &&
@@ -5487,7 +5487,7 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
         Monkey_SetAction_80033240(0x42);
         ret = 1;
         D_800B4DC8_curMonkey->alerted = savedAlert;
-    } else if ((D_800B4DC0_monkeyNodes[node].flags & 8) && Monkey_StageKind368OrRoom46_80033A0C()) {
+    } else if ((D_800B4DC0_monkeyNodes[node].flags & MONKEY_NODE_STOP_IN_PLACE) && Monkey_StageKind368OrRoom46_80033A0C()) {
         kind = D_800B4DC8_curMonkey->hitKind;
         if (kind == Obj_ContactKind_80039304(D_800B4DC8_curMonkey)) {
             Monkey_SetAction_80033240(0x26);
@@ -5498,7 +5498,7 @@ s32 Monkey_EnterNode_80040DB0(s16 node) {
         ret = 1;
         D_800B4DC8_curMonkey->flags.w |= MONKEY_FLAG_NODE_WAIT;
         D_800B4DC8_curMonkey->alerted = 0;
-    } else if ((D_800B4DC0_monkeyNodes[node].flags & 8) && D_800B4DC0_monkeyNodes[node].param < D_800B4DC8_curMonkey->targetDist) {
+    } else if ((D_800B4DC0_monkeyNodes[node].flags & MONKEY_NODE_WAIT_UNTIL_NEAR) && D_800B4DC0_monkeyNodes[node].param < D_800B4DC8_curMonkey->targetDist) {
         Monkey_StartRandomInPlace_80036404();
         ret = 1;
         D_800B4DC8_curMonkey->flags.w |= MONKEY_FLAG_NODE_WAIT;
@@ -5931,7 +5931,7 @@ void Monkey_Think_800412D0(void) {
     } else if (D_800B4DC8_curMonkey->alerted == 0 && ((D_800AEA20_monkeyActionInfo[D_800B4DC8_curMonkey->action].flags >> 6) & 1) && Monkey_TargetNear_800361D4()) {
         if (!Monkey_NodeHasTrigger_80034A14(D_800B4DC8_curMonkey->nodeHistory[1]) ||
             ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & MONKEY_NODE_WAIT) && D_800B4DC8_curMonkey->nodeWait == 0) ||
-            ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & 8) && !Monkey_StageKind368OrRoom46_80033A0C() &&
+            ((D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].flags & MONKEY_NODE_WAIT_UNTIL_NEAR) && !Monkey_StageKind368OrRoom46_80033A0C() &&
              D_800B4DC8_curMonkey->targetDist < D_800B4DC0_monkeyNodes[D_800B4DC8_curMonkey->nodeHistory[1]].param)) {
             if (D_800B4DC8_curMonkey->action == 0x33) {
                 Monkey_EndNodeAnim_800359D4();

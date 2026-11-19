@@ -436,7 +436,7 @@ void DebugText_Printf_8008C7D0(s8 *fmt, ...) {
 
     p = D_800EC410_game.prim;
     setlen(p, 1);
-    p->code[0] = (D_800DF8C0_debugTextTpage & 0x9FF) | 0xE1000200;
+    p->code[0] = _get_mode(0, 1, D_800DF8C0_debugTextTpage);
     addPrim(ot, p);
     D_800EC410_game.prim = p + 1;
 }
@@ -555,11 +555,9 @@ void DebugText_DrawMessage_8008CD60(s16 msg) {
     m = (DR_TPAGE *)p;
 
     if (msg < 7) {
-        setlen(m, 1);
-        m->code[0] = 0xE1000298;
+        setDrawTPage(m, 0, 1, getTPage(1, 0, 512, 256));
     } else {
-        setlen(m, 1);
-        m->code[0] = 0xE100020D;
+        setDrawTPage(m, 0, 1, getTPage(0, 0, 832, 0));
     }
 
     addPrim(ot, m);
@@ -587,8 +585,7 @@ void DebugText_DrawDigit_8008CFE4(s16 n) {
     p->addr = ot->addr;
     ot->addr = (u32)p;
     p++;
-    setlen(p, 1);
-    ((DR_TPAGE *)p)->code[0] = 0xE100028D;
+    setDrawTPage(p, 0, 1, getTPage(1, 0, 832, 0));
     addPrim(ot, p);
     p = (Sprt *)((DR_TPAGE *)p + 1);
     D_800EC410_game.prim = p;

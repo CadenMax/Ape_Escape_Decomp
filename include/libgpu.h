@@ -266,6 +266,13 @@ typedef struct {
     ((((tp) & 0x3) << 7) | (((abr) & 0x3) << 5) | (((y) & 0x100) >> 4) | (((x) & 0x3ff) >> 6) | (((y) & 0x200) << 2))
 #define getClut(x, y) (((y) << 6) | (((x) >> 4) & 0x3f))
 
+// The draw-mode (texture page) command word: GPU command 0xE1 with the dither (dtd) and draw-to-display (dfe) bits
+// and a getTPage() value (Sony header).
+#define _get_mode(dfe, dtd, tpage) ((0xe1000000) | ((dtd) ? 0x0200 : 0) | ((dfe) ? 0x0400 : 0) | ((tpage) & 0x9ff))
+#define setDrawTPage(p, dfe, dtd, tpage) setlen(p, 1), ((u32 *) (p))[1] = _get_mode(dfe, dtd, tpage)
+// The mask-bit command (GPU command 0xE6): pbw 1 sets the mask bit on every pixel drawn (Sony header).
+#define setDrawStp(p, pbw) setlen(p, 2), ((u32 *) p)[1] = 0xe6000000 | (pbw ? 0x01 : 0), ((u32 *) p)[2] = 0
+
 // Primitive member macros.
 #define setRGB0(p, _r0, _g0, _b0) (p)->r0 = _r0, (p)->g0 = _g0, (p)->b0 = _b0
 #define setXY4(p, _x0, _y0, _x1, _y1, _x2, _y2, _x3, _y3) \

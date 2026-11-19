@@ -576,7 +576,7 @@ void Effect_UpdateStreaks_8006E220(void) {
 
             if ((u32)(scr->otz - 1) < 0xFFF) {
                 p->tag.len = 7;
-                p->tpage = 0xE1000220;
+                p->tpage = _get_mode(0, 1, getTPage(0, 1, 0, 0));
                 p->c0 = 0x336E5A3C;
                 p->c1 = 0x6E5A3C;
                 p->c2 = 0;
@@ -719,9 +719,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
 
         r2 = 0;
         d = (DrMode *)p;
-        d->tag.len = 2;
-        d->code = 0xE6000000;
-        d->pad = 0;
+        setDrawStp(d, 0);
         d->tag.addr = ot[1].addr;
         ot[1].addr = (u32)d;
         p = (PolyFT4Words *)(d + 1);
@@ -756,9 +754,7 @@ void Effect_DrawTexturedSphere_8006E614(SVECTOR *pos, u32 scale, s32 kind, u32 c
         }
 
         d = (DrMode *)p;
-        d->tag.len = 2;
-        d->code = 0xE6000001;
-        d->pad = 0;
+        setDrawStp(d, 1);
         d->tag.addr = ot[1].addr;
         ot[1].addr = (u32)d;
         p = (PolyFT4Words *)(d + 1);

@@ -167,7 +167,7 @@ s32 Mechanism_RiddenLinkRunUpdate_8009476C(Mechanism *a) {
 }
 
 // Mechanism init (with Mechanism_LinkRunUpdate_800949F8 in bns 082800): links mode 1, state = unk14, the model hidden
-// when unk8 is 0; starting in state 1 shows it and runs the links (mode 2). bns 09C000's Mechanism_LinkRunInit is
+// when unk8 is 0; starting in state 1 shows it and runs the links (mode 2). Specter Land's Mechanism_SpecterLandLinkRunInit_8014134C is
 // the same plus showing the linked chain.
 s32 Mechanism_LinkRunInit_80094930(Mechanism *a) {
     RoomObj *e;

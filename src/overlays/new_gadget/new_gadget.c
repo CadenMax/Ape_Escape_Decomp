@@ -1224,8 +1224,7 @@ void NewGadget_DrawScanlines_8013848C(void) {
         ((ScanlineG2 *)p)->y1 = i;
         addpDrawScanlines(ot, p);
         p += sizeof(ScanlineG2);
-        ((ScanlineMode *)p)->len = 1;
-        ((ScanlineMode *)p)->mode = 0xE1000240;
+        setDrawTPage(p, 0, 1, getTPage(0, 2, 0, 0));
         addpDrawScanlines(ot, p);
         p += sizeof(ScanlineMode);
     }

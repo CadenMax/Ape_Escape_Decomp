@@ -310,7 +310,7 @@ s32 GameOver_Main_80136208(void) {
         p->y = 0x20;
         p->w = 0xC0;
         p->h = 0x40;
-        p->tpage = 0xE1000206;
+        p->tpage = _get_mode(0, 1, getTPage(0, 0, 384, 0));
         p->x = 0x60;
         p->u = 0;
         p->v = 0;

@@ -235,7 +235,7 @@ s32 Title_Main_80136000(void) {
         p = D_800EC410_game.prim;
         ot = D_800EC410_game.db[D_800EC410_game.bufIdx].ot;
         setlen(p, 5);
-        p->tpage = 0xE1000229;
+        p->tpage = _get_mode(0, 1, getTPage(0, 1, 576, 0));
         p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->xy = 0xD40040;
         p->wh = 0x100100;
@@ -244,7 +244,7 @@ s32 Title_Main_80136000(void) {
         addPrim24m(ot, p);
         p++;
         setlen(p, 5);
-        p->tpage = 0xE10002A9;
+        p->tpage = _get_mode(0, 1, getTPage(1, 1, 576, 0));
         p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->xy = 0x180040;
         p->wh = 0x800100;
@@ -364,7 +364,7 @@ void Title_DrawBackground_8013654C(void) {
         setlen(p, 5);
         p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
         p->clut = 0x3F58;
-        p->mode = 0xE10002AC;
+        p->mode = _get_mode(0, 1, getTPage(1, 1, 768, 0));
         *(s32 *)&p->x = t << 16;
         *(s32 *)&p->w = 0x800180;
         *(u16 *)&p->u = (0xFF - c) | 0x4000;
@@ -530,7 +530,7 @@ s32 Title_Menu_80136D00(void) {
     p = g->prim;
     ot = g->ot;
     setlen(p, 5);
-    p->tpage = 0xE100023A;
+    p->tpage = _get_mode(0, 1, getTPage(0, 1, 640, 256));
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     p->y = D_8013786C_cursor * 24 + (m + 0x80);
     p->x = 0x7C;
@@ -546,7 +546,7 @@ s32 Title_Menu_80136D00(void) {
     p++;
     setlen(p, 5);
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
-    p->tpage = 0xE100022B;
+    p->tpage = _get_mode(0, 1, getTPage(0, 1, 704, 0));
     p->x = 0x90;
     p->w = 0x60;
     *(u16 *)&p->u = 0x20A0;
@@ -563,7 +563,7 @@ s32 Title_Menu_80136D00(void) {
     setlen(p, 5);
     p->code = (GPU_CODE_SPRT | GPU_CODE_SHADE_TEX);
     *(u16 *)&p->u = 0xA0;
-    p->tpage = 0xE100022B;
+    p->tpage = _get_mode(0, 1, getTPage(0, 1, 704, 0));
     p->x = 0x90;
     p->y = 0xA8;
     p->w = 0x60;
@@ -787,11 +787,9 @@ s32 Title_DrawFade_801375DC(void) {
     prim += sizeof(TILE);
 
     if (D_80137838_fadeState == 0 || D_80137838_fadeState == 3) {
-        setlen(prim, 1);
-        ((DR_TPAGE *)prim)->code[0] = 0xE1000220;
+        setDrawTPage(prim, 0, 1, getTPage(0, 1, 0, 0));
     } else {
-        setlen(prim, 1);
-        ((DR_TPAGE *)prim)->code[0] = 0xE1000240;
+        setDrawTPage(prim, 0, 1, getTPage(0, 2, 0, 0));
     }
 
     {

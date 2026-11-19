@@ -272,7 +272,7 @@ void SpecterFactory_CameraHook_8013D000(CameraActor *cam) {
 
 // ---- Zako type 0x3F -------------------------------------------------------
 
-void ZakoAI_Type3F_InitPart_8013D168(Zako *src, Thing *dst, void *model) {
+void ZakoAI_Type3F_LoadModelAtZako_8013D168(Zako *src, Thing *dst, void *model) {
     Zako_SetTypeModel_80052058((Zako *)dst, (s32)model);
     Zako_GetAnimTable_800520C8((Zako *)dst, (s32)model);
     dst->animFrame = 0;
@@ -1197,7 +1197,7 @@ void ZakoAI_Type3F_SpikeInTerritory_8013F9C0(Zako *z, s32 margin) {
 }
 
 void ZakoAI_Type3F_LoadShotModel_8013F9F4(void *z) {
-    ZakoAI_Type3F_InitPart_8013D168(z, (Thing *)D_80141F90_type3FShellModel, (void *)0xA0);
+    ZakoAI_Type3F_LoadModelAtZako_8013D168(z, (Thing *)D_80141F90_type3FShellModel, (void *)0xA0);
     ZakoAI_Type3F_InitShots_8013DB38();
 }
 

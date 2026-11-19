@@ -229,7 +229,7 @@ void MessageWindow_DrawFrame_8008E31C(void) {
 
         for (k = 0; k < 0xC4; k += 0x1C) {
             p->len = 5;
-            p->w[0] = 0xE1000217;
+            p->w[0] = _get_mode(0, 1, getTPage(0, 0, 448, 256));
             p->w[1] = 0x65000000;
             p->w[2] = (y << 16) | ((x + k) & 0xFFFF);
             p->w[4] = 0x6001C;
@@ -245,7 +245,7 @@ void MessageWindow_DrawFrame_8008E31C(void) {
 
     for (j = 7; j > 0; j--) {
         p->len = 5;
-        p->w[0] = 0xE1000217;
+        p->w[0] = _get_mode(0, 1, getTPage(0, 0, 448, 256));
         p->w[1] = 0x53AAB48C;
         p->w[2] = (y << 16) | ((x + 9) & 0xFFFF);
         p->w[3] = 0x503C28;
@@ -256,7 +256,7 @@ void MessageWindow_DrawFrame_8008E31C(void) {
     }
 
     p->len = 9;
-    p->w[0] = 0xE1000217;
+    p->w[0] = _get_mode(0, 1, getTPage(0, 0, 448, 256));
     p->w[1] = 0x3AB4AA40;
     p->w[2] = (x & 0xFFFF) | 0x180000;
     p->w[3] = 0x54640C;

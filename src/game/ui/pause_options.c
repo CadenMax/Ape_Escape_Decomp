@@ -137,8 +137,7 @@ s32 Pause_OptionsScreen_80082E3C(void) {
     Pause_DrawVolumeBar_800833FC(0xA8, 0x68, D_800BF050_pauseOptions.bgmVol);
     Pause_DrawVolumeBar_800833FC(0xA8, 0x82, D_800BF050_pauseOptions.seVol);
     p.b = D_800EC410_game.prim;
-    setlen(p.b, 1);
-    p.tpage->code[0] = 0xE100023A;
+    setDrawTPage(p.tpage, 0, 1, getTPage(0, 1, 640, 256));
     addPrim24(ot, p.b);
     p.tpage++;
     D_800EC410_game.prim = p.b;

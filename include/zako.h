@@ -25,7 +25,7 @@ typedef struct ZakoAnimBlock {
 typedef struct Zako {
     s32 model;              // 0x00 model header
     u8 pad04[0xC];          // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims
-                            //      (Model_BindAuto_80015BC0, ZakoAI_Type26_LoadShotModel_8013DF78 get this object as
+                            //      (Model_BindAuto_80015BC0, ZakoAI_Type26_LoadModelAtZako_8013DF78 get this object as
                             //      its model)
     u8 *verts;              // 0x10 vertex array
     MATRIX *boneMats;           // 0x14 MATRIX * per bone
