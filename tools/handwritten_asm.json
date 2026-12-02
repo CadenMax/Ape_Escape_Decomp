@@ -1,7 +1,7 @@
 {
-  "_doc": "Functions that are hand-written assembly (in whole, or wrapping a hand-written block C cannot emit) and so stay in asm. `ape.py progress` counts them as done, in their own class. Keyed by image key, then VRAM address.",
+  "_doc": "Functions that are hand-written assembly (in whole, or wrapping a hand-written block C cannot emit) and so stay in asm. Keyed by image key, then VRAM address.",
   "main": {
-    "0x800A3740": "crt0 entry: clears BSS with an `addi`/`$at` loop, sets $sp/$gp/$fp, jumps to func_8005BDE0"
+    "0x800A3740": "crt0 entry: clears BSS with an `addi`/`$at` loop, sets $sp/$gp/$fp, jumps to Game_Main_8005BDE0"
   },
   "mini3": {
     "0x801075F4": "crt0 entry: clears BSS with a raw `$at` compare loop, loads $gp, jumps to the start of main() (0x80100DB8)"

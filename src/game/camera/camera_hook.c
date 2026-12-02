@@ -2,7 +2,7 @@
 // 0x8004D8A0-0x8004D8D8, Camera_CallMotionHook alone. One of the developers' original files, a
 // one-function file, recovered from the link layout: nop padding closes the text on both sides (3 words
 // after EventCam_UpdateSequence, 2 before Ground_FindFloor at 0x8004D8E0); its data (the hook table
-// D_800AF220_camMotionHooks) is its own (build/tu-map/main.tsv).
+// D_800AF220_camMotionHooks) is its own.
 #include "ctx.h"
 #include "camera.h"
 

@@ -4,7 +4,7 @@
 // developers' original files, recovered from the link layout: nop padding closes its text on both sides
 // (1 word after Sony's LIBGTE patch code, 2 before Monkey_Rand at 0x80032E50), and its rodata and data both
 // end in padding to a 16-byte boundary (12 bytes after D_800A49C0_strRtModelOver, 8 after
-// D_800AE9F4_monColorByRoom; build/tu-map/main.tsv).
+// D_800AE9F4_monColorByRoom).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Ground_GetHeight_80043420
 #define DECLARES_Room_BuildFadeTextures_8005E81C

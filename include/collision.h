@@ -1,7 +1,7 @@
 #ifndef COLLISION_H
 #define COLLISION_H
 
-// The collision node list. Evidence: docs/engine.md.
+// The collision node list.
 //
 // D_800BBE60_collisionNodes[256] is the node pool (Collision_Init_80071D9C clears it). Collision_Set_80071EA4
 // takes a free node (Collision_AllocNode_8007203C) and appends it to the active list D_800B21B8_collisionHead ..

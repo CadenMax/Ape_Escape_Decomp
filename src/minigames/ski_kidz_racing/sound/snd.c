@@ -6,11 +6,11 @@
 // Sony objects start at any 4-byte phase), so no padding marks an edge here; Sony's objects do: LIBETC's VMODE ends
 // right before Snd_Tick and LIBAPI's A08 (OpenEvent) starts right after Snd_SetSEPitchScale, so game objects fill
 // exactly this range. They are one object because they are the main EXE's snd.c, which is one object there (nop
-// padding on both sides; build/tu-map/main.tsv): these 95 functions carry the names of that file's functions in the
+// padding on both sides): these 95 functions carry the names of that file's functions in the
 // same order (Snd_LerpU8 is its Snd_LerpU8_800A0BEC, kept there in a separate legacy source), and only its
 // Snd_OpenBankNoDma has no copy here. Inside,
 // the data the functions use interleave from Snd_EvSENoteOn to Snd_CalcPan and from Snd_StepMasterFade to
-// Snd_SetReverbType (build/tu-map/mini1.tsv). Snd_LerpU8 is part of the file here; the main EXE's copy is a frozen
+// Snd_SetReverbType. Snd_LerpU8 is part of the file here; the main EXE's copy is a frozen
 // legacy source of its own. It builds in two parts: Snd_CtlSELoop needs maspsx (where ASPSX 2.79 puts the
 // load-delay nop; tools/compiler_assignments.json), and maspsx for the whole file changes almost every other
 // function; both parts use GCC 2.8.1 -O2 -G0. The file name is ours, from the main EXE's file; no string names it.

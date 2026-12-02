@@ -3,7 +3,7 @@
 // margins, 0x80093820-0x800944BC, PushBox_Init .. RoomObj_ContainsPointMargin in address order. One of the
 // developers' original files, recovered from the link layout: nop padding closes the text on both sides (1
 // word after HazardSphere_Update, 1 before StepPlatform_Update at 0x800944C0); its rodata (the jump table
-// jtbl_800A6840) starts on a 16-byte boundary (build/tu-map/main.tsv). The file name is ours, from
+// jtbl_800A6840) starts on a 16-byte boundary. The file name is ours, from
 // Bouncer_Init; no string names it.
 #include "ctx.h"
 #include "player.h"

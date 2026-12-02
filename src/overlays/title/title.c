@@ -1,11 +1,11 @@
 // title.c: the title screen (mode 3): NEW GAME / LOAD GAME and the debug option menu, 0x80136000-0x80137708,
 // Title_Main_80136000 .. Title_DrawFade_801375DC in address order (9 functions). One of the developers' original
 // files, recovered from the link layout: it opens the overlay, at its load address; it runs to the end of the
-// overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 2 of
+// overlay's code, where the data begins. Every object starts 16-aligned here, so only 2 of
 // its function starts could begin an object unseen (16-aligned, no padding before them); the rodata order ties 1 of
 // them to the functions before it and the other one shows nothing either way, so it is one file as far as the
 // layout shows. The file name is ours: no string in the overlay names a source file. It builds in 2 parts
-// (docs/build.md), because no single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2
+// because no single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2
 // -G0 and gas; Title_Main_80136000, Title_LoadModels_80136AC0: GCC 2.8.1 -O2 -G0 -mhard-float with gas.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Sound_SetStereo_80087D3C

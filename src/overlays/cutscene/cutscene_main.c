@@ -1,7 +1,7 @@
 // cutscene_main.c: the cutscene overlay's entry point (mode 0x1A), 0x80137B40-0x80137D98, Cutscene_Main_80137B40
 // alone. One of the developers' original files, a one-function file, recovered from the link layout: 1 nop word of
 // padding after Cutscene_ClearScreens_80137AC4 end the object before it; 2 nop words pad it out to a 16-byte
-// boundary, ending the object (build/tu-map/bns.tsv). The file name is ours: no string in the overlay names a source
+// boundary, ending the object. The file name is ours: no string in the overlay names a source
 // file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 #include "ctx.h"
 #include "game.h"

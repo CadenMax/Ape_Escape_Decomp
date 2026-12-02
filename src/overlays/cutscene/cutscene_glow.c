@@ -1,7 +1,7 @@
 // cutscene_glow.c: the glow command, 0x8013B400-0x8013B93C, Cutscene_CmdDrawGlow_8013B400 alone. One of the
 // developers' original files, a one-function file, recovered from the link layout: 2 nop words of padding after
 // Cutscene_CmdTvScanlines_8013AFC0 end the object before it; 1 nop word pad it out to a 16-byte boundary, ending
-// the object (build/tu-map/bns.tsv). The file name is ours: no string in the overlay names a source file. One
+// the object. The file name is ours: no string in the overlay names a source file. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions
 // (tools/compiler_assignments.json).
 #include "ctx.h"

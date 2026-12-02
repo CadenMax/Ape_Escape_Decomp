@@ -7,7 +7,7 @@
 // ZakoAI_Type03_0E_49_WalkHome at 0x80052D90); its rodata starts with that string on a padded 16-byte
 // boundary (D_800A5040_strZakoSightOverflow, 8 bytes after ground.c's last table), its data
 // (D_800AF3E0_zakoDropTables ..) starts on a padded 16-byte boundary, and its small data
-// (D_800B4E10_offscreenFarZ) and bss (D_800B8DC0_zakoRoomKills) are its own (build/tu-map/main.tsv).
+// (D_800B4E10_offscreenFarZ) and bss (D_800B8DC0_zakoRoomKills) are its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
 #define DECLARES_RotTransPers

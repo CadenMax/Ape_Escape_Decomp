@@ -5,7 +5,7 @@
 // files, recovered from the link layout: nop padding closes the text on both sides (2 words after
 // Boss_Update, 1 before 0x8005BDE0), its rodata starts on a padded 16-byte boundary (12 bytes after boss.c's
 // last jump table, then jtbl_800A5490) and its data (D_800AF948_mechanismTables ..) and bss
-// (D_800B90F0_mechanismSaves) are its own (build/tu-map/main.tsv).
+// (D_800B90F0_mechanismSaves) are its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Player_WarpToEntrance_80032D58
 #define DECLARES_D_800EC2C4_playerPosX

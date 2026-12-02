@@ -13,7 +13,6 @@
 // with the jump button or crash (0x2A59A3 / 0x2A59D3). The code only shows a jump press while riding making
 // the car hop, not leaving the ride. The crash is Mechanism_RideObstacleUpdate_801415E0's Game_Transition(0xA) (rooms
 // 0x49 / 0x4A obstacles, with no cookies left); SpecterLand_RideFall_801408CC never ran (seen in game).
-// Evidence: docs/specter-land.md.
 typedef struct RideCar {
     s32 offX;               // 0x00 x offset from the path node (RideUpdate adds the low 16 bits)
     s32 offZ;               // 0x04 z offset

@@ -5,8 +5,8 @@
 // and the follow timers' reset, 0x80048DF0-0x8004B898, Camera_TrackFocus .. Camera_ClearFollowTimers in
 // address order. One of the developers' original files, recovered from the link layout: nop padding
 // closes the text on both sides (3 words after Camera_PlaceBehindSpike, 2 before Camera_GetAimDir at
-// 0x8004B8A0, no boundary in between), and its bss (D_800B8D70_aimMarkerTimer) is its own
-// (build/tu-map/main.tsv). It builds in two parts, because no single assembler setting of this build
+// 0x8004B8A0, no boundary in between), and its bss (D_800B8D70_aimMarkerTimer) is its own.
+// It builds in two parts, because no single assembler setting of this build
 // reproduces the whole file: Camera_FollowStep and Camera_FollowAimRCCar need GNU as (its divide trap
 // without a nop after mflo), and from Camera_GetCurrentAt on the functions need MASPSX (no store moved
 // into the return's delay slot). Both parts use the same compiler flags (2.8.1 -O2 -G0 -mhard-float).

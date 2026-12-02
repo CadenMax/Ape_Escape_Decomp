@@ -1,10 +1,10 @@
 // results.c: the results screens after a stage (modes 0xC/0x14/0x19), 0x80136000-0x801394C0,
 // Results_LookAt_80136000 .. Results_DrawRaceReward_801393F0 in address order (24 functions). One of the
 // developers' original files, recovered from the link layout: it opens the overlay, at its load address; it runs to
-// the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned here,
+// the end of the overlay's code, where the data begins. Every object starts 16-aligned here,
 // so only 5 of its function starts could begin an object unseen (16-aligned, no padding before them); none of them
 // shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the
-// overlay names a source file. It builds in 3 parts (docs/build.md), because no single setting of this build
+// overlay names a source file. It builds in 3 parts, because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; Results_Main_80136208: GCC
 // 2.8.1 -O2 -G0 with maspsx; Results_CopyVramTile_80137D1C: GCC 2.8.1 -O2 -G0 -fno-schedule-insns with gas.
 // These are declared below as this file's shipped code needs them, not from their headers.
@@ -344,7 +344,7 @@ u8 *Results_NthString_801361D8(u8 *s, s32 n) {
 // Stage results (modes 0xC, 0x14, 0x19; overlay bns.01D800). Identified from
 // its text ("Monkeys Captured", "Clear Time", "Best Time", "Your time ranked",
 // "New Record.", "Spike wins." / "Buzz wins."). Seen in game: leaving
-// Raining Lake gave mode 0xC and "ALL CLEAR!" (docs/game-modes.md), with
+// Raining Lake gave mode 0xC and "ALL CLEAR!", with
 // bns.030000 also loaded in the second slot (0x8013D000).
 // Afterwards: when allCleared is set it sets room 0xFF and keeps the mode,
 // so the results run again with the all-cleared load list; otherwise

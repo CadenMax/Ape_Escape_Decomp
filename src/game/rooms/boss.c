@@ -3,7 +3,7 @@
 // the developers' original files, recovered from the link layout: nop padding closes the text on both
 // sides (3 words after EnemyShots_Update, 2 before Mechanisms_ClearSavedStates at 0x8005ADB0); its
 // rodata (three jump tables from jtbl_800A5440, then 12 bytes of pad) and data (D_800AF920_bossOff) are
-// its own (build/tu-map/main.tsv).
+// its own.
 #include "ctx.h"
 #include "game.h"
 #include "room.h"

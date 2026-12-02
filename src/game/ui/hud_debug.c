@@ -1,7 +1,7 @@
 // hud_debug.c: an empty stub and an unused debug bar, 0x8005E030-0x8005E114, EmptyStub .. Hud_DebugBar in
 // address order. One of the developers' original files, recovered from the link layout: nop padding closes
 // the text on both sides (2 words after Unused_GetGame8104, 3 before Hud_Draw at 0x8005E120); no data of its
-// own (build/tu-map/main.tsv). The file name is ours, from Hud_DebugBar; no string names it.
+// own. The file name is ours, from Hud_DebugBar; no string names it.
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"

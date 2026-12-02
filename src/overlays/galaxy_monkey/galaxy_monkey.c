@@ -1,11 +1,11 @@
 // galaxy_monkey.c: Galaxy Monkey, the arcade game (mode 0x21), 0x80136000-0x8013EAC8,
 // GalaxyMonkey_ExplodeAllEnemies_80136000 .. GalaxyMonkey_DrawHighScores_8013EA18 in address order (94 functions).
 // One of the developers' original files, recovered from the link layout: it opens the overlay, at its load address;
-// it runs to the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts
+// it runs to the end of the overlay's code, where the data begins. Every object starts
 // 16-aligned here, so only 27 of its function starts could begin an object unseen (16-aligned, no padding before
 // them); the rodata order ties 25 of them to the functions before it and the other 2 show nothing either way, so it
 // is one file as far as the layout shows. The file name is ours: no string in the overlay names a source file. It
-// builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole file: most of it
+// builds in 2 parts, because no single setting of this build reproduces the whole file: most of it
 // with GCC 2.8.1 -O2 -G0 -mhard-float and gas; GalaxyMonkey_TitleMenu_80136F70, GalaxyMonkey_UpdateShips_80139C38:
 // GCC 2.8.1 -O2 -G0 -mhard-float with maspsx.
 // These are declared below as this file's shipped code needs them, not from their headers.

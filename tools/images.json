@@ -1,7 +1,6 @@
 {
   "_note": [
-    "Every code image on the disc, one entry per src/ directory. `ape.py progress`",
-    "renders the README's per-image progress sections from this file.",
+    "Every code image on the disc, one entry per src/ directory.",
     "",
     "size/lba/load/entry are read straight off Ape Escape (Europe).bin (ISO9660 over",
     "MODE2/2352; the three .EXEs carry real PS-EXE headers, KKIIDDZZ.BNS does not).",

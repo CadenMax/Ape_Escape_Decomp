@@ -1,6 +1,6 @@
 // demo_room.c: the demo-room handler, 0x80136000-0x8013621C, DemoRoom_Main_80136000 alone. One of the developers'
 // original files, a one-function file, recovered from the link layout: it opens the overlay, at its load address; it
-// runs to the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). The file name is ours: no
+// runs to the end of the overlay's code, where the data begins. The file name is ours: no
 // string in the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 #include "ctx.h"
 #include "game.h"

@@ -5,7 +5,7 @@
 // link layout: nop padding closes the text on both sides (2 words after Camera_CallMotionHook, 1 before
 // Zako_IsNotPlacedType at 0x800505A0), its data starts on a 16-byte boundary after 8 bytes of pad
 // (D_800AF260_groundShapes) and its rodata (from 0x800A4EB0), data and bss (D_800B8DB0_groundGrid,
-// D_800B8DB4_groundNodes) are its own (build/tu-map/main.tsv).
+// D_800B8DB4_groundNodes) are its own.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.
 #define DECLARES_Collision_ShapeFilter_80079A88
 #include "ctx.h"

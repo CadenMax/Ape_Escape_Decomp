@@ -17,7 +17,6 @@
 // Local types in the stage overlays
 // ran to 0x140 bytes, but no code touches anything past 0xAB: the extra fields
 // were copied from the player's layout and are really D_800EC2A0_player's.
-// Evidence: docs/vehicle.md.
 
 // One stick sample (PadSample, include/pad.h) as four bytes. The boat overlay
 // copies D_800E5480_padStick into Vehicle.extra.oar.sticks as a byte-aligned struct (lwl/lwr).

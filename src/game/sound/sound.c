@@ -7,7 +7,7 @@
 // strings from D_800A62E0_strSndLoopGetErrorLoop) starts on a 16-byte boundary after 8 bytes of padding and
 // ends in 8 bytes of padding before jtbl_800A6390, its data (D_800B2A70_roomSoundLoops, D_800B2DC8_seTable)
 // starts after 12 bytes of padding and ends in 8 bytes before D_800B3400_roomObjScratch, and its bss
-// (D_800BF430_soundLoops ..) is its own (build/tu-map/main.tsv). The file name is ours, from the Sound_
+// (D_800BF430_soundLoops ..) is its own. The file name is ours, from the Sound_
 // prefix; no string names it. It builds in two parts: Sound_StartRoomLoops and Sound_SetLoopsAudible need
 // -mhard-float (the loop-invariant hoisting pin), the rest the default register count
 // (tools/compiler_assignments.json).

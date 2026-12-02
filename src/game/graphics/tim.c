@@ -2,8 +2,7 @@
 // moves and texture animations, 0x80068D70-0x80069558, Tim_LoadList .. Vram_AnimateTextures in address
 // order. One of the developers' original files, recovered from the link layout: nop padding closes its
 // text on both sides (2 words after Player_SwimSound, 2 before Effects_Init at 0x80069560), and its rodata
-// (D_800A5CB0_strTimCount ..) and bss (D_800B99B0_vramMoveList) start on 16-byte boundaries
-// (build/tu-map/main.tsv).
+// (D_800A5CB0_strTimCount ..) and bss (D_800B99B0_vramMoveList) start on 16-byte boundaries.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_LoadImage2
 #define DECLARES_SetDrawMove

@@ -2,7 +2,6 @@
 #define CUTSCENE_H
 
 // The story-cutscene overlay (bns 000000) and its overlay-local globals.
-// Evidence: docs/cutscenes.md.
 
 #include "libcd.h" // CdlLOC (strPos)
 

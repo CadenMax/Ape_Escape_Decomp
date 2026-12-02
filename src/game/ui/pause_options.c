@@ -3,7 +3,7 @@
 // address order. One of the developers' original files, recovered from the link layout: nop padding closes
 // the text on both sides (2 words after Pause_HubStatusScreen, 2 before Items_SpawnRoom at 0x80083540); its
 // rodata (the jump table jtbl_800A6220) ends in 12 bytes of padding before 0x800A6240, and its data
-// (D_800B2900_optionsIconUVs ..) and bss (D_800BF050_pauseOptions) are its own (build/tu-map/main.tsv). The
+// (D_800B2900_optionsIconUVs ..) and bss (D_800BF050_pauseOptions) are its own. The
 // file name is ours, from the Pause_Options functions; no string names it. It builds in two parts: Str_Nth
 // only reproduces under GCC 2.7.2 -G8 with MASPSX, the rest under the 2.8.1 default
 // (tools/compiler_assignments.json).

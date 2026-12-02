@@ -7,9 +7,9 @@
 #         bash tools/debug.sh --commands FILE [disc.cue]  # run gdb commands, no prompt
 #
 # Boots the disc in PCSX-Redux and attaches gdb to it with build/debug's symbols,
-# leaving you at a gdb prompt inside the running game. `break func_8004AA44`,
-# `bt`, `next`, `info locals`, `ptype p` all work in matched functions -- see the
-# Source-level debugging section of docs/debugging.md. Quit gdb with `quit`;
+# leaving you at a gdb prompt inside the running game. `break Game_Main_8005BDE0`,
+# `bt`, `next`, `info locals`, `ptype p` all work in every C function.
+# Quit gdb with `quit`;
 # Redux stays up (and is resumed through its web API when that is enabled), so
 # you can re-attach without rebooting the game.
 # `--server` stops after starting Redux, letting VS Code's cppdbg attach instead.
@@ -72,7 +72,10 @@ fi
 
 [ "$SERVER_ONLY" = "1" ] && exit 0
 
-GDB_ARGS=(-q "$ELF"
+# -readnow: gdb 12.1 asserts (psymtab.c, expand_symtabs_matching) on a `break file.c:LINE`
+# against these stabs when it reads symbols lazily; reading them all at load avoids it
+# and costs a fraction of a second. .vscode/launch.json passes it too.
+GDB_ARGS=(-q -readnow "$ELF"
     -ex "set confirm off"
     -ex "set pagination off"
     -ex "set architecture mips:3000"   # the ELF says mips:4000 and gdb warns

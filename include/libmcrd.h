@@ -31,7 +31,7 @@ typedef void (*MemCB)(s32 cmds, s32 rslt);
 // LIBMCRD.H declares them the same way), for the ones the game calls. Sony's long / u_long / u_short / u_char /
 // short are spelled s32 / u32 / u16 / u8 / s16 (same sizes and signedness). A file whose shipped code calls
 // one with another type declares it itself, and its prototype here is wrapped in #ifndef DECLARES_<name>
-// (docs/tools.md, check-c).
+// (tools/ape.py check-c enforces this).
 void MemCardInit(s32 val);
 void MemCardStart(void);
 s32 MemCardExist(s32 chan);

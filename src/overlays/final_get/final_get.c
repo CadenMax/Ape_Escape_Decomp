@@ -2,10 +2,10 @@
 // FinalGet_BossPhase2Update_80140FFC in address order (44 functions). One of the developers' original files,
 // recovered from the link layout: it opens the overlay, at its load address; its object's data
 // (0x80141C50-0x80142B40) follows, and this linker puts each object's data right behind its code, so the data
-// closes the object (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 11 of its function starts
+// closes the object. Every object starts 16-aligned here, so only 11 of its function starts
 // could begin an object unseen (16-aligned, no padding before them); none of them shows anything either way, so it
 // is one file as far as the layout shows. The file name is ours: no string in the overlay names a source file. It
-// builds in 3 parts (docs/build.md), because no single setting of this build reproduces the whole file: most of it
+// builds in 3 parts, because no single setting of this build reproduces the whole file: most of it
 // with GCC 2.8.1 -O2 -G0 and gas; FinalGet_BossInit_8013DA10, FinalGet_ShockwaveUpdate_8013E120,
 // FinalGet_BossUpdate_8013F464, FinalGet_OrbsUpdate_801400F4, FinalGet_FloorDebrisUpdate_801409D4: GCC 2.8.1 -O2
 // -G0 -mhard-float with gas; FinalGet_CaptureSequence_8013EA9C: GCC 2.8.1 -O2 -G0 with maspsx.

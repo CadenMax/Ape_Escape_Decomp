@@ -104,7 +104,7 @@ typedef struct MonkeyRoutes {
 typedef struct MonkeyEdge {
     s16 minNode;                        // lower node index of the edge (table sorted by it)
     s16 maxNode;                        // higher node index of the edge
-    s32 flags;                          // edge flags (copied to Monkey.edgeFlags; table in docs/monkeys.md)
+    s32 flags;                          // edge flags (copied to Monkey.edgeFlags; MONKEY_EDGE_* in include/monkey.h)
     s32 param;                          // edge parameter (Monkey_FindEdge out-arg: fly radius, hidden-move length, ...)
 } MonkeyEdge;
 
@@ -1702,7 +1702,7 @@ void Monkey_StartLookAtTarget_800363C4(void) {
     m->flags.w = m->flags.w | MONKEY_FLAG_ON_GUARD;
 }
 
-// Randomly starts action 0x16 or 0x26 (both MonkeyAct_InPlace in docs/monkeys.md, variants not identified); used when Monkey_SelectNode fails and on flag-8 nodes when the target is beyond the node's distance.
+// Randomly starts action 0x16 or 0x26 (both MonkeyAct_InPlace, variants not identified); used when Monkey_SelectNode fails and on flag-8 nodes when the target is beyond the node's distance.
 void Monkey_StartRandomInPlace_80036404(void) {
     Monkey_SetAction_80033240(((Monkey_Rand_80032E50() & 1) == 0) ? 0x16 : 0x26);
 }

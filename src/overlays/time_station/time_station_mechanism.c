@@ -2,7 +2,7 @@
 // Mechanism_CaughtCountModels_8013D000 .. Mechanism_BobbingBodyUpdate_8013D9D4 in address order (9 functions). One
 // of the developers' original files, recovered from the link layout: it opens the overlay, at its load address; its
 // object's data (0x8013DB2C-0x8013DD50) follows, and this linker puts each object's data right behind its code, so
-// the data closes the object (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 1 of its function
+// the data closes the object. Every object starts 16-aligned here, so only 1 of its function
 // starts could begin an object unseen (16-aligned, no padding before it); it shows nothing either way, so it is one
 // file as far as the layout shows. The file name is ours: no string in the overlay names a source file. One setting
 // builds the whole file: GCC 2.8.1 -O2 -G0 with gas.

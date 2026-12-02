@@ -2,7 +2,7 @@
 // placed on a room object), 0x8009B490-0x8009B874, Vehicle_RequestBoard .. Vehicle_UpdateRemount in
 // address order. One of the developers' original files, recovered from the link layout: nop padding
 // closes the text on both sides (2 words after Propeller_Update, 3 before Cutscene_IsActive at 0x8009B880);
-// its rodata (jtbl_800A6920, Vehicle_Init's 16-aligned jump table) is its own (build/tu-map/main.tsv).
+// its rodata (jtbl_800A6920, Vehicle_Init's 16-aligned jump table) is its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_rcos
 #define DECLARES_D_800B4E90_tankIdleCb

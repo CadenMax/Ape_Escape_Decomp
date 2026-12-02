@@ -5,7 +5,7 @@
 // order. One of the developers' original files, recovered from the link layout: nop padding closes the
 // text on both sides (2 words after func_80046638, 3 before Camera_TrackFocus at 0x80048DF0); its rodata
 // (from D_800A4DA0_strCameraNameError) and data (D_800AF1C0_hudIconSprites, D_800AF200_defaultCameraData)
-// are its own (build/tu-map/main.tsv).
+// are its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Camera_CallVehicleHook_8004B5B0
 #define DECLARES_Camera_FollowBoat_8004B61C

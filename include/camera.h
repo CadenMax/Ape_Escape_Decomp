@@ -1,7 +1,7 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-// The camera system. Evidence: docs/camera.md.
+// The camera system.
 //
 // D_800E6990_cameraCtl (CameraCtl, 0x7C bytes) picks which camera actor drives the
 // view and blends between them. D_800B4E00_cameras is a POINTER to 12 camera actors
@@ -278,7 +278,7 @@ typedef void (*VehicleCamFn)(int);
 
 // One event camera (0x20 bytes): an entry of CameraCtl.eventCams (EventCam_Start_8004D3BC)
 // or CameraCtl.seqCams (EventCam_UpdateSequence_8004D7C0). EventCam_Load_8004D154 turns it
-// into the per-frame steps of D_800B8D80_eventCam. Evidence: docs/camera.md.
+// into the per-frame steps of D_800B8D80_eventCam.
 typedef struct EventCamEntry {
     SVECTOR eye;            // 0x00 start eye
     s16 endX;               // 0x08 end eye
@@ -297,7 +297,6 @@ typedef struct EventCamEntry {
 // EventCam_Load_8004D154 fills it from an EventCamEntry and EventCam_Update_8004D42C plays
 // it each frame: Game.cameraEye = eye, Game.cameraAt = eye + dir, then both step.
 // framesLeft has the absolute alias D_800B8DA0_eventCamFramesLeft, which stays as it is.
-// Evidence: docs/camera.md.
 typedef struct EventCam {
     SVECTOR eye;            // 0x00 eye position
     SVECTOR eyeStep;        // 0x08 added to eye each frame ((end - start) / frames)

@@ -2,7 +2,7 @@
 #define SPECTERRIDE_H
 
 // Overlay-local types of the Specter Land ride overlay (bns 09C000, rooms 0x48-0x4C).
-// The ride car itself is in include/ridecar.h. Evidence: docs/specter-land.md.
+// The ride car itself is in include/ridecar.h.
 
 // A looping sound effect the ride keeps: D_801434C0_rideLoopSE_50AD (SE 0x50AD), D_801434C4_rideLoopSE_50AE
 // (SE 0x50AE) and D_801434C8_boardSE (SE 0xAC). The two 0x50AD/0x50AE loops start when the player

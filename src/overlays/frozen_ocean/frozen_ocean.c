@@ -1,7 +1,7 @@
 // frozen_ocean.c: Frozen Ocean's room code: its enemies, mechanisms and the snow, 0x8013D000-0x80140988,
 // FrozenOcean_CameraHook_8013D000 .. Mechanism_CarrierUpdate_80140938 in address order (47 functions). One of the
 // developers' original files, recovered from the link layout: it opens the overlay, at its load address; it runs to
-// the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned here,
+// the end of the overlay's code, where the data begins. Every object starts 16-aligned here,
 // so only 12 of its function starts could begin an object unseen (16-aligned, no padding before them); none of them
 // shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the
 // overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned

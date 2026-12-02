@@ -2,7 +2,7 @@
 // into the overlay slot behind the letterbox bars, then handing control back), 0x8009B880-0x8009BB6C,
 // Cutscene_IsActive .. Cutscene_DrawBars in address order. One of the developers' original files, recovered
 // from the link layout: nop padding closes the text on both sides (3 words after Vehicle_UpdateRemount, 1
-// before Snd_Tick at 0x8009BB70); no data of its own (build/tu-map/main.tsv). The file name is ours, from the
+// before Snd_Tick at 0x8009BB70); no data of its own. The file name is ours, from the
 // Cutscene_ prefix; no string names it.
 #include "ctx.h"
 #include "game.h"

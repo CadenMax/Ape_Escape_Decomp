@@ -2,7 +2,7 @@
 // 0x80139930-0x8013A01C, Cutscene_GetMaxCounts_80139930 .. Cutscene_PrimListSpan_80139FEC in address order (13
 // functions). One of the developers' original files, recovered from the link layout: 2 nop words of padding after
 // Cutscene_ComposeBoneMatrices_80139888 end the object before it; 1 nop word pad it out to a 16-byte boundary,
-// ending the object (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 3 of its function starts
+// ending the object. Every object starts 16-aligned here, so only 3 of its function starts
 // could begin an object unseen (16-aligned, no padding before them); none of them shows anything either way, so it
 // is one file as far as the layout shows. The file name is ours: no string in the overlay names a source file. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions

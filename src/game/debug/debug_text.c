@@ -5,8 +5,8 @@
 // (3 words after Mem_SmallocFail, 2 before Text_DrawGlyph at 0x8008DAB0); its data (the glyph table
 // D_800B3450_debugGlyphs .. the menu rows) ends in 16 bytes of padding before text.c's 16-aligned
 // D_800B3700_textWidths, and its bss (D_800DF860_debugLog ..) is its own; its rodata starts with an
-// unreferenced block on a 16-byte boundary after 12 bytes of padding (0x800A6450) (build/tu-map/main.tsv).
-// The map rates this row "medium": the only referenced rodata (D_800A6544_minigameMenuClearRect .., used only
+// unreferenced block on a 16-byte boundary after 12 bytes of padding (0x800A6450).
+// Less certain: the only referenced rodata (D_800A6544_minigameMenuClearRect .., used only
 // by the menu) is a weak hint that the MINI GAME menu (DebugMinigameMenu_Main, Update) was a file of its own,
 // but no padding or data proves a boundary there. The file name is ours, from the DebugText_ prefix; no
 // string names it. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant

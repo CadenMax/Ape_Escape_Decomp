@@ -2,11 +2,11 @@
 // pictures and models, 0x80136000-0x8013A9A4, CardMenu_DrawText_80136000 .. CardMenu_DrawModel_8013A81C in address
 // order (47 functions). One of the developers' original files, recovered from the link layout: it opens the overlay,
 // at its load address; its object's data (0x8013A9A4-0x8013B420) follows, and this linker puts each object's data
-// right behind its code, so the data closes the object (build/tu-map/bns.tsv). Every object starts 16-aligned here,
+// right behind its code, so the data closes the object. Every object starts 16-aligned here,
 // so only 8 of its function starts could begin an object unseen (16-aligned, no padding before them); the rodata
 // order ties 6 of them to the functions before it and the other 2 show nothing either way, so it is one file as far
 // as the layout shows. The file name is ours: no string in the overlay names a source file. It builds in 3 parts
-// (docs/build.md), because no single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2
+// because no single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2
 // -G0 and gas; CardMenu_DrawWindow_80136160, CardMenu_DrawDialogBox_80136554, CardMenu_SetState_8013784C,
 // CardMenu_CardThread_801382B4, CardMenu_DrawFileScreen_801388A4, CardMenu_DrawSlotCursor_80139588,
 // CardMenu_DrawBackground_80139A80: GCC 2.8.1 -O2 -G0 -mhard-float with gas; CardMenu_Main_80136AB8: GCC 2.8.1 -O2
@@ -1038,7 +1038,7 @@ int CardMenu_SlotCoinCount_801377F8(u16 *entry, int flags)
     return count;
 }
 
-// Sets the file-screen state D_8013AF7E_state; the message shown for each state is in docs/memory-card.md.
+// Sets the file-screen state D_8013AF7E_state (CARDMENU_STATE_*), which picks the message shown.
 s32 CardMenu_SetState_8013784C(s32 state, s32 fileListMode) {
     s32 i;
     s32 j;

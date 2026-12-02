@@ -4,8 +4,8 @@
 // mesh), 0x8008FD10-0x80090F84, Mechanism_Trigger .. Mechanism_SwapModel in address order. One of the
 // developers' original files, recovered from the link layout: nop padding closes the text on both sides (2
 // words after SlideDoor_Move, 3 before Mechanism_EmptyInit at 0x80090F90); its rodata (Mechanism_Trigger's
-// jump table jtbl_800A6650) starts on a 16-byte boundary after 8 bytes of padding (build/tu-map/main.tsv).
-// The map rates this row "medium": four 16-aligned function starts inside it (TouchSwitch_Init among them,
+// jump table jtbl_800A6650) starts on a 16-byte boundary after 8 bytes of padding.
+// Less certain: four 16-aligned function starts inside it (TouchSwitch_Init among them,
 // where the name family changes) have no data on either side to rule a hidden boundary in or out. The file
 // name is ours, from TouchSwitch / FloorSwitch; no string names it.
 #include "ctx.h"

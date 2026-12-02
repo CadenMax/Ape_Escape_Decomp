@@ -21,7 +21,7 @@ typedef struct ZakoAnimBlock {
 // Each frame Zako_UpdateAll calls D_800AF430_zakoHandlers[type](slot); the handlers live in
 // main (0x80053570..0x80055348) and in every BNS stage overlay. The first 0x60
 // bytes are the object header shared with the player and the monkeys
-// (include/player.h, include/monkey.h). Evidence: docs/zako.md.
+// (include/player.h, include/monkey.h).
 typedef struct Zako {
     s32 model;              // 0x00 model header
     u8 pad04[0xC];          // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims
@@ -163,7 +163,7 @@ typedef struct Zako {
 // D_800E6A20_zako[16] and ending at D_800E7870_zakoSpawnSlots. Zako_InitGenerator_80057FF0 picks the
 // mode from the generator zako's type; Zako_UpdateAll_800511C4 then calls
 // D_800AF654_zakoGenHandlers[mode]() every frame. Stage overlays also write a "ride point" here
-// (types 0x0B and 0x29). Evidence: docs/zako.md.
+// (types 0x0B and 0x29).
 typedef struct ZakoGen {
     u8 mode;                // 0x00 ZAKO_GEN_*, indexes D_800AF654_zakoGenHandlers (set by Zako_InitGenerator)
     u8 live;                // 0x01 live count of generated zako (++ on spawn, -- when one dies); some stage types use it as a running index instead (0x24, 0x50, 0x6B, 0x20 segment count). Alias D_800E7861_zakoGenLive
@@ -197,7 +197,7 @@ typedef struct ZakoGen {
 // One spawn entry of the room's .ZED enemy file (0x20 bytes), in the list at
 // ZakoCtl.spawns. Zako_Spawn_800508D8 fills a slot from it (type, position, radii,
 // room object, path); Zako_RunSpawners_80050B24 treats entries with a spawn count as
-// spawn points. Evidence: docs/zako.md.
+// spawn points.
 // The header of a room's .ZED enemy file (Game.zakoData).
 typedef struct ZedHeader {
     s32 magic;              // 0x00 ".ZED"
@@ -234,7 +234,6 @@ typedef struct ZakoSpawn {
 // D_800E78A5_zakoAreaDisp = areaDisp, D_800E78A8_zakoLife = life, D_800E78AB_zakoSearchLen = searchLen,
 // D_800E78AC_zakoValue2 = value2, D_800E78AD_zakoValue3 = value3, D_800E78AE_zakoSize = size,
 // D_800E78AF_zakoWeight = weight, D_800E78B0_zakoTime = time, D_800E78B1_zakoHoming = homing.
-// Evidence: docs/zako.md.
 typedef struct ZakoCtl {
     void *file;             // 0x00 the room's .ZED file (D_800EC410_game.zakoData, magic ".ZED")
     ZakoSpawn *spawns;      // 0x04 spawn entries (file + header +8)
@@ -431,7 +430,7 @@ extern s8 D_800E78AC_zakoValue2;
 
 // Zako.flags.w bits, named after the members of the flags bitfield above (each member's comment gives its evidence).
 // ATTACK_LATCH and NO_FALL_KILL were checked in the game; the others are code-proof (each bit's setters and readers in
-// zako.c / zako_util.c, docs/zako.md). Bits 21 and 24-25 are named just below; bits 0, 7, 11, 15, 16 and 28-31 have
+// zako.c / zako_util.c). Bits 21 and 24-25 are named just below; bits 0, 7, 11, 15, 16 and 28-31 have
 // no name and stay numbers, as does any mask that holds one of them.
 #define ZAKO_FLAG_COLL_OFF 0x2
 #define ZAKO_FLAG_OFFSCREEN 0x4
@@ -507,7 +506,7 @@ extern s8 D_800E78AC_zakoValue2;
 #define ZAKO_FLAG_LOCK_ON 0x8000000
 
 // Zako.state per enemy type (the numbers mean something else for every other type). Each value here was seen with that
-// behaviour in the running game unless its comment says from the code or not seen (docs/zako.md); a type's own code
+// behaviour in the running game unless its comment says from the code or not seen; a type's own code
 // uses its own set only. Durations are in VSyncs; the game updates every second VSync.
 // Types 0x03 / 0x0E / 0x49 (ZakoAI_Type03_0E_49_80053570), Fossil Field: Spike walking at it gives 1 -> 2 -> 3 -> 6 ->
 // 7 -> 1, contact alone 3 -> 6 -> 7 -> 1, and 5 in another slot (seen in game). 4 lasts one frame only, at the area edge (from the code, not

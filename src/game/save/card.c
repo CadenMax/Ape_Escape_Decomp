@@ -3,8 +3,7 @@
 // library's start and stop, 0x80010000-0x80010B44, Card_Request .. Card_Shutdown in address order. One of
 // the developers' original files, recovered from the link layout: it opens the image at 0x80010000 and
 // nop padding closes its text (3 words before Game_ResetActors at 0x80010B50); its rodata
-// (D_800A38D0_cardSysName ..) and data (D_800A6B90_cardIconClut ..) start on 16-byte boundaries
-// (build/tu-map/main.tsv).
+// (D_800A38D0_cardSysName ..) and data (D_800A6B90_cardIconClut ..) start on 16-byte boundaries.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_MemCardReadFile
 #define DECLARES_MemCardWriteFile

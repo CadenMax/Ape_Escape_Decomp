@@ -4,7 +4,7 @@
 // recovered from the link layout: nop padding closes the text on both sides (2 words after
 // Collision_ShapeFilter, 3 before Gadget_StopSounds at 0x8007A1E0); its rodata (the clear rectangle
 // D_800A5FB0_transitionUpdateClearRect) starts on a 16-byte boundary after 12 bytes of padding and ends in 4
-// bytes of padding before 0x800A5FD0 (build/tu-map/main.tsv). The file name is ours, from the Transition_
+// bytes of padding before 0x800A5FD0. The file name is ours, from the Transition_
 // prefix; no string names it.
 #include "ctx.h"
 #include "cd.h"

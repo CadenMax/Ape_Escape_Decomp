@@ -2,8 +2,7 @@
 // it points at and picks a target; the signal colour, blip and sounds follow the strength),
 // 0x80099E00-0x8009A8DC, Radar_ResetGadget .. Radar_DrawGadgetModel in address order. One of the
 // developers' original files, recovered from the link layout: nop padding closes the text on both
-// sides (1 word after RCCar_DrawRemote, 1 before StunClub_Update at 0x8009A8E0); no data of its own
-// (build/tu-map/main.tsv).
+// sides (1 word after RCCar_DrawRemote, 1 before StunClub_Update at 0x8009A8E0); no data of its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8
 #define DECLARES_Model_SetFlatColour_80020A40

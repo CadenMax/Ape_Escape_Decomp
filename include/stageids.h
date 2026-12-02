@@ -7,9 +7,9 @@
 // Stage ids, named from the game's own stage-name strings. Two overlays map a stage id to a name with the same
 // table: the briefing (bns.021800 D_8013B48C_stageNameIndex into D_8013AF50_stageNames, which Briefing_Main_8013683C
 // copies into Game.stageName) and the memory-card menu (bns.00E000 D_8013AF50_stageNameIndex into
-// D_8013AE10_stageNames). The level select's era table (bns.027800, docs/level-select.md) pairs the same names with
+// D_8013AE10_stageNames). The level select's era table (bns.027800) pairs the same names with
 // the room codes, and the room table D_800A8290_rooms gives each room's stage id; all three agree. The PAL game
-// shows these names (pause STATUS "Stage 1-1 Ancient Plain", docs/level-select.md).
+// shows these names (pause STATUS "Stage 1-1 Ancient Plain").
 // Specter Land is one stage name with six ids, one per room group (the AMUSEA ... AMUSEF room codes): the save keeps
 // one clear status, best time and monkey count for 0x18-0x1D (Save_StageStatus_80096660, Stage_MonkeyCount_800966CC).
 // Not named: 0 (room 0), 0x12 (no room, no name), 0x13 (room 0x34, which has no room code), 0x17 (no room; both name
@@ -42,15 +42,15 @@
 #define STAGE_SPECTER_LAND_F 0x1D       // AMUSEF1-9 (rooms 0x4E-0x56)
 #define STAGE_FINAL_GET 0x1E            // EXSTG1
 // Ids with no stage name (index -1 in both tables), named from their rooms: the Time Station's rooms SELECT1-4
-// (room 0x58 is the Time Station in the running game, docs/level-select.md; GAME_MODE_TIME_STATION), the gadget
-// training rooms TUTO1-7 (GAME_MODE_TRAINING, docs/game-modes.md) and the attract-demo rooms 0x63-0x68
+// (room 0x58 is the Time Station in the running game; GAME_MODE_TIME_STATION), the gadget
+// training rooms TUTO1-7 (GAME_MODE_TRAINING) and the attract-demo rooms 0x63-0x68
 // (0x63 + Game.demoIdx, GAME_MODE_ATTRACT_DEMO).
 #define STAGE_TIME_STATION 0x1F         // SELECT1-4 (rooms 0x58-0x5B)
 #define STAGE_TRAINING 0x20             // TUTO1-7 (rooms 0x5C-0x62)
 #define STAGE_ATTRACT_DEMO 0x21         // rooms 0x63-0x68
 
 // Stage kinds: D_800A8290_rooms[room].kind. The rooms of kinds 1-5, 7 and 10-12 are exactly one era of the level
-// select's era table (bns.027800 D_80138A00_eraTable, docs/level-select.md), named here after that era's code; kind 3 covers
+// select's era table (bns.027800 D_80138A00_eraTable), named here after that era's code; kind 3 covers
 // both Buzz Attack races (DSPACE1 and DSPACE2, rooms DIMA1 and DIMB1), the kind Stage_IsTimed_80097758 tests (a
 // timed race in game). Kinds 13-15 are named after their rooms as the stage ids above. Not named: 6 and 8
 // (no room has them), 9 (room 0x34 only).

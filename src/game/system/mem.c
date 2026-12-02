@@ -3,8 +3,7 @@
 // Mem_GetBufBelowBumpPtrVar .. Mem_SmallocFail in address order. One of the developers' original files,
 // recovered from the link layout: nop padding closes its text on both sides (2 words after
 // RoomObj_ProbePoint, 3 before DebugText_Reset at 0x8008C470), and its rodata (D_800A6420_strSmallocError
-// ..) starts and ends on padded 16-byte boundaries (8 bytes of padding before it, 12 after its last string;
-// build/tu-map/main.tsv).
+// ..) starts and ends on padded 16-byte boundaries (8 bytes of padding before it, 12 after its last string).
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"

@@ -4,7 +4,7 @@
 // One of the developers' original files, recovered from the link layout: nop padding closes the text on
 // both sides (2 words after Camera_ClearFollowTimers, 1 before EventCam_Clear at 0x8004D110); its rodata
 // (from 0x800A4DD0, incl. "camera script error!!") and data (D_800AF210_zoomBlurTimer,
-// D_800AF211_scriptLookDown) are its own (build/tu-map/main.tsv).
+// D_800AF211_scriptLookDown) are its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_D_800F4670_cameraEye
 #include "ctx.h"

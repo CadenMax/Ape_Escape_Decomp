@@ -4,7 +4,7 @@
 // error text reads "item.c: sight_idx overflow". Recovered from the link layout: nop padding closes the
 // text on both sides (2 words after Pause_DrawVolumeBar, 2 before Save_ClearCoins at 0x80084990), and
 // its rodata starts with that string on a padded 16-byte boundary at D_800A6240_strItemSightOverflow; its data
-// (D_800B2962_dropTables) and bss (D_800BF060_items) are its own (build/tu-map/main.tsv).
+// (D_800B2962_dropTables) and bss (D_800BF060_items) are its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_RotTransPers
 #include "ctx.h"

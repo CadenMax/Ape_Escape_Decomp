@@ -3,7 +3,7 @@
 // developers' original files, recovered from the link layout: it starts right after the data of the object before
 // it (0x8013EF10-0x8013F660, card_pocket.c's): this linker places each object's rodata, data and bss right behind
 // its code, as Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code ends an object; its own
-// data (0x8013FB38-0x8013FB60) follows and closes it (build/tu-map/bns.tsv). None of its other function starts is
+// data (0x8013FB38-0x8013FB60) follows and closes it. None of its other function starts is
 // 16-aligned, and every object starts 16-aligned here, so nothing inside can begin another object.
 // The file name is ours: no string in the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with
 // gas.

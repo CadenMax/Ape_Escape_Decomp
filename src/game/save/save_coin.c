@@ -2,7 +2,7 @@
 // entries, 0xFF-terminated), 0x80084990-0x80084B28, Save_ClearCoins .. Save_CountCoins in address
 // order. One of the developers' original files, recovered from the link layout: nop padding closes
 // the text on both sides (2 words after Room_EmptyStub, 2 before Projectiles_Init at 0x80084B30);
-// no data of its own (build/tu-map/main.tsv).
+// no data of its own.
 #include "ctx.h"
 #include "game.h"
 #include "card.h"

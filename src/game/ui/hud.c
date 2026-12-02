@@ -5,8 +5,8 @@
 // developers' original files, recovered from the link layout: nop padding closes the text on both sides (3
 // words after Hud_DebugBar, 3 before Player_Update at 0x800607E0); its rodata (from
 // D_800A5AE0_fadeTexDstRect) ends in 12 bytes of padding before jtbl_800A5B20, and its data (from
-// D_800B02C0_cookiePos to the radar labels) and bss (D_800B9990_fadeTexRects) are its own
-// (build/tu-map/main.tsv). The map rates this row "medium": four 16-aligned function starts inside it
+// D_800B02C0_cookiePos to the radar labels) and bss (D_800B9990_fadeTexRects) are its own.
+// Less certain: four 16-aligned function starts inside it
 // (Player_Damage and Hud_DrawMonkeyIcons among them, where the name family changes) have no data on either
 // side to rule a hidden boundary in or out. The file name is ours, from the Hud_ prefix; no string names it.
 // One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with

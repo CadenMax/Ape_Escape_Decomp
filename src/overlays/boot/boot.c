@@ -2,7 +2,7 @@
 // 0x80136000-0x80136B34, Boot_Main_80136000 .. Boot_ReadCheckSectors_80136A50 in address order (7 functions). One
 // of the developers' original files, recovered from the link layout: it opens the overlay, at its load address; its
 // object's data (0x80136B34-0x80137B70) follows, and this linker puts each object's data right behind its code, so
-// the data closes the object (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 2 of its function
+// the data closes the object. Every object starts 16-aligned here, so only 2 of its function
 // starts could begin an object unseen (16-aligned, no padding before them); none of them shows anything either way,
 // so it is one file as far as the layout shows. It runs around Boot_CheckLibCrypt_80136920, kept as handwritten
 // assembly (Boot_CheckLibCrypt_80136920.s, tools/handwritten_asm.json): C around an inline COP0 block, its own file
@@ -68,7 +68,7 @@ s32 Boot_ShowPadNotice_801366FC(void);
 // Boot_ShowScreen1_801362A8 and Boot_ShowScreen2_80136538 (each starts load-table entry 0 / 6 with
 // Load_StartTable_80011104 and waits on it; both lists start with a TIM list, HED files 0x11 / 0x12), then
 // Boot_ShowPadNotice_801366FC unless pad 0 reads OK with type nibble 7 (analog), loads load-table entry 0xC,
-// and sets mode 0x1A with cutscene 2 (TITLE in docs/cutscenes.md) and demoIdx 4.
+// and sets mode 0x1A with cutscene 2 (TITLE) and demoIdx 4.
 s32 Boot_Main_80136000(void) {
     RECT r;
     s32 t;

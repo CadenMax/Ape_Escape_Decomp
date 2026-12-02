@@ -2,14 +2,14 @@
 #define ROOMOBJ_H
 
 // The room's mechanism data, pointed to by the Game block (include/game.h) and set
-// by Room_Enter_80031B80 from the room file. Evidence: docs/room-objects.md.
+// by Room_Enter_80031B80 from the room file.
 
 // A room object: one collision box (lift, door, platform, switch, camera area...)
 // in D_800EC410_game.roomObjs[roomObjCount], 0x38 bytes each (Collision_PushOut_800734B0 steps
 // `i * 56`, several stage overlays `idx * 0x38`). RoomObjs_Update_80088B98 runs
 // D_800B3404_roomObjHandlers[kind & 0xFF](obj, i) on each one every frame, and the collision
 // queries (Collision_QuerySurface_80078CFC, Collision_FindObjUnder_80079328, Collision_PushOut_800734B0) test them by `shape`.
-// Fields 0x0C, 0x1C, 0x22 and 0x2A-0x36 are per-kind scratch; the kind x offset table is in docs/room-objects.md.
+// Fields 0x0C, 0x1C, 0x22 and 0x2A-0x36 are per-kind scratch: each RoomObjKind* function reads them its own way.
 typedef struct RoomObj {
     s16 x;                  // 0x00 position: the box spans x +- sizeX, z +- sizeZ,
     s16 y;                  // 0x02 y - sizeY .. y (Collision_FindObjUnder_80079328)
@@ -77,7 +77,7 @@ typedef struct RoomObj {
     s16 unk36;              // 0x36 per kind:
                             //   1: last frame's z move (push or slide)
                             //   2, 3-5 with shape 0x3000: spin phase in frames, wraps mod the active unk2A/2C/2E (RoomObj_StepSpin); RoomObjs_Init zeroes it for kinds 2 and 3
-                            //   13 (bns.09C000): ride mode: 0 ride, 1 falling (RideFall; ends in Game_Transition 0xA, the death exit reason 10 that costs a life, docs/game-modes.md), 2 fall step, 3 stopped, 4 runs without carrying the player (RideRunEmpty); SpecterLand_RideInit zeroes it
+                            //   13 (bns.09C000): ride mode: 0 ride, 1 falling (RideFall; ends in Game_Transition 0xA, the death exit reason 10 that costs a life), 2 fall step, 3 stopped, 4 runs without carrying the player (RideRunEmpty); SpecterLand_RideInit zeroes it
                             //   mechanisms: sizeZ backup; bns/062800 SpinRamp/SpinStart/SpinOnFlag (and SpinRamp's init) set it to 0
 } RoomObj;
 
@@ -2024,7 +2024,7 @@ extern s16 D_800AFB00_slideZFlag;
 extern s16 D_800AFB02_barrierFlag;
 extern s16 D_800AFB04_poweredRideFlag;
 
-// RoomObj.flags (docs/room-objects.md, field 0x18). Code-proof: bit 15 takes the object out of the collision and floor
+// RoomObj.flags (field 0x18). Code-proof: bit 15 takes the object out of the collision and floor
 // queries (Collision_GatherNearby_800730AC, Collision_FindObjUnder_80079328 and Ground_FindFloor_8004D8E0 skip it, and
 // RoomObjs_Init_80088750 gives it areaMask 0); bit 8 is set only by RoomObj_LinkTrigger_8008BA60 and cleared each
 // frame by RoomObj_RunLinks_8008B8D8; the low nibble is one field, the mode, read as `flags & 0xF`.
@@ -2048,8 +2048,8 @@ extern s16 D_800AFB04_poweredRideFlag;
 #define ROOMOBJ_KIND_PUSH_BLOCK 1
 #define ROOMOBJ_KIND_AREA_PUSH 9
 
-// RoomObj.shape & 0xF000, code-proof: the index (>> 12) into D_800B21E8_objShapeFns, each entry a named shape function
-// (docs/room-objects.md). 0x9000 (the cylinder's handler again) stays a number.
+// RoomObj.shape & 0xF000, code-proof: the index (>> 12) into D_800B21E8_objShapeFns, each entry a named shape function.
+// 0x9000 (the cylinder's handler again) stays a number.
 #define ROOMOBJ_SHAPE_BOX 0x0000            // Collision_ShapeBox
 #define ROOMOBJ_SHAPE_RAMP_WALL 0x1000      // Collision_ShapeRampWall
 #define ROOMOBJ_SHAPE_PROFILED_BOX 0x2000   // Collision_ShapeProfiledBox

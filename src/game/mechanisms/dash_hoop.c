@@ -1,8 +1,7 @@
 // dash_hoop.c: the Dash Hoop gadget (right-stick spin charges it; past 0x140 it dashes, spawning three
 // attack shapes round Spike), 0x800987C0-0x80099088, DashHoop_Update and DashHoop_Draw. One of the
 // developers' original files, recovered from the link layout: nop padding closes the text on both sides
-// (1 word after Countdown_Draw, 2 before TimeNet_InitModel at 0x80099090); no data of its own
-// (build/tu-map/main.tsv).
+// (1 word after Countdown_Draw, 2 before TimeNet_InitModel at 0x80099090); no data of its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Sound_ScaleSEVolume_80087C7C
 #include "ctx.h"

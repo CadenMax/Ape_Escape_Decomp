@@ -405,7 +405,7 @@ extern void __builtin_delete(void *);
 #define BANANA_MOVE_JUMP 3
 
 // BananaGameHi.match[] bits, printed by the retail debug overlay as "MOVE" (& 4) and "POS" (& 1) with OK / NG
-// (Banana_GameDrawDebug, docs/banana.md). Bit 0x2 stays a number.
+// (Banana_GameDrawDebug). Bit 0x2 stays a number.
 #define BANANA_MATCH_POS 0x1
 #define BANANA_MATCH_MOVE 0x4
 

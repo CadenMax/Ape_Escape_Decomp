@@ -3,7 +3,7 @@
 // in address order. One of the developers' original files, recovered from the link layout: nop padding
 // closes the text on both sides (1 word after Camera_DrawZoomBlur, 3 before Camera_CallMotionHook at
 // 0x8004D8A0); its rodata (D_800A4E90_strIllegalEventCam, "Illegal EventCam ID.") and bss
-// (D_800B8D80_eventCam) are its own (build/tu-map/main.tsv).
+// (D_800B8D80_eventCam) are its own.
 #include "ctx.h"
 #include "camera.h"
 #include "player.h"

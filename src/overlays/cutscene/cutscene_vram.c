@@ -2,7 +2,7 @@
 // Cutscene_DrawModel_8013BA20 .. Cutscene_FadeSavedVramRects_8013BD8C in address order (6 functions). One of the
 // developers' original files, recovered from the link layout: 3 nop words of padding after
 // Cutscene_SetPrimFlags_8013B940 end the object before it; it runs to the end of the overlay's code, where the data
-// begins (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 1 of its function starts could begin
+// begins. Every object starts 16-aligned here, so only 1 of its function starts could begin
 // an object unseen (16-aligned, no padding before it); it shows nothing either way, so it is one file as far as the
 // layout shows. The file name is ours: no string in the overlay names a source file. One setting builds the whole
 // file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions

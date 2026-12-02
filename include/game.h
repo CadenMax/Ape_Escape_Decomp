@@ -11,7 +11,7 @@
 //   0x8100-0x819B  game state: mode, level, room, exit reason, lives, clock, monkey counts
 //   0x819C-0x82DF  the loaded room: file pointers set by Room_Enter_80031B80, the camera, counts
 // D_800F4410_gameHi (= +0x8000) and D_800EC414_gamePrim (= .prim) are separate alias symbols
-// the original code also uses. Evidence: docs/game-block.md.
+// the original code also uses.
 
 // One draw buffer: DRAWENV, DISPENV, the 4096-entry ordering table, then the
 // base of the buffer's packet area (loaded into Game.prim on a buffer swap).
@@ -53,8 +53,8 @@ typedef struct OtTagBuf {
 #define ARCADE_GALAXY_MONKEY 2      // bns.0C4800, exit reason 30 -> game mode 0x21, "GALAXY MONKEY" title
 
 // Game modes: Game.gameMode, the index into D_800AFB10_modeTable {handler, overlay file} that Game_Main_8005BDE0
-// runs. Names from the mode table's handlers and what each mode was seen doing in game (docs/game-modes.md,
-// the rows marked there). Modes 1 (a second boot entry), 4 (an empty stub) and 0x22 (in-game, reached only from the
+// runs. Names from the mode table's handlers and what each mode was seen doing in
+// game. Modes 1 (a second boot entry), 4 (an empty stub) and 0x22 (in-game, reached only from the
 // title's dead debug exit) have no name.
 #define GAME_MODE_BOOT 0x00                 // Boot_Main_80136000 (bns.007000), the mode after reset
 #define GAME_MODE_BOOT_BOXING 0x02          // Boot_RunBoxing_801368A4: runs MINI2 (boxing), then the title
@@ -83,7 +83,7 @@ typedef struct OtTagBuf {
 #define GAME_MODE_CUTSCENE 0x1A             // Cutscene_Main_80137B40 (bns.000000): scene Game.cutscene
 #define GAME_MODE_FMV 0x1B                  // FmvPlayer_Main_801385B0 (bns.0CF000)
 #define GAME_MODE_MONKEY_BOOK 0x1C          // MonkeyBook_Main_80136AB8 (bns.0D2000)
-#define GAME_MODE_CREDITS_END1 0x1D         // Credits_Main_80136000 with D_80137840_loadListEnd1: after scene 4 (END1), then scene 5 (docs/credits.md)
+#define GAME_MODE_CREDITS_END1 0x1D         // Credits_Main_80136000 with D_80137840_loadListEnd1: after scene 4 (END1), then scene 5
 #define GAME_MODE_CREDITS_END2 0x1E         // Credits_Main_80136000 with D_80137860_loadListEnd2: after exit reason 29, then scene 6
 #define GAME_MODE_NOTICE 0x1F               // NoticeScreen_MainNotice_80136000 (bns.0D8000)
 #define GAME_MODE_NOTICE_PICTURE 0x20       // NoticeScreen_MainPicture_8013668C
@@ -91,7 +91,7 @@ typedef struct OtTagBuf {
 #define GAME_MODE_CARD_SAVE_PROMPT 0x23     // CardMenu_Main_80136AB8: the save prompt after cutscene 6
 #define GAME_MODE_ATTRACT_DEMO 0x24         // Game_InGame_8005BF90: the title's attract demo (rooms 0x63-0x67)
 
-// Game.freezeFlags bits: each pauses one system's update while set (docs/game-block.md; the readers: Camera_MoveCurrent,
+// Game.freezeFlags bits: each pauses one system's update while set (the readers: Camera_MoveCurrent,
 // Radar_UpdateGadget, StunClub, Collision_Update test bit 0, Monkeys_Update bit 1, Zako_Update bit 2, RoomObjs_Update
 // and Mechanisms bit 3). Event cameras store 7, Player_SetMode(PLAYER_MODE_LOCK_FREEZE) 0xE, a stage exit -1.
 #define FREEZE_PLAYER 0x1       // Spike, the camera and the gadgets
@@ -100,7 +100,7 @@ typedef struct OtTagBuf {
 #define FREEZE_ROOM_OBJS 0x8    // room objects and mechanisms
 
 // Story cutscene scenes: Game.cutscene, played in GAME_MODE_CUTSCENE. Named after each scene's files on the disc
-// (\DEMO\OP.ALL / .STR ..., the D_8013C100_scenes table of bns.000000; docs/cutscenes.md); the debug menu lists the
+// (\DEMO\OP.ALL / .STR ..., the D_8013C100_scenes table of bns.000000); the debug menu lists the
 // same names.
 #define CUTSCENE_OP 0
 #define CUTSCENE_INTER 1
@@ -115,7 +115,7 @@ typedef struct OtTagBuf {
 // Transition requests: Game_Transition_8005D130's first argument, kept in Game.transitionReq (its low byte; the code
 // also ORs flag bits 0x2000-0x8000 into it). Game_Transition runs each request's start, Game_UpdateExit_8005D8C0 its
 // per-frame part, and Game_InGame_8005BF90 maps the last one to the next game mode. What each does, from the code and
-// the runs in docs/game-modes.md ("Exit-reason driver", "Exit-reason handlers in main"). Requests 0x1A, 0x1B, 0x1D,
+// from runs in the game. Requests 0x1A, 0x1B, 0x1D,
 // 0x1F and 0x21 have no name: each comes from one place and leads to a race result, a cutscene or the credits.
 #define TRANSITION_STAGE_ENTER 0x01     // enter the stage's first room (Stage_EnterRoom, Room_Enter, fade in)
 #define TRANSITION_DOOR_ENTERED 0x02    // the next room through a door has loaded
@@ -201,7 +201,7 @@ typedef struct Game {
                                     //      "Monkey Hot Springs"), Pause_StatusScreen_8008242C draws it from
                                     //      D_800F4518_stageName. The prototype's buffer was 16 bytes: its gameMode
                                     //      follows the name directly
-    u16 gameMode;                   // 0x8128 docs/game-modes.md
+    u16 gameMode;                   // 0x8128 GAME_MODE_*
     u16 stageKind;                  // 0x812A Room_Kind_80010CA4(room id) (Room_Enter_80031B80)
     u16 stage;                      // 0x812C
     u16 room;                       // 0x812E room to enter / current room
@@ -227,7 +227,7 @@ typedef struct Game {
     s32 bestTime;                   // 0x814C for the current level
     s32 nextRankTime;           // 0x8150 Time Attack: the next rank time to beat (TimeAttack_RankTimes entry), -1 outside mode 0x12 or once every rank is beaten. The pause STATUS page draws it under "Target Time" (D_800B279C_targetTimeLabel, SCES_015.64 file 0xA2F9C)
     s32 ultraTime;              // 0x8154 Time Attack: the rank table's fourth time (+6), set only when every rank is beaten; else -1. The pause STATUS page draws it under "Ultra time" (D_800B27BC_ultraTimeLabel, SCES_015.64 file 0xA2FBC) when nextRankTime is -1
-    u16 playerMode;             // 0x8158 Spike's mode (Player_SetMode argument): 0 normal, 1/3 riding a vehicle, 2 riding (Specter Land), 5 climb, 6 segment, 7 grabbed, 8 capture, 10 idle anim, 12/13 stage warp-in / warp-out (docs/player.md)
+    u16 playerMode;             // 0x8158 Spike's mode (Player_SetMode argument): 0 normal, 1/3 riding a vehicle, 2 riding (Specter Land), 5 climb, 6 segment, 7 grabbed, 8 capture, 10 idle anim, 12/13 stage warp-in / warp-out
     u16 inputLock;                    // 0x815A input lock: 0xB while player mode 0xB or 0xE (Player_SetMode), cleared by mode 0, Player_EndFreeze (end of hint playback) and Room_Enter; readers test ==0xB to block pause, gadgets, the tank cannon/MG and more. Not freezeFlags
     u16 slingFlashMax;              // 0x815C cap on slingAmmoFlash (Item_Collect_80078A78)
     u16 slingGuidedMax;             // 0x815E cap on slingAmmoGuided (Item_Collect_80078A78)
@@ -323,7 +323,7 @@ typedef struct Game {
     s32 pad82DC;                // 0x82DC no access in retail or the prototype, whose Game has these bytes too
 } Game;
 
-// D_800F4410_gameHi: the game block seen from its alias symbol at +0x8000 (docs/game-block.md). Only the fields
+// D_800F4410_gameHi: the game block seen from its alias symbol at +0x8000. Only the fields
 // the code reaches through the alias are here, under Game's names and types, at Game's offset - 0x8000.
 typedef struct GameHi {
     u8 pad0[0x100];                 // 0x00 Game.db (reached through Game)
@@ -392,7 +392,7 @@ typedef struct RoomDef {
 
 // D_800F5B60_cutsceneReq: a story-cutscene request during play (0x14 bytes; D_800F5B80_sndSeqs follows at +0x20).
 // Cutscene_Request_8009B890 starts one, Cutscene_UpdateInGame_8009B8DC loads the overlay and runs
-// Cutscene_PlayInGame_801372A8(scene). Evidence: docs/game-modes.md. Aliases kept as they are:
+// Cutscene_PlayInGame_801372A8(scene). Aliases kept as they are:
 // D_800F5B63_cutsceneScene = scene, D_800F5B6C_cutsceneRoomData49 = text, D_800F5B70_cutsceneRoomData50 = text50.
 // CutsceneReq.state (Cutscene_IsActive_8009B880 returns it; its callers test it against CUTSCENEREQ_NONE, Spike's eye
 // choice against CUTSCENEREQ_PLAY). Seen in RAM in two runs of Specter Land room 0x45's cutscene 6 with the same hand

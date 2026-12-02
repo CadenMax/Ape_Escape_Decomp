@@ -9,8 +9,8 @@
 // The training target is a boxer too, with id 0x14 or more.
 // Absolute aliases that stay as they are: D_80146BA8_boxer2 = D_80146380_boxers[1],
 // D_80146722_boxer1Id = D_80146380_boxers[0].id, D_80146BB0_boxer2Facing = D_80146380_boxers[1].facing.
-// Fields are named only where a caller or docs/boxing.md shows the meaning; the
-// rest keep their offset name. Evidence: docs/boxer.md.
+// Fields are named only where a caller shows the meaning; the
+// rest keep their offset name.
 
 // One AI parameter set: an entry of the table at 0x8012EB84 (func_8012EB84),
 // picked by Boxing_InitCpuParams_8011311C and read by Boxing_CpuControl_80112378.

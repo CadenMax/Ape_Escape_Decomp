@@ -1,7 +1,7 @@
 #ifndef EFFECT_H
 #define EFFECT_H
 
-// The particle effects and the player's water / hurt effect state. Evidence: docs/engine.md.
+// The particle effects and the player's water / hurt effect state.
 
 // A particle's position; the byte after z is its colour fade.
 typedef struct EffectPos {
@@ -136,7 +136,7 @@ struct TransMatrixHalves;
 // Effect_SpawnXYZ in Fossil Field and Specter Land room 0x4B. The looks are the Fossil Field pictures; room 0x4B showed
 // the same except that the puffs 0x04-0x07 were barely visible against its background and 0x119's flash was pink-white
 // there but white in Fossil Field. A numbered name (_2) is a near-identical look told apart only by the id. Colours
-// are the picture's. Other ids stay numbers (docs/engine.md "Effects"). 0x119 is not pink like 0x114 (compared frame
+// are the picture's. Other ids stay numbers. 0x119 is not pink like 0x114 (compared frame
 // by frame): its dots were pale yellow-green over the grass in Fossil Field (a few pink) and pink and blue in room
 // 0x4B; in the code its composite D_800B1808 spawns the parts of 0x105, 0x112 and 0x114 (the yellow, blue and pink
 // looks of those ids).

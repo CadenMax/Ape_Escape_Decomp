@@ -13,7 +13,6 @@ struct PadSampleBytes;
 //   0x178-0x1C3  analog stick results read by the player code
 // The original code also reaches it through absolute alias symbols
 // (D_800E5480_padStick = stick, D_800E5538_padHeld = held, ...); keep those as they are.
-// Evidence: docs/pad.md.
 
 #include "padbuttons.h"
 #include "libpad.h"
@@ -141,7 +140,7 @@ typedef struct Pad {
 
 // Pad_Vibrate_8001418C / Pad_StopVibrate_8001422C motor numbers, Pad.motor[0] and [1]: motor 0 is only switched on
 // or off (every Pad_Vibrate call for it passes power 1), motor 1 takes a power level (0x3C-0xB4 in the calls). Which
-// physical DualShock motor each one drives was not checked on hardware (docs/pad.md, open questions).
+// physical DualShock motor each one drives was not checked on hardware.
 #define PAD_MOTOR_ON_OFF 0
 #define PAD_MOTOR_LEVEL 1
 

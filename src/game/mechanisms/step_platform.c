@@ -3,7 +3,7 @@
 // riders along, and the monkeys-on-box test), 0x800944C0-0x80094FFC, StepPlatform_Update ..
 // Mechanism_MonkeyOnBox in address order. One of the developers' original files, recovered from the link
 // layout: nop padding closes the text on both sides (1 word after RoomObj_ContainsPointMargin, 1 before
-// Transition_ArrivalInit at 0x80095000); no data of its own (build/tu-map/main.tsv). The file name is ours,
+// Transition_ArrivalInit at 0x80095000); no data of its own. The file name is ours,
 // from StepPlatform_Update; no string names it.
 #include "ctx.h"
 #include "roommodel.h"

@@ -88,7 +88,6 @@ typedef union RoomVert {
 // allocated by Room_SetupModels_8003246C and filled from the room's
 // placement records (D_800EC410_game.modelPlacements) by RoomModel_Bind_80015C54. The first 0x10 bytes
 // are the same model words the object header starts with (include/player.h).
-// Evidence: docs/room-models.md.
 typedef struct RoomModel {
     RoomModelHdr *model;        // 0x00 model header; flags low byte = model type (ROOMMODEL_TYPE_*); flags 0x2000 =
                                 //      frame set by code, not stepped (Room_SetupModels clears 0xE000)

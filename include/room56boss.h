@@ -4,7 +4,6 @@
 // Specter Land room 0x56 (AMUSEF9): the two-phase boss, stage overlay bns.0B0000
 // (boss hook 3, SpecterLand_Room56Boss_Init / _CameraHook / _Update). These types
 // are only valid inside that overlay: every global here is overlay-local BSS.
-// Evidence: docs/specter-land.md ("Room 0x56: the two-phase boss").
 
 // {first, last} frame of one animation; the anim tables that
 // SpecterLand_Room56Boss_BindPartModel_8013D000 writes out are arrays of these.

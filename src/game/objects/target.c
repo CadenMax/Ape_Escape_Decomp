@@ -2,7 +2,7 @@
 // searched by the Slingshot lock-on), 0x8007CDC0-0x8007D148, Target_Clear .. Target_DrawMarkers in
 // address order. One of the developers' original files, recovered from the link layout: nop padding
 // closes the text on both sides (3 words after Gadget_SetShown, 2 before DebugMenu_Reset at 0x8007D150);
-// no data of its own (build/tu-map/main.tsv).
+// no data of its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_SetRotMatrix
 #define DECLARES_SetTransMatrix

@@ -2,7 +2,7 @@
 // water, on some floors or when hit, drawn with the remote), 0x80099440-0x80099DFC, RCCar_Spawn ..
 // RCCar_DrawRemote in address order. One of the developers' original files, recovered from the link
 // layout: nop padding closes the text on both sides (2 words after TimeNet_Draw, 1 before
-// Radar_ResetGadget at 0x80099E00); the map finds no data only it uses (build/tu-map/main.tsv).
+// Radar_ResetGadget at 0x80099E00); no data is used by it alone.
 #include "ctx.h"
 #include "player.h"
 #include "game.h"

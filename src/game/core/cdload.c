@@ -4,8 +4,7 @@
 // frame, 0x80010B50-0x80012C70, Game_ResetActors .. Cd_FilePos in address order. One of the developers'
 // original files, recovered from the link layout: nop padding opens its text (3 words after
 // Card_Shutdown) and Sony's LIBGPU object follows it; its rodata (D_800A41B0_hedFileName ..), data
-// (D_800A7200_loadTables ..) and bss (D_800B7710_exeHeader ..) start on 16-byte boundaries
-// (build/tu-map/main.tsv).
+// (D_800A7200_loadTables ..) and bss (D_800B7710_exeHeader ..) start on 16-byte boundaries.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Exec
 #define DECLARES_CdSearchFile

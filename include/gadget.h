@@ -13,7 +13,7 @@ struct CaptureModel;
 // D_800F51EC_slingForkL/F4 = u.slingshot.forkL/pouch, D_800F5204_slingPouchSet = u.slingshot.pouchSet,
 // D_800F5224_clubSpinHold = u.stunClub.spinHold, D_800F5234_captureTimer = captureTimer, D_800F5240_netPosX = netPos.vx,
 // D_800F526B_gadgetButtonCross = buttons[3], D_800F527C_ammoPanelIn = ammoPanelIn, D_800F5281_slingAmmoFlash = slingAmmoFlash,
-// D_800F5283_gadgetShown = shown, D_800F5284_gadgetsOwned = owned. Evidence: docs/gadgets.md.
+// D_800F5283_gadgetShown = shown, D_800F5284_gadgetsOwned = owned.
 
 struct Monkey;
 
@@ -154,7 +154,7 @@ typedef struct RigidModelHdr {
 // DashHoop_Draw_80098EAC only while u.dashHoop.dashing = 1, spun by the frame counter and scaled by
 // (charge << 2) + 0x1000), 13 D_800EC1F0_waterNetShotModel. Also D_800EC130_timeNetModel / D_800EC13C_timeNetVerts = [1] / [1].verts,
 // D_800EC140_radarModel, D_800EC150_slingshotModel, D_800EC160_dashHoopModel, D_800EC170_magicPunchArmModel,
-// D_800EC180_propellerModel, D_800EC190_rcRemoteModel. Evidence: docs/gadgets.md.
+// D_800EC180_propellerModel, D_800EC190_rcRemoteModel.
 typedef struct GadgetModel {
     RigidModelHdr *model;       // 0x00 model header
     u8 *colours;                // 0x04 header + 0xC: the CVECTOR colours Model_Draw lights
@@ -163,8 +163,8 @@ typedef struct GadgetModel {
 } GadgetModel;
 
 // Gadget ids: Player.heldGadget / prevGadget, Gadgets.buttons, Gadget_Switch_8007ACC4, and the order of the pause
-// menu's SELECT GADGET help table D_800B2678_gadgetHelp, whose first string per entry is the gadget's on-screen name
-// (docs/pause-menu.md, docs/gadgets.md). Ids 8 (an animation set with no help entry, docs/player.md) and 9 (set while
+// menu's SELECT GADGET help table D_800B2678_gadgetHelp, whose first string per entry is the gadget's on-screen name.
+// Ids 8 (an animation set with no help entry) and 9 (set while
 // riding a vehicle; Player_Draw draws nothing for it) have no name.
 #define GADGET_STUN_CLUB 0
 #define GADGET_TIME_NET 1

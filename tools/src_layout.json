@@ -1,8 +1,7 @@
 {
   "_doc": [
-    "Where every source file lives under its image's src/ directory. `ape.py src-layout` applies it",
-    "(git mv) and rewrites every path that mentions a moved file. The build does not care: build.sh",
-    "and ape.py read an image's directory recursively.",
+    "Where every source file lives under its image's src/ directory; the folders follow it. The build",
+    "does not care: build.sh and ape.py read an image's directory recursively.",
     "",
     "groups: per image, subfolder -> the name prefixes it holds. A file's prefix is its name up to the",
     "first '_' (Monkey_Draw_8002C9C0.c -> Monkey). `func_` files go to `unsorted` until they are named.",
@@ -13,7 +12,7 @@
     "",
     "bns_dirs: KKIIDDZZ.BNS segment offset -> its folder under src/overlays/ (the image key is",
     "bns.<OFFSET>). Every overlay is listed, so this map is how a path under src/overlays/ resolves to its",
-    "image; names are unique. docs/overlays.md gives each folder's offset, load address and evidence.",
+    "image; names are unique.",
     "",
     "files: per image, a multi-function file's name -> its subfolder, for a file whose first function's",
     "prefix names a different subject than the file's own (anim.c opens with three Matrix_* helpers but",

@@ -1,7 +1,7 @@
 // specter_land_room56_mechanisms.c: Specter Land room 0x56's mechanisms, 0x80145670-0x80145958,
 // Mechanism_Room56BossEventInit_80145670 .. Mechanism_CollisionByStateUpdate_801458D4 in address order (8
 // functions). One of the developers' original files, recovered from the link layout: after data at the overlay
-// start; it runs to the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts
+// start; it runs to the end of the overlay's code, where the data begins. Every object starts
 // 16-aligned here, so only 2 of its function starts could begin an object unseen (16-aligned, no padding before
 // them); none of them shows anything either way, so it is one file as far as the layout shows. The file name is
 // ours: no string in the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.

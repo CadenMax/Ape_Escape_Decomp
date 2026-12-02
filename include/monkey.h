@@ -7,7 +7,7 @@
 // words by Game_ResetActors_80010B50). The first 0x60 bytes are the object header shared
 // with the player and the RC car (model, position, collision shape).
 // Fields are named only where the code or an in-game check proves the
-// meaning (see docs/monkeys.md); the rest keep their offset name, with a
+// meaning; the rest keep their offset name, with a
 // comment on what the code does with them.
 // Monkey.lampClut values (Monkey_LampColour_80039BB0). Monkey_UpdateLamp_80039C58 maps them to glow
 // modes 0 / 1 / 2, which Effect_DrawGlow_8006AC50 draws blue / yellow / red. The game's help text:
@@ -17,7 +17,7 @@
 #define LAMP_YELLOW 0x1C0   // on guard: flags bit 19, or alerted with the lost-sight count flags.b[1] within 1 of Monkey_LostSightLimit (limit - b[1] < 2; the limit is always 2, so at least one lost-sight check)
 #define LAMP_RED 0x380      // alerted
 
-// Monkey.state values (field 0x7A, see docs/monkeys.md): 4 while the monkey roams; 3 once it is caught
+// Monkey.state values (field 0x7A): 4 while the monkey roams; 3 once it is caught
 // (Monkey_Think_800412D0 sets 3 on a net hit); 0 a monkey that has not been in the near set since the scene loaded
 // (it goes 0 -> 4 when a near-set pass takes it in); 1 the active monkey left out of the near set, the farthest from
 // Spike, at each Monkeys_SelectNearest_800426E4 pass (back to 4 when Spike comes near). A netted monkey vanished and
@@ -43,8 +43,8 @@
 #define MONKEY_STATE_CAUGHT 3
 #define MONKEY_STATE_ACTIVE 4
 
-// Monkey.action values (Monkey_SetAction_80033240, D_800AEA20_monkeyActionInfo index), docs/monkeys.md "Action
-// numbers". Action 4 is the edge jump (MonkeyAct_Jump_8003F550, seen in game). The attack actions are named after the
+// Monkey.action values (Monkey_SetAction_80033240, D_800AEA20_monkeyActionInfo index).
+// Action 4 is the edge jump (MonkeyAct_Jump_8003F550, seen in game). The attack actions are named after the
 // developers' "MON PRM" debug window labels of their attack slots (D_800AEC94_monkeyAttackSlots[slot].action; slots 5
 // and 6, actions 0x38 and 0x39, have no label) (game text).
 #define MONKEY_ACTION_JUMP 0x04
@@ -120,7 +120,7 @@
 // cleared 2 VSyncs later by Monkey_Think.
 #define MONKEY_FLAG_NODE_ACTION_STARTED 0x100000
 // Bit 22. Cleared on every node arrival and set by the branches of Monkey_EnterNode_80040DB0 for the four wait flags
-// (node flags 4, 8, 0x8000, 0x10000, see docs/monkeys.md); while set, Monkey_StartEdgeAction_80036CF0 starts no edge
+// (node flags 4, 8, 0x8000, 0x10000); while set, Monkey_StartEdgeAction_80036CF0 starts no edge
 // action (from the code). Seen in game: set as the monkey stopped in action 0 inside a hanging pot, at a node with
 // flag 0x10000 (the branch from the code).
 #define MONKEY_FLAG_NODE_WAIT 0x400000
@@ -140,7 +140,7 @@
 // Bit 29 stays a number: seen set in game with MONKEY_FLAG_TARGET_DETECTED at the notice, by
 // Monkey_DetectTarget_800405E4's line-of-sight store, and nothing reads it in C.
 
-// Monkey.edgeFlags / MonkeyEdge.flags bits (the other bits stay numbers, table in docs/monkeys.md).
+// Monkey.edgeFlags / MonkeyEdge.flags bits (the other bits stay numbers).
 // 0x4000: Monkey_Think hides the monkey while it is on the edge and Monkeys_UpdateNear does not draw it (from the
 // code; seen in game, see MONKEY_FLAG_HIDDEN above).
 #define MONKEY_EDGE_HIDDEN 0x4000
@@ -232,7 +232,7 @@
 // 0x1000000: Monkey_StartDashBrake_8003614C, MONKEY_ACTION_DASH_BRAKE, only while the action is MONKEY_ACTION_DASH.
 #define MONKEY_EDGE_DASH_BRAKE 0x1000000
 
-// MonkeyNode.flags bits (docs/monkeys.md, "Route graph nodes"); Monkey_EnterNode_80040DB0 acts on most of them when a
+// MonkeyNode.flags bits; Monkey_EnterNode_80040DB0 acts on most of them when a
 // monkey arrives at the node. Bit 0x800 (Mechanism_Signal command 0, which has no name) stays a number, and so does the
 // mask 0x1800C. Bit 8 has two names, one per mode of Monkey_StageKind368OrRoom46_80033A0C, because every test of it
 // tests the mode too.
@@ -462,9 +462,9 @@ typedef struct Monkey {
 // One node of the monkey route graph: an entry of D_800B4DC0_monkeyNodes
 // (0x18 bytes, D_800B4DD8_monkeyNodeCount of them). Monkeys_InitRoom_800395AC
 // points the table at the room's route block + 0x488 and fills in the link
-// list pointers. See docs/monkeys.md.
+// list pointers.
 typedef struct MonkeyNode {
-    u32 flags;              // 0x00 arrival triggers and routing rules (MONKEY_NODE_*; table in docs/monkeys.md)
+    u32 flags;              // 0x00 arrival triggers and routing rules (MONKEY_NODE_*)
     s16 x;                  // 0x04 position (an offset from the room object with flag 1)
     s16 y;                  // 0x06
     s16 z;                  // 0x08
@@ -504,7 +504,7 @@ typedef struct MonParams {
 } MonParams;
 
 // Per-action info: D_800AEA20_monkeyActionInfo[Monkey.action], 8 bytes each (0x218 bytes, 67
-// entries, up to D_800AEC38_monkeyIdDebug). Evidence: docs/monkeys.md.
+// entries, up to D_800AEC38_monkeyIdDebug).
 typedef struct MonkeyActionInfo {
     s32 anim;               // 0x00 animation clip for the action (Monkey_AnimId_80032EA4)
     u32 flags;              // 0x04 bits 0-1 hit response, MONKEY_ACTINFO_HIT_MASK (1 = a hit sets action 0x40,
@@ -518,7 +518,7 @@ typedef struct MonkeyActionInfo {
 // values stay numbers.
 #define MONKEY_ACTINFO_HIT_MASK 3
 
-// One attack slot: D_800AEC94_monkeyAttackSlots[8], 8 bytes each (the table in docs/monkeys.md).
+// One attack slot: D_800AEC94_monkeyAttackSlots[8], 8 bytes each.
 // MonParams.attacks[slot] holds the per-monkey count, chance and range of the same slot.
 typedef struct MonkeyAttackSlot {
     u8 repeat;              // 0x00 times attacks[slot].count gives Monkey.shotsLeft (Monkey_TryAttack_8003712C)

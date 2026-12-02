@@ -3,7 +3,7 @@
 // functions). One of the developers' original files, recovered from the link layout: it starts right after the data
 // of the object before it (0x8013C7D8-0x8013C810, card_now_working.c's): this linker places each object's rodata,
 // data and bss right behind its code, as Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code
-// ends an object; its object's data (0x8013EF10-0x8013F660) follows and closes it (build/tu-map/bns.tsv). Every
+// ends an object; its object's data (0x8013EF10-0x8013F660) follows and closes it. Every
 // object starts 16-aligned here, so only 6 of its function starts could begin an object unseen (16-aligned, no
 // padding before them); the rodata order ties 1 of them to the functions before it and the other 5 show nothing
 // either way, so it is one file as far as the layout shows. The file name is ours: no string in the overlay names a

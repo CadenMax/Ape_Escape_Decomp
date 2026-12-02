@@ -7,8 +7,8 @@
 // An id is named only when every code site of it is in functions whose names agree on that event, and the name says
 // only that; where it was also seen played by that event in the running game the comment says so. A bare "(game)"
 // or "game" after a function means that function's name was proven in the running game, not a sighting of the sound.
-// Ids played from unrelated places (the menu sounds 0x00-0x03, the hit, explosion and debris sounds) stay numbers;
-// docs/sound.md "Sound effect ids" lists what stays and why. The numbered names (SE_CAPTURE_n, SE_PROPELLER_n ...)
+// Ids played from unrelated places (the menu sounds 0x00-0x03, the hit, explosion and debris sounds) stay numbers.
+// The numbered names (SE_CAPTURE_n, SE_PROPELLER_n ...)
 // are sounds of one event told apart only by when they play.
 // Keep this header C89 and GCC 2.7.2-clean, like ctx.h.
 #ifndef SEIDS_H

@@ -2,7 +2,7 @@
 // net's lag), 0x80099090-0x80099438, TimeNet_InitModel and TimeNet_Draw. One of the developers' original
 // files, recovered from the link layout: nop padding closes the text on both sides (2 words after
 // DashHoop_Draw, 2 before RCCar_Spawn at 0x80099440); its rodata (D_800A6910_timeNetHeadOffset, 16-aligned) and bss
-// (D_800E0890_timeNetModel) are its own (build/tu-map/main.tsv).
+// (D_800E0890_timeNetModel) are its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_RotTransSV
 #include "ctx.h"

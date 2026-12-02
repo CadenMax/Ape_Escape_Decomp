@@ -1,7 +1,7 @@
 // specters_factory_rooms3b_3e.c: Specter's Factory rooms 0x3B-0x3E: their enemies and mechanisms,
 // 0x8013D000-0x801419D4, SpecterFactory_CameraHook_8013D000 .. Mechanism_RandomSEUpdate_80141960 in address order
 // (65 functions). One of the developers' original files, recovered from the link layout: it opens the overlay, at
-// its load address; it runs to the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every
+// its load address; it runs to the end of the overlay's code, where the data begins. Every
 // object starts 16-aligned here, so only 17 of its function starts could begin an object unseen (16-aligned, no
 // padding before them); none of them shows anything either way, so it is one file as far as the layout shows. The
 // file name is ours: no string in the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2

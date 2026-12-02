@@ -1936,7 +1936,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 320 bytes (a mode getter plus the 24-voice status mask: the target hoists the single-use `slti mode,2` and `li 2` of the switch tree out of the loop). Under the default -O2 -G0 the same source fails (35 of 80 instructions differ): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 320 bytes (a mode getter plus the 24-voice status mask: the target hoists the single-use `slti mode,2` and `li 2` of the switch tree out of the loop). Under the default -O2 -G0 the same source fails (35 of 80 instructions differ): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8009EF08": {
       "compiler": "2.8.1",
@@ -1946,7 +1946,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 568 bytes (sound-sequence setup: the target hoists single-use loop invariants that the default leaves inside). Under the default -O2 -G0 the same source fails (the default emits 141 instructions for 142): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 568 bytes (sound-sequence setup: the target hoists single-use loop invariants that the default leaves inside). Under the default -O2 -G0 the same source fails (the default emits 141 instructions for 142): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8009F2F8": {
       "compiler": "2.8.1",
@@ -1956,7 +1956,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 848 bytes (sound command processing (main copy of mini1:801309E8): same single-use invariant hoisting). Under the default -O2 -G0 the same source fails (the default is one instruction short): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 848 bytes (sound command processing (main copy of mini1:801309E8): same single-use invariant hoisting). Under the default -O2 -G0 the same source fails (the default is one instruction short): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8009F648": {
       "compiler": "2.8.1",
@@ -1966,7 +1966,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 832 bytes (sound command processing (main copy of mini1:80130D34): same single-use invariant hoisting). Under the default -O2 -G0 the same source fails (the default is four instructions short): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 832 bytes (sound command processing (main copy of mini1:80130D34): same single-use invariant hoisting). Under the default -O2 -G0 the same source fails (the default is four instructions short): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8009F988": {
       "compiler": "2.8.1",
@@ -1976,7 +1976,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 384 bytes (sound voice update (main copy of mini1:80131064): same single-use invariant hoisting). Under the default -O2 -G0 the same source fails (the default emits 93 instructions for 96): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 384 bytes (sound voice update (main copy of mini1:80131064): same single-use invariant hoisting). Under the default -O2 -G0 the same source fails (the default emits 93 instructions for 96): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x800A350C": {
       "compiler": "2.8.1",
@@ -1986,7 +1986,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 324 bytes (sound table scan (main copy of mini1:80134BE0): same single-use invariant hoisting). Under the default -O2 -G0 the same source fails (the default emits 80 instructions for 81): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 324 bytes (sound table scan (main copy of mini1:80134BE0): same single-use invariant hoisting). Under the default -O2 -G0 the same source fails (the default emits 80 instructions for 81): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8007F46C": {
       "compiler": "2.8.1",
@@ -1996,7 +1996,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the cheat-code loop's two invariant constants, 0x31 and 0x63, stay in $t2/$t1 across it). Under the default -O2 -G0 the same source rematerializes both inside each switch arm, four instructions more: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the cheat-code loop's two invariant constants, 0x31 and 0x63, stay in $t2/$t1 across it). Under the default -O2 -G0 the same source rematerializes both inside each switch arm, four instructions more: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8005CC78": {
       "compiler": "2.8.1",
@@ -2006,7 +2006,7 @@
         "-mhard-float"
       ],
       "assembler": "maspsx",
-      "evidence": "one original file: ingame.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 -mhard-float gas (Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the thread-entry address's lui half stays in $s2 across the five-iteration loop). Under the default -O2 -G0 the same source rematerializes it inside the loop: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting).)"
+      "evidence": "one original file: ingame.c, proved by the byte-identical build; alone it built with 2.8.1 -O2 -G0 -mhard-float gas (Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the thread-entry address's lui half stays in $s2 across the five-iteration loop). Under the default -O2 -G0 the same source rematerializes it inside the loop: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold.)"
     },
     "0x8008EC38": {
       "compiler": "2.8.1",
@@ -2016,7 +2016,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the constant 4 the eight-actor loop compares against stays in $s6, and the shifted argument in $s3, across the loop). Under the default -O2 -G0 the same source differs: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the constant 4 the eight-actor loop compares against stays in $s6, and the shifted argument in $s3, across the loop). Under the default -O2 -G0 the same source differs: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x80096EEC": {
       "compiler": "2.8.1",
@@ -2026,7 +2026,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the two table bases and the row offset stay in $s5/$s4/$s1 across the inner copy loop, which calls func_8009772C every iteration). Under the default -O2 -G0 the same source differs by ten instructions: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the two table bases and the row offset stay in $s5/$s4/$s1 across the inner copy loop, which calls func_8009772C every iteration). Under the default -O2 -G0 the same source differs by ten instructions: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8009824C": {
       "compiler": "2.8.1",
@@ -2036,7 +2036,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the seven comparison constants of the 25-level scoring loop stay in $t0-$t6, and 0xFF in $a2 for the second loop). Under the default -O2 -G0 the same source rematerializes them inside the loops: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the seven comparison constants of the 25-level scoring loop stay in $t0-$t6, and 0xFF in $a2 for the second loop). Under the default -O2 -G0 the same source rematerializes them inside the loops: soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x800337E4": {
       "compiler": "2.8.1",
@@ -2046,7 +2046,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the 16-entry loop's index is strength-reduced to a pointer with a precomputed end address). Under the default -O2 -G0 the same source keeps the index: soft float fixes the FP registers and halves loop.c's reduction threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the 16-entry loop's index is strength-reduced to a pointer with a precomputed end address). Under the default -O2 -G0 the same source keeps the index: soft float fixes the FP registers and halves loop.c's reduction threshold."
     },
     "0x8005B4A0": {
       "compiler": "2.8.1",
@@ -2056,7 +2056,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the 64-entry loop's two comparison constants stay in $s3/$s2 and its index is strength-reduced to a pointer). Under the default -O2 -G0 the same source differs by 35 instructions: soft float fixes the FP registers and halves loop.c's threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the 64-entry loop's two comparison constants stay in $s3/$s2 and its index is strength-reduced to a pointer). Under the default -O2 -G0 the same source differs by 35 instructions: soft float fixes the FP registers and halves loop.c's threshold."
     },
     "0x800334E8": {
       "compiler": "2.8.1",
@@ -11475,7 +11475,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the same projectile update loop as bns.078000:8013DA0C). Under the default -O2 -G0 the same source fails (the default emits 131 instructions for 130): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the same projectile update loop as bns.078000:8013DA0C). Under the default -O2 -G0 the same source fails (the default emits 131 instructions for 130): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x801426B0": {
       "compiler": "2.8.1",
@@ -12586,7 +12586,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the same projectile update loop as bns.030000:8013DA94). Under the default -O2 -G0 the same source fails (the default emits 117 instructions for 119): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the same projectile update loop as bns.030000:8013DA94). Under the default -O2 -G0 the same source fails (the default emits 117 instructions for 119): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8013F78C": {
       "compiler": "2.8.1",
@@ -13446,7 +13446,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 256 bytes (three-particle spawn loop: the target hoists `addiu s2,sp,0x20` (the rotation vector argument) and the `lui` half of D_800B1D08 out of a loop that contains a call). Under the default -O2 -G0 the same source fails (the default emits 60 instructions for 64): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 256 bytes (three-particle spawn loop: the target hoists `addiu s2,sp,0x20` (the rotation vector argument) and the `lui` half of D_800B1D08 out of a loop that contains a call). Under the default -O2 -G0 the same source fails (the default emits 60 instructions for 64): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     }
   },
   "bns.0C4800": {
@@ -14420,7 +14420,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the same projectile update loop as bns.030000:8013DA94). Under the default -O2 -G0 the same source fails (the default emits 117 instructions for 119): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the same projectile update loop as bns.030000:8013DA94). Under the default -O2 -G0 the same source fails (the default emits 117 instructions for 119): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8013F5FC": {
       "compiler": "2.8.1",
@@ -15131,7 +15131,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (4-slot projectile update loop: the target hoists the address halves of the projectile and actor tables and turns the slot pointer into a giv). Under the default -O2 -G0 the same source fails (the default emits 131 instructions for 130): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (4-slot projectile update loop: the target hoists the address halves of the projectile and actor tables and turns the slot pointer into a giv). Under the default -O2 -G0 the same source fails (the default emits 131 instructions for 130): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8013FDF0": {
       "compiler": "2.8.1",
@@ -15743,7 +15743,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the same projectile update loop as bns.030000:8013DA94). Under the default -O2 -G0 the same source fails (the default emits 117 instructions for 119): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (the same projectile update loop as bns.030000:8013DA94). Under the default -O2 -G0 the same source fails (the default emits 117 instructions for 119): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8013D15C": {
       "compiler": "2.8.1",
@@ -18185,7 +18185,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 252 bytes (text sprite loop: the target hoists single-use constants out of the glyph loop). Under the default -O2 -G0 the same source fails (23 of 63 instructions differ): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 252 bytes (text sprite loop: the target hoists single-use constants out of the glyph loop). Under the default -O2 -G0 the same source fails (23 of 63 instructions differ): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8013792C": {
       "compiler": "2.8.1",
@@ -20089,7 +20089,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 264 bytes (timer dispatch loop: the target hoists the address halves of its tables out of a loop that contains a call). Under the default -O2 -G0 the same source fails (the default emits 64 instructions for 66): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 264 bytes (timer dispatch loop: the target hoists the address halves of its tables out of a loop that contains a call). Under the default -O2 -G0 the same source fails (the default emits 64 instructions for 66): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x80140F5C": {
       "compiler": "2.8.1",
@@ -21651,7 +21651,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 256 bytes (the same routine as bns.098000:8013D180; three-particle spawn loop: the target hoists `addiu s2,sp,0x20` (the rotation vector argument) and the `lui` half of D_800B1D08 out of a loop that contains a call). Under the default -O2 -G0 the same source fails (the default emits 60 instructions for 64): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches all 256 bytes (the same routine as bns.098000:8013D180; three-particle spawn loop: the target hoists `addiu s2,sp,0x20` (the rotation vector argument) and the `lui` half of D_800B1D08 out of a loop that contains a call). Under the default -O2 -G0 the same source fails (the default emits 60 instructions for 64): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8013D5BC": {
       "compiler": "2.8.1",
@@ -22223,7 +22223,7 @@
         "-mhard-float"
       ],
       "assembler": "gas",
-      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (8-slot projectile update loop: the target hoists the address halves of the projectile and actor tables and turns the slot pointer into a giv). Under the default -O2 -G0 the same source fails (the default emits 117 instructions for 119): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold; see docs/build.md (hard-float hoisting)."
+      "evidence": "Native GCC 2.8.1 -O2 -G0 -mhard-float + GNU as matches the whole function (8-slot projectile update loop: the target hoists the address halves of the projectile and actor tables and turns the slot pointer into a giv). Under the default -O2 -G0 the same source fails (the default emits 117 instructions for 119): soft float fixes the FP registers and halves loop.c's invariant-hoisting threshold."
     },
     "0x8013E33C": {
       "compiler": "2.8.1",

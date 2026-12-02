@@ -1,10 +1,10 @@
 // credits.c: the credits (modes 0x1D/0x1E), 0x80136000-0x80137824, Credits_Main_80136000 ..
 // Credits_DrawMesh_801376EC in address order (11 functions). One of the developers' original files, recovered from
 // the link layout: it opens the overlay, at its load address; it runs to the end of the overlay's code, where the
-// data begins (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 2 of its function starts could
+// data begins. Every object starts 16-aligned here, so only 2 of its function starts could
 // begin an object unseen (16-aligned, no padding before them); none of them shows anything either way, so it is one
 // file as far as the layout shows. The file name is ours: no string in the overlay names a source file. It builds in
-// 3 parts (docs/build.md), because no single setting of this build reproduces the whole file: most of it with GCC
+// 3 parts, because no single setting of this build reproduces the whole file: most of it with GCC
 // 2.8.1 -O2 -G0 and gas; Credits_Update_80136730, Credits_UpdateParticles_80136E7C,
 // Credits_UpdateMeshColours_8013748C: GCC 2.8.1 -O2 -G0 -mhard-float with gas; Credits_Main_80136000: GCC 2.8.1 -O2
 // -G0 -mhard-float with maspsx.
@@ -52,7 +52,7 @@ typedef struct {
     s16 scroll;                         // text scroll: the first line is drawn at y 0xF0 - scroll; +1 per frame until
                                         // CREDITS_PHASE_ENDING
     s32 unk4;
-    s32 pictureTimer;                   // frames until the next picture: reloaded 0x26C (docs/credits.md "cross-faded every 0x26C frames"), 0x3C at init, 0x249F00 after the last
+    s32 pictureTimer;                   // frames until the next picture: reloaded 0x26C (the pictures cross-fade every 0x26C frames), 0x3C at init, 0x249F00 after the last
     s32 unkC;
     s32 pictureFade;                    // cross-fade counter: 0x10 when a picture changes, counted down to 0; sets the sprite brightness
     s32 nextPicture;                    // index of the next picture for Credits_LoadPicture_80136494 (0-5), +1 after each; 6 starts the last fade, 7 = done
@@ -76,7 +76,7 @@ typedef struct {
     u16 scroll;                         // text scroll: the first line is drawn at y 0xF0 - scroll; +1 per frame until
                                         // CREDITS_PHASE_ENDING
     s32 unk4;
-    s32 pictureTimer;                   // frames until the next picture: reloaded 0x26C (docs/credits.md "cross-faded every 0x26C frames"), 0x3C at init, 0x249F00 after the last
+    s32 pictureTimer;                   // frames until the next picture: reloaded 0x26C (the pictures cross-fade every 0x26C frames), 0x3C at init, 0x249F00 after the last
     s32 padC;
     s32 pictureFade;                    // cross-fade counter: 0x10 when a picture changes, counted down to 0; sets the sprite brightness
     s32 nextPicture;                    // index of the next picture for Credits_LoadPicture_80136494 (0-5), +1 after each; 6 starts the last fade, 7 = done

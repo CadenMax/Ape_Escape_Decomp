@@ -2,7 +2,7 @@
 // 0x80098410-0x800987BC, Countdown_SetDigit .. Countdown_Draw in address order. One of the developers'
 // original files, recovered from the link layout: nop padding closes the text on both sides (2 words after
 // Collision_ReturnZero, 1 before DashHoop_Update at 0x800987C0); its bss (the banner D_800E0880_countdown)
-// is its own (build/tu-map/main.tsv). The file name is ours, from the Countdown_ prefix; no string names it.
+// is its own. The file name is ours, from the Countdown_ prefix; no string names it.
 #include "ctx.h"
 #include "game.h"
 #include "libgpu.h"

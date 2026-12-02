@@ -3,7 +3,7 @@
 // Effect_DrawStrip in address order. One of the developers' original files, recovered from the link
 // layout: nop padding closes its text on both sides (2 words after RCCar_DrawSignal, 1 before
 // Effect_DrawRing at 0x8006FA70), and its data (D_800B1C20_puffNext ..) and bss (D_800BAE60_puffs ..) start
-// on 16-byte boundaries (build/tu-map/main.tsv).
+// on 16-byte boundaries.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_D_800B1C70_boltStripTex
 #include "ctx.h"

@@ -1,11 +1,11 @@
 // new_gadget.c: the new gadget screen (mode 0x10), 0x80136000-0x801388B4, NewGadget_LookAt_80136000 ..
 // NewGadget_DrawScanlines_8013848C in address order (16 functions). One of the developers' original files,
 // recovered from the link layout: it opens the overlay, at its load address; it runs to the end of the overlay's
-// code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 4 of its
+// code, where the data begins. Every object starts 16-aligned here, so only 4 of its
 // function starts could begin an object unseen (16-aligned, no padding before them); the rodata order ties 3 of
 // them to the functions before it and the other one shows nothing either way, so it is one file as far as the
 // layout shows. The file name is ours: no string in the overlay names a source file. It builds in 3 parts
-// (docs/build.md), because no single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2
+// because no single setting of this build reproduces the whole file: most of it with GCC 2.8.1 -O2
 // -G0 -mhard-float and gas; NewGadget_Main_80136208: GCC 2.8.1 -O2 -G0 with maspsx;
 // NewGadget_CopyVramTile_80137D48: GCC 2.8.1 -O2 -G0 -fno-schedule-insns with gas.
 // These are declared below as this file's shipped code needs them, not from their headers.

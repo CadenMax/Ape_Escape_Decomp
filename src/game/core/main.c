@@ -3,7 +3,7 @@
 // Game_ModeStub04 in address order. One of the developers' original files, recovered from the link layout:
 // nop padding closes the text on both sides (1 word after Cutscene_EndRoomFixup, 1 before Gfx_ResetScreen at
 // 0x8005BF10); its data (the mode table D_800AFB10_modeTable) starts on a 16-byte boundary after 12 bytes of
-// padding (build/tu-map/main.tsv). The file name is ours, from Game_Main; no string names it.
+// padding. The file name is ours, from Game_Main; no string names it.
 #include "ctx.h"
 #include "game.h"
 #include "cd.h"
@@ -24,7 +24,7 @@ extern GameModeEntry D_800AFB10_modeTable[];
 // mode is D_800EC410_game+0x8128 (starts at 0). For each mode, D_800AFB10_modeTable
 // gives { handler, file id }: a file id >= 0 is a KKIIDDZZ overlay, read to the
 // overlay slot 0x80136000 before the handler runs. Handlers set the next mode
-// and return. Full mode list: docs/game-modes.md.
+// and return. The mode list is GAME_MODE_* in include/game.h.
 s32 Game_Main_8005BDE0(void) {
     // never used: reserves its bytes of the frame, which the other locals' stack offsets need; needed for the byte match
     s32 unused[2];

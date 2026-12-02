@@ -1,7 +1,7 @@
 #ifndef SCRIPTCTL_H
 #define SCRIPTCTL_H
 
-// The control block of the scripted screens (docs/script-screens.md): one per overlay,
+// The control block of the scripted screens: one per overlay,
 // D_80139B70_scriptCtl (results, bns.01D800), D_8013B9D8_scriptCtl (briefing,
 // bns.021800) and D_80138CE0_scriptCtl (new gadget, bns.02D000). 0x60 bytes: the
 // next symbol (the five animated models, e.g. D_80139BD0_models / D_80138D40_models)

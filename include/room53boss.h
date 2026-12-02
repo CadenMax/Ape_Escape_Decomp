@@ -4,7 +4,6 @@
 // Specter Land room 0x53 (AMUSEF6): the targeting-screen boss, stage overlay bns.0AB000
 // (boss hook 2, SpecterLand_Room53Boss_Init / _CameraHook / _Update). These types
 // are only valid inside that overlay: every global here is overlay-local BSS.
-// Evidence: docs/specter-land.md ("Room 0x53: the targeting-screen boss").
 
 // Collision shape from Collision_AllocShape_80072280 (the missiles' and the shockwave's hit shapes).
 typedef struct Room53BossShape {

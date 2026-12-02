@@ -10,7 +10,6 @@
 // Several fields are also reached through absolute aliases, which stay as they are:
 // D_800E3958_cdLoadPhase = loadPhase, D_800E3960_cdSeekSector = seekSector, D_800E3974_cdLoadRoom = room,
 // D_800E3994_cdResult = result, D_800E39A4_cdLoadEnd = loadEnd.
-// Evidence: docs/engine.md.
 
 // One entry of a load list (D_800A7200_loadTables, D_800A8290_rooms[n].files):
 // Load_Poll_800116C0 reads file `file` to `dest`, then hands it to

@@ -10,7 +10,7 @@
 // slots it never uses are unkXX (seen in game). Several fields are
 // also reached through absolute aliases, which stay as they are:
 // D_800F5B04_rcCarPosX = posX, D_800F5B10_rcCarMoveX = moveX, D_800F5B18_rcCarMoveZ = moveZ, D_800F5B38_rcCarFloorObj = floorObj,
-// D_800F5B40_rcCarDir = dir, D_800F5B50_rcCarActive = active. Evidence: docs/rc-car.md.
+// D_800F5B40_rcCarDir = dir, D_800F5B50_rcCarActive = active.
 typedef struct RCCar {
     s32 unk00;                  // 0x00 player-header slot, unused by the car: no access while it spawns and drives
                                 //      (seen in game); none in the prototype

@@ -2,7 +2,7 @@
 // of the developers' original files, recovered from the link layout: it starts at 0x80137720, 16-aligned right
 // behind the data of LIBPRESS BUILD (DecDCTvlcBuild's table, 0x80136910-0x80137720), and its code is padded to
 // 0x801379B0, where the next object, the handwritten FmvPlayer_Decompress_801379B0, starts; it has no data of its
-// own (build/tu-map/bns.tsv). The file name is ours. It builds with GCC 2.7.2 -O2 -G8 -mhard-float and gas, pinned (tools/compiler_assignments.json):
+// own. The file name is ours. It builds with GCC 2.7.2 -O2 -G8 -mhard-float and gas, pinned (tools/compiler_assignments.json):
 // 2.7.2 is the only compiler here whose alloca rounds by 14 and probes the new stack word, as the original does.
 #include "ctx.h"
 #include "inline_n.h"

@@ -4,8 +4,8 @@
 // address order. One of the developers' original files, recovered from the link layout: nop padding closes
 // the text on both sides (2 words after DebugMenu_SetupColTest, 2 before EmptyStub at 0x8005E030); its rodata
 // (from D_800A59C0_transitionClearRect), data (the clock flags D_800B02A0_clockRunning ..), small data
-// (D_800B4E20_drawSyncTime) and bss (D_800B9880_vsyncFlip) are its own (build/tu-map/main.tsv). The map rates
-// this row "medium": seven 16-aligned function starts inside it (Gfx_ResetFlip among them, where the name
+// (D_800B4E20_drawSyncTime) and bss (D_800B9880_vsyncFlip) are its own. Less certain:
+// seven 16-aligned function starts inside it (Gfx_ResetFlip among them, where the name
 // family changes) have no data on either side to rule a hidden boundary in or out, so the flip queue may
 // be a file of its own. The file name is ours, from the Game_ prefix; no string names it.
 // These are declared below as this file's shipped code needs them, not from their headers.
@@ -233,7 +233,7 @@ s32 Gfx_InitBuffers_8005D00C(void) {
 // Starts a transition: stores `mode` as the exit reason D_800EC410_game+0x8134 and
 // runs its setup. The in-game loop (Game_InGame_8005BF90) keeps running until
 // the transition completes, then maps the reason to the next game mode.
-// Reasons seen in game or followed through the code (docs/game-modes.md):
+// Reasons seen in game or followed through the code:
 //   1 enter a room, 3 playing, 7 leave to the level select (Time Station pad,
 //   pause QUIT), 0x13 -> 0x14 -> 8 reached the stage exit/goal, 10 death
 //   (takes a life; at 0 lives -> 9, game over), 0xB respawn, 0x18/0x19 stage

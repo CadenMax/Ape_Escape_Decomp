@@ -59,7 +59,7 @@ typedef struct RoomFileHdr {
 // fills the grid part (0x00-0x14) from the room map, Room_Enter_80031B80 the fog
 // and Room_BuildHalfMap_80043918 the half map. Two fields have absolute aliases,
 // which stay as they are: D_800EC084_fogScale = fogScale, D_800EC088_fogStart =
-// fogStart. Evidence: docs/room-models.md.
+// fogStart.
 typedef struct RoomGrid {
     u16 w;                  // 0x00 cells along X (0x200 units each); Collision_Update clamps x to +-(w - 1) << 8
     u16 d;                  // 0x02 cells along Z

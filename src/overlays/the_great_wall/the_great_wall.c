@@ -1,10 +1,10 @@
 // the_great_wall.c: The Great Wall's room code: its enemies, mechanisms and camera hooks, 0x8013D000-0x80141AC0,
 // GreatWall_CameraArcHook_8013D000 .. Mechanism_Room28StepPlatformUpdate_80141874 in address order (64 functions).
 // One of the developers' original files, recovered from the link layout: it opens the overlay, at its load address; it
-// runs to the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned
+// runs to the end of the overlay's code, where the data begins. Every object starts 16-aligned
 // here, so only 16 of its function starts could begin an object unseen (16-aligned, no padding before them); none
 // of them shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string
-// in the overlay names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
+// in the overlay names a source file. It builds in 2 parts, because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 and gas; Mechanism_ShuttleUpdate_8013EDD0: GCC 2.8.1
 // -O2 -G0 with maspsx.
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.

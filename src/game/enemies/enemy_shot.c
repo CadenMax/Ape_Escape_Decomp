@@ -3,8 +3,7 @@
 // 0x80059300-0x8005AB14, EnemyShots_Init .. EnemyShots_Update in address order. One of the developers'
 // original files, recovered from the link layout: nop padding closes the text on both sides (2 words
 // after Zako_DebugDrawBox, 3 before Boss_RoomId at 0x8005AB20); its rodata (jump tables from
-// jtbl_800A53F0), data (D_800AF8E0_missileLaunchProfiles) and bss (D_800B8DF0_enemyShots) are its own
-// (build/tu-map/main.tsv).
+// jtbl_800A53F0), data (D_800AF8E0_missileLaunchProfiles) and bss (D_800B8DF0_enemyShots) are its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_RotTransPers
 #include "ctx.h"

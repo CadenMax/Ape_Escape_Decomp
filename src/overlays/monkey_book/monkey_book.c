@@ -1,7 +1,7 @@
 // monkey_book.c: the Monkey Book (mode 0x1C), 0x80136000-0x80138E80, MonkeyBook_DrawText_80136000 ..
 // MonkeyBook_UploadPortrait_80138D7C in address order (25 functions). One of the developers' original files,
 // recovered from the link layout: it opens the overlay, at its load address; it runs to the end of the overlay's
-// code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 6 of its
+// code, where the data begins. Every object starts 16-aligned here, so only 6 of its
 // function starts could begin an object unseen (16-aligned, no padding before them); the rodata order ties 4 of
 // them to the functions before it and the other 2 show nothing either way, so it is one file as far as the layout
 // shows. The file name is ours: no string in the overlay names a source file. One setting builds the whole file: GCC

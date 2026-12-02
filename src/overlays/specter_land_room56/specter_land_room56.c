@@ -1,11 +1,11 @@
 // specter_land_room56.c: the final boss (Specter Land room 0x56), 0x8013D000-0x80143C48,
 // SpecterLand_Room56Boss_BindPartModel_8013D000 .. SpecterLand_Room56Boss_CameraHook_80143854 in address order (60
 // functions). One of the developers' original files, recovered from the link layout: it opens the overlay, at its
-// load address; it runs to the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object
+// load address; it runs to the end of the overlay's code, where the data begins. Every object
 // starts 16-aligned here, so only 13 of its function starts could begin an object unseen (16-aligned, no padding
 // before them); the rodata order ties 7 of them to the functions before it and the other 6 show nothing either way,
 // so it is one file as far as the layout shows. The file name is ours: no string in the overlay names a source file.
-// It builds in 3 parts (docs/build.md), because no single setting of this build reproduces the whole file: most of
+// It builds in 3 parts, because no single setting of this build reproduces the whole file: most of
 // it with GCC 2.8.1 -O2 -G0 and gas; SpecterLand_Room56Boss_Init_8013DAE8,
 // SpecterLand_Room56Boss_UpdateChargeSparks_8013E22C, SpecterLand_Room56Boss_FireBeam_8013E81C,
 // SpecterLand_Room56Boss_UpdateBeams_8013E8D4, SpecterLand_Room56Boss_UpdateMortars_8013F198,

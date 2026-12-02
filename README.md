@@ -142,3 +142,11 @@ plays the build, and <kbd>F5</kbd> starts the source debugger ([docs/debugging.m
 | [Repository layout](docs/layout.md) | What lives where |
 | [Glossary](docs/glossary.md) | Every name prefix and word, what it means and where it comes from |
 | [Tools](docs/tools.md) | The scripts in `tools/` and what each one does |
+
+## Public release (maintainers)
+
+The public repository is a clean export, not this tree: `python3 tools/release_export.py OUTDIR` copies the source,
+`include/`, `.vscode/` and only the tools a user's build, run and debug touch, with `tools/release/README.md` as its
+README, a build-only `tools/ape.py` (`tools/release/slim_ape.py`, checked against the full one on every export) and
+`build.sh` without its `# >>> maintainers only` blocks. `docs/`, `experiments/` and the research tools stay here.
+`python3 tools/release_check.py OUTDIR` must then exit 0: it fails on any pointer at material that does not ship.

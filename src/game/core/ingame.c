@@ -4,8 +4,8 @@
 // 0x8005BF10-0x8005CD68, Gfx_ResetScreen .. DebugMenu_SetupColTest in address order. One of the developers'
 // original files, recovered from the link layout: nop padding closes the text on both sides (1 word after
 // Game_ModeStub04, 2 before Game_InitSystem at 0x8005CD70); its rodata (D_800A5820_resetClearRect ..) and
-// data (from D_800AFC40_strDemo, after 8 bytes of padding, through the menu tables) are its own
-// (build/tu-map/main.tsv). The file name is ours, from Game_InGame; no string names it. One setting builds
+// data (from D_800AFC40_strDemo, after 8 bytes of padding, through the menu tables) are its own.
+// The file name is ours, from Game_InGame; no string names it. One setting builds
 // the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with MASPSX
 // (Gfx_ResetScreen needs MASPSX; tools/compiler_assignments.json).
 // These are declared below as this file's shipped code needs them, not from their headers.
@@ -491,7 +491,7 @@ void DebugMenu_SetupSound_8005CA54(void) {
 // Resets Spike's movement tuning D_800EC0D0_kakeruParams to its defaults
 // (gravt 173, jump1 -1650, ... toblt 2650). It is the callback of the "VRSN."
 // item in the developer menu's KAKERU window; the field names are that window's
-// labels (see docs/debug-menus.md).
+// labels.
 s32 Kakeru_DefaultParams_8005CAA4(void) {
     D_800EC0D0_kakeruParams.gravt = 0xAD;
     D_800EC0D0_kakeruParams.jump1 = -0x672;

@@ -1,7 +1,7 @@
 // tranquil_temple.c: Tranquil Temple's room code: its enemies and mechanisms, 0x8013D000-0x8013F670,
 // ZakoAI_Type54_CheckHit_8013D000 .. Mechanism_AndGateUpdate_8013F5D4 in address order (33 functions). One of the
 // developers' original files, recovered from the link layout: it opens the overlay, at its load address; it runs to
-// the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned here,
+// the end of the overlay's code, where the data begins. Every object starts 16-aligned here,
 // so only 8 of its function starts could begin an object unseen (16-aligned, no padding before them); none of them
 // shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the
 // overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned

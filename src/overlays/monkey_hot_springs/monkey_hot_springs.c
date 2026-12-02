@@ -1,7 +1,7 @@
 // monkey_hot_springs.c: Monkey Hot Springs' room code: its enemies and mechanisms, 0x8013D000-0x80141008,
 // ZakoAI_Type09_HitEffect_8013D000 .. Mechanism_RandomSEUpdate_80140F94 in address order (57 functions). One of
 // the developers' original files, recovered from the link layout: it opens the overlay, at its load address; it runs
-// to the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned
+// to the end of the overlay's code, where the data begins. Every object starts 16-aligned
 // here, so only 8 of its function starts could begin an object unseen (16-aligned, no padding before them); the
 // rodata order ties 2 of them to the functions before it and the other 6 show nothing either way, so it is one file
 // as far as the layout shows. The file name is ours: no string in the overlay names a source file. One setting

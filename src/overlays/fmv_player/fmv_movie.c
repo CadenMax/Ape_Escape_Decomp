@@ -2,8 +2,8 @@
 // in address order (9 functions). One of the developers' original files, recovered from the link layout: it starts at
 // 0x801385B0, 16-aligned right behind the data of the object before it (the VLC table 0x80137AB0-0x801385B0), and its
 // own data (the clear rectangle, "\\STR\\SAMPLE.IKI;1", the sample's messages, the load list and the buffer pointers,
-// 0x80138EA0-0x80138F80) closes it at the overlay's end; this linker puts each object's data right behind its code
-// (build/tu-map/bns.tsv). It is Sony's movie sample, Psy-Q cd/MOVIE/TUTO0.C ("Movie Sample Program", Run-time Library
+// 0x80138EA0-0x80138F80) closes it at the overlay's end; this linker puts each object's data right behind its code.
+// It is Sony's movie sample, Psy-Q cd/MOVIE/TUTO0.C ("Movie Sample Program", Run-time Library
 // 4.4), adapted: the same functions in the same order (main replaced by the mode handler), the same messages ("file
 // not found\n", "time out in strNext()", "time out in strNext() %d\n", "time out in decoding !\n"), its DECENV and
 // timeouts (MOVIE_WAIT 2000, WAIT_TIME 0x800000), RGB24 decoding; so the functions keep the sample's names. The

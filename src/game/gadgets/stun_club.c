@@ -2,7 +2,7 @@
 // feed the trail), 0x8009A8E0-0x8009AE38, StunClub_Update, Unused_StunClubUpdate_8009AB08 and StunClub_DrawModel. One
 // of the developers' original files, recovered from the link layout: nop padding closes the text on
 // both sides (1 word after Radar_DrawGadgetModel, 2 before Slingshot_UpdateGadget at 0x8009AE40); no
-// data of its own (build/tu-map/main.tsv).
+// data of its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_RotTransSV
 #include "ctx.h"

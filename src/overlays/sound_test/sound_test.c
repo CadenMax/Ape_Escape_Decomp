@@ -1,9 +1,9 @@
 // sound_test.c: the Sound Test (mode 5), 0x80136000-0x80136A74, SoundTest_Main_80136000 ..
 // SoundTest_SightTest_8013684C in address order (5 functions). One of the developers' original files, recovered
 // from the link layout: it opens the overlay, at its load address; it runs to the end of the overlay's code, where
-// the data begins (build/tu-map/bns.tsv). None of its other function starts is 16-aligned, and every object starts
+// the data begins. None of its other function starts is 16-aligned, and every object starts
 // 16-aligned here, so nothing inside can begin another object. The file name is ours: no string in the overlay names
-// a source file. It builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole
+// a source file. It builds in 2 parts, because no single setting of this build reproduces the whole
 // file: most of it with GCC 2.8.1 -O2 -G0 and gas; SoundTest_Main_80136000: GCC 2.8.1 -O2 -G0 -mhard-float with
 // maspsx.
 #include "ctx.h"
@@ -98,8 +98,8 @@ s32 D_80136FE4_sightSeV;
 char D_80136B18_strSightTest[] = "`4Sight Test\n";
 char D_80136B28_strBgmMute[] = "R1 bgm Mute on/off\n";
 
-// Sound Test debug menu (KKIIDDZZ.BNS overlay 0x00B800); see
-// docs/sound-test.md. Clears the screen (ResetGraph / ClearImage / DrawSync),
+// Sound Test debug menu (KKIIDDZZ.BNS overlay 0x00B800).
+// Clears the screen (ResetGraph / ClearImage / DrawSync),
 // runs SoundTest_Update each frame until it returns < 0, then sets the next
 // game mode D_800EC410_game+0x8128 to 3.
 s32 SoundTest_Main_80136000(void) {

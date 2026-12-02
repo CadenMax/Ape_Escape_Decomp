@@ -16,8 +16,7 @@
 # and release assets by the SHA-256 below, the maspsx clone by its commit, the
 # Python packages by tools/requirements-*.txt (uv --require-hashes), the PsyQ
 # image by its manifest digest, layer digest and the compiler's own hashes.
-# A mismatch stops the install and names the file. docs/preservation.md lists
-# every one with where else to find it if its source disappears.
+# A mismatch stops the install and names the file.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APE_TOOLS="${APE_TOOLS:-$HOME/ape-tools}"
@@ -37,7 +36,7 @@ PSYQ41_MANIFEST=sha256:3c6fa6abbe8f47ef669875e97da1a6bcfd76f2a4beb2d96b8e5f49d1d
 PSYQ41_SHA1=866836bdfd1752ccbd07405ebaa904fc92ebc0c1
 PSYQ41_SHA256=17b0d9dc6a80b2aaec90f912bb442321ec8bc5cecaf7071f5bd187e1d6525d49
 
-# SHA-256 of every file this script downloads (docs/preservation.md has the same list)
+# SHA-256 of every file this script downloads
 sha256_of() {
     case "$1" in
         gcc-2.8.1-psx-macos.tar.gz)        echo bab0c6ea1f394573d5aabbdd7b37e36aceeb83c522141d946a87a9f58c199ea0 ;;
@@ -71,7 +70,7 @@ print(h.hexdigest())' "$1")"
         echo "       expected SHA-256 $2" >&2
         echo "       got      SHA-256 $have" >&2
         echo "       the file was deleted; a rerun downloads it again. If it still differs, the" >&2
-        echo "       source changed: see docs/preservation.md for other places to get it." >&2
+        echo "       source changed: get the same file elsewhere (the name and hash above identify it)." >&2
         rm -f "$1"
         exit 1
     fi
@@ -90,12 +89,15 @@ fetch() {
 
 # the host tools the source builds below need; say which is missing up front,
 # since a failing configure only writes its reason to a log
+# (xz only on Linux: GNU tar runs it for .tar.xz, macOS's bsdtar decompresses them itself)
 missing=""
-for t in git curl python3 make cc c++ m4 xz tar perl; do
+host_tools="git curl python3 make cc c++ m4 tar perl"
+[ "$(uname -s)" = Darwin ] || host_tools="$host_tools xz"
+for t in $host_tools; do
     command -v "$t" >/dev/null 2>&1 || missing="$missing $t"
 done
 if [ -n "$missing" ]; then
-    echo "error: missing host tools:$missing (see the README's 'Install the basics')" >&2
+    echo "error: missing host tools:$missing (the README lists what to install)" >&2
     exit 1
 fi
 # decompals/old-gcc ships the old compilers for macOS and, on Linux, as static

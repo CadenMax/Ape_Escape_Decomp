@@ -1,10 +1,10 @@
 // tv_tower_rooms3f_43.c: TV Tower rooms 0x3F-0x43: their enemies, mechanisms and the tank, 0x8013D000-0x801440C4,
 // Mechanism_TVTowerCountEventInit_8013D000 .. TVTower_BoatIdle_80143F38 in address order (93 functions). One of the
 // developers' original files, recovered from the link layout: it opens the overlay, at its load address; it runs to
-// the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned here,
+// the end of the overlay's code, where the data begins. Every object starts 16-aligned here,
 // so only 27 of its function starts could begin an object unseen (16-aligned, no padding before them); none of them
 // shows anything either way, so it is one file as far as the layout shows. The file name is ours: no string in the
-// overlay names a source file. It builds in 2 parts (docs/build.md), because no single setting of this build
+// overlay names a source file. It builds in 2 parts, because no single setting of this build
 // reproduces the whole file: most of it with GCC 2.8.1 -O2 -G0 -mhard-float and gas; TVTower_TankCamBoard_8013F000:
 // GCC 2.8.1 -O2 -G0 with maspsx.
 // These are declared below as this file's shipped code needs them, not from their headers.

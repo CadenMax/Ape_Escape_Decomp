@@ -3,7 +3,7 @@
 // Gadget_StopSounds .. Gadget_SetShown in address order. One of the developers' original files,
 // recovered from the link layout: nop padding closes the text on both sides (3 words after
 // Transition_SwapAndWipe, 3 before Target_Clear at 0x8007CDC0) and its rodata starts on a padded
-// 16-byte boundary at D_800A5FD0 (build/tu-map/main.tsv).
+// 16-byte boundary at D_800A5FD0.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Camera_CallVehicleHook_8004B5B0
 #define DECLARES_Light_SetMode_80015D78

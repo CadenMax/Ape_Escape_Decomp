@@ -3,8 +3,8 @@
 // with the CD read of the message text, and the per-frame animate and draw), 0x80071600-0x80071D7C,
 // MessageObj_ClearAll .. MessageObj_DrawAll in address order. One of the developers' original files,
 // recovered from the link layout: nop padding closes the text on both sides (3 words after
-// Effect_UpdateDebris, 1 before Ground_CountQuery at 0x80071D80); its bss (D_800BBD10_messageObjs) is its own
-// (build/tu-map/main.tsv). The file name is ours, from the MessageObj_ prefix; no string names it. One
+// Effect_UpdateDebris, 1 before Ground_CountQuery at 0x80071D80); its bss (D_800BBD10_messageObjs) is its own.
+// The file name is ours, from the MessageObj_ prefix; no string names it. One
 // setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with GNU as
 // (tools/compiler_assignments.json).
 // These functions are declared below with the call types this file's shipped code needs, not from their headers.

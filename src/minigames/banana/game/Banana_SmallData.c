@@ -1,6 +1,6 @@
 // Small data the game's code reaches through lui/%lo instead of $gp: every file that uses these objects sees them
 // without a size, so the original defined them in a file that does not use them. This file holds only their
-// definitions (a data-only unit, docs/build.md).
+// definitions (a data-only unit).
 
 #include "ctx.h"
 #include "banana.h"

@@ -4,7 +4,7 @@
 // Slingshot_DrawLockOnRing in address order. One of the developers' original files, recovered from
 // the link layout: nop padding closes the text on both sides (1 word after Projectiles_Move, 1 before
 // Sound_Init at 0x80086110), and its data is its own: rodata jtbl_800A62C0, data D_800B2A20_guidedShotAngles (the next
-// file's starts on a padded 16-byte boundary at D_800B2A70_roomSoundLoops) and bss D_800BF3C0_playerShots (build/tu-map/main.tsv).
+// file's starts on a padded 16-byte boundary at D_800B2A70_roomSoundLoops) and bss D_800BF3C0_playerShots.
 #include "ctx.h"
 #include "game.h"
 #include "player.h"

@@ -1,8 +1,8 @@
 // libcd.h: Sony's Psy-Q libcd types (the CD position, file record, ADPCM filter, attenuator, the STR sector header and
 // the callback type) and its command, mode, status and interrupt constants, under the SDK's own names.
 // The names, field names, layouts and values are copied from Psy-Q's LIBCD.H (~/ape-tools/psyq/v45/INCLUDE, the SDK
-// release whose objects the game links; v40-v47 agree on every type here), so they are SDK evidence
-// (docs/glossary.md). As in libgpu.h, only the member types are spelled with ctx.h's names: Sony's u_long / u_char /
+// release whose objects the game links; v40-v47 agree on every type here), so they are SDK evidence.
+// As in libgpu.h, only the member types are spelled with ctx.h's names: Sony's u_long / u_char /
 // u_short are u32 / u8 / u16 here (same sizes and signedness), so the header needs nothing beyond ctx.h.
 // The game's own CD structures (the command ring, the read requests, the HED file table) are in cd.h; MINI3's copy of
 // the library's CdRead state is mini3_libcd.h.
@@ -134,7 +134,7 @@ typedef struct {
 // LIBCD.H declares them the same way), for the ones the game calls. Sony's long / u_long / u_short / u_char /
 // short are spelled s32 / u32 / u16 / u8 / s16 (same sizes and signedness). A file whose shipped code calls
 // one with another type declares it itself, and its prototype here is wrapped in #ifndef DECLARES_<name>
-// (docs/tools.md, check-c).
+// (tools/ape.py check-c enforces this).
 void StSetRing(u32 *ring_addr, u32 ring_size);
 void StUnSetRing(void);
 void StSetStream(u32 mode, u32 start_frame, u32 end_frame, void (*func1)(), void (*func2)());

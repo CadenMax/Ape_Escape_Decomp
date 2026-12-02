@@ -5,7 +5,7 @@
 // bns.092800 (boss hook 4, SpecterLand_Room46Boss_Init / _Camera / _Update).
 // It fires missile volleys and homing seekers and charges into the wall.
 // These types are only valid inside that overlay: every global here is
-// overlay-local BSS. Evidence: docs/specter-land.md ("Room 0x46").
+// overlay-local BSS.
 
 // {first, last} frame of one animation; SpecterLand_BindModel_8013D440 points
 // an object's anim table at an array of these.
@@ -88,7 +88,7 @@ typedef struct Room46BossWeakPoint {
 // D_80141890_farTimer (farTimer).
 typedef struct Room46BossCtl {
     u8 dormant;             // 0x00 1 from Init until the room mechanism calls StartFight; the camera hook is off meanwhile
-    u8 state;               // 0x01 docs/specter-land.md "States" (SetState)
+    u8 state;               // 0x01 ROOM46_BOSS_STATE_* (SetState)
     u16 pushTime;           // 0x02 frames of Spike's push-back left (0x14, PushSpike)
     s16 pushX;              // 0x04 push-back step written to Spike's moveX, * 7 / 8 per frame
     s16 pushY;              // 0x06 0

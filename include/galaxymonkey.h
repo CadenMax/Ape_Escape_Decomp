@@ -13,7 +13,6 @@
 // D_8013FCAC_pl1Level = pl[1].level, D_8013FCD8_scorePopups = text.popups,
 // D_8013FD36_powerUp0Kind = powerUps[0].kind, D_8013FD74_howToPointerState = howToPointer.state,
 // D_8013FDD4_ship0PosX / D_8013FE48_ship1PosX = ships[0] / ships[1] posX.
-// Evidence: docs/galaxy-monkey.md.
 
 // One entry of a model's animation range table (GalaxyBody.ranges): the
 // frames of animation `anim`. The update functions wrap animFrame from end to start.

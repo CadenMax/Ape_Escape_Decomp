@@ -61,12 +61,14 @@ if [ "${1:-}" = "all" ]; then
             failed=$((failed + 1))
         fi
     done
+    # >>> maintainers only (tools/release/ strips this block from the public build.sh)
     # the progress grid and the naming ledger need the maintainers' evidence tree
     if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ] && [ -d experiments/runtime ]; then
         python3 tools/ape.py progress
         if command -v clang >/dev/null; then python3 tools/ape.py field-uses; fi
         python3 tools/ape.py verified
     fi
+    # <<< maintainers only
     [ "$failed" -eq 0 ] || { echo "$failed image(s) did not match" >&2; exit 1; }
     if command -v clang >/dev/null; then python3 tools/ape.py check-data --all-images; fi
     echo "every image is byte-identical"
@@ -75,9 +77,8 @@ fi
 
 # --- which image ($APE_IMAGE reaches every ape.py subcommand) ---
 # The positional arg wins, but an inherited $APE_IMAGE is honoured when it is
-# absent: this export used to clobber the caller's $APE_IMAGE with "main", so
-# `APE_IMAGE=mini3 <anything that shells out to build.sh>` silently built the
-# main EXE (the removed AI batch workflow's per-round baseline did exactly that).
+# absent, so `APE_IMAGE=mini3 <anything that shells out to build.sh>` builds
+# MINI3 rather than the main EXE.
 IMAGE="${1:-${APE_IMAGE:-main}}"
 export APE_IMAGE="$IMAGE"
 eval "$(python3 tools/ape.py image-vars "$IMAGE")"   # ORIG_FILE, ENTRY, SRC_DIR
@@ -142,8 +143,8 @@ rm -rf "$OUT/gen" "$OUT/obj"
 mkdir -p "$OUT/gen" "$OUT/obj"
 
 # 1. C -> asm, one cc1 run + assembler pipeline per unit. A unit is usually one
-# function (<Name>_<ADDR>.c) but may define several (a multi-function file,
-# docs/build.md), and gen-link places each function at the address in its own
+# function (<Name>_<ADDR>.c) but may define several (a multi-function file),
+# and gen-link places each function at the address in its own
 # name. A file whose functions need different configs is compiled once per
 # config (ape.py units writes the parts, <stem>.v1.c ..., to $OUT/gen). Unit
 # basenames are unique per image (cc-config refuses a duplicate), so the flat
@@ -231,10 +232,9 @@ while read -r base src srcdir <&3; do
         $APE expand-macros ${gas_g[@]+"${gas_g[@]}"} < "$OUT/gen/$base.cc1.s" > "$OUT/gen/$base.mas.s"
     elif [ "$assembler" = "maspsx" ]; then
         # `< /dev/null` is load-bearing: maspsx reads stdin, so with a stdin it
-        # cannot see the end of (build.sh spawned as a subprocess, as the
-        # removed AI batch workflow ran it) it blocks forever on the first 2.7.2
-        # unit. A merge verification sat there for 40 minutes on func_80012358
-        # before anyone looked; interactively stdin is already at EOF.
+        # cannot see the end of (build.sh spawned as a subprocess by another
+        # program) it blocks forever on the first 2.7.2 unit; interactively
+        # stdin is already at EOF.
         # a gp unit needs its small-data macros left for the assembler's -G8;
         # maspsx otherwise expands them as if -G0 (see cc-config's "gp" camp)
         maspsx_g=(); [ "$asflags" = "-G8" ] && maspsx_g=(--dont-force-G0)
@@ -300,12 +300,14 @@ if command -v clang >/dev/null && [ "$APE_DEBUG" != "1" ]; then
     $APE check-data
 fi
 
+# >>> maintainers only (tools/release/ strips this block from the public build.sh)
 # 6. refresh the README progress grid -- main checkout only: worktrees commit
 # with `git add -A`, and per-branch grid deltas would collide on merge; and
-# only where the evidence tree (experiments/runtime) exists, so a release clone skips it
+# only where the evidence tree (experiments/runtime) exists
 if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ] && [ -d experiments/runtime ] && [ "$APE_DEBUG" != "1" ] \
         && [ "${APE_SKIP_PROGRESS:-}" != "1" ]; then
     $APE progress
     if command -v clang >/dev/null; then $APE field-uses; fi
     $APE verified
 fi
+# <<< maintainers only

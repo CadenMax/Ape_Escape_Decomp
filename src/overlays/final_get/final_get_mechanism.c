@@ -3,7 +3,7 @@
 // developers' original files, recovered from the link layout: it starts at 0x80142B40, right behind final_get.c's
 // data block (0x80141C50-0x80142B40), so it begins a new object; 0x80142B54 is not 16-aligned, so it continues it;
 // its object's data (the switch table at 0x80142CD0 and the handler table at 0x80142CF0) follows, and this linker
-// puts each object's data right behind its code (build/tu-map/bns.tsv). The file name is ours: no string in the overlay names a source
+// puts each object's data right behind its code. The file name is ours: no string in the overlay names a source
 // file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 #include "ctx.h"
 #include "game.h"

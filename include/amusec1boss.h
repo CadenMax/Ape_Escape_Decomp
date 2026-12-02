@@ -4,7 +4,6 @@
 // Specter Land room 0x47 (AMUSEC1): the type 0x56 -> 0x39 fight, stage overlay bns.098000
 // (ZAKO handlers only: ZakoAI_Type56_Update_8013EE4C, ZakoAI_Type39_Update_8013F7A8).
 // These types are only valid inside that overlay: every global here is overlay-local BSS.
-// Evidence: docs/specter-land.md ("Room 0x47: types 0x56 -> 0x39").
 
 // {first, last} frame of one animation; a satellite's anims points at an array
 // of these (Zako_GetAnimTable_800520C8).

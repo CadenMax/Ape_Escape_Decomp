@@ -3,7 +3,7 @@
 // One of the developers' original files, recovered from the link layout: it starts right after the data of the
 // object before it (0x8013DB2C-0x8013DD50): this linker places each object's rodata, data and bss right behind its
 // code, as Sony's LIBMCX objects in bns.00E000 show, so data between two runs of code ends an object; it runs to
-// the end of the overlay's code, where the data begins (build/tu-map/bns.tsv). Every object starts 16-aligned here,
+// the end of the overlay's code, where the data begins. Every object starts 16-aligned here,
 // so only 1 of its function starts could begin an object unseen (16-aligned, no padding before it); it shows
 // nothing either way, so it is one file as far as the layout shows. The file name is ours: no string in the overlay
 // names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.

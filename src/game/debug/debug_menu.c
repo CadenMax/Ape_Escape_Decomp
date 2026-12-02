@@ -6,7 +6,7 @@
 // on a 16-byte boundary by chance) and comes from the data: its rodata (the format strings from
 // D_800A6194_strFmtColour3SNl) ends in 8 bytes of padding before the pause file's 16-aligned jump table
 // jtbl_800A61B0, and its data (D_800B22B0_linkedWindowItems) ends in 72 bytes of padding before the pause
-// file's 16-aligned D_800B2300_cheatCodes (build/tu-map/main.tsv rates the row "medium" for that reason). The
+// file's 16-aligned D_800B2300_cheatCodes (a less certain end). The
 // file name is ours, from the DebugMenu_ prefix; no string names it. One setting builds the whole file: GCC
 // 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting pin) with GNU as (tools/compiler_assignments.json).
 #include "ctx.h"
@@ -262,7 +262,7 @@ s32 DebugMenu_AddWindow_8007D338(MenuWindowDef *def) {
     return D_800BF020_debugWindowCount - 1;
 }
 
-// Developer value-editor menu (docs/debug-menus.md). Called on every non-exit frame
+// Developer value-editor menu. Called on every non-exit frame
 // (transitionReq != 6) by Game_InGame; does nothing unless windows were opened
 // (D_800BF020_debugWindowCount). Then it runs its own loop until Cross or Select,
 // a transition 7 request, or a confirm on a row with no action:

@@ -4,7 +4,6 @@
 // TV Tower room 0x44 (BUILDC2): the flying boss, stage overlay bns.08A800
 // (boss hook 1, TVTower_Boss_Init / _Camera / _Update). These types are
 // only valid inside that overlay: every global here is overlay-local BSS.
-// Evidence: docs/tv-tower.md ("The boss").
 
 // {first, last} frame of one animation; TVTower_BindActorModel_8013D1F0
 // points an actor's anim table at an array of these.
@@ -46,7 +45,7 @@ typedef struct TVBossActor {
     SVECTOR dir;            // 0x60 facing ((0x1000, 0, 0) at Init); .vy = sin(pitch)
     u8 pad68[8];            // 0x68 no access in retail or the prototype
     u8 unk70;               // 0x70 never read or stored by name: the word test (word & 0xFF00FF00) != 0x900 (state 9 with turning 0 skips the turn) masks this byte out
-    u8 state;               // 0x71 TVBOSS_STATE_*; docs/tv-tower.md "States" (0 landed ... 23 exploding)
+    u8 state;               // 0x71 TVBOSS_STATE_* (0 landed ... 23 exploding)
     u8 divePoint;           // 0x72 index into D_80143AC4_divePoints picked for the dive (state 9 -> 10)
     u8 turning;             // 0x73 1 while still turning toward lookAt; cleared once dir is within 2 * turnRate of it
     TVBossAnimRange *anims; // 0x74 anim table written by BindActorModel

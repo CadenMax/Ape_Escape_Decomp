@@ -9,7 +9,7 @@
 // ones, Ski_CollideRacers_801167E8 bumps them apart and
 // Ski_CompareRacers_80101F3C ranks them. Every 32-bit slot below 0x20 and at
 // 0x38/0x3C is an s32, every other slot up to 0x74 16 bits (s16, u16 for flags and gateDist) (from the load and
-// store widths in Ski_UpdateRacer_80112690). Evidence: docs/ski.md.
+// store widths in Ski_UpdateRacer_80112690).
 
 // A racer's loop-sound source, 0x1C bytes: its distance and pan from the camera and its two loop voices (D_80141D80_loopSounds, counted by
 // D_801403AC_loopSoundCount). Each racer points at one or two of them

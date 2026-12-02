@@ -7,7 +7,7 @@
 // Mem_GetBufBelowBumpPtrVar at 0x8008C0E0); its rodata (jump tables from jtbl_800A6390) starts on a 16-byte
 // boundary after 8 bytes of padding and ends in 8 bytes of padding before 0x800A6420, and its data
 // (D_800B3400_roomObjScratch, the handler table D_800B3404_roomObjHandlers ..) starts on a 16-byte boundary
-// after 8 bytes of padding (build/tu-map/main.tsv). The map rates this row "medium": six 16-aligned function
+// after 8 bytes of padding. Less certain: six 16-aligned function
 // starts inside it (RoomObjKind03_Orbit, RoomObjKind06_Turntable and RoomObjKind09_AreaPush among them, where
 // the name family changes) have no data on either side to rule a hidden boundary in or out. The file name is
 // ours, from the RoomObj prefix; no string names it. It builds in two parts: RoomObjs_Update needs

@@ -2,8 +2,7 @@
 // switch, lock-on, its model, fork and pouch points and the band; the Propeller: its looped sounds and
 // model), 0x8009AE40-0x8009B488, Slingshot_UpdateGadget and Propeller_Update. One of the developers'
 // original files, recovered from the link layout: nop padding closes the text on both sides (2 words
-// after StunClub_DrawModel, 2 before Vehicle_RequestBoard at 0x8009B490); no data of its own
-// (build/tu-map/main.tsv).
+// after StunClub_DrawModel, 2 before Vehicle_RequestBoard at 0x8009B490); no data of its own.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_D_800F49D0_gadgetPoseMat
 #include "ctx.h"

@@ -13,7 +13,7 @@ struct Monkey;
 // reached through absolute aliases, which stay as they are:
 // D_800F4E72_hudChipPending = chipPending, D_800F4E84_hudLastDamage = lastDamage, D_800F4E88_hudOxygen = oxygen,
 // D_800F4E8E_playerBlink = playerBlink,
-// D_800F4E90_hudPanelFlags = flags. Evidence: docs/hud.md.
+// D_800F4E90_hudPanelFlags = flags.
 
 // flags bits
 #define HUD_CHIPS 0x01    // Game.energyChips counter (Hud_DrawChipCounter_80095A04)
@@ -141,8 +141,8 @@ extern s16 D_800F4E88_hudOxygen;
 extern s32 D_800F4E90_hudPanelFlags;
 #endif
 
-// Pause menu states (PauseState.state in pause.c, Pause_Open_8007F5CC's argument), seen in game after each press
-// (docs/pause-menu.md). 0 from the code: Pause_Update_80082268 runs nothing while 0 and Pause_Run's
+// Pause menu states (PauseState.state in pause.c, Pause_Open_8007F5CC's argument), seen in game after each press.
+// 0 from the code: Pause_Update_80082268 runs nothing while 0 and Pause_Run's
 // loop ends when the state returns to 0.
 #define PAUSE_STATE_CLOSED 0
 #define PAUSE_STATE_RING_OPENING 1  // the ring spinning in
@@ -163,7 +163,7 @@ extern s32 D_800F4E90_hudPanelFlags;
 #define PAUSE_LAYOUT_OPTIONS 5
 
 // Pause_Update_80082268's results that ingame.c acts on (from the code, and the QUIT screen was seen in game): QUIT ->
-// Yes returns 3 (-> TRANSITION_LEVEL_SELECT) and Retry returns 2 (-> TRANSITION_RETRY); docs/pause-menu.md.
+// Yes returns 3 (-> TRANSITION_LEVEL_SELECT) and Retry returns 2 (-> TRANSITION_RETRY).
 #define PAUSE_RESULT_RETRY 2
 #define PAUSE_RESULT_QUIT 3
 

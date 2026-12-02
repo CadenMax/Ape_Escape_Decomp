@@ -2,10 +2,10 @@
 // scenes of mode 0x1A and the in-stage scenes, 0x80136000-0x80137B3C, Cutscene_StreamInit_80136000 ..
 // Cutscene_ClearScreens_80137AC4 in address order (18 functions). One of the developers' original files, recovered
 // from the link layout: it opens the overlay, at its load address; 1 nop word pad it out to a 16-byte boundary,
-// ending the object (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 4 of its function starts
+// ending the object. Every object starts 16-aligned here, so only 4 of its function starts
 // could begin an object unseen (16-aligned, no padding before them); none of them shows anything either way, so it
 // is one file as far as the layout shows. The file name is ours: no string in the overlay names a source file. It
-// builds in 2 parts (docs/build.md), because no single setting of this build reproduces the whole file: most of it
+// builds in 2 parts, because no single setting of this build reproduces the whole file: most of it
 // with GCC 2.8.1 -O2 -G0 -mhard-float and gas; Cutscene_EndScene_80136A38: GCC 2.8.1 -O2 -G0 with maspsx.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_StFreeRing

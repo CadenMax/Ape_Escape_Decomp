@@ -1,7 +1,7 @@
 // cutscene_split.c: the split-screen command, 0x8013A020-0x8013A4CC, Cutscene_CmdSetSplitSpeed_8013A020 ..
 // Cutscene_CmdSplitScreen_8013A038 in address order (2 functions). One of the developers' original files, recovered
 // from the link layout: 1 nop word of padding after Cutscene_PrimListSpan_80139FEC end the object before it; 1 nop
-// word pad it out to a 16-byte boundary, ending the object (build/tu-map/bns.tsv). None of its other function
+// word pad it out to a 16-byte boundary, ending the object. None of its other function
 // starts is 16-aligned, and every object starts 16-aligned here, so nothing inside can begin another object. The
 // file name is ours: no string in the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2
 // -G0 with gas.

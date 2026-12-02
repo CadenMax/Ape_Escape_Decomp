@@ -4,7 +4,6 @@
 // Final Get, room 0x57 (EXSTG1): the two-phase boss, stage overlay bns.0BC000
 // (boss hook 5, FinalGet_BossInit / _CameraFollow / _BossUpdate). These types
 // are only valid inside that overlay: every global here is overlay-local BSS.
-// Evidence: docs/final-get.md.
 
 // {first, last} frame of one animation; FinalGet_BindModel_8013D000 writes a
 // pointer to the model's table of these into the boss's anims.

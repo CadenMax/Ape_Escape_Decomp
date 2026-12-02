@@ -6,8 +6,8 @@
 // the text at its end (2 words before Pause_OptionsInit at 0x80082E10). Its start leaves no padding in .text
 // (the debug menu ends on a 16-byte boundary by chance) and comes from the data: its rodata starts with the
 // 16-aligned jump table jtbl_800A61B0 after 8 bytes of padding, and its data with the 16-aligned
-// D_800B2300_cheatCodes after 72 bytes of padding (build/tu-map/main.tsv rates the row "medium" for that
-// reason, and one 16-aligned function start inside it has no data on either side). The file name is ours,
+// D_800B2300_cheatCodes after 72 bytes of padding (a less certain start, and one 16-aligned function start inside it
+// has no data on either side). The file name is ours,
 // from the Pause_ prefix; no string names it. One setting builds the whole file: GCC 2.8.1 -O2 -G0
 // -mhard-float (the loop-invariant hoisting pin) with GNU as (tools/compiler_assignments.json).
 // These are declared below as this file's shipped code needs them, not from their headers.

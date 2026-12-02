@@ -6,7 +6,7 @@
 // FindFree function that scans it from the top down for a slot whose "live"
 // field is 0, and (usually) a frame hook (Zako_AddFrameHook_800575A8) that
 // moves every live slot. The same zako type has the same pool layout in every
-// overlay that carries it. Evidence: docs/zako.md, "Per-type pools".
+// overlay that carries it.
 
 // One shot of zako type 0x42 (Specter's Factory 078000 D_80141738_type42Shots,
 // TV Tower 082800 D_80144640_type42Shots), 4 slots of 0x14 bytes.
@@ -136,7 +136,7 @@ typedef struct ZakoType57Debris {
 // ZakoAI_Type07_Init registers it (Collision_Set_80071EA4 kind 4),
 // ZakoAI_Type07_UpdateBackTarget keeps it between the walker's attach points,
 // and only hits on it cost the walker life (ZakoAI_Type07_CheckBackHit). The
-// offsets match the shape at posX of an object header (docs/zako.md: radius
+// offsets match the shape at posX of an object header (radius
 // is shape+0x20, attack +0x24, collFlags +0x26, the life counter +0x2A, contact +0x2C).
 typedef struct ZakoType07Collider {
     s32 x;                  // 0x00 centre (also the base of the type-0x1B rider, ZakoAI_Type1B_RideHost)

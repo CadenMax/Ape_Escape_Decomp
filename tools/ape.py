@@ -11,7 +11,7 @@ build.sh drives the per-build subcommands; the rest are on-demand helpers:
 
 $APE_IMAGE selects which code image every geometry-reading subcommand works on
 (main by default; build.sh takes it from its `image` argument, falling back to an
-inherited $APE_IMAGE -- it used to export `main` over the caller's). Overlay output
+inherited $APE_IMAGE). Overlay output
 is kept separate from the main EXE's: every image builds into its own $APE_BUILD.
   bns-segments                        split KKIIDDZZ.BNS into its ~50 overlays
                                       and recover each one's load address from
@@ -19,7 +19,7 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       (overlays too small for that test take an
                                       address measured in PCSX-Redux, listed in
                                       BNS_RUNTIME_LOADS: confidence 'runtime')
-  bns-carve --image bns.<OFFSET>      carve one of those overlays out of the
+  bns-carve --image bns.<OFFSET>      carve one KKIIDDZZ.BNS overlay out of the
                                       container into orig/, where it is an
                                       ordinary header-less image the rest of
                                       the build treats like any other
@@ -176,6 +176,11 @@ is kept separate from the main EXE's: every image builds into its own $APE_BUILD
                                       its bytes leave the dump, a cut inside a
                                       dump line keeps the line's other bytes as
                                       .byte; .bss past the file end is NOLOAD)
+                                      (a dump chunk that opens off a word
+                                      boundary, after a 2-aligned C object,
+                                      ends at the next word and the rest is a
+                                      chunk of its own, so the labels after it
+                                      stay word-aligned for the assembler)
   data-init [NAME ...] [--owner NAME=FILE] [--bss-end ADDR] [--write]
                                       turn the image's `extern D_...` globals
                                       into definitions in the file that owns
@@ -3633,6 +3638,19 @@ def cmd_check_data(args):
 
 
 
+def split_unaligned_chunks(items):
+    """A dump chunk that starts off a word boundary ends at the next one, and the rest of
+    it is a chunk of its own (gen-link's emission loop opens the same section there)."""
+    out = []
+    for kind, start, end, payload in items:
+        cut = (start + 3) & ~3
+        if kind == "chunk" and start % 4 and cut < end:
+            out += [(kind, start, cut, payload), (kind, cut, end, payload)]
+        else:
+            out.append((kind, start, end, payload))
+    return out
+
+
 def cmd_gen_link(args):
     check_c_sources(src_files())
     gen_dir = BUILD / "gen"
@@ -3698,7 +3716,7 @@ def cmd_gen_link(args):
             psyq_items = _psyq_carveouts(funcs, c_extents, libdir, link_map_gp0)
         else:
             print(f"gen-link: {libdir} missing — lib region stays asm "
-                  "(set PSYQ_LIBS; see docs/psyq.md)")
+                  "(set PSYQ_LIBS to the Psy-Q 4.5 SDK's LIB directory)")
 
     # ---- write 800_split.s: drop C-matched bodies (whole spans) and Psy-Q
     # module bytes (by address, so a module can cover a partial span or
@@ -3867,6 +3885,28 @@ def cmd_gen_link(args):
     out = []
     pending_section = None            # a chunk must be opened before next asm
     kept_locals = {}                  # `.L` labels inside dropped spans -> address
+    # A chunk that opens off a word boundary (a C object ending 2-aligned) runs only to the
+    # next word boundary; asm from there on opens a chunk of its own (split_unaligned_chunks
+    # makes the same cut in the linker script). In one section with the odd bytes, every
+    # label after them sits at an odd offset, and the assembler rejects any jump or %lo
+    # reference to one -- bns.00E000's LIBMCX code without the SDK installed.
+    split_at = None
+    chunk_start = None                # where the chunk being written opened
+
+    def open_chunk(addr):
+        nonlocal split_at, chunk_start
+        chunk_start = addr
+        out.append(f'.section .text.chunk_{addr:08X}, "ax"')
+        if addr % 4 or chunk_end(addr) % 4:
+            # a chunk that starts or ends off a word boundary: no auto-
+            # alignment of its .word/.short past their address, and no
+            # padding of the section's size up to a word
+            out.append("    .align 0")
+        split_at = (addr + 3) & ~3 if addr % 4 else None
+
+    def split_if_due(addr):
+        if split_at is not None and addr is not None and addr >= split_at:
+            open_chunk(split_at)
     i = 0
     while i < len(lines):
         if i in drop_by_start:                       # C-matched: drop the span
@@ -3897,18 +3937,20 @@ def cmd_gen_link(args):
                 for b in range(n_bytes):
                     if in_psyq(a0 + b):
                         pending_section = a0 + b + 1
+                        split_at = None
                         continue
                     if pending_section is not None:
-                        out.append(f'.section .text.chunk_{a0 + b:08X}, "ax"')
-                        if (a0 + b) % 4 or chunk_end(a0 + b) % 4:
-                            out.append("    .align 0")
+                        open_chunk(a0 + b)
                         pending_section = None
+                    else:
+                        split_if_due(a0 + b)
                     out.append(f"    .byte 0x{raw[b]:02X}")
                 i += 1
                 continue
         if psyq_dropped(i):                          # Psy-Q: drop by address
             if line_size(lines[i]) > 0:
                 pending_section = line_vram[i]        # bytes removed → reopen
+                split_at = None
             i += 1                                    # a chunk when asm resumes
             continue
         line = lines[i]
@@ -3924,18 +3966,22 @@ def cmd_gen_link(args):
             continue
         if RE_SECTION_TEXT.match(line):
             out.append(f'.section .text.chunk_{VRAM_BASE:08X}, "ax"')
+            split_at, chunk_start = None, VRAM_BASE
         elif pending_section is not None and line.strip() != "":
             la = label_addr(line)
             addr = la if la is not None else line_vram[i]
-            out.append(f'.section .text.chunk_{addr:08X}, "ax"')
-            if addr % 4 or chunk_end(addr) % 4:
-                # a chunk that starts or ends off a word boundary: no auto-
-                # alignment of its .word/.short past their address, and no
-                # padding of the section's size up to a word
-                out.append("    .align 0")
+            open_chunk(addr)
             pending_section = None
             out.append(wordize_mips3(line))
         else:
+            if line.strip():
+                la = label_addr(line)
+                if line.startswith(("endlabel", "enddlabel")):
+                    if la is not None and chunk_start is not None and la < chunk_start:
+                        i += 1        # its label is in an earlier chunk: `.size` cannot span
+                        continue      # sections, and it is ELF metadata the link discards
+                else:
+                    split_if_due(la if la is not None else line_vram[i] if line_size(line) else None)
             out.append(wordize_mips3(line))
         i += 1
     out += [f".set {n}, func_{a:08X}" for n, a in sorted(kept_locals.items())]
@@ -4003,6 +4049,7 @@ def cmd_gen_link(args):
     end_vram = vram_of(FILE_BASE + total)
     if pos < end_vram:
         items.append(("chunk", pos, end_vram, None))
+    items = split_unaligned_chunks(items)
     # uninitialised data past the end of the file: RAM the image's .bss
     # covers, placed NOLOAD so no byte of it reaches the file
     bss_items = sorted(("bss", s, e, (b, sec)) for s, e, b, sec, nobits in data_items if nobits)
@@ -4346,7 +4393,7 @@ IMAGE_HASHES_NOTE = [
     "file against this record as well as against orig/, so a match means the retail",
     "bytes, not merely whatever disc was supplied. `ape.py image-hashes` checks",
     "orig/ against it; `--write` regenerates it from a verified orig/ (only ever",
-    "needed if an image is added). docs/preservation.md explains its use.",
+    "needed if an image is added).",
 ]
 
 
@@ -4485,9 +4532,7 @@ def func_asm_text(lines, f):
 # both compilers identically. Only 26 need 2.7.2: 15 in mini3 and 6 in
 # bns.0CF000 (both kept on the heuristic), plus 5 strays with explicit
 # assignments (three in main, two LIBMCX functions in bns.00E000). Everywhere
-# else 2.8.1 already built 2,452 of 2,478 matched units. The old default sent
-# ~140 of the smallest open functions to the wrong compiler, the picker's first
-# choices.
+# else 2.8.1 already built 2,452 of 2,478 matched units.
 
 CC_CONFIG = {                       # camp -> (compiler dir suffix, cc1 flags)
     "split": ("2.8.1", "-O2 -G0"),
@@ -4743,7 +4788,7 @@ def unit_parts(src, lines, funcs):
     compiled once per config, as <stem>.v1, <stem>.v2 ... in order of first
     appearance; unit_part_text writes each part's source."""
     if src.suffix == ".c" and not unit_functions(src) and addr_in_name(src.stem) is None:
-        # a data-only unit (docs/build.md, Data in C): nothing but definitions, so
+        # a data-only unit (a .c with no function): nothing but definitions, so
         # no function's config applies; the flags cannot move a byte, every
         # object is placed by the address in its name
         ver, flags = CC_CONFIG["split"]
@@ -5490,9 +5535,8 @@ def psyq_paths(key):
     if key == "main":
         # the literal filenames, NOT the PSYQ_NAMES/PSYQ_LINK globals:
         # select_image() rebinds those, so returning them made psyq_paths("main")
-        # answer with whatever image was selected last. Harmless while one
-        # process only ever touched one image; `progress` now reads all five in
-        # one run, and it silently gave the main EXE mini2's SDK map.
+        # answer with whatever image was selected last, and a command that reads
+        # every image in one run would get the main EXE another image's SDK map.
         return (ROOT / "tools" / "psyq_names.json",
                 ROOT / "tools" / "psyq_link.json")
     return (ROOT / "tools" / f"psyq_names.{key}.json",
@@ -5653,13 +5697,13 @@ def _psyq_modules(libdir):
         try:
             modules = list(_psyq_parse_lib(lib))
         except ValueError as e:
-            print(f"psyq-match: skipping {e}")
+            print(f"psyq: skipping {e}")
             continue
         for modname, lnk in modules:
             try:
                 sections, exports, locals_, imports, relocs = _psyq_parse_obj(lnk)
             except ValueError as e:
-                print(f"psyq-match: skipping {lib.name}:{modname} ({e})")
+                print(f"psyq: skipping {lib.name}:{modname} ({e})")
                 continue
             for sid, (sname, sbytes) in sections.items():
                 if sname != ".text" or len(sbytes) < 8:
@@ -6344,7 +6388,7 @@ def cmd_psyq_match(args):
     libdir = Path(args.libs).expanduser()
     if not libdir.is_dir():
         sys.exit(f"psyq-match: {libdir} is not a directory (download Psy-Q "
-                 "4.5's LIB dir — see docs/psyq.md)")
+                 "4.5's LIB dir)")
     img = image_by_key(args.image)
     exe_path = ROOT / "orig" / img["file"]
     if not exe_path.exists():
@@ -8068,6 +8112,49 @@ def _rebuild_sector(sector, data2048):
     return bytes(s)
 
 
+def cmd_build_disc(_args):
+    exe = BUILT_EXE.read_bytes()
+    disc = Disc(SRC_BIN)
+    boot, exe_lba, exe_size = locate_boot_exe(disc)
+    if len(exe) != exe_size:
+        sys.exit(f"build-disc: built EXE is {len(exe)} bytes but the disc slot is {exe_size}")
+
+    out_dir = ROOT / "build" / DISC_NAME
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_bin = out_dir / f"{DISC_NAME}.bin"
+    print(f"copying disc image ({SRC_BIN.stat().st_size // 1_000_000} MB)...")
+    shutil.copyfile(SRC_BIN, out_bin)
+
+    print(f"injecting {boot} at LBA {exe_lba} ({(len(exe) + DATA_SIZE - 1) // DATA_SIZE} sectors)...")
+    with open(out_bin, "r+b") as f:
+        for i in range(0, len(exe), DATA_SIZE):
+            lba = exe_lba + i // DATA_SIZE
+            f.seek(lba * SECTOR_RAW)
+            sector = f.read(SECTOR_RAW)
+            chunk = exe[i : i + DATA_SIZE].ljust(DATA_SIZE, b"\0")
+            f.seek(lba * SECTOR_RAW)
+            f.write(_rebuild_sector(sector, chunk))
+
+    # cue references the renamed bin; sbi (LibCrypt) must share the cue's basename
+    cue_text = (GAME_DIR / (SRC_BIN.stem + ".cue")).read_text()
+    (out_dir / f"{DISC_NAME}.cue").write_text(cue_text.replace(SRC_BIN.name, f"{DISC_NAME}.bin"))
+    sbi = GAME_DIR / (SRC_BIN.stem + ".sbi")
+    if sbi.exists():
+        shutil.copyfile(sbi, out_dir / f"{DISC_NAME}.sbi")
+
+    # self-test: identical EXE must yield an identical disc
+    orig_exe = ROOT / "orig" / boot
+    if orig_exe.exists() and orig_exe.read_bytes() == exe:
+        same = hashlib.sha1(SRC_BIN.read_bytes()).digest() == hashlib.sha1(out_bin.read_bytes()).digest()
+        print("self-test vs original disc:",
+              "IDENTICAL (EDC/ECC round-trip verified)" if same else "DIFFERS -- EDC/ECC BUG")
+        if not same:
+            sys.exit(1)
+    else:
+        print("EXE differs from original -- built a modified disc (as intended)")
+    print(f'done: open "{out_dir / (DISC_NAME + ".cue")}" in DuckStation')
+
+
 # ==============================================================================
 # data-init: C definitions for the image's data, rendered from the original bytes
 # ==============================================================================
@@ -8790,49 +8877,6 @@ def cmd_data_init(args):
                   + "\n".join(after[:10]))
 
 
-def cmd_build_disc(_args):
-    exe = BUILT_EXE.read_bytes()
-    disc = Disc(SRC_BIN)
-    boot, exe_lba, exe_size = locate_boot_exe(disc)
-    if len(exe) != exe_size:
-        sys.exit(f"build-disc: built EXE is {len(exe)} bytes but the disc slot is {exe_size}")
-
-    out_dir = ROOT / "build" / DISC_NAME
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_bin = out_dir / f"{DISC_NAME}.bin"
-    print(f"copying disc image ({SRC_BIN.stat().st_size // 1_000_000} MB)...")
-    shutil.copyfile(SRC_BIN, out_bin)
-
-    print(f"injecting {boot} at LBA {exe_lba} ({(len(exe) + DATA_SIZE - 1) // DATA_SIZE} sectors)...")
-    with open(out_bin, "r+b") as f:
-        for i in range(0, len(exe), DATA_SIZE):
-            lba = exe_lba + i // DATA_SIZE
-            f.seek(lba * SECTOR_RAW)
-            sector = f.read(SECTOR_RAW)
-            chunk = exe[i : i + DATA_SIZE].ljust(DATA_SIZE, b"\0")
-            f.seek(lba * SECTOR_RAW)
-            f.write(_rebuild_sector(sector, chunk))
-
-    # cue references the renamed bin; sbi (LibCrypt) must share the cue's basename
-    cue_text = (GAME_DIR / (SRC_BIN.stem + ".cue")).read_text()
-    (out_dir / f"{DISC_NAME}.cue").write_text(cue_text.replace(SRC_BIN.name, f"{DISC_NAME}.bin"))
-    sbi = GAME_DIR / (SRC_BIN.stem + ".sbi")
-    if sbi.exists():
-        shutil.copyfile(sbi, out_dir / f"{DISC_NAME}.sbi")
-
-    # self-test: identical EXE must yield an identical disc
-    orig_exe = ROOT / "orig" / boot
-    if orig_exe.exists() and orig_exe.read_bytes() == exe:
-        same = hashlib.sha1(SRC_BIN.read_bytes()).digest() == hashlib.sha1(out_bin.read_bytes()).digest()
-        print("self-test vs original disc:",
-              "IDENTICAL (EDC/ECC round-trip verified)" if same else "DIFFERS -- EDC/ECC BUG")
-        if not same:
-            sys.exit(1)
-    else:
-        print("EXE differs from original -- built a modified disc (as intended)")
-    print(f'done: open "{out_dir / (DISC_NAME + ".cue")}" in DuckStation')
-
-
 # ==============================================================================
 
 def main():
@@ -9020,8 +9064,7 @@ def main():
     args = ap.parse_args()
     # $APE_IMAGE selects which code image every geometry-reading subcommand
     # works on, the same way $APE_BUILD moves the build tree. build.sh exports
-    # it; psyq-match and disasm take an explicit --image instead, since they
-    # are run by hand against one image at a time.
+    # it; a command given an explicit --image works on that image instead.
     # The commands that run before asm/ has been generated (a fresh checkout
     # has no dumps) never select an image: selecting one needs its dump.
     if args.cmd in ("image-vars", "image-keys", "extract-disc", "asm-sync", "asm-regen", "asm-layout",

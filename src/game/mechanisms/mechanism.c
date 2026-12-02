@@ -4,8 +4,8 @@
 // the hazard sphere), 0x80090F90-0x8009381C, Mechanism_EmptyInit .. HazardSphere_Update in address order. One
 // of the developers' original files, recovered from the link layout: nop padding closes the text on both
 // sides (3 words after Mechanism_SwapModel, 1 before PushBox_Init at 0x80093820); its rodata (three jump
-// tables from jtbl_800A67E0) starts on a 16-byte boundary (build/tu-map/main.tsv). The map rates this row
-// "medium": eight 16-aligned function starts inside it (MessageObj_Init, GrowBox_Init, TiltPanel_Init and
+// tables from jtbl_800A67E0) starts on a 16-byte boundary. Less certain:
+// eight 16-aligned function starts inside it (MessageObj_Init, GrowBox_Init, TiltPanel_Init and
 // CamOnCount_Init among them, where the name family changes) have no data on either side to rule a hidden
 // boundary in or out, so this may be more than one original file. The file name is ours, from the
 // Mechanism_ prefix; no string names it.

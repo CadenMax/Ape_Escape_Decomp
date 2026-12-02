@@ -3,7 +3,7 @@
 // DebugMenu_SetupMonCount .. DebugMenu_MonParamsChanged in address order. One of the developers' original
 // files, recovered from the link layout: nop padding closes its text on both sides (3 words after
 // Monkeys_Update, 2 before Room_SetAreaBoxes at 0x800433A0), and its data (D_800AED00_monCountMenuItems,
-// D_800AED6C_monParamMenuItems) starts on a 16-byte boundary (build/tu-map/main.tsv).
+// D_800AED6C_monParamMenuItems) starts on a 16-byte boundary.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_D_800AEC46_aliveMonkeys
 #define DECLARES_D_800B4E04_radarTarget

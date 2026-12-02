@@ -8,7 +8,7 @@ struct IdleAnim;
 // The first 0x60 bytes are the object header shared with the monkeys
 // (include/monkey.h) and the RC car; the names there match. Several fields are
 // also reached through absolute aliases (D_800EC2C4_playerPosX = posX, D_800EC2FE_playerState,
-// D_800EC388_playerCookies = cookies, D_800EC392_heldGadget...). Evidence: docs/player.md.
+// D_800EC388_playerCookies = cookies, D_800EC392_heldGadget...).
 typedef struct Player {
     s32 model;              // 0x00 model header
     u8 pad04[0xC];          // 0x04 same bytes as the model slots SkinnedModel.bones/colours/prims
@@ -121,7 +121,6 @@ typedef struct Player {
 // bytes are the Water Net shot (R3 under water, WaterNet_ShotStart_8007C678 / WaterNet_ShotUpdate_8007C72C;
 // the game's help text names the Water Net, PAL .bin 0x2A907E, and says R3 launches the net, 0x2AA2F9); its position is also passed as an effect / rumble origin.
 // Absolute aliases: D_800F52A0_swimShotTimer = shotTimer, D_800F52A4_swimBoostTimer = boostEffectTimer.
-// Evidence: docs/player.md.
 typedef struct SwimState {
     s16 x;                      // 0x00 Water Net shot position, moved by dir >> 6 per frame
     s16 y;                      // 0x02
@@ -147,7 +146,7 @@ typedef struct PlayerAnimState {
 
 // Spike's animation sets: D_800F4EA0_playerAnimSets[11], 0x10 bytes each. Entry 0 is the common
 // set (states below 0x80), entry heldGadget + 1 is the held gadget's (states 0x80 and up; entry 9 is
-// "gadget 8", docs/player.md), entry 10 is the idle animation installed by Player_SetIdleAnim_80032AFC. Player_Init_8003274C fills
+// "gadget 8"), entry 10 is the idle animation installed by Player_SetIdleAnim_80032AFC. Player_Init_8003274C fills
 // entries 0..9 from the player file at 0x80103000. Aliases: D_800F4EA4_playerStateTable = [0].states,
 // D_800F4EA8_playerTransitions = [0].transitions.
 typedef struct PlayerAnimSet {
@@ -161,7 +160,7 @@ typedef struct PlayerAnimSet {
 // the labels of the developer menu's KAKERU window (DebugMenu_SetupKakeru_8005CB3C binds the 18 items
 // in order); Player_Init_8003274C and Kakeru_DefaultParams_8005CAA4 write the defaults. tobu = fly.
 // Absolute aliases: D_800EC0D4_gravt, D_800EC0DC_jump2, D_800EC0E0_jump3, D_800EC0E4_jump4,
-// D_800EC0EC_tobim, D_800EC0F4_runsp. Evidence: docs/player.md, docs/debug-menus.md.
+// D_800EC0EC_tobim, D_800EC0F4_runsp.
 typedef struct KakeruParams {
     s32 vrsn;                   // 0x00 VRSN, 0 (the item whose callback resets the defaults)
     s32 gravt;                  // 0x04 GRAVT 173: gravity, accelY += gravt << 7
@@ -185,7 +184,7 @@ typedef struct KakeruParams {
 
 extern Player D_800EC2A0_player;
 // Player modes: Game.playerMode and Player_SetMode_8007B3D4's argument. Player_Update_800607E0 runs each mode's
-// handler before the normal movement code (docs/player.md, "Player modes"; the vehicles: docs/vehicle.md). Mode 4
+// handler before the normal movement code (the vehicles: include/vehicle.h). Mode 4
 // is never set.
 #define PLAYER_MODE_NORMAL 0x0      // the normal movement code
 #define PLAYER_MODE_TANK 0x1        // D_800B4E88_tankRiddenCb (vehicle kind 1)
@@ -205,8 +204,8 @@ extern Player D_800EC2A0_player;
 #define PLAYER_MODE_LOCK 0xE
 
 // Spike's states: Player.state (D_800EC2FE_playerState), Player_SetState_80064268's argument. Named where
-// docs/player.md ("States that follow from the lists and the code") proves the behaviour from the transition lists
-// read from the savestate, the code, the game's help text or the running game; the block further below adds states
+// the behaviour is proven from the transition lists
+// read from the game's memory, the code, the game's help text or the running game; the block further below adds states
 // seen in game. The rest stay numbers: 2 (a light stick tilt, moves very slowly, seen), 0xA (9 continued, seen with
 // Spike held in the air), the hip drop's 0x15-0x17, the segment states 0x3E-0x41, and the held gadget's own states
 // 0x80 and up (their meaning depends on the gadget; a few are named per gadget below, in that gadget's own code only).
@@ -304,7 +303,7 @@ extern Player D_800EC2A0_player;
                                        // game)
 
 // Player.state values of one held gadget, named only in that gadget's own code (its table in D_800F4EA0_playerAnimSets,
-// read from RAM; docs/player.md). Seen in RAM in Fossil Field room 0x01: the gadget put in Spike's hand by a RAM write,
+// read from RAM). Seen in RAM in Fossil Field room 0x01: the gadget put in Spike's hand by a RAM write,
 // his facing written by hand, the right stick held 60 (Slingshot) or 40 (Magic Punch) VSyncs standing, then 40 or 30
 // with L3 held (cover), cookies held at 5 by hand; never hurt. The Slingshot (Slingshot_UpdateGadget_8009AE40), after
 // the raise 0x80:
@@ -428,7 +427,7 @@ extern Player D_800EC2A0_player;
 #define PLAYER_SIGHT_SEISHI 3
 #define PLAYER_SIGHT_MARU 7
 
-// Player.flags / prevFlags: requests to Player_Update, each bit set by one function (docs/player.md, field 0xE0).
+// Player.flags / prevFlags: requests to Player_Update, each bit set by one function (field 0xE0).
 // From the code (the setters); BOARD was seen in game (Vehicle_RequestBoard_8009B490).
 #define PLAYER_FLAG_ROOT_MATRIX 0x1     // Player_SetRootMatrix_80066E0C
 #define PLAYER_FLAG_CLIMB 0x2           // Player_SetClimb_80066E88 -> PLAYER_MODE_CLIMB

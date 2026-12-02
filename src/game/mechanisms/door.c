@@ -4,7 +4,7 @@
 // SwingDoor_Init .. SlideDoor_Move in address order. One of the developers' original files, recovered from
 // the link layout: nop padding closes the text on both sides (3 words after MessageWindow_DrawFrame, 2 before
 // Mechanism_Trigger at 0x8008FD10); its rodata (jump tables, from jtbl_800A6560) is its own and ends in 8
-// bytes of padding before jtbl_800A6650 (build/tu-map/main.tsv). The map rates this row "medium": a
+// bytes of padding before jtbl_800A6650. Less certain: a
 // 16-aligned function start inside it (SlideDoor_Init, where the name family changes) has no data on either
 // side to rule a hidden boundary in or out. The file name is ours, from SwingDoor / SlideDoor; no string
 // names it. One setting builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float (the loop-invariant hoisting

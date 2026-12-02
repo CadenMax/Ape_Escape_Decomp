@@ -2,7 +2,7 @@
 // 0x8013A910-0x8013B3F8, Cutscene_LoadText_8013A910 .. Cutscene_CmdTvScanlines_8013AFC0 in address order (11
 // functions). One of the developers' original files, recovered from the link layout: 2 nop words of padding after
 // Cutscene_DrawRing_8013A6F4 end the object before it; 2 nop words pad it out to a 16-byte boundary, ending the
-// object (build/tu-map/bns.tsv). Every object starts 16-aligned here, so only 7 of its function starts could begin
+// object. Every object starts 16-aligned here, so only 7 of its function starts could begin
 // an object unseen (16-aligned, no padding before them); none of them shows anything either way, so it is one file
 // as far as the layout shows. The file name is ours: no string in the overlay names a source file. One setting
 // builds the whole file: GCC 2.8.1 -O2 -G0 -mhard-float with gas, pinned for each of its functions

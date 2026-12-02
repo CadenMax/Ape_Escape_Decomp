@@ -4,7 +4,7 @@
 #include "seids.h"
 
 // The sound driver: a MIDI-style sequencer that writes the SPU registers
-// directly (it doesn't call libspu/libsnd). Evidence: docs/sound.md.
+// directly (it doesn't call libspu/libsnd).
 //
 // main, MINI1 and MINI2 each link their own copy of the driver: the code is the
 // same, only the addresses differ. One header serves all three images:

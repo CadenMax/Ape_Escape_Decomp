@@ -1,7 +1,7 @@
 // projectile.c: the projectile pool (D_800F5440_projectiles, 32 entries), 0x80084B30-0x800852FC,
 // Projectiles_Init .. Projectiles_Move in address order. One of the developers' original files,
 // recovered from the link layout: nop padding closes the text on both sides (2 words after
-// Save_CountCoins, 1 before PlayerShots_Clear at 0x80085300; build/tu-map/main.tsv).
+// Save_CountCoins, 1 before PlayerShots_Clear at 0x80085300).
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_VectorNormalSS
 #include "ctx.h"

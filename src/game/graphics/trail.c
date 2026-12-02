@@ -4,7 +4,7 @@
 // 0x8001F3C0-0x80020AC8, Ot_SkipEmptyRuns .. Gte_SetProjection in address order. One of the developers'
 // original files, recovered from the link layout: nop padding closes its text on both sides (1 word after
 // Model_SubdivFT4, 2 before Sony's MemCardStart at 0x80020AD0) and its data (D_800AE990_heldGadgetProjSlots
-// ..) and bss (D_800B8B70_trail ..) start on 16-byte boundaries (build/tu-map/main.tsv); nothing in the data
+// ..) and bss (D_800B8B70_trail ..) start on 16-byte boundaries; nothing in the data
 // decides whether the change of subject at Player_DebugDrawVectors (0x80020030) is a second file.
 // These are declared below as this file's shipped code needs them, not from their headers.
 #define DECLARES_Model_EmitPrims_800180D8

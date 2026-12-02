@@ -8,7 +8,7 @@
   "file against this record as well as against orig/, so a match means the retail",
   "bytes, not merely whatever disc was supplied. `ape.py image-hashes` checks",
   "orig/ against it; `--write` regenerates it from a verified orig/ (only ever",
-  "needed if an image is added). docs/preservation.md explains its use."
+  "needed if an image is added)."
  ],
  "disc": {
   "Ape Escape (Europe).bin": {

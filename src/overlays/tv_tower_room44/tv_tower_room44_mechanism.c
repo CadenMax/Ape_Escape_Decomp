@@ -2,7 +2,7 @@
 // Mechanism_BossEventInit_8013D000 .. Unused_Mechanism1StateAtLeast4_8013D174 in address order (3 functions). One
 // of the developers' original files, recovered from the link layout: it opens the overlay, at its load address; its
 // object's data (0x8013D1A0-0x8013D1F0) follows, and this linker puts each object's data right behind its code, so
-// the data closes the object (build/tu-map/bns.tsv). None of its other function starts is 16-aligned, and every
+// the data closes the object. None of its other function starts is 16-aligned, and every
 // object starts 16-aligned here, so nothing inside can begin another object. The file name is ours: no string in
 // the overlay names a source file. One setting builds the whole file: GCC 2.8.1 -O2 -G0 with gas.
 #include "ctx.h"
