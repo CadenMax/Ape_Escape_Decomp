@@ -12,6 +12,43 @@ This repository contains no game code or data. You need your own copy of the gam
 
 This is a fan project. It is not affiliated with or endorsed by Sony Interactive Entertainment.
 
+## Progress
+
+<!-- progress-grid:begin -->
+![Decompilation progress](.github/progress/progress.svg)
+
+| file | what it is | functions | decompiled | Psy-Q SDK in C | Psy-Q SDK | handwritten asm | done |
+|---|---|---|---|---|---|---|---|
+| [`SCES_015.64`](.github/progress/main.md) | Main game executable | 1,908 | 1,472 | 0 | 435 | 1 | **100.0%** |
+| [`KKIIDDZZ.BNS`](.github/progress/bns.md) | Stages, menus and other game modes | 2,204 | 2,162 | 0 | 38 | 4 | **100.0%** |
+| [`MINI1.EXE`](.github/progress/mini1.md) | Ski Kidz Racing minigame | 395 | 202 | 0 | 193 | 0 | **100.0%** |
+| [`MINI2.EXE`](.github/progress/mini2.md) | Specter Boxing minigame | 399 | 216 | 0 | 183 | 0 | **100.0%** |
+| [`MINI3.EXE`](.github/progress/mini3.md) | Banana dance minigame (not launched by the PAL game) | 308 | 81 | 138 | 88 | 1 | **100.0%** |
+| **whole disc** | | **5,214** | **4,133** | **138** | **937** | **6** | **100.0%** |
+
+Click a file for a map of every function in it.
+<!-- progress-grid:end -->
+
+- **Decompiled**: the game's own code, written as C in [`src/`](src).
+- **Psy-Q SDK in C**: Sony's library code written as C here, because no SDK object on hand matches its bytes.
+- **Psy-Q SDK**: Sony's library code, linked from Sony's SDK objects, or assembled when the SDK is not installed.
+- **Handwritten asm**: six functions the developers wrote in assembly, or with instructions no compiler emits.
+
+### Names
+
+How each name was settled: by testing it in the running game, from Sony's SDK or the developers' own text, or from
+the code.
+
+<!-- verified:begin -->
+![Names verified](.github/progress/verified.svg)
+
+| names | proven in game | outside source | proven by code | seen running | code reading only | unnamed | verified | never referenced |
+|---|---|---|---|---|---|---|---|---|
+| functions | 990 | 1,133 | 3,188 | 3 | 0 | 8 | **99.7%** | – |
+| struct fields | 69 | 416 | 2,300 | 0 | 10 | 103 | **96.1%** | 361 |
+| globals | 235 | 13 | 2,259 | 0 | 3 | 229 | **91.5%** | – |
+<!-- verified:end -->
+
 ## What you need
 
 - macOS or Linux. On Linux the old compilers are 32-bit x86 programs: any x86-64 Linux runs them; on ARM Linux,
