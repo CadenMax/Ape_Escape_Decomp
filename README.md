@@ -27,13 +27,7 @@ This is a fan project. It is not affiliated with or endorsed by Sony Interactive
 | [`MINI3.EXE`](.github/progress/mini3.md) | Banana dance minigame (not launched by the PAL game) | 308 | 81 | 138 | 88 | 1 | **100.0%** |
 | **whole disc** | | **5,214** | **4,133** | **138** | **937** | **6** | **100.0%** |
 
-Click a file for a map of every function in it.
 <!-- progress-grid:end -->
-
-- **Decompiled**: the game's own code, written as C in [`src/`](src).
-- **Psy-Q SDK in C**: Sony's library code written as C here, because no SDK object on hand matches its bytes.
-- **Psy-Q SDK**: Sony's library code, linked from Sony's SDK objects, or assembled when the SDK is not installed.
-- **Handwritten asm**: six functions the developers wrote in assembly, or with instructions no compiler emits.
 
 ### Names
 
