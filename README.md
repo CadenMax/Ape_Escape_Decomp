@@ -8,7 +8,8 @@ build checks every image byte for byte. Sony's library code is linked from Sony'
 assembled from the disassembly when you don't. Six functions stay handwritten assembly, because no compiler
 produces their instructions.
 
-This repository contains no game code or data. You need your own copy of the game.
+The game's disc, graphics, music and levels are not included: you need your own copy of the game. The source does
+contain the small tables, text and debug fonts that were part of the original program's code.
 
 This is a fan project. It is not affiliated with or endorsed by Sony Interactive Entertainment.
 
