@@ -61,14 +61,6 @@ if [ "${1:-}" = "all" ]; then
             failed=$((failed + 1))
         fi
     done
-    # >>> maintainers only (tools/release/ strips this block from the public build.sh)
-    # the progress grid and the naming ledger need the maintainers' evidence tree
-    if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ] && [ -d experiments/runtime ]; then
-        python3 tools/ape.py progress
-        if command -v clang >/dev/null; then python3 tools/ape.py field-uses; fi
-        python3 tools/ape.py verified
-    fi
-    # <<< maintainers only
     [ "$failed" -eq 0 ] || { echo "$failed image(s) did not match" >&2; exit 1; }
     if command -v clang >/dev/null; then python3 tools/ape.py check-data --all-images; fi
     echo "every image is byte-identical"
@@ -300,14 +292,3 @@ if command -v clang >/dev/null && [ "$APE_DEBUG" != "1" ]; then
     $APE check-data
 fi
 
-# >>> maintainers only (tools/release/ strips this block from the public build.sh)
-# 6. refresh the README progress grid -- main checkout only: worktrees commit
-# with `git add -A`, and per-branch grid deltas would collide on merge; and
-# only where the evidence tree (experiments/runtime) exists
-if [ "$(git rev-parse --git-dir 2>/dev/null)" = ".git" ] && [ -d experiments/runtime ] && [ "$APE_DEBUG" != "1" ] \
-        && [ "${APE_SKIP_PROGRESS:-}" != "1" ]; then
-    $APE progress
-    if command -v clang >/dev/null; then $APE field-uses; fi
-    $APE verified
-fi
-# <<< maintainers only
